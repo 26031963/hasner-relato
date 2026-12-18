@@ -10336,6 +10336,18 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 20:15 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_f5/r.rc (19:58 rc=0): controle OK (113 testes), RED com 14 falhas, 6 de 6 mutantes mortos; a F5 espera F6, F7 e F7b para a juncao
+- 20:15 RECIBO ATO-DAS-COPIAS-WT-1812-1850 (ato5, ato6 e ato7 juntos): das 437, sairam 387 (160 por commit fora de branch, 69 sujas, 158 pelos dois motivos); 413 refs criadas, 227 patches guardados; 37,12 GiB liberados (35,83 + 0,72 + 0,57); disco livre de 65,81 GiB antes a 106,11 GiB depois, com outros usos no meio. Auditoria (logs/LIMPEZA-3-ORIGEM-1212-2010/audita/r_final.txt): 0 ref faltando ou diferente, 0 objeto ruim, 0 patch faltando, todo diff aplica sobre o HEAD da copia
+- 20:15 ATO-DAS-COPIAS-WT-1812-1850, as 50 que ficam: 46 de obra com processo vivo (MOTOR, UI-SETAS, DIA, ABONO, PREVISTO, INTERVALO, BO-ROTULO) e 4 com cache de outro dono, vetadas pela guarda que o aval manda usar; nada foi contornado com root
+- 20:15 colhido ATO-DAS-COPIAS-WT-1812-1850 r.rc (20:12 rc=0): conferencia VERMELHA, 0 pergunta de lei: recibo sem totais por motivo, refs e patches sem certificacao, BACKLOG velho; os tres curados, conferencia relancada
+- 20:15 colhido LIMPEZA-3-ORIGEM-1212-2010 construtor_s1/r.rc (20:12 rc=3): nao abriu, a conferencia do aval nao estava verde
+- 20:11 PETREA-CODEX-1212-0945 POUSADA em 4ea9994d6, deploy ok 20:07:15 nas tres cascas (logs/PETREA-CODEX-1212-0945/pouso_w14/r.rc). NO AR SEM EFEITO ate a primeira construcao do Codex em arquivo da petrea
+- 20:11 AVISO-ABONO-EM-DIA-TRABALHADO: copia refeita sobre a main 4ea9994d6 (895bd928f, arvore igual a prevista pelo merge-tree); inteira de pouso na pista3 (inteira_p2), depois leitura final nova do opus. Correcao da linha de 18/12 do custo: 10,19 era a carga da maquina, nao tempo
+- 20:11 colhido LIMPEZA-3-ORIGEM-1212-2010 construtor_s1/r.rc (20:08 rc=2): recusado antes do Codex, faltava a conferencia do aval ATO-DAS-COPIAS-WT-1812-1850
+- 20:11 DESPACHO LIMPEZA-3-ORIGEM-1212-2010: conferencia do aval 1850 -> Codex verificador; no verde, a linha da skill e o selo -> Codex construtor
+- 20:11 colhido PISTA-PESO laco_2003/r.rc (20:08 rc=0): DECIDIDO PELA LEI PRINCIPIO e MENOS-E-MAIS: reduzir. Sai a convivencia entre executor antigo e novo; a troca nas pistas so com a fila drenada | contestavel
+- 20:11 PISTA-PESO, os 5 pontos: DECIDIDO (PARADA item 5, tecnica): troca drenada, trava entre lancamento e cancela, cancelamento repetivel, formula da espera, retencao por terminados visiveis
+- 20:11 DESPACHO PISTA-PESO: reconferencia dos dois avais -> Codex verificador; no verde, construtor_c3 -> Codex construtor
 - 18:29 colhido PETREA-CODEX-1212-0945 volta_w14/r.rc (18:28 rc=0): 9 selos verdes em 416c4bc7e, arvore igual; acima de 300 s com a VM carregada: vagas 654 s e lista fechada 403 s
 - 18:29 medida dos tres selos lentos (B3, vagas, lista fechada) em serie e com carga abaixo de 5: logs/B3-SOLTA-INSTAVEL/mede_o3; o teto nao muda (CURAS-PELO-OPUS-1812-0120)
 - 18:26 colhido LIMPEZA-3-ORIGEM-1212-2010 ato4/r_aplica.rc (18:24 rc=3): ato do ! das 17:56 feito, 494 conferidas, 56 apagadas, 438 ficam (360 com commit fora de branch, 77 com arquivo alterado, 1 abaixo do piso de espaco da guarda); 4,49 GiB pelo df do ato; disco / em 79%

@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:12** · publicado em **18/12/2026 20:12** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:15** · publicado em **18/12/2026 20:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:15 · sessao 8f630cefe867 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: fechar a janela da troca drenada | onde: x_3_brief.md:23
+
+**A. Conferência**
+
+- Confere o diagnóstico estrutural. Há duas vagas fixas, teto individual de 8, varredura integral de `runs` e custo de dois processos por entrada terminada ou em voo, um por entrada na fila. As correções de x_2 procedem. `x_4_servidor.sh:34-40`, `x_5_roda.sh:11-35`, `bin/suite.sh:201-204,514-547`.
+- As cinco simulações do ping antigo e o mutante conferem. `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`.
+- Núcleos efetivos, carga, memória, fila de CPU, tempos, falso zero do NOC, 5.566 entradas, 1,7 GB, tamanhos e identidade dos scripts [nao verificado]. Isso não invalida o diagnóstico estrutural.
+
+**B. Escopo**
+
+Os três itens do aval e a retenção permanecem contemplados. FIFO estrita é decisão técnica compatível com o aval. `x_7_os_dois_avais.txt:1-2`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
+
+Restam duas falhas no desenho:
+
+1. Um `pede` antigo iniciado antes do rename pode criar sua pasta depois da conferência de drenagem. Na reversão, o servidor anterior também ignora `fechada`. A troca precisa cobrir pedidos antigos ainda em andamento. `x_3_brief.md:23`, `x_4_servidor.sh:11-27`.
+2. A reserva do ID precisa consultar também `runs_antigos`. O formato sem ano permite colisão com recibo arquivado. `x_3_brief.md:24,29`, `x_4_servidor.sh:24-25`.
+
+**C. Lei**
+
+- A afirmação de que o wrapper recusaria os dois selos fechados está superada. O código atual permite sua construção pelo Codex, mediante rito pétreo. x_2 item 16 resolve a espera. `bin/codex_pergunta.sh:338-358,416`, `CLAUDE.md:293-305`.
+- O contrato do cancela confere. O contrato e o corte novos foram fornecidos em x_8, cuja presença na árvore viva permanece [nao verificado]. `app/docs/RELATO-ARQUIVO.md:45752`, `app/docs/PISTA.md:174-180`.
+
+**D. Pronto**
+
+Verificável pelo selo de admissão, REDs e mutantes, bateria completa com os selos fechados ajustados, teste de timeout independente dos painéis, comparação dos hashes instalados e quatro medidas por pista nas duas janelas de 2 h. Resultados e os 24 casos do anexo mencionado [nao verificado]. `x_1_aval.txt:1`, `x_3_brief.md:56-58`, `CLAUDE.md:22-23,172-174,301-305`. [nao verificado]
+
+perguntas de lei: 0
 
 ## 18/12 20:12 · sessao 70ce1d9b7f19 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
 
@@ -885,18 +915,4 @@ O RED deve interpor o POST de CCT antes do callback real, combinando o cenário 
 
 Nenhum arquivo foi alterado.
 
-## 18/12 19:40 · sessao c36e37d484b3 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-Registros atualizados conforme o censo.
-
-- Composição com 56 integrantes, incluindo `_identidade_batida` no índice 30. [Registro](/home/ronald/wt-codex-motor-le-o-turno-193300/app/core/tests/test_medida_turno_do_par.py:166)
-- Sítio de data registrado como classe P. O contrato agora apresenta zero divergências. [Registro](/home/ronald/wt-codex-motor-le-o-turno-193300/app/ponto/tests/test_contract_no_batida_date.py:402)
-- Contadores preservados em 9 e 54. [Medição](/home/ronald/wt-codex-motor-le-o-turno-193300/app/r.md:8)
-
-Os mutantes em memória, removendo separadamente cada inclusão, reproduziram as duas divergências originais. [Evidências](/home/ronald/wt-codex-motor-le-o-turno-193300/app/r.md:29)
-
-Certificação Django pendente do Code [nao verificado].
-
-**Entrega:** [r.md](/home/ronald/wt-codex-motor-le-o-turno-193300/app/r.md:1).
-
-_4492 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4493 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
