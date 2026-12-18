@@ -1,3 +1,5 @@
+PAREI: censo-DESLIGADO-PORTA-DO-CHAMADO | espera Codex
+
 PAREI: censo-BO-[nome]-DESTRAVA | espera Codex
 
 RESPONDIDA por clear_auto (17:20): PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (contexto cheio 17/12 17:17; nenhum agente vivo; main em 763d2aefc: A4-HISTORICO-UMA-ESPERA no ar 17:15, health 200; jobs destacados com rc em arquivo. Scripts em /tmp/claude-1001/s/256998931424/scratchpad: marca.py, constr.sh, cadeia.sh, mut.py. PRIMEIRO, rc ja LIDOS e ainda sem marca: A4 pouso_k2 (17:15 rc=0); SELOS laco_n7 (17:12 rc=0, decidiu reduzir: contrato da n8 em laco_n7/r.md, quem constroi e o opus por tocar deploy.sh) e volta_n7 (17:14 rc=71, superada); MOTOR-LE-O-TURNO hj026_sitio (17:12 rc=0); os r.rc dos avais HJ026-DOMINGO-1712-1705 (17:13) e INTERVALO-TURNO-CURTO-1712-1710 (17:14), os dois com conferencia VERMELHA; DESLIGADO recorte_k5 (17:14 rc=1), verif_k5 e inteira_k5 (17:14 rc=3). DEPOIS: (1) DESLIGADO k6 sobre a3e5bcc04 (copia wt-codex-desligado-porta-do-chamado-164842): logs/DESLIGADO-PORTA-DO-CHAMADO/construtor_k6 tem x_1 e x_2, falta brief.md; 6 vermelhos: a ancora do mutante em test_e1_fila_v2_2_integracao.py:302 nao cita RepasseSemPerguntas, que o except de disputa_emissao.py:1423 ganhou; os outros 5 sem causa provada. (2) INTERVALO: 3a conferencia com a frase do C2 corrigida (fora da apuracao e da folha, mas pode mudar a causa do dia no vigia) e o limiar pelas pontas efetivas somadas do dia; depois c56 sobre 17a3c687a. (3) HJ026: a conferencia diz que o aval cobre os 10 casos RED e o sitio (app/ponto/turnos.py:1453), nao a cura; escrever os casos em MOTOR-LE-O-TURNO/DOSSIE pela tabela de hj026_sitio/r.md, colher hj026_frota e levar ao Ronald: curar ou lista ao DP (2 colabs). (4) registrar no BACKLOG o fecho da A4 e a fila do opus dela (final/laudo_k2.md). (5) cadeia WIZARD c9 (feea1d662) e medida_c95 da FOLHA no ar)
@@ -9557,6 +9559,10 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 21:12 colhido BO-[nome]-DESTRAVA verif_c10/r.rc (21:11 rc=3) e inteira_c10/r.rc (21:11 rc=3): volta_c10 vermelha por 2 defeitos do diff c10 -- ruff B023 em folha/tests/test_os6_fio_unico_sem_banco.py:491,510 e NameError _avisos_cadastrais em chamados test_e3_degrau_dono_e_porta:970 (retrato_folha.py:1184/1258); construtor_c11 aberto (wt-codex-bo-deise-destrava-211158)
 - 21:12 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_c56/r.rc (21:12 rc=0): recorte verde, volta/verif_c56 seguem pela cadeia
 - 21:13 colhido RECALCULO-APAGA-APROVACAO inteira_c4/r.rc (21:13 rc=4): 10 'sobreviventes' falsos, rc=125 do docker sem .env na rota VM (pistas cheias); c3_1 morto de verdade; wt limpa; inteira_c4 relancada com o laco de env-file (rc antigo em rc4_2113/)
+- 21:17 colhido PAUTA-09-TERCEIRO-LADO inteira_b10/r.rc (21:17 rc=4): 14 'sobreviventes' falsos, rc=125 sem .env na rota VM; b10_m02 morto de verdade; wt limpa; inteira_b10 relancada com o laco de env-file (rc antigo em rc4_2117/)
+- 21:20 colhido FOLHA-ESTRATIFICA-1712-1845 estrat_4_sombra/r.rc (21:19 rc=0): rodada 4 sem FP=FN=0 (09: 28 so_gravado/154 so_recalculo/413 FN com fonte_incompleta; 10: 31/41; 11: zero; 12: 15/8); 4a rodada sem convergir -> LACO (c): DESPACHO FOLHA-ESTRATIFICA-1712-1845: le_estrat_4 -> Codex leitura (continuar|reduzir|redesenhar, filtro x fonte)
+- 21:20 colhido PORTA-DO-EXPORT-SEM-BECO volta_c3/r.rc (21:20 rc=0): volta verde, verif_c3 segue
+- 21:21 colhido DESLIGADO-PORTA-DO-CHAMADO recorte_k7/r.rc (21:21 rc=1): candidata vermelha so no teste novo ObservacaoDaTravaF4e (cleanup do SimpleTestCase: patch.object(connection,'cursor') apaga o _DatabaseFailure, testcases.py:289); construtor_k8 aberto para curar o teste; inteira_k7 morre sem recorte verde
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12283,6 +12289,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 21:22:15 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b76e68dc63 (52 car., na trilha privada)
+
+**17/12 21:21:58 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b76e68dc63 (52 car., na trilha privada)
+
+**17/12 21:21:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c44e4e17d0 (278 car., na trilha privada)
+
+**17/12 21:19:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fce8e4afd9 (276 car., na trilha privada)
 
 **17/12 21:11:59 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:c6819e6125 (43 car., na trilha privada)
 
