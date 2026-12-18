@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:55** · publicado em **18/12/2026 17:55** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:57** · publicado em **18/12/2026 17:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:57 · sessao a8008a3f8ea3 · - · - · origem=Ronald (tmux)
+
+As quatro sondas são viáveis por leitura dos juízes reais. Encaminhei ao agente principal os corpos das funções, os critérios e as referências.
+
+- 1462 — Pareador e autoridade do vínculo. `app/ponto/turnos.py:592-607,3295-3389`
+- 1622 — Derivação do realizado usada pelo escritor. `app/ponto/services/fechamento.py:1334-1337`
+- 1674 — Validação vigente e juiz da folga lançada. `app/chamados/models.py:4164-4202`, `app/ponto/precedencia.py:212-237`
+- 1795 — Retrato recortado à matrícula sintética, enriquecido pelo juiz da Gestão de HE. `app/ponto/services/gestao_he.py:234-395`
+
+Resultados e duração em produção [nao verificado].
+
+## 18/12 17:57 · sessao 7ce983026ad9 · - · - · origem=Ronald (tmux)
+
+- Porta de pertença integral, `turnos_do_colab(c, None, None, ate=agora)`, com identidade por PK e recorte posterior pelo comparador. `app/ponto/turnos.py:1864-1882,3140-3232`.
+- Leitor C9, `pares_separados_pelo_teto(ts)`. Na main, situação implícita `separado`. Na candidata, situação explícita conforme x_3. A isenção deve exigir o mesmo par de PKs separado→fechado com aviso, com preservação da composição. `app/ponto/turnos.py:190-220,1885-1963`.
+- Realizado, `realizado_do_dia(c, d, turnos=ts)._asdict()`. Vínculo, `vinculo_do_dia_carregado(c.pk, d)`. `app/ponto/turnos.py:581-584,757-777`, `app/escala/alimentacao.py:301-328`.
+- Universo financeiro pela autoridade, `universo_da_competencia(mes, 2026, empresa_id)`. Para pertença, considerar também todos os colaboradores com batidas apuráveis. `app/ponto/services/fechamento.py:505-566`, `app/ponto/turnos.py:2992-3026`.
+- Custo histórico do mensal de frota, 117 segundos por competência, aproximadamente 5,85 minutos por árvore para três competências. Custo atual e carga adicional [nao verificado]. `app/ponto/services/fechamento.py:2043`.
+
+## 18/12 17:56 · sessao cafba887437f · - · - · origem=Ronald (tmux)
+
+- **Decisão 1 parcial.** Wizard e Limbo passaram a adquirir Empresa → Colaborador antes de editar o template. A frota corrente e futura ainda reexecuta a seleção e pode encontrar um novo vínculo de outro colaborador após a confirmação inicial. Nesse caso, o novo helper pode levantar `EntregaNaoTravada`, subclasse de `RuntimeError`. `app/escala/services/cadastro_tipo.py:342-372`, x_1 `app/escala/services/cadastro_tipo.py:157`, `app/folha/export.py:645-665`.
+
+- **Plano de Folgas parcial.** A ordem nominal é Empresa → Colaborador → vínculo, mas a Empresa vem de instância anterior à espera. A transferência concorrente pode deixar o dono relido em outra Empresa, levando o recálculo a barrar a escrita por ordem de trava ou empresa alterada. `app/escala/views_plano_folgas.py:115-124`, `app/ponto/services/fechamento.py:1115-1138`.
+
+- **Inversão concreta do posto.** A propagação agora toma Empresa → Colaborador → Posto. A retratação mantém Posto → Colaborador. A alteração do município também segura Posto antes de regenerar dias com cobrança viva, adquirindo Empresa → Colaborador depois. Há ciclo possível entre os atos. x_1 `app/colaboradores/services/feriado_do_posto.py:366-368`, HEAD `app/colaboradores/services/feriado_do_posto.py:347-355`, `app/chamados/models.py:315-326`, `app/colaboradores/services/estrutura.py:53-79`, `app/colaboradores/services/vinculo.py:989-998`, `app/ponto/portas/celula.py:267-279`.
+
+- **Decisão 2 parcial.** A tela do posto permite modificar seu `empresa_id`. `transferir_posto` utiliza o posto carregado antes da espera. Uma alteração concorrente pode fazê-lo salvar a Empresa antiga do posto. `app/colaboradores/views.py:789`, `:899-929`, `:1501`; x_1 `app/colaboradores/views.py:1518-1523`.
+
+- **Vínculo e escala-auto.** O vínculo continua consumindo o veredito calculado antes da trava, inclusive piso baseado no corte, situação e snapshot. Escala-auto calcula a próxima competência e grava o template derivado antes do helper. `app/colaboradores/services/vinculo.py:64-86`, `:99-142`, x_1 `:209-220`, `app/escala/services/escala_auto_executor.py:24-31`, `:99-103`.
+
+- **Decisão 4 parcial.** O POST de aprovação agora chama `trancar_periodo` dentro da transação. Para competências grandes, o processo externo nasce antes do commit e pode medir a tranca ainda invisível. x_1 `app/ponto/views.py:1403-1404`, `app/ponto/services/fechamento.py:1834-1839`, HEAD `app/chamados/services/competencia_trancada.py:305-332`.
+
+- A prévia de feriado engloba todos os segmentos em um atomic, podendo disparar `RuntimeError` por acumulação fora da ordem de PK. Essa entrada é exclusiva da sombra. HEAD `app/colaboradores/services/feriado_do_posto.py:224`, `:399-401`, `:418-424`.
+
+A ocorrência efetiva das corridas, dos deadlocks e das exceções em produção está [nao verificado].
 
 ## 18/12 17:55 · sessao e13e7f325aee · - · - · origem=Ronald (tmux)
 
@@ -1564,189 +1601,4 @@ Nenhum arquivo alterado. Código e critérios das duas sondas enviados ao agente
 
 Resultado do lote: quatro decididas, seis SEM PROVA. Nenhuma sonda integral viável dentro das restrições solicitadas.
 
-## 18/12 17:42 · sessao 82b50483185a · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
-
-Entreguei a cura no escopo fechado e o [r.md](r.md:1).
-
-- C19 preservado, com aviso cadastral datado. `app/folha/portas_retencao.py:359`
-- A11 datada, C15 removida e desempate F6 restaurado. `app/escala/services/cadastro_realidade.py:644,1267`
-- REDs documentados e cinco mutantes aplicáveis, cobrindo dono, ausência parcial, leitura comum, desempate e apresentação da data. `app/r.md:18,40`
-
-O resíduo textual do leitor individual permanece registrado por estar fora do escopo autorizado. `app/folha/fora_da_folha.py:355`
-
-Sintaxe Python e aplicabilidade dos patches conferidas. Execução Django, REDs e morte dos mutantes **[nao verificado]**. Certificação pendente com o Code e o Opus.
-
-## 18/12 17:41 · sessao 5fc7c726f0ac · ESTOQUE-PARADO-1812-1700 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir contrato do wizard e explicitar espera da auditoria | onde: app/escala/services/cadastro_tipo.py:173
-
-**A. Conferência**
-
-- **REMEDE:** encerramento confirmado. **ACORDA:** x_2 corrige corretamente a premissa de x_1. Reprovada na c4, pousada na c8 em `4f68724a8`. `app/docs/RELATO.md:817,1032,1332`. Cron atualmente ativo [nao verificado].
-- **EV:** os 36/242 tipos e 41 colaboradores conferem com os registros, mas a medição de produção é [nao verificado]. Isso não altera o destino. PAR encerrada e dona escolhida compatível. `app/docs/RELATO.md:4767`, `app/docs/BACKLOG.md:834,2165,2950`.
-- **Wizard:** conferem a porta POST, o apagamento da pausa e os consumidores diretos. **Divergência:** na personalizada sob pai, a base vem de `tipo_base_ref` do POST. A herança citada por x_2 ocorre no outro ramo. Corrigir o contrato e acrescentar esse caso ao RED. `app/escala/services/cadastro_tipo.py:166-175,231`, `app/escala/views_wizard.py:98-108`, `app/escala/tests/test_jm_derivado.py:77`, `app/chamados/services/limbo_folgas.py:92`.
-- **CUSTO:** manter aberta procede. O efeito registrado pertence à ACORDA-NA-PORTA-USO. Zero ocorrências em 885 agentes [nao verificado], portanto falta prova para encerrar. `bin/disjuntor.py:589,692`, `app/docs/RELATO.md:8926,8976`.
-- **PREVISTO:** a classificação de INTERVALO como ordem e O317 como arquivo comum é sustentada pelo código. `app/ponto/services/fechamento.py:994,1106,2019`, `app/ponto/portas/celula.py:118,617`. Medida 697/653/602 pares, zero alterações e censo em voo [nao verificado]. Não impedem a decisão de sequência, condicionada ao censo atualizado.
-- **LIMPEZA:** 886/490 e execução do seco4 [nao verificado]. O inventário precisa confirmar a lista. `app/docs/BACKLOG.md:2967`.
-
-**B. Escopo**
-
-O aviso cabe no aval, preservadas as validações existentes inclusive após confirmação. `app/escala/services/cadastro_tipo.py:302-309`. A abertura do construtor PREVISTO deve esperar o resumo da auditoria, conforme a proibição literal de x_6. A cronologia do commit `5f5967071` está [nao verificado].
-
-**C. Leis**
-
-MENOS-E-MAIS, L-001, L-002, L-004 e RAIA-NAO-FICA-PARADA sustentam o encaminhamento, observadas as correções acima. `CLAUDE.md:175-192`, `app/docs/LEIS.md:59-62`, `app/docs/PISTA.md:48`. O fechamento da O317 segue seu rito próprio. `app/docs/CORTES.md:706`.
-
-**D. PRONTO**
-
-Verificável por RAIAS atualizada, destinos registrados, inventário nominal no RELATO e PREVISTO reapontada. `app/docs/BACKLOG.md:9,1533,2010`. A execução posterior do aviso exige os REDs de x_2 corrigidos. CUSTO exige primeiro efeito real registrado.
-
-perguntas de lei: 0
-
-## 18/12 17:37 · sessao 4601edf40308 · AUDITA-REGISTROS · leitura · origem=Code
-
-RESUMO: 37 dívidas persistentes, 18 com efeito em dinheiro | feita 25 | absorvida 24 | divida 37 (dinheiro 18) | morta 8 | sem prova 5 | proximo: priorizar as 18 dívidas de dinheiro e medir os 5 casos sem prova | onde: app/docs/BACKLOG.md:2180–2356.
-
-### Classificação das 99 obras
-
-| BACKLOG linha | obra | balde | prova | dinheiro | passo-depois |
-|---:|---|---|---|---|---|
-| 2180 | RETRATO-PDF-CORTA-POR-QUE | FEITA | Motivo, ordenação, quebra de linha e attachment implementados em app/folha/views_retrato.py:406–490. Pouso b82a5ef08. | — | não |
-| 2183 | CDV-D2-ROTULO-MENSAGERIA | ABSORVIDA | BO-TRI-R6-6-CDV-D2-ROTULO, BACKLOG.md:1357. Sonda de 18/12 registrou fechamento sem obra, conforme anexo. | — | sim |
-| 2184 | CDV-D3-SAVE-INTEGRAL | DIVIDA | Instância carregada anteriormente sofre gravação integral em app/colaboradores/views.py:348–367 e services/colaborador.py:152–160. | sim | não |
-| 2190 | OS6-CSF-UNIVERSO-B2b | ABSORVIDA | E4C-F1-B2b, BACKLOG.md:839,2190. Transferência registrada em acd0e673c, 02/12. | — | sim |
-| 2191 | OS6-RELOGIO-DO-ATO-E4C | ABSORVIDA | E4C no modelo da F8, BACKLOG.md:2191,2480. Transferência em acd0e673c, 02/12. | — | sim |
-| 2193 | [nome]-PRECEDENCIA-FERIADO-EDITADA | DIVIDA | app/ponto/precedencia.py:358–383 ainda usa a condição do vínculo para inserir feriado. | sim | não |
-| 2194 | [nome]-FILA-OPUS | DIVIDA | Aviso de posto fechado ausente em app/templates/ponto/partials/_feriado_vira_trabalho.html:11 e calendário em app/colaboradores/services/calendario.py:871–873. | não | não |
-| 2195 | [nome]-VIEW-EMPRESAS-VISIVEIS | DIVIDA | app/ponto/views.py:3702–3736 altera o dia sem conferir empresa visível. | sim | não |
-| 2196 | [nome]-BOTAO-EM-FOLGA-DA-ESCALA | DIVIDA | app/colaboradores/services/calendario.py:871–873 oferece botão em qualquer célula falsa no feriado. app/ponto/portas/celula.py:728–758 permite a edição. | sim | não |
-| 2197 | FERIADO-VINCULO-CHAVE-PELA-TELA | DIVIDA | app/colaboradores/views.py:428–480 não oferece a chave. Escritor existente em services/vinculo.py:897–951. | sim | não |
-| 2198 | FERIADO-MARCA-DO-POSTO-NO-POST | DIVIDA | app/colaboradores/views.py:898–930 não recebe a marca no POST. Porta existente em services/feriado_do_posto.py:325–375. | sim | não |
-| 2200 | P4-SYNC-FERIADO | DIVIDA | app/colaboradores/management/commands/sincronizar_feriado_admin.py:45–73 grava a partir de snapshot sem a sequência de travas requerida. | sim | não |
-| 2201 | MAPA-TRAVAS | DIVIDA | Ordens de trava diferentes em app/colaboradores/services/vinculo.py:1054–1074 e app/ponto/portas/celula.py:728–737. | não | não |
-| 2202 | WATCHDOG-NOS-LANCADORES | DIVIDA | bin/regua.sh:165–169 e bin/pre-push.sh:142–146 conservam lançadores próprios sem watchdog. | não | não |
-| 2203 | FERIADO-P4-MINIMO-2211-1016 | ABSORVIDA | FERIADO-P4-MINIMO-V2-2211-1105, BACKLOG.md:2117. P4 residual em BACKLOG.md:2200. | — | não |
-| 2204 | SUITE-OOM-ESTADOS-ANTES-2211-1025 | FEITA | Especificação entregue, conforme RELATO.md:10881 e BACKLOG.md:2204. Reverificação das três lacunas [nao verificado]. | — | não | [nao verificado]
-| 2205 | SIMPLIFICA-2211-1040 | ABSORVIDA | SIMPLIFICA-V2-2211-1202, BACKLOG.md:2206. | — | não |
-| 2206 | SIMPLIFICA-V2-2211-1202 | ABSORVIDA | SIMPLIFICA-V3-2211-1726, BACKLOG.md:2207 e CORTES.md:663. | — | não |
-| 2208 | SIMPLIFICA-FILA-OPUS | DIVIDA | B3 ainda julga operações por caminhos limitados em bin/disjuntor.py:2472–2478,2573–2577. | não | não |
-| 2209 | PODA-7B | ABSORVIDA | CLAUDE-MD-ENXUTO-2, BACKLOG.md:3383. Redução registrada em RELATO.md:9837,9932, com pouso em 02/12. | — | sim | [nao verificado]
-| 2210 | QUARENTENA-VENCIDA | DIVIDA | As três entradas continuam em app/core/testes_em_quarentena.txt:6–8. | não | não |
-| 2212 | UMA-OBRA-FERIADO-2211-0107 | MORTA | Despacho pontual de paralelização P2/P3 superado pela execução e encerramento daquele foco, RELATO.md:10925–10927 e BACKLOG.md:2119. | — | não |
-| 2213 | UMA-OBRA-FERIADO-2211-0109 | FEITA | Trava em app/colaboradores/services/feriado_do_posto.py:321–326 e teste concorrente em app/colaboradores/tests/test_feriado_matriz_p3_trava.py:65–131. | — | não |
-| 2214 | FERIADO-A5-PREVIA | FEITA | Guarda de sombra e rollback em app/colaboradores/services/feriado_do_posto.py:390–427. Teste em test_feriado_previa_da_marca.py:158–163. | — | não |
-| 2216 | REABERTURA-QUE-A-PORTA-RECUSA | DIVIDA | app/chamados/services/fio.py:510–514 e app/templates/chamados/partials/modal_fio.html:424–425 ainda permitem formulário sem alvo reabrível. | não | não |
-| 2217 | EXPLICADOR-EM-LOTE | DIVIDA | app/chamados/services/fio.py:571–572 passa carga ausente e services/explicador.py:164–166 recarrega por disputa. | não | não |
-| 2218 | E4C-F5-SILENCIO-ADMIN | DIVIDA | CORTES.md:623 exige dono admin para ressuscitada na aberta. app/chamados/services/tarefa_do_dia.py:193–194,411–413 conserva silêncio sem essa ação. | não | não |
-| 2219 | ATO-EM-ESCRITOR-UNICO | FEITA | Porta HLC em app/chamados/models.py:5237–5263,5295–5334. Delegações em services/disputa_emissao.py:1716–1720 e services/validacao.py:177–180. | — | não |
-| 2220 | MEDIDA-FOLHA11-2111 | SEM PROVA | Anexos ausentes, BACKLOG.md:2220. Sonda de leitura dos casos nominais e competência 11 basta. Resultado [nao verificado]. | — | não |
-| 2222 | E4C-F5-A1C-E-SILENCIO-V1 | ABSORVIDA | E4C-F5-CONSTROI, BACKLOG.md:2421, E4C-F5-SILENCIO-ADMIN, BACKLOG.md:2218, e E4D-PROJECAO-UM-ESCRITOR, BACKLOG.md:2414. | — | não |
-| 2223 | CADERNO-DE-CORTES-2011 | FEITA | Entrega e publicação integral registradas em RELATO.md:11421,11607–11608. | — | não |
-| 2224 | CORTES-DO-CADERNO-2011-1330 | FEITA | Cinco cortes registrados em CORTES.md:646–650. | — | não |
-| 2225 | FORCA-NA-F5-E-CADEIA-2011-1340 | MORTA | Despacho pontual sucedido pela resposta 1355 em RELATO.md:11296–11297. CADEIA com baixa de 11/12 em BACKLOG.md:2115. | — | sim |
-| 2227 | CRUZA-O-PRE-MAPA | FEITA | Entrega da leitura registrada em RELATO.md:11304 e BACKLOG.md:2227. | — | não |
-| 2228 | RAIZ-DA-DISPUTA-F1-RASCUNHO | ABSORVIDA | CORTE-1450-RAIZ-F1-REABRE-A-MAIS-RECENTE, CORTES.md:651. RAIZ-DA-DISPUTA, BACKLOG.md:2605. | — | não |
-| 2230 | BRIEF-ABRE-COM-MAPAS-CONSULTADOS | FEITA | Conduta registrada em BACKLOG.md:2230 e aplicada no brief CADEIA-20-PASSO-1, RELATO.md:11165. Aplicação universal [nao verificado]. | — | não | [nao verificado]
-| 2231 | O176-DECISAO-1330 | FEITA | Decisão pelo título em app/core/esteira_vigia.py:306–318. Retirada posterior do fabricante em CORTES.md:696. | — | não |
-| 2232 | COL515-DECISAO-1330 | ABSORVIDA | VINCULO-LINHA-DO-TEMPO, BACKLOG.md:1286, e VIGENCIA-SOBREPOSTA-COL515, BACKLOG.md:1261. | — | não |
-| 2233 | E4D-F5-LINHA-FISICA-VALIDACAO | ABSORVIDA | E4D-PROJECAO-UM-ESCRITOR, BACKLOG.md:2233,2414. Escrita de validação em app/chamados/services/validacao.py:172–180. | — | não |
-| 2235 | REGENERA-TOMA-CELULA-DE-OUTRO-VINCULO | DIVIDA | app/ponto/portas/celula.py:343–357 troca escala geradora de célula existente sem julgamento do dono do dia. | sim | não |
-| 2236 | FERIADO-PREVISTO-EM-SEM-RECORTE | DIVIDA | app/escala/signals.py:137–146 e app/ponto/services/fechamento.py:2019–2025 invalidam por colaborador sem recorte de competência exportada. | sim | não |
-| 2237 | GRADE-ATUALIZA-PELO-GIT | ABSORVIDA | GRADE-FONTE-EM-DADOS, BACKLOG.md:2395, e INVENTARIO-PELA-REGRA, BACKLOG.md:2366. | — | não |
-| 2238 | CODEX-FECHA-A-VOLTA-V1 | MORTA | V1 ficou como estudo em RELATO.md:11424. V2 aprovado em BACKLOG.md:2238. | — | não |
-| 2239 | FERIADO-NASCER-ACHADOS-V1 | DIVIDA | app/colaboradores/services/feriado_do_posto.py:209–224 ainda exclui vínculos futuros. Critérios da marca divergem em app/escala/models.py:1055–1063. | sim | não |
-| 2240 | FERIADO-NASCER-ACHADOS-V2 | DIVIDA | app/colaboradores/services/vinculo.py:1163–1177 reabre vínculo antigo sem atualizar chave. app/escala/services/vigencia_sem_trilha.py:43–47 mantém alcance amplo. | sim | não |
-| 2241 | PONTA-ACHADOS-OPUS-V4 | DIVIDA | app/ponto/services/ponta_pequena.py:83–107 aplica limite atual a evento antigo. Docstring residual em :12. | sim | não |
-| 2242 | CADEIA20-V2M-ACHADOS | MORTA | Relógio corrigido em app/ponto/services/cartorio.py:2405. Script apontado retirado pela LIMPEZA-1-1212-0850, RELATO.md:4496. | — | sim |
-| 2243 | TIPO-ITEM3-NAOBLOQ-V5C | ABSORVIDA | TIPO-NA-FONTE item 3, BACKLOG.md:2114. Resíduos da ata ainda presentes em app/escala/utils.py:2038–2047. | — | não |
-| 2245 | RAZAO-CASO-COL306 | ABSORVIDA | RAZAO-DA-SOBRA, BACKLOG.md:2244. Classe em app/escala/orfa_classe.py:63–100 e teste nominal em app/ponto/tests/test_razao_sobra_lavra.py:194–232. | — | não |
-| 2246 | CASO-LITERAL-14 | FEITA | Homologação registrada em BACKLOG.md:2246 e commits 3e765506b, aff4260b2. | — | não |
-| 2247 | ORFAS-VOLTOU | SEM PROVA | Porta em app/chamados/reconciliador.py:1890. Anexo demonstra recorte verde em 18/12, 6f9362074. Sonda de leitura das 16 perguntas, quatro células e trilha basta. Resultado nominal [nao verificado]. | — | sim |
-| 2248 | TIPO-ITEM1-DIMENSAO | FEITA | bin/leitores_de_chave.py:3–40 e bin/tests/test_leitores_de_chave.sh:154–188,303–308 cobrem as lacunas e mutantes. | — | não |
-| 2254 | LASTRO-FAIXA-SEM-DEFAULT | DIVIDA | app/ponto/precedencia.py:52–79 mantém fallback literal `atestado` para tipo desconhecido. Dossiê colhido em 12/12, conforme anexo. | sim | sim |
-| 2256 | TRIAGEM-FILA-OPUS-V6 | DIVIDA | app/templates/ponto/triagem/apto.html:124,244 conserva selfie obrigatória. app/scripts/check_a_lei_batida.py:15,21 mantém regex do gate. | não | não |
-| 2259 | C20-FIO-MUDO-FILA-CODEX | DIVIDA | app/chamados/models.py:3658–3666 ainda reaponta diretamente, existindo porta em services/fio.py:1114. | não | não |
-| 2260 | C20-FIO-MUDO-FILA-OPUS | DIVIDA | app/chamados/management/commands/disparar_perguntas_competencia.py:130–150 ainda lê relógio próprio sem `--agora`. | não | não |
-| 2261 | LEI-FIO-MUDO-B | ABSORVIDA | FIO-E0-V4-E4A-2, BACKLOG.md:2593. Varredura sem apply em app/config/crons.py:1662,2186. Fechamento registrado em 17/12. | — | sim |
-| 2264 | SAIDA-MADRUGADA-VESPERA-DSTL1-7 | ABSORVIDA | MOTOR-LE-O-TURNO, BACKLOG.md:2538, cobre dia do par, motor e DiaPago. | — | não |
-| 2265 | DIAPAGO-REALIZADO-FOLGA-FERIADO | FEITA | Pedido era medir. Medida registrada em BACKLOG.md:2265. Soma correspondente em app/ponto/services/dia_pago.py:583–600. | — | não |
-| 2266 | FOLHA-JULGA-DIA-ORFAO-COL741 | DIVIDA | app/ponto/services/fechamento.py:1045–1084 apura órfãos e services/espelho.py:1220–1226 apura fatias cobertas. Caso nominal atual [nao verificado]. | sim | não |
-| 2269 | ESPURIA-TELA-DECLARADA-X-LANCADA | DIVIDA | app/templates/ponto/espelho.html:206–210 exibe tipo, período e decisor, faltando distinção de origem e número da disputa. | não | não |
-| 2271 | ESPURIA-TELA-FERIADO-CARD | DIVIDA | app/templates/ponto/espelho.html:181 omite `dia.feriado` na condição do card, embora services/espelho.py:895 publique o campo. | não | não |
-| 2276 | CLASSE-D-FILA-OPUS-2411 | DIVIDA | app/chamados/management/commands/vigiar_fio_morto.py:81 ainda importa `_em_operacao` privado. | não | não |
-| 2283 | SELO-SEM-RELOGIO-JULGA-ARQUIVO | DIVIDA | app/core/tests/test_selo_teste_sem_relogio.py:32–35 aceita arquivo inteiro quando encontra qualquer `freeze_time`. | não | não |
-| 2286 | ESMERIL-SEM-DIA-DO-TURNO | ABSORVIDA | DIA-DA-BATIDA-JUIZ-UNICO, BACKLOG.md:1925, e MOTOR-LE-O-TURNO, BACKLOG.md:2538. Passos de dezembro registrados nessas linhas. | — | sim |
-| 2289 | PUSH-PRESO-14 | MORTA | Despacho pontual para push daquele marco, BACKLOG.md:2289. Estado remoto [nao verificado]. | — | não | [nao verificado]
-| 2292 | ESMERIL-V2-PLACAR-DADO-GERADO | DIVIDA | app/core/espelho_verdade.py:61,94,181 conserva medidas literais no código. | não | não |
-| 2293 | ESMERIL-SEM-POLITICA (SILENCIADO-ATE-E-PRAZO) | DIVIDA | Relógio duplicado em app/chamados/services/verbos.py:48–51 e services/painel.py:190. Parâmetros sem consumo em services/juizes_do_dia.py:75–100. | não | não |
-| 2296 | BO-[nome]-0611 | ABSORVIDA | BO-[nome]-0611-V2, BACKLOG.md:2297, substitui o quadro anterior. | — | não |
-| 2306 | LEI-AKITA-POR-COMMIT | DIVIDA | bin/tests/test_lei_akita.sh:442–448 aceita commit sem linha LEI-AKITA. bin/commit_msg.sh:43 usa esse juiz. | não | não |
-| 2307 | COTA-JSON-VOLTA | FEITA | Escrita atômica em bin/statusline_cota.py:49–54. Chamador em .claude/settings.json:74–76. | — | não |
-| 2308 | COL451-VIGIA-X-ATO-DO-DIA | SEM PROVA | Sonda dos três dias pelas funções de app/chamados/management/commands/backfill_fio_morto_e4b.py:85–123 e app/chamados/services/vigia_fio.py:524–534 basta. Divergência atual [nao verificado]. | — | não |
-| 2310 | FURO-COM-ABONO-NO-MESMO-DIA | SEM PROVA | Sonda de leitura de 31/10 com cobertura integral/parcial e `datas_falta` do motor basta. Sítios app/ponto/services/fechamento.py:1141–1145 e app/ponto/supra_juiz.py:330. Causa nominal [nao verificado]. | — | não |
-| 2311 | ABONO-LE-O-CATALOGO | DIVIDA | app/escala/utils.py:1337–1345 e app/ponto/services/dia_pago.py:423–431 somam ausência como abono. Catálogo manda SUPRIME em app/ponto/catalogo/ausencias.py:92–93. | sim | não |
-| 2317 | R1-NOTURNO-DOIS-CASOS | ABSORVIDA | ORACULO-E6-43-DEFEITOS recebeu dono propagado em BACKLOG.md:2004, com aposentadoria em :2904–2905. MOTOR-LE-O-TURNO-DIA-DO-PAR recebe `_vespera`, BACKLOG.md:2132. | — | sim |
-| 2318 | VIGIA-DISCO | FEITA | Commits c335fc504 e 2bdf699ce. Implementação em bin/disco_estado.py:44–46, bin/relato.sh:48–50 e bin/gerar_estado.py:302. | — | não |
-| 2319 | FAXINA-E-N4 | FEITA | Teto quatro em bin/codex_admissao.py:51–55, bin/codex_vagas.conf:1 e selo bin/tests/test_teto_construtores_fonte_unica.sh:63–65. Faxina registrada em RELATO.md:10333. Rajada real [nao verificado]. | — | não |
-| 2320 | PORTAO-MEDE-A-PRODUCAO | ABSORVIDA | N4-CONTRATO-V2, BACKLOG.md:1997, que redefine o portão pela saúde do cliente. bin/codex_pergunta.sh:712–732. | — | não |
-| 2321 | COMBOIO-INSTRUMENTO | MORTA | Comboio pontual de 26/11, com prazo às 23h, BACKLOG.md:2321. Ordem posterior em :1997,2001. | — | não |
-| 2323 | CODEX-PUXA-PAR-E-RED-E4D | ABSORVIDA | E4D-CONTRATO-ROTA-B, BACKLOG.md:841 e RELATO.md:10516. PAR-PELO-TURNO posteriormente encerrada em BACKLOG.md:2165. | — | não |
-| 2324 | CODEX-3-JA | FEITA | Commit f69a1cebf implementou três vagas. Configuração posteriormente ampliada em bin/codex_vagas.conf:1. | — | não |
-| 2325 | VAGA-NUNCA-OCIOSA | DIVIDA | Conduta em CLAUDE.md:260. bin/codex_vagas_estado.py:22–64 publica aberturas, faltando minutos ociosos. Despacho posterior em RELATO.md:7371. | não | sim |
-| 2326 | B4-CODEX-VIRA-AVISO | ABSORVIDA | CUSTO-DE-COORDENACAO, BACKLOG.md:2447. Orçamento continua medido em bin/disjuntor.py:4802–4809. | — | não |
-| 2328 | PAUSA-INTERNA-NO-PARTIDO | DIVIDA | app/ponto/motor_calculo_v2.py:3199–3205 recorta intervalos, mas grava duração integral. BACKLOG.md:2328 registra exposição zero na comp 11 medida. | sim | não |
-| 2330 | PAR-RELAMPAGO-ACHADOS-OPUS-2611 | DIVIDA | Comentário residual em app/ponto/motor_calculo_v2.py:1241–1247. app/ponto/turnos.py:3170–3184 reapresenta uma batida por vez. Trava permanece em app/folha/export.py:599–618 e views.py:135,183. | sim | não |
-| 2333 | FERIADO-UM-JUIZ | FEITA | Juízo em app/ponto/motor_calculo_v2.py:1017–1037, partição em app/ponto/calculador/regras.py:397–455 e folha em services/fechamento.py:1223–1245. | — | não |
-| 2336 | CCM-AUTO-REVERT-ABORT | FEITA | app/core/esteira_vigia.py:1331–1334 executa `git revert --abort` quando o revert falha. | — | não |
-| 2337 | PISTA3-NA-ESTEIRA | FEITA | Pouso d7c36fda1, 03/12. Seleção por host e vaga em bin/suite.sh:552–607. | — | sim |
-| 2338 | ROTA-PISTA-PRIMEIRO | FEITA | Pouso e4dc3c948, 04/12. Rota e certificação em bin/suite.sh:552–607,790–797. Medida posterior em 535c444d3. | — | sim |
-| 2339 | ACORDA-LIGA | FEITA | bin/acorda.py:215–245 dispara e registra cadeia. bin/rc_sem_colher.py:406–411,630–677 reconhece consumido e trava satisfeita. Efeito posterior registrado em BACKLOG.md:2546. | — | sim |
-| 2340 | ROTA-E-COLHEITA | MORTA | Despacho pontual de 03/12, BACKLOG.md:2340. Rota posteriormente pousada em e4dc3c948. | — | sim |
-| 2341 | PISTA2-JA | MORTA | Conduta temporária até a rota, BACKLOG.md:2341. Fechada em 8b07c8ea2, 03/12. | — | sim |
-| 2342 | DESENHO-SEIS | FEITA | Decisões escritas em PROMPTS.md:3435. Item 3 sucedido pelo corte de CORTES.md:688. | — | sim |
-| 2343 | ESPELHO-ONLINE | FEITA | Corte registrado e aplicações publicadas em CORTES.md:688, commits 54f9b267e, c45e9d33a, 315a4a194. | — | sim |
-| 2344 | ACORDA-NO-CRON | SEM PROVA | Registro de conferência em BACKLOG.md:2344 e RELATO.md:6411. Crontab vigente [nao verificado]. Sonda de leitura do agendamento basta. | — | sim |
-| 2346 | SELOS-VERMELHOS-DA-BASE | ABSORVIDA | SELOS-DE-HOST-VERMELHOS-NO-MAIN, BACKLOG.md:1195, e SELOS-DE-HOST-SALDO-M10, BACKLOG.md:3336. | — | sim |
-| 2347 | CODEX-4-VAGAS | ABSORVIDA | FAXINA-E-N4, BACKLOG.md:2319. Teto e configuração atuais em bin/codex_admissao.py:54 e bin/codex_vagas.conf:1. | — | não |
-| 2350 | E1C-LIMITE-COMERCIAL | DIVIDA | app/ponto/motor_calculo_v2.py:3676–3699 ainda calcula limite pelos marcos com fallback de 480 minutos. | sim | não |
-| 2356 | FOLGA-TRAB-COMERCIAL-PREVISTO-0 | FEITA | Pagamento da FT soma o trabalhado integral em app/ponto/motor_calculo_v2.py:320–321 e services/fechamento.py:1243–1245. Caso comercial coberto na bateria em app/ponto/tests/test_o280_bateria_da_lei.py:4624–4651. | — | não |
-
-### Contagem
-
-| Balde | Quantidade |
-|---|---:|
-| FEITA | 25 |
-| ABSORVIDA | 24 |
-| DIVIDA — dinheiro | 18 |
-| DIVIDA — demais | 19 |
-| MORTA | 8 |
-| SEM PROVA | 5 |
-| **TOTAL** | **99** |
-
-Contagem das 99 linhas classificadas acima, correspondentes ao recorte de BACKLOG.md:2180–2356.
-
-### Dívidas — dinheiro primeiro
-
-**18 dívidas de dinheiro**
-
-1. **CDV-D3-SAVE-INTEGRAL** — restringir campos gravados ou recarregar a instância sob trava. app/colaboradores/services/colaborador.py:152.
-2. **[nome]-PRECEDENCIA-FERIADO-EDITADA** — fazer a precedência respeitar o dia editado. app/ponto/precedencia.py:358.
-3. **[nome]-VIEW-EMPRESAS-VISIVEIS** — conferir a empresa autorizada antes de editar o feriado. app/ponto/views.py:3702.
-4. **[nome]-BOTAO-EM-FOLGA-DA-ESCALA** — distinguir feriado de folga própria antes de permitir conversão. app/colaboradores/services/calendario.py:871.
-5. **FERIADO-VINCULO-CHAVE-PELA-TELA** — ligar a tela ao escritor da chave, mediante corte previsto. app/colaboradores/views.py:428.
-6. **FERIADO-MARCA-DO-POSTO-NO-POST** — integrar marca e trilha ao formulário do posto. app/colaboradores/views.py:898.
-7. **P4-SYNC-FERIADO** — serializar sincronização com a ordem de travas definida. app/colaboradores/management/commands/sincronizar_feriado_admin.py:45.
-8. **REGENERA-TOMA-CELULA-DE-OUTRO-VINCULO** — consultar o dono do dia antes de trocar vínculo gerador. app/ponto/portas/celula.py:343.
-9. **FERIADO-PREVISTO-EM-SEM-RECORTE** — limitar invalidação às competências elegíveis. app/ponto/services/fechamento.py:2019.
-10. **FERIADO-NASCER-ACHADOS-V1** — alinhar alcance temporal e critérios da marca. app/colaboradores/services/feriado_do_posto.py:209.
-11. **FERIADO-NASCER-ACHADOS-V2** — respeitar a marca na reativação e restringir a busca de trilha. app/colaboradores/services/vinculo.py:1163.
-12. **PONTA-ACHADOS-OPUS-V4** — resolver aplicação retroativa do limite de cadastro. app/ponto/services/ponta_pequena.py:83.
-13. **LASTRO-FAIXA-SEM-DEFAULT** — dar faixa explícita aos tipos ativos e recusar tipo desconhecido. app/ponto/precedencia.py:52.
-14. **FOLHA-JULGA-DIA-ORFAO-COL741** — unificar o julgamento de dias órfãos entre folha e espelho. app/ponto/services/fechamento.py:1045.
-15. **ABONO-LE-O-CATALOGO** — consultar o efeito do catálogo antes de somar abonos. app/ponto/services/dia_pago.py:423.
-16. **PAUSA-INTERNA-NO-PARTIDO** — descontar pausa interna do realizado. app/ponto/motor_calculo_v2.py:3205.
-17. **PAR-RELAMPAGO-ACHADOS-OPUS-2611** — permitir julgar conjuntamente as duas 
-
-[truncado em 20000 de 22753 caracteres]
-
-_4424 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4427 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

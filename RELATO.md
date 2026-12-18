@@ -1,4 +1,4 @@
-PAREI: ! LIMPEZA-3-ORIGEM-1212-2010 | espera Ronald -- (18/12 17:39) apagar 494 copias de trabalho ja sem uso (45,85 GiB), lista em logs/LIMPEZA-3-ORIGEM-1212-2010/seco4; cada copia repete a guarda na hora do ato. Nenhuma outra obra espera por isto.
+PAREI: ! LIMPEZA-3-ORIGEM-1212-2010 | RESPONDIDA por Ronald (17:56, ATO-DAS-COPIAS-WT-1812-1756) -- apagar as 494 da lista seco4; fica a vetada pela guarda e a que tem commit fora de branch e da main
 PAREI: censo-AVISO-ABONO-EM-DIA-TRABALHADO | RESPONDIDA por brief corrigido (18/12 17:25, a linha de perguntas de lei foi separada do resto)
 AVISO: DISCO-VIGIA / em 81%, volume do Postgres de prod em 81% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 81% antes, 81% depois; detalhe na secao Disco do ESTADO
 
@@ -10330,6 +10330,10 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 17:58 LIMPEZA-3-ORIGEM-1212-2010: ! do Ronald recebido; conferencia das 494 no ar com o veto novo (commit fora de todo branch fica) e o veto de citada refeito; o apagar vem depois dela
+- 17:55 colhido MOTOR-LE-O-TURNO laco_n1e/r.rc (17:53 rc=0): DECIDIDO PELA LEI L-085, L-123 e LEI-AKITA 9: redesenhar | contestavel. O fechamento autorizado so se materializa depois que os pares seguintes foram julgados; _vespera nao ganha excecao. O dinheiro se prova por DIFF de frota nas comps 10, 11 e 12, sem aumento residual de HE paga sem decisao. 0 perguntas de lei.
+- 17:55 colhido MOTOR-LE-O-TURNO selos_n1e/r.rc (17:50 rc=0): selos de host verdes na n1e.
+- 17:55 DESPACHO MOTOR-LE-O-TURNO: construtor_n1f -> Codex construtor | medida_n1f (pertenca e HE sem decisao, main x candidata) -> Codex leitura
 - 17:52 colhido UI-SETAS-CLASSE verif_s13/r.rc (17:50 rc=0): os 4 bloqueios anteriores fecharam; 1 novo, procedente: em Exportar, trocar a empresa deixa na tela o Raio-X da anterior. 7 itens de fila. DESPACHO UI-SETAS-CLASSE: construtor_s14 -> Codex construtor.
 - 17:52 colhido AUDITA-REGISTROS semprova_s1/r.rc (17:51 rc=0): 9 decididas, 8 por sonda, 15 seguem sem prova. Os seis lotes e as duas segundas passadas estao colhidos; falta rodar as sondas e consolidar.
 - 17:51 colhido ESTOQUE-PARADO-1812-1700 r.rc (17:48 rc=0): verde, 0 perguntas de lei, recibo gravado. O destino do aviso do assistente de escala e a INTERVALO-FILA-DO-OPUS; os casos achados vao ao dossie dela. BACKLOG so depois do resumo da AUDITA-REGISTROS.
