@@ -1,7 +1,178 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 01:26** · publicado em **18/12/2026 01:29** (UTC-3)
+> Ultima resposta processada: **18/12/2026 01:38** · publicado em **18/12/2026 01:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 01:38 · sessao 95c79d9c36af · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: achado | proximo: cadeia t7 | onde: app/ponto/turnos.py:1075
+
+### Entrega
+
+[Diff completo da t7](recorte/t7.patch) · [Comandos e resultados](recorte/execucao.txt) · [Patches dos seis mutantes](recorte/mutantes/)
+
+- O68b e O95 fecham pelo mesmo `_mk` do laço e consultam os marcos do dia definitivo. `app/ponto/turnos.py:1075`, `:1163`.
+- A consulta à véspera exclui o próprio turno aberto. A guarda dos demais turnos foi preservada e recebeu teste específico. `app/ponto/turnos.py:1269`, `app/ponto/tests/test_teto_vira_aviso.py:146`.
+- Nenhuma expectativa anterior foi invertida nesta volta. Foram retirados dois registros obsoletos da catraca de data civil. `app/recorte/t7.patch:261`.
+
+### RED e GREEN
+
+A execução isolada utilizou os métodos reais dos testes e adaptadores para as dependências Django indisponíveis. Os comandos completos estão em `app/recorte/execucao.txt:7` e `:62`.
+
+| Caso | T6 | T7 |
+|---|---|---|
+| O95, 13h e 11h | FAIL | OK |
+| O68b, 13h e 11h | FAIL | OK |
+| Ambos, 09h30 | OK | OK |
+| Dia definitivo sem teto | FAIL | OK |
+
+`app/ponto/tests/test_teto_vira_aviso.py:100`, `:121`, `:169`.
+
+- **RED isolado:** 7 testes, 8 falhas de asserção, zero ERROR. `app/recorte/execucao.txt:56`.
+- **GREEN isolado:** 95 testes, OK. `app/recorte/execucao.txt:111`.
+- **RED Django:** bloqueado pela ausência de `django.test`. Execução oficial e identidade independente do HEAD [nao verificado]. `app/recorte/execucao.txt:2`.
+
+### Prova da véspera ocupada
+
+Com E às 00h, E às 02h e S às 05h42, a primeira entrada ocupa D em aberto. O segundo par pertence a D+1. Apagar a guarda de ocupação por turno aberto faria o segundo par herdar D. `app/ponto/tests/test_teto_vira_aviso.py:146`, `app/ponto/turnos.py:1278`.
+
+A mutação específica seria substituir `t.saida is None or ...` por `t.saida is not None and ...`. Execução [nao verificado].
+
+### Mutantes para a cadeia final
+
+Os seis patches passaram em `git apply --check`. A execução individual fica para a cadeia final, conforme x_1. `app/recorte/execucao.txt:113`.
+
+**(a) Retenção do dia provisório.** Caem os testes O95 e O68b em `app/ponto/tests/test_teto_vira_aviso.py:100`, `:121`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1071,8 +1071,8 @@
+             _declara_degenerado(t.entrada, _sai)
+             i += 1
+             continue
+-        cur = {"entrada": t.entrada, "batidas": tuple(t.batidas) + tuple(o.batidas)}
+-        fechado = _mk(cur, _sai, vespera(cur, turnos_atuais=out, excluir=t), cont_max_s)
++        fechado = t._replace(saida=_sai, batidas=tuple(t.batidas) + tuple(o.batidas),
++                             aberto=False, cross_meianoite=data_local(_sai.timestamp) != t.data_turno)
+         marcos = (marcos_por_dia or {}).get(fechado.data_turno)
+         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
+         # A recusa já decidida na absorção conserva a guarda anterior para essa candidata.
+@@ -1159,8 +1159,8 @@
+         if _par_degenerado(dur_s):
+             _declara_degenerado(t.entrada, _last)
+             continue
+-        cur = {"entrada": t.entrada, "batidas": t.batidas}
+-        fechado = _mk(cur, _last, vespera(cur, turnos_atuais=out, excluir=t), cont_max_s)
++        fechado = t._replace(saida=_last, aberto=False,
++                             cross_meianoite=data_local(_last.timestamp) != t.data_turno)
+         marcos = (marcos_por_dia or {}).get(fechado.data_turno)
+         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
+         if _excede_envelope_de_fecho(dur_s) or (not do_dia and dur_s > teto_s):
+```
+
+**(b) Supressão da L-084.** Deve cair `test_C_L084_duas_pontas_longe_fecha_e_nao_entra`. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:56`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -183,8 +183,7 @@
+ 
+     # L-084: o cadastro não descreve o dia quando as duas pontas se afastam.
+     limite = MotorBase.CADASTRO_NAO_DESCREVE_MIN
+-    if (_dist_marco(entrada.timestamp, [marcos[0]]) > limite
+-            and _dist_marco(saida.timestamp, [marcos[1]]) > limite):
++    if False:
+         return
+     saida._excesso_do_teto = (entrada, marcos, teto_s, dur_s)
+ 
+```
+
+**(c) Supressão da recusa pela absorção.** Deve cair `test_G_teto_da_absorcao_nao_declara`. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:98`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1076,7 +1076,7 @@
+         marcos = (marcos_por_dia or {}).get(fechado.data_turno)
+         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
+         # A recusa já decidida na absorção conserva a guarda anterior para essa candidata.
+-        recusada_na_absorcao = (id(t.entrada), id(_sai)) in separadas_na_absorcao
++        recusada_na_absorcao = False
+         if _excede_envelope_de_fecho(dur_s) or ((not do_dia or recusada_na_absorcao) and dur_s > teto_s):
+             i += 1
+             continue
+```
+
+**(d) Supressão do limite subsidiário.** Devem cair os testes de 15 h sem teto, com controles de 12 h. `app/ponto/tests/test_teto_vira_aviso.py:156`, `:169`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1077,7 +1077,7 @@
+         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
+         # A recusa já decidida na absorção conserva a guarda anterior para essa candidata.
+         recusada_na_absorcao = (id(t.entrada), id(_sai)) in separadas_na_absorcao
+-        if _excede_envelope_de_fecho(dur_s) or ((not do_dia or recusada_na_absorcao) and dur_s > teto_s):
++        if _excede_envelope_de_fecho(dur_s) or (recusada_na_absorcao and dur_s > teto_s):
+             i += 1
+             continue
+         out[i] = fechado
+@@ -1163,7 +1163,7 @@
+         fechado = _mk(cur, _last, vespera(cur, turnos_atuais=out, excluir=t), cont_max_s)
+         marcos = (marcos_por_dia or {}).get(fechado.data_turno)
+         teto_s, do_dia = _teto_da_jornada(marcos, cont_max_s)
+-        if _excede_envelope_de_fecho(dur_s) or (not do_dia and dur_s > teto_s):
++        if _excede_envelope_de_fecho(dur_s):
+             continue
+         out[i] = fechado
+     return out
+```
+
+**(e) Igualdade indevidamente carimbada.** Deve cair o teste de 732 minutos, cujo controle de 733 minutos recebe aviso. `app/ponto/tests/test_teto_vira_aviso.py:193`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -177,7 +177,7 @@
+     marcos = (marcos_por_dia or {}).get(turno.data_turno)
+     teto_s, do_dia = _teto_da_jornada(marcos, ENVELOPE_FECHO_SEGUNDOS)
+     dur_s = (saida.timestamp - entrada.timestamp).total_seconds()
+-    if not do_dia or dur_s <= teto_s:
++    if not do_dia or dur_s < teto_s:
+         return
+     from ponto.motor_calculo_v2 import MotorBase
+ 
+```
+
+**(f) Supressão da deduplicação.** Deve cair o teste que exige uma única publicação para `[turno, turno]`. `app/ponto/tests/test_teto_vira_aviso.py:201`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -195,7 +195,7 @@
+         pk = getattr(b, 'pk', None)
+         return ('pk', pk) if pk is not None else ('id', id(b))
+ 
+-    out, vistos = [], set()
++    out = []
+     for t in turnos:
+         if t.aberto or t.entrada is None or t.saida is None:
+             continue
+@@ -204,9 +204,8 @@
+             continue
+         entrada, marcos, teto_s, vao_s = carimbo
+         par = (_k(t.entrada), _k(t.saida))
+-        if _k(entrada) != par[0] or par in vistos:
++        if _k(entrada) != par[0]:
+             continue
+-        vistos.add(par)
+         out.append({'data_turno': t.data_turno, 'entrada': t.entrada, 'saida': t.saida,
+                     'hi': marcos[0], 'hf': marcos[1],
+                     'teto_min': int(teto_s // 60), 'vao_min': int(vao_s // 60)})
+```
+
+**Pendente da cadeia t7:** RED-CERTO no ambiente Django e execução dos seis mutantes [nao verificado].
 
 ## 18/12 01:26 · sessao 3cfb8881b98b · MOTOR-LE-O-TURNO · verificador · origem=Code
 
@@ -1763,12 +1934,4 @@ A próxima medida precisa identificar a origem da conexão, correlacionar ambos 
 
 As referências de `decomp_c4.py` foram contadas a partir do texto fornecido e ancoradas na linha 2493 registrada no anexo. Não houve escrita em arquivos.
 
-## 17/12 23:51 · sessao 0ccfa8e6471d · - · - · origem=Ronald (tmux)
-
-- A porta `registrar_batida` executa a criação ORM e o agendamento mensal sequencialmente. O cartório roda síncrono no `post_save`, e o mensal usa `on_commit`, cujo callback chama o recálculo diretamente. (`app/ponto/registro_batida.py:222-230,254-262`, `app/ponto/signals.py:97-114,167-171`, `app/ponto/services/fechamento.py:2178-2216`)
-- Os dois caminhos adquirem Empresa → Colaborador usando `transaction.atomic()` na conexão corrente. As sentinelas são registros nessa própria fila transacional. (`app/ponto/services/cartorio.py:1064-1091`, `app/ponto/services/fechamento.py:2243-2263`, `app/folha/export.py:599-627`, `app/chamados/models.py:3196-3203`)
-- O `atomic(using=...)` dos signals condiciona-se a uma conexão previamente em atomic, e o signal da batida deixa esse argumento no padrão `None`. `threading.local()` do cartório guarda contexto local. A configuração SaaS tem somente `default`, cujo banco é substituído pela sombra. (`app/ponto/signals.py:97-114,167-171`, `app/ponto/services/cartorio.py:34-37`, `app/config/settings/saas.py:83-93`, `app/config/settings/sombra.py:47-51`)
-- Há subprocesso em `fechamento.py` para trancar período, acionado pela view administrativa, sem caminho encontrado a partir da batida. (`app/ponto/services/fechamento.py:1706,1725-1734`, `app/chamados/services/competencia_trancada.py:305-326`, `app/ponto/views.py:1391`)
-- A busca e leitura da pilha nomeada não encontraram abertura de outra conexão escritora. Identidade funcional do PID 810576, SQL que adquiriu a trava e correlação temporal de seus `xact_start` com cada batida permanecem [nao verificado].
-
-_4037 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4038 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
