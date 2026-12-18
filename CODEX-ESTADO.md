@@ -1,7 +1,349 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:47** · publicado em **18/12/2026 16:46** (UTC-3)
+> Ultima resposta processada: **18/12/2026 16:58** · publicado em **18/12/2026 16:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 16:58 · sessao b938bcd0e9eb · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+RESUMO: achado 3 | proximo: Code certificar REDs, suite e mutantes, depois opus | onde: app/ponto/services/justificativa.py:42
+
+## 1. Cura construída
+
+- App e web delegam a gravação para `enviar_justificativa_colaborador`. (`app/api/views.py:1941`, `app/ponto/views.py:1639`)
+- O serviço adquire as travas na ordem comum, verifica o vínculo, seleciona a cobrança pelo `dia_do_fato`, relê a pendente sob trava e grava os campos autorizados. (`app/ponto/services/justificativa.py:66`, `:84`, `:128`, `:158`)
+- O envelope `justificativa_colab` inclui o dia no lookup. A falha de apontamento provoca rollback integral. (`app/ponto/services/justificativa.py:108`, `:170`)
+- O formulário oferece os dias das cobranças vivas, eliminando a opção duplicada quando existe entrada disponível. (`app/ponto/views.py:1585`, `:1610`)
+- Os dois ícones Justificar levam a `ponto:abrir_justificativa`. (`app/templates/core/dashboard_colaborador.html:97`, `app/templates/core/dashboard_colaborador_v2.html:82`)
+
+**LEI-AKITA:** origem em `ponto/services/justificativa.py:42`, testemunhas em `:16` e `:29`, padrão Single Writer Principle, zero juízes novos.
+
+## 2. RED-CERTO
+
+Os casos iniciais foram escritos antes da cura. A cobertura do formulário vazio e da opção duplicada foi complementada posteriormente. A execução da BASE com banco e a morte dos mutantes permanecem [nao verificado].
+
+| Caso | RED esperado na BASE, por inspeção | Selo |
+|---|---|---|
+| R1 | Falha. O `save()` integral sobrescreve a decisão intercalada. A leitura também carece da trava na J. | `test_envio_justificativa_unico.py:278`, `:304` |
+| R2 | Falha. O envelope de A absorve a tentativa de B, pois a data está somente nos defaults. | `test_envio_justificativa_unico.py:107` |
+| R3 | Falha na complementação pela web, que recusa a ausência de cobrança. | `test_envio_justificativa_unico.py:117` |
+| R4 | Falha. O app confirma o envio mesmo quando o apontamento falha. | `test_envio_justificativa_unico.py:128`, `:136` |
+| R5 | Falha. A web exclui a cobrança única sem célula, embora seu dia seja identificável. | `test_envio_justificativa_unico.py:143` |
+| R6 | Falha. A web recusa por dia ou grava sem chamado quando há entrada selecionada. | `test_envio_justificativa_unico.py:158`, `:168` |
+| R7 | Falha na mensagem da web, que carece da guarda explícita do vínculo encerrado. | `test_envio_justificativa_unico.py:177` |
+| R8 | Controle esperado verde na BASE. Preserva a recusa da ambiguidade. | `test_envio_justificativa_unico.py:185` | [nao verificado]
+| R9 | Controle esperado verde na BASE. Preserva o dia inicial do noturno. | `test_envio_justificativa_unico.py:196` | [nao verificado]
+| R10 | Falha. A cobrança antiga sem pendente leva à abertura genérica de chamado. | `test_envio_justificativa_unico.py:210`, `:219` |
+| R11 | Falha. Ambos os destinos antigos são `chamados:abrir`. | `test_envio_justificativa_unico.py:236` |
+| R12 | Falha. As duas views contêm escritores diretos. | `test_envio_justificativa_unico.py:246` |
+| R13 | Controles existentes das guardas de entrada, saída e origem. | `test_justificativa_entrada_c13.py:223`, `test_justificativa_celula_c14.py:72`, `test_justificativa_sem_pk_c15.py:85` |
+
+R1 utiliza outra conexão ao banco para gravar a rejeição entre as leituras. A prova da trava exige que `SELECT FOR UPDATE NOWAIT` da segunda conexão receba SQLSTATE `55P03` antes do `save`. (`app/ponto/tests/test_envio_justificativa_unico.py:266`, `:289`, `:310`)
+
+## 3. Respostas alteradas
+
+| Situação | Antes | Depois |
+|---|---|---|
+| Web sem cobrança | “Não há uma cobrança de turno com célula vinculada para esse dia.” | Envelope do dia e aviso de envio bem-sucedido. |
+| Web com entrada, sem cobrança | Sucesso com J sem chamado | Sucesso com envelope e dois ponteiros. |
+| Falha no apontamento pelo app | HTTP 200, `status=ok` | HTTP 400, “Não foi possível vincular a cobrança a esta justificativa.” |
+| Decisão intercalada | Possível confirmação indevida de envio | App HTTP 409 e web com aviso de erro, “Esta justificativa já foi decidida.” |
+| Vínculo encerrado pela web | Comportamento dependente da presença de cobrança | “Não foi possível abrir o atendimento. O vínculo foi encerrado.” |
+| Origem divergente pelo app ou pela web com entrada selecionada | Possível sucesso com ponteiros divergentes | “A justificativa pendente já pertence a outra cobrança.” App HTTP 400. |
+| Recusa do nascimento do envelope pela web | Recusa anterior por ausência de cobrança ou envio sem chamado | “Não foi possível abrir o atendimento para esta justificativa.” |
+| `IntegrityError` pelo app | Exceção sem tradução local | HTTP 400, “Não foi possível vincular a entrada à justificativa. Verifique as solicitações do turno.” |
+| Web com duas cobranças, sendo uma sem célula | Possível seleção da cobrança com célula | Recusa de ambiguidade com o texto existente. |
+| Formulário sem dias | “Nenhum turno em aberto encontrado.” | “Nenhum turno em aberto ou dia com cobrança encontrado.” e link Abrir chamado. |
+
+Fontes da BASE: `app/api/views.py:1944-1994`, `app/ponto/views.py:1657-1736`. Fontes da cura: `app/ponto/services/justificativa.py:67-177`, `app/api/views.py:1945`, `app/ponto/views.py:1643`, `app/templates/ponto/justificativa_form.html:17-21`.
+
+O GET de quem possui cobrança viva e nenhuma pendente passa a renderizar o formulário, anteriormente redirecionado para `chamados:abrir`. (`app/ponto/views.py:1585-1588`)
+
+**D10:** acrescentado ao formulário por dia o valor `esqueci`, já utilizado como padrão pela view. A seleção das autorizações especiais conserva as condições existentes para exigir saída. (`app/templates/ponto/justificativa_form.html:44-54`, `:89-92`, `app/ponto/views.py:1622`)
+
+## 4. Consultas adicionais
+
+Contagem estrutural por leitura do código, com totais efetivos em banco [nao verificado].
+
+| Caminho | Acréscimo estrutural |
+|---|---|
+| Envio pelo app | Dois SELECTs de trava, para disputas e chamados vivos. |
+| Envio pela web | Os mesmos dois SELECTs e a releitura do cadastro sob a trava. |
+| Resposta a J pendente | Um SELECT FOR UPDATE adicional. |
+| Apontamento recusado | Uma releitura do ponteiro antes de decidir o rollback. |
+| Envelope pelo app | O filtro de data entra no SELECT existente. |
+| Envelope pela web | Passa pelo gate existente. Na recuperação, consulta do envelope e trava reentrante do colaborador. No nascimento, também busca agrupamento, célula e `get_or_create`. |
+| GET com cobrança viva | Uma consulta das cobranças, dispensando o `exists()` de pendente. |
+| GET sem cobrança viva | Uma consulta adicional das cobranças. |
+
+Referências: `app/chamados/models.py:3299-3335`, `:1005-1070`, `:1325-1343`, `app/chamados/services/trava_do_colaborador.py:115-140`, `app/ponto/services/justificativa.py:23`, `:66`, `:128`, `:172`, `app/ponto/views.py:1585-1588`.
+
+Os degraus adicionais de `dia_do_fato`, os signals e o custo integral do nascimento dependem dos dados encontrados. (`app/chamados/juizes.py:90-174`, `app/ponto/signals.py:197-205`)
+
+## 5. Selos AST ajustados
+
+- C10 passa a executar o serviço extraído ao verificar a entrada vinculada. (`app/ponto/tests/test_dia_batida_leitores_c10.py:317`)
+- C13 fornece os dublês do gate de nascimento e executa o escritor real extraído por AST. (`app/ponto/tests/test_justificativa_entrada_c13.py:67`, `:142`)
+- C14 reescreve o antigo `test_RED_celula_ligada_aceita_dia_sem_pk_e_recusa_chave_crua_ou_pk_forjada`. O dia sem cobrança passa a receber seu envelope, preservando a cobrança do dia soberano da célula. (`app/ponto/tests/test_justificativa_celula_c14.py:45`)
+- O teste do app extrai `enviar_justificativa_colaborador` e verifica a seleção pelo juiz existente. (`app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:141`)
+
+**Verificação realizada:** 28 testes AST/sem banco passaram nos quatro módulos citados. A análise sintática dos oito arquivos Python entregues também passou. [nao verificado]
+
+Certificação da BASE, do banco, dos mutantes e da suite Django: [nao verificado]. [nao verificado]
+
+## 6. Mutantes solicitados
+
+Patches independentes, com três linhas de contexto e caminhos relativos à raiz da cópia. Aplicabilidade efetivamente testada e morte dos mutantes [nao verificado].
+
+### m_save_integral
+
+Retira a releitura travada e restaura a gravação integral. Espera-se RED em R1. (`app/ponto/tests/test_envio_justificativa_unico.py:278`, `:304`)
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -125,12 +125,6 @@
+                 colaborador=colaborador, data_turno=data_turno, status='pendente',
+             ).order_by('id').first()
+             if j is not None:
+-                j = Justificativa.objects.select_for_update().filter(
+-                    pk=j.pk, colaborador=colaborador, data_turno=data_turno, status='pendente',
+-                ).first()
+-                if j is None:
+-                    transaction.set_rollback(True)
+-                    return None, 'decidida', 'Esta justificativa já foi decidida.'
+                 if j.chamado_origem_id not in (None, chamado_turno.pk):
+                     transaction.set_rollback(True)
+                     return None, 'origem_divergente', 'A justificativa pendente já pertence a outra cobrança.'
+@@ -155,7 +149,7 @@
+                 if j.chamado_origem_id is None:
+                     j.chamado_origem = chamado_turno
+                     campos.append('chamado_origem')
+-                j.save(update_fields=campos)
++                j.save()
+             else:
+                 j = Justificativa.objects.create(
+                     colaborador=colaborador,
+```
+
+### m_envelope_sem_dia
+
+Retira a identidade do dia no lookup. Espera-se RED em R2. (`app/ponto/tests/test_envio_justificativa_unico.py:107`)
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -105,7 +105,6 @@
+                     categoria='justificativa',
+                     modulo_origem='justificativa_colab',
+                     status_local__in=VIVOS,
+-                    contexto_json__data_turno=data_turno.isoformat(),
+                     defaults={
+                         'assunto': f'Justificativa — {colaborador.nome}',
+                         'titulo': f'Justificativa — {colaborador.nome}',
+```
+
+### m_apontamento_calado
+
+Ignora a recusa da porta de apontamento. Espera-se RED em R4. (`app/ponto/tests/test_envio_justificativa_unico.py:128`, `:136`)
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -168,11 +168,7 @@
+                     chamado_origem=chamado_turno,
+                 )
+             if chamado_turno.justificativa_relacionada_id != j.pk:
+-                if not _vinc.apontar_justificativa(chamado_turno, j):
+-                    chamado_turno.refresh_from_db(fields=['justificativa_relacionada'])
+-                    if chamado_turno.justificativa_relacionada_id != j.pk:
+-                        transaction.set_rollback(True)
+-                        return None, 'vinculo_incompleto', 'Não foi possível vincular a cobrança a esta justificativa.'
++                _vinc.apontar_justificativa(chamado_turno, j)
+     except IntegrityError:
+         return None, 'integridade', 'Não foi possível vincular a entrada à justificativa. Verifique as solicitações do turno.'
+     return j, None, None
+```
+
+### m_web_sem_envelope
+
+Restaura a recusa da web sem cobrança. Espera-se RED em R3, R6 e no C14 reescrito. (`app/ponto/tests/test_envio_justificativa_unico.py:117`, `:158`, `:168`, `app/ponto/tests/test_justificativa_celula_c14.py:45`)
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -100,6 +100,8 @@
+                 batida_entrada, = entradas
+ 
+             if chamado_turno is None:
++                if porta == 'justificativa_web':
++                    return None, 'envelope_recusado', 'Não há uma cobrança de turno com célula vinculada para esse dia.'
+                 chamado_turno, _ = ChamadoColaborador.abrir(
+                     colaborador=colaborador,
+                     categoria='justificativa',
+```
+
+### m_form_so_48h
+
+Retira os dias das cobranças do percurso GET. Espera-se RED em R10. (`app/ponto/tests/test_envio_justificativa_unico.py:210`)
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -1582,7 +1582,7 @@
+         from .models import Justificativa as _J_pu
+         from ponto.services.justificativa import dias_de_cobranca_da_justificativa
+ 
+-        dias_cobranca = dias_de_cobranca_da_justificativa(colaborador)
++        dias_cobranca = []
+         if not dias_cobranca and not _J_pu.objects.filter(colaborador=colaborador, status='pendente').exists():
+             return redirect('chamados:abrir')
+         return _abrir_justificativa_fluxo(request, dias_cobranca=dias_cobranca)
+@@ -1606,7 +1606,7 @@
+             if turno.aberto and turno.entrada is not None and turno.entrada.timestamp >= limite
+         ]
+         if dias_cobranca is None:
+-            dias_cobranca = dias_de_cobranca_da_justificativa(colaborador)
++            dias_cobranca = []
+         dias_com_entrada = {dia for dia, _, _ in turnos_abertos}
+         return render(request, 'ponto/justificativa_form.html', {
+             'turnos_abertos': turnos_abertos,
+```
+
+### m_icone_antigo
+
+Restaura o destino antigo em um dashboard. Espera-se RED em R11. (`app/ponto/tests/test_envio_justificativa_unico.py:236`)
+
+```diff
+--- a/app/templates/core/dashboard_colaborador.html
++++ b/app/templates/core/dashboard_colaborador.html
+@@ -94,7 +94,7 @@
+       {% endif %}
+     </a>
+ 
+-    <a href="{% url 'ponto:abrir_justificativa' %}"
++    <a href="{% url 'chamados:abrir' %}"
+        style="display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:#f8fbff;border:1px solid #dce8f5;text-decoration:none;margin-bottom:5px;">
+       <div style="width:36px;height:36px;border-radius:10px;background:#faeeda;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/></svg>
+```
+
+## 7. Mutantes complementares dos controles
+
+### m_sem_celula — R5
+
+Exclui cobranças sem célula do universo comum. (`app/ponto/tests/test_envio_justificativa_unico.py:143`)
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -23,7 +23,8 @@
+         colaborador=colaborador, modulo_origem__in=COBRANCAS_DO_TURNO, status_local__in=VIVOS,
+     ).select_related('celula').order_by('pk')
+     for chamado in chamados:
+-        yield dia_do_fato(chamado), chamado
++        if chamado.celula_id:
++            yield dia_do_fato(chamado), chamado
+ 
+ 
+ def cobranca_da_justificativa(colaborador, dia, *, entrada_selecionada=False):
+```
+
+### m_sem_recusa_desligado — R7
+
+Retira a guarda inicial de desligamento. (`app/ponto/tests/test_envio_justificativa_unico.py:177`)
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -64,8 +64,6 @@
+     try:
+         with transaction.atomic(), leitura_de_donos_do_ato(), contexto_cartorio:
+             PerguntaDisputa.trava_na_ordem(colaborador.pk, abertas_do_colaborador=True)
+-            if recusa_nascimento(colaborador.pk, porta, 'justificativa_colab'):
+-                return None, 'vinculo_encerrado', MENSAGEM_VINCULO_ENCERRADO
+ 
+             batida_entrada = None
+             if entrada_pk is not None:
+```
+
+### m_aceita_ambiguidade — R8
+
+Retira a recusa da multiplicidade. (`app/ponto/tests/test_envio_justificativa_unico.py:185`)
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -30,8 +30,6 @@
+     """Encontra a cobrança viva pelo dia do fato e aponta eventual ambiguidade."""
+     cobrancas = (chamado for dia_cobranca, chamado in _cobrancas_com_dia(colaborador) if dia_cobranca == dia)
+     chamado = next(cobrancas, None)
+-    if not entrada_selecionada and chamado is not None and next(cobrancas, None) is not None:
+-        return None, 'Há mais de uma cobrança para esse dia.'
+     return chamado, None
+ 
+ 
+```
+
+### m_dia_da_saida — R9
+
+Troca o dia canônico pelo dia civil da saída informada. (`app/ponto/tests/test_envio_justificativa_unico.py:196`)
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -79,6 +79,8 @@
+                     return None, 'entrada_invalida', 'A entrada selecionada não pertence a um turno aberto disponível. Escolha novamente.'
+                 turno = abertos[entrada_pk]
+                 data_turno, batida_entrada = turno.data_turno, turno.entrada
++                if saida_informada is not None:
++                    data_turno = saida_informada.date()
+ 
+             chamado_turno, erro_cobranca = cobranca_da_justificativa(
+                 colaborador, data_turno, entrada_selecionada=entrada_pk is not None,
+```
+
+### m_dia_duplicado — R10
+
+Reintroduz a opção por dia quando a entrada já está disponível. (`app/ponto/tests/test_envio_justificativa_unico.py:219`)
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -1610,7 +1610,7 @@
+         dias_com_entrada = {dia for dia, _, _ in turnos_abertos}
+         return render(request, 'ponto/justificativa_form.html', {
+             'turnos_abertos': turnos_abertos,
+-            'dias_cobranca': [dia for dia in dias_cobranca if dia not in dias_com_entrada],
++            'dias_cobranca': dias_cobranca,
+             'titulo_pagina': 'Justificar Ausência',
+         })
+ 
+```
+
+### m_escritor_na_view — R12
+
+Reintroduz um `save()` direto na view da API. (`app/ponto/tests/test_envio_justificativa_unico.py:246`)
+
+```diff
+--- a/app/api/views.py
++++ b/app/api/views.py
+@@ -1944,6 +1944,7 @@
+         if erro:
+             status = 409 if codigo in ('vinculo_encerrado', 'envelope_recusado', 'decidida') else 400
+             return Response({'erro': erro}, status=status)
++        j.save()
+         return Response({'status': 'ok', 'id': j.pk})
+ 
+     # A janela móvel lê os mesmos espelhos mensais dos cards diários.
+```
+
+## 8. Pendência de certificação
+
+Construção entregue na cópia, nos arquivos autorizados. Confirmação independente do hash da BASE, execução dos REDs com banco e resultado dos mutantes [nao verificado].
+
+Registro de desvio da leitura enxuta: as janelas iniciais de `test_justificativa_sem_pk_c15.py:1-140` e `test_justificativa_entrada_c13.py:1-155` excederam a meta aproximada de 120 linhas.
+
+A certificação permanece com Code e opus verificador.
 
 ## 18/12 16:47 · sessao 0af04f9fd5d9 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
 
@@ -1585,18 +1927,4 @@ perguntas de lei: 0
 - Para contar inclusive casos sem vínculo integral, o juiz `turnos_do_colab` preserva segmentos cujo vínculo é `None`. `app/ponto/turnos.py:1864-1879,1885-1966`.
 - O custo das sondas é respectivamente `6ΣN`, `2ΣN` e `ΣN` chamadas para a proposta de passada única. `N` contemporâneo por competência [nao verificado]. A pré-seleção pela consulta real de batidas apuráveis preserva o universo de pares da apuração usando a margem oficial. `app/ponto/services/fechamento.py:868-870`, `app/ponto/janelas.py:12-20`, `app/ponto/turnos.py:2992-3024`. Para a pergunta histórica de turnos sem vínculo, preservar a consulta integral do juiz.
 
-## 18/12 16:27 · sessao 5da45237bd80 · ORFAS-VOLTOU · construtor · origem=Code
-
-**Fatia 2 construída.** Os casos R1–R9, o censo de leitores, o custo previsto de consultas e os mutantes estão em [r.md](/home/ronald/wt-codex-orfas-voltou-155301/app/r.md:1).
-
-- `f2_sem_destino` — remove a chave do nascimento.
-- `f2_destino_depois_do_reate` — substitui o destino original pelo reatado.
-- `f2_reate_calado` — suprime o evento complementar.
-- `f2_desfecho_unico` — iguala os desfechos de ligação e encerramento.
-- `f2_reate_estrito` — desfaz o reate quando falha a auditoria, exercitando D4/R8.
-
-Os cinco diffs passaram em `git apply --check`. `app/r.md:66-187`.
-
-**Certificação pendente pelo Code e opus.** RED, suite e morte dos mutantes [nao verificado]. [nao verificado]
-
-_4348 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4349 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
