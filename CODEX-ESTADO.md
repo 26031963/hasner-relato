@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 18:14** · publicado em **18/12/2026 18:14** (UTC-3)
+> Ultima resposta processada: **18/12/2026 18:28** · publicado em **18/12/2026 18:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 18:28 · sessao 26074191036f · - · - · origem=Ronald (tmux)
+
+- A marca `**FECHADA** ARQUIVADA 18/12 ...` satisfaz o juiz e o regex usado pelo selo. `bin/hook_stop_fila1.py:59-67,174-188`, `bin/tests/test_hook_estado_e_a_coluna.sh:94-104`.
+- Obras marcadas deixam a lista andável, entram na lista das que não andam e saem da lista de travas. `bin/hook_stop_fila1.py:297-324,399-434`.
+- O disjuntor deixa de exigir censo para obras retiradas da fila viva. `bin/disjuntor.py:3273-3284,3888-3890`.
+- O vigia pode considerar satisfeita a dependência de outra obra mesmo fora de RAIAS. `bin/rc_sem_colher.py:643-645,663-675`.
+- O painel de interrompidas passa a considerar a obra encerrada, descontando-a das abertas ou antigas. Mover integralmente o estado anterior para descrição pode retirá-la também do universo histórico. `bin/interrompidas_estado.py:105-135`, `bin/gerar_estado.py:218-235`.
+- O handoff retira obras fechadas dos avais não cumpridos, da raia do contrato 20 e das travas. `bin/handoff_sessao.sh:180-188,224-231,309-314`.
+- O resumo BACKLOG-TOPO mantém predicado próprio e pode continuar exibindo obras arquivadas como abertas. `bin/gerar_backlog_topo.py:6,18-32`.
+- O fabricante tem filtro próprio que reconhece `fechad` somente no escalonamento de item sem `livre`. Preservar `livre` na célula pode conservar elegibilidade. `bin/fabricante_alvo.py:255-280`.
+- O teto de 300 está na L-109 e no escritor. `app/docs/LEIS.md:137`, `bin/backlog_estado.py:22,52-55`. Nenhum outro enforcement do teto encontrado na busca textual.
+
+## 18/12 18:28 · sessao 246286af36c7 · - · - · origem=Ronald (tmux)
+
+- RAIAS viva está no comentário com carimbo igual a ORDEM-VIVA-TOPO. O leitor divide as raias por `;`, `=` e `,`, preservando IDs inteiros. `app/docs/BACKLOG.md:8-17`, `bin/rc_sem_colher.py:166-170,679-699,828-857`.
+- A convenção de pasta é `logs/<OBRA>`, com janela de 24 horas. Recomendo verificar metadados da pasta e descendentes, inclusive arquivos alterados em diretórios antigos. A atividade atual permanece [nao verificado]. `bin/rc_sem_colher.py:229-285`.
+- Existem donos nomeados antes da seção alvo, como O-OUTBOX e E4D-CONTRATO-ROTA-B. `app/docs/BACKLOG.md:818,841,1364`.
+- Alguns donos são descritos por aliases ou destino administrativo, exigindo tratamento explícito. `app/docs/BACKLOG.md:995,2191,2244,2617`.
+- O campo fonte do anexo fornece a referência curta adequada, com validação estrita do padrão de nomes dos anexos. A correspondência integral dos vereditos permanece [nao verificado].
+
+## 18/12 18:28 · sessao b54570d7714e · - · - · origem=Ronald (tmux)
+
+- **Teto:** `bin/backlog_estado.py:22,51-55` recusa estados acima de 300 caracteres, incluindo espaços externos. `app/docs/LEIS.md:137` registra que o escritor é opcional e que inexiste selo de comprimento sobre o BACKLOG. A busca no código confirmou apenas esse medidor.
+- **Preservação:** recomendo manter o estado antigo integral após a marca e contabilizar os excessos como exceções ao teto. Mover o estado para a descrição afeta os leitores de `bin/interrompidas_estado.py:105-125` e `bin/gerar_backlog_topo.py:22-31`.
+- **Tabela:** `app/docs/BACKLOG.md:1364-1367`, encerrada em `:2968`. A forma heterogênea das linhas está documentada em `:1824`.
+- **Raias e atividade:** `bin/rc_sem_colher.py:170,679-689` identifica a raia vigente. `:229-267` utiliza mtimes das pastas e arquivos de obras.
+- **Selo do fechamento:** `bin/tests/test_hook_stop_borda.sh:167-182,651` verifica o veredito canônico de fechamento e parada.
+- **Concorrência:** `bin/backlog_estado.py:59-60` escreve diretamente. Comparar o conteúdo imediatamente antes de `os.replace` reduz o risco de sobrescrever alterações concorrentes. A exclusão mútua com outros escritores está [nao verificado].
 
 ## 18/12 18:14 · sessao e050b9215027 · AUDITA-REGISTROS · leitura · origem=Code
 
@@ -3426,40 +3455,4 @@ As quatro sondas são viáveis por leitura dos juízes reais. Encaminhei ao agen
 
 Resultados e duração em produção [nao verificado].
 
-## 18/12 17:57 · sessao 7ce983026ad9 · - · - · origem=Ronald (tmux)
-
-- Porta de pertença integral, `turnos_do_colab(c, None, None, ate=agora)`, com identidade por PK e recorte posterior pelo comparador. `app/ponto/turnos.py:1864-1882,3140-3232`.
-- Leitor C9, `pares_separados_pelo_teto(ts)`. Na main, situação implícita `separado`. Na candidata, situação explícita conforme x_3. A isenção deve exigir o mesmo par de PKs separado→fechado com aviso, com preservação da composição. `app/ponto/turnos.py:190-220,1885-1963`.
-- Realizado, `realizado_do_dia(c, d, turnos=ts)._asdict()`. Vínculo, `vinculo_do_dia_carregado(c.pk, d)`. `app/ponto/turnos.py:581-584,757-777`, `app/escala/alimentacao.py:301-328`.
-- Universo financeiro pela autoridade, `universo_da_competencia(mes, 2026, empresa_id)`. Para pertença, considerar também todos os colaboradores com batidas apuráveis. `app/ponto/services/fechamento.py:505-566`, `app/ponto/turnos.py:2992-3026`.
-- Custo histórico do mensal de frota, 117 segundos por competência, aproximadamente 5,85 minutos por árvore para três competências. Custo atual e carga adicional [nao verificado]. `app/ponto/services/fechamento.py:2043`.
-
-## 18/12 17:56 · sessao cafba887437f · - · - · origem=Ronald (tmux)
-
-- **Decisão 1 parcial.** Wizard e Limbo passaram a adquirir Empresa → Colaborador antes de editar o template. A frota corrente e futura ainda reexecuta a seleção e pode encontrar um novo vínculo de outro colaborador após a confirmação inicial. Nesse caso, o novo helper pode levantar `EntregaNaoTravada`, subclasse de `RuntimeError`. `app/escala/services/cadastro_tipo.py:342-372`, x_1 `app/escala/services/cadastro_tipo.py:157`, `app/folha/export.py:645-665`.
-
-- **Plano de Folgas parcial.** A ordem nominal é Empresa → Colaborador → vínculo, mas a Empresa vem de instância anterior à espera. A transferência concorrente pode deixar o dono relido em outra Empresa, levando o recálculo a barrar a escrita por ordem de trava ou empresa alterada. `app/escala/views_plano_folgas.py:115-124`, `app/ponto/services/fechamento.py:1115-1138`.
-
-- **Inversão concreta do posto.** A propagação agora toma Empresa → Colaborador → Posto. A retratação mantém Posto → Colaborador. A alteração do município também segura Posto antes de regenerar dias com cobrança viva, adquirindo Empresa → Colaborador depois. Há ciclo possível entre os atos. x_1 `app/colaboradores/services/feriado_do_posto.py:366-368`, HEAD `app/colaboradores/services/feriado_do_posto.py:347-355`, `app/chamados/models.py:315-326`, `app/colaboradores/services/estrutura.py:53-79`, `app/colaboradores/services/vinculo.py:989-998`, `app/ponto/portas/celula.py:267-279`.
-
-- **Decisão 2 parcial.** A tela do posto permite modificar seu `empresa_id`. `transferir_posto` utiliza o posto carregado antes da espera. Uma alteração concorrente pode fazê-lo salvar a Empresa antiga do posto. `app/colaboradores/views.py:789`, `:899-929`, `:1501`; x_1 `app/colaboradores/views.py:1518-1523`.
-
-- **Vínculo e escala-auto.** O vínculo continua consumindo o veredito calculado antes da trava, inclusive piso baseado no corte, situação e snapshot. Escala-auto calcula a próxima competência e grava o template derivado antes do helper. `app/colaboradores/services/vinculo.py:64-86`, `:99-142`, x_1 `:209-220`, `app/escala/services/escala_auto_executor.py:24-31`, `:99-103`.
-
-- **Decisão 4 parcial.** O POST de aprovação agora chama `trancar_periodo` dentro da transação. Para competências grandes, o processo externo nasce antes do commit e pode medir a tranca ainda invisível. x_1 `app/ponto/views.py:1403-1404`, `app/ponto/services/fechamento.py:1834-1839`, HEAD `app/chamados/services/competencia_trancada.py:305-332`.
-
-- A prévia de feriado engloba todos os segmentos em um atomic, podendo disparar `RuntimeError` por acumulação fora da ordem de PK. Essa entrada é exclusiva da sombra. HEAD `app/colaboradores/services/feriado_do_posto.py:224`, `:399-401`, `:418-424`.
-
-A ocorrência efetiva das corridas, dos deadlocks e das exceções em produção está [nao verificado].
-
-## 18/12 17:55 · sessao e13e7f325aee · - · - · origem=Ronald (tmux)
-
-O sítio da troca em memória é `app/ponto/motor_calculo_v2.py:3068`. Ampliar a guarda com o predicado de elegibilidade preserva os cálculos existentes de desconto integral, base HE e indenização (`:3072-3094`).
-
-A substituição deve alcançar o método da classe `Motor12x36`, incluindo Plantão, CE e Intermitente (`:3831-3856,3868`). A L-084 usa as pontas originais do par e do dia geométrico, alimentando o juiz existente (`:1737-1749,1769-1790,2186-2202`).
-
-A fixture F7c efetiva possui cadastro **07–19**, com pausa 12–13 e batidas 09:30/12/13/15 (`app/ponto/tests/test_o280_bateria_da_lei.py:1167-1170,2106-2110`). A reprodução sem lavra pode utilizar cadastro transitório, `_bats`, `montar_periodos` e `calcular_periodo`, exigindo 330/0/0 na main e 270/60/0 na intervenção. Execução [nao verificado].
-
-A autoridade de vínculo, inclusive nas bordas geométricas, está em `app/ponto/services/fechamento.py:266-276`, usando `vinculo_do_dia`. A atribuição financeira continua pela data publicada pelo cálculo mensal (`app/ponto/motor_calculo_v2.py:2742-2744,2847`).
-
-_4443 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4446 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
