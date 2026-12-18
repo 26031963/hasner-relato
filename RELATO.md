@@ -1,4 +1,4 @@
-ESPERANDO: bin/codex_pergunta.sh | pid=2522026 | arquivo=logs/avais/CURAS-PELO-OPUS-1812-0120/confere.rc
+RESPONDIDA por confere.rc (01:24 rc=0 verde, grava-confere ok): ESPERANDO: bin/codex_pergunta.sh | pid=2522026 | arquivo=logs/avais/CURAS-PELO-OPUS-1812-0120/confere.rc
 
 RESPONDIDA por censo_1 (01:21 rc=0, brief em logs/B3-SOLTA-INSTAVEL/construtor_opus1/brief.md): PAREI: censo-B3-SOLTA-INSTAVEL | espera Codex
 AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
@@ -9703,6 +9703,13 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 01:22 B3-SOLTA-INSTAVEL: construtor opus recusado pelo DISJUNTOR (aval CURAS-PELO-OPUS-1812-0120 sem conferencia); conferencia Codex lancada (logs/avais/CURAS-PELO-OPUS-1812-0120, grava-confere encadeado)
 - 01:22 colhido SELOS-LENTOS-CENSO-300 censo_1/r.rc (01:22 rc=0): troca ingenua quebra c_git_exec_levanta (test_b3_solta_sozinho.sh:431) e os git-oserror-escapa do censo; exec -> 126/127, fork/cwd propaga; mesmo arquivo da B3-SOLTA-INSTAVEL em regiao diferente (431 x 1698), merge provado no ensaio; brief em construtor_opus1/brief.md; espera a conferencia do aval
 - 01:24 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_k10b/r.rc (01:22 rc=0): B1-B4 e F4 entregues; commit 8516f142d na wt -011201 (LEI-AKITA padrao=Single Source of Truth; a 1a forma com n/a foi recusada pelo pre-commit por tocar negocio); mutantes 24 (k7_m1 superado pelo B2, k6_02 e k6_bloqueio_4 rebaseados); cadeia k10b lancada (recorte, volta+verif, inteira)
+- 01:25 colhido B3-SOLTA-INSTAVEL logs/avais/CURAS-PELO-OPUS-1812-0120/r.rc (01:24 rc=0): conferencia verde, confere.rc gravado; construtores opus das duas curas abertos
+- 01:25 SELOS-LENTOS-CENSO-300: conferencia do aval verde (01:24); construtor opus aberto
+- 01:26 superado BO-ROTULO-TERCEIRO-VOCABULARIO inteira_e1/r.rc (01:06 rc=2): suite.sh recusou o --motivo do comboio (exige 'pre-opus <OBRA>'); relancada com 'pre-opus BO-ROTULO-TERCEIRO-VOCABULARIO' sobre o comboio 46ebd9932 (arvore 1b04dbf52), que agora leva tambem a PAUTA-09-TERCEIRO-LADO (2 arquivos de app/pautas, sem interseccao)
+- 01:26 colhido PAUTA-09-TERCEIRO-LADO inteira_b10/r.rc (01:24 rc=0): Ran 20441 OK, 15/15 mutantes mortos, verif_b10 bloqueia 0 fila 3; entra no comboio (merge 46ebd9932 sobre BO-[nome]+RECALCULO+BO-ROTULO); a inteira do comboio responde pelas 4
+- 01:26 PAUTA-09-TERCEIRO-LADO: mao_unica.py = MAO UNICA (export: pauta_pago_x_devido_exportada.py) -> opus final sobre a arvore do comboio depois da inteira_e1 (pista cheia, a inteira espera vaga na VM)
+- 01:27 colhido MOTOR-LE-O-TURNO verif_t6/r.rc (01:26 rc=0) e superado inteira_t6 (01:26 rc=3): bloqueia 2 (B1 pos-passes O68b/O95 conservam o dia provisorio, turnos.py:1080; B4 mutantes isolados faltando), fila 2; triagem procedente; 6 construtores em mao unica -> escalonado ao opus (cura-e-selos 5(d)), decisao em escalona_t6/decisao.md
+- 01:27 RECALCULO-APAGA-APROVACAO: segue no comboio (agora com PAUTA-09); espera a inteira_e1 do comboio 46ebd9932
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12429,6 +12436,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 01:27:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:30f5d7615b (142 car., na trilha privada)
 
 **18/12 01:21:40 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:ef723e84ab (48 car., na trilha privada)
 

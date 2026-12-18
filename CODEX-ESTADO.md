@@ -1,7 +1,138 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 01:24** · publicado em **18/12/2026 01:24** (UTC-3)
+> Ultima resposta processada: **18/12/2026 01:26** · publicado em **18/12/2026 01:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 01:26 · sessao 3cfb8881b98b · MOTOR-LE-O-TURNO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: corrigir a atribuicao definitiva do dia nos pos-passes e completar os mutantes | onde: app/ponto/turnos.py:1080
+
+## BLOQUEIOS
+
+### B1 — O carimbo foi corrigido, mas os pós-passes podem conservar o dia provisório do turno
+
+O contraexemplo da t3 está corrigido. Os três fechos convergem para `_declara_excesso_do_teto`, que consulta os marcos de `turno.data_turno`. O leitor publica esses mesmos marcos e valores carimbados. `app/ponto/turnos.py:172`, `:192`, `:1485`.
+
+Entretanto, O68b e O95 fecham mediante `_replace`, conservando a data atribuída enquanto o turno estava aberto. A atribuição original distingue o turno aberto do fechado pela saída efetiva. `app/ponto/turnos.py:301`, `:1080`, `:1172`.
+
+**Contraexemplo adicional, derivado estaticamente:**
+
+| Insumo | Valor |
+|---|---|
+| Cadastro D | 21:30–05:42 |
+| Cadastro D+1 | 21:00–23:00 |
+| Entrada D+1 | 00:00 |
+| Saída D+1, declarada `Xi` | 13:00 |
+| Fato posterior | E às 12:00 de D+2 |
+| Vão | 780 min |
+
+Derivação pela árvore:
+
+- A entrada do turno aberto é atribuída a D. `app/ponto/turnos.py:301`.
+- O envelope da véspera termina às 09:42. Uma saída definitiva às 13:00 faria `_data_do_turno` atribuir o par a D+1. `app/ponto/turnos.py:73`, `:225`, `:302`.
+- O95 aceita os 780 minutos e conserva D, publicando o teto de 732 minutos. O cadastro de D+1 produziria 360 minutos. `app/ponto/turnos.py:1161`, `:1172`, `:177`.
+- A base recusava esse fecho por ultrapassar o teto diário. Portanto, a ampliação do fecho introduz uma nova classe de jornadas fechadas com atribuição provisória de dia. `x_1_diff.patch`, `app/ponto/turnos.py:1169`.
+
+A mesma retenção da data existe na O68b. `app/ponto/turnos.py:1080`.
+
+Execução do contraexemplo e incidência na frota [nao verificado].
+
+### B4 — A certificação por mutantes ainda tem lacunas
+
+Os doze patches conservam a interface pública utilizada pelos testes. Entretanto, a coleção inclui perturbações de fronteira e identidade que diferem do comportamento da base. `app/ponto/turnos.py:172`, `:192`, `:386`.
+
+| Mutante | Conferência estática |
+|---|---|
+| M1 | Restaura o erro da data civil da t3. O RED cobra a ausência do carimbo. `app/ponto/tests/test_teto_vira_aviso.py:39` |
+| M2–M4 | Restauram isoladamente a admissão acima de 26 h causada pelo teto cadastrado maior. `app/ponto/tests/test_teto_vira_aviso.py:61`, `:69`, `:84` |
+| M5 | Introduz corte inclusivo nas 26 h. Controle de fronteira. `app/ponto/turnos.py:386` |
+| M6 | Restaura o veto diário, conservando o limite absoluto e consultando o dia atribuído. Regressão dirigida. `app/ponto/turnos.py:1078`, `:1169`, `:1436` |
+| M7–M8 | Suprimem a publicação nova ou restauram a figura aberto + órfã. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:36` |
+| M9 | Introduz comparação por instância. A base já reconhecia por PK. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:84` |
+| M10 | Retira a limpeza do carimbo. `app/ponto/tests/test_teto_vira_aviso.py:137` |
+| M11 | Reinterpreta incorretamente o snapshot histórico. `app/ponto/tests/test_col129_teto_vira_lista.py:150` |
+| M12 | Restaura a ajuda e o resumo antigos. `app/ponto/tests/test_col129_teto_vira_lista.py:90` |
+
+Faltam mutantes isolados para:
+
+- A exceção L-084 no carimbo. Já existe teste negativo que pode mordê-la. `app/ponto/turnos.py:184`, `app/ponto/tests/test_col129_par_separado_pelo_teto.py:56`.
+- A preservação da recusa pela absorção. `app/ponto/turnos.py:1077`, `app/ponto/tests/test_col129_par_separado_pelo_teto.py:98`.
+- O limite subsidiário sem teto diário nos pós-passes. O teste de 12 h sem marcos pode fechar diretamente pelo fluxo E→S. `app/ponto/tests/test_o68b_fecha_aberto_com_saida_seguinte.py:141`, `app/ponto/turnos.py:1078`, `:1169`.
+- A igualdade com o teto diário e a deduplicação isolada do leitor. `app/ponto/turnos.py:180`, `:207`.
+
+O RED adicional do bloqueio B1 também precisa distinguir o dia provisório do definitivo. `app/ponto/turnos.py:301`, `:1172`.
+
+Execução individual dos mutantes [nao verificado].
+
+## CONFERÊNCIA DAS CURAS
+
+### B1 — Contraexemplo original
+
+**Curado.** D recebe o par de 480 minutos, cujo teto é 732. O M1 consultaria o cadastro civil de 360 minutos e produziria indevidamente um carimbo, derrubando a asserção da linha 48 pelo motivo esperado. `app/ponto/tests/test_teto_vira_aviso.py:39`, `:48`, `app/ponto/turnos.py:177`.
+
+As consultas civis remanescentes servem à geometria, à elegibilidade dos marcos e à atribuição da véspera. A consulta civil removida do cálculo do aviso desapareceu. `app/ponto/turnos.py:997`, `:1221`, `:1229`, `:1253`, `:1490`.
+
+### B2 — Comando de lavra
+
+**Curado.** Ajuda e resumo descrevem jornadas fechadas acima do teto, para conferência. `app/ponto/management/commands/lavrar_teto_do_dia.py:19`, `:28`, `app/ponto/services/teto_na_lista.py:89`.
+
+O comentário do cron ainda descreve a regra antiga. `app/config/crons.py:556`.
+
+### B3 — Comercial
+
+**A fixture adicional passa pela porta real.** Usa `TipoEscala.objects.create`, `montar_dna`, cartório, espelho, Gestão de HE e exige uma instância de `MotorComercial`. `app/ponto/tests/test_teto_vira_aviso.py:190`, `:217`, `:232`, `:272`, `:311`.
+
+O validador verifica os horários escalares 08:00–17:00, enquanto o horário dominical 22:00–06:00 entra pelo cadastro por dia. O `save()` executa `full_clean()`. `app/escala/models.py:370`, `:676`, `:926`.
+
+A UI também oferece horário por dia para 6x1 e serializa o override para o serviço de cadastro. `app/templates/escala/wizard_tipo_escala.html:266`, `:438`, `app/escala/services/cadastro_tipo.py:267`.
+
+**A folga da fixture é segunda-feira**, `folga_dia_semana='0'`. Domingo é trabalhado e recebe o override `'6'`. `app/ponto/tests/test_teto_vira_aviso.py:192`, `app/escala/models.py:964`.
+
+O tipo-base efetivamente cadastrado nos dez domingos da HJ026 permanece [nao verificado]. A fixture desses dez casos utiliza `TIPO_BASE_TURNO_PARTIDO`. `app/ponto/tests/test_teto_vira_aviso.py:184`.
+
+## O95 — Fixture da t5
+
+**O ajuste das 14:00 alcança a guarda pretendida.**
+
+- Às 10:00, a candidata completa 26 h.
+- Às 10:01, completa 26 h e 1 minuto.
+- A posterior às 14:00 fica respectivamente 240 e 239 minutos depois, fora das 3 h de absorção da volta. O pós-passe recebe uma pausa sem volta e encontra o fato posterior.
+
+`app/ponto/tests/test_teto_vira_aviso.py:84`, `app/ponto/turnos.py:1156`, `:1169`, `:1420`.
+
+Existe cobertura da volta dentro das 3 h, inclusive para volta deslocada do marco, em `app/ponto/tests/test_parear_intervalo_deslocado.py:23` e `app/ponto/tests/test_o95_pausa_so_absorve_quem_voltou.py:89`.
+
+Cobertura específica da posterior às 12:00 na mesma fixture de 26 h [nao verificado].
+
+## QUEM MAIS LÊ
+
+| Leitor | Efeito conferido |
+|---|---|
+| Lavra C9 | Lê o par carimbado, atribui competência e consulta o dono existente. `app/ponto/services/teto_na_lista.py:56` |
+| Cadastro x Realidade | Publica o aviso e preserva a descrição histórica dos snapshots antigos. `app/escala/services/cadastro_realidade.py:431` |
+| Espelho | Recebe a geometria fechada e publica as pontas pelas regras vigentes. `app/ponto/services/espelho.py:746`, `:760` |
+| Gestão de HE | Consome as pontas e consulta a decisão vigente. `app/ponto/services/he_pendente_lavrado.py:96`, `app/ponto/services/gestao_he.py:302` |
+| Motor | Recebe os períodos do pareador e aplica a janela existente. `app/ponto/motor_calculo_v2.py:578`, `:1950` |
+| Vigia do fio | Consome o dia e o dono da lista. `app/chamados/services/vigia_fio.py:197` |
+
+Nenhum consumidor direto encontrado converte o carimbo em HE, desconto ou falta. Os efeitos financeiros passam pela geometria e pelos critérios existentes do motor. A atribuição incorreta do dia descrita em B1 pode, entretanto, selecionar cadastro, decisão e competência diferentes. `app/ponto/services/teto_na_lista.py:57`, `app/ponto/motor_calculo_v2.py:1736`.
+
+A guarda financeira continua restrita à competência 09/2026. `app/ponto/services/fechamento.py:39`, `:747`.
+
+## FILA
+
+1. **Substituição de períodos pela ata no motor.** Caminho preexistente que insere o período reconhecido pela ata sem consultar diretamente o envelope de 26 h. Alcance integrado [nao verificado]. `app/ponto/motor_calculo_v2.py:678`, `:736`.
+2. **HE fora da aplicação da janela.** A apuração existente admite as pontas cruas quando a janela está desligada ou a L-084 a afasta. Os novos pares passam por esse comportamento. Incidência financeira na frota [nao verificado]. `app/ponto/motor_calculo_v2.py:1748`, `:1877`, `:1927`.
+
+## T6 — Contrato `no_batida_date`
+
+**Retirada correta.** A expressão `timezone.localdate(cur['entrada'].timestamp)` desapareceu de `parear_turnos`. Os quatro registros dos escopos internos `_ivm_de`, `_bm_de` e `_vespera` correspondem às expressões remanescentes. `app/ponto/turnos.py:1221`, `:1229`, `:1253`, `:1286`, `app/ponto/tests/test_contract_no_batida_date.py:397`.
+
+O contrato identifica o sítio por arquivo, escopo, expressão AST e ordinal local. A retirada da expressão independente dispensa renumerar os demais registros. `app/ponto/tests/test_contract_no_batida_date.py:110`, `:124`.
+
+Execução integral da catraca [nao verificado].
+
+**Limites do laudo.** A cópia não contém metadados Git acessíveis, portanto a identidade independente do hash fica [nao verificado]. A execução Django, a rodada dos mutantes e a lista nominal de impacto ao DP permanecem [nao verificado]. Conferência realizada exclusivamente por leitura.
 
 ## 18/12 01:24 · sessao 9d7d689a4637 · B3-SOLTA-INSTAVEL · verificador · origem=Code
 
@@ -1640,16 +1771,4 @@ As referências de `decomp_c4.py` foram contadas a partir do texto fornecido e a
 - Há subprocesso em `fechamento.py` para trancar período, acionado pela view administrativa, sem caminho encontrado a partir da batida. (`app/ponto/services/fechamento.py:1706,1725-1734`, `app/chamados/services/competencia_trancada.py:305-326`, `app/ponto/views.py:1391`)
 - A busca e leitura da pilha nomeada não encontraram abertura de outra conexão escritora. Identidade funcional do PID 810576, SQL que adquiriu a trava e correlação temporal de seus `xact_start` com cada batida permanecem [nao verificado].
 
-## 17/12 23:51 · sessao 11d0d3b4254a · - · - · origem=Ronald (tmux)
-
-**Obra registrada, entrada da cura pendente.** O BACKLOG já identifica o fechamento inline como candidato ao O-OUTBOX e exige medir a latência real em produção antes de propor mudança. (`app/docs/BACKLOG.md:819`)
-
-- **Já faz?** O fechamento mensal calcula e deduplica competências, mas ainda agenda a execução via `on_commit`. (`app/ponto/services/fechamento.py:2178-2216`)
-- **Quanto afeta?** A espera em produção e o alcance causal por colaborador e dia permanecem [nao verificado]. A ENTRADA-DE-OBRA exige alcance medido, e o corte vigente exige estratificação causal no universo integral, com conferência na competência anterior. (`CLAUDE.md:233-239`, `app/docs/CORTES.md:713`)
-- **Cabe na origem?** O sítio candidato é o agendamento em `recalcular_por_evento`, chamado pela porta da batida e também pela lavra da célula. (`app/ponto/registro_batida.py:254-262`, `app/ponto/services/fechamento.py:2178-2216`, `app/ponto/portas/celula.py:1526-1546`)
-
-O padrão é **Transactional Outbox — O-OUTBOX**. Já existem o escritor `emitir_evento_celula`, os campos `pedido_recalculo` e `recalculado_em`, e o consumidor financeiro de regenerações, que reaproveita `recalcular_fechamento_mes`. A migração do fechamento da batida para esse mecanismo é candidata, com identidade do fato, atomicidade e idempotência a demonstrar. (`app/docs/GLOSSARIO.md:17`, `app/ponto/portas/celula.py:1488-1514`, `app/escala/models.py:1987-2017`, `app/chamados/reconciliador.py:1591-1592,1635-1660`)
-
-O plano exige contrato de entrada com tabela, chave de idempotência, consumidores e vigias, custo antes/depois pela porta real e capacidade de processamento. (`app/docs/PLANO-PADROES.md:10,15-22`)
-
-_4036 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4037 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
