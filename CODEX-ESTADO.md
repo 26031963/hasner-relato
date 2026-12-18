@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:58** · publicado em **18/12/2026 16:58** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:00** · publicado em **18/12/2026 17:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:00 · sessao 7fb268be68e9 · - · - · origem=Ronald (tmux)
+
+RESUMO: achado 1 | proximo: baratear o selo na candidata e preservar o executor | onde: bin/volta_intermediaria.sh:15-18
+
+- **Volta intermediária:** executor da raiz, selos da candidata. O teto comprovado devolve 71 e interrompe imediatamente a bateria, antes das labels Django. `bin/suite_impacto_host.sh:18-60,432-439`, `bin/suite_impacto.py:289-312`, `bin/suite.sh:256-277`.
+- **Inteira:** pre-opus e pouso só iniciam Django após bateria verde. O corte produz `VOLTA_INFRA`, rc 71, quando Ruff está verde. O vermelho real rc 1 tem precedência. `bin/volta_intermediaria.sh:73-103`.
+- **Pre-push:** selos próprios de push, sem bateria completa. O arsenal Django pode aproveitar carimbo da régua. `bin/pre-push.sh:14-38,65-74,159-200`.
+- **Régua:** bateria serial própria, chamada direta de cada selo, sem teto do executor de impacto. Qualquer falha aborta rc 1 antes da suite e do novo carimbo. `bin/regua.sh:138-145,196-206`.
+- **Deploy:** portões próprios, incluindo selo de reciclagem antes da migração e depois do reload. A dependência do teto de impacto ocorre pelo rito anterior ao pouso. `bin/deploy.sh:284-296,404`, `CLAUDE.md:172`, `.claude/skills/raias-e-pouso/SKILL.md:18-19,62-65`.
+
+Mudar o teto na candidata apresenta problema de partida, pois a volta chama o executor da raiz. Ocorrência anterior documentada em `app/docs/RELATO.md:2694-2695`. Alterar o teto B3 também exige atualizar a expectativa literal de `bin/tests/test_suite_impacto.py:957-973`. A otimização interna do selo candidato evita esta dependência.
+
+O dado fornecido evidencia carga alta e cortes. O benefício de paralelizar unidades sob essa carga permanece [nao verificado]. Aumentar o teto prolonga também a espera por travamentos. A bateria serial para no primeiro erro, enquanto os selos com lotes documentam e tratam a necessidade de recolher descendentes do processo interrompido. `bin/suite_impacto_host.sh:46-60`, `bin/tests/test_codex_n_vagas.sh:30-31`, `bin/tests/test_censo_antes_da_vaga.sh:35-36`.
+
+O topo de `app/docs/RELATO.md:12` dispõe que as curas B3 e CENSO-300 devem ser construídas pelo opus já e pousar antes da n9, resolvendo a circularidade anteriormente registrada em `app/docs/RELATO.md:24-26`.
 
 ## 18/12 16:58 · sessao b938bcd0e9eb · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -1915,16 +1931,4 @@ A janela de leitura `app/ponto/services/fechamento.py:960-1085` excedeu a dieta 
 
 perguntas de lei: 0
 
-## 18/12 16:28 · sessao 19f95ec3c6ea · - · - · origem=Ronald (tmux)
-
-**x₄ e x₅ são sondas de exposição e divergência das candidatas. O impacto do contrato final permanece [nao verificado].**
-
-- x₄ executa seis passadas por colaborador/competência, uma base c71 e cinco modificações isoladas. B2 é exposição observada sem modificação. Compara nove rubricas diárias na interseção da cobertura das seis passadas. Não coleta `intra_descontada`, campo real do motor em `app/ponto/motor_calculo_v2.py:258-261`. Resultados produtivos [nao verificado].
-- x₅ executa duas passadas, sem e com mapa de atribuição, compara pares e oito rubricas, publicando saldo mensal assinado. Coleta resultados das fatias antes da composição e da seleção de órfãos feita em `app/ponto/services/fechamento.py:413-440,1030-1081`. Resultados produtivos [nao verificado].
-- As sondas foram escritas para candidatas. Na cópia atual, `_periodos_pelo_marco(motor, batidas, trio)` não recebe `dia_por_minuto`. `app/ponto/motor_calculo_v2.py:582`. Os sítios `_alimentar_l084_do_dia` e `_intervalos_da_jornada` também não foram encontrados.
-- A assinatura solicitada está confirmada em `app/ponto/services/fechamento.py:648-653`. A coleta mais fiel é a linha 1389, que possui o resultado composto e os dias cobertos.
-- O ramo órfão usa somente trabalhado no fechamento mensal. A indenização vem do resultado composto. Colaboradores sem vínculo durante toda a janela ficam fora do ramo órfão. `app/ponto/services/fechamento.py:1020-1034,1075-1081,1245-1250,1271`.
-- Para contar inclusive casos sem vínculo integral, o juiz `turnos_do_colab` preserva segmentos cujo vínculo é `None`. `app/ponto/turnos.py:1864-1879,1885-1966`.
-- O custo das sondas é respectivamente `6ΣN`, `2ΣN` e `ΣN` chamadas para a proposta de passada única. `N` contemporâneo por competência [nao verificado]. A pré-seleção pela consulta real de batidas apuráveis preserva o universo de pares da apuração usando a margem oficial. `app/ponto/services/fechamento.py:868-870`, `app/ponto/janelas.py:12-20`, `app/ponto/turnos.py:2992-3024`. Para a pergunta histórica de turnos sem vínculo, preservar a consulta integral do juiz.
-
-_4349 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4350 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
