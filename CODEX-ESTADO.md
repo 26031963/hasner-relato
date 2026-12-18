@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:40** · publicado em **18/12/2026 14:40** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:48** · publicado em **18/12/2026 14:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:48 · sessao 9b072a2f9caa · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão rodar selo e RED-CERTO, conferir demais selos | onde: bin/tests/test_suite_impacto.py:1021
+
+## Entrega
+
+- A raiz falsa recebe o `registro_job.py` real, com acesso às dependências da cópia julgada. (`bin/tests/test_volta_intermediaria_rc.sh:14-22`)
+- O registro é direcionado para a pasta temporária, com conferência do destino antes das chamadas. (`bin/tests/test_volta_intermediaria_rc.sh:31-35`)
+- A nova asserção exige os 40 registros terminados no destino temporário. (`bin/tests/test_volta_intermediaria_rc.sh:170-186`)
+- Preservados os RCs, a igualdade exata do diagnóstico e os mutantes existentes. (`bin/tests/test_volta_intermediaria_rc.sh:84-169`)
+
+## RED-CERTO
+
+Mutantes propostos para certificação pela sessão.
+
+| Mutante | Falha esperada |
+|---|---|
+| Substituir a abertura do registro por `if _JOB_ID=''; then` (`bin/volta_intermediaria.sh:31`) | Registros ausentes |
+| Retirar o desvio de `REGISTRO_JOB_RAIZ` (`bin/tests/test_volta_intermediaria_rc.sh:14`) | Guarda recusa antes da escrita |
+| Substituir o trap de fechamento por `:` (`bin/volta_intermediaria.sh:33`) | Registros sem estado terminado |
+
+Execução dos mutantes [nao verificado].
+
+## Censo dos demais selos
+
+| Selo | Cópia da porta | Julgamento |
+|---|---|---|
+| `bin/tests/test_suite_impacto.py` | 112-115, 1044, 1075 | 1021, igualdade integral do stderr |
+| `bin/tests/test_suite_motivo.sh` | 54 | 112, stderr |
+| `bin/tests/test_suite_rota_pista.sh` | 41 | 351, stderr |
+| `bin/tests/test_rm_com_guarda.sh` | 114 | 186, stderr |
+| `bin/tests/test_suite_impacto_host_mundo.sh` | 170 | 354-355, saída combinada |
+| `bin/tests/test_suite_pista_c16.sh` | 319 | 180, 200, saída combinada |
+| `bin/tests/test_acorda.sh` | 359 | 424, 476, saída combinada e linha exata |
+| `bin/tests/test_suite_pouso_na_pista.sh` | 1009 | 357, 635, trecho exato do stdout |
+
+O caso de `test_suite_impacto.py:1021` apresenta a mesma vulnerabilidade à mensagem adicional do registro. Resultado em execução [nao verificado].
+
+Há também cópias destinadas à extração de funções ou importação de código em `test_sombra_captura_teste.sh:15`, `test_sombra_bloco_falhou_rc.sh:15`, `test_pista_certifica.sh:66` e `test_rc_sem_colher.sh:90-91`.
+
+## Conferência
+
+- `bash -n`, compilação em memória dos blocos Python e `git diff --check` passaram. (`bin/tests/test_volta_intermediaria_rc.sh:1-188`)
+- `/tmp` retornou sistema de arquivos somente leitura. Execução do selo e isolamento efetivo [nao verificado].
+- A varredura final encontrou somente `app/.git` e `bin/.git`. O único arquivo modificado é `bin/tests/test_volta_intermediaria_rc.sh`.
+
+LEI-AKITA: origem=volta intermediaria, testemunha=registro do job, RED=bin/tests/test_volta_intermediaria_rc.sh, quem-mais-le=ninguem na fatia a, juizes novos=0, padrao=n/a (instrumento).
 
 ## 18/12 14:40 · sessao 7354989fa091 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1392,30 +1440,4 @@ A execução em produção, identificação do colaborador dos dias relatados e 
 
 Nenhum arquivo criado, editado ou removido. Execução da sonda e dos REDs [nao verificado].
 
-## 18/12 14:27 · sessao 49140cae063b · - · - · origem=Ronald (tmux)
-
-**Nascimento bloqueado na recusa sem destino humano.** O escritor único é `PerguntaDisputa._nascer`, alcançado pelas duas portas sob `_sob_contrato`. A proteção deve abranger a criação datada dos quatro motivos de `MOTIVOS_DO_DIA_SEM_FECHAR`, preservando o contrato de conversa e o tratamento das identidades existentes. `app/chamados/models.py:3424–3506,3628–3685,4659–4660`
-
-A recusa regular deve retornar `(None, False, None)` e alcançar o rollback da emissão vazia. A tentativa atual de reate sucede o INSERT. A resolvedora deve ser admissível pelo motivo, dia do fato, colaborador e estado vivo sob trava. `resolvedora_valida` isoladamente admite `None` e desconhecimento do dia. `app/chamados/services/disputa_emissao.py:195–248,466–501,698–763`; `app/chamados/juizes.py:2481–2493,2593–2627`; `app/chamados/services/fio.py:1023–1068`
-
-Os quatro motivos identificam `hi`, `hf`, `hii`, `hfi`, respectivamente para saída sem entrada, órfão 14h, saída e volta do intervalo. A matriz depende da lâmpada específica do marco. A ausência da pergunta elimina sua ação RESPONDER. A tarefa ainda pode publicar PERGUNTAR/SISTEMA, sem porta humana. `app/chamados/services/declaracao_texto.py:44–47`; `app/chamados/juizes.py:1034–1039`; `app/chamados/services/tarefa_do_dia.py:298–350,811–825`
-
-| Veredito | Cobrança remanescente nos quatro motivos |
-|---|---|
-| `furo` | Chamado diário nos protestos cobradores e demais guardas, por `cartorio` e `detectar_ausencias._abrir_chamado`. Régua degenerada encaminha cadastro por `vetar_cobranca_se_degenerada`. Pré-adoção não cobra do colaborador; destino residual sem porta é LACUNA. `app/ponto/services/cartorio.py:2046–2159`; `app/escala/regua_defesa.py:36–80`; `app/ponto/supra_juiz.py:34–51` |
-| `indefinida` | C11 exige pergunta viva, logo pode desaparecer com a recusa. Parcial sem período ou reclassificação sem fato novo tem destino administrativo decidido. Limbo exportado vai à Pauta DP. Residual de limbo exigível sem porta é LACUNA. `app/escala/services/cadastro_realidade.py:535–608`; `app/docs/CORTES.md:495,499,536`; `app/chamados/services/fabrica_da_celula.py:212–233,270–289` |
-| `nunca_bateu` | C5 lista dias da competência corrente ou anterior, até ontem, excluindo desligados. Fora desse universo e sem outra porta, LACUNA. `app/escala/services/cadastro_realidade.py:140–176,206–245`; `app/chamados/services/fabrica_da_celula.py:105–106,185–186` |
-| `concorde` | A fábrica cala. Marco cumprido ou dispensado tem destino pela própria lâmpada. Se houver marco ainda exigível, LACUNA de incoerência da lavra. `app/chamados/services/fabrica_da_celula.py:120–121`; `app/chamados/services/tarefa_do_dia.py:307–337`; `app/docs/LEIS.md:97` |
-| `discordante` | C9/C10/C12 podem publicar dia e dono, conforme insumos. Ausência de assinatura e porta humana deixa LACUNA. `app/escala/services/cadastro_realidade.py:431–489,827–841` |
-| `fato_sem_previsao` | C3/C14 ou Pauta cadastral, conforme a causa. Sem vínculo vigente, a lei veta cobrança automática e destina cadastro. `app/escala/services/cadastro_realidade.py:704–744`; `app/docs/CORTES.md:533,541`; `app/docs/LEIS.md:113` |
-| `fato_em_ausencia` | `tarefa_do_dia` publica VALIDAR/ADMIN se não exportada, sem trabalho e sem pergunta viva. Sem âncora, essa ação pode ficar inalcançável. LACUNA residual para competência corrente/exportada sem outra porta. `app/chamados/services/tarefa_do_dia.py:376–383,816–825` |
-| `cobrado` | Verbo residual do chamado pode conferir porta administrativa. Sem chamado alcançável, LACUNA. `app/chamados/services/tarefa_do_dia.py:798–861` |
-| `sem_celula` | `_chamado_dia_sem_grade` publica pendência de cadastro quando o emissor de ausência passa pela sua guarda. Passado sem turno previsto tem Pauta DP. Fora dessas condições, cobertura não demonstrada. `app/ponto/management/commands/detectar_ausencias.py:505–545,642–676`; `app/docs/CORTES.md:541` |
-
-Para cada LACUNA com fato exigível, as alternativas são obter a resolvedora legítima pela emissão existente, preservando a cobrança do colaborador, ou publicar o dia com o dono administrativo conforme L-099, ampliando a cobertura da lista e a carga de decisão. O furo apenas de intervalo exige tratamento adicional porque a L-033 determina que a pergunta permaneça aberta sem reter a folha. `app/docs/LEIS.md:83,122,124`; `app/docs/CORTES.md:439,502,567`
-
-A lei do dono alcançável impede classificar o dia como dívida do colaborador quando a pergunta não nasceu. A competência exportada também não constitui veto geral à emissão. A L-113 altera a L-092 quanto ao recálculo, preservando fotografia anterior, trilha e DIFF. `app/docs/CORTES.md:567`; `app/docs/LEIS.md:93,151,160` 
-
-Quantidades por combinação e cobertura efetiva das portas permanecem [nao verificado].
-
-_4291 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4292 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
