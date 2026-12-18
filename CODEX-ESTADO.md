@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:33** · publicado em **18/12/2026 14:33** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:34** · publicado em **18/12/2026 14:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:34 · sessao ee979034f442 · ORFAS-VOLTOU · verificador · origem=Code
+
+RESUMO: vermelho | proximo: completar a estratificação e o contrato do passivo | onde: app/docs/CORTES.md:713
+
+**A. Conferência**
+
+- A obra consta em `app/docs/BACKLOG.md:2247`. O vigia e a ausência de predicado seco conferem em `app/chamados/management/commands/reconciliar_chamados.py:132`.
+- 4.758 perguntas, 215 colaboradores, novembro 1.454, dezembro 964, crescimento, 209 indefinidas, 99 furos, 4 validadas e perguntas 72012–72015 com as quatro horas indicadas: [nao verificado]. Não impedem reconhecer o defeito de origem.
+- x_2 corrige adequadamente os 353 para 269 respondidas e 84 sem texto, conforme L-130. As quantidades permanecem [nao verificado]. Os 44 são sem pai ativo encontrado. Os 171 e os 44 permanecem [nao verificado]. `app/chamados/juizes.py:1783–1793`; `app/chamados/services/disputa_emissao.py:2223–2228`.
+- Existência do PROXIMO.md e identidade Git do hash: [nao verificado].
+
+**B. Escopo**
+
+F1, F2 e F4 cabem no aval. F3 restringe o residual pela L-099 e L-129, corretamente. Preservar conversas legítimas também procede. Nenhum PROIBIDO é contrariado pelo plano. `app/docs/LEIS.md:124,151`; `app/chamados/models.py:3443–3451,3674–3685`; `app/chamados/services/validacao.py:777–842`.
+
+**C. Leis vivas**
+
+Dois pontos pendentes:
+
+- A estratificação obrigatória por causa e colab-dia, com falsos positivos e negativos zerados, ainda carece de prova. `app/docs/CORTES.md:713`; `CLAUDE.md:234–238`.
+- Os 84 pares ilegais exigem tratamento pela L-130, com trilha e autorização própria quando aplicável à competência entregue. F4 deve respeitar C7 e a proteção da competência guardada. `app/docs/LEIS.md:153,161`; `app/docs/CORTES.md:638,448`.
+
+**D. PRONTO**
+
+Verificável por:
+
+- RED dos nascimentos sem destino, preservando batida e ação alcançável. `app/chamados/tests/test_emissao_reata_orfa.py:102–109`.
+- Tela e POST das quatro respostas pela validação existente. `app/chamados/views.py:516–535`.
+- Série do mesmo contador, preservando seu universo. `app/chamados/reconciliador.py:1842–1863`.
+- DIFF financeiro por dia antes do pouso e certificação pela bateria. `app/ponto/services/dia_pago.py:160`; `app/docs/LEIS.md:159`.
+
+Testes e DIFF executados: [nao verificado]. [nao verificado]
+
+perguntas de lei: 0
 
 ## 18/12 14:33 · sessao bc312154c043 · ORFAS-VOLTOU · leitura · origem=Code
 
@@ -1059,154 +1094,4 @@ Sonda completa enviada ao agente principal, com leitura do retrato gravado e der
 
 A execução contra dados de produção permanece [nao verificado].
 
-## 18/12 14:25 · sessao 119928a84773 · UI-SETAS-CLASSE · leitura · origem=Code
-
-RESUMO: achado | proximo: RED da preservacao de empresa e competencia na ida e na volta | onde: app/folha/views.py:87-100
-
-**O defeito principal está comprovado no código de chegada.** O atalho do Fechamento envia empresa e competência corretamente. A tela de Exportar descarta os parâmetros e inicializa os seletores pelo mês civil atual. Existe inclusive um teste que exige esse descarte. (`app/templates/ponto/fechamento.html:86`, `app/folha/views.py:87-100`, `app/folha/tests/test_volta_do_fechamento.py:125-146`)
-
-## 1. Censo das saídas
-
-Considerando empresa `E` e competência 11/2026, foram identificadas quatro saídas explícitas para o namespace Folha, além da seta de retorno contextual. (`app/templates/ponto/fechamento.html:6-11,86-87`, `app/templates/base.html:153,259`)
-
-| Local | URL gerada | Resultado |
-|---|---|---|
-| Fechamento, **Folha / Exportar** | `/folha/exportar/?empresa=E&mes=11&ano=2026` | **Perde ambos na chegada.** `app/templates/ponto/fechamento.html:86`, `app/folha/views.py:87-100` |
-| Fechamento, **Raio-X da competência** | `/folha/exportar/raiox/?empresa=E&mes=11&ano=2026` | Preserva ambos quando válidos. `app/templates/ponto/fechamento.html:87`, `app/folha/views.py:594-610` |
-| Navbar, **Fechamento** | `/folha/exportar/retrato/` | Perde o contexto explícito. Recupera empresa pela preferência e calcula competência corrente. `app/templates/base.html:153`, `app/folha/views_retrato.py:149-184` |
-| Menu Gestão, **Folha/Exportação** | `/folha/` | **Perde ambos.** `app/templates/base.html:259`, `app/folha/views.py:458-475` |
-| **Voltar**, no Fechamento | Destino variável do `contexto_volta` ou dos parâmetros legados | Preserva a URL de origem quando devidamente informada. Folha e Exportar descartam o recorte recebido. `app/templates/ponto/fechamento.html:6-11`, `app/core/respostas.py:38-48,80-114` |
-
-### Barra do Fechamento novo — Retrato
-
-| Controle | Destino e parâmetros |
-|---|---|
-| PDF | `/folha/exportar/retrato.pdf?empresa=E&mes=11&ano=2026`, mais filtros do recorte. Preserva ambos. `app/templates/folha/_retrato_barra.html:51`, `app/folha/views_retrato.py:321,341` |
-| Raio-X | `/folha/exportar/retrato-raiox/?empresa=E&mes=11&ano=2026`, mais filtros. Preserva ambos, inclusive na abertura por JS. `app/templates/folha/_retrato_barra.html:72-75`, `app/folha/views_retrato.py:349` |
-| Pílulas e LEDs | Query relativa ao Retrato, com empresa, competência e filtros. `app/folha/views_retrato.py:237-239`, `app/folha/retrato_folha.py:609,886` |
-| Setas de competência | Retrato com empresa e filtros, substituindo mês/ano pela competência solicitada. `app/templates/folha/_retrato_barra.html:15-19`, `app/folha/views_retrato.py:272-278` |
-
-A barra genérica renderiza os `href` e `onclick` recebidos de seus produtores. O JS do Fechamento antigo abre o painel de Ponto, e os links dinâmicos das linhas levam à Gestão de HE. (`app/templates/core/_barra_gestao.html:67`, `app/templates/ponto/fechamento.html:361`, `app/templates/ponto/_fech_linha.html:27-29`, `app/ponto/services/fechamento_lista.py:45-48`)
-
-Há também dois destinos associados:
-
-- **Holerites**, no menu, abre `/holerite/` sem parâmetros. Possui contrato próprio de competência. (`app/templates/base.html:258`, `app/holerite/urls.py:7`, `app/holerite/views.py:55-75`)
-- **Quadro de rubricas**, alcançável pela ação de retenção no painel individual, recebe empresa. (`app/folha/portas_retencao.py:70-71`, `app/templates/colaboradores/partials/painel_colaborador.html:26`, `app/templates/folha/_retrato_o_que_fazer.html:73-79`)
-
-## 2. Como cada chegada resolve o contexto
-
-| Tela | Empresa | Competência | Referência |
-|---|---|---|---|
-| Folha | Seletor vazio | Mês e ano civis atuais | `app/folha/views.py:458-475`, `app/templates/folha/index.html:83-116` |
-| Exportar | Seletor vazio | Mês e ano civis atuais | `app/folha/views.py:87-100`, `app/templates/folha/exportar.html:26-46` |
-| Retrato, PDF e Raio-X do Retrato | GET `empresa`, preferência persistida ou primeira empresa visível. Aceita `todas` | GET `mes`, `ano`, com default da competência corrente pelo corte da empresa | `app/folha/views_retrato.py:149-184,260,397-398,520-524` |
-| Raio-X da exportação | GET `empresa` | GET `mes`, `ano`, sem default | `app/folha/views.py:594-610` |
-| Prévia da exportação | GET `empresa` | GET `mes`, `ano`, sem default | `app/folha/views.py:319-338` |
-| Holerites | Todas as empresas visíveis | GET `comp=AAAA-MM`, padrão última competência fechada | `app/holerite/views.py:55-75` |
-
-### Persistência e nomes
-
-- Folha e Exportar ignoram os parâmetros GET e não consultam sessão, cookie ou preferência para inicializar esses seletores. (`app/folha/views.py:87-100,458-475`)
-- O Retrato utiliza `PreferenciaUI`, persistida em banco por usuário. O parâmetro explícito prevalece sobre a preferência. (`app/folha/views_retrato.py:153-166`, `app/colaboradores/models.py:197-216`)
-- Fechamento e Folha compartilham os nomes GET `empresa`, `mes`, `ano`. `empresa_id` é usado internamente no contexto do Fechamento. (`app/ponto/views.py:1122-1133,1203-1212`, `app/folha/views.py:329-335`)
-- Holerites utiliza `comp`. O envelope de retorno admite também `competencia`. (`app/holerite/views.py:64-69`, `app/core/respostas.py:33,109-111`)
-
-## 3. Origem do defeito e sentido inverso
-
-**Há dois pontos de perda na classe.**
-
-1. O menu gera URLs sem o recorte. (`app/templates/base.html:153,259`)
-2. As views principais de Folha descartam o recorte, inclusive quando o emissor o envia corretamente. (`app/folha/views.py:87-100,458-475`)
-
-### Mecanismo existente
-
-Já existe `next_para`, que recebe os parâmetros da tela de destino e monta o `contexto_volta`. `envelope_volta` empacota origem e filtros. `destino_volta` valida e resolve o retorno. (`app/core/templatetags/nav_extras.py:60-107`, `app/core/respostas.py:80-114`)
-
-Esse mecanismo já é utilizado pelas setas de competência do Fechamento, pelo atalho do Retrato e pelos links de aprovação da Prévia e Raio-X da Folha. (`app/templates/ponto/fechamento.html:36-40`, `app/templates/folha/_retrato_barra.html:93`, `app/folha/views.py:386-391,724-728`)
-
-O envelope não inicializa automaticamente os seletores da tela receptora. (`app/core/templatetags/nav_extras.py:91-107`, `app/folha/views.py:87-100`)
-
-### Folha → Fechamento → Folha
-
-| Origem | Ida ao Fechamento | Retorno |
-|---|---|---|
-| Folha principal | JS acrescenta empresa, mês e ano quando há empresa selecionada | Origem `/folha/` sem seleção. `app/templates/folha/index.html:17-48` |
-| Prévia e Raio-X | Enviam o trio por `next_para` | Origem recuperada pelo referer, possivelmente sem os seletores atuais. `app/folha/views.py:386-391,724-728`, `app/core/respostas.py:83-90` |
-| Retrato, **Tela anterior** | Envia empresa, mês e ano | Envelope contém o recorte do Retrato. `app/templates/folha/_retrato_barra.html:93`, `app/folha/views_retrato.py:343` |
-
-Logo, também existe perda no percurso inverso completo, principalmente no retorno à Folha principal e ao Exportar. (`app/folha/tests/test_volta_do_fechamento.py:195-244`, `app/core/tests/test_setas_voltar_origem.py:207-235`)
-
-## 4. A qual obra pertence
-
-**UI-SETAS-CLASSE.**
-
-A evidência histórica é particularmente direta. A decisão da obra registrada em `app/docs/RELATO.md:8953` reduziu seu escopo e retirou expressamente o preenchimento de Folha e Exportar pela URL.
-
-| Obra | Evidência documental e arquivos |
-|---|---|
-| **UI-SETAS-CLASSE** | Classificação Up/Back e migração para a tag `voltar`. `app/docs/BACKLOG.md:3380` |
-| **UI-SETAS-CLASSE** | Fechamento e Retrato incluídos na fatia. `app/docs/RELATO.md:8400-8411` |
-| **UI-SETAS-CLASSE** | Alterações de navegação em `app/templates/ponto/fechamento.html:39-40` e teste `app/folha/tests/test_volta_do_fechamento.py:275-288`, atribuídos à obra em `app/docs/RELATO.md:9637-9640` |
-| **WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA** | Alcance da fase do vínculo, data inicial e piso permitido. `app/docs/BACKLOG.md:1278`, `app/colaboradores/views_fase.py:69-115`, `app/escala/services/fase_na_tela.py:125-166`, `app/colaboradores/services/vinculo.py:64-102`, `app/templates/colaboradores/partials/_fase_12x36.html:51-52` |
-
-O requisito atual reabre exatamente o comportamento retirado da UI-SETAS-CLASSE. (`app/docs/RELATO.md:8953`, `app/folha/tests/test_volta_do_fechamento.py:125-146`)
-
-O diff integral dos commits de cada obra ficou [nao verificado]. [nao verificado]
-
-## 5. Contrato de cura da classe inteira
-
-### Sítios a mudar e consumidores
-
-| Sítio | Cura proposta e consumidores |
-|---|---|
-| `app/folha/views.py:87-100,458-475` | Resolver o trio GET autorizado nas duas telas principais. |
-| `app/templates/folha/index.html:76-125`, `app/templates/folha/exportar.html:26-56` | Refletir a seleção nos campos e alimentar a prévia existente. |
-| `app/templates/base.html:153,259` | Transportar o recorte efetivo quando a navegação partir do Fechamento. |
-| `app/templates/ponto/fechamento.html:6-11,86-87` | Aplicar o mecanismo existente de origem e retorno aos atalhos pertinentes. |
-| `app/templates/folha/index.html:17-48`, `app/folha/views.py:386-391,724-728` | Preservar no envelope o recorte efetivamente escolhido. |
-| `app/folha/views_retrato.py:149-184` | Validar empresa antes de selecioná-la e persistir a preferência. Afeta Retrato, PDF e Raio-X. |
-| `app/api/views_mensageria.py:50-67` | Atualizar o catálogo de navegação, que atualmente declara Exportar sem parâmetros. |
-
-O trio validado deve alimentar também a prévia, Raio-X e eventual POST explícito de geração do TXT. Esses consumidores recebem os mesmos campos. (`app/templates/folha/index.html:76-125`, `app/folha/views.py:105-133,429-452,594-610`)
-
-### Permissão e parâmetros inválidos
-
-`empresas_visiveis()` filtra empresas ativas e exclui cadastros de diagnóstico. `tem_acao()` verifica permissão global da ação. A visibilidade individual dos colaboradores possui regras por perfil, setor e posto. (`app/colaboradores/queries.py:78-87`, `app/colaboradores/mixins.py:238-266,322-331`)
-
-A cura deve reutilizar essas autoridades de acesso conforme o escopo aplicável à Folha. Uma autorização única específica por empresa e ação de Folha ficou [nao verificado].
-
-Já existem sanitizadores para inteiro, mês e ano, incluindo limites do PostgreSQL. (`app/core/sanitiza.py:11-35`)
-
-Há pontos adicionais a cobrir porque Retrato e Raio-X consultam diretamente a empresa recebida, e o Retrato grava a preferência antes de validá-la. (`app/folha/views_retrato.py:155-166`, `app/folha/views.py:606-610`)
-
-### Casos RED obrigatórios
-
-| Cenário | Resultado exigido e referência |
-|---|---|
-| Fechamento com E, 11/2026, relógio em dezembro | Chegar em Folha/Exportar com E, 11/2026 selecionados. `app/templates/ponto/fechamento.html:86`, `app/folha/tests/test_volta_do_fechamento.py:125-146` |
-| Menu e navbar partindo do Fechamento | Mesmo recorte efetivo. `app/templates/base.html:153,259` |
-| Ida e volta pela Folha, Prévia e Raio-X | Restaurar origem e seleção efetiva. `app/folha/tests/test_volta_do_fechamento.py:195-244`, `app/core/tests/test_setas_voltar_origem.py:207-235` |
-| Trocar filtros via HTMX e depois navegar | Transportar os valores novos. `app/folha/tests/test_volta_do_fechamento.py:164-172` |
-| Acesso direto sem parâmetros, trio parcial e seleção de todas as empresas | Degradação coerente com o contrato de cada tela. `app/folha/views.py:87-100`, `app/folha/views_retrato.py:153-184` |
-| Empresa inexistente, inativa, diagnóstica ou ID inválido | Recusa controlada, sem 500 ou seleção indevida. `app/core/sanitiza.py:11-35`, `app/colaboradores/queries.py:78-87` |
-| Pessoa autorizada à empresa A tenta acessar B pela URL | Recusar acesso aos dados, prévia e exportação de B. `app/colaboradores/mixins.py:238-266,322-331` |
-| Pessoa sem permissão de visualizar ou editar Folha | Respeitar os respectivos portões das views. `app/folha/views.py:90-91,106-107,459-460` |
-| Mês 0/13, ano inválido, inteiro gigantesco e virada dezembro/janeiro | Sanitização e navegação coerentes. `app/core/sanitiza.py:11-35`, `app/ponto/views.py:1150-1153` |
-| GET de navegação com trio válido | Selecionar os campos, mantendo a geração do TXT condicionada ao POST autorizado. `app/folha/views.py:105-133` |
-
-**Atenção aos testes existentes:** as asserções que exigem ignorar o GET e voltar com os seletores civis precisam ser revistas junto com a cura. (`app/folha/tests/test_volta_do_fechamento.py:125-146,195-244`, `app/core/tests/test_setas_voltar_origem.py:149-235`)
-
-### As duas cascas
-
-- **saas_ui:** executar RED e smoke dos cliques reais. Contém as rotas de Ponto e Folha. (`app/config/urls.py:29,34`, `Caddyfile:8-10`)
-- **saas_core:** verificar a integridade do URLConf restrito a health e API. (`app/config/urls_core.py:4-7`, `bin/prova_de_casca.py:68`)
-
-**Veredito:** o contrato requerido pode ser atendido reutilizando `next_para`, `envelope_volta`, `destino_volta` e os sanitizadores existentes. A correção precisa alcançar emissores, receptores e os testes que hoje exigem a perda do contexto. (`app/core/templatetags/nav_extras.py:60-107`, `app/core/respostas.py:80-114`, `app/core/sanitiza.py:11-35`, `app/folha/tests/test_volta_do_fechamento.py:125-146`)
-
----
-
-Auditoria somente de leitura. Execução dos RED, reprodução no ambiente de produção e confirmação independente do hash [nao verificado].
-
-Limitação da dieta de leitura: duas janelas excederam aproximadamente 120 linhas (`app/ponto/views.py:1115-1248`, `app/folha/tests/test_volta_do_fechamento.py:120-249`).
-
-_4285 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4286 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
