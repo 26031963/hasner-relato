@@ -9884,6 +9884,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 05:45 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw7)
 - 05:47 colhido O122-ETAPA-2 volta_c13/r.rc (05:47 rc=0): volta larga verde com os estaticos; verificador c13 aberto
 - 05:49 colhido O122-ETAPA-2 verif_c13/r.rc (05:49 rc=0): achado | bloqueia 0 | fila 10 (B novo fechado; B1 na fila pelo LACO c12); proximo: inteira c13 (mutantes + suite), opus final, smoke de clique e pouso
+- 05:55 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw7)
+- 05:56 colhido MOTOR-LE-O-TURNO diff_t9/r.rc (05:55 rc=0 fase=ok): DIFF de impacto na sombra (antes 21d230c64, obra fa78170c0): comps 10 e 11, 14 colabs e 31 dias mudam (empresas 2 e 3; inclui col129 e col155 do HJ026); normais +14654 min, HE100 +4240, noturno +10620, intra +1470; resumo em logs/MOTOR-LE-O-TURNO/diff_t9/resumo_por_colab.txt; DESPACHO MOTOR-LE-O-TURNO: opus final -> opus
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
