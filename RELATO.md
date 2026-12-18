@@ -9940,6 +9940,10 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 08:04 aval O122-POUSA-1812-0805: libera B3 e DESENHO do Ronald no topo (B3 LIVRE); smoke de clique depois do deploy; ensaio baa271c8d na wt-ensaio-o122-0806 = main 3170b910f + raia 5e26cd5fb, merge limpo (12 arquivos); DESPACHO O122-ETAPA-2: inteira_e1 -> pista; depois pouso (merge, deploy) e linha pedindo o smoke
 - 08:11 aval RETOMA-RESTART-1812 recebido 08:09; juiz rc=0, nada a colher. Comboio PORTA -> UI-SETAS -> O122 montado sobre 3170b910f em 7cb0b5466 (arvore b974f8fdf, sem conflito); inteira de pouso no ar em logs/UI-SETAS-CLASSE/inteira_comboio
 DESPACHO UI-SETAS-CLASSE: leitura final -> opus
+- 08:15 colhido UI-SETAS-CLASSE final/laudo_e1.md: opus final APROVADO na arvore b974f8fdf, bloqueia 0, fila 10 (no laudo); 32 mutantes provados no arquivo, e nao 48 como dizia o ensaio -- mensagem de pouso corrigida. Cadeia de pousos armada: PORTA sozinha, depois UI-SETAS + O122 num deploy
+- 08:15 PUXA PREVISTO-ZERADO-SEM-GUARDA -> DESLIGADO-PORTA-DO-CHAMADO, INTERVALO-PRE-ASSINALADO-CONTRATO e O317: o desenho da c12 (fatia_c12/r.md) edita vinculo.py, desligamento.py e views.py da DESLIGADO, e fechamento.py e celula.py das outras duas; as tres estao na inteira ou no fim dela. Vaga Codex 2 livre sem obra do topo andavel: MOTOR na 1, COMPETENCIA espera a PREVISTO, EC141 e NOTURNO esperam a INTERVALO
+- 08:17 colhido INTERVALO-PRE-ASSINALADO-CONTRATO diff_c62/r.rc (08:14 rc=0): impacto na sombra, motor de antes x da obra. Comp 10: normais -558,78h (164 colabs), intra -432,22h (373), noturno -133,86h (29), atraso +41,68h, saida antecipada +52,33h, HE50 -0,55h, HE100 -2,34h. Comp 11: normais -664,83h (186), intra -508,38h (383), noturno -163,99h (38), atraso +47,17h, saida antecipada +55,04h, HE50 +1,00h, HE100 +1,52h. Falta e folga 0; nenhum dia entrou ou saiu. Ninguem entregue na 10 nem na 11
+- 08:17 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: ensaio 52625cbb4 sobre o comboio (arvore 1cabe450e, sem conflito) -> inteira de pouso inteira_e1 na pista e opus final laudo_e1 em paralelo
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12666,6 +12670,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 08:13:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c3c154bfe7 (780 car., na trilha privada)
 
 **18/12 08:00:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6815a34b49 (135 car., na trilha privada)
 
