@@ -1,7 +1,131 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:38** · publicado em **18/12/2026 13:38** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:39** · publicado em **18/12/2026 13:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:39 · sessao c50f9b43cfee · EC141-JORNADA-42H-1012-1110 · leitura · origem=Code
+
+RESUMO: achado | proximo: construir o residual pela apuração compartilhada e incluir a carga semanal na prova da lavra O317 | onde: app/ponto/services/fechamento.py:167
+
+# BRIEF DO CONSTRUTOR
+
+PAPEL: construir — mão única, RED pela regra antes do código. `CLAUDE.md:39–49,168–174`
+
+OBRA: EC141-JORNADA-42H-1012-1110 — fatia mínima para fechar corretamente a competência 12/2026, de 21/11 a 20/12 nas empresas com corte 21. `app/docs/PROMPTS.md:3651,3733,3751` · `app/ponto/janelas.py:22–33,66–69`
+
+BASE: `63582266e3c2c61d5480f70b41a00b3a7a3b1872`, informada como INTERVALO c71, acrescida do cadastro x_1 e da O317 f5 x_3. A cópia permite conferir o código da c71. Identidade Git, integração efetiva dos dois patches e pousos em produção [nao verificado]. A PAR encerrou sem pouso e deixou de travar esta obra. `app/docs/BACKLOG.md:2010–2011,2165`
+
+ARQUIVOS:
+
+- `app/core/regua_cct.py` — leitor da vigência por dia e posto comprovado. `app/core/regua_cct.py:297–380`
+- `app/core/configuracao_efeito.py` — atualizar a declaração de efeito da carga entregue por x_1. `app/core/configuracao_efeito.py:34–39,254–265`
+- `app/core/views_config.py` — corrigir o aviso de carga sem efeito entregue por x_1. `x_1_cadastro.patch`, hunk `app/core/views_config.py:438`
+- `app/core/tests/test_carga_semanal.py` — adequar o selo do efeito entregue por x_1. `x_1_cadastro.patch`, arquivo `app/core/tests/test_carga_semanal.py:1–258`
+- `app/ponto/motor_calculo_v2.py` — eliminar as referências fixas de carga nos cálculos abrangidos e publicar a classificação dos minutos. `app/ponto/motor_calculo_v2.py:3648–3684,3695,3880–3963`
+- `app/ponto/services/fechamento.py` — alimentação, composição, fotografia dos insumos, lavra e guarda da obra. `app/ponto/services/fechamento.py:167,419–444,648,1454–1498`
+- `app/ponto/services/espelho.py` — levar a competência correta à autoridade compartilhada. `app/ponto/services/espelho.py:1029,1222–1227,1300`
+- `app/ponto/calculador/alimentacao.py` — alimentar o oráculo com a parcela residual decidida pela autoridade comum. `app/ponto/calculador/alimentacao.py:409–428,579–610`
+- `app/ponto/services/dia_pago.py` — assegurar que a classificação residual chegue às rubricas lavradas, inclusive quando a partição classificar FT como trabalho comum. `app/ponto/services/dia_pago.py:197–245,280–302`
+- `app/folha/export.py` — publicar lacunas e conferir a destinação das rubricas pela porta existente. `app/folha/export.py:802–855,879–912,1094–1144`
+- `app/folha/views.py` — conferir K6 sob a trava da entrega no ato desta obra. `app/folha/views.py:103–105,133–140`
+- `app/ponto/tests/test_ramo2b_c2u_escopo.py` — atualizar exclusivamente os selos de corpo atingidos pelo aval nominal do motor. `app/ponto/tests/test_ramo2b_c2u_escopo.py:73–82` · `app/docs/PROMPTS.md:3733`
+- `app/ponto/tests/test_ec141_competencia_12.py` — arquivo novo proposto para os REDs e mutantes. `CLAUDE.md:39–49,168–174`
+
+## CENSO FECHADO
+
+### Reconferência da c56 para a c71
+
+O delta integral Git entre as duas bases está [nao verificado]. O histórico disponível e o código presente permitem fechar as seguintes mudanças que interessam à EC141.
+
+| Mudança | Consequência para o construtor |
+|---|---|
+| c57 e c58 levaram a autoridade da pausa à juíza do vínculo, incluindo a origem congelada da célula por `para_dna=True`. | Alimentar a carga pelo vínculo vigente do dia, preservando a origem do DNA usada para apurar a pausa. São perguntas distintas. `app/docs/RELATO.md:9630,9662–9665` · `app/ponto/motor_calculo_v2.py:2044–2088` · `app/escala/alimentacao.py:240–298` |
+| c59 corrigiu o dia civil da pausa, a perda da apuração do aberto, os defaults e a interrupção da frota por cadastro indisponível. c60 preservou o tipo declarado no cálculo avulso sem identidade. | O residual lê o dia julgado e os minutos já publicados, inclusive o crédito comprovado de turno aberto. `app/docs/RELATO.md:9730–9737,9742,9756` · `app/ponto/motor_calculo_v2.py:2990–3058,3105–3149` |
+| Os selos posteriores cobrem ata legada, herança da pausa, janela fixa, dois dias julgados e L-084. | Preservar os resultados da INTERVALO. A identificação de cada commit posterior à c60 está [nao verificado]. `app/ponto/tests/test_intervalo_pre_assinalado.py:207,293,416,987,1031,1056,1089,1131,1165` |
+| O aplicador de pausa está presente nos três motores, inclusive no Partido. | A EC141 recebe a base produzida depois da pausa, sem uma segunda dedução. `app/ponto/motor_calculo_v2.py:2222–2255,3345,3454,3711` |
+| A composição da c71 preserva a geometria da virada e o mapa do dia da jornada. | A vigência semanal entra como insumo financeiro. Preservar o pareamento e a atribuição existentes. `app/ponto/services/fechamento.py:155–169,349–392,434–439` |
+| O oráculo continua produzindo HE pela referência diária e lendo as pontas do motor para a divisão noturna. | Uma HE semanal publicada somente no motor produziria divergência na segunda lavra. Alimentar o residual comum também nessa composição. `app/ponto/calculador/regras.py:888–929` · `app/ponto/services/fechamento.py:1510–1543` |
+
+### Mapa atualizado das referências de x_2
+
+| Sítio | c71 |
+|---|---|
+| Base admitida da HE | `app/ponto/motor_calculo_v2.py:284–288` |
+| `_aplicar_intervalo`, antes em 2161 | `app/ponto/motor_calculo_v2.py:2222–2255` |
+| `MotorBase.calcular_mes`, identidade dos períodos e crédito de abertos | `app/ponto/motor_calculo_v2.py:2696,2851–2926,2990–3058,3105–3149` |
+| DSR no motor base | `app/ponto/motor_calculo_v2.py:3150–3240` |
+| `Motor12x36.calcular_periodo` e HE diária | `app/ponto/motor_calculo_v2.py:3336–3425` |
+| Partido, antes em 3302 e 3496–3526 | `app/ponto/motor_calculo_v2.py:3427,3445,3463,3648–3684` |
+| Comercial, constante de 44 h | `app/ponto/motor_calculo_v2.py:3686,3695` |
+| Comercial, diária, banco e DSR | `app/ponto/motor_calculo_v2.py:3840–3878,3880–3915,3916–3963` |
+| Apuração compartilhada e montagem mensal | `app/ponto/services/fechamento.py:167,419–444,972,991–993` |
+| Espelho, antes em 1021 e 1212–1219 | `app/ponto/services/espelho.py:1029,1169,1222–1224,1300` |
+| Partição de folga e publicação mensal | `app/ponto/services/fechamento.py:1216–1236,1244–1255` |
+| Lavra e fechamento em memória | `app/ponto/services/fechamento.py:1383–1389,1454–1498,1510–1543,2169–2177` |
+| PA15, cláusulas anteriormente citadas em LEIS 598/608/618 | `app/docs/LEIS.md:615,625,635` |
+| Registro da obra e encerramento da PAR | `app/docs/BACKLOG.md:2010–2011` |
+
+### leitores:
+
+- **Carga e convenção:** `core.regua_cct.regua_para` resolve o vínculo do dia. O leitor `_carga_na_data`, trazido por x_1, seleciona a vigência inclusiva ativa e prioriza o posto sobre a regra geral. `get_motor_cct` tem um retorno antecipado quando o switch convencional está desligado. A entrada da carga será independente desse switch. `app/core/regua_cct.py:297–339,428–458` · `x_1_cadastro.patch`, `app/core/regua_cct.py:299–310`
+- **Autoridade comum:** `apurar_por_fatia` monta motores, chama `calcular_mes` e compõe os períodos e seus dias julgados. É o ponto de fechamento do residual depois de reunir as fatias de vínculo. `app/ponto/services/fechamento.py:167,419–444,972,991–993`
+- **Ciclo e geometria:** `get_motor` escolhe a classe pela geometria e pelo cadastro. Um ciclo semanal pode usar a classe de geometria 12×36. A incidência semanal ou mensal da EC141 segue o ciclo comprovado, inclusive quando a classe do motor for compartilhada. `app/ponto/motor_calculo_v2.py:3970–4044,4064–4160`
+- **Partição da FT:** `particionar_ft` distingue folga remunerada em rubrica própria, feriado em dobro e trabalho comum. O fechamento ainda executa essa partição depois da apuração compartilhada. Antecipar sua resposta para alimentar a classificação residual e reutilizá-la nos leitores. `app/ponto/calculador/regras.py:398–431` · `app/ponto/services/fechamento.py:1224–1255`
+- **Mensal, espelho e PDF:** o painel lê `fechamento_lido`, a lista lê `FechamentoMensal` gravado e o espelho chega à apuração por `autoridade_do_periodo`. O resumo visual pode ter extensão diferente da competência financeira. O cartão e o PDF consomem essa composição. `app/ponto/views.py:1005–1015,1157–1163` · `app/ponto/services/fechamento.py:2169–2177` · `app/ponto/services/espelho.py:1222–1224,1293–1326,1363–1370` · `app/relatorios/cartao_pela_celula.py:55–69,289–351` · `app/relatorios/pdf_espelho.py:176–181,292–309`
+- **Lavra e Gestão de HE:** `dia_pago.lavrar` recebe os períodos classificados e o mapa dos dias. A Gestão lê a HE lavrada e acrescenta a informação de pontas pendentes pelo espelho. Uma HE residual dentro dos marcos pode aumentar a HE lavrada com zero minutos novos de ponta pendente. `app/ponto/services/dia_pago.py:197–208,768–795` · `app/ponto/services/gestao_he.py:256–279` · `app/ponto/services/he_pendente_lavrado.py:60–96`
+- **Outros consumidores da autoridade:** a autorização de HE por período e a conferência da porta do export devem receber a mesma classificação quando abrangerem a competência. `app/ponto/services/autorizacao_he_periodo.py:72–103` · `app/folha/porta_export.py:73–77`
+- **TXT:** `classificar_export` determina a entrada do colaborador. `montar_linhas_export` usa o fechamento em memória e o mapa de rubricas. A emissão é em horas, com as unidades próprias dos eventos de falta e afastamento. `app/folha/export.py:215–220,802–855,879–912,1154–1161`
+
+### escritores:
+
+- O cadastro pertence à porta de x_1, `carga_semanal.cadastrar` e `corrigir`, com vigências, fechamento, desativação e trilha transacional. `x_1_cadastro.patch`, `app/core/services/carga_semanal.py:50–129`.
+- O motor publica os períodos. `recalcular_fechamento_mes` grava o mensal e chama a lavra de `DiaPago`, incluindo a versão do oráculo quando aplicável. `app/ponto/services/fechamento.py:648,1383–1498,1510–1543`.
+- A O317 f5 acrescenta `ContextoDaLavra`, a fotografia de entrada, a conferência da prova e a cobertura de pedidos dentro do ato. `x_3_o317_f5.patch`, `app/ponto/services/efeito_mensal.py:16–152` e `app/ponto/services/fechamento.py:634–769,1776–1801`, linhas resultantes do anexo.
+- O TXT entregue é registrado em `ExportacaoDominio`, com conteúdo e hash. `app/folha/views.py:234–237,264–269` · `app/folha/models.py:174–186`.
+
+### DECISOES:
+
+1. **Vigência pelo cadastro, em cada dia da jornada.** Consumir `carga_semanal_min`, `repousos_semana` e `carga_fonte` de x_1. Carregar os dias necessários em lote, inclusive os repousos, usando o vínculo julgado. A exceção documentada de posto vence a regra geral. Para PA3, somar o trabalho do mesmo vínculo no dia e aplicar o menor limite diário comprovado dos postos efetivos. O limite diário depende do título e da grade documentada. A carga semanal de x_1, isoladamente, não demonstra uma divisão diária. Preservar a seleção convencional e tornar verdadeiro o aviso das telas de carga. `app/core/regua_cct.py:328–380,428–458` · `app/ponto/models.py:84–105` · `app/escala/utils.py:2391–2440` · `app/docs/LEIS.md:64` · `app/docs/PROMPTS.md:3680,3733` · `x_1_cadastro.patch`, `app/core/regua_cct.py:299–310`.
+
+2. **Lacuna de cadastro.** Uma resposta `None` deixa indeterminado o teto ou repouso dependente. Publicar os dias, postos, fonte e efeito pendente para o DP. Preservar trabalhado, previsto, batidas e rubricas decididas por fundamento independente. Liberar zero minutos novos pelo componente indeterminado e impedir a liquidação silenciosa dessa parcela pelo export. Uma lavra incompleta quanto à carga também não satisfaz a prova de cobertura financeira integral. Distinguir dia sem vínculo de dia vinculado sem cadastro de carga. `app/escala/alimentacao.py:281–298` · `app/docs/LEIS.md:64,122,138` · `app/folha/export.py:843–849,1094–1144` · `x_1_cadastro.patch`, `app/core/regua_cct.py:299–310`.
+
+3. **Um residual semanal para os ciclos abrangidos.** Compor a semana de segunda a domingo depois das fatias de vínculo.
+
+   - Teto da semana, em minutos, igual à soma da carga vigente de cada dia elegível dividida por sete.
+   - Calcular `max(0, base elegível − HE diária já reconhecida − teto)`, respeitando a partição de FT e dobra. A base nasce de `_trabalhado_da_base_da_he`, da pausa e da janela já julgadas.
+   - Atribuir à faixa concreta prevista pelo instrumento. No silêncio dele, à última faixa elegível, com o percentual devido e o correspondente split noturno.
+   - Usar a precisão dos minutos até a apresentação. Desativar o residual anterior de `semanal_44` e a segunda tolerância desse ramo quando a apuração comum assumir a classificação.
+   - Incluir o crédito comprovado dos turnos abertos publicado pela c71. Preservar L-031, L-032, L-084 e L-097. [nao verificado]
+   - Para a primeira semana da competência, 16–22/11, ler o antecedente necessário em memória. Publicar apenas as parcelas cujo dia da jornada pertence à competência julgada. O pad atual de batidas e células é insuficiente para abranger a semana inteira.
+   - O oráculo diário mantém suas verificações próprias e recebe a parcela residual pela origem publicada. A classificação da HE noturna já transportada pelas pontas entra uma vez. [nao verificado]
+
+   `app/docs/PROMPTS.md:3651,3653,3680` · `app/docs/LEIS.md:79–82,117,119,138` · `app/ponto/motor_calculo_v2.py:284–288,3105–3149,3607,3648–3684` · `app/ponto/janelas.py:9–19` · `app/ponto/turnos.py:1851–1864` · `app/ponto/calculador/regras.py:398–431,888–929`.
+
+   **PA4 condicional.** A hipótese documental de HE75 tem resposta pela regra, mas a representação atual dispõe de HE50 e HE100 e respectivos subconjuntos noturnos. A incidência concreta de HE75 e seu mapeamento [nao verificado]. Se encontrada na 12, resolver sua destinação antes da emissão. `app/ponto/motor_calculo_v2.py:208–226` · `app/folha/models.py:13–36` · `app/folha/export.py:419–475`.
+
+4. **12×36 válida.** A semana serve ao controle. Preservar a HE diária da prorrogação real admitida e apurar o residual mensal pela carga vigente nos dias de vínculo. Aplicar PA1 quando instrumento e grade provarem que a projeção regular completa cabe no teto correspondente. Aplicar PA14 proporcionalizando o teto pelo dia de gala ou nojo, mantendo o trabalho computado pelas batidas. Liquidar a parcela determinada até o corte. A referência mensal usada pelo título e a janela financeira têm funções próprias. Na janela 21/11–20/12 completa, a soma proporcional geral é `(25 × 2640 + 5 × 2520)/7 = 78.600/7 min`. O controle do mês civil de dezembro de PA10 tem referência própria e será concluído quando existirem seus fatos posteriores ao corte. `app/docs/PROMPTS.md:3653,3680,3751` · `app/ponto/motor_calculo_v2.py:3336–3425` · `app/escala/utils.py:2391–2440` · `app/ponto/services/efeito_ausencia.py:10–30`.
+
+5. **Banco pelo título válido.** No comercial, usar a referência de grade pactuada ou de teto proporcional conforme o instrumento. Sem título comprovado, constituir zero débito novo. Na 12×36, destinar à folga adicional exclusivamente o residual estrutural abrangido por cláusula expressa e prazo. Pagar a prorrogação real, o saldo vencido e o saldo de rescisão segundo PA7. Os campos convencionais de compensação servem à triagem, pois ainda não são consumidos pelo cálculo. Resolver a incidência da 12 por lastro concreto. `app/docs/PROMPTS.md:3653,3680` · `app/core/regua_cct.py:72–89` · `app/ponto/motor_calculo_v2.py:3880–3915`.
+
+6. **Repousos, DSR, tolerância e fatos decididos.** Ler os repousos separadamente da carga. PA2 exige o segundo repouso mesmo na exceção pública de 44 h vigente. PA12 admite diferimento ou ciclo especial exclusivamente com requisitos documentados. Compor o DSR uma vez por semana, depois da classificação das extras, preservando a elegibilidade no vínculo parcial e o efeito de falta decidida. PA8 cumpre 5 min por marcação e 10 min absolutos no dia. PA13 preserva os minutos positivos decididos, aplicando o rateio existente. Furo continua pergunta em aberto. O primeiro DSR do horista e o reflexo são tratados pela folha, com zero evento próprio de DSR no TXT do ponto. `app/docs/PROMPTS.md:3170,3680` · `app/docs/LEIS.md:89,115,119,122` · `app/docs/CORTES.md:529` · `app/ponto/motor_calculo_v2.py:3150–3240,3916–3963` · `app/ponto/models.py:890–901` · `app/folha/export.py:95–143,169–185,467–475`.
+
+7. **K6 e competência exportada.** Excluir do ato EC141 toda tripla empresa/mês/ano entregue por `competencia_entregue`. Fazer a seleção antes da apuração para escrita e reconferir sob `travar_entrega`, respeitando a ordem Empresa → Colaborador. O veto antecede também a reutilização de prova O317 e a abertura da porta do TXT. A guarda atual lista 09 e o caminho genérico aceita recálculo de entregue fora dela pela L-113. Vale a proibição específica desta obra, inclusive para 10, 11 e 12 entregue. Preservar mensal, diárias, registro vigente, conteúdo e hash. A eventual diferença informativa usa Pauta DP com entregue e devido em memória. O entregue vem do conteúdo vigente do TXT. Liquidação efetiva [nao verificado]. `app/ponto/services/fechamento.py:39–53,746–799,1106–1140` · `app/folha/export.py:599–619,668–705` · `app/ponto/portas/regen_exportada.py:265–286` · `app/folha/views.py:133–140` · `app/folha/services/vigia_txt.py:53–96,120–192` · `app/pautas/services.py:113–123` · `app/docs/LEIS.md:160–161` · `app/docs/PROMPTS.md:3651,3733,3751`.
+
+8. **PA9 e PA10.** O TXT segue em horas. O DP altera Horas mês para 210 no Domínio, com data de 16/12/2026, antes de calcular dezembro. O aval admite o efeito do divisor 210 sobre a HE de 1–15/12. A jornada iniciada em 20/12 pertence à competência 12, inclusive sua cauda em 21/12. O saldo conhecido somente depois do corte entra uma vez na folha seguinte, marcado com origem dezembro, descontada a parcela já liquidada. A execução desse saldo posterior constitui a próxima fatia. `app/docs/PROMPTS.md:3751` · `app/docs/LEIS.md:77,119` · `app/folha/export.py:34–45,843–855`.
+
+9. **Carga semanal na fotografia da lavra O317. SIM, é insumo obrigatório.** Acrescentar à `_insumos_da_lavra` de x_3 as vigências capazes de interferir na resposta financeira, gerais e específicas, para o envelope efetivamente consultado pelo cálculo. Incluir os postos dos vínculos e os postos efetivos comprovados. Quando a prova de PA3 ler uma ordem de substituição, fotografar também a linha correspondente da ordem.
+
+   A fotografia precisa conservar a identidade, alcance, início, fim, atividade, minutos, repousos e fonte das linhas relevantes, em ordem determinística. A ausência de uma linha aplicável também faz parte da resposta. Usar a alimentação correspondente à fotografia efetivamente consumida pela apuração.
+
+   A inclusão, substituição, desativação, encerramento ou alteração relevante de vigência deve tornar falsa a conferência da prova anterior. A ampliação do envelope para completar a semana inicial inclui as demais autoridades utilizadas nesses dias. Uma prova completa, com iguais insumos e gravado, permite cobertura sem segunda lavra. A publicação e a confirmação continuam dentro do contexto transacional entregue por x_3. `x_3_o317_f5.patch`, `app/ponto/services/fechamento.py:634–769,1050–1066,1776–1801` e `app/ponto/services/efeito_mensal.py:16–152` · `app/ponto/models.py:84–103,1087–1101`.
+
+   **Integração anterior necessária.** O anexo f5 retira o argumento `lavras_regen` de `recalcular_por_evento`. Existem chamados com esse argumento na cópia c71. Conferir o pouso completo da O317 antes de abrir a obra, inclusive a compatibilidade desses chamados. Integração final desses sítios [nao verificado]. `app/ponto/portas/celula.py:570–571,1400–1409` · `app/ponto/portas/regen_exportada.py:211,274–305` · `x_3_o317_f5.patch`, `app/ponto/services/fechamento.py:2436–2510`.
+
+perguntas de lei: 0
+
+PA1–PA8 e PA11–PA14 têm os critérios decididos pelo dossiê e pelo aval de 10/12. PA9 e PA10 foram respondidos literalmente em 11/12. PA15 está registrado como zero dobra convencional na PR000251/2026. A cláusula 10, p. 5, disciplina o adicional noturno, a cláusula 38, pp. 16–17, a 12×36, e a cláusula 25, pp. 11–12, o SDF. PA16 obedece à proibição 
+
+[truncado em 20000 de 41711 caracteres]
 
 ## 18/12 13:38 · sessao 5f3d6a77b8b8 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -819,19 +943,4 @@ Nenhuma obra entre as linhas 738–955 reúne as condições de entrada e dispon
 
 **JÁ FEITA, baixável:** FECHO-NAO-PROTESTA-UMA-UNIDADE (`app/docs/BACKLOG.md:850`), os dois fechos do cartório e a retratação já usam a mesma porta de rejeição das justificativas pendentes (`app/ponto/services/cartorio.py:1128-1138`, `app/ponto/services/cartorio.py:1849-1859`, `app/chamados/reconciliador.py:662-664`, `app/ponto/services/justificativa.py:408-425`).
 
-## 18/12 12:54 · sessao 9dd6ef94f0b1 · PUBLICADOR-NUMA-PASSADA · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e opus | onde: bin/tests/test_nome_numa_varredura.sh:111
-
-Selo na base: 7 falhas. Cura: 8 testes verdes. [bin/tests/test_nome_numa_varredura.sh:14] [nao verificado]
-
-**Mutantes executados e mortos**
-
-- M1 — Restaurar `m.group(0)` no diagnóstico. [bin/nome_no_texto.py:226]
-- M2 — Remover a segunda passada de CPF. [bin/nome_no_texto.py:195]
-- M3 — Remover o incremento seletivo e restaurar o contador de `subn`. [bin/nome_no_texto.py:188]
-- M4 — Inserir `re.compile(r'ZUVQ').findall(texto)` em `_tokens_no_texto`. Selo antigo verde, selo novo vermelho. [bin/nome_no_texto.py:106] [nao verificado]
-
-Certificação independente [nao verificado].
-
-_4231 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4232 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
