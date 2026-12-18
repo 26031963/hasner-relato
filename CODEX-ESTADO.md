@@ -1,7 +1,154 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:10** · publicado em **18/12/2026 19:10** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:11** · publicado em **18/12/2026 19:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:11 · sessao 0df06c3c46cd · PISTA-PESO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: decidir a ultrapassagem na fila e obter a fonte do servidor | onde: x_3_aval.txt:1
+
+leitores:
+
+- **Rota:** `bin/suite.sh:496-549,594-606` consulta disponibilidade, estima espera e escolhe a pista. `bin/suite.sh:665-809` pede, espera e recolhe o resultado.
+- **Certificação:** `bin/pista_certifica.sh:48-119` julga as provas do job recebido.
+- **Disjuntor:** `bin/disjuntor.py:4035-4040,4234-4239,4260-4300` interpreta comandos de consulta e espera.
+- **Impacto:** `bin/suite_impacto_estado.py:26-60` lê recibos. `bin/suite_impacto_mapa.py:449-527` executa a suíte instrumentada da pista3.
+- **Painéis:** `x_1_vercodex.py:83-105,248` consulta as pistas. `x_2_vernoc.py:37,44-49,100-101` consome o vercodex.
+- **Selos:** `bin/tests/test_suite_rota_pista.sh:58-145`, `bin/tests/test_suite_pouso_na_pista.sh:128-142`, `bin/tests/test_suite_pista_c16.sh:89-163`, `bin/tests/test_acorda.sh:386-401` simulam o servidor.
+
+escritores:
+
+- Servidor das pistas. Deve ser a autoridade sobre admissão, reserva de peso, fila e encerramento dos jobs. Implementação atual [nao verificado]. `x_3_aval.txt:1`, `CLAUDE.md:11-15,26-28`.
+- `bin/suite.sh:636,678` publica a referência Git do job e registra o aceite.
+- `bin/suite_impacto_mapa.py:504` publica o mapa após execução válida. Escritor operacional de `logs/suites.log` [nao verificado].
+- RELATO recebe a medição de duas horas antes e duas depois, conforme `x_3_aval.txt:1`.
+
+DECISOES:
+
+### 1. JA FAZ?
+
+- **Não foi encontrado freio pela soma dos pesos no código da cópia.** Existe teto individual de `--parallel 8`, com valores aceitos de 1 a 8. O servidor efetivo está ausente. `bin/suite.sh:191-204`.
+- A rota considera vaga imediata quando `rodando + fila < 2`. O peso do job solicitado, dos jobs em execução e a quantidade de núcleos sequer entram nessa comparação. `bin/suite.sh:499-516`.
+- Quando cheia, calcula `D` como a maior duração válida dos últimos cinco jobs terminados. A estimativa é:
+
+  `espera = (soma do restante estimado dos jobs em voo + quantidade na fila × D) / 2`
+
+  O limite é 1.800 segundos ou `--espera`, quando menor. Prioriza vaga na pista3, depois na pista2, ou a menor estimativa admissível. `bin/suite.sh:518-547,553,589-606`.
+
+- Sob admissão por peso, um job de peso 8 em execução pode impedir outro de peso 8 mesmo com uma única suíte rodando. Dois jobs leves podem deixar capacidade para outros, apesar da rota declarar a pista cheia. A divisão fixa por dois também perde o fundamento. `bin/suite.sh:514-546`, `x_3_aval.txt:1`.
+- A disponibilidade deve vir do servidor, considerando o peso efetivamente solicitado. A rota precisa consumir essa informação antes de escolher o host. A admissão definitiva precisa ocorrer atomicamente no servidor. `CLAUDE.md:11-15,26-28`.
+- Atenção à omissão de `--parallel`. O cliente usa 4 localmente, mas só envia a opção remota quando explicitamente fornecida. O default remoto [nao verificado]. `bin/suite.sh:191,665-668`.
+
+### 2. CONTRATO DO SERVIDOR
+
+O contrato abaixo é o observado pelos consumidores e pelos selos da cópia. A implementação instalada [nao verificado].
+
+| Verbo | Formato e rc exigidos | Consequência da quebra |
+|---|---|---|
+| `ping` | rc 0. Linha `pista ok <campos> AAAA-MM-DD HH:MM:SS`, com data válida no final. O selo exemplifica `pista ok srv-glpi nucleos=16 2026-11-26 12:00:00`. | Host eliminado da rota. `bin/suite.sh:431-434,501-504`, `bin/tests/test_suite_rota_pista.sh:59`. |
+| `estado` | rc 0. Linhas `<id> fim rc=N`, `<id> rodando desde AAAA-MM-DD HH:MM:SS`, `<id> na fila`, ou linhas brancas. ID com dez dígitos, `_` e oito hexadecimais minúsculos. | Qualquer linha não reconhecida torna a pista inelegível. A ordem dos terminados determina as cinco amostras da estimativa. `bin/suite.sh:505-524`. |
+| `pede` | `pede <sha-40> [--parallel N] --only <labels...>`. Aceite pela última linha **que casa** exatamente com `<10 dígitos>_<8 primeiros hex do SHA>`. Mesmo rc 255 com ID válido significa aceite. | Sem ID, considera recusa e tenta a outra pista elegível. Com ID, coleta o job aceito. `bin/suite.sh:429,637-678`. |
+| `espera` | `espera <id>`, bloqueante, rc da suíte. Recibo conforme detalhamento abaixo. | Recibo ausente, contraditório, incompleto ou rc divergente produz infra 71. `x_4_contrato_pista2.txt:1`, `bin/suite.sh:685-754`. |
+| `log` | `log <id> 1000000`, rc 0, log bruto integral do mesmo job e host. | Falha após três tentativas produz infra. Log incompatível impede certificação. `bin/suite.sh:756-797`. |
+| `cancela` | Contrato escrito para `cancela <id>` de volta superada da mesma obra. ID inexistente retorna 2, `espera` do cancelado retorna 130. O contrato prevê retirada do ID de `estado`, encerramento do container e limpeza do banco de teste. | Nenhum consumidor dos seis arquivos solicitados depende da resposta textual de `cancela`. Formato textual atual [nao verificado]. `app/docs/RELATO-ARQUIVO.md:45752`. |
+
+**Recibo de espera.** Forma dos selos e do contrato do cliente:
+
+```text
+id=<id> sha=<sha-40> rc=<N> inicio=AAAA-MM-DD HH:MM:SS fim=AAAA-MM-DD HH:MM:SS
+imagem=<imagem> pg=<texto> nucleos=<N> oom=<N>
+```
+
+- A linha `imagem=` marca publicação do corpo. `Ran ...` e `OK`/`FAILED (...)`, quando presentes no recibo, devem coincidir com o log. Para a estimativa histórica, `inicio` e `fim` precisam ser únicos, válidos e ordenados. `bin/suite.sh:435-461,523-537,725-753,779-785`, `bin/tests/test_suite_rota_pista.sh:75-126`.
+- São feitas até três esperas, com intervalo de três segundos. Rc 71 interrompe a coleta. No pouso, uma releitura com rc 255 vazio ou recibo idêntico pode preservar o recibo rc 0 já recolhido. `bin/suite.sh:688-739`.
+- O certificador exige exatamente um token de cada chave `id=`, `sha=`, `rc=` e `oom=` no bloco bruto. O cabeçalho deve começar literalmente com `id=<id> sha=<sha> `, com `rc=0` nele. Exige `oom=0`. No recorte também é obrigatório um `oom=0` nas linhas `imagem=`. `bin/pista_certifica.sh:58-79`, `bin/suite.sh:751-753`.
+
+**Log e certificação.**
+
+- Recorte verde exige `Ran N tests in ...`, com N positivo, e `OK` ou `OK (...)`. Vermelho real com `FAILED (`, `Ran` positivo e SHA correto retorna 1. Rc remoto 3 ou 75 vira 1 fora do pouso. `bin/suite.sh:779-809`.
+- Pouso preserva as três provas: `AMBIENTE imagem_camadas=<camadas da VM>`, `AMBIENTE sha=<sha pedido>` e run inteiro. Exige também `AMBIENTE job=<id>`, `AMBIENTE argv=<labels da régua e opções permitidas>`, `Found N test(s).` e `Ran N tests in ...`, com `Found − QUARENTENA-PODADO = Ran`. Campos de prova únicos. `bin/pista_certifica.sh:41-111`.
+- Opções com valor permitidas no argv são `--settings`, `--parallel`, `-v`, `--verbosity`. As opções sem valor vêm de `_FLAG_SO` e `--noinput`. Rc do certificador 0 certifica, 1 recusa, 2 indica uso ou ambiente. `bin/pista_certifica.sh:26-31,80-119`.
+- Vermelho real do pouso não repete em outra pista. Infra de coleta, de identidade ou certificação segue as condições específicas da rota. Pouso sem pista sai 71. `.claude/skills/suite-e-pistas/SKILL.md:18,46`.
+
+**Demais consumidores.**
+
+- `disjuntor.py` não interpreta stdout nem rc remoto. Reconhece literalmente `ssh pista espera` e `ssh pista estado`. Nega espera isolada sem `> arquivo` e a terceira sondagem do mesmo alvo em 600 segundos. A expressão atual nomeia `pista`, deixando `pista3` fora desse reconhecimento específico. `bin/disjuntor.py:4002-4003,4035-4040,4234-4239,4260-4300`, `bin/tests/test_agente_no_modelo.sh:266,279-281,303-304`.
+- `suite_impacto_estado.py` exige cinco campos TSV por linha de `logs/suites.log`: `epoch_fim`, `pista3|pista|vm`, `job`, `inteira|recorte`, `0|1`. Deduplica por executor/job. Recibo inválido ou divergente retorna `nao sei`. Também exige `janelas.tsv` com dois timestamps e janelas completas de 24 h. `bin/suite_impacto_estado.py:14-60`, `bin/tests/test_suite_impacto.py:1172-1200`.
+- `suite_impacto_mapa.py` exige `HASNER_SHA`, app materializado, `--motivo "pre-opus <OBRA>"`, labels da régua e `--parallel` de 1 a 8, default 4. Só publica mapa com descoberta, cobertura, veredito verde e identidade de fonte válidos. Seu peso também precisa entrar na admissão se executar na pista. Invocação pelo servidor [nao verificado]. `bin/suite_impacto_mapa.py:449-527`.
+
+### 3. PAINÉIS
+
+- **x_1:** consulta `pista` e depois `pista3`, em série, com `ConnectTimeout=8` e prazo de 25 s por comando. `x_1_vercodex.py:83-85`.
+- `sh()` devolve apenas stdout, ignora o rc e transforma exceção em string vazia. A ausência de linhas não incrementa `pi_n`. O falso zero aparece expressamente no `pi_n.get('2', 0)` e `pi_n.get('3', 0)` da linha **248**. O denominador `/2` também é fixo. `x_1_vercodex.py:8-12,81-105,248`.
+- **Menor cura:** usar duas consultas concorrentes, com resultado individual contendo rc, stdout e condição de timeout. Resposta válida vazia pode representar zero jobs. Falha ou timeout deve render `sem resposta`. Retirar o denominador fixo de vagas e indicar total incompleto quando uma pista falhar. `x_1_vercodex.py:8-12,81-85,248`, `x_3_aval.txt:1`.
+- **x_2:** já executa os cinco quadros concorrentemente, com `ThreadPoolExecutor(5)`. Cada um possui timeout de 50 s. Ao exceder o prazo, devolve `ERRO ao rodar ...`. `x_2_vernoc.py:37,44-50,100-101`.
+
+**Os prazos não cabem garantidamente.** Hoje, só as duas consultas podem consumir 50 s. Mesmo paralelas, 25 s de pistas mais os 30 s de `rc_sem_colher.py` chegam a 55 s, sem contar Git, processos locais e filesystem. Mantidos os 25 s individuais, o prazo externo do vercodex precisa superar 55 s mais uma margem medida para o restante. Se os 50 s forem mantidos, será necessário limitar o orçamento total do x_1. `x_1_vercodex.py:8-12,46-49,83-85,237,261`, `x_2_vernoc.py:47`.
+
+### 4. FONTE E VERSÃO
+
+- **Caminho proposto:** `bin/pista.sh`. O nome `pista.sh` já consta no registro do instrumento. O encaixe em `bin/` é decisão técnica. `app/docs/BACKLOG.md:2662-2663`, `.claude/skills/paradas-e-avais/SKILL.md:40-42`.
+- **Versão proposta no `ping`:**
+
+  ```text
+  pista ok srv-pista3 nucleos=10 versao=<sha256> AAAA-MM-DD HH:MM:SS
+  ```
+
+  O campo entra antes da data final, preservando a gramática atual. Acrescentar campos ao `estado` quebraria seu parser estrito. `bin/suite.sh:501-512`.
+
+- A VM compara o `versao=` de cada pista com o resultado de `git show <revisao-implantada>:bin/pista.sh | sha256sum`. O servidor deve informar o digest do código efetivamente executado. Reutiliza `ping`, Git, `sha256sum` e os selos da rota. `bin/suite.sh:501-504`, `bin/recursos.sh:172-174`.
+- Conferir **ambas** as instalações separadamente, pois a rota pode encerrar a busca na primeira vaga. Ausência ou divergência do campo impede afirmar que a pista roda a versão do repositório. Caminho de instalação, configuração SSH e versão efetiva [nao verificado]. `bin/suite.sh:594-605`, `x_3_aval.txt:1`.
+- A conferência pertence à instalação e à rota. O certificador continua com suas três provas previstas. `.claude/skills/suite-e-pistas/SKILL.md:46`.
+
+### 5. CASOS DE ADMISSÃO, ANTES DO CÓDIGO
+
+Casos segundo `x_3_aval.txt:1` e `CLAUDE.md:39-45`, para pista com dez núcleos.
+
+| Caso | Resposta esperada |
+|---|---|
+| 8 sozinho | Entra. `0 + 8 = 8 ≤ 10`. |
+| 8 em voo + 8 | Aguarda. `16 > 10`. |
+| 8 em voo + 2 | Cabe. `10 = 10`, observada a ordem de fila. |
+| Job maior que a capacidade | Jamais será admissível. Proposta técnica de recusa imediata sem ID, permitindo à rota tentar outra pista (`bin/suite.sh:637-650`). |
+| Pesado na frente, leves atrás | **Lacuna de lei.** Capacidade definida, política de ultrapassagem indefinida. `x_3_aval.txt:1`, `x_4_contrato_pista2.txt:1`. |
+| Job morto sem recibo | Comprovado o fim dos executores, liberar o peso e registrar falha terminal pelo escritor canônico. Recibo ausente ou contraditório é infra 71 no cliente. Mecanismo remoto [nao verificado]. `CLAUDE.md:26-28`, `bin/suite.sh:741-748`. |
+
+- A propriedade a provar adversarialmente é `soma dos pesos reservados <= núcleos`, inclusive diante de pedidos simultâneos, cancelamento e morte. `x_3_aval.txt:1`, `CLAUDE.md:22-28`.
+- **Pergunta de lei única:** qual ultrapassagem é permitida? A FIFO estrita admite zero ultrapassagens, podendo deixar núcleos ociosos até o pesado caber. A alternativa é admitir leve que caiba, com limite explícito de ultrapassagens e reserva posterior para o pesado. Exemplo contestável de limite: uma ultrapassagem por pesado. O aval estabelece capacidade e o contrato anterior estabelece fila própria, ambos sem definir essa prioridade. `x_3_aval.txt:1`, `x_4_contrato_pista2.txt:1`, `CLAUDE.md:199-203,218-221`.
+
+### 6. ENTRADA-DE-OBRA
+
+As três perguntas são obrigatórias em `CLAUDE.md:233-238`.
+
+- **JA FAZ?** A rota atual decide por quantidade fixa de jobs. A contenção observada demonstra o defeito de capacidade. `bin/suite.sh:514-546`, `x_3_aval.txt:1`.
+- **QUANTO AFETA?** Duas suítes de peso 8 em dez núcleos, carga 30, fila de CPU de 29 a 32, 0% ocioso, estado de 32 s na pista3 e 13 s na pista2, falso zero e timeout do NOC. Colaboradores, dias e valores financeiros afetados [nao verificado]. O corte caracteriza bug no caminho de toda obra. `x_3_aval.txt:1`, `CLAUDE.md:24-25,163-165`.
+- **CABE NA ORIGEM?** Sim, na admissão do servidor e na representação da resposta pelos painéis. Aviso isolado não resolveria a saturação. `CLAUDE.md:11-15`, `x_3_aval.txt:1`.
+
+**Arquivos previstos e classificação.**
+
+| Arquivo | JUIZ-FECHADA |
+|---|---|
+| `bin/pista.sh` (proposto), `bin/suite.sh` | Fora da lista atual. |
+| `x_1_vercodex.py`, `x_2_vernoc.py` | Caminhos reais de instalação [nao verificado]. |
+| `bin/tests/test_suite_rota_pista.sh` | Selo fechado, nomeia `pista_certifica.sh`. `bin/tests/test_suite_rota_pista.sh:15,44,92`. |
+| `bin/tests/test_suite_pista_c16.sh`, `bin/tests/test_suite_pouso_na_pista.sh`, `bin/tests/test_acorda.sh` | Selos consumidores da rota a conferir conforme o diff. |
+| `bin/pista_certifica.sh`, `bin/disjuntor.py` | Fechados. Preservar contratos evita sua alteração. |
+| `app/docs/RELATO.md` | Registro da medida exigida. `x_3_aval.txt:1`. |
+
+A classificação definitiva dos selos considera o conteúdo da base e da cópia, conforme `bin/codex_pergunta.sh:293-303`. Uma alteração em selo fechado segue a cláusula pétrea vigente e depende do pouso da fatia wrapper/disjuntor para construção pelo Codex. `CLAUDE.md:293-305`.
+
+**Sobreposição no BACKLOG.**
+
+- PETREA-CODEX-1212-0945: fatia wrapper, disjuntor e selo aberta. `app/docs/BACKLOG.md:2966`.
+- SELOS-LENTOS-CENSO-300: puxada, toca disjuntor e selos pétreos. `app/docs/BACKLOG.md:1528`.
+- ESMERIL-DA-FABRICA: registro do job nos lançadores atuais e migração de leitor. Conferir sobreposição antes de alterar a coleta. `app/docs/BACKLOG.md:2965`, `app/docs/PROMPTS.md:3999`.
+- ROTA-D-POR-TAMANHO: mesma estimativa de `bin/suite.sh`, aberta, com destino ao runner. `app/docs/BACKLOG.md:2444`.
+- TRAVA-MENOS-FILA-COM-SELO: registro antigo aberto, toca `bin/suite.sh` e o selo de motivo. Execução atual [nao verificado]. `app/docs/BACKLOG.md:3322`.
+- ROTA-PISTA-PRIMEIRO já pousou em `e4dc3c948`. SUITE-POR-IMPACTO consta pousada em `08928f59b`. `app/docs/PROMPTS.md:3480`, `app/docs/BACKLOG.md:1193`.
+
+**Fechamento da obra:** medir por pista, duas horas antes e duas depois, suítes/hora, duração média, tempo de `estado` e carga. O anexo dá uma fotografia anterior. Séries completas e resultados posteriores [nao verificado]. `x_3_aval.txt:1`.
+
+perguntas de lei: 1
 
 ## 18/12 19:10 · sessao 456863e62358 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -1907,651 +2054,4 @@ Os três registros existem. A conciliação de 11/12 está documentada. O INVENT
 
 perguntas de lei: 0
 
-## 18/12 18:33 · sessao f0f3bddc3580 · REGISTRO-LIMPO · leitura · origem=Code
-
-RESUMO: achado 3 | proximo: executar ensaio no repositorio vivo | onde: bin/hook_stop_fila1.py:174
-
-1. **Fechamento:** a marca `**FECHADA** ARQUIVADA` satisfaz o juiz canônico. Obras anteriormente fechadas ficam intactas, pois já receberam o veredito terminal do leitor. (`bin/hook_stop_fila1.py:66-67,174-176`)
-2. **Teto:** quando ultrapassar 300 caracteres, o script transfere o estado anterior integral para a descrição. A L-109 determina o teto, aplicado pelo escritor opcional. Nenhum selo de comprimento foi localizado. (`app/docs/LEIS.md:137`, `bin/backlog_estado.py:22,51-55`)
-3. **Donos:** existem vereditos ABSORVIDA que indicam apenas uma lei ou destinação administrativa. O script exige a identificação explícita da obra dona nesses casos. (`app/docs/BACKLOG.md:2167,2617,2652`)
-
-**Leitores afetados**
-
-| Leitor | Efeito |
-|---|---|
-| `bin/hook_stop_fila1.py:297-324,399-434` | Retira dos andáveis e das travas, inclui entre os que não andam. |
-| `bin/disjuntor.py:3273-3284,3888-3890` | Pode deixar de exigir censo da obra. |
-| `bin/rc_sem_colher.py:643-675` | Pode satisfazer dependências de outras obras. |
-| `bin/rc_sem_colher.py:718-726` | Pula obras fechadas ao selecionar cabeças das raias. |
-| `bin/handoff_sessao.sh:180-188,224-231,309-314` | Retira de avais pendentes, obras da raia do contrato 20 e travas. |
-| `bin/interrompidas_estado.py:105-135` | Considera a obra encerrada. Se o estado antigo for transferido à descrição, pode perder a classificação histórica de interrompida. |
-| `bin/gerar_estado.py:218-235` | Publica os contadores de interrompidas resultantes. |
-| `bin/gerar_backlog_topo.py:6,18-32` | Usa predicado próprio. Pode continuar exibindo uma arquivada entre as abertas. |
-| `bin/fabricante_alvo.py:255-280` | Estado contendo `livre` pode conservar elegibilidade mesmo com a marca terminal. |
-
-**Execução**
-
-O script espera o arquivo integral de 592 vereditos, com os totais fornecidos no anexo. A correspondência integral e os mtimes do vivo permanecem [nao verificado]. As pastas são identificadas pela convenção `logs/<OBRA>` e variantes de caixa. (`bin/rc_sem_colher.py:229-285`)
-
-Execute com o caminho do anexo como argumento. Acrescente `--aplicar` para gravar. A conferência de conteúdo e metadados ocorre imediatamente antes de `os.replace`. A sessão deve manter exclusividade de escrita durante esse intervalo, pois o escritor existente não utiliza trava compartilhada. (`bin/backlog_estado.py:59-60`)
-
-```python
-#!/usr/bin/env python3
-import argparse
-from collections import Counter, defaultdict, namedtuple
-import os
-from pathlib import Path
-import re
-import stat
-import sys
-import tempfile
-import time
-
-sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path.cwd() / "bin"))
-import hook_stop_fila1 as H
-
-
-BACKLOG = Path("app/docs/BACKLOG.md")
-LOGS = Path("logs")
-TETO = 300
-JANELA = 24 * 60 * 60
-ALVOS = {"FEITA", "ABSORVIDA", "MORTA", "SEM PROVA"}
-
-# Totais declarados no anexo x_1.
-ESPERADO = {
-    "FEITA": 178,
-    "ABSORVIDA": 110,
-    "MORTA": 33,
-    "SEM PROVA": 42,
-    "DIVIDA": 229,
-}
-
-CABECALHO = "## OBRAS PEDIDAS POR PROMPT (fora do registro por sitio)"
-FIM = "<!-- OBRAS:FIM -->"
-
-MARCA = " **FECHADA** ARQUIVADA 18/12 REGISTRO-LIMPO"
-TRANSFERE = " [ESTADO ANTERIOR INTEGRAL] "
-PONTEIRO = " Estado anterior integral na descricao. "
-
-# Referencias permitidas pelo formato do anexo raspado.
-FONTE = re.compile(
-    r"logs/AUDITA-REGISTROS/consolida/"
-    r"(?:x_[1-6]_cemiterio_l[1-6]\.md"
-    r"|x_7_semprova_s1\.md"
-    r"|x_8_semprova_s2\.md"
-    r"|x_9_sonda\.txt):[1-9][0-9]*"
-)
-
-Veredito = namedtuple(
-    "Veredito", "numero obra balde dinheiro fonte prova"
-)
-
-
-class Erro(ValueError):
-    pass
-
-
-# Donos literais das provas fornecidas no anexo.
-# A chave e o numero HISTORICO do veredito.
-# Nunca se usa essa chave para localizar uma linha no BACKLOG vivo.
-# O texto de cada dono ainda precisa constar na prova lida.
-DONOS_X1 = """
-1464 O271
-1511 PREVISTO-ZERADO-SEM-GUARDA; REGEN-09-PREVISTO-612-935
-1512 O50-DESLIGAR-ENCERRA-TUDO; O50-CELULA-APOS-DESLIGAMENTO
-1564 ATA-X-TURNO; ESCALA-NAO-DESCREVE
-1621 O167; O-OUTBOX; VARREDURA-VIRA-EVENTO-24-CRONS
-1660 FOLHA-ESTRATIFICA-1712-1845
-1730 PERGUNTA-RESPONDIDA-E-MARCO-ACESO
-1737 C5-FALTA-MAIOR-QUE-PREVISTO
-1741 CRON-NAO-CABE-SOMBRA-65-MIN
-1758 MOTOR-LE-O-TURNO
-1800 FURO-APURADO-FALSO-EM-20378-LINHAS
-1829 PERGUNTA-SEM-SELO
-1863 V3-BATERIA-DE-CASOS-PELA-REGRA
-1890 PAR-RELAMPAGO-A-LISTA-DO-ADMIN
-1945 SELOS-DE-HOST-VERMELHOS-NO-MAIN
-1958 REABRIR-PERGUNTA-A-PREMISSA
-1959 REABRIR-PERGUNTA-A-PREMISSA
-1973 V-FASE-DONO-AS-OF
-1983 MANHA-0511
-1986 ORDEM-VIVA-2811-1310
-1987 ORDEM-VIVA-2811-1320
-1988 ORDEM-VIVA-2811-1350
-1989 ORDEM-VIVA-2811-1355
-1990 ORDEM-VIVA-2811-1400
-1991 ORDEM-VIVA-2811-1405
-1992 ORDEM-VIVA-2811-1450
-2051 CODEX-FECHA-A-VOLTA-VIVA; COLHEITA-NUM-BASH
-2057 FAXINA-E-N4
-2063 ORDEM-POS-E4A2
-2107 LEI-H12H06-B-A
-2120 P4-SYNC-FERIADO; MAPA-TRAVAS
-2121 SUITE-OOM-ESTADOS-ANTES-2211-1025; WATCHDOG-NOS-LANCADORES [nao verificado]
-2122 SIMPLIFICA-V3-2211-1726
-2147 SELOS-DE-HOST-VERMELHOS-NO-MAIN; ATOMICIDADE-PORTA-NO-MAIN; ORFAOS-DOS-CENSOS-DE-HOST; GRADE-FONTE-EM-DADOS
-2154 E1-PREVISAO-24H
-2178 FERIADO-UM-JUIZ
-2183 BO-TRI-R6-6-CDV-D2-ROTULO
-2190 E4C-F1-B2b
-2191 E4C no modelo da F8
-2203 FERIADO-P4-MINIMO-V2-2211-1105
-2205 SIMPLIFICA-V2-2211-1202
-2206 SIMPLIFICA-V3-2211-1726
-2209 CLAUDE-MD-ENXUTO-2
-2222 E4C-F5-CONSTROI; E4C-F5-SILENCIO-ADMIN; E4D-PROJECAO-UM-ESCRITOR
-2228 RAIZ-DA-DISPUTA
-2232 VINCULO-LINHA-DO-TEMPO; VIGENCIA-SOBREPOSTA-COL515
-2233 E4D-PROJECAO-UM-ESCRITOR
-2237 GRADE-FONTE-EM-DADOS; INVENTARIO-PELA-REGRA
-2243 TIPO-NA-FONTE
-2245 RAZAO-DA-SOBRA
-2286 DIA-DA-BATIDA-JUIZ-UNICO; MOTOR-LE-O-TURNO
-2296 BO-[nome]-0611-V2
-2317 ORACULO-E6-43-DEFEITOS; MOTOR-LE-O-TURNO-DIA-DO-PAR
-2320 N4-CONTRATO-V2
-2323 E4D-CONTRATO-ROTA-B
-2326 CUSTO-DE-COORDENACAO
-2346 SELOS-DE-HOST-VERMELHOS-NO-MAIN; SELOS-DE-HOST-SALDO-M10
-2347 FAXINA-E-N4
-2362 E4C-F5-82-FALTA
-2365 DESLIGADO-PORTA-DO-CHAMADO
-2369 INVENTARIO-PELA-REGRA; INVENTARIO-GERADOR
-2404 INVENTARIO-PELA-REGRA
-2413 E4D-PROJECAO-UM-ESCRITOR; E4D-CONTRATO-ROTA-B
-2415 E4D-PROJECAO-UM-ESCRITOR
-2425 E4C-F5-INSTANTE
-2448 CUSTO-DE-COORDENACAO; PISTA3-NA-ESTEIRA; CRON-15-FIM-0512-1100
-2454 AGENTE-NO-MODELO-V5; CODEX-FAZ-TUDO-WRAPPER-2
-2457 E4D-PROJECAO-UM-ESCRITOR
-2458 E4D-PROJECAO-UM-ESCRITOR
-2459 E4D-PROJECAO-UM-ESCRITOR
-2460 E4D-PROJECAO-UM-ESCRITOR
-2489 ESPURIA-TELA-C11-FILA
-2502 E3-RESTO-R3; E4C-F1-NOVA-JUIZ-RESPONDIDA
-2521 APOSENTA-ORACULO-1112-1645
-2533 COMPETENCIA-PAGA-UM-JUIZ
-2543 SELOS-DE-HOST-VERMELHOS-NO-MAIN; ATOMICIDADE-PORTA-NO-MAIN; ORFAOS-DOS-CENSOS-DE-HOST
-2577 CLASSE-D/LU2-07
-2582 INTERMITENTE-CONVOCACAO-CADASTRO; O10-TROCA-DE-PLANTAO-ENTRA
-2616 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO
-2648 BUG-PAR-DO-INTERVALO-EM-DOIS-ATOS
-2653 E3-RESTO-R3-MATRIZ
-2658 E3-RESTO-R2
-2659 E3-POUSA-O-VERDE; E3-RESTO-R3 [nao verificado]
-2663 PISTA2-JA; ROTA-PISTA-PRIMEIRO; PISTA-CERTIFICA-POUSO [nao verificado]
-2670 UI-ANEXO-AUSENCIA; O30; O30-F3-CONSTRUIR; HJ-058
-2682 RAIZ-DA-DISPUTA
-2684 GRADE-MESTRA
-2685 GABARITO-FABLE-VIRA-SOMBRA
-2712 GRADE-MESTRA
-2740 F5-CONTRATO-V2
-2775 SELOS-HOST-VERMELHOS-HEAD; SELOS-DE-HOST-VERMELHOS-NO-MAIN
-2778 ESMERIL-V2
-2787 FERIADO-POR-POSTO
-2817 SELOS-HOST-VERMELHOS-HEAD; SELOS-DE-HOST-VERMELHOS-NO-MAIN
-2819 E4CAL-L1-P1
-2826 BACKFILL-UNICO
-2838 SUITE-POR-IMPACTO [nao verificado]
-2849 TIPO-ATA-12-CHAVES-A
-2859 EV-NA-BRECHA-1611; R1-SEM-DONO-2611
-2862 APOSENTA-ORACULO-1112-1645
-2866 O48; O252; O254; O257
-2867 PORTAO-FATURAMENTO-RESTO
-2870 MIUDOS-REABRE-O-ITEM-3
-"""
-
-
-def exige(condicao, mensagem):
-    if not condicao:
-        raise Erro(mensagem)
-
-
-def le_vereditos(caminho):
-    registros = []
-
-    for n, linha in enumerate(
-        caminho.read_text(encoding="utf-8").splitlines(), 1
-    ):
-        if not re.match(r"^\s*\d+\s*\|", linha):
-            continue
-
-        partes = linha.strip().split(" | ", 5)
-        exige(len(partes) == 6, f"x_1:{n}: formato invalido")
-
-        numero, obra, balde, dinheiro, fonte, prova = (
-            campo.strip() for campo in partes
-        )
-
-        exige(numero.isdecimal() and obra, f"x_1:{n}: ID invalido")
-        exige(balde in ESPERADO, f"x_1:{n}: balde invalido")
-
-        registros.append(
-            Veredito(int(numero), obra, balde, dinheiro, fonte, prova)
-        )
-
-    contagem = Counter(v.balde for v in registros)
-    print("BALDES X_1", dict(contagem))
-
-    exige(
-        contagem == Counter(ESPERADO),
-        f"Universo divergente. Esperado {ESPERADO}; lido {dict(contagem)}",
-    )
-    return registros
-
-
-def assinatura(st):
-    return (
-        st.st_dev, st.st_ino, st.st_size,
-        st.st_mtime_ns, st.st_ctime_ns,
-        st.st_mode, st.st_uid, st.st_gid,
-    )
-
-
-def foto():
-    antes = os.lstat(BACKLOG)
-    exige(stat.S_ISREG(antes.st_mode), "BACKLOG nao e arquivo regular")
-
-    with BACKLOG.open("rb") as arquivo:
-        aberto = os.fstat(arquivo.fileno())
-        bruto = arquivo.read()
-        depois = os.fstat(arquivo.fileno())
-
-    exige(
-        assinatura(antes)
-        == assinatura(aberto)
-        == assinatura(depois)
-        == assinatura(os.lstat(BACKLOG)),
-        "BACKLOG mudou durante a leitura",
-    )
-    return bruto, antes
-
-
-def indexa(linhas, inicio, fim):
-    indice = defaultdict(list)
-
-    for i in range(inicio, fim):
-        linha = linhas[i]
-        if not linha.startswith("|"):
-            continue
-
-        celulas = linha.split("|")
-        if len(celulas) < 2:
-            continue
-
-        oid = celulas[1].strip()
-        if oid in {"", "#", "id", "ID"}:
-            continue
-        if re.fullmatch(r":?-+:?", oid):
-            continue
-
-        indice[oid].append(i)
-
-    return indice
-
-
-def limites(linhas):
-    inicios = [
-        i for i, linha in enumerate(linhas)
-        if linha.rstrip("\r\n") == CABECALHO
-    ]
-    exige(len(inicios) == 1, "Secao OBRAS PEDIDAS ambigua ou ausente")
-    inicio = inicios[0]
-
-    fins = [
-        i for i in range(inicio + 1, len(linhas))
-        if linhas[i].rstrip("\r\n") == FIM
-    ]
-    exige(len(fins) == 1, "OBRAS:FIM ambiguo ou ausente")
-
-    return inicio + 1, fins[0]
-
-
-def candidatas(oid, indice):
-    if "[nome]" not in oid:
-        return list(indice.get(oid, []))
-
-    padrao = re.compile(
-        re.escape(oid).replace(re.escape("[nome]"), r".+?")
-    )
-    return [
-        i
-        for candidato, posicoes in indice.items()
-        if padrao.fullmatch(candidato)
-        for i in posicoes
-    ]
-
-
-def protegidas(texto):
-    # Formato do ponteiro e das raias:
-    # bin/rc_sem_colher.py:170,679-699,828-857.
-    topos = re.findall(
-        r"<!--\s*ORDEM-VIVA-TOPO:\s*([^\r\n]+?)\s*-->",
-        texto,
-    )
-    exige(len(topos) == 1, "ORDEM-VIVA-TOPO ambiguo ou ausente")
-    topo = topos[0].strip()
-
-    raias = re.findall(
-        r"<!--\s*RAIAS\s+([^:=;\n]+?)\s*:\s*(.*?)\s*-->",
-        texto,
-    )
-    atuais = [corpo for ordem, corpo in raias if ordem.strip() == topo]
-
-    exige(len(atuais) == 1, "RAIAS vigente ambigua ou ausente")
-
-    ids = {topo}
-    for parte in atuais[0].split(";"):
-        nome, separador, itens = parte.partition("=")
-        exige(separador and nome.strip(), "RAIAS malformada")
-        ids.update(item.strip() for item in itens.split(",") if item.strip())
-
-    return ids
-
-
-def erro_walk(exc):
-    raise exc
-
-
-def pasta_recente(pasta, limite):
-    # Confere diretorios e arquivos sem abrir o conteudo dos logs.
-    if pasta.stat().st_mtime >= limite:
-        return True
-
-    for raiz, dirs, arquivos in os.walk(
-        pasta, followlinks=False, onerror=erro_walk
-    ):
-        for nome in dirs + arquivos:
-            caminho = Path(raiz) / nome
-            if caminho.lstat().st_mtime >= limite:
-                return True
-            if caminho.is_symlink() and caminho.stat().st_mtime >= limite:
-                return True
-
-    return False
-
-
-def recentes(ids):
-    limite = time.time() - JANELA
-    por_nome = defaultdict(list)
-
-    # Convencao logs/<OBRA>: bin/rc_sem_colher.py:229-285.
-    with os.scandir(LOGS) as entradas:
-        for entrada in entradas:
-            if entrada.is_dir():
-                por_nome[entrada.name.casefold()].append(Path(entrada.path))
-
-    resultado = set()
-
-    for oid in ids:
-        for pasta in por_nome.get(oid.casefold(), ()):
-            if pasta_recente(pasta, limite):
-                resultado.add(oid)
-                break
-
-    return resultado
-
-
-def mapa_donos():
-    resultado = {}
-    for linha in DONOS_X1.strip().splitlines():
-        numero, nomes = linha.split(" ", 1)
-        resultado[int(numero)] = [
-            nome.strip() for nome in nomes.split(";")
-        ]
-    return resultado
-
-
-def le_donos_explicitos(argumentos):
-    # --dono NUMERO_HISTORICO=ID_DA_OBRA_DONA
-    resultado = {}
-
-    for argumento in argumentos:
-        numero, igual, nome = argumento.partition("=")
-        exige(igual and numero.isdecimal() and nome.strip(),
-              "Formato de --dono: NUMERO=ID")
-        exige(int(numero) not in resultado,
-              f"--dono repetido: {numero}")
-        resultado[int(numero)] = nome.strip()
-
-    return resultado
-
-
-def dono_do_veredito(v, donos, explicitos, indice_obras):
-    if v.numero in explicitos:
-        # Identificacao expressa pela sessao, com ID unico no bloco OBRAS.
-        dono = explicitos[v.numero]
-        exige(
-            len(indice_obras.get(dono, [])) == 1,
-            f"Dono explicito ausente ou repetido: {dono}",
-        )
-        return dono
-
-    nomes = donos.get(v.numero, [])
-
-    if nomes and all(
-        H._casa_id_inteiro(nome, v.prova) for nome in nomes
-    ):
-        return ", ".join(nomes)
-
-    # Aceita um dono literal quando a prova comeca
-    # inequivocamente por seu ID, imediatamente seguido da
-    # referencia a BACKLOG.md ou de uma separacao de campos.
-    encontrados = [
-        oid
-        for oid, posicoes in indice_obras.items()
-        if len(posicoes) == 1
-        and oid != v.obra
-        and re.match(
-            r"^`?" + re.escape(oid)
-            + r"`?\s*(?:,\s*`?(?:app/docs/)?BACKLOG\.md:|\s+\|\s+)",
-            v.prova,
-        )
-    ]
-
-    if len(encontrados) == 1:
-        return encontrados[0]
-
-    return None
-
-
-def monta_marca(v, dono):
-    exige(
-        FONTE.fullmatch(v.fonte) is not None,
-        f"Fonte curta fora do formato conhecido: {v.numero}",
-    )
-
-    marca = f"{MARCA} [{v.balde}]"
-
-    if v.balde == "ABSORVIDA":
-        exige(bool(dono), f"Dono ausente: {v.numero}")
-        marca += f" dono: {dono}"
-
-    if v.balde == "SEM PROVA":
-        marca += " so volta com caso real pela ENTRADA-DE-OBRA-1112-1620"
-
-    marca += f" prova: {v.fonte}. "
-
-    exige(
-        "|" not in marca and "\n" not in marca and "\r" not in marca,
-        f"Marca contem separador ou quebra: {v.numero}",
-    )
-    return marca
-
-
-def transforma(celulas, marca):
-    exige(len(celulas) >= 6, "Linha com celulas insuficientes")
-
-    novas = celulas.copy()
-    antigo = celulas[3]
-    moveu = len(marca + antigo) > TETO
-
-    if moveu:
-        novas[2] = celulas[2] + TRANSFERE + antigo
-        novas[3] = marca + PONTEIRO
-    else:
-        novas[3] = marca + antigo
-
-    exige(len(novas[3]) <= TETO, "A propria marca excede o teto")
-    return novas, moveu
-
-
-def confere(antes, depois, plano, reservadas, permitidas):
-    exige(len(antes) == len(depois), "Numero de linhas mudou")
-
-    for i, (velha, nova) in enumerate(zip(antes, depois)):
-        if i not in plano:
-            exige(velha == nova, f"Linha fora do alvo mudou: {i + 1}")
-            continue
-
-        v, marca, moveu = plano[i]
-        exige(v.balde in ALVOS, f"Balde indevido: {i + 1}")
-        exige(i in permitidas, f"Linha fora do universo: {i + 1}")
-        exige(i not in reservadas, f"Linha DIVIDA: {i + 1}")
-
-        a = velha.split("|")
-        b = nova.split("|")
-
-        exige(len(a) == len(b), f"Numero de celulas mudou: {i + 1}")
-
-        for j in range(len(a)):
-            if j not in {2, 3}:
-                exige(a[j] == b[j], f"Outra celula mudou: {i + 1}/{j}")
-
-        if moveu:
-            exige(
-                b[2] == a[2] + TRANSFERE + a[3]
-                and b[3] == marca + PONTEIRO,
-                f"Transferencia nao preservou texto: {i + 1}",
-            )
-        else:
-            exige(
-                b[2] == a[2] and b[3] == marca + a[3],
-                f"Estado anterior nao preservado: {i + 1}",
-            )
-
-        exige(len(b[3]) <= TETO, f"Teto excedido: {i + 1}")
-        exige(H._item_fechado(b), f"Juiz nao fechou: {i + 1}")
-
-    texto = "".join(depois)
-    exige(
-        texto.splitlines(keepends=True) == depois,
-        "A remontagem modificou a estrutura das linhas",
-    )
-    return texto.encode("utf-8")
-
-
-def grava(bruto, st, novo, ids):
-    temporario = None
-
-    try:
-        fd, nome = tempfile.mkstemp(
-            prefix=".BACKLOG.registro-limpo.",
-            dir=BACKLOG.parent,
-        )
-        temporario = Path(nome)
-
-        with os.fdopen(fd, "wb") as arquivo:
-            atual = os.fstat(arquivo.fileno())
-
-            if (atual.st_uid, atual.st_gid) != (st.st_uid, st.st_gid):
-                os.fchown(arquivo.fileno(), st.st_uid, st.st_gid)
-
-            os.fchmod(arquivo.fileno(), stat.S_IMODE(st.st_mode))
-            arquivo.write(novo)
-            arquivo.flush()
-            os.fsync(arquivo.fileno())
-
-        ativos = recentes(ids)
-        exige(
-            not ativos,
-            f"Obras com atividade superveniente em logs: {sorted(ativos)}",
-        )
-
-        # Ultima conferencia imediatamente antes da troca atomica.
-        atual, st_atual = foto()
-        exige(
-            atual == bruto and assinatura(st_atual) == assinatura(st),
-            "BACKLOG mudou desde a leitura; apply cancelado",
-        )
-
-        os.replace(temporario, BACKLOG)
-        temporario = None
-
-    finally:
-        if temporario is not None:
-            temporario.unlink()
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("vereditos", type=Path)
-    parser.add_argument("--aplicar", action="store_true")
-    parser.add_argument("--dono", action="append", default=[])
-    args = parser.parse_args()
-
-    registros = le_vereditos(args.vereditos)
-    explicitos = le_donos_explicitos(args.dono)
-    donos = mapa_donos()
-
-    bruto, st = foto()
-    texto = bruto.decode("utf-8")
-    linhas = texto.splitlines(keepends=True)
-    novas = linhas.copy()
-
-    inicio, fim = limites(linhas)
-    indice = indexa(linhas, inicio, fim)
-
-    # O bloco canonico OBRAS comeca antes da secao alvo.
-    # Donos podem morar nessa parte anterior.
-    # app/docs/BACKLOG.md:722,817-841,1364,2968.
-    comecos = [
-        i for i, linha in enumerate(linhas)
-        if linha.rstrip("\r\n") == H.MARCA_OBRAS
-    ]
-    exige(len(comecos) == 1, "OBRAS:INICIO ambiguo ou ausente")
-    indice_obras = indexa(linhas, comecos[0] + 1, fim)
-
-    raias_e_topo = protegidas(texto)
-
-    # Resolve TODOS os vereditos, inclusive DIVIDA, para impedir
-    # colisao entre uma divida e um alvo raspado.
-    casas = [candidatas(v.obra, indice) for v in registros]
-    numeros = Counter(v.numero for v in registros)
-    ids_x1 = Counter(v.obra for v in registros)
-    referencias = Counter(i for lista in casas for i in lista)
-
-    reservadas = {
-        i
-        for v, lista in zip(registros, casas)
-        if v.balde == "DIVIDA"
-        for i in lista
-    }
-
-    casadas = []
-    ausentes = []
-    repetidas = []
-
-    for v, lista in zip(registros, casas):
-        if (
-            numeros[v.numero] > 1
-            or ids_x1[v.obra] > 1
-            or len(lista) > 1
-            or any(referencias[i] > 1 for i in lista)
-        ):
-            repetidas.append(
-                (v.numero, v.balde, v.obra, [i + 1 for i in lista])
-            )
-        elif not lista:
-            ausentes.append((v.numero, v.balde, v.obra))
-        else:
-            casadas.append((v, lista[0]))
-
-    alvos = [(v, i) for v, i in casadas if v.balde in ALVOS]
-    ids_alvo = {linhas[i].split("|")[1].strip() for v, i in alvos}
-    logs_ativos = recentes(ids_al
-
-[truncado em 20000 de 23535 caracteres]
-
-_4468 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4469 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
