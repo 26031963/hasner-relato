@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 02:20** · publicado em **18/12/2026 02:21** (UTC-3)
+> Ultima resposta processada: **18/12/2026 02:25** · publicado em **18/12/2026 02:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 02:25 · sessao 95af3c5fb8c1 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar suite e RED-CERTO, opus verificar | onde: app/chamados/tests/e4b_c12_ast.py:26
+
+## Diagnóstico anterior à alteração
+
+| Falha | Classificação | Evidência na k10 |
+|---|---|---|
+| (a) 3 erros | Dublê desatualizado | `test_selo_lapide_legado.py:81` e `auditar_invariantes_chamados.py:51` |
+| (b) 3 falhas | Deslocamento de linha | `models.py:1547`, `:1845`, `:1865` |
+| (c) 1 falha | Consequência de (b) | `test_e4b_c12_base_sitio_mudou.py:59` |
+
+As três chamadas a `_gravar_estado` são idênticas às da k9 (`72313e643`, `models.py:1546`, `:1844`, `:1864`). O catálogo nominal foi atualizado nas respectivas linhas. `EXCECOES` permanece vazio e `CORPO` conserva nove entradas (`e4b_c12_ast.py:19-30`).
+
+## Diff entregue
+
+```diff
+--- a/app/chamados/tests/e4b_c12_ast.py
++++ b/app/chamados/tests/e4b_c12_ast.py
+@@ -26,3 +26,3 @@
+-    ('chamados/models.py', 'ChamadoColaborador.reabrir', 1546, '_gravar_estado'),
+-    ('chamados/models.py', 'ChamadoColaborador.encerrar', 1844, '_gravar_estado'),
+-    ('chamados/models.py', 'ChamadoColaborador.encerrar_por_competencia_trancada', 1864, '_gravar_estado'),
++    ('chamados/models.py', 'ChamadoColaborador.reabrir', 1547, '_gravar_estado'),
++    ('chamados/models.py', 'ChamadoColaborador.encerrar', 1845, '_gravar_estado'),
++    ('chamados/models.py', 'ChamadoColaborador.encerrar_por_competencia_trancada', 1865, '_gravar_estado'),
+```
+
+```diff
+--- a/app/chamados/tests/test_selo_lapide_legado.py
++++ b/app/chamados/tests/test_selo_lapide_legado.py
+@@ -71,2 +71,3 @@
+     def _classificar(self, pares, datas):
++        import chamados.models as M
+         from chamados.management.commands import auditar_invariantes_chamados as A
+@@ -81,4 +82,4 @@
+         class _PD:
+             objects = _QS()
++            VIA_DESLIGAMENTO = M.PerguntaDisputa.VIA_DESLIGAMENTO
+
+-        import chamados.models as M
+```
+
+## Sete ocorrências da suite [nao verificado]
+
+| Caso | Antes | Depois |
+|---|---|---|
+| Acervo até o corte (`test_selo_lapide_legado.py:94`) | ERROR | OK¹ |
+| Carimbo posterior (`:103`) | ERROR | OK¹ |
+| Via sem corte (`:113`) | ERROR | OK¹ |
+| Sítio `reabrir` (`models.py:1547`) | FAIL | OK |
+| Sítio `encerrar` (`models.py:1845`) | FAIL | OK |
+| Sítio `encerrar_por_competencia_trancada` (`models.py:1865`) | FAIL | OK |
+| Identidade da árvore atual (`test_e4b_c12_base_sitio_mudou.py:54`) | FAIL | OK |
+
+¹ Executados em memória com as funções e constantes reais extraídas da cópia. Execução pelo Django completo [nao verificado].
+
+- **16 testes estruturais passaram**, incluindo os selos de botão direto, update e base congelada (`test_e4b_c12_selo.py:48-52`, `test_e4b_c12_base_sitio_mudou.py:36-44`). [nao verificado]
+- **55/55 mutantes existentes morreram no subTest correspondente**, pelo verificador `e4b_c12_verificar.py:244-265`.
+- Suite integral e certificação externa [nao verificado]. [nao verificado]
+
+## Mutantes adicionais exercitados em memória
+
+Cada mutação abaixo produziu `AssertionError` no teste correspondente. São mutações independentes sobre `auditar_invariantes_chamados.py`. [nao verificado]
+
+**Escritor posterior ao corte** — morto por `test_selo_lapide_legado.py:109`.
+
+```diff
+@@ -477 +477 @@
+-        if via in _lei and via not in PISO_I6_COM_CORTE:
++        if via in _lei:
+```
+
+**Exclusão do próprio dia do corte** — morto por `test_selo_lapide_legado.py:100`.
+
+```diff
+@@ -483 +483 @@
+-            if _q is None or _q.date() <= PISO_I6_COM_CORTE[via]:
++            if _q is None or _q.date() < PISO_I6_COM_CORTE[via]:
+```
+
+**Admissão indiscriminada de via sem corte** — morto por `test_selo_lapide_legado.py:115`.
+
+```diff
+@@ -477 +477 @@
+-        if via in _lei and via not in PISO_I6_COM_CORTE:
++        if via not in PISO_I6_COM_CORTE:
+```
+
+## Mensagem para commit pela sessão [nao verificado]
+
+Padrão `selo`, conforme `docs/GLOSSARIO.md:15`.
+
+```text
+DESLIGADO-PORTA-DO-CHAMADO k11: sincroniza selos com a k10
+
+OBRA: DESLIGADO-PORTA-DO-CHAMADO
+
+LEI-AKITA: origem=CORPO e PisoComCorteTest, testemunha=_gravar_estado e universo_i6, RED=55 mutantes nominais e tres mutantes do piso, quem-mais-le=test_e4b_c12_base_sitio_mudou.py:54, juizes novos=0, padrao=selo
+```
+
+Diff restrito aos dois arquivos de teste apresentados, com `git diff --check` aprovado. Commit pendente pela sessão, conforme o brief. [nao verificado]
+
+## 18/12 02:22 · sessao d88a1d3b0a72 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certifica RED/GREEN e mutante t8 | onde: app/ponto/tests/test_teto_vira_aviso.py:121
+
+**DECIDIDO PELA LEI L-085: D**
+
+- A O195 atribui à véspera o turno cuja saída cabe no envelope, inclusive na fronteira das 09:42. `app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:65-75`.
+- A célula soberana fornece os marcos do dia atribuído. A coincidência da entrada às 04:00 com o cadastro de D+1 não altera o critério escrito. `app/docs/LEIS.md:71`, `app/ponto/turnos.py:275-279`.
+
+**Entrega:** teste novo afirmando dia D, teto de 732 minutos, ausência de C9 e `cross_meianoite=True`. `app/ponto/tests/test_teto_vira_aviso.py:121-146`.
+
+**Verificação isolada:** t7 passou. A retenção provisória da t6, reconstituída conforme o anexo, e o mutante falharam por asserção na linha 142. Certificação Django e HEAD original da t6 [nao verificado]. [nao verificado]
+
+**Mutante `t8_vespera_nao_liberada_o95`:** substituir `turnos_atuais=out` por `turnos_atuais=turnos` exclusivamente no O95. O RED detecta a atribuição indevida a D+1. `app/ponto/turnos.py:1163`.
+
+Os sete patches anteriores conservam seus sítios, pois a entrega contém exclusivamente a alteração no teste. [nao verificado]
+
+**Custo para a lista ao DP:** migração D+1 → D de 330 minutos de vão, teto 270 → 732 e retirada de um C9 no cenário apresentado. Pode atravessar a fronteira de competência. `app/ponto/turnos.py:177-213`, `app/ponto/janelas.py:36-44`. Incidência na frota e impacto financeiro [nao verificado].
+
+OBRA: MOTOR-LE-O-TURNO  
+LEI-AKITA: origem=O95, testemunha=_data_do_turno, RED=test_o95_vespera_liberada_pelo_fecho_anterior, juizes novos=0, padrao=juiz unico.
+
+Diff entregue para commit separado pelo Code, conforme a proibição de commit pelo construtor. [nao verificado]
 
 ## 18/12 02:20 · sessao 526d84137ea1 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2621,33 +2748,4 @@ L-111.
 LEI-AKITA: origem=app/ponto/registro_batida.py::_fechamento_por_evento, testemunha=três testes restaurados à main a6537934b, RED=x_1_candidata.txt (mutante c7), quem-mais-le=recalcular_por_evento, juizes novos=0, padrao=Single Writer Principle
 ```
 
-## 18/12 00:56 · sessao 3796a72e8e55 · PORTA-DO-EXPORT-SEM-BECO · construtor · origem=Code
-
-**c8 interrompida conforme solicitado.**
-
-Arquivo restaurado integralmente ao conteúdo de `a6537934b`. O diff confirma exatamente três exclusões. (`app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:85,252-253`, linhas da c7.)
-
-Encontrei outras referências ao callback da batida.
-
-- `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:121` — ainda exige `apos_lavra=relavrar_colaborador`.
-- `app/ponto/tests/test_juiz_unico_eventos.py:143` — mantém o dublê no ambiente de testes de `registro_batida`.
-
-O callback foi retirado em `app/ponto/registro_batida.py:261-262`.
-
-Alteração restrita ao arquivo autorizado. Testes [não verificado]. Sem commit, conforme a ordem de parar. [nao verificado]
-
-## 18/12 00:55 · sessao 7a048e9661f0 · - · - · origem=Ronald (tmux)
-
-- Na comp. 10, **um FN tem efeito contrafactual da cauda comprovado, mas carece de referência temporal**. É o único caso sem `derivado_em`, necessariamente fora dos nove candidatos à alteração da régua, porque o leitor R4 pula vínculos sem referência. Dados `x_4_saida_estrat4.txt:3` e `x_2_roteiro_estrat4.py`, funções `ler_vinculos` e `confirmar_motor_mensal`.
-
-- Dois FN têm referência, mas carecem de par de fotos aplicável. Sua interseção com os nove candidatos à régua permanece [nao verificado]. `HistoricoVinculo` guarda textos de/para e vigência, sem snapshots integrais. `app/colaboradores/models.py:548-587`. Existe uma fonte alternativa parcial através de `snapshot_ecs`, exclusivamente para atos com aceite, cuja ocorrência nesses casos é [nao verificado]. `app/colaboradores/services/vinculo.py:106-116`, `:408-424`.
-
-- A régua isolada muda o tratamento da folga. Não explica diretamente os quatro FN com diferença de banco, os dois com saída antecipada ou os dois com abono. `app/ponto/motor_calculo_v2.py:1637-1653`, `:2725-2778`, `:368-382`, `:3620-3625`, `:3710-3749`; `app/ponto/services/dia_pago.py:425-435`. A correspondência desses campos com os quatro FN restantes é [nao verificado].
-
-- Outros atributos causais testáveis incluem mudança efetiva das parciais pagas, contemplando todas as ausências consumidas pelo motor, e mudança de dia previsto na semana limítrofe para banco. `app/ponto/turnos.py:2611-2623`, `:2901-2918`; `app/ponto/services/credito_parcial.py:15-68`; `app/ponto/motor_calculo_v2.py:1283-1306`, `:1356-1372`, `:3710-3749`.
-
-- A impressão histórica da CCT contém quatro insumos identificáveis do motor. A contraprova pode compará-los com os atuais, desde que o vínculo entre o DiaPago e a lavra mensal seja demonstrado. `app/core/regua_cct.py:396-425`; `app/ponto/services/fechamento.py:341-348`, `:1454-1462`. O carimbo `lavrado_em` também pode mudar por backfill de furo e não comprova isoladamente essa vinculação. `app/ponto/services/dia_pago.py:699-712`.
-
-A distribuição do resíduo impede identificar individualmente os quatro colaboradores e provar a inexistência definitiva de fontes alternativas. [nao verificado]
-
-_4047 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4049 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
