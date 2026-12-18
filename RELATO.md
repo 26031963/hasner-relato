@@ -10330,6 +10330,12 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 18:06 colhido PETREA-CODEX-1212-0945 volta_w12/r.rc (18:03 rc=1): 7 de 8 selos verdes; o de vagas caiu so no caso coproc_morto, espera fixa de 0,5 s no teste; curado em 3d32d0381 com RED; selo inteiro em logs/PETREA-CODEX-1212-0945/volta_w13b
+- 18:06 colhido MOTOR-LE-O-TURNO medida_n1f/r.rc (18:04 rc=0): coleta e comparador do DIFF de frota prontos (controle fabricado 0 e 1); rodam com a n1f commitada
+- 18:06 AUDITA-REGISTROS: 11 sondas rodadas em leitura, 10 completas e 1 incompleta (1923); consolidacao no Codex
+- 18:04 colhido PREVISTO-ZERADO-SEM-GUARDA mutantes_c12/r.rc (18:01 rc=0): 5 bloqueios conferidos no codigo (ordem de trava na validacao inline, posto relido na transferencia, sonda READ ONLY, processo externo antes do commit, teste sem banco); volta c13 no construtor Codex, base f5abf8fe8
+- 18:04 colhido MOTOR-LE-O-TURNO diff_n1e/r.rc (18:01 rc=0): retrato da n1e, ja em redesenho na n1f: 6 colaboradores e 19 dias mudam; HE100 +39h15 e HE50 +2h nas comps 10 e 11; nao certifica, o DIFF da n1f decide
+- 18:04 colhido AUDITA-REGISTROS sondas/r.rc (18:02 rc=0): script unico das 11 linhas SONDA, so leitura
 - 18:01 colhido UI-SETAS-CLASSE construtor_s14/r.rc (18:00 rc=0): o Raio-X some na troca de empresa, mes ou ano, a resposta atrasada nao volta e o cabecalho traz a empresa; RED 6d1ab87db, cura 925d8b1a6; recorte com 5 mutantes e volta no ar.
 - 18:01 colhido INTERVALO-PRE-ASSINALADO-CONTRATO medida_delta/r.rc (17:59 rc=0): script do efeito da fatia 1 pronto, 0 perguntas de lei; ensaio e frota das comps 10, 11 e 12 na fila da sombra.
 - 17:58 LIMPEZA-3-ORIGEM-1212-2010: ! do Ronald recebido; conferencia das 494 no ar com o veto novo (commit fora de todo branch fica) e o veto de citada refeito; o apagar vem depois dela
