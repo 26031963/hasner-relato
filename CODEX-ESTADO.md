@@ -1,7 +1,185 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 04:25** · publicado em **18/12/2026 04:28** (UTC-3)
+> Ultima resposta processada: **18/12/2026 04:39** · publicado em **18/12/2026 04:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 04:39 · sessao 0eccb99da773 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+**bw5 entregue**, com RED escrito antes da cura e relatório em [app/r.md](r.md).
+
+- Cura mediante bind somente leitura das worktrees registradas encobertas pelo isolamento. [suite_impacto_host.sh:300](../bin/suite_impacto_host.sh:300)
+- RED verifica a visibilidade da pasta sob `/tmp`, a leitura e a recusa de escrita. [test_suite_impacto_host_mundo.sh:380](../bin/tests/test_suite_impacto_host_mundo.sh:380)
+- Sonda com dublês retornou RED 1, cura 0 e mutante 1. [r.md:49](r.md:49)
+
+**Mutante:** substituir por `: ;;` a inserção de `montagem_worktrees+=(--ro-bind "$wt" "$wt")` em `bin/suite_impacto_host.sh:312`.
+
+O bwrap real está bloqueado nesta caixa. A diferença de execução da main na bw3 permanece [nao verificado]. A certificação cabe ao Code e ao Opus. [r.md:40](r.md:40)
+
+As alterações estão na árvore de trabalho, com o HEAD na base solicitada.
+
+## 18/12 04:39 · sessao 157ed74e4f0f · O317 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: antecipar a recusa do emissor antes do INSERT | onde: app/ponto/portas/celula.py:1541
+
+## BLOQUEIO 1 — recusa posterior à escrita
+
+O fallback da b8 foi eliminado, mas a recusa de um pedido coberto sem `agora` ainda acontece depois da emissão do evento. `app/ponto/portas/celula.py:1541-1545`
+
+A reprodução em memória, pelo corpo real do emissor, confirmou:
+
+- Uma chamada ao emissor antes do `ValueError`.
+- Zero chamadas ao `save` da baixa.
+
+O emissor real executa `EventoCelula.objects.create`. O RED atual fiscaliza somente o `save` da baixa, deixando passar o INSERT anterior à recusa. `app/ponto/portas/celula.py:1514` · `app/chamados/tests/test_dia_batida_c1.py:136-155`
+
+**Cura exigida:** antecipar a recusa no caminho capaz de emitir um pedido coberto, preservando a emissão pendente sem `agora`. O critério de aceitação deve fiscalizar também a chamada ao emissor. `app/ponto/portas/celula.py:1525-1545`
+
+Nenhum chamador de produção identificado fornece `None` nesse caminho. O bloqueio decorre do requisito explícito de recusa anterior à escrita. `app/ponto/portas/regen_exportada.py:211-213,307`
+
+## 1. Origem do carimbo — aprovada
+
+`recalculado_em` possui um escritor canônico, que recebe diretamente o instante injetado e recusa `None`. O campo nasce anulável, sem relógio automático. `app/ponto/portas/celula.py:1517-1522,1545` · `app/escala/models.py:2009`
+
+As duas bordas identificadas são:
+
+- Comando do passivo — `app/chamados/management/commands/materializar_passivo_validado.py:87,106,114`.
+- Rodada do consumidor — `app/chamados/reconciliador.py:1573,1592,1656`.
+
+Ambas fornecem o instante do respectivo ato, conforme Clock Injection e LEI-AKITA 1. `app/docs/PLANO-PADROES.md:97-103` · `CLAUDE.md:11-13`
+
+A baixa por veto definitivo conserva a semântica preexistente de encerramento da etapa financeira. `app/escala/models.py:2007-2009` · `app/chamados/reconciliador.py:1655-1656`
+
+## 2. Recusas e censo de produção
+
+| Caminho | Resultado |
+|---|---|
+| `reparar` | Recusa antes da classificação e do atomic. `app/chamados/services/passivo_validado.py:349-359,431` |
+| REGEN com mapa de lavras | Recusa antes da validação, leitura do gravado e atomic. `app/ponto/portas/regen_exportada.py:211-219,271` |
+| Escritor da baixa | Recusa antes da atribuição e do próprio `save`. `app/ponto/portas/celula.py:1519-1522` |
+| Comando | Fornece `_agora` em ambos os caminhos. `app/chamados/management/commands/materializar_passivo_validado.py:87,104-106,113-114` |
+| `_trabalhar_o_par` | Recebe da API já validada e encaminha à REGEN. `app/chamados/services/passivo_validado.py:447-449,549-551` |
+| Emissão imediata | Sem chave lavrada, nasce pendente. `app/ponto/portas/celula.py:414` |
+| Emissão diferida | Recebe o instante posteriormente, dentro da REGEN. `app/ponto/portas/celula.py:419-422` · `app/ponto/portas/regen_exportada.py:306-307` |
+| Consumidor | Fornece o instante capturado na rodada. `app/chamados/reconciliador.py:1573,1592,1656` |
+
+O censo estático não revelou quebra de produção pela nova obrigatoriedade. Invocações externas à cópia [nao verificado].
+
+## 3. Emissão pendente — aprovada
+
+Sem chave lavrada, a comparação com a chave completa do pedido impede a baixa. O controle pendente do RED passou na execução local. `app/ponto/portas/celula.py:1537-1545` · `app/chamados/tests/test_dia_batida_c1.py:147-149`
+
+## 4. Testes fora do brief — aprovados [nao verificado]
+
+Conferidos os hunks de `x_3`. As asserções preexistentes foram preservadas e os instantes acrescentados são fixos.
+
+| Teste | Instante e referência | [nao verificado]
+|---|---|
+| `test_bug_par_projetado` | 02/10/2026, 10h, fuso explícito. `app/chamados/tests/test_bug_par_projetado.py:31-35,434-435,784-785` |
+| `test_e4c_f5_guarda_plantio_s144` | `AGORA` da fixture. `app/chamados/tests/test_e4c_f5_guarda_plantio_s144.py:111-112,197-198` |
+| `test_e4c_f5_passivo_releitura` | `AGORA` da fixture. `app/chamados/tests/test_e4c_f5_passivo_releitura.py:101-102` |
+| `test_o330_plantio_nao_abre_turno` | 09/07/2026, 09h UTC. `app/chamados/tests/test_o330_plantio_nao_abre_turno.py:127-128` |
+| `test_cadastro_futuro_c5e` | Meio-dia UTC de `HOJE`. `app/ponto/tests/test_cadastro_futuro_c5e.py:241-249` |
+
+A constante compartilhada `AGORA` também é fixa. `app/chamados/tests/cortes_f2_f9_apoio.py:31`
+
+## 5. RED e mutantes b9 — confirmados
+
+Executei os três testes na candidata e repeti a execução com as quatro alterações de comportamento da b9 revertidas somente em memória, pela infraestrutura existente. `app/chamados/tests/e4_catracas.py:4-9`
+
+| RED | Falha observada sem a cura |
+|---|---|
+| `test_dia_batida_c1.py:92` | Ausência do `ValueError` e entrada no atomic. |
+| `test_dia_batida_c1.py:109` | AssertionError ao entrar no atomic. |
+| `test_dia_batida_c1.py:133` | Ausência do `ValueError` e baixa com `criado_em`. |
+
+Resultado da inversão em memória, **5 falhas de asserção e zero erros**. Na candidata, os três testes passaram. `app/chamados/tests/test_dia_batida_c1.py:92-159`
+
+Os quatro mutantes de `x_4` também morreram isoladamente por asserção.
+
+- `sem_recusa_apply` — duas falhas. `app/chamados/tests/test_dia_batida_c1.py:100-103`
+- `sem_recusa_regen` — uma falha. `app/chamados/tests/test_dia_batida_c1.py:112,129`
+- `sem_recusa_escritor` — duas falhas. `app/chamados/tests/test_dia_batida_c1.py:151-155`
+- `fallback_criado_em` — duas falhas. `app/chamados/tests/test_dia_batida_c1.py:151-154`
+
+Cada mutante restaura o comportamento anterior correspondente. As expectativas decorrem da regra de origem e do relógio injetado. `CLAUDE.md:11-13` · `app/docs/PLANO-PADROES.md:103`
+
+A existência e a precedência do commit RED `114342e3d` [nao verificado]. O anexo registra 187 testes verdes e cinco falhas sem a cura. `x_9_red.txt:1-7`
+
+## 6. Mutantes antigos
+
+As três proteções continuam necessárias. Os conteúdos originais dos patches estão [nao verificado], pois `x_7` fornece somente os nomes. Reconstruí mutações equivalentes e conferi individualmente a aplicabilidade com `git apply --check` sobre a árvore entregue. A execução ORM desses mutantes [nao verificado].
+
+**b6_r13_fora_atomic.patch**
+
+Adia exclusivamente a baixa para depois do commit. R13 exige que ela já exista dentro do ato. `app/chamados/tests/test_o317_b1_lavra_unica.py:563-574`
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1542,7 +1542,7 @@
+         # Só o pedido nascido no atomic da lavra completa recebe esta baixa.
+         # A entrega da célula continua pendente, inclusive para a competência lavrada.
+         if chave == chave_lavrada:
+-            baixar_pedido_recalculo(evento, agora)
++            transaction.on_commit(lambda evento=evento: baixar_pedido_recalculo(evento, agora))
+ 
+ 
+ def _emitir_eventos_das_folgas_reescritas(colaborador_id, dias, *, hoje):
+```
+
+**b6_r5_baixa_vizinha.patch**
+
+Estende indevidamente a baixa à competência vizinha. R5 exige que essa competência permaneça pendente até o consumidor. `app/chamados/tests/test_o317_b1_lavra_unica.py:231-238`
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1541,7 +1541,7 @@
+         evento = emitir_evento_celula(cel, pedido_recalculo=pedido)
+         # Só o pedido nascido no atomic da lavra completa recebe esta baixa.
+         # A entrega da célula continua pendente, inclusive para a competência lavrada.
+-        if chave == chave_lavrada:
++        if chave_lavrada is not None:
+             baixar_pedido_recalculo(evento, agora)
+ 
+ 
+```
+
+**b7_relogio_interior.patch**
+
+Substitui o instante válido da borda por uma leitura interna. R13 injeta deliberadamente um instante distinto do relógio corrente. O mutante `fallback_criado_em` cobre a ausência de instante, deixando independente esta proteção. `app/chamados/tests/test_o317_b1_lavra_unica.py:552,563-573`
+
+```diff
+diff --git a/app/ponto/portas/regen_exportada.py b/app/ponto/portas/regen_exportada.py
+--- a/app/ponto/portas/regen_exportada.py
++++ b/app/ponto/portas/regen_exportada.py
+@@ -304,7 +304,8 @@
+             chave_lavrada = chave
+             lavras_regen[chave] = lavras_completas[chave]
+         for emitir_pedido in pedidos_duraveis:
+-            emitir_pedido(chave_lavrada=chave_lavrada, agora=agora)
++            from django.utils import timezone
++            emitir_pedido(chave_lavrada=chave_lavrada, agora=timezone.now())
+         _regua_depois = regua_das_linhas(colaborador, mes, ano)
+         _mudaram = campos_do_gravado_que_mudaram(_antes, _depois)
+         # A TRILHA E DO ATO, e ela guarda o hash dos DOIS lados -- e isso que transforma "mexeu" em "mexeu
+```
+
+## 7. Aval
+
+O diff fornecido preserva os arquivos do motor e altera o despacho, a confirmação da lavra e a baixa financeira. `app/ponto/services/fechamento.py:1552-1559,2230-2236`
+
+Os caminhos genéricos preexistentes continuam alcançando o escritor mensal de competências exportadas fora da GUARDA, conforme L-113. O diff reduz as repetições nesses caminhos. `app/docs/LEIS.md:161` · `app/chamados/reconciliador.py:1651-1656` · `app/ponto/services/fechamento.py:773,2230-2236`
+
+Aplicação efetiva do passivo ou alteração de gravado exportado em produção [nao verificado].
+
+## FILA 1 — confirmação incompleta pelo consumidor
+
+Permanece o defeito preexistente do laudo b8. Uma `RecusaDeProcedencia` do oráculo pode deixar `falha_lavra` vazia e incrementar `processados`. O consumidor aceita esse retorno como confirmação financeira, enquanto a REGEN exige lavra completa. `app/ponto/services/fechamento.py:1537-1559` · `app/chamados/reconciliador.py:1651-1656`
+
+A inspeção ocorreu em leitura. A confirmação independente do hash por Git está [nao verificado], pois a cópia não contém metadados de repositório acessíveis.
 
 ## 18/12 04:25 · sessao ebb671270911 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1472,151 +1650,4 @@ A conferência foi realizada em séri
 
 [truncado em 20000 de 20416 caracteres]
 
-## 18/12 02:59 · sessao 0ea4f2509015 · MOTOR-LE-O-TURNO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | proximo: decidir e selar as demais cascatas de ocupacao da vespera | onde: app/ponto/turnos.py:1278
-
-## BLOQUEIO
-
-### B1 — Alcance adicional da t7
-
-A t8 sela a liberação da véspera entre dois fechos O95. Encontrei outras duas formas de migração decorrentes da consulta à lista modificada.
-
-**A. D+1 → D também pelo O68b.**
-
-Contraexemplo estático, com cadastro D 21:30–05:42 e D+1 08:45–09:30. Todas as batidas em D+1:
-
-- E 00:00, S 00:10 (`Xi`), E 00:30 (`Xi`), E 04:00.
-- E 04:30, S 04:40 (`Xi`), E 05:00 (`Xi`), E 09:30.
-
-O primeiro turno recebe provisoriamente D. O segundo recebe D+1 pela ocupação da véspera. As duas pausas satisfazem o piso de 15 minutos e as candidatas posicionais satisfazem a comparação dos marcos. `app/ponto/turnos.py:301`, `:479`, `:894-908`, `:982-1007`, `:1278`, `:1423`.
-
-O O68b fecha o primeiro turno às 04:00, libera D e recolhe a saída posicional do segundo às 09:30. O segundo passa a D porque cabe no envelope até 09:42. `app/ponto/turnos.py:225`, `:1075-1085`.
-
-| Segundo turno | T6 | T8 |
-|---|---:|---:|
-| Dia | D+1 | D |
-| Teto | 285 min | 732 min |
-| C9 | Presente | Ausente |
-| `cross_meianoite` | False | True |
-
-Derivação pelo código e pelo comportamento anterior descrito em x_4. `app/ponto/turnos.py:73-89`, `:177-189`, `:319-324`, `:1075-1085`. Execução [nao verificado].
-
-A mesma liberação pode beneficiar um turno posteriormente fechado pelo O95, pela ordem das pós-passagens. `app/ponto/turnos.py:1478-1481`.
-
-**B. D → D+1 mesmo com saída dentro do envelope da véspera.**
-
-Cadastro D−1 e D 21:30–05:42. Cadastro D+1 00:00–00:30. Batidas:
-
-- D: E 00:00, S 13:00 (`Xi`).
-- D+1: E 00:00, S 09:30 (`Xi`).
-- D+2: E 12:00.
-
-O primeiro turno recebe provisoriamente D−1 e o segundo recebe D. No O95, o primeiro migra para D porque sua saída excede o envelope de D−1. Publicado o primeiro fecho, ele passa a ocupar D, pois encerrou no próprio dia D. O segundo perde a véspera, embora sua saída às 09:30 caiba no envelope até 09:42. `app/ponto/turnos.py:302-307`, `:1149-1168`, `:1278-1281`.
-
-| Segundo turno | T6 | T8 |
-|---|---:|---:|
-| Dia | D | D+1 |
-| Teto | 732 min | 270 min |
-| C9 | Ausente | Presente |
-| `cross_meianoite` | True | False |
-
-Derivação estática. `app/ponto/turnos.py:177-189`, `:312-324`, `:1163-1168`. Execução [nao verificado].
-
-Essa segunda figura amplia o alcance previsto no x_4, cujo controle de 09:30 conserva D quando a véspera está disponível. O RED correspondente cobre um turno isolado. `app/ponto/tests/test_teto_vira_aviso.py:100-118`.
-
-**Bloqueio único de alcance:** falta selar a liberação pelo O68b e a ocupação adquirida por um fecho anterior. Ambas decorrem do mesmo juiz e da atualização da consulta à véspera. `app/ponto/turnos.py:1075`, `:1163`, `:1277-1281`.
-
-## 1. Lei do caso t8
-
-**D, pela L-085/O195.**
-
-A entrada às 04:00 antecede `hf=05:42`, satisfaz a distância do início da véspera e a saída às 09:30 cabe no envelope inclusivo até 09:42. `app/ponto/turnos.py:62`, `:225`, `:298-307`, `app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:65-75`.
-
-A L-020 estabelece a soberania do DNA da célula. A L-087 decide o papel da batida. Nenhuma delas estabelece precedência para D+1 pela coincidência da entrada com seu marco cadastrado. `app/docs/LEIS.md:71`, `:119`, `:121`.
-
-## 2. RED novo
-
-**Selo estático correto para a figura do x_2.**
-
-- Usa batidas sintéticas e o `parear_turnos` real, com papel `Xi`. `app/ponto/tests/test_teto_vira_aviso.py:33-35`, `:121-133`.
-- Exige os dois pares fechados, o dia D e `cross_meianoite=True`. `app/ponto/tests/test_teto_vira_aviso.py:134-142`.
-- Consulta o teto pela função real e exige ausência do carimbo e do aviso C9. `app/ponto/tests/test_teto_vira_aviso.py:143-146`.
-- Alcança o O95 e o `_data_do_turno` através de `_mk`. `app/ponto/turnos.py:1153-1168`, `:312-324`.
-
-**RED na main integralmente revertida:** o import da linha 9 exige `pares_acima_do_teto`, símbolo introduzido pela obra em substituição ao leitor anterior. A reversão de x_5 torna esse import incompatível. O x_9 registra erro de carregamento do módulo. `app/ponto/tests/test_teto_vira_aviso.py:9`, `app/ponto/turnos.py:192`. Execução do RED-CERTO sobre a main [nao verificado].
-
-## 3. Mutante t8
-
-A substituição proposta em x_3 é localizada. Consultar `turnos` conserva o primeiro turno aberto durante o julgamento do segundo. Este recebe D+1 e `cross_meianoite=False`, derrubando a asserção da linha 142. `app/ponto/turnos.py:1149-1168`, `:1278`, `app/ponto/tests/test_teto_vira_aviso.py:142`.
-
-O mutante reproduz o comportamento anterior nessa figura e também congela outras mudanças de ocupação ocorridas durante o próprio O95. A reconstrução pelo juiz definitivo permanece ativa. `app/ponto/turnos.py:1163`.
-
-O x_3 relata morte por asserção na execução isolada. Certificação independente do mutante e do GREEN Django [nao verificado].
-
-## FILA (5)
-
-1. **HE crua.** Incidência com janela desligada ou afastada pela L-084 [nao verificado]. `app/ponto/motor_calculo_v2.py:1748`, `:1877`, `:1927`.
-2. **Substituição de períodos pela ata.** Alcance integrado [nao verificado]. `app/ponto/motor_calculo_v2.py:678`, `:736`.
-3. **Comentários antigos.** Permanecem pendentes. `app/config/crons.py:556-558`, `app/ponto/turnos.py:219-222`.
-4. **RED-CERTO, GREEN oficial e mutantes.** Certificação final [nao verificado].
-5. **Lista ao DP.** Ampliar a medição para as cascatas acima, incluindo ganho e perda de C9, em ambas as direções e na fronteira de competência. `app/ponto/services/teto_na_lista.py:56-73`, `app/ponto/janelas.py:36-44`. Incidência e impacto financeiro [nao verificado].
-
-A fila 5 ganhou alcance. Agravamento das demais pendências [nao verificado].
-
-**Nota de verificação:** identidade Git do hash solicitado e execução independente dos testes [nao verificado]. Laudo obtido por leitura estática da cópia e dos anexos. [nao verificado]
-
-## 18/12 02:57 · sessao 3bef51922b69 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
-
-RESUMO: os três selos precisam de medição pelo executor confiável | proximo: preservar os julgamentos dentro do bwrap e executar as chamadas Docker no host | onde: bin/suite_impacto_host.sh:56-113
-
-### 1. Inventário e prepush
-
-**Escolho (c).** Preparação e julgamento dentro do bwrap, com execução dos containers pelo executor confiável. Os resultados de cada execução, incluindo o rc, retornam em arquivos RO. A medição continua incidindo sobre a árvore candidata. (`bin/tests/test_inventario_pessoal_no_commit.sh:23-29`, `bin/tests/test_prepush_testa_o_commit.sh:87-105`)
-
-Já existe precedente para Docker lançado pelo host:
-
-- Prepush materializa o commit e monta `$ARVORE_PUSH/app`. `bin/pre-push.sh:39-42,142-145`.
-- Régua executa todos os selos e bloqueia diante de qualquer vermelho. `bin/regua.sh:134-145`.
-
-Executar integralmente os dois scripts candidatos no host daria acesso ao daemon ao shell candidato. O executor deve controlar os comandos, argumentos e montagens. (`bin/suite_impacto_host.sh:56-57,105-113`)
-
-Essa solução preserva os dois selos, seus casos MORDE e o portão obrigatório da bateria. Aplica LEI-AKITA 1, 5, 6 e 8, L-001, L-003 e L-070. (`CLAUDE.md:11-30`, `app/docs/LEIS.md:59-61,99`, `app/docs/CORTES.md:695`)
-
-O literal de CURAS-PELO-OPUS-1812-0120 está [nao verificado] na cópia.
-
-### 2. Cpuset
-
-**Cabe no arquivo RO, como MUNDO.** O host coleta `docker ps` e `docker inspect`, entregando nome, comando e cpuset. O selo conserva a comparação com `TESTE_CPUSET`. (`bin/tests/test_cpuset_de_teste.sh:38-52`)
-
-- `ps` com sucesso e zero containers → lista vazia válida.
-- `ps` ou `inspect` falho → vermelho por medição indisponível.
-
-Hoje a falha de `ps` desaparece na substituição de processo da linha 50. O RED fornecido já cobra rc 1. (`bin/tests/test_suite_impacto_host_mundo.sh:157-165`)
-
-### 3. Sítios exatos da mudança proposta
-
-| Arquivo e linhas atuais | Cura |
-|---|---|
-| `bin/tests/test_inventario_pessoal_no_commit.sh:20-38,41-66` | Separar preparação das regras normais e mutadas da execução Docker. Consumir ambas as saídas com rc, exigindo OK no caso normal e a coluna descoberta no MORDE. |
-| `bin/tests/test_prepush_testa_o_commit.sh:82-108` | Materializar HEAD e obter `--montagem` dentro do isolamento. O executor realiza o par com e sem montagem. O selo julga ambos os resultados. Falha do Docker deve impedir verde. |
-| `bin/tests/test_cpuset_de_teste.sh:38-52` | Consumir a fotografia RO quando `SELOS_MUNDO_DIR` estiver definido. Na chamada manual, verificar explicitamente o rc das consultas. |
-| `bin/suite_impacto_host.sh:18-26,58-65,69,89-104` | Incorporar a aquisição do cpuset e as duas medições de árvore, incluindo preparação isolada, resultados RO e desconto do tempo gasto. |
-| `bin/suite_impacto_host.sh:105-117` | Preservar isolamento de rede e `/run`. A execução direta das linhas 116-117 também merece guarda quando houver Docker acessível à candidata. |
-
-**Ponto decisivo do prepush:** `$MNT` vem de código candidato. O executor precisa validar os argumentos e caminhos antes de entregá-los ao daemon. O MORDE deve distinguir staticfiles ausente de falha na execução do container. (`bin/tests/test_prepush_testa_o_commit.sh:91-105`, `bin/arvore_do_push.sh:50-82`)
-
-### 4. Ordem e despacho
-
-A árvore confirma a ordem do glob e o retorno no primeiro vermelho. Cpuset precede ensaio; inventário, prepush e publicação vêm depois. (`bin/suite_impacto_host.sh:8,35-48`)
-
-O RELATO registra cinco voltas sem verde desde b0062d69c naquele censo. A totalidade das execuções históricas permanece [nao verificado]. (`app/docs/RELATO.md:618,7546`)
-
-- **Opus** — os três selos, pela JUIZ-FECHADA e pelas ocorrências em inventário:6, prepush:4,59 e cpuset:23. `bin/codex_pergunta.sh:293-302,347-350`.
-- **Codex** — `bin/suite_impacto_host.sh`, fora da lista literal. `bin/codex_pergunta.sh:297-302`, `CLAUDE.md:279-284`.
-
-Pronto da cura exige RED, MORDE, bateria completa e inteira verde, preservando os tetos existentes. (`app/docs/CORTES.md:695`, `.claude/skills/cura-e-selos/SKILL.md:16-17,50-57`, `.claude/skills/suite-e-pistas/SKILL.md:20-24`)
-
-Implementação e certificação da proposta [nao verificado].
-
-_4074 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4076 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
