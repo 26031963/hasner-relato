@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:31** · publicado em **18/12/2026 17:31** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:33** · publicado em **18/12/2026 17:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:33 · sessao 39d2ccf60b0b · - · - · origem=Ronald (tmux)
+
+| BACKLOG linha | obra | balde | prova | dinheiro | passo-depois |
+|---:|---|---|---|---|---|
+| 2840 | RELOGIO-NA-BORDA | DIVIDA | `app/escala/signals.py:67,119` e `app/colaboradores/services/pos_vinculo.py:62` ainda leem o dia durante regeneração e rejulgamento. | sim | nao |
+| 2841 | RELOGIO-NA-BORDA-OPUS-C5E | DIVIDA | `app/escala/management/commands/corrigir_vinculo_vigencia.py:86` chama sem hoje; `app/colaboradores/services/vinculo.py:768,780` relê o relógio. | sim | nao |
+| 2842 | VIGIA-PAREADOR-DIA-CIVIL | DIVIDA | `app/ponto/services/vigia_pareador_celula.py:111` procura pela data civil; `app/escala/utils.py:2115,2123` usa data do turno e cruzamento declarado pelo juiz. | nao | nao |
+| 2844 | TIPO-ATA-12-CHAVES-B | DIVIDA | `app/ponto/services/cartorio.py:744,755,780` grava luz e horas órfãs sem instante com fuso. | sim | nao |
+| 2845 | TIPO-DNA-9-CHAVES | DIVIDA | `app/ponto/management/commands/gerar_celulas.py:69` grava instante naive; `app/ponto/services/lastro.py:170` lê DNA cru. | sim | nao |
+| 2849 | E3-PENDENTE-NAO-BOOL | ABSORVIDA | TIPO-ATA-12-CHAVES-A, BACKLOG.md:2843, conforme encaminhamento de BACKLOG.md:2849. Divergência persiste em `app/ponto/services/lastro.py:162` e `app/chamados/models.py:4267`. | — | nao |
+| 2852 | TIPO-ITEM3-CONTRACT | SEM PROVA | Portão de zero legado na frota não verificado. Leitura tolerante em `app/ponto/services/lastro.py:135–138`; censo canônico ausente do `app/ponto/management/commands/tripwire_celulas.py:361–399`. Sonda de leitura dos estados da ata bastaria para verificar o portão. | — | nao |
+| 2854 | TIPO-V5-NAO-BLOQUEANTES | DIVIDA | `app/ponto/management/commands/tripwire_celulas.py:85,249` lê relógio nos helpers; divergência do vigia permanece em `app/ponto/services/vigia_pareador_celula.py:111`. | nao | nao |
+| 2857 | ESPINHA-NA-FRENTE | MORTA | Ordem pontual de vagas substituída por ordens posteriores, BACKLOG.md:2054,1986,2010. | — | nao |
+| 2858 | PRODUCAO-MAXIMA | MORTA | Regime de vagas de 15/11 substituído por teto de três construtores e ordens posteriores, BACKLOG.md:2874,2010. | — | nao |
+| 2859 | ESPELHO-VERDADE-FECHO-V0 | ABSORVIDA | EV-NA-BRECHA-1611 e R1-SEM-DONO-2611, BACKLOG.md:834,846. RELATO.md:6774 documenta atribuição de 65 dias em 04/12 e :5380 medida integral de soma/desenho em 13/12. | — | sim |
+| 2860 | ESPELHO-VERDADE-FECHO-V1 | FEITA | Quatro cortes registrados em PROMPTS.md:2411,2412,2415,2416; RELATO-ARQUIVO.md:45464,45473,45475,45476. | — | nao |
+| 2862 | ESPELHO-VERDADE-FECHO-V2 | SEM PROVA | Falta medir zero ESTRUTURA em E1 e E3; RELATO.md:1053 encaminha caso nominal à V2 em 06/12. Sonda de leitura por classe e dono bastaria. | — | sim |
+| 2863 | PRIORIDADE-ESPELHO-VERDADE-E-TRES-CORTES | FEITA | RELATO-ARQUIVO.md:45486–45495; commit ac92221af. | — | nao |
+| 2864 | LATERAIS-SEGUNDA-LEVA-1611 | FEITA | RELATO-ARQUIVO.md:45480–45485; commit ac92221af. | — | nao |
+| 2865 | RESPOSTAS-MAPA-V0-1611 | FEITA | Commit d45c06bd7; cortes E3, E5, E1 e R4 em PROMPTS.md:2411,2412,2415,2416. | — | nao |
+| 2866 | ESPELHO-VERDADE-FECHO-V3 | ABSORVIDA | O48, O252, O254 e O257, BACKLOG.md:1506,1680,1682,1683. | — | nao |
+| 2867 | ESPELHO-VERDADE-FECHO-V4 | ABSORVIDA | L-120, LEIS.md:143; PORTAO-FATURAMENTO-RESTO, BACKLOG.md:1735, triagem de 11/12. | — | sim |
+| 2869 | RESPOSTAS-BO-1611-C1 | FEITA | Quadro e pedidos concluídos, RELATO-ARQUIVO.md:45601. | — | nao |
+| 2870 | MIUDOS-NA-FILA-DE-LOTES | ABSORVIDA | MIUDOS-REABRE-O-ITEM-3, BACKLOG.md:2871, substitui o item de construção. | — | nao |
+| 2871 | MIUDOS-REABRE-O-ITEM-3 | FEITA | Quadro revisto e elegíveis zero, RELATO-ARQUIVO.md:45503. | — | nao |
+| 2873 | ESPURIAS-VAGA-2 | FEITA | Commit 335650292, RELATO.md:10838 confirma C8, O62 e DSTL1 no ar. | — | nao |
+| 2874 | LATERAIS-EM-PARALELO | MORTA | Ordem substituída, BACKLOG.md:2010; PAR encerrada em 17/12, BACKLOG.md:2165; pista 2 executada, BACKLOG.md:2678. | — | sim |
+
+**Contagem** — 7 feitas, 5 absorvidas, 6 dívidas (4 dinheiro), 3 mortas, 2 sem prova. Total 23.
+
+**Dívidas dinheiro sim**
+
+- 2840 — Injetar dia único nos caminhos internos de cadastro e regeneração (`signals.py:67,119`, `pos_vinculo.py:62`).
+- 2841 — Propagar hoje pela correção de vigência e seus efeitos (`corrigir_vinculo_vigencia.py:86`, `vinculo.py:768,780`).
+- 2844 — Gravar fatos horários da ata com instante e fuso (`cartorio.py:744,755,780`).
+- 2845 — Tipar DNA e gravar instante de lâmpada com fuso (`gerar_celulas.py:69`, `lastro.py:170`).
+
+**Dívidas dinheiro nao**
+
+- 2842 — Fazer o vigia ler a atribuição da data pelo juiz do turno (`vigia_pareador_celula.py:111`, `escala/utils.py:2115,2123`).
+- 2854 — Retirar leituras internas do relógio do tripwire e alinhar o vigia à atribuição do turno (`tripwire_celulas.py:85,249`, `vigia_pareador_celula.py:111`).
+
+## 18/12 17:33 · sessao c5932e73e616 · - · - · origem=Ronald (tmux)
+
+Faixa 2735–2775 auditada, 23 obras.
+
+- FEITA: 3
+- ABSORVIDA: 2
+- DÍVIDA: 17, sendo 1 de dinheiro
+- MORTA: 0
+- SEM PROVA: 1
+
+Resultados e referências entregues ao agente principal. A dívida de dinheiro está em `app/ponto/management/commands/aplicar_col900.py:236-254`. A única obra com passo posterior a 30/11 comprovado nesta faixa é PLACAR-RETIDO-DO-LASTRO (`app/docs/RELATO.md:4072`, `4540`).
 
 ## 18/12 17:31 · sessao 6a12f2103616 · ESTOQUE-PARADO-1812-1700 · verificador · origem=Code
 
@@ -1224,47 +1278,4 @@ Das 46 dívidas, **7 são de dinheiro e 39 são de outras naturezas**, conforme 
 
 [truncado em 20000 de 25303 caracteres]
 
-## 18/12 17:19 · sessao 65f5ca831ff3 · - · - · origem=Ronald (tmux)
-
-TELA-01–65 conferidos: **46 válidos, 17 curados/conformes e 2 inconclusivos**. Dos 17 curados/conformes, seis saíram formalmente do registro. Os restantes ainda têm entrada em `core/juizes.py:770-944`.
-
-As seis baixas formais são:
-
-- TELA-03 — O200, `6c53bc46`. `app/docs/BACKLOG.md:1651`.
-- TELA-09 — UI-PAINEL/DASHBOARD-V2, projeção compartilhada. `app/docs/BACKLOG.md:1309-1310`. Commit específico da baixa [nao verificado].
-- TELA-21 — EXPIRACAO-DA-ABERTA-COPIA-ANTIGA, `f002d6da7`, pouso `20fc5accd`. `app/docs/RELATO.md:783,1216`.
-- TELA-31 — O254, Marco B, 12/10. `app/docs/TICKETS.md:164`.
-- TELA-38 — FLUXO 2 M4, `8730e310`.
-- TELA-39 — FLUXO 2 M3, `abc33bca`. Ambos em `app/docs/RELATO-ARQUIVO.md:50898` e `app/core/juizes.py:843-852`.
-
-As tabelas por tela, evidências individuais e candidatos à troca simples de leitor foram encaminhados ao agente principal. Nenhum arquivo alterado.
-
-## 18/12 17:17 · sessao 6b2628879838 · - · - · origem=Ronald (tmux)
-
-**Dono por escopo histórico, sem dupla contagem**
-
-| Família | Itens | Escopo escrito |
-|---|---:|---|
-| Tela | 117 | O31, ESTEIRA-RETA-FINAL. Transferidos à sessão pelo FABRICANTE-DESLIGADO, por pergunta. |
-| Portas | 124 | O31, CENSO-PORTAS e smoke JS-CINTURAO. Mesma transferência. |
-| Feriado/prazo | 13 | S6 e validação posterior O243. |
-| Ausência, célula, turno, fechamento e batida | 24 | Espinha O134, contratos O35, S2–S7 e S-BATIDA. Todos baixados do registro atual. |
-| **Total** | **278** | |
-
-Fontes: `app/docs/BACKLOG.md:1489,1493,1583,1670`; `app/docs/CORTES.md:383`; `app/docs/TICKETS.md:611,955–976,1104,1132,1143`; `app/docs/PROMPTS.md:33`; `app/core/juizes.py:733–740,1065–1072`.
-
-A O31 expressamente manda agrupar os leitores por pergunta. O corte FABRICANTE-DESLIGADO restitui à sessão a execução de tela e portas. Não encontrei obra ativa que assuma a quitação integral dos 241 itens dessas famílias. A ausência de uma obra individual para cada sítio remanescente é [nao verificado].
-
-A ESMERIL-V2 tem escopo próprio de auditoria, propriedades, estrutura Python, segurança, front, código morto, testes e fiscalização de leitores em laços ou recalculando lavra. Seu disparo é manual, depois do 20/20 e da palavra de Ronald. O243 contempla expressamente feriado/prazo e os demais setores críticos, exceto batida. `app/docs/BACKLOG.md:1932,1670`; `app/docs/CORTES.md:509,645`.
-
-**19/20:** a autoridade é `app/core/contratos_estruturais.py:1043–1069`. Sete famílias × três contratos + GLOBAL − dois contratos de parâmetro das famílias sem cadastro, pela L-100. As exceções declaradas são fiscalizadas pelo selo `app/core/tests/test_selo_contratos_estruturais.py:23–43,73–97`.
-
-Os 24 itens antigos das famílias da matriz integravam suas exceções. As outras 254 entradas (117 + 124 + 13) pertencem a contadores independentes. Os 242 remanescentes não alteram diretamente o 19/20.
-
-A célula vermelha é **turno/marcos × um juiz por pergunta**, pois ainda existe `DIVIDA_DIA_DA_BATIDA`. A lista tem **48 sítios J**, contados pelos ordinais declarados, incluindo 14 no motor. A baixa exige a obra DIA-DA-BATIDA-JUIZ-UNICO, com prova pelo selo. `app/core/contratos_estruturais.py:225–249`; `app/ponto/tests/test_contract_no_batida_date.py:150–424,426–445,635–641`; `app/docs/BACKLOG.md:1925,1928`.
-
-A célula chamado × juiz já está verde mediante a CADEIA p4. `app/core/contratos_estruturais.py:265–275`; `app/docs/BACKLOG.md:2115`.
-
-**Portões:** a regra literal do gerador é de setembro. O dinheiro atualmente segue a competência guardada, o ESPELHO-ONLINE e a zona inviolável do motor. O smoke depende do caminho de front realmente alterado. Nova obra exige as três perguntas da ENTRADA-DE-OBRA. `bin/gerar_backlog.py:29–61`; `.claude/skills/dinheiro-e-exportacao/SKILL.md:20–37`; `.claude/skills/front-ui/SKILL.md:15–17`; `CLAUDE.md:189–191,233–239`.
-
-_4396 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4398 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
