@@ -10177,6 +10177,10 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 11:40 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: volta_e4 em voo, depois opus final e pouso
 - 11:43 DECIDIDO PELA LEI L-084 (corte Ronald INTERVALO-PERGUNTA-A-L084-1812-1145): dia que o cadastro nao descreve nao desconta pausa pelo cadastro, vale a main; c68 superada, cadeia dela cancelada por mim as 11:43 (PRE-APROVADO-AMPLIA a), sem veredito
 - 11:43 DESPACHO INTERVALO-PERGUNTA-A-L084-1812-1145: conferencia do aval, censo e casos RED -> Codex leitura | cura c69 -> Codex construtor | medida dos 15 dias e DIFF 10/11/12 -> sombra | item 3 -> so registro
+- 11:45 colhido MOTOR-REDUZ-1812-1135 r.rc (11:42 rc=0): verde; criterio (iii) sem certificado, col451 e falso positivo da geometria; construtor da 1/N so abre depois da medida na sombra
+- 11:45 DESPACHO MOTOR-LE-O-TURNO 1/N: sonda do criterio (logs/MOTOR-LE-O-TURNO/sonda_criterio) -> Codex leitura | rodar na sombra -> sessao
+- 11:45 colhido DESLIGADO-PORTA-DO-CHAMADO inteira_m2/r.rc (11:44 rc=0): verde em 2d9c78993, wt=igual; pouso_m2 lancado (aval DESLIGADO-SOLTA-M2-1812-1115), fatia 1/2
+- 11:45 colhido O156 pdf_e1/r.rc (11:44 rc=1): sonda sem colab, horas_folga_trabalhada do DiaPago vazia na comp 10; nao e defeito da obra; refeita em pdf_e2 pela comp 11 na arvore f7d471869
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
