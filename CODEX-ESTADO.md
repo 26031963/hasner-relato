@@ -1,7 +1,161 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 02:52** · publicado em **18/12/2026 02:53** (UTC-3)
+> Ultima resposta processada: **18/12/2026 02:57** · publicado em **18/12/2026 02:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 02:57 · sessao 3bef51922b69 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
+
+RESUMO: os três selos precisam de medição pelo executor confiável | proximo: preservar os julgamentos dentro do bwrap e executar as chamadas Docker no host | onde: bin/suite_impacto_host.sh:56-113
+
+### 1. Inventário e prepush
+
+**Escolho (c).** Preparação e julgamento dentro do bwrap, com execução dos containers pelo executor confiável. Os resultados de cada execução, incluindo o rc, retornam em arquivos RO. A medição continua incidindo sobre a árvore candidata. (`bin/tests/test_inventario_pessoal_no_commit.sh:23-29`, `bin/tests/test_prepush_testa_o_commit.sh:87-105`)
+
+Já existe precedente para Docker lançado pelo host:
+
+- Prepush materializa o commit e monta `$ARVORE_PUSH/app`. `bin/pre-push.sh:39-42,142-145`.
+- Régua executa todos os selos e bloqueia diante de qualquer vermelho. `bin/regua.sh:134-145`.
+
+Executar integralmente os dois scripts candidatos no host daria acesso ao daemon ao shell candidato. O executor deve controlar os comandos, argumentos e montagens. (`bin/suite_impacto_host.sh:56-57,105-113`)
+
+Essa solução preserva os dois selos, seus casos MORDE e o portão obrigatório da bateria. Aplica LEI-AKITA 1, 5, 6 e 8, L-001, L-003 e L-070. (`CLAUDE.md:11-30`, `app/docs/LEIS.md:59-61,99`, `app/docs/CORTES.md:695`)
+
+O literal de CURAS-PELO-OPUS-1812-0120 está [nao verificado] na cópia.
+
+### 2. Cpuset
+
+**Cabe no arquivo RO, como MUNDO.** O host coleta `docker ps` e `docker inspect`, entregando nome, comando e cpuset. O selo conserva a comparação com `TESTE_CPUSET`. (`bin/tests/test_cpuset_de_teste.sh:38-52`)
+
+- `ps` com sucesso e zero containers → lista vazia válida.
+- `ps` ou `inspect` falho → vermelho por medição indisponível.
+
+Hoje a falha de `ps` desaparece na substituição de processo da linha 50. O RED fornecido já cobra rc 1. (`bin/tests/test_suite_impacto_host_mundo.sh:157-165`)
+
+### 3. Sítios exatos da mudança proposta
+
+| Arquivo e linhas atuais | Cura |
+|---|---|
+| `bin/tests/test_inventario_pessoal_no_commit.sh:20-38,41-66` | Separar preparação das regras normais e mutadas da execução Docker. Consumir ambas as saídas com rc, exigindo OK no caso normal e a coluna descoberta no MORDE. |
+| `bin/tests/test_prepush_testa_o_commit.sh:82-108` | Materializar HEAD e obter `--montagem` dentro do isolamento. O executor realiza o par com e sem montagem. O selo julga ambos os resultados. Falha do Docker deve impedir verde. |
+| `bin/tests/test_cpuset_de_teste.sh:38-52` | Consumir a fotografia RO quando `SELOS_MUNDO_DIR` estiver definido. Na chamada manual, verificar explicitamente o rc das consultas. |
+| `bin/suite_impacto_host.sh:18-26,58-65,69,89-104` | Incorporar a aquisição do cpuset e as duas medições de árvore, incluindo preparação isolada, resultados RO e desconto do tempo gasto. |
+| `bin/suite_impacto_host.sh:105-117` | Preservar isolamento de rede e `/run`. A execução direta das linhas 116-117 também merece guarda quando houver Docker acessível à candidata. |
+
+**Ponto decisivo do prepush:** `$MNT` vem de código candidato. O executor precisa validar os argumentos e caminhos antes de entregá-los ao daemon. O MORDE deve distinguir staticfiles ausente de falha na execução do container. (`bin/tests/test_prepush_testa_o_commit.sh:91-105`, `bin/arvore_do_push.sh:50-82`)
+
+### 4. Ordem e despacho
+
+A árvore confirma a ordem do glob e o retorno no primeiro vermelho. Cpuset precede ensaio; inventário, prepush e publicação vêm depois. (`bin/suite_impacto_host.sh:8,35-48`)
+
+O RELATO registra cinco voltas sem verde desde b0062d69c naquele censo. A totalidade das execuções históricas permanece [nao verificado]. (`app/docs/RELATO.md:618,7546`)
+
+- **Opus** — os três selos, pela JUIZ-FECHADA e pelas ocorrências em inventário:6, prepush:4,59 e cpuset:23. `bin/codex_pergunta.sh:293-302,347-350`.
+- **Codex** — `bin/suite_impacto_host.sh`, fora da lista literal. `bin/codex_pergunta.sh:297-302`, `CLAUDE.md:279-284`.
+
+Pronto da cura exige RED, MORDE, bateria completa e inteira verde, preservando os tetos existentes. (`app/docs/CORTES.md:695`, `.claude/skills/cura-e-selos/SKILL.md:16-17,50-57`, `.claude/skills/suite-e-pistas/SKILL.md:20-24`)
+
+Implementação e certificação da proposta [nao verificado].
+
+## 18/12 02:54 · sessao 32c343f5a4f1 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+**OBRA: SELOS-LENTOS-CENSO-300 — bw1 parcialmente construída, bloqueada pela LISTA FECHADA.**
+
+### Cura entregue
+
+- O executor coleta `pg_database` e a lista de nomes no host, monta os arquivos somente para leitura e preserva o isolamento de `/run` e da rede. `bin/suite_impacto_host.sh:58-105`.
+- Os dois selos consomem `SELOS_MUNDO_DIR` e preservam a medição direta quando chamados manualmente. Medição indisponível resulta em vermelho. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:38-50`, `bin/tests/test_publicacao_sem_nome.sh:37-59`.
+- O tempo da aquisição é descontado do teto do selo. `bin/suite_impacto_host.sh:9-24,58-64`.
+
+### Bloqueio dos três selos restantes
+
+O JUIZ-FECHADA também proíbe selos que nomeiam arquivos protegidos em comentários ou código. `bin/codex_pergunta.sh:293-302`.
+
+| Selo protegido | Ocorrência |
+|---|---|
+| Inventário pessoal | `bin/tests/test_inventario_pessoal_no_commit.sh:6` |
+| Prepush | `bin/tests/test_prepush_testa_o_commit.sh:4,59` |
+| Cpuset | `bin/tests/test_cpuset_de_teste.sh:23` |
+
+Esses três arquivos precisam da construção pelo Code.
+
+### RED observado
+
+| Caso | Antes | Depois |
+|---|---|---|
+| Lista de bancos limpa | Vermelho | Verde | [nao verificado]
+| `sombra` ou `juliani_ref_x` | Sem medição | Vermelho pelo banco proibido |
+| Leitura falha ou vazia | Sem leitura do host | Vermelho |
+| Publicação limpa | Vermelho | Verde | [nao verificado]
+| Publicação com nome sintético | Sem medição | Vermelho pelo achado |
+| `docker ps` falho | Falso verde | Falso verde, pendente | [nao verificado]
+
+Fonte do ensaio local com dublês: `bin/tests/test_suite_impacto_host_mundo.sh:135-167`.
+
+O novo teste permanece com **rc 1 exclusivamente pelo cpuset protegido**. Os sete testes existentes do executor passaram localmente. `bin/tests/test_suite_impacto.py:957-1041`.
+
+### Mutantes para o verificador
+
+**m_bw_socket_montado** — o dublê de bwrap acusa exposição do socket. `bin/tests/test_suite_impacto_host_mundo.sh:37`.
+
+```diff
+--- a/bin/suite_impacto_host.sh
++++ b/bin/suite_impacto_host.sh
+@@ -105 +105 @@
+-  bwrap --die-with-parent --unshare-net --unshare-pid --ro-bind / / --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run \
++  bwrap --die-with-parent --unshare-net --unshare-pid --ro-bind / / --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run --ro-bind /run/docker.sock /run/docker.sock \
+```
+
+**m_bw_ausente_lista_vazia** — os casos de leitura falha e vazia devem matar o mutante. `bin/tests/test_suite_impacto_host_mundo.sh:138-139`.
+
+```diff
+--- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
++++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
+@@ -45,2 +45 @@
+-if ! _lista="$(_ler_bancos 2>/dev/null)" \
+-   || [ -z "$_lista" ]; then
++if ! _lista="$(_ler_bancos 2>/dev/null || true)"; then
+```
+
+**m_bw_docker_direto** — o selo volta a consultar Docker dentro do isolamento. `bin/tests/test_suite_impacto_host_mundo.sh:66,113-114`.
+
+```diff
+--- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
++++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
+@@ -39 +39 @@
+-  if [[ -v SELOS_MUNDO_DIR ]]; then
++  if false; then
+```
+
+**m_bw_publicacao_docker_direto** — mesma regressão no selo de publicação. `bin/tests/test_suite_impacto_host_mundo.sh:148`.
+
+```diff
+--- a/bin/tests/test_publicacao_sem_nome.sh
++++ b/bin/tests/test_publicacao_sem_nome.sh
+@@ -38 +38 @@
+-if [[ -v SELOS_MUNDO_DIR ]]; then
++if false; then
+```
+
+**m_bw_cpuset_ps_falho** — mutante reservado à cura do Code. A forma abaixo é proposta para a futura implementação, ainda [nao verificado]. O RED existente está em `bin/tests/test_suite_impacto_host_mundo.sh:165`.
+
+```diff
+-    nomes=$(docker ps --format '{{.Names}}' 2>/dev/null) || exit 1
++    nomes=$(docker ps --format '{{.Names}}' 2>/dev/null || true)
+```
+
+### Estado da entrega
+
+Quatro arquivos construídos na cópia. A conclusão dos três selos protegidos, a medição real do host, a suíte inteira e a certificação dos mutantes permanecem pendentes [nao verificado]. [nao verificado]
+
+Commit reservado ao Code, conforme a proibição expressa do brief. Corpo previsto: [nao verificado]
+
+```text
+LEI-AKITA 6 e 8 — corrigir a fronteira de medição do MUNDO no executor confiável.
+
+OBRA: SELOS-LENTOS-CENSO-300
+```
+
+
 
 ## 18/12 02:52 · sessao 83d49f4def56 · O317 · construtor · origem=Code
 
@@ -1898,173 +2052,4 @@ A ordem relativa entre as duas curas fica a cargo da sessão. Arquivo em comum e
 
 A linha 3983 foi conferida pelo anexo fornecido. Sua presença na cópia local e a confirmação independente do HEAD estão [nao verificado].
 
-## 18/12 01:22 · sessao ca4f6f7915f5 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
-
-RESUMO: B1–B4 e F4 implementados. Certificação RED-CERTO pelo Code e verificação pelo opus pendentes [nao verificado].
-
-## Entrega
-
-| Item | Cura | RED |
-|---|---|---|
-| B1 | `auditar_invariantes_chamados.py:51` | `test_desligamento_liquida_fio.py:376` |
-| B2 | `models.py:1109`, `models.py:1442`, `adesao.py:94` | `test_desligado_porta_do_chamado.py:135` e `:147` |
-| B3 | `disputa_emissao.py:423`, `:444`, `:755` | `api/tests/test_desligado_recusa_chamado.py:46` |
-| B4 | `colaboradores/views.py:318` | `test_desligamento_liquida_fio.py:305` |
-| F4 | `declaracao_texto.py:291`, `juizes.py:774`, `materializacao.py:978`, `models.py:3428` | Limpeza conforme brief |
-
-Ajustei também os dublês exigidos pelas novas chamadas e pelo argumento da emissão. `duble_pergunta.py:45`, `e3_c8b_apoio.py:199`, `test_cef_c1_sem_banco.py:236`.
-
-A checagem de sintaxe dos 18 arquivos passou. Na execução local sem banco, dois recortes passaram com 77 e 11 testes. Outra execução encontrou dois erros de importação por ausência de Django em `test_e3_r3_c7_sem_banco.py:222` e `test_e3_tarefa_admin_sem_banco.py:215`. GREEN integrado e morte dos quatro mutantes [nao verificado]. [nao verificado]
-
-## Mutantes
-
-**B1** — Retirar a via própria do piso deve fazer o I6 acusar as perguntas liquidadas. `test_desligamento_liquida_fio.py:377`.
-
-```diff k10_piso_i6
---- a/app/chamados/management/commands/auditar_invariantes_chamados.py
-+++ b/app/chamados/management/commands/auditar_invariantes_chamados.py
-@@ -49,5 +49,5 @@
-     """
-     from chamados.models import PerguntaDisputa, VIAS_SEM_LASTRO, VIAS_SEM_TESTEMUNHA
--    return frozenset(VIAS_SEM_TESTEMUNHA) | frozenset(VIAS_SEM_LASTRO) | {PerguntaDisputa.VIA_DESLIGAMENTO}
-+    return frozenset(VIAS_SEM_TESTEMUNHA) | frozenset(VIAS_SEM_LASTRO)
- 
- 
-```
-
-**B2** — Reintroduzir o veto central deve impedir a reabertura automática legítima do ativo. `test_desligado_porta_do_chamado.py:147`.
-
-```diff k10_cascade_na_porta
---- a/app/chamados/models.py
-+++ b/app/chamados/models.py
-@@ -1436,9 +1436,11 @@
-         # FECHAMENTO DE ADMIN SO SE DESFAZ POR FATO NOVO NA CELULA (aval 25/10 18:0x): a autoridade do "fato novo" e
-         # `ponto/services/cartorio.py::houve_fato_novo`, a MESMA que o contador `trocas_de_estado_em_loop` le.
--        from chamados.catalogo.motor import VIA_ADMIN
-+        from chamados.catalogo.motor import VIA_ADMIN, VIA_CASCADE
-         from colaboradores.services.desligamento import esta_desligado
-         if esta_desligado(self.colaborador) and not assinatura:
-             return 'desligado', None
-         if not humano and self.status_local in ENCERRADOS:
-+            if self.via_encerramento == VIA_CASCADE:
-+                return 'cascade', None
-             _veto = type(self)._veto_da_regua(self)
-             if _veto is not None:
-```
-
-**B3** — Retirar o acumulador da emissão deve restaurar o rollback indevido diante de D1 recusado e D2 deduplicado. `api/tests/test_desligado_recusa_chamado.py:111` e `:116`.
-
-```diff k10_sem_identidades_vivas
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -745,13 +745,11 @@
-     # dia repetido nao vira notificacao, mas VIRA pergunta.
-     identidades_recusadas = []
--    identidades_vivas = []
-     perguntas = gerar_perguntas_disputa(
--        disputa, motivos_lista, contexto_emissao=contexto or {}, identidades_recusadas=identidades_recusadas,
--        identidades_vivas=identidades_vivas)
-+        disputa, motivos_lista, contexto_emissao=contexto or {}, identidades_recusadas=identidades_recusadas)
-     # HX-ENTRADAS-PENDENTES: liga a lista de dias em furo (que o contexto
-     # ja carregava e ninguem lia) ao fio de perguntas.
-     pendentes = perguntar_entradas_pendentes(
--        disputa, motivos_lista, identidades_recusadas=identidades_recusadas, identidades_vivas=identidades_vivas)
--    if identidades_recusadas and not (perguntas or pendentes or identidades_vivas):
-+        disputa, motivos_lista, identidades_recusadas=identidades_recusadas)
-+    if identidades_recusadas and not (perguntas or pendentes):
-         transaction.set_rollback(True)
-         return None
-```
-
-**B4** — Retirar `_is_gestor` deve expor a resposta integral ao leitor exclusivamente cadastral. `test_desligamento_liquida_fio.py:324`.
-
-```diff k10_sem_guarda_gestor
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -316,5 +316,5 @@
-     efetivacoes = {h.pk: h for h in recentes if h.motivo == 'desligamento'}
-     from chamados.views import _is_gestor
--    if efetivacoes and _is_gestor(request.user):
-+    if efetivacoes:
-         from core.models import LogAuditoria
- 
-```
-
-## Mensagem para o commit único pela sessão [nao verificado]
-
-Conforme a proibição de commit pelo construtor. Padrão obtido da mensagem k9 (`72313e643`).
-
-```text
-DESLIGADO-PORTA-DO-CHAMADO k10: cura B1-B4 e limpeza F4
-
-OBRA: DESLIGADO-PORTA-DO-CHAMADO
-
-LEI-AKITA: origem=piso_i6_da_lei, recusa_da_reabertura, criar_ou_atualizar_disputa e painel_vinculo, testemunha=juizes.pergunta_viva e chamados.views._is_gestor, RED=k10_piso_i6, k10_cascade_na_porta, k10_sem_identidades_vivas, k10_sem_guarda_gestor, quem-mais-le=app/chamados/services/adesao.py:94, app/api/views.py:759, app/colaboradores/views.py:318, juizes novos=0, padrao=n/a (instrumento)
-```
-
-## 18/12 01:22 · sessao edd4f52179b6 · SELOS-LENTOS-CENSO-300 · censo · origem=Code
-
-RESUMO: achado | proximo: construtor opus | onde: bin/disjuntor.py:1498, bin/tests/test_b3_solta_sozinho.sh:431
-
-## CENSO FECHADO
-
-leitores:
-
-- bin/disjuntor.py:1526 (`_difere_da_solta`: `None`, 124, 126, 127 e qualquer rc diferente de zero devolvem `None`. No merge, isso resulta em rc 4, conforme bin/disjuntor.py:2517).
-- bin/disjuntor.py:1568 (`_arvore_e_tree`: rc 0 = `True`, rc 1 = `False`, `None`, 124, 126, 127 e demais rc = `None`. O desconhecido veta a solta em bin/disjuntor.py:1587).
-- bin/disjuntor.py:1640 (`_tree_da_obra`: `None`, 124, 126, 127 e demais rc diferentes de zero devolvem `False`. A prova fica recusada).
-- bin/disjuntor.py:3459 (`_pouso_conferido.git`: quarto chamador direto. `None` ou rc diferente de zero vira `ValueError`. OSError tem conversão própria, preservando classe e mensagem. O juiz registra `FONTE ILEGIVEL git do pouso`, sem negar, conforme bin/disjuntor.py:3786).
-- bin/disjuntor.py:1602 (`_solta_vale`: consumidor dos três leitores B3. Mantém os vetos antes do único `git log --all`. `_prova_solta` devolve `None` quando a prova falha, em bin/disjuntor.py:2115).
-- bin/disjuntor.py:2037 (primeira transação grava reprovações, prova git fora da trava, segunda transação condicionada à prova. Exceção de criação do processo chega a `julga_b3`, com diagnóstico, em bin/disjuntor.py:2145).
-- bin/tests/test_b3_solta_sozinho.sh:401 (`c_git_falha_nao_perde_outra`: PATH somente com Python. PreToolUse calado, Y gravada e parada, X parada).
-- bin/tests/test_b3_solta_sozinho.sh:425 (`c_git_exec_levanta`: **quebra certa pela troca ingênua**. O executável inválido é hoje `timeout`, enquanto `git` é legítimo. Exige Y gravada e X parada. Retirado o intermediário, X pode soltar).
-- bin/tests/test_b3_solta_sozinho.sh:481 (`_pretool_oserror`: injeta ENOMEM em qualquer argv contendo git, portanto alcança também o lançamento direto. O caso exige PreToolUse calado, Y gravada, X parada, recusa do commit com trava ocupada e passagem com trava livre, com Z gravada).
-- bin/tests/test_b3_solta_sozinho.sh:809 (`c_oid_inexistente_nao_veta`: OID inexistente permite solta válida. Sem git, a reprovação e sua árvore precisam ser gravadas, e o commit passa).
-- bin/tests/test_b3_solta_sozinho.sh:842 (`_shim`: git falso pelo PATH, com contagem, ação intercalada e rc 128. Preservar argv, PATH e ordem das consultas).
-- bin/tests/test_b3_solta_sozinho.sh:907 (`c_merge_reprova_envelhecida`: ação no `diff-tree` comprovada, merge rc 4).
-- bin/tests/test_b3_solta_sozinho.sh:937 (`c_merge_disparo_no_meio`: ação no `log --all` comprovada, merge rc 3).
-- bin/tests/test_b3_solta_sozinho.sh:951 (`c_merge_rearme_no_meio`: ação comprovada, merge rc 4, seguinte rc 0).
-- bin/tests/test_b3_solta_sozinho.sh:1012 (`c_rearme_intercalado_nao_readmite`: ação no `rev-parse`, varredura rc 0, merge rc 3).
-- bin/tests/test_b3_solta_sozinho.sh:1033 (`c_revparse_128_nao_solta`: rc 128 veta, dois commits passam calados, git restaurado permite solta).
-- bin/tests/test_b3_solta_sozinho.sh:1046 (`c_t2_le_transcript_fresco`: git intercalado traz reprovação nova, merge rc 3).
-- bin/tests/test_b3_solta_sozinho.sh:1096 (`c_merge_x_dispara_no_git_de_z`: controle rc 0, disparo de W durante git de X, merge rc 3).
-- bin/tests/test_b3_solta_sozinho.sh:1217 (`c_merge_w_rearmada_no_git_de_x`: rc 0, depois 4, depois 0).
-- bin/tests/test_b3_solta_sozinho.sh:1235 (`c_merge_w_nasce_no_git_de_x`: ação e volta de W comprovadas, rc 4, depois 0).
-- bin/tests/test_b3_solta_sozinho.sh:1687 (instrumentação registra rc não zero de `subprocess.run`. `_cmd` encontra git em qualquer posição do argv, inclusive diretamente, em bin/tests/test_b3_solta_sozinho.sh:1701).
-- bin/tests/test_b3_solta_sozinho.sh:1770 (comparador c19 exige `END`, crash correspondente, classe, mensagem, ponto da exceção, escritas anteriores `#W` e eventos de falha conhecidos. A morte exige o passo nomeado, conforme bin/tests/test_b3_solta_sozinho.sh:1865).
-- bin/tests/test_b3_solta_sozinho.sh:1972 (`prova-sob-a-trava`: mutante deve morrer no passo 3, com ENOMEM no ponto especificado e somente a trava em `#W`. Capturar indiscriminadamente OSError compromete essa mordida).
-- bin/tests/test_b3_solta_sozinho.sh:2000 (`reprovada-inexistente-veta`, `nao-sei-a-favor`, `oid-inexistente-e-tree`: preservam distinção entre rc 1 e desconhecido).
-- bin/tests/test_b3_solta_sozinho.sh:2229 (`C7-git124`: git falso retorna 124 no `log --all`. c19 deve recusar a morte espúria no passo 2. A reversão c18 deve aceitá-la, conforme bin/tests/test_b3_solta_sozinho.sh:2272).
-- bin/tests/test_b3_solta_sozinho.sh:2249 (`C7-fork-antes` e `C7-fork-mesmo-sitio`: ENOMEM antes da gravação de Y. c19 deve recusar ambas as mortes espúrias. c18 aceita ambas e c19a aceita a segunda, conforme bin/tests/test_b3_solta_sozinho.sh:2276).
-- bin/tests/test_censo_antes_da_vaga.sh:1293 (diagnóstico obrigatório de fonte ilegível, sem NEGOU nem PAREI. Git restaurado volta a negar pelo ID, em bin/tests/test_censo_antes_da_vaga.sh:1330).
-- bin/tests/test_censo_antes_da_vaga.sh:1423 (CLI com ENOMEM e PermissionError no cwd exige rc 0, injeção comprovada, ausência de Traceback e FalhaNoJuizAval, diagnóstico contendo a classe original, sem NEGOU nem PAREI).
-- bin/tests/test_censo_antes_da_vaga.sh:1497 (injetor identifica git pela presença no argv. Continua alcançando a chamada direta).
-- bin/tests/test_censo_antes_da_vaga.sh:1608 (Agent com ENOMEM exige saída vazia, rc 0, fonte ilegível diagnosticada, injeção comprovada, sem NEGOU nem PAREI. Controle restaurado volta a negar).
-- bin/tests/test_censo_antes_da_vaga.sh:2487 (`git-oserror-escapa` e `git-oserror-escapa-agent`: ambos precisam continuar mortos. Capturar todo OSError em `_git_b3` torna suas âncoras potencialmente equivalentes).
-- bin/tests/test_disjuntor.sh:538 (caso `b3`: solta da árvore aprovada, merge dela passa, árvore reprovada recebe rc 3, trilha LIBERA presente).
-- bin/tests/test_disjuntor.sh:1855 (`b3cx_naosei_solta`: desconhecido local impede solta, merge rc 3, restauração da fonte permite solta e registra LIBERA. Executado pela parte 2, bin/tests/test_disjuntor_b3cx.sh:4).
-- bin/tests/test_suite_impacto.py:957 (selo do executor, com timeout simulado, cobra 420 s exclusivamente para o censo, 300 s para os demais, e rc 71 quando o timeout externo interrompe a bateria em bin/tests/test_suite_impacto.py:975).
-
-escritores:
-
-- bin/disjuntor.py:1495 (`B3_GIT_PRAZO_S = 10`, prazo exclusivo da consulta).
-- bin/disjuntor.py:1509 (único uso encontrado de `shutil.which('timeout')` e, na linha seguinte, de `os.access('/bin/sh', os.X_OK)`. Ambos pertencem exclusivamente a `_git_b3`).
-- bin/disjuntor.py:1512 (filtragem de `GIT_*`, lançamento e contrato de retorno).
-- bin/disjuntor.py:2970 (reconhecimento de prefixo `timeout` em comandos do wrapper, independente da consulta B3).
-- bin/disjuntor.py:4020 (comando de espera única usa timeout externo próprio, conferido em bin/disjuntor.py:4267).
-- bin/disjuntor.py:2582 (git de `digest_guardado`, contrato próprio para APROVA-DIFF. Outra consulta independente em bin/disjuntor.py:2645).
-
-DECISOES:
-
-- 1. Aplicar somente o barateamento do lado B em `_git_b3`. Remover `tmo` e a guarda de `/bin/sh`. Preservar `which('git')`, validação de cwd, ambiente sem `GIT_*`, captura textual e retorno `(rc, stdout)`. Usar `subprocess.run([git] + list(args), cwd=cwd, env=env, capture_output=True, text=True, timeout=B3_GIT_PRAZO_S)`. `TimeoutExpired` devolve `(124, '')`. Atualizar a docstring. bin/disjuntor.py:1495.
-- 2. Distinguir falha do **exec** de falha do **fork/cwd**. Git ausente na busca ou cwd inexistente/inválido devolve `None`. Para erro identificado como do exec do git, mapear `FileNotFoundError` para `(127, '')`, `PermissionError` e demais OSError do exec, como ENOEXEC, para `(126, '')`. Preservar propagação das falhas de criação do processo e de acesso ao cwd existente, incluindo ENOMEM e a injeção de PermissionError do censo. A classificação pode utilizar `errno` e o executável identificado em `OSError.filename`, cujo comportamento deve ser provado no RED/GREEN [nao verificado]. Isso preserva o diagnóstico v8e e os mutantes c19. bin/disjuntor.py:1503, bin/disjuntor.py:1828, bin/disjuntor.py:3460, bin/tests/test_censo_antes_da_vaga.sh:1502.
-- 3. RED determinístico no HEAD, git válido em PATH sem `timeout`, exigindo rc 0 e stdout conhecido. O HEAD devolve `None` pela guarda. Acrescentar controle com `timeout` inválido e git válido, exigindo a mesma resposta. Provar também argv direto, cwd, remoção de `GIT_*`, `TimeoutExpired` real com prazo curto na fixture, rc 124 exato, git ausente, cwd inválido e exec inválido. bin/disjuntor.py:1510, bin/tests/test_b3_solta_sozinho.sh:425. RED previsto por leitura, execução [nao verificado].
-- 4. Adaptar `c_git_exec_levanta` para colocar o ELF inválido no próprio `git`. Manter as duas asserções de X e Y e cobrar retorno 126 diretamente, evitando verde por exceção engolida acima. Preservar a fixture ENOMEM distinta. bin/tests/test_b3_solta_sozinho.sh:431, bin/tests/test_b3_solta_sozinho.sh:481.
-- 5. Mutantes novos devem morder a dependência antiga de timeout/sh, a retirada do prazo, a retirada do tratamento de `TimeoutExpired`, o escape do erro de exec e seu retorno incorreto como rc 0 ou 1. Manter `prova-sob-a-trava`, `retorno-descartado`, os dois `git-oserror-escapa`, as auto-provas C7 e o comparador integral, inclusive `#W` e passo nomeado. bin/tests/test_b3_solta_sozinho.sh:1865, bin/tests/test_b3_solta_sozinho.sh:1972, bin/tests/test_b3_solta_sozinho.sh:2276, bin/tests/test_censo_antes_da_vaga.sh:2487.
-- 6. Rodar na cópia os selos integrais `test_b3_solta_sozinho.sh`, `test_censo_antes_da_vaga.sh`, `test_disjuntor.sh`, `test_disjuntor_b3cx.sh` e `test_suite_impacto.sh`. A bateria `bin/suite_impacto_host.sh <copia>` aplica os tetos efetivos. Cobrar os 168 mutantes existentes do censo, oito origens e oito controles, sem amostragem. bin/tests/test_censo_antes_da_vaga.sh:34, bin/tests/test_censo_antes_da_vaga.sh:158, bin/suite_impacto_host.sh:9.
-- 7. Manter o teto de 420 s do censo e 300 s dos demais. O A/B fornecido mede média de 336,8 para 285,4 s, com uma rodada B de 310,5 s. A folga da cura final permanece [nao verificado]. bin/suite_impacto_host.sh:15, x_3_tempos.txt:1-4.
-- 8. Mão única, construção integral pelo opus e opus final com APROVA-DIFF, conforme corte Ronald informado. O digest permanece sujeito ao juiz de bin/disjuntor.py:2572 e bin/disjuntor.py:2640.
-
-perguntas de lei: 0
-
-_4053 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4055 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
