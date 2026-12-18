@@ -1,7 +1,539 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 18:11** · publicado em **18/12/2026 18:11** (UTC-3)
+> Ultima resposta processada: **18/12/2026 18:14** · publicado em **18/12/2026 18:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 18:14 · sessao e050b9215027 · AUDITA-REGISTROS · leitura · origem=Code
+
+RESUMO: achado | proximo: priorizar as 74 dívidas de dinheiro e concluir as 42 sem prova | onde: app/docs/BACKLOG.md:1369–2964
+
+## 1. Script de consolidação
+
+Recebe os caminhos de `x_1` a `x_9`, nessa ordem. Aplica os critérios específicos das 11 sondas, preserva a obra que recebeu cada absorção e imprime os vereditos individuais com sua fonte.
+
+O argumento opcional `--universo` aceita um arquivo com os números de linha de um censo independente. Sem ele, o universo é a união das linhas dos seis lotes.
+
+Sintaxe, leitura de tabela e regras das dez sondas completas conferidas em memória. Execução sobre os arquivos originais dos anexos [nao verificado].
+
+```python
+import argparse
+import ast
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+BALDES = ("FEITA", "ABSORVIDA", "DIVIDA", "MORTA", "SEM PROVA")
+
+
+@dataclass(frozen=True)
+class Registro:
+    linha: int
+    obra: str
+    balde: str
+    dinheiro: str
+    prova: str
+    fonte: str
+
+
+def normalizar(texto):
+    return "".join(
+        c for c in unicodedata.normalize("NFD", texto.upper())
+        if unicodedata.category(c) != "Mn"
+    )
+
+
+def ler_tabela(caminho, texto):
+    registros = []
+    na_tabela = False
+
+    for pos, linha in enumerate(texto.splitlines(), 1):
+        if re.match(r"^\s*\|\s*BACKLOG linha\s*\|", linha, re.I):
+            na_tabela = True
+            continue
+
+        if not na_tabela:
+            continue
+
+        if not linha.strip().startswith("|"):
+            break
+
+        colunas = [
+            c.strip()
+            for c in linha.strip().strip("|").split("|")
+        ]
+
+        if not colunas[0].isdigit():
+            continue
+
+        if len(colunas) < 5:
+            raise ValueError(f"Tabela incompleta em {caminho}:{pos}")
+
+        numero, obra, rotulo, prova, dinheiro = colunas[:5]
+        tipo = normalizar(rotulo).split("—", 1)[0].strip()
+        balde = "SEM PROVA" if tipo == "SONDA" else tipo
+
+        if balde not in BALDES:
+            balde = ""
+
+        if balde == "ABSORVIDA" and "—" in rotulo:
+            prova = rotulo.split("—", 1)[1].strip() + " | " + prova
+
+        registros.append(Registro(
+            int(numero), obra, balde, normalizar(dinheiro),
+            prova, f"{caminho}:{pos}"
+        ))
+
+    if not registros:
+        raise ValueError(f"Tabela ausente em {caminho}")
+
+    return registros
+
+
+def total_declarado(texto):
+    m = re.search(
+        r"^\s*\|\s*\**TOTAL\**\s*\|\s*\**(\d+)\**\s*\|",
+        texto, re.I | re.M
+    )
+    return int(m[1]) if m else None
+
+
+def decidir(n, u, r):
+    # Critérios publicados nas respectivas linhas de x_9_sonda.txt. [nao verificado]
+    # A leitura incompleta é descartada antes desta função.
+    if u <= 0:
+        return "SEM PROVA", ""
+
+    if n == 1462 and u == 7 and r[:3] == (0, 0, 0):
+        return "MORTA", ""
+
+    if n == 1622 and u == 1:
+        return ("FEITA" if r[0] == 0 else "DIVIDA"), ""
+
+    if n == 1674 and r[0] == 0:
+        return "MORTA", ""
+
+    if n == 1795 and r[0] > 0:
+        return "FEITA", ""
+
+    if n == 1837 and r[0] == 0:
+        return "MORTA", ""
+
+    if n == 1914:
+        if u == 2 and r[0] == 2:
+            return "MORTA", ""
+        if r[1] > 0:
+            return "DIVIDA", ""
+
+    if n == 1923:
+        if r[1] == 0:
+            return "MORTA", ""
+        if r[3] > 0:
+            return "DIVIDA", ""
+
+    if n == 2118 and u == len(r) == 4 and all(c[3] == 1 for c in r):
+        return "ABSORVIDA", "FERIADO-UM-JUIZ"
+
+    if n == 2573:
+        return ("DIVIDA" if r[3] > 0 else "FEITA"), ""
+
+    if n == 2578:
+        if r[1] > 0:
+            return "DIVIDA", ""
+        if r[0] > 0 and r[1] == 0:
+            return "FEITA", ""
+
+    if n == 2753:
+        if r[1] == r[2] == 0:
+            return "FEITA", ""
+        if (
+            r[1] == r[3] == r[4] == r[5] == 1
+            and r[2] == r[6] == r[8] == r[9] == 0
+        ):
+            return "DIVIDA", ""
+
+    return "SEM PROVA", ""
+
+
+def aplicar(registros, final, universo, nome):
+    grupos = defaultdict(list)
+
+    for reg in registros:
+        grupos[reg.linha].append(reg)
+
+    conflitos = []
+
+    for n, grupo in sorted(grupos.items()):
+        if n not in universo:
+            print("FORA DO UNIVERSO", n, nome)
+            continue
+
+        chaves = {
+            (
+                r.obra,
+                r.balde,
+                r.dinheiro if r.balde == "DIVIDA" else ""
+            )
+            for r in grupo
+        }
+
+        if len(chaves) > 1:
+            conflitos.append(
+                (n, [(r.balde, r.fonte) for r in grupo])
+            )
+            final[n] = replace(
+                grupo[0], balde="SEM PROVA",
+                prova="Conflito na mesma precedência"
+            )
+        else:
+            final[n] = grupo[0]
+
+    print("CONFLITOS", nome, conflitos)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "anexos", nargs=9, type=Path,
+        help="x_1 a x_9, nessa ordem"
+    )
+    parser.add_argument(
+        "--universo", type=Path,
+        help="Opcional: IDs do BACKLOG, um por linha"
+    )
+    args = parser.parse_args()
+
+    lotes, segundas, contagem_declarada = [], [], []
+
+    for i, caminho in enumerate(args.anexos[:8], 1):
+        texto = caminho.read_text(encoding="utf-8-sig")
+        regs = ler_tabela(caminho, texto)
+
+        if i <= 6:
+            lotes.extend(regs)
+            declarado = total_declarado(texto)
+            contagem_declarada.append(declarado)
+
+            print(
+                "LOTE", i,
+                "declarado", declarado,
+                "lido", len(regs),
+                dict(Counter(r.balde for r in regs))
+            )
+        else:
+            segundas.extend(regs)
+
+    ids_lotes = Counter(r.linha for r in lotes)
+    universo = set(ids_lotes)
+
+    if args.universo:
+        universo = {
+            int(l) for l in args.universo.read_text().splitlines()
+            if l.strip()
+        }
+
+    print(
+        "DUPLICADAS NOS LOTES",
+        {n: c for n, c in ids_lotes.items() if c > 1}
+    )
+    print(
+        "UNIVERSO SEM LINHA NOS LOTES",
+        sorted(universo - ids_lotes.keys())
+    )
+
+    if all(n is not None for n in contagem_declarada):
+        print(
+            "UNIVERSO DECLARADO", sum(contagem_declarada),
+            "DIFERENCA PARA IDS UNICOS",
+            sum(contagem_declarada) - len(ids_lotes)
+        )
+
+    final = {}
+    aplicar(lotes, final, universo, "lotes")
+    aplicar(segundas, final, universo, "segunda passada")
+
+    caminho = args.anexos[8]
+    ocorrencias = ids_lotes + Counter(r.linha for r in segundas)
+    sondas = []
+
+    for pos, linha in enumerate(
+        caminho.read_text(encoding="utf-8-sig").splitlines(), 1
+    ):
+        if not linha.startswith("LINHA "):
+            continue
+
+        m = re.fullmatch(
+            r"LINHA (\d+) \| universo=(\d+) \| nao_lidos=(\d+)"
+            r" \| resultado=(.*?) \| criterio=(.*)", linha
+        )
+
+        if not m:
+            raise ValueError(f"Sonda malformada em {caminho}:{pos}")
+
+        n, u, nao_lidos = map(int, m.groups()[:3])
+        ocorrencias[n] += 1
+
+        if nao_lidos:
+            print("SONDA SEM DECISAO", n, "nao_lidos", nao_lidos)
+            continue
+
+        if n not in final:
+            print("SONDA SEM VEREDITO ANTERIOR", n)
+            continue
+
+        balde, destino = decidir(n, u, ast.literal_eval(m[4]))
+        sondas.append(replace(
+            final[n],
+            balde=balde,
+            prova=f"{destino} | {linha}",
+            fonte=f"{caminho}:{pos}"
+        ))
+
+    aplicar(sondas, final, universo, "sonda")
+
+    print(
+        "REPETIDAS EM TODAS AS PASSADAS",
+        {n: c for n, c in sorted(ocorrencias.items()) if c > 1}
+    )
+    print(
+        "OCORRENCIAS ADICIONAIS",
+        sum(c - 1 for c in ocorrencias.values())
+    )
+
+    validos = {
+        n: r for n, r in final.items() if r.balde in BALDES
+    }
+    contagem = Counter(r.balde for r in validos.values())
+
+    for balde in BALDES:
+        print(balde, contagem[balde])
+
+    print("TOTAL", sum(contagem.values()), "UNIVERSO", len(universo))
+    print("SEM VEREDITO", sorted(universo - validos.keys()))
+    print(
+        "SEM PROVA",
+        sorted(n for n, r in validos.items() if r.balde == "SEM PROVA")
+    )
+    print(
+        "DIVIDAS POR DINHEIRO",
+        dict(Counter(
+            r.dinheiro for r in validos.values() if r.balde == "DIVIDA"
+        ))
+    )
+
+    for n, r in sorted(validos.items()):
+        print(
+            n, r.obra, r.balde, r.dinheiro, r.fonte, r.prova,
+            sep=" | "
+        )
+
+
+if __name__ == "__main__":
+    main()
+```
+
+## 2. Contagem consolidada
+
+| Balde | Seis lotes | Após segunda passada | Final após sonda |
+|---|---:|---:|---:|
+| Feita sem marca | 169 | 174 | **178** |
+| Absorvida | 99 | 110 | **110** |
+| Dívida real | 225 | 228 | **229** |
+| Morta | 31 | 31 | **33** |
+| Sem prova | 68 | 49 | **42** |
+| **Total** | **592** | **592** | **592** |
+
+Fonte — vereditos dos seis lotes referentes a `app/docs/BACKLOG.md:1369–2964`, segundas passadas e `x_9_sonda.txt:3–13`.
+
+### Fechamento por lote
+
+| Lote | Feita | Absorvida | Dívida | Morta | Sem prova | Total final |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 43 | 14 | 28 | 5 | 9 | 99 |
+| 2 | 27 | 23 | 36 | 3 | 10 | 99 |
+| 3 | 25 | 24 | 37 | 8 | 5 | 99 |
+| 4 | 21 | 20 | 47 | 5 | 6 | 99 |
+| 5 | 33 | 15 | 42 | 4 | 5 | 99 |
+| 6 | 29 | 14 | 39 | 8 | 7 | 97 |
+| **Total** | **178** | **110** | **229** | **33** | **42** | **592** |
+
+**Fecha integralmente com o universo declarado de 592**, composto por cinco lotes de 99 e um de 97. Os intervalos correspondentes estão em `app/docs/BACKLOG.md:1369–1890,1905–2179,2180–2356,2357–2554,2562–2734,2735–2964`.
+
+- Duplicadas entre os seis lotes — **0**.
+- Conflitos entre lotes — **0**.
+- Linhas do universo declarado sem veredito — **0**.
+- Releituras — 63 linhas na segunda passada, das quais 11 também tiveram sonda. São 74 ocorrências adicionais esperadas.
+- Cinco obras SEM PROVA do lote 3 ficaram sem segunda passada — `app/docs/BACKLOG.md:2220,2247,2308,2310,2344`.
+- Completude do recorte original do cemitério perante um censo independente [nao verificado].
+
+### Aplicação da sonda
+
+| Linha | Resultado decisivo | Balde final | Fonte |
+|---:|---|---|---|
+| 1462 | Universo 7, primeiros três contadores zerados | Morta | `x_9_sonda.txt:3` |
+| 1622 | Delta zero | Feita | `x_9_sonda.txt:4` |
+| 1674 | 103 aceites sem folga | Sem prova | `x_9_sonda.txt:5` |
+| 1795 | Um caso autorizável | Feita | `x_9_sonda.txt:6` |
+| 1837 | 8.005 dias sem carimbo | Sem prova | `x_9_sonda.txt:7` |
+| 1914 | Dois chamados terminais | Morta | `x_9_sonda.txt:8` |
+| 1923 | 12 não lidos | Sem prova, preservado | `x_9_sonda.txt:9` |
+| 2118 | Dois concordantes dos quatro casos | Sem prova | `x_9_sonda.txt:10` |
+| 2573 | Universo 3.655, sem dono zero | Feita | `x_9_sonda.txt:11` |
+| 2578 | Uma divergência comprovada | Dívida | `x_9_sonda.txt:12` |
+| 2753 | Viva zero, trancada zero | Feita | `x_9_sonda.txt:13` |
+
+### As 42 linhas finais SEM PROVA
+
+Os números abaixo são linhas de `app/docs/BACKLOG.md`.
+
+- Lote 1 — 1459, 1569, 1663, 1674, 1794, 1815, 1826, 1832, 1837.
+- Lote 2 — 1909, 1923, 2044, 2058, 2077, 2118, 2150, 2152, 2153, 2174.
+- Lote 3 — 2220, 2247, 2308, 2310, 2344.
+- Lote 4 — 2357, 2461, 2488, 2522, 2537, 2541.
+- Lote 5 — 2563, 2581, 2603, 2631, 2640.
+- Lote 6 — 2836, 2852, 2902, 2909, 2913, 2916, 2918.
+
+## 3. As 229 dívidas reais
+
+A coluna **linha** refere-se a `app/docs/BACKLOG.md`. Os sítios de prova são os dos anexos vencedores pela precedência. A conferência independente de dez deles está na seção 5. Efeito financeiro efetivo em produção [nao verificado].
+
+### Dinheiro — SIM (74)
+
+| Linha | Obra | Sítio de prova |
+|---:|---|---|
+| 1369 | PAR-NAO-ADJACENTE | `app/escala/utils.py:473–481` |
+| 1402 | BUG-8792 | `app/folha/export.py:169–186` |
+| 1522 | K6-SITIOS-FORA-DO-CARTORIO | `app/ponto/signals.py:293–312`, `app/chamados/models.py:2672–2691` |
+| 1549 | O67b | `app/relatorios/pdf_espelho.py:448,615–620,696–706` |
+| 1550 | O68 | `app/ponto/motor_calculo_v2.py:594–623` |
+| 1553 | O70 | `app/escala/alimentacao.py:280–298` |
+| 1593 | SITUACAO-E-LAMPADA | `app/folha/export.py:930` |
+| 1706 | CARIMBO-SEM-VIGENCIA | `app/ponto/services/cartorio.py:500–514,584–587` |
+| 1787 | O304 | `app/ponto/calculador/regras.py:278–284` |
+| 1828 | CADASTRO-DE-CCT-SEM-CARTORIO | `app/docs/BACKLOG.md:1828`, `app/core/services/aplicacao_convencao.py:123–156` |
+| 1930 | ATA-X-TURNO-PAUSA | `app/escala/utils.py:599–605` |
+| 1941 | VINCULO-DE-HOJE-FORA-DO-CENSO | `app/ponto/turnos.py:2552,2571` |
+| 2079 | V3-ALIMENTACAO-VAZIA | `app/ponto/calculador/alimentacao.py:530–549`, `app/ponto/services/dia_pago.py:344–353` |
+| 2091 | MODO-COMUM-PASSE-LIVRE-PELO-DIA | `app/core/constants.py:13–18` |
+| 2135 | REG-EXTERNA-FATO-DE-CHAO | `app/chamados/services/regularizacao_ext.py:67–72` |
+| 2137 | NOTURNO-A-ACHADOS-OPUS-V10B | `app/ponto/motor_calculo_v2.py:2663` |
+| 2139 | PARTIDO-HE-NOTURNA-SAIDA-BRUTA | `app/ponto/motor_calculo_v2.py:1138–1143,3190–3208` |
+| 2141 | INTERVALO-12X36-PAUSA-ENTRE-PARES | `app/ponto/motor_calculo_v2.py:3072–3092` |
+| 2151 | E1-PREVISAO-24H | `app/escala/models.py:645–669,1911–1919` |
+| 2155 | E1-INTERMITENTE-PAR-LONGO | `app/ponto/turnos.py:1440–1453` |
+| 2163 | MESA-VALIDA-SEM-BATIDA | `app/chamados/services/validacao.py:862–886,912–913` |
+| 2170 | PORTA-DO-RESOLVER-CONFERE-OFERTA | `app/ponto/services/veredito_celula.py:372–385`, `app/colaboradores/services/calendario.py:96` |
+| 2184 | CDV-D3-SAVE-INTEGRAL | `app/colaboradores/services/colaborador.py:152–160` |
+| 2193 | [nome]-PRECEDENCIA-FERIADO-EDITADA | `app/ponto/precedencia.py:358–383` |
+| 2195 | [nome]-VIEW-EMPRESAS-VISIVEIS | `app/ponto/views.py:3702–3736` |
+| 2196 | [nome]-BOTAO-EM-FOLGA-DA-ESCALA | `app/colaboradores/services/calendario.py:871–873` |
+| 2197 | FERIADO-VINCULO-CHAVE-PELA-TELA | `app/colaboradores/views.py:428–480` |
+| 2198 | FERIADO-MARCA-DO-POSTO-NO-POST | `app/colaboradores/views.py:898–930` |
+| 2200 | P4-SYNC-FERIADO | `app/colaboradores/management/commands/sincronizar_feriado_admin.py:45–73` |
+| 2235 | REGENERA-TOMA-CELULA-DE-OUTRO-VINCULO | `app/ponto/portas/celula.py:343–357` |
+| 2236 | FERIADO-PREVISTO-EM-SEM-RECORTE | `app/ponto/services/fechamento.py:2019–2025` |
+| 2239 | FERIADO-NASCER-ACHADOS-V1 | `app/colaboradores/services/feriado_do_posto.py:209–224` |
+| 2240 | FERIADO-NASCER-ACHADOS-V2 | `app/colaboradores/services/vinculo.py:1163–1177` |
+| 2241 | PONTA-ACHADOS-OPUS-V4 | `app/ponto/services/ponta_pequena.py:83–107` |
+| 2254 | LASTRO-FAIXA-SEM-DEFAULT | `app/ponto/precedencia.py:52–79` |
+| 2266 | FOLHA-JULGA-DIA-ORFAO-COL741 | `app/ponto/services/fechamento.py:1045–1084` |
+| 2311 | ABONO-LE-O-CATALOGO | `app/ponto/services/dia_pago.py:423–431`, `app/ponto/catalogo/ausencias.py:92–93` |
+| 2328 | PAUSA-INTERNA-NO-PARTIDO | `app/ponto/motor_calculo_v2.py:3199–3205` |
+| 2330 | PAR-RELAMPAGO-ACHADOS-OPUS-2611 | `app/ponto/turnos.py:3170–3184`, `app/folha/export.py:599–618` |
+| 2350 | E1C-LIMITE-COMERCIAL | `app/ponto/motor_calculo_v2.py:3676–3699` |
+| 2358 | FDS-C6-ESC12-SAIDA-NA-PAUSA | `app/ponto/turnos.py:1363–1372` |
+| 2405 | INVENTARIO-CLASSES-SEM-OBRA-T2 | `app/ponto/turnos.py:1363–1372`, `app/folha/tests/test_inventario_competencia.py:556–581` |
+| 2410 | RELAVRA-11-DOS-50 | `app/ponto/management/commands/recalcular_fechamento.py:57–98,130–151` |
+| 2416 | E4D-CONTRATO-ATO-FUTURO | `app/chamados/models.py:4954–4957,5237–5261` |
+| 2475 | INVALIDAR-PREVISTO-ALCANCA-EXPORTADA | `app/ponto/services/fechamento.py:2019–2025` |
+| 2512 | PORTA-EXPORT-FOTO-NAO-INVALIDA | `app/folha/porta_export.py:1381–1407` |
+| 2536 | V2-I2-FILA | `app/ponto/motor_calculo_v2.py:1127–1144` |
+| 2562 | E1-FILA-V2-3-A-6 | `app/chamados/juizes.py:921` |
+| 2565 | E1-FILA-V2-2-OUTRAS-PORTAS | `app/chamados/services/materializacao.py:2367` |
+| 2596 | E4B-FILA-OPUS-C14 | `app/chamados/management/commands/backfill_fio_morto_e4b.py:266` |
+| 2606 | REGULARIZAR-TRAVA-PELO-DIA | `app/chamados/services/regularizacao_ext.py:118` |
+| 2691 | BO-0611-05-RESTO-DA-CLASSE | `app/api/views_core.py:669`, `app/static/pwa.js:158` |
+| 2692 | TRIAGEM-OFFLINE-SEM-CAMERA | `app/templates/ponto/triagem/apto.html:253` |
+| 2693 | APP-MENSAGENS-MSG-0 | `app/api/views.py:1946`, `app/ponto/views.py:1679` |
+| 2695 | APP-MENSAGENS-BECO-ACEITE-AGENDA | `app/chamados/views.py:495`, `app/escala/services/agenda.py:39` |
+| 2699 | B5-F4-DONA-DO-PROTESTO | `app/ponto/services/cartorio.py:500`, `app/ponto/portas/celula.py:1865` |
+| 2700 | GUARDA-09-TODO-ESCRITOR | `app/ponto/services/dia_pago.py:684–713` |
+| 2702 | FERIADO-L097-FILA-OPUS-FINAL | `app/ponto/motor_calculo_v2.py:1585`, `app/ponto/services/he_pendente_lavrado.py:175,211` |
+| 2708 | DATA-EVENTO-CRU | `app/chamados/services/validacao.py:820` |
+| 2711 | BATIDA-DEDUP-RESIDUOS | `app/ponto/registro_batida.py:198–219` |
+| 2718 | TRIAGEM-OFFLINE-FILA | `app/static/pwa.js:117,145–158` |
+| 2725 | ABSOLVIDA-PELA-FOLGA | `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:169` |
+| 2744 | REVERTER-IDA-TRILHA-FRACA | `app/ponto/management/commands/aplicar_col900.py:207–213,236–254` |
+| 2780 | PLANTIO-SILENCIO-SEM-DIA | `app/chamados/services/disputa_emissao.py:453–457` |
+| 2782 | PWA-FILA-OFFLINE-400 | `app/static/pwa.js:166–173`, `app/templates/ponto/bater_ponto_v2.html:366–381` |
+| 2788 | O10-B-FILA | `app/ponto/portas/celula.py:710–727` |
+| 2799 | H12H06-B-FILA-OPUS | `app/ponto/services/efeito_ausencia.py:48,55`, `app/ponto/services/credito_parcial.py:30` |
+| 2830 | FAIXA-NO-CADASTRO | `app/ponto/precedencia.py:52–79` |
+| 2832 | LASTRO-FILA-PREVERIF-C11 | `app/escala/services/semana_do_posto.py:177–179` |
+| 2837 | O10-C | `app/ponto/portas/celula.py:813–842` |
+| 2840 | RELOGIO-NA-BORDA | `app/escala/signals.py:67,119`, `app/colaboradores/services/pos_vinculo.py:62` |
+| 2841 | RELOGIO-NA-BORDA-OPUS-C5E | `app/colaboradores/services/vinculo.py:768,780` |
+| 2844 | TIPO-ATA-12-CHAVES-B | `app/ponto/services/cartorio.py:744–756,780` |
+| 2845 | TIPO-DNA-9-CHAVES | `app/ponto/management/commands/gerar_celulas.py:68–69` |
+
+### Dinheiro — NÃO (155)
+
+| Linha | Obra | Sítio de prova |
+|---:|---|---|
+| 1370 | O261-E-F2-FILA | `app/chamados/models.py:3975,4119` |
+| 1371 | O261-E-F2-FILA-V2 | `app/chamados/tests/test_o261e_f2_ramo_e_i20.py:12,157–163` |
+| 1382 | O238 | `app/ponto/portas/regen_exportada.py:37,309–310` |
+| 1548 | O67 | `app/templates/ponto/espelho.html:206–207` |
+| 1623 | O172 | `app/ponto/services/cartorio.py:500–514` |
+| 1641 | O190 | `bin/vigia_arvore.sh:72–89` |
+| 1652 | O201 | `app/ponto/tests/test_contract_juiz_fechamento.py:59–62` |
+| 1695 | RETRATO-PDF-HORA-DA-GERACAO | `app/relatorios/pdf_base.py:145,151` |
+| 1701 | [nome]-HE-NAO-POR-MINUTO | `app/ponto/portas/he.py:521–550` |
+| 1718 | Q-VIVAS-LEITORES-SEM-JUIZ | `app/chamados/services/janela_colab.py:61–66` |
+| 1732 | O137-8932-ENTERRAR | `app/folha/export.py:165,193,201–205` |
+| 1783 | O300 | `app/ponto/calculador/periodo.py:510–517` |
+| 1788 | O305 | `app/ponto/calculador/periodo.py:663` |
+| 1803 | L7-AJUDA-DA-REGUA-CCT | `app/templates/core/config/aplicacoes.html:35–36` |
+| 1807 | NOME-EM-COMENTARIO-DE-CODIGO | `app/core/regua_cct.py:348` |
+| 1825 | CONTROLE-SEM-PLANTIO-SEPARA-AS-DUAS-METADES | `app/chamados/management/commands/materializar_passivo_validado.py:54–77` |
+| 1834 | PAUTA-DIA-EM-ABERTO-USA-O-PACKER | `app/pautas/management/commands/pauta_dia_em_aberto.py:46–60` |
+| 1835 | EXCECAO-DE-IMPORT-TARDIO-VIRA-INSTRUMENTO | `bin/tests/test_import_tardio_contra_o_ar.sh:23–30` |
+| 1917 | ESMERIL-7-ACHADOS | `app/ponto/services/vigia_ausencia.py:246`, `app/folha/export.py:201` |
+| 1939 | DESCARTADAS-SEM-LEITOR | `app/api/hora_do_aparelho.py:156` |
+| 1954 | FICHA-LE-O-CARIMBO | `app/colaboradores/services/ficha.py:126–129` |
+| 1957 | DOIS-DESTINOS-NA-LINHA | `app/escala/services/regua_na_lista.py:38`, `app/ponto/services/es
+
+[truncado em 20000 de 37841 caracteres]
+
+## 18/12 18:13 · sessao 85250eead057 · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 6 | proximo: restaurar atribuição segura do abono | onde: app/ponto/services/vigia_ausencia.py:67
+
+**BLOQUEIO 1 — Atribuição suprimida.** O brief exige informar quem registrou o abono (x_brief.md:29, anexo). A c11 informa somente o número da ausência e as datas. A identificação do registro permite consultar o autor na tela, mas a frase perdeu a atribuição exigida. A aprovação distingue registrador de decisor. `app/ponto/services/vigia_ausencia.py:67-68`, `app/templates/ponto/partials/painel_ausencia.html:271-274`.
+
+**Demais verificações**
+
+1. **CPF do j10 — curado.** Frase, frase longa e ocorrências perderam o username. Pauta e ambas as APIs recebem essas frases. O comando imprime contadores e motivos, e a trilha da pauta grava a âncora. `app/ponto/services/vigia_ausencia.py:67-75`, `app/pautas/semanal.py:164`, `app/api/views_mensageria.py:1442,2245`, `app/ponto/management/commands/vigiar_familia_ausencia.py:25-31`, `app/pautas/services.py:407-411`.
+
+   Permanecem dados indiretos, número da ausência e datas. A tela autorizada exibe o registrador, inclusive username como fallback. A resposta e a auditoria preexistentes do Haiku também exibem nomes. `app/ponto/views.py:2276`, `app/templates/ponto/ausencias.html:184`, `app/core/views_ia.py:1006-1011`. Vazamento adicional introduzido pela obra [nao verificado].
+
+2. **Consumidores:** nenhum consumidor da chave removida encontrado. As APIs projetam campos expressamente e os testes foram atualizados. `app/api/views_mensageria.py:1441-1443,2245-2247`, `app/core/tests/test_haiku_cirurgico.py:142`, `app/ponto/tests/test_a6_vigia_familia_ausencia.py:309`.
+
+3. **`.only()`:** suficiente. Inclui todos os campos acessados; `efeito` deriva de `tipo` e a consulta de batidas recebe `colaborador_id`. Há teste contra recarga pela PK. `app/ponto/services/vigia_ausencia.py:57`, `app/ponto/services/ausencia.py:251-267`, `app/ponto/models.py:855-857`, `app/ponto/tests/test_a6_vigia_familia_ausencia.py:323-333`.
+
+4. **Escritores e leitores:** criação grava tipo, período, colaborador, status e registrador; edição altera tipo e período; decisão grava aprovador e status. O efeito vem do cadastro vigente. Os campos persistidos conservam a semântica. `app/ponto/services/ausencia.py:618-623,797-804,1145-1160,1278-1280`, `app/ponto/catalogo/ausencias.py:293-295`.
+
+5. **RED:** passa pelas portas reais de envio e aprovação, preservando o registrador. As asserções verificam presença do aviso e ausência do CPF nas seis saídas. O recorte confirma queda do teste nos dois mutantes e no RED, com controle e volta verdes. A asserção exata da queda está [nao verificado]. `app/api/views.py:1793-1797`, `app/ponto/views.py:2870`, `app/ponto/tests/test_a6_vigia_familia_ausencia.py:257-309`, `x_red.txt:1-5` (anexo).
+
+**FILA — seis itens mantidos**
+
+- Custo e timeout aguardam medição na sombra [nao verificado].
+- Lote do Resolver descarta o aviso, reservado à fatia 2. `app/ponto/views.py:3657-3682`.
+- Resumo por números, limite de linhas e omissão de ocorrências nas APIs. `app/pautas/semanal.py:171,245-248`, `app/api/views_mensageria.py:1441`.
+- Lançamento retroativo fora da semana. `app/ponto/services/vigia_ausencia.py:54-56`.
+- Falha de uma consulta interrompe a revisão. `app/ponto/services/vigia_ausencia.py:62,267`.
+- Rótulos e horários defasados. `app/api/views_mensageria.py:1424,1445`, `mensageria/nucleo/ferramentas.py:1680-1685`.
 
 ## 18/12 18:11 · sessao 20fe59447e7c · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -2930,26 +3462,4 @@ A fixture F7c efetiva possui cadastro **07–19**, com pausa 12–13 e batidas 0
 
 A autoridade de vínculo, inclusive nas bordas geométricas, está em `app/ponto/services/fechamento.py:266-276`, usando `vinculo_do_dia`. A atribuição financeira continua pela data publicada pelo cálculo mensal (`app/ponto/motor_calculo_v2.py:2742-2744,2847`).
 
-## 18/12 17:55 · sessao 1dd5bbd156d7 · - · - · origem=Ronald (tmux)
-
-A projeção diária pode chamar `dia_pago.lavrar` em uma cópia da função em memória, substituindo exclusivamente a persistência final por `return novas`. Seus argumentos vêm do fechamento real capturado na linha 1389. Isso preserva folga trabalhada, feriado, créditos, horas órfãs e rubricas de ajustes. `app/ponto/services/dia_pago.py:160-397`; `app/ponto/services/fechamento.py:1463-1491`.
-
-O F7c real utiliza cadastro **07–19**, pausa 12–13, e batidas 09:30/12/13/15. Sua reprodução pode usar `TipoEscala` e `EscalaColaborador` não salvos, `_bats`, `get_motor`, `celulas_do_ato` com mapa vazio e `calcular_mes`. A execução permanece [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:1167-1170,2086-2110`; `app/escala/alimentacao.py:24-51`.
-
-## 18/12 17:54 · sessao 5e721f000ef6 · - · - · origem=Ronald (tmux)
-
-**Bloqueios encontrados por leitura estática:**
-
-- `validar_inline` trava Colaborador antes de chamar a validação, inclusive para `declara_falta`. O novo helper exige Empresa anterior ao Colaborador e levanta `EntregaNaoTravada`, subclasse de `RuntimeError`. `app/chamados/views_cobrar.py:172`, `:218`, `:226`; `app/chamados/services/validacao.py:759`; pós-x_1 `app/chamados/services/materializacao.py:2372`, `app/ponto/services/fechamento.py:2399`; `app/folha/export.py:645`, `:659`.
-- Fio e lote de validação ainda podem entrar com Colaborador travado quando a pergunta principal tem outro motivo, mas a materialização da disputa alcança uma irmã `declara_falta` pronta. `app/chamados/services/fio.py:874`; `app/chamados/services/validacao.py:862`, `:1199`; `app/chamados/services/materializacao.py:2494`.
-- Edição administrativa de férias trava Agendamento e Período antes de `_trocar_janela`, que agora trava Empresa e Colaborador. A concorrência com cancelamento tem ordem inversa. `app/ferias/views.py:471`, `:537`, `:542`; pós-x_1 `app/ferias/services.py:700`, `:734`.
-- Aprovação de solicitação trava a Solicitação antes de Empresa e Colaborador. `app/ferias/views.py:802`, `:818`; pós-x_1 `app/ferias/services.py:785`.
-- Regularização de retorno grava Justificativa antes de adquirir Empresa/Colaborador pela porta de ausência. A aprovação concorrente da justificativa tem ordem inversa. `app/ponto/services/regularizacao.py:87`, `:89`, `:116`; pós-x_1 `app/ponto/services/justificativa.py:155`, `:172`.
-
-As aprovações direta e em lote de justificativa, a materialização retroativa e o Resolver passam a adquirir Empresa/Colaborador antes dos respectivos donos inferiores, preservando o atomic por item. `app/ponto/views.py:1871`; `app/ponto/services/justificativa.py:168`, `:526`; pós-x_1 `app/ponto/services/veredito_celula.py:259`.
-
-O helper confirma conjunto e FK com releitura e rollback do savepoint, exige posição da Empresa no registro de travas e rejeita nova PK fora de ordem. Pós-x_1 `app/ponto/services/fechamento.py:2392-2417`.
-
-Ocorrência em produção e resultados dos testes [nao verificado]. [nao verificado]
-
-_4441 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4443 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
