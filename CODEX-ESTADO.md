@@ -1,7 +1,89 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 05:36** · publicado em **18/12/2026 05:38** (UTC-3)
+> Ultima resposta processada: **18/12/2026 05:49** · publicado em **18/12/2026 05:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 05:49 · sessao d5c7bbc25bfc · O122-ETAPA-2 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 10 | proximo: smoke de clique e pouso | onde: app/docs/BACKLOG.md:1913
+
+## BLOQUEIO — 0
+
+**O B novo está curado.** Recorte e `tipos_de_pessoas` passaram a consumir o mesmo conjunto `ids_encontrados`. `app/escala/views.py:224-235`
+
+### 1. As três leituras
+
+O teste novo protege os seguintes resultados: [nao verificado]
+
+| Consulta | Contador e total JSON | Painel automático | Destaque |
+|---|---:|---|---|
+| `joao` | 1 | João | Sim |
+| `joao O122-F` | 1 | João | Sim |
+| `O122-F` | 2 | Fechado | Sim |
+
+`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:356-386`
+
+Lista e fragmento compartilham o contador e a construção do painel. O JSON consome o mesmo recorte. `app/escala/views.py:275-285,318-319,358-368`
+
+**Ainda existem dois predicados de casamento de pessoa.** O `cfiltro` compara nome em maiúsculas ou CPF. O outro predicado compara termos com acentos removidos. Ambos alimentam `ids_encontrados`, eliminando a divergência entre os consumidores que causava o bloqueio. `app/core/filtro.py:200-205` · `app/escala/views.py:224-235`
+
+### 2. Decisão sobre termos distribuídos
+
+**Nenhuma contradição demonstrada com o aval ou com os testes existentes.** O aval exige destaque e painel quando a pessoa é encontrada. Os testes de busca por escala admitem painel fechado até o clique. `app/docs/PROMPTS.md:1524` · `app/escala/tests/test_o122_etapa2_clique.py:211-225`
+
+Contraexemplo de fronteira, usando a filha `O122-F`, denominada `Plantão Lago`, com uma pessoa chamada Ivo Lago e outra chamada Bruna Souza:
+
+- `q=lago O122-F` casa integralmente com a linha.
+- Ambas as pessoas permanecem no recorte, com contador 2, destaque e painel automático fechado.
+
+Resultado deduzido de `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:123,388-399` · `app/core/templatetags/hasner_filters.py:106-109` · `app/escala/views.py:223-235,280-285`.
+
+Esse caso evidencia a semântica escolhida pelo construtor. Uma exigência de abertura automática também nessa sobreposição específica [nao verificado].
+
+### 3. Regressões
+
+| Item | Parecer | Evidência |
+|---|---|---|
+| Consultas | Tetos preservados: lista 7, fragmento 7, DP 8, JSON 5, JSON textual 6. | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:783-865` |
+| Hora numérica | Porta exclusiva de início preservada. | `app/escala/views.py:169-171,206-208` |
+| `so_em_uso` | Preservado, inclusive raiz com uso somente em filha. | `app/escala/views.py:258-262` |
+| Contador de filhos | Continua contando todos os descendentes cadastrados. | `app/escala/views.py:258-261` |
+| CPF | Casamento original preservado, compartilhado pelas três leituras. | `app/escala/views.py:224,275,360` · `app/core/filtro.py:200-205` |
+
+A equivalência do recorte anterior também é demonstrável. Cada colaborador fornece uma única linha de população. Quando a escala casa sozinha, essa linha permanece. Nos demais casos, conserva-se a união dos casamentos anteriores. `app/escala/views.py:185-195,223-235` · `x_1_delta_c13.patch`
+
+### 4. Mutante `m20_termos.patch`
+
+**A propriedade de casamento por todos os termos permanece guardada.**
+
+- Termos separados, ordem invertida e acentos têm cobertura. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:558-572`
+- Termos ausentes têm cobertura pelo oráculo textual. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:643-677`
+- O caso `joao O122-F` derruba, por dedução, tanto a remoção do casamento distribuído quanto a troca de `all` por `any`. `app/escala/views.py:218-235` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:365-386`
+
+A propriedade exata do patch antigo e a morte de um substituto executado [nao verificado].
+
+## FILA — 10
+
+Saldo herdado, contando os nove itens anteriores e o encaminhamento adicional decidido no laço. Nenhum novo item demonstrado nesta volta. `x_3_verif_c12.md:1` · `x_2_decisao_laco_c12.md:38-40` · `app/escala/views.py:224-235`
+
+## Evidência de execução
+
+- Candidata informada: 85 testes verdes. RED: quatro falhas no teste novo. `x_9_red.txt:1-6` [nao verificado]
+- Reexecução independente, smoke de clique, identidade criptográfica do hash e incidência em produção [nao verificado].
+
+**Parecer: c13 liberada para o smoke exigido pelo aval.** `app/docs/BACKLOG.md:1913`
+
+## 18/12 05:44 · sessao ca0e67e27ee7 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+bw7 entregue em [app/r.md](/home/ronald/wt-codex-selos-lentos-censo-300-053857/app/r.md).
+
+- Cura com `--file`, preservando os logs RO (`bin/suite_impacto_host.sh:193-213,321-337`).
+- RED acrescentado antes da cura (`bin/tests/test_suite_impacto_host_mundo.sh:406-410`).
+- Mutante bw7 para o Code: substituir `--file` por `--ro-bind-data` na linha 197 da porta.
+
+Sintaxe, `diff --check` e sondas sintéticas passaram (`app/r.md:22-24`).
+
+Suite integral, RED e mutantes reais **[nao verificado]**, conforme os limites do construtor (`app/r.md:25`). Sem commit.
 
 ## 18/12 05:36 · sessao e0dddfaa629b · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -1729,319 +1811,4 @@ Permanece o defeito preexistente do laudo b8. Uma `RecusaDeProcedencia` do orác
 
 A inspeção ocorreu em leitura. A confirmação independente do hash por Git está [nao verificado], pois a cópia não contém metadados de repositório acessíveis.
 
-## 18/12 04:25 · sessao ebb671270911 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-# INTERVALO-PRE-ASSINALADO-CONTRATO — c62
-
-**Cura entregue na cópia. Certificação oficial pendente.**
-
-A procedência julgada acompanha o dia durante a herança e a virada. A chave da pausa rejeita datas de origem civil, atribuindo `None` e chave própria ao par. `app/ponto/motor_calculo_v2.py:2783-2830`
-
-## RED-CERTO
-
-Ensaio em memória, com dublês de infraestrutura e execução do código da cópia.
-
-| Execução | Resultado |
-|---|---|
-| Base c61 + RED | 420 minutos em vez de 480 |
-| Cura c62 | 30 testes verdes | [nao verificado]
-| Mutante c62 | Mesma falha de 420 contra 480 |
-| Controle com ambos os pares julgados | Verde | [nao verificado]
-
-`app/ponto/tests/test_intervalo_pre_assinalado.py:47,108-134`
-
-A execução Django dos 13 módulos foi bloqueada pela ausência de `django.core` (`app/manage.py:11`). A correspondência exata entre a lista reconstituída e os módulos do x_2 permanece [nao verificado].
-
-## Mutante `c62_aceita_dia_civil_herdado`
-
-Restaura a aceitação do dia civil herdado. O RED falha na asserção de minutos trabalhados. `app/ponto/tests/test_intervalo_pre_assinalado.py:132`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2783,8 +2783,7 @@
-         def chave_da_pausa(entrada, dia_atribuido):
-             entrada_local = localizar(entrada)
-             # A pausa exige o dia julgado, inclusive quando a data veio por herança.
--            dia = dia_atribuido if (entrada_local in _dia_turno_juiz
--                                    and entrada_local not in entradas_com_dia_civil) else None
-+            dia = dia_atribuido if entrada_local in _dia_turno_juiz else None
-             # Cada par sem dia julgado tem sua própria apuração, como o avulso.
-             return dia, entrada_local if dia is None else None
- 
-```
-
-## Entrega
-
-Dois arquivos preparados para os commits RED e cura, reservados ao Code pela proibição expressa do brief. [nao verificado]
-
-- `app/ponto/tests/test_intervalo_pre_assinalado.py:108`
-- `app/ponto/motor_calculo_v2.py:2760`
-
-Corpo preparado para a cura:
-
-```text
-OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
-LEI-AKITA: origem=_dia_turno_juiz,
-testemunha=chave_da_pausa, RED=c62,
-juizes novos=0, padrao=juiz unico
-```
-
-Suite oficial e certificação Code/Opus [nao verificado]. [nao verificado]
-
-## 18/12 04:18 · sessao a117fc4941f8 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 8 | proximo: curar o resto do B1 e repetir RED e mutantes | onde: app/ponto/motor_calculo_v2.py:2784
-
-## BLOQUEIO
-
-**B1 — A c61 permite que a pausa herde uma data civil de um período anterior sem dia julgado.**
-
-A guarda de `chave_da_pausa` verifica a presença da entrada **atual** no mapa do juiz. Entretanto, o `dia_atribuido` pode ter vindo de `_prev_dj`, originalmente preenchido pela reserva civil.
-
-O contraexemplo, por inspeção estática, é:
-
-1. Primeiro par sem entrada no mapa, em D, recebe `data_jornada = D` pela data civil. `app/ponto/motor_calculo_v2.py:2792`
-2. `_prev_dj` guarda esse D. `app/ponto/motor_calculo_v2.py:2821`
-3. Segundo par, julgado em D+1, começa cinco horas depois da saída anterior. Sem cobertura ou virada confirmada, herda D. `app/ponto/motor_calculo_v2.py:2794-2820`
-4. Como a segunda entrada consta no mapa, `chave_da_pausa` aceita D, que veio da data civil, e consulta seu cadastro. `app/ponto/motor_calculo_v2.py:2784,2875,2936`
-
-O RED C1 cobre o mapa inteiramente vazio. Falta a combinação de par anterior sem julgamento e sucessor julgado. `app/ponto/tests/test_intervalo_pre_assinalado.py:83-106`
-
-**Classificação: resto do B1**, mesma classe de violação do invariante (b). A contagem caiu de quatro para um. A trava LACO do x_2 não dispara. Ocorrência em produção [nao verificado].
-
-## Conferência C1–C4
-
-| Item | Veredito | Evidência |
-|---|---|---|
-| C1 | **Bloqueia parcialmente.** Entradas ausentes do mapa recebem chaves independentes com dia `None`. A procedência da data herdada permanece vulnerável. | `app/ponto/motor_calculo_v2.py:2781-2786,2792-2821` |
-| C2 | Passa para colaboradores identificados. A geradora e o vínculo vigente são selecionados pela juíza. O default `escala` desapareceu desse caminho. | `app/ponto/motor_calculo_v2.py:2065-2104` |
-| C3 | Passa. Sem flag e sem apurado, a rubrica entra em `SEM_ENTRADA`. | `app/ponto/calculador/regras.py:630,693,769-770,843-854` |
-| C4 | Passa no transporte da pausa do R3. Os cinco campos são recolhidos antes dos descartes. A duração sem horário somente reduz pares fechados válidos. | `app/ponto/calculador/alimentacao.py:98-107,137-146,559-564` |
-
-### C2 — Exceções e contador
-
-- Os dois `raise` denunciados no B3 foram substituídos pelas respostas de cadastro indisponível. `app/ponto/motor_calculo_v2.py:2083-2105` e `app/ponto/juiz_batida.py:187,194,224`
-- O contador nasce zerado, é reiniciado por cálculo, incrementado e publicado no `ResultadoMes`. A composição das fatias soma o campo. `app/ponto/motor_calculo_v2.py:317,927,2104,2651,3183` e `app/ponto/services/fechamento.py:123,430-432`
-- A apuração do cadastro e o contador operam sem escrita em banco. A exposição efetiva do contador ao DP e o aproveitamento do contador da passada órfã permanecem [nao verificado].
-- Persiste o `ValueError` para declaração de pausa indisponível, comportamento anterior expressamente protegido por teste. A apuração da frota continua parcialmente fora do `try` por colaborador. `app/ponto/juiz_batida.py:209-210`, `app/ponto/tests/test_intervalo_pre_assinalado.py:558-570` e `app/ponto/services/fechamento.py:965-967,1039-1041,1073`
-
-Nenhuma nova exceção de negócio foi demonstrada nos dois cenários do B3. Falhas técnicas e dados malformados em produção [nao verificado].
-
-### C3 — Chamador de produção
-
-O único chamador direto de `regras.do_dia` encontrado fornece a flag de `cadastro_intervalo_do_dia` ou a apuração já publicada pelo motor. `_indenizavel` começa em `None`. `app/ponto/calculador/alimentacao.py:553-587`
-
-A reserva anterior `_te_dia = getattr(_ec_dia, 'tipo_escala', None) or te` permanece para a alimentação legada. Seu alcance em produção [nao verificado]. `app/ponto/calculador/alimentacao.py:549-567`
-
-### C4 — Número compartilhado
-
-O teste cobra 10 minutos suprimidos e indenizados tanto no motor quanto na alimentação do calculador. O controle adicional do rateio verifica que a duração transportada pelo aberto não é descontada novamente. `app/ponto/tests/test_intervalo_pre_assinalado.py:222-237,354-360`
-
-Existe uma limitação anterior quando o dia contém exclusivamente períodos abertos. O núcleo não o inclui em `v.minutos`, e o calculador pode deixar o dia sem rubrica. A porta já possui teste que exige a recusa de procedência nesse cenário. Classifico essa limitação como fila F8. `app/ponto/calculador/nucleo.py:143-150`, `app/ponto/calculador/alimentacao.py:509,533-536` e `app/ponto/tests/test_feriado_um_juiz.py:461-470`
-
-## RED e expectativas
-
-| RED, linha atual | Falha esperada na c58, por inspeção | Lastro |
-|---|---|---|
-| `test_intervalo_pre_assinalado.py:83` | 420 em vez de 480 minutos | Aval (b) e L-032 |
-| `test_intervalo_pre_assinalado.py:108` | `ValueError` convertido em `self.fail` | L-020 e resposta de cadastro desconhecido |
-| `test_intervalo_pre_assinalado.py:137` | `ValueError` convertido em `self.fail` | Decisão C2 do x_2 |
-| `test_intervalo_pre_assinalado.py:150` | 60 em vez de 30 minutos | Vigência julgada e L-031 |
-| `test_intervalo_pre_assinalado.py:214` | Indenização presente em `valores` | L-031, exigência da flag |
-| `test_intervalo_pre_assinalado.py:222` | Perda dos 10 minutos da cauda | LEI-AKITA 2 e L-031 |
-
-As expectativas têm lastro independente nas regras registradas em `app/docs/LEIS.md:60,71,79-82,119` e na decisão x_2 fornecida. A fronteira de HE continua exigindo zero aos 10 minutos e 11 integrais aos 11. `app/ponto/tests/test_o280_bateria_da_lei.py:5746-5750`
-
-O x_4 relata os seis REDs e sete mutantes mordidos em memória. A certificação individual contra a c58 com Django [nao verificado].
-
-Os `m59_*` fornecidos restauram os comportamentos denunciados nos quatro bloqueios. O `m59_c4_continue_antes` conserva a proteção aritmética nova e retira o recolhimento antecipado, isolando corretamente a regressão B4. `app/ponto/calculador/alimentacao.py:98-107,137-146`
-
-## C60 e c61 — Censo de produção
-
-Conferi sete sítios externos de chamada direta de `calcular_mes`. Todos fornecem `colaborador_id`.
-
-| Chamador | Identidade fornecida |
-|---|---|
-| `app/ponto/services/fechamento.py:413-417` | `colab.id` |
-| `app/ponto/services/fechamento.py:1039-1041` | `colab.id`, inclusive órfão |
-| `app/ponto/services/espelho.py:1232-1233` | `colaborador.pk` |
-| `app/ponto/services/esmeril_espelho.py:176-177` | `c.id` |
-| `app/relatorios/management/commands/diff_extrato_parcial.py:68-69` | `colab.id` |
-| `app/ponto/management/commands/diff_espelho_alimentacao.py:58-59` | `c.pk` |
-| `app/ponto/management/commands/vigiar_motor_autoridade.py:58-59` | `c.pk` |
-
-A instanciação de seleção de período consome somente `montar_periodos`. `app/ponto/selecao_periodo.py:36-40`
-
-Portanto, pelo censo estático, a exceção autorizada pela c60/c61 para cadastro declarado sem identidade não reabre B1b em produção. Existe uma leitura nominal da duração quando simultaneamente faltam dia e identidade, dentro desse contrato de cálculo sem colaborador. `app/ponto/motor_calculo_v2.py:2099-2102` e `app/ponto/juiz_batida.py:219-222`
-
-### Demais curas da c61
-
-- **Dublês pela origem.** Os campos `pk`, `data_inicio`, `data_fim` e `ativa` passaram a integrar os dublês. Correspondem ao contrato do modelo e ao predicado existente da juíza. `app/ponto/tests/test_motor_pareia_pelo_dna.py:48-53`, `app/ponto/tests/test_turno_partido_zona5_marcos_do_vinculo.py:21-27`, `app/ponto/tests/test_feriado_um_juiz.py:396-399`, `app/escala/models.py:1000-1005` e `app/escala/alimentacao.py:213-224`
-- **Herança.** Apurar a pausa pelo dia herdado tem lastro na L-085. Permanece o problema de procedência descrito no B1. `app/docs/LEIS.md:119` e `app/ponto/tests/test_ramo2_heranca_vao.py:156-160`
-- **Ata legada.** A janela pode ser exibida pelo DNA, enquanto a apuração exige a origem da flag. A distinção preserva L-020, L-031 e o controle da L-033 utilizado pela folha. `app/ponto/juiz_batida.py:191-194,425-426`, `app/ponto/tests/test_intervalo_pre_assinalado.py:166-180` e `app/folha/tests/test_furo_so_intervalo_nao_retem.py:184-197`
-- **Composição.** A expectativa de 5 registros decorre da soma das cargas 2 e 3 das duas fatias. `app/ponto/tests/test_composicao_de_fatias_e_total.py:75-98`
-- **A10.** Os 720 minutos sem cadastro vigente decorrem das 12 horas registradas. Os 660 com célula decorrem da janela congelada de 60 minutos. O teste conserva previsto zero, HE zero pela convenção documentada e o censo. A alteração tem lastro nas L-020, L-031 e L-032. `app/ponto/tests/test_o280_bateria_da_lei.py:1262,2409-2420,3964-3994` e `app/docs/LEIS.md:71,79-82`
-
-Os seis `c61_*` fornecidos são reversões dirigidas aos respectivos comportamentos anteriores. A execução individual dos mutantes [nao verificado].
-
-O x_9 informa 583 testes verdes na candidata e 11 falhas no RED conjunto. A volta c60 registrou 19 falhas e 29 erros. A volta inteira da c61 e o traceback individual dos REDs [nao verificado]. [nao verificado]
-
-## Mutantes rebaseados
-
-Os quatro mutantes da c58 continuam necessários. Os quatro blocos abaixo passaram em `git apply --check --verbose` sobre os respectivos arquivos da cópia.
-
-### 1. `c58_sem_autoridade_da_celula`
-
-Retirar `para_dna=True` basta para ferir a autoridade histórica da geradora. A restauração do `raise` já é coberta por `m59_c2_raise_motor`. Testemunha em `app/ponto/tests/test_intervalo_pre_assinalado.py:513-520`.
-
-app/ponto/motor_calculo_v2.py
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2086,6 +2086,5 @@
-                         EscalaColaborador.objects.filter(colaborador_id=cid, pk=geradora)
-                         .select_related('tipo_escala')
-                     ),
--                    para_dna=True,
-                     celulas={(cid, dia): celula},
-                 )
-```
-
-### 2. `c58_sem_juiza_na_pausa`
-
-Necessário para proteger a consulta à juíza no ramo da geradora. O mutante `m59_c2_vinculo_passado` cobre outro ramo. `app/ponto/tests/test_intervalo_pre_assinalado.py:509-520`
-
-app/ponto/motor_calculo_v2.py
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2079,13 +2079,8 @@
-                 # Alimenta a candidata nomeada pela célula, reaproveitando a que já veio na mão.
-                 # L-020: a origem da pausa congelada subsiste ao encerramento da vigência.
--                vinculo_julgado = vinculo_do_dia(
--                    cid, dia,
--                    [vinculo] if geradora == getattr(vinculo, 'pk', None) else (
--                        EscalaColaborador.objects.filter(colaborador_id=cid, pk=geradora)
--                        .select_related('tipo_escala')
--                    ),
--                    para_dna=True,
--                    celulas={(cid, dia): celula},
--                )
-+                vinculo_julgado = vinculo
-+                if geradora != getattr(vinculo, 'pk', None):
-+                    vinculo_julgado = (EscalaColaborador.objects.filter(colaborador_id=cid, pk=geradora)
-+                                      .select_related('tipo_escala').first())
-             else:
-                 vinculos = list(EscalaColaborador.objects.filter(colaborador_id=cid).select_related('tipo_escala'))
-```
-
-### 3. `m07_c55_saldo_novo_no_r3`
-
-Necessário para proteger a medida rateada entregue ao R3. `app/ponto/tests/test_intervalo_pre_assinalado.py:318-360`
-
-app/ponto/motor_calculo_v2.py
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2994,3 +2994,3 @@
-             for _e_a, _s_a, janela, _itv_a in trechos:
--                self._intervalo_preparado = janela, next(medidas_por_dia[chave_da_pausa(_e_a, _d_a)])
-+                next(medidas_por_dia[chave_da_pausa(_e_a, _d_a)])
-                 try:
-```
-
-### 4. `m08_c55_pausa_posicional_ignorada`
-
-Necessário para proteger o gozo posicional da cauda. `app/ponto/tests/test_intervalo_pre_assinalado.py:362-381`
-
-app/ponto/motor_calculo_v2.py
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2913,4 +2913,2 @@
-                         _pares_a.append((_za.timestamp, _ult_a.timestamp, ()))
--                        pausa = (localizar(_ia.timestamp), localizar(_za.timestamp))
--                        pausas_posicionais_por_dia[chave_da_pausa(pausa[1], _d_a)] = {pausa[1]: (pausa,)}
-                     else:
-```
-
-### Mutantes adicionais que perderam o sítio na c61
-
-**`m59_c1_civil`** — a proteção está coberta por `c61_dia_sem_juiz`, que retira a guarda e enfrenta o mesmo RED C1. `app/ponto/motor_calculo_v2.py:2784` e `app/ponto/tests/test_intervalo_pre_assinalado.py:91-94`
-
-**`m59_c2_raise_juiz`** — necessário. Rebase conferido com `git apply --check`.
-
-app/ponto/juiz_batida.py
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -184,6 +184,6 @@
- 
-             tipo_escala = TipoEscala.objects.filter(pk=tipo_id).first()
-             if tipo_escala is None:
--                return 0, 'tipo do DNA indisponivel', (), False
-+                raise ValueError(f'Tipo de escala indisponível para a pausa em {dia}.')
-         marcos = dna.get('marcos') or {}
-         hi, hf = _time(marcos.get('hi')), _time(marcos.get('hf'))
-```
-
-**`m59_c2_tipo_reserva`** — necessário. Rebase conferido com `git apply --check`.
-
-app/ponto/motor_calculo_v2.py
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2099,5 +2099,5 @@
-         if cid is None:
-             vinculo_julgado = vinculo
--        tipo = escala if cid is None else getattr(vinculo_julgado, 'tipo_escala', None)
-+        tipo = escala if cid is None else getattr(vinculo_julgado, 'tipo_escala', escala)
-         cadastro = cadastro_intervalo_do_dia(tipo, dia, celula=celula, vinculo=vinculo_julgado, posicionar=True)
-         if cadastro[1] in ('sem cadastro', 'tipo do DNA indisponivel'):
-```
-
-**`m60_escala_com_identidade`** — o bloco original não foi fornecido [nao verificado]. Para a proteção contra escala declarada com identidade conhecida e vínculo ausente, o `m60_tipo_sem_vinculo` documentado no x_7 é adequado. Rebase conferido com `git apply --check`. `app/ponto/tests/test_intervalo_pre_assinalado.py:208-212`
-
-app/ponto/motor_calculo_v2.py
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2099,5 +2099,5 @@
-         if cid is None:
-             vinculo_julgado = vinculo
--        tipo = escala if cid is None else getattr(vinculo_julgado, 'tipo_escala', None)
-+        tipo = escala if vinculo is None else getattr(vinculo_julgado, 'tipo_escala', None)
-         cadastro = cadastro_intervalo_do_dia(tipo, dia, celula=celula, vinculo=vinculo_julgado, posicionar=True)
-         if cadastro[1] in ('sem cadastro', 'tipo do DNA indisponivel'):
-```
-
-## FILA
-
-| Item | Situação |
-|---|---|
-| F1 | DIFF comp 11 e opus final [nao verificado]. |
-| F2 | Flag e duração continuam vindo do cadastro atual. `app/ponto/juiz_batida.py:145-147,227` |
-| F3 | Passada órfã continua usando data civil e transportando trabalhado. `app/ponto/services/fechamento.py:1050-1055` |
-| F4 | Data civil nas demais rubricas. `app/ponto/motor_calculo_v2.py:2792,2950` |
-| F5 | Releitura legada de período. `app/ponto/calculador/periodo.py:747-764` |
-| F6 | Apurações anteriores ao isolamento por colaborador. `app/ponto/services/fechamento.py:965,1039-1041,1073` |
-| F7 | Proteção referencial do tipo nomeado pelo DNA. `app/escala/models.py:1002,1831-1839` |
-| F8 | Recusa preexistente do oráculo em dia exclusivamente aberto, já protegida por teste. `app/ponto/tests/test_feriado_um_juiz.py:461-486` |
-
-Pelo delta fornecido, a c59–c61 preservou a `GUARDA_COMPETENCIA` e reutilizou os juízes existentes. A guarda da competência 09 permanece declarada. `app/ponto/services/fechamento.py:39-54`
-
-## Limites da conferência
-
-A cópia contém os sítios examinados, mas `git rev-parse HEAD` devolveu ausência de repositório Git. A identidade independente do hash pedido permanece [nao verificado]. Os sete patches foram conferidos em modo somente leitura. Nenhum arquivo foi criado, editado ou apagado. Houve sobreposição pontual de leituras devido ao truncamento de saídas.
-
-**Invariante (b) ainda impede o aval final**, pelo resto do B1 em `app/ponto/motor_calculo_v2.py:2784`.
-
-_4092 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4094 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
