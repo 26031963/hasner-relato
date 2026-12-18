@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 07:27:30.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (18.9 MB). Acoes na janela: **926**.
+**Medido em 18/12/2026 07:30:52.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (18.9 MB). Acoes na janela: **929**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:29:54 | Bash | Run leitores_de_chave selo on main | `cd /home/ronald/saas-hasner; timeout 400 bash bin/tests/test_leitores_de_chave.sh > /tmp/claude-1001/s/831112477667/scratchpad/ldc_main.out 2>&1; echo rc=$?; grep -E "FALHA\|VERMELHO\|VERDE" /tmp/claude-1001/s/831112477667/scratchpad/ldc_main.out` |
+| 07:29:49 | Bash |  | `cd /home/ronald/saas-hasner; B=logs/SELOS-LENTOS-CENSO-300/volta_bw8; cat $B/r.rc; grep -nE "vermelho\|verde\(s\)\|: RED" $B/host.out \| head; wc -l < $B/host.out; head -40 $B/host.out \| cut -c1-220` |
+| 07:29:23 | Bash | Refresh ESMERIL, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py ESMERIL-DA-FABRICA "ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw8)" "- travada por: logs/SELOS-LENTOS-CENSO-300/volta_bw8/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 07:24:17 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 07:24:15 | Bash |  | `cd /home/ronald/saas-hasner; for f in O122-ETAPA-2/inteira_c13 INTERVALO-PRE-ASSINALADO-CONTRATO/inteira_c62 O317/inteira_b10 DESLIGADO-PORTA-DO-CHAMADO/inteira_k16; do echo "$f: $(wc -l < logs/$f/mutantes.txt 2>/dev/null) mut, suite $(tail -c 200 logs/$f/suite.log 2>/dev/null \| tr '\n' ' ' \| tail -c 90)"; done; tail -2 logs/SELOS-LENTOS-CENSO-300/volta_bw8/host.out \| cut -c1-150` |
 | 07:19:09 | Bash | Refresh ESMERIL, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py ESMERIL-DA-FABRICA "ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw8)" "- travada por: logs/SELOS-LENTOS-CENSO-300/volta_bw8/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |

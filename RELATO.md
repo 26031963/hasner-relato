@@ -9913,6 +9913,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 06:58 colhido O317 inteira_b10/r.rc (06:58 rc=3, superado: gate do verificador) e verif_b10/r.rc (06:58 rc=0): bloqueia 1 = so a certificacao individual dos mutantes b4_m_i e b4_m_j por FAIL, que e o que a inteira mede (MUTANTE-SO-NO-FIM-1712-1745) -- DECIDIDO PELA LEI MUTANTE-SO-NO-FIM: a inteira roda e responde o bloqueio | contestavel; fila 2 (recusa tardia do emissor; baixa com grade incompleta, anteriores); inteira_b10 relancada sem o gate
 - 07:08 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw8)
 - 07:19 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw8)
+- 07:29 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw8)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
