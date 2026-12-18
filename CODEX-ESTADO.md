@@ -1,7 +1,184 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:50** · publicado em **18/12/2026 14:50** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:56** · publicado em **18/12/2026 14:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:56 · sessao d7dc3ad48f4b · MOTOR-LE-O-TURNO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | proximo: corrigir a regressao fora da classe e satisfazer o PRONTO financeiro | onde: app/ponto/turnos.py:1439
+
+## 1. CLASSE
+
+**BLOQUEIA 1 — A troca do dia consultado altera o pareamento fora da classe autorizada**, inclusive com marcos iguais. `app/ponto/turnos.py:85,307,1438-1468`.
+
+Contraexemplo pela leitura do código, com `cont_max_s=14h`, sem pausa e sem intervenção da ata.
+
+- Véspera com marcos 23:00–23:00.
+- Dia D com marcos 04:00–06:00.
+- Batidas em D: 00:00 E, 08:00 S, 11:30 E, 12:30 S.
+
+| Resultado | Main | Cópia |
+|---|---|---|
+| Teto consultado no primeiro fecho | 360 min | 1.560 min |
+| Primeiro par | Separado, recuperado pelo O68b | Fechado diretamente |
+| Dia do primeiro par | D−1 | D−1 |
+| Dia do segundo par | D | D−1 |
+
+Na main, o primeiro turno aberto ocupa a véspera enquanto o segundo par é julgado. Na cópia, o primeiro turno já está fechado, com saída em D. A guarda de ocupação permite atribuir também o segundo par à véspera. São **60 minutos que mudam de dia fora da exceção autorizada**. `app/ponto/turnos.py:85-89,237,307-330,1070-1088,1282-1288,1438-1468`.
+
+O produtor existe no caminho normal de `turnos_do_colab` e do motor. Ocorrência efetiva desse contraexemplo na frota [nao verificado]. `app/ponto/turnos.py:1969-1972`, `app/ponto/motor_calculo_v2.py:551,2630-2657`.
+
+### Alcance restante
+
+- Os pares com teto diário efetivo excedido, vão de até 1.560 min, classe cruzada e L-084 inaplicável passam pela exceção, sujeitos às guardas posteriores. Isso alcança os onze casos de origem, os três representativos da comp. 10 e o col879 sintético. `app/ponto/turnos.py:1443-1466,1482-1509`, `app/ponto/tests/test_teto_vira_aviso.py:22-40`, `app/ponto/tests/test_h_portao_teto_do_dia.py:33-42`.
+- Com o mesmo dia consultado, os diurnos continuam sujeitos ao corte diário. Dias sem marcos e com marcos iguais continuam recebendo o envelope. `app/ponto/turnos.py:85-89,1457-1468`.
+- Para a classe positiva que efetivamente chega ao ramo autorizado, não encontrei guarda adicional injustificada impedindo a conversão do teto em aviso. Absorção e papéis da ata continuam podendo impedir que a candidata chegue a esse ramo. `app/ponto/turnos.py:1348-1386,1457-1509`.
+- A cobertura integral dos pares reais das três competências, inclusive os dois de 29/11, permanece [nao verificado].
+
+## 2. ORDEM
+
+**Conforme no fechamento normal.** `_vespera` consulta a entrada, os turnos já produzidos e os marcos. O `append(b)` em `cur["batidas"]` não altera esses insumos. Entre a captura de `_vespera_fecho` e o `_mk` final, os ramos intermediários que consomem a candidata terminam em `continue`. `app/ponto/turnos.py:1240-1289,1482-1509`.
+
+Consequentemente, para a mesma trajetória de execução, o valor reutilizado corresponde ao que a main obteria naquele ponto. A regressão demonstrada no BLOQUEIA 1 decorre da trajetória modificada pelo novo teto consultado. `app/ponto/turnos.py:1438-1468,1506`.
+
+## 3. LIMITES
+
+| Guarda | Conferência |
+|---|---|
+| L-084 | Predicado preservado. A mudança dos marcos consultados pode mudar sua resposta. `app/ponto/turnos.py:1440-1455` |
+| 732/733 min, previsto de 492 | 732 fecha sem aviso. 733 fecha com aviso. `app/ponto/tests/test_teto_vira_aviso.py:105-119` |
+| 1.560/1.561 min, previsto de 492 | 1.560 fecha com aviso. 1.561 separa. `app/ponto/turnos.py:1457-1468` |
+| O68b e O95 | Conservam os próprios tetos, pisos e guardas. Podem receber uma lista diferente em decorrência da alteração anterior. `app/ponto/turnos.py:1070-1088,1153-1173,1518-1519` |
+| Absorção | Conserva o envelope e a guarda de proximidade. `app/ponto/turnos.py:1358-1383` |
+| Par degenerado | Conserva o julgamento e a manutenção da entrada aberta. `app/ponto/turnos.py:1501-1504` |
+
+**Previsto de 23 h:** confirmado pela leitura. E 08:00 → S 10:01 de D+1 produz 1.561 min, abaixo do teto diário de 1.620. A L-084 não devolve o teto ao envelope porque a entrada coincide com o marco. Main e cópia fecham diretamente no fluxo E→S, sem precisar do O68b. `app/ponto/turnos.py:85-89,1450-1468,1506`, `app/ponto/tests/test_teto_vira_aviso.py:121-129`.
+
+O teste corrigido preserva o comportamento anterior. O limite absoluto descrito em `x_4_conferencia.md` já possui essa exceção na main. [nao verificado]
+
+## 4. CARIMBO
+
+O escritor único é `_declara_excesso_do_teto`. Tem dois pontos de chamada, após a decisão de separar e após o fechamento efetivo. A candidata consumida como pausa não recebe o aviso de fechamento. `app/ponto/turnos.py:176-180,1465,1494-1509`.
+
+O leitor valida o resultado final.
+
+- Separado exige entrada aberta e saída órfã.
+- Fechado exige as duas pontas do próprio turno.
+- Deduplicação pela identidade do par, usando PK ou identidade de instância.
+- Repareamento limpa o carimbo da saída antes de julgá-la novamente.
+
+`app/ponto/turnos.py:183-220,1293-1294`.
+
+As cópias por segmento recebem seus próprios carimbos e conservam os PKs. A lavra lê o resultado de `turnos_do_colab`. `app/ponto/turnos.py:1959-1973`, `app/ponto/services/teto_na_lista.py:61`.
+
+**FILA 1 — Resultado anterior perde o aviso quando suas instâncias são repareadas.** Fechar E 17:30 → S 06:30, conservar a lista devolvida e reparear as mesmas instâncias com marcos corrigidos faz desaparecer também o aviso da lista anterior. O atributo pertence à saída compartilhada. O N8 verifica apenas o resultado novo após o repareamento. `app/ponto/turnos.py:199,1293-1294`, `app/ponto/tests/test_teto_vira_aviso.py:145-164`.
+
+Não encontrei consumidor C9 em produção que conserve o resultado anterior nessas condições. Ocorrência real [nao verificado].
+
+A busca na cópia não encontrou leitor remanescente de `_separada_pelo_teto`. O nome histórico da chave do snapshot permanece propositalmente. `app/ponto/services/teto_na_lista.py:18`, `app/ponto/turnos.py:183-220`.
+
+## 5. DINHEIRO
+
+**BLOQUEIA 2 — O PRONTO financeiro não está garantido, inclusive em configurações válidas com janela ativa.** O aval proíbe o aumento de HE paga sem decisão, excetuada a dobra pelo ciclo. `x_5_aval.txt:3-4`.
+
+### N9 corrigido
+
+**`None` é o valor correto. E o caso ainda morde.**
+
+Com a janela desligada, as pontas efetivas são as batidas. Como `s_he == s`, `_gravar_base_da_he` escreve ambos os campos da base como `None`. `_trabalhado_da_base_da_he` interpreta esse estado lendo `minutos_trabalhados`, portanto 780 min. `app/ponto/motor_calculo_v2.py:281-285,1876-1878,1928-1930,1984-1992`.
+
+A asserção corrigida preserva o contraexemplo financeiro de 288 min de HE, sendo 120 HE50 e 168 HE100. O RED fornecido registra falha do N9 e o controle corrigido registra 41 testes OK. `app/ponto/tests/test_teto_vira_aviso.py:387-399`, `x_6_red_mutantes.txt:14-36`.
+
+### Configurações da janela
+
+Para o dia comum da fixture, E 17:30 → S 06:30, previsto líquido de 432 min e 60 min de intrajornada suprimida:
+
+| Configuração | Base efetiva da HE | HE paga |
+|---|---:|---:|
+| Janela ativa, ambas as pontas, piso zero, extra declarada zero | 492 | 0 |
+| Janela ativa, saída desligada | 540 | 48 HE50 |
+| Janela desligada | 780 | 120 HE50 + 168 HE100 |
+| Sem cadastro aplicável ou vigência | 780 | 120 HE50 + 168 HE100 |
+
+`app/ponto/motor_calculo_v2.py:1562-1567,1876-1878,1928-1948,3053-3089,3147-3162`.
+
+O piso cadastrado e a extra declarada também permitem minutos na base sem `DecisaoHE` individual. O teto da janela determina a acusação cadastral, enquanto o piso e a extra declarada governam o recorte. `app/ponto/janela_he.py:72-100,127-136`.
+
+### Contraexemplo adicional com a janela integralmente ativa
+
+Mesmos marcos 21:30–05:42, pausa declarada 01:00–02:00, dia comum, sem véspera apta e sem papel de ata que substitua as bordas. Batidas E 00:00 e S 22:00, ambas em D.
+
+- Vão de 1.320 min, acima de 732 e dentro de 1.560.
+- O pareador mede a entrada a 150 min da instância mais próxima do marco. A L-084 do pareador não afasta o teto.
+- A main separa. A cópia fecha com aviso.
+- O motor mede a entrada a 1.290 min do marco de D e a saída a 462 min do marco de D+1. Ambas excedem 180 min, pelo que a L-084 do motor desativa a janela.
+- Com os mesmos 432 min previstos e 60 min suprimidos, a conta resulta em **828 min de HE**, sendo 120 HE50 e 708 HE100.
+
+`app/ponto/turnos.py:332-345,1358-1383,1450-1468`, `app/ponto/janela_he.py:20-70`, `app/ponto/motor_calculo_v2.py:1743-1758,2184-2202,3147-3162`.
+
+É um contraexemplo estático da interação entre os dois critérios de distância já existentes. Execução dessa fixture e existência de caso equivalente em produção [nao verificado].
+
+### Caminho até a escrita
+
+| Etapa | Sítio |
+|---|---|
+| Pareamento consumido pelo motor | `app/ponto/motor_calculo_v2.py:551,578` |
+| Conversão do turno em período | `app/ponto/adaptador_motor.py:36-87` |
+| Cálculo das rubricas | `app/ponto/motor_calculo_v2.py:3053-3162` |
+| Publicação da pendência no espelho | `app/ponto/services/espelho.py:741-768,817` |
+| Apuração de HE sem decisão | `app/ponto/services/he_pendente_lavrado.py:101-110` |
+| Soma mensal | `app/ponto/motor_calculo_v2.py:345-355` |
+| Escrita mensal | `app/ponto/services/fechamento.py:1217-1222,1417-1430` |
+| Escrita diária pelo mesmo resultado | `app/ponto/services/fechamento.py:1461-1478`, `app/ponto/services/dia_pago.py:202-210,394-395` |
+
+A retenção do exportador lê as pendências lavradas. No N9, a lista de pendências está vazia, pelo que essa porta não intercepta os 288 minutos por esse motivo. `app/ponto/tests/test_teto_vira_aviso.py:395-399`, `app/folha/export.py:1124-1145`.
+
+A dobra da fixture N4, de 432 min, decorre da base de 492 menos 60 min suprimidos. O componente feriado integra a HE100 e é somado uma vez. `app/ponto/tests/test_teto_vira_aviso.py:332-339`, `app/ponto/motor_calculo_v2.py:1994-2016,349-357`.
+
+### Exportadas
+
+A guarda protege a competência 09/2026 nas empresas que efetivamente exportaram. O escritor mensal pula essas empresas e a porta de retrato diário também consulta a guarda. `app/ponto/services/fechamento.py:39-53,773-775,855-857`, `app/ponto/services/dia_pago.py:484-493`.
+
+Fora da guarda, o recálculo genérico pode atingir o gravado de competência exportada, inclusive por evento, conforme L-113. `app/ponto/services/fechamento.py:759-765,1417,2266`, `app/docs/LEIS.md:160-161`.
+
+O aval específico permite recalcular 10 e 11. A diferença da 10 vai ao DP. `app/docs/CORTES.md:714`, `x_5_aval.txt:2`.
+
+Movimento efetivo do gravado, configurações reais das janelas e DIFF integral das competências 10, 11 e 12 [nao verificado]. O PRONTO financeiro continua pendente.
+
+## 6. LISTA C9
+
+- **Contador:** a medição usa `len(itens)` e a lista soma uma ocorrência por item efetivamente apresentado. A igualdade vale para o mesmo universo apresentado. `app/ponto/services/teto_na_lista.py:86-93`, `app/escala/services/cadastro_realidade.py:1136-1138,1165-1168`.
+- **Dono:** a lavra monta `InsumosDoDono` por competência do dia do turno e consulta o juiz existente. O vínculo também é o do dia. `app/ponto/services/teto_na_lista.py:62-80`, `app/ponto/management/commands/e6_oraculo.py:182-193`.
+- **Snapshot antigo:** ausência de `situacao` recebe `separado`. `app/ponto/services/teto_na_lista.py:111-123`.
+- **Idempotência sequencial:** chave histórica, escopo e data de referência preservados no `update_or_create`. O N8 cobra uma única linha após duas lavras. `app/ponto/services/teto_na_lista.py:101-108`, `app/ponto/tests/test_teto_vira_aviso.py:365-368`.
+- **Texto:** as duas situações aparecem individualmente em português, com horários reais, cadastrados, duração e teto. `app/escala/services/cadastro_realidade.py:432-440`.
+
+**FILA 2 — Cobertura parcial da lavra pode substituir o retrato anterior.** Se dois colaboradores forem medidos e um levantar exceção, a medição descarta seus itens, incrementa `erros` e prossegue. Com `--apply`, o comando grava o retrato parcial antes de sair com erro. A lista C9 consome seus itens normalmente. Comportamento herdado da main. `app/ponto/services/teto_na_lista.py:81-93,101-108`, `app/ponto/management/commands/lavrar_teto_do_dia.py:33-36`, `app/escala/services/cadastro_realidade.py:431-440`.
+
+A idempotência concorrente de duas lavras iniciadas sem snapshot existente permanece [nao verificado]. A chave emprega `escopo_id=None`, campo anulável no modelo. `app/inteligencia/models.py:89,103-105`.
+
+## 7. CLASSES DE REPROVAÇÃO E SELOS
+
+| Classe | Resultado |
+|---|---|
+| Segundo juiz | Classe consultada no juiz existente. O leitor C9 valida o carimbo. `app/escala/servico_jornada.py:104-111`, `app/ponto/turnos.py:199-218,1461-1462` |
+| Segundo escritor | Carimbo e snapshot conservam suas respectivas portas. `app/ponto/turnos.py:176-180`, `app/ponto/services/teto_na_lista.py:101-108` |
+| Relógio fora da borda | A fatia não acrescenta leitura de relógio no pareador. `app/ponto/turnos.py:1438-1468` |
+| Derivação paralela | A nova consulta usa `_data_do_turno` existente. `app/ponto/turnos.py:1439,324` |
+| Dia civil × dia do turno | **BLOQUEIA 1**, demonstrado acima. `app/ponto/turnos.py:1439-1440` |
+| Selo sem mordida | N9 corrigido mantém a mordida financeira. Os 12 mutantes apresentam mortes reportadas, excluído N9. `app/ponto/tests/test_teto_vira_aviso.py:387-399`, `x_6_red_mutantes.txt:2-14` |
+
+### Último commit dos selos [nao verificado]
+
+A retirada do registro civil corresponde ao sítio realmente retirado do fecho. O código atual consulta `_data_do_turno` e a projeção civil interna dessa função continua registrada. `app/ponto/turnos.py:1439-1440,294`, `app/ponto/tests/test_contract_no_batida_date.py:391,397-400`.
+
+A troca de nome no registro de composição corresponde ao escritor existente. A composição já abrangia `_data_do_turno` e `turno_cruza_meia_noite`. Não identifiquei nova derivação civil independente escondida nessas alterações. `app/core/tests/test_medida_turno_do_par.py:140,157-159`, `app/core/medida_turno_do_par.py:380-389`.
+
+**FILA 3 — Comentários desatualizados.** O cron ainda descreve a C9 como lavra exclusivamente dos separados. O comentário do fecho ainda afirma que o julgamento não muda decisão. A documentação de item por dia também precisa acompanhar a cardinalidade por par. `app/config/crons.py:556-558`, `app/ponto/turnos.py:1441-1442`, `app/escala/services/cadastro_realidade.py:78,107-112`.
+
+A composição e a catraca por sítio após o último commit ainda não possuem execução demonstrada no anexo. A identidade Git também permanece [nao verificado], pois a cópia disponível não contém metadados Git. [nao verificado]
+
+**Conclusão:** a mordida do N9 está correta. Os dois bloqueios são a regressão fora da classe e a possibilidade de aumento de HE sem decisão pelo escritor existente. O DIFF integral exigido pelo aval permanece [nao verificado]. Nenhum arquivo foi alterado.
 
 ## 18/12 14:50 · sessao 04fe7e1e0599 · ORFAS-VOLTOU-REABRE-1812-1410 · verificador · origem=Code
 
@@ -1398,53 +1575,4 @@ Produção: confirmações 3, 5 e 7, item 6 pendente, competências 11/12, dias 
 
 perguntas de lei: 0
 
-## 18/12 14:28 · sessao 5a97b2e4bdcf · - · - · origem=Ronald (tmux)
-
-**Censo e prova do caso**
-
-A tela é fortemente identificada como a gaveta do colaborador, bloco “O que fazer” do Retrato da Folha. O teste existente verifica expressamente que a mesma gaveta imprime um aviso cadastral por dia e a instrução de o colaborador responder para o admin validar. Evidência em `app/folha/tests/test_bo_deise_destrava.py:25-27,82-88,140-164`. Os literais exatos do relato em produção permanecem [nao verificado].
-
-| Leitor | Fonte e classificação |
-|---|---|
-| Retrato, LED, pílulas, filtros, PDF e Raio-X | Fio agregado de C19, com projeções de `dono_da_linha`. `app/folha/retrato_folha.py:509-537,563-576,632-634,948-956`, `app/folha/views_retrato.py:425-461,529-550`. |
-| Gaveta por data | C19 para destinos vigentes. E6 para aviso cadastral, anexado posteriormente. `app/folha/portas_retencao.py:281-305`, `app/folha/retrato_folha.py:1057-1060,1189-1221`. |
-| Calendário, Resolver dia | C19 para opções por pergunta, com guardas de competência e oferta. `app/colaboradores/services/calendario.py:142-164`. |
-| API de perguntas do app | Face por pergunta de C19 para `aguarda_admin`. `app/api/views.py:2506-2533`, `app/chamados/services/tarefa_do_dia.py:504-535`. |
-| API chamados v2 | Estado cru e mapa próprio de exibição, permissão de resposta por encerramento. `app/api/views.py:1114-1154`. |
-| Cartão de furo e regularização pela supervisão | Projeção própria da porta de declaração por marco. `app/chamados/services/declaracao_texto.py:456-515,528-559`, `app/chamados/services/fio.py:635-638`, `app/api/views.py:1070-1077`. |
-| Central de Chamados, pílulas de verbo | Natureza do chamado e créditos de perguntas. `app/chamados/services/painel.py:229-230,382-384`, `app/chamados/services/verbos.py:30-61`, `app/chamados/catalogo/natureza.py:41-56,72-75`. |
-| Badge admin da navbar | Soma Validar + Decidir da mesma partição de chamados. `app/core/management/commands/lavrar_badge_navbar.py:68-76`, `app/core/context_processors.py:79-90`. |
-| Badge “Responder DP”, dois `/me`, dashboard e painel colaborador | C6, C21, disputa aberta e chamado não lido. `app/chamados/services/pergunta_no_app.py:70-78,107-152`, `app/api/views.py:322-326,366-367`, `app/api/views_core.py:307-311,351-352`, `app/core/views.py:248-251`, `app/colaboradores/views.py:1046-1047`. |
-| Modal do fio e explicador | Natureza do chamado, estado da pergunta, pendência admin, lastro e slot. `app/chamados/services/fio.py:560-572,644-670`, `app/chamados/services/explicador.py:98-145`, `app/chamados/services/desenlace.py:50-101`. |
-| Rótulo da espera do titular | C6 e espera do texto, formatação por `rotulo_para_pessoa`. `app/chamados/views.py:224-237`, `app/chamados/services/fio.py:226-251,602-603`, `app/chamados/services/verbos.py:162-178`. |
-| Relatório pendências de disputa | C7 e `aguarda_o_colaborador`. `app/chamados/relatorios_disputa.py:11-30`, `app/colaboradores/views.py:3177`. |
-| Ficha do colaborador e API correspondente | Verbo → dono, mais proposta, validação e resposta por alavanca. `app/colaboradores/services/ficha.py:153-196`, `app/api/views_mensageria.py:1128`. |
-| APIs mensageria pendências, sinais, decidir, validar | Partição de verbos ou fila de respostas a validar. `app/api/views_mensageria.py:403-436,466,537-565,1153-1168`. |
-| Fila por causa, donos, próxima ação e toques | Tabela e classificação próprias por chamado/dia. `app/chamados/services/fila_por_causa.py:92-112,214-292`, `app/api/views_mensageria.py:1602-1618`. |
-| API Dia do Colaborador | Fatos, ata, C6 e veredito próprio. `app/api/views_mensageria.py:1949-1992`, `app/ponto/services/dia_do_colab.py:8-106,110-164`. |
-| Cadastro x Realidade, C11 | E6 para o dono, C19 para presença de porta. `app/escala/services/cadastro_realidade.py:527,558,585-598`. |
-| Vigia do fio | C19 e dono lavrado da lista admin. `app/chamados/services/vigia_fio.py:197,218,272-274,310,391,545,644`. |
-| Furo sem canal | C19 para porta. `app/chamados/services/furo_sem_canal.py:51,90-98`. |
-| Pautas dos discordantes | C19 e E6. `app/ponto/services/pautas_dos_discordantes.py:52-55`, `app/ponto/management/commands/pautas_discordantes.py:70,102`. |
-| Vigia de retidos calados | Balde agregado de `dono_da_linha`. `app/folha/vigia_retido_calado.py:78`. |
-| Censos teto, motor, fase, previsto cego | E6. `app/ponto/services/teto_na_lista.py:19,103-106`, `app/ponto/services/cxr_na_lista.py:17,135-138,168-172`, `app/ponto/management/commands/censo_fase_12x36.py:284-313`, `app/escala/services/previsto_cego.py:121,155`. |
-| Relatório Furos | Regra LIMBO por previsão de dois dias, encaminha a cadastro. `app/relatorios/furos.py:70-118`, `app/templates/relatorios/furos.html:23`. |
-| Quem cobrar | Regra própria por 100% de furos e existência de batidas na janela. `app/escala/services/furos_diarios.py:258-287`, `app/templates/relatorios/ranking_furos.html:45-48`. |
-| Esmeril, pautas e placar | Tabela própria de assinaturas, donos e ações por colaborador/período. `app/ponto/services/esmeril_espelho.py:14-27`, `app/ponto/services/pautas_do_esmeril.py:14-40`. |
-| Gestor HE | Juiz específico `acima_do_limite`, dono admin/sistema. `app/ponto/services/gestao_he.py:32-40,298-310,360-361`. |
-| Ausência pendente | Estado de documento ou decisão, com respectivos donos. `app/ponto/services/ausencia.py:998-1016`, `app/ponto/services/dia_decidido.py:264-267`. |
-
-**Contrato da cura**
-
-- Unificar a publicação diária, antes de compor o grupo agregado e o aviso. Os campos de identidade, ação, dono e destino já existem em `app/folha/portas_retencao.py:313-352` e são consumidos em `app/folha/fora_da_folha.py:247-284`.
-- Testar união de várias linhas, pois a rotina copia escalares da primeira linha e une listas de todas as linhas. `app/folha/retrato_folha.py:974-994`.
-- Substituir a expectativa de coexistência contraditória do teste mencionado por uma expectativa de concordância do dono, incluindo os perfis DP e editor. `app/folha/tests/test_bo_deise_destrava.py:140-191`.
-- O retentor e o dinheiro pertencem ao juiz separado de elegibilidade do TXT. A cobrança possui seus próprios leitores de C6 e espera de resposta. Uma correção restrita à publicação do dono e encaminhamento no Retrato é de apresentação e roteamento. `app/folha/export.py:879,1098,1414,1432`, `app/chamados/services/cobranca.py:47-48,227-242`.
-
-**Sonda**
-
-`app/folha/management/commands/sondar_botoes_do_retrato.py:20-24,39-73,85-102` fornece o padrão de leitura por IDs, universo dos dias e retratos. A sonda pedida deve chamar `portas_e_dias_da_linha` sem `somente_estados=True`, pois esse modo retorna antes da incorporação dos avisos cadastrais. `app/folha/retrato_folha.py:1054-1060`.
-
-A execução em produção, identificação do colaborador dos dias relatados e contagem de divergências de dezembro permanecem [nao verificado]. Nenhum arquivo foi alterado.
-
-_4293 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
