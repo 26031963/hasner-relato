@@ -1,7 +1,136 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 04:55** · publicado em **18/12/2026 04:56** (UTC-3)
+> Ultima resposta processada: **18/12/2026 04:57** · publicado em **18/12/2026 05:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 04:57 · sessao 9c68b66ea8f8 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 8 | proximo: repetir mutantes rebaseados, volta inteira, DIFF comp 11 e opus final | onde: app/ponto/motor_calculo_v2.py:2783
+
+## BLOQUEIO — nenhum
+
+**B1 encerrado.** A c62 registra a procedência do dia no próprio laço de atribuição e a preserva durante a herança. A chave da pausa recusa o dia de origem civil. `app/ponto/motor_calculo_v2.py:2783-2830`
+
+A contagem cai de **1 para 0**. O achado anterior era resto do B1. Nenhum bloqueio novo demonstrado. A trava LAÇO do x_4 não dispara.
+
+## 1. Conferência dos caminhos da pausa
+
+| Caminho | Veredito | Evidência |
+|---|---|---|
+| Atribuição inicial | A presença no mapa do juiz determina a procedência julgada. | `app/ponto/motor_calculo_v2.py:2795-2796` |
+| Herança | `_prev_dj_julgado` acompanha `_prev_dj`, inclusive em heranças sucessivas. | `app/ponto/motor_calculo_v2.py:2825-2830` |
+| Virada | A procedência julgada exige concordância dos dois juízos sobre as duas pontas dos pares. | `app/ponto/motor_calculo_v2.py:2810-2823` |
+| Cobertura do partido | Conserva a atribuição inicial mediante confirmação dos pares fechados do juiz. | `app/ponto/motor_calculo_v2.py:2748-2756,2803-2808` |
+| Período aberto | A ausência de saída impede a herança pelo sucessor, conforme O93. | `app/ponto/motor_calculo_v2.py:2798,2845` |
+| Trechos R3 | `_d_a` seleciona somente turnos cujo `data_turno` foi julgado naquele dia. A chave ainda exige entrada reconhecida e recusa procedência civil registrada. | `app/ponto/motor_calculo_v2.py:2783-2789,2900-2941,3004` |
+
+Os juízos da virada são produzidos pelo mesmo `_turnos_do_juiz`, alimentado pelos vínculos anterior e seguinte. A c62 aproveita essa confirmação existente. `app/ponto/services/fechamento.py:349-383`
+
+Mesmo quando a virada confirma um dia e a entrada está ausente do mapa da fatia, a chave devolve `None`, preservando a guarda da c61. `app/ponto/motor_calculo_v2.py:2786-2789`
+
+No R3, `_d_a` pode nascer da atribuição civil de um aberto. Entretanto, a construção dos trechos exige um turno do juiz com `data_turno == _d_a`. A pausa posicional também nasce desse conjunto de turnos. `app/ponto/motor_calculo_v2.py:2900-2941`
+
+**Nenhum contraexemplo adicional de data civil aceita como chave de cadastro foi demonstrado.** Ocorrência em produção [nao verificado].
+
+## 2. Isolamento da cura
+
+Pelo delta x_1, as atribuições de `data_jornada` e `_prev_dj` conservam as mesmas expressões e condições da c61.
+
+- Dia publicado da jornada e classificação de folga preservados. `app/ponto/motor_calculo_v2.py:2851-2878,2956-2983,3188`
+- O93 preservada pela atribuição de `_prev_fim`. `app/ponto/motor_calculo_v2.py:2845`
+- `pares_por_dia` alimenta exclusivamente a apuração e o rateio da pausa. `app/ponto/motor_calculo_v2.py:2884,2941-2952,3004`
+- O partido continua consumindo `resultado.dia_da_jornada`. `app/ponto/motor_calculo_v2.py:3361,3374-3385`
+
+A alteração dos minutos trabalhados decorrente do desconto da pausa pode repercutir nas rubricas que consomem esses minutos, preservado o dia atribuído. `app/ponto/motor_calculo_v2.py:3339-3347,3383-3385`
+
+## 3. RED e controle
+
+| Cenário | Expectativa pela regra |
+|---|---|
+| Primeiro par civil, sucessor julgado | 240 + 480 minutos trabalhados, desconto zero, duas consultas com dia `None`. |
+| Dois pares julgados, com herança | 180 + 480 minutos trabalhados, desconto único de 60 minutos, uma consulta com dia D. |
+
+As duas expectativas estão expressas em `app/ponto/tests/test_intervalo_pre_assinalado.py:108-134`. Têm lastro independente na L-031, L-032, L-085 e no invariante (b) do aval fornecido. `app/docs/LEIS.md:79-82,119`
+
+O x_3 relata falha na c61 por **420 contra 480 minutos**, na asserção de medidas, e controle verde com ambos os pares julgados. A inspeção confirma o mecanismo descrito. `app/ponto/tests/test_intervalo_pre_assinalado.py:131-134`
+
+O x_9 informa 584 testes na candidata com `rc=0` e RED com `rc=1`, uma falha no teste novo e 12 falhas esperadas. Traceback integral e reprodução independente [nao verificado]. [nao verificado]
+
+## 4. Mutantes rebaseados
+
+Ambas as proteções continuam necessárias. Os dois patches passaram em `git apply --check --verbose` sobre a cópia.
+
+**c61_dia_sem_juiz.patch**
+
+Protege a recusa da data civil direta, cobrada pelo RED C1. `app/ponto/tests/test_intervalo_pre_assinalado.py:83-94`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2783,8 +2783,7 @@
+         def chave_da_pausa(entrada, dia_atribuido):
+             entrada_local = localizar(entrada)
+             # A pausa exige o dia julgado, inclusive quando a data veio por herança.
+-            dia = dia_atribuido if (entrada_local in _dia_turno_juiz
+-                                    and entrada_local not in entradas_com_dia_civil) else None
++            dia = dia_atribuido
+             # Cada par sem dia julgado tem sua própria apuração, como o avulso.
+             return dia, entrada_local if dia is None else None
+ 
+```
+
+**c61_heranca_da_pausa.patch**
+
+Protege o consumo do dia julgado herdado. A reversão consulta D+1 para o segundo par e quebra a apuração única exigida pelo controle. `app/ponto/tests/test_intervalo_pre_assinalado.py:118-134`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2783,8 +2783,7 @@
+         def chave_da_pausa(entrada, dia_atribuido):
+             entrada_local = localizar(entrada)
+             # A pausa exige o dia julgado, inclusive quando a data veio por herança.
+-            dia = dia_atribuido if (entrada_local in _dia_turno_juiz
+-                                    and entrada_local not in entradas_com_dia_civil) else None
++            dia = _dia_turno_juiz.get(entrada_local)
+             # Cada par sem dia julgado tem sua própria apuração, como o avulso.
+             return dia, entrada_local if dia is None else None
+ 
+```
+
+Mordida individual dos dois mutantes rebaseados em execução Django [nao verificado].
+
+## 5. Regressão C1–C4
+
+| Item | Veredito estático |
+|---|---|
+| C1 | Passa integralmente com a cura da procedência herdada. `app/ponto/motor_calculo_v2.py:2783-2830` |
+| C2 | Preservado o julgamento do vínculo, a resposta de cadastro indisponível e o contador. `app/ponto/motor_calculo_v2.py:2061-2105`, `app/ponto/juiz_batida.py:181-194` |
+| C3 | Preservado `None` como flag inicial e `SEM_ENTRADA` quando falta também o apurado. `app/ponto/calculador/regras.py:693,769-770,843-854`, `app/ponto/calculador/alimentacao.py:553-587` |
+| C4 | Preservado o transporte da pausa do R3 e seu recolhimento antes dos descartes do aberto. `app/ponto/motor_calculo_v2.py:3004-3016`, `app/ponto/calculador/alimentacao.py:98-107,137-146` |
+
+O delta x_1 está restrito ao acompanhamento da procedência e ao RED correspondente. A `GUARDA_COMPETENCIA` da competência 09 permanece declarada. `app/ponto/services/fechamento.py:39-54`
+
+Nenhum juiz novo ou operação de escrita introduzidos pelo delta. `app/ponto/motor_calculo_v2.py:2760,2781-2830` Escritas efetivas em produção [nao verificado].
+
+## FILA — 8 itens anteriores
+
+| Item | Situação |
+|---|---|
+| F1 | DIFF comp 11 na sombra e opus final [nao verificado]. |
+| F2 | Flag e duração do cadastro atual. `app/ponto/juiz_batida.py:147,227` |
+| F3 | Data civil na passada órfã. `app/ponto/services/fechamento.py:1050-1055` |
+| F4 | Data civil nas demais rubricas. `app/ponto/motor_calculo_v2.py:2795,2956` |
+| F5 | Releitura legada. `app/ponto/calculador/periodo.py:747-764` |
+| F6 | Apuração anterior ao isolamento por colaborador. `app/ponto/services/fechamento.py:965,1039-1041,1073` |
+| F7 | Proteção referencial do tipo nomeado pelo DNA. `app/escala/models.py:1002,1831-1839` |
+| F8 | Recusa preexistente do oráculo em dia exclusivamente aberto. `app/ponto/tests/test_feriado_um_juiz.py:461-486` |
+
+## Limites
+
+Os sítios examinados correspondem ao delta c62 fornecido. A identificação independente do HEAD solicitado [nao verificado], pois a cópia não contém metadados Git. A conferência foi realizada em somente leitura.
+
+**Aval estático da c62 favorável**, com o resto do B1 curado e os invariantes (a), (b) e (c) preservados no recorte examinado. `app/ponto/motor_calculo_v2.py:2061-2180,2783-2830` O invariante (d), necessário ao pouso, permanece na F1 [nao verificado].
 
 ## 18/12 04:55 · sessao b9fc8c640901 · PORTA-DO-EXPORT-SEM-BECO · leitura · origem=Code
 
@@ -1944,19 +2073,4 @@ LEI-AKITA: padrao=Single Source of Truth
 OBRA: DESLIGADO-PORTA-DO-CHAMADO
 ```
 
-## 18/12 03:17 · sessao aab8c9c1f27f · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-## MOTOR-LE-O-TURNO t9
-
-Cura aplicada. O68b e O95 consultam a ocupação original da véspera, mantendo o juiz único e o carimbo pelo dia definitivo. [turnos.py:1274](/home/ronald/wt-codex-motor-le-o-turno-030320/app/ponto/turnos.py:1274) [nao verificado]
-
-- **RED isolado** — quatro falhas por asserção de dia e `cross_meianoite`.
-- **GREEN isolado** — 21 testes passaram, incluindo os controles preservados. [Selos](/home/ronald/wt-codex-motor-le-o-turno-030320/app/ponto/tests/test_teto_vira_aviso.py:121) [nao verificado]
-
-Os quatro mutantes estão no [r.md](/home/ronald/wt-codex-motor-le-o-turno-030320/app/r.md:51). Seus patches passaram em `git apply --check`.
-
-O relatório contém também as duas mensagens de commit com LEI-AKITA e a fila ao DP. Os commits ficam com o Code, conforme a restrição do brief. [r.md:27](/home/ronald/wt-codex-motor-le-o-turno-030320/app/r.md:27) [nao verificado]
-
-**Certificação Django, execução dos mutantes e impacto na frota** [nao verificado].
-
-_4083 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

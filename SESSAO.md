@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 04:56:00.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (14.9 MB). Acoes na janela: **717**.
+**Medido em 18/12/2026 05:01:28.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (15.0 MB). Acoes na janela: **720**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:57:26 | Bash | Record INTERVALO verif c62, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py INTERVALO-PRE-ASSINALADO-CONTRATO "colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c62/r.rc (04:57 rc=0): achado \| bloqueia 0 \| fila 8 (era 1 bloqueio); triagem procedente; c61_dia_sem_juiz e c61_heranca_da_pausa rebaseados pelo verificador entram na lista (_rb, aplicam); inteira c62 segue; depois: DIF ...` |
+| 04:57:22 | Bash | Add rebased mutants to c62 list | `cd /home/ronald/saas-hasner; O=$PWD/logs/INTERVALO-PRE-ASSINALADO-CONTRATO; W=/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-041915; python3 - <<'P' import re O='logs/INTERVALO-PRE-ASSINALADO-CONTRATO' t=open(O+'/verif_c62/r.md').read() for n,d in re.findall(r'\*\*`?([\w.]+?)`?\*\*[^\n]*\n(?:[^\n]*\n){0,4}?```diff\n(.*?)```',t,re.S): n=n.replace('.patch','') open(f'{O}/recorte_c62/mutante ...` |
+| 04:57:16 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; head -1 $O/verif_c62/r.md \| cut -c1-300; python3 bin/disjuntor.py --triagem $O/verif_c62/r.md procedente 2>&1 \| tail -1; ls $O/verif_c62/; grep -c '```diff' $O/verif_c62/r.md` |
 | 04:55:48 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 04:55:44 | Bash | Run corrected PORTA probe on sombra | `cd /home/ronald/saas-hasner; D=$PWD/logs/PORTA-DO-EXPORT-SEM-BECO/sonda_pronto2; head -1 $D/r.md; python3 - <<'P' import re t=open('logs/PORTA-DO-EXPORT-SEM-BECO/sonda_pronto2/r.md').read() b=re.findall(r'```python\n(.*?)```',t,re.S); print(len(b)); open('logs/sombra/porta_pronto_c9b.py','w').write(b[0]) P grep -nE "\.save\(\|\.create\(\|\.update\(\|delete\(\|READ ONLY" logs/sombra/porta_pronto_c9 ...` |
 | 04:54:29 | Bash | Record INTERVALO c62 volta, wait | `cd /home/ronald/saas-hasner; O=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; cat $O/recorte_c62/r.rc $O/volta_c62/r.rc; head -2 $O/recorte_c62/red.txt\|cut -c1-120; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py INTERVALO-PRE-ASSINALADO-CONTRATO "colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_c62/r.rc (04:54 rc=0): recorte c62 verde com RED mordendo e volta larga verde; verificador e ...` |
