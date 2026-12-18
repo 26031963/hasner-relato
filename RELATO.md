@@ -1,4 +1,5 @@
 PAREI: ! PETREA-CODEX-1212-0945 B3 | espera Ronald -- (18/12 19:56) Pronta para o pouso: leitura final APROVADA em 416c4bc7e (logs/PETREA-CODEX-1212-0945/final/laudo_w14.md, bloqueia 0, fila 9), inteira verde com 20713 testes e 9 selos verdes. O B3 segura pela reprovacao de 12/12 13:23 (laudo_p1, texto da clausula; a p6 curou e foi aprovada no mesmo dia), e o B3 nao le a sessao daquele dia, entao a aprovacao de hoje nao solta. Pedido: libera B3 PETREA-CODEX-1212-0945 para a arvore 11116fb48? Sem isso seguem paradas a 2a volta da PISTA-PESO e a linha da LIMPEZA-3.
+PAREI: ! AVISO-ABONO-EM-DIA-TRABALHADO B3 | espera Ronald -- (18/12 19:58) Fatia 1 pronta: leitura final APROVADA em 4ec74be05 (logs/AVISO-ABONO-EM-DIA-TRABALHADO/final/laudo_c11.md, bloqueia 0, fila 10), inteira verde com 20725 testes. O B3 segura pela reprovacao de 17:22 (laudo_j10: a frase do vigia levava o CPF de quem registrou), curada nesta volta, porque ela e de sessao anterior. Pedido: libera B3 AVISO-ABONO-EM-DIA-TRABALHADO para 4ec74be05?
 PAREI: censo-PISTA-PESO | RESPONDIDA por brief corrigido (18/12 19:39, escritores com arquivo:linha)
 
 PAREI: ! CLEAR | RESPONDIDA por Ronald (19:11, segue)
@@ -10423,7 +10424,7 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 19:16 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: construtor_f4g -> Codex, armado para depois da volta_o3 da B3: achar onde o rotulo da acao se perde entre o C19 e a gaveta e curar ali; a assercao do teste nao afrouxa
 - 19:17 colhido AVISO-ABONO-EM-DIA-TRABALHADO inteira_c11/r.rc (19:16 rc=0): Ran 20725 tests, OK (skipped=95, expected failures=28), sha 4ec74be05, copia igual
 - 19:19 colhido MOTOR-LE-O-TURNO recorte_n1d/r.rc (19:19 rc=0): 16 de 16 mutantes mortos na n1d; a candidata e a n1f (7b69cbb8a), que tem recorte e volta proprios na cadeia
-- 19:19 AVISO-ABONO-EM-DIA-TRABALHADO: custo_c11 10,19 s (limite 30 s); leitura final do opus abre quando a volta_o3 da B3 terminar
+- 19:19 AVISO-ABONO-EM-DIA-TRABALHADO: custo_c11 14,6 a 18,2 s para 180 dias, extrapolados (limite 30 s; 10,19 era a carga da maquina); leitura final do opus abre quando a volta_o3 da B3 terminar
 - 19:20 aval PISTA-PESO-SCRIPTS-1812-1920 recebido. Servidor e roda sao identicos nas duas pistas, sem credencial dentro. Achado confirmado no texto: estado percorre runs inteiro (basename e cat por entrada) e cada job na fila percorre o mesmo historico a cada 5 s; a retencao e a varredura da fila entram na obra
 - 19:20 DESPACHO PISTA-PESO: servidor versionado, admissao por peso e retencao -> Codex construtor | paineis fora do repositorio -> Code, com copia do atual
 - 19:21 PISTA-PESO construtor_c1 armado para depois da volta_o3 da B3. DECIDIDO (PARADA item 5, contestavel): terminados alem dos 200 mais novos vao de runs para runs_antigos por rename, nada se apaga. CONTRATO: chama bin/suite.sh; espera quem pediu o job; limite = peso maior que os nucleos e recusado; medida = 2 h antes e 2 h depois; desliga = reinstalar os dois arquivos anteriores
@@ -10464,6 +10465,14 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 19:56 colhido PETREA-CODEX-1212-0945 final/laudo_w14.md: APROVADO, digest no recibo. Lancador do pouso refeito pela secao 5a (juiz da main extraido, pai, arvore e mensagem conferidos, hooks.sh install e check); espera so o B3.
 - 19:57 colhido PISTA-PESO-1812-1905 r.rc (19:55 rc=0): vermelho num ponto so, o contrato do cancela incompleto (quem cancelou, sumir do estado). Brief agora cobre os 5 itens e a ordem de chegada real.
 - 19:57 colhido PISTA-PESO-SCRIPTS-1812-1920 r.rc (19:55 rc=0): vermelho no mesmo ponto. 4a conferencia dos dois no ar; dois verdes abrem o construtor_c3.
+- 19:58 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_f5/r.rc (19:58 rc=0): controle 113 testes OK, RED e os 6 mutantes da F5 morrem.
+- 19:58 colhido B3-SOLTA-INSTAVEL volta_o5/r.rc (19:58 rc=71): infra, o selo test_censo_antes_da_vaga.sh passou do teto de 420 s; nenhum teste vermelho. Teto fica como esta (aval 1812-0120).
+- 19:58 colhido B3-SOLTA-INSTAVEL verif_o5/r.rc (19:58 rc=3): nao aberto, espera volta verde.
+- 19:59 B3-SOLTA-INSTAVEL: volta_o6 no ar sobre o mesmo d2852737c, com a maquina vazia; causa da repeticao = teto de tempo do selo com carga 9 a 10. Verde abre verif_o6.
+- 20:00 colhido PISTA-PESO-SCRIPTS-1812-1920 r.rc (19:59 rc=0): vermelho num item, a linha no RELATO a cada cancela (ato da sessao). Brief corrigido; relanca quando a conferencia irma PISTA-PESO-1812-1905 voltar.
+- 20:00 colhido PISTA-PESO-1812-1905 r.rc (19:59 rc=0): vermelho com achado novo e procedente, o id MMDD volta atras na virada do ano e quebra a fila e a retencao. Brief ganha numero de ordem proprio e o caso da virada.
+- 20:00 colhido PISTA-PESO construtor_c3/r.rc (19:59 rc=3): nao aberto, avais vermelhos.
+- 19:58 AVISO-ABONO-EM-DIA-TRABALHADO fatia 1: leitura final APROVADA em 4ec74be05 (final/laudo_c11.md, bloqueia 0, fila 10, arvore bc4daef0b). O B3 medido depois do laudo segue armado: a reprovacao de 17:22 e de sessao anterior. Espera o Ronald para o merge.
 - 19:56 B3 medido pela funcao real (estados_b3) nas obras em voo: armadas AVISO-ABONO (reprovacao de 18/12 17:22, sessao anterior), BO-ROTULO, PREVISTO e INTERVALO (3 voltas do verificador cada), ORFAS-FOLHA-E-ALARME e SELOS-LENTOS-CENSO-300. Voltas, inteira e leitura final seguem; so o merge espera o Ronald.
 - 19:49 DECIDIDO PELA LEI ENTRADA-DE-OBRA (2): O317, regua de CCT trocada no meio da REGEN, nao vira obra | contestavel. Medido em prod, so leitura (logs/O317/frequencia_cct/sonda.out): 7 REGENs em exportada na trilha, 10 edicoes de CCT ou aplicacao, 0 REGEN com edicao a ate 60 min. Reabre se a trilha mostrar uma.
 - 17:58 LIMPEZA-3-ORIGEM-1212-2010: ! do Ronald recebido; conferencia das 494 no ar com o veto novo (commit fora de todo branch fica) e o veto de citada refeito; o apagar vem depois dela
@@ -13458,6 +13467,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 19:58:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5ddc7c1562 (1557 car., na trilha privada)
 
 **18/12 19:39:35 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6c82eaf56f (36 car., na trilha privada)
 

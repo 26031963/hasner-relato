@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:55** · publicado em **18/12/2026 19:57** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:59** · publicado em **18/12/2026 19:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:59 · sessao bc63db3e9343 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir ordem dos ids e completar contrato | onde: x_3_brief.md:21
+
+**A. Conferência**
+
+- LEI-AKITA 6 aplicada corretamente. O servidor admite duas suítes de peso 8 simultaneamente. A rota também presume duas vagas. CLAUDE.md:24-25, x_5_roda.sh:24-33, bin/suite.sh:514-546.
+- O teto de 8 e a certificação permanecem preservados. app/docs/PROMPTS.md:2835, bin/suite.sh:201-204.
+- Confirmados os cinco pontos que simulam o ping antigo e a classificação dos dois selos fechados. x_2_texto_da_sessao.md:7, bin/codex_pergunta.sh:293-303.
+- Confirmada a varredura integral de `runs`. O custo de dois processos por entrada terminada ou rodando e um por entrada na fila foi corrigido em x_2_texto_da_sessao.md:9. x_4_servidor.sh:35-40.
+- Núcleos, carga, fila de CPU, memória, swap, tempos, comportamento observado do NOC, 5.566 entradas, 1,7 GB e igualdade dos arquivos de 2.632 e 3.461 bytes [nao verificado]. Não alteram a decisão sobre o defeito demonstrado pelo código.
+
+**B. Escopo**
+
+A retenção está autorizada pelo segundo aval. A entrega separada dos painéis preserva o escopo, permanecendo obrigatória. x_7_os_dois_avais.txt:1-2, x_2_texto_da_sessao.md:2-3.
+
+Há uma contradição técnica restante. O ID `MMDDHHMMSS_sha8` deixa de ser crescente na virada do ano. A FIFO precisa de uma ordem persistente independente do ID público. x_3_brief.md:21,29, x_4_servidor.sh:24.
+
+**C. Lei**
+
+- A segunda volta dos selos fechados segue corretamente a cláusula pétrea. CLAUDE.md:293-307.
+- Falta explicitar o registro de cada cancelamento também no RELATO, exigido pelo contrato anterior. app/docs/RELATO-ARQUIVO.md:45752, .claude/skills/paradas-e-avais/SKILL.md:52-53, x_3_brief.md:31.
+- O contrato apresentado omite a falha por Docker sem resposta, embora o brief a discipline. Completar o registro antes da construção. app/docs/RELATO.md:10448 (anexo x_8), app/docs/PISTA.md:174-180, x_3_brief.md:30.
+
+**D. Pronto verificável**
+
+RED e mutantes de admissão concorrente, FIFO, morte, retenção, rota e cancelamento; acrescentar caso de virada do ano. Verificar os hashes dos dois scripts em ambas as pistas, timeout individual dos painéis e medições por pista durante duas horas antes e depois. x_3_brief.md:20-31, x_1_aval.txt:1.
+
+Resultados desses testes e medições [nao verificado]. [nao verificado]
+
+perguntas de lei: 0
+
+## 18/12 19:59 · sessao b18a478f33ac · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: completar a trilha do cancela no RELATO | onde: app/docs/RELATO-ARQUIVO.md:45752
+
+**A. Conferência**
+
+- Confirmados o default 8, as duas vagas fixas, a varredura integral de `runs` e a divisão por 2. `x_4_servidor.sh:15,34-40`, `x_5_roda.sh:25-35`, `bin/suite.sh:514-547`.
+- O custo é de dois processos por job terminado ou em voo e um por job na fila. x_2 corrige a contagem ainda presente em `x_3_brief.md:24`.
+- Conferidos os cinco simuladores de ping antigo e a classificação dos dois selos fechados. `bin/codex_pergunta.sh:293-303`, `bin/tests/test_suite_rota_pista.sh:15,59,477`, `bin/tests/test_acorda.sh:60,386`, `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`.
+- A referência RELATO:3 foi atualizada para RELATO:5 no dado vivo. `x_8_contrato_e_corte.txt:3-7`.
+- Os tamanhos 2632/3461 bytes, o diff entre pistas, 5566 entradas, 1,7 GB e todas as medições operacionais ficam **[nao verificado]**. Isso não altera a decisão de construir, pois a varredura está demonstrada em `x_4_servidor.sh:34-40`.
+
+**B. Escopo**
+
+A retenção está autorizada pela condição cumprida. A divisão da entrega entre construtor, sessão e segunda volta pétrea preserva os dois avais. A FIFO estrita concretiza a intenção da fila atual, corrigindo a corrida existente. `x_7_os_dois_avais.txt:1-2`, `x_2_texto_da_sessao.md:2-7`, `x_5_roda.sh:10-35`.
+
+**C. Lei**
+
+Resta uma omissão. O contrato do cancela exige também uma linha no RELATO. A decisão 12 prevê `cancela.log`, mas omite esse registro obrigatório da sessão. x_2:13 afirma cobertura integral sem contemplá-lo. `app/docs/RELATO-ARQUIVO.md:45752`, `.claude/skills/paradas-e-avais/SKILL.md:52-53`, `x_3_brief.md:31`.
+
+O rito pétreo e o padrão de instrumento conferem. `CLAUDE.md:293-307`, `app/docs/LEIS.md:146`.
+
+**D. Pronto verificável**
+
+- RED, verde e mutantes de admissão, concorrência, FIFO, retenção, rota e cancelamento. `x_3_brief.md:19-57`. [nao verificado]
+- Conferência do SHA256 instalado nas duas pistas, teste dos painéis com timeout individual, selos fechados e suíte inteira verde. `x_7_os_dois_avais.txt:1`, `CLAUDE.md:171-174,301-305`. [nao verificado]
+- Medição por pista durante duas horas antes e duas depois, registrada no RELATO. Resultado **[nao verificado]**. `app/docs/RELATO.md:10448` (x_8).
+
+perguntas de lei: 0
 
 ## 18/12 19:55 · sessao e9b3ac611488 · PISTA-PESO · verificador · origem=Code
 
@@ -1622,35 +1684,4 @@ A classificação definitiva dos selos considera o conteúdo da base e da cópia
 
 perguntas de lei: 1
 
-## 18/12 19:10 · sessao 456863e62358 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
-
-Cura da fixture entregue em [test_envio_justificativa_unico.py](ponto/tests/test_envio_justificativa_unico.py:111).
-
-- Confirmada a causa comum de E6, E7 e R9.
-- Cadastro de escala centralizado.
-- 60 asserções preservadas, verificadas por AST.
-
-A cadeia e o censo estão em [r.md](r.md:1).
-
-O mutante reconstruído passou em `git apply --check`. O patch original da c3 e o resultado dos testes Django permanecem [nao verificado]. [nao verificado]
-
-## 18/12 19:09 · sessao 753db3936228 · - · - · origem=Ronald (tmux)
-
-- **Fonte** — proposta `bin/pista.sh`, nome já registrado em `app/docs/BACKLOG.md:2663`. O caminho é decisão técnica de encaixe, conforme `.claude/skills/paradas-e-avais/SKILL.md:40-42`.
-- **Versão** — acrescentar `versao=<sha256-do-servidor>` ao `ping`, imediatamente antes da data/hora. `bin/suite.sh:501-504` tolera campos intermediários e exige a data/hora no final. `estado` rejeita linhas extras (`bin/suite.sh:506-512`).
-- **Conferência** — comparar o campo dos dois `ping` com `git show <revisão-implantada>:bin/pista.sh | sha256sum`. Reusar a consulta existente. A rota pode parar na primeira pista disponível (`bin/suite.sh:594-605`), portanto sua execução isolada não comprova as duas instalações. O certificador mantém suas três provas previstas em `.claude/skills/suite-e-pistas/SKILL.md:46`. Instalação remota atual [nao verificado].
-
-**Casos antes do código**, derivados do aval `x_3_aval.txt:1` e de `CLAUDE.md:39-45`:
-
-- 8 sozinho em 10 → admite.
-- 8 em voo + 8 → aguarda.
-- 8 em voo + 2 → elegível, respeitada a ordem.
-- Peso maior que capacidade → recusar sem ID, pois jamais cabe. A rota existente tenta outra pista após pedido sem ID (`bin/suite.sh:637-650`).
-- Pesado à frente e leves atrás → lacuna da lei. O aval estabelece capacidade e o contrato anterior estabelece fila própria (`app/docs/BACKLOG.md:2662`). Nenhum fixa ultrapassagem ou duração. Opção A, FIFO estrita, zero ultrapassagem. Opção B, permitir ultrapassagem limitada, reservando capacidade ao pesado depois do limite acordado. O limite exige decisão.
-- Job morto sem recibo → liberar o peso mediante comprovação da extinção dos executores, registrar falha terminal pelo escritor canônico (`CLAUDE.md:26-28`). Recibo ausente ou contraditório resulta em infra 71 no cliente (`bin/suite.sh:741-743`). Mecanismo de detecção e recuperação do servidor [nao verificado].
-
-`perguntas de lei: 1` — política de ultrapassagem e prazo máximo antes de reservar capacidade ao pesado. A recuperação de morte é decisão técnica, preservado o contrato de falha.
-
-A mudança segue o contrato de instrumento (`app/docs/PISTA.md:174-180`) e exige primeiro efeito medido no RELATO (`.claude/skills/raias-e-pouso/SKILL.md:67-72`), inclusive a medição de duas horas antes e depois do aval.
-
-_4486 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
