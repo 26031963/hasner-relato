@@ -10430,6 +10430,8 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 19:26 colhido ORFAS-VOLTOU recorte_f3/r.rc (19:26 rc=1): controle 26 OK, f3_red vermelho, 6 de 7 mutantes mortos. Vivo: f3_nunca_rele. Pela leitura nao e equivalente: no ramo do historico o resolver grava por outra instancia (reconciliador.py:2008) e a trilha sairia com carimbo velho; falta o teste desse ramo
 - 19:26 superado ORFAS-VOLTOU volta_f3/r.rc (19:26 rc=3): nao abriu porque o recorte nao ficou verde; verificador e inteira da f3 tambem nao abriram
 - 19:26 DESPACHO ORFAS-VOLTOU: construtor_f4 (so teste) -> Codex, armado para depois da volta_o3 da B3
+- 19:33 colhido MOTOR-LE-O-TURNO volta_n1f/r.rc (19:32 rc=1): suite inteira em 7b69cbb8a, Ran 20737, 2 falhas, as duas de registro: composicao da medida do turno do par e sitio de data novo em turnos.py:1545. Nenhum teste de regra caiu. Verificador e DIFF de frota nao abriram
+- 19:33 DESPACHO MOTOR-LE-O-TURNO: construtor_n1g (so os dois registros) -> Codex, armado para depois da volta_o3 da B3; recorte_n1f ainda sem rc
 - 17:58 LIMPEZA-3-ORIGEM-1212-2010: ! do Ronald recebido; conferencia das 494 no ar com o veto novo (commit fora de todo branch fica) e o veto de citada refeito; o apagar vem depois dela
 - 17:55 colhido MOTOR-LE-O-TURNO laco_n1e/r.rc (17:53 rc=0): DECIDIDO PELA LEI L-085, L-123 e LEI-AKITA 9: redesenhar | contestavel. O fechamento autorizado so se materializa depois que os pares seguintes foram julgados; _vespera nao ganha excecao. O dinheiro se prova por DIFF de frota nas comps 10, 11 e 12, sem aumento residual de HE paga sem decisao. 0 perguntas de lei.
 - 17:55 colhido MOTOR-LE-O-TURNO selos_n1e/r.rc (17:50 rc=0): selos de host verdes na n1e.
