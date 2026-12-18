@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 15:55** · publicado em **18/12/2026 15:55** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:59** · publicado em **18/12/2026 15:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:59 · sessao 3d1fada46b48 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+**RESUMO: achado.** Cura construída e casos V1/V2 adicionados. [Relatório r.md](/home/ronald/wt-codex-motor-le-o-turno-154901/app/r.md:1).
+
+- Leitura civil restaurada, com exceção restrita à classe autorizada. `app/ponto/turnos.py:1445`
+- N1–N9 preservados pela leitura estática. Execução [nao verificado].
+- V3 incompatível com N7, pois 480 min cabem no teto de 732 min. `app/ponto/tests/test_teto_vira_aviso.py:131`
+
+Os quatro mutantes constam do relatório em diffs aplicáveis.
+
+- `n1d_dia_da_jornada_no_teto` restaura a regressão civil.
+- `n1d_sem_classe` retira a guarda da classe.
+- `n1d_sem_l084` retira a L-084 da exceção.
+- `n1d_sem_26h` retira o limite de 26 horas.
+
+Sintaxe e `git apply --check` conferidos. RED executado, morte dos mutantes, atualização das catracas e PRONTO financeiro [nao verificado].
 
 ## 18/12 15:55 · sessao 1b4085ecd3d6 · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
 
@@ -1782,40 +1799,4 @@ A composição e a catraca por sítio após o último commit ainda não possuem 
 
 **Conclusão:** a mordida do N9 está correta. Os dois bloqueios são a regressão fora da classe e a possibilidade de aumento de HE sem decisão pelo escritor existente. O DIFF integral exigido pelo aval permanece [nao verificado]. Nenhum arquivo foi alterado.
 
-## 18/12 14:50 · sessao 04fe7e1e0599 · ORFAS-VOLTOU-REABRE-1812-1410 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a estratificacao e restringir o passivo L-130 antes do construtor | onde: app/chamados/services/validacao.py:415
-
-**A. Conferência das premissas**
-
-- BACKLOG.md:2247 confere. A brecha de nascimento e o universo do vigia estão comprovados em `app/chamados/models.py:3674` e `app/chamados/reconciliador.py:1842`.
-- Os anexos sustentam 4.758 perguntas, 215 colaboradores, 353 carimbos, 269 respostas pelo juiz e quatro validadas. Em `indefinida`, são 127 respostas pelo juiz. A correção dos 44 também procede, pois o leitor exclui pais encerrados. Contagens efetivas em produção e quantidade de pais distintos [nao verificado]. `app/chamados/juizes.py:1783`, `app/chamados/services/disputa_emissao.py:2223`.
-- Crescimento do contador, 1.454 em novembro e 964 em dezembro [nao verificado]. Isso não invalida a cura da origem.
-- **Divergência nos 84:** x_4 cruza instante da coluna com resposta composta. A composta lê o instante do ato. Falta medir diretamente `respondida_sem_texto` para confirmar esse passivo. `app/chamados/models.py:5149`, `app/chamados/juizes.py:1770`.
-- **Divergência nos 4.427:** a rota publicada é do colab-dia. Os 331 representam o residual detectado pela sonda. O complemento não comprova alcance individual de cada pergunta. `app/chamados/services/tarefa_do_dia.py:1198`.
-- Existência do PROXIMO.md e conteúdo de `contrato_f1` [nao verificado].
-
-**B. Escopo**
-
-F1–F4 cabem no aval, incluindo a distribuição pelos donos conforme L-099 e L-129. Os três PROIBIDOS estão preservados no plano. A devolução indiscriminada das 84 amplia o alcance permitido pela L-130, que exige pergunta viva, competência aberta e ausência de validação e materialização. `app/docs/LEIS.md:124,151,153`, `app/chamados/services/validacao.py:415`.
-
-**C. Lei viva**
-
-- Corrigir o item 7 de x_2 pelas guardas da L-130.
-- F4 deve respeitar C7 e a guarda de competência. `app/docs/CORTES.md:448`, `app/docs/LEIS.md:161`.
-- A recusa de nascimento precisa preservar a ação do dia exigível. Hoje ela pode retirar também a elegibilidade à C11. `app/chamados/services/tarefa_do_dia.py:347`, `app/escala/services/cadastro_realidade.py:549`.
-
-**D. PRONTO**
-
-Verificável mediante:
-
-- RED de nascimento com destino e preservação da ação do dia. `app/chamados/tests/test_emissao_reata_orfa.py:102`.
-- Teste das quatro respostas 72012–72015 pela tela e POST existentes. `app/chamados/views.py:516`. Alcance efetivo em produção [nao verificado].
-- Remedida do vigia pelo mesmo predicado, com conferência dos destinos terminais. `app/chamados/reconciliador.py:1842`.
-- Bateria pela regra e DIFF monetário publicado antes do pouso. `app/docs/LEIS.md:159`, `app/ponto/services/diff_frota.py:45`.
-
-perguntas de lei: 0
-
-As divergências identificadas são de medição e aplicação de leis existentes. `CLAUDE.md:193`.
-
-_4312 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
