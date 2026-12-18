@@ -1,7 +1,110 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 18:36** · publicado em **18/12/2026 18:35** (UTC-3)
+> Ultima resposta processada: **18/12/2026 18:37** · publicado em **18/12/2026 18:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 18:37 · sessao dd3d3cc269c1 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: corrigir o vínculo de escala da fixture R9 e repetir o controle | onde: app/ponto/tests/test_envio_justificativa_unico.py:319
+
+## 1. Cadeia completa da execução
+
+1. **A porta web identifica corretamente o dia do início.** `abrir_justificativa` chama `_abrir_justificativa_fluxo`, que encaminha o PK da entrada e a saída informada para `enviar_justificativa_colaborador`. O serviço encontra o turno aberto pelo PK e adota seu `data_turno`, 20/11. A cobrança é selecionada pela data da célula vinculada.  
+   `app/ponto/views.py:1575-1589`, `app/ponto/views.py:1618-1642`, `app/ponto/services/justificativa.py:76-90`, `app/chamados/juizes.py:103-104`.
+
+2. **A justificativa é inicialmente criada pendente.** Seu `post_save` chama `_cartorio_post_save_justificativa`, que executa `_julgar_dias` e chega a `julgar_celula` ainda durante o envio.  
+   `app/ponto/services/justificativa.py:163-172`, `app/ponto/signals.py:197-204`, `app/ponto/signals.py:97-114`.
+
+3. **`classificar_dia` determina o novo veredito.** O ramo exato é o de `PREVISTO_COM_DIA_INDEFINIDO`, com estas condições simultâneas:
+
+   - célula de trabalho sem vínculo válido;
+   - zero minutos previstos;
+   - data civil passada;
+   - dia igual ou posterior à adesão;
+   - nenhuma cobrança com fio vivo;
+   - nenhuma cobertura integral aprovada.
+
+   `app/ponto/supra_juiz.py:211-224`, `app/ponto/supra_juiz.py:505-507`. O mapeamento desse código produz `indefinida`. `app/escala/models.py:1773-1789`.
+
+4. **O próprio cartório encerra o chamado.** `_protesta` retorna falso porque a ata recém-calculada tem `tipo_dia='folga'`, mesmo com `CelulaDia.trabalha=True`. O chamado entra em `_cand_porm` e passa por `transicionar_com_pauta(... ato=x.reconciliar)`.  
+   `app/ponto/services/cartorio.py:1713-1714`, `app/chamados/juizes.py:507-522`, `app/ponto/services/cartorio.py:1828-1851`.
+
+   Para `turno_aberto`, `premissa_regularizada` consulta `_celula_furada`. Esta encontra a ata de folga, recua para 19/11 e, como a fixture não possui célula nessa data, considera regularizada a premissa. `reconciliar` grava o encerramento.  
+   `app/chamados/models.py:1381-1402`, `app/chamados/juizes.py:555-568`, `app/chamados/models.py:695-710`.
+
+5. **`rejeitar_justificativas_dos_chamados` rejeita a pendente.** Ela já pertence ao chamado por `chamado_origem`. Após o sucesso do fechamento e a verificação das retenções, `_gravar_rejeicao` grava `status='rejeitada'` e acrescenta exatamente o motivo observado em x_1.  
+   `app/ponto/services/cartorio.py:1856-1859`, `app/ponto/services/cartorio.py:44`, `app/ponto/services/justificativa.py:454-467`, `app/ponto/services/justificativa.py:555-572`, `app/ponto/services/justificativa.py:474-487`.
+
+**A ordem é importante.** O veredito é calculado e disponibilizado em memória antes do fechamento. O gate consulta a ata desse julgamento. A gravação definitiva de `indefinida` ocorre pela operação `lavrar_veredito`, seguida de `carimbar`.  
+`app/ponto/services/cartorio.py:1785-1789`, `app/chamados/juizes.py:477-491`, `app/ponto/services/cartorio.py:2183-2214`, `app/ponto/portas/celula.py:1724-1732`.
+
+## 2. Por que a entrada de 19:00 vira órfã
+
+Falta **o vínculo `EscalaColaborador` vigente no dia, associado a um `TipoEscala` válido**. A fixture cria o colaborador e fabrica células com `trabalha=True`, sem esse cadastro.  
+`app/ponto/tests/test_envio_justificativa_unico.py:34-59`.
+
+A grade procura o vínculo e, encontrando `None`, pula a montagem dos marcos antes mesmo de consultar o DNA. Produz folga, zero minutos previstos e devolve a entrada não consumida como órfã. Isso explica as quatro variantes de x_1, inclusive aquelas com DNA preenchido.  
+`app/escala/utils.py:1746-1755`, `app/escala/utils.py:1923-1946`, `app/escala/utils.py:1961-1983`.
+
+O pareador de turnos admite uma entrada sem saída mesmo sem escala. Por isso a porta consegue selecionar o turno aberto enquanto a grade registra a mesma entrada como órfã.  
+`app/ponto/turnos.py:319-331`, `app/ponto/turnos.py:1917-1933`.
+
+A prova mais direta da incoerência da fixture está no próprio produtor de células. `montar_dna(None, data, True)` levanta `ValueError`. A geração regular grava vínculo gerador e DNA correspondente.  
+`app/ponto/management/commands/gerar_celulas.py:73-113`, `app/ponto/portas/celula.py:1453-1473`.
+
+## 3. Pode acontecer em produção?
+
+**Com vínculo vigente, célula e previsão coerentes, o mesmo ramo de `indefinida` é impossível.** `_insumos_do_vinculo` devolve `sem_vinculo_em_dia_de_trabalho=False`.  
+`app/ponto/supra_juiz.py:217-224`.
+
+Com registros completos, porém incoerentes entre si, existe um estado capaz de reproduzi-lo:
+
+- célula de trabalho apontando para uma geradora fora da vigência, mesmo existindo outro vínculo vigente;
+- entrada sem saída, em dia passado;
+- chamado preexistente vivo, sem fio impeditivo e sem cobertura integral;
+- véspera sem furo.
+
+`app/escala/alimentacao.py:281-298`, `app/ponto/supra_juiz.py:505-507`, `app/ponto/services/cartorio.py:1836-1859`, `app/chamados/juizes.py:562-568`.
+
+Uma folga genuína também pode produzir o mesmo ramo de fechamento e rejeição de uma cobrança preexistente, desde que passe pelas guardas indicadas. Nesse caso, o código de falta de vínculo que produz `indefinida` não dispara.  
+`app/chamados/juizes.py:507-522`, `app/ponto/supra_juiz.py:224`, `app/ponto/services/cartorio.py:1843-1859`.
+
+Ocorrência efetiva em produção [nao verificado].
+
+## 4. Responsabilidade e ajuste mínimo
+
+**FIXTURE.** A causa material está demonstrada pela ausência de vínculo e pela fabricação de uma célula que o produtor regular recusaria.  
+`app/ponto/tests/test_envio_justificativa_unico.py:34-59`, `app/ponto/management/commands/gerar_celulas.py:80-84`.
+
+Ajuste local ao R9:
+
+- Criar uma escala noturna 19:00–07:00 e um vínculo vigente que preveja trabalho em `DIA`.
+- Gerar as células pela rotina regular, com `escala_geradora` e DNA. Um ciclo semanal que preveja ambos os dias permite conservar também a segunda cobrança como controle legítimo.
+- Preservar integralmente as asserções do R9, inclusive a justificativa pendente vinculada ao chamado do dia inicial.
+
+`app/ponto/portas/celula.py:1415-1473`, `app/escala/models.py:966-970`, `app/ponto/tests/test_envio_justificativa_unico.py:319-331`.
+
+Resultado verde após a correção [nao verificado]. A atribuição histórica entre produto anterior e diff da obra também permanece [nao verificado], pois a cópia não disponibiliza histórico Git. [nao verificado]
+
+## 5. Destino da saída informada
+
+**É gravada na justificativa antes do julgamento**, como `saida_informada=21/11/2026 07:00`, mantendo `data_turno=20/11/2026`. A saída efetiva como `Batida` somente seria materializada na aprovação pelo DP.  
+`app/ponto/views.py:1625-1642`, `app/ponto/services/justificativa.py:85-86`, `app/ponto/services/justificativa.py:163-172`, `app/ponto/services/justificativa.py:353-382`.
+
+O cartório recebe as batidas apuráveis e as justificativas aprovadas como insumos. Portanto, a saída proposta ainda pendente não completa o turno durante esse julgamento.  
+`app/ponto/services/cartorio.py:1365-1376`, `app/ponto/services/efeito_ausencia.py:40-45`.
+
+Nota de leitura: os recortes `app/chamados/juizes.py:1568-1723` e `app/ponto/supra_juiz.py:345-485` excederam o limite solicitado. Nenhum arquivo foi alterado.
+
+## 18/12 18:36 · sessao b34e8ab3190c · - · - · origem=Ronald (tmux)
+
+**Causa material — FIXTURE.** `PortasEnvio.setUp` cria colaborador sem vínculo de escala, e `cobranca` fabrica célula de trabalho sem geradora e sem DNA (`app/ponto/tests/test_envio_justificativa_unico.py:34-59`). O produtor real recusa expressamente `montar_dna(None, data, True)` (`app/ponto/management/commands/gerar_celulas.py:73-84`).
+
+- A grade exige vínculo válido antes de consultar os marcos do DNA. Sem vínculo, produz folga, minutos previstos zero e a entrada órfã (`app/escala/utils.py:1746-1767,1923-1946,1961-1983`).
+- A correção localizada no R9 pode criar escala semanal noturna para sexta e sábado, `tipo_base='turno_partido'`, vínculo vigente e `trabalha_em_feriado=True`. Gerar ambas as células pelo produtor real antes das duas cobranças preserva a disputa entre datas e todas as asserções originais (`app/escala/models.py:362-375,966-970,1515-1527`; `app/ponto/portas/celula.py:1460-1471`; `app/ponto/tests/test_envio_justificativa_unico.py:319-331`).
+- Com cadastro válido e saída faltante, o chamado protesta, fica fora do fechamento por marco e a pendência subsiste (`app/ponto/services/cartorio.py:1713-1741,1828-1858`; `app/ponto/supra_juiz.py:489-501`). Execução da fixture corrigida [nao verificado].
+- Cadastro preenchido porém inconsistente também pode provocar o ramo original. A geradora fora da vigência devolve vínculo `None`, mesmo com outro vínculo vigente (`app/escala/alimentacao.py:281-298`). O caso é especificado pelo teste `test_RED_geradora_fora_da_vigencia_e_cadastro_nao_furo` (`app/ponto/tests/test_fnd_pergunta_a_juiza.py:54-76`). Ocorrência em produção pela porta web [nao verificado].
+- A atribuição histórica da regra ao diff ou ao produto anterior [nao verificado]. A cópia não disponibiliza histórico Git consultável [nao verificado].
 
 ## 18/12 18:36 · sessao 2713136f96ec · - · - · origem=Ronald (tmux)
 
@@ -3355,871 +3458,4 @@ Deve cair `test_controle_savepoint_derivado_preserva_competencia_anterior`. O er
 
 [truncado em 20000 de 29678 caracteres]
 
-## 18/12 18:00 · sessao f6fc926ef0dc · UI-SETAS-CLASSE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar suite, RED e cinco mutantes | onde: app/templates/folha/exportar.html:23-56
-
-## Cura s14
-
-- A troca de empresa, mês ou ano esvazia as duas caixas e cancela o Raio-X pendente. Cada caixa possui sua própria sincronização HTMX. `app/templates/folha/exportar.html:23-56`
-- O atalho Raio-X lê o formulário vigente pelo ouvinte existente. Selecionar Todas as empresas encaminha a empresa vazia à resposta prevista pela rota. `app/templates/ponto/fechamento.html:50-59,89` `app/templates/base.html:345-356` `app/folha/views.py:622-626`
-- O cabeçalho identifica a razão social escapada ao lado da competência. `app/folha/views.py:674-678`
-
-## RED-CERTO esperado na BASE
-
-| Caso | Teste novo e motivo da falha esperada | [nao verificado]
-|---|---|
-| N1 | `test_raiox_e_previa_entregues_somem_ao_trocar_empresa_mes_ano`: o Raio-X entregue permanece após cada troca. `app/folha/tests/test_fechamento_para_folha.py:414-458` |
-| N2/N3 | `test_raiox_concorre_com_previa_e_resposta_antiga_nao_reaparece`: a resposta atrasada repovoa a caixa. O mesmo teste exige as duas respostas do novo recorte. `app/folha/tests/test_fechamento_para_folha.py:460-504` |
-| N4 | `test_atalho_raiox_le_empresa_no_clique_e_respeita_todas`: o endereço conserva E após selecionar F. `app/folha/tests/test_fechamento_para_folha.py:506-521` |
-| N5 | `test_raiox_identifica_empresa_com_nome_escapado_no_cabecalho`: falta a razão social escapada no cabeçalho. `app/folha/tests/test_fechamento_para_folha.py:523-528` |
-
-Os testes de interação usam Chromium, HTMX local e fragmentos das rotas reais. `app/folha/tests/test_fechamento_para_folha.py:65-125,414-521`
-
-As asserções anteriores foram preservadas. `app/folha/tests/test_fechamento_para_folha.py:136-412`
-
-## Quem mais lê
-
-- Prévia e formulário do TXT recebem o recorte dos seletores. `app/templates/folha/exportar.html:24-48` `app/folha/views.py:465-471`
-- Raio-X em gaveta da Folha também recebe o cabeçalho atualizado. `app/templates/folha/index.html:30-38`
-- Menu de Folha e atalho Exportar compartilham o ouvinte de navegação. `app/templates/base.html:259,345-356` `app/templates/ponto/fechamento.html:88-89`
-- Permissão, classificação e contagens permanecem nas respectivas funções existentes. `app/folha/views.py:620-645,679-685`
-
-LEI-AKITA: origem=folha/exportar.html e base.html; testemunha=formulário da tela; RED=folha.tests.test_fechamento_para_folha; quem-mais-le=prévia, Raio-X e formulário do TXT; juízes novos=0; padrao=fonte unica. `app/templates/folha/exportar.html:23-56` `app/templates/base.html:345-356`
-
-## Smoke de clique
-
-1. PWA/admin: abrir Fechamento em E, 11/2026, selecionar F e clicar Raio-X sem Filtrar. Conferir F e 11/2026. `app/templates/ponto/fechamento.html:50-89`
-2. Selecionar Todas as empresas e clicar Raio-X. Conferir pedido de seleção. `app/folha/views.py:622-626`
-3. Em Exportar, entregar Raio-X e trocar empresa, mês e ano. Conferir esvaziamento imediato e descarte da resposta atrasada. `app/templates/folha/exportar.html:23-56`
-4. Pedir Raio-X durante a prévia do mesmo recorte e conferir ambos os resultados. `app/templates/folha/exportar.html:24,56`
-5. No WebView autorizado, repetir os cliques nas telas administrativas, que estendem `base.html`. `app/templates/ponto/fechamento.html:1` `app/templates/folha/exportar.html:1`
-6. Na casca `base_app.html`, abrir Espelho e clicar um dia do calendário. Conferir a navegação ao dia. `app/templates/ponto/espelho.html:1,154`
-
-## Mutantes
-
-Os cinco diffs passaram em `git apply --check`, com três linhas de contexto. A execução da suite, dos REDs e dos mutantes está pendente da sessão certificadora [nao verificado]. [nao verificado]
-
-### nome: s14_raiox_fica
-
-Retira o esvaziamento do Raio-X. Deve morrer em N1. `app/folha/tests/test_fechamento_para_folha.py:454`
-
-```diff
---- a/app/templates/folha/exportar.html
-+++ b/app/templates/folha/exportar.html
-@@ -23,8 +23,7 @@
-     <div class="card" style="padding:1.5rem;display:grid;gap:1rem;"
-          hx-include="#sel-empresa,#sel-mes,#sel-ano" hx-sync="#preview-box:replace"
-          hx-on:change="document.getElementById('preview-box').replaceChildren();
--                       htmx.trigger(document.getElementById('raiox-box'), 'htmx:abort');
--                       document.getElementById('raiox-box').replaceChildren()">
-+                       htmx.trigger(document.getElementById('raiox-box'), 'htmx:abort')">
-       <div>
-         <label>Empresa *</label>
-         <select name="empresa" id="sel-empresa" required hx-get="{% url 'folha:preview_exportacao' %}" hx-target="#preview-box" hx-trigger="change{% if empresa_selecionada %}, load{% endif %}" class="w-full">
-```
-
-### nome: s14_raiox_atrasado_volta
-
-Retira o cancelamento da requisição antiga. Deve morrer em N2. `app/folha/tests/test_fechamento_para_folha.py:493-494`
-
-```diff
---- a/app/templates/folha/exportar.html
-+++ b/app/templates/folha/exportar.html
-@@ -23,7 +23,6 @@
-     <div class="card" style="padding:1.5rem;display:grid;gap:1rem;"
-          hx-include="#sel-empresa,#sel-mes,#sel-ano" hx-sync="#preview-box:replace"
-          hx-on:change="document.getElementById('preview-box').replaceChildren();
--                       htmx.trigger(document.getElementById('raiox-box'), 'htmx:abort');
-                        document.getElementById('raiox-box').replaceChildren()">
-       <div>
-         <label>Empresa *</label>
-```
-
-### nome: s14_raiox_cancela_previa
-
-Faz o Raio-X compartilhar a sincronização da prévia. Deve morrer em N3. `app/folha/tests/test_fechamento_para_folha.py:495-498`
-
-```diff
---- a/app/templates/folha/exportar.html
-+++ b/app/templates/folha/exportar.html
-@@ -53,7 +53,7 @@
-         </div>
-       </div>
-     </div>
--    <button type="button" class="hx-btn" style="font-size:11px;padding:3px 10px;margin:6px 0;" hx-get="{% url 'folha:raiox_export' %}" hx-include="#sel-empresa,#sel-mes,#sel-ano" hx-target="#raiox-box" hx-sync="#raiox-box:replace" hx-swap="innerHTML">🔎 Raio-X da competência</button><div id="raiox-box"></div>
-+    <button type="button" class="hx-btn" style="font-size:11px;padding:3px 10px;margin:6px 0;" hx-get="{% url 'folha:raiox_export' %}" hx-include="#sel-empresa,#sel-mes,#sel-ano" hx-target="#raiox-box" hx-sync="#preview-box:replace" hx-swap="innerHTML">🔎 Raio-X da competência</button><div id="raiox-box"></div>
-   <div id="preview-box" style="margin-top:1rem;">
-       <div style="font-size:12px;color:#6b7280;padding:8px;">Selecione empresa, mes e ano para ver quem entra e quem fica de fora antes de gerar. Competência = mês em que o período de apuração FECHA (corte 21: 21/06→20/07 = competência 07). O TXT sai carimbado com este mês.</div>
-     </div>
-```
-
-### nome: s14_atalho_raiox_parado
-
-Retira o vínculo do atalho com o formulário. Deve morrer em N4. `app/folha/tests/test_fechamento_para_folha.py:516`
-
-```diff
---- a/app/templates/ponto/fechamento.html
-+++ b/app/templates/ponto/fechamento.html
-@@ -86,7 +86,7 @@
-           <div style="font-size:10px;color:var(--hx-slate-500);text-transform:uppercase;font-weight:700;letter-spacing:.05em;margin-bottom:5px;">Atalhos</div>
-           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-             <a href="{% url 'folha:exportar' %}?empresa={{ empresa_id|default:'' }}&mes={{ mes }}&ano={{ ano }}" data-folha-form="fc-filtro-competencia" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Folha / Exportar</a>
--            {% if empresa_id %}<a href="{% url 'folha:raiox_export' %}?empresa={{ empresa_id }}&mes={{ mes }}&ano={{ ano }}" data-folha-form="fc-filtro-competencia" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Raio-X da competencia</a>{% endif %}
-+            {% if empresa_id %}<a href="{% url 'folha:raiox_export' %}?empresa={{ empresa_id }}&mes={{ mes }}&ano={{ ano }}" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Raio-X da competencia</a>{% endif %}
-             {% if empresa_id %}{# CATALOGO-RELATORIOS fatia 1 (censo 26/09, secao D1): o card "Quem cobrar" foi aposentado por CORTE (cobranca por EXCECAO, ranking de % sai) e esta pilula e a porta que o DP de fato usa -- 0 hits no card em 8 dias, mas a pilula esta na tela de Fechamento. Ela passa a levar para a AUDITORIA DE ESPELHOS da mesma empresa. O parametro MUDA DE NOME de proposito: `ranking_furos` lia `?empresa=`, `furos_espelho` le `?empresa_id=` (relatorios/views.py, `f_empresa = request.GET.get('empresa_id')`) -- manter `empresa=` mandaria o admin para a tela SEM empresa, que devolve lista vazia, e vazio por parametro errado e ausencia de sinal lida como sinal bom. O rotulo fica "Quem cobrar": e o nome da PERGUNTA do DP, nao do card que saiu. #}<a href="{% url 'relatorios:furos_espelho' %}?empresa_id={{ empresa_id }}" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Quem cobrar</a>{% endif %}
-             <form method="post" action="{% url 'ponto:reavaliar_vazios' %}" style="display:inline;"
-                   onsubmit="return hxConfirmSubmit(this, 'Reabrir TODOS os aprovados com conta vazia de {{ mes_nome }} {{ ano }}?')">
-```
-
-### nome: s14_cabecalho_sem_empresa
-
-Retira a empresa do cabeçalho. Deve morrer em N5. `app/folha/tests/test_fechamento_para_folha.py:527`
-
-```diff
---- a/app/folha/views.py
-+++ b/app/folha/views.py
-@@ -671,11 +671,11 @@
-             '%s <b style="color:#0f172a;font-weight:700;">%d</b></span>')
-     partes.append(
-         '<div style="margin-bottom:10px;">'
--        '<div style="font-size:14px;font-weight:700;color:#0f172a;">Raio-X da competencia %02d/%d — %s</div>'
-+        '<div style="font-size:14px;font-weight:700;color:#0f172a;">Raio-X da competencia %02d/%d</div>'
-         '<div style="font-size:11px;color:#64748b;margin:2px 0 7px;">%d colaboradores no universo '
-         '· clique num dia pintado para abrir os chamados do colaborador</div>'
-         '<div style="display:flex;flex-wrap:wrap;gap:6px;">%s%s%s%s%s%s%s</div></div>'
--        % (mes, ano, escape(empresa.razao_social), len(itens),
-+        % (mes, ano, len(itens),
-            _pil % ('#ecfdf5', '#bbf7d0', '#15803d', 'Entram na folha', n_entra),
-            _pil % ('#fef2f2', '#fecaca', '#b91c1c', 'Furo de espelho', n_furo),
-            (_pil % ('#eff6ff', '#bfdbfe', '#1d4ed8', 'Bateu em ferias', len(fer))) if fer else '',
-```
-
-## Estado da entrega
-
-Sintaxe Python conferida e `git diff --check` sem erros nos quatro arquivos alterados.
-
-Suite, comportamento no navegador e efeitos em produção [nao verificado]. [nao verificado]
-
-## 18/12 17:59 · sessao cd68fb8bc431 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado | proximo: executar a sonda de efeito na sombra | onde: app/ponto/motor_calculo_v2.py:3068
-
-A troca amplia exclusivamente a guarda de desconto da pausa gozada. O próprio motor continua calculando trabalhado, base HE, indenização e noturno. A projeção diária utiliza os objetos produzidos pelo escritor `dia_pago.lavrar`, interceptado antes da persistência. (`app/ponto/motor_calculo_v2.py:3068-3101`, `app/ponto/services/dia_pago.py:369-397`)
-
-O F7c reproduz o cadastro 07–19 da bateria efetivamente presente na cópia. (`app/ponto/tests/test_o280_bateria_da_lei.py:1167-1170,2106-2110`)
-
-Execução e impacto efetivo na sombra [nao verificado].
-
-```python
-import sys
-sys.dont_write_bytecode = True
-
-import datetime as dt
-import inspect
-import logging
-import textwrap
-from collections import Counter, defaultdict
-from decimal import Decimal
-from unittest.mock import patch
-
-from django.conf import settings
-from django.db import connection, transaction
-from django.utils import timezone
-
-from escala.alimentacao import celulas_do_ato
-from escala.models import CelulaDia, EscalaColaborador, TipoEscala
-from folha.models import ExportacaoDominio
-from folha.export import eventos_do_fechamento_da_competencia
-from ponto.models import Batida, DiaPago, FechamentoMensal, PeriodoFechado
-from ponto.services import dia_pago
-from ponto.services.fechamento import (
-    apurar_por_fatia,
-    empresas_exportadas_no_escopo,
-    empresas_com_competencia_guardada,
-    recalcular_fechamento_mes,
-    universo_da_competencia,
-)
-from ponto.janelas import janela_fechamento
-from ponto.janela_he import marco_de_saida, minutos_ate_o_marco
-from ponto.turnos import _borda_posicional
-
-import ponto.motor_calculo_v2 as m
-
-
-# Envelope de x_3.
-db = connection.settings_dict
-if (settings.SETTINGS_MODULE, db['HOST'], db['NAME']) != (
-    'config.settings.sombra', 'sombra_db', 'sombra'
-):
-    raise RuntimeError('fora da sombra')
-
-if connection.in_atomic_block:
-    raise RuntimeError('exige transacao propria')
-
-ANO = 2026
-COMPS = (10, 11, 12)
-MB = m.MotorBase
-
-REAL_12 = m.Motor12x36.calcular_periodo
-REAL_MES = MB.calcular_mes
-REAL_F = recalcular_fechamento_mes
-REAL_P = m._periodos_pelo_marco
-REAL_LAVRA = dia_pago.lavrar
-
-MODELOS = (
-    Batida, CelulaDia, EscalaColaborador, TipoEscala,
-    DiaPago, FechamentoMensal, PeriodoFechado, ExportacaoDominio,
-)
-
-CAMPOS_DIA = tuple(dia_pago.CAMPOS_DIA)
-CAMPOS_GRADE = set(dia_pago.CAMPOS_GRADE)
-CAMPOS_MENSAL = tuple(dia_pago.CAMPOS) + ('horas_extras',)
-
-# Ruido numerico inferior a um decimo de microssegundo
-# de minuto fica fora do delta publicado. [nao verificado]
-EPS = Decimal('0.0000001')
-
-
-class FimSonda(Exception):
-    pass
-
-
-class FimProjecao(BaseException):
-    pass
-
-
-class ControleDivergente(Exception):
-    pass
-
-
-class EstadoIncomparavel(Exception):
-    pass
-
-
-def conferir(funcao, numero, trecho):
-    linhas, inicio = inspect.getsourcelines(funcao)
-    i = numero - inicio
-    if not (0 <= i < len(linhas) and trecho in linhas[i]):
-        raise RuntimeError('sitio divergente: ' + funcao.__name__)
-
-
-conferir(REAL_12, 3068, 'if _liq > 360:')
-conferir(REAL_MES, 2839, '_pc.minutos_trabalhados')
-conferir(REAL_MES, 2847, '_abs[0].minutos_trabalhados')
-conferir(REAL_F, 1389, 'leitura[colab.pk]')
-conferir(REAL_P, 664, 'periodos_do_dia')
-conferir(REAL_LAVRA, 393, 'with transaction.atomic()')
-
-for nome in (
-    'somente_leitura', 'calcular_devido', 'propagar_falha',
-    'lavrar_dias_pagos', 'retornar_objeto', 'agora',
-):
-    if nome not in inspect.signature(REAL_F).parameters:
-        raise RuntimeError('assinatura divergente: ' + nome)
-
-
-def contagens():
-    return {model._meta.label: model.objects.count() for model in MODELOS}
-
-
-def negar_lavra(*args, **kwargs):
-    raise RuntimeError('tentativa de lavra')
-
-
-def dias_da_janela(ini, fim):
-    return tuple(
-        ini + dt.timedelta(days=i)
-        for i in range((fim - ini).days + 1)
-    )
-
-
-def decimal(valor):
-    return Decimal(str(valor))
-
-
-def em_minutos(campo, valor):
-    if valor is None:
-        return None
-    fator = 60 if campo.startswith('horas_') or campo == 'saldo_banco_horas' else 1
-    return decimal(valor) * fator
-
-
-def ler_campos(obj, campos):
-    return {
-        campo: em_minutos(campo, getattr(obj, campo))
-        for campo in campos
-    }
-
-
-def delta(antes, depois):
-    out = {}
-
-    for campo in antes.keys() | depois.keys():
-        a = antes.get(campo)
-        b = depois.get(campo)
-
-        if a is None or b is None:
-            if a != b:
-                raise EstadoIncomparavel()
-            continue
-
-        diferenca = b - a
-        if abs(diferenca) > EPS:
-            out[campo] = diferenca
-
-    return out
-
-
-def publicado(valores): [nao verificado]
-    return {
-        campo: round(float(valor), 4)
-        for campo, valor in sorted(valores.items())
-    }
-
-
-# L-084: alimentacao do juiz real com as pontas CRUAS.
-# app/ponto/motor_calculo_v2.py:1719-1749,1769-1790,2186-2201
-# app/ponto/janela_he.py:41-67
-def classificar_l084(motor, entrada, saida):
-    entrada, saida = m.localizar(entrada), m.localizar(saida)
-    dia, origem = motor._dia_do_turno_do_par(entrada)
-
-    if getattr(motor, '_folga_do_par', {}).get(entrada):
-        return 'FOLGA_SEM_MARCO'
-
-    md = getattr(motor, '_marcos_do_dia_fn', None)
-    if not callable(md):
-        return 'L084_SEM_MARCOS'
-
-    def julgar(a, z, d, referencia):
-        if a is None or z is None:
-            return None
-
-        marcas = md(d) or (None, None)
-        hi, hf = marcas[:2]
-
-        if hi is None or hf is None:
-            return None
-
-        ms = marco_de_saida(z, hi, hf, a, referencia)
-        if ms is None:
-            return None
-
-        return motor._cadastro_nao_descreve(
-            -minutos_ate_o_marco(a, hi, referencia),
-            (ms - z).total_seconds() / 60,
-        )
-
-    resposta_par = julgar(entrada, saida, dia, origem)
-    if resposta_par is True:
-        return 'L084'
-
-    # O juiz da janela tambem julga as bordas do dia inteiro.
-    turnos = sorted(
-        (
-            t for t in (getattr(motor, '_turnos_juiz_calc', None) or ())
-            if origem is not None
-            and t.data_turno == origem
-            and t.entrada is not None
-        ),
-        key=lambda t: t.entrada.timestamp,
-    )
-
-    resposta_dia = None
-
-    if turnos:
-        pos = _borda_posicional(turnos)
-        ultimo = turnos[-1]
-
-        a = m.localizar(turnos[0].entrada.timestamp)
-        z = (
-            m.localizar(pos[1].timestamp) if pos is not None
-            else m.localizar(ultimo.saida.timestamp)
-            if ultimo.saida is not None else None
-        )
-
-        resposta_dia = julgar(a, z, origem, origem)
-
-    if resposta_dia is True:
-        return 'L084'
-
-    if resposta_par is False or resposta_dia is False:
-        return 'L084_NEGATIVA'
-
-    return 'L084_SEM_MARCOS'
-
-
-# Estado da instrumentacao, renovado para cada passada.
-ATUAL = None
-
-
-def novo_estado(ativar):
-    return {
-        'ativar': ativar,
-        'erro': False,
-        'chamadas': Counter(),
-        'dias_predicado': set(),
-        'dias_elegiveis': set(),
-    }
-
-
-def contexto_da_chamada():
-    """
-    Le o contexto vivo da composicao e do credito aberto.
-    app/ponto/services/fechamento.py:266-276,413-418
-    app/ponto/motor_calculo_v2.py:2742-2744,2838-2847
-    """
-    frame = sys._getframe(1)
-    carregar_dono = None
-    dia_credito = None
-    via = 'AVULSO'
-
-    while frame is not None:
-        if frame.f_code is REAL_MES.__code__:
-            if frame.f_lineno == 2838:
-                via = 'CREDITO_ABERTO'
-                dia_credito = frame.f_locals.get('_d_a')
-            else:
-                via = 'CALCULAR_MES'
-
-        if frame.f_code is apurar_por_fatia.__code__:
-            carregar_dono = frame.f_locals.get('carregar_dono')
-            break
-
-        frame = frame.f_back
-
-    return via, dia_credito, carregar_dono
-
-
-def predicado_curto(motor, entrada, saida, e, s, intervalos, dia_jornada):
-    """
-    Invocado no sitio 3068, depois do recorte real em 3061.
-
-    Exclusoes:
-      - ausencia de vinculo: contrato x_4 A.2 / L-099;
-      - L-084 positiva: contrato x_4 A.1.
-
-    Pausa entre pares (F10h) fica fora pelo proprio predicado
-    intra_real do par. Nenhuma regra SDF e ativada.
-
-    app/ponto/motor_calculo_v2.py:3057-3068,2562
-    app/ponto/services/fechamento.py:1020-1081
-    app/docs/LEIS.md:118,124
-    app/docs/BACKLOG.md:2141,2906
-    """
-    estado = ATUAL
-
-    try:
-        if saida is None or e is None or s is None:
-            return False
-
-        bruto = (s - e).total_seconds() / 60
-        if not 0 < bruto <= 360:
-            return False
-
-        # O argumento intervalos ja foi recortado pela funcao
-        # REAL _intervalos_na_janela no sitio 3061.
-        pausa = motor._intra_real(intervalos)
-        if pausa <= 0:
-            return False
-
-        via, dia_credito, carregar_dono = contexto_da_chamada()
-        dia_geometrico, _ = motor._dia_do_turno_do_par(entrada)
-        dia_pago_motor = dia_jornada or dia_credito or dia_geometrico
-
-        estado['dias_predicado'].add(dia_pago_motor)
-
-        ec = getattr(motor, '_ec', None)
-
-        if ec is None or (
-            callable(carregar_dono)
-            and carregar_dono(dia_geometrico) is None
-        ):
-            classe = 'SEM_VINCULO'
-        else:
-            classe = classificar_l084(motor, entrada, saida)
-
-        elegivel = classe not in ('SEM_VINCULO', 'L084')
-
-        estado['chamadas'][
-            type(motor).__name__, via, classe
-        ] += 1
-
-        if elegivel:
-            estado['dias_elegiveis'].add(dia_pago_motor)
-
-        return estado['ativar'] and elegivel
-
-    except Exception:
-        estado['erro'] = True
-        raise
-
-
-def fabricar_motor_em_memoria():
-    """
-    UNICA troca financeira:
-    app/ponto/motor_calculo_v2.py:3068
-
-    O corpo 3072-3094 continua intacto, inclusive desconto
-    separado da base HE e guarda da indenizacao.
-
-    Alcanca delegacoes por alterar o metodo da classe:
-    Plantao :3831-3834, CE :3845-3856,
-    Intermitente :3868.
-    """
-    linhas, inicio = inspect.getsourcelines(REAL_12)
-    fonte = textwrap.dedent(''.join(linhas))
-
-    antigo = 'if _liq > 360:'
-    novo = (
-        'if _liq > 360 or '
-        '_predicado_curto(self, entrada, saida, e, s, '
-        'intervalos, dia_jornada):'
-    )
-
-    if fonte.count(antigo) != 1:
-        raise RuntimeError('sitio da troca ambiguo')
-
-    fonte = fonte.replace(antigo, novo, 1)
-    ambiente = dict(vars(m))
-    ambiente['_predicado_curto'] = predicado_curto
-
-    exec(
-        compile(
-            '\n' * (inicio - 1) + fonte,
-            REAL_12.__code__.co_filename,
-            'exec',
-        ),
-        ambiente,
-    )
-
-    return ambiente['calcular_periodo']
-
-
-MOTOR_SONDA = fabricar_motor_em_memoria()
-
-
-def executar(modo, funcao):
-    global ATUAL
-
-    estado = novo_estado(ativar=(modo == 'B'))
-    anterior = ATUAL
-    ATUAL = estado
-
-    # A: original.
-    # A0: instrumento presente, troca financeira desligada.
-    # B: troca financeira ligada.
-    metodo = REAL_12 if modo == 'A' else MOTOR_SONDA
-
-    try:
-        with patch.object(m.Motor12x36, 'calcular_periodo', metodo):
-            resultado = funcao()
-
-        if estado['erro']:
-            raise RuntimeError('predicado incompleto')
-
-        return resultado, estado
-
-    finally:
-        ATUAL = anterior
-
-
-# RED que morde, com o cadastro REAL da bateria em memoria.
-# app/ponto/tests/test_o280_bateria_da_lei.py:1167-1170,2086-2110
-# app/escala/alimentacao.py:24-51
-def f7c():
-    from ponto.tests.test_o280_bateria_da_lei import _bats, leitura
-
-    d = dt.date(2026, 9, 2)
-    ancora = dt.date(2026, 8, 1)
-
-    te = TipoEscala(
-        tipo_ciclo='12x36',
-        tipo_base='12x36',
-        hora_inicio=dt.time(7),
-        hora_fim=dt.time(19),
-        hora_inicio_intervalo=dt.time(12),
-        hora_fim_intervalo=dt.time(13),
-        intervalo_modo='fixo',
-        minutos_jornada=660,
-    )
-
-    ec = EscalaColaborador(
-        tipo_escala=te,
-        data_inicio=ancora,
-        data_ancora_colaborador=ancora,
-        ativa=True,
-    )
-
-    motor = m.get_motor(
-        te, feriados=set(), datas_previstas_trabalho={d},
-    )
-    motor.celulas_alimentadas = {}
-    motor.folgas_alimentadas = {}
-
-    with celulas_do_ato(
-        [ec], d - dt.timedelta(days=2),
-        d + dt.timedelta(days=2), {},
-    ):
-        resultado = motor.calcular_mes(
-            _bats(
-                d,
-                (9, 30, 'E'),
-                (12, 0, 'S'),
-                (13, 0, 'E'),
-                (15, 0, 'S'),
-            ),
-            d, d,
-            tipo_escala=te,
-            escala_colaborador=ec,
-        )
-
-    lido = leitura(resultado)
-
-    return tuple(
-        lido[k] for k in (
-            'pares', 'abertos', 'trab', 'intra_descontada',
-            'intra_indenizada', 'extra',
-        )
-    )
-
-
-def conferir_red():
-    a, _ = executar('A', f7c)
-    a0, _ = executar('A0', f7c)
-    b, pred = executar('B', f7c)
-
-    esperado_main = (1, 0, 330.0, 0.0, 0.0, 0.0)
-    esperado_b = (1, 0, 270.0, 60.0, 0.0, 0.0)
-
-    print(
-        'F7c',
-        'campos', (
-            'pares', 'abertos', 'trabalhado_min',
-            'descontado_min', 'indenizado_min', 'he_min',
-        ),
-        'main', a,
-        'controle', a0,
-        'troca', b,
-    )
-
-    if (
-        a != esperado_main
-        or a0 != a
-        or b != esperado_b
-        or not pred['dias_elegiveis']
-    ):
-        print('ERRO_F7c_MUTANTE_NAO_MORDEU')
-        raise RuntimeError('F7c divergente')
-
-
-# Porteira de leitura da lavra diaria.
-# app/ponto/services/dia_pago.py:369-397
-#
-# O escritor REAL monta os objetos DiaPago.
-# A interrupcao acontece ANTES do atomic e das duas escritas.
-def projetar_dia_pago(captura, fechamento, mes):
-    novas = None
-
-    def trace(frame, evento, arg):
-        nonlocal novas
-
-        if frame.f_code is not REAL_LAVRA.__code__:
-            return None
-
-        if evento == 'line' and frame.f_lineno == 393:
-            novas = list(frame.f_locals['novas'])
-            raise FimProjecao()
-
-        return trace
-
-    resultado = captura['resultado']
-    anterior = sys.gettrace()
-
-    try:
-        sys.settrace(trace)
-
-        # Argumentos do escritor efetivo.
-        # app/ponto/services/fechamento.py:1463-1491
-        REAL_LAVRA(
-            captura['colab'], mes, ANO,
-            periodos=resultado.periodos,
-            ft_certa=captura['_ft_certa'],
-            ft_feriado=captura['_ft_feriado'],
-            ft_sem_escala=captura['_ft_sem_escala'],
-            orfaos_por_dia=captura['_orfaos_por_dia'],
-            faltas_por_dia=captura['_faltas_por_dia'],
-            atraso_por_dia=captura['_atrasos_dia'],
-            credito_por_dia=captura['_creditos_dia'],
-            reflexo_dsr=fechamento.horas_reflexo_dsr,
-            banco=fechamento.saldo_banco_horas,
-            abono_por_dia=captura['_abono_dia'],
-            previsto_por_dia=captura['_prev_dia_m'],
-            realizado_por_dia=captura['_real_dia_m'],
-            dia_da_jornada=resultado.dia_da_jornada,
-            furos_do_motor=captura['_furos_afirmaveis'],
-            versao='motor',
-            versao_motor=captura['_carimbo_regua'],
-            regua_por_dia=captura['_regua_por_dia'],
-            evento_origem='recalcular_fechamento_mes',
-        )
-
-    except FimProjecao:
-        pass
-
-    finally:
-        sys.settrace(anterior)
-
-    if novas is None:
-        raise RuntimeError('projecao nao interceptada')
-
-    return novas
-
-
-def rodar(mes, cid, ini, fim, agora):
-    captura = {}
-    creditos = {}
-    aceitos = {}
-    erro_juiz = False
-
-    def trace(frame, evento, arg):
-        nonlocal erro_juiz
-        codigo = frame.f_code
-
-        if evento == 'call':
-            if codigo is REAL_MES.__code__:
-                creditos[frame] = Counter()
-                return trace
-
-            if codigo in (REAL_F.__code__, REAL_P.__code__):
-                return trace
-
-            return None
-
-        l = frame.f_locals
-
-        if codigo is REAL_P.__code__:
-            if evento == 'exception' and frame.f_lineno == 664:
-                erro_juiz = True
-
-        elif codigo is REAL_MES.__code__:
-
-            # Le a pausa calculada do par candidato ao credito.
-            # app/ponto/motor_calculo_v2.py:2838-2844
-            if evento == 'line' and frame.f_lineno == 2839:
-                creditos[frame][l['_d_a']] += (
-                    l['_pc'].intra_descontada
-                )
-
-            # Somente o credito realmente admitido.
-            # app/ponto/motor_calculo_v2.py:2845-2857
-            if evento == 'line' and frame.f_lineno == 2847:
-                p = l['_abs'][0]
-                aceitos[id(p)] = (
-                    p, creditos[frame][l['_d_a']]
-                )
-
-            if evento == 'return':
-                creditos.pop(frame, None)
-
-        elif codigo is REAL_F.__code__:
-            if evento == 'line' and frame.f_lineno == 1389:
-                if l['colab'].pk == cid:
-                    captura.update(l)
-
-        return trace
-
-    with transaction.atomic():
-        anterior = sys.gettrace()
-
-        try:
-            sys.settrace(trace)
-            retorno = REAL_F(
-                mes, ANO,
-                colaborador_ids=[cid],
-                somente_leitura=True,
-                calcular_devido=True,
-                lavrar_dias_pagos=False,
-                retornar_objeto=True,
-                propagar_falha=True,
-                agora=agora,
-            )
-
-        finally:
-            sys.settrace(anterior)
-
-        if cid not in retorno or not captura or erro_juiz:
-            raise RuntimeError('apuracao incompleta')
-
-        if (
-            captura['_data_ini'] != ini
-            or captura['_data_fim'] != fim
-        ):
-            raise RuntimeError('janela divergente')
-
-        fechamento = retorno[cid]
-        dias = set(dias_da_janela(ini, fim))
-
-        # Mensal efetivo retornado pela porta real.
-        # app/ponto/services/fechamento.py:1215-1271,1374-1389
-        mensal = ler_campos(fechamento, CAMPOS_MENSAL)
-
-        # Eventos-horas pela autoridade real do exportador.
-        # app/folha/export.py:388-475
-        eventos = {
-            evento: decimal(horas) * 60
-            for evento, horas in
-            eventos_do_fechamento_da_competencia(fechamento)
-        }
-
-        # Rubricas diarias efetivamente produzidas pelo escritor.
-        diario = {}
-        ajuste = None
-
-        for linha in projetar_dia_pago(captura, fechamento, mes):
-            if linha.data is None:
-                if ajuste is not None:
-                    raise RuntimeError('ajuste duplicado')
-
-                ajuste = ler_campos(linha, dia_pago.CAMPOS_AJUSTE)
-                continue
-
-            if linha.data not in dias or linha.data in diario:
-                raise RuntimeError('dia pago divergente')
-
-            diario[linha.data] = ler_campos(linha, CAMPOS_DIA)
-
-        if ajuste is None:
-            raise RuntimeError('ajuste ausente')
-
-        # Medidas auxiliares lidas do resultado COMPOSTO.
-        # A pausa admitida no aberto vem do credito capturado.
-        # app/ponto/motor_calculo_v2.py:208-285,2838-2857
-        med = defaultdict(Counter)
-        r = captura['resultado']
-
-        periodos = r.periodos + r.periodos_ft
-
-        if len({id(p) for p in periodos}) != len(periodos):
-            raise RuntimeError('periodo repetido')
-
-        for p in periodos:
-            d = r.dia_da_jornada[id(p)]
-
-            if d not in dias:
-                raise RuntimeError('dia fora da competencia')
-
-            credito = aceitos.get(id(p), (None, 0))[1]
-
-            valores = {
-                'intra_descontada_periodos': p.intra_descontada,
-                'intra_descontada_credito_admitido': credito,
-                'trabalhado_periodos': p.minutos_trabalhados,
-                'base_he_periodos': m._trabalhado_da_base_da_he(p),
-                'noturno_relogio_periodos': p.minutos_noturnos_relogio,
-                'fora_janela_perio
-
-[truncado em 20000 de 32022 caracteres]
-
-_4452 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4454 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
