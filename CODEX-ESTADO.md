@@ -1,7 +1,267 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 03:02** · publicado em **18/12/2026 03:03** (UTC-3)
+> Ultima resposta processada: **18/12/2026 03:10** · publicado em **18/12/2026 03:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 03:10 · sessao 4b4ae02914c7 · FOLHA-ESTRATIFICA-1712-1845 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: lei | onde: app/ponto/models.py:490
+
+**A fotografia da R4 deixou de ser reproduzível na leitura apresentada.** A existência de uma cópia histórica recuperável na sombra permanece [nao verificado].
+
+| Comp. | Universo R4 → R5 | Afetados R4 → R5 | FN R4 → R5 |
+|---|---:|---:|---:|
+| 10 | 653 → 653 | 161 → 162 | 13 → 14 |
+| 11 | 614 → 614 | 0 → 0 | 0 → 0 |
+| 12 | 591 → 594 | 4 → 0 | 4 → 0 |
+
+Fonte: `x_5_le_estrat4.md:8-10` e `x_3_saida_estrat5.txt:3`.
+
+### Como conferir a fotografia
+
+- `ponto_fechamentomensal` — chave única por colaborador, mês e ano. `derivado_em` pode ser apagado por invalidação. `app/ponto/models.py:459-490`, `app/ponto/services/fechamento.py:2038`.
+- `inteligencia_metricasnapshot` — campos `chave`, `data_ref` e `detalhe` permitem armazenar fotografias datadas. Registro específico da R4 [nao verificado]. `app/inteligencia/models.py:81-109`.
+- A reconstrução completa da sombra substitui o banco anterior. A incremental substitui registros da janela. A identificação da fotografia exige conferir `SOMBRA_DUMP_SHA256`, `SOMBRA_REFEITA` e `SOMBRA_INCREMENTAL_EM` contra os da R4, cujos valores estão [nao verificado]. `bin/sombra.sh:348-349,427-430,214`, `bin/sombra_incremental.sh:61-66`.
+
+A identidade dos 17 FN históricos permanece [nao verificado]. O roteiro R6 fica condicionado à disponibilidade comprovada dessa base, conforme a decisão de `x_1_le_estrat5.md`, seção 2.
+
+**Linha para o RELATO**
+
+lei: FOLHA-ESTRATIFICA-1712-1845 | R4: 17 FN (10=13, 12=4); R5: 14 FN, zero recuperação demonstrada, base histórica não reproduzida. (B) Fechar pelas donas da R4 e encaminhar os 17 resíduos históricos ao DP, aceitando a certificação causal incompleta. (C) Redesenhar a recuperação histórica, com custo adicional e recuperação [nao verificado]. L-099 e L-113 destinam divergências; o aval exige prova causal. `app/docs/LEIS.md:124,160`, `app/docs/CORTES.md:713`, `CLAUDE.md:219-221`.
+
+## 18/12 03:08 · sessao b0cd285e658f · FOLHA-ESTRATIFICA-1712-1845 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: rodada 6 restrita à reprodução da base e à conclusão dos 17 FN | onde: app/docs/PROMPTS.md:3982
+
+## 1. Resultado da rodada 5
+
+**Zero FN recuperado e zero FP introduzido pelo atributo testado.** `x_1:3`, `tabela_final.escala_certa_do_dia_alterada_apos_lavra.{colabs:0,fn_r4_recuperados:0,fp:0}` nas três competências.
+
+Contudo, a investigação dos 17 FN históricos ficou inconclusiva.
+
+| Competência | Universo R4 → R5 | Afetados R4 → R5 | FN R4 → R5 |
+|---|---:|---:|---:|
+| 10 | 653 → 653 | 161 → 162 | 13 → 14 |
+| 11 | 614 → 614 | 0 → 0 | 0 → 0 |
+| 12 | 591 → 594 | 4 → 0 | 4 → 0 |
+
+Fontes: `x_3_le_estrat_4.md:8-10`, `x_1:3`, chaves `universo_comparavel`, `afetados` e `matriz_r5.FN`.
+
+### Por que a 12 zerou?
+
+O roteiro define novamente os afetados comparando o gravado disponível com o recálculo da passada. O universo consulta o cadastro vigente, e o motor carrega células, batidas e ausências disponíveis nessa execução. Fixar `AGORA` não restaura uma fotografia histórica do banco. `x_2`, função `medir`; `app/ponto/services/fechamento.py:563,723,814-850`.
+
+Na 12, tanto o universo gravado quanto o recalculado cresceram três pessoas. O juiz encontrou zero divergências entre os 594 comparáveis. Consequentemente, `investigacao_fn_r4` ficou vazio e os quatro FN históricos ficaram sem contraprova demonstrada. `x_1.2026-12:{afetados:0,universo_comparavel:594,investigacao_fn_r4:{},r4_reproduzida:false}`; `x_3_le_estrat_4.md:10`.
+
+**Diagnóstico:** há um defeito metodológico no roteiro para reproduzir a população histórica. A causa efetiva da mudança dos números entre as duas execuções permanece [nao verificado].
+
+Na 10, a investigação encontrou estas lacunas sobrepostas.
+
+| Lacuna | FN |
+|---|---:|
+| Ata monetária anterior sem foto | 13 |
+| Régua sem cadeia aplicável | 9 |
+| Previsão histórica sem foto | 4 |
+| Referência da lavra ausente | 1 |
+
+Fonte: `x_1.2026-10.lacunas_nos_fn`. A impossibilidade definitiva de recuperar essas fontes permanece [nao verificado].
+
+## 2. Decisão pelo LACO (c)
+
+**DECIDIDO PELA LEI app/docs/PROMPTS.md:3982 e app/docs/CORTES.md:706 — opção (a), rodada 6 limitada à conclusão da investigação autorizada | contestavel.**
+
+Fundamentos:
+
+- TRES-LEIS determina o encerramento pelas donas da R4 e a investigação dos 17 FN históricos. A R5 deixou a investigação da 12 inconclusiva. `app/docs/PROMPTS.md:3982`; `x_1.2026-12.investigacao_fn_r4:{}`.
+- O resíduo da 10 permanece acima do limite de dez colaboradores. Na R4, três dos 13 FN mudariam a projeção TXT. O dinheiro efetivamente exportado errado permanece [nao verificado]. `app/docs/CORTES.md:706`; `x_3_le_estrat_4.md:45`.
+- A L-099 destina divergências de cadastro e batida ao admin. A atribuição dessas causas aos FN residuais permanece [nao verificado]. `app/docs/LEIS.md:124`.
+
+**O que muda na R6:**
+
+1. Conferir a disponibilidade da fotografia utilizada pela R4. Disponibilidade [nao verificado].
+2. Validar a reprodução do universo, dos rótulos e das donas antes das contraprovas, utilizando a mesma porta real no universo inteiro.
+3. Executar a investigação histórica pendente, discriminando cadeia ausente, cadeia inaplicável, juiz inalterado e juiz alterado sem efeito mensal. `app/escala/services/escala_certa.py:31-51`.
+
+Se a fotografia estiver indisponível, haverá uma lacuna real para dispensar a investigação restante. Nesse caso, caberá o seguinte registro, conforme `CLAUDE.md:219-221`.
+
+> lei: FOLHA-ESTRATIFICA-1712-1845 | R4: 17 FN (10=13, 12=4); R5: 14 FN, zero recuperação demonstrada, base histórica não reproduzida. (B) Fechar pelas donas da R4 e encaminhar os 17 resíduos históricos ao DP, aceitando a certificação causal incompleta. (C) Redesenhar a recuperação histórica, com custo adicional e recuperação [nao verificado]. L-099 e L-113 destinam divergências; o aval exige prova causal. app/docs/LEIS.md:124,160; app/docs/CORTES.md:713.
+
+## 3. Tabela disponível para o RELATO
+
+Minutos absolutos observados por campo. T = trabalhadas, N = noturnas, I = intrajornada indenizada, E = extras, E100 = extras 100%, EF = extras 100% feriado, EN = extras 100% noturnas.
+
+| Comp. | Causa | Colabs | Minutos absolutos |
+|---|---|---:|---|
+| 10 | Cauda do turno | 133 | T 7.350 · N 2.534,4 · E/E100/EF 11,4 cada · EN 124,2 · atraso 57,6 · previstos 420 · DSR 11,028 |
+| 10 | Dobra de feriado | 8 | T 1.268,4 · N 102,6 · I 60 · E/E100/EF 1.296,6 cada · EN 90 |
+| 10 | Liberação L-097 | 11 | T 1.639,2 · N 102,6 · I 60 · E/E100/EF 4.375,8 cada · EN 90 |
+| 11 | Todas | 0 | 0 |
+| 12 | Causas comprovadas | 0 | 0 |
+
+Fonte: `x_1:3`, `tabela_final.*.{colabs,minutos_observados.absolutos}`. A união das donas tem 148 colaboradores, descontadas quatro sobreposições. `x_1.2026-10.matriz_r5.VP:148`; `x_3_le_estrat_4.md:38`.
+
+| Comp. | Resíduo | Colabs | Minutos absolutos |
+|---|---|---:|---|
+| 10 | Histórico R4 | 13 | T 1.565,4 · abonados 1.014 · BH 610,2 · saída antecipada 570,6 · E/E100/EF 236,4 cada · atraso 60,6 · I 60 · N 0,6 |
+| 10 | Observado R5 | 14 | T 2.026,2 · abonados 1.014 · BH 610,2 · saída antecipada 570,6 · E/E100/EF 236,4 cada · atraso 60,6 · I 70,2 · N 0,6 |
+| 11 | R4 e R5 | 0 | 0 |
+| 12 | Histórico R4 | 4 | T 3.259,2 · I 14,4 |
+
+Fontes: `x_3_le_estrat_4.md:45-47`; soma de `x_1.2026-10.residuo_sem_causa_provada.*.minutos_observados.absolutos`.
+
+**Pronto parcial:** 09 como controle indeterminado por corte expresso, 148 afetados com donas identificadas, FP zero e investigação histórica residual pendente. FOLHA-ONLINE encerrada sem pouso. `app/docs/PROMPTS.md:3982`; `app/docs/RELATO.md:25`; `app/docs/BACKLOG.md:2618`.
+
+## 18/12 03:07 · sessao 5c58c445e33c · PORTA-DO-EXPORT-SEM-BECO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 5 | proximo: rodar m9_trava_depois e c7_passada_unica rebaseado | onde: app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43
+
+## BLOQUEIO
+
+**B3 curado na c9.** A consulta que autoriza a escrita do retrato está serializada com a entrega do TXT. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:42–60`.
+
+### 1. Trava compartilhada
+
+- A entrega abre a transação, trava a Empresa, passa pela porta e registra o TXT. `app/folha/views.py:105,136–141,279–282`.
+- A medição usa a mesma função `travar_entrega`, que adquire `select_for_update(no_key=True)` sobre a Empresa. Consulta a entrega sob essa trava e conserva-a durante a gravação do retrato e do carimbo. `app/folha/export.py:599–618`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:42–60,255–257`.
+- O chamador de produção de `_atualizar_retrato_he` é único. Tanto a criação do retrato quanto a relavra individual passam pela nova guarda. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:49–60,256`.
+
+### 2. Ordem das travas
+
+Censo dos caminhos pertinentes:
+
+| Caminho | Ordem efetiva | Evidência |
+|---|---|---|
+| POST de entrega | Empresa, leitura simples do retrato | `app/folha/views.py:136,188`, `app/folha/export.py:1127`, `app/ponto/services/he_pendente_lavrado.py:313–319` |
+| Comando de medição | Empresa → retrato | `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43–60` |
+| Revogação da recusa automática, competência guardada | Empresa → colaborador → lavra mensal → retrato | `app/ponto/portas/he.py:151–167,549–550`, `app/ponto/services/fechamento.py:2161–2171` |
+| Publicação do lote de HE | Retrato | `app/ponto/services/he_pendente_lavrado.py:211–235` |
+| Regeração do TXT | Empresa, leitura simples do retrato | `app/folha/management/commands/regerar_txt_dominio.py:65–67,89`, `app/folha/export.py:826–827,1127` |
+
+A ausência de retrato também está protegida por trava consultiva transacional. `app/ponto/services/he_pendente_lavrado.py:268–283`.
+
+Nenhum portador das duas travas identificado adquire retrato antes de Empresa. Deadlock efetivamente reproduzido ou ausência global de deadlocks [nao verificado].
+
+**Ressalva de alcance:** o publicador anterior do cron de HE continua adquirindo somente a trava do retrato, com a seleção das competências realizada antes da publicação. É um caminho independente do comando alterado pela c9. `app/ponto/management/commands/lavrar_he_pendente.py:34–38`, `app/ponto/services/he_pendente_lavrado.py:225–235,330–347`. Ocorrência de corrida desse caminho em produção [nao verificado].
+
+### 3. RED e `m9_trava_depois`
+
+**O RED distingue a ordem das operações.**
+
+A chamada passa pelo comando real, com os escritores reais. A entrega concorrente é simulada mediante `ExportacaoDominio.registrar` dentro da interceptação da consulta. `app/folha/tests/test_he_retem_so_o_colab.py:112–134,411–445`.
+
+- **c9:** a Empresa consta em `entregas_travadas()`. A entrega simulada antecede a consulta real, que retorna verdadeiro e impede a relavra. `app/folha/tests/test_he_retem_so_o_colab.py:426–428`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43–45`.
+- **c8b e m9:** a consulta retorna falso antes da entrega simulada. A execução prossegue para criar o retrato ou alterar os minutos de 19 para 35. A igualdade exigida na linha 449 deve falhar nos dois subcasos. `app/folha/tests/test_he_retem_so_o_colab.py:429–449`.
+
+O anexo informa 163 testes verdes na candidata e duas falhas do novo teste no RED. `x_9_red.txt:1–4`. A linha exata das falhas, a concorrência entre conexões independentes e a morte executada de m9 estão [nao verificado]. [nao verificado]
+
+## FILA
+
+### 4. `c7_passada_unica`
+
+**Manter o mutante.** A proteção da passada única é independente da ordem das travas. O teste com retrato ausente e o teste de alteração dos minutos devem matar a segunda medição pela asserção `medir.assert_called_once()`. `app/folha/tests/test_he_retem_so_o_colab.py:132,387–409`.
+
+Patch rebaseado, conservando a cura c9 e reintroduzindo exclusivamente o comportamento do mutante x4. O `git apply --check` retornou 0 na cópia fornecida, nos trechos abaixo. A identidade Git do HEAD está [nao verificado].
+
+```diff
+diff --git a/app/folha/porta_export.py b/app/folha/porta_export.py
+--- a/app/folha/porta_export.py
++++ b/app/folha/porta_export.py
+@@ -436,6 +436,7 @@
+     dif_gravado_x_grade = []
+     he_pendente = []
+     colabs_he_medidos = []
++    retidos_por_he = set()
+     _vistos = set()
+ 
+     def _medir_dia_pago(c, fech, badge=None):
+@@ -541,6 +542,8 @@
+         if not esta_desligado(c):
+             colabs_he_medidos.append(c.pk)
+             he_pendente.extend(pendencias_he_da_janela(esp.get('dias'), ini, fim, c.pk))
++        if it['status'] != 'entra':
++            retidos_por_he.add(c.pk)
+         universo += 1
+         fech_do_colab = _FechM.objects.filter(colaborador=c, mes=mes, ano=ano).first()
+         r = esp.get('resumo') or {}
+@@ -764,6 +767,7 @@
+         # A medição conserva as pontas e os dias. O cadastro controla a retenção individual no juiz do TXT.
+         'he_pendente': he_pendente,
+         '_colabs_he_medidos': colabs_he_medidos,
++        '_retidos_por_he': sorted(retidos_por_he),
+         'he_pendente_trava_dias': _he_trava_dias,
+         'he_pendente_trava': bool(getattr(empresa, 'he_pendente_trava_export', False)),
+         # A SOMA SE DECOMPOE PORQUE ELA MISTURA DOIS UNIVERSOS (O292, 16/10). Cinco testemunhas sao da
+diff --git a/app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py b/app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py
+--- a/app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py
++++ b/app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py
+@@ -39,10 +39,10 @@
+ 
+     if '_colabs_he_medidos' not in medicao or not empresa.janela_he_ativa:
+-        return
++        return False
+     with transaction.atomic():
+         travar_entrega(empresa.pk)
+         if competencia_entregue(empresa.pk, mes, ano):
+-            return
++            return False
+         vivos = {cid: {} for cid in medicao['_colabs_he_medidos']}
+         for ponta in medicao['he_pendente']:
+             vivos[ponta['colab']][ponta['dia']] = ponta['minutos_do_dia']
+@@ -58,6 +58,11 @@
+         desatualizados = [cid for cid, dias in vivos.items() if dias != gravados.get(cid, {})]
+         for colab in Colaborador.objects.filter(pk__in=desatualizados).select_related('empresa').order_by('pk'):
+             relavrar_colaborador(colab, mes, ano)
++    if not medicao['he_pendente_trava']:
++        return False
++    retidos_medidos = set(medicao['_retidos_por_he'])
++    retidos_vivos = {cid for cid, _ in medicao['he_pendente_trava_dias']}
++    return snapshot is None or bool(desatualizados) or retidos_medidos != retidos_vivos
+ 
+ 
+ class Command(BaseCommand):
+@@ -251,10 +256,15 @@
+                 # `concluir` e atomico: levantou, nada dele ficou (nem carimbo, nem estado) -- a tentativa
+                 # segue EM_CURSO e `encerrar` a da por FALHOU.
+                 try:
+-                    r = medir(emp, mes, ano)
+-                    with transaction.atomic():
+-                        _atualizar_retrato_he(emp, mes, ano, r)
+-                        res = concluir(emp, mes, ano, linha, r)
++                    for _ in range(2):
++                        r = medir(emp, mes, ano)
++                        with transaction.atomic():
++                            if _atualizar_retrato_he(emp, mes, ano, r):
++                                continue
++                            res = concluir(emp, mes, ano, linha, r)
++                            break
++                    else:
++                        raise RuntimeError('O retrato de HE mudou durante a conferência. Confira novamente.')
+                 except Exception as e:                      # noqa: BLE001 -- empresa sem TXT nao derruba
+                     if not self._fechar(emp, _pe.encerrar, linha, _pe.FALHOU, motivo='nao pude medir: %s' % e):
+                         sem_registro.append(emp.pk)
+@@ -274,7 +284,7 @@
+                 continue
+             for k in sorted(r):
+                 v = r[k]
+-                if k in ('falhas', '_colabs_he_medidos'):
++                if k in ('falhas', '_colabs_he_medidos', '_retidos_por_he'):
+                     continue                                # o veredito; somado abaixo
+                 if isinstance(v, bool):                     # ANTES do int: True e int em Python
+                     flag[k] = v
+```
+
+### 5. Fila anterior
+
+Mantida a contagem de cinco itens de x2. A enumeração individual depende de `x_5_decisao_escalonada.md`, ausente dos anexos fornecidos [nao verificado].
+
+Nos pontos identificáveis do laudo anterior:
+
+- B1 conserva as testemunhas dos retidos por HE e o teste da decisão posterior ao carimbo. `app/folha/porta_export.py:532–627`, `app/folha/tests/test_he_retem_so_o_colab.py:201–219`.
+- B8 conserva a documentação e a asserção correspondente. `app/ponto/services/he_pendente_lavrado.py:14–18`, `app/folha/tests/test_b1_portao_he_nasce_desligado.py:70`.
+- A batida conserva `serializar=True` e o teste de preservação do retrato entregue. `app/ponto/registro_batida.py:254–262`, `app/folha/tests/test_he_retem_so_o_colab.py:452–490`.
+- A passada única permanece. A igualdade entre a medição inicial e a apuração posterior ainda depende da estabilidade dos dados. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:254–257`, `app/ponto/services/he_pendente_lavrado.py:299–310`. Incidência em produção [nao verificado].
+
+**Veredito:** liberar a c9 para a cadeia de mutantes. A correção do bloqueio residual está demonstrada na árvore. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:42–60`. Resultado da cadeia [nao verificado].
 
 ## 18/12 03:02 · sessao 1ae29e7d66cb · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -1729,307 +1989,4 @@ OBRA: O122-ETAPA-2
 LEI-AKITA: origem=app/escala/views.py::_pessoas_por_tipo, testemunha=app/core/templatetags/hasner_filters.py::rotulo_escala_texto, RED=app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:456,477,485,501, quem-mais-le=lista, fragmento, JSON e preview do wizard
 ```
 
-## 18/12 01:50 · sessao 6179e07d5495 · O122-ETAPA-2 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 9 | proximo: preservar os termos pesquisáveis restantes | onde: app/core/templatetags/hasner_filters.py:212
-
-## 1. B1 — Cura parcial
-
-A c9 recuperou as duas composições canônicas, o descritor do desenho e os horários das duas pausas. Lista, fragmento e JSON compartilham esse leitor. `app/core/templatetags/hasner_filters.py:219-242` · `app/escala/views.py:152-157` · `:284`
-
-**Ainda existem regressões contra a main.**
-
-| Contraexemplo | Resultado na c9 |
-|---|---|
-| Apelido de 12 caracteres `ABCDEFGHIJKL` | A raiz exibe `ABCDEFGHIJK…`, mas pesquisar esse texto literal falha. O leitor textual conserva os 12 caracteres originais. |
-| `sistema` | Continua visível na raiz de sistema, mas deixou de integrar o texto pesquisável. |
-| `Equipe Semanal` | A main aceitava os dois termos separados. A c9 exige uma substring contínua, embora o nome canônico contenha `Equipe · Semanal`. |
-
-Fontes: `app/escala/models.py:113` · `app/core/templatetags/hasner_filters.py:93-94` · `:227` · `app/templates/escala/_tipos_resultado.html:20` · `app/static/js/hasner-filter.js:37-39` · `app/escala/views.py:96-98` · `app/core/filtro.py:200-203`.
-
-O último contraexemplo alcança também as filhas. A mudança da busca textual para comparação contínua e sensível a acentos já estava identificada na c8. Os dois primeiros contraexemplos independem dessa diferença de semântica. `x_7_laudo_c8.md:1` · `app/static/js/hasner-filter.js:4-5` · `:39`
-
-**O legado também conserva uma perda específica de busca.** Uma raiz semanal com dia `7` e jornada contínua ainda exibe o descritor do desenho na pílula do cabeçalho. Entretanto, `rotulo_escala_texto()` retorna antecipadamente o nome cadastrado ao capturar o erro do dia, sem chegar ao desenho. A consulta `Jornada continua` pode perder essa raiz e suas pessoas nas três leituras. `app/escala/models.py:434` · `app/core/templatetags/hasner_filters.py:219-223` · `:239` · `app/templates/escala/_tipos_resultado.html:17`
-
-### Legado e 500
-
-- **Plano, fragmento e JSON:** o acesso inválido a `_WD[7]` permanece protegido. O quadro DP também utiliza um caminho que trata erros de interpretação do CSV. `app/core/templatetags/hasner_filters.py:79-82` · `:219-223` · `app/relatorios/pendencias.py:144-162`
-- **Fora do Plano:** `buscar_escalas()` ainda chama `nome_canonico_dropdown()` diretamente. Um template semanal legado com dia `7` pode provocar `IndexError` nessa rota. `app/escala/views.py:387` · `app/escala/models.py:544` · `:434` · `app/escala/urls.py:32`
-- A chamada desprotegida em `TipoEscala.__str__()` também permanece. `app/escala/models.py:937-940`
-
-A sonda fornecida registra 408 tipos, 573 colaboradores no universo e zero ocorrências cadastrais investigadas. Incidência dos demais contraexemplos na frota [nao verificado]. `x_4_sonda_c8.md:3-11`
-
-## 2. B2 — Curado quanto à L1
-
-O contador fecha para qualquer combinação de praça, posto, `q` e `so_em_uso`, considerando o universo de pessoas distintas.
-
-- Praça, posto e `q` recortam a população antes do agrupamento. `app/escala/views.py:135-161`
-- `uso` é o tamanho desses grupos e `fu.n` é sua soma. `app/escala/views.py:199-201` · `:232`
-- Todo tipo com uso positivo ausente da árvore entra no aviso, inclusive com `so_em_uso` ligado. `app/escala/views.py:236-241`
-- O contador do aviso é o comprimento da própria lista de pessoas que ele renderiza. `app/templates/escala/_tipos_resultado.html:72-76`
-
-Assim, a soma dos contadores da árvore e do aviso corresponde a `fu.n`. `fu.total` conserva o universo anterior aos filtros. `app/escala/views.py:163` · `:232`
-
-**Ressalva de apresentação:** quando `q` encontra uma pessoa de tipo inalcançável, ela aparece tanto no aviso quanto no painel automático. As duas apresentações usam a mesma pessoa e preservam os respectivos contadores. Fica em fila a duplicação visual. `app/escala/views.py:157` · `:204-208` · `:238` · `app/templates/escala/_tipos_resultado.html:75` · `:100`
-
-## 3. Censo de `rotulo_escala_texto`
-
-| Leitor localizado | Efeito do novo default |
-|---|---|
-| `app/escala/views.py:17` · `:98` | Importa e utiliza o texto expandido na busca das três leituras. |
-| `app/templates/escala/_wizard_preview.html:12` | Passa explicitamente `para_busca=False`. Conserva a descrição compacta. |
-| `app/escala/views_wizard.py:229` · `:266` | Menciona a função no docstring e renderiza o preview acima. |
-| `app/escala/tests/test_leitores_segundo_intervalo.py:229` · `:236` | Recebe o texto expandido, mas verifica somente que o retorno é verdadeiro. |
-
-**Nenhuma passagem do texto expandido para a tela foi identificada.** As fichas do Plano continuam utilizando `rotulo_escala`, e o preview mantém a opção compacta. `app/templates/escala/_tipos_resultado.html:11` · `:36` · `app/templates/escala/_wizard_preview.html:4` · `:12`
-
-## 4. MENOS-E-MAIS
-
-Atendido pelo aviso. Ele lê a árvore pronta, identifica os IDs ausentes e recupera suas pessoas do agrupamento existente. Existe uma repetição da condição de visibilidade de `so_em_uso`, necessária para distinguir os zeros suprimidos. A decisão de alcançabilidade continua concentrada na árvore, sem segunda travessia da hierarquia. `app/escala/views.py:168-184` · `:236-241` · `CLAUDE.md:175-180`
-
-## 5. RED e mutantes
-
-| RED | O que efetivamente prende |
-|---|---|
-| `test_o122_etapa2_filtro_em_tipos.py:398` | Cinco consultas nas três leituras. O m18 elimina os termos acrescentados pela c9, fazendo falhar o destaque ou o recorte de pessoas. |
-| `test_o122_etapa2_filtro_em_tipos.py:251` | Aviso, pessoa, contador individual e soma global. O m19 elimina o aviso conservando o total, provocando falha na primeira asserção de presença do aviso. |
-
-`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:411-428` · `:259-271` · `app/core/templatetags/hasner_filters.py:235-242` · `app/escala/views.py:237-241`
-
-O recorte fornecido registra **49 testes verdes na candidata e 19 falhas sem a cura**, distribuídas em 15 do primeiro teste e quatro do segundo. Isso corresponde aos cenários esperados. `x_9_red.txt:1-21` [nao verificado]
-
-Os mutantes devem morrer pelos motivos indicados na leitura do código. Execuções individuais de m18/m19 e mensagens completas das asserções [nao verificado].
-
-Limitações dos selos:
-
-- O RED de busca usa somente raízes. Ademais, `painel=` pode produzir o destaque por si próprio quando existe pessoa no grupo. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:399-428` · `app/escala/views.py:209`
-- O RED de hierarquia cobre ausência de filtro e posto com `so_em_uso`. Praça, `q` e o caso de zero pessoas inalcançáveis ficaram sem exercício nesse selo. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:260`
-
-## Bloqueios (1)
-
-1. **B1 residual.** Preservação incompleta do texto anteriormente pesquisável, inclusive termos literalmente exibidos na raiz e o descritor do legado inválido. `app/core/templatetags/hasner_filters.py:93-94` · `:219-242` · `app/templates/escala/_tipos_resultado.html:17-20`
-
-## Fila (9)
-
-Os sete itens da c8 permanecem em fila.
-
-1. Juiz duplicado da lixeira e controles sem elegibilidade de ação. `app/escala/views.py:195-198` · `:319-334` · `app/templates/escala/_tipos_resultado.html:37-50`
-2. Comportamento sem JS do `+` e da exclusão. `app/templates/escala/_tipos_resultado.html:27` · `:50`
-3. Legenda embarcada e emojis. `app/templates/escala/_tipos_resultado.html:42-50` · `:83-88`
-4. Relógio legado no desvínculo. `app/escala/views.py:428`
-5. Leitores divergentes do CSV, correção cadastral difícil pelo wizard e leitor externo vulnerável ao dia legado. `app/escala/models.py:410-415` · `:969` · `app/templates/escala/wizard_tipo_escala.html:21` · `app/escala/views.py:387`
-6. Derivação paralela dos nomes canônicos. A c9 passou a consumir ambas as versões, cuja divergência permanece. `app/escala/models.py:449-452` · `:515-518` · `app/core/templatetags/hasner_filters.py:220-221`
-7. Opções de praça e posto sobrevivem à exclusão concorrente do último tipo que lhes fornecia pessoa. `app/escala/views.py:118-133`
-
-Dois itens adicionais:
-
-8. Trava cadastral contra hierarquia autorreferente, destinada ao cadastro conforme a redução de escopo. `app/escala/models.py:383-400` · `CLAUDE.md:168-177`
-9. Pessoa de tipo inalcançável repetida visualmente no aviso e no painel, quando a busca abre ambos. `app/templates/escala/_tipos_resultado.html:75` · `:100`
-
----
-
-Verificação em série, somente leitura. Identidade criptográfica do HEAD, execução independente dos testes e incidência real dos contraexemplos adicionais [nao verificado]. [nao verificado]
-
-## 18/12 01:50 · sessao efc3a0a9361a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 3 | proximo: corrigir os bloqueios e repetir o RED | onde: app/ponto/motor_calculo_v2.py:2773
-
-## 1. Os quatro invariantes do aval
-
-**(a) PASSA na alteração da c58.** Existe uma única seleção da geradora pelo carimbo. `para_dna=True` permite consultar sua proveniência histórica antes da verificação de vigência. Nenhum segundo predicado de vigência foi implementado. `app/escala/alimentacao.py:285-305`
-
-**(b) BLOQUEIA.**
-
-- **B1 — Data civil alimentando a pausa.** O cálculo mensal usa `entrada_local.date()` quando o mapa do juiz não contém a entrada. Esse resultado alimenta a nova apuração diária de intervalo, contrariando o aval de que sem dia julgado a resposta é desconhecida. `app/ponto/motor_calculo_v2.py:2773,2855,2920`
-- **B2 — Default de indenização fora do juiz.** `do_dia` declara `intervalo_indenizavel=True` e utiliza essa entrada para calcular indenização quando falta a apuração do motor. A releitura dos períodos legados também calcula indenização sem consultar a flag. `app/ponto/calculador/regras.py:691,773-781` e `app/ponto/calculador/periodo.py:307-331,747-764`
-
-**(c) PASSA parcialmente.**
-
-- A pré-assinalação sem batida depende da flag. O déficit da pausa batida é indenizado independentemente dela, conforme o complemento da L-031. `app/ponto/motor_calculo_v2.py:2052-2057,2128-2158` e `app/docs/LEIS.md:79-82`
-- A tolerância de HE conserva a fronteira de 10 minutos. O teste atualizado exige zero aos 10 e 11 minutos integrais aos 11. `app/ponto/calculador/regras.py:852` e `app/ponto/tests/test_o280_bateria_da_lei.py:5724-5741`
-- O corte do turno curto está implementado sobre a soma das pontas efetivas, incluindo exatamente quatro horas. Existem testes de fronteira, soma dos pares e recorte das pontas. `app/ponto/motor_calculo_v2.py:2124-2129` e `app/ponto/tests/test_intervalo_pre_assinalado.py:85-134`
-
-**(d) PENDENTE DE POUSO — F1.** O anexo `x_9_red.txt:1-2` informa o resultado de 207 testes da candidata e do RED. DIFF final na sombra e opus final [nao verificado]. [nao verificado]
-
-## 2. Quem mais chama `vinculo_do_dia`
-
-Tomadores diretos encontrados fora dos testes: [nao verificado]
-
-| Arquivo | Linhas das chamadas |
-|---|---|
-| `app/escala/alimentacao.py` | 376 |
-| `app/escala/servico_jornada.py` | 63, 66 |
-| `app/escala/utils.py` | 1084, 1442, 2355 |
-| `app/escala/services/cadastro_realidade.py` | 595, 861 |
-| `app/escala/services/propositor.py` | 448 |
-| `app/ponto/motor_calculo_v2.py` | 2080, 2093 |
-| `app/ponto/calculador/alimentacao.py` | 201, 487 |
-| `app/ponto/services/fechamento.py` | 147, 239, 274 |
-| `app/ponto/services/espelho.py` | 281, 743, 1115 |
-| `app/ponto/services/cadastro_futuro.py` | 88 |
-| `app/ponto/services/vigia_cadastro_futuro.py` | 67 |
-| `app/ponto/turnos.py` | 1926, 2139, 2448, 3390 |
-| `app/ponto/supra_juiz.py` | 185 |
-| `app/ponto/juiz_batida.py` | 304 |
-| `app/ponto/precedencia.py` | 349 |
-| `app/ponto/portas/celula.py` | 1448 |
-| `app/colaboradores/services/ficha.py` | 129 |
-| `app/colaboradores/services/feriado_do_posto.py` | 106 |
-| `app/colaboradores/services/calendario.py` | 509 |
-| `app/chamados/juizes.py` | 2265 |
-| `app/core/feriados.py` | 161 |
-| `app/relatorios/pdf_espelho.py` | 249 |
-
-Chamadas em comandos:
-
-| Arquivo | Linhas |
-|---|---|
-| `app/ponto/management/commands/censo_fase_12x36.py` | 161 |
-| `app/ponto/management/commands/censo_col900.py` | 111 |
-| `app/ponto/management/commands/diff_col900.py` | 69 |
-| `app/ponto/management/commands/diff_calculador.py` | 386 |
-| `app/ponto/management/commands/dna_x_batida_real.py` | 77 |
-| `app/ponto/management/commands/aplicar_col900.py` | 177, 231 |
-| `app/ponto/management/commands/tripwire_celulas.py` | 107 |
-| `app/ponto/management/commands/reconciliar_grade.py` | 196 |
-| `app/chamados/management/commands/auditar_invariantes_chamados.py` | 393 |
-| `app/relatorios/management/commands/vinculo_do_dia_divergentes.py` | 115 |
-
-**Somente a chamada do motor passa `para_dna=True`.** Os demais conservam a recusa da geradora com `data_fim` anterior ao dia ou `data_inicio` posterior. Os carregadores singular e plural também conservam essa semântica. `app/ponto/motor_calculo_v2.py:2086` e `app/escala/alimentacao.py:240,298-305,338-376`
-
-O selo E1 permanece e a c58 acrescenta o controle que exige `None` para a geradora vencida na consulta normal. `app/ponto/tests/test_vinculo_do_dia_pela_celula.py:324-333` e `app/ponto/tests/test_intervalo_pre_assinalado.py:322-325`
-
-## 3. Geradora ausente e tipo presente no DNA
-
-| Informação | Fonte efetivamente lida |
-|---|---|
-| Identificador do tipo | DNA da célula. `app/ponto/juiz_batida.py:180` |
-| Janelas | Marcos congelados do DNA. `app/ponto/juiz_batida.py:186-188` |
-| Modo duração | `dna['intervalo_livre']`. `app/ponto/juiz_batida.py:189` |
-| Flag de indenização | Cadastro atual do tipo identificado. `app/ponto/juiz_batida.py:184,222` |
-| Minutos por duração | `intervalo_duracao_min` do cadastro atual. `app/ponto/juiz_batida.py:145-147,225-227` |
-
-**F2 — Soberania parcial.** A célula governa a geometria. A flag e os minutos por duração permanecem sujeitos ao cadastro consultado na reapuração. O produtor do DNA congela identificador, modalidade e marcos, porém não inclui esses dois valores. `app/ponto/management/commands/gerar_celulas.py:104-113`
-
-A consulta usa a autoridade central de intervalo. A possibilidade de modificar retroativamente o valor da pausa por duração existe porque o cadastro permite alterar `intervalo_duracao_min`. A L-020 protege expressamente dia e marcos. O congelamento histórico dos demais valores precisa de esclarecimento. `app/escala/services/cadastro_tipo.py:240-248,309` e `app/docs/LEIS.md:71`
-
-Há ainda uma reserva pelo tipo do chamador quando a consulta de vínculo devolve `None`. Esse caminho merece atenção particular em células legadas sem identificador do tipo. `app/ponto/motor_calculo_v2.py:2091-2095` e `app/ponto/calculador/alimentacao.py:544-562`
-
-## 4. B3 — O raise restante pode interromper a frota
-
-Dispara quando coexistem estas condições:
-
-- Existe uma célula com `escala_geradora_id` preenchido.
-- A candidata carimbada está indisponível para a consulta de proveniência.
-- O DNA também não contém identificador verdadeiro de tipo.
-
-`app/ponto/motor_calculo_v2.py:2076-2090`
-
-Existe um segundo `ValueError` quando o tipo nomeado pelo DNA precisa ser consultado e não existe no cadastro. `app/ponto/juiz_batida.py:180-185`
-
-A exclusão normal da geradora usa `SET_NULL`, portanto o primeiro erro exige uma referência ainda presente cuja candidata esteja indisponível. Existência desse cenário em produção [nao verificado]. `app/escala/models.py:1831-1835`
-
-**Sim, a exceção pode interromper o fechamento do mês da frota**, inclusive com `propagar_falha=False`.
-
-A apuração por fatia e a passada órfã são executadas antes do `try` por colaborador. O tratamento que deveria registrar a falha e continuar o laço começa depois delas. `app/ponto/services/fechamento.py:965,1039-1041,1073,1530-1540`
-
-O fechamento da frota chama o mensal sem capturar essa exceção entre empresas. `app/ponto/services/fechamento.py:569-584`
-
-## 5. RED e porta real
-
-**Os dois testes próprios mordem pelo motivo correto, por inspeção estática.** [nao verificado]
-
-- `test_cadastro_da_pausa_obedece_ao_vinculo_julgado` exercita três subcasos fora da vigência. Reverter a c58 faz a juíza devolver `None` e o motor levantar o `ValueError` da c57 antes da asserção. Também cobra a chamada à juíza. `app/ponto/tests/test_intervalo_pre_assinalado.py:312-336`
-- `test_desligado_com_celula_le_pausa_congelada_no_dia_orfao` exercita dois subcasos, com a geradora vencida presente e ausente. Ambos chegam ao mesmo erro ao retirar a cura. `app/ponto/tests/test_intervalo_pre_assinalado.py:338-366`
-
-**Os quatro D1 passam pela porta real.** As quatro subclasses herdam o mesmo teste, variando o kernel e a janela. `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:753-801`
-
-O percurso é `_confere_barrado` → `_caso` → `_medir` → `_apurar` → `recalcular_fechamento_mes`, com leitura de `DiaPago` e `FechamentoMensal`. `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:669-678,660-663,614-647,597-605`
-
-O anexo `x_9_red.txt:1-11` confirma 207 verdes na candidata e nove erros no RED, correspondentes aos quatro D1 e aos cinco subcasos próprios. O traceback individual dos nove erros [nao verificado].
-
-## 6. Escritores e leitores dos campos
-
-| Campo | Quem escreve | Quem lê |
-|---|---|---|
-| `escala_geradora_id` | Geração, regeneração, edição e reversão. `app/ponto/portas/celula.py:320,344,350,737,741,1353,1455` | Juíza, motor e julgamento da ata. `app/escala/alimentacao.py:286`, `app/ponto/motor_calculo_v2.py:2076`, `app/ponto/juiz_batida.py:266,297` |
-| `dna['tipo_escala_id']` | `montar_dna`. `app/ponto/management/commands/gerar_celulas.py:83,107` | Guarda do motor e leitor do cadastro diário. `app/ponto/motor_calculo_v2.py:2089`, `app/ponto/juiz_batida.py:180-185` |
-| `data_inicio`, `data_fim`, `ativa` | Abertura e reabertura, fechamento, absorção, encerramento, retroatividade e reversão. `app/colaboradores/services/vinculo.py:278-294,639,728,797,841-843,977-988,1038,1119,1144,1153-1154` | Predicados de vigência em memória e SQL e seleção da geradora. `app/escala/alimentacao.py:197-237,300-305` |
-
-Os leitores indiretos da seleção da geradora estão enumerados no item 2. A c58 lê os três campos e altera o caminho de consulta, sem acrescentar escrita neles. `app/escala/alimentacao.py:285-305` e `app/ponto/motor_calculo_v2.py:2076-2095`
-
-## 7. Achado adicional no diff inteiro
-
-**B4 — A apuração de intervalo do R3 se perde no calculador.**
-
-O motor grava os campos da pausa inclusive no período aberto creditado. `app/ponto/motor_calculo_v2.py:2983-2988`
-
-`segmentos_do_motor` descarta o período aberto antes de recolher `intra_devida`, `intra_suprimida` e a indenização. `app/ponto/calculador/alimentacao.py:95-104,127-135`
-
-Existe um caso próprio que espera precisamente dez minutos indenizados no período aberto. O transporte desse valor até o calculador fica sem cobertura nesse teste. `app/ponto/tests/test_intervalo_pre_assinalado.py:174-190`
-
-**F3 — Indenização da jornada órfã.** Mesmo quando a nova leitura do DNA permite calcular indenização, a passada órfã transporta somente minutos trabalhados. A eventual indenização fica fora do mapa entregue ao `DiaPago` e da soma mensal. Cabe conferir o alcance da L-031 sobre essa jornada. `app/ponto/services/fechamento.py:1050-1055,1244` e `app/ponto/services/dia_pago.py:300-303`
-
-Impacto em colaboradores ou dinheiro de produção [nao verificado].
-
----
-
-Conferência entregue em leitura. Houve janelas acima do limite solicitado e sobreposição de leitura. Nenhum arquivo foi gravado.
-
-## 18/12 01:41 · sessao 2b070b47800b · UI-SETAS-CLASSE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 6 | proximo: executar os 32 mutantes | onde: app/folha/tests/test_volta_do_fechamento.py:275
-
-## BLOQUEIO — 0
-
-**O bloqueio da s10 está curado por leitura estática.** O teste novo confirma o ramo sem empresa, parte de 09/2025 e percorre independentemente as duas setas renderizadas. Confere a competência resultante, a ausência de empresa selecionada e a volta ao Retrato inteiro com os filtros originais. `app/folha/tests/test_volta_do_fechamento.py:275-288`
-
-| Mutante isolado | Primeira asserção que deve cair |
-|---|---|
-| `s11_m_seta_ant`, retirada de `herdar=True` da linha 39 | Subcaso `← 8/2025`, `self.assertEqual(len(hrefs), 1, ...)`. `app/folha/tests/test_volta_do_fechamento.py:89` |
-| `s11_m_seta_prox`, retirada de `herdar=True` da linha 40 | Subcaso `10/2025 →`, mesma asserção. `app/folha/tests/test_volta_do_fechamento.py:89` |
-
-Em ambos, `origem=''` sem herança produz envelope vazio. A competência continua correta, mas o cabeçalho passa a apresentar “Painel de Gestão”. A procura por “Voltar” retorna zero links e a asserção da linha 89 cai com `0 != 1`. `app/core/templatetags/nav_extras.py:63-72`, `:98-102`, `app/templates/ponto/fechamento.html:6-11`, `:39-40`
-
-O x_9 registra 57 testes verdes na candidata e quatro falhas no RED sem a cura da volta, duas em cada teste de troca de competência. A execução individual dos mutantes e a asserção efetivamente atingida em cada execução ficam [nao verificado]. [nao verificado]
-
-## 1. Cobertura das combinações
-
-| Combinação | Prova |
-|---|---|
-| Empresa selecionada, ambas as setas | `app/folha/tests/test_volta_do_fechamento.py:263-273` |
-| Todas as empresas, ambas as setas | `app/folha/tests/test_volta_do_fechamento.py:275-288` |
-| Filtros adicionais `q` e `f` na origem | Ambos os testes, com igualdade da query completa em `app/folha/tests/test_volta_do_fechamento.py:107-108` |
-
-Os quatro sítios de herança estão exercitados. A troca encadeada, a virada de ano e parâmetros adicionais soltos na URL do Fechamento ficam sem prova específica nesses testes. A composição da seta conserva o envelope e os parâmetros explícitos da nova competência. `app/templates/ponto/fechamento.html:35-46`, `app/folha/tests/test_volta_do_fechamento.py:266-288`
-
-## 2. Relógio, fixture, ordem e main
-
-- **Relógio.** Na candidata, as competências são explícitas e válidas. Os saneadores só usam os valores correntes como padrão. `app/folha/views_retrato.py:183-184`, `app/ponto/views.py:1129-1130`, `app/core/sanitiza.py:30-35`
-- **Fixture e ordem.** Empresa e gestor são criados em `setUpTestData`. Cada `setUp` cria novamente o dicionário da competência. O teste monta uma cópia com `empresa='todas'`, escolha explícita que prevalece sobre a preferência anteriormente gravada. Os dois subcasos partem da mesma resposta inicial. `app/folha/tests/test_volta_do_fechamento.py:72-79`, `:276-284`, `app/folha/views_retrato.py:155-160`
-- **Main.** Transplantado para a main descrita no x_1, o teste pode cair antes, na igualdade da competência da linha 280, pois o atalho original era nu. Se a competência corrente coincidir com 09/2025, a volta falhará na linha 89 pela ausência do envelope. Ambas são curas da obra. O RED isolado da herança é mais preciso. `app/templates/folha/_retrato_barra.html:93`, `app/folha/tests/test_volta_do_fechamento.py:89`, `:280`. Execução na main [nao verificado].
-
-## 3. Delta s10 → s11
-
-**Confirmado.** Os 18 hashes de conteúdo da cópia coincidem com os identificadores finais do x_1. As primeiras 273 linhas do teste reproduzem o blob `e3e32463e` da s10. A adição das 15 linhas produz `67cb8deba`, conforme o x_6. `app/folha/tests/test_volta_do_fechamento.py:275-288`
-
-A s11 acrescentou exclusivamente a prova de navegação. Nenhuma nova ocorrência das classes de regressão foi demonstrada pelo delta. `app/folha/tests/test_volta_do_fechamento.py:275-288`
-
-A identidade Git do commit solicitado fica [nao verificado]. [nao verificado]
-
-## FILA — 6
-
-Nenhum dos seis itens da s10 virou bloqueio com a s11.
-
-1. Falta de `Referer` válido. `app/core/respostas.py:83-84`
-2. Formulário Filtrar perde o envelope. `app/templates/ponto/fechamento.html:48`
-3. L4 na exportação legada e volta para Rubricas. `app/templates/folha/index.html:120`, `app/templates/folha/exportar.html:6`
-4. Pendências da Inteligência. `app/templates/inteligencia/index.html:255`, `:315`
-5. Reabertura do drawer, PDF legado e emojis. `app/templates/holerite/matriz_dp.html:29`, `app/templates/holerite/meus.html:22`, `app/templates/folha/index.html:21`
-6. K8, período civil na escolha manual da empresa. `app/core/juizes.py:837`, `app/templates/folha/index.html:38`
-
-As duas lacunas de selo já apontadas na s10 também permanecem, referentes ao campo de texto adicional no formulário TXT e à contagem de atalhos no parcial do Retrato. `app/folha/tests/test_volta_do_fechamento.py:36`, `:122`, `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:374-379`
-
-**Parecer:** liberada a etapa de execução dos mutantes. O resultado integrado dos 32 permanece [nao verificado].
-
-_4058 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4061 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
