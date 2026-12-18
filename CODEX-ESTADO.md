@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:57** · publicado em **18/12/2026 17:57** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:59** · publicado em **18/12/2026 17:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:59 · sessao 935e6a569de8 · - · - · origem=Ronald (tmux)
+
+As quatro sondas têm autoridades de leitura disponíveis, e os corpos das funções foram encaminhados ao agente principal.
+
+- **1837** — leitor oficial `regua_das_linhas`, app/folha/porta_export.py:286-294.
+- **1914** — juízes `marcos_inexistentes` e `marcos_acesos`, app/ponto/services/lastro.py:100-117,180-211.
+- **1923** — os 18 colaboradores estão identificados em app/docs/BACKLOG.md:1726. Julgamento pelo `InsumosDoDono`, com `sem_motor=True`, app/ponto/management/commands/e6_oraculo.py:139-195.
+- **2118** — classificação pela autoridade `rubrica_da_folga`, app/ponto/calculador/regras.py:370-377.
+
+Execução, duração e resultados em produção [nao verificado].
+
+## 18/12 17:58 · sessao f753583c8091 · - · - · origem=Ronald (tmux)
+
+- Universo mensal pela função `universo_da_competencia(mes, ano)`, independente de fechamento gravado e respeitando o corte de cada empresa. `app/ponto/services/fechamento.py:505-568`.
+- Pendências pela leitura do espelho usando `data_do_dia` e `minutos_fora_do_dia`. A porta `apurar` restringe colaboradores ativos, portanto a varredura completa deve chamar o espelho individualmente. `app/ponto/services/he_pendente_lavrado.py:32-85,125-184`.
+- Decisões vigentes por `DecisaoHE.objects.vigentes()`. `minutos_na_decisao` é histórico forense e a autorização é por dia. `app/ponto/models.py:1315-1342`.
+- Custo histórico mensal de 117 s por competência de frota, aproximadamente 5,85 minutos para as três competências por árvore. Espelho, aproximadamente 24 minutos por árvore, extrapolando 532 colaboradores em sete minutos. Custo atual [nao verificado]. `app/ponto/services/fechamento.py:2041-2044`, `app/ponto/services/he_pendente_lavrado.py:4-7`.
+- As rubricas diárias exatas podem ser observadas na função mensal em modo leitura e projetadas pela função real `dia_pago.lavrar`, interceptando exclusivamente o `delete` e `bulk_create` para manter seus objetos em memória. `app/ponto/services/fechamento.py:1383-1389,1464-1498`, `app/ponto/services/dia_pago.py:394-397`.
+- A dobra já integra `horas_extras_100_feriado`, subconjunto de HE100, inclusive a folga-feriado pertinente. Descontar uma vez da soma HE50+HE100. `app/ponto/services/dia_pago.py:197-210,259-277`, `app/ponto/motor_calculo_v2.py:1994-2015`.
+
+Nenhum arquivo alterado. Execução na sombra [nao verificado].
+
+## 18/12 17:58 · sessao 9f268f9e10d0 · - · - · origem=Ronald (tmux)
+
+As três linhas são sondáveis pela cópia.
+
+- **2573**: `particionar_verbos` é leitor do comando de arquivamento. O ramo escritor começa após a saída do modo DRY. `app/chamados/services/verbos.py:30-62`, `app/chamados/management/commands/arquivar_prescritos.py:47-101`.
+- **2578**: C6, lâmpada e tranca podem ser consultados em leitura. `app/chamados/juizes.py:974-1110,1130-1152,1346-1384`.
+- **2753**: a tarefa do dia possui precedente de instrumentação explicitamente somente leitura, com o PK do usuário de sistema fornecido previamente ao memo. Isso evita `get_or_create`. `app/chamados/management/commands/diff_e3_sombra.py:109-145`, `app/core/utils.py:6-18`.
+
+Corpos das três funções e ressalvas sobre o guard SQL enviados ao agente principal. Execuções em produção [nao verificado].
+
+## 18/12 17:58 · sessao 60b7907a12be · - · - · origem=Ronald (tmux)
+
+- `_disputar` comprova espera pelo PID da conexão principal e pelo SQL de Empresa. Os limites de 10/18/20 segundos podem produzir falso vermelho sob carga. A conexão principal não recebe `statement_timeout`, e o `join` não encerra uma thread ainda viva. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:127–184` (x1).
+- As corridas do callback verificam apenas setembro intacto. O callback pode tomar a trava sem produzir efeito mensal e satisfazer os testes. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:524–555` (x1), `app/ponto/portas/celula.py:612–631` (base).
+- O teste sem banco permanece incompatível com os novos imports de `travar_colaboradores_do_evento`. O módulo simulado não fornece o símbolo. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:83–87`, `:323–382`, `app/escala/services/cadastro_tipo.py:156` (x1).
+- As fixtures do comando têm fundamento para gerar a rubrica 8069 pelo gravado. `app/folha/management/commands/regerar_txt_dominio.py:91`, `app/folha/export.py:830–847`, `:465–466`, `:1476–1477`. Execução [nao verificado].
+- O teste de reentrega deveria confirmar o novo registro e a trilha. Atualmente aceita a existência de entrega anterior junto ao HTTP 200. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:297–302`, `:943–955` (x1).
+
+Mutante da revogação, com contexto da base inalterada e teste alvo em `app/ponto/tests/test_previsto_zerado_sem_guarda.py:213` (x1):
+
+```diff
+diff --git a/app/folha/export.py b/app/folha/export.py
+--- a/app/folha/export.py
++++ b/app/folha/export.py
+@@ -700,7 +700,7 @@ def competencia_entregue(empresa_id, mes, ano, registro=False, *, exportacoes=None):
+     _vig = so_vigentes(anotar_vigencia(list(ExportacaoDominio.objects.filter(
+         empresa_id=tripla[0], mes=tripla[1], ano=tripla[2])))
+         if exportacoes is None else list(exportacoes))
+-    vig = _vig[0] if _vig and _vig[0].invalidada_em is None else None
++    vig = _vig[0] if _vig else None
+     if registro:
+         return vig
+     return vig is not None
+```
+
+Aplicação e execução [nao verificado].
+
+## 18/12 17:58 · sessao 26044f7aebbf · - · - · origem=Ronald (tmux)
+
+A forma exata de colher o diário é interceptar `_forma_da_leitura` durante `recalcular_fechamento_mes(..., somente_leitura=True)`, usar seus insumos na função real `dia_pago.lavrar` e interceptar em memória as duas operações finais de persistência. `app/ponto/services/fechamento.py:1383-1389,1464-1498`, `app/ponto/services/dia_pago.py:377-395`.
+
+- Universo oficial, inclusive sem fechamento anterior — `app/ponto/services/fechamento.py:505-568,1166-1180`.
+- Rubricas completas — `CAMPOS_DIA` e `CAMPOS_AJUSTE`, `app/ponto/services/dia_pago.py:31-46`.
+- Dobra excluída uma vez — HE50 + HE100 − HE100_feriado, sem somar componentes noturnos novamente. `app/ponto/services/dia_pago.py:204-208,259-266`.
+- Decisão vigente é binária por colaborador e dia. `minutos_na_decisao` é fotografia histórica. `app/ponto/models.py:1338-1399`.
+- Pendência integral da frota — `dias_na_janela` e `minutos_fora_do_dia`. `apurar` restringe a ativos. `app/ponto/services/he_pendente_lavrado.py:60-88,147-159`.
+- Estimativa histórica do mensal para três competências, por árvore, aproximadamente 6–13,5 minutos. `app/ponto/services/fechamento.py:204,2043`. Duração desta medição [nao verificado].
+
+Detalhes encaminhados ao agente principal. Nenhuma execução do banco [nao verificado].
 
 ## 18/12 17:57 · sessao a8008a3f8ea3 · - · - · origem=Ronald (tmux)
 
@@ -1514,91 +1586,4 @@ O próximo passo é resolver a regressão de pertença após um fechamento autor
 
 Identidade Git da cópia [nao verificado]. Conferência realizada exclusivamente por leitura, sem alteração de arquivos.
 
-## 18/12 17:46 · sessao 75db6cd1724d · - · - · origem=Ronald (tmux)
-
-| BACKLOG linha | obra | balde | prova ou condição | dinheiro |
-|---:|---|---|---|---|
-| 1459 | FOLGA-TRABALHADA-TRES-NUMEROS | SEM PROVA | DIFF triplo da frota atual na sombra, pelas autoridades de `app/ponto/management/commands/diff_calculador.py:23–55,76–102`. V3-RETOMA-FILA registra novo split em `app/docs/BACKLOG.md:1132`, sem provar convergência do gravado. | sim |
-| 1462 | FECHAMENTO-ZERO-COM-BATIDA | SONDA | Remedir os sete IDs por `CargaDaJanela`, `app/ponto/turnos.py:3295–3394`, e `_fim_fechado`, :592–607. Dono de casos sem vínculo consta em `app/ponto/services/espelho.py:1229–1239`. | sim |
-| 1522 | K6-SITIOS-FORA-DO-CARTORIO | DIVIDA | O `on_commit` em `app/ponto/signals.py:293–312` reabre perguntas e disputas por `app/chamados/services/materializacao.py:1375–1397`, chegando à reabertura em `app/chamados/models.py:2672–2691` sem K6. Classe autorizada em `app/docs/PROMPTS.md:3035`; censo nominal dos 61 [nao verificado]. | sim |
-| 1549 | O67b | DIVIDA | O156 soma rodapé em `app/relatorios/pdf_espelho.py:615–620,696–706`, enquanto topo lê totais distintos :448,465; `app/relatorios/cartao_pela_celula.py:89–106` exclui folga do total, `app/ponto/services/dia_pago.py:926–949` inclui folga na coluna paga. Outros três itens [nao verificado]. | sim |
-| 1569 | O94 | SEM PROVA | Decisão financeira nominal ainda não respondida conforme `app/docs/RELATO.md:11737–11742`. | sim |
-| 1622 | O171 | SONDA | Medir col369 gravado contra a grade pela mesma função do escritor em `app/ponto/services/fechamento.py:1286,1334–1337`, `app/ponto/services/dia_pago.py:399–436`. | sim |
-| 1660 | O210 | ABSORVIDA | FOLHA-ESTRATIFICA recebeu estoque reavaliado da comp10 de 161 colaboradores em `app/docs/BACKLOG.md:2618–2619`; o aval posterior encaminha as divergências às donas em `app/docs/PROMPTS.md:3982`. Quitacão financeira histórica [nao verificado]. | sim |
-| 1663 | O215 | SEM PROVA | TXT x TXT por matrícula e rubrica mais entrega da pauta; `app/docs/PENDENTES_RONALD.json:2265–2276`, `app/docs/BACKLOG.md:1663,1751`. Exige DIFF integral na sombra. | sim |
-| 1674 | O246 | SONDA | Estoque atual pelo juiz de folga `app/ponto/precedencia.py:194–218`; O199 registrou 103 dias antigos destinados ao DP em `app/docs/BACKLOG.md:1650`. | sim |
-| 1794 | O311 | SEM PROVA | Smoke de recebimento nativo e cobrança efetiva de disputa. Sombra mascarada constatada em `app/docs/RELATO.md:8470`. | não |
-
-Sondas e critérios encaminhados ao agente principal. Nenhum arquivo alterado.
-
-## 18/12 17:45 · sessao abc1d9f31308 · - · - · origem=Ronald (tmux)
-
-| BACKLOG | Obra | Balde | Prova ou condição | Dinheiro |
-|---|---|---|---|---|
-| 2659 | E3-IMPACTO-E-CONTRATOS-DE-ENTRADA | ABSORVIDA — E3-POUSA-O-VERDE e E3-RESTO-R3 | A1, A2 e A3 medidos em app/docs/RELATO-ARQUIVO.md:46304,46305,46338,46284. Aceite final por novo escopo em :45977, deploy :45958. Complementos B/C registrados em app/docs/BACKLOG.md:2855-2856. Completude do censo [nao verificado]. | não |
-| 2753 | PERGUNTA-VIVA-COM-CELULA-ABSOLVEU | SONDA | Caso confirmado historicamente em app/docs/RELATO-ARQUIVO.md:46818,46824. Medir C6, composição, tranca, elegibilidade automática e tarefa atual. | não |
-| 2819 | E4-8-COMP-ANTIGA | ABSORVIDA — E4CAL-L1-P1 | Apply nas entregues de 06–09 abrangido por app/docs/BACKLOG.md:995 e app/docs/RELATO-ARQUIVO.md:48099-48100. Nulas 35.435→0 nas 12 competências, FM06–10 e TXT preservados. | não |
-| 2836 | V3-E1 | SEM PROVA | Falta validar os casos C06/C16/C17 e recuperar a raia interrompida, app/docs/BACKLOG.md:2836 e RELATO-ARQUIVO.md:48355-48356. | [nao verificado] |
-| 2852 | TIPO-ITEM3-CONTRACT | SEM PROVA | Expand aguarda ATELA, app/docs/RELATO.md:901,3185. Leitura tolerante app/ponto/marcos.py:20-29 e app/escala/services/leitor_celula.py:177. Aferir contador real após pouso do Expand. | não |
-| 2862 | ESPELHO-VERDADE-FECHO-V2 | ABSORVIDA — APOSENTA-ORACULO-1112-1645 | Corte app/docs/PROMPTS.md:3766 substitui critério E6/R1 por casos, ponta a ponta e reprocessamento; app/docs/BACKLOG.md:2905. Cura particular dos casos E1/E3 [nao verificado]. | sim |
-| 2902 | PISTA3-CHROMIUM-SAI | SEM PROVA | Ainda viva após SMOKE-CHROMIUM, app/docs/RELATO.md:6181; c15 certificada na pista2, :7345. Falta smoke da própria obra na pista3 após recomposição ou exclusão formal. | não |
-| 2909 | JUIZ-DO-DIA-LE-A-LAMPADA-DA-ATA | SEM PROVA | Grade e ata concordaram nos 28 dias, app/docs/RELATO-ARQUIVO.md:44823. A medida seguinte deixou a pergunta de desenho em aberto, :44758. Falta corte do destino. | não |
-| 2913 | SONDA-CHEGA-A-FROTA | SEM PROVA | Parte (a) medida; quatro colaboradores e 76 células na cura, app/docs/RELATO-ARQUIVO.md:45002. Parte (b) exige foto de 19/11 anterior ao cron, :44802-44803. `regenerada_em` e `julgada_em` retêm últimos carimbos, app/escala/models.py:1865-1904. | não |
-| 2916 | AUDITORIA-ESPURIAS-FECHA | SEM PROVA | Falta recuperar predicado dos 73 turnos, explicitamente perdido em app/docs/RELATO-ARQUIVO.md:44693,44746. | não |
-| 2918 | RESPOSTAS-DE-LEI-1811-1010 | SEM PROVA | Item 7 exige corte e item 8 cobertura por obra ainda sem prova, app/docs/RELATO-ARQUIVO.md:44956-44961. | não |
-
-2753 — C6 viva, carimbo e veredito originais, porta automática inelegível e tarefa sem ação alcançável indicam DIVIDA. Morte pelo C6 sem tranca comprova saída do estoque atual. Tranca, desaparecimento do PK ou mudança do mecanismo deixam o aceite histórico SEM PROVA. Funções em `app/chamados/juizes.py:974,1130`, `app/chamados/models.py:5149`, `app/chamados/services/relavra_via.py:174-187` e `app/chamados/services/tarefa_do_dia.py:1264-1275`.
-
-## 18/12 17:45 · sessao f825a9d138b7 · - · - · origem=Ronald (tmux)
-
-| BACKLOG linha | obra | balde | prova | dinheiro |
-|---|---|---|---|---|
-| 2058 | PORTAO-DE-NAO-REGRESSAO | SEM PROVA | Aprovação do rascunho e congelamento em `app/docs/RELATO.md:11030,11061`; falta ato de ativação exigido em :11085–11086. | não |
-| 2077 | V3-IMPACTO-COM-DONO | SEM PROVA | `app/docs/RELATO-ARQUIVO.md:48645–48654` registra 231 excluídos e cobertura falsa; exige DIFF integral na sombra e lista de exportadas. | sim |
-| 2092 | BO-[nome]-0511-CENSO | FEITA | Censo G1–G6 e sonda G1 publicados em `app/docs/RELATO-ARQUIVO.md:55242–55252`; tabela de 46 casos e lista do admin em :47703–47718. | não |
-| 2097 | MEDE-CLEAR-X-COMPACT | FEITA | Sete dias, 166 compacts, oito clears, pisos, tokens por turno e repartição sessão/agentes em `app/docs/RELATO-ARQUIVO.md:55203–55210`. | não |
-| 2118 | CL14-FERIADO | SONDA | Juízes de vínculo, feriado, escala certa e rubrica em `app/escala/alimentacao.py:346`, `app/core/feriados.py:70`, `app/escala/models.py:1529`, `app/escala/services/escala_certa.py:49`, `app/ponto/calculador/regras.py:370`. | sim |
-| 2147 | PASTA-HOST-9-RED | ABSORVIDA | SELOS-DE-HOST-VERMELHOS-NO-MAIN, ATOMICIDADE-PORTA-NO-MAIN, ORFAOS-DOS-CENSOS-DE-HOST e GRADE-FONTE-EM-DADOS. Correspondência dos nove nomes em `app/docs/RELATO.md:10448,2699,5412,3928,558,4383,3965,4068`. | não |
-| 2150 | REG33-COMP08-PELA-L113 | SEM PROVA | DIFF anterior realizado em `app/docs/RELATO-ARQUIVO.md:55883–55896`. Falta comprovar ato humano e aviso ao DP exigidos por `app/docs/RELATO.md:10503,4924`. | sim |
-| 2152 | E1-PREVISAO-24H-GUARDADAS | SEM PROVA | Ensaiada sem aplicar, `app/docs/RELATO.md:10472,10482,10488`; falta Pauta efetiva e hashes históricos. | sim |
-| 2153 | DXG-R1-RODA-2511 | SEM PROVA | DRY3 sem COMMIT, v11k em voo em `app/docs/RELATO.md:10474,10489–10490`. Falta relatório de execução e rollback. | sim |
-| 2161 | MEDE-PRE-EXPORT-2511 | FEITA | Universo de 960 colaboradores por empresa e mesa dos quatro chamados, 26/26 rollback, publicados em `app/docs/RELATO-ARQUIVO.md:48423–48443`. | não |
-| 2174 | DESPERTADOR-HEARTBEAT | SEM PROVA | Alvo externo à cópia em `app/docs/BACKLOG.md:2174`; vigia congelado e instalação revogada em `app/docs/RELATO.md:14459,14463`. Falta fonte e trilha do heartbeat. | não |
-
-Sonda 2118 e critérios enviados ao agente principal. Nenhum arquivo alterado.
-
-## 18/12 17:44 · sessao 769c46931456 · - · - · origem=Ronald (tmux)
-
-| BACKLOG | Balde | Prova | Dinheiro |
-|---|---|---|---|
-| 2563 | SEM PROVA | Acervo medido e repasse pousado, RELATO-ARQUIVO.md:47312,47275. Restam concorrência e custo, BACKLOG.md:2565-2566. | Não |
-| 2573 | SONDA | Cron desligado, app/config/crons.py:1566. Medir candidatos e dono pelo juiz `particionar_verbos`, chamado em arquivar_prescritos.py:43-63. | Não |
-| 2577 | ABSORVIDA pela CLASSE-D/LU2-07 | Medição com 0 nunca lavrados, RELATO-ARQUIVO.md:46017. Empresa 1 fora de operação, CORTES.md:609, vigia_fio.py:282-293,560-562. Pouso RELATO.md:10635. | Não | [nao verificado]
-| 2578 | SONDA | Caso original identificado em RELATO-ARQUIVO.md:46947-46948. Comparar `pergunta_viva` e `fato_do_marco_no_espelho`, chamados/juizes.py:974,1042. | Não |
-| 2581 | SEM PROVA | BACKLOG.md:2581 exige três dias distintos e alarme zero. Última remedida encontrada ainda com 579, RELATO-ARQUIVO.md:46908. | Não |
-| 2603 | SEM PROVA | Duas decisões de pagamento dependem do DP, LEIS.md:78 e BACKLOG.md:2603. | Sim |
-| 2613 | FEITA quanto à lista e DIFF | RELATO.md:10658. Apply posterior separado em BACKLOG.md:2153, sem prova de conclusão. | Sim |
-| 2616 | ABSORVIDA pela FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | PROMPTS.md:2925 atribui causa da defasagem à sucessora. Encerrada por medida de zero na comp 11, BACKLOG.md:2618 e CORTES.md:713. | Sim |
-| 2631 | SEM PROVA | Smoke dos três retornos no APK necessário, RELATO-ARQUIVO.md:45618. | Não |
-| 2640 | SEM PROVA | Decisão de escopo pendente, BACKLOG.md:2640 e RELATO-ARQUIVO.md:45653. Divergência das funções preservada em he_pendente_lavrado.py:330-345 e retrato_folha.py:1432-1447. | Não |
-
-Nenhum arquivo alterado. Código e critérios das duas sondas enviados ao agente principal.
-
-## 18/12 17:43 · sessao af7ecc234459 · - · - · origem=Ronald (tmux)
-
-| BACKLOG | Obra | Balde | Prova ou resolução | Dinheiro |
-|---:|---|---|---|---|
-| 2357 | FIM-DE-SEMANA-JA | SEM PROVA | BACKLOG.md:2357 exige aceite histórico pós-lavra com zero por classe; :2187 prova somente o pouso da OS6. Recuperar o laudo de domingo. | Sim | [nao verificado]
-| 2425 | E4C-RAJADA-DA-REGENERACAO | ABSORVIDA | RELATO-ARQUIVO.md:56771 atribui expressamente o achado à E4C-F5-INSTANTE, pousada conforme BACKLOG.md:2424. Cura específica [nao verificado]. | Não |
-| 2446 | SONDA-ESPURIAS-RAMO2 | FEITA | RELATO-ARQUIVO.md:56288,57318: quatro lados concluídos, 963 colaboradores, 99 sobras, RAMO2 mudou zero dos 14. | Não |
-| 2461 | FALTA-APROVADA-MOVE-O-TXT-ENTREGUE | SEM PROVA | BACKLOG.md:2461 e RELATO.md:11125. Ensaiar os 19 com rollback e obter decisão do DP para os 34. | Sim |
-| 2478 | POSTMORTEM-POR-OBRA-SUMIU | DIVIDA | .claude/skills/cura-e-selos/SKILL.md:58–64 exige medida completa por pouso. RELATO.md:9331 registra pouso de A4 sem essa medida; :31 registra reprovação e aprovação. Série integral [nao verificado]. | Não |
-| 2488 | C11-OPUS-3-MOTIVO-FAIXA-151 | SEM PROVA | BACKLOG.md:2485 identifica o documento como logs/ESPURIA-TELA-C11/fila.md. Recuperá-lo e verificar o motivo próprio, confirmado no leitor em app/ponto/services/espelho.py:176–187. | Não |
-| 2522 | F5-BECO-PENDENTE-SEM-ACAO | SEM PROVA | RELATO-ARQUIVO.md:44908–44909 registra 37 dentre 368, no universo de 10.092 pendentes. Recuperar os PKs de BACKLOG.md:2522 para sondar a tarefa real em lote, app/chamados/services/tarefa_do_dia.py:1259–1275. | Não |
-| 2537 | V2-I2-COL270-DONO | SEM PROVA | RELATO-ARQUIVO.md:48634 declara a ata histórica irrecuperável e o juiz incapaz de discriminar a causa. Recuperar fotografia ou trilha de 29/10. | Sim |
-| 2541 | CONTRATO-MOTOR-LE-O-TURNO | SEM PROVA | RELATO.md:10677 despacha quatro entregas, :990–991 registra matriz parcial, :6739 mede outro corte. Recuperar dossiê e sonda do aval original. | Sim |
-| 2543 | SELOS-HOST-VERMELHOS-NO-ORIGIN | ABSORVIDA | SELOS-DE-HOST-VERMELHOS-NO-MAIN, ORFAOS-DOS-CENSOS-DE-HOST e ATOMICIDADE-PORTA-NO-MAIN. RELATO.md:3916,3945,4055,4540 e BACKLOG.md:2674,3351 registram destino e tratamento dos quatro selos. | Não |
-
-Resultado do lote: quatro decididas, seis SEM PROVA. Nenhuma sonda integral viável dentro das restrições solicitadas.
-
-_4427 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4432 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
