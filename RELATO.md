@@ -9644,6 +9644,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 23:55 superado DESLIGADO-PORTA-DO-CHAMADO verif_k9/r.rc (23:54 rc=3): o RED com a obra inteira (com migration) quebrou no manage.py e deixou a wt suja (49 arquivos, guardados em recorte_k9/n1/, wt restaurada ao commit k9); cadeia k9 relancada com o red.patch da k8 (a cura que o selo protege)
 - 23:57 colhido MOTOR-LE-O-TURNO construtor_t6/r.rc (23:56 rc=0): so a linha obsoleta do registro sai; commit 9eac4123a; cadeia t6 lancada (red e mutantes da t5)
 - 00:01 colhido BO-[nome]-DESTRAVA inteira_c11/r.rc (00:01 rc=0): inteira verde 20446 sobre 0fb2bb6c7, 11 mutantes mortos; ensaio e1 8a5c0e9a2 (arvore 6742e864c) sobre a main a6537934b; inteira_e1 (pre-opus) lancada; opus final depois dela
+- 00:04 superado O122-ETAPA-2 verif_c9/r.rc (00:04 rc=3): recorte c9 verde (49 OK, RED mordeu) mas a wt ficou suja pelo RED da obra inteira; wt restaurada (estado em recorte_c9/n2/); cadeia c9 relancada com o RED so do delta c8->c9
+- 00:04 superado O122-ETAPA-2 inteira_c9/r.rc (00:04 rc=3): rc da cadeia c9 anterior (wt suja); a cadeia relancada segue
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12370,6 +12372,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 00:06:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6f6706c4c4 (2396 car., na trilha privada)
 
 **17/12 22:03:55 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b4cf136c7e (45 car., na trilha privada)
 

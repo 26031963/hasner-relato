@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 00:02:58.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (44.2 MB). Acoes na janela: **1235**.
+**Medido em 18/12/2026 00:05:46.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (44.3 MB). Acoes na janela: **1239**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:04:55 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=O122-ETAPA-2; R=$PWD/logs/$O; cat $R/inteira_c9/r.rc; ls $R/recorte_c9; mv $R/inteira_c9/r.rc $R/recorte_c9/n2/inteira_r.rc; python3 $S/marca.py $O "superado $O inteira_c9/r.rc (00:04 rc=3): rc da cadeia c9 anterior (wt suja); a cadeia relancada segue" "- travada por: logs/$O/recorte_c9/r.rc"; bash $S/espera.sh > $S/e.out ...` |
+| 00:04:49 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 00:04:46 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=O122-ETAPA-2; R=$PWD/logs/$O; W=/home/ronald/wt-codex-o122-etapa-2-234358; C=$(git -C $W rev-parse HEAD); K=$R/recorte_c9; mkdir -p $K/n2; git -C $W status --short > $K/n2/wt_suja.status; git -C $W diff > $K/n2/wt_suja.diff; grep -v "^ M" $K/n2/wt_suja.status \| head -5; git -C $W checkout -q -- app && git -C $W status -- ...` |
+| 00:04:38 | Bash |  | `cd /home/ronald/saas-hasner; R=logs/O122-ETAPA-2; cat $R/recorte_c9/r.rc $R/volta_c9/r.rc $R/verif_c9/r.rc 2>/dev/null; cat $R/recorte_c9/red.txt; grep -E "^Ran\|^(OK\|FAILED)\|^FAIL:\|^ERROR:" $R/recorte_c9/candidata.log \| tail -6 \| cut -c1-200` |
 | 00:01:50 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 00:01:45 | Bash |  | `cd /home/ronald/saas-hasner; O=BO-[nome]-DESTRAVA; R=$PWD/logs/$O; CP=/home/ronald/wt-ensaio-bodeise-0001; ENS=$(git -C $CP rev-parse HEAD); D=$R/inteira_e1; mkdir -p $D; sed "s#/home/ronald/wt-ensaio-lastro-2141#$CP#g; s#ab1d0711a652b615df21efcacd347197df8f5dc8#$ENS#g; s#LASTRO-PARTE-2-FILA-OPUS#$O#g" logs/LASTRO-PARTE-2-FILA-OPUS/inteira_e1/lanca.sh > $D/lanca.sh; grep -c "LASTRO\\|lastro-2141" $ ...` |
 | 00:01:40 | Bash |  | `cd /home/ronald/saas-hasner; O=BO-[nome]-DESTRAVA; R=$PWD/logs/$O; CP=/home/ronald/wt-ensaio-bodeise-0001; git -C $CP diff --cached --stat \| tail -8; cat > $R/msg_ensaio_c11.txt <<'E' ensaio: BO-[nome]-DESTRAVA sozinha sobre a main a6537934b OBRA: BO-[nome]-DESTRAVA LEI-AKITA: origem=n/a (arvore de prova, nao pousa), testemunha=git merge, RED=logs/BO-[nome]-DESTRAVA/recorte_c11/red.txt, quem-mais-le= ...` |
