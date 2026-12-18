@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:12** · publicado em **18/12/2026 14:12** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:14** · publicado em **18/12/2026 14:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:14 · sessao 350219bf464d · - · - · origem=Ronald (tmux)
+
+**Item 2.** A ausência de destino exclui as quatro perguntas do cartão do dia, mas o fio admite a âncora no pai. O código e os testes demonstram que uma pergunta respondida sem destino pode receber validação e materialização. A exclusão efetiva das quatro de toda a interface administrativa permanece [nao verificado]. `app/chamados/services/fio.py:98–118,344–347`; `app/chamados/tests/test_validar_pergunta_listada.py:79–81`; `app/chamados/tests/test_materializar_sem_destino.py:36–43`.
+
+**Item 4.** Identifiquei as portas existentes de validação humana, encerramento por silêncio, decisão do dia, absolvição pela célula, lâmpada do marco, retratação CSF e S128 sem credor. A distribuição dos casos por essas portas exige cruzamentos ausentes da sonda. A lista L-099 recebe dias por assinaturas próprias, especialmente C5 e C11, cuja elegibilidade também não foi medida individualmente. `app/chamados/models.py:2410–2420`; `app/ponto/services/veredito_celula.py:174–246`; `app/chamados/reconciliador.py:748–781,609–644,1247–1309`; `app/chamados/services/disputa_emissao.py:2369–2412`; `app/escala/services/cadastro_realidade.py:140–176,537–599,1278–1300`.
+
+Enviei as matrizes, referências e testes ao agente principal. Nenhum arquivo foi alterado. [nao verificado]
+
+## 18/12 14:13 · sessao 5549dab471c3 · - · - · origem=Ronald (tmux)
+
+### Emissão, guarda e cobertura
+
+- Seis funções possuem sete chamadas diretas a `abrir`/`abrir_conversa`. As duas portas convergem em `_sob_contrato` e `_nascer`. `app/chamados/services/disputa_emissao.py:466–479,918–924,1527–1534`; `app/chamados/services/declaracao_texto.py:403–404,709–710`; `app/chamados/services/acoes_disputa.py:278–283`; `app/chamados/models.py:3424–3469`.
+- O nascimento persiste `None`, tenta reatar depois do INSERT e conserva a órfã se a tentativa falhar. `app/chamados/models.py:3674–3685`; `app/chamados/services/disputa_emissao.py:490–501`.
+- Há dois escritores do campo, `_nascer` e `reapontar_resolvedora`, além de `SET_NULL` por exclusão do chamado. A reversão do reate ao limbo pode descosturar. `app/chamados/services/fio.py:1114–1125,1251–1261`; `app/chamados/models.py:4302–4309`; `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:123–137`.
+- Conversa é exceção legítima sem identidade de turno, grava o dia civil e admite destino omitido. `app/chamados/models.py:3443–3451`; `app/chamados/tests/test_b2_data_conversa.py:14–33`.
+- A guarda de nascimento deve comunicar a recusa à emissão que cria o pai e envia push. Hoje o rollback exige recusas registradas e ausência de perguntas ou identidades vivas. `app/chamados/services/disputa_emissao.py:728–763`.
+- Sem pergunta viva, chamado vivo sozinho não prova cobrança. A tarefa de marco exigível sem pergunta publica ação do sistema, e a porta de calendário depende da oferta do juiz. `app/chamados/juizes.py:1745–1758`; `app/chamados/services/tarefa_do_dia.py:347–350,814–861`.
+- O dia em `indefinida` não possui os protestos necessários ao c2. Dia em `furo` pode possuir protesto não cobrável, como pré-adoção ou régua degenerada, além das demais guardas. A primeira recusa efetiva no caso de origem está [nao verificado]. `app/escala/models.py:1770–1778`; `app/ponto/services/furos_sem_cobranca.py:35`; `app/chamados/reconciliador.py:998–1100`.
+- A lista C11 exige pergunta viva, inexistência de rota, folga não definida e âncora terminal ou todas as vivas respondidas sem âncora. Suprimir perguntas sem endereçar a causa pode retirar o dia dessa lista. `app/escala/services/cadastro_realidade.py:535–560,579–608`.
+
+Resultados completos e referências dos vereditos, guardas e testes foram encaminhados ao agente principal. [nao verificado]
 
 ## 18/12 14:12 · sessao 46a94e1ccb3c · O317 · verificador · origem=Code
 
@@ -1368,38 +1391,4 @@ RESUMO: achado | proximo: Code certificar suite, RED e mutantes | onde: app/cola
 
 **Verificação:** `git diff --check` e análise sintática Python passaram. O ambiente local carece de `django.test` e Chromium. Suite, geometria, identidade byte a byte da fita e dos furos e morte dos mutantes seguem [nao verificado], para certificação pelo Code. [nao verificado]
 
-## 18/12 13:27 · sessao 29202a20cf6b · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | proximo: fechar universo, cobertura e recuperação dos jobs | onde: x_6_texto_corrigido.md:7-10
-
-**A. Parcial.** Contrato, condição da pétrea, reserva atômica e identidade dos filhos foram respondidos. Sobram cobertura integral, comparabilidade histórica e recuperação com executor ainda vivo. A divergência sobre `bwrap` permanece, pois sua ausência hoje provoca rc 1. (`x_6_texto_corrigido.md:3-30`, `bin/suite_impacto_host.sh:293`). Identidade Git da cópia [nao verificado].
-
-**B. Conta correta.** (75 + 9 + 309)/942 = 393/942 = 41,72%. Denominador inclui SEM CAUSA. O limite estritamente superior a 42% em três dias confere com o aval. A melhora histórica por tentativa continua [nao verificado], devido às duplicatas e unidades diferentes. (`x_2_mapa_parte_a.md:21-40`, `x_6_texto_corrigido.md:3-5`, `x_1_aval.txt:4`).
-
-**C. Ainda encolhe.** A entrada `executa` cobre os `lanca.sh`, mas faltam garantias para sondas, baterias de host e mutantes autônomos. O censo de `r.rc` não detecta jobs que morreram antes de escrevê-lo nem tentativas sem esse recibo. Zero DESCOBERTO por essa régua é insuficiente para declarar PRONTO 1. (`x_2_mapa_parte_a.md:3-8`, `bin/sombra.sh:618-628`, `bin/suite.sh:909-943`, `x_6_texto_corrigido.md:7-10`).
-
-**D. Contrato de cinco linhas corrigido.** Contém falha, timeout, limite, medida, desligamento, reversão e primeiro efeito real. Publicação no RELATO [nao verificado]. (`app/docs/PISTA.md:174-180`, `.claude/skills/raias-e-pouso/SKILL.md:68-72`, `x_6_texto_corrigido.md:26-30`).
-
-O escritor único está especificado, mas sua garantia permanece incompleta. O recuperador pode terminar um registro após a morte do dono enquanto seu executor ainda trabalha. Deve reconciliar a execução antes do veredito irreversível. (`x_6_texto_corrigido.md:17-24`, `bin/codex_admissao.py:148-164`, `bin/suite.sh:912-941`, `app/docs/LEIS.md:65`).
-
-**E. Verde no desenho.** Suite, volta e ACORDA são arquivos comuns. `test_acorda.sh` e `test_suite_rota_pista.sh` são pétreos, assim como qualquer selo que nomeie item da JUIZ-FECHADA. (`bin/codex_pergunta.sh:293-303`, `bin/tests/test_acorda.sh:61`, `bin/tests/test_suite_rota_pista.sh:44`).
-
-A correção retira o lançador dependente e seu selo da fatia a, puxa a PETREA e exige mão única, opus final e APROVA-DIFF. A fatia b segue o mesmo rito. Fluxo, leases e política preservados na implementação [nao verificado]. (`x_6_texto_corrigido.md:12-15`, `CLAUDE.md:293-307`).
-
-**F. Candidato válido, equivalência pendente.** Deve preservar inclusive a prova durante a espera por slot, rejeição de ancestrais e argumentos inertes. Uma falha do registro que deixa o wrapper vivo pode mudar a decisão do Stop. Essa equivalência precisa ser demonstrada antes da migração. (`bin/codex_pergunta.sh:934-971`, `bin/hook_stop_fila1.py:715-749`, `867-922`, `x_6_texto_corrigido.md:14,28`).
-
-perguntas de lei: 0
-
-## 18/12 13:26 · sessao 6baf012ea620 · O317 · construtor · origem=Code
-
-**O317 f5 entregue.** As cinco causas foram tratadas nos arquivos autorizados. [Relatório r.md](r.md:1)
-
-- Três novos casos RED preparados. `app/chamados/tests/test_o317_b1_lavra_unica.py:1508`
-- As 72 asserções anteriores foram preservadas, com a contagem atualizada para 73. `app/chamados/tests/test_e4c_f5_duble_conforme.py:35`
-- Os cinco mutantes f5 passaram em `git apply --check`. `app/r.md:75`
-
-Os 14 blocos restantes de x_2, a suíte, a morte dos mutantes e a igualdade financeira permanecem **[nao verificado]**. [nao verificado]
-
-Certificação pendente pelo Code e pelo verificador.
-
-_4242 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4244 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
