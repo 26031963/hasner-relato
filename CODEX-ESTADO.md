@@ -1,7 +1,419 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 08:19** · publicado em **18/12/2026 08:23** (UTC-3)
+> Ultima resposta processada: **18/12/2026 08:30** · publicado em **18/12/2026 08:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 08:30 · sessao f2bc08d49606 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: curar as clausulas decididas, sondar a chegada à pausa e fechar a lacuna do desconto parcial | onde: app/docs/CORTES.md:708
+
+## 0. Caso de origem
+
+O corte `CASO-DE-ORIGEM-1812-0825` não consta da cópia disponível. A identificação exata da pessoa, do dia e da competência que motivaram a abertura da obra permanece [nao verificado].
+
+O antecedente nominal comprovável é **col638, 13/08 e 18/08/2026**, escala 187, intervalo fixo de 90 minutos, flag False. O gabarito histórico é 451 e 448 minutos trabalhados, respectivamente, com zero HE e zero indenização. Competência individual [nao verificado]. `app/ponto/tests/test_juiz_batida.py:4-12,35-41,81-104`, `app/docs/BACKLOG.md:1507`.
+
+A c62 tende a corrigir esse antecedente quando a janela cadastrada está integralmente dentro do par efetivo. A melhora individual na sombra permanece [nao verificado]. `app/ponto/motor_calculo_v2.py:2150-2176` (x_2).
+
+**Sonda necessária:** recuperar o caso nomeado no corte, ler o DNA do dia, vínculo, flag, pausa cadastrada, batidas reconhecidas, pares efetivos e comparar trabalhado, HE50, HE100, intra e pontualidade antes/depois, pela função real. `app/docs/LEIS.md:79-82,113,154`, `app/docs/BACKLOG.md:2903`.
+
+## 1. Flag True, até 4 h, intervalo com horário
+
+**DECIDIDO PELA LEI INTERVALO-TURNO-CURTO-1712-1710 + L-031: indenização zero quando o dia foi interrompido antes de chegar à pausa.** O piso legal é zero e nenhuma pausa exigível naquele dia foi suprimida. `app/docs/CORTES.md:708`, `app/docs/LEIS.md:79`, `app/escala/models.py:6-20`.
+
+**LACUNA residual:** pausa contratual com horário efetivamente alcançado dentro das quatro horas.
+
+- L-031 manda indenizar somente o suprimido, mas não determina expressamente o devido nesse caso.
+- O complemento da L-031 estabelece o devido cadastrado para pausa **batida a menor**.
+- O corte de 17/12 responde expressamente à pausa sem horário e protege o dia interrompido que não chegou à pausa.
+
+`app/docs/LEIS.md:79-80`, `app/docs/CORTES.md:708`.
+
+**Motor:** a cópia anterior não indenizava esses pares curtos. A c62 restringe `dia_curto_sem_batida` à duração sem horário e pode calcular 60 minutos devidos mesmo com apenas 34 minutos trabalhados. `app/ponto/motor_calculo_v2.py:3068-3089,3530-3556` (cópia), `app/ponto/motor_calculo_v2.py:2033-2041,2123-2176` (x_2).
+
+O anexo registra seis dias, dois colaboradores e 360 minutos acrescidos em intra. A possibilidade concreta de gozar a pausa nesses dias está [nao verificado]. `x_1_laudo_e1.md:14-22`.
+
+**Cura mínima e RED:** garantir devido e indenização zero nos dias interrompidos antes da pausa, incluindo 34, 180 e exatamente 240 minutos, com cadastro fixo e flag True. Preservar o cálculo do déficit quando houve pausa batida. `app/docs/CORTES.md:708`, `app/docs/LEIS.md:79-80`.
+
+## 2. Pausa cadastrada fora do par ou parcialmente dentro dele
+
+**DECIDIDO PELA LEI L-032: a parcela correspondente à pausa cadastrada nunca pode gerar HE por si mesma.** O excedente efetivo continua sendo apurado. `app/docs/LEIS.md:82`, `app/docs/BACKLOG.md:1507`, `app/ponto/motor_calculo_v2.py:2018-2056`.
+
+### (a) O dia alcançou a pausa
+
+**DECIDIDO PELA LEI L-032: descontar o cadastro integral quando a pausa era aplicável e havia possibilidade de gozá-la**, mesmo sem batida completa. `app/docs/LEIS.md:82`, `app/docs/BACKLOG.md:2903`, `app/docs/CORTES.md:708`.
+
+**LACUNA:** quando o par começa depois da janela ou alcança somente parte dela, a geometria por si só não estabelece essa possibilidade.
+
+- L-032 determina o desconto cadastrado, mas não define proporcionalidade.
+- O corte de turno curto proíbe descontar a pausa impossível de gozar, mas não define a oportunidade parcial.
+- L-093 limita a pontualidade, sem arbitrar a duração descontável.
+- L-131 estabelece o destinatário do déficit, sem arbitrar a duração descontável.
+
+`app/docs/LEIS.md:82,113,154`, `app/docs/CORTES.md:708`.
+
+A c62 escolhe exclusivamente a interseção. Para intervalo cadastrado de 60 minutos e interseção de 30, desconta 30. Com intra zero, `_limite_com_suprimido` deixa de recompor o limite, permitindo HE indevida. `app/ponto/motor_calculo_v2.py:2150-2176` (x_2), `app/ponto/motor_calculo_v2.py:2018-2056` (cópia).
+
+### (b) A pessoa saiu antes da pausa
+
+**DECIDIDO PELA LEI INTERVALO-TURNO-CURTO-1712-1710: não descontar a pausa que a pessoa não teve como tirar.** `app/docs/CORTES.md:708`.
+
+A c62 já devolve interseção zero nesse caso. A eventual indenização da flag True segue a exigibilidade do intervalo naquele dia, conforme a resposta 1. `app/ponto/motor_calculo_v2.py:2150-2176` (x_2).
+
+**RED:** entrada 08h, saída 11h, pausa 12h–13h, flag False: 180 minutos trabalhados, zero desconto de intervalo e zero indenização. `app/docs/CORTES.md:708`, `app/docs/LEIS.md:79`.
+
+### (c) Dois pares com pausa no vão
+
+**DECIDIDO PELA LEI L-031 + L-032 + L-131: quando o juiz reconhece o vão como pausa, contabilizar o gozo uma única vez e lançar eventual déficit no período sucessor ao último vão reconhecido.** `app/docs/LEIS.md:79-82,154`.
+
+A c62 já utiliza os vãos reconhecidos para calcular o gozo e atribuir a indenização. A pausa situada em um vão que o juiz não reconheceu exige estabelecer sua natureza [nao verificado]. `app/ponto/motor_calculo_v2.py:2123-2176` (x_2).
+
+**REDs:**
+
+- 08–12 e 13–17, devido 60, vão reconhecido de 60: trabalhado 480, indenização zero.
+- 08–12 e 12:20–16:20, devido 60, vão reconhecido de 20: trabalhado 480, indenização 40 no segundo período.
+- Caso 15 da matriz: indenização distribuída em `0/0/30`.
+
+`app/docs/LEIS.md:79-82,154`.
+
+### Cura mínima de B2
+
+Aplicar a regra da pausa no dia julgado, pelo escritor existente, conciliando desconto, previsto e realizado. O recorte geométrico existente continua necessário para pausas efetivamente batidas. `app/ponto/motor_calculo_v2.py:2098-2120,2018-2056`, `app/docs/LEIS.md:82`.
+
+O anexo relata sete dias com aumento de HE50, 299 minutos, e 23 dias com desconto parcial, 897 minutos. A classificação individual entre pausa alcançada, saída precoce, vão e ausência de declaração permanece [nao verificado]. `x_1_laudo_e1.md:27-36`.
+
+## 3. Flag False, até 4 h, pausa com horário
+
+**DECIDIDO PELA LEI L-032 + INTERVALO-TURNO-CURTO-1712-1710:** se o dia terminou antes da pausa, conta inteiro. Se alcançou a pausa cadastrada e pôde gozá-la, desconta o cadastro. A oportunidade parcial permanece na lacuna da pergunta 2(a). `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:708`.
+
+A c62 desconta a interseção independentemente das quatro horas quando existe horário fixo. O corte de quatro horas foi implementado exclusivamente para duração sem horário. `app/ponto/motor_calculo_v2.py:2123-2150` (x_2).
+
+**REDs:**
+
+- 09–13, pausa 13–14: 240 minutos.
+- 09–13, pausa 10–11 aplicável: 180 minutos.
+- Ambos com flag False e indenização zero.
+
+`app/docs/CORTES.md:708`, `app/docs/LEIS.md:79-82`.
+
+## Fecho pela LEI-PELO-CODEX
+
+A política da flag e do desconto cadastrado está decidida pelo V2 e pelo L031-E-PARADAS-0312-1150. `app/docs/PROMPTS.md:2901,3419`, `app/docs/BACKLOG.md:2903`.
+
+O registro INTERVALO-LEIS-1-4-2611 confirma que as quatro perguntas foram respondidas, mas suas respostas literais estão [nao verificado]. `app/docs/PROMPTS.md:3026`.
+
+Restam duas escolhas de alcance para decisão humana:
+
+- Pausa fixa alcançada em jornada de até quatro horas com flag True: devido zero ou devido contratual. Dos seis dias apontados, quantos pertencem a essa hipótese [nao verificado].
+- Pausa fixa parcialmente alcançada: desconto integral ou proporcional, preservada a proibição de HE decorrente da própria pausa. Custo individual de cada opção [nao verificado].
+
+`app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:708`, `app/docs/PROMPTS.md:3719`.
+
+Nenhum arquivo criado, editado ou apagado.
+
+## 18/12 08:29 · sessao 67568ee3632d · ORDEM-VIVA-1712-1320 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir a entrada da O156 | onde: app/docs/BACKLOG.md:1605
+
+**Uma candidata de produto com arquivos livres, mas nenhuma com entrada integralmente comprovada pelo dado recebido.** A O156 tem corte anterior e defeito ainda identificável. Falta confirmar o impacto atual exigido pela regra de entrada. `CLAUDE.md:233-239`.
+
+## O156 — CARTÃO SOMA O EXIBIDO
+
+1. **JÁ FAZ?** Parcialmente. A coluna Trabalhado inclui trabalho normal, folga trabalhada e folga-feriado. O badge Trabalhadas lê somente a parcela normal. A apresentação ainda arredonda cada linha separadamente. `app/ponto/services/dia_pago.py:944`, `app/relatorios/cartao_pela_celula.py:105`, `app/relatorios/pdf_espelho.py:438`, `app/relatorios/pdf_espelho.py:677`.
+
+2. **QUANTO AFETA?** Medida registrada de 325/520 colaboradores, com diferença de 1.757,97 horas. Impacto atual [nao verificado]. `app/docs/BACKLOG.md:1605`.
+
+3. **CABE NA ORIGEM?** Sim. Publicar os minutos de apresentação e sua soma na projeção do espelho, usando `pago_do_dia`, conforme o corte existente. `app/ponto/services/espelho.py:842`, `app/docs/PROMPTS.md:667`.
+
+4. **ARQUIVOS:** `app/ponto/services/espelho.py`, `app/relatorios/pdf_espelho.py`, `app/relatorios/services.py` e `app/relatorios/tests/test_pdf_realizado_do_dia.py`. Nenhuma coincidência pelo x_2 recebido. Estado vivo das raias [nao verificado].
+
+5. **! OU LEI NOVA?** Dispensáveis para o escopo de apresentação já autorizado. A condição de preservar os números existentes exige conferência antes da construção. `app/docs/BACKLOG.md:1605`, `app/docs/LEIS.md:67`.
+
+6. **CENSO dos valores de apresentação envolvidos:**
+
+Escritores da projeção:
+
+- app/ponto/services/dia_pago.py:944 — composição do pago diário.
+- app/ponto/services/espelho.py:842 — publicação de `pago_h`.
+- app/ponto/services/espelho.py:940 — soma do relógio.
+- app/relatorios/cartao_pela_celula.py:105 — total da folha.
+- app/relatorios/cartao_pela_celula.py:165 — parcela de folga trabalhada.
+
+Leitores:
+
+- app/relatorios/pdf_espelho.py:438
+- app/relatorios/pdf_espelho.py:677
+- app/relatorios/services.py:167
+- app/templates/ponto/espelho.html:50
+- app/ponto/management/commands/e6_oraculo.py:266
+- app/folha/porta_export.py:254
+- app/folha/porta_export.py:557
+- app/folha/porta_export.py:572
+
+Consumidores do coletor:
+
+- app/folha/services/rescisao.py:104
+- app/relatorios/management/commands/cartao_x_txt_divergentes.py:63
+- app/relatorios/management/commands/pdf_x_espelho_divergentes.py:73
+- app/relatorios/management/commands/diff_pdf_x_espelho.py:75
+
+Censo textual dos sítios identificados. Consumidores dinâmicos externos à cópia [nao verificado].
+
+**RED pela regra**, derivados do corte `app/docs/CORTES.md:386` e de `app/docs/PROMPTS.md:667`:
+
+- Dois dias de 1h01 exibidos devem totalizar 2h02.
+- 8h normais, 2h de folga e 1h de folga-feriado devem totalizar 11h exibidas, preservando a classificação das parcelas.
+- Dia sem lavratura sustentada conserva o traço. `app/ponto/services/dia_pago.py:935-938`.
+- Conferir arredondamento único, igualdade entre PDF e drill e preservação dos números gravados. `app/relatorios/tests/test_pdf_realizado_do_dia.py:126`.
+
+## Candidatas anteriores descartadas
+
+| Obra | Motivo |
+|---|---|
+| HJ-091-REJEITADA-SOBREVIVE-A-JANELA | 18 candidatos, zero sequências comprovadas. Exclusão ainda ignora o estado. `app/docs/BACKLOG.md:743`, `app/ponto/services/ausencia.py:1641` |
+| RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER | Informação incompleta, mas a origem consta no x_2. `app/ponto/services/ausencia.py:573` |
+| COPIAR-TIPO-PERDE-HORARIO | Defeito persiste, zero perdas comprovadas nas 11 cópias. `app/escala/services/cadastro_tipo.py:391`, `app/docs/BACKLOG.md:828` |
+| COBPARC-FILA-V8-PARCIAL-JUSTIF | Defeito persiste, impacto [nao verificado]. `app/escala/utils.py:1331`, `app/ponto/supra_juiz.py:419` |
+| E3-GRADE-SUBTIPO-FOLGA | Subtipo ainda achatado, impacto [nao verificado]. `app/escala/utils.py:1342`, `app/ponto/status_dia.py:141` |
+
+**JA FEITAS — baixáveis:** LEI-DESLIGADO-NAO-TRAVA (`app/folha/export.py:1341`) · RC1-3-FRACAO-14, texto (`app/templates/ferias/agendar.html:10`) · LANCAR-AUSENCIA-AFASTA-DESLIGADO (`app/ponto/views.py:2637`) · TELA-6X1-NAO-MOSTRA-HORARIOS-POR-DIA (`app/escala/views_wizard.py:108`) · UI-EDITOR-CAL-REPETIR-CONFIRMA (`app/templates/escala/folga_calendario_editar.html:124`) · BUG-PAR-F6-EXPORTADO (`app/ponto/janelas.py:102`) · UI-VINCULO-MOSTRA-O-CALENDARIO (`app/colaboradores/views.py:311`) · AUSENCIA-EFEITO-PELO-ESTADO (`app/ponto/views.py:2420`) · TERMOMETRO-GRAVA-SEM-TRILHA (`app/colaboradores/services/vinculo.py:1094`) · JUSTIFICATIVA-ADMIN-FORA-DA-PORTA (`app/ponto/admin.py:19`) · E4CAL-CARD-LE-NUCLEO (`app/templates/colaboradores/partials/_calendario_grade.html:176`) · GRUPO-1-DATA-SAIDA-ESPERADA (`app/escala/utils.py:1001`) · FASE-12X36-SEM-PAPEL-DA-ATA (`app/ponto/management/commands/censo_fase_12x36.py:180`) · API-NAO-TEM-PORTA-DE-ANEXAR-EM-AUSENCIA-EXISTENTE (`app/api/views.py:3109`) · O101 (`app/colaboradores/views.py:208`) · O12 (`app/relatorios/pdf_espelho.py:256`) · O13 (`app/ponto/services/espelho.py:483`) · O14 (`app/api/views.py:1418`) · O22 (`app/ponto/services/ausencia.py:1480`) · O25 (`app/ponto/services/espelho.py:45`) · O108 (`app/ponto/services/espelho.py:1165`) · O154 (`app/escala/views.py:241`) · O169 (`app/ponto/services/cluster_espurio.py:78`) · UI-PILULAS-QUEBRAM-LINHA (`app/templates/colaboradores/partials/_calendario_grade.html:84`).
+
+**Decisão:** reservar a O156 como próxima candidata. Liberar o construtor após confirmar a medida de entrada. `CLAUDE.md:233-239`.
+
+## 18/12 08:29 · sessao 0c76f7499af6 · CASO-DE-ORIGEM-1812-0825 · verificador · origem=Code
+
+RESUMO: verde | proximo: Codex leitura das obras abertas de BO e DEPENDENCIA-PUXA para a frase da petrea | onde: CLAUDE.md:303 [nao verificado]
+
+## 1. Compatibilidade com a lei viva
+
+O corte complementa a LEI-AKITA 13, que já exige escrever o caso com a resposta pela regra antes do código. É autorizado pela L-117 por ser corte literal do Ronald. `CLAUDE.md:39-45`, `app/docs/LEIS.md:140`.
+
+A ressalva é a L-114, que reserva à bateria pela regra a certificação do cálculo. A sonda específica do caso na sombra pode ser exigida como portão adicional de conduta, preservando a certificação pela bateria e pelas propriedades fixas. `app/docs/LEIS.md:138`, `app/docs/LEIS.md:159`.
+
+A ordem passa a ser:
+
+1. **PRONTO** — escrever o `CASO-DE-ORIGEM` com pessoa, dia, competência e resultado esperado pela regra, antes da construção. Nas obras abertas de BO, preencher agora por Codex leitura e listar no RELATO. `x_1_aval.txt:1` (anexo), `CLAUDE.md:39-45`.
+2. **LACO (c)** — começar pela sonda do caso na sombra, medir se melhorou, medir QUANTO AFETA e então decidir entre continuar, reduzir ou redesenhar. Sem melhora, voltar ao caso antes de outra volta. `CLAUDE.md:212-221`, `app/docs/CORTES.md:706`.
+3. **PERGUNTA DE DESENHO** — começar pela mesma sonda e depois formular a pergunta com números no topo do RELATO. `.claude/skills/paradas-e-avais/SKILL.md:20-28`, `x_1_aval.txt:1` (anexo).
+4. **Opus final** — inteira verde primeiro. O opus começa pela sonda e prossegue com a conferência exigida. `.claude/skills/cura-e-selos/SKILL.md:50-57`, `x_1_aval.txt:1` (anexo).
+
+## 2. Quem constrói a frase hoje
+
+**O construtor designado é o Codex, mas a construção precisa esperar o pouso da PETREA-CODEX-1212-0945.** A VIGÊNCIA determina expressamente essa dependência. O opus confere pelo rito de mão única, com opus final completo e APROVA-DIFF. `CLAUDE.md:297-305`. [nao verificado]
+
+A recusa ainda existe nesta cópia:
+
+- `bin/codex_pergunta.sh:285` — `CLAUDE.md` consta em `PROIBIDOS`, tag `p_claudemd`.
+- `bin/codex_pergunta.sh:355-366` — o inventário retorna rc 3 diante de caminho proibido.
+- `bin/codex_pergunta.sh:1133-1139` — o wrapper recusa a volta.
+- `app/docs/BACKLOG.md:2966` — a fatia do wrapper continua registrada como aberta.
+
+Aplica-se `DEPENDENCIA-PUXA` à escrita da frase. O levantamento das obras abertas de BO pode andar imediatamente, conforme o aval. `.claude/skills/fila-e-dossie/SKILL.md:35`, `x_1_aval.txt:1` (anexo).
+
+**Selos envolvidos**
+
+| Selo | Risco |
+|---|---|
+| `bin/tests/test_claude_md_regras_preservadas.sh` | Vermelho se desaparecer nome ou linha de lei congelada. Atualizar as referências existentes no mesmo commit da nova regra. Linhas 10-11, 116-128. |
+| `bin/tests/test_lei_akita.sh` | Vermelho se a seção deixar de ter 13 itens numerados ou perder a linha de conduta. Linhas 44-47. |
+| Teto de tamanho | Há registro da meta de 45.500 bytes em `app/docs/BACKLOG.md:3383`. O selo de tamanho vigente é [nao verificado]. O ODOMETRO-DE-REGRAS consta como encerrado em `app/docs/BACKLOG.md:967`. |
+
+Resultado de execução dos selos [nao verificado].
+
+## 3. Frase proposta
+
+Inserir **depois de `CLAUDE.md:45`**, dentro do item 13, antes do bloco L-110 literal para a troca de motor.
+
+> Toda obra nascida de BO, laudo ou caso concreto tem no PRONTO a linha `CASO-DE-ORIGEM: <pessoa, dia, comp> -> <resultado pela regra>`, portao ate o pouso. O LACO (c), toda PERGUNTA DE DESENHO e todo opus final comecam pela sonda do caso de origem na sombra: melhorou? Se nao melhorou, a obra se afastou do problema e, antes de mais uma volta, volta-se ao caso. [nao verificado]
+
+Fonte da redação — `x_1_aval.txt:1` (anexo).
+
+## 4. Skills
+
+Nenhuma das três exige duplicar a frase.
+
+- **cura-e-selos** já remete ao LACO e ao PRINCIPIO. `.claude/skills/cura-e-selos/SKILL.md:50-57`.
+- **paradas-e-avais** disciplina o registro e a liberação da pergunta de desenho. `.claude/skills/paradas-e-avais/SKILL.md:20-39`.
+- **fila-e-dossie** disciplina a abertura do dossiê e seus pré-requisitos. `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
+
+O CLAUDE.md e as skills constituem um único texto de lei, cuja regra é atualizada onde mora. `CLAUDE.md:312-315`.
+
+**Pronto efetivo:** frase pousada e casos registrados nas obras abertas de BO [nao verificado], conforme `x_1_aval.txt:1` (anexo).
+
+Conferência somente em leitura. Uma janela de leitura do selo de regras preservadas excedeu o limite solicitado, alcançando 153 linhas.
+
+## 18/12 08:25 · sessao 1dede19fa1bf · - · - · origem=Ronald (tmux)
+
+Na faixa 924–1249, nenhuma obra de produto demonstrou simultaneamente defeito atual, impacto suficiente e liberdade de arquivos, conforme CLAUDE.md:233-239.
+
+- **COBPARC-FILA-V8-PARCIAL-JUSTIF** — defeito presente, arquivos livres, impacto [nao verificado]. A cobertura impede o ramo da justificativa em `app/escala/utils.py:1331-1387`, e `app/ponto/supra_juiz.py:419-424` mantém a cobrança do restante.
+- **E3-GRADE-SUBTIPO-FOLGA** — defeito presente, impacto [nao verificado]. `app/escala/utils.py:1342-1344` achata a ausência, `app/ponto/status_dia.py:141-142` devolve ausência, embora `app/ponto/precedencia.py:62-63` classifique ambos os subtipos como folga.
+
+**JA FEITAS:** JUSTIFICATIVA-ADMIN-FORA-DA-PORTA (`app/ponto/admin.py:19`, `app/core/admin.py:59-65`); E4CAL-CARD-LE-NUCLEO (`app/templates/colaboradores/partials/_calendario_grade.html:176-212`); V-FASE-AS-OF-UNIVERSO (`app/ponto/management/commands/censo_fase_12x36.py:109-111`); FASE-12X36-SEM-PAPEL-DA-ATA (`app/escala/services/fase_12x36.py:68-75`, `app/ponto/management/commands/censo_fase_12x36.py:180`); GRUPO-1-DATA-SAIDA-ESPERADA (`app/escala/utils.py:1001-1004`, `app/escala/servico_jornada.py:508-509`); API-NAO-TEM-PORTA-DE-ANEXAR-EM-AUSENCIA-EXISTENTE (`app/api/urls.py:83`, `app/api/views.py:3109-3117`).
+
+## 18/12 08:25 · sessao 0b7a6d0da3bc · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: obter ! complementar para B e D | onde: CLAUDE.md:189-192
+
+## 1. Alcance do aval
+
+O trecho decisivo do aval é **“HE de jornada longa nasce pendente pela janela da HE (motor_calculo_v2.py:1748 e :1927, janela_he.py:173)”**. (`x_1_aval_literal.txt:1`)
+
+| Sítio da t10 | Autorizado? | Fundamento |
+|---|---|---|
+| B — `janela_he.py:375` | **Não** | O aval nomeia `janela_he.py:173`. |
+| D — Comercial `motor_calculo_v2.py:3636` | **Não** | O aval nomeia `:1748` e `:1927`. |
+| D — Comercial `motor_calculo_v2.py:3712` | **Não** | Mesma delimitação literal. |
+| D — Partido `motor_calculo_v2.py:3263` | **Não** | Mesma delimitação literal. |
+| D — Partido `motor_calculo_v2.py:3440` | **Não** | Mesma delimitação literal. |
+
+A LEI-AKITA 9 determina alcance literal. A PARADA 2 exige `!` para intervenção no motor e regra de negócio fora do pedido. (`CLAUDE.md:31-32`, `:119`, `:189-192`)
+
+A expressão “(B) proibida” do aval refere-se à opção apresentada ao Ronald. O caso de teste B tem sua própria questão contratual. (`x_1_aval_literal.txt:1`, `x_2_diff_t10.txt`, teste `test_B_saida_desligada`) [nao verificado]
+
+## 2. B — Saída desligada
+
+**A ausência de pendência é o contrato escrito do cadastro.**
+
+- O cadastro prevê ativação independente da janela de saída. (`app/colaboradores/models.py:94-107`)
+- O leitor da célula atribuída e `pontas_do_relato` respeitam a saída desligada. (`app/ponto/janela_he.py:252-253`, `:284`, `:343-344`, `:368-369`)
+- O teste existente exige ausência de pendência de saída quando desligada. (`app/ponto/tests/test_janela_he_saida.py:377-384`)
+
+A L-097 estabelece que nenhuma HE nasce sozinha e corrige o padrão cadastral para piso zero e saída ligada. Registra expressamente o problema histórico dos 9 minutos de antecipação somados aos 6 de prorrogação. A janela continua sendo cadastro por empresa. (`app/docs/LEIS.md:117`)
+
+A t10 cria uma incompatibilidade entre cálculo e publicação.
+
+| Minutos | Caso B da t10 |
+|---|---:|
+| Trabalhados | 780 |
+| Base da HE | 660 |
+| HE paga | 0 |
+| Pendência publicada | 0 | [nao verificado]
+| **Excedente indisponível para decisão** | **120** |
+
+Fonte: `x_3_r_construtor_t10.md:11`.
+
+**Sim, os 120 minutos somem da vista do admin como HE decidível.** O trabalhado permanece registrado. O aviso CADASTRO x REALIDADE é insuficiente para alimentar os consumidores da pendência. (`app/ponto/services/espelho.py:746-762`, `:810`, `app/folha/porta_export.py:543-556`)
+
+Também perdem essa informação:
+
+- Retrato lavrado da HE pendente e Gestão de HE. (`app/ponto/services/he_pendente_lavrado.py:71`, `:96-115`, `app/ponto/services/gestao_he.py:9`)
+- Contador `he_pendente`, classificação dos dias acima do limite sem decisão e portão do export, conforme seu cadastro. (`app/folha/porta_export.py:190-201`, `:556`, `:717-727`, `:781-788`, `:894-905`)
+
+O x_5 informa zero minutos simulados pela causa janela desligada. A incidência efetiva dessa regressão na frota permanece [nao verificado].
+
+## 3. D — Agregação diária do Comercial
+
+**Sim. O Comercial compara a soma das bases dos dois pares com o previsto de um único dia.** (`app/ponto/motor_calculo_v2.py:3625`, `:3676-3701`)
+
+A herança já atribui os dois pares ao dia 16. A candidata corrige a data consultada para autorização, mas cada par continua recebendo sua própria base de jornada. A classificação mensal recalcula a HE sobre a soma. (`app/ponto/motor_calculo_v2.py:2663-2691`, `:2742-2744`, `:3619-3633`)
+
+Na fixture do x_3:
+
+| Operação | Minutos |
+|---|---:|
+| Base do primeiro par | 480 |
+| Base do segundo par | 480 |
+| Soma das bases | 960 |
+| Limite diário | 480 |
+| **HE paga indevidamente** | **480** |
+
+A divisão resultante é 120 HE50 e 360 HE100. (`x_3_r_construtor_t10.md:12`, `app/ponto/motor_calculo_v2.py:3701-3715`)
+
+**Col879 passa pelo Comercial?** [nao verificado]. O x_5 descreve 480 + 1.287 = 1.767 minutos trabalhados, enquanto a fixture tem 1.707. O dado fornecido omite o `tipo_base` e a classe efetivamente instanciada. A fábrica determina o motor pelo cadastro e pela geometria. (`x_1_sonda.jsonl:1`, conforme x_5 fornecido, `app/ponto/motor_calculo_v2.py:3928-3994`)
+
+### Cura mínima
+
+A origem da duplicação está no acumulador diário e na comparação com o limite único, respectivamente `:3636` e `:3712` da t10 (`:3625` e `:3701` na cópia).
+
+Com janela vigente e sem autorização do dia pago, a contribuição da base herdada deve consumir somente o saldo disponível da jornada diária. No exemplo, a primeira base já consumiu os 480 minutos. O saldo para a segunda é zero. (`app/ponto/motor_calculo_v2.py:3625`, `:3701`)
+
+A cura precisa publicar também os 480 minutos excluídos adicionalmente. A pendência total da fixture passa de 747 para 1.227 minutos. Deve manter coerentes os minutos e o instante da base, pois existem leitores além das rubricas mensais, inclusive o banco de horas. (`app/ponto/motor_calculo_v2.py:1976-1992`, `:3734-3747`)
+
+**Muda dias sem par herdado?** O predicado restrito à diferença entre dia do juiz e dia pago exclui esses dias da intervenção direta. Reflexos em totais semanais, DSR e banco precisam ser conferidos [nao verificado].
+
+O Partido exige conferência própria, pois soma trabalhado integral e tem ramo semanal que também consome essa soma. (`app/ponto/motor_calculo_v2.py:3252`, `:3429`, `:3446-3476`)
+
+## 4. D cabe integralmente nos sítios autorizados?
+
+**Não**, preservando os contratos atuais.
+
+A janela classifica cada par contra seus marcos. A duplicação nasce posteriormente, quando o Comercial agrega as bases pelo dia remunerado. (`app/ponto/motor_calculo_v2.py:1715-1737`, `:3625`, `:3701`)
+
+Três alterações aparentemente pequenas seriam insuficientes:
+
+- Trocar o marco geométrico pelo dia pago violaria a L-097, que fixa o marco no dia do turno do juiz. (`app/docs/LEIS.md:117`)
+- Zerar toda base herdada poderia excluir minutos necessários para completar uma jornada cujo primeiro par foi parcial. (`app/ponto/motor_calculo_v2.py:3625`, `:3701`)
+- Acumular a jornada dentro do clipador duplicaria o cálculo diário existente. (`CLAUDE.md:11-16`)
+
+É necessário ampliar o `!` para alcançar a agregação na origem. (`CLAUDE.md:189-192`)
+
+## 5. A, C, E e F podem pousar sozinhos?
+
+**Não há fundamento para liberar o pouso parcial da t10.** [nao verificado]
+
+O diff compartilhado cria a regressão demonstrada em B. Retira 120 minutos da HE paga sem disponibilizá-los para decisão. D continua pagando 480 minutos na fixture mensal. (`x_3_r_construtor_t10.md:11-12`)
+
+Mesmo restaurando especificamente a guarda da saída desligada, há um contraexemplo de C a conferir:
+
+- Marco às 23h50, saída às 01h30, janela ligada, teto cadastrado de 180 minutos. A cauda tem 100 minutos, abaixo do teto de jornada longa.
+- A candidata recorta a base, preserva o trabalhado e pode deixar de emitir o relato necessário à publicação caso a célula de saída esteja fora do raio da grade.
+
+Isso decorre do predicado de aviso da t10 e da exigência de uma célula ou relato para publicar a pendência. (`x_2_diff_t10.txt`, `motor_calculo_v2.py:1950-1957` da candidata, `app/escala/utils.py:660-668`, `:692-696`, `app/ponto/janela_he.py:279-280`, `:355-369`). Execução desse contraexemplo e sua incidência na frota [nao verificado].
+
+O diagnóstico verde de A, C, E e F isoladamente não satisfaz o portão de pouso. O princípio bloqueia regressão criada pela volta, dinheiro errado e dúvida pendente. (`CLAUDE.md:162-174`) [nao verificado]
+
+## 6. Pergunta ao Ronald
+
+Ronald, B e D exigem ampliação do !. (`CLAUDE.md:189-192`)  
+Opção 1 — Autoriza mudar o contrato da saída desligada, seus leitores e as agregações Comercial/Partido? Custo de novos REDs, censo e medição de impacto.  
+Opção 2 — Mantém o aval literal e estaciona a t10 sem pouso? Custo de adiar a cura dos casos pendentes. [nao verificado]
+
+---
+
+**Conferência:** referências da cópia lida, com os deslocamentos da t10 identificados quando pertinentes. Hash Git da cópia, inteira, impacto em produção e competências exportadas [nao verificado].
+
+## 18/12 08:24 · sessao 8f61de127069 · - · - · origem=Ronald (tmux)
+
+Entre as linhas 825–923, nenhuma obra de produto comprovadamente livre para construção.
+
+- UI-EDITOR-CAL-L7-TEXTO-FIXO ainda existe em `app/templates/escala/folga_calendario_editar.html:48,131,153`. A L7 exige texto proveniente da fonte do juiz (`app/docs/LEIS-UI.md:77`), envolvendo `app/escala/folgas.py:43` e `app/escala/views.py:330`, ambos no x_2.
+- RECUSA-DO-ADMIN ainda devolve informação incompleta (`app/ponto/services/ausencia.py:573,756`), mas conflita com x_2 e aguarda outras obras (`app/docs/BACKLOG.md:826`).
+- COPIAR-TIPO ainda perde campos (`app/escala/services/cadastro_tipo.py:391`), porém tem zero perdas comprovadas em 11 cópias e está absorvida (`app/docs/BACKLOG.md:828`).
+- PENDENCIA-SEM-JUIZ-3 permanece parcialmente aberta (`app/chamados/services/painel.py:316,333`), dependente de QUARENTENA (`app/docs/BACKLOG.md:919-921`).
+
+**JÁ FEITAS:** TELA-6X1 (`app/templates/escala/wizard_tipo_escala.html:263,482`, `app/escala/views_wizard.py:80,108`); UI-EDITOR-CAL-REPETIR-CONFIRMA (`app/templates/escala/folga_calendario_editar.html:124`, `app/templates/core/_dialogo.html:123`); BUG-PAR-F6-EXPORTADO (`app/ponto/janelas.py:102`, `app/ponto/registro_batida.py:208`, `app/chamados/services/validacao.py:689`); UI-VINCULO-MOSTRA-O-CALENDARIO (`app/colaboradores/views.py:311`, `app/templates/colaboradores/partials/painel_vinculo.html:198`); AUSENCIA-EFEITO-PELO-ESTADO (`app/ponto/services/dia_decidido.py:520`, `app/ponto/views.py:2271,2379,2420`); TERMOMETRO-GRAVA-SEM-TRILHA (`app/colaboradores/services/vinculo.py:1094,1102`).
+
+## 18/12 08:24 · sessao 7565203ddcd0 · - · - · origem=Ronald (tmux)
+
+B é um contrato cadastral expresso. A saída desligada impede a publicação tanto na célula atribuída quanto no relato do motor. `app/ponto/janela_he.py:252-253,284,343-344,368-369` e `app/ponto/tests/test_janela_he_saida.py:377-384`.
+
+O t10 rompe esse contrato ao retirar 120 minutos da HE paga sem publicá-los como pendência. A perda alcança o retrato lavrado, a Gestão de HE e o portão de exportação. `app/ponto/services/espelho.py:746-762,810`, `app/ponto/services/he_pendente_lavrado.py:71,96-115`, `app/folha/porta_export.py:556,717-727`.
+
+Mesmo restaurando a guarda da saída desligada, C pode ocultar pendência quando a cauda excede o raio da grade, mas fica abaixo do teto de saída cadastrado e do teto de jornada longa. O leitor também conserva uma única ponta por sentido, podendo descartar a segunda cauda de um dia com dois pares. `app/escala/utils.py:660-668,692-696`, `app/ponto/turnos.py:73-91`, `app/ponto/janela_he.py:397-410`, diff x_2, `motor_calculo_v2.py:1950-1957`. Execução desses casos adicionais [nao verificado].
+
+## 18/12 08:23 · sessao c9b5b64daf05 · - · - · origem=Ronald (tmux)
+
+- **D permanece vermelho.** O Comercial agrega 480 + 480 na mesma data remunerada, zera a HE individual e recalcula 960 − 480 = 480 min de HE, distribuídos em 120 HE50 e 360 HE100. `app/ponto/motor_calculo_v2.py:3619-3633,3676-3715`, `x_3_r_construtor_t10.md`, teste D mensal.
+- A cura começa no acumulador da base por dia e no limite diário, `app/ponto/motor_calculo_v2.py:3625,3701` (candidata `:3636,:3712`). Com janela vigente e decisão não autorizada, limitar a base herdada ao saldo da jornada ainda disponível. Preservar a autorização, a dobra e os demais dias. Os 480 min excedentes também precisam da testemunha e do recorte correspondente da base para evitar crédito indevido em banco e divergência com o oráculo. `app/ponto/motor_calculo_v2.py:1976-1992,3734-3747`, `app/ponto/calculador/alimentacao.py:169-175`.
+- **Não existe cura integral apenas nos sítios nomeados**, preservando a lei e os contratos atuais. A L-097 manda situar o marco no dia do juiz. A janela trabalha por par e o Comercial recalcula a HE sobre a soma diária. Transferir o marco para a véspera alteraria essa autoridade, enquanto acumular a jornada nos clipadores duplicaria o juiz diário. `app/docs/LEIS.md:117`, `app/ponto/motor_calculo_v2.py:1715-1737,2659-2691,2742-2744,3625,3701`, `CLAUDE.md:11-16,31-32,189-192`.
+- O Partido soma trabalhado integral e dispõe de classificação semanal que pula o limite diário. Uma alteração exclusivamente nas rubricas diárias deixaria esse caminho vivo. `app/ponto/motor_calculo_v2.py:3250-3252,3405-3429,3446-3476`.
+- Col879 tem 1.767 min na sonda, enquanto a fixture tem 1.707 min. A passagem do caso real pelo Comercial permanece [nao verificado]. A fábrica distingue geometria (`tipo_base`) de ciclo, inclusive redirecionando partidos contínuos que cruzam a meia-noite ao `Motor12x36ComEscala`. `x_1_sonda.jsonl:1` conforme x5 fornecido, `app/ponto/motor_calculo_v2.py:3928-3994`.
+
+## 18/12 08:23 · sessao a05110465aa4 · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | proximo: examinar a fila a partir da linha 825 | onde: app/docs/BACKLOG.md:824
+
+**Nenhuma candidata livre entre as linhas 739 e 824.**
+
+- HJ-091-REJEITADA-SOBREVIVE-A-JANELA: defeito potencial persiste. A exclusão por FK ignora o estado da ausência. São 18 colaboradores candidatos, zero sequências provadas. Preservar rejeição exige lei. `app/ponto/services/ausencia.py:1641`, `app/ferias/services.py:742`, `app/docs/BACKLOG.md:743`.
+- CAL09-FILA: chaves sem consumidor de produção e comentário antigo. Impacto de produto [nao verificado]. `app/colaboradores/services/calendario.py:855`, `app/templates/colaboradores/partials/_calendario_grade.html:126`.
+- FRAC5-MINIMO-5 aguarda corte Ronald. `app/docs/BACKLOG.md:799`.
+- RC1-4, RC1-6 e JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO cruzam arquivos em voo, conforme x_2 e `app/docs/BACKLOG.md:801`, `app/docs/BACKLOG.md:803`, `app/docs/BACKLOG.md:784`.
+
+**JA FEITAS:** LEI-DESLIGADO-NAO-TRAVA (`app/folha/export.py:1341`); RC1-3-FRACAO-14, texto (`app/templates/ferias/agendar.html:10`); LANCAR-AUSENCIA-AFASTA-DESLIGADO (`app/ponto/views.py:2610`, `app/ponto/views.py:2637`, `app/colaboradores/services/colaborador.py:67`); O-OUTBOX (`app/ponto/portas/celula.py:1499`, `app/chamados/reconciliador.py:1545`, `app/config/crons.py:429`); CONTRATO-20-LASTRO-E-ORFAS (`app/config/crons.py:781`, `app/config/crons.py:1662`).
+
+PARIDADE-ABSOLVIDAS-168 tem comando de devolução pela porta (`app/chamados/management/commands/bug_par_103.py:53`, `app/chamados/management/commands/bug_par_103.py:106`). A execução efetiva do passivo permanece [nao verificado].
 
 ## 18/12 08:19 · sessao 3ef99ca23570 · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -976,353 +1388,4 @@ Compilação, `diff --check` e verificação isolada dos mutantes passaram. A ex
 
 Código de produção intacto. Sem commit. [nao verificado]
 
-## 18/12 06:07 · sessao 0dcc5cfe2aca · - · - · origem=Ronald (tmux)
-
-A sonda pode registrar o retorno efetivo das funções por `sys.settrace`, inclusive o RAMO2 (b) pela linha de retorno `app/ponto/janela_he.py:191`.
-
-- Janela e vigência: `app/ponto/motor_calculo_v2.py:1543-1567`.
-- Decisões efetivamente carregadas: `app/ponto/motor_calculo_v2.py:1569-1593`.
-- Distâncias e julgamento L-084 por par e por dia: `app/ponto/motor_calculo_v2.py:1746-1813`.
-- Saída efetiva e base da HE: `app/ponto/motor_calculo_v2.py:1927-1948`.
-- Feriado, dobra e exceção de bloqueio sem previsto: `app/ponto/motor_calculo_v2.py:1017-1037,1643-1654`.
-- Dono do pareador e dono publicado pelo cálculo: `app/ponto/motor_calculo_v2.py:970-997,2656-2691,2742-2745`.
-
-Capturar cada instância do motor é necessário porque a autoridade usa várias fatias e devolve a última instância. `app/ponto/services/espelho.py:1212-1247`.
-
-A execução contra a sombra permanece [nao verificado].
-
-## 18/12 06:07 · sessao 1eee033a56f6 · - · - · origem=Ronald (tmux)
-
-- `turnos_do_colab(colab, dia, dia + timedelta(days=1))` retorna os turnos julgados no histórico, inclusive seus donos e PKs. `app/ponto/turnos.py:1840-1855,3116-3219`.
-- O pareamento efetivamente usado pelo motor pode ser capturado no retorno de `MotorBase._turnos_do_juiz` em cada fatia. `app/ponto/motor_calculo_v2.py:970-985,2599-2603`.
-- `escala_vigente(colab, dia)` resolve o vínculo, permitindo chamar `esc.marcos_do_dia(dia)`. `app/escala/servico_jornada.py:15-60`, `app/escala/models.py:1237-1272`.
-- O ramo 2(b) pode ser observado no retorno da linha 191 de `saida_efetiva` por tracing, preservando a lógica original. `app/ponto/janela_he.py:183-191`.
-- A porta `--rodar` executa o script dentro do shell Django e do schema `juliani`, sem montar `/sombra_stamp` nem fornecer os argumentos usados por x3. `bin/sombra.sh:182-192,618-628`.
-
-Ocorrências efetivas em produção e execução do script [nao verificado].
-
-## 18/12 06:07 · sessao 2ccc7ab940ec · - · - · origem=Ronald (tmux)
-
-- Use `janela_fechamento(mes, 2026, colab.empresa)` e `autoridade_do_periodo(colab, ini, fim, competencia=(2026, mes))`; a segunda função monta e apura todas as fatias reais. `app/ponto/janelas.py:66-69`; `app/ponto/services/espelho.py:1021-1244`.
-- Instrumente durante a execução, pois `Autoridade.motor` contém somente o motor da última fatia. `app/ponto/services/espelho.py:1240-1244`.
-- Para reproduzir exatamente a lavratura do x3, utilize `recalcular_fechamento_mes` com `colaborador_ids`, `somente_leitura=True` e a interceptação de persistência fornecida no anexo. `app/ponto/services/fechamento.py:627-651,720-727,1417-1515`.
-- Examine todos os dias da competência 11 do col155, confrontando os minutos de HE lavrados em memória. A data específica permanece [nao verificado].
-- `turnos_do_colab` consulta o histórico, alimenta e chama o pareador real, retornando `data_turno` e as batidas associadas. `app/ponto/turnos.py:1840-1938,3116-3202`.
-- O runner solicitado executa o script dentro do Django já inicializado, via `exec(open(...).read())`. O script deve chamar sua função principal diretamente, sem exigir os argumentos do x3. `bin/sombra.sh:618-628`.
-
-## 18/12 06:05 · sessao f0f801c5d2b8 · MOTOR-LE-O-TURNO · leitura · origem=Code
-
-RESUMO: 4.266,97 min de HE nova em dias identificados, mais 432 min agregados do col155; causa individual [nao verificado] | proximo: Ronald, se confirmada a HE automática, autoriza o `!` do motor para cumprir o aval ou retira esses casos do escopo? | onde: app/ponto/motor_calculo_v2.py:1927-1948, app/docs/CORTES.md:707
-
-A cópia está no diretório do hash solicitado. A identidade Git da árvore permanece [nao verificado], pois a cópia veio sem `.git`.
-
-## 1. Tabela de impacto
-
-Minutos incrementais, conforme x_2 e x_3. A assinatura do excedente de jornada é compatível com os escritores de HE em `app/ponto/motor_calculo_v2.py:3158-3165,3708-3714`.
-
-| Colab | Dia | Rubrica | Min | Causa | Arquivo:linha | Dono do dia muda? |
-|---|---|---|---:|---|---|---|
-| col879 | 16/10 | HE50 / HE100 | 120 + 627 | (1–5) [nao verificado] | motor_calculo_v2.py:1749,1813,1928-1938 | Possível 17→16 [nao verificado] |
-| col924 | 21/09 | HE50 / HE100 | 120 + 665,90 | (1–5) [nao verificado] | motor_calculo_v2.py:1749,1813,1928-1938 | [nao verificado] |
-| col934 | 16/10 | HE50 / HE100 | 120 + 537,61 | (1–5) [nao verificado] | motor_calculo_v2.py:1749,1813,1928-1938 | Possível absorção de batida de 17/10 [nao verificado] |
-| col988 | 16/10 | HE100 | 136,14 | (1–5) [nao verificado] | motor_calculo_v2.py:1749,1928-1938 | [nao verificado] |
-| col988 | 29/10 | HE50 / HE100 | 23,51 + 620,81 | (1–5) [nao verificado] | motor_calculo_v2.py:1749,1928-1938 | [nao verificado] |
-| col129 | 02/11 | HE100 | 432 | (5) provável dobra de feriado [nao verificado] | motor_calculo_v2.py:1017-1037,1994-2016 | [nao verificado] |
-| col129 | 08/11 | HE100 | 432 | (5) provável dobra de feriado [nao verificado] | motor_calculo_v2.py:1017-1037,1994-2016 | Novo par, hipótese [nao verificado] |
-| col129 | 15/11 | HE100 | 432 | (5) provável dobra de feriado [nao verificado] | motor_calculo_v2.py:1017-1037,1994-2016 | Novo par, hipótese [nao verificado] |
-| col155 | Comp. 11, dia [nao verificado] | HE100 | ≈432 | (5) provável dobra de feriado [nao verificado] | motor_calculo_v2.py:1017-1037,1994-2016 | [nao verificado] |
-
-As referências abreviadas da tabela pertencem a `app/ponto/`. Os deltas estão em `x_2_deltas_he.json`, objetos 5–6, 10–11, 15–16, 28, 42, 46, 50 e 54–55, e em `x_3_resumo.txt:15`.
-
-## 2. Como distinguir as cinco causas
-
-| Causa | Condição que comprovaria a classificação | Código |
-|---|---|---|
-| 1. Janela desligada | Janela geral inativa, vigência ausente/posterior ao dia ou janela de saída desligada | `motor_calculo_v2.py:1562-1567,1928-1929` |
-| 2. L-084 | **Ambas** as pontas distantes mais de 180 min dos marcos, no par ou no conjunto de turnos do dia | `motor_calculo_v2.py:1746-1758,1786-1813,2184-2202` |
-| 3. RAMO2 (b) | Marco de saída anterior à virada e batida de saída na madrugada seguinte. A função devolve a saída crua | `app/ponto/janela_he.py:183-191` |
-| 4. Decisão autorizada | Decisão vigente carregada para o colaborador e dia, com estado `autorizado` | `motor_calculo_v2.py:1585-1590,1837,1881-1882,1933-1934` |
-| 5. Outra | Dobra de feriado, HE declarada na escala, ausência de marco ou folga | `motor_calculo_v2.py:1017-1037,1713-1733,1830-1837,1936-1938` |
-
-Há uma diferença relevante dentro do RAMO2. No turno que cruza a meia-noite, o motor pode preservar o trabalhado integral e limitar a base da HE ao marco. No ramo de saída na madrugada de turno que não cruza, a função devolve a batida com `fora=0`, e a base recebe a saída integral. `app/ponto/motor_calculo_v2.py:1936-1948`; `app/ponto/janela_he.py:183-191`.
-
-Os anexos não contêm os insumos necessários para escolher uma única dessas causas por dia [nao verificado].
-
-## 3. Conferência dos pontos do laudo
-
-**Col879 — 16/10, 1.767 min**
-
-- O aumento é exatamente 1.287 min, equivalente a 21h27. O total passa a 29h27. `x_2_deltas_he.json:38-49`.
-- A guarda de 26h limita cada fecho individual. O DiaPago acumula os minutos dos períodos. Assim, 1.767 min numa linha diária podem resultar de mais de um par. `app/ponto/turnos.py:383-387,1473-1484`; `app/ponto/services/dia_pago.py:202`.
-- Se a entrada citada no laudo for efetivamente de 17/10 às 08h, com saída em 18/10 às 05h27, o juiz do turno atribuiria esse par a 17/10. Contudo, o motor possui também a herança do dia anterior para períodos separados por até seis horas. É necessário confrontar os dois donos. `app/ponto/turnos.py:285-309`; `app/ponto/motor_calculo_v2.py:2663-2691`.
-
-**Conclusão:** composição dos 1.767 min e eventual violação da L-085 [nao verificado].
-
-**Col934 — 17/10**
-
-A linha desapareceu integralmente, com as nove rubricas anteriormente zeradas. A absorção de um órfão pelo fechamento do turno anterior é possível pelo O68b. A transferência de uma jornada efetiva permanece [nao verificado]. `x_2_deltas_he.json:206-313`; `app/ponto/turnos.py:1074-1084`.
-
-**Col129 — 08/11**
-
-O teste desta obra reproduz precisamente a dobra de 432 min, derivada de 492 − 60, com janela ativa e sem decisão vigente. A hipótese de feriado explica a assinatura observada. `app/ponto/tests/test_teto_vira_aviso.py:401-411,469,503-520`.
-
-A existência de feriado aplicável em 08/11 depende do cadastro e do município do vínculo daquele dia [nao verificado]. `app/core/feriados.py:57-83,135-167`.
-
-## 4. Consultas exatas pendentes
-
-Executar sobre os mesmos dados congelados da sonda, nas duas versões.
-
-**Janela, decisões, células e vínculos.** `app/colaboradores/models.py:40-119`; `app/ponto/models.py:1301-1398`; `app/escala/models.py:999-1028,1237-1272,1820-1840`.
-
-```python
-from datetime import date
-from colaboradores.models import Empresa
-from ponto.models import DecisaoHE
-from escala.models import CelulaDia, EscalaColaborador
-
-ids = [879, 924, 934, 988, 129, 155]
-lo, hi = date(2026, 9, 21), date(2026, 11, 20)
-
-Empresa.objects.filter(pk__in=[2, 3]).values(
-    'pk', 'janela_he_ativa', 'janela_he_desde',
-    'janela_he_saida_ativa', 'janela_he_piso_min',
-    'janela_he_teto_min', 'janela_he_saida_teto_min'
-)
-
-DecisaoHE.objects.filter(
-    colaborador_id__in=ids, data__range=(lo, hi)
-).values(
-    'colaborador_id', 'data', 'estado', 'origem',
-    'minutos_na_decisao', 'revogada_em', 'decidida_em'
-)
-
-CelulaDia.objects.filter(
-    colaborador_id__in=ids, data__range=(lo, hi)
-).values(
-    'colaborador_id', 'data', 'trabalha',
-    'escala_geradora_id', 'dna', 'ata'
-)
-
-EscalaColaborador.objects.filter(
-    colaborador_id__in=ids
-).values(
-    'pk', 'colaborador_id', 'data_inicio', 'data_fim',
-    'tipo_escala_id', 'posto_id', 'trabalha_em_feriado'
-)
-```
-
-**Pareamento e dono L-085.** Comparar as mesmas PKs das pontas e seus respectivos `data_turno`. Pontas diferentes ou turno anteriormente aberto agora fechado identificam pareamento novo. `app/ponto/turnos.py:312-324,1840-1855,2968-3000`.
-
-```python
-from ponto.turnos import batidas_apuraveis, turnos_do_colab
-
-for cid in ids:
-    print(cid, list(batidas_apuraveis(None).filter(
-        colaborador_id=cid
-    ).order_by('timestamp', 'pk').values(
-        'pk', 'timestamp', 'tipo', 'is_intervalo', 'escala_id'
-    )))
-
-    print([
-        (t.data_turno, getattr(t.entrada, 'pk', None),
-         getattr(t.saida, 'pk', None), t.aberto)
-        for t in turnos_do_colab(cid, lo, hi)
-    ])
-```
-
-**Feriados e dia exato do col155.** Comparar `horas_extras_100_feriado` com `horas_extras_100`, multiplicando as diferenças por 60. `app/core/feriados.py:135-167`; `app/ponto/models.py:320-342`.
-
-```python
-from core.feriados import feriados_do_colab
-from ponto.models import DiaPago
-
-for cid in (129, 155):
-    print(cid, feriados_do_colab(cid, lo, hi))
-
-DiaPago.objects.filter(
-    colaborador_id__in=[129, 155], ano=2026,
-    mes=11, tipo='dia', versao='motor'
-).order_by('colaborador_id', 'data').values(
-    'colaborador_id', 'data',
-    'horas_extras_50', 'horas_extras_100',
-    'horas_extras_100_feriado', 'horas_trabalhadas'
-)
-```
-
-A medição conclusiva deve reproduzir `autoridade_do_periodo` para cada competência, registrar o ramo efetivamente executado de `_janela_do_dia` e `_saida_efetiva` em cada fatia, e confrontar `resultado.dia_da_jornada` com o dono do pareador. `app/ponto/services/espelho.py:1021-1244`; `app/ponto/motor_calculo_v2.py:3011-3013`.
-
-## 5. Minutos por causa
-
-| Causa | Minutos comprovadamente atribuídos |
-|---|---:|
-| 1. Janela desligada | [nao verificado] |
-| 2. L-084 | [nao verificado] |
-| 3. RAMO2 (b) | [nao verificado] |
-| 4. Decisão autorizada | [nao verificado] |
-| 5. Outra | 1.728 prováveis de dobra [nao verificado] |
-
-Balanço dos anexos `x_2_deltas_he.json` e `x_3_resumo.txt:7-15`.
-
-- **Empresa 2:** +2.970,97 min de HE, incluindo o aumento de 16/10 do col988. Há redução adicional de 75,43 min em 17/10.
-- **Empresa 3:** +1.728 min informados, incluindo os 432 min agregados do col155.
-- **Total positivo informado:** aproximadamente 4.698,97 min.
-- **Impacto líquido:** aproximadamente 4.623,54 min.
-
-**PAREI: ! MOTOR-LE-O-TURNO.** A atribuição causal desses minutos permanece pendente. O aval exige que a jornada longa vire aviso para conferência e veda HE automática. `app/docs/CORTES.md:707`; `app/docs/LEIS.md:117`.
-
-## 18/12 06:03 · sessao e7b9292a8c36 · - · - · origem=Ronald (tmux)
-
-- **col129, 02/11, 08/11 e 15/11 — 432 min de HE100 por dia.** Hipótese (5), dobra de feriado [nao verificado]. A fixture reproduz exatamente 492 − 60 = 432 min sem decisão de HE, com as pontas pendentes (`app/ponto/tests/test_teto_vira_aviso.py:401-411,469,503-520`).
-- **col155 — 432 min de HE100 na competência 11.** Hipótese (5), provavelmente 15/11 [nao verificado]. A fixture inclui essa data (`app/ponto/tests/test_teto_vira_aviso.py:21-25`), mas x_3 informa somente o agregado.
-- **08/11** pode constar como feriado aplicável ao município do vínculo naquele dia [nao verificado]. O juiz consulta feriados nacionais, estaduais e municipais (`app/core/feriados.py:57-83,135-167`).
-- O código comprova a possibilidade de pareamento novo preservando o dia original nos domingos (`app/ponto/tests/test_teto_vira_aviso.py:478-486`). As batidas reais permanecem [nao verificado].
-
-Consulta exata para executar nas duas sombras, conforme `app/ponto/models.py:320-342`:
-
-```python
-DiaPago.objects.filter(
-    colaborador_id__in=[129, 155], ano=2026, mes=11,
-    tipo='dia', versao='motor'
-).order_by('colaborador_id', 'data').values(
-    'colaborador_id', 'data', 'horas_extras_50',
-    'horas_extras_100', 'horas_extras_100_feriado',
-    'horas_trabalhadas', 'horas_intra_indenizada'
-)
-```
-
-Cadastro efetivamente aplicável, conforme `app/core/feriados.py:135-167`:
-
-```python
-from datetime import date
-from core.feriados import feriados_do_colab
-
-for cid in (129, 155):
-    print(cid, feriados_do_colab(
-        cid, date(2026, 10, 21), date(2026, 11, 20)
-    ))
-```
-
-**Total provável da causa (5)** — 1.728 min. A atribuição definitiva depende das consultas [nao verificado].
-
-## 18/12 06:03 · sessao c335d989653b · - · - · origem=Ronald (tmux)
-
-- Janela da empresa e vigência consultadas em `app/colaboradores/models.py:40-119` e `app/ponto/motor_calculo_v2.py:1545-1567`. Configuração efetiva das empresas 2 e 3 [nao verificado].
-- Decisão por colaborador e dia, incluindo estado, vigência e revogação, consultada em `app/ponto/models.py:1301-1398` e `app/ponto/motor_calculo_v2.py:1569-1592`. Autorizações efetivas [nao verificado].
-- Consulta dos insumos e reprodução real da competência via `autoridade_do_periodo`, com rastreamento dos caminhos executados em cada fatia, encaminhada ao agente principal. `app/ponto/services/espelho.py:1021-1244`.
-- Deltas positivos dos anexos somam 4.698,9673472 minutos de HE, incluindo os 432 minutos de col155 cujo dia [nao verificado]. A atribuição causal individual depende dos insumos da mesma sombra da sonda.
-
-## 18/12 06:02 · sessao 10f9a28f4124 · - · - · origem=Ronald (tmux)
-
-- A L-085 é aplicada por `_data_do_turno` e `_mk`. A atribuição à véspera depende de escala noturna, horário da entrada, saída dentro do envelope e ocupação da véspera. `app/ponto/turnos.py:285-324`, `:1273-1284`.
-- Os três fechos limitam cada par a 26 horas. Os 1.767 minutos do col879 excedem esse limite em 207 minutos. A composição dos períodos permanece [nao verificado]. `app/ponto/turnos.py:383-387`, `:1080-1084`, `:1163-1168`, `:1425-1430`.
-- Se o par citado no laudo realmente começa em 17/10 às 08:00 e acaba em 18/10 às 05:27, o juiz atribui o par a 17/10, pois a saída supera o envelope da véspera, de duração máxima inferior a 28 horas. A correspondência com as batidas da sombra permanece [nao verificado]. `app/ponto/turnos.py:85-89`, `:229-231`, `:285-309`.
-- Col934 em 17/10 tem nove rubricas zeradas antes e ausentes depois no anexo x_2. A absorção de um órfão pelo fechamento de 16/10 é possível, mas essa causa permanece [nao verificado]. `app/ponto/turnos.py:1074-1084`.
-- Para todos os dias com HE nova, a identificação de mudança de dono ou pareamento novo permanece [nao verificado]. As fixtures de col129/155 ilustram novos pares noturnos com dono no início, mas usam dados criados pelo teste. `app/ponto/tests/test_teto_vira_aviso.py:15-25`, `:393-453`, `:478-486`.
-
-Consulta de comparação, a executar nas duas versões sobre a mesma sombra, conforme `app/ponto/turnos.py:1840-1855`, `:2968-3000`, `:3134-3141`, `:3195-3207`:
-
-```python
-from datetime import date
-from ponto.turnos import turnos_do_colab, batidas_apuraveis
-
-for cid in (129, 155, 879, 924, 934, 988):
-    print(list(
-        batidas_apuraveis(None).filter(colaborador_id=cid)
-        .order_by("timestamp", "pk")
-        .values("pk", "timestamp", "tipo", "is_intervalo",
-                "criado_em", "escala_id")
-    ))
-    print(cid, [
-        (t.data_turno, getattr(t.entrada, "pk", None),
-         getattr(t.saida, "pk", None), t.aberto,
-         [b.pk for b in t.batidas])
-        for t in turnos_do_colab(cid, date(2026, 9, 19),
-                                date(2026, 11, 17))
-    ])
-```
-
-Mesmas PKs das duas pontas com outro `data_turno` identificam mudança de dono. Bordas diferentes ou fechamento de turno anteriormente aberto identificam pareamento novo. Para medir exatamente o DIFF financeiro, capturar também os pares retornados durante a mesma apuração mensal dos anexos. `app/ponto/turnos.py:312-324`, `:1502-1520`.
-
-## 18/12 05:49 · sessao d5c7bbc25bfc · O122-ETAPA-2 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 10 | proximo: smoke de clique e pouso | onde: app/docs/BACKLOG.md:1913
-
-## BLOQUEIO — 0
-
-**O B novo está curado.** Recorte e `tipos_de_pessoas` passaram a consumir o mesmo conjunto `ids_encontrados`. `app/escala/views.py:224-235`
-
-### 1. As três leituras
-
-O teste novo protege os seguintes resultados: [nao verificado]
-
-| Consulta | Contador e total JSON | Painel automático | Destaque |
-|---|---:|---|---|
-| `joao` | 1 | João | Sim |
-| `joao O122-F` | 1 | João | Sim |
-| `O122-F` | 2 | Fechado | Sim |
-
-`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:356-386`
-
-Lista e fragmento compartilham o contador e a construção do painel. O JSON consome o mesmo recorte. `app/escala/views.py:275-285,318-319,358-368`
-
-**Ainda existem dois predicados de casamento de pessoa.** O `cfiltro` compara nome em maiúsculas ou CPF. O outro predicado compara termos com acentos removidos. Ambos alimentam `ids_encontrados`, eliminando a divergência entre os consumidores que causava o bloqueio. `app/core/filtro.py:200-205` · `app/escala/views.py:224-235`
-
-### 2. Decisão sobre termos distribuídos
-
-**Nenhuma contradição demonstrada com o aval ou com os testes existentes.** O aval exige destaque e painel quando a pessoa é encontrada. Os testes de busca por escala admitem painel fechado até o clique. `app/docs/PROMPTS.md:1524` · `app/escala/tests/test_o122_etapa2_clique.py:211-225`
-
-Contraexemplo de fronteira, usando a filha `O122-F`, denominada `Plantão Lago`, com uma pessoa chamada Ivo Lago e outra chamada Bruna Souza:
-
-- `q=lago O122-F` casa integralmente com a linha.
-- Ambas as pessoas permanecem no recorte, com contador 2, destaque e painel automático fechado.
-
-Resultado deduzido de `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:123,388-399` · `app/core/templatetags/hasner_filters.py:106-109` · `app/escala/views.py:223-235,280-285`.
-
-Esse caso evidencia a semântica escolhida pelo construtor. Uma exigência de abertura automática também nessa sobreposição específica [nao verificado].
-
-### 3. Regressões
-
-| Item | Parecer | Evidência |
-|---|---|---|
-| Consultas | Tetos preservados: lista 7, fragmento 7, DP 8, JSON 5, JSON textual 6. | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:783-865` |
-| Hora numérica | Porta exclusiva de início preservada. | `app/escala/views.py:169-171,206-208` |
-| `so_em_uso` | Preservado, inclusive raiz com uso somente em filha. | `app/escala/views.py:258-262` |
-| Contador de filhos | Continua contando todos os descendentes cadastrados. | `app/escala/views.py:258-261` |
-| CPF | Casamento original preservado, compartilhado pelas três leituras. | `app/escala/views.py:224,275,360` · `app/core/filtro.py:200-205` |
-
-A equivalência do recorte anterior também é demonstrável. Cada colaborador fornece uma única linha de população. Quando a escala casa sozinha, essa linha permanece. Nos demais casos, conserva-se a união dos casamentos anteriores. `app/escala/views.py:185-195,223-235` · `x_1_delta_c13.patch`
-
-### 4. Mutante `m20_termos.patch`
-
-**A propriedade de casamento por todos os termos permanece guardada.**
-
-- Termos separados, ordem invertida e acentos têm cobertura. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:558-572`
-- Termos ausentes têm cobertura pelo oráculo textual. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:643-677`
-- O caso `joao O122-F` derruba, por dedução, tanto a remoção do casamento distribuído quanto a troca de `all` por `any`. `app/escala/views.py:218-235` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:365-386`
-
-A propriedade exata do patch antigo e a morte de um substituto executado [nao verificado].
-
-## FILA — 10
-
-Saldo herdado, contando os nove itens anteriores e o encaminhamento adicional decidido no laço. Nenhum novo item demonstrado nesta volta. `x_3_verif_c12.md:1` · `x_2_decisao_laco_c12.md:38-40` · `app/escala/views.py:224-235`
-
-## Evidência de execução
-
-- Candidata informada: 85 testes verdes. RED: quatro falhas no teste novo. `x_9_red.txt:1-6` [nao verificado]
-- Reexecução independente, smoke de clique, identidade criptográfica do hash e incidência em produção [nao verificado].
-
-**Parecer: c13 liberada para o smoke exigido pelo aval.** `app/docs/BACKLOG.md:1913`
-
-## 18/12 05:44 · sessao ca0e67e27ee7 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-bw7 entregue em [app/r.md](/home/ronald/wt-codex-selos-lentos-censo-300-053857/app/r.md).
-
-- Cura com `--file`, preservando os logs RO (`bin/suite_impacto_host.sh:193-213,321-337`).
-- RED acrescentado antes da cura (`bin/tests/test_suite_impacto_host_mundo.sh:406-410`).
-- Mutante bw7 para o Code: substituir `--file` por `--ro-bind-data` na linha 197 da porta.
-
-Sintaxe, `diff --check` e sondas sintéticas passaram (`app/r.md:22-24`).
-
-Suite integral, RED e mutantes reais **[nao verificado]**, conforme os limites do construtor (`app/r.md:25`). Sem commit.
-
-_4112 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4121 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
