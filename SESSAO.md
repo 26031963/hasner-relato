@@ -6,10 +6,19 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 03:10:53.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (10.4 MB). Acoes na janela: **465**.
+**Medido em 18/12/2026 03:14:06.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (10.6 MB). Acoes na janela: **474**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:12:22 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 03:12:20 | Bash |  | `cd /home/ronald/saas-hasner; ls logs/DESLIGADO-PORTA-DO-CHAMADO/recorte_k12/ logs/DESLIGADO-PORTA-DO-CHAMADO/verif_k12/ \| head -30; ps -eo pid,args \| grep -c "DESLIGADO-PORTA-DO-CHAMADO/.*_k12/lanca.sh"` |
+| 03:12:18 | Bash | Build verif_k12, launch cadeia k12, record | `cd /home/ronald/saas-hasner; O=logs/DESLIGADO-PORTA-DO-CHAMADO; V=$O/verif_k12; W=/home/ronald/wt-codex-desligado-porta-do-chamado-030250; git -C $W diff --stat $(git merge-base HEAD $(git -C $W rev-parse HEAD)) HEAD > $V/x_1_produto_stat.txt; cp $O/verif_k11/r.md $V/x_2_laudo_k11.md; cp $O/construtor_k12/r_entrega.md $V/x_3_entrega_k12.md; git -C $W diff HEAD~2 HEAD > $V/x_4_delta_k12.patch; cp $ ...` |
+| 03:12:05 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/DESLIGADO-PORTA-DO-CHAMADO; grep -m1 '^cd .*N="' $O/recorte_k11/lanca.sh \| sed 's/.*N="\([^"]*\)".*/\1/'; head -c 1500 $O/verif_k11/q.md` |
+| 03:12:01 | Bash | Commit k12, build recorte with mutants | `cd /home/ronald/saas-hasner; O=logs/DESLIGADO-PORTA-DO-CHAMADO; W=/home/ronald/wt-codex-desligado-porta-do-chamado-030250; M=/tmp/claude-1001/s/831112477667/scratchpad; L='LEI-AKITA: origem=app/chamados/services/disputa_emissao.py (emissao e repasse), testemunha=identidades_vivas da propria emissao (pergunta viva de fato), RED=app/chamados/tests/test_desligado_porta_do_chamado.py (repasse de dois  ...` |
+| 03:11:50 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/DESLIGADO-PORTA-DO-CHAMADO; W=/home/ronald/wt-codex-desligado-porta-do-chamado-030250; mv $W/app/r.md $O/construtor_k12/r_entrega.md; ls $O/recorte_k11 \| head; ls $O/recorte_k11/mutantes \| wc -l; ls $O/verif_k11; grep -o 'cadeia.sh[^;]*' $O/*.sh 2>/dev/null \| tail -2; grep -h "cadeia.sh DESLIGADO" ~/.bash_history 2>/dev/null \| tail -1; cat /tmp/claude-1001/s ...` |
+| 03:11:45 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-desligado-porta-do-chamado-030250; D=logs/DESLIGADO-PORTA-DO-CHAMADO/construtor_k12; ls $W/app/r.md 2>/dev/null; wc -c $D/r.md; head -c 1500 $D/r.md; git -C $W log --oneline -3; git -C $W status --short \| head` |
+| 03:11:00 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 03:10:57 | Bash | Add lei line to RELATO top, record | `cd /home/ronald/saas-hasner; python3 - <<'P' p='app/docs/RELATO.md' t=open(p,encoding='utf-8').read() i=t.index('\n')+1 l=("lei: FOLHA-ESTRATIFICA-1712-1845 \| espera Ronald -- (18/12 03:11, LACO (c) le_estrat_5 + estrat_6) R4: 17 FN historicos (10=13, 12=4); R5: 10 com 14 FN e 0 recuperado, 12 zerou porque a base nao se reproduz: a R4 rodou na sombra de 17/12 e a sombra foi refeita COMPLETA em 18 ...` |
 | 03:10:48 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 1,12p app/docs/RELATO.md \| cut -c1-260` |
 | 03:10:44 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/FOLHA-ESTRATIFICA-1712-1845; tail -3 $O/estrat_4_sombra/ensaio.txt \| cut -c1-300; echo ---; tail -3 $O/estrat_5_sombra/ensaio.txt \| cut -c1-300` |
 | 03:10:40 | Bash |  | `cd /home/ronald/saas-hasner; head -c 3000 logs/FOLHA-ESTRATIFICA-1712-1845/estrat_6/r.md; grep -c roteiro_estrat6 logs/FOLHA-ESTRATIFICA-1712-1845/estrat_6/r.md` |
