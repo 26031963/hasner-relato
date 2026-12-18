@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 02:47** · publicado em **18/12/2026 02:47** (UTC-3)
+> Ultima resposta processada: **18/12/2026 02:52** · publicado em **18/12/2026 02:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 02:52 · sessao 83d49f4def56 · O317 · construtor · origem=Code
+
+**O317 b8 — construída.**
+
+As três asserções agora exigem o instante injetado `instante(VIRADA, 12)`. Alterações restritas a `app/chamados/tests/test_dia_batida_c1.py:114`, `:146` e `:368`.
+
+Verificação local:
+
+- Antes da cura, 3 FAIL por ausência de `agora`.
+- Após a cura, 19 testes passaram. [nao verificado]
+- **Mutante em memória:** retirar `agora=agora` de `app/chamados/services/passivo_validado.py:548` provocou os três FAIL nas asserções corrigidas.
+
+Certificação pelo Code e Opus pendente [nao verificado].
+
+Commit pendente pela proibição expressa no brief. Mensagem para o responsável: [nao verificado]
+
+```text
+O317 b8: alinhar testes ao relógio injetado [nao verificado]
+
+OBRA: O317
+LEI-AKITA: padrao=juiz unico; origem=app/chamados/services/passivo_validado.py:548; RED=app/chamados/tests/test_dia_batida_c1.py:114,146,368
+```
 
 ## 18/12 02:47 · sessao c4bfd5fcc432 · O122-ETAPA-2 · construtor · origem=Code
 
@@ -2044,61 +2067,4 @@ DECISOES:
 
 perguntas de lei: 0
 
-## 18/12 01:21 · sessao b7ba04719089 · B3-SOLTA-INSTAVEL · censo · origem=Code
-
-RESUMO: achado | proximo: construtor opus | onde: bin/tests/test_b3_solta_sozinho.sh:1698–1701
-
-## CENSO FECHADO
-
-leitores:
-
-- bin/disjuntor.py:375–395 (`_com_estado` lê o JSON sob trava exclusiva).
-- bin/disjuntor.py:419–431 (`ler_estado` lê e valida o JSON).
-- bin/disjuntor.py:725,1864,4745 (chamadores diretos de `ler_estado`, para B1, pré-varredura B3 e contadores).
-- bin/disjuntor.py:2143,2163,2184 (leitores da decisão B3, passando pelo escritor transacional).
-- bin/tests/test_b3_solta_sozinho.sh:812,824,1087,1185–1189,1311,1324,1373 (leituras diretas do estado pelas fixtures).
-- bin/tests/test_b3_solta_sozinho.sh:1698–1721 (`_norm` canonicaliza mensagem de exceção e caminhos de `#W`).
-- bin/tests/test_b3_solta_sozinho.sh:1753–1763 (coleta stderr, trecho novo da trilha, rc e rastro da porta).
-- bin/tests/test_b3_solta_sozinho.sh:1784–1835 (`_compara` lê controle e mutante, confrontando crash, mensagem, três funções internas, `#W` e eventos esperados).
-
-escritores:
-
-- bin/disjuntor.py:140,375–386 (caminho do estado, criação do diretório e abertura de `.lock`, com aquisição de `flock`).
-- bin/disjuntor.py:396–418 (`_com_estado` executa a decisão, cria `.disjuntor_estado.*` por `mkstemp`, grava JSON, publica por `os.replace`, trata falha, entrega recibo e fecha a trava).
-- bin/disjuntor.py:721,1720,1795,2037,2042,2304,2947,4293 (todos os chamadores de `_com_estado`, respectivamente B1, triagem, nascimento da triagem, duas transações B3, rearme, B4 e polling).
-- bin/tests/test_b3_solta_sozinho.sh:58–69 (esqueleto e reconstrução da árvore de cada caso).
-- bin/tests/test_b3_solta_sozinho.sh:442–444,548–550,718,721,724 (retirada e restituição da escrita em `logs/sessao`).
-- bin/tests/test_b3_solta_sozinho.sh:691–699,762–769 (permissões dos arquivos `meta.json`).
-- bin/tests/test_b3_solta_sozinho.sh:508,555,583,745 (injeções por ocupação de trava do estado, RELATO e sombra).
-- bin/tests/test_b3_solta_sozinho.sh:706–709,731–735,743,791–795,832–835,964–970,1192,1386–1419 (adulterações deliberadas do JSON do estado).
-- bin/tests/test_b3_solta_sozinho.sh:1273–1281,1294–1301 (falsos PreToolUse que escrevem estado, autoria ou simulam efeito de outra chamada).
-- bin/tests/test_b3_solta_sozinho.sh:401–408,425–433,815–824 (fixtures de Git ausente e executável inválido).
-- bin/tests/test_b3_solta_sozinho.sh:481–495 (substitui `subprocess.run` por injeção de `ENOMEM` para argv contendo Git).
-- bin/tests/test_b3_solta_sozinho.sh:566–570,843–858,1120–1138,2228–2230 (shims de `ps`, Git intercalado, subprocesso intercalado e Git retornando 124).
-- bin/tests/test_b3_solta_sozinho.sh:1648–1695 (instrumentação das exceções, auditoria das tentativas de escrita e retornos de subprocessos).
-- bin/tests/test_b3_solta_sozinho.sh:1710–1740,1763 (publicação do rastro, `END` e registro das chamadas).
-- bin/tests/test_b3_solta_sozinho.sh:1844–1865,1889 (cópias dos controles e mutantes, substituição da âncora e armazenamento do rastro de referência).
-
-DECISOES:
-
-- 1. **Causa imediata provada.** A chamada 4 é o `_commit` do passo 3, após `_armada` executar PreToolUse e merge, e após o rearme. O próprio caso retira a escrita do diretório imediatamente antes dessa chamada. O `.lock` existente pode ser aberto, mas a criação do temporário do estado recebe `EACCES`. É a falha que a fixture pretende provocar. bin/tests/test_b3_solta_sozinho.sh:136–138,684–686,714–719; bin/disjuntor.py:377–399.
-
-- 2. **O controle também teve o crash.** Para chegar à mensagem registrada no anexo, `_compara` precisou encontrar na chamada correspondente do controle exatamente o mesmo campo `crash`. A divergência apareceu na comparação seguinte, do ponto da exceção incluindo `#W`. Os dois mutantes compartilham o controle previamente gravado. bin/tests/test_b3_solta_sozinho.sh:1816–1831,1861–1865; x_3_falha_0056.txt:7–8 (anexo).
-
-- 3. **Intermitência explicada por defeito reproduzível em `_norm`.** Com a ordem atual, `.disjuntor_estado.ab0x1cdz` vira `.disjuntor_estado.ab0x*z`, enquanto `.disjuntor_estado.abcdefgh` vira `.disjuntor_estado.*`. Existe ainda o mesmo defeito com `.disjuntor_estado.mut_abcd`, que vira `.disjuntor_estado.mut_*`. Conferidos os três exemplos pela aplicação das expressões regulares. A mesma transformação afeta a mensagem e `#W`. bin/tests/test_b3_solta_sozinho.sh:1698–1721.
-
-- 4. **Atribuição da rodada de 00:56.** Um sufixo mal canonicalizado no controle comum explica simultaneamente as duas quedas do anexo. O sufixo original e o rastro integral desse controle estão [nao verificado]. Vazamento de permissão, umask alterada e corrida também estão [nao verificado]. O fluxo escrito contém chmod deliberado, restauração síncrona e reconstrução da árvore. bin/tests/test_b3_solta_sozinho.sh:65–69,714–725,1889.
-
-- 5. **Cura na origem, no selo.** Canonicalizar o sufixo temporário completo antes das máscaras de `0x` e `mut_`. Preservar a identidade do arquivo, classe, mensagem, cadeia de funções e conjunto `#W`. Observar que `#W` registra destinos de tentativas de escrita, inclusive o `open` que recebe `EACCES`. Preservar a transação e o recibo existentes do disjuntor. bin/tests/test_b3_solta_sozinho.sh:1648–1661,1698–1721,1784–1835; bin/disjuntor.py:396–418,2046–2054.
-
-- 6. **Fechar as fixtures.** Confinar as injeções de escrita aos pontos previstos da operação do estado, verificar preparação e restauração e conservar a prova da falha de gravação. Restringir o `ENOMEM` ao argv de `rev-parse ... ^{tree}` da prova. Preservar as autoprovas que distinguem a exceção antes e depois de gravar Y. bin/tests/test_b3_solta_sozinho.sh:438–447,481–516,548–553,718–725,2249–2281; bin/disjuntor.py:1561–1571.
-
-- 7. **RED determinístico.** Alimentar o `_norm` real com os sufixos fixos `ab0x1cdz`, `mut_abcd` e `abcdefgh`. Construir dois rastros com o mesmo `PermissionError`, mesma chamada, mesma cadeia e mesmos destinos lógicos, diferindo apenas no sufixo. Exigir aceitação pelo `_compara` c19 real. A expressão atual produz valores diferentes, portanto o RED independe de sorteio, permissões do usuário e carga do host. Acrescentar contraprova com `#W` efetivamente diferente, exigindo rejeição. bin/tests/test_b3_solta_sozinho.sh:1698–1721,1816–1835.
-
-- 8. **Mutantes obrigatórios.** `arquivada-pede-gravar` morre no passo 3; `nova-nao-pede-gravar` no passo 7; `foto-perdida` no passo 3; `retorno-descartado` no passo 5; `rearma-sem-ok` no passo 3. O controle conserva os commits de arquivada liberados e a nova reprovada recusada com `B3-NAO-GRAVOU`. Preservar a rejeição de mortes alheias pelo executor e todas as autoprovas existentes. bin/tests/test_b3_solta_sozinho.sh:714–725,1870–1886,1962,1975,2008–2012,2056,2243–2281.
-
-- 9. **Entrega inteira.** Ganhar margem consolidando a coleta auxiliar do rastro, preservando as portas em subprocessos, `END`, `#W`, códigos de saída e passos nomeados. Rodar todos os casos, controles, mutantes e autoprovas dentro dos 300 s. Tempo após a cura [nao verificado]. bin/tests/test_b3_solta_sozinho.sh:1742–1764,1844–1889; bin/suite_impacto_host.sh:9–25. Construtor Opus, mão única, inteira verde, Opus final e APROVA-DIFF conforme corte CURAS-PELO-OPUS-1812-0120 fornecido na ordem.
-
-perguntas de lei: 0
-
-_4052 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4053 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
