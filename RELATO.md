@@ -9858,6 +9858,9 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 04:54 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_c62/r.rc (04:54 rc=0): recorte c62 verde com RED mordendo e volta larga verde; verificador e inteira c62 seguem
 - 04:57 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c62/r.rc (04:57 rc=0): achado | bloqueia 0 | fila 8 (era 1 bloqueio); triagem procedente; c61_dia_sem_juiz e c61_heranca_da_pausa rebaseados pelo verificador entram na lista (_rb, aplicam); inteira c62 segue; depois: DIFF comp 11 de impacto e opus final
 - 05:01 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw5)
+- 05:08 colhido SELOS-LENTOS-CENSO-300 volta_bw5/r.rc (05:08 rc=1, 1678 s): test_hook_mensagem_em_toda_copia VERDE (bw4+bw5 curaram); unico vermelho agora test_import_tardio_contra_o_ar (logs/deploy.stamp invisivel dentro do alias; a copia nao tem logs/); LACO (c) nao dispara (selo diferente a cada volta); DESPACHO SELOS-LENTOS-CENSO-300: construtor bw6 -> Codex
+- 05:08 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (construtor bw6)
+- 05:09 colhido O122-ETAPA-2 volta_c12/r.rc (05:09 rc=0): volta larga verde (a c11 tinha 4 FAIL de selo, curados pela c12); verificador e inteira c12 seguem
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
