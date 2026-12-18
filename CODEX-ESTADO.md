@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 00:21** · publicado em **18/12/2026 00:21** (UTC-3)
+> Ultima resposta processada: **18/12/2026 00:36** · publicado em **18/12/2026 00:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 00:36 · sessao 6db8131b2404 · O317 · construtor · origem=Code
+
+## O317 b7 — cura entregue
+
+### Leitura da b6
+
+- `_emitir_pedido_recalculo` ganhou uma leitura interna de `timezone.now()`, excedendo o teto zero da catraca. `app/ponto/portas/celula.py:1542` (b6), `app/ponto/tests/test_cadastro_futuro_c5e.py:597`.
+- `baixar_pedido_recalculo` centralizou a escrita financeira, mas ficou fora das quatro operações declaradas. `app/ponto/portas/celula.py:1516` (b6), `app/ponto/tests/test_chokepoint_celula_gate.py:70`.
+
+### Cura
+
+O instante capturado pelo comando agora desce por parâmetro até o emissor. O escritor único da baixa pertence à operação `lavrar_veredito`. A catraca e a allowlist foram preservadas. `app/chamados/management/commands/materializar_passivo_validado.py:87`, `app/ponto/portas/regen_exportada.py:304`, `app/ponto/portas/celula.py:84`, `app/ponto/portas/celula.py:1544`.
+
+### RED-CERTO
+
+| Prova | b6 | b7 |
+|---|---|---|
+| Catraca (`test_cadastro_futuro_c5e.py:597`) | 59 FAIL | 0 FAIL |
+| Chokepoint (`test_chokepoint_celula_gate.py:70`) | 1 FAIL | 0 FAIL |
+
+Os 30 testes de `test_cadastro_futuro_c5e` passaram localmente. O chokepoint foi executado com o censo AST real e a declaração da porta extraída, pois o ambiente carece de Django completo. [nao verificado]
+
+R13 ganhou a verificação do instante injetado. Sua execução integral permanece **[nao verificado]**, reservada ao Code. `app/chamados/tests/test_o317_b1_lavra_unica.py:572`.
+
+### Mutantes
+
+`b7_relogio_interior` reproduziu as 59 falhas.
+
+```diff b7_relogio_interior
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1541,7 +1541,7 @@
+         # A entrega da célula continua pendente, inclusive para a competência lavrada.
+         if chave == chave_lavrada:
+             # Chamadores que fornecem só `hoje` já têm o instante do INSERT no evento.
+-            baixar_pedido_recalculo(evento, agora if agora is not None else evento.criado_em)
++            baixar_pedido_recalculo(evento, timezone.now())
+ 
+ 
+ def _emitir_eventos_das_folgas_reescritas(colaborador_id, dias, *, hoje):
+```
+
+`b7_baixa_fora_da_operacao` reproduziu a falha do chokepoint.
+
+```diff b7_baixa_fora_da_operacao
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -81,8 +81,7 @@
+     # O-OUTBOX: o save do veredito/ata e o INSERT do evento moram juntos em `salvar_e_emitir` (mesmo atomic)
+     # D1 (aval Ronald BUG-CADASTRO-D1-D3 item 1, 12/11): desfazer o julgamento da FUTURA e o avesso da lavra -- mesmos
+     # campos, mesmo `salvar_e_emitir`, mesma trilha -- e por isso mora nesta operacao, nao numa quinta.
+-    'lavrar_veredito': ('lavrar_veredito', 'salvar_e_emitir', 'emitir_evento_celula', 'desfazer_julgamento_da_futura',
+-                        'baixar_pedido_recalculo'),
++    'lavrar_veredito': ('lavrar_veredito', 'salvar_e_emitir', 'emitir_evento_celula', 'desfazer_julgamento_da_futura'),
+     'carimbar': ('carimbar', 'carimbar_precedencia', 'carimbar_insumos_em_lote',
+                  'gravar_furos'),
+     # O10-B (aval LEI-O10-B -> (A), 06/11): a edicao humana do dia e a troca de plantao, que e o par dela
+```
+
+Os diffs nomeados dos mutantes da b6 não foram fornecidos. Sua reaplicação permanece **[nao verificado]**. Os sítios alterados estão em `app/ponto/portas/celula.py:1544` e `app/ponto/portas/regen_exportada.py:304`.
+
+### Mensagem para o commit único [nao verificado]
+
+Entregue como texto, conforme a proibição de executar `git commit`. [nao verificado]
+
+```text
+O317 b7: injeta o instante da baixa pela borda e declara o escritor da etapa financeira
+
+OBRA: O317
+LEI-AKITA: origem=materializar_passivo_validado.py::handle, testemunha=celula.py::baixar_pedido_recalculo, RED=catraca+chokepoint+R13, juizes novos=0, padrao=Clock Injection + Single Writer Principle
+```
+
+Certificação integral pendente do Code e do Opus verificador.
 
 ## 18/12 00:21 · sessao dbe036986423 · PORTA-DO-EXPORT-SEM-BECO · construtor · origem=Code
 
@@ -1201,18 +1275,4 @@ Diff de arquivo único, com a mensagem preparada para o commit pela porta, confo
 
 LEI-AKITA: origem=app/ponto/registro_batida.py:264, testemunha=app/ponto/tests/test_resolver_passa_na_frente.py:476, RED=remover apos_lavra derruba a asserção, quem-mais-le=app/ponto/services/fechamento.py:2145, juizes novos=0, padrao=n/a (instrumento)
 
-## 17/12 23:14 · sessao fee5fb75a010 · O317 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED, mutantes e suite | onde: app/ponto/portas/regen_exportada.py:303
-
-**B6 implementada.** A REGEN dá baixa no pedido coberto dentro da transação da lavra, utilizando o escritor único também chamado pelo consumidor. [celula.py:1516](ponto/portas/celula.py#L1516)
-
-R5 conserva sua exigência de lavra única. R13 verifica a baixa anterior ao commit e a reapuração de um novo pedido após a alteração da CCT. [test_o317_b1_lavra_unica.py:568](chamados/tests/test_o317_b1_lavra_unica.py#L568)
-
-O [r.md](/home/ronald/wt-codex-o317-225919/app/r.md) contém os seis mutantes, os REDs esperados e a linha LEI-AKITA.
-
-Sintaxe e aplicabilidade dos diffs conferidas. Suite, RED efetivo e morte dos mutantes [nao verificado]. [nao verificado]
-
-O commit fica para o Code, conforme a proibição expressa no brief. [nao verificado]
-
-_4024 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
