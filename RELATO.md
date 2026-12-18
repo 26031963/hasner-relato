@@ -10047,6 +10047,12 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 09:47 colhido O156 volta_c2/r.rc (09:47 rc=0): recorte e volta verdes na c2
 - 09:47 colhido O317 construtor_b11/r.rc (09:47 rc=0): achado 1, cura e R14 a R18 escritos
 - 09:48 b11 commitada na copia wt-codex-o317-093856 (1836008f5b5019c6a81de186ddaac3dba16d13ee); 27 mutantes aplicam; cadeia recorte, volta, verificador, mutantes e inteira no ar
+- 09:51 colhido O156 verif_c2/r.rc (09:51 rc=0): bloqueia 0, fila 3
+- 09:51 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: segue esperando o pouso dela
+- 09:52 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c64/r.rc (09:52 rc=0): achado 2, cura D9 e D10 escrita
+- 09:53 c64 commitada na copia wt-codex-intervalo-pre-assinalado-contrato-093927 (ab0a0610a56c4ed545635811da1529f225d2138d); 30 mutantes aplicam; cadeia no ar
+- 09:53 colhido O317 recorte_b11/r.rc (09:53 rc=0): RED morde e candidata verde
+- 09:53 colhido DESLIGADO-PORTA-DO-CHAMADO inteira_k16/r.rc (09:53 rc=0): suite inteira verde na arvore fc9326876
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
