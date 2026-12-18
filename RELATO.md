@@ -10344,6 +10344,9 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 14:03 MOTOR-LE-O-TURNO: decisao tecnica (PARADA 5) pelo contrato da fatia e pelo aval MOTOR-1N-ALCANCE-E-DOBRA-1812-1320: o limite de 26 h e os pos-passes ficam como na main, e o teste suplementar passa a afirmar isso; medido em prod, leitura: 0 de 40165 celulas de trabalho desde 01/09 com previsto acima de 22 h (sonda_23h/saida.txt)
 - 14:03 DESPACHO MOTOR-LE-O-TURNO: volta_n1 e recorte_n1 -> pista | verif_n1 -> Codex, so com os dois verdes
 - 14:09 colhido FERIADO-BOTAO-FAIXA inteira_c2/r.rc (14:06 rc=2): mutantes todos mortos, suite recusada pelo motivo escrito `pre-pouso`; relancada em inteira_c2b com `pouso`
+- 14:52 colhido ORFAS-VOLTOU sonda_nascimento/r.rc (14:46 rc=0): das 4758, 4427 tem quem aja (4095 pendentes no app); residual 331 perguntas, 53 colabs, 177 dias; conferencia do aval reenviada.
+- 14:52 colhido ESMERIL-DA-FABRICA construtor_reg_a3/r.rc (14:48 rc=0): selo da volta verde em 18 s, commit c1dd025bb; mutantes e 27 vizinhos lancados.
+- 14:52 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_f1/r.rc (14:47 rc=1): os 2 mutantes mordem; controle vermelho em 1 teste por premissa da fixture, nao pela cura.
 - 14:45 colhido FERIADO-BOTAO-FAIXA inteira_c2b/r.rc (14:41 rc=0): Ran 20713 OK, certificada; POUSADA 4f401acdf, deploy OK 14:44.
 - 14:45 colhido FERIADO-BOTAO-FAIXA pouso_c2/r.rc (14:44 rc=0): tres cascas no ar, health 200.
 - 14:45 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_f1/r.rc (14:40 rc=0): A1 e A6 perguntam a dia_das_batidas; catraca 48 para 46; commit 8e1d03bed na copia, recorte_f1 lancado.
@@ -13125,6 +13128,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 14:52:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:be41c15741 (5831 car., na trilha privada)
 
 **18/12 14:36:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3728954dfc (363 car., na trilha privada)
 
