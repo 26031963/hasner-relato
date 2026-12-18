@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 01:38** · publicado em **18/12/2026 01:40** (UTC-3)
+> Ultima resposta processada: **18/12/2026 01:41** · publicado em **18/12/2026 01:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 01:41 · sessao 2b070b47800b · UI-SETAS-CLASSE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 6 | proximo: executar os 32 mutantes | onde: app/folha/tests/test_volta_do_fechamento.py:275
+
+## BLOQUEIO — 0
+
+**O bloqueio da s10 está curado por leitura estática.** O teste novo confirma o ramo sem empresa, parte de 09/2025 e percorre independentemente as duas setas renderizadas. Confere a competência resultante, a ausência de empresa selecionada e a volta ao Retrato inteiro com os filtros originais. `app/folha/tests/test_volta_do_fechamento.py:275-288`
+
+| Mutante isolado | Primeira asserção que deve cair |
+|---|---|
+| `s11_m_seta_ant`, retirada de `herdar=True` da linha 39 | Subcaso `← 8/2025`, `self.assertEqual(len(hrefs), 1, ...)`. `app/folha/tests/test_volta_do_fechamento.py:89` |
+| `s11_m_seta_prox`, retirada de `herdar=True` da linha 40 | Subcaso `10/2025 →`, mesma asserção. `app/folha/tests/test_volta_do_fechamento.py:89` |
+
+Em ambos, `origem=''` sem herança produz envelope vazio. A competência continua correta, mas o cabeçalho passa a apresentar “Painel de Gestão”. A procura por “Voltar” retorna zero links e a asserção da linha 89 cai com `0 != 1`. `app/core/templatetags/nav_extras.py:63-72`, `:98-102`, `app/templates/ponto/fechamento.html:6-11`, `:39-40`
+
+O x_9 registra 57 testes verdes na candidata e quatro falhas no RED sem a cura da volta, duas em cada teste de troca de competência. A execução individual dos mutantes e a asserção efetivamente atingida em cada execução ficam [nao verificado]. [nao verificado]
+
+## 1. Cobertura das combinações
+
+| Combinação | Prova |
+|---|---|
+| Empresa selecionada, ambas as setas | `app/folha/tests/test_volta_do_fechamento.py:263-273` |
+| Todas as empresas, ambas as setas | `app/folha/tests/test_volta_do_fechamento.py:275-288` |
+| Filtros adicionais `q` e `f` na origem | Ambos os testes, com igualdade da query completa em `app/folha/tests/test_volta_do_fechamento.py:107-108` |
+
+Os quatro sítios de herança estão exercitados. A troca encadeada, a virada de ano e parâmetros adicionais soltos na URL do Fechamento ficam sem prova específica nesses testes. A composição da seta conserva o envelope e os parâmetros explícitos da nova competência. `app/templates/ponto/fechamento.html:35-46`, `app/folha/tests/test_volta_do_fechamento.py:266-288`
+
+## 2. Relógio, fixture, ordem e main
+
+- **Relógio.** Na candidata, as competências são explícitas e válidas. Os saneadores só usam os valores correntes como padrão. `app/folha/views_retrato.py:183-184`, `app/ponto/views.py:1129-1130`, `app/core/sanitiza.py:30-35`
+- **Fixture e ordem.** Empresa e gestor são criados em `setUpTestData`. Cada `setUp` cria novamente o dicionário da competência. O teste monta uma cópia com `empresa='todas'`, escolha explícita que prevalece sobre a preferência anteriormente gravada. Os dois subcasos partem da mesma resposta inicial. `app/folha/tests/test_volta_do_fechamento.py:72-79`, `:276-284`, `app/folha/views_retrato.py:155-160`
+- **Main.** Transplantado para a main descrita no x_1, o teste pode cair antes, na igualdade da competência da linha 280, pois o atalho original era nu. Se a competência corrente coincidir com 09/2025, a volta falhará na linha 89 pela ausência do envelope. Ambas são curas da obra. O RED isolado da herança é mais preciso. `app/templates/folha/_retrato_barra.html:93`, `app/folha/tests/test_volta_do_fechamento.py:89`, `:280`. Execução na main [nao verificado].
+
+## 3. Delta s10 → s11
+
+**Confirmado.** Os 18 hashes de conteúdo da cópia coincidem com os identificadores finais do x_1. As primeiras 273 linhas do teste reproduzem o blob `e3e32463e` da s10. A adição das 15 linhas produz `67cb8deba`, conforme o x_6. `app/folha/tests/test_volta_do_fechamento.py:275-288`
+
+A s11 acrescentou exclusivamente a prova de navegação. Nenhuma nova ocorrência das classes de regressão foi demonstrada pelo delta. `app/folha/tests/test_volta_do_fechamento.py:275-288`
+
+A identidade Git do commit solicitado fica [nao verificado]. [nao verificado]
+
+## FILA — 6
+
+Nenhum dos seis itens da s10 virou bloqueio com a s11.
+
+1. Falta de `Referer` válido. `app/core/respostas.py:83-84`
+2. Formulário Filtrar perde o envelope. `app/templates/ponto/fechamento.html:48`
+3. L4 na exportação legada e volta para Rubricas. `app/templates/folha/index.html:120`, `app/templates/folha/exportar.html:6`
+4. Pendências da Inteligência. `app/templates/inteligencia/index.html:255`, `:315`
+5. Reabertura do drawer, PDF legado e emojis. `app/templates/holerite/matriz_dp.html:29`, `app/templates/holerite/meus.html:22`, `app/templates/folha/index.html:21`
+6. K8, período civil na escolha manual da empresa. `app/core/juizes.py:837`, `app/templates/folha/index.html:38`
+
+As duas lacunas de selo já apontadas na s10 também permanecem, referentes ao campo de texto adicional no formulário TXT e à contagem de atalhos no parcial do Retrato. `app/folha/tests/test_volta_do_fechamento.py:36`, `:122`, `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:374-379`
+
+**Parecer:** liberada a etapa de execução dos mutantes. O resultado integrado dos 32 permanece [nao verificado].
 
 ## 18/12 01:38 · sessao 95c79d9c36af · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -1921,17 +1977,4 @@ O padrão candidato é **Transactional Outbox — O-OUTBOX**. Já existem `Event
 
 Somente leitura. Linhas do roteiro contadas a partir do anexo. Hash Git da cópia [nao verificado].
 
-## 17/12 23:53 · sessao a0f498214b87 · - · - · origem=Ronald (tmux)
-
-**PID 810576 permanece sem identidade confirmada.** O anexo identifica uma sessão externa aos PIDs conhecidos do roteiro, com 527,1 s estimados de bloqueio em 16 aquisições (`x_1_bloqueadores_v4.md:85-93`).
-
-- A execução normal do envelope é sequencial. A guarda consulta `current_database()`, a lavra importa snapshots em processo separado e termina antes da execução do roteiro (`bin/sombra.sh:80,136-167,182-192,618-628`).
-- O observador utiliza uma conexão independente identificada em `PIDS_ROTEIRO`, com autocommit e leitura exclusiva. O preparo, a porta e a drenagem executam no mesmo atomic exterior (`x_2`, `Observador.abrir`, linha [nao verificado], `decomp_c4.py:2143-2232`).
-- Existe um caminho concorrente concreto na cópia, `bin/r5_idempotencia_frota.sh:7-27`, que executa diretamente na sombra sem adquirir o flock. Ele chama cartório e fechamento (`bin/r5_idempotencia_frota.py:104-119`), alcançando a trava da Empresa (`app/ponto/management/commands/processar_cartorio.py:55-70`, `app/ponto/services/cartorio.py:1064-1091`). Sua execução contemporânea ao roteiro e sua identidade com 810576 permanecem [nao verificado].
-- A coincidência entre `xact_start` e os inícios das batidas está [nao verificado]. O extrato agrega os timestamps do bloqueador, enquanto o roteiro utiliza `perf_counter()` e emite tempos relativos (`x_1_bloqueadores_v4.md:14-93`, `decomp_c4.py:2112,2352`).
-
-A próxima medida precisa identificar a origem da conexão, correlacionar ambos os lados da espera por timestamp absoluto e caracterizar a trava disputada. A ocorrência e frequência do mesmo fenômeno em produção continuam [nao verificado].
-
-As referências de `decomp_c4.py` foram contadas a partir do texto fornecido e ancoradas na linha 2493 registrada no anexo. Não houve escrita em arquivos.
-
-_4038 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4039 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
