@@ -1,7 +1,526 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:28** · publicado em **18/12/2026 20:28** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:32** · publicado em **18/12/2026 20:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:32 · sessao d00ca42ad6a6 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: corrigir reemissao c2 e preparar fixture E6 antes do POST | onde: app/chamados/reconciliador.py:1025
+
+## 1. As duas falhas
+
+O controle de `03088e092` registra 74 testes e duas falhas. Ambos passaram pela conferência da resposta do POST e pelo vínculo bilateral da justificativa pendente com a cobrança vencedora. (`x_1_controle.txt`, `app/ponto/tests/test_envio_justificativa_unico.py:137–143`)
+
+### E6 — Fixture incompleta
+
+- **Esperado:** a linha inteira da cobrança perdedora permanecesse idêntica ao retrato anterior ao POST.
+- **Obtido:** o contexto ganhou `_marco_por: lampada_da_celula`. O restante do diff foi truncado. (`x_1_controle.txt`, `app/ponto/tests/test_envio_justificativa_unico.py:142`)
+
+O escritor responsável é `_espelhar_marcos`, que atualiza os marcos faltantes conforme a ata da célula. (`app/ponto/management/commands/detectar_ausencias.py:548–573`)
+
+**Caminho da gravação:**
+
+1. POST web → `app/ponto/urls.py:37` → `app/ponto/views.py:1575–1642`.
+2. Seleção da entrada, eleição da cobrança e criação da justificativa → `app/ponto/services/justificativa.py:76–90,163–174`.
+3. Signal da justificativa acorda o cartório → `app/ponto/signals.py:197–204,97–114`.
+4. Cartório espelha os marcos na cobrança viva → `app/ponto/services/cartorio.py:2132–2168`.
+5. `_espelhar_marcos` → `renovar_contexto` → `save` → `app/chamados/services/contexto.py:82–104`.
+
+**Prova da causa:** a fixture insere batidas e cobranças por `bulk_create`, sem os signals. A cobrança perdedora nasce sem `marcos_faltantes`, e seu estado é fotografado antes da primeira lavra completa. O POST provoca a atualização legítima desse contexto. (`app/ponto/tests/test_envio_justificativa_unico.py:48–59,208–216`; `app/ponto/signals.py:90–95`)
+
+### E7 — Defeito estrutural no reemissor
+
+- **Esperado:** duas cobranças vinculadas à célula do dia.
+- **Obtido:** três. A igualdade integral da perdedora passou na asserção anterior. (`x_1_controle.txt`, `app/ponto/tests/test_envio_justificativa_unico.py:142–143`)
+
+O caminho comum chega ao cartório pelo mesmo signal do E6. A partir daí:
+
+1. O cartório aciona a fábrica de perguntas → `app/ponto/services/cartorio.py:1159–1171`.
+2. A fábrica produz a pergunta → `app/chamados/services/fabrica_da_celula.py:180–221`.
+3. Dois candidatos válidos deixam a pergunta sem destino → `app/chamados/services/disputa_emissao.py:241–248`.
+4. A pergunta órfã aciona `reatar_pergunta_orfa`, que chega à reemissão c2 → `app/chamados/services/disputa_emissao.py:490–495`; `app/chamados/reconciliador.py:1913–1915,1968–1979`.
+5. O c2 procura exclusivamente `batida_ausente` e chama `ChamadoColaborador.abrir` → `app/chamados/reconciliador.py:1025–1038,1100–1112`.
+6. A porta vincula a célula e grava o chamado → `app/chamados/models.py:1051–1068`.
+
+**Prova do defeito no código:** a reemissão foi destinada à pergunta cujo dia carece de chamado. Sua consulta ignora as duas cobranças vivas `turno_aberto` do E7. A ambiguidade de destino torna-se oportunidade de emissão adicional. (`app/chamados/reconciliador.py:951–956,1025–1038`; `app/ponto/tests/test_envio_justificativa_unico.py:226–234`)
+
+O controle registra avisos S160 compatíveis com esse percurso. A identificação individual da terceira linha como `batida_ausente` e a execução exata do ramo c2 estão **[nao verificado]**.
+
+## 2. Esses estados existem em produção?
+
+| Caso | Evidência disponível |
+|---|---|
+| E6 | O código documenta ocorrências históricas de cobranças sem marcos nomeados e ainda admite contexto sem marcos quando sua obtenção falha. (`app/chamados/reconciliador.py:865–903`) |
+| E7 | A emissão produtiva tenta criar o fio em regime best-effort. O juiz também reconhece entradas distintas no mesmo dia como fatos distintos. (`app/ponto/management/commands/processar_alertas_turno.py:374–389`; `app/chamados/juizes.py:2533–2543`) |
+
+A ocorrência atual em produção do estado integral de qualquer das fixtures está **[nao verificado]**. Os anexos apresentados contêm resultados de bancos de teste. [nao verificado]
+
+## 3. O que mudou com o ajudante de escala
+
+| Execução | E6 | E7 |
+|---|---|---|
+| Diagnóstico anterior, x2 | 0 pendentes, esperava 1 | 0 pendentes, esperava 1 |
+| `03088e092`, x1 | Falha na integridade da perdedora | Falha na contagem de chamados |
+
+Referência das asserções atuais em `app/ponto/tests/test_envio_justificativa_unico.py:88–101,137–143`.
+
+O ajudante atual cria vínculo de escala e gera células pela porta existente. E6 usa jornada 19–07 e E7 usa 06–15. (`app/ponto/tests/test_envio_justificativa_unico.py:111–128,209,220`)
+
+O mecanismo que explica a diferença é a grade. Sem vínculo, classifica o dia como folga. O cartório pode encerrar as cobranças e rejeitar automaticamente a justificativa. Com vínculo real, o dia adquire os marcos previstos e permite conservar a pendência. (`app/escala/utils.py:1746–1753,1923–1956`; `app/chamados/juizes.py:507–521`; `app/ponto/services/cartorio.py:1713–1714,1843–1859`; `app/ponto/services/justificativa.py:474–487,570`)
+
+**Houve mudança no ponto da falha, com ambos os testes ainda vermelhos.** A comparação direta com `cc1980ceb` está **[nao verificado]**, pois a cópia não disponibiliza histórico Git e o diagnóstico x2 não identifica seu SHA.
+
+## 4. Menor cura na origem
+
+**E7 primeiro.** Em `app/chamados/reconciliador.py:1025–1038`, proteger o nascimento de uma cobrança c2 consultando o C8 sobre o universo canônico de cobranças do dia. Preservar a costura legítima da cobrança existente e a recusa de destino ambíguo. (`app/chamados/juizes.py:2505–2522`; `app/chamados/services/disputa_emissao.py:170–178`)
+
+**E6 depois.** Em `app/ponto/tests/test_envio_justificativa_unico.py:214–215`, preparar a fixture pelo cartório antes de fotografar a perdedora. Conferir como pré-condição os dois chamados vivos e a eleição da cobrança mais nova. A cura anterior do c2 protege também contra uma possível terceira cobrança durante essa preparação. (`app/ponto/services/cartorio.py:2152–2168`; `app/chamados/reconciliador.py:1025–1038`)
+
+**Leis aplicáveis**
+
+- **L-001** — cura na origem. `app/docs/LEIS.md:59`; `CLAUDE.md:11–12`.
+- **L-061** — autoridade da lâmpada. `app/docs/LEIS.md:97`; `app/docs/CORTES.md:429`.
+- **L-099** — coerência estrutural diante dos dados existentes. `app/docs/LEIS.md:124`.
+- **SELO-FECHAR3-QUEM-SOBREVIVE** — eleição da cobrança mais nova pelo C8. `app/docs/CORTES.md:517`.
+
+Preservar integralmente as asserções das linhas 142 e 143. A confirmação de 74/74 verdes após as curas propostas está **[nao verificado]**.
+
+## 18/12 20:32 · sessao d39aa88f1cbb · - · - · origem=Ronald (tmux)
+
+**E6 — Falha de preparação da fixture.** O teste espera que a cobrança perdedora permaneça integralmente igual ao snapshot. O anexo mostra mudança em `contexto_json`, com `_marco_por='lampada_da_celula'`. O escritor é `_espelhar_marcos`, que chama `renovar_contexto` e grava `contexto_json` e `atualizado_em`. `app/ponto/tests/test_envio_justificativa_unico.py:142`, `app/ponto/management/commands/detectar_ausencias.py:548–573`, `app/chamados/services/contexto.py:52,82–104`.
+
+O POST cria a justificativa pendente, acordando o cartório, que espelha os marcos apagados na cobrança existente. Caminho:
+
+- `app/ponto/views.py:1575–1642`
+- `app/ponto/services/justificativa.py:76–90,163–174`
+- `app/ponto/signals.py:197–204,97–114`
+- `app/ponto/services/cartorio.py:2479–2485,1113,2132–2168`
+
+A fixture usa `bulk_create`, omitindo os signals do núcleo e do cartório, além de fabricar cobranças sem marcos e com data JSON divergente da célula. `app/ponto/tests/test_envio_justificativa_unico.py:48–58,208–216`, `app/ponto/signals.py:1–5,45–48,90–95`.
+
+**Produção:** há caminhos que admitem cobranças sem marcos, inclusive falha no mapeamento e ausência de ata. A ocorrência atual da combinação exata fabricada pelo teste permanece [não verificado]. `app/ponto/management/commands/detectar_ausencias.py:480–502`, `app/chamados/reconciliador.py:879–903,1100–1112`.
+
+**Cura proposta:** em E6, criar a velha `batida_ausente` com JSON do dia D, manter o JSON D+1 na nova para preservar o exercício da eleição pelo dia da célula e chamar `cartorio.julgar_celula` antes de capturar `antes`. A chave canônica da velha permite que eventual reemissão C2 encontre a cobrança existente. Confirmar os dois IDs vivos previamente e manter todas as asserções existentes. `app/ponto/tests/test_envio_justificativa_unico.py:208–217`, `app/chamados/reconciliador.py:1025–1029,1100–1112`, `app/chamados/models.py:1005–1024`. Resultado após a cura [não verificado].
+
+A lei exige corrigir a origem, ler a autoridade existente e preservar seu escritor canônico. `app/docs/LEIS.md:59–60`, `app/docs/CORTES.md:64`, `CLAUDE.md:11–16,22–30`.
+
+## 18/12 20:30 · sessao 19b794eb96d3 · - · - · origem=Ronald (tmux)
+
+**E7 — falha estrutural de reemissão.** A asserção esperava duas cobranças vinculadas à célula e encontrou três. A resposta do POST, o vínculo bilateral da justificativa com a cobrança vencedora e a integridade da perdedora passaram pelas verificações anteriores. `app/ponto/tests/test_envio_justificativa_unico.py:137–144,219–237`.
+
+O caminho que explica a terceira cobrança é:
+
+- POST → `app/ponto/views.py:1575,1592,1639` → serviço de justificativa → criação da justificativa (`app/ponto/services/justificativa.py:85–88,163–174`).
+- Signal → cartório → fábrica de perguntas (`app/ponto/signals.py:197–204,97–114`, `app/ponto/services/cartorio.py:2397,1171`, `app/chamados/services/fabrica_da_celula.py:160–176,219–221`).
+- Destino ambíguo gera pergunta órfã. O reconciliador interpreta a ausência de destino como possível ausência de cobrança e chama c2 (`app/chamados/services/disputa_emissao.py:241–248,490–495`, `app/chamados/reconciliador.py:1913–1915,1968–1979`).
+- c2 procura apenas `batida_ausente` e pode inserir uma terceira cobrança, embora já existam duas `turno_aberto`. `app/chamados/reconciliador.py:1025–1030,1100–1112`, `app/chamados/models.py:1051–1068`.
+
+O anexo comprova a contagem e registra warnings de ambiguidade S160. A identificação individual da terceira linha e o percurso efetivamente executado permanecem [nao verificado].
+
+A fixture utiliza `bulk_create` sem sinais e não constrói o fio preexistente, porém os dois turnos distintos continuam ambíguos mesmo quando materializados. `app/ponto/tests/test_envio_justificativa_unico.py:48–59,221–234`, `app/ponto/signals.py:1–6`, `app/chamados/services/disputa_emissao.py:149–165`. A possibilidade de fio ausente existe na implementação produtiva, cuja criação é best-effort. `app/ponto/management/commands/processar_alertas_turno.py:374–389`. A ocorrência atual do estado idêntico em produção está [nao verificado].
+
+**Cura:** em c2, proteger nascimento/renascimento quando já existe cobrança viva no universo canônico do dia, consultando C8. Preservar a resolução da ambiguidade pelo juiz de destino e a reutilização legítima do `batida_ausente` existente. `app/chamados/reconciliador.py:1025–1030`, `app/chamados/juizes.py:2505–2522`, `app/chamados/tests/test_raiz_disputa_acervo.py:270–279`.
+
+Fundamento em `app/docs/CORTES.md:429,517`, `app/docs/LEIS.md:59–60,65,124` e `CLAUDE.md:11–25`. O teste existente de ambiguidade determina que dois candidatos não reatam. `app/chamados/tests/test_reconciliar_pergunta_orfa.py:53–59`.
+
+## 18/12 20:30 · sessao 9e5fc1c9d1aa · PISTA-PESO · leitura · origem=Code
+
+RESUMO: vermelho | bloqueia 2 | proximo: reduzir | onde: x_3_brief.md:23
+
+## 1. Decisão pela lei viva
+
+**DECIDIDO PELA LEI — PRINCIPIO e MENOS-E-MAIS: reduzir o escopo da transição, preservando integralmente os avais.** (CLAUDE.md:158-180)
+
+As sete rodadas concentraram as pendências na instalação, na volta e no desligamento. As entregas autorizadas continuam coerentes entre si. O desenho da transição ainda promete garantias que o servidor anterior não oferece. (x_3_brief.md:20-31, x_4_servidor.sh:11-27)
+
+O disparo automático do laço pelo item (c) permanece [nao verificado]. Os últimos laudos não apresentam as contagens exigidas pela lei. Também falta a medida de impacto em colaboradores e minutos por competência prevista no corte LACO-MEDE-IMPACTO. (CLAUDE.md:212-219, app/docs/CORTES.md:717)
+
+### O que sai
+
+- A promessa de fechamento pelo simples aparecimento de `fechada` enquanto o servidor antigo atende. (x_4_servidor.sh:11-27)
+- A disponibilidade do `cancela` durante a transição, evitando que o cancelamento novo opere sobre um executor antigo que desconhece sua trava. As consultas continuam disponíveis. (x_3_brief.md:23,31, x_5_roda.sh:54-63)
+- A reabertura antecipada das pistas enquanto a troca do cliente estiver pendente. (x_3_brief.md:23,30)
+
+### O que fica
+
+| Aval | Entrega preservada |
+|---|---|
+| PISTA-PESO-1812-1905, item 1 | Admissão por peso nas duas pistas, certificação em parallel 8. (x_7_os_dois_avais.txt:1) |
+| Item 2 | NOC e vercodex em paralelo, prazo individual e ausência de resposta explícita. (x_7_os_dois_avais.txt:1) |
+| Item 3 | Servidor e executor versionados no repositório. (x_7_os_dois_avais.txt:1) |
+| Medição | Quatro medidas por pista, durante 2 h antes e 2 h depois. (x_7_os_dois_avais.txt:1) |
+| PISTA-PESO-SCRIPTS-1812-1920 | Retenção do histórico, autorizada pela varredura integral demonstrada. (x_7_os_dois_avais.txt:2, x_4_servidor.sh:34-40) |
+
+Permanecem FIFO, identidade dos jobs, contrato do cancelamento, retenção sem apagar recibos e adequação do cliente. O rito completo de concorrência e o rito pétreo dos selos continuam obrigatórios. (x_3_brief.md:20-31, CLAUDE.md:171-174,293-307)
+
+A redução é de encaixe técnico e cabe à sessão. Perguntas de lei: 0. (app/docs/LEIS.md:557, .claude/skills/paradas-e-avais/SKILL.md:40-46)
+
+## 2. Achados das 20:19
+
+**Os dois achados procedem.**
+
+- O servidor antigo aceita pedidos com `fechada` presente, tanto antes da instalação quanto depois de sua reinstalação. (x_4_servidor.sh:11-27)
+- O cliente antigo aceita o ping ampliado, pois procura a data no fim da linha e continua julgando a disponibilidade pelo estado. Portanto, reverter somente o cliente pode deixar a pista elegível. (bin/suite.sh:501-516)
+
+Há ainda uma corrida simétrica. Um `pede` novo suspenso antes de consultar `fechada` pode despertar depois da reinstalação do executor antigo. Apagar o marcador imediatamente após o rename da volta permite que esse pedido atravesse a transição. (x_3_brief.md:23, x_4_servidor.sh:25-27)
+
+**Existe uma ordem segura, desde que se definam corretamente os instantes de fechamento e reabertura.** Na instalação, o rename do servidor novo previamente fechado constitui o fechamento. Na volta, o rename final do servidor antigo constitui a reabertura. Os pedidos antigos iniciados antes do fechamento precisam ser drenados. (x_3_brief.md:23, x_4_servidor.sh:11-27)
+
+### Decisão 4 — Texto substituto
+
+**Regra comum.** Cada troca tem um fechamento e uma reabertura identificáveis. Enquanto fechada, a pista recusa novos pedidos e cancelamentos, sem devolver ID, e mantém as consultas. Nenhuma retenção ocorre. A sessão comprova a drenagem por processos, pastas e containers, independentemente do número exibido pelo estado. Docker sem resposta impede a troca. (x_3_brief.md:22-24,31, x_4_servidor.sh:28-54)
+
+#### Instalação
+
+1. Guardar os dois arquivos anteriores e seus hashes. Preparar e conferir os arquivos novos em caminhos temporários no mesmo sistema de arquivos dos destinos. (x_3_brief.md:5,23,26)
+2. Criar `fechada` sob a trava de admissão. A preparação ainda permite pedidos pelo servidor anterior. (x_3_brief.md:23, x_4_servidor.sh:11-27)
+3. Publicar o `pista.sh` novo por rename atômico. Este é o instante do fechamento. O servidor novo, durante a drenagem dos antigos, recusa `pede` e `cancela`, informa `fechada=1` no ping e mantém as consultas compatíveis com o histórico antigo, sem recuperar executores antigos pelo mecanismo novo. (x_3_brief.md:22-24,26)
+4. Aguardar todos os processos anteriores ao rename, inclusive pedidos suspensos e leitores antigos. Aguardar também todas as pastas publicadas por esses pedidos, executores e containers. Uma pasta inconclusiva ou uma consulta Docker inconclusiva mantém a pista fechada. (x_4_servidor.sh:24-33, x_5_roda.sh:6-9,58-73) [nao verificado]
+5. Publicar o `roda.sh` novo por rename e conferir os hashes dos dois arquivos instalados. (x_3_brief.md:23,26)
+6. Repetir na outra pista, conservando a primeira fechada. Publicar o cliente novo e conferir o deploy. (x_3_brief.md:23,30, CLAUDE.md:170-174) [nao verificado]
+7. Reabrir cada pista removendo `fechada` sob a trava de admissão. Somente então pode começar a retenção. (x_3_brief.md:23-24)
+
+**RED da instalação.** Suspender um pedido antigo imediatamente antes do `mkdir`. Fechar, soltar o pedido e tentar instalar o executor. A troca deve aguardar esse job. Pedidos iniciados depois do fechamento devem ser recusados. Manter também uma espera antiga viva e comprovar que nenhuma pasta é arquivada antes da sua saída e da reabertura. (x_4_servidor.sh:24-33, x_3_brief.md:47-49)
+
+#### Volta
+
+1. Fechar a entrada de cada pista ainda nova, criando `fechada` sob a trava de admissão. (x_3_brief.md:23)
+2. Drenar pedidos, cancelamentos já iniciados, executores, containers e operações de retenção. (x_3_brief.md:22-24,31)
+3. Restaurar `runs_antigos` em `runs`, sem sobrescrita e com exclusão entre a movimentação e as consultas afetadas. Colisão interrompe a volta com a entrada fechada. (x_3_brief.md:24,29, x_4_servidor.sh:28-50)
+4. Conferir o hash do servidor anterior preparado para publicação. Reinstalar o executor anterior e conferir seu hash no destino. Manter o servidor novo fechado. (x_3_brief.md:23,26)
+5. Se o cliente novo já foi publicado, executar sua reversão conforme a decisão 11, antes de qualquer reabertura. (x_3_brief.md:30) [nao verificado]
+6. Publicar o `pista.sh` anterior, previamente conferido, por rename atômico. Esse ato constitui a reabertura, pois o servidor anterior ignora `fechada`. A conferência posterior do hash instalado serve como prova da publicação realizada. (x_4_servidor.sh:11-27)
+7. Conservar `fechada` até confirmar a saída de todos os processos da versão nova que ainda poderiam consultar o marcador ou executar uma operação de escrita. Só então removê-lo. Enquanto houver dúvida, conservá-lo é compatível com o servidor anterior. (x_3_brief.md:23, x_4_servidor.sh:11-27)
+
+**RED da volta.** Manter um executor novo enfileirado e um `pede` novo suspenso antes de consultar o marcador. Tentar pedidos durante cada passo. Até o rename final, todos os novos pedidos devem ser recusados. Após o rename, o pedido suspenso deve continuar recusado e um pedido pelo servidor anterior deve funcionar. Consultar também um recibo anteriormente arquivado. (x_3_brief.md:23-24, x_4_servidor.sh:24-33)
+
+### Decisão 11 — Texto substituto
+
+Conservar as definições de quem chama, quem espera, limites e medidas. Alterar o trecho do desligamento conforme segue. (x_3_brief.md:30, app/docs/PISTA.md:174-179)
+
+**Quem desliga:** Ronald, mediante decisão expressa de voltar ao instrumento anterior, inclusive diante de regressão comprovada na admissão, na certificação ou nos recibos. O aval não estabelece limiar numérico de desempenho para desligamento automático. (x_7_os_dois_avais.txt:1, x_8_contrato_e_corte.txt:4)
+
+**Ordem do desligamento:**
+
+1. Fechar as duas pistas.
+2. Drenar e preparar a volta de ambas até o passo 4 da decisão anterior.
+3. Fazer o `git revert` da alteração do cliente e executar `bin/deploy.sh`, conferindo seu resultado.
+4. Reabrir cada pista exclusivamente pelo rename final do servidor anterior.
+5. Conferir os hashes, consultar recibos anteriores e comprovar o funcionamento do cliente revertido.
+
+Qualquer falha anterior à reabertura mantém a pista afetada fechada. Os dois atos do desligamento constituem uma única operação de manutenção. (x_3_brief.md:23,30, CLAUDE.md:170-174, bin/deploy.sh:411-426)
+
+**RED do desligamento.** Usar as duas pistas novas com o cliente antigo e comprovar que o ping ampliado ainda pode torná-las elegíveis. Executar a volta completa, injetando uma falha no deploy do cliente. Nenhuma pista deve reabrir antes do deploy bem-sucedido. Após a conclusão, comprovar os dois pares de hashes anteriores e um pedido completo pelo cliente anterior. (bin/suite.sh:501-516, x_3_brief.md:23,30)
+
+## 3. O que fechar antes do construtor
+
+O contrato de instrumento exige que divergências procedentes de desenho sejam corrigidas antes do código. (app/docs/PISTA.md:174-179)
+
+### No brief
+
+| Decisão | Definição obrigatória |
+|---|---|
+| 4 | Instantes exatos de fechamento e reabertura, tratamento dos pedidos anteriores à troca, verbos permitidos durante a drenagem e momento seguro de remover `fechada`. (x_3_brief.md:23) |
+| 4 | Condição de drenagem, restauração do histórico e comportamento diante de falha ou colisão. (x_3_brief.md:22-24,29) |
+| 11 | Condição de desligamento, fechamento das duas pistas e ordem entre reversão do cliente, reinstalação e reabertura. (x_3_brief.md:30, app/docs/PISTA.md:174-179) |
+
+Essas escolhas determinam o comportamento que o selo deve cobrar. Deixá-las para o verificador produziria outra rodada de decisão de desenho após a construção. (CLAUDE.md:19-25,175-180)
+
+### No construtor e no verificador do diff, com RED
+
+- Identificação confiável dos processos anteriores ao rename, inclusive PID reciclado e lançamento destacado atrasado. (x_4_servidor.sh:25-27, x_5_roda.sh:9-19)
+- Exclusão efetiva entre fechamento, publicação do pedido, cancelamento e lançamento. (x_3_brief.md:23,31)
+- Ausência de arquivamento durante a drenagem e restauração sem corrida com leitores. (x_3_brief.md:23-24)
+- Volta com pedido novo suspenso, marcador conservado e reabertura pelo rename final. (x_3_brief.md:23)
+- Falhas intermediárias de rename, hash, Docker e deploy, comprovando que a pista permanece fechada. (x_3_brief.md:22-23,30) [nao verificado]
+- Preservação das asserções e dos mutantes dos selos atingidos, com o rito pétreo integral. (x_3_brief.md:58-61, CLAUDE.md:293-307)
+
+## Conclusão
+
+**Fechar as decisões 4 e 11 e entregar ao construtor.** Os demais pontos já definidos e os 24 casos anteriores seguem para verificação do diff. (x_3_brief.md:20-31,58-61)
+
+Resultados dos REDs, viabilidade operacional da identificação dos processos nas pistas, hashes instalados e medições de produção permanecem [nao verificado].
+
+Nenhum arquivo foi alterado. A resposta é o conteúdo proposto para o `r.md`, apresentado aqui conforme a restrição de somente leitura.
+
+## 18/12 20:30 · sessao 6939b9f2c95e · - · - · origem=Ronald (tmux)
+
+RESUMO: bloqueia 3 | fila 1 | proximo: conferir aval literal, harmonizar descarte e fechar o selo | onde: .claude/skills/raias-e-pouso/SKILL.md:75
+
+## 1. Fidelidade ao aval
+
+O `x_2_aval.txt` não veio no dado fornecido. A comparação integral permanece [nao verificado]. A cópia contém o resumo do aval em `app/docs/PROMPTS.md:3863` e `app/docs/BACKLOG.md:2967`.
+
+| Trecho novo | Conferência |
+|---|---|
+| Quem cria remove no mesmo ato as cópias além das duas mais novas | Limite confirmado. Responsável, momento e critério de idade [nao verificado]. |
+| O pouso remove todas as cópias da obra | Confirmado pelo resumo do aval. | [nao verificado]
+| Antes, ref em `refs/rescaldo` | [nao verificado] |
+| `git worktree remove` sem `--force` | [nao verificado] |
+| Sem script novo | [nao verificado] |
+| Proibições de remoção | [nao verificado] |
+
+Fonte do texto candidato: `.claude/skills/raias-e-pouso/SKILL.md:75`.
+
+**Achado 1 — bloqueia.** A fidelidade literal das condições acrescentadas permanece sem prova. O PRINCIPIO determina que dúvida bloqueia (`CLAUDE.md:167`, `app/docs/LEIS.md:62`).
+
+## 2. Contradições com regras vivas
+
+**Achado 2 — bloqueia. Descarte da worktree recusada.**
+
+- A regra nova exige remoção sem `--force` e proíbe remover cópia suja (`.claude/skills/raias-e-pouso/SKILL.md:75`).
+- A regra vigente exige descarte pelo comando da `.recusa`, com `flock -n` e `worktree remove --force` (`.claude/skills/codex-e-agentes/SKILL.md:44-47`).
+- O wrapper efetivamente emite essa instrução quando o inventário reprova (`bin/codex_pergunta.sh:1208-1214`).
+
+**Estado que falha:** cópia com inventário reprovado, alterações proibidas e lease livre. O Code recebe uma ordem de descarte incompatível com a nova regra. Bloqueia por regressão ou dúvida sobre a conduta aplicável (`CLAUDE.md:163-167`).
+
+O ato sobre o estoque existente continua esperando o `!` do Ronald (`app/docs/CORTES.md:768`). A execução desse ato e o efeito real da regra nova permanecem [nao verificado].
+
+## 3. Mordida do selo
+
+Conferi o próprio `_julgar`, com mutações em memória (`bin/tests/test_copias_por_obra.sh:12-27`).
+
+| Frase | Apagada | Trocada |
+|---|---|---|
+| Título | Vermelho | Vermelho |
+| Limite de duas cópias | Vermelho | Vermelho |
+| Limpeza no pouso | Vermelho | Vermelho | [nao verificado]
+| Ref, comando e ausência de script | Vermelho | Vermelho |
+| Proibições | Vermelho | Vermelho |
+
+O texto original retornou `0`. Todas as dez mutações retornaram `1`.
+
+**Achado 3 — bloqueia. Selo aceita regra contraditória.**
+
+Estado errado comprovado em memória, acrescentando após a linha 75:
+
+```text
+EXCECAO: pode remover copia suja sem ref de volta.
+```
+
+Resultado:
+
+- `_julgar` retorna `0`.
+- Os três MORDE continuam vermelhos.
+- Nenhuma linha protegida pelo `.ref` desaparece.
+
+O selo procura substrings pelo arquivo inteiro e aceita a exceção contraditória (`bin/tests/test_copias_por_obra.sh:20-27`, `:47-58`). O selo de preservação também aceita linhas adicionais (`bin/tests/test_claude_md_regras_preservadas.sh:125-130`).
+
+Bloqueia pela insuficiência do selo da regra obrigatória nesta entrega (`CLAUDE.md:164-167`).
+
+## 4. `claude_md_linhas.ref`
+
+**Verde.** Recalculei os hashes pelo critério de `bin/tests/test_claude_md_regras_preservadas.sh:122-124`.
+
+| Skill | SHA-256 | Referência |
+|---|---|---|
+| Linha 74 | `bf0e4b9640b08064f25d9811734fb8a201a50ce5568d4609469c8d8f9c10d0f5` | `bin/tests/claude_md_linhas.ref:642` |
+| Linha 75 | `dbd184a88fe83d2e3aedff3984d9dcc107795f29306ad95a8874bd812e96fcda` | `bin/tests/claude_md_linhas.ref:774` |
+
+Multiconjunto atual: 881 linhas esperadas, 881 presentes, zero faltantes, zero excedentes, ordenação correta. O diff fornecido acrescenta dois hashes sem retirar nenhum. A comparação independente com a main permanece [nao verificado].
+
+## 5. Leitores
+
+| Leitor | Situação |
+|---|---|
+| Agentes que operam raias e pousos (`CLAUDE.md:76-81`) | Conflito de conduta do achado 2. |
+| `bin/tests/test_instrumento_so_com_efeito.sh:11-27` | Frases exigidas preservadas. |
+| `bin/tests/test_claude_md_regras_preservadas.sh:93-147` | Composto e `.ref` compatíveis. |
+| `bin/tests/test_suite_sh.sh:20-35` | Âncora preservada. |
+| `bin/tests/test_agente_no_modelo.sh:357-367` | Âncoras preservadas. |
+| `bin/tests/test_teto_construtores_fonte_unica.sh:15-51` | Predicados preservados. |
+| `bin/tests/test_segredo_fora_do_argv.sh:34-40` | Nenhuma instrução nova de senha no argv. |
+
+O selo novo tem chamadores pelo glob de `bin/regua.sh:138-145` e `bin/suite_impacto_host.sh:16-48`.
+
+**Fila 1 — registro do nome.** O identificador novo também deveria entrar em `claude_md_regras.ref`, conforme a instrução do selo. O leitor trata sua ausência como informação, e o hash do título já garante sua preservação literal (`bin/tests/test_claude_md_regras_preservadas.sh:9-11`, `:149-150`).
+
+Execução integral dos selos, suite e opus final com `APROVA-DIFF`: [nao verificado]. O rito de mão única permanece obrigatório (`CLAUDE.md:301-302`). [nao verificado]
+
+## 18/12 20:29 · sessao a3193e956681 · - · - · origem=Ronald (tmux)
+
+- Anexo x2 mostram ambos os testes com `0 != 1` em pendente e a justificativa rejeitada. Anexo x1, identificado pelo SHA atual, demonstra que passaram dessa etapa e falharam nas asserções seguintes, `app/ponto/tests/test_envio_justificativa_unico.py:137-143`.
+- O ajudante atualmente cria um vínculo de escala e gera células reais, `app/ponto/tests/test_envio_justificativa_unico.py:111-128`. E6 e E7 o chamam nas linhas 209 e 220, respectivamente.
+- A ausência de vínculo explica a mudança observada. A grade sem escala produz folga, `app/escala/utils.py:1746-1753,1923-1945`. O cartório incorpora esse resultado à ata, `app/ponto/services/cartorio.py:773-775`. O juiz reconhece dia sem trabalho, `app/chamados/juizes.py:507-521`, o chamado deixa de protestar e pode ser encerrado, `app/ponto/services/cartorio.py:1713-1714,1828,1843-1859`, com rejeição automática da justificativa, `app/ponto/services/justificativa.py:474-487,570`.
+- A comparação direta dos commits está indisponível. A cópia não possui histórico Git e x2 não identifica SHA. A identidade de x2 com `cc1980ceb`, o diff integral e o ramo exato da antiga rejeição permanecem [não verificado].
+- Há registro histórico no próprio código de chamados vivos sem marcos nomeados, `app/chamados/reconciliador.py:865-879`, inclusive casos do reemissor c2 com apenas o dia e origem. A presença atual em produção do estado integral das fixtures permanece [não verificado].
+- Lei aplicável à eleição, `app/docs/CORTES.md:517`, determina a cobrança mais nova pelo C8. Cura na origem, `app/docs/LEIS.md:59` e `CLAUDE.md:11-12`. RED adversarial, `CLAUDE.md:22-23`. Escritor canônico, `app/docs/LEIS.md:65` e `CLAUDE.md:26-28`.
+
+## 18/12 20:29 · sessao ad5ec50ef2f3 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 3 | proximo: corrigir F1 e conferir a autoridade e o alcance da escrita da F3 | onde: app/ponto/services/esmeril_espelho.py:185
+
+## 1. Achados bloqueantes
+
+### B1 — F1: A6 publica três dias onde existem somente dois
+
+A descrição da A6 exige hora extra semelhante em **3+ dias**. O contador usa uma lista de períodos, podendo repetir o mesmo dia julgado. O teste novo exige expressamente `[D1, D1, D2]` como resultado válido. `app/ponto/services/esmeril_espelho.py:20,188-194`, `app/ponto/tests/test_esmeril_espelho.py:184-195`.
+
+O próprio contraexemplo da fixture demonstra a divergência. Três períodos com 60 minutos de HE, pertencentes a somente dois dias de jornada, fazem nascer A6. O copiloto recebe `ocorrencias=3` e a lavra da frota contabiliza três ocorrências sob a descrição de três dias. `app/ponto/services/esmeril_espelho.py:206-215,244-258`.
+
+**BLOQUEIA por contrato não cumprido**, com produtor de produção no cron do Esmeril. A1 utiliza corretamente um conjunto de dias distintos. `app/config/crons.py:694`, `app/ponto/services/esmeril_espelho.py:184-187`.
+
+### B2 — F1: ausência de resposta do juiz derruba o retrato inteiro
+
+F1 carrega as batidas, calcula o motor e posteriormente consulta o histórico do juiz. O acesso `dia_por_pk[pk_por_instante[p.entrada]]` exige que a marca permaneça apurável entre essas operações. Ambas as assinaturas fazem esse acesso fora do tratamento de exceção do motor. `app/ponto/services/esmeril_espelho.py:167-191`.
+
+Contraexemplo concreto:
+
+- O motor calcula um período elegível para A1 ou A6.
+- Outra operação retrata sua entrada pela porta existente.
+- A consulta histórica exclui a PK retratada.
+- A assinatura levanta `KeyError`. A lavra completa da frota é interrompida antes da publicação do retrato.
+
+`app/ponto/registro_batida.py:392-400`, `app/ponto/turnos.py:3017-3024,3158-3164`, `app/ponto/services/esmeril_espelho.py:182-191,240-244,326-334`.
+
+**BLOQUEIA por regressão de execução.** A BASE conseguia extrair a data do período já calculado. A existência desse intercalamento concreto na frota está [nao verificado].
+
+### B3 — F3: `_eh_abertura` recebe julgamento com alimentação diferente da autoridade histórica
+
+O único chamador de produção localizado passa `t.data_turno`. Entretanto, esse `t` vem de um pareamento local alimentado com os marcos fixos de `d0`, sem o mapa histórico de DNA, papéis da ata e segmentação por vínculo utilizados pelo juiz histórico. `app/ponto/management/commands/reconciliar_fantasmas.py:69-105`, `app/ponto/turnos.py:1898-1957`.
+
+Contraexemplo:
+
+- Segunda-feira tem escala diurna 08h–16h.
+- Terça-feira tem escala noturna 23h–07h.
+- E terça às 00h50, S terça às 07h.
+- O juiz histórico examina os marcos de segunda, que não cruzam a meia-noite, e atribui a entrada à terça.
+- `_completude`, examinando terça, fornece ao pareador a escala fixa 23h–07h. Sem mapa por dia, o pareador usa essa mesma escala como borda da segunda-feira e pode atribuir a jornada à segunda.
+
+`app/ponto/turnos.py:300-317,1241-1289`, `app/ponto/management/commands/reconciliar_fantasmas.py:83-108`.
+
+O teste R4 utiliza marcos compatíveis com a atribuição esperada e não exercita essa divergência de alimentação. `app/ponto/tests/test_completude_marcos_do_dia.py:70-99`.
+
+**BLOQUEIA por contrato de autoridade não cumprido.** O efeito localizado é diagnóstico do reconciliador. A decisão de fechar o chamado se apoia separadamente no núcleo. `app/ponto/management/commands/reconciliar_fantasmas.py:186-232`.
+
+### B4 — F3: abandono pode alcançar uma competência exportada que a BASE não alcançaria
+
+O próprio R5 fornece o contraexemplo. Turno de 19/10, entrada física em 20/10 às 00h50. Aos 72h, F3 cria faltas de 20, 21 e 22/10. A BASE ainda recusaria o lançamento pela condição de quatro dias. `app/ponto/tests/test_abandono_nucleo.py:83-94`, `app/ponto/management/commands/marcar_abandono_provisorio.py:53-81`.
+
+Com corte 21, a falta adicional de 20/10 pertence à competência 10. Se esta estiver exportada, o comando passa a alcançar uma competência anterior à da entrada física como consequência direta da troca. A porta de ausência contém dispensa expressa da trava para esse comando de RH. `app/ponto/janelas.py:22-45`, `app/ponto/services/ausencia.py:421-444`.
+
+Existe caminho de escrita efetivo:
+
+`garantir_ausencia` → `post_save` → `julgar_celula` → `carimbar` → alteração de `CelulaDia.ausencia`. Se veredito ou ata mudarem, há também agendamento do recálculo mensal. `app/ponto/services/ausencia.py:714-723`, `app/ponto/signals.py:180-183`, `app/ponto/services/cartorio.py:1588,2212`, `app/ponto/portas/celula.py:1817-1840,1557-1577`.
+
+A guarda do cartório relativa à entrega tem predicados específicos. Uma célula vigente sem batida pareável no próprio dia pode seguir pela lavra normal. `app/ponto/services/cartorio.py:1287-1304,1648-1662`.
+
+**BLOQUEIA pelo alcance adicional sobre competência exportada**, conforme o critério desta verificação. A existência efetiva de exportação nesse cenário, a alteração monetária e o movimento de um TXT entregue estão [nao verificado].
+
+## 2. Achados de fila
+
+| Achado | Contraexemplo e evidência |
+|---|---|
+| **FILA 1 — F4, mapa parcialmente ausente** | Dois períodos, mapa contendo somente o primeiro. Se o juiz recuperar o segundo, `erro_dia_da_jornada` permanece zero e a cópia entregue ao calculador elimina também seu contador de ausência de dia. A recuperação fica invisível no resumo. `app/ponto/management/commands/diff_calculador.py:215-229,278-299`, `app/ponto/calculador/alimentacao.py:87-96`. Produtor real de mapa parcial [nao verificado]. |
+| **FILA 2 — F4, autópsia agrupa jornadas distintas** | E16–S20 em D e E03–S07h30 em D+1 são jornadas independentes no contraexemplo documentado pelo juiz. O gap de sete horas conserva ambas no mesmo bloco da autópsia, atribuindo os 510 minutos a D pela primeira PK. Limitação anterior à fatia, conservada pelo método de medição. `app/ponto/turnos.py:1250-1251`, `app/ponto/management/commands/e6_piso_autopsia.py:84-106`. |
+| **FILA 3 — F2, hora da tentativa offline** | S às 06h50 recebida às 12h do dia seguinte conserva a data correta da jornada, porém `hora_tentativa` registra 12h. Problema anterior à troca. O contexto mantém ainda o timestamp efetivo e o recebimento, separadamente. `app/api/tests/test_dia_da_batida_f2.py:106-111`, `app/api/views.py:631-633,751-756`, `app/api/views_core.py:619-621,739-744`. Leitura dessa hora aninhada para decisão de negócio [nao verificado]. |
+
+## 3. Conferência dos nove sítios
+
+| Sítios | Autoridade e unidade |
+|---|---|
+| 28–29, F1 | Consulta `dia_das_batidas` por PK recuperada pelo instante da entrada. A1 conta dias. A6 conta períodos, incidindo B1 e B2. `app/ponto/services/esmeril_espelho.py:181-194`. |
+| 01–02, F2 | Recorte singular do juiz depois da gravação. Uma data por saída identificada. `app/api/views.py:738-746`, `app/api/views_core.py:726-734`. |
+| 05, F3 | Mapa histórico por PK em lote. Agrupa dias distintos e calcula minutos desde a meia-noite local da jornada. `app/chamados/services/desvio_escala.py:64-100,120-130`. |
+| 12, F3 | Recebe `data_turno` obrigatoriamente. A alimentação anterior ao julgamento apresenta B3. `app/escala/utils.py:174-205`, `app/ponto/management/commands/reconciliar_fantasmas.py:98-105`. |
+| 21, F3 | Consome `data_turno` do turno aberto histórico. Conta dias inteiros posteriores à jornada, mantendo o corte temporal de 72h. Incide B4. `app/ponto/management/commands/marcar_abandono_provisorio.py:46-81`. |
+| 18, F4 | Prioriza o dia publicado pelo motor. Na lacuna, consulta o juiz por PK e transporta a resposta ao instante do período. `app/ponto/management/commands/diff_calculador.py:215-280`. |
+| 19, F4 | Consulta o juiz por PK da primeira marca de cada bloco. Soma minutos dos pares completos. `app/ponto/management/commands/e6_piso_autopsia.py:71-106`. |
+
+O universo histórico exclui retratadas, conserva a data física das sobras apuráveis e sobrepõe o dia dos turnos reclamantes. `app/ponto/turnos.py:3017-3054,3105-3113`.
+
+## 4. Semântica, leitores e casos de borda
+
+### F1
+
+O Esmeril produz assinaturas, contagens e datas para o copiloto, a lavra da frota e a lista Cadastro x Realidade. A janela é inclusiva, da competência aberta mais antiga até ontem. O dia publicado passa a ser o da jornada. `app/ponto/services/esmeril_espelho.py:39-64,206-259`, `app/api/views_mensageria.py:1824-1825`, `app/escala/services/cadastro_realidade.py:1060,1146-1149`.
+
+Dois períodos de um mesmo dia contam uma vez em A1. A6 conserva a multiplicidade problemática descrita em B1. A ausência de resposta causa B2. Sem vínculo ou sem células, os retornos continuam protegidos pelos ramos anteriores. `app/ponto/services/esmeril_espelho.py:98-105,166-194`.
+
+### F2 — ambas as portas
+
+**Nenhum consumo da chave incompleta foi encontrado no caminho normal.**
+
+- O dedup antecipado e as decisões sobre a hora efetiva precedem a criação do contexto alterado. `app/api/views.py:514-629`, `app/api/views_core.py:497-617`.
+- A gravação recebe os campos da batida, sem receber `contexto_anomalia`. Colisão e reutilização retornam sem emitir esse contexto. `app/api/views.py:660-692`, `app/api/views_core.py:648-680`.
+- Na criação, o juiz preenche `data` ou retira a chave completa e o motivo correspondente. Só depois ocorre a entrega ao emissor. `app/api/views.py:738-760`, `app/api/views_core.py:726-748`.
+- O emissor grava o contexto e gera perguntas. O leitor de `data_evento` trabalha com dia do fato e com a PK da última batida. `app/chamados/services/disputa_emissao.py:614-627,389-414,730-751`.
+
+A saída órfã noturna, a diurna e a recebida dentro das 48h offline já recebiam a data final do juiz na BASE. A retirada da data provisória preserva esse resultado. `app/api/hora_do_aparelho.py:61-66`, `app/api/tests/test_dia_da_batida_f2.py:88-119`, `app/api/views.py:738-746`.
+
+Na ausência de resposta do juiz, a batida permanece gravada e a hipótese de saída sem entrada sai do contexto. Uma exceção levantada pelo juiz pode interromper a resposta HTTP, risco já existente. A remoção desta fatia não cria esse caminho. `app/ponto/registro_batida.py:171-230`, `app/api/views.py:660-746`, `app/api/views_core.py:648-734`. Comportamento transacional sob todas as exceções em produção [nao verificado].
+
+### F3 — desvio, abertura e abandono
+
+O desvio utiliza minutos de relógio local desde a meia-noite da jornada. Uma volta às 02h do dia seguinte passa a valer 1560 minutos. O filtro físico de candidatas continua inclusivo nos dois extremos, com `hoje − 84 dias` até `hoje`. Assim, a janela de aquisição permanece civil e o agrupamento passa a ser por jornada. `app/chamados/services/desvio_escala.py:38-42,70-100`.
+
+- Duas partes do mesmo dia entram no mesmo grupo. Sem dia julgado, a candidata é descartada. Sem marcos disponíveis, retorna `None`. `app/chamados/services/desvio_escala.py:54-98`.
+- Os consumidores do desvio são o explicador e o flip automático. A causa e as notas do flip podem mudar, mas a seleção da batida para o flip precede a medição do desvio. `app/chamados/services/explicador.py:198-205`, `app/ponto/management/commands/flip_automatico.py:42-82`.
+- Os três chamadores de `_eh_abertura` localizados foram atualizados. São o reconciliador e dois testes. `app/ponto/management/commands/reconciliar_fantasmas.py:105`, `app/escala/tests/test_abertura_dna.py:48`, `app/escala/tests/test_ancora_retroativa.py:128`.
+- O abandono passa a produzir faltas a partir do dia seguinte à jornada, até ontem, inclusive. A alteração é compatível com L-085 e com o caso especificado no censo. O alcance de competência indicado em B4 exige resolução. `app/docs/LEIS.md:119`, `app/ponto/management/commands/marcar_abandono_provisorio.py:53-81`.
+
+A falta provisória pode suspender cobranças por ausência aberta e alterar a célula, mesmo antes da decisão do DP. `app/ponto/turnos.py:2599-2609`, `app/ponto/signals.py:289-319`, `app/chamados/services/silencio_ausencia.py:60-96`.
+
+### F4 — instrumentos
+
+O DIFF soma rubricas por dia em horas, com intervalo de competência inclusivo. A lacuna irrecuperável de um período normal é declarada em quantidade de períodos e minutos trabalhados. A autópsia declara quantidade de blocos e minutos dos pares completos. `app/ponto/management/commands/diff_calculador.py:267-302,586-591`, `app/ponto/management/commands/e6_piso_autopsia.py:94-106,132-141`.
+
+A saída antiga de ambos os instrumentos permanece reconhecível, acrescida dos contadores condicionais. Os dois comandos constam como atos de medição, e não encontrei leitor automático desses novos contadores nos chamadores pesquisados. Consumidores externos ou dinâmicos [nao verificado]. `app/config/crons.py:1129-1133,1163-1167`.
+
+O DIFF conserva a autoridade do motor quando há publicação expressa. Em particular, o controle R2 exige preservar um dia publicado diferente do juiz histórico. `app/ponto/tests/test_instrumentos_dia_do_turno.py:125-135`.
+
+## 5. Catracas
+
+Executei os dois medidores estáticos em memória, sem Django e sem criação de arquivos. [nao verificado]
+
+### Primeira catraca — correta
+
+| Contagem | BASE, conforme censo fornecido | Árvore atual |
+|---|---:|---:|
+| J | 48 | **39** |
+| P | 85 | **85** |
+| E | 55 | **55** |
+
+O detector oficial e o registro atual produziram diferenças vazias nos dois sentidos. As nove baixas correspondem às duas ocorrências de F1, duas de F2, três de F3 e duas de F4. As duas formas legadas retiradas correspondem ao DIFF e à autópsia. Os filtros P do desvio apenas mudaram de função. `app/ponto/tests/test_contract_no_batida_date.py:134-142,148-175,242-249,279-292,346-350,410-456`.
+
+Nenhuma reclassificação J para P/E foi identificada no diff fornecido. `app/ponto/tests/test_contract_no_batida_date.py:410-456`.
+
+### Segunda catraca — correta
+
+| Registro | BASE fornecida | Atual |
+|---|---:|---:|
+| A1 | 6 | 6 |
+| Pareadores | 9 | 9 |
+| B1 | 51 | 48 |
+| Derivações de dia | 54 | 51 |
+| A2 menos A1 | 9 | 9 |
+| B2 menos B1 | 126 | 121 |
+
+As baixas B1 retiram três funções e quatro ocorrências. `assinaturas_do_colab` tinha duas, `medir_desvio` e `marcar_abandono_provisorio` tinham uma cada. As cinco baixas em `CLASSIFICAR` são as duas portas da API, `_eh_abertura`, `_dia_do` e a autópsia. `app/core/tests/test_medida_turno_do_par.py:131-132,191-311,314-412`.
+
+Comparei números, identidades ordenadas, multiplicidades, `CLASSIFICAR` e composição com o resultado integral do medidor. Todos coincidiram. `app/core/medida_turno_do_par.py:335-454`, `app/core/tests/test_medida_turno_do_par.py:526-558,624-630`.
+
+## 6. Dinheiro
+
+- **F1.** O dinheiro do motor é consultado para classificar assinaturas. O leitor usado no cálculo de escala certa retorna antecipadamente por A2/A8, antes do trecho alterado. `app/escala/services/escala_certa.py:42`, `app/ponto/services/esmeril_espelho.py:107-111,167-194`.
+- **F2.** A gravação e o agendamento financeiro da própria batida precedem a atribuição final da data do contexto. `app/ponto/registro_batida.py:222-230`, `app/api/views.py:660-746`, `app/api/views_core.py:648-734`.
+- **F3.** Há alteração efetiva dos fatos persistidos, das células atingidas e potencialmente do fechamento. Faltas abertas não entram diretamente no dinheiro. Quando aprovadas, seus minutos são derivados do previsto e entram no contador de falta da folha. `app/ponto/turnos.py:2599-2609`, `app/ponto/models.py:892-903`, `app/folha/export.py:125-141`, `app/ponto/services/fechamento.py:1163-1165,1270`. O risco sobre exportadas está em B4.
+- **F4.** A cópia alterada do resultado serve à medição local. A captura do fechamento substitui temporariamente `dia_pago.lavrar`, restaurando-o ao final. O caminho novo não entrega essa cópia à lavratura financeira. `app/ponto/management/commands/diff_calculador.py:127-145,296-302,346,452`.
+
+Portanto, não é possível certificar impacto financeiro zero para F3. DIFF das competências 10, 11 e 12 [nao verificado].
+
+## 7. Selos
+
+| Fatia | Parecer |
+|---|---|
+| F1 | Os REDs mordem as datas e a cardinalidade de A1. O R4 de A6 cristaliza o contrato divergente de B1. A ausência de resposta concorrente não está coberta. `app/ponto/tests/test_esmeril_espelho.py:137-195`. |
+| F2 | As caracterizações percorrem as duas portas reais. Os mutantes da data provisória mordem estruturalmente. Os da ausência da atribuição final e da retirada da chave mordem o comportamento. `app/api/tests/test_dia_da_batida_f2.py:65-158`. |
+| F3 | R1/R2 comparam minutos e jornadas, R4 compara completude e R5 compara faltas persistidas. Faltam os casos de alimentação divergente e de competência exportada. `app/chamados/tests/test_desvio_escala.py:94-125`, `app/ponto/tests/test_completude_marcos_do_dia.py:70-99`, `app/ponto/tests/test_abandono_nucleo.py:83-105`. |
+| F4 | Os REDs verificam destino dos minutos e declaração de lacuna. R4 injeta uma inconsistência na publicação do motor. É uma prova do tratamento da falha, cuja ocorrência pelo produtor real está [nao verificado]. `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-166`. |
+
+Os anexos x_5 e x_9 informam controles verdes e morte dos mutantes enumerados. A execução independente dessas baterias e da suíte completa está [nao verificado]. [nao verificado]
+
+**Conclusão.** As baixas mecânicas são legítimas. Os quatro bloqueios são de comportamento e contrato. A árvore fornecida não contém metadados Git acessíveis, portanto usei x_1 para as comparações com a BASE. A identidade criptográfica da cópia está [nao verificado]. Nenhum arquivo foi alterado.
 
 ## 18/12 20:28 · sessao 0a7fd8317984 · MOTOR-LE-O-TURNO · verificador · origem=Code
 
@@ -756,287 +1275,4 @@ O rito pétreo e o padrão de instrumento conferem. `CLAUDE.md:293-307`, `app/do
 
 perguntas de lei: 0
 
-## 18/12 19:55 · sessao e9b3ac611488 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: completar o contrato do cancela no brief | onde: app/docs/RELATO-ARQUIVO.md:45752
-
-**A. Conferência factual**
-
-- Confirmado: `estado` percorre todo `runs`, com dois processos por entrada terminada ou em voo e um por entrada na fila. A condição do aval para incluir retenção está satisfeita. `x_4_servidor.sh:34-40`.
-- Confirmados o parallel padrão 8, as duas vagas fixas e a divisão por 2 na estimativa. `x_4_servidor.sh:15-26`, `x_5_roda.sh:23-34`, `bin/suite.sh:514-547`.
-- Os cinco simuladores do ping antigo e a classificação dos selos conferem com a correção de x_2. `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`, `bin/codex_pergunta.sh:293-303`.
-- Os registros vivos constam de x_8, conforme explica `x_2_texto_da_sessao.md:12`. A referência original ao RELATO:3 é [nao verificado].
-- Cópia dos quatro scripts, igualdade por diff, 2632/3461 bytes, 5566 entradas, 1,7 GB, dez núcleos, carga 30, fila 29–32, 0% ocioso, memória 5,9 GB, swap, duas suítes simultâneas, 32/13 s e falha do NOC são [nao verificado]. Isso não impede a decisão de corrigir a admissão e a varredura demonstradas pelo código.
-
-**B. Escopo**
-
-A divisão em duas voltas, o painel entregue pela sessão, a retenção de 200 terminados e a FIFO estrita cabem no aval. O teto 8 permanece. A FIFO proposta é mais rigorosa que a implementação atual, que compara IDs e pula pedidos ainda sem PID. `x_7_os_dois_avais.txt:1-2`, `x_5_roda.sh:10-21`, `app/docs/PROMPTS.md:2835`.
-
-**C. Divergência restante**
-
-A decisão 12 corrige o rc e a limpeza dos bancos, mas especifica log com hora e ID, omitindo **quem**. O caso de cancelamento em voo exige apenas desaparecer como rodando. O contrato exige desaparecer inteiramente de `estado`, devolver rc 130 com indicação de cancelamento e registrar a medida antes/depois e quem/quando/id. `x_3_brief.md:31,41`, `app/docs/RELATO-ARQUIVO.md:45752`.
-
-O restante do rito pétreo e o contrato de desligamento conferem. `CLAUDE.md:293-307`, `app/docs/PISTA.md:174-180`, `x_8_contrato_e_corte.txt:4`.
-
-**D. Pronto**
-
-Verificável pelos REDs e mutantes previstos, incluindo concorrência, morte do dono, retenção, rota e cancelamento com o contrato completo. Na instalação, conferir a versão nas duas pistas, testar os painéis com timeout individual e registrar as quatro medidas por pista durante duas horas antes e depois. Execução e resultados [nao verificado]. `x_3_brief.md:34-49`, `x_7_os_dois_avais.txt:1`, `CLAUDE.md:22-30`.
-
-perguntas de lei: 0
-
-## 18/12 19:55 · sessao 55176850cb2b · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: completar o contrato de cancela no brief | onde: app/docs/RELATO-ARQUIVO.md:45752
-
-**A. Conferência**
-
-- Confirmados o teto 8, as duas vagas, a divisão por 2 e o default remoto 8. `bin/suite.sh:191-204,514-547,665`; `x_4_servidor.sh:16-24`; `x_5_roda.sh:25-35`.
-- Confirmadas as cinco simulações do ping antigo e a classificação dos quatro selos. A correção em x_2 procede. `bin/codex_pergunta.sh:293-303`; `bin/tests/test_suite_pista_c16.sh:89,365`; `bin/tests/test_suite_pouso_na_pista.sh:133`; `bin/tests/test_suite_rota_pista.sh:59,477`; `bin/tests/test_acorda.sh:386`.
-- O estado percorre todo o histórico. A correção do custo por entrada em x_2:9 procede. `x_4_servidor.sh:35-40`.
-- Horário, carga, núcleos, memória, trabalhadores simultâneos, latências, timeout do NOC, 5.566 entradas, 1,7 GB e igualdade das instalações [nao verificado]. Isso limita a comprovação quantitativa, sem invalidar o defeito identificado no código.
-
-**B. Escopo**
-
-- Admissão por peso, FIFO, retenção e versionamento cabem nos dois avais. A entrega separada dos painéis mantém o item 2 devido até sua instalação. `x_7_os_dois_avais.txt:1-2`; `x_2_texto_da_sessao.md:2-4`.
-- A FIFO estrita exige prova adicional de ordem de chegada real. Hoje a ordem é pelo ID e pode ignorar pasta ainda sem PID. `x_5_roda.sh:11-23`.
-- Paralelismo e prazos atuais dos painéis [nao verificado] diretamente, pois constam apenas do censo fornecido.
-
-**C. Lei**
-
-- LEI-AKITA 6 e cláusula pétrea conferem, inclusive a segunda volta após o pouso da dependência. `CLAUDE.md:24-25,293-307`; `app/docs/CORTES.md:709-710`.
-- **Divergência restante:** o contrato de cancela exige que o ID desapareça do estado, resposta `cancelado` com rc 130 e trilha com quem/quando/id. O brief exige apenas hora/id no log e, para job em voo, que deixe de aparecer como rodando. Falta incorporar o contrato inteiro. `app/docs/RELATO-ARQUIVO.md:45752`; `x_3_brief.md:31,41`; `CLAUDE.md:26-28`.
-
-**D. Pronto**
-
-Verificável por REDs, mutantes, concorrência, cancelamento completo, certificação em parallel 8, conferência da versão dos dois scripts em ambas as pistas e teste de timeout isolado dos painéis. Medir as quatro grandezas por pista, durante 2 h antes e 2 h depois, registrando no RELATO. `x_3_brief.md:49`; `app/docs/PROMPTS.md:2835`; `x_1_aval.txt:1`. Resultados [nao verificado].
-
-perguntas de lei: 0
-
-## 18/12 19:51 · sessao b7d4d46f264a · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: harmonizar os casos de admissao e o contrato de cancelamento | onde: x_3_brief.md:42
-
-**A. Conferência factual**
-
-- Conferem a LEI-AKITA 6, o teto de parallel 8, o padrão remoto 8 e as duas vagas atuais. `CLAUDE.md:24-25`, `bin/suite.sh:201-204`, `x_4_servidor.sh:15-23`, `x_5_roda.sh:25-30`.
-- Conferem a varredura integral de `runs` e a divisão por dois na estimativa. x_2 corrige precisamente o custo por entrada do estado. `x_4_servidor.sh:35-40`, `bin/suite.sh:543-547`, `x_2_texto_da_sessao.md:9`.
-- Conferem os cinco pontos de simulação do ping e a classificação dos selos fechados. A correção de x_2 procede. `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`, `bin/codex_pergunta.sh:293-303`.
-- Carga 30, 10 núcleos, fila 29–32, 0% ocioso, 5,9 GB disponíveis, swap, execução simultânea, tempos 32/13 s, falso zero, timeout, 5566 entradas, 1,7 GB e identidade dos arquivos de 2632/3461 bytes [nao verificado]. A decisão técnica permanece fundamentada pelos limites fixos demonstrados no código. `bin/suite.sh:514-547`.
-
-**B. Escopo**
-
-A divisão da entrega, a retenção de 200 terminados, a versão dos dois scripts e a FIFO cabem nos dois avais. O item dos painéis continua devido até a instalação. `x_7_os_dois_avais.txt:1-2`, `x_2_texto_da_sessao.md:2-4`.
-
-**Duas divergências restantes**
-
-1. O caso de pasta antiga com dono morto exige peso zero incondicionalmente, contrariando a reserva enquanto o container estiver vivo. A correção de x_2 chegou à decisão 3, mas falta harmonizar esse caso. `x_3_brief.md:22,42`.
-2. O contrato escrito de cancelamento exige rc 2 para ID inexistente, retirada do estado e limpeza do banco de teste. O servidor fornecido diverge e o brief cobre apenas parte desse contrato. `app/docs/RELATO-ARQUIVO.md:45752`, `x_4_servidor.sh:35-40,47-54`, `x_3_brief.md:40`.
-
-**C. Leis**
-
-A segunda volta pelo Codex, condicionada ao pouso da PETREA, está correta. A prioridade do bug fundamenta a intervenção. `CLAUDE.md:24-25,293-305`. [nao verificado]
-
-O registro do aval em CORTES e do contrato no RELATO, afirmados por x_2, está ausente na cópia examinada [nao verificado]. O contrato é exigido antes da construção. `app/docs/PISTA.md:174-179`.
-
-**D. Pronto**
-
-Verificável mediante RED, mutantes e selos verdes nas duas voltas, incluindo concorrência, cancelamento, retenção, rota e desligamento do container. Conferir os digests nas duas instalações, simular timeout independente nos painéis e registrar as quatro medidas por pista durante duas horas antes e depois. `x_3_brief.md:33-47`, `x_1_aval.txt:1`, `CLAUDE.md:22-23,171-173`.
-
-Resultados dos testes, instalação e medições completas [nao verificado]. [nao verificado]
-
-perguntas de lei: 0
-
-## 18/12 19:50 · sessao 21d40580f653 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: acertar o contrato do instrumento e a reversao | onde: app/docs/PISTA.md:174
-
-**A. Conferência**
-
-- Confirmado o defeito: duas vagas fixas, espera dividida por 2, parallel remoto padrão 8 e varredura integral de `runs`. O custo de dois processos por job iniciado ou terminado e um por job na fila foi corretamente retificado em x_2. `bin/suite.sh:514-547,665`, `x_4_servidor.sh:15-40`, `x_5_roda.sh:10-34`.
-- Os cinco simuladores de ping e o mutante conferem. A classificação dos dois selos fechados também. `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_rota_pista.sh:44,59,477`, `bin/tests/test_acorda.sh:60,386`, `bin/codex_pergunta.sh:293-303`.
-- Cópias idênticas, 2632/3461 bytes, 5566 entradas, 1,7 GB, núcleos, carga e tempos medidos [nao verificado]. Isso não muda a decisão de incluir a retenção, cuja condição está provada pelo código. `x_4_servidor.sh:34-40`.
-
-**B. Escopo**
-
-A divisão em duas voltas, a entrega separada dos painéis, a FIFO e a retenção de 200 terminados cabem nos avais. FIFO é decisão técnica compatível com a ordem existente. `x_7_os_dois_avais.txt:1-2`, `x_5_roda.sh:11-22`, `CLAUDE.md:199-203,293-305`.
-
-**C. Divergências restantes**
-
-- O PAREI citado em RELATO:3 diverge da cópia, que contém aviso de disco. O corte está indexado em `app/docs/LEIS.md:557`, mas seu registro em CORTES e o contrato no RELATO estão [nao verificado]. O contrato é requisito anterior à construção. `app/docs/RELATO.md:3`, `app/docs/PISTA.md:174-180`.
-- A decisão 11 informa como reverter, porém falta quem desliga. Reinstalar somente os servidores antigos deixa as pistas inelegíveis perante o novo cliente. `x_3_brief.md:27,30`.
-- A segunda volta deve cumprir o rito pétreo completo, inclusive aprovação final do diff. `CLAUDE.md:293-305`.
-
-**D. Pronto verificável**
-
-RED, verde e mutantes do selo de admissão, selos consumidores verdes, digest conferido nas duas pistas, teste dos painéis com timeout e as quatro medidas por pista durante 2 h antes e 2 h depois, registradas no RELATO. Resultados ainda [nao verificado]. `x_3_brief.md:33-48`, `x_7_os_dois_avais.txt:1`, `CLAUDE.md:22-23,171-174`. [nao verificado]
-
-perguntas de lei: 0
-
-## 18/12 19:50 · sessao 0070aae5d413 · UI-SETAS-CLASSE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar suite, RED e cinco mutantes | onde: app/templates/core/_drawer_generico.html:30
-
-## Cura s15
-
-Cada abertura recebe uma identidade própria. A resposta e o erro só produzem efeitos enquanto essa abertura for a vigente. Fechar a gaveta invalida a busca pendente. A promessa superada resolve com `undefined`. (`app/templates/core/_drawer_generico.html:12-48`, `:83-89`)
-
-### RED esperado na BASE
-
-| Teste novo | Motivo esperado do RED | [nao verificado]
-|---|---|
-| `test_raiox_gaveta_descarta_abertura_superada` | N1 e N2: E sobrescreve F. N3: HTTP 500 sobrescreve F. (`app/folha/tests/test_fechamento_para_folha.py:567-603`) |
-| `test_raiox_gaveta_fechar_supera_busca_e_abertura_unica_funciona` | N4: a resposta escreve após fechar. N5: controle positivo de conteúdo, ordem, promessa e erro vigente. (`app/folha/tests/test_fechamento_para_folha.py:605-652`) |
-
-Relógio fixo em dezembro, empresas E e F, fragmentos da rota real e navegador pelo molde `_sonda_htmx`. (`app/folha/tests/test_fechamento_para_folha.py:17-31`, `:127-163`, `:567-574`)
-
-Sintaxe Python e JavaScript conferida estaticamente. Suite, RED, morte dos mutantes, N6 e produção [nao verificado]. [nao verificado]
-
-## Censo dos chamadores
-
-| Chamador | Efeito da cura |
-|---|---|
-| Folha, Raio-X e Rescisão | Vigora o último clique. `app/templates/folha/index.html:16,37-38` |
-| Retrato, Raio-X e ficha do colaborador | Vigora a última abertura. `app/templates/folha/_retrato_barra.html:74`, `app/templates/folha/_retrato_lista.html:61`, `app/templates/folha/_retrato_raiox.html:70` |
-| Retrato, editor | O script do editor é ativado quando sua abertura continua vigente. `app/templates/folha/_retrato_o_que_fazer.html:79-86` |
-| Atendimento, Arquivados e busca | O fragmento vigente prevalece. `app/templates/chamados/meu_atendimento.html:45`, `app/templates/chamados/painel_gestao.html:435` |
-| Atendimento, validação em lote | A última prévia solicitada prevalece. `app/templates/chamados/painel_gestao.html:17` |
-| Atendimento, Raio-X e troca de empresa | Os eventos das linhas são instalados pelo `onload` vigente. `app/templates/chamados/painel_gestao.html:647-660`, `app/templates/chamados/partials/_raiox_lente.html:5` |
-| Holerites, quadrinhos e publicação em lote | Prevalece o último fragmento solicitado. `app/templates/holerite/_quadrinho_celula.html:17`, `app/templates/holerite/historico_lotes.html:7`, `app/templates/holerite/lista_dp.html:12` |
-| Ausências e férias | Prevalece a última ficha solicitada. `app/templates/ponto/ausencias.html:229`, `app/templates/ferias/lista.html:81` |
-| Benefícios e diagnósticos | Prevalece o último painel solicitado. `app/templates/colaboradores/beneficios_lista.html:86`, `app/templates/colaboradores/partials/_ps_linha.html:4`, `app/templates/colaboradores/partials/pendencias_disputa.html:10` |
-| Cadastro de colaboradores | O `then` já verifica a existência do corpo antes de restaurar o calendário. `app/templates/colaboradores/partials/_lista_tabela.html:17`, `app/templates/core/_drawer_generico.html:124-132` |
-| Postos | O mapa é inicializado pelo callback da abertura vigente. `app/templates/colaboradores/postos.html:65-73` |
-
-Os mapas possuem escrita direta no corpo, fora da autoridade de `abrirDrawer`. A concorrência com esses escritores permanece [nao verificado]. (`app/templates/chamados/fio_colaborador.html:317-318`, `app/templates/chamados/painel_gestao.html:611-612`, `app/static/js/geo-colab-map.js:38-44`)
-
-As buscas internas de arquivados, a reinjeção de postos e o POST HTMX do lote também possuem caminhos próprios de escrita. (`app/templates/chamados/partials/_busca_arquivados.html:70`, `app/templates/chamados/partials/_meus_arquivados.html:50`, `app/templates/colaboradores/postos.html:96`, `app/templates/holerite/_lote_drawer.html:19`)
-
-## Smoke de clique
-
-1. Casca administrativa: selecionar E, 11/2026, no Fechamento e acessar Folha pelo menu. Conferir empresa e competência. (`app/templates/base.html:345-356`)
-2. Abrir Raio-X, atrasar E, fechar, selecionar F em 10/2026, reabrir e entregar F antes de E. Conferir título e fragmento de F. (`app/templates/folha/index.html:30-38`)
-3. Repetir sem fechar e com HTTP 500 atrasado. Conferir que F permanece. (`app/templates/core/_drawer_generico.html:30-48`)
-4. Casca aplicativo: acessar Meu Atendimento com `?app=1` e clicar Arquivados. (`app/core/context_processors.py:194-210`, `app/templates/chamados/meu_atendimento.html:45`)
-5. Atrasar a resposta, fechar e entregá-la. Reabrir e conferir o fragmento da abertura vigente. (`app/templates/base_app.html:154`, `app/templates/core/_drawer_generico.html:30-48,83-89`)
-
-Smoke [nao verificado].
-
-## Mutantes
-
-Cada diff deve ser aplicado individualmente sobre a cura. Resultados de execução [nao verificado]. [nao verificado]
-
-### nome: s15_atrasada_escreve
-
-Permite a escrita atrasada. Mordida esperada em `app/folha/tests/test_fechamento_para_folha.py:598`.
-
-```diff
---- a/app/templates/core/_drawer_generico.html
-+++ b/app/templates/core/_drawer_generico.html
-@@ -27,8 +27,8 @@
-       return r.text();
-     })
-     .then(function(html){
-+      corpo.innerHTML = html;
-       if (abertura !== aberturaDrawerAtual) return;
--      corpo.innerHTML = html;
-       // BO LOTE (04/09): o parcial entra por innerHTML, e innerHTML NAO dispara
-       // htmx:afterSwap -- a cura irma logo abaixo (HX-REPROCESSA-SECAO, 27/08)
-       // nao alcanca este caminho. Sem processar aqui, todo hx-post injetado no
-```
-
-### nome: s15_erro_atrasado_escreve
-
-Permite que o HTTP 500 antigo sobrescreva F. Mordida esperada em `app/folha/tests/test_fechamento_para_folha.py:598`.
-
-```diff
---- a/app/templates/core/_drawer_generico.html
-+++ b/app/templates/core/_drawer_generico.html
-@@ -43,7 +43,6 @@
-       if (abertura === aberturaDrawerAtual) return corpo;
-     })
-     .catch(function(e){
--      if (abertura !== aberturaDrawerAtual) return;
-       corpo.innerHTML = '<div style="padding:24px;color:#dc2626;font-size:12px;">'+e.message+'</div>';
-     });
- };
-```
-
-### nome: s15_fechar_nao_supera
-
-Retira a invalidação no fechamento. Mordida esperada em `app/folha/tests/test_fechamento_para_folha.py:637`.
-
-```diff
---- a/app/templates/core/_drawer_generico.html
-+++ b/app/templates/core/_drawer_generico.html
-@@ -81,7 +81,6 @@
-   if (f) { f.style.display = 'none'; document.getElementById('hx-lightbox-img').src = ''; }
- };
- window.fecharDrawer = function(){
--  aberturaDrawerAtual = null;
-   var drawer = document.getElementById('drawer-geral');
-   document.getElementById('drawer-geral-backdrop').style.display = 'none';
-   drawer.style.transform = 'translateX(100%)';
-```
-
-### nome: s15_onload_da_superada
-
-Executa o callback antigo sobre o corpo vigente. Mordida esperada em `app/folha/tests/test_fechamento_para_folha.py:600`.
-
-```diff
---- a/app/templates/core/_drawer_generico.html
-+++ b/app/templates/core/_drawer_generico.html
-@@ -27,7 +27,10 @@
-       return r.text();
-     })
-     .then(function(html){
--      if (abertura !== aberturaDrawerAtual) return;
-+      if (abertura !== aberturaDrawerAtual) {
-+        if(typeof onload==='function'){ try{ onload(corpo); }catch(e){ console.error(e); } }
-+        return;
-+      }
-       corpo.innerHTML = html;
-       // BO LOTE (04/09): o parcial entra por innerHTML, e innerHTML NAO dispara
-       // htmx:afterSwap -- a cura irma logo abaixo (HX-REPROCESSA-SECAO, 27/08)
-```
-
-### nome: s15_promessa_entrega_corpo
-
-Entrega o corpo vigente à promessa antiga. Mordida esperada em `app/folha/tests/test_fechamento_para_folha.py:603`.
-
-```diff
---- a/app/templates/core/_drawer_generico.html
-+++ b/app/templates/core/_drawer_generico.html
-@@ -27,7 +27,7 @@
-       return r.text();
-     })
-     .then(function(html){
--      if (abertura !== aberturaDrawerAtual) return;
-+      if (abertura !== aberturaDrawerAtual) return corpo;
-       corpo.innerHTML = html;
-       // BO LOTE (04/09): o parcial entra por innerHTML, e innerHTML NAO dispara
-       // htmx:afterSwap -- a cura irma logo abaixo (HX-REPROCESSA-SECAO, 27/08)
-```
-
-
-
-## 18/12 19:50 · sessao 884a061a4de9 · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
-
-**Achado.** A fixture criava a disputa sem chamado-container, fazendo o filtro de disponibilidade excluir a pergunta (`app/chamados/services/fio.py:149,433`).
-
-Corrigi a montagem dos dois testes, preservando as asserções originais e o C19 (`app/folha/tests/test_dono_cadastral_do_dia.py:87-110,193,260`).
-
-Entreguei o [r.md](./r.md) com a prova da origem, o mutante e os testes relacionados. A sintaxe e a aplicabilidade do mutante foram verificadas.
-
-**Próximo passo:** certificação pelo Code. Execução dos RED, suite e mutante [nao verificado]. [nao verificado]
-
-## 18/12 19:44 · sessao 7c5dee27a0e8 · ORFAS-VOLTOU · construtor · origem=Code
-
-**Achado 1.** Acrescentei o [teste do reate histórico real](./chamados/tests/test_emissao_reata_orfa.py:310), preservando os testes existentes.
-
-O mutante x_2 remove a releitura em `app/chamados/services/disputa_emissao.py:499-500`. A falha esperada é `materializada_apos_reate=False` na comparação com a pergunta materializada no banco.
-
-O caminho completo e a justificativa do RED estão em [r.md](./r.md:1).
-
-Sintaxe conferida por AST. Controle e RED pendentes de certificação pelo Code [nao verificado].
-
-_4499 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4506 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
