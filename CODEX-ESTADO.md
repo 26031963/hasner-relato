@@ -1,7 +1,176 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:12** · publicado em **18/12/2026 19:12** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:36** · publicado em **18/12/2026 19:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:36 · sessao 69dd5e82d736 · UI-SETAS-CLASSE · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 7 | proximo: impedir que uma resposta antiga do Raio-X sobrescreva a gaveta da Folha | onde: app/templates/core/_drawer_generico.html:12-39
+
+## 1. Conferência do laudo s13
+
+| Item anterior | Resultado s14 | Evidência |
+|---|---|---|
+| Bloqueio 1 — Raio-X antigo em Exportar | **Fechou** | A troca limpa as duas caixas e cancela o Raio-X pendente. `app/templates/folha/exportar.html:23-27,56` |
+| Fila 1 — Navegação e recortes parciais | Aberta | `app/templates/ponto/fechamento.html:37-60` `app/folha/views.py:99-105` |
+| Fila 2 — Visibilidade e sanitização | Aberta | `app/folha/views.py:134-145,348-361,622-626` |
+| Fila 3 — Custo da prévia automática | Aberta | `app/folha/fora_da_folha.py:150-178` |
+| Fila 4 — Fixture sem produtor vivo | Aberta | `app/folha/tests/test_volta_do_fechamento.py:186-193` `app/folha/export.py:968-972` |
+| Fila 5 — Limites do selo | Aberta, com melhora | Os testes novos usam fragmentos reais, mas o POST efetivo continua interceptado nos testes anteriores. `app/folha/tests/test_fechamento_para_folha.py:127-134,361-379,419-426` |
+| Fila 6 — Competência civil e relógio | Aberta | `app/folha/views.py:93-105` `app/folha/fora_da_folha.py:141-144` |
+| Fila 7 — Comentário falso | Aberta | `app/templates/folha/retrato_folha.html:26` `app/templates/base.html:153` |
+
+## 2. PRONTO — Navegação
+
+| Caminho | Resultado |
+|---|---|
+| Fechamento → atalho Exportar | Preserva o trio vigente no seletor. `app/templates/ponto/fechamento.html:88` `app/templates/base.html:345-356` |
+| Fechamento → menu Folha | Preserva o mesmo trio. `app/templates/ponto/fechamento.html:3-4` `app/templates/base.html:259,345-356` |
+| Retrato → menu Folha | Preserva o recorte inicial e aquele escolhido após troca HTMX. `app/templates/folha/retrato_folha.html:28-50` |
+| Fechamento → Voltar à Folha | Recupera o recorte empacotado na ida. `app/templates/folha/index.html:18-24,44-57` `app/core/respostas.py:97-120` |
+| Fechamento → Voltar a Exportar | Recupera os filtros empacotados, condicionado à existência da seta de origem. `app/folha/views.py:405-414,738-745` |
+
+Os quatro bloqueios de s12b permanecem fechados. O clique específico do aval, para empresa visível em 11/2026, está atendido pelo código. `app/folha/views.py:95-105` `app/folha/tests/test_fechamento_para_folha.py:136-165,207-310`
+
+O teste desse clique com a empresa J.A em produção permanece [nao verificado]. [nao verificado]
+
+**FILA 1 — Recortes e modalidades de navegação.** Permanecem os seguintes contraexemplos.
+
+- Todas as empresas em 11/2026 abre Folha em 12/2026, sem empresa, conforme o fallback e o teste existente. `app/folha/views.py:99-105` `app/folha/tests/test_fechamento_para_folha.py:292-294`
+- Filtrar no Fechamento perde o envelope de volta. As setas de competência herdam o envelope original. `app/templates/ponto/fechamento.html:37-60`
+- Abrir em outra aba pelo menu de contexto pode usar o endereço anterior à troca, pois a atualização ocorre durante o clique. `app/templates/base.html:345-356`
+- Abrir Fechamento inicialmente em Todas as empresas e selecionar E deixa o atalho Raio-X ausente até Filtrar. Sua existência depende da empresa recebida pelo servidor. `app/templates/ponto/fechamento.html:53-60,89`
+
+## 3. SEMÂNTICA — Do GET ao TXT
+
+| Etapa | Autoridade |
+|---|---|
+| Chegada | `_seletores_folha` resolve empresa, mês e ano. `app/folha/views.py:88-113` |
+| Formulário | Os seletores recebem o trio resolvido. `app/templates/folha/index.html:95-129` `app/templates/folha/exportar.html:28-49` |
+| Prévia | HTMX transmite o trio para `dias_que_seguram`. `app/folha/views.py:348-361` |
+| POST | A prévia gera campos ocultos com seu recorte. Folha também possui formulário próprio com os seletores vigentes. `app/folha/views.py:465-475` `app/templates/folha/index.html:87-137` |
+| TXT | O POST é sanitizado e utilizado na classificação, montagem e registro da exportação. `app/folha/views.py:134-158,204-210,257-303` |
+
+Competência significa o mês de encerramento da janela. Com corte 21, 11/2026 corresponde a 21/10–20/11. Na chegada sem recorte permanece o mês civil como valor padrão. `app/ponto/janelas.py:22-45,66-76` `app/folha/views.py:93-105`
+
+O contraexemplo do formulário antigo da prévia, capaz de submeter a empresa anterior, continua corrigido. Os testes conferem os campos efetivamente submetidos após respostas fora de ordem. `app/templates/folha/exportar.html:23-27` `app/templates/folha/index.html:86-99` `app/folha/tests/test_fechamento_para_folha.py:324-379`
+
+Geração de TXT incorreto em produção [nao verificado].
+
+## 4. VISIBILIDADE
+
+| Entrada na Folha ou Exportar | Resultado |
+|---|---|
+| Usuário sem a ação exigida | Redirecionamento ao dashboard |
+| Empresa inexistente, inativa ou de diagnóstico | Empresa vazia e competência civil |
+| Empresa textual ou ID excessivo | Empresa vazia e competência civil |
+| Empresa válida, mês 0 ou 13 | Mês civil |
+| Empresa válida, ano fora de 2000–2100 | Ano civil |
+| Somente empresa válida | Mês e ano civis |
+| Somente mês e ano | Empresa vazia e competência civil |
+
+`app/folha/views.py:88-122,480-493` `app/core/sanitiza.py:11-35` `app/colaboradores/queries.py:78-87`
+
+**FILA 2 — Portas diretas com validações diferentes.**
+
+- A prévia aceita empresa excluída do dropdown. Um mês 13 passa pela conversão inteira e pode falhar na construção da janela. `app/folha/views.py:348-361` `app/ponto/janelas.py:22-33`
+- O Raio-X sanitiza mês e ano, mas entrega o ID bruto ao ORM antes dessa validação. `empresa=lixo` pode provocar erro de conversão. `app/folha/views.py:622-626`
+- O POST e o Retrato consultam o gerente geral de empresas. `app/folha/views.py:134-145` `app/folha/views_retrato.py:149-166`
+
+A visibilidade do dropdown é definida por atividade e CNPJ de diagnóstico. A autorização RBAC julga ações do usuário. `app/colaboradores/queries.py:78-87` `app/colaboradores/mixins.py:322-331`
+
+A configuração SaaS utiliza isolamento por schema. Vazamento efetivo entre clientes e eventual restrição adicional por empresa [nao verificado]. `app/config/settings/saas.py:34-95`
+
+## 5. CHEGADA SEM RECORTE
+
+Entrar pelo menu de outra tela conserva o comportamento da main descrito em x_1. A empresa permanece vazia, mês e ano são civis, e a prévia automática exige empresa selecionada. `app/templates/base.html:259` `app/folha/views.py:93-105` `app/templates/folha/index.html:97` `app/templates/folha/exportar.html:30`
+
+**FILA 3 — Custo da prévia automática.** Abrir com empresa válida passa a classificar a competência e detalhar os dias dos colaboradores retidos. `app/folha/views.py:361` `app/folha/fora_da_folha.py:150-178`
+
+A prévia consulta a porta de exportação. O disparo de medição e o registro da exportação pertencem ao caminho POST. `app/folha/porta_export.py:1367-1459` `app/folha/views.py:127-158,298-303`
+
+Tempo e carga para J.A em produção [nao verificado].
+
+## 6. CASCAS
+
+- `base.html` e `base_app.html` são cascas distintas, escolhidas por `base_tpl` nas telas que utilizam essa variável. As telas desta fatia estendem diretamente `base.html`. `app/core/context_processors.py:195-210` `app/templates/ponto/fechamento.html:1` `app/templates/folha/index.html:1` `app/templates/folha/exportar.html:1`
+- As demais telas administrativas recebem os blocos vazios. O ouvinte retorna quando inexiste formulário vinculado. `app/templates/base.html:259,345-348`
+- A troca parcial HTMX do Retrato preserva o formulário consultado pelo ouvinte. O teste confere sucessivas trocas de empresa e competência. `app/templates/folha/retrato_folha.html:36-55` `app/folha/tests/test_fechamento_para_folha.py:245-294`
+- Voltar pelo navegador pode recuperar o recorte original da URL, pois há recarga no `pageshow` e a URL tem precedência sobre a preferência. Permanece na fila 1. `app/static/pwa.js:431` `app/folha/views_retrato.py:155-159`
+
+Smoke integral no WebView, restauração real pelo navegador e inserção de página inteira via HTMX [nao verificado].
+
+## 7. RAIO-X
+
+### Bloqueio anterior — Fechou
+
+Em Exportar, a s14 resolve os casos identificados na s13.
+
+| Caso | Resultado |
+|---|---|
+| Troca de empresa, mês ou ano | Limpa prévia e Raio-X. `app/templates/folha/exportar.html:23-27` |
+| Resposta antiga pendente | Cancela a requisição antiga. `app/templates/folha/exportar.html:26` |
+| Raio-X durante a prévia | Cada caixa possui sincronização independente. `app/templates/folha/exportar.html:24,56` |
+| Dois cliques consecutivos | `hx-sync="…:replace"` substitui a requisição anterior, conforme o HTMX local. `app/templates/folha/exportar.html:56` `app/core/tests/vendor/htmx-1.9.10.min.js:1` |
+| Atalho após trocar E por F | Consulta o seletor no clique. `app/templates/ponto/fechamento.html:89` `app/templates/base.html:345-356` |
+| Atalho após trocar para Todas | A empresa vazia recebe a mensagem de seleção. `app/folha/views.py:622-626` |
+
+A execução independente de dois cliques consecutivos no navegador permanece [nao verificado].
+
+### BLOQUEIA 1 — Resposta atrasada na gaveta do Raio-X da Folha
+
+Contraexemplo pelo caminho normal da interface:
+
+1. Em Folha, selecionar E, 11/2026, e abrir Raio-X. A gaveta inicia um `fetch`. `app/templates/folha/index.html:30-38` `app/templates/core/_drawer_generico.html:12-20`
+2. Antes da resposta, fechar a gaveta. O fechamento oculta a gaveta, sem cancelar a requisição. `app/templates/core/_drawer_generico.html:74-79`
+3. Selecionar F, 10/2026, e abrir novamente. A segunda chamada atualiza o título e utiliza o mesmo elemento de conteúdo. `app/templates/core/_drawer_generico.html:12-20`
+4. Se a resposta de F chegar primeiro e a de E chegar depois, E sobrescreve o conteúdo de F. Ambas escrevem incondicionalmente em `corpo.innerHTML`. `app/templates/core/_drawer_generico.html:26-37`
+
+O resultado é uma gaveta intitulada 10/2026 com o fragmento e os dados de E em 11/2026. O produtor dos dados é a rota efetiva `raiox_export`, que consulta a empresa e competência recebidas. `app/folha/views.py:622-636,674-678`
+
+O caminho já existia na main. Permanece o descumprimento do contrato de acompanhar o recorte sob respostas atrasadas. O selo da Folha intercepta `fetch` para verificar a URL e não entrega duas respostas concorrentes à gaveta. `app/folha/tests/test_fechamento_para_folha.py:381-412`
+
+Incidente observado em produção [nao verificado].
+
+### Cabeçalho escapado — Fechou
+
+A razão social passa por `escape` na produção do fragmento. Exportar, o atalho do Fechamento e a gaveta da Folha recebem esse mesmo fragmento. `app/folha/views.py:674-678,747` `app/templates/folha/exportar.html:56` `app/templates/ponto/fechamento.html:89` `app/templates/folha/index.html:34-38`
+
+O teste verifica `Empresa E &amp; &lt;Filial&gt;` e a ausência do nome bruto. `app/folha/tests/test_fechamento_para_folha.py:523-528`
+
+## 8. SELO
+
+O anexo x_3 informa controle com **48 testes verdes**, RED com seis falhas e **cinco mutantes mortos**. `x_3_red_mutantes.txt:1-7` [nao verificado]
+
+Há mordida pela regra nos testes de recorte, esvaziamento, cancelamento, independência das requisições e parâmetros enviados. `app/folha/tests/test_fechamento_para_folha.py:442-458,475-521`
+
+**FILA 4 — Órfãos com fixture impossível.** A seta condicionada a `nao_aprovado` continua sendo exercitada por um mock. O juiz vivo declara que aprovação é consequência da geração e as condições de entrada já não produzem esse motivo. `app/folha/tests/test_volta_do_fechamento.py:186-193` `app/folha/export.py:879-892,968-972` `app/folha/views.py:405-414,738-745`
+
+**FILA 5 — Limites do selo.** As empresas criadas são representáveis pelo modelo e os testes novos utilizam respostas reais das views. `app/colaboradores/models.py:40-44` `app/folha/tests/test_fechamento_para_folha.py:20-26,419-426,462-470`
+
+Persistem a elegibilidade fabricada, o POST interceptado e a preferência testada com chave artificial. `app/folha/tests/test_fechamento_para_folha.py:127-134,137,167-170,361-379` `app/folha/views_retrato.py:59,155-159`
+
+## 9. CLASSES HISTÓRICAS
+
+**FILA 6 — Competência civil e relógio fora da borda.** Em 25/12/2026, com corte 21, o GET contendo somente empresa seleciona 12/2026, enquanto `janela_atual` responde 01/2027. A divergência permanece registrada no cadastro de juízes. `app/folha/views.py:93-105` `app/ponto/janelas.py:36-45,72-75` `app/core/juizes.py:757,837`
+
+A classificação também conserva leitura independente do relógio, conforme o resíduo declarado pelo serviço. `app/folha/fora_da_folha.py:141-144` `app/folha/export.py:1432-1439`
+
+**FILA 7 — Comentário falso.** O Retrato afirma estar fora do menu, embora seja o destino do botão Fechamento. `app/templates/folha/retrato_folha.html:26` `app/folha/views_retrato.py:255` `app/templates/base.html:153`
+
+| Classe | Resultado |
+|---|---|
+| Segundo juiz do seletor | Chegadas consolidadas. Fila 6. |
+| Derivação paralela | Fila 1. |
+| Relógio lido fora da borda | Fila 6. |
+| Selo sem mordida | Filas 4 e 5. |
+| Campo com dois significados | Bloqueia 1 e fila 6. |
+| Órfão deixado pela volta | Fila 4. |
+| Comentário falso | Fila 7. |
+
+**Veredito:** o item específico do aval está atendido e o bloqueio de Exportar foi fechado. Resta a concorrência na gaveta da Folha, cujo conteúdo ainda pode ser sobrescrito pelo Raio-X do recorte anterior. `app/folha/views.py:95-105` `app/templates/folha/exportar.html:23-27,56` `app/templates/core/_drawer_generico.html:12-39`
+
+Identidade Git do hash, execução independente dos testes e efeitos em produção [nao verificado]. [nao verificado]
 
 ## 18/12 19:12 · sessao 3fae24b31737 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2713,18 +2882,4 @@ O mesmo resultado é possível com registros persistidos cuja célula geradora e
 
 Ocorrência efetiva em produção e comparação histórica do diff [nao verificado].
 
-## 18/12 18:35 · sessao e4f185d8a3b5 · - · - · origem=Ronald (tmux)
-
-**Raiz na fixture.** `PortasEnvio.setUp` não cria `TipoEscala` nem `EscalaColaborador`. A função `cobranca` fabrica células de trabalho sem vínculo gerador (`app/ponto/tests/test_envio_justificativa_unico.py:34-59`). O escritor real recusa explicitamente `montar_dna(None, data, True)` (`app/ponto/management/commands/gerar_celulas.py:73-84`).
-
-A cadeia é:
-
-- A grade consulta todos os vínculos, encontra nenhum, pula a montagem dos marcos antes de consultar o DNA e classifica a linha como folga. A batida remanescente vira órfã da data civil (`app/escala/utils.py:1434-1448`, `1746-1755`, `1923-1946`, `1961-1983`).
-- `_insumos_do_vinculo` reconhece trabalho sem vínculo válido (`app/ponto/supra_juiz.py:211-224`). Como inexiste escala para afirmar encerramento do turno, dispara o ramo especial por data civil, sem previsto, pós-adesão, sem fio vivo e sem cobertura integral (`app/ponto/turnos.py:2074-2091`, `app/ponto/supra_juiz.py:505-507`). O código `PREVISTO_COM_DIA_INDEFINIDO` mapeia para `indefinida` (`app/escala/models.py:1769-1789`).
-- O cartório considera a cobrança sem protesto mediante `ata.tipo_dia='folga'`, transiciona o chamado para resolvido e rejeita as justificativas pendentes associadas (`app/chamados/juizes.py:507-522`, `app/ponto/services/cartorio.py:1711-1717`, `1821-1859`).
-
-A correção mínima proposta é criar vínculo vigente desde `DIA`, com escala 12x36 19h–07h, âncora em `DIA`, célula de trabalho nesse dia e folga no seguinte, utilizando `escala_geradora` e `montar_dna`. Há fixture semelhante em `app/ponto/tests/test_x1_folga_sem_adesao.py:410-427`. O resultado verde após o ajuste permanece [nao verificado].
-
-Com cadastro consistente e vínculo válido, o ramo que acusa trabalho sem vínculo é impossível (`app/ponto/supra_juiz.py:217-224`). Com cadastro materializado incoerente, basta a célula nomear geradora fora da vigência para reproduzi-lo, mesmo existindo outro vínculo vigente (`app/escala/alimentacao.py:281-298`). Ocorrência real em produção [nao verificado].
-
-_4470 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4471 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
