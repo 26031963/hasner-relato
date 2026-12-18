@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 12:50** · publicado em **18/12/2026 12:51** (UTC-3)
+> Ultima resposta processada: **18/12/2026 12:54** · publicado em **18/12/2026 12:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 12:54 · sessao 9dd6ef94f0b1 · PUBLICADOR-NUMA-PASSADA · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e opus | onde: bin/tests/test_nome_numa_varredura.sh:111
+
+Selo na base: 7 falhas. Cura: 8 testes verdes. [bin/tests/test_nome_numa_varredura.sh:14] [nao verificado]
+
+**Mutantes executados e mortos**
+
+- M1 — Restaurar `m.group(0)` no diagnóstico. [bin/nome_no_texto.py:226]
+- M2 — Remover a segunda passada de CPF. [bin/nome_no_texto.py:195]
+- M3 — Remover o incremento seletivo e restaurar o contador de `subn`. [bin/nome_no_texto.py:188]
+- M4 — Inserir `re.compile(r'ZUVQ').findall(texto)` em `_tokens_no_texto`. Selo antigo verde, selo novo vermelho. [bin/nome_no_texto.py:106] [nao verificado]
+
+Certificação independente [nao verificado].
 
 ## 18/12 12:50 · sessao f9bd82d89a06 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -1552,17 +1567,4 @@ Construção c69 entregue na cópia autorizada.
 
 RED executado, morte dos mutantes, suíte e impacto de frota [nao verificado]. Certificação reservada ao Code e ao opus. [nao verificado]
 
-## 18/12 12:17 · sessao 305bf3018d6f · - · - · origem=Ronald (tmux)
-
-**Questão 2.** O aval delimita nominalmente os 11 pares do caso de origem. Os outros três domingos têm a mesma geometria e coerência, segundo o raspado, mas estão fora da lista nominal. Pela redação vigente, vão à lista do admin até que a lacuna do predicado seja resolvida. `x_4_avais.txt:3995`.
-
-A competência 10 pode ter seu gravado recalculado. O aval posterior libera 10 e 11 pela L-113, mantendo somente a guarda da 09. `x_4_avais.txt:3979`, `app/ponto/services/fechamento.py:39-53`.
-
-- A sonda calcula em memória com `somente_leitura=True` e `lavrar_dias_pagos=False`. `app/ponto/services/fechamento.py:746`, `:1383-1389`.
-- A porta automática da batida chama o escritor mensal, que pode persistir `FechamentoMensal` e `DiaPago`, inclusive em competência exportada. `app/ponto/registro_batida.py:267-277`, `app/ponto/services/fechamento.py:2266-2267`, `:1390-1427`, `:1453-1468`.
-- A exportação anterior é preservada e mudanças do gravado são destinadas à Pauta DP. `app/ponto/services/fechamento.py:698-717`, `:613-624`, `:1559-1560`.
-- A guarda da regeneração de célula e o veto E4B têm alcance próprio. `app/ponto/portas/celula.py:244-251`, `app/ponto/services/fechamento.py:2293-2309`.
-
-Se ocorreu regravação efetiva em produção na competência 10, **[nao verificado]**.
-
-_4211 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
