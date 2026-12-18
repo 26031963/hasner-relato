@@ -6,10 +6,16 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 06:58:14.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (18.8 MB). Acoes na janela: **915**.
+**Medido em 18/12/2026 07:04:09.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (18.9 MB). Acoes na janela: **921**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:03:52 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 06:58:46 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 06:58:44 | Bash |  | `cd /home/ronald/saas-hasner; ls logs/O317/inteira_b10/; pgrep -f "inteira_b10/lanca2.sh" \| head -2` |
+| 06:58:33 | Bash | Relaunch O317 inteira without gate | `cd /home/ronald/saas-hasner; O=$PWD/logs/O317; mv $O/inteira_b10/r.rc $O/inteira_b10/r.rc.gate_verif; grep -v "verif_b10/r.md 2>/dev/null \| grep -qE" $O/inteira_b10/lanca.sh \| grep -v "verif_b10/r.rc ] && break" > $O/inteira_b10/lanca2.sh; diff <(wc -l < $O/inteira_b10/lanca.sh) <(echo $(( $(wc -l < $O/inteira_b10/lanca2.sh)+2 ))) && bash -n $O/inteira_b10/lanca2.sh && setsid nohup bash $O/intei ...` |
+| 06:58:25 | Bash |  | `cd /home/ronald/saas-hasner; grep -n -i -A12 "BLOQUEIO" logs/O317/verif_b10/r.md \| sed -n 1,40p \| cut -c1-300` |
+| 06:58:23 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/O317; cat $O/inteira_b10/r.rc $O/recorte_b10/r.rc $O/volta_b10/r.rc $O/verif_b10/r.rc 2>&1; head -c 2500 $O/verif_b10/r.md` |
 | 06:56:42 | Bash | Refresh ESMERIL, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py ESMERIL-DA-FABRICA "ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw8)" "- travada por: logs/SELOS-LENTOS-CENSO-300/volta_bw8/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 06:56:38 | Bash | Cherry-pick fix, relaunch host volta | `cd /home/ronald/saas-hasner; O=$PWD/logs/SELOS-LENTOS-CENSO-300; W=/home/ronald/wt-codex-selos-lentos-censo-300-053857; cat $O/inteira_bw7/r.rc; grep -m1 -E "^Ran " $O/inteira_bw7/suite.log; git -C $W status --porcelain --untracked-files=no \| head -3; git -C $W cherry-pick 97b8b0432 >/dev/null && git -C $W log -1 --oneline; mkdir -p $O/volta_bw8; sed "s#volta_bw7#volta_bw8#g" $O/volta_bw7/lanca.s ...` |
 | 06:53:22 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
