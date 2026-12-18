@@ -1,7 +1,96 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 07:37** · publicado em **18/12/2026 07:41** (UTC-3)
+> Ultima resposta processada: **18/12/2026 08:01** · publicado em **18/12/2026 08:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 08:01 · sessao 17a838f9bc1c · FOLHA-ESTRATIFICA-1712-1845 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: localizar saída individualizada já existente da rodada 4, se houver [nao verificado] | onde: x_1_saida_rodada4.txt:3
+
+**Bloqueio:** falta a chave individual `(competência, PK do colaborador)` nos objetos `2026-10.r4_residuo` e `2026-12.r4_residuo`. O JSON apresenta contagens, minutos e atributos agregados, sem identificação individual dos colaboradores ou respectivas empresas. (`x_1:3`)
+
+| Comp. | ID do colaborador | Empresa | Minutos absolutos por campo (agregados) | Atributos presentes | Causa |
+|---|---|---|---|---|---|
+| 2026-10 — 13 FN (`x_1:3`) | [nao verificado] | [nao verificado] | `horas_trabalhadas`: 1.565,4 · `minutos_abonados`: 1.014 · `saldo_banco_horas`: 610,2 · `horas_saida_antecipada`: 570,6 · `horas_extras`, `horas_extras_100`, `horas_extras_100_feriado`: 236,4 cada · `horas_atraso`: 60,6 · `horas_intra_indenizada`: 60 · `horas_noturnas`: 0,6 | `regua_classe_do_vinculo_alterada`: 9 · `foto_de_vinculo_fora_dos_campos_comparados`: 9 · `ramo_executado_pontualidade_no_motor_comercial`: 9 · demais conforme contagens em `atributos_dos_falsos_negativos` | em aberto |
+| 2026-12 — 4 FN (`x_1:3`) | [nao verificado] | [nao verificado] | `horas_trabalhadas`: 3.259,2 · `horas_intra_indenizada`: 14,4 | `regua_classe_do_vinculo_alterada`: 4 · `foto_de_vinculo_fora_dos_campos_comparados`: 4 · `ramo_executado_folga_trabalhada_sem_marco_da_janela`: 3 · `jornada_fechada_ate_4h_sem_pausa_batida`: 2 · demais conforme contagens em `atributos_dos_falsos_negativos` | em aberto |
+
+**Conferência dos totais**
+
+| Comp. | FN confirmados | Individualizados | Pendentes de identificação |
+|---|---:|---:|---:|
+| 10 (`x_1:3`) | 13 | 0 | 13 |
+| 12 (`x_1:3`) | 4 | 0 | 4 |
+| **Total** | **17** | **0** | **17** |
+
+Os totais fecham quantitativamente. A lista individual ao DP permanece inviável com os anexos fornecidos, pois faltam as PKs e a associação dos minutos e atributos a cada pessoa-competência. (`x_1:3`, `x_2_le_estrat_4.md:8`, `x_2_le_estrat_4.md:10`)
+
+## 18/12 08:00 · sessao aae67f435681 · MOTOR-LE-O-TURNO · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar os DESENHOS, ensaiar os dois pousos e despachar a opcao A ao Codex construtor | onde: .claude/skills/paradas-e-avais/SKILL.md:35
+
+## (1) UI-SETAS-CLASSE — verde [nao verificado]
+
+- **Solta o B3.** A linha literal `DESENHO` satisfaz o reconhecedor quanto à obra, à lei `juiz unico`, à pergunta e ao sítio existente. Deve entrar no topo do RELATO, com a parada marcada RESPONDIDA. (`bin/disjuntor.py:1122-1145`, `.claude/skills/paradas-e-avais/SKILL.md:35-38`)
+- O juiz `destino_volta` existe, está declarado e recebe o Referer quando solicitado, submetendo-o à validação. A tag `voltar` consulta esse juiz. (`app/core/respostas.py:80-93`, `app/core/juizes.py:763-764`, `app/core/templatetags/nav_extras.py:41-45`, `app/docs/CORTES.md:689`)
+- A explicação sobre a reprovação anterior ao CLEAR é compatível com a leitura dos verificadores da sessão pelo disjuntor. A cura efetiva de s4 a s11 permanece [nao verificado]. (`bin/disjuntor.py:1436-1454`)
+
+## (2) PORTA-DO-EXPORT-SEM-BECO — verde [nao verificado]
+
+- **Solta o B3 pelo DESENHO do Ronald.** A aprovação automática de árvore anteriormente reprovada sofre veto, enquanto a liberação literal por DESENHO dispensa a vinculação à árvore. (`bin/disjuntor.py:1595-1604`, `bin/disjuntor.py:1993-2013`)
+- O sítio `app/docs/LEIS.md:117` existe. Seu item 2 ainda contém a redação anterior. O corte posterior determina expressamente a retenção exclusiva do colaborador com HE acima do limite e sem decisão. A emenda F8 deve entrar com o pouso. (`app/docs/CORTES.md:703`, `app/docs/BACKLOG.md:2513`)
+- Os juízes indicados pelo corte existem. `classificar_export` decide a entrada no TXT e `dias_acima_do_limite_sem_decisao` identifica os dias pendentes. (`app/folha/export.py:876-885`, `app/folha/porta_export.py:205-239`)
+- Aprovação c9b, identidade da árvore e os 18 dias retidos constam do dado fornecido [nao verificado].
+
+### Rito de pouso dos itens (1) e (2) [nao verificado]
+
+- Registrar as liberações no topo, observando a condição de linha nova e posterior ao disparo. A soltura efetiva do estado do B3 permanece [nao verificado]. (`bin/disjuntor.py:1993-2013`)
+- Ensaiar sobre a main, resolver conflitos e certificar a árvore resultante pela inteira do pouso, com comparação antes do commit. (`.claude/skills/raias-e-pouso/SKILL.md:18-19`, `:41-50`, `.claude/skills/suite-e-pistas/SKILL.md:18`)
+- Fazer o opus final da UI-SETAS após a inteira, por ser mão única segundo o escopo informado em `folha/`. (`CLAUDE.md:159-174`, `.claude/skills/cura-e-selos/SKILL.md:50-57`)
+- Exigir `APROVA-DIFF` se o diff final alcançar caminhos guardados ou a pétrea. A incidência concreta depende dos diffs das duas raias [nao verificado]. (`bin/disjuntor.py:2567`, `:2578-2590`, `CLAUDE.md:301-307`)
+- Cumprir o smoke de clique do Ronald nas duas cascas quando incidente a L-072, e registrar o smoke após o deploy. (`app/docs/LEIS.md:101`, `.claude/skills/front-ui/SKILL.md:15-16`, `.claude/skills/raias-e-pouso/SKILL.md:74-77`)
+
+## (3) MOTOR-LE-O-TURNO — verde para a opção A [nao verificado]
+
+O `!` é explícito e cobre os três sítios nomeados. A opção A cumpre a L-097 e o corte que transforma jornada longa em aviso. O novo aval autoriza a intervenção no motor dentro desse escopo. (`CLAUDE.md:119`, `:189-192`, `app/docs/LEIS.md:117`, `app/docs/CORTES.md:710`)
+
+**Cura mínima por sítio**
+
+| Sítio | O que deve fazer |
+|---|---|
+| `app/ponto/motor_calculo_v2.py:1748-1758` | Impedir que a saída da janela pela L-084 transforme jornada longa em HE automática. Preservar trabalhado, dispensa de penalidade de pontualidade e aviso CADASTRO x REALIDADE. Conferir também a saída equivalente em `:1790-1813`. |
+| `app/ponto/motor_calculo_v2.py:1927-1934` | Impedir o escape das pontas cruas pela janela de saída desligada e assegurar que a autorização corresponda ao dia da jornada efetivamente remunerada. Preservar as decisões válidas e a vigência do cadastro. |
+| `app/ponto/janela_he.py:173-191` | Preservar a saída real após a meia-noite para trabalhado e noturno, classificando como pendente a HE excedente sem decisão. A base da HE precisa respeitar essa separação no chamador (`app/ponto/motor_calculo_v2.py:1944-1948`, `:1975-1992`). |
+
+A cura cabe na MENOS-E-MAIS mediante correção dos caminhos existentes da janela, aproveitando a base de HE, as decisões e os avisos existentes. (`CLAUDE.md:175-180`, `app/ponto/motor_calculo_v2.py:1825-1837`, `:1975-1992`)
+
+**Alcance sobre as causas de x_4**
+
+| Causa informada [nao verificado] | Alcance da opção A |
+|---|---|
+| L-084 — col988, 1.185,43 min | Coberta pelo caminho `motor_calculo_v2.py:1746-1758`. |
+| RAMO2 (b) — col924 e col934, 1.443,51 min | Coberta pela separação de trabalhado e HE em `janela_he.py:183-191` e `motor_calculo_v2.py:1944-1948`. |
+| DecisaoHE — col879, 747 min | Coberta pelo objetivo do aval, com ressalva obrigatória sobre o dia da decisão. |
+| Dobra de feriado — col129, 1.296 min | Fora da cura. A L-097 tem emenda expressa para pagamento direto do feriado pelo ciclo. (`app/docs/LEIS.md:117`, `app/ponto/motor_calculo_v2.py:1037`, `:2002-2016`) |
+
+**Ressalva do col879:** a janela consulta a decisão pelo dia do juiz, enquanto o cálculo mensal pode mudar o dia remunerado pela herança de até seis horas. O RED precisa provar a coerência entre autorização e dia remunerado. Corrigir apenas os retornos das pontas cruas pode deixar essa causa viva. Se a cura exigir ampliar o escopo para a herança do dia, cabe delimitar o `!`. (`app/ponto/motor_calculo_v2.py:1719`, `:1837`, `:2663-2691`, `:2742-2744`, `CLAUDE.md:189-192`, `app/docs/BACKLOG.md:2538`)
+
+A sonda informa zero minutos pela causa janela desligada. Os minutos de x_4 são simulados e sua condição de minutos efetivamente novos permanece [nao verificado].
+
+**Quem constrói:** Codex construtor, em cópia própria, com RED, mutantes, verificação, inteira e opus final independente. O motor saiu expressamente dos proibidos do wrapper. Eventual correção de `app/config/crons.py` pertence ao opus. (`CLAUDE.md:278-284`, `:293-307`, `bin/codex_pergunta.sh:270-292`, `app/docs/LEIS.md:149`)
+
+A opção B é incompatível com o princípio que bloqueia pouso com dinheiro errado. (`CLAUDE.md:162-167`) [nao verificado]
+
+## (4) FOLHA-ESTRATIFICA — verde [nao verificado]
+
+O corte literal novo autoriza encerrar a investigação com os 17 resíduos explicitamente registrados. A L-117 reconhece a autoridade do corte do Ronald, e o rito do LAÇO admite decisão dele sobre o escopo. (`app/docs/LEIS.md:140`, `CLAUDE.md:204-210`, `app/docs/CORTES.md:706`)
+
+- **L-099:** os resíduos devem permanecer identificados como causa em aberto. As causas conhecidas conservam suas respectivas donas. (`app/docs/LEIS.md:124`, `app/docs/BACKLOG.md:2619`)
+- **L-117:** a decisão é do Ronald e resolve a lacuna deixada pelo aval anterior, que mandava investigar os 17 FN. (`app/docs/PROMPTS.md:3982`, `app/docs/LEIS.md:140`)
+- **Dinheiro:** encaminhar a lista ao DP atende ao destino previsto. A competência 09 segue guardada e qualquer alteração nela exige `!`. (`app/docs/LEIS.md:160-161`, `app/ponto/services/fechamento.py:39-45`, `CLAUDE.md:189`)
+
+O encerramento deve registrar os 17 FN históricos, seus minutos, a causa incompleta e o controle da 09 indeterminado. A dispensa do PRONTO anterior de FP/FN zero decorre deste corte específico. (`app/docs/CORTES.md:713`, `app/docs/LEIS.md:140`) Os números da R4, a perda da fotografia histórica e a entrega efetiva da lista ao DP permanecem [nao verificado].
+
+**Correção de referência:** nesta cópia, TETO-VIRA-AVISO-1712-1805 está em `app/docs/CORTES.md:710`.
 
 ## 18/12 07:37 · sessao bec68e0ce0e9 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
 
@@ -1212,36 +1301,4 @@ Suite integral, RED e mutantes reais **[nao verificado]**, conforme os limites d
 
 [resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
-## 18/12 05:34 · sessao 153e75cad089 · - · - · origem=Ronald (tmux)
-
-- Frota e janelas oficiais em `app/ponto/services/fechamento.py:505–566,722–727,834–845` e `app/ponto/janelas.py:9–33,48–69`. Somente competências 10 e 11. Guarda 09 em `app/ponto/services/fechamento.py:39–55`.
-- Capturar os objetos produzidos pela função real `lavrar`, chamada pelo fechamento em modo `somente_leitura=True, lavrar_dias_pagos=True`. Interceptar exclusivamente `delete` e `bulk_create` dentro dessa função, mantendo transação SQL read-only. `app/ponto/services/fechamento.py:1356–1361,1417–1462` e `app/ponto/services/dia_pago.py:368–396`.
-- Comparar união das chaves por colaborador e dia, preservando presença da linha e incluindo dias lavrados com valores zero. `app/ponto/services/dia_pago.py:310–325,947–970`.
-- Unidades e rubricas oficiais em `app/ponto/models.py:331–343`. Furo e falta são conceitos distintos. `app/ponto/models.py:355–369`.
-- Launcher por `git worktree add --detach`, criando diretórios de montagem conforme `bin/sombra.sh:179–191`. Trava em `bin/sombra_trava.sh:15–38`, cobertura em `app/core/sombra_cobertura.py:32–49`, settings em `app/config/settings/sombra.py:29,47–60`.
-
-Compatibilidade e execução contra o hash anterior [nao verificado].
-
-## 18/12 05:33 · sessao fe9a53cd6435 · - · - · origem=Ronald (tmux)
-
-A lavratura real pode ser executada em memória interceptando exclusivamente `DiaPago.objects.filter(...).delete()` e `bulk_create(novas)`, seus dois pontos de escrita. O fechamento deve rodar com `somente_leitura=True`, `lavrar_dias_pagos=True` e `propagar_falha=True`. `app/ponto/services/dia_pago.py:368-396`, `app/ponto/services/fechamento.py:1417-1462,1525-1535`.
-
-As nove rubricas são campos de `DiaPago` em horas, convertidos em minutos multiplicando por 60. `app/ponto/models.py:331-342`.
-
-| Rubrica | Campo |
-|---|---|
-| Normais | `horas_trabalhadas` |
-| HE50 | `horas_extras_50` |
-| HE100 | `horas_extras_100` |
-| Noturno | `horas_noturnas` |
-| Intra | `horas_intra_indenizada` |
-| Atraso | `horas_atraso` |
-| Saída antecipada | `horas_saida_antecipada` |
-| Falta | `horas_falta` |
-| Folga trabalhada | `horas_folga_trabalhada` |
-
-HE50 e HE100 já incluem seus subconjuntos noturnos e de feriado. `app/ponto/services/dia_pago.py:947-974`. A rubrica normais representa o campo canônico trabalhadas, que pode incluir minutos classificados como HE. `app/ponto/motor_calculo_v2.py:236-239`.
-
-Execução na sombra e compatibilidade da árvore anterior [nao verificado].
-
-_4109 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4111 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

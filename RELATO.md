@@ -9928,6 +9928,13 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 07:53 colhido SELOS-LENTOS-CENSO-300 varre_bw9/r.rc (07:53 rc=1): pelo harness da main, passou leitores_de_chave e parou em test_ensaio_fora_do_postgres_de_prod (docker inacessivel dentro do bwrap da main) -- e o que a raia cura (MUNDO fora do bwrap), nao bug da main; copia descartavel removida; DESPACHO SELOS-LENTOS-CENSO-300: volta_bw10 na raia (2255d7a7a, com 97b8b0432 e 3170b910f) -> host
 - 07:53 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw10)
 - 07:54 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_c62/r.rc (07:53 rc=0): Ran 20464 OK, 0 mutante vivo, wt igual; DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: diff_c62 (impacto comps 10 e 11 na sombra, antes 0610cd2c8 x obra 20dc7c6c6, mesmo coletor da MOTOR) -> sombra; opus final depois
+- 08:00 aval QUATRO-DA-MANHA-1812-0755 (2): libera B3 e DESENHO do Ronald no topo (B3 LIVRE); ensaio aa335b2b1 na wt-ensaio-porta-0521 = main 3170b910f + raia 1912038de (conflito retrato_folha.py resolvido como no ensaio anterior; F8 da L-097 item 2 reaplicada sobre o indice novo); DESPACHO PORTA-DO-EXPORT-SEM-BECO: inteira_e1 -> pista; depois pouso pelo rito (merge, deploy)
+- 08:00 aval QUATRO-DA-MANHA-1812-0755 (1): libera B3 e DESENHO do Ronald no topo (B3 LIVRE); ensaio 5363e1112 na wt-ensaio-uisetas-0410 = main 3170b910f + raia 2e5426689, merge limpo (18 arquivos); DESPACHO UI-SETAS-CLASSE: inteira_e1 -> pista; depois opus final e pouso
+- 08:00 aval QUATRO-DA-MANHA-1812-0755 (3): ! motor, opcao (A) (HE de jornada longa nasce pendente pela janela da HE); (B) proibida; DESENHO do Ronald no topo; DESPACHO QUATRO-DA-MANHA-1812-0755: conferencia do aval -> Codex leitura (logs/avais/QUATRO-DA-MANHA-1812-0755); depois brief do construtor t10 (sitios motor_calculo_v2.py:1748 e :1927, janela_he.py:173)
+- 08:00 aval QUATRO-DA-MANHA-1812-0755 (4): opcao (B), fecha pelas donas da R4 (cauda do turno 133, dobra de feriado 8, L-097 11; FP 0; comp 11 zero; comp 09 indeterminada); DESPACHO FOLHA-ESTRATIFICA-1712-1845: lista dos 17 residuos (10: 13; 12: 4) com minutos e causa em aberto -> Codex leitura (so dos anexos da R4, sem instrumento novo); com a lista, obra ENCERRADA
+- 08:01 colhido QUATRO-DA-MANHA-1812-0755 r.rc (08:00 rc=0): conferencia verde nos 4 itens, grava-confere rc=0; MOTOR opcao (A) coberta para L-084, RAMO2 (b) e DecisaoHE do col879 (com ressalva do dia remunerado), dobra de feriado fora pela emenda 27/11; DESPACHO MOTOR-LE-O-TURNO: construtor_t10 (RED casos A-F + cura nos sitios do !) -> Codex construtor, wt-codex-motor-le-o-turno-080141
+- 08:02 colhido DESLIGADO-PORTA-DO-CHAMADO inteira_k16/r.rc (08:00 rc=4): k7_m6_grupo_2 SOBREVIVEU porque o teste que o mata (k15, ponto.tests.test_f4e_ordem_batida) nao estava na lista N do lancador -- defeito do instrumento, nao do codigo; lanca2 com o modulo na N relancado (r.rc antigo em r.rc.k16a)
+- 08:02 colhido FOLHA-ESTRATIFICA-1712-1845 lista_residuos/r.rc (08:01 rc=0): a R4 grava os 17 residuos agregados por competencia (sem pk); lista ao DP em logs/FOLHA-ESTRATIFICA-1712-1845/lista_dp.md com minutos e atributos por comp e causa em aberto; obra ENCERRADA pelo aval QUATRO-DA-MANHA-1812-0755 (4)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12654,6 +12661,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 08:00:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6815a34b49 (135 car., na trilha privada)
 
 **18/12 05:21:51 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:88dec5cd15 (607 car., na trilha privada)
 
