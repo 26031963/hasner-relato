@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:42** · publicado em **18/12/2026 17:42** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:44** · publicado em **18/12/2026 17:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:44 · sessao 769c46931456 · - · - · origem=Ronald (tmux)
+
+| BACKLOG | Balde | Prova | Dinheiro |
+|---|---|---|---|
+| 2563 | SEM PROVA | Acervo medido e repasse pousado, RELATO-ARQUIVO.md:47312,47275. Restam concorrência e custo, BACKLOG.md:2565-2566. | Não |
+| 2573 | SONDA | Cron desligado, app/config/crons.py:1566. Medir candidatos e dono pelo juiz `particionar_verbos`, chamado em arquivar_prescritos.py:43-63. | Não |
+| 2577 | ABSORVIDA pela CLASSE-D/LU2-07 | Medição com 0 nunca lavrados, RELATO-ARQUIVO.md:46017. Empresa 1 fora de operação, CORTES.md:609, vigia_fio.py:282-293,560-562. Pouso RELATO.md:10635. | Não | [nao verificado]
+| 2578 | SONDA | Caso original identificado em RELATO-ARQUIVO.md:46947-46948. Comparar `pergunta_viva` e `fato_do_marco_no_espelho`, chamados/juizes.py:974,1042. | Não |
+| 2581 | SEM PROVA | BACKLOG.md:2581 exige três dias distintos e alarme zero. Última remedida encontrada ainda com 579, RELATO-ARQUIVO.md:46908. | Não |
+| 2603 | SEM PROVA | Duas decisões de pagamento dependem do DP, LEIS.md:78 e BACKLOG.md:2603. | Sim |
+| 2613 | FEITA quanto à lista e DIFF | RELATO.md:10658. Apply posterior separado em BACKLOG.md:2153, sem prova de conclusão. | Sim |
+| 2616 | ABSORVIDA pela FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO | PROMPTS.md:2925 atribui causa da defasagem à sucessora. Encerrada por medida de zero na comp 11, BACKLOG.md:2618 e CORTES.md:713. | Sim |
+| 2631 | SEM PROVA | Smoke dos três retornos no APK necessário, RELATO-ARQUIVO.md:45618. | Não |
+| 2640 | SEM PROVA | Decisão de escopo pendente, BACKLOG.md:2640 e RELATO-ARQUIVO.md:45653. Divergência das funções preservada em he_pendente_lavrado.py:330-345 e retrato_folha.py:1432-1447. | Não |
+
+Nenhum arquivo alterado. Código e critérios das duas sondas enviados ao agente principal.
+
+## 18/12 17:43 · sessao af7ecc234459 · - · - · origem=Ronald (tmux)
+
+| BACKLOG | Obra | Balde | Prova ou resolução | Dinheiro |
+|---:|---|---|---|---|
+| 2357 | FIM-DE-SEMANA-JA | SEM PROVA | BACKLOG.md:2357 exige aceite histórico pós-lavra com zero por classe; :2187 prova somente o pouso da OS6. Recuperar o laudo de domingo. | Sim | [nao verificado]
+| 2425 | E4C-RAJADA-DA-REGENERACAO | ABSORVIDA | RELATO-ARQUIVO.md:56771 atribui expressamente o achado à E4C-F5-INSTANTE, pousada conforme BACKLOG.md:2424. Cura específica [nao verificado]. | Não |
+| 2446 | SONDA-ESPURIAS-RAMO2 | FEITA | RELATO-ARQUIVO.md:56288,57318: quatro lados concluídos, 963 colaboradores, 99 sobras, RAMO2 mudou zero dos 14. | Não |
+| 2461 | FALTA-APROVADA-MOVE-O-TXT-ENTREGUE | SEM PROVA | BACKLOG.md:2461 e RELATO.md:11125. Ensaiar os 19 com rollback e obter decisão do DP para os 34. | Sim |
+| 2478 | POSTMORTEM-POR-OBRA-SUMIU | DIVIDA | .claude/skills/cura-e-selos/SKILL.md:58–64 exige medida completa por pouso. RELATO.md:9331 registra pouso de A4 sem essa medida; :31 registra reprovação e aprovação. Série integral [nao verificado]. | Não |
+| 2488 | C11-OPUS-3-MOTIVO-FAIXA-151 | SEM PROVA | BACKLOG.md:2485 identifica o documento como logs/ESPURIA-TELA-C11/fila.md. Recuperá-lo e verificar o motivo próprio, confirmado no leitor em app/ponto/services/espelho.py:176–187. | Não |
+| 2522 | F5-BECO-PENDENTE-SEM-ACAO | SEM PROVA | RELATO-ARQUIVO.md:44908–44909 registra 37 dentre 368, no universo de 10.092 pendentes. Recuperar os PKs de BACKLOG.md:2522 para sondar a tarefa real em lote, app/chamados/services/tarefa_do_dia.py:1259–1275. | Não |
+| 2537 | V2-I2-COL270-DONO | SEM PROVA | RELATO-ARQUIVO.md:48634 declara a ata histórica irrecuperável e o juiz incapaz de discriminar a causa. Recuperar fotografia ou trilha de 29/10. | Sim |
+| 2541 | CONTRATO-MOTOR-LE-O-TURNO | SEM PROVA | RELATO.md:10677 despacha quatro entregas, :990–991 registra matriz parcial, :6739 mede outro corte. Recuperar dossiê e sonda do aval original. | Sim |
+| 2543 | SELOS-HOST-VERMELHOS-NO-ORIGIN | ABSORVIDA | SELOS-DE-HOST-VERMELHOS-NO-MAIN, ORFAOS-DOS-CENSOS-DE-HOST e ATOMICIDADE-PORTA-NO-MAIN. RELATO.md:3916,3945,4055,4540 e BACKLOG.md:2674,3351 registram destino e tratamento dos quatro selos. | Não |
+
+Resultado do lote: quatro decididas, seis SEM PROVA. Nenhuma sonda integral viável dentro das restrições solicitadas.
 
 ## 18/12 17:42 · sessao 82b50483185a · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
 
@@ -889,84 +923,4 @@ Sintaxe e aplicabilidade dos dois patches conferidas. Django, execução dos RED
 
 [Relatório completo r.md](/home/ronald/wt-codex-motor-le-o-turno-171459/app/r.md) entregue para certificação do Code.
 
-## 18/12 17:25 · sessao 49fef4977be6 · - · - · origem=Ronald (tmux)
-
-Bloco 1981–2097, 29 obras.
-
-| BACKLOG linha | obra | balde | prova | dinheiro | passo-depois |
-|---|---|---|---|---|---|
-| 1981 | F3-RECORTE-E-CAUDA | FEITA | BACKLOG.md:1981 publica A; app/relatorios/furos.py:62-68,122-138 lê D4, catraca 3→2. | não | não |
-| 1983 | NOITE-0411 | ABSORVIDA | MANHA-0511 substitui a ordem, BACKLOG.md:1984. | — | não |
-| 1986 | ORDEM-VIVA-2811-1200 | ABSORVIDA | ORDEM-VIVA-2811-1310, BACKLOG.md:1987. | — | não |
-| 1987 | ORDEM-VIVA-2811-1310 | ABSORVIDA | ORDEM-VIVA-2811-1320, BACKLOG.md:1988. | — | não |
-| 1988 | ORDEM-VIVA-2811-1320 | ABSORVIDA | ORDEM-VIVA-2811-1350, BACKLOG.md:1989. | — | não |
-| 1989 | ORDEM-VIVA-2811-1350 | ABSORVIDA | ORDEM-VIVA-2811-1355, BACKLOG.md:1990. | — | não |
-| 1990 | ORDEM-VIVA-2811-1355 | ABSORVIDA | ORDEM-VIVA-2811-1400, BACKLOG.md:1991. | — | não |
-| 1991 | ORDEM-VIVA-2811-1400 | ABSORVIDA | ORDEM-VIVA-2811-1405, BACKLOG.md:1992. | — | não |
-| 1992 | ORDEM-VIVA-2811-1405 | ABSORVIDA | ORDEM-VIVA-2811-1450, BACKLOG.md:2052. | — | não |
-| 2044 | DESLIGADO-PORTA-DE-REVERSAO | SEM PROVA | app/chamados/management/commands/reparar_passivo_desligamento.py:19-26 bloqueia apply. Necessidade de aplicar passivo [nao verificado]. Sonda dry do estoque e decisão resolvem. Pouso b4ba47a7c de 18/12. | — | sim |
-| 2049 | OS6-B53B-O222-COMPOR | FEITA | BACKLOG.md:2187 registra pouso 04/12 a062568df; app/ponto/services/cartorio.py:2228-2240 integra CSF antes da releitura, :1144-1148 mantém B5.3b e :1199-1214 O222. | não | sim |
-| 2051 | SESSAO-LE-SO-O-RESUMO | SEM PROVA | PROMPTS.md:3234 prescreve conduta. Adesão e frequência de compact [nao verificado]; sonda dos transcripts/RELATO basta. | — | não |
-| 2053 | PUXA-JA-2811-1405 | FEITA | BACKLOG.md:2053 registra cópias/agentes lançados; bb3c2d285. | não | não |
-| 2055 | TRAVAS-SEM-MEMORIA | DIVIDA | .claude/settings.json:62-68 chama disjuntor pretool; bin/suite.sh:330-345 aceita pre-opus sem conferir PRONTO; T2 recortado em BACKLOG.md:2060. | não | não |
-| 2057 | CODEX-N-VAGAS-SIMPLES-2211-1724 | ABSORVIDA | FAXINA-E-N4, BACKLOG.md:2319; bin/codex_vagas.conf:1 tem N=4. | — | não |
-| 2058 | PORTAO-DE-NAO-REGRESSAO | SEM PROVA | BACKLOG.md:2058 registra devoluções e aprovação de rascunho. Adoção [nao verificado]; obter texto final e confrontar a porta. Sonda documental basta. | — | não |
-| 2060 | TRAVAS-T2-AVAL-LE-A-COPIA | FEITA | BACKLOG.md:2060 contém o registro solicitado. | não | não |
-| 2063 | ORDEM-VIVA-0811 | ABSORVIDA | ORDEM-POS-E4A2, BACKLOG.md:1985. | — | não |
-| 2064 | F3-PORTA-E-CRON-PRAZO | FEITA | app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:28,74-91,118; BACKLOG.md:2802 registra pouso 3b8d4a3e; app/config/crons.py:908-924 contém pauta DP; app/ponto/motor_calculo_v2.py:1077-1085 lê feriado injetado; e80fafcfb ajustou prazo. | sim | não |
-| 2074 | R1-E6PLACAR-2O-NUMERO | DIVIDA | bin/gerar_estado.py:146,165-175 ainda publica e6_placar.json sob R1. | não | não |
-| 2075 | R1-ROTULOS-FILA | DIVIDA | bin/gerar_estado.py:44-57 usa max da glob; app/core/placar_estrutural.py:120-122,133 mantém meta PRODUCAO e prova SOMBRA. | não | não |
-| 2077 | V3-IMPACTO-COM-DONO | SEM PROVA | BACKLOG.md:2077 registra cobertura False. Cobertura integral [nao verificado]; DIFF 10/11 por rubrica/dono e lista exportadas, sonda de sombra basta. | — | não |
-| 2079 | V3-ALIMENTACAO-VAZIA | DIVIDA | app/ponto/calculador/alimentacao.py:530-549 limita universo; app/ponto/services/dia_pago.py:344-353 recusa campos sem dono; app/ponto/tests/test_feriado_um_juiz.py:532-540,689-701 caracteriza recusa; app/ponto/services/fechamento.py:1545-1555 segue a apuração. | sim | não |
-| 2083 | H12-DEMISSAO-NA-JANELA | FEITA | app/folha/export.py:54-60,983-987 aplica data_demissao <= fim_janela. | sim | não |
-| 2084 | H06-FALTA-PELA-GRADE | FEITA | app/chamados/services/materializacao.py:1107-1113,1146-1153 deriva pela grade, retirado 720 fixo. | sim | não |
-| 2087 | BATERIA-DINHEIRO | DIVIDA | app/core/placar_estrutural.py:74-101 declara PARCIAL e somente uma família com bateria. | não | não |
-| 2091 | MODO-COMUM-PASSE-LIVRE-PELO-DIA | DIVIDA | app/core/constants.py:13-18 lê flag atual sem data; app/ponto/services/cartorio.py:1392-1393 reaproveita resultado na janela. | sim | não |
-| 2092 | BO-[nome]-0511-CENSO | SEM PROVA | BACKLOG.md:2092 indica fonte privada [nao verificado]. Com relatório G1–G6, sonda do banco basta. | — | não |
-| 2097 | MEDE-CLEAR-X-COMPACT | SEM PROVA | BACKLOG.md:2097; bin/orcamento_contexto.py:391 mede pisos, comparação de sete dias [nao verificado]. Sonda dos transcripts basta. | — | não |
-
-Contagem de 29 obras: FEITA 7, ABSORVIDA 10, DIVIDA 6 (dinheiro 2), MORTA 0, SEM PROVA 6.
-
-## 18/12 17:25 · sessao 716114acc877 · - · - · origem=Ronald (tmux)
-
-| BACKLOG linha | obra | balde | prova | dinheiro | passo-depois |
-|---|---|---|---|---|---|
-| 1905 | RAIA-DO-CONTRATO-20-NOITE | FEITA | Commits 15e3031d5, 87b42b45e e 83c9e1c60. `detectar_vinculo_divergente.py:48`, `detectar_par_relampago.py:240`, `ponto/models.py:60`. | — | não |
-| 1909 | RELAMPAGO-DURACAO-REMEDIR | SEM PROVA | `config/crons_duracao.json:21,127` registra 30 s e geração em 12/12, mas o medidor conserva amostras antigas (`bin/crons_duracao.py:114`). Sonda das corridas posteriores ao pouso basta. | — | não |
-| 1914 | EMISSOR-COBRA-MARCO-DO-TURNO-VIZINHO | SEM PROVA | `ponto/services/cartorio.py:2295` encadeia marcos noturnos, mas ainda usa as lâmpadas da ata. Sonda dos dois casos comparando ata e turno basta. | — | não |
-| 1915 | PAR-COMPLETO-ROTA-A | FEITA | `ponto/turnos.py:2163` exige as duas PKs no mesmo turno. `ponto/tests/test_revisar_par_relampago.py:688` cobre dois turnos no mesmo dia. | — | não |
-| 1917 | ESMERIL-7-ACHADOS | DIVIDA | Os sete sítios continuam definidos, inclusive `vigia_ausencia.py:246`, `ausencia.py:1290`, `catalogo/ausencias.py:208`, `folha/export.py:201`, `porta_export.py:873`, `fechamento.py:1927`, `retrato_folha.py:1512`. L-111 em `LEIS.md:139`. | não | não |
-| 1921 | SELFIE-RETRO-SEM-ULTIMA-BATIDA | FEITA | `marcar_foto_ausente_retro.py:98` grava ultima_batida e `api/foto_recebida.py:44` seleciona pela FK batida_origem. | — | não |
-| 1923 | C5-FALTA-MAIOR-QUE-PREVISTO | SEM PROVA | Medição pendente em `BACKLOG.md:1923`. Sonda de DiaPago contra ata por dia na comp. 10, com atribuição de dono, basta. | — | não |
-| 1930 | ATA-X-TURNO-PAUSA | DIVIDA | `escala/utils.py:599` ainda permite desalojar batida que recebeu papel pelo juiz do par. A reprodução nominal depende da frota. | sim | não |
-| 1939 | DESCARTADAS-SEM-LEITOR | DIVIDA | `api/hora_do_aparelho.py:156` permanece sem leitor de produção, registrado em `bin/esmeril_batida_censo_de_hoje.txt:15`. | não | não |
-| 1941 | VINCULO-DE-HOJE-FORA-DO-CENSO | DIVIDA | `ponto/services/espelho.py:46,213`, `faltas_de_hoje.py:35`, `ponto/turnos.py:2552,2571` ainda escolhem ativo diretamente. `api/views.py:577,661` grava o tipo decidido por esse último juiz. | sim | não |
-| 1945 | SELO-IMPORT-TARDIO-INSTAVEL | SEM PROVA | `bin/tests/test_import_tardio_contra_o_ar.sh:23` e `bin/import_tardio_contra_o_ar.py:45` dependem do deploy.stamp. Sonda de host comparando laço e execução isolada, com commit capturado, basta. | — | não |
-| 1951 | EMPRESA-ID-ISDIGIT | FEITA | `relatorios/views.py:1592` exige isdecimal e isascii antes de int. | — | não |
-| 1954 | FICHA-LE-O-CARIMBO | DIVIDA | `colaboradores/services/ficha.py:126` declara a omissão da célula e chama o juiz sem ela. | não | não |
-| 1957 | DOIS-DESTINOS-NA-LINHA | DIVIDA | `escala/services/regua_na_lista.py:38` e `ponto/services/esmeril_espelho.py:243` consultam juízes distintos, apresentados em `cadastro_realidade.py:1083`. | não | não |
-| 1958 | BUG-LASTRO-VAI-E-VOLTA | ABSORVIDA | REABRIR-PERGUNTA-A-PREMISSA, `BACKLOG.md:1884`, commit bdfad18f. | — | não |
-| 1959 | BUG-LASTRO-CLASSE-2 | ABSORVIDA | REABRIR-PERGUNTA-A-PREMISSA, `BACKLOG.md:1884`, absorção explícita. | — | não |
-| 1962 | GERAR-DIAGRAMA-ESCREVE-NA-ARVORE-VIVA | DIVIDA | `bin/gerar_diagrama.py:15` usa saas_core fixo. `test_selo_diagrama_do_codigo.py:47` manda executar esse atalho. | não | não |
-| 1964 | DEPLOY-AGENDADO-LISTAR-OCTAL | FEITA | `bin/deploy_agendado.sh:92` força base decimal. | — | não |
-| 1968 | CARIMBO-DA-CONVENCAO | FEITA | `fechamento.py:346`, `espelho.py:1392`, `templates/ponto/espelho.html:28`, `pdf_espelho.py:425` publicam fonte por fatia. | — | não |
-| 1969 | REGUA-VOLTA-VIGILANTES | FEITA | `core/services/aplicacao_convencao.py:76,94,129` exige motivo novo e grava trilha. Ato de seis trilhas registrado em `PROMPTS.md:1457`. | — | não |
-| 1973 | V-FASE-FILA-DONO-DEPENDE-DA-JANELA | ABSORVIDA | V-FASE-DONO-AS-OF, `BACKLOG.md:1976`. | — | não |
-| 1975 | V-FASE-FILA-MIUDOS | DIVIDA | `chamados/services/proposta_no_fio.py:70` seleciona apenas a primeira proposta. `cadastro_realidade.py:480` lê aplicabilidade da última lavra. | não | não |
-| 1976 | V-FASE-DONO-AS-OF | FEITA | `e6_oraculo.py:174`, `fase_12x36.py:117,151` consultam cobertura histórica e relavram quando necessário. | — | não |
-| 1979 | AUDIT-[nome]-0311 | FEITA | Pedido de registro cumprido, incluindo lacunas, em `BACKLOG.md:1979`. | — | não |
-
-**Contagem:** 9 feitas, 3 absorvidas, 8 dívidas (2 dinheiro), 0 mortas, 4 sem prova = 24.
-
-**Dívidas, dinheiro primeiro**
-
-- 1930 — impedir que a grade invalide a pausa reconhecida pelo juiz do par (`escala/utils.py:599`).
-- 1941 — migrar os leitores diretos de vínculo ativo, inclusive o juiz de tipo de batida (`ponto/turnos.py:2571`).
-- 1917 — retirar os sete sítios sem chamador pela L-111 (`LEIS.md:139`).
-- 1939 — dar leitor ao contador ou retirá-lo (`api/hora_do_aparelho.py:156`).
-- 1954 — fornecer a célula à ficha do colaborador (`colaboradores/services/ficha.py:129`).
-- 1957 — unificar os destinos sugeridos (`cadastro_realidade.py:1083`).
-- 1962 — permitir geração do diagrama na cópia (`bin/gerar_diagrama.py:15`).
-- 1975 — tratar as propostas sequenciais e a aplicabilidade desatualizada (`proposta_no_fio.py:70`, `cadastro_realidade.py:480`).
-
-_4407 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4409 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
