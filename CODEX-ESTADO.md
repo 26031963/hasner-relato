@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:48** · publicado em **18/12/2026 14:49** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:50** · publicado em **18/12/2026 14:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:50 · sessao 04fe7e1e0599 · ORFAS-VOLTOU-REABRE-1812-1410 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a estratificacao e restringir o passivo L-130 antes do construtor | onde: app/chamados/services/validacao.py:415
+
+**A. Conferência das premissas**
+
+- BACKLOG.md:2247 confere. A brecha de nascimento e o universo do vigia estão comprovados em `app/chamados/models.py:3674` e `app/chamados/reconciliador.py:1842`.
+- Os anexos sustentam 4.758 perguntas, 215 colaboradores, 353 carimbos, 269 respostas pelo juiz e quatro validadas. Em `indefinida`, são 127 respostas pelo juiz. A correção dos 44 também procede, pois o leitor exclui pais encerrados. Contagens efetivas em produção e quantidade de pais distintos [nao verificado]. `app/chamados/juizes.py:1783`, `app/chamados/services/disputa_emissao.py:2223`.
+- Crescimento do contador, 1.454 em novembro e 964 em dezembro [nao verificado]. Isso não invalida a cura da origem.
+- **Divergência nos 84:** x_4 cruza instante da coluna com resposta composta. A composta lê o instante do ato. Falta medir diretamente `respondida_sem_texto` para confirmar esse passivo. `app/chamados/models.py:5149`, `app/chamados/juizes.py:1770`.
+- **Divergência nos 4.427:** a rota publicada é do colab-dia. Os 331 representam o residual detectado pela sonda. O complemento não comprova alcance individual de cada pergunta. `app/chamados/services/tarefa_do_dia.py:1198`.
+- Existência do PROXIMO.md e conteúdo de `contrato_f1` [nao verificado].
+
+**B. Escopo**
+
+F1–F4 cabem no aval, incluindo a distribuição pelos donos conforme L-099 e L-129. Os três PROIBIDOS estão preservados no plano. A devolução indiscriminada das 84 amplia o alcance permitido pela L-130, que exige pergunta viva, competência aberta e ausência de validação e materialização. `app/docs/LEIS.md:124,151,153`, `app/chamados/services/validacao.py:415`.
+
+**C. Lei viva**
+
+- Corrigir o item 7 de x_2 pelas guardas da L-130.
+- F4 deve respeitar C7 e a guarda de competência. `app/docs/CORTES.md:448`, `app/docs/LEIS.md:161`.
+- A recusa de nascimento precisa preservar a ação do dia exigível. Hoje ela pode retirar também a elegibilidade à C11. `app/chamados/services/tarefa_do_dia.py:347`, `app/escala/services/cadastro_realidade.py:549`.
+
+**D. PRONTO**
+
+Verificável mediante:
+
+- RED de nascimento com destino e preservação da ação do dia. `app/chamados/tests/test_emissao_reata_orfa.py:102`.
+- Teste das quatro respostas 72012–72015 pela tela e POST existentes. `app/chamados/views.py:516`. Alcance efetivo em produção [nao verificado].
+- Remedida do vigia pelo mesmo predicado, com conferência dos destinos terminais. `app/chamados/reconciliador.py:1842`.
+- Bateria pela regra e DIFF monetário publicado antes do pouso. `app/docs/LEIS.md:159`, `app/ponto/services/diff_frota.py:45`.
+
+perguntas de lei: 0
+
+As divergências identificadas são de medição e aplicação de leis existentes. `CLAUDE.md:193`.
 
 ## 18/12 14:48 · sessao 9b072a2f9caa · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1411,33 +1447,4 @@ A tela é fortemente identificada como a gaveta do colaborador, bloco “O que f
 
 A execução em produção, identificação do colaborador dos dias relatados e contagem de divergências de dezembro permanecem [nao verificado]. Nenhum arquivo foi alterado.
 
-## 18/12 14:27 · sessao 0772357fb8b2 · - · - · origem=Ronald (tmux)
-
-**Ordem proposta das fatias**
-
-1. **Caso de origem, independente.** RED da navegação e validação das quatro perguntas pelo pai, incluindo o par de intervalo. Arquivos `services/fio.py`, `views.py`, `views_cobrar.py`, templates existentes e `services/validacao.py`. Controles existentes em `app/chamados/tests/test_validar_pergunta_listada.py:79,145–163`. Expor a porta não planta batida. O ato de validação pode recalcular o dia mesmo sem plantar. `app/chamados/services/validacao.py:777–842`
-2. **Nascimento e cobrança remanescente juntos.** RED dos quatro motivos, nove vereditos, vetos adicionais, destino único ou ambíguo, reuso, conversa, ausência de filho e preservação da batida. Arquivos `models.py`, `services/disputa_emissao.py`, `services/fabrica_da_celula.py`, `services/tarefa_do_dia.py`, `cadastro_realidade.py` e triagem. A expectativa atual de nascer órfã precisa ser invertida. `app/chamados/tests/test_emissao_reata_orfa.py:102–109`
-3. **Passivo mudo e lista.** RED de absolvição, lâmpada própria, teto, tranca, CSF, S128, C1, resposta protegida, trilha e repetição. Arquivos `reconciliador.py`, `models.py`, `services/disputa_emissao.py`, `services/tarefa_do_dia.py`, `cadastro_realidade.py`. O carimbo acorda eventos da célula, portanto o efeito monetário indireto precisa de DIFF. `app/chamados/models.py:3915–3935,4010–4063`
-4. **Pai e disputa.** RED dos dois sentidos do fechamento, falha do signal, reabertura, resposta sem veredito e competência trancada. Arquivos `models.py`, `signals.py`, `services/disputa_emissao.py`, `services/competencia_trancada.py`. C7 é a autoridade existente, mas os receivers admitem falha independente. `app/chamados/models.py:2137–2146,2389–2407,2655–2689`; `app/chamados/signals.py:20–55,91–128`
-5. **Certificação e DIFF.** Vigia no mesmo universo, retenção, valores e competência entregue. `app/chamados/reconciliador.py:1842–1863`; `app/folha/export.py:1356–1394,1422–1492`; `app/docs/LEIS.md:144,159,161`
-
-**Correções que importam ao dossiê**
-
-- Exportadas fora da `GUARDA_COMPETENCIA` recalculam genericamente pela L-113, com DIFF e aviso ao DP quando mudarem. A única guarda explícita na cópia é 09/2026, para empresas que exportaram. `app/docs/LEIS.md:161`; `app/ponto/services/fechamento.py:30–53,773–805`
-- O encerramento explícito administrativo lista todas as perguntas das disputas abertas, inclusive órfãs, pelo acesso no fio do colaborador. Ele exige escolha e motivo e preserva respostas sem veredito. É uma decisão humana, cuja possibilidade não demonstra resolução prévia do fato. `app/templates/chamados/fio_colaborador.html:13`; `app/chamados/views_disputa_admin.py:38–77`; `app/templates/chamados/disputa_admin.html:15–35`; `app/chamados/models.py:2410–2420`
-- A trilha `pergunta_emitida` permite agrupar as órfãs atuais pela semana de emissão, mas omite o chamado de destino no nascimento. Quantas realmente nasceram nulas [nao verificado]. `app/chamados/models.py:3689–3699`; `app/core/models.py:295–307`
-- Tratar 44 pais sem retorno como pais todos resolvidos é [nao verificado]. `app/chamados/services/disputa_emissao.py:2223–2228`
-
-**Leitores para a sonda**
-
-- Absolvição por `perguntas_absolvidas_pela_celula(colab, agora=agora, estrito=True)`. `app/chamados/reconciliador.py:798–862`
-- Lâmpada por `_orfas_abertas([cid])` e `veredito_orfa(p, agora)`, somente nos dois motivos elegíveis. `app/chamados/reconciliador.py:1247–1314`
-- CSF por `consultar_csf_da_premissa_morta` ou `pode_executar_csf`, respeitando universo efetivo dos chamados e ancoragem no pai. `app/chamados/reconciliador.py:609–644,1792–1828`; `app/ponto/supra_juiz.py:648–688,777–788`
-- C1 e S128 não possuem predicado seco integral. A sonda pode medir candidatas pelas guardas de leitura e deve declarar a recusa posterior do escritor [nao verificado]. `app/chamados/reconciliador.py:343–419`; `app/chamados/services/disputa_emissao.py:2369–2412`; `app/chamados/models.py:3840–3935`
-- Lista e Pauta DP por `dias_na_lista` e `dias_da_pauta_dp`, sobre a mesma saída de `lista`, com empresas visíveis. `app/escala/services/cadastro_realidade.py:945–1061,1278–1313`; `app/colaboradores/queries.py:78–87`
-- Rota ordinária do dia por `porta_da_tarefa(tarefa_do_dia(...))`, distinguindo rota ausente de desconhecimento. `app/chamados/services/tarefa_do_dia.py:1198–1219,1259–1276`
-- Competência pela composição real `competencia_do_dia_entregue(dia, empresa, memo=...)`. `app/chamados/services/vigia_fio.py:839–859`
-
-Nenhum arquivo criado, editado ou removido. Execução da sonda e dos REDs [nao verificado].
-
-_4292 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4293 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
