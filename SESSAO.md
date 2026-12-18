@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 06:22:55.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (18.6 MB). Acoes na janela: **900**.
+**Medido em 18/12/2026 06:26:14.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (18.7 MB). Acoes na janela: **903**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:24:23 | Bash | Record k16 recorte, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py DESLIGADO-PORTA-DO-CHAMADO "colhido DESLIGADO-PORTA-DO-CHAMADO recorte_k16/r.rc (06:24 rc=0): candidata 298 OK, RED mordeu (1 FAIL por assercao); volta e verif_k16 seguem pela cadeia" "- travada por: logs/DESLIGADO-PORTA-DO-CHAMADO/verif_k16/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\| ...` |
+| 06:24:20 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/DESLIGADO-PORTA-DO-CHAMADO/recorte_k16/r.rc logs/DESLIGADO-PORTA-DO-CHAMADO/recorte_k16/red.txt \| cut -c1-200` |
+| 06:24:18 | Bash |  | `grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' /tmp/claude-1001/s/846293020352/scratchpad/e.out \| sort -u; tail -1 /tmp/claude-1001/s/846293020352/scratchpad/e.out` |
 | 06:22:48 | Bash |  | `sleep 240; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' /tmp/claude-1001/s/846293020352/scratchpad/e.out \| sort -u` |
 | 06:22:46 | Bash | Record CENSO opus reprovação | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py SELOS-LENTOS-CENSO-300 "colhido SELOS-LENTOS-CENSO-300 final/laudo_bw7.md (06:2x): opus final REPROVADO arvore=60268a9e6, CLASSE ACHADO, bloqueia 2: B1 a bateria de host para no 1o vermelho (suite_impacto_host.sh:58) -- CORRIGE a marca de 06:18: os 62 selos depois de test_leis_indice NAO rodaram (inclusi ...` |
 | 06:20:22 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
