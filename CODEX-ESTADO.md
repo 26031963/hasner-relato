@@ -1,7 +1,501 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 08:38** · publicado em **18/12/2026 08:39** (UTC-3)
+> Ultima resposta processada: **18/12/2026 08:41** · publicado em **18/12/2026 08:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 08:41 · sessao fec00b3650d4 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: sondar a procedencia dos 22 alvos, curar a origem do mapa na c63 e decidir o alcance parcial | onde: app/ponto/motor_calculo_v2.py:2783
+
+## 1. Origem da perda do dia julgado
+
+**ACHADO: o mapa é construído antes de o motor concluir quais são os períodos efetivamente apuráveis. As duas operações recebem alimentações diferentes.** `app/ponto/motor_calculo_v2.py:944-971,505-559,2717-2727`.
+
+### Caminho da carga até a pausa
+
+1. O fechamento carrega `batidas_apuraveis`, excluindo as retratadas. `app/ponto/services/fechamento.py:833-844`, `app/ponto/turnos.py:2992-3024`.
+
+2. `apurar_por_fatia` recorta as batidas pela vigência, pelo dono da célula e pelas bordas da fatia. Alimenta os papéis da ata e chama `motor.calcular_mes`. `app/ponto/services/fechamento.py:294-418`.
+
+3. `_turnos_do_juiz` chama `turnos_de_batidas`, que pareia cópias, marca ecos de flush e utiliza os marcos do template e do DNA. Essa chamada ocorre sem `papel_por_minuto`. `app/ponto/motor_calculo_v2.py:944-959`, `app/ponto/turnos.py:1526-1544`.
+
+4. `_dia_do_turno` constrói o mapa:
+
+   ```python
+   out.setdefault(localizar(b.timestamp), t.data_turno)
+   ```
+
+   Só entram batidas de **tipo gravado E**, pertencentes a turnos com entrada e dia definidos. A chave conserva segundos e microssegundos. `app/ponto/motor_calculo_v2.py:73-79,961-971`.
+
+5. `montar_periodos` passa por `turnos_via_autoridade`, desta vez com os papéis da ata. Em seguida, `_periodos_pelo_marco` pode substituir os períodos pelo par reconhecido em `periodos_do_dia`. O adaptador recebe `Turno.data_turno`, mas entrega os pares como instantes de entrada e saída. `app/ponto/motor_calculo_v2.py:505-584,666-742,3211-3221,3584-3586`, `app/ponto/adaptador_motor.py:36-75`.
+
+6. O laço procura `localizar(entrada)` no mapa anterior. `chave_da_pausa` exige simultaneamente a presença dessa chave e a procedência julgada da atribuição. Se falhar, entrega `(None, entrada_local)` à apuração da pausa. `app/ponto/motor_calculo_v2.py:2783-2830,2884-2885,2943-2948`.
+
+### Causas permitidas pelo código
+
+| Causa candidata | O que precisa ocorrer nos dados | Onde |
+|---|---|---|
+| **Papel invertido pela ata** | Batida gravada S reconhecida como entrada do período efetivo. O mapa publica apenas E gravadas. | `motor_calculo_v2.py:554-559,961-971`; `turnos.py:1390-1410` |
+| **Entrada consumida pelo primeiro pareamento** | E absorvida como intervalo ou eco quando inexiste turno corrente, reaproveitada como entrada pelo caminho efetivo. | `turnos.py:1369-1408,1526-1544` |
+| **Par substituído pela ata** | Ata explica as batidas, ambas as pontas reais são encontradas, e sua entrada não consta no mapa anterior. | `motor_calculo_v2.py:649-742` |
+| **Herança de procedência civil** | A chave existe, porém o par herda o dia de um par anterior cuja origem era civil. | `motor_calculo_v2.py:2783-2828` |
+| **Virada de vínculo** | Os dois juízos de borda confirmam o dia do par, mas sua entrada continua ausente do mapa da fatia. | `fechamento.py:343-394`; `motor_calculo_v2.py:2811-2828` |
+| **Cauda R3** | A autoridade reconhece um trecho posicional cuja entrada não foi publicada no mapa. | `motor_calculo_v2.py:2919-2941` | [nao verificado]
+
+**Hipóteses que exigem evidência adicional:**
+
+- **Portaria ou retratação:** a exibição admite batidas retratadas. A carga do fechamento as exclui. Uma inclusão regularizada válida participa normalmente do lote. A procedência da marcação só explica o furo se provocar uma das divergências acima. `app/ponto/models.py:12-72`, `app/ponto/turnos.py:2992-3024`.
+- **Edição:** teria de produzir divergência de papel, geometria ou identidade da ponta efetivamente aceita. A edição concreta nos 22 alvos está [nao verificado].
+- **Arredondamento:** a ata usa o minuto para localizar a batida original. As duas pontas precisam corresponder a batidas reais para a substituição ser aceita. Havendo colisão de minuto, é necessário verificar qual instante foi selecionado. `app/ponto/motor_calculo_v2.py:641-695`.
+- **Par fechado somente pelo motor:** a divergência de fechamento, isoladamente, é insuficiente. O mapa também publica E pertencentes a turnos abertos. A entrada precisa estar ausente ou ter sua procedência rejeitada. `app/ponto/motor_calculo_v2.py:961-971,2783-2828`.
+
+### Limitação do x_1
+
+O `x_4` guarda as chamadas pela chave `(competência, colab_id, str(dia))`. Todas as ocorrências `None` daquele colaborador na competência são recuperadas para cada data procurada. Isso explica a repetição do trecho 13→14 nos cinco alvos do pk922 e do trecho do dia 20 nos dois alvos do pk446. `x_4_sonda.txt:26-37,47-51`, `x_1_rastro.txt:14-26,38-44`.
+
+O dado fornecido registra 22 dias-alvo e 17 colaboradores, com aproximadamente 143 minutos de HE50 nos três casos B. A entrada exata causadora de cada ocorrência e sua causa individual permanecem [nao verificado]. `x_1_rastro.txt:1-60`.
+
+## 2. Por que a lavra encontra a data
+
+A lavra recebe outra representação da atribuição, produzida pelo próprio laço.
+
+- O motor resolve `data_jornada` pelo mapa, pela herança, pela confirmação da virada ou pela degradação para a data civil. `app/ponto/motor_calculo_v2.py:2795-2830`.
+- Publica essa data em `_dia_jornada_por_periodo[id(periodo)]` e em `resultado.dia_da_jornada`. `app/ponto/motor_calculo_v2.py:2959,3188`.
+- O fechamento compõe os mapas das fatias e entrega o resultado à lavra. `app/ponto/services/fechamento.py:431-440,1435-1451`.
+- `_dia_de` lê o mapa pelo identificador do período e `lavrar` escreve `DiaPago.data`. `app/ponto/services/dia_pago.py:109-131,198,250,262,276,377`.
+
+A data lavrada pode, portanto, existir mesmo quando sua procedência julgada está ausente. A presença da célula nesse dia não basta para autorizar o cadastro da pausa. `app/ponto/motor_calculo_v2.py:2061-2105,2783-2830`.
+
+**C1 e c62 continuam corretas.** Seus testes exigem ausência de desconto cadastral quando o dia está efetivamente sem julgamento ou resulta de herança civil. A falha investigada está na alimentação anterior à chave, quando uma resposta válida já existe e ainda precisa chegar ao mapa. `app/ponto/tests/test_intervalo_pre_assinalado.py:83-134`, `app/ponto/motor_calculo_v2.py:734-742,961-971`.
+
+## 3. Cura mínima na origem
+
+A cura depende do ramo confirmado pela sonda.
+
+1. **Entrada reconhecida com tipo gravado S:** publicar também a própria `Turno.entrada.timestamp` quando a autoridade a reconheceu, preservando as E internas que outros leitores utilizam. `app/ponto/motor_calculo_v2.py:961-971,2919-2941`.
+
+2. **Divergência de alimentação:** aproveitar o papel da ata já presente no ato do fechamento. `papel_por_minuto_da_ata` tem caminho para devolver a alimentação do ato. `app/ponto/services/fechamento.py:397-413`, `app/ponto/turnos.py:1583-1591`.
+
+3. **Par substituído pela ata:** publicar sua entrada real e o dia da célula no mapa existente no mesmo ato que aceita o par. `app/ponto/motor_calculo_v2.py:666-742`.
+
+4. **Par emitido pela geometria:** transportar o `data_turno` que a autoridade já entregou ao adaptador, aproveitando o mapa existente. Diante de dois dias julgados divergentes, é necessário estabelecer qual resposta tem autoridade. `app/ponto/adaptador_motor.py:36-75`, `app/ponto/motor_calculo_v2.py:944-971`.
+
+5. **Virada ou R3:** se confirmados, transportar a procedência da resposta já obtida pelo ramo que reconhece o par. `app/ponto/motor_calculo_v2.py:2811-2828,2919-2941`.
+
+### Arquivos candidatos
+
+- `app/ponto/motor_calculo_v2.py:505-584,734-742,944-971`.
+- `app/ponto/adaptador_motor.py:36-75`, se o adaptador estiver descartando a resposta necessária.
+- `app/ponto/turnos.py:1526-1544`, se a divergência estiver na alimentação do juiz.
+- `app/ponto/tests/test_intervalo_pre_assinalado.py:83-134,648-705`.
+
+O conjunto mínimo definitivo depende do resultado da sonda [nao verificado].
+
+### Outros leitores atingidos
+
+| Leitor | Possível efeito da correção |
+|---|---|
+| Filtro de substituição pela ata | Seleção do período a substituir. `app/ponto/motor_calculo_v2.py:734-739` |
+| Janela L-097 | Marcos efetivos e base da HE. `app/ponto/motor_calculo_v2.py:1690-1721` |
+| L-084 | Cadastro × realidade e diagnóstico diário. `app/ponto/motor_calculo_v2.py:1743-1785,2367` |
+| Feriado, folga e competência | Atribuição do par ao dia. `app/ponto/motor_calculo_v2.py:2795-2874,3249,3610` |
+| DSR e pontualidade | Agrupamento diário e semanal. `app/ponto/motor_calculo_v2.py:3049,3109,3164-3189` |
+| HE comercial e partido | Agregação pelo dia da jornada. `app/ponto/motor_calculo_v2.py:3385,3676` |
+| Lavra | Data e valores publicados por período. `app/ponto/services/fechamento.py:1451`, `app/ponto/services/dia_pago.py:198` |
+
+O DIFF desses leitores deve integrar a conferência da c63. Sua variação numérica concreta está [nao verificado].
+
+## 4. Sonda de procedência
+
+A sonda abaixo utiliza `pares_atribuidos` e `trechos_abertos_por_dia` para correlacionar a chamada `None` com o dia realmente atribuído pelo motor. Captura também a geometria anterior à substituição pela ata, os carimbos das batidas e a rejeição por herança civil. `app/ponto/motor_calculo_v2.py:2783-2830,2884-2885,2940-2948`.
+
+Utiliza o mesmo insumo e a mesma proteção de leitura do x_4. Código proposto, execução [nao verificado].
+
+```python
+import sys
+sys.dont_write_bytecode = True
+
+import json
+from bisect import bisect_left
+from unittest.mock import patch
+from django.conf import settings
+from django.db import connection, transaction
+import ponto.motor_calculo_v2 as m
+from ponto.services import dia_pago
+from ponto.services.fechamento import recalcular_fechamento_mes
+
+db = connection.settings_dict
+if (settings.SETTINGS_MODULE, db['HOST'], db['NAME']) != (
+    'config.settings.sombra', 'sombra_db', 'sombra'
+):
+    raise RuntimeError('fora da sombra')
+
+with open('/sombra/intervalo_naovistos.json') as arq:
+    alvo = {(s[1], s[2], s[3]) for s in json.load(arq)}
+
+real_i = m.MotorBase._intervalos_da_jornada
+real_g = m.turnos_via_autoridade
+real_p = m._periodos_pelo_marco
+real_mes = m.MotorBase.calcular_mes
+loc = m.localizar
+vistos, geo, pares_antes = set(), {}, {}
+mes = [None]
+
+def par(e, s):
+    return loc(e), loc(s)
+
+def bat(b):
+    if b is None:
+        return None
+    campos = (
+        'pk', 'timestamp', 'tipo', 'origem', 'tipo_registro',
+        'is_intervalo', 'retratada_em', '_intra_dur',
+        '_eco_flush', '_papel_ata',
+    )
+    return {k: getattr(b, k, None) for k in campos}
+
+def turnos_com_ponta(turnos, e):
+    return [
+        [t.data_turno, bat(t.entrada), bat(t.saida),
+         [bat(b) for b in t.batidas]]
+        for t in turnos or ()
+        if any(loc(b.timestamp) == e for b in t.batidas)
+    ]
+
+def g(self, batidas):
+    r = real_g(self, batidas)
+    geo[id(self)] = r
+    return r
+
+def p(self, batidas, trio):
+    pares_antes[id(self)] = {par(e, s) for e, s in trio[0]}
+    return real_p(self, batidas, trio)
+
+def i(self, dia, pares, reconhecidos, escala, vinculo,
+      pausas_posicionais=None):
+    r = real_i(self, dia, pares, reconhecidos, escala,
+               vinculo, pausas_posicionais)
+    if dia is not None:
+        return r
+
+    f = sys._getframe(1)
+    while f and f.f_code is not real_mes.__code__:
+        f = f.f_back
+    if f is None:
+        return r
+
+    l = f.f_locals
+    atribuidos = {
+        par(e, s): d for e, s, d, *_ in l['pares_atribuidos']
+    }
+    for d, trechos in l['trechos_abertos_por_dia'].items():
+        for e, s, *_ in trechos:
+            atribuidos.setdefault(par(e, s), d)
+
+    cid = getattr(vinculo, 'colaborador_id', None)
+    cid = cid or self._colab_do_calculo
+    mapa = l['_dia_turno_juiz']
+    chaves = sorted(mapa)
+    juiz = l['_turnos_juiz']
+    finais = {par(e, s) for e, s in l['periodos']}
+
+    for (entrada, saida, *_), medida in zip(pares, r):
+        e, s = par(entrada, saida)
+        k = (mes[0], cid, str(atribuidos.get((e, s))))
+        if k not in alvo:
+            continue
+
+        vistos.add(k)
+        n = bisect_left(chaves, e)
+        jb = [b for b in getattr(juiz, 'batidas', ())
+              if loc(b.timestamp) == e]
+        jt = turnos_com_ponta(juiz, e)
+        causas = []
+
+        if e in l['entradas_com_dia_civil']:
+            causas.append('procedencia civil')
+        if e not in mapa:
+            causas.append('chave ausente')
+        if jb and all(b.tipo != 'E' for b in jb):
+            causas.append('tipo gravado diferente de E')
+        if jb and not jt:
+            causas.append('batida fora dos turnos do juiz')
+        if jt and all(t[1] is None for t in jt):
+            causas.append('somente turno sem entrada')
+        if not jb:
+            causas.append('instante ausente no lote do juiz')
+
+        fonte = 'R3'
+        if (e, s) in finais:
+            fonte = ('geometria compativel'
+                     if (e, s) in pares_antes.get(id(self), set())
+                     else 'substituicao pela ata')
+
+        print(json.dumps(dict(
+            alvo=k, vinculo=getattr(vinculo, 'pk', None),
+            fatia=[l['data_ini'], l['data_fim']],
+            par=[e, s], chave=e, dia_mapa=mapa.get(e),
+            vizinhas=[(q, mapa[q])
+                      for q in chaves[max(0, n-2):n+3]],
+            causa=causas, fonte_par=fonte,
+            batidas_juiz=[bat(b) for b in jb],
+            turno_juiz=jt,
+            turno_motor=turnos_com_ponta(geo.get(id(self)), e),
+            desconto=medida.desconto,
+            indenizacao=medida.indenizado,
+        ), default=str))
+    return r
+
+with transaction.atomic():
+    with connection.cursor() as cur:
+        cur.execute('SET TRANSACTION READ ONLY')
+    with (
+        patch.object(m, 'turnos_via_autoridade', g),
+        patch.object(m, '_periodos_pelo_marco', p),
+        patch.object(m.MotorBase, '_intervalos_da_jornada', i),
+        patch.object(dia_pago, 'lavrar', lambda *a, **k: 0),
+    ):
+        for mes[0] in (10, 11):
+            ids = sorted({cid for mm, cid, _ in alvo
+                          if mm == mes[0]})
+            recalcular_fechamento_mes(
+                mes[0], 2026, colaborador_ids=ids,
+                somente_leitura=True, retornar_objeto=True,
+                propagar_falha=True,
+            )
+
+print('FIM alvo=%d vistos=%d faltam=%s' %
+      (len(alvo), len(vistos), sorted(alvo - vistos)))
+```
+
+O fechamento da investigação exige que a sonda encontre os 22 dias e identifique quantos pares sem procedência pertencem a cada um. A quantidade de pares distintos está [nao verificado].
+
+## 5. Flag True e jornada de até quatro horas
+
+O gabarito do dia interrompido sem pausa batida, até 240 minutos, sem oportunidade de gozo da pausa devida, é **indenização zero**. O piso é zero inclusive nas quatro horas exatas, e a L-031 indeniza somente o suprimido. `app/docs/CORTES.md:708`, `app/docs/LEIS.md:79-80`, `app/escala/models.py:6-20`.
+
+| Classe A/True | Dias | Gabarito sob essas condições |
+|---|---:|---|
+| Entrou depois | 1 | I = 0 |
+| Entrou no meio | 1 | I = 0, se não houve oportunidade de gozar a pausa devida |
+| Saiu antes | 3 | I = 0 |
+| Sem par fechado | 1 | I = 0 |
+
+`x_2_classes.txt:2-8`, `app/docs/CORTES.md:708`, `app/docs/LEIS.md:79-80`.
+
+**Ressalva do sexto dia:** o corte trata expressamente a duração sem horário e a impossibilidade de gozo. Para a entrada no meio da janela fixa, sua aplicação pressupõe que a fração alcançada não tornou exigível uma pausa contratual. O bruto efetivo, a ausência de pausa batida e essa oportunidade concreta estão [nao verificado].
+
+Na c62, `dia_curto_sem_batida` está limitado a `por_duracao`. A janela fixa pode, portanto, gerar devido de 60 minutos e indenização, mesmo num par de duração reduzida. `app/ponto/motor_calculo_v2.py:2033-2059,2133-2140,2165-2176`.
+
+Pela premissa fornecida de zero dias True com janela inteira contida nas quatro horas, aquela hipótese do x_3 encontra-se sem caso na amostra. Há uma limitação no recorte fornecido: as classes exibidas somam 232 dias, enquanto o cabeçalho informa 259 vistos. Os 27 restantes estão [nao verificado]. `x_2_classes.txt:1-24`.
+
+## 6. Pausa parcialmente alcançada, flag False
+
+**LACUNA quanto à quantidade descontável. DECIDIDO PELA LEI L-031 + L-032 quanto à proibição de a própria pausa gerar HE.** `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:708`.
+
+### Candidatas examinadas
+
+| Regra | Resposta e limite |
+|---|---|
+| L-032 | Determina o desconto cadastrado. A ressalva posterior do corte de turno curto deixa indeterminado quanto descontar quando a oportunidade foi parcial. `app/docs/LEIS.md:82`, `app/docs/CORTES.md:708` |
+| INTERVALO-PRE-ASSINALADO-CONTRATO-V2 | Manda deduzir o cadastrado. Carece de definição sobre alcance parcial. `app/docs/PROMPTS.md:2901`, `app/docs/BACKLOG.md:2903` |
+| L031-E-PARADAS | Reafirma False sem HE e sem indenização para pausa não batida. Carece de regra quantitativa para interseção parcial. `app/docs/PROMPTS.md:3419` |
+| O49 | Dedução do intervalo cadastrado faltante. A ressalva de impossibilidade do corte posterior continua exigindo interpretação. `app/docs/BACKLOG.md:1507`, `app/docs/CORTES.md:708` |
+| L-031 complemento | Determina o déficit da pausa efetivamente batida, inclusive com flag False. A hipótese é distinta da pausa apenas pré-assinalada e parcialmente alcançada. `app/docs/LEIS.md:80` |
+| ORACULO-E6-R1-NOTURNO-L032-0712-1040 | Determina o horário em que posicionar a pausa. Carece de regra para a quantidade quando só parte da janela foi alcançada. `app/docs/PROMPTS.md:3629` |
+| L-020, L-093, L-097 e L-131 | Disciplinam a origem do cadastro, a pontualidade, as pontas de HE e o destinatário da indenização, respectivamente. `app/docs/LEIS.md:71,113,117,154` |
+| INTERVALO-LEIS-1-4-2611 | Registra quatro leis respondidas. Seus conteúdos literais estão [nao verificado]. `app/docs/PROMPTS.md:3026` |
+
+### Consequência para HE
+
+A c62 desconta a interseção com a janela. `_limite_com_suprimido` recompõe o limite pelo suprimido indenizado, limitado ao intervalo já descontado do previsto. Com flag False e ausência de indenização, pode aparecer uma diferença de HE decorrente da assimetria entre previsto e realizado. `app/ponto/motor_calculo_v2.py:1992-2031,2150-2176`.
+
+A lei veda atribuir HE à própria pausa. A classificação da fração não descontada como pausa ou trabalho efetivo exige a decisão de alcance ainda ausente. `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:708`.
+
+O teste atual fixa uma interseção de 30 minutos diante de uma janela de 75. Esse é o comportamento escolhido na c62, com gabarito parcial ainda pendente de decisão de lei. `app/ponto/tests/test_intervalo_pre_assinalado.py:599-616`.
+
+## 7. Contrato c63 — cláusulas decididas
+
+### D1. A pausa recebe o dia da entrada efetivamente julgada
+
+**RED:** pelo caminho real de montagem dos períodos, uma entrada reconhecida pela ata, gravada como S, deve receber o dia julgado. Com janela integralmente alcançada de 60 minutos e flag False, descontar 60, indenizar zero e excluir a HE atribuível à pausa. Conferir a publicação do mesmo dia na lavra. `app/ponto/motor_calculo_v2.py:505-584,734-742,961-971`, `app/docs/LEIS.md:79-82`.
+
+Acrescentar a variante de geometria, virada ou R3 que a sonda confirmar [nao verificado].
+
+### D2. Ausência genuína de julgamento
+
+**RED:** conservar as duas entradas sem dia julgado como apurações independentes. Conservar também a rejeição da herança de origem civil. `app/ponto/tests/test_intervalo_pre_assinalado.py:83-134`.
+
+### D3. Turno curto sem pausa exigível
+
+**RED:** flag True, janela 12h–13h, turno de 34, 180 ou 240 minutos encerrado antes das 12h, sem pausa batida. Devido, desconto, suprimido e indenização iguais a zero. Incluir entrada depois da pausa e dia sem par fechado, sem gerar indenização fictícia. `app/docs/CORTES.md:708`, `app/docs/LEIS.md:79`, `app/escala/models.py:6-20`.
+
+### D4. Flag False sem alcance da pausa
+
+**RED:** 08h–11h, janela 12h–13h. Trabalhado 180, desconto zero, indenização zero. Preservar a dedução integral quando toda a pausa está alcançada e é aplicável. `app/docs/CORTES.md:708`, `app/docs/LEIS.md:79-82`.
+
+
+[truncado em 20000 de 22393 caracteres]
+
+## 18/12 08:39 · sessao edc289a1ecc8 · CASO-DE-ORIGEM-1812-0825 · leitura · origem=Code
+
+RESUMO: achado | proximo: completar os casos sem pessoa/dia/competencia e incorporar as linhas nas obras donas | onde: app/docs/BACKLOG.md:2903
+
+As competências inferidas seguem a janela de 21 a 20 da L-026. O eventual corte diferente cadastrado por empresa é [nao verificado]. Os laudos originais referenciados em `logs/` não estão disponíveis para conferência independente [nao verificado]. (app/docs/LEIS.md:77; app/ponto/janelas.py:63)
+
+## Obras vivas prioritárias
+
+- INTERVALO-PRE-ASSINALADO-CONTRATO — CASO-DE-ORIGEM: col868, 14/11/2026, comp 11; col934, 15/11/2026, comp 11 -> intervalo cadastrado pré-assinalado sem batidas de pausa: deduzir os 60 min, zero intrajornada indenizada e zero HE decorrente dessa ausência de marcação. Existência de pausa efetivamente batida nesses dois dias [nao verificado]. L-031, L-032 e corte V2. (app/docs/RELATO-ARQUIVO.md:48548; app/docs/BACKLOG.md:2903; app/docs/LEIS.md:79-82)
+
+- MOTOR-LE-O-TURNO — CASO-DE-ORIGEM: col129 e col155, domingos de 25/10 a 29/11/2026, comps 11 e 12 -> entrada 17:30 pertence à jornada do domingo, com saída na segunda-feira. As quatro horas anteriores ao marco chegam à Gestão de HE. Teto previsto + 4h gera aviso, limite de 26h permanece. Dez ocorrências registradas, distribuição individual por domingo [nao verificado]. L-085 e corte TETO-VIRA-AVISO-1712-1805. (app/docs/CORTES.md:707,710,714; app/docs/LEIS.md:119)
+
+- O317 — CASO-DE-ORIGEM: col516, 22/10/2026, comp 11 -> duas perguntas validadas sem plantio da célula 137166 entram pela porta oficial com hora já validada, trilha e uma única lavratura da competência após o ato. L-007 e corte O306-PASSIVO. (app/docs/RELATO-ARQUIVO.md:49571; app/docs/BACKLOG.md:1809; app/docs/PROMPTS.md:1260; app/docs/LEIS.md:65)
+
+- DESLIGADO-PORTA-DO-CHAMADO — CASO-DE-ORIGEM: [caso nao escrito] faltam dias e identificação individual dos 31 chamados dos quatro desligados da comp 11 -> portas consultam `esta_desligado`, perguntas sem veredito encerram pelo desligamento com trilha, S89 permanece informativo ao DP. Corte DESLIGADO-PORTA-DO-CHAMADO-2711-1655. (app/docs/BACKLOG.md:2351,2365; app/docs/PROMPTS.md:3163)
+
+- PREVISTO-ZERADO-SEM-GUARDA — CASO-DE-ORIGEM: col612 e col935, ato de 04/12/2026, comp 09 -> edição do vínculo preserva os carimbos do fechamento guardado. Escrita excepcional pela REGEN autorizada, com trilha. L-092, L-113 e corte RESPOSTA-09-0512-2305. (app/docs/BACKLOG.md:1533; app/docs/PROMPTS.md:3554; app/docs/LEIS.md:127,161)
+
+- UI-SETAS-CLASSE — CASO-DE-ORIGEM: [caso nao escrito] laudo de tela de 21/11, itens UI-01 a UI-08, UI-12 e UI-13. Faltam pessoa, dia do fato e competência -> Up respeita a hierarquia, Back retorna à origem pelo mecanismo de voltar. Corte UI-SETAS-2111-1520. (app/docs/BACKLOG.md:3380; app/docs/PROMPTS.md:2743,2747)
+
+- PORTA-DO-EXPORT-SEM-BECO — CASO-DE-ORIGEM: [caso nao escrito] recusa do TXT da comp 11 em 17/11 por ausência de carimbo diário; faltam pessoas e dias nominais -> medir em segundo plano no clique, publicar estado e resultado por empresa/competência. HE pendente retém somente o colaborador correspondente. L-097 e cortes RESPOSTAS-1711-1005 e HE-RETEM-SO-O-COLAB-1712-1445. (app/docs/RELATO-ARQUIVO.md:45296; app/docs/BACKLOG.md:2513; app/docs/CORTES.md:620,703; app/docs/LEIS.md:117)
+
+- O122-ETAPA-2 — nao nasceu de caso. Origem no plano de reformulação da tela de escalas, com filtro universal pelo universo de vínculos vigentes. (app/docs/BACKLOG.md:1916; app/docs/PROMPTS.md:1524; app/docs/LEIS.md:60)
+
+- COMPETENCIA-PAGA-UM-JUIZ — nao nasceu de caso individual. Origem no corte de autoridade única para competência entregue, incluindo pagamento fora do sistema. (app/docs/BACKLOG.md:2531; app/docs/CORTES.md:606; app/docs/LEIS.md:60,161)
+
+- VAO-DA-JORNADA-JUIZ — nao nasceu de caso. Origem no censo do derivador de dia da jornada pelo vão de seis horas. (app/docs/BACKLOG.md:2397; app/docs/PROMPTS.md:3545,3609)
+
+- EC141-JORNADA-42H-1012-1110 — nao nasceu de caso. Origem no corte de vigência da jornada de 42h desde 16/12/2026, abrangendo os dias 16 a 20 da comp 12. (app/docs/BACKLOG.md:2011; app/docs/PROMPTS.md:3651,3751)
+
+- RECALCULO-APAGA-APROVACAO — CASO-DE-ORIGEM: [caso nao escrito] defeito B8 do encerramento da PAR, faltam pessoa, dia e competência -> recálculo concorrente preserva a aprovação humana e atualiza os números de sua responsabilidade. L-007 e corte PAR-ENCERRA-1712-1430. (app/docs/BACKLOG.md:3346; app/docs/CORTES.md:701; app/docs/LEIS.md:65)
+
+- NOTURNO-NAO-APURADO — CASO-DE-ORIGEM: col174, 11/11/2026, comp 11 -> pares fechados de turno aberto recebem o adicional noturno correspondente ao mesmo trabalho reconhecido, pela régua cadastrada. Valor exato devido [nao verificado]. L-035 e corte NOTURNO-NAO-APURADO-MOTOR-2311-1620. (app/docs/RELATO.md:10759,10761; app/docs/PROMPTS.md:2836; app/docs/LEIS.md:85)
+
+## Demais obras abertas com caso identificado
+
+- LAUDO-[nome]-COL94-1610 — CASO-DE-ORIGEM: col94, 16/10/2026, comp 10 -> batida #129417 exerce o papel de saída pelo juiz do par. Pergunta viva permanece alcançável mesmo com disputa encerrada. Escolha entre 18:54 e 19:01 exige decisão humana. L-002 e L-007. (app/docs/BACKLOG.md:874; app/docs/CORTES.md:473-474; app/docs/LEIS.md:60,65)
+
+- COBPARC-ATA-DEFASADA-09 — CASO-DE-ORIGEM: col211, 03/09/2026, comp 09 -> 660 min devidos contra 599 do código; diferença de ESTRUTURA encaminhada ao DP, respeitada a guarda da 09. L-099 e L-092. (app/docs/BACKLOG.md:928,1369; app/docs/LEIS.md:124,127)
+
+- MOTOR-PASSA-O-TURNO-A-VOLTA — CASO-DE-ORIGEM: col911, 06/10/2026, comp 10 -> volta do intervalo julgada no contexto do turno inteiro, pela L-084. (app/docs/BACKLOG.md:951; app/docs/LEIS.md:118)
+
+- O261-COMPLEMENTO-[nome] — CASO-DE-ORIGEM: col292, 21/09/2026, comp 10 -> perguntas #34412 e #51322 alcançáveis pelo canal correspondente e materialização com resposta e veredito. L-007 e L-120. (app/docs/BACKLOG.md:954; app/docs/LEIS.md:65,143)
+
+- COBPARC-FILA-H10-COL926 — CASO-DE-ORIGEM: col926, 03/09/2026, comp 09 -> divergência de BATIDA entregue à Pauta DP. L-099 e L-092. (app/docs/BACKLOG.md:1007; app/docs/LEIS.md:124,127)
+
+- O261-V-FASE-NA-LISTA — CASO-DE-ORIGEM: col451, 23/10/2026, comp 11 -> fase deslocada em 12x36 é CADASTRO, encaminhada à lista do administrador. L-099. (app/docs/BACKLOG.md:1153; app/docs/PROMPTS.md:1658; app/docs/LEIS.md:124)
+
+- DONO-NAO-VE-FASE-DESLOCADA — CASO-DE-ORIGEM: col451, 21/10, 25/10 e 27/10/2026, comp 11 -> classificar os dias como CADASTRO pela fase deslocada. L-099. (app/docs/BACKLOG.md:1155; app/docs/LEIS.md:124)
+
+- FOLGA-TRABALHADA-RESOLVE — CASO-DE-ORIGEM: col502, 10/10/2026, comp 10 -> chamado #35892 resolvido pela decisão humana com marcas pares ordenadas E/S, trilha e recusa motivada se quantidade ímpar. L-007. (app/docs/BACKLOG.md:1156; app/docs/LEIS.md:65)
+
+- COL309-09-RECALCULO-DEPOIS-DO-ADMIN — CASO-DE-ORIGEM: col309, 23/08, 04/09, 06/09 e 11/09/2026, comp 09 -> administrador decide os quatro dias pela tela; fechamento recalculado pela porta autorizada. L-092 e aval 30/10. (app/docs/BACKLOG.md:1183; app/docs/LEIS.md:127,161)
+
+- PORTAO-DE-FATURAMENTO — CASO-DE-ORIGEM: col204, 29/09/2026, comp 10 -> administrador tem porta para declarar o turno autorizado da tarde e resolver a retenção. L-120. (app/docs/BACKLOG.md:1219; app/docs/LEIS.md:143)
+
+- GRUPO-1-DATA-SAIDA-ESPERADA — CASO-DE-ORIGEM: col949, 13/10 e 14/10/2026, comp 10 -> saída esperada pelo vínculo do dia, considerando a troca do noturno para o diurno. L-002. (app/docs/BACKLOG.md:1220; app/docs/LEIS.md:60)
+
+- [nome]-NOTURNO-DIA-CIVIL — CASO-DE-ORIGEM: col960, 30/09/2026, comp 10 -> entrada #116594 pertence à jornada iniciada em 30/09; plantio indevido em folga encaminhado ao administrador para retratação. L-085 e L-099. (app/docs/BACKLOG.md:1222; app/docs/LEIS.md:119,124)
+
+- GATE10-ESTRUTURA-EM-4-RUBRICAS-DA-10 — CASO-DE-ORIGEM: col79, 29/09/2026, comp 10 -> divergência de 4,25h na rubrica 8069, dono ESTRUTURA. Resultado líquido definitivo [nao verificado]. L-099. (app/docs/BACKLOG.md:1241; app/docs/LEIS.md:124)
+
+- VIGENCIA-SOBREPOSTA-COL515 — CASO-DE-ORIGEM: col515, 22/08 a 01/09/2026, comp 09 -> preservar histórico dos vínculos inativos e recusar reativação que crie sobreposição. Corte de 20/11. (app/docs/BACKLOG.md:1261; app/docs/PROMPTS.md:2698)
+
+- COL882-O-PROXIMO-COL515 — CASO-DE-ORIGEM: col502, 21 a 25/08/2026, comp 09 -> lacuna de vigência encaminhada ao cadastro para decisão sobre qual vínculo cobre os cinco dias. L-099. (app/docs/BACKLOG.md:1301; app/docs/LEIS.md:124)
+
+- DISPUTA-4418-ABERTA-COM-TUDO-RESOLVIDO — CASO-DE-ORIGEM: col900, 01/09/2026, comp 09 -> disputa #4418 com zero perguntas vivas deve ser encerrada pela porta. L-007. (app/docs/BACKLOG.md:1297; app/docs/LEIS.md:65)
+
+- CHAMADO-NASCE-EM-EXPORTADA — CASO-DE-ORIGEM: col900, 01/09/2026, comp 09 -> chamado #27308 deve obedecer à autoridade de competência entregue e à guarda vigente. Destino individual definitivo depende da regra aplicável à abertura. (app/docs/BACKLOG.md:1296; app/docs/LEIS.md:160-161)
+
+- BO-354 — CASO-DE-ORIGEM: col354, 23 a 25/09/2026, comp 10 -> perguntas P36049/P36550 indevidas diante dos quatro marcos atendidos; P35636 deve cobrar o marco de volta faltante. L-087. (app/docs/BACKLOG.md:1320; app/docs/LEIS.md:184)
+
+- PAR-NAO-ADJACENTE — CASO-DE-ORIGEM: col211, 03/09/2026, comp 09 -> conservar o par externo reconhecido pelo juiz, 660 min, absorvendo o interno conforme LEI-PAR-ANINHADO. (app/docs/BACKLOG.md:1369)
+
+- O105 — CASO-DE-ORIGEM: col881, 02/09/2026, comp 09 -> TXT reproduz o valor da fonte gravada autorizada; divergência entre uma falta e meia falta encaminhada para apuração pelo DP. L-002 e L-092. (app/docs/BACKLOG.md:1423; app/docs/LEIS.md:60,127)
+
+- PREVISTO-EM-DUAS-[nome] — CASO-DE-ORIGEM: col221, 01/10/2026, comp 10 -> previsto de 660 min pela autoridade do cadastro, realizado parcial de 139 min, mantida a distinção entre essas grandezas. L-002 e L-093. (app/docs/BACKLOG.md:1453; app/docs/LEIS.md:60,113)
+
+- FOLGA-TRABALHADA-TRES-NUMEROS — CASO-DE-ORIGEM: col882, 21, 23, 25, 27, 29/09 e 01/10/2026, comp 10 -> confirmar a vigência e a fase antes de classificar os plantões como folga trabalhada. Dono CADASTRO. L-099. (app/docs/BACKLOG.md:1459; app/docs/LEIS.md:124)
+
+- LOTE-1-PENDENTES — CASO-DE-ORIGEM: col935, 05 e 06/09/2026, comp 09 -> batidas anteriores à admissão e 9,11h noturnas apresentadas ao DP para decisão. L-099. (app/docs/BACKLOG.md:1456; app/docs/LEIS.md:124)
+
+- O50-COMPLEMENTO-LAUDO-1311 — CASO-DE-ORIGEM: col373, desligamento 31/10/2026, comp 11 -> cessar previsão após fim do vínculo, preservar último turno trabalhado e marcas anteriores. L-021 e corte LEI-DESLIGADO-NAO-TRAVA. (app/docs/BACKLOG.md:1512,740; app/docs/LEIS.md:72)
+
+- O51b — CASO-DE-ORIGEM: col39, 24/08/2026, comp 09 -> coluna de saída antecipada lê o valor da autoridade da folha. RED original de 300 min deixou de reproduzir; valor atual do dia [nao verificado]. L-002. (app/docs/BACKLOG.md:1551; app/docs/RELATO-ARQUIVO.md:6850-6854; app/docs/LEIS.md:60)
+
+- O88 — CASO-DE-ORIGEM: col599, 02, 04, 06 e 08/09/2026, comp 09 -> reconhecer os pares completos e encaminhar o horário integralmente deslocado ao Cadastro x Realidade. L-084. (app/docs/BACKLOG.md:1564; app/docs/LEIS.md:118)
+
+- O172 — CASO-DE-ORIGEM: col369, 26 e 27/09/2026, comp 10 -> identidade da impressão dos insumos distingue os dois dias ou tem a exceção expressamente fundamentada. Corte da obra e L-002. (app/docs/BACKLOG.md:1623; app/docs/LEIS.md:60)
+
+- O229 — CASO-DE-ORIGEM: col51, 24/09/2026, comp 10; col204, 29/09/2026, comp 10 -> as pontas de saída de 116 e 130 min chegam à lista correspondente da Gestão de HE. L-097. (app/docs/BACKLOG.md:1662; app/docs/LEIS.md:117)
+
+- O215 — CASO-DE-ORIGEM: col382, 20/09/2026, comp 09 -> jornada de 389 min pertence ao dia de início e a diferença pago/devido chega à Pauta DP. L-085 e L-092. (app/docs/BACKLOG.md:1663; app/docs/LEIS.md:119,127)
+
+- O270 — CASO-DE-ORIGEM: col881, 23/08/2026, comp 09; col123, 08/09/2026, comp 09; col138, 10/09/2026, comp 09 -> indenizar o suprimido devido na jornada efetiva superior a 4h e até 6h, observada a convenção cadastrada. Valor individual [nao verificado]. CLT art. 71 e corte de 13/10. (app/docs/BACKLOG.md:1752)
+
+- O276 — CASO-DE-ORIGEM: col243, 24/08/2026, comp 09; col556, 14/09/2026, comp 09; col945, 12/09/2026, comp 09 -> julgar os pares longos pelo juiz do turno e pelo corte vigente de 26h, com aviso de duração acima do teto e decisão sobre HE. Corte TETO-VIRA-AVISO-1712-1805. (app/docs/BACKLOG.md:1758; app/docs/CORTES.md:710)
+
+- CONTROLE-SEM-PLANTIO-SEPARA-AS-DUAS-METADES — CASO-DE-ORIGEM: col518, 21/07/2026, comp 08 -> com plantio zero, separar a variação causada pela regeneração e relavratura. L-003. (app/docs/BACKLOG.md:1825; app/docs/RELATO-ARQUIVO.md:43954; app/docs/LEIS.md:61)
+
+- BO-CARTAO-ESTRELA-X-REALIZADO — CASO-DE-ORIGEM: col1128, 29/08/2026, comp 09 -> saída de 06:32 integrante do par reconhecido e realizado de 9h03 representados coerentemente. L-037 e L-038. (app/docs/BACKLOG.md:1826; app/docs/LEIS.md:87-88)
+
+- BO-CARTAO-ESTRELA-COMPLEMENTO-19-10 — CASO-DE-ORIGEM: col1128, 29/08/2026, comp 09 -> estrela de órfã corrigida na fonte do pareamento; noturno pela régua CLT aplicável à jornada. L-035 e L-002. (app/docs/BACKLOG.md:1832; app/docs/LEIS.md:60,85)
+
+- FALTA-EM-FOLGA-VIRA-NUNCA-BATEU — CASO-DE-ORIGEM: col268, 12/08/2026, comp 08 -> folga sem jornada exigível; lançamento incompatível encaminhado ao cadastro, sem acusação de nunca bateu por esse motivo. L-088 e L-099. (app/docs/BACKLOG.md:1873; app/docs/LEIS.md:122,124)
+
+- O249-RETRATADOR-NO-DIA-IMPERFEITO — CASO-DE-ORIGEM: col112, 13/10/2026, comp 10; col962, 25/09/2026, comp 10 -> pares de 23s e 14s julgados pelo predicado de par-relâmpago, com retratação pela porta se comprovada a condição. L-030 e L-007. (app/docs/BACKLOG.md:1890; app/docs/LEIS.md:65,78)
+
+- LOTE-VAZA-ENTRE-COLABS — CASO-DE-ORIGEM: col922, 21/09/2026, comp 10 -> lavratura em lote igual à individual, com os 7,86h reconhecidos pela autoridade. L-002. (app/docs/BACKLOG.md:1907; app/docs/LEIS.md:60)
+
+- EMISSOR-COBRA-MARCO-DO-TURNO-VIZINHO — CASO-DE-ORIGEM: col868, 06/10/2026, comp 10; 24/10/2026, comp 11 -> chamados #29292 e #34548 julgados pelo marco da jornada que lhes pertence, reconhecendo batidas existentes. L-085 e L-061. (app/docs/BACKLOG.md:1914; app/docs/LEIS.md:97,119)
+
+- ATA-X-TURNO-PAUSA — CASO-DE-ORIGEM: col841, 20/10/2026, comp 10 -> reconhecer pausa efetiva de 21:44 a 22:41 e realizado de 681 min conforme juiz do turno. L-002 e L-032. (app/docs/BACKLOG.md:1930; app/docs/LEIS.md:60,82)
+
+- V-FASE-FILA-DONO-DEPENDE-DA-JANELA — CASO-DE-ORIGEM: col451, 10/10/2026, comp 10 -> dono CADASTRO permanece estável quando a janela de consulta avança. L-099. (app/docs/BACKLOG.md:1973,1976; app/docs/LEIS.md:124)
+
+- V-FASE-DONO-AS-OF — CASO-DE-ORIGEM: col451, 10/10/2026, comp 10 -> CADASTRO pela última lavra que cobriu aquele dia, com nova lavra se o fato mudar. Corte de 30/10. (app/docs/BACKLOG.md:1976)
+
+- CL14-FERIADO — CASO-DE-ORIGEM: col968, 02 e 15/11/2026; col334, 02/11/2026; col1036, 20/11/2026, comp 11 -> distinguir feriado trabalhado devido de cadastro incorreto pelo vínculo e posto vigentes. L-086 e L-099. Dono individual definitivo [nao verificado]. (app/docs/BACKLOG.md:2118; app/docs/LEIS.md:124)
+
+- MOTOR-LE-O-TURNO-DIA-DO-PAR — CASO-DE-ORIGEM: col922, 29/10/2026, comp 11; col1010, 05/11/2026, comp 11 -> atribuir os pares ao dia do turno, preservar marcações originais e encaminhar a divergência nominal de HE ao DP. L-085 e corte R1-NOTURNO-LEIS-1-2-V3-2611. (app/docs/BACKLOG.md:2132,2317; app/docs/LEIS.md:119)
+
+- A4-FILA-TEXTO — CASO-DE-ORIGEM: col82, 25/11/2026, comp 12; col631, 04/06/2026, comp 06 -> texto “Atestado (Aguardando decisão do DP)” vindo da autoridade do dia decidido. L-002. (app/docs/BACKLOG.md:2146; app/docs/LEIS.md:60)
+
+- RAZAO-CASO-COL306 — CASO-DE-ORIGEM: col306, 24/11/2026, comp 12 pela janela padrão -> 474 min realizados, marco de saída dispensado; sobra de 15:54 com razão de início de ausência parcial. Corte RAZAO-CASO-COL306-2611. (app/docs/BACKLOG.md:2245; app/docs/PROMPTS.md:3009)
+
+- SAIDA-MADRUGADA-VESPERA-DSTL1-7 — CASO-DE-ORIGEM: col130, 30/10/2026; col227, 03/11/2026; col250, 07/11/2026, comp 11 -> saída da madrugada pertence ao turno da véspera; motor e DiaPago leem o mesmo par. L-085. (app/docs/BACKLOG.md:2264; app/docs/LEIS.md:119)
+
+- FOLHA-JULGA-DIA-ORFAO-COL741 — CASO-DE-ORIGEM: col741, 15/11/2026, comp 11 -> reconhecer os 718 min apurados sob a mesma autoridade e encaminhar a ausência de vínculo ao cadastro. L-002 e L-099. (app/docs/BACKLOG.md:2266; app/docs/LEIS.md:60,124)
+
+- COL451-VIGIA-X-ATO-DO-DIA — CASO-DE-ORIGEM: col451, 21, 25 e 27/10/2026, comp 11 -> vigia e ato do dia apresentam a mesma porta e o mesmo dono. L-002 e L-099. (app/docs/BACKLOG.md:2308; app/docs/LEIS.md:60,124)
+
+- FURO-COM-ABONO-NO-MESMO-DIA — CASO-DE-ORIGEM: col298, 31/10/2026, comp 11 -> cobertura ABONA explica o período aprovado; acusação de furo somente sobre marco efetivamente descoberto. L-039 e L-002. (app/docs/BACKLOG.md:2310; app/docs/LEIS.md:60,89)
+
+- FIM-DE-SEMANA-JA-OS-7-E-O-296 — CASO-DE-ORIGEM: col296, 10/11/2026, comp 11 -> chamado #38343 indevido deixa de reter a folha pela porta existente. L-120. (app/docs/BACKLOG.md:2349; app/docs/LEIS.md:143)
+
+- JUSTIFICATIVA-PAGA-O-PERIODO — CASO-DE-ORIGEM: col789, 11/10/2026, comp 10 -> justificativa aprovada complementa o trabalhado até o previsto; falta integral e perda de DSR indevidas. Complemento HJ-093: col1004, 27/10/2026, comp 11, pergunta respondida sem veredito segue viva. Corte COBERTURA-ABONO-DO-PERIODO e O168. (app/docs/BACKLOG.md:2534,809; app/docs/CORTES.md:591)
+
+- V2-I2-COL270-DONO — CASO-DE-ORIGEM: col270, 27/09/2026, comp 10 -> confirmar causa dos 420 min adicionais de previsto pela autoridade e pelo dono antes do apply. L-099. (app/docs/BACKLOG.md:2537; app/docs/LEIS.md:124)
+
+- E3-COL962-C6-X-LAMPADA — CASO-DE-ORIGEM: col962, 25/10/2026, comp 11 -> pergunta de intervalo saída com quatro marcos acesos julgada pelo lastro da lâmpada. L-002 e L-099. (app/docs/BACKLOG.md:2578; app/docs/RELATO-ARQUIVO.md:46947-46948; app/docs/LEIS.md:60,124)
+
+- INTERMITENTE-SEM-CONVOCACAO — CASO-DE-ORIGEM: col348, 11/10/2026, comp 10 -> célula representa o dia efetivamente convocado; par reconhecido de 665 min. Rubricas devidas [nao verificado]. CLT art. 452-A e L-020. (app/docs/BACKLOG.md:2582,2785; app/docs/LEIS.md:71)
+
+- RAIZ-DA-DISPUTA — CASO-DE-ORIGEM: col407, 22/10 a 03/11/2026, comp 11 -> disputa #7279 e chamado #33492 seguem o agregado e seus juízes; pergunta viva exige canal alcançável. L-007 e L-120. (app/docs/BACKLOG.md:2605,3426; app/docs/RELATO-ARQUIVO.md:49354; app/docs/LEIS.md:65,143)
+
+- REGULARIZAR-TRAVA-PELO-DIA — CASO-DE-ORIGEM: col999, 29/10/2026, comp 11 -> disputa #7445 do dia 22/10 não impede regularização do dia 29/10. L-120. (app/docs/BACKLOG.md:2606; app/docs/LEIS.md:143)
+
+- DECLARADO-X-GRAVADO-PASSIVO-11 — CASO-DE-ORIGEM: col707, 27/10/2026, comp 11 -> correção da hora declarada pela porta com trilha, DIFF e autorização. Horas exatas [nao verificado]. (app/docs/BACKLOG.md:2613; app/docs/RELATO.md:10647,10663; app/docs/CORTES.md:680)
+
+- ABSOLVIDA-PELA-FOLGA — CASO-DE-ORIGEM: col999, 28/10/2026, comp 11 -> pergunta #51407 da saída pertence à jornada de 28/10, julgada pela célula correspondente. L-085. (app/docs/BACKLOG.md:2725; app/docs/LEIS.md:119)
+
+- BO-0611-07-E4B-COBRE — CASO-DE-ORIGEM: col836, 14/10/2026, comp 10 -> residual do O261 recebe canal alcançável pela L-120. (app/docs/BACKLOG.md:2728; app/docs/RELATO-ARQUIVO.md:46989; app/docs/LEIS.md:143)
+
+- PERGUNTA-VIVA-COM-CELULA-ABSOLVEU — CASO-DE-ORIGEM: col237, 07/11/2026, comp 11 -> pergunta #54831 julgada pelo fato e pelo estado da célula, com decisão humana quando houver resposta sem veredito. L-002 e L-007. (app/docs/BACKLOG.md:2753; app/docs/LEIS.md:60,65)
+
+- O10-TROCA-DE-PLANTAO-ENTRA, complemento DIA-CONVOCADO — CASO-DE-ORIGEM: col945, 02/11/2026, comp 
+
+[truncado em 20000 de 48137 caracteres]
 
 ## 18/12 08:38 · sessao bc2275ba4f7a · - · - · origem=Ronald (tmux)
 
@@ -1063,83 +1557,4 @@ RESUMO: vermelho | proximo: localizar saída individualizada já existente da ro
 
 Os totais fecham quantitativamente. A lista individual ao DP permanece inviável com os anexos fornecidos, pois faltam as PKs e a associação dos minutos e atributos a cada pessoa-competência. (`x_1:3`, `x_2_le_estrat_4.md:8`, `x_2_le_estrat_4.md:10`)
 
-## 18/12 08:00 · sessao aae67f435681 · MOTOR-LE-O-TURNO · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar os DESENHOS, ensaiar os dois pousos e despachar a opcao A ao Codex construtor | onde: .claude/skills/paradas-e-avais/SKILL.md:35
-
-## (1) UI-SETAS-CLASSE — verde [nao verificado]
-
-- **Solta o B3.** A linha literal `DESENHO` satisfaz o reconhecedor quanto à obra, à lei `juiz unico`, à pergunta e ao sítio existente. Deve entrar no topo do RELATO, com a parada marcada RESPONDIDA. (`bin/disjuntor.py:1122-1145`, `.claude/skills/paradas-e-avais/SKILL.md:35-38`)
-- O juiz `destino_volta` existe, está declarado e recebe o Referer quando solicitado, submetendo-o à validação. A tag `voltar` consulta esse juiz. (`app/core/respostas.py:80-93`, `app/core/juizes.py:763-764`, `app/core/templatetags/nav_extras.py:41-45`, `app/docs/CORTES.md:689`)
-- A explicação sobre a reprovação anterior ao CLEAR é compatível com a leitura dos verificadores da sessão pelo disjuntor. A cura efetiva de s4 a s11 permanece [nao verificado]. (`bin/disjuntor.py:1436-1454`)
-
-## (2) PORTA-DO-EXPORT-SEM-BECO — verde [nao verificado]
-
-- **Solta o B3 pelo DESENHO do Ronald.** A aprovação automática de árvore anteriormente reprovada sofre veto, enquanto a liberação literal por DESENHO dispensa a vinculação à árvore. (`bin/disjuntor.py:1595-1604`, `bin/disjuntor.py:1993-2013`)
-- O sítio `app/docs/LEIS.md:117` existe. Seu item 2 ainda contém a redação anterior. O corte posterior determina expressamente a retenção exclusiva do colaborador com HE acima do limite e sem decisão. A emenda F8 deve entrar com o pouso. (`app/docs/CORTES.md:703`, `app/docs/BACKLOG.md:2513`)
-- Os juízes indicados pelo corte existem. `classificar_export` decide a entrada no TXT e `dias_acima_do_limite_sem_decisao` identifica os dias pendentes. (`app/folha/export.py:876-885`, `app/folha/porta_export.py:205-239`)
-- Aprovação c9b, identidade da árvore e os 18 dias retidos constam do dado fornecido [nao verificado].
-
-### Rito de pouso dos itens (1) e (2) [nao verificado]
-
-- Registrar as liberações no topo, observando a condição de linha nova e posterior ao disparo. A soltura efetiva do estado do B3 permanece [nao verificado]. (`bin/disjuntor.py:1993-2013`)
-- Ensaiar sobre a main, resolver conflitos e certificar a árvore resultante pela inteira do pouso, com comparação antes do commit. (`.claude/skills/raias-e-pouso/SKILL.md:18-19`, `:41-50`, `.claude/skills/suite-e-pistas/SKILL.md:18`)
-- Fazer o opus final da UI-SETAS após a inteira, por ser mão única segundo o escopo informado em `folha/`. (`CLAUDE.md:159-174`, `.claude/skills/cura-e-selos/SKILL.md:50-57`)
-- Exigir `APROVA-DIFF` se o diff final alcançar caminhos guardados ou a pétrea. A incidência concreta depende dos diffs das duas raias [nao verificado]. (`bin/disjuntor.py:2567`, `:2578-2590`, `CLAUDE.md:301-307`)
-- Cumprir o smoke de clique do Ronald nas duas cascas quando incidente a L-072, e registrar o smoke após o deploy. (`app/docs/LEIS.md:101`, `.claude/skills/front-ui/SKILL.md:15-16`, `.claude/skills/raias-e-pouso/SKILL.md:74-77`)
-
-## (3) MOTOR-LE-O-TURNO — verde para a opção A [nao verificado]
-
-O `!` é explícito e cobre os três sítios nomeados. A opção A cumpre a L-097 e o corte que transforma jornada longa em aviso. O novo aval autoriza a intervenção no motor dentro desse escopo. (`CLAUDE.md:119`, `:189-192`, `app/docs/LEIS.md:117`, `app/docs/CORTES.md:710`)
-
-**Cura mínima por sítio**
-
-| Sítio | O que deve fazer |
-|---|---|
-| `app/ponto/motor_calculo_v2.py:1748-1758` | Impedir que a saída da janela pela L-084 transforme jornada longa em HE automática. Preservar trabalhado, dispensa de penalidade de pontualidade e aviso CADASTRO x REALIDADE. Conferir também a saída equivalente em `:1790-1813`. |
-| `app/ponto/motor_calculo_v2.py:1927-1934` | Impedir o escape das pontas cruas pela janela de saída desligada e assegurar que a autorização corresponda ao dia da jornada efetivamente remunerada. Preservar as decisões válidas e a vigência do cadastro. |
-| `app/ponto/janela_he.py:173-191` | Preservar a saída real após a meia-noite para trabalhado e noturno, classificando como pendente a HE excedente sem decisão. A base da HE precisa respeitar essa separação no chamador (`app/ponto/motor_calculo_v2.py:1944-1948`, `:1975-1992`). |
-
-A cura cabe na MENOS-E-MAIS mediante correção dos caminhos existentes da janela, aproveitando a base de HE, as decisões e os avisos existentes. (`CLAUDE.md:175-180`, `app/ponto/motor_calculo_v2.py:1825-1837`, `:1975-1992`)
-
-**Alcance sobre as causas de x_4**
-
-| Causa informada [nao verificado] | Alcance da opção A |
-|---|---|
-| L-084 — col988, 1.185,43 min | Coberta pelo caminho `motor_calculo_v2.py:1746-1758`. |
-| RAMO2 (b) — col924 e col934, 1.443,51 min | Coberta pela separação de trabalhado e HE em `janela_he.py:183-191` e `motor_calculo_v2.py:1944-1948`. |
-| DecisaoHE — col879, 747 min | Coberta pelo objetivo do aval, com ressalva obrigatória sobre o dia da decisão. |
-| Dobra de feriado — col129, 1.296 min | Fora da cura. A L-097 tem emenda expressa para pagamento direto do feriado pelo ciclo. (`app/docs/LEIS.md:117`, `app/ponto/motor_calculo_v2.py:1037`, `:2002-2016`) |
-
-**Ressalva do col879:** a janela consulta a decisão pelo dia do juiz, enquanto o cálculo mensal pode mudar o dia remunerado pela herança de até seis horas. O RED precisa provar a coerência entre autorização e dia remunerado. Corrigir apenas os retornos das pontas cruas pode deixar essa causa viva. Se a cura exigir ampliar o escopo para a herança do dia, cabe delimitar o `!`. (`app/ponto/motor_calculo_v2.py:1719`, `:1837`, `:2663-2691`, `:2742-2744`, `CLAUDE.md:189-192`, `app/docs/BACKLOG.md:2538`)
-
-A sonda informa zero minutos pela causa janela desligada. Os minutos de x_4 são simulados e sua condição de minutos efetivamente novos permanece [nao verificado].
-
-**Quem constrói:** Codex construtor, em cópia própria, com RED, mutantes, verificação, inteira e opus final independente. O motor saiu expressamente dos proibidos do wrapper. Eventual correção de `app/config/crons.py` pertence ao opus. (`CLAUDE.md:278-284`, `:293-307`, `bin/codex_pergunta.sh:270-292`, `app/docs/LEIS.md:149`)
-
-A opção B é incompatível com o princípio que bloqueia pouso com dinheiro errado. (`CLAUDE.md:162-167`) [nao verificado]
-
-## (4) FOLHA-ESTRATIFICA — verde [nao verificado]
-
-O corte literal novo autoriza encerrar a investigação com os 17 resíduos explicitamente registrados. A L-117 reconhece a autoridade do corte do Ronald, e o rito do LAÇO admite decisão dele sobre o escopo. (`app/docs/LEIS.md:140`, `CLAUDE.md:204-210`, `app/docs/CORTES.md:706`)
-
-- **L-099:** os resíduos devem permanecer identificados como causa em aberto. As causas conhecidas conservam suas respectivas donas. (`app/docs/LEIS.md:124`, `app/docs/BACKLOG.md:2619`)
-- **L-117:** a decisão é do Ronald e resolve a lacuna deixada pelo aval anterior, que mandava investigar os 17 FN. (`app/docs/PROMPTS.md:3982`, `app/docs/LEIS.md:140`)
-- **Dinheiro:** encaminhar a lista ao DP atende ao destino previsto. A competência 09 segue guardada e qualquer alteração nela exige `!`. (`app/docs/LEIS.md:160-161`, `app/ponto/services/fechamento.py:39-45`, `CLAUDE.md:189`)
-
-O encerramento deve registrar os 17 FN históricos, seus minutos, a causa incompleta e o controle da 09 indeterminado. A dispensa do PRONTO anterior de FP/FN zero decorre deste corte específico. (`app/docs/CORTES.md:713`, `app/docs/LEIS.md:140`) Os números da R4, a perda da fotografia histórica e a entrega efetiva da lista ao DP permanecem [nao verificado].
-
-**Correção de referência:** nesta cópia, TETO-VIRA-AVISO-1712-1805 está em `app/docs/CORTES.md:710`.
-
-## 18/12 07:37 · sessao bec68e0ce0e9 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-Entregue em [app/r.md](./r.md:1).
-
-- Caso (j) atualizado para `lampadas.[].hora`, preservando ambas as condições (`bin/tests/test_leitores_de_chave.sh:112-121`).
-- Bateria completa **verde**, rc 0 em 139 segundos. [nao verificado]
-- **DG = `[]`, DL = `1`** (`app/r.md:33`).
-- Os dois mutantes falharam como esperado, ao remover a leitura de `hora` e ao introduzir a leitura de `entrada` (`app/r.md:18-19`).
-
-Sem commit. Certificação pelo Code e opus verificador [nao verificado]. [nao verificado]
-
-_4128 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4130 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
