@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:53** · publicado em **18/12/2026 17:54** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:55** · publicado em **18/12/2026 17:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:55 · sessao e13e7f325aee · - · - · origem=Ronald (tmux)
+
+O sítio da troca em memória é `app/ponto/motor_calculo_v2.py:3068`. Ampliar a guarda com o predicado de elegibilidade preserva os cálculos existentes de desconto integral, base HE e indenização (`:3072-3094`).
+
+A substituição deve alcançar o método da classe `Motor12x36`, incluindo Plantão, CE e Intermitente (`:3831-3856,3868`). A L-084 usa as pontas originais do par e do dia geométrico, alimentando o juiz existente (`:1737-1749,1769-1790,2186-2202`).
+
+A fixture F7c efetiva possui cadastro **07–19**, com pausa 12–13 e batidas 09:30/12/13/15 (`app/ponto/tests/test_o280_bateria_da_lei.py:1167-1170,2106-2110`). A reprodução sem lavra pode utilizar cadastro transitório, `_bats`, `montar_periodos` e `calcular_periodo`, exigindo 330/0/0 na main e 270/60/0 na intervenção. Execução [nao verificado].
+
+A autoridade de vínculo, inclusive nas bordas geométricas, está em `app/ponto/services/fechamento.py:266-276`, usando `vinculo_do_dia`. A atribuição financeira continua pela data publicada pelo cálculo mensal (`app/ponto/motor_calculo_v2.py:2742-2744,2847`).
+
+## 18/12 17:55 · sessao 1dd5bbd156d7 · - · - · origem=Ronald (tmux)
+
+A projeção diária pode chamar `dia_pago.lavrar` em uma cópia da função em memória, substituindo exclusivamente a persistência final por `return novas`. Seus argumentos vêm do fechamento real capturado na linha 1389. Isso preserva folga trabalhada, feriado, créditos, horas órfãs e rubricas de ajustes. `app/ponto/services/dia_pago.py:160-397`; `app/ponto/services/fechamento.py:1463-1491`.
+
+O F7c real utiliza cadastro **07–19**, pausa 12–13, e batidas 09:30/12/13/15. Sua reprodução pode usar `TipoEscala` e `EscalaColaborador` não salvos, `_bats`, `get_motor`, `celulas_do_ato` com mapa vazio e `calcular_mes`. A execução permanece [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:1167-1170,2086-2110`; `app/escala/alimentacao.py:24-51`.
+
+## 18/12 17:54 · sessao 5e721f000ef6 · - · - · origem=Ronald (tmux)
+
+**Bloqueios encontrados por leitura estática:**
+
+- `validar_inline` trava Colaborador antes de chamar a validação, inclusive para `declara_falta`. O novo helper exige Empresa anterior ao Colaborador e levanta `EntregaNaoTravada`, subclasse de `RuntimeError`. `app/chamados/views_cobrar.py:172`, `:218`, `:226`; `app/chamados/services/validacao.py:759`; pós-x_1 `app/chamados/services/materializacao.py:2372`, `app/ponto/services/fechamento.py:2399`; `app/folha/export.py:645`, `:659`.
+- Fio e lote de validação ainda podem entrar com Colaborador travado quando a pergunta principal tem outro motivo, mas a materialização da disputa alcança uma irmã `declara_falta` pronta. `app/chamados/services/fio.py:874`; `app/chamados/services/validacao.py:862`, `:1199`; `app/chamados/services/materializacao.py:2494`.
+- Edição administrativa de férias trava Agendamento e Período antes de `_trocar_janela`, que agora trava Empresa e Colaborador. A concorrência com cancelamento tem ordem inversa. `app/ferias/views.py:471`, `:537`, `:542`; pós-x_1 `app/ferias/services.py:700`, `:734`.
+- Aprovação de solicitação trava a Solicitação antes de Empresa e Colaborador. `app/ferias/views.py:802`, `:818`; pós-x_1 `app/ferias/services.py:785`.
+- Regularização de retorno grava Justificativa antes de adquirir Empresa/Colaborador pela porta de ausência. A aprovação concorrente da justificativa tem ordem inversa. `app/ponto/services/regularizacao.py:87`, `:89`, `:116`; pós-x_1 `app/ponto/services/justificativa.py:155`, `:172`.
+
+As aprovações direta e em lote de justificativa, a materialização retroativa e o Resolver passam a adquirir Empresa/Colaborador antes dos respectivos donos inferiores, preservando o atomic por item. `app/ponto/views.py:1871`; `app/ponto/services/justificativa.py:168`, `:526`; pós-x_1 `app/ponto/services/veredito_celula.py:259`.
+
+O helper confirma conjunto e FK com releitura e rollback do savepoint, exige posição da Empresa no registro de travas e rejeita nova PK fora de ordem. Pós-x_1 `app/ponto/services/fechamento.py:2392-2417`.
+
+Ocorrência em produção e resultados dos testes [nao verificado]. [nao verificado]
 
 ## 18/12 17:53 · sessao ca603e993001 · - · - · origem=Ronald (tmux)
 
@@ -1717,235 +1749,4 @@ Contagem das 99 linhas classificadas acima, correspondentes ao recorte de BACKLO
 
 [truncado em 20000 de 22753 caracteres]
 
-## 18/12 17:37 · sessao eec5da284ee2 · AUDITA-REGISTROS · leitura · origem=Code
-
-RESUMO: achado | feita 28 | absorvida 12 | divida 39 (dinheiro 12) | morta 8 | sem prova 10 | proximo: priorizar as 12 dividas de dinheiro | onde: app/docs/BACKLOG.md:2735–2964.
-
-| BACKLOG linha | obra | balde | prova | dinheiro | passo-depois |
-|---:|---|---|---|---|---|
-| 2735 | FIO-E0-V4-VIGIA-FABRICA-POR-EVENTO-CRESCE | FEITA | C5 respondeu a causa de 129 dos 139 itens. RELATO-ARQUIVO.md:47058 e app/chamados/services/fabrica_da_celula.py:87,105,185. Estoque dos 10 restantes [nao verificado]. | — | nao |
-| 2737 | E4A1-C6-X-PASSADO-SEM-TURNO | DIVIDA | app/chamados/services/fabrica_da_celula.py:203-211 retorna antes de desfazer. app/chamados/juizes.py:1688-1691 ainda considera viva a pergunta. | nao | nao |
-| 2738 | E4A2-RELOGIO-FIO-VIVO | DIVIDA | app/chamados/juizes.py:663-666 relê o relógio. app/chamados/services/disputa_emissao.py:1581 chama sem injetar o corte temporal. | nao | nao |
-| 2740 | O169-JUIZES-760 | ABSORVIDA | F5-CONTRATO-V2, BACKLOG.md:2124. Guarda implementada em app/chamados/juizes.py:894-906. Alcance do fallback histórico [nao verificado]. | — | nao |
-| 2744 | REVERTER-IDA-TRILHA-FRACA | DIVIDA | app/ponto/management/commands/aplicar_col900.py:207-213,236-254 mantém trilha sem hash por ato, exceção automática à lavra e recálculo repetido. | sim | nao |
-| 2745 | REVERTER-ANTES-LOG-ANTES-DO-JSON | DIVIDA | app/ponto/management/commands/aplicar_col900.py:78-89 registra auditoria antes de gravar a reversão. | nao | nao |
-| 2746 | O169-NAO-MEDIDO-ESCAPA | DIVIDA | app/ponto/services/cluster_espurio.py:116-128,150-152 exclui casos não mensuráveis sem contador próprio. | nao | nao |
-| 2747 | O169-RC2-ENGOLIDO | DIVIDA | app/core/services/crons_quebrados.py:16,46 e app/core/management/commands/pipeline_placar.py:144-150 deixam o alarme do cluster fora da falha agregada. | nao | nao |
-| 2748 | O169-TESTE-ORM-RC2 | DIVIDA | app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:388-396 usa dublê. test_varredura_cluster_evento.py:64-84 cobre outro desfecho. | nao | nao |
-| 2749 | O169-DONO-VOCABULARIO | DIVIDA | app/ponto/services/cluster_espurio.py:150 devolve PONTO, fora do vocabulário de LEIS.md:124. | nao | nao |
-| 2750 | O169-CRONS-MD-ALARME | FEITA | app/docs/CRONS.md:49 já declara `--alarme`. app/ponto/tests/test_varredura_cluster_evento.py:90-95 confere. | — | nao |
-| 2752 | O169-V5-SEM-TESTE-CONCORRENTE | DIVIDA | app/ponto/tests/test_o169_legado_encerrado_por_idade.py:122-124,149-157,195-216 testa aplicação sequencial. | nao | nao |
-| 2753 | PERGUNTA-VIVA-COM-CELULA-ABSOLVEU | SEM PROVA | Caso histórico específico. app/chamados/reconciliador.py:805-818 e services/relavra_via.py:181-185 restringem o alcance. Medir ato, C6 e rota da pergunta 54831. Sonda de leitura basta. [nao verificado] | — | nao |
-| 2754 | PLACAR-A5-RC2-SEM-ALARME | DIVIDA | app/core/management/commands/pipeline_placar.py:132-145,171-176 permite ALARME individual e A5 OK. | nao | nao |
-| 2755 | PLACAR-FABRICA-UNIDADE | DIVIDA | app/chamados/management/commands/disparar_perguntas_competencia.py:186-216 soma perguntas e pautas. bin/placar_code.sh:382-384 rotula perguntas. | nao | nao |
-| 2757 | E4A2-LIMBO-EXPORTADO-COMO-ALVO | DIVIDA | app/chamados/management/commands/disparar_perguntas_competencia.py:117-126 conta ESTRUTURA. services/fabrica_da_celula.py:216-233 encaminha à Pauta DP. | nao | nao |
-| 2758 | E4A2-SELO-6G-SUBSTRING | DIVIDA | app/chamados/tests/test_selo_emissor_fio_mudo.py:272 continua aceitando substring numérica. | nao | nao |
-| 2761 | PAUTA-SEM-TURNO-PREFIXO-RESERVADO | DIVIDA | app/pautas/views.py:76-82 e services.py:176-208 aceitam texto livre. app/chamados/services/fabrica_da_celula.py:327-330 identifica pelo prefixo. | nao | nao |
-| 2763 | PASSADO-SEM-TURNO-SEM-PAUTA-NAO-CONTADO | DIVIDA | app/chamados/services/fabrica_da_celula.py:48,58-61,244-247,355-367 mantém a saída sem contador de pauta faltante. | nao | nao |
-| 2769 | SONDA-SEM-GRANT | DIVIDA | bin/sonda_leitura.sh:140-143,153-164,191-193 contém alteração de role e concessão de privilégios na sonda. | nao | nao |
-| 2770 | SONDA-MATRIZ-DE-TRANSICOES | FEITA | RELATO-ARQUIVO.md:47157 registra matriz de 50 células, rc 0 e triagem T1–T7. Construção derivada permanece em SONDA-SEM-GRANT. | — | nao |
-| 2774 | SOMBRA-HOJE-NA-BORDA | DIVIDA | bin/sombra.sh:83 lê antes da trava de :573,586 e relê em :427. app/core/sombra_cobertura.py:34 mantém fallback temporal. | nao | nao |
-| 2775 | PLACAR-RETIDO-DO-LASTRO | ABSORVIDA | SELOS-HOST-VERMELHOS-HEAD e SELOS-DE-HOST-VERMELHOS-NO-MAIN, BACKLOG.md:793,1195. Prova da fatia em RELATO.md:4068,4072 e pouso 13/12 em :4540. | — | sim | [nao verificado]
-| 2778 | CODEX-ALIVIA-3-ESMERIL | ABSORVIDA | ESMERIL-V2, BACKLOG.md:1932, contém as ferramentas e propriedades pedidas, com triagem em dezembro. | — | sim |
-| 2780 | PLANTIO-SILENCIO-SEM-DIA | DIVIDA | app/chamados/services/disputa_emissao.py:453-457 descarta motivo de horário sem dia com logger. | sim | nao |
-| 2782 | PWA-FILA-OFFLINE-400 | DIVIDA | app/static/pwa.js:166-173 remove batida HTTP 400. app/templates/ponto/bater_ponto_v2.html:366-381 encerra falha 5xx sem enfileirar. | sim | nao |
-| 2783 | CXR-NA-FILA | FEITA | Tabela de cobertura entregue em RELATO-ARQUIVO.md:47721. | — | nao |
-| 2786 | DIA-CONVOCADO-GERADA-T-EM-FERIADO | FEITA | BACKLOG.md:2786 contém o registro solicitado dos 19 dias. Dono [nao verificado]. | — | nao |
-| 2787 | TRABALHA-EM-FERIADO-SEM-TELA | ABSORVIDA | FERIADO-POR-POSTO, BACKLOG.md:2117. app/colaboradores/services/feriado_do_posto.py:367-371 propaga a configuração pela porta. | — | nao |
-| 2788 | O10-B-FILA | DIVIDA | app/ponto/portas/celula.py:710-727 ainda consulta a lavra antes da transação e trava. | sim | nao |
-| 2794 | BO-0511-G2-TRIAGEM | FEITA | Tabela dos 46 entregue em RELATO-ARQUIVO.md:47703. | — | nao |
-| 2798 | G1-PORTA | FEITA | RELATO-ARQUIVO.md:47692-47694 registra cinco casos, 12 retentoras com porta e zero bug provado. | — | nao |
-| 2799 | H12H06-B-FILA-OPUS | DIVIDA | Predicado repetido em app/ponto/services/efeito_ausencia.py:48,55, credito_parcial.py:30 e fechamento.py:931. | sim | nao |
-| 2801 | C20-O168 | FEITA | app/ponto/supra_juiz.py:777 e app/ponto/services/cartorio.py:1341 usam a guarda. Fecho de 11/12 em BACKLOG.md:1618. | — | sim |
-| 2807 | CODEX-FUNIL-28 | FEITA | Entrega documentada em RELATO-ARQUIVO.md:55325. | — | nao |
-| 2809 | G3G4-DONO-MEDIDO | FEITA | BACKLOG.md:2809 registra tabela dos 19, amostra 9/9 e destino do residual ESTRUTURA. | — | nao |
-| 2810 | CODEX-RED-POR-EXEMPLO | FEITA | Entregas do piloto registradas em RELATO-ARQUIVO.md:55451-55453. | — | nao |
-| 2811 | F-346-FILA-OPUS | DIVIDA | app/ferias/services.py:743-748 mantém remarcação sem registro de log próprio e conserva confirmação. | nao | nao |
-| 2812 | CODEX-PRE-CODIGO-DUPLO | FEITA | Comparações PC entregues em RELATO-ARQUIVO.md:55338-55344,55353-55354. | — | nao |
-| 2815 | TOAST-B-SELO-FINO | DIVIDA | app/templates/core/_dialogo.html:69-72 aceita JSON curto cru. app/core/tests/test_toast_le_o_motivo.py:25-34 carece dos casos 200 caracteres, HTTP 401 e 502. | nao | nao |
-| 2817 | SELOS-HOST-VERMELHOS-NO-MAIN | ABSORVIDA | SELOS-HOST-VERMELHOS-HEAD e SELOS-DE-HOST-VERMELHOS-NO-MAIN, BACKLOG.md:793,1195. Comboio de dezembro registrado em RELATO.md:4540. | — | sim |
-| 2818 | E4-8-FORA-VINCULO | DIVIDA | app/relatorios/furos.py:140-148 consulta a janela sem excluir célula irregular fora do vínculo. Quantidade na frota [nao verificado]. | nao | nao |
-| 2819 | E4-8-COMP-ANTIGA | SEM PROVA | app/ponto/status_dia.py:294,316 prevê `sem_certidao` sem lavra. Medir cobertura das competências 06–09. Sonda de leitura basta. [nao verificado] | — | nao |
-| 2820 | E4-8-FORMA | DIVIDA | Homônimos em app/relatorios/furos.py:39-42 e app/ponto/services/lastro.py:120. Estados inline em app/inteligencia/calculadores.py:65-72. | nao | nao |
-| 2821 | E4-8-ROTULO-OK | DIVIDA | app/ponto/status_dia.py:31 descreve batidas registradas. app/relatorios/furos.py:127-128 usa ausência de cobrança. | nao | nao |
-| 2825 | OTIMIZA-2-WRAPPER-CODEX | MORTA | Comboio original OTIMIZA-DUPLA encerrado na conciliação de 11/12, BACKLOG.md:2824. Novo contrato do wrapper em :2045. | — | sim |
-| 2826 | O261-E-F3-DORMENTE | ABSORVIDA | BACKFILL-UNICO recebe expressamente os dormentes, BACKLOG.md:1101. Becos com linhas próprias em :2802-2803. Revisão do BACKFILL em 11/12. | — | sim |
-| 2828 | CONGELA-O-20 | MORTA | Premissa do MAPA-20-DERIVADO substituída pela GRADE-MESTRA, BACKLOG.md:2650,2712. Corte histórico em CORTES.md:546. | — | nao |
-| 2830 | FAIXA-NO-CADASTRO | DIVIDA | app/ponto/precedencia.py:52-79 ainda mantém mapa fixo. app/ponto/models.py:567-615 mantém cadastro sem faixa. | sim | nao |
-| 2832 | LASTRO-FILA-PREVERIF-C11 | DIVIDA | app/escala/services/semana_do_posto.py:177-179 trata exceção como trabalho. app/ponto/management/commands/reconciliar_grade.py:120 registra GRADE_FAIL. | sim | nao |
-| 2835 | O261-PAI-TERMINAL | MORTA | Desenho de religar pai vivo vedado em app/chamados/models.py:432. Residual com obra própria em BACKLOG.md:1033. | — | nao |
-| 2836 | V3-E1 | SEM PROVA | Arnês da raia interrompida fora da cópia, BACKLOG.md:2836. RELATO-ARQUIVO.md:48356 registra validação sem casos. Conferir ref, lei e execução dos testes. Sonda de banco não basta. [nao verificado] | — | nao | [nao verificado]
-| 2837 | O10-C | DIVIDA | app/ponto/portas/celula.py:813-842 contém porta de troca, sem chamador UI direto identificado. RELATO-ARQUIVO.md:47629 registra censo. | sim | nao |
-| 2838 | OTIMIZA-1 | ABSORVIDA | SUITE-POR-IMPACTO incorporou expressamente a métrica, BACKLOG.md:1193. bin/gerar_estado.py:304-305,379 contém leitor. Falta de recibos operacionais documentada em RELATO.md:6768-6769. | — | sim |
-| 2840 | RELOGIO-NA-BORDA | DIVIDA | app/escala/signals.py:67,119 e app/colaboradores/services/pos_vinculo.py:62 relêem o dia no caminho de regeneração. | sim | nao |
-| 2841 | RELOGIO-NA-BORDA-OPUS-C5E | DIVIDA | app/escala/management/commands/corrigir_vinculo_vigencia.py:86 chama sem hoje. app/colaboradores/services/vinculo.py:768,780 relê o relógio. | sim | nao |
-| 2842 | VIGIA-PAREADOR-DIA-CIVIL | DIVIDA | app/ponto/services/vigia_pareador_celula.py:111 procura pelo dia civil. app/escala/utils.py:2115-2123 atribui pelo turno. | nao | nao |
-| 2844 | TIPO-ATA-12-CHAVES-B | DIVIDA | app/ponto/services/cartorio.py:744-756,780 ainda grava horas de fatos sem instante com fuso. | sim | nao |
-| 2845 | TIPO-DNA-9-CHAVES | DIVIDA | app/ponto/management/commands/gerar_celulas.py:68-69 grava instante sem fuso. services/lastro.py:170-173 lê DNA cru. | sim | nao |
-| 2849 | E3-PENDENTE-NAO-BOOL | ABSORVIDA | TIPO-ATA-12-CHAVES-A, BACKLOG.md:2843,2849. Divergência ainda visível em app/ponto/services/lastro.py:162 e app/chamados/models.py:4267. | — | nao |
-| 2852 | TIPO-ITEM3-CONTRACT | SEM PROVA | Leitura tolerante em app/ponto/services/lastro.py:135-138. Censo de estados ausente do tripwire em app/ponto/management/commands/tripwire_celulas.py:361-399. Medir o portão de zero legado. Sonda de leitura basta para a condição. [nao verificado] | — | nao |
-| 2854 | TIPO-V5-NAO-BLOQUEANTES | DIVIDA | app/ponto/management/commands/tripwire_celulas.py:85,249 lê relógio internamente. Divergência do vigia em app/ponto/services/vigia_pareador_celula.py:111. | nao | nao |
-| 2857 | ESPINHA-NA-FRENTE | MORTA | Ordem pontual de vagas substituída por ordens posteriores, BACKLOG.md:1986,2010,2054. | — | nao |
-| 2858 | PRODUCAO-MAXIMA | MORTA | Regime de vagas de 15/11 substituído, BACKLOG.md:2874,2010. | — | nao |
-| 2859 | ESPELHO-VERDADE-FECHO-V0 | ABSORVIDA | EV-NA-BRECHA-1611 e R1-SEM-DONO-2611, BACKLOG.md:834,846. Medidas posteriores em RELATO.md:6774,5380. | — | sim |
-| 2860 | ESPELHO-VERDADE-FECHO-V1 | FEITA | Quatro cortes registrados em PROMPTS.md:2411,2412,2415,2416 e RELATO-ARQUIVO.md:45464,45473,45475,45476. | — | nao |
-| 2862 | ESPELHO-VERDADE-FECHO-V2 | SEM PROVA | Caso encaminhado à V2 em 06/12, RELATO.md:1053. Medir zero ESTRUTURA nas classes E1 e E3. Sonda de leitura basta. [nao verificado] | — | sim |
-| 2863 | PRIORIDADE-ESPELHO-VERDADE-E-TRES-CORTES | FEITA | RELATO-ARQUIVO.md:45486-45495 registra entregas. Commit ac92221af. | — | nao |
-| 2864 | LATERAIS-SEGUNDA-LEVA-1611 | FEITA | Leituras e registros em RELATO-ARQUIVO.md:45480-45485. Commit ac92221af. | — | nao |
-| 2865 | RESPOSTAS-MAPA-V0-1611 | FEITA | Commit d45c06bd7 e cortes registrados em PROMPTS.md:2411,2412,2415,2416. | — | nao |
-| 2866 | ESPELHO-VERDADE-FECHO-V3 | ABSORVIDA | O48, O252, O254 e O257, BACKLOG.md:1506,1680,1682,1683. | — | nao |
-| 2867 | ESPELHO-VERDADE-FECHO-V4 | ABSORVIDA | L-120, LEIS.md:143, e PORTAO-FATURAMENTO-RESTO, BACKLOG.md:1735, com triagem de 11/12. | — | sim |
-| 2869 | RESPOSTAS-BO-1611-C1 | FEITA | Quadro e pedidos concluídos, RELATO-ARQUIVO.md:45601. | — | nao |
-| 2870 | MIUDOS-NA-FILA-DE-LOTES | ABSORVIDA | MIUDOS-REABRE-O-ITEM-3 substitui o item de construção, BACKLOG.md:2871. | — | nao |
-| 2871 | MIUDOS-REABRE-O-ITEM-3 | FEITA | Quadro revisto, elegíveis zero, RELATO-ARQUIVO.md:45503. | — | nao |
-| 2873 | ESPURIAS-VAGA-2 | FEITA | Commit 335650292. RELATO.md:10838 confirma C8, O62 e DSTL1 no ar. | — | nao |
-| 2874 | LATERAIS-EM-PARALELO | MORTA | Ordem substituída, BACKLOG.md:2010. PAR encerrou em 17/12, :2165. Pista 2 em :2678. | — | sim |
-| 2878 | HE-MAPA-DE-VIGENTES-NA-JANELA | FEITA | app/ponto/services/he_pendente_lavrado.py:205-235 recarrega vigentes e reconfere antes da publicação. app/ponto/management/commands/recusar_ponta_pequena.py:99-112 usa a porta por dia em dry-run. | — | nao |
-| 2879 | LAUDO-[nome]-1811-1340 | FEITA | Quatro laudos e ressalvas registrados em RELATO-ARQUIVO.md:48543-48549. | — | nao |
-| 2884 | SELO-CORTE-CITADO-EXISTE | DIVIDA | bin/tests/test_leis_indice.sh:39-58 compara CORTES com LEIS. bin/tests/test_cortes_registrados.sh:15-35 confere registro, sem cruzar citações dos testes Python. | nao | nao |
-| 2885 | POUSOS-COMBOIO-1811-1332 | FEITA | Pousos 8ae23ad62, b9ba42282 e 94bb5c8f4. ESCALA no comboio posterior 335650292. BACKLOG.md:2885,2873. | — | nao |
-| 2886 | RAIA-ESPURIAS-1811-1410 | MORTA | Ordem substituída expressamente por SANDUICHE-DO-20, BACKLOG.md:2886. Medida DST-L2 entregue no commit e5f2b2c4b. | — | nao |
-| 2887 | SONDA-ESPURIAS-TXT11 | FEITA | Teto do TXT medido por empresa, com reversão conferida, RELATO-ARQUIVO.md:56254-56256. | — | nao |
-| 2888 | F6F7-LEI3-PELA-LEITURA | FEITA | app/chamados/services/tarefa_do_dia.py:150-179,450-451 usa leitura do ato. Teste em app/chamados/tests/test_e4c_f6f7_c14_lei3_pela_leitura.py:40-81. Pouso registrado em BACKLOG.md:2497. | — | nao |
-| 2902 | PISTA3-CHROMIUM-SAI | SEM PROVA | c15 aprovada em 04/12, RELATO.md:7345,7352, e obra ainda viva em :6181. Falta comprovar smoke estável na pista3 ou exclusão formal da inteira de pouso. Sonda de banco não basta. [nao verificado] | — | sim | [nao verificado]
-| 2909 | JUIZ-DO-DIA-LE-A-LAMPADA-DA-ATA | SEM PROVA | Sonda28 constatou concordância grade/ata nos 28 dias, RELATO-ARQUIVO.md:44823. Falta definir o destino dos casos após :44758. Sonda de leitura ajuda, mas depende de decisão do desenho. [nao verificado] | — | nao |
-| 2912 | PRONTO-CHEGA-A-FROTA | FEITA | Condição de pronto registrada em BACKLOG.md:2912 e PROMPTS.md:2578. | — | nao |
-| 2913 | SONDA-CHEGA-A-FROTA | SEM PROVA | Parte (a) medida, parte (b) inválida pela foto anterior à cura, RELATO-ARQUIVO.md:44802-44803. Falta rodar a v3 em base posterior. Sonda de leitura basta. [nao verificado] | — | nao |
-| 2914 | DECLARADO-X-GRAVADO | FEITA | 14 pares de 13 colaboradores medidos, todos fora da guarda de 60 min, RELATO-ARQUIVO.md:44769. | — | nao |
-| 2915 | BATIDA-DEDUP | FEITA | Medida dos pares opostos nas três faixas concluída em RELATO-ARQUIVO.md:44752. | — | nao |
-| 2916 | AUDITORIA-ESPURIAS-FECHA | SEM PROVA | Entregas parciais em RELATO-ARQUIVO.md:44743-44747,44752,44769. Item 6 depende da recuperação do predicado dos 73 turnos e base posterior à cura. Sonda isolada não basta. [nao verificado] | — | nao |
-| 2917 | ORDEM-VIVA-1811-MANHA | MORTA | Ordem pontual de 18/11 substituída pelas raias posteriores, BACKLOG.md:2886,2010. | — | nao |
-| 2918 | RESPOSTAS-DE-LEI-1811-1010 | SEM PROVA | Cortes procedentes e devoluções em CORTES.md:638,642 e RELATO-ARQUIVO.md:44956-44961. Falta conferir encerramento de todos os itens do aval. Sonda de leitura sozinha não basta. [nao verificado] | — | nao |
-| 2920 | C6-PROJECAO-X-QVIVAS-ATO | FEITA | app/chamados/juizes.py:1633-1641 usa leitura composta. app/chamados/models.py:4275-4276,5149-5161 usa a validação do ato nos dois leitores. | — | nao |
-| 2925 | CURA-DE-FASE-REVERSAO-POR-MINUTO | DIVIDA | app/ponto/management/commands/censo_fase_12x36.py:398-399 abre em `w` arquivo com precisão de minuto antes do NO_OP. | nao | nao |
-| 2926 | DISJUNTOR-CENSO-SO-BRIEF-VIVO | DIVIDA | bin/disjuntor.py:3196-3219 seleciona decisões do vivo, porém lê todos os briefs e nega por erro de leitura de um antigo. :3253 coleta toda a pasta. Complemento posterior em BACKLOG.md:2934. | nao | sim |
-| 2964 | CRON-FILA-DO-LAUDO-C26 | DIVIDA | bin/sombra.sh:529-542 pode retornar zero após falha no carimbo. bin/trava.sh:25-37 mantém janela fixa. Margem em app/config/crons.py:801-803. Marco do cron em BACKLOG.md:879, 12/12. | nao | sim |
-
-## Contagem
-
-| Balde | Obras |
-|---|---:|
-| FEITA | 28 |
-| ABSORVIDA | 12 |
-| DIVIDA | 39 |
-| MORTA | 8 |
-| SEM PROVA | 10 |
-| **Total** | **97** |
-
-## Dívidas — dinheiro SIM (12)
-
-- **2744 REVERTER-IDA-TRILHA-FRACA** — completar a reversibilidade por ato e eliminar recálculo duplicado. BACKLOG.md:2744.
-- **2780 PLANTIO-SILENCIO-SEM-DIA** — dar destino mensurável ao motivo que pode gerar plantio de horário. BACKLOG.md:2780.
-- **2782 PWA-FILA-OFFLINE-400** — preservar o desfecho da batida recusada e tratar falhas 5xx. BACKLOG.md:2782.
-- **2788 O10-B-FILA** — fechar a corrida da guarda da lavra na porta de edição. BACKLOG.md:2788.
-- **2799 H12H06-B-FILA-OPUS** — unificar o predicado de ausência parcial paga. BACKLOG.md:2799.
-- **2830 FAIXA-NO-CADASTRO** — levar a precedência ao cadastro de tipos de ausência. BACKLOG.md:2830.
-- **2832 LASTRO-FILA-PREVERIF-C11** — eliminar fallbacks silenciosos que podem alterar a leitura da jornada. BACKLOG.md:2832.
-- **2837 O10-C** — permitir troca histórica pela porta existente, acessível ao administrador. BACKLOG.md:2837.
-- **2840 RELOGIO-NA-BORDA** — injetar uma única referência temporal nos caminhos de cadastro. BACKLOG.md:2840.
-- **2841 RELOGIO-NA-BORDA-OPUS-C5E** — propagar o dia pelas portas e correções de vigência. BACKLOG.md:2841.
-- **2844 TIPO-ATA-12-CHAVES-B** — gravar instantes com fuso nos fatos horários da ata. BACKLOG.md:2844.
-- **2845 TIPO-DNA-9-CHAVES** — tipar o DNA e preservar o instante completo das lâmpadas. BACKLOG.md:2845.
-
-## Dívidas — dinheiro NAO (27)
-
-- **2737 E4A1-C6-X-PASSADO-SEM-TURNO** — desfazer o carimbo sem lastro também no passado sem turno. BACKLOG.md:2737.
-- **2738 E4A2-RELOGIO-FIO-VIVO** — injetar a referência temporal nos leitores do fio. BACKLOG.md:2738.
-- **2745 REVERTER-ANTES-LOG-ANTES-DO-JSON** — garantir a existência da reversão antes da referência de auditoria. BACKLOG.md:2745.
-- **2746 O169-NAO-MEDIDO-ESCAPA** — contar os casos não mensuráveis. BACKLOG.md:2746.
-- **2747 O169-RC2-ENGOLIDO** — propagar o alarme ao placar. BACKLOG.md:2747.
-- **2748 O169-TESTE-ORM-RC2** — provar o rc 2 mediante ORM real. BACKLOG.md:2748. [nao verificado]
-- **2749 O169-DONO-VOCABULARIO** — adequar o dono à L-099. BACKLOG.md:2749.
-- **2752 O169-V5-SEM-TESTE-CONCORRENTE** — testar dois aplicadores concorrentes. BACKLOG.md:2752. [nao verificado]
-- **2754 PLACAR-A5-RC2-SEM-ALARME** — incluir o rc 2 no alarme agregado. BACKLOG.md:2754.
-- **2755 PLACAR-FABRICA-UNIDADE** — corrigir a unidade anunciada pelo placar. BACKLOG.md:2755.
-- **2757 E4A2-LIMBO-EXPORTADO-COMO-ALVO** — alinhar o contador ao destino efetivo da Pauta DP. BACKLOG.md:2757.
-- **2758 E4A2-SELO-6G-SUBSTRING** — conferir o contador inteiro no s
-
-[truncado em 20000 de 21913 caracteres]
-
-## 18/12 17:37 · sessao a55c4d94f2da · ESTOQUE-PARADO-1812-1700 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: ajustar o contrato do wizard e a sequência dos registros | onde: app/escala/services/cadastro_tipo.py:110
-
-**A — Conferência**
-
-1. REMEDE encerrada e ACORDA pousada em `4f68724a8`. x_2 corrige a premissa antiga. O orquestrador corresponde especificamente à fatia **3b** da ESMERIL. O cron está declarado no código, sua execução atual é [nao verificado]. `app/docs/RELATO.md:817`, `:1332`, `app/docs/BACKLOG.md:2965`, `app/config/crons.py:346`.
-2. Os 36/242 tipos e 41 colaboradores conferem com o registro. PAR encerrada e dona escolhida existente. `app/docs/BACKLOG.md:834`, `:2165`, `:2950`.
-3. CUSTO deve permanecer aberta. O efeito de 13:13 pertence à ACORDA-NA-PORTA-USO. `app/docs/RELATO.md:8926`, `:8976`, `:8986`.
-4. A guarda da PREVISTO independe do cálculo do intervalo. A O317 compartilha escritores, justificando construção em série. `app/ponto/services/fechamento.py:1106`, `:1932`, `app/ponto/portas/celula.py:118`, `:617`, `app/docs/PISTA.md:48`.
-5. LIMPEZA mantém inventário e ato sujeitos às guardas existentes. `app/docs/BACKLOG.md:2967`.
-
-**B — Divergências restantes**
-
-- O contrato do wizard precisa tratar o cadastro resultante. `descreve_turno_partido` recupera a pausa antiga quando recebe campos vazios, mas `salvar_tipo` apaga esses campos. O RED de edição precisa cobrir essa situação e a base efetiva herdada. `app/escala/services/cadastro_tipo.py:110`, `:173`, `:231`.
-- x_2 reconhece uma proibição de escrever no BACKLOG, mas prevê alterar RAIAS e ESMERIL. Aguardar a liberação também para esses registros. O aval AUDITA íntegro está [nao verificado].
-
-**C — Leis**
-
-MENOS-E-MAIS, L-001, L-002 e o corte de 27/09 comportam a confirmação no wizard, preservadas as validações existentes e a escolha real do motor. `CLAUDE.md:175`, `app/docs/LEIS.md:59`, `:60`, `:126`, `app/escala/tests/test_jm_derivado.py:77`, `app/chamados/services/limbo_folgas.py:92`.
-
-**D — PRONTO verificável**
-
-Conferir RAIAS pelo leitor existente, destino e inventário no RELATO, reapontamento da c12 e, posteriormente, os REDs do wizard, incluindo a edição acima. `bin/rc_sem_colher.py:679`, `app/docs/BACKLOG.md:1533`, `app/escala/tests/test_wizard_views.py:29`.
-
-**Medidas de produção:** 36/242, 41 colaboradores, 0/885 ocorrências, 697/653/602 pares com zero alteração, 886/490 cópias e estado dos construtores [nao verificado]. Os números fornecidos sustentam as decisões condicionais, sem liberar exclusões nem comprovar o primeiro efeito do CUSTO.
-
-perguntas de lei: 0
-
-## 18/12 17:35 · sessao 18087bad7555 · - · - · origem=Ronald (tmux)
-
-Faixa 2778–2838, 31 obras. Recomendo 9 FEITAS, 6 ABSORVIDAS, 11 DIVIDAS (7 dinheiro), 3 MORTAS, 2 SEM PROVA.
-
-| BACKLOG linha | obra | balde | prova | dinheiro | passo-depois |
-|---:|---|---|---|---|---|
-| 2778 | CODEX-ALIVIA-3-ESMERIL | ABSORVIDA | ESMERIL-V2, BACKLOG.md:1932, plano revisto em 04/12 | — | sim |
-| 2780 | PLANTIO-SILENCIO-SEM-DIA | DIVIDA | chamados/services/disputa_emissao.py:452-457, api/views.py:742-747, api/views_core.py:730-735 descartam motivo sem dia, sem contador | sim | não |
-| 2782 | PWA-FILA-OFFLINE-400 | DIVIDA | static/pwa.js:166-173 apaga rejeitada e bater_ponto_v2.html:366-381 devolve 5xx sem enfileirar | sim | não |
-| 2783 | CXR-NA-FILA | FEITA | RELATO-ARQUIVO.md:47721, tabela devolvida | — | não |
-| 2786 | DIA-CONVOCADO-GERADA-T-EM-FERIADO | FEITA | BACKLOG.md:2786 registra medida dos 19 dias, tarefa de registro | — | não |
-| 2787 | TRABALHA-EM-FERIADO-SEM-TELA | ABSORVIDA | FERIADO-POR-POSTO, BACKLOG.md:2117, colaboradores/services/feriado_do_posto.py:367-371 | — | não |
-| 2788 | O10-B-FILA | DIVIDA | ponto/portas/celula.py:710-727, guarda da lavra antes da transação e trava | sim | não |
-| 2794 | BO-0511-G2-TRIAGEM | FEITA | RELATO-ARQUIVO.md:47703, tabela dos 46 | — | não |
-| 2798 | G1-PORTA | FEITA | RELATO-ARQUIVO.md:47692-47694, cinco casos e portas medidas | — | não |
-| 2799 | H12H06-B-FILA-OPUS | DIVIDA | ponto/services/efeito_ausencia.py:48,55, credito_parcial.py:30 e fechamento.py:931 replicam predicado; curador já delega a ausência.py:1929-1943 | sim | não |
-| 2801 | C20-O168 | FEITA | ponto/supra_juiz.py:777, ponto/services/cartorio.py:1341, BACKLOG.md:1618 registra fecho em 11/12 | — | sim |
-| 2807 | CODEX-FUNIL-28 | FEITA | RELATO-ARQUIVO.md:55325, entrega do funil | — | não |
-| 2809 | G3G4-DONO-MEDIDO | FEITA | BACKLOG.md:2809, tabela dos 19 | — | não |
-| 2810 | CODEX-RED-POR-EXEMPLO | FEITA | RELATO-ARQUIVO.md:55451-55453, cinco respostas devolvidas | — | não |
-| 2811 | F-346-FILA-OPUS | DIVIDA | ferias/views.py:744-754 sem trilha de remarcação; ferias/services.py:743-748 preserva confirmação anterior; corrida e ValidationError tratados | não | não |
-| 2812 | CODEX-PRE-CODIGO-DUPLO | FEITA | RELATO-ARQUIVO.md:55338-55344,55353-55354, três comparações | — | não |
-| 2815 | TOAST-B-SELO-FINO | ABSORVIDA | fila expressa de ESMERIL-V2, BACKLOG.md:1932,2815; residual em templates/core/_dialogo.html:69-72 e core/tests/test_toast_le_o_motivo.py:25-34 | — | não |
-| 2817 | SELOS-HOST-VERMELHOS-NO-MAIN | ABSORVIDA | SELOS-HOST-VERMELHOS-HEAD, BACKLOG.md:793, explicitamente os dois selos, e SELOS-DE-HOST-VERMELHOS-NO-MAIN, BACKLOG.md:1195, comboio 13/12 | — | sim |
-| 2818 | E4-8-FORA-VINCULO | DIVIDA | relatorios/furos.py:140-148 cobre todos os dias irregulares, sem filtro de vida do vínculo; alcance [nao verificado] | não | não |
-| 2819 | E4-8-COMP-ANTIGA | SEM PROVA | ponto/status_dia.py:294,316 fornece sem_certidao quando falta lavra. Sonda de leitura das competências 06–09 basta | — | não |
-| 2820 | E4-8-FORMA | DIVIDA | relatorios/furos.py:39-42 e ponto/services/lastro.py:120 têm homônimos; inteligencia/calculadores.py:65-72 conta categorias inline | não | não |
-| 2821 | E4-8-ROTULO-OK | DIVIDA | ponto/status_dia.py:31 ainda imprime todas as batidas previstas registradas; relatorios/furos.py:8 usa ok como nada a cobrar | não | não |
-| 2825 | OTIMIZA-2-WRAPPER-CODEX | MORTA | comboio original OTIMIZA-DUPLA encerrado em BACKLOG.md:2824, wrapper sob contrato posterior em BACKLOG.md:2045 | — | sim |
-| 2826 | O261-E-F3-DORMENTE | ABSORVIDA | BACKFILL-UNICO, BACKLOG.md:1101, F3-BECO-1-VOLTA-3 em :2802 e residual F3-BECO-2 em :2803 | — | sim |
-| 2828 | CONGELA-O-20 | MORTA | selo pedido para MAPA-20-DERIVADO, substituído por GRADE-MESTRA, BACKLOG.md:2712,2650 | — | não |
-| 2830 | FAIXA-NO-CADASTRO | DIVIDA | ponto/precedencia.py:52-79 mapa fixo; ponto/models.py:567-615 cadastro sem faixa | sim | não |
-| 2832 | LASTRO-FILA-PREVERIF-C11 | DIVIDA | escala/services/semana_do_posto.py:177-179 engole exceção retornando trabalho; ponto/management/commands/reconciliar_grade.py:117-121 pula grade falha | sim | não |
-| 2835 | O261-PAI-TERMINAL | MORTA | desenho explicitamente vedado chamados/models.py:432; residual BACKLOG.md:1033 | — | não |
-| 2836 | V3-E1 | SEM PROVA | RELATO-ARQUIVO.md:48356 registra arnês em raia externa e zero casos validados. Conferir ref, leis e testes; sonda de leitura do banco insuficiente | — | não | [nao verificado]
-| 2837 | O10-C | DIVIDA | ponto/portas/celula.py:813-842 porta sem chamada da UI, RELATO-ARQUIVO.md:47629 comprova lacuna e BACKLOG.md:2789 confirma permuta posterior ainda sem chamador | sim | não |
-| 2838 | OTIMIZA-1 | ABSORVIDA | SUITE-POR-IMPACTO, BACKLOG.md:1193, assume a mesma métrica, reaberta 04/12 pelo recibo ausente; bin/gerar_estado.py:304-305,379 publica leitor, bin/suite_impacto_estado.py:28-34 depende de recibos cujo produtor não aparece na cópia | — | sim |
-
-**Dívida dinheiro sim**
-
-- 2780: falta contabilizar e dar destino à pergunta de hora descartada sem dia de turno.
-- 2782: falta destino persistente para o 400 e retenção da batida online rejeitada por 5xx.
-- 2788: falta conferir a lavra sob a trava da escrita.
-- 2799: falta centralizar o predicado de crédito parcial pago.
-- 2830: falta cadastrar faixa de precedência e fazer leitor consumir cadastro.
-- 2832: falta tratamento explícito da falha de leitura de grade, sem fabricar trabalho nem abandonar a análise.
-- 2837: falta alcançar a porta de troca pela UI e tratar o lote histórico.
-
-**Dívida dinheiro não**
-
-- 2811: falta trilha da remarcação e revisão da confirmação preservada.
-- 2818: falta filtrar a cobrança de auditoria pela vida do vínculo.
-- 2820: falta eliminar a duplicidade nominal e a classificação inline.
-- 2821: falta ajustar o rótulo do estado ok e tratar a relavra.
-
-_4421 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4424 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
