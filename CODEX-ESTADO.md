@@ -1,7 +1,165 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:45** · publicado em **18/12/2026 16:45** (UTC-3)
+> Ultima resposta processada: **18/12/2026 16:47** · publicado em **18/12/2026 16:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 16:47 · sessao 0af04f9fd5d9 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: decidir o vinculo da justificativa pendente quando sua origem perde no C8 | onde: app/ponto/views.py:1690-1692
+
+**A lei existente já determina qual cobrança do dia deve sobreviver, inclusive quando os módulos são diferentes.** A lacuna está no destino da justificativa previamente vinculada à cobrança que perderia essa eleição. (`app/docs/CORTES.md:517`, `app/chamados/tests/test_fechar3_retorno_do_gate.py:85-130`, `app/ponto/views.py:1690-1692`)
+
+## 1. Emissores e coexistência
+
+### Medida fornecida
+
+| Classe | Colab-dias |
+|---|---:|
+| Pares examinados | 431 |
+| Ambíguos | 126 |
+| Um `batida_ausente` e um `turno_aberto` | 126 |
+| Ambos na mesma célula | 126 |
+| Dia identificado somente por degrau fraco | 0 |
+
+Fonte integral da tabela: `x_2_medida.txt:3-6`.
+
+A sonda identificou 65 colaboradores atingidos. A identidade dos marcos efetivamente cobrados, a ordem de nascimento dos chamados e os vínculos das justificativas nesses pares são [nao verificado].
+
+### Quem emite
+
+| Módulo | Emissor | Fato cobrado |
+|---|---|---|
+| `batida_ausente` | `detectar_ausencias` e cartório, pela porta do detector. | Entrada ausente ou marcos faltantes do dia, incluindo saída e intervalo. (`app/ponto/management/commands/detectar_ausencias.py:315-347,428-478,681-725`, `app/ponto/services/cartorio.py:2122-2156`) |
+| `turno_aberto` | `processar_alertas_turno`, no marco crítico `pos_20`. | Turno materializado com entrada registrada que permanece sem fechamento. Grava `data_turno` e `entrada_timestamp`. (`app/ponto/management/commands/processar_alertas_turno.py:76-145,304-354`) |
+
+O catálogo distingue as premissas `falta_descoberta` e `turno_aberto`. Elas podem cobrar concretamente a mesma saída faltante. (`app/chamados/catalogo/premissa.py:44-59`, `app/ponto/management/commands/detectar_ausencias.py:681-725`)
+
+### Como os dois ficam vivos
+
+1. O cartório emite `batida_ausente` diante de marco faltante, na ausência de chamado vivo que cubra o dia. (`app/ponto/services/cartorio.py:2150-2168`)
+2. Posteriormente, o alertador encontra um turno aberto no marco crítico e procura chamado do seu próprio módulo e dia. (`app/ponto/management/commands/processar_alertas_turno.py:304-354`)
+3. A deduplicação de nascimento consulta a chave fornecida pelo emissor, incluindo o módulo. A porta admite o nascimento de `turno_aberto` mesmo existindo `batida_ausente` vivo, desde que as demais guardas permitam. (`app/chamados/models.py:998-1070`)
+4. A célula é localizada pelo colaborador e dia do fato. Ambos podem receber a mesma célula. (`app/chamados/models.py:1325-1341`)
+
+Há ainda um detalhe decisivo para MSG-0. O alertador recupera ou cria a justificativa por colaborador e dia, mas somente quando a cria aponta os dois sentidos do vínculo. Uma justificativa preexistente pode permanecer ligada exclusivamente à primeira cobrança. (`app/ponto/management/commands/processar_alertas_turno.py:392-426`)
+
+A sequência efetivamente ocorrida nos 126 pares [nao verificado].
+
+## 2. O que decide a lei escrita
+
+### A lei que responde à eleição da cobrança
+
+**SELO-FECHAR3-QUEM-SOBREVIVE**, aval de 28/10:
+
+> fica vivo o MAIS NOVO, porque o juiz ja responde isso -- chamados/juizes.py::cobranca_viva_do_dia (C8) diz que a cobranca viva do dia e a mais nova
+
+> os outros fecham como dedup com trilha
+
+(`app/docs/CORTES.md:517`)
+
+O alcance dessa lei atravessa os módulos:
+
+- C8 aceita uma coleção de módulos e escolhe pela ordem `-criado_em, -pk`, considerando o dia forte. (`app/chamados/juizes.py:2505-2521`)
+- O gate de fechamento consulta C8 com `CALADOS_POR_ISENCAO`, que contém `batida_ausente` e `turno_aberto`. (`app/chamados/models.py:810-863`, `app/chamados/catalogo/modulos.py:235-241`)
+- O selo abre exatamente esses dois módulos nas duas ordens de nascimento e exige que sobreviva o mais novo. Também exige trilha de deduplicação e testa o desempate por PK. (`app/chamados/tests/test_fechar3_retorno_do_gate.py:85-139`)
+
+**Portanto, a lei de sobrevivência alcança o par encontrado pela sonda.** A diferença de módulo não impede a deduplicação da cobrança do dia. (`app/docs/CORTES.md:517`, `app/chamados/tests/test_fechar3_retorno_do_gate.py:85-130`)
+
+### Demais candidatas
+
+| Lei ou corte | Texto relevante | Responde ao destino da justificativa? |
+|---|---|---|
+| REABRIR-PREMISSA-DO-MARCO | “a cobranca e uma por dia e renasce pelo marco novo”. (`app/docs/BACKLOG.md:1887`) | **Parcialmente.** Confirma a unidade da cobrança, no contexto de reabertura. |
+| FECHAR-PERGUNTA-A-PREMISSA | “Fechar e reabrir com juizes diferentes = vai-e-volta por construcao”. (`app/docs/BACKLOG.md:1896`) | **Parcialmente.** Determina a autoridade do fechamento. |
+| JUSTIFICATIVA-ENCERRA-ORIGEM | “a aprovacao e o FATO que encerra o chamado de origem, pela porta do chamado (premissa regularizada)”. (`app/docs/BACKLOG.md:1232`) | **Sim, para a aprovação.** A origem já deve estar determinada. |
+| AGRUPADO-EM / FIO-LE-O-JUIZ-OS-19 | “agrupamento nao e dono”. (`app/docs/CORTES.md:502`) | **Não.** Agrupamento sob pai vivo possui finalidade própria. (`app/chamados/models.py:904-924`) |
+| L-020 e L-085 | “CELULA SOBERANA”; “A JORNADA PERTENCE AO DIA DE INICIO”. (`app/docs/LEIS.md:71,119`) | **Não.** Determinam a célula e a data. |
+| L-129 | “dia em que o colab deve resposta a uma pergunta e do colab, mesmo que o admin ja possa validar”. (`app/docs/LEIS.md:151`) | **Não.** Determina o dono da tarefa do dia. |
+| L-002, L-007 e L-099 | “TESTEMUNHA LE, NAO RECALCULA”; “UM ESCRITOR POR ESTADO”; “coerente, deterministico e idempotente”. (`app/docs/LEIS.md:60,65,124`) | **Não.** Determinam propriedades da implementação. |
+| JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO | “a justificativa aprovada paga o que FALTA para o trabalhado do dia chegar ao previsto”. (`app/docs/CORTES.md:591`) | **Não.** Determina o efeito financeiro. |
+| Dossiê de portas | “uma porta por dono de regra”; “2x a mesma entrada = mesmo estado, 1 trilha, 0 duplicata”. (`app/docs/DOSSIES.md:42,49`) | **Não.** Determina organização e idempotência da escrita. |
+| MSG-0 | “funcao unica grava justificativa + liga cobranca pelo dia_do_fato (envelope justificativa_colab sem cobranca)”. (`app/docs/BACKLOG.md:2693`) | **Parcialmente.** Especifica o vínculo pelo dia e a ausência de cobrança. |
+
+A conduta escrita exige procurar a lei existente antes de solicitar novo corte. Neste caso, C8 responde à eleição da cobrança do dia. A transferência de vínculo de uma justificativa pendente cuja origem perde essa eleição permanece sem cláusula localizada. (`CLAUDE.md:19-21`, `app/docs/LEIS.md:140`, `app/ponto/views.py:1690-1692`)
+
+Importa distinguir a unidade da cobrança da identidade do fato. O próprio juiz de irmãos do turno afirma que “dois turnos do mesmo dia sao dois fatos”, utilizando a entrada como identidade. (`app/chamados/juizes.py:2530-2544`)
+
+## 3. Destino atual da segunda cobrança
+
+Considere J vinculada à primeira cobrança e a segunda sem vínculo com J.
+
+| Ato | Consequência para a segunda cobrança |
+|---|---|
+| Aprovação avulsa | Tenta encerrar explicitamente a origem e trata chamado de bloqueio de entrada. A segunda cobrança do turno depende dos demais caminhos de reconciliação. (`app/ponto/services/justificativa.py:232-245`) |
+| Aprovação em lote | Encerra explicitamente a origem. A segunda depende do rejulgamento e das próprias premissas. (`app/ponto/views.py:1870-1915`) |
+| Rejeição avulsa | Grava a rejeição e abre chamado de comunicação da decisão. A origem continua viva conforme o teste de caracterização. (`app/ponto/services/justificativa.py:327-360,451-484`, `app/ponto/tests/test_justificativa_encerra_origem.py:131-139`) |
+| Rejeição em lote | Grava a rejeição e agenda notificações. Sem ordem direta de fechamento da segunda cobrança. (`app/ponto/views.py:1953-1994`) |
+| Materialização | Percorre uma cascata que inclui ambos os módulos, condicionada ao filtro de data e às guardas de retenção. (`app/ponto/services/justificativa.py:71-83,576-592`, `app/chamados/reconciliador.py:536-551`) |
+
+O `post_save` da justificativa também provoca rejulgamento da célula. Esse caminho pode alcançar o fechamento das duas cobranças conforme os marcos e guardas existentes. (`app/ponto/signals.py:197-205`, `app/ponto/services/cartorio.py:848-881,1792-1866`)
+
+### Há caminho que deixa a segunda viva após resolver o fato?
+
+**Sim. Há três situações distintas.**
+
+- **Aprovação sem materializar saída.** O dia pode receber dispensa pela justificativa enquanto o turno permanece fisicamente aberto. A segunda cobrança conserva uma premissa física pendente. (`app/ponto/services/efeito_ausencia.py:43-49`, `app/ponto/services/cartorio.py:848-881`, `app/chamados/reconciliador.py:246-301`)
+- **Saída materializada com retenção de atendimento.** Uma pergunta irmã respondida e ainda não consumida, ou outra justificativa pendente, pode segurar o chamado vivo mesmo depois da saída registrada. Existem testes que caracterizam essas retenções. (`app/chamados/reconciliador.py:442-469,536-551`, `app/ponto/tests/test_justificativa_encerra_origem.py:419-453,533-564`)
+- **Divergência de data da cascata.** O seletor reconhece o dia pela célula. A cascata da materialização consulta `contexto_json.data_turno` ou o dia de criação. Assim, um chamado elegível ao envio pode ficar fora da cascata, mesmo com a célula correta. (`app/chamados/juizes.py:90-104`, `app/ponto/services/justificativa.py:16-34,71-83`)
+
+O último caso prova uma diferença de cobertura entre os dois leitores. A permanência definitiva do chamado depende ainda do cartório e do reconciliador. A incidência dessas situações nos 126 pares [nao verificado].
+
+## 4. O que os dois testes pinam [nao verificado]
+
+| Teste | Composição efetiva | [nao verificado]
+|---|---|
+| `test_justificativa_sem_pk_c15.py:80-95` | **Mesmo módulo.** O helper cria exclusivamente `batida_ausente`, inclusive quando a justificativa já possui origem na segunda cobrança. (`:35-42`) |
+| `test_espelho_app_aberto_publicado_sem_banco.py:167-172` | **Módulos não especificados.** Os dois objetos simulados possuem PK, célula e contexto de data, mas nenhum `modulo_origem`. O mock entrega diretamente as candidatas. (`:120-123,158-161`) |
+
+O contraste com o selo de fechamento é importante. Este testa expressamente `batida_ausente` contra `turno_aberto` nas duas ordens. (`app/chamados/tests/test_fechar3_retorno_do_gate.py:85-130`)
+
+Assim, os testes de envio citados não demonstram uma decisão específica de lei para a recusa do par medido. (`app/ponto/tests/test_justificativa_sem_pk_c15.py:35-42,80-95`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:120-123,158-172`)
+
+## 5. Menor mudança e lacuna residual
+
+### A parte respondida pela lei
+
+Para a eleição da cobrança representativa do dia, o menor encaixe é consultar `cobranca_viva_do_dia()` diante do par intermodular com mesma célula e dia forte, usando o universo de `COBRANCAS_DO_TURNO`. A ordenação e o desempate já pertencem ao C8. (`app/ponto/services/justificativa.py:16-34`, `app/chamados/juizes.py:2505-2521`, `app/docs/CORTES.md:517`)
+
+Os leitores de produção diretamente afetados seriam:
+
+- **API:** passaria da recusa HTTP 400 para uma cobrança selecionada, chegando ao escritor da justificativa. (`app/api/views.py:1948-1994`)
+- **Web sem entrada selecionada:** passaria da recusa por multiplicidade à conferência da origem e dos demais vínculos. (`app/ponto/views.py:1657-1692`)
+
+A web com entrada selecionada atualmente desempata pelo menor PK. Alterar sua precedência também exige considerar a identidade da entrada escolhida. (`app/ponto/services/justificativa.py:25-34`, `app/ponto/views.py:1645-1659`)
+
+### O que impede considerar essa mudança suficiente
+
+A medida inteira parte de justificativas pendentes. (`x_3_sonda.txt:11-19`)
+
+Se J já pertence à cobrança mais antiga:
+
+- A web recusa por conflito de origem. (`app/ponto/views.py:1690-1692`)
+- A API preserva a origem anterior e tenta apontar a cobrança recém-selecionada, ignorando o retorno do apontamento. (`app/api/views.py:1973-1994`)
+- A porta de vínculo estabelece que o primeiro ponteiro vale. (`app/chamados/services/vinculos.py:81-90`)
+
+Logo, trocar somente a recusa por uma chamada ao C8 não prova a cura dos 126 casos. Quantos possuem origem diferente do sobrevivente ou ponteiro ocupado [nao verificado].
+
+### Pergunta de lei residual
+
+**Quando J pendente já pertence à cobrança que perderia no C8, qual vínculo deve prevalecer no envio de complemento?** (`app/docs/CORTES.md:517`, `app/docs/BACKLOG.md:1232`, `app/ponto/views.py:1690-1692`)
+
+| Opção | Custo |
+|---|---|
+| **A. Transferir J para a cobrança sobrevivente do C8.** | Exige autorizar a transferência da origem e dos apontamentos pela porta, atomicamente e com trilha. A guarda de fechamento e as auto-rejeições dependem desses vínculos. (`app/chamados/services/vinculos.py:81-90`, `app/ponto/services/justificativa.py:289-319`, `app/chamados/models.py:1367-1373`) |
+| **B. Preservar a origem válida da J pendente até sua decisão e utilizar C8 quando ainda não existe vínculo.** | Reaproveita a identidade existente. Exige definir como a deduplicação tratará a cobrança antiga durante a pendência e após a decisão. (`app/ponto/views.py:1690-1729`, `app/ponto/services/justificativa.py:37-69`, `app/chamados/models.py:810-863`) |
+
+O alcance dessa lacuna dentro dos 126 colab-dias [nao verificado].
+
+## Registro da leitura
+
+Nenhum arquivo criado, editado ou apagado. Resultado entregue como conteúdo de `r.md`. Confirmação independente do hash Git, execução dos testes e consulta ao banco ou aos logs de produção [nao verificado]. [nao verificado]
+
+Registro de desvios da dieta: foram lidas janelas de 131 e 142 linhas em `app/ponto/tests/test_justificativa_sem_pk_c15.py:1-131` e `app/chamados/models.py:1204-1345`, respectivamente, sem aviso prévio. Houve também releitura parcial de `app/ponto/tests/test_justificativa_encerra_origem.py:419-431`.
 
 ## 18/12 16:45 · sessao 833453690d3d · - · - · origem=Ronald (tmux)
 
@@ -1441,16 +1599,4 @@ Os cinco diffs passaram em `git apply --check`. `app/r.md:66-187`.
 
 **Certificação pendente pelo Code e opus.** RED, suite e morte dos mutantes [nao verificado]. [nao verificado]
 
-## 18/12 16:27 · sessao 8d101b64973e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-F7b, sítio 11, implementada pela L-111. A pergunta virou argumento obrigatório, e o caminho de produção foi preservado. [materializacao.py:422](chamados/services/materializacao.py#L422)
-
-- Dívida J medida na BASE e na cópia: **36 → 35**.
-- RED da assinatura confirmado na BASE: `TypeError not raised`.
-- Os três mutantes solicitados falharam por asserção nas sondas locais.
-
-O [r.md](</home/ronald/wt-codex-dia-da-batida-juiz-unico-161808/app/r.md:1>) contém o censo, a tabela dos testes adaptados e os três mutantes em diffs aplicáveis. [nao verificado]
-
-Suíte Django e certificação final pelo Code e opus [nao verificado]. [nao verificado]
-
-_4347 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4348 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
