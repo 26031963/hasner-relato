@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:00** · publicado em **18/12/2026 17:00** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:02** · publicado em **18/12/2026 17:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:02 · sessao fd436bb8b12c · - · - · origem=Ronald (tmux)
+
+**Menor diff técnico** — exceção nominal para o B3 no teto externo, mantendo o executor serial e todas as provas. Usar 420 s, como hipótese a medir, exige compatibilidade com as leis vigentes. A medida anterior de 256 s e os dois cortes a 300 s constam do anexo. Que 420 s bastem sob carga é [nao verificado].
+
+- **Inventário:** 81 casos de origem, 81 controles instrumentados, 101 mutantes ordinários e 26 auto-provas do executor, totalizando 289 execuções previstas. As auto-provas incluem 19 chamadas `_auto`, uma chamada direta sob c18 e seis `_c18_aceita`. `bin/tests/test_b3_solta_sozinho.sh:1331-1339,1616-1626,1894-2123,2131-2285`.
+- **CLI:** aproximadamente sete chamadas por cópia, segundo o comentário do cache de compilação. A contagem varia com o caso e a antecipação de seu retorno. O controle de `c_achado_solta` faz oito, `c_so_o_opus_final_solta` faz 18, `c_arvore_inteira` faz 26, e `c_inc_le_so_o_novo` usa três processos espiões sem CLI. A contagem executada em produção é [nao verificado]. `bin/tests/test_b3_solta_sozinho.sh:104-138,141-151,285-295,326-346,1570-1585,1722-1732`.
+- **Custo:** montagem de árvores Git e transcritos, cópia de binário, processos Python novos, shims e coleta/comparação de rastros. Já há esqueleto Git reutilizado e cache de compilação por caminho e conteúdo. Otimizar novamente a compilação exige considerar esse cache existente. A participação real de cada componente no tempo é [nao verificado]. `bin/tests/test_b3_solta_sozinho.sh:55-95,115-132,1722-1772,1782-1894`.
+
+**Alternativa estrutural.** Dois ou três trabalhadores com raízes temporárias independentes, agrupando origem, controle e mutantes do mesmo caso. Os rastros de controle precisam preceder os mutantes correspondentes, inclusive as auto-provas. O pai deve conferir inventário, recibos, saída dos trabalhadores e limpeza de descendentes. Um simples `&` sobre os laços existentes concorreria por `_tmp/arvore`, `portas.log`, `preparo.falhou` e shims. `bin/tests/test_b3_solta_sozinho.sh:29-35,63-67,846-908,1843-1894,2124-2285`.
+
+Os modelos existentes ajudam a estruturar essa alternativa. `test_codex_n_vagas.sh` usa seis lotes para 57 casos e 88 mutantes. O censo usa quatro lotes para oito origens, oito controles e 168 mutantes. Ambos exigem recibos e inventário completo antes de o pai dar verde. `bin/tests/test_codex_n_vagas.sh:108-112,1263-1276,1415-1447`; `bin/tests/test_censo_antes_da_vaga.sh:28-34,136-165,206-219`.
+
+**Forno.** O censo conserva processos distintos por chamada, cacheia código compilado e separa falha do executor de resposta do CLI. Transplantá-lo para B3 exige preservar PATH específico de cada chamada, as intercalações, os contratos das portas, `sys.monitoring`, `atexit`, `END`, pontos de exceção e publicações `#W`. O forno atual transmite somente duas variáveis de ambiente específicas além de argumentos, cwd e descritores. Um transplante direto invalidaria parte dessas provas. `bin/tests/test_censo_antes_da_vaga.sh:220-236,445-544`; `bin/tests/test_b3_solta_sozinho.sh:846-908,1632-1694,1708-1772,1782-1838`.
+
+O lote aumenta a concorrência por CPU e memória enquanto outras obras executam, podendo agravar a disputa da VM. O teto nominal maior preserva a concorrência atual, porém demora mais para identificar um selo realmente travado. Ganhos de tempo e impacto efetivo da carga são [nao verificado].
+
+## 18/12 17:01 · sessao d18812b4f513 · - · - · origem=Ronald (tmux)
+
+- **Teto vigente:** 300 s por selo, 420 s somente para o censo. O corte de 13/12 proíbe amostrar, pular casos/mutantes, elevar outros tetos ou alterar outro aspecto do executor. `app/docs/BACKLOG.md:1527`. A exceção temporária do TETO-HOST expirou em 15/12. `app/docs/CORTES.md:691`.
+- **Carga:** FOCO-PRODUTO-V2 determina uma bateria de host por vez na VM, medidas de selos lentos sem outra bateria e uso da pista disponível. O prazo da moratória pertence a outro item. A COMBOIO-POUSA-JA reordena a fila e PAR-ENCERRA fecha a PAR, preservando o limite de concorrência. `app/docs/PROMPTS.md:3870`, `app/docs/BACKLOG.md:3326-3328`, `app/docs/CORTES.md:701-702`. A regra continuava aplicada em 18/12. `app/docs/RELATO.md:9745`.
+- **Ordem vigente:** CURAS-PELO-OPUS autoriza imediatamente B3 e CENSO-300 pelo Opus, ambos antes da n9. A n9 destrava a ESMERIL fatia 1, seguida da PETREA e das demais fatias da ESMERIL. Proíbe explicitamente aumentar teto, dispensar selo ou enfraquecer asserções. `app/docs/PROMPTS.md:3983`, `app/docs/BACKLOG.md:2965-2966`.
+- **Conflito real:** B3 e CENSO-300 tocam `test_b3_solta_sozinho.sh`, em regiões 1698 e 431, respectivamente. O CENSO também toca o disjuntor, compartilhado com a PETREA. A ESMERIL depende dos selos verdes. `app/docs/RELATO.md:9703`, `app/docs/RELATO.md:9706`, `app/docs/RELATO.md:9779`, `app/docs/RELATO.md:24`. A relação completa de arquivos das candidatas externas à cópia permanece [nao verificado].
+- **Autoria:** executor comum e teste dele pertencem ao Codex pelo rito geral. As duas curas nominadas pertencem ao Opus pelo corte atual. Após o pouso do wrapper, Codex assume a petrea entregue, com mão única, inteira, Opus final e APROVA-DIFF. `CLAUDE.md:279-305`, `app/docs/PROMPTS.md:3983`, `bin/codex_pergunta.sh:293-302`.
+- **Pergunta de lei:** zero para uma cura interna que preserve provas e teto. Elevar o teto ou dispensar selo exige novo corte, em conflito com a autorização atual. `app/docs/PROMPTS.md:3983`, `CLAUDE.md:189-203`.
 
 ## 18/12 17:00 · sessao 7fb268be68e9 · - · - · origem=Ronald (tmux)
 
@@ -1887,48 +1912,4 @@ A referência vigente da obra no BACKLOG é `app/docs/BACKLOG.md:2903`. A fixtur
 
 A janela de leitura `app/ponto/motor_calculo_v2.py:1677-1807` excedeu a dieta em 11 linhas. Nenhum arquivo foi alterado.
 
-## 18/12 16:28 · sessao 05a5389843ac · - · - · origem=Ronald (tmux)
-
-**A decisão:** abaixo de 10 colaboradores por competência e causa estrutural, comprovada a inexistência de dinheiro exportado errado, a saída é lista ou aviso. Com 10 ou mais, prossegue o rito do laço. Cadastro e batida seguem para lista independentemente do volume. O corte literal x₁ determina o encerramento das candidatas e condiciona o redesenho. `CLAUDE.md:207-218,233-238`, `app/docs/CORTES.md:706,713`, `app/docs/LEIS.md:124,160`.
-
-**Custo:** uma chamada por colaborador/competência, contra seis da c71 e duas da c73. Usando a estimativa histórica de 750 colaboradores do código, seriam aproximadamente 2.250 chamadas e 68.250 dias-colaborador. O universo atual e a duração em segundos estão [nao verificado]. `app/ponto/services/fechamento.py:835-836`, `app/ponto/janelas.py:22-33`.
-
-**Pré-filtro conservador:** ausência completa de batidas apuráveis na janela de fechamento, incluindo suas bordas. Todo período financeiro depende de batidas reais desse envelope, inclusive órfãos. `app/ponto/services/fechamento.py:859-870,1030-1035`, `app/ponto/motor_calculo_v2.py:2599-2610,684-693`, `app/ponto/janelas.py:12-19`. O predicado empírico por causa ainda requer os testes de falsos positivos e negativos previstos no corte. `app/docs/CORTES.md:713`.
-
-**Duas ressalvas essenciais:**
-
-- O caminho órfão com vínculo parcial transporta somente trabalhado, descartando a indenização calculada pelo motor órfão. A ausência integral de vínculo deixa o colaborador fora desse caminho. `app/ponto/services/fechamento.py:1019-1035,1065-1081`.
-- O crédito do dia aberto desconta eventual pausa do trabalhado no subpar `_pc`, mas deixa de propagar `intra_descontada` e indenização. Para medir o desconto efetivo, observar o subpar no crédito aceito; a leitura dos períodos finais sozinha é insuficiente. `app/ponto/motor_calculo_v2.py:2835-2858`.
-
-A janela de leitura `app/ponto/services/fechamento.py:960-1085` excedeu a dieta em seis linhas. Nenhum arquivo foi modificado.
-
-## 18/12 16:28 · sessao 6d88a89f9564 · - · - · origem=Ronald (tmux)
-
-**A. Lacunas**
-
-1. `DECIDIDO PELA LEI L-084 e INTERVALO-PERGUNTA-A-L084-1812-1145 (1):` as duas distâncias absolutas devem superar 180 minutos. Preserva-se integralmente o resultado da main nessa situação, incluindo mínimo, pausa batida e tolerância legados. O dia vai para CADASTRO x REALIDADE. `app/docs/LEIS.md:118`, `app/ponto/motor_calculo_v2.py:2186-2201`, x₃, x₄ D14/D17.
-
-2. `DECIDIDO PELA LEI L-099 e O85/O143:` preservar a apuração de órfãos. Sem escala, o motor seleciona 12x36. Entre 240 e 360 minutos preserva trabalho integral e indenização zero. Acima de 360, desconta gozo reconhecido e pode indenizar déficit diante do piso pelo bruto, respeitadas as guardas legadas. No fechamento, o órfão de vigência parcial contribui exclusivamente com trabalhado. Ausência de vínculo em toda a janela fica fora desse mecanismo. Nenhuma regra localizada determina mudar essa apuração na obra. O143 manda encaminhar o cadastro à lista do admin e DP. L-031/032 pressupõem cadastro, L-093 rege pontualidade e a regra da folga trabalhada não converte ausência de vínculo em folga. `app/docs/LEIS.md:79-82,113,124`, `app/docs/BACKLOG.md:1575,1595,3339`, `app/ponto/motor_calculo_v2.py:2058-2084,3068-3095,3942-3948`, `app/ponto/services/fechamento.py:1010-1081`, `app/docs/PROMPTS.md:299`.
-
-3. `DECIDIDO PELA LEI L-031 complemento, L-020 e x₃ INTERVALO-LEIS-1-4-2611 (2)(3) + CONFERE-RESPOSTAS-1112-0115 (a)(b):` julgar cada pausa da lista aplicável ao dia, respeitando DNA congelado. Nenhuma batida = B1, desconta cadastrado alcançado, indeniza zero, silencia perguntas de saída e retorno do intervalo. Uma ponta = pergunta existente, resposta validada registra gozo, ausência de resposta ou recusa indeniza a supressão. Duas pontas = devido cadastrado, gozo efetivo, déficit exato sem tolerância. `app/docs/LEIS.md:71,79-83,154`, `app/docs/CORTES.md:449`, `app/docs/BACKLOG.md:2903`.
-
-4. `DECIDIDO PELA LEI CONFERE-RESPOSTAS-1112-0115 (b):` noturno fica como na base, vencendo o proporcional de 26/11. A base deduz noturno pela interseção de pausas com pontas reais. Pausa somente por duração sem batida não fornece janela e, portanto, não desconta noturno. `app/ponto/juiz_batida.py:407-417`, `app/ponto/motor_calculo_v2.py:1089-1125,2167-2181`.
-
-**Contradições resolvidas**
-
-- L-031 original e reafirmação de 03/12 determinavam a flag. A própria lei assinala adiamento parcial e o aval de 11/12(b) reafirma esse adiamento. B1 segue L-032 para ambas as flags. O complemento L-031 mantém indenização da batida curta independente da flag. `app/docs/LEIS.md:79-80`, `app/docs/BACKLOG.md:2002`, `app/docs/PROMPTS.md:3419,3717-3718`, x₃.
-- O corte do miolo exigia pergunta para lâmpada interna apagada. O aval de 26/11(1)(2) silencia especificamente B1 e preserva pergunta para uma ponta. A L-033 preserva pagamento e pergunta existente. `app/docs/CORTES.md:449`, `app/docs/LEIS.md:83`, x₃.
-- Noturno proporcional de 26/11(4) substituído por conservação da base em 11/12(b). x₃.
-- Pausa alcançada parcialmente pelo corte de 18/12 09:00 sofre exceção L-084 no corte de 11:45. x₃.
-- SDF por texto é vedado para o cálculo. Lista de homologação pode usar nome, conforme x₃ 11/12(c). Enquanto cadastro SDF não existe, o ramo financeiro permanece inativo. `app/docs/LEIS.md:81`, `app/docs/PROMPTS.md:3742-3744`.
-
-**Testes relevantes** [nao verificado]
-
-- Preservar o selo de que o motor não lê `intervalo_indenizavel`, coerente com a regra posterior. `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:156-178`.
-- Inverter expectativas financeiras de 60 indenizados em pausa sem batida para ambas as flags nos dias descritos e alcançados. `app/ponto/tests/test_intervalo_universal.py:54-69`.
-- Preservar mínimo pelo fato sem previsto, conforme `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:91-103`, `app/ponto/tests/test_ramo2b_c2_base_da_he.py:343-355`.
-- Cadastro inválido acima de seis horas mantém mínimo 60 e encaminhamento da lista ao DP. A obra de validação de cadastro já pousou. `app/docs/PROMPTS.md:3744,3757-3759`, `app/docs/BACKLOG.md:2948`.
-
-perguntas de lei: 0
-
-_4350 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4352 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
