@@ -1,7 +1,190 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:44** · publicado em **18/12/2026 19:45** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:50** · publicado em **18/12/2026 19:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:50 · sessao 21d40580f653 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: acertar o contrato do instrumento e a reversao | onde: app/docs/PISTA.md:174
+
+**A. Conferência**
+
+- Confirmado o defeito: duas vagas fixas, espera dividida por 2, parallel remoto padrão 8 e varredura integral de `runs`. O custo de dois processos por job iniciado ou terminado e um por job na fila foi corretamente retificado em x_2. `bin/suite.sh:514-547,665`, `x_4_servidor.sh:15-40`, `x_5_roda.sh:10-34`.
+- Os cinco simuladores de ping e o mutante conferem. A classificação dos dois selos fechados também. `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_rota_pista.sh:44,59,477`, `bin/tests/test_acorda.sh:60,386`, `bin/codex_pergunta.sh:293-303`.
+- Cópias idênticas, 2632/3461 bytes, 5566 entradas, 1,7 GB, núcleos, carga e tempos medidos [nao verificado]. Isso não muda a decisão de incluir a retenção, cuja condição está provada pelo código. `x_4_servidor.sh:34-40`.
+
+**B. Escopo**
+
+A divisão em duas voltas, a entrega separada dos painéis, a FIFO e a retenção de 200 terminados cabem nos avais. FIFO é decisão técnica compatível com a ordem existente. `x_7_os_dois_avais.txt:1-2`, `x_5_roda.sh:11-22`, `CLAUDE.md:199-203,293-305`.
+
+**C. Divergências restantes**
+
+- O PAREI citado em RELATO:3 diverge da cópia, que contém aviso de disco. O corte está indexado em `app/docs/LEIS.md:557`, mas seu registro em CORTES e o contrato no RELATO estão [nao verificado]. O contrato é requisito anterior à construção. `app/docs/RELATO.md:3`, `app/docs/PISTA.md:174-180`.
+- A decisão 11 informa como reverter, porém falta quem desliga. Reinstalar somente os servidores antigos deixa as pistas inelegíveis perante o novo cliente. `x_3_brief.md:27,30`.
+- A segunda volta deve cumprir o rito pétreo completo, inclusive aprovação final do diff. `CLAUDE.md:293-305`.
+
+**D. Pronto verificável**
+
+RED, verde e mutantes do selo de admissão, selos consumidores verdes, digest conferido nas duas pistas, teste dos painéis com timeout e as quatro medidas por pista durante 2 h antes e 2 h depois, registradas no RELATO. Resultados ainda [nao verificado]. `x_3_brief.md:33-48`, `x_7_os_dois_avais.txt:1`, `CLAUDE.md:22-23,171-174`. [nao verificado]
+
+perguntas de lei: 0
+
+## 18/12 19:50 · sessao 0070aae5d413 · UI-SETAS-CLASSE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar suite, RED e cinco mutantes | onde: app/templates/core/_drawer_generico.html:30
+
+## Cura s15
+
+Cada abertura recebe uma identidade própria. A resposta e o erro só produzem efeitos enquanto essa abertura for a vigente. Fechar a gaveta invalida a busca pendente. A promessa superada resolve com `undefined`. (`app/templates/core/_drawer_generico.html:12-48`, `:83-89`)
+
+### RED esperado na BASE
+
+| Teste novo | Motivo esperado do RED | [nao verificado]
+|---|---|
+| `test_raiox_gaveta_descarta_abertura_superada` | N1 e N2: E sobrescreve F. N3: HTTP 500 sobrescreve F. (`app/folha/tests/test_fechamento_para_folha.py:567-603`) |
+| `test_raiox_gaveta_fechar_supera_busca_e_abertura_unica_funciona` | N4: a resposta escreve após fechar. N5: controle positivo de conteúdo, ordem, promessa e erro vigente. (`app/folha/tests/test_fechamento_para_folha.py:605-652`) |
+
+Relógio fixo em dezembro, empresas E e F, fragmentos da rota real e navegador pelo molde `_sonda_htmx`. (`app/folha/tests/test_fechamento_para_folha.py:17-31`, `:127-163`, `:567-574`)
+
+Sintaxe Python e JavaScript conferida estaticamente. Suite, RED, morte dos mutantes, N6 e produção [nao verificado]. [nao verificado]
+
+## Censo dos chamadores
+
+| Chamador | Efeito da cura |
+|---|---|
+| Folha, Raio-X e Rescisão | Vigora o último clique. `app/templates/folha/index.html:16,37-38` |
+| Retrato, Raio-X e ficha do colaborador | Vigora a última abertura. `app/templates/folha/_retrato_barra.html:74`, `app/templates/folha/_retrato_lista.html:61`, `app/templates/folha/_retrato_raiox.html:70` |
+| Retrato, editor | O script do editor é ativado quando sua abertura continua vigente. `app/templates/folha/_retrato_o_que_fazer.html:79-86` |
+| Atendimento, Arquivados e busca | O fragmento vigente prevalece. `app/templates/chamados/meu_atendimento.html:45`, `app/templates/chamados/painel_gestao.html:435` |
+| Atendimento, validação em lote | A última prévia solicitada prevalece. `app/templates/chamados/painel_gestao.html:17` |
+| Atendimento, Raio-X e troca de empresa | Os eventos das linhas são instalados pelo `onload` vigente. `app/templates/chamados/painel_gestao.html:647-660`, `app/templates/chamados/partials/_raiox_lente.html:5` |
+| Holerites, quadrinhos e publicação em lote | Prevalece o último fragmento solicitado. `app/templates/holerite/_quadrinho_celula.html:17`, `app/templates/holerite/historico_lotes.html:7`, `app/templates/holerite/lista_dp.html:12` |
+| Ausências e férias | Prevalece a última ficha solicitada. `app/templates/ponto/ausencias.html:229`, `app/templates/ferias/lista.html:81` |
+| Benefícios e diagnósticos | Prevalece o último painel solicitado. `app/templates/colaboradores/beneficios_lista.html:86`, `app/templates/colaboradores/partials/_ps_linha.html:4`, `app/templates/colaboradores/partials/pendencias_disputa.html:10` |
+| Cadastro de colaboradores | O `then` já verifica a existência do corpo antes de restaurar o calendário. `app/templates/colaboradores/partials/_lista_tabela.html:17`, `app/templates/core/_drawer_generico.html:124-132` |
+| Postos | O mapa é inicializado pelo callback da abertura vigente. `app/templates/colaboradores/postos.html:65-73` |
+
+Os mapas possuem escrita direta no corpo, fora da autoridade de `abrirDrawer`. A concorrência com esses escritores permanece [nao verificado]. (`app/templates/chamados/fio_colaborador.html:317-318`, `app/templates/chamados/painel_gestao.html:611-612`, `app/static/js/geo-colab-map.js:38-44`)
+
+As buscas internas de arquivados, a reinjeção de postos e o POST HTMX do lote também possuem caminhos próprios de escrita. (`app/templates/chamados/partials/_busca_arquivados.html:70`, `app/templates/chamados/partials/_meus_arquivados.html:50`, `app/templates/colaboradores/postos.html:96`, `app/templates/holerite/_lote_drawer.html:19`)
+
+## Smoke de clique
+
+1. Casca administrativa: selecionar E, 11/2026, no Fechamento e acessar Folha pelo menu. Conferir empresa e competência. (`app/templates/base.html:345-356`)
+2. Abrir Raio-X, atrasar E, fechar, selecionar F em 10/2026, reabrir e entregar F antes de E. Conferir título e fragmento de F. (`app/templates/folha/index.html:30-38`)
+3. Repetir sem fechar e com HTTP 500 atrasado. Conferir que F permanece. (`app/templates/core/_drawer_generico.html:30-48`)
+4. Casca aplicativo: acessar Meu Atendimento com `?app=1` e clicar Arquivados. (`app/core/context_processors.py:194-210`, `app/templates/chamados/meu_atendimento.html:45`)
+5. Atrasar a resposta, fechar e entregá-la. Reabrir e conferir o fragmento da abertura vigente. (`app/templates/base_app.html:154`, `app/templates/core/_drawer_generico.html:30-48,83-89`)
+
+Smoke [nao verificado].
+
+## Mutantes
+
+Cada diff deve ser aplicado individualmente sobre a cura. Resultados de execução [nao verificado]. [nao verificado]
+
+### nome: s15_atrasada_escreve
+
+Permite a escrita atrasada. Mordida esperada em `app/folha/tests/test_fechamento_para_folha.py:598`.
+
+```diff
+--- a/app/templates/core/_drawer_generico.html
++++ b/app/templates/core/_drawer_generico.html
+@@ -27,8 +27,8 @@
+       return r.text();
+     })
+     .then(function(html){
++      corpo.innerHTML = html;
+       if (abertura !== aberturaDrawerAtual) return;
+-      corpo.innerHTML = html;
+       // BO LOTE (04/09): o parcial entra por innerHTML, e innerHTML NAO dispara
+       // htmx:afterSwap -- a cura irma logo abaixo (HX-REPROCESSA-SECAO, 27/08)
+       // nao alcanca este caminho. Sem processar aqui, todo hx-post injetado no
+```
+
+### nome: s15_erro_atrasado_escreve
+
+Permite que o HTTP 500 antigo sobrescreva F. Mordida esperada em `app/folha/tests/test_fechamento_para_folha.py:598`.
+
+```diff
+--- a/app/templates/core/_drawer_generico.html
++++ b/app/templates/core/_drawer_generico.html
+@@ -43,7 +43,6 @@
+       if (abertura === aberturaDrawerAtual) return corpo;
+     })
+     .catch(function(e){
+-      if (abertura !== aberturaDrawerAtual) return;
+       corpo.innerHTML = '<div style="padding:24px;color:#dc2626;font-size:12px;">'+e.message+'</div>';
+     });
+ };
+```
+
+### nome: s15_fechar_nao_supera
+
+Retira a invalidação no fechamento. Mordida esperada em `app/folha/tests/test_fechamento_para_folha.py:637`.
+
+```diff
+--- a/app/templates/core/_drawer_generico.html
++++ b/app/templates/core/_drawer_generico.html
+@@ -81,7 +81,6 @@
+   if (f) { f.style.display = 'none'; document.getElementById('hx-lightbox-img').src = ''; }
+ };
+ window.fecharDrawer = function(){
+-  aberturaDrawerAtual = null;
+   var drawer = document.getElementById('drawer-geral');
+   document.getElementById('drawer-geral-backdrop').style.display = 'none';
+   drawer.style.transform = 'translateX(100%)';
+```
+
+### nome: s15_onload_da_superada
+
+Executa o callback antigo sobre o corpo vigente. Mordida esperada em `app/folha/tests/test_fechamento_para_folha.py:600`.
+
+```diff
+--- a/app/templates/core/_drawer_generico.html
++++ b/app/templates/core/_drawer_generico.html
+@@ -27,7 +27,10 @@
+       return r.text();
+     })
+     .then(function(html){
+-      if (abertura !== aberturaDrawerAtual) return;
++      if (abertura !== aberturaDrawerAtual) {
++        if(typeof onload==='function'){ try{ onload(corpo); }catch(e){ console.error(e); } }
++        return;
++      }
+       corpo.innerHTML = html;
+       // BO LOTE (04/09): o parcial entra por innerHTML, e innerHTML NAO dispara
+       // htmx:afterSwap -- a cura irma logo abaixo (HX-REPROCESSA-SECAO, 27/08)
+```
+
+### nome: s15_promessa_entrega_corpo
+
+Entrega o corpo vigente à promessa antiga. Mordida esperada em `app/folha/tests/test_fechamento_para_folha.py:603`.
+
+```diff
+--- a/app/templates/core/_drawer_generico.html
++++ b/app/templates/core/_drawer_generico.html
+@@ -27,7 +27,7 @@
+       return r.text();
+     })
+     .then(function(html){
+-      if (abertura !== aberturaDrawerAtual) return;
++      if (abertura !== aberturaDrawerAtual) return corpo;
+       corpo.innerHTML = html;
+       // BO LOTE (04/09): o parcial entra por innerHTML, e innerHTML NAO dispara
+       // htmx:afterSwap -- a cura irma logo abaixo (HX-REPROCESSA-SECAO, 27/08)
+```
+
+
+
+## 18/12 19:50 · sessao 884a061a4de9 · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
+
+**Achado.** A fixture criava a disputa sem chamado-container, fazendo o filtro de disponibilidade excluir a pergunta (`app/chamados/services/fio.py:149,433`).
+
+Corrigi a montagem dos dois testes, preservando as asserções originais e o C19 (`app/folha/tests/test_dono_cadastral_do_dia.py:87-110,193,260`).
+
+Entreguei o [r.md](./r.md) com a prova da origem, o mutante e os testes relacionados. A sintaxe e a aplicabilidade do mutante foram verificadas.
+
+**Próximo passo:** certificação pelo Code. Execução dos RED, suite e mutante [nao verificado]. [nao verificado]
 
 ## 18/12 19:44 · sessao 7c5dee27a0e8 · ORFAS-VOLTOU · construtor · origem=Code
 
@@ -2156,59 +2339,4 @@ def localiza_ausente(v, linhas, indice_total, permitido):
 
 [truncado em 20000 de 48558 caracteres]
 
-## 18/12 19:03 · sessao 7127988f5815 · REGISTRO-LIMPO-1812-1830 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o PRONTO literal | onde: app/docs/LEIS.md:62
-
-**A. Números e referências**
-
-- Confirmados 242 pendentes: 108 tela, 123 portas e 11 feriado/prazo. O BACKLOG ainda registra 278, diferença de 36. `app/core/juizes.py:494,770,1073`, `app/docs/BACKLOG.md:2978`.
-- As somas 592, 363, 229, 74 e 105+26+111 fecham pelos anexos. Classificação integral, laudo original e medições de produção [nao verificado]. Isso condiciona os destinos e as baixas.
-- Confirmadas 469 obras na GRADE. A divergência com a conciliação de 11/12 é real. `app/docs/GRADE-MESTRA.json:100`, `app/docs/BACKLOG.md:934`, `app/docs/RELATO.md:2385,2398`.
-
-**B. Correções A–G e x_6**
-
-- **A, B, C e G resolvem** medida causal, destino pela L-099, quarta pergunta e exportada entregue. `app/docs/CORTES.md:724`, `app/docs/LEIS.md:124`, `app/docs/PROMPTS.md:3906`, `CLAUDE.md:189`.
-- **D resolve o procedimento da L-118.** Os 26 continuam candidatos à baixa. TELA-55 permanece explicitamente pendente. Smoke encontrado exige prova de execução. `app/docs/LEIS.md:141`, `app/core/juizes.py:898-900,1065-1072`.
-- **E resolve a L-109**, preservando o estado anterior e respeitando o teto de 300 caracteres. Contudo, ORFAS-VOLTOU está reaberta. O saldo incompleto exige **PAROU com o número**, conforme L-004. `app/docs/LEIS.md:62,137`, `app/docs/BACKLOG.md:2247`.
-- Persiste outra divergência literal: x_1 exige a peneira no RELATO, com balde e número por dívida. x_2 prevê lista externa e resumo. É preciso compatibilizar a entrega com o teto por marco da L-116. `app/docs/LEIS.md:157`.
-
-**C. Construtor e fonte única**
-
-A leitura sobre o construtor da baixa cabe no aval. A emenda da L-126 permite tocar `core/juizes.py`, respeitando o rito existente. `app/docs/LEIS.md:149`, `app/core/registro_baixa.py:10-19`.
-
-Os três registros e ambos os geradores existem. A GRADE já possui fonte definida em JSON, e a tabela de sítios do BACKLOG deriva de PENDENTES, preservando as obras manuais. A fonte comum permanece decisão do contrato. **F resolve o tratamento da GRADE como insumo.** `app/docs/PROMPTS.md:3495`, `bin/gerar_inventario.py:718`, `bin/gerar_backlog.py:76-148`.
-
-**D. PRONTO verificável**
-
-- 363 marcas efetivas, com preservação integral dos estados antigos. `bin/hook_stop_fila1.py:157-177`, `app/docs/LEIS.md:137`.
-- 229 destinos fundamentados e medidas conforme `app/docs/CORTES.md:724`.
-- 111 conclusões e 26 baixas comprovadas individualmente, com contador e teste que morde. `app/docs/LEIS.md:141`.
-- Contrato apresentado ao chat, respeitando a fonte já estabelecida. `app/docs/PROMPTS.md:3495`.
-
-Execução desses critérios [nao verificado].
-
-perguntas de lei: 0
-
-## 18/12 19:02 · sessao 4421c22deb7f · - · - · origem=Ronald (tmux)
-
-Fatia 2 tem intervenção financeira possível em memória nas guardas de `Motor12x36.calcular_periodo` e `MotorComercial.calcular_periodo`, antes dos escritores originais de trabalhado, base HE e noturno. (`app/ponto/motor_calculo_v2.py:3068-3101,3530-3555`)
-
-A função real `periodos_do_dia` distingue as lâmpadas por chave e admite o par fechado com uma ponta interna faltante. A resposta validada exige testemunha na batida apurável. (`app/ponto/juiz_batida.py:109-122,351-406`; `app/chamados/juizes.py:743-825`)
-
-Em duas pausas, o cadastro e a ata permitem julgar individualmente as evidências. A identidade atual das perguntas não distingue a primeira da segunda pausa, o que fundamenta uma classe de insuficiência quando a validação não pode ser atribuída. (`app/escala/models.py:1313-1355`; `app/chamados/services/declaracao_texto.py:45-58`)
-
-O roteiro, os pontos de mutação e o caso RED foram enviados ao agente principal. Execução na sombra [nao verificado].
-
-## 18/12 19:02 · sessao a1d6219f5316 · - · - · origem=Ronald (tmux)
-
-Fatia 3 tem efeito mensurável em memória no laço de `MotorTurnoPartido.calcular_mes`, antes da Zona 5. (`app/ponto/motor_calculo_v2.py:3257-3297`)
-
-- Recolher os vãos e respectivos mínimos no laço real, usando `intervalos_do_turno`. Aplicar o déficit agregado ao período seguinte ao último vão reconhecido, conforme L-031 e L-131. (`app/ponto/turnos.py:485-530`, `app/docs/LEIS.md:80,154`)
-- Preservar dias L-084 e sem vínculo. Identificar separadamente evidência insuficiente, mínimos conflitantes e pausas internas cujo destinatário não está definido. (`app/docs/LEIS.md:118,124,154`)
-- RED da matriz: motor Partido direto, cadastro 08–16:30 com pausa 12–13, batidas E08/S12/E12:15/S14/E14:15/S16:30. Espera-se trabalhado 480 em ambas as passadas, indenização 0/45/45 → 0/0/30. Execução [nao verificado]. (`app/docs/LEIS.md:154`, `app/ponto/tests/test_motor_partido_intervalo_pelo_juiz.py:43-47`)
-- RED adicional pela fábrica real: mesmo caso com pausa cadastrada 12–14:30, indenização esperada 0/135/135 → 0/0/120. Execução [nao verificado]. (`app/escala/servico_jornada.py:130-164`, `app/ponto/motor_calculo_v2.py:3961-3993`)
-
-A porta atual `periodos_do_dia` não representa os blocos do Partido. A main usa expressamente o juiz geométrico para essa família. (`app/ponto/motor_calculo_v2.py:607-618,3233-3279`)
-
-_4480 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
