@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 23:04** · publicado em **17/12/2026 23:07** (UTC-3)
+> Ultima resposta processada: **17/12/2026 23:10** · publicado em **17/12/2026 23:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 23:10 · sessao e0c73b0a8781 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar recorte, mutantes e volta | onde: app/ponto/motor_calculo_v2.py:2059
+
+### Quatro curas entregues
+
+| Falha | Cura |
+|---|---|
+| Mypy | Dois dicionários anotados e `_intervalo_preparado` declarado `Optional`. `motor_calculo_v2.py:2767,2868,2922` |
+| Juíza da escala | A geradora alimenta `vinculo_do_dia`, que decide sua vigência. Censo externo medido em zero. `motor_calculo_v2.py:2080` |
+| Catraca | Registradas três funções legitimamente incorporadas pela c53. Composição de 54 para 57 funções, com contadores mantidos em 9 e 54. `core/tests/test_medida_turno_do_par.py:147` |
+| API | Foto gravada de 11,0 para 10,0. A célula respondeu 11,0 na volta c56 devido ao desconto de 60 minutos. Preservadas as duas asserções exatas. `api/tests/test_espelho_app_fonte_e_geometria.py:96,121,124` |
+
+A regra dos 240 minutos permanece idêntica à c56, conferida por AST. `ponto/motor_calculo_v2.py:2128`
+
+### RED-CERTO
+
+Sete testes passaram localmente com dublês, sem banco. O teste novo apresentou duas falhas na base e duas com o mutante que restaura a seleção direta da geradora, ambas por aceitar vínculo fora da vigência. `ponto/tests/test_intervalo_pre_assinalado.py:295`
+
+**Mutante `c57_geradora_sem_juiza`:**
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2074,17 +2074,10 @@
+             else:
+                 celula = celulas.get((cid, dia))
+             geradora = getattr(celula, 'escala_geradora_id', None)
+             if geradora is not None:
+-                # Alimenta a candidata nomeada pela célula, reaproveitando a que já veio na mão.
+-                # A juíza decide se o carimbo vale para o dia, inclusive em vínculo hoje encerrado.
+-                vinculo = vinculo_do_dia(
+-                    cid, dia,
+-                    [vinculo] if geradora == getattr(vinculo, 'pk', None) else (
+-                        EscalaColaborador.objects.filter(colaborador_id=cid, pk=geradora)
+-                        .select_related('tipo_escala')
+-                    ),
+-                    celulas={(cid, dia): celula},
++                vinculo = (
++                    EscalaColaborador.objects.filter(colaborador_id=cid, pk=geradora)
++                    .select_related('tipo_escala').first()
+                 )
+                 if vinculo is None:
+                     raise ValueError(f'Vínculo gerador indisponível para a pausa de {cid} em {dia}.')
+```
+
+Mypy, execução Django da API, volta inteira e correspondência com a lista m01–m14 [nao verificado]. Os hunks dessa lista não vieram no anexo.
+
+### Mensagem para o commit único pelo Code [nao verificado]
+
+```text
+INTERVALO-PRE-ASSINALADO-CONTRATO c57: cura os quatro vermelhos da volta c56
+
+LEI-AKITA: origem=app/ponto/motor_calculo_v2.py::_cadastro_intervalo_da_jornada, testemunha=escala/alimentacao.py::vinculo_do_dia, RED=test_cadastro_da_pausa_obedece_ao_vinculo_julgado, quem-mais-le=test_contract_juiz_escala e test_medida_turno_do_par, juizes novos=0, padrao=Single Writer Principle
+```
+
+Patch entregue na cópia, sujeito à certificação do Code e à verificação final do Opus. Nenhum commit executado, conforme a restrição do construtor. [nao verificado]
 
 ## 17/12 23:04 · sessao b12e1cff6883 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
 
@@ -2286,19 +2344,4 @@ A batida já agrupa dias julgados em competências distintas e restringe a lavra
 
 Próxima medida: executar uma batida do estrato 101 e um controle rápido, em ambos os modos, retirando cada ocorrência mensal executada da fila e conservando as sentinelas. Censar novos agendamentos, funções, competências e classe do erro. A fila artificial e a concorrência real de Empresa precisam ser distinguidas antes de escolher a cura. `app/folha/export.py:582-627`.
 
-## 17/12 22:11 · sessao b71c55053c84 · NOTURNO-NAO-APURADO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code conferir as quatro correções e encaminhar o censo herdado | onde: escala/tests/test_contract_juiz_escala.py:235
-
-Entrega em [r.md](r.md), com o diff sem commit. [nao verificado]
-
-- **Mypy:** quatro erros tratados com anotações de tipo no motor. Execução [nao verificado]. `motor_calculo_v2.py:2761`
-- **Catraca:** composição registrada. Cinco testes locais passaram. Mutante retirando as três funções acrescentadas reproduziu o RED. `test_medida_turno_do_par.py:513` [nao verificado]
-- **API:** fixture ajustado, asserções preservadas. `test_espelho_app_fonte_e_geometria.py:99`
-- **Relógio:** gabarito `(735, 366, 0, 0)` pela regra V2. Mutante `e = e_anterior` recuperou o corte antigo de 726 minutos. `motor_calculo_v2.py:1921`
-
-**Bloqueio restante:** o censo esperava `{}` e mediu um tomador no motor, existente desde a c53 da obra de intervalo. A alteração desse gabarito excederia o aval V2. `escala/tests/test_contract_juiz_escala.py:235`
-
-Suíte integrada e certificação RED-CERTO [nao verificado]. [nao verificado]
-
-_4003 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4004 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
