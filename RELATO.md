@@ -10347,6 +10347,18 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 18:44 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_f15/r.rc (18:43 rc=3): nao aberta, a volta nao saiu verde
 - 18:44 REGISTRO-LIMPO diagnostico do arquivo (logs/REGISTRO-LIMPO/arquivo/diag_1.txt): de 363, o script cobre 285; 66 linhas curtas, 4 com log em 24 h, 3 repetidas, 3 absorvidas sem dona, 2 ausentes do bloco; BACKLOG intacto
 - 18:45 colhido BO-ROTULO-TERCEIRO-VOCABULARIO inteira_f4f/r.rc (18:44 rc=3): nao aberta, a volta nao saiu verde (Ran 20728 tests in 1823.852s, FAILED (failures=2, skipped=95, expected failures=28): test_misto_admin_e_colab_e_lavra_idempotente, test_resposta_aguardando_validacao_preserva_a_acao)
+- 18:48 aval ATO-DAS-COPIAS-WT-1812-1850 recebido (! do Ronald; PROMPTS; literal em logs/AVAIS-1812/ato_das_copias_wt_1812_1850.txt): apagar as 437 que ficaram no ato4, com ref e patch antes
+- 18:48 DESPACHO LIMPEZA-3-ORIGEM-1212-2010: leitura da maquina do ato -> Codex verificador | conferencia seca e ato -> maquina da obra
+- 18:50 colhido B3-SOLTA-INSTAVEL mede_o3/r.rc (18:47 rc=0): com a VM livre, B3 186 s e 170 s, lista fechada 67 s, vagas 281 s; os tres abaixo de 300 s
+- 18:50 superado LIMPEZA-3-ORIGEM-1212-2010 ato5/r_confere.rc (18:48 rc=1): erro de nome no ato.py, nada conferido nem apagado; corrigido e relancado
+- 18:50 DESPACHO APP-MENSAGENS-MSG-0: fixture do R9 -> Codex construtor (construtor_c3)
+- 18:50 DESPACHO REGISTRO-LIMPO: 78 casos fora do script -> Codex leitura (arquivo_2)
+- 18:50 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: testes de tela na copia e na base -> pistas (tela_f15); a base cobre tambem a BO-ROTULO
+- 18:51 colhido LIMPEZA-3-ORIGEM-1212-2010 ato5/r_confere.rc (18:50 rc=0): de 437, 335 podem sair (32,82 GiB), 215 patches (31 MB), 266 com commit fora de branch; 95 seguras por regra da sessao mais larga que o aval (lancador sem rc), trocada por processo vivo; conferencia repetida, nada apagado
+- 18:51 PETREA-CODEX-1212-0945: inteira de pouso de 416c4bc7e na pista (inteira_w14)
+- 18:54 colhido INTERVALO-PRE-ASSINALADO-CONTRATO medida_sombra/r.rc (18:52 rc=0): competencias 10, 11 e 12, 59.213 dias lidos, 0 sem leitura, controle com delta zero; a troca da fatia 1 muda 5 colabs em 5 dias (2, 2 e 1), nenhum em exportada nem guardada. Abaixo de 10 e sem exportada errada = saida simples pela ENTRADA-DE-OBRA, sem construtor
+- 18:54 colhido AVISO-ABONO-EM-DIA-TRABALHADO custo_c11/r.rc (18:52 rc=0): 180 dias em 14,6 a 18,2 s na sombra, abaixo dos 30 s; falta a inteira_c11
+- 18:54 colhido LIMPEZA-3-ORIGEM-1212-2010 ato5/verif/r.rc (18:52 rc=0): 8 bloqueios; curados status ilegivel, indice perdido, inventario, reflog completo e parada no meio; nova conferencia logo antes de remover; submodulo improcedente (0 no repositorio). Prova ato5/prova.txt: patch restaura arquivos e indice iguais, versao anterior falha
 - 18:31 aval REGISTRO-LIMPO-1812-1830 recebido (PROMPTS, CORTES, BACKLOG REGISTRO-LIMPO): substitui inteiro o REGISTRO-LIMPO-1812-1825 e acrescenta a FONTE UNICA; literal em logs/AVAIS-1812/registro_limpo_1812_1830.txt
 - 18:31 colhido REGISTRO-LIMPO-1812-1825 r.rc (18:29 rc=0): conferencia VERMELHA, aval ja substituido; as divergencias entram no plano do 1830: teto de 300 caracteres no estado (L-109) e prova individual de cada um dos 26 (L-118; TELA-55 consta como nao curada)
 - 18:31 DESPACHO REGISTRO-LIMPO-1812-1830: conferencia do aval, peneira e fonte unica -> Codex | script do arquivo -> Codex | ensaio e gravacao no BACKLOG -> sessao
@@ -13366,6 +13378,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 18:53:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c305a60f1c (5004 car., na trilha privada)
 
 **18/12 18:31:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b82d2be45d (959 car., na trilha privada)
 

@@ -1,7 +1,101 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 18:37** · publicado em **18/12/2026 18:37** (UTC-3)
+> Ultima resposta processada: **18/12/2026 18:52** · publicado em **18/12/2026 18:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 18:52 · sessao b9d6bb3dd985 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 8 | fila 5 | proximo: corrigir e reconferir a guarda antes de aplicar | onde: x_2_ato5.py:19
+
+**O x_2 literal falha antes de remover qualquer copia.** Os oito bloqueios abaixo consideram os caminhos que ficariam acessiveis depois de corrigidos os erros de entrada. [x_2_ato5.py:19]
+
+### 1. Perda de dados e cobertura da guarda
+
+- **B1 — Falha de status permite apagar sem patch.** `sujeira()` devolve `None` quando Git falha. Na ultima consulta, `if sj` trata `None` como copia limpa e segue para `remove --force`. [x_2_ato5.py:108,232–240]
+- **B2 — Janela de corrida.** Uma alteracao rastreada, novo arquivo, commit ou processo pode surgir depois da conferencia e antes da remocao forcada. O `flock` protege somente contra participantes que respeitam esse mesmo lock. [x_2_ato5.py:214,221–240] [nao verificado]
+- **B3 — Perda de alteracao no indice.** Considere `git rm --cached arquivo`, mantendo o arquivo identico ao HEAD no disco. O indice temporario recebe novamente o caminho por `add -N`. O diff contra HEAD pode ficar vazio e o diff do indice real e descartado quando nao existe alteracao unstaged. Perde-se a exclusao staged. [x_2_ato5.py:145–150]
+- **B4 — Submodulos.** O patch do repositorio principal pode representar o gitlink sem guardar alteracoes internas do submodulo. O script nao faz resgate recursivo antes do `remove --force`. [x_2_ato5.py:107,126,146,240]
+- **B5 — Inventario incompleto.** Um link simbolico para diretorio dentro de diretorio ignorado pode aparecer em `ds` e nunca ser listado. Alem disso, `os.walk` pode omitir diretorios por erro de leitura. Arquivos novos `.pyc` dentro de `__pycache__` tambem sao excluidos da guarda. [x_2_ato5.py:113–118,138–142]
+
+A politica de perda deliberada funciona assim.
+
+| Arquivo | Guarda |
+|---|---|
+| Novo ate 5 MiB | Lista e tentativa de inclusao no diff. [x_2_ato5.py:135,145] |
+| Novo acima de 5 MiB | Nome e tamanho. [x_2_ato5.py:131–135] |
+| Ignorado comum | Nome e tamanho, sujeito a B5. [x_2_ato5.py:136–142] |
+| Cache autorizado | Excluido da guarda. [x_2_ato5.py:6,114] |
+
+O aval exige diff e lista dos novos. A perda deliberada dos respectivos conteudos acima do teto e dos ignorados comuns e compativel com essa guarda, desde que o inventario esteja completo. [x_1_aval.txt:1]
+
+### 2. Aplicabilidade do patch
+
+**F1 — Conferencia insuficiente.**
+
+- O corpo do patch e conferido com `git apply --check --cached` sobre um indice temporario carregado com HEAD. Isso verifica sua aplicabilidade naquele indice. [x_2_ato5.py:147–148]
+- O arquivo final com cabecalho e o patch do indice nao passam por essa mesma conferencia. Tambem nao ha comparacao entre a arvore resultante da aplicacao e o estado original. [x_2_ato5.py:146–150,235–237]
+- O `git apply` normalmente aceita comentarios anteriores ao primeiro diff. Um arquivo contendo somente cabecalho, porem, pode ser recusado por ausencia de diff. O comportamento na versao instalada e [nao verificado].
+
+### 3. Isolamento do indice
+
+`i1` recebe uma copia do indice real. `add -N` opera em `i1`, enquanto `read-tree` e `apply --check` operam em `i2`, mediante `GIT_INDEX_FILE`. Os comandos normais de conferencia usam `GIT_OPTIONAL_LOCKS=0`. Nao identifiquei escrita intencional no indice real nesse caminho. [x_2_ato5.py:7,121–125,143–149]
+
+As refs e os arquivos de guarda sao gravados antes da remocao. A localizacao destes depende de `AQUI`, calculado a partir da localizacao do script. A correspondencia com o diretorio exigido pelo aval e [nao verificado]. [x_2_ato5.py:5,151–158,226–240]
+
+### 4. Refs
+
+**B6 — Cobertura incompleta de commits.** [nao verificado]
+
+- HEAD e ORIG_HEAD sao considerados, juntamente com os SHAs devolvidos pelo reflog de HEAD. `merge-base --independent` elimina ancestrais redundantes, que permanecem alcancaveis pelas pontas preservadas. [x_2_ato5.py:91–104]
+- A leitura do reflog por `%H` nao garante capturar o SHA antigo da entrada mais antiga remanescente. Tambem nao enumera outros reflogs locais da worktree. [x_2_ato5.py:93–96]
+- Duas pontas independentes com os mesmos 12 caracteres iniciais recebem a mesma chave no dicionario. Uma sobrescreve a outra silenciosamente. [x_2_ato5.py:223–225]
+
+Os nomes adicionais sao irmaos da ref principal, evitando o conflito direto entre ela e seus sufixos. Contudo, nao existe validacao previa com `check-ref-format`, nem conferencia de conflitos de namespace para todas as refs. Uma falha de criacao interrompe a operacao, conforme B8. [x_2_ato5.py:190–191,223–231]
+
+A validade dos nomes concretos e [nao verificado].
+
+### 5. Excecoes do aval
+
+**B7 — Processo vivo e voo podem escapar.**
+
+- Processos ancestrais do limpador sao excluidos, mesmo que estejam dentro da copia. Falhas de leitura de `cmdline` tambem descartam o processo inteiro da verificacao. [x_2_ato5.py:26–30,38–41]
+- Construtor ou suite iniciado por outro mecanismo, sem nome da obra no `cmdline` ou ambiente, pode escapar. [x_2_ato5.py:71–90] [nao verificado]
+- Um lancador antigo, com mais de 24 horas, deixa de proteger a obra pelo criterio de ausencia de RC. Qualquer `*.rc` no mesmo diretorio tambem desativa esse criterio, ainda que pertença a outra execucao. [x_2_ato5.py:79–84]
+
+**F2 — Vetos excedentes.** Uma copia citada por lancador recente ja concluido, uma obra com lancador abandonado sem RC ou uma copia montada por conteiner parado pode ficar mesmo sem processo vivo ou suite em voo. [x_2_ato5.py:58–64,82–90] [nao verificado]
+
+Quais copias concretas cairiam nesses casos e [nao verificado].
+
+### 6. Erros, parada parcial e repeticao
+
+**F3 — Erros impeditivos de entrada.**
+
+- `[nome]=re.compile(...)` tenta desempacotar um objeto `re.Pattern`, causando `TypeError`. Alem disso, `[nome].match(...)` tenta chamar `match` em uma lista. [x_2_ato5.py:19,57]
+- `confere()` sobrescreve o parametro `v` com a saida de `rev-parse`. Depois entrega essa lista a `voo()`, que espera tres valores. No caminho normal, o `split('\n')` produz quatro elementos, causando `ValueError`. [x_2_ato5.py:87,174–186]
+
+**B8 — Parada parcial e retomada incompleta.** Depois dos reparos de entrada, permanecem caminhos de interrupcao durante o lote.
+
+- `docker inspect` com saida vazia ou invalida causa excecao em `json.loads`. [x_2_ato5.py:58,218]
+- `soltos()` pode devolver `None` na segunda consulta, causando `TypeError` na iteracao. A segunda consulta de sujeira durante a conferencia do patch tambem pode devolver `None` e causar excecao. [x_2_ato5.py:94–104,223–224,237–238]
+- Falha em criacao de ref, abertura do diretorio ou remocao pode interromper o lote depois de efeitos anteriores. [x_2_ato5.py:213,226–231,240–242]
+- A repeticao pula caminhos ausentes, inclusive quando ficou registro residual da worktree. A verificacao do registro tambem ignora o codigo de retorno de Git. [x_2_ato5.py:20–25,198,241]
+
+A repeticao reaproveita refs corretas e conserva patches anteriores divergentes mediante sufixos. Isso ajuda na retomada, mas nao recupera dados ja perdidos nem garante reconciliacao de uma remocao parcial. [x_2_ato5.py:151–158,227–242]
+
+**F4 — RELATO ausente.** O script imprime totais ao final. A gravacao da linha no RELATO exigida pelo aval e [nao verificado]. [x_2_ato5.py:245; x_1_aval.txt:1]
+
+### 7. Afrouxamento em relacao ao x_3
+
+**F5 — Guardas anteriores retiradas sem autorizacao expressa.**
+
+| Guarda anterior | Mudanca |
+|---|---|
+| Minimo de 10 copias e 1 GiB | Retirado. [x_3_ato4.py:120; x_2_ato5.py:208–209] |
+| Lote publicado integralmente elegivel | Agora pode sair apenas um subconjunto. [x_3_ato4.py:122; x_2_ato5.py:207–211] | [nao verificado]
+| Excecao de `__pycache__` limitada a ignorados | Estendida aos novos. [x_3_ato4.py:99–104; x_2_ato5.py:113–118] |
+| Remocao comum | Substituida por remocao forcada, perdendo a ultima barreira contra sujeira superveniente. [x_3_ato4.py:136; x_2_ato5.py:240] |
+
+O aval permite remover copias sujas desde que a guarda seja realizada antes de cada remocao. A autorizacao expressa para retirar o piso e a conferencia integral do lote e [nao verificado]. [x_1_aval.txt:1]
 
 ## 18/12 18:37 · sessao dd3d3cc269c1 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
 
@@ -3110,352 +3204,4 @@ def obra2118(agora):
 
 [truncado em 20000 de 28678 caracteres]
 
-## 18/12 18:01 · sessao 218e70e06b6f · PREVISTO-ZERADO-SEM-GUARDA · leitura · origem=Code
-
-RESUMO: bloqueia 5 | proximo: corrigir a ordem nas bordas compostas, estabilizar o cadastro e executar os REDs | onde: app/chamados/views_cobrar.py:218
-
-## 1. Auditoria por decisão do desenho
-
-As linhas das funções existentes referem-se à cópia disponível. As linhas identificadas como **x_1** referem-se à árvore resultante do diff fornecido. A identidade do HEAD, a aplicação efetiva do patch, os testes e o estado de produção estão [nao verificado]. [nao verificado]
-
-### Decisão 1 — Ordem das travas nas bordas
-
-**PARCIAL.** O novo helper adquire Empresas por PK, depois Colaboradores por PK, reconfirma o conjunto e as FKs e desfaz o savepoint quando precisa repetir a aquisição. `app/ponto/services/fechamento.py:2372` (x_1).
-
-Funções modificadas:
-
-- `app/chamados/services/fio.py:745` — `processar_post_fio`.
-- `app/chamados/services/materializacao.py:2367` — `travar_o_ato_do_plantio`.
-- `app/colaboradores/services/feriado_do_posto.py:298` — `aplicar_marca`.
-- `app/colaboradores/services/vinculo.py:53` — `_reler_dono_para_vinculo`.
-- `app/colaboradores/services/vinculo.py:199` — `executar_vinculo`.
-- `app/colaboradores/services/vinculo.py:478` — `trocar_calendario_de_folga`.
-- `app/colaboradores/services/vinculo.py:854` — `encerrar_vinculo`.
-- `app/colaboradores/services/vinculo.py:897` — `marcar_trabalha_em_feriado`.
-- `app/colaboradores/services/vinculo.py:1002` — `criar_trecho_retroativo`.
-- `app/colaboradores/services/vinculo.py:1012` — `corrigir_vinculo_retroativo`.
-- `app/colaboradores/services/vinculo.py:1140` — `ajustar_vinculo_pelo_sistema`.
-- `app/colaboradores/services/vinculo.py:1157` — `desfazer_ajuste_do_sistema`.
-- `app/escala/services/cadastro_tipo.py:143` — `salvar_tipo`.
-- `app/escala/views.py:611` — `aplicar_folga_calendario`.
-- `app/ferias/services.py:273` — `agendar_ferias_porta`.
-- `app/ferias/services.py:511` — `registrar_gozo_historico`.
-- `app/ferias/services.py:563` — `executar_agendamento`.
-- `app/ferias/services.py:661` — `cancelar_agendamento_dp`.
-- `app/ferias/services.py:679` — `executar_cancelamento_admin`.
-- `app/ferias/services.py:711` — `_trocar_janela`.
-- `app/ferias/services.py:765` — `aprovar_solicitacao`.
-- `app/ferias/services.py:881` — `excluir_periodo_aquisitivo`.
-- `app/ferias/services.py:957` — `alinhar_status_por_data`.
-- `app/ponto/services/ausencia.py:75` — `_travar_donos`.
-- `app/ponto/services/ausencia.py:88` — `_abrir_ato`.
-- `app/ponto/services/ausencia.py:320` — `criar_ausencia`.
-- `app/ponto/services/ausencia.py:1524` — `espelhar_ferias`.
-- `app/ponto/services/ausencia.py:1636` — `apagar_ausencias_de_ferias`.
-- `app/ponto/services/ausencia.py:1653` — `rejeitar_ausencias_de_ferias`.
-- `app/ponto/services/ausencia.py:1911` — `apagar_ausencias_em_ensaio`.
-- `app/ponto/services/justificativa.py:112` — `travar_origem_antes`.
-- `app/ponto/services/justificativa.py:117` — `_travar_origem_antes`.
-- `app/ponto/services/veredito_celula.py:249` — `resolver_horario`.
-- `app/ponto/services/veredito_celula.py:349` — `veredito_celula`.
-- `app/ponto/views.py:2566` — `lancar_ausencia`.
-- `app/ponto/services/fechamento.py:2372` (x_1) — `travar_colaboradores_do_evento`, nova.
-
-**Bloqueio 1 — bordas compostas ainda invertidas.** A validação inline pode levantar `EntregaNaoTravada` com `declara_falta`. Edição de férias, regularização de retorno e alteração de posto também conservam ordens incompatíveis com as novas aquisições. O detalhamento está no item 3. `app/chamados/views_cobrar.py:218`, `app/ferias/views.py:537`, `app/ponto/services/regularizacao.py:89`, `app/colaboradores/services/estrutura.py:77`.
-
-### Decisão 2 — Autoridade de cadastro
-
-**PARCIAL.** Edição e transferência intencionais passaram a adquirir as travas da origem e do destino. Saves completos sem intenção de mudar Empresa preservam a FK gravada. A tela e o Admin de Empresa passam pela mesma trava de entrega. `app/colaboradores/services/colaborador.py:152`, `app/colaboradores/views.py:1518` (x_1), `app/colaboradores/services/estrutura.py:18` (x_1).
-
-Funções modificadas:
-
-- `app/colaboradores/services/colaborador.py:152` — `salvar_inteiro`.
-- `app/colaboradores/services/colaborador.py:184` — `salvar_reativacao`.
-- `app/colaboradores/views.py:1352` — `editar_colaborador`.
-- `app/colaboradores/views.py:1490` — `transferir_posto`.
-- `app/colaboradores/services/estrutura.py:18` — `atualizar_empresa`.
-- `app/colaboradores/admin.py:21` (x_1) — `EmpresaAdmin.save_model`, nova.
-
-**Bloqueio 2 — autoridade relida incompletamente e conjunto instável.**
-
-- `transferir_posto` continua usando o Posto carregado antes da espera. A edição concorrente do Posto permite alterar sua Empresa, possibilitando gravar no Colaborador a Empresa anterior do destino. `app/colaboradores/views.py:899`, `app/colaboradores/views.py:1501`, `app/colaboradores/views.py:1518` (x_1).
-- `executar_vinculo` recebe o veredito calculado anteriormente, incluindo o piso dependente do corte e o vínculo existente. A nova trava relê o dono, mas o veredito continua sendo consumido da foto anterior. `app/colaboradores/services/vinculo.py:64`, `app/colaboradores/services/vinculo.py:129`, `app/colaboradores/services/vinculo.py:209` (x_1).
-- Wizard e aplicação de calendário podem reencontrar vínculos que entraram no universo depois da confirmação inicial. Uma nova Empresa ou PK inferior pode provocar recusa do helper. A aplicação de calendário também pode indexar um dono ausente do mapa. `app/escala/services/cadastro_tipo.py:342`, `app/escala/services/cadastro_tipo.py:369`, `app/escala/views.py:647` (x_1).
-
-### Decisão 3 — Guarda dos escritores mensais
-
-**PARCIAL.** Os dois invalidadores aplicam a guarda sob Empresa e Colaborador, antes de dependerem da existência do mensal. O previsto percorre todas as chaves cadastradas. O derivado conserva o savepoint por competência e encerra na primeira falha. A frota conserva agrupamento e pré-veto. `app/ponto/services/fechamento.py:2065` (x_1), `app/ponto/services/fechamento.py:2110` (x_1), `app/ponto/portas/celula.py:118` (x_1).
-
-Funções modificadas:
-
-- `app/ponto/services/fechamento.py:2019` — `invalidar_previsto`.
-- `app/ponto/services/fechamento.py:2028` — `invalidar_fechamento`.
-- `app/ponto/portas/celula.py:118` — `invalidar_mensal_da_frota`.
-- `app/escala/signals.py:138` — `_ec_invalida_previsto`, alteração da docstring.
-
-**Bloqueio 3 — regressão da sonda somente leitura.** A sonda existente executa `SET TRANSACTION READ ONLY` e chama `invalidar_mensal_da_frota(..., somente_leitura=True)`. O x_1 passa incondicionalmente pelo helper, chegando a `SELECT FOR NO KEY UPDATE` nessa transação. A sonda fica incompatível com o caminho de leitura do PostgreSQL. `app/scripts/medir_custo_frota_razao.py:44`, `app/scripts/medir_custo_frota_razao.py:55`, `app/ponto/portas/celula.py:127` (x_1), `app/folha/export.py:612`.
-
-A paridade da sonda precisa contemplar esse consumidor real. Sua execução está [nao verificado].
-
-### Decisão 4 — Portas administrativas e TXT
-
-**PARCIAL.** As cinco operações receberam veto. A aprovação automática do TXT delega ao lote protegido. Reabertura de período verifica a guarda antes do `save()`. A REGEN nominal conserva validação e escrita próprias. `app/ponto/services/fechamento.py:1637` (x_1), `app/ponto/services/fechamento.py:1852` (x_1), `app/folha/views.py:223` (x_1), `app/ponto/portas/regen_exportada.py:177`.
-
-Funções modificadas:
-
-- `app/ponto/services/fechamento.py:1637` (x_1) — `_recusar_mensal_guardado`, nova.
-- `app/ponto/services/fechamento.py:1642` (x_1) — `_mensais_livres_do_lote`, nova.
-- `app/ponto/services/fechamento.py:1633` — `aprovar_lote`.
-- `app/ponto/services/fechamento.py:1645` — `aprovar`.
-- `app/ponto/services/fechamento.py:1676` — `reabrir_lote`.
-- `app/ponto/services/fechamento.py:1681` — `reabrir`.
-- `app/ponto/services/fechamento.py:1771` — `trancar_periodo`.
-- `app/ponto/services/fechamento.py:1803` — `reabrir_periodo`.
-- `app/ponto/views.py:1280` — `aprovar_fechamento`.
-- `app/ponto/views.py:1406` — `reavaliar_vazios`.
-- `app/ponto/views.py:1457` — `reabrir_colaborador`.
-- `app/ponto/views.py:1484` — `aprovar_colaborador`.
-- `app/ponto/views.py:1543` — `reabrir_periodo`.
-- `app/folha/views.py:104` — `gerar_dominio_txt`.
-
-**Bloqueio 4 — disparo da tranca antes do commit.** A aprovação agora engloba `trancar_periodo` no atomic da view. Para competências grandes, `disparar_no_ato` inicia processo externo, que pode consultar a competência antes de a tranca estar visível no banco. `app/ponto/views.py:1403` (x_1), `app/ponto/services/fechamento.py:1836` (x_1), `app/chamados/services/competencia_trancada.py:305`, `app/chamados/services/competencia_trancada.py:326`.
-
-**Bloqueio 5 — teste preexistente incompatível com o patch.** O módulo simulado do teste sem banco fornece `invalidar_fechamento` e os leitores da guarda, mas não fornece `travar_colaboradores_do_evento`. A execução do novo `salvar_tipo` encontrará o import ausente antes de chegar às asserções originais. O arquivo ficou fora do diff. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:83`, `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:323`, `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:382`, `app/escala/services/cadastro_tipo.py:156` (x_1).
-
-Os outros arquivos de teste alterados são: [nao verificado]
-
-- `app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:403` — `test_c6b_mover_a_falta_aprovada_pula_a_competencia_do_meio`.
-- `app/ponto/tests/test_previsto_zerado_sem_guarda.py:1` (x_1) — arquivo novo, incluindo a classe `PrevistoZeradoSemGuardaTest`.
-
-## 2. Doze mutantes
-
-Cada bloco é independente, preparado sobre o contexto pós-x_1. Os nomes e as linhas dos testes referem-se ao novo arquivo de testes. A aplicação com `git apply` e os vermelhos efetivos estão [nao verificado]. [nao verificado]
-
-O mutante de aprovação em lote cobre também o sexto chamador, o TXT, porque ambos utilizam o mesmo escritor.
-
-### M01 — Previsto sem veto
-
-Deve cair `test_previsto_guarda_toda_chave_e_hash_09`. A linha guardada perde `previsto_em`. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:194`.
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2074,6 +2074,6 @@ def invalidar_previsto(colaborador_id):
-             if linhas.filter(mes=mes, ano=ano).exists() and empresas_com_competencia_guardada(
-                 mes, ano, empresa_ids=(colaborador.empresa_id,),
-             ):
--                linhas = linhas.exclude(mes=mes, ano=ano)
-+                pass
-         # auto_now não dispara em update.
-         return linhas.update(previsto_em=None, atualizado_em=timezone.now())
-```
-
-### M02 — Derivado sem veto
-
-Deve cair `test_derivado_guarda_e_sonda_tem_a_mesma_selecao`, já na contagem da sonda. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:204`.
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2120,7 +2120,7 @@ def invalidar_fechamento(colaborador, quando, *, motivo, ate=None, somente_leitura=False):
-                         if (mes, ano) in GUARDA_COMPETENCIA and linhas.exists() and empresas_com_competencia_guardada(
-                             mes, ano, empresa_ids=(colaborador.empresa_id,),
-                         ):
--                            continue
-+                            pass
-                         if somente_leitura:
-                             n += linhas.count()
-                         else:
-```
-
-### M03 — Aprovação individual sem veto
-
-Deve cair `test_post_aprovar_individual_recusa_guardada`, pela ausência da recusa e alteração da linha. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:765`.
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1680,7 +1680,6 @@ def aprovar(fechamento, *, por):
-     with transaction.atomic():
-         dono = travar_colaboradores_do_evento([fechamento.colaborador_id])[fechamento.colaborador_id]
--        _recusar_mensal_guardado(dono.empresa_id, fechamento.mes, fechamento.ano)
-         if competencia_entregue(dono.empresa_id, fechamento.mes, fechamento.ano):
-             fechamento.status = 'aprovado'
-             fechamento.aprovado_por = por
-             fechamento.aprovado_em = timezone.now()
-```
-
-### M04 — Aprovação em lote e reentrega sem veto
-
-Devem cair `test_post_aprovar_lote_misto_retorna_o_persistido` e `test_post_txt_reentrega_preserva_mensal_e_primeira_entrega_carimba`. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:820`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:943`.
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1662,6 +1662,7 @@ def aprovar_lote(qs, *, por, observacao=None, retornar_ids=False):
-     if observacao is not None:
-         campos['observacao'] = observacao
-     with transaction.atomic():
-         ids = _mensais_livres_do_lote(qs)
-+        ids = list(qs.order_by('pk').values_list('pk', flat=True))
-         n = qs.filter(pk__in=ids).update(**campos)
-     return ids if retornar_ids else n
-```
-
-### M05 — Reabertura individual sem veto
-
-Deve cair `test_post_reabrir_individual_recusa_guardada`. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:772`.
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1716,7 +1716,6 @@ def reabrir(fechamento):
-     with transaction.atomic():
-         dono = travar_colaboradores_do_evento([fechamento.colaborador_id])[fechamento.colaborador_id]
--        _recusar_mensal_guardado(dono.empresa_id, fechamento.mes, fechamento.ano)
-         fechamento.status = 'aberto'
-         fechamento.aprovado_por = None
-         fechamento.aprovado_em = None
-         fechamento.save(update_fields=['status', 'aprovado_por', 'aprovado_em'])
-```
-
-### M06 — Reabertura em lote sem veto
-
-Deve cair `test_post_reavaliar_vazios_preserva_guardada_e_relata_zero`. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:923`.
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1704,6 +1704,7 @@ def reabrir_lote(qs, *, retornar_ids=False):
-     from django.db import transaction
- 
-     with transaction.atomic():
-         ids = _mensais_livres_do_lote(qs)
-+        ids = list(qs.order_by('pk').values_list('pk', flat=True))
-         n = qs.filter(pk__in=ids).update(status='aberto', aprovado_por=None, aprovado_em=None)
-     return ids if retornar_ids else n
-```
-
-### M07 — Reabertura de período sem veto
-
-Deve cair `test_post_reabrir_periodo_recusa_antes_de_gravar_periodo`. A violação alcança também `PeriodoFechado`. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:780`.
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -1848,8 +1848,7 @@ def reabrir_periodo(periodo, *, por, motivo):
-         travar_colaboradores_do_evento(
-             lambda: Colaborador.objects.filter(empresa_id=periodo.empresa_id).values_list('pk', flat=True),
-             empresa_ids=(periodo.empresa_id,),
-         )
--        _recusar_mensal_guardado(periodo.empresa_id, periodo.mes, periodo.ano)
-         periodo.ativo = False
-         periodo.reaberto_por = por
-         periodo.reaberto_em = timezone.now()
-```
-
-### M08 — K6 anterior à espera
-
-Deve cair `test_escritor_previsto_consulta_k6_depois_da_entrega`. O escritor espera, mas conserva a decisão tomada antes do commit do TXT. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:251`.
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2067,13 +2067,16 @@ def invalidar_previsto(colaborador_id):
-     from django.db import transaction
-     from ponto.models import FechamentoMensal
- 
-+    guardadas = {
-+        (mes, ano) for mes, ano in GUARDA_COMPETENCIA
-+        if empresas_com_competencia_guardada(mes, ano, colaborador_ids=(colaborador_id,))
-+    }
-+
-     with transaction.atomic():
-         colaborador = travar_colaboradores_do_evento([colaborador_id])[colaborador_id]
-         linhas = FechamentoMensal.objects.filter(colaborador_id=colaborador_id, previsto_em__isnull=False)
-         for mes, ano in GUARDA_COMPETENCIA:
--            if linhas.filter(mes=mes, ano=ano).exists() and empresas_com_competencia_guardada(
--                mes, ano, empresa_ids=(colaborador.empresa_id,),
--            ):
-+            if (mes, ano) in guardadas and linhas.filter(mes=mes, ano=ano).exists():
-                 linhas = linhas.exclude(mes=mes, ano=ano)
-         # auto_now não dispara em update.
-         return linhas.update(previsto_em=None, atualizado_em=timezone.now())
-```
-
-### M09 — Derivado sem trava
-
-Deve cair `test_derivado_espera_empresa_livre`, pela ausência de espera observável. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:263`.
-
-```diff
-diff --git a/app/ponto/services/fechamento.py b/app/ponto/services/fechamento.py
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2105,10 +2105,11 @@ def invalidar_fechamento(colaborador, quando, *, motivo, ate=None, somente_leitura=False):
-     from django.db import transaction
-+    from colaboradores.models import Colaborador
-     from ponto.models import FechamentoMensal
- 
-     try:
-         with transaction.atomic():
--            colaborador = travar_colaboradores_do_evento([colaborador.pk])[colaborador.pk]
-+            colaborador = Colaborador.objects.select_related('empresa').get(pk=colaborador.pk)
-             comps = competencias_do_fato(colaborador, quando, ate)
-             n = 0
-             for mes, ano in comps:
-                 try:
-```
-
-### M10 — FK antiga regravada
-
-Deve cair `test_save_antigo_de_posto_preserva_fk_nova`. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:405`.
-
-```diff
-diff --git a/app/colaboradores/services/colaborador.py b/app/colaboradores/services/colaborador.py
---- a/app/colaboradores/services/colaborador.py
-+++ b/app/colaboradores/services/colaborador.py
-@@ -160,8 +160,6 @@ def salvar_inteiro(colab, operacao, *, empresa_intencional=False):
-         if empresa_intencional and colab.pk is not None:
-             from ponto.services.fechamento import travar_colaboradores_do_evento
-             travar_colaboradores_do_evento([colab.pk], empresa_ids=(colab.empresa_id,))
-         _guarda_da_linha(colab, colab.situacao)
--        if not empresa_intencional and colab.pk is not None:
--            colab.empresa_id = Colaborador.objects.values_list('empresa_id', flat=True).get(pk=colab.pk)
-         colab.save()
-     return colab
-```
-
-### M11 — Último TXT revogado aceito
-
-Deve cair `test_revogado_sem_substituta_libera_ambos_e_nao_ressuscita_antigo`, já no `assertFalse` de K6. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:213`.
-
-```diff
-diff --git a/app/folha/export.py b/app/folha/export.py
---- a/app/folha/export.py
-+++ b/app/folha/export.py
-@@ -700,7 +700,7 @@ def competencia_entregue(empresa_id, mes, ano, registro=False, *, exportacoes=None):
-     _vig = so_vigentes(anotar_vigencia(list(ExportacaoDominio.objects.filter(
-         empresa_id=tripla[0], mes=tripla[1], ano=tripla[2])))
-         if exportacoes is None else list(exportacoes))
--    vig = _vig[0] if _vig and _vig[0].invalidada_em is None else None
-+    vig = _vig[0] if _vig else None
-     if registro:
-         return vig
-     return vig is not None
-```
-
-### M12 — Savepoint por competência retirado
-
-Deve cair `test_controle_savepoint_derivado_preserva_competencia_anterior`. O erro SQL na segunda compe
-
-[truncado em 20000 de 29678 caracteres]
-
-_4454 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4455 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
