@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald -- (18/12 13:45) CLEAR-RAPIDO armado pelo contexto; jobs destacados seguem rodando, o passo de cada obra esta no PROXIMO.md dela
 DESENHO O317: lei=escritor unico pergunta=na fatia 1/2 so as batidas do mesmo ato respeitam a chave do mapa do ato e a lavra da celula fica para a fatia 2/2 app/ponto/portas/celula.py:1546, solta o merge? sim, so a arvore ddc1df810cc8007c919870f1d43ce198490358d3; se a main andar, juncao refeita, qualquer que seja o hash, com inteira verde -- aval O317-LAVRA-CELULA-1812-1100
 AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 78% antes, 78% depois; detalhe na secao Disco do ESTADO
 DESENHO DESLIGADO-PORTA-DO-CHAMADO: lei=juiz unico pergunta=as portas que abrem ou reabrem chamado e pergunta perguntam ao juiz unico esta_desligado sob a trava do colaborador e recusam para desligado app/chamados/services/trava_do_colaborador.py:103, solta o merge? sim, so a arvore 112ed910d30fb212c11669f77c62d5a7b6934fff; se a main andar, juncao refeita, qualquer que seja o hash, com inteira verde e opus final novo -- aval DESLIGADO-SOLTA-M2-1812-1115
@@ -10321,6 +10322,16 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
 - 13:41 PUXADA ESMERIL-DA-FABRICA -> vaga Codex: construtor do registro do job, fatia a, em /home/ronald/wt-codex-esmeril-da-fabrica-134112
+- 13:42 colhido ESMERIL-DA-FABRICA construtor_reg_a/r.rc (13:41 rc=2): o CENSO recusou antes do Codex, porque o aval RUNNER-ORQUESTRADOR-1812-1345 estava sem conferencia
+- 13:42 DESPACHO RUNNER-ORQUESTRADOR-1812-1345: conferencia do aval -> Codex verificador; recibo verde abre o construtor da fatia a pela propria cadeia (logs/avais/RUNNER-ORQUESTRADOR-1812-1345/lanca.sh)
+- 13:42 colhido O317 recorte_f5/r.rc: verde, RED mordeu; volta_f5 e verif_f5 em voo
+- 13:42 colhido FERIADO-BOTAO-FAIXA recorte_c2/r.rc: verde, RED mordeu; verif_c2 em voo
+- 13:42 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c71/r.rc (13:41 rc=0): bloqueia 4, fila 3 (L-084 nao conserva toda a main, julgamento do dia repetido, heranca entre dias, precedencia da ata)
+- 13:42 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_c71/r.rc (13:41 rc=3): nao rodou, verificador com bloqueio
+- 13:42 LACO INTERVALO-PRE-ASSINALADO-CONTRATO (PARADA 3 item c): mesmo arquivo do verificador anterior (app/ponto/motor_calculo_v2.py) e bloqueios 2 -> 4; DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: laco_c71 -> Codex leitura; sem construtor novo ate a decisao conferida
+- 13:44 colhido RUNNER-ORQUESTRADOR-1812-1345 r.rc (13:43 rc=0): conferencia verde, 0 perguntas de lei; construtor_reg_a da ESMERIL-DA-FABRICA aberto na vaga 1 as 13:43
+- 13:44 colhido MOTOR-1N-ALCANCE-E-DOBRA-1812-1320 r.rc (13:43 rc=0): conferencia verde, 0 perguntas de lei; criterio = turno_cruza_meia_noite no fecho de ponto/turnos.py:1453
+- 13:44 PUXADA MOTOR-LE-O-TURNO -> vaga 2: construtor da 1/N em /home/ronald/wt-codex-motor-le-o-turno-134436; base = main 8338ce24e (encaixe tecnico, PARADA 5: a conferencia devolve a main O68b, O95, vespera, absorcao e pos-passes da t9, que vai so como anexo); ponto/turnos.py tambem e tocado pela INTERVALO, em outro trecho e sem construtor aberto: quem pousar depois junta a main e refaz a cadeia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
