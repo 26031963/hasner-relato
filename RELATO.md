@@ -10103,6 +10103,13 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 10:45 superado MOTOR-LE-O-TURNO inteira_t11/r.rc (10:44 rc=3): nao rodou por recorte vermelho
 - 10:45 DESPACHO MOTOR-LE-O-TURNO t12 (so testes) -> Codex construtor | verificacao da producao da t11 em paralelo -> Codex verificador
 - 10:46 colhido MOTOR-LE-O-TURNO caso_t11/r.rc (10:45 rc=1): TypeError sem lugar; a sonda escondia o erro e lia linhas fixas do motor antigo. Causa [nao verificado]; refeita em caso_t11b com arquivo:linha, na fila da sombra atras do diff_t11
+- 10:48 colhido MOTOR-LE-O-TURNO construtor_t12/r.rc (10:48 rc=0): so as 3 simulacoes nos testes; commit b5d0db306 na copia; cadeia t12 lancada (recorte, volta, verificador, 46 mutantes, inteira)
+- 10:50 colhido INTERVALO-PRE-ASSINALADO-CONTRATO escopo_c65/r.rc (10:49 rc=0): D9 nao sai do escopo; 2 figuras a curar, col1023 cabe no aval 0900 item 2, 0 pergunta de lei; nao dispara LACO (preparo, nao verificador)
+- 10:50 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO c65: base c64 sobre t12 (b5d0db306, nao pousa) -> Codex construtor | sonda_d9 na fila da sombra
+- 10:51 colhido INTERVALO-PRE-ASSINALADO-CONTRATO escopo_c65/r.rc (10:49 rc=0): as 2 figuras D9 se curam, col1023 cabe no aval 0900 item 2, 0 pergunta de lei
+- 10:51 B3 INTERVALO-PRE-ASSINALADO-CONTRATO: recusou o commit de merge da c64 sobre a t12 numa copia (10:50); composicao desfeita, 1 construtor aberto na base errada parado aos 16 s; a volta segue com o delta em anexo, como na t11, e o merge para a main continua preso
+- 10:51 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO c65 (base t12 + delta c64) -> Codex construtor | sonda_d9 na fila da sombra
+- 10:51 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: a n9 espera a bateria volta_e3 e o pouso dela
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12829,6 +12836,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 10:50:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:968c12d9e0 (580 car., na trilha privada)
 
 **18/12 10:12:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:360357e09e (1549 car., na trilha privada)
 
