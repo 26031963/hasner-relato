@@ -10330,6 +10330,13 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 17:46 retomada pelo HANDOFF (clear_auto): nenhum PAREI ! CLEAR sem RESPONDIDA no topo; fila segue.
+- 17:46 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sonda_classes/r.rc (17:41 rc=0): universo completo na sombra, 59213 colab-dias, 0 nao lidos, comps 10, 11 e 12. Pausa noturna por duracao: 80, 86 e 87 colabs, 0 descontado e 59940, 62760 e 52800 min indenizados; L-084 com pausa: 34, 35 e 36 colabs; pausa em parte: 28, 42 e 42. Sao dias expostos, nao dias que mudam.
+- 17:46 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: reconferencia do aval INTERVALO-REFATORA-NO-JUIZ com a medida, o contrato inteiro e as tres perguntas da ENTRADA-DE-OBRA para a fatia 1 -> Codex verificador. Sem construtor ate ela voltar.
+- 17:46 colhido BO-ROTULO-TERCEIRO-VOCABULARIO construtor_f4f/r.rc (17:42 rc=0): o C19 manda no dono do dia, a folga nao definida vira aviso datado na A11 e a C15 sai. RED e197d33da e cura 23ec79f10 na copia; os 5 mutantes aplicam.
+- 17:46 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: recorte_f4f (controle, RED e 5 mutantes) e volta -> pista | verif_f4f -> Codex | inteira_f4f -> pista
+- 17:46 colhido ESTOQUE-PARADO-1812-1700 r.rc (17:41 rc=0): vermelho no contrato do aviso do wizard (na personalizada sob pai a base vem do POST, cadastro_tipo.py:166-172) e na espera da auditoria. O aval pede so o destino: o contrato sai deste texto e vai ao dossie da obra dona com os casos achados. Reconferencia no Codex.
+- 17:46 colhido MOTOR-LE-O-TURNO diff_n1e/r.rc (17:41 rc=em_curso): o DIFF ainda roda na sombra; o resultado sai em novo rc.
 - 13:41 PUXADA ESMERIL-DA-FABRICA -> vaga Codex: construtor do registro do job, fatia a, em /home/ronald/wt-codex-esmeril-da-fabrica-134112
 - 13:42 colhido ESMERIL-DA-FABRICA construtor_reg_a/r.rc (13:41 rc=2): o CENSO recusou antes do Codex, porque o aval RUNNER-ORQUESTRADOR-1812-1345 estava sem conferencia
 - 13:42 DESPACHO RUNNER-ORQUESTRADOR-1812-1345: conferencia do aval -> Codex verificador; recibo verde abre o construtor da fatia a pela propria cadeia (logs/avais/RUNNER-ORQUESTRADOR-1812-1345/lanca.sh)
