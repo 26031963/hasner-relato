@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:34** · publicado em **18/12/2026 17:34** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:35** · publicado em **18/12/2026 17:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:35 · sessao 18087bad7555 · - · - · origem=Ronald (tmux)
+
+Faixa 2778–2838, 31 obras. Recomendo 9 FEITAS, 6 ABSORVIDAS, 11 DIVIDAS (7 dinheiro), 3 MORTAS, 2 SEM PROVA.
+
+| BACKLOG linha | obra | balde | prova | dinheiro | passo-depois |
+|---:|---|---|---|---|---|
+| 2778 | CODEX-ALIVIA-3-ESMERIL | ABSORVIDA | ESMERIL-V2, BACKLOG.md:1932, plano revisto em 04/12 | — | sim |
+| 2780 | PLANTIO-SILENCIO-SEM-DIA | DIVIDA | chamados/services/disputa_emissao.py:452-457, api/views.py:742-747, api/views_core.py:730-735 descartam motivo sem dia, sem contador | sim | não |
+| 2782 | PWA-FILA-OFFLINE-400 | DIVIDA | static/pwa.js:166-173 apaga rejeitada e bater_ponto_v2.html:366-381 devolve 5xx sem enfileirar | sim | não |
+| 2783 | CXR-NA-FILA | FEITA | RELATO-ARQUIVO.md:47721, tabela devolvida | — | não |
+| 2786 | DIA-CONVOCADO-GERADA-T-EM-FERIADO | FEITA | BACKLOG.md:2786 registra medida dos 19 dias, tarefa de registro | — | não |
+| 2787 | TRABALHA-EM-FERIADO-SEM-TELA | ABSORVIDA | FERIADO-POR-POSTO, BACKLOG.md:2117, colaboradores/services/feriado_do_posto.py:367-371 | — | não |
+| 2788 | O10-B-FILA | DIVIDA | ponto/portas/celula.py:710-727, guarda da lavra antes da transação e trava | sim | não |
+| 2794 | BO-0511-G2-TRIAGEM | FEITA | RELATO-ARQUIVO.md:47703, tabela dos 46 | — | não |
+| 2798 | G1-PORTA | FEITA | RELATO-ARQUIVO.md:47692-47694, cinco casos e portas medidas | — | não |
+| 2799 | H12H06-B-FILA-OPUS | DIVIDA | ponto/services/efeito_ausencia.py:48,55, credito_parcial.py:30 e fechamento.py:931 replicam predicado; curador já delega a ausência.py:1929-1943 | sim | não |
+| 2801 | C20-O168 | FEITA | ponto/supra_juiz.py:777, ponto/services/cartorio.py:1341, BACKLOG.md:1618 registra fecho em 11/12 | — | sim |
+| 2807 | CODEX-FUNIL-28 | FEITA | RELATO-ARQUIVO.md:55325, entrega do funil | — | não |
+| 2809 | G3G4-DONO-MEDIDO | FEITA | BACKLOG.md:2809, tabela dos 19 | — | não |
+| 2810 | CODEX-RED-POR-EXEMPLO | FEITA | RELATO-ARQUIVO.md:55451-55453, cinco respostas devolvidas | — | não |
+| 2811 | F-346-FILA-OPUS | DIVIDA | ferias/views.py:744-754 sem trilha de remarcação; ferias/services.py:743-748 preserva confirmação anterior; corrida e ValidationError tratados | não | não |
+| 2812 | CODEX-PRE-CODIGO-DUPLO | FEITA | RELATO-ARQUIVO.md:55338-55344,55353-55354, três comparações | — | não |
+| 2815 | TOAST-B-SELO-FINO | ABSORVIDA | fila expressa de ESMERIL-V2, BACKLOG.md:1932,2815; residual em templates/core/_dialogo.html:69-72 e core/tests/test_toast_le_o_motivo.py:25-34 | — | não |
+| 2817 | SELOS-HOST-VERMELHOS-NO-MAIN | ABSORVIDA | SELOS-HOST-VERMELHOS-HEAD, BACKLOG.md:793, explicitamente os dois selos, e SELOS-DE-HOST-VERMELHOS-NO-MAIN, BACKLOG.md:1195, comboio 13/12 | — | sim |
+| 2818 | E4-8-FORA-VINCULO | DIVIDA | relatorios/furos.py:140-148 cobre todos os dias irregulares, sem filtro de vida do vínculo; alcance [nao verificado] | não | não |
+| 2819 | E4-8-COMP-ANTIGA | SEM PROVA | ponto/status_dia.py:294,316 fornece sem_certidao quando falta lavra. Sonda de leitura das competências 06–09 basta | — | não |
+| 2820 | E4-8-FORMA | DIVIDA | relatorios/furos.py:39-42 e ponto/services/lastro.py:120 têm homônimos; inteligencia/calculadores.py:65-72 conta categorias inline | não | não |
+| 2821 | E4-8-ROTULO-OK | DIVIDA | ponto/status_dia.py:31 ainda imprime todas as batidas previstas registradas; relatorios/furos.py:8 usa ok como nada a cobrar | não | não |
+| 2825 | OTIMIZA-2-WRAPPER-CODEX | MORTA | comboio original OTIMIZA-DUPLA encerrado em BACKLOG.md:2824, wrapper sob contrato posterior em BACKLOG.md:2045 | — | sim |
+| 2826 | O261-E-F3-DORMENTE | ABSORVIDA | BACKFILL-UNICO, BACKLOG.md:1101, F3-BECO-1-VOLTA-3 em :2802 e residual F3-BECO-2 em :2803 | — | sim |
+| 2828 | CONGELA-O-20 | MORTA | selo pedido para MAPA-20-DERIVADO, substituído por GRADE-MESTRA, BACKLOG.md:2712,2650 | — | não |
+| 2830 | FAIXA-NO-CADASTRO | DIVIDA | ponto/precedencia.py:52-79 mapa fixo; ponto/models.py:567-615 cadastro sem faixa | sim | não |
+| 2832 | LASTRO-FILA-PREVERIF-C11 | DIVIDA | escala/services/semana_do_posto.py:177-179 engole exceção retornando trabalho; ponto/management/commands/reconciliar_grade.py:117-121 pula grade falha | sim | não |
+| 2835 | O261-PAI-TERMINAL | MORTA | desenho explicitamente vedado chamados/models.py:432; residual BACKLOG.md:1033 | — | não |
+| 2836 | V3-E1 | SEM PROVA | RELATO-ARQUIVO.md:48356 registra arnês em raia externa e zero casos validados. Conferir ref, leis e testes; sonda de leitura do banco insuficiente | — | não | [nao verificado]
+| 2837 | O10-C | DIVIDA | ponto/portas/celula.py:813-842 porta sem chamada da UI, RELATO-ARQUIVO.md:47629 comprova lacuna e BACKLOG.md:2789 confirma permuta posterior ainda sem chamador | sim | não |
+| 2838 | OTIMIZA-1 | ABSORVIDA | SUITE-POR-IMPACTO, BACKLOG.md:1193, assume a mesma métrica, reaberta 04/12 pelo recibo ausente; bin/gerar_estado.py:304-305,379 publica leitor, bin/suite_impacto_estado.py:28-34 depende de recibos cujo produtor não aparece na cópia | — | sim |
+
+**Dívida dinheiro sim**
+
+- 2780: falta contabilizar e dar destino à pergunta de hora descartada sem dia de turno.
+- 2782: falta destino persistente para o 400 e retenção da batida online rejeitada por 5xx.
+- 2788: falta conferir a lavra sob a trava da escrita.
+- 2799: falta centralizar o predicado de crédito parcial pago.
+- 2830: falta cadastrar faixa de precedência e fazer leitor consumir cadastro.
+- 2832: falta tratamento explícito da falha de leitura de grade, sem fabricar trabalho nem abandonar a análise.
+- 2837: falta alcançar a porta de troca pela UI e tratar o lote histórico.
+
+**Dívida dinheiro não**
+
+- 2811: falta trilha da remarcação e revisão da confirmação preservada.
+- 2818: falta filtrar a cobrança de auditoria pela vida do vínculo.
+- 2820: falta eliminar a duplicidade nominal e a classificação inline.
+- 2821: falta ajustar o rótulo do estado ok e tratar a relavra.
 
 ## 18/12 17:34 · sessao e9c434c16c64 · - · - · origem=Ronald (tmux)
 
@@ -1017,21 +1072,4 @@ As autoridades declaradas estão em `app/core/juizes.py:750–768`. A coluna de 
 
 [truncado em 20000 de 41414 caracteres]
 
-## 18/12 17:20 · sessao bf4c02397cd1 · ORFAS-VOLTOU · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code certificar RED, suíte e mutante | onde: app/chamados/services/disputa_emissao.py:499
-
-**Cura implementada.**
-
-- Releitura condicionada ao retorno verdadeiro e trilha movida para o `else`, fora do atomic. (`app/chamados/services/disputa_emissao.py:498`, `:512`)
-- Os retornos falsos preservam os campos observados. O veto da cerca desfaz a costura antes de registrar a retenção. (`app/chamados/reconciliador.py:1981`, `:2015`, `:2027`)
-
-**RED-CERTO preparado.** O novo teste exerce a emissão real em competência entregue. Confere a retenção persistida e a trilha com `retorno=False`, `falhou=False`. (`app/chamados/tests/test_emissao_reata_orfa.py:172`)
-
-**Mutante:** tornar novamente incondicional o `p.refresh_from_db()` dentro do atomic. A falha injetada deverá desfazer a retenção e reprovar o teste na linha 222. [nao verificado] [nao verificado]
-
-Sintaxe Python validada nos dois arquivos. Suíte com banco, RED e mutante não executados conforme o brief. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/disputa_emissao.py:498, testemunha=app/chamados/reconciliador.py:2016, RED=app/chamados/tests/test_emissao_reata_orfa.py:172, quem-mais-le=app/chamados/tests/test_emissao_reata_orfa.py:72, juizes novos=0, padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12)
-
-_4401 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4402 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
