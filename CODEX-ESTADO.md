@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 15:13** · publicado em **18/12/2026 15:13** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:16** · publicado em **18/12/2026 15:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:16 · sessao 8346fa7a121c · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: colher a4 e atualizar o quadro com a prova | onde: x_4_PROXIMO.md:1 [nao verificado]
+
+**A. Referências conferidas.**
+
+- **276 turnos e 1,208 ponto de cota:** correspondem a 99 min, equivalentes a 167,27 turnos/h e 0,732 ponto/h. Comparar pela mesma janela. `fatia3b_contrato/r.md:51`, `app/docs/BACKLOG.md:2965`.
+- **341 e 166 min:** referências de perdas por ambiente em sete dias. O contrato do rc71 confere. `mapa_runner/r.md:67-68`, `bin/volta_intermediaria.sh:10-13`, `bin/suite.sh:377-391`.
+- **1.236 linhas X:** soma do inventário histórico. A cópia atual tem oito linhas adicionais no disjuntor. `mapa_runner/r.md:313`, `bin/disjuntor.py:4955`.
+- **42%:** 393 de 942 registros classificados com causa. O universo agregado de 987 permanece inconciliado. `mapa_runner/r.md:75`.
+
+As medidas originais de produção ficam [nao verificado]. Isso não muda o aval, pois x_2:2 as identifica corretamente como referências históricas.
+
+**B.** A execução cabe no escopo literal. O quadro contém as sete etapas e a última linha, com atualização manual e prova junto ao estado. Nenhum PROIBIDO é contrariado pelo plano. `x_1_aval.txt:2-4`, `x_2_texto_da_sessao.md:1-5`, `x_3_RUNNER.md:5-12`.
+
+**C.** Nenhuma oposição encontrada. Aplicam-se a leitura da autoridade, a medição na fonte, o escopo literal e a continuidade da fila. `app/docs/LEIS.md:60-62`, `CLAUDE.md:193-204`. A fatia pétrea permanece sujeita ao rito próprio. `CLAUDE.md:293-307`.
+
+**D.** PRONTO verificável por conferência do quadro a cada colheita. Para ✅, exigir efeito real medido e caminho da prova. Após o pouso da etapa 1, calcular o percentual pelas causas registradas no próprio registro do job, declarando janela e universo. `x_1_aval.txt:2-3`, `.claude/skills/raias-e-pouso/SKILL.md:67-72`. A execução efetiva dessa atualização permanece [nao verificado].
+
+perguntas de lei: 0
+
+## 18/12 15:15 · sessao 58b51744a81f · ORFAS-VOLTOU-REABRE-1812-1410 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a medicao de dono e lista do residual | onde: app/chamados/services/vigia_fio.py:252
+
+**A. Conferência**
+
+- BACKLOG.md:2247 confirma a obra. O universo do vigia confere com `reconciliador.py:1842–1863`.
+- Os 44 foram corretamente reinterpretados em x_2. `disputa_emissao.py:2223–2228`; `catalogo/motor.py:30–31`.
+- A correção de 353 para 269 respondidas, posteriormente 293, respeita L-130. `juizes.py:1783`; `LEIS.md:153`.
+- Os números de produção, inclusive 4.758, 215, 1.454, 964, 4 validadas, 209 e 99, são [nao verificado]. Os anexos sustentam a necessidade da obra.
+- **Divergência restante:** `dono_fora_do_fio` classifica residuais. Seu retorno vazio pode incluir dia publicado com dono ESTRUTURA. Portanto, as contagens de “nenhuma lista” e os quatro casos com suposto dono fora da lista carecem de prova. Conferir `dia_na_lista` e a tarefa com todas as perguntas do dia. `vigia_fio.py:252–278,662–711`. [nao verificado]
+- O PROXIMO consta em x_6. Sua existência no caminho declarado está [nao verificado].
+
+**B. Escopo**
+
+As quatro fatias cabem no aval, inclusive a instrumentação do nascimento, desde que reutilizem as autoridades existentes. `models.py:3455–3469`; `disputa_emissao.py:480–501`.
+
+O encaminhamento das 54 mudas depende do dono efetivamente reconhecido, conforme o próprio item 14 de x_2. `LEIS.md:124,151`.
+
+**C. Leis**
+
+L-030, L-051, L-099, L-129, L-130 e C7 são respeitadas pelo desenho. L-033 exige preservar a pergunta de intervalo aberta no mesmo pouso. A proteção da competência guardada permanece obrigatória. `LEIS.md:78,83,94,124,151,153,161`; `CORTES.md:448`. [nao verificado]
+
+**D. PRONTO**
+
+Verificável mediante:
+
+- RED do nascimento, preservando a batida, a ação exigível e C11. `models.py:3674–3685`; `tarefa_do_dia.py:347`; `cadastro_realidade.py:549`.
+- GET real das quatro perguntas e POST administrativo em teste. `views.py:904–924`; `fio.py:845–882`. `fio.py:405` é o leitor de disponibilidade. [nao verificado]
+- Remedição do mesmo universo do vigia e DIFF financeiro antes do pouso. `reconciliar_chamados.py:113–142`; `diff_frota.py:45`; `LEIS.md:159`. [nao verificado]
+
+perguntas de lei: 0 — para o plano conferido. A divergência restante é de medição, conforme CLAUDE.md:196–204.
 
 ## 18/12 15:13 · sessao f25bc1c396a8 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1200,340 +1254,4 @@ As demais asserções se sustentam pela leitura.
 
 Execução pós-correção [nao verificado].
 
-## 18/12 14:31 · sessao cf693d22d3a9 · ORFAS-VOLTOU · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a classificação das respostas e explicitar o dono do residual | onde: app/chamados/juizes.py:1783
-
-**A. Conferência**
-
-- BACKLOG.md:2247 identifica corretamente a obra. O universo da sonda corresponde ao vigia, inclusive à ausência de predicado seco para o reate. `app/chamados/reconciliador.py:1842–1863`
-- Os 44 foram corretamente ressalvados por x_2. A função devolve vazio para pai inexistente, resolvido ou fechado. `app/chamados/services/disputa_emissao.py:2223–2228`
-- **Divergência restante:** x_2 chama de respondidas as 353 perguntas agrupadas pelo instante. L-130 exige também texto não vazio. `app/docs/LEIS.md:153`, `app/chamados/juizes.py:1783–1792`
-- Todos os números, horários e IDs de produção estão [nao verificado]. Isso não impede a reabertura, mas impede certificar a classificação do passivo.
-
-**B. Escopo**
-
-F1–F4 cabem no aval, preservadas as conversas legítimas, as portas existentes e a validação humana. A brecha do nascimento está confirmada. `app/chamados/tests/test_b2_data_conversa.py:14–24`, `app/chamados/services/disputa_emissao.py:466–501`
-
-O PROXIMO.md continua sendo entrega obrigatória pelo aval. O contrato_f1 está [nao verificado].
-
-**C. Lei viva**
-
-F3 precisa respeitar L-099 e L-129. CADASTRO e BATIDA vão ao admin, ESTRUTURA pertence ao sistema e resposta exigível e alcançável pertence ao colaborador. A entrega indiscriminada do residual contrariaria essas leis. `app/docs/LEIS.md:124,151`
-
-O fecho conjunto deve preservar C7, a batida de chão e o histórico protegido. `app/chamados/models.py:2137–2146`, `app/docs/LEIS.md:78,94`
-
-**D. PRONTO verificável**
-
-- RED do nascimento, incluindo destino ausente ou ambíguo e preservação da ação exigível. `app/chamados/tests/test_emissao_reata_orfa.py:51–109`
-- Quatro respostas alcançáveis pela tela e pelo POST existente. `app/chamados/views.py:516–535`
-- Ausência de novos nascimentos órfãos e queda do mesmo contador do vigia. `app/chamados/management/commands/reconciliar_chamados.py:113–114`
-- DIFF financeiro antes do pouso, preservadas as guardas de exportação. `app/ponto/services/diff_frota.py:45–85`, `app/docs/LEIS.md:144,159–160`
-
-Execução e resultados dos testes [nao verificado]. [nao verificado]
-
-**perguntas de lei: 0**
-
-## 18/12 14:30 · sessao df6b8100ce2d · BO-ROTULO-TERCEIRO-VOCABULARIO · leitura · origem=Code
-
-RESUMO: achado | proximo: unificar a publicação do dono cadastral por dia e garantir sua entrada na lista do admin | onde: app/folha/retrato_folha.py:1213
-
-## 1. Tela e origem da divergência
-
-A tela identificada é a **gaveta do colaborador aberta pelo Retrato da Folha**, no bloco **O que fazer · folha**. Os textos literais do relato não foram localizados, mas os geradores encontrados reproduzem a contradição descrita. `app/folha/urls.py:31`, `app/colaboradores/urls.py:48`, `app/templates/folha/_retrato_o_que_fazer.html:27-48`
-
-### Caminho do detalhe
-
-| Passo | Sítio |
-|---|---|
-| Seleciona os dias retidos por `espelho_indefinida` | `app/folha/retrato_folha.py:1189-1198` |
-| Carrega o vínculo correspondente à data | `app/folha/retrato_folha.py:1200-1205` |
-| Consulta `defeito_folga_nao_definida` | `app/folha/retrato_folha.py:1206-1212` |
-| Consulta `dono_da_divergencia`, que devolve `CADASTRO` | `app/folha/retrato_folha.py:1213-1215` |
-| Gera a frase sobre cadastro de folga pendente e Plano de Folgas | `app/folha/retrato_folha.py:1216-1220` |
-| Grava o aviso dentro da linha do Retrato | `app/folha/retrato_folha.py:1263`, `app/folha/retrato_folha.py:1310-1311` |
-| Acrescenta o aviso ao rótulo da data na gaveta | `app/folha/retrato_folha.py:1057-1060` |
-| Exibe data e rótulo | `app/templates/folha/_retrato_o_que_fazer.html:92-96` |
-
-### Caminho do resumo
-
-| Passo | Sítio |
-|---|---|
-| Obtém os dias que retêm o colaborador | `app/folha/fora_da_folha.py:129-165` |
-| Consulta a tarefa do dia e sua porta | `app/folha/fora_da_folha.py:70-77` |
-| Decide o fio operacional, incluindo responder, validar e decidir | `app/chamados/services/tarefa_do_dia.py:811-877` |
-| Publica fio, dono e ação por data | `app/folha/portas_retencao.py:328-352` |
-| Agrega os fios dos dias no grupo da pessoa | `app/folha/fora_da_folha.py:98-116`, `app/folha/fora_da_folha.py:253-274` |
-| Grava o fio agregado na chave `dono` | `app/folha/retrato_folha.py:1276-1299` |
-| Converte o fio gravado em responsável da interface | `app/folha/retrato_folha.py:477-490`, `app/folha/retrato_folha.py:509-537` |
-| Produz **Depende de** e **O que destrava** | `app/folha/retrato_folha.py:1104-1139` |
-| Exibe o resumo na gaveta | `app/templates/folha/_retrato_o_que_fazer.html:33-41` |
-
-O texto equivalente a mandar validar no chamado tem duas origens possíveis.
-
-- A frase `o colaborador responder a pergunta; depois o admin valida`, em `app/folha/fora_da_folha.py:50`.
-- O botão **Validar no fio**, em `app/chamados/services/tarefa_do_dia.py:917-923`.
-
-**O defeito está comprovado no código.** O aviso cadastral é acrescentado depois de produzidos o dono e as ações do Retrato, sem reconciliar essas respostas. `app/folha/retrato_folha.py:1057-1060,1261-1263,1276-1299,1310-1311`
-
-Há inclusive um [teste de coexistência:140](/home/ronald/codex_ws/8338ce24e2c14ab2e3f58f189c28b35baa405b70/app/folha/tests/test_bo_deise_destrava.py:140) que verifica o fio `colab` junto ao aviso cadastral e aceita a frase que manda o colaborador responder.
-
-A ocorrência específica em 13/12/2026 e 16/12/2026 permanece [nao verificado].
-
-## 2. Autoridade registrada
-
-| Pergunta | Autoridade |
-|---|---|
-| De quem é a divergência do dia, pela L-099? | `dono_da_divergencia`, em `app/ponto/management/commands/e6_oraculo.py:53-110` |
-| Quais ações estão exigíveis, de quem e por qual porta? | C19, `tarefa_do_dia`, registrado em `app/docs/JUIZES.md:86-101`, `app/core/juizes.py:152-158,313` |
-| Qual o destino de CADASTRO e BATIDA? | Lista do admin, conforme `app/docs/LEIS.md:124` e `app/docs/CORTES.md:648` |
-
-A regra da L-099 é inequívoca para esta classe. **Folga não definida implica CADASTRO, inclusive quando há batidas ímpares.** Essa condição tem precedência no próprio juiz. `app/ponto/management/commands/e6_oraculo.py:77-83,98-110`
-
-O C19 também tem contrato explícito. Uma resposta efetivamente devida e alcançável no app dá o fio ao colaborador, conforme L-129. `app/docs/LEIS.md:151`, `app/docs/CORTES.md:539,567`
-
-**O resumo não consulta o dono da divergência da L-099.** Ele consulta o C19. O detalhe consulta a L-099 especificamente para o aviso de folga. `app/folha/fora_da_folha.py:70-95`, `app/folha/retrato_folha.py:1213-1218`
-
-A obra `JUIZ-DE-DONO-DO-DIA` já registra a questão geral de encaminhamento dos dias de perguntas pela L-099. Para a classe de folga indefinida, a autoridade necessária existe e já possui leitores de produção. `app/docs/BACKLOG.md:1239`, `app/docs/CORTES.md:648`, `app/escala/services/cadastro_realidade.py:592-598`
-
-## 3. Tabela dos estados
-
-O aviso cadastral exige dia retido como `espelho_indefinida`, vínculo encontrado e defeito de folga confirmado. A vida da pergunta, o chamado aberto e a existência de resposta ficam fora desse predicado. `app/folha/retrato_folha.py:1189-1221`
-
-Considerando um dia retido, os estados possíveis são:
-
-| Célula indefinida | Defeito de folga | Pergunta viva | Chamado/porta | Resposta | Detalhe | Publicação diária atual |
-|---|---|---|---|---|---|---|
-| Não | Sim | Qualquer | Qualquer | Qualquer | Sem aviso desta classe | C19 |
-| Sim | Não | Qualquer | Qualquer | Qualquer | Sem aviso desta classe | C19 |
-| Sim | Sim | Sim | Ação alcançável no app | Não | CADASTRO | **Colab** |
-| Sim | Sim | Sim | Validação alcançável na Central | Sim | CADASTRO | **Admin / Validar no fio** |
-| Sim | Sim | Sim | Sem âncora ou âncora terminal, sem porta | Sim | CADASTRO | Sem ação disponível ou ação direta do DP, conforme o C19 |
-| Sim | Sim | Não | Chamado residual com verbo `decidir` | — | CADASTRO | **Admin / Decidir no fio** |
-| Sim | Sim | Não | Sem rota anterior, ação cadastral ofertada | — | CADASTRO | Admin / Plano de Folgas |
-| Sim | Sim | Qualquer | Leitura inconclusiva, sem ação alcançável | Qualquer | CADASTRO | Sem leitura ou sem ação disponível |
-
-Fontes da tabela: `app/folha/retrato_folha.py:1189-1221`, `app/chamados/services/tarefa_do_dia.py:150-205,775-785,811-877`, `app/folha/portas_retencao.py:14-30,112-131`
-
-Há três agravantes:
-
-- `aberto` sozinho é insuficiente para determinar o responsável. O C19 verifica a ação exigível, a disponibilidade da porta e a participação na fila. `app/chamados/services/tarefa_do_dia.py:800-850`
-- O resumo é agregado por pessoa. Um dia com fio `colab` pode influenciar o responsável apresentado para toda a linha, incluindo outros dias de cadastro. `app/folha/fora_da_folha.py:98-116`
-- O resumo lê o fio da foto gravada, enquanto os destinos dos botões podem ser consultados novamente no instante de abertura da gaveta. Isso permite divergência adicional por atualização temporal. `app/folha/retrato_folha.py:477-490,1041-1056`, `app/folha/portas_retencao.py:281-305`
-
-## 4. Censo dos leitores
-
-### Leitores da autoridade L-099
-
-| Leitor | Fonte |
-|---|---|
-| Aviso cadastral do Retrato | `app/folha/retrato_folha.py:1213-1218` |
-| Cadastro x Realidade, C5/C9/C10/C11/C12/C14 | `app/escala/services/cadastro_realidade.py:1198-1267` |
-| Lista do teto do dia | `app/ponto/services/teto_na_lista.py:19,103-106` |
-| Lista das divergências publicadas pelo motor | `app/ponto/services/cxr_na_lista.py:17,135-138` |
-| Censo da fase 12x36 | `app/ponto/management/commands/censo_fase_12x36.py:284-313` |
-| Previsto cego | `app/escala/services/previsto_cego.py:121,155` |
-| Pautas dos discordantes | `app/ponto/management/commands/pautas_discordantes.py:70-102` |
-| Listagem de férias com batida | `app/ferias/management/commands/listar_ferias_com_batida.py:2-22` |
-| Vigia que consulta a mesa do admin | `app/chamados/services/vigia_fio.py:197-221` |
-
-### Leitores do C19
-
-| Leitor | Fonte |
-|---|---|
-| `fora_da_folha` e `o_que_segura` | `app/folha/fora_da_folha.py:70-95,307-353` |
-| Retrato, dono, LED, filtros e pílulas | `app/folha/retrato_folha.py:509-537,560-576,632-634,948-956` |
-| PDF e Raio-X do Retrato | `app/folha/views_retrato.py:425-461,529-550` |
-| Destinos por data na gaveta | `app/folha/portas_retencao.py:281-305` |
-| Calendário, ação de resolver dia | `app/colaboradores/services/calendario.py:141-164` |
-| API das perguntas, campo `aguarda_admin` | `app/api/views.py:2506-2533` |
-| Vigia de alcance e fio | `app/chamados/services/vigia_fio.py:310,391,545,644` |
-| Furo sem canal | `app/chamados/services/furo_sem_canal.py:51,90-98` |
-| Beco C11 da lista admin | `app/escala/services/cadastro_realidade.py:527,558` |
-| Pauta dos dias sem fio | `app/ponto/services/pautas_dos_discordantes.py:46-55` |
-
-### Leitores com critérios próprios ou de outras autoridades
-
-Estes pontos precisam entrar na análise de impacto da cura, especialmente quando apresentam uma ação sobre o mesmo dia.
-
-| Leitor | Autoridade ou regra atual |
-|---|---|
-| Central de Atendimento e pílulas | Natureza e partição dos chamados por verbo. `app/chamados/services/painel.py:229-230,382-384`, `app/chamados/catalogo/natureza.py:41-75` |
-| Modal do fio e desenlace | Estado da pergunta, lastro e pendência administrativa. `app/chamados/services/fio.py:98-147,560-572`, `app/chamados/services/desenlace.py:84-101` |
-| Pílula do titular | Leitura da pergunta e da oferta de formulário. `app/chamados/views.py:224-237`, `app/chamados/services/fio.py:226-251` |
-| Badge de chamados do admin | Contagem de validar e decidir. `app/core/management/commands/lavrar_badge_navbar.py:68-76` |
-| App, pendências, avisos e contadores | C6, resposta e disputa aberta. `app/chamados/services/pergunta_no_app.py:45-78,107-152` |
-| API de chamados do app | Estado do chamado e permissão de resposta por `ENCERRADOS`. `app/api/views.py:1114-1154` |
-| API `/me` e dashboard do colaborador | Contagem das perguntas do app. `app/api/views.py:322-326,366-367`, `app/api/views_core.py:307-311,351-352`, `app/core/views.py:248-251` |
-| Ficha do colaborador | Mapeamento de responsáveis e próximas ações pelos verbos. `app/colaboradores/services/ficha.py:153-196` |
-| API mensageria, pendências e validação | Fila por verbo e respostas a validar. `app/api/views_mensageria.py:403-436,537-565` |
-| API mensageria, dia do colaborador | Leitura de fatos, ata e perguntas daquele dia. `app/ponto/services/dia_do_colab.py:8-164` |
-| Fila por causa | Escada própria de causas, donos e ações. `app/chamados/services/fila_por_causa.py:92-112,214-292` |
-| API mensageria, cadastro pendente | Consulta de 6x1 ativo sem calendário, com recomendação de cadastrar folga. `app/api/views_mensageria.py:1221-1284` |
-| Relatório Pendências de Cadastro/Espelho | Receitas por classificação da escala. `app/relatorios/pendencias.py:10-33` |
-| Relatório de Furos | Detecção de LIMBO e recomendação cadastral. `app/relatorios/furos.py:70-118` |
-| Ranking Quem Cobrar | Classificação por furos e batidas no período. `app/escala/services/furos_diarios.py:258-287` |
-| Esmeril e respectivas pautas | Assinaturas A1–A11, incluindo LIMBO. `app/ponto/services/esmeril_espelho.py:14-27,96-101`, `app/ponto/services/pautas_do_esmeril.py:14-40` |
-| Gestão de HE | Autoridade própria sobre limite e decisão de HE. `app/ponto/services/gestao_he.py:32-40,360-361` |
-| Ausências | Estado documental e decisão do DP. `app/ponto/services/ausencia.py:998-1016` |
-| Cobrança efetiva | Perguntas pendentes no app e C6. `app/chamados/services/cobranca.py:47-48,225-242` |
-| Cobrança pela mensageria | Consumo da fila do servidor por verbo. `mensageria/nucleo/management/commands/cobrar.py:2-17,50` |
-
-Completude de leitores em clientes externos ao código disponível [nao verificado].
-
-## 5. O dia já entra na lista do admin?
-
-**Pode entrar, mas não existe garantia de que todo dia com o aviso de folga apareça individualmente na lista.** O aviso do Retrato e a assinatura C11 possuem condições distintas. `app/folha/retrato_folha.py:1189-1221`, `app/escala/services/cadastro_realidade.py:538-598`
-
-Para entrar pela C11, todas estas condições precisam valer:
-
-1. Empresa ativa, competência atual ou anterior ainda não entregue, com data até ontem. `app/escala/services/cadastro_realidade.py:612-641`
-2. Colaborador ativo, célula `indefinida` e protesto `PREVISTO_COM_DIA_INDEFINIDO`. `app/escala/services/cadastro_realidade.py:538-542`
-3. Pergunta viva e `porta_da_tarefa(...) is None`. `app/escala/services/cadastro_realidade.py:546-560`
-4. Alguma pergunta viva sob âncora terminal, ou todas as vivas sem âncora e respondidas. `app/escala/services/cadastro_realidade.py:575-585`
-5. Folga não definida no vínculo e mês civil daquele dia. `app/escala/services/cadastro_realidade.py:585`, `app/escala/models.py:1388-1397`
-
-A existência de uma porta `colab` ou `admin` no C19 já exclui o dia da C11. `app/escala/services/cadastro_realidade.py:558-560`
-
-O dia também pode aparecer por C12, caso o motor tenha publicado a divergência, ou por outra assinatura datada. A assinatura A11 indica LIMBO da pessoa de forma agregada. `app/escala/services/cadastro_realidade.py:129-134,1041-1047,1141-1147,1278-1300`
-
-O que retira o dia da C11:
-
-- Correção da folga no cadastro.
-- Mudança do veredito ou protesto da célula.
-- Extinção da pergunta viva.
-- Surgimento de porta alcançável.
-- Saída da janela de competência aberta.
-
-`app/escala/services/cadastro_realidade.py:538-585,612-641`
-
-A presença real de cada um dos dois dias relatados deve ser verificada com `dias_na_lista(lista(...))`, que identifica o dia individualmente. `app/escala/services/cadastro_realidade.py:1278-1300`
-
-## 6. Contrato de cura da classe
-
-### Sítios
-
-| Sítio | Contrato proposto |
-|---|---|
-| `app/folha/fora_da_folha.py:247-274` | Publicar o dono da divergência junto ao dia antes da agregação do resumo. |
-| `app/folha/portas_retencao.py:328-352` | A publicação de uma retenção cadastral deve carregar a ação cadastral correspondente. |
-| `app/folha/retrato_folha.py:1189-1221` | O aviso consume a mesma resposta diária que alimenta o resumo. |
-| `app/folha/retrato_folha.py:1027-1139` | Resumo, detalhe e botões leem a publicação coerente, respeitando permissões. |
-| `app/folha/retrato_folha.py:983-990` | Na união de linhas, impedir que o dono da primeira linha seja imputado aos dias das demais. |
-| `app/escala/services/cadastro_realidade.py:501-641,1278-1300` | Garantir a entrada datada dos dias CADASTRO desta classe pelo mecanismo existente da lista admin. |
-| `app/chamados/services/tarefa_do_dia.py:775-785,925-950` | Reutilizar a porta existente Plano de Folgas para o tratamento cadastral. |
-
-O contrato reaproveita `InsumosDoDono.dono`, `dono_da_divergencia`, a publicação diária do Retrato e a lista Cadastro x Realidade. `app/ponto/management/commands/e6_oraculo.py:113-125,182-195`, `app/folha/portas_retencao.py:328-352`, `app/escala/services/cadastro_realidade.py:1278-1300`
-
-A C11 também alimenta o procedimento de reatar perguntas a chamados LIMBO. Qualquer ampliação da cobertura precisa preservar o predicado específico desse procedimento. `app/escala/services/cadastro_realidade.py:596-607`, `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:51-54`
-
-### Casos RED exigidos
-
-| Caso | Resultado esperado |
-|---|---|
-| Indefinida, folga ausente, pergunta pendente no app | Pendência cadastral apresentada como CADASTRO/Admin nas duas partes e dia na lista admin. `app/docs/LEIS.md:124`, `app/folha/retrato_folha.py:1213-1218` |
-| Idem, com resposta aguardando validação | A ação indicada para corrigir a folga é Plano de Folgas. `app/folha/portas_retencao.py:14-30,53` |
-| Idem, sem chamado ou com chamado terminal | Encaminhamento cadastral continua disponível. `app/escala/services/cadastro_realidade.py:575-607` |
-| Folga ausente e quantidade ímpar de batidas | CADASTRO. `app/ponto/management/commands/e6_oraculo.py:98-110` |
-| Folga já cadastrada no mês do dia | Cessa o aviso desta classe. `app/folha/retrato_folha.py:1206-1212` |
-| Dois dias CADASTRO e um terceiro com resposta legítima devida | Cada data conserva seu próprio responsável, respeitando L-129. `app/docs/LEIS.md:151`, `app/folha/fora_da_folha.py:98-116` |
-| Vínculo trocado durante a competência | Plano de Folgas corresponde ao vínculo e mês civil históricos do dia. `app/folha/retrato_folha.py:1200-1210`, `app/escala/services/cadastro_realidade.py:799-804` |
-| Retrato antigo, várias linhas ou usuário sem acesso ao Plano de Folgas | Dono consistente e indisponibilidade da porta explicitada. `app/folha/retrato_folha.py:983-990,1041-1060` |
-| Competência exportada | Preservação do gravado, conforme L-092. `app/docs/LEIS.md:127` |
-
-### Dinheiro e cobrança
-
-- **Dinheiro:** a cura da publicação e do encaminhamento é de leitura. O juiz que determina retenção e entrada no TXT permanece sendo `classificar_export`. A igualdade financeira precisa ser aferida no DIFF da implementação. `app/folha/export.py:879-900`
-- **Cobrança:** existe impacto potencial se a implementação também retirar do app as perguntas atribuídas ao defeito cadastral. A cobrança efetiva consulta as perguntas pendentes. O corte que registrou essa questão é `app/docs/CORTES.md:503`, e a cobrança utiliza `app/chamados/services/cobranca.py:47-48,225-242`.
-
-Recomenda-se que a implementação comprove separadamente a divergência de apresentação e a existência de cobrança indevida, preservando o contrato das perguntas legítimas da L-129. `app/docs/LEIS.md:151`
-
-## 7. Sonda somente de leitura
-
-O script abaixo consulta a foto gravada que a gaveta lê, a derivação atual em memória, o C19, o dono da L-099 e a lista admin. Usa as funções reais de `app/folha/retrato_folha.py:992,1027,1079,1224`, `app/chamados/services/tarefa_do_dia.py:1264` e `app/escala/services/cadastro_realidade.py:1278`.
-
-Conta pares distintos `(colaborador_id, data)` com aviso CADASTRO e publicação diária incompatível com a ação cadastral. Também conta quando o resumo agregado atribui a pendência ao colaborador. Essas métricas preservam a distinção entre o dia e a agregação da pessoa. `app/folha/fora_da_folha.py:98-116`, `app/folha/portas_retencao.py:328-352`
-
-Mede tanto a competência 12/2026 quanto dezembro civil, pois o corte da competência depende da empresa. `app/ponto/janelas.py:20-44,66-76`
-
-**Como achar o ID:** pela matrícula interna, que possui restrição de unicidade. `app/colaboradores/models.py:302-305`
-
-```python
-from colaboradores.models import Colaborador
-
-matricula = int(input("Matrícula interna: "))
-print(list(
-    Colaborador.objects.filter(matricula_hasner=matricula)
-    .values_list("pk", flat=True)
-))
-```
-
-Para a sonda completa, cole o código no shell aberto com `python -B manage.py shell`. A transação PostgreSQL é configurada como somente leitura, de acordo com o backend de produção em `app/config/settings/prod.py:9-11`.
-
-```python
-from datetime import date
-from collections import defaultdict
-from types import SimpleNamespace
-from contextlib import redirect_stdout, redirect_stderr
-from io import StringIO
-import logging
-
-from django.contrib.auth import get_user_model
-from django.db import connection, transaction
-from django.utils import timezone
-
-from colaboradores.models import Colaborador
-from colaboradores.queries import empresas_visiveis
-from colaboradores.views import (
-    _pode_ver_retratos_na_gaveta,
-    _pode_abrir_porta_do_retrato,
-)
-from folha.models import RetratoFolha
-from folha.retrato_folha import (
-    linha_do_colab,
-    linhas_por_colab_do_retrato,
-    montar_linhas,
-    dono_da_linha,
-    portas_e_dias_da_linha,
-    o_que_fazer,
-)
-from folha.fora_da_folha import o_que_segura
-from chamados.services.tarefa_do_dia import (
-    tarefa_do_dia,
-    porta_da_tarefa,
-)
-from escala.services.cadastro_realidade import (
-    lista,
-    dias_na_lista,
-)
-from ponto.management.commands.e6_oraculo import InsumosDoDono
-from ponto.services.cxr_na_lista import cxr_lavrado
-from ponto.janelas import janela_atual
-
-
-# Preencher com os IDs reais.
-PARES = [
-    # (123, "2026-12-13"),
-    # (123, "2026-12-16"),
-]
-
-ADMIN_ID = int(input("ID do admin que abre a gaveta: "))
-
-INI = date(2026, 12, 1)
-FIM = date(2026, 12, 31)
-
-saida = []
-
-
-def emitir(*campos):
-    saida.append(campos)
-
-
-def publicacoes(linha, dia):
-    return [
-        p for p in linha.get("tarefas_retencao") or ()
-        if 
-
-[truncado em 20000 de 31040 caracteres]
-
-_4297 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4299 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
