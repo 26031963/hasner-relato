@@ -1,7 +1,654 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 18:30** · publicado em **18/12/2026 18:31** (UTC-3)
+> Ultima resposta processada: **18/12/2026 18:33** · publicado em **18/12/2026 18:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 18:33 · sessao f0f3bddc3580 · REGISTRO-LIMPO · leitura · origem=Code
+
+RESUMO: achado 3 | proximo: executar ensaio no repositorio vivo | onde: bin/hook_stop_fila1.py:174
+
+1. **Fechamento:** a marca `**FECHADA** ARQUIVADA` satisfaz o juiz canônico. Obras anteriormente fechadas ficam intactas, pois já receberam o veredito terminal do leitor. (`bin/hook_stop_fila1.py:66-67,174-176`)
+2. **Teto:** quando ultrapassar 300 caracteres, o script transfere o estado anterior integral para a descrição. A L-109 determina o teto, aplicado pelo escritor opcional. Nenhum selo de comprimento foi localizado. (`app/docs/LEIS.md:137`, `bin/backlog_estado.py:22,51-55`)
+3. **Donos:** existem vereditos ABSORVIDA que indicam apenas uma lei ou destinação administrativa. O script exige a identificação explícita da obra dona nesses casos. (`app/docs/BACKLOG.md:2167,2617,2652`)
+
+**Leitores afetados**
+
+| Leitor | Efeito |
+|---|---|
+| `bin/hook_stop_fila1.py:297-324,399-434` | Retira dos andáveis e das travas, inclui entre os que não andam. |
+| `bin/disjuntor.py:3273-3284,3888-3890` | Pode deixar de exigir censo da obra. |
+| `bin/rc_sem_colher.py:643-675` | Pode satisfazer dependências de outras obras. |
+| `bin/rc_sem_colher.py:718-726` | Pula obras fechadas ao selecionar cabeças das raias. |
+| `bin/handoff_sessao.sh:180-188,224-231,309-314` | Retira de avais pendentes, obras da raia do contrato 20 e travas. |
+| `bin/interrompidas_estado.py:105-135` | Considera a obra encerrada. Se o estado antigo for transferido à descrição, pode perder a classificação histórica de interrompida. |
+| `bin/gerar_estado.py:218-235` | Publica os contadores de interrompidas resultantes. |
+| `bin/gerar_backlog_topo.py:6,18-32` | Usa predicado próprio. Pode continuar exibindo uma arquivada entre as abertas. |
+| `bin/fabricante_alvo.py:255-280` | Estado contendo `livre` pode conservar elegibilidade mesmo com a marca terminal. |
+
+**Execução**
+
+O script espera o arquivo integral de 592 vereditos, com os totais fornecidos no anexo. A correspondência integral e os mtimes do vivo permanecem [nao verificado]. As pastas são identificadas pela convenção `logs/<OBRA>` e variantes de caixa. (`bin/rc_sem_colher.py:229-285`)
+
+Execute com o caminho do anexo como argumento. Acrescente `--aplicar` para gravar. A conferência de conteúdo e metadados ocorre imediatamente antes de `os.replace`. A sessão deve manter exclusividade de escrita durante esse intervalo, pois o escritor existente não utiliza trava compartilhada. (`bin/backlog_estado.py:59-60`)
+
+```python
+#!/usr/bin/env python3
+import argparse
+from collections import Counter, defaultdict, namedtuple
+import os
+from pathlib import Path
+import re
+import stat
+import sys
+import tempfile
+import time
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path.cwd() / "bin"))
+import hook_stop_fila1 as H
+
+
+BACKLOG = Path("app/docs/BACKLOG.md")
+LOGS = Path("logs")
+TETO = 300
+JANELA = 24 * 60 * 60
+ALVOS = {"FEITA", "ABSORVIDA", "MORTA", "SEM PROVA"}
+
+# Totais declarados no anexo x_1.
+ESPERADO = {
+    "FEITA": 178,
+    "ABSORVIDA": 110,
+    "MORTA": 33,
+    "SEM PROVA": 42,
+    "DIVIDA": 229,
+}
+
+CABECALHO = "## OBRAS PEDIDAS POR PROMPT (fora do registro por sitio)"
+FIM = "<!-- OBRAS:FIM -->"
+
+MARCA = " **FECHADA** ARQUIVADA 18/12 REGISTRO-LIMPO"
+TRANSFERE = " [ESTADO ANTERIOR INTEGRAL] "
+PONTEIRO = " Estado anterior integral na descricao. "
+
+# Referencias permitidas pelo formato do anexo raspado.
+FONTE = re.compile(
+    r"logs/AUDITA-REGISTROS/consolida/"
+    r"(?:x_[1-6]_cemiterio_l[1-6]\.md"
+    r"|x_7_semprova_s1\.md"
+    r"|x_8_semprova_s2\.md"
+    r"|x_9_sonda\.txt):[1-9][0-9]*"
+)
+
+Veredito = namedtuple(
+    "Veredito", "numero obra balde dinheiro fonte prova"
+)
+
+
+class Erro(ValueError):
+    pass
+
+
+# Donos literais das provas fornecidas no anexo.
+# A chave e o numero HISTORICO do veredito.
+# Nunca se usa essa chave para localizar uma linha no BACKLOG vivo.
+# O texto de cada dono ainda precisa constar na prova lida.
+DONOS_X1 = """
+1464 O271
+1511 PREVISTO-ZERADO-SEM-GUARDA; REGEN-09-PREVISTO-612-935
+1512 O50-DESLIGAR-ENCERRA-TUDO; O50-CELULA-APOS-DESLIGAMENTO
+1564 ATA-X-TURNO; ESCALA-NAO-DESCREVE
+1621 O167; O-OUTBOX; VARREDURA-VIRA-EVENTO-24-CRONS
+1660 FOLHA-ESTRATIFICA-1712-1845
+1730 PERGUNTA-RESPONDIDA-E-MARCO-ACESO
+1737 C5-FALTA-MAIOR-QUE-PREVISTO
+1741 CRON-NAO-CABE-SOMBRA-65-MIN
+1758 MOTOR-LE-O-TURNO
+1800 FURO-APURADO-FALSO-EM-20378-LINHAS
+1829 PERGUNTA-SEM-SELO
+1863 V3-BATERIA-DE-CASOS-PELA-REGRA
+1890 PAR-RELAMPAGO-A-LISTA-DO-ADMIN
+1945 SELOS-DE-HOST-VERMELHOS-NO-MAIN
+1958 REABRIR-PERGUNTA-A-PREMISSA
+1959 REABRIR-PERGUNTA-A-PREMISSA
+1973 V-FASE-DONO-AS-OF
+1983 MANHA-0511
+1986 ORDEM-VIVA-2811-1310
+1987 ORDEM-VIVA-2811-1320
+1988 ORDEM-VIVA-2811-1350
+1989 ORDEM-VIVA-2811-1355
+1990 ORDEM-VIVA-2811-1400
+1991 ORDEM-VIVA-2811-1405
+1992 ORDEM-VIVA-2811-1450
+2051 CODEX-FECHA-A-VOLTA-VIVA; COLHEITA-NUM-BASH
+2057 FAXINA-E-N4
+2063 ORDEM-POS-E4A2
+2107 LEI-H12H06-B-A
+2120 P4-SYNC-FERIADO; MAPA-TRAVAS
+2121 SUITE-OOM-ESTADOS-ANTES-2211-1025; WATCHDOG-NOS-LANCADORES [nao verificado]
+2122 SIMPLIFICA-V3-2211-1726
+2147 SELOS-DE-HOST-VERMELHOS-NO-MAIN; ATOMICIDADE-PORTA-NO-MAIN; ORFAOS-DOS-CENSOS-DE-HOST; GRADE-FONTE-EM-DADOS
+2154 E1-PREVISAO-24H
+2178 FERIADO-UM-JUIZ
+2183 BO-TRI-R6-6-CDV-D2-ROTULO
+2190 E4C-F1-B2b
+2191 E4C no modelo da F8
+2203 FERIADO-P4-MINIMO-V2-2211-1105
+2205 SIMPLIFICA-V2-2211-1202
+2206 SIMPLIFICA-V3-2211-1726
+2209 CLAUDE-MD-ENXUTO-2
+2222 E4C-F5-CONSTROI; E4C-F5-SILENCIO-ADMIN; E4D-PROJECAO-UM-ESCRITOR
+2228 RAIZ-DA-DISPUTA
+2232 VINCULO-LINHA-DO-TEMPO; VIGENCIA-SOBREPOSTA-COL515
+2233 E4D-PROJECAO-UM-ESCRITOR
+2237 GRADE-FONTE-EM-DADOS; INVENTARIO-PELA-REGRA
+2243 TIPO-NA-FONTE
+2245 RAZAO-DA-SOBRA
+2286 DIA-DA-BATIDA-JUIZ-UNICO; MOTOR-LE-O-TURNO
+2296 BO-[nome]-0611-V2
+2317 ORACULO-E6-43-DEFEITOS; MOTOR-LE-O-TURNO-DIA-DO-PAR
+2320 N4-CONTRATO-V2
+2323 E4D-CONTRATO-ROTA-B
+2326 CUSTO-DE-COORDENACAO
+2346 SELOS-DE-HOST-VERMELHOS-NO-MAIN; SELOS-DE-HOST-SALDO-M10
+2347 FAXINA-E-N4
+2362 E4C-F5-82-FALTA
+2365 DESLIGADO-PORTA-DO-CHAMADO
+2369 INVENTARIO-PELA-REGRA; INVENTARIO-GERADOR
+2404 INVENTARIO-PELA-REGRA
+2413 E4D-PROJECAO-UM-ESCRITOR; E4D-CONTRATO-ROTA-B
+2415 E4D-PROJECAO-UM-ESCRITOR
+2425 E4C-F5-INSTANTE
+2448 CUSTO-DE-COORDENACAO; PISTA3-NA-ESTEIRA; CRON-15-FIM-0512-1100
+2454 AGENTE-NO-MODELO-V5; CODEX-FAZ-TUDO-WRAPPER-2
+2457 E4D-PROJECAO-UM-ESCRITOR
+2458 E4D-PROJECAO-UM-ESCRITOR
+2459 E4D-PROJECAO-UM-ESCRITOR
+2460 E4D-PROJECAO-UM-ESCRITOR
+2489 ESPURIA-TELA-C11-FILA
+2502 E3-RESTO-R3; E4C-F1-NOVA-JUIZ-RESPONDIDA
+2521 APOSENTA-ORACULO-1112-1645
+2533 COMPETENCIA-PAGA-UM-JUIZ
+2543 SELOS-DE-HOST-VERMELHOS-NO-MAIN; ATOMICIDADE-PORTA-NO-MAIN; ORFAOS-DOS-CENSOS-DE-HOST
+2577 CLASSE-D/LU2-07
+2582 INTERMITENTE-CONVOCACAO-CADASTRO; O10-TROCA-DE-PLANTAO-ENTRA
+2616 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO
+2648 BUG-PAR-DO-INTERVALO-EM-DOIS-ATOS
+2653 E3-RESTO-R3-MATRIZ
+2658 E3-RESTO-R2
+2659 E3-POUSA-O-VERDE; E3-RESTO-R3 [nao verificado]
+2663 PISTA2-JA; ROTA-PISTA-PRIMEIRO; PISTA-CERTIFICA-POUSO [nao verificado]
+2670 UI-ANEXO-AUSENCIA; O30; O30-F3-CONSTRUIR; HJ-058
+2682 RAIZ-DA-DISPUTA
+2684 GRADE-MESTRA
+2685 GABARITO-FABLE-VIRA-SOMBRA
+2712 GRADE-MESTRA
+2740 F5-CONTRATO-V2
+2775 SELOS-HOST-VERMELHOS-HEAD; SELOS-DE-HOST-VERMELHOS-NO-MAIN
+2778 ESMERIL-V2
+2787 FERIADO-POR-POSTO
+2817 SELOS-HOST-VERMELHOS-HEAD; SELOS-DE-HOST-VERMELHOS-NO-MAIN
+2819 E4CAL-L1-P1
+2826 BACKFILL-UNICO
+2838 SUITE-POR-IMPACTO [nao verificado]
+2849 TIPO-ATA-12-CHAVES-A
+2859 EV-NA-BRECHA-1611; R1-SEM-DONO-2611
+2862 APOSENTA-ORACULO-1112-1645
+2866 O48; O252; O254; O257
+2867 PORTAO-FATURAMENTO-RESTO
+2870 MIUDOS-REABRE-O-ITEM-3
+"""
+
+
+def exige(condicao, mensagem):
+    if not condicao:
+        raise Erro(mensagem)
+
+
+def le_vereditos(caminho):
+    registros = []
+
+    for n, linha in enumerate(
+        caminho.read_text(encoding="utf-8").splitlines(), 1
+    ):
+        if not re.match(r"^\s*\d+\s*\|", linha):
+            continue
+
+        partes = linha.strip().split(" | ", 5)
+        exige(len(partes) == 6, f"x_1:{n}: formato invalido")
+
+        numero, obra, balde, dinheiro, fonte, prova = (
+            campo.strip() for campo in partes
+        )
+
+        exige(numero.isdecimal() and obra, f"x_1:{n}: ID invalido")
+        exige(balde in ESPERADO, f"x_1:{n}: balde invalido")
+
+        registros.append(
+            Veredito(int(numero), obra, balde, dinheiro, fonte, prova)
+        )
+
+    contagem = Counter(v.balde for v in registros)
+    print("BALDES X_1", dict(contagem))
+
+    exige(
+        contagem == Counter(ESPERADO),
+        f"Universo divergente. Esperado {ESPERADO}; lido {dict(contagem)}",
+    )
+    return registros
+
+
+def assinatura(st):
+    return (
+        st.st_dev, st.st_ino, st.st_size,
+        st.st_mtime_ns, st.st_ctime_ns,
+        st.st_mode, st.st_uid, st.st_gid,
+    )
+
+
+def foto():
+    antes = os.lstat(BACKLOG)
+    exige(stat.S_ISREG(antes.st_mode), "BACKLOG nao e arquivo regular")
+
+    with BACKLOG.open("rb") as arquivo:
+        aberto = os.fstat(arquivo.fileno())
+        bruto = arquivo.read()
+        depois = os.fstat(arquivo.fileno())
+
+    exige(
+        assinatura(antes)
+        == assinatura(aberto)
+        == assinatura(depois)
+        == assinatura(os.lstat(BACKLOG)),
+        "BACKLOG mudou durante a leitura",
+    )
+    return bruto, antes
+
+
+def indexa(linhas, inicio, fim):
+    indice = defaultdict(list)
+
+    for i in range(inicio, fim):
+        linha = linhas[i]
+        if not linha.startswith("|"):
+            continue
+
+        celulas = linha.split("|")
+        if len(celulas) < 2:
+            continue
+
+        oid = celulas[1].strip()
+        if oid in {"", "#", "id", "ID"}:
+            continue
+        if re.fullmatch(r":?-+:?", oid):
+            continue
+
+        indice[oid].append(i)
+
+    return indice
+
+
+def limites(linhas):
+    inicios = [
+        i for i, linha in enumerate(linhas)
+        if linha.rstrip("\r\n") == CABECALHO
+    ]
+    exige(len(inicios) == 1, "Secao OBRAS PEDIDAS ambigua ou ausente")
+    inicio = inicios[0]
+
+    fins = [
+        i for i in range(inicio + 1, len(linhas))
+        if linhas[i].rstrip("\r\n") == FIM
+    ]
+    exige(len(fins) == 1, "OBRAS:FIM ambiguo ou ausente")
+
+    return inicio + 1, fins[0]
+
+
+def candidatas(oid, indice):
+    if "[nome]" not in oid:
+        return list(indice.get(oid, []))
+
+    padrao = re.compile(
+        re.escape(oid).replace(re.escape("[nome]"), r".+?")
+    )
+    return [
+        i
+        for candidato, posicoes in indice.items()
+        if padrao.fullmatch(candidato)
+        for i in posicoes
+    ]
+
+
+def protegidas(texto):
+    # Formato do ponteiro e das raias:
+    # bin/rc_sem_colher.py:170,679-699,828-857.
+    topos = re.findall(
+        r"<!--\s*ORDEM-VIVA-TOPO:\s*([^\r\n]+?)\s*-->",
+        texto,
+    )
+    exige(len(topos) == 1, "ORDEM-VIVA-TOPO ambiguo ou ausente")
+    topo = topos[0].strip()
+
+    raias = re.findall(
+        r"<!--\s*RAIAS\s+([^:=;\n]+?)\s*:\s*(.*?)\s*-->",
+        texto,
+    )
+    atuais = [corpo for ordem, corpo in raias if ordem.strip() == topo]
+
+    exige(len(atuais) == 1, "RAIAS vigente ambigua ou ausente")
+
+    ids = {topo}
+    for parte in atuais[0].split(";"):
+        nome, separador, itens = parte.partition("=")
+        exige(separador and nome.strip(), "RAIAS malformada")
+        ids.update(item.strip() for item in itens.split(",") if item.strip())
+
+    return ids
+
+
+def erro_walk(exc):
+    raise exc
+
+
+def pasta_recente(pasta, limite):
+    # Confere diretorios e arquivos sem abrir o conteudo dos logs.
+    if pasta.stat().st_mtime >= limite:
+        return True
+
+    for raiz, dirs, arquivos in os.walk(
+        pasta, followlinks=False, onerror=erro_walk
+    ):
+        for nome in dirs + arquivos:
+            caminho = Path(raiz) / nome
+            if caminho.lstat().st_mtime >= limite:
+                return True
+            if caminho.is_symlink() and caminho.stat().st_mtime >= limite:
+                return True
+
+    return False
+
+
+def recentes(ids):
+    limite = time.time() - JANELA
+    por_nome = defaultdict(list)
+
+    # Convencao logs/<OBRA>: bin/rc_sem_colher.py:229-285.
+    with os.scandir(LOGS) as entradas:
+        for entrada in entradas:
+            if entrada.is_dir():
+                por_nome[entrada.name.casefold()].append(Path(entrada.path))
+
+    resultado = set()
+
+    for oid in ids:
+        for pasta in por_nome.get(oid.casefold(), ()):
+            if pasta_recente(pasta, limite):
+                resultado.add(oid)
+                break
+
+    return resultado
+
+
+def mapa_donos():
+    resultado = {}
+    for linha in DONOS_X1.strip().splitlines():
+        numero, nomes = linha.split(" ", 1)
+        resultado[int(numero)] = [
+            nome.strip() for nome in nomes.split(";")
+        ]
+    return resultado
+
+
+def le_donos_explicitos(argumentos):
+    # --dono NUMERO_HISTORICO=ID_DA_OBRA_DONA
+    resultado = {}
+
+    for argumento in argumentos:
+        numero, igual, nome = argumento.partition("=")
+        exige(igual and numero.isdecimal() and nome.strip(),
+              "Formato de --dono: NUMERO=ID")
+        exige(int(numero) not in resultado,
+              f"--dono repetido: {numero}")
+        resultado[int(numero)] = nome.strip()
+
+    return resultado
+
+
+def dono_do_veredito(v, donos, explicitos, indice_obras):
+    if v.numero in explicitos:
+        # Identificacao expressa pela sessao, com ID unico no bloco OBRAS.
+        dono = explicitos[v.numero]
+        exige(
+            len(indice_obras.get(dono, [])) == 1,
+            f"Dono explicito ausente ou repetido: {dono}",
+        )
+        return dono
+
+    nomes = donos.get(v.numero, [])
+
+    if nomes and all(
+        H._casa_id_inteiro(nome, v.prova) for nome in nomes
+    ):
+        return ", ".join(nomes)
+
+    # Aceita um dono literal quando a prova comeca
+    # inequivocamente por seu ID, imediatamente seguido da
+    # referencia a BACKLOG.md ou de uma separacao de campos.
+    encontrados = [
+        oid
+        for oid, posicoes in indice_obras.items()
+        if len(posicoes) == 1
+        and oid != v.obra
+        and re.match(
+            r"^`?" + re.escape(oid)
+            + r"`?\s*(?:,\s*`?(?:app/docs/)?BACKLOG\.md:|\s+\|\s+)",
+            v.prova,
+        )
+    ]
+
+    if len(encontrados) == 1:
+        return encontrados[0]
+
+    return None
+
+
+def monta_marca(v, dono):
+    exige(
+        FONTE.fullmatch(v.fonte) is not None,
+        f"Fonte curta fora do formato conhecido: {v.numero}",
+    )
+
+    marca = f"{MARCA} [{v.balde}]"
+
+    if v.balde == "ABSORVIDA":
+        exige(bool(dono), f"Dono ausente: {v.numero}")
+        marca += f" dono: {dono}"
+
+    if v.balde == "SEM PROVA":
+        marca += " so volta com caso real pela ENTRADA-DE-OBRA-1112-1620"
+
+    marca += f" prova: {v.fonte}. "
+
+    exige(
+        "|" not in marca and "\n" not in marca and "\r" not in marca,
+        f"Marca contem separador ou quebra: {v.numero}",
+    )
+    return marca
+
+
+def transforma(celulas, marca):
+    exige(len(celulas) >= 6, "Linha com celulas insuficientes")
+
+    novas = celulas.copy()
+    antigo = celulas[3]
+    moveu = len(marca + antigo) > TETO
+
+    if moveu:
+        novas[2] = celulas[2] + TRANSFERE + antigo
+        novas[3] = marca + PONTEIRO
+    else:
+        novas[3] = marca + antigo
+
+    exige(len(novas[3]) <= TETO, "A propria marca excede o teto")
+    return novas, moveu
+
+
+def confere(antes, depois, plano, reservadas, permitidas):
+    exige(len(antes) == len(depois), "Numero de linhas mudou")
+
+    for i, (velha, nova) in enumerate(zip(antes, depois)):
+        if i not in plano:
+            exige(velha == nova, f"Linha fora do alvo mudou: {i + 1}")
+            continue
+
+        v, marca, moveu = plano[i]
+        exige(v.balde in ALVOS, f"Balde indevido: {i + 1}")
+        exige(i in permitidas, f"Linha fora do universo: {i + 1}")
+        exige(i not in reservadas, f"Linha DIVIDA: {i + 1}")
+
+        a = velha.split("|")
+        b = nova.split("|")
+
+        exige(len(a) == len(b), f"Numero de celulas mudou: {i + 1}")
+
+        for j in range(len(a)):
+            if j not in {2, 3}:
+                exige(a[j] == b[j], f"Outra celula mudou: {i + 1}/{j}")
+
+        if moveu:
+            exige(
+                b[2] == a[2] + TRANSFERE + a[3]
+                and b[3] == marca + PONTEIRO,
+                f"Transferencia nao preservou texto: {i + 1}",
+            )
+        else:
+            exige(
+                b[2] == a[2] and b[3] == marca + a[3],
+                f"Estado anterior nao preservado: {i + 1}",
+            )
+
+        exige(len(b[3]) <= TETO, f"Teto excedido: {i + 1}")
+        exige(H._item_fechado(b), f"Juiz nao fechou: {i + 1}")
+
+    texto = "".join(depois)
+    exige(
+        texto.splitlines(keepends=True) == depois,
+        "A remontagem modificou a estrutura das linhas",
+    )
+    return texto.encode("utf-8")
+
+
+def grava(bruto, st, novo, ids):
+    temporario = None
+
+    try:
+        fd, nome = tempfile.mkstemp(
+            prefix=".BACKLOG.registro-limpo.",
+            dir=BACKLOG.parent,
+        )
+        temporario = Path(nome)
+
+        with os.fdopen(fd, "wb") as arquivo:
+            atual = os.fstat(arquivo.fileno())
+
+            if (atual.st_uid, atual.st_gid) != (st.st_uid, st.st_gid):
+                os.fchown(arquivo.fileno(), st.st_uid, st.st_gid)
+
+            os.fchmod(arquivo.fileno(), stat.S_IMODE(st.st_mode))
+            arquivo.write(novo)
+            arquivo.flush()
+            os.fsync(arquivo.fileno())
+
+        ativos = recentes(ids)
+        exige(
+            not ativos,
+            f"Obras com atividade superveniente em logs: {sorted(ativos)}",
+        )
+
+        # Ultima conferencia imediatamente antes da troca atomica.
+        atual, st_atual = foto()
+        exige(
+            atual == bruto and assinatura(st_atual) == assinatura(st),
+            "BACKLOG mudou desde a leitura; apply cancelado",
+        )
+
+        os.replace(temporario, BACKLOG)
+        temporario = None
+
+    finally:
+        if temporario is not None:
+            temporario.unlink()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("vereditos", type=Path)
+    parser.add_argument("--aplicar", action="store_true")
+    parser.add_argument("--dono", action="append", default=[])
+    args = parser.parse_args()
+
+    registros = le_vereditos(args.vereditos)
+    explicitos = le_donos_explicitos(args.dono)
+    donos = mapa_donos()
+
+    bruto, st = foto()
+    texto = bruto.decode("utf-8")
+    linhas = texto.splitlines(keepends=True)
+    novas = linhas.copy()
+
+    inicio, fim = limites(linhas)
+    indice = indexa(linhas, inicio, fim)
+
+    # O bloco canonico OBRAS comeca antes da secao alvo.
+    # Donos podem morar nessa parte anterior.
+    # app/docs/BACKLOG.md:722,817-841,1364,2968.
+    comecos = [
+        i for i, linha in enumerate(linhas)
+        if linha.rstrip("\r\n") == H.MARCA_OBRAS
+    ]
+    exige(len(comecos) == 1, "OBRAS:INICIO ambiguo ou ausente")
+    indice_obras = indexa(linhas, comecos[0] + 1, fim)
+
+    raias_e_topo = protegidas(texto)
+
+    # Resolve TODOS os vereditos, inclusive DIVIDA, para impedir
+    # colisao entre uma divida e um alvo raspado.
+    casas = [candidatas(v.obra, indice) for v in registros]
+    numeros = Counter(v.numero for v in registros)
+    ids_x1 = Counter(v.obra for v in registros)
+    referencias = Counter(i for lista in casas for i in lista)
+
+    reservadas = {
+        i
+        for v, lista in zip(registros, casas)
+        if v.balde == "DIVIDA"
+        for i in lista
+    }
+
+    casadas = []
+    ausentes = []
+    repetidas = []
+
+    for v, lista in zip(registros, casas):
+        if (
+            numeros[v.numero] > 1
+            or ids_x1[v.obra] > 1
+            or len(lista) > 1
+            or any(referencias[i] > 1 for i in lista)
+        ):
+            repetidas.append(
+                (v.numero, v.balde, v.obra, [i + 1 for i in lista])
+            )
+        elif not lista:
+            ausentes.append((v.numero, v.balde, v.obra))
+        else:
+            casadas.append((v, lista[0]))
+
+    alvos = [(v, i) for v, i in casadas if v.balde in ALVOS]
+    ids_alvo = {linhas[i].split("|")[1].strip() for v, i in alvos}
+    logs_ativos = recentes(ids_al
+
+[truncado em 20000 de 23535 caracteres]
 
 ## 18/12 18:30 · sessao 1379f56790ec · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
 
@@ -3547,31 +4194,4 @@ As três linhas são sondáveis pela cópia.
 
 Corpos das três funções e ressalvas sobre o guard SQL enviados ao agente principal. Execuções em produção [nao verificado].
 
-## 18/12 17:58 · sessao 60b7907a12be · - · - · origem=Ronald (tmux)
-
-- `_disputar` comprova espera pelo PID da conexão principal e pelo SQL de Empresa. Os limites de 10/18/20 segundos podem produzir falso vermelho sob carga. A conexão principal não recebe `statement_timeout`, e o `join` não encerra uma thread ainda viva. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:127–184` (x1).
-- As corridas do callback verificam apenas setembro intacto. O callback pode tomar a trava sem produzir efeito mensal e satisfazer os testes. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:524–555` (x1), `app/ponto/portas/celula.py:612–631` (base).
-- O teste sem banco permanece incompatível com os novos imports de `travar_colaboradores_do_evento`. O módulo simulado não fornece o símbolo. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:83–87`, `:323–382`, `app/escala/services/cadastro_tipo.py:156` (x1).
-- As fixtures do comando têm fundamento para gerar a rubrica 8069 pelo gravado. `app/folha/management/commands/regerar_txt_dominio.py:91`, `app/folha/export.py:830–847`, `:465–466`, `:1476–1477`. Execução [nao verificado].
-- O teste de reentrega deveria confirmar o novo registro e a trilha. Atualmente aceita a existência de entrega anterior junto ao HTTP 200. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:297–302`, `:943–955` (x1).
-
-Mutante da revogação, com contexto da base inalterada e teste alvo em `app/ponto/tests/test_previsto_zerado_sem_guarda.py:213` (x1):
-
-```diff
-diff --git a/app/folha/export.py b/app/folha/export.py
---- a/app/folha/export.py
-+++ b/app/folha/export.py
-@@ -700,7 +700,7 @@ def competencia_entregue(empresa_id, mes, ano, registro=False, *, exportacoes=None):
-     _vig = so_vigentes(anotar_vigencia(list(ExportacaoDominio.objects.filter(
-         empresa_id=tripla[0], mes=tripla[1], ano=tripla[2])))
-         if exportacoes is None else list(exportacoes))
--    vig = _vig[0] if _vig and _vig[0].invalidada_em is None else None
-+    vig = _vig[0] if _vig else None
-     if registro:
-         return vig
-     return vig is not None
-```
-
-Aplicação e execução [nao verificado].
-
-_4448 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4449 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
