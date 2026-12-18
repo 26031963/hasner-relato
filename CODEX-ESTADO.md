@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:45** · publicado em **18/12/2026 20:45** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:46** · publicado em **18/12/2026 20:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:46 · sessao 2f61c9bda575 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: verde | proximo: construir pouso A | onde: bin/suite.sh:514
+
+**A. Conferência**
+
+- O estado percorre todo `runs`, com dois processos por job terminado ou em voo e um por job na fila. A retenção está autorizada. `x_4_servidor.sh:34-40`.
+- O executor usa duas vagas por padrão, independentemente do peso. O servidor adota parallel 8 quando omitido. `x_5_roda.sh:25-35`, `x_4_servidor.sh:15-27`.
+- Os cinco simuladores do ping antigo conferem, inclusive a classificação dos dois selos pétreos. `bin/codex_pergunta.sh:345-358`, `bin/tests/test_suite_pista_c16.sh:89`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`.
+- A referência original `RELATO:3` foi atualizada para `app/docs/RELATO.md:5` no anexo x_8.
+- Horários, tamanhos 2632/3461 bytes, identidade das cópias, 5566 entradas, 1,7 GB e todas as medições de carga, memória, CPU, duração e NOC [nao verificado]. Isso não altera a decisão de construir.
+
+**B. Escopo**
+
+As entregas separadas preservam os dois avais. A admissão fica no servidor, o cliente atual aceita a gramática ampliada e a correção da rota fica devida no pouso B, assim como os painéis em entrega própria. A ordem de instalação e reversão coincide com o contrato das 20:44 fornecido em x_8. `bin/suite.sh:501-516`, `x_2_texto_da_sessao.md:23`, `x_3_brief.md:20-31`.
+
+**C. Lei**
+
+Nenhuma oposição encontrada. O corte está registrado em `app/docs/LEIS.md:557`. A divisão técnica cabe na PARADA 5. Concorrência exige revisão e mutantes. Os selos fechados do pouso B exigem construção pelo Codex, opus final e APROVA-DIFF. `CLAUDE.md:171-179,293-307`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
+
+O cancela permanece limitado à volta superada da mesma obra, com registro no RELATO. `app/docs/RELATO-ARQUIVO.md:45752`.
+
+**D. Pronto**
+
+- Pouso A: selo adversarial, RED, mutantes, inteira certificada e hashes instalados conferidos. `x_3_brief.md:20-31`, `CLAUDE.md:22-37`. [nao verificado]
+- Obra completa: pousos A e B, painéis entregues, quatro medidas por pista durante 2 h antes e 2 h depois, registradas no RELATO. `app/docs/CORTES.md:780` (anexo x_8).
+
+Resultados das provas e medições completas [nao verificado].
+
+perguntas de lei: 0
 
 ## 18/12 20:45 · sessao b52c7157bd09 · - · - · origem=Ronald (tmux)
 
@@ -1235,13 +1266,4 @@ O selo novo tem chamadores pelo glob de `bin/regua.sh:138-145` e `bin/suite_impa
 
 Execução integral dos selos, suite e opus final com `APROVA-DIFF`: [nao verificado]. O rito de mão única permanece obrigatório (`CLAUDE.md:301-302`). [nao verificado]
 
-## 18/12 20:29 · sessao a3193e956681 · - · - · origem=Ronald (tmux)
-
-- Anexo x2 mostram ambos os testes com `0 != 1` em pendente e a justificativa rejeitada. Anexo x1, identificado pelo SHA atual, demonstra que passaram dessa etapa e falharam nas asserções seguintes, `app/ponto/tests/test_envio_justificativa_unico.py:137-143`.
-- O ajudante atualmente cria um vínculo de escala e gera células reais, `app/ponto/tests/test_envio_justificativa_unico.py:111-128`. E6 e E7 o chamam nas linhas 209 e 220, respectivamente.
-- A ausência de vínculo explica a mudança observada. A grade sem escala produz folga, `app/escala/utils.py:1746-1753,1923-1945`. O cartório incorpora esse resultado à ata, `app/ponto/services/cartorio.py:773-775`. O juiz reconhece dia sem trabalho, `app/chamados/juizes.py:507-521`, o chamado deixa de protestar e pode ser encerrado, `app/ponto/services/cartorio.py:1713-1714,1828,1843-1859`, com rejeição automática da justificativa, `app/ponto/services/justificativa.py:474-487,570`.
-- A comparação direta dos commits está indisponível. A cópia não possui histórico Git e x2 não identifica SHA. A identidade de x2 com `cc1980ceb`, o diff integral e o ramo exato da antiga rejeição permanecem [não verificado].
-- Há registro histórico no próprio código de chamados vivos sem marcos nomeados, `app/chamados/reconciliador.py:865-879`, inclusive casos do reemissor c2 com apenas o dia e origem. A presença atual em produção do estado integral das fixtures permanece [não verificado].
-- Lei aplicável à eleição, `app/docs/CORTES.md:517`, determina a cobrança mais nova pelo C8. Cura na origem, `app/docs/LEIS.md:59` e `CLAUDE.md:11-12`. RED adversarial, `CLAUDE.md:22-23`. Escritor canônico, `app/docs/LEIS.md:65` e `CLAUDE.md:26-28`.
-
-_4520 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4521 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
