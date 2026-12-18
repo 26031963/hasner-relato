@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:16** · publicado em **18/12/2026 20:16** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:18** · publicado em **18/12/2026 20:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:18 · sessao 43ee57d9cdda · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+
+RESUMO: verde | proximo: gravar recibo e abrir construtor_s1 | onde: app/docs/RELATO.md:10339
+
+**A. Números.** Conferem 387 saídas (371 + 9 + 7), 50 restantes, 37,12 GiB liberados, 413 refs e 227 arquivos de patch. Das refs, 412 pertencem às cópias removidas e uma à cópia retida. [x_5_auditoria.txt:45-51; app/docs/RELATO.md:10339]
+
+O destino da unidade restante de 494 − 56 − 437 é [nao verificado]. Está fora do lote autorizado neste aval.
+
+**B. Execução.**
+
+- Ref gravada e relida, patch guardado e guarda repetida antes da remoção. Auditoria com zero refs divergentes, objetos ruins ou patches faltantes. [ato5/ato.py:221-245; x_5_auditoria.txt:46-50]
+- As 46 cópias de obras vivas e as quatro vetadas por propriedade do cache estão justificadas pela guarda exigida no aval. [app/docs/RELATO.md:10340]
+- O recibo final contém motivos, refs, patches e disco antes/depois. [app/docs/RELATO.md:10339]
+
+A equivalência integral com a guarda do ato4, o lançamento exato do ato7, a natureza de cada processo vivo e a correspondência integral dos patches com os arquivos originais estão [nao verificado]. A auditoria fornecida sustenta a decisão.
+
+**C. Lei.** Sem oposição. O `!` autoriza o ato nos seus limites. A petreidade entrega a construção ao Codex, com opus final e APROVA-DIFF. [CLAUDE.md:210; CLAUDE.md:297-304; app/docs/CORTES.md:768]
+
+**D. Brief.** Compatível. A regra permanente segue o aval de origem, com ref prévia, remoção sem `--force`, proteção das cópias sujas e selo. [x_4_brief.md:16-20; x_6_aval_de_origem_1212_2010.txt:1]
+
+**E. Pronto.** Faltam linha na skill, selo verde, rito da petreidade e censo por obra comprovando até duas cópias por obra viva e zero por obra pousada. [x_6_aval_de_origem_1212_2010.txt:1; app/docs/BACKLOG.md:2970]
+
+O censo final permanece [nao verificado]. É condição de conclusão da obra.
+
+perguntas de lei: 0
 
 ## 18/12 20:16 · sessao f9ff67052374 · PISTA-PESO · verificador · origem=Code
 
@@ -916,20 +942,4 @@ Verificável pelo selo de concorrência, FIFO, cancelamento, morte do executor, 
 
 **perguntas de lei: 0** — as pendências são técnicas, resolvíveis pela lei existente. `CLAUDE.md:199-203`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
 
-## 18/12 19:41 · sessao 139c1476bd11 · - · - · origem=Ronald (tmux)
-
-- **CCT, AplicaçãoConvenção, regime e corte da empresa:** portas de cadastro escrevem sem solicitar relavra própria. CCT e aplicação têm linhas próprias, enquanto a escrita da empresa disputa a trava de Empresa quando adquirida. `app/core/views_config.py:260-346,390-420`, `app/core/services/aplicacao_convencao.py:100-157`, `app/colaboradores/services/estrutura.py:18-22`.
-- **Ausência e justificativa:** travam o colaborador, invalidam a projeção e podem acordar recálculo pelo cartório/célula ou pela criação de batida. Sem mudança de célula ou batida, não há correção financeira garantida. `app/ponto/services/ausencia.py:75-102,192-233`, `app/ponto/services/justificativa.py:117-174,232-245`, `app/ponto/portas/celula.py:1567-1577`.
-- **Tipo de ausência:** cadastro global pode confirmar durante a REGEN. O cache local tem TTL de 60 segundos e sua invalidação não relavra o mensal. `app/ponto/views_tipos_ausencia.py:57-94`, `app/ponto/services/ausencia.py:1953-1959`, `app/ponto/catalogo/ausencias.py:241-281`, `app/ponto/models.py:1281-1284`.
-- **Template:** regeneração dos vínculos ativos e futuras, com invalidação do carimbo das competências abertas tocadas. O recálculo depende de evento posterior ou ação do DP. `app/escala/services/cadastro_tipo.py:309-373`, `app/ponto/portas/celula.py:118-132`.
-- **Vínculo:** regeneração e mensais dos dias efetivamente tocados, com guarda de exportadas na regeneração ordinária. A trava de Empresa/Colaborador dentro da REGEN de células depende de cobrança viva. `app/colaboradores/services/vinculo.py:198-204,355-374`, `app/ponto/portas/celula.py:151-158,267-282,567-581`.
-- **Folgas:** Plano de Folgas confirmado trava Empresa, Colaborador e vínculo, recalcula no próprio atomic. A competência guardada recebe cálculo devido em leitura e pauta. `app/escala/views_plano_folgas.py:115-175,181-252`, `app/escala/folgas.py:794-848`.
-- **HE:** decisão humana trava Colaborador e agenda recálculo independente. A revogação relavra no ato. A recusa automática de ponta pequena preserva os valores previstos. `app/ponto/portas/he.py:151-167,214-251,336-339,549-550`.
-- **Batida independente:** agenda callback próprio após gravar a marca, sem compartilhar o dicionário da REGEN de outro ato. `app/ponto/registro_batida.py:221-229,267-277`.
-- **Cadastro do posto:** mudança de município regenera hoje e futuras, com mensal dos dias tocados. Alteração de praça sem troca de município não dispara esse caminho. `app/colaboradores/services/estrutura.py:53-79`, `app/colaboradores/services/vinculo.py:962-999`.
-
-O cron de consumo durável está declarado a cada minuto. A efetiva latência de correção em produção está [nao verificado]. O comando de recálculo mensal não tem cron. O contador de projeções vencidas apenas alarma e recorta, por padrão, a competência corrente. `app/config/crons.py:429,1239-1269`.
-
-Nenhum arquivo foi alterado.
-
-_4494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4495 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
