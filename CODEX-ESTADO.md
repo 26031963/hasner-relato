@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 06:05** · publicado em **18/12/2026 06:05** (UTC-3)
+> Ultima resposta processada: **18/12/2026 06:09** · publicado em **18/12/2026 06:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 06:09 · sessao aa61f99609a0 · O317 · construtor · origem=Code
+
+O317 b10 entregue em [app/r.md](/home/ronald/wt-codex-o317-060257/app/r.md).
+
+A causa foi identificada. Os testes anteriores exercitavam a reapuração pelo consumidor de pedidos pendentes, que contorna a conferência dos insumos. [reconciliador.py:1635](/home/ronald/wt-codex-o317-060257/app/chamados/reconciliador.py:1635) [nao verificado]
+
+Acrescentei dois testes pelo callback real da REGEN. [nao verificado]
+
+- **x_1** — substituir a conferência de feriados por `return True`. [R10](/home/ronald/wt-codex-o317-060257/app/chamados/tests/test_o317_b1_lavra_unica.py:509)
+- **x_2** — remover a conferência da janela. [R11](/home/ronald/wt-codex-o317-060257/app/chamados/tests/test_o317_b1_lavra_unica.py:531)
+
+Compilação, `diff --check` e verificação isolada dos mutantes passaram. A execução Django e os REDs integrais permanecem [nao verificado], reservados ao Code. [Relato da verificação](/home/ronald/wt-codex-o317-060257/app/r.md:30)
+
+Código de produção intacto. Sem commit. [nao verificado]
+
+## 18/12 06:07 · sessao 0dcc5cfe2aca · - · - · origem=Ronald (tmux)
+
+A sonda pode registrar o retorno efetivo das funções por `sys.settrace`, inclusive o RAMO2 (b) pela linha de retorno `app/ponto/janela_he.py:191`.
+
+- Janela e vigência: `app/ponto/motor_calculo_v2.py:1543-1567`.
+- Decisões efetivamente carregadas: `app/ponto/motor_calculo_v2.py:1569-1593`.
+- Distâncias e julgamento L-084 por par e por dia: `app/ponto/motor_calculo_v2.py:1746-1813`.
+- Saída efetiva e base da HE: `app/ponto/motor_calculo_v2.py:1927-1948`.
+- Feriado, dobra e exceção de bloqueio sem previsto: `app/ponto/motor_calculo_v2.py:1017-1037,1643-1654`.
+- Dono do pareador e dono publicado pelo cálculo: `app/ponto/motor_calculo_v2.py:970-997,2656-2691,2742-2745`.
+
+Capturar cada instância do motor é necessário porque a autoridade usa várias fatias e devolve a última instância. `app/ponto/services/espelho.py:1212-1247`.
+
+A execução contra a sombra permanece [nao verificado].
+
+## 18/12 06:07 · sessao 1eee033a56f6 · - · - · origem=Ronald (tmux)
+
+- `turnos_do_colab(colab, dia, dia + timedelta(days=1))` retorna os turnos julgados no histórico, inclusive seus donos e PKs. `app/ponto/turnos.py:1840-1855,3116-3219`.
+- O pareamento efetivamente usado pelo motor pode ser capturado no retorno de `MotorBase._turnos_do_juiz` em cada fatia. `app/ponto/motor_calculo_v2.py:970-985,2599-2603`.
+- `escala_vigente(colab, dia)` resolve o vínculo, permitindo chamar `esc.marcos_do_dia(dia)`. `app/escala/servico_jornada.py:15-60`, `app/escala/models.py:1237-1272`.
+- O ramo 2(b) pode ser observado no retorno da linha 191 de `saida_efetiva` por tracing, preservando a lógica original. `app/ponto/janela_he.py:183-191`.
+- A porta `--rodar` executa o script dentro do shell Django e do schema `juliani`, sem montar `/sombra_stamp` nem fornecer os argumentos usados por x3. `bin/sombra.sh:182-192,618-628`.
+
+Ocorrências efetivas em produção e execução do script [nao verificado].
+
+## 18/12 06:07 · sessao 2ccc7ab940ec · - · - · origem=Ronald (tmux)
+
+- Use `janela_fechamento(mes, 2026, colab.empresa)` e `autoridade_do_periodo(colab, ini, fim, competencia=(2026, mes))`; a segunda função monta e apura todas as fatias reais. `app/ponto/janelas.py:66-69`; `app/ponto/services/espelho.py:1021-1244`.
+- Instrumente durante a execução, pois `Autoridade.motor` contém somente o motor da última fatia. `app/ponto/services/espelho.py:1240-1244`.
+- Para reproduzir exatamente a lavratura do x3, utilize `recalcular_fechamento_mes` com `colaborador_ids`, `somente_leitura=True` e a interceptação de persistência fornecida no anexo. `app/ponto/services/fechamento.py:627-651,720-727,1417-1515`.
+- Examine todos os dias da competência 11 do col155, confrontando os minutos de HE lavrados em memória. A data específica permanece [nao verificado].
+- `turnos_do_colab` consulta o histórico, alimenta e chama o pareador real, retornando `data_turno` e as batidas associadas. `app/ponto/turnos.py:1840-1938,3116-3202`.
+- O runner solicitado executa o script dentro do Django já inicializado, via `exec(open(...).read())`. O script deve chamar sua função principal diretamente, sem exigir os argumentos do x3. `bin/sombra.sh:618-628`.
 
 ## 18/12 06:05 · sessao f0f801c5d2b8 · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -1240,484 +1289,4 @@ finally:
 - Mede toda empresa ativa e toda candidata aos alvos, uma vez por PK. (`app/colaboradores/models.py:44`)
 - Confirma os 18 dias somente com três alvos identificados univocamente, três PKs distintos e medidos. Resultado na sombra [nao verificado].
 
-## 18/12 04:51 · sessao 51df1170c5f5 · PORTA-DO-EXPORT-SEM-BECO · leitura · origem=Code
-
-RESUMO: verde | proximo: rodar na sombra | onde: app/folha/export.py:1109
-
-## r.md
-
-```python
-import sys
-sys.dont_write_bytecode = True
-
-import logging
-from collections import Counter, defaultdict
-from contextlib import redirect_stdout, redirect_stderr
-from io import StringIO
-from unittest.mock import patch
-
-from django.db import connection, transaction
-from django.utils import timezone
-
-# app/colaboradores/models.py:40,283,311
-from colaboradores.models import Empresa, Colaborador
-# app/colaboradores/services/cadastro.py:53
-from colaboradores.services.cadastro import codigo_dominio_e_numerico
-# app/folha/models.py:75
-from folha.models import ExportacaoDominio
-# app/folha/export.py:224,266,668,799,802,879
-from folha.export import (
-    partes_da_linha, validar_layout_dominio, competencia_entregue,
-    STATUS_NO_TXT, montar_linhas_export, classificar_export,
-)
-# app/folha/porta_export.py:374,1237
-from folha.porta_export import medir, resultado_de
-# app/ponto/services/he_pendente_lavrado.py:76,98,125,217,313
-from ponto.services import he_pendente_lavrado as he
-# app/ponto/janelas.py:66
-from ponto.janelas import janela_fechamento
-# app/ponto/services/fechamento.py:627
-from ponto.services.fechamento import recalcular_fechamento_mes
-from ponto.models import FechamentoMensal
-
-MES, ANO = 11, 2026
-ALVOS = ("J.A", "Seg", "G3")
-saida = []
-
-
-def emitir(*args):
-    saida.append(args)
-
-
-def matriculas_txt(linhas):
-    return {
-        p["matricula"] for linha in linhas
-        if (p := partes_da_linha(linha)) and p["reg"] == "10"
-    }
-
-
-def dias_retidos(itens):
-    # app/folha/export.py:1143-1151
-    return {
-        (i["colaborador_id"], d["data"]): d["minutos"]
-        for i in itens if i["motivo"] == "he_sem_decisao"
-        for d in i["dias_he_sem_decisao"]
-    }
-
-
-def retrato_pos_medicao(emp, r, retrato, hora, agora):
-    # Projecao em memoria da atualizacao do selo.
-    # app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:42-60
-    # app/ponto/services/he_pendente_lavrado.py:287-310
-    ini, fim = janela_fechamento(MES, ANO, emp)
-    decisoes = he._decisoes_da_janela(emp, ini, fim)
-
-    if hora is None:
-        retrato = he.apurar(emp, MES, ANO, decisoes=decisoes)
-    retrato = retrato or {}
-
-    vivos = {cid: {} for cid in r["_colabs_he_medidos"]}
-    for ponta in r["he_pendente"]:
-        vivos[ponta["colab"]][ponta["dia"]] = ponta["minutos_do_dia"]
-
-    foto = {linha["colab"]: linha for linha in retrato.get("colabs", ())}
-    gravados = {
-        cid: {d["data"]: d["minutos"] for d in linha["dias"]}
-        for cid, linha in foto.items()
-    }
-    alterados = [
-        cid for cid, dias in vivos.items()
-        if dias != gravados.get(cid, {})
-    ]
-
-    for c in Colaborador.objects.filter(pk__in=alterados).select_related("empresa"):
-        dias = he.dias_na_janela(c, ini, fim, ANO, agora)
-        linha = he._linha_do_colaborador(c, dias, decisoes)
-        if linha:
-            foto[c.pk] = linha
-        else:
-            foto.pop(c.pk, None)
-
-    return dict(retrato, colabs=list(foto.values()))
-
-
-def apuracao(emp, agora):
-    # app/folha/views.py:157-190
-    fechs = list(recalcular_fechamento_mes(
-        MES, ANO, empresa_id=emp.pk,
-        somente_leitura=True, retornar_objeto=True,
-        propagar_falha=True, agora=agora,
-    ).values())
-    abertos = dict(FechamentoMensal.objects.filter(
-        colaborador__empresa=emp, mes=MES, ano=ANO,
-        status__in=STATUS_NO_TXT,
-    ).values_list("colaborador_id", "turnos_abertos"))
-    return fechs, abertos
-
-
-def classificar(emp, fechs, abertos):
-    return classificar_export(
-        emp, MES, ANO, fechamentos=fechs,
-        abertos_gravados=abertos,
-    )
-
-
-def conferir_txt(emp, linhas, grupos, itens=None, fechs=None):
-    mats = matriculas_txt(linhas)
-    erros = len(validar_layout_dominio(linhas))
-    ids_txt, ambiguos, sem_cadastro = set(), set(), 0
-
-    if itens is not None:
-        aptos = {i["colaborador_id"] for i in itens if i["status"] == "entra"}
-        elegiveis = {
-            f.colaborador_id: f for f in fechs
-            if f.status in STATUS_NO_TXT and f.colaborador_id in aptos
-        }
-
-    for mat in mats:
-        ids = set(grupos.get(mat, ()))
-        if itens is not None:
-            ids &= elegiveis.keys()
-            # Resolve colisao na geracao pela propria montagem.
-            if len(ids) > 1:
-                ids = {
-                    cid for cid in ids
-                    if montar_linhas_export(
-                        emp, MES, ANO, itens=itens,
-                        fechamentos=[elegiveis[cid]],
-                    )[0]
-                }
-        elif len(ids) > 1:
-            ambiguos |= ids
-            continue
-
-        if ids:
-            ids_txt |= ids
-        else:
-            sem_cadastro += 1
-
-    emitivel = not erros and not ambiguos and not sem_cadastro
-    emitir("empresa", emp.pk,
-           "colabs_txt", len(ids_txt) if emitivel else "[nao verificado]",
-           "matriculas_txt", len(mats),
-           "colabs_txt_identificados", sorted(ids_txt),
-           "colabs_txt_ambiguos", sorted(ambiguos),
-           "matriculas_sem_cadastro", sem_cadastro,
-           "linhas", len(linhas), "layout_valido", erros == 0,
-           "erros_layout", erros, "txt_vazio", not linhas)
-    return mats, ids_txt
-
-
-def sondar(emp, grupos):
-    agora = timezone.now()
-    cadastro_original = emp.he_pendente_trava_export
-
-    # Cadastro ligado exclusivamente no objeto Python.
-    # app/folha/export.py:1109
-    emp.he_pendente_trava_export = True
-    r = medir(emp, MES, ANO)
-    resultado = resultado_de(r)
-
-    minutos = {
-        (p["colab"], p["dia"]): p["minutos_do_dia"]
-        for p in r["he_pendente"]
-    }
-    medidos = {k: minutos[k] for k in r["he_pendente_trava_dias"]}
-
-    emitir("empresa", emp.pk,
-           "cadastro_original", cadastro_original,
-           "cadastro_sonda", emp.he_pendente_trava_export,
-           "janela_he_ativa", emp.janela_he_ativa,
-           "dias_medidos", len(medidos),
-           "falhas_proprias", r["falhas_proprias"],
-           "falhas_competencia", r["falhas_da_competencia"],
-           "falhas", r["falhas"],
-           "resultado_porta", resultado["resultado"])
-
-    entregue = competencia_entregue(emp.pk, MES, ANO, registro=True)
-    fechs, abertos = apuracao(emp, agora)
-
-    emp.he_pendente_trava_export = False
-    antes = classificar(emp, fechs, abertos)
-    emp.he_pendente_trava_export = True
-
-    lavrado = classificar(emp, fechs, abertos)
-    itens = lavrado
-
-    if not entregue and emp.janela_he_ativa:
-        retrato, hora = he.ler(emp, MES, ANO)
-        projetado = retrato_pos_medicao(emp, r, retrato, hora, agora)
-        if projetado.get("erros"):
-            emitir("empresa", emp.pk, "erros_retrato",
-                   projetado["erros"], "[nao verificado]")
-            raise RuntimeError("retrato incompleto")
-
-        # O juiz importa ler() dentro de classificar_export.
-        # app/folha/export.py:1114,1127-1151
-        with patch.object(he, "ler", return_value=(projetado, hora)):
-            itens = classificar(emp, fechs, abertos)
-
-    retidos = dias_retidos(itens)
-    ids_retidos = {cid for cid, _ in retidos}
-    aptos_antes = {i["colaborador_id"] for i in antes if i["status"] == "entra"}
-    aptos_depois = {i["colaborador_id"] for i in itens if i["status"] == "entra"}
-
-    emitir("empresa", emp.pk, "entregue", bool(entregue),
-           "dias_retidos_lavrado", len(dias_retidos(lavrado)),
-           "dias_retidos", len(retidos),
-           "colabs_retidos_he", len(ids_retidos),
-           "aptos_antes", len(aptos_antes),
-           "aptos_depois", len(aptos_depois),
-           "demais_aptos_preservados",
-           aptos_depois == aptos_antes - ids_retidos,
-           "medicao_igual_retencao", medidos == retidos)
-
-    for (cid, dia), min_dia in sorted(retidos.items()):
-        emitir("empresa", emp.pk, "retido", "colab", cid,
-               "dia", dia, "minutos", min_dia)
-
-    for cid, dia in sorted(medidos.keys() | retidos.keys()):
-        if medidos.get((cid, dia)) != retidos.get((cid, dia)):
-            emitir("empresa", emp.pk, "diferenca_medicao_retencao",
-                   "colab", cid, "dia", dia,
-                   "medido", medidos.get((cid, dia)),
-                   "retido", retidos.get((cid, dia)))
-
-    if entregue:
-        # A competencia entregue conserva o TXT vigente.
-        linhas = entregue.conteudo.splitlines()
-        emitir("empresa", emp.pk, "origem_txt", "vigente")
-        mats, ids_txt = conferir_txt(emp, linhas, grupos)
-    else:
-        linhas, _ = montar_linhas_export(
-            emp, MES, ANO, itens=itens, fechamentos=fechs,
-        )
-        demais, _ = montar_linhas_export(
-            emp, MES, ANO, itens=antes,
-            fechamentos=[f for f in fechs if f.colaborador_id not in ids_retidos],
-        )
-        emitir("empresa", emp.pk, "origem_txt", "geracao_projetada",
-               "linhas_demais_preservadas", Counter(linhas) == Counter(demais))
-        mats, ids_txt = conferir_txt(emp, linhas, grupos, itens, fechs)
-        emitir("empresa", emp.pk, "aptos_sem_linhas",
-               sorted(aptos_depois - ids_txt))
-
-    emitir("empresa", emp.pk,
-           "retidos_identificados_no_txt", sorted(ids_retidos & ids_txt),
-           "retidos_com_matricula_no_txt",
-           sorted(cid for mat in mats for cid in grupos.get(mat, ())
-                  if cid in ids_retidos))
-    return retidos
-
-
-def censo_cadastro():
-    grupos = defaultdict(lambda: defaultdict(set))
-    invalidos = defaultdict(lambda: defaultdict(set))
-    # Todos os vinculos, inclusive os desligados.
-    # app/colaboradores/models.py:311-320
-    for eid, cid, codigo in Colaborador.objects.values_list(
-        "empresa_id", "pk", "codigo_dominio",
-    ):
-        codigo = (codigo or "").strip()
-        if not codigo:
-            continue
-        if codigo_dominio_e_numerico(codigo) and len(codigo) <= 10:
-            grupos[eid][codigo.zfill(10)].add(cid)
-        else:
-            invalidos[eid][codigo].add(cid)
-    return grupos, invalidos
-
-
-def sondar_duplicados(grupos, invalidos, retencoes):
-    # Mesmo identificador da dispensa em app/folha/export.py:1120-1125.
-    total = 0
-    for eid in sorted(grupos.keys() | invalidos.keys()):
-        duplicados = {
-            mat: ids for mat, ids in grupos[eid].items() if len(ids) > 1
-        }
-        invalidos_repetidos = [
-            ids for ids in invalidos[eid].values() if len(ids) > 1
-        ]
-        total += len(duplicados)
-
-        if invalidos_repetidos:
-            emitir("empresa", eid, "grupos_codigos_invalidos_repetidos",
-                   len(invalidos_repetidos),
-                   "colabs", [sorted(ids) for ids in invalidos_repetidos])
-
-        if not duplicados:
-            continue
-
-        entregas = defaultdict(list)
-        comps = ExportacaoDominio.objects.filter(
-            empresa_id=eid,
-        ).order_by("ano", "mes").values_list("mes", "ano").distinct()
-
-        for mes, ano in comps:
-            reg = competencia_entregue(eid, mes, ano, registro=True)
-            if reg:
-                for mat in matriculas_txt(reg.conteudo.splitlines()) & duplicados.keys():
-                    entregas[mat].append((mes, ano))
-
-        retidos = retencoes.get(eid)
-        if retidos is None:
-            # Para empresas fora do aval, consulta o juiz sobre o gravado.
-            # app/folha/export.py:879-905
-            emp = Empresa.objects.get(pk=eid)
-            retidos = dias_retidos(classificar_export(emp, MES, ANO))
-            origem = "gravado"
-        else:
-            origem = "sonda"
-
-        ids_retidos = {cid for cid, _ in retidos}
-        for mat, ids in sorted(duplicados.items()):
-            emitir("empresa", eid, "matricula_repetida", mat,
-                   "contagem", len(ids), "colabs", sorted(ids),
-                   "toca_retido", bool(ids & ids_retidos),
-                   "colabs_retidos", sorted(ids & ids_retidos),
-                   "origem_retencao", origem,
-                   "toca_entregue", bool(entregas[mat]),
-                   "competencias_entregues_com_matricula", entregas[mat])
-
-    emitir("total_grupos_matriculas_repetidas", total)
-
-
-nivel_anterior = logging.root.manager.disable
-logging.disable(logging.CRITICAL)
-
-try:
-    with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
-        with transaction.atomic():
-            with connection.cursor() as cursor:
-                cursor.execute(
-                    "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-                )
-
-            grupos, invalidos = censo_cadastro()
-            retencoes = {}
-
-            for numero, curto in enumerate(ALVOS, 1):
-                # app/colaboradores/models.py:42,165-170
-                pks = list(Empresa.objects.filter(
-                    nome_fantasia__iexact=curto,
-                ).values_list("pk", flat=True))
-                if not pks:
-                    pks = list(Empresa.objects.filter(
-                        nome_fantasia__istartswith=curto,
-                    ).values_list("pk", flat=True))
-
-                if len(pks) != 1 or pks[0] in retencoes:
-                    emitir("alvo", numero, "empresa_pks", pks, "[nao verificado]")
-                    continue
-
-                eid = pks[0]
-                try:
-                    with transaction.atomic():
-                        retencoes[eid] = sondar(
-                            Empresa.objects.get(pk=eid), grupos[eid],
-                        )
-                except Exception as erro:
-                    emitir("empresa", eid, "[nao verificado]", type(erro).__name__)
-
-            total = sum(len(dias) for dias in retencoes.values())
-            emitir("empresas_medidas", len(retencoes),
-                   "dias_retidos_medidos", total,
-                   "esperado", 18,
-                   "total_confere", len(retencoes) == 3 and total == 18)
-
-            sondar_duplicados(grupos, invalidos, retencoes)
-
-except Exception as erro:
-    emitir("[nao verificado]", type(erro).__name__)
-finally:
-    logging.disable(nivel_anterior)
-    for linha in saida:
-        print(*linha)
-```
-
-### Leitura do PRONTO
-
-- `empresas_medidas=3` e `total_confere=True` provam a contagem exigida pelo aval. `app/docs/BACKLOG.md:2513`.
-- Cada `retido` identifica colaborador, dia e minutos publicados pelo juiz. `app/folha/export.py:1137-1151`.
-- `medicao_igual_retencao` confronta a medição com o veredito individual. `app/folha/porta_export.py:707-712`.
-- `demais_aptos_preservados`, `linhas_demais_preservadas` e ausência de retidos no TXT conferem o corte individual. `app/folha/export.py:828-855`.
-- `layout_valido=True` e `txt_vazio=False` conferem a montagem. `app/folha/export.py:266`, `app/folha/views.py:239-241`.
-- `toca_entregue` identifica colisões capazes de interferir na dispensa por matrícula, inclusive em competências anteriores. `app/folha/export.py:1120-1125`.
-- A projeção em memória reproduz a atualização do retrato usada pelo selo, preservando a guarda da competência entregue. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:42-60`.
-- Identidade histórica de matrículas, correspondência individual com os 18 dias originais e resultados na sombra **[nao verificado]**.
-- HEAD c9 **[nao verificado]**. A cópia disponível não contém metadados Git. O script foi preparado pelas assinaturas efetivamente encontradas.
-- Conteúdo de `r.md` entregue acima, respeitando a regra de somente leitura. Execução **[nao verificado]**.
-
-## 18/12 04:41 · sessao a61154d80f47 · O317 · leitura · origem=Code
-
-RESUMO: achado | proximo: reduzir | onde: app/ponto/portas/celula.py:1541
-
-**1. O achado de x_1 não bloqueia o pouso pelo PRINCIPIO.** A reprodução demonstra uma recusa posterior ao INSERT em memória. O censo confirma ausência de produtor dessa combinação inválida nas portas de produção da cópia. Aplica-se o destino do saldo. `CLAUDE.md:162-170` [nao verificado]
-
-### Censo de produtores
-
-| Caminho | Resultado | Fonte |
-|---|---|---|
-| Emissão imediata | `agora=None`, mas `chave_lavrada=None`. O pedido nasce pendente. | `app/ponto/portas/celula.py:414,1525,1537-1545` |
-| Emissão diferida pela REGEN | Único produtor capaz de fornecer chave coberta. Recusa `agora=None` antes do atomic. | `app/ponto/portas/regen_exportada.py:211-213,271-307` |
-| REGEN sem mapa de lavras | Utiliza emissão imediata, sem cobertura. | `app/ponto/portas/regen_exportada.py:273-280,298-307` |
-| API do passivo | Recusa `apply=True` sem instante antes da classificação. Encaminha o instante à REGEN. | `app/chamados/services/passivo_validado.py:349-359,447-449,549-551` |
-| Comando do passivo | Fornece `_agora` tanto no ensaio quanto no apply. | `app/chamados/management/commands/materializar_passivo_validado.py:87,106,114` |
-| Consumidor | Chama diretamente o escritor da baixa com instante capturado na rodada. | `app/chamados/reconciliador.py:1573,1592,1656` |
-
-A chamada que força simultaneamente cobertura e `agora=None` está no teste em memória. **Zero produtores dessa combinação identificados na cópia.** `app/chamados/tests/test_dia_batida_c1.py:133-159` · `app/ponto/portas/celula.py:414-422` · `app/ponto/portas/regen_exportada.py:306-307`
-
-Invocações externas à cópia e ocorrência efetiva em produção [nao verificado].
-
-### 2. PRONTO obrigatório da O317
-
-O BACKLOG estabelece literalmente para a fatia B1:
-
-> RED = materializar_passivo_validado com apply em banco de teste, uma lavra so por pessoa e competencia depois do commit [nao verificado]
-
-Esse critério deve ser cumprido antes de qualquer aplicação do passivo. `app/docs/BACKLOG.md:1808` · `app/docs/CORTES.md:690`
-
-- **L-096** exige a troca inteira da obra estrutural. `app/docs/LEIS.md:116`
-- **L-114** exige certificação pela bateria de cenários em banco de teste. `app/docs/LEIS.md:159`
-- R1 fiscaliza a lavra única pelo comando real e pelo consumidor. R13 fiscaliza o instante injetado e a baixa dentro do atomic. `app/chamados/tests/test_o317_b1_lavra_unica.py:78-112,139-145,563-576`
-
-A recusa antecipada da combinação inválida no emissor privado não integra o PRONTO registrado da B1. As portas pertinentes já antecipam essa recusa. `app/docs/BACKLOG.md:1808` · `app/ponto/portas/regen_exportada.py:211-213` · `app/chamados/services/passivo_validado.py:349-353`
-
-### 3. Saldo para a FILA
-
-- **Recusa tardia do emissor.** Antecipar em `_emitir_pedido_recalculo` a validação de pedido coberto sem instante, antes de qualquer emissão. Completar o RED fiscalizando também `emitir_evento_celula.assert_not_called()`, preservando os controles pendente e coberto com instante válido. `app/ponto/portas/celula.py:1525-1545` · `app/chamados/tests/test_dia_batida_c1.py:133-159`
-- **Confirmação incompleta pelo consumidor.** Manter o achado preexistente em fila, conforme ambos os laudos. `app/ponto/services/fechamento.py:1537-1559` · `app/chamados/reconciliador.py:1651-1656`
-
-### 4. Decisão do laço
-
-**DECIDIDO PELA LEI CLAUDE.md PRINCIPIO: REDUZIR — pousar a fatia B1 com os dois achados em fila, satisfeitos os demais portões | contestavel.** `CLAUDE.md:158-174,211-220`
-
-A emenda vigente manda julgar o bloqueio por achado e prevalece sobre a formulação anterior da SIMPLIFICA-V3. `app/docs/CORTES.md:652` · `CLAUDE.md:158-167`
-
-Suíte integral verde, opus final, confirmação independente do hash e pouso efetivo [nao verificado]. [nao verificado]
-
-## 18/12 04:41 · sessao e383d5f75600 · - · - · origem=Ronald (tmux)
-
-**Não há produtor da combinação inválida nas portas de produção da cópia.** A emissão imediata recebe os dois argumentos como `None`, mas a tupla de quatro componentes impede a baixa. A emissão diferida recebe `chave_lavrada` e `agora` exclusivamente da REGEN, cuja guarda recusa `None` antes do atomic sempre que existe mapa de lavras. `app/ponto/portas/celula.py:413-423,1525,1537-1545` · `app/ponto/portas/regen_exportada.py:211-213,271-280,298-307`
-
-A API do lote exige o instante com `apply=True`, e ambas as chamadas do comando fornecem `_agora`. O consumidor chama diretamente o escritor com o instante da rodada. `app/chamados/services/passivo_validado.py:349-359,447-449,535-551` · `app/chamados/management/commands/materializar_passivo_validado.py:87,106,114` · `app/chamados/reconciliador.py:1573,1592,1656`
-
-**Decisão: reduzir**, com o achado de recusa tardia em FILA, condicionado aos demais portões. O PRONTO da B1 exige uma única lavra por pessoa e competência após o commit, pelo comando real em banco de teste. R1 e R13 fiscalizam esse contrato e o carimbo injetado. `CLAUDE.md:158-174,211-219` · `app/docs/BACKLOG.md:1808` · `app/docs/CORTES.md:690` · `app/chamados/tests/test_o317_b1_lavra_unica.py:77-90,139-145,552-576`
-
-Execução integral da suíte, invocações externas à cópia e comportamento efetivo em produção [nao verificado]. [nao verificado]
-
-## 18/12 04:41 · sessao 9c821f559e45 · - · - · origem=Ronald (tmux)
-
-**Reduzir**, reclassificando o achado do emissor como saldo, condicionada à ausência de produtor real e ao cumprimento dos demais portões. CLAUDE.md:163-175.
-
-O PRONTO da fatia B1 é “materializar_passivo_validado com apply em banco de teste, uma lavra so por pessoa e competencia depois do commit”, antes de aplicar o passivo. app/docs/BACKLOG.md:1808. O teste correspondente chama o comando real e verifica uma lavra diária e mensal após consumir os eventos. app/chamados/tests/test_o317_b1_lavra_unica.py:78-91,139-144. A recusa pré-INSERT no emissor privado não consta desse critério. app/docs/CORTES.md:690.
-
-Saldo a registrar:
-
-- Antecipar a recusa de pedido coberto sem `agora` em `_emitir_pedido_recalculo`, antes de qualquer emissão, preservando pedidos pendentes. app/ponto/portas/celula.py:1525-1545.
-- Completar o RED com fiscalização de `emitir_evento_celula`, incluindo controle pendente e coberto com instante válido. Hoje fiscaliza apenas `save`. app/chamados/tests/test_dia_batida_c1.py:133-159.
-- Corrigir o defeito preexistente de confirmação incompleta do consumidor. app/ponto/services/fechamento.py:1537-1559, app/chamados/reconciliador.py:1651-1656.
-
-Suíte integral, opus final e pouso efetivo [nao verificado]. [nao verificado]
-
-_4098 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4102 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
