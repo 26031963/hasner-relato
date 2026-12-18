@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 12:54** · publicado em **18/12/2026 12:55** (UTC-3)
+> Ultima resposta processada: **18/12/2026 12:56** · publicado em **18/12/2026 12:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 12:56 · sessao 5697d6fdeed6 · - · - · origem=Ronald (tmux)
+
+Nenhuma obra entre as linhas 738–955 reúne as condições de entrada e disponibilidade de arquivos. `CLAUDE.md:233-239`.
+
+**JÁ FEITA, baixável:** FECHO-NAO-PROTESTA-UMA-UNIDADE (`app/docs/BACKLOG.md:850`), os dois fechos do cartório e a retratação já usam a mesma porta de rejeição das justificativas pendentes (`app/ponto/services/cartorio.py:1128-1138`, `app/ponto/services/cartorio.py:1849-1859`, `app/chamados/reconciliador.py:662-664`, `app/ponto/services/justificativa.py:408-425`).
 
 ## 18/12 12:54 · sessao 9dd6ef94f0b1 · PUBLICADOR-NUMA-PASSADA · construtor · origem=Code
 
@@ -1555,16 +1561,4 @@ Duas opções de alcance para devolver ao aval, sem instituir lei nova.
 
 Diante disso, a decisão necessária é entre reconhecer documentalmente a classe objetiva de turnos que cruza a meia-noite como alcance da fatia, com nova medida para provar os limites, ou encaminhar os pares cuja distinção segue indeterminada ao admin, com custo de manter trabalho potencialmente válido em aberto até a confirmação. `app/escala/servico_jornada.py:104-111`, `app/ponto/turnos.py:1453-1460`, `x_4_avais.txt:3995`.
 
-## 18/12 12:18 · sessao f3ab23684642 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-Construção c69 entregue na cópia autorizada.
-
-- Julgamento diário da L-084 integrado à pausa e à janela. `app/ponto/motor_calculo_v2.py:1671`
-- Oito casos da tabela G escritos e curas D9 preservadas. `app/ponto/tests/test_intervalo_pre_assinalado.py:1131`
-- Quinze mutantes conferidos com `git apply --check`. [r.md](./r.md)
-
-**Achado:** o contraexemplo de 90 minutos de HE paga permanece pela leitura do código, conforme o escopo autorizado. `app/ponto/motor_calculo_v2.py:3859`
-
-RED executado, morte dos mutantes, suíte e impacto de frota [nao verificado]. Certificação reservada ao Code e ao opus. [nao verificado]
-
-_4212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4213 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
