@@ -9633,6 +9633,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 23:30 superado UI-SETAS-CLASSE verif_s11/r.rc (23:29 rc=3): o RED com a obra inteira revertida quebrou no runner (PicklingError, sem veredito); cadeia s11 relancada com o RED so do fechamento.html, que o teste novo protege
 - 23:32 colhido O122-ETAPA-2 volta_c8/r.rc (23:32 rc=0): recorte e volta larga verdes; verif_c8 e inteira seguem
 - 23:33 colhido PORTA-DO-EXPORT-SEM-BECO recorte_c6/r.rc (23:33 rc=0): recorte verde com o teste do resolver; volta, verif_c6 e inteira seguem
+- 23:38 colhido PILHA-DA-BATIDA-RECALCULO-INLINE decomp_c4/r.rc (23:38 rc=0): roteiro v4 (3229 linhas, compila) com pg_blocking_pids por amostragem de 0,5 s numa 2a conexao e 3 frames do chamador; decomp_c4_sombra lancado (teto 1800 s)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

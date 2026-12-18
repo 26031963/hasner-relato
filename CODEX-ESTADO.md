@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 23:27** · publicado em **17/12/2026 23:30** (UTC-3)
+> Ultima resposta processada: **17/12/2026 23:38** · publicado em **17/12/2026 23:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 23:38 · sessao a183e01924f5 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
 
 ## 17/12 23:27 · sessao 02d2d4b3fd9f · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
 
@@ -1578,152 +1582,4 @@ O diff está na cópia. O commit ficou pendente pela proibição de `git commit`
 
 [Relatório completo com causas, testes, mutantes e linha LEI-AKITA](/home/ronald/wt-codex-motor-le-o-turno-222652/app/r.md) [nao verificado]
 
-## 17/12 22:36 · sessao 7dc752851b43 · O317 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 7 | proximo: corrigir a validade da cobertura diante dos demais insumos financeiros | onde: app/ponto/services/fechamento.py:636
-
-## BLOQUEIO
-
-### B1 — A cobertura continua válida quando mudam outros insumos do dinheiro
-
-A b4 resolveu os exemplos de alteração do corte e do cadastro de feriados do laudo b3. Entretanto, a confirmação da lavra continua restrita à identidade da chave, aos limites da janela e às linhas do calendário. `app/ponto/services/fechamento.py:636` · `app/ponto/services/fechamento.py:749`
-
-Existe um produtor real do defeito remanescente pela tela da CCT.
-
-1. O passivo lavra uma competência e publica um pedido durável coberto. `app/ponto/portas/regen_exportada.py:296` · `app/ponto/portas/celula.py:1533`
-2. O administrador altera a prorrogação noturna da CCT vigente. A tela persiste a regra e sua trilha. `app/core/views_config.py:300` · `app/core/views_config.py:323`
-3. Uma nova apuração leria a regra alterada e a entregaria ao motor. `app/core/regua_cct.py:374` · `app/core/regua_cct.py:461` · `app/ponto/services/fechamento.py:981`
-4. O consumidor encontra a chave, a janela e os feriados iguais. Retorna um processado sem apurar e grava `recalculado_em`. `app/ponto/services/fechamento.py:750` · `app/chamados/reconciliador.py:1655`
-
-A base executaria a apuração solicitada. A candidata pode perder essa oportunidade de corrigir as rubricas de dinheiro. O produtor está presente nas portas de produção. A ocorrência e o valor financeiro em produção estão [nao verificado].
-
-## 1. Os dois bloqueios da b3
-
-| Bloqueio anterior | Veredito |
-|---|---|
-| B1 — corte 21→20 conservando a competência | **Resolvido.** A janela divergente invalida a cobertura. `app/ponto/services/fechamento.py:641` |
-| B1 — feriado retroativo cadastrado | **Resolvido para a alteração das linhas do calendário.** A comparação inclui data, abrangência, UF e município. `app/ponto/services/fechamento.py:632` · `app/ponto/services/fechamento.py:645` |
-| B1 — pedido durável anterior | **Resolvido quanto à apropriação pela nova REGEN.** A prova acompanha somente o INSERT do próprio ato. Um pedido antigo com prova própria ainda pode receber baixa pelo predicado insuficiente. `app/ponto/portas/celula.py:1533` · `app/ponto/services/fechamento.py:750` |
-| B2 — chave publicada após falha do oráculo | **Resolvido.** A exceção marca `falhou_oraculo`, impedindo a publicação da cobertura. `app/ponto/services/fechamento.py:1546` · `app/ponto/services/fechamento.py:1563` · `app/ponto/portas/regen_exportada.py:296` |
-
-A recuperação mediante recusa de procedência tem a ressalva da fila 7. `app/ponto/services/fechamento.py:1547`
-
-## 2. Insumos e laço
-
-| Mudança posterior à lavra | Comportamento da b4 |
-|---|---|
-| Template da escala | Pode conservar a cobertura mesmo após alteração do template e invalidação do mensal. `app/escala/services/cadastro_tipo.py:310` · `app/escala/services/cadastro_tipo.py:353` · `app/ponto/services/fechamento.py:636` |
-| Vínculo, vigência e âncora | A identidade do vínculo fica fora da comparação. Existem rotas próprias de regeneração e invalidação, cujo efeito depende dos dias atingidos. `app/escala/signals.py:73` · `app/escala/signals.py:145` |
-| Abono e ausência parcial | A porta pode invalidar a projeção. O pedido coberto ignora inclusive `derivado_em=None`. `app/ponto/services/ausencia.py:1285` · `app/ponto/services/fechamento.py:2051` · `app/ponto/services/fechamento.py:750` |
-| Justificativa aprovada | A aprovação invalida o mensal. A cobertura permanece elegível mesmo com a mudança da justificativa. `app/ponto/services/justificativa.py:235` · `app/ponto/services/fechamento.py:906` |
-| CCT, aplicação da convenção e regime da empresa | Podem alterar a régua financeira conservando integralmente a cobertura. `app/core/views_config.py:323` · `app/core/services/aplicacao_convencao.py:132` · `app/colaboradores/views.py:564` · `app/core/regua_cct.py:366` |
-| Transferência de empresa | A troca efetiva de `empresa_id` invalida a chave anterior. Uma ida e volta à empresa original pode restabelecer a igualdade, mesmo com outros insumos alterados. `app/colaboradores/views.py:1503` · `app/ponto/services/fechamento.py:747` |
-| Passagem do tempo | O encerramento do turno pode mudar os furos afirmáveis enquanto a cobertura continua igual. `app/ponto/services/fechamento.py:500` · `app/ponto/services/fechamento.py:859` · `app/ponto/services/fechamento.py:1150` |
-
-Essas são manifestações da mesma insuficiência de validade da cobertura. O bloqueio possui prova independente pela porta da CCT. A reprodução financeira de cada uma das demais manifestações está [nao verificado].
-
-**Laço:** uma divergência legítima da cobertura provoca reapuração. Se esta concluir, o consumidor carimba a baixa financeira no mesmo atomic. Uma falha posterior na reconciliação conserva essa baixa. Não identifiquei laço de relavratura infinita produzido pela comparação. `app/chamados/reconciliador.py:1591` · `app/chamados/reconciliador.py:1643` · `app/chamados/reconciliador.py:1655`
-
-## 3. Feriados, abrangência e bordas
-
-- **Calendário comparado.** São todas as linhas de feriado no intervalo ampliado. O modelo possui abrangência nacional, estadual e municipal, sem FK de empresa ou posto. Um feriado de município alheio também invalida a cobertura. `app/core/models.py:5` · `app/core/feriados.py:27` · `app/ponto/services/fechamento.py:632`
-- **Calendário efetivamente usado.** O escritor resolve os feriados de cada colaborador pelo posto do vínculo de cada dia. O juiz usa UF e município normalizado. `app/ponto/services/fechamento.py:894` · `app/core/feriados.py:57` · `app/core/feriados.py:124` · `app/core/feriados.py:135`
-- **Mudança do município do posto.** A tela grava a FK e reavalia os vínculos a partir de hoje. O calendário histórico aplicável pode mudar mesmo com todas as linhas de `Feriado` intactas. É outra manifestação do bloqueio B1. `app/colaboradores/services/estrutura.py:77` · `app/colaboradores/services/vinculo.py:932` · `app/core/feriados.py:166`
-- **Fuso.** A configuração é `America/Sao_Paulo`, com `USE_TZ=True`. O adaptador de competência localiza timestamps conscientes antes de extrair a data. `app/config/settings/base.py:94` · `app/ponto/services/fechamento.py:1935`
-- **Bordas.** Com corte 21, julho apura 21/06–20/07 e busca batidas de 20/06–21/07. A cobertura inclui precisamente essa margem de um dia. A atribuição da jornada usa o dia resolvido pelo motor, com exclusão das jornadas pertencentes às competências adjacentes. `app/ponto/janelas.py:9` · `app/ponto/janelas.py:22` · `app/ponto/services/fechamento.py:633` · `app/ponto/motor_calculo_v2.py:2663` · `app/ponto/motor_calculo_v2.py:2713`
-- A classificação da HE de feriado recebe o dia da jornada. Há também consulta ao calendário pelo vínculo em `feriado_vira_folga`. Logo, as linhas capturadas no carregamento representam parte dos insumos efetivamente usados pelo escritor. `app/ponto/motor_calculo_v2.py:3107` · `app/ponto/calculador/regras.py:406` · `app/escala/models.py:1534`
-
-## 4. Falha ou recusa do oráculo
-
-| Situação | Persistência e recuperação |
-|---|---|
-| Falha técnica durante a REGEN | Mensal e `DiaPago motor` podem permanecer gravados. O savepoint do oráculo volta. A REGEN deixa a chave ausente. `app/ponto/services/fechamento.py:1513` · `app/ponto/services/fechamento.py:1546` · `app/ponto/portas/regen_exportada.py:296` |
-| Falha técnica no consumidor durável | A exceção sobe com `propagar_falha=True`, o atomic financeiro volta e `recalculado_em` permanece vazio. `app/ponto/services/fechamento.py:1557` · `app/ponto/services/fechamento.py:1572` · `app/chamados/reconciliador.py:1643` |
-| Recusa de procedência | A chave fica ausente na REGEN. Entretanto, na recuperação o escritor contabiliza a recusa, mantém `falha_lavra=None` e retorna processado. O consumidor pode baixar o pedido com o oráculo ainda incompleto. `app/ponto/services/fechamento.py:1547` · `app/ponto/services/fechamento.py:1561` · `app/chamados/reconciliador.py:1655` |
-| GUARDA | O veto definitivo `competencia_entregue` possui trilha e permite baixa pelo contrato existente. `app/ponto/services/fechamento.py:1604` · `app/chamados/reconciliador.py:1654` |
-
-Quem tenta novamente é o consumidor agendado a cada minuto. Após cinco tentativas malsucedidas, o evento fica morto, visível ao vigia e fora da seleção automática. `app/config/crons.py:429` · `app/chamados/reconciliador.py:1433` · `app/chamados/reconciliador.py:1473`
-
-No despacho direto sem cobrança viva, a recuperação depende dos callbacks existentes. A falha persistente pode terminar sem pedido financeiro durável. Essa limitação vem da base. `app/ponto/portas/celula.py:278` · `app/ponto/services/fechamento.py:2254`
-
-## 5. FILA — sete itens
-
-| Item | Avaliação |
-|---|---|
-| 1. Despachos anteriores fora do filtro | Permanece. Limpeza futura e lavra independente da célula ainda podem agendar o mensal. `app/ponto/portas/celula.py:360` · `app/ponto/portas/celula.py:1567` |
-| 2. Travas e relógio | Permanecem as ordens preexistentes e leituras independentes do instante. O envelhecimento temporal da cobertura integra o bloqueio B1. `app/chamados/services/passivo_validado.py:432` · `app/ponto/portas/celula.py:274` · `app/ponto/services/fechamento.py:859` |
-| 3. Agrupamento | Continua havendo um representante por competência. Uma alteração posterior de corte pode redistribuir vários dias originalmente agrupados. O alcance dessa redistribuição no lote real está [nao verificado]. `app/ponto/portas/celula.py:1524` |
-| 4. Contrato amplo do retorno antecipado | Permanece. O retorno precede filtros, coleta de furos e modos de escrita. O único chamador de produção localizado com `pedido_regen` usa a combinação financeira esperada. `app/ponto/services/fechamento.py:752` · `app/chamados/reconciliador.py:1650` |
-| 5. Grade parcial ou legitimamente ausente | Permanece. A grade parcial pode receber cobertura, enquanto uma lavra legitimamente sem grade deixa a chave ausente. `app/ponto/services/fechamento.py:1326` · `app/ponto/services/fechamento.py:1375` · `app/ponto/portas/regen_exportada.py:296` |
-| 6. Invalidação excessiva por feriado | Nova fila. Alterações de feriados alheios provocam reapuração desnecessária. Há uma consulta adicional por conferência de cobertura. Custo medido [nao verificado]. `app/ponto/services/fechamento.py:644` |
-| 7. Recusa do oráculo e recuperação direta | A recusa pode concluir a etapa financeira com oráculo incompleto. A rota direta continua sem reentrega durável garantida. São comportamentos preexistentes, preservados pela b4. `app/ponto/services/fechamento.py:1547` · `app/ponto/services/fechamento.py:2254` |
-
-## 6. Chamadores fora do lote
-
-| Entrada | Conferência contra o diff fornecido |
-|---|---|
-| Batida de chão | Continua por `registrar_batida`. O atributo da cobertura nasce exclusivamente no par do passivo. `app/api/views_core.py:649` · `app/ponto/registro_batida.py:274` · `app/chamados/services/passivo_validado.py:534` |
-| HE | Decisão e revogação chamam o mensal sem cobertura da REGEN. `app/ponto/portas/he.py:250` · `app/ponto/portas/he.py:549` |
-| Escala | Conserva os padrões da porta, inclusive a emissão imediata do pedido durável. `app/escala/signals.py:73` · `app/ponto/portas/celula.py:412` |
-| Feriado | Conserva o recorte futuro de regeneração e o despacho preexistente. `app/ponto/services/cadastro_futuro.py:78` · `app/ponto/services/cadastro_futuro.py:95` |
-| Retratação | Passa por `anotar`, com `criada=False` por padrão. `app/ponto/registro_batida.py:267` · `app/ponto/registro_batida.py:387` · `app/ponto/registro_batida.py:398` |
-| POST de recálculo | Continua chamando diretamente o escritor. `app/ponto/views.py:1276` |
-| Reconciliador | Pedidos sem cobertura válida continuam pela apuração habitual. Pedidos cobertos têm o retorno antecipado novo, sujeito ao bloqueio B1. `app/chamados/reconciliador.py:1650` · `app/ponto/services/fechamento.py:740` |
-
-## 7. R1 a R12 e mutantes
-
-O resultado fornecido registra **1.092 testes aprovados na candidata**. O RED da volta anterior registra 14 testes, três falhas e os nomes de R10, R11 e R12. `x_9_red.txt:1` · `x_9_red.txt:2` · `x_9_red.txt:3` · `x_9_red.txt:4` · `x_9_red.txt:5` [nao verificado]
-
-| RED | Asserção semântica localizada |
-|---|---|
-| R1 | Uma lavra mensal e diária. `app/chamados/tests/test_o317_b1_lavra_unica.py:136` |
-| R2 | Sobrevivência do retrato. `app/chamados/tests/test_o317_b1_lavra_unica.py:143` |
-| R3 | Uma única Pauta. `app/chamados/tests/test_o317_b1_lavra_unica.py:160` |
-| R4 | Uma lavra com hash igual. `app/chamados/tests/test_o317_b1_lavra_unica.py:170` |
-| R5 | Lavra direta e durável da vizinha. `app/chamados/tests/test_o317_b1_lavra_unica.py:197` · `app/chamados/tests/test_o317_b1_lavra_unica.py:224` |
-| R6 | Rollback e reaplicação. `app/chamados/tests/test_o317_b1_lavra_unica.py:258` · `app/chamados/tests/test_o317_b1_lavra_unica.py:263` |
-| R7 | Recuperação dos minutos da grade. `app/chamados/tests/test_o317_b1_lavra_unica.py:295` |
-| R8 | Preservação da pergunta e reapuração da competência relida. `app/chamados/tests/test_o317_b1_lavra_unica.py:336` · `app/chamados/tests/test_o317_b1_lavra_unica.py:352` |
-| R9 | Próxima batida pela própria instância. `app/chamados/tests/test_o317_b1_lavra_unica.py:370` |
-| R10 | Pedido anterior intacto e nova apuração do feriado. `app/chamados/tests/test_o317_b1_lavra_unica.py:418` · `app/chamados/tests/test_o317_b1_lavra_unica.py:427` |
-| R11 | Nova janela e remoção da diária antiga. `app/chamados/tests/test_o317_b1_lavra_unica.py:452` · `app/chamados/tests/test_o317_b1_lavra_unica.py:453` |
-| R12 | Pedido pendente durante falha técnica e recuperação posterior. `app/chamados/tests/test_o317_b1_lavra_unica.py:482` · `app/chamados/tests/test_o317_b1_lavra_unica.py:501` |
-
-As fronteiras entre fixture e asserção do defeito estão explícitas. O dado fornecido omite os tracebacks completos dos três REDs novos. A causa efetiva de cada vermelho está [nao verificado]. A bateria de mutantes fica para o corte posterior solicitado.
-
-**Mutante que falta:** aceitar a cobertura antiga após mudança da régua financeira, conservando empresa, colaborador, competência, janela e feriados. O RED necessário deve alterar a CCT pela porta real entre o commit da REGEN e o consumo do pedido, exigindo nova apuração da rubrica. `app/core/views_config.py:323` · `app/ponto/services/fechamento.py:750`
-
-Também falta caracterizar expressamente a recusa `RecusaDeProcedencia`, pois R12 injeta somente `ValueError`. `app/ponto/services/fechamento.py:1547` · `app/chamados/tests/test_o317_b1_lavra_unica.py:468`
-
-## 8. Censo dos campos do diff
-
-| Campo ou estado | Quem escreve | Quem lê |
-|---|---|---|
-| `_lavras_regen_do_plantio` | Contexto do par, com restauração pelo `ExitStack`. `app/ponto/registro_batida.py:255` | REGEN e batida recém-criada. `app/ponto/portas/regen_exportada.py:266` · `app/ponto/registro_batida.py:274` |
-| `lavras_completas`, `janela`, `feriados` | Escritor mensal. `app/ponto/services/fechamento.py:1563` | REGEN. `app/ponto/portas/regen_exportada.py:296` |
-| `falhou_oraculo` | Inicialização e tratamento da exceção. `app/ponto/services/fechamento.py:1110` · `app/ponto/services/fechamento.py:1546` | Publicação da lavra completa. `app/ponto/services/fechamento.py:1563` |
-| `pedidos_duraveis` | Porta da célula acrescenta a emissão adiada. `app/ponto/portas/celula.py:419` | REGEN executa as emissões. `app/ponto/portas/regen_exportada.py:302` |
-| `lavras_regen` | REGEN publica o mapa. `app/ponto/portas/regen_exportada.py:301` | Emissor durável e callback direto. `app/ponto/portas/celula.py:1534` · `app/ponto/services/fechamento.py:2239` |
-| `pedido_recalculo.chave_lavrada`, `insumos_lavrados` | INSERT da porta da célula. `app/ponto/portas/celula.py:1533` | Escritor mensal. `app/ponto/services/fechamento.py:743` · `app/ponto/services/fechamento.py:750` |
-| `pedido_recalculo.autor_id`, `motivo`, `ator` | Emissor durável. `app/ponto/portas/celula.py:1526` | Escritor mensal e trilha do veto. `app/ponto/services/fechamento.py:742` · `app/ponto/services/fechamento.py:1604` |
-| `EventoCelula.celula_id`, `colaborador_id`, `data` | Porta única de emissão. `app/ponto/portas/celula.py:1513` | Agrupamento e derivação financeira do consumidor. `app/chamados/reconciliador.py:1586` · `app/chamados/reconciliador.py:1648` |
-| `recalculado_em`, `processado_em`, `tentativas`, `erro` | Consumidor. `app/chamados/reconciliador.py:1615` · `app/chamados/reconciliador.py:1655` | Seleção, reentrega, vigia e retenção. `app/chamados/reconciliador.py:1473` · `app/chamados/reconciliador.py:1591` · `app/chamados/reconciliador.py:1631` |
-| `empresa_id`, `dia_inicio_competencia`, `mes`, `ano` | Cadastro e escritor mensal. `app/colaboradores/views.py:564` · `app/colaboradores/views.py:1503` · `app/ponto/services/fechamento.py:1405` | Juiz da janela, escritor, emissor e consumidor. `app/ponto/janelas.py:66` · `app/ponto/portas/celula.py:1528` · `app/ponto/services/fechamento.py:746` |
-| `Feriado.data`, `abrangencia`, `uf`, `municipio` | Cadastro de feriados. `app/core/views_config.py:70` · `app/core/views_config.py:83` · `app/core/views_config.py:201` | Carregador e juiz de alcance, comparação da cobertura. `app/core/feriados.py:57` · `app/core/feriados.py:96` · `app/ponto/services/fechamento.py:632` |
-| `minutos_previstos`, `minutos_abonados`, `minutos_realizados` | Escritor mensal e lavra/retrato de `DiaPago`. `app/ponto/services/fechamento.py:1442` · `app/ponto/services/dia_pago.py:571` | REGEN, confirmação de cobertura e grade. `app/ponto/portas/regen_exportada.py:77` · `app/ponto/portas/regen_exportada.py:296` |
-| `regen['chave_lavrada']`, `regen['mudou']` | Retorno da REGEN. `app/ponto/portas/regen_exportada.py:329` | Recibo do comando e decisão de Pauta. `app/chamados/services/passivo_validado.py:472` · `app/chamados/services/passivo_validado.py:547` · `app/chamados/management/commands/materializar_passivo_validado.py:119` |
-
-## 9. Classes que já reprovaram obra
-
-- **Escritor fora da porta e juiz duplicado:** o diff conserva o escritor financeiro e o juiz da competência. `app/ponto/portas/regen_exportada.py:282` · `app/ponto/services/fechamento.py:1969`
-- **Estado em memória sobrevivendo ao ato:** o atributo é restaurado ou removido. O mapa capturado pelos callbacks continua disponível conforme a finalidade do despacho. `app/ponto/registro_batida.py:259` · `app/ponto/services/fechamento.py:2264`
-- **Relógio fora da borda:** a REGEN recebe `hoje` do ato. A apuração continua dependente do instante da própria passada. `app/chamados/services/passivo_validado.py:543` · `app/ponto/services/fechamento.py:859`
-- **Except que engole:** a falha técnica do oráculo impede a cobertura. A recusa e o despacho direto conservam os limites da fila 7. `app/ponto/services/fechamento.py:1546` · `app/ponto/services/fechamento.py:2254`
-- **Campo com dois significados:** `mudou` permanece destinado à decisão de Pauta. A chave publicada representa confirmação da lavra. `app/chamados/services/passivo_validado.py:547` · `app/ponto/portas/regen_exportada.py:296`
-- **Selo sem mordida e dinheiro:** o bloqueio remanescente está na baixa de pedido cujo efeito financeiro já envelheceu, apesar da igualdade dos insumos hoje comparados. `app/ponto/services/fechamento.py:636` · `app/ponto/services/fechamento.py:750`
-
-**LEI-AKITA padrao=Single Writer Principle | bloqueia pela validade insuficiente da cobertura | onde: app/ponto/services/fechamento.py:636**
-
-Verificação em série, somente leitura. A janela de `app/ponto/portas/celula.py:479` a `:626` excedeu o limite solicitado sem justificativa prévia. Identidade Git, execução independente dos testes, mutantes e efeitos em produção [nao verificado].
-
-_4011 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4012 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
