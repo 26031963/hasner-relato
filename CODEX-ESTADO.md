@@ -1,7 +1,119 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 21:26** · publicado em **17/12/2026 21:31** (UTC-3)
+> Ultima resposta processada: **17/12/2026 21:38** · publicado em **17/12/2026 21:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 21:38 · sessao 170757950204 · PORTA-DO-EXPORT-SEM-BECO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar a suíte Django e os mutantes | onde: app/manage.py:11
+
+As cinco curas estão no diff da cópia, sobre o HEAD `92c31fa2f5ca253f0111f7c33ae835a9c5d79815`. São 11 arquivos alterados, sem commit.
+
+## Curas e mutantes
+
+### B1 — Segunda geração
+
+A retenção passa a considerar as matrículas presentes no TXT vigente. Quem ficou retido na primeira geração continua sujeito à decisão de HE. `app/folha/export.py:1119`.
+
+**RED esperado:** a segunda geração inclui indevidamente a pessoa retida. Teste `test_segundo_txt_e_previa_ainda_retem_a_he_da_primeira_geracao`, `app/folha/tests/test_he_retem_so_o_colab.py:318`. Execução [nao verificado].
+
+Mutante que restaura a dispensa empresarial após a primeira entrega:
+
+```diff
+-    if getattr(empresa, 'he_pendente_trava_export', False) and empresa.janela_he_ativa:
++    if (getattr(empresa, 'he_pendente_trava_export', False)
++            and empresa.janela_he_ativa and not competencia_entregue(empresa.pk, mes, ano)):
+```
+
+### B2 — Medição e retrato
+
+Quando a relavra altera o retrato ou o universo retido, o comando repete a medição antes de carimbar. Uma segunda mudança impede a conclusão daquela tentativa. `app/folha/porta_export.py:770`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:260`.
+
+**RED esperado:** carimbo PRONTA apesar da divergência do builder da pessoa liberada. O teste cobre também o caminho inverso. `app/folha/tests/test_he_retem_so_o_colab.py:328`. Execução [nao verificado].
+
+Mutante que volta a carimbar a primeira medição:
+
+```diff
+-                    for _ in range(2):
+-                        r = medir(emp, mes, ano)
+-                        with transaction.atomic():
+-                            if _atualizar_retrato_he(emp, mes, ano, r):
+-                                continue
+-                            res = concluir(emp, mes, ano, linha, r)
+-                            break
+-                    else:
+-                        raise RuntimeError('O retrato de HE mudou durante a conferência. Confira novamente.')
++                    r = medir(emp, mes, ano)
++                    _atualizar_retrato_he(emp, mes, ano, r)
++                    res = concluir(emp, mes, ano, linha, r)
+```
+
+### B3 — Batida entre medição e POST
+
+A porta real da batida fornece `apos_lavra=relavrar_colaborador` ao recálculo por evento. `app/ponto/registro_batida.py:264`.
+
+**RED esperado:** o TXT inclui a pessoa cuja nova batida criou HE pendente. O teste registra a batida pela porta real e executa os callbacks. `app/folha/tests/test_he_retem_so_o_colab.py:372`. Integração Django [nao verificado].
+
+**RED observado em memória:** o teste complementar recebeu zero chamadas à relavra com a fonte da base. Com a cura, recebeu a chamada esperada e passou. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:253`.
+
+```diff
+-        from ponto.services.he_pendente_lavrado import relavrar_colaborador
+@@
+-                              dias_da_jornada=tuple(sorted(dias)), serializar=True,
+-                              apos_lavra=relavrar_colaborador)
++                              dias_da_jornada=tuple(sorted(dias)), serializar=True)
+```
+
+### B4 — Ranking
+
+O template renderiza o endereço publicado, com link visível e minutos. `app/templates/relatorios/ranking_furos.html:79`.
+
+**RED esperado:** ausência do link no HTML renderizado. `app/folha/tests/test_he_retem_so_o_colab.py:530`. Execução [nao verificado].
+
+```diff
+-          {% for dia in l.folha_destinos %}<div><a href="{{ dia.href }}">Gestão de HE · {{ dia.dia_minutos }}</a></div>{% endfor %}
+```
+
+### B5 — Prévia da proposta
+
+O retido por HE com jornada completa permanece na lista, com zero propostas e efeito `continua fora`. Incluí também sua publicação no CSV da mesma prévia. `app/folha/previa.py:117`, `app/folha/views.py:751`.
+
+**RED esperado:** lista vazia apesar da retenção por HE. `app/folha/tests/test_he_retem_so_o_colab.py:409`. Execução [nao verificado].
+
+```diff
+-            elif item['motivo'] == 'he_sem_decisao':
+-                base['efeito'] = 'continua fora'
+-                linhas.append(base)
+```
+
+## Execução
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
+  --settings=config.settings_test \
+  folha.tests.test_he_retem_so_o_colab \
+  folha.tests.test_previa_proposta \
+  ponto.tests.test_e5_evento_mantem_o_gravado \
+  ponto.tests.test_juiz_unico_eventos \
+  ponto.tests.test_razao_sobra_c15n_sem_banco \
+  ponto.tests.test_atela_pergunta_sem_par \
+  relatorios.tests.test_selo_leitores_no_mesmo_numero
+```
+
+Resultado antes e depois das curas: importação bloqueada por `ModuleNotFoundError: No module named 'django.core'`, em `app/manage.py:11`.
+
+Execuções adicionais:
+
+| Comando | Resultado |
+|---|---|
+| `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest ponto.tests.test_razao_sobra_c15n_sem_banco` | 11 passaram |
+| `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest ponto.tests.test_juiz_unico_eventos` | 45 passaram, 1 erro de ambiente (`app/ponto/tests/test_juiz_unico_eventos.py:469`) |
+| `git diff --check` | RC 0 |
+| Compilação em memória dos 10 arquivos Python alterados | RC 0 |
+
+Os dublês vizinhos receberam o contrato do callback e as asserções da medição foram ajustadas à repetição autorizada pelo B2. `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:121`, `app/ponto/tests/test_juiz_unico_eventos.py:143`, `app/folha/tests/test_he_retem_so_o_colab.py:348`.
+
+**Certificação RED-CERTO, suíte Django e comportamento integral em produção permanecem [nao verificado].** Os mutantes acima estão descritos para a verificação pelo Code. [nao verificado]
 
 ## 17/12 21:26 · sessao 55c815bd5fb8 · BO-[nome]-DESTRAVA · construtor · origem=Code
 
@@ -2835,156 +2947,4 @@ Cada bloco é aplicável individualmente sobre a entrega, a partir da raiz da c�
 
 **LEI-AKITA padrao=Single Writer Principle | certificação pendente | onde: app/ponto/services/fechamento.py:1563**
 
-## 17/12 20:17 · sessao 4884e30fef83 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | proximo: provar a trava compartilhada nas lavras e estratificar o alcance | onde: app/folha/export.py:612
-
-## 1. Quem segura a Empresa
-
-A medida aponta dois caminhos dominantes, **o recálculo mensal e o cartório**. Ambos adquirem Empresa antes de Colaborador. `app/ponto/services/fechamento.py:2254–2263` · `app/ponto/services/cartorio.py:1055–1093`
-
-A sonda registra `RowShareLock` na relação, considera qualquer trava pendente da transação e infere a posse pela primeira amostra sem espera. Portanto, a identificação da função é por compatibilidade da sequência de tabelas. A posse exata de cada linha e o SQL executado estão [nao verificado]. `x_6_janela.py:7–28` (anexo)
-
-### Posse por conjunto de tabelas
-
-E = Empresa, C = Colaborador. Os valores são segundos de posse estimada nos anexos.
-
-| Conjunto além de E+C | 18:56 | 08:22 | Função compatível na cópia |
-|---|---:|---:|---|
-| DiaPago + FechamentoMensal | 71,8 | 39,8 | `recalcular_fechamento_mes`, sob `_colaborador_do_evento_travado`. `app/ponto/services/fechamento.py:2195–2197,2254–2263` |
-| Apenas E+C | 33,0 | 14,4 | `julgar_colab`, com julgamento que termina sem lavra, ou `_rodar`, com competência repetida. `app/ponto/services/cartorio.py:1641–1659` · `app/ponto/services/fechamento.py:2185–2193` |
-| CelulaDia | 11,1 | 0,5 | `carimbar` → `salvar_e_emitir`, atualização de insumos. `app/ponto/portas/celula.py:1526–1547,1786–1807` |
-| CelulaDia + auditoria + EventoCelula | 9,0 | 0,5 | `lavrar_veredito` → `carimbar`. `app/ponto/services/cartorio.py:2181–2212` · `app/ponto/portas/celula.py:1682–1712` |
-| Chamado + Disputa + Pergunta + Followup + célula + auditoria + evento, com ou sem Justificativa | 5,3 | 15,0 | `julgar_colab` → emissão e repasse por `_abrir_chamado`. `app/ponto/services/cartorio.py:2110–2241` · `app/ponto/management/commands/detectar_ausencias.py:784–831` |
-| Chamado + Disputa + Pergunta + célula + auditoria + evento | — | 19,1 e 0,8 | Mesmo caminho de emissão, atualização e repasse. `app/ponto/services/cartorio.py:1123–1173,2155–2181` |
-| Chamado + Disputa + célula + auditoria + evento | — | 0,0 | Compatível com reconciliação do cartório. Ramo exato [nao verificado]. `app/ponto/services/cartorio.py:1123–1173` |
-| Chamado + célula | 1,1 | — | Compatível com `_espelhar_marcos`. `app/ponto/management/commands/detectar_ausencias.py:546–573` |
-| Auditoria | 0,6 | 0,3 | `core.observ.evento` escreve a tabela. A função que originou o ato está [nao verificado]. `app/core/observ.py:94,152` |
-| CelulaDia + EventoCelula | 0,2 | — | Compatível com `carimbar_precedencia`. `app/ponto/portas/celula.py:1810–1821` |
-| Somente Empresa | 0,0 | — | Aquisição inicial compatível com qualquer chamador de `travar_entrega`. Função específica [nao verificado]. `app/folha/export.py:599–618` |
-
-Fontes dos valores: `x_3_pior_janela_1856.txt:5–13` · `x_4_janela_0822.txt:5–13` (anexos).
-
-### Maiores posses
-
-- **18:56:** 13 das 15 maiores posses apresentam a sequência do mensal, carregando insumos e apurando antes de escrever FechamentoMensal e DiaPago. O caso de 19:00:32 apresenta 5,5 s de espera e 4,6 s de posse estimada. `x_3_pior_janela_1856.txt:15–29` · `app/ponto/services/fechamento.py:723–844,965,1370,1417–1428`
-- **19:00:18, 3,4 s:** cartório, com emissão e repasse. **19:00:06, 2,5 s:** cartório compatível com julgamento sem lavra, após ler célula, batidas, chamados e disputas. `x_3_pior_janela_1856.txt:18,24` · `app/ponto/services/cartorio.py:1641–1659,2181–2241`
-- **08:30:36, 08:30:11, 08:31:11 e 08:31:20:** cartório, com posses de 15,0, 9,5, 5,6 e 4,0 s. A leitura de `PushSubscription` é compatível com o envio síncrono de push dentro do julgamento. Tempo exclusivamente gasto na rede [nao verificado]. `x_4_janela_0822.txt:15–19` · `app/ponto/management/commands/detectar_ausencias.py:784–797` · `app/chamados/services/disputa_emissao.py:1913–1945`
-- As demais maiores posses da manhã são compatíveis com o mensal, salvo a passada de 08:30:07 de 1,8 s, compatível com cartório sem lavra. `x_4_janela_0822.txt:18–29` · `app/ponto/services/cartorio.py:1641–1659`
-
-**As 90 transações sem escrita de 18:08:** o enunciado informa 12,5 s. O resumo fornece 98 transações, 15,0 s de posse e zero espera na janela. A divisão entre cartório sem lavra e deduplicação mensal está [nao verificado]. `x_5_resumo_17_janelas.txt:8` · `app/ponto/services/fechamento.py:2191–2193` · `app/ponto/services/cartorio.py:1641–1659`
-
-## 2. Por que a trava existe e quanto precisa durar
-
-Existem três obrigações:
-
-1. **Entrega × lavra.** O TXT deve observar uma apuração coerente com os abertos gravados. A lavra deve observar o TXT vigente quando aplicar K6. A exclusão fecha a corrida entre conferir a entrega e publicar a escrita. `app/folha/views.py:135,181–188,266` · `app/ponto/services/fechamento.py:1079–1110`
-2. **Cadastro × competência.** O mensal relê Colaborador e Empresa sob trava, calcula a competência da empresa atual e repete a aquisição se houve transferência. `app/ponto/services/fechamento.py:2184–2196,2243–2263`
-3. **Atos de frota.** A restauração de previsto usa Empresa para serializar a fotografia e os hashes anterior e posterior da frota. `app/ponto/portas/regen_exportada.py:145–181`
-
-A exclusão com a entrega precisa alcançar o commit do ato protegido. Entretanto, existe uma diferença entre excluir uma entrega e excluir a lavra de outro colaborador. Hoje ambas disputam o mesmo `FOR NO KEY UPDATE`. `app/folha/export.py:582–618`
-
-A batida já atravessa escopos distintos de cartório e mensal. O mensal roda no `on_commit`, que, em autocommit, continua pagando seu custo no request. `app/ponto/registro_batida.py:222–230,254–262` · `app/ponto/services/fechamento.py:2178–2219` · `app/docs/BACKLOG.md:819`
-
-## 3. MENOS-E-MAIS — duas candidatas
-
-### A. Compartilhar a trava de Empresa nas lavras individualizadas
-
-**Candidata preferida para prova.** Usar `FOR SHARE` na mesma linha de Empresa nas lavras por colaborador, conservando `FOR NO KEY UPDATE` no TXT, REGEN e demais atos exclusivos. A compatibilidade deve ser provada no PostgreSQL real [nao verificado]. `app/folha/export.py:599–618` · `app/chamados/models.py:3150–3204`
-
-Com esse desenho, espera-se permitir que dois colaboradores distintos apurem simultaneamente, preservando a exclusão com a entrega e a serialização das operações do mesmo colaborador. Ganho quantitativo [nao verificado].
-
-**Há um impedimento concreto para aplicar a troca indiscriminadamente ao cartório.** O repasse pode alcançar outros colaboradores por relações legadas entre Pergunta, Disputa e Chamado. O cartório já adquiriu seu primeiro Colaborador quando chega ao repasse. Compartilhar Empresa pode expor um impasse entre dois donos cruzados. `app/ponto/services/cartorio.py:1091` · `app/chamados/services/disputa_emissao.py:964–1040`
-
-O mensal individualizado é o primeiro alcance demonstrável. Para incluir cartório, é necessário provar o conjunto de donos e sua aquisição ordenada pela porta existente. O custo é alterar o modo na porta de trava, conferir a reentrada e provar a concorrência. A eliminação integral da fila da batida permanece [nao verificado].
-
-### B. Reusar a Empresa relida e evitar aquisições redundantes
-
-O adaptador já deduplica competências, porém consulta a chave depois de adquirir Empresa e Colaborador. A aquisição repetida e a carga redundante podem ser reduzidas, preservando a reconferência de empresa e corte. `app/ponto/services/fechamento.py:551–566,2184–2197`
-
-Custo menor de construção e de prova. Continua existindo a fila entre colaboradores distintos. Economia produtiva [nao verificado].
-
-**Decisão técnica:** A enfrenta a causa estrutural da fila. B reduz trabalho sob a trava. A segurança da extensão de A ao cartório ainda precisa ser demonstrada. `CLAUDE.md:175–179` · `app/chamados/services/disputa_emissao.py:964–1040`
-
-## 4. Censo de impacto
-
-Os **14 sítios explícitos de aquisição** na cópia são:
-
-| Ato | Sítios |
-|---|---|
-| Mensal por evento e cartório | `app/ponto/services/fechamento.py:2256` · `app/ponto/services/cartorio.py:1067` |
-| TXT web e regeração | `app/folha/views.py:135` · `app/folha/management/commands/regerar_txt_dominio.py:67` |
-| Mensal genérico | `app/ponto/services/fechamento.py:765,1100` |
-| Regeneração e restauração de previsto | `app/ponto/portas/celula.py:276` · `app/ponto/portas/regen_exportada.py:148` |
-| Revisão, HE, ausência e plano de folgas | `app/ponto/services/par_relampago_na_lista.py:184` · `app/ponto/portas/he.py:163` · `app/ponto/services/ausencia.py:83` · `app/escala/views_plano_folgas.py:121` |
-| Backfill de fio e diff Partido | `app/chamados/management/commands/backfill_fio_morto_e4b.py:474` · `app/ponto/management/commands/diff_reclassificar_partido.py:244` |
-
-Leitores da sentinela abrangem essas portas e `DecisaoPergunta.registrar`. Qualquer alteração de modo deve preservar a ordem Empresa → Colaborador e a validade do registro transacional. `app/folha/export.py:621–665` · `app/chamados/models.py:5284`
-
-Outros concorrentes e consumidores relevantes:
-
-- Cadastro de Empresa, por `save` e `update`. `app/colaboradores/services/estrutura.py:18–28`
-- Escrita e invalidação do TXT, por `ExportacaoDominio.registrar` e `invalidar`. `app/folha/models.py:143–187`
-- Cartão e aplicativo, que consomem o mensal gravado. `app/relatorios/cartao_pela_celula.py:48–69` · `app/api/views.py:1633–1642`
-- Aprovação concorrente do mensal e recálculo repetido do passivo já possuem obras próprias. `app/docs/BACKLOG.md:3345,1808`
-
-## 5. ENTRADA-DE-OBRA
-
-### (1) JÁ FAZ?
-
-Já mantém o mensal por evento, deduplica competências e protege a batida persistida contra falhas do recálculo. A concorrência entre lavras de colaboradores distintos ainda é restringida pela trava exclusiva de Empresa. `app/ponto/services/fechamento.py:2178–2219` · `app/folha/export.py:612–613`
-
-### (2) QUANTO AFETA?
-
-**1.627 de 7.197 respostas 200 acima de 5 s**, ou 22,6%, com p95 de 20,9 s e máximo de 71 s. O RELATO declarou que o sintoma passou no piso da entrada às 02:23. `app/docs/RELATO.md:8290`
-
-Espera somada por janela, em segundos:
-
-| Hora | Espera | Hora | Espera |
-|---|---:|---|---:|
-| 08:22 | 9,4 | 18:27 | 8,5 |
-| 08:32 | 4,7 | 18:36 | 0 |
-| 08:41 | 0 | 18:46 | 19,1 |
-| 17:30 | 11,1 | 18:56 | 110,4 |
-| 17:39 | 0 | 19:05 | 5,0 |
-| 17:49 | 0 | 19:15 | 0 |
-| 17:58 | 30,8 | 19:24 | 1,2 |
-| 18:08 | 0 | 19:34 | 0 |
-| 18:17 | 0 | 19:43 | 2,3 |
-| | | 19:53 | 44,7 |
-| | | 20:02 | 0 |
-
-**Total: 247,2 s de espera estimada, 878,8 s de posse estimada e 11 de 20 janelas com espera.** Na pior janela, 54,4% da posse corresponde à assinatura mensal e 25,0% à de duas tabelas. `x_5_resumo_17_janelas.txt:1–20` · `x_3_pior_janela_1856.txt:3–6`
-
-Batidas acima de 5 s por janela, colaboradores e dias efetivamente atingidos pela causa [nao verificado].
-
-### (3) CABE NA ORIGEM?
-
-Sim como candidata técnica, na porta existente de trava de entrega e nos chamadores que individualizam as lavras. `app/folha/export.py:599–618` · `app/ponto/services/fechamento.py:2256`
-
-**O portão atual ainda não fecha.** O corte posterior das 18:45 exige estratificação por causa, conferência do universo e falso positivo e falso negativo zerados. Essa demonstração falta no material fornecido. `app/docs/CORTES.md:710`
-
-## 6. Prova necessária antes do brief de construção
-
-Como a entrada ficou pendente, o brief fica condicionado aos seguintes REDs pela porta real:
-
-| RED | Mutante que deve morrer |
-|---|---|
-| Dois colaboradores da mesma Empresa, lavras simultâneas | Restaurar exclusividade entre lavras independentes |
-| Mesmo colaborador, dois fatos concorrentes | Retirar a trava de Colaborador |
-| TXT nas duas ordens de aquisição | Permitir TXT simultâneo à publicação protegida |
-| Cartórios com donos cruzados no repasse | Adquirir o segundo dono fora da ordem |
-| Transferência e virada do corte | Aproveitar Empresa ou competência da leitura antiga |
-| Competência guardada e exportada fora da guarda | Suprimir veto, trilha ou preservação da fotografia anterior |
-
-Fundamentos dos REDs: `app/ponto/services/fechamento.py:2184–2197,2243–2263` · `app/chamados/services/disputa_emissao.py:964–1040` · `app/ponto/tests/test_feriado_guarda_c11n.py:84` · `app/docs/LEIS.md:160–161`
-
-**Limites:** preservar a porta, o juiz e o escritor únicos. Sem fila nova, cron, mudança de regra de cálculo ou ampliação do alcance sobre competência exportada. `CLAUDE.md:175–179,194–196`
-
-**Padrão:** Single Writer Principle, conservando uma única autoridade de aquisição da trava e os escritores existentes. `app/docs/GLOSSARIO.md:12` · `app/docs/LEIS.md:146`
-
-**Perguntas de lei: 0.** As pendências são de prova técnica e medição causal. `CLAUDE.md:199–207` · `app/docs/CORTES.md:710`
-
-Nenhum arquivo alterado. Execução dos REDs, confirmação do hash Git e atribuição causal individual em produção [nao verificado].
-
-_3980 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3981 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
