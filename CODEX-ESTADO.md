@@ -1,7 +1,147 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 08:55** · publicado em **18/12/2026 08:55** (UTC-3)
+> Ultima resposta processada: **18/12/2026 09:01** · publicado em **18/12/2026 09:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 09:01 · sessao 18784fcae098 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code executar suíte Django e certificar RED e mutantes | onde: app/manage.py:11
+
+## c63 — INTERVALO-PRE-ASSINALADO-CONTRATO
+
+Cura entregue nos dois arquivos autorizados. AST válido e 109 testes verdes em ensaio em memória, com infraestrutura simulada. Certificação oficial [nao verificado]. [nao verificado]
+
+### Decisões executadas
+
+| Decisão | Resultado | Evidência |
+|---|---|---|
+| D1 | Entrada gravada S recebe o dia julgado pela autoridade alimentada pela ata. | `motor_calculo_v2.py:579-592` |
+| D2 | C1 e c62 passam. | `test_intervalo_pre_assinalado.py:182-233` |
+| D3 | Turnos curtos sem alcance da janela têm devido, desconto, suprimido e indenização zero. | `test_intervalo_pre_assinalado.py:416-441` |
+| D4 | 180 minutos trabalhados, desconto e indenização zero. O RED adicional detecta o devido indevido de 60. | `test_intervalo_pre_assinalado.py:423-436` |
+| D5 | Déficits 40 e 10 preservados nas duas flags. Caso 15 preservado. | `test_intervalo_pre_assinalado.py:554-625` |
+| D6 | Jornada integral com HE zero e excedente efetivo de 30 minutos conferidos no motor e no leitor. | `test_intervalo_pre_assinalado.py:146-154` |
+| D7 | Interseção parcial de 30 minutos preservada. | `test_intervalo_pre_assinalado.py:726-743` |
+
+**Precedência em D1.** As E conservam o dia publicado por `_dia_do_turno`. Para a entrada S, vale `Turno.data_turno` da autoridade que montou o período com os papéis da ata. A complementação ocorre no mapa existente, antes da conversão dos turnos em períodos. `motor_calculo_v2.py:554-592,970-980,2733-2741` [nao verificado]
+
+A variante de divergência entre os dias dos dois juízos utiliza um dublê da resposta anterior. A montagem efetiva e a leitura da ata são reais. `test_intervalo_pre_assinalado.py:124-154`
+
+### RED-CERTO
+
+| Execução em memória | Resultado |
+|---|---|
+| Motor anterior + REDs finais | 11 falhas por asserção |
+| Cura | 33 testes do contrato verdes | [nao verificado]
+| Controles complementares | 76 testes verdes | [nao verificado]
+| `c63_mapa_so_E` | 6 falhas por asserção |
+| `c63_indeniza_turno_curto` | 5 falhas por asserção |
+
+`test_intervalo_pre_assinalado.py:100-180,416-441`
+
+A lavra foi executada com persistência simulada e publicou o dia da véspera, 7 horas trabalhadas e indenização zero. A integração adicional com fechamento, motor e calculador está preparada, com execução Django [nao verificado]. `test_intervalo_pre_assinalado.py:156-180,775-856`
+
+### Mutante `c63_mapa_so_E`
+
+Remove a publicação das entradas reconhecidas pela ata. Retornam 720/0/0/60 em vez de 660/60/0/0 e desaparece o período pertencente à véspera. `test_intervalo_pre_assinalado.py:146,168`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -576,18 +576,6 @@
+     # S->E sao intrajornada e o motor jogava fora a resposta para re-parear as
+     # batidas cruas sozinho, sem borda e sem piso.
+     turnos = turnos_via_autoridade(motor, batidas)
+-    # A entrada que a ata reconheceu pode estar gravada S. Publique a resposta
+-    # do Turno no mapa único, antes de o adaptador perder data_turno e de a ata
+-    # poder trocar o par. As E continuam com o dia do juiz de turno.
+-    mapa = getattr(motor, '_dia_juiz_para_marco', None)
+-    if mapa is not None:
+-        recusadas = getattr(turnos, 'atas_recusadas', ())
+-        for turno in turnos:
+-            entrada = turno.entrada
+-            if (entrada is not None and turno.data_turno is not None
+-                    and turno.data_turno not in recusadas
+-                    and (getattr(entrada, 'tipo', '') or '').upper()[:1] != 'E'):
+-                mapa.setdefault(localizar(entrada.timestamp), turno.data_turno)
+     trio = periodos_de_turnos(turnos)
+     return _periodos_pelo_marco(motor, batidas, trio)
+```
+
+Os três caminhos solicitados em D1 utilizam o mesmo ramo de publicação e falham com esse mutante. `test_intervalo_pre_assinalado.py:100-154`
+
+### Mutante `c63_indeniza_turno_curto`
+
+Restaura a guarda restrita à duração declarada. Os quatro casos True voltam a indenizar 60 minutos. `test_intervalo_pre_assinalado.py:416-436`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2148,8 +2148,7 @@
+                            for _, _, janela, _ in pares]
+         # L-031/L-032: até 4 h efetivas sem pausa batida, a duração declarada
+         # ou a janela fixa inteiramente fora dos pares não geram pausa devida.
+-        dia_curto_sem_batida = (not tem_batida and sum(segundos_por_par) <= 240 * 60
+-                                and (por_duracao or (janelas and not any(janelas_por_par))))
++        dia_curto_sem_batida = not tem_batida and por_duracao and sum(segundos_por_par) <= 240 * 60
+         descontar_cadastro = not tem_batida and not indenizavel and not dia_curto_sem_batida
+         saldo_sem_horario = cadastrado if descontar_cadastro and por_duracao else 0
+         medidas = []
+```
+
+### Censo para o DIFF na sombra
+
+| Leitor | Onde |
+|---|---|
+| Substituição pela ata | `motor_calculo_v2.py:745-750` |
+| Janela L-097 | `motor_calculo_v2.py:1702-1730` |
+| L-084 | `motor_calculo_v2.py:1752-1789,2381` |
+| Competência e herança | `motor_calculo_v2.py:2809-2868` |
+| Folga trabalhada | `motor_calculo_v2.py:2884-2895` |
+| Feriado | `motor_calculo_v2.py:3263,3624` |
+| Cauda R3 | `motor_calculo_v2.py:2949-2956` |
+| DSR e pontualidade | `motor_calculo_v2.py:3063,3123-3128,3178-3203` |
+| HE Partido | `motor_calculo_v2.py:3388-3399` |
+| HE Comercial, banco e DSR | `motor_calculo_v2.py:3684-3690,3806-3867` |
+| Lavra | `motor_calculo_v2.py:3202`, `dia_pago.py:198-208` |
+
+Variação numérica na frota [nao verificado].
+
+### Módulos e impedimento
+
+A execução oficial dos módulos identificáveis no x_3 foi tentada, além de `test_o68b_papel_da_ata_no_motor`. Bloqueio por ausência de `django.core`. `app/manage.py:11`
+
+Em memória passaram:
+
+- `test_intervalo_pre_assinalado`, 33 testes simples. [nao verificado]
+- `test_e3_metade_intervalo_cadastrado`, 10.
+- `test_motor_pareia_pelo_dna`, 4.
+- `test_feriado_um_juiz`, 11 selecionados.
+- `test_ramo2_heranca_vao`, 6 selecionados.
+- `test_composicao_de_fatias_e_total`, 11.
+- `test_o68b_papel_da_ata_no_motor`, 34.
+
+Bateria O280, integração Django, módulos restantes do conjunto de 13 citado no anexo e conferência independente do hash [nao verificado].
+
+### Entrega ao Code
+
+Arquivos preparados:
+
+- [test_intervalo_pre_assinalado.py](ponto/tests/test_intervalo_pre_assinalado.py)
+- [motor_calculo_v2.py](ponto/motor_calculo_v2.py)
+
+Os commits ficam reservados ao Code, conforme a proibição expressa do brief. [nao verificado]
+
+Corpo preparado para a cura:
+
+```text
+OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
+LEI-AKITA: origem=Turno.entrada e Turno.data_turno,
+testemunha=_dia_turno_juiz e DiaPago,
+RED=c63, juizes novos=0, padrao=juiz unico
+```
+
+Certificação Code e Opus [nao verificado].
 
 ## 18/12 08:55 · sessao fa8067cbf558 · O156 · leitura · origem=Code
 
@@ -1688,12 +1828,4 @@ Entre as linhas 825–923, nenhuma obra de produto comprovadamente livre para co
 
 **JÁ FEITAS:** TELA-6X1 (`app/templates/escala/wizard_tipo_escala.html:263,482`, `app/escala/views_wizard.py:80,108`); UI-EDITOR-CAL-REPETIR-CONFIRMA (`app/templates/escala/folga_calendario_editar.html:124`, `app/templates/core/_dialogo.html:123`); BUG-PAR-F6-EXPORTADO (`app/ponto/janelas.py:102`, `app/ponto/registro_batida.py:208`, `app/chamados/services/validacao.py:689`); UI-VINCULO-MOSTRA-O-CALENDARIO (`app/colaboradores/views.py:311`, `app/templates/colaboradores/partials/painel_vinculo.html:198`); AUSENCIA-EFEITO-PELO-ESTADO (`app/ponto/services/dia_decidido.py:520`, `app/ponto/views.py:2271,2379,2420`); TERMOMETRO-GRAVA-SEM-TRILHA (`app/colaboradores/services/vinculo.py:1094,1102`).
 
-## 18/12 08:24 · sessao 7565203ddcd0 · - · - · origem=Ronald (tmux)
-
-B é um contrato cadastral expresso. A saída desligada impede a publicação tanto na célula atribuída quanto no relato do motor. `app/ponto/janela_he.py:252-253,284,343-344,368-369` e `app/ponto/tests/test_janela_he_saida.py:377-384`.
-
-O t10 rompe esse contrato ao retirar 120 minutos da HE paga sem publicá-los como pendência. A perda alcança o retrato lavrado, a Gestão de HE e o portão de exportação. `app/ponto/services/espelho.py:746-762,810`, `app/ponto/services/he_pendente_lavrado.py:71,96-115`, `app/folha/porta_export.py:556,717-727`.
-
-Mesmo restaurando a guarda da saída desligada, C pode ocultar pendência quando a cauda excede o raio da grade, mas fica abaixo do teto de saída cadastrado e do teto de jornada longa. O leitor também conserva uma única ponta por sentido, podendo descartar a segunda cauda de um dia com dois pares. `app/escala/utils.py:660-668,692-696`, `app/ponto/turnos.py:73-91`, `app/ponto/janela_he.py:397-410`, diff x_2, `motor_calculo_v2.py:1950-1957`. Execução desses casos adicionais [nao verificado].
-
-_4134 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

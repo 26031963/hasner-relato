@@ -9997,6 +9997,11 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 08:50 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: a lista de mutantes espera a n9, que espera o pouso da SELOS; bateria de host completa e inteira do ensaio no ar desde 08:41
 - 08:55 colhido O156 dossie_1/r.rc (08:55 rc=0): entra como obra; o PDF imprime a coluna e o badge e nao tem linha de total; causa c da comp 10 e de outra dona (BUG-LINHA-X-BADGE/O219) e nao trava esta
 - 08:56 PUXADA O156 -> vaga livre, construtor_c1 sobre 6bf90aa02; mao unica: a parcela de folga nasce em ponto/services/dia_pago.py e o PDF so le
+- 08:56 colhido SELOS-LENTOS-CENSO-300 inteira_e1/r.rc (08:56 rc=0): inteira verde do ensaio ce291e697 sobre a main 6bf90aa02, wt igual
+- 09:00 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: inteira do ensaio verde as 08:56, falta a bateria de host e o opus final
+- 09:02 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c63/r.rc (09:01 rc=0): construiu D1 a D8; o bloqueio e so a suite, que o Codex nao roda
+- 09:02 c63 comitada 3cd6ee083 (RED 8f4476c45); cadeia no ar: recorte_c63 -> volta -> verif_c63 -> mutantes (todos rebaseados) -> inteira_c63
+- 09:03 DIFF c62 x c63 das competencias 10 e 11 no ar na sombra, so leitura, para o impacto nos outros leitores do mapa do dia
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
