@@ -1,7 +1,378 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 20:53** · publicado em **17/12/2026 20:53** (UTC-3)
+> Ultima resposta processada: **17/12/2026 21:25** · publicado em **17/12/2026 21:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 21:25 · sessao 944786520fc3 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar o recorte com Django | onde: app/ponto/tests/test_f4e_ordem_batida.py:163
+
+**Cura entregue.** O teste injeta um cursor falso em `_espera_ou_insert`, preservando as guardas do `SimpleTestCase` e dispensando acesso ao banco. As chamadas da classe vizinha continuam usando o cursor habitual. (`app/ponto/tests/test_f4e_ordem_batida.py:157`, `:257`)
+
+### Causa
+
+A hipótese é compatível com o erro registrado em `django/test/testcases.py:289`. O `patch.object` procura o atributo no `__dict__` do alvo e, quando o atributo é delegado pelo proxy, pode removê-lo na saída do patch. Reproduzi essa perda de `.wrapped` com um proxy mínimo. (`/usr/lib/python3.12/unittest/mock.py:1420`, `:1583`)
+
+A confirmação pelo código-fonte do Django ficou bloqueada. O diretório local do pacote está vazio e `django.core` não pode ser importado. [nao verificado]
+
+### Diff
+
+```diff
+--- a/app/ponto/tests/test_f4e_ordem_batida.py
++++ b/app/ponto/tests/test_f4e_ordem_batida.py
+@@ -11 +11 @@
+-from unittest.mock import patch
++from unittest.mock import MagicMock, patch
+@@ -163,8 +163,8 @@
+-        with patch.object(connection, 'cursor') as cursor:
+-            consulta = cursor.return_value.__enter__.return_value
+-            consulta.fetchone.return_value = ([abertura.pid], 'SELECT anterior', 103)
++        cursor = MagicMock()
++        consulta = cursor.__enter__.return_value
++        consulta.fetchone.return_value = ([abertura.pid], 'SELECT anterior', 103)
+
+-            def executar(sql, params, many, context):
+-                return OrdemBatidaF4e._espera_ou_insert(self, abertura, correcao)
++        def executar(sql, params, many, context):
++            return OrdemBatidaF4e._espera_ou_insert(self, abertura, correcao, cursor=cursor)
+
+-            espera = correcao._rastrear(executar, trava, (1,), False, None)
++        espera = correcao._rastrear(executar, trava, (1,), False, None)
+@@ -257,4 +257,4 @@
+-    def _espera_ou_insert(self, primeira, segunda, *, apos_insert=None):
++    def _espera_ou_insert(self, primeira, segunda, *, apos_insert=None, cursor=None):
+         """Retorna a operacao que espera o PID dono ou o marco do INSERT concluido."""
+         limite = monotonic() + PRAZO
+-        with connection.cursor() as cur:
++        with (connection.cursor() if cursor is None else cursor) as cur:
+```
+
+### Execução
+
+Comandos executados na cópia.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test ponto.tests.test_f4e_ordem_batida --settings=config.settings.ci
+PYTHONDONTWRITEBYTECODE=1 python3 manage.py test ponto.tests.test_f4e_ordem_batida.OrdemBatidaF4e --settings=config.settings.ci
+```
+
+Ambos retornaram `rc=1` por `ModuleNotFoundError: No module named 'django.core'`, antes da execução dos testes. (`app/manage.py:11`)
+
+O recorte isolado, executado em memória com `unittest.TestCase`, passou **1/1** teste. (`app/ponto/tests/test_f4e_ordem_batida.py:158`)
+
+### MUTANTE
+
+Restaura a identificação da operação pelo SQL antigo de `pg_stat_activity`.
+
+```diff
+--- a/app/ponto/tests/test_f4e_ordem_batida.py
++++ b/app/ponto/tests/test_f4e_ordem_batida.py
+@@ -282 +282 @@
+-                    return _operacao(comando[0])
++                    return _operacao(sql)
+```
+
+**RED observado no recorte isolado:** `AssertionError: None != ('trava', 'colaborador')`, na asserção de `app/ponto/tests/test_f4e_ordem_batida.py:171`.
+
+A certificação pelo Code permanece pendente. Diff restrito ao arquivo de testes, `git diff --check` limpo e HEAD conferido em `3d60f57c5fe863bc198f20e10ac887734e4181d1`.
+
+## 17/12 21:25 · sessao 4fbe5f612260 · PORTA-DO-EXPORT-SEM-BECO · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 3 | proximo: corrigir as portas de geração e repetir o RED pela porta real | onde: app/folha/export.py:1109
+
+## Bloqueios
+
+**B1. A segunda geração pode incluir o colaborador que a primeira reteve.**
+
+Depois do primeiro TXT parcial, `competencia_entregue` passa a responder verdadeiro. A condição em `classificar_export` desativa toda a retenção por HE. O próximo POST monta outro TXT, inclui o colaborador ainda sem decisão e registra uma nova exportação vigente. A prévia também perde a retenção que o aviso do primeiro download manda consultar. `app/folha/export.py:1109`, `app/folha/views.py:188`, `app/folha/views.py:239`, `app/folha/views.py:279`, `app/folha/views.py:290`, `app/folha/models.py:174`.
+
+O teste de competência entregue elimina a pendência **antes da primeira geração**. Falta testar duas gerações consecutivas com a mesma HE pendente. `app/folha/tests/test_he_retem_so_o_colab.py:298`.
+
+**B2. O carimbo pode liberar um colaborador que escapou das testemunhas estruturais.**
+
+`medir` classifica pelo retrato antigo e exclui os retidos por HE das demais conferências. O comando atualiza o retrato posteriormente e conclui com o resultado anterior. Se a pendência desaparecer nessa atualização, a pessoa entra no TXT sem ter passado pelas testemunhas da medição. O caminho inverso pode manter uma recusa estrutural de alguém que passou a ficar fora. `app/folha/porta_export.py:533`, `app/folha/porta_export.py:544`, `app/folha/porta_export.py:563`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:250`.
+
+O próprio teste estabelece que uma divergência do builder fecharia a porta se a pessoa entrasse no universo conferido. Falta combinar esse caso com a retirada da retenção. `app/folha/tests/test_he_retem_so_o_colab.py:170`, `app/folha/tests/test_he_retem_so_o_colab.py:316`.
+
+**B3. Uma batida entre a medição e o POST pode introduzir HE que o juiz desconhece.**
+
+A porta normal de batida agenda o recálculo mensal sem fornecer `apos_lavra=relavrar_colaborador`. O recálculo só chama essa função quando recebe o callback. O juiz do TXT continua lendo os minutos do retrato anterior. `app/ponto/registro_batida.py:254`, `app/ponto/services/fechamento.py:2146`, `app/ponto/services/fechamento.py:2200`, `app/folha/export.py:1120`.
+
+O teste da corrida chama diretamente `relavrar_colaborador`. Isso garante artificialmente a atualização cuja ocorrência pela porta real deveria provar. `app/folha/tests/test_he_retem_so_o_colab.py:340`.
+
+**B4. O ranking perdeu a porta visível para decidir.**
+
+A view publica `folha_destinos`, mas o template renderiza apenas o tique ou a cruz com o motivo no atributo `title`. O endereço da Gestão de HE nunca chega ao HTML. O teste confere o endereço no contexto, permitindo que esse defeito passe. `app/relatorios/views.py:1738`, `app/templates/relatorios/ranking_furos.html:78`, `app/folha/tests/test_he_retem_so_o_colab.py:428`.
+
+**B5. A prévia da proposta pode esconder um retido por HE.**
+
+O motivo novo é acrescentado à linha, mas um colaborador com batidas e sem marcos apagados cai no `continue` e desaparece da lista. É precisamente um cenário possível para HE fora da janela com jornada completa. `app/folha/previa.py:105`, `app/folha/previa.py:109`, `app/folha/previa.py:112`.
+
+B1–B3 comprometem a geração e a conferência do TXT. B4–B5 descumprem a publicação dos casos e destinos exigida pelo brief. A classificação segue `CLAUDE.md:158` e `app/docs/CORTES.md:690`. Execução independente dos contraexemplos com Django e banco [nao verificado].
+
+## Conferência das nove perguntas
+
+### 1. Portas do TXT
+
+| Porta | Resultado da leitura |
+|---|---|
+| POST `gerar_txt` | Consome o juiz e monta somente os IDs `entra`. A segunda geração apresenta B1. `app/folha/urls.py:21`, `app/folha/views.py:188`, `app/folha/export.py:828` |
+| Prévia do export | Consome `dias_que_seguram`, que chama o juiz. Apresenta o problema de B1 após a primeira entrega. `app/folha/views.py:338`, `app/folha/fora_da_folha.py:151` |
+| PDF de validação | Usa o mesmo juiz e montador. `app/folha/validacao_pdf.py:65` |
+| Comando `simular_folha` | Usa o mesmo juiz e montador. `app/folha/management/commands/simular_folha.py:133` |
+| Comando `regerar_txt_dominio` | Usa o montador, mas pode gerar sem exigir o carimbo atualizado da porta. Herda B1 e o risco de retrato desatualizado de B3. `app/folha/management/commands/regerar_txt_dominio.py:90` |
+| TXT parcial de retificação | Usa o montador sobre competências exportadas, nas condições próprias da retificação. `app/chamados/management/commands/materializar_passivo_validado.py:276` |
+
+### 2. Recusas estruturais
+
+As cinco testemunhas próprias continuam somadas, juntamente com `cartao_x_txt`. Falha de medição e carimbo divergente continuam recusando a geração. Carimbo antigo que somava HE exige nova conferência. B2 demonstra a falha na cobertura efetiva dessas testemunhas. `app/folha/porta_export.py:717`, `app/folha/porta_export.py:783`, `app/folha/porta_export.py:1397`, `app/folha/porta_export.py:1404`.
+
+### 3. Decisão viva
+
+Sim e não devolvem a elegibilidade na competência aberta. Decisão revogada deixa de contar como vigente. O predicado conserva o limite estrito, inclusive 15 versus 16 minutos. A atualização dos minutos apresenta B3. `app/ponto/services/gestao_he.py:69`, `app/ponto/services/gestao_he.py:94`, `app/folha/porta_export.py:225`, `app/folha/export.py:1130`.
+
+### 4. Leitores
+
+| Leitor | Veredito |
+|---|---|
+| Prévia principal | Lê o juiz e publica destino. `app/folha/views.py:338`, `app/folha/views.py:411` |
+| PDF dos retidos | Lê dias publicados e inclui links. `app/folha/retidos_pdf.py:94` |
+| Retrato | Projeta motivo, tipo e tarefas publicados. `app/folha/retrato_folha.py:1225`, `app/folha/retrato_folha.py:1235` |
+| Lista do fechamento | Lê o juiz em lote e renderiza os destinos. `app/ponto/services/fechamento_lista.py:81`, `app/templates/ponto/_fech_linha.html:27` |
+| Ranking | Bloqueio B4. `app/templates/relatorios/ranking_furos.html:78` |
+| Tarefa do dia | Publica o endereço, dono, minutos e ação por dia. `app/chamados/services/tarefa_do_dia.py:1230` |
+| Prévia da proposta | Bloqueio B5. `app/folha/previa.py:112` |
+
+### 5. Cadastro desligado
+
+A elegibilidade conserva a cadeia anterior. A medição passa a excluir desligados e o comando pode atualizar o retrato mesmo com o cadastro de retenção desligado. Portanto, há diferença no comportamento da medição. `app/folha/export.py:1109`, `app/folha/porta_export.py:541`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:39`.
+
+### 6. Escritas
+
+Com todos retidos, `_entra_ids` fica vazio, nenhuma aprovação automática ocorre e a resposta antecede a trilha e o registro do TXT. `app/folha/views.py:192`, `app/folha/views.py:217`, `app/folha/views.py:244`, `app/folha/views.py:270`.
+
+A proteção da competência exportada apresenta B1.
+
+### 7. Testes alterados [nao verificado]
+
+Conferência caso a caso do B1, comparando o diff fornecido com a cópia.
+
+| Caso anterior | Cobertura atual |
+|---|---|
+| Cadastro nasce desligado | Preservada. `app/folha/tests/test_b1_portao_he_nasce_desligado.py:11` |
+| Desligado soma zero | Coberto pela nova regra e pela geração testada. `app/folha/tests/test_he_retem_so_o_colab.py:232` |
+| Ligado soma um | Inversão autorizada pelo aval. `app/folha/tests/test_b1_portao_he_nasce_desligado.py:21`, `app/docs/CORTES.md:690` |
+| Dia pequeno libera | Preservado. `app/folha/tests/test_o214_item3_trava_export.py:84` |
+| Decisão não libera | Preservado o sentido de que a decisão `nao` libera. `app/folha/tests/test_o214_item3_trava_export.py:76` |
+| Fonte da medição e identificação das pontas | Preservadas. `app/folha/tests/test_b1_portao_he_nasce_desligado.py:36`, `app/folha/tests/test_b1_portao_he_nasce_desligado.py:75` |
+| Mensagem empresarial de HE | Substituição prevista pelo aval, com testes da mensagem individual. `app/folha/tests/test_b1_portao_he_nasce_desligado.py:64`, `app/folha/tests/test_he_retem_so_o_colab.py:154` |
+
+### 8. Multiempresa, dados pessoais e N+1
+
+- O retrato é consultado por empresa e janela. As decisões são filtradas pelos IDs elegíveis. `app/ponto/services/he_pendente_lavrado.py:260`, `app/folha/export.py:1118`, `app/ponto/services/gestao_he.py:90`.
+- O nome completo aparece no HTML escapado, conforme o aval. O aviso novo do download contém quantidade, sem CPF ou nome. `app/folha/views.py:247`, `app/folha/views.py:290`.
+- A lista do fechamento mantém uma chamada ao juiz por empresa. O novo destino é construído sobre o item já carregado. Nenhuma consulta HE por colaborador foi introduzida nesse caminho. `app/ponto/services/fechamento_lista.py:81`, `app/ponto/services/fechamento_lista.py:112`, `app/folha/portas_retencao.py:96`.
+
+### 9. Dublês e vocabulário
+
+O juiz real inicializa `nome` e `motivo` antes das saídas antecipadas e publica a constante de rótulo. `app/folha/export.py:876`, `app/folha/export.py:954`.
+
+A correção da c3 é coerente com o cenário de batida sem par e preserva suas asserções. `app/ponto/tests/test_atela_pergunta_sem_par.py:329`, `app/ponto/tests/test_atela_pergunta_sem_par.py:361`.
+
+A passagem de oito para nove tipos é compatível com a inclusão de Hora extra exigida pelo aval. A soma dos bloqueados continua cobrada. `app/docs/CORTES.md:690`, `app/folha/tests/test_retrato_folha_quadros.py:1085`.
+
+## Fila
+
+1. Conferir a equivalência da medição com cadastro desligado e o custo da atualização adicional do retrato. `app/folha/porta_export.py:541`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:39`.
+2. Conferir o escopo da relavra diante de transferência concorrente de colaborador, pois o comando busca novamente os IDs sem filtrar a empresa original. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:56`.
+3. Restaurar a asserção de existência da docstring de `conferir`, retirada na substituição do teste B1. A docstring permanece presente. `app/folha/tests/test_b1_portao_he_nasce_desligado.py:64`, `app/folha/porta_export.py:827`.
+
+## Evidência pendente
+
+O recorte fornecido informa 624 testes verdes e um RED associado ao dublê da c3. A inteira, a morte dos mutantes de produção e o PRONTO da competência 11 nas três empresas com os 18 dias da sonda permanecem [nao verificado]. [nao verificado]
+
+**Veredito: devolver ao construtor pelos cinco bloqueios.**
+
+## 17/12 21:23 · sessao 93bc7da45a4c · FOLHA-ESTRATIFICA-1712-1845 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: reduzir escopo mediante corte expresso, aproveitando a estratificacao comprovada | onde: app/docs/CORTES.md:710
+
+## 1. Resultado da rodada 4
+
+| Comp. | Universo comparável | Afetados | VP | FP | FN | VN | Só gravado | Só recálculo |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 09 | 579 | 421 | 8 | 0 | 413 | 158 | 28 | 154 |
+| 10 | 653 | 161 | 148 | 0 | 13 | 492 | 31 | 41 |
+| 11 | 614 | 0 | 0 | 0 | 0 | 614 | 11 | 36 |
+| 12 | 591 | 4 | 0 | 0 | 4 | 587 | 15 | 8 |
+| **Total** | **2.437** | **586** | **156** | **0** | **430** | **1.851** | **85** | **239** |
+
+Fonte: `x_1_saida_rodada4.txt:3`, chaves `uniao`, `total.afetadas`, `universo_com_gravado_e_recalculo` e `r4_universo_sem_rotulo`. As somas representam pares pessoa–competência.
+
+A rodada 4 eliminou os 11 FP restantes da rodada 3 na comp. 10, ao custo de mais um FN. Nas demais competências, a classificação permaneceu igual (`x_1`, `mudanca_uniao_vs_rodada_3`).
+
+Os 324 registros presentes em apenas um dos lados permanecem sem rótulo comparativo. Sua classificação é [nao verificado].
+
+### Tabela causa × pessoas × minutos
+
+Minutos absolutos observados nos campos mensais das pessoas selecionadas, provenientes de `x_1:3`, `por_causa.<causa>.minutos_absolutos_por_campo`.
+
+**Legenda:** T = trabalhadas, N = noturnas, I = intrajornada indenizada, E = extras, E100 = extras 100%, EF = extras 100% feriado, EN = extras 100% noturnas, P = previstos, R = realizados, BH = banco de horas, A = atraso.
+
+| Comp. | Causa | Pessoas afetadas | FP | Minutos absolutos por campo |
+|---|---|---:|---:|---|
+| 09 | Batida criada | 3 | 0 | T 1.339,8 · N 420 · I 120 · E/E100/EF 439,8 cada · P 420 · R 1.340 · BH 180 |
+| 09 | Cauda do turno | 4 | 0 | T 4.087,2 · N 12.311,4 · I 1.260 · E/E100/EF 60 cada · EN 0,6 · P 14.580 · R 14.572 |
+| 09 | Dobra de feriado | 3 | 0 | T 545,4 · I 60 · E/E100/EF 559,8 cada · EN 0,6 · R 440 |
+| 10 | Cauda do turno | 133 | 0 | T 7.350 · N 2.534,4 · E/E100/EF 11,4 cada · EN 124,2 · A 57,6 · P 420 · DSR 11,028 |
+| 10 | Dobra de feriado | 8 | 0 | T 1.268,4 · N 102,6 · I 60 · E/E100/EF 1.296,6 cada · EN 90 |
+| 10 | Liberação L-097 | 11 | 0 | T 1.639,2 · N 102,6 · I 60 · E/E100/EF 4.375,8 cada · EN 90 |
+| 11 | Todas as causas | 0 | 0 | 0 |
+| 12 | Todas as causas | 0 | 0 | 0 |
+
+Todas as demais causas registram zero pessoas selecionadas (`x_1`, `por_causa`).
+
+Há sobreposição de causas na 09, batida/dobra e cauda/dobra, uma pessoa cada. Na 10, cauda/dobra tem uma pessoa e L-097/dobra tem três. Por isso as uniões resultam em 8 e 148 pessoas respectivamente (`x_1`, chaves `r4_sobreposicao_*` e `uniao`). Os minutos exclusivamente provocados por cada causa são [nao verificado].
+
+### Resíduo sem atribuição causal concluída
+
+| Comp. | FN | Minutos absolutos por campo | Mudariam projeção TXT |
+|---|---:|---|---:|
+| 09 | 413 | T 164.184,6 · N 147.765 · folga trabalhada 111.639,6 · R 108.856 · P 56.268 · abonados 56.264 · BH 25.731,6 · saída antecipada 17.323,2 · A 12.383,4 · E 9.012,6 · E100 8.343,6 · EF 5.139,6 · EN 4.783,2 · I 4.091,4 · falta 2.340 · DSR 1.172,766 · HE50 1.146 · HE50 noturna 169,8 | 132 |
+| 10 | 13 | T 1.565,4 · abonados 1.014 · BH 610,2 · saída antecipada 570,6 · E/E100/EF 236,4 cada · A 60,6 · I 60 · N 0,6 | 3 |
+| 11 | 0 | 0 | 0 |
+| 12 | 4 | T 3.259,2 · I 14,4 | 0 |
+
+Fonte: `x_1:3`, `r4_residuo.minutos_absolutos_por_campo` e `r4_residuo.afetadas_que_mudariam_linha_txt`.
+
+Na 09, 14 pessoas ainda apresentam minutos incomparáveis nos campos abonados, previstos e realizados (`r4_residuo.pessoas_sem_minuto_comparavel_por_campo`).
+
+### Atributos presentes nos FN
+
+| Atributo em `atributos_dos_falsos_negativos.pessoas_por_atributo_presente` | 09 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|
+| Referência histórica mensal ausente | 412 | 1 | 0 | 0 |
+| Dia pago sem elo com derivação mensal | 399 | 1 | 0 | 0 |
+| Vínculo sem par de fotos | 1 | 2 | 0 | 0 |
+| Cadeia conjunta de vínculos incompleta | 0 | 1 | 0 | 0 |
+| Régua de classe do vínculo alterada | 1 | 9 | 0 | 4 |
+| Janela histórica da folga não reconstituída | 19 | 1 | 0 | 0 |
+| Intervalo sem horário | 137 | 1 | 0 | 0 |
+| Jornada até 4h sem pausa batida | 103 | 4 | 0 | 2 |
+| Turno curto com duração de intervalo cadastrada | 21 | 0 | 0 | 0 |
+| Turno curto com flag indenizável falsa | 7 | 0 | 0 | 0 |
+| Efeito contrafactual mensal da cauda | 140 | 1 | 0 | 0 |
+| Efeito contrafactual mensal da dobra | 6 | 0 | 0 | 0 |
+| Ramo de pontualidade comercial executado | 116 | 9 | 0 | 1 |
+| Ramo de folga trabalhada sem marco executado | 44 | 3 | 0 | 3 |
+| Ramo de liberação L-097 executado | 2 | 0 | 0 | 1 |
+
+Fonte: `x_1:3`, chave indicada no cabeçalho. Os atributos se sobrepõem. A atribuição dos minutos residuais individualmente a esses atributos é [nao verificado].
+
+## 2. FILTRO ou FONTE?
+
+**O maior impedimento está na fonte histórica disponível**, conforme as faixas disjuntas publicadas pela rodada 4. [nao verificado]
+
+| Comp. | FN por falta de referência | FN com referência, sem fotos | FN fora dessas faixas, candidatos à revisão do filtro | FP restantes |
+|---|---:|---:|---:|---:|
+| 09 | 412 | 1 | 0 | 0 |
+| 10 | 1 | 2 | 10 | 0 |
+| 11 | 0 | 0 | 0 | 0 |
+| 12 | 0 | 0 | 4 | 0 |
+| **Total** | **413** | **3** | **14** | **0** |
+
+Fonte: `x_1:3`, `r4_faixa_sem_referencia.fn`, `r4_faixa_fn_com_referencia_e_sem_fotos.fn`, `r4_faixa_fn_fora_dessas_faixas.fn` e `uniao.falso_positivo`. A interseção entre ausência de referência e ausência de fotos é zero nas quatro competências.
+
+Portanto:
+
+- **FONTE impeditiva na leitura disponível:** 416 FN.
+- **FILTRO comprovadamente insuficiente por causa identificada:** quantidade [nao verificado]. Há 14 FN candidatos à investigação.
+- **Impossibilidade definitiva de recuperar qualquer fonte alternativa:** [nao verificado].
+
+### Competência 09
+
+Dos 579 comparáveis, 565 estão sem referência histórica mensal. Entre estes há 412 FN e 153 VN. Selecionar pela ausência de referência introduziria 153 FP (`x_1`, `r4_faixa_sem_referencia`).
+
+A recuperação pelo acervo também falhou na rodada 4: oito registros examinados, oito sem prova válida, nenhum bloco TXT conferido (`avisos_txt.acervo_registros_lidos:8`, `acervo_sem_prova_valida:8`, `referencia_historica.txt_com_bloco_conferido:0`).
+
+O código admite a perda do carimbo de derivação por invalidação. O carimbo de atualização registra toque, que não permite recuperar o instante original da lavra. `app/ponto/models.py:459-469`, `app/ponto/services/fechamento.py:2007`.
+
+Os 413 FN da 09 têm impedimento histórico demonstrado pela sonda. Uma quinta rodada exclusivamente de filtros não fornece a referência faltante.
+
+### Competências 10 e 12
+
+Existe um candidato concreto à revisão do leitor: `regua_classe_do_vinculo_alterada`, presente em nove FN da 10 e nos quatro FN da 12.
+
+A régua participa do juiz de escala certa, inclusive no tratamento da folga e da HE100. `app/escala/services/escala_certa.py:31-33`, `app/ponto/motor_calculo_v2.py:1630-1642`.
+
+Entretanto, promover a simples presença desse atributo a filtro produziria 76 FP na 11 e 13 FP na 12, calculados pelos grupos de `hipotese_jornada_curta.universo_inteiro` e respectivos totais de afetados do `x_1:3`.
+
+A contraprova histórica precisaria demonstrar a alteração efetiva do insumo consumido pelo juiz no dia, posterior à lavra. Quantos FN seriam recuperados dessa forma é [nao verificado].
+
+**Atenção às lacunas universais:** contrato histórico completo do template, importação de feriado, data de alteração de rubrica e restauração da derivação original aparecem em todas as pessoas de cada universo. A incidência causal dessas lacunas é [nao verificado] (`x_1`, `fonte_incompleta_pessoas`).
+
+## 3. Decisão pelo LACO (c)
+
+**Escolha (b) — reduzir o escopo da certificação histórica, mediante corte expresso do Ronald.**
+
+A PARADA 3 autoriza decidir entre continuar, reduzir ou redesenhar. O corte LACO-MEDE-IMPACTO exige considerar a quantidade efetivamente afetada antes dessa decisão. `CLAUDE.md:212-221`, `app/docs/CORTES.md:703`.
+
+A estratificação atual permite estes encaminhamentos:
+
+| Comp. | Situação perante o aval |
+|---|---|
+| 09 | Controle executado, reprovado e com 413 FN impedidos pela fonte disponível. |
+| 10 | 148 de 161 afetados capturados. Restam 13 FN. |
+| 11 | Zero FP e FN no universo comparável. |
+| 12 | Quatro afetados, todos FN, sem causa selecionada. |
+
+Fonte: `x_1:3`, `uniao` e `r4_faixa_*`.
+
+### Os 165 afetados já têm dona?
+
+**Parcialmente.** Dos 165, 148 foram capturados por causas com obras identificadas no BACKLOG (`x_1`, `2026-10.por_causa`).
+
+| Causa na 10 | Pessoas | Dona |
+|---|---:|---|
+| Cauda do turno | 133 | RAMO2-B-EM-TURNO-QUE-CRUZA — `app/docs/BACKLOG.md:2326` |
+| Dobra de feriado | 8 | FERIADO-SEM-LIMITE-DO-SUPRIMIDO — `app/docs/BACKLOG.md:2141` |
+| Liberação L-097 | 11 | FERIADO-L097-MOTOR — `app/docs/BACKLOG.md:2333` |
+| Resíduo da 10 | 13 | [nao verificado] |
+| Resíduo da 12 | 4 | [nao verificado] |
+
+A união é de 148 pessoas após descontar as quatro sobreposições. A versão histórica exata da lavra permanece [nao verificado] (`x_1`, `r4_versao_historica_exata`).
+
+Na 10, doze afetados mudariam a projeção do TXT, dos quais nove estão capturados. Na 12, nenhum mudaria a projeção. A entrega histórica de TXT permanece [nao verificado]. `x_1`, `total.afetadas_que_mudariam_linha_txt`, `minutos_e_txt_da_uniao`, `referencia_historica.txt_com_bloco_conferido`.
+
+Pela ENTRADA-DE-OBRA, os quatro casos da 12 podem resultar em lista ou aviso se confirmada a condição de ausência de dinheiro exportado errado. Essa confirmação é [nao verificado]. `CLAUDE.md:233-238`.
+
+### A conferência da competência anterior
+
+O mesmo predicado foi aplicado nas quatro competências (`mesmo_predicado_nas_quatro:true`, mesmo `sha256_texto_predicado`). [nao verificado]
+
+A exigência de conferência **sem ajuste na 09 foi satisfeita quanto à identidade do predicado, mas reprovada quanto ao resultado**, pelos 413 FN. O pronto escrito continua pendente. `app/docs/BACKLOG.md:2618`, `app/docs/CORTES.md:710`.
+
+### O que está decidido pela lei
+
+**DECIDIDO PELA LEI — CLAUDE.md:193-221 e app/docs/CORTES.md:710:** manter a FOLHA-ONLINE encerrada, encaminhar as causas comprovadas às respectivas donas e manter pendente a certificação da estratificação | contestavel.
+
+A exceção ao pronto é uma **lacuna real**:
+
+- L-099 resolve a destinação de cadastro, batida e estrutura. Não autoriza dispensar a conferência histórica. `app/docs/LEIS.md:124`.
+- L-113 resolve a destinação das divergências exportadas. Não substitui a prova causal exigida pelo aval. `app/docs/LEIS.md:160-161`.
+- ENTRADA-DE-OBRA define o limite para abrir obras. O corte específico exige FP/FN zero e conferência na 09. `CLAUDE.md:233-238`, `app/docs/CORTES.md:710`.
+
+**Linha para o topo do RELATO:**
+
+> lei: FOLHA-ESTRATIFICA-1712-1845 | rodada 4: FP=0, FN=430 (09=413, 10=13, 11=0, 12=4); 416 FN com fonte impeditiva e 14 candidatos à revisão causal. (b) Aceitar 09 como controle executado e historicamente indeterminado, costurando o restante da 10/12 nas donas existentes — custo: renunciar à certificação integral da 09, ainda resolver 17 FN e declarar os universos sem rótulo. (c) Manter o aval integral e redesenhar a recuperação das referências históricas — custo: investigar 416 casos com impedimento de fonte, sem recuperação garantida [nao verificado]. CLAUDE.md:220; CORTES.md:710; x_1:3.
+
+## 4. Limites do próximo passo
+
+Toda investigação permanece em leitura. Os destinos autorizados são lista ao DP pela L-113, lista ao admin pela L-099 e obras de motor já identificadas. `app/docs/CORTES.md:710`.
+
+A FOLHA-ONLINE permanece encerrada sem pouso. `app/docs/BACKLOG.md:2617`.
+
+**A tabela quantitativa está disponível. O pronto causal integral permanece vermelho.** `x_1.fp_fn_zero_nas_quatro:false`.
 
 ## 17/12 20:53 · sessao 46865bc00a67 · BO-ROTULO-TERCEIRO-VOCABULARIO · verificador · origem=Code
 
@@ -2549,227 +2920,4 @@ Nas vinte janelas houve 878,8 s de posse estimada e 247,2 s de espera estimada, 
 
 O dossiê deve fechar censo, matriz RED, escopo, concorrência, mutantes e perguntas de lei antes da construção. `.claude/skills/fila-e-dossie/SKILL.md:32–34`, `CLAUDE.md:173–174`. O padrão aplicável à alternativa inline é Single Writer Principle, mantendo o juiz, a porta e o escritor únicos. `app/docs/GLOSSARIO.md:12`, `app/docs/LEIS.md:146`.
 
-## 17/12 20:15 · sessao ec3c6f95f01a · - · - · origem=Ronald (tmux)
-
-### Cartório e emissão
-
-| Assinatura medida | Função compatível na cópia |
-|---|---|
-| Empresa + Colaborador, sem escrita | `julgar_colab` toma ambas antes da releitura e do cálculo. Impressão igual, turno cedo ou competência protegida permitem sair sem lavra. A precedência também é idempotente. `app/ponto/services/cartorio.py:1055–1093,1613–1664` · `app/ponto/portas/celula.py:1810–1821` |
-| + Célula | `carimbar` → `salvar_e_emitir`. Alteração exclusivamente de insumos não emite evento. `app/ponto/portas/celula.py:1485,1526–1547,1786–1807` |
-| + Célula, auditoria e evento | `lavrar_veredito` → `carimbar` → `salvar_e_emitir`. `app/ponto/services/cartorio.py:2181–2212` · `app/ponto/portas/celula.py:1682–1712` |
-| + Célula e evento, sem auditoria | `carimbar_precedencia` ou alteração da ata sob decisão humana. `app/ponto/portas/celula.py:1646–1660,1810–1821` |
-| + Chamado, Disputa, Pergunta, Followup e Justificativa | Emissão, repasse e reconciliação do cartório. `app/ponto/services/cartorio.py:1123–1150,1160–1173,2110,2155–2241` · `app/ponto/management/commands/detectar_ausencias.py:784–821` |
-| + Chamado e Célula | Compatível com espelhamento de marcos do chamado. A função exata está [nao verificado]. `app/ponto/management/commands/detectar_ausencias.py:546–573` |
-| + Auditoria isolada | Função exata [nao verificado]. |
-
-As maiores posses do cartório às 08:30:36, 08:30:11, 08:31:11 e 08:31:20 incluem `PushSubscription`. Os caminhos compatíveis são `push_supervisao` e `_enviar_push_disputa_colab`, que enviam notificações sincronamente sob o escopo do julgamento. A duração individual da rede está [nao verificado]. `app/ponto/management/commands/detectar_ausencias.py:784–821` · `app/chamados/services/disputa_emissao.py:1334–1336,1913–1945` · `app/chamados/push_utils.py:24–56,89–119`
-
-### Limite da candidata de trava compartilhada
-
-`FOR SHARE` na mesma linha de Empresa permitiria concorrência entre lavras individualizadas, preservando a exclusão com o `NO KEY UPDATE` do TXT. A implementação atual precisaria distinguir os modos e preservar a ordem Empresa → Colaborador, sem promoção concorrente de trava. `app/folha/export.py:599–665` · `app/folha/views.py:135–188`
-
-**O cartório exige prova adicional.** O repasse pode alcançar outros colaboradores por relações legadas entre perguntas, disputas e chamados. O cartório toma inicialmente apenas o seu C. A concorrência antes mascarada pela trava exclusiva de Empresa pode expor impasse de C cruzado. `app/ponto/services/cartorio.py:1091` · `app/chamados/services/disputa_emissao.py:964–1040` · `app/chamados/models.py:3150–3204`
-
-Aplicar compartilhamento apenas ao mensal serializado tem escopo menor. A eliminação integral da fila da batida continua [nao verificado].
-
-A sonda registra `RowShareLock` relacional e qualquer espera pendente do PID. Assim, as assinaturas permitem atribuir caminhos compatíveis e fases aproximadas. A propriedade da linha individual de Empresa, a função executada em cada transação e a causa específica de cada espera estão [nao verificado]. `x_6_janela.py:9–24,27–35` (anexo).
-
-## 17/12 20:15 · sessao 1d4a774429b8 · - · - · origem=Ronald (tmux)
-
-**Mensal inline.** A sequência de leitura do universo, feriados, células, batidas, ausência, decisão HE e apuração, seguida de escrita mensal e diária, corresponde a `recalcular_fechamento_mes`, chamado por `_rodar` dentro de `_colaborador_do_evento_travado`. A apuração inteira ocorre sob Empresa e Colaborador. O chamador produtivo exato de cada transação permanece [nao verificado]. `app/ponto/services/fechamento.py:723–844,965–968,1390–1426,1473–1508,2178–2209,2243–2263`
-
-**Duas tabelas sem escrita.** `_rodar` verifica competências repetidas depois de adquirir ambas as travas. Já `cartorio.julgar_colab` adquire ambas antes de reler e decidir a lavra. Os maiores intervalos sem escrita com leitura de chamados e células são compatíveis com cartório. O detalhamento das 90 transações de 18:08 está [nao verificado]. `app/ponto/services/fechamento.py:2185–2197` · `app/ponto/services/cartorio.py:1055–1097`
-
-**Candidata de concorrência.** Preservar a mesma linha e a ordem Empresa → Colaborador, considerando `FOR SHARE` explicitamente para os atos unitários mensal e cartório. O TXT, os atos coletivos e o hash de frota conservam `FOR NO KEY UPDATE`, já empregado pela porta. A compatibilidade entre duas travas compartilhadas e sua exclusão com o TXT deve ser demonstrada com duas conexões reais. Proibir promoção da trava após adquirir Colaborador. Essa implementação permanece proposta [nao verificado]. `app/folha/export.py:599–618` · `app/folha/views.py:135,176–188` · `app/ponto/services/cartorio.py:1067` · `app/ponto/services/fechamento.py:2256–2257` · `app/ponto/portas/regen_exportada.py:145–182`
-
-Deduplicar antes da aquisição e reutilizar a empresa relida têm menor alcance, porém preservam a fila entre colaboradores distintos. `app/ponto/services/fechamento.py:551–566,2185–2197`
-
-**Impacto.** Anexo x5 fornece 878,8 s de posse estimada e 247,2 s de espera estimada, em 11 de 20 janelas com espera. A assinatura mensal representa 54,4% da posse estimada às 18:56 e 44,1% às 08:22. Colaboradores, dias e POSTs acima de cinco segundos atribuíveis especificamente à trava estão [nao verificado]. A ENTRADA-DE-OBRA exige impacto por colaboradores e dias. `CLAUDE.md:233–238`
-
-**RED.** Utilizar `TransactionTestCase` e duas sessões, conforme precedente em `test_f4e_ordem_batida.py:7,16`. Morder exclusividade residual entre donos diferentes, perda de exclusão com TXT, corrida no mesmo dono e aquisição invertida. O selo existente de ordem declara sua limitação a uma conexão. `app/ponto/tests/test_revisar_par_relampago.py:328–329`
-
-## 17/12 20:11 · sessao 60eeb2b4b580 · WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e opus verificar | onde: app/colaboradores/views_fase.py:108
-
-Construção c10 entregue na cópia, sobre a base `feea1d662834167bb45ed9bcfd777741d3121122`.
-
-## Decisões entregues
-
-| Decisão | Cura | Selo |
-|---|---|---|
-| 1 | Removida a comparação `mesma_fase`, seu aviso e as promessas dos rádios. `app/escala/services/fase_na_tela.py:213`, `app/colaboradores/views_fase.py:111`, `app/templates/colaboradores/partials/_fase_12x36.html:36` | `app/colaboradores/tests/test_fase_12x36_tela.py:728`, `:807` |
-| 2 | Datas propostas completas, legenda cinza factual e aviso de mês anterior. `app/colaboradores/views_fase.py:108`, `:113`, `app/templates/colaboradores/partials/_fase_12x36.html:26`, `app/templates/colaboradores/partials/_calendario_fase.html:24` | `app/colaboradores/tests/test_fase_12x36_tela.py:633`, `:877`, `:883` |
-| 3 | D e âncora da opção selecionada, piso compartilhado e Salvar condicionado à recusa. `app/colaboradores/views_fase.py:93`, `:106`, `app/templates/colaboradores/partials/_fase_12x36.html:19`, `:54`, `app/templates/colaboradores/partials/_salvar_vinculo.html:3` | `app/colaboradores/tests/test_fase_12x36_tela.py:556`, `:578`, `:633`, `:892` |
-| 4 | Grade e totais apresentados como projeção. `app/escala/services/fase_na_tela.py:204`, `:213`, `app/templates/colaboradores/partials/_fase_12x36.html:21`, `:28`, `:36`, `:40`, `:50` | `app/colaboradores/tests/test_fase_12x36_tela.py:416`, `:793` |
-
-Os outros leitores da projeção são o selo O207 (`app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:178`) e o componente do wizard de escala (`app/templates/colaboradores/partials/_fase_ciclo.html:4`). O juiz do piso também é consumido pelo POST em `app/colaboradores/services/vinculo.py:86`.
-
-Na opção declarada, o marcador de origem passou a informar **data declarada**, coerentemente com a âncora enviada. `app/colaboradores/views_fase.py:92`.
-
-## Contraexemplos preservados nos selos
-
-- **c8:** geradora vencida e `trabalha=None`. `app/colaboradores/tests/test_fase_12x36_tela.py:168`.
-- **c9:** âncora de 1940 com paridade aritmética igual à proposta. `app/colaboradores/tests/test_fase_12x36_tela.py:223`.
-- **c9:** fechamento em D−1 ampliando a cobertura e regenerando a célula anterior a D. `app/colaboradores/tests/test_fase_12x36_tela.py:263`.
-
-Os três selos conferem o texto renderizado, enviam os parâmetros obtidos pelo GET e conferem a gravação por releitura. Execução [nao verificado].
-
-## Mutantes para RED-CERTO
-
-Os dez patches abaixo passaram em `git apply --check`, sobre a cura, a partir da raiz da cópia. A morte de cada mutante pela suíte permanece [nao verificado]. [nao verificado]
-
-**M1 — Restaurar a comparação e o aviso de igualdade.** Cobrado pelos três contraexemplos e pela ausência da chave da comparação. `app/colaboradores/tests/test_fase_12x36_tela.py:168`, `:223`, `:263`, `:807`.
-
-```diff
---- a/app/escala/services/fase_na_tela.py
-+++ b/app/escala/services/fase_na_tela.py
-@@ -213,2 +213,7 @@
-     novo_mes = _previsto_do_template(te, dias_mes, ancora) or set()
-+    mesma_fase = None
-+    if (te.tipo_ciclo == '12x36' and ec_atual is not None and ec_atual.ativa
-+            and ec_atual.tipo_escala.tipo_ciclo == '12x36' and ec_atual.data_ancora_colaborador is not None):
-+        mesma_fase = novo_mes == _previsto_do_template(ec_atual.tipo_escala, dias_mes, ec_atual.data_ancora_colaborador)
-+
-     if te.tipo_ciclo == '12x36':
-@@ -235,2 +240,3 @@
-         'janela_dias': JANELA,
-+        'mesma_fase': mesma_fase,
-         'mes_anterior_ao_inicio': desde is not None and dias_mes[-1] < desde,
---- a/app/colaboradores/views_fase.py
-+++ b/app/colaboradores/views_fase.py
-@@ -113,2 +113,4 @@
-             aviso_mes = 'Este mês é anterior ao início proposto.'
-+        elif cal['mesma_fase']:
-+            aviso_mes = 'A fase marcada é a mesma da escala atual.'
-         ctx.update(mostrar_alcance=True, recusa_piso=recusa,
-```
-
-**M2 — Reintroduzir a promessa de preservação anterior a D no resumo.** Cobrado pelo contraexemplo do fechamento em D−1. `app/colaboradores/tests/test_fase_12x36_tela.py:263`.
-
-```diff
---- a/app/colaboradores/views_fase.py
-+++ b/app/colaboradores/views_fase.py
-@@ -110,2 +110,4 @@
-             resumo_inicio = f'{resumo_inicio} {recusa}'
-+        else:
-+            resumo_inicio += f' Os dias antes de {data_inicio:%d/%m/%Y} seguem na escala que já os cobre.'
-         aviso_mes = None
-```
-
-**M3 — Reintroduzir a promessa no rádio.** Cobrado pelo grep do HTML das três opções. `app/colaboradores/tests/test_fase_12x36_tela.py:728`.
-
-```diff
---- a/app/templates/colaboradores/partials/_fase_12x36.html
-+++ b/app/templates/colaboradores/partials/_fase_12x36.html
-@@ -35,3 +35,3 @@
-       A partir da mudança — <b data-desde-mudanca>{{ desde_mudanca|date:'d/m' }}</b> <span style="color:#64748b;">(padrão)</span></label>
--    <div style="margin:1px 0 4px 20px;color:#334155;">Projeção: <b>{{ prev_mudanca.furos_antes }} → {{ prev_mudanca.furos_depois }} furos</b></div>
-+    <div style="margin:1px 0 4px 20px;color:#334155;">Dias antes de {{ desde_mudanca|date:"d/m" }} ficam como estão (escala anterior). Projeção: <b>{{ prev_mudanca.furos_antes }} → {{ prev_mudanca.furos_depois }} furos</b></div>
-     <label style="display:block;cursor:pointer;"><input type="radio" name="modo_inicio" value="vinculo" {% if modo_inicio == 'vinculo' %}checked{% endif %}
-```
-
-**M4 — Exibir a âncora como D.** Cobrado pela opção vínculo, cujas datas são distintas. `app/colaboradores/tests/test_fase_12x36_tela.py:633`.
-
-```diff
---- a/app/colaboradores/views_fase.py
-+++ b/app/colaboradores/views_fase.py
-@@ -107,3 +107,3 @@
-         recusa = recusa_do_piso_do_vinculo(data_inicio, piso)
--        resumo_inicio = f'Início proposto: {data_inicio:%d/%m/%Y}.'
-+        resumo_inicio = f"Início proposto: {cal['ancora']:%d/%m/%Y}."
-         if recusa:
-```
-
-**M5 — Exibir D como âncora.** Cobrado pelo mesmo selo das duas datas enviadas. `app/colaboradores/tests/test_fase_12x36_tela.py:633`.
-
-```diff
---- a/app/templates/colaboradores/partials/_fase_12x36.html
-+++ b/app/templates/colaboradores/partials/_fase_12x36.html
-@@ -25,3 +25,3 @@
-   {% include 'colaboradores/partials/_calendario_fase.html' with cal=cal url=url_fase alvo=alvo_fase incluir=incluir_fase swap='outerHTML' com_batidas=True %}
--  <div style="font-size:11px;color:#0f172a;margin-top:4px;">Início do turno proposto: {{ cal.ancora|date:'d/m/Y' }}. {{ marcado_por }} ({{ cal.casa_pct }}% dos dias trabalhados coincidem com a projeção)</div>
-+  <div style="font-size:11px;color:#0f172a;margin-top:4px;">Início do turno proposto: {{ data_inicio|date:'d/m/Y' }}. {{ marcado_por }} ({{ cal.casa_pct }}% dos dias trabalhados coincidem com a projeção)</div>
-   <div data-furos style="font-size:12px;margin-top:2px;font-weight:700;color:{% if cal.furos_depois < cal.furos_antes %}#15803d{% elif cal.furos_depois > cal.furos_antes %}#b91c1c{% else %}#334155{% endif %};">
-```
-
-**M6 — Restaurar a legenda antiga.** Cobrado pelo selo da legenda cinza. `app/colaboradores/tests/test_fase_12x36_tela.py:883`.
-
-```diff
---- a/app/templates/colaboradores/partials/_calendario_fase.html
-+++ b/app/templates/colaboradores/partials/_calendario_fase.html
-@@ -23,3 +23,3 @@
-     <span style="display:inline-block;width:5px;height:5px;background:#dc2626;border-radius:50%;vertical-align:middle;"></span> furo{% endif %}
--    {% if mostrar_alcance %} · <span style="display:inline-block;width:9px;height:9px;background:#e2e8f0;border:1px solid #e2e8f0;border-radius:2px;vertical-align:middle;"></span> Plantão projetado antes do início proposto{% endif %}
-+    {% if mostrar_alcance %} · <span style="display:inline-block;width:9px;height:9px;background:#e2e8f0;border:1px solid #e2e8f0;border-radius:2px;vertical-align:middle;"></span> antes do início, não muda{% endif %}
-   </div>
-```
-
-**M7 — Restaurar o aviso antigo de mês anterior.** Cobrado pelo selo de anterioridade. `app/colaboradores/tests/test_fase_12x36_tela.py:877`.
-
-```diff
---- a/app/colaboradores/views_fase.py
-+++ b/app/colaboradores/views_fase.py
-@@ -112,3 +112,3 @@
-         if cal['mes_anterior_ao_inicio']:
--            aviso_mes = 'Este mês é anterior ao início proposto.'
-+            aviso_mes = 'Este mês é anterior ao início da apuração.'
-         ctx.update(mostrar_alcance=True, recusa_piso=recusa,
-```
-
-**M8 — Retirar os rótulos de projeção.** Cobrado pela apresentação da grade e dos três totais. `app/colaboradores/tests/test_fase_12x36_tela.py:416`.
-
-```diff
---- a/app/templates/colaboradores/partials/_fase_12x36.html
-+++ b/app/templates/colaboradores/partials/_fase_12x36.html
-@@ -20,3 +20,3 @@
-   <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:10px;color:#64748b;">
--    <span>Projeção de plantões — {{ nome_mes }}/{{ cal.ano }} (clique num dia para trocar a fase)</span>
-+    <span>Dias de plantão — {{ nome_mes }}/{{ cal.ano }} (clique num dia para trocar a fase)</span>
-     <button type="button" hx-get="{{ url_fase }}?mes={{ mes_ant }}&ano={{ ano_ant }}&ancora={{ ancora_marcada|date:'Y-m-d' }}&modo_inicio={{ modo_inicio }}&data_declarada={{ declarada|date:'Y-m-d' }}" hx-include="#esc-pk-{{ colab.pk }}, #vinc-inicio-{{ colab.pk }}" hx-target="#fase-{{ colab.pk }}" hx-swap="outerHTML" style="border:1px solid #e2e8f0;background:#fff;border-radius:6px;font-size:11px;padding:0 6px;cursor:pointer;">‹</button>
-@@ -27,3 +27,3 @@
-   <div data-furos style="font-size:12px;margin-top:2px;font-weight:700;color:{% if cal.furos_depois < cal.furos_antes %}#15803d{% elif cal.furos_depois > cal.furos_antes %}#b91c1c{% else %}#334155{% endif %};">
--    Projeção de furos: {{ cal.furos_antes }} furo{{ cal.furos_antes|pluralize }} antes → {{ cal.furos_depois }} depois <span style="font-weight:400;color:#64748b;">(últimos {{ cal.janela_dias }} dias)</span>
-+    {{ cal.furos_antes }} furo{{ cal.furos_antes|pluralize }} antes → {{ cal.furos_depois }} depois <span style="font-weight:400;color:#64748b;">(últimos {{ cal.janela_dias }} dias)</span>
-   </div>
-@@ -39,3 +39,3 @@
-       Desde o início do vínculo — <b data-desde-vinculo>{{ desde_vinculo|date:'d/m/Y' }}</b></label>
--    <div style="margin:1px 0 0 20px;color:#b91c1c;">Projeção: <b>{{ prev_vinculo.furos_antes }} → {{ prev_vinculo.furos_depois }} furos</b></div>
-+    <div style="margin:1px 0 0 20px;color:#b91c1c;"><b>{{ prev_vinculo.furos_antes }} → {{ prev_vinculo.furos_depois }} furos</b></div>
-     {% comment %}L-112 (lei Ronald 05/10 10:4x): as duas opcoes acima DERIVAM da batida na janela de 28 dias e nao alcancam o trecho que a batida nao descreve. A terceira nao tem regra de data propria -- ela so preenche `data_inicio` e `data_ancora` da porta do vinculo, que segue sendo quem recusa o piso e a competencia trancada.{% endcomment %}
-```
-
-**M9 — Retirar a identificação da origem declarada.** Cobrado pelo selo da data enviada por cada opção. `app/colaboradores/tests/test_fase_12x36_tela.py:633`.
-
-```diff
---- a/app/colaboradores/views_fase.py
-+++ b/app/colaboradores/views_fase.py
-@@ -91,3 +91,2 @@
-         ancora = declarada
--        motivo = 'data declarada'
-     desdes = {'mudanca': desde_mudanca, 'vinculo': desde_vinculo, 'declarada': declarada}
-```
-
-**M10 — Aplicar o piso à âncora.** Cobrado pelo selo da recusa na véspera do piso. `app/colaboradores/tests/test_fase_12x36_tela.py:556`.
-
-```diff
---- a/app/colaboradores/views_fase.py
-+++ b/app/colaboradores/views_fase.py
-@@ -106,3 +106,3 @@
-         piso = piso_do_inicio_do_vinculo(colab, hoje=hoje)
--        recusa = recusa_do_piso_do_vinculo(data_inicio, piso)
-+        recusa = recusa_do_piso_do_vinculo(ancoras[modo], piso)
-         resumo_inicio = f'Início proposto: {data_inicio:%d/%m/%Y}.'
-```
-
-## Estado da entrega
-
-- Cinco arquivos alterados na cópia. `git diff --check` passou. [nao verificado]
-- Sintaxe Python dos três arquivos modificados conferida por AST.
-- Suíte, execução dos contraexemplos, RED e morte dos mutantes [nao verificado]. [nao verificado]
-- Incidência em produção [nao verificado].
-
-A certificação permanece com o Code e o opus verificador.
-
-_3976 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3979 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
