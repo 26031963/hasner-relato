@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:04** · publicado em **18/12/2026 17:05** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:07** · publicado em **18/12/2026 17:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:07 · sessao aff87ab8ab0e · - · - · origem=Ronald (tmux)
+
+**O317 — ARQUIVO-EM-COMUM.** A c12 pode implementar a guarda com as interfaces existentes. A O317 redesenha a composição dos pedidos anteriores ao escritor mensal, preservando os vetos, a ordem Empresa → Colaborador e as fronteiras síncronas. `app/folha/export.py:599,650`; `app/ponto/services/fechamento.py:648,1106,2314`; `x_5_contrato_o317.md`, §§1.2–1.5.
+
+- A c12 altera invalidadores sem guarda existentes em `app/ponto/services/fechamento.py:2019,2028`, a frota em `app/ponto/portas/celula.py:118,617`, além das portas administrativas e de cadastro. A O317 modifica o despacho e a conclusão das lavras no mesmo arquivo de fechamento, em `app/ponto/services/fechamento.py:648,1563,2210,2291,2314`, e os callbacks compartilhados em `app/ponto/portas/celula.py:567,617,1400`.
+- Pousando primeiro a c12, a O317 precisará integrar sua composição aos vetos e às travas atualizados. Pousando primeiro a O317, a c12 precisará recensear as novas bordas do agrupamento. Até a instalação da guarda dos invalidadores, permanece a janela existente de alteração indevida dos carimbos. `app/ponto/services/fechamento.py:2019–2025,2067–2072`. Quebra ou dano novo inevitável pela inversão da ordem [nao verificado].
+- Primeira espera nominal encontrada em `x_2_proximo_previsto.md:2`, em 18/12 às 08:15, reiterada na linha 1. O antecedente de arquivos em voo aparece em `app/docs/RELATO.md:8729`, e a espera pelo escritor da PAR aparece na linha 8807. A transferência do B1 à O317 aparece em `app/docs/CORTES.md:701`. A regra de série por arquivo comum está em `app/docs/PISTA.md:48–52`. Motivo específico contemporâneo da espera nominal pela O317 [nao verificado].
+- A c12 precisa ser atualizada para o conteúdo da cópia. `aprovar` já separa competência entregue, com `save()` inteiro, da livre, com `update()` restrito. `app/ponto/services/fechamento.py:1645–1673`. Os invalidadores migraram para as linhas 2019 e 2028. O arquivo de testes da c11 citado pelo desenho não foi localizado.
+- A O317 também descreve uma candidata diferente da cópia. `EfeitoMensalDeUmDia` ainda é um `NamedTuple` simples em `app/ponto/services/efeito_mensal.py:6–12`. As estruturas mais amplas mencionadas no contrato e o teste R38 não foram localizados. O agrupamento futuro e a resolução do fato novo silencioso permanecem [nao verificado].
+
+Identidade do hash Git, execução dos REDs, impacto em produção e integração das candidatas [nao verificado].
+
+## 18/12 17:07 · sessao 9fe2a483694e · - · - · origem=Ronald (tmux)
+
+**Histórico das esperas**
+
+- O primeiro registro explícito disponível para ambas as esperas é `x_2_proximo_previsto.md:2`, de 18/12 às 08:15, com a instrução de construir a c12 sobre a main com as três obras no ar. A anotação das 12:50 mantém INTERVALO e O317 (`x_2_proximo_previsto.md:1`). A motivação específica da inclusão das duas está [nao verificado].
+- A espera anterior da c12 por seis obras era explicitamente por arquivos em comum, segundo `app/docs/RELATO.md:8729`. O critério formal está em `.claude/skills/raias-e-pouso/SKILL.md:36`.
+- `app/docs/BACKLOG.md:1533` ainda registra as travas de 17/12 por PAR, DESLIGADO e FOLHA. `app/docs/CORTES.md:702` elimina PAR, transfere o save inteiro de aprovar para B8 e mantém as demais travas. A O317 e INTERVALO estão ordenadas em `app/docs/BACKLOG.md:9` e `:2010`, sem dependência nominal da PREVISTO.
+- A data da primeira anotação global está [nao verificado]. PROXIMO não está na cópia e `app/docs/RELATO.md:2778` documenta sobrescrita e recuperação de históricos anteriores. Git indisponível nesta cópia [nao verificado].
+
+**Drift comprovado do desenho c12**
+
+| Sítio | HEAD |
+|---|---|
+| Guarda do recálculo | `app/ponto/services/fechamento.py:1106–1137` |
+| Nascimento do mensal | `app/ponto/services/fechamento.py:1192–1198` |
+| Escrita dos carimbos e recálculo | `app/ponto/services/fechamento.py:1356–1372`, `:1390–1397`, `:1413–1447` |
+| Aprovação | `app/ponto/services/fechamento.py:1645–1674` |
+| Reabertura | `app/ponto/services/fechamento.py:1676–1687`, `:1803–1823` |
+| REGEN e restauração | `app/ponto/services/fechamento.py:1698`, `:1710` |
+| K6 e invalidadores | `app/ponto/services/fechamento.py:1932`, `:2019–2025`, `:2028–2082` |
+
+A aprovação agora tem `UPDATE` restrito em competência livre e `save()` inteiro em entregue. A c12 ainda deve vetar a guardada, conforme seu PRONTO. `app/ponto/services/fechamento.py:1651–1674`, `app/docs/BACKLOG.md:1533`.
+
+DESLIGADO adquiriu travas e releitura de donos (`app/colaboradores/services/desligamento.py:137–185`). O desligamento efetivo agora chama `gravar(... 'situacao' ...)`, eliminando aquela escrita inadvertida de FK (`:230`). A reativação continua usando save inteiro (`:315–328`, `app/colaboradores/services/colaborador.py:184–200`). Editar, transferir e vincular posto também continuam passando por `salvar_inteiro` (`app/colaboradores/views.py:1457–1460`, `:1507–1516`, `:372–377`).
+
+O contrato O317 refere-se a uma candidata intermediária. HEAD contém `EfeitoMensalDeUmDia` (`app/ponto/services/efeito_mensal.py:6`), `_feriados_da_lavra` e `_insumos_da_lavra_conferem` (`app/ponto/services/fechamento.py:627`, `:636`), além de `lavras_completas` (`:653`, `:1563`). As linhas citadas pelos anexos precisam de reapontamento.
+
+O teste c11 `test_previsto_zerado_sem_guarda.py` não foi encontrado na cópia. Execução dos testes, mutantes e identidade Git [nao verificado]. [nao verificado]
+
+## 18/12 17:06 · sessao 12a6f2bfbe95 · - · - · origem=Ronald (tmux)
+
+**INTERVALO-PRE-ASSINALADO-CONTRATO — ORDEM.**
+
+- A c12 protege a autorização e a persistência do mensal. O INTERVALO altera o cálculo que fornece os resultados ao mensal, preservando as portas de publicação. O HEAD já recebe o resultado do motor, apura rubricas e grade e grava os carimbos. `app/ponto/services/fechamento.py:413,994,1271,1286,1359,1396,1446`; anexo x4, §§ E–F.
+- A nova assinatura com `contexto`, os campos financeiros por pausa e a duração congelada no DNA pertencem ao INTERVALO. Nenhum deles é requerido pelo desenho c12. `app/ponto/juiz_batida.py:225,430`; `app/ponto/management/commands/gerar_celulas.py:105`; anexos x1 §4 e x4 §D.
+- A c12 pode pousar antes, protegendo as guardadas enquanto permanece vigente a apuração legada, inclusive o defeito F7c. O INTERVALO deve preservar a guarda e certificar seus casos sobre a base resultante. Uma janela adicional de corrupção causada pela inversão dessa ordem está [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:2086`; `app/ponto/services/fechamento.py:1107,1138`; anexo x4 PRONTO.
+- A regra de raia exige arquivo tocado em comum para impedir construção paralela. O contrato INTERVALO descreve fechamento e exportação como consumidores/portas preservadas, sem alteração explícita nesses sítios. Um cruzamento no patch real permanece [nao verificado]. `app/docs/PISTA.md:48`; anexo x4 §§ E–F.
+- Primeira espera explícita disponível: anexo `x_2_proximo_previsto.md:2`, 18/12 08:15. O registro diz que a c12 será construída com as três obras no ar, sem justificar dependência técnica. O HEAD ainda registra outras esperas em `app/docs/BACKLOG.md:1533`. O motivo anterior documentado de arquivos em voo refere-se a seis outras obras. `app/docs/RELATO.md:8729`; `app/docs/CORTES.md:702`.
+- O desenho necessita remapeamento. `invalidar_previsto` agora está em `app/ponto/services/fechamento.py:2019`, `invalidar_fechamento` em `:2028`, `aprovar` em `:1645`, `reabrir_periodo` em `:1803`. `aprovar` já possui UPDATE restrito para a competência livre e mantém save completo para a entregue, em `:1651–1666`. O arquivo de testes c11 citado pelo anexo está ausente na cópia.
+
+Identidade Git, execução dos REDs, patch futuro do INTERVALO e impacto real em produção [nao verificado].
 
 ## 18/12 17:04 · sessao 27d85a8b73b0 · B3-SOLTA-INSTAVEL · leitura · origem=Code
 
@@ -2023,237 +2077,4 @@ def rodar(mes, cid, ini, fim, agora, pode_ter_turnos):
 
 [truncado em 20000 de 31985 caracteres]
 
-## 18/12 16:30 · sessao cf581e441221 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-F7 construída na cópia, com os sítios 03 e 04 tratados e a dívida registrada reduzida de **36 para 34 J**. [Registro da catraca](ponto/tests/test_contract_no_batida_date.py:418).
-
-O [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-161445/app/r.md:1) contém os casos R1–R9, o censo de leitores, os efeitos sobre escritas, o custo estimado das consultas e os sete mutantes exigidos para a verificação.
-
-Os sete patches passaram por `git apply --check`. [r.md:132](r.md:132).
-
-Execução Django, RED-CERTO e certificação pelo Code e opus permanecem **[nao verificado]**, conforme o brief.
-
-## 18/12 16:30 · sessao bc22334da1cb · UI-SETAS-CLASSE · construtor · origem=Code
-
-RESUMO: achado | proximo: certificar RED-CERTO, mutantes e smoke | onde: app/folha/tests/test_fechamento_para_folha.py:245
-
-## Cura
-
-- **D1.** O menu do Retrato recebe o recorte inicial e lê os seletores atuais no clique. Em Todas as empresas, abre a Folha sem parâmetros. `app/templates/folha/retrato_folha.html:28-29` `app/templates/base.html:345-356`
-- **D2.** Atalho e menu do Fechamento usam o mesmo manipulador de clique e o mesmo formulário. `app/templates/ponto/fechamento.html:4,54,88` `app/templates/base.html:345-356`
-- **D3.** Ano válido fora da lista passa a integrar as opções do seletor. `app/folha/views.py:99-105`
-- **D4.** A troca dos seletores esvazia a prévia imediatamente. `hx-sync` cancela a requisição anterior e `hx-include` delimita os campos transmitidos. O formulário da prévia da Folha fica separado do formulário principal. `app/templates/folha/exportar.html:23-25,54` `app/templates/folha/index.html:86-125`
-
-## RED esperado na BASE
-
-Cada teste abaixo pertence a `folha.tests.test_fechamento_para_folha`. [nao verificado]
-
-| Teste | Motivo esperado do RED | [nao verificado]
-|---|---|
-| `test_retrato_menu_le_recorte_inicial_e_trocas_htmx` | Menu perde o recorte do Retrato. `:245` |
-| `test_atalho_e_menu_do_fechamento_leem_a_mesma_empresa_no_clique` | Atalho conserva E após selecionar F. `:296` |
-| `test_ano_fora_da_lista_chega_do_fechamento_sem_substituicao` | Ano 2023 substituído por 2026. `:312` |
-| `test_previa_some_na_troca_e_resposta_atrasada_nao_reaparece` | Formulário antigo permanece e resposta atrasada pode substituir a atual. `:324` |
-| `test_previa_e_raiox_enviam_uma_vez_cada_seletor_com_previa_elegivel` | Campos ocultos da prévia duplicam parâmetros. `:381` |
-
-As expectativas antigas para 2023 e 2028 foram atualizadas conforme D3. As demais asserções existentes foram preservadas. `app/folha/tests/test_fechamento_para_folha.py:172-192`
-
-## LEI-AKITA
-
-- **Origem:** `_seletores_folha` e formulários das telas. `app/folha/views.py:88-113`
-- **Testemunha:** formulário atual do Fechamento ou Retrato. `app/templates/ponto/fechamento.html:54` `app/templates/folha/retrato_folha.html:36`
-- **RED:** `folha.tests.test_fechamento_para_folha`.
-- **Quem mais lê:** prévia, Raio-X e formulário do TXT. `app/folha/views.py:341-360,465-471,610` `app/templates/folha/index.html:34-38,87-135`
-- **Juízes novos:** 0.
-- **Padrão:** fonte única, mediante leitura do formulário. `app/templates/base.html:349-354`
-
-A porta POST e as verificações de permissão conservam o código da base. `app/folha/views.py:117-162,341-360,480-492`
-
-## Smoke de clique
-
-1. Casca `base.html`: abrir Fechamento pelo menu, selecionar E em 11/2026 e clicar Folha/Exportação. Conferir o trio. `app/templates/base.html:153,259`
-2. No Retrato, trocar para F, aguardar HTMX, avançar competência e repetir o clique; selecionar Todas e conferir o destino padrão. `app/templates/folha/retrato_folha.html:28-48`
-3. Na tela anterior, trocar E por F sem Filtrar e conferir atalho e menu; repetir em 12/2023. `app/templates/ponto/fechamento.html:38-88`
-4. Em Folha e Exportar, atrasar a resposta da prévia, trocar cada seletor e conferir a remoção do formulário antigo, o descarte da resposta atrasada e os parâmetros únicos. `app/templates/folha/exportar.html:23-54` `app/templates/folha/index.html:86-125`
-5. Casca `base_app.html`: conferir sua navegação própria e repetir as rotas com sessão autorizada. As quatro telas estendem diretamente `base.html`. `app/core/context_processors.py:195-210` `app/templates/base_app.html:84-95` `app/templates/folha/index.html:1` `app/templates/folha/exportar.html:1` `app/templates/folha/retrato_folha.html:1` `app/templates/ponto/fechamento.html:1`
-
-## Verificação pendente
-
-As sondas foram construídas sobre o Chromium e o HTMX 1.9.10 do smoke existente, com entrega controlada dos fragmentos das views e inspeção do POST no DOM. `app/core/tests/test_smoke_chromium.py:75-125` `app/folha/tests/test_fechamento_para_folha.py:65-134,324-379`
-
-Execução Django, RED, morte dos mutantes, navegador e smoke nas duas cascas [nao verificado].
-
-Os cinco diffs passaram em `git apply --check`. A sintaxe Python passou na análise AST e `git diff --check` passou. [nao verificado]
-
-## Mutantes
-
-### nome: s13_retrato_sem_recorte
-
-Remove o recorte inicial e a vinculação do menu ao formulário do Retrato.
-
-```diff
-diff --git a/app/templates/folha/retrato_folha.html b/app/templates/folha/retrato_folha.html
---- a/app/templates/folha/retrato_folha.html
-+++ b/app/templates/folha/retrato_folha.html
-@@ -25,8 +25,6 @@
- 
-   FORA DO MENU (MUDA 1 do aval da etapa 1): chega por link direto.
- {% endcomment %}
--{% block menu_folha_recorte %}{% if empresa and not todas %}?empresa={{ empresa.pk }}&amp;mes={{ mes }}&amp;ano={{ ano }}{% endif %}{% endblock %}
--{% block menu_folha_form %}retrato-form{% endblock %}
- {% block content %}
- <div class="hx-view-full">
-   <h1 class="hx-title">Retrato da folha</h1>
-```
-
-### nome: s13_atalho_parado
-
-Desvincula o atalho do formulário atual.
-
-```diff
-diff --git a/app/templates/ponto/fechamento.html b/app/templates/ponto/fechamento.html
---- a/app/templates/ponto/fechamento.html
-+++ b/app/templates/ponto/fechamento.html
-@@ -85,7 +85,7 @@
-         <div style="background:white;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px;">
-           <div style="font-size:10px;color:var(--hx-slate-500);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;">Atalhos</div>
-           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
--            <a href="{% url 'folha:exportar' %}?empresa={{ empresa_id|default:'' }}&mes={{ mes }}&ano={{ ano }}" data-folha-form="fc-filtro-competencia" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Folha / Exportar</a>
-+            <a href="{% url 'folha:exportar' %}?empresa={{ empresa_id|default:'' }}&mes={{ mes }}&ano={{ ano }}" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Folha / Exportar</a>
-             {% if empresa_id %}<a href="{% url 'folha:raiox_export' %}?empresa={{ empresa_id }}&mes={{ mes }}&ano={{ ano }}" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Raio-X da competencia</a>{% endif %}
-             {% if empresa_id %}{# CATALOGO-RELATORIOS fatia 1 (censo 26/09, secao D1): o card "Quem cobrar" foi aposentado por CORTE (cobranca por EXCECAO, ranking de % sai) e esta pilula e a porta que o DP de fato usa -- 0 hits no card em 8 dias, mas a pilula esta na tela de Fechamento. Ela passa a levar para a AUDITORIA DE ESPELHOS da mesma empresa. O parametro MUDA DE NOME de proposito: `ranking_furos` lia `?empresa=`, `furos_espelho` le `?empresa_id=` (relatorios/views.py, `f_empresa = request.GET.get('empresa_id')`) -- manter `empresa=` mandaria o admin para a tela SEM empresa, que devolve lista vazia, e vazio por parametro errado e ausencia de sinal lida como sinal bom. O rotulo fica "Quem cobrar": e o nome da PERGUNTA do DP, nao preferencia. #}<a href="{% url 'relatorios:furos_espelho' %}?empresa_id={{ empresa_id }}" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Quem cobrar</a>{% endif %}
-             <form method="post" action="{% url 'ponto:reavaliar_vazios' %}" style="display:inline;"
-```
-
-### nome: s13_ano_trocado_calado
-
-Restaura a substituição pelo ano corrente.
-
-```diff
-diff --git a/app/folha/views.py b/app/folha/views.py
---- a/app/folha/views.py
-+++ b/app/folha/views.py
-@@ -102,7 +102,7 @@
-         mes = mes_ou(request.GET.get('mes'), agora.month)
-         ano = ano_ou(request.GET.get('ano'), agora.year)
-         if ano not in anos:
--            anos = sorted([*anos, ano])
-+            ano = agora.year
-     return {
-         'empresas': empresas,
-         'empresa_selecionada': empresa_selecionada,
-```
-
-### nome: s13_previa_antiga_fica
-
-Remove a invalidação imediata e o cancelamento da requisição anterior.
-
-```diff
-diff --git a/app/templates/folha/exportar.html b/app/templates/folha/exportar.html
---- a/app/templates/folha/exportar.html
-+++ b/app/templates/folha/exportar.html
-@@ -21,8 +21,7 @@
- 
-   <div>
-     <div class="card" style="padding:1.5rem;display:grid;gap:1rem;"
--         hx-include="#sel-empresa,#sel-mes,#sel-ano" hx-sync="#preview-box:replace"
--         hx-on:change="document.getElementById('preview-box').replaceChildren()">
-+         hx-include="#sel-empresa,#sel-mes,#sel-ano">
-       <div>
-         <label>Empresa *</label>
-         <select name="empresa" id="sel-empresa" required hx-get="{% url 'folha:preview_exportacao' %}" hx-target="#preview-box" hx-trigger="change{% if empresa_selecionada %}, load{% endif %}" class="w-full">
-diff --git a/app/templates/folha/index.html b/app/templates/folha/index.html
---- a/app/templates/folha/index.html
-+++ b/app/templates/folha/index.html
-@@ -87,9 +87,7 @@
-     <form method="post" action="{% url 'folha:gerar_txt' %}">
-       {% csrf_token %}
- 
--      <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;"
--           hx-sync="#preview-exportacao:replace"
--           hx-on:change="document.getElementById('preview-exportacao').replaceChildren()">
-+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;">
-         <div>
-           <label style="font-size:11px;font-weight:600;color:#64748b;display:block;margin-bottom:4px;">Empresa *</label>
-           <select name="empresa" id="sel-empresa" required style="width:100%;padding:7px 10px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;"
-```
-
-### nome: s13_campo_duplicado
-
-Restaura a inclusão global por nome, alcançando também os campos ocultos.
-
-```diff
-diff --git a/app/templates/folha/exportar.html b/app/templates/folha/exportar.html
---- a/app/templates/folha/exportar.html
-+++ b/app/templates/folha/exportar.html
-@@ -21,7 +21,7 @@
- 
-   <div>
-     <div class="card" style="padding:1.5rem;display:grid;gap:1rem;"
--         hx-include="#sel-empresa,#sel-mes,#sel-ano" hx-sync="#preview-box:replace"
-+         hx-include="[name='empresa'],[name='mes'],[name='ano']" hx-sync="#preview-box:replace"
-          hx-on:change="document.getElementById('preview-box').replaceChildren()">
-       <div>
-         <label>Empresa *</label>
-@@ -51,7 +51,7 @@
-         </div>
-       </div>
-     </div>
--    <button type="button" class="hx-btn" style="font-size:11px;padding:3px 10px;margin:6px 0;" hx-get="{% url 'folha:raiox_export' %}" hx-include="#sel-empresa,#sel-mes,#sel-ano" hx-target="#raiox-box" hx-swap="innerHTML">🔎 Raio-X da competência</button><div id="raiox-box"></div>
-+    <button type="button" class="hx-btn" style="font-size:11px;padding:3px 10px;margin:6px 0;" hx-get="{% url 'folha:raiox_export' %}" hx-include="[name='empresa'],[name='mes'],[name='ano']" hx-target="#raiox-box" hx-swap="innerHTML">🔎 Raio-X da competência</button><div id="raiox-box"></div>
-   <div id="preview-box" style="margin-top:1rem;">
-       <div style="font-size:12px;color:#6b7280;padding:8px;">Selecione empresa, mes e ano para ver quem entra e quem fica de fora antes de gerar. Competência = mês em que o período de apuração FECHA (corte 21: 21/06→20/07 = competência 07). O TXT sai carimbado com este mês.</div>
-     </div>
-```
-
-## 18/12 16:29 · sessao bdcf289e4069 · - · - · origem=Ronald (tmux)
-
-### B — Casos e controles
-
-Valores em minutos, condicionados a pares fechados nas janelas indicadas e à ausência de outra restrição geométrica.
-
-| Nº | Sai | Indeniza | Pergunta | Trabalhado | Fundamento |
-|---:|---:|---:|---|---:|---|
-| 1 | 60 | 0 | Não, B1 | 480 | x₃, CONFERE (b), INTERVALO-LEIS (1) |
-| 2 | 60 | 0 | Não, B1 | 480 | Mesmo fundamento, flag adiada |
-| 3 | 20 | 40 | Não | 520 | LEIS.md:80 |
-| 4 | 20 | 10 | Não | 520 | LEIS.md:80, declaração válida |
-| 5 | 50 | 10 | Não | 490 | LEIS.md:80, sem tolerância |
-| 6 | 0 | 0 | Conforme ata | 180 | CORTES.md:708 |
-| 7 | 0 | 0 | Não | 240 | CORTES.md:708 |
-| 8 | 60 | 0 | Não | 240 | CORTES.md:708 |
-| 9 | 0 enquanto pendente | 60 enquanto sem resposta válida | Sim | 540 | x₃, CONFERE (b), CORTES.md:449. Resposta validada registra o intervalo |
-| 10 | 60 | 0 | Não, B1 | 660 | x₃, CONFERE (b), L-032. Noturno 360 na janela 22–05, sem prorrogação |
-| 11 | 20 | 0 | Não | Bruto−20 | LEIS.md:81. Cadastro SDF reconhecido é condição; existência real [nao verificado] |
-| 12 | 30 | 30 | Não | 480 | LEIS.md:154, indenização 0/0/30 |
-| 13 | 0 | 60 | Conforme ata | Bruto | x₃, CONFERE, piso. Marca subpiso difere de B1 sem marcas |
-| 14 | Conforme evidência | 60−gozo se batida a menor | Pendência cadastral | [nao verificado] | PROMPTS.md:3744-3759. Sem batidas B1 segue desconto cadastral alcançado e I0 |
-
-Controles x₄:
-
-- **15 / D12:** 60 descontados, I0, B1 sem pergunta, T480. A classificação negativa da L-084 permanece reutilizável, inclusive exatamente 180 e somente uma ponta distante. LEIS.md:118, motor_calculo_v2.py:2186-2201.
-- **16 / D13:** pontas 300/200, L-084 positiva. Bruto 290 nos quatro pares, desconto adicional zero nesses pares. Indenização pelos vãos [nao verificado]. Pontualidade rateada 51,82/138,18 se preservada a seleção de blocos da fixture. x₄ D13.
-- **17 / D14:** pontas 480/600, L-084 positiva. Preserva legado 0/60/T420, HE0, pergunta [nao verificado]. x₄ D14.
-- **18 / D15:** D tem pontas 420/360, L-084 positiva. D+1 tem 60/60, L-084 negativa. Segundo par conserva 420 dentro da janela e 60 fora. Os 420 trabalhados, 900 totais e HE360 são o controle legado x₄. Com julgamento da pré-assinalação da segunda jornada descrita, pausa 08–09 alcançada desconta 60 e o segundo par resulta em 360 líquidos, I0. A atribuição e HE integrais da fixture estão [nao verificado]. x₄ D15, x₃ CONFERE e 1145.
-- **19 / D16:** primeira ata tem pontas 300/210, L-084 positiva. Segunda tem 60/0, negativa. Par 04–08, bruto 240. Cadastro da pausa, líquido e pergunta [nao verificado]. Arquivo da fixture da candidata ausente nesta cópia. x₄ D16.
-- **20 / D17:** pontas 400/570, L-084 positiva. Preservar v2 T330, desconto0, I0. Releitura independente T300/desconto30/I0 permanece esmeril O280. x₄ D17; BACKLOG.md:1762,1770.
-- **21:** vermelho quantitativo confirmado pelo anexo x₄ §1. Main desconta0, I120, T480, limite480 e HE0. Regra exige desconto30, I0, T450, limite360, HE90. 60 permanecem fora da janela. Horários completos, pergunta e classificação pelas pontas [nao verificado].
-
-**col1023:** em 06/11, E10/S18:20 dá 500 brutos, pausa 18–19 alcançada em 20 minutos. O aval DOIS item 2 informa fim cadastral 18:20, logo a distância da ponta de saída é zero se esse é o cadastro do dia. A condição de duas pontas >180 é falsa, independentemente da entrada. Desconta20/I0/T480. Marco de entrada [nao verificado]. Para 12/11 não há horários suficientes para calcular nenhuma ponta. Ambos têm HE e pendente esperados iguais à main (0), por x₃ 1145 item 1. A classificação individual de 12/11 [nao verificado]. RELATO.md:6435,7722 contém somente registro agregado anterior de HE da competência.
-
-### Testes pertinentes [nao verificado]
-
-- `test_o280_bateria_da_lei.py:2086-2111` F7c está marcado `expectedFailure`. O mesmo dia descrito de 330 brutos com 60 gozados resulta em T330 no 12x36 e exige T270. O Comercial já exige T270 em :2055-2084. A guarda de 360 é a causa.
-- `test_intervalo_universal.py:53-65` cobra I60 para True e False sem pausa batida. Inverte para I0 e desconto60 sob pré-assinalação válida.
-- `test_intra_tolerancia.py:34-37` cobra I0 para gozo59. Inverte para I1.
-- `test_noturno_desconta_intervalo.py:57-62` cobra 420 noturnos sem batida, quando pausa fixa alcançada deve descontar 60. O controle comercial :154-167 não declara pausa fixa e deve respeitar o aval que conserva a base da duração.
-- `test_e3_metade_intervalo_cadastrado.py:156-180` selo de flag permanece porque adiada. :181-202 migra a prova do leitor nominal e piso para a autoridade.
-- `test_juiz_batida.py:81-103` antigo caso de uma ponta exige nominal descontado; distinguir nominal diagnosticado do valor financeiro e testar tanto resposta validada quanto ausente/recusada.
-- `test_intervalo_ausente.py:25-30` mede lâmpadas apagadas. Preservar diagnóstico físico e testar silêncio da cobrança B1.
-- `test_intra_suprimida_art71.py:33-41` e `test_horas_trabalhadas.py:28-36` têm escala `None`, preservando o controle legado.
-- `test_pausa_zero_guarda_le_o_mesmo.py:176-181` livre sem duração explícita; criar controle de duração positiva superior a 240, preservando caso de nominal ausente.
-- `test_bob_dia_pago_se_contradiz.py:236-245` já exemplifica idempotência e independência do previsto. `test_pausa_zero_guarda_le_o_mesmo.py:190-199` exemplifica chamadas sucessivas nos mesmos objetos.
-
-Execução dos testes e dados de frota [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
-
-_4354 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4357 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
