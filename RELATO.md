@@ -9651,6 +9651,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 00:10 decisao do opus escalonado (00:1x): REDUZIR -- bloqueiam B1 B3 B8; B2 B4 B5 B6 B7 vao a fila (logs/PORTA-DO-EXPORT-SEM-BECO/escalona_c6/decisao.md); construtor_c7 despachado com as 3 curas + saida do callback e do laco
 - 00:14 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c58/r.rc (00:14 rc=0): cura em alimentacao.py (para_dna) + motor 2077-2095; commit 8baf75e64; 16 mutantes aplicam (c57_geradora_sem_juiza trocado por c58_sem_juiza_na_pausa + c58_sem_autoridade_da_celula); cadeia c58 lancada (N + bateria bo0611_05)
 - 00:22 colhido PORTA-DO-EXPORT-SEM-BECO construtor_c7/r.rc (00:21 rc=0): commit 9bc92f26c (callback da batida e laco fora; B1 testemunhas; B8; docstring L-111); recorte_c7: b2_medida_unica e b3_batida_sem_relavra ficam fora (sitio cortado pela reducao, a mutacao virou a cura; n_cortados/), m04 refeito para a passada unica; cadeia c7 lancada
+- 00:30 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA inteira_c10/r.rc (00:29 rc=0): inteira c10 verde (20407 OK, 10/10 mutantes mortos); verif_c10 achado bloqueia 0 fila 6; ensaio e1 4dc4b9b9a (arvore b6aae82ad) sobre a main a6537934b; inteira_e1 pre-opus lancada; depois opus final, smoke do Ronald e pouso
+- 00:30 colhido UI-SETAS-CLASSE recorte_s11/r.rc (00:30 rc=0): recorte s11 verde e o RED mordeu; segue a volta
+- 00:31 colhido RECALCULO-APAGA-APROVACAO inteira_c4/r.rc (00:30 rc=0): inteira c4 verde (20443 OK, 11/11 mutantes mortos); ensaio e1 sobre a main a6537934b; inteira_e1 pre-opus lancada; depois opus final e pouso
+- 00:31 colhido O317 verif_b6/r.rc (00:31 rc=3): volta_b6 FAILED 60 (59 CatracaDoRelogioNoInterior: celula.py::_emitir_pedido; 1 ChokepointCelulaGate); construtor_b7 despachado (relogio pela borda, sem alargar catraca)
+- 00:31 colhido MOTOR-LE-O-TURNO recorte_t6/r.rc (00:31 rc=0): recorte t6 verde; segue a volta
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12377,6 +12382,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 00:31:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fb2a64370f (2461 car., na trilha privada)
 
 **18/12 00:06:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6f6706c4c4 (2396 car., na trilha privada)
 
