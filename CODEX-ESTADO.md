@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 10:39** · publicado em **18/12/2026 10:39** (UTC-3)
+> Ultima resposta processada: **18/12/2026 10:44** · publicado em **18/12/2026 10:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 10:44 · sessao a4a626113d41 · - · - · origem=Ronald (tmux)
+
+Sonda entregue ao agente principal, com a porta de cálculo em leitura, transação com rollback, rastreamento das duas aceitações D9 e da herança efetiva, classificação da família col1023 e censo cadastral independente. `app/ponto/services/fechamento.py:627-655`, `app/ponto/motor_calculo_v2.py:737-755,2804-2855,1734-1747,2138-2196,3773-3786`, `app/ponto/juiz_batida.py:176-241`.
+
+Execução, incidência na frota e identificação do conjunto original dos 45 colaboradores [nao verificado].
+
+## 18/12 10:44 · sessao 733e305198d2 · - · - · origem=Ronald (tmux)
+
+**Item 3 — bloqueia, pela composição da c64 com a t11.**
+
+- A t11 desloca o marco da L-084 pela duração bruta e publica a sobra antes da apuração da pausa. O resultado descrito no x_2 continua possível. `x_3_delta_t11.patch`, hunk `+1934,53`, especialmente linhas t11 1943–1969.
+- A c65 deve concluir a classificação depois de recortar a pausa já apurada pela c64, restrita à pausa fixa parcialmente alcançada, sem batida e com flag falsa. `app/ponto/motor_calculo_v2.py:2138–2197`; x_4, item 2.
+- Mantidas as guardas da t11, o excedente líquido é `minutos_fora_da_extra(trabalhado_liquido − limite_liquido, extra_depois)`, sujeito ao piso existente. O marco correspondente percorre os intervalos já apurados. `app/ponto/janela_he.py:70–105`; `x_3_delta_t11.patch`, hunk `+3725,42`.
+- Para col1023, a dedução é base 440, trabalhado 479,8769/479,9003, HE50 zero e pendência 40/40. A incidência depende da configuração efetiva [nao verificado]. `x_2_pendencia_c64.md`, seção 2.
+- Publicar a medida líquida no relato existente e fazer a testemunha substituir a ponta geométrica correspondente, inclusive quando já marcada. A parcela do segundo turno continua sendo adicional. `app/ponto/motor_calculo_v2.py:1828–1846`; `app/ponto/janela_he.py:286–310`; `app/ponto/services/espelho.py:746–762`; x_3, hunk `+379,33`.
+- A consequência estrita da pausa parcial cabe no item 2 do aval, sem novo `!`. Alterar indiscriminadamente o classificador L-084 exige ampliação de escopo. `app/docs/PROMPTS.md:3700`; `app/docs/CORTES.md:689`; `CLAUDE.md:189–192`.
+
+**Casos que mudam por tabela, dedução estática.**
+
+- O RED t11 `test_D2_saldo_inclui_suprimido_do_limite_unico` passa a esperar 870 trabalhados, 480 de base, HE zero, indenização zero e 390 pendentes. A segunda base passa de 150 a 90 minutos, pois a pausa batida de 60 abate o devido diário único. `app/ponto/motor_calculo_v2.py:2149–2186`; x_3, teste D2 e hunk `+3725,42`.
+- O RED t11 D4 monta duas partes sem carimbo de reconhecimento do vão. A c64 desconta os 30 minutos alcançados da janela declarada, dando 480 trabalhados e HE zero. Se a intenção da fixture for pausa batida de 30 minutos, o carimbo deve ser explícito, produzindo 510 trabalhados e I30, com HE zero. `app/ponto/turnos.py:485–530,781–825`; `app/ponto/motor_calculo_v2.py:2149–2186`; `app/docs/LEIS.md:80`.
+
+**Item 4 — conflitos.**
+
+- Os dois hunks textuais coincidentes são `x_5` −3050/+3249 e −3506/+3615, que substituem os trechos tocados por `x_3` −3051/+3069 e −3507/+3525. Prevalece a apuração diária da pausa da c64, preservando o argumento `dia_jornada` introduzido na t11 através de `_janela_para_intervalo`, inclusive no crédito R3. `app/docs/LEIS.md:79–82,117`; x_4, itens 1–2.
+- O saldo do segundo turno da t11 permanece e lê a base líquida da c64. Sua caminhada precisa respeitar também a pausa por duração já apurada. `x_3_delta_t11.patch`, hunk `+3725,42`; `app/ponto/motor_calculo_v2.py:2174–2180,2211`.
+- A identidade do turno em t11 somente pelas batidas gravadas E precisa acolher a entrada reconhecida pela ata, inclusive S. `x_3_delta_t11.patch`, hunk `+3639,15`; `app/ponto/motor_calculo_v2.py:583–590,748–755`; `app/docs/LEIS.md:121`.
+
+A árvore t11 está representada exclusivamente pelo diff fornecido. Os endereços t11 foram derivados dos hunks, sem execução. [nao verificado]
+
+## 18/12 10:44 · sessao 35fbe84e37c0 · - · - · origem=Ronald (tmux)
+
+**D9 — dois bloqueios mantidos.** Há caminho de produção dedutivamente alcançável nos dois casos. A reprodução executada e a incidência na frota permanecem [nao verificado]. A régua bloqueia também a dúvida. `CLAUDE.md:163-170`.
+
+- O primeiro caso pode ser produzido pela grade padrão com dois dias de trabalho e intervalo por duração, usando 19E–01:10S e 02S–07S. A grade processa D antes de D−1 e consome marcas dentro do envelope integral do turno. O intervalo de 50 minutos entre os pares aciona posteriormente a herança. `app/escala/utils.py:1534-1540,1788-1851,666-705`, `app/ponto/motor_calculo_v2.py:2816-2847`.
+- O segundo caso é dedutivamente alcançável pela grade legacy com dois vínculos contíguos, marcos 23–10 e 00–12, e duas batidas 04S/08S. Cada segmento reinicia o consumo. As atas interpretam as mesmas marcas em D, mas somente a primeira passa pela L-084. `app/escala/utils.py:1096-1119,707-723,808-830,2245-2252`, `app/ponto/juiz_batida.py:89-105`, `app/ponto/turnos.py:1710-1715`. A configuração efetiva dessa flag em produção está [nao verificado].
+
+A cura mínima consiste em unificar o aceite integral e a exclusividade da reivindicação na autoridade existente, antes da emissão condicionada pela L-084. Transportar o dia aceito pelo mapa existente e limitar a herança aos pares cuja ata não resolveu a atribuição. Preservar o aceite legítimo mesmo quando nenhum papel foi emitido. `app/docs/LEIS.md:60,65,71,119,121`, `app/ponto/turnos.py:1812-1820`, `app/ponto/juiz_batida.py:398-400`, `app/ponto/motor_calculo_v2.py:693-755,2816-2847`.
+
+Retirar D9 deixa abertos os controles de 300 minutos trabalhados em D, uma única vez, e de 480 minutos com 60 descontados quando o mapa estava vazio. Ambos utilizam geração e cartório reais. `app/ponto/tests/test_intervalo_pre_assinalado.py:879-916,943-1008`. Isso mantém descumprido o contrato da intervenção sem dia civil substituindo a resposta do juiz. `app/docs/PROMPTS.md:3700`, `app/docs/LEIS.md:159`.
 
 ## 18/12 10:39 · sessao d9fbaa212491 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -1295,38 +1336,4 @@ A seleção deve preservar inclusive chamados sem dia conhecido. A competência 
 
 O resultado histórico de 4/31 não identifica os colaboradores e chamados individualmente. A correspondência histórica individual permanece [nao verificado]. A ausência de candidatos atuais exige informar que o caso não foi exercitado.
 
-## 18/12 10:01 · sessao 62bafff08c85 · - · - · origem=Ronald (tmux)
-
-- `ChamadoColaborador.criar(...)` recusa com `None` e `ChamadoColaborador.abrir(...)` com `(None, False)`, ambos registrando `nascimento_desligado_recusado` com porta e módulo. `app/chamados/models.py:1157`, `app/chamados/models.py:998`, `app/chamados/services/trilha_reabertura.py:18`.
-- `ch.reabrir()` recusa com `False`. `ch.recusa_da_reabertura()[0]` fundamenta a recusa como `desligado`. `app/chamados/models.py:1438`, `app/chamados/models.py:1468`.
-- `criar_ou_atualizar_disputa(dono, ['saida_sem_entrada'], {'data_evento': dia.isoformat()})` recusa com `None`. `app/chamados/services/disputa_emissao.py:684`, `app/chamados/services/disputa_emissao.py:700`, `app/chamados/tests/test_desligado_porta_do_chamado.py:207`.
-- A liquidação efetiva ocorre em `_efetivar`, enquanto a porta pública recusa o desligado existente. A liquidação também registra histórico e programa notificação com `on_commit`. `app/colaboradores/services/desligamento.py:57`, `app/colaboradores/services/desligamento.py:208`, `app/colaboradores/services/desligamento.py:267`.
-- Contagem igual após rollback não certifica preservação das sequências PostgreSQL. Para impedir seu avanço persistente, é necessário proteger previamente as sequências com reinício transacional ou declarar essa limitação. [nao verificado]
-
-## 18/12 10:01 · sessao 2141c70f8f9a · - · - · origem=Ronald (tmux)
-
-A via `desligamento` cabe no schema previsto antes da 0061. Tem 12 caracteres, enquanto a coluna já comportava 24. A 0061 acrescenta apenas uma opção em `choices`, mantendo tamanho e demais parâmetros. Nenhuma migração cria CHECK enumerando essas opções. Os índices únicos existentes preservam sua condição de incidência. `app/chamados/migrations/0051_decisao_pergunta.py:109-113`, `app/chamados/migrations/0061_via_desligamento.py:7-36`, `app/chamados/migrations/0053_pergunta_unica_por_familia.py:27-33,55-66`.
-
-O schema efetivamente instalado na sombra permanece [nao verificado]. A sonda deve inspecioná-lo e deixar qualquer incompatibilidade falhar alto. A migration 0061 pode permanecer pendente.
-
-A porta pública `executar_desligamento` recusa quem já consta desligado. Para exercitá-la nesses donos, a alteração preparatória de situação deve ficar no mesmo rollback e ser explicitada. `app/colaboradores/services/desligamento.py:57-62,137-185`.
-
-A trilha gera inserções e pode consumir sequências. Contagens iguais demonstram a restauração da quantidade de linhas, enquanto a restauração de sequências exige verificação adicional [nao verificado]. `app/colaboradores/services/desligamento.py:260-269`, `app/core/observ.py:137-153`.
-
-## 18/12 09:52 · sessao bdab669498ac · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado 2 | proximo: validar RED, cura e mutantes | onde: app/ponto/motor_calculo_v2.py:745
-
-Cura e testes entregues em arquivos separados. [nao verificado]
-
-- [D9](ponto/motor_calculo_v2.py:745) — prevalece o dia da ata aceita, inclusive com mapa vazio.
-- [D10](ponto/motor_calculo_v2.py:2157) — exige a fonte `janela declarada`.
-- [D11](ponto/tests/test_intervalo_pre_assinalado.py:1040) — testa desconto parcial de 30 minutos e o controle com entrada já julgada.
-
-O [r.md](r.md:28) contém os gabaritos e os cinco mutantes em blocos diff aplicáveis.
-
-Em D11, a ata é produzida e lavrada pelas funções reais sobre colunas previamente atribuídas. O reconhecimento automático desse caso pela grade está [nao verificado].
-
-Sintaxe e hunks conferidos em memória. Execução dos REDs, suíte e morte dos mutantes [nao verificado]. [nao verificado]
-
-_4168 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4171 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

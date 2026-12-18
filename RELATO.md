@@ -10099,6 +10099,10 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 10:40 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c64/r.rc (10:39 rc=0): bloqueia 2, fila 3, os dois em D9 (motor:2816 e :745), deduzidos e sem medida na frota; a c64 ja nao pousava pelo col1023
 - 10:40 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO c65: alcance das 2 figuras, cura minima, sonda de frota e censo do brief -> Codex leitura
 - 10:40 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: a bateria volta_e3 segue rodando
+- 10:45 colhido MOTOR-LE-O-TURNO recorte_t11/r.rc (10:44 rc=1): 1009 testes, 22 falhas KeyError l084 em simulacoes antigas de 2 arquivos de teste e 1 modulo que nao existe na base (lista minha errada); producao intacta
+- 10:45 superado MOTOR-LE-O-TURNO inteira_t11/r.rc (10:44 rc=3): nao rodou por recorte vermelho
+- 10:45 DESPACHO MOTOR-LE-O-TURNO t12 (so testes) -> Codex construtor | verificacao da producao da t11 em paralelo -> Codex verificador
+- 10:46 colhido MOTOR-LE-O-TURNO caso_t11/r.rc (10:45 rc=1): TypeError sem lugar; a sonda escondia o erro e lia linhas fixas do motor antigo. Causa [nao verificado]; refeita em caso_t11b com arquivo:linha, na fila da sombra atras do diff_t11
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
