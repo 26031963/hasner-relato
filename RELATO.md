@@ -10330,6 +10330,8 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 18:01 colhido UI-SETAS-CLASSE construtor_s14/r.rc (18:00 rc=0): o Raio-X some na troca de empresa, mes ou ano, a resposta atrasada nao volta e o cabecalho traz a empresa; RED 6d1ab87db, cura 925d8b1a6; recorte com 5 mutantes e volta no ar.
+- 18:01 colhido INTERVALO-PRE-ASSINALADO-CONTRATO medida_delta/r.rc (17:59 rc=0): script do efeito da fatia 1 pronto, 0 perguntas de lei; ensaio e frota das comps 10, 11 e 12 na fila da sombra.
 - 17:58 LIMPEZA-3-ORIGEM-1212-2010: ! do Ronald recebido; conferencia das 494 no ar com o veto novo (commit fora de todo branch fica) e o veto de citada refeito; o apagar vem depois dela
 - 17:55 colhido MOTOR-LE-O-TURNO laco_n1e/r.rc (17:53 rc=0): DECIDIDO PELA LEI L-085, L-123 e LEI-AKITA 9: redesenhar | contestavel. O fechamento autorizado so se materializa depois que os pares seguintes foram julgados; _vespera nao ganha excecao. O dinheiro se prova por DIFF de frota nas comps 10, 11 e 12, sem aumento residual de HE paga sem decisao. 0 perguntas de lei.
 - 17:55 colhido MOTOR-LE-O-TURNO selos_n1e/r.rc (17:50 rc=0): selos de host verdes na n1e.
