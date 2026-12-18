@@ -1,7 +1,136 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 11:22** · publicado em **18/12/2026 11:25** (UTC-3)
+> Ultima resposta processada: **18/12/2026 11:31** · publicado em **18/12/2026 11:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 11:31 · sessao f698704b2bcb · O317 · verificador · origem=Code
+
+RESUMO: verde | proximo: construir a fatia 2/2, RED primeiro | onde: app/ponto/services/fechamento.py:648
+
+## 1. Conferência do aval
+
+**Referência procedente, com deslocamento de linha.**
+
+- `app/ponto/portas/celula.py:1546` → linha viva **1577**, dentro de `salvar_e_emitir`, definida na linha 1557. Continua agendando `recalcular_por_evento` com motivo `lavra da célula`, sem transmitir `lavras_regen`.
+- O mapa chega pelo evento da batida e pela REGEN, que publica a chave após o retrato. O sentido apontado pelo aval permanece correto. `app/ponto/registro_batida.py:267-277` e `app/ponto/portas/regen_exportada.py:286-307`.
+
+**Os números do aval conferem com o laudo.**
+
+| Par | Main | Fatia 1/2 |
+|---|---:|---:|
+| col224 | 3 | 2 |
+| col831 | 4 | 3 |
+| col865 | 4 | 2 |
+| Outros 9 pares | 2 a 4 | 1 |
+| 2 pares sob GUARDA | 0 | 0 |
+
+Fonte: `x_3_laudo_e2.md:14-23`.
+
+Dos 12 pares que lavram, nove ficaram em uma lavra. Os 14 pares com plantio conservaram os valores mensais e diários. O impacto zero confere dentro do universo medido. `x_3_laudo_e2.md:16-23,40`.
+
+Impacto na frota inteira e pilha exata dos agendamentos adicionais [nao verificado].
+
+## 2. Censo dos produtores
+
+**Os quatro produtores anteriormente omitidos entraram no censo complementar e no brief.**
+
+| Produtor | Referência viva | Cobertura por D1 |
+|---|---|---|
+| Ajuste automático de escala e desfazimento | `app/escala/services/escala_auto_executor.py:107,147` | Sim, pela regeneração |
+| Correção retroativa | `app/colaboradores/management/commands/corrigir_escala_retroativa.py:231,238,243` | Sim, pela regeneração e pelo julgamento |
+| Trabalho em feriado e município do posto | `app/colaboradores/services/vinculo.py:943,949,992,996` | Sim, inclusive despacho diferido em `app/ponto/portas/celula.py:615` |
+| Pedido financeiro durável ordinário | `app/ponto/portas/celula.py:407-420` | Sim, pelo consumidor em `app/chamados/reconciliador.py:1651` |
+
+Todos constam em `x_6_brief_f2.md:20-24`. A centralização está determinada em `x_6_brief_f2.md:28`.
+
+**Resultado do censo combinado: nenhum produtor adicional de recálculo mensal identificado fora das famílias relacionadas.** Os caminhos síncronos, diferidos e duráveis convergem em `app/ponto/services/fechamento.py:648,2231,2266,2307,2360`.
+
+Dois sítios indiretos merecem referência explícita dentro das famílias já censadas:
+
+- `app/colaboradores/services/vinculo.py:358` — regeneração pelo alias `_regen`, no ato de vínculo já enumerado no x_5 pelas linhas 364 e 373.
+- `app/ponto/services/veredito_celula.py:517` — geração de célula durante veredito administrativo, alcançando o agendamento de `app/ponto/portas/celula.py:1493`.
+
+Ambos passam pelo ponto central de D1.
+
+A busca de escritas mensais também encontrou operações de restauração e aplicação direta de campos em `bin/restore_relavratura_10_2026.py:81`, `bin/restore_o263_comp10.py:50` e `app/ponto/management/commands/aplicar_09_he_intra.py:147`. Pertencem à classe de restauração excluída da supressão no dossiê, cujo contrato está em `app/ponto/services/fechamento.py:1710-1727`.
+
+Despachos dinâmicos externos [nao verificado].
+
+## 3. Compatibilidade com a lei viva
+
+**Nenhuma divergência de lei identificada.**
+
+- **Escritor único:** D1 centraliza consulta e publicação na autoridade canônica, conforme `CLAUDE.md:26-28`, `app/docs/LEIS.md:65` e `app/docs/GLOSSARIO.md:12`.
+- **PRONTO:** uma lavra por pessoa e competência, dentro do mesmo ato e com insumos equivalentes. Quando os fatos mudam, D4 exige nova apreciação, respeitando a L-113. `app/docs/LEIS.md:160-161` e `x_6_brief_f2.md:31`.
+- **PROIBIDO:** preservar os valores e o alcance das escritas já autorizadas é compatível com a literalidade do aval e a proteção da GUARDA. `CLAUDE.md:31-32,189-192`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`.
+- **Censo e certificação:** a volta integral da classe, com RED primeiro, atende ao `CLAUDE.md:22-23,171-174` e à `.claude/skills/cura-e-selos/SKILL.md:19`.
+- **Escopo do corte:** a destinação da B1 à O317 e a proibição de aplicar o passivo ou mexer no gravado exportado constam em `app/docs/CORTES.md:701`. A liberação específica da 1/2 segue a regra de B3 da `.claude/skills/paradas-e-avais/SKILL.md:20-31`.
+
+## 4. Fecho
+
+O aval está coerente com o código, os números fornecidos e a lei viva. O censo permite abrir a construção pelo escritor mensal em `app/ponto/services/fechamento.py:648`.
+
+Ressalva documental: o brief atribui confirmação da pilha ao x_5, que contém o censo mecânico. A pilha efetiva permanece [nao verificado].
+
+Identidade Git da cópia, execução dos RED, suite inteira da 2/2 e resultado financeiro da futura cura [nao verificado]. [nao verificado]
+
+## 18/12 11:26 · sessao c41afc3807dc · O317 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: complementar o censo e o brief da 2/2 | onde: .claude/skills/fila-e-dossie/SKILL.md:34
+
+O aval é compatível com a lei viva. O bloqueio está no censo declarado fechado pelo dossiê, que omite produtores operacionais da lavra mensal. A lei exige seu fechamento antes do construtor. `.claude/skills/cura-e-selos/SKILL.md:19`
+
+## 1. Conferência do aval — verde [nao verificado]
+
+**Referência atualizada:** `app/ponto/portas/celula.py:1546` corresponde hoje à função `salvar_e_emitir`, definida na linha 1557, com o agendamento da lavra mensal na linha **1577**. A chamada continua sem repassar `lavras_regen`. O sentido do aval permanece correto.
+
+A causa descrita pelo laudo também permanece possível pelo código. `_cartorio_post_save_chamado` chama `cartorio.julgar_celula`, agora em `app/chamados/signals.py:241`. A pilha exata dos callbacks extras permanece [nao verificado].
+
+Os números do aval conferem com a tabela de `x_3_laudo_e2.md:15-24`:
+
+| Par | Main | Fatia 1/2 |
+|---|---:|---:|
+| col224 | 3 | 2 |
+| col831 | 4 | 3 |
+| col865 | 4 | 2 |
+| Outros nove pares que lavram | — | 1 |
+| Dois pares sob GUARDA | 0 | 0 |
+
+Os 14 pares com plantio tiveram mensal e diárias iguais nas duas árvores. O impacto declarado de 0 colabs e 0 minutos confere nesse universo medido. `x_3_laudo_e2.md:41`
+
+Igualdade na frota inteira e certificação independente do hash [nao verificado]. O próprio laudo informa medição de 58 dos 122 pares exportados. `x_3_laudo_e2.md:59`
+
+## 2. Censo da 2/2 — vermelho
+
+A fatia 1/2 consta como pousada às 11:02 no merge `797365f92`. O construtor da 2/2 recebeu a base da junção DESLIGADO. `RELATO:10128-10129,10151`, fornecido no x_4.
+
+O dossiê cobre os principais despachos diretos, inclusive o escritor mensal, evento, revisão, REGEN, E4B e consumidor durável. `app/ponto/services/fechamento.py:648,2210,2293,2337` · `app/ponto/portas/regen_exportada.py:286` · `app/chamados/reconciliador.py:1651`
+
+**Faltam estes produtores no inventário explícito do x_2:**
+
+| Produtor | Sítio vivo |
+|---|---|
+| Aplicação e desfazimento do ajuste automático de escala | `app/escala/services/escala_auto_executor.py:107,147` |
+| Correção retroativa de escala com `--apply` | `app/colaboradores/management/commands/corrigir_escala_retroativa.py:231` |
+| Alteração de trabalho em feriado e troca de município do posto | `app/colaboradores/services/vinculo.py:943,992` |
+| Regeneração de vínculo que emite pedido financeiro durável ordinário | `app/ponto/portas/celula.py:407-414` |
+
+Esses caminhos alcançam o despacho mensal pela regeneração, pelo agendamento comum ou pelo pedido durável. `app/ponto/portas/celula.py:465-468,567-581,614-615,1400-1411` · `app/chamados/reconciliador.py:1651-1656`
+
+A centralização proposta pode abrangê-los. A herança efetiva do contexto do ato permanece [nao verificado].
+
+Também atualizar as referências deslocadas na junção: `app/chamados/services/validacao.py:636,820`, `app/chamados/signals.py:204-241` e `app/colaboradores/services/vinculo.py:1073,1176`. Essas mudanças de linha preservam os despachos financeiros identificados.
+
+O selo **CENSO FECHADO** do x_2 precisa ser revisto em razão dessas omissões. `.claude/skills/fila-e-dossie/SKILL.md:34`
+
+## 3. Compatibilidade com a lei viva — verde [nao verificado]
+
+- **PRONTO:** centralizar a cobertura no escritor mensal realiza o escritor único, cuja autoridade já existe. `CLAUDE.md:26-28` · `app/docs/LEIS.md:65` · `app/core/portas.py:505`
+- **Uma lavra por ato:** a cobertura exige insumos equivalentes e lavra completa. Fatos novos devem continuar provocando nova apuração, conforme a L-113 e o corte ESPELHO-ONLINE. `app/docs/LEIS.md:160-161` · `app/docs/CORTES.md:688`
+- **PROIBIDO:** preservar valores e limitar alterações no gravado exportado é compatível com o escopo literal do aval, a GUARDA e a proteção financeira vigente. `CLAUDE.md:31-32` · `.claude/skills/dinheiro-e-exportacao/SKILL.md:28-38`
+- **B3:** a liberação da árvore da fatia 1/2 respeita o mecanismo de aprovação por desenho. `.claude/skills/paradas-e-avais/SKILL.md:20-27`
+
+**Conclusão:** nenhuma pergunta de lei nova identificada. O vermelho decorre do requisito de censo completo, exigido tanto pelo aval quanto pela lei viva. Completar o inventário antes de prosseguir com a construção da 2/2. `x_1_aval.txt:3` · `.claude/skills/fila-e-dossie/SKILL.md:34`
 
 ## 18/12 11:22 · sessao fc0166286c6a · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1498,100 +1627,4 @@ O centésimo de hora equivale a **0,6 minuto legal**. Descartar automaticamente 
 
 O fechamento definitivo da lista depende dessa conciliação e da confirmação cadastral das candidatas. O Domínio fará a valoração em reais. `x_3_avais.txt:9-11`.
 
-## 18/12 10:26 · sessao 8c062f994b8a · DESLIGADO-PORTA-DO-CHAMADO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: certificar m1 | onde: app/colaboradores/services/vinculo.py:425
-
-## BLOQUEIO — 0
-
-Nenhuma regressão bloqueante demonstrada nos caminhos examinados. A certificação executada da união m1 permanece [nao verificado].
-
-### 1. Vínculo
-
-- `julgar_vinculo` conserva a extração do piso feita pela main e usa `timezone.localdate()`. (`app/colaboradores/services/vinculo.py:64-102`)
-- `_executar_aceite` conserva a transação, a releitura sob trava, a recusa de `None` e o push após commit introduzidos pela obra. (`app/colaboradores/services/vinculo.py:416-467`)
-- O wizard entrega ao piso o mesmo colaborador e o mesmo dia civil usados na prévia. (`app/colaboradores/views_fase.py:58-106`)
-- A equivalência integral dos corpos com os commits originais permanece [nao verificado]. As alterações descritas em x_1 e x_2 estão presentes. [nao verificado]
-
-A identidade temporal entre julgamento e execução tem uma ressalva, registrada na FILA 1.
-
-### 2. Chamadores e portas
-
-| Caminho examinado | Resultado |
-|---|---|
-| O10-D | `permutar_plantoes` chama `_trocar_plantao`, que chama `editar_dia`. Os donos são relidos e consultados por `esta_desligado`. `app/ponto/portas/celula.py:1012-1024,1169,1224,892` |
-| Efeitos da permuta | `_rabo_no_commit` chama `_o_chao_do_dia_mudou`, que chama o cartório. A emissão continua pela porta existente, cuja recusa vira `VETO_NA_PORTA`. `app/ponto/portas/celula.py:795-797,536; app/ponto/management/commands/detectar_ausencias.py:749` |
-| Wizard de fase | `fase_12x36` calcula a prévia. O salvamento utiliza `julgar_vinculo` e `executar_vinculo`. `app/colaboradores/views_fase.py:100-132; app/colaboradores/views.py:466-478` |
-| Export | `publicacao_do_bloqueio` publica endereços de atendimento. A classificação de HE exclui desligados desse motivo de retenção. `app/chamados/services/tarefa_do_dia.py:1230-1257; app/folha/export.py:1126-1134` |
-| Resposta tardia | `receber` exige sucesso de `_renascer_por_premissa_viva` para anunciar reabertura. `app/chamados/services/resposta_tardia.py:45-49` |
-| Triagem | A solicitação de anuência recusa o desligado e trata chamado `None`. A sinalização recusada permite prosseguir com o registro da batida. `app/ponto/services/triagem_batida.py:332-356,451-481,672-715` |
-| API | `api_bater_ponto` determina `em_disputa` pelo retorno efetivo da emissão. `app/api/views.py:758-762,812-813` |
-
-As portas centrais conservam as guardas de nascimento, reabertura e emissão de pergunta. (`app/chamados/models.py:1003,1165,1440-1441,3504; app/chamados/services/disputa_emissao.py:684-689`)
-
-A identificação exaustiva de quais chamadas indiretas nasceram exclusivamente na main permanece [nao verificado].
-
-### 3. Ordem das travas
-
-- **O10-D:** colaboradores por PK, cartas por PK e células por colaborador/data. As edições reencontram as travas do ato composto. (`app/ponto/portas/celula.py:859-895,1147-1167`)
-- **Recálculo:** Empresa antes de Colaborador. O escritor recusa aquisição fora da ordem e reconfere a empresa carregada. (`app/ponto/services/fechamento.py:1083-1112,2287-2291`)
-- **Pauta de competência exportada:** Colaborador antes de FechamentoMensal. (`app/pautas/management/commands/pauta_pago_x_devido_exportada.py:202-205`)
-- **Desligamento:** donos, disputas, chamados e perguntas, com reconferência do universo. (`app/colaboradores/services/desligamento.py:157-185`)
-
-Esses caminhos respeitam a ordem declarada da porta de atendimento. (`app/chamados/models.py:3239-3339`) A aquisição tardia de trava no vínculo merece a FILA 1. A ausência global de deadlocks em PostgreSQL permanece [nao verificado].
-
-### 4. Migrations
-
-- **Chamados:** folha única `0061_via_desligamento`, dependente de `0060`. A operação é exclusivamente `AlterField` nas escolhas de `via_resolucao`, estruturalmente reversível. (`app/chamados/migrations/0061_via_desligamento.py:5-33`)
-- **Ponto:** folha única `0081_cartapermuta`, dependente de `0080` e do modelo de usuário. Os campos e a restrição de unicidade correspondem ao modelo. (`app/ponto/migrations/0081_cartapermuta.py:8-39; app/ponto/models.py:925-952`)
-
-Apply e rollback efetivos [nao verificado].
-
-### 5. Catálogos e contratos
-
-- **Escritor único:** `CartaPermuta` consta da família escala e tem sua porta cadastrada. (`app/core/portas.py:53,484`)
-- **Crons:** `reparar_passivo_desligamento` consta uma vez em `FORA_DE_PIPELINE`. (`app/config/crons.py:827-830`)
-- **Medida do turno do par:** as três entradas da união estão presentes, uma vez cada. (`app/core/tests/test_medida_turno_do_par.py:347,432,434`)
-- **Testes sem relógio:** as oito retiradas indicadas pelos dois deltas estão aplicadas, com congelamento presente nos arquivos correspondentes. (`app/api/tests/test_dia_do_colab.py:41; app/api/tests/test_diagnostico_escala.py:28; app/colaboradores/tests/test_fase_12x36_tela.py:43; app/escala/tests/test_escala_roster.py:13; app/chamados/tests/test_reg_externa_disputa_beco.py:184; app/colaboradores/tests/test_desligar_guards.py:13; app/colaboradores/tests/test_selo_bug95_vinculo_de_desligado.py:96; app/colaboradores/tests/test_selo_bug96_demissao_no_futuro.py:139`)
-- **Lápide:** as duas remoções da main estão presentes e o selo de `legado_sem_lastro` continua definido. (`app/chamados/juizes.py:2851; app/chamados/services/validacao.py:211; app/chamados/tests/test_selo_lapide_legado.py:37-58`)
-
-Execução integral dos selos na união [nao verificado].
-
-### 6. Exportada, GUARDA_COMPETENCIA e batida de chão
-
-- A permuta consulta a guarda de competência lavrada antes das edições. (`app/ponto/portas/celula.py:1027-1040,1217-1224`)
-- A competência 09/2026 permanece na `GUARDA_COMPETENCIA`, com veto reconferido na escrita do mensal. (`app/ponto/services/fechamento.py:39-45,1083-1104`)
-- Existe alcance indireto ao mensal pela retomada de regularização previamente confirmada após o desligamento. Esse comportamento já tem selo na k16. (`app/chamados/signals.py:145-156; app/chamados/tests/test_reg_externa_disputa_beco.py:172-200; app/ponto/registro_batida.py:254-263`)
-- A batida de chão continua sendo registrada quando a sinalização é recusada. Há teste específico dessa situação. (`app/ponto/tests/test_desligado_recusa_sinalizacao.py:99-115`)
-
-Alteração efetiva de competência exportada pela união [nao verificado].
-
-## FILA — 2
-
-**1. Piso e aquisição tardia da trava no vínculo.**
-
-O piso é julgado sobre o colaborador carregado antes da execução. O veredito não conserva o dia civil utilizado. O executor lê outro `localdate()` e a releitura explícita do dono acontece somente no ramo de aceite, após as escritas anteriores. (`app/colaboradores/services/vinculo.py:99,173-177,224,412,425`)
-
-Há também uma possibilidade de espera circular entre o vínculo, que atualiza a escala antes dessa releitura, e o desligamento, que trava o colaborador antes de fechar a escala. (`app/colaboradores/services/vinculo.py:244-251,425,670; app/colaboradores/services/desligamento.py:158,232`)
-
-A posição tardia da trava já consta da obra anterior à união, conforme x_1 e x_2. Classifico a deficiência como FILA. Reprodução concorrente [nao verificado].
-
-**2. Docstring do juiz de reabertura.**
-
-Permanece o achado do laudo x_4. A enumeração documental omite `desligado`, embora seja o primeiro motivo de recusa possível. (`app/chamados/models.py:1422-1423,1440-1441`)
-
-## Limites
-
-Hash, igualdade integral com os commits, suite m1 e estado de produção [nao verificado]. O comando de passivo permanece em dry-run, com apply bloqueado até existir reversão. (`app/chamados/management/commands/reparar_passivo_desligamento.py:19-25`)
-
-## 18/12 10:26 · sessao 92b180faeef7 · - · - · origem=Ronald (tmux)
-
-**D+1, col516 23/10 e col727 11/11.** A exclusão foi expressamente programada na sonda, pelo colaborador e horário de entrada. A medida anterior mostrou o par atribuído a D+1 pela main e a D pela sonda. A L-085 atribui a jornada ao dia inicial. Destino **fora da lista desta obra**, encaminhado à MOTOR-LE-O-TURNO. O devido depende da atribuição correta. `x_1_sonda.csv:66,77`, `x_2_roteiro.txt:21–25,157–158,172–174`, `x_4_julga_dif.md:12`, `x_3_avais.txt:1`, `app/docs/LEIS.md:119`, `app/docs/BACKLOG.md:2538`.
-
-**12 pares abertos.** Destino admin, BATIDA pela classificação do aval. Conferir horários reais, completar marca faltante mediante justificativa ou retratar marca excedente comprovadamente espúria. A causa individual dos furos fica [nao verificado]. `x_1_sonda.csv:2,4,5,20,64,65,78,79,80,87,109,110`, `x_3_avais.txt:10`, `app/docs/LEIS.md:124`, `app/ponto/management/commands/e6_oraculo.py:100–107,201–213`, `app/ponto/services/regularizacao.py:19–34,50–96`, `app/ponto/services/retratar_humano.py:159–194`.
-
-**Col200 30/10, par repetido/sobreposto.** Destino admin conforme aval. Conferir as marcações e retratar a duplicação se a origem estiver nas batidas reais. A medida anterior encontrou duas cópias do mesmo período na mesma fatia. Caso a repetição seja produzida pelo motor, o dono é ESTRUTURA pela L-099. A origem efetiva está [nao verificado]. `x_1_sonda.csv:8`, `x_4_julga_dif.md:15`, `x_3_avais.txt:10`, `app/docs/LEIS.md:124`, `app/ponto/calculador/periodo.py:720–746`.
-
-**Contagem conferida:** 128 linhas de dados, sendo 91 entrada, 22 folga, 12 abertas, uma repetida e duas D+1. Há divergência com os totais 131 e 129 do aval. `x_1_sonda.csv:2–129`, `x_3_avais.txt:8–10`.
-
-_4183 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4185 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

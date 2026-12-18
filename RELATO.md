@@ -10153,6 +10153,20 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 11:23 O317 construtor_f2 recusado no censo (11:22 rc=2, Codex nao chamado): faltava conferir o aval O317-LAVRA-CELULA-1812-1100; conferencia lancada e, verde, o mesmo ato reabre o construtor
 - 11:23 PUXA PETREA-CODEX-1212-0945 -> SELOS-LENTOS-CENSO-300: a decide_jaula ja respondeu (17/12 15:33) e a cura da jaula e a propria SELOS, com bateria em logs/SELOS-LENTOS-CENSO-300/volta_e4
 - 11:23 PUXA PUBLICADOR-NUMA-PASSADA -> SELOS-LENTOS-CENSO-300: a trava antiga caiu (ACORDA no ar desde 17/12 12:29); o efeito (tempo da raspagem) segue NO AR SEM EFEITO medido, porque o relato.sh nao grava duracao e medir com a bateria rodando daria numero falso; p2 = 4 itens de final/laudo_p1.md
+- 11:26 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c66/r.rc (11:22 rc=0): cura de 1 linha, commit b3aa4f443; sobre a t13b sobraram 9 trechos em conflito em 3 arquivos
+- 11:26 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sonda_d9/r.rc (11:24 rc=0): comps 10, 11 e 12, 0 erro; figuras 1 e 2 do D9 = 0 pessoas; pausa cadastrada alem do fim da escala = 1 pessoa (col675, 46 dias), vai a lista do admin (L-099); col1023 nao entra: escala 14:40 a 23:00, as 18:20 eram o marco deslocado
+- 11:26 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO c67: fusao com a t13b -> Codex construtor
+- 11:27 colhido O317 pilha_e2/r.rc (11:25 rc=0): nos 3 pares a lavra a mais sai de ponto/portas/celula.py:1577, sem a chave do ato
+- 11:27 colhido O317-LAVRA-CELULA-1812-1100 r.rc (11:26 rc=0): aval compativel com a lei; vermelho so no censo, faltavam 4 produtores; censo e brief corrigidos, conferencia refeita
+- 11:27 DESPACHO O317-LAVRA-CELULA-1812-1100: reconferencia do censo -> Codex verificador
+- 11:28 colhido MOTOR-LE-O-TURNO recorte_t13b/r.rc (11:27 rc=1): 34 vermelhos de 1018, tres causas: import repetido em ponto/services/espelho.py:633 (30), soma da extra fora do dono da regra (1), cauda classificada na lista de cadastro (3)
+- 11:28 colhido MOTOR-LE-O-TURNO verif_t13b/r.rc (11:27 rc=3) e inteira_t13b/r.rc (11:27 rc=3): nao abriram, o recorte veio vermelho
+- 11:28 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: a fatia do mutante espera o pouso dos selos, bateria volta_e4 em voo
+- 11:30 DESPACHO MOTOR-LE-O-TURNO: volta t14 -> Codex construtor
+- 11:30 DECISAO TECNICA MOTOR-LE-O-TURNO: pendencia de HE sai em lista propria do resultado em memoria; a lista CADASTRO x REALIDADE volta a receber so o que a t12 recebia, porque cauda dentro do teto nao e erro de cadastro
+- 11:31 colhido O317-LAVRA-CELULA-1812-1100 r.rc (11:31 rc=0): conferencia verde, censo completo, 0 pergunta de lei
+- 11:31 PUXADA O317 -> vaga 2 (fatia 2/2, RED primeiro); dois sitios indiretos a conferir no diff: colaboradores/services/vinculo.py:358 e ponto/services/veredito_celula.py:517
+- 11:31 PUXA MOTOR-LE-O-TURNO -> vaga de construtor: t14 pronta, as 2 vagas estao com INTERVALO (c67) e O317 (2/2); o lancador tenta a cada minuto
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
