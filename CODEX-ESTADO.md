@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:38** · publicado em **18/12/2026 16:38** (UTC-3)
+> Ultima resposta processada: **18/12/2026 16:45** · publicado em **18/12/2026 16:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 16:45 · sessao 833453690d3d · - · - · origem=Ronald (tmux)
+
+- **Aprovação.** Fecha explicitamente a origem, sujeita às guardas de retratação, e tenta fechar o chamado de bloqueio de entrada mais recente. Aprovação em lote fecha explicitamente a origem. A segunda cobrança depende do rejulgamento disparado pelo signal e dos respectivos juízes. (`app/ponto/services/justificativa.py:37-109,232-245`, `app/ponto/views.py:1870-1915`, `app/ponto/signals.py:197-205`).
+- **Rejeição.** Grava a justificativa como rejeitada. A avulsa abre chamado de rejeição, enquanto o lote agenda a notificação. O teste exige a permanência da origem em análise. A segunda cobrança também pode permanecer viva. (`app/ponto/services/justificativa.py:327-360,451-484`, `app/ponto/views.py:1953-1994`, `app/ponto/tests/test_justificativa_encerra_origem.py:131-139`).
+- **Materialização.** A cascata abrange os dois módulos, selecionando pela data declarada ou, quando ausente, pela data de criação. A coincidência de célula não garante inclusão nesse filtro. O encerramento respeita a retenção de irmã respondida e de justificativa alheia pendente, além da guarda de pergunta viva. (`app/ponto/services/justificativa.py:71-83,540-592`, `app/chamados/reconciliador.py:442-469,536-550`, `app/chamados/models.py:462-492,1830-1843`).
+- **Segunda cobrança viva após saída materializada.** É possível ter a saída registrada, justificativa aprovada e outro chamado de turno do dia ainda vivo em razão de resposta sem validação ou justificativa alheia pendente. Os testes caracterizam essas retenções. O mesmo efeito é dedutível para o par da sonda pela abrangência da cascata. Incidência nos 126 casos [nao verificado]. (`app/ponto/tests/test_justificativa_encerra_origem.py:419-453,533-564`).
+- **Deduplicação entre módulos diferentes.** Está expressamente implementada e selada. O gate de fechamento usa C8 com `CALADOS_POR_ISENCAO`, incluindo os dois módulos. Enquanto o dia segue furado, o mais novo sobrevive e os demais podem fechar com trilha. Os testes invertem a ordem dos dois módulos para exigir exatamente esse resultado. Essa regra trata a sobrevivência durante o fechamento e ainda exige que o ato de fechamento aconteça. (`app/chamados/models.py:810-863`, `app/chamados/catalogo/modulos.py:235-241`, `app/chamados/juizes.py:2505-2521`, `app/chamados/tests/test_fechar3_retorno_do_gate.py:88-139`).
+- **Lei escrita sobre aprovação.** “a aprovacao e o FATO que encerra o chamado de origem, pela porta do chamado (premissa regularizada), chamada DE DENTRO da porta de aprovacao, no mesmo atomic (nao no consumidor: laco).” Define o fechamento da origem depois da aprovação. (`app/docs/BACKLOG.md:1232`).
+
+Nenhuma escrita. Houve releitura acidental de `app/ponto/tests/test_justificativa_encerra_origem.py:419-431`.
+
+## 18/12 16:44 · sessao 6d77f9a9fec9 · - · - · origem=Ronald (tmux)
+
+**FECHAR3 determina o sobrevivente do colab-dia**, inclusive entre `batida_ausente` e `turno_aberto`. Permanece uma lacuna sobre o vínculo de uma justificativa pendente cuja origem seja a cobrança que perderia a eleição. (`app/docs/CORTES.md:517`, `app/chamados/models.py:811-854`, `app/chamados/catalogo/modulos.py:235-241`)
+
+| Lei candidata | Resposta |
+|---|---|
+| SELO-FECHAR3-QUEM-SOBREVIVE | **Sim, para o sobrevivente.** “fica vivo o MAIS NOVO [...] os outros fecham como dedup com trilha”. C8 aceita múltiplos módulos e o gate consulta ambos. (`app/docs/CORTES.md:517`, `app/chamados/juizes.py:2505-2521`) |
+| REABRIR-PREMISSA-DO-MARCO | **Sim, para a unidade da cobrança.** “a cobranca e uma por dia e renasce pelo marco novo”. O contexto é reabertura. (`app/docs/BACKLOG.md:1887`) |
+| AGRUPADO-EM | **Não.** Filho resolvido fica sob pai vivo de cadastro/adesão. “agrupamento nao e dono”. Existência desse vínculo na amostra [nao verificado]. (`app/chamados/models.py:904-924`, `app/docs/CORTES.md:502`) |
+| JUSTIFICATIVA-ENCERRA-ORIGEM | **Sim, para a aprovação.** “a aprovacao e o FATO que encerra o chamado de origem”. A eleição da origem no envio continua sem cláusula. (`app/docs/BACKLOG.md:1232`) |
+| FECHAR-PERGUNTA-A-PREMISSA | **Sim, para o fechamento.** Fecha e reabre pelo mesmo coletor. Admite dedup de cobrança viva do mesmo colab-dia. (`app/docs/BACKLOG.md:1896`, `app/chamados/models.py:811-854`) |
+| JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO | **Não.** Unidade dia-colab para efeito financeiro da aprovação. (`app/docs/CORTES.md:591`) |
+| MSG-0 | **Parcial.** “funcao unica grava justificativa + liga cobranca pelo dia_do_fato (envelope justificativa_colab sem cobranca)”. Especifica zero e uma cobrança. (`app/docs/BACKLOG.md:2693`) |
+| L-020, L-085 | **Não.** Fixam a célula soberana e o dia da jornada. (`app/docs/LEIS.md:73,119`) |
+| L-002, L-007, L-099 | **Não.** Exigem autoridade, escritor único, determinismo e idempotência. (`app/docs/LEIS.md:60,65,124`) |
+| Dossiê CHAMADO-EM-RAIA | **Não.** “uma porta por dono de regra” e “2x a mesma entrada = mesmo estado, 1 trilha, 0 duplicata”. (`app/docs/DOSSIES.md:42,49`) |
+
+A interpretação de C8 como destino de uma justificativa nova é compatível com a eleição já escrita. Os 126 pares possuem dia forte e mesma célula, portanto satisfazem esse aspecto do C8. A quantidade de justificativas já vinculadas à cobrança vencida ou com ponteiros ocupados permanece [nao verificado]. (`x_2_medida.txt:3-5`, `app/chamados/juizes.py:2505-2521`)
+
+O próprio código distingue fatos de turno pela entrada, afirmando que “dois turnos do mesmo dia sao dois fatos”. Assim, a redundância para cobertura do dia não comprova identidade factual das entradas. (`app/chamados/juizes.py:2530-2544`)
+
+Nenhuma escrita realizada.
+
+## 18/12 16:44 · sessao 9e9cacad32cd · - · - · origem=Ronald (tmux)
+
+- `batida_ausente` nasce no detector de ausências por entrada não registrada, e no cartório por marcos faltantes, incluindo intervalos e saída. O contexto registra a lista dos marcos efetivamente cobrados. (`app/ponto/management/commands/detectar_ausencias.py:315-347,428-478,681-725`, `app/ponto/services/cartorio.py:2122-2156`)
+- `turno_aberto` nasce em `processar_alertas_turno`, quando o turno materializado tem entrada e permanece aberto no marco `pos_20`. Registra a data do turno e o instante da entrada. (`app/ponto/management/commands/processar_alertas_turno.py:76-145,304-354`)
+- Os emissores deduplicam por colaborador, módulo e dia. A célula é localizada pelo colaborador e dia forte. Assim, a porta admite a coexistência dos módulos quando o primeiro permanece vivo e o segundo satisfaz suas guardas. (`app/chamados/models.py:998-1032,1051-1070,1325-1341`)
+- O catálogo distingue `falta_descoberta` de `turno_aberto`. Os dois módulos podem, contudo, cobrar concretamente a mesma saída. A identidade dos marcos cobrados nos 126 pares da sonda é [nao verificado]. (`app/chamados/catalogo/premissa.py:44-59`, `app/ponto/management/commands/detectar_ausencias.py:681-723`)
+- A justificativa automática do cron somente recebe o vínculo de origem e o apontamento reverso quando é criada. Uma justificativa preexistente é recuperada sem esses atos. (`app/ponto/management/commands/processar_alertas_turno.py:392-426`)
+- A agenda documentada mantém `reconciliar_grade` em sombra, embora exista caminho manual de emissão com `--apply`. (`app/docs/CRONS.md:48`, `app/ponto/management/commands/reconciliar_grade.py:250-254,488-531`)
+
+Nenhuma escrita realizada. A leitura de `app/chamados/models.py:1204-1345` ultrapassou o limite solicitado sem aviso prévio.
 
 ## 18/12 16:38 · sessao a4d00ff699e4 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
 
@@ -1408,392 +1453,4 @@ O [r.md](</home/ronald/wt-codex-dia-da-batida-juiz-unico-161808/app/r.md:1>) con
 
 Suíte Django e certificação final pelo Code e opus [nao verificado]. [nao verificado]
 
-## 18/12 16:23 · sessao af618b8fcece · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado | proximo: fechar as lacunas e migrar os 8 decisores para o juiz declarado | onde: app/ponto/juiz_batida.py:375-441
-
-A cópia analisada contém **8 sítios de decisão própria no motor**. O defeito central está na passagem entre o juiz e o motor. O juiz entrega os minutos cadastrados quando falta a batida de intervalo, mas o motor somente transporta as pausas com duas pontas correspondentes a batidas reais. Depois, cada família de motor decide novamente quanto descontar e indenizar. `app/ponto/juiz_batida.py:399-438`, `app/ponto/motor_calculo_v2.py:734-769,3057-3097,3253-3297,3515-3551`.
-
-A confirmação do hash pelo Git ficou [nao verificado], pois a cópia disponibilizada não contém o repositório Git.
-
-## 1. Mapa do motor — antes do corte
-
-**Critério de inclusão.** Conta cada bloco que escolhe, restringe ou descarta minutos efetivos de pausa ou indenização, inclusive quando escolhe zero. Somar, transportar e aplicar valores já decididos fica fora da contagem.
-
-Todas as referências da coluna «Linhas» pertencem a `app/ponto/motor_calculo_v2.py`.
-
-| Nº | Função | Linhas | O que decide | De onde lê | Quem chama | Rubrica afetada | Quem decide hoje | O juiz já responde? |
-|---:|---|---|---|---|---|---|---|---|
-| 1 | `_periodos_pelo_marco` | 606–623, 657–725, 734–769 | Aceita a ata e transporta apenas pausas com duas pontas reais. Descarta o nominal sem batida | Ata, célula, batidas, geometria | `_periodos_via_autoridade`, 579 | Trabalhado, intra, noturno | Motor, sobre resposta da ata | Parcialmente. Entrega também o nominal |
-| 2 | `_intra_minima` | 2058–2084 | Escolhe perfil, mínimo cadastrado, piso legal e uso do bruto quando falta previsto | Cadastro, perfil, previsto, bruto | 3076, 3286, 3540 | Intra indenizada | Motor | Não. Entrega apenas nominal e flag |
-| 3 | `_intervalos_na_janela` | 2098–2142 | Recorta a pausa à janela efetiva integral ou à base da HE | Intervalos julgados, pontas efetivas | 3061, 3063, 3203, 3525, 3527 | Trabalhado, HE, noturno | Motor | Não recebe a janela |
-| 4 | `Motor12x36.calcular_periodo` | 3057–3097 | Desconta se integral >360 min. Apura déficit se base bruta >360. Zera supressão até 10 min | Pausas, duração, mínimo | Base, 2742 e 2838. Plantão, 3833. CE, 3846 | Trabalhado, intra, HE | Motor 12x36 | Parcialmente |
-| 5 | `MotorTurnoPartido.calcular_periodo` | 3198–3208 | Conserva trabalhado bruto mesmo quando recebe intervalos internos. Usa-os no noturno | Par e intervalos | Base, 2742 e 2838 | Trabalhado, noturno | Motor Partido | Não. Partido está excluído da leitura da ata em 606–619 |
-| 6 | `MotorTurnoPartido.calcular_mes` | 3253–3297 | Exige dois períodos, reconhece o vão do mesmo turno, calcula déficit por vão e indeniza no período seguinte | Turnos, períodos, mínimo | Fechamento e espelho | Intra indenizada | Motor Partido, consultando juiz do turno | Não |
-| 7 | `MotorComercial.calcular_periodo` | 3515–3551 | Desconta se integral >240 min. Indeniza se a base após desconto >360. Aplica tolerância de 10 min | Pausas, duração, mínimo | Base, 2742 e 2838 | Trabalhado, intra, HE | Motor Comercial | Parcialmente |
-| 8 | `MotorBase.calcular_mes` | 2796–2857 | No dia aberto, condiciona o crédito da cauda à posição da pausa. Recalcula o par fechado, levando trabalhado e base, mas deixando sua intra apurada | Turnos, pausa posicional, períodos pagos | Fechamento e espelho | Trabalhado, base HE, intra | Motor Base, consultando juiz do turno | Parcialmente |
-
-Chamadores externos confirmados em `app/ponto/services/fechamento.py:413,1065` e `app/ponto/services/espelho.py:1240`. A ocorrência produtiva do sítio 5 recebendo pausas internas [nao verificado].
-
-**Total antes do corte = 8. Meta depois do corte = 0.** `app/ponto/motor_calculo_v2.py:606-769,2058-2142,2796-2857,3057-3097,3198-3208,3253-3297,3515-3551`, anexo `x_1_aval.txt:1`.
-
-### Aplicadores e decisões adjacentes [nao verificado]
-
-| Sítio | Papel |
-|---|---|
-| `motor_calculo_v2.py:934-968` | Lê nominal e perfil. A decisão de precedência acontece no sítio 2 |
-| `motor_calculo_v2.py:2087-2095,2145-2165` | Carimba e soma as pausas recebidas |
-| `motor_calculo_v2.py:1089-1125,121-199,399-463` | Aplica as pausas recebidas ao adicional noturno |
-| `motor_calculo_v2.py:1479-1507,2018-2056` | Lê quanto o previsto descontou e usa a indenização apurada para evitar duplicação de HE |
-| `motor_calculo_v2.py:774-813,1994-2015` | Aplica a indenização recebida à dobra |
-| `motor_calculo_v2.py:3675-3701` | Deriva autonomamente o limite de HE descontando um par escalar cadastrado. É uma decisão sobre previsto e limite, fora da contagem do desconto efetivo |
-| `motor_calculo_v2.py:1594-1675` | Controla autorização das rubricas do dia inteiro pela L-097 |
-| `motor_calculo_v2.py:3831-3834,3845-3856` | Plantão e CE delegam a apuração de intervalo ao 12x36 |
-| `motor_calculo_v2.py:501-554` | Alimenta a autoridade de geometria |
-
-O sítio 3 merece entrar na contagem porque modifica a quantidade de pausa considerada. A soma de `_intra_real` apenas converte as janelas recebidas em minutos. `app/ponto/motor_calculo_v2.py:2098-2165`.
-
-## 2. Decisores fora do motor
-
-Aplicando o mesmo critério de escolha de quantidade, inclusive nas testemunhas diagnósticas, há **10 sítios fora do motor, além do juiz declarado**.
-
-| Nº | Arquivo e função | Decisão própria | Entrada | Chamador e efeito | Juiz já responde? |
-|---:|---|---|---|---|---|
-| 1 | `ponto/turnos.py:485-530` — `intervalos_do_turno` | Filtra pares de pausa, com piso de 15 min | Pares marcados | Motor, adaptador e grade. Gozo reconhecido | Não aplica esse piso |
-| 2 | `ponto/turnos.py:690-755` — `realizado_dos_turnos` | Desconta pausa posicional, batida ou nominal fixa recortada. Duração livre sem batida recebe zero | Turnos, janela cadastrada | `realizado_do_dia`, 757–778. Realizado | Não recorta |
-| 3 | `ponto/calculador/periodo.py:195-209` — `Regua.minimo_de_intervalo` | Escolhe perfil, nominal e piso | Régua, cadastro, previsto, bruto | `intra_indenizada_do_dia`, 330 | Não |
-| 4 | `ponto/calculador/periodo.py:307-331` — `intra_indenizada_do_dia` | Apura mínimo, déficit e tolerância | Bruto, gozado, régua, trabalhado | `periodo_do_dia`, 356. Intra indenizada | Não |
-| 5 | `ponto/calculador/periodo.py:287-304` — `segmentos_do_par` | Aceita somente as pausas inteiramente internas e ordenadas | Par, intervalos | `periodo_do_dia`, 350 e `alimentacao.py:148,173`. Líquido | Parcialmente |
-| 6 | `ponto/calculador/periodo.py:747-771` — `reler` | Volta a medir as pausas internas e apura intra | Carimbos e períodos do motor | Bateria de testes. Chamador produtivo [nao verificado] | Não |
-| 7 | `ponto/calculador/nucleo.py:143-159` — `minutos_do_oraculo` | Mede vãos entre segmentos do dia | Segmentos | `periodo.py:350`, `alimentacao.py:518,522`. Gozado e líquido | Não |
-| 8 | `ponto/calculador/nucleo.py:236-258` — `minutos_do_oraculo` | Deriva pausa da sequência de batidas cruas | Batidas | `e6_oraculo.py:153`, `diff_calculador.py:413` | Não |
-| 9 | `ponto/calculador/regras.py:823-832` — `do_dia` | Calcula déficit de intervalo da folga trabalhada | Trabalho, pausa, cadastro, piso | `alimentacao.py:600-625`. Intra indenizada | Não |
-| 10 | `ponto/calculador/regras.py:849-871` — `do_dia` | Calcula déficit normal e tolerância na base da HE | Trabalho, pausa e régua | `alimentacao.py:600-625`. Intra e limite de HE | Não |
-
-Os caminhos da tabela são relativos a `app/`.
-
-O titular da pergunta, `periodos_do_dia`, também escolhe entre valor nominal e batido. Essa decisão é a que deve ser completada na própria autoridade. `app/ponto/juiz_batida.py:375-441`.
-
-### Outros leitores e autoridades relacionadas
-
-| Local | Papel constatado |
-|---|---|
-| `app/ponto/turnos.py:393-477,621-687,781-871,1645-1830` | Decide geometria, reconhecimento de pausa, posição das batidas e precedência de ata |
-| `app/ponto/services/fechamento.py:1271,1514-1529` | Soma e transporta rubricas do motor/calculador |
-| `app/ponto/services/dia_pago.py:140-159,200-210,240,259-260` | Lavra os resultados recebidos |
-| `app/ponto/services/espelho.py:262-289,826-859` | Exibe o realizado e valores fornecidos pelas autoridades |
-| `app/escala/services/cadastro_realidade.py:270-305` | Subtrai o `intervalo.minutos` devolvido pelo juiz para o diagnóstico |
-| `app/ponto/management/commands/e6_oraculo.py:153,215-239` | Chama o cálculo independente do oráculo e compara resultados |
-| `app/ponto/management/commands/diff_calculador.py:169-170,413-416,483-499` | Alimenta calculador e compara rubricas |
-| `app/escala/utils.py:2358-2391,2392-2480` | Calcula desconto no **previsto**. O primeiro leitor usa essencialmente o primeiro par, enquanto o segundo conhece múltiplas pausas |
-| `app/core/templatetags/hasner_filters.py:185-235` | Rotula intervalo para exibição |
-| `app/escala/services/cadastro_tipo.py:270-301` | Deriva jornada nominal no cadastro |
-
-## 3. O juiz declarado
-
-O registro distingue a pergunta sobre os períodos e intervalo do **dia** da pergunta sobre quanto vale um **par**. A primeira pertence a `periodos_do_dia`. A segunda pertence a `MotorBase.calcular_periodo`. `app/core/juizes.py:1214-1222`.
-
-### `intervalo_cadastrado`
-
-Recebe `tipo_escala`, dia opcional e, no caminho de validação cadastral, pares já selecionados. Devolve uma tupla. `app/ponto/juiz_batida.py:136-188`.
-
-| Campo | Unidade | Significado |
-|---|---|---|
-| Primeiro elemento | Minutos inteiros | Duração nominal declarada |
-| Segundo elemento | Texto | `janela declarada`, `duracao declarada`, `sem intervalo declarado` ou `sem cadastro` |
-
-No caminho normal, consulta `pausas_do_dia(dia)` ou o dia do relógio quando a data é omitida. Soma as pausas quando existem mais de uma. Nos demais casos, cai nas horas escalares e depois na duração declarada. Consequentemente, informar a data ainda não garante respeito ao override de uma única pausa ou de nenhuma pausa. `app/ponto/juiz_batida.py:163-188`, `app/escala/models.py:290-317`.
-
-Chamadores estáticos:
-
-- Motor, `app/ponto/motor_calculo_v2.py:934-935`.
-- Próprio juiz, `app/ponto/juiz_batida.py:375,417`.
-- Validação do cadastro, `app/escala/models.py:611-623`.
-- Calculador, `app/ponto/calculador/periodo.py:513-514`, `app/ponto/calculador/alimentacao.py:446,471,579`.
-- Comparador, `app/ponto/management/commands/diff_calculador.py:169-170`.
-
-### `periodos_do_dia`
-
-Recebe célula, tipo de escala opcional, opção de calcular intervalo, vínculos previamente carregados, recusa da ata e opção de conferir tipo nominal. `app/ponto/juiz_batida.py:225-261`.
-
-| Campo retornado | Unidade ou tipo |
-|---|---|
-| `papeis` | Lista de papéis E/S. Cada elemento contém chave, hora do marco, instante do marco, estado da lâmpada, luz, instante da luz, tipo real, divergência de tipo e indicação de borda externa |
-| `entrada`, `saida` | Datetime local, precisão de minuto, ou `None` |
-| `em_aberto`, `desalinhado` | Booleanos |
-| `porque` | Texto, quando existe motivo |
-| `orfas`, `nao_sei`, `perguntas` | Listas de textos ou chaves |
-| `pausas_posicionais` | Lista de pares de datetimes, quando aplicável à ata posicional |
-| `intervalo` | Dicionário descrito abaixo, ou `None` |
-
-Fontes dos campos em `app/ponto/juiz_batida.py:89-122,241-255,290-370`.
-
-Dentro de `intervalo`:
-
-| Campo | Unidade | Conteúdo atual |
-|---|---|---|
-| `pausas` | Lista de pares datetime | Janelas reconhecidas pelas lâmpadas ou pela posição |
-| `minutos` | Minutos inteiros | Batido, nominal, ou zero conforme o ramo |
-| `fonte` | Texto | Origem do valor |
-| `cadastrado_min` | Minutos inteiros | Nominal consultado |
-| `cadastrado_fonte` | Texto | Origem do nominal |
-| `indenizavel` | Booleano | Flag do cadastro |
-| `inicio`, `fim` | Datetime ou `None` | Pontas da primeira pausa |
-
-Fonte `app/ponto/juiz_batida.py:375-441`.
-
-**Faltam na resposta o desconto efetivo, o devido válido no dia, a supressão indenizável e sua distribuição por período.** Também faltam o recorte da janela efetiva e a distinção entre pausa descontada do trabalhado integral e da base da HE. `app/ponto/juiz_batida.py:375-441`, `app/ponto/motor_calculo_v2.py:3057-3097`.
-
-Chamadores atuais:
-
-| Chamador | Uso |
-|---|---|
-| `app/ponto/motor_calculo_v2.py:664` | Períodos e pausas da ata |
-| `app/ponto/turnos.py:1645` | Papéis, com `com_intervalo=False` |
-| `app/chamados/juizes.py:1107` | Papéis |
-| `app/escala/services/cadastro_realidade.py:301-304` | Minutos da pausa para diagnóstico |
-| `app/folha/export.py:1330-1335` | Distinção do furo exclusivamente de intervalo |
-
-### O que falta entre o juiz e o motor
-
-| Situação | Juiz hoje | Motor hoje |
-|---|---|---|
-| Célula ausente | Pressupõe objeto com `ata`, `dna` e data | Prossegue pela geometria. `juiz_batida.py:241-246`, `motor_calculo_v2.py:605-624,657-674` |
-| Ata recusada | Entrega `desalinhado`, motivo e intervalo `None` | Conserva o pareamento geométrico. `juiz_batida.py:347-350`, `motor_calculo_v2.py:664-674` |
-| Par sem célula | Não recebe o par bruto | Possui batidas e turnos apuráveis. `motor_calculo_v2.py:2594-2610` |
-| Dia sem vínculo | Pode receber tipo `None` e nominal zero. A flag devolvida assume `False` | Fechamento possui caminho próprio para os dias órfãos. `juiz_batida.py:153-154,438`, `services/fechamento.py:1030-1081` |
-| Virada de meia-noite | Reconstrói a data pela ordem e pelos marcos | Recupera os segundos reais e o dia geométrico. `juiz_batida.py:89-106,302-321`, `motor_calculo_v2.py:631-652,745-769` |
-| Duas pausas | Conhece todos os pares de DNA, mas há ramos que voltam ao nominal inteiro quando só parte está batida | Transporta a lista quando passa pela guarda das pontas reais. `juiz_batida.py:377-406`, `motor_calculo_v2.py:737-769` |
-| Override semanal | O leitor nominal perde certos overrides simples | Possui vínculo e células alimentados, mas consulta nominal no construtor. `escala/models.py:290-317,1313-1357`, `motor_calculo_v2.py:934-950,2562` |
-
-Nesta tabela, os caminhos abreviados de ponto e escala referem-se a `app/ponto/` e `app/escala/`, respectivamente.
-
-## 4. Casos pela regra
-
-Valores em minutos. **Sai** significa tempo de pausa retirado do trabalhado. A coluna **Pergunta** distingue a necessidade prevista pela regra. A emissão efetiva de cobrança em produção está [nao verificado].
-
-As regras aplicáveis são:
-
-- **L-031.** Na ausência de batida do intervalo, a flag decide. Pausa batida a menor indeniza exatamente o déficit, independentemente da flag e sem tolerância. `app/docs/LEIS.md:79-80`.
-- **L-032.** A pausa cadastrada sai da jornada e a batida reconhecida dentro do envelope vale como pausa. `app/docs/LEIS.md:82`.
-- **L-033.** Furo exclusivo de intervalo mantém o dia pagável e a pergunta aberta. `app/docs/LEIS.md:83`.
-- **L-084 e L-093.** Duas pontas estritamente acima de 180 minutos caracterizam cadastro que não descreve o turno. A pontualidade é limitada pelo déficit diário. `app/docs/LEIS.md:118,113`.
-- **Turno curto.** Duração cadastrada sem horário, ausência de pausa batida e jornada de até 240 minutos resultam em trabalho integral. Acima de 240 minutos aplica-se a regra de pausa. `app/docs/CORTES.md:708`.
-
-### Casos fundamentais
-
-| Nº | Cadastro e batidas | Sai | Indeniza | Pergunta | Regra | Juiz atual |
-|---:|---|---:|---:|---|---|---|
-| 1 | 08–17, pausa 12–13, `False`, E08/S17 | 60 | 0 | Sim, falta do miolo | L-031/032/033, `LEIS.md:79-83` | Nominal 60 e flag. Falta valor efetivo |
-| 2 | Mesmo cadastro, `True`, E08/S17 | 0 | 60 | Sim | L-031, `LEIS.md:79` | Nominal e flag. Não indenização |
-| 3 | Pausa de 60, E08/S12/E12:20/S17 | 20 | 40 | Não por falta de ponta | `LEIS.md:80` | Gozo 20, sem déficit indenizado |
-| 4 | Pausa de 30 válida, E08/S12/E12:20/S17 | 20 | 10 | Não por falta de ponta | `LEIS.md:80` | Parcial |
-| 5 | Pausa de 60, E08/S12/E12:50/S17 | 50 | 10 | Não por falta de ponta | `LEIS.md:80` | Parcial. Motor ainda zera débitos até 10 |
-| 6 | Pausa fixa 12–13, `False`, E08/S11 | 0 | 0 | Conforme lâmpadas do dia | `CORTES.md:708`, `LEIS.md:79-82` | Pode entregar nominal 60 mesmo sem alcance |
-| 7 | Duração 60, sem horário, `False`, E08/S12 | 0 | 0 | Não pelo modo duração | `CORTES.md:708`, `juiz_batida.py:407-417` | Entrega 60. Falta guarda de 240 |
-| 8 | Duração 60, sem horário, `False`, E08/S13 | 60 | 0 | Não pelo modo duração | `CORTES.md:708`, `PROMPTS.md:3652` | Entrega 60. Falta valor efetivo |
-| 9 | Cadastro 08–17, pausa 12–13, `False`, E08/S12/S17, uma ponta interna faltante | 60 | 0 | Sim | `LEIS.md:79-83`, `CORTES.md:449` | Nominal e indicação de falta |
-| 10 | 19–07, pausa fixa 01–02, `False`, E19/S07 | 60 | 0 | Sim | `LEIS.md:79-82` | Nominal sem janela efetivamente descontada |
-| 11 | SDF identificado por cadastro, pausa 60, batida de 20 | 20 | 0 | Não por falta de ponta | `LEIS.md:81` | Sem tratamento SDF |
-| 12 | Três blocos 08–12, 12:15–14, 14:15–16:30. Devido 60 | 30 | 30 | Não por falta de ponta | L-131, `LEIS.md:154` | Não atribui indenização. O gabarito por bloco é 0/0/30 |
-| 13 | Pausa nominal 60, duas batidas internas afastadas 2 minutos, reconhecidas como abaixo do piso | 0 | 60 | Conforme julgamento das lâmpadas | `PROMPTS.md:3718`, `turnos.py:485-530` | Pode devolver 2 pela ata. Falta convergência |
-| 14 | Cadastro inválido, jornada acima de 6h, mínimo declarado abaixo do permitido, sem exceção aplicável | Conforme gozo | Mínimo legal menos gozo | Pendência cadastral | `PROMPTS.md:3744-3759`, `escala/models.py:598-623` | Não apura indenização |
-
-Os caminhos `LEIS.md`, `CORTES.md` e `PROMPTS.md` referem-se a `app/docs/`. As respostas atuais do juiz decorrem de `app/ponto/juiz_batida.py:375-441`.
-
-A pergunta do miolo vem da lâmpada apagada, continua pelo caminho existente e a resposta validada registra o intervalo. A L-031 determina o efeito financeiro conforme a flag. O modo de pausa por duração segue sem essa pergunta. `app/docs/CORTES.md:449`, `app/docs/LEIS.md:79,83`, `app/ponto/juiz_batida.py:407-417`.
-
-### Caso col1023 — 06/11
-
-| Medida | Minutos |
-|---|---:|
-| Batidas 10:00–18:20 | 500 |
-| Pausa cadastrada 18:00–19:00 | 60 |
-| Parte alcançada entre 18:00 e 18:20 | **20** |
-| Sai do dia | **20** |
-| Trabalhado | **480** |
-| Indenização | **0** |
-
-Dados de entrada fornecidos no pedido. A resposta decorre da pré-assinalação, do recorte ao período efetivo e da regra de não descontar a pausa que a jornada não alcançou. `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:708`, `app/ponto/motor_calculo_v2.py:2098-2142`.
-
-A testemunha `realizado_dos_turnos` consegue recortar essa janela a 20 minutos. O juiz de hoje, recebendo a ata com ambas as lâmpadas internas apagadas, entrega o nominal de 60, a flag e a necessidade de pergunta. `app/ponto/turnos.py:743-747`, `app/ponto/juiz_batida.py:399-406`.
-
-A ata efetivamente gravada e a rubrica mensal de col1023 estão [nao verificado].
-
-### Sete controles de x₂
-
-Os gabaritos a seguir vêm do anexo fornecido. As referências ao motor correspondem aos sítios encontrados nesta cópia.
-
-| Nº | Controle | Sai / indeniza / pergunta | Conferência |
-|---:|---|---|---|
-| 15 | **D12/B2.** Comercial e CE, 08–17, pausa 12–13, `False`, E08/S17 | **60 / 0 / sim**. Trabalhado 480 | Julgar também a resposta negativa da L-084. Exatamente 180 minutos ou apenas uma ponta distante mantém o julgamento ordinário. `LEIS.md:79-82,118`, `motor_calculo_v2.py:2186-2201` |
-| 16 | **D13/B1b.** Partido 08–12/14–18, E03/S04, E09/S10, E14:30/S16, E20/S21:20 | Trabalho bruto dos quatro pares = 290. Desconto adicional de pausa = 0 nesses pares. Indenização depende dos vãos reconhecidos [nao verificado] | Pontualidade dos blocos, se selecionados conforme a fixture, tem teto 190 e rateio aproximado 51,82/138,18. `LEIS.md:113,118`, `motor_calculo_v2.py:3253-3297,3301-3371` |
-| 17 | **D14/B1c.** 14–23, pausas 16–16:30/19–20, override de uma pausa, E06/S13 | **0 / 60 / [nao verificado]**, trabalhado 420, HE 0, pelo controle legado do anexo | O leitor sem dia desta cópia consulta as pausas de hoje e pode usar o escalar. `juiz_batida.py:163-188`, `motor_calculo_v2.py:2058-2084`. A regra geral para pausa em dia
-
-[truncado em 20000 de 27865 caracteres]
-
-## 18/12 16:22 · sessao f85649fc80b2 · ORDEM-VIVA-1712-1320 · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: medir e consolidar com APP-MENSAGENS-MSG-0 | onde: app/api/views.py:1981
-
-## A. Contagem na barra — VERDE [nao verificado]
-
-**1. JÁ FAZ?** Sim. Quando falham a lavra e o cálculo ao vivo, retorna `None`, registra advertência e exibe **“Chamados — Contagem indisponível”**, sem número na bolinha. (`app/core/context_processors.py:87-93`, `app/templates/base.html:175-176`).
-
-O contador secundário ainda retorna zero em caso de falha, podendo apresentar “0 registrados” quando o contador principal funciona. (`app/core/context_processors.py:147-152`).
-
-**2. QUANTO AFETA?** [nao verificado]. A sonda mede Validar + Decidir, a fila completa e a diferença entre ambas, usando os juízes reais. (`app/chamados/services/verbos.py:25-62`, `app/chamados/services/painel.py:158-190`, `app/chamados/juizes.py:90`).
-
-```python
-import logging
-
-from django.utils import timezone
-from chamados.juizes import dia_do_fato
-from chamados.services.painel import qs_vivos, qs_na_fila
-from chamados.services.verbos import (
-    particionar_verbos, exige_o_admin, VERBOS_DO_ADMIN,
-)
-
-logging.disable(logging.CRITICAL)
-
-agora = timezone.now()
-vivos = qs_vivos()
-particao = particionar_verbos(vivos, agora=agora)
-
-admin = {
-    pk for pk, verbo in particao["mapa"].items()
-    if verbo in VERBOS_DO_ADMIN
-}
-fila = set(qs_na_fila(agora=agora).values_list("pk", flat=True))
-
-dias = {
-    ch.pk: (ch.colaborador_id, dia_do_fato(ch))
-    for ch in vivos.filter(pk__in=admin | fila)
-    .prefetch_related(None).select_related("celula")
-}
-
-def medir(rotulo, conjunto):
-    pares = [dias[pk] for pk in conjunto]
-    print(rotulo, {
-        "chamados": len(conjunto),
-        "colabs": len({c for c, d in pares}),
-        "colab_dias": len({(c, d) for c, d in pares if d is not None}),
-        "chamados_sem_dia": sum(d is None for c, d in pares),
-    })
-
-print("badge_correto", exige_o_admin(particao["contagens"]))
-print("delta_fila_admin", len(fila) - len(admin))
-medir("admin", admin)
-medir("fila", fila)
-medir("somente_fila", fila - admin)
-medir("somente_admin", admin - fila)
-```
-
-**3. CABE NA ORIGEM?** Sim. O aviso simples já existe e tem testes específicos para distinguir falha, zero legítimo e soma correta. (`app/chamados/tests/test_badge_topo_coerente.py:49-86`).
-
-**4. Obra no BACKLOG?** `BO-PILULA-DISSONANTE-FALLBACK`, **FECHADA** em 17/12, commit `654962a5d`. A obra `SILENCIO-VENCIDO-VOLTA`, interrompida, compartilha `qs_na_fila` e a partição por verbos. (`app/docs/BACKLOG.md:1343`, `app/docs/BACKLOG.md:920`).
-
-## B. POST da justificativa — ACHADO
-
-**1. JÁ FAZ?** A aprovação e a rejeição pelas portas normais do DP estão serializadas com o POST do app pela trava do mesmo colaborador. A gravação integral permanece. (`app/api/views.py:1944-1945`, `app/api/views.py:1973-1981`, `app/ponto/services/justificativa.py:155-173`, `app/ponto/services/justificativa.py:348-360`).
-
-Se uma decisão conseguir entrar por outro escritor entre a leitura e o `save()`, seus campos podem ser sobrescritos pela instância antiga. (`app/api/views.py:1973-1981`, `app/ponto/models.py:164-183`).
-
-Travas e filtros presentes hoje:
-
-- App autenticado, colaborador do próprio usuário e transação atômica com trava do colaborador. (`app/api/views.py:1914-1920`, `app/api/views.py:1944-1945`, `app/chamados/models.py:3304`).
-- Recusa de vínculo encerrado e de cobrança ambígua. (`app/api/views.py:1946-1950`, `app/ponto/services/justificativa.py:16-34`).
-- Busca por colaborador, dia e `status='pendente'`. Restrição de unicidade de pendente por colaborador/dia. (`app/api/views.py:1973-1975`, `app/ponto/models.py:192-198`).
-- Aprovação avulsa, em lote, rejeição e materialização adquirem a trava comum antes de travar a própria justificativa. (`app/ponto/services/justificativa.py:167-173`, `app/ponto/views.py:1870-1877`, `app/ponto/services/justificativa.py:348-360`, `app/ponto/services/justificativa.py:525-527`).
-- Django Admin já é somente leitura. (`app/ponto/admin.py:19`, `app/core/admin.py:59-67`).
-
-**2. QUANTO AFETA?** [nao verificado]. A sonda mede o universo alcançável pelo POST, usando `esta_desligado` e `cobranca_da_justificativa`, e procura pendentes com rastros de decisão anterior. Esses rastros, isoladamente, não comprovam a corrida. (`app/colaboradores/services/desligamento.py:27`, `app/ponto/services/justificativa.py:16`, `app/ponto/services/justificativa.py:257`, `app/ponto/services/justificativa.py:596`).
-
-```python
-import logging
-from collections import defaultdict
-
-from core.models import LogAuditoria
-from ponto.models import Justificativa
-from ponto.services.justificativa import cobranca_da_justificativa
-from colaboradores.services.desligamento import esta_desligado
-
-logging.disable(logging.CRITICAL)
-
-grupos = defaultdict(set)
-
-pendentes = Justificativa.objects.filter(status="pendente")
-decisoes = LogAuditoria.objects.filter(
-    modelo="Justificativa",
-    acao__in=("aprovar", "mat_saida_retro"),
-    objeto_id__in=pendentes.values("pk"),
-)
-com_decisao = set(decisoes.values_list("objeto_id", flat=True))
-
-for j in pendentes.select_related("colaborador"):
-    par = (j.colaborador_id, j.data_turno)
-    grupos["pendentes"].add(par)
-
-    if j.pk in com_decisao:
-        grupos["pendente_com_log_de_decisao"].add(par)
-
-    if j.aprovada_em or j.aprovada_por_id or j.motivo_rejeicao:
-        grupos["pendente_com_marca_de_decisao"].add(par)
-
-    if not j.colaborador.usuario_id:
-        grupos["sem_usuario"].add(par)
-        continue
-
-    if esta_desligado(j.colaborador):
-        grupos["vinculo_encerrado"].add(par)
-        continue
-
-    chamado, erro = cobranca_da_justificativa(
-        j.colaborador, j.data_turno,
-    )
-    if erro:
-        grupos["recusa_cobranca_ambigua"].add(par)
-    elif chamado is None:
-        grupos["candidato_ao_wrapper"].add(par)
-    else:
-        grupos["alcancavel_com_cobranca"].add(par)
-
-for rotulo in (
-    "pendentes",
-    "pendente_com_log_de_decisao",
-    "pendente_com_marca_de_decisao",
-    "sem_usuario",
-    "vinculo_encerrado",
-    "recusa_cobranca_ambigua",
-    "candidato_ao_wrapper",
-    "alcancavel_com_cobranca",
-):
-    pares = grupos[rotulo]
-    print(rotulo, {
-        "colabs": len({c for c, d in pares}),
-        "colab_dias": len(pares),
-    })
-```
-
-**3. CABE NA ORIGEM?** Sim. A correção local seria gravar apenas os campos da resposta e conferir `pendente` sob trava da justificativa, seguindo a porta existente do DP. (`app/api/views.py:1973-1981`, `app/ponto/services/justificativa.py:327-359`). Dinheiro exportado incorretamente [nao verificado].
-
-**4. Obra viva no BACKLOG?** Sim.
-
-- `APP-MENSAGENS-MSG-0`, **ABERTA**, prevê justamente a função única de gravação da justificativa compartilhada pelo app e pela web. (`app/docs/BACKLOG.md:2693`).
-- `DP-LOTE-ACHADOS-FILA` registra expressamente a gravação integral da justificativa pela API. (`app/docs/BACKLOG.md:3331`).
-
-**Veredito de entrada:** A já resolvida. B deve ser consolidada na obra existente, após a medida exigida pela entrada de obra. (`CLAUDE.md:233-238`).
-
-Sondas entregues em texto, sem execução. Resultados em produção [nao verificado].
-
-## 18/12 16:20 · sessao 224012b109bd · - · - · origem=Ronald (tmux)
-
-Mapa das leis entregue ao agente principal, incluindo os sete controles do anexo, casos quantitativos, limites do juiz atual e quatro lacunas normativas identificáveis na cópia.
-
-A precedência entre atas permanece uma questão de atribuição anterior à apuração da pausa. `app/docs/LEIS.md:118,121`, `app/ponto/juiz_batida.py:340-346`.
-
-A incidência das lacunas nas competências 10, 11 e 12 está [nao verificado]. A consulta foi descrita pela porta de fechamento em modo somente leitura. `app/ponto/services/fechamento.py:505-568,648-676`.
-
-Nenhum arquivo foi alterado.
-
-_4344 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4347 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
