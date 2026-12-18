@@ -6,10 +6,16 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 21:57:09.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (36.8 MB). Acoes na janela: **925**.
+**Medido em 17/12/2026 22:02:49.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (36.9 MB). Acoes na janela: **931**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:02:34 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA; python3 $S/marca.py $O "colhido $O verif_c10/r.rc (22:02 rc=0): bloqueia 0 fila 6 (c9 tinha 2 em fase_na_tela.py:218, curados); triagem descartado; inteira_c10 com os 10 mutantes antes da suite segue; depois ensaio, opus final e pouso" "- travada por: logs/$O/inteira_c10/r.rc"; bash $S ...` |
+| 22:02:30 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; grep -n -i "mutant\\|m\*.log\\|SO_NO_FIM\\|FIM" $S/cadeia.sh \| head -20 \| cut -c1-220; grep -n -i "mutant" logs/WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA/inteira_c10/lanca.sh \| head \| cut -c1-200` |
+| 22:02:25 | Bash |  | `cd /home/ronald/saas-hasner; R=logs/WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA; ls $R/recorte_c10/ ; ls $R/recorte_c10/mutantes 2>/dev/null \| wc -l; ls -d $R/recorte_c*/ \| tr '\n' ' '; for d in $R/recorte_c*/; do echo "$d $(cat $d/r.rc 2>/dev/null)"; done \| tail -5; cat $S/d_mut.sh 2>/dev/null \| head -5; head -20 /tmp/claude-1001/s/846293020352/scratchpad/d_mut.sh` |
+| 22:02:19 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA; R=logs/$O; cat $R/recorte_c10/r.rc; python3 bin/disjuntor.py --triagem $R/verif_c10/r.md descartado \| tail -1; pgrep -fc "$R/inteira_c10/lanca.sh"; grep -n "^[0-9]\.\\|^- \*\*\\|^### " $R/verif_c10/r.md \| head -12 \| cut -c1-180` |
+| 22:02:14 | Bash |  | `cd /home/ronald/saas-hasner; O=WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA; R=logs/$O; head -1 $R/verif_c10/r.md \| cut -c1-300; cat $R/inteira_c10/r.rc 2>/dev/null; ls $R/verif_c9 >/dev/null 2>&1 && head -1 $R/verif_c9/r.md \| cut -c1-200` |
+| 21:57:49 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA; cat logs/$O/volta_c10/r.rc; python3 $S/marca.py $O "colhido $O volta_c10/r.rc (21:57 rc=0): volta verde; verif_c10 segue" "- travada por: logs/$O/verif_c10/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S ...` |
 | 21:57:05 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 21:52:00 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 21:51:56 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "REGUA-DO-PERIODO" app/docs/RELATO.md \| tail -4 \| cut -c1-300; grep -n "MOTOR-LE-O-TURNO recorte_t3\\|O317 recorte_b4" app/docs/RELATO.md \| tail -3 \| cut -c1-200` |

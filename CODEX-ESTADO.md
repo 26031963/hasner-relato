@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 21:46** · publicado em **17/12/2026 21:46** (UTC-3)
+> Ultima resposta processada: **17/12/2026 22:02** · publicado em **17/12/2026 22:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 22:02 · sessao 18910633befb · WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 6 | proximo: bateria de mutantes e inteira | onde: app/colaboradores/views_fase.py:108
+
+## BLOQUEIO
+
+**Os dois bloqueios da c9 caíram.** A redução decidida pelo LAÇO foi implementada.
+
+- **Âncora inválida de 1940.** Saiu a comparação de igualdade entre fases. A tela apresenta a data proposta, independentemente da validade da âncora anterior. `app/escala/services/fase_na_tela.py:213`, `app/templates/colaboradores/partials/_fase_12x36.html:26`
+- **Alteração de dias anteriores a D.** Saíram as promessas de preservação do resumo, dos três rádios e da legenda. O cinza identifica exclusivamente plantões projetados antes do início proposto. `app/colaboradores/views_fase.py:108`, `app/templates/colaboradores/partials/_fase_12x36.html:36`, `:40`, `:50`, `app/templates/colaboradores/partials/_calendario_fase.html:24`
+
+## FILA
+
+1. **Furos e mensagem do POST.** O POST ainda acrescenta a estimativa calculada antes da gravação. Ela pode divergir das células efetivamente regeneradas. A trilha também conserva os totais da prévia. Comportamento herdado da base. `app/escala/services/impacto_troca.py:39`, `app/colaboradores/services/vinculo.py:160`, `:369`, `:375`, `app/templates/colaboradores/partials/_salvar_vinculo.html:5`
+
+2. **Outras recusas e histórico.** O botão inicial existe durante o carregamento do parcial. A antecipação da recusa funciona após a resposta HTMX. A porta continua responsável pelos demais vetos, e a projeção anterior a D continua baseada no vínculo ativo. `app/templates/colaboradores/partials/painel_vinculo.html:157`, `:173`, `app/colaboradores/services/vinculo.py:92`, `:109`, `:151`, `app/colaboradores/views_fase.py:47`
+
+3. **Submit no drawer.** Permanece o alvo herdado da lista, `#row-{{ colab.pk }}`. O percurso completo em navegador pelas duas cascas está [nao verificado]. `app/templates/colaboradores/partials/painel_vinculo.html:138`
+
+4. **24x48.** Continua a divergência herdada entre o projetor, que usa módulo 2, e o cálculo do vínculo, que usa módulo 3. `app/escala/services/propositor.py:221`, `app/escala/models.py:1436`
+
+5. **Relógios restantes.** Juiz, executor, cópia de folgas e reconciliação ainda possuem leituras independentes. O calendário do editor de tipo conserva `date.today()`. `app/colaboradores/services/vinculo.py:88`, `:181`, `:213`, `app/colaboradores/services/pos_vinculo.py:62`, `app/escala/services/fase_na_tela.py:250`
+
+6. **Cadastro legado.** Âncora inválida, geradora vencida e cobertura inconsistentes continuam sendo casos de cadastro. Os contraexemplos estão representados nos testes. Estoque em produção [nao verificado]. `app/escala/models.py:1431`, `app/escala/alimentacao.py:283`, `app/colaboradores/tests/test_fase_12x36_tela.py:168`, `:223`
+
+A sexta pendência específica do laudo c9, referente à comparação com âncora ausente, desapareceu com a retirada da própria comparação. `app/escala/services/fase_na_tela.py:229`, `app/colaboradores/tests/test_fase_12x36_tela.py:807`
+
+## 1. Datas apresentadas e enviadas
+
+| Opção | `data_inicio` | `data_ancora` |
+|---|---|---|
+| Mudança | `desde_mudanca` | `ancora_derivada` |
+| Vínculo | `desde_vinculo` | `ancora_derivada` |
+| Declarada | `declarada` | `declarada` |
+
+A origem dos três pares está em `app/colaboradores/views_fase.py:93`.
+
+O resumo usa `data_inicio`. O script escreve essa mesma variável no formulário. A data do turno e o campo oculto usam igualmente `cal.ancora`. O motivo da opção declarada também foi corrigido para «data declarada». `app/colaboradores/views_fase.py:92`, `:108`, `app/templates/colaboradores/partials/_fase_12x36.html:19`, `:26`, `:54`
+
+O POST lê os dois campos diretamente, preservando seus significados. `app/colaboradores/services/vinculo.py:81`, `:85`
+
+## 2. Piso e Salvar
+
+**Um único juiz do piso.** GET e POST chamam `piso_do_inicio_do_vinculo` e `recusa_do_piso_do_vinculo`. A comparação é estritamente `<`, admitindo a igualdade. O corte vem da empresa. `app/colaboradores/services/vinculo.py:53`, `:72`, `:88`, `app/colaboradores/views_fase.py:106`, `app/ponto/janelas.py:78`
+
+A view injeta o dia civil local uma vez. O POST também usa `timezone.localdate()`. O parcial consome `recusa_piso` para retirar ou recolocar o botão pelo mesmo componente OOB. `app/colaboradores/views_fase.py:55`, `:106`, `app/colaboradores/services/vinculo.py:88`, `app/templates/colaboradores/partials/_salvar_vinculo.html:1`
+
+O selo diferencia corretamente a véspera e o dia do corte 15, inclusive com processo em UTC e data local ainda no dia anterior. `app/colaboradores/tests/test_fase_12x36_tela.py:556`, `:578`
+
+## 3. Remoções e selos existentes
+
+- O censo por `rg` encontrou `mesma_fase` somente na asserção que exige a ausência da chave. Não encontrei consumidor de produção remanescente da comparação. `app/colaboradores/tests/test_fase_12x36_tela.py:807`
+- `contra` continua necessário para determinar o início da vigência que cobre o dia errado. A retirada da chave de contexto é correta. `app/colaboradores/views_fase.py:69`, `:75`
+- As asserções sobre ausência de vínculo ativo e âncora não informada permanecem cobertas pelo O308, apesar da retirada dos testes específicos da comparação. `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:94`, `:99`, `:106`
+- **O207 íntegro.** Conserva as três opções, a declaração anterior à sugestão, o POST extraído do HTML, a recusa direta, a idempotência e a proteção do DNA exportado. `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:130`, `:146`, `:192`, `:236`, `:271`, `:330`
+- **`_fase_ciclo.html` íntegro.** Consome o calendário compartilhado com `com_batidas=False`, sem receber `mostrar_alcance`. O teste exige que a legenda nova fique exclusivamente no vínculo. `app/templates/colaboradores/partials/_fase_ciclo.html:4`, `app/colaboradores/views_fase.py:145`, `app/colaboradores/tests/test_fase_12x36_tela.py:883`
+
+## 4. Selos da c10
+
+Os contraexemplos mantêm as precondições, o GET, o POST com os parâmetros conferidos na prévia e as asserções de releitura.
+
+| Caso | Asserção de antes e depois | Selo |
+|---|---|---|
+| c8 — vínculo com fim | Plantão sem cobertura passa a possuir vínculo gerador. | `app/colaboradores/tests/test_fase_12x36_tela.py:127` |
+| c8 — geradora vencida | Geradora substituída e `trabalha=None` convertido em `False`. | `app/colaboradores/tests/test_fase_12x36_tela.py:168` |
+| c9 — âncora de 1940 | Fase desconhecida passa a plantão calculável com a âncora declarada. | `app/colaboradores/tests/test_fase_12x36_tela.py:223` |
+| c9 — fechamento em D−1 | Em 22/10, antes de D=24/10, a célula ganha cobertura e passa de `False` a `True`. | `app/colaboradores/tests/test_fase_12x36_tela.py:263` |
+
+Os dois testes novos falham estaticamente contra a c9 pelas asserções dos textos propostos. Ambos também verificam a ausência das antigas promessas no HTML. `app/colaboradores/tests/test_fase_12x36_tela.py:241`, `:285`, `:32`
+
+Os testes ajustados conservam as verificações de datas, âncoras e projeções. A expectativa retirada corresponde à comparação abandonada pelo LAÇO. `app/colaboradores/tests/test_fase_12x36_tela.py:416`, `:633`, `:728`, `:793`
+
+O recorte registra **1.824 testes verdes** na candidata e **29 falhas em 120 testes** sem a cura da volta, incluindo os dois contraexemplos novos. `x_9_red.txt:1`, `:2`, `:5`, `:6` [nao verificado]
+
+A linha exata de cada falha RED e a execução individual dos mutantes estão [nao verificado]. A bateria posterior permanece pendente conforme o corte informado.
+
+## 5. Quem escreve e quem lê
+
+| Campo ou dado | Escritor | Leitor |
+|---|---|---|
+| `modo_inicio`, `data_declarada`, `dia`, `ancora`, `mes`, `ano` | Controles em `app/templates/colaboradores/partials/_fase_12x36.html:22`, `:33`, `:46` e `_calendario_fase.html:8` | `app/colaboradores/views_fase.py:56`, `:83`, `:96` |
+| `template_id`, `data_inicio`, `data_ancora`, `modo`, `confirm_txt` | `app/templates/colaboradores/partials/painel_vinculo.html:155`, `_fase_12x36.html:19`, `:54`, `_salvar_vinculo.html:4` | `app/colaboradores/services/vinculo.py:79`, `:163` |
+| `EscalaColaborador.data_inicio`, `data_ancora_colaborador`, `origem_ancora`, `tipo_escala`, `posto`, `ativa`, `data_fim` | `app/colaboradores/services/vinculo.py:293`, `:307`, `:656`, `:989`, `:999` | `app/colaboradores/views_fase.py:47`, `app/escala/services/fase_na_tela.py:161`, `app/escala/alimentacao.py:283`, `app/escala/models.py:1414` |
+| `Colaborador.empresa_id`, `Empresa.dia_inicio_competencia` | `app/colaboradores/views.py:563`, `:574`, `:1288`, `:1418` | `app/colaboradores/services/vinculo.py:67`, `app/ponto/janelas.py:59` |
+| `TipoEscala.tipo_ciclo`, horários, `folga_calendario_padrao` | `app/escala/services/cadastro_tipo.py:179`, `:194`, `:220`, `:309` | `app/colaboradores/views_fase.py:53`, `app/escala/services/propositor.py:218`, `app/colaboradores/services/vinculo.py:175` |
+| `EscalaColaborador.folga_calendario` | `app/colaboradores/services/vinculo.py:179`, `:477` | `app/colaboradores/views.py:243`, `app/escala/folgas.py:175` |
+| `FolgaCalendario.modo`, `celulas`, tamanhos | `app/escala/folgas.py:634`, `:643`, `:693` | `app/escala/folgas.py:43`, `app/colaboradores/views.py:309` |
+| `FolgaDia.data`, vínculo e `calendario_origem` | `app/escala/folgas.py:210`, `:374`, `:380` | `app/escala/alimentacao.py:97`, `app/escala/models.py:1421` |
+| `CelulaDia.data`, `colaborador_id`, `trabalha`, `escala_geradora`, `origem`, `dna` | `app/ponto/portas/celula.py:341`, `:347`, `:725`, `:1041` | `app/escala/alimentacao.py:77`, `:283`, `app/escala/models.py:1233` |
+| `trabalha_em_feriado` | `app/colaboradores/services/vinculo.py:316`, `:916` | `app/escala/models.py:1515`, `:1540` |
+| `Posto.municipio` e dados do feriado | `app/colaboradores/services/estrutura.py:67`, `:103`, `app/core/views_config.py:65`, `:83` | `app/core/feriados.py:57`, `:70`, `:124` |
+| Batidas usadas na projeção | `app/ponto/registro_batida.py:223` | `app/ponto/turnos.py:2992`, `app/escala/services/fase_na_tela.py:40` |
+| `cal`, três prévias, `casa_pct`, totais, `mes_anterior_ao_inicio` | `app/escala/services/fase_na_tela.py:205`, `:228`, `app/colaboradores/views_fase.py:102` | `app/templates/colaboradores/partials/_fase_12x36.html:6`, `:26`, `:36`, `:40`, `:50` |
+| `resumo_inicio`, `aviso_mes`, `recusa_piso`, `mostrar_alcance` | `app/colaboradores/views_fase.py:108` | `app/templates/colaboradores/partials/_fase_12x36.html:51`, `_calendario_fase.html:24`, `_salvar_vinculo.html:3` |
+
+Os demais escritores e consumidores externos à cópia estão [nao verificado].
+
+## 6. Equivalência com a base
+
+**Porta.** O diff da c10 conserva o executor, fechamento, regeneração e guardas. Em relação à main fornecida, as alterações da porta são a extração do piso e a adoção da data civil local. `app/colaboradores/services/vinculo.py:53`, `:88`, `:181`, `x_1_diff.patch:1`
+
+**Grade.** Para dados estáveis, a leitura em lote conserva a precedência da célula, a foto do mês e o juiz de feriado. A margem de 31 dias inclui qualquer folga externa que possa ser mais próxima que uma folga existente no próprio mês. `app/escala/services/fase_na_tela.py:177`, `app/escala/alimentacao.py:83`, `app/escala/models.py:1233`, `:1495`, `:1540`
+
+**Relógio.** Existe a mudança intencional na virada civil entre processo UTC e data local. Painel e ambos os caminhos de gravação da foto passam a usar o mês local. `app/colaboradores/views.py:248`, `:287`, `app/colaboradores/services/vinculo.py:181`, `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:249`
+
+Ensaio comparativo executado contra a main [nao verificado].
+
+## 7. Classes de reprovação
+
+- **Juiz duplicado e derivação paralela:** o piso e o predicado de feriado possuem fonte compartilhada. A comparação adicional saiu. `app/colaboradores/services/vinculo.py:72`, `app/escala/models.py:1515`, `app/escala/services/fase_na_tela.py:229`
+- **Escritor fora da porta:** a prévia apenas lê; a gravação continua pelo juiz e executor existentes. `app/colaboradores/views_fase.py:130`, `app/colaboradores/views.py:454`, `:465`
+- **Campo com dois significados:** D e âncora possuem campos próprios. A igualdade na opção declarada decorre do O207. `app/colaboradores/views_fase.py:93`, `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:150`
+- **Leis de UI:** a recusa e o botão do parcial compartilham a fonte do juiz (L2/L4), o resumo vem do contexto (L7) e a confirmação permanece inline (L8). `app/colaboradores/views_fase.py:107`, `app/templates/colaboradores/partials/_salvar_vinculo.html:3`
+- **Selo sem mordida:** o RED fornecido comprova a existência de falhas. A mordida individual ainda depende da bateria posterior. `x_9_red.txt:2`
+
+**Limites do laudo.** O dado fornecido indica 360 pessoas em 12x36, 83 candidatas, 63 abaixo do piso e 20 restantes. `x_1_medidas.txt:3`, conforme citado no anexo x_6. Dano financeiro efetivo, incidência dos cenários em produção, latência e identidade Git independente do hash [nao verificado].
+
+Conferência estática em série, somente leitura. Nenhum arquivo alterado.
 
 ## 17/12 21:46 · sessao b105ffe422cd · PORTA-DO-EXPORT-SEM-BECO · construtor · origem=Code
 
@@ -2705,53 +2824,4 @@ O caminho na cópia é:
 
 [truncado em 20000 de 21101 caracteres]
 
-## 17/12 20:22 · sessao 27d57af8b212 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o aval e resolver a dependencia circular de pousos | onde: CLAUDE.md:305
-
-### 1. Construtor e rito
-
-**DECIDIDO PELA LEI CLAUDE.md:293-305:** a fatia é do **Codex**, pois foi aberta depois do corte 0950, conforme `app/docs/BACKLOG.md:1527`. O construtor espera o pouso da PETREA-CODEX-1212-0945. | contestavel
-
-- Os três arquivos principais do A/B pertencem à pétrea, conforme `bin/codex_pergunta.sh:293-303` e `x_4_arquivos_ab.txt:1-8`.
-- O rito exige mão única, dossiê, RED, mutantes, volta intermediária, verificador, inteira verde, opus final completo e `APROVA-DIFF` antes do merge. (`CLAUDE.md:301-305`, `.claude/skills/fila-e-dossie/SKILL.md:34`, `.claude/skills/cura-e-selos/SKILL.md:38-57`).
-- Os 285,4 s de média ainda não autorizam baixar o teto. Uma execução barateada levou 310,5 s, ficando 10,5 s acima do objetivo. (`app/docs/BACKLOG.md:1527`).
-
-### 2. O censo sozinho resolve a n9?
-
-| Horário | Selo | Teto | Duração da volta |
-|---|---|---:|---:|
-| 19:31 | Censo | 420 s | 777 s |
-| 19:44 | Censo | 420 s | 791 s |
-| 20:07 | B3 | 300 s | 425 s |
-| 20:15 | B3 | 300 s | 384 s |
-
-Fonte: `x_2_quedas_n9.txt:1-4`.
-
-**DECIDIDO PELA LEI CLAUDE.md:146-150:** o PRONTO exige a bateria verde, inclusive B3. O executor interrompe a bateria no primeiro selo sem rc 0. (`bin/suite_impacto_host.sh:8-39`). | contestavel
-
-O B3 é intermitente e pode passar numa próxima execução. A eficácia do A/B sobre ele permanece [nao verificado]. Sua cura tem dona própria, B3-SOLTA-INSTAVEL, igualmente dependente da PETREA (`x_3_backlog.txt:1`).
-
-### 3. Proibição de relançar a n9
-
-A suspensão temporária da n9 é compatível com a VOLTA DO MEIO e com a exigência de inteira verde antes do pouso. Ambas são portas de avanço no rito. A fatia do censo deverá cumprir suas próprias provas. (`CLAUDE.md:146-150,171-174`). [nao verificado]
-
-**Existe, porém, uma dependência circular de ordem:**
-
-1. SELOS n9 espera CENSO-300 (`x_1_aval.txt:1`).
-2. CENSO-300 espera PETREA (`CLAUDE.md:303-305`).
-3. PETREA espera o pouso da ESMERIL fatia 1 (`app/docs/CORTES.md:697`, corte Ronald).
-4. ESMERIL está registrada como travada pela SELOS (`app/docs/BACKLOG.md:2964`).
-
-DEPENDENCIA-PUXA herda prioridades, mas não resolve esse ciclo (`.claude/skills/fila-e-dossie/SKILL.md:35`).
-
-### 4. DIVERGENCIA AO CHAT
-
-Foram quatro quedas, duas por censo e duas por B3, acumulando **39 min 37 s de duração das voltas** (`x_2_quedas_n9.txt:1-4`).
-
-- **Opção A — preservar os cortes vigentes.** Corrigir a hipótese do aval, retirando a dependência obrigatória do pouso do CENSO-300 para relançar a n9. Retomar quando houver condição técnica favorável demonstrada. Custo observado por tentativa entre 384 e 791 s, com risco de nova infra. (`CLAUDE.md:207-211`, `x_2_quedas_n9.txt:1-4`). [nao verificado]
-- **Opção B — corte Ronald específico.** Autorizar excepcionalmente o opus a construir as curas do censo e B3 antes do pouso do wrapper. Preservar mão única, inteira verde e APROVA-DIFF. Custo de dois ritos de cura, duração [nao verificado]. Exige alteração da ordem estabelecida em `CLAUDE.md:297-305`. [nao verificado]
-
-**Agora**, registrar a correção do aval pela LEI-PELO-CODEX, preparar os dossiês e seguir a fila independente enquanto se resolve a ordem circular (`CLAUDE.md:193-225`).
-
-_3982 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3983 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
