@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 00:36** · publicado em **18/12/2026 00:37** (UTC-3)
+> Ultima resposta processada: **18/12/2026 00:54** · publicado em **18/12/2026 00:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 00:54 · sessao a74954e1d452 · - · - · origem=Ronald (tmux)
+
+A causa testável é a alteração efetiva de `escala_certa_no_dia`, mediante reversão integral das fotos posteriores à lavra e contraprova mensal pelo motor real.
+
+- Escrita da classe e auditoria: `app/escala/regua_defesa.py:761-767`, `app/colaboradores/services/vinculo.py:1056-1090`.
+- Leitura do vínculo dono do dia e teste LIMBO/A2/A8: `app/escala/services/escala_certa.py:19-51`, `app/escala/alimentacao.py:281-298`, `app/ponto/services/esmeril_espelho.py:70-76`.
+- Efeito no dinheiro: `app/ponto/motor_calculo_v2.py:1612-1667`, `app/ponto/calculador/regras.py:398-455`, `app/ponto/services/fechamento.py:1195-1223`.
+- Histórico da classe anterior à introdução da trilha, em 28/10, fica indeterminado quando necessário. `app/docs/BACKLOG.md:877`.
+
+Pelo menos quatro FN da comp. 10 apresentam alterações de banco de horas que exigem investigar outro insumo. A classe consumida pelo juiz da folga não altera diretamente o banco semanal, composto pelos períodos comuns. A interseção com os nove candidatos é [nao verificado]. `app/ponto/motor_calculo_v2.py:3620-3632`, `:3736-3749`, `x_4_saida_estrat4.txt:3`.
+
+As duas pessoas com abono alterado exigem examinar a ata da célula que alimenta a grade. A trilha ordinária de relavratura guarda o veredito, mas não preserva o par de fotos do conteúdo monetário da ata. `app/ponto/portas/celula.py:1633-1707`, `app/escala/services/leitor_celula.py:515-550`, `app/ponto/services/dia_pago.py:399-440`.
+
+Quantos dos 17 serão recuperados pelo novo predicado, sua incidência individual e FP/FN zero permanecem [nao verificado].
 
 ## 18/12 00:36 · sessao 6db8131b2404 · O317 · construtor · origem=Code
 
@@ -1255,24 +1270,4 @@ A caracterização dos seletores civis deve passar também na main. O selo de in
 
 **Identidade e limite da verificação.** Os 18 hashes de conteúdo dos arquivos alterados coincidem com os identificadores finais do x_1. A identidade Git do commit fica [nao verificado]. A verificação foi em somente leitura. Três janelas de leitura excederam aproximadamente 120 linhas, em `app/folha/tests/test_volta_do_fechamento.py:1`, `:143` e `app/core/tests/test_setas_voltar_origem.py:100`.
 
-## 17/12 23:14 · sessao 63d8aea2a50f · PORTA-DO-EXPORT-SEM-BECO · construtor · origem=Code
-
-RESUMO: verde 42 (local) | proximo: Code certificar RED e VOLTA | onde: app/ponto/tests/test_resolver_passa_na_frente.py:476
-
-**Causa confirmada.** O parâmetro `apos_lavra` provocava um `TypeError` nas duas chamadas, deixando a lista vazia. `app/ponto/registro_batida.py:262-264`.
-
-**Cura:** o dublê aceita o parâmetro nomeado e verifica a entrega de `relavrar_colaborador` nas duas batidas. Todas as asserções anteriores foram preservadas. A fronteira de importação também foi dublada para garantir o isolamento do teste. `app/ponto/tests/test_resolver_passa_na_frente.py:457-479`.
-
-**RED-CERTO:** removi em memória `apos_lavra=relavrar_colaborador` da chamada. O teste falhou na nova asserção, recebendo `[None, None]`. `app/ponto/tests/test_resolver_passa_na_frente.py:476`.
-
-**Censo:** nenhum outro dublê com a mesma assinatura antiga encontrado. Os vizinhos usam `Mock` ou já aceitam `apos_lavra`. `app/ponto/tests/test_resolver_f1a.py:79,268`, `app/ponto/tests/test_e4b_c5_sem_banco.py:990`, `app/ponto/tests/test_feriado_l097_c11.py:376`.
-
-**FILA:** sim, em produção o `TypeError` também é engolido perante o chamador. Há emissão de `warning` com `exc_info=True`. Ocorrência efetiva em produção [nao verificado]. `app/ponto/registro_batida.py:244-251`.
-
-Diagnóstico local com 42 testes aprovados. VOLTA pós-cura [nao verificado]. [nao verificado]
-
-Diff de arquivo único, com a mensagem preparada para o commit pela porta, conforme a proibição inicial de executar `git commit`. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/registro_batida.py:264, testemunha=app/ponto/tests/test_resolver_passa_na_frente.py:476, RED=remover apos_lavra derruba a asserção, quem-mais-le=app/ponto/services/fechamento.py:2145, juizes novos=0, padrao=n/a (instrumento)
-
-_4025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4026 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
