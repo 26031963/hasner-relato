@@ -1,7 +1,155 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 15:01** · publicado em **18/12/2026 15:02** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:05** · publicado em **18/12/2026 15:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:05 · sessao 1e5b63b543b9 · UI-SETAS-CLASSE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED na BASE, suite e mutantes | onde: app/folha/views.py:88
+
+## Cura entregue
+
+- Folha e Exportar resolvem empresa, mês e ano pela função comum `_seletores_folha`, utilizando `empresas_visiveis`, `mes_ou` e `ano_ou`. (`app/folha/views.py:88-124,480-492`)
+- Os seletores refletem o recorte recebido e carregam a prévia existente via HTMX. (`app/templates/folha/index.html:93-128`, `app/templates/folha/exportar.html:26-46`)
+- O menu Folha/Exportação transporta o recorte do Fechamento, inclusive após mudança do filtro. (`app/templates/base.html:259`, `app/templates/ponto/fechamento.html:3,296-305`)
+- A ida e a volta preservam a seleção no envelope existente. (`app/templates/folha/index.html:17-57`, `app/folha/views.py:408-409,740-741`)
+
+Adotei a competência civil quando não há empresa válida e a degradação individual de mês e ano inválidos. (`app/folha/views.py:93-105`)
+
+## RED esperado na BASE
+
+Módulo `folha.tests.test_fechamento_para_folha`.
+
+| Teste | Motivo do RED esperado | Mutante | [nao verificado]
+|---|---|---|
+| `test_atalho_abre_previa_e_post_do_txt_no_recorte` | Empresa vazia e competência civil na chegada. N1, N3. (`app/folha/tests/test_fechamento_para_folha.py:65`) | `f2_chegada_ignora_empresa` |
+| `test_competencia_valida_e_fallback_em_ambas_as_chegadas` | Competência explícita descartada. N4, N5. (`app/folha/tests/test_fechamento_para_folha.py:101`) | `f2_chegada_ignora_mes` |
+| `test_empresa_visivel_e_empresas_invalidas` | A empresa visível recebida pelo GET também é descartada na BASE. N4. (`app/folha/tests/test_fechamento_para_folha.py:123`) | `f2_aceita_empresa_oculta` |
+| `test_menu_preserva_e_atualiza_recorte_so_no_fechamento` | O href do menu chega sem o trio. N2, N6, N7. (`app/folha/tests/test_fechamento_para_folha.py:136`) | `f2_menu_sem_recorte` |
+
+### Testes existentes revistos [nao verificado]
+
+- Seleção direta pelo GET. (`app/folha/tests/test_volta_do_fechamento.py:125`)
+- Retorno pela prévia e pelo Raio-X, com os filtros efetivos. (`app/folha/tests/test_volta_do_fechamento.py:196,220,228`)
+- Ida e volta pelo href e pelo clique executado no Chromium. (`app/core/tests/test_setas_voltar_origem.py:153,211`)
+- Mantida a prova de descarte da seleção inválida. (`app/folha/tests/test_volta_do_fechamento.py:236`)
+
+Todos os resultados de execução RED e verde permanecem [nao verificado]. [nao verificado]
+
+## Quem mais lê
+
+| Consumidor | Referência |
+|---|---|
+| Prévia | `app/folha/views.py:341-360` |
+| Raio-X | `app/folha/views.py:610-626` |
+| Formulário POST do TXT | `app/folha/views.py:465-471` |
+| Retrato, com regra própria | `app/templates/base.html:153`, `app/folha/views_retrato.py:149-184` |
+
+## Smoke de clique
+
+1. Fechamento em E, 11/2026 → Folha / Exportar → conferir trio, prévia e campos do TXT. (`app/templates/ponto/fechamento.html:87`)
+2. Fechamento → Gestão → Folha/Exportação → conferir o mesmo trio. (`app/templates/base.html:259`)
+3. Trocar empresa no filtro sem recarregar → abrir novamente pelo menu → conferir o novo recorte. (`app/templates/ponto/fechamento.html:296-305`)
+4. Folha → Fechamento → Voltar → conferir seleção preservada. (`app/templates/folha/index.html:17-57`)
+
+## Mutantes
+
+Os quatro diffs passaram em `git apply --check` sobre a cópia curada. A execução dos mutantes fica [nao verificado].
+
+### f2_chegada_ignora_empresa
+
+Descarta a empresa recebida pela URL.
+
+```diff
+--- a/app/folha/views.py
++++ b/app/folha/views.py
+@@ -93,9 +93,7 @@
+     agora = timezone.now()
+     empresas = empresas_visiveis()
+     empresa_id = int_ou(request.GET.get('empresa'), minimo=1)
+-    empresa_selecionada = (
+-        empresas.filter(pk=empresa_id).values_list('pk', flat=True).first() if empresa_id else None
+-    )
++    empresa_selecionada = None
+     anos = range(2024, agora.year + 2)
+     mes, ano = agora.month, agora.year
+     if empresa_selecionada:
+```
+
+### f2_chegada_ignora_mes
+
+Substitui o mês recebido pelo mês civil.
+
+```diff
+--- a/app/folha/views.py
++++ b/app/folha/views.py
+@@ -99,7 +99,7 @@
+     anos = range(2024, agora.year + 2)
+     mes, ano = agora.month, agora.year
+     if empresa_selecionada:
+-        mes = mes_ou(request.GET.get('mes'), agora.month)
++        mes = agora.month
+         ano = ano_ou(request.GET.get('ano'), agora.year)
+         if ano not in anos:
+             ano = agora.year
+```
+
+### f2_aceita_empresa_oculta
+
+Contorna o filtro de visibilidade na resolução da empresa.
+
+```diff
+--- a/app/folha/views.py
++++ b/app/folha/views.py
+@@ -94,7 +94,7 @@
+     empresas = empresas_visiveis()
+     empresa_id = int_ou(request.GET.get('empresa'), minimo=1)
+     empresa_selecionada = (
+-        empresas.filter(pk=empresa_id).values_list('pk', flat=True).first() if empresa_id else None
++        Empresa.objects.filter(pk=empresa_id).values_list('pk', flat=True).first() if empresa_id else None
+     )
+     anos = range(2024, agora.year + 2)
+     mes, ano = agora.month, agora.year
+```
+
+### f2_menu_sem_recorte
+
+Retira tanto o recorte inicial do menu quanto sua atualização ao trocar o filtro.
+
+```diff
+--- a/app/templates/ponto/fechamento.html
++++ b/app/templates/ponto/fechamento.html
+@@ -1,6 +1,5 @@
+ {% extends 'base.html' %}
+ {% block title %}Fechamento — {{ mes_nome }} {{ ano }}{% endblock %}
+-{% block menu_folha_recorte %}?empresa={{ empresa_id|default:'' }}&amp;mes={{ mes }}&amp;ano={{ ano }}{% endblock %}
+ {% block content %}
+ {% load hasner_filters %}
+ {% load nav_extras %}
+@@ -293,16 +292,6 @@
+ </div>
+ 
+ <script>
+-var menuFolha = document.getElementById('menu-folha-exportacao');
+-if (menuFolha) {
+-  var filtroCompetencia = document.getElementById('fc-filtro-competencia');
+-  filtroCompetencia.addEventListener('change', function () {
+-    var url = new URL(menuFolha.href);
+-    url.search = new URLSearchParams(new FormData(filtroCompetencia)).toString();
+-    menuFolha.href = url.href;
+-  });
+-}
+-
+ var MES = '{{ mes }}', ANO = '{{ ano }}', EMP = '{{ empresa_id|default:"" }}';
+ var fcStatusAtivo = '';
+ 
+```
+
+## Conferência pendente
+
+Análise sintática dos quatro arquivos Python e `git diff --check` concluídos. Certificação da suíte, dos RED, dos mutantes e das duas cascas [nao verificado]. [nao verificado]
+
+O Code recebe a cura e os testes na cópia, sem commit. [nao verificado]
 
 ## 18/12 15:01 · sessao b9ff50a909e1 · ORFAS-VOLTOU-REABRE-1812-1410 · verificador · origem=Code
 
@@ -1553,36 +1701,4 @@ A catraca permanece em **48 J**, com a célula turno/marcos declarada vermelha. 
 
 Nenhum arquivo foi alterado. Execução dos REDs, placar efetivo 20/20 e DIFF das competências 10, 11 e 12 [nao verificado].
 
-## 18/12 14:28 · sessao da6276027950 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a fonte da F1 e resolver os sítios civis | onde: app/ponto/motor_calculo_v2.py:2663
-
-**A. Conferência do aval**
-
-- **48 sítios: 34 fora + 14 no motor.** x_2 corrige a contagem de 49 pelos ordinais do registro. A meta zero permanece. `app/ponto/tests/test_contract_no_batida_date.py:150-380,431-445`
-- BACKLOG confirma o registro do c25, pouso `1bed50241`, smoke verde e a32 no ar. A execução em produção e a cura efetiva de col673 estão [nao verificado]. Isso não altera a divergência encontrada no código. `app/docs/BACKLOG.md:1925`
-- `dia_das_batidas` é a autoridade existente, com resposta por PK e histórico. `app/ponto/turnos.py:3027-3054`
-
-**B. Escopo**
-
-- F1 tem os dois sítios indicados. Contudo, o mapa publicado pelo motor ainda recebe derivação civil e herança de jornada próprias. Usá-lo como resposta do mesmo juiz exige comprovar sua proveniência. `app/ponto/services/esmeril_espelho.py:175-191`, `app/ponto/motor_calculo_v2.py:2663-2691,2744,3011`
-- O próprio teste existente prevê dias distintos entre o leitor do par e o mapa final. `app/ponto/tests/test_ramo2_heranca_vao.py:846-851`
-- O limite dos 14 sítios do motor e o DIFF previsto em x_2 respeitam o aval fornecido. `app/ponto/tests/test_contract_no_batida_date.py:333-344`
-
-**C. Leis vivas**
-
-- L-001/L-002 exigem leitura da autoridade. A ressalva da F1 precisa ser resolvida antes da baixa. `app/docs/LEIS.md:59-60`
-- Há incompatibilidade literal no sítio 11. O corte vigente preserva expressamente o dia civil do plantio sem pergunta. x_2 adia esse sítio, deixando seu destino pendente para alcançar zero. `app/docs/CORTES.md:599`, `app/chamados/services/materializacao.py:453-454`
-- O aval explícito satisfaz a exigência de autorização para tocar o motor. Permanecem RED pela regra, mutante e DIFF de impacto. `CLAUDE.md:118-119,171-175`, `app/docs/LEIS.md:138,159`
-
-**D. PRONTO verificável**
-
-- Catraca zero e `test_registro_por_sitio` verde. `app/ponto/tests/test_contract_no_batida_date.py:445,466-472`
-- Célula verde, exceções vazias e `linha_do_placar()` retornando literalmente `contratos_estruturais: 20/20 verdes`. `app/core/tests/test_selo_contratos_estruturais.py:81-96`, `app/core/contratos_estruturais.py:1068-1069`
-- REDs, mutantes e DIFF das competências 10, 11 e 12 ainda [nao verificado].
-
-perguntas de lei: 0
-
-A lei escrita resolve a autoridade e a preservação do dia civil. Falta ajustar a execução e o escopo literal para cumprir ambas. `app/docs/LEIS.md:59-62`, `app/docs/CORTES.md:599`
-
-_4295 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4296 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
