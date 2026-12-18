@@ -1,3 +1,4 @@
+PAREI: ! PETREA-CODEX-1212-0945 B3 | espera Ronald -- (18/12 19:56) Pronta para o pouso: leitura final APROVADA em 416c4bc7e (logs/PETREA-CODEX-1212-0945/final/laudo_w14.md, bloqueia 0, fila 9), inteira verde com 20713 testes e 9 selos verdes. O B3 segura pela reprovacao de 12/12 13:23 (laudo_p1, texto da clausula; a p6 curou e foi aprovada no mesmo dia), e o B3 nao le a sessao daquele dia, entao a aprovacao de hoje nao solta. Pedido: libera B3 PETREA-CODEX-1212-0945 para a arvore 11116fb48? Sem isso seguem paradas a 2a volta da PISTA-PESO e a linha da LIMPEZA-3.
 PAREI: censo-PISTA-PESO | RESPONDIDA por brief corrigido (18/12 19:39, escritores com arquivo:linha)
 
 PAREI: ! CLEAR | RESPONDIDA por Ronald (19:11, segue)
@@ -10445,6 +10446,26 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 19:45 superado B3-SOLTA-INSTAVEL verif_o4/r.rc (19:39 rc=3): nao abriu porque a volta_o4 ficou vermelha; segue no verif_o5
 - 19:45 colhido PISTA-PESO construtor_c2/r.rc (19:39 rc=2): recusado por aval sem conferencia; nada construido. Conferencia dos dois avais no ar e construtor_c3 encadeado nela
 - 19:45 colhido MOTOR-LE-O-TURNO construtor_n1g/r.rc (19:40 rc=0): os dois registros de selo entraram, commit 513b6a21b; volta_n1g no ar, verde abre verificador, selos e DIFF de frota
+- 19:48 CONTRATO PISTA-PESO (pista.sh e pista_roda.sh no repositorio): chama bin/suite.sh por ssh; espera quem pediu o job; limite = peso maior que os nucleos da pista e recusado; medida = suites por hora, tempo medio, tempo do estado e carga, 2 h antes e 2 h depois; desliga o Ronald, e a sessao executa os dois atos juntos: revert do cliente com deploy e reinstalacao dos dois arquivos anteriores nas pistas.
+- 19:48 colhido ORFAS-VOLTOU construtor_f4/r.rc (19:44 rc=0): so teste, 9720da413; recorte, volta, verificador e inteira encadeados.
+- 19:48 colhido PREVISTO-ZERADO-SEM-GUARDA construtor_c14/r.rc (19:44 rc=0): so teste, 9fd37ed96; controle, RED e dois mutantes no ar.
+- 19:48 colhido O317 regua_no_meio/r.rc (19:43 rc=0): a corrida existe no codigo (a conferencia da lavra nao olha a CCT); frequencia nao medida. Sonda de limite superior no ar: REGEN com edicao de CCT por perto.
+- 19:48 as duas conferencias dos avais PISTA-PESO-1812-1905 e PISTA-PESO-SCRIPTS-1812-1920 vieram vermelhas: 5 sitios simulam o ping antigo, o peso so volta com o container encerrado, id repetido no mesmo segundo. Brief corrigido; os dois selos da lista fechada ficam para a 2a volta, depois da PETREA. Reconferencia no ar.
+- 19:49 colhido PISTA-PESO-1812-1905 v1/r.rc (19:42 rc=0): vermelho, brief corrigido, reconferencia no ar.
+- 19:49 colhido PISTA-PESO-SCRIPTS-1812-1920 v1/r.rc (19:43 rc=0): vermelho, brief corrigido, reconferencia no ar.
+- 19:49 colhido PETREA-CODEX-1212-0945 inteira_w14b/r.rc (19:48 rc=0): inteira verde em 416c4bc7e, 20713 testes na pista; leitura final w14 no ar e pouso_w14 pronto, travado no laudo.
+- 19:53 colhido PISTA-PESO-1812-1905 r.rc (19:51 rc=0): vermelho; a conferencia pegou a limpeza do banco de teste no cancela, que ninguem faz hoje. Brief corrigido em 4 pontos.
+- 19:53 colhido PISTA-PESO-SCRIPTS-1812-1920 r.rc (19:50 rc=0): vermelho pelo contrato; agora nomeia quem desliga e os dois atos da reversao. 3a conferencia no ar.
+- 19:53 colhido UI-SETAS-CLASSE construtor_s15/r.rc (19:50 rc=0): 7a0d8c048; a gaveta generica so aceita a abertura vigente. Recorte (controle, RED, 10 mutantes) e volta no ar; verdes abrem verificador e inteira.
+- 19:53 colhido BO-ROTULO-TERCEIRO-VOCABULARIO construtor_f4g/r.rc (19:50 rc=0): ad9bb6ee4, so teste; a fixture nao criava o chamado-container. Recorte e volta no ar; verdes abrem verificador e inteira.
+- 19:53 PISTA-PESO item (2): painel novo instalado em ~/vercodex.py (copia em ~/vercodex.py.antes-pista-peso). As pistas sao perguntadas juntas, prazo de 35 s cada; as 19:50 a p2 muda saiu "sem resposta", nao 0.
+- 19:55 superado UI-SETAS-CLASSE inteira_s14/r.rc (19:54 rc=0): verde, mas do codigo anterior a s15; nao certifica o pouso. Vale a inteira_s15.
+- 19:55 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: leitura final da fatia 1 (4ec74be05) -> opus verificador, laudo em final/laudo_c11.md. A volta_o3 da B3, que ela esperava, terminou as 19:36.
+- 19:56 colhido PETREA-CODEX-1212-0945 final/laudo_w14.md: APROVADO, digest no recibo. Lancador do pouso refeito pela secao 5a (juiz da main extraido, pai, arvore e mensagem conferidos, hooks.sh install e check); espera so o B3.
+- 19:57 colhido PISTA-PESO-1812-1905 r.rc (19:55 rc=0): vermelho num ponto so, o contrato do cancela incompleto (quem cancelou, sumir do estado). Brief agora cobre os 5 itens e a ordem de chegada real.
+- 19:57 colhido PISTA-PESO-SCRIPTS-1812-1920 r.rc (19:55 rc=0): vermelho no mesmo ponto. 4a conferencia dos dois no ar; dois verdes abrem o construtor_c3.
+- 19:56 B3 medido pela funcao real (estados_b3) nas obras em voo: armadas AVISO-ABONO (reprovacao de 18/12 17:22, sessao anterior), BO-ROTULO, PREVISTO e INTERVALO (3 voltas do verificador cada), ORFAS-FOLHA-E-ALARME e SELOS-LENTOS-CENSO-300. Voltas, inteira e leitura final seguem; so o merge espera o Ronald.
+- 19:49 DECIDIDO PELA LEI ENTRADA-DE-OBRA (2): O317, regua de CCT trocada no meio da REGEN, nao vira obra | contestavel. Medido em prod, so leitura (logs/O317/frequencia_cct/sonda.out): 7 REGENs em exportada na trilha, 10 edicoes de CCT ou aplicacao, 0 REGEN com edicao a ate 60 min. Reabre se a trilha mostrar uma.
 - 17:58 LIMPEZA-3-ORIGEM-1212-2010: ! do Ronald recebido; conferencia das 494 no ar com o veto novo (commit fora de todo branch fica) e o veto de citada refeito; o apagar vem depois dela
 - 17:55 colhido MOTOR-LE-O-TURNO laco_n1e/r.rc (17:53 rc=0): DECIDIDO PELA LEI L-085, L-123 e LEI-AKITA 9: redesenhar | contestavel. O fechamento autorizado so se materializa depois que os pares seguintes foram julgados; _vespera nao ganha excecao. O dinheiro se prova por DIFF de frota nas comps 10, 11 e 12, sem aumento residual de HE paga sem decisao. 0 perguntas de lei.
 - 17:55 colhido MOTOR-LE-O-TURNO selos_n1e/r.rc (17:50 rc=0): selos de host verdes na n1e.

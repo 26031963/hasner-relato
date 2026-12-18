@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:51** · publicado em **18/12/2026 19:52** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:55** · publicado em **18/12/2026 19:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:55 · sessao e9b3ac611488 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: completar o contrato do cancela no brief | onde: app/docs/RELATO-ARQUIVO.md:45752
+
+**A. Conferência factual**
+
+- Confirmado: `estado` percorre todo `runs`, com dois processos por entrada terminada ou em voo e um por entrada na fila. A condição do aval para incluir retenção está satisfeita. `x_4_servidor.sh:34-40`.
+- Confirmados o parallel padrão 8, as duas vagas fixas e a divisão por 2 na estimativa. `x_4_servidor.sh:15-26`, `x_5_roda.sh:23-34`, `bin/suite.sh:514-547`.
+- Os cinco simuladores do ping antigo e a classificação dos selos conferem com a correção de x_2. `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`, `bin/codex_pergunta.sh:293-303`.
+- Os registros vivos constam de x_8, conforme explica `x_2_texto_da_sessao.md:12`. A referência original ao RELATO:3 é [nao verificado].
+- Cópia dos quatro scripts, igualdade por diff, 2632/3461 bytes, 5566 entradas, 1,7 GB, dez núcleos, carga 30, fila 29–32, 0% ocioso, memória 5,9 GB, swap, duas suítes simultâneas, 32/13 s e falha do NOC são [nao verificado]. Isso não impede a decisão de corrigir a admissão e a varredura demonstradas pelo código.
+
+**B. Escopo**
+
+A divisão em duas voltas, o painel entregue pela sessão, a retenção de 200 terminados e a FIFO estrita cabem no aval. O teto 8 permanece. A FIFO proposta é mais rigorosa que a implementação atual, que compara IDs e pula pedidos ainda sem PID. `x_7_os_dois_avais.txt:1-2`, `x_5_roda.sh:10-21`, `app/docs/PROMPTS.md:2835`.
+
+**C. Divergência restante**
+
+A decisão 12 corrige o rc e a limpeza dos bancos, mas especifica log com hora e ID, omitindo **quem**. O caso de cancelamento em voo exige apenas desaparecer como rodando. O contrato exige desaparecer inteiramente de `estado`, devolver rc 130 com indicação de cancelamento e registrar a medida antes/depois e quem/quando/id. `x_3_brief.md:31,41`, `app/docs/RELATO-ARQUIVO.md:45752`.
+
+O restante do rito pétreo e o contrato de desligamento conferem. `CLAUDE.md:293-307`, `app/docs/PISTA.md:174-180`, `x_8_contrato_e_corte.txt:4`.
+
+**D. Pronto**
+
+Verificável pelos REDs e mutantes previstos, incluindo concorrência, morte do dono, retenção, rota e cancelamento com o contrato completo. Na instalação, conferir a versão nas duas pistas, testar os painéis com timeout individual e registrar as quatro medidas por pista durante duas horas antes e depois. Execução e resultados [nao verificado]. `x_3_brief.md:34-49`, `x_7_os_dois_avais.txt:1`, `CLAUDE.md:22-30`.
+
+perguntas de lei: 0
+
+## 18/12 19:55 · sessao 55176850cb2b · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: completar o contrato de cancela no brief | onde: app/docs/RELATO-ARQUIVO.md:45752
+
+**A. Conferência**
+
+- Confirmados o teto 8, as duas vagas, a divisão por 2 e o default remoto 8. `bin/suite.sh:191-204,514-547,665`; `x_4_servidor.sh:16-24`; `x_5_roda.sh:25-35`.
+- Confirmadas as cinco simulações do ping antigo e a classificação dos quatro selos. A correção em x_2 procede. `bin/codex_pergunta.sh:293-303`; `bin/tests/test_suite_pista_c16.sh:89,365`; `bin/tests/test_suite_pouso_na_pista.sh:133`; `bin/tests/test_suite_rota_pista.sh:59,477`; `bin/tests/test_acorda.sh:386`.
+- O estado percorre todo o histórico. A correção do custo por entrada em x_2:9 procede. `x_4_servidor.sh:35-40`.
+- Horário, carga, núcleos, memória, trabalhadores simultâneos, latências, timeout do NOC, 5.566 entradas, 1,7 GB e igualdade das instalações [nao verificado]. Isso limita a comprovação quantitativa, sem invalidar o defeito identificado no código.
+
+**B. Escopo**
+
+- Admissão por peso, FIFO, retenção e versionamento cabem nos dois avais. A entrega separada dos painéis mantém o item 2 devido até sua instalação. `x_7_os_dois_avais.txt:1-2`; `x_2_texto_da_sessao.md:2-4`.
+- A FIFO estrita exige prova adicional de ordem de chegada real. Hoje a ordem é pelo ID e pode ignorar pasta ainda sem PID. `x_5_roda.sh:11-23`.
+- Paralelismo e prazos atuais dos painéis [nao verificado] diretamente, pois constam apenas do censo fornecido.
+
+**C. Lei**
+
+- LEI-AKITA 6 e cláusula pétrea conferem, inclusive a segunda volta após o pouso da dependência. `CLAUDE.md:24-25,293-307`; `app/docs/CORTES.md:709-710`.
+- **Divergência restante:** o contrato de cancela exige que o ID desapareça do estado, resposta `cancelado` com rc 130 e trilha com quem/quando/id. O brief exige apenas hora/id no log e, para job em voo, que deixe de aparecer como rodando. Falta incorporar o contrato inteiro. `app/docs/RELATO-ARQUIVO.md:45752`; `x_3_brief.md:31,41`; `CLAUDE.md:26-28`.
+
+**D. Pronto**
+
+Verificável por REDs, mutantes, concorrência, cancelamento completo, certificação em parallel 8, conferência da versão dos dois scripts em ambas as pistas e teste de timeout isolado dos painéis. Medir as quatro grandezas por pista, durante 2 h antes e 2 h depois, registrando no RELATO. `x_3_brief.md:49`; `app/docs/PROMPTS.md:2835`; `x_1_aval.txt:1`. Resultados [nao verificado].
+
+perguntas de lei: 0
 
 ## 18/12 19:51 · sessao b7d4d46f264a · PISTA-PESO · verificador · origem=Code
 
@@ -1597,25 +1653,4 @@ O mutante reconstruído passou em `git apply --check`. O patch original da c3 e 
 
 A mudança segue o contrato de instrumento (`app/docs/PISTA.md:174-180`) e exige primeiro efeito medido no RELATO (`.claude/skills/raias-e-pouso/SKILL.md:67-72`), inclusive a medição de duas horas antes e depois do aval.
 
-## 18/12 19:08 · sessao f7e71914b5e1 · - · - · origem=Ronald (tmux)
-
-- `ping`: rc 0, linha `pista ok <campos> AAAA-MM-DD HH:MM:SS`. Data obrigatoriamente no final, parseável. `nucleos=` pode aparecer no miolo, assim como `versao=<hash>`. Qualquer quebra elimina o host da rota. `bin/suite.sh:501-504`, `bin/tests/test_suite_rota_pista.sh:59`.
-- `estado`: rc 0 e linhas exclusivamente `<id> fim rc=N`, `<id> rodando desde AAAA-MM-DD HH:MM:SS`, `<id> na fila`, ou linhas brancas. ID com dez dígitos, `_`, oito hexadecimais minúsculos. Campo adicional invalida a consulta. Ordem dos terminados importa para a estimativa. `bin/suite.sh:505-524`.
-- `pede`: `pede <sha> [--parallel N] --only <labels...>`. Aceite é linha exata `<10 dígitos>_<primeiros 8 hex do sha>`, mesmo se rc 255. Sem ID, há recusa e tentativa da outra pista elegível. `bin/suite.sh:637-680`.
-- `espera`: rc da suíte, recibo com cabeçalho `id=<job> sha=<40> rc=N inicio=AAAA-MM-DD HH:MM:SS fim=AAAA-MM-DD HH:MM:SS`, corpo `imagem=... pg=... nucleos=N oom=N`. `Ran` e veredito opcionais, mas precisam coincidir com o log quando presentes. Contradições, recibo incompleto, rc divergente e OOM causam recusa. O tratamento especial de rc 255 preserva recibo de pouso rc 0 já recolhido, quando a releitura é vazia ou idêntica. `bin/suite.sh:685-755`, `bin/pista_certifica.sh:17-24,58-79`.
-- `log <id> 1000000`: rc 0 e stdout bruto do mesmo job/host. Verde do recorte exige `Ran N` positivo e `OK`. Vermelho real exige `FAILED (` e `Ran N` positivo e SHA correto. Pouso verde exige ainda as três provas do certificador, identidade do job, camadas da imagem, SHA, argv inteiro, contagem Found−podados=Ran, rc0 e oom0. `bin/suite.sh:756-809`, `bin/pista_certifica.sh:41-117`.
-- `cancela <id>`: contrato escrito de volta superada da mesma obra, ID deixa de aparecer em `estado`, `espera` retorna rc130, ID inexistente rc2, cancelamento em voo mata container e limpa banco de teste. `app/docs/RELATO-ARQUIVO.md:45752`. Rc0 de cancelamento registrado em `app/docs/RELATO.md:5482`. Texto exato da resposta do servidor [nao verificado].
-- Disjuntor analiza comandos, sem consumir respostas do servidor. `ssh pista espera` sem redirecionamento é negado, terceira consulta de `ssh pista estado` ao mesmo alvo em 600 s é negada. Reconhecimento literal de `pista` deixa `pista3` escapar. `bin/disjuntor.py:4002-4003,4035-4040,4234-4239,4260-4300`; `bin/tests/test_agente_no_modelo.sh:266,279-281,303-304`.
-- Impacto estado lê `logs/suites.log`, com cinco campos TSV por linha, `fim`, `executor`, `job`, `escopo`, `rc`. Executor `pista3|pista|vm`, escopo `inteira|recorte`, rc `0|1`. Recibo divergente ou inválido gera `nao sei`. `bin/suite_impacto_estado.py:26-59`, `bin/tests/test_suite_impacto.py:1172-1200`.
-- Impacto mapa roda no app materializado, exige `HASNER_SHA`, motivo `pre-opus <OBRA>`, `--parallel` 1–8, padrão 4. Publica somente execução verde íntegra com cobertura e descoberta completas. Integração concreta com servidor ausente [nao verificado]. `bin/suite_impacto_mapa.py:449-527`.
-- Obra concorrente SUITE-POR-IMPACTO pretende escrever `logs/suites.log` por `bin/suite.sh`, com nove campos. Alterações relatadas em `bin/suite.sh`, `bin/recursos.sh`, `bin/suite_impacto_estado.py` e `bin/tests/test_suite_impacto.py`. `app/docs/PROMPTS.md:3515`, `app/docs/RELATO.md:6801-6803,7346`. O leitor desta cópia ainda exige cinco campos, conforme `bin/suite_impacto_estado.py:46-52`.
-
-## 18/12 19:08 · sessao 1457da3b29e2 · - · - · origem=Ronald (tmux)
-
-- **Entrada de obra.** `CLAUDE.md:233-238` exige as três respostas. JA FAZ? O cliente ainda opera por quantidade de jobs, conforme item 1. QUANTO AFETA? Duas suites de 8 em dez núcleos, carga 30, CPU sem ociosidade, consultas de 32 s e 13 s, NOC com falso zero e timeout (`x_3_aval.txt:1`). Colaboradores, dias e impacto financeiro [nao verificado]. CABE NA ORIGEM? Sim, no servidor de admissão, conforme `CLAUDE.md:11-16,26-30`. O corte caracteriza bug no caminho de toda obra (`x_3_aval.txt:1`, `CLAUDE.md:24-25,163-165`).
-
-- **Arquivos e classificação.** `bin/suite.sh`, novo servidor e consumidores de estado ficam fora da lista fechada atual. `bin/pista_certifica.sh` e `bin/disjuntor.py` pertencem à lista. A classificação dos selos leva em conta os nomes dos arquivos fechados no conteúdo da cópia ou base (`bin/codex_pergunta.sh:293-303`). São fechados `bin/tests/test_suite_rota_pista.sh:15,44,92`, `bin/tests/test_pista_certifica.sh:2,12,63` e `bin/tests/test_disjuntor.sh:2,6,24`. A cláusula pétrea vigente exige Codex construtor, opus conferindo, mão única, opus final e APROVA-DIFF para esta obra (`CLAUDE.md:293-304`). Localização dos painéis na cópia [nao verificado].
-
-- **Obras concorrentes.** PETREA-CODEX-1212-0945 tem a fatia wrapper, disjuntor e selo aberta (`app/docs/BACKLOG.md:2966`). SELOS-LENTOS-CENSO-300 foi puxada e toca disjuntor e selos pétreos (`:1528`). ESMERIL-DA-FABRICA tem a fatia REGISTRO DO JOB aberta, afetando os lançadores atuais e um leitor (`:2965`, `app/docs/PROMPTS.md:3999`). ROTA-D-POR-TAMANHO está aberta para a mesma estimativa, destinada ao runner (`app/docs/BACKLOG.md:2444`). ROTA-PISTA-PRIMEIRO tem registro antigo de construção (`:2338`), mas pousou em `e4dc3c948` (`app/docs/PROMPTS.md:3480`). TRAVA-MENOS-FILA-COM-SELO registra os mesmos `suite.sh` e selo de motivo (`app/docs/BACKLOG.md:3322`), com conduta restaurada (`CLAUDE.md:146-150`). Execução efetiva atual das raias [nao verificado].
-
-_4484 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4486 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
