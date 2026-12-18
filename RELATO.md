@@ -10012,6 +10012,7 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 09:16 superado O156 verif_c1/r.rc (09:13 rc=3)
 - 09:16 superado O156 inteira_c1/r.rc (09:14 rc=3)
 - 09:16 c2 comitada 1848894f2; cadeia no ar: recorte_c2 -> volta -> verif_c2 -> 6 mutantes -> inteira_c2
+- 09:20 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: bateria de host do ensaio ainda no ar
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
