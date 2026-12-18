@@ -1,6 +1,6 @@
 PAREI: ! CLEAR | RESPONDIDA por Ronald (19:11, segue)
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (19:02)
-PAREI: ! PISTA-PESO | espera Ronald (19:07) -- falta o script do servidor das duas pistas, que esta VM nao consegue ler. Copiar o de cada pista para logs/PISTA-PESO/servidor_pista2.sh e logs/PISTA-PESO/servidor_pista3.sh, sem senha dentro. Sem ele nao da para construir a admissao por peso nem versionar o servidor; censo, medida de base e paineis seguem.
+PAREI: ! PISTA-PESO | RESPONDIDA por Ronald (19:20, PISTA-PESO-SCRIPTS-1812-1920) -- os quatro scripts das pistas estao em logs/PISTA-PESO/; retencao do runs entra na obra
 PAREI: ! LIMPEZA-3-ORIGEM-1212-2010 | RESPONDIDA por Ronald (17:56, ATO-DAS-COPIAS-WT-1812-1756) -- apagar as 494 da lista seco4; fica a vetada pela guarda e a que tem commit fora de branch e da main
 PAREI: censo-AVISO-ABONO-EM-DIA-TRABALHADO | RESPONDIDA por brief corrigido (18/12 17:25, a linha de perguntas de lei foi separada do resto)
 
@@ -10419,6 +10419,11 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 19:15 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4f/r.rc (19:12 rc=1): o controle cai nos mesmos 2 testes da volta_f4f, que so existem na copia: e da obra. A gaveta mostra o texto generico da acao onde o teste espera Validar no fio; os mutantes nao valem com controle vermelho. Volta ao Codex construtor
 - 19:16 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: construtor_f4g -> Codex, armado para depois da volta_o3 da B3: achar onde o rotulo da acao se perde entre o C19 e a gaveta e curar ali; a assercao do teste nao afrouxa
 - 19:17 colhido AVISO-ABONO-EM-DIA-TRABALHADO inteira_c11/r.rc (19:16 rc=0): Ran 20725 tests, OK (skipped=95, expected failures=28), sha 4ec74be05, copia igual
+- 19:19 colhido MOTOR-LE-O-TURNO recorte_n1d/r.rc (19:19 rc=0): 16 de 16 mutantes mortos na n1d; a candidata e a n1f (7b69cbb8a), que tem recorte e volta proprios na cadeia
+- 19:19 AVISO-ABONO-EM-DIA-TRABALHADO: custo_c11 10,19 s (limite 30 s); leitura final do opus abre quando a volta_o3 da B3 terminar
+- 19:20 aval PISTA-PESO-SCRIPTS-1812-1920 recebido. Servidor e roda sao identicos nas duas pistas, sem credencial dentro. Achado confirmado no texto: estado percorre runs inteiro (basename e cat por entrada) e cada job na fila percorre o mesmo historico a cada 5 s; a retencao e a varredura da fila entram na obra
+- 19:20 DESPACHO PISTA-PESO: servidor versionado, admissao por peso e retencao -> Codex construtor | paineis fora do repositorio -> Code, com copia do atual
+- 19:21 PISTA-PESO construtor_c1 armado para depois da volta_o3 da B3. DECIDIDO (PARADA item 5, contestavel): terminados alem dos 200 mais novos vao de runs para runs_antigos por rename, nada se apaga. CONTRATO: chama bin/suite.sh; espera quem pediu o job; limite = peso maior que os nucleos e recusado; medida = 2 h antes e 2 h depois; desliga = reinstalar os dois arquivos anteriores
 - 17:58 LIMPEZA-3-ORIGEM-1212-2010: ! do Ronald recebido; conferencia das 494 no ar com o veto novo (commit fora de todo branch fica) e o veto de citada refeito; o apagar vem depois dela
 - 17:55 colhido MOTOR-LE-O-TURNO laco_n1e/r.rc (17:53 rc=0): DECIDIDO PELA LEI L-085, L-123 e LEI-AKITA 9: redesenhar | contestavel. O fechamento autorizado so se materializa depois que os pares seguintes foram julgados; _vespera nao ganha excecao. O dinheiro se prova por DIFF de frota nas comps 10, 11 e 12, sem aumento residual de HE paga sem decisao. 0 perguntas de lei.
 - 17:55 colhido MOTOR-LE-O-TURNO selos_n1e/r.rc (17:50 rc=0): selos de host verdes na n1e.
@@ -13411,6 +13416,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 19:20:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0a61f8d5ec (880 car., na trilha privada)
+
+**18/12 19:19:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9ed1ed1618 (835 car., na trilha privada)
 
 **18/12 19:01:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a43626648b (673 car., na trilha privada)
 
