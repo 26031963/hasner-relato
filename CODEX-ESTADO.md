@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:59** · publicado em **18/12/2026 13:59** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:04** · publicado em **18/12/2026 14:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:04 · sessao 6c8d79f03583 · FERIADO-BOTAO-FAIXA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: certificar interação no feriado sem ação | onde: app/colaboradores/tests/test_feriado_botao_cortado.py:196
+
+## 1. Contrato do badge
+
+**Confirmado nos três caminhos de produção.** O serviço inicializa `badges`, acrescenta primeiro `Feriado` e depois os demais badges. O campo `feriado` usa exatamente a mesma condição de pertencimento. `app/colaboradores/services/calendario.py:795-806,864-865`
+
+- Ficha e aba Espelho do drawer — `app/colaboradores/views.py:2096,2116`.
+- Drawer de diagnóstico — `app/colaboradores/services/drawer.py:126,157`.
+- Relatório de furos — `app/relatorios/furos.py:184-188`.
+
+Não encontrei produtor divergente. Se o contrato fosse violado, a faixa exibiria o primeiro badge disponível, mesmo sendo outro rótulo. Com a lista vazia, desapareceria. `app/templates/colaboradores/partials/_calendario_grade.html:99-104,164-166`
+
+## 2. Fita e furos
+
+**Identidade confirmada por inspeção do diff.** Fora do layout mês, as novas condicionais produzem os mesmos elementos, estilos e espaços literais da base. A comparação byte a byte por execução permanece [nao verificado]. `app/templates/colaboradores/partials/_calendario_grade.html:69,97-105,164-166`
+
+O selo `UiGradeCalendarioTest` lê diretamente o texto do parcial. As verificações de quantidade de clamps e do `title` continuam satisfeitas pelo laço original. A nova faixa tem cobertura própria no teste de renderização. `app/colaboradores/tests/test_ui_grade_calendario.py:68-76,112-116` e `app/colaboradores/tests/test_feriado_botao_cortado.py:111-118`
+
+## 3. Foco, popovers e corte
+
+- A região sem ação recebe `tabindex="0"` e rolagem vertical. As marcações e seus gatilhos continuam presentes. `app/templates/colaboradores/partials/_calendario_grade.html:105,136-148`
+- O componente de popover continua transferindo o painel para o `body`, posicionando-o pela geometria do gatilho e devolvendo o foco ao fechar. A interação efetiva no feriado sem ação permanece [nao verificado]. `app/static/js/popover-acao.js:110-168`
+- O único rótulo produzido atualmente é `Feriado`. Um rótulo hipotético suficientemente longo poderia consumir a altura disponível e cortar a faixa ou reduzir a região rolável a zero, pois a faixa tem `flex:none`, quebra livre e nenhum limite de altura. `app/colaboradores/services/calendario.py:797` e `app/templates/colaboradores/partials/_calendario_grade.html:69,102-105`
+
+## 4. Testes e RED [nao verificado]
+
+Os testes usam o parcial real via `render_to_string`. A geometria usa Chromium, CSS do projeto, datas fixas e falha na ausência do navegador. `app/colaboradores/tests/test_feriado_botao_cortado.py:14-17,99-103,225-244`
+
+O RED estrutural morde pela posição da faixa e pela existência da região rolável. O geométrico mede a faixa dentro da célula, acima da região e a possibilidade de atingir o botão antes e depois da rolagem. `app/colaboradores/tests/test_feriado_botao_cortado.py:203-214,37-57`
+
+O anexo registra 103 testes verdes na candidata e sete falhas sem a cura, distribuídas pelos dois testes esperados. A linha exata de cada falha e a morte isolada dos dois mutantes permanecem [nao verificado]. `x_9_red.txt:1-9` [nao verificado]
+
+Nenhuma asserção antiga foi retirada ou afrouxada no diff fornecido. `app/colaboradores/tests/test_feriado_botao_cortado.py:120-194`
+
+## BLOQUEIO — 0
+
+Nenhum bloqueio demonstrado pelo código e pelos anexos examinados.
+
+## FILA — 1
+
+Certificar foco, rolagem até as batidas e abertura do menu no feriado sem ação. O teste novo cobre sua estrutura, mas a sonda geométrica usa a ação oferecida e o smoke anterior exige essa oferta. `app/colaboradores/tests/test_feriado_botao_cortado.py:196-232` e `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:629-637`
+
+**Limite da verificação:** hash e base Git [nao verificado]. A leitura foi realizada na cópia fornecida e nos anexos.
 
 ## 18/12 13:59 · sessao f1bb17fe6320 · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -1238,28 +1284,4 @@ Se precisar alterar esses selos, a parte dependente deve esperar e puxar a PETRE
 
 perguntas de lei: 0
 
-## 18/12 13:19 · sessao a8e25d9df8a5 · CDV-D2-ROTULO-MENSAGERIA · sonda · origem=Code
-
-RESUMO: achado | proximo: saida simples | onde: mensageria/nucleo/ferramentas.py:1250
-
-**A. Alcance medido**
-
-| Competência | Colabs | Empresas afetadas | Motivos crus |
-|---|---:|---:|---|
-| 10/2026 | 1 | 1 de 4 | `ferias_com_batida` (1) |
-| 11/2026 | 4 | 2 a 3 de 4 | `codigo_dominio_invalido` (3), `ferias_com_batida` (1) |
-| 12/2026 | 0 | 0 medidas | Nenhum medido |
-
-Dado fornecido, com cruzamento em `mensageria/nucleo/ferramentas.py:1198` e `app/folha/views.py:16`. Sobreposição de empresas em novembro [nao verificado].
-
-**B.** A chave crua chega ao modelo (`ferramentas.py:1250`, `copiloto.py:379`). O prompt pede linguagem natural (`copiloto.py:295`), mas a guarda não contém essas chaves (`ia.py:24`). A interface exibe a resposta recebida (`app/templates/core/_copiloto.html:187`). Vazamento efetivo ao usuário [nao verificado].
-
-**C.** Não passa na ENTRADA-DE-OBRA (`CLAUDE.md:233-238`).
-
-- Já faz? A fonte possui ambos os rótulos corretos (`app/folha/views.py:19,25`).
-- Quanto afeta? Cinco ocorrências mensais, abaixo de dez colabs. Dias [nao verificado]. Dinheiro errado exportado [nao verificado].
-- Cabe na origem? Sim, o rótulo já está disponível em `app/folha/retrato_folha.py:78`.
-
-**D.** Não abre obra. Saída simples: lista ao DP, conforme `CLAUDE.md:235-238`.
-
-_4240 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4241 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
