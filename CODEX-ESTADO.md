@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:30** · publicado em **18/12/2026 14:30** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:32** · publicado em **18/12/2026 14:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:32 · sessao 3f5583972020 · - · - · origem=Ronald (tmux)
+
+**c65: defeito preexistente na main.** A cura restabeleceu a precedência correta no mapa de papéis, mas o leitor que reconstrói o período pela ata continua podendo atribuí-lo à ata calada pela L-084 (`app/ponto/turnos.py:1711`; `app/ponto/motor_calculo_v2.py:677,750`).
+
+- 15/11 declara 23h–10h, distâncias 300/120 min. 16/11 declara 00h–12h, distâncias 240/240 min. Ambas reconhecem 04h e 08h, gravadas S/S (`app/ponto/tests/test_intervalo_pre_assinalado.py:1170–1190`). Só a primeira publica E/S. A segunda sai antes da disputa, logo `atas_recusadas` fica vazio (`app/ponto/turnos.py:1711–1723,1812–1819`).
+- O mapa inicial de `_dia_do_turno` está vazio, pois só contém E gravadas (`app/ponto/motor_calculo_v2.py:978–994`). O pareamento alimentado pela ata abre 04h e fecha 08h (`app/ponto/turnos.py:1390,1428,1497`), atribuindo 15/11 pelo envelope da véspera, cujo fim é 16/11 às 14h (`app/ponto/turnos.py:78–88,234–237,308–314,1290–1292`). A cura insere esse dia no mapa em `app/ponto/motor_calculo_v2.py:590`.
+- `_periodos_pelo_marco` percorre somente datas civis das batidas, portanto 16/11 (`app/ponto/motor_calculo_v2.py:639`). Sua consulta passa as recusas por colisão, deixando a segunda ata apta (`app/ponto/motor_calculo_v2.py:677`; `app/ponto/juiz_batida.py:415–419`). Em **`app/ponto/motor_calculo_v2.py:750`** muda a data para 16/11. Na main, pelo lado removido do x_5, o mapa inicial permanecia vazio e a atribuição recaía igualmente na data civil em `app/ponto/motor_calculo_v2.py:2866`.
+- O vínculo primeiro, passado ao motor, lê a célula do colaborador na data solicitada, inclusive a célula criada pelo segundo vínculo (`app/escala/models.py:1235–1243,1268–1282`). Os limites da chamada incluem ambos os dias (`app/ponto/tests/test_intervalo_pre_assinalado.py:983–985,1191`). A regra exclui somente jornadas fora desses limites (`app/ponto/motor_calculo_v2.py:2921–2924`).
+- A L-084 rejeita a resposta da segunda ata sobre aquele horário e conserva o trabalhado. A L-085 atribui a jornada ao dia do plantão reconhecido. A L-132 protege o segundo par após troca de vínculo, quando existe jornada anterior, caso ausente nesta fixture (`app/docs/LEIS.md:118–119,155`; `app/ponto/motor_calculo_v2.py:2869–2903`). Esperado pela regra: 15/11, 240 minutos.
+
+Correção proposta: transportar o dia proprietário dos minutos efetivamente publicados em `_PapeisDaAta`, do sítio `out.update(_reiv)` (`app/ponto/turnos.py:1559,1819`) pelo resultado do pareamento (`app/ponto/turnos.py:47–50,1511`) até `_periodos_pelo_marco` (`app/ponto/motor_calculo_v2.py:592,595`). Antes da substituição de período, impedir a ata de tomar minuto reivindicado por outra data. A alteração permite a D16, cuja segunda ata é a verdadeira proprietária. O conjunto de recusas por colisão permanece com seu significado atual porque seus leitores inclusive descartam períodos do pareamento (`app/ponto/adaptador_motor.py:54–78`; `app/ponto/juiz_batida.py:273,415`).
+
+RED existente: c65 em `app/ponto/tests/test_intervalo_pre_assinalado.py:1193`, com controles de duas atas aceitas e D16 em `:1129,1523`. Demais consumidores do mapa em `app/ponto/services/fechamento.py:404`, `app/ponto/turnos.py:1904,2303`, `app/ponto/motor_calculo_v2.py:552`. Aplicação e execução [nao verificado].
+
+## 18/12 14:31 · sessao 794f7dc3f088 · - · - · origem=Ronald (tmux)
+
+**D16 tem erro de chave no teste.** `papel_por_minuto_da_ata` publica datetimes locais sem fuso, truncados ao minuto. A fixture entrega timestamps com fuso. (`app/ponto/turnos.py:1616-1617,1655-1658`; `app/ponto/tests/test_intervalo_pre_assinalado.py:17-18,941-948`; `app/ponto/motor_calculo_v2.py:73-79`).
+
+```diff
+diff --git a/app/ponto/tests/test_intervalo_pre_assinalado.py b/app/ponto/tests/test_intervalo_pre_assinalado.py
+--- a/app/ponto/tests/test_intervalo_pre_assinalado.py
++++ b/app/ponto/tests/test_intervalo_pre_assinalado.py
+@@ -1548,7 +1548,9 @@
+         # D-1: |04-23|=300 e |08-11:30|=210. D: |04-03|=60 e 0.
+         papeis = papel_por_minuto_da_ata(self.colab, vespera, DIA,
+                                        celulas={vespera: ata1, DIA: ata2}, batidas=lote)
+-        self.assertEqual({lote[0].timestamp: 'E', lote[1].timestamp: 'S'}, papeis)
++        self.assertEqual({
++            localizar(b.timestamp).replace(tzinfo=None, second=0, microsecond=0): papel
++            for b, papel in zip(lote, ('E', 'S'))}, papeis)
+         self.assertEqual(set(), papeis.atas_recusadas)
+         motor = self.motor(segundo)
+         # 240 minutos fechados, duração declarada de 60, sem batida de pausa:
+```
+
+As demais asserções se sustentam pela leitura.
+
+- A primeira ata sai por L-084 (300 e 210). A segunda passa (60 e 0). Publica E/S sem colisão. `app/ponto/turnos.py:1711-1714,1742-1751,1812-1819`.
+- A ata de 16/11 recupera os instantes originais, publica o dia da entrada gravada S e registra o par integral aceito. `app/ponto/motor_calculo_v2.py:663-706,721-760`.
+- O período único pertence a 16/11, dentro dos limites da chamada. `app/ponto/motor_calculo_v2.py:2862-2873,2926-2929,3065-3069,3301`.
+- Com janela desligada, são 240 minutos brutos. Até 240 minutos sem pausa batida e com intervalo por duração, devido, desconto e indenização são zero. `app/ponto/tests/test_intervalo_pre_assinalado.py:915-918,1535-1537`; `app/ponto/motor_calculo_v2.py:1556-1557,2182-2186,2203-2214,3335-3351`.
+- O previsto é 300 minutos pelos marcos sem pausa posicionada. HE zero. `app/escala/utils.py:2421-2435,2452-2481`; `app/ponto/motor_calculo_v2.py:3401-3420`.
+- A lista CxR reinicia vazia. A pergunta do dia resulta falsa, a janela fica desativada e a pontualidade compara 60/0, conservando a lista vazia. `app/ponto/motor_calculo_v2.py:2719,1686-1694,2483-2488,2652,2414-2444,3303`.
+
+Execução pós-correção [nao verificado].
+
+## 18/12 14:31 · sessao cf693d22d3a9 · ORFAS-VOLTOU · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a classificação das respostas e explicitar o dono do residual | onde: app/chamados/juizes.py:1783
+
+**A. Conferência**
+
+- BACKLOG.md:2247 identifica corretamente a obra. O universo da sonda corresponde ao vigia, inclusive à ausência de predicado seco para o reate. `app/chamados/reconciliador.py:1842–1863`
+- Os 44 foram corretamente ressalvados por x_2. A função devolve vazio para pai inexistente, resolvido ou fechado. `app/chamados/services/disputa_emissao.py:2223–2228`
+- **Divergência restante:** x_2 chama de respondidas as 353 perguntas agrupadas pelo instante. L-130 exige também texto não vazio. `app/docs/LEIS.md:153`, `app/chamados/juizes.py:1783–1792`
+- Todos os números, horários e IDs de produção estão [nao verificado]. Isso não impede a reabertura, mas impede certificar a classificação do passivo.
+
+**B. Escopo**
+
+F1–F4 cabem no aval, preservadas as conversas legítimas, as portas existentes e a validação humana. A brecha do nascimento está confirmada. `app/chamados/tests/test_b2_data_conversa.py:14–24`, `app/chamados/services/disputa_emissao.py:466–501`
+
+O PROXIMO.md continua sendo entrega obrigatória pelo aval. O contrato_f1 está [nao verificado].
+
+**C. Lei viva**
+
+F3 precisa respeitar L-099 e L-129. CADASTRO e BATIDA vão ao admin, ESTRUTURA pertence ao sistema e resposta exigível e alcançável pertence ao colaborador. A entrega indiscriminada do residual contrariaria essas leis. `app/docs/LEIS.md:124,151`
+
+O fecho conjunto deve preservar C7, a batida de chão e o histórico protegido. `app/chamados/models.py:2137–2146`, `app/docs/LEIS.md:78,94`
+
+**D. PRONTO verificável**
+
+- RED do nascimento, incluindo destino ausente ou ambíguo e preservação da ação exigível. `app/chamados/tests/test_emissao_reata_orfa.py:51–109`
+- Quatro respostas alcançáveis pela tela e pelo POST existente. `app/chamados/views.py:516–535`
+- Ausência de novos nascimentos órfãos e queda do mesmo contador do vigia. `app/chamados/management/commands/reconciliar_chamados.py:113–114`
+- DIFF financeiro antes do pouso, preservadas as guardas de exportação. `app/ponto/services/diff_frota.py:45–85`, `app/docs/LEIS.md:144,159–160`
+
+Execução e resultados dos testes [nao verificado]. [nao verificado]
+
+**perguntas de lei: 0**
 
 ## 18/12 14:30 · sessao df6b8100ce2d · BO-ROTULO-TERCEIRO-VOCABULARIO · leitura · origem=Code
 
@@ -1135,561 +1215,4 @@ A presença dos dois dias relatados na lista em produção permanece [nao verifi
 - **Contexto de navegação existente.** `next_para` monta querystring e envelope de retorno. `destino_volta` valida e resolve a volta. Os parâmetros diretos são `empresa`, `mes`, `ano`, enquanto `empresa_id` aparece no contexto interno de Fechamento. (`app/core/templatetags/nav_extras.py:91-105`, `app/core/respostas.py:76-114`, `app/ponto/views.py:1122-1133,1203-1212`).
 - **Duas cascas.** As telas estão no URLConf de saas_ui e no correspondente CI. saas_core registra apenas health e API própria. (`app/config/urls.py:29,34`, `app/config/urls_ci.py:10,15`, `app/config/urls_core.py:4-7`, `app/core/tests/test_rota_pede_sessao.py:50-57`).
 
-## 18/12 14:24 · sessao 3451cf95b791 · - · - · origem=Ronald (tmux)
-
-A navegação pertence à **UI-SETAS-CLASSE**. A fatia f2 inclui expressamente Fechamento e Retrato, com registros de correções posteriores em `fechamento.html` e `test_volta_do_fechamento.py`. (`app/docs/BACKLOG.md:3380`, `app/docs/RELATO.md:8400-8411`, `app/docs/RELATO.md:9637-9640`).
-
-A redução de escopo da obra retirou deliberadamente o preenchimento de Folha e Exportar via URL. Os testes atuais cristalizam esse comportamento, inclusive o retorno sem seleção. (`app/docs/RELATO.md:8953`, `app/folha/tests/test_volta_do_fechamento.py:125-146`, `app/core/tests/test_setas_voltar_origem.py:207-235`).
-
-O Wizard trata do alcance da correção de fase do vínculo, da data proposta e do piso permitido. (`app/docs/BACKLOG.md:1278`, `app/colaboradores/views_fase.py:69-115`, `app/escala/services/fase_na_tela.py:125-166`, `app/colaboradores/services/vinculo.py:64-102`, `app/templates/colaboradores/partials/_fase_12x36.html:51-52`). A lista integral dos arquivos alterados por commit permanece [nao verificado].
-
-**Contrato RED proposto**
-
-- Validar o trio `empresa`, `mes`, `ano` recebido por GET e refletir a seleção em ambos os templates, na prévia e no POST explícito de exportação. (`app/folha/views.py:88-102`, `app/folha/views.py:458-478`, `app/templates/folha/index.html:76-125`, `app/templates/folha/exportar.html:20-56`).
-- Aproveitar `next_para`, `envelope_volta` e `destino_volta` para transportar o trio efetivamente escolhido nos dois sentidos. (`app/core/templatetags/nav_extras.py:60-108`, `app/core/respostas.py:80-115`).
-- Cobrir acesso direto sem seleção, troca de empresa, troca de competência, virada de ano, todas as empresas, retorno via HTMX, empresa inexistente/inativa/diagnóstica, parâmetros malformados e acesso a outra empresa. `empresas_visiveis()` filtra visibilidade cadastral e `tem_acao()` determina a autorização global da ação. O escopo individual já possui leitores próprios. (`app/colaboradores/queries.py:78-87`, `app/colaboradores/mixins.py:239-265`, `app/colaboradores/mixins.py:322-331`).
-- Atualizar os testes que exigem o descarte da seleção e conservar os testes das duas setas de competência, inclusive sem empresa. (`app/folha/tests/test_volta_do_fechamento.py:125-146`, `app/folha/tests/test_volta_do_fechamento.py:195-288`, `app/core/tests/test_setas_voltar_origem.py:149-235`).
-- Exercitar a navegação na `saas_ui` e seu equivalente CI. A `saas_core` possui URLConf de API e health, cuja segregação deve ser testada. (`Caddyfile:8-10`, `app/config/urls.py:29-34`, `app/config/urls_ci.py:10-15`, `app/config/urls_core.py:4-7`, `app/core/tests/test_rota_pede_sessao.py:95-96`).
-
-## 18/12 14:23 · sessao e65f7d2a1224 · O317 · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: medir gravacoes sobreviventes e divergencia financeira na sombra | onde: app/docs/CORTES.md:706
-
-## A. Histórico gravado — somente leitura
-
-A quantidade de pessoas que receberam múltiplas lavras mensais pelo mesmo ato e tiveram resultados diferentes está **[nao verificado]**.
-
-| Registro | Evidência disponível |
-|---|---|
-| `FechamentoMensal` | Uma linha por colaborador e competência, sobrescrita pelo escritor. `app/ponto/models.py:490-493`, `app/ponto/services/fechamento.py:1612-1668` |
-| `DiaPago` | Substituição das linhas anteriores da mesma versão. `app/ponto/services/dia_pago.py:394-395` |
-| `EventoCelula` | Evento da célula e eventual baixa financeira, inclusive por cobertura ou veto. `app/ponto/portas/celula.py:1514-1553` |
-| `derivado_em` | Carimbo da última derivação, sujeito a invalidação. `app/ponto/services/fechamento.py:1656,2294-2300` |
-| `LogAuditoria` | A REGEN conserva os valores anteriores e posteriores à porta. A multiplicidade de lavras internas permanece [nao verificado]. `app/ponto/portas/regen_exportada.py:313-326` |
-
-Nenhum desses registros examinados individualmente permite reconstruir a sequência completa de lavras mensais vinculada ao mesmo ato. A existência de outra fonte histórica suficiente está [nao verificado].
-
-O bloco mede a cobertura do gravado e o movimento comprovado pela auditoria REGEN. Universo de 10, 11 e 12/2026, unidade pessoa-competência e custo de zero passagens pelo motor. Execução [nao verificado].
-
-```python
-from collections import Counter
-from django.db import connection, transaction
-from ponto.models import FechamentoMensal
-from core.models import LogAuditoria
-
-MESES = (10, 11, 12)
-assert not connection.in_atomic_block
-
-with transaction.atomic():
-    with connection.cursor() as cur:
-        cur.execute("SET TRANSACTION READ ONLY")
-
-    mensais = Counter()
-    derivados = Counter()
-    pessoas = set()
-
-    for cid, mes, carimbo in (
-        FechamentoMensal.objects
-        .filter(ano=2026, mes__in=MESES)
-        .order_by()
-        .values_list("colaborador_id", "mes", "derivado_em")
-        .iterator()
-    ):
-        pessoas.add(cid)
-        mensais[mes] += 1
-        derivados[mes] += int(carimbo is not None)
-
-    movimentos = set()
-    for cid, antes, depois in (
-        LogAuditoria.objects
-        .filter(acao="regen_em_exportada", modelo="FechamentoMensal")
-        .order_by()
-        .values_list("objeto_id", "valor_antes", "valor_depois")
-        .iterator()
-    ):
-        a = (antes or {}).get("campos")
-        d = (depois or {}).get("campos")
-        if not isinstance(a, dict) or not isinstance(d, dict):
-            continue
-        if d.get("ano") != 2026 or d.get("mes") not in MESES:
-            continue
-        if any(a[k] != d[k] for k in a.keys() & d.keys()
-               if k not in ("mes", "ano")):
-            movimentos.add((cid, d["mes"]))
-
-    for mes in MESES:
-        print(2026, mes, "pares_gravados", mensais[mes],
-              "derivados", derivados[mes],
-              "pares_movimento_regen",
-              sum(m == mes for _, m in movimentos))
-        print(2026, mes, "lavras_repetidas_mesmo_ato",
-              "[nao verificado]",
-              "gravados_divergentes", "[nao verificado]")
-
-    print("pessoas_gravadas", len(pessoas))
-    print("pares_gravados", sum(mensais.values()))
-    print("motor", 0)
-```
-
-## B. Impacto pela função real — sombra com rollback
-
-A medida proposta compara três resultados financeiros.
-
-- Primeira lavra sobrevivente da cadeia da main.
-- Gravado final da main, depois de todos os callbacks e pedidos financeiros nascidos no caso.
-- Gravado final da candidata O317.
-
-Essa comparação permite medir também o efeito de conservar somente a primeira lavra. O R36/R37 demonstra uma situação em que a ata muda entre os efeitos e exige nova lavra. `app/chamados/tests/test_o317_b1_lavra_unica.py:1226-1255`.
-
-**Universo do ensaio**
-
-- Caso 1 — censo dos pares admitidos pelo DRY do passivo em competência aberta, aplicados pela porta real. `app/chamados/services/passivo_validado.py:316-447`.
-- Caso 2 — julgamento real de cada célula existente até o dia do ensaio, dentro das janelas oficiais do universo do escritor. `app/ponto/services/cartorio.py:2397-2460`, `app/ponto/services/fechamento.py:505,2219`.
-- Caso 3 — reprodução da composição de efeitos do R36/R37 nas células existentes com `batida_sem_par` na ata. `app/chamados/tests/test_o317_b1_lavra_unica.py:1226-1255`.
-
-Exclusões propostas: competências trancadas, empresas barradas pela GUARDA, células futuras, pedidos anteriores ao caso e processamento posterior da etapa de chamados do outbox. A incidência histórica dos casos 2 e 3 permanece [nao verificado].
-
-**Como rodar:** o mesmo bloco na main real, seguido da candidata, sobre restaurações equivalentes da sombra. Na segunda execução, fornecer a linha JSON produzida pela primeira. A equivalência das restaurações e a disponibilidade da main estão [nao verificado].
-
-O uso das duas árvores é necessário porque desabilitar apenas a fotografia na candidata preservaria as alterações do despacho tardio e da baixa durável. `app/ponto/portas/celula.py:1545-1553`, `app/chamados/reconciliador.py:1652-1663`.
-
-```python
-import inspect
-import json
-import logging
-import io
-import re
-import time
-import traceback
-
-from collections import Counter, defaultdict
-from contextlib import ExitStack, contextmanager, redirect_stdout, redirect_stderr
-from datetime import datetime
-from decimal import Decimal
-from functools import wraps
-from unittest.mock import patch
-
-from django.contrib.auth import get_user_model
-from django.db import connection, transaction
-from django.db.models import Max
-from django.utils import timezone
-from freezegun import freeze_time
-
-from colaboradores.models import Colaborador
-from escala.models import CelulaDia, EventoCelula
-from chamados.models import PerguntaDisputa
-from chamados import reconciliador
-from chamados.services import passivo_validado as pv
-from folha.export import competencia_entregue
-from ponto.janelas import janela_fechamento
-from ponto.models import FechamentoMensal
-from ponto.services import fechamento as fe, cartorio as ca, dia_pago as dp
-from ponto.motor_calculo_v2 import MotorBase, MotorComercial, MotorTurnoPartido
-from ponto.portas.regen_exportada import valores_do_gravado
-from ponto.management.commands.aplicar_09_corte_b import CAMPOS
-
-with connection.cursor() as cur:
-    cur.execute("SELECT current_database()")
-    assert cur.fetchone()[0] == "sombra"
-assert connection.settings_dict["HOST"] == "sombra_db"
-assert not connection.in_atomic_block
-assert not connection.run_on_commit
-
-MESES = (10, 11, 12)
-RUBRICAS = tuple(k for k in CAMPOS if
-                 k.startswith(("horas_", "minutos_")) or
-                 k == "saldo_banco_horas")
-NOVA = "ato" in inspect.signature(
-    fe.recalcular_fechamento_mes).parameters
-
-BASE = json.loads(input("JSON MAIN: ")) if NOVA else None
-AGORA = datetime.fromisoformat(BASE["agora"]) if BASE else timezone.now()
-HOJE = timezone.localdate(AGORA)
-
-autor = get_user_model().objects.filter(
-    is_active=True, is_staff=True, is_superuser=True
-).order_by("pk").first()
-assert autor is not None
-
-def foto(cid, mes, ano):
-    v = valores_do_gravado(cid, mes, ano)
-    if v is None:
-        return None
-    return [
-        None if v[k] is None else str(
-            Decimal(str(v[k])) *
-            (1 if k.startswith("minutos_") else 60)
-        )
-        for k in RUBRICAS
-    ]
-
-class ErroCaso(RuntimeError):
-    pass
-
-# Commit lógico por savepoint, dentro do rollback físico. [nao verificado]
-@contextmanager
-def sombra(erros, cont):
-    conn = connection
-    root = transaction.atomic()
-    Atomic = transaction.Atomic
-    enter_real, exit_real = Atomic.__enter__, Atomic.__exit__
-
-    def proibido(*args, **kwargs):
-        raise ErroCaso("fronteira fisica")
-
-    def drenar():
-        fila, conn.run_on_commit = conn.run_on_commit, []
-        # A fila mantém vivos os registros referenciados pela sentinela.
-        while fila:
-            _, cb, robust = fila.pop(0)
-            cont["callbacks"] += 1
-            cont[type(cb).__name__] += 1
-            if cont["callbacks"] > 5000:
-                raise ErroCaso("teto callbacks")
-            try:
-                cb()
-            except Exception as exc:
-                erros.append(["callback", type(cb).__name__,
-                             type(exc).__name__])
-                if not robust:
-                    raise
-
-    def entrar(obj):
-        externa = not conn.in_atomic_block
-        if not externa:
-            return enter_real(obj)
-        conn.in_atomic_block = True
-        savepoint = obj.savepoint
-        obj.savepoint = True
-        try:
-            return enter_real(obj)
-        finally:
-            obj.savepoint = savepoint
-
-    def sair(obj, *exc):
-        externa = len(conn.atomic_blocks) == 2
-        resultado = exit_real(obj, *exc)
-        if externa:
-            if conn.needs_rollback:
-                raise ErroCaso("rollback logico pendente")
-            conn.in_atomic_block = False
-            drenar()
-        return resultado
-
-    with root:
-        root._from_testcase = True
-        try:
-            with ExitStack() as stack:
-                stack.enter_context(patch.object(Atomic, "__enter__", entrar))
-                stack.enter_context(patch.object(Atomic, "__exit__", sair))
-                stack.enter_context(patch.object(
-                    conn, "get_autocommit", lambda: not conn.in_atomic_block))
-                for metodo in ("commit", "rollback", "set_autocommit", "close"): [nao verificado]
-                    stack.enter_context(patch.object(conn, metodo, proibido))
-
-                conn.in_atomic_block = False
-                yield
-                assert conn.atomic_blocks == [root]
-                assert not conn.run_on_commit
-        finally:
-            conn.in_atomic_block = True
-            transaction.set_rollback(True)
-
-# Censo das portas.
-pares = {}
-exclusoes = Counter()
-casos = []
-
-with freeze_time(AGORA):
-    for mes in MESES:
-        for c in fe.universo_da_competencia(mes, 2026).select_related(
-                "empresa").order_by("pk"):
-            if fe.competencia_trancada(c.empresa_id, mes, 2026):
-                exclusoes[(mes, "trancada")] += 1
-                continue
-            if fe.empresas_com_competencia_guardada(
-                    mes, 2026, empresa_id=c.empresa_id):
-                exclusoes[(mes, "guardada")] += 1
-                continue
-
-            exp = int(bool(competencia_entregue(c.empresa_id, mes, 2026)))
-            pares[(c.pk, mes, 2026)] = exp
-            ini, fim = janela_fechamento(mes, 2026, c.empresa)
-
-            for pk, dia, ata in CelulaDia.objects.filter(
-                    colaborador_id=c.pk, data__range=(ini, min(fim, HOJE))
-            ).order_by("pk").values_list("pk", "data", "ata"):
-                casos.append((2, c.pk, mes, 2026, pk, exp))
-                if (ata or {}).get("batida_sem_par"):
-                    casos.append((3, c.pk, mes, 2026, pk, exp))
-
-    # O DRY tem warning de resumo normal.
-    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
-        dry = pv.reparar(
-            apply=False, hoje=HOJE,
-            competencias={(m, 2026) for m in MESES})
-
-    for l in dry["competencias"]:
-        chave = (l["colab_id"], l["mes"], l["ano"])
-        if chave in pares and pares[chave] == 0 and not l["exportada"]:
-            casos.append((1, *chave, 0, 0))
-
-casos = sorted(set(casos))
-print("universo", len(pares), "casos", len(casos))
-print("exclusoes", sorted((m, t, n)
-                          for (m, t), n in exclusoes.items()))
-print("dry_erros", len(dry["erros"]))
-
-ATUALIZACOES = FechamentoMensal._meta.db_table.lower()
-update_real = re.compile(r'"id"\s*=\s*%s', re.I)
-
-def executar(caso):
-    tipo, cid, mes, ano, celpk, exp = caso
-    alvo = (cid, mes, ano)
-    erros, journal, marcas = [], [], {}
-    cont = Counter()
-    log_original = logging.Logger.handle
-    lavrar_real = dp.lavrar
-    profundidade_motor = 0
-
-    # Toda gravação observada entra no journal.
-    # ROLLBACK TO SAVEPOINT retira as gravações revertidas.
-    def sqlspy(execute, sql, params, many, ctx):
-        resultado = execute(sql, params, many, ctx)
-        s = sql.strip()
-        u = s.upper()
-
-        if u.startswith("SAVEPOINT "):
-            marcas[s.split()[-1]] = len(journal)
-        elif u.startswith("ROLLBACK TO SAVEPOINT "):
-            sid = s.split()[-1]
-            del journal[marcas[sid]:]
-        elif u.startswith("RELEASE SAVEPOINT "):
-            marcas.pop(s.split()[-1], None)
-
-        elif (u.startswith("UPDATE ") and
-              ATUALIZACOES in s.lower().split(" SET ")[0] and
-              '"horas_trabalhadas"' in s and '"derivado_em"' in s):
-            n = ctx["cursor"].rowcount
-            if n != 1 or many:
-                raise ErroCaso("rowcount mensal")
-
-            pos = u.index(" WHERE ")
-            match = update_real.search(s, pos)
-            if match is None:
-                raise ErroCaso("identidade mensal")
-            pk = params[s[:match.end()].count("%s") - 1]
-            chave = FechamentoMensal.objects.filter(pk=pk).values_list(
-                "colaborador_id", "mes", "ano").get()
-            journal.append(("mensal", chave, foto(*chave)))
-        return resultado
-
-    def diaria(c, m, a, *args, **kwargs):
-        n = lavrar_real(c, m, a, *args, **kwargs)
-        if not isinstance(n, int) or n <= 0:
-            raise ErroCaso("diaria sem escrita")
-        journal.append(("diaria", (c.pk, m, a),
-                        kwargs.get("versao", "motor"), n))
-        return n
-
-    # Motor conta custo computacional, nunca lavras.
-    def observar_motor(original):
-        @wraps(original)
-        def rodar(*args, **kwargs):
-            nonlocal profundidade_motor
-            externa = profundidade_motor == 0
-            profundidade_motor += 1
-            try:
-                if externa:
-                    cont["motor_passagens"] += 1
-                return original(*args, **kwargs)
-            finally:
-                profundidade_motor -= 1
-        return rodar
-
-    # Registra localização e nível, sem formatar mensagens do sistema.
-    def log_seguro(logger, registro):
-        if registro.levelno < logging.WARNING:
-            return
-        if (registro.name == pv.__name__ and
-                str(registro.msg).startswith("O317 passivo:")):
-            return
-        erros.append(["log", registro.name,
-                      registro.lineno, registro.levelno])
-
-    # Saídas externas substituídas por respostas locais.
-    def transporte_bloqueado(*args, **kwargs):
-        erros.append(["transporte", 1])
-        raise ErroCaso("transporte externo")
-
-    resultado = None
-    inicio = time.perf_counter()
-
-    try:
-        with freeze_time(AGORA), ExitStack() as stack:
-            stack.enter_context(redirect_stdout(io.StringIO()))
-            stack.enter_context(redirect_stderr(io.StringIO()))
-            stack.enter_context(patch.object(
-                logging.Logger, "handle", log_seguro))
-            stack.enter_context(patch(
-                "pywebpush.webpush", return_value=None))
-            stack.enter_context(patch(
-                "chamados.fcm_utils.push_fcm", [nao verificado]
-                return_value={"ok": True, "motivo": "sombra",
-                              "token_invalido": False}))
-            stack.enter_context(patch(
-                "socket.socket.connect", transporte_bloqueado))
-            stack.enter_context(patch(
-                "socket.socket.connect_ex", transporte_bloqueado))
-            stack.enter_context(patch.object(dp, "lavrar", diaria))
-
-            for cls in (MotorBase, MotorComercial, MotorTurnoPartido):
-                stack.enter_context(patch.object(
-                    cls, "calcular_mes", observar_motor(cls.calcular_mes)))
-
-            with sombra(erros, cont), connection.execute_wrapper(sqlspy):
-                c = Colaborador.objects.select_related("empresa").get(pk=cid)
-                antes = foto(*alvo)
-                ev0 = EventoCelula.objects.aggregate(pk=Max("pk"))["pk"] or 0
-
-                if tipo == 1:
-                    kw = {}
-                    if "agora" in inspect.signature(pv.reparar).parameters:
-                        kw["agora"] = AGORA
-                    r = pv.reparar(
-                        apply=True, user=autor, hoje=HOJE,
-                        empresas=[c.empresa],
-                        competencias={(mes, ano)},
-                        colaboradores=[cid], **kw)
-                    cont["plantadas"] = r["plantada"]
-                    cont["recusadas"] = sum(r["recusada"].values())
-                    if r["erros"]:
-                        erros.append(["passivo", len(r["erros"])])
-
-                else:
-                    cel = CelulaDia.objects.get(pk=celpk)
-                    if tipo == 2:
-                        ca.julgar_celula(
-                            c, cel.data, agora=AGORA, forcar=True)
-                    else:
-                        # Composição R36/R37 usando as portas reais.
-                        with transaction.atomic():
-                            PerguntaDisputa.trava_na_ordem(cid)
-                            kw = {}
-                            if NOVA:
-                                from ponto.services.efeito_mensal import (
-                                    contexto_da_lavra)
-                                kw["ato"] = contexto_da_lavra()
-                            fe.recalcular_fechamento_mes(
-                                mes, ano, colaborador_ids=[cid],
-                                propagar_falha=True, **kw)
-                            ca.julgar_celula(
-                                c, cel.data, agora=AGORA, forcar=True)
-                            fe.recalcular_por_evento(
-                                c, cel.data, motivo="O317 medida",
-                                serializar=True)
-
-                # Etapa financeira real dos pedidos nascidos neste ensaio.
-                vistos = set()
-                while True:
-                    pendentes = list(EventoCelula.objects.filter(
-                        pk__gt=ev0, pedido_recalculo__isnull=False,
-                        recalculado_em__isnull=True
-                    ).order_by("pk").values_list("pk", flat=True))
-                    if not pendentes:
-                        break
-                    for pk in pendentes:
-                        if pk in vistos or len(vistos) >= 500:
-                            raise ErroCaso("pedido sem baixa")
-                        vistos.add(pk)
-                        reconciliador._consumir_recalculo_da_regen(pk, AGORA)
-
-                # Escritas laterais exigem ampliação do caso.
-                if any(e[1] != alvo for e in journal):
-                    erros.append(["lavra_fora_do_par", 1])
-
-                mensais = [e[2] for e in journal
-                           if e[0] == "mensal" and e[1] == alvo]
-                for e in journal:
-                    if e[0] == "diaria":
-                        cont["lavras_" + e[2]] += 1
-                        cont["linhas_" + e[2]] += e[3]
-
-                cont["mensais"] = len(mensais)
-                final = foto(*alvo)
-
-                if mensais:
-                    if not cont["lavras_motor"]:
-                        erros.append(["mensal_sem_motor", 1])
-                    if final is None or any(v is None for v in final):
-                        erros.append(["grade_ou_mensal_incompleto", 1])
-
-                resultado = {
-                    "caso": list(caso),
-                    "antes": antes,
-                    "primeira": mensais[0] if mensais else None,
-                    "final": final,
-                    "cont": dict(cont),
-                }
-
-    except Exception as exc:
-        frame = traceback.extract_tb(exc.__traceback__)[-1]
-        erros.append(["exception", type(exc).__name__,
-                      frame
-
-[truncado em 20000 de 26205 caracteres]
-
-## 18/12 14:22 · sessao 519f1dd6a937 · O122-ETAPA-2 · leitura · origem=Code
-
-RESUMO: verde | proximo: validar em tela com Só em uso marcado | onde: app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:314
-
-### 1. Comportamento atual
-
-A rota `tipos/` chama `lista_tipos_escala`, que executa os seguintes passos. (`app/escala/urls.py:12`)
-
-- Carrega o catálogo completo de tipos de escala. (`app/escala/views.py:126-131`)
-- Obtém os vínculos de hoje pela função `vinculos_do_dia_carregado`, que delega a decisão a `vinculo_do_dia`. (`app/escala/views.py:166-168`, `app/escala/alimentacao.py:332-370`)
-- Recorta os colaboradores pelo posto do vínculo e agrupa-os por escala. (`app/escala/views.py:185-199`, `app/core/filtro.py:181-183`, `app/escala/views.py:237-243`)
-- Calcula `uso` por tipo e aplica o toggle na montagem da árvore. (`app/escala/views.py:277-278`, `app/escala/views.py:246-263`)
-
-| Estado | Resultado |
-|---|---|
-| Desmarcado | Catálogo completo, com tipos de uso zero exibidos com `opacity:.5`. (`app/escala/views.py:259-263`, `app/templates/escala/_tipos_resultado.html:4,30`) |
-| Marcado | Somente tipos com uso no recorte, preservando raízes que tenham descendentes em uso. (`app/escala/views.py:259-263`) |
-
-A página completa e a resposta HTMX consomem o mesmo contexto e o mesmo partial de resultados. (`app/escala/views.py:300-319,353`, `app/templates/escala/tipos_lista.html:85`)
-
-### 2. Contrato da obra
-
-- **BACKLOG:** “universo = vinculo HOJE pela juiza `vinculo_do_dia`” e “toggle 'so em uso'”. (`app/docs/BACKLOG.md:1916`)
-- **PROMPTS:** “escala com 0 apagada, toggle 'so em uso'”. (`app/docs/PROMPTS.md:1524`)
-- **CORTES:** determina o compartilhamento do componente de filtro universal. (`app/docs/CORTES.md:467`)
-
-**O comportamento relatado é compatível com o pedido.** A interpretação de “apagada” como visualmente atenuada está materializada no template e expressamente exigida pelo teste. O contrato textual deixa implícita a extensão do catálogo quando o toggle está desmarcado. (`app/docs/PROMPTS.md:1524`, `app/templates/escala/_tipos_resultado.html:4,30`, `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:324-332`)
-
-### 3. Contagens
-
-- **Pessoas por escala:** são do posto selecionado, considerando os demais filtros, em ambos os estados do toggle. (`app/escala/views.py:197-243,275-278`)
-- **Quantidade de filhos:** corresponde a todos os descendentes cadastrados daquela raiz. (`app/escala/views.py:258-261`)
-- **Contador geral do filtro:** apresenta o número de pessoas do recorte sobre o total da população carregada. (`app/escala/views.py:241,308`)
-
-A indicação ao usuário é indireta. O filtro mostra o posto selecionado, mas os contadores individuais têm apenas os textos “Pessoas nesta escala” ou “Ver pessoas nesta escala”, sem explicitar o alcance da contagem. (`app/templates/core/_filtro_campos.html:82-89`, `app/templates/escala/_tipos_resultado.html:18-22,39-43`)
-
-### 4. Teste existente [nao verificado]
-
-`test_so_em_uso_preserva_raiz_com_uso_proprio_ou_de_filha` fixa exatamente o cenário relatado. (`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:314-335`)
-
-Ele exige:
-
-- Desmarcado — raiz e filha de outro posto aparecem atenuadas. (`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:324-332`)
-- Marcado — desaparecem os tipos sem uso no recorte, preservando raízes com uso próprio ou de uma filha. (`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:324-329`)
-
-Outro teste exige igualdade das pessoas e contagens na página completa, no fragmento HTMX e no JSON. (`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:159-181`)
-
-### 5. Correção e RED
-
-Uma exigência de ocultar tipos de outros postos mesmo com o toggle desmarcado demandaria revisão do contrato e da expectativa expressa no teste existente. (`app/docs/PROMPTS.md:1524`, `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:324-332`)
-
-O resultado da execução dos testes e o comportamento efetivo em produção permanecem [nao verificado]. [nao verificado]
-
-_4278 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4281 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

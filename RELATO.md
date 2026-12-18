@@ -10343,6 +10343,14 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 14:03 MOTOR-LE-O-TURNO: decisao tecnica (PARADA 5) pelo contrato da fatia e pelo aval MOTOR-1N-ALCANCE-E-DOBRA-1812-1320: o limite de 26 h e os pos-passes ficam como na main, e o teste suplementar passa a afirmar isso; medido em prod, leitura: 0 de 40165 celulas de trabalho desde 01/09 com previsto acima de 22 h (sonda_23h/saida.txt)
 - 14:03 DESPACHO MOTOR-LE-O-TURNO: volta_n1 e recorte_n1 -> pista | verif_n1 -> Codex, so com os dois verdes
 - 14:09 colhido FERIADO-BOTAO-FAIXA inteira_c2/r.rc (14:06 rc=2): mutantes todos mortos, suite recusada pelo motivo escrito `pre-pouso`; relancada em inteira_c2b com `pouso`
+- 14:32 colhido ORFAS-VOLTOU-REABRE-1812-1410 r.rc (14:31 rc=0): aval vermelho, procede; respondida pede texto (L-130) e o residual sai pelo dono (L-099, L-129). colhido ORFAS-VOLTOU sonda_respondidas/r.rc (14:31 rc=0): com_instante=353 instante_sem_texto=84 respondida_L130=269 respondida_validada=4 total=4758 colabs=215. DESPACHO ORFAS-VOLTOU: reconferencia -> Codex
+- 14:32 colhido BO-ROTULO-TERCEIRO-VOCABULARIO fernando_item4/r.rc (14:30 rc=0): o aviso de cadastro entra depois do dono publicado (folha/retrato_folha.py:1057-1060)
+- 14:32 colhido BO-ROTULO-TERCEIRO-VOCABULARIO sonda_item4/r.rc (14:31 rc=0): comp 12 = 290 dias em 78 colabs com o aviso, 276 com o resumo no colaborador; comp 11 = 210 em 56. Caso do laudo: 13/12 espera validacao do admin, 16/12 espera resposta do colaborador
+- 14:32 colhido DIA-DA-BATIDA-JUIZ-UNICO sitios_civis/r.rc (14:29 rc=0): 12 sitios com saida que preserva o comportamento; trocar J por P ou E na catraca seria afrouxar, fica proibido
+- 14:30 colhido DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410 r.rc (14:28 rc=0): aval vermelho, procede; o mapa do motor tem derivacao propria (motor_calculo_v2.py:2663-2691), a F1 passa a perguntar a dia_das_batidas. DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: reconferencia -> Codex
+- 14:30 colhido CONFERENCIA-[nome]-1812-1420 r.rc (14:28 rc=0): aval vermelho so no item 4, procede; texto separa quem age (L-129) de quem corrige o cadastro (L-099). DESPACHO CONFERENCIA-[nome]-1812-1420: reconferencia -> Codex
+- 14:30 colhido UI-SETAS-CLASSE construtor_s12/r.rc (14:28 rc=2): nao abriu, aval ainda sem conferencia; volta a fila dela. A pasta construtor_f2 (17/12) foi sobrescrita por engano as 14:27; brief e lancador restaurados da transcricao, r.rc antigo perdido (resultado em r.md.rc)
+- 14:28 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_c72/r.rc (14:27 rc=1): controle com 2 falhas em 53, entao os 7 mutantes mortos ainda nao valem como prova; causa das 2 em leitura no controle_c72
 - 14:27 UI-SETAS-CLASSE: item 2 do Fernando e defeito nosso; o atalho manda empresa e competencia e a Folha as ignora (folha/views.py:87-100 e :458-475, conferido). Dona: esta obra. DESPACHO UI-SETAS-CLASSE: cura -> Codex construtor, atras da conferencia do aval
 - 14:26 colhido UI-SETAS-CLASSE fernando_item2/r.rc (14:25 rc=0)
 - 14:26 O317: sonda segunda_lavra na fila da sombra, atras da medida da INTERVALO
@@ -13100,6 +13108,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 14:31:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dd8cdd03ad (2375 car., na trilha privada)
 
 **18/12 14:21:44 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:478b40d6d1 (50 car., na trilha privada)
 
