@@ -10343,6 +10343,14 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 14:03 MOTOR-LE-O-TURNO: decisao tecnica (PARADA 5) pelo contrato da fatia e pelo aval MOTOR-1N-ALCANCE-E-DOBRA-1812-1320: o limite de 26 h e os pos-passes ficam como na main, e o teste suplementar passa a afirmar isso; medido em prod, leitura: 0 de 40165 celulas de trabalho desde 01/09 com previsto acima de 22 h (sonda_23h/saida.txt)
 - 14:03 DESPACHO MOTOR-LE-O-TURNO: volta_n1 e recorte_n1 -> pista | verif_n1 -> Codex, so com os dois verdes
 - 14:09 colhido FERIADO-BOTAO-FAIXA inteira_c2/r.rc (14:06 rc=2): mutantes todos mortos, suite recusada pelo motivo escrito `pre-pouso`; relancada em inteira_c2b com `pouso`
+- 14:37 colhido CONFERENCIA-[nome]-1812-1420 r.rc (14:36 rc=0): verde nos tres itens, recibo recusado porque a chamada levou o nome da obra e nao o ID do aval; chamada refeita com o ID. colhido UI-SETAS-CLASSE construtor_s12/r.rc (14:36 rc=2): nao abriu por falta do recibo; relancado, espera a conferencia e a vaga
+- 14:37 colhido INTERVALO-PRE-ASSINALADO-CONTRATO controle_c72/r.rc (14:35 rc=0): das 2 falhas, uma e chave do teste; a outra e a releitura da ata, defeito que a main ja tem. A correcao toca o motor fora do sitio do aval 1145: sonda_c73 mede antes quantos colabs e minutos alcanca (LACO-MEDE-IMPACTO)
+- 14:37 colhido ORFAS-VOLTOU-REABRE-1812-1410 r.rc (14:34 rc=0): vermelho, falta a estratificacao por causa e o contrato dos 84 sem texto; sonda_nascimento mede as causas em prod, so leitura. As 4 respostas do caso de origem ja tem o botao Validar e estao na fila validar do painel
+- 14:34 colhido ORFAS-VOLTOU contrato_f1/r.rc (14:33 rc=0): validar as respostas pode pousar antes do nascimento. colhido ORFAS-VOLTOU sonda_alcance/r.rc (14:34 rc=0): das 265 respostas sem validacao, 172 tem o botao Validar no cartao do pai (as 4 do caso de origem entre elas), 63 resposta invalida e 30 em competencia entregue
+- 14:34 colhido MOTOR-LE-O-TURNO recorte_n1c/r.rc (14:34 rc=0): os dois selos de registro verdes; segue a volta_n1c
+- 14:33 colhido CONFERENCIA-[nome]-1812-1420 r.rc (14:32 rc=0): vermelho so no item 4, procede; sem porta alcancavel o dia nao vira do admin (CORTES.md:567). Texto corrigido com a medida de 14:31. colhido UI-SETAS-CLASSE construtor_s12/r.rc (14:32 rc=2): esperava essa conferencia, relancado
+- 14:33 colhido DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410 r.rc (14:33 rc=0): verde, aval conferido; PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> construtor_f1 (dois sitios do espelho do esmeril)
+- 14:33 colhido MOTOR-LE-O-TURNO volta_n1b/r.rc (14:31 rc=1) e colhido MOTOR-LE-O-TURNO verif_n1b/r.rc (14:31 rc=3): 2 falhas em 20726, as duas de registro por sitio (nome da funcao do carimbo e uma linha P que saiu); corrigidas em 489fb5348, rodando volta_n1c e, verde, verif_n1c
 - 14:32 colhido ORFAS-VOLTOU-REABRE-1812-1410 r.rc (14:31 rc=0): aval vermelho, procede; respondida pede texto (L-130) e o residual sai pelo dono (L-099, L-129). colhido ORFAS-VOLTOU sonda_respondidas/r.rc (14:31 rc=0): com_instante=353 instante_sem_texto=84 respondida_L130=269 respondida_validada=4 total=4758 colabs=215. DESPACHO ORFAS-VOLTOU: reconferencia -> Codex
 - 14:32 colhido BO-ROTULO-TERCEIRO-VOCABULARIO fernando_item4/r.rc (14:30 rc=0): o aviso de cadastro entra depois do dono publicado (folha/retrato_folha.py:1057-1060)
 - 14:32 colhido BO-ROTULO-TERCEIRO-VOCABULARIO sonda_item4/r.rc (14:31 rc=0): comp 12 = 290 dias em 78 colabs com o aviso, 276 com o resumo no colaborador; comp 11 = 210 em 56. Caso do laudo: 13/12 espera validacao do admin, 16/12 espera resposta do colaborador
@@ -13108,6 +13116,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 14:36:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3728954dfc (363 car., na trilha privada)
+
+**18/12 14:33:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bad06de226 (793 car., na trilha privada)
 
 **18/12 14:31:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dd8cdd03ad (2375 car., na trilha privada)
 

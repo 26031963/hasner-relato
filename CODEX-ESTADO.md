@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:35** · publicado em **18/12/2026 14:35** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:37** · publicado em **18/12/2026 14:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:37 · sessao 525c957ea8bd · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar RED-CERTO e resolver incompatibilidade do selo legado da volta | onde: bin/tests/test_volta_intermediaria_rc.sh:63
+
+## Entrega
+
+Os sete arquivos autorizados estão na cópia.
+
+- `bin/registro_job.py::reserva, rodando, termina, recupera, executa, medida` — escritor único, trava por ID, transições e medição. (`bin/registro_job.py:245`)
+- `bin/suite.sh::_job_fecha, _rp_executa` — registro das rotas VM e pista, com conservação do ID no `--na-vez`. (`bin/suite.sh:41`, `bin/suite.sh:211`, `bin/suite.sh:698`)
+- `bin/volta_intermediaria.sh::_job_fecha, _roda_host` — registro da decisão e preservação do RC. (`bin/volta_intermediaria.sh:19-38`)
+- `bin/acorda.py::_executa, _passagem, main` — lançamento registrado e vínculo entre pai e filho. (`bin/acorda.py:195`, `bin/acorda.py:257`)
+- `bin/sombra.sh::_job_fecha` — registro na chamada direta. (`bin/sombra.sh:68`)
+- `bin/suite_impacto_host.sh::_job_fecha` — registro da bateria e causa da indisponibilidade de bwrap. (`bin/suite_impacto_host.sh:18`, `bin/suite_impacto_host.sh:312`)
+- `bin/tests/test_registro_job.sh` — casos R1 a R10, escritos antes da cura. (`bin/tests/test_registro_job.sh:59`)
+
+A publicação das atualizações reutiliza `colher_rc._publica` por import. A reserva utiliza link exclusivo. (`bin/registro_job.py:175-218`, `bin/colher_rc.py:66`)
+
+## RED-CERTO
+
+Mutantes propostos. A morte de cada mutante permanece **[nao verificado]**.
+
+| Caso | Mutante de uma linha |
+|---|---|
+| R1 | Devolver `0` ao final de `executa`, perdendo o RC original. (`bin/registro_job.py:404`) |
+| R2 | Substituir `os.link` por `os.replace` na reserva exclusiva. (`bin/registro_job.py:183`) |
+| R3 | Desativar a condição que protege um registro terminado. (`bin/registro_job.py:328`) |
+| R4 | Retirar o temporizador do prazo de operação. (`bin/registro_job.py:37`) |
+| R5 | Permitir recuperação apenas pela morte do dono, ignorando o executor. (`bin/registro_job.py:340`) |
+| R6 | Gravar `id_pai=None`. Contraprova adicional: abrir outro ID no `--na-vez`. (`bin/registro_job.py:256`, `bin/suite.sh:62`) |
+| R7 | Tornar falsa a condição de abertura do registro em cada porta, individualmente. Na ACORDA, retirar a entrada `executa` do lançamento. (`bin/tests/test_registro_job.sh:199`, `bin/acorda.py:200`) |
+| R8 | Acrescentar o vetor `comando` à publicação do registro em `executa`. (`bin/registro_job.py:404`) |
+| R9 | Introduzir uma escrita direta em `logs/registro_jobs` por outro arquivo da fixture descartável. (`bin/tests/test_registro_job.sh:306`) |
+| R10 | Incluir `SEM CAUSA` no numerador. Contraprova adicional: ignorar o `r.rc` descoberto. (`bin/registro_job.py:586`, `bin/registro_job.py:519`) |
+
+## Pendências
+
+- O selo legado da volta copia o script sem o módulo e exige igualdade exata da saída de diagnóstico. O aviso obrigatório de ausência do registro cria incompatibilidade com essa expectativa. O selo está fora dos sete arquivos autorizados. (`bin/tests/test_volta_intermediaria_rc.sh:16`, `bin/tests/test_volta_intermediaria_rc.sh:63-64`)
+- A identidade do container permanece ausente. A recuperação conserva aberto o registro quando a morte do executor externo está indeterminada. (`bin/registro_job.py:287`, `bin/registro_job.py:340`)
+- A medida reconcilia a vida dos processos por leitura. A recuperação persistente ocorre na abertura seguinte. (`bin/registro_job.py:366`, `bin/registro_job.py:556`)
+- Nenhuma exclusão de porta por necessidade comprovada de alterar selo pétreo. A compatibilidade funcional desses selos permanece **[nao verificado]**.
+
+## Conferência
+
+- `bash -n`, compilação Python em memória e `git diff --check` passaram.
+- `/tmp` retornou sistema de arquivos somente leitura. R1–R10, mutantes e duração do selo **[nao verificado]**.
+- `python3 -m py_compile` não foi executado devido à proibição de criar bytecode.
+- A varredura final retornou somente `app/.git` e `bin/.git`. Os únicos arquivos novos são `bin/registro_job.py` e `bin/tests/test_registro_job.sh`.
+
+LEI-AKITA: origem=portas de lancamento, testemunha=registro do job, RED=bin/tests/test_registro_job.sh, quem-mais-le=ninguem na fatia a, juizes novos=0, padrao=n/a (instrumento).
+
+Certificação pendente pelo Code e pelo opus verificador.
+
+## 18/12 14:36 · sessao 8e6e0360dabb · UI-SETAS-CLASSE · verificador · origem=Code
+
+RESUMO: verde | proximo: construir as fatias autorizadas | onde: app/folha/views.py:87
+
+**A. Conferência**
+
+- Item 1 confere. Tipos com uso zero aparecem quando o toggle está desligado (`app/docs/PROMPTS.md:1524`, `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:314`).
+- Item 2 confere. O link envia os três parâmetros e as duas views os ignoram. A dona é UI-SETAS-CLASSE (`app/templates/ponto/fechamento.html:86`, `app/folha/views.py:87-100,458-475`, `app/docs/BACKLOG.md:3380`).
+- Item 4: x_2 corrige a interpretação. O resumo agrega o fio por pessoa e o detalhe registra o defeito cadastral por dia (`app/folha/fora_da_folha.py:98-116`, `app/folha/retrato_folha.py:1189-1221`).
+
+**B. Escopo:** cabe no aval. As duas obras já existem. A cura proposta reutiliza os juízes publicados e respeita L-099 e L-129 (`app/docs/BACKLOG.md:2715,3380`, `app/docs/LEIS.md:124,151`).
+
+**C. Lei:** compatível. Aplicar “sem porta” ao fio `nada` e preservar `nao_sei` como “sem leitura”, conforme LU-05 e DESENHOS-DA-NOITE (`app/docs/CORTES.md:572`, `app/docs/PROMPTS.md:2315`, `app/folha/fora_da_folha.py:90-95`).
+
+**D. PRONTO:** verificável mediante:
+
+- Item 1: smoke do toggle (`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:314`).
+- Item 2: inverter o contrato atual e testar o clique com empresa e competência preservadas (`app/folha/tests/test_volta_do_fechamento.py:125`).
+- Item 4: testar dias com fios distintos e aviso cadastral, conferindo resumo e detalhe contra `tarefas_retencao` (`app/folha/portas_retencao.py:328-355`).
+
+**Produção:** 290 dias, 78 colaboradores, 273 colab, 17 admin, os fios de 13/12 e 16/12 e as confirmações visuais [nao verificado]. A soma 273 + 17 = 290 confere no dado fornecido. Esses números não alteram a decisão estrutural (`app/docs/LEIS.md:60,124,151`).
+
+perguntas de lei: 0
 
 ## 18/12 14:35 · sessao c559b9036b38 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1263,40 +1340,4 @@ Também há emissão no julgamento disparado pelo próprio registro. O signal ch
 
 RED pela entrada PWA, API, kernel gêmeo e signal da célula, exigindo batida persistida, resposta de sucesso, ausência de pergunta recusada e de disputa vazia. Execução [nao verificado].
 
-## 18/12 14:26 · sessao e984c4525d91 · - · - · origem=Ronald (tmux)
-
-- **04** — Há saída estrutural. A janela já recebe `ts` ajustado pelo plantio. Quando `data_evento` existe, combinar essa data e a seguinte com a hora local. Quando inexiste, usar diretamente o instante local e o instante local acrescido de um dia, preservando `fold` e as janelas ±20 minutos. Isso conserva a seleção física sem projetar novamente o dia nem chamar o juiz por candidata. `app/chamados/juizes.py:261-294,313-349,853-855`; `app/docs/CORTES.md:690`; `app/docs/LEIS.md:97,119`.
-
-- **06** — E às 00h10 e S às 07h50 de D+1, reclamadas pelo turno D. Atualmente as datas físicas iguais produzem `False`. Substituir apenas a data da entrada por D produz `True` para D e D+1. A possibilidade dessa entrada atrasada pertencer à véspera está documentada no próprio juiz. `app/chamados/services/disputa_emissao.py:783-795`; `app/ponto/turnos.py:264-308`.
-
-- **07** — E às 22h de D, S às 06h de D+1, ambas julgadas D. Hoje `True` para ambas as datas físicas. Substituir apenas a data da saída por D produz `False`. O fechamento legítimo na virada tem teste próprio. `app/chamados/services/disputa_emissao.py:790-795`; `app/chamados/tests/test_cross_meianoite_nucleo.py:39-45`.
-
-  Para retirar as duas projeções físicas preservando integralmente o predicado, calcular os limites civis do dia já recebido de `dia_do_fato` e testar a pertença de cada instante a esse intervalo. O XOR dos dois booleanos equivale a `de != ds and dref in (de, ds)`. Existe precedente para limites civis recebidos prontos. `app/chamados/services/disputa_emissao.py:859-861`; `app/ponto/turnos.py:2210-2217`; `app/chamados/services/materializacao.py:684-690`.
-
-  A pertinência à jornada merece cura distinta. Um par encerrado D não deveria absolver outra órfã D+1, pela L-085. Porém há teste que exige absolver saída pareada quando o contexto legado declara D+1 sem PK. A troca indiscriminada para `t.data_turno == dref and t.cross_meianoite` altera esse resultado. A associação definitiva desses contextos ambíguos está [nao verificado]. `app/docs/LEIS.md:119`; `app/chamados/tests/test_guard_cross_meianoite.py:30-48`; `app/chamados/juizes.py:105-165`; `app/ponto/turnos.py:321-331`.
-
-- **11** — O corte conserva explicitamente o dia civil do plantio sem pergunta. O teste com célula de 21/10 e folga em 22/10 demonstra a diferença para plantios de madrugada. O ramo sem pergunta deve continuar selecionando 22/10. `app/docs/CORTES.md:599`; `app/chamados/tests/test_bug_par_sem_banco.py:52-80`. Pode receber `dia_civil` pronto como argumento obrigatório nesse ramo. Os três chamadores de produção encontrados fornecem pergunta. `app/chamados/services/materializacao.py:236,453-461,1032,1607`. Há também normalizador civil existente `core.filtro.dia_de`, mas seu emprego isolado não atende à exigência literal de consultar o juiz de jornada. `app/core/filtro.py:118-138`. Excluir o ramo contrariaria o corte expresso e a L-111, que prevê retirada da função integralmente órfã. `app/docs/LEIS.md:139`; `app/docs/CORTES.md:599`. Chamador dinâmico sem pergunta [nao verificado].
-
-Nenhuma execução de teste, alteração de arquivo ou consulta à produção foi realizada. [nao verificado]
-
-## 18/12 14:26 · sessao ddf6b515caa1 · - · - · origem=Ronald (tmux)
-
-**09 — Borda inferior de `semana_muda`.** Janela de 8 a 14/12. Entrada 7/12 22h e saída 8/12 02h pertencentes ao turno de 7/12. Hoje existe comparecimento e `semana_muda=False`. Consultar o dia do turno excluiria a saída, fazendo `semana_muda=True` e impedindo o silenciamento. A pergunta é presença apurável durante sete dias corridos, conforme L-025 e corte de presença apurável. `app/chamados/services/limbo_folgas.py:145-170`, `app/docs/LEIS.md:76,119`, `app/docs/CORTES.md:690`.
-
-**10 — Borda superior de `semana_muda`.** Mesma janela. Entrada 15/12 00h10 e saída 05h, reclamadas pelo turno previsto de 14/12. Hoje a semana está muda. A borda superior baseada no turno admitiria essas marcas, permitindo silenciamento. Uma entrada após meia-noite pode pertencer à véspera. `app/ponto/turnos.py:57-61`, `app/chamados/services/limbo_folgas.py:145-170`.
-
-Para ambas, eliminar efetivamente os dois `timestamp__date` consultando `batidas_apuraveis(colab, inicio).filter(timestamp__lt=fim_exclusivo).exists()`. Os limites são as meias-noites das datas já recebidas, incluindo o último dia inteiro. A função existente preserva a exclusão de retratadas e a consulta de existência. `app/ponto/turnos.py:2992-3025`. Há precedente de comparação com meias-noites em `app/ponto/services/vigia_pareador_celula.py:32-33`. Os chamadores existem em `app/chamados/services/limbo_folgas.py:325` e `app/ponto/management/commands/detectar_ausencias.py:770`.
-
-**13 — Destino intermediário da sobra da grade.** O teste existente descreve 03/10 E18h55, S22h, E23h e 04/10 S08h59, escala 19–07. O juiz fecha o turno de 03/10. A sobra inicialmente registrada em 04/10 é recolhida pela reconciliação para preencher a saída de 03/10. Trocar isoladamente o sítio pelo dia julgado colocaria a sobra em 03/10, enquanto a reconciliação continuaria procurando em 04/10. `app/escala/tests/test_saida_valida_cross_meia_noite.py:10-14,60-92`, `app/escala/utils.py:1961-1983,2121-2123,2146-2159,2195-2197`.
-
-A L-115 protege essa saída posicional. A L-085 e o corte do PDF determinam a atribuição final pelo juiz e o dia civil da marca sem reclamante. `app/docs/LEIS.md:119,158`, `app/docs/CORTES.md:361`.
-
-Saída sem mudança do estágio intermediário pela utilização das datas já declaradas em `_idx_por_data` e comparação dos instantes com os limites produzidos por `_aware(d, time.min)`. A reconciliação já lê os turnos do juiz. Alternativamente, entregar as duas coordenadas já calculadas pela autoridade, civil e julgada, mantendo civil na carga intermediária. O carregador já produz ambas e os leitores de turnos descartam o mapa. `app/escala/utils.py:1421-1422,1961,2049`, `app/ponto/turnos.py:1876-1879,3187-3191,3226-3232,3363-3372`. A cobertura de todas as marcas por PK requer cuidado, pois a grade admite entradas cruas em um chamador e só filtra explicitamente retratadas no ramo intermitente. `app/ponto/management/commands/reconciliar_grade.py:118`, `app/escala/utils.py:1528-1533`.
-
-**14 — Presença física em férias.** Entrada 10/12 22h, saída 11/12 02h, férias iniciadas 11/12. Hoje o gate retém pelo dia 11 e publica também o turno 10. Trocar a data física pelo dia do turno elimina a retenção. `app/folha/export.py:478-531,999-1010`. A lei conserva o universo apurável e a atribuição da jornada ao seu início. `app/docs/LEIS.md:76,119`, `app/docs/CORTES.md:361,690`. Corte específico de retenção de férias [nao verificado].
-
-Saída real pela utilização das datas de férias já fornecidas em `faixas`, comparando os timestamps do lote apurável com os intervalos dessas datas. As mesmas PKs retidas alimentam o juiz já chamado em `app/folha/export.py:525-528`. Uma alternativa ainda mais literal ao corte é disponibilizar também o mapa civil que o próprio juiz já calcula em `app/ponto/turnos.py:3187,3226-3232`, preservando sua assinatura padrão e evitando uma segunda autoridade. A separação entre listas civil e julgada é exigida pelo teste `app/folha/tests/test_os6_fio_unico_sem_banco.py:357-401`.
-
-Se a interpretação do corte exigir exclusivamente a resposta de jornada para todas as perguntas civis, há conflito de significado. O mapa de jornadas não responde à existência física na janela nem ao cruzamento civil com férias. A autoridade de jornada documenta expressamente essas duas situações em `app/ponto/turnos.py:3027-3034`. A solução por instantes elimina as derivações sem reclassificação. A execução das propostas e a equivalência integral dos resultados permanecem [nao verificado].
-
-_4287 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4289 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
