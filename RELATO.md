@@ -10170,6 +10170,13 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 11:34 aval MOTOR-REDUZ-1812-1135 registrado (PROMPTS, BACKLOG, logs/AVAIS-1812/motor_reduz_1812_1135.txt). t14 encerrada antes de abrir; t10 a t13b guardadas, sem pouso
 - 11:34 DESPACHO MOTOR-LE-O-TURNO 1/N: conferencia do aval, criterio que limita o fecho ao caso de origem -> Codex leitura | construtor -> Codex
 - 11:34 c67 encerrada sem entrega: juntava a obra com a t13b, base que saiu pelo MOTOR-REDUZ-1812-1135. DECISAO TECNICA (PARADA 5): so os commits da INTERVALO, remontados sobre a main
+- 11:38 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c67/r.md.rc (11:34 rc=1): encerrada por mim, sem entrega
+- 11:38 PUXA INTERVALO-PRE-ASSINALADO-CONTRATO -> main 797365f92: montagem c64 + delta de pausa da c65/c66 em /home/ronald/wt-intervalo-main-1135, sem a soma do Comercial (fila k/N da MOTOR); falta _janela_do_dia(dia_jornada)
+- 11:40 DECISAO TECNICA (PARADA 5) INTERVALO-PRE-ASSINALADO-CONTRATO: c68 5c4bd06b2 sobre a main 797365f92, sem base na MOTOR; na L-084 as pontas ficam como na main e so a pausa alcancada em parte nasce pendente (aval 0900 item 2); cadeia lancada 11:40, 48 mutantes
+- 11:40 colhido O156 inteira_e2/r.rc (11:40 rc=0): verde em f7d471869, wt=igual; pouso_e2 montado espera DESLIGADO no ar, diff_e1 e pdf_e1
+- 11:40 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: volta_e4 em voo, depois opus final e pouso
+- 11:43 DECIDIDO PELA LEI L-084 (corte Ronald INTERVALO-PERGUNTA-A-L084-1812-1145): dia que o cadastro nao descreve nao desconta pausa pelo cadastro, vale a main; c68 superada, cadeia dela cancelada por mim as 11:43 (PRE-APROVADO-AMPLIA a), sem veredito
+- 11:43 DESPACHO INTERVALO-PERGUNTA-A-L084-1812-1145: conferencia do aval, censo e casos RED -> Codex leitura | cura c69 -> Codex construtor | medida dos 15 dias e DIFF 10/11/12 -> sombra | item 3 -> so registro
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
