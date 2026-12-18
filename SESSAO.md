@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 20:59:11.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (33.0 MB). Acoes na janela: **766**.
+**Medido em 17/12/2026 21:04:38.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (33.1 MB). Acoes na janela: **770**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 21:04:06 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; sed -n '25p;46,52p' $S/cadeia.sh \| cut -c1-400; for f in logs/*/inteira_*/lanca.sh; do p=$(ps -eo pid,args \| grep -F "$f" \| grep -v grep \| awk '{print $1}' \| head -1); [ -n "$p" ] \|\| continue; m=$(dirname $f)/mutantes.txt; echo "$f pid=$p mut=$([ -e $m ] && wc -l < $m \|\| echo -)"; done` |
+| 21:03:51 | Bash |  | `cd /home/ronald/saas-hasner; O=BO-ROTULO-TERCEIRO-VOCABULARIO; head -15 logs/$O/recorte_c8/c7_1.log \| cut -c1-250; W=$(grep -o "W=[^;]*" logs/$O/inteira_c8/lanca.sh \| head -1); echo $W; git -C ${W#W=} status --porcelain \| head` |
+| 21:03:48 | Bash |  | `cd /home/ronald/saas-hasner; O=BO-ROTULO-TERCEIRO-VOCABULARIO; cat logs/$O/inteira_c8/r.rc; cat logs/$O/inteira_c8/mutantes.txt \| cut -c1-200 \| head -30` |
+| 20:59:14 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 bin/rc_sem_colher.py >/dev/null; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 20:54:09 | Bash |  | `cd /home/ronald/saas-hasner; O=BO-ROTULO-TERCEIRO-VOCABULARIO; python3 bin/disjuntor.py --triagem logs/$O/verif_c8/r.md descartado; python3 /tmp/claude-1001/s/846293020352/scratchpad/marca.py $O "colhido $O verif_c8/r.rc (20:53 rc=0): bloqueia 0, fila 8 (API/PDF com codigo cru, filtro fora das 4 opcoes, vocabulario legado, gestor, creditos, POST GLPI pk x ticket_id, tooltip do calendario) -- triag ...` |
 | 20:54:04 | Bash |  | `cd /home/ronald/saas-hasner; O=BO-ROTULO-TERCEIRO-VOCABULARIO; head -1 logs/$O/verif_c8/r.md \| cut -c1-400; grep -n "^## \\|^[0-9]\+\. \*\*" logs/$O/verif_c8/r.md \| head -20 \| cut -c1-200` |
 | 20:50:29 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 bin/rc_sem_colher.py >/dev/null; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
