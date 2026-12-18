@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:00** · publicado em **18/12/2026 19:00** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:01** · publicado em **18/12/2026 19:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:01 · sessao 4f872e0508a0 · - · - · origem=Ronald (tmux)
+
+**Fatia 4 — bloqueada para medida de efeito financeiro independente.**
+
+- A geometria já usa `_borda_posicional`, `_fim_fechado` e `intervalos_do_turno`. O crédito exclui pares já pagos e exige uma cauda comprovada. `app/ponto/motor_calculo_v2.py:2801-2838`.
+- O motor transporta trabalhado, minutos fora da janela e base HE. O juiz atual não fornece uma resposta financeira equivalente que possa substituir essa reapuração. `app/ponto/motor_calculo_v2.py:2838-2858`, `app/ponto/juiz_batida.py:225-241,431-441`.
+- Transportar o carimbo `intra_descontada` documentaria desconto já efetuado. Transportar `minutos_intrajornada_indenizada` mudaria dinheiro, mas falta determinar a exigibilidade e a distribuição do déficit no dia ainda aberto. `app/ponto/motor_calculo_v2.py:257-261,384-392`, `app/ponto/services/dia_pago.py:200-210`, `app/docs/LEIS.md:80,154`.
+- O noturno do crédito pertence à obra NOTURNO-NAO-APURADO. `app/docs/PROMPTS.md:2838`, `app/docs/BACKLOG.md:2129`.
+
+Para o censo, instrumentar as linhas 2822 (cauda candidata), 2824 (pausa interna ao par pago), 2830 (outro par candidato), 2836 (guarda), 2838 (valoração), 2844 (admissão) e 2847 (crédito efetivo).
+
+**Pergunta de lei 1.** Quando a jornada continua aberta, em que condições o déficit da pausa comprovada no par creditado gera indenização, e como evitar repetir o déficit já atribuído a outro período do dia? `app/docs/LEIS.md:80,154,158`, `app/ponto/motor_calculo_v2.py:2787-2794,2847-2858`.
+
+Execução e resultado financeiro na sombra [nao verificado].
 
 ## 18/12 19:00 · sessao 150605080e16 · REGISTRO-LIMPO-1812-1830 · verificador · origem=Code
 
@@ -2679,27 +2694,4 @@ A pertença do segundo período no motor após a herança de seis horas continua
 
 O bloqueio financeiro permanece com a sessão, incluindo a exclusão única da dobra devida pelo ciclo e a conferência da herança do dia pago. `app/ponto/motor_calculo_v2.py:349-357,2663-2713`.
 
-## 18/12 18:07 · sessao d271822750b6 · - · - · origem=Ronald (tmux)
-
-Consolidação conferida por transcrição dos 592 vereditos dos seis lotes e aplicação das precedências em memória.
-
-| Balde | Lotes | Segunda passada | Sonda |
-|---|---:|---:|---:|
-| Feita | 169 | 174 | 178 |
-| Absorvida | 99 | 110 | 110 |
-| Dívida | 225 | 228 | 229 |
-| Morta | 31 | 31 | 33 |
-| Sem prova | 68 | 49 | 42 |
-| Total | 592 | 592 | 592 |
-
-Fonte: anexos x_1 a x_9, `app/docs/BACKLOG.md:1369–2964`.
-
-O universo declarado fecha em 592 (cinco lotes de 99 e um de 97). Zero conflitos entre lotes, zero duplicatas nos lotes e zero linhas do universo declarado sem veredito. Há 63 linhas revisadas e 11 sondadas, representando 74 ocorrências adicionais.
-
-Cinco casos sem segunda passada ficaram SEM PROVA, `app/docs/BACKLOG.md:2220,2247,2308,2310,2344`. Seus títulos foram conferidos na cópia.
-
-Das 229 dívidas, 74 tocam dinheiro e 155 não. As novas dívidas são 1522, 1549, 2478 e 2578, com dinheiro nas duas primeiras, conforme os anexos.
-
-A sonda incompleta da linha 1923 conserva SEM PROVA, com 12 não lidos. A lista completa de SEM PROVA foi enviada ao agente principal.
-
-_4459 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4460 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

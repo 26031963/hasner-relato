@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald
 PAREI: ! LIMPEZA-3-ORIGEM-1212-2010 | RESPONDIDA por Ronald (17:56, ATO-DAS-COPIAS-WT-1812-1756) -- apagar as 494 da lista seco4; fica a vetada pela guarda e a que tem commit fora de branch e da main
 PAREI: censo-AVISO-ABONO-EM-DIA-TRABALHADO | RESPONDIDA por brief corrigido (18/12 17:25, a linha de perguntas de lei foi separada do resto)
 AVISO: DISCO-VIGIA / em 80%, volume do Postgres de prod em 80% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 81% antes, 81% depois; detalhe na secao Disco do ESTADO
@@ -10364,6 +10365,12 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 18:56 DESPACHO B3-SOLTA-INSTAVEL: selos com a maquina livre (volta_o3), depois verificador -> Codex (verif_o3); a volta_f16 da DIA espera esses selos
 - 18:56 colhido APP-MENSAGENS-MSG-0 construtor_c3/r.rc (18:55 rc=0): fixture do R9 com escala noturna e vinculo, assercoes intactas, so teste; commit cc1980ceb na copia; recorte_c3 com controle e 17 mutantes
 - 18:56 colhido REGISTRO-LIMPO-1812-1830 r.rc (18:55 rc=0): conferencia vermelha so na forma do arquivo, 0 perguntas de lei; L-109 (LEIS.md:137): o estado antigo vai ao RELATO-ARQUIVO.md com ponteiro, e nao a descricao da linha; peneira e baixa conferidas
+- 18:59 colhido REGISTRO-LIMPO arquivo_2/r.rc (18:57 rc=0): script devolvido com os 78 casos; a forma final (estado antigo no RELATO-ARQUIVO) vem na arquivo_3, encadeada.
+- 18:59 superado LIMPEZA-3-ORIGEM-1212-2010 ato5/r_confere.rc (18:54 rc=0): conferencia seca trocada pelo ato em curso.
+- 18:59 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: script do efeito das fatias 2, 3 e 4 -> Codex (medida_delta_234). A fatia 1 muda 5 colabs em 5 dias, nenhum em exportada: saida simples, lista ao DP.
+- 18:59 INTERVALO-PRE-ASSINALADO-CONTRATO, fatia 1/4: ENTRADA-DE-OBRA = SAIDA-SIMPLES (5 colabs, 5 dias, nenhum em exportada; abaixo de 10). Lista ao DP em logs/INTERVALO-PRE-ASSINALADO-CONTRATO/lista_dp_fatia1.md, so ids. As fatias 2 a 4 seguem em medida.
+- 19:00 colhido APP-MENSAGENS-MSG-0 recorte_c3/r.rc (18:59 rc=1): o R9 passa e o mutante dele morre; E6 e E7 (nascidos na c2) falham no controle, justificativa do dia 20 nao achada. Diagnostico com o estado gravado em diag_e6.
+- 19:00 colhido REGISTRO-LIMPO-1812-1830 r.rc (19:00 rc=0): conferencia vermelha, 0 perguntas de lei. Excecao do arquivo passa a contar como saldo incompleto de 363 (L-004); a divergencia da GRADE (469 obras) vai ao contrato do pedaco 4. Reconferencia despachada.
 - 18:31 aval REGISTRO-LIMPO-1812-1830 recebido (PROMPTS, CORTES, BACKLOG REGISTRO-LIMPO): substitui inteiro o REGISTRO-LIMPO-1812-1825 e acrescenta a FONTE UNICA; literal em logs/AVAIS-1812/registro_limpo_1812_1830.txt
 - 18:31 colhido REGISTRO-LIMPO-1812-1825 r.rc (18:29 rc=0): conferencia VERMELHA, aval ja substituido; as divergencias entram no plano do 1830: teto de 300 caracteres no estado (L-109) e prova individual de cada um dos 26 (L-118; TELA-55 consta como nao curada)
 - 18:31 DESPACHO REGISTRO-LIMPO-1812-1830: conferencia do aval, peneira e fonte unica -> Codex | script do arquivo -> Codex | ensaio e gravacao no BACKLOG -> sessao
@@ -13383,6 +13390,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 19:01:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a43626648b (673 car., na trilha privada)
 
 **18/12 18:53:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c305a60f1c (5004 car., na trilha privada)
 
