@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:19** · publicado em **18/12/2026 20:20** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:21** · publicado em **18/12/2026 20:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:21 · sessao 9c276023a047 · LIMPEZA-3-ORIGEM-1212-2010 · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code, opus final e APROVA-DIFF | onde: .claude/skills/raias-e-pouso/SKILL.md:74
+
+### Regra acrescentada
+
+> quem cria a copia nova de uma obra remove no mesmo ato as copias dela alem das 2 mais novas; o pouso remove todas as copias da obra pousada; antes, ref em refs/rescaldo; git worktree remove sem --force; sem script novo. PROIBIDO remover copia com processo vivo, copia suja, copia sem ref de volta, branch, volume ou dado de prod. [nao verificado]
+
+`.claude/skills/raias-e-pouso/SKILL.md:75`. Nenhuma linha existente alterada.
+
+### Testes [nao verificado]
+
+- **RED** contra a skill da base, rc 1 pela ausência das cinco frases (`bin/tests/test_copias_por_obra.sh:12`).
+- Selo novo verde, com três mutantes vermelhos. Seção apagada, limite trocado de 2 para 3 e frase do pouso apagada (`bin/tests/test_copias_por_obra.sh:47`).
+- Selo de preservação verde, rc 0, 881 linhas congeladas e oito MORDE vermelhos (`bin/tests/test_claude_md_regras_preservadas.sh:223`).
+
+O `.ref`, regenerado por `--escrever-linhas`, passou de 879 para 881 linhas. **Entraram 2, saíram 0** (`bin/tests/claude_md_linhas.ref:642`, `bin/tests/claude_md_linhas.ref:774`).
+
+### Pendências
+
+Suite integral, demais selos, certificação pelo Code, opus final e APROVA-DIFF [nao verificado]. [nao verificado]
+
+Ato único fora do escopo desta volta [nao verificado].
+
+Nenhum commit realizado. [nao verificado]
 
 ## 18/12 20:19 · sessao 8f4b3d7c6c30 · PISTA-PESO · verificador · origem=Code
 
@@ -761,35 +787,4 @@ As 13 falhas têm causas na montagem dos casos ou em referências a funções an
 - Dois mutantes preparados, omitindo a `saida` do aviso e da trilha separadamente. Ambos passaram por `git apply --check`. `app/r.md:42`, `:61`
 - PostgreSQL, execução dos mutantes e certificação pelo Code [nao verificado].
 
-## 18/12 19:43 · sessao a52eed4773e4 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o brief e o rito dos selos fechados | onde: CLAUDE.md:297-305
-
-**A. Conferência**
-
-- A condição do aval complementar procede. `estado` percorre todo o `runs` e exibe os últimos oito terminados. `x_4_servidor.sh:34-40`.
-- O brief exagera o custo da fila. Entradas enfileiradas não executam `cat`, e a busca da vez pode terminar antecipadamente. `x_4_servidor.sh:37-38`, `x_5_roda.sh:13-22`.
-- Conferem o limite individual de oito, as duas vagas atuais e a estimativa dividida por dois. `x_4_servidor.sh:15-23`, `x_5_roda.sh:25-35`, `bin/suite.sh:201-204,514-547`.
-- Quatro cópias, tamanhos de 2632/3461 bytes, identidade por diff, ausência de credenciais, 5566 entradas, 1,7 GB e todas as medições das pistas são [nao verificado]. Isso não altera a decisão técnica.
-- `RELATO:3` contém aviso de disco na cópia disponível. O registro das 19:07 está [nao verificado].
-
-**B. Escopo**
-
-- A divisão das entregas em x_2 respeita os dois avais. O item dos painéis continua obrigatório para fechar a obra. `x_2_texto_da_sessao.md:2-5`, `x_7_os_dois_avais.txt:1-2`.
-- FIFO estrita, retenção de 200 terminados e reserva atômica cabem como decisões técnicas. A fila atual já expressa intenção de ordem de chegada, embora tenha brechas. `x_5_roda.sh:10-23`, `.claude/skills/paradas-e-avais/SKILL.md:40-47`.
-- A estimativa deve considerar peso oito quando o cliente omite `--parallel`. O default local é quatro. `bin/suite.sh:191,665`, `x_4_servidor.sh:15`.
-
-**C. Lei viva**
-
-- **Bloqueio:** x_3 manda o opus aplicar a alteração do selo fechado. A cláusula vigente atribui essa construção ao Codex após o pouso do wrapper e disjuntor. `CLAUDE.md:297-305`, `bin/codex_pergunta.sh:293-303`.
-- O censo perdeu outros selos que simulam o ping antigo, inclusive outro fechado. `bin/tests/test_suite_pista_c16.sh:89`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_acorda.sh:60,386`.
-- O corte consta em `app/docs/LEIS.md:557`. Seu registro correspondente no CORTES está [nao verificado].
-
-**D. Pronto**
-
-- Selo adversarial deve provar capacidade, FIFO, cancelamento, morte do executor, arquivo histórico e compatibilidade da rota. Deve cobrir também dois pedidos do mesmo SHA no mesmo segundo, pois atualmente compartilham o ID. `x_3_brief.md:29-39`, `x_4_servidor.sh:24-26`.
-- Conferir a versão instalada nas duas pistas, testar timeout independente dos painéis e registrar as quatro medidas por pista, duas horas antes e duas depois. `x_7_os_dois_avais.txt:1`, `x_3_brief.md:23-26`. Resultados [nao verificado].
-
-perguntas de lei: 0
-
-_4497 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4498 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
