@@ -10343,6 +10343,16 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 14:03 MOTOR-LE-O-TURNO: decisao tecnica (PARADA 5) pelo contrato da fatia e pelo aval MOTOR-1N-ALCANCE-E-DOBRA-1812-1320: o limite de 26 h e os pos-passes ficam como na main, e o teste suplementar passa a afirmar isso; medido em prod, leitura: 0 de 40165 celulas de trabalho desde 01/09 com previsto acima de 22 h (sonda_23h/saida.txt)
 - 14:03 DESPACHO MOTOR-LE-O-TURNO: volta_n1 e recorte_n1 -> pista | verif_n1 -> Codex, so com os dois verdes
 - 14:09 colhido FERIADO-BOTAO-FAIXA inteira_c2/r.rc (14:06 rc=2): mutantes todos mortos, suite recusada pelo motivo escrito `pre-pouso`; relancada em inteira_c2b com `pouso`
+- 14:23 colhido O122-ETAPA-2 fernando_item1/r.rc (14:22 rc=0): leitura verde, conferencia do contrato pela sessao em curso
+- 14:23 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_f1/r.rc (14:21 rc=2): recusado antes de abrir, faltava a conferencia do aval; conferencia no Codex e o construtor abre sozinho se ela sair verde
+- 14:23 colhido MOTOR-LE-O-TURNO red_n1b/r.rc (14:19 rc=0): RED vermelho pelo motivo certo, 40 falhas e 5 erros (turno que a main parte em dois e campo que so a cura publica)
+- 14:23 INTERVALO-PRE-ASSINALADO-CONTRATO recorte_c72: controle com 51 de 53; d16 compara hora com fuso contra chave sem fuso (teste), c65 publica 16/11 onde espera 15/11 (causa em aberto). DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: as duas falhas do controle -> Codex leitura
+- 14:23 DESPACHO conferencia dos avais DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410, ORFAS-VOLTOU-REABRE-1812-1410 e CONFERENCIA-[nome]-1812-1420 -> Codex verificador
+- 14:21 PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> vaga 2: fatia F1 (dois sitios de esmeril_espelho.py), construtor Codex na copia wt-codex-dia-da-batida-juiz-unico-142141
+- 14:21 aval CONFERENCIA-[nome]-1812-1420: itens 3, 5 e 7 confirmados por ele, item 6 espera contraprova dele
+- 14:21 DESPACHO CONFERENCIA-[nome]-1812-1420: item 1 O122-ETAPA-2, item 2 UI-SETAS-CLASSE, item 4 BO-ROTULO-TERCEIRO-VOCABULARIO -> Codex leitura, uma por item; cura -> Codex construtor depois da leitura
+- 14:21 colhido ORFAS-VOLTOU DOSSIE/r.rc (14:19 rc=0): a pergunta e gravada antes de ter destino (disputa_emissao.py:490, models.py:3674); so recusar tiraria a acao do colaborador. DESPACHO ORFAS-VOLTOU: contrato e roteiro da medida -> Codex leitura
+- 14:21 colhido DIA-DA-BATIDA-JUIZ-UNICO censo_divida/r.rc (14:18 rc=0): 48 sitios, 34 fora do motor; conferidos no codigo esmeril_espelho.py:181 e :188 e o mapa que o motor publica. DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: sitios de dia civil contra o corte -> Codex leitura; fatia 1 -> Codex construtor
 - 14:18 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c72/r.rc (14:17 rc=0): entregue, RED a4917af24 e cura 3c64a818b na copia; recorte_c72 no ar com controle, RED e 7 mutantes, todos em copia propria
 - 14:18 colhido EC141-JORNADA-42H-1012-1110 volta_cad5/r.rc (14:17 rc=71): nenhum teste rodou, selo test_b3_solta_sozinho.sh passou de 300 s com outras baterias no ar; volta_cad6 espera as da PUBLICADOR e da PETREA
 - 14:17 colhido O317 laco_f5/r.rc (14:16 rc=0): DECIDIDO PELA LEI L-001, L-007 e PRINCIPIO: REDESENHAR, com B2 e B3 voltando a main | contestavel; a medida de impacto vem antes do construtor; DESPACHO O317: medida_laco_f5 (roteiro), contrato_redesenho -> Codex leitura
@@ -13084,6 +13094,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**18/12 14:21:44 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:478b40d6d1 (50 car., na trilha privada)
+
 **18/12 14:08:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c486c05980 (2636 car., na trilha privada)
 
 **18/12 13:41:14 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
@@ -15156,6 +15168,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **DIA-DA-BATIDA-ENCERRA-1812-1405** | 2026-12-18 14:05 | 0 h | substituido inteiro por DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410 | DIA-DA-BATIDA-JUIZ-UNICO |
 | **ORFAS-VOLTOU-REABRE-1812-1410** | 2026-12-18 14:10 | 0 h | construindo: dossie | ORFAS-VOLTOU |
 | **DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410** | 2026-12-18 14:10 | 0 h | construindo: dossie | DIA-DA-BATIDA-JUIZ-UNICO |
+| **CONFERENCIA-[nome]-1812-1420** | 2026-12-18 14:20 | 0 h | construindo: leituras dos itens 1, 2 e 4 | O122-ETAPA-2, UI-SETAS-CLASSE, BO-ROTULO-TERCEIRO-VOCABULARIO |
 <!-- SEUS-CORTES:FIM -->
 ## REG33-COMP08-PELA-L113 -- DIFF de impacto ANTES (25/11 13:58, aval LEI-EXPORTADA-B-2511, sombra, nada em prod)
 - 06:43 colhido RAMO2-B-EM-TURNO-QUE-CRUZA DIFF-FROTA/cls.rc (06:42 rc=0): classe por motor. CORRIGE a expectativa "Partido 0": o Partido tem UNIVERSO 0 na frota 11/12 (nenhum colab chama MotorTurnoPartido); a medida NAO responde pelo Partido. Movem: 12x36ComEscala 143, mistos 6, Comercial 2, Intermitente 1 (colab 85, comp 11 noturnas +0,35 h) -- FORA do aval RAMO2-PARTIDO-2611-1812 (a), que nomeia 12x36 e Comercial. Atraso NASCE de 0 com trabalhado quase parado (218 +5,29/+5,36; 296 +4,24; 200 +3,01; 601 +1,41; 841 troca antecipada por atraso). Ganhos grandes: 923 +38,4 h, 129 +17,1, 155 +18,3, 297 +7,8. Testes preexistentes modificados (5) so de 12x36/selo AST; nenhum de Partido. POUSO SEGURO: drill por dia na sombra (ramo2dia, 11 colabs), logs/RAMO2-CRUZA/DIFF-FROTA/dia.log.
