@@ -1,7 +1,8 @@
 AVISO: CLEAR devido desde 02:30 (janela sem operador; main em a2f671609, BO-[nome] no ar; proximo pouso RECALCULO -> BO-ROTULO -> PAUTA-09)
 
 lei: FOLHA-ESTRATIFICA-1712-1845 | espera Ronald -- (18/12 03:11, LACO (c) le_estrat_5 + estrat_6) R4: 17 FN historicos (10=13, 12=4); R5: 10 com 14 FN e 0 recuperado, 12 zerou porque a base nao se reproduz: a R4 rodou na sombra de 17/12 e a sombra foi refeita COMPLETA em 18/12 (estrat_5_sombra/ensaio.txt: carimbo dia=20261218 tipo=completa) -- a foto da R4 nao existe mais. Pronto parcial ja medido: 148 afetados na 10 com dona (cauda do turno 133, dobra de feriado 8, L-097 11), FP 0; 11 verde; 09 controle indeterminado. Candidatas lidas: TRES-LEIS-1812-0050 opcao B (manda investigar os 17, nao diz o que fazer se a fonte some), LACO-MEDE-IMPACTO-1712-1530 (residuo 14 colabs > 10: segue o rito, nao fecha), L-099/L-113 (destinam divergencia, nao dispensam a prova causal do aval), CORTES.md:713. (B) fechar pelas donas da R4 e mandar os 17 residuos ao DP com os minutos (10: T 2.026 min, abonados 1.014, BH 610; 12: T 3.259 min) aceitando a causa incompleta -- custo: zero voltas, 17 sem causa provada; (C) redesenhar a recuperacao historica (foto datada por lavra) -- custo: instrumento novo e rodadas sem teto, recuperacao [nao verificado]. Detalhe: logs/FOLHA-ESTRATIFICA-1712-1845/le_estrat_5/r.md e estrat_6/r.md
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+PAREI: ! UI-SETAS-CLASSE B3 | espera Ronald -- (18/12 04:12) volta s11 pronta para o pouso: verif_s11 achado | bloqueia 0 | fila 6; inteira s11 verde (rc=0 em 2e5426689, 48 mutantes MORTOS, 0 nao aplica); merge sobre a main 283c6f0a1 limpo. O commit do ensaio foi RECUSADO pelo B3: a reprovacao do opus final s4 (logs/UI-SETAS-CLASSE/final/laudo_s4.md, 17/12 08:03, ACHADO arvore=6b653ae0e) e de sessao anterior aos clears de 17/12, entao um opus final novo nesta sessao nao solta (bin/disjuntor.py::_reprovacoes_finais le so a sessao atual). Pedido: "libera B3 UI-SETAS-CLASSE"; com a solta, a sessao faz o ensaio sobre a main, a inteira nele, o opus final e o pouso. Mao unica (folha/).
 
 RESPONDIDA por confere.rc (01:24 rc=0 verde, grava-confere ok): ESPERANDO: bin/codex_pergunta.sh | pid=2522026 | arquivo=logs/avais/CURAS-PELO-OPUS-1812-0120/confere.rc
 
@@ -9829,6 +9830,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 04:04 colhido O122-ETAPA-2 recorte_c12/r.rc (04:04 rc=0): recorte verde; volta, verificador e inteira c12 seguem
 - 04:07 colhido O122-ETAPA-2 verif_c12/r.rc (04:04 rc=3): a volta c12 nem rodou (rc=1 tempo 0): o docker run do gerar_diagrama deixou app/staticfiles vazio (root) na copia e a porta de montagem recusou; collectstatic encheu (186 arquivos), rc antigos em recorte_c12/rc_staticfiles_vazio; cadeia c12 relancada
 - 04:07 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (construtor bw4)
+- 04:09 colhido UI-SETAS-CLASSE inteira_s11/r.rc (04:08 rc=0): verde, 48 mutantes MORTOS; ensaio sobre 283c6f0a1 recusado pelo B3 (ACHADO do opus final s4 de 17/12 08:03, sessao anterior ao clear); merge do ensaio abortado (wt-ensaio-uisetas-0410 limpa); PAREI ! UI-SETAS-CLASSE B3 no topo
+- 04:10 colhido SELOS-LENTOS-CENSO-300 construtor_bw4/r.rc (04:08 rc=0): commits aae6788d6 (RED) e aed546db5 (cura: alias monta a candidata entrada por entrada, gitdir comum legivel); RED provado pelo opus no bwrap real: test_suite_impacto_host_mundo rc=1 (rc=128 not a git repository) sem a cura, rc=0 com ela (logs/SELOS-LENTOS-CENSO-300/bw4_prova); bateria de host pela candidata relancada (volta_bw4)
+- 04:10 colhido O317 recorte_b9/r.rc (04:09 rc=0): candidata verde (187), RED morde (5 falhas sem a cura); volta, verificador e inteira b9 seguem
+- 04:10 colhido DESLIGADO-PORTA-DO-CHAMADO recorte_k14/r.rc (04:10 rc=0): recorte verde, RED morde; volta, verificador e inteira k14 seguem
+- 04:11 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_c61/r.rc (04:11 rc=0): recorte c61 verde com RED mordendo e volta larga VERDE (a c60 tinha 48 FAIL/ERROR); verificador e inteira c61 seguem
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12555,6 +12561,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 04:09:08 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:769eec685f (1575 car., na trilha privada)
 
 **18/12 03:52:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f2a18a8c24 (260 car., na trilha privada)
 

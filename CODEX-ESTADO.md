@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 04:05** · publicado em **18/12/2026 04:07** (UTC-3)
+> Ultima resposta processada: **18/12/2026 04:08** · publicado em **18/12/2026 04:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 04:08 · sessao 2823a07f3a26 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+Cura implementada e relato entregue em [app/r.md](/home/ronald/wt-codex-selos-lentos-censo-300-035724/app/r.md), com a causa, as sondas e o mutante M1.
+
+- Montagem corrigida em `bin/suite_impacto_host.sh:265-295`.
+- Caso RED acrescentado em `bin/tests/test_suite_impacto_host_mundo.sh:340-405`.
+- Testes preexistentes com dublês passaram (`test_suite_impacto_host_mundo.sh:330`). [nao verificado]
+
+**Pendência:** o ambiente bloqueou os namespaces do bwrap. RED, verde e mutante reais estão [nao verificado]. [nao verificado]
+
+A separação em commits cabe ao Code, conforme a proibição de executar `git commit` nesta obra. [nao verificado]
 
 ## 18/12 04:05 · sessao 0315b7d2e766 · MOTOR-LE-O-TURNO · verificador · origem=Code
 
@@ -1416,20 +1428,4 @@ OBRA: O317
 LEI-AKITA: padrao=juiz unico; origem=app/chamados/services/passivo_validado.py:548; RED=app/chamados/tests/test_dia_batida_c1.py:114,146,368
 ```
 
-## 18/12 02:47 · sessao c4bfd5fcc432 · O122-ETAPA-2 · construtor · origem=Code
-
-**O122-ETAPA-2 — cura entregue para verificação.**
-
-- Lista, fragmento e JSON textual usam o mesmo fragmento de linha, com `textContent`, `data-nome` e fold conforme o JS. [views.py:93](escala/views.py#L93) · [hasner_filters.py:76](core/templatetags/hasner_filters.py#L76)
-- RED de propriedade cobre os contraexemplos solicitados, termos presentes e ausentes nas três leituras. [test_o122_etapa2_filtro_em_tipos.py:551](escala/tests/test_o122_etapa2_filtro_em_tipos.py#L551)
-- [r.md](r.md) contém quatro mutantes m21, cinco mutantes anteriores atualizados e o corpo do commit com LEI-AKITA. Os nove blocos passaram em `git apply --check`. [nao verificado]
-
-**Pendências de certificação**
-
-- Suíte, RED na c10, morte dos mutantes e contagem efetiva de consultas [nao verificado]. [nao verificado]
-- Aplicabilidade de m01–m17 e m19 [nao verificado]. Manifesto original indisponível na cópia.
-- O JSON textual reaproveita o posto carregado pelo vínculo e destina a consulta substituída ao catálogo. Comportamento sob alteração concorrente de posto [nao verificado]. [views.py:172](escala/views.py#L172)
-
-Corpo do commit entregue em [r.md](r.md#corpo-do-commit-a-cargo-do-integrador), respeitando a proibição de executar `git commit`. [nao verificado]
-
-_4071 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4072 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
