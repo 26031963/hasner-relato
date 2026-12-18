@@ -1,7 +1,427 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 04:51** · publicado em **18/12/2026 04:50** (UTC-3)
+> Ultima resposta processada: **18/12/2026 04:55** · publicado em **18/12/2026 04:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 04:55 · sessao b9fc8c640901 · PORTA-DO-EXPORT-SEM-BECO · leitura · origem=Code
+
+RESUMO: verde | proximo: rodar na sombra | onde: app/colaboradores/models.py:41
+
+Conteúdo para `r.md`, respeitando a ordem de somente leitura.
+
+```python
+import sys
+sys.dont_write_bytecode = True
+
+import logging
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from io import StringIO
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.db.models import Q
+from django.utils import timezone
+
+# app/colaboradores/models.py:40,283,311
+from colaboradores.models import Empresa, Colaborador
+# app/colaboradores/services/cadastro.py:53
+from colaboradores.services.cadastro import codigo_dominio_e_numerico
+# app/folha/models.py:75
+from folha.models import ExportacaoDominio
+# app/folha/export.py:224,266,668,799,802,879
+from folha.export import (
+    partes_da_linha, validar_layout_dominio, competencia_entregue,
+    STATUS_NO_TXT, montar_linhas_export, classificar_export,
+)
+# app/folha/porta_export.py:374,1237
+from folha.porta_export import medir, resultado_de
+# app/ponto/services/he_pendente_lavrado.py:76,98,125,217,313
+from ponto.services import he_pendente_lavrado as he
+# app/ponto/janelas.py:66
+from ponto.janelas import janela_fechamento
+# app/ponto/services/fechamento.py:627
+from ponto.services.fechamento import recalcular_fechamento_mes
+from ponto.models import FechamentoMensal
+
+MES, ANO = 11, 2026
+ALVOS = ("J.A", "Seg", "G3")
+saida = []
+
+
+def emitir(*args):
+    saida.append(args)
+
+
+def matriculas_txt(linhas):
+    return {
+        p["matricula"] for linha in linhas
+        if (p := partes_da_linha(linha)) and p["reg"] == "10"
+    }
+
+
+def dias_retidos(itens):
+    # app/folha/export.py:1143-1151
+    return {
+        (i["colaborador_id"], d["data"]): d["minutos"]
+        for i in itens if i["motivo"] == "he_sem_decisao"
+        for d in i["dias_he_sem_decisao"]
+    }
+
+
+def retrato_pos_medicao(emp, r, retrato, hora, agora):
+    # Projecao em memoria da atualizacao do selo.
+    # app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:42-60
+    # app/ponto/services/he_pendente_lavrado.py:287-310
+    ini, fim = janela_fechamento(MES, ANO, emp)
+    decisoes = he._decisoes_da_janela(emp, ini, fim)
+
+    if hora is None:
+        retrato = he.apurar(emp, MES, ANO, decisoes=decisoes)
+    retrato = retrato or {}
+
+    vivos = {cid: {} for cid in r["_colabs_he_medidos"]}
+    for ponta in r["he_pendente"]:
+        vivos[ponta["colab"]][ponta["dia"]] = ponta["minutos_do_dia"]
+
+    foto = {linha["colab"]: linha for linha in retrato.get("colabs", ())}
+    gravados = {
+        cid: {d["data"]: d["minutos"] for d in linha["dias"]}
+        for cid, linha in foto.items()
+    }
+    alterados = [
+        cid for cid, dias in vivos.items()
+        if dias != gravados.get(cid, {})
+    ]
+
+    for c in Colaborador.objects.filter(pk__in=alterados).select_related("empresa"):
+        dias = he.dias_na_janela(c, ini, fim, ANO, agora)
+        linha = he._linha_do_colaborador(c, dias, decisoes)
+        if linha:
+            foto[c.pk] = linha
+        else:
+            foto.pop(c.pk, None)
+
+    return dict(retrato, colabs=list(foto.values()))
+
+
+def apuracao(emp, agora):
+    # app/folha/views.py:157-190
+    fechs = list(recalcular_fechamento_mes(
+        MES, ANO, empresa_id=emp.pk,
+        somente_leitura=True, retornar_objeto=True,
+        propagar_falha=True, agora=agora,
+    ).values())
+    abertos = dict(FechamentoMensal.objects.filter(
+        colaborador__empresa=emp, mes=MES, ano=ANO,
+        status__in=STATUS_NO_TXT,
+    ).values_list("colaborador_id", "turnos_abertos"))
+    return fechs, abertos
+
+
+def classificar(emp, fechs, abertos):
+    return classificar_export(
+        emp, MES, ANO, fechamentos=fechs,
+        abertos_gravados=abertos,
+    )
+
+
+def conferir_txt(emp, linhas, grupos, itens=None, fechs=None):
+    mats = matriculas_txt(linhas)
+    erros = len(validar_layout_dominio(linhas))
+    ids_txt, ambiguos, sem_cadastro = set(), set(), 0
+
+    if itens is not None:
+        aptos = {i["colaborador_id"] for i in itens if i["status"] == "entra"}
+        elegiveis = {
+            f.colaborador_id: f for f in fechs
+            if f.status in STATUS_NO_TXT and f.colaborador_id in aptos
+        }
+
+    for mat in mats:
+        ids = set(grupos.get(mat, ()))
+        if itens is not None:
+            ids &= elegiveis.keys()
+            # Resolve colisao na geracao pela propria montagem.
+            if len(ids) > 1:
+                ids = {
+                    cid for cid in ids
+                    if montar_linhas_export(
+                        emp, MES, ANO, itens=itens,
+                        fechamentos=[elegiveis[cid]],
+                    )[0]
+                }
+        elif len(ids) > 1:
+            ambiguos |= ids
+            continue
+
+        if ids:
+            ids_txt |= ids
+        else:
+            sem_cadastro += 1
+
+    emitivel = not erros and not ambiguos and not sem_cadastro
+    emitir("empresa", emp.pk,
+           "colabs_txt", len(ids_txt) if emitivel else "[nao verificado]",
+           "matriculas_txt", len(mats),
+           "colabs_txt_identificados", sorted(ids_txt),
+           "colabs_txt_ambiguos", sorted(ambiguos),
+           "matriculas_sem_cadastro", sem_cadastro,
+           "linhas", len(linhas), "layout_valido", erros == 0,
+           "erros_layout", erros, "txt_vazio", not linhas)
+    return mats, ids_txt
+
+
+def sondar(emp, grupos):
+    agora = timezone.now()
+    cadastro_original = emp.he_pendente_trava_export
+
+    # Cadastro ligado exclusivamente no objeto Python.
+    # app/folha/export.py:1109
+    emp.he_pendente_trava_export = True
+    r = medir(emp, MES, ANO)
+    resultado = resultado_de(r)
+
+    minutos = {
+        (p["colab"], p["dia"]): p["minutos_do_dia"]
+        for p in r["he_pendente"]
+    }
+    medidos = {k: minutos[k] for k in r["he_pendente_trava_dias"]}
+
+    emitir("empresa", emp.pk,
+           "cadastro_original", cadastro_original,
+           "cadastro_sonda", emp.he_pendente_trava_export,
+           "janela_he_ativa", emp.janela_he_ativa,
+           "dias_medidos", len(medidos),
+           "falhas_proprias", r["falhas_proprias"],
+           "falhas_competencia", r["falhas_da_competencia"],
+           "falhas", r["falhas"],
+           "resultado_porta", resultado["resultado"])
+
+    entregue = competencia_entregue(emp.pk, MES, ANO, registro=True)
+    fechs, abertos = apuracao(emp, agora)
+
+    emp.he_pendente_trava_export = False
+    antes = classificar(emp, fechs, abertos)
+    emp.he_pendente_trava_export = True
+
+    lavrado = classificar(emp, fechs, abertos)
+    itens = lavrado
+
+    if not entregue and emp.janela_he_ativa:
+        retrato, hora = he.ler(emp, MES, ANO)
+        projetado = retrato_pos_medicao(emp, r, retrato, hora, agora)
+        if projetado.get("erros"):
+            emitir("empresa", emp.pk, "erros_retrato",
+                   projetado["erros"], "[nao verificado]")
+            raise RuntimeError("retrato incompleto")
+
+        # O juiz importa ler() dentro de classificar_export.
+        # app/folha/export.py:1114,1127-1151
+        with patch.object(he, "ler", return_value=(projetado, hora)):
+            itens = classificar(emp, fechs, abertos)
+
+    retidos = dias_retidos(itens)
+    ids_retidos = {cid for cid, _ in retidos}
+    aptos_antes = {i["colaborador_id"] for i in antes if i["status"] == "entra"}
+    aptos_depois = {i["colaborador_id"] for i in itens if i["status"] == "entra"}
+
+    emitir("empresa", emp.pk, "entregue", bool(entregue),
+           "dias_retidos_lavrado", len(dias_retidos(lavrado)),
+           "dias_retidos", len(retidos),
+           "colabs_retidos_he", len(ids_retidos),
+           "aptos_antes", len(aptos_antes),
+           "aptos_depois", len(aptos_depois),
+           "demais_aptos_preservados",
+           aptos_depois == aptos_antes - ids_retidos,
+           "medicao_igual_retencao", medidos == retidos)
+
+    for (cid, dia), min_dia in sorted(retidos.items()):
+        emitir("empresa", emp.pk, "retido", "colab", cid,
+               "dia", dia, "minutos", min_dia)
+
+    for cid, dia in sorted(medidos.keys() | retidos.keys()):
+        if medidos.get((cid, dia)) != retidos.get((cid, dia)):
+            emitir("empresa", emp.pk, "diferenca_medicao_retencao",
+                   "colab", cid, "dia", dia,
+                   "medido", medidos.get((cid, dia)),
+                   "retido", retidos.get((cid, dia)))
+
+    if entregue:
+        # A competencia entregue conserva o TXT vigente.
+        linhas = entregue.conteudo.splitlines()
+        emitir("empresa", emp.pk, "origem_txt", "vigente")
+        mats, ids_txt = conferir_txt(emp, linhas, grupos)
+    else:
+        linhas, _ = montar_linhas_export(
+            emp, MES, ANO, itens=itens, fechamentos=fechs,
+        )
+        demais, _ = montar_linhas_export(
+            emp, MES, ANO, itens=antes,
+            fechamentos=[f for f in fechs if f.colaborador_id not in ids_retidos],
+        )
+        emitir("empresa", emp.pk, "origem_txt", "geracao_projetada",
+               "linhas_demais_preservadas", Counter(linhas) == Counter(demais))
+        mats, ids_txt = conferir_txt(emp, linhas, grupos, itens, fechs)
+        emitir("empresa", emp.pk, "aptos_sem_linhas",
+               sorted(aptos_depois - ids_txt))
+
+    emitir("empresa", emp.pk,
+           "retidos_identificados_no_txt", sorted(ids_retidos & ids_txt),
+           "retidos_com_matricula_no_txt",
+           sorted(cid for mat in mats for cid in grupos.get(mat, ())
+                  if cid in ids_retidos))
+    return retidos
+
+
+def censo_cadastro():
+    grupos = defaultdict(lambda: defaultdict(set))
+    invalidos = defaultdict(lambda: defaultdict(set))
+    # Todos os vinculos, inclusive os desligados.
+    # app/colaboradores/models.py:311-320
+    for eid, cid, codigo in Colaborador.objects.values_list(
+        "empresa_id", "pk", "codigo_dominio",
+    ):
+        codigo = (codigo or "").strip()
+        if not codigo:
+            continue
+        if codigo_dominio_e_numerico(codigo) and len(codigo) <= 10:
+            grupos[eid][codigo.zfill(10)].add(cid)
+        else:
+            invalidos[eid][codigo].add(cid)
+    return grupos, invalidos
+
+
+def sondar_duplicados(grupos, invalidos, retencoes):
+    # Mesmo identificador da dispensa em app/folha/export.py:1120-1125.
+    total = 0
+    for eid in sorted(grupos.keys() | invalidos.keys()):
+        duplicados = {
+            mat: ids for mat, ids in grupos[eid].items() if len(ids) > 1
+        }
+        invalidos_repetidos = [
+            ids for ids in invalidos[eid].values() if len(ids) > 1
+        ]
+        total += len(duplicados)
+
+        if invalidos_repetidos:
+            emitir("empresa", eid, "grupos_codigos_invalidos_repetidos",
+                   len(invalidos_repetidos),
+                   "colabs", [sorted(ids) for ids in invalidos_repetidos])
+
+        if not duplicados:
+            continue
+
+        entregas = defaultdict(list)
+        comps = ExportacaoDominio.objects.filter(
+            empresa_id=eid,
+        ).order_by("ano", "mes").values_list("mes", "ano").distinct()
+
+        for mes, ano in comps:
+            reg = competencia_entregue(eid, mes, ano, registro=True)
+            if reg:
+                for mat in matriculas_txt(reg.conteudo.splitlines()) & duplicados.keys():
+                    entregas[mat].append((mes, ano))
+
+        retidos = retencoes.get(eid)
+        if retidos is None:
+            # Para empresas fora da sonda, consulta o juiz sobre o gravado.
+            # app/folha/export.py:879-905
+            emp = Empresa.objects.get(pk=eid)
+            retidos = dias_retidos(classificar_export(emp, MES, ANO))
+            origem = "gravado"
+        else:
+            origem = "sonda"
+
+        ids_retidos = {cid for cid, _ in retidos}
+        for mat, ids in sorted(duplicados.items()):
+            emitir("empresa", eid, "matricula_repetida", mat,
+                   "contagem", len(ids), "colabs", sorted(ids),
+                   "toca_retido", bool(ids & ids_retidos),
+                   "colabs_retidos", sorted(ids & ids_retidos),
+                   "origem_retencao", origem,
+                   "toca_entregue", bool(entregas[mat]),
+                   "competencias_entregues_com_matricula", entregas[mat])
+
+    emitir("total_grupos_matriculas_repetidas", total)
+
+
+nivel_anterior = logging.root.manager.disable
+logging.disable(logging.CRITICAL)
+
+try:
+    with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+        with transaction.atomic():
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+                )
+
+            grupos, invalidos = censo_cadastro()
+            retencoes = {}
+
+            # app/colaboradores/models.py:41-44,165-170
+            # nome e propriedade que retorna nome_fantasia ou razao_social.
+            pks_por_alvo = {}
+
+            for curto in ALVOS:
+                pks = set(Empresa.objects.filter(
+                    Q(nome_fantasia__icontains=curto)
+                    | Q(razao_social__icontains=curto)
+                ).values_list("pk", flat=True))
+
+                pks_por_alvo[curto] = pks
+
+                if len(pks) == 1:
+                    emitir("alvo", curto, "empresa_pks", sorted(pks))
+                else:
+                    emitir("alvo", curto, "empresa_pks",
+                           sorted(pks), "[nao verificado]")
+
+            pks_aval = set().union(*pks_por_alvo.values())
+
+            # app/colaboradores/models.py:44
+            pks_ativas = set(Empresa.objects.filter(
+                ativa=True,
+            ).values_list("pk", flat=True))
+
+            for eid in sorted(pks_ativas | pks_aval):
+                try:
+                    with transaction.atomic():
+                        retencoes[eid] = sondar(
+                            Empresa.objects.get(pk=eid), grupos[eid],
+                        )
+                except Exception as erro:
+                    emitir("empresa", eid, "[nao verificado]", type(erro).__name__)
+
+            emitir("empresas_ativas", len(pks_ativas),
+                   "empresas_ativas_medidas",
+                   len(pks_ativas & retencoes.keys()))
+
+            pks_aval_medidas = pks_aval & retencoes.keys()
+            total = sum(len(retencoes[eid]) for eid in pks_aval_medidas)
+
+            emitir("empresas_medidas", len(pks_aval_medidas),
+                   "dias_retidos_medidos", total,
+                   "esperado", 18,
+                   "total_confere",
+                   all(len(pks) == 1 for pks in pks_por_alvo.values())
+                   and len(pks_aval_medidas) == 3
+                   and total == 18)
+
+            sondar_duplicados(grupos, invalidos, retencoes)
+
+except Exception as erro:
+    emitir("[nao verificado]", type(erro).__name__)
+finally:
+    logging.disable(nivel_anterior)
+    for linha in saida:
+        print(*linha)
+```
+
+- Busca `icontains` nos dois campos de nome existentes. A propriedade `nome` deriva desses campos. (`app/colaboradores/models.py:41-42,165-170`)
+- Mede toda empresa ativa e toda candidata aos alvos, uma vez por PK. (`app/colaboradores/models.py:44`)
+- Confirma os 18 dias somente com três alvos identificados univocamente, três PKs distintos e medidos. Resultado na sombra [nao verificado].
 
 ## 18/12 04:51 · sessao 51df1170c5f5 · PORTA-DO-EXPORT-SEM-BECO · leitura · origem=Code
 
@@ -1539,214 +1959,4 @@ O relatório contém também as duas mensagens de commit com LEI-AKITA e a fila 
 
 **Certificação Django, execução dos mutantes e impacto na frota** [nao verificado].
 
-## 18/12 03:14 · sessao e5cbd492389b · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-**OBRA: SELOS-LENTOS-CENSO-300 — bw2 construída.**
-
-### Entrega
-
-- Contrato `SELOS_MUNDO_DIR` documentado, com fotografias, saídas e códigos de retorno entregues somente para leitura. `bin/suite_impacto_host.sh:4-11,291`.
-- Aquisição do cpuset, inventário normal e MORDE, e par do prepush implementada no executor. `bin/suite_impacto_host.sh:80-216`.
-- Validação dos caminhos canonicalizados e das opções de montagem antes do Docker. `bin/suite_impacto_host.sh:163-209`.
-- Tetos preservados, descontando o tempo das medições. `bin/suite_impacto_host.sh:28-32,263-289`.
-- Os três selos fechados permanecem intactos. Sua adaptação cabe ao Opus.
-
-### RED observado
-
-| Caso | Resultado local |
-|---|---|
-| Base sem a cura | rc 1 |
-| Contrato novo com a cura | rc 0 |
-| 13 mutantes, individualmente | rc 1 |
-| Sete testes existentes do executor | 7 passaram | [nao verificado]
-| RED manual do cpuset da bw1 | rc 1, pendente do leitor fechado |
-
-Referências: `bin/tests/test_suite_impacto_host_mundo.sh:249-339`, `bin/tests/test_suite_impacto.py:957-1041`.
-
-Adotei configuração de banco sintética no inventário offline e preparação descartável do diretório de logs quando ausente na candidata. `bin/suite_impacto_host.sh:101-125`.
-
-**Docker real, bateria completa e certificação pelo Code e Opus: [nao verificado].**
-
-### Mutantes para o r.md
-
-**m_bw2_mundo_rw**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -290,3 +290,3 @@
-     fi
--    montagem+=(--ro-bind "$mundo" /run/selos-mundo --setenv SELOS_MUNDO_DIR /run/selos-mundo)
-+    montagem+=(--bind "$mundo" /run/selos-mundo --setenv SELOS_MUNDO_DIR /run/selos-mundo)
- fi
-```
-
-**m_bw2_ps_falho**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -87,3 +87,3 @@
-   local nomes nome cmd cs
--  nomes=$(docker ps --format '{{.Names}}') || return $?
-+  nomes=$(docker ps --format '{{.Names}}') || true
-   while IFS= read -r nome; do
-```
-
-**m_bw2_inspect_falho**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -92,3 +92,3 @@
-     [[ "$nome" =~ ^[a-zA-Z0-9][a-zA-Z0-9_.-]*$ ]] || return 1
--    cmd=$(docker inspect "$nome" --format '{{.Path}} {{range .Args}}{{.}} {{end}}') || return $?
-+    cmd=$(docker inspect "$nome" --format '{{.Path}} {{range .Args}}{{.}} {{end}}') || true
-     cs=$(docker inspect "$nome" --format '{{.HostConfig.CpusetCpus}}') || return $?
-```
-
-**m_bw2_rc_fabricado**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -82,3 +82,3 @@
-   timeout --foreground -k 5 "$limite" "$@" >"$arquivo_out" 2>&1 || rc=$?
--  printf '%s\n' "$rc" > "$arquivo_rc"
-+  printf '%s\n' 0 > "$arquivo_rc"
- }
-```
-
-**m_bw2_morde**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -136,3 +136,3 @@
- assert len(achadas) == 1, 'a ancora do caso que MORDE saiu do inventario: %d' % len(achadas)
--io.open(P, 'w', encoding='utf-8').write(t.replace(achadas[0], ''))
-+io.open(P, 'w', encoding='utf-8').write(t)
- PYEOF
-```
-
-**m_bw2_montagem_fora**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -172,3 +172,3 @@
-         origem=$(realpath -e -- "${argumento%:/app/staticfiles:ro}") || return 1
--        [[ "$origem" == "$copia/"* || "$origem" == "$arvore/"* ]] || return 1
-+        :
-         [[ -d "$origem" && "$origem" != *:* ]] || return 1
-```
-
-**m_bw2_montagem_rw**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -170,4 +170,4 @@
-       -v)
--        [[ -z $estatico && "$argumento" == /*:/app/staticfiles:ro ]] || return 1
--        origem=$(realpath -e -- "${argumento%:/app/staticfiles:ro}") || return 1
-+        [[ -z $estatico && "$argumento" == /*:/app/staticfiles:* ]] || return 1
-+        origem=$(realpath -e -- "${argumento%:/app/staticfiles:*}") || return 1
-         [[ "$origem" == "$copia/"* || "$origem" == "$arvore/"* ]] || return 1
-```
-
-**m_bw2_socket**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -155,3 +155,3 @@
-   fi
--  "${limite_cmd[@]}" bwrap --die-with-parent --unshare-net --unshare-pid --ro-bind / / --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run \
-+  "${limite_cmd[@]}" bwrap --die-with-parent --unshare-net --unshare-pid --ro-bind / / --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run --ro-bind /run/docker.sock /run/docker.sock \
-     "${montagem[@]}" "${git_mount[@]}" --chdir "$copia" --setenv TMPDIR /tmp "$@" </dev/null
-```
-
-**m_bw2_teto**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -29,3 +29,3 @@
-       test_publicacao_sem_nome.sh) teto=$((teto - ${SELOS_NOMES_GASTO:-0})) ;;
--      test_cpuset_de_teste.sh) teto=$((teto - ${SELOS_CPUSET_GASTO:-0})) ;;
-+      test_cpuset_de_teste.sh) : ;;
-       test_inventario_pessoal_no_commit.sh) teto=$((teto - ${SELOS_INVENTARIO_GASTO:-0})) ;;
-```
-
-**m_bw2_recursos_candidata**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -269,3 +269,3 @@
-       # A fonte de recursos é a mesma do executor confiável, jamais da candidata.
--      source "$porta/recursos.sh" >/dev/null 2>&1 || recursos_ok=0
-+      source "$copia/bin/recursos.sh" >/dev/null 2>&1 || recursos_ok=0
-     fi
-```
-
-**m_bw2_sem_bwrap_sem_viva**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -231,3 +231,3 @@
- command -v bwrap >/dev/null || { echo 'SELOS HOST: bwrap indisponível' >&2; exit 1; }
--[ -d "$viva" ] || viva=$copia
-+if ! [ -d "$viva" ]; then selos_host "$copia/bin/tests"; exit $?; fi
- montagem=(--ro-bind "$copia" "$viva")
-```
-
-**m_bw2_sem_preparo_app**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -119,3 +119,3 @@
-   [[ ! -L "$app_inventario/logs" ]] || return 1
--  if [ ! -d "$app_inventario/logs" ]; then
-+  if false; then
-     app_inventario="$trabalho/app"
-```
-
-**m_bw2_opcao_arbitraria**
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -180,3 +180,3 @@
-         esac ;;
--      *) return 1 ;;
-+      *) : ;;
-     esac
-```
-
-### Commits reservados ao Code [nao verificado]
-
-O RED foi executado antes da cura. A proibição expressa de `git commit` no brief impediu a criação dos dois commits. [nao verificado]
-
-Corpo do RED:
-
-```text
-LEI-AKITA — padrão juiz único: cobrar a fronteira MUNDO pela porta real.
-
-OBRA: SELOS-LENTOS-CENSO-300
-```
-
-Corpo da cura:
-
-```text
-LEI-AKITA — padrão juiz único: medir no executor confiável e preservar o julgamento pelos selos.
-
-OBRA: SELOS-LENTOS-CENSO-300
-```
-
-Arquivos entregues: [executor](../bin/suite_impacto_host.sh) e [RED](../bin/tests/test_suite_impacto_host_mundo.sh).
-
-_4082 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4083 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
