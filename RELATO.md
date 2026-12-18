@@ -1,6 +1,6 @@
 DESENHO O317: lei=escritor unico pergunta=na fatia 1/2 so as batidas do mesmo ato respeitam a chave do mapa do ato e a lavra da celula fica para a fatia 2/2 app/ponto/portas/celula.py:1546, solta o merge? sim, so a arvore ddc1df810cc8007c919870f1d43ce198490358d3; se a main andar, juncao refeita, qualquer que seja o hash, com inteira verde -- aval O317-LAVRA-CELULA-1812-1100
-AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 DESENHO DESLIGADO-PORTA-DO-CHAMADO: lei=juiz unico pergunta=as portas que abrem ou reabrem chamado e pergunta perguntam ao juiz unico esta_desligado sob a trava do colaborador e recusam para desligado app/chamados/services/trava_do_colaborador.py:103, solta o merge? sim, so a arvore 112ed910d30fb212c11669f77c62d5a7b6934fff; se a main andar, juncao refeita, qualquer que seja o hash, com inteira verde e opus final novo -- aval DESLIGADO-SOLTA-M2-1812-1115
+AVISO: DISCO-VIGIA / em 78%, volume do Postgres de prod em 78% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 PAREI: censo-INTERVALO-PRE-ASSINALADO-CONTRATO | RESPONDIDA por conferencia do aval INTERVALO-PERGUNTA-A-L084-1812-1145 (18/12 11:50, censo fechado na secao F de logs/avais/INTERVALO-PERGUNTA-A-L084-1812-1145/rodada1/r.md)
 
 RESPONDIDA por clear_auto (18/12 12:18): PAREI: ! CLEAR | espera Ronald -- (18/12 12:1x) PRONTO PARA CLEAR. Marco: O156 no ar 161af1299. Destacados seguem sozinhos, com rc em arquivo: construtor_c69 da INTERVALO, construtor_f3 da O317, volta_e4b da SELOS-LENTOS, lei_criterio da MOTOR; proximo passo de cada uma em logs/<OBRA>/PROXIMO.md
@@ -10215,6 +10215,12 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 12:17 main agora 161af1299 (O156 no ar): a f3 se refaz sobre ela
 - 12:17 lei_criterio (Codex leitura) em voo, destacada
 - 12:17 volta_e4b em voo, destacada; a main andou para 161af1299
+- 12:21 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c69/r.rc (12:18 rc=0)
+- 12:21 INTERVALO-PRE-ASSINALADO-CONTRATO c69 sobre a main 161af1299: RED 8ab3debb1, cura d1d09c9f7; cadeia lancada (recorte, volta, verificador, 46 mutantes, inteira); DIFF main x c69 das comps 10/11/12 e sonda da L-084 na sombra (logs/INTERVALO-PRE-ASSINALADO-CONTRATO/diff_c69 e mede_l084_c69)
+- 12:23 O156 FECHADA: smoke de leitura do cartao em prod, 48 cartoes (09 e 11/2026), Total Trabalhado = soma dos dias em todos, 7 com a linha de folga trabalhada, 0 erro (logs/O156/smoke_prod/out.txt)
+- 12:23 colhido MOTOR-LE-O-TURNO lei_criterio/r.rc (12:21 rc=0)
+- 12:23 DESPACHO MOTOR-LE-O-TURNO: sonda_origem (origem dos 432 min de HE100, so o par escolhido fecha, comp 10) -> Codex
+- 12:23 MOTOR 1/N: lacuna de alcance: o predicado existente turno_cruza_meia_noite separa os 11 da origem e leva junto 3 domingos da comp 10; col788 (2 pares) vai ao admin. A pergunta sobe com os numeros da sonda
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12942,6 +12948,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 12:22:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a2619418af (2504 car., na trilha privada)
 
 **18/12 11:37:01 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:74c64fe42c (1512 car., na trilha privada)
 
