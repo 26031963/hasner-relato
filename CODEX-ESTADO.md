@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 18:57** · publicado em **18/12/2026 18:57** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:00** · publicado em **18/12/2026 19:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:00 · sessao 150605080e16 · REGISTRO-LIMPO-1812-1830 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: ajustar o PRONTO literal e conferir a GRADE | onde: app/docs/LEIS.md:62
+
+**A. Números e referências**
+
+- As contas fecham: 592 = 363 arquiváveis + 229 dívidas. Os baldes, as 74 de dinheiro e os vereditos individuais permanecem [nao verificado] independentemente do laudo fornecido.
+- Conferidos **278 históricos, 242 atuais e 36 baixados**. São 108 de tela, 123 de portas e 11 de feriado/prazo. `app/docs/BACKLOG.md:2970–3296`, `app/core/juizes.py:494,770,1073`.
+- A classificação 105/26/111 fecha aritmeticamente. Sua validade integral na frota permanece [nao verificado].
+
+**B. Escopo**
+
+- O construtor da baixa cabe no pedaço 3. A proibição de construtor está no pedaço 2 do aval fornecido. A baixa deve usar o rito existente, identificado por família, arquivo e impressão. `app/core/registro_baixa.py:10–19`.
+- A correção E altera o PRONTO literal de 363 arquivados para marcas mais exceções. ORFAS-VOLTOU efetivamente reabriu. As exceções devem constar como saldo incompleto enquanto o critério literal vigorar. `app/docs/CORTES.md:745`, `app/docs/LEIS.md:62`.
+
+**C. Leis e correções A–G**
+
+- **A/G, FOLHA-ESTRATIFICA:** resolvidas. Filtro causal, universo inteiro, FP/FN zero e competência anterior sem ajuste. `app/docs/CORTES.md:724`.
+- **B, L-099:** resolvida. Somente ESTRUTURA vira fatia. `app/docs/LEIS.md:124`. A referência `:534` corresponde ao registro da FOLHA-ESTRATIFICA.
+- **C, quarta pergunta:** resolvida. `app/docs/PROMPTS.md:3906`.
+- **D, L-118:** corrigida a conduta. Cada baixa exige condição escrita em corte, medida na frota, universo não vazio, contador com teste no mesmo commit e reversão. Os 26 são candidatos. TELA-55 permanece expressamente pendente. `app/docs/LEIS.md:141`, `app/core/juizes.py:898–900`.
+- **E, L-109:** resolvido o problema de preservação e teto de 300 caracteres, exigido o arquivamento no mesmo commit. A marca `FECHADA` é reconhecida. `app/docs/LEIS.md:137`, `bin/hook_stop_fila1.py:66,157–177`.
+
+**Fonte única — pedaço 4**
+
+Os três registros existem. O INVENTARIO-GERADOR consome a GRADE-MESTRA e `gerar_backlog.py` deriva os sítios de PENDENTES, preservando o bloco manual. `bin/gerar_inventario.py:715–716`, `bin/gerar_backlog.py:63–134`.
+
+Há divergência na cópia: o RELATO declara a conciliação de 11/12, mas a GRADE ainda apresenta 469 obras e estados antigos. Exemplo, FECHAR3-SOBREVIVENTE-NO-RECONCILIAR consta registrada na GRADE e fechada no BACKLOG. `app/docs/RELATO.md:2385`, `app/docs/GRADE-MESTRA.json:100`, `app/docs/BACKLOG.md:934`.
+
+O contrato existente define o JSON como fonte da própria GRADE. A autoridade conjunta dos três registros ainda cabe ao contrato do pedaço 4. `app/docs/PROMPTS.md:3495`, `app/docs/GRADE-MESTRA.md:2–6`.
+
+**D. PRONTO verificável**
+
+- Arquivo: 363 marcas efetivas, estados anteriores preservados integralmente e teto de 300. `app/docs/LEIS.md:137`.
+- Peneira: 229 vereditos com medida causal e destino, respeitando o teto do RELATO. `app/docs/CORTES.md:724`, `app/docs/LEIS.md:157`.
+- O31: 111 conclusões e baixas individualmente comprovadas pelo rito L-118. O teste de tamanho da lista é insuficiente como prova de cura. `app/core/tests/test_contract_juiz_tela.py:56`, `app/docs/LEIS.md:141`.
+- Fonte única: contrato apresentado ao chat, conforme o aval fornecido.
+
+As correções resolvem as divergências de conduta das conferências anteriores. Permanecem a divergência do PRONTO literal e a conciliação da GRADE na cópia. Os números de produção [nao verificado] condicionam as baixas e os destinos, impedindo declarar o PRONTO antecipadamente.
+
+**perguntas de lei: 0**
 
 ## 18/12 18:57 · sessao 9d995385e24e · REGISTRO-LIMPO · leitura · origem=Code
 
@@ -2660,23 +2702,4 @@ Das 229 dívidas, 74 tocam dinheiro e 155 não. As novas dívidas são 1522, 154
 
 A sonda incompleta da linha 1923 conserva SEM PROVA, com 12 não lidos. A lista completa de SEM PROVA foi enviada ao agente principal.
 
-## 18/12 18:07 · sessao 2f31adb96f6a · - · - · origem=Ronald (tmux)
-
-Amostra de dez dívidas conferida na cópia. Os resíduos examinados permanecem nos sítios abaixo.
-
-| Linha | Resultado | Evidência |
-|---:|---|---|
-| 1369 | Exige pontas adjacentes para reconhecer a pausa. | `app/escala/utils.py:473–485` |
-| 1402 | TXT ainda deriva faltas pelo catálogo e pelas ausências. | `app/folha/export.py:169–185,851–855` |
-| 1522 | Reabertura automática sem consulta explícita a K6 no percurso examinado. | `app/ponto/signals.py:293–311`; `app/chamados/models.py:2672–2691` |
-| 1549 | Topo soma horas normais e a coluna paga inclui folgas. | `app/relatorios/pdf_espelho.py:448,616–620`; `app/ponto/services/dia_pago.py:913–924` |
-| 1553 | Ausência de geradora mantém seleção alternativa por vigência. | `app/escala/alimentacao.py:280–298` |
-| 1787 | Alimentação sem deduplicação, seguida de soma por período. | `app/ponto/calculador/alimentacao.py:318`; `app/ponto/calculador/regras.py:278–284` |
-| 2184 | Gravação integral de instância previamente carregada. | `app/colaboradores/views.py:349,377`; `app/colaboradores/services/colaborador.py:152–160` |
-| 2475 | Invalidação do previsto sem recorte de competência. | `app/ponto/services/fechamento.py:2019–2025` |
-| 2578 | Sonda confirma uma divergência entre lâmpada e pergunta viva. | `x_9_sonda.txt:12`; `app/chamados/juizes.py:1684–1691` |
-| 2782 | HTTP 400 elimina entrada offline e erro HTTP 5xx não enfileira. | `app/static/pwa.js:166–173`; `app/templates/ponto/bater_ponto_v2.html:366–381` |
-
-Os efeitos financeiros atuais e o tamanho dos passivos permanecem [nao verificado]. Nenhum arquivo alterado.
-
-_4458 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4459 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
