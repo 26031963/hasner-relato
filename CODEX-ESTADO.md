@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:03** · publicado em **18/12/2026 13:03** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:05** · publicado em **18/12/2026 13:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:05 · sessao ce9857b29eec · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a regua do PRONTO 2 e conferir o contrato do registro | onde: CLAUDE.md:29
+
+**A. Referências**
+
+- As partes (a), (c) e (d) constam do anexo fornecido. As obras citadas existem no BACKLOG. A classificação M/X confere nos pontos centrais (`bin/acorda.py:109-115`, `bin/rc_sem_colher.py:465-485`, `app/docs/BACKLOG.md:1525-1535`, `2394`, `2965-2967`).
+- O mapa declara outro hash. Há divergência concreta na bateria de host, cuja cópia atual exige `bwrap` (`bin/suite_impacto_host.sh:293`). A existência física do mapa em logs [nao verificado].
+- **42% = (75 A + 9 C + 309 S)/942 = 41,72%.** São linhas de rc classificados, incluindo duplicatas, cancelamentos e etapas não abertas. O agregado contém 987 vermelhos. A conta comparável exige o mesmo universo e unidade de contagem. A referência deduplicada por job efetivamente lançado [nao verificado]. (`x_2_mapa.md:60-79`, anexo fornecido).
+
+**B. Lei**
+
+- A exceção literal do Ronald autoriza esta fatia perante a moratória (`app/docs/BACKLOG.md:3328`). O x_3 também supera o descongelamento da 3b. Permanece a ordem de pouso ESMERIL fatia 1 → PETREA → restante (`app/docs/BACKLOG.md:2010`, `app/docs/CORTES.md:700`).
+- Falta comprovar o contrato específico de cinco linhas, especialmente falha, limite e desligamento (`app/docs/PISTA.md:174-180`).
+- O primeiro efeito real precisa ser registrado no RELATO, com arquivo e hora (`.claude/skills/raias-e-pouso/SKILL.md:68-72`).
+- Escritor canônico único, tripwire e leitor da autoridade gravada são obrigatórios. O núcleo recebe o veredito da autoridade competente (`app/docs/LEIS.md:60`, `65`).
+
+**C. Pétrea**
+
+- `codex_pergunta.sh`, `codex_admissao.py`, `disjuntor.py`, `hook_stop_fila1.py` e seus selos estão na JUIZ-FECHADA. Inclusive `test_acorda.sh` e `test_rc_sem_colher.sh` (`bin/codex_pergunta.sh:285-302`, `bin/tests/test_acorda.sh:60-61`, `bin/tests/test_rc_sem_colher.sh:82`).
+- Para esta fatia, a construção Codex desses arquivos espera a habilitação da PETREA. O opus constrói a própria habilitação, conforme corte específico (`CLAUDE.md:297-305`, `app/docs/PROMPTS.md:3940`). `CLAUDE.md` e `.claude/` também estão protegidos por tags.
+- Suite, volta, ACORDA, `rc_sem_colher.py` e módulo novo em `bin/` comum cabem ao Codex (`CLAUDE.md:279-284`). Todo diff pétreo exige mão única, opus final e APROVA-DIFF (`CLAUDE.md:301-305`). [nao verificado]
+
+**D. PRONTO × PROIBIDO**
+
+É viável migrar somente a leitura do estado, preservando os predicados políticos.
+
+- Melhor candidato: `jobs_vivos`, que reconstrói vida por `ps/pwdx`. Seus consumidores políticos continuam julgando parada e ociosidade (`bin/rc_sem_colher.py:465-485`, `637`, `799-824`).
+- Outros candidatos X: `sem_colher`, `_prova_arquivo`, `_prova_pid` e `_tem_trabalho_em_curso`. Este último também observa push, portanto exige verificar cobertura antes de retirar o leitor antigo (`bin/rc_sem_colher.py:487-502`, `bin/hook_stop_fila1.py:438-463`, `715`, `765`).
+
+O conflito surge se o registro redefinir admissões, cancelamentos ou vereditos. A cobertura integral dos lançadores ainda [nao verificado]. (`bin/acorda.py:85-105`, `bin/suite.sh:366-410`).
+
+**E. Entrada de obra**
+
+- **Já faz?** Parcialmente. Há trilha, identidade, rc e reserva (`bin/codex_pergunta.sh:797-829`, `bin/acorda.py:242-245`).
+- **Quanto afeta?** 549 linhas sem causa identificada. Quantidade de jobs distintos afetados [nao verificado].
+- **Cabe na origem?** Sim. Registrar no lançamento e no término, reaproveitando a mecânica existente (`bin/codex_pergunta.sh:800`, `bin/volta_intermediaria.sh:89-109`).
+
+perguntas de lei: 0
 
 ## 18/12 13:03 · sessao 53792f31bd9f · ORDEM-VIVA-1712-1320 · leitura · origem=Code
 
@@ -1671,34 +1711,4 @@ Casos de batida, anotação e marca de feriado pela porta real. `app/chamados/te
 - As rubricas diárias podem ser obtidas pela própria `lavrar`, interrompida por sentinela antes de alcançar a transação de escrita, capturando os objetos ainda em memória. `app/ponto/services/dia_pago.py:372-395`.
 - A execução e os resultados na sombra permanecem [nao verificado].
 
-## 18/12 12:25 · sessao 39b390a6d8ca · - · - · origem=Ronald (tmux)
-
-Patch seletivo proposto, com a guarda da chamada exata do pareador (`app/ponto/turnos.py:1440-1462`):
-
-```python
-TETO = T._teto_da_jornada
-PAREAR = T.parear_turnos
-
-def teto_seletivo(alvos):
-    def ler(marcos, envelope):
-        teto, do_dia = TETO(marcos, envelope)
-        f = sys._getframe(1)
-        if (f.f_code is PAREAR.__code__
-                and f.f_lineno == 1440
-                and envelope == T.ENVELOPE_FECHO_SEGUNDOS):
-            e = f.f_locals['cur']['entrada']
-            s = f.f_locals['b']
-            vao = (s.timestamp - e.timestamp).total_seconds()
-            if ((e.pk, s.pk) in alvos
-                    and do_dia and teto < vao <= envelope):
-                return envelope, False
-        return teto, do_dia
-    return patch.object(T, '_teto_da_jornada', ler)
-```
-
-- O motor e o juiz usam o mesmo pareador (`app/ponto/motor_calculo_v2.py:504-554`, `:971-985`). A identificação pelo PK permanece válida nas cópias (`app/ponto/turnos.py:1947-1960`).
-- C9 lê a separação efetiva após as pós-passagens. Reexecutar `pares_separados_pelo_teto` sob cada cenário e conferir as identidades remanescentes (`app/ponto/turnos.py:190-213`).
-- A exige `turno_cruza_meia_noite(*mk[:2])` e `iii_estrito`, incluindo o critério I sobre o recálculo seletivo (`app/escala/servico_jornada.py:104-111`, anexo x2).
-- B abrange os 11 pares identificados no anexo, oito na competência 11 e três na competência 12. As publicações financeiras permanecem limitadas às competências 10 e 11 (anexo x1).
-
-_4216 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4217 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
