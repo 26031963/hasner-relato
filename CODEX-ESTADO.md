@@ -1,7 +1,135 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:32** · publicado em **18/12/2026 20:32** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:34** · publicado em **18/12/2026 20:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:34 · sessao 2d39501f9f35 · - · - · origem=Ronald (tmux)
+
+**B4 — questões 4 e 5**
+
+- **Data:** L-085 determina que a jornada pertence ao dia de início. O corte LEIS-AGRUPA-87-0612-1900, item 7, determina que, quando parou no meio, os dois lados usam o dia do turno. Nenhuma dessas normas especifica os cortes de 72 horas e quatro dias, estabelecidos pelo comando. `app/docs/LEIS.md:119`, `app/docs/CORTES.md:690`, `app/ponto/management/commands/marcar_abandono_provisorio.py:49-71`.
+- **Exportada:** L-113 altera expressamente L-092 e L-052. A exportada recalcula normalmente fora da `GUARDA_COMPETENCIA`; a guarda vigente protege a competência 09/2026 quando efetivamente exportada. A folha online gera lista das diferenças ao DP, sem TXT automático de reposição. `app/docs/LEIS.md:127,160-161`, `app/docs/CORTES.md:688`, `app/ponto/services/fechamento.py:39-53`.
+- **Escopo da obra:** a conduta 7b bloqueia alcance novo sobre exportada e exige `!` para tocar seu gravado. O corte COMP11-SEM-TRAVA é específico de MOTOR-LE-O-TURNO. `CLAUDE.md:162-167,189-197`, `app/docs/CORTES.md:714`. Exportações reais do cenário B4 [nao verificado].
+
+**Menor mudança proposta:** manter `data_turno` na contagem e geração. Somente para o filtro de compatibilidade da BASE, calcular `civil = timezone.localdate(ult_e.timestamp)`. Antes de `garantir_ausencia`, se `(hoje-civil).days < 4` ou `dia <= civil`, consultar `competencia_entregue` usando a competência de `janela_atual(dia, colab.empresa_id)`. Pular o dia somente se entregue. Assim, as escritas adicionais ficam confinadas às competências não exportadas, preservando o alcance anterior das escritas autorizadas pelo RH. `app/ponto/management/commands/marcar_abandono_provisorio.py:49-81`, `app/ponto/janelas.py:22-73`, `app/folha/export.py:668-709`, `app/ponto/services/ausencia.py:421-444`.
+
+**RED:** R5 com corte 21 e um TXT vigente registrado para competência 10. Aos 71h59, nenhuma falta. Aos 72h, somente 21 e 22/10. Em 24/10, 21, 22 e 23/10, ficando 20 ausente da lista. Com competência 11 também entregue, aos 72h nenhuma falta, em 24/10 as três que a BASE já alcançava. R5 original sem exportação e R6 diurno conservam suas expectativas. `app/ponto/tests/test_abandono_nucleo.py:83-105`, `app/folha/models.py:174-188`. Execução dos REDs [nao verificado].
+
+## 18/12 20:34 · sessao ada865f0f05e · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 3 | proximo: redesenhar | onde: app/ponto/turnos.py:1464
+
+## 1. Decisão do LAÇO
+
+**DECIDIDO PELA LEI L-085, L-123 e PRINCÍPIO 7b: redesenhar | contestavel.** Os dois laudos consecutivos apontam o mesmo arquivo, com aumento de dois para três bloqueios. O disparo do LAÇO procede. (`x_1_laudo_n1e.md:1`, `x_2_laudo_n1g.md:1`, `CLAUDE.md:212-220`).
+
+O redesenho anterior preservou a ocupação dos dias, mas deixou a exceção alcançar a absorção de pausa e alterar a entrada do consumidor financeiro. (`app/ponto/turnos.py:1464-1510`, `app/ponto/motor_calculo_v2.py:2663-2693`).
+
+- **Sai:** a passagem pela absorção habilitada exclusivamente pela exceção, incluindo a expectativa de fundir os quatro marcos do N8. (`app/ponto/turnos.py:1483-1496`, `app/ponto/tests/test_teto_vira_aviso.py:230-241`).
+- **Fica:** a classe autorizada, o teto como aviso, o limite de 26 h, a C9 por par e o PRONTO financeiro. (`x_5_aval.txt:2-4`, `app/docs/CORTES.md:710`).
+- **MENOS-E-MAIS:** aproveitar o ramo existente de separação e a fronteira final do pareador. (`CLAUDE.md:175-179`, `app/ponto/turnos.py:1464-1472,1522-1547`).
+- **ENTRADA-DE-OBRA:** o corte anterior registra impacto em nove colaboradores. A fatia possui autorização expressa posterior pela classe. A abertura de outra obra com base nesses contraexemplos depende de medida de alcance, atualmente [nao verificado]. (`app/docs/CORTES.md:710`, `CLAUDE.md:233-238`, `x_5_aval.txt:2`).
+
+Reduzir a classe aos 14 pares contrariaria o item 1 do aval. O item 2 continua sendo condição de pouso. (`x_5_aval.txt:2-4`, `CLAUDE.md:31-32`). [nao verificado]
+
+## 2. Os três bloqueios
+
+| Bloqueio | Procede? Produtor de produção | PRINCÍPIO 7b |
+|---|---|---|
+| **1 — Absorção** | Sim, por derivação estática. `turnos_do_colab` alimenta o pareador com DNA e template. A exceção permite consumir a S e a E seguintes antes de registrar o pendente. (`app/ponto/turnos.py:1988-2000,1464-1496`) | Bloqueia por regressão criada pela volta. |
+| **2 — Herança de 6 h** | Sim, por derivação estática. O adaptador entrega a saída recém-fechada ao motor, que pode substituir o dia do segundo par por `_prev_dj`. (`app/ponto/adaptador_motor.py:71-86`, `app/ponto/motor_calculo_v2.py:2663-2693,2707`) | Bloqueia por mudança de pertença com consequência financeira. |
+| **3 — HE sem decisão** | Sim. O motor recebe o novo par fechado e pode calcular HE pela base integral quando a janela está inaplicável. Há controles escritos pela porta do espelho. (`app/ponto/motor_calculo_v2.py:1562-1567,3044-3165`, `app/ponto/tests/test_teto_vira_aviso.py:593-656`) | Bloqueia por risco financeiro e PRONTO obrigatório ainda sem prova. |
+
+A ocorrência dos três contraexemplos na frota e a execução dos REDs estão [nao verificado]. A regra exige reprodução por porta de produção ou dado real, e determina que a dúvida bloqueia. Portanto, os três permanecem bloqueios. (`CLAUDE.md:162-170`).
+
+No bloqueio 3, os valores esperados nas fixtures são
+
+| Configuração | HE50 | HE100 |
+|---|---:|---:|
+| Janela integral, piso e extra zero | 0 | 0 |
+| Saída desligada | 48 | 0 |
+| Janela desligada ou sem vigência | 120 | 168 |
+| Janela integral afastada pela L-084 | 120 | 708 |
+
+Valores em minutos, conforme `app/ponto/tests/test_teto_vira_aviso.py:519-536,593-656`. Execução [nao verificado].
+
+## 3. Causa comum e ponto de decisão
+
+1. A causa comum é a mudança do estado de pareamento consumido pelas decisões seguintes. (`app/ponto/turnos.py:1296-1299,1464-1510`, `app/ponto/motor_calculo_v2.py:2707`).
+2. Na pausa deslocada, muda a alcançabilidade da absorção. Em x_1, muda a ocupação consultada por `_vespera`. (`app/ponto/turnos.py:1296-1299,1483-1496`).
+3. O motor acrescenta uma causa própria, pois a saída efetiva habilita sua herança de seis horas. (`app/ponto/motor_calculo_v2.py:2665-2693`).
+4. O ponto único da decisão no pareador deve ser o ramo original `_separa`, antes da pausa deslocada. (`app/ponto/turnos.py:1455-1472`).
+5. Ali se registra a elegibilidade pelo teto efetivo, classe existente, L-084, 26 h, identidade e dia julgado. (`app/ponto/turnos.py:1243-1252,1457-1463`).
+6. Executa-se incondicionalmente a separação original da main, inclusive seu `continue`. (`app/ponto/turnos.py:1468-1472`).
+7. Após O68b e O95, materializa-se exclusivamente o par autorizado cujas pontas sobrevivem livres. (`app/ponto/turnos.py:1522-1547`).
+8. A situação C9 final é declarada pelo escritor existente. (`app/ponto/turnos.py:176-219`).
+9. Essa fronteira preserva as trajetórias internas do pareador. A preservação do dia financeiro exige resolver também o consumidor da herança. (`app/ponto/motor_calculo_v2.py:2663-2693`). Correção integral [nao verificado].
+
+### REDs indispensáveis
+
+| Geometria | Resultado exigido |
+|---|---|
+| Pausa deslocada de x_2, 20:00 E / 10:00 S / 10:30 E / 22:30 S | Primeiro par 840 min com aviso; segundo par 720 min em D+1. (`app/ponto/turnos.py:1464-1496`) |
+| Variante N8, última S às 12:00 | Primeiro par 840 min com aviso; segundo par 90 min. Inverter a expectativa atual de fusão. (`app/ponto/tests/test_teto_vira_aviso.py:230-241`) |
+| x_1, diurno seguinte, sem marcos, marcos iguais e D+2 | Primeiro par 870 min em D; segundo 180 min no seu dia, inclusive no mapa financeiro. (`app/ponto/tests/test_teto_vira_aviso.py:456-487`, `app/ponto/motor_calculo_v2.py:2742-2744`) |
+| N7, V1, V2, O68b e O95 | Preservar recuperações, pertença e sobrevivência das pontas. (`app/ponto/tests/test_teto_vira_aviso.py:131-197,243-285`) |
+| Origem, três domingos e limites | 14 casos representados, 732/733, 1.560/1.561 e previsto de 23 h. (`app/ponto/tests/test_teto_vira_aviso.py:22-129`) |
+| Dinheiro | Janela ativa, desligada, parcial, sem vigência, L-084 e dobra devida pelo ciclo. (`app/ponto/tests/test_teto_vira_aviso.py:519-545,593-656`) |
+
+Execução dos REDs [nao verificado].
+
+## 4. Motor e aval
+
+**O bloqueio 2 exige alcançar o motor caso se preserve o fechamento autorizado e o dia julgado do segundo par.** O ponto é a substituição de `data_jornada` por `_prev_dj`. (`app/ponto/motor_calculo_v2.py:2665-2693`).
+
+O bloqueio 3 também pode exigir cura financeira, caso a medida confirme aumento residual. O sítio exato dessa cura permanece [nao verificado].
+
+**Falta aval explícito para essa mudança nesta fatia.**
+
+- O x_5 autoriza classe, exclusão da dobra devida e medida financeira. (`x_5_aval.txt:2-4`).
+- O corte do teto indica expressamente cura fora do motor. (`app/docs/CORTES.md:710`).
+- Existe referência a um `! motor-2691` anterior. (`app/docs/CORTES.md:704`). Seu escopo original está associado à autoridade do vão, com exigência de valor igual, e pertence à VAO-DA-JORNADA-JUIZ. (`app/docs/PROMPTS.md:3497,3609`).
+- O aval de 2663–2690 possui condição específica de pouso do comboio. Seu cumprimento está [nao verificado]. (`app/docs/PROMPTS.md:3787`).
+
+A extensão desses avais à correção financeira desta fatia carece de autorização literal. (`CLAUDE.md:119,189-192`).
+
+## 5. Medida de frota em leitura
+
+**Universo.** Competências 10, 11 e 12/2026, por empresa e janela real, todos os colaboradores de `universo_da_competencia`, inclusive aqueles sem fechamento anterior. Para o pareamento, partir das batidas apuráveis antes do pareamento, com as bordas existentes e os dias seguintes. (`app/ponto/services/fechamento.py:505-566,746-754`, `app/ponto/turnos.py:3031-3063,1887-1900`, `x_5_aval.txt:4`).
+
+| Medida | Função real | Campos |
+|---|---|---|
+| Pareamento | `turnos_do_colab` | PKs das pontas e batidas internas, abertura, orfandade, `data_turno`, realizado e composição. (`app/ponto/turnos.py:320-332,1997-2002`) |
+| C9 | `pares_separados_pelo_teto` e `teto_na_lista.medir` | Situação, teto, vão, marcos, vínculo, competência, dono e contador. (`app/ponto/turnos.py:188-219`, `app/ponto/services/teto_na_lista.py:61-94`) |
+| Dia financeiro | `espelho_do_colab`, lendo `resultado` | `dia_da_jornada`, períodos, minutos trabalhados, HE50/100, noturno, feriado, folga e intrajornada. (`app/ponto/services/espelho.py:1389-1392`, `app/ponto/services/dia_pago.py:197-210`) |
+| HE e decisões | `he_pendente_lavrado.apurar`, `gestao_he.estado_por_dia` | Vigência, configuração das pontas, piso, extra declarada, decisões vigentes e minutos pendentes. (`app/ponto/services/he_pendente_lavrado.py:98-159`, `app/ponto/services/gestao_he.py:69-95`) |
+| Mensal | `recalcular_fechamento_mes(..., somente_leitura=True, lavrar_dias_pagos=False)` | Todas as rubricas antes/depois e gravado anterior. (`app/ponto/services/fechamento.py:648-670,746,1383-1389`) |
+
+O `diff_frota.medir` atual limita os IDs às linhas mensais existentes. A apuração de pendências também restringe sua consulta aos ativos. Esses recortes são insuficientes, isoladamente, para certificar o universo completo. (`app/ponto/services/diff_frota.py:61-88`, `app/ponto/services/he_pendente_lavrado.py:156-159`).
+
+O resultado deve demonstrar, por colaborador, competência e dia, a diferença de HE paga sem decisão, descontando a dobra efetivamente devida uma única vez, pois ela integra HE100. Incluir os dois pares de 29/11. (`x_5_aval.txt:3-4`, `app/ponto/motor_calculo_v2.py:345-357`).
+
+## Limites da conferência
+
+- DIFF financeiro integral, incidência real dos contraexemplos, mutantes, inteira e opus final [nao verificado].
+- A cópia de `CORTES.md` termina na linha 715. As referências às linhas 730–733 dos laudos estão [nao verificado]. O corte das 13:20 foi lido no anexo `x_5_aval.txt:1-5`.
+- Identidade Git do hash [nao verificado].
+
+Leitura realizada sem criar, editar ou apagar arquivos.
+
+## 18/12 20:33 · sessao 688af740fd6c · - · - · origem=Ronald (tmux)
+
+**B3. O pareamento defeituoso antecede a fatia, mas existe uma regressão diagnóstica possível introduzida pela troca.** `app/ponto/management/commands/reconciliar_fantasmas.py:82-108`, `app/escala/utils.py:174-205`, x_2 fornecido.
+
+- O pareador local já recebia os marcos fixos de `d0`. O juiz histórico recebe também o mapa por dia, papéis da ata e segmentos por vínculo. No contraexemplo do x_1, a jornada indevidamente atribuída à segunda-feira já desapareceria da consulta de terça-feira antes da fatia, pela seleção `t.data_turno == d0`. `app/ponto/management/commands/reconciliar_fantasmas.py:82-110`, `app/ponto/turnos.py:1898-1961`.
+
+- Há outro contraexemplo deduzido pelo código. Considere segunda 23h–07h com intervalo 03h–04h, terça 13h–22h com intervalo 17h–18h e quarta 04h–10h30 com intervalo 07h–08h. Batidas E23 segunda/S07 terça e E00h50 quarta/S10h30 quarta. O pareador fixo da segunda atribui o segundo par à terça, pois sua saída cabe no envelope até 11h. O histórico atribui à quarta porque terça não cruza a meia-noite. `app/ponto/turnos.py:73-89,223-238,293-316,1283-1290`.
+
+- Antes da troca, a segunda entrada era abertura pelos marcos da quarta (distâncias de 190 e 430 minutos). Depois, pelos marcos da terça erroneamente atribuída, deixa de ser abertura (710 e 410 minutos). O diagnóstico passa de completo para incompleto, incorporando S10h30 à jornada de segunda, 210 minutos além do fim previsto. `app/escala/utils.py:185-205`, `app/ponto/management/commands/reconciliar_fantasmas.py:98-132`. Execução independente e ocorrência em produção [nao verificado].
+
+- O efeito é diagnóstico. Núcleo e premissa decidem a reconciliação, independentemente da completude. O cron chama `--alarme` a cada 15 minutos. No `--apply`, o texto diagnóstico pode integrar a ocorrência persistida e a trilha de auditoria. `app/ponto/management/commands/reconciliar_fantasmas.py:186-195,228-253,261-305,312-317`, `app/config/crons.py:427`, `app/chamados/reconciliador.py:599-606,653-670`.
+
+**Parecer pelo PRINCÍPIO 7b:** a deficiência preexistente isolada é candidata à fila. A possibilidade de regressão diagnóstica nova impede liberar B3 sem conferir o contraexemplo. A regra bloqueia regressão criada, entrega obrigatória descumprida e dúvida, exigindo reprodução pela porta de produção ou dado real para a prova da LEI-AKITA 6. `CLAUDE.md:162-170`. O contrato da obra também exige migrar juízo paralelo ao dia do juiz do par. `app/docs/BACKLOG.md:1925`.
 
 ## 18/12 20:32 · sessao d00ca42ad6a6 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
 
@@ -1184,95 +1312,4 @@ Verificável por RED e mutantes, incluindo transição e cancelamento concorrent
 
 perguntas de lei: 0
 
-## 18/12 20:03 · sessao a24ad9eb4f5a · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: fechar a transicao dos executores antigos | onde: x_3_brief.md:23
-
-**A. Conferência**
-
-- A condição da retenção está comprovada. `estado` percorre todo `runs`, com dois processos por entrada terminada ou em voo e um por entrada na fila. `x_4_servidor.sh:35-40`.
-- Uma imprecisão permanece. A fila pode interromper a varredura no primeiro antecessor vivo. `x_3_brief.md:24`, `x_5_roda.sh:14-22`.
-- Conferem o padrão 8, o teto 8 e as duas vagas atuais. `x_4_servidor.sh:15,23`, `x_5_roda.sh:25-35`, `bin/suite.sh:201-204,514-546`.
-- Conferem os cinco pings simulados e a classificação dos dois selos fechados. `bin/codex_pergunta.sh:293-303`, `bin/disjuntor.py:4105-4119`, `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`, `bin/tests/test_suite_pista_c16.sh:89`, `bin/tests/test_suite_pouso_na_pista.sh:133`.
-- Horários, arquivos copiados, tamanhos, igualdade por diff, 5566 entradas, 1,7 GB e demais medições das pistas [nao verificado]. Isso não muda a decisão, pois a varredura está comprovada.
-- O PAREI respondido, o contrato e o corte constam de x_8, em `app/docs/RELATO.md:5,10450` e `app/docs/CORTES.md:361,780`. Presença na árvore viva [nao verificado].
-
-**B. Escopo**
-
-Cabe nos dois avais, inclusive FIFO estrita, retenção sem exclusão e contrato do cancela. O item dos painéis continua devido. `x_7_os_dois_avais.txt:1-2`, `x_2_texto_da_sessao.md:3`, `app/docs/RELATO-ARQUIVO.md:45752`.
-
-**Bloqueio:** a troca admite jobs antigos em voo, mas executores antigos ainda na fila podem obter `.trava` e iniciar ignorando a nova reserva por peso. Falta exigir a drenagem desses executores na instalação e na reversão, ou provar sua migração segura. `x_3_brief.md:23,30`, `x_5_roda.sh:11-35`.
-
-**C. Lei**
-
-O contrato e o rito pétreo conferem. `app/docs/PISTA.md:174-180`, `app/docs/CORTES.md:709-710`, `CLAUDE.md:293-305`. O bloqueio acima é técnico e compromete a admissão literal do aval. `app/docs/LEIS.md:62,65`.
-
-**D. Pronto**
-
-Verificável pelo selo adversarial previsto, acrescentando a transição com executor antigo enfileirado. Conferir os hashes instalados nas duas pistas, os painéis e as quatro medidas por pista, duas horas antes e depois, registradas no RELATO. `x_3_brief.md:52`, `x_7_os_dois_avais.txt:1`. Execução e resultados [nao verificado].
-
-perguntas de lei: 0
-
-## 18/12 19:59 · sessao bc63db3e9343 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir ordem dos ids e completar contrato | onde: x_3_brief.md:21
-
-**A. Conferência**
-
-- LEI-AKITA 6 aplicada corretamente. O servidor admite duas suítes de peso 8 simultaneamente. A rota também presume duas vagas. CLAUDE.md:24-25, x_5_roda.sh:24-33, bin/suite.sh:514-546.
-- O teto de 8 e a certificação permanecem preservados. app/docs/PROMPTS.md:2835, bin/suite.sh:201-204.
-- Confirmados os cinco pontos que simulam o ping antigo e a classificação dos dois selos fechados. x_2_texto_da_sessao.md:7, bin/codex_pergunta.sh:293-303.
-- Confirmada a varredura integral de `runs`. O custo de dois processos por entrada terminada ou rodando e um por entrada na fila foi corrigido em x_2_texto_da_sessao.md:9. x_4_servidor.sh:35-40.
-- Núcleos, carga, fila de CPU, memória, swap, tempos, comportamento observado do NOC, 5.566 entradas, 1,7 GB e igualdade dos arquivos de 2.632 e 3.461 bytes [nao verificado]. Não alteram a decisão sobre o defeito demonstrado pelo código.
-
-**B. Escopo**
-
-A retenção está autorizada pelo segundo aval. A entrega separada dos painéis preserva o escopo, permanecendo obrigatória. x_7_os_dois_avais.txt:1-2, x_2_texto_da_sessao.md:2-3.
-
-Há uma contradição técnica restante. O ID `MMDDHHMMSS_sha8` deixa de ser crescente na virada do ano. A FIFO precisa de uma ordem persistente independente do ID público. x_3_brief.md:21,29, x_4_servidor.sh:24.
-
-**C. Lei**
-
-- A segunda volta dos selos fechados segue corretamente a cláusula pétrea. CLAUDE.md:293-307.
-- Falta explicitar o registro de cada cancelamento também no RELATO, exigido pelo contrato anterior. app/docs/RELATO-ARQUIVO.md:45752, .claude/skills/paradas-e-avais/SKILL.md:52-53, x_3_brief.md:31.
-- O contrato apresentado omite a falha por Docker sem resposta, embora o brief a discipline. Completar o registro antes da construção. app/docs/RELATO.md:10448 (anexo x_8), app/docs/PISTA.md:174-180, x_3_brief.md:30.
-
-**D. Pronto verificável**
-
-RED e mutantes de admissão concorrente, FIFO, morte, retenção, rota e cancelamento; acrescentar caso de virada do ano. Verificar os hashes dos dois scripts em ambas as pistas, timeout individual dos painéis e medições por pista durante duas horas antes e depois. x_3_brief.md:20-31, x_1_aval.txt:1.
-
-Resultados desses testes e medições [nao verificado]. [nao verificado]
-
-perguntas de lei: 0
-
-## 18/12 19:59 · sessao b18a478f33ac · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: completar a trilha do cancela no RELATO | onde: app/docs/RELATO-ARQUIVO.md:45752
-
-**A. Conferência**
-
-- Confirmados o default 8, as duas vagas fixas, a varredura integral de `runs` e a divisão por 2. `x_4_servidor.sh:15,34-40`, `x_5_roda.sh:25-35`, `bin/suite.sh:514-547`.
-- O custo é de dois processos por job terminado ou em voo e um por job na fila. x_2 corrige a contagem ainda presente em `x_3_brief.md:24`.
-- Conferidos os cinco simuladores de ping antigo e a classificação dos dois selos fechados. `bin/codex_pergunta.sh:293-303`, `bin/tests/test_suite_rota_pista.sh:15,59,477`, `bin/tests/test_acorda.sh:60,386`, `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`.
-- A referência RELATO:3 foi atualizada para RELATO:5 no dado vivo. `x_8_contrato_e_corte.txt:3-7`.
-- Os tamanhos 2632/3461 bytes, o diff entre pistas, 5566 entradas, 1,7 GB e todas as medições operacionais ficam **[nao verificado]**. Isso não altera a decisão de construir, pois a varredura está demonstrada em `x_4_servidor.sh:34-40`.
-
-**B. Escopo**
-
-A retenção está autorizada pela condição cumprida. A divisão da entrega entre construtor, sessão e segunda volta pétrea preserva os dois avais. A FIFO estrita concretiza a intenção da fila atual, corrigindo a corrida existente. `x_7_os_dois_avais.txt:1-2`, `x_2_texto_da_sessao.md:2-7`, `x_5_roda.sh:10-35`.
-
-**C. Lei**
-
-Resta uma omissão. O contrato do cancela exige também uma linha no RELATO. A decisão 12 prevê `cancela.log`, mas omite esse registro obrigatório da sessão. x_2:13 afirma cobertura integral sem contemplá-lo. `app/docs/RELATO-ARQUIVO.md:45752`, `.claude/skills/paradas-e-avais/SKILL.md:52-53`, `x_3_brief.md:31`.
-
-O rito pétreo e o padrão de instrumento conferem. `CLAUDE.md:293-307`, `app/docs/LEIS.md:146`.
-
-**D. Pronto verificável**
-
-- RED, verde e mutantes de admissão, concorrência, FIFO, retenção, rota e cancelamento. `x_3_brief.md:19-57`. [nao verificado]
-- Conferência do SHA256 instalado nas duas pistas, teste dos painéis com timeout individual, selos fechados e suíte inteira verde. `x_7_os_dois_avais.txt:1`, `CLAUDE.md:171-174,301-305`. [nao verificado]
-- Medição por pista durante duas horas antes e duas depois, registrada no RELATO. Resultado **[nao verificado]**. `app/docs/RELATO.md:10448` (x_8).
-
-perguntas de lei: 0
-
-_4506 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4509 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
