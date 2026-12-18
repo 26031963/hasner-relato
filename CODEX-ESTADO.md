@@ -1,7 +1,172 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:37** · publicado em **18/12/2026 16:37** (UTC-3)
+> Ultima resposta processada: **18/12/2026 16:38** · publicado em **18/12/2026 16:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 16:38 · sessao a4d00ff699e4 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
+
+RESUMO: achado 3 | proximo: consolidar o escritor de envio, corrigir o vínculo por dia e ligar os formulários à cobrança viva | onde: app/ponto/views.py:1686
+
+## 1. O QUE RESTA
+
+**APP-MENSAGENS-MSG-0 continua aberta.** O escopo registrado ainda possui três entregas incompletas. A classificação é mão única por tocar `ponto/`. (`app/docs/BACKLOG.md:2693`, `CLAUDE.md:159-164`)
+
+| Parte do escopo | Estado atual | O que resta |
+|---|---|---|
+| Função única de gravação, compartilhada pelo app e pela web | **Pela metade.** A seleção da cobrança já é compartilhada, mas existem dois escritores. | Consolidar criação, resposta, vínculo, travas e recusas numa única porta. (`app/ponto/services/justificativa.py:16-34`, `app/api/views.py:1973-1994`, `app/ponto/views.py:1686-1730`) |
+| Ligação pelo `dia_do_fato`, com envelope `justificativa_colab` na ausência de cobrança | **Pela metade.** Ambos consultam o juiz do dia, mas somente a API cria o envelope. | Unificar as condições de ligação e ausência de cobrança. Garantir identidade do envelope por dia e consistência dos dois ponteiros. (`app/api/views.py:1948-1971`, `app/ponto/views.py:1657-1666`) |
+| Ícones Justificar dos dois dashboards levando ao formulário com dias de cobrança viva | **Falta.** Ambos levam à abertura genérica de chamado. O formulário de justificativa oferece entradas de turnos abertos nas últimas 48 horas. | Ligar os dois ícones ao formulário e abastecê-lo com os dias das cobranças vivas. (`app/templates/core/dashboard_colaborador.html:97-107`, `app/templates/core/dashboard_colaborador_v2.html:82-85`, `app/ponto/views.py:1585-1609`, `app/templates/ponto/justificativa_form.html:17-33`) |
+
+### Achados dentro da entrega
+
+**A. Gravação integral da justificativa.** O app e a web já travam o colaborador, mas leem a justificativa pendente sem trava própria e executam `save()` integral. Os escritores normais de decisão do DP seguem a trava comum. Existem escritores de regularização e rejeição automática que possuem caminhos de escrita diferentes. (`app/api/views.py:1944-1945,1973-1981`, `app/ponto/views.py:1636-1637,1686-1712`, `app/ponto/services/justificativa.py:167-173,348-360`, `app/ponto/services/regularizacao.py:89-104`, `app/ponto/services/entrada_sincronizada.py:42-47`)
+
+**B. Envelope reutilizável entre dias diferentes.** A API fornece a data dentro dos `defaults` de `ChamadoColaborador.abrir()`. A busca por envelope existente considera colaborador, categoria, módulo e estado vivo. Assim, uma justificativa de outro dia pode receber o envelope anterior, cujo ponteiro já está ocupado. (`app/api/views.py:1954-1969`, `app/chamados/models.py:1005-1024`)
+
+**C. Sucesso com vínculo incompleto.** A API ignora o retorno de `apontar_justificativa()`. A porta de vínculo preserva o primeiro ponteiro. A web já trata parte dessa colisão com recusa e rollback. (`app/api/views.py:1991-1994`, `app/chamados/services/vinculos.py:81-90`, `app/ponto/views.py:1690-1692,1724-1730`)
+
+Ocorrência desses defeitos em produção e dinheiro afetado [nao verificado].
+
+---
+
+## 2. CENSO DE ESCRITORES
+
+O modelo admite os estados `pendente`, `aprovada` e `rejeitada`. Há unicidade de pendente por colaborador/dia e unicidade por colaborador/dia/batida de entrada. (`app/ponto/models.py:135-139,192-198`)
+
+A ordem global das travas de atendimento é Colaborador → Disputa → Chamado → Pergunta, por meio de `PerguntaDisputa.trava_na_ordem()`. (`app/chamados/models.py:3239-3259`)
+
+### 2.1 Envio pelo colaborador
+
+| Escritor | Campos e filtro | Trava, chamado e auditoria |
+|---|---|---|
+| API `api_justificativas` | Busca pendente por colaborador/dia. Atualiza `tipo`, `descricao` e origem vazia. Cria com esses campos, colaborador, dia e status pendente. `save()` integral na atualização. | Atomic → Colaborador. Recusa desligado e ambiguidade. Liga cobrança por `dia_do_fato` ou abre envelope. Apontamento reverso sem conferir retorno. Sem auditoria explícita da J. (`app/api/views.py:1914-1994`) |
+| Web `_abrir_justificativa_fluxo` | Busca pendente por colaborador/dia. Atualiza `tipo`, `descricao`, saída informada, entrada e origem conforme disponibilidade. Cria pendente. `save()` integral. | Atomic → Colaborador. Dia pela entrada selecionada ou data informada. Sem entrada exige cobrança com célula. Com entrada pode gravar sem chamado. Trata falha de apontamento com rollback. Sem auditoria explícita da J. (`app/ponto/views.py:1617-1736`) |
+| Regularização de retorno `regularizar_turno_orfao` | `get_or_create` por colaborador/entrada/dia, sem filtro de status. Cria `esqueci_saida`, saída, descrição e pendente. Existente sem saída pode voltar a pendente, inclusive após decisão. | Valida turno antes do atomic. Sem trava explícita de Colaborador ou J nessa porta. Analisa chamados vivos de vários módulos do colaborador sem restringir ao dia. Não atribui origem à J. Auditoria `regul_retorno`, com ID da J e quantidades de ausências e chamados. (`app/ponto/services/regularizacao.py:47-153`) |
+| Triagem `ramo_regularizar_saida` | `update_or_create` por colaborador/dia da jornada/entrada, sem filtro de status. Grava `tipo='esqueci'`, saída, descrição e pendente. | Trava implícita do `update_or_create`, sem trava comum explícita nessa função. Escala chamados vivos de entrada bloqueada do colaborador, sem filtro de dia. Envia push ao DP. Sem auditoria explícita da J. (`app/ponto/services/triagem_batida.py:225-301`) |
+
+A regularização de retorno possui três entradas, web, API e API core, todas desembocando no mesmo serviço. (`app/ponto/views.py:3478-3489`, `app/api/views.py:2878-2890`, `app/api/views_core.py:1164-1176`)
+
+Quando nasce um envelope pela porta de chamados, há trilha `nascimento_chamado`, com estado anterior, estado posterior, módulo e via de nascimento. A recusa de vínculo encerrado registra `nascimento_desligado_recusado`. (`app/chamados/models.py:1070-1072,1310-1322`, `app/chamados/services/trilha_reabertura.py:18-26`)
+
+### 2.2 Decisão, lote e materialização do DP
+
+| Escritor | Campos e filtro | Trava, chamado e auditoria |
+|---|---|---|
+| Aprovação avulsa `aprovar_justificativa_dp` | Somente pendente sob trava. Grava status aprovada, autor, instante e, quando aplicável, batida gerada. | Atomic → Colaborador → Disputas/Chamados → J. Invalida competência pelo `data_turno`, tenta encerrar origem e trata chamado de bloqueio mais recente. Auditoria `aprovar`, com status e autor, além de followup. (`app/ponto/services/justificativa.py:117-284`) |
+| Aprovação em lote `aprovar_lote_justificativas` | Verifica pendente inicialmente e relê pendente sob trava. Grava status, autor, instante e batida gerada. | Atomic por item, mesma ordem da aprovação avulsa. Invalida o dia e encerra origem. Log técnico de falhas, sem `LogAuditoria` explícito da aprovação da J nesse corpo. (`app/ponto/views.py:1841-1934`) |
+| Rejeição `rejeitar_justificativa_pendente` | Relê pendente pelo PK e dono. Grava rejeitada, autor, instante, motivo e atualização com `update_fields`. | Atomic → Colaborador → Disputas/Chamados → J. Já decidida retorna sem gravar. (`app/ponto/services/justificativa.py:327-360`) |
+| Rejeição avulsa `rejeitar_justificativa_dp` | Usa a porta anterior. | Abre chamado de rejeição, contexto com dia, tipo, motivo e autor, e notifica. Sem `LogAuditoria` explícito da J nessa função. (`app/ponto/services/justificativa.py:451-511`) |
+| Rejeição em lote | Deduplica IDs e chama a porta de rejeição pendente. | Trava por item pela porta compartilhada. Notificações depois do commit. Sem nascimento de chamado ou auditoria explícita da J nesse corpo. (`app/ponto/views.py:1936-1994`) |
+| Materialização retroativa `materializar_saida_dp` | Relê J pelo PK, sem filtro inicial de pendente. Valida saída e entrada. Grava batida gerada, saída, status aprovada, autor e instante. | Atomic → Colaborador → Disputas/Chamados → J. Encerra origem e cascata relativa ao dia. Auditoria `mat_saida_retro`, com batida e chamados fechados. (`app/ponto/services/justificativa.py:514-600`) |
+
+O Resolver da célula despacha para os escritores existentes de aprovação ou materialização. Seleciona a J por PK, colaborador, dia e tipo, verificando seu estado e a saída informada. (`app/ponto/services/veredito_celula.py:250-267,316-345`)
+
+### 2.3 Cron, rejeições automáticas e signals
+
+| Escritor | Campos e filtro | Trava, chamado e auditoria |
+|---|---|---|
+| Cron `processar_alertas_turno`, marco crítico | `get_or_create` por colaborador/dia, sem filtro status. Cria entrada, tipo `esqueci_saida`, descrição automática, pendente e origem. | Abre chamado crítico do dia do turno antes de criar a J. A criação da J não possui atomic conjunto ou trava comum explícita. Aponta chamado somente quando criou J. Saída técnica no stdout. (`app/ponto/management/commands/processar_alertas_turno.py:304-349,392-424`) |
+| Rejeição automática `rejeitar_justificativas_dos_chamados` | Seleciona pendentes pela origem ou ponteiro reverso, excluindo a J em aprovação. Grava rejeitada e descrição. | Colaborador/Chamados → J por PK. Usa retenção das justificativas alheias e perguntas irmãs. Não abre novo chamado. (`app/ponto/services/justificativa.py:289-321,327-340,363-425`) |
+| Reconciliador | Usa o escritor anterior quando o chamado é retratado. | Deixa ocorrência no chamado. (`app/chamados/reconciliador.py:563-608,649-670`) |
+| Cartório, dois caminhos de fecho | Usa o mesmo escritor de rejeição em lote. | Fecho, rejeição e ocorrência ficam no atomic. Ocorrência `justificativa_rejeitada_no_fecho` identifica as J rejeitadas. (`app/ponto/services/cartorio.py:44-59,1127-1138,1848-1859`) |
+| Triagem `_autoresolve_f2_f4` | Pela J apontada pelo chamado, se pendente, grava rejeitada e acrescenta descrição de auto-rejeição. | Busca cobrança pelo dia canônico. A escrita da J ocorre após a transição do chamado, sem trava de J explícita. Ocorrência `batida_resolveu`, sem auditoria explícita da J. (`app/ponto/services/triagem_batida.py:526-559,610-626`) |
+| Sincronização offline `resolver_cobranca_da_entrada` | Pela J apontada, se pendente, grava rejeitada e acrescenta descrição de batida real. | Busca `batida_ausente` pelo dia da jornada e verifica marco aceso. Escreve J após a transição, sem trava explícita de J. Ocorrência `entrada_sincronizada_resolveu`. (`app/ponto/services/entrada_sincronizada.py:19-47`) |
+
+O signal `post_save` de `Justificativa` provoca o rejulgamento do seu dia. Ele pode alcançar o cartório e suas rejeições já censadas. (`app/ponto/signals.py:197-205`)
+
+O alertador de SLA consulta pendentes e seus prazos. O Admin de justificativas já herda `SoLeitura`, que impede criar, editar e excluir. (`app/ponto/management/commands/alertar_justificativas_sla.py:19-35`, `app/ponto/admin.py:18-22`, `app/core/admin.py:59-67`)
+
+### 2.4 Escritas laterais e ferramentas
+
+- Exclusão de batida pode anular `batida_entrada` ou `batida_gerada`, exclusão de usuário pode anular `aprovada_por` e exclusão de chamado pode anular `chamado_origem`, pelas FKs `SET_NULL`. (`app/ponto/models.py:144-148,165-183`, `app/ponto/registro_batida.py:423-449`)
+- `zerar_dados_operacionais` exclui todas as justificativas, sem seleção por estado, dentro da operação de limpeza destinada a banco de ensaio. (`app/ponto/management/commands/zerar_dados_operacionais.py:24-31,77-96`)
+- A ferramenta de mascaramento da sombra altera descrição, motivo de rejeição e campos geográficos da cópia, com atomic e atualização em lote. (`bin/sombra_regras_pessoais.py:77,112`, `bin/sombra_mascara_pessoal.py:10-20,35-66`)
+
+**Conclusão do censo:** a trava comum já protege o conflito app × decisões normais do DP. A regularização e as rejeições automáticas demonstram por que o escritor de envio ainda precisa preservar campos de decisão e conferir o estado no momento da escrita. (`app/api/views.py:1944-1981`, `app/ponto/services/justificativa.py:167-173,348-360`, `app/ponto/services/regularizacao.py:89-104`, `app/ponto/services/entrada_sincronizada.py:42-47`)
+
+---
+
+## 3. CENSO DE LEITORES
+
+### Semântica dos cinco campos
+
+| Campo | Significado utilizado |
+|---|---|
+| `data_turno` | Data da jornada com inconsistência. É um `DateField`. (`app/ponto/models.py:149`) |
+| `status` | Estado da solicitação perante o DP. (`app/ponto/models.py:135-139,164`) |
+| `chamado_origem` | Chamado que originou a justificativa. FK opcional. (`app/ponto/models.py:178-183`) |
+| `tipo` | Classificação da solicitação, consumida inclusive pelo juiz do prazo. (`app/ponto/models.py:120-151`, `app/ponto/catalogo/justificativas.py:18-39`) |
+| `descricao` | Texto da justificativa, também alterado por auto-rejeições. (`app/ponto/models.py:159`, `app/ponto/services/triagem_batida.py:618-626`) |
+
+`saida_informada` é um instante, com suporte explícito à passagem da meia-noite. (`app/ponto/models.py:153-157`)
+
+### Leitores por função
+
+| Leitor | Campos e interpretação |
+|---|---|
+| Envio app/web | `status`, `data_turno`, origem. A pendência pertence ao dia da jornada. A API recebe data ISO, a web pode derivá-la da entrada selecionada. (`app/api/views.py:1927-1938,1973-1990`, `app/ponto/views.py:1638-1723`) |
+| Histórico do app | Tipo, dia, status e descrição. Janela temporal pelo instante `criado_em`. (`app/api/views.py:2058-2073`) |
+| Fila e painel DP | Status para segregação, tipo para SLA, dia para ausência correspondente, origem para acompanhamento. Prazo calculado em dias civis desde o nascimento. (`app/ponto/views.py:1746-1825`, `app/ponto/catalogo/justificativas.py:18-39`) |
+| Meu Atendimento | Status pendente, tipo, dia e descrição das justificativas recentes, ordenadas pelo nascimento. (`app/chamados/views.py:630-635`, `app/templates/chamados/meu_atendimento.html:87-105`) |
+| Dashboards e situacional | Contagem de status pendente, global ou do colaborador, sem exigir um dia específico. (`app/core/views.py:200,240-243,1159-1174`, `app/colaboradores/services/situacional.py:125-128,195`) |
+| Drawer de batida | Lê estado da justificativa formal pela batida vinculada. (`app/core/views.py:940-953,1016`) |
+| Admin | Exibe tipo, dia, estado e nascimento, com filtros por tipo e estado. (`app/ponto/admin.py:18-22`) |
+| Fechamento mensal | Seleciona justificativas aprovadas pelos dias da competência, sem restringir tipo. (`app/ponto/services/fechamento.py:897-901`) |
+| Efeito de ausência e grade | Toda J aprovada contribui para a cobertura do dia previsto da jornada. (`app/ponto/services/efeito_ausencia.py:32-45`, `app/escala/utils.py:1318-1324,1384-1390`) |
+| Espelho e cartório | Consomem datas justificadas e a marca de dispensa do dia. (`app/ponto/services/espelho.py:1104,1170-1174`, `app/ponto/services/cartorio.py:848-881`) |
+| Painel da competência | Mostra dia, tipo e status dentro da janela de competência. A existência de pendentes produz aviso na aprovação do fechamento. (`app/ponto/views.py:1016-1031,1359-1377`) |
+| Cron SLA | Pendente por status, prazo pelo tipo e nascimento. Imprime dia da jornada e tempo em aberto. (`app/ponto/management/commands/alertar_justificativas_sla.py:18-41`) |
+| Signal e impressão dos insumos do cartório | `data_turno` identifica a célula a rejulgar. Nascimento, atualização e aprovação funcionam como instantes de fato novo. (`app/ponto/signals.py:197-205`, `app/ponto/services/cartorio.py:385-415`) |
+| Guarda de fechamento do chamado | A J apontada pendente segura o fechamento. Uma J apontada aprovada satisfaz a premissa regularizada, sem nova comparação de dia ou tipo. (`app/chamados/models.py:168-174,1367-1373`) |
+| Retenção e auto-rejeição | Status pendente, FK de origem ou ponteiro do chamado. A identidade aqui é o vínculo. (`app/ponto/services/justificativa.py:294-319`, `app/chamados/reconciliador.py:450-468`) |
+| Vigia de justificativa posterior ao fecho | Compara o instante `criado_em` com `resolvido_em`. (`app/ponto/services/justificativa.py:428-447`) |
+| Aprovação e materialização | Dia para competência, origem para fechamento, estado para decisão, entrada e saída como instantes. (`app/ponto/services/justificativa.py:169-242,514-596`) |
+| Resolver da célula | PK, colaborador, dia da jornada, tipo `esqueci_saida` e status. (`app/ponto/services/veredito_celula.py:318-345`) |
+| Bloqueio por turno órfão | Status pendente e saída informada associados à entrada da jornada. (`app/ponto/services/triagem_batida.py:208-218`, `app/ponto/utils_turno_orfao.py:49-59`) |
+| Regularização e cron crítico | Identificam justificativa pelo colaborador/dia/entrada ou colaborador/dia. Seus lookups atuais dispensam filtro de estado. (`app/ponto/services/regularizacao.py:89-104`, `app/ponto/management/commands/processar_alertas_turno.py:392-414`) |
+| Auto-rejeições por batida real | Status pendente e descrição da J apontada pelo chamado. (`app/ponto/services/triagem_batida.py:618-626`, `app/ponto/services/entrada_sincronizada.py:42-47`) |
+| Followup | Usa origem e representação do tipo, aprovação ou motivo da rejeição. (`app/chamados/utils.py:2-21`) |
+| Diagnóstico de extrato | Dias das aprovadas inseridos no período examinado pelo motor. (`app/relatorios/management/commands/diff_extrato_parcial.py:43-62`) |
+
+### O ponto que merece proteção especial
+
+O juiz `dia_do_fato` prioriza a célula, a data declarada pelo catálogo e `data_turno`. Na ausência deles, consulta batida, disputa e carimbos de instante. O último degrau pode produzir uma data de ocorrência ou recepção histórica. (`app/chamados/juizes.py:90-174`)
+
+A escolha de uma origem errada pode fazer uma justificativa aprovada satisfazer a guarda de fechamento de uma cobrança de outro dia. O efeito possível decorre diretamente do leitor do ponteiro. Sua incidência em produção [nao verificado]. (`app/chamados/models.py:1367-1373`)
+
+---
+
+## 4. LEIS HERDADAS
+
+### CLAUDE.md
+
+| Trecho | Obrigação nesta obra |
+|---|---|
+| “ORIGEM, NUNCA BAND-AID” | Concentrar a escrita na origem. (`CLAUDE.md:11-13`) |
+| “TESTEMUNHA LE, NAO RECALCULA” | Formulário, app e web consultam a mesma autoridade do dia e da cobrança. (`CLAUDE.md:14-16`) |
+| “RED PRIMEIRO, ADVERSARIAL DEPOIS” | Provar os casos concorrentes, vínculos conflitantes e dias diferentes antes da cura. (`CLAUDE.md:22-25`) |
+| “UM ESCRITOR POR ESTADO” | Escritor canônico, proteção contra escritores paralelos e auditoria de ação crítica. (`CLAUDE.md:26-28`) |
+| “ZERO NUMERO SEM MEDICAO NA FONTE” | Medir pelo juiz efetivamente usado na porta. (`CLAUDE.md:29-30`) |
+| “ESCOPO DO AVAL E' LITERAL” | Restringir a entrega ao escopo registrado. (`CLAUDE.md:31-32`) |
+| “A REFERENCIA E A LEI” | Casos de teste escritos com o resultado esperado pela regra. (`CLAUDE.md:39-45`) | [nao verificado]
+| “MENOS-E-MAIS” | Reaproveitar trava, juiz e porta existentes. (`CLAUDE.md:175-179`) |
+| Mão única | Censo, revisão, mutante, opus final e suite verde para o pouso. (`CLAUDE.md:159-174`) | [nao verificado]
+| Entrada de obra | Conferir existência, alcance em colaboradores/dias e solução na origem. (`CLAUDE.md:233-238`) |
+
+### LEIS.md
+
+- **L-001, L-002, L-003 e L-007.** Origem canônica, autoridade compartilhada, medida na fonte e escritor único com trilha. (`app/docs/LEIS.md:59-65`)
+- **L-085.** A jornada pertence ao dia inicial. O noturno deve continuar vinculado ao dia da jornada. (`app/docs/LEIS.md:119`)
+- **L-099.** Coerência, determinismo e idempotência, com atribuição do defeito a estrutura, cadastro ou batida. (`app/docs/LEIS.md:124`)
+- **L-110 e L-123.** Certificação pela regra e padrão declarado. O padrão registrado para MSG-0 é Single Writer Principle. (`app/docs/LEIS.md:138,146`, `app/docs/BACKLOG.md:2693`)
+- **L-113, com a emenda L-113 × DINHEIRO 2.** O ato é permitido em competência exportada. Fora da `GUARDA_COMPETENCIA`, recalcula pelo caminho existente, preservando fotografia anterior e avisando o DP quando houver diferença. Na competência guardada, o gravado possui proteção específica. (`app/docs/LEIS.md:160-161`)
+
+### CORTES.md
+
+- **SELO-FECHAR3-QUEM-SOBREVIVE.** Na deduplicação, a cobrança mais nova permanece e as demais fecham com trilha. (`app/docs/CORTES.md:517`)
+- **JUIZ-ESTA-D
+
+[truncado em 20000 de 37187 caracteres]
 
 ## 18/12 16:37 · sessao eab4ec3b28bc · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1631,52 +1796,4 @@ A incidência das lacunas nas competências 10, 11 e 12 está [nao verificado]. 
 
 Nenhum arquivo foi alterado.
 
-## 18/12 16:19 · sessao 4770db043707 · - · - · origem=Ronald (tmux)
-
-**Contagem antes do corte: 8 sítios decisores.** Critério: cada bloco que escolhe, restringe ou descarta o valor efetivo da pausa ou da sua indenização, inclusive a escolha de zero. Leituras, somas e distribuição de rubricas previamente calculadas ficam fora dessa contagem.
-
-Todas as linhas da tabela referem-se a `app/ponto/motor_calculo_v2.py`.
-
-| Nº | Função e linhas | Decisão própria | Entrada | Chamador | Rubrica alterada | Autoridade atual | `periodos_do_dia` |
-|---:|---|---|---|---|---|---|---|
-| 1 | `_periodos_pelo_marco`, 606–623, 657–725, 734–769 | Aceita ou recusa a ata, substitui os períodos geométricos e só transporta pausas com ambas as pontas correspondentes a batidas reais | Célula, ata, batidas, geometria | `_periodos_via_autoridade`:579 | Trabalho, intervalo, reflexos | Motor decide a aceitação e descarta a informação nominal | Parcialmente. Entrega também os minutos cadastrados sem pontas batidas |
-| 2 | `_intra_minima`, 2058–2084 | Prioridade do perfil, máximo do nominal e piso, substituição do previsto ausente pela duração bruta | Cadastro, previsto, duração do par | 3076, 3286, 3540 | Indenização | Motor, com leitor do cadastro e piso externo | Não |
-| 3 | `_intervalos_na_janela`, 2098–2142 | Interseção das pausas com janela integral ou base da HE, inclusive janela vazia | Pausas julgadas, pontas efetivas | 3061, 3063, 3203, 3525, 3527 | Trabalho, base HE, noturno | Motor | Não recebe a janela |
-| 4 | `Motor12x36.calcular_periodo`, 3057–3097 | Integral >360 para desconto, base bruta >360 para indenização, déficit menos gozo da base, tolerância de 10 min | Intervalos, duração, cadastro | Base:2742, 2838, Plantão:3833, CE:3846 | Trabalho, intra, HE | Motor | Parcialmente, só geometria/minutos da pausa |
-| 5 | `MotorTurnoPartido.calcular_periodo`, 3198–3208 | Trabalho bruto mesmo quando recebe intervalos, que são carimbados e usados no noturno | Par e intervalos | Base:2742,2838 | Trabalho e noturno | Motor | Regime explicitamente excluído pelo motor:607–619 |
-| 6 | `MotorTurnoPartido.calcular_mes`, 3253–3297 | Exige dois períodos, procura o vão no mesmo turno, mede déficit por vão e atribui ao próximo par, tolerância de 10 min | Geometria, períodos, mínimo | Fechamento e espelho | Intra | Motor com juiz de turno | Não |
-| 7 | `MotorComercial.calcular_periodo`, 3515–3551 | Integral >240 para desconto, base líquida >360 para indenização, déficit menos gozo da base, tolerância de 10 min | Intervalos, duração, cadastro | Base:2742,2838 | Trabalho, intra, HE | Motor | Parcialmente |
-| 8 | `MotorBase.calcular_mes`, 2796–2857 | Crédito de dia aberto condicionado à coincidência da pausa com fim do par pago. Recalcula o par e transporta trabalho/base/fora, descartando intra e desconto apurados nele | Turnos, posição, pausas e períodos pagos | Fechamento e espelho | Trabalho e intra | Motor com juiz de turno | Parcialmente |
-
-Chamadores externos confirmados em `app/ponto/services/fechamento.py:413,1065` e `app/ponto/services/espelho.py:1240`. Incidência produtiva do item 5 quando entregue lista de intervalos não vazia [nao verificado].
-
-O motor atual não consome a resposta nominal da ata para a pausa não batida. O juiz entrega `intervalo.minutos`, `cadastrado_min`, `indenizavel` e perguntas (`app/ponto/juiz_batida.py:399–438`), enquanto o motor só transporta janelas com pontas reais (`app/ponto/motor_calculo_v2.py:737–769`).
-
-**Aplicações e decisões adjacentes fora da contagem**
-
-- `__init__:934–968` lê cadastro e perfil. A precedência é decidida no item 2.
-- `_intra_real:2145–2165` soma intervalos julgados.
-- `_carimbar_segmento:2087–2095` copia janelas e intervalos.
-- `calcular_noturnas:1089–1108`, `_escrever_noturnas:1114–1125`, `minutos_noturnos_dos_intervalos:121–199` e `he_noturna:399–463` aplicam intervalos recebidos ao adicional.
-- `_intervalo_descontado_no_dia:1479–1507`, `_limite_com_suprimido:2018–2056`, `_escrever_dobra_do_dia:1994–2015` e `dobra_sem_o_suprimido:774–813` aplicam valores recebidos à HE e dobra.
-- `MotorComercial.calcular_mes:3675–3701` calcula autonomamente o **limite da HE** subtraindo um par escalar cadastrado.
-- `_dia_sem_previsto_fora_da_janela:1594–1675` bloqueia todas as rubricas, incluindo indenização, pela autorização da jornada inteira.
-- CE:3845–3856 e Plantão:3831–3834 delegam o intervalo ao 12x36.
-- `turnos_via_autoridade:501–554` alimenta a autoridade de geometria com parâmetros das classes (826–828,3172–3173,3806–3810).
-
-**Sítio único proposto**
-
-`MotorBase.calcular_mes`, na preparação do mapa geométrico e dos períodos (`2598–2609`), com a resposta associada às jornadas e usada na publicação/atribuição (`2663–2743`). A resposta precisa preceder a substituição dos pares pela ata, hoje feita em `664`. O dia geométrico é preservado para as janelas, enquanto o dia pago segue pela atribuição existente.
-
-Migrações propostas, sujeitas à conferência dos casos pela lei:
-
-1. Seleção da evidência e recorte no juiz existente. Itens 1 e 3, **8 → 6**.
-2. Mínimo e regras dos períodos contínuos. Itens 2, 4 e 7, **6 → 3**.
-3. Regime Partido. Itens 5 e 6, **3 → 1**.
-4. Crédito de dia aberto. Item 8, **1 → 0**.
-
-A resposta deve incluir as janelas efetivamente descontadas, por trecho e na base da HE, além dos totais e indenização. Atualmente o adicional noturno recebe a lista mesmo quando não há desconto no trabalhado (`3061–3101,3203–3208`). A migração precisa alimentar ambos com a decisão do mesmo juiz.
-
-Nenhum arquivo alterado.
-
-_4343 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4344 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
