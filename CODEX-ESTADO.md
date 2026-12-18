@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:06** · publicado em **18/12/2026 13:06** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:08** · publicado em **18/12/2026 13:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:08 · sessao 35b8bf399ccb · DETECTOR-SO-A-1A-PAUSA · sonda · origem=Code
+
+RESUMO: achado | proximo: saida simples | onde: app/escala/servico_jornada.py:77
+
+**A.** Dado raspado fornecido:
+
+| Competência | Colabs | Dias | Batidas |
+|---|---:|---:|---:|
+| 10/2026 | 1 | 21 | 126 |
+| 11/2026 | 1 | 21 | 126 |
+| 12/2026 | 1 | 20 | 117 |
+
+Total de 1 colab, 62 dias e 369 batidas. Zero mudanças, erros `{}`, chegou ao FIM sem PAROU. Conferência independente [nao verificado].
+
+**B.** Zero mudança de chamado demonstrada. O detector pode alterar a emissão de chamados leves e graves (`app/api/views.py:702-759`). O cálculo já contempla ambas as pausas (`app/ponto/motor_calculo_v2.py:763-768`). Dinheiro exportado [nao verificado].
+
+**C.** A cobertura é parcial.
+
+- Template sem célula pode declarar duas pausas (`app/escala/models.py:1355`).
+- Dias fora das três competências [nao verificado].
+- Batidas na virada da meia-noite exigem recorte pelo dia do turno (`app/ponto/turnos.py:3416-3425`). Cobertura efetiva e filtros da sonda [nao verificado].
+- Escala comercial retorna antes de consultar os marcos (`app/chamados/detector_anomalias.py:176`). Se explica o zero [nao verificado].
+
+**D.** Não passa pela ENTRADA-DE-OBRA (`CLAUDE.md:233-238`).
+
+1. O detector omite a segunda pausa (`app/escala/servico_jornada.py:77-85`).
+2. Zero impacto medido, abaixo de dez colaboradores.
+3. Saída simples: lista ao DP para conferir o único colaborador. Erro de cadastro [nao verificado].
 
 ## 18/12 13:06 · sessao 65e1955569da · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1741,12 +1770,4 @@ Casos de batida, anotação e marca de feriado pela porta real. `app/chamados/te
 
 [truncado em 20000 de 20306 caracteres]
 
-## 18/12 12:25 · sessao be486c20d773 · - · - · origem=Ronald (tmux)
-
-- Os números diários podem sair da `DiaPago.lavrar`, capturando os objetos `novas` antes da primeira operação de escrita. Os insumos são os próprios locais do recálculo mensal em leitura. `app/ponto/services/dia_pago.py:377-395`, `app/ponto/services/fechamento.py:1383-1389`, `:1461-1489`.
-- Horas normais correspondem a `horas_trabalhadas` no leitor de pagamento. A função `pago_do_dia` inclui as folgas pagas. `app/ponto/services/dia_pago.py:913-953`.
-- A competência 10 deve publicar tanto as rubricas mensais quanto os eventos do TXT retornados por `eventos_do_fechamento_da_competencia`. A guarda efetiva combina `GUARDA_COMPETENCIA` e entrega vigente. `app/folha/export.py:388-397`, `:668-706`, `app/ponto/services/fechamento.py:39-53`, `:1932-1945`.
-- A contagem administrativa deve executar novamente `pares_separados_pelo_teto` sob cada cenário. `app/ponto/services/teto_na_lista.py:39-84`.
-- O desempenho e a execução na sombra permanecem [nao verificado].
-
-_4218 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
