@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:44** · publicado em **18/12/2026 20:44** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:45** · publicado em **18/12/2026 20:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:45 · sessao b52c7157bd09 · - · - · origem=Ronald (tmux)
+
+**FALHA_CONTROLE.** O acesso concreto vulnerável é `m.localizar(instante).replace(...)`, na função `ao_minuto` do script x₂. Uma lâmpada pode ter `acesa=True` e `instante_luz=None`, pois esses campos são derivados independentemente. A main verifica a existência dos instantes ao reconhecer a pausa, mas o script chama `instante_real` sem essa guarda quando ambas as lâmpadas estão acesas. Como `localizar(None)` devolve `None`, o acesso a `.replace` levanta `AttributeError`. A ocorrência desse caminho nos 28 casos permanece [nao verificado]. (`app/ponto/marcos.py:20-29`; `app/ponto/juiz_batida.py:89-122`, `385-395`; `app/ponto/motor_calculo_v2.py:73-79`)
+
+O censo da fatia 4 cobriu todo o universo informado em x₁, indicando que a passagem A chegou à publicação do censo. A0 já executa os métodos instrumentados com a troca desativada. O sítio exato e a fase exata da falha permanecem [nao verificado].
+
+A apuração ocorre antes do bloco que encapsula exceções em `RuntimeError`, permitindo que um `AttributeError` da instrumentação escape diretamente. (`app/ponto/services/fechamento.py:413-418`, `991-994`, `1099`, `1573-1576`)
+
+Mudança mínima no `except` de `FALHA_CONTROLE` do script x₂, sem imprimir mensagens de exceção, valores ou variáveis locais:
+
+```python
+import traceback
+
+# Dentro do except existente
+for frame, linha in traceback.walk_tb(exc.__traceback__):
+    print(f"{frame.f_code.co_filename}:{linha}")
+```
+
+A pilha inteira permite identificar tanto o acesso defeituoso quanto seu chamador. A execução desse diagnóstico permanece [nao verificado].
 
 ## 18/12 20:44 · sessao 84fa8e06836c · - · - · origem=Ronald (tmux)
 
@@ -1224,180 +1244,4 @@ Execução integral dos selos, suite e opus final com `APROVA-DIFF`: [nao verifi
 - Há registro histórico no próprio código de chamados vivos sem marcos nomeados, `app/chamados/reconciliador.py:865-879`, inclusive casos do reemissor c2 com apenas o dia e origem. A presença atual em produção do estado integral das fixtures permanece [não verificado].
 - Lei aplicável à eleição, `app/docs/CORTES.md:517`, determina a cobrança mais nova pelo C8. Cura na origem, `app/docs/LEIS.md:59` e `CLAUDE.md:11-12`. RED adversarial, `CLAUDE.md:22-23`. Escritor canônico, `app/docs/LEIS.md:65` e `CLAUDE.md:26-28`.
 
-## 18/12 20:29 · sessao ad5ec50ef2f3 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 3 | proximo: corrigir F1 e conferir a autoridade e o alcance da escrita da F3 | onde: app/ponto/services/esmeril_espelho.py:185
-
-## 1. Achados bloqueantes
-
-### B1 — F1: A6 publica três dias onde existem somente dois
-
-A descrição da A6 exige hora extra semelhante em **3+ dias**. O contador usa uma lista de períodos, podendo repetir o mesmo dia julgado. O teste novo exige expressamente `[D1, D1, D2]` como resultado válido. `app/ponto/services/esmeril_espelho.py:20,188-194`, `app/ponto/tests/test_esmeril_espelho.py:184-195`.
-
-O próprio contraexemplo da fixture demonstra a divergência. Três períodos com 60 minutos de HE, pertencentes a somente dois dias de jornada, fazem nascer A6. O copiloto recebe `ocorrencias=3` e a lavra da frota contabiliza três ocorrências sob a descrição de três dias. `app/ponto/services/esmeril_espelho.py:206-215,244-258`.
-
-**BLOQUEIA por contrato não cumprido**, com produtor de produção no cron do Esmeril. A1 utiliza corretamente um conjunto de dias distintos. `app/config/crons.py:694`, `app/ponto/services/esmeril_espelho.py:184-187`.
-
-### B2 — F1: ausência de resposta do juiz derruba o retrato inteiro
-
-F1 carrega as batidas, calcula o motor e posteriormente consulta o histórico do juiz. O acesso `dia_por_pk[pk_por_instante[p.entrada]]` exige que a marca permaneça apurável entre essas operações. Ambas as assinaturas fazem esse acesso fora do tratamento de exceção do motor. `app/ponto/services/esmeril_espelho.py:167-191`.
-
-Contraexemplo concreto:
-
-- O motor calcula um período elegível para A1 ou A6.
-- Outra operação retrata sua entrada pela porta existente.
-- A consulta histórica exclui a PK retratada.
-- A assinatura levanta `KeyError`. A lavra completa da frota é interrompida antes da publicação do retrato.
-
-`app/ponto/registro_batida.py:392-400`, `app/ponto/turnos.py:3017-3024,3158-3164`, `app/ponto/services/esmeril_espelho.py:182-191,240-244,326-334`.
-
-**BLOQUEIA por regressão de execução.** A BASE conseguia extrair a data do período já calculado. A existência desse intercalamento concreto na frota está [nao verificado].
-
-### B3 — F3: `_eh_abertura` recebe julgamento com alimentação diferente da autoridade histórica
-
-O único chamador de produção localizado passa `t.data_turno`. Entretanto, esse `t` vem de um pareamento local alimentado com os marcos fixos de `d0`, sem o mapa histórico de DNA, papéis da ata e segmentação por vínculo utilizados pelo juiz histórico. `app/ponto/management/commands/reconciliar_fantasmas.py:69-105`, `app/ponto/turnos.py:1898-1957`.
-
-Contraexemplo:
-
-- Segunda-feira tem escala diurna 08h–16h.
-- Terça-feira tem escala noturna 23h–07h.
-- E terça às 00h50, S terça às 07h.
-- O juiz histórico examina os marcos de segunda, que não cruzam a meia-noite, e atribui a entrada à terça.
-- `_completude`, examinando terça, fornece ao pareador a escala fixa 23h–07h. Sem mapa por dia, o pareador usa essa mesma escala como borda da segunda-feira e pode atribuir a jornada à segunda.
-
-`app/ponto/turnos.py:300-317,1241-1289`, `app/ponto/management/commands/reconciliar_fantasmas.py:83-108`.
-
-O teste R4 utiliza marcos compatíveis com a atribuição esperada e não exercita essa divergência de alimentação. `app/ponto/tests/test_completude_marcos_do_dia.py:70-99`.
-
-**BLOQUEIA por contrato de autoridade não cumprido.** O efeito localizado é diagnóstico do reconciliador. A decisão de fechar o chamado se apoia separadamente no núcleo. `app/ponto/management/commands/reconciliar_fantasmas.py:186-232`.
-
-### B4 — F3: abandono pode alcançar uma competência exportada que a BASE não alcançaria
-
-O próprio R5 fornece o contraexemplo. Turno de 19/10, entrada física em 20/10 às 00h50. Aos 72h, F3 cria faltas de 20, 21 e 22/10. A BASE ainda recusaria o lançamento pela condição de quatro dias. `app/ponto/tests/test_abandono_nucleo.py:83-94`, `app/ponto/management/commands/marcar_abandono_provisorio.py:53-81`.
-
-Com corte 21, a falta adicional de 20/10 pertence à competência 10. Se esta estiver exportada, o comando passa a alcançar uma competência anterior à da entrada física como consequência direta da troca. A porta de ausência contém dispensa expressa da trava para esse comando de RH. `app/ponto/janelas.py:22-45`, `app/ponto/services/ausencia.py:421-444`.
-
-Existe caminho de escrita efetivo:
-
-`garantir_ausencia` → `post_save` → `julgar_celula` → `carimbar` → alteração de `CelulaDia.ausencia`. Se veredito ou ata mudarem, há também agendamento do recálculo mensal. `app/ponto/services/ausencia.py:714-723`, `app/ponto/signals.py:180-183`, `app/ponto/services/cartorio.py:1588,2212`, `app/ponto/portas/celula.py:1817-1840,1557-1577`.
-
-A guarda do cartório relativa à entrega tem predicados específicos. Uma célula vigente sem batida pareável no próprio dia pode seguir pela lavra normal. `app/ponto/services/cartorio.py:1287-1304,1648-1662`.
-
-**BLOQUEIA pelo alcance adicional sobre competência exportada**, conforme o critério desta verificação. A existência efetiva de exportação nesse cenário, a alteração monetária e o movimento de um TXT entregue estão [nao verificado].
-
-## 2. Achados de fila
-
-| Achado | Contraexemplo e evidência |
-|---|---|
-| **FILA 1 — F4, mapa parcialmente ausente** | Dois períodos, mapa contendo somente o primeiro. Se o juiz recuperar o segundo, `erro_dia_da_jornada` permanece zero e a cópia entregue ao calculador elimina também seu contador de ausência de dia. A recuperação fica invisível no resumo. `app/ponto/management/commands/diff_calculador.py:215-229,278-299`, `app/ponto/calculador/alimentacao.py:87-96`. Produtor real de mapa parcial [nao verificado]. |
-| **FILA 2 — F4, autópsia agrupa jornadas distintas** | E16–S20 em D e E03–S07h30 em D+1 são jornadas independentes no contraexemplo documentado pelo juiz. O gap de sete horas conserva ambas no mesmo bloco da autópsia, atribuindo os 510 minutos a D pela primeira PK. Limitação anterior à fatia, conservada pelo método de medição. `app/ponto/turnos.py:1250-1251`, `app/ponto/management/commands/e6_piso_autopsia.py:84-106`. |
-| **FILA 3 — F2, hora da tentativa offline** | S às 06h50 recebida às 12h do dia seguinte conserva a data correta da jornada, porém `hora_tentativa` registra 12h. Problema anterior à troca. O contexto mantém ainda o timestamp efetivo e o recebimento, separadamente. `app/api/tests/test_dia_da_batida_f2.py:106-111`, `app/api/views.py:631-633,751-756`, `app/api/views_core.py:619-621,739-744`. Leitura dessa hora aninhada para decisão de negócio [nao verificado]. |
-
-## 3. Conferência dos nove sítios
-
-| Sítios | Autoridade e unidade |
-|---|---|
-| 28–29, F1 | Consulta `dia_das_batidas` por PK recuperada pelo instante da entrada. A1 conta dias. A6 conta períodos, incidindo B1 e B2. `app/ponto/services/esmeril_espelho.py:181-194`. |
-| 01–02, F2 | Recorte singular do juiz depois da gravação. Uma data por saída identificada. `app/api/views.py:738-746`, `app/api/views_core.py:726-734`. |
-| 05, F3 | Mapa histórico por PK em lote. Agrupa dias distintos e calcula minutos desde a meia-noite local da jornada. `app/chamados/services/desvio_escala.py:64-100,120-130`. |
-| 12, F3 | Recebe `data_turno` obrigatoriamente. A alimentação anterior ao julgamento apresenta B3. `app/escala/utils.py:174-205`, `app/ponto/management/commands/reconciliar_fantasmas.py:98-105`. |
-| 21, F3 | Consome `data_turno` do turno aberto histórico. Conta dias inteiros posteriores à jornada, mantendo o corte temporal de 72h. Incide B4. `app/ponto/management/commands/marcar_abandono_provisorio.py:46-81`. |
-| 18, F4 | Prioriza o dia publicado pelo motor. Na lacuna, consulta o juiz por PK e transporta a resposta ao instante do período. `app/ponto/management/commands/diff_calculador.py:215-280`. |
-| 19, F4 | Consulta o juiz por PK da primeira marca de cada bloco. Soma minutos dos pares completos. `app/ponto/management/commands/e6_piso_autopsia.py:71-106`. |
-
-O universo histórico exclui retratadas, conserva a data física das sobras apuráveis e sobrepõe o dia dos turnos reclamantes. `app/ponto/turnos.py:3017-3054,3105-3113`.
-
-## 4. Semântica, leitores e casos de borda
-
-### F1
-
-O Esmeril produz assinaturas, contagens e datas para o copiloto, a lavra da frota e a lista Cadastro x Realidade. A janela é inclusiva, da competência aberta mais antiga até ontem. O dia publicado passa a ser o da jornada. `app/ponto/services/esmeril_espelho.py:39-64,206-259`, `app/api/views_mensageria.py:1824-1825`, `app/escala/services/cadastro_realidade.py:1060,1146-1149`.
-
-Dois períodos de um mesmo dia contam uma vez em A1. A6 conserva a multiplicidade problemática descrita em B1. A ausência de resposta causa B2. Sem vínculo ou sem células, os retornos continuam protegidos pelos ramos anteriores. `app/ponto/services/esmeril_espelho.py:98-105,166-194`.
-
-### F2 — ambas as portas
-
-**Nenhum consumo da chave incompleta foi encontrado no caminho normal.**
-
-- O dedup antecipado e as decisões sobre a hora efetiva precedem a criação do contexto alterado. `app/api/views.py:514-629`, `app/api/views_core.py:497-617`.
-- A gravação recebe os campos da batida, sem receber `contexto_anomalia`. Colisão e reutilização retornam sem emitir esse contexto. `app/api/views.py:660-692`, `app/api/views_core.py:648-680`.
-- Na criação, o juiz preenche `data` ou retira a chave completa e o motivo correspondente. Só depois ocorre a entrega ao emissor. `app/api/views.py:738-760`, `app/api/views_core.py:726-748`.
-- O emissor grava o contexto e gera perguntas. O leitor de `data_evento` trabalha com dia do fato e com a PK da última batida. `app/chamados/services/disputa_emissao.py:614-627,389-414,730-751`.
-
-A saída órfã noturna, a diurna e a recebida dentro das 48h offline já recebiam a data final do juiz na BASE. A retirada da data provisória preserva esse resultado. `app/api/hora_do_aparelho.py:61-66`, `app/api/tests/test_dia_da_batida_f2.py:88-119`, `app/api/views.py:738-746`.
-
-Na ausência de resposta do juiz, a batida permanece gravada e a hipótese de saída sem entrada sai do contexto. Uma exceção levantada pelo juiz pode interromper a resposta HTTP, risco já existente. A remoção desta fatia não cria esse caminho. `app/ponto/registro_batida.py:171-230`, `app/api/views.py:660-746`, `app/api/views_core.py:648-734`. Comportamento transacional sob todas as exceções em produção [nao verificado].
-
-### F3 — desvio, abertura e abandono
-
-O desvio utiliza minutos de relógio local desde a meia-noite da jornada. Uma volta às 02h do dia seguinte passa a valer 1560 minutos. O filtro físico de candidatas continua inclusivo nos dois extremos, com `hoje − 84 dias` até `hoje`. Assim, a janela de aquisição permanece civil e o agrupamento passa a ser por jornada. `app/chamados/services/desvio_escala.py:38-42,70-100`.
-
-- Duas partes do mesmo dia entram no mesmo grupo. Sem dia julgado, a candidata é descartada. Sem marcos disponíveis, retorna `None`. `app/chamados/services/desvio_escala.py:54-98`.
-- Os consumidores do desvio são o explicador e o flip automático. A causa e as notas do flip podem mudar, mas a seleção da batida para o flip precede a medição do desvio. `app/chamados/services/explicador.py:198-205`, `app/ponto/management/commands/flip_automatico.py:42-82`.
-- Os três chamadores de `_eh_abertura` localizados foram atualizados. São o reconciliador e dois testes. `app/ponto/management/commands/reconciliar_fantasmas.py:105`, `app/escala/tests/test_abertura_dna.py:48`, `app/escala/tests/test_ancora_retroativa.py:128`.
-- O abandono passa a produzir faltas a partir do dia seguinte à jornada, até ontem, inclusive. A alteração é compatível com L-085 e com o caso especificado no censo. O alcance de competência indicado em B4 exige resolução. `app/docs/LEIS.md:119`, `app/ponto/management/commands/marcar_abandono_provisorio.py:53-81`.
-
-A falta provisória pode suspender cobranças por ausência aberta e alterar a célula, mesmo antes da decisão do DP. `app/ponto/turnos.py:2599-2609`, `app/ponto/signals.py:289-319`, `app/chamados/services/silencio_ausencia.py:60-96`.
-
-### F4 — instrumentos
-
-O DIFF soma rubricas por dia em horas, com intervalo de competência inclusivo. A lacuna irrecuperável de um período normal é declarada em quantidade de períodos e minutos trabalhados. A autópsia declara quantidade de blocos e minutos dos pares completos. `app/ponto/management/commands/diff_calculador.py:267-302,586-591`, `app/ponto/management/commands/e6_piso_autopsia.py:94-106,132-141`.
-
-A saída antiga de ambos os instrumentos permanece reconhecível, acrescida dos contadores condicionais. Os dois comandos constam como atos de medição, e não encontrei leitor automático desses novos contadores nos chamadores pesquisados. Consumidores externos ou dinâmicos [nao verificado]. `app/config/crons.py:1129-1133,1163-1167`.
-
-O DIFF conserva a autoridade do motor quando há publicação expressa. Em particular, o controle R2 exige preservar um dia publicado diferente do juiz histórico. `app/ponto/tests/test_instrumentos_dia_do_turno.py:125-135`.
-
-## 5. Catracas
-
-Executei os dois medidores estáticos em memória, sem Django e sem criação de arquivos. [nao verificado]
-
-### Primeira catraca — correta
-
-| Contagem | BASE, conforme censo fornecido | Árvore atual |
-|---|---:|---:|
-| J | 48 | **39** |
-| P | 85 | **85** |
-| E | 55 | **55** |
-
-O detector oficial e o registro atual produziram diferenças vazias nos dois sentidos. As nove baixas correspondem às duas ocorrências de F1, duas de F2, três de F3 e duas de F4. As duas formas legadas retiradas correspondem ao DIFF e à autópsia. Os filtros P do desvio apenas mudaram de função. `app/ponto/tests/test_contract_no_batida_date.py:134-142,148-175,242-249,279-292,346-350,410-456`.
-
-Nenhuma reclassificação J para P/E foi identificada no diff fornecido. `app/ponto/tests/test_contract_no_batida_date.py:410-456`.
-
-### Segunda catraca — correta
-
-| Registro | BASE fornecida | Atual |
-|---|---:|---:|
-| A1 | 6 | 6 |
-| Pareadores | 9 | 9 |
-| B1 | 51 | 48 |
-| Derivações de dia | 54 | 51 |
-| A2 menos A1 | 9 | 9 |
-| B2 menos B1 | 126 | 121 |
-
-As baixas B1 retiram três funções e quatro ocorrências. `assinaturas_do_colab` tinha duas, `medir_desvio` e `marcar_abandono_provisorio` tinham uma cada. As cinco baixas em `CLASSIFICAR` são as duas portas da API, `_eh_abertura`, `_dia_do` e a autópsia. `app/core/tests/test_medida_turno_do_par.py:131-132,191-311,314-412`.
-
-Comparei números, identidades ordenadas, multiplicidades, `CLASSIFICAR` e composição com o resultado integral do medidor. Todos coincidiram. `app/core/medida_turno_do_par.py:335-454`, `app/core/tests/test_medida_turno_do_par.py:526-558,624-630`.
-
-## 6. Dinheiro
-
-- **F1.** O dinheiro do motor é consultado para classificar assinaturas. O leitor usado no cálculo de escala certa retorna antecipadamente por A2/A8, antes do trecho alterado. `app/escala/services/escala_certa.py:42`, `app/ponto/services/esmeril_espelho.py:107-111,167-194`.
-- **F2.** A gravação e o agendamento financeiro da própria batida precedem a atribuição final da data do contexto. `app/ponto/registro_batida.py:222-230`, `app/api/views.py:660-746`, `app/api/views_core.py:648-734`.
-- **F3.** Há alteração efetiva dos fatos persistidos, das células atingidas e potencialmente do fechamento. Faltas abertas não entram diretamente no dinheiro. Quando aprovadas, seus minutos são derivados do previsto e entram no contador de falta da folha. `app/ponto/turnos.py:2599-2609`, `app/ponto/models.py:892-903`, `app/folha/export.py:125-141`, `app/ponto/services/fechamento.py:1163-1165,1270`. O risco sobre exportadas está em B4.
-- **F4.** A cópia alterada do resultado serve à medição local. A captura do fechamento substitui temporariamente `dia_pago.lavrar`, restaurando-o ao final. O caminho novo não entrega essa cópia à lavratura financeira. `app/ponto/management/commands/diff_calculador.py:127-145,296-302,346,452`.
-
-Portanto, não é possível certificar impacto financeiro zero para F3. DIFF das competências 10, 11 e 12 [nao verificado].
-
-## 7. Selos
-
-| Fatia | Parecer |
-|---|---|
-| F1 | Os REDs mordem as datas e a cardinalidade de A1. O R4 de A6 cristaliza o contrato divergente de B1. A ausência de resposta concorrente não está coberta. `app/ponto/tests/test_esmeril_espelho.py:137-195`. |
-| F2 | As caracterizações percorrem as duas portas reais. Os mutantes da data provisória mordem estruturalmente. Os da ausência da atribuição final e da retirada da chave mordem o comportamento. `app/api/tests/test_dia_da_batida_f2.py:65-158`. |
-| F3 | R1/R2 comparam minutos e jornadas, R4 compara completude e R5 compara faltas persistidas. Faltam os casos de alimentação divergente e de competência exportada. `app/chamados/tests/test_desvio_escala.py:94-125`, `app/ponto/tests/test_completude_marcos_do_dia.py:70-99`, `app/ponto/tests/test_abandono_nucleo.py:83-105`. |
-| F4 | Os REDs verificam destino dos minutos e declaração de lacuna. R4 injeta uma inconsistência na publicação do motor. É uma prova do tratamento da falha, cuja ocorrência pelo produtor real está [nao verificado]. `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-166`. |
-
-Os anexos x_5 e x_9 informam controles verdes e morte dos mutantes enumerados. A execução independente dessas baterias e da suíte completa está [nao verificado]. [nao verificado]
-
-**Conclusão.** As baixas mecânicas são legítimas. Os quatro bloqueios são de comportamento e contrato. A árvore fornecida não contém metadados Git acessíveis, portanto usei x_1 para as comparações com a BASE. A identidade criptográfica da cópia está [nao verificado]. Nenhum arquivo foi alterado.
-
-_4519 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4520 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
