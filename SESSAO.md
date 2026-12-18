@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 07:04:09.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (18.9 MB). Acoes na janela: **921**.
+**Medido em 18/12/2026 07:08:59.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (18.9 MB). Acoes na janela: **922**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:08:58 | Bash | Refresh ESMERIL, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py ESMERIL-DA-FABRICA "ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw8)" "- travada por: logs/SELOS-LENTOS-CENSO-300/volta_bw8/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 07:03:52 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 06:58:46 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 06:58:44 | Bash |  | `cd /home/ronald/saas-hasner; ls logs/O317/inteira_b10/; pgrep -f "inteira_b10/lanca2.sh" \| head -2` |
