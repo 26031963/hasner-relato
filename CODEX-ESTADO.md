@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:34** · publicado em **18/12/2026 13:34** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:35** · publicado em **18/12/2026 13:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:35 · sessao 6f26470b338b · - · - · origem=Ronald (tmux)
+
+A c71 mantém `apurar_por_fatia` como composição compartilhada, agora com juízo da virada, geometria e identidade dos períodos pelo dia da jornada. O residual deve ser composto depois das fatias, respeitando a partição de folga já existente. `app/ponto/services/fechamento.py:155–169,349–440` · `app/ponto/calculador/regras.py:398–431`
+
+A fotografia de x_3 precisa incluir as vigências de carga e as demais autoridades realmente consultadas para fechar as semanas. O RED deve alterar exclusivamente a vigência entre a primeira lavra e o callback, exigir recusa da prova antiga e nova lavra com o valor corrigido. Há um molde desse teste na cópia. `x_3_o317_f5.patch`, `app/ponto/services/fechamento.py:633–842` · `app/chamados/tests/test_o317_b1_lavra_unica.py:472–529`
+
+A sombra deve chamar `recalcular_fechamento_mes(12, 2026, ..., somente_leitura=True, lavrar_dias_pagos=False, retornar_objeto=True, calcular_devido=True, agora=instante_fixo)` nas duas árvores, preservando lacunas e usando a classificação em minutos dos períodos para explicar causas. O ensaio `diff_frota.medir` executa mutações dentro de rollback, portanto seu método de comparação pode ser aproveitado sem executar a mutação. `app/ponto/services/fechamento.py:648–671,746,2162–2177` · `app/ponto/services/diff_frota.py:45–98,101–126`
+
+A versão oráculo de `DiaPago` também precisa receber a parcela residual pela autoridade compartilhada, pois atualmente recompõe HE diária. `app/ponto/services/fechamento.py:1510–1543` · `app/ponto/calculador/alimentacao.py:579–610` · `app/ponto/calculador/regras.py:888–929`
+
+O pouso completo de x_3 permanece por confirmar, pois o anexo remove o argumento `lavras_regen`, ainda presente nos chamadores da cópia. `app/ponto/portas/celula.py:570–571,1400–1409` · `app/ponto/portas/regen_exportada.py:274–305` · `x_3_o317_f5.patch`, `app/ponto/services/fechamento.py:2436–2449`. SHA Git, dados reais e execução dos REDs [nao verificado].
 
 ## 18/12 13:34 · sessao 1279a7ec747b · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -774,23 +786,4 @@ Certificação independente [nao verificado].
 
 [resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
-## 18/12 12:43 · sessao e00391bc4e95 · - · - · origem=Ronald (tmux)
-
-Partes (b) e (d) enviadas ao agente principal, com referências e classificação de cada família identificada.
-
-Nas cinco categorias adicionais de x_1, contei 139 registros visíveis.
-
-| Tipo | Ambiente | Código | Superada/cancelada | Indeterminado | Minutos ambiente |
-|---|---:|---:|---:|---:|---:|
-| Outro | 21 | 0 | 22 | 49 | 142 |
-| Pouso | 4 | 0 | 2 | 4 | 54 | [nao verificado]
-| Leitura | 0 | 0 | 0 | 2 | 0 |
-| Sonda sombra | 2 | 0 | 1 | 18 | 115 |
-| Selos host | 2 | 0 | 0 | 12 | 211 |
-| Total | 29 | 0 | 25 | 85 | 522 |
-
-Fonte x_1, corroborada quando possível por x_4. Dezoito registros de ambiente nas categorias examinadas têm duração conhecida? **13 têm duração conhecida, 16 não têm.** O agregado contém 38 vermelhos adicionais sem linha individual [nao verificado].
-
-Nenhum arquivo criado, editado ou apagado.
-
-_4229 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4230 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
