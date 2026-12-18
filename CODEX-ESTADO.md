@@ -1,7 +1,240 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 05:49** · publicado em **18/12/2026 05:51** (UTC-3)
+> Ultima resposta processada: **18/12/2026 06:05** · publicado em **18/12/2026 06:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 06:05 · sessao f0f801c5d2b8 · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: 4.266,97 min de HE nova em dias identificados, mais 432 min agregados do col155; causa individual [nao verificado] | proximo: Ronald, se confirmada a HE automática, autoriza o `!` do motor para cumprir o aval ou retira esses casos do escopo? | onde: app/ponto/motor_calculo_v2.py:1927-1948, app/docs/CORTES.md:707
+
+A cópia está no diretório do hash solicitado. A identidade Git da árvore permanece [nao verificado], pois a cópia veio sem `.git`.
+
+## 1. Tabela de impacto
+
+Minutos incrementais, conforme x_2 e x_3. A assinatura do excedente de jornada é compatível com os escritores de HE em `app/ponto/motor_calculo_v2.py:3158-3165,3708-3714`.
+
+| Colab | Dia | Rubrica | Min | Causa | Arquivo:linha | Dono do dia muda? |
+|---|---|---|---:|---|---|---|
+| col879 | 16/10 | HE50 / HE100 | 120 + 627 | (1–5) [nao verificado] | motor_calculo_v2.py:1749,1813,1928-1938 | Possível 17→16 [nao verificado] |
+| col924 | 21/09 | HE50 / HE100 | 120 + 665,90 | (1–5) [nao verificado] | motor_calculo_v2.py:1749,1813,1928-1938 | [nao verificado] |
+| col934 | 16/10 | HE50 / HE100 | 120 + 537,61 | (1–5) [nao verificado] | motor_calculo_v2.py:1749,1813,1928-1938 | Possível absorção de batida de 17/10 [nao verificado] |
+| col988 | 16/10 | HE100 | 136,14 | (1–5) [nao verificado] | motor_calculo_v2.py:1749,1928-1938 | [nao verificado] |
+| col988 | 29/10 | HE50 / HE100 | 23,51 + 620,81 | (1–5) [nao verificado] | motor_calculo_v2.py:1749,1928-1938 | [nao verificado] |
+| col129 | 02/11 | HE100 | 432 | (5) provável dobra de feriado [nao verificado] | motor_calculo_v2.py:1017-1037,1994-2016 | [nao verificado] |
+| col129 | 08/11 | HE100 | 432 | (5) provável dobra de feriado [nao verificado] | motor_calculo_v2.py:1017-1037,1994-2016 | Novo par, hipótese [nao verificado] |
+| col129 | 15/11 | HE100 | 432 | (5) provável dobra de feriado [nao verificado] | motor_calculo_v2.py:1017-1037,1994-2016 | Novo par, hipótese [nao verificado] |
+| col155 | Comp. 11, dia [nao verificado] | HE100 | ≈432 | (5) provável dobra de feriado [nao verificado] | motor_calculo_v2.py:1017-1037,1994-2016 | [nao verificado] |
+
+As referências abreviadas da tabela pertencem a `app/ponto/`. Os deltas estão em `x_2_deltas_he.json`, objetos 5–6, 10–11, 15–16, 28, 42, 46, 50 e 54–55, e em `x_3_resumo.txt:15`.
+
+## 2. Como distinguir as cinco causas
+
+| Causa | Condição que comprovaria a classificação | Código |
+|---|---|---|
+| 1. Janela desligada | Janela geral inativa, vigência ausente/posterior ao dia ou janela de saída desligada | `motor_calculo_v2.py:1562-1567,1928-1929` |
+| 2. L-084 | **Ambas** as pontas distantes mais de 180 min dos marcos, no par ou no conjunto de turnos do dia | `motor_calculo_v2.py:1746-1758,1786-1813,2184-2202` |
+| 3. RAMO2 (b) | Marco de saída anterior à virada e batida de saída na madrugada seguinte. A função devolve a saída crua | `app/ponto/janela_he.py:183-191` |
+| 4. Decisão autorizada | Decisão vigente carregada para o colaborador e dia, com estado `autorizado` | `motor_calculo_v2.py:1585-1590,1837,1881-1882,1933-1934` |
+| 5. Outra | Dobra de feriado, HE declarada na escala, ausência de marco ou folga | `motor_calculo_v2.py:1017-1037,1713-1733,1830-1837,1936-1938` |
+
+Há uma diferença relevante dentro do RAMO2. No turno que cruza a meia-noite, o motor pode preservar o trabalhado integral e limitar a base da HE ao marco. No ramo de saída na madrugada de turno que não cruza, a função devolve a batida com `fora=0`, e a base recebe a saída integral. `app/ponto/motor_calculo_v2.py:1936-1948`; `app/ponto/janela_he.py:183-191`.
+
+Os anexos não contêm os insumos necessários para escolher uma única dessas causas por dia [nao verificado].
+
+## 3. Conferência dos pontos do laudo
+
+**Col879 — 16/10, 1.767 min**
+
+- O aumento é exatamente 1.287 min, equivalente a 21h27. O total passa a 29h27. `x_2_deltas_he.json:38-49`.
+- A guarda de 26h limita cada fecho individual. O DiaPago acumula os minutos dos períodos. Assim, 1.767 min numa linha diária podem resultar de mais de um par. `app/ponto/turnos.py:383-387,1473-1484`; `app/ponto/services/dia_pago.py:202`.
+- Se a entrada citada no laudo for efetivamente de 17/10 às 08h, com saída em 18/10 às 05h27, o juiz do turno atribuiria esse par a 17/10. Contudo, o motor possui também a herança do dia anterior para períodos separados por até seis horas. É necessário confrontar os dois donos. `app/ponto/turnos.py:285-309`; `app/ponto/motor_calculo_v2.py:2663-2691`.
+
+**Conclusão:** composição dos 1.767 min e eventual violação da L-085 [nao verificado].
+
+**Col934 — 17/10**
+
+A linha desapareceu integralmente, com as nove rubricas anteriormente zeradas. A absorção de um órfão pelo fechamento do turno anterior é possível pelo O68b. A transferência de uma jornada efetiva permanece [nao verificado]. `x_2_deltas_he.json:206-313`; `app/ponto/turnos.py:1074-1084`.
+
+**Col129 — 08/11**
+
+O teste desta obra reproduz precisamente a dobra de 432 min, derivada de 492 − 60, com janela ativa e sem decisão vigente. A hipótese de feriado explica a assinatura observada. `app/ponto/tests/test_teto_vira_aviso.py:401-411,469,503-520`.
+
+A existência de feriado aplicável em 08/11 depende do cadastro e do município do vínculo daquele dia [nao verificado]. `app/core/feriados.py:57-83,135-167`.
+
+## 4. Consultas exatas pendentes
+
+Executar sobre os mesmos dados congelados da sonda, nas duas versões.
+
+**Janela, decisões, células e vínculos.** `app/colaboradores/models.py:40-119`; `app/ponto/models.py:1301-1398`; `app/escala/models.py:999-1028,1237-1272,1820-1840`.
+
+```python
+from datetime import date
+from colaboradores.models import Empresa
+from ponto.models import DecisaoHE
+from escala.models import CelulaDia, EscalaColaborador
+
+ids = [879, 924, 934, 988, 129, 155]
+lo, hi = date(2026, 9, 21), date(2026, 11, 20)
+
+Empresa.objects.filter(pk__in=[2, 3]).values(
+    'pk', 'janela_he_ativa', 'janela_he_desde',
+    'janela_he_saida_ativa', 'janela_he_piso_min',
+    'janela_he_teto_min', 'janela_he_saida_teto_min'
+)
+
+DecisaoHE.objects.filter(
+    colaborador_id__in=ids, data__range=(lo, hi)
+).values(
+    'colaborador_id', 'data', 'estado', 'origem',
+    'minutos_na_decisao', 'revogada_em', 'decidida_em'
+)
+
+CelulaDia.objects.filter(
+    colaborador_id__in=ids, data__range=(lo, hi)
+).values(
+    'colaborador_id', 'data', 'trabalha',
+    'escala_geradora_id', 'dna', 'ata'
+)
+
+EscalaColaborador.objects.filter(
+    colaborador_id__in=ids
+).values(
+    'pk', 'colaborador_id', 'data_inicio', 'data_fim',
+    'tipo_escala_id', 'posto_id', 'trabalha_em_feriado'
+)
+```
+
+**Pareamento e dono L-085.** Comparar as mesmas PKs das pontas e seus respectivos `data_turno`. Pontas diferentes ou turno anteriormente aberto agora fechado identificam pareamento novo. `app/ponto/turnos.py:312-324,1840-1855,2968-3000`.
+
+```python
+from ponto.turnos import batidas_apuraveis, turnos_do_colab
+
+for cid in ids:
+    print(cid, list(batidas_apuraveis(None).filter(
+        colaborador_id=cid
+    ).order_by('timestamp', 'pk').values(
+        'pk', 'timestamp', 'tipo', 'is_intervalo', 'escala_id'
+    )))
+
+    print([
+        (t.data_turno, getattr(t.entrada, 'pk', None),
+         getattr(t.saida, 'pk', None), t.aberto)
+        for t in turnos_do_colab(cid, lo, hi)
+    ])
+```
+
+**Feriados e dia exato do col155.** Comparar `horas_extras_100_feriado` com `horas_extras_100`, multiplicando as diferenças por 60. `app/core/feriados.py:135-167`; `app/ponto/models.py:320-342`.
+
+```python
+from core.feriados import feriados_do_colab
+from ponto.models import DiaPago
+
+for cid in (129, 155):
+    print(cid, feriados_do_colab(cid, lo, hi))
+
+DiaPago.objects.filter(
+    colaborador_id__in=[129, 155], ano=2026,
+    mes=11, tipo='dia', versao='motor'
+).order_by('colaborador_id', 'data').values(
+    'colaborador_id', 'data',
+    'horas_extras_50', 'horas_extras_100',
+    'horas_extras_100_feriado', 'horas_trabalhadas'
+)
+```
+
+A medição conclusiva deve reproduzir `autoridade_do_periodo` para cada competência, registrar o ramo efetivamente executado de `_janela_do_dia` e `_saida_efetiva` em cada fatia, e confrontar `resultado.dia_da_jornada` com o dono do pareador. `app/ponto/services/espelho.py:1021-1244`; `app/ponto/motor_calculo_v2.py:3011-3013`.
+
+## 5. Minutos por causa
+
+| Causa | Minutos comprovadamente atribuídos |
+|---|---:|
+| 1. Janela desligada | [nao verificado] |
+| 2. L-084 | [nao verificado] |
+| 3. RAMO2 (b) | [nao verificado] |
+| 4. Decisão autorizada | [nao verificado] |
+| 5. Outra | 1.728 prováveis de dobra [nao verificado] |
+
+Balanço dos anexos `x_2_deltas_he.json` e `x_3_resumo.txt:7-15`.
+
+- **Empresa 2:** +2.970,97 min de HE, incluindo o aumento de 16/10 do col988. Há redução adicional de 75,43 min em 17/10.
+- **Empresa 3:** +1.728 min informados, incluindo os 432 min agregados do col155.
+- **Total positivo informado:** aproximadamente 4.698,97 min.
+- **Impacto líquido:** aproximadamente 4.623,54 min.
+
+**PAREI: ! MOTOR-LE-O-TURNO.** A atribuição causal desses minutos permanece pendente. O aval exige que a jornada longa vire aviso para conferência e veda HE automática. `app/docs/CORTES.md:707`; `app/docs/LEIS.md:117`.
+
+## 18/12 06:03 · sessao e7b9292a8c36 · - · - · origem=Ronald (tmux)
+
+- **col129, 02/11, 08/11 e 15/11 — 432 min de HE100 por dia.** Hipótese (5), dobra de feriado [nao verificado]. A fixture reproduz exatamente 492 − 60 = 432 min sem decisão de HE, com as pontas pendentes (`app/ponto/tests/test_teto_vira_aviso.py:401-411,469,503-520`).
+- **col155 — 432 min de HE100 na competência 11.** Hipótese (5), provavelmente 15/11 [nao verificado]. A fixture inclui essa data (`app/ponto/tests/test_teto_vira_aviso.py:21-25`), mas x_3 informa somente o agregado.
+- **08/11** pode constar como feriado aplicável ao município do vínculo naquele dia [nao verificado]. O juiz consulta feriados nacionais, estaduais e municipais (`app/core/feriados.py:57-83,135-167`).
+- O código comprova a possibilidade de pareamento novo preservando o dia original nos domingos (`app/ponto/tests/test_teto_vira_aviso.py:478-486`). As batidas reais permanecem [nao verificado].
+
+Consulta exata para executar nas duas sombras, conforme `app/ponto/models.py:320-342`:
+
+```python
+DiaPago.objects.filter(
+    colaborador_id__in=[129, 155], ano=2026, mes=11,
+    tipo='dia', versao='motor'
+).order_by('colaborador_id', 'data').values(
+    'colaborador_id', 'data', 'horas_extras_50',
+    'horas_extras_100', 'horas_extras_100_feriado',
+    'horas_trabalhadas', 'horas_intra_indenizada'
+)
+```
+
+Cadastro efetivamente aplicável, conforme `app/core/feriados.py:135-167`:
+
+```python
+from datetime import date
+from core.feriados import feriados_do_colab
+
+for cid in (129, 155):
+    print(cid, feriados_do_colab(
+        cid, date(2026, 10, 21), date(2026, 11, 20)
+    ))
+```
+
+**Total provável da causa (5)** — 1.728 min. A atribuição definitiva depende das consultas [nao verificado].
+
+## 18/12 06:03 · sessao c335d989653b · - · - · origem=Ronald (tmux)
+
+- Janela da empresa e vigência consultadas em `app/colaboradores/models.py:40-119` e `app/ponto/motor_calculo_v2.py:1545-1567`. Configuração efetiva das empresas 2 e 3 [nao verificado].
+- Decisão por colaborador e dia, incluindo estado, vigência e revogação, consultada em `app/ponto/models.py:1301-1398` e `app/ponto/motor_calculo_v2.py:1569-1592`. Autorizações efetivas [nao verificado].
+- Consulta dos insumos e reprodução real da competência via `autoridade_do_periodo`, com rastreamento dos caminhos executados em cada fatia, encaminhada ao agente principal. `app/ponto/services/espelho.py:1021-1244`.
+- Deltas positivos dos anexos somam 4.698,9673472 minutos de HE, incluindo os 432 minutos de col155 cujo dia [nao verificado]. A atribuição causal individual depende dos insumos da mesma sombra da sonda.
+
+## 18/12 06:02 · sessao 10f9a28f4124 · - · - · origem=Ronald (tmux)
+
+- A L-085 é aplicada por `_data_do_turno` e `_mk`. A atribuição à véspera depende de escala noturna, horário da entrada, saída dentro do envelope e ocupação da véspera. `app/ponto/turnos.py:285-324`, `:1273-1284`.
+- Os três fechos limitam cada par a 26 horas. Os 1.767 minutos do col879 excedem esse limite em 207 minutos. A composição dos períodos permanece [nao verificado]. `app/ponto/turnos.py:383-387`, `:1080-1084`, `:1163-1168`, `:1425-1430`.
+- Se o par citado no laudo realmente começa em 17/10 às 08:00 e acaba em 18/10 às 05:27, o juiz atribui o par a 17/10, pois a saída supera o envelope da véspera, de duração máxima inferior a 28 horas. A correspondência com as batidas da sombra permanece [nao verificado]. `app/ponto/turnos.py:85-89`, `:229-231`, `:285-309`.
+- Col934 em 17/10 tem nove rubricas zeradas antes e ausentes depois no anexo x_2. A absorção de um órfão pelo fechamento de 16/10 é possível, mas essa causa permanece [nao verificado]. `app/ponto/turnos.py:1074-1084`.
+- Para todos os dias com HE nova, a identificação de mudança de dono ou pareamento novo permanece [nao verificado]. As fixtures de col129/155 ilustram novos pares noturnos com dono no início, mas usam dados criados pelo teste. `app/ponto/tests/test_teto_vira_aviso.py:15-25`, `:393-453`, `:478-486`.
+
+Consulta de comparação, a executar nas duas versões sobre a mesma sombra, conforme `app/ponto/turnos.py:1840-1855`, `:2968-3000`, `:3134-3141`, `:3195-3207`:
+
+```python
+from datetime import date
+from ponto.turnos import turnos_do_colab, batidas_apuraveis
+
+for cid in (129, 155, 879, 924, 934, 988):
+    print(list(
+        batidas_apuraveis(None).filter(colaborador_id=cid)
+        .order_by("timestamp", "pk")
+        .values("pk", "timestamp", "tipo", "is_intervalo",
+                "criado_em", "escala_id")
+    ))
+    print(cid, [
+        (t.data_turno, getattr(t.entrada, "pk", None),
+         getattr(t.saida, "pk", None), t.aberto,
+         [b.pk for b in t.batidas])
+        for t in turnos_do_colab(cid, date(2026, 9, 19),
+                                date(2026, 11, 17))
+    ])
+```
+
+Mesmas PKs das duas pontas com outro `data_turno` identificam mudança de dono. Bordas diferentes ou fechamento de turno anteriormente aberto identificam pareamento novo. Para medir exatamente o DIFF financeiro, capturar também os pares retornados durante a mesma apuração mensal dos anexos. `app/ponto/turnos.py:312-324`, `:1502-1520`.
 
 ## 18/12 05:49 · sessao d5c7bbc25bfc · O122-ETAPA-2 · verificador · origem=Code
 
@@ -1487,328 +1720,4 @@ Saldo a registrar:
 
 Suíte integral, opus final e pouso efetivo [nao verificado]. [nao verificado]
 
-## 18/12 04:41 · sessao b04674f678f9 · - · - · origem=Ronald (tmux)
-
-**REDUZIR**, condicionado à demonstração da ausência de produtor pelo censo. O PRINCIPIO manda julgar cada achado e destina ao saldo a reprodução exclusivamente em memória sem produtor nas portas pertinentes. A dúvida bloqueia. `CLAUDE.md:158-174`
-
-O PRONTO específico da B1 é o RED pela porta `materializar_passivo_validado --apply`, em banco de teste, com uma única lavra por pessoa e competência após o commit. `app/docs/BACKLOG.md:1808` · `app/docs/CORTES.md:690`
-
-R1 fiscaliza esse critério pelo comando real e pelo consumidor. R13 fiscaliza o instante injetado e a baixa anterior ao commit. A recusa antecipada do helper para aquela combinação de argumentos não integra o PRONTO registrado. `app/chamados/tests/test_o317_b1_lavra_unica.py:78-112,139-145,559-576`
-
-L-096 exige a troca inteira e a cura estrutural na fonte. L-114 exige certificação pela bateria. Nenhuma delas transforma o cenário exclusivamente em memória em entrega obrigatória. `app/docs/LEIS.md:116,159`
-
-A saída é pousar com os dois achados em fila, satisfeitos os demais portões. Execução integral da suíte [nao verificado]. `CLAUDE.md:165-174` [nao verificado]
-
-Registro contestável do laço pela lei viva. `CLAUDE.md:211-220`
-
-## 18/12 04:40 · sessao ecae70cb70fc · DESLIGADO-PORTA-DO-CHAMADO · verificador · origem=Code
-
-RESUMO: achado | fila 7 | proximo: rodar os mutantes e a inteira | onde: app/chamados/services/disputa_emissao.py:349
-
-**B3 datado, repasse e correção k14 aprovados por inspeção.** Resta um achado nos dedups não datados e de conversa, sem bloqueio produtivo demonstrado. `app/chamados/services/disputa_emissao.py:349` · `app/chamados/services/disputa_emissao.py:464`
-
-## 1. B3 — Repasse
-
-**Curado nos dois pontos de recusa.**
-
-| Ponto | Conferência |
-|---|---|
-| Retorno filtrado | Considera `identidades_vivas`. `app/chamados/services/disputa_emissao.py:1219` |
-| Condição final | Considera `tentativas`, `pendentes` e `identidades_vivas`. `app/chamados/services/disputa_emissao.py:1417` |
-| Registro do dedup | `_ja_perguntou` alimenta o acumulador. `app/chamados/services/disputa_emissao.py:911` |
-| Complemento | Encaminha o mesmo acumulador. `app/chamados/services/disputa_emissao.py:967` |
-
-No contraexemplo de dois dias, D1 registra a recusa da porta e D2 registra as identidades vivas. A condição final deixa de levantar `RepasseSemPerguntas`. A tela recebe a disputa e comunica sucesso. O RED exige esse resultado, conserva os PKs das perguntas e verifica que nenhuma nova recusa foi registrada. `app/chamados/services/disputa_emissao.py:930` · `app/chamados/services/disputa_emissao.py:1417` · `app/chamados/services/acoes_disputa.py:232` · `app/chamados/tests/test_desligado_porta_do_chamado.py:423`
-
-## 2. B3 — Dedup após readmissão
-
-**Os dois dedups datados estão curados.** Ambos consomem a exclusão compartilhada que acrescenta `VIA_DESLIGAMENTO` a `VIAS_FORA_DO_FATO`. `app/chamados/services/disputa_emissao.py:332` · `app/chamados/services/disputa_emissao.py:423` · `app/chamados/services/disputa_emissao.py:444`
-
-A identidade terminal do mesmo dia continua recusada pela porta. Outro dia constitui outro fato e permite nascimento na disputa reaberta. O RED exige os dois comportamentos e verifica motivo, data, destino e vitalidade das novas perguntas. `app/chamados/models.py:3582` · `app/chamados/tests/test_desligado_porta_do_chamado.py:481`
-
-**Achado F7.** Permanecem duas consultas que admitem a via `desligamento`:
-
-- Dedup de motivo não datado, sem episódio. `app/chamados/services/disputa_emissao.py:349`
-- Dedup de conversa. `app/chamados/services/disputa_emissao.py:464`
-
-Ambas podem saltar a emissão pela existência de uma pergunta terminal. Nenhuma alimenta `identidades_vivas`. A ocorrência por uma entrada produtiva após readmissão permanece [nao verificado].
-
-O dedup do repasse, por sua vez, consulta `fio_vivo`, que reduz pelo juiz de vitalidade. `app/chamados/services/disputa_emissao.py:1580` · `app/chamados/juizes.py:1650` · `app/chamados/juizes.py:1745`
-
-## 3. Quatro REDs e ajustes k13
-
-O recibo fornecido registra **297 testes verdes na candidata e seis falhas sem a cura**, distribuídas pelos quatro REDs. `x_9_red.txt:1` · `x_9_red.txt:2` [nao verificado]
-
-| RED | Mordida conferida |
-|---|---|
-| Repasse misto | Exige sucesso, apesar das identidades recusadas. `app/chamados/tests/test_desligado_porta_do_chamado.py:423` |
-| Disputa reaberta | Exige recusa do fato terminal e nascimento dos fatos novos, nos dois motivos. `app/chamados/tests/test_desligado_porta_do_chamado.py:481` |
-| Complemento filtrado | Exige ausência de recusa após dedup vivo e tentativa terminal. `app/chamados/tests/test_desligado_porta_do_chamado.py:518` |
-| Entradas pendentes | Exige retorno da disputa e conservação dos PKs nos dois subtestes. `app/chamados/tests/test_desligado_porta_do_chamado.py:571` |
-
-**A fixture k13 preserva a mordida.** O patch do cartório está restrito à criação do chamado. Depois, o teste comprova a pergunta viva, a terminal, os dois marcos faltantes e a chamada única à porta real para `orfao_14h`. Uma abstenção silenciosa não satisfaz essas asserções. `app/chamados/tests/test_desligado_porta_do_chamado.py:541` · `app/chamados/tests/test_desligado_porta_do_chamado.py:555` · `app/chamados/tests/test_desligado_porta_do_chamado.py:566`
-
-**Dublê correto.** `via_desligamento()` lê por AST a atribuição dentro da classe real `PerguntaDisputa`. O dublê também passou a ler `VIAS_FORA_DO_FATO` da fonte real. `app/chamados/tests/test_cef_c1_sem_banco.py:48` · `app/chamados/tests/test_cef_c1_sem_banco.py:55` · `app/chamados/tests/test_cef_c1_sem_banco.py:152` · `app/chamados/models.py:3077`
-
-O subteste de intervalo das entradas pendentes usa classificação controlada. Ele prova a ligação do acumulador, embora a classificação produtiva de falta devolva motivos de entrada ou saída. `app/chamados/tests/test_desligado_porta_do_chamado.py:613` · `app/escala/servico_jornada.py:466` · `app/escala/servico_jornada.py:492`
-
-Execução independente sobre a árvore exata k11 [nao verificado].
-
-## 4. Mutantes
-
-### Oito da k12
-
-Nenhum sobrevivente previsível entre os oito blocos fornecidos, pelas seguintes mordidas.
-
-| Mutante `k12_` | RED que deve matá-lo |
-|---|---|
-| `sem_registro_dedup_repasse` | Complemento filtrado. `app/chamados/tests/test_desligado_porta_do_chamado.py:566` |
-| `sem_vivas_no_complemento` | Complemento filtrado. `app/chamados/tests/test_desligado_porta_do_chamado.py:566` |
-| `sem_vivas_condicao_retorno_filtrado` | Complemento filtrado. `app/chamados/tests/test_desligado_porta_do_chamado.py:566` |
-| `sem_vivas_condicao_final` | Repasse misto. `app/chamados/tests/test_desligado_porta_do_chamado.py:433` |
-| `sem_vivas_entradas_pendentes` | Entradas pendentes. `app/chamados/tests/test_desligado_porta_do_chamado.py:614` |
-| `sem_registro_dedup_datado_sem_destino` | Subteste `intervalo_saida`. `app/chamados/tests/test_desligado_porta_do_chamado.py:591` |
-| `sem_registro_dedup_datado_com_destino` | Subteste `orfao_14h`. `app/chamados/tests/test_desligado_porta_do_chamado.py:591` |
-| `sem_exclusao_via_desligamento` | Ambos os subtestes da disputa reaberta. `app/chamados/tests/test_desligado_porta_do_chamado.py:499` |
-
-Morte individual em execução [nao verificado].
-
-### Antigos
-
-Os quatro mutantes k10 descritos no laudo anterior conservam REDs correspondentes:
-
-- `k10_piso_i6` — `app/colaboradores/tests/test_desligamento_liquida_fio.py:377`.
-- `k10_cascade_na_porta` — `app/chamados/tests/test_desligado_porta_do_chamado.py:135` · `app/chamados/tests/test_desligado_porta_do_chamado.py:147`.
-- `k10_sem_identidades_vivas` — `app/api/tests/test_desligado_recusa_chamado.py:112`.
-- `k10_sem_guarda_gestor` — `app/colaboradores/tests/test_desligamento_liquida_fio.py:324`.
-
-Os corpos dos 22 patches antigos não foram fornecidos integralmente. A aplicabilidade e a eventual sobrevivência de cada um ficam [nao verificado].
-
-### Dois patches de x_6
-
-| Mutante | Cobertura preservada |
-|---|---|
-| `k6_bloqueio_4_supressao_por_motivo` | `test_RED_recusa_de_um_dia_nao_suprime_pendencia_do_mesmo_motivo` e RED integrado de dois dias. `app/chamados/tests/test_cef_c1_sem_banco.py:236` · `app/chamados/tests/test_desligado_porta_do_chamado.py:420` |
-| `k6_k6_repasse_vazio_calado` | O RED exige mensagem específica de recusa, ausência de push, trilha e rollback do agregado provisório. `app/chamados/tests/test_desligado_porta_do_chamado.py:394` |
-
-Os dois comportamentos possuem testes específicos. A equivalência exata com os patches retirados permanece [nao verificado]. [nao verificado]
-
-## 5. Regressão e consumidores
-
-Para o colaborador sem histórico de desligamento, a cura conserva o resultado da emissão comum e do repasse. Os retornos recusados da porta dependem do dono desligado ou da canônica encerrada por desligamento. O acumulador adicional interfere nas condições que já dependem dessas recusas. `app/chamados/models.py:3504` · `app/chamados/models.py:3582` · `app/chamados/services/disputa_emissao.py:756` · `app/chamados/services/disputa_emissao.py:1417`
-
-Demais consumidores das funções modificadas:
-
-- Emissão pelas duas APIs, triagem e retroativo de foto. `app/api/views.py:759` · `app/api/views_core.py:747` · `app/ponto/services/triagem_batida.py:747` · `app/ponto/management/commands/marcar_foto_ausente_retro.py:96`
-- Fábrica da célula e smoke. `app/chamados/services/fabrica_da_celula.py:174` · `app/chamados/management/commands/smoke_chamados.py:105`
-- Pergunta no app, cobrança do dia e crons de repasse. `app/chamados/services/pergunta_no_app.py:289` · `app/chamados/services/cobrar_dia.py:49` · `app/ponto/management/commands/detectar_ausencias.py:818` · `app/ponto/management/commands/processar_alertas_turno.py:385` · `app/ponto/management/commands/processar_alertas_avancados.py:192`
-
-As assinaturas permanecem compatíveis pelos parâmetros opcionais. `app/chamados/services/disputa_emissao.py:261` · `app/chamados/services/disputa_emissao.py:310`
-
-## 6. K14 — Retratada um jeito
-
-**Causa tecnicamente confirmada.**
-
-1. O teste de fuso recarrega `pdf_espelho` duas vezes. `app/core/tests/test_contract_fuso_uma_fonte.py:88` · `app/core/tests/test_contract_fuso_uma_fonte.py:94`
-2. Cada recarga redefine a classe `Marcacoes`. O desenho instancia a classe vigente no módulo. `app/relatorios/pdf_espelho.py:116` · `app/relatorios/pdf_espelho.py:595`
-3. O teste anterior capturava a classe no import. Após a recarga, seu `isinstance` podia rejeitar as instâncias novas e devolver `[]`, preservando o texto produzido por `Paragraph`. A k14 consulta a classe vigente. `x_10_delta_k14.patch` · `app/ponto/tests/test_retratada_um_jeito.py:112`
-
-A hipótese explica precisamente as três falhas, uma por origem. A ordem histórica efetiva dos testes da k13 permanece [nao verificado]. [nao verificado]
-
-**As três asserções originais foram preservadas e duplicadas para antes e depois da recarga real:**
-
-- Entrada viva exatamente `[('E', '22:00')]`.
-- Saída retratada presente na véspera.
-- Texto da retratada ausente no dia seguinte.
-
-O teste ainda exige mudança de identidade da classe, restaura o namespace e conserva a prova da prévia e da apuração. `app/ponto/tests/test_retratada_um_jeito.py:238` · `app/ponto/tests/test_retratada_um_jeito.py:243` · `app/ponto/tests/test_retratada_um_jeito.py:247` · `app/ponto/tests/test_retratada_um_jeito.py:254`
-
-O mutante `marcacoes_classe_capturada_no_import` deve cair na igualdade dos pares após a recarga. `app/ponto/tests/test_retratada_um_jeito.py:247`
-
-**Produção:** o delta x_10 fornecido altera exclusivamente `test_retratada_um_jeito.py`. A comparação criptográfica k13 → k14 fica [nao verificado], pois a cópia carece de `.git`.
-
-## 7. Fila e conclusão
-
-Fila anterior F1–F6 mantida conforme x_2, com sua revalidação integral nesta volta [nao verificado]. Acrescento F7, relativo aos dedups não datados e de conversa. `app/chamados/services/disputa_emissao.py:349` · `app/chamados/services/disputa_emissao.py:464`
-
-**Zero bloqueio demonstrado nas curas solicitadas.** Cabe agora a certificação pela bateria nominal e pela inteira. A verificação foi estritamente em leitura, em série, sem executar mutantes ou acessar banco.
-
-## 18/12 04:39 · sessao 0eccb99da773 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-**bw5 entregue**, com RED escrito antes da cura e relatório em [app/r.md](r.md).
-
-- Cura mediante bind somente leitura das worktrees registradas encobertas pelo isolamento. [suite_impacto_host.sh:300](../bin/suite_impacto_host.sh:300)
-- RED verifica a visibilidade da pasta sob `/tmp`, a leitura e a recusa de escrita. [test_suite_impacto_host_mundo.sh:380](../bin/tests/test_suite_impacto_host_mundo.sh:380)
-- Sonda com dublês retornou RED 1, cura 0 e mutante 1. [r.md:49](r.md:49)
-
-**Mutante:** substituir por `: ;;` a inserção de `montagem_worktrees+=(--ro-bind "$wt" "$wt")` em `bin/suite_impacto_host.sh:312`.
-
-O bwrap real está bloqueado nesta caixa. A diferença de execução da main na bw3 permanece [nao verificado]. A certificação cabe ao Code e ao Opus. [r.md:40](r.md:40)
-
-As alterações estão na árvore de trabalho, com o HEAD na base solicitada.
-
-## 18/12 04:39 · sessao 157ed74e4f0f · O317 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: antecipar a recusa do emissor antes do INSERT | onde: app/ponto/portas/celula.py:1541
-
-## BLOQUEIO 1 — recusa posterior à escrita
-
-O fallback da b8 foi eliminado, mas a recusa de um pedido coberto sem `agora` ainda acontece depois da emissão do evento. `app/ponto/portas/celula.py:1541-1545`
-
-A reprodução em memória, pelo corpo real do emissor, confirmou:
-
-- Uma chamada ao emissor antes do `ValueError`.
-- Zero chamadas ao `save` da baixa.
-
-O emissor real executa `EventoCelula.objects.create`. O RED atual fiscaliza somente o `save` da baixa, deixando passar o INSERT anterior à recusa. `app/ponto/portas/celula.py:1514` · `app/chamados/tests/test_dia_batida_c1.py:136-155`
-
-**Cura exigida:** antecipar a recusa no caminho capaz de emitir um pedido coberto, preservando a emissão pendente sem `agora`. O critério de aceitação deve fiscalizar também a chamada ao emissor. `app/ponto/portas/celula.py:1525-1545`
-
-Nenhum chamador de produção identificado fornece `None` nesse caminho. O bloqueio decorre do requisito explícito de recusa anterior à escrita. `app/ponto/portas/regen_exportada.py:211-213,307`
-
-## 1. Origem do carimbo — aprovada
-
-`recalculado_em` possui um escritor canônico, que recebe diretamente o instante injetado e recusa `None`. O campo nasce anulável, sem relógio automático. `app/ponto/portas/celula.py:1517-1522,1545` · `app/escala/models.py:2009`
-
-As duas bordas identificadas são:
-
-- Comando do passivo — `app/chamados/management/commands/materializar_passivo_validado.py:87,106,114`.
-- Rodada do consumidor — `app/chamados/reconciliador.py:1573,1592,1656`.
-
-Ambas fornecem o instante do respectivo ato, conforme Clock Injection e LEI-AKITA 1. `app/docs/PLANO-PADROES.md:97-103` · `CLAUDE.md:11-13`
-
-A baixa por veto definitivo conserva a semântica preexistente de encerramento da etapa financeira. `app/escala/models.py:2007-2009` · `app/chamados/reconciliador.py:1655-1656`
-
-## 2. Recusas e censo de produção
-
-| Caminho | Resultado |
-|---|---|
-| `reparar` | Recusa antes da classificação e do atomic. `app/chamados/services/passivo_validado.py:349-359,431` |
-| REGEN com mapa de lavras | Recusa antes da validação, leitura do gravado e atomic. `app/ponto/portas/regen_exportada.py:211-219,271` |
-| Escritor da baixa | Recusa antes da atribuição e do próprio `save`. `app/ponto/portas/celula.py:1519-1522` |
-| Comando | Fornece `_agora` em ambos os caminhos. `app/chamados/management/commands/materializar_passivo_validado.py:87,104-106,113-114` |
-| `_trabalhar_o_par` | Recebe da API já validada e encaminha à REGEN. `app/chamados/services/passivo_validado.py:447-449,549-551` |
-| Emissão imediata | Sem chave lavrada, nasce pendente. `app/ponto/portas/celula.py:414` |
-| Emissão diferida | Recebe o instante posteriormente, dentro da REGEN. `app/ponto/portas/celula.py:419-422` · `app/ponto/portas/regen_exportada.py:306-307` |
-| Consumidor | Fornece o instante capturado na rodada. `app/chamados/reconciliador.py:1573,1592,1656` |
-
-O censo estático não revelou quebra de produção pela nova obrigatoriedade. Invocações externas à cópia [nao verificado].
-
-## 3. Emissão pendente — aprovada
-
-Sem chave lavrada, a comparação com a chave completa do pedido impede a baixa. O controle pendente do RED passou na execução local. `app/ponto/portas/celula.py:1537-1545` · `app/chamados/tests/test_dia_batida_c1.py:147-149`
-
-## 4. Testes fora do brief — aprovados [nao verificado]
-
-Conferidos os hunks de `x_3`. As asserções preexistentes foram preservadas e os instantes acrescentados são fixos.
-
-| Teste | Instante e referência | [nao verificado]
-|---|---|
-| `test_bug_par_projetado` | 02/10/2026, 10h, fuso explícito. `app/chamados/tests/test_bug_par_projetado.py:31-35,434-435,784-785` |
-| `test_e4c_f5_guarda_plantio_s144` | `AGORA` da fixture. `app/chamados/tests/test_e4c_f5_guarda_plantio_s144.py:111-112,197-198` |
-| `test_e4c_f5_passivo_releitura` | `AGORA` da fixture. `app/chamados/tests/test_e4c_f5_passivo_releitura.py:101-102` |
-| `test_o330_plantio_nao_abre_turno` | 09/07/2026, 09h UTC. `app/chamados/tests/test_o330_plantio_nao_abre_turno.py:127-128` |
-| `test_cadastro_futuro_c5e` | Meio-dia UTC de `HOJE`. `app/ponto/tests/test_cadastro_futuro_c5e.py:241-249` |
-
-A constante compartilhada `AGORA` também é fixa. `app/chamados/tests/cortes_f2_f9_apoio.py:31`
-
-## 5. RED e mutantes b9 — confirmados
-
-Executei os três testes na candidata e repeti a execução com as quatro alterações de comportamento da b9 revertidas somente em memória, pela infraestrutura existente. `app/chamados/tests/e4_catracas.py:4-9`
-
-| RED | Falha observada sem a cura |
-|---|---|
-| `test_dia_batida_c1.py:92` | Ausência do `ValueError` e entrada no atomic. |
-| `test_dia_batida_c1.py:109` | AssertionError ao entrar no atomic. |
-| `test_dia_batida_c1.py:133` | Ausência do `ValueError` e baixa com `criado_em`. |
-
-Resultado da inversão em memória, **5 falhas de asserção e zero erros**. Na candidata, os três testes passaram. `app/chamados/tests/test_dia_batida_c1.py:92-159`
-
-Os quatro mutantes de `x_4` também morreram isoladamente por asserção.
-
-- `sem_recusa_apply` — duas falhas. `app/chamados/tests/test_dia_batida_c1.py:100-103`
-- `sem_recusa_regen` — uma falha. `app/chamados/tests/test_dia_batida_c1.py:112,129`
-- `sem_recusa_escritor` — duas falhas. `app/chamados/tests/test_dia_batida_c1.py:151-155`
-- `fallback_criado_em` — duas falhas. `app/chamados/tests/test_dia_batida_c1.py:151-154`
-
-Cada mutante restaura o comportamento anterior correspondente. As expectativas decorrem da regra de origem e do relógio injetado. `CLAUDE.md:11-13` · `app/docs/PLANO-PADROES.md:103`
-
-A existência e a precedência do commit RED `114342e3d` [nao verificado]. O anexo registra 187 testes verdes e cinco falhas sem a cura. `x_9_red.txt:1-7`
-
-## 6. Mutantes antigos
-
-As três proteções continuam necessárias. Os conteúdos originais dos patches estão [nao verificado], pois `x_7` fornece somente os nomes. Reconstruí mutações equivalentes e conferi individualmente a aplicabilidade com `git apply --check` sobre a árvore entregue. A execução ORM desses mutantes [nao verificado].
-
-**b6_r13_fora_atomic.patch**
-
-Adia exclusivamente a baixa para depois do commit. R13 exige que ela já exista dentro do ato. `app/chamados/tests/test_o317_b1_lavra_unica.py:563-574`
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1542,7 +1542,7 @@
-         # Só o pedido nascido no atomic da lavra completa recebe esta baixa.
-         # A entrega da célula continua pendente, inclusive para a competência lavrada.
-         if chave == chave_lavrada:
--            baixar_pedido_recalculo(evento, agora)
-+            transaction.on_commit(lambda evento=evento: baixar_pedido_recalculo(evento, agora))
- 
- 
- def _emitir_eventos_das_folgas_reescritas(colaborador_id, dias, *, hoje):
-```
-
-**b6_r5_baixa_vizinha.patch**
-
-Estende indevidamente a baixa à competência vizinha. R5 exige que essa competência permaneça pendente até o consumidor. `app/chamados/tests/test_o317_b1_lavra_unica.py:231-238`
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1541,7 +1541,7 @@
-         evento = emitir_evento_celula(cel, pedido_recalculo=pedido)
-         # Só o pedido nascido no atomic da lavra completa recebe esta baixa.
-         # A entrega da célula continua pendente, inclusive para a competência lavrada.
--        if chave == chave_lavrada:
-+        if chave_lavrada is not None:
-             baixar_pedido_recalculo(evento, agora)
- 
- 
-```
-
-**b7_relogio_interior.patch**
-
-Substitui o instante válido da borda por uma leitura interna. R13 injeta deliberadamente um instante distinto do relógio corrente. O mutante `fallback_criado_em` cobre a ausência de instante, deixando independente esta proteção. `app/chamados/tests/test_o317_b1_lavra_unica.py:552,563-573`
-
-```diff
-diff --git a/app/ponto/portas/regen_exportada.py b/app/ponto/portas/regen_exportada.py
---- a/app/ponto/portas/regen_exportada.py
-+++ b/app/ponto/portas/regen_exportada.py
-@@ -304,7 +304,8 @@
-             chave_lavrada = chave
-             lavras_regen[chave] = lavras_completas[chave]
-         for emitir_pedido in pedidos_duraveis:
--            emitir_pedido(chave_lavrada=chave_lavrada, agora=agora)
-+            from django.utils import timezone
-+            emitir_pedido(chave_lavrada=chave_lavrada, agora=timezone.now())
-         _regua_depois = regua_das_linhas(colaborador, mes, ano)
-         _mudaram = campos_do_gravado_que_mudaram(_antes, _depois)
-         # A TRILHA E DO ATO, e ela guarda o hash dos DOIS lados -- e isso que transforma "mexeu" em "mexeu
-```
-
-## 7. Aval
-
-O diff fornecido preserva os arquivos do motor e altera o despacho, a confirmação da lavra e a baixa financeira. `app/ponto/services/fechamento.py:1552-1559,2230-2236`
-
-Os caminhos genéricos preexistentes continuam alcançando o escritor mensal de competências exportadas fora da GUARDA, conforme L-113. O diff reduz as repetições nesses caminhos. `app/docs/LEIS.md:161` · `app/chamados/reconciliador.py:1651-1656` · `app/ponto/services/fechamento.py:773,2230-2236`
-
-Aplicação efetiva do passivo ou alteração de gravado exportado em produção [nao verificado].
-
-## FILA 1 — confirmação incompleta pelo consumidor
-
-Permanece o defeito preexistente do laudo b8. Uma `RecusaDeProcedencia` do oráculo pode deixar `falha_lavra` vazia e incrementar `processados`. O consumidor aceita esse retorno como confirmação financeira, enquanto a REGEN exige lavra completa. `app/ponto/services/fechamento.py:1537-1559` · `app/chamados/reconciliador.py:1651-1656`
-
-A inspeção ocorreu em leitura. A confirmação independente do hash por Git está [nao verificado], pois a cópia não contém metadados de repositório acessíveis.
-
-_4094 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4098 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
