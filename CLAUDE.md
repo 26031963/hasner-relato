@@ -243,8 +243,8 @@ RAIAS E POUSO, item 3 (cabecalho e demais itens em `raias-e-pouso` e `paradas-e-
      nao juiz de dominio; selo `bin/tests/test_agente_no_modelo.sh`). Agente nasce para CONSTRUIR ou VERIFICAR e termina quando entrega; o pedido
      declara a linha `PAPEL: construir` ou `PAPEL: verificar` (a LEITURA FINAL do verificador vale como verificar) e passa
      `model` explicito igual ao da sessao (o agente com `model: inherit`, o verificador, pode omitir). Construtor opus so
-     com copia `wt-*` e linha `ARQUIVOS:` que toque models em pacote (models/), crons.py, .claude/, .git* ou a lista fechada de bin/ (JUIZ-FECHADA) (CODEX item 2): ao menos um caminho da linha casa a
-     regex de uma dessas tags do wrapper ou o JUIZ-FECHADA dele (executado do texto do wrapper; selo novo ainda inexistente nao abre), e models/ e todo caminho com um segmento models/ em qualquer nivel, inclusive sob
+     com copia `wt-*` e linha `ARQUIVOS:` que toque models em pacote (models/), crons.py, .git* ou o residual da lista fechada de bin/ (JUIZ-FECHADA, do_opus) (CODEX item 2): ao menos um caminho da linha casa a
+     regex de uma dessas tags do wrapper ou o do_opus do JUIZ-FECHADA dele (executado do texto do wrapper; selo novo ainda inexistente nao abre), e models/ e todo caminho com um segmento models/ em qualquer nivel, inclusive sob
      templates/ (models.py nao abre). Leitura, censo,
      sonda e espera em subagente sao recusadas: use bin/codex_pergunta.sh (excecao: CODEX item 2). Entrega dependente de
      suite = comando + caminho do log. Agente ocioso ou relendo log de obra fechada e encerrado no ato. ESPERA DA SESSAO =
@@ -279,9 +279,9 @@ CODEX item 2 (os itens 1, 3-6 em `codex-e-agentes` e `cura-e-selos`; VAGA-NUNCA-
      PADRAO para todo app/ e bin/ que bin/codex_pergunta.sh permite -- codigo e teste/RED (rito RED-CERTO) --; na PETREA, quem constroi e a
      CLAUSULA PETREA que diz; o OPUS (modelo da sessao) constroi `app/config/crons.py` e todo caminho com um segmento `models/` em qualquer nivel (models.py nao); `bin/` comum e migration
      sao do Codex construtor (CODEX-FAZ-TUDO-WRAPPER-2); fora disso, so verifica e carimba (a leitura final). Vale a guarda viva
-     (codex_pergunta.sh::_INVENTARIO_PY: models em pacote (models/), crons.py, .claude/, .git* e a LISTA FECHADA de bin/ (JUIZ-FECHADA) -- tags da lista PROIBIDOS do
+     (codex_pergunta.sh::_INVENTARIO_PY: models em pacote (models/), crons.py, .git* e o RESIDUAL da LISTA FECHADA de bin/ (JUIZ-FECHADA, do_opus) -- tags da lista PROIBIDOS do
      `_INVENTARIO_PY`, `bin/disjuntor.py::OPUS_CONSTROI_TAGS`, mais `bin/disjuntor.py::juiz_fechada`): o construtor opus abre so com copia `wt-*` e ao menos um
-     caminho da linha `ARQUIVOS:` que case a regex de uma dessas tags ou o JUIZ-FECHADA, lidos do wrapper. SONNET em
+     caminho da linha `ARQUIVOS:` que case a regex de uma dessas tags ou o do_opus do JUIZ-FECHADA, lidos do wrapper. SONNET em
      subagente SO para leitura, censo ou sonda com rc LIMITE (75) ou falha do Codex: `model: sonnet`, `PAPEL: <papel>`, a
      obra no pedido e a linha `DESPACHO <obra>: ... -> sonnet` citando rc 75 ou falha do Codex no RELATO; espera em
      subagente nunca. Sessao principal nao faz sonda, DIFF de leitura nem contagem inline. Construtor que acha divergencia
@@ -292,17 +292,17 @@ CONDUTA GIT (da secao 6; PATCH segue em `raias-e-pouso`):
 
 ## CLAUSULA PETREA (cortes PETREA-CODEX-1212-0945 e PETREA-CODEX-JA-1212-0950; SUBSTITUI o CODEX-FAZ-TUDO-PETREA-0412-0045, que ja substituia o CODEX-FAZ-TUDO-PETREA-0412-0025; obra de origem CODEX-FAZ-TUDO-PETREA; historia: LAPIDES.md#lap-78)
 A PETREA mora SO no wrapper, fonte unica (nao se copia aqui, NAO nasce segunda lista): o bloco JUIZ-FECHADA de
-`bin/codex_pergunta.sh` (lido tambem por `bin/disjuntor.py::juiz_fechada`) mais as tags `p_claudemd`, `p_claude` e `p_git` do
-`_INVENTARIO_PY` (`CLAUDE.md`, `.claude/`, `.git*`).
+`bin/codex_pergunta.sh` (lido tambem por `bin/mao_unica.py::juiz_fechada`): a funcao `petrea` = a lista, os selos que a nomeiam,
+`CLAUDE.md`, `.claude/` e `.git*`; a funcao `do_opus` = o que dela segue fechado ao Codex.
 QUEM CONSTROI: em obra de petrea ABERTA DEPOIS do 0950, o Codex constroi `CLAUDE.md`, `.claude/`, os itens da JUIZ-FECHADA menos
 `bin/deploy.sh` e `bin/raspar_publico.py`, e os selos dos itens entregues, inclusive o misto; nessa parte o opus so CONFERE. Os dois
-excluidos, os selos que so nomeiam eles e `.git*` ficam fora do Codex: o opus constroi, sem esperar o pouso da mudanca do wrapper e do disjuntor. Obra de petrea aberta ANTES, entre elas DIETA-CODEX e
+excluidos, os selos que so nomeiam eles (basta um dos lados, a base ou a copia, ser so residual) e `.git*` ficam fora do Codex: o opus constroi, sem esperar o pouso da mudanca do wrapper e do disjuntor. Obra de petrea aberta ANTES, entre elas DIETA-CODEX e
 HOOK-STOP-9G, termina no rito antigo (opus constroi).
-RITO: todo diff que toca a petrea e MAO UNICA, com opus final completo e `APROVA-DIFF` antes do merge. O Codex NAO altera a
+RITO: todo diff que toca a petrea e MAO UNICA, com opus final completo e `APROVA-DIFF` antes do merge (`bin/mao_unica.py::mao_unica` e a
+porta do merge o cobram, lidos do HEAD de antes do merge, nunca da arvore candidata). O Codex NAO altera a
 JUIZ-FECHADA nem os PROIBIDOS do `_INVENTARIO_PY` sem esse rito.
-VIGENCIA: este texto vale JA. A mudanca do wrapper e do disjuntor, com o ajuste do selo `bin/tests/test_wrapper2_lista_fechada.sh`,
-entra depois do pouso do comboio e so vale apos o proprio pouso; ate la o wrapper recusa ao Codex o diff da petrea, e a
-parte entregue ao Codex em obra nova espera esse pouso como pre-requisito (DEPENDENCIA-PUXA).
+VIGENCIA: este texto vale JA. O wrapper e o disjuntor o cumprem desde o pouso desta mudanca (selo
+`bin/tests/test_wrapper2_lista_fechada.sh`): a parte entregue ao Codex em obra nova nao espera mais esse pre-requisito (DEPENDENCIA-PUXA).
 Fora da petrea nada muda: opus final onde o PRINCIPIO o exige (mao unica, concorrencia, schema ou multi-tenant); nos demais casos a
 mao dupla homologa pela evidencia (RED-CERTO + mutantes + inteira + verificador Codex).
 

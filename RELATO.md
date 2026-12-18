@@ -1,5 +1,5 @@
-PAREI: ! PETREA-CODEX-1212-0945 B3 | espera Ronald -- (18/12 20:04) autorizada pelo aval LIBERA-B3-PETREA-E-ABONO-1812-2005; falta so o rearme no terminal dele, porque o portao nao le a soltura pelo topo do RELATO nesta forma. Commit 416c4bc7e; o pouso sai sozinho assim que o rearme entrar.
-PAREI: ! AVISO-ABONO-EM-DIA-TRABALHADO B3 | espera Ronald -- (18/12 20:04) autorizada pelo aval LIBERA-B3-PETREA-E-ABONO-1812-2005; falta so o rearme no terminal dele, porque o portao nao le a soltura pelo topo do RELATO nesta forma. Commit 4ec74be05; a main ja andou depois da base dela, entao pede juncao refeita com inteira e leitura final novas.
+RESPONDIDA por REARMA B3 PETREA-CODEX-1212-0945 (18/12 20:06:46 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! PETREA-CODEX-1212-0945 B3 | espera Ronald -- (18/12 20:04) autorizada pelo aval LIBERA-B3-PETREA-E-ABONO-1812-2005; falta so o rearme no terminal dele, porque o portao nao le a soltura pelo topo do RELATO nesta forma. Commit 416c4bc7e; o pouso sai sozinho assim que o rearme entrar.
+RESPONDIDA por REARMA B3 AVISO-ABONO-EM-DIA-TRABALHADO (18/12 20:06:46 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! AVISO-ABONO-EM-DIA-TRABALHADO B3 | espera Ronald -- (18/12 20:04) autorizada pelo aval LIBERA-B3-PETREA-E-ABONO-1812-2005; falta so o rearme no terminal dele, porque o portao nao le a soltura pelo topo do RELATO nesta forma. Commit 4ec74be05; a main ja andou depois da base dela, entao pede juncao refeita com inteira e leitura final novas.
 PAREI: censo-PISTA-PESO | RESPONDIDA por brief corrigido (18/12 19:39, escritores com arquivo:linha)
 
 PAREI: ! CLEAR | RESPONDIDA por Ronald (19:11, segue)
@@ -13473,6 +13473,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 20:09:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d3bde8454c (842 car., na trilha privada)
+
+**18/12 20:08:57 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:384a991b1b (52 car., na trilha privada)
 
 **18/12 19:58:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5ddc7c1562 (1557 car., na trilha privada)
 

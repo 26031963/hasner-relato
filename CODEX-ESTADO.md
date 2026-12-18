@@ -1,7 +1,167 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:03** · publicado em **18/12/2026 20:03** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:08** · publicado em **18/12/2026 20:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:08 · sessao 4914f46965d2 · PISTA-PESO · leitura · origem=Code
+
+RESUMO: bloqueia 5 | proximo: reduzir | onde: x_3_brief.md:20-31
+
+## 1. Decisão pela lei viva
+
+**DECIDIDO PELA LEI — PRINCIPIO e MENOS-E-MAIS: reduzir o escopo técnico da transição.** (CLAUDE.md:158-180)
+
+Os cinco pares de laudos mostram convergência. As divergências anteriores foram sendo incorporadas ao brief. Os dois últimos furos atingem a concorrência entre executores e o cancelamento. Ambos admitem correção localizada. (x_3_brief.md:20-31, x_5_roda.sh:11-37,54-63)
+
+O item (c) da LEI-PELO-CODEX exige contagens comprovadas para caracterizar automaticamente o laço. Os laudos fornecidos não apresentam essas contagens. O disparo automático fica [nao verificado]. (CLAUDE.md:213-221)
+
+O problema operacional relatado é de 16 trabalhadores disputando 10 núcleos, com `estado` levando 32 segundos na pista3. A medição está no aval. Sua confirmação independente permanece [nao verificado]. O impacto em colaboradores e minutos por competência também permanece [nao verificado]. (x_1_aval.txt:1, app/docs/CORTES.md:717)
+
+### O que sai
+
+- A convivência entre executores antigos e novos. Retirar a decisão 4 e o correspondente caso de compatibilidade com jobs antigos em voo. Exigir drenagem completa para a instalação e a reversão. (x_3_brief.md:23,47)
+
+Essa redução elimina uma família inteira de corridas entre dois mecanismos de admissão e dispensa presumir peso 8 para executores antigos que poderiam ter recebido qualquer peso de 1 a 8. (x_4_servidor.sh:15-27, x_5_roda.sh:25-37)
+
+### O que fica
+
+| Aval | Entrega preservada |
+|---|---|
+| PISTA-PESO-1812-1905, item 1 | Admissão por peso nas duas pistas e certificação em parallel 8. (x_7_os_dois_avais.txt:1) |
+| Item 2 | NOC e vercodex em paralelo, timeout individual e indicação de ausência de resposta. (x_7_os_dois_avais.txt:1) |
+| Item 3 | Servidor e executor versionados, instalados a partir do repositório. (x_7_os_dois_avais.txt:1) |
+| Medição | Quatro medidas por pista, durante 2 h antes e 2 h depois. (x_7_os_dois_avais.txt:1) |
+| PISTA-PESO-SCRIPTS-1812-1920 | Retenção, pois a condição de varredura integral está demonstrada. (x_7_os_dois_avais.txt:2, x_4_servidor.sh:34-40) |
+
+FIFO, reserva atômica, identidade única dos jobs, adequação da rota e contrato do cancela permanecem necessários ao funcionamento coerente do instrumento. (x_3_brief.md:20-31, app/docs/RELATO-ARQUIVO.md:45752)
+
+A redução respeita a origem, o escritor único e o escopo literal dos avais. A obra continua sujeita ao rito completo de concorrência e ao rito pétreo dos dois selos fechados. (CLAUDE.md:11-31,171-174,293-307, app/docs/LEIS.md:59-65,557)
+
+## 2. Os dois furos do último par
+
+### 2.1. Executor antigo na fila — procede
+
+Em 10 núcleos, um executor novo reserva peso 8. Um executor antigo que permaneceu na fila pode adquirir `.trava.2` e iniciar outro peso 8, totalizando 16. A instalação dos arquivos novos não altera o executor antigo que já está rodando. (x_5_roda.sh:11-37)
+
+**Texto para o brief:**
+
+> Antes de instalar ou reverter, fechar a entrada de pedidos e drenar todos os executores, pedidos em publicação e containers da versão vigente.
+> Trocar os arquivos e o cliente com a entrada fechada.
+> Reabrir somente após conferir a instalação completa nas duas pistas. (x_3_brief.md:23,30)
+
+**RED:** manter um executor antigo de peso 8 enfileirado e tentar instalar. A troca deve aguardar sua conclusão. Repetir na reversão com executor novo enfileirado. Nenhum pedido atravessa a barreira durante a troca. (x_5_roda.sh:11-37, x_3_brief.md:30)
+
+### 2.2. Cancela entre a leitura do rc e o docker run — procede
+
+O executor lê a ausência de `rc`. O cancela grava 130 e tenta matar um container ainda inexistente. O executor prossegue e cria o container depois do cancelamento. (x_4_servidor.sh:47-54, x_5_roda.sh:54-63)
+
+**Texto para o brief:**
+
+> Lançamento e cancela disputam a mesma exclusão por job até a confirmação do nascimento do container.
+> Cancela impede definitivamente qualquer lançamento posterior e somente libera o peso após confirmar a saída do container.
+> Se o nascimento ou a saída forem incertos, a reserva permanece. (x_3_brief.md:22,31)
+
+**RED:** suspender o executor imediatamente após a última leitura de `rc`, cancelar e depois soltá-lo. O Docker falso deve registrar zero lançamentos posteriores. Inverter a ordem e provar que o cancela encerra o container antes de liberar o peso. (x_5_roda.sh:54-63)
+
+## 3. Conferência integral do brief
+
+### (a) O brief precisa decidir antes de construir — 5 bloqueios
+
+| Nº | Lacuna e estado concreto que falha | Decisão necessária |
+|---|---|---|
+| 1 | Executor antigo enfileirado atravessa a troca e ignora a admissão nova. (x_3_brief.md:23,30, x_5_roda.sh:25-37) | Drenagem completa, conforme 2.1. |
+| 2 | Cancelamento libera peso antes de um lançamento ainda possível. (x_3_brief.md:22,31, x_5_roda.sh:54-63) | Exclusão entre lançamento e cancela, conforme 2.2. |
+| 3 | Container encerrado, banco não apagado. O cancelamento retorna erro, mas o brief não determina o estado seguinte, a resposta de `espera` nem como repetir a limpeza. (x_3_brief.md:31,43) | Fixar o estado de cancelamento pendente e a repetição da limpeza. O encerramento definitivo deve ser publicado uma vez. | [nao verificado]
+| 4 | Em 10 núcleos, jobs de pesos 8 e 2 estão em voo, com tempos restantes diferentes. Os totais do ping são iguais se os pesos forem trocados entre eles, embora a espera por outro peso 8 seja diferente. (x_3_brief.md:26-27) | Escrever a fórmula da estimativa, sua precisão, o tratamento da insuficiência de dados e a comparação com o limite. Uma estimativa agregada simples é suficiente se sua regra for explícita. |
+| 5 | Os 200 terminados mais novos podem estar cancelados. Arquivá-los pela regra atual pode deixar os oito últimos terminados visíveis fora de `runs`. (x_3_brief.md:24,31,46) | Definir se a retenção conta terminados visíveis ou todos os terminados, preservando os oito últimos visíveis no estado. |
+
+Os cinco pontos são decisões técnicas pelas regras existentes. (CLAUDE.md:199-203)
+
+### (b) O construtor e o verificador do diff resolvem com RED
+
+São os seguintes os casos adicionais identificados na leitura do código e dos consumidores.
+
+#### Admissão, identidade e concorrência
+
+1. **Reserva parcialmente publicada.** O `pede` morre após criar a pasta e antes de escrever peso e ordem. RED com interrupção entre essas gravações. A pasta incompleta deve ter destino definido, sem furar a fila nem impedir seu andamento indefinidamente. (x_4_servidor.sh:24-27, x_3_brief.md:20-22) [nao verificado]
+
+2. **Executor atrasado.** A pasta fica 60 s sem PID, recebe rc 130 e depois o executor finalmente nasce. RED provando que ele não recria nem reativa o job encerrado. (x_5_roda.sh:6-9,24, x_3_brief.md:21)
+
+3. **PID reciclado.** Um executor morreu e outro processo recebeu seu PID. A verificação por `kill -0` pode considerar o dono vivo. RED com identidade de processo diferente, garantindo que ele nunca seja morto por engano. (x_5_roda.sh:9,18, x_4_servidor.sh:53)
+
+4. **Docker retorna erro com container ainda vivo.** O executor atual prossegue até `fim` mesmo quando a remoção do container falha. RED com erro de transporte, container vivo e novo pedido disputando a capacidade. O peso permanece reservado. (x_5_roda.sh:58-73)
+
+5. **Docker indisponível.** Distinguir ausência confirmada de container de falha ao consultá-lo. RED em que `inspect` falha por indisponibilidade e outro job tenta ocupar o peso supostamente livre. (x_5_roda.sh:65-67, x_3_brief.md:22)
+
+6. **Publicação do término.** Atualmente `fim` escreve o rc antes de escrever o fim. O cancela também escreve rc antes da limpeza. RED com `espera`, retenção, término normal e cancelamento concorrentes. O rc terminal precisa representar um término consolidado. (x_5_roda.sh:8,68-73, x_4_servidor.sh:30-32,50-53)
+
+7. **Colisão com o arquivo histórico.** Um ID já existe em `runs_antigos`, mas está livre em `runs`. `mkdir` apenas em `runs` aceitaria sua reutilização. RED com o mesmo SHA e segundo nos dois diretórios, incluindo a virada anual. (x_3_brief.md:24,29, x_4_servidor.sh:24-26)
+
+8. **Falha de criação de pasta.** Permissão negada ou disco indisponível podem produzir um pedido sem pasta válida. RED exigindo recusa sem ID aceito e sem lançamento. (x_4_servidor.sh:24-27)
+
+#### Cancelamento e histórico
+
+9. **Validação exata do ID.** O servidor atual aceita `.` e `..` na gramática da porta e os interpola nos caminhos. RED com esses valores, prefixo, ID inexistente e ID válido. Preservar também a consulta a IDs antigos válidos, inclusive o sufixo de sete caracteres permitido pelo servidor atual. (x_4_servidor.sh:6,13-14,24,28-50)
+
+10. **Limpeza concorrente.** Dois cancelamentos simultâneos, ou um cancelamento concorrente com a recuperação de dono morto, podem disputar o encerramento. RED exigindo uma transição terminal, limpeza repetível e nenhuma liberação duplicada de peso. (x_3_brief.md:22,31, x_5_roda.sh:8)
+
+11. **Limpeza precisa dos bancos.** RED com banco principal, clones numerados e bancos de IDs semelhantes. Somente `test_<id>` e `test_<id>_N` do job alvo podem desaparecer. Simular também erro do comando SQL e verificar o retorno. (x_5_roda.sh:59, app/config/settings/ci.py:17, x_3_brief.md:31)
+
+12. **Arquivo durante a leitura.** `espera` pode começar em `runs` e, antes de ler `rc`, o arquivador mover a pasta. O leitor ficaria esperando eternamente no caminho antigo. RED com rename intercalado na espera, no log e no cancela. (x_4_servidor.sh:28-32,41-50, x_3_brief.md:24)
+
+13. **Retenção bloqueando a admissão.** Percorrer e mover milhares de pastas sob a trava de admissão pode atrasar o próprio pedido. RED instrumentando a duração da seção crítica e a chegada de um pedido durante o arquivamento. (x_3_brief.md:22,24)
+
+14. **Reversão do histórico arquivado.** O servidor antigo procura exclusivamente em `runs`. A volta precisa restaurar a acessibilidade dos jobs movidos, sem sobrescrever registros. RED instalando a versão anterior sobre um HOME já submetido à retenção e consultando um job arquivado. (x_4_servidor.sh:28-50, x_3_brief.md:24,30)
+
+#### Rota e recibos
+
+15. **Cancelamento no consumidor.** `bin/suite.sh` exige cabeçalho de recibo e linha `imagem=`. A nova resposta `cancelado`, rc 130, cai na coleta incompleta e pode virar erro de infraestrutura. RED pela porta normal de `suite.sh`, verificando reconhecimento explícito do cancelamento sem repetir o job nem certificar a suite. (bin/suite.sh:685-755, x_3_brief.md:31)
+
+16. **Peso maior que a capacidade do host.** Ainda que a estimativa de espera seja pequena, um job de peso 8 nunca cabe numa pista de 6 núcleos. RED exigindo inelegibilidade antes do `pede`, inclusive na tentativa da segunda pista. (bin/suite.sh:589-606,637-649, x_3_brief.md:22,27)
+
+17. **Ping inválido.** Campos ausentes, repetidos, negativos ou ilegíveis não podem virar peso zero ou capacidade disponível. RED para cada classe e para falha de `nproc`. (x_3_brief.md:26-27, bin/suite.sh:501-516)
+
+18. **Ping e estado de instantes diferentes.** Um job termina entre as duas consultas. Os pesos do ping podem referir-se a uma população diferente dos horários lidos em `estado`. RED verificando que a estimativa escolhida não produz número indevido nem falha aritmética. (bin/suite.sh:501-513,541-547)
+
+19. **Limite fracionário.** O C16 prova que 1800 s entram e 1800,5 s são recusados. A mudança de fórmula precisa preservar o julgamento da fronteira e substituir o mutante correspondente. (bin/tests/test_suite_pista_c16.sh:225-233,365-366)
+
+20. **Default remoto e local.** O cliente tem default local 4, mas omite `--parallel` no pedido remoto, cujo default é 8. RED para ambos os caminhos, preservando os pesos efetivamente passados ao executor. (bin/suite.sh:191,665-669, x_4_servidor.sh:15-23)
+
+21. **Imagem trocada durante a preparação concorrente.** A trava `.prepara` é liberada antes do lançamento, que usa a tag `latest`. Outro executor pode carregar outra imagem nesse intervalo. RED simulando a troca da tag e verificando que as camadas certificadas correspondam à imagem realmente executada. (x_5_roda.sh:38-63, bin/pista_certifica.sh:48-56)
+
+#### Instalação e selos
+
+22. **Versão parcial instalada.** Trocar somente `pista.sh` ou somente `roda.sh` cria um par incoerente. RED da barreira de instalação e conferência determinística do digest dos dois arquivos. (x_3_brief.md:5,26,30)
+
+23. **Fixtures coerentes com a capacidade.** Os quatro selos precisam fornecer pesos conforme cada cenário. A fixture de duas pistas chega a representar dois jobs simultâneos em oito núcleos, situação que deve ser reconstruída como cenário válido sob a nova admissão. (bin/tests/test_suite_rota_pista.sh:477-485, bin/tests/test_suite_pista_c16.sh:89-98, bin/tests/test_suite_pouso_na_pista.sh:133-140, bin/tests/test_acorda.sh:386-387)
+
+24. **Âncoras dos mutantes.** Além do C16, o selo fechado da rota possui mutantes ancorados no fluxo de escolha da segunda pista e na coleta de recibos. Conferir as âncoras atingidas pelo diff, preservando as asserções na segunda volta pétrea. (bin/tests/test_suite_rota_pista.sh:721-746,830-839)
+
+### (c) Já está coberto pelo brief
+
+| Ponto | Prova documental |
+|---|---|
+| Admissão por peso, teto, rejeição acima dos núcleos e disputa da última folga | x_3_brief.md:20,22,35-38 |
+| FIFO, pasta sem PID segurando a vez e virada do ano para jobs novos | x_3_brief.md:21,36,40,44 |
+| Morte do executor e retenção do peso perante Docker sem resposta | x_3_brief.md:22,39 |
+| Retenção sem apagar histórico e eliminação de processos por entrada | x_3_brief.md:24-25,46 |
+| Colisão simultânea do mesmo SHA | x_3_brief.md:29,41 |
+| Recusa do servidor antigo pela rota nova e data no final do ping | x_3_brief.md:26-27,48-49 |
+| Contrato do cancela, identidade, trilha no servidor e no RELATO | x_3_brief.md:31,42-45, app/docs/RELATO-ARQUIVO.md:45752 |
+| Manutenção das credenciais exclusivamente na pista | x_3_brief.md:28 |
+| Certificador em somente leitura | bin/pista_certifica.sh:48-119 |
+| Selo novo chamado pela régua existente | bin/regua.sh:134-145 |
+| Segunda volta dos selos fechados após a PETREA, opus final e APROVA-DIFF | x_3_brief.md:52, CLAUDE.md:293-307 |
+
+Duas correções textuais cabem junto da revisão. O desenho aponta para anexos com nomes trocados, enquanto os scripts fornecidos são x_4 e x_5. A afirmação de que cada job percorre toda a fila a cada cinco segundos precisa considerar a interrupção no primeiro antecessor vivo. (x_3_brief.md:5,24, x_5_roda.sh:14-22)
+
+## 4. Fechamento da obra
+
+- O corte está indexado em `app/docs/LEIS.md:557`. O registro do corte e do contrato consta do anexo x_8, com as referências `app/docs/CORTES.md:361,780` e `app/docs/RELATO.md:10450`. Sua presença na árvore viva permanece [nao verificado].
+- A entrega do NOC e do vercodex pela sessão continua obrigatória, com teste de uma pista respondendo enquanto a outra estoura seu prazo. (x_7_os_dois_avais.txt:1) [nao verificado]
+- As medições antes e depois, os hashes efetivamente instalados e os resultados RED, verde e mutantes permanecem [nao verificado]. (x_3_brief.md:30,52) [nao verificado]
+
+**Perguntas de lei: 0.** Corrigir os cinco pontos de desenho de uma vez e entregar os casos da seção (b) ao construtor e ao verificador. (CLAUDE.md:199-221, app/docs/PISTA.md:174-180)
 
 ## 18/12 20:03 · sessao 19f7d443f1e3 · PISTA-PESO · verificador · origem=Code
 
@@ -722,173 +882,4 @@ O RED de CCT deve interpor a edição real da tela antes do callback e exigir a 
 
 **Perguntas de lei: 0.** `CLAUDE.md:193-203`, `app/docs/LEIS.md:59-61,161`.
 
-## 18/12 19:36 · sessao 69dd5e82d736 · UI-SETAS-CLASSE · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 7 | proximo: impedir que uma resposta antiga do Raio-X sobrescreva a gaveta da Folha | onde: app/templates/core/_drawer_generico.html:12-39
-
-## 1. Conferência do laudo s13
-
-| Item anterior | Resultado s14 | Evidência |
-|---|---|---|
-| Bloqueio 1 — Raio-X antigo em Exportar | **Fechou** | A troca limpa as duas caixas e cancela o Raio-X pendente. `app/templates/folha/exportar.html:23-27,56` |
-| Fila 1 — Navegação e recortes parciais | Aberta | `app/templates/ponto/fechamento.html:37-60` `app/folha/views.py:99-105` |
-| Fila 2 — Visibilidade e sanitização | Aberta | `app/folha/views.py:134-145,348-361,622-626` |
-| Fila 3 — Custo da prévia automática | Aberta | `app/folha/fora_da_folha.py:150-178` |
-| Fila 4 — Fixture sem produtor vivo | Aberta | `app/folha/tests/test_volta_do_fechamento.py:186-193` `app/folha/export.py:968-972` |
-| Fila 5 — Limites do selo | Aberta, com melhora | Os testes novos usam fragmentos reais, mas o POST efetivo continua interceptado nos testes anteriores. `app/folha/tests/test_fechamento_para_folha.py:127-134,361-379,419-426` |
-| Fila 6 — Competência civil e relógio | Aberta | `app/folha/views.py:93-105` `app/folha/fora_da_folha.py:141-144` |
-| Fila 7 — Comentário falso | Aberta | `app/templates/folha/retrato_folha.html:26` `app/templates/base.html:153` |
-
-## 2. PRONTO — Navegação
-
-| Caminho | Resultado |
-|---|---|
-| Fechamento → atalho Exportar | Preserva o trio vigente no seletor. `app/templates/ponto/fechamento.html:88` `app/templates/base.html:345-356` |
-| Fechamento → menu Folha | Preserva o mesmo trio. `app/templates/ponto/fechamento.html:3-4` `app/templates/base.html:259,345-356` |
-| Retrato → menu Folha | Preserva o recorte inicial e aquele escolhido após troca HTMX. `app/templates/folha/retrato_folha.html:28-50` |
-| Fechamento → Voltar à Folha | Recupera o recorte empacotado na ida. `app/templates/folha/index.html:18-24,44-57` `app/core/respostas.py:97-120` |
-| Fechamento → Voltar a Exportar | Recupera os filtros empacotados, condicionado à existência da seta de origem. `app/folha/views.py:405-414,738-745` |
-
-Os quatro bloqueios de s12b permanecem fechados. O clique específico do aval, para empresa visível em 11/2026, está atendido pelo código. `app/folha/views.py:95-105` `app/folha/tests/test_fechamento_para_folha.py:136-165,207-310`
-
-O teste desse clique com a empresa J.A em produção permanece [nao verificado]. [nao verificado]
-
-**FILA 1 — Recortes e modalidades de navegação.** Permanecem os seguintes contraexemplos.
-
-- Todas as empresas em 11/2026 abre Folha em 12/2026, sem empresa, conforme o fallback e o teste existente. `app/folha/views.py:99-105` `app/folha/tests/test_fechamento_para_folha.py:292-294`
-- Filtrar no Fechamento perde o envelope de volta. As setas de competência herdam o envelope original. `app/templates/ponto/fechamento.html:37-60`
-- Abrir em outra aba pelo menu de contexto pode usar o endereço anterior à troca, pois a atualização ocorre durante o clique. `app/templates/base.html:345-356`
-- Abrir Fechamento inicialmente em Todas as empresas e selecionar E deixa o atalho Raio-X ausente até Filtrar. Sua existência depende da empresa recebida pelo servidor. `app/templates/ponto/fechamento.html:53-60,89`
-
-## 3. SEMÂNTICA — Do GET ao TXT
-
-| Etapa | Autoridade |
-|---|---|
-| Chegada | `_seletores_folha` resolve empresa, mês e ano. `app/folha/views.py:88-113` |
-| Formulário | Os seletores recebem o trio resolvido. `app/templates/folha/index.html:95-129` `app/templates/folha/exportar.html:28-49` |
-| Prévia | HTMX transmite o trio para `dias_que_seguram`. `app/folha/views.py:348-361` |
-| POST | A prévia gera campos ocultos com seu recorte. Folha também possui formulário próprio com os seletores vigentes. `app/folha/views.py:465-475` `app/templates/folha/index.html:87-137` |
-| TXT | O POST é sanitizado e utilizado na classificação, montagem e registro da exportação. `app/folha/views.py:134-158,204-210,257-303` |
-
-Competência significa o mês de encerramento da janela. Com corte 21, 11/2026 corresponde a 21/10–20/11. Na chegada sem recorte permanece o mês civil como valor padrão. `app/ponto/janelas.py:22-45,66-76` `app/folha/views.py:93-105`
-
-O contraexemplo do formulário antigo da prévia, capaz de submeter a empresa anterior, continua corrigido. Os testes conferem os campos efetivamente submetidos após respostas fora de ordem. `app/templates/folha/exportar.html:23-27` `app/templates/folha/index.html:86-99` `app/folha/tests/test_fechamento_para_folha.py:324-379`
-
-Geração de TXT incorreto em produção [nao verificado].
-
-## 4. VISIBILIDADE
-
-| Entrada na Folha ou Exportar | Resultado |
-|---|---|
-| Usuário sem a ação exigida | Redirecionamento ao dashboard |
-| Empresa inexistente, inativa ou de diagnóstico | Empresa vazia e competência civil |
-| Empresa textual ou ID excessivo | Empresa vazia e competência civil |
-| Empresa válida, mês 0 ou 13 | Mês civil |
-| Empresa válida, ano fora de 2000–2100 | Ano civil |
-| Somente empresa válida | Mês e ano civis |
-| Somente mês e ano | Empresa vazia e competência civil |
-
-`app/folha/views.py:88-122,480-493` `app/core/sanitiza.py:11-35` `app/colaboradores/queries.py:78-87`
-
-**FILA 2 — Portas diretas com validações diferentes.**
-
-- A prévia aceita empresa excluída do dropdown. Um mês 13 passa pela conversão inteira e pode falhar na construção da janela. `app/folha/views.py:348-361` `app/ponto/janelas.py:22-33`
-- O Raio-X sanitiza mês e ano, mas entrega o ID bruto ao ORM antes dessa validação. `empresa=lixo` pode provocar erro de conversão. `app/folha/views.py:622-626`
-- O POST e o Retrato consultam o gerente geral de empresas. `app/folha/views.py:134-145` `app/folha/views_retrato.py:149-166`
-
-A visibilidade do dropdown é definida por atividade e CNPJ de diagnóstico. A autorização RBAC julga ações do usuário. `app/colaboradores/queries.py:78-87` `app/colaboradores/mixins.py:322-331`
-
-A configuração SaaS utiliza isolamento por schema. Vazamento efetivo entre clientes e eventual restrição adicional por empresa [nao verificado]. `app/config/settings/saas.py:34-95`
-
-## 5. CHEGADA SEM RECORTE
-
-Entrar pelo menu de outra tela conserva o comportamento da main descrito em x_1. A empresa permanece vazia, mês e ano são civis, e a prévia automática exige empresa selecionada. `app/templates/base.html:259` `app/folha/views.py:93-105` `app/templates/folha/index.html:97` `app/templates/folha/exportar.html:30`
-
-**FILA 3 — Custo da prévia automática.** Abrir com empresa válida passa a classificar a competência e detalhar os dias dos colaboradores retidos. `app/folha/views.py:361` `app/folha/fora_da_folha.py:150-178`
-
-A prévia consulta a porta de exportação. O disparo de medição e o registro da exportação pertencem ao caminho POST. `app/folha/porta_export.py:1367-1459` `app/folha/views.py:127-158,298-303`
-
-Tempo e carga para J.A em produção [nao verificado].
-
-## 6. CASCAS
-
-- `base.html` e `base_app.html` são cascas distintas, escolhidas por `base_tpl` nas telas que utilizam essa variável. As telas desta fatia estendem diretamente `base.html`. `app/core/context_processors.py:195-210` `app/templates/ponto/fechamento.html:1` `app/templates/folha/index.html:1` `app/templates/folha/exportar.html:1`
-- As demais telas administrativas recebem os blocos vazios. O ouvinte retorna quando inexiste formulário vinculado. `app/templates/base.html:259,345-348`
-- A troca parcial HTMX do Retrato preserva o formulário consultado pelo ouvinte. O teste confere sucessivas trocas de empresa e competência. `app/templates/folha/retrato_folha.html:36-55` `app/folha/tests/test_fechamento_para_folha.py:245-294`
-- Voltar pelo navegador pode recuperar o recorte original da URL, pois há recarga no `pageshow` e a URL tem precedência sobre a preferência. Permanece na fila 1. `app/static/pwa.js:431` `app/folha/views_retrato.py:155-159`
-
-Smoke integral no WebView, restauração real pelo navegador e inserção de página inteira via HTMX [nao verificado].
-
-## 7. RAIO-X
-
-### Bloqueio anterior — Fechou
-
-Em Exportar, a s14 resolve os casos identificados na s13.
-
-| Caso | Resultado |
-|---|---|
-| Troca de empresa, mês ou ano | Limpa prévia e Raio-X. `app/templates/folha/exportar.html:23-27` |
-| Resposta antiga pendente | Cancela a requisição antiga. `app/templates/folha/exportar.html:26` |
-| Raio-X durante a prévia | Cada caixa possui sincronização independente. `app/templates/folha/exportar.html:24,56` |
-| Dois cliques consecutivos | `hx-sync="…:replace"` substitui a requisição anterior, conforme o HTMX local. `app/templates/folha/exportar.html:56` `app/core/tests/vendor/htmx-1.9.10.min.js:1` |
-| Atalho após trocar E por F | Consulta o seletor no clique. `app/templates/ponto/fechamento.html:89` `app/templates/base.html:345-356` |
-| Atalho após trocar para Todas | A empresa vazia recebe a mensagem de seleção. `app/folha/views.py:622-626` |
-
-A execução independente de dois cliques consecutivos no navegador permanece [nao verificado].
-
-### BLOQUEIA 1 — Resposta atrasada na gaveta do Raio-X da Folha
-
-Contraexemplo pelo caminho normal da interface:
-
-1. Em Folha, selecionar E, 11/2026, e abrir Raio-X. A gaveta inicia um `fetch`. `app/templates/folha/index.html:30-38` `app/templates/core/_drawer_generico.html:12-20`
-2. Antes da resposta, fechar a gaveta. O fechamento oculta a gaveta, sem cancelar a requisição. `app/templates/core/_drawer_generico.html:74-79`
-3. Selecionar F, 10/2026, e abrir novamente. A segunda chamada atualiza o título e utiliza o mesmo elemento de conteúdo. `app/templates/core/_drawer_generico.html:12-20`
-4. Se a resposta de F chegar primeiro e a de E chegar depois, E sobrescreve o conteúdo de F. Ambas escrevem incondicionalmente em `corpo.innerHTML`. `app/templates/core/_drawer_generico.html:26-37`
-
-O resultado é uma gaveta intitulada 10/2026 com o fragmento e os dados de E em 11/2026. O produtor dos dados é a rota efetiva `raiox_export`, que consulta a empresa e competência recebidas. `app/folha/views.py:622-636,674-678`
-
-O caminho já existia na main. Permanece o descumprimento do contrato de acompanhar o recorte sob respostas atrasadas. O selo da Folha intercepta `fetch` para verificar a URL e não entrega duas respostas concorrentes à gaveta. `app/folha/tests/test_fechamento_para_folha.py:381-412`
-
-Incidente observado em produção [nao verificado].
-
-### Cabeçalho escapado — Fechou
-
-A razão social passa por `escape` na produção do fragmento. Exportar, o atalho do Fechamento e a gaveta da Folha recebem esse mesmo fragmento. `app/folha/views.py:674-678,747` `app/templates/folha/exportar.html:56` `app/templates/ponto/fechamento.html:89` `app/templates/folha/index.html:34-38`
-
-O teste verifica `Empresa E &amp; &lt;Filial&gt;` e a ausência do nome bruto. `app/folha/tests/test_fechamento_para_folha.py:523-528`
-
-## 8. SELO
-
-O anexo x_3 informa controle com **48 testes verdes**, RED com seis falhas e **cinco mutantes mortos**. `x_3_red_mutantes.txt:1-7` [nao verificado]
-
-Há mordida pela regra nos testes de recorte, esvaziamento, cancelamento, independência das requisições e parâmetros enviados. `app/folha/tests/test_fechamento_para_folha.py:442-458,475-521`
-
-**FILA 4 — Órfãos com fixture impossível.** A seta condicionada a `nao_aprovado` continua sendo exercitada por um mock. O juiz vivo declara que aprovação é consequência da geração e as condições de entrada já não produzem esse motivo. `app/folha/tests/test_volta_do_fechamento.py:186-193` `app/folha/export.py:879-892,968-972` `app/folha/views.py:405-414,738-745`
-
-**FILA 5 — Limites do selo.** As empresas criadas são representáveis pelo modelo e os testes novos utilizam respostas reais das views. `app/colaboradores/models.py:40-44` `app/folha/tests/test_fechamento_para_folha.py:20-26,419-426,462-470`
-
-Persistem a elegibilidade fabricada, o POST interceptado e a preferência testada com chave artificial. `app/folha/tests/test_fechamento_para_folha.py:127-134,137,167-170,361-379` `app/folha/views_retrato.py:59,155-159`
-
-## 9. CLASSES HISTÓRICAS
-
-**FILA 6 — Competência civil e relógio fora da borda.** Em 25/12/2026, com corte 21, o GET contendo somente empresa seleciona 12/2026, enquanto `janela_atual` responde 01/2027. A divergência permanece registrada no cadastro de juízes. `app/folha/views.py:93-105` `app/ponto/janelas.py:36-45,72-75` `app/core/juizes.py:757,837`
-
-A classificação também conserva leitura independente do relógio, conforme o resíduo declarado pelo serviço. `app/folha/fora_da_folha.py:141-144` `app/folha/export.py:1432-1439`
-
-**FILA 7 — Comentário falso.** O Retrato afirma estar fora do menu, embora seja o destino do botão Fechamento. `app/templates/folha/retrato_folha.html:26` `app/folha/views_retrato.py:255` `app/templates/base.html:153`
-
-| Classe | Resultado |
-|---|---|
-| Segundo juiz do seletor | Chegadas consolidadas. Fila 6. |
-| Derivação paralela | Fila 1. |
-| Relógio lido fora da borda | Fila 6. |
-| Selo sem mordida | Filas 4 e 5. |
-| Campo com dois significados | Bloqueia 1 e fila 6. |
-| Órfão deixado pela volta | Fila 4. |
-| Comentário falso | Fila 7. |
-
-**Veredito:** o item específico do aval está atendido e o bloqueio de Exportar foi fechado. Resta a concorrência na gaveta da Folha, cujo conteúdo ainda pode ser sobrescrito pelo Raio-X do recorte anterior. `app/folha/views.py:95-105` `app/templates/folha/exportar.html:23-27,56` `app/templates/core/_drawer_generico.html:12-39`
-
-Identidade Git do hash, execução independente dos testes e efeitos em produção [nao verificado]. [nao verificado]
-
-_4490 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4491 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
