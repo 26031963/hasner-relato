@@ -6,10 +6,14 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 07:36:23.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (19.0 MB). Acoes na janela: **936**.
+**Medido em 18/12/2026 07:41:52.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (19.1 MB). Acoes na janela: **940**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:39:33 | Bash | Refresh ESMERIL, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py ESMERIL-DA-FABRICA "ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (varre_bw9)" "- travada por: logs/SELOS-LENTOS-CENSO-300/varre_bw9/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 07:37:26 | Bash | Cherry-pick to raia, record, wait | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-selos-lentos-censo-300-053857; git -C $W cherry-pick 3170b910f >/dev/null && git -C $W log -1 --oneline; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py SELOS-LENTOS-CENSO-300 "colhido SELOS-LENTOS-CENSO-300 construtor_bw9/r.rc (07:37 rc=0): caso (j) le lampadas.[].hora, sem afrouxar (2 mutantes em memoria caem, selo rc 0 na co ...` |
+| 07:37:20 | Bash | Commit selo fix on main | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-selos-lentos-censo-300-073239; O=logs/SELOS-LENTOS-CENSO-300; M=/tmp/claude-1001/s/831112477667/scratchpad; cp $W/app/r.md $O/construtor_bw9/r.md; git status --short bin/tests/test_leitores_de_chave.sh; git -C $W diff > $M/ldc.patch; git apply $M/ldc.patch && echo aplicado cat > $M/ldc.txt <<'X' test_leitores_de_chave: o caso (j) pergunta pela l ...` |
+| 07:37:10 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-selos-lentos-censo-300-073239; git -C $W diff; sed -n 1,30p $W/app/r.md \| cut -c1-300` |
 | 07:32:57 | Bash | Check scan start, wait | `cd /home/ronald/saas-hasner; sleep 5; cat logs/SELOS-LENTOS-CENSO-300/varre_bw9/host.out \| head -5; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 07:32:53 | Bash | Scan remaining host selos on throwaway copy | `cd /home/ronald/saas-hasner; T=/home/ronald/wt-varre-selos-0733; git worktree add -q --detach $T HEAD && rm $T/bin/tests/test_leitores_de_chave.sh && ls $T/bin/tests/test_*.sh \| wc -l; D=$PWD/logs/SELOS-LENTOS-CENSO-300/varre_bw9; mkdir -p $D; cat > $D/lanca.sh <<X #!/bin/bash cd /home/ronald/saas-hasner; s=\$(date +%s); bash bin/suite_impacto_host.sh $T > $D/host.out 2>&1 </dev/null; r=\$?; echo ...` |
 | 07:32:43 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 40,75p bin/suite_impacto_host.sh` |

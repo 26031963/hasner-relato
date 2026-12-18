@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 06:58** · publicado em **18/12/2026 06:58** (UTC-3)
+> Ultima resposta processada: **18/12/2026 07:37** · publicado em **18/12/2026 07:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 07:37 · sessao bec68e0ce0e9 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+Entregue em [app/r.md](./r.md:1).
+
+- Caso (j) atualizado para `lampadas.[].hora`, preservando ambas as condições (`bin/tests/test_leitores_de_chave.sh:112-121`).
+- Bateria completa **verde**, rc 0 em 139 segundos. [nao verificado]
+- **DG = `[]`, DL = `1`** (`app/r.md:33`).
+- Os dois mutantes falharam como esperado, ao remover a leitura de `hora` e ao introduzir a leitura de `entrada` (`app/r.md:18-19`).
+
+Sem commit. Certificação pelo Code e opus verificador [nao verificado]. [nao verificado]
 
 ## 18/12 06:58 · sessao 066b57d3134a · O317 · verificador · origem=Code
 
@@ -1233,16 +1244,4 @@ HE50 e HE100 já incluem seus subconjuntos noturnos e de feriado. `app/ponto/ser
 
 Execução na sombra e compatibilidade da árvore anterior [nao verificado].
 
-## 18/12 05:33 · sessao 5d0d4f80e657 · - · - · origem=Ronald (tmux)
-
-A função canônica é `recalcular_fechamento_mes`, chamada com `somente_leitura=True`, `lavrar_dias_pagos=True`, `retornar_objeto=True` e `propagar_falha=True`. Ela entrega os resultados reais do motor à função `dia_pago.lavrar`. `app/ponto/services/fechamento.py:627-651,1417-1462`
-
-Para preservar a derivação integral em memória, intercepte exclusivamente `DiaPago.objects.filter().delete()` e `DiaPago.objects.bulk_create()` durante a chamada original de `lavrar`. Capture as instâncias de versão `motor`, tipo `dia`. Há precedente desse mecanismo de interceptação nos testes. `app/ponto/services/dia_pago.py:363-396`, `app/ponto/tests/test_ramo2_heranca_vao.py:210-211`
-
-As nove rubricas correspondem aos campos `horas_trabalhadas`, `horas_extras_50`, `horas_extras_100`, `horas_noturnas`, `horas_intra_indenizada`, `horas_atraso`, `horas_saida_antecipada`, `horas_falta` e `horas_folga_trabalhada`, multiplicados por 60. As variantes noturnas e de feriado de HE são subconjuntos dos totais. `app/ponto/models.py:330-342`, `app/ponto/services/dia_pago.py:947-961`
-
-Confirme o universo oficial de outubro e novembro, uma captura motor por colaborador e a união das datas com indicador de presença da linha. `app/ponto/services/fechamento.py:548-566`, `app/ponto/services/dia_pago.py:947-959`
-
-Compatibilidade da API no hash anterior e execução na sombra [nao verificado].
-
-_4108 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4109 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
