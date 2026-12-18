@@ -6,10 +6,17 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 21:46:30.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (36.7 MB). Acoes na janela: **917**.
+**Medido em 17/12/2026 21:53:53.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (36.8 MB). Acoes na janela: **924**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 21:52:00 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 21:51:56 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "REGUA-DO-PERIODO" app/docs/RELATO.md \| tail -4 \| cut -c1-300; grep -n "MOTOR-LE-O-TURNO recorte_t3\\|O317 recorte_b4" app/docs/RELATO.md \| tail -3 \| cut -c1-200` |
+| 21:51:52 | Bash |  | `cd /home/ronald/saas-hasner; for f in MOTOR-LE-O-TURNO/recorte_t3 PILHA-DA-BATIDA-RECALCULO-INLINE/decomp_c1_sombra REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE/mede_b_sombra O317/recorte_b4 SELOS-DE-HOST-VERMELHOS-NO-MAIN/mede_b3_selo; do echo "== $f: $(cat logs/$f/r.rc 2>/dev/null \|\| echo SEM_RC) \| vivo=$(pgrep -fc "logs/$f/lanca.sh")"; done; for f in MOTOR-LE-O-TURNO/volta_t3 MOTOR-LE-O-TURNO/inte ...` |
+| 21:51:46 | Bash |  | `cd /home/ronald/saas-hasner; for p in $(ls -t logs/*/PROXIMO.md \| head -30); do o=$(basename $(dirname $p)); l=$(head -1 $p \| cut -c1-150); echo "$o \| $l"; done` |
+| 21:51:40 | Bash |  | `cd /home/ronald/saas-hasner; python3 bin/codex_vagas_estado.py 2>&1 \| tail -5; grep -E "OCIOSA\|vaga" /tmp/claude-1001/s/846293020352/scratchpad/e.out \| head -5` |
+| 21:46:35 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 21:46:31 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=PORTA-DO-EXPORT-SEM-BECO; R=$(pwd)/logs/$O; W=/home/ronald/wt-codex-porta-do-export-sem-beco-214315; cat > $R/msg_c5.txt <<'E' PORTA-DO-EXPORT-SEM-BECO c5: o selo dos leitores dubla a transacao e a relavra da HE que a c4 abriu no comando OBRA: PORTA-DO-EXPORT-SEM-BECO O comando selo_leitores_no_mesmo_numero e quem lavra o ...` |
 | 21:46:19 | Bash |  | `cd /home/ronald/saas-hasner; sed -n '2,30p' logs/PORTA-DO-EXPORT-SEM-BECO/construtor_c5/r.md \| cut -c1-260; W=/home/ronald/wt-codex-porta-do-export-sem-beco-214315; grep -n "_atualizar_retrato_he\\|atomic\\|concluir(" $W/app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py \| head` |
 | 21:46:16 | Bash |  | `cd /home/ronald/saas-hasner; O=PORTA-DO-EXPORT-SEM-BECO; K=logs/$O/construtor_c5; head -1 $K/r.md \| cut -c1-300; W=/home/ronald/wt-codex-porta-do-export-sem-beco-214315; git -C $W status --porcelain; git -C $W diff \| head -80 \| cut -c1-200` |
 | 21:46:11 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
