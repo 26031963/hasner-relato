@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 03:14** · publicado em **18/12/2026 03:14** (UTC-3)
+> Ultima resposta processada: **18/12/2026 03:17** · publicado em **18/12/2026 03:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 03:17 · sessao aab8c9c1f27f · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+## MOTOR-LE-O-TURNO t9
+
+Cura aplicada. O68b e O95 consultam a ocupação original da véspera, mantendo o juiz único e o carimbo pelo dia definitivo. [turnos.py:1274](/home/ronald/wt-codex-motor-le-o-turno-030320/app/ponto/turnos.py:1274) [nao verificado]
+
+- **RED isolado** — quatro falhas por asserção de dia e `cross_meianoite`.
+- **GREEN isolado** — 21 testes passaram, incluindo os controles preservados. [Selos](/home/ronald/wt-codex-motor-le-o-turno-030320/app/ponto/tests/test_teto_vira_aviso.py:121) [nao verificado]
+
+Os quatro mutantes estão no [r.md](/home/ronald/wt-codex-motor-le-o-turno-030320/app/r.md:51). Seus patches passaram em `git apply --check`.
+
+O relatório contém também as duas mensagens de commit com LEI-AKITA e a fila ao DP. Os commits ficam com o Code, conforme a restrição do brief. [r.md:27](/home/ronald/wt-codex-motor-le-o-turno-030320/app/r.md:27) [nao verificado]
+
+**Certificação Django, execução dos mutantes e impacto na frota** [nao verificado].
 
 ## 18/12 03:14 · sessao e5cbd492389b · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
 
@@ -1781,109 +1796,4 @@ Retirada a condição `t.saida is None`, o segundo par herdaria D e derrubaria a
 
 **Veredito:** B1 original e B4 estão curados estaticamente. O novo bloqueio é a certificação da migração inversa demonstrada no O95. `app/ponto/turnos.py:1149-1168`.
 
-## 18/12 02:14 · sessao 75d30c419c9f · PORTA-DO-EXPORT-SEM-BECO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | proximo: serializar a relavra de HE com a entrega do TXT | onde: app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:40
-
-## 1. B1 — Curado
-
-Os colaboradores retidos exclusivamente por HE percorrem as mesmas testemunhas estruturais dos elegíveis.
-
-- `medir` inclui ambos no mesmo laço, contabilizando as divergências de PDF, topo, builder, rubricas e DiaPago. `app/folha/porta_export.py:532–627`.
-- `cartao_x_txt_divergentes` aplica o mesmo filtro de elegibilidade. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:56–70`.
-- Uma decisão posterior ao carimbo pode alterar a elegibilidade individual, mas a divergência estrutural anteriormente encontrada continua impedindo a geração. O teste combina precisamente esses acontecimentos. `app/folha/tests/test_he_retem_so_o_colab.py:201–219`.
-
-O contraexemplo específico de B1 está fechado.
-
-## 2. B3 — Batida curada, comando ainda vulnerável
-
-A batida voltou à assinatura anterior constante dos diffs fornecidos. A chamada conserva `serializar=True` e deixou de fornecer a relavra de HE. `app/ponto/registro_batida.py:254–262`.
-
-O argumento `apos_lavra` continua tendo leitor legítimo na revogação da recusa automática. `app/ponto/services/fechamento.py:2145–2171`, `app/ponto/portas/he.py:549–550`.
-
-**Bloqueio residual de B3:** o comando de medição verifica `competencia_entregue` antes de adquirir a trava do retrato. Essa trava protege o snapshot, enquanto a geração do TXT usa a trava da Empresa. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:40–58`, `app/chamados/models.py:3196–3204`, `app/folha/views.py:135–137`.
-
-Existe a seguinte sequência possível:
-
-1. O POST passa pela porta enquanto o carimbo anterior está verde. `app/folha/views.py:136–141`.
-2. Uma nova medição começa e encontra a competência ainda sem entrega registrada. `app/folha/porta_export.py:1190–1194`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:40–41`.
-3. O POST registra o TXT e confirma sua transação. `app/folha/views.py:105`, `app/folha/views.py:279`.
-4. A medição grava ou relavra o snapshot dessa competência, sem consultar novamente a entrega. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:47–58`.
-
-A reprodução concorrente está [nao verificado]. O caminho de escrita introduzido pela obra está identificado no código.
-
-A correção precisa compartilhar a serialização de entrega antes da consulta a `competencia_entregue`. O teste atual de B3 exercita a batida após entrega, deixando essa concorrência do comando descoberta. `app/folha/export.py:599–618`, `app/folha/tests/test_he_retem_so_o_colab.py:411–448`.
-
-## 3. Passada única e L-111
-
-A medição ocorre uma vez. A atualização do retrato e a conclusão compartilham a transação, de modo que uma exceção propagada pelo escritor impede a gravação do novo carimbo. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:252–261`.
-
-Com dados estáveis, o caminho contempla os três casos exigidos, retrato ausente, minutos alterados e dia desaparecido. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:43–58`, `app/folha/tests/test_he_retem_so_o_colab.py:387–409`.
-
-A igualdade final entre o retrato relavrado e os minutos da medição ainda depende da estabilidade dos dados durante o comando. A relavra apura novamente o espelho e `concluir` recebe o resultado original de `medir`. `app/ponto/services/he_pendente_lavrado.py:299–310`, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:252–255`. Ocorrência de divergência nessa janela [nao verificado].
-
-**L-111:** `_atualizar_retrato_he` continua com chamador de produção, e `relavrar_colaborador` conserva dois caminhos legítimos de chamada. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:58,254`, `app/ponto/portas/he.py:550`. A retirada do laço não deixou função órfã identificada.
-
-## 4. B8 — Curado
-
-A asserção independente sobre `conferir.__doc__` voltou. `app/folha/tests/test_b1_portao_he_nasce_desligado.py:70`.
-
-A docstring do retrato descreve corretamente a leitura dos minutos gravados pelo juiz, a decisão vigente e a medição ao vivo. A afirmação sobre atualizar a competência aberta corresponde ao caminho nominal, sujeita ao bloqueio B3 acima. `app/ponto/services/he_pendente_lavrado.py:14–19`, `app/folha/export.py:1127–1137`, `app/folha/porta_export.py:540–543`.
-
-## 5. Testes alterados da c6 [nao verificado]
-
-| Teste | Conferência | [nao verificado]
-|---|---|
-| Pendente fora e TXT dos demais | Mudança autorizada por B1. Conserva retenção e download. `app/folha/tests/test_he_retem_so_o_colab.py:172–188` |
-| Exclusão das testemunhas | Inversão necessária por B1. `app/folha/tests/test_he_retem_so_o_colab.py:190–199` |
-| Builder nos dois sentidos da relavra | Conserva a exigência de divergência em ambos. `app/folha/tests/test_he_retem_so_o_colab.py:366–385` |
-| Minutos alterados, dia removido e retrato ausente | Conserva as asserções de resultado e exige uma medição. `app/folha/tests/test_he_retem_so_o_colab.py:132,387–409` |
-| Relavra pela batida | Substituição autorizada pelo corte de B3. `app/folha/tests/test_he_retem_so_o_colab.py:411–448` |
-| Saída após meia-noite | Conserva os dias afetados, a serialização e o veredito da célula. `app/ponto/tests/test_resolver_passa_na_frente.py:458–474` |
-
-Os três testes restaurados na c8b conservam as verificações do efeito mensal e da chamada de recálculo. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:249–250`, `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:117–120`, `app/ponto/tests/test_juiz_unico_eventos.py:215`.
-
-Correspondência byte a byte com a main [nao verificado]. A cópia não disponibiliza metadados Git consultáveis [nao verificado].
-
-O anexo registra **162 testes verdes na candidata e 12 falhas no RED combinado**. `x_9_red.txt:1–2`. Morte individual dos mutantes [nao verificado]. [nao verificado]
-
-## 6. Escritores e leitores
-
-### MetricaSnapshot de HE
-
-| Campo | Escritor | Leitor |
-|---|---|---|
-| `chave`, `escopo`, `escopo_id`, `data_ini`, `data_ref` | `app/ponto/services/he_pendente_lavrado.py:253–257` | `app/ponto/services/he_pendente_lavrado.py:261–283,313–319` |
-| `detalhe.colabs[].colab`, `dias[].data`, `dias[].minutos` | `app/ponto/services/he_pendente_lavrado.py:98–115,309–310` | Juiz `app/folha/export.py:1127–1138` e atualizador `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:54–56` |
-| `dias[].estado`, `pontas`, totais individuais | `app/ponto/services/he_pendente_lavrado.py:98–116` | Gestão de HE `app/ponto/services/gestao_he.py:234–326` |
-| `numerador`, `denominador`, `valor`, `detalhe` | `app/ponto/services/he_pendente_lavrado.py:243–257` | Leitura do snapshot `app/ponto/services/he_pendente_lavrado.py:313–319`. Consumidor específico dos escalares [nao verificado] |
-| `calculado_em`, `detalhe.relavrado_em` | `app/inteligencia/models.py:96`, `app/ponto/services/he_pendente_lavrado.py:249,309` | `app/ponto/views.py:810,836,943,975` |
-
-### Carimbo da porta
-
-| Campo | Escritor | Leitor |
-|---|---|---|
-| Chave, empresa, competência, dia e tentativa | `app/folha/porta_export.py:795–800` | `app/folha/porta_export.py:1383–1398` |
-| `valor` | `app/folha/porta_export.py:797` | `app/folha/porta_export.py:1364,1399–1406` |
-| `he_pendente` | `app/folha/porta_export.py:765,818` | No retorno vivo, `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:44–45`. Leitor específico do campo persistido [nao verificado] |
-| `he_pendente_trava_dias`, `he_pendente_trava` | `app/folha/porta_export.py:767–768,819–820` | Reconhecimento do carimbo antigo `app/folha/porta_export.py:1356–1364` |
-| Listas estruturais e `cartao_x_txt` | `app/folha/porta_export.py:801–808` | `conferir` em `app/folha/porta_export.py:839–870` |
-| `_colabs_he_medidos` | Retorno transitório `app/folha/porta_export.py:766` | `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:40–45,275` |
-
-### RetratoFolha
-
-| Campo | Projeção | Leitor |
-|---|---|---|
-| `status`, `motivo`, `detalhe` | `app/folha/retrato_folha.py:1248–1249,1268–1269` | `app/folha/retrato_folha.py:91–121`, `app/folha/views_retrato.py:293–294` |
-| `dias`, `datas`, `motivos_por_dia` | `app/folha/retrato_folha.py:1250–1251,1266–1267` | `app/folha/retrato_folha.py:103–121,985` |
-| `dono`, `tipo`, `saldo` | `app/folha/retrato_folha.py:1256–1260` | `app/folha/retrato_folha.py:477–560` |
-| `acoes`, `tarefas_retencao`, endereços e minutos publicados | `app/chamados/services/tarefa_do_dia.py:1241–1251`, `app/folha/retrato_folha.py:1257–1258` | `app/folha/portas_retencao.py:287–305`, `app/folha/retrato_folha.py:1038–1043` |
-| `linhas`, `lavrado_em` | `app/folha/management/commands/lavrar_retrato_folha.py:65–79` | `app/folha/views_retrato.py:194–205`, `app/folha/vigia_retido_calado.py:59–77` |
-
-A autoridade da decisão permanece em `DecisaoHE`, escrita pela porta de HE e lida em lote pelo juiz de exportação. `app/ponto/portas/he.py:44–94`, `app/ponto/services/gestao_he.py:69–97`, `app/folha/export.py:1135–1137`.
-
-**Veredito:** devolver exclusivamente pelo caminho residual de escrita de B3. Mantida a fila de cinco itens determinada pelo corte. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:40–58`, `x_5_decisao_escalonada.md:1–3`.
-
-Nenhuma execução em banco ou alteração de arquivo realizada nesta verificação.
-
-_4063 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4064 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -9799,6 +9799,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 03:09 colhido FOLHA-ESTRATIFICA-1712-1845 le_estrat_5/r.rc (03:08 rc=0): DECIDIDO PELA LEI PROMPTS.md:3982 e CORTES.md:706: opcao (a) rodada 6 restrita | contestavel -- R5 recuperou 0 FN; a 12 zerou por defeito de metodo (fixar AGORA nao restaura a foto historica); residuo da 10 = 14 colabs (acima de 10, LACO-MEDE-IMPACTO manda seguir o rito). Pronto parcial: 148 afetados com donas, FP 0. Rodada 6 = reproducao da base + 17 FN; foto da R4 indisponivel = linha lei: (B fechar com residuo ao DP x C redesenhar). Codex estrat_6 lancado
 - 03:10 colhido FOLHA-ESTRATIFICA-1712-1845 estrat_6/r.rc (03:10 rc=0): foto da R4 indisponivel (sombra refeita completa em 18/12); lei: no topo do RELATO (B fechar com residuo ao DP x C redesenhar); obra estacionada ate a resposta
 - 03:12 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_k12/r.rc (03:11 rc=0): k12 commitada (276a4ad0b RED, dc16bfcb6 cura) na wt-codex-desligado-porta-do-chamado-030250; recorte_k12 com 30 mutantes (8 novos k12_*; 2 antigos nao aplicam, o verificador responde); cadeia k12 lancada
+- 03:16 colhido SELOS-LENTOS-CENSO-300 construtor_bw2/r.rc (03:14 rc=0): executor (Codex) commitado 6dbcaf8bf RED + 4eb72559a cura; bw3 do opus (CURAS-PELO-OPUS) adapta os 3 selos da JUIZ-FECHADA ao contrato SELOS_MUNDO_DIR, commit a79fd833b; RED test_suite_impacto_host_mundo rc=1 sem a bw3, rc=0 com ela (logs/SELOS-LENTOS-CENSO-300/bw3_opus). volta_bw3 (bwrap e docker reais) lancada
+- 03:16 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS (volta_bw3 da CENSO em curso)
+- 03:18 colhido MOTOR-LE-O-TURNO construtor_t9/r.rc (03:17 rc=0): t9 (reducao do LACO) commitada c827f432d RED + fa78170c0 cura na wt-codex-motor-le-o-turno-030320; recorte_t9 com 23 mutantes (4 novos t9_*; 9 antigos nao aplicam, o verificador responde); cadeia t9 lancada
+- 03:18 colhido DESLIGADO-PORTA-DO-CHAMADO recorte_k12 (03:17 rc=1), verif_k12 (03:17 rc=3) e inteira_k12/r.rc (03:18 rc=3): candidata vermelha -- 4 ERROR (duble Pergunta de test_cef_c1_sem_banco sem VIA_DESLIGAMENTO) + 1 FAIL (RED de complemento filtrado); verificador e inteira nao abriram. Construtor Codex k13 lancado sobre dc16bfcb6
+- 03:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_c60 (03:18 rc=1) e verif_c60/r.rc (03:18 rc=3): suite por impacto vermelha, 48 FAIL/ERROR em 12 modulos (motor_calculo_v2.py:2096 -> alimentacao.py:222 exige data_inicio que os dubles _Vinculo nao tem); volta c58 era verde, LACO nao dispara. Construtor Codex c61 lancado
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12525,6 +12530,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 03:19:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fbca1a72e3 (399 car., na trilha privada)
 
 **18/12 02:32:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:92c6a5981a (416 car., na trilha privada)
 
