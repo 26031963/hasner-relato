@@ -1,3 +1,5 @@
+PAREI: censo-AVISO-ABONO-EM-DIA-TRABALHADO | espera Codex
+
 PAREI: censo-PREVISTO-ZERADO-SEM-GUARDA | RESPONDIDA por brief corrigido (18/12 17:13, leitores, escritores e decisoes no HEAD)
 
 PAREI: ! DISPENSA-DO-RECIBO UI-SETAS-CLASSE BO-ROTULO-TERCEIRO-VOCABULARIO | RESPONDIDA por Ronald (14:56, dispensa literal no PROMPTS.md) -- (18/12 14:45) A conferencia do aval CONFERENCIA-[nome]-1812-1420 saiu verde nos tres itens (logs/avais/CONFERENCIA-[nome]-1812-1420/r.md), mas o recibo nao grava: o raspador troca o nome dentro do ID por [nome] no registro da chamada e o juiz do recibo exige o ID inteiro. Nenhuma redacao da pergunta passa. Frase que libera os dois construtores: "aval sem conferencia CONFERENCIA-[nome]-1812-1420: <motivo>".
@@ -10418,6 +10420,21 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 16:56 DESPACHO B3-SOLTA-INSTAVEL: teto dos selos de host (lei, quem le, desenho, ordem de pouso) -> Codex leitura (teto_1).
 - 16:56 colhido EC141-JORNADA-42H-1012-1110 volta_cad7/r.rc (16:56 rc=71): mesmo corte de 300 s no test_b3_solta_sozinho.sh, 3a vez em serie (cad6, a8/a9, cad7); nenhum teste vermelho. A cad7 e a a9 da ESMERIL rodaram a bateria ao mesmo tempo, no mesmo cpuset. PUXA EC141-JORNADA-42H-1012-1110 -> B3-SOLTA-INSTAVEL.
 - 16:57 colhido MOTOR-LE-O-TURNO volta_n1d/r.rc (16:56 rc=0): verde na cd85e841c; sem mapa de impacto a volta rodou a suite inteira (20727 testes, OK), que serve de inteira antes do opus. verif_n1d aberto pela cadeia.
+- 17:23 colhido ORFAS-VOLTOU construtor_f3/r.rc (17:20 rc=0): a releitura volta a depender do retorno verdadeiro e a trilha sai do savepoint. Conferida no diff; commits 927157ee8 (RED) e 99bc59788 (cura).
+- 17:23 DESPACHO ORFAS-VOLTOU: recorte_f3 (controle, RED e 7 mutantes) e volta -> pista | verificador final -> Codex | inteira -> pista
+- 17:21 colhido AUDITA-REGISTROS cemiterio/l4/r.rc (17:20 rc=0): 99 obras; feita 20, absorvida 18, divida 46 (7 de dinheiro), morta 5, sem prova 10. Parcial; o resumo sai com os seis lotes.
+- 17:21 colhido ESTOQUE-PARADO-1812-1700 r.rc (17:20 rc=0): vermelho so no item 4. Corrigido: se a O317 reabrir, constroi em serie com a PREVISTO enquanto houver arquivo comum (PISTA.md:48). Censo: nenhum construtor vivo cruza arquivo com a PREVISTO.
+- 17:21 DESPACHO ESTOQUE-PARADO-1812-1700: reconferencia do aval com o item 4 corrigido -> Codex
+- 17:21 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4e2/r.rc (17:03 rc=0): os dois mutantes refeitos caem nos testes.
+- 17:21 AVISO-ABONO-EM-DIA-TRABALHADO: suite inteira de pouso lancada na pista sobre a juncao feca8f2b6, em paralelo com a leitura final.
+- 17:19 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_f4e/r.rc (17:16 rc=0): bloqueia 7, fila 5. Conferidos no codigo: com C14 e C15 no mesmo dia a variavel do dia fica sem valor, e a C15 gravada vence o juiz atual (app/escala/services/cadastro_realidade.py:1285-1309). O primeiro bloqueio e de lei: L-129 (dia do colab que deve resposta) contra L-099 (cadastro e do admin). Sem construtor ate a leitura.
+- 17:19 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: lei_f4e (dono do dia pela lei viva, triagem dos 7 bloqueios e contrato da volta) -> Codex
+- 17:19 colhido AVISO-ABONO-EM-DIA-TRABALHADO inteira_j10/r.rc (17:18 rc=0): 20724 testes OK na pista3 sobre ffcee513e.
+- 17:19 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: leitura final da fatia 1 -> opus
+- 17:16 colhido MOTOR-LE-O-TURNO laco_n1d/r.rc (17:12 rc=0): o LACO decide continuar (DECIDIDO PELA LEI L-123, LEI-AKITA 9 e MOTOR-1N-ALCANCE-E-DOBRA | contestavel): a excecao da jornada que cruza a meia-noite passa a exigir excesso sobre o teto efetivo dela (app/ponto/turnos.py:1457). O bloqueio do dinheiro segue aberto e se fecha com o DIFF de frota das comps 10 a 12.
+- 17:16 DESPACHO MOTOR-LE-O-TURNO: construtor_n1e (guarda de excesso, N7 pelo resultado, casos 390/30 e 390/270) -> Codex
+- 17:16 colhido ESTOQUE-PARADO-1812-1700 r.rc (17:14 rc=0): conferencia vermelha so no item 4: o texto da sessao punha o encerramento da O317 dentro deste aval. Corrigido: a O317 fica no rito proprio dela, com a medida por competencia anexa (697, 653 e 602 pares, 0 dia e 0 minuto mudados).
+- 17:16 DESPACHO ESTOQUE-PARADO-1812-1700: reconferencia do texto corrigido -> Codex
 - 17:13 colhido ORFAS-VOLTOU verif_f2/r.rc (17:10 rc=0): bloqueia 1, fila 3; a releitura que alimenta a trilha ficou dentro do atomic do reate e pode desfazer a retencao ja gravada (app/chamados/services/disputa_emissao.py:499, conferido). Fila: acao fora do seletor da auditoria, autoria resolvida antes do savepoint (core/observ.py, herdado), foto de rollback fora de atomic externo. DESPACHO ORFAS-VOLTOU: construtor_f3 -> Codex
 - 17:13 colhido EV-NA-BRECHA-1611 dono_aviso/r.rc (17:10 rc=0): dono do aviso = INTERVALO-FILA-DO-OPUS, na porta app/escala/services/cadastro_tipo.py. Vira aviso que nao impede salvar, porque o noturno continuo com base turno_partido e cadastro legitimo (test_jm_derivado.py:77). EV-NA-BRECHA-1611 ENCERRADA (ESTOQUE-PARADO item 2); a linha do BACKLOG espera o resumo da AUDITA-REGISTROS
 - 17:13 colhido O317 decide_f2/r.rc (17:09 rc=0): DECIDIDO PELA LEI LACO-MEDE-IMPACTO-1712-1530 e ENTRADA-DE-OBRA: fatia 2/2 encerra sem pouso | contestavel. Medida: 1952 lavras duplas nas comps 10 a 12, 0 diferenca. Fica a 1/2 no ar (797365f92). Achado a medir: a conferencia da REGEN compara janela e feriados, nao a regua do sindicato (fechamento.py:636-645); regua trocada no meio do ato poderia calar a lavra da batida, ocorrencia [nao verificado]
@@ -13256,6 +13273,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 17:24:01 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:bb90227f1f (55 car., na trilha privada)
+
+**18/12 17:16:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7854541f31 (1146 car., na trilha privada)
 
 **18/12 17:16:06 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:9d9278d867 (798 car., na trilha privada)
 
