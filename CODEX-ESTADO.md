@@ -1,7 +1,561 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 15:33** · publicado em **18/12/2026 15:33** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:36** · publicado em **18/12/2026 15:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:36 · sessao aeba72bdb707 · ORFAS-VOLTOU · censo · origem=Code
+
+RESUMO: bloqueia 1 | proximo: rodar a sonda do complemento antes do construtor da fatia 2 | onde: app/chamados/reconciliador.py:1842
+
+## 1. Universo
+
+O contador do vigia exige simultaneamente quatro condições de `PerguntaDisputa`.
+
+- Destino nulo.
+- Disputa aberta.
+- Materialização nula.
+- Motivo pertencente a `MOTIVOS_DO_DIA_SEM_FECHAR`.
+
+A definição está em `app/chamados/reconciliador.py:1842-1863`. O contador efetivamente publicado utiliza essa função em `app/chamados/management/commands/reconciliar_chamados.py:113-114`.
+
+O complemento deve ser partido pela seguinte precedência, escolhida para que cada pergunta entre exatamente uma vez.
+
+| Classe de exclusão | Pode conter pergunta ainda exigível? | Fundamento |
+|---|---|---|
+| Disputa fechada | Sim | O fio administrativo admite perguntas vivas de disputas fechadas. `app/chamados/services/fio.py:323-345` |
+| Materializada | Sim | A resposta pode vencer o carimbo e o juiz pode reconhecer materialização sem lastro. `app/chamados/juizes.py:1656-1732` |
+| Destino vivo | Sim | A existência do destino não garante formulário de validação. `app/chamados/services/fio.py:405-445` |
+| Destino terminal | Sim | C6 pode conservar a pergunta viva, embora a consulta de formulários exclua chamados terminais. `app/chamados/juizes.py:1633-1732`, `app/chamados/services/fio.py:415-417` |
+| Motivo fora do conjunto | Sim | O conjunto reatável contém somente quatro motivos. A publicação no app lê C6 e a resposta. `app/chamados/models.py:4659`, `app/chamados/services/pergunta_no_app.py:48-80,107-119` |
+
+**Nenhuma dessas cinco classes constitui, por si, encerramento da pergunta.** Quem resolve a vitalidade é C6, que reconhece validação, vias terminais, concordância com a luz e materialização efetiva. C7 ainda protege respostas sem veredito. `app/chamados/juizes.py:1633-1732`, `app/chamados/models.py:2082-2146`.
+
+A tranca é reversível e deve aparecer como classe própria, inclusive quando a competência ainda não foi entregue. `app/chamados/juizes.py:1130-1142`.
+
+O dado fornecido mede 4.762 perguntas **dentro** do contador. A quantidade de falsos negativos no complemento permanece [nao verificado].
+
+## 2. Sonda
+
+A sonda conserva o contador oficial, mede todo o seu complemento e usa `q_vivas()` como pré-filtro de contenção do C6. Preserva também as perguntas sem carimbo que ainda podem estar trancadas ou sem veredito. `app/chamados/models.py:2082-2146,4231-4280`.
+
+Há uma adaptação necessária para conversas. Elas possuem data civil de emissão, mas nenhum dia de turno. Para respondidas desse grupo, a sonda consulta diretamente o leitor do cartão e a mesma guarda do formulário utilizada por `alvos_disponiveis_no_fio`. `app/chamados/juizes.py:351`, `app/chamados/services/fio.py:380-445,448-602`.
+
+```python
+# ORFAS-VOLTOU — complemento do contador.
+# Django shell, SELECT, PostgreSQL READ ONLY.
+# Derivada de x_1. Nenhum identificador ou texto na saida.
+
+from collections import defaultdict
+from itertools import groupby
+import logging
+
+from django.db import connection, transaction
+from django.db.models import Exists, OuterRef, Q
+from django.utils import timezone
+
+from chamados import reconciliador as R
+from chamados import juizes as J
+from chamados.catalogo.motor import VIVOS, TERMINAIS
+from chamados.models import (
+    DisputaSupervisao as DS,
+    PerguntaDisputa as PD,
+    DecisaoPergunta as DP,
+    MOTIVOS_DO_DIA_SEM_FECHAR,
+)
+from chamados.services.pergunta_no_app import consulta_do_app
+from chamados.services.fio import (
+    chamado_que_lista,
+    alvos_disponiveis_no_fio,
+    montar_chamados_fio,
+    pode_validar_pergunta_no_fio,
+)
+from chamados.services.apresentacao_resposta import RespostaParaTela
+from chamados.services.tarefa_do_dia import (
+    carga_da_tarefa,
+    tarefa_do_dia,
+    porta_da_tarefa,
+)
+from chamados.services.carga_pergunta_viva import carga_da_vida
+from chamados.services.vigia_fio import (
+    ListaDoAdmin,
+    dono_fora_do_fio,
+    competencia_do_dia_entregue,
+)
+from core.observ import engolidos
+from escala.models import CelulaDia
+
+
+class FalhaInternaDeLeitura(Exception):
+    pass
+
+
+def executar():
+    agora = timezone.now()
+    hoje = timezone.localdate(agora)
+    lista = ListaDoAdmin(hoje, agora=agora)
+    memo_comp = {}
+
+    identidades = {}
+    causas = {}
+    vigia_ids = set()
+    fora_ids = set()
+    particao = {}
+    medidas = defaultdict(set)
+
+    def numeros(ids):
+        pares = [identidades[pk] for pk in ids]
+        return {
+            "perguntas": len(ids),
+            "colaboradores": len({cid for cid, _ in pares}),
+            "dias": len({(cid, dia) for cid, dia in pares if dia}),
+        }
+
+    def conta(pk, estado, classe, detalhe=()):
+        if pk in particao:
+            raise RuntimeError("pergunta_repetida")
+        chave = (causas[pk], estado, classe, detalhe)
+        particao[pk] = chave
+        medidas[chave].add(pk)
+
+    def causa_exclusao(destino, status, fechada, materializada, motivo):
+        # Particao do complemento; nao julga vitalidade.
+        if fechada is not None:
+            return "disputa_fechada"
+        if materializada is not None:
+            return "materializada"
+        if destino is not None:
+            if status in VIVOS:
+                return "destino_vivo"
+            if status in TERMINAIS:
+                return "destino_terminal"
+            return "destino_status_desconhecido"
+        if motivo not in MOTIVOS_DO_DIA_SEM_FECHAR:
+            return "motivo_fora"
+        raise RuntimeError("complemento_inconsistente")
+
+    # Autoridade do contador, sem reproduzir seu filtro.
+    # app/chamados/reconciliador.py:1842-1863
+    base = PD.objects.annotate(
+        no_vigia=Exists(
+            R.perguntas_orfas_reatavies(
+                OuterRef("disputa__colaborador_id")
+            ).filter(pk=OuterRef("pk"))
+        )
+    ).order_by()
+
+    # Leitura leve de todo o acervo para conferir a particao.
+    linhas = base.values_list(
+        "pk",
+        "disputa__colaborador_id",
+        "data_evento",
+        "chamado_destino_id",
+        "chamado_destino__status_local",
+        "disputa__fechada_em",
+        "materializada_em",
+        "motivo",
+        "no_vigia",
+    )
+
+    for linha in linhas.iterator(chunk_size=2000):
+        pk, cid, dia, dest, status, fechada, mat, motivo, no_vigia = linha
+        identidades[pk] = (cid, dia)
+
+        if no_vigia:
+            vigia_ids.add(pk)
+        else:
+            fora_ids.add(pk)
+            causas[pk] = causa_exclusao(
+                dest, status, fechada, mat, motivo
+            )
+
+    # Face SQL oficial, mais o estoque sem veredito materializado
+    # e sem validacao vigente.
+    # app/chamados/models.py:2082-2146,4225-4280
+    candidatas = (
+        base.filter(no_vigia=False)
+        .filter(
+            PD.q_vivas()
+            | (
+                Q(materializada_em__isnull=True)
+                & PD.q_nao_validada_pelo_ato()
+            )
+        )
+        .select_related(
+            "disputa__colaborador__empresa",
+            "disputa__chamado",
+            "chamado_destino",
+            "celula",
+        )
+        .prefetch_related("decisoes")
+        .order_by("disputa__colaborador_id", "pk")
+    )
+
+    lidas = set()
+
+    for cid, grupo in groupby(
+        candidatas.iterator(chunk_size=512),
+        key=lambda p: p.disputa.colaborador_id,
+    ):
+        ps = list(grupo)
+        colab = ps[0].disputa.colaborador
+
+        ps = list(J.um_colaborador_por_identidade(
+            ps, {cid: colab}
+        ))
+
+        lidas.update(p.pk for p in ps)
+
+        # Dia do turno pela autoridade; conversa nao tem turno.
+        # app/chamados/juizes.py:351
+        dia_por_pk = {
+            p.pk: J._dia_de_turno_da_pergunta(p) for p in ps
+        }
+
+        fatos = [p for p in ps if dia_por_pk[p.pk] is not None]
+        dias = sorted({dia_por_pk[p.pk] for p in fatos})
+
+        carga = (
+            carga_da_tarefa([colab], dias[0], dias[-1], agora)
+            if dias else None
+        )
+        vida = carga_da_vida(carga, fatos) if dias else None
+
+        ativos = []
+        estados = {}
+        respostas = {}
+
+        # Tranca e C6 pelas autoridades, com alimentacao em lote.
+        # app/chamados/juizes.py:974,1346,1633
+        with J.tranca_da_consulta(ps):
+            sem_veredito = {
+                p.pk for p in DS.sem_veredito_entre(
+                    ps, agora=agora
+                )
+            }
+
+            for p in ps:
+                lido = DP.composta(p)
+                respostas[p.pk] = J.pergunta_respondida(lido)
+
+                viva = J.pergunta_viva(
+                    p,
+                    agora=agora,
+                    carga=vida if dia_por_pk[p.pk] else None,
+                )
+
+                if viva:
+                    estado = "viva"
+                elif p.pk in sem_veredito:
+                    estado = "resposta_sem_veredito_C7"
+                elif lido.validada_em is not None:
+                    conta(p.pk, "validada", "encerrada_C6")
+                    continue
+                elif J.dia_da_pergunta_trancado(p):
+                    estado = (
+                        "trancada_sem_carimbo"
+                        if lido.materializada_em is None
+                        else "trancada_com_carimbo"
+                    )
+                else:
+                    conta(p.pk, "morta", "encerrada_C6")
+                    continue
+
+                estados[p.pk] = (
+                    estado,
+                    "respondida" if respostas[p.pk] else "muda",
+                )
+                ativos.append(p)
+
+        if not ativos:
+            continue
+
+        # Porta propria do colaborador: exatamente x_1.
+        # app/chamados/services/pergunta_no_app.py:70-119
+        app_ids = {
+            p.pk for p in consulta_do_app(
+                colab, agora=agora
+            )["pendentes"]
+        }
+
+        # Porta propria do administrador: chave dia + pergunta.
+        # app/chamados/services/fio.py:405-445
+        consultas = []
+
+        for p in ativos:
+            dia = dia_por_pk[p.pk]
+            chamado_id = chamado_que_lista(p)
+
+            if dia and chamado_id is not None and respostas[p.pk]:
+                consultas.append((
+                    (dia, p.pk),
+                    {
+                        "colab_id": cid,
+                        "chamado_id": chamado_id,
+                        "pergunta_id": p.pk,
+                    },
+                    "validar",
+                ))
+
+        formularios = alvos_disponiveis_no_fio(
+            cid, consultas, agora=agora
+        ) if consultas else {}
+
+        validaveis = {
+            chave[1]
+            for chave, (_ch, tem_formulario) in formularios.items()
+            if tem_formulario
+        }
+
+        # Conversa/legado sem dia de turno: a autoridade de alvos
+        # exige uma data. Le o proprio cartao e o mesmo guarda
+        # de formulario, sem fabricar uma data de fato.
+        # app/chamados/services/fio.py:380-387,448-602
+        sem_turno = {
+            p.pk for p in ativos
+            if dia_por_pk[p.pk] is None
+            and respostas[p.pk]
+            and estados[p.pk][0] == "viva"
+        }
+
+        if sem_turno:
+            for ch in montar_chamados_fio(colab):
+                if ch.status_local in TERMINAIS or not ch.disputa_obj:
+                    continue
+                for q in ch.perguntas_disputa:
+                    if q.pk in sem_turno and pode_validar_pergunta_no_fio(
+                        q, RespostaParaTela(q), q.estado_aplicacao
+                    ):
+                        validaveis.add(q.pk)
+
+        residual = [
+            p for p in ativos
+            if p.pk not in app_ids and p.pk not in validaveis
+        ]
+        dias_residuais = {
+            dia_por_pk[p.pk] for p in residual
+            if dia_por_pk[p.pk] is not None
+        }
+
+        # DIA INTEIRO: todas as perguntas, inclusive as ja
+        # validadas, materializadas e pertencentes ao vigia.
+        # Inclui tambem as perguntas datadas sem FK de celula.
+        # app/chamados/services/vigia_fio.py:252-279,616-620
+        todas = defaultdict(dict)
+
+        if dias_residuais:
+            celulas = dict(CelulaDia.objects.filter(
+                colaborador=colab, data__in=dias_residuais
+            ).values_list("pk", "data"))
+
+            qs = PD.objects.filter(
+                Q(celula_id__in=celulas)
+                | Q(
+                    disputa__colaborador=colab,
+                    data_evento__in=dias_residuais,
+                    conversa=False,
+                )
+            ).select_related(
+                "disputa", "celula", "chamado_destino"
+            ).prefetch_related("decisoes")
+
+            for q in J.um_colaborador_por_identidade(qs, {cid: colab}):
+                dia_q = J._dia_de_turno_da_pergunta(q)
+                if dia_q in dias_residuais:
+                    todas[dia_q][q.pk] = q
+                if q.celula_id in celulas:
+                    todas[celulas[q.celula_id]][q.pk] = q
+
+        por_dia = {}
+
+        for dia in sorted(dias_residuais):
+            pt = porta_da_tarefa(
+                tarefa_do_dia(colab, dia, agora, carga=carga)
+            ) or {}
+
+            no_dia = lista.dia_na_lista(cid, dia.isoformat())
+
+            balde, _papel = dono_fora_do_fio(
+                colab,
+                dia,
+                list(todas[dia].values()),
+                lista,
+                com_papel=True,
+            )
+
+            if no_dia is None:
+                raise FalhaInternaDeLeitura("lista_sem_resposta")
+
+            if not no_dia[0]:
+                dono = "fora_da_lista"
+            elif no_dia[1] in ("BATIDA", "CADASTRO", "ESTRUTURA"):
+                dono = no_dia[1]
+            elif no_dia[1] is None:
+                dono = "lista_sem_dono"
+            else:
+                dono = "lista_dono_desconhecido"
+
+            por_dia[dia] = (
+                pt.get("rota"),
+                bool(pt.get("nao_sei")),
+                dono,
+                balde,
+            )
+
+        for p in ativos:
+            pk = p.pk
+            dia = dia_por_pk[pk]
+            estado, resp = estados[pk]
+
+            entregue = competencia_do_dia_entregue(
+                dia, colab.empresa, memo_comp
+            )
+            comp = (
+                "sem_dia" if entregue is None
+                else "entregue" if entregue
+                else "aberta"
+            )
+
+            if pk in app_ids or pk in validaveis:
+                classe = (
+                    "app_e_validacao"
+                    if pk in app_ids and pk in validaveis
+                    else "app" if pk in app_ids
+                    else "validacao"
+                )
+                conta(pk, estado, classe, (comp, resp))
+                continue
+
+            if dia is None:
+                conta(
+                    pk, estado, "sem_porta_sem_dia_de_turno",
+                    (comp, resp)
+                )
+                continue
+
+            rota, nao_sei, dono, balde = por_dia[dia]
+
+            # Rotulos das respostas das autoridades.
+            # A rota do dia nao prova alcance da pergunta.
+            if rota:
+                classe = "sem_porta_propria_com_porta_do_dia"
+            elif dono in ("BATIDA", "CADASTRO"):
+                classe = "sem_porta_propria_dono_admin_na_lista"
+            elif dono == "ESTRUTURA":
+                classe = "sem_porta_propria_dono_sistema_na_lista"
+            elif balde in ("aguarda_decisao_de_ausencia", "pauta_dp"):
+                classe = "sem_porta_propria_outra_mesa"
+            elif nao_sei or dono == "lista_dono_desconhecido":
+                classe = "alcance_indeterminado"
+            elif comp == "entregue":
+                classe = "entregue_sem_dono_publicado"
+            elif estado == "trancada_sem_carimbo":
+                classe = "passivo_trancado_sem_dono"
+            elif estado == "trancada_com_carimbo":
+                classe = "trancada_carimbada_sem_dono"
+            else:
+                classe = "falso_negativo"
+
+            conta(
+                pk, estado, classe,
+                (comp, resp, rota or "sem_rota", dono,
+                 balde or "sem_balde"),
+            )
+
+    # Fora do pre-filtro oficial de vida e do estoque nao
+    # materializado/nao validado. Encerramento de leitura.
+    for pk in fora_ids - lidas:
+        conta(pk, "fora_da_face_viva", "encerrada_C6")
+
+    # Conferencia independente de disjuncao e cobertura.
+    soma = sum(len(ids) for ids in medidas.values())
+    if (
+        set(particao) != fora_ids
+        or soma != len(fora_ids)
+        or vigia_ids.intersection(fora_ids)
+        or len(vigia_ids) + len(fora_ids) != len(identidades)
+    ):
+        raise RuntimeError("particao_inconsistente")
+
+    # Observacoes internas que as autoridades registraram
+    # como falhas de leitura nao podem virar falsos negativos.
+    if engolidos()["total"] != engolidos_antes:
+        raise FalhaInternaDeLeitura("autoridade_registrou_falha")
+
+    if connection.needs_rollback:
+        raise FalhaInternaDeLeitura("transacao_marcada_para_rollback")
+
+    for chave, ids in sorted(
+        medidas.items(), key=lambda item: repr(item[0])
+    ):
+        print("PARTICAO", chave, numeros(ids))
+
+    por_classe = defaultdict(set)
+    por_causa = defaultdict(set)
+
+    for pk, (causa, estado, classe, detalhe) in particao.items():
+        por_classe[classe].add(pk)
+        por_causa[causa].add(pk)
+
+    for classe, ids in sorted(por_classe.items()):
+        print("TOTAL_CLASSE", classe, numeros(ids))
+
+    for causa, ids in sorted(por_causa.items()):
+        print("TOTAL_CAUSA", causa, numeros(ids))
+
+    print("RESULTADO_FALSO_NEGATIVO",
+          numeros(por_classe["falso_negativo"]))
+
+    print("RESULTADO_PASSIVO_TRANCADO_SEM_DONO",
+          numeros(por_classe["passivo_trancado_sem_dono"]))
+
+    print("UNIVERSO_COMPLEMENTO", numeros(fora_ids))
+    print("CONTADOR_VIGIA", numeros(vigia_ids))
+    print("INTERSECAO", numeros(fora_ids & vigia_ids))
+    print("CONFERENCIA_PARTICAO_OK", numeros(set(particao)))
+    print("TOTAL_ACERVO", numeros(set(identidades)))
+
+
+nivel_anterior = logging.root.manager.disable
+logging.disable(logging.CRITICAL)
+
+try:
+    engolidos_antes = engolidos()["total"]
+
+    if connection.in_atomic_block:
+        raise RuntimeError("transacao_externa_ativa")
+
+    if connection.vendor != "postgresql":
+        raise RuntimeError("conexao_nao_postgresql")
+
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SET TRANSACTION ISOLATION LEVEL "
+                "REPEATABLE READ, READ ONLY"
+            )
+        executar()
+
+except Exception as exc:
+    print("ERRO", type(exc).__name__)
+
+else:
+    print("FIM")
+
+finally:
+    logging.disable(nivel_anterior)
+```
+
+**Volume estimado.** O acervo inteiro passa por uma leitura estreita. A carga completa concentra-se nas candidatas do juiz. Há uma consulta do app, um lote de formulários e uma carga da tarefa por colaborador candidato, com consultas administrativas residuais por dia distinto. A lista é carregada uma vez na rodada. `app/chamados/services/pergunta_no_app.py:48-80`, `app/chamados/services/fio.py:405-445`, `app/chamados/services/tarefa_do_dia.py:542-600`, `app/chamados/services/vigia_fio.py:166-248`.
+
+Como referência de ordem de grandeza, houve 13.910 emissões em 30 dias numa medida histórica registrada em `app/docs/RELATO-ARQUIVO.md:45107`. O volume atual, a amplitude das janelas e o tempo de execução da nova sonda estão [nao verificado].
+
+## 3. Como ler a saída
+
+- **`RESULTADO_FALSO_NEGATIVO`** — pergunta viva ou resposta sem veredito, em competência aberta, sem porta própria, sem porta publicada do dia e sem dono reconhecido pelas autoridades da lista e das outras mesas. É o falso negativo confirmado pelo critério de alcance solicitado. `app/chamados/models.py:2082-2146`, `app/chamados/services/vigia_fio.py:210-279`.
+
+- **`RESULTADO_PASSIVO_TRANCADO_SEM_DONO`** — complemento adicional que
+
+[truncado em 20000 de 25202 caracteres]
 
 ## 18/12 15:33 · sessao e5819505d729 · INVENTARIO-PELA-REGRA · censo · origem=Code
 
@@ -1299,94 +1853,4 @@ Há também cópias destinadas à extração de funções ou importação de có
 
 LEI-AKITA: origem=volta intermediaria, testemunha=registro do job, RED=bin/tests/test_volta_intermediaria_rc.sh, quem-mais-le=ninguem na fatia a, juizes novos=0, padrao=n/a (instrumento).
 
-## 18/12 14:40 · sessao 7354989fa091 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: vermelho 46 | proximo: Code executar os REDs na BASE, suite e mutantes F1 | onde: app/ponto/services/esmeril_espelho.py:184
-
-## Entrega F1
-
-- A1 e A6 consultam um único mapa de `dia_das_batidas` por colaborador, usando as PKs das batidas de `bs`. `app/ponto/services/esmeril_espelho.py:182-191`
-- Removida exclusivamente a linha J que registrava os dois sítios. Restam 46 ocorrências J, contadas estaticamente. `app/ponto/tests/test_contract_no_batida_date.py:363,444`
-- Quatro testes RED escritos pela porta real, com batidas gravadas, vínculo, células e motor real. `app/ponto/tests/test_esmeril_espelho.py:83-192`
-
-Sintaxe dos três arquivos conferida por AST. Execução Django, RED na BASE, suite e morte dos mutantes [nao verificado]. [nao verificado]
-
-## D1 — Prova da identidade
-
-1. O motor recebe `bs`, selecionadas pelo universo apurável, com pad de um dia. `app/ponto/services/esmeril_espelho.py:167-177`
-2. O motor copia as batidas e remove duplicatas, conservando os objetos sobreviventes. A entrada do turno é uma dessas batidas. `app/ponto/motor_calculo_v2.py:1000-1015,2516,2604-2607`, `app/ponto/turnos.py:1426`
-3. O adaptador extrai `t.entrada.timestamp`. Quando há substituição pela ata, o motor exige localizar a batida correspondente antes de acrescentar o período. `app/ponto/adaptador_motor.py:71-80`, `app/ponto/motor_calculo_v2.py:650-659,687-694,736`
-4. As classes de motor constroem `PeriodoCalculo.entrada` localizando aquele instante. O resultado recebe esse período. `app/ponto/motor_calculo_v2.py:73-79,2742-2744,2778,3045,3190,3501,3833`
-5. A unicidade de `(colaborador, timestamp)` impede duas batidas gravadas do mesmo colaborador no mesmo instante. A restrição está declarada no modelo e na migration. `app/ponto/models.py:111`, `app/ponto/migrations/0007_batida_aprovada_em_justificativa_saida_informada_and_more.py:67`
-6. O mapa do juiz abrange o pad de dois dias à esquerda e um à direita, cobrindo integralmente a janela de `bs`. `app/ponto/turnos.py:1861,3187,3229-3231`
-
-Assim, o instante permite recuperar inequivocamente a PK de entrada dentro do universo gravado. A consulta usa indexação direta, sem valor reserva. `app/ponto/services/esmeril_espelho.py:182-191`
-
-## REDs esperados
-
-Datas dos turnos das fixtures em agosto de 2026.
-
-| Caso | Resposta pela regra | Esperado na BASE |
-|---|---|---|
-| R1 — A1 | 03, 05 e 07/08 | 04, 06 e 08/08. Falha na comparação dos dias. `app/ponto/tests/test_esmeril_espelho.py:151` |
-| R2 — A6 | 03, 05 e 07/08, com 60 min de HE por período | 04, 06 e 08/08. Falha na comparação dos dias. `app/ponto/tests/test_esmeril_espelho.py:166-167` |
-| R3 — Diurno | 03, 05 e 07/08 | Mesmos dias. Controle incorporado aos testes R1 e R2. `app/ponto/tests/test_esmeril_espelho.py:142,159` |
-| R4 — A1 | Dois dias distintos. A1 ausente | Três datas civis distintas produzem A1 indevidamente. `app/ponto/tests/test_esmeril_espelho.py:179` |
-| R4 — A6 | 03, 03 e 05/08 | 03, 04 e 06/08. Falha na comparação dos dias. `app/ponto/tests/test_esmeril_espelho.py:192` |
-
-R4 conserva as três ocorrências de A6, inclusive a repetição do dia 03/08. A1 continua contando dias distintos. `app/ponto/services/esmeril_espelho.py:184-194`
-
-As fixtures de A1 e R4 utilizam DNA específico na célula seguinte para obter os minutos exigidos pelo motor vigente, que ainda consulta os marcos pela data civil da entrada. `app/ponto/motor_calculo_v2.py:2306,3146`, `app/ponto/tests/test_esmeril_espelho.py:147-148,175-176,187-188`
-
-Todos os resultados esperados acima têm execução [nao verificado].
-
-## Quem mais lê
-
-- `anomalias_do_colab` publica dias e contagens, consumidos pela ponte do copiloto. `app/ponto/services/esmeril_espelho.py:206-215`, `app/api/views_mensageria.py:1825`
-- `anomalias_da_frota` agrega as ocorrências para a lavra consumida pelo comando `esmeril_espelho`. `app/ponto/services/esmeril_espelho.py:240-256,334`, `app/ponto/management/commands/esmeril_espelho.py:17`
-- `pautas_do_esmeril` lê a lavra e seleciona as assinaturas de cadastro. `app/ponto/services/pautas_do_esmeril.py:15-19,27-40`
-- `escala_certa` utiliza a porta `so_escala=True`, cujo retorno antecede A1 e A6. `app/escala/services/escala_certa.py:42`, `app/ponto/services/esmeril_espelho.py:107-111`
-
-## Mutantes
-
-Patches relativos à raiz `app/`, com três linhas de contexto.
-
-### f1_a1_le_entrada
-
-Restaura a derivação civil exclusivamente em A1. Deve morrer nos testes R1 e R4-A1. `app/ponto/tests/test_esmeril_espelho.py:136,169` [nao verificado].
-
-```diff
---- a/ponto/services/esmeril_espelho.py
-+++ b/ponto/services/esmeril_espelho.py
-@@ -181,7 +181,7 @@
-             # O periodo conserva o instante da batida de entrada; a PK identifica a resposta do juiz.
-             pk_por_instante = {b.timestamp: b.pk for b in bs}
-             dia_por_pk = dia_das_batidas(c, ini, fim)
--            grandes = sorted({dia_por_pk[pk_por_instante[p.entrada]] for p in r.periodos
-+            grandes = sorted({timezone.localtime(p.entrada).date() for p in r.periodos
-                               if (p.minutos_saida_antecipada or 0) > 180 or (p.minutos_atraso or 0) > 180})
-             if len(grandes) >= 3:
-                 sig['A1'] = grandes
-```
-
-### f1_a6_le_entrada
-
-Restaura a derivação civil exclusivamente em A6. Deve morrer nos testes R2 e R4-A6. `app/ponto/tests/test_esmeril_espelho.py:153,181` [nao verificado].
-
-```diff
---- a/ponto/services/esmeril_espelho.py
-+++ b/ponto/services/esmeril_espelho.py
-@@ -188,7 +188,7 @@
-             he = collections.defaultdict(list)
-             for p in r.periodos:
-                 if (p.minutos_extra or 0) >= 10:
--                    he[round(p.minutos_extra / 10)].append(dia_por_pk[pk_por_instante[p.entrada]])
-+                    he[round(p.minutos_extra / 10)].append(timezone.localtime(p.entrada).date())
-             maior = max(he.values(), key=len) if he else []
-             if len(maior) >= 3:
-                 sig['A6'] = sorted(maior)
-```
-
-**LEI-AKITA:** origem=`assinaturas_do_colab`, testemunha=`dia_das_batidas`, RED=`ponto.tests.test_esmeril_espelho`, juízes novos=0. `app/ponto/services/esmeril_espelho.py:182-194`
-
-_4310 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
