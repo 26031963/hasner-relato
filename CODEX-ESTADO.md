@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:33** · publicado em **18/12/2026 13:33** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:34** · publicado em **18/12/2026 13:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:34 · sessao 1279a7ec747b · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: colher recibo e abrir construtor da fatia a | onde: x_6_texto_corrigido.md:13 [nao verificado]
+
+### A. Incorporação do LAÇO
+
+Os quatro textos foram incorporados no sentido literal.
+
+- Cobertura das chamadas diretas, identidade por tentativa e vínculo ao pai. (`x_6_texto_corrigido.md:9`)
+- Censo fechado, zero DESCOBERTO, zero ilegível e término com causa. (`x_6_texto_corrigido.md:10`)
+- Inclusão das portas comuns na fatia a, respeitando a pétrea. (`x_6_texto_corrigido.md:13-14`)
+- Fecho órfão condicionado à prova de morte e à decisão final da porta. RC bruto insuficiente para determinar veredito. (`x_6_texto_corrigido.md:23`)
+
+Nenhuma frase anterior contradiz essas correções. (`x_6_texto_corrigido.md:7-17,19-26`)
+
+### B. Aval e lei
+
+**Sem contradição restante.** O texto respeita L-001, L-003 e L-007, preserva o RC e mantém a política nas portas existentes. A declaração imutável e a marcação do BACKLOG continuam exigidas pelo aval original. (`app/docs/LEIS.md:59-65`, `x_6_texto_corrigido.md:1,19-30`, `x_1_aval.txt:2-6`)
+
+**Lista para construção e RED**
+
+- Provar reserva exclusiva, durabilidade, idempotência e recuperação após morte ou reinício. (`x_6_texto_corrigido.md:20-26`)
+- Provar cobertura das chamadas diretas e ausência de duplicação entre pai e filho. (`x_6_texto_corrigido.md:7-11,24`)
+- Provar preservação do RC, inclusive falha de registro, RC composto e prazo de 2 s. (`x_6_texto_corrigido.md:8,30`)
+- Usar a mensagem efetiva `SELOS HOST: bwrap indisponível` como evidência. (`bin/suite_impacto_host.sh:293`)
+
+### C. Fatia a
+
+**Pode abrir pelo texto conferido**, mediante registro do contrato e recibo válido da reconferência. Esses atos estão [nao verificado]. (`CLAUDE.md:223-225`, `app/docs/PISTA.md:174-180`)
+
+Arquivos da parte comum, todos fora da JUIZ-FECHADA (`x_6_texto_corrigido.md:13`, `bin/codex_pergunta.sh:297-302`):
+
+- `bin/registro_job.py` e selo próprio.
+- `bin/suite.sh`
+- `bin/volta_intermediaria.sh`
+- `bin/acorda.py`
+- `bin/sombra.sh`
+- `bin/suite_impacto_host.sh`
+- Eventualmente `bin/colher_rc.py`, pela extração da mecânica de publicação. (`bin/colher_rc.py:66-85`)
+
+Selos pétreos com cruzamento comprovado:
+
+- `bin/tests/test_acorda.sh:60-61`
+- `bin/tests/test_suite_rota_pista.sh:15,44`
+- `bin/tests/test_sombra_guarda_num_sitio.sh:8`
+- `bin/tests/test_deploy_portoes_antes_do_migrate.sh:16-17`
+
+A necessidade efetiva de alterá-los está [nao verificado]. Se necessária, a parte dependente sai da a e puxa a PETREA, conforme o próprio texto e o rito vigente. (`x_6_texto_corrigido.md:14`, `CLAUDE.md:301-307`)
+
+perguntas de lei: 0
+
+## 18/12 13:33 · sessao f5139c205104 · - · - · origem=Ronald (tmux)
+
+- **K6 e escrita.** `app/ponto/services/fechamento.py:746–799,1106–1140` limita o veto atual às competências guardadas. A EC141 deve filtrar todas as entregues antes da apuração de escrita e reconferir K6 sob a trava de Empresa, anterior à trava do colaborador. `app/folha/export.py:599–619,668–705`.
+- **Emissão.** Inserir a conferência antes de `_abrir_porta`, dentro da transação de `gerar_dominio_txt`, que já toma a trava de Empresa. `app/folha/views.py:103–105,133–140`. Cada geração registra novo TXT com conteúdo e hash. `app/folha/models.py:174–186`.
+- **Lacuna cadastral.** O classificador ainda carece de tratamento para carga ausente. A montagem simplesmente omite rubricas sem mapeamento. Incluir `app/folha/export.py` na lista fechada. `app/folha/export.py:843–849,1094–1144`.
+- **Sombra.** Comparar gravado, motor c71 e motor integrado com `recalcular_fechamento_mes(..., somente_leitura=True, lavrar_dias_pagos=False, retornar_objeto=True, calcular_devido=True)`, fixando o mesmo instante e retrato. Usar `classificar_export`, `montar_linhas_export` e `_rubricas_map`. `app/ponto/services/fechamento.py:648–671` · `app/folha/export.py:802–855,879–912,1154–1161`. Pessoa e impacto real [nao verificado].
+- **Entregue versus devido.** Consultar K6 com `registro=True` e ler o conteúdo entregue pela autoridade `diff_de_linhas`. `app/folha/services/vigia_txt.py:53–96,120–192`. A Pauta pode usar `itens_pago_x_devido(..., rotulos=('entregue','devido'))`. `app/pautas/services.py:113–123`. O comando existente chama o gravado de pago, portanto esse rótulo exige prova adicional. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:5–20`.
+- **PA15.** Já decidido em zero pela CCT. O registro correto é `app/docs/BACKLOG.md:2011`. Cláusula 10, p. 5, em `app/docs/LEIS.md:615`, cláusula 25 do SDF em `:625`, cláusula 38 em `:635`. PA9/10 respondidos em `app/docs/PROMPTS.md:3751`.
+- **PA13.** Preservar falta aprovada com minutos positivos. `app/ponto/models.py:890–901`. Rateio e lavra pela autoridade `app/folha/export.py:95–143` e `app/ponto/services/fechamento.py:1151–1165`. A 8792 transmite dias e datas, quando mapeada. `app/folha/export.py:215–220`.
+- **PA4.** A hipótese de HE75 do dossiê exige prova documental e rubrica, pois a emissão atual dispõe de HE ordinária, HE100 e feriado. `app/folha/models.py:13–36` · `app/folha/export.py:419–475`. Incidência efetiva [nao verificado].
+- **Rótulo de x1.** O patch entregue exibe `ROTULO_SEM_EFEITO` nas telas do novo cadastro, que deve passar a descrever o efeito real. `x_1_cadastro.patch`, hunk de `app/core/views_config.py` +438,89 e `app/core/configuracao_efeito.py` +234,15. Incluir as alterações correspondentes e selos atuais na lista fechada.
+- SHA Git e diff direto entre c56 e c71 [nao verificado]. A cópia não possui metadados Git acessíveis.
 
 ## 18/12 13:33 · sessao 9272c91db22b · - · - · origem=Ronald (tmux)
 
@@ -729,77 +793,4 @@ Fonte x_1, corroborada quando possível por x_4. Dezoito registros de ambiente n
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 18/12 12:43 · sessao 8a94e4cb77c3 · MOTOR-LE-O-TURNO · leitura · origem=Code
-
-RESUMO: achado | proximo: decidir o alcance da fatia e resolver o PRONTO de frota | onde: app/docs/CORTES.md:710
-
-## 1. HE paga que sobe
-
-**A dobra é devida pela lei. A condição literal do PRONTO não fica cumprida.** `app/docs/LEIS.md:117`, `x_2_aval_reduz.txt:1`.
-
-A L-097, lida com suas emendas, determina:
-
-- 30/09 — bloqueio da HE das pontas sem autorização, com vigência desde a competência 09.
-- 25/11 — a saída após o marco conta no trabalhado e no noturno, com HE pendente.
-- 27/11 — “feriado trabalhado e lei, paga direto pelo ciclo, nao entra no filtro de autorizar HE”.
-- 29/11 — consulta vazia de decisões difere de consulta não realizada.
-- 17/12 — a HE pendente acima do limite retém somente o colaborador. `app/docs/LEIS.md:117`.
-
-A L-086 teve sua cláusula de feriado previsto revogada. A dobra segue o ciclo cadastrado, com pagamento simples no 12x36 por padrão e possibilidade de dobra pela CCT. `app/docs/LEIS.md:120`, `app/core/regua_cct.py:477-478`.
-
-**Conferência na main:** o motor já aplica a dobra diretamente quando há par fechado, duração positiva e feriado devido pelo ciclo. O escritor registra HE100 e HE100-feriado. Existe teste com 480 minutos previstos e trabalhados que exige 480 minutos de dobra. Pagamentos concretos de outros colaboradores em produção ficam [nao verificado]. `app/ponto/motor_calculo_v2.py:1037`, `app/ponto/motor_calculo_v2.py:2012`, `app/ponto/motor_calculo_v2.py:3121-3127`, `app/ponto/tests/test_o280_bateria_da_lei.py:1520-1534`.
-
-| Colab | Aumento de HE100 em A e B | Fonte |
-|---|---:|---|
-| col129 | 1.296 min | `x_1_numeros.md:8`, `x_1_numeros.md:12` |
-| col155 | 432 min | `x_1_numeros.md:14`, `x_1_numeros.md:16` |
-| **Total** | **1.728 min** | `x_1_numeros.md:17`, `x_1_numeros.md:19` |
-
-A dobra dispensa autorização pela L-097. Contudo, integra contabilmente a HE100 paga sem decisão, e o aval x_2 não contém exceção para essa rubrica. A LEI-AKITA 9 exige o cumprimento literal da condição. `app/docs/LEIS.md:117`, `app/ponto/motor_calculo_v2.py:2012`, `CLAUDE.md:31-32`, `x_2_aval_reduz.txt:1`.
-
-## 2. Alcance
-
-**Existe lacuna para conciliar o alcance autorizado com a regra de negócio.** O corte TETO-VIRA-AVISO determina a cura pela regra e proíbe restringi-la aos dez casos. O aval posterior reduz expressamente a construção aos 11 pares. A L-123 continua exigindo cura pela classe. `app/docs/CORTES.md:710`, `x_2_aval_reduz.txt:1`, `app/docs/LEIS.md:146`.
-
-Não foi localizado predicado existente que separe os 11 dos três domingos adicionais. `turno_cruza_meia_noite` compara os marcos previstos, enquanto o pareador considera batidas, duração e envelope. Uma distinção adicional pela geometria ou pelo cadastro fica [nao verificado]. `app/escala/servico_jornada.py:104-111`, `app/ponto/turnos.py:1437-1463`.
-
-**A opção A pode atingir o gravado da competência 10 por evento.** A única competência na `GUARDA_COMPETENCIA` é 09/2026. O recálculo genérico escreve nas demais, conforme a L-113 e o corte COMP11-SEM-TRAVA. `app/ponto/services/fechamento.py:39-54`, `app/ponto/services/fechamento.py:773-775`, `app/ponto/services/fechamento.py:1390-1420`, `app/ponto/services/fechamento.py:2255-2267`, `app/docs/LEIS.md:161`, `app/docs/CORTES.md:714`.
-
-A trava da célula protege seu DNA. O mensal continua sujeito ao recálculo. `app/ponto/portas/celula.py:336-345`, `app/ponto/services/fechamento.py:1390-1420`.
-
-## 3. Leis candidatas que não resolvem a questão restante
-
-- L-085 nao responde porque define o dia de pertença da jornada. `app/docs/LEIS.md:119`.
-- L-086 nao responde porque define quando a dobra é devida, sem definir a exceção ao PRONTO de frota. `app/docs/LEIS.md:120`.
-- CORTE-CADERNO-1330-4 nao responde porque trata do cadastro de trabalho em feriado. `app/docs/CORTES.md:649`.
-- RAMO2-LEI-A nao responde porque trata da herança entre pares. `app/docs/CORTES.md:683`.
-- LEI-AKITA 4 nao responde porque manda procurar a lei existente, sem resolver a divergência de alcance. `CLAUDE.md:19-21`.
-- LEI-AKITA 9 nao responde porque delimita o aval, sem fornecer o predicado dos 11 pares. `CLAUDE.md:31-32`.
-- L-123 nao responde porque exige cura pela classe, sem determinar uma classe menor que separe os três domingos adicionais. `app/docs/LEIS.md:146`.
-- L-099 nao responde porque distingue os donos das divergências, sem distinguir esses conjuntos de pares. `app/docs/LEIS.md:124`.
-- L-020 nao responde porque congela os marcos da célula. `app/docs/LEIS.md:71`.
-- L-113 nao responde porque disciplina o recálculo e a preservação do TXT anterior. `app/docs/LEIS.md:160-161`.
-
-## 4. Pergunta de alcance
-
-Qual alcance vale nesta fatia, diante da L-123 e do aval reduzido? `app/docs/LEIS.md:146`, `x_2_aval_reduz.txt:1`.  
-**A:** pela classe, mais três domingos na comp 10, dois colabs, +1.626,6 min trabalhados, +1.755,6 noturnos e +180 de intrajornada. `x_1_numeros.md:18`.  
-**B:** somente os 11 pares, zero de alteração medida na comp 10, três domingos conservados no corte atual e dois colabs atingidos por essa diferença. Predicado de separação [nao verificado]. `x_1_numeros.md:19-22`.  
-Em ambas, +1.728 min de HE100 devida em dois colabs na comp 11. Os dois pares da comp 12 ficaram fora da medição. `x_1_numeros.md:3`, `x_1_numeros.md:17-19`.
-
-**RESPOSTA 1: nao cumprida** — L-097 e L-004. `app/docs/LEIS.md:117`, `app/docs/LEIS.md:62`.
-
-**RESPOSTA 2: lacuna** — L-123, LEI-AKITA 9 e divergência entre o corte anterior e o aval reduzido. `app/docs/LEIS.md:146`, `CLAUDE.md:31-32`, `app/docs/CORTES.md:710`, `x_2_aval_reduz.txt:1`.
-
-## 18/12 12:43 · sessao 006a817c96b6 · - · - · origem=Ronald (tmux)
-
-Inventários concluídos e enviados ao agente principal.
-
-- `bin/disjuntor.py:1-4947` — 220/220 declarações classificadas.
-- `bin/hook_stop_fila1.py:1-1977` — 87/87 declarações classificadas.
-- Inteira, anexo x1 — 12 ambiente, 1 código, 148 superadas/canceladas, 12 indeterminadas. Uma linha do agregado permanece [nao verificado].
-- Volta, anexo x1 — 14 ambiente, 0 código, 6 superadas/canceladas, 94 indeterminadas.
-
-Leitura exclusivamente estática. Nenhum arquivo criado, editado ou apagado.
-
-_4227 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4229 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
