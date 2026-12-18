@@ -10343,6 +10343,13 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 14:03 MOTOR-LE-O-TURNO: decisao tecnica (PARADA 5) pelo contrato da fatia e pelo aval MOTOR-1N-ALCANCE-E-DOBRA-1812-1320: o limite de 26 h e os pos-passes ficam como na main, e o teste suplementar passa a afirmar isso; medido em prod, leitura: 0 de 40165 celulas de trabalho desde 01/09 com previsto acima de 22 h (sonda_23h/saida.txt)
 - 14:03 DESPACHO MOTOR-LE-O-TURNO: volta_n1 e recorte_n1 -> pista | verif_n1 -> Codex, so com os dois verdes
 - 14:09 colhido FERIADO-BOTAO-FAIXA inteira_c2/r.rc (14:06 rc=2): mutantes todos mortos, suite recusada pelo motivo escrito `pre-pouso`; relancada em inteira_c2b com `pouso`
+- 14:27 UI-SETAS-CLASSE: item 2 do Fernando e defeito nosso; o atalho manda empresa e competencia e a Folha as ignora (folha/views.py:87-100 e :458-475, conferido). Dona: esta obra. DESPACHO UI-SETAS-CLASSE: cura -> Codex construtor, atras da conferencia do aval
+- 14:26 colhido UI-SETAS-CLASSE fernando_item2/r.rc (14:25 rc=0)
+- 14:26 O317: sonda segunda_lavra na fila da sombra, atras da medida da INTERVALO
+- 14:26 colhido O317 contrato_redesenho/r.rc (14:25 rc=0): bloqueia 2, sem construtor ate medir colabs e minutos por competencia (LACO-MEDE-IMPACTO-1712-1530)
+- 14:24 O317: roteiro da medida guardado para a candidata redesenhada; nenhum numero medido ainda [nao verificado]
+- 14:24 colhido O317 medida_laco_f5/r.rc (14:23 rc=0)
+- 14:24 O122-ETAPA-2 FECHADA: item 1 do Fernando e o comportamento pedido (PROMPTS.md:1524 "escala com 0 apagada, toggle so em uso"; teste test_o122_etapa2_filtro_em_tipos.py:314 exige o mesmo; conferido pela sessao). Pouso 6bf90aa02
 - 14:23 colhido O122-ETAPA-2 fernando_item1/r.rc (14:22 rc=0): leitura verde, conferencia do contrato pela sessao em curso
 - 14:23 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_f1/r.rc (14:21 rc=2): recusado antes de abrir, faltava a conferencia do aval; conferencia no Codex e o construtor abre sozinho se ela sair verde
 - 14:23 colhido MOTOR-LE-O-TURNO red_n1b/r.rc (14:19 rc=0): RED vermelho pelo motivo certo, 40 falhas e 5 erros (turno que a main parte em dois e campo que so a cura publica)
