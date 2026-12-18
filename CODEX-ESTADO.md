@@ -1,7 +1,152 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 23:17** · publicado em **17/12/2026 23:18** (UTC-3)
+> Ultima resposta processada: **17/12/2026 23:21** · publicado em **17/12/2026 23:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 23:21 · sessao f41fa95cf4b2 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED e suite larga | onde: chamados/tests/test_selo_f3_celula_soberana.py:128
+
+**K9 entregue.** O selo exige a guarda `if esta_desligado(disputa.colaborador):` no código sem comentários. A segunda asserção foi preservada. [Teste:128](/home/ronald/wt-codex-desligado-porta-do-chamado-231804/app/chamados/tests/test_selo_f3_celula_soberana.py:128) [nao verificado]
+
+- Selo corrigido passou. [nao verificado]
+- `k9_m_sem_guarda_desligado` morreu na primeira asserção.
+- **13 testes passaram** nas verificações locais, detalhadas no [r.md:30](/home/ronald/wt-codex-desligado-porta-do-chamado-231804/app/r.md:30). [nao verificado]
+
+O [r.md](/home/ronald/wt-codex-desligado-porta-do-chamado-231804/app/r.md) contém o diff do mutante, o censo dos demais selos e os resultados.
+
+Suite Django integral k9 [nao verificado]. [nao verificado]
+
+## 17/12 23:20 · sessao 599f0f0cc1f5 · - · - · origem=Ronald (tmux)
+
+RESUMO: achado | proximo: medida v4 com identificação do bloqueador SQL | onde: app/folha/export.py:612
+
+**Limite da leitura:** o x_2 recebido termina no início de `caminho_fonte`. A implementação dos cronômetros e os anexos x_3 e x_4 estão [nao verificado]. As linhas de x_1 abaixo são numeradas relativamente ao conteúdo colado, começando por `100 objects imported`.
+
+## 1. O que `trava_empresa` mede
+
+A trava de produção está em `travar_entrega`. Ela executa um `select_for_update(no_key=True)` sobre a linha da Empresa, dentro da transação do chamador. A função termina após registrar a aquisição na conexão. (`app/folha/export.py:599-627`)
+
+Os próprios números da v3 localizam o custo:
+
+| Batida ID | Fase trava | SQL de aquisição | Posse até rollback |
+|---|---:|---:|---:|
+| 183841 | 97,220 s | 97,219 s | 0,825 s |
+| 183827 | 94,990 s | 94,989 s | 1,114 s |
+| 184093 | 71,745 s | 71,744 s | 1,925 s |
+| 184135 | 68,068 s | 68,067 s | 1,121 s |
+
+Fonte: `x_1_saida_c3.md:48-49,67,70`.
+
+Na soma, **99,985% do tempo atribuído à fase trava corresponde ao tempo declarado de aquisição SQL**. A interpretação de que os 97 segundos correspondem ao trabalho posterior dentro da seção travada é incompatível com esses números e com o corpo de `travar_entrega`. (`x_1_saida_c3.md:74-75`, `app/folha/export.py:611-618`)
+
+### Quem provocou a espera?
+
+| Hipótese | Veredito |
+|---|---|
+| Trabalho do mensal contado como aquisição | Descartado pelo corpo da função. `app/folha/export.py:599-618` |
+| Concorrência com produção | Banco da sombra configurado em servidor próprio. `app/config/settings/sombra.py:47-51` |
+| Cron normal da sombra | `--bloco`, `--refazer` e `--rodar` disputam o mesmo flock. `bin/sombra.sh:573,586,622`, `bin/sombra_trava.sh:28` |
+| Preparo ou transação anterior | O JSON registra rollback confirmado e nenhuma Empresa previamente travada no preparo. `x_1_saida_c3.md:49,70` |
+| Outra conexão, outro bloqueador ou latência de execução SQL | [nao verificado] |
+
+**O tempo do `SELECT FOR UPDATE` está localizado. A natureza da espera e o processo bloqueador permanecem [nao verificado].** O cronômetro exato do roteiro também está [nao verificado].
+
+## 2. Validade da v3
+
+A v3 vale como decomposição do caminho exercitado na sombra, com as seguintes limitações.
+
+| Fase | Segundos | Queries |
+|---|---:|---:|
+| Trava Empresa | 452,83 | 136 |
+| Mensal | 47,05 | 14.007 |
+| Cartório | 30,51 | 7.451 |
+| DiaPago | 0,86 | 590 |
+| Demais | 34,12 | 23.256 |
+
+Fonte: `x_1_saida_c3.md:74-75`.
+
+**O que vale**
+
+- A porta real agenda um mensal serializado pelos dias afetados. O mensal resolve a competência e chama `recalcular_fechamento_mes`. (`app/ponto/registro_batida.py:221-230,254-262`, `app/ponto/services/fechamento.py:2178-2216`)
+- Foram observadas 68 execuções mensais, uma por batida, todas em dezembro, sem repetição. A hipótese de multiplicação de competências perdeu sustentação nesta amostra. (`x_1_saida_c3.md:75`)
+- A prova de drenagem confirma quatro callbacks executados e a recomposição das tuplas após savepoint. (`x_1_saida_c3.md:3`)
+
+**Limitações do instrumento**
+
+- O estacionamento retratado reconstrói uma situação posterior ao fato. A fotografia anterior exata continua [nao verificado]. (`x_1_saida_c3.md:5-73`)
+- A transação externa com drenagem manual prolonga a posse da Empresa até o rollback. No caminho normal, o cartório abre seu contexto transacional e o mensal abre outro. A duração e a quantidade efetiva de aquisições em produção permanecem [nao verificado]. (`app/ponto/services/cartorio.py:1064-1068,2479-2494`, `app/ponto/services/fechamento.py:2254-2263`)
+- Apenas 3 das 70 lentas anteriores foram recuperadas. As outras 65 medidas são controles sistemáticos cuja rapidez anterior está [nao verificado]. Foram cobertas 68 de 931 batidas, 7,3% do universo. (`x_1_saida_c3.md:4,8,79`)
+- O `melhor_filtro` tem TP=0, FP=1, FN=10 e TN=57. Recupera zero lentas e produz um falso positivo. Não serve para selecionar a cura. (`x_1_saida_c3.md:78`)
+
+A atribuição dos 80% ao custo da trava **em produção** permanece [nao verificado].
+
+## 3. As 18 recusas do oráculo
+
+A recusa é de **procedência de `horas_trabalhadas`**. `lavrar` exige um dono declarado para cada campo do dia antes de persistir as rubricas. (`app/ponto/services/dia_pago.py:50-76,344-353`)
+
+O mensal lavra primeiro a versão motor. A versão oráculo roda em savepoint próprio, e a `RecusaDeProcedencia` é capturada, contabilizada e registrada. (`app/ponto/services/fechamento.py:1424-1476,1489-1525`)
+
+As 18 batidas tiveram porta bem-sucedida e mensal processado, com recusa da lavratura aditiva. (`x_1_saida_c3.md:5-73`)
+
+Reagrupando os registros individuais:
+
+| Estado | Batidas | Total | Trava | Mensal |
+|---|---:|---:|---:|---:|
+| `ok` | 50 | 345,14 s | 270,45 s | 33,21 s |
+| `recusa_oraculo` | 18 | 220,22 s | 182,38 s | 13,84 s |
+
+Fonte: cálculo sobre `x_1_saida_c3.md:5-73`.
+
+As recusas alteram a quantidade de trabalho concluído pelo oráculo e, portanto, enviesam a comparação do mensal completo. Mesmo considerando somente as 50 `ok`, a trava responde por **78,4% do tempo observado**. A causa específica da ausência de procedência nesses dias permanece [nao verificado].
+
+## 4. Fonte do custo e próximo passo
+
+Há três sítios comprovados.
+
+- **Trava:** aquisição SQL da Empresa, responsável pela cauda extrema da v3. (`app/folha/export.py:612-613`, `x_1_saida_c3.md:75`)
+- **Mensal:** recalcula uma competência inteira do colaborador por batida, incluindo leitura das batidas, apuração e lavraturas. Foram 47,05 s, aproximadamente 0,69 s por batida. (`app/ponto/services/fechamento.py:833-850,965-968,2195-2196`, `x_1_saida_c3.md:75`)
+- **Cartório:** julgamento síncrono no `post_save` da batida. Grade prevista e dias encerrados respondem juntos por 71,4% do tempo exclusivo dessa fase. (`app/ponto/signals.py:112-114,167-171`, `app/ponto/services/cartorio.py:1326-1330,1370`, `x_1_saida_c3.md:75`)
+
+Descontada a fase de aquisição, sobram 112,53 s observados. O mensal representa 41,8% desse saldo e o cartório 27,1%. A distribuição correspondente em produção está [nao verificado]. (`x_1_saida_c3.md:75`)
+
+### Próxima medida — v4
+
+- Registrar PID da conexão, `pg_blocking_pids`, `wait_event_type` e `wait_event` durante cada aquisição lenta. Sítio: `app/folha/export.py:612`.
+- Reproduzir os limites reais das transações e separar aquisição, posse, commit e callback. Sítios: `app/ponto/services/cartorio.py:1064-1068`, `app/ponto/services/fechamento.py:2254-2263`.
+- Recuperar o estrato das 70 lentas e usar fotografia anterior verificável. (`x_1_saida_c3.md:4,79`)
+- Publicar agregados por estado, fase e empresa, com percentis e recusas discriminadas. (`x_1_saida_c3.md:74-78`)
+
+### ENTRADA-DE-OBRA
+
+| Pergunta | Parecer |
+|---|---|
+| **Já faz?** | Calcula e deduplica por competência. O mensal continua na pilha síncrona do `on_commit`. `app/ponto/services/fechamento.py:2178-2216` |
+| **Quanto afeta?** | Universo de 355 colaboradores em um dia, com 68 batidas medidas de 65 colaboradores distintos e 10 lentas na reprodução. Alcance em produção [nao verificado]. `x_1_saida_c3.md:4-75` |
+| **Cabe na origem?** | O desacoplamento cabe na porta do evento mensal. O problema é estrutural, de execução e serialização. `app/ponto/registro_batida.py:254-262`, `CLAUDE.md:233-238` |
+
+**Cura candidata:** Transactional Outbox (`O-OUTBOX`), já prevista especificamente para esta obra no `app/docs/BACKLOG.md:819` e no `app/docs/GLOSSARIO.md:17`.
+
+Existe infraestrutura reaproveitável, inclusive um pedido de recálculo persistente para regeneração e sua execução pelo consumidor. (`app/escala/models.py:2008-2009`, `app/chamados/reconciliador.py:1635-1660`)
+
+A cura deve passar pelo contrato de entrada do padrão, com custo antes/depois e prova de vazão. (`app/docs/PLANO-PADROES.md:15-22`)
+
+**Decisão: medir novamente antes de abrir construtor.** O mensal inline é comprovado, mas ainda falta identificar quem ou o que consome os segundos da aquisição SQL. (`app/folha/export.py:612`, `x_1_saida_c3.md:75`)
+
+## 17/12 23:20 · sessao e3565db52940 · UI-SETAS-CLASSE · construtor · origem=Code
+
+**s11 entregue.** O [novo teste](folha/tests/test_volta_do_fechamento.py:275) percorre ambas as setas sem empresa selecionada e confere a volta ao Retrato com os filtros originais.
+
+| Mutante | RED esperado |
+|---|---|
+| [s11_m_seta_ant.diff](s11_m_seta_ant.diff:7) | Seta anterior, 08/2025 |
+| [s11_m_seta_prox.diff](s11_m_seta_prox.diff:7) | Seta próxima, 10/2025 |
+
+Ambos devem falhar na asserção `len(hrefs) == 1`, pela ausência do link `Voltar`. `app/folha/tests/test_volta_do_fechamento.py:89`.
+
+O [r.md](r.md:1) contém a justificativa dos REDs e registra os dois itens mantidos na fila.
+
+Sintaxe e diffs conferidos. Suíte e execução dos mutantes **[nao verificado]**, pendentes de certificação pelo Code. [nao verificado]
 
 ## 17/12 23:17 · sessao 90b11c9bbd6c · UI-SETAS-CLASSE · verificador · origem=Code
 
@@ -1566,912 +1711,4 @@ Juízes novos = 0. Derivação nova de retenção = 0. O dono cadastral ocupa ca
 
 **Despacho:** liberar para a bateria de mutantes conforme MUTANTE-SO-NO-FIM-1712-1745, antes do opus final. Resultado dessa bateria [nao verificado]. `app/docs/CORTES.md:706`
 
-## 17/12 22:26 · sessao 5aa8a932184f · MOTOR-LE-O-TURNO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 2 | proximo: corrigir o dia do aviso e completar a certificação dos REDs | onde: app/ponto/turnos.py:1473
-
-## BLOQUEIOS
-
-### B1 — O aviso pode utilizar o cadastro do dia errado
-
-O fecho em fluxo consulta os marcos pela data civil da entrada. Os pós-passes O68b e O95 consultam pelo `data_turno`. O leitor do carimbo publica o dia atribuído pelo juiz, mesmo quando os marcos pertencem a outro dia. `app/ponto/turnos.py:1062`, `:1158`, `:1473`, `:205`.
-
-Contraexemplo derivado pela regra:
-
-| Insumo | Valor |
-|---|---|
-| Cadastro D | 21:30–05:42 |
-| Cadastro D+1 | 04:00–06:00 |
-| Batidas em D+1 | 00:00–08:00 |
-| Dia atribuído pelo juiz | D |
-| Duração registrada | 480 min |
-| Teto correto de D | 732 min |
-| Teto consultado no fecho | 360 min |
-
-O juiz atribui o turno à véspera porque a saída cabe até 09:42. A candidata publica um C9 de 480 contra 360 minutos no dia D, embora o teto desse dia seja 732. `app/ponto/turnos.py:85`, `:225`, `:290`, `:1473`.
-
-Na base, o corte inicial separaria as pontas, mas a O68b poderia fechá-las pelo teto correto de D. O leitor antigo então excluiria o par da lavra. A mudança introduz uma possibilidade de aviso indevido. `x_1_diff.patch:1`, `app/ponto/turnos.py:1062`.
-
-**Falta um RED para essa divergência entre dia civil e dia do turno.** Execução do contraexemplo [nao verificado].
-
-### B2 — A ajuda do comando descreve a regra revogada
-
-`lavrar_teto_do_dia` continua anunciando pares separados pelo teto e nomeando o leitor removido. Sua execução já chama a lavra nova. O comentário do cron também descreve a separação antiga. `app/ponto/management/commands/lavrar_teto_do_dia.py:2`, `:7`, `:20`, `:27`, `app/config/crons.py:557`.
-
-### B3 — A fixture perdeu a cobertura financeira do Comercial
-
-A troca para `TIPO_BASE_TURNO_PARTIDO` resolve a validação do cadastro, que proíbe Comercial atravessando meia-noite. Entretanto, sem intervalo separando blocos, o motor escolhido para essa fixture noturna é `Motor12x36ComEscala`. `app/ponto/tests/test_teto_vira_aviso.py:128`, `app/escala/models.py:370`, `app/escala/servico_jornada.py:153`, `app/ponto/motor_calculo_v2.py:3989`.
-
-Os dez domingos continuam exercitando o teto do pareador comum. A certificação financeira pelo `MotorComercial` ficou descoberta nessa fixture. O A6b cobre Comercial diurno com janela desligada. `app/ponto/turnos.py:1938`, `app/ponto/tests/test_o280_bateria_da_lei.py:2264`.
-
-O tipo-base efetivamente gravado nos colaboradores da HJ026 [nao verificado]. Para certificar o Comercial exigido na pergunta 7, falta representar o cadastro legado correspondente.
-
-### B4 — O RED informado não certifica a causa das falhas
-
-O dado informa candidata verde com 9.875 testes. Entretanto, a rodada sem cura contém quatro erros de carregamento de módulos e um erro no A6. A remoção da cura também remove símbolos que os testes novos importam. `x_9_red.txt:1`, `:2`, `:3`, `app/ponto/tests/test_teto_vira_aviso.py:9`, `app/ponto/tests/test_o280_bateria_da_lei.py:2250`.
-
-A geometria esperada pode ser conferida estaticamente. A mordida individual exige mutantes que conservem a interface nova e restaurem apenas o comportamento defeituoso. A execução dessa lista permanece [nao verificado].
-
-## 1. Os três fechos
-
-| Caminho | Resultado da conferência |
-|---|---|
-| Fluxo E→S | Corta acima de 26 h. Carimba o excesso após as guardas de pausa deslocada e degeneração. `app/ponto/turnos.py:1434`, `:1469`, `:1476` |
-| O68b, inclusive L-115 posicional | Aceita acima do teto declarado, respeitando a próxima entrada. Conserva o limite sem marcos e uma exceção para candidatas recusadas na absorção. `app/ponto/turnos.py:1044`, `:1072` |
-| O95 | Aceita acima do teto declarado quando existe fato posterior à pausa. Conserva o limite sem marcos. `app/ponto/turnos.py:1151`, `:1165` |
-| Fecho por segmento de vínculo | Chama o mesmo pareador sobre cópias e filtra pelo dia do turno. `app/ponto/turnos.py:1929`, `:1938` |
-
-**O teto diário ainda participa de um veto em O68b**, quando a candidata foi previamente recusada pela absorção. Essa exceção conserva o comportamento anterior dessa classe, expressamente preservada pelo brief. `app/ponto/turnos.py:1362`, `:1071`, `x_4_brief.md:1`.
-
-O limite superior comum é `dur_s > 26 * 3600`. Assim, 1.560 minutos passam pela guarda e 1.561 são recusados nos três fechos, sujeitos às demais condições de aceitação. `app/ponto/turnos.py:377`, `:380`, `:1072`, `:1165`, `:1434`.
-
-A igualdade nas três portas individualmente ainda carece de prova executada. Os controles novos cobrem o fluxo sem marcos e o cadastro de 23 horas. `app/ponto/tests/test_teto_vira_aviso.py:39`, `:49`.
-
-## 2. Leitores e efeitos
-
-| Leitor | O que lê | Antes | Depois |
-|---|---|---|---|
-| Lavra C9 | Carimbo do pareador | Aberto + saída órfã | Par fechado acima do teto. `app/ponto/services/teto_na_lista.py:56` |
-| Cadastro x Realidade | Snapshot, dia e dono | Par separado | Excesso para conferência, com significado histórico preservado. `app/escala/services/cadastro_realidade.py:427` |
-| Espelho | Turnos, grade, ata, resultado e DiaPago | Entrada potencialmente ausente | Pode recuperar a entrada e apresentar as duas pontas. `app/ponto/services/espelho.py:462`, `:632`, `:746`, `:784` |
-| Gestão de HE | Pontas do espelho e decisão vigente | Pendência incompleta quando faltava a borda | Pendência pelos minutos das duas pontas. `app/ponto/services/he_pendente_lavrado.py:96`, `app/ponto/services/gestao_he.py:295` |
-| Motor | Geometria do par e cadastro da janela | Turno aberto ou órfão | Período fechado submetido às regras vigentes de apuração. `app/ponto/motor_calculo_v2.py:551`, `:1950`, `:3053` |
-| Vigia do fio | Dia e dono da lista | Divergência do par separado | Dia e dono do aviso lavrado. `app/chamados/services/vigia_fio.py:197` |
-
-Nenhum desses leitores converte diretamente `_excesso_do_teto` em HE, desconto ou falta. O único consumidor de produção do carimbo novo encontrado é o leitor de C9. A geometria alterada, por sua vez, chega ao cálculo financeiro existente. `app/ponto/turnos.py:186`, `app/ponto/services/teto_na_lista.py:56`, `app/ponto/motor_calculo_v2.py:1830`, `:1945`.
-
-## 3. Escritores e leitores dos campos alterados
-
-| Campo | Quem escreve | Quem lê |
-|---|---|---|
-| `timestamp`, `tipo`, identidade da batida | Registro de batida e modelo | Pareador, atribuição de papel e leitor do carimbo. `app/ponto/registro_batida.py:223`, `app/ponto/models.py:28`, `app/ponto/turnos.py:190`, `:1392` |
-| `marcos_por_dia`, `hi`, `hf` | Provedor do DNA | Teto e fechos. `app/escala/utils.py:85`, `app/ponto/turnos.py:73`, `:1938` |
-| `papel_por_minuto` | Leitor da ata | Pareador e saída posicional. `app/ponto/turnos.py:1542`, `:974`, `:1291` |
-| `entrada`, `saida`, `batidas`, `aberto`, `cross_meianoite`, `data_turno` | `_mk` e pós-passes | Motor, grade, espelho e C9. `app/ponto/turnos.py:306`, `:1077`, `:1170`, `:1938` |
-| `separadas_na_absorcao` | Ramo de absorção, por identidade das instâncias | Exclusivamente O68b. `app/ponto/turnos.py:1211`, `:1362`, `:1071` |
-| `_excesso_do_teto` | `_declara_excesso_do_teto`, chamado pelos três fechos | `pares_acima_do_teto`. `app/ponto/turnos.py:172`, `:196`, `:1076`, `:1169`, `:1476` |
-| `teto_min`, `vao_min` | Leitor do carimbo, convertendo segundos em minutos | Lavra e detalhe C9. `app/ponto/turnos.py:205`, `app/ponto/services/teto_na_lista.py:70`, `app/escala/services/cadastro_realidade.py:439` |
-| `colab`, `empresa`, `data`, `competencia`, `entrada`, `saida`, `hi`, `hf`, `ec`, `template_id`, `dono` | `medir`, com vínculo do dia e dono do E6 | Agregação, lista C9 e respectivas ações. `app/ponto/services/teto_na_lista.py:65`, `:83`, `app/escala/services/cadastro_realidade.py:434`, `:1094` |
-| `pares_fechados`, `rotulo`, `onde_olha`, `itens`, totais e erros | `medir` | Lavra, comando e lista. Outros consumidores dos metadados [nao verificado]. `app/ponto/services/teto_na_lista.py:85`, `:96`, `app/ponto/management/commands/lavrar_teto_do_dia.py:28`, `app/escala/services/cadastro_realidade.py:431` |
-| `chave`, `escopo`, `escopo_id`, `data_ref`, `data_ini`, `numerador`, `denominador`, `valor`, `detalhe` | `lavrar` | `ultimo_lavrado`, pela chave histórica e ordenação do snapshot. `app/ponto/services/teto_na_lista.py:96`, `:106` |
-| `codigo`, `ec_do_dia`, `template_do_dia`, `dono_do_dia`, `detalhe` da assinatura | `_teto_do_dia` | Lista, ação por dono e vigia. `app/escala/services/cadastro_realidade.py:434`, `:1090`, `:1290` |
-
-O carimbo conserva duração e teto em segundos, fazendo uma única conversão para minutos na publicação. A inconsistência encontrada está na associação dos marcos ao dia, descrita em B1. `app/ponto/turnos.py:183`, `:205`.
-
-## 4. Snapshot histórico e competências
-
-- **Snapshot antigo.** A chave `par_separado_pelo_teto` permanece. Ausência do marcador `pares_fechados` produz o texto «par separado na apuração da época». O teste cobre a leitura sem marcador e sem dono. `app/ponto/services/teto_na_lista.py:13`, `:106`, `app/escala/services/cadastro_realidade.py:431`, `app/ponto/tests/test_col129_teto_vira_lista.py:140`.
-- **09 guardada.** A guarda continua cadastrada exclusivamente para 09/2026, condicionada à entrega da empresa, com veto no escritor financeiro. A integridade efetiva dos valores gravados e do TXT [nao verificado]. `app/ponto/services/fechamento.py:39`, `:747`, `:769`, `:1085`.
-- **10, 11 e 12.** A geometria nova independe da competência. O recálculo por evento permanece sujeito à L-113 e à guarda preexistente. Isso atende à emenda COMP11-SEM-TRAVA. `app/ponto/turnos.py:1434`, `app/ponto/services/fechamento.py:2145`, `app/docs/LEIS.md:161`.
-
-A lista financeira nominal ao DP, exigida antes do pouso, permanece [nao verificado]. [nao verificado]
-
-## 5. Delta t3 e feriado
-
-**A expectativa de 432 minutos está correta pela regra e pelo cadastro da fixture.** A L-086 emendada determina a dobra conforme o ciclo. O ciclo cadastrado é 6x1, com trabalho em feriado, jornada 21:30–05:42 e ausência de pausa batida. `app/docs/LEIS.md:120`, `app/ponto/tests/test_teto_vira_aviso.py:128`, `:139`, `:153`.
-
-A conta é:
-
-| Componente | Minutos |
-|---|---:|
-| Vão real | 780 |
-| Antecipação pendente | 240 |
-| Prorrogação pendente | 48 |
-| Base da HE | 492 |
-| Intrajornada suprimida indenizada | −60 |
-| **Dobra prevista** | **432** |
-
-A janela existente limita a base da HE aos marcos, preservando a cauda noturna no trabalhado. O escritor da dobra desconta o suprimido da base. `app/ponto/motor_calculo_v2.py:1945`, `:1994`, `:2011`, `:3057`, `:3076`.
-
-A asserção t3 cobra `(432, 0, 432, 432)` nas quatro rubricas de extra. A decomposição específica da intrajornada e da base da HE poderia receber asserções próprias. `app/ponto/tests/test_teto_vira_aviso.py:219`.
-
-### A lavra pelo cartório esvazia o RED do teto?
-
-**Não.** O cartório monta a grade que consome o turno do juiz e grava as lâmpadas. A ata realimentará o pareador com os papéis das batidas. Mesmo quando a ata declara E e S, o fecho em fluxo continua sujeito à guarda de duração. `app/ponto/services/cartorio.py:1370`, `app/escala/utils.py:2084`, `app/ponto/turnos.py:1542`, `:1434`.
-
-A fixture exige diretamente o par fechado e o C9 com teto 732 e vão real. Portanto, restaurar o corte diário deve derrubar essas asserções independentemente de a ata conseguir alimentar o cálculo financeiro. `app/ponto/tests/test_teto_vira_aviso.py:188`, `:194`. Execução desse mutante [nao verificado].
-
-## 6. Selos e mutantes
-
-| Teste novo ou invertido | Mordida esperada pela leitura estática | [nao verificado]
-|---|---|
-| Col129 A e col638 E | Fecho acima do teto, com aviso. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:36`, `:69` |
-| F, cópias por PK | Uma única publicação do par. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:84` |
-| Col879 | Par de 1.287 min com papel válido explicitamente fornecido. `app/ponto/tests/test_h_portao_teto_do_dia.py:23` |
-| A6 | Par de 1.020 min, aviso sobre 960 e trabalhado preservado. `app/ponto/tests/test_o280_bateria_da_lei.py:2248` |
-| A6b e v3 | Conservação da expectativa financeira com janela desligada. `app/ponto/tests/test_o280_bateria_da_lei.py:2264`, `:3854` |
-| L-115 | Candidata posicional de 752 min fecha acima de 720. `app/ponto/tests/test_saida_pela_posicao_entre_turnos.py:249` |
-| Pausa deslocada | Somente a saída definitiva recebe o carimbo. `app/ponto/tests/test_teto_vira_aviso.py:81` |
-| O95 | A candidata entra como pausa, há fato posterior e o fecho supera o teto. `app/ponto/tests/test_teto_vira_aviso.py:93` |
-| 23 h previstas | 26 h + 1 min é recusado apesar do teto diário maior. `app/ponto/tests/test_teto_vira_aviso.py:49` |
-| Lista C9, dono e correção cadastral | Publicação, ação pelo dono e retirada do aviso após correção. `app/ponto/tests/test_col129_teto_vira_lista.py:71`, `:212`, `:250` |
-| Domingos e feriado | Par, C9, entrada do espelho, pendência e rubricas. `app/ponto/tests/test_teto_vira_aviso.py:224`, `:227` |
-
-Os controles de degeneração, L-084, nova entrada, 39 horas, absorção e plantão com pausa conservam suas expectativas geométricas. A inclusão de uma terceira batida nos testes de dono BATIDA preserva um furo real para o juiz existente. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:50`, `:96`, `app/ponto/tests/test_o68b_fecha_aberto_com_saida_seguinte.py:133`, `app/ponto/tests/test_teto_vira_aviso.py:57`, `:67`, `app/ponto/tests/test_col129_teto_vira_lista.py:212`.
-
-Além da lista prevista no brief, faltam estes mutantes ou contraexemplos:
-
-- Selecionar os marcos pela data civil quando o par pertence à véspera, conforme B1. `app/ponto/turnos.py:1473`.
-- Retirar a limpeza de `_excesso_do_teto` e reaproveitar as mesmas instâncias com cadastro corrigido. `app/ponto/turnos.py:1294`.
-- Retirar isoladamente o limite de 26 h da O95, com candidata interna e fato posterior. `app/ponto/turnos.py:1165`.
-- Exercitar o Comercial legado nas três portas com janela ativa. `app/ponto/motor_calculo_v2.py:3484`, `:3898`.
-
-A execução individual permanece [nao verificado].
-
-## 7. Vazamento do relógio
-
-A correção com `enterClassContext` registra a limpeza mesmo quando o setup da classe falha. `app/ponto/tests/test_teto_vira_aviso.py:107`.
-
-A hipótese do vazamento é compatível com as duas falhas anteriores:
-
-- `regen_previsto_exato:321` compara hashes cuja representação depende de `repr`, sensível à representação dos datetimes. `app/ponto/management/commands/lavrar_dias_pagos.py:79`.
-- `o140:123` exige avanço de `lavrado_em`. Um relógio congelado pode deixar os dois carimbos iguais. `app/ponto/tests/test_o140_apurar_furo_da_exportada.py:123`, `app/ponto/services/dia_pago.py:708`.
-
-A causalidade efetiva das duas falhas [nao verificado]. O relato t2 informa reprodução isolada do hash, mas não execução integrada conclusiva do O140.
-
-## FILA
-
-1. **Substituição de geometria pela ata no motor.** O caminho preexistente pode inserir o período reconhecido pela ata sem consultar o novo limite comum. A prova integrada para uma ata com par acima de 26 h permanece [nao verificado]. `app/ponto/motor_calculo_v2.py:678`, `:717`, `:736`.
-2. **HE fora da vigência da janela.** O cálculo existente pode admitir as pontas cruas quando a janela não se aplica. O C9 é informativo. A incidência financeira disso na frota permanece [nao verificado]. `app/ponto/motor_calculo_v2.py:1830`, `:1927`.
-
-O laudo foi feito por leitura estática da cópia e dos anexos. A confirmação independente do hash Git, a execução dos mutantes e os valores de produção permanecem [nao verificado].
-
-## 17/12 22:25 · sessao 86c0d95a5d74 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | proximo: executar prova do savepoint e medir com a drenagem corrigida | onde: app/ponto/services/fechamento.py:1476
-
-### 1. Hipótese
-
-O requirements fixa **Django 5.2.14**. A implementação instalada de `django/db/backends/base/base.py` estava indisponível na cópia. A tentativa de leitura pelo Docker encontrou uma restrição de acesso e a solicitação de execução externa foi rejeitada. A recomposição das tuplas permanece [nao verificado]. (`app/requirements.txt:13`)
-
-A hipótese continua prioritária. O mensal executa a lavratura do oráculo dentro de um savepoint e captura suas exceções. O instrumento anterior conserva as entradas executadas na fila, permitindo que uma eventual reconstrução das tuplas provoque novas execuções da mesma função. (`app/ponto/services/fechamento.py:1476-1519`, `x_1_roteiro_c1.md`, função `executar_mensais`, linha [nao verificado])
-
-O roteiro abaixo inclui uma prova executável desse mecanismo e imprime o arquivo e as linhas da implementação efetivamente instalada na sombra.
-
-### 2. Recorte
-
-Em 16/12 foram observados 1.143 POSTs, conforme o anexo. Aplicando o p50 de 1,24 s, uma passagem por 1.143 batidas demandaria aproximadamente **1.417 segundos**. Duas passagens demandariam 2.835 segundos. O número efetivo de batidas persistidas e o custo corrigido permanecem [nao verificado]. (`x_3_sonda_c1.md:7-29`, `x_1_fases.tsv:4-426`)
-
-O roteiro calcula o universo na sombra e adota:
-
-- Duas modalidades se a estimativa couber no orçamento.
-- Uma passagem integral por `registrar` se couber. Nesse caso, **k=1**.
-- Caso contrário, todas as batidas dos colaboradores lentos identificáveis e uma amostra sistemática do complemento, ordenado por `criado_em, pk`, com `k` calculado e publicado. [nao verificado]
-
-**Limitação do dado recebido:** das 37 batidas lentas, somente três IDs estão disponíveis no texto. A identificação integral dos 28 colaboradores lentos e das batidas rápidas do x_2 permanece [nao verificado]. O roteiro declara essa limitação caso precise recorrer à amostragem. (`x_1_fases.tsv:283,287,408`)
-
-### 3. Roteiro completo
-
-Compatível por leitura com a porta `--rodar`. Executabilidade na sombra [nao verificado]. (`bin/sombra.sh:618-628`)
-
-```python
-# PILHA-DA-BATIDA-RECALCULO-INLINE
-# Segunda medida: drenagem destrutiva dos callbacks.
-# Somente sombra. Cada batida termina em rollback.
-# Executabilidade anterior ao ensaio: [nao verificado].
-
-import io
-import os
-import sys
-import json
-import math
-import signal
-import inspect
-import logging
-import django
-
-from collections import Counter, defaultdict
-from contextlib import (
-    contextmanager, ExitStack, redirect_stdout, redirect_stderr,
-)
-from datetime import date, datetime, time, timedelta
-from functools import wraps, lru_cache
-from time import perf_counter
-from unittest.mock import patch
-from zoneinfo import ZoneInfo
-
-INICIO = perf_counter()
-TETO = 1500
-ATE_MEDIR = INICIO + 1470
-
-from django.conf import settings
-from django.db import connection, transaction
-from django.db.models.signals import post_save
-
-from colaboradores.models import Colaborador
-from ponto.models import Batida, FechamentoMensal
-from escala.models import CelulaDia, EventoCelula
-from chamados.models import ChamadoColaborador, PerguntaDisputa
-
-from ponto import registro_batida as registro, turnos
-from ponto.services import fechamento, dia_pago, cartorio
-from ponto.services.efeito_mensal import EfeitoMensalDeUmDia
-from ponto.portas import celula
-from ponto.janelas import janela_fechamento
-from ponto.management.commands.detectar_ausencias import Command
-from folha import export
-from chamados.services import disputa_emissao
-from chamados.services.trava_do_colaborador import _TravaDoColaborador
-from chamados import push_utils, fcm_utils [nao verificado]
-
-DIA = date(2026, 12, 16)
-FUSO = ZoneInfo("America/Sao_Paulo")
-P50_X2 = 1.24
-LIMIAR_S = 5.0
-NV = "[nao verificado]"
-
-# IDs efetivamente presentes no anexo x_2.
-# x_1_fases.tsv:283,287,408
-BATIDAS_LENTAS_X2 = {183393, 183395, 183456}
-
-# Pode receber a lista integral se disponibilizada posteriormente.
-COLABS_LENTOS_X2 = set()
-
-FASES = (
-    "trava_empresa", "mensal", "dia_pago", "cartorio_celula",
-    "emissao", "push_mock", "resto", [nao verificado]
-)
-
-SENTINELAS = (export._TravaDaEntrega, _TravaDoColaborador)
-SAIDA = sys.stdout
-ATUAL = None
-EMPRESAS = {}
-
-
-class Prazo(BaseException):
-    pass
-
-
-def expirar(*args):
-    raise Prazo()
-
-
-def conferir_prazo():
-    if perf_counter() >= ATE_MEDIR:
-        raise Prazo()
-
-
-def emitir(tipo, **dados):
-    print(json.dumps(
-        {"registro": tipo, **dados},
-        ensure_ascii=True,
-        default=str,
-    ), file=SAIDA, flush=True)
-
-
-class Descarte(io.TextIOBase):
-    def write(self, texto):
-        return len(texto)
-
-
-def exigir_sombra():
-    # app/config/settings/sombra.py:47-65
-    assert os.environ.get("DJANGO_SETTINGS_MODULE") == "config.settings.sombra"
-    assert settings.HASNER_SOMBRA
-    assert settings.BANCO_DE_ENSAIO
-    assert connection.settings_dict["NAME"] == "sombra"
-    assert connection.settings_dict["HOST"] == "sombra_db"
-    assert connection.schema_name == "juliani"
-    assert not connection.in_atomic_block
-    assert connection.get_autocommit()
-    assert not connection.run_on_commit
-
-    with connection.cursor() as cursor:
-        cursor.execute("SELECT current_database(), current_schema()")
-        assert cursor.fetchone() == ("sombra", "juliani")
-
-
-class Medidor:
-    def __init__(self, colaborador_id=None):
-        self.cid = colaborador_id
-        self.segundos = Counter()
-        self.queries = Counter()
-        self.chamadas = Counter()
-        self.pilha = []
-        self.competencia = None
-        self.competencias = []
-        self.execucoes = Counter()
-        self.eventos = []
-        self.dias_salvamento = set()
-        self.dias_cartorio = set()
-        self.dias_ato = set()
-        self.dias_cartorio_ato = set()
-        self.eventos_ato = []
-        self.travas = []
-        self.sql_trava = []
-        self.inicio_posse = {}
-        self.escopos_mensais = []
-        self.push = Counter() [nao verificado]
-        self.erros = Counter()
-        self.avisos = 0
-        self.callbacks = []
-        self.callback_atual = None
-        self.callbacks_restantes = 0
-        self.callbacks_guardados_atomic = 0
-        self.drenagem_completa = False
-
-    @contextmanager
-    def fase(self, nome):
-        inicio = perf_counter()
-        quadro = [nome, 0.0]
-        competencia = self.competencia
-
-        self.pilha.append(quadro)
-        self.chamadas[nome] += 1
-        try:
-            yield
-        finally:
-            duracao = perf_counter() - inicio
-            exclusivo = duracao - quadro[1]
-            self.pilha.pop()
-            self.segundos[nome] += exclusivo
-
-            if competencia is not None:
-                competencia["segundos_fases"][nome] += exclusivo
-            if self.pilha:
-                self.pilha[-1][1] += duracao
-
-    def executar_sql(self, execute, sql, params, many, context):
-        conferir_prazo()
-        fase = self.pilha[-1][0] if self.pilha else "resto"
-        self.queries[fase] += 1
-
-        if self.competencia is not None:
-            self.competencia["queries_fases"][fase] += 1
-
-        # app/folha/export.py:612-613
-        aquisicao = (
-            fase == "trava_empresa"
-            and "FOR NO KEY UPDATE" in str(sql).upper()
-        )
-        inicio = perf_counter()
-
-        try:
-            resultado = execute(sql, params, many, context)
-        except Exception as exc:
-            self.erros[type(exc).__name__] += 1
-            raise
-
-        if aquisicao:
-            fim = perf_counter()
-            self.sql_trava.append((fim - inicio, fim))
-
-        return resultado
-
-    def repeticoes(self):
-        return [
-            {"empresa_id": emp, "ano": ano, "mes": mes,
-             "colaborador_id": cid, "execucoes": n}
-            for (emp, ano, mes, cid), n in self.execucoes.items()
-            if n > 1
-        ]
-
-    def resultado(self):
-        return {
-            "total_s": sum(self.segundos.values()),
-            "segundos_fases": {f: self.segundos[f] for f in FASES},
-            "queries_fases": {f: self.queries[f] for f in FASES},
-            "queries_total": sum(self.queries.values()),
-            "chamadas_fases": dict(self.chamadas),
-            "competencias": self.competencias,
-            "execucoes_mensais_por_competencia": [
-                {"empresa_id": emp, "ano": ano, "mes": mes,
-                 "colaborador_id": cid, "execucoes": n}
-                for (emp, ano, mes, cid), n in self.execucoes.items()
-            ],
-            "repeticoes_mensais": self.repeticoes(),
-            "eventos_mensais": self.eventos,
-            "eventos_ato": self.eventos_ato,
-            "dias_julgados": len(self.dias_ato),
-            "dias_julgados_cartorio": len(self.dias_cartorio_ato),
-            "travas": self.travas,
-            "escopos_mensais": self.escopos_mensais,
-            "aquisicao_sql_empresa_s": sum(s for s, _ in self.sql_trava),
-            "push_mock": dict(self.push), [nao verificado]
-            "erros": sum(self.erros.values()),
-            "classes_erro": dict(self.erros),
-            "avisos": self.avisos,
-            "callbacks": self.callbacks,
-            "callbacks_total": len(self.callbacks),
-            "callbacks_mensais": sum(c["mensal"] for c in self.callbacks),
-            "callbacks_restantes": self.callbacks_restantes,
-            "callbacks_guardados_atomic": self.callbacks_guardados_atomic,
-            "drenagem_completa": self.drenagem_completa,
-        }
-
-
-def cronometrar(funcao, fase):
-    @wraps(funcao)
-    def executar(*args, **kwargs):
-        m = ATUAL
-        if m is None:
-            return funcao(*args, **kwargs)
-
-        with m.fase(fase):
-            return funcao(*args, **kwargs)
-
-    return executar
-
-
-def instalar_wraps(patches):
-    def instalar(objeto, nome, fase):
-        patches.enter_context(patch.object(
-            objeto, nome, cronometrar(getattr(objeto, nome), fase)
-        ))
-
-    # app/folha/export.py:599-627
-    original_trava = export.travar_entrega
-
-    @wraps(original_trava)
-    def travar_empresa(empresa_id):
-        m = ATUAL
-        if m is None:
-            return original_trava(empresa_id)
-
-        reentrada = empresa_id in export.entregas_travadas()
-        indice = len(m.sql_trava)
-        inicio = perf_counter()
-
-        with m.fase("trava_empresa"):
-            resultado = original_trava(empresa_id)
-
-        fim = perf_counter()
-        sqls = m.sql_trava[indice:]
-
-        if not reentrada:
-            m.inicio_posse[empresa_id] = sqls[-1][1] if sqls else fim
-
-        m.travas.append({
-            "empresa_id": empresa_id,
-            "reentrada": reentrada,
-            "aquisicao_s": fim - inicio,
-            "select_for_update_s": sum(s for s, _ in sqls),
-            "selects": len(sqls),
-        })
-        return resultado
-
-    patches.enter_context(patch.object(
-        export, "travar_entrega", travar_empresa
-    ))
-
-    # app/ponto/services/fechamento.py:2243-2263
-    original_escopo = fechamento._colaborador_do_evento_travado
-
-    @contextmanager
-    def escopo_mensal(cid):
-        m = ATUAL
-        inicio = perf_counter()
-        indice = len(m.sql_trava) if m is not None else 0
-        entrada = None
-
-        try:
-            with original_escopo(cid) as colab:
-                entrada = perf_counter()
-                EMPRESAS[colab.pk] = colab.empresa_id
-                yield colab
-        finally:
-            if m is not None:
-                fim = perf_counter()
-                sqls = m.sql_trava[indice:]
-                m.escopos_mensais.append({
-                    "colaborador_id": cid,
-                    "escopo_total_s": fim - inicio,
-                    "posse_ate_sair_escopo_s": (
-                        fim - sqls[0][1] if sqls else NV
-                    ),
-                    "depois_entrada_contexto_s": (
-                        fim - entrada if entrada is not None else NV
-                    ),
-                })
-
-    patches.enter_context(patch.object(
-        fechamento, "_colaborador_do_evento_travado", escopo_mensal
-    ))
-
-    # app/ponto/services/fechamento.py:627,697-728,2195-2197
-    original_mensal = fechamento.recalcular_fechamento_mes
-
-    @wraps(original_mensal)
-    def mensal(mes, ano, empresa_id=None, colaborador_ids=None,
-               *args, **kwargs):
-        m = ATUAL
-        if m is None:
-            return original_mensal(
-                mes, ano, empresa_id, colaborador_ids, *args, **kwargs
-            )
-
-        if colaborador_ids is not None:
-            colaborador_ids = list(colaborador_ids)
-
-        item = {
-            "mes": mes,
-            "ano": ano,
-            "callback": m.callback_atual,
-            "colaborador_ids": colaborador_ids,
-            "processados": NV,
-            "segundos_fases": Counter(),
-            "queries_fases": Counter(),
-        }
-
-        anterior = m.competencia
-        m.competencia = item
-        m.competencias.append(item)
-        inicio = perf_counter()
-
-        try:
-            with m.fase("mensal"):
-                # O caminho da batida nomeia um colaborador.
-                # Para eventual escopo amplo, usa o universo canonico.
-                if colaborador_ids is None:
-                    qs = fechamento.universo_da_competencia(
-                        mes, ano, empresa_id
-                    )
-                    lote = kwargs.get("_empresas_do_lote")
-                    if lote is not None:
-                        qs = qs.filter(empresa_id__in=lote)
-
-                    donos = list(qs.values_list("pk", "empresa_id"))
-                    item["consulta_instrumentacao_escopo"] = True
-                else:
-                    donos = [
-                        (cid, EMPRESAS.get(cid))
-                        for cid in dict.fromkeys(colaborador_ids)
-                    ]
-                    item["consulta_instrumentacao_escopo"] = False
-
-                chaves = []
-                for cid, emp in donos:
-                    if emp is None:
-                        m.erros["empresa_desconhecida"] += 1
-                    chave = (emp, ano, mes, cid)
-                    chaves.append(chave)
-                    m.execucoes[chave] += 1
-
-                    if m.execucoes[chave] > 1:
-                        m.erros["repeticao_mensal"] += 1
-
-                item["chaves"] = chaves
-
-                resultado = original_mensal(
-                    mes, ano, empresa_id, colaborador_ids,
-                    *args, **kwargs
-                )
-
-            if isinstance(resultado, int):
-                item["processados"] = resultado
-            elif isinstance(resultado, tuple) and isinstance(resultado[0], int):
-                item["processados"] = resultado[0]
-
-            return resultado
-        finally:
-            item["total_inclusivo_s"] = perf_counter() - inicio
-            m.competencia = anterior
-
-    patches.enter_context(patch.object(
-        fechamento, "recalcular_fechamento_mes", mensal
-    ))
-
-    # app/ponto/registro_batida.py:254-262
-    original_evento = fechamento.recalcular_por_evento
-
-    @wraps(original_evento)
-    def evento(colaborador, quando, **kwargs):
-        if ATUAL is not None:
-            dias = kwargs.get("dias_da_jornada")
-            ATUAL.eventos.append({
-                "colaborador_id": getattr(colaborador, "pk", colaborador),
-                "dias": [
-                    fechamento._so_a_data(d)
-                    for d in ((quando,) if dias is None else dias)
-                ],
-                "motivo_batida": kwargs.get("motivo") in (
-                    "batida", "batida com conflito revisado"
-                ),
-                "serializar": bool(kwargs.get("serializar")),
-            })
-
-        return original_evento(colaborador, quando, **kwargs)
-
-    patches.enter_context(patch.object(
-        fechamento, "recalcular_por_evento", evento
-    ))
-
-    # app/ponto/turnos.py:3281-3293
-    original_julgamento = turnos.julgamento_do_salvamento
-
-    @wraps(original_julgamento)
-    def julgamento(batida, *args, **kwargs):
-        resultado = original_julgamento(batida, *args, **kwargs)
-        if ATUAL is not None:
-            ATUAL.dias_salvamento.update(
-                (batida.colaborador_id, d) for d in resultado.dias
-            )
-        return resultado
-
-    patches.enter_context(patch.object(
-        turnos, "julgamento_do_salvamento", julgamento
-    ))
-
-    # app/ponto/services/cartorio.py:2397-2503
-    original_julgar = cartorio.julgar_celula
-
-    @wraps(original_julgar)
-    def julgar(colaborador, data, *args, **kwargs):
-        m = ATUAL
-        if m is None:
-            return original_julgar(colaborador, data, *args, **kwargs)
-
-        with m.fase("cartorio_celula"):
-            resultado = original_julgar(
-                colaborador, data, *args, **kwargs
-            )
-
-        if resultado is not None:
-            m.dias_cartorio.add((colaborador.pk, data))
-        return resultado
-
-    patches.enter_context(patch.object(cartorio, "julgar_celula", julgar))
-    instalar(cartorio, "julgar_colab", "cartorio_celula")
-
-    # app/ponto/services/fechamento.py:1425-1519
-    instalar(dia_pago, "lavrar", "dia_pago")
-
-    # app/ponto/portas/celula.py:1488-1547,1615,1786-1821
-    for nome in (
-        "lavrar_veredito", "carimbar", "carimbar_precedencia",
-        "salvar_e_emitir", "emitir_evento_celula",
-    ):
-        instalar(celula, nome, "cartorio_celula")
-
-    # app/ponto/services/cartorio.py:32
-    instalar(cartorio, "carimbar", "cartorio_celula")
-    instalar(cartorio, "carimbar_precedencia", "cartorio_celula")
-
-    # app/ponto/management/commands/detectar_ausencias.py:574,822
-    instalar(Command, "_abrir_chamado", "emissao")
-    instalar(Command, "_repassar_sem_par", "emissao")
-
-    # app/chamados/services/disputa_emissao.py:301,649,1046,1347
-    for nome in (
-        "gerar_perguntas_disputa", "criar_ou_atualizar_disputa",
-        "criar_disputa_a_partir_de_chamados_orfaos",
-        "criar_disputa_ancora_de_chamado",
-    ):
-        instalar(disputa_emissao, nome, "emissao")
-
-    # app/chamados/models.py:899-900,1120-1121,3313
-    for classe, nome in (
-        (ChamadoColaborador, "abrir"),
-        (ChamadoColaborador, "criar"),
-        (PerguntaDisputa, "abrir"),
-    ):
-        original = classe.__dict__[nome].__func__
-        patches.enter_context(patch.object(
-            classe, nome, classmethod(cronometrar(original, "emissao"))
-        ))
-
-    # app/chamados/push_utils.py:12-120
-    # app/chamados/fcm_utils.py:49-106
-    def mock_push(nome, retorno):
-        def executar(*args, **kwargs):
-            if ATUAL is not None:
-                with ATUAL.fase("push_mock"): [nao verificado]
-                    ATUAL.push[nome] += 1 [nao verificado]
-            return retorno
-        return executar
-
-    for nome in ("push_dp", "push_supervisao"): [nao verificado]
-        patches.enter_context(patch.object(
-            push_utils, nome, mock_push(nome, None) [nao verificado]
-        ))
-
-    for nome in ("push_colaborador", "_enviar_push_usuario"): [nao verificado]
-        patches.enter_context(patch.object(
-            push_utils, nome, mock_push(nome, { [nao verificado]
-                "ok": False, "motivo": "sombra",
-                "enviadas": 0, "expiradas": 0, "falhas": 0,
-            })
-        ))
-
-    for nome in ("push_fcm", "push_fcm_colaborador"): [nao verificado]
-        patches.enter_context(patch.object(
-            fcm_utils, nome, mock_push(nome, {
-                "ok": False, "motivo": "sombra",
-                "token_invalido": False,
-            })
-        ))
-
-    def log_numerico(logger, record):
-        m = ATUAL
-        if m is None:
-            return
-
-        if record.levelno >= logging.WARNING:
-            m.avisos += 1
-
-        if record.exc_info and record.exc_info[0]:
-            m.erros[record.exc_info[0].__name__] += 1
-            return
-
-        mensagem = str(re
-
-[truncado em 20000 de 47885 caracteres]
-
-## 17/12 22:15 · sessao dc952c1bf03b · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | proximo: corrigir a drenagem dos callbacks e repetir a medida estratificada | onde: app/ponto/services/fechamento.py:1477
-
-**O mensal responde por 96,94% do tempo lento medido. Entretanto, todas as medições lentas atingiram o limite artificial de callbacks do instrumento.** Isso compromete a atribuição causal dos 527 POSTs lentos de produção. (`x_1_fases.tsv:4-426`, x_2, função `executar_mensais`, linha original [nao verificado]).
-
-## 1. Distribuição dos tempos
-
-O TSV entregue contém **423 medições de 212 batidas distintas**, envolvendo 158 colaboradores. São 212 reapresentações e 211 registros. Todas pertencem à recepção de 16/12. A conferência de 15/12 ficou pendente. (`x_1_fases.tsv:1-426`, numeração do anexo recebido).
-
-Percentis calculados por interpolação linear, em segundos, sobre as 423 linhas, inclusive falhas. A participação usa exclusivamente as 70 linhas com `total_s > 5`. (`x_1_fases.tsv:4-426`).
-
-| Fase | p50 | p90 | p99 | Max | Segundos nas lentas | Participação |
-|---|---:|---:|---:|---:|---:|---:|
-| Total | 1,240 | 50,853 | 104,981 | 126,022 | 4.602,257 | 100% |
-| Mensal | 0,488 | 49,185 | 102,312 | 123,040 | 4.461,408 | **96,94%** |
-| Trava Empresa | 0,001 | 0,061 | 0,067 | 0,073 | 4,362 | 0,09% |
-| DiaPago | 0,013 | 0,693 | 0,949 | 1,035 | 53,385 | 1,16% |
-| Cartório/célula | 0,433 | 0,890 | 1,324 | 1,916 | 38,639 | 0,84% |
-| Emissão | 0 | 0 | 0,047 | 0,731 | 0 | 0% |
-| Push mock | 0 | 0 | 0 | 0 | 0 | 0% | [nao verificado]
-| Resto | 0,110 | 0,624 | 1,260 | 1,796 | 44,462 | 0,97% |
-
-Há uma diferença residual de arredondamento entre a soma das fases e o total. O tempo foi contabilizado de maneira exclusiva pelo `Medidor.fase` do x_2.
-
-### Estratificação
-
-As 70 medições lentas correspondem a 37 batidas e 28 colaboradores distintos. Todas apresentam `estado=falha`, 101 callbacks mensais contabilizados, 100 avisos e 500 queries de DiaPago. (`x_1_fases.tsv:4-426`).
-
-| Marcador diagnóstico | TP | FP | FN | TN |
-|---|---:|---:|---:|---:|
-| `q_mensal >= 1000` | 70 | 0 | 0 | 353 |
-| `callbacks_mensais >= 100` | 70 | 0 | 0 | 353 |
-| `q_mensal >= 1000`, reapresentar | 37 | 0 | 0 | 175 |
-| `q_mensal >= 1000`, registrar | 33 | 0 | 0 | 178 |
-
-Fonte da matriz: `x_1_fases.tsv:4-426`.
-
-As rápidas têm até 486 queries mensais e as lentas começam em 15.501. Há uma separação perfeita pelo **volume de trabalho executado**, cuja causa ainda precisa ser identificada.
-
-- `competencias_abertas_empresa` apresenta os mesmos valores de 3, 4 e 30 em rápidas e lentas. (`x_1_fases.tsv:4-426`).
-- As listas de `competencias`, `eventos_mensais` e `escopos_mensais` estão truncadas. Suas cardinalidades completas e os atributos de pendências por colaborador permanecem [nao verificado].
-- IDs foram utilizados exclusivamente para contar batidas e colaboradores.
-
-**FOLHA-ESTRATIFICA ainda aberta.** Queries e callbacks são marcadores do trabalho realizado. O atributo antecedente que explica esse trabalho permanece [nao verificado]. Faltam também o universo integral e a conferência sem ajuste da competência anterior. (`app/docs/CORTES.md:710`).
-
-## 2. O que roda dentro do mensal
-
-### Disparo e custo
-
-1. A API chama `registrar_batida`, que cria a batida e chama `_fechamento_por_evento`. (`app/api/views.py:660`, `app/ponto/registro_batida.py:222-229`).
-2. A porta reúne os dias julgados e lavrados, acrescidos da data do turno quando disponível, e chama `recalcular_por_evento(serializar=True)`. (`app/ponto/registro_batida.py:254-262`).
-3. `_rodar` determina as competências pela janela da empresa, deduplica as chaves empresa/competência e chama `recalcular_fechamento_mes` para aquele colaborador. (`app/ponto/services/fechamento.py:1926-1929,2178-2216`).
-4. O escritor carrega os insumos da janela inteira, processa as fatias do período, atualiza o fechamento e lavra DiaPago motor e oráculo. (`app/ponto/services/fechamento.py:828-855,935-967,1386,1425-1508`).
-
-A unidade de reconstrução é a competência do colaborador. Dois dias pertencentes a janelas distintas podem provocar dois recálculos. (`app/ponto/services/fechamento.py:2185-2205`).
-
-A razão histórica está documentada na própria porta. O gravado ficava defasado em relação ao cálculo ao vivo. A escolha do mensal inline apoiou-se numa medida antiga de p50 de 122 ms e p95 de 243 ms. (`app/ponto/registro_batida.py:232-241`, `app/ponto/services/fechamento.py:2134-2140`).
-
-### Achado central — as 100 passagens
-
-| Batida de ensaio | Mensal acumulado | Primeiro escopo mensal | Queries mensal | Callbacks |
-|---|---:|---:|---:|---:|
-| 183393, registrar | 42,358 s | 0,427 s | 15.801 | 101 |
-| 183395, registrar | 123,040 s | 1,309 s | 22.802 | 101 |
-| 183456, reapresentar | 33,332 s | 0,350 s | 16.401 | 101 |
-
-Fonte: `x_1_fases.tsv:283,287,408`.
-
-A primeira competência visível nesses registros é 12/2026. A quantidade de competências distintas permanece [nao verificado].
-
-O x_2 mantém as entradas executadas em `run_on_commit` e identifica uma entrada nova pela identidade da tupla, `entrada is antiga`. Seu contador chega a 101 e aborta antes de executar a 101ª entrada. O código também contém savepoints no processamento mensal e captura falhas do oráculo. (`app/ponto/services/fechamento.py:1477-1519`, x_2, função `executar_mensais`, linha original [nao verificado]).
-
-**Hipótese prioritária:** o rollback de um savepoint recompõe as tuplas sobreviventes, fazendo o instrumento reconhecer novamente a mesma função como pendente. A implementação do Django responsável por essa recomposição e a exceção concreta de cada passagem permanecem [nao verificado].
-
-Os 500 acessos de DiaPago, os 100 avisos e o primeiro escopo inferior a 1,4 s sustentam investigar essa hipótese antes de interpretar os 42 s como custo de uma única lavratura. (`x_1_fases.tsv:10-11,283,287,408`).
-
-## 3. O que a sombra reproduz da produção
-
-A trava de Empresa usa `select_for_update(no_key=True)` e permanece até o fim da transação. O mensal serializado adquire Empresa e Colaborador antes de carregar os insumos. (`app/folha/export.py:599-627`, `app/ponto/services/fechamento.py:2243-2263`).
-
-Na sombra, `travar_entrega` consumiu apenas 4,362 s somados nas 70 medições lentas. A transação externa de ensaio prolonga a posse até o rollback e favorece reentradas. (`x_1_fases.tsv:4-426`, `app/folha/export.py:599-627`).
-
-Em produção, POSTs de colaboradores da mesma empresa podem disputar a trava enquanto outra transação executa o mensal. A duração dessa fila permanece [nao verificado].
-
-O x_3 registra:
-
-| Recepção | POSTs > 5 s | POSTs rápidos com mensal |
-|---|---:|---:|
-| 16/12 | 260 | 678/883 (76,78%) |
-| 15/12 | 267 | 716/852 (84,04%) |
-| Total | 527 | 1.394/1.735 |
-
-Fonte: `x_3_sonda_c1.md:7-29`.
-
-**O custo intrínseco de uma execução mensal ainda não explica comprovadamente os 527 POSTs.** A repetição observada na sombra poderia inflar o custo medido, enquanto a concorrência de produção poderia inflar a espera. A atribuição dos 8.029,737 s de produção permanece [nao verificado]. (`x_3_sonda_c1.md:43-49`).
-
-## 4. ENTRADA-DE-OBRA
-
-### (1) Já faz?
-
-**Parcialmente.** A obra já está registrada no BACKLOG. A arquitetura de consumidor financeiro existe para regenerações, com pedido persistido, execução idempotente e baixa após lavra ou veto reconhecido. A batida continua agendando o mensal inline. (`app/docs/BACKLOG.md:819`, `app/chamados/reconciliador.py:1635-1661`, `app/ponto/registro_batida.py:261-262`).
-
-### (2) Quanto afeta?
-
-| Unidade | Medida |
-|---|---:|
-| Colaboradores medidos | 158 |
-| Colaboradores com medição lenta | 28 |
-| Batidas distintas medidas | 212 |
-| Batidas distintas lentas | 37 |
-| Dia de recepção e fato | 16/12 |
-| POSTs lentos em produção, 15 e 16/12 | 527 |
-
-Fontes: `x_1_fases.tsv:4-426`, `x_3_sonda_c1.md:7-29`.
-
-Os 28 colaboradores ultrapassam o limiar quantitativo da ENTRADA-DE-OBRA, mas a classe causal ainda precisa ser confirmada pelo instrumento corrigido. (`CLAUDE.md:233-239`, `app/docs/CORTES.md:710`).
-
-### (3) Cabe na origem?
-
-**A menor cura candidata no aplicativo é o Transactional Outbox**, já previsto para esta obra. (`app/docs/BACKLOG.md:819`, `app/docs/GLOSSARIO.md:17`, `app/docs/PLANO-PADROES.md:10,15-22`).
-
-Confirmado o custo relevante do mensal real, a porta da batida deve persistir o pedido de recálculo por competência afetada no atomic do fato. O consumidor financeiro existente executa o mesmo escritor mensal, com identidade do fato, idempotência e guardas transacionais.
-
-Há infraestrutura aproveitável em `emitir_evento_celula`, `_emitir_pedido_recalculo` e `_consumir_recalculo_da_regen`. A representação deve cobrir também batidas sem célula materializada ou sem mudança de ata. (`app/ponto/portas/celula.py:1488-1546`, `app/escala/models.py:1987-2017`, `app/chamados/reconciliador.py:1635-1661`).
-
-**Leitores afetados pelo momento da atualização:**
-
-- Exportação e suas guardas (`app/folha/export.py:832,900`, `app/folha/porta_export.py:290,624`).
-- Tela de fechamento e retrato da folha (`app/ponto/views.py:1158-1159`, `app/folha/retrato_folha.py:1171,1427`).
-- DiaPago, espelho e calendário do aplicativo (`app/ponto/services/dia_pago.py:831-853`, `app/api/views.py:1508,1637`).
-
-O RED proposto é uma batida pela porta real, com commit efetivo, que prove: [nao verificado]
-
-- Pedido financeiro durável por competência atingida e zero recálculo mensal executado na pilha do POST.
-- Após consumo, igualdade das lavras com o escritor mensal atual.
-- Rollback sem pedido persistido, idempotência, preservação do pedido em falha e respeito às guardas financeiras.
-
-Existe precedente para o RED do consumidor em `app/ponto/tests/test_e4b_c42_recalculo_regen.py:87-121`. O selo atual conta o agendamento do callback. (`app/ponto/tests/test_selo_chokepoint_escrita.py:301-319,344-347`).
-
-**Leis lidas:** L-030, L-095, L-113, o corte do O-OUTBOX e ESPELHO-ONLINE. Trabalho longo deve ir para job. O prazo máximo admissível de defasagem financeira da batida permanece [nao verificado]. O contrato do consumidor de célula estabelece um minuto, e a norma de frescor exige atualização quando muda o cálculo. (`app/docs/LEIS.md:78,115,160`, `app/docs/INFRA.md:40`, `app/docs/CORTES.md:524,685`).
-
-## 5. Recorte para decidir em menos de 30 minutos
-
-A próxima sombra deve resolver **a origem das 100 passagens**.
-
-1. Corrigir `executar_mensais` para identificar a função agendada por identidade estável, preservando sentinelas e distinguindo callbacks do preparo. Há precedente em `app/chamados/tests/_ato_da_fixture.py:22-26` e `app/chamados/services/foto_e4b.py:70-92`.
-2. Selecionar três casos do estrato lento, um por empresa observada, e três controles rápidos. Executar os dois modos do x_2.
-3. Imprimir as competências completas, a identidade ordinal de cada função, novos agendamentos, duração por execução e classe sanitizada da exceção.
-4. Comparar a primeira execução com o acumulado, verificando se as 100 passagens desaparecem.
-
-Com o máximo observado de 126,022 s, as 12 medições caberiam em aproximadamente 25,2 minutos antes do preparo. Tempo efetivo [nao verificado]. Aplicar teto de 1.800 s. (`x_1_fases.tsv:287`).
-
-**Decisão de entrada: medida pendente.** Confirmar a repetição instrumental precede a escolha da cura do aplicativo. O contrato O-OUTBOX oferece a candidata estrutural para trabalho mensal comprovadamente longo. A estratificação causal e seu impacto em produção ainda estão abertos. (`app/docs/CORTES.md:710`, `app/ponto/services/fechamento.py:2137-2139`).
-
-Leitura somente. Nenhum arquivo criado, editado ou apagado. Hash Git da cópia [nao verificado].
-
-_4007 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4010 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
