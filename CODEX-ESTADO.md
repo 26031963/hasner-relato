@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:15** · publicado em **18/12/2026 20:15** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:16** · publicado em **18/12/2026 20:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:16 · sessao f9ff67052374 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a drenagem dos pedidos e esperas antigos | onde: x_3_brief.md:23
+
+**A. Conferência**
+
+- Os 2632 e 3461 bytes conferem com os textos de x_4 e x_5. A igualdade entre as duas instalações, o `diff` e a origem dos quatro arquivos ficam [nao verificado].
+- O estado percorre todo `runs`, com duas chamadas externas por entrada terminada ou rodando e uma por entrada na fila. A retenção está autorizada. `x_4_servidor.sh:34-40`.
+- Há uma imprecisão restante. A roda pode interromper a varredura no primeiro antecessor vivo e depois esperar exclusivamente pelas travas. `x_5_roda.sh:13-35`, `x_3_brief.md:24`.
+- Os cinco sítios de simulação e a classificação dos quatro selos conferem. A segunda volta pelo Codex é permitida pelo wrapper atual. `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`, `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/codex_pergunta.sh:345-359`.
+- A PETREA consta pousada em `da8da484c`. A indicação de `4ea9994d6` como commit do pouso diverge do registro, sem alterar a decisão sobre a segunda volta. `app/docs/RELATO.md:5111`, `x_2_texto_da_sessao.md:17`.
+
+**B. Escopo**
+
+A admissão por peso, FIFO estrita, retenção, versionamento e entrega separada dos painéis cabem nos dois avais. O contrato do cancela também está contemplado. `x_7_os_dois_avais.txt:1-2`, `app/docs/RELATO-ARQUIVO.md:45752`.
+
+**Bloqueante técnico:** um `pede` antigo pode estar antes do `mkdir` durante a drenagem e lançar o executor novo depois da troca, sem peso gravado. Uma `espera` antiga também pode ficar bloqueada indefinidamente se a retenção mover sua pasta durante o `sleep`. A decisão 4 precisa contemplar ambas as chamadas antigas. `x_4_servidor.sh:11-33`, `x_3_brief.md:23-24`.
+
+**C. Lei**
+
+A cura dessa corrida é exigida pela LEI-AKITA 6. A decisão técnica cabe à sessão. O rito pétreo permanece obrigatório. `CLAUDE.md:24-25,293-307`, `.claude/skills/paradas-e-avais/SKILL.md:40-45`.
+
+**D. Pronto**
+
+Verificável pelos REDs, mutantes, prova de admissão concorrente, troca drenada, reversão, versão instalada e pelas quatro medidas por pista, 2 h antes e 2 h depois, registradas no RELATO. `x_3_brief.md:30,34-57`, `x_8_contrato_e_corte.txt:4`.
+
+Os 5566 registros, 1,7 GB, dez núcleos, carga, memória, ociosidade, tempos de estado e falha do NOC ficam [nao verificado]. Nenhum altera a autorização da retenção, pois a varredura integral está comprovada. `x_4_servidor.sh:34-40`.
+
+Os 24 REDs anexos e as medições completas ficam [nao verificado].
+
+perguntas de lei: 0
 
 ## 18/12 20:15 · sessao 8f630cefe867 · PISTA-PESO · verificador · origem=Code
 
@@ -900,19 +932,4 @@ O cron de consumo durável está declarado a cada minuto. A efetiva latência de
 
 Nenhum arquivo foi alterado.
 
-## 18/12 19:40 · sessao 4df8ce87d035 · - · - · origem=Ronald (tmux)
-
-**Risco técnico confirmado no código.** A assinatura da lavra abrange empresa, colaborador, competência, limites da janela e feriados globais da janela acrescida de um dia em cada ponta. A conferência não relê a CCT efetiva. `app/ponto/services/fechamento.py:627-645,1563-1568,2261-2264`, `app/ponto/janelas.py:9`.
-
-- A supressão específica da REGEN acontece no plantio exportado, cujo mapa chega ao callback da batida criada. A publicação exige lavra efetiva e grade completa. `app/chamados/services/passivo_validado.py:534-550`, `app/ponto/registro_batida.py:255-277`, `app/ponto/portas/regen_exportada.py:284-306`.
-- CCT, aplicação de convenção e catálogo de tipos de ausência podem confirmar alterações em linhas diferentes das travadas pela REGEN. As portas não possuem recálculo mensal próprio. `app/core/views_config.py:260-347,390-433`, `app/core/services/aplicacao_convencao.py:100-159`, `app/ponto/services/ausencia.py:1946-1960`.
-- As travas do plantio incluem colaborador, disputa, chamado e pergunta. A aquisição da empresa pela regeneração de células é condicional. Após o commit, o callback adquire novamente empresa e colaborador, deixando possível uma escrita interposta inclusive para produtores que compartilham essas travas. `app/chamados/services/passivo_validado.py:431-449`, `app/chamados/services/materializacao.py:2367-2376`, `app/ponto/portas/celula.py:267-281`, `app/ponto/services/fechamento.py:2314-2334`.
-- O restante dos fatos, portas, recálculos e limites está detalhado nas mensagens de consolidação enviadas ao agente principal.
-
-A cura localizada, quando admitida pela medida, pode aproveitar a impressão efetiva dos quatro parâmetros CCT e a assinatura existente. A lavra já produz a régua por fatia e por dia. Reutilizar a mesma resolução de fatias e `get_motor_cct` na conferência preserva a autoridade existente. `app/core/regua_cct.py:396-489`, `app/ponto/services/fechamento.py:327-348,440-444,1000-1003`.
-
-O RED deve interpor o POST de CCT antes do callback real, combinando o cenário noturno R13 com o helper de R10/R11, e exigir a correção para 8 horas noturnas. Os testes existentes documentam os componentes, mas a execução e incidência em produção permanecem [nao verificado]. `app/chamados/tests/test_o317_b1_lavra_unica.py:473-508,606-712`.
-
-Nenhum arquivo foi alterado.
-
-_4493 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
