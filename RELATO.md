@@ -10240,6 +10240,12 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 12:34 colhido MOTOR-LE-O-TURNO sonda_origem/r.rc (12:32 rc=0): sonda dos 11 pares escrita e conferida pela sessao (so leitura, READ ONLY e rollback; sitios batem com a copia b4ba47a7c)
 - 12:34 MOTOR-LE-O-TURNO 1/N: medida mede_origem na fila da sombra, atras do diff_c69; mede as opcoes A e B de alcance nas comps 10 e 11 (dado: logs/motor_origem.out)
 - 12:34 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: espera o pouso da e5 (inteira e opus final em voo)
+- 12:36 DESPACHO ESMERIL-MAPA-DO-RUNNER-1812-1240: a,b,c -> Codex leitura (logs/ESMERIL-DA-FABRICA/mapa_runner); corte Ronald 12:40, fatia 3b e troca do wrapper congeladas, sem construtor
+- 12:36 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_c70/r.rc (12:35 rc=0): 21 vermelhos tratados, 3 curas na producao e 3 mutantes novos; a sessao confere, commita e roda a cadeia
+- 12:37 INTERVALO-PRE-ASSINALADO-CONTRATO c70 commitada na copia (RED 21901a81c, cura 96b3d9268); cadeia recorte, volta, verificador, 49 mutantes e inteira em voo
+- 12:37 PRE-APROVADO (a): cancelado por mim o DIFF da c69 na sombra, volta superada pela c70; nenhum numero dele vale, e o DIFF se refaz na arvore final; a sombra passa a MOTOR-LE-O-TURNO (log: logs/INTERVALO-PRE-ASSINALADO-CONTRATO/diff_c69/r.rc)
+- 12:37 superado INTERVALO-PRE-ASSINALADO-CONTRATO diff_c69/r.rc (12:37 cancelado)
+- 12:38 SELOS-LENTOS-CENSO-300 e5: opus final aprovou por mensagem, 0 bloqueio, mas o hook recusou o laudo (o pedido da sessao nao dizia LEITURA FINAL); sem recibo nao pousa; aberta leitura final nova e independente; fila F1 a F8 dele vai ao corpo do merge (corrigir quem-mais-le: bin/suite.sh e bin/suite_impacto.py)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12967,6 +12973,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 12:37:25 disjuntor (NEGOU LAUDO)** -- agente abc05c0268cfbac97 -- Write -- alvo sha1:7a70ec1bd2 (70 car., na trilha privada)
 
 **18/12 12:22:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a2619418af (2504 car., na trilha privada)
 

@@ -1,7 +1,180 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 12:32** · publicado em **18/12/2026 12:35** (UTC-3)
+> Ultima resposta processada: **18/12/2026 12:40** · publicado em **18/12/2026 12:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 12:40 · sessao 65654ec4e4a5 · O317 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar o recorte de 950 testes e RED-CERTO | onde: app/ponto/services/efeito_mensal.py:95
+
+## O317 f4 — causa e cura dos três vermelhos
+
+### 1. `test_r5_vizinha_mantem_pedido_duravel`
+
+O contexto autorizava o despacho tardio quando encontrava uma lavra de qualquer competência. Isso explica a lavra antecipada da vizinha observada no x_1.
+
+A cura passa a consultar a chave completa `(empresa, colaborador, mês, ano)` pela prova existente no contexto do ato. O escritor mensal continua responsável pela conferência dos insumos e pela baixa do pedido. `app/ponto/services/efeito_mensal.py:83,95` · `app/ponto/portas/celula.py:1538,1550` · `app/ponto/services/fechamento.py:774,1060`
+
+As asserções do R5 foram preservadas. O D6 continua exigindo baixa do pedido tardio no mesmo ato, com exatamente uma lavra. `app/chamados/tests/test_o317_b1_lavra_unica.py:231,1427`
+
+### 2. `test_RED_mensal_da_celula_lavrado_sob_cerca`
+
+O escritor já recebe `ato=contexto_da_lavra()`. A fixture passou a executar o contexto real sobre a mesma fila transacional simulada e a capturar o contexto pertencente ao efeito agendado. [nao verificado]
+
+A asserção exige todos os argumentos anteriores, uma única chamada e a identidade do `ContextoDaLavra` daquele ato. `app/ponto/services/fechamento.py:2542` · `app/chamados/tests/test_e4b_c4v7_memoria.py:207,233,248`
+
+### 3. `test_cerca_do_posto_retrata_e_julga_no_contexto_do_ato`
+
+O x_1 apresenta atas idênticas, ambas com 540 minutos previstos. A fixture agora apresenta uma ata com zero minutos previstos e impressão vencida, exigindo julgamento inclusive pelo caminho `nunca_bateu`.
+
+O teste exige a correção para **540 minutos previstos**, o chamado resolvido, pelo menos dois despachos e exatamente uma lavra mensal e diária. `app/ponto/services/cartorio.py:775,1477` · `app/chamados/tests/test_o317_b1_lavra_unica.py:1606,1616`
+
+A rota de produção liga a reavaliação do posto à retratação e ao julgamento pelo signal do chamado. Se a ata continuar incorreta após esse ajuste, o defeito será nessa rota de produção. Sua execução efetiva permanece **[nao verificado]**. `app/ponto/signals.py:333` · `app/ponto/services/geofence.py:452` · `app/chamados/signals.py:243`
+
+## Quem mais produz pedido durável
+
+A emissão está concentrada em `_emitir_pedido_recalculo`, por dois caminhos da regeneração. `app/ponto/portas/celula.py:413,420,1543`
+
+| Produtor | Efeito da cura |
+|---|---|
+| Regeneração ordinária | Registra o pedido no contexto. Despacha imediatamente se sua chave já possui prova. `app/ponto/portas/celula.py:414,1550` |
+| REGEN exportada | Conserva a baixa direta da chave confirmada. Os demais pedidos passam pela regra da chave específica. `app/ponto/portas/regen_exportada.py:299,304` |
+| Alteração do vínculo, vigência, âncora, trabalho em feriado e correção retroativa | Recebem a cura pela porta comum de regeneração. `app/colaboradores/services/vinculo.py:357,943` · `app/escala/signals.py:73,125` · `app/colaboradores/management/commands/corrigir_escala_retroativa.py:233` |
+| Foto de folgas e regeneração por dia | Recebem a mesma regra quando produzem pedido durável. `app/escala/folgas.py:308` · `app/ponto/portas/celula.py:1299` |
+
+As chamadas explicitamente futuras da escala automática, as regenerações com `recalculo=False` e as correções que fornecem `apos_julgar` seguem suas respectivas rotas existentes. A condição de emissão durável permanece em `app/ponto/portas/celula.py:281`. Chamadores em `app/escala/services/escala_auto_executor.py:107,147` · `app/colaboradores/services/vinculo.py:992` · `app/escala/services/cadastro_tipo.py:354` · `app/escala/folgas.py:393,408`.
+
+## Mutantes f4
+
+Cada bloco é independente. Todos passaram em `git apply --check`. A morte por asserção será aferida pelo Code **[nao verificado]**.
+
+### `f4_qualquer_pedido`
+
+Restaura a causa da regressão. O R5 deve acusar a lavra antecipada da competência vizinha em `app/chamados/tests/test_o317_b1_lavra_unica.py:231`.
+
+```diff
+--- a/app/ponto/services/efeito_mensal.py
++++ b/app/ponto/services/efeito_mensal.py
+@@ -96,7 +96,8 @@
+         self._registrar(_PedidoDoAto(pk))
+         # Só a lavra já confirmada desta pessoa e competência justifica o
+         # despacho tardio no ato. O escritor ainda confere os insumos e dá baixa.
+-        return self.prova(chave) is not None
++        conn = transaction.get_connection()
++        return bool(self.confirmadas) or any(isinstance(e[1], _RegistroDaLavra) for e in conn.run_on_commit)
+ 
+     def pedidos_pendentes(self):
+         conn = transaction.get_connection()
+```
+
+### `f4_nunca_despacha`
+
+Elimina o despacho de qualquer pedido tardio. O D6 deve acusar a ausência da baixa em `app/chamados/tests/test_o317_b1_lavra_unica.py:1429`.
+
+```diff
+--- a/app/ponto/services/efeito_mensal.py
++++ b/app/ponto/services/efeito_mensal.py
+@@ -96,7 +96,7 @@
+         self._registrar(_PedidoDoAto(pk))
+         # Só a lavra já confirmada desta pessoa e competência justifica o
+         # despacho tardio no ato. O escritor ainda confere os insumos e dá baixa.
+-        return self.prova(chave) is not None
++        return False
+ 
+     def pedidos_pendentes(self):
+         conn = transaction.get_connection()
+```
+
+### `f4_ato_alheio`
+
+Entrega ao escritor um contexto recém-criado. O teste mensal sob a cerca deve acusar a identidade incorreta do argumento em `app/chamados/tests/test_e4b_c4v7_memoria.py:250`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2535,11 +2535,11 @@
+         return 'exportada'
+     if competencia_trancada(empresa_id, mes, ano):
+         return None
+-    from ponto.services.efeito_mensal import contexto_da_lavra
++    from ponto.services.efeito_mensal import ContextoDaLavra
+ 
+     _, barrados = recalcular_fechamento_mes(
+         mes, ano, empresa_id=empresa_id, colaborador_ids=[colaborador.pk],
+-        propagar_falha=True, retornar_barrados=True, ato=contexto_da_lavra())
++        propagar_falha=True, retornar_barrados=True, ato=ContextoDaLavra())
+     return barrados.get(colaborador.pk)
+ 
+ 
+```
+
+Para a cerca do posto, o mutante D10b do x_2 continua aplicável. A testemunha é a contagem de lavras em `app/chamados/tests/test_o317_b1_lavra_unica.py:1620`.
+
+## Mutantes do x_2 que deixaram de aplicar
+
+Dos 16 blocos fornecidos, D3 e D6c precisaram ser refeitos devido à nova assinatura de `registrar_pedido`. Os outros 14 passaram individualmente em `git apply --check`.
+
+### D3 refeito
+
+Testemunha do rollback de savepoint. `app/chamados/tests/test_o317_b1_lavra_unica.py:922`
+
+```diff
+--- a/app/ponto/services/efeito_mensal.py
++++ b/app/ponto/services/efeito_mensal.py
+@@ -90,7 +90,7 @@
+         return self.confirmadas.get(chave)
+ 
+     def publicar(self, chave, insumos):
+-        self._registrar(_RegistroDaLavra(chave, insumos))
++        self.confirmadas[chave] = insumos
+ 
+     def registrar_pedido(self, pk, chave):
+         self._registrar(_PedidoDoAto(pk))
+```
+
+### D6c refeito
+
+Testemunha do pedido tardio. `app/chamados/tests/test_o317_b1_lavra_unica.py:1429`
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1547,7 +1547,7 @@
+             baixar_pedido_recalculo(evento, agora)
+         else:
+             eventos.append(evento)
+-            if contexto_da_lavra().registrar_pedido(evento.pk, chave):
++            if contexto_da_lavra().registrar_pedido(evento.pk, chave) and False:
+                 from ponto.services.fechamento import recalcular_por_evento
+ 
+                 recalcular_por_evento(colaborador, evento.data, motivo=motivo, serializar=True)
+```
+
+## Entrega
+
+AST dos quatro arquivos alterados e `git diff --check` passaram. Os três mutantes f4 e os dois blocos refeitos passaram individualmente na verificação de aplicabilidade. Suíte, RED por asserção, morte dos mutantes e igualdade financeira **[nao verificado]**. [nao verificado]
+
+LEI-AKITA: origem=`ponto/services/efeito_mensal.py:95`, testemunha=competência confirmada no contexto, RED=`test_r5_vizinha_mantem_pedido_duravel`, quem-mais-le=`ponto/portas/celula.py:1550`, `ponto/services/fechamento.py:1060`, juizes novos=0, padrao=escritor único.
+
+**Perguntas de lei: 0.**
+
+## 18/12 12:35 · sessao e645d12c2bfc · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+**RESUMO: achado | proximo: Code rodar RED-CERTO, suíte e mutantes | onde: [r.md](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-122517/app/r.md:1)** [nao verificado]
+
+Construção c70 entregue, com os 21 vermelhos de x_1 documentados.
+
+Três mutantes preparados:
+
+- `c70_b_i28_sem_relato_do_par` — suprime a linha CxR da cauda.
+- `c70_b_o272b_sem_releitura` — elimina a segunda publicação CxR.
+- `c70_c62_heranca_reescreve_bordas` — reintroduz a mistura de bordas pela herança.
+
+Os três passaram em `git apply --check`. [Diffs e RED esperado](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-122517/app/r.md:67).
+
+**Achado:** três casos L-084 conservam divergências da grade do espelho. As contas e expectativas estão registradas no [laudo](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-122517/app/r.md:15).
+
+Sintaxe, censo estático e hashes conferidos. Suíte, mypy, morte dos mutantes, aplicabilidade exata dos mutantes c69 e impacto na frota [nao verificado]. [nao verificado]
 
 ## 18/12 12:32 · sessao d719e0acc94e · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -2937,61 +3110,4 @@ O selo **CENSO FECHADO** do x_2 precisa ser revisto em razão dessas omissões. 
 
 **Conclusão:** nenhuma pergunta de lei nova identificada. O vermelho decorre do requisito de censo completo, exigido tanto pelo aval quanto pela lei viva. Completar o inventário antes de prosseguir com a construção da 2/2. `x_1_aval.txt:3` · `.claude/skills/fila-e-dossie/SKILL.md:34`
 
-## 18/12 11:22 · sessao fc0166286c6a · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: sessão conferir recorte e mutante | onde: app/ponto/motor_calculo_v2.py:2186.
-
-### Cura c66
-
-- Localização das janelas no fuso da casa ao recebê-las do cadastro. Os demais usos estavam preparados para receber instantes localizados. `app/ponto/motor_calculo_v2.py:2186`
-- Contador das atas corrigido para exigir incremento de dois por passada. `app/ponto/tests/test_intervalo_pre_assinalado.py:1101`
-- A6 corrigido para 960 minutos líquidos, preservando o aviso de teto `(1020, 960)`. `app/ponto/tests/test_o280_bateria_da_lei.py:2250`
-
-### RED existente
-
-O caso `test_comercial_desconta_so_a_intersecao_com_a_janela` já cobre o defeito. A presença de 375 minutos alcança somente 30 minutos da pausa cadastrada, resultando em 345 trabalhados. Sem a cura, a comparação da pausa parcial provoca o TypeError relatado em x_1. `app/ponto/tests/test_intervalo_pre_assinalado.py:726`, `app/ponto/motor_calculo_v2.py:2231`
-
-### Revisão dos dez ERROR
-
-| Caso | Gabarito conferido por leitura | Referência |
-|---|---|---|
-| C64 entrada reconhecida | 375 − 30 = 345, I=0 | `test_intervalo_pre_assinalado.py:1040` |
-| Col1023 | 502 − 22,1 = 479,9. Base normal 440, sobra de 39,9, paga com piso ou autorização | `test_intervalo_pre_assinalado.py:1153` |
-| Pausa parcial no início | 500 − 19,9 = 480,1. Base 460, pendência 20,1. Com piso 25, pendência zero | `test_intervalo_pre_assinalado.py:1209` |
-| I26-E3 | Retorno a dois minutos do hfi, atraso zero | `test_o280_bateria_da_lei.py:5808` |
-| Comercial | Trabalhados 525, 345 e 540, respectivamente | `test_intervalo_pre_assinalado.py:726` |
-| D4 | 240 + 270 − 30 = 480, HE e I zeradas | `test_he_jornada_longa_pendente.py:252` |
-
-Nenhum gabarito adicional precisou de ajuste nos casos acima.
-
-### Mutante `c66_janela_sem_fuso`
-
-Remove a localização na origem, restaurando a comparação entre instantes naive e aware em `app/ponto/motor_calculo_v2.py:2231`.
-
-```diff
-diff --git b/app/ponto/motor_calculo_v2.py a/app/ponto/motor_calculo_v2.py
---- b/app/ponto/motor_calculo_v2.py
-+++ a/app/ponto/motor_calculo_v2.py
-@@ -2183,7 +2183,6 @@ class MotorBase:
-     def _intervalos_da_jornada(self, dia, pares, reconhecidos, escala, vinculo, pausas_posicionais=None):
-         """Valora a pausa do dia e entrega seu rateio nos pares que o laço já atribuiu."""
-         cadastrado, fonte, janelas, indenizavel = self._cadastro_intervalo_da_jornada(dia, escala, vinculo)
--        janelas = tuple((localizar(a), localizar(z)) for a, z in janelas)
-         internos = [self._intervalos_na_janela(janela[0], janela[1], intervalos)
-                     for _, _, janela, intervalos in pares]
-         pausas_posicionais = pausas_posicionais or {}
-```
-
-**Conferência local:** sintaxe dos três arquivos, `git diff --check` e `git apply --check` do mutante passaram. Suite e morte efetiva do mutante reservadas à sessão [nao verificado]. [nao verificado]
-
-## 18/12 11:19 · sessao 260d83bdd0f8 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: sessão executar a prova real no host | onde: bin/tests/test_suite_impacto_host_mundo.sh:591
-
-Cura entregue em [app/r.md](/home/ronald/wt-codex-selos-lentos-censo-300-110438/app/r.md:1), com diff integral, resultados por caso e descrição dos mutantes.
-
-- Contrato sintético passou. [nao verificado]
-- A base e os 10 mutantes produziram RED pelos motivos registrados em `app/r.md:34`.
-- Prova com bwrap real e certificação pelo Code/opus [nao verificado].
-
-_4201 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4203 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
