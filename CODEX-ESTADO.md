@@ -1,7 +1,394 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:02** · publicado em **18/12/2026 17:02** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:04** · publicado em **18/12/2026 17:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:04 · sessao 27d85a8b73b0 · B3-SOLTA-INSTAVEL · leitura · origem=Code
+
+RESUMO: achado | proximo: baratear o B3 no proprio selo, com bateria serial e teto de 300 s | onde: app/docs/PROMPTS.md:3983
+
+## 1. Leis, cortes e avais vigentes
+
+O aval decisivo é de **18/12 às 01:20**, CURAS-PELO-OPUS-1812-0120. Ele autoriza as curas do B3 e do censo antes da PETREA e responde expressamente sobre o teto. `app/docs/PROMPTS.md:3983`.
+
+| Fonte | Texto e consequência |
+|---|---|
+| LEI-AKITA | “Custo de tempo nunca e' argumento.” Exige cura na origem, RED primeiro, medição pela função real e escopo literal do aval. `CLAUDE.md:11-33` |
+| L-009 | Pré-aprovação cobre “ROTINA, nunca CONTORNO”. Pular prova exige autorização. `app/docs/LEIS.md:67` |
+| L-070 | Selo com mock ou afirmação sobre saída precisa de caso que morda. `app/docs/LEIS.md:99` |
+| L-074 | Um run por banco de teste e veredito pelo rc do processo. Trata do banco e do veredito, sem estabelecer duração da bateria de host. `app/docs/LEIS.md:103` |
+| L-105 | Raia com suite verde pousa. Instrumento tem pouso próprio. `app/docs/LEIS.md:133` |
+| TETO-HOST-1212-0715 | Permitia temporariamente três selos cortados exclusivamente por tempo, exigindo prova integral separada no SHA do pouso. Expirou, no máximo, em 15/12 às 07:15. `app/docs/CORTES.md:691` |
+| TETO-HOST-ESCOPO-1212-0820 | Esclareceu que a proibição anterior incidia sobre o teto. Outras curas no executor podiam seguir seu rito. `app/docs/CORTES.md:694` |
+| SELO-SO-QUANDO-MUDA-1212-0840 | Bateria completa na volta quando o diff toca `bin/`, `.claude/`, `CLAUDE.md` ou `app/docs/`. Proíbe mudar teto, apagar ou pular selo e mudar a bateria do pouso. `app/docs/CORTES.md:695` |
+| SELOS-LENTOS-TETO-1312-1115 | Exceção de 420 s exclusiva do censo. Os demais ficam em 300 s. Proíbe amostrar ou pular casos e mutantes. `app/docs/BACKLOG.md:1527`, `app/docs/PROMPTS.md:3873` |
+| CURAS-PELO-OPUS-1812-0120 | “Proibido: aumentar teto, tirar selo da bateria, afrouxar assercao dos mutantes.” O censo retorna a 300 s quando houver folga medida. `app/docs/PROMPTS.md:3983` |
+
+### Paralelismo e duração da bateria
+
+O FOCO-PRODUTO-V2 determina literalmente:
+
+> “na VM, uma bateria de selos de host por vez”
+
+Também exige medir selo lento sem outra bateria concorrente e usar pista disponível para a suite que puder ir para ela. `app/docs/PROMPTS.md:3870`, `app/docs/BACKLOG.md:3328`.
+
+A moratória de ferramentas terminou com o comboio. O limite de concorrência é um item distinto, sem prazo declarado, e continuava sendo aplicado em 18/12. `app/docs/RELATO.md:4549`, `app/docs/RELATO.md:9745`.
+
+O paralelo de 1 a 8 da suite refere-se ao Django. O teto de seis itens independentes depende de CPU, load e health medidos. Nenhum dos dois estabelece autorização para executar baterias de host simultâneas. `.claude/skills/suite-e-pistas/SKILL.md:19-27`, `CLAUDE.md:288-289`.
+
+Não encontrei duração máxima total escrita para a bateria. O executor estabelece um teto individual dentro do laço serial; o orçamento total da bateria como obrigação de lei permanece [nao verificado]. `bin/suite_impacto_host.sh:16-65`.
+
+O MUTANTE-SO-NO-FIM altera quando rodam os mutantes do recorte da obra. A lista de mutantes de cada selo e o portão continuam devidos. `app/docs/CORTES.md:709`, `app/docs/PROMPTS.md:3983`.
+
+## 2. Quem depende do teto
+
+| Consumidor | Efeito do corte |
+|---|---|
+| Bateria de host | Executa `test_*.sh` em série. Timeout comprovado pelo rc 124/137 e stderr próprio produz `VOLTA_INFRA`, rc 71. Interrompe a bateria imediatamente. `bin/suite_impacto_host.sh:16-60` |
+| Volta intermediária | A bateria entra conforme os caminhos tocados. Rc 71 interrompe a seleção antes das labels Django e é propagado pela volta. `bin/suite_impacto.py:199-217,289-312`, `bin/suite.sh:256-277`, `bin/volta_intermediaria.sh:16-33,68-72` |
+| Inteira pre-opus e pouso | Pela porta da volta, a bateria completa precede a suite. Corte impede a suite de começar e produz infra quando Ruff está verde. A chamada direta da suite Django tem caminho próprio. `bin/volta_intermediaria.sh:73-103`, `bin/suite.sh:256-277` |
+| Pre-push | Executa selos específicos e sua própria suite. O teto de `selos_host` não é aplicado diretamente. `bin/pre-push.sh:14-38,159-200` |
+| Régua | Executa a pasta de selos serialmente por chamadas diretas a Bash, sem aquele teto. Rc diferente de zero interrompe antes da suite e do novo carimbo. `bin/regua.sh:138-145,196-206` |
+| Deploy | Executa seus próprios portões, incluindo o selo de reciclagem. A dependência do teto é indireta, pelo rito de certificação anterior ao pouso. `bin/deploy.sh:284-296,404`, `CLAUDE.md:171-174` |
+
+**A a9 está coerente com o código.** O anexo apresenta `VOLTA_INFRA`, rc 71 e `labels=0`. As 67 mortes impressas são prova parcial da execução. O selo inteiro só conclui verde depois dos demais mutantes e autoprovas. `bin/suite_impacto_host.sh:49-60`, `bin/tests/test_b3_solta_sozinho.sh:2286-2288`.
+
+Há ainda um problema de partida caso se tente mudar o teto no executor. A volta usa o executor da raiz chamadora e a pasta de selos da candidata. Alterar somente o executor na candidata pode deixar a própria volta submetida ao teto anterior. `bin/volta_intermediaria.sh:15-18`, `bin/suite.sh:272-277`, `bin/suite_impacto_host.sh:432-439`.
+
+## 3. Anatomia do `test_b3_solta_sozinho.sh`
+
+### Inventário
+
+| Unidade | Quantidade |
+|---|---:|
+| Casos originais | 81 |
+| Controles instrumentados, sem mutação | 81 |
+| Mutantes principais | 101 |
+| Autoprovas do executor | 26 |
+| **Total nominal de execuções de caso** | **289** |
+
+Contagem estática das listas, dos dois laços de casos, das chamadas `_mutante` e das autoprovas. As últimas incluem provas deliberadas de preparo quebrado, porta quebrada, sobrevivência e morte no passo errado. `bin/tests/test_b3_solta_sozinho.sh:1331-1339,1616-1626,1843-2123,2124-2285`.
+
+### Onde está o custo
+
+- Cada unidade reconstrói sua fixture de árvore e estado, prepara agentes e executa Git real. `bin/tests/test_b3_solta_sozinho.sh:55-95,115-138`.
+- Cada controle ou mutante prepara uma cópia de `bin/`, instrumenta a execução e compara rastros. São 208 passagens por `_mutante`, incluindo as autoprovas. `bin/tests/test_b3_solta_sozinho.sh:1843-1894,2124-2285`.
+- O próprio selo documenta aproximadamente sete chamadas por cópia. Já existe cache do código compilado, indexado por caminho e conteúdo. Ainda sobe um processo Python por chamada de porta. `bin/tests/test_b3_solta_sozinho.sh:1722-1732,1746-1772`.
+
+O número de chamadas varia conforme o caso e o passo em que o mutante morre.
+
+| Caso completo | Chamadas explícitas às portas |
+|---|---:|
+| `c_achado_solta` | 8 |
+| `c_so_o_opus_final_solta` | 18 |
+| `c_arvore_inteira` | 26 |
+
+As portas compostas `_armada`, `_parada` e `_solta` incluem varredura e merge consecutivos. `bin/tests/test_b3_solta_sozinho.sh:104-151,285-295,326-346`.
+
+A proporção real do tempo consumido por Git, Python, cópias e instrumentação permanece [nao verificado].
+
+### Série e independência
+
+Dentro de cada caso, os passos dependem do estado produzido pelo anterior. O mutante depende ainda do controle daquele mesmo caso, inclusive do rastro `ctl_portas_$5` e da identificação do passo que deve morrer. `bin/tests/test_b3_solta_sozinho.sh:136-151,1862-1894`.
+
+Casos de famílias distintas são candidatos a execução independente, desde que tenham suas próprias árvores, estados, shims, arquivos temporários e rastros. Hoje esses recursos são compartilhados dentro da execução do selo. `bin/tests/test_b3_solta_sozinho.sh:29-35,63-67,1746-1772`.
+
+### Comparação com os outros selos
+
+| Selo | Desenho |
+|---|---|
+| `test_codex_n_vagas.sh` | 6 lotes, 57 casos e 88 mutantes. Pai confere inventário, identidade dos resultados, mortes e conclusão dos lotes. `bin/tests/test_codex_n_vagas.sh:108-112,1415-1447` |
+| `test_censo_antes_da_vaga.sh` | 4 lotes, 8 famílias de origem, 8 controles e 168 mutantes. Pai exige as 184 unidades declaradas. `bin/tests/test_censo_antes_da_vaga.sh:28-41,136-165` |
+| Forno do censo | Reutiliza código compilado e cria processo próprio por chamada, com argumentos, diretório, ambiente e descritores. As famílias de origem continuam usando Python diretamente. `bin/tests/test_censo_antes_da_vaga.sh:219-236,2208-2217` |
+
+**Lotes cabem no B3.** Precisam agrupar controle e mutantes correspondentes, conservar as autoprovas e exigir resultado de cada unidade. Uma transposição direta da fila do censo perderia a dependência entre mutante e controle do B3. `bin/tests/test_b3_solta_sozinho.sh:1862-1894`.
+
+O forno exige adaptação maior. O B3 prova injeções pelo PATH, falhas de Git, ordem das chamadas, exceções e escritas anteriores à falha. O protocolo atual do forno transporta um ambiente específico. Copiá-lo diretamente poderia perder essas testemunhas. `bin/tests/test_b3_solta_sozinho.sh:401-439,846-908,1708-1772`, `bin/tests/test_censo_antes_da_vaga.sh:445-505`.
+
+Também seria insuficiente dividir a execução usando o argumento `$1` do B3, pois esse modo termina após os casos originais, antes dos controles e mutantes. `bin/tests/test_b3_solta_sozinho.sh:1618-1626`.
+
+## 4. Desenhos possíveis
+
+| Desenho | Custo e risco | Situação pela lei |
+|---|---|---|
+| Aumentar teto geral | Diff pequeno, espera maior diante de qualquer selo travado | Proibido |
+| Aumentar somente o teto do B3 | Executor e teste contratual precisam mudar. Prolonga o custo do selo | Proibido | [nao verificado]
+| Paralelizar a bateria completa | Muda a ordem, a interrupção no primeiro erro e a disputa por CPU | Contraria o desenho e os limites vigentes |
+| Baratear o B3 mantendo execução serial | Preserva protocolo e reduz trabalho por unidade. Ganho ainda precisa ser medido | Compatível |
+| Dois lotes internos do B3 | Pode reduzir tempo de parede com CPU disponível. Exige isolamento, inventário e guarda dos filhos | Compatível se conservar toda a prova |
+
+Fundamento da comparação: `app/docs/PROMPTS.md:3870,3983`, `app/docs/CORTES.md:695`, `bin/tests/test_suite_impacto.py:957-987`, `bin/tests/test_codex_n_vagas.sh:30-107`.
+
+**Recomendo baratear o próprio selo em série**, começando pela cura das fixtures e da normalização, aproveitando também a redução do custo de Git da CENSO-300. Medir o custo das cópias e dos processos auxiliares antes de acrescentar um executor de lotes. É o menor escopo que preserva o protocolo existente. `app/docs/RELATO.md:9703-9706,9726-9727`, `bin/tests/test_b3_solta_sozinho.sh:1722-1772,1843-1894`.
+
+Se ainda faltar folga, o segundo desenho é dois lotes isolados, com guarda de descendentes e conferência integral das 289 unidades. O teto externo usa `--foreground`. Os outros selos documentam por que precisam recolher os filhos antes de apagar temporários. `bin/suite_impacto_host.sh:47-48`, `bin/tests/test_censo_antes_da_vaga.sh:35-41`.
+
+### VM carregada
+
+Os anexos informam B3 verde em 256 s e dois cortes de 300 s. Vagas e censo, executados juntos, chegaram respectivamente a 690 s e 878 s. A medição independente desses números permanece [nao verificado]. [nao verificado]
+
+A cópia registra expressamente que duas baterias pesadas simultâneas foram erro de agenda. Registra também o B3 verde em 252 s, com 225 s de CPU. `app/docs/RELATO.md:8272,9776`.
+
+Existem quatro vCPU destinadas aos testes, compartilhadas com os processos de desenvolvimento. Paralelismo interno adicional pode aumentar a disputa sob carga. O ganho efetivo permanece [nao verificado]. `.claude/skills/infra-operacional/SKILL.md:14`.
+
+Há dois problemas distintos. O falso vermelho do B3 por normalização e o estouro de tempo. A cura registrada do primeiro passou em 378 s e 556 s sob load 11–15. Portanto, a estabilidade dentro dos 300 s ainda precisa ser demonstrada. `app/docs/RELATO.md:9726`.
+
+O `test_disjuntor.sh` também tem dívida independente do B3, com 645 s na base e 661 s na j9. Seu encurtamento já tem dona na CUSTO-DE-COORDENACAO. `app/docs/RELATO.md:5651,8196-8199`.
+
+## 5. Arquivos comuns e ordem de pouso [nao verificado]
+
+| Obra | Arquivos e interseções comprovadas |
+|---|---|
+| B3-SOLTA-INSTAVEL | `bin/tests/test_b3_solta_sozinho.sh`. `app/docs/RELATO.md:9726,9745` |
+| SELOS-LENTOS-CENSO-300 | `bin/disjuntor.py`, selo do censo, trecho do B3 em torno da linha 431 e selo novo `test_git_b3_direto.sh`. A redução do teto atingirá o executor quando houver folga. `app/docs/RELATO.md:24,9706,9727`, `app/docs/BACKLOG.md:1528` |
+| PETREA-CODEX-1212-0945 | Wrapper, disjuntor, selo da lista fechada e ajuste do molde do censo. Interseção real com a CENSO-300. `app/docs/PROMPTS.md:3940`, `app/docs/RELATO.md:8445` |
+| ESMERIL-DA-FABRICA | Selos `test_acorda.sh` e `test_rc_sem_colher.sh`, além da futura redação do rito. A queda no B3 é dependência da bateria. `app/docs/RELATO.md:9779,9798`, `app/docs/BACKLOG.md:2965` |
+
+Não encontrei prova de que as três obras principais alterem diretamente `bin/suite_impacto_host.sh`. O inventário completo de suas candidatas externas à cópia permanece [nao verificado].
+
+**Ordem proposta, já amparada pelos avais:**
+
+1. B3-SOLTA-INSTAVEL, em pouso próprio. [nao verificado]
+2. CENSO-300 sobre a árvore atualizada, preservando ambas as curas no selo B3.
+3. SELOS-DE-HOST-VERMELHOS-NO-MAIN, n9.
+4. ESMERIL, fatia 1.
+5. PETREA, fatia do wrapper.
+6. Demais fatias da ESMERIL.
+
+O aval determina que as duas curas precedam a n9. A escolha de pousar B3 antes do censo é de encaixe técnico, pois os dois tocam regiões diferentes do mesmo arquivo e a cura B3 já tem entrega registrada. `app/docs/PROMPTS.md:3983`, `app/docs/RELATO.md:9706,9726`, `app/docs/BACKLOG.md:2965-2966`.
+
+Essa sequência desfaz o ciclo registrado n9 → CENSO → PETREA → ESMERIL → n9. `app/docs/RELATO.md:9557`.
+
+## 6. Quem constrói hoje
+
+A cláusula foi alterada em 12/12, porém a habilitação do wrapper ainda espera seu próprio pouso. `CLAUDE.md:293-307`, `app/docs/BACKLOG.md:2966`.
+
+| Arquivo | Construtor autorizado |
+|---|---|
+| `bin/suite_impacto_host.sh` e `bin/tests/test_suite_impacto.py` | Codex, pelo rito geral de `bin/`. A mudança nominal da CENSO-300 segue a autorização da cura pelo Opus. `CLAUDE.md:279-284`, `app/docs/RELATO.md:4426`, `app/docs/PROMPTS.md:3983` |
+| B3, selo do censo e disjuntor nas duas curas | **Opus já**, pela exceção expressa de 18/12. `app/docs/PROMPTS.md:3983` |
+| Wrapper, disjuntor e selo na PETREA | Opus na fatia pendente que habilita a regra nova. `app/docs/PROMPTS.md:3940` |
+| Selos fechados da ESMERIL | Opus no rito atual registrado; partes comuns, Codex. `app/docs/RELATO.md:8159,9798` |
+
+A lista fechada inclui os selos que nomeiam os itens protegidos. `bin/codex_pergunta.sh:293-302`.
+
+Depois do pouso do wrapper, os caminhos entregues pela cláusula passam ao Codex, com mão única, inteira verde, Opus final independente e `APROVA-DIFF`. `bin/deploy.sh`, `bin/raspar_publico.py`, seus selos exclusivos e `.git*` continuam reservados ao Opus. `CLAUDE.md:297-307`.
+
+## 7. Pergunta que só Ronald responde
+
+**Nenhuma para o desenho recomendado.**
+
+O teto, a preservação das provas, o construtor, a concorrência da bateria e a ordem dos pousos já têm resposta escrita. A escolha da otimização interna é decisão técnica. `app/docs/PROMPTS.md:3870,3983`, `.claude/skills/paradas-e-avais/SKILL.md:40-45`.
+
+Elevar o teto ou dispensar prova exigiria novo corte. As candidatas existentes resolvem a questão pela preservação do teto e pela cura na origem. `CLAUDE.md:189-203`, `app/docs/LEIS.md:140`.
+
+---
+
+Leitura somente da cópia e dos anexos. Nenhum selo executado. A confirmação do hash por Git ficou [nao verificado], pois a cópia não contém o repositório Git. Uma janela inicial de leitura do B3 teve 140 linhas, acima do limite solicitado, sem justificativa prévia.
+
+## 18/12 17:04 · sessao dc8ce9fbab42 · MOTOR-LE-O-TURNO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | proximo: corrigir a regressao do dia da jornada e satisfazer o PRONTO financeiro | onde: app/ponto/turnos.py:1454
+
+## 1. Conferência dos achados de x_5
+
+| Achado anterior | Situação na árvore atual |
+|---|---|
+| BLOQUEIA 1 — Regressão fora da classe | **Parcialmente resolvido.** O V1 original foi corrigido, mas a mesma família de regressão continua alcançável com marcos noturnos distintos. `app/ponto/turnos.py:1454-1459,1293-1299` |
+| BLOQUEIA 2 — HE paga sem decisão | **Permanece.** O N9 continua documentando 288 min de HE automática. `app/ponto/tests/test_teto_vira_aviso.py:425-437` |
+| FILA 1 — Carimbo perdido ao reparear instâncias | **Permanece.** `app/ponto/turnos.py:1304-1305` |
+| FILA 2 — Lavra parcial substitui retrato | **Permanece.** `app/ponto/management/commands/lavrar_teto_do_dia.py:33-36` |
+| FILA 3 — Comentários falsos | **Parcialmente resolvido.** O comentário do fecho foi atualizado. Cron e comentários da lista continuam desatualizados. `app/ponto/turnos.py:1442-1444`, `app/config/crons.py:556-558`, `app/escala/services/cadastro_realidade.py:78,107` |
+
+## 2. CLASSE
+
+### BLOQUEIA 1 — A exceção ainda muda o dia de outro par fora do alcance autorizado
+
+A volta restaurou o teto civil, mas basta a jornada da véspera ter teto diário efetivo e cruzar a meia-noite para desarmar a separação. O código descarta justamente o valor do teto daquela jornada, sem exigir que tenha sido excedido. `app/ponto/turnos.py:1445-1459`.
+
+**Contraexemplo novo para os testes desta volta**, sem pausa nem intervenção da ata. [nao verificado]
+
+- Véspera D−1 com marcos 23:00–11:00. Teto de 960 min.
+- Dia civil D com marcos 04:00–06:00. Teto de 360 min.
+- Batidas em D, 00:00 E, 06:30 S, 10:00 E, 10:30 S.
+
+A primeira jornada tem 390 min. Excede o teto civil, cabe no teto da véspera e não satisfaz L-084 em nenhuma das duas leituras. O intervalo entre os pares é de 210 min, acima do teto de absorção. `app/ponto/turnos.py:85-89,307-315,388,1240-1249,1339-1342`.
+
+| Resultado | Main | Árvore atual |
+|---|---|---|
+| Primeiro par | Separado em fluxo, recuperado pelo O68b | Fechado diretamente |
+| Dia do primeiro par | D−1 | D−1 |
+| Dia do segundo par | D | **D−1** |
+| Realizado em D−1 | 390 min | 420 min |
+| Realizado em D | 30 min | Sem turno |
+
+Na main, o primeiro turno aberto ocupa D−1 enquanto o segundo é julgado. Na árvore atual, a saída do primeiro está em D, o que deixa a véspera disponível pela guarda de `_vespera`. O segundo par também satisfaz o envelope da véspera. `app/ponto/turnos.py:235-237,307-315,1293-1299,1464-1465,1503-1504,1070-1087,701-704`.
+
+A mesma regressão alcança um segundo par que efetivamente atravessa a meia-noite. Basta usar véspera 23:00–22:00 e segundo par 20:00 de D → 00:30 de D+1, conservando o primeiro par e os marcos civis acima. Os 270 minutos do segundo par mudam de D para D−1. `app/ponto/turnos.py:85-89,235-237,307-315,1454-1459`.
+
+O produtor está no caminho normal do pareador por segmentos e do motor mensal, que filtram ou atribuem os períodos pelo dia julgado. `app/ponto/turnos.py:1973-1976`, `app/ponto/motor_calculo_v2.py:2630-2666,2710-2713`.
+
+Ocorrência desses contraexemplos na frota [nao verificado].
+
+### V1, V2 e L-084 da volta anterior
+
+Os quatro subcasos novos preservam a trajetória da main pela leitura estática.
+
+| Caso | Motivo |
+|---|---|
+| V1, marcos iguais | `_do_dia_jornada=False`, conserva a separação civil e permite O68b. `app/ponto/turnos.py:89,1457-1459` |
+| V2, folga | Ausência de véspera apta, classe civil diurna. `app/ponto/turnos.py:293-298,1297-1299` |
+| V2, véspera diurna | O juiz da classe devolve falso. `app/escala/servico_jornada.py:111`, `app/ponto/turnos.py:297-298` |
+| Véspera deslocada | L-084 devolve `do_dia=False`, preservando o caminho anterior. `app/ponto/turnos.py:1240-1249` |
+
+O teste cobre essas quatro geometrias, deixando de fora a véspera cruzada com marcos distintos e L-084 inaplicável do contraexemplo acima. `app/ponto/tests/test_teto_vira_aviso.py:145-181`.
+
+### V3 — A impossibilidade geométrica está confirmada
+
+Para uma entrada em D atribuída à véspera, a saída precisa satisfazer:
+
+- `S ≤ hi(D−1) + teto_da_jornada`.
+- `E > hi(D−1)`.
+
+Logo, `S − E < teto_da_jornada`. O excesso positivo sobre esse teto é impossível nessa geometria. Marcos iguais usam o envelope, sem teto diário efetivo. `app/ponto/turnos.py:85-89,235-237,305-315`.
+
+O próprio N7 cobra que o par de 480 min já esteja fechado antes de O68b, embora o teto da jornada seja 732 min. Essa exigência conserva a trajetória responsável pelo BLOQUEIA 1. `app/ponto/tests/test_teto_vira_aviso.py:131-143`.
+
+### Alcance restante
+
+- Os onze pares de origem, os três representativos da comp. 10 e o col879 sintético satisfazem a exceção quando chegam ao fecho com os marcos fornecidos. `app/ponto/tests/test_teto_vira_aviso.py:22-40,57-75`, `app/ponto/tests/test_h_portao_teto_do_dia.py:33-42`.
+- Com dia civil igual ao dia da jornada, diurnos preservam o corte diário. Sem marcos, folga sem marcos, marcos iguais e plantão sem jornada declarada conservam o envelope. `app/ponto/turnos.py:85-89,1445-1459`.
+- Para teto efetivo excedido e jornada cruzada, até 1.560 min, não identifiquei uma classe elegível omitida pelo fecho. As guardas anteriores de absorção continuam podendo retirar a candidata. `app/ponto/turnos.py:1368-1395,1454-1459`.
+
+Cobertura integral dos pares de produção, inclusive os dois de 29/11 [nao verificado].
+
+## 3. ORDEM E LIMITES
+
+**Ordem conforme para uma mesma trajetória.** `_vespera` lê a entrada, os turnos anteriores e os marcos. Sua resposta independe de `cur["batidas"]`. Os ramos intermediários que consomem a candidata terminam em `continue`. O `append(b)` do fecho normal não altera os insumos dessa consulta. `app/ponto/turnos.py:1251-1261,1293-1300,1479-1503`.
+
+A divergência de dia demonstrada resulta da mudança de trajetória, registrada no BLOQUEIA 1.
+
+| Guarda | Conferência |
+|---|---|
+| L-084 | Predicado e leitura civil restaurados. Existe uma segunda consulta dos mesmos critérios sobre os marcos da jornada. `app/ponto/turnos.py:1240-1249,1445-1457` |
+| 732/733 min | Fecha sem aviso em 732 e com aviso em 733, para previsto de 492 min. `app/ponto/turnos.py:1453-1459,1510-1513` |
+| 1.560/1.561 min | Para teto de 732, fecha com aviso em 1.560 e separa em 1.561. `app/ponto/turnos.py:1454-1468` |
+| O68b e O95 | Corpos preservados. A lista recebida pode mudar, conforme BLOQUEIA 1. `app/ponto/turnos.py:1070-1087,1162-1173,1522-1523` |
+| Absorção | Guardas preservadas. A exceção pode alcançar a pausa deslocada que a main teria separado antes. `app/ponto/turnos.py:1368-1395,1479-1492` |
+| Degenerado | Conserva a entrada aberta e declara a saída órfã. `app/ponto/turnos.py:1498-1501` |
+
+**Previsto de 23 h e vão de 1.561 min:** fecha diretamente no E→S tanto na main quanto aqui. O teto diário é 1.620 min, a entrada está no marco e L-084 não se aplica. O68b é dispensável. O teste atual representa corretamente esse caminho. `app/ponto/turnos.py:85-89,1240-1249,1453-1454,1502-1513`, `app/ponto/tests/test_teto_vira_aviso.py:121-129`.
+
+## 4. CARIMBO
+
+- Escritor único `_declara_excesso_do_teto`, chamado na separação e no fecho efetivamente aceito. `app/ponto/turnos.py:176-180,1462-1463,1512-1513`.
+- A saída consumida como pausa deslocada passa pelo `continue` anterior ao escritor do aviso. `app/ponto/turnos.py:1488-1492`.
+- O leitor exige entrada aberta e saída órfã para separado. Para fechado, exige as duas pontas correspondentes. Deduplica pela identidade das duas batidas. `app/ponto/turnos.py:191-219`.
+- Os segmentos pareiam cópias e preservam PKs. A lavra lê os turnos finais. `app/ponto/turnos.py:1962-1976`, `app/ponto/services/teto_na_lista.py:61`.
+- A busca na árvore não encontrou leitor remanescente de `_separada_pelo_teto`. O escritor e o leitor atuais usam `_excesso_do_teto`. `app/ponto/turnos.py:176-199`.
+
+**FILA 1 — Resultado anterior perde seu aviso ao reparear as mesmas instâncias.** Conservar o turno fechado de 17:30 → 06:30 e reparear suas batidas com marcos corrigidos elimina também o carimbo que o resultado anterior lê. N8 verifica somente o resultado novo. `app/ponto/turnos.py:199,1304-1305`, `app/ponto/tests/test_teto_vira_aviso.py:183-202`.
+
+Consumidor C9 de produção que retenha simultaneamente os dois resultados [nao verificado].
+
+## 5. DINHEIRO
+
+### BLOQUEIA 2 — Continua possível aumentar HE paga sem decisão
+
+Para o dia comum da fixture, previsto líquido de 432 min, intrajornada suprimida de 60 min e batidas 17:30 → 06:30 contra marcos 21:30–05:42, a main separa pelo teto de 732 min. Na ausência de ata que substitua o pareamento, a saída órfã e a entrada aberta não produzem período pago completo. `app/ponto/turnos.py:1445-1453,1464-1468`, `app/ponto/adaptador_motor.py:60-86`, `app/ponto/motor_calculo_v2.py:667-682,3046-3050`.
+
+| Cadastro da janela | Base efetiva da HE após a cura | HE sem decisão individual |
+|---|---:|---:|
+| Ativa, duas pontas, piso e extra declarada zero | 492 min | 0 |
+| Ativa, saída desligada | 540 min | 48 HE50 |
+| Desligada | 780 min | 120 HE50 + 168 HE100 |
+| Sem cadastro de janela aplicável ou sem vigência | 780 min | 120 HE50 + 168 HE100 |
+
+Contas derivadas de `app/ponto/motor_calculo_v2.py:1562-1567,1876-1878,1928-1948,3053-3105,3147-3162`.
+
+O N9 usa corretamente `minutos_base_da_he=None`. Nesse estado, o leitor utiliza `minutos_trabalhados`, de 780 min. A diferença é `780 − 432 − 60 = 288 min`. `app/ponto/motor_calculo_v2.py:281-285,1987-1992`, `app/ponto/tests/test_teto_vira_aviso.py:425-437`.
+
+Mesmo quando a janela está ativa nas duas pontas, um piso de 60 min permite os 48 min posteriores ao marco. Uma extra declarada de 60 min antes da entrada também permite 60 min de HE pelo cadastro, sem `DecisaoHE` individual. São configurações previstas nos modelos. `app/colaboradores/models.py:69-80`, `app/escala/models.py:77-85`, `app/ponto/janela_he.py:127-136,197-200`.
+
+### Contraexemplo com janela integralmente ativa
+
+Permanece o contraexemplo de x_5, com os mesmos marcos, dia comum, sem véspera apta e batidas 00:00 E → 22:00 S em D.
+
+- Vão de 1.320 min.
+- Pareador mede a entrada a 150 min da ocorrência mais próxima do marco. L-084 fica inaplicável e a exceção fecha o par. `app/ponto/turnos.py:332-346,1240-1249,1454-1459`.
+- Motor mede 1.290 min de distância da entrada ao marco de D e 462 min da saída ao marco de D+1. L-084 desativa sua janela. `app/ponto/janela_he.py:20-70`, `app/ponto/motor_calculo_v2.py:1743-1758,2184-2202`.
+- Com previsto de 432 e suprimido de 60, resultam **828 min de HE**, divididos em 120 HE50 e 708 HE100. `app/ponto/motor_calculo_v2.py:3147-3162`.
+
+Execução dessa geometria e existência em produção [nao verificado].
+
+### Caminho até o gravado
+
+| Etapa | Sítio |
+|---|---|
+| Pareamento e períodos | `app/ponto/motor_calculo_v2.py:551-553,578-579` |
+| Dia julgado e cálculo do período | `app/ponto/motor_calculo_v2.py:2657-2666,2740-2745` |
+| Base da HE e rubricas | `app/ponto/motor_calculo_v2.py:3053-3105,3147-3162` |
+| Publicação da pendência | `app/ponto/services/espelho.py:741-768,817,956-965` |
+| Retrato de HE sem decisão | `app/ponto/services/he_pendente_lavrado.py:98-116` |
+| Soma e escrita mensal | `app/ponto/motor_calculo_v2.py:345-353`, `app/ponto/services/fechamento.py:1216-1221,1417-1426` |
+| Escrita diária pelo mesmo resultado | `app/ponto/services/fechamento.py:1461-1478`, `app/ponto/services/dia_pago.py:202-210,394-395` |
+
+Com janela desligada, o espelho deixa de produzir a pendência. A retenção do exportador depende das pendências lavradas e, portanto, não intercepta esses minutos pelo motivo HE sem decisão. `app/ponto/services/espelho.py:740-768`, `app/folha/export.py:1128-1145`.
+
+### Dobra autorizada
+
+Na fixture N4, a base de 492 menos os 60 min suprimidos produz 432 min de dobra. O componente feriado integra HE100 e é contado uma vez. `app/ponto/tests/test_teto_vira_aviso.py:370-377`, `app/ponto/motor_calculo_v2.py:1994-2016,349-357`.
+
+Os 1.728 min das quatro dobras informadas no anexo correspondem aritmeticamente a quatro vezes 432. A classificação efetiva de cada feriado e o DIFF integral das competências 10, 11 e 12 permanecem [nao verificado].
+
+### Competências exportadas
+
+A guarda específica protege a competência 09/2026 nas empresas que a entregaram. `app/ponto/services/fechamento.py:39-53,773-775,855-857`, `app/ponto/services/dia_pago.py:484-493`.
+
+Fora da guarda, o gravado pode ser atualizado pelo recálculo genérico, inclusive por evento, conforme L-113. `app/ponto/services/fechamento.py:759-765,1417-1426,2266`, `app/docs/LEIS.md:160-161`.
+
+O aval permite o recálculo da 10 e da 11 e determina o encaminhamento da diferença da 10 ao DP. `app/docs/CORTES.md:714`, `x_7_aval.txt:2`.
+
+Alteração efetiva de competência exportada e satisfação do PRONTO financeiro da frota [nao verificado].
+
+## 6. LISTA C9
+
+- **Contador:** `total=len(itens)` e as ocorrências da lista são contadas individualmente. A igualdade é válida para o mesmo universo apresentado. O campo `universo` conta colaboradores examinados. A lista pode excluir colaboradores indisponíveis ou empresas fora do filtro. `app/ponto/services/teto_na_lista.py:52-54,86-93`, `app/escala/services/cadastro_realidade.py:1077-1079,1136-1138`.
+- **Dono:** insumos montados por competência do dia, vínculo do dia e juiz existente. A resolução de divergências entre assinaturas continua passando pelo mesmo juiz. `app/ponto/services/teto_na_lista.py:62-80`, `app/ponto/management/commands/e6_oraculo.py:182-193`, `app/escala/services/cadastro_realidade.py:1199-1250`.
+- **Snapshot antigo:** ausência de `situacao` recebe `separado`. `app/ponto/services/teto_na_lista.py:111-123`.
+- **Idempotência sequencial:** preservada pela chave histórica e `update_or_create`. Concorrência com `escopo_id=None` [nao verificado]. `app/ponto/services/teto_na_lista.py:101-108`, `app/inteligencia/models.py:89,103-105`.
+- **Texto:** as duas situações constam individualmente em português, acompanhadas pelos horários e duração. `app/escala/services/cadastro_realidade.py:432-440`.
+
+**FILA 2 — Lavra parcial substitui o retrato anterior.** Se falhar a medição de um colaborador, seus itens são descartados. O comando grava o retrato parcial antes de sair com erro. Comportamento herdado da main. `app/ponto/services/teto_na_lista.py:81-93`, `app/ponto/management/commands/lavrar_teto_do_dia.py:33-36`.
+
+**FILA 4 — Dia do turno e marcos civis podem divergir no C9 separado.** Com véspera 23:00–01:30, dia civil 04:00–06:00 e batidas 00:00 → 08:00, o teto civil de 360 separa. A entrada aberta pertence à véspera, cujo teto de 390 também impede O68b. A lista publica a data e o vínculo da véspera, mas mostra os marcos civis 04:00–06:00 como cadastrados. Inconsistência herdada da main. `app/ponto/turnos.py:307-315,1445-1465,1070-1079,206-218`, `app/ponto/services/teto_na_lista.py:62-80`.
+
+## 7. Classes de reprovação e selos
+
+| Verificação | Resultado |
+|---|---|
+| Segundo juiz | Classe consultada pela autoridade existente. A exceção ainda desconsidera o valor do teto da jornada consultada, conforme BLOQUEIA 1. `app/escala/servico_jornada.py:104-111`, `app/ponto/turnos.py:1457-1459` |
+| Segundo escritor | Carimbo e lavra conservam seus escritores próprios. `app/ponto/turnos.py:176-180`, `app/ponto/services/teto_na_lista.py:101-108` |
+| Relógio fora da borda | A projeção civil restaurada recebe explicitamente o timestamp da entrada. `app/ponto/turnos.py:1445` |
+| Derivação paralela | A classe e o dia usam funções existentes. Permanece a diferença entre distância circular do pareador e distância ancorada do motor, demonstrada no BLOQUEIA 2. `app/ponto/turnos.py:332-346`, `app/ponto/janela_he.py:20-70` |
+| Campo com dois significados | BLOQUEIA 1 e FILA 4. `app/ponto/turnos.py:1445-1459,206-218` |
+| Selo sem mordida | N7 cobra precisamente a antecipação do fecho que permite a regressão remanescente. `app/ponto/tests/test_teto_vira_aviso.py:131-143` |
+
+### Registros alterados
+
+- `test_contract_no_batida_date` registra a projeção civil realmente existente em `parear_turnos`. A expressão e a ocorrência correspondem ao sítio restaurado. `app/ponto/tests/test_contract_no_batida_date.py:401`, `app/ponto/turnos.py:1445`.
+- `test_medida_turno_do_par` registra o escritor renomeado e a função interna `_teto_do_fecho`, que existem e são chamadas pela composição do juiz. `app/core/tests/test_medida_turno_do_par.py:159,188`, `app/ponto/turnos.py:176,1240,1447,1462`.
+- Os registros correspondem à composição estática. Não identifiquei outra projeção civil introduzida e escondida pela volta. A composição, por desenho, exclui seus integrantes dos contadores externos e não certifica a correção da decisão interna. `app/core/medida_turno_do_par.py:380-398`.
+
+**FILA 3 — Documentação restante:** o cron ainda descreve exclusivamente separados, comentários da lista ainda pressupõem cardinalidade por dia e `_cabe_na_jornada_da_vespera` afirma que o juiz da classe garante marcos distintos, embora aceite igualdade. `app/config/crons.py:556-558`, `app/escala/services/cadastro_realidade.py:78,107-112`, `app/ponto/turnos.py:229-230`, `app/escala/servico_jornada.py:104-111`.
+
+## Fecho
+
+O V1 anterior foi corrigido. A regressão de pertença persiste para uma véspera cruzada válida cujo teto sequer foi excedido. O bloqueio financeiro também permanece, inclusive com configurações válidas de janela ativa. `app/ponto/turnos.py:1454-1459`, `app/ponto/motor_calculo_v2.py:1720-1758,1928-1930,3147-3162`.
+
+RED, mutantes, DIFF de frota e identidade Git da cópia [nao verificado].
+
+Verificação somente por leitura. Nenhum arquivo alterado.
 
 ## 18/12 17:02 · sessao fd436bb8b12c · - · - · origem=Ronald (tmux)
 
@@ -1869,47 +2256,4 @@ Controles x₄:
 
 Execução dos testes e dados de frota [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
 
-## 18/12 16:29 · sessao d715ccbfb812 · - · - · origem=Ronald (tmux)
-
-**Fatia 1 proposta — 8 → 7.** Migrar o sítio 4, `Motor12x36.calcular_periodo`, para consumir a resposta do juiz. Existe RED explícito F7c, marcado `expectedFailure`. Cadastro 08–17, pausa 12–13, batidas 09:30/12/13/15, 330 minutos brutos. A lei exige 270 trabalhados, a main conta 330. As distâncias de 90 e 120 minutos excluem L-084. `app/ponto/tests/test_o280_bateria_da_lei.py:2086-2110`, `app/ponto/motor_calculo_v2.py:3065-3097`, `app/docs/LEIS.md:82,118`.
-
-**Alternativa igualmente localizada** é o sítio 6 do Partido, corrigindo L-131. Dois vãos de 15 minutos e devido diário de 60 produzem 30 minutos de déficit, integralmente no último período. O algoritmo atual, caso reconheça ambos os vãos, calcula 45 + 45. `app/ponto/motor_calculo_v2.py:3253-3297`, `app/docs/LEIS.md:154`.
-
-### Destino dos dez sítios externos
-
-| Nº x₂ | Destino proposto |
-|---:|---|
-| 1 | Migrar a valoração do piso para `periodos_do_dia` na primeira fatia que consuma pausa batida. Preservar o reconhecimento geométrico das marcas, inclusive abaixo do piso. `app/ponto/turnos.py:508-529`, `app/ponto/adaptador_motor.py:81`, `app/escala/utils.py:468`. |
-| 2 | Migrar a decisão da pausa para o juiz na fatia de desconto efetivo. Preservar `realizado_do_dia` como autoridade da soma do realizado e explicitar campos de fato e desconto financeiro. `app/ponto/turnos.py:690-778`, `app/core/juizes.py:202,1220`. |
-| 3–4 | Permanecem na O280/O287. `Regua.minimo_de_intervalo` e `intra_indenizada_do_dia` pertencem à cadeia `periodo_do_dia` → `reler`, cujo chamador produtivo permanece [nao verificado]. `app/ponto/calculador/periodo.py:195-209,307-356,755-763`, `app/docs/BACKLOG.md:1762,1770`. |
-| 5 | No caminho da testemunha, consumir segmentos já decididos pelo juiz, incluindo pausa de borda. A evolução geral da releitura fica na O280. `app/ponto/calculador/periodo.py:287-304`, `app/ponto/calculador/alimentacao.py:145-175`. |
-| 6 | Fora, O280/O287, conforme decisão x₄ B1a/D17. Preservar o gabarito legado v3 de 300 contra v2 de 330 no controle L-084. `app/ponto/calculador/periodo.py:747-771`, `app/docs/BACKLOG.md:1762,1770`. |
-| 7 | No caminho da testemunha, somar segmentos explicitamente informados. A medição dos vãos por conta própria fica no saldo do instrumento. `app/ponto/calculador/nucleo.py:143-159`, `app/ponto/calculador/alimentacao.py:518-522`. |
-| 8 | Fora, APOSENTA-ORACULO-1112-1645, em pouso próprio. O oráculo cru permanece termômetro até a liquidação. `app/ponto/calculador/nucleo.py:236-258`, `app/ponto/management/commands/e6_oraculo.py:153`, `app/docs/BACKLOG.md:2904-2905`, `app/docs/PROMPTS.md:3766`. |
-| 9–10 | O produto passa a receber a indenização do juiz. A eliminação das decisões da testemunha fica no pouso próprio do instrumento, conforme x₃ CONFERE, ORACULO. Esses dois sítios alimentam uma lavra `oraculo`, separada da versão `motor` lida por calendário e exportação. `app/ponto/calculador/regras.py:823-832,849-871`, `app/ponto/calculador/alimentacao.py:600-625`, `app/ponto/services/fechamento.py:1505-1529`, `app/docs/LEIS.md:133`. |
-
-### Leitores e testes [nao verificado]
-
-- Grade, espelho, defesa da escala e serviços de borda consomem o realizado. Todos devem receber a decisão correspondente da mesma autoridade. `app/escala/utils.py:2202`, `app/escala/regua_defesa.py:358`, `app/ponto/services/espelho.py:284-285`, `app/ponto/services/bordas_realizado.py:76`.
-- Diagnóstico CADASTRO x REALIDADE deve substituir a subtração de `intervalo.minutos` pelo campo de pausa apropriado à sua pergunta. `app/escala/services/cadastro_realidade.py:270-305`.
-- Inverter 59 batidos/0 indenizados para 59/1. `app/ponto/tests/test_intra_tolerancia.py:34-37`, `app/docs/LEIS.md:80`.
-- Inverter os testes de nenhuma batida e flag True ou False, de 60 para 0 indenizados na classe B1 descrita. A leitura da flag está adiada pela própria última coluna da L-031, ratificada por x₃ CONFERE. `app/ponto/tests/test_intervalo_universal.py:53-65`, `app/docs/LEIS.md:79`.
-- Manter a guarda de ausência de leitura direta da flag pelo motor. Transferir a guarda do leitor nominal único à autoridade. `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:156-189`, `app/ponto/tests/test_e3_completa_o_marco_manda.py:177-189`.
-- Nos controles de cadastro fixo 07–19/11–12, E07/S19 e E07/S20, indenização passa de 60 a 0, preservando HE respectivamente 0 e 60. A pausa gozada permanece com indenização zero. `app/ponto/tests/test_he_intra_dobrada.py:76-104`.
-- No Partido, preservar o controle de devido 180 e gozo 160, com indenização distribuída em 0/20. `app/ponto/tests/test_ramo2b_c2h_saida.py:147-166`.
-- O teste de fato livre sem pausa, hoje 540 minutos, exige revisão explícita para distinguir realizado factual de desconto financeiro por duração. `app/ponto/tests/test_realizado_do_dia_autoridade.py:50-54`, `app/ponto/turnos.py:693-700`.
-
-A referência vigente da obra no BACKLOG é `app/docs/BACKLOG.md:2903`. A fixture `test_intervalo_pre_assinalado.py` da c71 está ausente da cópia, e seus controles provêm do anexo x₄.
-
-## 18/12 16:29 · sessao 293430839648 · - · - · origem=Ronald (tmux)
-
-- **Desconto main:** ler `intra_descontada` de cada período final. No crédito de dia aberto, capturar também `_pc.intra_descontada` em 2839 e confirmar a aceitação em 2847. O campo conserva o desconto da base inclusive quando o líquido vira pendência. A indenização efetivamente apurada vem dos períodos normais e FT. `app/ponto/motor_calculo_v2.py:247-261,384-392,1654-1675,2838-2857`, `app/ponto/services/fechamento.py:1271`.
-- **L-084:** usar as pontas reais do dia julgadas pelos turnos, `marco_de_saida`, `minutos_ate_o_marco` e `_cadastro_nao_descreve`. Evitar reaplicar a decisão aos deltas arredondados do relatório. `app/ponto/motor_calculo_v2.py:1769-1813,2186-2201,2241-2258`.
-- **Sem vínculo:** consultar `vinculo_do_dia`. O juiz de turnos mantém segmentos sem dono e permite medir pares fechados inclusive quando o fechamento sequer os apura. O ramo órfão transporta somente trabalhado. `app/escala/alimentacao.py:240-299`, `app/ponto/turnos.py:1864-1879,1917-1959`, `app/ponto/services/fechamento.py:1022-1034,1065-1081`.
-- **Completude desigual:** ler `papeis` do juiz, pelas chaves de `CelulaDia.PARES_PAUSA_DNA`; contar pontas acesas por pausa declarada. Estado indeterminado deve ser registrado. `app/ponto/juiz_batida.py:268-272,321-350,377-406`, `app/escala/models.py:1810`, `app/ponto/marcos.py:20-28`.
-- **Duração parcialmente noturna:** ler modo congelado ou, sem célula, `_intervalo_livre`; consultar `intervalo_cadastrado`, exigir ausência de pausa reconhecida e interseção noturna parcial pelos métodos reais. A duração numérica histórica não consta do DNA produzido nesta cópia. `app/ponto/juiz_batida.py:407-417`, `app/escala/models.py:252-259`, `app/ponto/motor_calculo_v2.py:82-119,1103-1105`, `app/ponto/management/commands/gerar_celulas.py:83-113`.
-- **Pausa em parte:** obter as janelas declaradas pelo juiz ou produtor oficial `montar_lampadas` e medir recorte estritamente entre zero e o nominal por `_intervalos_na_janela` e `_intra_real`. `app/ponto/management/commands/gerar_celulas.py:36-74`, `app/ponto/motor_calculo_v2.py:2098-2165`.
-
-A janela de leitura `app/ponto/motor_calculo_v2.py:1677-1807` excedeu a dieta em 11 linhas. Nenhum arquivo foi alterado.
-
-_4352 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4354 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
