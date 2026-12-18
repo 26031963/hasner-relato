@@ -1,7 +1,153 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:36** · publicado em **18/12/2026 20:37** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:42** · publicado em **18/12/2026 20:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:42 · sessao 8b94cce78735 · PISTA-PESO · leitura · origem=Code
+
+RESUMO: bloqueia 3 | proximo: reduzir | onde: x_5_brief.md:23
+
+## 1. Decisão pela lei viva
+
+**DECIDIDO PELA LEI — PRINCIPIO, MENOS-E-MAIS: reduzir o escopo técnico, cumprindo integralmente os dois avais.** (CLAUDE.md:158-180, x_9_avais.txt:1-2)
+
+- **PISTA-PESO-SCRIPTS:** o mesmo `onde:` aparece nas duas rodadas, com duas divergências técnicas na primeira e dois bloqueios na segunda. A leitura está justificada pelo LAÇO. (x_3_scripts_7a.md:14-17, x_4_scripts_8a.md:14-17, CLAUDE.md:212-219)
+- **PISTA-PESO:** o `onde:` mudou entre as conferências. A condição automática do LAÇO por repetição de arquivo não se configura. (x_1_peso_7a.md:1, x_2_peso_8a.md:1, CLAUDE.md:212-219)
+
+A decisão anterior de conservar ambas as pistas fechadas até publicar o cliente criou uma dependência circular. Essa exigência pode sair. (x_6_laco_anterior.md:15, x_5_brief.md:23, bin/suite.sh:815-819)
+
+Quanto afeta, em colaboradores e minutos por competência, conforme LACO-MEDE-IMPACTO: [nao verificado]. O aval desta obra estabelece medidas operacionais próprias, por pista. (app/docs/CORTES.md:717, x_9_avais.txt:1)
+
+## 2. O que os avais exigem
+
+| Obrigação literal | Fonte |
+|---|---|
+| Admissão por peso nas duas pistas, preservando a certificação em parallel 8. | x_9_avais.txt:1 |
+| NOC e vercodex consultando as pistas em paralelo, com prazo individual e indicação de "sem resposta". | x_9_avais.txt:1 |
+| Servidor e executor provenientes do repositório versionado. | x_9_avais.txt:1 |
+| Quatro medidas por pista, 2 h antes e depois, registradas no RELATO. | x_9_avais.txt:1 |
+| Retenção do histórico, condicionada à varredura integral pelo `estado`. | x_9_avais.txt:2 |
+
+A condição da retenção está satisfeita. O `estado` percorre todos os diretórios antes de selecionar os oito últimos terminados. (x_7_servidor.sh:34-40)
+
+A entrega dos painéis continua devida. Pode ter pouso próprio. Sua conclusão está [nao verificado]. (x_9_avais.txt:1, x_5_brief.md:4) [nao verificado]
+
+### Acrescentado ao brief
+
+| Acréscimo | Decisão pela redução |
+|---|---|
+| FIFO estrita, contador persistente, precedência do legado, prazo de 60 s para pasta sem PID. | Preservar a ordem da fila. Retirar a implementação prescrita e o prazo arbitrário. (x_5_brief.md:21, x_8_roda.sh:11-23) |
+| Reserva atômica, recuperação de dono morto e tratamento de Docker inconclusivo. | Preservar as garantias. Deixar o mecanismo ao construtor. (x_5_brief.md:22, x_8_roda.sh:25-34,54-65) |
+| Fechamento simultâneo das duas pistas até o deploy do cliente. | Retirar. A compatibilidade permite instalação independente. (x_5_brief.md:23, bin/suite.sh:501-516) |
+| Retenção de 200 terminados e regra especial para a idade dos cancelados. | Manter 200 como limite técnico e simplificar o tratamento dos cancelados. (x_5_brief.md:24) |
+| SHA256 no próprio ping. | Pode sair. Conferir os hashes na instalação satisfaz o versionamento sem exigir cálculo por consulta. (x_5_brief.md:26, x_9_avais.txt:1) |
+| Fórmula específica de estimativa, múltiplos de 8 e milésimos. | Retirar a fórmula prescrita. Preservar a estimativa ponderada, a escolha de rota e a precisão do limite existente. (x_5_brief.md:27, bin/tests/test_suite_pista_c16.sh:224-233,365-366) |
+| Obra opcional no verbo `cancela`, `SSH_CONNECTION` obrigatório e formato detalhado do log. | Retirar essas prescrições. Preservar a autoria, o registro da sessão e a trilha exigida pelo contrato. (x_5_brief.md:31, app/docs/RELATO-ARQUIVO.md:45752) |
+| ID gerado pelo próximo segundo livre. | Preservar formato e unicidade. Deixar a geração ao construtor. (x_5_brief.md:29, x_7_servidor.sh:24-27, bin/suite.sh:670-674) |
+
+O contrato do `cancela` é anterior aos dois avais e continua obrigatório. O servidor atual devolve 64 para ID desconhecido, publica `rc` antes da limpeza e nunca executa a limpeza do banco prevista no contrato. É bug provado no caminho da obra. (app/docs/RELATO-ARQUIVO.md:45752, x_7_servidor.sh:47-54, CLAUDE.md:23-25)
+
+A cronologia precisa de todos os acréscimos, volta por volta, está [nao verificado].
+
+## 3. Compatibilidade e ordem dos pousos
+
+| Cliente | Servidor | Compatibilidade |
+|---|---|---|
+| Atual | Atual | Contrato existente. (bin/suite.sh:501-516, x_7_servidor.sh:10-40) |
+| Atual | Novo | Compatível pelo formato especificado no brief. A expressão do ping aceita campos adicionais antes da data e o estado preserva sua gramática. (bin/suite.sh:502-516, x_5_brief.md:26,59) |
+| Novo | Atual | Inelegível pelo desenho do brief, pois faltam os campos de peso. (x_7_servidor.sh:10, x_5_brief.md:27) |
+| Novo | Novo | Contrato previsto. Implementação e execução [nao verificado]. (x_5_brief.md:26-27) |
+
+A compatibilidade do cliente atual com o servidor novo basta para ordenar os pousos. Durante esse intervalo, o cliente ainda estima pelas duas vagas antigas, mas o servidor novo decide efetivamente a admissão pelo peso. (bin/suite.sh:514-547, x_5_brief.md:20)
+
+### Ordem mínima
+
+1. **Pouso A:** versionar servidor, executor e seus selos. Certificar com o `suite.sh` atual da própria cópia, contra as pistas atuais. (CLAUDE.md:171-174, bin/suite.sh:815-819)
+2. Fechar efetivamente uma pista, drenar seus processos e jobs antigos, instalar o par novo, conferir e reabrir. Repetir na outra. (x_7_servidor.sh:25-27, x_5_brief.md:23)
+3. **Pouso B:** alterar o cliente e seus selos. Agora a própria cópia pode certificar contra as pistas novas e abertas. (bin/suite.sh:792-798,815-819, x_5_brief.md:27)
+4. Entregar os painéis em pouso independente, completando o aval. (x_9_avais.txt:1) [nao verificado]
+
+**Uma pista por vez é possível.** A exclusão entre executores antigos e novos precisa valer dentro de cada pista, onde eles compartilham `runs`, worktrees e containers. O cliente atual também tenta a outra pista elegível quando recebe recusa sem ID. (x_8_roda.sh:5-9,48-65, bin/suite.sh:637-656)
+
+Se a exigência de exclusão for simultânea entre as duas máquinas, é necessário drenar ambas antes de reabrir a primeira. O aval define a capacidade individual de cada pista. (x_9_avais.txt:1)
+
+Na volta, a ordem é inversa. Certificar e publicar primeiro a reversão do cliente, ainda com servidores novos disponíveis, depois restaurar cada pista separadamente. O desligamento somente termina após conferir ambas. (bin/suite.sh:502-516,815-819, app/docs/PISTA.md:174-179)
+
+## 4. Bloqueios dos laudos
+
+| Bloqueio | Procede? | Menor mudança |
+|---|---|---|
+| x_2, pouso circular | **Sim.** O pouso exige o cliente da própria cópia e não dispõe de VM. (bin/suite.sh:397-410,815-819) | Dividir servidor e cliente em dois pousos. |
+| x_2, falha no primeiro rename | **Sim.** O servidor antigo continua aceitando `pede`. (x_7_servidor.sh:11-27) | Distinguir falha anterior ao fechamento efetivo de falha posterior. |
+| x_4, falha no primeiro rename | **Sim.** É o mesmo bloqueio anterior. (x_5_brief.md:23,52) | Aplicar a mesma correção. |
+| x_4, cancelamento pendente | **Sim.** Durante a limpeza, `rc` inexiste. Consultar somente `rc` permite lançamento indevido. (x_5_brief.md:31,55-56, x_8_roda.sh:49-60) | Garantir que o cancelamento pendente também impeça o lançamento, sob exclusão concorrente. |
+
+Há ainda um motivo concreto para simplificar a decisão 8. No selo existente, com 16 núcleos, duração de 1801 s e um job rodando há 2 s, a fórmula antiga produz 1800 s. Aplicar a fórmula prescrita no brief, considerando pesos 8, daria 2699,5 s. Convém deixar a fórmula ao construtor, preservando as asserções de limite e de precisão. (bin/tests/test_suite_pista_c16.sh:89-100,114-117,224-233, x_5_brief.md:27)
+
+## 5. Texto final para colar no brief
+
+### Decisões substitutas
+
+- **2. Fila.** Preservar a ordem de chegada, inclusive na virada do ano. Pedido anterior ainda inconclusivo não pode perder sua vez por corrida de lançamento. A recuperação de pedido abandonado permite que a fila prossiga. (x_5_brief.md:21, x_8_roda.sh:11-23)
+
+- **3. Reserva.** Admissão e reserva são indivisíveis. A soma dos pesos reservados nunca excede os núcleos. Dono morto não libera peso enquanto seu container existir ou sua saída for inconclusiva. Peso superior à capacidade é recusado antes do aceite. (x_5_brief.md:22, x_9_avais.txt:1)
+
+- **4. Instalação e volta.** Pousar primeiro servidor e executor, mantendo o cliente atual. Instalar uma pista por vez. Após o fechamento efetivo, recusar novos pedidos e cancelamentos, preservar consultas e drenar todas as operações anteriormente admitidas. Trocar executor somente após comprovar a drenagem. Conferir o par instalado antes de reabrir. Falha anterior ao fechamento conserva a versão anterior. Falha posterior impede a reabertura. Na volta, restaurar o histórico sem sobrescrita e preservar a recusa dos pedidos novos suspensos durante a troca. Somente então reabrir pelo servidor anterior. (x_7_servidor.sh:11-40, x_5_brief.md:23, bin/suite.sh:501-516,815-819)
+
+- **5. Retenção.** Conservar em `runs` os jobs inconclusivos e os 200 terminados visíveis mais recentes. Arquivar os demais sem apagar recibos. As consultas por ID continuam funcionando nos dois locais, e `estado` conserva os oito últimos terminados visíveis. Arquivamento e consultas concorrentes preservam os recibos. (x_5_brief.md:24, x_7_servidor.sh:28-45)
+
+- **6. Custo.** O estado e a espera pela vez não geram processos por entrada do histórico. (x_7_servidor.sh:34-40, x_8_roda.sh:11-23)
+
+- **7. Protocolo.** Preservar os formatos do ID, estado, recibo e log, conforme o contrato do cancelamento. O ping informa capacidade, pesos em voo e na fila e fechamento, mantendo a data no final. Conferir os hashes instalados. (x_5_brief.md:26, bin/suite.sh:502-516,670-674)
+
+- **8. Rota.** A vaga imediata considera o peso efetivo do pedido, inclusive o padrão 8. Sem vaga imediata, estimar a espera pela capacidade, pesos e duração dos recibos válidos, preservando a escolha da menor espera e o limite exato de hoje. Sem medida válida para estimar, com pista fechada, incompatível ou incapaz de comportar o pedido, a pista fica inelegível. Preservar todas as garantias vigentes de certificação e retorno. (bin/suite.sh:514-547,589-606,665,792-798, x_7_servidor.sh:15-23)
+
+- **10. Identidade.** Cada pedido aceito recebe ID exclusivo no formato atual, inclusive sob concorrência e diante de IDs arquivados. (x_5_brief.md:29, x_7_servidor.sh:24-27)
+
+- **11. Desligamento.** Ronald decide expressamente a volta, inclusive por regressão comprovada. A sessão reverte e certifica primeiro o cliente com as pistas novas disponíveis. Após publicação bem-sucedida, restaura cada pista conforme a decisão 4. Confere os hashes, os recibos anteriores e um pedido completo. Falha impede declarar o desligamento concluído. As quatro medidas do aval são registradas por pista. (app/docs/PISTA.md:174-179, x_9_avais.txt:1, bin/suite.sh:815-819)
+
+- **12. Cancela.** Cumprir integralmente o contrato existente. ID inexistente ou inexato sai rc 2. O cancelamento encerra o container e limpa exclusivamente os bancos do job. Uma vez concluído, o ID desaparece do estado e a espera informa `cancelado`, rc 130. Cancelamento pendente impede lançamento, inclusive com `rc` ausente. Falha informa o passo, mantém a limpeza retomável e jamais libera peso antes de confirmar a saída do container. A sessão registra a volta superada no RELATO e o servidor registra autoria, horário, ID e medida antes e depois. (app/docs/RELATO-ARQUIVO.md:45752, x_5_brief.md:31, x_8_roda.sh:49-60)
+
+### RED que entra ou muda
+
+| Caso | Garantia cobrada |
+|---|---|
+| Compatibilidade entre pousos | Cliente atual aceita servidor novo. Cliente candidato recusa versão incompatível e certifica pela própria cópia após instalação. (x_5_brief.md:59-60, bin/suite.sh:815-819) |
+| Falha antes do fechamento | Servidor anterior permanece operacional e a troca do executor não prossegue. (x_7_servidor.sh:11-27) |
+| Falha depois do fechamento | Entrada permanece recusada até troca ou volta segura. (x_5_brief.md:52) |
+| Instalação e volta concorrentes | Preservar os casos de pedido suspenso, executor em voo, consulta antiga e colisão no histórico, exercitados por pista. (x_5_brief.md:47-51) |
+| Falha na reversão do cliente | Nenhum servidor anterior é reinstalado enquanto a reversão estiver inconclusiva. (x_5_brief.md:53, bin/suite.sh:502-516) |
+| Cancelamento pendente | Falha na limpeza, `rc` ausente e tentativa concorrente de lançamento resultam em zero container novo. Repetição conclui a limpeza uma vez. (x_5_brief.md:55-56) |
+| Pasta sem PID | Preserva precedência enquanto inconclusiva. Recupera quando comprovadamente abandonada. (x_5_brief.md:44) |
+| Estimativa | Vaga ponderada correta, menor espera, 1800 s aceitos e 1800,5 s recusados. Vaga imediata dispensa histórico de duração. (bin/suite.sh:514-539, bin/tests/test_suite_pista_c16.sh:224-233,365-366) |
+| Painéis | Uma pista sem resposta não impede obter o resultado da outra e aparece explicitamente como "sem resposta". (x_9_avais.txt:1) |
+
+### RED que sai como obrigação específica
+
+- Prazo fixo de 60 s, mecanismo de contador e escolha do segundo exato do ID. Permanecem precedência, recuperação e unicidade. (x_5_brief.md:21,29,44,54)
+- Valores de 1600 e 1100 s derivados exclusivamente da fórmula proposta. Permanecem os testes das decisões observáveis de rota. (x_5_brief.md:57, bin/tests/test_suite_pista_c16.sh:224-233)
+- Exigência de manter as duas pistas fechadas enquanto se publica ou reverte o cliente. (x_5_brief.md:23,30,53, bin/suite.sh:502-516)
+- Corte especial pela idade dos cancelados e exigência de liberar peso imediatamente durante falha parcial da limpeza. Permanecem a retenção, a consulta do recibo, a retomada e a segurança da admissão. (x_5_brief.md:24,56,58)
+
+**Portão preservado.** RED, censo, mutantes, inteira de pouso, opus final completo e APROVA-DIFF. Nos selos existentes, adaptar os dublês e as âncoras atingidas, preservando as asserções. (CLAUDE.md:171-174,293-307, x_5_brief.md:64) [nao verificado]
+
+## 6. Pergunta de lei
+
+**Perguntas de lei: 0.**
+
+Foram lidas:
+
+- Escopo literal, origem e cura de bug no caminho. (CLAUDE.md:11-25,31-34, app/docs/LEIS.md:59-65)
+- PRINCIPIO, MENOS-E-MAIS e LEI-PELO-CODEX. (CLAUDE.md:158-233)
+- Autonomia de decisão técnica e encaixe por dependência. (.claude/skills/paradas-e-avais/SKILL.md:40-46)
+- Contratos de instrumento e cancelamento. (app/docs/PISTA.md:174-179, app/docs/RELATO-ARQUIVO.md:45752)
+- Certificação em 8, rota de pouso e cláusula pétrea. (app/docs/PROMPTS.md:2835,3453, CLAUDE.md:293-307)
+
+A lei responde às obrigações. A sequência de instalação, a representação da fila e a implementação da exclusão concorrente são decisões técnicas da sessão e do construtor. (.claude/skills/paradas-e-avais/SKILL.md:40-46)
+
+**Próximo:** reconferir o brief reduzido e liberar o pouso A após conferência verde. (CLAUDE.md:214-227) [nao verificado]
+
+Hash efetivo da cópia, identidade dos scripts instalados, medidas de produção e resultados dos REDs: [nao verificado]. Nenhum arquivo foi alterado.
 
 ## 18/12 20:36 · sessao 99b0a1322557 · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
 
@@ -1327,34 +1473,4 @@ Resultados efetivos, instalação, igualdade dos scripts e cobertura dos 24 caso
 
 perguntas de lei: 0
 
-## 18/12 20:19 · sessao 1c1320f99972 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o fechamento durante instalação e volta | onde: x_3_brief.md:23
-
-**A. Conferência**
-
-- O estado percorre `runs` inteiro, com dois processos por entrada terminada ou rodando e um por entrada na fila. A condição do aval para incluir retenção foi satisfeita. `x_4_servidor.sh:34-40`.
-- Conferem o parallel padrão 8, as duas vagas atuais e a divisão fixa por dois. `x_4_servidor.sh:15-23`, `x_5_roda.sh:24-34`, `bin/suite.sh:514-547`.
-- O PAREI citado em `RELATO:3` aparece na linha 5 fornecida em x_8. O item 12 de x_2 esclarece a diferença entre cópia e árvore viva. `x_8_contrato_e_corte.txt:3`.
-- Cópia dos quatro arquivos, igualdade por diff, 2632/3461 bytes, 5566 entradas, 1,7 GB e demais medidas operacionais: [nao verificado]. Isso não muda a decisão de corrigir a admissão e a retenção, sustentada pelos scripts.
-
-**B. Escopo**
-
-A divisão do trabalho, incluindo os painéis como entrega separada da mesma obra, cabe nos dois avais. O cancela tem contrato próprio. `x_7_os_dois_avais.txt:1-2`, `app/docs/RELATO-ARQUIVO.md:45752`.
-
-Restam duas divergências técnicas:
-
-1. O servidor antigo ignora `fechada`. Entre sua reinstalação por rename e a conferência dos hashes, já aceita pedidos. O caso que exige entrada fechada durante a volta fica descoberto. `x_4_servidor.sh:11-27`, `x_3_brief.md:23,47`.
-2. O cliente antigo aceita o ping ampliado e o estado preservado. Logo, reverter somente o cliente pode deixar as pistas elegíveis. Os dois atos de desligamento continuam necessários. `bin/suite.sh:501-516`, `x_3_brief.md:26,30`.
-
-**C. Lei**
-
-A retenção, a admissão por peso e o rito dos selos cabem no corte e na cláusula pétrea. A classificação dos dois selos fechados confere. `app/docs/LEIS.md:557`, `CLAUDE.md:293-305`, `bin/codex_pergunta.sh:344-358`, `bin/tests/test_suite_rota_pista.sh:44`, `bin/tests/test_acorda.sh:60-61`.
-
-**D. Pronto**
-
-Verificável por RED, mutantes, teste concorrente da instalação e volta, certificação inteira, hashes instalados e comparação das quatro medidas por pista, durante duas horas antes e depois. `x_3_brief.md:58-61`, `app/docs/CORTES.md:780` (x_8). Resultados efetivos [nao verificado].
-
-perguntas de lei: 0. As pendências são de encaixe técnico. `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
-
-_4515 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4516 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
