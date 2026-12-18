@@ -10137,6 +10137,11 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 11:09 colhido O317 censo_f2/r.rc (11:08 rc=0): a classe e maior que batida + lavra da celula, mais de 40 produtores do mensal, quase todos pelo mesmo despacho; rumo do censo: consulta e publicacao da chave no escritor mensal (app/ponto/services/fechamento.py:648)
 - 11:11 DESPACHO O317: dossie da fatia 2/2 (desenho, fatias e casos) -> Codex leitura, logs/O317/dossie_f2
 - 11:11 DIFF do cartao main x juncao na sombra, comps 09 a 11, pelo gerador real do PDF: na fila da trava, logs/O156/diff_e1
+- 11:12 opus final APROVADO, bloqueia 0, fila 5 (logs/O156/final/laudo_e1.md); pouso montado em logs/O156/pouso_e1; faltam inteira_e1, diff_e1 e o PDF real pdf_e1
+- 11:12 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_c65/r.rc (11:12 rc=1): candidata vermelha, RED nao rodou; triagem das falhas em curso
+- 11:13 c65: 12 falhas no recorte, 10 de uma causa so (pausa do cadastro sem fuso comparada em motor_calculo_v2.py:2230) e 2 de expectativa de teste (contador que acumula; A6 sem a pausa da L-031)
+- 11:13 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: c66, cura das 12 falhas -> Codex construtor
+- 11:13 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO -> vaga livre (construtor c66)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

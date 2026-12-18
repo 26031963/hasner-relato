@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 11:08** · publicado em **18/12/2026 11:11** (UTC-3)
+> Ultima resposta processada: **18/12/2026 11:14** · publicado em **18/12/2026 11:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 11:14 · sessao 85af6e47b202 · - · - · origem=Ronald (tmux)
+
+**Recomendação A, com mapa de escopo explícito e decisão no escritor.** A centralização aproveita `recalcular_fechamento_mes`, a prova de insumos e a saída de lavras completas já existentes. `app/ponto/services/fechamento.py:636-653,1561-1568`.
+
+- A consulta deve ocorrer sob as travas Empresa → Colaborador, antes de carregar insumos. Hoje feriados, células e batidas são carregados antes das travas internas da GUARDA. `app/ponto/services/fechamento.py:831-870,1104-1139,2314-2333`.
+- A prova atual cobre janela e feriados. Deve abranger os insumos consumidos, incluindo ausência, CCT, ata, HE e teto temporal. `app/ponto/services/fechamento.py:636-645,869-900,972-989,1142-1145`. Completude dessa prova [nao verificado].
+- `derivado_em` auxilia a verificação de ausência, porém sua cobertura integral [nao verificado]. `invalidar_previsto` zera outro carimbo. `app/ponto/services/fechamento.py:2019-2025,2067-2072`.
+- Publicar somente após mensal, diária motor, oráculo quando aplicável e grade completa. O contador `processados` pode aumentar quando o oráculo falhou. `app/ponto/services/fechamento.py:1367-1373,1502-1503,1546-1568`.
+- Publicar depois do atomic interno ainda permite rollback do externo ou de savepoint ancestral. O mapa precisa pertencer ao escopo transacional real da lavra e seus callbacks. Uma publicação provisória jamais pode cobrir uma lavra revertida. `app/ponto/services/fechamento.py:1104,1561-1568`.
+- A aplicação já registra marcadores transacionais em `run_on_commit`. `app/chamados/services/trava_do_colaborador.py:46,55,68`, `app/folha/export.py:618,627,636`. A possibilidade de reutilizar esse padrão sem alterar a ordem dos callbacks está [nao verificado].
+- A fila pós-commit pura contraria as obrigações síncronas da revisão, revogação de HE e E4B. `app/ponto/services/fechamento.py:2229-2242,2293-2311,2337-2360`.
+- `apos_lavra` recebe confirmação de lavra efetiva. Pautas DP são gravadas e coletadas no caminho de escrita. A supressão atual pula esses efeitos. `app/ponto/services/fechamento.py:2237-2238,2261-2272,1559-1570`. Caso esses contratos exijam nova escrita, manter chamada até construir cobertura apropriada.
+- Pedidos duráveis têm identificação própria inclusive na trilha de veto. `app/ponto/services/fechamento.py:746-749,1585-1602`. Uma chave genérica não autoriza sua baixa.
+- Já existe deduplicação local em `recalcular_por_evento` e `recalcular_na_revisao`. `app/ponto/services/fechamento.py:2244-2268,2349-2360`.
+- Leitura, backfill diário, restauração, invalidação e frota conservam contratos próprios. `app/ponto/services/fechamento.py:569-585,648-682,1383-1390,1710-1765,2019-2072,2169-2177`.
+
+A assinatura nova, gestão de rollback e prova integral são requisitos do construtor [nao verificado]. Nenhum arquivo foi alterado.
 
 ## 18/12 11:08 · sessao b251fdde67a9 · O317 · censo · origem=Code
 
@@ -1336,59 +1354,4 @@ A cura requer limitar a base líquida da HE a 440 minutos e publicar o excedente
 
 **A main não paga esses 40 minutos de HE50.** Com a pausa ausente, indeniza 60 minutos e recompõe o limite de HE de 440 para 500. A sobra inferior a 10 minutos é zerada no recálculo diário (`app/ponto/motor_calculo_v2.py:2038-2056`, `:3531-3549`, `:3701-3707`). A c64 altera as rubricas, portanto não pode alegar ausência de dinheiro errado novo. Valores monetários em reais e configurações empresariais da janela [nao verificado].
 
-## 18/12 10:21 · sessao 58cfe4ddaec8 · MOTOR-LE-O-TURNO · verificador · origem=Code
-
-RESUMO: verde | proximo: abrir construtor da t11 pelo encaixe x_4 | onde: .claude/skills/paradas-e-avais/SKILL.md:40-45
-
-## 1. Escopo do aval — verde [nao verificado]
-
-**O x_4 resolve a divergência do laudo v1.** A publicação da pendência está expressamente dentro do resultado exigido pelo Ronald em `x_1_aval.txt:2`.
-
-- **PARADA 2:** o `!` complementar alcança `app/ponto/motor_calculo_v2.py:3625` e `:3701`. O Partido permanece fora. (`CLAUDE.md:189-192`)
-- **PARADA 5:** adequar o leitor para publicar o resultado decidido pelo motor é encaixe técnico de competência do Code. (`.claude/skills/paradas-e-avais/SKILL.md:40-45`)
-- **LEI-AKITA 2, 4 e 9:** o leitor deve traduzir a autoridade existente, cumprir a lei escrita e respeitar o alcance literal do aval. (`CLAUDE.md:14-20`, `:31-32`)
-
-A própria documentação de `pontas_do_relato` estabelece sua função de traduzir a classificação publicada pelo motor. A L-097 exige que o excedente apareça como pendência decidível. (`app/ponto/janela_he.py:323-328`, `app/docs/LEIS.md:117`)
-
-**DECIDIDO PELA LEI L-097 e PARADA 5: incluir `pontas_do_relato` no encaixe técnico | contestavel.** Cai a exigência de aval complementar para esse leitor levantada no laudo v1.
-
-## 2. Guardas e caminho mínimo — verde [nao verificado]
-
-Os itens 3 e 4 preservam os contratos existentes.
-
-| Guarda | Sítio na cópia |
-|---|---|
-| Saída desligada | `app/ponto/janela_he.py:368-369` |
-| Célula `missing` | `app/ponto/janela_he.py:372-374` |
-| Igualdade do marco | `app/ponto/janela_he.py:390-392` |
-| Deduplicação | `app/ponto/janela_he.py:399-408` |
-
-A referência `:375` do x_4 está deslocada. O cadastro da saída desligada também precisa ser respeitado na origem do cálculo. (`app/ponto/motor_calculo_v2.py:1922-1929`)
-
-**Caminho mais curto:**
-
-1. No sítio autorizado `:3701`, publicar o excedente adicional pelo escritor existente `_acusa_cadastro_x_realidade`, com causa inequívoca do segundo turno. (`app/ponto/motor_calculo_v2.py:1839-1856`)
-2. Reutilizar `_escrever_base_da_he` para conservar a coerência entre minutos e instante da base, inclusive para o banco semanal. (`app/ponto/motor_calculo_v2.py:1976-1992`, `:3734-3749`)
-3. Em `pontas_do_relato`, traduzir essa publicação específica, preservando as guardas das pontas geométricas e evitando duplicidade. O escritor atual registra dia, causa, horas em HH:MM e minutos, cuja suficiência para identificar inequivocamente a pendência deverá ser provada pelo construtor. (`app/ponto/janela_he.py:356-410`, `app/ponto/motor_calculo_v2.py:1854-1856`)
-
-O espelho, o retrato lavrado e o portão já consomem essa cadeia de publicação. (`app/ponto/services/espelho.py:760-762`, `app/ponto/services/he_pendente_lavrado.py:98-115`, `app/folha/porta_export.py:190-201`)
-
-## 3. INTERVALO separado — verde [nao verificado]
-
-O item 5 pode seguir na obra INTERVALO. Seu escopo próprio já está registrado em `app/docs/CORTES.md:702`, `:708` e `app/docs/BACKLOG.md:2903`. A PARADA 5 permite esse encaixe por dependência de código. (`.claude/skills/paradas-e-avais/SKILL.md:40-45`)
-
-O x_4 corrige o dado do col1023: escala até 23:00, saída às 18:20, e zero de 49 colaboradores com pausa além da própria escala. (`x_4_encaixe_do_code.md:6`, anexo fornecido)
-
-A equivalência desse universo de 49 com os 45 pedidos no aval e o destino efetivo dos 40 minutos na c64 permanecem [nao verificado]. Eventuais cadastros divergentes seguem pela lista do admin, conforme `app/docs/LEIS.md:124`.
-
-## Aceite da t11
-
-- Col988: zerar os 472 minutos residuais de HE paga sem decisão e demonstrar sua publicação como pendência adicional. (`x_2_relato_topo.txt:3`, `x_4_encaixe_do_code.md:7`)
-- RED, impacto antes do pouso e opus final pelo rito de mão única. (`CLAUDE.md:22-23`, `:160-174`) [nao verificado]
-- Resultado da construção e impacto definitivo [nao verificado].
-
-**Nenhum bloqueio de escopo à abertura do construtor**, satisfeita a conferência pelo recibo exigível. (`CLAUDE.md:223-226`)
-
-Registro da leitura: a janela `app/ponto/motor_calculo_v2.py:1798-1949` excedeu o limite solicitado de aproximadamente 120 linhas.
-
-_4176 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4177 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
