@@ -10167,6 +10167,9 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 11:31 colhido O317-LAVRA-CELULA-1812-1100 r.rc (11:31 rc=0): conferencia verde, censo completo, 0 pergunta de lei
 - 11:31 PUXADA O317 -> vaga 2 (fatia 2/2, RED primeiro); dois sitios indiretos a conferir no diff: colaboradores/services/vinculo.py:358 e ponto/services/veredito_celula.py:517
 - 11:31 PUXA MOTOR-LE-O-TURNO -> vaga de construtor: t14 pronta, as 2 vagas estao com INTERVALO (c67) e O317 (2/2); o lancador tenta a cada minuto
+- 11:34 aval MOTOR-REDUZ-1812-1135 registrado (PROMPTS, BACKLOG, logs/AVAIS-1812/motor_reduz_1812_1135.txt). t14 encerrada antes de abrir; t10 a t13b guardadas, sem pouso
+- 11:34 DESPACHO MOTOR-LE-O-TURNO 1/N: conferencia do aval, criterio que limita o fecho ao caso de origem -> Codex leitura | construtor -> Codex
+- 11:34 c67 encerrada sem entrega: juntava a obra com a t13b, base que saiu pelo MOTOR-REDUZ-1812-1135. DECISAO TECNICA (PARADA 5): so os commits da INTERVALO, remontados sobre a main
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12894,6 +12897,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 11:37:01 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:74c64fe42c (1512 car., na trilha privada)
+
+**18/12 11:34:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8a8484a313 (4553 car., na trilha privada)
 
 **18/12 11:22:15 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:36fa3fca91 (30 car., na trilha privada)
 
