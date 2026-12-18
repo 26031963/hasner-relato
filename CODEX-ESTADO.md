@@ -1,7 +1,174 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:34** · publicado em **18/12/2026 20:34** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:35** · publicado em **18/12/2026 20:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:35 · sessao 2fd82f38aad2 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir fechamento e cancelamento pendente | onde: x_3_brief.md:23
+
+**A. Conferência**
+
+- A condição do aval está provada. O estado percorre `runs` inteiro, abrindo dois processos por entrada terminada ou em voo e um por entrada na fila. A retenção está autorizada. `x_1_aval.txt:1`, `x_4_servidor.sh:34-40`.
+- Conferem o parallel padrão 8, as duas vagas fixas e a divisão por 2. `x_4_servidor.sh:15-23`, `x_5_roda.sh:25-34`, `bin/suite.sh:514-547`.
+- Os 2632/3461 bytes, a identidade dos quatro arquivos, as 5566 entradas, 1,7 GB e todas as medidas de carga e duração nas pistas são [nao verificado]. Nenhuma altera a decisão de corrigir.
+- Ressalva factual: somente a primeira etapa da espera percorre `runs` a cada 5 s. A espera posterior pelas vagas usa outro laço. `x_5_roda.sh:11-34`.
+
+**B. Escopo**
+
+Cabe nos dois avais. A entrega separada do NOC e vercodex continua devida. A retenção de 200 terminados e a FIFO são decisões técnicas. `x_2_texto_da_sessao.md:2-4`, `x_3_brief.md:20-24`, `x_7_os_dois_avais.txt:1-2`.
+
+Persistem dois bloqueios:
+
+1. Se falhar o primeiro rename da instalação, o servidor anterior continua aceitando pedidos. Isso contradiz o caso que exige pista fechada após falha de rename. `x_3_brief.md:23,52`.
+2. Com limpeza pendente, `cancelando` existe e `rc` ainda inexiste. O lançamento precisa consultar também `cancelando` sob a trava por job, impedindo novo container durante a limpeza. `x_3_brief.md:31,55-56`.
+
+**C. Lei**
+
+A autoria dos selos fechados e o rito pétreo conferem. `CLAUDE.md:293-307`, `bin/codex_pergunta.sh:338-359`, `bin/disjuntor.py:4113-4122`. O pouso no hash informado permanece [nao verificado].
+
+O contrato de desligamento e cancela cabe nas leis existentes, corrigidos os bloqueios acima. `app/docs/RELATO.md:10450,10339` (anexo x_8), `app/docs/RELATO-ARQUIVO.md:45752`, `app/docs/PISTA.md:174-180`.
+
+**D. Pronto**
+
+Verificável pelo selo adversarial, RED, mutantes, inteira verde, APROVA-DIFF, hashes instalados nas duas pistas e medições de 2 h antes e depois por pista, registradas no RELATO. `x_3_brief.md:63-65`, `x_7_os_dois_avais.txt:1`. Resultados ainda [nao verificado]. [nao verificado]
+
+perguntas de lei: 0
+
+## 18/12 20:35 · sessao 276bd75837c7 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 1
+
+## 1. Fidelidade ao aval
+
+A regra operacional reproduz o item (1) do aval (`x_2_aval.txt:1`).
+
+| Cláusula | Conferência |
+|---|---|
+| Limpeza pelo criador, no mesmo ato, preservando as duas mais novas | Literal. |
+| Limpeza no pouso | Literal. | [nao verificado]
+| Ref anterior à remoção em `refs/rescaldo` | Preservada. |
+| `git worktree remove` sem `--force` | Literal. |
+| Sem script operacional novo | Preservada. |
+| Vetos a processo vivo, cópia suja, ausência de ref, branch, volume e dado de produção | Todos presentes. |
+
+Fonte de todas as cláusulas: `.claude/skills/raias-e-pouso/SKILL.md:75`.
+
+O proibido de mexer em `bin/retencao_disco.py` foi respeitado pelo diff. Trata-se de restrição desta obra. A LIMPEZA-3-DISCO tem autorização própria para modificar esse arquivo (`x_1_diff.patch:1-40`, `app/docs/BACKLOG.md:3364`).
+
+## 2. Conflitos com regras vivas
+
+**B1 — BLOQUEIA — conflito entre ordens de remoção.**
+
+- A regra nova proíbe remover cópia suja e exige ref de volta (`.claude/skills/raias-e-pouso/SKILL.md:75`).
+- A regra de descarte por inventário recusado manda executar `worktree remove --force` (`.claude/skills/codex-e-agentes/SKILL.md:44-47`).
+- O wrapper efetivamente emite essa ordem, exigindo lease livre (`bin/codex_pergunta.sh:1208-1214`).
+
+**Estado que falha:** uma cópia excedente, recusada pelo inventário, suja, com lease livre e sem ref de volta. Uma regra manda preservá-la e a outra manda descartá-la.
+
+**Destino:** resolver o alcance das duas regras pelo corte. A ausência de reversão e a dúvida bloqueiam pelo `CLAUDE.md:162-167`.
+
+Demais compatibilidades:
+
+- O limite de duas cópias tem autorização expressa posterior ao corte de uma cópia por obra (`app/docs/CORTES.md:669`, `x_2_aval.txt:1`).
+- No pouso, a limpeza deve respeitar a sequência merge, commit e deploy, sem intervenção entre eles (`app/docs/LEIS.md:135`).
+- A limpeza continua sujeita aos vetos existentes, inclusive quando eles deixam uma obra acima do teto de duas cópias (`.claude/skills/raias-e-pouso/SKILL.md:75`).
+
+## 3. Mordida do selo
+
+Por inspeção do juiz em `bin/tests/test_copias_por_obra.sh:12-27`:
+
+| Frase | Apagada | Trocada | Mutante incluído |
+|---|---|---|---|
+| Título | Vermelho | Vermelho | 1 |
+| Limite de duas | Vermelho | Vermelho | 2 |
+| Limpeza no pouso | Vermelho | Vermelho | 3 | [nao verificado]
+| Ref, remoção sem força e sem script | Vermelho | Vermelho | Apenas no 1 |
+| Proibições | Vermelho | Vermelho | Apenas no 1 |
+
+Mutantes existentes em `bin/tests/test_copias_por_obra.sh:47-55`.
+
+**B2 — BLOQUEIA — selo sem mordida sobre a vigência da regra.**
+
+Estado errado que passa:
+
+- Preservar o título e colocar a linha 75 integralmente dentro de um comentário HTML.
+- Escrever como regra vigente que todas as cópias podem ser mantidas.
+
+O juiz procura substrings no arquivo inteiro. Os três mutantes continuam dando vermelho, e o selo de preservação das linhas também aceita esse estado (`bin/tests/test_copias_por_obra.sh:20-27`, `:47-55`, `bin/tests/test_claude_md_regras_preservadas.sh:122-129`).
+
+**Destino:** cura na obra. O selo é entrega obrigatória do aval (`x_2_aval.txt:1`, `CLAUDE.md:164`).
+
+## 4. Referências
+
+**`claude_md_linhas.ref` — confere.**
+
+SHA-256 calculados pela mesma convenção do leitor (`bin/tests/test_claude_md_regras_preservadas.sh:122-123`):
+
+| Linha da skill | Hash abreviado | Referência |
+|---|---|---|
+| 74 | `bf0e4b9640b08064…` | `bin/tests/claude_md_linhas.ref:642` |
+| 75 | `dbd184a88fe83d2e…` | `bin/tests/claude_md_linhas.ref:774` |
+
+Os hashes completos conferem. O diff acrescenta exatamente dois hashes e retira zero (`x_1_diff.patch:15-34`).
+
+**B3 — BLOQUEIA — referência nominal incompleta.**
+
+O nome `LIMPEZA-3-ORIGEM-1212-2010` está ausente de `bin/tests/claude_md_regras.ref:121-122`. O leitor determina acrescentar nomes novos no mesmo commit, embora emita apenas aviso quando faltam (`bin/tests/test_claude_md_regras_preservadas.sh:10-11`, `:54-55`, `:149-150`).
+
+**Estado que falha:** regra nova publicada sem seu nome na referência nominal. [nao verificado]
+
+**Destino:** completar a entrega no mesmo commit (`CLAUDE.md:164`). [nao verificado]
+
+## 5. Quem lê
+
+| Leitor da skill | Local |
+|---|---|
+| Agentes pelo gatilho de worktree e pouso | `CLAUDE.md:76-81` | [nao verificado]
+| Selo novo | `bin/tests/test_copias_por_obra.sh:9-29` |
+| Selo de instrumento com efeito | `bin/tests/test_instrumento_so_com_efeito.sh:11-31` |
+| Preservação das regras | `bin/tests/test_claude_md_regras_preservadas.sh:93-96` |
+| Selos de modelo de agente | `bin/tests/test_agente_no_modelo.sh:357-365`, `:433-440` |
+| Selo de segredo | `bin/tests/test_segredo_fora_do_argv.sh:34-40` |
+| Selo da suite | `bin/tests/test_suite_sh.sh:20-24` |
+| Selo de teto de construtores | `bin/tests/test_teto_construtores_fonte_unica.sh:15` |
+
+O leitor do `.ref` é `bin/tests/test_claude_md_regras_preservadas.sh:125-147`. O mesmo arquivo contém seu escritor, em `:138`.
+
+O selo novo entra automaticamente na régua e na suite de host (`bin/regua.sh:138-145`, `bin/suite_impacto_host.sh:18-48`). Nenhuma quebra de leitor identificada por inspeção dos trechos acima. Execução integral dos selos [nao verificado].
+
+**F1 — FILA — divergência no despacho do construtor.**
+
+O aval e o BACKLOG determinam construção pelo opus. A cláusula pétrea geral posterior à abertura permitida pelo corte 0950 entrega `.claude/` ao Codex (`x_2_aval.txt:1`, `app/docs/BACKLOG.md:2967`, `CLAUDE.md:297-305`).
+
+**Estado que falha:** despacho de subagente opus construtor declarando exclusivamente os três arquivos deste diff. A porta de agentes o recusa (`bin/disjuntor.py:4219-4223`).
+
+**Destino:** fila de ajuste do despacho, por ser divergência externa ao texto novo (`CLAUDE.md:168-170`). Autoria efetiva da construção [nao verificado].
+
+## Pouso e ato [nao verificado]
+
+O ato único permanece esperando `!` do Ronald (`app/docs/CORTES.md:768`, `app/docs/BACKLOG.md:2967`).
+
+PROXIMO vigente, execução em produção, GB liberados, teto efetivo de cópias, suite inteira, opus final e APROVA-DIFF [nao verificado]. [nao verificado]
+
+**Próximo passo:** curar B1–B3 e repetir a verificação antes do rito final (`.claude/skills/cura-e-selos/SKILL.md:44-51`).
+
+## 18/12 20:34 · sessao d1a01b9c332a · - · - · origem=Ronald (tmux)
+
+**B4 — há alcance adicional de escrita, mas o efeito financeiro da falta provisória não está demonstrado.** (`app/ponto/management/commands/marcar_abandono_provisorio.py:53-81`; `app/ponto/turnos.py:2599-2609`)
+
+- A porta cria a falta em competência exportada. A antiga recusa foi retirada, e o comando já tinha dispensa expressa. (`app/ponto/services/ausencia.py:421-444,663-665,714-723`)
+- A falta nasce aguardando decisão. A folha considera exclusivamente ausências aprovadas, portanto o lançamento provisório não invalida diretamente a projeção mensal nem acrescenta minutos de falta. (`app/ponto/services/ausencia.py:580-592,1044-1063,164-177,218-234`; `app/folha/export.py:71-92,125-141`)
+- O signal julga a célula. O cartório protege dias fora do vínculo em competência fechada e atas com batida sem par nas condições especificadas. Uma célula vigente sem batida nem ata de batida sem par pode ser lavrada. (`app/ponto/signals.py:97-113,180-183`; `app/ponto/services/cartorio.py:1287-1304,1610-1612,1648-1657`)
+- A simples alteração da ausência vinculada à célula não agenda recálculo. Quando a primeira lavra ou o rejulgamento altera ata ou veredito, há disparo do mensal após o commit. (`app/ponto/portas/celula.py:1500,1557-1577,1685-1739,1817-1837`; `app/ponto/services/fechamento.py:2245-2288`)
+- A guarda protege somente setembro de 2026 nas empresas com TXT vigente. Bloqueia antes de escrever FechamentoMensal e DiaPago. Fora desse recorte, o evento pode regravar ambos e publicar Pauta DP se valores persistidos mudarem. (`app/ponto/services/fechamento.py:39-54,773-775,854-857,1106-1131,1397-1448,1461-1462,1559-1560,1932-1944`; `app/ponto/services/dia_pago.py:394-395`)
+- O TXT entregue conserva conteúdo e hash. A geração de nova versão ocorre pela porta de exportação. (`app/folha/models.py:143-188`; `app/folha/views.py:260-281`)
+
+A BASE já alcançava competências exportadas para os dias candidatos calculados pela data física da entrada, conforme a linha substituída em x_2 e o laço conservado em `app/ponto/management/commands/marcar_abandono_provisorio.py:53-81`.
+
+Testes existentes corroboram o veto da competência 09 e a possibilidade de atualização nas demais exportadas. (`app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:192-205`; `app/ponto/tests/test_razao_sobra_fechamento.py:162-190`; `app/ponto/tests/test_grade_v5_cartorio_rejulga_a_exportada.py:120-132`)
+
+O R5 verifica datas da falta, sem verificar diferenças de FechamentoMensal, DiaPago ou TXT. (`app/ponto/tests/test_abandono_nucleo.py:83-94`) Efeito monetário efetivo em produção [nao verificado].
 
 ## 18/12 20:34 · sessao 2d39501f9f35 · - · - · origem=Ronald (tmux)
 
@@ -1086,230 +1253,4 @@ Verificável pelo selo de admissão, REDs e mutantes, bateria completa com os se
 
 perguntas de lei: 0
 
-## 18/12 20:12 · sessao 70ce1d9b7f19 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: reconferir os vetos e completar o recibo do ato | onde: app/docs/RELATO.md:10440
-
-**A. Números**
-
-- Das 494 cópias, 56 saíram e 438 ficaram. As 437 do aval correspondem a 360 por commit fora de branch e 77 sujas. Uma adicional ficou abaixo do piso. (RELATO.md:10341) [nao verificado]
-- Conferem 371 + 9 = 380 apagadas, 57 restantes, 405 refs e liberações de 35,83 e 0,72 GiB. (RELATO.md:10408,10440; x_3_ato.txt:329,377,379)
-- O BACKLOG ainda registra espera pelo `!` e construção pelo opus, informações superadas. (x_2_registros.md:19; PROMPTS.md:4024; CLAUDE.md:297)
-
-**B. Execução**
-
-- **Refs:** criadas e relidas antes da remoção, incluindo pontas do reflog. (ato5/ato.py:84–102,221–230)
-- **Patches:** gravados, conferidos por hash e comparados novamente. Os quatro caches são excluídos, assim como uma classe adicional de `__pycache__`. A checagem final compara o status, deixando uma janela para alteração de conteúdo. (ato5/ato.py:103–118,125–156,231–242)
-- **Vetos:** 53 cópias ficaram por obra com processo vivo e quatro por pasta de outro dono. O segundo motivo excede o literal. A função `voo` também aceita qualquer processo que mencione a obra. (RELATO.md:10439–10440; ato5/ato.py:71–82,157–159)
-- **Recibo:** faltam os totais de apagadas por motivo e a consolidação dos dois atos numa linha. (RELATO.md:10408,10440)
-
-Correspondência integral do lote, integridade de cada ref e patch, função dos processos vetados e causa das dez mudanças intermediárias: [nao verificado]. Isso impede certificar integralmente o ato.
-
-**C. Lei viva**
-
-Nenhuma oposição ao ato autorizado foi encontrada. O `!` satisfaz a exigência de autorização e a L-004 exige cumprimento literal das condições. (LEIS.md:62,67; CLAUDE.md:189–192,204–211; CORTES.md:768)
-
-**D. Brief**
-
-- A referência a dois itens de x_1 está errada. A regra permanente vem do aval da origem, registrado em PROMPTS.md:3863. As proteções futuras constam também em RELATO.md:4842.
-- Codex construtor e opus final com APROVA-DIFF conferem com a pétrea vigente. (CLAUDE.md:297–305)
-- O literal completo do aval original de 12/12 está [nao verificado]. Isso impede certificar integralmente as palavras propostas no brief.
-
-**E. Pronto**
-
-- Resolver os vetos remanescentes e medir novamente o inventário: até duas cópias por obra viva e zero por obra pousada. (BACKLOG.md:2970; RELATO.md:10440)
-- Pousar a regra e os selos verdes após a PUBLICADOR-NUMA-PASSADA, com APROVA-DIFF e primeiro efeito real registrado. (PROMPTS.md:3883; CLAUDE.md:301; .claude/skills/raias-e-pouso/SKILL.md:68–72)
-
-perguntas de lei: 0
-
-## 18/12 20:08 · sessao 4914f46965d2 · PISTA-PESO · leitura · origem=Code
-
-RESUMO: bloqueia 5 | proximo: reduzir | onde: x_3_brief.md:20-31
-
-## 1. Decisão pela lei viva
-
-**DECIDIDO PELA LEI — PRINCIPIO e MENOS-E-MAIS: reduzir o escopo técnico da transição.** (CLAUDE.md:158-180)
-
-Os cinco pares de laudos mostram convergência. As divergências anteriores foram sendo incorporadas ao brief. Os dois últimos furos atingem a concorrência entre executores e o cancelamento. Ambos admitem correção localizada. (x_3_brief.md:20-31, x_5_roda.sh:11-37,54-63)
-
-O item (c) da LEI-PELO-CODEX exige contagens comprovadas para caracterizar automaticamente o laço. Os laudos fornecidos não apresentam essas contagens. O disparo automático fica [nao verificado]. (CLAUDE.md:213-221)
-
-O problema operacional relatado é de 16 trabalhadores disputando 10 núcleos, com `estado` levando 32 segundos na pista3. A medição está no aval. Sua confirmação independente permanece [nao verificado]. O impacto em colaboradores e minutos por competência também permanece [nao verificado]. (x_1_aval.txt:1, app/docs/CORTES.md:717)
-
-### O que sai
-
-- A convivência entre executores antigos e novos. Retirar a decisão 4 e o correspondente caso de compatibilidade com jobs antigos em voo. Exigir drenagem completa para a instalação e a reversão. (x_3_brief.md:23,47)
-
-Essa redução elimina uma família inteira de corridas entre dois mecanismos de admissão e dispensa presumir peso 8 para executores antigos que poderiam ter recebido qualquer peso de 1 a 8. (x_4_servidor.sh:15-27, x_5_roda.sh:25-37)
-
-### O que fica
-
-| Aval | Entrega preservada |
-|---|---|
-| PISTA-PESO-1812-1905, item 1 | Admissão por peso nas duas pistas e certificação em parallel 8. (x_7_os_dois_avais.txt:1) |
-| Item 2 | NOC e vercodex em paralelo, timeout individual e indicação de ausência de resposta. (x_7_os_dois_avais.txt:1) |
-| Item 3 | Servidor e executor versionados, instalados a partir do repositório. (x_7_os_dois_avais.txt:1) |
-| Medição | Quatro medidas por pista, durante 2 h antes e 2 h depois. (x_7_os_dois_avais.txt:1) |
-| PISTA-PESO-SCRIPTS-1812-1920 | Retenção, pois a condição de varredura integral está demonstrada. (x_7_os_dois_avais.txt:2, x_4_servidor.sh:34-40) |
-
-FIFO, reserva atômica, identidade única dos jobs, adequação da rota e contrato do cancela permanecem necessários ao funcionamento coerente do instrumento. (x_3_brief.md:20-31, app/docs/RELATO-ARQUIVO.md:45752)
-
-A redução respeita a origem, o escritor único e o escopo literal dos avais. A obra continua sujeita ao rito completo de concorrência e ao rito pétreo dos dois selos fechados. (CLAUDE.md:11-31,171-174,293-307, app/docs/LEIS.md:59-65,557)
-
-## 2. Os dois furos do último par
-
-### 2.1. Executor antigo na fila — procede
-
-Em 10 núcleos, um executor novo reserva peso 8. Um executor antigo que permaneceu na fila pode adquirir `.trava.2` e iniciar outro peso 8, totalizando 16. A instalação dos arquivos novos não altera o executor antigo que já está rodando. (x_5_roda.sh:11-37)
-
-**Texto para o brief:**
-
-> Antes de instalar ou reverter, fechar a entrada de pedidos e drenar todos os executores, pedidos em publicação e containers da versão vigente.
-> Trocar os arquivos e o cliente com a entrada fechada.
-> Reabrir somente após conferir a instalação completa nas duas pistas. (x_3_brief.md:23,30)
-
-**RED:** manter um executor antigo de peso 8 enfileirado e tentar instalar. A troca deve aguardar sua conclusão. Repetir na reversão com executor novo enfileirado. Nenhum pedido atravessa a barreira durante a troca. (x_5_roda.sh:11-37, x_3_brief.md:30)
-
-### 2.2. Cancela entre a leitura do rc e o docker run — procede
-
-O executor lê a ausência de `rc`. O cancela grava 130 e tenta matar um container ainda inexistente. O executor prossegue e cria o container depois do cancelamento. (x_4_servidor.sh:47-54, x_5_roda.sh:54-63)
-
-**Texto para o brief:**
-
-> Lançamento e cancela disputam a mesma exclusão por job até a confirmação do nascimento do container.
-> Cancela impede definitivamente qualquer lançamento posterior e somente libera o peso após confirmar a saída do container.
-> Se o nascimento ou a saída forem incertos, a reserva permanece. (x_3_brief.md:22,31)
-
-**RED:** suspender o executor imediatamente após a última leitura de `rc`, cancelar e depois soltá-lo. O Docker falso deve registrar zero lançamentos posteriores. Inverter a ordem e provar que o cancela encerra o container antes de liberar o peso. (x_5_roda.sh:54-63)
-
-## 3. Conferência integral do brief
-
-### (a) O brief precisa decidir antes de construir — 5 bloqueios
-
-| Nº | Lacuna e estado concreto que falha | Decisão necessária |
-|---|---|---|
-| 1 | Executor antigo enfileirado atravessa a troca e ignora a admissão nova. (x_3_brief.md:23,30, x_5_roda.sh:25-37) | Drenagem completa, conforme 2.1. |
-| 2 | Cancelamento libera peso antes de um lançamento ainda possível. (x_3_brief.md:22,31, x_5_roda.sh:54-63) | Exclusão entre lançamento e cancela, conforme 2.2. |
-| 3 | Container encerrado, banco não apagado. O cancelamento retorna erro, mas o brief não determina o estado seguinte, a resposta de `espera` nem como repetir a limpeza. (x_3_brief.md:31,43) | Fixar o estado de cancelamento pendente e a repetição da limpeza. O encerramento definitivo deve ser publicado uma vez. | [nao verificado]
-| 4 | Em 10 núcleos, jobs de pesos 8 e 2 estão em voo, com tempos restantes diferentes. Os totais do ping são iguais se os pesos forem trocados entre eles, embora a espera por outro peso 8 seja diferente. (x_3_brief.md:26-27) | Escrever a fórmula da estimativa, sua precisão, o tratamento da insuficiência de dados e a comparação com o limite. Uma estimativa agregada simples é suficiente se sua regra for explícita. |
-| 5 | Os 200 terminados mais novos podem estar cancelados. Arquivá-los pela regra atual pode deixar os oito últimos terminados visíveis fora de `runs`. (x_3_brief.md:24,31,46) | Definir se a retenção conta terminados visíveis ou todos os terminados, preservando os oito últimos visíveis no estado. |
-
-Os cinco pontos são decisões técnicas pelas regras existentes. (CLAUDE.md:199-203)
-
-### (b) O construtor e o verificador do diff resolvem com RED
-
-São os seguintes os casos adicionais identificados na leitura do código e dos consumidores.
-
-#### Admissão, identidade e concorrência
-
-1. **Reserva parcialmente publicada.** O `pede` morre após criar a pasta e antes de escrever peso e ordem. RED com interrupção entre essas gravações. A pasta incompleta deve ter destino definido, sem furar a fila nem impedir seu andamento indefinidamente. (x_4_servidor.sh:24-27, x_3_brief.md:20-22) [nao verificado]
-
-2. **Executor atrasado.** A pasta fica 60 s sem PID, recebe rc 130 e depois o executor finalmente nasce. RED provando que ele não recria nem reativa o job encerrado. (x_5_roda.sh:6-9,24, x_3_brief.md:21)
-
-3. **PID reciclado.** Um executor morreu e outro processo recebeu seu PID. A verificação por `kill -0` pode considerar o dono vivo. RED com identidade de processo diferente, garantindo que ele nunca seja morto por engano. (x_5_roda.sh:9,18, x_4_servidor.sh:53)
-
-4. **Docker retorna erro com container ainda vivo.** O executor atual prossegue até `fim` mesmo quando a remoção do container falha. RED com erro de transporte, container vivo e novo pedido disputando a capacidade. O peso permanece reservado. (x_5_roda.sh:58-73)
-
-5. **Docker indisponível.** Distinguir ausência confirmada de container de falha ao consultá-lo. RED em que `inspect` falha por indisponibilidade e outro job tenta ocupar o peso supostamente livre. (x_5_roda.sh:65-67, x_3_brief.md:22)
-
-6. **Publicação do término.** Atualmente `fim` escreve o rc antes de escrever o fim. O cancela também escreve rc antes da limpeza. RED com `espera`, retenção, término normal e cancelamento concorrentes. O rc terminal precisa representar um término consolidado. (x_5_roda.sh:8,68-73, x_4_servidor.sh:30-32,50-53)
-
-7. **Colisão com o arquivo histórico.** Um ID já existe em `runs_antigos`, mas está livre em `runs`. `mkdir` apenas em `runs` aceitaria sua reutilização. RED com o mesmo SHA e segundo nos dois diretórios, incluindo a virada anual. (x_3_brief.md:24,29, x_4_servidor.sh:24-26)
-
-8. **Falha de criação de pasta.** Permissão negada ou disco indisponível podem produzir um pedido sem pasta válida. RED exigindo recusa sem ID aceito e sem lançamento. (x_4_servidor.sh:24-27)
-
-#### Cancelamento e histórico
-
-9. **Validação exata do ID.** O servidor atual aceita `.` e `..` na gramática da porta e os interpola nos caminhos. RED com esses valores, prefixo, ID inexistente e ID válido. Preservar também a consulta a IDs antigos válidos, inclusive o sufixo de sete caracteres permitido pelo servidor atual. (x_4_servidor.sh:6,13-14,24,28-50)
-
-10. **Limpeza concorrente.** Dois cancelamentos simultâneos, ou um cancelamento concorrente com a recuperação de dono morto, podem disputar o encerramento. RED exigindo uma transição terminal, limpeza repetível e nenhuma liberação duplicada de peso. (x_3_brief.md:22,31, x_5_roda.sh:8)
-
-11. **Limpeza precisa dos bancos.** RED com banco principal, clones numerados e bancos de IDs semelhantes. Somente `test_<id>` e `test_<id>_N` do job alvo podem desaparecer. Simular também erro do comando SQL e verificar o retorno. (x_5_roda.sh:59, app/config/settings/ci.py:17, x_3_brief.md:31)
-
-12. **Arquivo durante a leitura.** `espera` pode começar em `runs` e, antes de ler `rc`, o arquivador mover a pasta. O leitor ficaria esperando eternamente no caminho antigo. RED com rename intercalado na espera, no log e no cancela. (x_4_servidor.sh:28-32,41-50, x_3_brief.md:24)
-
-13. **Retenção bloqueando a admissão.** Percorrer e mover milhares de pastas sob a trava de admissão pode atrasar o próprio pedido. RED instrumentando a duração da seção crítica e a chegada de um pedido durante o arquivamento. (x_3_brief.md:22,24)
-
-14. **Reversão do histórico arquivado.** O servidor antigo procura exclusivamente em `runs`. A volta precisa restaurar a acessibilidade dos jobs movidos, sem sobrescrever registros. RED instalando a versão anterior sobre um HOME já submetido à retenção e consultando um job arquivado. (x_4_servidor.sh:28-50, x_3_brief.md:24,30)
-
-#### Rota e recibos
-
-15. **Cancelamento no consumidor.** `bin/suite.sh` exige cabeçalho de recibo e linha `imagem=`. A nova resposta `cancelado`, rc 130, cai na coleta incompleta e pode virar erro de infraestrutura. RED pela porta normal de `suite.sh`, verificando reconhecimento explícito do cancelamento sem repetir o job nem certificar a suite. (bin/suite.sh:685-755, x_3_brief.md:31)
-
-16. **Peso maior que a capacidade do host.** Ainda que a estimativa de espera seja pequena, um job de peso 8 nunca cabe numa pista de 6 núcleos. RED exigindo inelegibilidade antes do `pede`, inclusive na tentativa da segunda pista. (bin/suite.sh:589-606,637-649, x_3_brief.md:22,27)
-
-17. **Ping inválido.** Campos ausentes, repetidos, negativos ou ilegíveis não podem virar peso zero ou capacidade disponível. RED para cada classe e para falha de `nproc`. (x_3_brief.md:26-27, bin/suite.sh:501-516)
-
-18. **Ping e estado de instantes diferentes.** Um job termina entre as duas consultas. Os pesos do ping podem referir-se a uma população diferente dos horários lidos em `estado`. RED verificando que a estimativa escolhida não produz número indevido nem falha aritmética. (bin/suite.sh:501-513,541-547)
-
-19. **Limite fracionário.** O C16 prova que 1800 s entram e 1800,5 s são recusados. A mudança de fórmula precisa preservar o julgamento da fronteira e substituir o mutante correspondente. (bin/tests/test_suite_pista_c16.sh:225-233,365-366)
-
-20. **Default remoto e local.** O cliente tem default local 4, mas omite `--parallel` no pedido remoto, cujo default é 8. RED para ambos os caminhos, preservando os pesos efetivamente passados ao executor. (bin/suite.sh:191,665-669, x_4_servidor.sh:15-23)
-
-21. **Imagem trocada durante a preparação concorrente.** A trava `.prepara` é liberada antes do lançamento, que usa a tag `latest`. Outro executor pode carregar outra imagem nesse intervalo. RED simulando a troca da tag e verificando que as camadas certificadas correspondam à imagem realmente executada. (x_5_roda.sh:38-63, bin/pista_certifica.sh:48-56)
-
-#### Instalação e selos
-
-22. **Versão parcial instalada.** Trocar somente `pista.sh` ou somente `roda.sh` cria um par incoerente. RED da barreira de instalação e conferência determinística do digest dos dois arquivos. (x_3_brief.md:5,26,30)
-
-23. **Fixtures coerentes com a capacidade.** Os quatro selos precisam fornecer pesos conforme cada cenário. A fixture de duas pistas chega a representar dois jobs simultâneos em oito núcleos, situação que deve ser reconstruída como cenário válido sob a nova admissão. (bin/tests/test_suite_rota_pista.sh:477-485, bin/tests/test_suite_pista_c16.sh:89-98, bin/tests/test_suite_pouso_na_pista.sh:133-140, bin/tests/test_acorda.sh:386-387)
-
-24. **Âncoras dos mutantes.** Além do C16, o selo fechado da rota possui mutantes ancorados no fluxo de escolha da segunda pista e na coleta de recibos. Conferir as âncoras atingidas pelo diff, preservando as asserções na segunda volta pétrea. (bin/tests/test_suite_rota_pista.sh:721-746,830-839)
-
-### (c) Já está coberto pelo brief
-
-| Ponto | Prova documental |
-|---|---|
-| Admissão por peso, teto, rejeição acima dos núcleos e disputa da última folga | x_3_brief.md:20,22,35-38 |
-| FIFO, pasta sem PID segurando a vez e virada do ano para jobs novos | x_3_brief.md:21,36,40,44 |
-| Morte do executor e retenção do peso perante Docker sem resposta | x_3_brief.md:22,39 |
-| Retenção sem apagar histórico e eliminação de processos por entrada | x_3_brief.md:24-25,46 |
-| Colisão simultânea do mesmo SHA | x_3_brief.md:29,41 |
-| Recusa do servidor antigo pela rota nova e data no final do ping | x_3_brief.md:26-27,48-49 |
-| Contrato do cancela, identidade, trilha no servidor e no RELATO | x_3_brief.md:31,42-45, app/docs/RELATO-ARQUIVO.md:45752 |
-| Manutenção das credenciais exclusivamente na pista | x_3_brief.md:28 |
-| Certificador em somente leitura | bin/pista_certifica.sh:48-119 |
-| Selo novo chamado pela régua existente | bin/regua.sh:134-145 |
-| Segunda volta dos selos fechados após a PETREA, opus final e APROVA-DIFF | x_3_brief.md:52, CLAUDE.md:293-307 |
-
-Duas correções textuais cabem junto da revisão. O desenho aponta para anexos com nomes trocados, enquanto os scripts fornecidos são x_4 e x_5. A afirmação de que cada job percorre toda a fila a cada cinco segundos precisa considerar a interrupção no primeiro antecessor vivo. (x_3_brief.md:5,24, x_5_roda.sh:14-22)
-
-## 4. Fechamento da obra
-
-- O corte está indexado em `app/docs/LEIS.md:557`. O registro do corte e do contrato consta do anexo x_8, com as referências `app/docs/CORTES.md:361,780` e `app/docs/RELATO.md:10450`. Sua presença na árvore viva permanece [nao verificado].
-- A entrega do NOC e do vercodex pela sessão continua obrigatória, com teste de uma pista respondendo enquanto a outra estoura seu prazo. (x_7_os_dois_avais.txt:1) [nao verificado]
-- As medições antes e depois, os hashes efetivamente instalados e os resultados RED, verde e mutantes permanecem [nao verificado]. (x_3_brief.md:30,52) [nao verificado]
-
-**Perguntas de lei: 0.** Corrigir os cinco pontos de desenho de uma vez e entregar os casos da seção (b) ao construtor e ao verificador. (CLAUDE.md:199-221, app/docs/PISTA.md:174-180)
-
-## 18/12 20:03 · sessao 19f7d443f1e3 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: fechar a transicao entre os servidores antigo e novo e a corrida do cancela | onde: x_3_brief.md:22-23,31
-
-**A. Conferência**
-
-- LEI-AKITA 6 e teto de `parallel 8` conferem. `CLAUDE.md:24-25`, `app/docs/PROMPTS.md:2835`, `bin/suite.sh:201-204`.
-- Confirmados o padrão remoto 8, as duas vagas fixas, a divisão por 2 e a varredura integral de `runs`, com duas chamadas externas por entrada terminada ou rodando e uma por entrada na fila. x_2 corrigiu essas referências. `x_4_servidor.sh:15-40`, `x_5_roda.sh:25-35`, `bin/suite.sh:514-547`.
-- Os cinco simuladores de ping e a classificação dos dois selos fechados conferem com `bin/codex_pergunta.sh:293-303`, `bin/tests/test_suite_rota_pista.sh:59,477` e `bin/tests/test_acorda.sh:386`.
-- Horário, núcleos, carga, fila de CPU, memória, tempos, queda do NOC, 5.566 entradas, 1,7 GB, tamanhos e igualdade dos scripts [nao verificado]. Esses números não mudam a decisão.
-
-**B. Escopo**
-
-A divisão em duas voltas, a retenção, a FIFO estrita e a entrega separada dos painéis cabem nos avais. O item dos painéis continua devido. `x_1_aval.txt:1`, `x_7_os_dois_avais.txt:2`, `x_2_texto_da_sessao.md:2-4,7`.
-
-Restam dois furos técnicos:
-
-- **Transição:** um runner antigo já na fila ainda pode adquirir `.trava.2` e iniciar sem respeitar a reserva nova. O brief cobre o antigo em voo, mas precisa garantir a admissão também durante instalação e reversão. `x_5_roda.sh:11-37`, `x_3_brief.md:22-23,30`.
-- **Cancela:** existe intervalo entre a última leitura de `rc` e o `docker run`. O cancelamento precisa impedir que o runner lance posteriormente o container cujo peso foi liberado. Falta esse caso adversarial. `x_5_roda.sh:54-63`, `x_3_brief.md:31`.
-
-**C. Lei**
-
-O contrato e o corte fornecidos em x_8 são compatíveis com o rito pétreo e o contrato do cancela. Os dois furos acima exigem correção técnica pela admissão literal e pelo escritor único. `CLAUDE.md:24-32,293-307`, `app/docs/LEIS.md:140,557`, `app/docs/RELATO-ARQUIVO.md:45752`.
-
-**D. Pronto**
-
-Verificável por RED e mutantes, incluindo transição e cancelamento concorrente, soma dos pesos ≤ núcleos, versão instalada nas duas pistas, certificação em 8, painel com timeout individual e as quatro medidas por pista nas duas janelas de 2 h. `x_3_brief.md:20-31`, `x_1_aval.txt:1`. Execução e resultados [nao verificado].
-
-perguntas de lei: 0
-
-_4509 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4512 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -10336,6 +10336,8 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 20:34 colhido APP-MENSAGENS-MSG-0 causa_e6e7/r.rc (20:32 rc=0): duas causas. E6 e so fixture (a cobranca nasce sem marcos e o cartorio os completa). E7 e defeito de producao, conferido no codigo: com duas cobrancas turno_aberto vivas no dia, a reemissao c2 procura so batida_ausente (reconciliador.py:1025) e abre a terceira. Quantos casos ha em producao: nao medido.
+- 20:34 DESPACHO APP-MENSAGENS-MSG-0: cura do c2 na origem e fixture da E6 (LEI-AKITA 6, bug no caminho) -> Codex construtor c5
 - 20:32 CONTRATO PISTA-PESO, desligamento (completa a linha das 19:48): so por decisao expressa do Ronald. Ordem: fechar as duas pistas; drenar e preparar a volta das duas; git revert do cliente e bin/deploy.sh conferido; reabrir cada pista pelo rename final do pista.sh anterior; conferir hashes, recibos antigos e um pedido completo. Falha antes da reabertura deixa a pista fechada.
 - 20:32 DECIDIDO PELA LEI PRINCIPIO (MENOS-E-MAIS) | contestavel: PISTA-PESO reduz a transicao; os dois avais ficam inteiros. Sai a promessa de fechar a pista pelo arquivo enquanto o servidor antigo atende; a pista fecha no rename do servidor novo e reabre no rename do anterior. Brief corrigido nas decisoes 4 e 11, com 4 casos novos.
 - 20:32 DESPACHO PISTA-PESO: 8a conferencia dos dois avais -> Codex verificador | construtor_c3 -> Codex, so com as duas verdes
