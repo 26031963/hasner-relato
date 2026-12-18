@@ -1,6 +1,6 @@
 PAREI: ! LIMPEZA-3-ORIGEM-1212-2010 | espera Ronald -- (18/12 17:39) apagar 494 copias de trabalho ja sem uso (45,85 GiB), lista em logs/LIMPEZA-3-ORIGEM-1212-2010/seco4; cada copia repete a guarda na hora do ato. Nenhuma outra obra espera por isto.
 PAREI: censo-AVISO-ABONO-EM-DIA-TRABALHADO | RESPONDIDA por brief corrigido (18/12 17:25, a linha de perguntas de lei foi separada do resto)
-AVISO: DISCO-VIGIA / em 80%, volume do Postgres de prod em 80% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 80% antes, 80% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 81%, volume do Postgres de prod em 81% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 81% antes, 81% depois; detalhe na secao Disco do ESTADO
 
 PAREI: censo-PREVISTO-ZERADO-SEM-GUARDA | RESPONDIDA por brief corrigido (18/12 17:13, leitores, escritores e decisoes no HEAD)
 
@@ -10330,6 +10330,16 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 17:52 colhido UI-SETAS-CLASSE verif_s13/r.rc (17:50 rc=0): os 4 bloqueios anteriores fecharam; 1 novo, procedente: em Exportar, trocar a empresa deixa na tela o Raio-X da anterior. 7 itens de fila. DESPACHO UI-SETAS-CLASSE: construtor_s14 -> Codex construtor.
+- 17:52 colhido AUDITA-REGISTROS semprova_s1/r.rc (17:51 rc=0): 9 decididas, 8 por sonda, 15 seguem sem prova. Os seis lotes e as duas segundas passadas estao colhidos; falta rodar as sondas e consolidar.
+- 17:51 colhido ESTOQUE-PARADO-1812-1700 r.rc (17:48 rc=0): verde, 0 perguntas de lei, recibo gravado. O destino do aviso do assistente de escala e a INTERVALO-FILA-DO-OPUS; os casos achados vao ao dossie dela. BACKLOG so depois do resumo da AUDITA-REGISTROS.
+- 17:51 colhido INTERVALO-REFATORA-NO-JUIZ-1812-1615 r.rc (17:49 rc=0): vermelho: medir antes. Candidatos da fatia 1: 2, 2 e 1 colabs nas comps 10, 11 e 12, sem o efeito medido. Abaixo de 10 colabs e sem dinheiro exportado errado, a saida e a simples (ENTRADA-DE-OBRA).
+- 17:51 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: medida_delta, script do efeito por rubrica e competencia -> Codex leitura | rodar na sombra quando o DIFF da MOTOR soltar -> shell
+- 17:51 colhido AUDITA-REGISTROS cemiterio/semprova_s2/r.rc (17:47 rc=0): das 31 sem prova, 2 feitas, 7 absorvidas, 1 divida, 3 por sonda e 18 seguem sem prova. Faltam l3 e semprova_s1.
+- 17:50 colhido MOTOR-LE-O-TURNO verif_n1e/r.rc (17:46 rc=0): bloqueia 2, fila 5; mesmo arquivo e mesma contagem do verif_n1d: LACO. Um fecho autorizado muda o dia do par seguinte (app/ponto/turnos.py:1293-1299) e a HE sem decisao segue possivel com a janela desligada. DESPACHO MOTOR-LE-O-TURNO: laco_n1e -> Codex leitura; sem construtor ate a decisao.
+- 17:50 colhido PREVISTO-ZERADO-SEM-GUARDA construtor_c12/r.rc (17:46 rc=124): cortado pelo teto de tempo ja no encerramento; 21 arquivos, todos permitidos, sem relato. RED d022514b4 e cura f5abf8fe8 na copia.
+- 17:50 DESPACHO PREVISTO-ZERADO-SEM-GUARDA: controle e RED -> pista | mutantes_c12 (cobertura do desenho, mutantes e ordem das travas) -> Codex leitura
+- 17:50 colhido APP-MENSAGENS-MSG-0 recorte_c1/r.rc (17:47 rc=1): controle com 1 falha, o R9 (entrada e saida no mesmo envio): a justificativa nasce e aparece rejeitada. O RED, com o codigo da main, falha igual: nao e regressao da obra. Sonda de leitura em sonda_r9.
 - 17:46 retomada pelo HANDOFF (clear_auto): nenhum PAREI ! CLEAR sem RESPONDIDA no topo; fila segue.
 - 17:46 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sonda_classes/r.rc (17:41 rc=0): universo completo na sombra, 59213 colab-dias, 0 nao lidos, comps 10, 11 e 12. Pausa noturna por duracao: 80, 86 e 87 colabs, 0 descontado e 59940, 62760 e 52800 min indenizados; L-084 com pausa: 34, 35 e 36 colabs; pausa em parte: 28, 42 e 42. Sao dias expostos, nao dias que mudam.
 - 17:46 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: reconferencia do aval INTERVALO-REFATORA-NO-JUIZ com a medida, o contrato inteiro e as tres perguntas da ENTRADA-DE-OBRA para a fatia 1 -> Codex verificador. Sem construtor ate ela voltar.
