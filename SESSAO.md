@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 04:14:55.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (13.2 MB). Acoes na janela: **627**.
+**Medido em 18/12/2026 04:18:28.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (13.2 MB). Acoes na janela: **628**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:16:16 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 04:11:11 | Bash | Record INTERVALO volta, wait | `cd /home/ronald/saas-hasner; O=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; cat $O/recorte_c61/r.rc $O/volta_c61/r.rc; head -2 $O/recorte_c61/red.txt \| cut -c1-150; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py INTERVALO-PRE-ASSINALADO-CONTRATO "colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_c61/r.rc (04:11 rc=0): recorte c61 verde com RED mordendo e volta larga VERDE (a c60 tinha ...` |
 | 04:10:32 | Bash | Record DESLIGADO recorte, wait | `cd /home/ronald/saas-hasner; cat logs/DESLIGADO-PORTA-DO-CHAMADO/recorte_k14/r.rc; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py DESLIGADO-PORTA-DO-CHAMADO "colhido DESLIGADO-PORTA-DO-CHAMADO recorte_k14/r.rc (04:10 rc=0): recorte verde, RED morde; volta, verificador e inteira k14 seguem" "- travada por: logs/DESLIGADO-PORTA-DO-CHAMADO/volta_k14/r.rc"; bash $S/espera.sh > $S/e. ...` |
 | 04:10:02 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |

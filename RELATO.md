@@ -9835,6 +9835,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 04:10 colhido O317 recorte_b9/r.rc (04:09 rc=0): candidata verde (187), RED morde (5 falhas sem a cura); volta, verificador e inteira b9 seguem
 - 04:10 colhido DESLIGADO-PORTA-DO-CHAMADO recorte_k14/r.rc (04:10 rc=0): recorte verde, RED morde; volta, verificador e inteira k14 seguem
 - 04:11 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_c61/r.rc (04:11 rc=0): recorte c61 verde com RED mordendo e volta larga VERDE (a c60 tinha 48 FAIL/ERROR); verificador e inteira c61 seguem
+- 04:18 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw4)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
