@@ -1,7 +1,140 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:10** · publicado em **18/12/2026 17:10** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:12** · publicado em **18/12/2026 17:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:12 · sessao 463511d83ded · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: continuar com a guarda de excesso efetivo da jornada e fechar o DIFF de frota | onde: app/ponto/turnos.py:1457-1459
+
+**DECIDIDO PELA LEI L-123, LEI-AKITA 9 e MOTOR-1N-ALCANCE-E-DOBRA: continuar | contestavel.** O laço pode ser resolvido dentro da fatia autorizada. `CLAUDE.md:204-220`, `app/docs/LEIS.md:146`, `app/docs/CORTES.md:730-733`.
+
+## 1. Bloqueio 1 — regressão fora da classe autorizada
+
+A cópia contém o fecho anterior à mudança. As referências ao fecho novo nesta resposta correspondem às linhas da candidata apresentadas em x_2 e no patch x_6. A identidade Git e a execução da candidata permanecem [nao verificado].
+
+O aval autoriza converter em aviso o **excesso sobre o teto efetivo da jornada cuja escala cruza a meia-noite**. O contraexemplo de x_2 tem 390 min para um teto da jornada de 960 min. Está fora da exceção autorizada. `app/docs/CORTES.md:721,730-733`, `app/ponto/turnos.py:85-89`.
+
+### Menor cura na origem
+
+Em `app/ponto/turnos.py:1457-1459` da candidata, recuperar o valor descartado por `_teto_do_fecho` e exigir o excesso efetivo.
+
+```python
+_teto_jornada, _do_dia_jornada = _teto_do_fecho(
+    _m_jornada, cur["entrada"], b
+)
+if (_do_dia_jornada
+        and _vao_fecho > _teto_jornada
+        and turno_cruza_meia_noite(*_m_jornada[:2])):
+    _separa = False
+```
+
+O ramo externo já exige a separação pelo teto civil e o vão de até 1.560 min. A condição proposta completa a exceção usando as autoridades existentes. `app/ponto/turnos.py:73-89`, `app/escala/servico_jornada.py:104-111`, x_6, `app/ponto/turnos.py:1454-1459`.
+
+### A cura elimina a família inteira
+
+Seja `H` o início cadastrado da véspera e `T` seu teto efetivo. Para uma entrada em D atribuída à véspera pelo juiz:
+
+- `E > H`.
+- `S ≤ H + T`.
+- Portanto, `S − E < T`.
+
+Toda candidata que satisfaz essa geometria cabe no teto da véspera. A exigência de excesso impede que qualquer membro dessa família altere antecipadamente o fecho em fluxo. Marcos iguais já recebem `_do_dia_jornada=False`. `app/ponto/turnos.py:85-89,235-237,294-315`.
+
+| Caso | Trajetória restaurada da main |
+|---|---|
+| V1 de x_1 | Primeiro par 480 min recuperado pelo O68b em D−1. Segundo par 60 min em D. |
+| Contraexemplo de x_2 | Primeiro par 390 min recuperado pelo O68b em D−1. Segundo par 30 min em D. |
+| Variante cruzando meia-noite | Primeiro par 390 min em D−1. Segundo par 270 min em D. |
+| N7 | Separação pelo teto civil de 360, recuperação pelo O68b sob teto de 732, resultado final de 480 min em D−1, sem C9. |
+
+Os resultados decorrem da guarda de ocupação e do julgamento posterior do O68b. `app/ponto/turnos.py:307-315,1070-1087,1282-1288`.
+
+**N7 precisa ser corrigido.** Sua asserção sobre a lista entregue ao O68b exige um fecho antecipado de um par dentro do teto. Essa trajetória causa a regressão. A lei exige o par final, seu dia e seus minutos. `app/ponto/tests/test_teto_vira_aviso.py:131-143` (x_6), `app/docs/LEIS.md:119,138`.
+
+### Conferência dos 14 casos
+
+Os 11 pares de origem têm marcos 21:30–05:42, teto de 732 min e entrada antes da meia-noite, na própria jornada. Todos excedem seu teto efetivo e cabem nas 26 h. A guarda proposta conserva sua elegibilidade. `app/ponto/turnos.py:85-89,307-315`, `app/ponto/tests/test_teto_vira_aviso.py:22-34,57-75` (x_6).
+
+Os três domingos adicionais também passam na geometria representativa de 780 min. Os horários individuais reais permanecem [nao verificado]. `app/docs/CORTES.md:731`, `app/ponto/tests/test_teto_vira_aviso.py:36-40` (x_6).
+
+## 2. Bloqueio 2 — PRONTO financeiro pendente de medida
+
+O PRONTO é **por colaborador, nas competências 10, 11 e 12**, com a exceção expressa da dobra devida pelo ciclo. O contraexemplo possível revela um caminho que o DIFF precisa exercitar. A ocorrência desse caminho na frota está [nao verificado]. `app/docs/PROMPTS.md:3995,4001`, `app/docs/CORTES.md:732-733`.
+
+### Cadastro e decisão
+
+Para a fixture de 780 min, previsto líquido de 432 e suprimido de 60:
+
+| Configuração | Base HE | HE paga |
+|---|---:|---:|
+| Duas pontas ativas, piso e extra zero | 492 | 0 |
+| Saída desligada | 540 | 48 |
+| Janela desligada | 780 | 288 |
+| Sem cadastro aplicável ou vigência | 780 | 288 |
+
+`app/ponto/motor_calculo_v2.py:1562-1567,1876-1878,1928-1948,3147-3162`.
+
+A distinção necessária é:
+
+- Desligamento e piso são decisões cadastrais sobre a aplicação da janela. A extra fixa é HE expressamente autorizada pela escala. `app/colaboradores/models.py:58-80,101-105`, `app/escala/models.py:77-85`.
+- Ausência de cadastro ou vigência deixa a janela inaplicável. Uma configuração de desligamento também deixa passar minutos sem `DecisaoHE` individual. `app/ponto/motor_calculo_v2.py:1562-1567,1822-1836`.
+- A exclusão expressa do PRONTO é a dobra devida pelo ciclo. Desligamento da janela, sozinho, não demonstra autorização da HE nova do par longo. `app/docs/CORTES.md:730-733`.
+
+O N9 documenta corretamente os 288 min potenciais. A ausência de pendência lavrada também não demonstra ausência de HE paga automaticamente. `app/ponto/tests/test_teto_vira_aviso.py:425-437` (x_6), `app/ponto/services/he_pendente_lavrado.py:98-116`.
+
+### Medida que fecha o bloqueio
+
+O x_5 fornecido termina no carimbo da sombra. O DIFF financeiro completo permanece [nao verificado]. O `diverge=0` pertence ao carimbo de conferência da sombra. `bin/sombra.sh:545-553`.
+
+Usar o DIFF de frota na mesma sombra completa, sob trava comum, comparando main e candidata corrigida, pela porta `bin/sombra.sh:588-628` e pelas funções reais:
+
+- `recalcular_fechamento_mes(..., somente_leitura=True)` para o dinheiro e o universo do escritor. `app/ponto/services/fechamento.py:648-670,746-754`.
+- `espelho_do_colab` e a lavra de HE para pendências, decisões e seus minutos. `app/ponto/services/espelho.py:1258`, `app/ponto/services/he_pendente_lavrado.py:98-125`.
+- `turnos_do_colab` e a lavra C9 para identidade, dia, classe, teto e dono. `app/ponto/services/teto_na_lista.py:61-83`.
+
+O instrumento mensal existente `diff_frota.medir` restringe seu universo às linhas gravadas. A medida desta obra precisa conferir também os colaboradores sem linha anterior. `app/ponto/services/diff_frota.py:45-87`.
+
+Publicar por competência, colaborador e dia as rubricas antes/depois, configuração e vigência das duas pontas, piso, extra declarada, decisões vigentes, HE pendente, HE paga e dobra efetivamente devida. Mostrar cada aumento residual de HE sem decisão, descontando a dobra uma única vez, sem compensação entre colaboradores. Incluir os dois pares de 29/11. `app/docs/CORTES.md:731-733`, `app/ponto/motor_calculo_v2.py:1994-2016`.
+
+## 3. Contrato da próxima volta — continuar
+
+**Sítios autorizados**
+
+- Fecho E→S e selo N7, com a guarda adicional indicada. `app/ponto/turnos.py:1457-1459`, `app/ponto/tests/test_teto_vira_aviso.py:131-143` (x_6).
+- REDs de pertença e integração pelas portas existentes. Preservar o carimbo e a lista C9 por par. `app/ponto/turnos.py:176-220` (x_6), `app/docs/LEIS.md:124`.
+- Instrumentação do DIFF pela sombra e pelas autoridades existentes. `CLAUDE.md:28-30`, `bin/sombra.sh:612-628`.
+
+**Casos RED pela regra**
+
+| Caso | Resultado exigido |
+|---|---|
+| Véspera 23–11, civil 04–06 | 390 min em D−1 e 30 em D. |
+| Véspera 23–22, segundo par cruzado | 390 min em D−1 e 270 em D. |
+| N7 | 480 min em D−1, sem C9, passagem pelo O68b. |
+| Onze pares de origem | Durações 778–783 min, excessos 46–51 min, fechados com aviso. |
+| Três domingos representativos | 780 min, excesso 48, antecipação 240 pendente na fixture de janela integral. |
+| Bordas | 732 sem aviso, 733 com aviso, 1.560 com aviso, 1.561 separado, para teto 732. |
+| Feriado devido pelo ciclo | 432 min de dobra, HE50 de ponta zero na fixture. |
+
+`app/ponto/turnos.py:85-89,1070-1087`, `app/ponto/tests/test_teto_vira_aviso.py:22-143,370-377` (x_6), `app/docs/LEIS.md:117-119`.
+
+Os controles de janela devem conservar os números da seção 2, inclusive o caso de 828 min potenciais quando a L-084 do motor afasta a janela. A execução desse último caso está [nao verificado]. `app/ponto/motor_calculo_v2.py:1743-1758,3147-3162`.
+
+**Destino do saldo**
+
+- Comercial, L-084, DIA e NOTURNO D+1 ficam na fila k/N da MOTOR. Partido fica fora. INTERVALO segue sua obra própria. `app/docs/BACKLOG.md:2538,2903`, `app/docs/PROMPTS.md:3990,3995`.
+- Par longo de dono CADASTRO ou BATIDA vai à lista do admin pelo juiz existente. `app/docs/LEIS.md:124`, `app/ponto/management/commands/e6_oraculo.py:53-110`.
+- Filas 2 e 4 de x_2, herdadas da lavra C9, seguem ao ESMERIL. Fila 1 requer conferência de produtor real antes de decidir sua cura na obra. Comentários atingidos pelo próprio diff devem acompanhar a implementação. `CLAUDE.md:165-170`.
+- Competência 09 permanece guardada. A diferença devida da 10 vai ao DP. `app/ponto/services/fechamento.py:39-53`, `app/docs/CORTES.md:725,731`.
+
+**LEI-AKITA:** origem=`parear_turnos`, testemunha=`_teto_da_jornada` e `turno_cruza_meia_noite`, RED=casos acima, quem-mais-le=censo F de x_4, juizes novos=0, padrao=juiz unico. `CLAUDE.md:59-65`, `app/docs/GLOSSARIO.md:12`.
+
+Pouso condicionado aos REDs, mutantes, inteira, DIFF completo e opus final. Evidência dessas etapas na próxima candidata [nao verificado]. `CLAUDE.md:165-173`, `app/docs/CORTES.md:733`.
+
+## 4. Perguntas de lei
+
+**0.** A classe e a exceção financeira estão decididas pelo corte de 13:20. A correção do predicado é técnica. O saldo financeiro depende da medida exigida pelo aval. `app/docs/CORTES.md:730-733`, `CLAUDE.md:199-220`.
 
 ## 18/12 17:10 · sessao eb90b86a5c58 · EV-NA-BRECHA-1611 · leitura · origem=Code
 
@@ -1538,15 +1671,4 @@ Nenhum arquivo criado, editado ou apagado. Resultado entregue como conteúdo de 
 
 Registro de desvios da dieta: foram lidas janelas de 131 e 142 linhas em `app/ponto/tests/test_justificativa_sem_pk_c15.py:1-131` e `app/chamados/models.py:1204-1345`, respectivamente, sem aviso prévio. Houve também releitura parcial de `app/ponto/tests/test_justificativa_encerra_origem.py:419-431`.
 
-## 18/12 16:45 · sessao 833453690d3d · - · - · origem=Ronald (tmux)
-
-- **Aprovação.** Fecha explicitamente a origem, sujeita às guardas de retratação, e tenta fechar o chamado de bloqueio de entrada mais recente. Aprovação em lote fecha explicitamente a origem. A segunda cobrança depende do rejulgamento disparado pelo signal e dos respectivos juízes. (`app/ponto/services/justificativa.py:37-109,232-245`, `app/ponto/views.py:1870-1915`, `app/ponto/signals.py:197-205`).
-- **Rejeição.** Grava a justificativa como rejeitada. A avulsa abre chamado de rejeição, enquanto o lote agenda a notificação. O teste exige a permanência da origem em análise. A segunda cobrança também pode permanecer viva. (`app/ponto/services/justificativa.py:327-360,451-484`, `app/ponto/views.py:1953-1994`, `app/ponto/tests/test_justificativa_encerra_origem.py:131-139`).
-- **Materialização.** A cascata abrange os dois módulos, selecionando pela data declarada ou, quando ausente, pela data de criação. A coincidência de célula não garante inclusão nesse filtro. O encerramento respeita a retenção de irmã respondida e de justificativa alheia pendente, além da guarda de pergunta viva. (`app/ponto/services/justificativa.py:71-83,540-592`, `app/chamados/reconciliador.py:442-469,536-550`, `app/chamados/models.py:462-492,1830-1843`).
-- **Segunda cobrança viva após saída materializada.** É possível ter a saída registrada, justificativa aprovada e outro chamado de turno do dia ainda vivo em razão de resposta sem validação ou justificativa alheia pendente. Os testes caracterizam essas retenções. O mesmo efeito é dedutível para o par da sonda pela abrangência da cascata. Incidência nos 126 casos [nao verificado]. (`app/ponto/tests/test_justificativa_encerra_origem.py:419-453,533-564`).
-- **Deduplicação entre módulos diferentes.** Está expressamente implementada e selada. O gate de fechamento usa C8 com `CALADOS_POR_ISENCAO`, incluindo os dois módulos. Enquanto o dia segue furado, o mais novo sobrevive e os demais podem fechar com trilha. Os testes invertem a ordem dos dois módulos para exigir exatamente esse resultado. Essa regra trata a sobrevivência durante o fechamento e ainda exige que o ato de fechamento aconteça. (`app/chamados/models.py:810-863`, `app/chamados/catalogo/modulos.py:235-241`, `app/chamados/juizes.py:2505-2521`, `app/chamados/tests/test_fechar3_retorno_do_gate.py:88-139`).
-- **Lei escrita sobre aprovação.** “a aprovacao e o FATO que encerra o chamado de origem, pela porta do chamado (premissa regularizada), chamada DE DENTRO da porta de aprovacao, no mesmo atomic (nao no consumidor: laco).” Define o fechamento da origem depois da aprovação. (`app/docs/BACKLOG.md:1232`).
-
-Nenhuma escrita. Houve releitura acidental de `app/ponto/tests/test_justificativa_encerra_origem.py:419-431`.
-
-_4366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4367 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
