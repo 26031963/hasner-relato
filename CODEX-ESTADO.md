@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:23** · publicado em **18/12/2026 16:24** (UTC-3)
+> Ultima resposta processada: **18/12/2026 16:27** · publicado em **18/12/2026 16:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 16:27 · sessao 5da45237bd80 · ORFAS-VOLTOU · construtor · origem=Code
+
+**Fatia 2 construída.** Os casos R1–R9, o censo de leitores, o custo previsto de consultas e os mutantes estão em [r.md](/home/ronald/wt-codex-orfas-voltou-155301/app/r.md:1).
+
+- `f2_sem_destino` — remove a chave do nascimento.
+- `f2_destino_depois_do_reate` — substitui o destino original pelo reatado.
+- `f2_reate_calado` — suprime o evento complementar.
+- `f2_desfecho_unico` — iguala os desfechos de ligação e encerramento.
+- `f2_reate_estrito` — desfaz o reate quando falha a auditoria, exercitando D4/R8.
+
+Os cinco diffs passaram em `git apply --check`. `app/r.md:66-187`.
+
+**Certificação pendente pelo Code e opus.** RED, suite e morte dos mutantes [nao verificado]. [nao verificado]
+
+## 18/12 16:27 · sessao 8d101b64973e · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+F7b, sítio 11, implementada pela L-111. A pergunta virou argumento obrigatório, e o caminho de produção foi preservado. [materializacao.py:422](chamados/services/materializacao.py#L422)
+
+- Dívida J medida na BASE e na cópia: **36 → 35**.
+- RED da assinatura confirmado na BASE: `TypeError not raised`.
+- Os três mutantes solicitados falharam por asserção nas sondas locais.
+
+O [r.md](</home/ronald/wt-codex-dia-da-batida-juiz-unico-161808/app/r.md:1>) contém o censo, a tabela dos testes adaptados e os três mutantes em diffs aplicáveis. [nao verificado]
+
+Suíte Django e certificação final pelo Code e opus [nao verificado]. [nao verificado]
 
 ## 18/12 16:23 · sessao af618b8fcece · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1618,99 +1644,4 @@ A classe `sem_oferta` corresponde à negativa do juiz, inclusive sua guarda temp
 
 **CABE NA ORIGEM?** Exige uma nova capacidade da porta humana existente. O caminho é ampliar a oferta de Resolver dia e o ramo `trabalhou`, reutilizando `flip_tipo` para efetivar a decisão do administrador. Uma validação de cadastro ou aviso não efetiva essa decisão. `app/colaboradores/services/calendario.py:96-103`, `app/ponto/services/veredito_celula.py:385-401`, `app/ponto/services/flip_batida.py:10-26`.
 
-## 18/12 15:32 · sessao 71008fc8f280 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-F4 implementada. A leitura estática do registro indica a redução de **46 para 44 sítios J**. [Catraca](ponto/tests/test_contract_no_batida_date.py:436)
-
-O [r.md](r.md:1) contém os três REDs esperados, duas caracterizações, custos de consulta e os mutantes aplicáveis:
-
-- `f4_diff_civil` — restaura a data civil no DIFF.
-- `f4_autopsia_civil` — restaura a data civil na autópsia.
-- `f4_sem_dia_calado` — elimina os contadores da parcela omitida.
-
-**Bloqueio identificado:** o selo `CLASSIFICAR` ainda exige os dois sítios retirados. Foi preservado conforme solicitado. [Selo](core/tests/test_medida_turno_do_par.py:635)
-
-Execução Django, RED-CERTO e certificação pelo Code e pelo opus permanecem [nao verificado].
-
-## 18/12 15:31 · sessao 8be452abcdb9 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | proximo: aplicar diff e repetir controle e mutantes | onde: app/api/tests/test_dia_da_batida_f2.py:142
-
-## 1. Origem da primeira chamada
-
-A emissão com `origem='julgamento_celula'` ocorre **antes da retratação**.
-
-O caminho é:
-
-- As duas rotas chamam `registrar_batida` (`app/api/views.py:660`, `app/api/views_core.py:648`).
-- `registrar_batida` executa `Batida.objects.create` (`app/ponto/registro_batida.py:223`).
-- O `post_save` aciona `_julgar_dias`, que chama `cartorio.julgar_celula` (`app/ponto/signals.py:167`, `app/ponto/signals.py:114`).
-- O cartório chama `perguntar_pela_celula`, que emite com `origem='julgamento_celula'` (`app/ponto/services/cartorio.py:1171`, `app/chamados/services/fabrica_da_celula.py:221`, `app/chamados/services/fabrica_da_celula.py:174`).
-- Depois da gravação, a rota chama o detector interceptado pelo teste. Nesse momento ocorre a retratação (`app/api/views.py:701`, `app/api/views_core.py:689`, `app/api/tests/test_dia_da_batida_f2.py:125-129`).
-
-A emissão da célula é legítima naquele instante. A saída ainda é apurável e falta o marco de entrada vencido. A fábrica lê os marcos faltantes da ata, conforme `app/chamados/services/fabrica_da_celula.py:35-74` e `app/chamados/services/declaracao_texto.py:44`.
-
-**A chamada já existe no controle**, conforme `x_1_falha_controle.txt:13-15`. Sua presença independe da mutação da F2. A correspondência exata do controle com o commit `4f401acdf` é [nao verificado], pois a cópia veio sem histórico Git.
-
-A retratação artificial do teste usa `QuerySet.update`. A porta real de retratação passa por `save(update_fields=...)`, acionando novamente o julgamento. Portanto, o teste não permite concluir que exista um defeito do produto na reconciliação após a retratação real (`app/api/tests/test_dia_da_batida_f2.py:128`, `app/ponto/registro_batida.py:380`, `app/ponto/registro_batida.py:392-401`).
-
-## 2. O que R5 deve exigir
-
-HTTP 200, batida preservada no banco e ausência da emissão de `saida_sem_entrada` pela rota após a retratação. Esse comportamento está expresso em `app/api/tests/test_dia_da_batida_f2.py:78-87`, `app/api/views.py:733-746` e `app/api/views_core.py:721-734`.
-
-Conferência das afirmações:
-
-| Linha do teste | Veredito | Fundamentação | [nao verificado]
-|---|---|---|
-| 142 | Corrigir | Contar somente chamadas da rota, cuja origem é explícita (`app/api/views.py:759`). |
-| 143 | Manter | A rota continua emitindo `foto_ausente` (`app/api/views.py:459`). |
-| 144 | Manter | O contexto da rota deve excluir `saida_sem_entrada` (`app/api/views.py:742`). |
-| 145 | Manter | `_postar` relê a batida no banco após o POST (`app/api/tests/test_dia_da_batida_f2.py:81`). |
-| 146 | Manter | O juiz exclui marcas retratadas (`app/ponto/turnos.py:3017`). |
-| 147 | Manter | A resposta utiliza os motivos locais da rota (`app/api/views.py:812`, `app/api/views_core.py:800`). |
-| 148-149 | Corrigir | O emissor agrega contextos na disputa aberta, preservando chaves das emissões anteriores (`app/chamados/services/disputa_emissao.py:560-600`). |
-
-O último assert merece atenção especial. A emissão da célula contém `saida_sem_entrada` com `data`. A emissão posterior da rota acrescenta `ultima_batida` ao contexto agregado. Filtrar também pelo ID da batida continuaria sujeito à mesma contaminação. O campo `hora_tentativa` identifica o contexto de saída sem entrada produzido pelas rotas neste cenário (`app/chamados/services/fabrica_da_celula.py:174`, `app/api/views.py:631-633`, `app/api/views_core.py:619-621`).
-
-O conteúdo efetivamente persistido no controle permanece [nao verificado]. O anexo termina na falha da linha 142.
-
-## 3. Patch
-
-```diff
-diff --git a/app/api/tests/test_dia_da_batida_f2.py b/app/api/tests/test_dia_da_batida_f2.py
---- a/app/api/tests/test_dia_da_batida_f2.py
-+++ b/app/api/tests/test_dia_da_batida_f2.py
-@@ -139,11 +139,20 @@
-                     batida, resposta = self._postar(kernel, colab, instante(D + UM, 6, 50))
-                 intercalamento.assert_called_once()
-                 # A foto ausente do PWA ainda leva o contexto ao emissor real.
--                emissor.assert_called_once()
--                self.assertIn('foto_ausente', emissor.call_args.args[1])
--                self.assertNotIn('saida_sem_entrada', emissor.call_args.args[2])
-+                chamadas_rota = [
-+                    chamada for chamada in emissor.call_args_list
-+                    if chamada.kwargs.get('origem') == 'api_bater_ponto'
-+                ]
-+                self.assertEqual(len(chamadas_rota), 1)
-+                motivos, contexto = chamadas_rota[0].args[1:]
-+                self.assertIn('foto_ausente', motivos)
-+                self.assertNotIn('orfao_14h', motivos)
-+                self.assertNotIn('saida_sem_entrada', motivos)
-+                self.assertNotIn('saida_sem_entrada', contexto)
-                 self.assertEqual(batida.retratada_em, recebimento)
-                 self.assertNotIn(batida.pk, dia_das_batidas(colab, D, D + UM))
-                 self.assertNotIn('orfao_14h', resposta.data['motivos_disputa'])
-+                # A celula grava a data; a rota acrescenta hora_tentativa.
-                 self.assertFalse(DisputaSupervisao.objects.filter(
--                    colaborador=colab, contexto__has_key='saida_sem_entrada').exists())
-+                    colaborador=colab,
-+                    contexto__saida_sem_entrada__has_key='hora_tentativa').exists())
-```
-
-**Qual afirmação morde:** `self.assertNotIn('saida_sem_entrada', contexto)` captura diretamente a regressão da emissão pela rota. A afirmação sobre `orfao_14h` também captura a permanência do motivo correspondente (`app/api/views.py:738-746`, `app/api/views_core.py:726-734`).
-
-R1 a R4 permanecem íntegros (`app/api/tests/test_dia_da_batida_f2.py:78-119`).
-
-`git apply --check` do diff retornou código 0. Nenhum arquivo foi alterado. Resultado dos testes após o patch [nao verificado]. [nao verificado]
-
-_4327 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4329 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
