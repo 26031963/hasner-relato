@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:19** · publicado em **18/12/2026 13:19** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:27** · publicado em **18/12/2026 13:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:27 · sessao 29202a20cf6b · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: fechar universo, cobertura e recuperação dos jobs | onde: x_6_texto_corrigido.md:7-10
+
+**A. Parcial.** Contrato, condição da pétrea, reserva atômica e identidade dos filhos foram respondidos. Sobram cobertura integral, comparabilidade histórica e recuperação com executor ainda vivo. A divergência sobre `bwrap` permanece, pois sua ausência hoje provoca rc 1. (`x_6_texto_corrigido.md:3-30`, `bin/suite_impacto_host.sh:293`). Identidade Git da cópia [nao verificado].
+
+**B. Conta correta.** (75 + 9 + 309)/942 = 393/942 = 41,72%. Denominador inclui SEM CAUSA. O limite estritamente superior a 42% em três dias confere com o aval. A melhora histórica por tentativa continua [nao verificado], devido às duplicatas e unidades diferentes. (`x_2_mapa_parte_a.md:21-40`, `x_6_texto_corrigido.md:3-5`, `x_1_aval.txt:4`).
+
+**C. Ainda encolhe.** A entrada `executa` cobre os `lanca.sh`, mas faltam garantias para sondas, baterias de host e mutantes autônomos. O censo de `r.rc` não detecta jobs que morreram antes de escrevê-lo nem tentativas sem esse recibo. Zero DESCOBERTO por essa régua é insuficiente para declarar PRONTO 1. (`x_2_mapa_parte_a.md:3-8`, `bin/sombra.sh:618-628`, `bin/suite.sh:909-943`, `x_6_texto_corrigido.md:7-10`).
+
+**D. Contrato de cinco linhas corrigido.** Contém falha, timeout, limite, medida, desligamento, reversão e primeiro efeito real. Publicação no RELATO [nao verificado]. (`app/docs/PISTA.md:174-180`, `.claude/skills/raias-e-pouso/SKILL.md:68-72`, `x_6_texto_corrigido.md:26-30`).
+
+O escritor único está especificado, mas sua garantia permanece incompleta. O recuperador pode terminar um registro após a morte do dono enquanto seu executor ainda trabalha. Deve reconciliar a execução antes do veredito irreversível. (`x_6_texto_corrigido.md:17-24`, `bin/codex_admissao.py:148-164`, `bin/suite.sh:912-941`, `app/docs/LEIS.md:65`).
+
+**E. Verde no desenho.** Suite, volta e ACORDA são arquivos comuns. `test_acorda.sh` e `test_suite_rota_pista.sh` são pétreos, assim como qualquer selo que nomeie item da JUIZ-FECHADA. (`bin/codex_pergunta.sh:293-303`, `bin/tests/test_acorda.sh:61`, `bin/tests/test_suite_rota_pista.sh:44`).
+
+A correção retira o lançador dependente e seu selo da fatia a, puxa a PETREA e exige mão única, opus final e APROVA-DIFF. A fatia b segue o mesmo rito. Fluxo, leases e política preservados na implementação [nao verificado]. (`x_6_texto_corrigido.md:12-15`, `CLAUDE.md:293-307`).
+
+**F. Candidato válido, equivalência pendente.** Deve preservar inclusive a prova durante a espera por slot, rejeição de ancestrais e argumentos inertes. Uma falha do registro que deixa o wrapper vivo pode mudar a decisão do Stop. Essa equivalência precisa ser demonstrada antes da migração. (`bin/codex_pergunta.sh:934-971`, `bin/hook_stop_fila1.py:715-749`, `867-922`, `x_6_texto_corrigido.md:14,28`).
+
+perguntas de lei: 0
+
+## 18/12 13:26 · sessao 6baf012ea620 · O317 · construtor · origem=Code
+
+**O317 f5 entregue.** As cinco causas foram tratadas nos arquivos autorizados. [Relatório r.md](r.md:1)
+
+- Três novos casos RED preparados. `app/chamados/tests/test_o317_b1_lavra_unica.py:1508`
+- As 72 asserções anteriores foram preservadas, com a contagem atualizada para 73. `app/chamados/tests/test_e4c_f5_duble_conforme.py:35`
+- Os cinco mutantes f5 passaram em `git apply --check`. `app/r.md:75`
+
+Os 14 blocos restantes de x_2, a suíte, a morte dos mutantes e a igualdade financeira permanecem **[nao verificado]**. [nao verificado]
+
+Certificação pendente pelo Code e pelo verificador.
 
 ## 18/12 13:19 · sessao 660d167ced05 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -719,172 +753,4 @@ O custo adicional de A, segundo x_1, alcança dois colaboradores na comp 10, com
 
 Não foi encontrado predicado que separe os 11 dos três adicionais. O predicado dado compara os marcos do turno previsto (`app/escala/servico_jornada.py:104-111`). Uma distinção geométrica adicional fica [nao verificado].
 
-## 18/12 12:42 · sessao 2e3fd0a4d682 · - · - · origem=Ronald (tmux)
-
-**RESPOSTA 1: nao cumprida.** A L-097 manda pagar diretamente o feriado devido pelo ciclo, sem autorização. O escritor registra esse pagamento nos campos HE100 e HE100-feriado. O aval literal não exclui essa rubrica, que subiu 1.728 minutos em dois colaboradores nas duas opções. Portanto, a dobra está correta pela lei e a comparação literal do PRONTO falha. `app/docs/LEIS.md:117`, `app/ponto/motor_calculo_v2.py:2012`, `x_1_numeros.md:5-14`.
-
-A main já calcula diretamente essa dobra quando existe par fechado, base efetiva positiva e feriado devido pelo ciclo. Há testes escritos com 480 minutos de dobra para 480 minutos previstos e realizados, inclusive com escala prevista. Outros pagamentos concretos em produção ficam [nao verificado]. `app/ponto/motor_calculo_v2.py:3045-3057`, `app/ponto/motor_calculo_v2.py:3121-3127`, `app/ponto/tests/test_o280_bateria_da_lei.py:1520-1534`, `app/ponto/tests/test_o280_bateria_da_lei.py:1550-1565`.
-
-O ciclo 12x36 paga horas simples por padrão, com possível exceção declarada em CCT. `app/docs/LEIS.md:120`, `app/ponto/motor_calculo_v2.py:3925`, `app/core/regua_cct.py:477-478`.
-
-- L-085 nao responde porque define o dia de pertença da jornada. `app/docs/LEIS.md:119`.
-- CORTE-CADERNO-1330-4 nao responde porque define o alcance do cadastro de trabalho em feriado. `app/docs/CORTES.md:649`.
-- RAMO2-LEI-A nao responde porque define herança de pares no feriado. `app/docs/CORTES.md:683`.
-- AVISO-12X36-CLAUSULA-LIGADA nao responde porque trata especificamente folga-feriado no 12x36 com dobra ligada por CCT. `app/docs/BACKLOG.md:3354`.
-
-## 18/12 12:40 · sessao 65654ec4e4a5 · O317 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar o recorte de 950 testes e RED-CERTO | onde: app/ponto/services/efeito_mensal.py:95
-
-## O317 f4 — causa e cura dos três vermelhos
-
-### 1. `test_r5_vizinha_mantem_pedido_duravel`
-
-O contexto autorizava o despacho tardio quando encontrava uma lavra de qualquer competência. Isso explica a lavra antecipada da vizinha observada no x_1.
-
-A cura passa a consultar a chave completa `(empresa, colaborador, mês, ano)` pela prova existente no contexto do ato. O escritor mensal continua responsável pela conferência dos insumos e pela baixa do pedido. `app/ponto/services/efeito_mensal.py:83,95` · `app/ponto/portas/celula.py:1538,1550` · `app/ponto/services/fechamento.py:774,1060`
-
-As asserções do R5 foram preservadas. O D6 continua exigindo baixa do pedido tardio no mesmo ato, com exatamente uma lavra. `app/chamados/tests/test_o317_b1_lavra_unica.py:231,1427`
-
-### 2. `test_RED_mensal_da_celula_lavrado_sob_cerca`
-
-O escritor já recebe `ato=contexto_da_lavra()`. A fixture passou a executar o contexto real sobre a mesma fila transacional simulada e a capturar o contexto pertencente ao efeito agendado. [nao verificado]
-
-A asserção exige todos os argumentos anteriores, uma única chamada e a identidade do `ContextoDaLavra` daquele ato. `app/ponto/services/fechamento.py:2542` · `app/chamados/tests/test_e4b_c4v7_memoria.py:207,233,248`
-
-### 3. `test_cerca_do_posto_retrata_e_julga_no_contexto_do_ato`
-
-O x_1 apresenta atas idênticas, ambas com 540 minutos previstos. A fixture agora apresenta uma ata com zero minutos previstos e impressão vencida, exigindo julgamento inclusive pelo caminho `nunca_bateu`.
-
-O teste exige a correção para **540 minutos previstos**, o chamado resolvido, pelo menos dois despachos e exatamente uma lavra mensal e diária. `app/ponto/services/cartorio.py:775,1477` · `app/chamados/tests/test_o317_b1_lavra_unica.py:1606,1616`
-
-A rota de produção liga a reavaliação do posto à retratação e ao julgamento pelo signal do chamado. Se a ata continuar incorreta após esse ajuste, o defeito será nessa rota de produção. Sua execução efetiva permanece **[nao verificado]**. `app/ponto/signals.py:333` · `app/ponto/services/geofence.py:452` · `app/chamados/signals.py:243`
-
-## Quem mais produz pedido durável
-
-A emissão está concentrada em `_emitir_pedido_recalculo`, por dois caminhos da regeneração. `app/ponto/portas/celula.py:413,420,1543`
-
-| Produtor | Efeito da cura |
-|---|---|
-| Regeneração ordinária | Registra o pedido no contexto. Despacha imediatamente se sua chave já possui prova. `app/ponto/portas/celula.py:414,1550` |
-| REGEN exportada | Conserva a baixa direta da chave confirmada. Os demais pedidos passam pela regra da chave específica. `app/ponto/portas/regen_exportada.py:299,304` |
-| Alteração do vínculo, vigência, âncora, trabalho em feriado e correção retroativa | Recebem a cura pela porta comum de regeneração. `app/colaboradores/services/vinculo.py:357,943` · `app/escala/signals.py:73,125` · `app/colaboradores/management/commands/corrigir_escala_retroativa.py:233` |
-| Foto de folgas e regeneração por dia | Recebem a mesma regra quando produzem pedido durável. `app/escala/folgas.py:308` · `app/ponto/portas/celula.py:1299` |
-
-As chamadas explicitamente futuras da escala automática, as regenerações com `recalculo=False` e as correções que fornecem `apos_julgar` seguem suas respectivas rotas existentes. A condição de emissão durável permanece em `app/ponto/portas/celula.py:281`. Chamadores em `app/escala/services/escala_auto_executor.py:107,147` · `app/colaboradores/services/vinculo.py:992` · `app/escala/services/cadastro_tipo.py:354` · `app/escala/folgas.py:393,408`.
-
-## Mutantes f4
-
-Cada bloco é independente. Todos passaram em `git apply --check`. A morte por asserção será aferida pelo Code **[nao verificado]**.
-
-### `f4_qualquer_pedido`
-
-Restaura a causa da regressão. O R5 deve acusar a lavra antecipada da competência vizinha em `app/chamados/tests/test_o317_b1_lavra_unica.py:231`.
-
-```diff
---- a/app/ponto/services/efeito_mensal.py
-+++ b/app/ponto/services/efeito_mensal.py
-@@ -96,7 +96,8 @@
-         self._registrar(_PedidoDoAto(pk))
-         # Só a lavra já confirmada desta pessoa e competência justifica o
-         # despacho tardio no ato. O escritor ainda confere os insumos e dá baixa.
--        return self.prova(chave) is not None
-+        conn = transaction.get_connection()
-+        return bool(self.confirmadas) or any(isinstance(e[1], _RegistroDaLavra) for e in conn.run_on_commit)
- 
-     def pedidos_pendentes(self):
-         conn = transaction.get_connection()
-```
-
-### `f4_nunca_despacha`
-
-Elimina o despacho de qualquer pedido tardio. O D6 deve acusar a ausência da baixa em `app/chamados/tests/test_o317_b1_lavra_unica.py:1429`.
-
-```diff
---- a/app/ponto/services/efeito_mensal.py
-+++ b/app/ponto/services/efeito_mensal.py
-@@ -96,7 +96,7 @@
-         self._registrar(_PedidoDoAto(pk))
-         # Só a lavra já confirmada desta pessoa e competência justifica o
-         # despacho tardio no ato. O escritor ainda confere os insumos e dá baixa.
--        return self.prova(chave) is not None
-+        return False
- 
-     def pedidos_pendentes(self):
-         conn = transaction.get_connection()
-```
-
-### `f4_ato_alheio`
-
-Entrega ao escritor um contexto recém-criado. O teste mensal sob a cerca deve acusar a identidade incorreta do argumento em `app/chamados/tests/test_e4b_c4v7_memoria.py:250`.
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -2535,11 +2535,11 @@
-         return 'exportada'
-     if competencia_trancada(empresa_id, mes, ano):
-         return None
--    from ponto.services.efeito_mensal import contexto_da_lavra
-+    from ponto.services.efeito_mensal import ContextoDaLavra
- 
-     _, barrados = recalcular_fechamento_mes(
-         mes, ano, empresa_id=empresa_id, colaborador_ids=[colaborador.pk],
--        propagar_falha=True, retornar_barrados=True, ato=contexto_da_lavra())
-+        propagar_falha=True, retornar_barrados=True, ato=ContextoDaLavra())
-     return barrados.get(colaborador.pk)
- 
- 
-```
-
-Para a cerca do posto, o mutante D10b do x_2 continua aplicável. A testemunha é a contagem de lavras em `app/chamados/tests/test_o317_b1_lavra_unica.py:1620`.
-
-## Mutantes do x_2 que deixaram de aplicar
-
-Dos 16 blocos fornecidos, D3 e D6c precisaram ser refeitos devido à nova assinatura de `registrar_pedido`. Os outros 14 passaram individualmente em `git apply --check`.
-
-### D3 refeito
-
-Testemunha do rollback de savepoint. `app/chamados/tests/test_o317_b1_lavra_unica.py:922`
-
-```diff
---- a/app/ponto/services/efeito_mensal.py
-+++ b/app/ponto/services/efeito_mensal.py
-@@ -90,7 +90,7 @@
-         return self.confirmadas.get(chave)
- 
-     def publicar(self, chave, insumos):
--        self._registrar(_RegistroDaLavra(chave, insumos))
-+        self.confirmadas[chave] = insumos
- 
-     def registrar_pedido(self, pk, chave):
-         self._registrar(_PedidoDoAto(pk))
-```
-
-### D6c refeito
-
-Testemunha do pedido tardio. `app/chamados/tests/test_o317_b1_lavra_unica.py:1429`
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1547,7 +1547,7 @@
-             baixar_pedido_recalculo(evento, agora)
-         else:
-             eventos.append(evento)
--            if contexto_da_lavra().registrar_pedido(evento.pk, chave):
-+            if contexto_da_lavra().registrar_pedido(evento.pk, chave) and False:
-                 from ponto.services.fechamento import recalcular_por_evento
- 
-                 recalcular_por_evento(colaborador, evento.data, motivo=motivo, serializar=True)
-```
-
-## Entrega
-
-AST dos quatro arquivos alterados e `git diff --check` passaram. Os três mutantes f4 e os dois blocos refeitos passaram individualmente na verificação de aplicabilidade. Suíte, RED por asserção, morte dos mutantes e igualdade financeira **[nao verificado]**. [nao verificado]
-
-LEI-AKITA: origem=`ponto/services/efeito_mensal.py:95`, testemunha=competência confirmada no contexto, RED=`test_r5_vizinha_mantem_pedido_duravel`, quem-mais-le=`ponto/portas/celula.py:1550`, `ponto/services/fechamento.py:1060`, juizes novos=0, padrao=escritor único.
-
-**Perguntas de lei: 0.**
-
-_4222 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4224 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
