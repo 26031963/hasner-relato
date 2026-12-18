@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 17:17** · publicado em **18/12/2026 17:17** (UTC-3)
+> Ultima resposta processada: **18/12/2026 17:17** · publicado em **18/12/2026 17:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 17:17 · sessao 6b2628879838 · - · - · origem=Ronald (tmux)
+
+**Dono por escopo histórico, sem dupla contagem**
+
+| Família | Itens | Escopo escrito |
+|---|---:|---|
+| Tela | 117 | O31, ESTEIRA-RETA-FINAL. Transferidos à sessão pelo FABRICANTE-DESLIGADO, por pergunta. |
+| Portas | 124 | O31, CENSO-PORTAS e smoke JS-CINTURAO. Mesma transferência. |
+| Feriado/prazo | 13 | S6 e validação posterior O243. |
+| Ausência, célula, turno, fechamento e batida | 24 | Espinha O134, contratos O35, S2–S7 e S-BATIDA. Todos baixados do registro atual. |
+| **Total** | **278** | |
+
+Fontes: `app/docs/BACKLOG.md:1489,1493,1583,1670`; `app/docs/CORTES.md:383`; `app/docs/TICKETS.md:611,955–976,1104,1132,1143`; `app/docs/PROMPTS.md:33`; `app/core/juizes.py:733–740,1065–1072`.
+
+A O31 expressamente manda agrupar os leitores por pergunta. O corte FABRICANTE-DESLIGADO restitui à sessão a execução de tela e portas. Não encontrei obra ativa que assuma a quitação integral dos 241 itens dessas famílias. A ausência de uma obra individual para cada sítio remanescente é [nao verificado].
+
+A ESMERIL-V2 tem escopo próprio de auditoria, propriedades, estrutura Python, segurança, front, código morto, testes e fiscalização de leitores em laços ou recalculando lavra. Seu disparo é manual, depois do 20/20 e da palavra de Ronald. O243 contempla expressamente feriado/prazo e os demais setores críticos, exceto batida. `app/docs/BACKLOG.md:1932,1670`; `app/docs/CORTES.md:509,645`.
+
+**19/20:** a autoridade é `app/core/contratos_estruturais.py:1043–1069`. Sete famílias × três contratos + GLOBAL − dois contratos de parâmetro das famílias sem cadastro, pela L-100. As exceções declaradas são fiscalizadas pelo selo `app/core/tests/test_selo_contratos_estruturais.py:23–43,73–97`.
+
+Os 24 itens antigos das famílias da matriz integravam suas exceções. As outras 254 entradas (117 + 124 + 13) pertencem a contadores independentes. Os 242 remanescentes não alteram diretamente o 19/20.
+
+A célula vermelha é **turno/marcos × um juiz por pergunta**, pois ainda existe `DIVIDA_DIA_DA_BATIDA`. A lista tem **48 sítios J**, contados pelos ordinais declarados, incluindo 14 no motor. A baixa exige a obra DIA-DA-BATIDA-JUIZ-UNICO, com prova pelo selo. `app/core/contratos_estruturais.py:225–249`; `app/ponto/tests/test_contract_no_batida_date.py:150–424,426–445,635–641`; `app/docs/BACKLOG.md:1925,1928`.
+
+A célula chamado × juiz já está verde mediante a CADEIA p4. `app/core/contratos_estruturais.py:265–275`; `app/docs/BACKLOG.md:2115`.
+
+**Portões:** a regra literal do gerador é de setembro. O dinheiro atualmente segue a competência guardada, o ESPELHO-ONLINE e a zona inviolável do motor. O smoke depende do caminho de front realmente alterado. Nova obra exige as três perguntas da ENTRADA-DE-OBRA. `bin/gerar_backlog.py:29–61`; `.claude/skills/dinheiro-e-exportacao/SKILL.md:20–37`; `.claude/skills/front-ui/SKILL.md:15–17`; `CLAUDE.md:189–191,233–239`.
+
+## 18/12 17:17 · sessao 4a60d8313ead · - · - · origem=Ronald (tmux)
+
+| BACKLOG linha | obra | balde | prova | dinheiro | passo-depois |
+|---|---|---|---|---|---|
+| 2444 | ROTA-D-POR-TAMANHO | DIVIDA | bin/suite.sh:518-538 usa os últimos cinco recibos indistintamente. | não | não |
+| 2446 | SONDA-ESPURIAS-RAMO2 | SEM PROVA | BACKLOG.md:2446. Falta resultado comparativo dos 14 na sombra. Ensaio com rollback basta [não verificado]. | — | não |
+| 2447 | CUSTO-DE-COORDENACAO | DIVIDA | Merge ba5074c67 prova avanço. F4 ainda pendente em app/pautas/tests/test_contract_vocabulario.py:18-35, que varre os diários de máquina. | não | sim |
+| 2448 | CUSTO-DE-COORDENACAO-F5 | ABSORVIDA | CUSTO-DE-COORDENACAO, BACKLOG.md:2447-2448. | — | não |
+| 2454 | MAIS-CODEX-CUMPRE | ABSORVIDA | AGENTE-NO-MODELO-V5, BACKLOG.md:2322, e CODEX-FAZ-TUDO-WRAPPER-2, BACKLOG.md:2045. | — | não |
+| 2455 | VIGIA-LISTA-ESPACO | DIVIDA | bin/retencao_disco.py:324-335,533 apenas mede tmp_code. | não | não |
+| 2456 | E4C-F5-DUBLE | FEITA | app/chamados/tests/test_pergunta_viva.py:5 e test_e4c_f5_duble_conforme.py:50-64. | — | não |
+| 2457 | E4D-F5-CORRIDAS-REGISTRADAS | ABSORVIDA | E4D-PROJECAO-UM-ESCRITOR, BACKLOG.md:2414,2457. | — | não |
+| 2458 | E4D-F5-ANCORA-FORA-CONTADA | ABSORVIDA | E4D-PROJECAO-UM-ESCRITOR, BACKLOG.md:2414,2458. | — | não |
+| 2459 | E4D-F5-H4-CARIMBO-FORA-DA-TRAVA | ABSORVIDA | E4D-PROJECAO-UM-ESCRITOR, BACKLOG.md:2414,2459. | — | não |
+| 2460 | E4D-F5-ITEM-93-AUSENCIA-REJEITADA | ABSORVIDA | E4D-PROJECAO-UM-ESCRITOR, BACKLOG.md:2414,2460. | — | não |
+| 2461 | FALTA-APROVADA-MOVE-O-TXT-ENTREGUE | SEM PROVA | BACKLOG.md:2461. Comparar lavratura real e savepoint dos 19. Precisa ensaio em sombra com rollback [não verificado]. | — | não |
+| 2462 | F5-H4-CAMINHO-PELA-TELA | DIVIDA | app/chamados/tests/test_e4c_f5_h4_resposta_apos_absorcao.py:564-588 termina antes do POST subsequente do colaborador. | não | não |
+| 2463 | E4C-F5-CONTADOR-TEXTO | FEITA | app/chamados/services/vigia_texto_resposta.py:19-25 e bin/fio_estado.py:192-194. | — | não |
+| 2465 | E4C-F5-FILA-OPUS | FEITA | app/chamados/services/pergunta_no_app.py:109-114, chamados/models.py:4449-4455, fio.py:249-252; iterator em vigia_texto_resposta.py:21; selo de nomes em test_e4c_f5_selo_chamada.py:70-124; universo removido em test_e4c_f5_contador_texto.py:68-71. Casefold [não verificado]. | — | não |
+| 2466 | E4C-F5-FILA-OPUS-B0935-SELO | DIVIDA | app/chamados/tests/test_e4c_f5_selo_par_ato_coluna.py:327-330 aceita chamada com pk__in independentemente da operação, e 392-405 segue apenas um salto. | não | não |
+| 2467 | E4C-F5-FILA-OPUS-B0935-CATRACA | FEITA | app/chamados/tests/test_e4c_f5_selo_par_ato_coluna.py:126-140,823-842 cobre kwargs, append e extend. | — | não |
+| 2468 | E4C-F5-FILA-OPUS-B0935-RELOGIO | FEITA | app/chamados/models.py:4849,5229-5261 garante a ordem temporal do ato compensador, inclusive com relógio anterior ao instante da fixture. | — | não |
+| 2469 | E4C-F5-FILA-OPUS-B0935-COMENTARIO | DIVIDA | app/chamados/juizes.py:1617,1791 mantém comentários Transitório B/C. | não | não |
+| 2470 | BUG-PAR-103-MUTANTES-MAIN | DIVIDA | app/chamados/tests/test_bug_par_103.py:64-76,101-120; a lista é recomposta pelo contador em chamados/management/commands/bug_par_103.py:86,143-151. | não | não |
+| 2471 | T43-ORDEM-DE-QUERIES | DIVIDA | app/chamados/tests/test_e2_tarefa_do_dia.py:921-945 compara capturas sem aquecimento. Execução atual [não verificado]. | não | não |
+| 2472 | CRON-HOST-FORA-DO-CRONS-PY | FEITA | app/config/crons.py:345 registra o cron de acorda_code.sh. Crontab efetivo [não verificado]. | — | não |
+| 2473 | LOTE-MOTIVO-DO-SUCESSO | DIVIDA | app/chamados/services/validacao.py:1215-1224 reutiliza mensagem de sucesso no ramo recusado. | não | não |
+| 2474 | E4B-C12-BASE-ASSINATURA | DIVIDA | app/chamados/tests/e4b_c12_base.json:14, e4b_c12_verificar.py:178-199, test_e4b_c12_orm.py:114. Assinatura congelada sem hoje. | não | não |
+| 2475 | INVALIDAR-PREVISTO-ALCANCA-EXPORTADA | DIVIDA | app/escala/signals.py:145-146, ponto/services/fechamento.py:2019-2025 e folha/export.py:1218-1224. | sim | não |
+| 2476 | CODEX-MODELO-NO-WRAPPER | DIVIDA | bin/codex_pergunta.sh:1075-1078,1088-1089 executa sem modelo explícito e trilha em 796-815 não registra modelo. | não | não |
+| 2477 | B3-NAO-CONTOU-A-REPROVACAO-DA-F5 | DIVIDA | bin/disjuntor.py:753-764,1460-1468 mantém chave literal. B3-POR-DELTA foi encerrada sem pouso, BACKLOG.md:1536. | não | não |
+| 2478 | POSTMORTEM-POR-OBRA-SUMIU | SEM PROVA | .claude/skills/cura-e-selos/SKILL.md:58 exige linha. Cruzar série de pousos e postmortems por leitura basta [não verificado]. | — | não |
+
+Contagem 28 obras, 6 feitas, 6 absorvidas, 13 dívidas (1 dinheiro), 0 mortas, 3 sem prova.
+
+ESCADA não constitui dívida da CUSTO, pois sua permanência consta de bin/disjuntor.py:30-34 e o aval posterior reforça a decisão em BACKLOG.md:3367. O saldo da CUSTO decorre da F4.
+
+## 18/12 17:17 · sessao 637ac7c7ef80 · - · - · origem=Ronald (tmux)
+
+**TELA-66 a TELA-117: 52 itens.** Encontrei 38 sítios com cálculo próprio ou saldo residual e 14 curados, aposentados ou cujo marcador corresponde a outra pergunta. (`core/juizes.py:945-1061` e referências individuais enviadas ao agente principal.)
+
+- **14 curados ou conformes:** 66, 82, 85, 87, 91, 93, 94, 95, 100, 101, 104, 105, 109, 114.
+- **38 válidos ou residuais:** 67–81, 83, 84, 86, 88–90, 92, 96–99, 102, 103, 106–108, 110–113, 115–117.
+
+As três baixas efetivas do registro neste recorte são T66, T100 e T101, documentadas nas lápides `core/juizes.py:945-947,1017-1022`. Os demais curados precisam de conferência documental para eventual baixa.
+
+A T77 tem conexão direta com a escrita da ausência. A T110 e T115 podem exibir horas de outra janela de apuração. A ocorrência atual em produção permanece [nao verificado]. `templates/ponto/partials/painel_ausencia.html:159`, `ponto/views.py:3059`, `ponto/services/ausencia.py:742`, `relatorios/views.py:68-96,533-558`.
+
+A tabela por tela, as rotas e as evidências de cada item foram entregues ao agente principal por mensagem. Nenhum arquivo foi alterado.
 
 ## 18/12 17:17 · sessao 933aa9bc9e36 · - · - · origem=Ronald (tmux)
 
@@ -976,58 +1054,4 @@ Recusar contradição nova quando houver escolha compatível. Preservar o legado
 
 Casos RED propostos — contradição nos dois sentidos, 120/121 minutos, ausência e remoção de intervalo, noturno, edição antiga, pai herdado, cópia, derivação e admin. Aproveitar `app/escala/tests/test_jm_derivado.py:55-85`, `test_cadastro_tipo_service.py:63-79,101-115`, `test_wizard_sob_pai.py:32-45`, `test_intervalo_piso_art71_cadastro.py:294-351,576-659`.
 
-## 18/12 17:07 · sessao aff87ab8ab0e · - · - · origem=Ronald (tmux)
-
-**O317 — ARQUIVO-EM-COMUM.** A c12 pode implementar a guarda com as interfaces existentes. A O317 redesenha a composição dos pedidos anteriores ao escritor mensal, preservando os vetos, a ordem Empresa → Colaborador e as fronteiras síncronas. `app/folha/export.py:599,650`; `app/ponto/services/fechamento.py:648,1106,2314`; `x_5_contrato_o317.md`, §§1.2–1.5.
-
-- A c12 altera invalidadores sem guarda existentes em `app/ponto/services/fechamento.py:2019,2028`, a frota em `app/ponto/portas/celula.py:118,617`, além das portas administrativas e de cadastro. A O317 modifica o despacho e a conclusão das lavras no mesmo arquivo de fechamento, em `app/ponto/services/fechamento.py:648,1563,2210,2291,2314`, e os callbacks compartilhados em `app/ponto/portas/celula.py:567,617,1400`.
-- Pousando primeiro a c12, a O317 precisará integrar sua composição aos vetos e às travas atualizados. Pousando primeiro a O317, a c12 precisará recensear as novas bordas do agrupamento. Até a instalação da guarda dos invalidadores, permanece a janela existente de alteração indevida dos carimbos. `app/ponto/services/fechamento.py:2019–2025,2067–2072`. Quebra ou dano novo inevitável pela inversão da ordem [nao verificado].
-- Primeira espera nominal encontrada em `x_2_proximo_previsto.md:2`, em 18/12 às 08:15, reiterada na linha 1. O antecedente de arquivos em voo aparece em `app/docs/RELATO.md:8729`, e a espera pelo escritor da PAR aparece na linha 8807. A transferência do B1 à O317 aparece em `app/docs/CORTES.md:701`. A regra de série por arquivo comum está em `app/docs/PISTA.md:48–52`. Motivo específico contemporâneo da espera nominal pela O317 [nao verificado].
-- A c12 precisa ser atualizada para o conteúdo da cópia. `aprovar` já separa competência entregue, com `save()` inteiro, da livre, com `update()` restrito. `app/ponto/services/fechamento.py:1645–1673`. Os invalidadores migraram para as linhas 2019 e 2028. O arquivo de testes da c11 citado pelo desenho não foi localizado.
-- A O317 também descreve uma candidata diferente da cópia. `EfeitoMensalDeUmDia` ainda é um `NamedTuple` simples em `app/ponto/services/efeito_mensal.py:6–12`. As estruturas mais amplas mencionadas no contrato e o teste R38 não foram localizados. O agrupamento futuro e a resolução do fato novo silencioso permanecem [nao verificado].
-
-Identidade do hash Git, execução dos REDs, impacto em produção e integração das candidatas [nao verificado].
-
-## 18/12 17:07 · sessao 9fe2a483694e · - · - · origem=Ronald (tmux)
-
-**Histórico das esperas**
-
-- O primeiro registro explícito disponível para ambas as esperas é `x_2_proximo_previsto.md:2`, de 18/12 às 08:15, com a instrução de construir a c12 sobre a main com as três obras no ar. A anotação das 12:50 mantém INTERVALO e O317 (`x_2_proximo_previsto.md:1`). A motivação específica da inclusão das duas está [nao verificado].
-- A espera anterior da c12 por seis obras era explicitamente por arquivos em comum, segundo `app/docs/RELATO.md:8729`. O critério formal está em `.claude/skills/raias-e-pouso/SKILL.md:36`.
-- `app/docs/BACKLOG.md:1533` ainda registra as travas de 17/12 por PAR, DESLIGADO e FOLHA. `app/docs/CORTES.md:702` elimina PAR, transfere o save inteiro de aprovar para B8 e mantém as demais travas. A O317 e INTERVALO estão ordenadas em `app/docs/BACKLOG.md:9` e `:2010`, sem dependência nominal da PREVISTO.
-- A data da primeira anotação global está [nao verificado]. PROXIMO não está na cópia e `app/docs/RELATO.md:2778` documenta sobrescrita e recuperação de históricos anteriores. Git indisponível nesta cópia [nao verificado].
-
-**Drift comprovado do desenho c12**
-
-| Sítio | HEAD |
-|---|---|
-| Guarda do recálculo | `app/ponto/services/fechamento.py:1106–1137` |
-| Nascimento do mensal | `app/ponto/services/fechamento.py:1192–1198` |
-| Escrita dos carimbos e recálculo | `app/ponto/services/fechamento.py:1356–1372`, `:1390–1397`, `:1413–1447` |
-| Aprovação | `app/ponto/services/fechamento.py:1645–1674` |
-| Reabertura | `app/ponto/services/fechamento.py:1676–1687`, `:1803–1823` |
-| REGEN e restauração | `app/ponto/services/fechamento.py:1698`, `:1710` |
-| K6 e invalidadores | `app/ponto/services/fechamento.py:1932`, `:2019–2025`, `:2028–2082` |
-
-A aprovação agora tem `UPDATE` restrito em competência livre e `save()` inteiro em entregue. A c12 ainda deve vetar a guardada, conforme seu PRONTO. `app/ponto/services/fechamento.py:1651–1674`, `app/docs/BACKLOG.md:1533`.
-
-DESLIGADO adquiriu travas e releitura de donos (`app/colaboradores/services/desligamento.py:137–185`). O desligamento efetivo agora chama `gravar(... 'situacao' ...)`, eliminando aquela escrita inadvertida de FK (`:230`). A reativação continua usando save inteiro (`:315–328`, `app/colaboradores/services/colaborador.py:184–200`). Editar, transferir e vincular posto também continuam passando por `salvar_inteiro` (`app/colaboradores/views.py:1457–1460`, `:1507–1516`, `:372–377`).
-
-O contrato O317 refere-se a uma candidata intermediária. HEAD contém `EfeitoMensalDeUmDia` (`app/ponto/services/efeito_mensal.py:6`), `_feriados_da_lavra` e `_insumos_da_lavra_conferem` (`app/ponto/services/fechamento.py:627`, `:636`), além de `lavras_completas` (`:653`, `:1563`). As linhas citadas pelos anexos precisam de reapontamento.
-
-O teste c11 `test_previsto_zerado_sem_guarda.py` não foi encontrado na cópia. Execução dos testes, mutantes e identidade Git [nao verificado]. [nao verificado]
-
-## 18/12 17:06 · sessao 12a6f2bfbe95 · - · - · origem=Ronald (tmux)
-
-**INTERVALO-PRE-ASSINALADO-CONTRATO — ORDEM.**
-
-- A c12 protege a autorização e a persistência do mensal. O INTERVALO altera o cálculo que fornece os resultados ao mensal, preservando as portas de publicação. O HEAD já recebe o resultado do motor, apura rubricas e grade e grava os carimbos. `app/ponto/services/fechamento.py:413,994,1271,1286,1359,1396,1446`; anexo x4, §§ E–F.
-- A nova assinatura com `contexto`, os campos financeiros por pausa e a duração congelada no DNA pertencem ao INTERVALO. Nenhum deles é requerido pelo desenho c12. `app/ponto/juiz_batida.py:225,430`; `app/ponto/management/commands/gerar_celulas.py:105`; anexos x1 §4 e x4 §D.
-- A c12 pode pousar antes, protegendo as guardadas enquanto permanece vigente a apuração legada, inclusive o defeito F7c. O INTERVALO deve preservar a guarda e certificar seus casos sobre a base resultante. Uma janela adicional de corrupção causada pela inversão dessa ordem está [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:2086`; `app/ponto/services/fechamento.py:1107,1138`; anexo x4 PRONTO.
-- A regra de raia exige arquivo tocado em comum para impedir construção paralela. O contrato INTERVALO descreve fechamento e exportação como consumidores/portas preservadas, sem alteração explícita nesses sítios. Um cruzamento no patch real permanece [nao verificado]. `app/docs/PISTA.md:48`; anexo x4 §§ E–F.
-- Primeira espera explícita disponível: anexo `x_2_proximo_previsto.md:2`, 18/12 08:15. O registro diz que a c12 será construída com as três obras no ar, sem justificar dependência técnica. O HEAD ainda registra outras esperas em `app/docs/BACKLOG.md:1533`. O motivo anterior documentado de arquivos em voo refere-se a seis outras obras. `app/docs/RELATO.md:8729`; `app/docs/CORTES.md:702`.
-- O desenho necessita remapeamento. `invalidar_previsto` agora está em `app/ponto/services/fechamento.py:2019`, `invalidar_fechamento` em `:2028`, `aprovar` em `:1645`, `reabrir_periodo` em `:1803`. `aprovar` já possui UPDATE restrito para a competência livre e mantém save completo para a entregue, em `:1651–1666`. O arquivo de testes c11 citado pelo anexo está ausente na cópia.
-
-Identidade Git, execução dos REDs, patch futuro do INTERVALO e impacto real em produção [nao verificado].
-
-_4374 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4377 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
