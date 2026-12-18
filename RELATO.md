@@ -10330,6 +10330,13 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 18:16 colhido AUDITA-REGISTROS consolida/r.rc (18:14 rc=0): cemiterio, 592 linhas = 178 feitas, 110 absorvidas, 33 mortas, 229 dividas (74 de dinheiro), 42 sem prova; contagem refeita aqui pelo script, sem duplicada nem conflito; abri 4 das dividas no codigo (1402, 1787, 2475, 2782) e as 4 batem com o laudo
+- 18:16 AUDITA-REGISTROS, os 278 de core/juizes.py: 242 hoje (108 tela, 123 portas, 11 feriado e prazo), 36 ja baixados; 105 validos, 26 superados, 111 sem conclusao; nenhum entra na conta do 20/20, que espera so a DIA-DA-BATIDA-JUIZ-UNICO
+- 18:16 colhido PETREA-CODEX-1212-0945 volta_w13b/r.rc (18:14 rc=0): os dois selos lentos verdes (516 s e 347 s); a main andou com o dial 2 e a arvore nova e a w14, com o selo do teto curado (aceita dial de 1 ate o teto); falta rodar os 9 selos que leem o dial
+- 18:14 colhido LIMPEZA-3-ORIGEM-1212-2010 ato4/r_confere.rc (18:12 rc=0): 494 conferidas, 57 passam na guarda e 437 ficam (360 com commit fora de branch, 77 so com arquivo alterado); ato das 57 lancado, guarda de novo em cada uma
+- 18:14 colhido AVISO-ABONO-EM-DIA-TRABALHADO verif_c11/r.rc (18:13 rc=0): bloqueia 1, descartado: cobrou o autor do abono pelo brief antigo (item 4); o brief da c11 tirou o autor de proposito, porque o username e o CPF, e quem registrou aparece na tela do link. Segue para a inteira e o custo
+- 18:13 colhido MOTOR-LE-O-TURNO construtor_n1f/r.rc (18:11 rc=0): cura 12bb7b86d, RED 974bdad24; recorte com 22 mutantes, volta, verificador e DIFF de frota na cadeia
+- 18:13 superado MOTOR-LE-O-TURNO recorte_n1e/r.rc (18:12 rc=1): arvore trocada pela n1f; controle, RED e 2 mutantes tinham saido como esperado
 - 18:11 colhido AVISO-ABONO-EM-DIA-TRABALHADO volta_c11/r.rc (18:10 rc=0): volta verde; verificador e inteira seguem na cadeia
 - 18:07 DESPACHO DIAL-CODEX-2-1812-1805: dial 4 para 2 -> sessao (commit bc09075b7, so bin/codex_vagas.conf). Construtores em voo: MOTOR n1f e PREVISTO c13, nenhum cancelado; construtor novo so quando um dos dois fechar, pela ORDEM VIVA.
 - 18:07 efeito conhecido do dial 2: test_teto_construtores_fonte_unica.sh exige conf igual ao teto 4 e fica vermelho (visto em 18/12 11:17); selo intocado, a correcao e petrea e passa pelo rito.
@@ -13333,6 +13340,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 18:13:34 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a13b240ea8 (2574 car., na trilha privada)
 
 **18/12 18:06:38 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9518a8f602 (711 car., na trilha privada)
 
