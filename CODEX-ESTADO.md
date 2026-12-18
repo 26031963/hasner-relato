@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 03:54** · publicado em **18/12/2026 03:57** (UTC-3)
+> Ultima resposta processada: **18/12/2026 04:01** · publicado em **18/12/2026 04:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 04:01 · sessao fd90ba8ac994 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+Entregue [app/r.md](r.md).
+
+**Causa reproduzida em memória.** O teste de fuso recarrega o módulo do PDF, recriando a classe `Marcacoes`. O leitor do teste conservava a referência antiga e devolvia `[]` (`core/tests/test_contract_fuso_uma_fonte.py:88`, `:94`).
+
+Corrigi a referência à classe e preservei as asserções nas três origens, com e sem recarga (`ponto/tests/test_retratada_um_jeito.py:112`, `:238-249`).
+
+O mutante `marcacoes_classe_capturada_no_import` morreu por `AssertionError` nas três origens na sonda em memória. O diff está no relatório.
+
+Suite Django integral [nao verificado], conforme a restrição de acesso ao banco. [nao verificado]
 
 ## 18/12 03:54 · sessao 1ebdf86d2424 · O122-ETAPA-2 · construtor · origem=Code
 
@@ -1411,82 +1423,4 @@ O pacote já despachado de SELOS-LENTOS-CENSO-300 e B3-SOLTA-INSTAVEL tem autori
 
 O próximo passo é obter o RED da fronteira de execução e corrigir o portão, com todos os selos obrigatórios e a medição do MUNDO efetivamente realizada. (`CLAUDE.md:21-24`, `app/docs/CORTES.md:695`, `.claude/skills/cura-e-selos/SKILL.md:16-17`)
 
-## 18/12 02:30 · sessao 1dbf31483591 · O122-ETAPA-2 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 9 | proximo: completar a equivalência da busca com a main | onde: app/escala/views.py:92
-
-## BLOQUEIO 1 — B1 residual
-
-Os quatro casos específicos da c9 foram atendidos. Ainda existem contraexemplos à equivalência integral com a main. `app/core/templatetags/hasner_filters.py:214-250` · `app/escala/views.py:159-172`
-
-| Contraexemplo | Main | C10 |
-|---|---|---|
-| `SemanalEquipe`, usando a escala Equipe do próprio RED | Encontra pela concatenação dos elementos do cabeçalho em `textContent`. | Perde o termo porque o leitor textual intercala separadores. |
-| Apelido `STRAẞE`, consulta `straße` | O `toLowerCase()` produz `straße` nos dois textos. | O `upper()` produz `STRAẞE` no cadastro e `STRASSE` na consulta. Perde a correspondência em raízes e filhas. |
-| `2 filhos`, raiz com duas variantes | Encontra pelo texto do cabeçalho. | A quantidade de variantes e esse descritor estão ausentes do texto pesquisável. |
-
-Fundamento: `app/static/js/hasner-filter.js:4-5,37-39` · `app/templates/escala/tipos_lista.html:99,218` (main, x_1) · `app/core/filtro.py:85,201-203` · `app/core/templatetags/hasner_filters.py:125-127,229-241` · `app/escala/views.py:92-105`.
-
-Os contraexemplos atingem as três leituras pelo recorte compartilhado, produzindo contador zero e JSON vazio quando o cadastro e a pessoa não contêm outra correspondência. `app/escala/views.py:159-172,214-224,299-307`
-
-## 2. Fonte e legado
-
-- **Fonte do texto:** as três leituras utilizam `_texto_busca_tipo()` e `rotulo_escala_texto()`. Apelido visível e horários das pausas têm helpers compartilhados com a ficha HTML. `app/escala/views.py:103-105,159,214,299` · `app/core/templatetags/hasner_filters.py:71,96,115,162,234,244`
-- A divergência preexistente entre `nome_canonico()` e `nome_canonico_partes()` permanece na fila 6. A c10 acrescentou uma implementação do casamento textual cuja equivalência com o JavaScript é incompleta. `app/escala/models.py:449-452,515-518` · `app/escala/views.py:92-95`
-- **Legado com dia 7:** protegido nas três leituras. O leitor captura o erro do nome canônico e prossegue até o desenho. A ficha HTML também captura a exceção. O quadro DP percorre os dias de 0 a 6. `app/core/templatetags/hasner_filters.py:83-86,222-250` · `app/escala/models.py:804-823`
-- O dia negativo ainda pode produzir um nome de dia incorreto por indexação negativa. Permanece na fila cadastral. `app/escala/models.py:403,434,538`
-
-A marca `sistema` foi recuperada na raiz. Nas filhas, a main pesquisava prioritariamente `data-nome`, portanto a marca visual isolada já ficava fora daquela busca. `app/templates/escala/tipos_lista.html:116,218` (main, x_1) · `app/static/js/hasner-filter.js:37-39` · `app/core/templatetags/hasner_filters.py:249`
-
-## 3. REDs da c10
-
-| RED | Mordida esperada na c9 | Falhas esperadas |
-|---|---|---:|
-| `:456` | Literal `ABCDEFGHIJK…` ausente do texto pesquisável. | 3 |
-| `:477` | Marca `sistema` ausente. | 3 |
-| `:485` | Dois termos separados, inclusive com acentos e ordem invertida, em raiz e filha. | 12 |
-| `:501` | Retorno antecipado impede alcançar `Jornada continua`. | 3 |
-
-Referências: `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:430-508` · `x_2_delta_c10.patch`, hunks de `rotulo_escala_texto` e `_pessoas_por_tipo`.
-
-**Total esperado de 21 falhas**, coincidente com o resultado fornecido de 53 testes verdes na candidata e 21 falhas sem a cura. O código prevê falhas nas asserções de destaque e total, respectivamente nas linhas 437 e 451. Tracebacks completos e execução independente [nao verificado]. `x_9_red.txt:1-23` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:437,451`
-
-A ressalva do apelido procede. Exatamente 12 caracteres já funcionavam na c9. O RED tem mordida efetiva no literal truncado mediante a injeção de 13 caracteres em memória. Incidência desse caso em registros persistidos [nao verificado]. `app/escala/models.py:113` · `app/core/templatetags/hasner_filters.py:72` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:456-475`
-
-## 4. Mutantes
-
-| Mutante | Parecer por leitura |
-|---|---|
-| m20_apelido | Retira somente o literal visível. |
-| m20_sistema | Retira somente a marca pesquisável. |
-| m20_termos | Restaura a comparação por substring contínua. |
-| m20_legado | Restaura o retorno antecipado da c9 no caminho de exceção. |
-| m18 atualizado | Retira nome canônico, pausas e desenho. Conserva mordida pelos horários das pausas e pelo descritor. |
-
-Fundamento: diffs em `x_4_construtor_c10.md` · `app/core/templatetags/hasner_filters.py:225-250` · `app/escala/views.py:159-172` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:411-428`.
-
-**Os m20_* precisam do m18 atualizado.** A mudança para busca por termos enfraqueceu especificamente o selo do nome canônico integral. As consultas `Equipe · Semanal` e `12x36 · 08:00-12:00` podem casar pelo texto compacto, mesmo sem `canonico`. Falta um caso que isole essa contribuição. `app/core/templatetags/hasner_filters.py:229-241` · `app/escala/views.py:160-164` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:412,416`
-
-Aplicação efetiva e morte individual dos mutantes [nao verificado].
-
-## FILA (9)
-
-Nenhuma piora demonstrada nos nove itens anteriores pelo delta c9→c10.
-
-1. Juiz duplicado da lixeira e elegibilidade dos controles. `app/escala/views.py:210-212,329-349`
-2. Comportamento sem JS do `+` e exclusão. `app/templates/escala/_tipos_resultado.html:27-28,50`
-3. Legenda e emojis. `app/templates/escala/_tipos_resultado.html:42-50,83-88`
-4. Relógio legado. `app/escala/views.py:443`
-5. Leitores divergentes do CSV e leitor externo vulnerável. `app/escala/models.py:410-415,969` · `app/escala/views.py:402`
-6. Derivação paralela dos nomes canônicos. `app/escala/models.py:449-452,515-518`
-7. Opções de praça/posto após exclusão concorrente. `app/escala/views.py:125-140`
-8. Hierarquia autorreferente. `app/escala/models.py:383-400`
-9. Duplicação visual de pessoa inalcançável. `app/templates/escala/_tipos_resultado.html:75,100`
-
-A redução de B2 permanece atendida. A árvore e o aviso continuam cobrindo todos os tipos com uso positivo, fechando a soma com `fu.n`. `app/escala/views.py:216,239,247,251-256`
-
----
-
-Identidade criptográfica do hash, incidência em produção dos contraexemplos novos e certificação independente da suíte [nao verificado]. [nao verificado]
-
-_4069 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4070 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
