@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 22:29:38.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (38.6 MB). Acoes na janela: **1001**.
+**Medido em 17/12/2026 22:35:14.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (38.6 MB). Acoes na janela: **1004**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:31:50 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=PORTA-DO-EXPORT-SEM-BECO; cat logs/$O/recorte_c5/r.rc; python3 $S/marca.py $O "colhido $O recorte_c5/r.rc (22:31): $(cat logs/$O/recorte_c5/r.rc \| cut -c1-60); volta, verif_c5 e inteira_c5 seguem" "- travada por: logs/$O/verif_c5/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PR ...` |
+| 22:31:34 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=O317; cat logs/$O/volta_b4/r.rc; python3 $S/marca.py $O "colhido $O volta_b4/r.rc (22:31 rc=0): volta verde; verif_b4 e inteira_b4 seguem" "- travada por: logs/$O/verif_b4/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 22:31:32 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=O317; ls logs \| grep -i "^O317" \| head -3` |
 | 22:29:36 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; O=BO-[nome]-DESTRAVA; python3 bin/disjuntor.py --triagem logs/$O/verif_c11/r.md descartado \| tail -1; python3 $S/marca.py $O "colhido $O verif_c11/r.rc (22:29 rc=0): bloqueia 0 fila 2 (relogio da classificacao fora_da_folha.py:147, revalidacao viva no GET portas_retencao.py:247; anteriores, sem chamada nova ao motor); triag ...` |
 | 22:29:32 | Bash |  | `cd /home/ronald/saas-hasner; R=logs/BO-[nome]-DESTRAVA; head -1 $R/verif_c11/r.md \| cut -c1-400; cat $R/inteira_c11/r.rc 2>/dev/null; grep -n "^### B\\|^## \\|^[0-9]\. \*\*" $R/verif_c11/r.md \| head -12 \| cut -c1-250` |
 | 22:27:17 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |

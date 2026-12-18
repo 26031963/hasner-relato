@@ -9597,6 +9597,8 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 22:26 colhido BO-[nome]-DESTRAVA volta_c11/r.rc (22:24 rc=0): volta verde; verif_c11 e inteira_c11 seguem
 - 22:26 colhido MOTOR-LE-O-TURNO verif_t3/r.rc (22:26 rc=0) e superado inteira_t3 (22:26 rc=3): bloqueia 4 procedentes (B1 dia do aviso turnos.py:1473, B2 ajuda do comando, B3 Comercial descoberto, B4 RED por import); triagem procedente; DESPACHO MOTOR-LE-O-TURNO: t4 -> Codex construtor
 - 22:29 colhido BO-[nome]-DESTRAVA verif_c11/r.rc (22:29 rc=0): bloqueia 0 fila 2 (relogio da classificacao fora_da_folha.py:147, revalidacao viva no GET portas_retencao.py:247; anteriores, sem chamada nova ao motor); triagem descartado; inteira_c11 com mutantes antes segue; verde = ensaio (+COBPARC 6bc7ceed3), opus final, pouso
+- 22:31 colhido O317 volta_b4/r.rc (22:31 rc=0): volta verde; verif_b4 e inteira_b4 seguem
+- 22:31 colhido PORTA-DO-EXPORT-SEM-BECO recorte_c5/r.rc (22:31): rc=0 red_mordeu=1 wt=igual 22:31:38; volta, verif_c5 e inteira_c5 seguem
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
