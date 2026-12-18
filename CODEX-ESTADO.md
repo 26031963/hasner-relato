@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 15:23** · publicado em **18/12/2026 15:23** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:25** · publicado em **18/12/2026 15:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:25 · sessao 8acaa2c9ab1b · ORFAS-VOLTOU-REABRE-1812-1410 · verificador · origem=Code
+
+RESUMO: verde | proximo: instrumentar o nascimento pela porta existente | onde: app/chamados/services/disputa_emissao.py:466
+
+**A. Conferência**
+
+- BACKLOG.md:2247 confere. O escritor único admite destino nulo e tenta reatar após a gravação. `app/chamados/models.py:3674–3685`; `app/chamados/services/disputa_emissao.py:466–501`.
+- Os 44 foram corretamente reclassificados em x_2. A função reúne pai ausente e pai em `ENCERRADOS`. `app/chamados/services/disputa_emissao.py:2223–2228`.
+- Os 353 eram contagem por instante. A correção pela L-130 confere. O dado final registra 293 respondidas, 84 sem texto e somente 2 elegíveis à devolução. `app/chamados/juizes.py:1783`; `app/chamados/services/validacao.py:415`; `x_5_saida_por_pergunta.txt:11–15,57–64`.
+- A partição fecha: 4075 + 188 + 499 = 4762. A ausência dos 499 na lista foi medida pela autoridade correta. `x_5_saida_por_pergunta.txt:7–9,31–40`; `app/chamados/services/vigia_fio.py:210`.
+- Ressalva: as quatro exportadas no balde de aceite de folga pertencem a dias com aceite validado. A identidade individual da pergunta validada permanece [nao verificado]. `app/chamados/services/vigia_fio.py:266–268`.
+- Os números originais de produção, inclusive os mensais, as quatro validadas, os 209, os 99 e a cronologia das 24 respostas adicionais, ficam [nao verificado]. Essas limitações não alteram a decisão sobre o plano.
+
+**B. Escopo**
+
+X_2 cabe no aval. Preserva os PROIBIDOS, a batida de chão, as conversas legítimas, a cobrança de intervalo e a elegibilidade à C11. `app/docs/LEIS.md:78,83,122`; `app/chamados/models.py:3443`; `app/escala/services/cadastro_realidade.py:549`.
+
+**C. Lei viva**
+
+Compatível com L-099, L-129, L-130 e C7. As 54 trancadas devem permanecer sem carimbo definitivo. A publicação dos residuais depende do dono efetivamente reconhecido. A competência guardada exige autorização própria. `app/docs/LEIS.md:94,124,151,153,161`; `app/docs/CORTES.md:448,648`; `app/chamados/reconciliador.py:850`.
+
+**D. PRONTO**
+
+Verificável por três provas:
+
+- Mesmo contador do vigia antes e depois, acompanhado do RED de nascimento com destino e preservação da ação do dia. `app/chamados/reconciliador.py:1842`; `app/chamados/services/tarefa_do_dia.py:347`.
+- GET das quatro perguntas e POST da validação existente em teste. A referência do GET deve ser `app/chamados/views.py:904`; o leitor de disponibilidade é `app/chamados/services/fio.py:405`.
+- DIFF monetário antes do pouso, conforme o aval. `app/ponto/services/diff_frota.py:45`; `app/docs/LEIS.md:159`.
+
+Execução dos testes, DIFF e identidade Git da cópia [nao verificado]. [nao verificado]
+
+perguntas de lei: 0
+
+## 18/12 15:25 · sessao b46f765b5490 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar R10 com a cura e o mutante | onde: bin/registro_job.py:259
+
+**Cura**
+
+- `reservado_em` passa a usar `CLOCK_REALTIME_COARSE`. `bin/registro_job.py:259`
+- R10 acrescenta 200 jobs curtos com recibos distintos, exigindo zero descobertos e preservando as asserções anteriores. `bin/tests/test_registro_job.sh:320`
+- D3: o relógio fino lido após o recibo é igual ou posterior à amostra grossa do mtime, enquanto o relógio de parede não retroceder. Por isso, `terminado_em` conserva `time.time()`. Retrocessos do relógio [nao verificado]. `bin/registro_job.py:333`
+
+**Mutante RED-CERTO**
+
+Restaura o relógio fino na reserva. Deve derrubar a asserção de zero descobertos em `bin/tests/test_registro_job.sh:330`.
+
+```diff
+diff --git a/bin/registro_job.py b/bin/registro_job.py
+--- a/bin/registro_job.py
++++ b/bin/registro_job.py
+@@ -256,7 +256,7 @@
+             pai_valido = pai if pai is not None else os.environ.get(ID_ENV)
+             dados = {'id': _id(novo), 'id_pai': _id(pai_valido) if pai_valido else None,
+                      'obra': _rotulo(obra), 'tipo': _rotulo(tipo), 'dono': dono,
+-                     'estado': 'reservado', 'reservado_em': time.clock_gettime(CLOCK_REALTIME_COARSE),
++                     'estado': 'reservado', 'reservado_em': time.time(),
+                      'nascimento': 'nao_nascido' if nao_nascido else 'incerto',
+                      'recursos': {'paralelo': paralelo, 'espera_s': espera},
+                      'insumo': _referencia(raiz, insumo),
+```
+
+**Conferência**
+
+- Sintaxe Bash e Python conferida. `bin/tests/test_registro_job.sh:318`, `bin/registro_job.py:259`
+- Mutante aceito por `git apply --check`. `bin/registro_job.py:259`
+- RED, resultado da cura e duração do R10 aguardam a execução pela sessão [nao verificado].
 
 ## 18/12 15:23 · sessao f0a2ffe6e7e8 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1072,236 +1140,4 @@ A correção conserva a distinção entre silêncio pela L-084 e recusa por coli
 
 **Validação:** ambos os blocos passaram por `git apply --check` na cópia, sem aplicação dos patches. Execução Django, suíte pós-correção e impacto em produção [nao verificado]. [nao verificado]
 
-## 18/12 14:34 · sessao ee979034f442 · ORFAS-VOLTOU · verificador · origem=Code
-
-RESUMO: vermelho | proximo: completar a estratificação e o contrato do passivo | onde: app/docs/CORTES.md:713
-
-**A. Conferência**
-
-- A obra consta em `app/docs/BACKLOG.md:2247`. O vigia e a ausência de predicado seco conferem em `app/chamados/management/commands/reconciliar_chamados.py:132`.
-- 4.758 perguntas, 215 colaboradores, novembro 1.454, dezembro 964, crescimento, 209 indefinidas, 99 furos, 4 validadas e perguntas 72012–72015 com as quatro horas indicadas: [nao verificado]. Não impedem reconhecer o defeito de origem.
-- x_2 corrige adequadamente os 353 para 269 respondidas e 84 sem texto, conforme L-130. As quantidades permanecem [nao verificado]. Os 44 são sem pai ativo encontrado. Os 171 e os 44 permanecem [nao verificado]. `app/chamados/juizes.py:1783–1793`; `app/chamados/services/disputa_emissao.py:2223–2228`.
-- Existência do PROXIMO.md e identidade Git do hash: [nao verificado].
-
-**B. Escopo**
-
-F1, F2 e F4 cabem no aval. F3 restringe o residual pela L-099 e L-129, corretamente. Preservar conversas legítimas também procede. Nenhum PROIBIDO é contrariado pelo plano. `app/docs/LEIS.md:124,151`; `app/chamados/models.py:3443–3451,3674–3685`; `app/chamados/services/validacao.py:777–842`.
-
-**C. Leis vivas**
-
-Dois pontos pendentes:
-
-- A estratificação obrigatória por causa e colab-dia, com falsos positivos e negativos zerados, ainda carece de prova. `app/docs/CORTES.md:713`; `CLAUDE.md:234–238`.
-- Os 84 pares ilegais exigem tratamento pela L-130, com trilha e autorização própria quando aplicável à competência entregue. F4 deve respeitar C7 e a proteção da competência guardada. `app/docs/LEIS.md:153,161`; `app/docs/CORTES.md:638,448`.
-
-**D. PRONTO**
-
-Verificável por:
-
-- RED dos nascimentos sem destino, preservando batida e ação alcançável. `app/chamados/tests/test_emissao_reata_orfa.py:102–109`.
-- Tela e POST das quatro respostas pela validação existente. `app/chamados/views.py:516–535`.
-- Série do mesmo contador, preservando seu universo. `app/chamados/reconciliador.py:1842–1863`.
-- DIFF financeiro por dia antes do pouso e certificação pela bateria. `app/ponto/services/dia_pago.py:160`; `app/docs/LEIS.md:159`.
-
-Testes e DIFF executados: [nao verificado]. [nao verificado]
-
-perguntas de lei: 0
-
-## 18/12 14:33 · sessao bc312154c043 · ORFAS-VOLTOU · leitura · origem=Code
-
-RESUMO: vermelho | proximo: RED da validacao das quatro respostas pelo fio administrativo | onde: app/chamados/services/fio.py:260
-
-## 1. Caso de origem
-
-As quatro perguntas pertencem à disputa 8979, aberta, com chamado-pai 45261, também aberto. Todas estão respondidas, sem validação e sem chamado de destino, no dia 11/12. Fonte: anexo `x_3_x_2_medida.txt.txt:16–19`.
-
-| Pergunta | Motivo | Resposta | Marco cobrado |
-|---|---|---|---|
-| 72012 | `saida_sem_entrada` | 08:00 | `hi` |
-| 72013 | `intervalo_saida` | 12:00 | `hii` |
-| 72014 | `intervalo_volta` | 13:00 | `hfi` |
-| 72015 | `orfao_14h` | 17:00 | `hf` |
-
-O mapa dos motivos para seus respectivos marcos está em `app/chamados/juizes.py:1034–1039`.
-
-### Por onde o admin chega
-
-| Tela | O que acontece com as quatro | Onde |
-|---|---|---|
-| Central de Chamados, cartão do dia | **Somem.** A ausência do destino faz `chamado_que_lista` atribuir as quatro ao pai 45261. | `app/chamados/services/fio.py:98–118,331–347` |
-| Central de Chamados, cartão do pai | O crédito pelas respostas pode produzir o verbo VALIDAR e abrir a validação inline. A disputa efetivamente eleita está [nao verificado]. | `app/chamados/services/raiox.py:150–175`; `app/chamados/views_cobrar.py:145–172,205–226`; `app/templates/chamados/partials/_lista_chamados.html:82–84` |
-| Modal do fio | Aparece no cartão do pai se a carga incluir a disputa 8979 e as guardas permitirem validar. | `app/chamados/services/fio.py:260–276,380–386`; `app/templates/chamados/partials/modal_fio.html:285–322` |
-| Detalhe local do pai | Existe formulário de validação. Depende da disputa carregada e do estado de aplicação da pergunta. | `app/chamados/services/acoes_chamado.py:351–381`; `app/templates/chamados/partials/_pergunta_card.html:105–111` |
-| **Fio completo do colaborador** | **Some a porta de validação.** A view carrega as perguntas e aceita o POST do fio, mas o template não apresenta o formulário correspondente. | `app/chamados/views.py:694–715`; `app/templates/chamados/fio_colaborador.html:171–298` |
-| Disputas administrativas | As quatro aparecem na disputa aberta. O formulário oferece encerramento motivado. A resposta sem veredito impede seu encerramento por silêncio. | `app/chamados/views_disputa_admin.py:43–77`; `app/templates/chamados/disputa_admin.html:16–35`; `app/chamados/models.py:2274–2287` |
-| Calendário, Resolver dia | Respondidas vivas ficam fora de `_perg_aberta` e impedem o último recurso. Se forem as únicas perguntas vivas do dia, a oferta desaparece. A existência de outras perguntas está [nao verificado]. | `app/colaboradores/services/calendario.py:96–103,177–182,570–611,854,892` |
-| Fora da Folha | A tarefa pode encaminhar ao cartão do pai. O destino é reconferido quanto ao dia, pergunta, vitalidade, formulário e permissão. A retenção efetiva desse dia está [nao verificado]. | `app/chamados/services/tarefa_do_dia.py:150–183,997–1061`; `app/chamados/services/fio.py:405–445` |
-| Validação em lote | As perguntas respondidas vivas entram no universo global. A apresentação individual do lote depende da classe A e do limite de 200. Classe e posição das quatro estão [nao verificado]. | `app/chamados/juizes.py:2009–2014`; `app/chamados/services/validacao.py:1308–1344,1382–1407` |
-
-### O menor conserto
-
-Há um ponto de perda adicional no produtor dos cartões. `_carga_disputas_do_fio` inclui no corpo apenas as disputas abertas eleitas. Uma segunda disputa aberta do mesmo pai pode retirar todas as suas perguntas do fio administrativo. `app/chamados/services/fio.py:137–183,260–276,331–349`.
-
-**Fatia independente proposta:**
-
-- Fazer a carga administrativa entregar as respostas vivas ancoradas no pai, inclusive quando pertencem a uma aberta diferente da eleita para o cabeçalho. `app/chamados/services/fio.py:260–276,298–358`.
-- Fazer o fio completo e a tela Disputas oferecerem acesso ao cartão administrativo existente. `app/templates/chamados/fio_colaborador.html:171–298`; `app/templates/chamados/disputa_admin.html:16–35`.
-- Conservar o POST existente, que identifica a pergunta, confere sua âncora e chama a validação. `app/chamados/services/fio.py:845–882`; `app/chamados/services/validacao.py:705–842`.
-
-O RED deve incluir uma disputa concorrente no pai, exigir os quatro IDs no GET administrativo e exercer o POST legítimo de cada pergunta. Para as duas metades do intervalo, deve conservar a guarda do par e da competência. `app/chamados/tests/test_validar_pergunta_listada.py:61–81`; `app/chamados/tests/test_materializar_sem_destino.py:23–43`; `app/chamados/services/validacao.py:214–240`.
-
-**Pode pousar antes da cura do nascimento.** A porta de validação já admite pergunta sem destino ancorada no pai. A materialização correspondente também possui teste próprio. `app/chamados/services/fio.py:845–882`; `app/chamados/tests/test_materializar_sem_destino.py:23–43`.
-
-Qual desses filtros retirou as quatro especificamente da sessão administrativa de produção permanece [nao verificado].
-
----
-
-## 2. Contrato do nascimento
-
-### A brecha
-
-`_derivar_chamado_destino` devolve `None` quando não encontra candidato inequívoco. O emissor chama o escritor da pergunta e tenta o reate depois do INSERT. Uma tentativa recusada deixa a pergunta órfã gravada. `app/chamados/services/disputa_emissao.py:195–248,466–501`.
-
-O escritor único do nascimento é `PerguntaDisputa._nascer`, alcançado por `abrir` e `abrir_conversa`, através de `_sob_contrato`. `app/chamados/models.py:3424–3469`.
-
-### Contrato proposto para o escritor
-
-1. Abranger as perguntas de fato dos quatro motivos de `MOTIVOS_DO_DIA_SEM_FECHAR`, com `conversa=False`. O contrato próprio da conversa está em `app/chamados/models.py:3443–3451,4659–4660`.
-2. Determinar a resolvedora admissível antes do nascimento. Reutilizar a seleção do emissor e o mapa real `motivos_atendidos`. `app/chamados/services/disputa_emissao.py:195–248`; `app/chamados/juizes.py:2481–2493`.
-3. Conferir colaborador, fato, motivo e estado do destino sob a trava do escritor. `resolvedora_valida` isoladamente admite destino nulo e desconhecimento do dia. `app/chamados/models.py:3488–3506,3538–3549`; `app/chamados/juizes.py:2593–2627`.
-4. Recusar o INSERT mediante o retorno regular da porta. Propagar a recusa até `identidades_recusadas`, que já permite desfazer a criação de uma disputa vazia. `app/chamados/models.py:3464–3469`; `app/chamados/services/disputa_emissao.py:480–483,747–763`.
-5. Tratar o reuso de uma órfã legada segundo seu estado efetivo. O reuso atual pode conservar a FK nula. `app/chamados/models.py:3628–3666`.
-6. Certificar a cobrança remanescente antes de liberar a recusa para cada classe de dia. L-088 exige que o furo permaneça em aberto, e L-129 atribui o dia ao colaborador quando existe resposta exigível e alcançável. `app/docs/LEIS.md:122,151`; `app/docs/CORTES.md:567`.
-
-Há um detalhe importante: `_costura_nao_mata_o_fio` declara expressamente que o nascimento com destino terminal escapa à guarda aplicada na costura posterior. A garantia precisa entrar na origem, sob a mesma trava. `app/chamados/services/fio.py:1023–1068`.
-
-### O que sobra quando a pergunta não nasce
-
-A tarefa do dia distingue quatro situações fundamentais.
-
-- Marco cumprido, dispensado, ainda não vencido, dia sem trabalho, isenção ou ausência aprovada podem retirar a exigência. `app/chamados/services/tarefa_do_dia.py:226–267,307–337`.
-- Ausência aguardando documento possui ação do colaborador. Ausência pendente possui ação administrativa. `app/chamados/services/tarefa_do_dia.py:329–337`.
-- Marco vencido, apagado e sem pergunta recebe `PERGUNTAR`, atribuído ao SISTEMA, pela `_tarefa_pura`. `app/chamados/services/tarefa_do_dia.py:347–350`.
-- A rota do colaborador exige uma pergunta alcançável no app. A ação SISTEMA/PERGUNTAR, sozinha, deixa o marco sem cobrança humana. `app/chamados/services/tarefa_do_dia.py:811–853`.
-
-### Matriz dos quatro motivos × nove vereditos
-
-Cada célula indica a cobertura remanescente para o marco específico. As letras remetem às funções publicadoras e às condições detalhadas abaixo. A associação dos motivos aos quatro marcos vem de `app/chamados/juizes.py:1034–1039`.
-
-| Veredito | Saída sem entrada (`hi`) | Órfão 14h (`hf`) | Intervalo saída (`hii`) | Intervalo volta (`hfi`) |
-|---|---|---|---|---|
-| `furo` | F | F | F + I | F + I |
-| `indefinida` | D | D | D | D |
-| `nunca_bateu` | N | N | N | N |
-| `concorde` | C | C | C | C |
-| `discordante` | R | R | R | R |
-| `fato_sem_previsao` | P | P | P | P |
-| `fato_em_ausencia` | A | A | A | A |
-| `cobrado` | B | B | B | B |
-| `sem_celula` | S | S | S | S |
-
-O veredito representa o dia. A exigibilidade representa cada marco. Por isso a mesma linha pode ter, por exemplo, entrada cumprida e retorno do intervalo ainda exigível. `app/chamados/services/tarefa_do_dia.py:298–350`; `app/chamados/juizes.py:1042–1063`.
-
-| Código | Cobrança que sobra e função publicadora | [nao verificado]
-|---|---|
-| **F** | Chamado diário emitido pelo cartório e pelo detector de ausências, condicionados ao protesto cobrador e aos demais vetos. Régua degenerada tem encaminhamento cadastral por `vetar_cobranca_se_degenerada`. `app/ponto/services/cartorio.py:2046–2159`; `app/ponto/management/commands/detectar_ausencias.py:607–725`; `app/escala/regua_defesa.py:36–80`. |
-| **I** | A exigência adicional da L-033. O furo exclusivamente de intervalo é pagável e a pergunta deve continuar aberta. `app/docs/LEIS.md:83`. |
-| **D** | Parcial sem período e reclassificação sem fato novo têm lista administrativa decidida. Limbo exportado tem Pauta DP por `pauta_dp_do_limbo_exportado`. A C11 atual exige pergunta viva, portanto pode desaparecer com a supressão. `app/docs/CORTES.md:495,499`; `app/ponto/services/cartorio.py:424–455`; `app/chamados/services/fabrica_da_celula.py:212–233,270–289`; `app/escala/services/cadastro_realidade.py:535–608`. |
-| **N** | A fábrica cala a pergunta. `_nunca_bateu` publica C5, limitada à sua janela, situação cadastral e dias elegíveis. O tratamento administrativo é adesão ou ausência do dia. `app/chamados/services/fabrica_da_celula.py:105–106,185–186`; `app/escala/services/cadastro_realidade.py:140–176,206–245,772–775`. |
-| **C** | A fábrica dispensa a emissão em veredito que não acusa. Se a lâmpada comprova cumprimento ou dispensa, a cobrança termina pela própria autoridade do dia. `app/chamados/services/fabrica_da_celula.py:120–121`; `app/chamados/services/tarefa_do_dia.py:307–337`. |
-| **R** | C9, C10 e C12 podem publicar divergência e ação administrativa por `_porta_pelo_dono`. O resultado depende da assinatura e do dono efetivamente reconhecidos. `app/escala/services/cadastro_realidade.py:431–489,827–841`. |
-| **P** | `_previsto_cego` publica a pendência cadastral C3/C14 quando aplicável. Passado sem turno previsto possui `pauta_cadastro_sem_turno`. `app/escala/services/cadastro_realidade.py:704–744`; `app/chamados/services/fabrica_da_celula.py:202–207,370–396`. |
-| **A** | `_tarefa_pura` pode oferecer VALIDAR ao admin em dia sem trabalho com fato em ausência. A oferta sem pergunta e sem âncora pode ficar sem rota, dependendo do calendário. `app/chamados/services/tarefa_do_dia.py:376–383,816–861`. |
-| **B** | Pode sobrar o cartão de chamado alcançável com seu verbo administrativo. A publicação é `_portas_da_tarefa`. `app/chamados/services/tarefa_do_dia.py:798–861`. |
-| **S** | `_tarefa_pura` devolve desconhecimento. `_chamado_dia_sem_grade` pode publicar cadastro quando o detector alcança o caso. `app/chamados/services/tarefa_do_dia.py:248–259`; `app/ponto/management/commands/detectar_ausencias.py:505–545,642–676`. |
-
-A oferta residual de Resolver dia também precisa passar pelo calendário. O último recurso atual exige condições de competência, estado do dia e ausência de resposta viva. `app/colaboradores/services/calendario.py:93–103,177–182`.
-
-### Combinações em que nada pode sobrar
-
-As seguintes condições alcançam **as quatro colunas** da matriz. O dado fornecido não contém cruzamento motivo × veredito × protesto × porta, portanto a quantidade de cada residual está [nao verificado].
-
-| Combinação sem outra porta | Lei ou lacuna |
-|---|---|
-| **Furo** com chamado vetado pelo piso, pré-adoção, protesto ou outra guarda | L-088 exige preservar o fato em aberto. CADASTRO/BATIDA têm lista administrativa pela L-099. O destino específico do fato exigível que perde a pergunta e permanece sem dono é **LACUNA 1**. `app/docs/LEIS.md:122,124`; `app/chamados/reconciliador.py:998–1100`. |
-| **Furo exclusivamente de intervalo** | L-033 manda conservar a pergunta aberta. Substituí-la exclusivamente por lista administrativa exige decidir a exceção. **LACUNA 2.** `app/docs/LEIS.md:83`. |
-| **Indefinida**, sem C11 depois da recusa, sem outra assinatura e fora das hipóteses já destinadas à Pauta DP | A lei manda cobrar o limbo exigível e entregar divergências de CADASTRO/BATIDA ao admin. A ausência de um juiz que reconheça e destine aquele residual é **LACUNA 1**. `app/docs/CORTES.md:502,536,648`; `app/escala/services/cadastro_realidade.py:549–599`. |
-| **Nunca bateu**, fora da janela C5, ainda com fato exigível | **LACUNA 3**, relativa ao horizonte do tratamento administrativo do estoque. `app/escala/services/cadastro_realidade.py:140–245`. |
-| **Concorde**, com marco efetivamente cumprido ou dispensado | A lei já responde. Encerramento pela lâmpada. `app/docs/LEIS.md:97`; `app/chamados/services/tarefa_do_dia.py:307–337`. |
-| **Concorde**, com marco ainda exigível e sem porta | Incoerência a ser curada na autoridade da lavra. Destino do dia de CADASTRO/BATIDA pela L-099. Se o dono ficar indeterminado, **LACUNA 1**. `app/docs/LEIS.md:97,124,159`. |
-| **Discordante ou cobrado**, sem ação publicada | CADASTRO/BATIDA → lista. ESTRUTURA → cura da classe pelo sistema. Se nenhuma causa/dono responde pelo fato exigível, **LACUNA 1**. `app/docs/LEIS.md:124,159`; `app/docs/CORTES.md:648`. |
-| **Fato sem previsão**, com vínculo ausente ou régua degenerada | Destino administrativo cadastral decidido. A emissão automática é vetada. `app/docs/LEIS.md:113`; `app/docs/CORTES.md:533,541`. |
-| **Fato sem previsão**, com fato que ainda exige decisão e sem pendência cadastral publicada | A lei do dono destina o caso quando a causa é conhecida. Residual sem dono → **LACUNA 1**. `app/docs/CORTES.md:648`. |
-| **Fato em ausência**, sem âncora para a oferta VALIDAR e sem Resolver dia | **LACUNA 4**, alcance da decisão administrativa, inclusive nas competências em que o código restringe a oferta. `app/chamados/services/tarefa_do_dia.py:376–383,816–825`; `app/docs/CORTES.md:510`. |
-| **Sem célula**, sem chamado cadastral, sem Pauta e sem fonte suficiente para determinar a exigência | **LACUNA 5**, tratamento do desconhecimento. `app/chamados/services/tarefa_do_dia.py:248–259`; `app/ponto/management/commands/detectar_ausencias.py:642–676`. |
-
-### Decisões necessárias nas lacunas
-
-| Lacuna | Opção A | Opção B |
-|---|---|---|
-| **1 — Fato exigível sem dono/porta** | Obter resolvedora legítima pela emissão existente, preservando a cobrança ao colaborador. Custo: ajustar a origem e provar admissibilidade diante das guardas. | Entregar pela lista ao admin após julgamento de dono. Custo: ampliar a cobertura da publicação e transferir a carga de decisão. `app/docs/CORTES.md:439,502,567,648`. |
-| **2 — Intervalo exclusivamente furado** | Preservar pergunta aberta com destino regular, cumprindo L-033. | Autorizar expressamente destino administrativo na impossibilidade de emissão regular. Custo: alterar a regra vigente da cobrança de intervalo e sua entrega ao colaborador. `app/docs/LEIS.md:83`. |
-| **3 — Nunca bateu fora da C5** | Manter o horizonte de adesão atual, com dispensa expressa do passivo abrangido. Custo: perder a cobrança histórica eventualmente exigível. | Ampliar a entrega ao admin dos dias ainda devidos. Custo: volume e revisão da janela administrativa. `app/escala/services/cadastro_realidade.py:140–245`. |
-| **4 — Fato em ausência inalcançável** | Tornar alcançável a decisão existente de Resolver dia. | Entregar o caso à lista administrativa/Pauta DP, com decisão posterior. Custo: ampliar a publicação e tratar a competência correspondente. `app/chamados/services/tarefa_do_dia.py:376–383,856–861`; `app/docs/CORTES.md:664`. |
-| **5 — Sem prova da exigência** | Entregar o defeito de cadastro/grade à porta administrativa existente até restaurar a fonte. | Dispensar explicitamente a cobrança automática enquanto não houver fonte apta a julgar. Custo: o caso aguarda a recuperação da grade. `app/docs/LEIS.md:97,124`; `app/ponto/management/commands/detectar_ausencias.py:642–676`. |
-
-A L-099 e o corte do dono do dia já decidem o destino quando o juiz consegue reconhecer CADASTRO ou BATIDA. As lacunas acima estão nos residuais condicionais cuja exigibilidade ou destinação ainda não está demonstrada. `app/docs/LEIS.md:124`; `app/docs/CORTES.md:648`.
-
-**Conclusão do nascimento:** recusar simplesmente a FK nula estanca o contador, mas pode eliminar simultaneamente a pergunta alcançável do colaborador e a entrada C11 do admin. O RED da recusa deve provar a destinação remanescente no mesmo pouso. `app/chamados/services/tarefa_do_dia.py:347–350,790–861`; `app/escala/services/cadastro_realidade.py:549–599`.
-
----
-
-## 3. A batida deve sobreviver à recusa
-
-O caminho existente permite isolar a recusa do nascimento.
-
-```text
-Entrada PWA / API
-    │
-    ├── registrar_batida
-    │       └── grava a Batida
-    │
-    └── criar_ou_atualizar_disputa [atomic próprio]
-            ├── abre/agrega disputa
-            ├── gerar_perguntas_disputa
-            │       └── PerguntaDisputa._sob_contrato [savepoint]
-            │               └── _nascer → recusa regular
-            │
-            └── identidades_recusadas sem filho admissível
-                    └── rollback da emissão → return None
-```
-
-A triagem web grava a batida antes de chamar a emissão. A API e seu kernel correspondente seguem a mesma ordem. `app/ponto/services/triagem_batida.py:715–773`; `app/api/views.py:661–763`; `app/api/views_core.py:648–751`.
-
-A escrita da batida passa por `registrar_batida`. O recálculo correspondente possui seu encaminhamento pós-commit e tratamento de falhas. `app/ponto/registro_batida.py:210–278`; `app/ponto/services/fechamento.py:2210–2289`.
-
-Há também a emissão durante o julgamento disparado pelo registro da batida.
-
-```text
-Batida criada
-    → signal
-    → cartorio.julgar_celula
-    → fabrica_da_celula.perguntar_pela_celula
-    → criar_ou_atualizar_disputa [atomic próprio]
-    → recusa da pergunta
-```
-
-`app/ponto/signals.py:97–116,167–172`; `app/ponto/services/cartorio.py:1159–1173,2397–2506`; `app/chamados/services/fabrica_da_celula.py:161–177,206–225`.
-
-A recusa deve retornar regularmente da emissão, alimentando `identidades_recusadas`. Uma exceção nova escapando da porta poderia produzir falha na resposta HTTP. Os chamadores atuais esperam o resultado normal de `criar_ou_atualizar_disputa`. `app/chamados/services/disputa_emissao.py:480–483,698–763`; `app/api/views.py:748–763`.
-
-O perfil SaaS da cópia não habilita `ATOMIC_REQUESTS`. Um eventual chamador externo que envolva batida e emissão em uma transação maior precisa conservar a contenção da recusa no savepoint da emissão. `app/config/settings/saas.py:83–92`; `app/chamados/models.py:3455–3469`.
-
-**RED obrigatório:** batida persistida, resposta de sucesso, pergunta recusada ausente, nenhum push referente a filho recusado e nenhuma disputa vazia. Cobrir PWA, API, kernel correspondente, signal do cartório e repetição da operação. Execução [nao verificado]. [nao verificado]
-
----
-
-## 4. Ordem das fatias
-
-| Ordem | Fatia, arquivos e RED |
-|---|---|
-| **1** | **Acesso à validação do caso de origem.** `app/chamados/services/fio.py`, `views.py`, `views_cobrar.py`, templates administrativos existentes. RED das quatro perguntas, pai aberto, disputa concorrente e POST pelo cartão correto. Base em `app/chamados/tests/test_validar_pergunta_listada.py:61–81` e `test_materializar_sem_destino.py:23–43`.
-
-[truncado em 20000 de 52421 caracteres]
-
-_4304 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4306 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
