@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 03:33** · publicado em **18/12/2026 03:35** (UTC-3)
+> Ultima resposta processada: **18/12/2026 03:39** · publicado em **18/12/2026 03:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 03:39 · sessao 527b2047fcac · O317 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: eliminar o fallback e exigir o instante na origem da baixa | onde: app/ponto/portas/celula.py:1544
+
+## 1. Catraca do relógio
+
+**A b7 corrigiu o caminho do comando.** O instante atravessa integralmente a cadeia:
+
+- `materializar_passivo_validado.handle` captura `_agora` e o encaminha nos dois ramos. `app/chamados/management/commands/materializar_passivo_validado.py:87,106,114`
+- `reparar` → `_trabalhar_o_par` → `regenerar_em_exportada`. `app/chamados/services/passivo_validado.py:446,548`
+- REGEN → emissor → escritor da baixa. `app/ponto/portas/regen_exportada.py:304` · `app/ponto/portas/celula.py:1544`
+
+O emissor deixou de chamar explicitamente o relógio. Entretanto, o fallback aproveita um instante gerado automaticamente durante o INSERT, no interior do ato. `app/escala/models.py:2003`
+
+## 2. Bloqueante — LEI-AKITA 1 e ESMERIL-SEMANTICA
+
+```python
+baixar_pedido_recalculo(evento, agora if agora is not None else evento.criado_em)
+```
+
+**É fallback.** Introduz duas origens temporais para `recalculado_em`: o instante da borda do ato e o instante da criação do evento. A segunda origem infringe o contrato declarado pela própria REGEN. `app/ponto/portas/celula.py:1544` · `app/ponto/portas/regen_exportada.py:193` · `CLAUDE.md:11`
+
+Censo dos chamadores:
+
+| Chamador | Consequência |
+|---|---|
+| `celula.py:414` | Emite sem `agora` e sem chave lavrada. O pedido nasce pendente. |
+| `celula.py:420` | Prepara a emissão diferida. Recebe `agora` posteriormente em `regen_exportada.py:304`. |
+| `passivo_validado.py:546` | Encaminha `agora`, mas aceita que venha `None` desde `passivo_validado.py:317`. |
+| `test_regen_em_exportada.py:59` | Chamada direta sem `agora`. Fora do contexto de cobertura do plantio. |
+| `test_semselo5_regen_pelo_vinculo_do_dia.py:61` | Mesmo caso da chamada direta anterior. |
+
+**Sobrou caminho pela API do passivo.** O teste real `test_o317_passivo_pela_porta.py:185` chama `reparar` sem `agora` e exercita competências exportadas nas linhas 247, 452, 644 e 708. A ocorrência efetiva do fallback nessas execuções [nao verificado]. [nao verificado]
+
+Também sobraram chamadas à REGEN simulada com `agora=None` em `app/chamados/tests/test_dia_batida_c1.py:181,236`.
+
+**Cura na origem:** exigir o instante injetado nos caminhos capazes de dar baixa, recusar sua ausência antes de plantar e adequar os chamadores. A emissão de pedido pendente pode continuar sem instante de baixa. Eliminar a substituição por `criado_em`. `app/chamados/services/passivo_validado.py:317` · `app/ponto/portas/celula.py:1523,1544`
+
+## 3. Chokepoint
+
+**Correto.** `baixar_pedido_recalculo` pertence à operação que responde pela lavra e pelo evento correspondente. A declaração preserva as quatro operações e centraliza a escrita da baixa financeira. `app/ponto/portas/celula.py:84,1517-1520` · `app/ponto/tests/test_chokepoint_celula_gate.py:65,75`
+
+## 4. Atomic e R13
+
+**Correto para a baixa antecipada pela REGEN.**
+
+- O plantio está no atomic do par. `app/chamados/services/passivo_validado.py:428,444`
+- A REGEN confirma a lavra completa e a presença da grade antes de emitir os pedidos cobertos. `app/ponto/portas/regen_exportada.py:268,283,292,297-304`
+- A baixa exige igualdade da chave completa e atua sobre o evento recém-criado. `app/ponto/portas/celula.py:1535-1544`
+- R13 verifica o instante injetado, a baixa anterior ao commit e a entrega ainda pendente. `app/chamados/tests/test_o317_b1_lavra_unica.py:569-574`
+
+**Fila 1 — inconsistência preexistente no consumidor.** O consumidor aceita `lavrados > 0` como confirmação financeira. Uma `RecusaDeProcedencia` do oráculo permite incrementar `processados`, embora exclua a chave de `lavras_completas`. A recuperação pode, portanto, baixar um pedido que a REGEN consideraria incompleto. `app/ponto/services/fechamento.py:1537-1556` · `app/chamados/reconciliador.py:1651-1656`
+
+## 5. Censo dos carimbos
+
+| Campo | Escritor | Leitores |
+|---|---|---|
+| `recalculado_em` | `app/ponto/portas/celula.py:1519-1520` | `app/chamados/reconciliador.py:1591,1645` |
+| `processado_em` | `app/chamados/reconciliador.py:1623` | `app/chamados/reconciliador.py:1473,1479,1615,1631` |
+
+Ambos nascem anuláveis. A criação do evento preserva essa condição. `app/escala/models.py:2004,2009` · `app/ponto/portas/celula.py:1514`
+
+## 6. Aval
+
+O diff apresentado preserva os arquivos do motor. A alteração financeira concentra-se na confirmação e no despacho das lavras existentes. `app/ponto/services/fechamento.py:1554,2230-2236`
+
+A rota anteriormente existente do consumidor ainda permite recalcular entregue fora da GUARDA, diretamente pelo escritor mensal. Portanto, a exclusividade absoluta da REGEN para toda escrita financeira em exportadas carece de confirmação. `app/chamados/reconciliador.py:1651` · `app/ponto/services/fechamento.py:758-773`
+
+Aplicação do passivo ou alteração efetiva do gravado em produção [nao verificado].
+
+## 7. Adendo b8
+
+As três alterações conferem com `x_8`: cada teste injeta e exige o mesmo instante na chamada simulada. `app/chamados/tests/test_dia_batida_c1.py:110-116,141-148,365-370`
+
+O dado entregue registra 71 testes verdes na candidata e RED sem a cura. `x_9_red.txt:1-2`. Suíte integral [nao verificado]. [nao verificado]
+
+**Parecer: devolver ao construtor pelo fallback.** O verde da catraca não certifica a origem semântica do instante. `app/ponto/portas/celula.py:1544` · `app/docs/PLANO-PADROES.md:103`
+
+Nota de execução: duas janelas de leitura excederam ligeiramente o limite solicitado sem justificativa prévia. `app/chamados/reconciliador.py:1530` · `app/ponto/services/fechamento.py:1329`
 
 ## 18/12 03:33 · sessao 036bbff2cc84 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1510,98 +1590,4 @@ LEI-AKITA: origem=O95, testemunha=_data_do_turno, RED=test_o95_vespera_liberada_
 
 Diff entregue para commit separado pelo Code, conforme a proibição de commit pelo construtor. [nao verificado]
 
-## 18/12 02:20 · sessao 526d84137ea1 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: cadeia c60 pelo Code | onde: app/ponto/motor_calculo_v2.py:2099
-
-**Cura entregue na cópia.** No ensaio em memória, passaram os 28 testes da classe de intervalo pré-assinalado e o teste L-031, incluindo suas duas flags. `app/ponto/tests/test_intervalo_pre_assinalado.py:83`, `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:152`
-
-## 1. Diagnóstico anterior à cura
-
-**(a) A entrada existe no mapa do juiz.** A premissa do pedido foi refutada pelo ensaio sobre a c59. Para o caso informado, `_dia_turno_juiz` contém a entrada de 16/11/2026 às 07:00, associada ao dia 16/11/2026.
-
-O juiz do turno recebe batidas e template. A identidade do colaborador serve para alimentar os marcos do DNA quando disponível. `app/ponto/motor_calculo_v2.py:944–972`, `app/ponto/turnos.py:1526–1544`
-
-O cadastro desaparecia posteriormente, pois `_cadastro_intervalo_da_jornada` selecionava exclusivamente o tipo do vínculo julgado, que era `None`. `app/ponto/motor_calculo_v2.py:2061–2099`
-
-**(b) Censo dos chamadores.** Sete sítios externos chamam diretamente `calcular_mes`, todos fornecendo `colaborador_id`.
-
-| Chamador | Cadastro declarado |
-|---|---|
-| `app/ponto/services/fechamento.py:413` | Tipo do vínculo da fatia |
-| `app/ponto/services/fechamento.py:1039` | `None`, jornada órfã |
-| `app/ponto/services/espelho.py:1232` | Tipo do vínculo ou `None` |
-| `app/ponto/services/esmeril_espelho.py:176` | `ec.tipo_escala` |
-| `app/relatorios/management/commands/diff_extrato_parcial.py:68` | Tipo do vínculo ou `None` |
-| `app/ponto/management/commands/diff_espelho_alimentacao.py:58` | Tipo do vínculo ou `None` |
-| `app/ponto/management/commands/vigiar_motor_autoridade.py:58` | `ec.tipo_escala` |
-
-Zero chamadas externas de apuração mensal sem identidade de colaborador foram encontradas pelo grep. A instanciação sem identidade encontrada em `app/ponto/selecao_periodo.py:36–40` declara o `tipo_escala` recebido e consome somente a geometria de `montar_periodos`.
-
-## 2. Decisão e cura
-
-A resposta é **o cadastro do motor sem colaborador e sem vínculo é o tipo declarado pelo chamador**. A L-031 atribui a decisão da indenização a esse cadastro. A L-085 atribui o dia ao juiz do turno. A L-020 estabelece a soberania da célula quando existente. `app/docs/LEIS.md:79,119,71`
-
-A seleção da autoridade ficou explícita em `app/ponto/motor_calculo_v2.py:2099`. Com identidade de colaborador, a origem continua sendo julgada por `vinculo_do_dia`, inclusive quando a resposta é `None`. `app/escala/alimentacao.py:240–304`
-
-## 3. RED e candidata
-
-Resultados do ensaio em memória, com os módulos reais da obra e dependências Django substituídas por dublês.
-
-| Caso | Candidata | Evidência |
-|---|---|---|
-| C1 | 480 trabalhados, desconto zero | `test_intervalo_pre_assinalado.py:91` |
-| C2a | 480 trabalhados, desconto zero, contador 1 | `test_intervalo_pre_assinalado.py:125` |
-| C2b | Tipo do DNA indisponível | `test_intervalo_pre_assinalado.py:148` |
-| C2c | Cadastro vigente de 30 min, flag True | `test_intervalo_pre_assinalado.py:163` |
-| C3 | `SEM_ENTRADA` | `test_intervalo_pre_assinalado.py:194` |
-| C4 | 10 min suprimidos e indenizados | `test_intervalo_pre_assinalado.py:211` |
-| L-031 False | `(660, 60, 0)` | `test_e3_metade_intervalo_cadastrado.py:162` |
-| L-031 True | `(720, 0, 60)` | `test_e3_metade_intervalo_cadastrado.py:162` |
-
-O teste L-031 original foi preservado. O RED novo falhou sobre a c59 por asserção, ao receber `(0, 'sem cadastro', (), False)` diante do cadastro declarado de 60 minutos. Também exige a consulta à juíza quando existe identidade de colaborador, mesmo sem vínculo passado. `app/ponto/tests/test_intervalo_pre_assinalado.py:166–187`
-
-## 4. Mutantes
-
-Os sete mutantes m59 provocaram falhas por asserção no ensaio em memória. O único que precisou de adaptação textual foi **m59_c2_tipo_reserva**, que continua derrubando C2a com 420 trabalhados em vez de 480. `app/ponto/tests/test_intervalo_pre_assinalado.py:125`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2096,7 +2096,7 @@
-                 vinculo_julgado = vinculo_do_dia(cid, dia, vinculos, celulas={(cid, dia): celula})
-         # L-031: sem identidade de colaborador ou vínculo, o cadastro é o tipo
-         # declarado pelo chamador. Com identidade, a juíza escolhe a origem do dia.
--        tipo = escala if cid is None and vinculo is None else getattr(vinculo_julgado, 'tipo_escala', None)
-+        tipo = escala if cid is None and vinculo is None else getattr(vinculo_julgado, 'tipo_escala', escala)
-         cadastro = cadastro_intervalo_do_dia(tipo, dia, celula=celula, vinculo=vinculo_julgado, posicionar=True)
-         if cadastro[1] in ('sem cadastro', 'tipo do DNA indisponivel'):
-             self._intervalos_sem_cadastro += 1
-```
-
-Mutantes novos, ambos exercitados:
-
-- **m60_cadastro_sem_identidade** — restaurar `tipo = getattr(vinculo_julgado, 'tipo_escala', None)`. Cai na asserção de `app/ponto/tests/test_intervalo_pre_assinalado.py:176`.
-- **m60_tipo_sem_vinculo** — substituir a condição por `vinculo is None`. Cai na asserção de `app/ponto/tests/test_intervalo_pre_assinalado.py:184`.
-
-A catraca aceitou os números, a composição e as ocorrências registradas. `app/core/tests/test_medida_turno_do_par.py:516,542,572`
-
-## 5. Entrega
-
-Diff disponível em dois arquivos, com `git diff --check` verde. [nao verificado]
-
-- [motor_calculo_v2.py](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-021410/app/ponto/motor_calculo_v2.py:2099)
-- [test_intervalo_pre_assinalado.py](/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-021410/app/ponto/tests/test_intervalo_pre_assinalado.py:166)
-
-Corpo do commit para a sessão, conforme a proibição expressa de executar `git commit`. [nao verificado]
-
-```text
-OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
-LEI-AKITA: origem=MotorBase._cadastro_intervalo_da_jornada, testemunha=cadastro_intervalo_do_dia e vinculo_do_dia, RED=L031 c60, quem-mais-le=apuração mensal e calculador, juizes novos=0, padrao=Single Source of Truth
-```
-
-Padrão conforme `app/docs/GLOSSARIO.md:11`.
-
-Suite oficial Django, certificação RED-CERTO, 16 mutantes da c58 e DIFF de produção **[nao verificado]**. A execução direta encontrou `ModuleNotFoundError: No module named 'django.test'`. A certificação cabe ao Code e ao Opus. [nao verificado]
-
-_4066 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4067 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
