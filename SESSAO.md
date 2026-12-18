@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 03:44:16.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (12.2 MB). Acoes na janela: **547**.
+**Medido em 18/12/2026 03:46:54.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (12.2 MB). Acoes na janela: **550**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:46:41 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-o317-033955; O=logs/O317; mv $W/app/r.md $O/construtor_b9/r_entrega.md; sed -n 1,52p $O/construtor_b9/r_entrega.md \| cut -c1-260; git -C $W diff --stat; git -C $W diff app/ponto/portas/celula.py app/ponto/portas/regen_exportada.py app/chamados/services/passivo_validado.py \| head -90` |
+| 03:46:38 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-o317-033955; O=logs/O317; ls $W/app/r.md 2>/dev/null; head -c 2500 $O/construtor_b9/r.md; git -C $W log --oneline -3; git -C $W status --short` |
+| 03:45:07 | Bash | Check CENSO host run, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; cat logs/SELOS-LENTOS-CENSO-300/volta_bw3b/r.rc 2>/dev/null; tail -3 logs/SELOS-LENTOS-CENSO-300/volta_bw3b/host.out \| cut -c1-200; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 03:39:59 | Bash | Check inteira_b8, wait | `cd /home/ronald/saas-hasner; ls logs/O317/inteira_b8; cat logs/O317/inteira_b8/r.rc 2>/dev/null; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 03:39:55 | Bash | Write b9 brief, launch builder, record | `cd /home/ronald/saas-hasner; O=logs/O317; B=$O/construtor_b9; mkdir -p $B; cp $O/verif_b8/r.md $B/x_1_laudo_b8.md; H=$(git -C /home/ronald/wt-codex-o317-025048 rev-parse HEAD); cat > $B/brief.md <<X PAPEL: construir OBRA: O317 BASE: $H ARQUIVOS: app/ponto/portas/celula.py app/chamados/services/passivo_validado.py app/chamados/management/commands/materializar_passivo_validado.py app/ponto/portas/re ...` |
 | 03:39:37 | Bash |  | `cd /home/ronald/saas-hasner; grep -o "wt-codex-o317-[0-9]*" logs/O317/recorte_b8/lanca.sh \| head -1; W=/home/ronald/$(grep -o "wt-codex-o317-[0-9]*" logs/O317/recorte_b8/lanca.sh \| head -1); git -C $W log --oneline -4; git -C $W status --short \| head; grep -n "agora" $W/app/ponto/portas/celula.py \| sed -n 1,40p \| grep -n "15[0-9][0-9]:\\|41[0-9]:\\|42[0-9]:" ; grep -n "def reparar\\|agora" $W ...` |

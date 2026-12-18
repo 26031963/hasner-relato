@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 03:39** · publicado em **18/12/2026 03:44** (UTC-3)
+> Ultima resposta processada: **18/12/2026 03:46** · publicado em **18/12/2026 03:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 03:46 · sessao 28c3b97357f5 · O317 · construtor · origem=Code
+
+**O317 b9 entregue** em [app/r.md](/home/ronald/wt-codex-o317-033955/app/r.md:1).
+
+- Fallback eliminado e ausência de `agora` recusada antes do plantio. `app/r.md:5`
+- Chamadores adicionais encontrados e ajustados com instantes fixos. `app/r.md:29`
+- RED executado antes da cura. **52 testes passaram**, e os quatro mutantes provocaram falhas. `app/r.md:39`
+
+Os quatro mutantes estão descritos com diffs aplicáveis. `app/r.md:53`
+
+A certificação pelo Code e pelo opus, a suíte integral e os efeitos em produção permanecem [nao verificado]. [nao verificado]
 
 ## 18/12 03:39 · sessao 527b2047fcac · O317 · verificador · origem=Code
 
@@ -1566,28 +1578,4 @@ LEI-AKITA: origem=CORPO e PisoComCorteTest, testemunha=_gravar_estado e universo
 
 Diff restrito aos dois arquivos de teste apresentados, com `git diff --check` aprovado. Commit pendente pela sessão, conforme o brief. [nao verificado]
 
-## 18/12 02:22 · sessao d88a1d3b0a72 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certifica RED/GREEN e mutante t8 | onde: app/ponto/tests/test_teto_vira_aviso.py:121
-
-**DECIDIDO PELA LEI L-085: D**
-
-- A O195 atribui à véspera o turno cuja saída cabe no envelope, inclusive na fronteira das 09:42. `app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:65-75`.
-- A célula soberana fornece os marcos do dia atribuído. A coincidência da entrada às 04:00 com o cadastro de D+1 não altera o critério escrito. `app/docs/LEIS.md:71`, `app/ponto/turnos.py:275-279`.
-
-**Entrega:** teste novo afirmando dia D, teto de 732 minutos, ausência de C9 e `cross_meianoite=True`. `app/ponto/tests/test_teto_vira_aviso.py:121-146`.
-
-**Verificação isolada:** t7 passou. A retenção provisória da t6, reconstituída conforme o anexo, e o mutante falharam por asserção na linha 142. Certificação Django e HEAD original da t6 [nao verificado]. [nao verificado]
-
-**Mutante `t8_vespera_nao_liberada_o95`:** substituir `turnos_atuais=out` por `turnos_atuais=turnos` exclusivamente no O95. O RED detecta a atribuição indevida a D+1. `app/ponto/turnos.py:1163`.
-
-Os sete patches anteriores conservam seus sítios, pois a entrega contém exclusivamente a alteração no teste. [nao verificado]
-
-**Custo para a lista ao DP:** migração D+1 → D de 330 minutos de vão, teto 270 → 732 e retirada de um C9 no cenário apresentado. Pode atravessar a fronteira de competência. `app/ponto/turnos.py:177-213`, `app/ponto/janelas.py:36-44`. Incidência na frota e impacto financeiro [nao verificado].
-
-OBRA: MOTOR-LE-O-TURNO  
-LEI-AKITA: origem=O95, testemunha=_data_do_turno, RED=test_o95_vespera_liberada_pelo_fecho_anterior, juizes novos=0, padrao=juiz unico.
-
-Diff entregue para commit separado pelo Code, conforme a proibição de commit pelo construtor. [nao verificado]
-
-_4067 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4068 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
