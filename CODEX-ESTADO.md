@@ -1,7 +1,318 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 04:57** · publicado em **18/12/2026 05:01** (UTC-3)
+> Ultima resposta processada: **18/12/2026 05:16** · publicado em **18/12/2026 05:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 05:16 · sessao a7b2f7523648 · O122-ETAPA-2 · leitura · origem=Code
+
+RESUMO: achado | proximo: reduzir | onde: app/escala/views.py:226
+
+## 1. Julgamento dos bloqueios
+
+| Achado | Decisão pela lei viva |
+|---|---|
+| B1 — Pesquisa por 📋 em tipo autorreferente | **Saldo.** O contraexemplo depende de cadastro cíclico produzido por `update()` direto na fixture. A equivalência textual do aviso excede o contrato da obra. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:292-298` · `app/docs/BACKLOG.md:1913` |
+| B novo — Pessoa encontrada sem destaque nem painel | **Bloqueia.** O casamento normalizado inclui a pessoa no recorte, porém `tipos_de_pessoas` ignora essa correspondência, descumprindo uma entrega expressa. `app/escala/views.py:226-231` · `app/docs/PROMPTS.md:1524` |
+
+**Reprodução por porta de produção ou dado real dos dois achados:** [nao verificado].
+
+Os dois contraexemplos dizem respeito à apresentação e ao recorte de leitura. Dinheiro errado, alteração de competência exportada ou corrupção irreversível [nao verificado]. `app/escala/views.py:265-315,354-364`
+
+O PRINCIPIO exige julgar o bloqueio por achado. O corte posterior de mão dupla também preserva o bloqueio por entrega obrigatória faltante. `CLAUDE.md:162-170` · `app/docs/CORTES.md:646` · `app/docs/BACKLOG.md:3358`
+
+## 2. PRONTO literal
+
+Nesta cópia, a O122-ETAPA-2 está em `app/docs/BACKLOG.md:1913`. A linha 1916 trata da PASSADO-SEM-MARCOS-SEM-TETO.
+
+O contrato literal contém:
+
+> filtro universal em /escala/tipos/ (praca, posto, q)
+
+> toggle "so em uso"; q abre o painel
+
+`app/docs/BACKLOG.md:1913`
+
+O aval original reforça:
+
+> q destaca a escala do colab e abre o painel
+
+`app/docs/PROMPTS.md:1524`
+
+A **equivalência integral entre o texto pesquisável e cada apresentação HTML é critério adicional do verificador**. A obrigação expressa é o filtro universal, seu universo e a abertura do painel com destaque. `app/docs/BACKLOG.md:1913` · `app/docs/PROMPTS.md:1524`
+
+## 3. Decisão — reduzir escopo
+
+- **B1 vai para a fila.** Encerrar a cobrança de equivalência textual integral do aviso de hierarquia. O cadastro cíclico conserva o tratamento de aviso simples e segue ao seu dono, pela L-099. `app/docs/LEIS.md:124` · `CLAUDE.md:175-180`
+- **B novo permanece na obra.** Em `_pessoas_por_tipo`, incorporar o casamento normalizado do nome à identificação das pessoas encontradas, reaproveitando essa identificação para o recorte e `tipos_de_pessoas`. Isso atende ao destaque e à abertura do painel. `app/escala/views.py:217-231,276-281`
+- Após essa cura mínima, pousar com o saldo registrado, mediante suite verde e smoke exigido pelo aval. `CLAUDE.md:170-174` · `app/docs/BACKLOG.md:1913`
+
+A MENOS-E-MAIS fundamenta o corte da exigência excedente neste quarto laço. `CLAUDE.md:175-178`
+
+**DECIDIDO PELA LEI 7b: reduzir | contestavel** (`CLAUDE.md:212-219`).
+
+## 18/12 05:15 · sessao 0159bad08773 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+Cura bw6 e RED deixados na cópia. Relato completo em [app/r.md](/home/ronald/wt-codex-selos-lentos-censo-300-050858/app/r.md:1).
+
+- Montagem de `logs/` do host em somente leitura nos dois caminhos (`bin/suite_impacto_host.sh:304-323`).
+- RED cobra leitura, recusa de escrita e isolamento do código (`bin/tests/test_suite_impacto_host_mundo.sh:405-424`).
+- **Mutante para o Code:** retirar os dois `--ro-bind` da linha 322.
+- `bash -n` e `git diff --check` retornaram 0 (`app/r.md:24-28`).
+
+O bwrap recusou a criação de namespace. RED real, mutantes e bateria [nao verificado].
+
+A razão histórica de a bw4 não apresentar esse vermelho também permanece [nao verificado].
+
+## 18/12 05:14 · sessao 92344d426b80 · O122-ETAPA-2 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 9 | proximo: LAÇO (c), completar a equivalência entre busca e tela | onde: app/escala/views.py:139
+
+## BLOQUEIOS
+
+### B1 residual — a busca ainda renderiza uma linha que a tela não apresenta
+
+O redesenho resolveu a fonte paralela nas raízes e filhas alcançáveis. Restou um contraexemplo na hierarquia legada, reproduzível com a fixture existente em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:292-298`.
+
+Para o tipo autorreferente dessa fixture, consultar `q=📋`:
+
+- O leitor renderiza o fragmento de filha porque `template_pai_id` está preenchido. `app/escala/views.py:139-148`
+- Esse fragmento contém o emoji de copiar escala. `app/templates/escala/_tipos_resultado.html:44`
+- A tela efetivamente apresenta o tipo no aviso de hierarquia, que contém código, nome, contador e pessoas. O emoji e o atributo `data-nome` estão ausentes dessa linha. `app/escala/views.py:308-313` · `app/templates/escala/_tipos_resultado.html:73-88`
+- O casamento textual inclui a pessoa nas três leituras pela linha de filha renderizada exclusivamente para a busca. `app/escala/views.py:217-235,271,356`
+
+A propriedade exigida pelo x_3 continua violada nesse caso. O próprio oráculo exclui as linhas `tipo-inalcancavel-*` e a fixture da propriedade contém somente tipos alcançáveis. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:84,568-569`
+
+Resultado deduzido da árvore. Execução e incidência em produção [nao verificado].
+
+### B novo — busca por pessoa pode retornar uso sem destacar a escala nem abrir o painel
+
+Considere uma pessoa chamada `João`, vinculada a uma escala cujo texto não contém `joao`, consultando `q=joao`.
+
+- `por_pessoa` usa a comparação em caixa alta de `cfiltro`, que preserva o acento. `app/escala/views.py:226` · `app/core/filtro.py:200-203`
+- O casamento combinado dobra o nome, encontra a pessoa e conserva seu vínculo no recorte. `app/escala/views.py:93-96,228-230`
+- `tipos_de_pessoas` recebe exclusivamente os resultados de `por_pessoa`. Consequentemente, o contador e o JSON incluem a pessoa, mas o destaque e a abertura automática do painel não acontecem. `app/escala/views.py:231,273-281,354-364`
+
+A c11 introduziu essa diferença entre os dois caminhos de casamento. A abertura do painel e o destaque fazem parte do comportamento exigido para a busca por pessoa. `app/docs/PROMPTS.md:1524` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:337-354`
+
+Execução do contraexemplo [nao verificado].
+
+## 1. Decisão do x_3
+
+| Verificação | Parecer |
+|---|---|
+| Derivador `_texto_busca_tipo` | Removido. O caminho textual passa por `_textos_das_linhas`. `app/escala/views.py:133-149,217` |
+| Fragmento compartilhado | Confirmado para raízes e filhas alcançáveis. `app/templates/escala/_tipos_resultado.html:2-49,57,60` |
+| Escritor de `data-nome` | A própria tag entrega HTML, atributo e desenho. `app/core/templatetags/hasner_filters.py:76-109` |
+| Extração textual | Nós concatenados sem separador intermediário, entidades decodificadas e atributo da linha acrescentado. `app/escala/views.py:107-123` |
+| Fold | `lower()` seguido de NFD e remoção de marcas, conforme o algoritmo do JS. `app/escala/views.py:93-96` · `app/static/js/hasner-filter.js:4-5` |
+| JSON | Compartilha o leitor textual da lista. `app/escala/views.py:210-217,356` |
+| `para_busca` | Removido da assinatura e do chamador do wizard. `app/core/templatetags/hasner_filters.py:239` · `app/templates/escala/_wizard_preview.html:12` |
+
+A ressalva arquitetural é o B1 acima. O template possui uma terceira apresentação efetiva de tipo, o aviso de hierarquia, que ficou fora da seleção do fragmento pesquisável. `app/templates/escala/_tipos_resultado.html:73-88` · `app/escala/views.py:139-144`
+
+## 2. Contraexemplos e RED
+
+| Contraexemplo | Cobertura na candidata |
+|---|---|
+| `SemanalEquipe` | Raiz e filha, pela concatenação dos nós. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:598` |
+| `STRAẞE` → `straße` | Raiz e filha, pelo fold. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:599` |
+| `2 filhos` | Inclui a variante sem pessoa. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:558-559,599` |
+| Apelido integral e truncado | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:497-516,600` |
+| `sistema` | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:518-524,601` |
+| Termos separados, acentos e ordem invertida | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:526-540,601-602` |
+| Legado dia 7 | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:542-549,602` |
+| Duas pausas e contribuição do nome canônico | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:603-605` |
+| Termos ausentes | `palavraausente`, `strasse` e comparação negativa por tipo. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:611-645` |
+
+**O RED é independente do leitor de produção.** Extrai texto das respostas HTTP sem `q`, compara lista e fragmento e calcula as correspondências esperadas com seu próprio parser e fold. O único dublê desse teste altera o apelido após a leitura real do banco, para exercitar a truncagem acima do limite persistido. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:70-107,150-157,581-595`
+
+As três leituras têm asserções de destaque, contador ou total e identidade das pessoas. CPF é tratado explicitamente como outra porta de busca. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:621-645`
+
+**Mordida na c10 por asserção, demonstrável por leitura.** O `2 filhos` exigido na linha 599 encontra na c10 o literal `2 filhas`, segundo o hunk fornecido em `x_1_delta_c11.patch`. A asserção explícita da fonte falha na linha 609. `SemanalEquipe` também produz divergência nas asserções 634 e 644, pelo derivador removido no mesmo delta.
+
+A execução específica do RED sobre a c10 [nao verificado]. O `x_9_red.txt:1-6` registra os 84 testes da candidata e as quatro falhas do RED da c12, todas relacionadas aos selos. [nao verificado]
+
+## 3. Regressões
+
+| Item | Parecer |
+|---|---|
+| Consultas | Os tetos de 7/7/8/5/6 estão presentes no teste, com comparação da frota pequena e ampliada. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:751-805` |
+| JSON textual | Substitui a releitura de postos pela consulta do catálogo e mantém prefetch em lote dos personalizados. `app/escala/views.py:173-178,210-216` |
+| Hora numérica | Porta exclusiva de início, com as mesmas faixas. `app/escala/views.py:152-163,169-171,206-208` |
+| Só em uso | Omitir zeros e preservar raiz com uso próprio ou descendente continua protegido. `app/escala/views.py:254-258` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:314-335` |
+| Contador de filhos | Mudou deliberadamente para o total de descendentes cadastrados, inclusive os ocultados pelo recorte. `app/escala/views.py:254-257` · `app/templates/escala/_tipos_resultado.html:17` |
+| Legado dia 7 | Mantém proteção nos dois nomes canônicos, com recuperação do desenho. `app/core/templatetags/hasner_filters.py:81-109` |
+| Tipo excluído concorrentemente | Lista e fragmento preservam o descarte anterior ao recorte. O JSON textual agora também carrega o catálogo e aplica esse descarte. `app/escala/views.py:178,192-195,270` |
+| Posto excluído concorrentemente | A fonte do posto mudou exclusivamente no JSON textual. Há piora na fila 7, detalhada abaixo. `app/escala/views.py:173-190` |
+
+A contagem efetivamente medida das consultas e a execução dos testes concorrentes [nao verificado]. [nao verificado]
+
+## 4. Mutantes antigos
+
+O x_5 fornece os onze nomes, sem o conteúdo dos patches. Busquei seus identificadores na cópia. A correspondência exata dos hunks originais e a aplicação ou morte dos substitutos ficam [nao verificado].
+
+| Mutante | Propriedade e proteção atual |
+|---|---|
+| `c7_1.patch` | Propriedade original [nao verificado]. |
+| `c7_2.patch` | Propriedade original [nao verificado]. |
+| `c7_3.patch` | Propriedade original [nao verificado]. |
+| `c8_m09_sem_rotulo.patch` | Sítio do derivador removido. A contribuição do texto visível está protegida. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:598,634-645` |
+| `c8_m15_volta_nome_canonico.patch` | Sítio do leitor antigo removido. A insuficiência do canônico isolado está protegida pelos casos obrigatórios. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:598-609` |
+| `m06_hora_fim.patch` | Exclusividade do início protegida. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:372-392` |
+| `m08_hora_vira_texto.patch` | Exclusividade da porta numérica protegida. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:410-420` |
+| `m10_sem_praca.patch` | Recorte por praça protegido nas três leituras. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:159-187,712-719` |
+| `m15_sem_prefetch.patch` | Orçamento de consultas e escalabilidade protegidos. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:751-833` |
+| `m16_ordem_da_c5.patch` | Leitura tardia do catálogo protegida pelo nascimento do tipo no gancho real. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:189-229` |
+| `m17_descarte_calado.patch` | Se a propriedade original é impedir o desaparecimento silencioso de tipos inalcançáveis, permanece protegida. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:292-312` |
+
+Os três mutantes c7 não têm informação suficiente para propor um rebase fiel. Os oito blocos abaixo são propostas de substituição pela propriedade inferida dos nomes, sobre os sítios atuais.
+
+**c8_m09_sem_rotulo.patch**
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -119,5 +119,5 @@
+     def handle_data(self, data):
+         self.nos.append(data)
+ 
+     def texto(self):
+-        return ''.join(self.nos) + ' ' + (self.nome or '')
++        return self.nome or ''
+```
+
+**c8_m15_volta_nome_canonico.patch**
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -145,5 +145,8 @@
+         leitor = _TextoLinha()
+         leitor.feed(fragmento.render(contexto).strip())
+         leitor.close()
+-        textos[tipo.pk] = _dobrar_texto_busca(leitor.texto())
++        try:
++            textos[tipo.pk] = _dobrar_texto_busca(tipo.nome_canonico())
++        except Exception:
++            textos[tipo.pk] = ''
+     return textos
+```
+
+**m06_hora_fim.patch**
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -206,3 +206,4 @@
+         if so_hora:
+-            tipos_encontrados = {t.pk for t in tipos if _hora_inicio_casa(hora, t.hora_inicio)}
++            tipos_encontrados = {t.pk for t in tipos if _hora_inicio_casa(hora, t.hora_inicio)
++                                 or _hora_inicio_casa(hora, t.hora_fim)}
+             recorte = [p for p in recorte if p['escala'].pk in tipos_encontrados]
+```
+
+**m08_hora_vira_texto.patch**
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -169,4 +169,4 @@
+     busca = filtro.get('q') or ''
+     hora = int(busca) if len(busca) <= 2 and busca.isascii() and busca.isdecimal() else None
+-    so_hora = hora is not None and hora <= 23
++    so_hora = False
+     json_textual = tipos is None and bool(busca) and not so_hora
+```
+
+**m10_sem_praca.patch**
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -197,4 +197,4 @@
+     recorte = cfiltro.aplicar(
+-        populacao, {campo: valor for campo, valor in filtro.items() if campo != 'q'},
++        populacao, {campo: valor for campo, valor in filtro.items() if campo not in ('q', 'praca')},
+         leitor={'praca': lambda p: p['posto'].praca_id},
+     )
+```
+
+**m15_sem_prefetch.patch**
+
+Considerando como alvo o prefetch do JSON textual, reescrito pela c11. O alvo original exato [nao verificado].
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -211,7 +211,4 @@
+             if json_textual:
+                 ids_recorte = {p['escala'].pk for p in recorte}
+                 tipos_lidos = [t for t in tipos if t.pk in ids_recorte]
+-                prefetch_related_objects(
+-                    [t for t in tipos_lidos if t.tipo_ciclo == TipoEscala.CICLO_PERSONALIZADO], 'blocos_ciclo',
+-                )
+             textos = _textos_das_linhas(tipos, tipos_lidos, recorte)
+```
+
+**m16_ordem_da_c5.patch**
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -268,5 +268,5 @@
+     # ordem canonica da lista: agrupa por CICLO, pais/irmaos juntos
+     # A primeira iteração avalia o catálogo depois de carregar os vínculos do dia.
+-    tipos = _catalogo_tipos().prefetch_related('blocos_ciclo')
++    tipos = list(_catalogo_tipos().prefetch_related('blocos_ciclo'))
+     pessoas, dados = _pessoas_por_tipo(filtro, hoje, tipos=tipos)
+     por_id = {tipo.pk: tipo for tipo in tipos}
+```
+
+**m17_descarte_calado.patch**
+
+Considerando como alvo o desaparecimento dos tipos inalcançáveis.
+
+```diff
+--- a/app/escala/views.py
++++ b/app/escala/views.py
+@@ -308,7 +308,2 @@
+-    ids_na_arvore = {tipo.pk for grupo in ctx['arvore'] for tipo in (grupo['tipo'], *grupo['filhas'])}
+-    ctx['grupos_inalcancaveis'] = [
+-        {'tipo': tipo, 'pessoas': pessoas.get(tipo.pk, ())}
+-        for tipo in tipos
+-        if tipo.pk not in ids_na_arvore and (not so_em_uso or uso[tipo.pk])
+-    ]
++    ctx['grupos_inalcancaveis'] = []
+     if request.headers.get('HX-Request') == 'true':
+```
+
+## 5. FILA (9)
+
+| Item do x_2 | Situação |
+|---|---|
+| 1. Juiz da lixeira | Persiste. `app/escala/views.py:387-409` · `app/templates/escala/_tipos_resultado.html:45-47` |
+| 2. Controles sem JS | Persiste. `app/templates/escala/_tipos_resultado.html:23-24,46` |
+| 3. Legenda e emojis | Persiste. `app/templates/escala/_tipos_resultado.html:38,44-46,90-95` |
+| 4. Relógio legado | Persiste. `app/escala/views.py:42,500,624` |
+| 5. CSV e leitor externo | Persiste. `app/escala/models.py:410-415,969` |
+| 6. Derivação dos nomes canônicos | Persiste. `app/escala/models.py:436-476,495-539` |
+| 7. Concorrência de praça/posto | **Piorou**, conforme abaixo. |
+| 8. Hierarquia autorreferente | Pendência cadastral persiste. O novo defeito de busca foi registrado no B1. `app/escala/models.py:383-400` · `app/escala/views.py:139-148` |
+| 9. Duplicação visual | Persiste. `app/templates/escala/_tipos_resultado.html:80-83,102-111` |
+
+**Fila 7.** Antes, as três leituras reliam os postos por `in_bulk`, conforme o trecho removido no x_1. Agora o JSON textual usa o posto capturado durante a carga dos vínculos, enquanto lista e fragmento consultam novamente os postos. Uma mudança de praça ou exclusão nesse intervalo pode produzir respostas diferentes. A lista ainda tem acesso por chave obrigatória em `postos[vinculo.posto_id]`, com possibilidade de `KeyError` se o posto desapareceu da segunda leitura. `app/escala/alimentacao.py:150-160` · `app/escala/views.py:173-199`
+
+Ocorrência efetiva da corrida [nao verificado].
+
+## 6. C12
+
+**Preview preservado.** O corpo da função textual mantém o tipo, truncagem em 12 caracteres, estado do intervalo, dias, horário e separador `·`. A remoção do parâmetro sem uso é compatível com o chamador atualizado. `app/core/templatetags/hasner_filters.py:239-259` · `app/templates/escala/_wizard_preview.html:12` · `x_7_delta_c12.patch`
+
+**Pendência honesta.** A classe C continua registrada com a assinatura atual. A tag mantém a decisão da cor dos dias e a derivação de PAUSA/INT, inclusive o fallback que recalcula o estado. `app/core/juizes.py:1025-1026` · `app/core/templatetags/hasner_filters.py:76,89,127-166,211-235`
+
+Os quatro selos da c12 constam verdes na candidata fornecida em `x_9_red.txt:1-6`. O resultado `gerar_diagrama --check rc=0` consta no pedido. Reexecução independente [nao verificado].
+
+**Limite da verificação:** identidade criptográfica do hash [nao verificado], pois a cópia não disponibiliza metadados Git. Suíte e mutantes não executados independentemente [nao verificado]. Toda a análise foi realizada em leitura. Nenhum arquivo foi criado, editado ou apagado. [nao verificado]
 
 ## 18/12 04:57 · sessao 9c68b66ea8f8 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -1830,247 +2141,4 @@ Os quatro mutantes estão descritos com diffs aplicáveis. `app/r.md:53`
 
 A certificação pelo Code e pelo opus, a suíte integral e os efeitos em produção permanecem [nao verificado]. [nao verificado]
 
-## 18/12 03:39 · sessao 527b2047fcac · O317 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: eliminar o fallback e exigir o instante na origem da baixa | onde: app/ponto/portas/celula.py:1544
-
-## 1. Catraca do relógio
-
-**A b7 corrigiu o caminho do comando.** O instante atravessa integralmente a cadeia:
-
-- `materializar_passivo_validado.handle` captura `_agora` e o encaminha nos dois ramos. `app/chamados/management/commands/materializar_passivo_validado.py:87,106,114`
-- `reparar` → `_trabalhar_o_par` → `regenerar_em_exportada`. `app/chamados/services/passivo_validado.py:446,548`
-- REGEN → emissor → escritor da baixa. `app/ponto/portas/regen_exportada.py:304` · `app/ponto/portas/celula.py:1544`
-
-O emissor deixou de chamar explicitamente o relógio. Entretanto, o fallback aproveita um instante gerado automaticamente durante o INSERT, no interior do ato. `app/escala/models.py:2003`
-
-## 2. Bloqueante — LEI-AKITA 1 e ESMERIL-SEMANTICA
-
-```python
-baixar_pedido_recalculo(evento, agora if agora is not None else evento.criado_em)
-```
-
-**É fallback.** Introduz duas origens temporais para `recalculado_em`: o instante da borda do ato e o instante da criação do evento. A segunda origem infringe o contrato declarado pela própria REGEN. `app/ponto/portas/celula.py:1544` · `app/ponto/portas/regen_exportada.py:193` · `CLAUDE.md:11`
-
-Censo dos chamadores:
-
-| Chamador | Consequência |
-|---|---|
-| `celula.py:414` | Emite sem `agora` e sem chave lavrada. O pedido nasce pendente. |
-| `celula.py:420` | Prepara a emissão diferida. Recebe `agora` posteriormente em `regen_exportada.py:304`. |
-| `passivo_validado.py:546` | Encaminha `agora`, mas aceita que venha `None` desde `passivo_validado.py:317`. |
-| `test_regen_em_exportada.py:59` | Chamada direta sem `agora`. Fora do contexto de cobertura do plantio. |
-| `test_semselo5_regen_pelo_vinculo_do_dia.py:61` | Mesmo caso da chamada direta anterior. |
-
-**Sobrou caminho pela API do passivo.** O teste real `test_o317_passivo_pela_porta.py:185` chama `reparar` sem `agora` e exercita competências exportadas nas linhas 247, 452, 644 e 708. A ocorrência efetiva do fallback nessas execuções [nao verificado]. [nao verificado]
-
-Também sobraram chamadas à REGEN simulada com `agora=None` em `app/chamados/tests/test_dia_batida_c1.py:181,236`.
-
-**Cura na origem:** exigir o instante injetado nos caminhos capazes de dar baixa, recusar sua ausência antes de plantar e adequar os chamadores. A emissão de pedido pendente pode continuar sem instante de baixa. Eliminar a substituição por `criado_em`. `app/chamados/services/passivo_validado.py:317` · `app/ponto/portas/celula.py:1523,1544`
-
-## 3. Chokepoint
-
-**Correto.** `baixar_pedido_recalculo` pertence à operação que responde pela lavra e pelo evento correspondente. A declaração preserva as quatro operações e centraliza a escrita da baixa financeira. `app/ponto/portas/celula.py:84,1517-1520` · `app/ponto/tests/test_chokepoint_celula_gate.py:65,75`
-
-## 4. Atomic e R13
-
-**Correto para a baixa antecipada pela REGEN.**
-
-- O plantio está no atomic do par. `app/chamados/services/passivo_validado.py:428,444`
-- A REGEN confirma a lavra completa e a presença da grade antes de emitir os pedidos cobertos. `app/ponto/portas/regen_exportada.py:268,283,292,297-304`
-- A baixa exige igualdade da chave completa e atua sobre o evento recém-criado. `app/ponto/portas/celula.py:1535-1544`
-- R13 verifica o instante injetado, a baixa anterior ao commit e a entrega ainda pendente. `app/chamados/tests/test_o317_b1_lavra_unica.py:569-574`
-
-**Fila 1 — inconsistência preexistente no consumidor.** O consumidor aceita `lavrados > 0` como confirmação financeira. Uma `RecusaDeProcedencia` do oráculo permite incrementar `processados`, embora exclua a chave de `lavras_completas`. A recuperação pode, portanto, baixar um pedido que a REGEN consideraria incompleto. `app/ponto/services/fechamento.py:1537-1556` · `app/chamados/reconciliador.py:1651-1656`
-
-## 5. Censo dos carimbos
-
-| Campo | Escritor | Leitores |
-|---|---|---|
-| `recalculado_em` | `app/ponto/portas/celula.py:1519-1520` | `app/chamados/reconciliador.py:1591,1645` |
-| `processado_em` | `app/chamados/reconciliador.py:1623` | `app/chamados/reconciliador.py:1473,1479,1615,1631` |
-
-Ambos nascem anuláveis. A criação do evento preserva essa condição. `app/escala/models.py:2004,2009` · `app/ponto/portas/celula.py:1514`
-
-## 6. Aval
-
-O diff apresentado preserva os arquivos do motor. A alteração financeira concentra-se na confirmação e no despacho das lavras existentes. `app/ponto/services/fechamento.py:1554,2230-2236`
-
-A rota anteriormente existente do consumidor ainda permite recalcular entregue fora da GUARDA, diretamente pelo escritor mensal. Portanto, a exclusividade absoluta da REGEN para toda escrita financeira em exportadas carece de confirmação. `app/chamados/reconciliador.py:1651` · `app/ponto/services/fechamento.py:758-773`
-
-Aplicação do passivo ou alteração efetiva do gravado em produção [nao verificado].
-
-## 7. Adendo b8
-
-As três alterações conferem com `x_8`: cada teste injeta e exige o mesmo instante na chamada simulada. `app/chamados/tests/test_dia_batida_c1.py:110-116,141-148,365-370`
-
-O dado entregue registra 71 testes verdes na candidata e RED sem a cura. `x_9_red.txt:1-2`. Suíte integral [nao verificado]. [nao verificado]
-
-**Parecer: devolver ao construtor pelo fallback.** O verde da catraca não certifica a origem semântica do instante. `app/ponto/portas/celula.py:1544` · `app/docs/PLANO-PADROES.md:103`
-
-Nota de execução: duas janelas de leitura excederam ligeiramente o limite solicitado sem justificativa prévia. `app/chamados/reconciliador.py:1530` · `app/ponto/services/fechamento.py:1329`
-
-## 18/12 03:33 · sessao 036bbff2cc84 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-# c61 — INTERVALO-PRE-ASSINALADO-CONTRATO
-
-**Cura entregue na cópia.** Ensaio em memória com 190 testes, zero falhas e zero erros, abrangendo os casos do x_1. O controle adicional L-031 também passou. `ponto/tests/test_intervalo_pre_assinalado.py:182`, `ponto/tests/test_e3_metade_intervalo_cadastrado.py:152`
-
-A execução oficial dos 13 módulos ficou bloqueada pela ausência de `django.core` no ambiente. Suite oficial e certificação **[nao verificado]**. [nao verificado]
-
-## Decisões aplicadas [nao verificado]
-
-- Dublês com identidade passaram a declarar vigência conforme o modelo real. A seleção continua em `vinculo_do_dia`. `escala/alimentacao.py:303`, `ponto/tests/test_motor_pareia_pelo_dna.py:48`, `ponto/tests/test_feriado_um_juiz.py:396`
-- Chamadores sem identidade podem declarar o cadastro mesmo quando fornecem vínculo. `ponto/motor_calculo_v2.py:2099`
-- A pausa acompanha o dia atribuído após a herança da jornada. `ponto/motor_calculo_v2.py:2781`
-- A ata legada preserva a janela congelada. A apuração financeira exige a origem da flag. `ponto/juiz_batida.py:193`, `ponto/juiz_batida.py:426`
-- O contador de intervalos sem cadastro integra a soma das fatias. `ponto/services/fechamento.py:123`
-- A10 confere 720 minutos sem cadastro vigente e preserva a asserção de 660 minutos quando existe janela congelada. Ambos exigem previsto zero e o mesmo censo. `ponto/tests/test_o280_bateria_da_lei.py:3982`
-
-## Mutantes c61
-
-Todos os mutantes abaixo falharam por asserção no ensaio em memória.
-
-**c61_tipo_sem_identidade_com_vinculo** — restaura a regressão do vínculo sem identidade. RED em `ponto/tests/test_intervalo_pre_assinalado.py:201`.
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2097,7 +2097,5 @@
-         # L-031: sem identidade de colaborador, o cadastro é o tipo declarado
-         # pelo chamador. Com identidade, a juíza escolhe a origem do dia.
--        if cid is None:
--            vinculo_julgado = vinculo
--        tipo = escala if cid is None else getattr(vinculo_julgado, 'tipo_escala', None)
-+        tipo = escala if cid is None and vinculo is None else getattr(vinculo_julgado, 'tipo_escala', None)
-         cadastro = cadastro_intervalo_do_dia(tipo, dia, celula=celula, vinculo=vinculo_julgado, posicionar=True)
-         if cadastro[1] in ('sem cadastro', 'tipo do DNA indisponivel'):
-```
-
-**c61_heranca_da_pausa** — reapura a pausa pela data anterior à herança. Gera 285 minutos na cauda em vez de 300. `ponto/tests/test_ramo2_heranca_vao.py:156`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2782,5 +2782,5 @@
-             entrada_local = localizar(entrada)
-             # A data atribuída no laço já incorporou a herança e a virada.
--            dia = dia_atribuido if entrada_local in _dia_turno_juiz else None
-+            dia = _dia_turno_juiz.get(entrada_local)
-             # Cada par sem dia julgado tem sua própria apuração, como o avulso.
-             return dia, entrada_local if dia is None else None
-```
-
-**c61_dia_sem_juiz** — perde a guarda C1. Produz 420 minutos trabalhados e 60 descontados. `ponto/tests/test_intervalo_pre_assinalado.py:91`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2782,5 +2782,5 @@
-             entrada_local = localizar(entrada)
-             # A data atribuída no laço já incorporou a herança e a virada.
--            dia = dia_atribuido if entrada_local in _dia_turno_juiz else None
-+            dia = dia_atribuido
-             # Cada par sem dia julgado tem sua própria apuração, como o avulso.
-             return dia, entrada_local if dia is None else None
-```
-
-**c61_ata_sem_tipo** — faz desaparecer a janela legada. RED em `ponto/tests/test_intervalo_pre_assinalado.py:178`.
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -424,4 +424,4 @@
-     # INTERVALO: batido quando os DOIS marcos acenderam; senao o CADASTRADO.
-     cad_min, cad_fonte, _, indenizavel = cadastro_intervalo_do_dia(
--        tipo_escala, celula.data, celula=celula, exigir_tipo=False,
-+        tipo_escala, celula.data, celula=celula,
-     )
-```
-
-**c61_flag_ausente_desconta** — autoriza desconto sem origem da flag. RED em `ponto/tests/test_intervalo_pre_assinalado.py:179`.
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -191,5 +191,5 @@
-         # A ata legada pode declarar a janela sem identificar o tipo. A apuração
-         # exige a origem da flag; a leitura dos papéis pode expor a janela congelada.
--        if tipo_escala is None and (exigir_tipo or not pausas):
-+        if tipo_escala is None and not pausas:
-             return 0, 'sem cadastro', (), False
-         duracao = dna.get('intervalo_livre') is True
-```
-
-**c61_composicao_sem_contador** — perde os cinco registros das duas fatias. RED em `ponto/tests/test_composicao_de_fatias_e_total.py:98`.
-
-```diff
---- a/app/ponto/services/fechamento.py
-+++ b/app/ponto/services/fechamento.py
-@@ -121,4 +121,4 @@
-                     'dias_cadastro_x_realidade', 'dias_sem_previsto_fora_da_janela')
- COMPOR_SOMA = ('semanas_dsr_ok', 'semanas_dsr_perdido', 'horas_reflexo_dsr', 'saldo_banco_horas',
--               'dias_falta', 'horas_falta', 'dias_abono', 'horas_abono', 'intervalos_sem_cadastro')
-+               'dias_falta', 'horas_falta', 'dias_abono', 'horas_abono')
- COMPOR_MESCLA = ('dia_da_jornada',)
-```
-
-Os três mutantes anteriores fornecidos também morderam, com substituições adaptadas a `ponto/motor_calculo_v2.py:2101`.
-
-- **m59_c2_tipo_reserva** — substituir o default `None` por `escala`. Derruba C2a e A10.
-- **m60_cadastro_sem_identidade** — restaurar `tipo = getattr(vinculo_julgado, 'tipo_escala', None)`.
-- **m60_tipo_sem_vinculo** — substituir a condição `cid is None` por `vinculo is None`.
-
-## Entrega
-
-Base conferida, 12 arquivos alterados, AST e `git diff --check` verdes. Commit reservado ao procedimento autorizado, conforme a proibição expressa do brief. [nao verificado]
-
-Corpo preparado:
-
-```text
-OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
-LEI-AKITA: origem=vinculo_do_dia e cadastro_intervalo_do_dia,
-testemunha=motor e composicao do ResultadoMes,
-RED=c61, juizes novos=0,
-padrao=juiz unico (Single Source of Truth)
-```
-
-**Certificação pendente do Code e do Opus. [nao verificado]**
-
-## 18/12 03:24 · sessao ff313803f631 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
-
-## DESLIGADO-PORTA-DO-CHAMADO — k13
-
-**Decisões 1 e 2 implementadas.** A cura produtiva da k12 foi preservada (`app/chamados/services/disputa_emissao.py:332,1219,1417`).
-
-- O dublê lê `VIA_DESLIGAMENTO` por AST diretamente do modelo real, respeitando Single Source of Truth (`app/chamados/tests/test_cef_c1_sem_banco.py:55,153`).
-- O RED do complemento preserva o chamado legado durante a montagem da fixture, evitando a emissão antecipada pelo cartório. Exige a identidade viva, a terminal e a tentativa de abertura da saída recusada (`app/chamados/tests/test_desligado_porta_do_chamado.py:541,555,566`).
-
-## Verificação local
-
-- CEF C1: **11/11 verdes**, após reproduzir os quatro erros (`app/chamados/tests/test_cef_c1_sem_banco.py:188`).
-- Total dos cinco módulos sem banco executados: **55 testes verdes**. [nao verificado]
-- As 25 labels da obra e o RED integrado permanecem [nao verificado], diante da proibição expressa de banco e Docker.
-
-## Mutantes
-
-O ensaio em memória dos corpos reais devolveu `None` na candidata e `REPASSE_RECUSADO` nas três retiradas independentes (`app/chamados/services/disputa_emissao.py:912,967,1219`).
-
-- `k12_sem_registro_dedup_repasse`
-- `k12_sem_vivas_no_complemento`
-- `k12_sem_vivas_condicao_retorno_filtrado`
-
-Certificação integrada pelo Code [nao verificado].
-
-## Commit proposto [nao verificado]
-
-O brief proíbe executar `git commit`. Mensagem única para o Code: [nao verificado]
-
-```text
-test(chamados): corrigir fixtures da porta do desligado
-
-LEI-AKITA: padrao=Single Source of Truth
-OBRA: DESLIGADO-PORTA-DO-CHAMADO
-```
-
-_4084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4087 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
