@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:31** · publicado em **18/12/2026 13:31** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:33** · publicado em **18/12/2026 13:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:33 · sessao 9272c91db22b · - · - · origem=Ronald (tmux)
+
+A c71 já julga e valora a pausa antes de calcular os períodos. A EC141 deve usar os minutos publicados, incluindo os créditos comprovados em turnos ainda abertos, sem uma segunda dedução de pausa ou novo pareamento. `app/ponto/motor_calculo_v2.py:2952–3069,3105–3149`
+
+- A pausa observa o vínculo julgado e a origem congelada da célula. `app/ponto/motor_calculo_v2.py:2044–2088`
+- Dias acusados pela L-084 preservam as fórmulas anteriores de cada motor. `app/ponto/motor_calculo_v2.py:2118–2170`
+- O ramo semanal fixo do Partido está em `app/ponto/motor_calculo_v2.py:3648–3678`.
+- O banco fixo do Comercial está em `app/ponto/motor_calculo_v2.py:3882–3915`.
+- O DSR é calculado na base e novamente no Comercial. A composição compartilhada precisa fechar a semana uma única vez após classificar a HE. `app/ponto/motor_calculo_v2.py:3150–3240,3916–3963`
+- A decisão de teto semanal ou mensal precisa seguir o ciclo cadastrado. A classe do motor também representa a geometria de ciclos diferentes. `app/ponto/motor_calculo_v2.py:3970–4044,4064–4160`
+
+Os controles de intervalo, os deslocamentos de linhas e os REDs adicionais foram comunicados ao agente principal. O delta Git integral c56–c71 permanece [nao verificado].
 
 ## 18/12 13:31 · sessao d6eb2279dd05 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -789,12 +802,4 @@ Inventários concluídos e enviados ao agente principal.
 
 Leitura exclusivamente estática. Nenhum arquivo criado, editado ou apagado.
 
-## 18/12 12:43 · sessao a84070c0e745 · - · - · origem=Ronald (tmux)
-
-Leitura concluída. Enviei ao coordenador os 32 blocos do wrapper, 14 da suite, 11 do `rc_sem_colher` e 10 da ACORDA, com referências, classificação, cortes mistos e contagens reconciliadas. Incluí os três executáveis auxiliares ligados à ACORDA. [nao verificado]
-
-No x_1, identifiquei 355 registros visíveis de recorte, dos quais 1 AMBIENTE (6 minutos), 7 CÓDIGO, 11 SUPERADA/CANCELADA e 336 INDETERMINADO. Os quatro registros visíveis de mutantes permanecem INDETERMINADOS. As divergências perante os agregados foram explicitadas.
-
-Nenhum arquivo criado, editado ou apagado.
-
-_4226 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4227 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
