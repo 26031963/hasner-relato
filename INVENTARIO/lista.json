@@ -1,6 +1,6 @@
 {
-  "deploy": "2026-12-18 03:20:41.274949 283c6f0a112a6d441e26a8fc9a4d97edcf37963a 0",
-  "hora": "2026-12-18T03:26:01-03:00",
+  "deploy": "2026-12-18 08:38:07.383531 6bf90aa022684a5c4676d18ebda3ec5be3e254ef 0",
+  "hora": "2026-12-18T08:39:42-03:00",
   "casos": [
     {
       "classe": "CMP-01",
@@ -188,7 +188,7 @@
       "classe": "CMP-12",
       "família": "folha_export",
       "frente": "txt",
-      "nascente": "app/folha/export.py:1350",
+      "nascente": "app/folha/export.py:1395",
       "caso em": "app/folha/tests/test_inventario_competencia.py:426",
       "teste": "folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_12_desligado_no_dia_20_vai_para_rescisao_com_informativo",
       "dono": "[nao verificado]",
@@ -201,7 +201,7 @@
       "classe": "CMP-16",
       "família": "competencia",
       "frente": "txt",
-      "nascente": "app/folha/export.py:1387",
+      "nascente": "app/folha/export.py:1432",
       "caso em": "app/folha/tests/test_inventario_competencia.py:472",
       "teste": "folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_dias_retidos_so_incluem_chamados_acusadores_com_lastro",
       "dono": "[nao verificado]",
@@ -734,7 +734,7 @@
       "classe": "ESC-07",
       "família": "escala",
       "frente": "espelho",
-      "nascente": "app/escala/models.py:1391",
+      "nascente": "app/escala/models.py:1399",
       "caso em": "app/ponto/tests/test_inventario_escala.py:309",
       "teste": "ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_07_feriado_na_folga_do_plantao",
       "dono": "[nao verificado]",

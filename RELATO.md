@@ -1,6 +1,6 @@
 PAREI: ! MOTOR-LE-O-TURNO soma do Comercial | espera Ronald -- (18/12 08:3x) O ! das 07:55 resolveu tres dos quatro casos de origem; falta um, que paga HE por outro ponto do motor. CASO-DE-ORIGEM, medido na sombra com a candidata t10 (logs/motor_t10_caso.out; HE sem decisao, antes -> agora): col879 16/10, 747 -> 0 min; col924 21/09, 786 -> 0; col934 16/10, 658 -> 0; col988 16/10, 445 -> 196; col988 29/10 (comp 11), 741 -> 276. Sobram 472 min em 1 pessoa e 2 dias. Causa: quando dois turnos caem no mesmo dia pago, o motor Comercial soma a jornada dos dois e compara com o limite de um dia so (app/ponto/motor_calculo_v2.py:3625 e :3701). O ! dado cita :1748, :1927 e janela_he.py:173, e o escopo do aval e literal (LEI-AKITA 9). (A) ! tambem para esses dois pontos do Comercial: o segundo turno do dia so usa o saldo da jornada, e o resto nasce pendente; custo: uma volta a mais, com impacto medido antes do pouso. (B) pousar sem eles e mandar o col988 a lista do DP: fica contra o corte das 07:55, que proibiu HE crua paga com lista; custo: 472 min pagos sem decisao ate o DP agir. Recomendo (A). Fora da pergunta: o Partido tem a mesma soma, mas nenhum caso medido, e nao entra; a saida desligada volta ao comportamento de hoje, sem ! novo. A obra espera; o resto da fila anda.
-RESPONDIDA por clear_auto (18/12 08:28): PAREI: ! CLEAR | espera Ronald -- (18/12 08:2x) destacados seguem sozinhos: cadeia de pousos PORTA+comboio (logs/UI-SETAS-CLASSE/cadeia_pousos), leis_e1 da INTERVALO, escopo_t10 da MOTOR, logs/avais/CASO-DE-ORIGEM-1812-0825 e a lista dele, proxima_vaga_0822; colher pelo bin/rc_sem_colher.py
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+RESPONDIDA por clear_auto (18/12 08:28): PAREI: ! CLEAR | espera Ronald -- (18/12 08:2x) destacados seguem sozinhos: cadeia de pousos PORTA+comboio (logs/UI-SETAS-CLASSE/cadeia_pousos), leis_e1 da INTERVALO, escopo_t10 da MOTOR, logs/avais/CASO-DE-ORIGEM-1812-0825 e a lista dele, proxima_vaga_0822; colher pelo bin/rc_sem_colher.py
 DESENHO O122-ETAPA-2: lei=juiz unico pergunta=a lista de tipos le o universo do vinculo de hoje pela juiza vinculo_do_dia, sem regra propria de uso? sim app/escala/views.py:85 -- aval O122-POUSA-1812-0805
 DESENHO PORTA-DO-EXPORT-SEM-BECO: lei=juiz unico pergunta=HE sem decisao retem so o colaborador no TXT, nunca a empresa (HE-RETEM-SO-O-COLAB-1712-1445)? sim app/docs/LEIS.md:117 -- aval QUATRO-DA-MANHA-1812-0755
 DESENHO MOTOR-LE-O-TURNO: lei=juiz unico pergunta=a HE de jornada longa nasce pendente pela janela da HE, nunca paga automatica? sim app/ponto/janela_he.py:173 -- aval QUATRO-DA-MANHA-1812-0755
@@ -9969,6 +9969,20 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 08:32 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sonda_chegada/r.rc (08:32 rc=0): 281 dias, 102 colabs, 0 erro; flag True com pausa inteira dentro de turno de ate 4 h = 0 dias (a lacuna 1 nao tem caso); dos 7 dias com HE nova, 3 tem a pausa inteira no par, 2 sairam antes dela e 2 sairam no meio
 - 08:33 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: rastro do proprio motor nos 281 dias (cadastro, janela, desconto que ele usa) -> sombra (rastro_motor)
 - 08:34 colhido UI-SETAS-CLASSE inteira_comboio/r.rc (08:34 rc=0): inteira do comboio UI-SETAS + O122 verde em 7cb0b5466; o pouso sai pela cadeia destacada, depois da PORTA
+- 08:34 colhido INTERVALO-PRE-ASSINALADO-CONTRATO rastro_motor/r.rc (08:34 rc=0): o motor julgou a pausa em 259 dos 281 dias; em 22 a funcao nova nao respondeu por aquele colab e dia, e neles estao col297, col446 e col820, onde a pausa inteira no par virou HE
+- 08:35 colhido O156 sonda_entrada/r.rc (08:34 rc=0): sonda da entrada pronta para rodar na sombra nas quatro competencias
+- 08:35 colhido INTERVALO-PRE-ASSINALADO-CONTRATO rastro_motor2/r.rc (08:35 rc=0): nos 22 dias que faltavam (17 colabs) o par chega ao motor sem dia julgado, o cadastro responde "sem cadastro" e a pausa declarada nao sai da jornada; e a causa das HE novas de col297, col446 e col820 (143 min)
+- 08:35 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: origem do par sem dia, sobra da pausa alcancada em parte e contrato da c63 -> Codex (origem_sem_dia)
+- 08:35 DESPACHO O156: medida da entrada, comps 10 e 11, universo inteiro -> sombra (medida_sombra)
+- 08:37 colhido PORTA-DO-EXPORT-SEM-BECO inteira_e1/r.rc (08:37 rc=0): inteira verde em aa335b2b1, arvore igual; o pouso sai pela cadeia destacada
+- 08:38 colhido PORTA-DO-EXPORT-SEM-BECO pouso_e1/r.rc (08:37 rc=0): NO AR em b488a493a, 35 arquivos, deploy ok; HE sem decisao retem so o colab, nunca a empresa
+- 08:38 colhido UI-SETAS-CLASSE pouso_comboio/r.rc (08:38 rc=0): NO AR em 907fd2ad1 (UI-SETAS) e 6bf90aa02 (O122), 30 arquivos, deploy ok
+- 08:38 colhido UI-SETAS-CLASSE cadeia_pousos/r.rc (08:38 rc=0): PORTA e comboio pousados
+- 08:38 superado UI-SETAS-CLASSE inteira_e1/r.rc (08:38 rc=0): a inteira do comboio certificou a arvore que pousou
+- 08:38 O122-ETAPA-2 NO AR em 6bf90aa02; falta o smoke de clique do Ronald em /escala/tipos/ (filtro de praca, posto e busca, nas duas cascas)
+- 08:38 INTERVALO-PRE-ASSINALADO-CONTRATO segue em voo no Codex (origem_sem_dia)
+- 08:38 O156 segue em voo na sombra (medida_sombra, comps 10 e 11)
+- 08:39 colhido SELOS-LENTOS-CENSO-300 volta_bw10/r.rc (08:38 rc=1, 2684 s): unico vermelho test_rm_com_guarda, selo e suite.sh iguais aos da main; o mutante da arvore viva nao foi exercido porque a viva tinha um ponto de montagem vazio naquela hora; agora nenhum dos seis esta vazio, repito so esse selo
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12695,6 +12709,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 08:35:01 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8c898c46db (1051 car., na trilha privada)
 
 **18/12 08:34:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:01b3ba428c (1524 car., na trilha privada)
 
