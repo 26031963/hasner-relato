@@ -9873,6 +9873,9 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 05:26 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw6 rodando)
 - 05:32 colhido MOTOR-LE-O-TURNO inteira_t9/r.rc (05:31 rc=0): Ran 20469 OK em fa78170c0, mutantes todos mortos, verif_t9 verde fila 5; DESPACHO MOTOR-LE-O-TURNO: diff_t9 (roteiro do DIFF de impacto comp 10 e 11 por rubrica, na sombra) -> Codex; depois opus final
 - 05:32 colhido O122-ETAPA-2 recorte_c13/r.rc (05:32 rc=0 red_mordeu=1): 4 FAIL sem a cura; superado O122-ETAPA-2 verif_c13/r.rc (05:32 rc=3): volta caiu por app/staticfiles vazio na copia (porta de montagem), nao por teste; collectstatic feito, verif e inteira c13 relancados (rc antigos em recorte_c13/rc_staticfiles_vazio)
+- 05:36 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw6 rodando)
+- 05:37 colhido MOTOR-LE-O-TURNO diff_t9/r.rc (05:36 rc=0, Codex, rc movido a diff_t9/codex.rc): roteiro do DIFF de impacto (antes 21d230c64, obra fa78170c0, comps 10 e 11, todas as empresas, 9 rubricas por pk/dia) lido e lancado na sombra (transacao so leitura)
+- 05:37 colhido MOTOR-LE-O-TURNO diff_t9/r.rc (05:37 rc=em_curso): marcador de inicio do lancador do DIFF, nao e resultado; o resultado reescreve o mesmo arquivo
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.

@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 05:21** · publicado em **18/12/2026 05:21** (UTC-3)
+> Ultima resposta processada: **18/12/2026 05:36** · publicado em **18/12/2026 05:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 05:36 · sessao e0dddfaa629b · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 18/12 05:34 · sessao 153e75cad089 · - · - · origem=Ronald (tmux)
+
+- Frota e janelas oficiais em `app/ponto/services/fechamento.py:505–566,722–727,834–845` e `app/ponto/janelas.py:9–33,48–69`. Somente competências 10 e 11. Guarda 09 em `app/ponto/services/fechamento.py:39–55`.
+- Capturar os objetos produzidos pela função real `lavrar`, chamada pelo fechamento em modo `somente_leitura=True, lavrar_dias_pagos=True`. Interceptar exclusivamente `delete` e `bulk_create` dentro dessa função, mantendo transação SQL read-only. `app/ponto/services/fechamento.py:1356–1361,1417–1462` e `app/ponto/services/dia_pago.py:368–396`.
+- Comparar união das chaves por colaborador e dia, preservando presença da linha e incluindo dias lavrados com valores zero. `app/ponto/services/dia_pago.py:310–325,947–970`.
+- Unidades e rubricas oficiais em `app/ponto/models.py:331–343`. Furo e falta são conceitos distintos. `app/ponto/models.py:355–369`.
+- Launcher por `git worktree add --detach`, criando diretórios de montagem conforme `bin/sombra.sh:179–191`. Trava em `bin/sombra_trava.sh:15–38`, cobertura em `app/core/sombra_cobertura.py:32–49`, settings em `app/config/settings/sombra.py:29,47–60`.
+
+Compatibilidade e execução contra o hash anterior [nao verificado].
+
+## 18/12 05:33 · sessao fe9a53cd6435 · - · - · origem=Ronald (tmux)
+
+A lavratura real pode ser executada em memória interceptando exclusivamente `DiaPago.objects.filter(...).delete()` e `bulk_create(novas)`, seus dois pontos de escrita. O fechamento deve rodar com `somente_leitura=True`, `lavrar_dias_pagos=True` e `propagar_falha=True`. `app/ponto/services/dia_pago.py:368-396`, `app/ponto/services/fechamento.py:1417-1462,1525-1535`.
+
+As nove rubricas são campos de `DiaPago` em horas, convertidos em minutos multiplicando por 60. `app/ponto/models.py:331-342`.
+
+| Rubrica | Campo |
+|---|---|
+| Normais | `horas_trabalhadas` |
+| HE50 | `horas_extras_50` |
+| HE100 | `horas_extras_100` |
+| Noturno | `horas_noturnas` |
+| Intra | `horas_intra_indenizada` |
+| Atraso | `horas_atraso` |
+| Saída antecipada | `horas_saida_antecipada` |
+| Falta | `horas_falta` |
+| Folga trabalhada | `horas_folga_trabalhada` |
+
+HE50 e HE100 já incluem seus subconjuntos noturnos e de feriado. `app/ponto/services/dia_pago.py:947-974`. A rubrica normais representa o campo canônico trabalhadas, que pode incluir minutos classificados como HE. `app/ponto/motor_calculo_v2.py:236-239`.
+
+Execução na sombra e compatibilidade da árvore anterior [nao verificado].
+
+## 18/12 05:33 · sessao 5d0d4f80e657 · - · - · origem=Ronald (tmux)
+
+A função canônica é `recalcular_fechamento_mes`, chamada com `somente_leitura=True`, `lavrar_dias_pagos=True`, `retornar_objeto=True` e `propagar_falha=True`. Ela entrega os resultados reais do motor à função `dia_pago.lavrar`. `app/ponto/services/fechamento.py:627-651,1417-1462`
+
+Para preservar a derivação integral em memória, intercepte exclusivamente `DiaPago.objects.filter().delete()` e `DiaPago.objects.bulk_create()` durante a chamada original de `lavrar`. Capture as instâncias de versão `motor`, tipo `dia`. Há precedente desse mecanismo de interceptação nos testes. `app/ponto/services/dia_pago.py:363-396`, `app/ponto/tests/test_ramo2_heranca_vao.py:210-211`
+
+As nove rubricas correspondem aos campos `horas_trabalhadas`, `horas_extras_50`, `horas_extras_100`, `horas_noturnas`, `horas_intra_indenizada`, `horas_atraso`, `horas_saida_antecipada`, `horas_falta` e `horas_folga_trabalhada`, multiplicados por 60. As variantes noturnas e de feriado de HE são subconjuntos dos totais. `app/ponto/models.py:330-342`, `app/ponto/services/dia_pago.py:947-961`
+
+Confirme o universo oficial de outubro e novembro, uma captura motor por colaborador e a união das datas com indicador de presença da linha. `app/ponto/services/fechamento.py:548-566`, `app/ponto/services/dia_pago.py:947-959`
+
+Compatibilidade da API no hash anterior e execução na sombra [nao verificado].
 
 ## 18/12 05:21 · sessao 6662e1d41a3a · O122-ETAPA-2 · construtor · origem=Code
 
@@ -1996,151 +2044,4 @@ A cópia contém os sítios examinados, mas `git rev-parse HEAD` devolveu ausên
 
 **Invariante (b) ainda impede o aval final**, pelo resto do B1 em `app/ponto/motor_calculo_v2.py:2784`.
 
-## 18/12 04:08 · sessao 2823a07f3a26 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-Cura implementada e relato entregue em [app/r.md](/home/ronald/wt-codex-selos-lentos-censo-300-035724/app/r.md), com a causa, as sondas e o mutante M1.
-
-- Montagem corrigida em `bin/suite_impacto_host.sh:265-295`.
-- Caso RED acrescentado em `bin/tests/test_suite_impacto_host_mundo.sh:340-405`.
-- Testes preexistentes com dublês passaram (`test_suite_impacto_host_mundo.sh:330`). [nao verificado]
-
-**Pendência:** o ambiente bloqueou os namespaces do bwrap. RED, verde e mutante reais estão [nao verificado]. [nao verificado]
-
-A separação em commits cabe ao Code, conforme a proibição de executar `git commit` nesta obra. [nao verificado]
-
-## 18/12 04:05 · sessao 0315b7d2e766 · MOTOR-LE-O-TURNO · verificador · origem=Code
-
-RESUMO: verde | fila 5 | proximo: conferir os blocos t7_a/t7_d e rodar a bateria final de mutantes | onde: app/ponto/turnos.py:1276
-
-## 1. Cura conforme o laço
-
-**Os quatro pontos da seção 2 de x_1 foram cumpridos.**
-
-| Exigência | Verificação na t9 |
-|---|---|
-| O68b consulta a ocupação original | `app/ponto/turnos.py:1075` |
-| O95 consulta a ocupação original | `app/ponto/turnos.py:1163` |
-| Retirada de `turnos_atuais`, exclusão apenas do próprio turno | `app/ponto/turnos.py:1237,1276-1278` |
-| Publicação após O95 e carimbo pelo dia definitivo | `app/ponto/turnos.py:1477-1484,177-189` |
-
-A clausura `_vespera` conserva a lista original durante ambas as chamadas. O68b trabalha sobre uma cópia, substituindo e removendo elementos exclusivamente em `out`. Os turnos abertos sobreviventes conservam sua identidade para a exclusão feita pelo O95. `app/ponto/turnos.py:1040,1083-1085,1149-1168,1477-1480`
-
-Nenhuma consulta de ocupação da véspera à lista modificada sobreviveu nos dois pós-passes. `app/ponto/turnos.py:1075,1163,1276-1278`
-
-## 2. REDs e controles
-
-Os quatro selos conferem integralmente o segundo par, seu dia, `cross_meianoite`, teto, carimbo e leitura do C9.
-
-| Figura | Dia t9 | Cross | Teto | C9 (excesso) | Selo |
-|---|---|---|---:|---:|---|
-| O95 libera véspera | D+1 | False | 270 | +60 min | `app/ponto/tests/test_teto_vira_aviso.py:121-148` |
-| A — O68b libera véspera | D+1 | False | 285 | +15 min | `app/ponto/tests/test_teto_vira_aviso.py:150-177` |
-| B — O95 ocupa véspera | D | True | 732 | Ausente | `app/ponto/tests/test_teto_vira_aviso.py:179-205` |
-| O68b → O95 | D+1 | False | 285 | +15 min | `app/ponto/tests/test_teto_vira_aviso.py:207-236` |
-
-Na figura B, o primeiro par conserva seu próprio C9 de 48 minutos. O selo exige exatamente esse aviso e a ausência do aviso do segundo par. `app/ponto/tests/test_teto_vira_aviso.py:198-205`
-
-**Mordem na t8.** O dado x_9 registra quatro falhas no RED sem a cura e `rc=0` para os 343 testes da candidata. As quatro falhas coincidem com os quatro selos. Execução e identidade Git da base certificadas independentemente [nao verificado]. [nao verificado]
-
-### Controles preservados
-
-| Controle | Selo |
-|---|---|
-| Ocupação por outro turno aberto | `app/ponto/tests/test_teto_vira_aviso.py:263-271` |
-| Ocupação por turno já encerrado | `app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:149-158` |
-| Envelope absoluto de 26 h, inclusive a fronteira | `app/ponto/tests/test_teto_vira_aviso.py:51-98` |
-| Envelope inclusivo da véspera | `app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:65-75` |
-| Limite subsidiário sem DNA definitivo | `app/ponto/tests/test_teto_vira_aviso.py:273-308` |
-| O95 individual, 11h/13h → D+1, 09h30 → D | `app/ponto/tests/test_teto_vira_aviso.py:100-118` |
-| O68b individual, mesma expectativa | `app/ponto/tests/test_teto_vira_aviso.py:238-261` |
-
-Nos dois controles individuais, 11h e 13h conservam C9 com teto de 360 minutos. Às 09h30, conservam D e ausência de C9. `app/ponto/tests/test_teto_vira_aviso.py:116-118,258-261`
-
-O GREEN desses controles é sustentado pela execução relatada em x_3 e x_9. Execução independente [nao verificado].
-
-## 3. Mutantes
-
-### Quatro novos — mordem por inspeção
-
-| Mutante | Asserções que o matam |
-|---|---|
-| `t9_consulta_out_o68b` | Figura A, `app/ponto/tests/test_teto_vira_aviso.py:170` |
-| `t9_consulta_out_o95` | Liberação, ocupação e caso misto, `app/ponto/tests/test_teto_vira_aviso.py:141,199,229` |
-| `t9_consulta_lista_modificada` | Os quatro casos, `app/ponto/tests/test_teto_vira_aviso.py:141,170,199,229` |
-| `t9_publicacao_precoce_o68b` | Caso misto, `app/ponto/tests/test_teto_vira_aviso.py:229` |
-
-O quarto mutante sela especificamente a ordem de publicação, mesmo mantendo a consulta pela clausura. `app/ponto/turnos.py:1477-1480`
-
-Morte efetiva dos quatro na bateria [nao verificado].
-
-### Nove de x_5
-
-O anexo fornece somente os nomes dos patches. A correspondência abaixo é comportamental, inferida dos nomes e dos selos atuais. Equivalência exata dos patches [nao verificado].
-
-| Mutante antigo | Destino |
-|---|---|
-| `t2_m03_teto_di_rio_volta_a_cortar_no_.patch` | Corte pelo teto diário coberto pela igualdade/+1 min e pausa deslocada. `app/ponto/tests/test_teto_vira_aviso.py:310-316,349-360` |
-| `t4_m4_fecho_o95_acima_das_26_h.patch` | Coberto pelo O95 de 26h01. `app/ponto/tests/test_teto_vira_aviso.py:84-98` |
-| `t4_m6_teto_di_rio_volta_a_cortar.patch` | Corte diário no O95 e O68b coberto. `app/ponto/tests/test_teto_vira_aviso.py:373-382`, `app/ponto/tests/test_saida_pela_posicao_entre_turnos.py:249-257` |
-| `t5-comercial-corte-do-teto.patch` | Coberto pelo comercial com DNA noturno nas três portas. `app/ponto/tests/test_teto_vira_aviso.py:482-528,536-540` |
-| `t5-o95-26h-exclusivas.patch` | Coberto pelo fecho às 26h exatas. `app/ponto/tests/test_teto_vira_aviso.py:84-98` |
-| `t5-o95-sem-26h.patch` | Coberto pela recusa às 26h01. `app/ponto/tests/test_teto_vira_aviso.py:84-98` |
-| `t7_a.patch` | Comportamento e bloco para eventual rebase [nao verificado]. |
-| `t7_d.patch` | Comportamento e bloco para eventual rebase [nao verificado]. |
-| `t8_vespera_nao_liberada_o95.patch` | **Retirar.** A conservação da ocupação original passou a ser o comportamento exigido. `app/ponto/turnos.py:1163,1276-1278` |
-
-Para `t7_a` e `t7_d`, faltam os diffs originais para decidir pela retirada, substituição ou rebase nomeado [nao verificado].
-
-## 4. Regressão e leitores
-
-**Nenhuma regressão identificada no caminho sem O68b/O95.** O delta conserva o fechamento do laço, `_mk`, o juiz do dia, a fórmula do teto e o carimbo final. Os turnos já fechados são descartados pelas guardas dos pós-passes. `app/ponto/turnos.py:73-89,172-189,312-324,1043-1046,1150-1152,1468-1484`
-
-Leitores identificados:
-
-- `_data_do_turno` tem como chamador de produção `_mk`. `app/ponto/turnos.py:318`.
-- Pareamento para motor, histórico do colaborador e turno aberto. `app/ponto/turnos.py:1520,1934,2286`, `app/ponto/motor_calculo_v2.py:551,985`.
-- Adaptador de períodos e anomalias. `app/ponto/adaptador_motor.py:36-76`.
-- C9, cadastro × realidade e espelho. `app/ponto/services/teto_na_lista.py:56-74`, `app/escala/services/cadastro_realidade.py:427-435`, `app/ponto/services/espelho.py:630`.
-- Outros chamadores diretos incluem triagem, lastro, piso de intervalo, diagnóstico de escala, fila por causa, semana do posto e meio período. `app/ponto/services/triagem_batida.py:178`, `app/ponto/services/lastro.py:317`, `app/ponto/services/piso_intervalo.py:48`, `app/ponto/services/diagnostico_escala.py:144`, `app/chamados/services/fila_por_causa.py:197`, `app/escala/services/semana_do_posto.py:120`, `app/escala/services/meio_periodo.py:168`.
-
-## Fila mantida (5)
-
-As três primeiras pendências vêm de x_2. Sua resolução nesta volta [nao verificado].
-
-1. HE crua. `app/ponto/motor_calculo_v2.py:1748,1877,1927`
-2. Substituição de períodos pela ata. `app/ponto/motor_calculo_v2.py:678,736`
-3. Comentários antigos. `app/config/crons.py:556-558`, `app/ponto/turnos.py:219-222`
-4. Certificação dos mutantes, incluindo identificação dos dois patches t7.
-5. Lista ao DP das cascatas, incluindo ambas as direções e fronteira de competência. `app/ponto/services/teto_na_lista.py:56-74`
-
-A incidência na frota, colaboradores afetados, rubricas, impacto financeiro e atendimento ao limite do laço permanecem [nao verificado].
-
-**Conclusão:** cura t9 aprovada por inspeção. A cópia não contém metadados Git acessíveis, portanto a identidade do SHA solicitado permanece [nao verificado]. Nenhum arquivo alterado e nenhuma bateria de mutantes executada.
-
-## 18/12 04:01 · sessao fd90ba8ac994 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
-
-Entregue [app/r.md](r.md).
-
-**Causa reproduzida em memória.** O teste de fuso recarrega o módulo do PDF, recriando a classe `Marcacoes`. O leitor do teste conservava a referência antiga e devolvia `[]` (`core/tests/test_contract_fuso_uma_fonte.py:88`, `:94`).
-
-Corrigi a referência à classe e preservei as asserções nas três origens, com e sem recarga (`ponto/tests/test_retratada_um_jeito.py:112`, `:238-249`).
-
-O mutante `marcacoes_classe_capturada_no_import` morreu por `AssertionError` nas três origens na sonda em memória. O diff está no relatório.
-
-Suite Django integral [nao verificado], conforme a restrição de acesso ao banco. [nao verificado]
-
-## 18/12 03:54 · sessao 1ebdf86d2424 · O122-ETAPA-2 · construtor · origem=Code
-
-**c12 entregue** em [app/r.md](/home/ronald/wt-codex-o122-etapa-2-035247/app/r.md).
-
-- Removido `para_busca` da assinatura e do chamado do wizard (`app/core/templatetags/hasner_filters.py:239`, `app/templates/escala/_wizard_preview.html:12`).
-- Atualizada a impressão da pendência, preservando a classe C e seu motivo (`app/core/juizes.py:1025-1026`).
-
-**Mutantes propostos**
-
-- Restaurar `*, para_busca=False` na assinatura (`app/core/templatetags/hasner_filters.py:239`).
-- Restaurar a impressão antiga no registro (`app/core/juizes.py:1025`).
-
-Conferência pontual concluída (`app/r.md:16`). Suíte, mutantes e certificação [nao verificado]. Regeneração dos diagramas a cargo do Code (`app/r.md:18`).
-
-_4088 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4092 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
