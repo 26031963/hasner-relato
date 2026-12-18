@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 08:01** · publicado em **18/12/2026 08:02** (UTC-3)
+> Ultima resposta processada: **18/12/2026 08:19** · publicado em **18/12/2026 08:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 08:19 · sessao 3ef99ca23570 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+**PAREI: ! MOTOR-LE-O-TURNO — t10**
+
+A candidata está parcial. Dois bloqueios exigem ampliação do aval:
+
+- **B:** HE paga zerada, mas o leitor descarta a pendência de 120 minutos com a janela de saída desligada (`app/ponto/janela_he.py:375`).
+- **D:** a classificação mensal do Comercial ainda gera 120 min de HE50 e 360 min de HE100 na linha herdada (`app/ponto/motor_calculo_v2.py:3636`, `:3712`).
+
+A herança de seis horas foi preservada (`app/ponto/motor_calculo_v2.py:2702`).
+
+### Resultado diagnóstico
+
+| Execução | Resultado |
+|---|---|
+| BASE | 10 falhas por asserção, controles E/F verdes |
+| Candidata | 9 testes verdes, 2 vermelhos | [nao verificado]
+| Mutantes | 16 falhas por asserção |
+| Selos vizinhos | Bloqueados pela ausência de Django |
+
+Evidências e diffs nomeados em [r.md](/home/ronald/wt-codex-motor-le-o-turno-080141/app/r.md:47).
+
+Os mutantes restauram o pagamento automático pela L-084, as pontas cruas, o corte do trabalhado, a ausência do aviso, a base crua após a meia-noite, a autorização de D+1 sobre D e a alteração indevida do feriado. Também exercitam a propagação do dia remunerado, a pendência e a vigência. [Lista completa](/home/ronald/wt-codex-motor-le-o-turno-080141/app/r.md:121).
+
+A proibição de `git commit` foi respeitada. Os hashes dos arquivos e a linha LEI-AKITA estão registrados em [r.md](/home/ronald/wt-codex-motor-le-o-turno-080141/app/r.md:26). [nao verificado]
+
+**Certificação pelo Code e impacto em produção:** [nao verificado].
 
 ## 18/12 08:01 · sessao 17a838f9bc1c · FOLHA-ESTRATIFICA-1712-1845 · leitura · origem=Code
 
@@ -1297,8 +1325,4 @@ Sintaxe, `diff --check` e sondas sintéticas passaram (`app/r.md:22-24`).
 
 Suite integral, RED e mutantes reais **[nao verificado]**, conforme os limites do construtor (`app/r.md:25`). Sem commit.
 
-## 18/12 05:36 · sessao e0dddfaa629b · MOTOR-LE-O-TURNO · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_4111 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4112 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
