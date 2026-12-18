@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:47** · publicado em **18/12/2026 20:48** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:52** · publicado em **18/12/2026 20:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:52 · sessao 66189e05f82f · - · - · origem=Ronald (tmux)
+
+- **Leitura da decisão:** use `gestao_he.estado_por_dia` e `estado_do_dia`. Ausência de decisão vigente resulta em `sem_decisao`, inclusive após revogação. Uma recusa vigente é decisão. (`app/ponto/services/gestao_he.py:69-106`, `app/ponto/models.py:1315-1342`)
+- **Minutos de HE:** leia `minutos_extra_50` e `minutos_extra_100` dos períodos resultantes. Exclua `minutos_extra_100_feriado` da HE ordinária e contabilize a dobra separadamente. (`app/ponto/services/dia_pago.py:197-210,261-266`, `app/ponto/tests/test_teto_vira_aviso.py:588-595`)
+- **Atribuição ao aviso:** o motor redistribui a HE diária ao último período, inclusive a HE semanal ao último período da última jornada da semana. Em dias mistos, registre os minutos carimbados no período e o total do dia, indicando atribuição causal indeterminada. (`app/ponto/motor_calculo_v2.py:3211-3252,3378-3475,3602-3633,3695-3713`)
+- **Controle B3:** dia 15/10/2026, E17:30 e S06:30 no dia seguinte, escala 21:30–05:42, intervalo 01:00–02:00, previsto 432 minutos, janela desligada e nenhuma decisão vigente. O contraexemplo esperado é 288 minutos de HE ordinária. (`app/ponto/tests/test_teto_vira_aviso.py:336-401,562-567,643-654`) Execução [nao verificado].
+- **Origem alternativa:** a parametrização da empresa pode explicar janela desligada, sem vigência ou saída desativada. (`app/colaboradores/models.py:54-61,101-121`, `app/ponto/management/commands/aplicar_janela_he_total.py:93-120`). A L-084, contudo, afasta a janela mesmo quando ativa, antes da leitura das decisões, e o excedente continua sendo calculado. (`app/ponto/motor_calculo_v2.py:1743-1758,1792-1837,3150-3169`). A cura universal precisa alcançar o cálculo financeiro preservando a L-084 e as dobras. A configuração efetiva da frota está [nao verificado].
+- **Autorização adicional:** a extra declarada pela escala também autoriza minutos sem uma `DecisaoHE`, devendo ser identificada no censo. (`app/escala/models.py:1357-1385`, `app/ponto/services/espelho.py:729-746`)
+
+## 18/12 20:52 · sessao e49fdf4640b1 · - · - · origem=Ronald (tmux)
+
+- A herança pode ser observada diretamente por `sys.settrace`, limitado a `MotorBase.calcular_mes.__code__`, na execução da linha `2691`. Os locais `_prev_par`, `_par`, `data_jornada` e `_prev_dj` identificam o predecessor, o sucessor e a mudança efetivamente decidida. `app/ponto/motor_calculo_v2.py:2661-2694`
+- O resultado fornece a data em `resultado.dia_da_jornada[id(p)]` e os minutos em `p.minutos_trabalhados`. Devem ser lidos `periodos` e `periodos_ft`. As pontas `entrada` e `saida` preservam os instantes crus. `app/ponto/motor_calculo_v2.py:208-255,2744,2776-2778,3011`
+- O controle B2 deve recuperar 180 minutos transferidos para D. O controle B3 deve recuperar HE50 de 120 minutos e HE100 de 168 minutos, com janela desligada e ausência de decisão. Os insumos das fixtures e a montagem em memória foram encaminhados ao agente principal. `app/ponto/tests/test_teto_vira_aviso.py:471-514,643-654` e `app/ponto/tests/test_ramo2b_c2l_red_motor.py:14-46`
+- Execução dos controles e quantidade na frota [nao verificado]. Nenhum arquivo foi alterado.
+
+## 18/12 20:51 · sessao e0585a53d44a · - · - · origem=Ronald (tmux)
+
+- A separação aberta/exportada deve usar `empresas_exportadas_no_escopo`, que consulta o TXT vigente por empresa e competência. (`app/ponto/services/fechamento.py:1867-1911`, `app/folha/export.py:668-708`)
+- A chamada `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True, propagar_falha=True, retornar_objeto=True)` permite calcular inclusive as competências exportadas guardadas. (`app/ponto/services/fechamento.py:746-811`, `1166-1184`, `1383-1389`)
+- Interceptar o retorno real de `apurar_por_fatia` preserva os períodos, o mapa dos dias financeiros e a cobertura das fatias. (`app/ponto/services/fechamento.py:85-98`, `330-333`, `419-443`, `997-1003`)
+- Interceptar também o retorno real de `particionar_ft` permite obter os mesmos quatro grupos empregados pela lavratura financeira. (`app/ponto/services/fechamento.py:1221-1246`, `1464-1479`, `app/ponto/calculador/regras.py:379-456`)
+- A classificação dos dias pode usar diretamente `dia_pago._dia_de`, exigindo identidade presente no mapa. As HE50/100 ordinárias vêm dos períodos normais. (`app/ponto/services/dia_pago.py:109-130`, `197-210`)
+- As exceções das duas guardas internas da grade exigem observação adicional, pois são absorvidas mesmo com `propagar_falha=True`. (`app/ponto/services/fechamento.py:1354-1368`, `1571-1580`)
+- A vigência de decisões HE pertence à consulta `DecisaoHE.objects.vigentes()`. (`app/ponto/models.py:1301-1320`)
+
+Identidade Git da cópia e execução na sombra [nao verificado].
 
 ## 18/12 20:47 · sessao f0337a98ae8f · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -1140,119 +1168,4 @@ O resultado deve demonstrar, por colaborador, competência e dia, a diferença d
 
 Leitura realizada sem criar, editar ou apagar arquivos.
 
-## 18/12 20:33 · sessao 688af740fd6c · - · - · origem=Ronald (tmux)
-
-**B3. O pareamento defeituoso antecede a fatia, mas existe uma regressão diagnóstica possível introduzida pela troca.** `app/ponto/management/commands/reconciliar_fantasmas.py:82-108`, `app/escala/utils.py:174-205`, x_2 fornecido.
-
-- O pareador local já recebia os marcos fixos de `d0`. O juiz histórico recebe também o mapa por dia, papéis da ata e segmentos por vínculo. No contraexemplo do x_1, a jornada indevidamente atribuída à segunda-feira já desapareceria da consulta de terça-feira antes da fatia, pela seleção `t.data_turno == d0`. `app/ponto/management/commands/reconciliar_fantasmas.py:82-110`, `app/ponto/turnos.py:1898-1961`.
-
-- Há outro contraexemplo deduzido pelo código. Considere segunda 23h–07h com intervalo 03h–04h, terça 13h–22h com intervalo 17h–18h e quarta 04h–10h30 com intervalo 07h–08h. Batidas E23 segunda/S07 terça e E00h50 quarta/S10h30 quarta. O pareador fixo da segunda atribui o segundo par à terça, pois sua saída cabe no envelope até 11h. O histórico atribui à quarta porque terça não cruza a meia-noite. `app/ponto/turnos.py:73-89,223-238,293-316,1283-1290`.
-
-- Antes da troca, a segunda entrada era abertura pelos marcos da quarta (distâncias de 190 e 430 minutos). Depois, pelos marcos da terça erroneamente atribuída, deixa de ser abertura (710 e 410 minutos). O diagnóstico passa de completo para incompleto, incorporando S10h30 à jornada de segunda, 210 minutos além do fim previsto. `app/escala/utils.py:185-205`, `app/ponto/management/commands/reconciliar_fantasmas.py:98-132`. Execução independente e ocorrência em produção [nao verificado].
-
-- O efeito é diagnóstico. Núcleo e premissa decidem a reconciliação, independentemente da completude. O cron chama `--alarme` a cada 15 minutos. No `--apply`, o texto diagnóstico pode integrar a ocorrência persistida e a trilha de auditoria. `app/ponto/management/commands/reconciliar_fantasmas.py:186-195,228-253,261-305,312-317`, `app/config/crons.py:427`, `app/chamados/reconciliador.py:599-606,653-670`.
-
-**Parecer pelo PRINCÍPIO 7b:** a deficiência preexistente isolada é candidata à fila. A possibilidade de regressão diagnóstica nova impede liberar B3 sem conferir o contraexemplo. A regra bloqueia regressão criada, entrega obrigatória descumprida e dúvida, exigindo reprodução pela porta de produção ou dado real para a prova da LEI-AKITA 6. `CLAUDE.md:162-170`. O contrato da obra também exige migrar juízo paralelo ao dia do juiz do par. `app/docs/BACKLOG.md:1925`.
-
-## 18/12 20:32 · sessao d00ca42ad6a6 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: corrigir reemissao c2 e preparar fixture E6 antes do POST | onde: app/chamados/reconciliador.py:1025
-
-## 1. As duas falhas
-
-O controle de `03088e092` registra 74 testes e duas falhas. Ambos passaram pela conferência da resposta do POST e pelo vínculo bilateral da justificativa pendente com a cobrança vencedora. (`x_1_controle.txt`, `app/ponto/tests/test_envio_justificativa_unico.py:137–143`)
-
-### E6 — Fixture incompleta
-
-- **Esperado:** a linha inteira da cobrança perdedora permanecesse idêntica ao retrato anterior ao POST.
-- **Obtido:** o contexto ganhou `_marco_por: lampada_da_celula`. O restante do diff foi truncado. (`x_1_controle.txt`, `app/ponto/tests/test_envio_justificativa_unico.py:142`)
-
-O escritor responsável é `_espelhar_marcos`, que atualiza os marcos faltantes conforme a ata da célula. (`app/ponto/management/commands/detectar_ausencias.py:548–573`)
-
-**Caminho da gravação:**
-
-1. POST web → `app/ponto/urls.py:37` → `app/ponto/views.py:1575–1642`.
-2. Seleção da entrada, eleição da cobrança e criação da justificativa → `app/ponto/services/justificativa.py:76–90,163–174`.
-3. Signal da justificativa acorda o cartório → `app/ponto/signals.py:197–204,97–114`.
-4. Cartório espelha os marcos na cobrança viva → `app/ponto/services/cartorio.py:2132–2168`.
-5. `_espelhar_marcos` → `renovar_contexto` → `save` → `app/chamados/services/contexto.py:82–104`.
-
-**Prova da causa:** a fixture insere batidas e cobranças por `bulk_create`, sem os signals. A cobrança perdedora nasce sem `marcos_faltantes`, e seu estado é fotografado antes da primeira lavra completa. O POST provoca a atualização legítima desse contexto. (`app/ponto/tests/test_envio_justificativa_unico.py:48–59,208–216`; `app/ponto/signals.py:90–95`)
-
-### E7 — Defeito estrutural no reemissor
-
-- **Esperado:** duas cobranças vinculadas à célula do dia.
-- **Obtido:** três. A igualdade integral da perdedora passou na asserção anterior. (`x_1_controle.txt`, `app/ponto/tests/test_envio_justificativa_unico.py:142–143`)
-
-O caminho comum chega ao cartório pelo mesmo signal do E6. A partir daí:
-
-1. O cartório aciona a fábrica de perguntas → `app/ponto/services/cartorio.py:1159–1171`.
-2. A fábrica produz a pergunta → `app/chamados/services/fabrica_da_celula.py:180–221`.
-3. Dois candidatos válidos deixam a pergunta sem destino → `app/chamados/services/disputa_emissao.py:241–248`.
-4. A pergunta órfã aciona `reatar_pergunta_orfa`, que chega à reemissão c2 → `app/chamados/services/disputa_emissao.py:490–495`; `app/chamados/reconciliador.py:1913–1915,1968–1979`.
-5. O c2 procura exclusivamente `batida_ausente` e chama `ChamadoColaborador.abrir` → `app/chamados/reconciliador.py:1025–1038,1100–1112`.
-6. A porta vincula a célula e grava o chamado → `app/chamados/models.py:1051–1068`.
-
-**Prova do defeito no código:** a reemissão foi destinada à pergunta cujo dia carece de chamado. Sua consulta ignora as duas cobranças vivas `turno_aberto` do E7. A ambiguidade de destino torna-se oportunidade de emissão adicional. (`app/chamados/reconciliador.py:951–956,1025–1038`; `app/ponto/tests/test_envio_justificativa_unico.py:226–234`)
-
-O controle registra avisos S160 compatíveis com esse percurso. A identificação individual da terceira linha como `batida_ausente` e a execução exata do ramo c2 estão **[nao verificado]**.
-
-## 2. Esses estados existem em produção?
-
-| Caso | Evidência disponível |
-|---|---|
-| E6 | O código documenta ocorrências históricas de cobranças sem marcos nomeados e ainda admite contexto sem marcos quando sua obtenção falha. (`app/chamados/reconciliador.py:865–903`) |
-| E7 | A emissão produtiva tenta criar o fio em regime best-effort. O juiz também reconhece entradas distintas no mesmo dia como fatos distintos. (`app/ponto/management/commands/processar_alertas_turno.py:374–389`; `app/chamados/juizes.py:2533–2543`) |
-
-A ocorrência atual em produção do estado integral de qualquer das fixtures está **[nao verificado]**. Os anexos apresentados contêm resultados de bancos de teste. [nao verificado]
-
-## 3. O que mudou com o ajudante de escala
-
-| Execução | E6 | E7 |
-|---|---|---|
-| Diagnóstico anterior, x2 | 0 pendentes, esperava 1 | 0 pendentes, esperava 1 |
-| `03088e092`, x1 | Falha na integridade da perdedora | Falha na contagem de chamados |
-
-Referência das asserções atuais em `app/ponto/tests/test_envio_justificativa_unico.py:88–101,137–143`.
-
-O ajudante atual cria vínculo de escala e gera células pela porta existente. E6 usa jornada 19–07 e E7 usa 06–15. (`app/ponto/tests/test_envio_justificativa_unico.py:111–128,209,220`)
-
-O mecanismo que explica a diferença é a grade. Sem vínculo, classifica o dia como folga. O cartório pode encerrar as cobranças e rejeitar automaticamente a justificativa. Com vínculo real, o dia adquire os marcos previstos e permite conservar a pendência. (`app/escala/utils.py:1746–1753,1923–1956`; `app/chamados/juizes.py:507–521`; `app/ponto/services/cartorio.py:1713–1714,1843–1859`; `app/ponto/services/justificativa.py:474–487,570`)
-
-**Houve mudança no ponto da falha, com ambos os testes ainda vermelhos.** A comparação direta com `cc1980ceb` está **[nao verificado]**, pois a cópia não disponibiliza histórico Git e o diagnóstico x2 não identifica seu SHA.
-
-## 4. Menor cura na origem
-
-**E7 primeiro.** Em `app/chamados/reconciliador.py:1025–1038`, proteger o nascimento de uma cobrança c2 consultando o C8 sobre o universo canônico de cobranças do dia. Preservar a costura legítima da cobrança existente e a recusa de destino ambíguo. (`app/chamados/juizes.py:2505–2522`; `app/chamados/services/disputa_emissao.py:170–178`)
-
-**E6 depois.** Em `app/ponto/tests/test_envio_justificativa_unico.py:214–215`, preparar a fixture pelo cartório antes de fotografar a perdedora. Conferir como pré-condição os dois chamados vivos e a eleição da cobrança mais nova. A cura anterior do c2 protege também contra uma possível terceira cobrança durante essa preparação. (`app/ponto/services/cartorio.py:2152–2168`; `app/chamados/reconciliador.py:1025–1038`)
-
-**Leis aplicáveis**
-
-- **L-001** — cura na origem. `app/docs/LEIS.md:59`; `CLAUDE.md:11–12`.
-- **L-061** — autoridade da lâmpada. `app/docs/LEIS.md:97`; `app/docs/CORTES.md:429`.
-- **L-099** — coerência estrutural diante dos dados existentes. `app/docs/LEIS.md:124`.
-- **SELO-FECHAR3-QUEM-SOBREVIVE** — eleição da cobrança mais nova pelo C8. `app/docs/CORTES.md:517`.
-
-Preservar integralmente as asserções das linhas 142 e 143. A confirmação de 74/74 verdes após as curas propostas está **[nao verificado]**.
-
-## 18/12 20:32 · sessao d39aa88f1cbb · - · - · origem=Ronald (tmux)
-
-**E6 — Falha de preparação da fixture.** O teste espera que a cobrança perdedora permaneça integralmente igual ao snapshot. O anexo mostra mudança em `contexto_json`, com `_marco_por='lampada_da_celula'`. O escritor é `_espelhar_marcos`, que chama `renovar_contexto` e grava `contexto_json` e `atualizado_em`. `app/ponto/tests/test_envio_justificativa_unico.py:142`, `app/ponto/management/commands/detectar_ausencias.py:548–573`, `app/chamados/services/contexto.py:52,82–104`.
-
-O POST cria a justificativa pendente, acordando o cartório, que espelha os marcos apagados na cobrança existente. Caminho:
-
-- `app/ponto/views.py:1575–1642`
-- `app/ponto/services/justificativa.py:76–90,163–174`
-- `app/ponto/signals.py:197–204,97–114`
-- `app/ponto/services/cartorio.py:2479–2485,1113,2132–2168`
-
-A fixture usa `bulk_create`, omitindo os signals do núcleo e do cartório, além de fabricar cobranças sem marcos e com data JSON divergente da célula. `app/ponto/tests/test_envio_justificativa_unico.py:48–58,208–216`, `app/ponto/signals.py:1–5,45–48,90–95`.
-
-**Produção:** há caminhos que admitem cobranças sem marcos, inclusive falha no mapeamento e ausência de ata. A ocorrência atual da combinação exata fabricada pelo teste permanece [não verificado]. `app/ponto/management/commands/detectar_ausencias.py:480–502`, `app/chamados/reconciliador.py:879–903,1100–1112`.
-
-**Cura proposta:** em E6, criar a velha `batida_ausente` com JSON do dia D, manter o JSON D+1 na nova para preservar o exercício da eleição pelo dia da célula e chamar `cartorio.julgar_celula` antes de capturar `antes`. A chave canônica da velha permite que eventual reemissão C2 encontre a cobrança existente. Confirmar os dois IDs vivos previamente e manter todas as asserções existentes. `app/ponto/tests/test_envio_justificativa_unico.py:208–217`, `app/chamados/reconciliador.py:1025–1029,1100–1112`, `app/chamados/models.py:1005–1024`. Resultado após a cura [não verificado].
-
-A lei exige corrigir a origem, ler a autoridade existente e preservar seu escritor canônico. `app/docs/LEIS.md:59–60`, `app/docs/CORTES.md:64`, `CLAUDE.md:11–16,22–30`.
-
-_4524 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4527 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
