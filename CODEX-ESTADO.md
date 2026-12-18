@@ -1,7 +1,190 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:29** · publicado em **18/12/2026 16:30** (UTC-3)
+> Ultima resposta processada: **18/12/2026 16:30** · publicado em **18/12/2026 16:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 16:30 · sessao cf581e441221 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+F7 construída na cópia, com os sítios 03 e 04 tratados e a dívida registrada reduzida de **36 para 34 J**. [Registro da catraca](ponto/tests/test_contract_no_batida_date.py:418).
+
+O [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-161445/app/r.md:1) contém os casos R1–R9, o censo de leitores, os efeitos sobre escritas, o custo estimado das consultas e os sete mutantes exigidos para a verificação.
+
+Os sete patches passaram por `git apply --check`. [r.md:132](r.md:132).
+
+Execução Django, RED-CERTO e certificação pelo Code e opus permanecem **[nao verificado]**, conforme o brief.
+
+## 18/12 16:30 · sessao bc22334da1cb · UI-SETAS-CLASSE · construtor · origem=Code
+
+RESUMO: achado | proximo: certificar RED-CERTO, mutantes e smoke | onde: app/folha/tests/test_fechamento_para_folha.py:245
+
+## Cura
+
+- **D1.** O menu do Retrato recebe o recorte inicial e lê os seletores atuais no clique. Em Todas as empresas, abre a Folha sem parâmetros. `app/templates/folha/retrato_folha.html:28-29` `app/templates/base.html:345-356`
+- **D2.** Atalho e menu do Fechamento usam o mesmo manipulador de clique e o mesmo formulário. `app/templates/ponto/fechamento.html:4,54,88` `app/templates/base.html:345-356`
+- **D3.** Ano válido fora da lista passa a integrar as opções do seletor. `app/folha/views.py:99-105`
+- **D4.** A troca dos seletores esvazia a prévia imediatamente. `hx-sync` cancela a requisição anterior e `hx-include` delimita os campos transmitidos. O formulário da prévia da Folha fica separado do formulário principal. `app/templates/folha/exportar.html:23-25,54` `app/templates/folha/index.html:86-125`
+
+## RED esperado na BASE
+
+Cada teste abaixo pertence a `folha.tests.test_fechamento_para_folha`. [nao verificado]
+
+| Teste | Motivo esperado do RED | [nao verificado]
+|---|---|
+| `test_retrato_menu_le_recorte_inicial_e_trocas_htmx` | Menu perde o recorte do Retrato. `:245` |
+| `test_atalho_e_menu_do_fechamento_leem_a_mesma_empresa_no_clique` | Atalho conserva E após selecionar F. `:296` |
+| `test_ano_fora_da_lista_chega_do_fechamento_sem_substituicao` | Ano 2023 substituído por 2026. `:312` |
+| `test_previa_some_na_troca_e_resposta_atrasada_nao_reaparece` | Formulário antigo permanece e resposta atrasada pode substituir a atual. `:324` |
+| `test_previa_e_raiox_enviam_uma_vez_cada_seletor_com_previa_elegivel` | Campos ocultos da prévia duplicam parâmetros. `:381` |
+
+As expectativas antigas para 2023 e 2028 foram atualizadas conforme D3. As demais asserções existentes foram preservadas. `app/folha/tests/test_fechamento_para_folha.py:172-192`
+
+## LEI-AKITA
+
+- **Origem:** `_seletores_folha` e formulários das telas. `app/folha/views.py:88-113`
+- **Testemunha:** formulário atual do Fechamento ou Retrato. `app/templates/ponto/fechamento.html:54` `app/templates/folha/retrato_folha.html:36`
+- **RED:** `folha.tests.test_fechamento_para_folha`.
+- **Quem mais lê:** prévia, Raio-X e formulário do TXT. `app/folha/views.py:341-360,465-471,610` `app/templates/folha/index.html:34-38,87-135`
+- **Juízes novos:** 0.
+- **Padrão:** fonte única, mediante leitura do formulário. `app/templates/base.html:349-354`
+
+A porta POST e as verificações de permissão conservam o código da base. `app/folha/views.py:117-162,341-360,480-492`
+
+## Smoke de clique
+
+1. Casca `base.html`: abrir Fechamento pelo menu, selecionar E em 11/2026 e clicar Folha/Exportação. Conferir o trio. `app/templates/base.html:153,259`
+2. No Retrato, trocar para F, aguardar HTMX, avançar competência e repetir o clique; selecionar Todas e conferir o destino padrão. `app/templates/folha/retrato_folha.html:28-48`
+3. Na tela anterior, trocar E por F sem Filtrar e conferir atalho e menu; repetir em 12/2023. `app/templates/ponto/fechamento.html:38-88`
+4. Em Folha e Exportar, atrasar a resposta da prévia, trocar cada seletor e conferir a remoção do formulário antigo, o descarte da resposta atrasada e os parâmetros únicos. `app/templates/folha/exportar.html:23-54` `app/templates/folha/index.html:86-125`
+5. Casca `base_app.html`: conferir sua navegação própria e repetir as rotas com sessão autorizada. As quatro telas estendem diretamente `base.html`. `app/core/context_processors.py:195-210` `app/templates/base_app.html:84-95` `app/templates/folha/index.html:1` `app/templates/folha/exportar.html:1` `app/templates/folha/retrato_folha.html:1` `app/templates/ponto/fechamento.html:1`
+
+## Verificação pendente
+
+As sondas foram construídas sobre o Chromium e o HTMX 1.9.10 do smoke existente, com entrega controlada dos fragmentos das views e inspeção do POST no DOM. `app/core/tests/test_smoke_chromium.py:75-125` `app/folha/tests/test_fechamento_para_folha.py:65-134,324-379`
+
+Execução Django, RED, morte dos mutantes, navegador e smoke nas duas cascas [nao verificado].
+
+Os cinco diffs passaram em `git apply --check`. A sintaxe Python passou na análise AST e `git diff --check` passou. [nao verificado]
+
+## Mutantes
+
+### nome: s13_retrato_sem_recorte
+
+Remove o recorte inicial e a vinculação do menu ao formulário do Retrato.
+
+```diff
+diff --git a/app/templates/folha/retrato_folha.html b/app/templates/folha/retrato_folha.html
+--- a/app/templates/folha/retrato_folha.html
++++ b/app/templates/folha/retrato_folha.html
+@@ -25,8 +25,6 @@
+ 
+   FORA DO MENU (MUDA 1 do aval da etapa 1): chega por link direto.
+ {% endcomment %}
+-{% block menu_folha_recorte %}{% if empresa and not todas %}?empresa={{ empresa.pk }}&amp;mes={{ mes }}&amp;ano={{ ano }}{% endif %}{% endblock %}
+-{% block menu_folha_form %}retrato-form{% endblock %}
+ {% block content %}
+ <div class="hx-view-full">
+   <h1 class="hx-title">Retrato da folha</h1>
+```
+
+### nome: s13_atalho_parado
+
+Desvincula o atalho do formulário atual.
+
+```diff
+diff --git a/app/templates/ponto/fechamento.html b/app/templates/ponto/fechamento.html
+--- a/app/templates/ponto/fechamento.html
++++ b/app/templates/ponto/fechamento.html
+@@ -85,7 +85,7 @@
+         <div style="background:white;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px;">
+           <div style="font-size:10px;color:var(--hx-slate-500);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;">Atalhos</div>
+           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+-            <a href="{% url 'folha:exportar' %}?empresa={{ empresa_id|default:'' }}&mes={{ mes }}&ano={{ ano }}" data-folha-form="fc-filtro-competencia" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Folha / Exportar</a>
++            <a href="{% url 'folha:exportar' %}?empresa={{ empresa_id|default:'' }}&mes={{ mes }}&ano={{ ano }}" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Folha / Exportar</a>
+             {% if empresa_id %}<a href="{% url 'folha:raiox_export' %}?empresa={{ empresa_id }}&mes={{ mes }}&ano={{ ano }}" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Raio-X da competencia</a>{% endif %}
+             {% if empresa_id %}{# CATALOGO-RELATORIOS fatia 1 (censo 26/09, secao D1): o card "Quem cobrar" foi aposentado por CORTE (cobranca por EXCECAO, ranking de % sai) e esta pilula e a porta que o DP de fato usa -- 0 hits no card em 8 dias, mas a pilula esta na tela de Fechamento. Ela passa a levar para a AUDITORIA DE ESPELHOS da mesma empresa. O parametro MUDA DE NOME de proposito: `ranking_furos` lia `?empresa=`, `furos_espelho` le `?empresa_id=` (relatorios/views.py, `f_empresa = request.GET.get('empresa_id')`) -- manter `empresa=` mandaria o admin para a tela SEM empresa, que devolve lista vazia, e vazio por parametro errado e ausencia de sinal lida como sinal bom. O rotulo fica "Quem cobrar": e o nome da PERGUNTA do DP, nao preferencia. #}<a href="{% url 'relatorios:furos_espelho' %}?empresa_id={{ empresa_id }}" class="hx-stat hx-atalho-fx" style="text-decoration:none;display:inline-flex;align-items:center;border-radius:999px;background:white;border:1px solid #e2e8f0;color:#1e40af;">Quem cobrar</a>{% endif %}
+             <form method="post" action="{% url 'ponto:reavaliar_vazios' %}" style="display:inline;"
+```
+
+### nome: s13_ano_trocado_calado
+
+Restaura a substituição pelo ano corrente.
+
+```diff
+diff --git a/app/folha/views.py b/app/folha/views.py
+--- a/app/folha/views.py
++++ b/app/folha/views.py
+@@ -102,7 +102,7 @@
+         mes = mes_ou(request.GET.get('mes'), agora.month)
+         ano = ano_ou(request.GET.get('ano'), agora.year)
+         if ano not in anos:
+-            anos = sorted([*anos, ano])
++            ano = agora.year
+     return {
+         'empresas': empresas,
+         'empresa_selecionada': empresa_selecionada,
+```
+
+### nome: s13_previa_antiga_fica
+
+Remove a invalidação imediata e o cancelamento da requisição anterior.
+
+```diff
+diff --git a/app/templates/folha/exportar.html b/app/templates/folha/exportar.html
+--- a/app/templates/folha/exportar.html
++++ b/app/templates/folha/exportar.html
+@@ -21,8 +21,7 @@
+ 
+   <div>
+     <div class="card" style="padding:1.5rem;display:grid;gap:1rem;"
+-         hx-include="#sel-empresa,#sel-mes,#sel-ano" hx-sync="#preview-box:replace"
+-         hx-on:change="document.getElementById('preview-box').replaceChildren()">
++         hx-include="#sel-empresa,#sel-mes,#sel-ano">
+       <div>
+         <label>Empresa *</label>
+         <select name="empresa" id="sel-empresa" required hx-get="{% url 'folha:preview_exportacao' %}" hx-target="#preview-box" hx-trigger="change{% if empresa_selecionada %}, load{% endif %}" class="w-full">
+diff --git a/app/templates/folha/index.html b/app/templates/folha/index.html
+--- a/app/templates/folha/index.html
++++ b/app/templates/folha/index.html
+@@ -87,9 +87,7 @@
+     <form method="post" action="{% url 'folha:gerar_txt' %}">
+       {% csrf_token %}
+ 
+-      <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;"
+-           hx-sync="#preview-exportacao:replace"
+-           hx-on:change="document.getElementById('preview-exportacao').replaceChildren()">
++      <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;">
+         <div>
+           <label style="font-size:11px;font-weight:600;color:#64748b;display:block;margin-bottom:4px;">Empresa *</label>
+           <select name="empresa" id="sel-empresa" required style="width:100%;padding:7px 10px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;"
+```
+
+### nome: s13_campo_duplicado
+
+Restaura a inclusão global por nome, alcançando também os campos ocultos.
+
+```diff
+diff --git a/app/templates/folha/exportar.html b/app/templates/folha/exportar.html
+--- a/app/templates/folha/exportar.html
++++ b/app/templates/folha/exportar.html
+@@ -21,7 +21,7 @@
+ 
+   <div>
+     <div class="card" style="padding:1.5rem;display:grid;gap:1rem;"
+-         hx-include="#sel-empresa,#sel-mes,#sel-ano" hx-sync="#preview-box:replace"
++         hx-include="[name='empresa'],[name='mes'],[name='ano']" hx-sync="#preview-box:replace"
+          hx-on:change="document.getElementById('preview-box').replaceChildren()">
+       <div>
+         <label>Empresa *</label>
+@@ -51,7 +51,7 @@
+         </div>
+       </div>
+     </div>
+-    <button type="button" class="hx-btn" style="font-size:11px;padding:3px 10px;margin:6px 0;" hx-get="{% url 'folha:raiox_export' %}" hx-include="#sel-empresa,#sel-mes,#sel-ano" hx-target="#raiox-box" hx-swap="innerHTML">🔎 Raio-X da competência</button><div id="raiox-box"></div>
++    <button type="button" class="hx-btn" style="font-size:11px;padding:3px 10px;margin:6px 0;" hx-get="{% url 'folha:raiox_export' %}" hx-include="[name='empresa'],[name='mes'],[name='ano']" hx-target="#raiox-box" hx-swap="innerHTML">🔎 Raio-X da competência</button><div id="raiox-box"></div>
+   <div id="preview-box" style="margin-top:1rem;">
+       <div style="font-size:12px;color:#6b7280;padding:8px;">Selecione empresa, mes e ano para ver quem entra e quem fica de fora antes de gerar. Competência = mês em que o período de apuração FECHA (corte 21: 21/06→20/07 = competência 07). O TXT sai carimbado com este mês.</div>
+     </div>
+```
 
 ## 18/12 16:29 · sessao bdcf289e4069 · - · - · origem=Ronald (tmux)
 
@@ -915,30 +1098,4 @@ Resultado dos testes após a retirada [nao verificado]. Leitura exclusivamente e
 
 O mutante `dia_civil` precisaria acompanhar a retirada do ramo textual; os mutantes `eixo_civil` e `eixo_pela_hora` continuam pertinentes (`app/chamados/tests/bug_par_mutantes.py:29-30`, :127-132).
 
-## 18/12 16:16 · sessao ca10b7ed2376 · - · - · origem=Ronald (tmux)
-
-**DECIDIDO PELA LEI L-111: retirar o ramo sem pergunta**, condicionada à comprovação de zero chamador de produção. A aplicação da L-111 a ramos órfãos também está documentada em `app/docs/BACKLOG.md:1080` e `:2711`.
-
-- `app/docs/LEIS.md:139` e `app/docs/CORTES.md:417` determinam a retirada do sítio órfão, com lápide, testes exclusivos e baixa da dívida.
-- `app/docs/CORTES.md:599` preserva expressamente o dia civil para plantios sem pergunta. Essa regra descreve o comportamento do caminho existente. Sua retirada por ausência de chamadores segue a L-111.
-- `app/docs/CORTES.md:690` determina recusa `DATA_EM_DISPUTA` sem célula nem dia forte. Seu escopo são os 14 sítios C.1, registrados como pousados em `app/docs/BACKLOG.md:1928`.
-- `app/docs/CORTES.md:445` e `:599` preservam a proibição de absolvição genérica pela véspera, inclusive para chamadas com pergunta.
-- `app/docs/BACKLOG.md:3370` determina que a catraca somente desça. O texto específico `DIA-DA-BATIDA-DIVIDA-A-ZERO-1812-1410` está [nao verificado].
-
-`CLAUDE.md:206–221` autoriza decidir pela lei viva, enquanto `CLAUDE.md:168` determina retirar órfãos deixados pela volta no mesmo commit. [nao verificado]
-
-## 18/12 16:15 · sessao 5163b39c8867 · - · - · origem=Ronald (tmux)
-
-Na árvore pesquisada, existem três chamadas de produção, todas passando `pergunta=p`.
-
-- `par_do_intervalo` — `app/chamados/services/materializacao.py:236`.
-- `estado_aplicacao_pergunta` — `app/chamados/services/materializacao.py:1032`.
-- `_materializar_resposta_hora` — `app/chamados/services/materializacao.py:1607`.
-
-O reexport de compatibilidade em `app/chamados/models.py:5587-5589` tem chamadas diretas nos testes `app/ponto/tests/test_plantio_adapter.py:45-65`.
-
-A busca incluiu commands, scripts, referências parciais ao nome e mecanismos de importação dinâmica. O carregador em `app/core/intake.py:482-494` resolve os caminhos declarados na tabela de intenções, cujos alvos não incluem esse helper (`app/core/intake.py:34-122`).
-
-Chamadas externas à árvore ou com nomes construídos dinamicamente [nao verificado].
-
-_4335 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4337 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
