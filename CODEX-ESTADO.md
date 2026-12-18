@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 11:19** · publicado em **18/12/2026 11:19** (UTC-3)
+> Ultima resposta processada: **18/12/2026 11:22** · publicado em **18/12/2026 11:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 11:22 · sessao fc0166286c6a · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: sessão conferir recorte e mutante | onde: app/ponto/motor_calculo_v2.py:2186.
+
+### Cura c66
+
+- Localização das janelas no fuso da casa ao recebê-las do cadastro. Os demais usos estavam preparados para receber instantes localizados. `app/ponto/motor_calculo_v2.py:2186`
+- Contador das atas corrigido para exigir incremento de dois por passada. `app/ponto/tests/test_intervalo_pre_assinalado.py:1101`
+- A6 corrigido para 960 minutos líquidos, preservando o aviso de teto `(1020, 960)`. `app/ponto/tests/test_o280_bateria_da_lei.py:2250`
+
+### RED existente
+
+O caso `test_comercial_desconta_so_a_intersecao_com_a_janela` já cobre o defeito. A presença de 375 minutos alcança somente 30 minutos da pausa cadastrada, resultando em 345 trabalhados. Sem a cura, a comparação da pausa parcial provoca o TypeError relatado em x_1. `app/ponto/tests/test_intervalo_pre_assinalado.py:726`, `app/ponto/motor_calculo_v2.py:2231`
+
+### Revisão dos dez ERROR
+
+| Caso | Gabarito conferido por leitura | Referência |
+|---|---|---|
+| C64 entrada reconhecida | 375 − 30 = 345, I=0 | `test_intervalo_pre_assinalado.py:1040` |
+| Col1023 | 502 − 22,1 = 479,9. Base normal 440, sobra de 39,9, paga com piso ou autorização | `test_intervalo_pre_assinalado.py:1153` |
+| Pausa parcial no início | 500 − 19,9 = 480,1. Base 460, pendência 20,1. Com piso 25, pendência zero | `test_intervalo_pre_assinalado.py:1209` |
+| I26-E3 | Retorno a dois minutos do hfi, atraso zero | `test_o280_bateria_da_lei.py:5808` |
+| Comercial | Trabalhados 525, 345 e 540, respectivamente | `test_intervalo_pre_assinalado.py:726` |
+| D4 | 240 + 270 − 30 = 480, HE e I zeradas | `test_he_jornada_longa_pendente.py:252` |
+
+Nenhum gabarito adicional precisou de ajuste nos casos acima.
+
+### Mutante `c66_janela_sem_fuso`
+
+Remove a localização na origem, restaurando a comparação entre instantes naive e aware em `app/ponto/motor_calculo_v2.py:2231`.
+
+```diff
+diff --git b/app/ponto/motor_calculo_v2.py a/app/ponto/motor_calculo_v2.py
+--- b/app/ponto/motor_calculo_v2.py
++++ a/app/ponto/motor_calculo_v2.py
+@@ -2183,7 +2183,6 @@ class MotorBase:
+     def _intervalos_da_jornada(self, dia, pares, reconhecidos, escala, vinculo, pausas_posicionais=None):
+         """Valora a pausa do dia e entrega seu rateio nos pares que o laço já atribuiu."""
+         cadastrado, fonte, janelas, indenizavel = self._cadastro_intervalo_da_jornada(dia, escala, vinculo)
+-        janelas = tuple((localizar(a), localizar(z)) for a, z in janelas)
+         internos = [self._intervalos_na_janela(janela[0], janela[1], intervalos)
+                     for _, _, janela, intervalos in pares]
+         pausas_posicionais = pausas_posicionais or {}
+```
+
+**Conferência local:** sintaxe dos três arquivos, `git diff --check` e `git apply --check` do mutante passaram. Suite e morte efetiva do mutante reservadas à sessão [nao verificado]. [nao verificado]
 
 ## 18/12 11:19 · sessao 260d83bdd0f8 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
 
@@ -1547,14 +1594,4 @@ Hash, igualdade integral com os commits, suite m1 e estado de produção [nao ve
 
 **Contagem conferida:** 128 linhas de dados, sendo 91 entrada, 22 folga, 12 abertas, uma repetida e duas D+1. Há divergência com os totais 131 e 129 do aval. `x_1_sonda.csv:2–129`, `x_3_avais.txt:8–10`.
 
-## 18/12 10:24 · sessao 16dde112cac6 · - · - · origem=Ronald (tmux)
-
-Rubrica usual **0025 — adicional noturno**. O TXT exporta horas legais centesimais, arredondadas em duas casas, conforme `app/folha/export.py:34-44`, `:447-461`, `:841-849`.
-
-- O motor transforma minutos de relógio em minutos legais, desconta pausas julgadas e aplica o fator 8/7, ou 1 quando afastada a hora reduzida. `app/ponto/motor_calculo_v2.py:46`, `:1089-1125`.
-- `ResultadoMes.horas_noturnas` soma minutos legais de períodos normais e folgas, dividindo por 60. O fechamento mensal arredonda para duas casas. `app/ponto/motor_calculo_v2.py:324-342`, `app/ponto/services/fechamento.py:1188`, `:1212-1215`.
-- O código de rubrica pode variar por empresa, cuja configuração prevalece sobre a global. Cadastro efetivo [nao verificado]. `app/folha/export.py:1154-1161`, `app/folha/models.py:46-67`.
-- A conversão em relógio depende da régua CCT da fatia, que considera regime da empresa, praça do posto e ciclo. Minutos legais × 7/8 na hora reduzida, ou × 1 na CCT que afasta a redução no 12x36. `app/core/regua_cct.py:255-276`, `:329-375`, `:458-472`, `app/ponto/services/fechamento.py:935-952`.
-- `delta_min_legal` está na grandeza anterior à divisão por 60 e ao arredondamento. Um centésimo de hora corresponde a 0,6 minuto legal. Não cabe excluir automaticamente diferenças inferiores a um minuto. O valor monetário efetivamente devido por essas linhas permanece [nao verificado]. `x_2_roteiro.txt`, `app/folha/export.py:34-44`.
-
-_4182 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4183 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

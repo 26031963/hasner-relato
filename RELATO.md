@@ -10146,6 +10146,13 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 11:16 superado O156 inteira_e1: juncao refeita sobre a m2 da DESLIGADO (patch-id do diff igual ao aprovado no laudo_e1, sem arquivo em comum); inteira_e2 lancada
 - 11:17 colhido SELOS-LENTOS-CENSO-300 resto_e3/r.rc (11:15 rc=0): 18 selos rodaram, 17 verdes; vermelho unico test_teto_construtores_fonte_unica.sh, HERDADO (mesmo VERMELHO conf na main viva, rc=1): vagas_codex=2 pelo corte DIAL-CODEX-1712-2006 (8ec7d974d) x TETO_CONSTRUTORES=4 (bin/codex_admissao.py:54); o diff da obra nao toca nenhum dos dois; selo e dial intocados, o dial volta a 4 no checkpoint 18/12 18h
 - 11:17 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: a fatia MUTANTE-SO-NO-FIM espera a n9, que espera o pouso do censo (construtor bw11 em voo)
+- 11:21 colhido MOTOR-LE-O-TURNO construtor_t13b/r.rc (11:19 rc=0): t13b entregue; diff conferido contra as 9 decisoes; RED e cura em commits separados (9a1b2777f), cadeia aberta 11:21 (recorte, volta, verificador, 61 mutantes, inteira); 19 mutantes antigos sem ancora vao ao verificador dizer quem os cobre
+- 11:21 colhido O317 dossie_f2/r.rc (11:19 rc=0): DECIDIDO PELA LEI escritor unico: a chave do ato e lida e publicada dentro de recalcular_fechamento_mes | contestavel; 0 pergunta de lei; a 2/2 sai numa volta so (aval O317-LAVRA-CELULA-1812-1100 manda fechar a classe inteira), nao nos 3 pousos que o dossie sugeriu
+- 11:22 PUXADA O317 fatia 2/2 -> vaga 2: base m2 2d9c78993 (a DESLIGADO muda validacao, signals e trava_do_colaborador); DESPACHO O317-F2: construtor -> Codex | recorte e opus final -> sessao; LEI-AKITA: origem=ponto/services/fechamento.py::recalcular_fechamento_mes, testemunha=lavra mensal e diaria gravada, RED=R14-R38, quem-mais-le=censo do DOSSIE/f2_r.md, juizes novos=0, padrao=Single Writer Principle
+- 11:23 colhido SELOS-LENTOS-CENSO-300 construtor_bw11/r.rc (11:19 rc=0): a prova do git em worktree sai do isolamento e o selo julga rc, saida e SHA; 10 mutantes mortos no contrato; commit a6827bdfe na copia; falta a prova com bwrap real no host
+- 11:23 O317 construtor_f2 recusado no censo (11:22 rc=2, Codex nao chamado): faltava conferir o aval O317-LAVRA-CELULA-1812-1100; conferencia lancada e, verde, o mesmo ato reabre o construtor
+- 11:23 PUXA PETREA-CODEX-1212-0945 -> SELOS-LENTOS-CENSO-300: a decide_jaula ja respondeu (17/12 15:33) e a cura da jaula e a propria SELOS, com bateria em logs/SELOS-LENTOS-CENSO-300/volta_e4
+- 11:23 PUXA PUBLICADOR-NUMA-PASSADA -> SELOS-LENTOS-CENSO-300: a trava antiga caiu (ACORDA no ar desde 17/12 12:29); o efeito (tempo da raspagem) segue NO AR SEM EFEITO medido, porque o relato.sh nao grava duracao e medir com a bateria rodando daria numero falso; p2 = 4 itens de final/laudo_p1.md
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12873,6 +12880,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 11:22:15 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:36fa3fca91 (30 car., na trilha privada)
 
 **18/12 11:04:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8040d5d8ed (4333 car., na trilha privada)
 
