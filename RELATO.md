@@ -10013,6 +10013,12 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 09:16 superado O156 inteira_c1/r.rc (09:14 rc=3)
 - 09:16 c2 comitada 1848894f2; cadeia no ar: recorte_c2 -> volta -> verif_c2 -> 6 mutantes -> inteira_c2
 - 09:20 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: bateria de host do ensaio ainda no ar
+- 09:23 colhido INTERVALO-PRE-ASSINALADO-CONTRATO diff_c63/r.rc (09:23 rc=0): 55 dias e 34 colabs mudam entre c62 e c63 nas competencias 10 e 11; normais -638 min na 10 e +40 na 11, intra +240 e +70
+- 09:23 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_c63/r.rc (09:22 rc=0): volta do meio verde
+- 09:24 colhido SELOS-LENTOS-CENSO-300 volta_e1/r.rc (09:24 rc=1): a bateria de host do ensaio rodou 2543 s e terminou vermelha
+- 09:24 vermelho unico: test_rm_com_guarda, selo e suite.sh iguais aos da main; o caso depende de nenhum ponto de montagem da viva estar vazio; selo repetido sozinho em selo_rm_e1
+- 09:26 colhido O317 inteira_b10/r.rc (09:26 rc=0): inteira verde em cda9e7f12, copia igual
+- 09:26 colhido SELOS-LENTOS-CENSO-300 selo_rm_e1/r.rc (09:26 rc=0): sozinho o selo passa em 90 s; o vermelho da e1 foi passageiro, autor do vazio [nao verificado]; bateria inteira relancada em volta_e2
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12739,6 +12745,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 09:26:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:946d49e438 (1438 car., na trilha privada)
 
 **18/12 08:48:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7dce60c592 (1242 car., na trilha privada)
 

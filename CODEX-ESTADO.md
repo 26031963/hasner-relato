@@ -1,7 +1,144 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 09:16** · publicado em **18/12/2026 09:16** (UTC-3)
+> Ultima resposta processada: **18/12/2026 09:27** · publicado em **18/12/2026 09:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 09:27 · sessao 6ecc2dc6dde2 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 2 | proximo: corrigir D1 e fechar as fronteiras D3/D7 | onde: app/ponto/motor_calculo_v2.py:745
+
+## BLOQUEIO
+
+**1. D1 — a complementação do mapa pode duplicar um período.**
+
+Contraexemplo deduzido pela regra:
+
+- Véspera D−1 com DNA 19h–07h, sem batidas. Dia D com DNA 00h–06h e ata válida reconhecendo `00:00 S → 06:00 S`.
+- A autoridade reconhece a entrada gravada S, mas atribui o turno à véspera pelo envelope noturno. `app/ponto/turnos.py:292-316,1241-1290`
+- A c63 publica `entrada → D−1`. Ao processar a ata de D, o filtro conserva o período da geometria, pois sua chave aponta para D−1, e acrescenta novamente o mesmo par. `app/ponto/motor_calculo_v2.py:590,745-749`
+- A c62, com chave ausente, removia o período pela data civil D antes de acrescentá-lo. A duplicação é nova. Ambos os períodos podem chegar à apuração e à lavra. `app/ponto/motor_calculo_v2.py:2806-2809,2898-2899,2963-2973,3007`
+
+Execução desse contraexemplo e ocorrência na frota [nao verificado].
+
+**2. D3/D4 — a condição alcança uma terceira fonte.**
+
+A condição exige `janelas` preenchidas, independentemente do valor de `fonte`. Um DNA congelado com `hii=hfi=12:00` produz `fonte='sem intervalo declarado'`, mas pode entregar uma janela de comprimento zero. Com 180 minutos efetivos, previsto superior a 360 e flag True, a c62 apurava devido de 60 e a c63 passa a zero. `app/ponto/juiz_batida.py:149-150,166-173,230-241`; `app/ponto/motor_calculo_v2.py:2042-2050,2151-2152,2179`
+
+O cadastro nominal rejeita esse par degenerado. O leitor do DNA congelado admite sua representação. A existência desses registros em produção está [nao verificado]. `app/escala/models.py:661-670`
+
+**3. D7 — a regra de interseção foi preservada, mas D1 altera resultados parcialmente alcançados.**
+
+Tomando o próprio caso comercial de janela 12h–13h15 e jornada 12h45–19h, com entrada gravada S reconhecida pela ata:
+
+| Versão | Trabalhado | Desconto | Indenização |
+|---|---:|---:|---:|
+| c62, chave ausente | 375 | 0 | 0 |
+| c63, dia publicado | 345 | 30 | 0 | [nao verificado]
+
+Dedução por `app/ponto/motor_calculo_v2.py:587-590,2076-2111,2797-2803,2158-2174` e gabarito parcial em `app/ponto/tests/test_intervalo_pre_assinalado.py:726-742`.
+
+A mudança decorre da correção de procedência de D1. Pela exigência expressa de conservar o resultado parcial em D7, a combinação das duas cláusulas precisa ser resolvida antes do pouso. Execução [nao verificado]. [nao verificado]
+
+## Conferência D1
+
+A complementação ocorre no **mesmo dicionário**, antes do adaptador e da substituição pela ata. O chamador sem `_dia_juiz_para_marco` conserva o comportamento da montagem. `app/ponto/motor_calculo_v2.py:578-592,2733-2741`
+
+A ordem dos leitores está correta.
+
+| Leitor | Evidência |
+|---|---|
+| Substituição pela ata | `app/ponto/motor_calculo_v2.py:745-749` |
+| L-097 e L-084 | `app/ponto/motor_calculo_v2.py:1702-1754` |
+| Folga e feriado | `app/ponto/motor_calculo_v2.py:2884-2898,3263,3624` |
+| Cauda R3 | `app/ponto/motor_calculo_v2.py:2938-2955` |
+| DSR | `app/ponto/motor_calculo_v2.py:3063,3123-3128` |
+| Partido e Comercial | `app/ponto/motor_calculo_v2.py:3388-3399,3684-3690` |
+| Lavra | `app/ponto/services/dia_pago.py:198-210` |
+
+L-084, R3 e a confirmação da virada continuam consultando também os turnos do juiz anterior à ata. A completude do mapa, portanto, não garante concordância entre todas as geometrias. `app/ponto/motor_calculo_v2.py:1752-1762,2768-2790,2903-2923`
+
+### Casos de fronteira
+
+- **Ata recusada:** a publicação exclui `data_turno` recusada, e o adaptador exclui as entradas recusadas. `app/ponto/motor_calculo_v2.py:584-590`; `app/ponto/adaptador_motor.py:54-81`
+- **Batida reivindicada por dois turnos:** prevalece a primeira reivindicação da ata. A segunda é recusada. `app/ponto/turnos.py:1813-1820`
+- **Duas entradas no mesmo instante:** duplicatas consecutivas do mesmo tipo são eliminadas. Minuto com mais de uma batida impede a alimentação pela ata. `app/ponto/motor_calculo_v2.py:983-998`; `app/ponto/turnos.py:1624-1629,1671-1672`
+- **Troca de vínculo:** permanece a exigência de confirmação das duas pontas pelos dois juízos. Na divergência, permanece a herança. O bloqueio 1 demonstra que a nova publicação pode produzir conflito antes dessa etapa. `app/ponto/motor_calculo_v2.py:2823-2844`
+- **Partido:** recebe a complementação antes de retornar pela guarda que exclui a substituição pela ata. Conserva a geometria dos blocos. `app/ponto/motor_calculo_v2.py:527-531,582-592,620-631,3328-3343`
+- **Sem julgamento genuíno:** a chave da pausa continua exigindo procedência julgada. D2 preservado. `app/ponto/motor_calculo_v2.py:2797-2803,2843-2844`
+
+## Conferência D3/D4/D7
+
+- Dois pares somando até 240 minutos entram na condição se ambos estiverem fora da janela e não houver pausa reconhecida. Uma interseção positiva em qualquer par impede a condição. `app/ponto/motor_calculo_v2.py:2144-2153`
+- Encostar exatamente na borda equivale a interseção vazia, porque o recorte exige `_f > _i`. `app/ponto/motor_calculo_v2.py:2269-2273`
+- Acima de 240 minutos, a fórmula da pausa permanece equivalente à c62 para os mesmos pares e cadastro. `app/ponto/motor_calculo_v2.py:2144-2179`
+- Para uma pausa parcialmente alcançada com procedência já julgada, D7 preserva o recorte de 30 minutos. O teste anterior permanece intacto. `app/ponto/tests/test_intervalo_pre_assinalado.py:726-742`
+
+## RED e certificação
+
+O anexo registra candidata com rc=0 e 621 testes, contra RED com rc=1, 13 falhas e 12 falhas esperadas. `x_9_red.txt:1-15` [nao verificado]
+
+Os gabaritos de desconto 60, indenização zero e HE efetiva de 30 derivam da L-031/L-032. O piso zero até quatro horas consta na autoridade legal do cadastro. `app/docs/LEIS.md:79-82`; `app/escala/models.py:6-20`
+
+O dublê `juiz_com_a_mesma_entrada` comprova a precedência do preenchimento de S diante de uma resposta anterior divergente. Ele não comprova que essa divergência seja produzida pelo juiz real, nem cobre o conflito entre dia da ata e dia da geometria do bloqueio 1. `app/ponto/tests/test_intervalo_pre_assinalado.py:124-154`
+
+Tracebacks completos dos REDs, execução independente dos mutantes e texto literal de INTERVALO-TURNO-CURTO-1712-1710 [nao verificado].
+
+## FILA
+
+1. **Entrada S consumida como intervalo:** se a geometria não produzir `Turno.entrada`, mas a substituição posterior pela ata reconhecer o par, a chave pode continuar ausente. Furo preexistente, preservado pela c63. `app/ponto/turnos.py:1378-1383`; `app/ponto/motor_calculo_v2.py:585-590,697-749`
+2. **Quantidade da pausa parcialmente alcançada:** permanece a pergunta de lei registrada no x_6. O recorte quantitativo da c62 continua no código. `app/ponto/motor_calculo_v2.py:2164-2174,2269-2273`
+
+## Escopo e proteção
+
+O delta fornecido abrange somente os dois arquivos autorizados. A cura introduz uma publicação em memória e nenhuma operação de escrita. O caminho existente de fechamento pode persistir valores alterados, quando autorizado pela guarda. `x_1_delta_c62_c63.patch`; `app/ponto/services/fechamento.py:1079-1087,1425-1442`; `app/ponto/services/dia_pago.py:393-395`
+
+GUARDA_COMPETENCIA permanece no escritor existente. Efeito numérico sobre competências exportadas, DIFF na sombra dos 22 alvos e identidade Git do hash solicitado [nao verificado].
+
+Nenhum arquivo foi criado, editado ou apagado.
+
+## 18/12 09:26 · sessao 14ade0e0a6f1 · - · - · origem=Ronald (tmux)
+
+**Classificação condicional dos 55 registros**, pelas cláusulas fornecidas.
+
+| Classe | Dias | Fundamentação |
+|---|---:|---|
+| A | 28 | Queda de normais compatível com desconto recuperado. D1/D6 exigem flag False, desconto da pausa alcançada e HE da pausa zero. |
+| B | 10 | Nove valores intra exclusivamente de 0 para 60, mais col478, que também apresenta aumento de normais. |
+| C | 5 | Intra de 60 para zero, compatível com D3 se comprovado turno curto sem pausa batida, janela inteiramente fora do turno ou ausência de par fechado. |
+| D | 7 | Quatro dias com trabalho anteriormente zerado e três registros subsequentes zerados em ambas as candidatas. Exigem confrontar os períodos atribuídos. |
+| E | 5 | col297 02/10 e 12/10, col354 24/09, col865 09/11, col999 10/11. |
+
+Referências: x_1_deltas.txt:21-75, x_5_clausulas.md:11-18. Flags, cadastros e geometria integral dos dias [nao verificado].
+
+A classe B contém nove casos puros (x_1_deltas.txt:21,33-37,49,56,71). O col478 (x_1_deltas.txt:26) também exige explicação para +4,09958 minutos normais. Se a classificação exigir mecanismo exclusivo, resulta B=9 e E=6.
+
+**Pausa parcial.** As 16 quedas de exatamente 60 estão em x_1_deltas.txt:23,29,31-32,38-43,48,59-61,63,74. Os 12 candidatos a desconto parcial são:
+
+| Colab | Dia | Queda |
+|---|---|---:|
+| 944 | 11/10 | 53,00 |
+| 32 | 09/11 | 36,76 |
+| 328 | 29/10 | 58,79 |
+| 358 | 30/10 | 57,74 |
+| 362 | 06/11 | 57,67 |
+| 428 | 10/11 | 47,85 |
+| 444 | 31/10 | 58,44 |
+| 469 | 31/10 | 59,52 |
+| 567 | 19/11 | 56,62 |
+| 850 | 15/11 | 59,24 |
+| 911 | 01/11 | 40,10 |
+| 1051 | 19/11 | 46,88 |
+
+Referências: x_1_deltas.txt:44,45,53-55,57-58,62,64,69,72,75.
+
+Se todos tiverem cadastro de 60 minutos, flag False e a queda de normais representar a interseção efetiva, a opção B descontaria mais 87,40 minutos. Essa equivalência depende dos dados cadastrais e das batidas [nao verificado]. A D7 conserva o comportamento enquanto a questão estiver aberta. (x_5_clausulas.md:18, x_6_lei_aberta.txt:1.)
+
+**Divergências do material.**
+
+- A interseção entre os 22 casos x4 e os 55 casos x1 é 21. Col727 25/10, comp11, encontra-se somente em x4. (x_4_procedencia.txt:21, x_1_deltas.txt:21-75.)
+- Os valores anteriores de normais dos col354 e col865 foram mascarados como `[cpf]`. A magnitude das mudanças permanece [nao verificado]. (x_1_deltas.txt:25,70.)
+- As linhas subsequentes dos col37, col200 e col727 têm nove rubricas iguais a zero em ambas as versões. A transferência de trabalho necessita dos períodos atribuídos. (x_1_deltas.txt:47,51,68.)
+- Os exemplos col1023 06/11 e col446 01/11 da pergunta de lei estão fora dos 55. Os 69 dias medidos em outro universo não determinam a incidência da questão neste conjunto. (x_6_lei_aberta.txt:1, x_1_deltas.txt:21-75.)
 
 ## 18/12 09:16 · sessao b614b0eaf4ef · O156 · construtor · origem=Code
 
@@ -1764,75 +1901,4 @@ Censo textual dos sítios identificados. Consumidores dinâmicos externos à có
 
 **Decisão:** reservar a O156 como próxima candidata. Liberar o construtor após confirmar a medida de entrada. `CLAUDE.md:233-239`.
 
-## 18/12 08:29 · sessao 0c76f7499af6 · CASO-DE-ORIGEM-1812-0825 · verificador · origem=Code
-
-RESUMO: verde | proximo: Codex leitura das obras abertas de BO e DEPENDENCIA-PUXA para a frase da petrea | onde: CLAUDE.md:303 [nao verificado]
-
-## 1. Compatibilidade com a lei viva
-
-O corte complementa a LEI-AKITA 13, que já exige escrever o caso com a resposta pela regra antes do código. É autorizado pela L-117 por ser corte literal do Ronald. `CLAUDE.md:39-45`, `app/docs/LEIS.md:140`.
-
-A ressalva é a L-114, que reserva à bateria pela regra a certificação do cálculo. A sonda específica do caso na sombra pode ser exigida como portão adicional de conduta, preservando a certificação pela bateria e pelas propriedades fixas. `app/docs/LEIS.md:138`, `app/docs/LEIS.md:159`.
-
-A ordem passa a ser:
-
-1. **PRONTO** — escrever o `CASO-DE-ORIGEM` com pessoa, dia, competência e resultado esperado pela regra, antes da construção. Nas obras abertas de BO, preencher agora por Codex leitura e listar no RELATO. `x_1_aval.txt:1` (anexo), `CLAUDE.md:39-45`.
-2. **LACO (c)** — começar pela sonda do caso na sombra, medir se melhorou, medir QUANTO AFETA e então decidir entre continuar, reduzir ou redesenhar. Sem melhora, voltar ao caso antes de outra volta. `CLAUDE.md:212-221`, `app/docs/CORTES.md:706`.
-3. **PERGUNTA DE DESENHO** — começar pela mesma sonda e depois formular a pergunta com números no topo do RELATO. `.claude/skills/paradas-e-avais/SKILL.md:20-28`, `x_1_aval.txt:1` (anexo).
-4. **Opus final** — inteira verde primeiro. O opus começa pela sonda e prossegue com a conferência exigida. `.claude/skills/cura-e-selos/SKILL.md:50-57`, `x_1_aval.txt:1` (anexo).
-
-## 2. Quem constrói a frase hoje
-
-**O construtor designado é o Codex, mas a construção precisa esperar o pouso da PETREA-CODEX-1212-0945.** A VIGÊNCIA determina expressamente essa dependência. O opus confere pelo rito de mão única, com opus final completo e APROVA-DIFF. `CLAUDE.md:297-305`. [nao verificado]
-
-A recusa ainda existe nesta cópia:
-
-- `bin/codex_pergunta.sh:285` — `CLAUDE.md` consta em `PROIBIDOS`, tag `p_claudemd`.
-- `bin/codex_pergunta.sh:355-366` — o inventário retorna rc 3 diante de caminho proibido.
-- `bin/codex_pergunta.sh:1133-1139` — o wrapper recusa a volta.
-- `app/docs/BACKLOG.md:2966` — a fatia do wrapper continua registrada como aberta.
-
-Aplica-se `DEPENDENCIA-PUXA` à escrita da frase. O levantamento das obras abertas de BO pode andar imediatamente, conforme o aval. `.claude/skills/fila-e-dossie/SKILL.md:35`, `x_1_aval.txt:1` (anexo).
-
-**Selos envolvidos**
-
-| Selo | Risco |
-|---|---|
-| `bin/tests/test_claude_md_regras_preservadas.sh` | Vermelho se desaparecer nome ou linha de lei congelada. Atualizar as referências existentes no mesmo commit da nova regra. Linhas 10-11, 116-128. |
-| `bin/tests/test_lei_akita.sh` | Vermelho se a seção deixar de ter 13 itens numerados ou perder a linha de conduta. Linhas 44-47. |
-| Teto de tamanho | Há registro da meta de 45.500 bytes em `app/docs/BACKLOG.md:3383`. O selo de tamanho vigente é [nao verificado]. O ODOMETRO-DE-REGRAS consta como encerrado em `app/docs/BACKLOG.md:967`. |
-
-Resultado de execução dos selos [nao verificado].
-
-## 3. Frase proposta
-
-Inserir **depois de `CLAUDE.md:45`**, dentro do item 13, antes do bloco L-110 literal para a troca de motor.
-
-> Toda obra nascida de BO, laudo ou caso concreto tem no PRONTO a linha `CASO-DE-ORIGEM: <pessoa, dia, comp> -> <resultado pela regra>`, portao ate o pouso. O LACO (c), toda PERGUNTA DE DESENHO e todo opus final comecam pela sonda do caso de origem na sombra: melhorou? Se nao melhorou, a obra se afastou do problema e, antes de mais uma volta, volta-se ao caso. [nao verificado]
-
-Fonte da redação — `x_1_aval.txt:1` (anexo).
-
-## 4. Skills
-
-Nenhuma das três exige duplicar a frase.
-
-- **cura-e-selos** já remete ao LACO e ao PRINCIPIO. `.claude/skills/cura-e-selos/SKILL.md:50-57`.
-- **paradas-e-avais** disciplina o registro e a liberação da pergunta de desenho. `.claude/skills/paradas-e-avais/SKILL.md:20-39`.
-- **fila-e-dossie** disciplina a abertura do dossiê e seus pré-requisitos. `.claude/skills/fila-e-dossie/SKILL.md:32-35`.
-
-O CLAUDE.md e as skills constituem um único texto de lei, cuja regra é atualizada onde mora. `CLAUDE.md:312-315`.
-
-**Pronto efetivo:** frase pousada e casos registrados nas obras abertas de BO [nao verificado], conforme `x_1_aval.txt:1` (anexo).
-
-Conferência somente em leitura. Uma janela de leitura do selo de regras preservadas excedeu o limite solicitado, alcançando 153 linhas.
-
-## 18/12 08:25 · sessao 1dede19fa1bf · - · - · origem=Ronald (tmux)
-
-Na faixa 924–1249, nenhuma obra de produto demonstrou simultaneamente defeito atual, impacto suficiente e liberdade de arquivos, conforme CLAUDE.md:233-239.
-
-- **COBPARC-FILA-V8-PARCIAL-JUSTIF** — defeito presente, arquivos livres, impacto [nao verificado]. A cobertura impede o ramo da justificativa em `app/escala/utils.py:1331-1387`, e `app/ponto/supra_juiz.py:419-424` mantém a cobrança do restante.
-- **E3-GRADE-SUBTIPO-FOLGA** — defeito presente, impacto [nao verificado]. `app/escala/utils.py:1342-1344` achata a ausência, `app/ponto/status_dia.py:141-142` devolve ausência, embora `app/ponto/precedencia.py:62-63` classifique ambos os subtipos como folga.
-
-**JA FEITAS:** JUSTIFICATIVA-ADMIN-FORA-DA-PORTA (`app/ponto/admin.py:19`, `app/core/admin.py:59-65`); E4CAL-CARD-LE-NUCLEO (`app/templates/colaboradores/partials/_calendario_grade.html:176-212`); V-FASE-AS-OF-UNIVERSO (`app/ponto/management/commands/censo_fase_12x36.py:109-111`); FASE-12X36-SEM-PAPEL-DA-ATA (`app/escala/services/fase_12x36.py:68-75`, `app/ponto/management/commands/censo_fase_12x36.py:180`); GRUPO-1-DATA-SAIDA-ESPERADA (`app/escala/utils.py:1001-1004`, `app/escala/servico_jornada.py:508-509`); API-NAO-TEM-PORTA-DE-ANEXAR-EM-AUSENCIA-EXISTENTE (`app/api/urls.py:83`, `app/api/views.py:3109-3117`).
-
-_4137 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4139 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
