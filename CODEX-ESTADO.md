@@ -1,7 +1,703 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 06:09** · publicado em **18/12/2026 06:10** (UTC-3)
+> Ultima resposta processada: **18/12/2026 06:16** · publicado em **18/12/2026 06:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 06:16 · sessao a099fa6ee43b · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: 8 dias com HE positiva identificados na sonda, somando 4.671,94 min | proximo: Ronald, pode enviar x_2, x_4 e o restante de x_1? | onde: x_1_sonda.jsonl:1-8
+
+O dado recebido termina durante o JSONDUMP de col155 em 14/11. A comparação com os valores anteriores depende dos anexos x_2 e x_4 [nao verificado].
+
+### Tabela de classificação
+
+Os minutos abaixo são os valores simulados. A numeração de x_1 começa no primeiro JSONDUMP recebido.
+
+| Colab | Dia | Rubrica | Min | Causa | Linha x_1 | Arquivo:linha | Dono muda? | Minuto novo ou mudança de dia? |
+|---|---|---|---:|---|---|---|---|---|
+| col879 | 16/10 | HE50 + HE100 | 120 + 627 | **4 — DecisaoHE autorizada de 17/10** | 1 | app/ponto/motor_calculo_v2.py:1881,1933,2691 | Sim, juiz 17→pago 16 | Pagamento anterior [nao verificado] |
+| col924 | 21/09 | HE50 + HE100 | 120 + 665,90 | **3 — RAMO2(b)** | 2 | app/ponto/janela_he.py:183-191 | Juiz e pago em 21/09 | [nao verificado] |
+| col934 | 16/10 | HE50 + HE100 | 120 + 537,61 | **3 — RAMO2(b)** | 3 | app/ponto/janela_he.py:183-191 | Batida de 17 absorvida como saída de 16 | [nao verificado] |
+| col988 | 16/10 | HE50 + HE100 | 120 + 324,62 | **2 — L-084** | 4 | app/ponto/motor_calculo_v2.py:1746-1758,2691 | Sim, juiz 17→pago 16 | [nao verificado] |
+| col988 | 29/10 | HE50 + HE100 | 120 + 620,81 | **2 — L-084** | 5 | app/ponto/motor_calculo_v2.py:1746-1758,2691 | Período aberto de 30→29, com zero trabalhado | [nao verificado] |
+| col129 | 02/11 | HE100 feriado | 432 | **5 — Dobra de feriado** | 6 | app/ponto/motor_calculo_v2.py:1037,2002-2016 | Juiz e pago em 02/11 | [nao verificado] |
+| col129 | 08/11 | HE100 feriado | 432 | **5 — Dobra de feriado** | 7 | app/ponto/motor_calculo_v2.py:1037,2002-2016 | Juiz e pago em 08/11 | [nao verificado] |
+| col129 | 15/11 | HE100 feriado | 432 | **5 — Dobra de feriado** | 8 | app/ponto/motor_calculo_v2.py:1037,2002-2016 | Juiz e pago em 15/11 | [nao verificado] |
+
+A coluna de dono descreve a relação entre o juiz e o dia pago na própria simulação. A mudança histórica em relação ao DIFF permanece [nao verificado].
+
+### Conferência dos dois casos do laudo
+
+**col879 — 16/10, 1.767 minutos**
+
+A sonda confirma dois períodos pagos no dia 16.
+
+- 16/10, 20h até 17/10, 05h — 480 min trabalhados.
+- 17/10, 08h até 18/10, 05h27 — 1.287 min trabalhados, dos quais 747 de HE.
+
+Total de **1.767 min**, com intervalo de três horas entre os períodos. O segundo herda o dia do primeiro pela regra de até seis horas. A janela de 17/10 retorna `autorizado=true`, enquanto a decisão de 16/10 é `nao`. Isso explica por que a autorização de outro dia produz HE na linha do dia 16. `x_1_sonda.jsonl:1`, `app/ponto/motor_calculo_v2.py:1837,1933-1934,2663-2691`.
+
+Se os 747 minutos já estavam pagos em 17/10 anteriormente, [nao verificado].
+
+**col934 — desaparecimento de 17/10**
+
+A batida PK 129443, de 17/10 às 06h56, gravada como `E`, aparece no juiz como saída do turno iniciado em 16/10. O motor recebe essa saída e consolida o período em 16/10, com 1.377,61 min trabalhados e 657,61 min de HE. `x_1_sonda.jsonl:3`, `app/ponto/adaptador_motor.py:71-81`, `app/ponto/janela_he.py:183-191`.
+
+Isso explica a absorção da batida de 17/10. O desaparecimento efetivo da linha de pagamento anterior e seu saldo dependem de x_4 [nao verificado].
+
+### Minutos por causa
+
+| Causa | HE simulada (min) | Fonte |
+|---|---:|---|
+| 1 — Janela desligada | 0 | x_1_sonda.jsonl:1-8 |
+| 2 — L-084 | 1.185,43 | x_1_sonda.jsonl:4-5 |
+| 3 — RAMO2(b) | 1.443,51 | x_1_sonda.jsonl:2-3 |
+| 4 — DecisaoHE autorizada | 747,00 | x_1_sonda.jsonl:1 |
+| 5 — Dobra de feriado | 1.296,00 | x_1_sonda.jsonl:6-8 |
+| **Total simulado** | **4.671,94** | x_1_sonda.jsonl:1-8 |
+
+A HE100 feriado é contabilizada uma única vez, pois integra HE100 (`app/ponto/motor_calculo_v2.py:2012`).
+
+**Total de minutos NOVOS pagos: [nao verificado].** Faltam os deltas de x_4 para descontar os minutos anteriormente pagos em outros dias.
+
+## 18/12 06:12 · sessao dfb932ebf9ba · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+Entregue em [app/r.md](r.md:3).
+
+- **x_1 — equivalente.** `cascade` é uma recusa inalcançável. Sai da bateria. [Prova](r.md:5)
+- **x_2 — equivalente.** Ambas as consultas produzem o mesmo lote de donos. Sai da bateria. [Prova](r.md:13)
+- **x_3 — teste entregue.** Restaurar `_operacao(sql)` provoca o FAIL esperado ao confundir a trava anterior com o UPDATE em execução. [Teste](ponto/tests/test_f4e_ordem_batida.py:299)
+
+Certificação RED-CERTO pelo Code [nao verificado].
+
+## 18/12 06:12 · sessao a125f7599dc8 · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: script | proximo: rodar na sombra | onde: logs/sombra/causas_he_t9.py
+
+ARQUIVO: logs/sombra/causas_he_t9.py
+
+```python
+import sys
+
+sys.dont_write_bytecode = True
+
+import io
+import json
+import logging
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import date, datetime, time, timedelta
+from decimal import Decimal
+from unittest.mock import Mock, patch
+
+from django.conf import settings
+from django.db import connection, transaction
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from colaboradores.models import Colaborador
+from core.feriados import feriados_do_colab
+from escala.servico_jornada import escala_vigente
+from ponto import janela_he as jh
+from ponto.janelas import janela_fechamento
+from ponto.models import DecisaoHE, DiaPago
+from ponto.motor_calculo_v2 import MotorBase, localizar
+from ponto.services import dia_pago
+from ponto.services.fechamento import (
+    apurar_por_fatia,
+    recalcular_fechamento_mes,
+)
+from ponto.turnos import turnos_do_colab
+
+
+ANO = 2026
+UM_DIA = timedelta(days=1)
+
+# Alvos do anexo x_1 e competencias do x_2.
+# Col155: dia especifico [nao verificado].
+ALVOS = {
+    (879, 10): [date(ANO, 10, 16)],
+    (924, 10): [date(ANO, 9, 21)],
+    (934, 10): [date(ANO, 10, 16)],
+    (988, 10): [date(ANO, 10, 16)],
+    (988, 11): [date(ANO, 10, 29)],
+    (129, 11): [date(ANO, 11, d) for d in (2, 8, 15)],
+    (155, 11): None,
+}
+
+
+def minuto_relogio(t):
+    return (
+        t.hour * 60 + t.minute
+        + t.second / 60 + t.microsecond / 60000000
+    )
+
+
+def serializar(obj):
+    if isinstance(obj, datetime):
+        local = timezone.localtime(localizar(obj))
+        return {
+            "dia": local.date().isoformat(),
+            "min": minuto_relogio(local),
+        }
+    if isinstance(obj, date):
+        return obj.isoformat()
+    if isinstance(obj, time):
+        return minuto_relogio(obj)
+    if isinstance(obj, Decimal):
+        return str(obj)
+    raise TypeError(type(obj).__name__)
+
+
+def batida(b):
+    if b is None:
+        return None
+    return {
+        "pk": getattr(b, "pk", None),
+        "local": timezone.localtime(b.timestamp),
+        "tipo": b.tipo,
+        "intervalo": getattr(b, "is_intervalo", None),
+    }
+
+
+# app/ponto/motor_calculo_v2.py:1544-1567
+def cadastro_janela(emp):
+    if emp is None:
+        return None
+    return {
+        "empresa_pk": emp.pk,
+        "ativa": emp.janela_he_ativa,
+        "desde": emp.janela_he_desde,
+        "saida_ativa": emp.janela_he_saida_ativa,
+        "piso_min": emp.janela_he_piso_min,
+        "teto_entrada_min": emp.janela_he_teto_min,
+        "teto_saida_min": emp.janela_he_saida_teto_min,
+    }
+
+
+# Distancias assinadas, com os helpers reais da janela.
+# app/ponto/janela_he.py:44-68,139-147
+# app/ponto/motor_calculo_v2.py:1746-1749
+def distancias(entrada, saida, marcos, dia_juiz):
+    if entrada is None or not marcos or marcos[0] is None:
+        return None
+
+    hi, hf = marcos[:2]
+    e, s = localizar(entrada), localizar(saida)
+    ms = jh.marco_de_saida(s, hi, hf, e, dia_juiz)
+
+    return {
+        "entrada_min": -jh.minutos_ate_o_marco(e, hi, dia_juiz),
+        "saida_min": (
+            -jh.minutos_apos_o_marco(s, ms)
+            if ms is not None else None
+        ),
+        "marco_saida": ms,
+    }
+
+
+# app/ponto/turnos.py:43,1840-1855
+def turno(t, marcos):
+    return {
+        "dono": t.data_turno,
+        "entrada": batida(t.entrada),
+        "saida": batida(t.saida),
+        "aberto": t.aberto,
+        "cruza_meia_noite": t.cross_meianoite,
+        "batidas": [batida(b) for b in t.batidas],
+        "distancias_min": distancias(
+            t.entrada.timestamp if t.entrada else None,
+            t.saida.timestamp if t.saida else None,
+            marcos,
+            t.data_turno,
+        ),
+    }
+
+
+def batidas_proximas(batidas, dia):
+    return [
+        batida(b) for b in batidas
+        if dia - UM_DIA
+        <= timezone.localtime(b.timestamp).date()
+        <= dia + UM_DIA
+    ]
+
+
+# Observa os retornos REAIS durante a apuracao da folha.
+# app/ponto/services/fechamento.py:965-967,410-442
+# app/ponto/services/espelho.py:1212-1220
+def criar_trace(fatias, batidas_competencia):
+    metodos = (
+        "calcular_mes",
+        "_empresa_da_janela_do_dia",
+        "_janela_do_dia",
+        "_saida_efetiva",
+        "_feriado_dobra_no_dia",
+        "_dia_sem_previsto_fora_da_janela",
+    )
+    codigos = {
+        getattr(MotorBase, nome).__code__: nome
+        for nome in metodos
+    }
+    codigos[jh.saida_efetiva.__code__] = "janela_he.saida_efetiva"
+
+    codigo_fatia = apurar_por_fatia.__code__
+    codigo_fechamento = recalcular_fechamento_mes.__code__
+
+    def trace(frame, event, arg):
+        if event != "call":
+            return None
+
+        if (
+            frame.f_code == codigo_fatia
+            and frame.f_back.f_code == codigo_fechamento
+        ):
+            batidas_competencia[:] = list(frame.f_locals["batidas"])
+            return None
+
+        nome = codigos.get(frame.f_code)
+        if nome is None:
+            return None
+
+        ancestral = frame.f_back
+        while ancestral is not None:
+            if ancestral.f_code == codigo_fatia:
+                break
+            ancestral = ancestral.f_back
+
+        if (
+            ancestral is None
+            or ancestral.f_back.f_code != codigo_fechamento
+        ):
+            return None
+
+        contexto = ancestral.f_locals
+        motor = frame.f_locals.get("self")
+
+        if nome == "janela_he.saida_efetiva":
+            motor = frame.f_back.f_locals.get("self")
+
+        if not isinstance(motor, MotorBase):
+            return None
+
+        fatia = fatias.setdefault(id(motor), {
+            "motor": motor,
+            "escala_pk": contexto["esc"].pk,
+            "ini": contexto["fatia_ini"],
+            "fim": contexto["fatia_fim"],
+            "dias": set(contexto["_dias_da_fatia"]),
+            "eventos": [],
+            "turnos": [],
+            "batidas": [],
+        })
+
+        if nome == "calcular_mes":
+            fatia["batidas"] = list(frame.f_locals["batidas"])
+
+        def retorno(f, evento, valor):
+            if evento != "return":
+                return retorno
+
+            v = f.f_locals
+            linha = f.f_lineno
+
+            if nome == "calcular_mes":
+                # app/ponto/motor_calculo_v2.py:2656-2657
+                fatia["turnos"] = list(
+                    getattr(motor, "_turnos_juiz_calc", ())
+                )
+                return retorno
+
+            pai = (
+                f.f_back.f_locals
+                if nome == "janela_he.saida_efetiva"
+                else v
+            )
+
+            entrada = pai.get("entrada")
+            saida = pai.get("saida")
+            if nome == "_dia_sem_previsto_fora_da_janela":
+                saida = v["periodo"].saida
+
+            dia = v.get("dia")
+            dia_juiz = None
+
+            if entrada is not None:
+                # app/ponto/motor_calculo_v2.py:1039-1054
+                dia_motor, dia_juiz = motor._dia_do_turno_do_par(
+                    entrada
+                )
+                if dia is None:
+                    dia = dia_motor
+
+            dia_pago = None
+            anterior = f.f_back
+            while anterior is not None and anterior is not ancestral:
+                if anterior.f_code.co_name == "calcular_periodo":
+                    dia_pago = anterior.f_locals.get("dia_jornada")
+                if anterior.f_code == MotorBase.calcular_mes.__code__:
+                    dia_pago = (
+                        dia_pago
+                        or anterior.f_locals.get("data_jornada")
+                    )
+                    break
+                anterior = anterior.f_back
+
+            registro = {
+                "funcao": nome,
+                "linha_retorno": linha,
+                "dia": dia,
+                "dia_juiz": dia_juiz,
+                "dia_pago": dia_pago,
+                "entrada": entrada,
+                "saida": saida,
+            }
+
+            if nome == "_empresa_da_janela_do_dia":
+                registro.update({
+                    "vigente_no_dia": valor is not None,
+                    "cadastro": cadastro_janela(
+                        getattr(motor, "_empresa_da_janela", None)
+                    ),
+                })
+
+            elif nome == "_janela_do_dia":
+                # app/ponto/motor_calculo_v2.py:1711-1837
+                registro.update({
+                    "janela": valor,
+                    "marcos_lidos": v.get("_marcos"),
+                    "dist_entrada_par_min": v.get("_dist_e"),
+                    "dist_saida_par_min": v.get("_dist_s"),
+                    "dist_entrada_dia_min": v.get("_de_b"),
+                    "dist_saida_dia_min": v.get("_ds_b"),
+                    "entrada_do_dia": v.get("_ed_b"),
+                    "saida_do_dia": v.get("_sd_b"),
+                    "L084_excluiu_janela": linha in (1758, 1813),
+                    "folga_do_par": getattr(
+                        motor, "_folga_do_par", {}
+                    ).get(entrada),
+                })
+
+            elif nome == "_saida_efetiva":
+                # app/ponto/motor_calculo_v2.py:1927-1948
+                registro["retorno"] = valor
+
+            elif nome == "janela_he.saida_efetiva":
+                # app/ponto/janela_he.py:183-191
+                registro.update({
+                    "marco_saida": v["marco_saida"],
+                    "ramo2_b": linha == 191 if valor is not None else None,
+                    "retorno": valor,
+                })
+
+            elif nome == "_feriado_dobra_no_dia":
+                # app/ponto/motor_calculo_v2.py:1017-1037
+                registro["dobra"] = valor
+
+            elif nome == "_dia_sem_previsto_fora_da_janela":
+                # app/ponto/motor_calculo_v2.py:1608-1676
+                registro.update({
+                    "folga": v.get("_por_folga"),
+                    "minutos_bloqueados": v.get("_m"),
+                })
+
+            fatia["eventos"].append(registro)
+            return retorno
+
+        return retorno
+
+    return trace
+
+
+def apurar(colab, mes):
+    fatias = {}
+    batidas_competencia = []
+    linhas = {}
+    periodos = []
+    chamadas_lavra = 0
+
+    lavrar_real = dia_pago.lavrar
+
+    # Mesmo mecanismo de interceptacao do anexo x_3.
+    # app/ponto/services/dia_pago.py:160-396
+    # app/ponto/services/fechamento.py:1423-1515
+    def capturar(c, mes_lavra, ano_lavra, **kwargs):
+        nonlocal chamadas_lavra
+
+        if kwargs.get("versao") == "oraculo":
+            return 0
+
+        if (c.pk, mes_lavra, ano_lavra) != (colab.pk, mes, ANO):
+            raise RuntimeError("lavra divergente")
+
+        chamadas_lavra += 1
+
+        # Le a classificacao e o dono publicados pelo motor. [nao verificado]
+        # app/ponto/services/dia_pago.py:109-127,198-278
+        mapa = kwargs["dia_da_jornada"]
+
+        grupos = {
+            "normal": kwargs["periodos"],
+            "ft_certa": kwargs["ft_certa"],
+            "ft_sem_escala": kwargs["ft_sem_escala"],
+            "ft_feriado": [f[0] for f in kwargs["ft_feriado"]],
+        }
+
+        for grupo, lista in grupos.items():
+            for p in lista:
+                periodos.append({
+                    "dia_pago": dia_pago._dia_de(p, mapa),
+                    "dia_motor": mapa.get(id(p)),
+                    "grupo": grupo,
+                    "entrada": p.entrada,
+                    "saida": p.saida,
+                    "entrada_efetiva": p.efetivo_entrada,
+                    "saida_efetiva": p.efetivo_saida,
+                    "saida_base_he": p.saida_da_base_da_he,
+                    "trabalhado_min": p.minutos_trabalhados,
+                    "base_he_min": p.minutos_base_da_he,
+                    "fora_janela_min": p.minutos_fora_janela,
+                    "HE50_min": p.minutos_extra_50,
+                    "HE100_min": p.minutos_extra_100,
+                    "HE100_feriado_min": p.minutos_extra_100_feriado,
+                    "intra_min": p.minutos_intrajornada_indenizada,
+                })
+
+        destino = Mock()
+        destino.delete.return_value = (0, {})
+
+        with patch.object(
+            DiaPago.objects, "filter", return_value=destino
+        ) as filtro, patch.object(
+            DiaPago.objects, "bulk_create",
+            side_effect=lambda novas: novas,
+        ) as gravacao:
+            quantidade = lavrar_real(
+                c, mes_lavra, ano_lavra, **kwargs
+            )
+
+        filtro.assert_called_once_with(
+            colaborador=c, mes=mes, ano=ANO, versao="motor"
+        )
+        destino.delete.assert_called_once_with()
+        gravacao.assert_called_once()
+
+        novas = gravacao.call_args.args[0]
+        if quantidade != len(novas):
+            raise RuntimeError("lote incompleto")
+
+        # app/ponto/services/dia_pago.py:202-207,261-267,368-390
+        for linha in novas:
+            if linha.tipo != DiaPago.TIPO_DIA:
+                continue
+
+            if linha.data in linhas:
+                raise RuntimeError("dia duplicado")
+
+            linhas[linha.data] = {
+                "trabalhado_min": Decimal(str(linha.horas_trabalhadas)) * 60,
+                "HE50_min": Decimal(str(linha.horas_extras_50)) * 60,
+                "HE100_min": Decimal(str(linha.horas_extras_100)) * 60,
+                "HE100_feriado_min": (
+                    Decimal(str(linha.horas_extras_100_feriado)) * 60
+                ),
+            }
+
+        return quantidade
+
+    trace_anterior = sys.gettrace()
+
+    with patch.object(dia_pago, "lavrar", new=capturar):
+        try:
+            sys.settrace(criar_trace(fatias, batidas_competencia))
+
+            # app/ponto/services/fechamento.py:627-651,720-727
+            fechamentos = recalcular_fechamento_mes(
+                mes,
+                ANO,
+                colaborador_ids=[colab.pk],
+                somente_leitura=True,
+                lavrar_dias_pagos=True,
+                retornar_objeto=True,
+                propagar_falha=True,
+            )
+        finally:
+            sys.settrace(trace_anterior)
+
+    if set(fechamentos) != {colab.pk} or chamadas_lavra != 1:
+        raise RuntimeError("apuracao incompleta")
+
+    return fatias, batidas_competencia, linhas, periodos
+
+
+def sondar(colab, mes, datas):
+    # app/ponto/janelas.py:66-69
+    ini, fim = janela_fechamento(mes, ANO, colab.empresa)
+
+    if datas is None:
+        datas = [
+            ini + timedelta(days=i)
+            for i in range((fim - ini).days + 1)
+        ]
+
+    fatias, batidas, linhas, periodos = apurar(colab, mes)
+
+    # Juiz historico real do pareamento.
+    # app/ponto/turnos.py:1840-1938
+    historico = turnos_do_colab(colab, ini, fim + UM_DIA)
+
+    # app/core/feriados.py:135-167
+    feriados = feriados_do_colab(colab, ini, fim + UM_DIA)
+
+    cache_marcos = {}
+
+    def marcos_ec(dia):
+        if dia not in cache_marcos:
+            # app/escala/servico_jornada.py:15-60
+            # app/escala/models.py:1237-1272
+            ec = escala_vigente(colab, dia)
+            cache_marcos[dia] = (
+                ec.pk if ec else None,
+                ec.marcos_do_dia(dia) if ec else None,
+            )
+        return cache_marcos[dia]
+
+    for fatia in fatias.values():
+        m = fatia["motor"]
+
+        fatia["janela_lida_na_apuracao"] = getattr(
+            m, "_janela_lida", False
+        )
+        fatia["decisoes_lidas_na_apuracao"] = getattr(
+            m, "_he_decisoes_lidas", False
+        )
+
+        # Consulta pelo carregador REAL, inclusive recusas do sistema.
+        # app/ponto/motor_calculo_v2.py:1569-1593
+        m._carregar_decisoes_he()
+
+    for dia in datas:
+        dias_turnos = (dia, dia + UM_DIA)
+        ec_pk, marcos = marcos_ec(dia)
+
+        # app/ponto/models.py:1315-1320,1347-1365
+        decisoes = list(
+            DecisaoHE.objects.vigentes().filter(
+                colaborador_id=colab.pk, data=dia
+            ).values(
+                "pk", "estado", "origem", "minutos_na_decisao"
+            )
+        )
+
+        dump = {
+            "empresa_pk": colab.empresa_id,
+            "colaborador_pk": colab.pk,
+            "ano": ANO,
+            "mes": mes,
+            "dia": dia,
+            "competencia": [ini, fim],
+            "escala_pk": ec_pk,
+            "marcos_hi_hf_hii_hfi_min": marcos,
+            "cadastro_empresa": cadastro_janela(colab.empresa),
+            "decisoes_vigentes": decisoes,
+            "feriado": dia in feriados,
+            "dia_pago_simulado_min": linhas.get(dia),
+            "batidas_apuraveis": batidas_proximas(batidas, dia),
+            "periodos": [
+                p for p in periodos if p["dia_pago"] == dia
+            ],
+            "turnos_do_colab": [
+                turno(t, marcos_ec(t.data_turno)[1])
+                for t in historico if t.data_turno in dias_turnos
+            ],
+            "fatias": [],
+        }
+
+        for fatia in fatias.values():
+            m = fatia["motor"]
+
+            eventos = [
+                e for e in fatia["eventos"]
+                if dia in (e["dia"], e["dia_pago"], e["dia_juiz"])
+            ]
+
+            turnos = [
+                t for t in fatia["turnos"]
+                if t.data_turno in dias_turnos
+            ]
+
+            if dia not in fatia["dias"] and not eventos and not turnos:
+                continue
+
+            # Consultas diagnosticas nas instancias REAIS da fatia.
+            # app/ponto/motor_calculo_v2.py:1544-1593,2543-2544
+            emp_vigente = m._empresa_da_janela_do_dia(dia)
+            mapa_decisoes = getattr(m, "_he_decisoes", None)
+            md = getattr(m, "_marcos_do_dia_fn", None)
+
+            marcos_motor = md(dia) if callable(md) else None
+
+            for e in eventos:
+                if e["funcao"] == "_janela_do_dia":
+                    mk = (
+                        md(e["dia"])
+                        if callable(md) and e["dia"] is not None
+                        else None
+                    )
+                    e["distancias_consulta_min"] = distancias(
+                        e["entrada"], e["saida"], mk, e["dia_juiz"]
+                    )
+
+            ramo2 = [
+                e["ramo2_b"] for e in eventos
+                if e["funcao"] == "janela_he.saida_efetiva"
+                and e["ramo2_b"] is not None
+            ]
+
+            dump["fatias"].append({
+                "escala_pk": fatia["escala_pk"],
+                "inicio": fatia["ini"],
+                "fim": fatia["fim"],
+                "dia_coberto": dia in fatia["dias"],
+                "janela_lida_na_apuracao": (
+                    fatia["janela_lida_na_apuracao"]
+                ),
+                "janela_vigente_no_dia": emp_vigente is not None,
+                "janela_do_motor": cadastro_janela(
+                    getattr(m, "_empresa_da_janela", None)
+                ),
+                "decisoes_lidas_na_apuracao": (
+                    fatia["decisoes_lidas_na_apuracao"]
+                ),
+                "leitura_decisoes_ok": mapa_decisoes is not None,
+                "estado_decisao_motor": (
+                    mapa_decisoes.get(dia)
+                    if mapa_decisoes is not None else None
+                ),
+                "marcos_motor_min": marcos_motor,
+                # app/ponto/motor_calculo_v2.py:1017-1037,1076-1087
+                "feriado_motor": m.eh_feriado(dia),
+                "feriado_em_dobra": bool(m.feriado_em_dobra),
+                "dobra_motor": m._feriado_dobra_no_dia(dia),
+                "ramo2_b": any(ramo2) if ramo2 else None,
+                "batidas_da_fatia": batidas_proximas(
+                    fatia["batidas"], dia
+                ),
+                "turnos_juiz_motor": [
+                    turno(
+                        t,
+                        md(t.data_turno) if callable(md) else None,
+                    )
+                    for t in turnos
+                ],
+                "eventos_motor": eventos,
+            })
+
+        yield dump
+
+
+def cole
+
+[truncado em 20000 de 21822 caracteres]
 
 ## 18/12 06:09 · sessao aa61f99609a0 · O317 · construtor · origem=Code
 
@@ -489,804 +1185,4 @@ O bwrap recusou a criação de namespace. RED real, mutantes e bateria [nao veri
 
 A razão histórica de a bw4 não apresentar esse vermelho também permanece [nao verificado].
 
-## 18/12 05:14 · sessao 92344d426b80 · O122-ETAPA-2 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 9 | proximo: LAÇO (c), completar a equivalência entre busca e tela | onde: app/escala/views.py:139
-
-## BLOQUEIOS
-
-### B1 residual — a busca ainda renderiza uma linha que a tela não apresenta
-
-O redesenho resolveu a fonte paralela nas raízes e filhas alcançáveis. Restou um contraexemplo na hierarquia legada, reproduzível com a fixture existente em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:292-298`.
-
-Para o tipo autorreferente dessa fixture, consultar `q=📋`:
-
-- O leitor renderiza o fragmento de filha porque `template_pai_id` está preenchido. `app/escala/views.py:139-148`
-- Esse fragmento contém o emoji de copiar escala. `app/templates/escala/_tipos_resultado.html:44`
-- A tela efetivamente apresenta o tipo no aviso de hierarquia, que contém código, nome, contador e pessoas. O emoji e o atributo `data-nome` estão ausentes dessa linha. `app/escala/views.py:308-313` · `app/templates/escala/_tipos_resultado.html:73-88`
-- O casamento textual inclui a pessoa nas três leituras pela linha de filha renderizada exclusivamente para a busca. `app/escala/views.py:217-235,271,356`
-
-A propriedade exigida pelo x_3 continua violada nesse caso. O próprio oráculo exclui as linhas `tipo-inalcancavel-*` e a fixture da propriedade contém somente tipos alcançáveis. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:84,568-569`
-
-Resultado deduzido da árvore. Execução e incidência em produção [nao verificado].
-
-### B novo — busca por pessoa pode retornar uso sem destacar a escala nem abrir o painel
-
-Considere uma pessoa chamada `João`, vinculada a uma escala cujo texto não contém `joao`, consultando `q=joao`.
-
-- `por_pessoa` usa a comparação em caixa alta de `cfiltro`, que preserva o acento. `app/escala/views.py:226` · `app/core/filtro.py:200-203`
-- O casamento combinado dobra o nome, encontra a pessoa e conserva seu vínculo no recorte. `app/escala/views.py:93-96,228-230`
-- `tipos_de_pessoas` recebe exclusivamente os resultados de `por_pessoa`. Consequentemente, o contador e o JSON incluem a pessoa, mas o destaque e a abertura automática do painel não acontecem. `app/escala/views.py:231,273-281,354-364`
-
-A c11 introduziu essa diferença entre os dois caminhos de casamento. A abertura do painel e o destaque fazem parte do comportamento exigido para a busca por pessoa. `app/docs/PROMPTS.md:1524` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:337-354`
-
-Execução do contraexemplo [nao verificado].
-
-## 1. Decisão do x_3
-
-| Verificação | Parecer |
-|---|---|
-| Derivador `_texto_busca_tipo` | Removido. O caminho textual passa por `_textos_das_linhas`. `app/escala/views.py:133-149,217` |
-| Fragmento compartilhado | Confirmado para raízes e filhas alcançáveis. `app/templates/escala/_tipos_resultado.html:2-49,57,60` |
-| Escritor de `data-nome` | A própria tag entrega HTML, atributo e desenho. `app/core/templatetags/hasner_filters.py:76-109` |
-| Extração textual | Nós concatenados sem separador intermediário, entidades decodificadas e atributo da linha acrescentado. `app/escala/views.py:107-123` |
-| Fold | `lower()` seguido de NFD e remoção de marcas, conforme o algoritmo do JS. `app/escala/views.py:93-96` · `app/static/js/hasner-filter.js:4-5` |
-| JSON | Compartilha o leitor textual da lista. `app/escala/views.py:210-217,356` |
-| `para_busca` | Removido da assinatura e do chamador do wizard. `app/core/templatetags/hasner_filters.py:239` · `app/templates/escala/_wizard_preview.html:12` |
-
-A ressalva arquitetural é o B1 acima. O template possui uma terceira apresentação efetiva de tipo, o aviso de hierarquia, que ficou fora da seleção do fragmento pesquisável. `app/templates/escala/_tipos_resultado.html:73-88` · `app/escala/views.py:139-144`
-
-## 2. Contraexemplos e RED
-
-| Contraexemplo | Cobertura na candidata |
-|---|---|
-| `SemanalEquipe` | Raiz e filha, pela concatenação dos nós. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:598` |
-| `STRAẞE` → `straße` | Raiz e filha, pelo fold. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:599` |
-| `2 filhos` | Inclui a variante sem pessoa. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:558-559,599` |
-| Apelido integral e truncado | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:497-516,600` |
-| `sistema` | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:518-524,601` |
-| Termos separados, acentos e ordem invertida | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:526-540,601-602` |
-| Legado dia 7 | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:542-549,602` |
-| Duas pausas e contribuição do nome canônico | `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:603-605` |
-| Termos ausentes | `palavraausente`, `strasse` e comparação negativa por tipo. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:611-645` |
-
-**O RED é independente do leitor de produção.** Extrai texto das respostas HTTP sem `q`, compara lista e fragmento e calcula as correspondências esperadas com seu próprio parser e fold. O único dublê desse teste altera o apelido após a leitura real do banco, para exercitar a truncagem acima do limite persistido. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:70-107,150-157,581-595`
-
-As três leituras têm asserções de destaque, contador ou total e identidade das pessoas. CPF é tratado explicitamente como outra porta de busca. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:621-645`
-
-**Mordida na c10 por asserção, demonstrável por leitura.** O `2 filhos` exigido na linha 599 encontra na c10 o literal `2 filhas`, segundo o hunk fornecido em `x_1_delta_c11.patch`. A asserção explícita da fonte falha na linha 609. `SemanalEquipe` também produz divergência nas asserções 634 e 644, pelo derivador removido no mesmo delta.
-
-A execução específica do RED sobre a c10 [nao verificado]. O `x_9_red.txt:1-6` registra os 84 testes da candidata e as quatro falhas do RED da c12, todas relacionadas aos selos. [nao verificado]
-
-## 3. Regressões
-
-| Item | Parecer |
-|---|---|
-| Consultas | Os tetos de 7/7/8/5/6 estão presentes no teste, com comparação da frota pequena e ampliada. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:751-805` |
-| JSON textual | Substitui a releitura de postos pela consulta do catálogo e mantém prefetch em lote dos personalizados. `app/escala/views.py:173-178,210-216` |
-| Hora numérica | Porta exclusiva de início, com as mesmas faixas. `app/escala/views.py:152-163,169-171,206-208` |
-| Só em uso | Omitir zeros e preservar raiz com uso próprio ou descendente continua protegido. `app/escala/views.py:254-258` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:314-335` |
-| Contador de filhos | Mudou deliberadamente para o total de descendentes cadastrados, inclusive os ocultados pelo recorte. `app/escala/views.py:254-257` · `app/templates/escala/_tipos_resultado.html:17` |
-| Legado dia 7 | Mantém proteção nos dois nomes canônicos, com recuperação do desenho. `app/core/templatetags/hasner_filters.py:81-109` |
-| Tipo excluído concorrentemente | Lista e fragmento preservam o descarte anterior ao recorte. O JSON textual agora também carrega o catálogo e aplica esse descarte. `app/escala/views.py:178,192-195,270` |
-| Posto excluído concorrentemente | A fonte do posto mudou exclusivamente no JSON textual. Há piora na fila 7, detalhada abaixo. `app/escala/views.py:173-190` |
-
-A contagem efetivamente medida das consultas e a execução dos testes concorrentes [nao verificado]. [nao verificado]
-
-## 4. Mutantes antigos
-
-O x_5 fornece os onze nomes, sem o conteúdo dos patches. Busquei seus identificadores na cópia. A correspondência exata dos hunks originais e a aplicação ou morte dos substitutos ficam [nao verificado].
-
-| Mutante | Propriedade e proteção atual |
-|---|---|
-| `c7_1.patch` | Propriedade original [nao verificado]. |
-| `c7_2.patch` | Propriedade original [nao verificado]. |
-| `c7_3.patch` | Propriedade original [nao verificado]. |
-| `c8_m09_sem_rotulo.patch` | Sítio do derivador removido. A contribuição do texto visível está protegida. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:598,634-645` |
-| `c8_m15_volta_nome_canonico.patch` | Sítio do leitor antigo removido. A insuficiência do canônico isolado está protegida pelos casos obrigatórios. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:598-609` |
-| `m06_hora_fim.patch` | Exclusividade do início protegida. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:372-392` |
-| `m08_hora_vira_texto.patch` | Exclusividade da porta numérica protegida. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:410-420` |
-| `m10_sem_praca.patch` | Recorte por praça protegido nas três leituras. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:159-187,712-719` |
-| `m15_sem_prefetch.patch` | Orçamento de consultas e escalabilidade protegidos. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:751-833` |
-| `m16_ordem_da_c5.patch` | Leitura tardia do catálogo protegida pelo nascimento do tipo no gancho real. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:189-229` |
-| `m17_descarte_calado.patch` | Se a propriedade original é impedir o desaparecimento silencioso de tipos inalcançáveis, permanece protegida. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:292-312` |
-
-Os três mutantes c7 não têm informação suficiente para propor um rebase fiel. Os oito blocos abaixo são propostas de substituição pela propriedade inferida dos nomes, sobre os sítios atuais.
-
-**c8_m09_sem_rotulo.patch**
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -119,5 +119,5 @@
-     def handle_data(self, data):
-         self.nos.append(data)
- 
-     def texto(self):
--        return ''.join(self.nos) + ' ' + (self.nome or '')
-+        return self.nome or ''
-```
-
-**c8_m15_volta_nome_canonico.patch**
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -145,5 +145,8 @@
-         leitor = _TextoLinha()
-         leitor.feed(fragmento.render(contexto).strip())
-         leitor.close()
--        textos[tipo.pk] = _dobrar_texto_busca(leitor.texto())
-+        try:
-+            textos[tipo.pk] = _dobrar_texto_busca(tipo.nome_canonico())
-+        except Exception:
-+            textos[tipo.pk] = ''
-     return textos
-```
-
-**m06_hora_fim.patch**
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -206,3 +206,4 @@
-         if so_hora:
--            tipos_encontrados = {t.pk for t in tipos if _hora_inicio_casa(hora, t.hora_inicio)}
-+            tipos_encontrados = {t.pk for t in tipos if _hora_inicio_casa(hora, t.hora_inicio)
-+                                 or _hora_inicio_casa(hora, t.hora_fim)}
-             recorte = [p for p in recorte if p['escala'].pk in tipos_encontrados]
-```
-
-**m08_hora_vira_texto.patch**
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -169,4 +169,4 @@
-     busca = filtro.get('q') or ''
-     hora = int(busca) if len(busca) <= 2 and busca.isascii() and busca.isdecimal() else None
--    so_hora = hora is not None and hora <= 23
-+    so_hora = False
-     json_textual = tipos is None and bool(busca) and not so_hora
-```
-
-**m10_sem_praca.patch**
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -197,4 +197,4 @@
-     recorte = cfiltro.aplicar(
--        populacao, {campo: valor for campo, valor in filtro.items() if campo != 'q'},
-+        populacao, {campo: valor for campo, valor in filtro.items() if campo not in ('q', 'praca')},
-         leitor={'praca': lambda p: p['posto'].praca_id},
-     )
-```
-
-**m15_sem_prefetch.patch**
-
-Considerando como alvo o prefetch do JSON textual, reescrito pela c11. O alvo original exato [nao verificado].
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -211,7 +211,4 @@
-             if json_textual:
-                 ids_recorte = {p['escala'].pk for p in recorte}
-                 tipos_lidos = [t for t in tipos if t.pk in ids_recorte]
--                prefetch_related_objects(
--                    [t for t in tipos_lidos if t.tipo_ciclo == TipoEscala.CICLO_PERSONALIZADO], 'blocos_ciclo',
--                )
-             textos = _textos_das_linhas(tipos, tipos_lidos, recorte)
-```
-
-**m16_ordem_da_c5.patch**
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -268,5 +268,5 @@
-     # ordem canonica da lista: agrupa por CICLO, pais/irmaos juntos
-     # A primeira iteração avalia o catálogo depois de carregar os vínculos do dia.
--    tipos = _catalogo_tipos().prefetch_related('blocos_ciclo')
-+    tipos = list(_catalogo_tipos().prefetch_related('blocos_ciclo'))
-     pessoas, dados = _pessoas_por_tipo(filtro, hoje, tipos=tipos)
-     por_id = {tipo.pk: tipo for tipo in tipos}
-```
-
-**m17_descarte_calado.patch**
-
-Considerando como alvo o desaparecimento dos tipos inalcançáveis.
-
-```diff
---- a/app/escala/views.py
-+++ b/app/escala/views.py
-@@ -308,7 +308,2 @@
--    ids_na_arvore = {tipo.pk for grupo in ctx['arvore'] for tipo in (grupo['tipo'], *grupo['filhas'])}
--    ctx['grupos_inalcancaveis'] = [
--        {'tipo': tipo, 'pessoas': pessoas.get(tipo.pk, ())}
--        for tipo in tipos
--        if tipo.pk not in ids_na_arvore and (not so_em_uso or uso[tipo.pk])
--    ]
-+    ctx['grupos_inalcancaveis'] = []
-     if request.headers.get('HX-Request') == 'true':
-```
-
-## 5. FILA (9)
-
-| Item do x_2 | Situação |
-|---|---|
-| 1. Juiz da lixeira | Persiste. `app/escala/views.py:387-409` · `app/templates/escala/_tipos_resultado.html:45-47` |
-| 2. Controles sem JS | Persiste. `app/templates/escala/_tipos_resultado.html:23-24,46` |
-| 3. Legenda e emojis | Persiste. `app/templates/escala/_tipos_resultado.html:38,44-46,90-95` |
-| 4. Relógio legado | Persiste. `app/escala/views.py:42,500,624` |
-| 5. CSV e leitor externo | Persiste. `app/escala/models.py:410-415,969` |
-| 6. Derivação dos nomes canônicos | Persiste. `app/escala/models.py:436-476,495-539` |
-| 7. Concorrência de praça/posto | **Piorou**, conforme abaixo. |
-| 8. Hierarquia autorreferente | Pendência cadastral persiste. O novo defeito de busca foi registrado no B1. `app/escala/models.py:383-400` · `app/escala/views.py:139-148` |
-| 9. Duplicação visual | Persiste. `app/templates/escala/_tipos_resultado.html:80-83,102-111` |
-
-**Fila 7.** Antes, as três leituras reliam os postos por `in_bulk`, conforme o trecho removido no x_1. Agora o JSON textual usa o posto capturado durante a carga dos vínculos, enquanto lista e fragmento consultam novamente os postos. Uma mudança de praça ou exclusão nesse intervalo pode produzir respostas diferentes. A lista ainda tem acesso por chave obrigatória em `postos[vinculo.posto_id]`, com possibilidade de `KeyError` se o posto desapareceu da segunda leitura. `app/escala/alimentacao.py:150-160` · `app/escala/views.py:173-199`
-
-Ocorrência efetiva da corrida [nao verificado].
-
-## 6. C12
-
-**Preview preservado.** O corpo da função textual mantém o tipo, truncagem em 12 caracteres, estado do intervalo, dias, horário e separador `·`. A remoção do parâmetro sem uso é compatível com o chamador atualizado. `app/core/templatetags/hasner_filters.py:239-259` · `app/templates/escala/_wizard_preview.html:12` · `x_7_delta_c12.patch`
-
-**Pendência honesta.** A classe C continua registrada com a assinatura atual. A tag mantém a decisão da cor dos dias e a derivação de PAUSA/INT, inclusive o fallback que recalcula o estado. `app/core/juizes.py:1025-1026` · `app/core/templatetags/hasner_filters.py:76,89,127-166,211-235`
-
-Os quatro selos da c12 constam verdes na candidata fornecida em `x_9_red.txt:1-6`. O resultado `gerar_diagrama --check rc=0` consta no pedido. Reexecução independente [nao verificado].
-
-**Limite da verificação:** identidade criptográfica do hash [nao verificado], pois a cópia não disponibiliza metadados Git. Suíte e mutantes não executados independentemente [nao verificado]. Toda a análise foi realizada em leitura. Nenhum arquivo foi criado, editado ou apagado. [nao verificado]
-
-## 18/12 04:57 · sessao 9c68b66ea8f8 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 8 | proximo: repetir mutantes rebaseados, volta inteira, DIFF comp 11 e opus final | onde: app/ponto/motor_calculo_v2.py:2783
-
-## BLOQUEIO — nenhum
-
-**B1 encerrado.** A c62 registra a procedência do dia no próprio laço de atribuição e a preserva durante a herança. A chave da pausa recusa o dia de origem civil. `app/ponto/motor_calculo_v2.py:2783-2830`
-
-A contagem cai de **1 para 0**. O achado anterior era resto do B1. Nenhum bloqueio novo demonstrado. A trava LAÇO do x_4 não dispara.
-
-## 1. Conferência dos caminhos da pausa
-
-| Caminho | Veredito | Evidência |
-|---|---|---|
-| Atribuição inicial | A presença no mapa do juiz determina a procedência julgada. | `app/ponto/motor_calculo_v2.py:2795-2796` |
-| Herança | `_prev_dj_julgado` acompanha `_prev_dj`, inclusive em heranças sucessivas. | `app/ponto/motor_calculo_v2.py:2825-2830` |
-| Virada | A procedência julgada exige concordância dos dois juízos sobre as duas pontas dos pares. | `app/ponto/motor_calculo_v2.py:2810-2823` |
-| Cobertura do partido | Conserva a atribuição inicial mediante confirmação dos pares fechados do juiz. | `app/ponto/motor_calculo_v2.py:2748-2756,2803-2808` |
-| Período aberto | A ausência de saída impede a herança pelo sucessor, conforme O93. | `app/ponto/motor_calculo_v2.py:2798,2845` |
-| Trechos R3 | `_d_a` seleciona somente turnos cujo `data_turno` foi julgado naquele dia. A chave ainda exige entrada reconhecida e recusa procedência civil registrada. | `app/ponto/motor_calculo_v2.py:2783-2789,2900-2941,3004` |
-
-Os juízos da virada são produzidos pelo mesmo `_turnos_do_juiz`, alimentado pelos vínculos anterior e seguinte. A c62 aproveita essa confirmação existente. `app/ponto/services/fechamento.py:349-383`
-
-Mesmo quando a virada confirma um dia e a entrada está ausente do mapa da fatia, a chave devolve `None`, preservando a guarda da c61. `app/ponto/motor_calculo_v2.py:2786-2789`
-
-No R3, `_d_a` pode nascer da atribuição civil de um aberto. Entretanto, a construção dos trechos exige um turno do juiz com `data_turno == _d_a`. A pausa posicional também nasce desse conjunto de turnos. `app/ponto/motor_calculo_v2.py:2900-2941`
-
-**Nenhum contraexemplo adicional de data civil aceita como chave de cadastro foi demonstrado.** Ocorrência em produção [nao verificado].
-
-## 2. Isolamento da cura
-
-Pelo delta x_1, as atribuições de `data_jornada` e `_prev_dj` conservam as mesmas expressões e condições da c61.
-
-- Dia publicado da jornada e classificação de folga preservados. `app/ponto/motor_calculo_v2.py:2851-2878,2956-2983,3188`
-- O93 preservada pela atribuição de `_prev_fim`. `app/ponto/motor_calculo_v2.py:2845`
-- `pares_por_dia` alimenta exclusivamente a apuração e o rateio da pausa. `app/ponto/motor_calculo_v2.py:2884,2941-2952,3004`
-- O partido continua consumindo `resultado.dia_da_jornada`. `app/ponto/motor_calculo_v2.py:3361,3374-3385`
-
-A alteração dos minutos trabalhados decorrente do desconto da pausa pode repercutir nas rubricas que consomem esses minutos, preservado o dia atribuído. `app/ponto/motor_calculo_v2.py:3339-3347,3383-3385`
-
-## 3. RED e controle
-
-| Cenário | Expectativa pela regra |
-|---|---|
-| Primeiro par civil, sucessor julgado | 240 + 480 minutos trabalhados, desconto zero, duas consultas com dia `None`. |
-| Dois pares julgados, com herança | 180 + 480 minutos trabalhados, desconto único de 60 minutos, uma consulta com dia D. |
-
-As duas expectativas estão expressas em `app/ponto/tests/test_intervalo_pre_assinalado.py:108-134`. Têm lastro independente na L-031, L-032, L-085 e no invariante (b) do aval fornecido. `app/docs/LEIS.md:79-82,119`
-
-O x_3 relata falha na c61 por **420 contra 480 minutos**, na asserção de medidas, e controle verde com ambos os pares julgados. A inspeção confirma o mecanismo descrito. `app/ponto/tests/test_intervalo_pre_assinalado.py:131-134`
-
-O x_9 informa 584 testes na candidata com `rc=0` e RED com `rc=1`, uma falha no teste novo e 12 falhas esperadas. Traceback integral e reprodução independente [nao verificado]. [nao verificado]
-
-## 4. Mutantes rebaseados
-
-Ambas as proteções continuam necessárias. Os dois patches passaram em `git apply --check --verbose` sobre a cópia.
-
-**c61_dia_sem_juiz.patch**
-
-Protege a recusa da data civil direta, cobrada pelo RED C1. `app/ponto/tests/test_intervalo_pre_assinalado.py:83-94`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2783,8 +2783,7 @@
-         def chave_da_pausa(entrada, dia_atribuido):
-             entrada_local = localizar(entrada)
-             # A pausa exige o dia julgado, inclusive quando a data veio por herança.
--            dia = dia_atribuido if (entrada_local in _dia_turno_juiz
--                                    and entrada_local not in entradas_com_dia_civil) else None
-+            dia = dia_atribuido
-             # Cada par sem dia julgado tem sua própria apuração, como o avulso.
-             return dia, entrada_local if dia is None else None
- 
-```
-
-**c61_heranca_da_pausa.patch**
-
-Protege o consumo do dia julgado herdado. A reversão consulta D+1 para o segundo par e quebra a apuração única exigida pelo controle. `app/ponto/tests/test_intervalo_pre_assinalado.py:118-134`
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2783,8 +2783,7 @@
-         def chave_da_pausa(entrada, dia_atribuido):
-             entrada_local = localizar(entrada)
-             # A pausa exige o dia julgado, inclusive quando a data veio por herança.
--            dia = dia_atribuido if (entrada_local in _dia_turno_juiz
--                                    and entrada_local not in entradas_com_dia_civil) else None
-+            dia = _dia_turno_juiz.get(entrada_local)
-             # Cada par sem dia julgado tem sua própria apuração, como o avulso.
-             return dia, entrada_local if dia is None else None
- 
-```
-
-Mordida individual dos dois mutantes rebaseados em execução Django [nao verificado].
-
-## 5. Regressão C1–C4
-
-| Item | Veredito estático |
-|---|---|
-| C1 | Passa integralmente com a cura da procedência herdada. `app/ponto/motor_calculo_v2.py:2783-2830` |
-| C2 | Preservado o julgamento do vínculo, a resposta de cadastro indisponível e o contador. `app/ponto/motor_calculo_v2.py:2061-2105`, `app/ponto/juiz_batida.py:181-194` |
-| C3 | Preservado `None` como flag inicial e `SEM_ENTRADA` quando falta também o apurado. `app/ponto/calculador/regras.py:693,769-770,843-854`, `app/ponto/calculador/alimentacao.py:553-587` |
-| C4 | Preservado o transporte da pausa do R3 e seu recolhimento antes dos descartes do aberto. `app/ponto/motor_calculo_v2.py:3004-3016`, `app/ponto/calculador/alimentacao.py:98-107,137-146` |
-
-O delta x_1 está restrito ao acompanhamento da procedência e ao RED correspondente. A `GUARDA_COMPETENCIA` da competência 09 permanece declarada. `app/ponto/services/fechamento.py:39-54`
-
-Nenhum juiz novo ou operação de escrita introduzidos pelo delta. `app/ponto/motor_calculo_v2.py:2760,2781-2830` Escritas efetivas em produção [nao verificado].
-
-## FILA — 8 itens anteriores
-
-| Item | Situação |
-|---|---|
-| F1 | DIFF comp 11 na sombra e opus final [nao verificado]. |
-| F2 | Flag e duração do cadastro atual. `app/ponto/juiz_batida.py:147,227` |
-| F3 | Data civil na passada órfã. `app/ponto/services/fechamento.py:1050-1055` |
-| F4 | Data civil nas demais rubricas. `app/ponto/motor_calculo_v2.py:2795,2956` |
-| F5 | Releitura legada. `app/ponto/calculador/periodo.py:747-764` |
-| F6 | Apuração anterior ao isolamento por colaborador. `app/ponto/services/fechamento.py:965,1039-1041,1073` |
-| F7 | Proteção referencial do tipo nomeado pelo DNA. `app/escala/models.py:1002,1831-1839` |
-| F8 | Recusa preexistente do oráculo em dia exclusivamente aberto. `app/ponto/tests/test_feriado_um_juiz.py:461-486` |
-
-## Limites
-
-Os sítios examinados correspondem ao delta c62 fornecido. A identificação independente do HEAD solicitado [nao verificado], pois a cópia não contém metadados Git. A conferência foi realizada em somente leitura.
-
-**Aval estático da c62 favorável**, com o resto do B1 curado e os invariantes (a), (b) e (c) preservados no recorte examinado. `app/ponto/motor_calculo_v2.py:2061-2180,2783-2830` O invariante (d), necessário ao pouso, permanece na F1 [nao verificado].
-
-## 18/12 04:55 · sessao b9fc8c640901 · PORTA-DO-EXPORT-SEM-BECO · leitura · origem=Code
-
-RESUMO: verde | proximo: rodar na sombra | onde: app/colaboradores/models.py:41
-
-Conteúdo para `r.md`, respeitando a ordem de somente leitura.
-
-```python
-import sys
-sys.dont_write_bytecode = True
-
-import logging
-from collections import Counter, defaultdict
-from contextlib import redirect_stdout, redirect_stderr
-from io import StringIO
-from unittest.mock import patch
-
-from django.db import connection, transaction
-from django.db.models import Q
-from django.utils import timezone
-
-# app/colaboradores/models.py:40,283,311
-from colaboradores.models import Empresa, Colaborador
-# app/colaboradores/services/cadastro.py:53
-from colaboradores.services.cadastro import codigo_dominio_e_numerico
-# app/folha/models.py:75
-from folha.models import ExportacaoDominio
-# app/folha/export.py:224,266,668,799,802,879
-from folha.export import (
-    partes_da_linha, validar_layout_dominio, competencia_entregue,
-    STATUS_NO_TXT, montar_linhas_export, classificar_export,
-)
-# app/folha/porta_export.py:374,1237
-from folha.porta_export import medir, resultado_de
-# app/ponto/services/he_pendente_lavrado.py:76,98,125,217,313
-from ponto.services import he_pendente_lavrado as he
-# app/ponto/janelas.py:66
-from ponto.janelas import janela_fechamento
-# app/ponto/services/fechamento.py:627
-from ponto.services.fechamento import recalcular_fechamento_mes
-from ponto.models import FechamentoMensal
-
-MES, ANO = 11, 2026
-ALVOS = ("J.A", "Seg", "G3")
-saida = []
-
-
-def emitir(*args):
-    saida.append(args)
-
-
-def matriculas_txt(linhas):
-    return {
-        p["matricula"] for linha in linhas
-        if (p := partes_da_linha(linha)) and p["reg"] == "10"
-    }
-
-
-def dias_retidos(itens):
-    # app/folha/export.py:1143-1151
-    return {
-        (i["colaborador_id"], d["data"]): d["minutos"]
-        for i in itens if i["motivo"] == "he_sem_decisao"
-        for d in i["dias_he_sem_decisao"]
-    }
-
-
-def retrato_pos_medicao(emp, r, retrato, hora, agora):
-    # Projecao em memoria da atualizacao do selo.
-    # app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:42-60
-    # app/ponto/services/he_pendente_lavrado.py:287-310
-    ini, fim = janela_fechamento(MES, ANO, emp)
-    decisoes = he._decisoes_da_janela(emp, ini, fim)
-
-    if hora is None:
-        retrato = he.apurar(emp, MES, ANO, decisoes=decisoes)
-    retrato = retrato or {}
-
-    vivos = {cid: {} for cid in r["_colabs_he_medidos"]}
-    for ponta in r["he_pendente"]:
-        vivos[ponta["colab"]][ponta["dia"]] = ponta["minutos_do_dia"]
-
-    foto = {linha["colab"]: linha for linha in retrato.get("colabs", ())}
-    gravados = {
-        cid: {d["data"]: d["minutos"] for d in linha["dias"]}
-        for cid, linha in foto.items()
-    }
-    alterados = [
-        cid for cid, dias in vivos.items()
-        if dias != gravados.get(cid, {})
-    ]
-
-    for c in Colaborador.objects.filter(pk__in=alterados).select_related("empresa"):
-        dias = he.dias_na_janela(c, ini, fim, ANO, agora)
-        linha = he._linha_do_colaborador(c, dias, decisoes)
-        if linha:
-            foto[c.pk] = linha
-        else:
-            foto.pop(c.pk, None)
-
-    return dict(retrato, colabs=list(foto.values()))
-
-
-def apuracao(emp, agora):
-    # app/folha/views.py:157-190
-    fechs = list(recalcular_fechamento_mes(
-        MES, ANO, empresa_id=emp.pk,
-        somente_leitura=True, retornar_objeto=True,
-        propagar_falha=True, agora=agora,
-    ).values())
-    abertos = dict(FechamentoMensal.objects.filter(
-        colaborador__empresa=emp, mes=MES, ano=ANO,
-        status__in=STATUS_NO_TXT,
-    ).values_list("colaborador_id", "turnos_abertos"))
-    return fechs, abertos
-
-
-def classificar(emp, fechs, abertos):
-    return classificar_export(
-        emp, MES, ANO, fechamentos=fechs,
-        abertos_gravados=abertos,
-    )
-
-
-def conferir_txt(emp, linhas, grupos, itens=None, fechs=None):
-    mats = matriculas_txt(linhas)
-    erros = len(validar_layout_dominio(linhas))
-    ids_txt, ambiguos, sem_cadastro = set(), set(), 0
-
-    if itens is not None:
-        aptos = {i["colaborador_id"] for i in itens if i["status"] == "entra"}
-        elegiveis = {
-            f.colaborador_id: f for f in fechs
-            if f.status in STATUS_NO_TXT and f.colaborador_id in aptos
-        }
-
-    for mat in mats:
-        ids = set(grupos.get(mat, ()))
-        if itens is not None:
-            ids &= elegiveis.keys()
-            # Resolve colisao na geracao pela propria montagem.
-            if len(ids) > 1:
-                ids = {
-                    cid for cid in ids
-                    if montar_linhas_export(
-                        emp, MES, ANO, itens=itens,
-                        fechamentos=[elegiveis[cid]],
-                    )[0]
-                }
-        elif len(ids) > 1:
-            ambiguos |= ids
-            continue
-
-        if ids:
-            ids_txt |= ids
-        else:
-            sem_cadastro += 1
-
-    emitivel = not erros and not ambiguos and not sem_cadastro
-    emitir("empresa", emp.pk,
-           "colabs_txt", len(ids_txt) if emitivel else "[nao verificado]",
-           "matriculas_txt", len(mats),
-           "colabs_txt_identificados", sorted(ids_txt),
-           "colabs_txt_ambiguos", sorted(ambiguos),
-           "matriculas_sem_cadastro", sem_cadastro,
-           "linhas", len(linhas), "layout_valido", erros == 0,
-           "erros_layout", erros, "txt_vazio", not linhas)
-    return mats, ids_txt
-
-
-def sondar(emp, grupos):
-    agora = timezone.now()
-    cadastro_original = emp.he_pendente_trava_export
-
-    # Cadastro ligado exclusivamente no objeto Python.
-    # app/folha/export.py:1109
-    emp.he_pendente_trava_export = True
-    r = medir(emp, MES, ANO)
-    resultado = resultado_de(r)
-
-    minutos = {
-        (p["colab"], p["dia"]): p["minutos_do_dia"]
-        for p in r["he_pendente"]
-    }
-    medidos = {k: minutos[k] for k in r["he_pendente_trava_dias"]}
-
-    emitir("empresa", emp.pk,
-           "cadastro_original", cadastro_original,
-           "cadastro_sonda", emp.he_pendente_trava_export,
-           "janela_he_ativa", emp.janela_he_ativa,
-           "dias_medidos", len(medidos),
-           "falhas_proprias", r["falhas_proprias"],
-           "falhas_competencia", r["falhas_da_competencia"],
-           "falhas", r["falhas"],
-           "resultado_porta", resultado["resultado"])
-
-    entregue = competencia_entregue(emp.pk, MES, ANO, registro=True)
-    fechs, abertos = apuracao(emp, agora)
-
-    emp.he_pendente_trava_export = False
-    antes = classificar(emp, fechs, abertos)
-    emp.he_pendente_trava_export = True
-
-    lavrado = classificar(emp, fechs, abertos)
-    itens = lavrado
-
-    if not entregue and emp.janela_he_ativa:
-        retrato, hora = he.ler(emp, MES, ANO)
-        projetado = retrato_pos_medicao(emp, r, retrato, hora, agora)
-        if projetado.get("erros"):
-            emitir("empresa", emp.pk, "erros_retrato",
-                   projetado["erros"], "[nao verificado]")
-            raise RuntimeError("retrato incompleto")
-
-        # O juiz importa ler() dentro de classificar_export.
-        # app/folha/export.py:1114,1127-1151
-        with patch.object(he, "ler", return_value=(projetado, hora)):
-            itens = classificar(emp, fechs, abertos)
-
-    retidos = dias_retidos(itens)
-    ids_retidos = {cid for cid, _ in retidos}
-    aptos_antes = {i["colaborador_id"] for i in antes if i["status"] == "entra"}
-    aptos_depois = {i["colaborador_id"] for i in itens if i["status"] == "entra"}
-
-    emitir("empresa", emp.pk, "entregue", bool(entregue),
-           "dias_retidos_lavrado", len(dias_retidos(lavrado)),
-           "dias_retidos", len(retidos),
-           "colabs_retidos_he", len(ids_retidos),
-           "aptos_antes", len(aptos_antes),
-           "aptos_depois", len(aptos_depois),
-           "demais_aptos_preservados",
-           aptos_depois == aptos_antes - ids_retidos,
-           "medicao_igual_retencao", medidos == retidos)
-
-    for (cid, dia), min_dia in sorted(retidos.items()):
-        emitir("empresa", emp.pk, "retido", "colab", cid,
-               "dia", dia, "minutos", min_dia)
-
-    for cid, dia in sorted(medidos.keys() | retidos.keys()):
-        if medidos.get((cid, dia)) != retidos.get((cid, dia)):
-            emitir("empresa", emp.pk, "diferenca_medicao_retencao",
-                   "colab", cid, "dia", dia,
-                   "medido", medidos.get((cid, dia)),
-                   "retido", retidos.get((cid, dia)))
-
-    if entregue:
-        # A competencia entregue conserva o TXT vigente.
-        linhas = entregue.conteudo.splitlines()
-        emitir("empresa", emp.pk, "origem_txt", "vigente")
-        mats, ids_txt = conferir_txt(emp, linhas, grupos)
-    else:
-        linhas, _ = montar_linhas_export(
-            emp, MES, ANO, itens=itens, fechamentos=fechs,
-        )
-        demais, _ = montar_linhas_export(
-            emp, MES, ANO, itens=antes,
-            fechamentos=[f for f in fechs if f.colaborador_id not in ids_retidos],
-        )
-        emitir("empresa", emp.pk, "origem_txt", "geracao_projetada",
-               "linhas_demais_preservadas", Counter(linhas) == Counter(demais))
-        mats, ids_txt = conferir_txt(emp, linhas, grupos, itens, fechs)
-        emitir("empresa", emp.pk, "aptos_sem_linhas",
-               sorted(aptos_depois - ids_txt))
-
-    emitir("empresa", emp.pk,
-           "retidos_identificados_no_txt", sorted(ids_retidos & ids_txt),
-           "retidos_com_matricula_no_txt",
-           sorted(cid for mat in mats for cid in grupos.get(mat, ())
-                  if cid in ids_retidos))
-    return retidos
-
-
-def censo_cadastro():
-    grupos = defaultdict(lambda: defaultdict(set))
-    invalidos = defaultdict(lambda: defaultdict(set))
-    # Todos os vinculos, inclusive os desligados.
-    # app/colaboradores/models.py:311-320
-    for eid, cid, codigo in Colaborador.objects.values_list(
-        "empresa_id", "pk", "codigo_dominio",
-    ):
-        codigo = (codigo or "").strip()
-        if not codigo:
-            continue
-        if codigo_dominio_e_numerico(codigo) and len(codigo) <= 10:
-            grupos[eid][codigo.zfill(10)].add(cid)
-        else:
-            invalidos[eid][codigo].add(cid)
-    return grupos, invalidos
-
-
-def sondar_duplicados(grupos, invalidos, retencoes):
-    # Mesmo identificador da dispensa em app/folha/export.py:1120-1125.
-    total = 0
-    for eid in sorted(grupos.keys() | invalidos.keys()):
-        duplicados = {
-            mat: ids for mat, ids in grupos[eid].items() if len(ids) > 1
-        }
-        invalidos_repetidos = [
-            ids for ids in invalidos[eid].values() if len(ids) > 1
-        ]
-        total += len(duplicados)
-
-        if invalidos_repetidos:
-            emitir("empresa", eid, "grupos_codigos_invalidos_repetidos",
-                   len(invalidos_repetidos),
-                   "colabs", [sorted(ids) for ids in invalidos_repetidos])
-
-        if not duplicados:
-            continue
-
-        entregas = defaultdict(list)
-        comps = ExportacaoDominio.objects.filter(
-            empresa_id=eid,
-        ).order_by("ano", "mes").values_list("mes", "ano").distinct()
-
-        for mes, ano in comps:
-            reg = competencia_entregue(eid, mes, ano, registro=True)
-            if reg:
-                for mat in matriculas_txt(reg.conteudo.splitlines()) & duplicados.keys():
-                    entregas[mat].append((mes, ano))
-
-        retidos = retencoes.get(eid)
-        if retidos is None:
-            # Para empresas fora da sonda, consulta o juiz sobre o gravado.
-            # app/folha/export.py:879-905
-            emp = Empresa.objects.get(pk=eid)
-            retidos = dias_retidos(classificar_export(emp, MES, ANO))
-            origem = "gravado"
-        else:
-            origem = "sonda"
-
-        ids_retidos = {cid for cid, _ in retidos}
-        for mat, ids in sorted(duplicados.items()):
-            emitir("empresa", eid, "matricula_repetida", mat,
-                   "contagem", len(ids), "colabs", sorted(ids),
-                   "toca_retido", bool(ids & ids_retidos),
-                   "colabs_retidos", sorted(ids & ids_retidos),
-                   "origem_retencao", origem,
-                   "toca_entregue", bool(entregas[mat]),
-                   "competencias_entregues_com_matricula", entregas[mat])
-
-    emitir("total_grupos_matriculas_repetidas", total)
-
-
-nivel_anterior = logging.root.manager.disable
-logging.disable(logging.CRITICAL)
-
-try:
-    with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
-        with transaction.atomic():
-            with connection.cursor() as cursor:
-                cursor.execute(
-                    "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-                )
-
-            grupos, invalidos = censo_cadastro()
-            retencoes = {}
-
-            # app/colaboradores/models.py:41-44,165-170
-            # nome e propriedade que retorna nome_fantasia ou razao_social.
-            pks_por_alvo = {}
-
-            for curto in ALVOS:
-                pks = set(Empresa.objects.filter(
-                    Q(nome_fantasia__icontains=curto)
-                    | Q(razao_social__icontains=curto)
-                ).values_list("pk", flat=True))
-
-                pks_por_alvo[curto] = pks
-
-                if len(pks) == 1:
-                    emitir("alvo", curto, "empresa_pks", sorted(pks))
-                else:
-                    emitir("alvo", curto, "empresa_pks",
-                           sorted(pks), "[nao verificado]")
-
-            pks_aval = set().union(*pks_por_alvo.values())
-
-            # app/colaboradores/models.py:44
-            pks_ativas = set(Empresa.objects.filter(
-                ativa=True,
-            ).values_list("pk", flat=True))
-
-            for eid in sorted(pks_ativas | pks_aval):
-                try:
-                    with transaction.atomic():
-                        retencoes[eid] = sondar(
-                            Empresa.objects.get(pk=eid), grupos[eid],
-                        )
-                except Exception as erro:
-                    emitir("empresa", eid, "[nao verificado]", type(erro).__name__)
-
-            emitir("empresas_ativas", len(pks_ativas),
-                   "empresas_ativas_medidas",
-                   len(pks_ativas & retencoes.keys()))
-
-            pks_aval_medidas = pks_aval & retencoes.keys()
-            total = sum(len(retencoes[eid]) for eid in pks_aval_medidas)
-
-            emitir("empresas_medidas", len(pks_aval_medidas),
-                   "dias_retidos_medidos", total,
-                   "esperado", 18,
-                   "total_confere",
-                   all(len(pks) == 1 for pks in pks_por_alvo.values())
-                   and len(pks_aval_medidas) == 3
-                   and total == 18)
-
-            sondar_duplicados(grupos, invalidos, retencoes)
-
-except Exception as erro:
-    emitir("[nao verificado]", type(erro).__name__)
-finally:
-    logging.disable(nivel_anterior)
-    for linha in saida:
-        print(*linha)
-```
-
-- Busca `icontains` nos dois campos de nome existentes. A propriedade `nome` deriva desses campos. (`app/colaboradores/models.py:41-42,165-170`)
-- Mede toda empresa ativa e toda candidata aos alvos, uma vez por PK. (`app/colaboradores/models.py:44`)
-- Confirma os 18 dias somente com três alvos identificados univocamente, três PKs distintos e medidos. Resultado na sombra [nao verificado].
-
-_4102 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4105 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
