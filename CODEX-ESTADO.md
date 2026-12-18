@@ -1,7 +1,116 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 04:01** · publicado em **18/12/2026 04:02** (UTC-3)
+> Ultima resposta processada: **18/12/2026 04:05** · publicado em **18/12/2026 04:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 04:05 · sessao 0315b7d2e766 · MOTOR-LE-O-TURNO · verificador · origem=Code
+
+RESUMO: verde | fila 5 | proximo: conferir os blocos t7_a/t7_d e rodar a bateria final de mutantes | onde: app/ponto/turnos.py:1276
+
+## 1. Cura conforme o laço
+
+**Os quatro pontos da seção 2 de x_1 foram cumpridos.**
+
+| Exigência | Verificação na t9 |
+|---|---|
+| O68b consulta a ocupação original | `app/ponto/turnos.py:1075` |
+| O95 consulta a ocupação original | `app/ponto/turnos.py:1163` |
+| Retirada de `turnos_atuais`, exclusão apenas do próprio turno | `app/ponto/turnos.py:1237,1276-1278` |
+| Publicação após O95 e carimbo pelo dia definitivo | `app/ponto/turnos.py:1477-1484,177-189` |
+
+A clausura `_vespera` conserva a lista original durante ambas as chamadas. O68b trabalha sobre uma cópia, substituindo e removendo elementos exclusivamente em `out`. Os turnos abertos sobreviventes conservam sua identidade para a exclusão feita pelo O95. `app/ponto/turnos.py:1040,1083-1085,1149-1168,1477-1480`
+
+Nenhuma consulta de ocupação da véspera à lista modificada sobreviveu nos dois pós-passes. `app/ponto/turnos.py:1075,1163,1276-1278`
+
+## 2. REDs e controles
+
+Os quatro selos conferem integralmente o segundo par, seu dia, `cross_meianoite`, teto, carimbo e leitura do C9.
+
+| Figura | Dia t9 | Cross | Teto | C9 (excesso) | Selo |
+|---|---|---|---:|---:|---|
+| O95 libera véspera | D+1 | False | 270 | +60 min | `app/ponto/tests/test_teto_vira_aviso.py:121-148` |
+| A — O68b libera véspera | D+1 | False | 285 | +15 min | `app/ponto/tests/test_teto_vira_aviso.py:150-177` |
+| B — O95 ocupa véspera | D | True | 732 | Ausente | `app/ponto/tests/test_teto_vira_aviso.py:179-205` |
+| O68b → O95 | D+1 | False | 285 | +15 min | `app/ponto/tests/test_teto_vira_aviso.py:207-236` |
+
+Na figura B, o primeiro par conserva seu próprio C9 de 48 minutos. O selo exige exatamente esse aviso e a ausência do aviso do segundo par. `app/ponto/tests/test_teto_vira_aviso.py:198-205`
+
+**Mordem na t8.** O dado x_9 registra quatro falhas no RED sem a cura e `rc=0` para os 343 testes da candidata. As quatro falhas coincidem com os quatro selos. Execução e identidade Git da base certificadas independentemente [nao verificado]. [nao verificado]
+
+### Controles preservados
+
+| Controle | Selo |
+|---|---|
+| Ocupação por outro turno aberto | `app/ponto/tests/test_teto_vira_aviso.py:263-271` |
+| Ocupação por turno já encerrado | `app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:149-158` |
+| Envelope absoluto de 26 h, inclusive a fronteira | `app/ponto/tests/test_teto_vira_aviso.py:51-98` |
+| Envelope inclusivo da véspera | `app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:65-75` |
+| Limite subsidiário sem DNA definitivo | `app/ponto/tests/test_teto_vira_aviso.py:273-308` |
+| O95 individual, 11h/13h → D+1, 09h30 → D | `app/ponto/tests/test_teto_vira_aviso.py:100-118` |
+| O68b individual, mesma expectativa | `app/ponto/tests/test_teto_vira_aviso.py:238-261` |
+
+Nos dois controles individuais, 11h e 13h conservam C9 com teto de 360 minutos. Às 09h30, conservam D e ausência de C9. `app/ponto/tests/test_teto_vira_aviso.py:116-118,258-261`
+
+O GREEN desses controles é sustentado pela execução relatada em x_3 e x_9. Execução independente [nao verificado].
+
+## 3. Mutantes
+
+### Quatro novos — mordem por inspeção
+
+| Mutante | Asserções que o matam |
+|---|---|
+| `t9_consulta_out_o68b` | Figura A, `app/ponto/tests/test_teto_vira_aviso.py:170` |
+| `t9_consulta_out_o95` | Liberação, ocupação e caso misto, `app/ponto/tests/test_teto_vira_aviso.py:141,199,229` |
+| `t9_consulta_lista_modificada` | Os quatro casos, `app/ponto/tests/test_teto_vira_aviso.py:141,170,199,229` |
+| `t9_publicacao_precoce_o68b` | Caso misto, `app/ponto/tests/test_teto_vira_aviso.py:229` |
+
+O quarto mutante sela especificamente a ordem de publicação, mesmo mantendo a consulta pela clausura. `app/ponto/turnos.py:1477-1480`
+
+Morte efetiva dos quatro na bateria [nao verificado].
+
+### Nove de x_5
+
+O anexo fornece somente os nomes dos patches. A correspondência abaixo é comportamental, inferida dos nomes e dos selos atuais. Equivalência exata dos patches [nao verificado].
+
+| Mutante antigo | Destino |
+|---|---|
+| `t2_m03_teto_di_rio_volta_a_cortar_no_.patch` | Corte pelo teto diário coberto pela igualdade/+1 min e pausa deslocada. `app/ponto/tests/test_teto_vira_aviso.py:310-316,349-360` |
+| `t4_m4_fecho_o95_acima_das_26_h.patch` | Coberto pelo O95 de 26h01. `app/ponto/tests/test_teto_vira_aviso.py:84-98` |
+| `t4_m6_teto_di_rio_volta_a_cortar.patch` | Corte diário no O95 e O68b coberto. `app/ponto/tests/test_teto_vira_aviso.py:373-382`, `app/ponto/tests/test_saida_pela_posicao_entre_turnos.py:249-257` |
+| `t5-comercial-corte-do-teto.patch` | Coberto pelo comercial com DNA noturno nas três portas. `app/ponto/tests/test_teto_vira_aviso.py:482-528,536-540` |
+| `t5-o95-26h-exclusivas.patch` | Coberto pelo fecho às 26h exatas. `app/ponto/tests/test_teto_vira_aviso.py:84-98` |
+| `t5-o95-sem-26h.patch` | Coberto pela recusa às 26h01. `app/ponto/tests/test_teto_vira_aviso.py:84-98` |
+| `t7_a.patch` | Comportamento e bloco para eventual rebase [nao verificado]. |
+| `t7_d.patch` | Comportamento e bloco para eventual rebase [nao verificado]. |
+| `t8_vespera_nao_liberada_o95.patch` | **Retirar.** A conservação da ocupação original passou a ser o comportamento exigido. `app/ponto/turnos.py:1163,1276-1278` |
+
+Para `t7_a` e `t7_d`, faltam os diffs originais para decidir pela retirada, substituição ou rebase nomeado [nao verificado].
+
+## 4. Regressão e leitores
+
+**Nenhuma regressão identificada no caminho sem O68b/O95.** O delta conserva o fechamento do laço, `_mk`, o juiz do dia, a fórmula do teto e o carimbo final. Os turnos já fechados são descartados pelas guardas dos pós-passes. `app/ponto/turnos.py:73-89,172-189,312-324,1043-1046,1150-1152,1468-1484`
+
+Leitores identificados:
+
+- `_data_do_turno` tem como chamador de produção `_mk`. `app/ponto/turnos.py:318`.
+- Pareamento para motor, histórico do colaborador e turno aberto. `app/ponto/turnos.py:1520,1934,2286`, `app/ponto/motor_calculo_v2.py:551,985`.
+- Adaptador de períodos e anomalias. `app/ponto/adaptador_motor.py:36-76`.
+- C9, cadastro × realidade e espelho. `app/ponto/services/teto_na_lista.py:56-74`, `app/escala/services/cadastro_realidade.py:427-435`, `app/ponto/services/espelho.py:630`.
+- Outros chamadores diretos incluem triagem, lastro, piso de intervalo, diagnóstico de escala, fila por causa, semana do posto e meio período. `app/ponto/services/triagem_batida.py:178`, `app/ponto/services/lastro.py:317`, `app/ponto/services/piso_intervalo.py:48`, `app/ponto/services/diagnostico_escala.py:144`, `app/chamados/services/fila_por_causa.py:197`, `app/escala/services/semana_do_posto.py:120`, `app/escala/services/meio_periodo.py:168`.
+
+## Fila mantida (5)
+
+As três primeiras pendências vêm de x_2. Sua resolução nesta volta [nao verificado].
+
+1. HE crua. `app/ponto/motor_calculo_v2.py:1748,1877,1927`
+2. Substituição de períodos pela ata. `app/ponto/motor_calculo_v2.py:678,736`
+3. Comentários antigos. `app/config/crons.py:556-558`, `app/ponto/turnos.py:219-222`
+4. Certificação dos mutantes, incluindo identificação dos dois patches t7.
+5. Lista ao DP das cascatas, incluindo ambas as direções e fronteira de competência. `app/ponto/services/teto_na_lista.py:56-74`
+
+A incidência na frota, colaboradores afetados, rubricas, impacto financeiro e atendimento ao limite do laço permanecem [nao verificado].
+
+**Conclusão:** cura t9 aprovada por inspeção. A cópia não contém metadados Git acessíveis, portanto a identidade do SHA solicitado permanece [nao verificado]. Nenhum arquivo alterado e nenhuma bateria de mutantes executada.
 
 ## 18/12 04:01 · sessao fd90ba8ac994 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
 
@@ -1323,104 +1432,4 @@ LEI-AKITA: padrao=juiz unico; origem=app/chamados/services/passivo_validado.py:5
 
 Corpo do commit entregue em [r.md](r.md#corpo-do-commit-a-cargo-do-integrador), respeitando a proibição de executar `git commit`. [nao verificado]
 
-## 18/12 02:43 · sessao 1dc03c4c5bf2 · SELOS-LENTOS-CENSO-300 · leitura · origem=Code
-
-RESUMO: defeito na fronteira entre a bateria isolada e a medição do MUNDO | proximo: corrigir essa fronteira na volta corrente, preservando todas as asserções | onde: bin/suite_impacto_host.sh:68
-
-## 1. Sítio da cura
-
-**Escolho (c), realizando a separação proposta em (b) dentro do mesmo portão obrigatório.** A origem é a infraestrutura de execução dos selos, pela LEI-AKITA 1, 6 e 8. (`CLAUDE.md:11-30`, `app/docs/LEIS.md:59-61`)
-
-- **(a) Expor o socket:** permitiria ao código da candidata comandar o daemon Docker do host. O `--unshare-net` continuaria isolando a rede do processo, mas o socket Unix permitiria operações pelo daemon, inclusive fora do alcance do `--ro-bind / /`. Isso comprometeria a proteção da bateria. (`bin/suite_impacto_host.sh:59-76`)
-- **(b) Mover a medição:** o próprio selo distingue expressamente MUNDO, ARVORE e MORDE. A régua já dispõe de execução dos selos no host, com falha bloqueante. (`bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:20-24`, `bin/regua.sh:134-143`)
-- **(c) Cura pela origem:** obter a lista real de `pg_database` mediante leitura controlada no host, pelo executor confiável, e entregá-la ao selo da candidata dentro do isolamento. O mesmo `_proibidos` julga a lista, os itens 2–4 continuam executados e o resultado completo continua obrigatório na volta e no pouso. (`bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:30-107`, `.claude/skills/suite-e-pistas/SKILL.md:20-24`)
-
-**(b) é tirar selo?** Transferir somente a aquisição do dado, conservando seu julgamento e seu efeito bloqueante na bateria, é admissível. Transferir o item 1 exclusivamente para uma régua posterior reduziria a cobertura obrigatória da bateria e violaria o corte. (`app/docs/CORTES.md:695`, `CLAUDE.md:146-149`)
-
-O RED da cura deve provar três situações:
-
-- Medição indisponível resulta em vermelho.
-- Lista real com banco proibido resulta em vermelho.
-- Lista limpa permite o verde, desde que os demais itens passem. [nao verificado]
-
-Essas condições já pertencem ao contrato do selo. (`bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:34-52,88-108`)
-
-O anexo confirma que o item 1 ficou sem medição, os itens 2–4 passaram e a bateria abortou a volta antes da seleção de testes. (`x_1_volta_censo.txt:5-10,19-21`, `bin/suite_impacto.py:302-306`)
-
-## 2. Censo dos demais selos
-
-Há outros quatro selos com chamadas reais ao Docker, além do selo denunciado.
-
-| Selo | Consequência deduzida do código |
-|---|---|
-| `test_inventario_pessoal_no_commit.sh` | **Vermelho.** Executa Docker real e exige `INVENTARIO_MODELOS: OK`. (`bin/tests/test_inventario_pessoal_no_commit.sh:20-36`) |
-| `test_publicacao_sem_nome.sh` | **Vermelho.** Usa `docker cp` e `docker exec`, exigindo a lista de nomes do banco. (`bin/tests/test_publicacao_sem_nome.sh:43-47`) |
-| `test_prepush_testa_o_commit.sh` | **Vermelho condicional.** Havendo `app/staticfiles` e o executável Docker, exige execução bem-sucedida no container. (`bin/tests/test_prepush_testa_o_commit.sh:82-105`) |
-| `test_cpuset_de_teste.sh` | **Possível falso verde.** `docker ps` falha silenciosamente, o laço fica vazio e `invasores` permanece zero. (`bin/tests/test_cpuset_de_teste.sh:38-52`) |
-
-**Nenhuma dessas quatro consequências foi medida no anexo.** A bateria retorna no primeiro vermelho, portanto o anexo fornecido é insuficiente para certificar os selos posteriores. (`bin/suite_impacto_host.sh:31-38`)
-
-### Demais ocorrências de Docker, SSH, curl e psql
-
-Chamadas substituídas por dublês ou fixtures:
-
-- `bin/tests/test_acorda.sh:73,373-408`
-- `bin/tests/test_codex_n_vagas.sh:280-288`
-- `bin/tests/test_codex_pergunta.sh:978-988`
-- `bin/tests/test_colher_rc.sh:116-131`
-- `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:18-46`
-- `bin/tests/test_deploy_portoes_antes_do_migrate.sh:80-114`
-- `bin/tests/test_deploy_reload_gracioso.sh:43-77`
-- `bin/tests/test_furo_encadeado_ao_cartorio.sh:25,111`
-- `bin/tests/test_orcamento_contexto.sh:367`
-- `bin/tests/test_pista_certifica.sh:15-24`
-- `bin/tests/test_placar_conta_o_retido_do_lastro.sh:626-631`
-- `bin/tests/test_rito.sh:48,202`
-- `bin/tests/test_rm_com_guarda.sh:126-145`
-- `bin/tests/test_suite_motivo.sh:18-26`
-- `bin/tests/test_suite_pista_c16.sh:56-77,168`
-- `bin/tests/test_suite_pouso_na_pista.sh:17,121,314`
-- `bin/tests/test_suite_rota_pista.sh:49-50,186`
-- `bin/tests/test_vigia_logins_sem_sobreposicao.sh:32-43`
-- `bin/tests/test_volta_intermediaria_rc.sh:116-120`
-
-Ocorrências em inspeções textuais, comentários ou casos sintéticos:
-
-- `bin/tests/test_agente_no_modelo.sh:266-281`
-- `bin/tests/test_codex_sonda.sh:128`
-- `bin/tests/test_disco_estado.sh:74,106-110`
-- `bin/tests/test_ensaio_de_dinheiro_sincroniza_lavra.sh:25`
-- `bin/tests/test_fonte_unica_antes_do_uso.sh:35`
-- `bin/tests/test_hook_nao_e_copia.sh:101-104`
-- `bin/tests/test_prepush_veredito_e_o_rc.sh:5`
-- `bin/tests/test_recursos_sourced.sh:31-47`
-- `bin/tests/test_segredo_fora_do_argv.sh:57`
-- `bin/tests/test_sem_arquivo_de_mount.sh:5`
-- `bin/tests/test_sondas_rollback.sh:64-67`
-- `bin/tests/test_suite_sh.sh:82-83,106-134`
-
-`prova_codex_pergunta_real.sh` usa Docker e socket reais, mas está fora do glob `test_*.sh` da bateria. (`bin/tests/prova_codex_pergunta_real.sh:109-111`, `bin/suite_impacto_host.sh:8`)
-
-Outras duas dependências do ambiente do host merecem registro:
-
-- `test_fabricante_seco.sh` consulta o crontab e admite indisponibilidade no modo padrão. (`bin/tests/test_fabricante_seco.sh:237-250,350`)
-- `test_codex_estado_evento.sh` pula o caso real de systemd quando este está indisponível. (`bin/tests/test_codex_estado_evento.sh:99-109`)
-
-## 3. Quem constrói e em qual obra
-
-| Arquivo | JUIZ-FECHADA |
-|---|---|
-| `bin/suite_impacto_host.sh` | Fora da lista literal. |
-| `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh` | Fora pelo conteúdo integral da cópia. |
-
-Fundamento: a lista tem 12 arquivos e inclui adicionalmente os selos que nomeiam algum deles. (`bin/codex_pergunta.sh:293-303`) O conteúdo da base também participa do julgamento e sua conferência independente está **[nao verificado]**, pois a cópia não dispõe de metadados Git.
-
-**Construtor destes dois arquivos, isoladamente: Codex.** É `bin/` comum, conforme `CLAUDE.md:277-284` e `bin/disjuntor.py:4187-4203`.
-
-O pacote já despachado de SELOS-LENTOS-CENSO-300 e B3-SOLTA-INSTAVEL tem autorização específica para construção pelo opus, com mão única, verificador, inteira e APROVA-DIFF. (`app/docs/RELATO.md:12,9699`)
-
-**Destino da cura:** incorporá-la à fatia corrente de SELOS-LENTOS-CENSO-300, por ser bug provado no caminho que impede seu certificado. Registrar SUITE-POR-IMPACTO como origem do defeito do instrumento. Uma obra nova é desnecessária pela LEI-AKITA 6 e pela ENTRADA-DE-OBRA. (`CLAUDE.md:23-24,233-238`, `app/docs/BACKLOG.md:1193,1528`)
-
-O próximo passo é obter o RED da fronteira de execução e corrigir o portão, com todos os selos obrigatórios e a medição do MUNDO efetivamente realizada. (`CLAUDE.md:21-24`, `app/docs/CORTES.md:695`, `.claude/skills/cura-e-selos/SKILL.md:16-17`)
-
-_4070 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4071 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

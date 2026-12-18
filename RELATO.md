@@ -9826,6 +9826,9 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 03:57 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (construtor bw4)
 - 04:01 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_k14/r.rc (04:01 rc=0): causa provada = ordem de testes (test_contract_fuso_uma_fonte recarrega pdf_espelho; o teste comparava a classe Marcacoes capturada no import), registrada desde 16/12; cura so do teste, commit 7b341a4ff; cadeia k14 lancada
 - 04:02 colhido MOTOR-LE-O-TURNO volta_t9/r.rc (04:02 rc=0): volta verde; verificador e inteira t9 seguem pela cadeia
+- 04:04 colhido O122-ETAPA-2 recorte_c12/r.rc (04:04 rc=0): recorte verde; volta, verificador e inteira c12 seguem
+- 04:07 colhido O122-ETAPA-2 verif_c12/r.rc (04:04 rc=3): a volta c12 nem rodou (rc=1 tempo 0): o docker run do gerar_diagrama deixou app/staticfiles vazio (root) na copia e a porta de montagem recusou; collectstatic encheu (186 arquivos), rc antigos em recorte_c12/rc_staticfiles_vazio; cadeia c12 relancada
+- 04:07 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (construtor bw4)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
