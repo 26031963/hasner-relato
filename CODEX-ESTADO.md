@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:08** · publicado em **18/12/2026 20:09** (UTC-3)
+> Ultima resposta processada: **18/12/2026 20:12** · publicado em **18/12/2026 20:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 20:12 · sessao 70ce1d9b7f19 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: reconferir os vetos e completar o recibo do ato | onde: app/docs/RELATO.md:10440
+
+**A. Números**
+
+- Das 494 cópias, 56 saíram e 438 ficaram. As 437 do aval correspondem a 360 por commit fora de branch e 77 sujas. Uma adicional ficou abaixo do piso. (RELATO.md:10341) [nao verificado]
+- Conferem 371 + 9 = 380 apagadas, 57 restantes, 405 refs e liberações de 35,83 e 0,72 GiB. (RELATO.md:10408,10440; x_3_ato.txt:329,377,379)
+- O BACKLOG ainda registra espera pelo `!` e construção pelo opus, informações superadas. (x_2_registros.md:19; PROMPTS.md:4024; CLAUDE.md:297)
+
+**B. Execução**
+
+- **Refs:** criadas e relidas antes da remoção, incluindo pontas do reflog. (ato5/ato.py:84–102,221–230)
+- **Patches:** gravados, conferidos por hash e comparados novamente. Os quatro caches são excluídos, assim como uma classe adicional de `__pycache__`. A checagem final compara o status, deixando uma janela para alteração de conteúdo. (ato5/ato.py:103–118,125–156,231–242)
+- **Vetos:** 53 cópias ficaram por obra com processo vivo e quatro por pasta de outro dono. O segundo motivo excede o literal. A função `voo` também aceita qualquer processo que mencione a obra. (RELATO.md:10439–10440; ato5/ato.py:71–82,157–159)
+- **Recibo:** faltam os totais de apagadas por motivo e a consolidação dos dois atos numa linha. (RELATO.md:10408,10440)
+
+Correspondência integral do lote, integridade de cada ref e patch, função dos processos vetados e causa das dez mudanças intermediárias: [nao verificado]. Isso impede certificar integralmente o ato.
+
+**C. Lei viva**
+
+Nenhuma oposição ao ato autorizado foi encontrada. O `!` satisfaz a exigência de autorização e a L-004 exige cumprimento literal das condições. (LEIS.md:62,67; CLAUDE.md:189–192,204–211; CORTES.md:768)
+
+**D. Brief**
+
+- A referência a dois itens de x_1 está errada. A regra permanente vem do aval da origem, registrado em PROMPTS.md:3863. As proteções futuras constam também em RELATO.md:4842.
+- Codex construtor e opus final com APROVA-DIFF conferem com a pétrea vigente. (CLAUDE.md:297–305)
+- O literal completo do aval original de 12/12 está [nao verificado]. Isso impede certificar integralmente as palavras propostas no brief.
+
+**E. Pronto**
+
+- Resolver os vetos remanescentes e medir novamente o inventário: até duas cópias por obra viva e zero por obra pousada. (BACKLOG.md:2970; RELATO.md:10440)
+- Pousar a regra e os selos verdes após a PUBLICADOR-NUMA-PASSADA, com APROVA-DIFF e primeiro efeito real registrado. (PROMPTS.md:3883; CLAUDE.md:301; .claude/skills/raias-e-pouso/SKILL.md:68–72)
+
+perguntas de lei: 0
 
 ## 18/12 20:08 · sessao 4914f46965d2 · PISTA-PESO · leitura · origem=Code
 
@@ -863,23 +899,4 @@ Certificação Django pendente do Code [nao verificado].
 
 **Entrega:** [r.md](/home/ronald/wt-codex-motor-le-o-turno-193300/app/r.md:1).
 
-## 18/12 19:39 · sessao 90979a1452b3 · - · - · origem=Ronald (tmux)
-
-**Frequência histórica [nao verificado].** A trilha permite contar REGENs registradas e alterações auditadas, mas não correlacioná-las com a janela crítica entre a leitura dos insumos e a conferência do callback.
-
-- A REGEN registra `LogAuditoria` com ação `regen_em_exportada`, PK do colaborador, competência, recorte, hashes, campos, régua e vínculos. A auditoria ocorre após a lavra, dentro do atomic. `app/ponto/portas/regen_exportada.py:271-328`.
-- `LogAuditoria.criado_em` registra a criação da linha, sem instante de início, commit ou callback. A auditoria é best-effort. `app/core/models.py:285-316`, `app/core/observ.py:94-110,128-153`.
-- A supressão do callback não registra decisão individual. `app/ponto/services/fechamento.py:2261-2264`.
-- CCT tem trilha dos valores anteriores e posteriores, mas alterações dos vínculos de praça ocorrem depois dessa trilha. Empresa, pela tela normal, grava diretamente sem registrar auditoria própria. `app/core/views_config.py:235-257,323-343`, `app/colaboradores/services/estrutura.py:18-22`.
-- A régua gravada inclui a distribuição de `DiaPago.versao_motor` e seu máximo `lavrado_em`. As linhas atuais substituem as anteriores. `app/folha/porta_export.py:286-293`, `app/ponto/services/dia_pago.py:394-395`.
-- Os eventos duráveis guardam solicitação e baixa, mas a baixa da REGEN usa o relógio da borda do ato. Eventos processados expiram após sete dias. `app/escala/models.py:2018-2035`, `app/chamados/tests/test_o317_b1_lavra_unica.py:643-665`, `app/chamados/reconciliador.py:1434,1631`.
-
-Não cabe entregar sonda histórica com números causais. A medida na sombra deve interpor commits pelas portas reais, após a leitura financeira e antes do callback, e confrontar o gravado com `recalcular_fechamento_mes(..., somente_leitura=True, calcular_devido=True)` por competência, colaborador, dia e rubrica. `app/ponto/services/fechamento.py:649-672`. A incidência histórica em produção permaneceria [nao verificado].
-
-**Decisão pela ENTRADA-DE-OBRA e LACO-MEDE-IMPACTO: medir antes de reentrar.** A medida de duas lavras consecutivas não estabelece a incidência da corrida. Se o impacto justificar cura, ampliar a conferência dos insumos existente, aproveitando a régua efetivamente lida pelo motor por fatia. `CLAUDE.md:233-238`, `app/docs/CORTES.md:717,724`, `app/ponto/services/fechamento.py:1563-1568`, `app/core/regua_cct.py:396-425`.
-
-O RED de CCT deve interpor a edição real da tela antes do callback e exigir a correção de 10,29 h para 8 h. R13 atual edita a CCT após o commit, e demonstra que o pedido independente corrige o gravado. `app/chamados/tests/test_o317_b1_lavra_unica.py:651-712`.
-
-**Perguntas de lei: 0.** `CLAUDE.md:193-203`, `app/docs/LEIS.md:59-61,161`.
-
-_4491 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4492 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
