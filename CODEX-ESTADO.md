@@ -1,7 +1,117 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 18:29** · publicado em **18/12/2026 18:30** (UTC-3)
+> Ultima resposta processada: **18/12/2026 18:30** · publicado em **18/12/2026 18:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 18:30 · sessao 1379f56790ec · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar REDs e mutantes | onde: app/ponto/tests/test_previsto_zerado_sem_guarda.py:128
+
+**C13 construída na cópia**, sobre o HEAD `f5abf8fe83a6fbbd1a098621a601764ea54f5dbd`. Diff de 24 arquivos, com 772 inserções e 83 remoções.
+
+- 69 testes sem banco executados com sucesso. [nao verificado]
+- Validação sintática dos 24 arquivos e `git diff --check` concluídas.
+- Suíte PostgreSQL, execução dos REDs concorrentes, mutantes e hash da 09 em produção [nao verificado]. [nao verificado]
+
+### 1. Ordem das travas — tabela da seção 3 refeita
+
+E = Empresa. C = Colaborador.
+
+| Chamador | Ordem construída | Arquivo e função |
+|---|---|---|
+| Justificativa individual e lote | E → C → Chamados → Justificativa | `app/ponto/services/justificativa.py:155` |
+| Materialização de saída e Resolver | E → C → demais donos | `app/ponto/services/veredito_celula.py:259` |
+| Ausência e INSS | E → C → Ausência | `app/ponto/services/ausencia.py:75` |
+| Regularização de retorno | E → C → Justificativa | `app/ponto/services/regularizacao.py:89` — `regularizar_turno_orfao` |
+| Férias, serviços diretos | E → C → Agendamento/Período | `app/ferias/services.py:700` |
+| Edição administrativa de férias | E → C → Agendamento/Período | `app/ferias/views.py:537` — `editar_datas_admin` |
+| Avaliação de solicitação | E → C → Solicitação | `app/ferias/views.py:805` — `avaliar_solicitacao` |
+| Validação inline | E → C → plantio | `app/chamados/views_cobrar.py:218` — `validar_inline` |
+| Fio | E → C → plantio, inclusive irmã `declara_falta` | `app/chamados/services/fio.py:876` — `processar_post_fio` |
+| Validação em lote e direta | E → C → plantio | `app/chamados/services/validacao.py:761` e `:1205` |
+| Materialização da disputa | E → C → demais donos do plantio | `app/chamados/services/materializacao.py:2498` — `materializar_perguntas_validadas_da_disputa` |
+| Comando de validação classe A | E → C → plantio | `app/chamados/management/commands/validar_classe_a.py:125` — `handle` |
+| Vínculo direto | E → C → veredito relido → escrita | `app/colaboradores/services/vinculo.py:208` — `executar_vinculo` |
+| Wizard/Limbo | E do conjunto → C do conjunto → template | `app/escala/services/cadastro_tipo.py:158` — `salvar_tipo` |
+| Callback da frota | Novo atomic → E → C | `app/ponto/portas/celula.py:128` |
+| Escala automática | E → C → cálculo do início → template | `app/escala/services/escala_auto_executor.py:101` — `aplicar_no_vinculo` |
+| Propagação de feriado | E → C → Posto | `app/colaboradores/services/feriado_do_posto.py:369` |
+| Retratação de feriado | E → C → Posto → Chamado | `app/colaboradores/services/feriado_do_posto.py:349` — `aplicar_marca` |
+| Alteração de posto e município | E → C → Posto | `app/colaboradores/services/estrutura.py:52` — `_travar_posto_e_donos`, `atualizar_posto`, `definir_municipio_posto` |
+| Plano de Folgas | E e C confirmados → vínculo | `app/escala/views_plano_folgas.py:120` — `_travar_correcao` |
+| Edição de FK e transferência | E origem/destino → C → Posto relido | `app/colaboradores/views.py:1518` — `transferir_posto` |
+| Empresa/Admin | E | `app/colaboradores/services/estrutura.py:19` |
+| Aprovação/reabertura mensal | E → C → mensal | `app/ponto/services/fechamento.py:1644`, `:1681`, `:1848` |
+| POST TXT | E → C da aprovação automática | `app/folha/views.py:135`, `:223` |
+| Comando TXT | E → registro TXT | `app/folha/management/commands/regerar_txt_dominio.py:67` |
+
+A ordem acima foi conferida pelo código. Execução concorrente do grafo completo [nao verificado].
+
+### 2. Demais funções modificadas
+
+| Arquivo::função | Cura |
+|---|---|
+| `app/colaboradores/services/vinculo.py:88` — `julgar_vinculo` | Recebe o dia da borda para o novo julgamento sob trava. |
+| `app/colaboradores/services/vinculo.py:986` — `reavaliar_pela_troca_de_municipio` | Opera com os donos confirmados pela estrutura. |
+| `app/colaboradores/services/estrutura.py:69` — `_evento_do_municipio` | Encaminha o conjunto confirmado. |
+| `app/escala/services/cadastro_tipo.py:343`, `:375` — `_propagar_regeneracao_template`, `_propagar_futuras_template` | Limitam a propagação aos vínculos confirmados. |
+| `app/escala/views.py:645` — `aplicar_folga_calendario` | Limita a aplicação aos donos confirmados. |
+| `app/ponto/portas/celula.py:127` — `invalidar_mensal_da_frota` | Aquisição condicionada à escrita. |
+| `app/ponto/services/fechamento.py:2110` — `invalidar_fechamento` | A delegação da sonda também pode executar em READ ONLY. |
+| `app/chamados/services/competencia_trancada.py:334` — `disparar_no_ato` | Processo externo registrado em `on_commit`. Ramo pequeno executado no ato em `:310`. |
+
+### 3. RED-CERTO e mutantes
+
+Os números abaixo são linhas de `app/ponto/tests/test_previsto_zerado_sem_guarda.py`, salvo indicação expressa. Motivos esperados dos REDs e execução dos mutantes [nao verificado].
+
+| Item | RED | Mutante e motivo da falha |
+|---|---|---|
+| 1 — Chamados | `:914`, `:924`, `:939`, `:948`, `:964`, `:976` | Restaurar C antes de E em cada porta. A validação ou a materialização chega à aquisição de Empresa com C registrado, ou deixa de demonstrar a espera exigida. |
+| 1 — Férias | `:1074`, `:1092` | Retirar a aquisição da borda administrativa. Agendamento ou Solicitação aparece travado antes da Empresa. |
+| 1 — Regularização | `:1111` | Recolocar a trava após a Justificativa. O primeiro escritor antecede E. |
+| 1 — Posto e feriado | `:589`, `:592`, `:595` | Restaurar Posto antes de E/C. A espera ocorre em ordem incorreta ou deixa de ocorrer. |
+| 1/2 — Escala automática | `:556`, `:559` | Calcular o início e derivar o template antes da aquisição. Com a mudança de corte na frente, o início resulta em 21/11 em vez de 25/10. |
+| 2 — Transferência | `:491` | Consumir a Empresa antiga do Posto de destino. A FK persistida diverge da Empresa relida. |
+| 2 — Vínculo | `:514` | Consumir o veredito anterior à espera. A vigência que passou a estar abaixo do piso seria escrita. | [nao verificado]
+| 2 — Wizard/calendário | `:751`, `:758` | Retirar os filtros do conjunto confirmado. Um vínculo de PK inferior, que entrou depois da confirmação, passa a ser alcançado. |
+| 3 — Sonda | `:258` | Restaurar a aquisição incondicional na frota ou no derivado. A transação READ ONLY recusa o bloqueio ou a contagem resulta incorreta. |
+| 4 — Tranca | `:1454` | Executar `iniciar_processo()` imediatamente. `Popen` ocorre antes do commit ou durante o ato revertido. | [nao verificado]
+| 5 — Teste sem banco | `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:332` | Retirar `travar_colaboradores_do_evento` do módulo simulado. Falha pelo import ausente, antes das asserções originais. |
+
+**Falsos verdes da c12 enfrentados**
+
+- Callback com fatos em 22/09 e 15/10, nas duas precedências, exigindo invalidação efetiva, encerramento e trilha. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:849`, `:855`, `:862`.
+- Reentrega exige novo registro vigente, autoria, `reexportacao`, trilha `export_txt` e preservação integral do mensal. Mutante de retorno antecipado com HTTP 200 deve cair. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:1510`.
+- Plano cruza transferência nas duas precedências e confere a lavra persistida. Mutante que restaura a aquisição pela FK antiga deve cair. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:1398`, `:1401`.
+- Primeiro ato com `statement_timeout` conferido, segundo backend com limite próprio e encerramento da thread antes do teardown. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:128`.
+
+### 4. Compatibilidade e consumidores
+
+A execução sem banco encontrou módulos simulados que precisavam conhecer a nova aquisição. Foram ajustados preservando as asserções existentes.
+
+| Teste executado | Referência | [nao verificado]
+|---|---|
+| Razão da sobra | `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:96` |
+| Cadastro futuro | `app/ponto/tests/test_cadastro_futuro_sem_banco.py:393` |
+| Fio K6 | `app/chamados/tests/test_fio_k6_sem_banco.py:29` |
+| Saída noturna | `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:136` |
+
+Também foi adaptado o teste preexistente de competência grande para conferir o disparo pós-commit. `app/chamados/tests/test_competencia_trancada.py:85`. Execução com banco [nao verificado].
+
+**Quem mais lê o que mudou**
+
+- Wizard e Limbo consomem `salvar_tipo`. `app/escala/views_wizard.py:108`, `app/chamados/services/limbo_folgas.py:92`.
+- Regularização de retorno tem consumidores HTML e API. `app/ponto/views.py:3523`, `app/api/views.py:2878`, `app/api/views_core.py:1164`.
+- A sonda READ ONLY consome `invalidar_mensal_da_frota`. `app/scripts/medir_custo_frota_razao.py:44`, `:55`.
+- Prontidão, projeções vencidas, ausência sem fim, retrato e REGEN consomem os carimbos protegidos. `app/folha/export.py:1221`, `app/ponto/services/fechamento.py:2151`, `app/ponto/services/ausencia.py:177`, `app/folha/retrato_folha.py:1480`, `app/ponto/portas/regen_exportada.py:158`.
+
+### 5. PRONTO
+
+A edição real do vínculo tem prova preparada de preservação da linha inteira e do hash da 09, com alteração efetiva do vínculo e invalidação da competência livre. Mutante: remover o veto de `invalidar_previsto`. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:230`, `app/ponto/services/fechamento.py:2071`.
+
+**Certificação do PRONTO pendente do Code e do opus verificador.** PostgreSQL, REDs concorrentes, mutantes e hash real da 09 [nao verificado].
+
+**LEI-AKITA** — Single Writer Principle (escritor único), Policy Enforcement Point (porta do pai) e Clock Injection (hoje da borda). `app/docs/GLOSSARIO.md:12`, `:20`, `:33`.
 
 ## 18/12 18:29 · sessao 9d4ff0bf67e2 · REGISTRO-LIMPO-1812-1825 · verificador · origem=Code
 
@@ -3464,17 +3574,4 @@ diff --git a/app/folha/export.py b/app/folha/export.py
 
 Aplicação e execução [nao verificado].
 
-## 18/12 17:58 · sessao 26044f7aebbf · - · - · origem=Ronald (tmux)
-
-A forma exata de colher o diário é interceptar `_forma_da_leitura` durante `recalcular_fechamento_mes(..., somente_leitura=True)`, usar seus insumos na função real `dia_pago.lavrar` e interceptar em memória as duas operações finais de persistência. `app/ponto/services/fechamento.py:1383-1389,1464-1498`, `app/ponto/services/dia_pago.py:377-395`.
-
-- Universo oficial, inclusive sem fechamento anterior — `app/ponto/services/fechamento.py:505-568,1166-1180`.
-- Rubricas completas — `CAMPOS_DIA` e `CAMPOS_AJUSTE`, `app/ponto/services/dia_pago.py:31-46`.
-- Dobra excluída uma vez — HE50 + HE100 − HE100_feriado, sem somar componentes noturnos novamente. `app/ponto/services/dia_pago.py:204-208,259-266`.
-- Decisão vigente é binária por colaborador e dia. `minutos_na_decisao` é fotografia histórica. `app/ponto/models.py:1338-1399`.
-- Pendência integral da frota — `dias_na_janela` e `minutos_fora_do_dia`. `apurar` restringe a ativos. `app/ponto/services/he_pendente_lavrado.py:60-88,147-159`.
-- Estimativa histórica do mensal para três competências, por árvore, aproximadamente 6–13,5 minutos. `app/ponto/services/fechamento.py:204,2043`. Duração desta medição [nao verificado].
-
-Detalhes encaminhados ao agente principal. Nenhuma execução do banco [nao verificado].
-
-_4447 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4448 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
