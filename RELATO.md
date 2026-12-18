@@ -1,11 +1,13 @@
-PAREI: censo-B3-SOLTA-INSTAVEL | espera Codex
+ESPERANDO: bin/codex_pergunta.sh | pid=2522026 | arquivo=logs/avais/CURAS-PELO-OPUS-1812-0120/confere.rc
 
-PAREI: censo-SELOS-LENTOS-CENSO-300 | espera Codex
+RESPONDIDA por censo_1 (01:21 rc=0, brief em logs/B3-SOLTA-INSTAVEL/construtor_opus1/brief.md): PAREI: censo-B3-SOLTA-INSTAVEL | espera Codex
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
+
+RESPONDIDA por censo_1 (01:22 rc=0, brief em logs/SELOS-LENTOS-CENSO-300/construtor_opus1/brief.md): PAREI: censo-SELOS-LENTOS-CENSO-300 | espera Codex
 
 RESPONDIDA por brief corrigido (01:12, decisoes 8 e 9 acima de perguntas de lei; construtor k10b aceito na vaga): PAREI: censo-DESLIGADO-PORTA-DO-CHAMADO | espera Codex
 
 RESPONDIDA por CURAS-PELO-OPUS-1812-0120 (01:20, opcao B: opus constroi ja SELOS-LENTOS-CENSO-300 e B3-SOLTA-INSTAVEL, mao unica, pousam antes da n9): PAREI: ! SELOS-DE-HOST-VERMELHOS-NO-MAIN | espera Ronald -- (18/12 01:10) o aval TRES-LEIS-1812-0050 (1) deu ate 2 tentativas para a volta n9; as 2 cairam: 1a 00:56 em 345 s, test_b3_solta_sozinho.sh vermelho (2 mutantes, mutante-arquivada-pede-gravar e mutante-nova-nao-pede-gravar: porta quebrada por PermissionError no estado do disjuntor, classe B3-SOLTA-INSTAVEL, nao tempo; logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/volta_n9/vermelha_0056/); 2a 01:09 em 767 s, VOLTA_INFRA: test_censo_antes_da_vaga.sh no teto de 420 s (rc 124; logs/SELOS-DE-HOST-VERMELHOS-NO-MAIN/volta_n9/volta.log). Escopo literal (LEI-AKITA 9): sem 3a tentativa. Os dois selos sao petrea (disjuntor) e as curas esperam a PETREA. Opcoes: (A) mais N tentativas da n9 so com carga baixa (load < 3), custo ~6-13 min de host cada, sem garantia; (B) corte Ronald para o opus construir ja as curas do censo (SELOS-LENTOS-CENSO-300) e do b3_solta (B3-SOLTA-INSTAVEL) antes do pouso do wrapper, mao unica com inteira, opus final e APROVA-DIFF. Ate a resposta: a n9 fica parada; ESMERIL-DA-FABRICA (fatias 1, 3b, MUTANTE-SO-NO-FIM) segue travada por ela; o resto da fila anda.
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 
 AVISO: CLEAR devido desde 00:10 (contexto cheio 17/12 22:3x; nenhum agente vivo; main em 14669ac5b: LASTRO-PARTE-2-FILA-OPUS no ar 22:24 (82ddab849), health 200; jobs destacados com rc em arquivo. Scripts em /tmp/claude-1001/s/846293020352/scratchpad: marca.py, constr.sh, cadeia.sh, espera.sh, fixenv.py. PRIMEIRO: colher pelo bin/rc_sem_colher.py. EM CURSO: PORTA cadeia c5 (0f9687944); BO-[nome] cadeia c11 (0fb2bb6c7); DESLIGADO verif_k8/inteira_k8; WIZARD inteira_c10 (mutantes antes; verde = ensaio + opus final + pouso); MOTOR verif_t3/inteira_t3; O317 b4; INTERVALO volta/verif/inteira c56; UI-SETAS s10; O122 c7; RECALCULO c4; PAUTA b10; BO-ROTULO c8; PILHA decomp_c2 (Codex: roteiro com drenagem correta dos callbacks; depois --rodar na sombra). NOTURNO: diff e4 guardado sem commit (logs/NOTURNO-NAO-APURADO/construtor_e4/e4_inteiro.patch, wt-codex-noturno-nao-apurado-220354); mypy/catraca/censo do juiz de escala nascem da INTERVALO c53/c55 -- quando a volta_c56 da INTERVALO acusar, a cura vai a INTERVALO c57 (tomador da geradora em motor_calculo_v2.py::_cadastro_intervalo_da_jornada passa pela juiza vinculo_do_dia) e a NOTURNO refaz sobre ela so com o relogio 726->735. COBPARC 6bc7ceed3 junta no ensaio do proximo pouso de produto. Leis no topo seguem: SELOS-LENTOS-CENSO-300, FOLHA-ESTRATIFICA, ESMERIL.)
 
@@ -9696,6 +9698,11 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 01:17 B3-SOLTA-INSTAVEL puxada pelo CURAS-PELO-OPUS-1812-0120: opus construtor na wt-b3solta-0120 (dossie DOSSIE/leitura_1)
 - 01:18 SELOS-LENTOS-CENSO-300: construtor opus recusado pelo DISJUNTOR CENSO (sem brief); censo Codex lancado (censo_1, formato de brief), wt-censo300-0120 espera
 - 01:18 B3-SOLTA-INSTAVEL: construtor opus recusado pelo DISJUNTOR CENSO (sem brief); censo Codex lancado (censo_1: causa do PermissionError no c_arquivada_nao_trava, _norm, fixtures), wt-b3solta-0120 espera
+- 01:21 colhido B3-SOLTA-INSTAVEL censo_1/r.rc (01:21 rc=0): causa no selo -- _norm (test_b3_solta_sozinho.sh:1698-1721) mascara 0x/mut_ antes do sufixo temporario; fixtures largas (438-516); brief em construtor_opus1/brief.md
+- 01:21 ESMERIL-DA-FABRICA: travada pela SELOS n9, que espera as curas do CURAS-PELO-OPUS-1812-0120 (SELOS-LENTOS-CENSO-300 e B3-SOLTA-INSTAVEL)
+- 01:22 B3-SOLTA-INSTAVEL: construtor opus recusado pelo DISJUNTOR (aval CURAS-PELO-OPUS-1812-0120 sem conferencia); conferencia Codex lancada (logs/avais/CURAS-PELO-OPUS-1812-0120, grava-confere encadeado)
+- 01:22 colhido SELOS-LENTOS-CENSO-300 censo_1/r.rc (01:22 rc=0): troca ingenua quebra c_git_exec_levanta (test_b3_solta_sozinho.sh:431) e os git-oserror-escapa do censo; exec -> 126/127, fork/cwd propaga; mesmo arquivo da B3-SOLTA-INSTAVEL em regiao diferente (431 x 1698), merge provado no ensaio; brief em construtor_opus1/brief.md; espera a conferencia do aval
+- 01:24 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_k10b/r.rc (01:22 rc=0): B1-B4 e F4 entregues; commit 8516f142d na wt -011201 (LEI-AKITA padrao=Single Source of Truth; a 1a forma com n/a foi recusada pelo pre-commit por tocar negocio); mutantes 24 (k7_m1 superado pelo B2, k6_02 e k6_bloqueio_4 rebaseados); cadeia k10b lancada (recorte, volta+verif, inteira)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12422,6 +12429,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 01:21:40 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:ef723e84ab (48 car., na trilha privada)
 
 **18/12 01:17:51 disjuntor (NEGOU CENSO)** -- agente principal -- Agent general-purpose -- alvo sha1:ef723e84ab (48 car., na trilha privada)
 

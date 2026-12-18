@@ -1,7 +1,298 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 01:05** · publicado em **18/12/2026 01:06** (UTC-3)
+> Ultima resposta processada: **18/12/2026 01:24** · publicado em **18/12/2026 01:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 01:24 · sessao 9d7d689a4637 · B3-SOLTA-INSTAVEL · verificador · origem=Code
+
+RESUMO: verde | proximo: fechar os censos, registrar a conferencia e abrir os construtores opus pelo rito integral | onde: CLAUDE.md:207-211 [nao verificado]
+
+## 1. Construtor — VERDE [nao verificado]
+
+O CURAS-PELO-OPUS-1812-0120 constitui **corte Ronald específico**, autorizado pela LEI-PELO-CODEX, que reconhece esses cortes como ordem nos seus limites. (Anexo x_1, `PROMPTS.md:3983`; `CLAUDE.md:207-211`; `app/docs/LEIS.md:140`).
+
+A conferência anterior das 20:20 aplicava corretamente a regra geral da pétrea. O corte de 01:20 autoriza excepcionalmente as duas construções pelo Opus antes do pouso do wrapper. (`CLAUDE.md:297-305`; `app/docs/CORTES.md:698-699`; anexo x_1).
+
+**A guarda mecânica admite os três arquivos.**
+
+| Arquivo | Enquadramento | Prova |
+|---|---|---|
+| `bin/disjuntor.py` | JUIZ-FECHADA, diretamente | `bin/codex_pergunta.sh:297` |
+| `test_b3_solta_sozinho.sh` | Selo que nomeia o disjuntor | `bin/tests/test_b3_solta_sozinho.sh:13` |
+| `test_censo_antes_da_vaga.sh` | Selo que nomeia o disjuntor | `bin/tests/test_censo_antes_da_vaga.sh:16` |
+
+O próprio disjuntor executa a definição do JUIZ-FECHADA extraída do wrapper. Com `PAPEL: construir`, modelo correto, cópia `wt-*` e linha `ARQUIVOS:` correspondente, o construtor passa pela guarda de modelo. (`bin/disjuntor.py:4097-4110,4156-4207`; `CLAUDE.md:243-248`).
+
+## 2. Rito — VERDE, com portões obrigatórios [nao verificado]
+
+O aval preserva mão única, inteira verde, Opus final e APROVA-DIFF. Está de acordo com a cláusula pétrea. (`CLAUDE.md:301-302`). [nao verificado]
+
+A sequência completa continua exigindo:
+
+1. Dossiê, censo fechado e mapa de arquivos em comum com obras em voo. (`.claude/skills/fila-e-dossie/SKILL.md:34`).
+2. RED-CERTO e testes da fatia. (`CLAUDE.md:171-174`). [nao verificado]
+3. Volta intermediária verde, incluindo os selos de host. (`CLAUDE.md:146-150`). [nao verificado]
+4. Verificador Codex e triagem dos achados. (`.claude/skills/cura-e-selos/SKILL.md:38-49`).
+5. Mutantes completos verdes na cadeia que abre o Opus final, conforme o corte MUTANTE-SO-NO-FIM. (`app/docs/CORTES.md:709`).
+6. Inteira verde, Opus final independente e APROVA-DIFF de cada obra sobre o diff que pousará. (`.claude/skills/cura-e-selos/SKILL.md:50-57`; `.claude/skills/codex-e-agentes/SKILL.md:28-35`).
+
+O aval não contém dispensa desses portões. O topo fornecido ainda registra ambos os censos pendentes. A aprovação efetiva dos briefs e o recibo da conferência estão [nao verificado]. (Anexo x_2, `RELATO.md:1-4`; `bin/disjuntor.py:3868-3926`).
+
+## 3. Tetos e integridade dos selos — VERDE [nao verificado]
+
+- **Censo: 420 s.** A exceção é exclusiva de `test_censo_antes_da_vaga.sh`. (`bin/suite_impacto_host.sh:15-17`; `app/docs/PROMPTS.md:3873`).
+- **B3: 300 s.** Vale o teto geral da bateria. (`bin/suite_impacto_host.sh:8-9`).
+- A redução para 300 s depende de folga medida. Uma das rodadas barateadas levou 310,5 s, apesar da média de 285,4 s. (`app/docs/BACKLOG.md:1528`; `app/docs/PROMPTS.md:3981`).
+- Os 168 mutantes do censo devem ser preservados integralmente, conforme o corte anterior e o contrato da obra. (`app/docs/BACKLOG.md:1527-1528`; `app/docs/CORTES.md:709`).
+- A cura de `_norm` pode corrigir a canonicalização dos temporários preservando a comparação da exceção, das funções internas e de `#W`. (`bin/tests/test_b3_solta_sozinho.sh:1698-1721,1784-1835`).
+
+Tempo e resultado dos selos após as curas [nao verificado].
+
+## 4. Colisões e ordem de pouso [nao verificado]
+
+| Obra | Situação conferida |
+|---|---|
+| PETREA-CODEX | Colisão de escopo confirmada em `bin/disjuntor.py`. Fatia wrapper aberta. (`app/docs/BACKLOG.md:2966`; `app/docs/PROMPTS.md:3940`). |
+| DIETA-CODEX | Suas duas regras já constam no wrapper da cópia. Colisão direta com as curas [nao verificado]. (`bin/codex_pergunta.sh:902-903`). |
+| HOOK-STOP-9G | Fatia v15 registrada no ar, obra ainda aberta. Diff da próxima fatia [nao verificado]. (`app/docs/BACKLOG.md:2961`). |
+| ACORDA-NA-PORTA-USO | Registrada no ar em `77853afbf`; saldo encaminhado à ESMERIL 3b. (`app/docs/BACKLOG.md:2546`). |
+| SELO-B3-SOLTA-MASCARA-0X | Achado já registrado sobre o mesmo `_norm` da B3. Construtor em voo [nao verificado]. (`app/docs/BACKLOG.md:1197`). |
+
+A ordem resultante dos cortes é:
+
+**Duas curas → relançamento da n9 → pouso da SELOS → ESMERIL fatia 1 → PETREA wrapper → ESMERIL fatias 2 a 4.** (Anexo x_1, `PROMPTS.md:3983`; `app/docs/BACKLOG.md:2965-2966`; `app/docs/CORTES.md:700`).
+
+A ordem relativa entre as duas curas fica a cargo da sessão. Arquivo em comum exige serialização dos construtores e certificação da árvore que efetivamente pousará. (`.claude/skills/raias-e-pouso/SKILL.md:36-45`).
+
+**Conclusão:** aval compatível com a lei viva pelo caráter explícito de corte Ronald. Pode prosseguir após os portões de entrada. (`CLAUDE.md:207-228`).
+
+A linha 3983 foi conferida pelo anexo fornecido. Sua presença na cópia local e a confirmação independente do HEAD estão [nao verificado].
+
+## 18/12 01:22 · sessao ca4f6f7915f5 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+RESUMO: B1–B4 e F4 implementados. Certificação RED-CERTO pelo Code e verificação pelo opus pendentes [nao verificado].
+
+## Entrega
+
+| Item | Cura | RED |
+|---|---|---|
+| B1 | `auditar_invariantes_chamados.py:51` | `test_desligamento_liquida_fio.py:376` |
+| B2 | `models.py:1109`, `models.py:1442`, `adesao.py:94` | `test_desligado_porta_do_chamado.py:135` e `:147` |
+| B3 | `disputa_emissao.py:423`, `:444`, `:755` | `api/tests/test_desligado_recusa_chamado.py:46` |
+| B4 | `colaboradores/views.py:318` | `test_desligamento_liquida_fio.py:305` |
+| F4 | `declaracao_texto.py:291`, `juizes.py:774`, `materializacao.py:978`, `models.py:3428` | Limpeza conforme brief |
+
+Ajustei também os dublês exigidos pelas novas chamadas e pelo argumento da emissão. `duble_pergunta.py:45`, `e3_c8b_apoio.py:199`, `test_cef_c1_sem_banco.py:236`.
+
+A checagem de sintaxe dos 18 arquivos passou. Na execução local sem banco, dois recortes passaram com 77 e 11 testes. Outra execução encontrou dois erros de importação por ausência de Django em `test_e3_r3_c7_sem_banco.py:222` e `test_e3_tarefa_admin_sem_banco.py:215`. GREEN integrado e morte dos quatro mutantes [nao verificado]. [nao verificado]
+
+## Mutantes
+
+**B1** — Retirar a via própria do piso deve fazer o I6 acusar as perguntas liquidadas. `test_desligamento_liquida_fio.py:377`.
+
+```diff k10_piso_i6
+--- a/app/chamados/management/commands/auditar_invariantes_chamados.py
++++ b/app/chamados/management/commands/auditar_invariantes_chamados.py
+@@ -49,5 +49,5 @@
+     """
+     from chamados.models import PerguntaDisputa, VIAS_SEM_LASTRO, VIAS_SEM_TESTEMUNHA
+-    return frozenset(VIAS_SEM_TESTEMUNHA) | frozenset(VIAS_SEM_LASTRO) | {PerguntaDisputa.VIA_DESLIGAMENTO}
++    return frozenset(VIAS_SEM_TESTEMUNHA) | frozenset(VIAS_SEM_LASTRO)
+ 
+ 
+```
+
+**B2** — Reintroduzir o veto central deve impedir a reabertura automática legítima do ativo. `test_desligado_porta_do_chamado.py:147`.
+
+```diff k10_cascade_na_porta
+--- a/app/chamados/models.py
++++ b/app/chamados/models.py
+@@ -1436,9 +1436,11 @@
+         # FECHAMENTO DE ADMIN SO SE DESFAZ POR FATO NOVO NA CELULA (aval 25/10 18:0x): a autoridade do "fato novo" e
+         # `ponto/services/cartorio.py::houve_fato_novo`, a MESMA que o contador `trocas_de_estado_em_loop` le.
+-        from chamados.catalogo.motor import VIA_ADMIN
++        from chamados.catalogo.motor import VIA_ADMIN, VIA_CASCADE
+         from colaboradores.services.desligamento import esta_desligado
+         if esta_desligado(self.colaborador) and not assinatura:
+             return 'desligado', None
+         if not humano and self.status_local in ENCERRADOS:
++            if self.via_encerramento == VIA_CASCADE:
++                return 'cascade', None
+             _veto = type(self)._veto_da_regua(self)
+             if _veto is not None:
+```
+
+**B3** — Retirar o acumulador da emissão deve restaurar o rollback indevido diante de D1 recusado e D2 deduplicado. `api/tests/test_desligado_recusa_chamado.py:111` e `:116`.
+
+```diff k10_sem_identidades_vivas
+--- a/app/chamados/services/disputa_emissao.py
++++ b/app/chamados/services/disputa_emissao.py
+@@ -745,13 +745,11 @@
+     # dia repetido nao vira notificacao, mas VIRA pergunta.
+     identidades_recusadas = []
+-    identidades_vivas = []
+     perguntas = gerar_perguntas_disputa(
+-        disputa, motivos_lista, contexto_emissao=contexto or {}, identidades_recusadas=identidades_recusadas,
+-        identidades_vivas=identidades_vivas)
++        disputa, motivos_lista, contexto_emissao=contexto or {}, identidades_recusadas=identidades_recusadas)
+     # HX-ENTRADAS-PENDENTES: liga a lista de dias em furo (que o contexto
+     # ja carregava e ninguem lia) ao fio de perguntas.
+     pendentes = perguntar_entradas_pendentes(
+-        disputa, motivos_lista, identidades_recusadas=identidades_recusadas, identidades_vivas=identidades_vivas)
+-    if identidades_recusadas and not (perguntas or pendentes or identidades_vivas):
++        disputa, motivos_lista, identidades_recusadas=identidades_recusadas)
++    if identidades_recusadas and not (perguntas or pendentes):
+         transaction.set_rollback(True)
+         return None
+```
+
+**B4** — Retirar `_is_gestor` deve expor a resposta integral ao leitor exclusivamente cadastral. `test_desligamento_liquida_fio.py:324`.
+
+```diff k10_sem_guarda_gestor
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -316,5 +316,5 @@
+     efetivacoes = {h.pk: h for h in recentes if h.motivo == 'desligamento'}
+     from chamados.views import _is_gestor
+-    if efetivacoes and _is_gestor(request.user):
++    if efetivacoes:
+         from core.models import LogAuditoria
+ 
+```
+
+## Mensagem para o commit único pela sessão [nao verificado]
+
+Conforme a proibição de commit pelo construtor. Padrão obtido da mensagem k9 (`72313e643`).
+
+```text
+DESLIGADO-PORTA-DO-CHAMADO k10: cura B1-B4 e limpeza F4
+
+OBRA: DESLIGADO-PORTA-DO-CHAMADO
+
+LEI-AKITA: origem=piso_i6_da_lei, recusa_da_reabertura, criar_ou_atualizar_disputa e painel_vinculo, testemunha=juizes.pergunta_viva e chamados.views._is_gestor, RED=k10_piso_i6, k10_cascade_na_porta, k10_sem_identidades_vivas, k10_sem_guarda_gestor, quem-mais-le=app/chamados/services/adesao.py:94, app/api/views.py:759, app/colaboradores/views.py:318, juizes novos=0, padrao=n/a (instrumento)
+```
+
+## 18/12 01:22 · sessao edd4f52179b6 · SELOS-LENTOS-CENSO-300 · censo · origem=Code
+
+RESUMO: achado | proximo: construtor opus | onde: bin/disjuntor.py:1498, bin/tests/test_b3_solta_sozinho.sh:431
+
+## CENSO FECHADO
+
+leitores:
+
+- bin/disjuntor.py:1526 (`_difere_da_solta`: `None`, 124, 126, 127 e qualquer rc diferente de zero devolvem `None`. No merge, isso resulta em rc 4, conforme bin/disjuntor.py:2517).
+- bin/disjuntor.py:1568 (`_arvore_e_tree`: rc 0 = `True`, rc 1 = `False`, `None`, 124, 126, 127 e demais rc = `None`. O desconhecido veta a solta em bin/disjuntor.py:1587).
+- bin/disjuntor.py:1640 (`_tree_da_obra`: `None`, 124, 126, 127 e demais rc diferentes de zero devolvem `False`. A prova fica recusada).
+- bin/disjuntor.py:3459 (`_pouso_conferido.git`: quarto chamador direto. `None` ou rc diferente de zero vira `ValueError`. OSError tem conversão própria, preservando classe e mensagem. O juiz registra `FONTE ILEGIVEL git do pouso`, sem negar, conforme bin/disjuntor.py:3786).
+- bin/disjuntor.py:1602 (`_solta_vale`: consumidor dos três leitores B3. Mantém os vetos antes do único `git log --all`. `_prova_solta` devolve `None` quando a prova falha, em bin/disjuntor.py:2115).
+- bin/disjuntor.py:2037 (primeira transação grava reprovações, prova git fora da trava, segunda transação condicionada à prova. Exceção de criação do processo chega a `julga_b3`, com diagnóstico, em bin/disjuntor.py:2145).
+- bin/tests/test_b3_solta_sozinho.sh:401 (`c_git_falha_nao_perde_outra`: PATH somente com Python. PreToolUse calado, Y gravada e parada, X parada).
+- bin/tests/test_b3_solta_sozinho.sh:425 (`c_git_exec_levanta`: **quebra certa pela troca ingênua**. O executável inválido é hoje `timeout`, enquanto `git` é legítimo. Exige Y gravada e X parada. Retirado o intermediário, X pode soltar).
+- bin/tests/test_b3_solta_sozinho.sh:481 (`_pretool_oserror`: injeta ENOMEM em qualquer argv contendo git, portanto alcança também o lançamento direto. O caso exige PreToolUse calado, Y gravada, X parada, recusa do commit com trava ocupada e passagem com trava livre, com Z gravada).
+- bin/tests/test_b3_solta_sozinho.sh:809 (`c_oid_inexistente_nao_veta`: OID inexistente permite solta válida. Sem git, a reprovação e sua árvore precisam ser gravadas, e o commit passa).
+- bin/tests/test_b3_solta_sozinho.sh:842 (`_shim`: git falso pelo PATH, com contagem, ação intercalada e rc 128. Preservar argv, PATH e ordem das consultas).
+- bin/tests/test_b3_solta_sozinho.sh:907 (`c_merge_reprova_envelhecida`: ação no `diff-tree` comprovada, merge rc 4).
+- bin/tests/test_b3_solta_sozinho.sh:937 (`c_merge_disparo_no_meio`: ação no `log --all` comprovada, merge rc 3).
+- bin/tests/test_b3_solta_sozinho.sh:951 (`c_merge_rearme_no_meio`: ação comprovada, merge rc 4, seguinte rc 0).
+- bin/tests/test_b3_solta_sozinho.sh:1012 (`c_rearme_intercalado_nao_readmite`: ação no `rev-parse`, varredura rc 0, merge rc 3).
+- bin/tests/test_b3_solta_sozinho.sh:1033 (`c_revparse_128_nao_solta`: rc 128 veta, dois commits passam calados, git restaurado permite solta).
+- bin/tests/test_b3_solta_sozinho.sh:1046 (`c_t2_le_transcript_fresco`: git intercalado traz reprovação nova, merge rc 3).
+- bin/tests/test_b3_solta_sozinho.sh:1096 (`c_merge_x_dispara_no_git_de_z`: controle rc 0, disparo de W durante git de X, merge rc 3).
+- bin/tests/test_b3_solta_sozinho.sh:1217 (`c_merge_w_rearmada_no_git_de_x`: rc 0, depois 4, depois 0).
+- bin/tests/test_b3_solta_sozinho.sh:1235 (`c_merge_w_nasce_no_git_de_x`: ação e volta de W comprovadas, rc 4, depois 0).
+- bin/tests/test_b3_solta_sozinho.sh:1687 (instrumentação registra rc não zero de `subprocess.run`. `_cmd` encontra git em qualquer posição do argv, inclusive diretamente, em bin/tests/test_b3_solta_sozinho.sh:1701).
+- bin/tests/test_b3_solta_sozinho.sh:1770 (comparador c19 exige `END`, crash correspondente, classe, mensagem, ponto da exceção, escritas anteriores `#W` e eventos de falha conhecidos. A morte exige o passo nomeado, conforme bin/tests/test_b3_solta_sozinho.sh:1865).
+- bin/tests/test_b3_solta_sozinho.sh:1972 (`prova-sob-a-trava`: mutante deve morrer no passo 3, com ENOMEM no ponto especificado e somente a trava em `#W`. Capturar indiscriminadamente OSError compromete essa mordida).
+- bin/tests/test_b3_solta_sozinho.sh:2000 (`reprovada-inexistente-veta`, `nao-sei-a-favor`, `oid-inexistente-e-tree`: preservam distinção entre rc 1 e desconhecido).
+- bin/tests/test_b3_solta_sozinho.sh:2229 (`C7-git124`: git falso retorna 124 no `log --all`. c19 deve recusar a morte espúria no passo 2. A reversão c18 deve aceitá-la, conforme bin/tests/test_b3_solta_sozinho.sh:2272).
+- bin/tests/test_b3_solta_sozinho.sh:2249 (`C7-fork-antes` e `C7-fork-mesmo-sitio`: ENOMEM antes da gravação de Y. c19 deve recusar ambas as mortes espúrias. c18 aceita ambas e c19a aceita a segunda, conforme bin/tests/test_b3_solta_sozinho.sh:2276).
+- bin/tests/test_censo_antes_da_vaga.sh:1293 (diagnóstico obrigatório de fonte ilegível, sem NEGOU nem PAREI. Git restaurado volta a negar pelo ID, em bin/tests/test_censo_antes_da_vaga.sh:1330).
+- bin/tests/test_censo_antes_da_vaga.sh:1423 (CLI com ENOMEM e PermissionError no cwd exige rc 0, injeção comprovada, ausência de Traceback e FalhaNoJuizAval, diagnóstico contendo a classe original, sem NEGOU nem PAREI).
+- bin/tests/test_censo_antes_da_vaga.sh:1497 (injetor identifica git pela presença no argv. Continua alcançando a chamada direta).
+- bin/tests/test_censo_antes_da_vaga.sh:1608 (Agent com ENOMEM exige saída vazia, rc 0, fonte ilegível diagnosticada, injeção comprovada, sem NEGOU nem PAREI. Controle restaurado volta a negar).
+- bin/tests/test_censo_antes_da_vaga.sh:2487 (`git-oserror-escapa` e `git-oserror-escapa-agent`: ambos precisam continuar mortos. Capturar todo OSError em `_git_b3` torna suas âncoras potencialmente equivalentes).
+- bin/tests/test_disjuntor.sh:538 (caso `b3`: solta da árvore aprovada, merge dela passa, árvore reprovada recebe rc 3, trilha LIBERA presente).
+- bin/tests/test_disjuntor.sh:1855 (`b3cx_naosei_solta`: desconhecido local impede solta, merge rc 3, restauração da fonte permite solta e registra LIBERA. Executado pela parte 2, bin/tests/test_disjuntor_b3cx.sh:4).
+- bin/tests/test_suite_impacto.py:957 (selo do executor, com timeout simulado, cobra 420 s exclusivamente para o censo, 300 s para os demais, e rc 71 quando o timeout externo interrompe a bateria em bin/tests/test_suite_impacto.py:975).
+
+escritores:
+
+- bin/disjuntor.py:1495 (`B3_GIT_PRAZO_S = 10`, prazo exclusivo da consulta).
+- bin/disjuntor.py:1509 (único uso encontrado de `shutil.which('timeout')` e, na linha seguinte, de `os.access('/bin/sh', os.X_OK)`. Ambos pertencem exclusivamente a `_git_b3`).
+- bin/disjuntor.py:1512 (filtragem de `GIT_*`, lançamento e contrato de retorno).
+- bin/disjuntor.py:2970 (reconhecimento de prefixo `timeout` em comandos do wrapper, independente da consulta B3).
+- bin/disjuntor.py:4020 (comando de espera única usa timeout externo próprio, conferido em bin/disjuntor.py:4267).
+- bin/disjuntor.py:2582 (git de `digest_guardado`, contrato próprio para APROVA-DIFF. Outra consulta independente em bin/disjuntor.py:2645).
+
+DECISOES:
+
+- 1. Aplicar somente o barateamento do lado B em `_git_b3`. Remover `tmo` e a guarda de `/bin/sh`. Preservar `which('git')`, validação de cwd, ambiente sem `GIT_*`, captura textual e retorno `(rc, stdout)`. Usar `subprocess.run([git] + list(args), cwd=cwd, env=env, capture_output=True, text=True, timeout=B3_GIT_PRAZO_S)`. `TimeoutExpired` devolve `(124, '')`. Atualizar a docstring. bin/disjuntor.py:1495.
+- 2. Distinguir falha do **exec** de falha do **fork/cwd**. Git ausente na busca ou cwd inexistente/inválido devolve `None`. Para erro identificado como do exec do git, mapear `FileNotFoundError` para `(127, '')`, `PermissionError` e demais OSError do exec, como ENOEXEC, para `(126, '')`. Preservar propagação das falhas de criação do processo e de acesso ao cwd existente, incluindo ENOMEM e a injeção de PermissionError do censo. A classificação pode utilizar `errno` e o executável identificado em `OSError.filename`, cujo comportamento deve ser provado no RED/GREEN [nao verificado]. Isso preserva o diagnóstico v8e e os mutantes c19. bin/disjuntor.py:1503, bin/disjuntor.py:1828, bin/disjuntor.py:3460, bin/tests/test_censo_antes_da_vaga.sh:1502.
+- 3. RED determinístico no HEAD, git válido em PATH sem `timeout`, exigindo rc 0 e stdout conhecido. O HEAD devolve `None` pela guarda. Acrescentar controle com `timeout` inválido e git válido, exigindo a mesma resposta. Provar também argv direto, cwd, remoção de `GIT_*`, `TimeoutExpired` real com prazo curto na fixture, rc 124 exato, git ausente, cwd inválido e exec inválido. bin/disjuntor.py:1510, bin/tests/test_b3_solta_sozinho.sh:425. RED previsto por leitura, execução [nao verificado].
+- 4. Adaptar `c_git_exec_levanta` para colocar o ELF inválido no próprio `git`. Manter as duas asserções de X e Y e cobrar retorno 126 diretamente, evitando verde por exceção engolida acima. Preservar a fixture ENOMEM distinta. bin/tests/test_b3_solta_sozinho.sh:431, bin/tests/test_b3_solta_sozinho.sh:481.
+- 5. Mutantes novos devem morder a dependência antiga de timeout/sh, a retirada do prazo, a retirada do tratamento de `TimeoutExpired`, o escape do erro de exec e seu retorno incorreto como rc 0 ou 1. Manter `prova-sob-a-trava`, `retorno-descartado`, os dois `git-oserror-escapa`, as auto-provas C7 e o comparador integral, inclusive `#W` e passo nomeado. bin/tests/test_b3_solta_sozinho.sh:1865, bin/tests/test_b3_solta_sozinho.sh:1972, bin/tests/test_b3_solta_sozinho.sh:2276, bin/tests/test_censo_antes_da_vaga.sh:2487.
+- 6. Rodar na cópia os selos integrais `test_b3_solta_sozinho.sh`, `test_censo_antes_da_vaga.sh`, `test_disjuntor.sh`, `test_disjuntor_b3cx.sh` e `test_suite_impacto.sh`. A bateria `bin/suite_impacto_host.sh <copia>` aplica os tetos efetivos. Cobrar os 168 mutantes existentes do censo, oito origens e oito controles, sem amostragem. bin/tests/test_censo_antes_da_vaga.sh:34, bin/tests/test_censo_antes_da_vaga.sh:158, bin/suite_impacto_host.sh:9.
+- 7. Manter o teto de 420 s do censo e 300 s dos demais. O A/B fornecido mede média de 336,8 para 285,4 s, com uma rodada B de 310,5 s. A folga da cura final permanece [nao verificado]. bin/suite_impacto_host.sh:15, x_3_tempos.txt:1-4.
+- 8. Mão única, construção integral pelo opus e opus final com APROVA-DIFF, conforme corte Ronald informado. O digest permanece sujeito ao juiz de bin/disjuntor.py:2572 e bin/disjuntor.py:2640.
+
+perguntas de lei: 0
+
+## 18/12 01:21 · sessao b7ba04719089 · B3-SOLTA-INSTAVEL · censo · origem=Code
+
+RESUMO: achado | proximo: construtor opus | onde: bin/tests/test_b3_solta_sozinho.sh:1698–1701
+
+## CENSO FECHADO
+
+leitores:
+
+- bin/disjuntor.py:375–395 (`_com_estado` lê o JSON sob trava exclusiva).
+- bin/disjuntor.py:419–431 (`ler_estado` lê e valida o JSON).
+- bin/disjuntor.py:725,1864,4745 (chamadores diretos de `ler_estado`, para B1, pré-varredura B3 e contadores).
+- bin/disjuntor.py:2143,2163,2184 (leitores da decisão B3, passando pelo escritor transacional).
+- bin/tests/test_b3_solta_sozinho.sh:812,824,1087,1185–1189,1311,1324,1373 (leituras diretas do estado pelas fixtures).
+- bin/tests/test_b3_solta_sozinho.sh:1698–1721 (`_norm` canonicaliza mensagem de exceção e caminhos de `#W`).
+- bin/tests/test_b3_solta_sozinho.sh:1753–1763 (coleta stderr, trecho novo da trilha, rc e rastro da porta).
+- bin/tests/test_b3_solta_sozinho.sh:1784–1835 (`_compara` lê controle e mutante, confrontando crash, mensagem, três funções internas, `#W` e eventos esperados).
+
+escritores:
+
+- bin/disjuntor.py:140,375–386 (caminho do estado, criação do diretório e abertura de `.lock`, com aquisição de `flock`).
+- bin/disjuntor.py:396–418 (`_com_estado` executa a decisão, cria `.disjuntor_estado.*` por `mkstemp`, grava JSON, publica por `os.replace`, trata falha, entrega recibo e fecha a trava).
+- bin/disjuntor.py:721,1720,1795,2037,2042,2304,2947,4293 (todos os chamadores de `_com_estado`, respectivamente B1, triagem, nascimento da triagem, duas transações B3, rearme, B4 e polling).
+- bin/tests/test_b3_solta_sozinho.sh:58–69 (esqueleto e reconstrução da árvore de cada caso).
+- bin/tests/test_b3_solta_sozinho.sh:442–444,548–550,718,721,724 (retirada e restituição da escrita em `logs/sessao`).
+- bin/tests/test_b3_solta_sozinho.sh:691–699,762–769 (permissões dos arquivos `meta.json`).
+- bin/tests/test_b3_solta_sozinho.sh:508,555,583,745 (injeções por ocupação de trava do estado, RELATO e sombra).
+- bin/tests/test_b3_solta_sozinho.sh:706–709,731–735,743,791–795,832–835,964–970,1192,1386–1419 (adulterações deliberadas do JSON do estado).
+- bin/tests/test_b3_solta_sozinho.sh:1273–1281,1294–1301 (falsos PreToolUse que escrevem estado, autoria ou simulam efeito de outra chamada).
+- bin/tests/test_b3_solta_sozinho.sh:401–408,425–433,815–824 (fixtures de Git ausente e executável inválido).
+- bin/tests/test_b3_solta_sozinho.sh:481–495 (substitui `subprocess.run` por injeção de `ENOMEM` para argv contendo Git).
+- bin/tests/test_b3_solta_sozinho.sh:566–570,843–858,1120–1138,2228–2230 (shims de `ps`, Git intercalado, subprocesso intercalado e Git retornando 124).
+- bin/tests/test_b3_solta_sozinho.sh:1648–1695 (instrumentação das exceções, auditoria das tentativas de escrita e retornos de subprocessos).
+- bin/tests/test_b3_solta_sozinho.sh:1710–1740,1763 (publicação do rastro, `END` e registro das chamadas).
+- bin/tests/test_b3_solta_sozinho.sh:1844–1865,1889 (cópias dos controles e mutantes, substituição da âncora e armazenamento do rastro de referência).
+
+DECISOES:
+
+- 1. **Causa imediata provada.** A chamada 4 é o `_commit` do passo 3, após `_armada` executar PreToolUse e merge, e após o rearme. O próprio caso retira a escrita do diretório imediatamente antes dessa chamada. O `.lock` existente pode ser aberto, mas a criação do temporário do estado recebe `EACCES`. É a falha que a fixture pretende provocar. bin/tests/test_b3_solta_sozinho.sh:136–138,684–686,714–719; bin/disjuntor.py:377–399.
+
+- 2. **O controle também teve o crash.** Para chegar à mensagem registrada no anexo, `_compara` precisou encontrar na chamada correspondente do controle exatamente o mesmo campo `crash`. A divergência apareceu na comparação seguinte, do ponto da exceção incluindo `#W`. Os dois mutantes compartilham o controle previamente gravado. bin/tests/test_b3_solta_sozinho.sh:1816–1831,1861–1865; x_3_falha_0056.txt:7–8 (anexo).
+
+- 3. **Intermitência explicada por defeito reproduzível em `_norm`.** Com a ordem atual, `.disjuntor_estado.ab0x1cdz` vira `.disjuntor_estado.ab0x*z`, enquanto `.disjuntor_estado.abcdefgh` vira `.disjuntor_estado.*`. Existe ainda o mesmo defeito com `.disjuntor_estado.mut_abcd`, que vira `.disjuntor_estado.mut_*`. Conferidos os três exemplos pela aplicação das expressões regulares. A mesma transformação afeta a mensagem e `#W`. bin/tests/test_b3_solta_sozinho.sh:1698–1721.
+
+- 4. **Atribuição da rodada de 00:56.** Um sufixo mal canonicalizado no controle comum explica simultaneamente as duas quedas do anexo. O sufixo original e o rastro integral desse controle estão [nao verificado]. Vazamento de permissão, umask alterada e corrida também estão [nao verificado]. O fluxo escrito contém chmod deliberado, restauração síncrona e reconstrução da árvore. bin/tests/test_b3_solta_sozinho.sh:65–69,714–725,1889.
+
+- 5. **Cura na origem, no selo.** Canonicalizar o sufixo temporário completo antes das máscaras de `0x` e `mut_`. Preservar a identidade do arquivo, classe, mensagem, cadeia de funções e conjunto `#W`. Observar que `#W` registra destinos de tentativas de escrita, inclusive o `open` que recebe `EACCES`. Preservar a transação e o recibo existentes do disjuntor. bin/tests/test_b3_solta_sozinho.sh:1648–1661,1698–1721,1784–1835; bin/disjuntor.py:396–418,2046–2054.
+
+- 6. **Fechar as fixtures.** Confinar as injeções de escrita aos pontos previstos da operação do estado, verificar preparação e restauração e conservar a prova da falha de gravação. Restringir o `ENOMEM` ao argv de `rev-parse ... ^{tree}` da prova. Preservar as autoprovas que distinguem a exceção antes e depois de gravar Y. bin/tests/test_b3_solta_sozinho.sh:438–447,481–516,548–553,718–725,2249–2281; bin/disjuntor.py:1561–1571.
+
+- 7. **RED determinístico.** Alimentar o `_norm` real com os sufixos fixos `ab0x1cdz`, `mut_abcd` e `abcdefgh`. Construir dois rastros com o mesmo `PermissionError`, mesma chamada, mesma cadeia e mesmos destinos lógicos, diferindo apenas no sufixo. Exigir aceitação pelo `_compara` c19 real. A expressão atual produz valores diferentes, portanto o RED independe de sorteio, permissões do usuário e carga do host. Acrescentar contraprova com `#W` efetivamente diferente, exigindo rejeição. bin/tests/test_b3_solta_sozinho.sh:1698–1721,1816–1835.
+
+- 8. **Mutantes obrigatórios.** `arquivada-pede-gravar` morre no passo 3; `nova-nao-pede-gravar` no passo 7; `foto-perdida` no passo 3; `retorno-descartado` no passo 5; `rearma-sem-ok` no passo 3. O controle conserva os commits de arquivada liberados e a nova reprovada recusada com `B3-NAO-GRAVOU`. Preservar a rejeição de mortes alheias pelo executor e todas as autoprovas existentes. bin/tests/test_b3_solta_sozinho.sh:714–725,1870–1886,1962,1975,2008–2012,2056,2243–2281.
+
+- 9. **Entrega inteira.** Ganhar margem consolidando a coleta auxiliar do rastro, preservando as portas em subprocessos, `END`, `#W`, códigos de saída e passos nomeados. Rodar todos os casos, controles, mutantes e autoprovas dentro dos 300 s. Tempo após a cura [nao verificado]. bin/tests/test_b3_solta_sozinho.sh:1742–1764,1844–1889; bin/suite_impacto_host.sh:9–25. Construtor Opus, mão única, inteira verde, Opus final e APROVA-DIFF conforme corte CURAS-PELO-OPUS-1812-0120 fornecido na ordem.
+
+perguntas de lei: 0
 
 ## 18/12 01:05 · sessao e85ff94cd183 · DESLIGADO-PORTA-DO-CHAMADO · verificador · origem=Code
 
@@ -1361,396 +1652,4 @@ O padrão é **Transactional Outbox — O-OUTBOX**. Já existem o escritor `emit
 
 O plano exige contrato de entrada com tabela, chave de idempotência, consumidores e vigias, custo antes/depois pela porta real e capacidade de processamento. (`app/docs/PLANO-PADROES.md:10,15-22`)
 
-## 17/12 23:50 · sessao 1e7c1425df69 · O122-ETAPA-2 · construtor · origem=Code
-
-**O122-ETAPA-2 c9 — cura entregue na cópia.**
-
-- **B1:** busca pelo nome canônico, descritor do desenho e horários das pausas, mantendo a proteção do cadastro legado. `app/core/templatetags/hasner_filters.py:212`
-- **B2:** aviso com os tipos inalcançáveis, suas pessoas e respectivos contadores. `app/escala/views.py:236` · `app/templates/escala/_tipos_resultado.html:66`
-
-**RED-CERTO**
-
-- `m18_busca_sem_texto_exibido_e_canonico` restaura a busca reduzida da c8. Selo em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:398`.
-- `m19_omitir_tipos_inalcancaveis` suprime o aviso, mantendo a divergência do contador. Selo em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:251`.
-
-A sonda em memória reproduziu ambos os defeitos na c8 e nos respectivos mutantes. Os dois diffs passaram no `git apply --check`. `app/r.md:11`
-
-A suíte Django, os REDs executados e a aplicação de m01–m17 permanecem **[nao verificado]**. `app/r.md:9`
-
-Mutantes e mensagem do commit único com `LEI-AKITA` entregues em [r.md](/home/ronald/wt-codex-o122-etapa-2-234358/app/r.md). [nao verificado]
-
-## 17/12 23:44 · sessao 131b3e307dd4 · O122-ETAPA-2 · sonda · origem=Code
-
-RESUMO: verde | proximo: registrar zero afetados | onde: CLAUDE.md:235 [nao verificado]
-
-**Catálogo:** 408 tipos. **Universo hoje:** 573 colaboradores.
-
-| Ocorrência | Tipos | IDs tipos | Colabs hoje | IDs colabs |
-|---|---:|---|---:|---|
-| Hierarquia cíclica | 0 | [] | 0 | [] |
-| Inalcançáveis por ciclo | 0 | [] | 0 | [] |
-| Dias fora de 0..6 | 0 | [] | 0 | [] |
-| CSV ilegível | 0 | [] | 0 | [] |
-| **Total afetados** | **0** | **[]** | **0** | **[]** |
-
-Fonte de todos os números: saída raspada fornecida. Reexecução em produção [nao verificado].
-
-**L-099:** Sim. Abaixo de 10 colabs e sem dinheiro errado já exportado, o cadastral segue para correção ou lista do admin/DP (`CLAUDE.md:235-236`, `app/docs/ESTRUTURAL.md:38-39`). Dinheiro exportado [nao verificado].
-
-## 17/12 23:43 · sessao 67e26363a1b8 · O122-ETAPA-2 · leitura · origem=Code
-
-RESUMO: achado | proximo: reduzir escopo e colher sonda | onde: app/escala/views.py:98
-
-## 1. Origem dos bloqueios
-
-| Bloqueio | Veredito | Prova na main |
-|---|---|---|
-| B1 — Busca perde termos pesquisáveis | Regressão da obra. A c8 acrescentou uma perda à que já existia na c7. | `app/templates/escala/tipos_lista.html:116` e `:218` |
-| B2 — Hierarquia cíclica invisível | Defeito cadastral preexistente. | `app/escala/models.py:383` e `app/templates/escala/tipos_lista.html:82` |
-| B2 — Contador diverge da árvore | Regressão de apresentação introduzida pela obra. | `app/escala/views.py:91` (main) e `:232` (c8, x_6) |
-
-**B1.** Na main, as filhas eram pesquisadas pelo nome canônico, enquanto as raízes eram pesquisadas pelo texto do cabeçalho. A c8 perde composições como `Equipe · Semanal`, além de continuar omitindo o descritor do desenho e os horários das pausas. `app/templates/escala/tipos_lista.html:116` e `:218` · `app/static/js/hasner-filter.js:37` · `app/core/templatetags/hasner_filters.py:108` e `:218`
-
-Há uma distinção importante. `Equipe · Semanal` era uma composição pesquisável do nome canônico. O rótulo visual apresenta primeiro a pílula do ciclo e depois o apelido. `app/escala/models.py:436` · `app/core/templatetags/hasner_filters.py:85`
-
-**B2.** A main já omitia tipos pertencentes a ciclos porque começava exclusivamente pelas raízes sem pai. A c8 passou a incluir essas pessoas no contador universal, criando a divergência da L1. `app/templates/escala/tipos_lista.html:82` e `:114` · `app/escala/views.py:168` e `:232` (c8, x_6) · `app/docs/LEIS-UI.md:12`
-
-O dono do cadastro cíclico é **CADASTRO**, pela L-099. A origem permite o contraexemplo porque `_validar_hierarquia()` verifica o ciclo e o nível do pai, porém omite a comparação de PK. A porta do admin chega a `save()`. Reprodução efetiva pelo admin [nao verificado]. `app/escala/models.py:383` · `app/escala/admin.py:24` · `app/escala/services/cadastro_tipo.py:379` · `app/docs/LEIS.md:124`
-
-## 2. QUANTO AFETA?
-
-| Medida | Resultado |
-|---|---|
-| Mudança geral de contagem da obra | 5 colabs e 5 tipos (`app/docs/BACKLOG.md:1916`) |
-| Tipos com hierarquia cíclica | [nao verificado] |
-| Tipos com dias fora de 0..6 | [nao verificado] |
-| Colabs atingidos pelos bloqueios | [nao verificado] |
-| Minutos de folha alterados diretamente pelos GETs, por competência | 0 (`app/escala/views.py:187` e `:274`, c8, x_6) |
-| Dinheiro anteriormente exportado errado por esses cadastros | [nao verificado] |
-
-Os cinco colabs medidos correspondem à mudança geral de contagem da obra. A exposição específica aos dois bloqueios permanece [nao verificado]. `app/docs/BACKLOG.md:1916`
-
-**Sonda avulsa, somente leitura.** Conta membros dos ciclos, tipos cuja cadeia de pais termina em ciclo e dias inválidos. Mede a população pela mesma juíza utilizada pela obra. `app/escala/models.py:146` e `:410` · `app/escala/alimentacao.py:332`
-
-```python
-from django.utils import timezone
-from colaboradores.models import Colaborador
-from escala.models import TipoEscala
-from escala.alimentacao import vinculos_do_dia_carregado
-
-tipos = list(TipoEscala.objects.values_list(
-    "pk", "template_pai_id", "dias_trabalho_semana"
-))
-pais = {pk: pai for pk, pai, _ in tipos}
-
-ciclos = set()
-inalcancaveis = set()
-fora = set()
-ilegiveis = set()
-
-for pk, _, csv in tipos:
-    caminho = []
-    visitados = {}
-    atual = pk
-
-    while atual in pais and atual not in visitados:
-        visitados[atual] = len(caminho)
-        caminho.append(atual)
-        atual = pais[atual]
-
-    if atual in visitados:
-        ciclos.update(caminho[visitados[atual]:])
-        inalcancaveis.add(pk)
-
-    for trecho in (csv or "").split(","):
-        if not trecho.strip():
-            continue
-        try:
-            dia = int(trecho)
-        except ValueError:
-            ilegiveis.add(pk)
-            continue
-        if not 0 <= dia <= 6:
-            fora.add(pk)
-
-vinculos = vinculos_do_dia_carregado(
-    Colaborador.objects.values_list("pk", flat=True),
-    timezone.localdate(),
-)
-
-def resumo(ids):
-    colabs = {
-        cid for cid, v in vinculos.items()
-        if v is not None and v.tipo_escala_id in ids
-    }
-    return {
-        "tipos": len(ids),
-        "ids_tipos": sorted(ids),
-        "colabs_hoje": len(colabs),
-        "ids_colabs": sorted(colabs),
-    }
-
-print({
-    "total_catalogo": len(tipos),
-    "universo_hoje": sum(v is not None for v in vinculos.values()),
-    "membros_de_ciclo": resumo(ciclos),
-    "inalcancaveis_por_ciclo": resumo(inalcancaveis),
-    "dias_fora_0_6": resumo(fora),
-    "csv_ilegivel": resumo(ilegiveis),
-    "total_afetados": resumo(inalcancaveis | fora | ilegiveis),
-})
-```
-
-Resultado da sonda [nao verificado].
-
-## 3. Decisão pela lei viva
-
-**Reduzir o escopo.** O terceiro laço deve aplicar a MENOS-E-MAIS e devolver os defeitos cadastrais ao seu dono. O corte quantitativo depende da sonda. A c8 permanece bloqueada até a medida e a resolução das regressões de apresentação. `CLAUDE.md:162`, `:168`, `:175` e `:233` · `app/docs/CORTES.md:706`
-
-- **B1 fica na obra.** A busca deve incluir o texto efetivamente exibido da escala e preservar as composições anteriormente pesquisáveis. A fonte é `nome_canonico_partes()`, pelo leitor protegido `rotulo_escala_texto()`, incluindo os descritores de `rotulo_do_desenho()` e os horários de `pausas_cadastradas()`. Preservar a captura de exceção e o retorno do nome cadastrado ou descrição. `app/core/templatetags/hasner_filters.py:79`, `:108` e `:209` · `app/escala/servico_jornada.py:167` · `app/escala/models.py:271`
-- **B2 cadastral sai da obra.** IDs encontrados seguem para a lista do admin pela L-099. Registrar no BACKLOG a trava na origem, com recusa de `self.pk == self.template_pai_id` em `_validar_hierarquia()`. A mesma destinação vale para a regularização dos CSVs legados. `app/docs/LEIS.md:124` · `CLAUDE.md:175` · `app/escala/models.py:383`
-- **B2 estrutural fica restrito à L1.** Um aviso simples com os tipos inalcançáveis e suas pessoas, lidos do agrupamento existente, basta para preservar a igualdade entre contador e universo, dispensando reconstrução cadastral da hierarquia pela tela. `app/docs/LEIS-UI.md:12` · `app/escala/views.py:199` e `:232` (c8, x_6)
-
-A redução de escopo decorre da origem cadastral demonstrada. A aplicação do limite de dez colabs exige a medida ainda pendente, conforme o aval. `app/docs/CORTES.md:706` · `CLAUDE.md:233`
-
-**DECIDIDO PELA LEI 7b: reduzir | contestavel**
-
-Fundamento também na L-099 e na L-117. `app/docs/LEIS.md:124` e `:140`
-
-Conferência exclusivamente em leitura. A cópia corresponde aos trechos anteriores às alterações do diff x_6. Identidade criptográfica do hash [nao verificado].
-
-## 17/12 23:39 · sessao 1ebb0beb616d · O122-ETAPA-2 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 7 | proximo: preservar a busca pelo texto visível e fechar a divergência da árvore | onde: app/escala/views.py:98
-
-## 1. Veredito da c8
-
-**O bloqueio específico da c7 está curado.** A busca passou a chamar `rotulo_escala_texto()`, que captura a exceção de `nome_canonico_partes()` e recupera o nome cadastrado ou a descrição. A proteção alcança lista, fragmento e JSON pelo agrupador comum. `app/escala/views.py:98` · `app/core/templatetags/hasner_filters.py:209` · `app/escala/views.py:276`
-
-O RED fornecido registra 32 testes verdes na candidata e três erros ao retirar a cura, todos no teste do cadastro legado. O contraexemplo corresponde ao acesso a `_WD[7]` da implementação anterior. Tracebacks completos e reexecução independente [nao verificado]. `x_9_red.txt:1` · `app/escala/models.py:434` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:413`
-
-### BLOQUEIO 1 — A busca perdeu texto pesquisável que continua visível
-
-O construtor está correto quanto à mudança de composição:
-
-| Consulta | Antes, c7 | c8 |
-|---|---|---|
-| `Equipe · Semanal` | Casa | Pode deixar de casar |
-| `12x36 · 08:00-12:00` | Casa | Pode deixar de casar |
-| `Seg/Dom 08:00-12:00` | Casa | Continua casando |
-| `AUTO-GERENCIADA` | Ausente do nome canônico padrão | Passa a casar |
-
-`app/escala/models.py:436` · `app/escala/models.py:495` · `app/core/templatetags/hasner_filters.py:218`
-
-A perda das duas primeiras composições decorre da decisão expressa do laço. Há, porém, uma regressão adicional da obra inteira contra a main.
-
-A busca antiga das **raízes** recorria ao texto visível do cabeçalho. A candidata pesquisa código, nome, descrição, apelido, ciclo e `rotulo_escala_texto()`. Esse leitor omite o descritor do desenho e os horários das pausas. `x_1_diff.txt:1` (hunk de `tipos_lista.html`, função `buscaGlobalEscalas`) · `app/static/js/hasner-filter.js:37` · `app/escala/views.py:96` · `app/core/templatetags/hasner_filters.py:218`
-
-Contraexemplo com uma raiz cujo nome cadastrado seja `Equipe`:
-
-- A tela mostra `Jornada continua`, produzido pelo desenho do turno.
-- A busca antiga encontrava esse texto no cabeçalho.
-- A busca atual por `Jornada continua` deixa de encontrar a escala quando seus campos cadastrais não contêm a expressão.
-
-O mesmo acontece com o horário de pausa exibido no rótulo. A c8 acrescenta a palavra `PAUSA`, mas omite seus horários. `app/escala/servico_jornada.py:167` · `app/templates/escala/_tipos_resultado.html:17` · `app/core/templatetags/hasner_filters.py:98` · `app/core/templatetags/hasner_filters.py:218`
-
-Essa perda já estava na c7 e permanece na c8. Cabe preservar a proteção do cadastro legado e selar os termos visíveis que anteriormente eram pesquisáveis. `CLAUDE.md:162`
-
-### Ainda existe caminho para 500?
-
-- Nas três leituras examinadas, não encontrei chamada direta desprotegida de `nome_canonico()`. O nome visual e o textual protegem a leitura das partes. `app/core/templatetags/hasner_filters.py:79` · `app/core/templatetags/hasner_filters.py:214`
-- O dia semanal legado `7` já não derruba essas leituras pelo erro da c7. `app/escala/views.py:98`
-- O quadro DP captura erros de validação e de interpretação do CSV, apresentando o problema cadastral. `app/relatorios/pendencias.py:150`
-- Permanece a chamada desprotegida em `TipoEscala.__str__()`, fora do caminho identificado das três leituras. `app/escala/models.py:937`
-- Há possibilidade de `KeyError` se um posto desaparecer entre o carregamento dos vínculos e o dos postos. A referência é protegida e o admin de postos é somente leitura. Porta de produção que concretize essa corrida e ocorrência de 500 na frota [nao verificado]. `app/escala/views.py:118` · `app/escala/views.py:125` · `app/escala/models.py:1009` · `app/colaboradores/admin.py:33`
-
-## 2. Universo de pessoas
-
-O universo corresponde ao contrato da obra, que é a existência de vínculo decidido pela juíza do dia. `app/docs/BACKLOG.md:1913` · `app/escala/views.py:115`
-
-| Caso | Resultado |
-|---|---|
-| Desligado | Conta enquanto houver vínculo decidido para hoje. |
-| Afastado | Conta se houver vínculo decidido. |
-| Sem vínculo | Fica fora. |
-| Dois vínculos, sem geradora | Vence o maior par `(ativa, data_inicio)` entre os vigentes. |
-| Célula com outra escala geradora válida | Conta na escala da geradora. |
-| Geradora pertencente a outra pessoa | A juíza devolve `None`. |
-| Vínculo futuro | Fica fora. |
-| Encerrado antes de hoje | Fica fora. |
-| Encerrado hoje | Ainda conta. |
-
-`app/escala/views.py:115` · `app/escala/alimentacao.py:150` · `app/escala/alimentacao.py:224` · `app/escala/alimentacao.py:281` · `app/escala/alimentacao.py:294`
-
-O desligamento normalmente encerra os vínculos iniciados, preservando eventuais vínculos futuros para correção cadastral. A tela, corretamente, continua perguntando à juíza. `app/colaboradores/services/desligamento.py:185` · `app/colaboradores/services/vinculo.py:853`
-
-A medida fornecida registra **5 pessoas e 5 tipos com contagem alterada**. Causas individuais, situação dessas pessoas e universo total da frota [nao verificado]. `x_4_medida.txt:3`
-
-## 3. Filtro
-
-Praça E posto do vínculo decidido E `q`. O recorte utiliza o aplicador universal. `app/escala/views.py:126` · `app/escala/views.py:135` · `app/core/filtro.py:181`
-
-| Entrada | Comportamento |
-|---|---|
-| Posto inexistente ou inválido | Zero pessoas. |
-| Praça incompatível com posto | Zero pessoas. |
-| `q` com acento | Comparação em maiúsculas, preservando acentos. |
-| Apenas espaços | Filtro descartado. |
-| Aspas | Caracteres literais, sem interpretação especial. |
-| Um ou dois dígitos até 23 | Faixa da hora inicial exclusivamente. |
-| Dois termos separados | Exige trecho contínuo na busca textual. |
-
-`app/core/filtro.py:68` · `app/core/filtro.py:200` · `app/core/filtro.py:208` · `app/escala/views.py:140`
-
-A busca antiga dobrava acentos e aceitava termos separados. A semântica textual atual acompanha o aplicador universal. A interpretação horária conserva a decisão da c3 e a faixa do JS anterior. `app/static/js/hasner-filter.js:4` · `app/escala/views.py:101` · `x_2_brief.md:18`
-
-## 4. Partial compartilhado
-
-Localizei três consumidores:
-
-- Plano de Escalas — `app/templates/escala/tipos_lista.html:71`
-- Drawer do Holerite — `app/templates/holerite/_drawer_celula.html:49`
-- Retrato da Folha — `app/templates/folha/retrato_folha.html:50`
-
-Somente o Plano fornece as chaves novas para ocultação dos campos e alteração do rótulo. As outras telas conservam os valores padrão pelo próprio template. Comparação renderizada independente [nao verificado]. `app/escala/views.py:230` · `app/templates/core/_filtro_campos.html:56` · `app/templates/core/_filtro_campos.html:91` · `app/templates/core/_filtro_campos.html:101`
-
-## 5. JS, IDs e funcionalidades retiradas
-
-A busca na árvore não encontrou outro leitor executável de `toggleRaiz`, `toggleForm`, `buscaGlobalEscalas`, `filtrarFilhos`, `abrirColabs`, `ativarLinha` ou `_escalaAbaColabs`. Os testes conhecidos que dependem de `form-raiz-*` e `filho-row-*` continuam atendidos. `app/escala/tests/test_ui_editar_raiz.py:30` · `app/escala/tests/test_o74_pilula_le_desenho.py:27` · `app/templates/escala/_tipos_resultado.html:31`
-
-| Funcionalidade | Estado na c8 |
-|---|---|
-| Lembrar grupos abertos | Preservada, com a mesma chave de armazenamento. |
-| Busca por horário | Preservada. |
-| Busca dentro do grupo | Retirada por decisão expressa da c3. |
-| Dica visível sobre busca horária | Retirada. |
-| Clique genérico na linha | Retirado. O contador fornece a navegação. |
-
-`app/templates/escala/tipos_lista.html:89` · `app/escala/views.py:101` · `app/templates/escala/_tipos_resultado.html:33` · `app/templates/core/_filtro_campos.html:107` · `x_2_brief.md:20`
-
-## 6. Gestos com e sem JS
-
-| Controle | Com JS | Sem JS |
-|---|---|---|
-| Contador | Solicita fragmento e conserva o estado dos grupos. | Navega pelo `href`. |
-| Lápis | Interrompe propagação e abre o wizard. | Navega pelo `href`. |
-| `+` | Interrompe propagação e abre o wizard. | Inerte. |
-| Lixeira | Executa a confirmação da casa. Fica fora do `summary`. | Navega diretamente ao GET de exclusão. |
-| `summary` | Expansão nativa com memória. | Expansão nativa. |
-
-`app/templates/escala/_tipos_resultado.html:7` · `app/templates/escala/_tipos_resultado.html:20` · `app/templates/escala/_tipos_resultado.html:27` · `app/templates/escala/_tipos_resultado.html:50` · `app/templates/escala/tipos_lista.html:108`
-
-Os selos do contador verificam grupos abertos, fechados, recarga e troca HTMX. Prova independente dos gestos de lápis, `+`, lixeira e execução sem JS [nao verificado]. `app/escala/tests/test_o122_etapa2_clique.py:194`
-
-## 7. Permissões e dados pessoais
-
-As três leituras exigem `ver_escalas`. Para autenticado sem a ação, lista e JSON comuns retornam 302, enquanto a requisição HTMX retorna 204 com aviso de acesso negado. `app/escala/views.py:187` · `app/escala/views.py:274` · `app/colaboradores/mixins.py:334` · `app/core/respostas.py:159`
-
-O JSON acrescentou o **posto do vínculo decidido**. O painel apresenta ID, nome, matrícula, empresa e posto. O CPF serve de critério de busca, podendo o valor digitado reaparecer no input, chip e URL do contador. O CPF cadastrado não integra a serialização da pessoa. `app/escala/views.py:279` · `app/templates/escala/_tipos_resultado.html:81` · `app/templates/core/_filtro_campos.html:107` · `app/escala/views.py:226`
-
-## 8. Custo e hierarquia
-
-| Leitura | Consultas de dados previstas |
-|---|---:|
-| Lista e fragmento | Até 7 |
-| Lista DP | Até 8 |
-| JSON sem texto | Até 5 |
-| JSON textual | Até 6 |
-
-São tetos deduzidos do carregamento em lote, com consultas de catálogo e blocos, além da eventual busca suplementar de geradoras. Os testes excluem consultas da casca. `app/escala/alimentacao.py:354` · `app/escala/views.py:115` · `app/escala/views.py:195` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:480`
-
-A memória cresce com colaboradores, células do dia, vínculos candidatos, postos, tipos e blocos. Mesmo o JSON de uma única escala carrega a população inteira. Quantidade efetiva de consultas, duração e memória em bytes na frota [nao verificado]. `app/escala/views.py:116` · `app/escala/views.py:276`
-
-### BLOQUEIO 2 — L1 violada por hierarquia cíclica
-
-A recursão começa exclusivamente nos tipos com pai nulo. Um ciclo fica inalcançável, portanto não provoca recursão infinita nesse percurso. `app/escala/views.py:168`
-
-Entretanto, um tipo cíclico com uma pessoa vinculada entra em `uso` e em `fu.n`, sem produzir linha na árvore. O contador universal pode mostrar uma pessoa e a árvore mostrar zero. `app/escala/views.py:199` · `app/escala/views.py:225` · `app/escala/views.py:232`
-
-Há ainda uma fragilidade na origem que impede presumir a impossibilidade desse cadastro. `_validar_hierarquia()` compara ciclo e nível do pai, mas não compara seu PK com o PK do próprio tipo. Um tipo raiz pode receber como pai uma instância separadamente carregada dele próprio, ainda com nível zero. O admin oferece o cadastro pela porta que chama `save()`. `app/escala/models.py:382` · `app/escala/models.py:913` · `app/escala/admin.py:24`
-
-A execução desse contraexemplo pelo admin e a existência de ciclos na frota [nao verificado].
-
-Reclassifico a FILA 8 da c7 como bloqueio de consistência da obra. A invisibilidade da hierarquia defeituosa já existia. A divergência com o novo contador universal é introduzida pela candidata. `app/docs/LEIS-UI.md:10` · `app/escala/views.py:232`
-
-## 9. Selos e mutantes
-
-O caderno c8 fornece RED executado para a retirada da proteção do cadastro legado. Para os demais testes, a leitura dos asserts permite identificar os mutantes que devem derrubar. Seus resultados individuais nesta volta [nao verificado]. `x_9_red.txt:1` [nao verificado]
-
-| Teste ou grupo | Mutação combatida | [nao verificado]
-|---|---|
-| Cadastro legado | Restaurar chamada direta a `nome_canonico()`. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:413` |
-| Validação dos dias | Retirar recusa de valores fora do domínio ou ilegíveis. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:36` |
-| Wizard | Permitir gravação inválida ou recusar o CSV válido com espaços. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:376` |
-| Vigência e geradora | Restaurar contagem por `ativa=True` ou ignorar a geradora. `app/escala/tests/test_escala_roster.py:49` |
-| Paridade das leituras | Usar posto cadastral ou recortes diferentes. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:118` |
-| Criação concorrente | Materializar catálogo antes dos vínculos. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:148` |
-| Exclusão concorrente | Conservar tipos excluídos na população, no painel ou no total. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:213` |
-| Só em uso | Eliminar raiz que tenha uso próprio ou de filha. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:251` |
-| Busca de pessoa e tipo | Retirar abertura de painel, destaque ou pesquisa por código/nome. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:274` |
-| Horários | Buscar fim do turno, igualdade de hora ou texto numérico. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:309` |
-| Dias e horários no nome | Retirar o rótulo pesquisável. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:359` |
-| Praça e posto | Retirar uma das condições cumulativas. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:441` |
-| Virada local | Usar data UTC em lugar da data local. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:451` |
-| Lixeira | Decidir exclusivamente pelo uso filtrado. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:463` |
-| Consultas | Reintroduzir consultas individuais de vínculos ou blocos. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:480` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:532` |
-| Permissão e URL | Retirar a proteção, fragmento ou endereço navegável do contador. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:560` |
-| Seis testes de clique | Retirar memória, preservação durante swap, tratamento de grupo fechado ou condicional de abertura do painel. `app/escala/tests/test_o122_etapa2_clique.py:194` |
-
-**Mutantes e contraexemplos faltantes:**
-
-- Retirar da busca o descritor visível de uma raiz e os horários da pausa, como ocorre atualmente. `app/core/templatetags/hasner_filters.py:148` · `app/escala/views.py:98`
-- Manter no total uma pessoa de tipo inalcançável pela árvore. `app/escala/views.py:168` · `app/escala/views.py:232`
-- Descartar silenciosamente a pessoa da escala legada inválida. O RED atual busca a escala válida, deixando a legada com contador zero. Falta buscar a própria legada pelo código e exigir sua pessoa. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:413`
-- Excluir concorrentemente a única pessoa de praça/posto distintos. O cenário atual usa o mesmo posto. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:190`
-
-## 10. Classes de falha e FILA
-
-A contagem diária utiliza a juíza existente, e o relógio é lido na borda. A interpretação numérica de `q` foi expressamente decidida na c3. L1 permanece com o bloqueio acima. L6 usa o aplicador universal e L8 usa o diálogo da casa. L5 depende de medição de duração [nao verificado]. `app/escala/alimentacao.py:332` · `app/escala/views.py:140` · `app/escala/views.py:190` · `app/escala/views.py:276` · `app/templates/escala/_tipos_resultado.html:50`
-
-**FILA — sete itens:**
-
-1. **Juiz duplicado, L2 e L4.** Elegibilidade da lixeira calculada na apresentação e reconsultada na porta. Controles de escrita continuam visíveis para leitores sem edição. Filha de sistema oferece lápis que recebe 400. `app/escala/views.py:195` · `app/escala/views.py:309` · `app/escala/views_wizard.py:67` · `app/templates/escala/_tipos_resultado.html:37`
-2. **Sem JS.** `+` inerte e GET de exclusão sem confirmação, herdados. `app/templates/escala/_tipos_resultado.html:27` · `app/templates/escala/_tipos_resultado.html:50` · `x_1_diff.txt:1`
-3. **L7 e L10.** Legenda embarcada e emojis de lua, cópia e lixeira, herdados. `app/templates/escala/_tipos_resultado.html:42` · `app/templates/escala/_tipos_resultado.html:65`
-4. **Relógio legado.** Desvínculo ainda utiliza `datetime.date.today()`. `app/escala/views.py:422`
-5. **CSV com leitores divergentes.** A validação aceita vírgula final, enquanto `eh_dia_trabalho()` pode lançar `ValueError`. O campo permanece oculto no wizard, dificultando a correção de legado inválido. `app/escala/models.py:410` · `app/escala/models.py:969` · `app/templates/escala/wizard_tipo_escala.html:21`
-6. **Derivação paralela de rótulo no modelo.** Continua existindo diferença entre `nome_canonico()` e `nome_canonico_partes()` para personalizadas sem blocos. A c8 resolveu essa divergência na busca do Plano. `app/escala/models.py:449` · `app/escala/models.py:517` · `app/escala/views.py:98`
-7. **Opções fora da população final.** Praça e posto podem sobreviver à exclusão concorrente do último tipo que lhes fornecia pessoa. `app/escala/views.py:120` · `app/escala/views.py:132`
-
-## 11. Portas de gravação de TipoEscala
-
-| Porta | Escrita |
-|---|---|
-| Wizard, criação e edição | `app/escala/views_wizard.py:108` → `app/escala/services/cadastro_tipo.py:309` |
-| Correção de folgas pelo chamado | `app/chamados/services/limbo_folgas.py:92` |
-| Admin | `app/escala/admin.py:24` → `app/escala/services/cadastro_tipo.py:379` |
-| Cópia | `app/escala/services/cadastro_tipo.py:393` |
-| Derivação automática | `app/escala/services/escala_auto_executor.py:84` → `app/escala/services/cadastro_tipo.py:440` |
-| Reclassificação | `app/escala/services/cadastro_tipo.py:136` |
-
-Todas essas gravações chegam a `TipoEscala.save()`, que executa `full_clean()`, incluindo `clean()` e `_validar_semanal()`. `app/escala/models.py:356` · `app/escala/models.py:837` · `app/escala/models.py:934`
-
-| Cadastro | Resultado |
-|---|---|
-| Dias válidos com espaços | Aceito. |
-| Dias válidos com vírgula sobrando | Aceito, mantendo o problema do leitor legado. |
-| Campo vazio em ciclo não semanal | Aceito. |
-| Campo herdado com dias válidos | Aceito em qualquer ciclo. |
-| Campo herdado inválido em ciclo não semanal | Recusado, inclusive em edição de outro atributo. |
-| Escala antiga com CSV inválido | Edição, cópia e derivação podem ser recusadas. |
-| CSV contendo apenas vírgulas | Ainda pode passar pela validação, pois produz conjunto vazio. |
-
-`app/escala/models.py:410` · `app/escala/models.py:837` · `app/escala/services/cadastro_tipo.py:265` · `app/escala/services/cadastro_tipo.py:406`
-
-O wizard preserva o CSV num campo oculto, portanto a recusa de um CSV inválido legado pode exigir outra porta de correção cadastral. A existência de escala legítima na frota atingida por esse caso [nao verificado]. `app/templates/escala/wizard_tipo_escala.html:21` · `app/escala/views_wizard.py:46`
-
-`update()`, `bulk_create()`, `bulk_update()` e carregamento bruto de fixtures podem contornar `save()`. O próprio RED c8 demonstra a possibilidade por `update()`. Nenhuma porta normal de produção que grave esse CSV por esses caminhos foi identificada na leitura. Fixtures, sementes e quantidade de cadastros afetados [nao verificado]. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:423` · `app/escala/tests/test_chokepoint_escala_gate.py:56`
-
----
-
-Conferência realizada somente em leitura, em série e sem subagentes. A cópia contém a cura e o RED da c8. `app/escala/views.py:98` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:413`
-
-Identidade criptográfica do HEAD, suíte geral da c8, medidas reais da frota e smoke final do usuário [nao verificado]. [nao verificado]
-
-_4032 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4036 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
