@@ -10348,6 +10348,11 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 14:56 colhido ORFAS-VOLTOU-REABRE-1812-1410 r.rc (14:50 rc=0): vermelho por medida: os 84 e os 4427 nao estao provados por pergunta; sonda_por_pergunta lancada 14:53.
 - 14:56 colhido ESMERIL-DA-FABRICA mut_a3/r.rc (14:54 rc=1): controle vermelho no R9, o selo da volta cita a pasta do registro; volta a4 so nesse teste.
 - 15:14 colhido ESMERIL-DA-FABRICA selos_a3/r.rc (15:13 rc=1) e colhido ESMERIL-DA-FABRICA construtor_reg_a4/r.rc (15:13 rc=2): 25 de 27 selos vizinhos verdes; test_rm_com_guarda acusa defeito do codigo novo (test_registro_job.sh:7) e test_inventario_pessoal e ambiente da copia. O a4 nao abriu: faltava conferir o aval RUNNER-QUADRO-1812-1505. Conferencia lancada, e o a4b (os dois consertos) entra sozinho se ela sair verde.
+- 15:23 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_div_f2b/r.rc (15:21 rc=0): a data provisoria saiu das duas portas do ponto, catraca do dia 46 para 44; commit na copia e 6 mutantes em 3 pares lancados em recorte_f2.
+- 15:22 RUNNER.md reescrito: estava com zero bytes desde 15:16, por uma escrita da sessao que falhou sem aviso; a etapa 1 agora aponta o relogio do registro e a correcao a5.
+- 15:22 colhido ORFAS-VOLTOU sonda_na_lista/r.rc (15:19 rc=0): pela ListaDoAdmin.dia_na_lista, com todas as perguntas do dia, nenhum dia das 499 residuais esta publicado na lista do admin, com dono nenhum; 463 sao de quem esta na lista por outro dia. x_2 corrigido (itens 6, 16 e 17) e 6a conferencia do aval lancada; a 5a esta em recusa_5.
+- 15:21 colhido ESMERIL-DA-FABRICA construtor_reg_a4c/r.rc (15:18 rc=0); colhido ESMERIL-DA-FABRICA selos_a4/r.rc (15:20 rc=1): commit c65e2251d; a guarda do rm e o selo da volta verdes, R9 curado. O R10 rodou pela primeira vez e falha em 7 de 20: a reserva usa relogio fino e o recibo, o relogio do kernel; 8 de 60 jobs curtos contados como descobertos. Cura na escrita em construtor_reg_a5.
+- 15:21 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_f1/r.rc (15:17 rc=1); colhido DIA-DA-BATIDA-JUIZ-UNICO verif_f1/r.rc (15:17 rc=3); colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_f1/r.rc (15:17 rc=3): 20717 testes, 6 falhas, todas da catraca test_medida_turno_do_par: a F1 baixou derivacoes_de_dia de 54 para 53 e o registro nao desceu junto. Patch do registro pedido em registro_par_f1; F3 toca a mesma catraca.
 - 15:18 colhido DIAL-CODEX-4-1812-1510 censo_andaveis/r.rc (15:16 rc=0): 275 linhas do BACKLOG lidas, nenhuma obra nova passa nos criterios (42 por pre-requisito, 20 por lei ou aval, 17 por arquivo ocupado ou motor). As vagas seguem com as fatias da DIA. PUXADA DIA-DA-BATIDA-JUIZ-UNICO F3 (3 sitios) e F4 (2 sitios) -> vaga 4 e fila.
 - 15:16 colhido RUNNER-QUADRO-1812-1505 r.rc (15:16 rc=0) e colhido ESMERIL-DA-FABRICA construtor_reg_a4b/r.rc (15:16 rc=2): conferencia verde, recibo gravado. O a4b nao chamou o Codex: cache de Python deixado pelos selos na copia. Cache tirado, relancado em construtor_reg_a4c.
 - 15:16 colhido ORFAS-VOLTOU-REABRE-1812-1410 r.rc (15:15 rc=0): 5a conferencia vermelha por um ponto de medicao, perguntas de lei 0. Procede: `dono_fora_do_fio` vazio nao prova "fora da lista", porque o dia pode estar publicado com dono ESTRUTURA. Sonda refeita com `ListaDoAdmin.dia_na_lista` e todas as perguntas do dia (logs/ORFAS-VOLTOU/sonda_na_lista).
@@ -13147,6 +13152,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 15:21:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:861b5efa97 (1371 car., na trilha privada)
 
 **18/12 15:16:49 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b98d5583af (251 car., na trilha privada)
 

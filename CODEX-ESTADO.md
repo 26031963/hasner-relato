@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 15:21** · publicado em **18/12/2026 15:21** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:23** · publicado em **18/12/2026 15:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:23 · sessao f0a2ffe6e7e8 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: aplicar o patch | onde: app/core/tests/test_medida_turno_do_par.py:131
+
+### 1. Patch
+
+```diff
+diff --git a/app/core/tests/test_medida_turno_do_par.py b/app/core/tests/test_medida_turno_do_par.py
+--- a/app/core/tests/test_medida_turno_do_par.py
++++ b/app/core/tests/test_medida_turno_do_par.py
+@@ -128,8 +128,8 @@
+ from core import medida_turno_do_par as m
+ 
+ 
+-NUMEROS_REGISTRADOS = {'pareadores': 9, 'derivacoes_de_dia': 54}
+-CRITERIOS_REGISTRADOS = {'A1': 6, 'B1': 51}
++NUMEROS_REGISTRADOS = {'pareadores': 9, 'derivacoes_de_dia': 53}
++CRITERIOS_REGISTRADOS = {'A1': 6, 'B1': 50}
+ COMPOSICAO_REGISTRADA = [
+     'escala/alimentacao.py::celulas_do_periodo',
+     'escala/alimentacao.py::escalas_do_periodo_por_colab',
+@@ -237,7 +237,6 @@
+                        ('ponto/services/cartorio.py::_julgar_colab_corpo', 'B1'),
+                        ('ponto/services/credito_parcial.py::dia_do_periodo', 'B1'),
+                        ('ponto/services/dia_pago.py::_dia_de', 'B1'),
+-                       ('ponto/services/esmeril_espelho.py::assinaturas_do_colab', 'B1'),
+                        ('ponto/services/espelho.py::autoridade_do_periodo', 'B1'),
+                        ('ponto/services/fechamento.py::_so_a_data', 'B1'),
+                        ('ponto/services/fechamento.py::apurar_por_fatia', 'B1'),
+@@ -302,7 +301,6 @@
+                        ('ponto/services/cartorio.py::_julgar_colab_corpo', 'B1'): 2,
+                        ('ponto/services/credito_parcial.py::dia_do_periodo', 'B1'): 1,
+                        ('ponto/services/dia_pago.py::_dia_de', 'B1'): 1,
+-                       ('ponto/services/esmeril_espelho.py::assinaturas_do_colab', 'B1'): 2,
+                        ('ponto/services/espelho.py::autoridade_do_periodo', 'B1'): 4,
+                        ('ponto/services/fechamento.py::_so_a_data', 'B1'): 2,
+                        ('ponto/services/fechamento.py::apurar_por_fatia', 'B1'): 2,
+```
+
+`git apply --check` retornou 0. Execução da catraca após aplicação e confirmação do hash [nao verificado].
+
+### 2. Outros congelamentos
+
+**Nenhum outro congelamento dos mesmos números ou do par `(assinaturas_do_colab, B1)` encontrado.** Referências conferidas:
+
+- `app/chamados/tests/test_e3_c8c_sem_banco.py:158` — carrega o próprio registro da catraca.
+- `bin/turno_do_par_estado.py:36` — mede dinamicamente.
+- `bin/tests/test_turno_do_par_estado.sh:34` — verifica coerência da medição.
+- `app/ponto/tests/test_regua_do_periodo_vem_da_janela.py:211` e `:300` — registra a função pelo critério de leitura do vínculo.
+- `bin/esmeril_vinculo_censo.py:66` — identifica a função no censo de vínculos.
+
+### 3. Derivação residual
+
+**Nenhuma derivação própria de dia identificada.**
+
+- A2, A3 e A8 leem `data_turno`. `app/ponto/services/esmeril_espelho.py:104-115`.
+- A1 e A6 consultam o mapa do juiz por PK. `app/ponto/services/esmeril_espelho.py:182-191`.
+- A10 delega a `dia_do_fato`. Seu fallback de contexto fraco já possui registro B1 próprio. `app/ponto/services/esmeril_espelho.py:197`, `app/chamados/juizes.py:143`, `app/core/tests/test_medida_turno_do_par.py:200`.
+
+## 18/12 15:22 · sessao c24200235ca8 · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
+
+**RESUMO: achado** | próximo: Code executar RED, suíte e mutantes | onde: [r.md](r.md:1) [nao verificado]
+
+- Publicação diária unificada pelo dono cadastral e vínculo histórico. `app/folha/portas_retencao.py:353`
+- Lista do admin com assinatura C15 datada, extraída do Retrato lavrado. Predicado C11 preservado. `app/escala/services/cadastro_realidade.py:646`
+- Onze REDs novos, teste BO Deise ajustado e os seis mutantes solicitados, com três complementares. [Relatório](r.md:23) [nao verificado]
+
+Sintaxe conferida e nove patches passaram em `git apply --check`.
+
+A preservação na leitura da competência exportada está contemplada nos testes. A relavra automática de competência exportada permanece [nao verificado]. [nao verificado]
+
+Django, RED efetivo, suíte e morte dos mutantes aguardam certificação pelo Code. [nao verificado]
 
 ## 18/12 15:21 · sessao 50b8dca55690 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1231,50 +1304,4 @@ O perfil SaaS da cópia não habilita `ATOMIC_REQUESTS`. Um eventual chamador ex
 
 [truncado em 20000 de 52421 caracteres]
 
-## 18/12 14:32 · sessao 1af581113a2a · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | proximo: abrir F1 com RED por sitio | onde: app/ponto/services/esmeril_espelho.py:181
-
-**A. Conferência.** São **48 sítios, 34 fora e 14 no motor**. A divergência de x_1 está corrigida em x_2 pela contagem dos ordinais J (`app/ponto/tests/test_contract_no_batida_date.py:153-380,431-445`). A célula permanece vermelha (`app/core/contratos_estruturais.py:225-230`).
-
-O c25, o smoke e a32 constam em `app/docs/BACKLOG.md:1925`. A confirmação em produção é [nao verificado], sem alteração da decisão.
-
-**B. Escopo.** x_2 respeita o aval. A rejeição de `resultado.dia_da_jornada` procede (`app/ponto/motor_calculo_v2.py:2663-2691`). F1 precisa provar a identidade da PK, inclusive com timestamps coincidentes (`app/ponto/adaptador_motor.py:71-81`, `app/ponto/turnos.py:3043-3044`).
-
-**C. Leis.** A execução proposta é compatível com L-001, L-002, L-004, L-011 e L-085 (`app/docs/LEIS.md:59-69,119`). O ! do motor está limitado aos 14 sítios (`CLAUDE.md:189-192`).
-
-Correção de referência em x_2, o corte do sítio 11 está em `app/docs/CORTES.md:599`, e a conversão civil em `app/chamados/services/materializacao.py:454`. Sua preservação é obrigatória. A solução técnica para baixar esse sítio permanece [nao verificado].
-
-**D. PRONTO verificável.**
-
-- Dívida zero e registro consistente (`app/ponto/tests/test_contract_no_batida_date.py:445,466-472`).
-- Célula verde, exceções vazias e placar oficial 20/20 (`app/core/tests/test_selo_contratos_estruturais.py:81-96`, `app/core/contratos_estruturais.py:1068-1069`).
-- RED, mutantes, suíte verde e DIFF de impacto das competências 10, 11 e 12 antes de cada pouso do motor (`CLAUDE.md:171-174`, `app/docs/LEIS.md:138,159`). Resultados [nao verificado].
-
-perguntas de lei: 0
-
-## 18/12 14:32 · sessao db4db21f7f4d · UI-SETAS-CLASSE · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o item 4 de x_2 e reconferir | onde: app/docs/CORTES.md:567
-
-**A. Conferência**
-
-- **Item 1:** confere. O toggle desligado conserva tipos com uso zero no posto. `PROMPTS.md:1524`, `test_o122_etapa2_filtro_em_tipos.py:314`.
-- **Item 2:** confere. A dona é UI-SETAS-CLASSE. O link transmite os três parâmetros, mas ambas as views os ignoram. `BACKLOG.md:3380`, `fechamento.html:86`, `folha/views.py:87-100,458-475`.
-- **Item 4:** correta a distinção entre responsável pela tarefa e defeito cadastral. O código já publica aviso cadastral separado. `LEIS.md:124,151`, `retrato_folha.py:1189-1220`.
-
-**B. Escopo:** x_2 respeita os dois PROIBIDOS, mas amplia indevidamente a atribuição ao admin quando inexiste pergunta alcançável. `x_2_texto_da_sessao.md:3-4`.
-
-**C. Divergência:** o admin só recebe o fio quando possui ação alcançável. Sem porta, permanece explicitamente sem porta, inclusive quando o defeito é CADASTRO. `CORTES.md:567`, `test_f3_beco1_folga_na_lista.py:74-89`. A L-099 e a L-129 são compatíveis.
-
-**D. PRONTO verificável:**
-
-- Item 1: smoke do toggle conforme `test_o122_etapa2_filtro_em_tipos.py:314`.
-- Item 2: clique real e conferência dos três seletores, incluindo revisão dos testes existentes. `test_volta_do_fechamento.py:125-147`. [nao verificado]
-- Item 4: sondar os dois dias e a frota de dezembro, conferindo fio, aviso cadastral e igualdade entre resumo e detalhe. `fora_da_folha.py:80-96`.
-
-Laudo visual, competências e datas em produção, confirmação dos itens 3/5/7 e contraprova do 6: [nao verificado]. Podem alterar o aceite individual, mas o conflito de lei permanece.
-
-perguntas de lei: 0
-
-_4302 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4304 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
