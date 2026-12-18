@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:56** · publicado em **18/12/2026 14:57** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:01** · publicado em **18/12/2026 15:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:01 · sessao b9ff50a909e1 · ORFAS-VOLTOU-REABRE-1812-1410 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: comprovar o fecho das 54 mudas e o alcance das quatro respostas | onde: app/chamados/juizes.py:1633
+
+**A. Conferência**
+
+- Conferem a referência da obra, o universo do vigia, o escritor único e a brecha do nascimento. `app/docs/BACKLOG.md:2247`; `app/chamados/reconciliador.py:1842`; `app/chamados/models.py:3674`; `app/chamados/services/disputa_emissao.py:490`.
+- 4.758, 215, novembro 1.454, dezembro 964, quatro validadas, 209 indefinidas e 99 furos [nao verificado]. Sustentam a investigação, mas a evolução do contador e o cruzamento corrigido pela L-130 permanecem pendentes.
+- x_2 corrige corretamente o conceito de respondida. Entretanto, x_5 implica 293 respondidas (188+105), frente às 269 anteriores. São sondas de horários distintos; a diferença de 24 está [nao verificado]. `app/chamados/juizes.py:1783`.
+- Os 44 retornos significam pai inexistente ou resolvido/fechado. A função exclui `ENCERRADOS`, que difere de `TERMINAIS`. A correção de x_2 é aproximada. `app/chamados/services/disputa_emissao.py:2228`; `app/chamados/catalogo/motor.py:30`.
+- A existência do PROXIMO é apresentada em x_6. Sua presença no disco e a alegação de que 72012–72015 já são validáveis em produção estão [nao verificado]. Existe a porta correspondente. `app/chamados/services/fio.py:405`.
+
+**B. Escopo**
+
+- F1–F4 cabem no aval, preservadas as guardas e as conversas legítimas. `app/chamados/models.py:3443`; `app/chamados/services/validacao.py:777`; `app/chamados/models.py:2137`.
+- **Divergência decisiva:** x_2 transforma 54 mudas mortas pelo C6 em casos de encerramento. C6 também retira vitalidade por validação ou tranca. São candidatas, cuja resolução precisa ser comprovada individualmente. `app/chamados/juizes.py:1633`.
+- As 499 carecem das duas portas pesquisadas. x_4 não comprova a publicação na lista administrativa nem o dono de cada residual. A entrega precisa consultar a autoridade existente. `app/chamados/services/vigia_fio.py:252`; `app/escala/services/cadastro_realidade.py:827`.
+
+**C. Leis**
+
+- L-033 e L-088 exigem preservar a cobrança do furo. A condição de preservar ação e elegibilidade C11 é indispensável no mesmo pouso. `app/docs/LEIS.md:83,122`; `app/escala/services/cadastro_realidade.py:549`.
+- L-099, L-129 e C7 sustentam o encaminhamento por dono e o fechamento conjunto. `app/docs/LEIS.md:124,151`; `app/docs/CORTES.md:448,648`.
+- A retenção das 82 pela L-130 é coerente com a guarda existente. Para as demais exportadas, distinguir competência entregue de competência guardada. `app/chamados/services/validacao.py:415`; `app/docs/LEIS.md:153,161`.
+
+**D. PRONTO**
+
+Verificável mediante:
+
+- RED dos quatro motivos, destino obrigatório, batida preservada e nenhuma perda de ação; medição do mesmo vigia e do alcance geral. `app/chamados/tests/test_emissao_reata_orfa.py:102`; `app/chamados/services/vigia_fio.py:524`.
+- GET administrativo das quatro perguntas nominais e POST pela validação existente em teste. `app/chamados/services/fio.py:405,845`.
+- DIFF antes do pouso, acompanhado da bateria pela regra. `app/ponto/services/diff_frota.py:45`; `app/docs/LEIS.md:144,159`.
+
+**perguntas de lei: 0** nesta conferência. As cinco lacunas de x_7 ainda dependem de demonstrar casos concretos sem solução pelas leis existentes. `CLAUDE.md:193–205`; `app/docs/CORTES.md:567,648,664`.
 
 ## 18/12 14:56 · sessao d7dc3ad48f4b · MOTOR-LE-O-TURNO · verificador · origem=Code
 
@@ -1551,28 +1585,4 @@ perguntas de lei: 0
 
 A lei escrita resolve a autoridade e a preservação do dia civil. Falta ajustar a execução e o escopo literal para cumprir ambas. `app/docs/LEIS.md:59-62`, `app/docs/CORTES.md:599`
 
-## 18/12 14:28 · sessao 8f9482744730 · UI-SETAS-CLASSE · verificador · origem=Code
-
-RESUMO: vermelho | proximo: ajustar item 4 à L-129 | onde: app/docs/LEIS.md:151
-
-**A. Conferência**
-
-- **Item 1 — Confere.** Com o toggle desmarcado, aparecem tipos com uso zero. O teste exige precisamente esse comportamento. Fecha pelo smoke. `app/docs/PROMPTS.md:1524`, `app/escala/views.py:259`, `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:314`.
-- **Item 2 — Bug confirmado pelo código.** O link transmite empresa, mês e ano, mas a chegada ignora os parâmetros. A dona é UI-SETAS-CLASSE. `app/templates/ponto/fechamento.html:86`, `app/folha/views.py:87`, `app/docs/BACKLOG.md:3380`.
-- **Item 4 — Ressalva.** O aviso cadastral lê `dono_da_divergencia`, enquanto a responsabilidade pela próxima ação lê o fio da tarefa. O teste existente exige a coexistência dessas duas informações. x_2 ainda precisa explicitar essa distinção. `app/folha/retrato_folha.py:1214`, `app/folha/tests/test_bo_deise_destrava.py:157-164`.
-
-**B. Escopo.** A execução proposta cabe nas obras nomeadas e respeita os PROIBIDOS, condicionada à ressalva do item 4. `CLAUDE.md:29`, `app/docs/LEIS.md:124`.
-
-**C. Lei viva.** A L-129 exige manter a responsabilidade do colaborador quando existe pergunta alcançável. A L-099 destina o defeito cadastral ao admin. Ambas devem ser respeitadas. `app/docs/LEIS.md:124`, `app/docs/LEIS.md:151`, `app/docs/CORTES.md:567`.
-
-**D. PRONTO verificável**
-
-- 1 — Smoke com toggle ligado e desligado.
-- 2 — RED invertendo a expectativa atual dos seletores, verificando empresa autorizada e competência preservada. `app/folha/tests/test_volta_do_fechamento.py:125`.
-- 4 — RED de concordância entre resumo e detalhe, preservando a L-129. `app/folha/tests/test_bo_deise_destrava.py:140`.
-
-Produção: confirmações 3, 5 e 7, item 6 pendente, competências 11/12, dias 13 e 16 e alcance da frota [nao verificado]. A ausência da medição impede fechar o item 4. `CLAUDE.md:27`.
-
-perguntas de lei: 0
-
-_4294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4295 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
