@@ -1,3 +1,5 @@
+RESPONDIDA por sessao (22:04): PAREI: censo-NOTURNO-NAO-APURADO | espera Codex
+
 RESPONDIDA por sessao (21:24): PAREI: censo-DESLIGADO-PORTA-DO-CHAMADO | espera Codex -- PRE_CHECK do brief sem bloco CENSO/DECISOES; brief corrigido, construtor relancado
 
 RESPONDIDA por sessao (21:24): PAREI: censo-BO-[nome]-DESTRAVA | espera Codex -- PRE_CHECK do brief sem bloco CENSO/DECISOES; brief corrigido, construtor relancado
@@ -9582,6 +9584,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 21:46 colhido PORTA-DO-EXPORT-SEM-BECO construtor_c5/r.rc (21:46 rc=0): o comando do selo e quem lavra o carimbo; cura so no teste (dubla atomic e _atualizar_retrato_he, assercoes iguais); commit 0f9687944; cadeia c5 (red e 14 mutantes da c4)
 - 21:57 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA volta_c10/r.rc (21:57 rc=0): volta verde; verif_c10 segue
 - 22:02 colhido WIZARD-FASE-ALCANCA-A-NAO-EXPORTADA verif_c10/r.rc (22:02 rc=0): bloqueia 0 fila 6 (c9 tinha 2 em fase_na_tela.py:218, curados); triagem descartado; inteira_c10 com os 10 mutantes antes da suite segue; depois ensaio, opus final e pouso
+- 22:04 colhido NOTURNO-NAO-APURADO volta_e3 (22:03 rc=1) e superado verif_e3/inteira_e3 (22:03 rc=3): 5 FAIL da propria obra (mypy 4 erros no motor :2757/2858/2917/2967; censo do juiz de escala; catraca do turno do par; anti-vacuidade do espelho 11=11; cauda riscada 726->735); DESPACHO NOTURNO-NAO-APURADO: e4 -> Codex construtor (brief refeito com CENSO apos PRE_CHECK rc2 22:03)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
@@ -12308,6 +12311,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**17/12 22:03:55 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:b4cf136c7e (45 car., na trilha privada)
 
 **17/12 22:03:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2d9e5e154b (456 car., na trilha privada)
 
