@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:50** · publicado em **18/12/2026 13:51** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:59** · publicado em **18/12/2026 13:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:59 · sessao f1bb17fe6320 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+**RESUMO: bloqueia 1** — construção seletiva entregue, com os casos N1–N9 e mutantes descritos no [r.md](r.md:1).
+
+O bloqueio é o teto absoluto. Uma jornada prevista de 23 h produz teto de 27 h, e o O68b pode recuperar um par de 1.561 minutos. Corrigir esse caso exige resolver a incompatibilidade com a preservação do pós-passe (`app/ponto/turnos.py:89,1070-1083`).
+
+Sintaxe dos oito arquivos Python conferida. Django, suíte, mutantes e DIFF de frota [nao verificado]. [nao verificado]
+
+**Próximo:** certificação pelo Code e resolução do RED suplementar (`app/ponto/tests/test_teto_vira_aviso.py:121`).
 
 ## 18/12 13:50 · sessao f102ca76f3e8 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1252,152 +1262,4 @@ Dado fornecido, com cruzamento em `mensageria/nucleo/ferramentas.py:1198` e `app
 
 **D.** Não abre obra. Saída simples: lista ao DP, conforme `CLAUDE.md:235-238`.
 
-## 18/12 13:11 · sessao 0c09349c2c13 · ESMERIL-DA-FABRICA · censo · origem=Code
-
-RESUMO: achado | bloqueia 1 | proximo: fechar a cobertura dos lancadores avulsos e puxar o pre-requisito da petrea | onde: bin/acorda.py:195
-
-# ESMERIL-DA-FABRICA — Dossiê do registro do job
-
-**Bloqueio do PRONTO 1:** os quatro lançadores não constituem uma porta universal para os jobs. Existe lançamento avulso pela sessão, e a ACORDA delega a execução a scripts `lanca.sh` externos. Instrumentar somente as quatro portas deixa tentativas sem registro. (`.claude/skills/relato-e-pendentes/SKILL.md:37`, `bin/acorda.py:195-207`)
-
-A identidade Git da cópia e os diffs das worktrees em voo estão [nao verificado]. O censo abaixo usa o código presente e os dados dos anexos. Nenhum arquivo foi criado, editado ou apagado.
-
-## 1. Mapa curto dos lançadores
-
-| Lançador | Nascente | Saída ordinária | Recusa antes da execução |
-|---|---|---|---|
-| Codex | Argumentos, `CODEX_OBRA`, `CODEX_PAPEL`, hash e insumos | RC do executor, posteriormente julgado pela porta. Construtor via titular da lease, demais papéis via `timeout` | RC 2, 3, 4 ou 75, conforme a etapa. Há recusas anteriores aos dois traps de saída. (`bin/codex_pergunta.sh:112-191`, `483-548`, `664-750`, `874-883`, `1075-1194`) |
-| Suite | Argumentos, seleção, árvore, motivo e recursos | RC da rota pista ou do processo da VM, incluindo tradução de determinados RCs | RC 2 por uso, 3 por execução inviável, 71 por infraestrutura, 75 por vez da trava. (`bin/suite.sh:155-182`, `195-287`, `337-364`, `790-849`, `876-943`, `bin/trava_teste.sh:35-42`) |
-| Volta | Cópia, base, saída e motivo opcional | Decisão em memória sobre Ruff, suite e selos. RC 0, 1, 2, 3, 71 ou 75 | Uso inválido sai 2 antes da criação das trilhas. `--somente-host` tem caminho próprio. (`bin/volta_intermediaria.sh:16-42`, `43-109`) |
-| ACORDA | Plano armado, SHA, RC precedente e `lanca.sh` elegível | Titular lança o script e devolve PID. A ACORDA grava `LANCADO`, mas seu leitor auxiliar descarta o RC final | Pausa, plano inelegível, RC anterior vermelho ou admissão recusada impedem a abertura. (`bin/acorda.py:44-105`, `147-245`) |
-
-### Saídas excepcionais
-
-| Saída | Codex | Suite | Volta | ACORDA | [nao verificado]
-|---|---|---|---|---|
-| Timeout | Executor limitado em segundos. Construtor tem escalada KILL de 30 s. (`bin/codex_pergunta.sh:158-161`, `1070-1090`) | Prazos de SSH, Git, imagem e trava. Teto global da execução [nao verificado]. (`bin/suite.sh:429`, `501-523`, `559-568`, `876`, `bin/trava_teste.sh:35-38`) | Herdado dos filhos. Selos têm teto individual. (`bin/volta_intermediaria.sh:60-103`, `bin/suite_impacto_host.sh:18-60`) | Espera de resposta do titular de 5 s. Teto global do `lanca.sh` [nao verificado]. (`bin/acorda.py:134-137`, `195-212`) |
-| TERM, INT, HUP | Construtor trata os sinais e tenta encerrar o executor antes do fecho. Mesma garantia para os demais papéis [nao verificado]. (`bin/codex_pergunta.sh:489-508`, `1087-1090`) | Na VM, enfileira e repassa sinais, preservando o RC do processo. (`bin/suite.sh:898-943`) | Fecho depende de chegar ao final do script, sem tratador próprio comprovado. (`bin/volta_intermediaria.sh:42-109`) | Titular pode colher o RC do filho sinalizado. O leitor da ACORDA o descarta. (`bin/codex_admissao.py:135-164`, `301-307`, `bin/acorda.py:207-212`) |
-| Morte do executor | Titular recolhe RC. Perda do próprio titular pode produzir `LEASE_PERDIDA`. (`bin/codex_admissao.py:148-164`, `bin/codex_pergunta.sh:1083-1085`, `1129-1139`) | Pai usa arquivo temporário ou `wait` inteiro. (`bin/suite.sh:909-941`) | Se o pai sobreviver, decide pelo RC do filho. (`bin/volta_intermediaria.sh:62-103`) | Titular conhece o RC. Publicação de término pela ACORDA inexistente. (`bin/acorda.py:207-212`, `239-245`) |
-| Morte do lançador | EOF pode fazer o titular matar o grupo. Fecho durável pelo titular inexistente. (`bin/codex_admissao.py:148-175`, `301-307`) | Publicação final depende do pai sobreviver. (`bin/suite.sh:912-943`) | Pode sobrar `.log` parcial sem `.fim`. (`bin/volta_intermediaria.sh:42-109`) | Pode sobrar `RESERVADO` ou `LANCADO`. O executor tem sessão própria. (`bin/acorda.py:195-245`) |
-| Queda da máquina | Recuperador de veredito [nao verificado]. | Recuperador local ou remoto [nao verificado]. | Recuperador [nao verificado]. | Reserva envelhece, mas a trilha não estabelece o destino do executor. (`bin/rc_sem_colher.py:351-369`) |
-
-**Onde ninguém publica conclusão hoje:**
-
-- Codex, antes da instalação dos traps. Depois do primeiro trap, certas recusas emitem somente `CODEX_RESULTADO` no stderr. (`bin/codex_pergunta.sh:121-187`, `547-548`, `669-743`)
-- Codex, com `_INI` ausente ou falho, não publica a linha `fim` pelo trap. O sidecar `.rc` depende também do papel construtor e da trava da resposta. (`bin/codex_pergunta.sh:800-831`, `858`)
-- Suite, nas recusas iniciais e nos términos ordinários, depende do chamador para o recibo persistente. O arquivo de RC interno é temporário. (`bin/suite.sh:195-212`, `909-943`)
-- Volta, no uso inválido, morte do lançador ou falha de escrita antes do `.fim`. As escritas finais não têm confirmação de durabilidade. (`bin/volta_intermediaria.sh:33-42`, `105-109`)
-- ACORDA, em toda recusa anterior a `RESERVADO` e em todo término posterior a `LANCADO`. (`bin/acorda.py:227-245`)
-
-**`lanca.sh` solto:** o script externo fica fora da ACORDA quando a sessão o lança diretamente. As chamadas que ele faz ao wrapper, suite ou volta entram nas respectivas portas, mas o job externo, suas recusas, esperas e RC composto continuam sem cobertura própria. O conteúdo dos lançadores reais em `logs/` está [nao verificado]. (`.claude/skills/relato-e-pendentes/SKILL.md:37`, `bin/codex_pergunta.sh:95-101`, `bin/acorda.py:195-207`)
-
-Há ainda um problema de implantação. A inteira de pouso executa `suite.sh` da própria candidata. Uma candidata anterior ao pouso do registro pode continuar usando o lançador antigo. (`bin/suite.sh:815-819`)
-
-## 2. Leitores e escritores do estado atual
-
-### Leitores
-
-- `r.rc` — `acorda._zero/_passo`, `rc_sem_colher._obras_vivas`, `sem_colher_avais`, `colher_rc` e `rito`. (`bin/acorda.py:81-105`, `bin/rc_sem_colher.py:229-281`, `505-532`, `bin/colher_rc.py:35-49`, `bin/rito.py:41-47`)
-- `r.md.rc` — entra na varredura genérica de arquivos terminados em `.rc` de `rc_sem_colher`. Consumidores externos [nao verificado]. (`bin/rc_sem_colher.py:253-266`)
-- `r.md.id` e demais `<resposta>.id` — triagem B3 e conferência de aval, com verificação de identidade e digest. (`bin/disjuntor.py:1660-1707`, `3590-3668`)
-- `<saida>.fim` da volta — leitor de produção [nao verificado]. O contrato de publicação está em `bin/volta_intermediaria.sh:9-13`.
-- `<resposta>.lock` — wrapper em exclusão e triagem em trava compartilhada. (`bin/codex_pergunta.sh:973-993`, `bin/disjuntor.py:1678-1701`)
-- `chamadas.log` — `codex_limite_estado`, ESTADO, `gerar_codex_estado`, disjuntor e retenção. (`bin/codex_limite_estado.py:49-97`, `185-216`, `bin/gerar_estado.py:258-269`, `bin/gerar_codex_estado.py:176`, `bin/disjuntor.py:3646-3668`, `4675-4677`, `bin/retencao_disco.py:151-182`)
-- `limite.log` — `codex_limite_estado.ler`, publicado pelo ESTADO. (`bin/codex_limite_estado.py:21-47`, `bin/gerar_estado.py:258-261`)
-- `vagas.log` — `codex_vagas_estado.ler`, publicado pelo ESTADO. (`bin/codex_vagas_estado.py:18-56`, `bin/gerar_estado.py:262-269`)
-- `vaga.k.json` — projeção anterior lida pelo próprio wrapper, `rc_sem_colher._jsons_da_obra/_lease_viva`. (`bin/codex_pergunta.sh:382-442`, `bin/rc_sem_colher.py:735-765`)
-- `historico/<id>.json` — conferido pelo wrapper antes da publicação do histórico. Outros leitores [nao verificado]. (`bin/codex_pergunta.sh:406-424`)
-- `vaga.k`, `meta.lock`, lease da WT, slots — titular, wrapper, ACORDA e sondagem de vida por `rc_sem_colher`. (`bin/codex_admissao.py:93-101`, `179-269`, `bin/codex_pergunta.sh:915-993`, `bin/acorda.py:147-193`, `bin/rc_sem_colher.py:747-765`)
-- `disparos.tsv` — ACORDA confere integridade da trilha e `rc_sem_colher._trilha/Acorda` reconstrói reservas e lançamentos. (`bin/acorda.py:227-234`, `bin/rc_sem_colher.py:289-412`)
-- `PROXIMO.md` — ACORDA, wrapper, `rc_sem_colher` e colheita. (`bin/acorda.py:44-105`, `bin/codex_pergunta.sh:590-628`, `bin/rc_sem_colher.py:331-348`, `604-650`, `bin/colher_rc.py:86-125`)
-- `*.jsonl`, `.err`, `.inventario`, `.recusa` do wrapper — o próprio wrapper lê sessão, eventos, erros e inventário. O Stop também pode provar progresso pelo mtime do JSONL declarado em `ESPERANDO`. (`bin/codex_pergunta.sh:997-1018`, `1115-1167`, `bin/hook_stop_fila1.py:765-851`, `1015-1017`)
-- RC temporário da suite — `_espera_rc` e leitura final do `_RCF`. (`bin/suite.sh:925-943`)
-- Trava da VM e `.quem` — `trava_teste`, chamadores que consultam `--quem`. (`bin/trava_teste.sh:21-42`)
-- Log da suite, recibo da pista, `AMBIENTE`, imagem e SHA — cliente de rota, certificador e retenção de disco. (`bin/suite.sh:684-808`, `bin/pista_certifica.sh:15-25`, `55-75`, `bin/retencao_disco.py:370-409`)
-- `.porque` da volta — a própria volta incorpora o conteúdo ao log. (`bin/volta_intermediaria.sh:65-84`)
-- Recibos temporários dos selos de host — consumidor do `SELOS_MUNDO_DIR` e bateria correspondente. (`bin/suite_impacto_host.sh:4-14`, `378-437`)
-
-### Escritores
-
-- `r.rc` — `lanca.sh` da sessão, conforme o contrato do wrapper. Implementações reais [nao verificado]. (`bin/codex_pergunta.sh:95-101`)
-- `r.md.rc` — `_saida` do wrapper construtor, sob a trava da resposta, com temporário e rename. (`bin/codex_pergunta.sh:808-820`)
-- `r.md.id` — wrapper, em RC 0 e resposta promovida desta chamada. (`bin/codex_pergunta.sh:1171-1183`)
-- `<saida>.fim` — `volta_intermediaria.sh`, que retira o marcador anterior e cria o novo no fim. (`bin/volta_intermediaria.sh:42`, `108`)
-- `<resposta>.lock` — wrapper e triagem abrem o arquivo. O kernel mantém a exclusão. (`bin/codex_pergunta.sh:979-993`, `bin/disjuntor.py:1686-1693`)
-- `chamadas.log` — wrapper, linhas `ini` e `fim`. (`bin/codex_pergunta.sh:796-829`, `858`)
-- `limite.log` — wrapper, quando reconhece limite do executor. (`bin/codex_pergunta.sh:1148-1157`)
-- `vagas.log` — `_LOG_PY` do wrapper, eventos `abriu` e `fechou`. (`bin/codex_pergunta.sh:446-460`, `515`, `749-750`)
-- `vaga.k.json` e histórico — `_PROJ_PY`, modos `abre`, `inicia` e `fecha`. (`bin/codex_pergunta.sh:368-442`)
-- Leases e slots — kernel, por descritores tomados pelo titular, wrapper e chamadores atuais. (`bin/codex_admissao.py:224-295`, `bin/codex_pergunta.sh:915-993`)
-- `disparos.tsv` — ACORDA `_registra`, com flush e fsync, para `SHA_PLANO`, `RESERVADO` e `LANCADO`. (`bin/acorda.py:109-115`, `242-245`)
-- `PROXIMO.md` — wrapper `_enc_grava` e `colher_rc`. Outros escritores da sessão [nao verificado]. (`bin/codex_pergunta.sh:590-628`, `bin/colher_rc.py:137-170`)
-- JSONL, stderr e resposta nova — executor Codex; o wrapper promove a resposta e grava inventário e recusa. (`bin/codex_pergunta.sh:1075-1106`, `1115-1139`)
-- RC temporário da suite — subshell de `_run`; o pai o remove após colher. (`bin/suite.sh:909-941`)
-- `.quem` — `trava_teste`, na aquisição e no EXIT. (`bin/trava_teste.sh:39-42`)
-- `.log` e `.porque` da volta — volta, suite e seletor de impacto. (`bin/volta_intermediaria.sh:43-107`, `bin/suite.sh:259-277`, `bin/vizinhos_da_volta.py:27-34`)
-- Recibo e log remotos — escritor na pista [nao verificado]. A suite é cliente, imprime e, no pouso, guarda temporariamente as provas recebidas. (`bin/suite.sh:659-808`)
-- Linhas `AMBIENTE` — `AmbienteDoRunTest.test_imprime_o_ambiente_do_run`. (`app/core/tests/test_ambiente_do_run.py:40-59`)
-- Recibos de host — `medir_rc` e preparação temporária de `SELOS_MUNDO_DIR`. (`bin/suite_impacto_host.sh:82-86`, `378-429`)
-
-## 3. Contrato de entrada do registro
-
-Proposta de contrato para o construtor. Os campos são fatos entregues pelas portas atuais. O registro valida identidade e transição, enquanto o julgamento permanece no chamador, conforme `x_1_aval.txt:2-3`.
-
-### Declaração imutável
-
-| Campo | Fonte existente | Unidade e momento da escrita |
-|---|---|---|
-| `id_job` | `_ID` e identidade remota da pista. (`bin/codex_pergunta.sh:746`, `bin/suite.sh:669-678`) | Identificador exclusivo da tentativa, reservado antes de executar pelo lançador. Identidade comum a todos os tipos ainda precisa nascer. |
-| `id_pai` | Relação de chamada da ACORDA e da volta. (`bin/acorda.py:195-245`, `bin/volta_intermediaria.sh:65-81`) | Identificador opcional do job que chamou. Campo explícito atual [nao verificado]. |
-| `obra` | `CODEX_OBRA`, caminho do plano, motivo da inteira. (`bin/codex_pergunta.sh:141-144`, `bin/acorda.py:66-79`, `bin/suite.sh:337-345`) | ID textual entregue pelo chamador. Recortes avulsos sem obra declarada ficam com ausência explícita. |
-| `tipo` | `CODEX_PAPEL`, `--only`, `--volta`, motivo, tipo do passo da cadeia. (`bin/codex_pergunta.sh:144`, `bin/suite.sh:198-209`, `bin/acorda.py:70-105`) | Enum declarado pelo lançador. |
-| `comando` | Argumentos efetivos, `_ARGV`, pedido à pista, chamada do `lanca.sh`. (`bin/codex_pergunta.sh:1072-1082`, `bin/suite.sh:665-668`, `886-895`, `bin/acorda.py:198-202`) | Vetor de argumentos permitidos, preservando fronteiras entre argumentos. |
-| `insumos` | Pergunta, anexos, sonda, labels, base, mapa de impacto e script de lançamento. (`bin/codex_pergunta.sh:123-167`, `425-437`, `bin/suite.sh:259-289`, `bin/vizinhos_da_volta.py:27-34`, `bin/acorda.py:66-79`) | Referências autorizadas e digest SHA-256 quando disponível. |
-| `recurso_exigido` | CPUSET, memória, paralelismo, prazo, lease e rota solicitada. (`bin/recursos.sh:41-82`, `bin/codex_pergunta.sh:158-161`, `1019-1023`, `bin/suite.sh:193-209`, `601-605`) | CPUs por lista, memória na unidade declarada, paralelismo em processos, tempo em segundos. |
-| `arvore` | Hash completo, WT/git-dir, base da volta, medida da suite, SHA da ACORDA. (`bin/codex_pergunta.sh:139`, `425-429`, `641-662`, `bin/suite.sh:144-172`, `611-642`, `bin/acorda.py:62-79`, `bin/volta_intermediaria.sh:39`) | Identidade da árvore pedida, declarada antes da execução. |
-| `reservado_em` | Relógio usado nas projeções e na ACORDA. (`bin/codex_pergunta.sh:395-429`, `bin/acorda.py:109-115`) | Instante absoluto com fuso ou epoch. Gravado na reserva. |
-
-A árvore fotografada, imagem efetiva, host remoto e PID podem ser conhecidos somente depois da declaração. Devem entrar como fatos da execução, preservando a declaração original. (`bin/suite.sh:611-678`, `876-895`, `bin/codex_admissao.py:293-301`)
-
-### Estados e veredito
-
-| Campo | Fonte | Escrita |
-|---|---|---|
-| `reservado` | Reserva ACORDA ou abertura da projeção. (`bin/acorda.py:243`, `bin/codex_pergunta.sh:425-430`) | Uma vez, antes do efeito externo. |
-| `rodando` | PID devolvido pelo titular, nascimento do subshell da suite ou aceite remoto. (`bin/codex_admissao.py:301`, `bin/suite.sh:669-678`, `912-913`) | Uma vez, com identidade do executor. Aceite remoto exige distinguir enfileirado de execução comprovada. |
-| `executor` | PID, host, identidade remota, início do processo. (`bin/codex_admissao.py:150`, `301`, `bin/hook_stop_fila1.py:678-682`, `bin/suite.sh:678`) | PID inteiro, starttime em ticks, identificador de host e job remoto. Identificador persistente de boot [nao verificado]. |
-| `terminado` | Trap, `wait` inteiro, decisão da volta ou recibo remoto. (`bin/codex_pergunta.sh:800-831`, `bin/suite.sh:930-943`, `bin/volta_intermediaria.sh:85-109`) | Uma vez, com instante terminal. |
-| `rc_executor` | RC bruto retornado pelo processo, titular ou pista. (`bin/codex_admissao.py:135-164`, `bin/suite.sh:743-750`, `bin/codex_pergunta.sh:1083-1090`) | Inteiro, ou ausência declarada se a execução nunca nasceu. |
-| `rc_job` | RC que a porta entrega ao chamador depois das regras atuais. (`bin/codex_pergunta.sh:1146-1194`, `bin/suite.sh:800-808`, `943`, `bin/volta_intermediaria.sh:109`) | Inteiro, ou ausência explícita se o processo morreu sem recibo recuperável. |
-| `duracao_s` | Diferença de instantes, já usada pelo wrapper e volta. (`bin/codex_pergunta.sh:814-815`, `bin/volta_intermediaria.sh:107`) | Segundos. Separar espera da duração executada quando houver ambas as medidas. |
-| `veredito`, `motivo`, `evidencia` | Decisão do lançador, fato bruto do executor e caminho identificável da prova. (`bin/codex_pergunta.sh:470-475`, `bin/suite.sh:410`, `bin/volta_intermediaria.sh:85-103`) | Um resultado terminal com classe fechada `verde`, `CODIGO`, `AMBIENTE`, `SUPERADO` ou `SEM CAUSA`, motivo estruturado e referência à evidência. |
-
-Recusa anterior à execução admite `reservado → terminado`, sem fabricar PID ou início. O precedente já existe nas reservas publicadas antes do `GO`. (`bin/acorda.py:242-245`)
-
-**Fora do registro:** conteúdo de perguntas, anexos, sonda, prompt, ambiente inteiro, credenciais, tokens, senha de banco, nomes, CPF e argumentos livres que possam carregá-los. O wrapper possui raspagem própria, e a suite possui env-file de credenciais. A bateria de host também manipula dados pessoais temporários. O registro deve receber apenas referências e campos explicitamente permitidos. Digests de valores pessoais ou segredos de baixa entropia também ficam fora. (`bin/codex_pergunta.sh:832-884`, `bin/suite.sh:834-837`, `bin/suite_impacto_host.sh:389-392`, `app/docs/LEIS.md:105`)
-
-## 4. Mecânica M a reaproveitar
-
-| Necessidade | Peça existente | Lacuna |
-|---|---|---|
-| Identidade | `id_legivel` e `_ID`. (`bin/codex_admissao.py:59-62`, `bin/codex_pergunta.sh:746`) | O formato obra/data/hora/PID depende do relógio e permite colisão após reciclagem. Falta reserva exclusiva do identificador de tentativa. |
-| Reserva atômica | `_abre_vaga`, `_tenta`, `_mesmo_inode`, `_abre_wt`; trava de `_passagem`. (`bin/codex_admissao.py:74-101`, `179-192`, `219-269`, `bin/acorda.py:215-245`) | Extrair a primitiva genérica de exclusão. N, vaga, saúde e precedência pertencem às portas atuais. Falta tornar durável a associação reserva–job. |
-| Publicação durável | `colher_rc._publica`, com arquivo temporário, fsync, confirmação de versão, rename e fsync da pasta. (`bin/colher_rc.py:54-85`) | Reaproveitar essa publicação física, desacoplando-a da colheita. Para declaração e veredito, falta publicação exclusiva sem substituição. |
-| Escrita uma vez | `_PROJ_PY::desta`, conferência de dono e histórico. Como complemento, `retencao_disco.comprimir` usa `os.link` para publicar somente nome novo. (`bin/codex_pergunta.sh:397-442`, `bin/retencao_disco.py:420-458`) | Proibir segunda conclusão divergente, inclusive pelo mesmo dono. A projeção atual aceita novo `fecha` e usa `os.replace`. |
-| Prova de vida | `codex_admissao._executa` usa pidfd, `_segura` mantém o protocolo e `_vivo_tit` pede resposta ao titular. (`bin/codex_admissao.py:148-175`, `bin/codex_pergunta.sh:494-503`) | A vida do titular e a do executor são fatos distintos. Falta identidade persistente através de reinício, reconciliação de registros órfãos e prova remota do job aceito. |
-| RC observável | `_rc`, `_espera_rc` e arquivo de RC do subshell. (`bin/codex_admissao.py:135-136`, `bin/suite.sh:909-941`) | Guardar RC bruto, RC entregue e evento que motivou a saída antes de descartar qualquer deles. |
-
-A peça mais completa para persistência física já está em `colher_rc._publica`. A peça mais completa para acompanhar processo está em `codex_admissao._executa`. Ambas merecem reaproveitamento, respeitando a fronteira pétrea da segunda. (`bin/codex_pergunta.sh:297`, `bin/colher_rc.py:66-85`, `bin/codex_admissao.py:148-175`)
-
-## 5. Causa do vermelho
-
-O núcleo recebe o fato e publica o veredito. A porta que presenciou o acontecimento fornece a causa específica. (`x_1_aval.txt:2-3`)
-
-| Acontecimento | Causa demonstrável | Quem a conhece na origem |
-|---|---|---|
-| Codex entrega RC 0 | `verde` da execução, conforme a promoção e o resultado final da porta | Wrapper. (`bin/codex_pergunta.sh:1171-1194`) |
-| Codex sem vaga, meta ocupada ou espera de slot vencida | `AMBIENTE`, pelo predicado de recurso indisponível | Wrapper e titular. (`bin/codex_pergun
-
-[truncado em 20000 de 39695 caracteres]
-
-_4239 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4240 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
