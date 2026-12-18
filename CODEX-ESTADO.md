@@ -1,7 +1,156 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:27** · publicado em **18/12/2026 16:27** (UTC-3)
+> Ultima resposta processada: **18/12/2026 16:29** · publicado em **18/12/2026 16:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 16:29 · sessao bdcf289e4069 · - · - · origem=Ronald (tmux)
+
+### B — Casos e controles
+
+Valores em minutos, condicionados a pares fechados nas janelas indicadas e à ausência de outra restrição geométrica.
+
+| Nº | Sai | Indeniza | Pergunta | Trabalhado | Fundamento |
+|---:|---:|---:|---|---:|---|
+| 1 | 60 | 0 | Não, B1 | 480 | x₃, CONFERE (b), INTERVALO-LEIS (1) |
+| 2 | 60 | 0 | Não, B1 | 480 | Mesmo fundamento, flag adiada |
+| 3 | 20 | 40 | Não | 520 | LEIS.md:80 |
+| 4 | 20 | 10 | Não | 520 | LEIS.md:80, declaração válida |
+| 5 | 50 | 10 | Não | 490 | LEIS.md:80, sem tolerância |
+| 6 | 0 | 0 | Conforme ata | 180 | CORTES.md:708 |
+| 7 | 0 | 0 | Não | 240 | CORTES.md:708 |
+| 8 | 60 | 0 | Não | 240 | CORTES.md:708 |
+| 9 | 0 enquanto pendente | 60 enquanto sem resposta válida | Sim | 540 | x₃, CONFERE (b), CORTES.md:449. Resposta validada registra o intervalo |
+| 10 | 60 | 0 | Não, B1 | 660 | x₃, CONFERE (b), L-032. Noturno 360 na janela 22–05, sem prorrogação |
+| 11 | 20 | 0 | Não | Bruto−20 | LEIS.md:81. Cadastro SDF reconhecido é condição; existência real [nao verificado] |
+| 12 | 30 | 30 | Não | 480 | LEIS.md:154, indenização 0/0/30 |
+| 13 | 0 | 60 | Conforme ata | Bruto | x₃, CONFERE, piso. Marca subpiso difere de B1 sem marcas |
+| 14 | Conforme evidência | 60−gozo se batida a menor | Pendência cadastral | [nao verificado] | PROMPTS.md:3744-3759. Sem batidas B1 segue desconto cadastral alcançado e I0 |
+
+Controles x₄:
+
+- **15 / D12:** 60 descontados, I0, B1 sem pergunta, T480. A classificação negativa da L-084 permanece reutilizável, inclusive exatamente 180 e somente uma ponta distante. LEIS.md:118, motor_calculo_v2.py:2186-2201.
+- **16 / D13:** pontas 300/200, L-084 positiva. Bruto 290 nos quatro pares, desconto adicional zero nesses pares. Indenização pelos vãos [nao verificado]. Pontualidade rateada 51,82/138,18 se preservada a seleção de blocos da fixture. x₄ D13.
+- **17 / D14:** pontas 480/600, L-084 positiva. Preserva legado 0/60/T420, HE0, pergunta [nao verificado]. x₄ D14.
+- **18 / D15:** D tem pontas 420/360, L-084 positiva. D+1 tem 60/60, L-084 negativa. Segundo par conserva 420 dentro da janela e 60 fora. Os 420 trabalhados, 900 totais e HE360 são o controle legado x₄. Com julgamento da pré-assinalação da segunda jornada descrita, pausa 08–09 alcançada desconta 60 e o segundo par resulta em 360 líquidos, I0. A atribuição e HE integrais da fixture estão [nao verificado]. x₄ D15, x₃ CONFERE e 1145.
+- **19 / D16:** primeira ata tem pontas 300/210, L-084 positiva. Segunda tem 60/0, negativa. Par 04–08, bruto 240. Cadastro da pausa, líquido e pergunta [nao verificado]. Arquivo da fixture da candidata ausente nesta cópia. x₄ D16.
+- **20 / D17:** pontas 400/570, L-084 positiva. Preservar v2 T330, desconto0, I0. Releitura independente T300/desconto30/I0 permanece esmeril O280. x₄ D17; BACKLOG.md:1762,1770.
+- **21:** vermelho quantitativo confirmado pelo anexo x₄ §1. Main desconta0, I120, T480, limite480 e HE0. Regra exige desconto30, I0, T450, limite360, HE90. 60 permanecem fora da janela. Horários completos, pergunta e classificação pelas pontas [nao verificado].
+
+**col1023:** em 06/11, E10/S18:20 dá 500 brutos, pausa 18–19 alcançada em 20 minutos. O aval DOIS item 2 informa fim cadastral 18:20, logo a distância da ponta de saída é zero se esse é o cadastro do dia. A condição de duas pontas >180 é falsa, independentemente da entrada. Desconta20/I0/T480. Marco de entrada [nao verificado]. Para 12/11 não há horários suficientes para calcular nenhuma ponta. Ambos têm HE e pendente esperados iguais à main (0), por x₃ 1145 item 1. A classificação individual de 12/11 [nao verificado]. RELATO.md:6435,7722 contém somente registro agregado anterior de HE da competência.
+
+### Testes pertinentes [nao verificado]
+
+- `test_o280_bateria_da_lei.py:2086-2111` F7c está marcado `expectedFailure`. O mesmo dia descrito de 330 brutos com 60 gozados resulta em T330 no 12x36 e exige T270. O Comercial já exige T270 em :2055-2084. A guarda de 360 é a causa.
+- `test_intervalo_universal.py:53-65` cobra I60 para True e False sem pausa batida. Inverte para I0 e desconto60 sob pré-assinalação válida.
+- `test_intra_tolerancia.py:34-37` cobra I0 para gozo59. Inverte para I1.
+- `test_noturno_desconta_intervalo.py:57-62` cobra 420 noturnos sem batida, quando pausa fixa alcançada deve descontar 60. O controle comercial :154-167 não declara pausa fixa e deve respeitar o aval que conserva a base da duração.
+- `test_e3_metade_intervalo_cadastrado.py:156-180` selo de flag permanece porque adiada. :181-202 migra a prova do leitor nominal e piso para a autoridade.
+- `test_juiz_batida.py:81-103` antigo caso de uma ponta exige nominal descontado; distinguir nominal diagnosticado do valor financeiro e testar tanto resposta validada quanto ausente/recusada.
+- `test_intervalo_ausente.py:25-30` mede lâmpadas apagadas. Preservar diagnóstico físico e testar silêncio da cobrança B1.
+- `test_intra_suprimida_art71.py:33-41` e `test_horas_trabalhadas.py:28-36` têm escala `None`, preservando o controle legado.
+- `test_pausa_zero_guarda_le_o_mesmo.py:176-181` livre sem duração explícita; criar controle de duração positiva superior a 240, preservando caso de nominal ausente.
+- `test_bob_dia_pago_se_contradiz.py:236-245` já exemplifica idempotência e independência do previsto. `test_pausa_zero_guarda_le_o_mesmo.py:190-199` exemplifica chamadas sucessivas nos mesmos objetos.
+
+Execução dos testes e dados de frota [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
+
+## 18/12 16:29 · sessao d715ccbfb812 · - · - · origem=Ronald (tmux)
+
+**Fatia 1 proposta — 8 → 7.** Migrar o sítio 4, `Motor12x36.calcular_periodo`, para consumir a resposta do juiz. Existe RED explícito F7c, marcado `expectedFailure`. Cadastro 08–17, pausa 12–13, batidas 09:30/12/13/15, 330 minutos brutos. A lei exige 270 trabalhados, a main conta 330. As distâncias de 90 e 120 minutos excluem L-084. `app/ponto/tests/test_o280_bateria_da_lei.py:2086-2110`, `app/ponto/motor_calculo_v2.py:3065-3097`, `app/docs/LEIS.md:82,118`.
+
+**Alternativa igualmente localizada** é o sítio 6 do Partido, corrigindo L-131. Dois vãos de 15 minutos e devido diário de 60 produzem 30 minutos de déficit, integralmente no último período. O algoritmo atual, caso reconheça ambos os vãos, calcula 45 + 45. `app/ponto/motor_calculo_v2.py:3253-3297`, `app/docs/LEIS.md:154`.
+
+### Destino dos dez sítios externos
+
+| Nº x₂ | Destino proposto |
+|---:|---|
+| 1 | Migrar a valoração do piso para `periodos_do_dia` na primeira fatia que consuma pausa batida. Preservar o reconhecimento geométrico das marcas, inclusive abaixo do piso. `app/ponto/turnos.py:508-529`, `app/ponto/adaptador_motor.py:81`, `app/escala/utils.py:468`. |
+| 2 | Migrar a decisão da pausa para o juiz na fatia de desconto efetivo. Preservar `realizado_do_dia` como autoridade da soma do realizado e explicitar campos de fato e desconto financeiro. `app/ponto/turnos.py:690-778`, `app/core/juizes.py:202,1220`. |
+| 3–4 | Permanecem na O280/O287. `Regua.minimo_de_intervalo` e `intra_indenizada_do_dia` pertencem à cadeia `periodo_do_dia` → `reler`, cujo chamador produtivo permanece [nao verificado]. `app/ponto/calculador/periodo.py:195-209,307-356,755-763`, `app/docs/BACKLOG.md:1762,1770`. |
+| 5 | No caminho da testemunha, consumir segmentos já decididos pelo juiz, incluindo pausa de borda. A evolução geral da releitura fica na O280. `app/ponto/calculador/periodo.py:287-304`, `app/ponto/calculador/alimentacao.py:145-175`. |
+| 6 | Fora, O280/O287, conforme decisão x₄ B1a/D17. Preservar o gabarito legado v3 de 300 contra v2 de 330 no controle L-084. `app/ponto/calculador/periodo.py:747-771`, `app/docs/BACKLOG.md:1762,1770`. |
+| 7 | No caminho da testemunha, somar segmentos explicitamente informados. A medição dos vãos por conta própria fica no saldo do instrumento. `app/ponto/calculador/nucleo.py:143-159`, `app/ponto/calculador/alimentacao.py:518-522`. |
+| 8 | Fora, APOSENTA-ORACULO-1112-1645, em pouso próprio. O oráculo cru permanece termômetro até a liquidação. `app/ponto/calculador/nucleo.py:236-258`, `app/ponto/management/commands/e6_oraculo.py:153`, `app/docs/BACKLOG.md:2904-2905`, `app/docs/PROMPTS.md:3766`. |
+| 9–10 | O produto passa a receber a indenização do juiz. A eliminação das decisões da testemunha fica no pouso próprio do instrumento, conforme x₃ CONFERE, ORACULO. Esses dois sítios alimentam uma lavra `oraculo`, separada da versão `motor` lida por calendário e exportação. `app/ponto/calculador/regras.py:823-832,849-871`, `app/ponto/calculador/alimentacao.py:600-625`, `app/ponto/services/fechamento.py:1505-1529`, `app/docs/LEIS.md:133`. |
+
+### Leitores e testes [nao verificado]
+
+- Grade, espelho, defesa da escala e serviços de borda consomem o realizado. Todos devem receber a decisão correspondente da mesma autoridade. `app/escala/utils.py:2202`, `app/escala/regua_defesa.py:358`, `app/ponto/services/espelho.py:284-285`, `app/ponto/services/bordas_realizado.py:76`.
+- Diagnóstico CADASTRO x REALIDADE deve substituir a subtração de `intervalo.minutos` pelo campo de pausa apropriado à sua pergunta. `app/escala/services/cadastro_realidade.py:270-305`.
+- Inverter 59 batidos/0 indenizados para 59/1. `app/ponto/tests/test_intra_tolerancia.py:34-37`, `app/docs/LEIS.md:80`.
+- Inverter os testes de nenhuma batida e flag True ou False, de 60 para 0 indenizados na classe B1 descrita. A leitura da flag está adiada pela própria última coluna da L-031, ratificada por x₃ CONFERE. `app/ponto/tests/test_intervalo_universal.py:53-65`, `app/docs/LEIS.md:79`.
+- Manter a guarda de ausência de leitura direta da flag pelo motor. Transferir a guarda do leitor nominal único à autoridade. `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:156-189`, `app/ponto/tests/test_e3_completa_o_marco_manda.py:177-189`.
+- Nos controles de cadastro fixo 07–19/11–12, E07/S19 e E07/S20, indenização passa de 60 a 0, preservando HE respectivamente 0 e 60. A pausa gozada permanece com indenização zero. `app/ponto/tests/test_he_intra_dobrada.py:76-104`.
+- No Partido, preservar o controle de devido 180 e gozo 160, com indenização distribuída em 0/20. `app/ponto/tests/test_ramo2b_c2h_saida.py:147-166`.
+- O teste de fato livre sem pausa, hoje 540 minutos, exige revisão explícita para distinguir realizado factual de desconto financeiro por duração. `app/ponto/tests/test_realizado_do_dia_autoridade.py:50-54`, `app/ponto/turnos.py:693-700`.
+
+A referência vigente da obra no BACKLOG é `app/docs/BACKLOG.md:2903`. A fixture `test_intervalo_pre_assinalado.py` da c71 está ausente da cópia, e seus controles provêm do anexo x₄.
+
+## 18/12 16:29 · sessao 293430839648 · - · - · origem=Ronald (tmux)
+
+- **Desconto main:** ler `intra_descontada` de cada período final. No crédito de dia aberto, capturar também `_pc.intra_descontada` em 2839 e confirmar a aceitação em 2847. O campo conserva o desconto da base inclusive quando o líquido vira pendência. A indenização efetivamente apurada vem dos períodos normais e FT. `app/ponto/motor_calculo_v2.py:247-261,384-392,1654-1675,2838-2857`, `app/ponto/services/fechamento.py:1271`.
+- **L-084:** usar as pontas reais do dia julgadas pelos turnos, `marco_de_saida`, `minutos_ate_o_marco` e `_cadastro_nao_descreve`. Evitar reaplicar a decisão aos deltas arredondados do relatório. `app/ponto/motor_calculo_v2.py:1769-1813,2186-2201,2241-2258`.
+- **Sem vínculo:** consultar `vinculo_do_dia`. O juiz de turnos mantém segmentos sem dono e permite medir pares fechados inclusive quando o fechamento sequer os apura. O ramo órfão transporta somente trabalhado. `app/escala/alimentacao.py:240-299`, `app/ponto/turnos.py:1864-1879,1917-1959`, `app/ponto/services/fechamento.py:1022-1034,1065-1081`.
+- **Completude desigual:** ler `papeis` do juiz, pelas chaves de `CelulaDia.PARES_PAUSA_DNA`; contar pontas acesas por pausa declarada. Estado indeterminado deve ser registrado. `app/ponto/juiz_batida.py:268-272,321-350,377-406`, `app/escala/models.py:1810`, `app/ponto/marcos.py:20-28`.
+- **Duração parcialmente noturna:** ler modo congelado ou, sem célula, `_intervalo_livre`; consultar `intervalo_cadastrado`, exigir ausência de pausa reconhecida e interseção noturna parcial pelos métodos reais. A duração numérica histórica não consta do DNA produzido nesta cópia. `app/ponto/juiz_batida.py:407-417`, `app/escala/models.py:252-259`, `app/ponto/motor_calculo_v2.py:82-119,1103-1105`, `app/ponto/management/commands/gerar_celulas.py:83-113`.
+- **Pausa em parte:** obter as janelas declaradas pelo juiz ou produtor oficial `montar_lampadas` e medir recorte estritamente entre zero e o nominal por `_intervalos_na_janela` e `_intra_real`. `app/ponto/management/commands/gerar_celulas.py:36-74`, `app/ponto/motor_calculo_v2.py:2098-2165`.
+
+A janela de leitura `app/ponto/motor_calculo_v2.py:1677-1807` excedeu a dieta em 11 linhas. Nenhum arquivo foi alterado.
+
+## 18/12 16:28 · sessao 05a5389843ac · - · - · origem=Ronald (tmux)
+
+**A decisão:** abaixo de 10 colaboradores por competência e causa estrutural, comprovada a inexistência de dinheiro exportado errado, a saída é lista ou aviso. Com 10 ou mais, prossegue o rito do laço. Cadastro e batida seguem para lista independentemente do volume. O corte literal x₁ determina o encerramento das candidatas e condiciona o redesenho. `CLAUDE.md:207-218,233-238`, `app/docs/CORTES.md:706,713`, `app/docs/LEIS.md:124,160`.
+
+**Custo:** uma chamada por colaborador/competência, contra seis da c71 e duas da c73. Usando a estimativa histórica de 750 colaboradores do código, seriam aproximadamente 2.250 chamadas e 68.250 dias-colaborador. O universo atual e a duração em segundos estão [nao verificado]. `app/ponto/services/fechamento.py:835-836`, `app/ponto/janelas.py:22-33`.
+
+**Pré-filtro conservador:** ausência completa de batidas apuráveis na janela de fechamento, incluindo suas bordas. Todo período financeiro depende de batidas reais desse envelope, inclusive órfãos. `app/ponto/services/fechamento.py:859-870,1030-1035`, `app/ponto/motor_calculo_v2.py:2599-2610,684-693`, `app/ponto/janelas.py:12-19`. O predicado empírico por causa ainda requer os testes de falsos positivos e negativos previstos no corte. `app/docs/CORTES.md:713`.
+
+**Duas ressalvas essenciais:**
+
+- O caminho órfão com vínculo parcial transporta somente trabalhado, descartando a indenização calculada pelo motor órfão. A ausência integral de vínculo deixa o colaborador fora desse caminho. `app/ponto/services/fechamento.py:1019-1035,1065-1081`.
+- O crédito do dia aberto desconta eventual pausa do trabalhado no subpar `_pc`, mas deixa de propagar `intra_descontada` e indenização. Para medir o desconto efetivo, observar o subpar no crédito aceito; a leitura dos períodos finais sozinha é insuficiente. `app/ponto/motor_calculo_v2.py:2835-2858`.
+
+A janela de leitura `app/ponto/services/fechamento.py:960-1085` excedeu a dieta em seis linhas. Nenhum arquivo foi modificado.
+
+## 18/12 16:28 · sessao 6d88a89f9564 · - · - · origem=Ronald (tmux)
+
+**A. Lacunas**
+
+1. `DECIDIDO PELA LEI L-084 e INTERVALO-PERGUNTA-A-L084-1812-1145 (1):` as duas distâncias absolutas devem superar 180 minutos. Preserva-se integralmente o resultado da main nessa situação, incluindo mínimo, pausa batida e tolerância legados. O dia vai para CADASTRO x REALIDADE. `app/docs/LEIS.md:118`, `app/ponto/motor_calculo_v2.py:2186-2201`, x₃, x₄ D14/D17.
+
+2. `DECIDIDO PELA LEI L-099 e O85/O143:` preservar a apuração de órfãos. Sem escala, o motor seleciona 12x36. Entre 240 e 360 minutos preserva trabalho integral e indenização zero. Acima de 360, desconta gozo reconhecido e pode indenizar déficit diante do piso pelo bruto, respeitadas as guardas legadas. No fechamento, o órfão de vigência parcial contribui exclusivamente com trabalhado. Ausência de vínculo em toda a janela fica fora desse mecanismo. Nenhuma regra localizada determina mudar essa apuração na obra. O143 manda encaminhar o cadastro à lista do admin e DP. L-031/032 pressupõem cadastro, L-093 rege pontualidade e a regra da folga trabalhada não converte ausência de vínculo em folga. `app/docs/LEIS.md:79-82,113,124`, `app/docs/BACKLOG.md:1575,1595,3339`, `app/ponto/motor_calculo_v2.py:2058-2084,3068-3095,3942-3948`, `app/ponto/services/fechamento.py:1010-1081`, `app/docs/PROMPTS.md:299`.
+
+3. `DECIDIDO PELA LEI L-031 complemento, L-020 e x₃ INTERVALO-LEIS-1-4-2611 (2)(3) + CONFERE-RESPOSTAS-1112-0115 (a)(b):` julgar cada pausa da lista aplicável ao dia, respeitando DNA congelado. Nenhuma batida = B1, desconta cadastrado alcançado, indeniza zero, silencia perguntas de saída e retorno do intervalo. Uma ponta = pergunta existente, resposta validada registra gozo, ausência de resposta ou recusa indeniza a supressão. Duas pontas = devido cadastrado, gozo efetivo, déficit exato sem tolerância. `app/docs/LEIS.md:71,79-83,154`, `app/docs/CORTES.md:449`, `app/docs/BACKLOG.md:2903`.
+
+4. `DECIDIDO PELA LEI CONFERE-RESPOSTAS-1112-0115 (b):` noturno fica como na base, vencendo o proporcional de 26/11. A base deduz noturno pela interseção de pausas com pontas reais. Pausa somente por duração sem batida não fornece janela e, portanto, não desconta noturno. `app/ponto/juiz_batida.py:407-417`, `app/ponto/motor_calculo_v2.py:1089-1125,2167-2181`.
+
+**Contradições resolvidas**
+
+- L-031 original e reafirmação de 03/12 determinavam a flag. A própria lei assinala adiamento parcial e o aval de 11/12(b) reafirma esse adiamento. B1 segue L-032 para ambas as flags. O complemento L-031 mantém indenização da batida curta independente da flag. `app/docs/LEIS.md:79-80`, `app/docs/BACKLOG.md:2002`, `app/docs/PROMPTS.md:3419,3717-3718`, x₃.
+- O corte do miolo exigia pergunta para lâmpada interna apagada. O aval de 26/11(1)(2) silencia especificamente B1 e preserva pergunta para uma ponta. A L-033 preserva pagamento e pergunta existente. `app/docs/CORTES.md:449`, `app/docs/LEIS.md:83`, x₃.
+- Noturno proporcional de 26/11(4) substituído por conservação da base em 11/12(b). x₃.
+- Pausa alcançada parcialmente pelo corte de 18/12 09:00 sofre exceção L-084 no corte de 11:45. x₃.
+- SDF por texto é vedado para o cálculo. Lista de homologação pode usar nome, conforme x₃ 11/12(c). Enquanto cadastro SDF não existe, o ramo financeiro permanece inativo. `app/docs/LEIS.md:81`, `app/docs/PROMPTS.md:3742-3744`.
+
+**Testes relevantes** [nao verificado]
+
+- Preservar o selo de que o motor não lê `intervalo_indenizavel`, coerente com a regra posterior. `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:156-178`.
+- Inverter expectativas financeiras de 60 indenizados em pausa sem batida para ambas as flags nos dias descritos e alcançados. `app/ponto/tests/test_intervalo_universal.py:54-69`.
+- Preservar mínimo pelo fato sem previsto, conforme `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:91-103`, `app/ponto/tests/test_ramo2b_c2_base_da_he.py:343-355`.
+- Cadastro inválido acima de seis horas mantém mínimo 60 e encaminhamento da lista ao DP. A obra de validação de cadastro já pousou. `app/docs/PROMPTS.md:3744,3757-3759`, `app/docs/BACKLOG.md:2948`.
+
+perguntas de lei: 0
+
+## 18/12 16:28 · sessao 19f95ec3c6ea · - · - · origem=Ronald (tmux)
+
+**x₄ e x₅ são sondas de exposição e divergência das candidatas. O impacto do contrato final permanece [nao verificado].**
+
+- x₄ executa seis passadas por colaborador/competência, uma base c71 e cinco modificações isoladas. B2 é exposição observada sem modificação. Compara nove rubricas diárias na interseção da cobertura das seis passadas. Não coleta `intra_descontada`, campo real do motor em `app/ponto/motor_calculo_v2.py:258-261`. Resultados produtivos [nao verificado].
+- x₅ executa duas passadas, sem e com mapa de atribuição, compara pares e oito rubricas, publicando saldo mensal assinado. Coleta resultados das fatias antes da composição e da seleção de órfãos feita em `app/ponto/services/fechamento.py:413-440,1030-1081`. Resultados produtivos [nao verificado].
+- As sondas foram escritas para candidatas. Na cópia atual, `_periodos_pelo_marco(motor, batidas, trio)` não recebe `dia_por_minuto`. `app/ponto/motor_calculo_v2.py:582`. Os sítios `_alimentar_l084_do_dia` e `_intervalos_da_jornada` também não foram encontrados.
+- A assinatura solicitada está confirmada em `app/ponto/services/fechamento.py:648-653`. A coleta mais fiel é a linha 1389, que possui o resultado composto e os dias cobertos.
+- O ramo órfão usa somente trabalhado no fechamento mensal. A indenização vem do resultado composto. Colaboradores sem vínculo durante toda a janela ficam fora do ramo órfão. `app/ponto/services/fechamento.py:1020-1034,1075-1081,1245-1250,1271`.
+- Para contar inclusive casos sem vínculo integral, o juiz `turnos_do_colab` preserva segmentos cujo vínculo é `None`. `app/ponto/turnos.py:1864-1879,1885-1966`.
+- O custo das sondas é respectivamente `6ΣN`, `2ΣN` e `ΣN` chamadas para a proposta de passada única. `N` contemporâneo por competência [nao verificado]. A pré-seleção pela consulta real de batidas apuráveis preserva o universo de pares da apuração usando a margem oficial. `app/ponto/services/fechamento.py:868-870`, `app/ponto/janelas.py:12-20`, `app/ponto/turnos.py:2992-3024`. Para a pergunta histórica de turnos sem vínculo, preservar a consulta integral do juiz.
 
 ## 18/12 16:27 · sessao 5da45237bd80 · ORFAS-VOLTOU · construtor · origem=Code
 
@@ -792,856 +941,4 @@ A busca incluiu commands, scripts, referências parciais ao nome e mecanismos de
 
 Chamadas externas à árvore ou com nomes construídos dinamicamente [nao verificado].
 
-## 18/12 16:09 · sessao 03200a34e235 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-F6 construída na cópia autorizada.
-
-- Sítio 08 usa o dia da jornada julgado por PK. [limbo_folgas.py:19](chamados/services/limbo_folgas.py:19)
-- Sítios 09 e 10 usam os limites civis por instantes locais. [limbo_folgas.py:137](chamados/services/limbo_folgas.py:137)
-- Catraca medida por AST com **39 → 36 J**, zero ocorrências sem registro. [r.md:56](r.md:56)
-- Nove testes escritos, cobrindo R1–R8, e sete mutantes com diffs aplicáveis. [r.md:13](r.md:13) [nao verificado]
-
-**Ressalva D4.** Retirei também as duas chaves P obsoletas da carga do sítio 08. A autorização específica dessa retirada está [nao verificado]. [r.md:59](r.md:59)
-
-**Entrega** — [r.md](r.md), com resultados esperados, consumidores, custo em consultas e mutantes.
-
-Certificação Django, RED-CERTO, suite e morte dos mutantes [nao verificado]. [nao verificado]
-
-## 18/12 16:00 · sessao 18fee7c18878 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-F5 construída nos sítios 20, 22 e 23. A dívida registrada baixou de **39 para 36 sítios J** (`app/ponto/tests/test_contract_no_batida_date.py:422`).
-
-O [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-154902/app/r.md) contém os nove casos de teste, o achado D4, a estimativa de consultas e os seis mutantes: [nao verificado]
-
-- `f5_*_civil` restaura o piso pela data civil.
-- `f5_*_crua` restaura a seleção da primeira marca pelo universo cru.
-
-Os seis diffs passaram na verificação de aplicabilidade com `git apply --check` (`r.md:76-187`).
-
-Execução dos REDs, mutantes e suíte [nao verificado]. A certificação fica com o Code e o opus verificador. [nao verificado]
-
-## 18/12 15:59 · sessao 3d1fada46b48 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-**RESUMO: achado.** Cura construída e casos V1/V2 adicionados. [Relatório r.md](/home/ronald/wt-codex-motor-le-o-turno-154901/app/r.md:1).
-
-- Leitura civil restaurada, com exceção restrita à classe autorizada. `app/ponto/turnos.py:1445`
-- N1–N9 preservados pela leitura estática. Execução [nao verificado].
-- V3 incompatível com N7, pois 480 min cabem no teto de 732 min. `app/ponto/tests/test_teto_vira_aviso.py:131`
-
-Os quatro mutantes constam do relatório em diffs aplicáveis.
-
-- `n1d_dia_da_jornada_no_teto` restaura a regressão civil.
-- `n1d_sem_classe` retira a guarda da classe.
-- `n1d_sem_l084` retira a L-084 da exceção.
-- `n1d_sem_26h` retira o limite de 26 horas.
-
-Sintaxe e `git apply --check` conferidos. RED executado, morte dos mutantes, atualização das catracas e PRONTO financeiro [nao verificado].
-
-## 18/12 15:55 · sessao 1b4085ecd3d6 · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
-
-Cura entregue nos três arquivos de teste, com o relato completo em [r.md](./r.md).
-
-- As negativas do DP verificam a rota inteira.
-- O editor e a col476 exigem os cinco parâmetros por igualdade exata, independentemente da ordem.
-
-Os três mutantes estão documentados em `r.md:28-83` e passaram pela checagem de aplicabilidade com `git apply --check`.
-
-A view já consome `ec` e `posto` (`app/escala/views_plano_folgas.py:44-57`).
-
-**Certificação dos cinco verdes e morte dos mutantes:** [nao verificado]. Django não foi executado.
-
-## 18/12 15:36 · sessao aeba72bdb707 · ORFAS-VOLTOU · censo · origem=Code
-
-RESUMO: bloqueia 1 | proximo: rodar a sonda do complemento antes do construtor da fatia 2 | onde: app/chamados/reconciliador.py:1842
-
-## 1. Universo
-
-O contador do vigia exige simultaneamente quatro condições de `PerguntaDisputa`.
-
-- Destino nulo.
-- Disputa aberta.
-- Materialização nula.
-- Motivo pertencente a `MOTIVOS_DO_DIA_SEM_FECHAR`.
-
-A definição está em `app/chamados/reconciliador.py:1842-1863`. O contador efetivamente publicado utiliza essa função em `app/chamados/management/commands/reconciliar_chamados.py:113-114`.
-
-O complemento deve ser partido pela seguinte precedência, escolhida para que cada pergunta entre exatamente uma vez.
-
-| Classe de exclusão | Pode conter pergunta ainda exigível? | Fundamento |
-|---|---|---|
-| Disputa fechada | Sim | O fio administrativo admite perguntas vivas de disputas fechadas. `app/chamados/services/fio.py:323-345` |
-| Materializada | Sim | A resposta pode vencer o carimbo e o juiz pode reconhecer materialização sem lastro. `app/chamados/juizes.py:1656-1732` |
-| Destino vivo | Sim | A existência do destino não garante formulário de validação. `app/chamados/services/fio.py:405-445` |
-| Destino terminal | Sim | C6 pode conservar a pergunta viva, embora a consulta de formulários exclua chamados terminais. `app/chamados/juizes.py:1633-1732`, `app/chamados/services/fio.py:415-417` |
-| Motivo fora do conjunto | Sim | O conjunto reatável contém somente quatro motivos. A publicação no app lê C6 e a resposta. `app/chamados/models.py:4659`, `app/chamados/services/pergunta_no_app.py:48-80,107-119` |
-
-**Nenhuma dessas cinco classes constitui, por si, encerramento da pergunta.** Quem resolve a vitalidade é C6, que reconhece validação, vias terminais, concordância com a luz e materialização efetiva. C7 ainda protege respostas sem veredito. `app/chamados/juizes.py:1633-1732`, `app/chamados/models.py:2082-2146`.
-
-A tranca é reversível e deve aparecer como classe própria, inclusive quando a competência ainda não foi entregue. `app/chamados/juizes.py:1130-1142`.
-
-O dado fornecido mede 4.762 perguntas **dentro** do contador. A quantidade de falsos negativos no complemento permanece [nao verificado].
-
-## 2. Sonda
-
-A sonda conserva o contador oficial, mede todo o seu complemento e usa `q_vivas()` como pré-filtro de contenção do C6. Preserva também as perguntas sem carimbo que ainda podem estar trancadas ou sem veredito. `app/chamados/models.py:2082-2146,4231-4280`.
-
-Há uma adaptação necessária para conversas. Elas possuem data civil de emissão, mas nenhum dia de turno. Para respondidas desse grupo, a sonda consulta diretamente o leitor do cartão e a mesma guarda do formulário utilizada por `alvos_disponiveis_no_fio`. `app/chamados/juizes.py:351`, `app/chamados/services/fio.py:380-445,448-602`.
-
-```python
-# ORFAS-VOLTOU — complemento do contador.
-# Django shell, SELECT, PostgreSQL READ ONLY.
-# Derivada de x_1. Nenhum identificador ou texto na saida.
-
-from collections import defaultdict
-from itertools import groupby
-import logging
-
-from django.db import connection, transaction
-from django.db.models import Exists, OuterRef, Q
-from django.utils import timezone
-
-from chamados import reconciliador as R
-from chamados import juizes as J
-from chamados.catalogo.motor import VIVOS, TERMINAIS
-from chamados.models import (
-    DisputaSupervisao as DS,
-    PerguntaDisputa as PD,
-    DecisaoPergunta as DP,
-    MOTIVOS_DO_DIA_SEM_FECHAR,
-)
-from chamados.services.pergunta_no_app import consulta_do_app
-from chamados.services.fio import (
-    chamado_que_lista,
-    alvos_disponiveis_no_fio,
-    montar_chamados_fio,
-    pode_validar_pergunta_no_fio,
-)
-from chamados.services.apresentacao_resposta import RespostaParaTela
-from chamados.services.tarefa_do_dia import (
-    carga_da_tarefa,
-    tarefa_do_dia,
-    porta_da_tarefa,
-)
-from chamados.services.carga_pergunta_viva import carga_da_vida
-from chamados.services.vigia_fio import (
-    ListaDoAdmin,
-    dono_fora_do_fio,
-    competencia_do_dia_entregue,
-)
-from core.observ import engolidos
-from escala.models import CelulaDia
-
-
-class FalhaInternaDeLeitura(Exception):
-    pass
-
-
-def executar():
-    agora = timezone.now()
-    hoje = timezone.localdate(agora)
-    lista = ListaDoAdmin(hoje, agora=agora)
-    memo_comp = {}
-
-    identidades = {}
-    causas = {}
-    vigia_ids = set()
-    fora_ids = set()
-    particao = {}
-    medidas = defaultdict(set)
-
-    def numeros(ids):
-        pares = [identidades[pk] for pk in ids]
-        return {
-            "perguntas": len(ids),
-            "colaboradores": len({cid for cid, _ in pares}),
-            "dias": len({(cid, dia) for cid, dia in pares if dia}),
-        }
-
-    def conta(pk, estado, classe, detalhe=()):
-        if pk in particao:
-            raise RuntimeError("pergunta_repetida")
-        chave = (causas[pk], estado, classe, detalhe)
-        particao[pk] = chave
-        medidas[chave].add(pk)
-
-    def causa_exclusao(destino, status, fechada, materializada, motivo):
-        # Particao do complemento; nao julga vitalidade.
-        if fechada is not None:
-            return "disputa_fechada"
-        if materializada is not None:
-            return "materializada"
-        if destino is not None:
-            if status in VIVOS:
-                return "destino_vivo"
-            if status in TERMINAIS:
-                return "destino_terminal"
-            return "destino_status_desconhecido"
-        if motivo not in MOTIVOS_DO_DIA_SEM_FECHAR:
-            return "motivo_fora"
-        raise RuntimeError("complemento_inconsistente")
-
-    # Autoridade do contador, sem reproduzir seu filtro.
-    # app/chamados/reconciliador.py:1842-1863
-    base = PD.objects.annotate(
-        no_vigia=Exists(
-            R.perguntas_orfas_reatavies(
-                OuterRef("disputa__colaborador_id")
-            ).filter(pk=OuterRef("pk"))
-        )
-    ).order_by()
-
-    # Leitura leve de todo o acervo para conferir a particao.
-    linhas = base.values_list(
-        "pk",
-        "disputa__colaborador_id",
-        "data_evento",
-        "chamado_destino_id",
-        "chamado_destino__status_local",
-        "disputa__fechada_em",
-        "materializada_em",
-        "motivo",
-        "no_vigia",
-    )
-
-    for linha in linhas.iterator(chunk_size=2000):
-        pk, cid, dia, dest, status, fechada, mat, motivo, no_vigia = linha
-        identidades[pk] = (cid, dia)
-
-        if no_vigia:
-            vigia_ids.add(pk)
-        else:
-            fora_ids.add(pk)
-            causas[pk] = causa_exclusao(
-                dest, status, fechada, mat, motivo
-            )
-
-    # Face SQL oficial, mais o estoque sem veredito materializado
-    # e sem validacao vigente.
-    # app/chamados/models.py:2082-2146,4225-4280
-    candidatas = (
-        base.filter(no_vigia=False)
-        .filter(
-            PD.q_vivas()
-            | (
-                Q(materializada_em__isnull=True)
-                & PD.q_nao_validada_pelo_ato()
-            )
-        )
-        .select_related(
-            "disputa__colaborador__empresa",
-            "disputa__chamado",
-            "chamado_destino",
-            "celula",
-        )
-        .prefetch_related("decisoes")
-        .order_by("disputa__colaborador_id", "pk")
-    )
-
-    lidas = set()
-
-    for cid, grupo in groupby(
-        candidatas.iterator(chunk_size=512),
-        key=lambda p: p.disputa.colaborador_id,
-    ):
-        ps = list(grupo)
-        colab = ps[0].disputa.colaborador
-
-        ps = list(J.um_colaborador_por_identidade(
-            ps, {cid: colab}
-        ))
-
-        lidas.update(p.pk for p in ps)
-
-        # Dia do turno pela autoridade; conversa nao tem turno.
-        # app/chamados/juizes.py:351
-        dia_por_pk = {
-            p.pk: J._dia_de_turno_da_pergunta(p) for p in ps
-        }
-
-        fatos = [p for p in ps if dia_por_pk[p.pk] is not None]
-        dias = sorted({dia_por_pk[p.pk] for p in fatos})
-
-        carga = (
-            carga_da_tarefa([colab], dias[0], dias[-1], agora)
-            if dias else None
-        )
-        vida = carga_da_vida(carga, fatos) if dias else None
-
-        ativos = []
-        estados = {}
-        respostas = {}
-
-        # Tranca e C6 pelas autoridades, com alimentacao em lote.
-        # app/chamados/juizes.py:974,1346,1633
-        with J.tranca_da_consulta(ps):
-            sem_veredito = {
-                p.pk for p in DS.sem_veredito_entre(
-                    ps, agora=agora
-                )
-            }
-
-            for p in ps:
-                lido = DP.composta(p)
-                respostas[p.pk] = J.pergunta_respondida(lido)
-
-                viva = J.pergunta_viva(
-                    p,
-                    agora=agora,
-                    carga=vida if dia_por_pk[p.pk] else None,
-                )
-
-                if viva:
-                    estado = "viva"
-                elif p.pk in sem_veredito:
-                    estado = "resposta_sem_veredito_C7"
-                elif lido.validada_em is not None:
-                    conta(p.pk, "validada", "encerrada_C6")
-                    continue
-                elif J.dia_da_pergunta_trancado(p):
-                    estado = (
-                        "trancada_sem_carimbo"
-                        if lido.materializada_em is None
-                        else "trancada_com_carimbo"
-                    )
-                else:
-                    conta(p.pk, "morta", "encerrada_C6")
-                    continue
-
-                estados[p.pk] = (
-                    estado,
-                    "respondida" if respostas[p.pk] else "muda",
-                )
-                ativos.append(p)
-
-        if not ativos:
-            continue
-
-        # Porta propria do colaborador: exatamente x_1.
-        # app/chamados/services/pergunta_no_app.py:70-119
-        app_ids = {
-            p.pk for p in consulta_do_app(
-                colab, agora=agora
-            )["pendentes"]
-        }
-
-        # Porta propria do administrador: chave dia + pergunta.
-        # app/chamados/services/fio.py:405-445
-        consultas = []
-
-        for p in ativos:
-            dia = dia_por_pk[p.pk]
-            chamado_id = chamado_que_lista(p)
-
-            if dia and chamado_id is not None and respostas[p.pk]:
-                consultas.append((
-                    (dia, p.pk),
-                    {
-                        "colab_id": cid,
-                        "chamado_id": chamado_id,
-                        "pergunta_id": p.pk,
-                    },
-                    "validar",
-                ))
-
-        formularios = alvos_disponiveis_no_fio(
-            cid, consultas, agora=agora
-        ) if consultas else {}
-
-        validaveis = {
-            chave[1]
-            for chave, (_ch, tem_formulario) in formularios.items()
-            if tem_formulario
-        }
-
-        # Conversa/legado sem dia de turno: a autoridade de alvos
-        # exige uma data. Le o proprio cartao e o mesmo guarda
-        # de formulario, sem fabricar uma data de fato.
-        # app/chamados/services/fio.py:380-387,448-602
-        sem_turno = {
-            p.pk for p in ativos
-            if dia_por_pk[p.pk] is None
-            and respostas[p.pk]
-            and estados[p.pk][0] == "viva"
-        }
-
-        if sem_turno:
-            for ch in montar_chamados_fio(colab):
-                if ch.status_local in TERMINAIS or not ch.disputa_obj:
-                    continue
-                for q in ch.perguntas_disputa:
-                    if q.pk in sem_turno and pode_validar_pergunta_no_fio(
-                        q, RespostaParaTela(q), q.estado_aplicacao
-                    ):
-                        validaveis.add(q.pk)
-
-        residual = [
-            p for p in ativos
-            if p.pk not in app_ids and p.pk not in validaveis
-        ]
-        dias_residuais = {
-            dia_por_pk[p.pk] for p in residual
-            if dia_por_pk[p.pk] is not None
-        }
-
-        # DIA INTEIRO: todas as perguntas, inclusive as ja
-        # validadas, materializadas e pertencentes ao vigia.
-        # Inclui tambem as perguntas datadas sem FK de celula.
-        # app/chamados/services/vigia_fio.py:252-279,616-620
-        todas = defaultdict(dict)
-
-        if dias_residuais:
-            celulas = dict(CelulaDia.objects.filter(
-                colaborador=colab, data__in=dias_residuais
-            ).values_list("pk", "data"))
-
-            qs = PD.objects.filter(
-                Q(celula_id__in=celulas)
-                | Q(
-                    disputa__colaborador=colab,
-                    data_evento__in=dias_residuais,
-                    conversa=False,
-                )
-            ).select_related(
-                "disputa", "celula", "chamado_destino"
-            ).prefetch_related("decisoes")
-
-            for q in J.um_colaborador_por_identidade(qs, {cid: colab}):
-                dia_q = J._dia_de_turno_da_pergunta(q)
-                if dia_q in dias_residuais:
-                    todas[dia_q][q.pk] = q
-                if q.celula_id in celulas:
-                    todas[celulas[q.celula_id]][q.pk] = q
-
-        por_dia = {}
-
-        for dia in sorted(dias_residuais):
-            pt = porta_da_tarefa(
-                tarefa_do_dia(colab, dia, agora, carga=carga)
-            ) or {}
-
-            no_dia = lista.dia_na_lista(cid, dia.isoformat())
-
-            balde, _papel = dono_fora_do_fio(
-                colab,
-                dia,
-                list(todas[dia].values()),
-                lista,
-                com_papel=True,
-            )
-
-            if no_dia is None:
-                raise FalhaInternaDeLeitura("lista_sem_resposta")
-
-            if not no_dia[0]:
-                dono = "fora_da_lista"
-            elif no_dia[1] in ("BATIDA", "CADASTRO", "ESTRUTURA"):
-                dono = no_dia[1]
-            elif no_dia[1] is None:
-                dono = "lista_sem_dono"
-            else:
-                dono = "lista_dono_desconhecido"
-
-            por_dia[dia] = (
-                pt.get("rota"),
-                bool(pt.get("nao_sei")),
-                dono,
-                balde,
-            )
-
-        for p in ativos:
-            pk = p.pk
-            dia = dia_por_pk[pk]
-            estado, resp = estados[pk]
-
-            entregue = competencia_do_dia_entregue(
-                dia, colab.empresa, memo_comp
-            )
-            comp = (
-                "sem_dia" if entregue is None
-                else "entregue" if entregue
-                else "aberta"
-            )
-
-            if pk in app_ids or pk in validaveis:
-                classe = (
-                    "app_e_validacao"
-                    if pk in app_ids and pk in validaveis
-                    else "app" if pk in app_ids
-                    else "validacao"
-                )
-                conta(pk, estado, classe, (comp, resp))
-                continue
-
-            if dia is None:
-                conta(
-                    pk, estado, "sem_porta_sem_dia_de_turno",
-                    (comp, resp)
-                )
-                continue
-
-            rota, nao_sei, dono, balde = por_dia[dia]
-
-            # Rotulos das respostas das autoridades.
-            # A rota do dia nao prova alcance da pergunta.
-            if rota:
-                classe = "sem_porta_propria_com_porta_do_dia"
-            elif dono in ("BATIDA", "CADASTRO"):
-                classe = "sem_porta_propria_dono_admin_na_lista"
-            elif dono == "ESTRUTURA":
-                classe = "sem_porta_propria_dono_sistema_na_lista"
-            elif balde in ("aguarda_decisao_de_ausencia", "pauta_dp"):
-                classe = "sem_porta_propria_outra_mesa"
-            elif nao_sei or dono == "lista_dono_desconhecido":
-                classe = "alcance_indeterminado"
-            elif comp == "entregue":
-                classe = "entregue_sem_dono_publicado"
-            elif estado == "trancada_sem_carimbo":
-                classe = "passivo_trancado_sem_dono"
-            elif estado == "trancada_com_carimbo":
-                classe = "trancada_carimbada_sem_dono"
-            else:
-                classe = "falso_negativo"
-
-            conta(
-                pk, estado, classe,
-                (comp, resp, rota or "sem_rota", dono,
-                 balde or "sem_balde"),
-            )
-
-    # Fora do pre-filtro oficial de vida e do estoque nao
-    # materializado/nao validado. Encerramento de leitura.
-    for pk in fora_ids - lidas:
-        conta(pk, "fora_da_face_viva", "encerrada_C6")
-
-    # Conferencia independente de disjuncao e cobertura.
-    soma = sum(len(ids) for ids in medidas.values())
-    if (
-        set(particao) != fora_ids
-        or soma != len(fora_ids)
-        or vigia_ids.intersection(fora_ids)
-        or len(vigia_ids) + len(fora_ids) != len(identidades)
-    ):
-        raise RuntimeError("particao_inconsistente")
-
-    # Observacoes internas que as autoridades registraram
-    # como falhas de leitura nao podem virar falsos negativos.
-    if engolidos()["total"] != engolidos_antes:
-        raise FalhaInternaDeLeitura("autoridade_registrou_falha")
-
-    if connection.needs_rollback:
-        raise FalhaInternaDeLeitura("transacao_marcada_para_rollback")
-
-    for chave, ids in sorted(
-        medidas.items(), key=lambda item: repr(item[0])
-    ):
-        print("PARTICAO", chave, numeros(ids))
-
-    por_classe = defaultdict(set)
-    por_causa = defaultdict(set)
-
-    for pk, (causa, estado, classe, detalhe) in particao.items():
-        por_classe[classe].add(pk)
-        por_causa[causa].add(pk)
-
-    for classe, ids in sorted(por_classe.items()):
-        print("TOTAL_CLASSE", classe, numeros(ids))
-
-    for causa, ids in sorted(por_causa.items()):
-        print("TOTAL_CAUSA", causa, numeros(ids))
-
-    print("RESULTADO_FALSO_NEGATIVO",
-          numeros(por_classe["falso_negativo"]))
-
-    print("RESULTADO_PASSIVO_TRANCADO_SEM_DONO",
-          numeros(por_classe["passivo_trancado_sem_dono"]))
-
-    print("UNIVERSO_COMPLEMENTO", numeros(fora_ids))
-    print("CONTADOR_VIGIA", numeros(vigia_ids))
-    print("INTERSECAO", numeros(fora_ids & vigia_ids))
-    print("CONFERENCIA_PARTICAO_OK", numeros(set(particao)))
-    print("TOTAL_ACERVO", numeros(set(identidades)))
-
-
-nivel_anterior = logging.root.manager.disable
-logging.disable(logging.CRITICAL)
-
-try:
-    engolidos_antes = engolidos()["total"]
-
-    if connection.in_atomic_block:
-        raise RuntimeError("transacao_externa_ativa")
-
-    if connection.vendor != "postgresql":
-        raise RuntimeError("conexao_nao_postgresql")
-
-    with transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute(
-                "SET TRANSACTION ISOLATION LEVEL "
-                "REPEATABLE READ, READ ONLY"
-            )
-        executar()
-
-except Exception as exc:
-    print("ERRO", type(exc).__name__)
-
-else:
-    print("FIM")
-
-finally:
-    logging.disable(nivel_anterior)
-```
-
-**Volume estimado.** O acervo inteiro passa por uma leitura estreita. A carga completa concentra-se nas candidatas do juiz. Há uma consulta do app, um lote de formulários e uma carga da tarefa por colaborador candidato, com consultas administrativas residuais por dia distinto. A lista é carregada uma vez na rodada. `app/chamados/services/pergunta_no_app.py:48-80`, `app/chamados/services/fio.py:405-445`, `app/chamados/services/tarefa_do_dia.py:542-600`, `app/chamados/services/vigia_fio.py:166-248`.
-
-Como referência de ordem de grandeza, houve 13.910 emissões em 30 dias numa medida histórica registrada em `app/docs/RELATO-ARQUIVO.md:45107`. O volume atual, a amplitude das janelas e o tempo de execução da nova sonda estão [nao verificado].
-
-## 3. Como ler a saída
-
-- **`RESULTADO_FALSO_NEGATIVO`** — pergunta viva ou resposta sem veredito, em competência aberta, sem porta própria, sem porta publicada do dia e sem dono reconhecido pelas autoridades da lista e das outras mesas. É o falso negativo confirmado pelo critério de alcance solicitado. `app/chamados/models.py:2082-2146`, `app/chamados/services/vigia_fio.py:210-279`.
-
-- **`RESULTADO_PASSIVO_TRANCADO_SEM_DONO`** — complemento adicional que
-
-[truncado em 20000 de 25202 caracteres]
-
-## 18/12 15:33 · sessao e5819505d729 · INVENTARIO-PELA-REGRA · censo · origem=Code
-
-RESUMO: bloqueia 1 | proximo: rodar sonda FOLGA e registrar impossibilidade de censo retroativo da P14 | onde: app/chamados/services/validacao.py:177, app/colaboradores/services/calendario.py:892.
-
-## 1. P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO
-
-**JÁ FAZ? Não.**
-
-- `validar_pergunta` recebe a confirmação booleana e prossegue sem exigir motivo escrito quando o juiz retorna implausibilidade. `app/chamados/services/validacao.py:705-707,794-809`.
-- O carimbo grava autor, instante e resposta validada. O registro `val_perg_disp` também omite o resultado do juiz, a confirmação e o motivo. `app/chamados/services/validacao.py:172-180,872-875`.
-
-Portas conferidas:
-
-| Porta | Permissão e confirmação |
-|---|---|
-| Detalhe do chamado | Gestor e permissão contextual antes da validação. `app/chamados/views.py:388-394,455,516`. |
-| Fio e modal | Gestor na view, `pode_agir_chamado` antes da ação. `app/chamados/views.py:697,907`, `app/chamados/services/fio.py:826,882`. |
-| Declaração em texto | Gestor na view. Confirmação passada como `True` fixo pelo serviço. `app/chamados/views.py:511-513`, `app/chamados/services/declaracao_texto.py:747-748`. |
-| Resolver horário | Permissão `regularizar_batida` na view e confirmação booleana encaminhada ao escritor. `app/ponto/views.py:3605,3638`, `app/ponto/services/veredito_celula.py:310-314`. |
-| Inline | Permissão `gerir_chamados` e guarda de área. Encaminha à mesma ação de validação. `app/chamados/views_cobrar.py:149-159,226`. |
-
-**QUANTO AFETA? Bloqueado.**
-
-A contagem histórica exata é irrecuperável pelos registros identificados no código:
-
-- `DecisaoPergunta.VALIDACAO` registra o texto validado, porém não registra o resultado da implausibilidade nem a porta que confirmou. `app/chamados/services/validacao.py:177-180`.
-- O juiz consulta o chamado de destino e, quando necessário, a escala ativa. Executá-lo retrospectivamente sobre o registro atual pode produzir classificação diferente daquela do ato original. `app/chamados/juizes.py:2303-2323,2128-2154`.
-- A trilha de auditoria da validação não recebe os atributos necessários para reconstruir esse julgamento. `app/chamados/services/validacao.py:872-875`, `app/core/auditoria.py:8-22`.
-
-| Competência | Colaboradores | Dias | Porta |
-|---|---|---|---|
-| 10/2026 | [nao verificado] | [nao verificado] | [nao verificado] |
-| 11/2026 | [nao verificado] | [nao verificado] | [nao verificado] |
-| 12/2026 | [nao verificado] | [nao verificado] | [nao verificado] |
-
-Sem sonda quantitativa para esta obra, pela impossibilidade de reconstruir fielmente a confirmação histórica. `app/chamados/services/validacao.py:794-809,872-875`.
-
-**CABE NA ORIGEM?** Sim. Exige ampliar o contrato da porta existente com motivo obrigatório quando houver implausibilidade confirmada, recusa antes do carimbo e trilha do ato. Um aviso isolado é insuficiente, pois a escrita já prossegue após a confirmação booleana. `app/chamados/services/validacao.py:794-809,872-875`.
-
-## 2. FOLGA-TRABALHADA-RESOLVE
-
-**JÁ FAZ? Não.**
-
-- O juiz da oferta admite `falta`, `irregular`, `aberto` e `sem_certidao`. O status `folga_trabalhada` fica fora dessa lista. `app/colaboradores/services/calendario.py:93-103`.
-- Mesmo alcançando diretamente o ramo `trabalhou`, a porta recusa dias cuja grade não indique trabalho. `app/ponto/services/veredito_celula.py:385-401`.
-- O escritor único de inversão já existe e registra autor, motivo e tipos anterior e posterior. `app/ponto/services/flip_batida.py:10-26,46-54`.
-
-**QUANTO AFETA?** [nao verificado]. Sonda abaixo.
-
-Critérios da medição:
-
-- Natureza do dia pela autoridade A2, com `folga` e `feriado` discriminados conforme a faixa vencedora. `app/ponto/precedencia.py:379-405`.
-- Batidas apuráveis atribuídas ao dia pelo mapa oficial, contando cada PK uma vez. `app/ponto/turnos.py:2992-3024,3380-3383`.
-- Oferta pelo próprio calendário, que chama `resolver_dia_oferecido`. Uma oferta desconhecida permanece desconhecida. `app/colaboradores/services/calendario.py:889-893`.
-- Competência conforme o corte empresarial e entrega pelo juiz K6. `app/ponto/janelas.py:66-75`, `app/chamados/services/vigia_fio.py:839-861`.
-
-```python
-# Sonda FOLGA-TRABALHADA-RESOLVE — Django shell.
-# Somente leitura. Saída de classes e contagens.
-
-from collections import defaultdict
-import logging
-
-from django.db import connection, transaction
-from django.db.models import Exists, OuterRef
-from django.utils import timezone
-
-from colaboradores.models import Colaborador
-from colaboradores.services.calendario import contexto_calendario
-from chamados.services.vigia_fio import competencia_do_dia_entregue
-from ponto.janelas import janela_fechamento
-from ponto.precedencia import fatos_do_periodo
-from ponto.turnos import CargaDaJanela, batidas_apuraveis
-
-
-def executar():
-    agora = timezone.now()
-    ano = 2026
-    meses = (10, 11, 12)
-    medidas = defaultdict(set)
-    memo_comp = {}
-
-    # Baldes principais, inclusive quando a contagem for zero.
-    for mes in meses:
-        for comp in ("aberta", "exportada"):
-            for natureza in ("folga", "feriado"):
-                for paridade in ("par", "impar"):
-                    medidas[
-                        (mes, comp, natureza, paridade, "sem_oferta")
-                    ]
-
-    # Universo apurável pelo juiz único.
-    # app/ponto/turnos.py:2992-3024
-    marcas = batidas_apuraveis(None).filter(
-        colaborador_id=OuterRef("pk"),
-        timestamp__lte=agora,
-    )
-    colabs = Colaborador.objects.filter(
-        Exists(marcas)
-    ).select_related("empresa").order_by("pk")
-
-    for colab in colabs.iterator(chunk_size=100):
-        # Competências da empresa.
-        # app/ponto/janelas.py:66-69
-        janelas = {
-            mes: janela_fechamento(mes, ano, colab.empresa)
-            for mes in meses
-        }
-        ini = janelas[10][0]
-        fim = janelas[12][1]
-
-        # Dia de cada batida apurável.
-        # app/ponto/turnos.py:3341-3361,3380-3383
-        carga = CargaDaJanela(
-            [colab], ini, fim, dias_anteriores=1
-        )
-        por_dia = defaultdict(set)
-
-        for pk, dia in carga.dia_das_batidas(
-            colab, ate=agora
-        ).items():
-            if ini <= dia <= fim:
-                por_dia[dia].add(pk)
-
-        if not por_dia:
-            continue
-
-        # Natureza pela A2.
-        # app/ponto/precedencia.py:328-416
-        fatos = fatos_do_periodo(
-            colab,
-            ini,
-            fim,
-            celulas_geradoras=carga.celulas_de(
-                colab.pk, ini, fim
-            ),
-        )
-
-        for mes, (inicio, termino) in janelas.items():
-            candidatos = {
-                dia: pks
-                for dia, pks in por_dia.items()
-                if inicio <= dia <= termino
-                and fatos[dia]["faixa"] in ("folga", "feriado", None)
-            }
-            if not candidatos:
-                continue
-
-            # Mesmo modo de competência do calendário.
-            # O serviço chama resolver_dia_oferecido internamente.
-            # app/colaboradores/services/calendario.py:308-313,889-893
-            contexto = contexto_calendario(
-                colab,
-                {
-                    "modo": "competencia",
-                    "mes": str(mes),
-                    "ano": str(ano),
-                },
-                agora=agora,
-            )
-            ofertas = {
-                d["data"]: d["resolver_dia_oferecido"]
-                for d in contexto["dias"]
-            }
-
-            for dia, pks in candidatos.items():
-                oferta = ofertas[dia]
-
-                if oferta is True:
-                    continue
-
-                natureza = fatos[dia]["faixa"]
-                if natureza is None:
-                    natureza = "natureza_nao_verificada"
-
-                classe = (
-                    "sem_oferta" if oferta is False
-                    else "oferta_nao_verificada"
-                )
-
-                # Autoridade de entrega da competência do dia.
-                # app/chamados/services/vigia_fio.py:839-861
-                entregue = competencia_do_dia_entregue(
-                    dia, colab.empresa, memo_comp
-                )
-                comp = {
-                    True: "exportada",
-                    False: "aberta",
-                    None: "competencia_nao_verificada",
-                }[entregue]
-
-                paridade = "par" if len(pks) % 2 == 0 else "impar"
-                medidas[
-                    (mes, comp, natureza, paridade, classe)
-                ].add((colab.pk, dia))
-
-    for chave, pares in sorted(medidas.items()):
-        mes, comp, natureza, paridade, classe = chave
-        print(
-            "%02d/%d" % (mes, ano),
-            comp,
-            natureza,
-            paridade,
-            classe,
-            {
-                "colaboradores": len({cid for cid, _ in pares}),
-                "dias": len(pares),
-            },
-        )
-
-
-nivel_anterior = logging.root.manager.disable
-logging.disable(logging.CRITICAL)
-
-try:
-    if connection.in_atomic_block:
-        print("ERRO", "transacao_externa_ativa")
-    elif connection.vendor != "postgresql":
-        print("ERRO", "conexao_nao_postgresql")
-    else:
-        with transaction.atomic():
-            with connection.cursor() as cursor:
-                cursor.execute(
-                    "SET TRANSACTION ISOLATION LEVEL "
-                    "REPEATABLE READ, READ ONLY"
-                )
-            executar()
-
-except Exception as exc:
-    print("ERRO", type(exc).__name__)
-
-finally:
-    logging.disable(nivel_anterior)
-    print("FIM")
-```
-
-A classe `sem_oferta` corresponde à negativa do juiz, inclusive sua guarda temporal para o dia corrente. `app/colaboradores/services/calendario.py:102-103`. A execução em produção permanece [nao verificado].
-
-**CABE NA ORIGEM?** Exige uma nova capacidade da porta humana existente. O caminho é ampliar a oferta de Resolver dia e o ramo `trabalhou`, reutilizando `flip_tipo` para efetivar a decisão do administrador. Uma validação de cadastro ou aviso não efetiva essa decisão. `app/colaboradores/services/calendario.py:96-103`, `app/ponto/services/veredito_celula.py:385-401`, `app/ponto/services/flip_batida.py:10-26`.
-
-_4329 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4335 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
