@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 13:27** · publicado em **18/12/2026 13:26** (UTC-3)
+> Ultima resposta processada: **18/12/2026 13:31** · publicado em **18/12/2026 13:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 13:31 · sessao d6eb2279dd05 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: fechar cobertura na origem e veredito orfao | onde: x_6_texto_corrigido.md:9
+
+### A. Reconferência
+
+- **Universo:** corrigido na definição. Sobra a porta efetiva. Há chamadas diretas à sombra pelo cron e pelo deploy, fora dos lançadores previstos nas duas fatias. (`x_6_texto_corrigido.md:7-15`, `app/config/crons.py:386`, `bin/deploy.sh:144`)
+- **Morte sem `r.rc`:** houve avanço. As três fontes adicionais ampliam a cobertura, mas zero DESCOBERTO ainda não demonstra cobertura integral. (`x_6_texto_corrigido.md:10-11`, `x_1_aval.txt:4`)
+- **Executor vivo:** respondido. O recuperador aguarda prova da morte de ambos. (`x_6_texto_corrigido.md:23`)
+- **Equivalência do leitor:** respondida como condição obrigatória da fatia b. A demonstração cabe ao RED da b. (`x_6_texto_corrigido.md:15-16`, `bin/hook_stop_fila1.py:715-749`)
+- **Comparabilidade histórica e bwrap:** corrigidas. (`x_6_texto_corrigido.md:3-5,9`, `bin/suite_impacto_host.sh:293`)
+
+### B. Contradições e detalhes
+
+Sobram dois problemas de contrato.
+
+1. A cobertura universal exige fechamento do universo das nascentes. (`x_1_aval.txt:4`, `app/docs/LEIS.md:59-61`)
+2. Fechar o órfão pelo RC do executor pode registrar um veredito incorreto. O wrapper ainda julga inventário e promoção depois desse RC. (`x_6_texto_corrigido.md:23`, `bin/codex_pergunta.sh:1083-1139,1170-1194`)
+
+Atomicidade, implementação do recuperador, prazo de 2 s e preservação dos RCs compostos são detalhes de construção e RED. (`x_6_texto_corrigido.md:19-26,30`, `CLAUDE.md:22-23`)
+
+### C. Abertura da fatia a
+
+Após corrigir esses dois pontos e colher conferência verde, **sim**. A b conserva dossiê, conferência e pré-requisito da pétrea próprios. (`CLAUDE.md:223-225,293-307`, `x_6_texto_corrigido.md:14-17`) [nao verificado]
+
+Publicação do contrato no RELATO e recibo da conferência [nao verificado].
+
+### D. LAÇO
+
+**DECIDIDO PELA LEI L-001, L-003 e L-007: redesenhar somente a cobertura e o fecho órfão | contestavel**. (`app/docs/LEIS.md:59-65`, `CLAUDE.md:213-220`)
+
+Texto exato para a sessão incorporar em x_6:
+
+- **Linha 9:** «As portas de sombra e selos de host garantem registro também nas chamadas diretas, com identidade única por tentativa e vínculo ao pai quando houver.»
+- **Linha 11:** «PRONTO 1 exige censo fechado das nascentes, zero DESCOBERTO, zero ilegível e todos os jobs do período com estado final e causa. Cobertura indeterminada impede declarar PRONTO.»
+- **Linha 13:** «A fatia a inclui as portas comuns necessárias à cobertura do item (iii), respeitada a separação da pétrea da linha seguinte.»
+- **Linha 23:** «Reserva órfã com execução comprovadamente não nascida pode terminar. Nascimento incerto ou executor vivo mantém o registro aberto. RC do executor é fato bruto. O veredito recuperado exige prova da decisão final da porta. Sem essa prova, SEM CAUSA ou AMBIENTE comprovado.»
+
+Essas correções preservam o objetivo integral e o corte em duas fatias. (`x_1_aval.txt:2-6`, `x_6_texto_corrigido.md:12-17`)
+
+perguntas de lei: 0
+
+## 18/12 13:30 · sessao 4cb19ef80891 · FERIADO-BOTAO-FAIXA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar suite, RED e mutantes | onde: app/colaboradores/tests/test_feriado_botao_cortado.py:196
+
+**Diff entregue na cópia.** Dois arquivos alterados.
+
+- [_calendario_grade.html](templates/colaboradores/partials/_calendario_grade.html:99) — cura c1 adaptada, com faixa própria acima da rolagem.
+- [test_feriado_botao_cortado.py](colaboradores/tests/test_feriado_botao_cortado.py:196) — testes estruturais, controles e geometria.
+
+**Item 2.** Confirmado. O serviço inicializa `badges`, insere o feriado primeiro e acrescenta os demais badges depois. `dia.feriado` recebe a mesma condição `data in feriados`. Portanto, `dia.badges.0` é a seleção correta. [calendario.py:795](colaboradores/services/calendario.py:795), [calendario.py:865](colaboradores/services/calendario.py:865).
+
+**REDs esperados**
+
+- `test_faixa_feriado_no_mes_tem_espaco_proprio_com_ou_sem_acao` — falha porque a faixa está dentro do conteúdo, em vez de ser filha direta da célula. [test_feriado_botao_cortado.py:203](colaboradores/tests/test_feriado_botao_cortado.py:203)
+- `test_geometria_da_faixa_feriado_e_acao_com_quatro_batidas` — falha na geometria da faixa em relação à região rolável. [test_feriado_botao_cortado.py:241](colaboradores/tests/test_feriado_botao_cortado.py:241)
+
+**Mutantes para certificação**
+
+1. Devolver a faixa à região rolável. Ambos os REDs devem matar.
+   - Linha 99, antes `layout == 'mes' and dia.feriado and dia.badges`, depois `False`.
+   - Linha 164, antes `layout != 'mes' or not dia.feriado or not forloop.first`, depois `True`.
+2. Restaurar a dependência da oferta da ação. O RED estrutural deve matar nos casos sem ação.
+   - Linha 69, antes `dia.feriado`, depois `pode_editar_dia and dia.feriado`.
+   - Linha 105, antes `layout == 'mes' and dia.feriado`, depois `layout == 'mes' and pode_editar_dia and dia.feriado_vira_trabalho_oferecido`.
+
+**Verificação:** `git diff --check` e análise sintática Python passaram. O ambiente local carece de `django.test` e Chromium. Suite, geometria, identidade byte a byte da fita e dos furos e morte dos mutantes seguem [nao verificado], para certificação pelo Code. [nao verificado]
 
 ## 18/12 13:27 · sessao 29202a20cf6b · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -728,29 +797,4 @@ No x_1, identifiquei 355 registros visíveis de recorte, dos quais 1 AMBIENTE (6
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 18/12 12:42 · sessao 9fdf40c872e7 · - · - · origem=Ronald (tmux)
-
-**Q2 — lacuna de alcance.**
-
-- `turno_cruza_meia_noite` classifica exclusivamente pelos marcos previstos, mediante `hf <= hi`. O pareador recebe batidas, marcos e papéis da ata. Não recebe o estado da competência. `app/escala/servico_jornada.py:104`, `app/ponto/turnos.py:1177`, `app/ponto/turnos.py:1958`.
-- Não encontrei predicado de regra que separe exatamente os onze pares dos três domingos adicionais. O predicado de competência entregue tampouco separa os conjuntos, pois o aval de origem identifica a comp 11 como exportada. `app/folha/export.py:668`, `app/docs/CORTES.md:707`.
-- A opção A pode alterar o gravado da comp 10 quando houver recálculo por evento. `GUARDA_COMPETENCIA` contém exclusivamente 09/2026, e o recálculo consulta essa guarda antes de escrever. `app/ponto/services/fechamento.py:39`, `app/ponto/services/fechamento.py:773`, `app/ponto/services/fechamento.py:1940`, `app/ponto/services/fechamento.py:2266`.
-- A guarda de regeneração da célula protege seu DNA. O escritor mensal continua autorizado a gravar `FechamentoMensal` e `DiaPago` de competências exportadas fora da guarda temporária. `app/ponto/portas/celula.py:336`, `app/ponto/services/fechamento.py:698`, `app/ponto/services/fechamento.py:1417`, `app/ponto/services/fechamento.py:1462`.
-- O corte de 17/12 manda curar pela regra e proíbe limitar aos casos de origem. O corte seguinte autoriza expressamente os recálculos das comps 10 e 11 por evento. O aval x_2 posterior reduz a construção aos onze pares e proíbe tocar exportada. A tensão com L-123 permanece sem predicado de regra demonstrado. `app/docs/CORTES.md:710`, `app/docs/CORTES.md:714`, `app/docs/LEIS.md:146`, `CLAUDE.md:31`.
-
-O custo adicional de A, segundo x_1, alcança dois colaboradores na comp 10, com 1.626,6 min trabalhados, 1.755,6 min de noturno e 180 min de intrajornada. B apresenta zero nesses deltas adicionais. A antecipação dos três domingos adicionais fica [nao verificado].
-
-## 18/12 12:42 · sessao f3f71326527f · - · - · origem=Ronald (tmux)
-
-**Questão 2: lacuna.** O aval x_2 restringe a autorização aos 11 pares. A LEI-AKITA 9 exige escopo literal (`CLAUDE.md:31-32`), enquanto a L-123 exige cura pela classe (`app/docs/LEIS.md:146`). O corte anterior determinou expressamente a cura pela regra e proibiu restringi-la aos dez casos (`app/docs/CORTES.md:710`). O aval posterior restringe o escopo sem fornecer um predicado que concilie essas exigências.
-
-- L-099 não responde porque distingue donos de divergências, sem distinguir os 11 pares dos três adicionais (`app/docs/LEIS.md:124`).
-- L-020 não responde porque congela dia e marcos da célula, enquanto o realizado é apurado pelo juiz (`app/docs/LEIS.md:71`, `app/ponto/turnos.py:1437-1463`).
-- L-113 não responde porque disciplina recálculo e trilha, sem separar as classes de pares (`app/docs/LEIS.md:160-161`).
-- L-124 não responde porque o passado fica congelado até fato novo, que permite recálculo (`app/docs/LEIS.md:147`).
-
-**A comp 10 pode ser regravada por evento.** A guarda contém somente 09/2026 e a comp 10 foi expressamente retirada (`app/ponto/services/fechamento.py:39-54`). O recálculo por evento escreve o mensal fora dessa guarda (`app/ponto/services/fechamento.py:773-775`, `:1390-1420`, `:2255-2267`). A L-113 e o corte vigente permitem esse recálculo (`app/docs/LEIS.md:161`, `app/docs/CORTES.md:714`).
-
-Não foi encontrado predicado que separe os 11 dos três adicionais. O predicado dado compara os marcos do turno previsto (`app/escala/servico_jornada.py:104-111`). Uma distinção geométrica adicional fica [nao verificado].
-
-_4224 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4226 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
