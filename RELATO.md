@@ -10031,6 +10031,8 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 09:30 colhido INTERVALO-PRE-ASSINALADO-CONTRATO regra_c63/r.rc (09:30 rc=0): classes dos 55 dias escritas; os 55 esperam a sonda na sombra
 - 09:30 sonda dos 55 dias no ar na sombra, arvore 3cd6ee083, transacao so de leitura
 - 09:30 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: bateria de host do ensaio relancada em volta_e2
+- 09:37 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sonda_55/r.rc (09:36 rc=0): 55 de 55 dias lidos na sombra com a c63
+- 09:37 os 55 dias que mudam entre c62 e c63 fecham pela regra (tabela em logs/INTERVALO-PRE-ASSINALADO-CONTRATO/regra_c63/tabela_55.txt): desconto so com flag False, 60 de indenizacao so com flag True, turno curto em zero, nenhum periodo repetido nesses dias; a frota espera a sonda do laco
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
