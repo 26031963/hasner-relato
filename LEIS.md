@@ -527,9 +527,26 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `LIMPEZA-2-ALARME-1212-0850`
 - `PETREA-CODEX-1212-0945`
 - `PETREA-CODEX-JA-1212-0950`
+- `COMP11-SEM-TRAVA-1712-1845` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `ENTRADA-IGUAL-SAIDA-1712-1820` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `ENTRADA-IGUAL-SAIDA-V2-1712-1915` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `ESMERIL-ANDA-1712-1320` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `FOLHA-ESTRATIFICA-1712-1845` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `FOLHA-ONLINE-MEDE-ANTES-1712-1815` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `HJ026-DOMINGO-1712-1705` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `INTERVALO-TURNO-CURTO-1712-1710` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `LACO-MEDE-IMPACTO-1712-1530` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `MUTANTE-SO-NO-FIM-1712-1745` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `NOTURNO-FOLGA-E-ENTRADA-1712-1505` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `PAR-ENCERRA-1712-1430` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `PAR-ENCERRA-ITEM3-1712-1510` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `REAPONTA-SEM-PAR-1712-1435` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `SELOS-LENTOS-JA-1712-2020` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `TETO-VIRA-AVISO-1712-1805` (corte de obra de 17/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 
 ## CORTES que viraram lei
 
+- `HE-RETEM-SO-O-COLAB-1712-1445` -> **L-097** (emenda da L-097 (1): retem so o colab com HE sem decisao)
 - `CORTE-DESACOPLA-1135-TETO-4-CONSTRUTORES`
 - `E3-V10-COMPLEMENTO-L129`
 - `E3-V10-DEGRAU-DONO-E-PORTA`

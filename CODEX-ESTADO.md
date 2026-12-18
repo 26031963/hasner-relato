@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 06:16** · publicado em **18/12/2026 06:15** (UTC-3)
+> Ultima resposta processada: **18/12/2026 06:18** · publicado em **18/12/2026 06:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 06:18 · sessao 35960d302eb0 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
+
+**k16 entregue** em [app/r.md](/home/ronald/wt-codex-desligado-porta-do-chamado-061326/app/r.md:5), com diff, censo e verificações.
+
+- Guarda corrigida para `if _rec == 'desligado':` (`app/chamados/models.py:1494`).
+- Nenhum outro leitor órfão encontrado (`app/r.md:11-23`).
+- Teste estrutural novo com RED e GREEN locais (`app/r.md:52-65`).
+
+**Mutante:** restaurar `if _rec in ('desligado', 'cascade'):` na linha 1494. O teste falha por `AssertionError` (`app/chamados/tests/test_contract_recusa_reabertura.py:23`).
+
+HEAD preservado, sem commit (`app/r.md:70-77`). Certificação pelo Code e Opus [nao verificado].
 
 ## 18/12 06:16 · sessao a099fa6ee43b · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -1172,17 +1184,4 @@ A MENOS-E-MAIS fundamenta o corte da exigência excedente neste quarto laço. `C
 
 **DECIDIDO PELA LEI 7b: reduzir | contestavel** (`CLAUDE.md:212-219`).
 
-## 18/12 05:15 · sessao 0159bad08773 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-Cura bw6 e RED deixados na cópia. Relato completo em [app/r.md](/home/ronald/wt-codex-selos-lentos-censo-300-050858/app/r.md:1).
-
-- Montagem de `logs/` do host em somente leitura nos dois caminhos (`bin/suite_impacto_host.sh:304-323`).
-- RED cobra leitura, recusa de escrita e isolamento do código (`bin/tests/test_suite_impacto_host_mundo.sh:405-424`).
-- **Mutante para o Code:** retirar os dois `--ro-bind` da linha 322.
-- `bash -n` e `git diff --check` retornaram 0 (`app/r.md:24-28`).
-
-O bwrap recusou a criação de namespace. RED real, mutantes e bateria [nao verificado].
-
-A razão histórica de a bw4 não apresentar esse vermelho também permanece [nao verificado].
-
-_4105 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
