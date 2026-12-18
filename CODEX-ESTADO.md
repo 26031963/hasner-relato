@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 05:16** · publicado em **18/12/2026 05:18** (UTC-3)
+> Ultima resposta processada: **18/12/2026 05:21** · publicado em **18/12/2026 05:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 05:21 · sessao 6662e1d41a3a · O122-ETAPA-2 · construtor · origem=Code
+
+**O122-ETAPA-2 c13 — cura e RED entregues**, sem commit. [nao verificado]
+
+- Recorte, destaque e abertura do painel usam a mesma identificação de pessoas. [views.py:224](/home/ronald/wt-codex-o122-etapa-2-051741/app/escala/views.py:224)
+- Termos distribuídos entre nome e escala contam como pessoa encontrada. [r.md:11](/home/ronald/wt-codex-o122-etapa-2-051741/app/r.md:11)
+- RED escrito antes da cura. [test_o122_etapa2_filtro_em_tipos.py:356](/home/ronald/wt-codex-o122-etapa-2-051741/app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:356)
+
+**Mutante para o Code.** Restaurar `tipos_de_pessoas` exclusivamente a partir do `cfiltro.aplicar`, em `views.py:235`.
+
+Sonda em memória retornou RED `rc=1`, cura `rc=0` e mutante `rc=1`. Teste Django, suíte e smoke [nao verificado]. [nao verificado]
+
+[Relatório completo — app/r.md](/home/ronald/wt-codex-o122-etapa-2-051741/app/r.md:1).
 
 ## 18/12 05:16 · sessao a7b2f7523648 · O122-ETAPA-2 · leitura · origem=Code
 
@@ -2129,16 +2143,4 @@ Suite Django integral [nao verificado], conforme a restrição de acesso ao banc
 
 Conferência pontual concluída (`app/r.md:16`). Suíte, mutantes e certificação [nao verificado]. Regeneração dos diagramas a cargo do Code (`app/r.md:18`).
 
-## 18/12 03:46 · sessao 28c3b97357f5 · O317 · construtor · origem=Code
-
-**O317 b9 entregue** em [app/r.md](/home/ronald/wt-codex-o317-033955/app/r.md:1).
-
-- Fallback eliminado e ausência de `agora` recusada antes do plantio. `app/r.md:5`
-- Chamadores adicionais encontrados e ajustados com instantes fixos. `app/r.md:29`
-- RED executado antes da cura. **52 testes passaram**, e os quatro mutantes provocaram falhas. `app/r.md:39`
-
-Os quatro mutantes estão descritos com diffs aplicáveis. `app/r.md:53`
-
-A certificação pelo Code e pelo opus, a suíte integral e os efeitos em produção permanecem [nao verificado]. [nao verificado]
-
-_4087 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4088 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
