@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 17/12/2026 21:53:53.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (36.8 MB). Acoes na janela: **924**.
+**Medido em 17/12/2026 21:57:09.** Transcript: `b91e6d91-cd20-4fde-9d97-18323e3a68dc.jsonl` (36.8 MB). Acoes na janela: **925**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 21:57:05 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 21:52:00 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 21:51:56 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "REGUA-DO-PERIODO" app/docs/RELATO.md \| tail -4 \| cut -c1-300; grep -n "MOTOR-LE-O-TURNO recorte_t3\\|O317 recorte_b4" app/docs/RELATO.md \| tail -3 \| cut -c1-200` |
 | 21:51:52 | Bash |  | `cd /home/ronald/saas-hasner; for f in MOTOR-LE-O-TURNO/recorte_t3 PILHA-DA-BATIDA-RECALCULO-INLINE/decomp_c1_sombra REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE/mede_b_sombra O317/recorte_b4 SELOS-DE-HOST-VERMELHOS-NO-MAIN/mede_b3_selo; do echo "== $f: $(cat logs/$f/r.rc 2>/dev/null \|\| echo SEM_RC) \| vivo=$(pgrep -fc "logs/$f/lanca.sh")"; done; for f in MOTOR-LE-O-TURNO/volta_t3 MOTOR-LE-O-TURNO/inte ...` |
