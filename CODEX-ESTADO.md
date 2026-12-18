@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:44** · publicado em **18/12/2026 19:44** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:44** · publicado em **18/12/2026 19:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:44 · sessao 7c5dee27a0e8 · ORFAS-VOLTOU · construtor · origem=Code
+
+**Achado 1.** Acrescentei o [teste do reate histórico real](./chamados/tests/test_emissao_reata_orfa.py:310), preservando os testes existentes.
+
+O mutante x_2 remove a releitura em `app/chamados/services/disputa_emissao.py:499-500`. A falha esperada é `materializada_apos_reate=False` na comparação com a pergunta materializada no banco.
+
+O caminho completo e a justificativa do RED estão em [r.md](./r.md:1).
+
+Sintaxe conferida por AST. Controle e RED pendentes de certificação pelo Code [nao verificado].
 
 ## 18/12 19:44 · sessao e5de2180c68a · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
 
@@ -2201,19 +2211,4 @@ Fatia 3 tem efeito mensurável em memória no laço de `MotorTurnoPartido.calcul
 
 A porta atual `periodos_do_dia` não representa os blocos do Partido. A main usa expressamente o juiz geométrico para essa família. (`app/ponto/motor_calculo_v2.py:607-618,3233-3279`)
 
-## 18/12 19:01 · sessao 4f872e0508a0 · - · - · origem=Ronald (tmux)
-
-**Fatia 4 — bloqueada para medida de efeito financeiro independente.**
-
-- A geometria já usa `_borda_posicional`, `_fim_fechado` e `intervalos_do_turno`. O crédito exclui pares já pagos e exige uma cauda comprovada. `app/ponto/motor_calculo_v2.py:2801-2838`.
-- O motor transporta trabalhado, minutos fora da janela e base HE. O juiz atual não fornece uma resposta financeira equivalente que possa substituir essa reapuração. `app/ponto/motor_calculo_v2.py:2838-2858`, `app/ponto/juiz_batida.py:225-241,431-441`.
-- Transportar o carimbo `intra_descontada` documentaria desconto já efetuado. Transportar `minutos_intrajornada_indenizada` mudaria dinheiro, mas falta determinar a exigibilidade e a distribuição do déficit no dia ainda aberto. `app/ponto/motor_calculo_v2.py:257-261,384-392`, `app/ponto/services/dia_pago.py:200-210`, `app/docs/LEIS.md:80,154`.
-- O noturno do crédito pertence à obra NOTURNO-NAO-APURADO. `app/docs/PROMPTS.md:2838`, `app/docs/BACKLOG.md:2129`.
-
-Para o censo, instrumentar as linhas 2822 (cauda candidata), 2824 (pausa interna ao par pago), 2830 (outro par candidato), 2836 (guarda), 2838 (valoração), 2844 (admissão) e 2847 (crédito efetivo).
-
-**Pergunta de lei 1.** Quando a jornada continua aberta, em que condições o déficit da pausa comprovada no par creditado gera indenização, e como evitar repetir o déficit já atribuído a outro período do dia? `app/docs/LEIS.md:80,154,158`, `app/ponto/motor_calculo_v2.py:2787-2794,2847-2858`.
-
-Execução e resultado financeiro na sombra [nao verificado].
-
-_4479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4480 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
