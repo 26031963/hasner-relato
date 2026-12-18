@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 21:25** · publicado em **17/12/2026 21:25** (UTC-3)
+> Ultima resposta processada: **17/12/2026 21:26** · publicado em **17/12/2026 21:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 21:26 · sessao 55c815bd5fb8 · BO-[nome]-DESTRAVA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir Ruff e REDs da obra | onde: app/folha/tests/test_os6_fio_unico_sem_banco.py:491
+
+### Causa e cura
+
+- **B023:** as duas lambdas capturavam a variável `vinculo` do laço. Ambas agora vinculam seu valor no parâmetro default. `app/folha/tests/test_os6_fio_unico_sem_banco.py:491` e `:510`.
+- **NameError:** o e3 executava funções extraídas por AST em um namespace próprio, cuja lista de dependências estava incompleta. Incluí `_avisos_cadastrais`, preservando as asserções sobre ações, publicações e links. `app/chamados/tests/e4_apoio.py:14` e `app/chamados/tests/test_e3_degrau_dono_e_porta.py:964–976`.
+
+### Diff aplicado [nao verificado]
+
+```diff
+--- a/app/chamados/tests/test_e3_degrau_dono_e_porta.py
++++ b/app/chamados/tests/test_e3_degrau_dono_e_porta.py
+@@ -964,3 +964,3 @@
+-        for nome in ('_fio_cru', '_tipo_cru', '_saldo_cru'):
++        for nome in ('_fio_cru', '_tipo_cru', '_saldo_cru', '_avisos_cadastrais'):
+             funcao('folha/retrato_folha.py', nome, env)
+         with patch.dict(sys.modules, {
+--- a/app/folha/tests/test_os6_fio_unico_sem_banco.py
++++ b/app/folha/tests/test_os6_fio_unico_sem_banco.py
+@@ -491,1 +491,1 @@
+-                                                 vinculos_dos_dias=lambda pares: dict.fromkeys(pares, vinculo)),
++                                                 vinculos_dos_dias=lambda pares, vinculo=vinculo: dict.fromkeys(pares, vinculo)),
+@@ -510,1 +510,1 @@
+-                    carga.vinculo = lambda *a: vinculo
++                    carga.vinculo = lambda *a, vinculo=vinculo: vinculo
+```
+
+### Testes executados [nao verificado]
+
+Todos os comandos Python foram executados com `PYTHONDONTWRITEBYTECODE=1`.
+
+```bash
+python3 -m unittest -v chamados.tests.test_e3_degrau_dono_e_porta.PersistenciaDasPortasLU2.test_retrato_grava_as_acoes_da_folha_e_reabre_suas_telas
+```
+
+- Base: **RED**, `NameError` reproduzido.
+- Cura: **1 teste, OK**. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:944`.
+
+```bash
+python3 -m unittest folha.tests.test_os6_fio_unico_sem_banco folha.tests.test_os6_botao_do_dia
+```
+
+- **28 testes, OK**. `app/folha/tests/test_os6_fio_unico_sem_banco.py:455`, `app/folha/tests/test_os6_botao_do_dia.py:113`.
+
+```bash
+python3 -m unittest chamados.tests.test_e3_degrau_dono_e_porta
+```
+
+- 76 testes, um erro de importação por ausência de `django.db`. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:283`.
+
+```bash
+RUFF_NO_CACHE=1 python3 -m unittest -v \
+  core.tests.test_contract_esmeril.ContratoEsmerilTest.test_ruff_zero \
+  folha.tests.test_bo_deise_destrava \
+  folha.tests.test_retrato_porta_pelo_motivo
+
+ruff check . --output-format concise --no-cache
+```
+
+- Importações de Django indisponíveis e executável Ruff ausente, rc 127. Resultado desses testes após a cura **[nao verificado]**. [nao verificado]
+
+### Mutante 1 — remover a vinculação de `vinculo`
+
+```diff
+--- a/app/folha/tests/test_os6_fio_unico_sem_banco.py
++++ b/app/folha/tests/test_os6_fio_unico_sem_banco.py
+@@ -491,1 +491,1 @@
+-                                                 vinculos_dos_dias=lambda pares, vinculo=vinculo: dict.fromkeys(pares, vinculo)),
++                                                 vinculos_dos_dias=lambda pares: dict.fromkeys(pares, vinculo)),
+@@ -510,1 +510,1 @@
+-                    carga.vinculo = lambda *a, vinculo=vinculo: vinculo
++                    carga.vinculo = lambda *a: vinculo
+```
+
+Teste que deve derrubá-lo — `ContratoEsmerilTest.test_ruff_zero`, por B023. `app/core/tests/test_contract_esmeril.py:22–24`. Execução local do mutante **[nao verificado]**.
+
+### Mutante 2 — retirar a dependência do namespace e3
+
+```diff
+--- a/app/chamados/tests/test_e3_degrau_dono_e_porta.py
++++ b/app/chamados/tests/test_e3_degrau_dono_e_porta.py
+@@ -964,1 +964,1 @@
+-        for nome in ('_fio_cru', '_tipo_cru', '_saldo_cru', '_avisos_cadastrais'):
++        for nome in ('_fio_cru', '_tipo_cru', '_saldo_cru'):
+```
+
+Teste que o derruba — `PersistenciaDasPortasLU2.test_retrato_grava_as_acoes_da_folha_e_reabre_suas_telas`. RED reproduzido na base por `NameError` em `app/folha/retrato_folha.py:1258`, seguido de verde após a cura.
+
+A entrega consiste nas três linhas do diff acima. Certificação pendente do Code.
 
 ## 17/12 21:25 · sessao 944786520fc3 · DESLIGADO-PORTA-DO-CHAMADO · construtor · origem=Code
 
@@ -2895,29 +2987,4 @@ Fundamentos dos REDs: `app/ponto/services/fechamento.py:2184–2197,2243–2263`
 
 Nenhum arquivo alterado. Execução dos REDs, confirmação do hash Git e atribuição causal individual em produção [nao verificado].
 
-## 17/12 20:16 · sessao a2af7bba0d93 · - · - · origem=Ronald (tmux)
-
-**Lei viva e admissão**
-
-- MENOS-E-MAIS exige cura na origem sem mecanismo novo. A ENTRADA-DE-OBRA exige aferir alcance em colaboradores e dias. `CLAUDE.md:175–179,233–238`.
-- O RELATO já declarou que a latência passou no piso de entrada: 7.197 respostas 200, 1.627 acima de 5 s, p95 de 20,9 s, máximo de 71 s. `app/docs/RELATO.md:8290`.
-- O corte posterior exige estratificação causal, com falsos positivos e negativos zerados na competência e conferência na anterior. A associação entre bloqueios e colaboradores, dias ou POSTs está [nao verificado]. `app/docs/CORTES.md:710`.
-- FOLHA-ONLINE e PAR foram encerradas sem pouso. As obras atuais O317 e RECALCULO-APAGA-APROVACAO cruzam o adaptador e escritor mensal. `app/docs/BACKLOG.md:1808,2617,3339,3345`.
-
-**Candidata mínima**
-
-Avaliar aquisição compartilhada da mesma linha Empresa nas lavras individualizadas de cartório e mensal serializado, conservando a exclusividade dos outros atos, especialmente TXT e REGEN. `app/ponto/services/cartorio.py:1055–1093`, `app/ponto/services/fechamento.py:2243–2263`, `app/folha/views.py:135`, `app/folha/management/commands/regerar_txt_dominio.py:67`.
-
-A porta já usa `no_key=True`. A alternativa seria `FOR SHARE`, cuja compatibilidade efetiva precisa de prova [nao verificado]. A REGEN exige exclusão das demais lavras para o hash de frota. `app/folha/export.py:599–618`, `app/ponto/portas/regen_exportada.py:147–170`.
-
-Preservar ordem Empresa → Colaborador, conferência de sentinela, exclusividade entre lavras do mesmo dono, reentrada e ausência de promoção silenciosa do modo compartilhado. `app/folha/export.py:582–665`, `app/chamados/models.py:5273–5284`. Escritas cadastrais também concorrem pela Empresa. `app/colaboradores/services/estrutura.py:18–28`.
-
-A alternativa de outbox empregaria o consumidor existente, porém a cobertura durável da batida sem célula e o prazo de atualização estão [nao verificado]. O cartório continuaria sujeito à fila. `app/ponto/portas/celula.py:1488–1514,1526–1547`, `app/chamados/reconciliador.py:1591`, `app/escala/models.py:2000–2009`.
-
-**Limite da medida**
-
-Nas vinte janelas houve 878,8 s de posse estimada e 247,2 s de espera estimada, com espera em onze janelas. `x_5_resumo_17_janelas.txt:1–20` (anexo). A sonda inclui transações com `RowShareLock` concedido na **relação**, considera qualquer lock pendente e registra somente a primeira aparição de cada modo/tabela. Função executada, PK da linha, duração exata da posse, DML efetivo e atribuição ao POST estão [nao verificado]. `x_6_janela.py:9–29` (anexo).
-
-O dossiê deve fechar censo, matriz RED, escopo, concorrência, mutantes e perguntas de lei antes da construção. `.claude/skills/fila-e-dossie/SKILL.md:32–34`, `CLAUDE.md:173–174`. O padrão aplicável à alternativa inline é Single Writer Principle, mantendo o juiz, a porta e o escritor únicos. `app/docs/GLOSSARIO.md:12`, `app/docs/LEIS.md:146`.
-
-_3979 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3980 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
