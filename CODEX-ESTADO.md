@@ -1,7 +1,246 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:41** · publicado em **18/12/2026 19:41** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:43** · publicado em **18/12/2026 19:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:43 · sessao a52eed4773e4 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o brief e o rito dos selos fechados | onde: CLAUDE.md:297-305
+
+**A. Conferência**
+
+- A condição do aval complementar procede. `estado` percorre todo o `runs` e exibe os últimos oito terminados. `x_4_servidor.sh:34-40`.
+- O brief exagera o custo da fila. Entradas enfileiradas não executam `cat`, e a busca da vez pode terminar antecipadamente. `x_4_servidor.sh:37-38`, `x_5_roda.sh:13-22`.
+- Conferem o limite individual de oito, as duas vagas atuais e a estimativa dividida por dois. `x_4_servidor.sh:15-23`, `x_5_roda.sh:25-35`, `bin/suite.sh:201-204,514-547`.
+- Quatro cópias, tamanhos de 2632/3461 bytes, identidade por diff, ausência de credenciais, 5566 entradas, 1,7 GB e todas as medições das pistas são [nao verificado]. Isso não altera a decisão técnica.
+- `RELATO:3` contém aviso de disco na cópia disponível. O registro das 19:07 está [nao verificado].
+
+**B. Escopo**
+
+- A divisão das entregas em x_2 respeita os dois avais. O item dos painéis continua obrigatório para fechar a obra. `x_2_texto_da_sessao.md:2-5`, `x_7_os_dois_avais.txt:1-2`.
+- FIFO estrita, retenção de 200 terminados e reserva atômica cabem como decisões técnicas. A fila atual já expressa intenção de ordem de chegada, embora tenha brechas. `x_5_roda.sh:10-23`, `.claude/skills/paradas-e-avais/SKILL.md:40-47`.
+- A estimativa deve considerar peso oito quando o cliente omite `--parallel`. O default local é quatro. `bin/suite.sh:191,665`, `x_4_servidor.sh:15`.
+
+**C. Lei viva**
+
+- **Bloqueio:** x_3 manda o opus aplicar a alteração do selo fechado. A cláusula vigente atribui essa construção ao Codex após o pouso do wrapper e disjuntor. `CLAUDE.md:297-305`, `bin/codex_pergunta.sh:293-303`.
+- O censo perdeu outros selos que simulam o ping antigo, inclusive outro fechado. `bin/tests/test_suite_pista_c16.sh:89`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_acorda.sh:60,386`.
+- O corte consta em `app/docs/LEIS.md:557`. Seu registro correspondente no CORTES está [nao verificado].
+
+**D. Pronto**
+
+- Selo adversarial deve provar capacidade, FIFO, cancelamento, morte do executor, arquivo histórico e compatibilidade da rota. Deve cobrir também dois pedidos do mesmo SHA no mesmo segundo, pois atualmente compartilham o ID. `x_3_brief.md:29-39`, `x_4_servidor.sh:24-26`.
+- Conferir a versão instalada nas duas pistas, testar timeout independente dos painéis e registrar as quatro medidas por pista, duas horas antes e duas depois. `x_7_os_dois_avais.txt:1`, `x_3_brief.md:23-26`. Resultados [nao verificado].
+
+perguntas de lei: 0
+
+## 18/12 19:43 · sessao 82bf65446916 · O317 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir o impacto causal na sombra pelas portas reais | onde: app/ponto/services/fechamento.py:2261
+
+## 1. ALCANCE
+
+**O risco apontado em x_1 é procedente pela leitura do código.** Uma alteração financeira da CCT pode confirmar entre a leitura dos insumos pela REGEN e a conferência do callback, mantendo iguais os dois insumos conferidos. `app/core/views_config.py:300-324`, `app/ponto/services/fechamento.py:636-645,963-993,2261-2264`.
+
+A ocorrência em produção, sua frequência e o impacto financeiro resultante estão [nao verificado].
+
+### 1.1. Caminho da supressão
+
+1. `materializar_passivo_validado` chama `reparar`, que abre um atomic por par colaborador/competência. `app/chamados/management/commands/materializar_passivo_validado.py:104-114`, `app/chamados/services/passivo_validado.py:431-449`.
+2. Para competência exportada, `_trabalhar_o_par` instala o mapa compartilhado de lavras nas instâncias dos colaboradores, planta as batidas e chama `regenerar_em_exportada`. `app/chamados/services/passivo_validado.py:534-550`.
+3. A batida criada agenda o mensal em `on_commit`, levando a referência desse mapa. `app/ponto/registro_batida.py:222-229,255-277`, `app/ponto/services/fechamento.py:2282-2287`.
+4. A REGEN recalcula o mensal e retrata a diária. Publica a chave somente quando houve lavra completa e os três campos da grade estão preenchidos. `app/ponto/portas/regen_exportada.py:284-306`.
+5. Após o commit, o callback adquire Empresa e Colaborador, relê o cadastro, deriva a competência e confere a lavra. Se conferir, pula o recálculo. `app/ponto/services/fechamento.py:2242-2267,2314-2334`.
+
+A chave contém exatamente estes fatos:
+
+| Componente | Conteúdo | Fonte |
+|---|---|---|
+| Identidade | Empresa, colaborador, mês, ano | `app/ponto/services/fechamento.py:1566` |
+| Janela | Datas inicial e final | `app/ponto/services/fechamento.py:640-642,1567` |
+| Feriados | Lista ordenada de data, abrangência, UF e município, incluindo um dia de margem em cada ponta | `app/ponto/services/fechamento.py:627-645`, `app/ponto/janelas.py:9` |
+
+A mesma REGEN baixa os pedidos duráveis que nasceram no seu próprio atomic e correspondem à chave lavrada. Pedidos independentes permanecem sujeitos ao consumidor financeiro. `app/ponto/portas/celula.py:1525-1545`, `app/chamados/reconciliador.py:1644-1659`.
+
+### 1.2. Fronteira das travas
+
+Há duas oportunidades distintas de interposição.
+
+- **A — Durante o atomic da REGEN.** O plantio trava Colaborador, Disputa, Chamado e Pergunta. A trava do colaborador é `FOR NO KEY UPDATE`. A REGEN das células adquire também Empresa quando há cobrança viva no recorte. `app/chamados/services/materializacao.py:2367-2376`, `app/chamados/models.py:3239-3306`, `app/ponto/portas/celula.py:267-282`.
+- **B — Depois do commit e antes da conferência.** As travas do ato já foram liberadas e o callback precisa adquiri-las novamente. Uma transação concorrente pode vencer essa aquisição. `app/chamados/models.py:3249`, `app/ponto/services/fechamento.py:2282-2287,2314-2334`.
+
+A aquisição de Empresa durante a REGEN depende do caminho percorrido. O mensal possui aquisição explícita dessa trava no ramo da competência guardada. O callback serializado sempre adquire Empresa e Colaborador. `app/ponto/portas/celula.py:267-282`, `app/ponto/services/fechamento.py:1106-1138,2314-2334`.
+
+### 1.3. Censo dos fatos e escritores
+
+| Fato financeiro | Escritor e porta de produção | Possibilidade de interposição |
+|---|---|---|
+| CCT, cláusulas e vigência | Administração, `form_sindicato`, grava `Sindicato` e trilha. `app/core/views_config.py:260-347` | A e B. A escrita ocorre em linha própria, sem aquisição das travas do plantio. |
+| Aplicação de CCT por empresa/praça | Administração, `form_aplicacao` → serviço de cadastro, ativação e desativação. `app/core/views_config.py:390-433`, `app/core/services/aplicacao_convencao.py:100-159` | A e B. O atomic trava a aplicação, permitindo concorrência com a lavra do colaborador. |
+| Regime CLT/CCT e corte | Administração, `form_empresa` → `atualizar_empresa`. `app/colaboradores/views.py:540-579`, `app/colaboradores/services/estrutura.py:18-22` | A quando Empresa estiver livre. B mesmo quando a REGEN a tiver travado. O corte está coberto pela chave. O regime pode passar. |
+| Janela de HE da empresa | Django admin e comando `aplicar_janela_he_total`. `app/colaboradores/admin.py:7-20`, `app/ponto/management/commands/aplicar_janela_he_total.py:115-146` | A condicional à trava da Empresa e B. |
+| Template de escala | Wizard → `cadastro_tipo`, com propagação de células. Admin de escala usa a porta de futuras. `app/escala/views_wizard.py:108`, `app/escala/services/cadastro_tipo.py:309-383`, `app/escala/admin.py:27-28` | A depende das células e cobranças alcançadas. B possível. |
+| Vínculo, vigência, tipo, posto e trabalho em feriado | Tela de vínculo → `executar_vinculo` e portas de alteração do vínculo. `app/colaboradores/views.py:428-478`, `app/colaboradores/services/vinculo.py:198-204,355-374,896-952` | A pode ocorrer nas escritas de vínculo sem trava comum, condicionado à propagação. B possível. |
+| Cadastro do colaborador, admissão, desligamento e isenção | Tela de cadastro e isenção → serviços de `colaborador`. `app/colaboradores/views.py:183-184,1431-1463`, `app/colaboradores/services/colaborador.py:72-91,126-161` | B pelas portas que travam Colaborador. Mudança de empresa também altera a identidade da chave. |
+| Praça e município do posto | `form_posto` → `atualizar_posto`, em atomic. `app/colaboradores/views.py:899-929`, `app/colaboradores/services/estrutura.py:53-79` | A possível quando a propagação não exige trava comum. B possível. |
+| Ausência individual, inclusive abono e crédito parcial | Portas de lançamento, edição, aprovação e cancelamento. `app/ponto/views.py:2566-2616,2836-2841,2909-3016` | B. O serviço comum trava Empresa, Colaborador e a linha da ausência. `app/ponto/services/ausencia.py:75-102,437-448`. |
+| Férias espelhadas em ausência | Agendamento, cancelamento e remarcação. `app/ferias/services.py:273-318,636-675`, `app/ponto/services/ausencia.py:1524-1591` | B possível. O espelho de férias tem exceção na aquisição das travas dos donos. A depende das travas tomadas pelas etapas seguintes. |
+| Justificativa aprovada | DP individual e lote, `aprovar_justificativa_dp`. `app/ponto/views.py:1870-1915,1999-2004`, `app/ponto/services/justificativa.py:117-174,232-245` | B, pois adquire a trava do colaborador. |
+| Catálogo de ausência, efeito, parcialidade e duração | `salvar_tipo_ausencia` → `gravar_tipo_ausencia`. `app/ponto/views_tipos_ausencia.py:57-98`, `app/ponto/services/ausencia.py:1946-1960` | A e B. Grava cadastro global em linha própria. |
+| Decisão de HE | Gestão de HE → `decidir_he` e revogação. `app/ponto/views.py:506-527`, `app/ponto/portas/he.py:151-250,460-550` | B, pois a porta trava o colaborador. |
+| Folga e edição de célula | Plano de Folgas e portas da célula. `app/escala/views_plano_folgas.py:115-175,181-252`, `app/ponto/portas/celula.py:726-737` | B no Plano, que trava Empresa e Colaborador. Outros caminhos dependem das travas da edição. |
+| Batida independente | API de batida → `registrar_batida`. `app/api/views.py:393-395,661-675`, `app/ponto/registro_batida.py:171-230` | A possível no INSERT em autocommit. B possível. A batida independente agenda seu próprio mensal. |
+
+O uso observado dessas portas durante uma REGEN em produção está [nao verificado].
+
+### 1.4. O que o mensal efetivamente lê
+
+A apuração carrega batidas, células, vínculos, justificativas aprovadas, ausências que intersectam a janela, efeitos do catálogo, créditos parciais e a régua do motor de cada fatia. `app/ponto/services/fechamento.py:839-939,963-993,1260-1268`.
+
+Há quatro distinções importantes:
+
+- **CCT.** A régua depende de `Empresa.regime_trabalhista`, aplicação ativa, praça do vínculo do dia e vigência da convenção. A fábrica injeta os parâmetros efetivos de excedente, prorrogação noturna, hora reduzida e dobra de feriado. `app/core/regua_cct.py:230-274,298-381,428-489`.
+- **Hora noturna.** A janela 22h–5h e o fator 60/52,5 são constantes. A prorrogação e o afastamento da hora reduzida são fatos efetivamente consumidos. O percentual cadastrado de adicional noturno integra a lista de campos sem leitor financeiro no motor. `app/ponto/motor_calculo_v2.py:44-46,1110-1112`, `app/core/regua_cct.py:73-88,460-479`.
+- **Parâmetro global.** `ParametroSistema.regua_cct_ativa` é lido pela fábrica. A tela antiga de parâmetros recusa POST. Uma porta vigente de escrita desse switch está [nao verificado]. `app/core/regua_cct.py:428-455`, `app/core/views_config.py:442-501`.
+- **Feriado local.** A lista global pode continuar idêntica e o feriado aplicável mudar pela alteração do município do posto do vínculo. O cálculo resolve esse alcance por dia. `app/core/feriados.py:124-167`, `app/ponto/services/fechamento.py:627-645,884-885`.
+
+O relógio também alimenta a apuração de furo encerrado e turnos abertos. A assinatura atual não o considera. O efeito de cruzar esse limite durante o ato está [nao verificado]. `app/ponto/services/fechamento.py:488-501,850,1143,1273-1277`.
+
+## 2. CONSEQUÊNCIA
+
+### 2.1. Recálculo próprio por fato
+
+| Fato que pode passar | Entrega financeira posterior |
+|---|---|
+| CCT e aplicação de convenção | As portas gravam cadastro e trilha, sem agendamento financeiro próprio. O gravado pode permanecer velho até um evento independente ou recálculo manual. `app/core/views_config.py:323-346`, `app/core/services/aplicacao_convencao.py:100-159` |
+| Regime de empresa, corte e janela de HE | A edição normal salva a empresa. O comando específico de janela HE chama o recálculo da competência indicada. Para a edição normal, prazo de correção [nao verificado]. `app/colaboradores/services/estrutura.py:18-22`, `app/ponto/management/commands/aplicar_janela_he_total.py:115-146` |
+| Template da escala | A propagação em frota invalida a projeção das competências tocadas. A invalidação escreve `derivado_em=NULL`, deixando os valores financeiros gravados. `app/escala/services/cadastro_tipo.py:334-373`, `app/ponto/portas/celula.py:118-132`, `app/ponto/services/fechamento.py:2028-2073` |
+| Vínculo | A regeneração normal agenda o mensal dos dias tocados, diretamente após commit ou por pedido durável. A competência exportada possui veto próprio na REGEN ordinária. `app/ponto/portas/celula.py:151-158,410-421,567-581,611-626` |
+| Município do posto | Regera o dia de hoje e futuras existentes. Os dias tocados podem provocar seu recálculo próprio. A troca somente de praça não aciona esse evento. `app/colaboradores/services/estrutura.py:53-79`, `app/colaboradores/services/vinculo.py:962-999`, `app/ponto/portas/celula.py:609-626` |
+| Cadastro pessoal e isenção | O escritor grava cadastro. O evento de isenção silencia chamados. Recálculo financeiro obrigatório dessas alterações [nao verificado]. `app/colaboradores/services/colaborador.py:126-161`, `app/chamados/signals.py:302-313` |
+| Ausência, férias e justificativa | Invalidam a projeção. A relavra da célula pode agendar o mensal quando os campos financeiros mudam. Uma nova batida materializada também entrega evento próprio. `app/ponto/services/ausencia.py:192-233,1285,1524-1591`, `app/ponto/services/justificativa.py:218-245`, `app/ponto/portas/celula.py:1563-1577` |
+| Catálogo de ausência | A escrita invalida o cache do processo. O cache tem TTL de 60 segundos. A expiração muda a leitura futura, enquanto o mensal gravado pode permanecer velho. `app/ponto/models.py:1281-1284`, `app/ponto/catalogo/ausencias.py:241-281` |
+| Decisão HE | Agenda mensal próprio em `on_commit`. A revogação possui recálculo no atomic do ato. `app/ponto/portas/he.py:249-251,547-550` |
+| Folga corrigida pelo Plano | A própria porta conclui o recálculo, com tratamento da competência guardada e Pauta DP. `app/escala/views_plano_folgas.py:175,252`, `app/escala/folgas.py:794-856` |
+| Batida independente | Agenda callback próprio, sem compartilhar a prova da REGEN de outro ato. `app/ponto/registro_batida.py:267-277` |
+
+O prazo dos callbacks é o próprio pós-commit. O consumidor durável está declarado para execução a cada minuto. O tempo real de espera, execução e recuperação de falhas está [nao verificado]. `app/ponto/services/fechamento.py:2282-2288`, `app/config/crons.py:429`, `app/chamados/reconciliador.py:1644-1659`.
+
+O recálculo integral da folha possui porta manual e comando. O pré-fechamento diário produz pauta de bloqueios, e o contador de projeções vencidas detecta invalidações. Nenhum deles garante uma relavra periódica de todo mensal desatualizado. `app/config/crons.py:1239-1269`, `app/folha/management/commands/pre_fechamento.py:3-14`.
+
+### 2.2. Consequência concreta da CCT
+
+O R13 do HEAD especifica o seguinte cenário:
+
+- Antes da alteração, 10,29 horas noturnas.
+- Depois da edição real da CCT, o motor já lê a regra nova e o mensal continua com 10,29 horas.
+- O consumidor do pedido já baixado entrega somente a etapa da célula.
+- Um novo pedido independente leva o mensal a 8 horas.
+
+Fonte: `app/chamados/tests/test_o317_b1_lavra_unica.py:669-712`.
+
+São aproximadamente **137 minutos de diferença na fixture**. O teste edita a CCT após o commit que executou a lavra única. A interposição precisa entre lavra e callback ainda carece de RED próprio. `app/chamados/tests/test_o317_b1_lavra_unica.py:651-690`.
+
+Por construção, essa mesma edição interposta antes do callback satisfaz a conferência de janela e feriados. A consequência dedutível é o mensal permanecer com a régua anterior. `app/core/views_config.py:323-324`, `app/ponto/services/fechamento.py:636-645,2261-2264`.
+
+**O erro pode ficar em silêncio financeiro.** A supressão executa `continue` antes da lavra e da sua geração de pauta. A edição da CCT registra trilha cadastral. `app/ponto/services/fechamento.py:2259-2279`, `app/core/views_config.py:323-324`.
+
+### 2.3. Aberta e exportada
+
+| Estado | Consequência |
+|---|---|
+| Aberta | O mapa da fatia 1/2 não é instalado nesse fluxo. Pode existir defasagem comum por alteração de cadastro sem recálculo próprio. `app/chamados/services/passivo_validado.py:534-545`, `app/ponto/services/fechamento.py:2028-2048` |
+| Exportada fora da guarda | A corrida estudada alcança esta classe. Uma relavra posterior pode corrigir o gravado e publicar Pauta DP se houver diferença. `app/ponto/services/fechamento.py:613-625,1186-1199,1559-1561` |
+| Exportada guardada | A guarda vigente no código é 09/2026, nas empresas que exportaram. Sem lavra efetiva, a REGEN não publica a prova que permite a supressão. `app/ponto/services/fechamento.py:39-54,855-856,1932-1944`, `app/ponto/portas/regen_exportada.py:300-306` |
+
+Há uma rede adicional no ato do TXT. A porta deriva as rubricas pela apuração em memória e usa o gravado para a informação de turnos abertos do carimbo. Assim, mensal desatualizado, TXT incorreto e pagamento incorreto exigem medidas distintas. A ocorrência destas duas últimas consequências está [nao verificado]. `app/folha/views.py:176-188,234-238`.
+
+## 3. FREQUÊNCIA
+
+**A trilha disponível é insuficiente para contar historicamente essa corrida.**
+
+| Modelo | Campo disponível | Limite da prova |
+|---|---|---|
+| `LogAuditoria` da REGEN | `acao='regen_em_exportada'`, `objeto_id` do colaborador, `criado_em`, competência na descrição, hashes, campos, régua e vínculos nos JSONs | Registra o ato após a lavra, dentro do atomic. Falta o instante da leitura de cada insumo, do commit e da conferência. `app/ponto/portas/regen_exportada.py:271-328`, `app/core/models.py:285-316` |
+| `LogAuditoria` de CCT e aplicação | Valores anteriores/posteriores e `criado_em` | Permite localizar alterações auditadas. O timestamp é o da criação da trilha. A auditoria é best-effort. `app/core/views_config.py:235-257,323-343`, `app/core/services/aplicacao_convencao.py:84-97,100-156`, `app/core/observ.py:128-153` |
+| Empresa | Cadastro atual | A porta normal salva a instância sem trilha própria dos campos anteriores. `app/colaboradores/services/estrutura.py:18-22` |
+| `EventoCelula` | `criado_em`, `recalculado_em`, `processado_em`, `pedido_recalculo`, colaborador e data | Há representante por competência. A baixa da REGEN usa o relógio da borda do ato. Eventos processados são eliminados após sete dias. `app/escala/models.py:2018-2035`, `app/ponto/portas/celula.py:1525-1545`, `app/chamados/reconciliador.py:1434,1631` |
+| `DiaPago` | `versao_motor`, `versao_dna`, `lavrado_em` | Foto substituída pela lavra seguinte. A trilha da REGEN guarda distribuição de réguas e máximo de `lavrado_em`. `app/ponto/models.py:378-385`, `app/ponto/services/dia_pago.py:394-395`, `app/folha/porta_export.py:286-293` |
+| `CelulaDia` e trilha de regeneração de vínculo | `regenerada_em`, `editada_em`, intervalo solicitado | O intervalo descreve dias do cadastro que o ato alcançou. Falta a janela temporal do callback financeiro. `app/escala/models.py:1876-1890`, `app/escala/services/regeneracao.py:37-127` |
+
+A decisão de suprimir o callback não gera registro individual. Portanto, uma junção de logs por proximidade de horário contaria candidatos, com falsos positivos e falsos negativos desconhecidos. `app/ponto/services/fechamento.py:2261-2264`.
+
+### Medida na sombra
+
+A medida responderia ao efeito causal e ao universo potencialmente atingido mediante:
+
+1. Reprodução da REGEN pela porta real, com relógio controlado e interposição de um commit pela porta real de cada alteração identificada. O helper de R10/R11 já oferece referência para interpor alterações antes do callback. `app/chamados/tests/test_o317_b1_lavra_unica.py:473-508`.
+2. Comparação do gravado após a supressão com a apuração devida pela função real `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True)`. Para as diárias, comparação das fotografias da lavra real em base descartável. `app/ponto/services/fechamento.py:649-679`.
+3. Resultado por competência, causa, colaboradores distintos, dias e minutos por rubrica. Validação do filtro causal no universo inteiro e na competência anterior. `app/docs/CORTES.md:717,724`.
+
+Para responder à **frequência histórica real**, ainda faltam os instantes correlacionados da leitura do fato, do commit da alteração e da conferência da mesma REGEN. Esses dados permanecem [nao verificado]. [nao verificado]
+
+Por essa razão, não cabe fornecer uma sonda Python que apresente contagens causais históricas.
+
+## 4. ENTRADA-DE-OBRA — PARADA 3
+
+### Já faz?
+
+**Parcialmente.** A conferência existente cobre alteração da janela e do calendário global. Existe uma lacuna demonstrável na conferência da régua financeira da CCT. `app/ponto/services/fechamento.py:627-645`, `app/chamados/tests/test_o317_b1_lavra_unica.py:509-558,669-712`.
+
+### Quanto afeta?
+
+| Competência | Pares da sonda fornecida | Colabs diferentes entre duas lavras consecutivas | Colabs afetados pela corrida |
+|---|---:|---:|---|
+| 10/2026 | 697 | 0 | [nao verificado] |
+| 11/2026 | 653 | 0 | [nao verificado] |
+| 12/2026 | 602 | 0 | [nao verificado] |
+
+Fonte dos pares: anexo `x_1_decide_f2.md`, seção 1, citando `x_1_medida.txt:4-7`.
+
+A sonda mede estabilidade consecutiva. Seus 1.952 pares não estabelecem o impacto da alteração concorrente.
+
+### Cabe na origem?
+
+**Sim, caso a medida autorize a cura.** O menor sítio é o contrato existente entre a publicação de `lavras_completas` e `_insumos_da_lavra_conferem`. `app/ponto/services/fechamento.py:636-645,1563-1568`.
+
+Para CCT, o escritor já produz a impressão dos quatro parâmetros efetivos por fatia e por dia. A conferência pode aproveitar essa representação e a mesma resolução de vínculo, fatia e motor, incluindo a fatia órfã. `app/core/regua_cct.py:396-425`, `app/ponto/services/fechamento.py:327-348,1000-1003,1055-1067`.
+
+O RED mínimo é combinar a fixture noturna de R13 com a interposição de R10/R11:
+
+- Executar `materializar_passivo_validado` pela porta real.
+- Após a leitura da régua pela REGEN, confirmar o POST de `editar_sindicato` antes da conferê
+
+[truncado em 20000 de 21348 caracteres]
+
+## 18/12 19:42 · sessao 5786c2880856 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o brief e reconferir | onde: bin/tests/test_suite_pista_c16.sh:89
+
+**A. Conferência**
+
+- Confirmados o limite individual 8, as duas vagas atuais, a divisão da espera por dois e a varredura integral de `runs`. `bin/suite.sh:201-204,514-546`, `x_5_roda.sh:11-35`.
+- O `estado` abre dois processos por entrada terminada ou iniciada e um por entrada na fila. O x_2 confirma corretamente a varredura integral. `x_4_servidor.sh:34-40`.
+- Carga 30, 10 núcleos, fila 29–32, memória, tempos de 32/13 s, falso zero, 5566 entradas, 1,7 GB, tamanhos 2632/3461 e igualdade dos arquivos instalados [nao verificado]. Isso não altera a necessidade da cura demonstrada pelo código.
+- O corte consta em `app/docs/LEIS.md:557`. Seu registro literal no CORTES e a coleta anterior [nao verificado].
+
+**B. Escopo**
+
+- FIFO, retenção, versionamento dos dois scripts e entrega separada dos painéis cabem nos dois avais. A FIFO preserva a intenção da fila existente. `x_7_os_dois_avais.txt:1-2`, `x_5_roda.sh:10-23`.
+- **Divergência:** o brief prevê corrigir somente um selo antigo. Há outros três simulando ping sem os campos obrigatórios. O C16 também contém um mutante ancorado na divisão por dois. `bin/tests/test_acorda.sh:386`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_pista_c16.sh:89,365`.
+- A liberação por morte do dono precisa garantir o encerramento efetivo da execução Docker. A morte do lançador, isoladamente, não comprova isso. `x_3_brief.md:19`, `x_5_roda.sh:58-73`.
+
+**C. Lei viva**
+
+- A obra cabe na LEI-AKITA 6. A cura na origem e o escopo estão amparados. `CLAUDE.md:11-25,30-31`.
+- O veto do wrapper confere. Para os selos fechados entregues ao Codex em obra nova, permanece o pré-requisito do pouso da PETREA. Corrigir o encaminhamento previsto no brief. `bin/codex_pergunta.sh:293-303`, `CLAUDE.md:297-305`.
+- O contrato do instrumento consta no brief. Seu registro obrigatório no RELATO está [nao verificado]. `app/docs/PISTA.md:174-179`.
+
+**D. Pronto**
+
+Verificável pelo selo de concorrência, FIFO, cancelamento, morte do executor, retenção e rota, pelos selos consumidores atualizados, pela conferência dos hashes instalados e pelo teste de timeout independente dos painéis. Fechamento com as quatro medidas por pista, duas horas antes e depois, registradas no RELATO. `x_3_brief.md:29-42`, `x_7_os_dois_avais.txt:1`. Resultados posteriores [nao verificado]. [nao verificado]
+
+**perguntas de lei: 0** — as pendências são técnicas, resolvíveis pela lei existente. `CLAUDE.md:199-203`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
 
 ## 18/12 19:41 · sessao 139c1476bd11 · - · - · origem=Ronald (tmux)
 
@@ -2007,732 +2246,4 @@ As correções resolvem as divergências de conduta das conferências anteriores
 
 **perguntas de lei: 0**
 
-## 18/12 18:57 · sessao 9d995385e24e · REGISTRO-LIMPO · leitura · origem=Code
-
-RESUMO: achado 78 | proximo: rodar o ensaio do script | onde: app/docs/BACKLOG.md:1364
-
-| Grupo | N | Destino |
-|---|---:|---|
-| CURTA | 66 | Completar as células faltantes, preservando o texto. `bin/backlog_estado.py:48` |
-| REPETIDA | 3 | Desempatar por posição histórica corroborada e prova textual. `app/docs/BACKLOG.md:2465,2724,2914` |
-| LOGS_24H | 4 | Listar até receber `--libera ID`. `x_3_diagnostico.txt:2` |
-| SEM_DONO | 3 | Aceitar cadastro para 2617. As outras duas aguardam `--dono`. `logs/AUDITA-REGISTROS/consolida/x_5_cemiterio_l5.md:41,59` |
-| AUSENTE | 2 | Arquivar nas linhas que contêm o sufixo literal de substituição. `app/docs/BACKLOG.md:2205,2206` |
-| **Total** | **78** | `x_3_diagnostico.txt:2` |
-
-**Achados da leitura**
-
-- **CURTA.** O hook aceita `len(split) >= 4`. Já `backlog_estado.py` exige pelo menos 6. Completo as linhas curtas até a largura do cabeçalho, com células vazias. Nas linhas de duas células, a antiga célula 2 permanece integral. `bin/hook_stop_fila1.py:175-177`, `bin/backlog_estado.py:48-50`, `app/docs/BACKLOG.md:1366`
-- **AUSENTE.** Ambos estão na própria tabela OBRAS PEDIDAS POR PROMPT. O ID ganhou o complemento `(SUBSTITUIDO por ...)`. A prova confirma expressamente cada sucessora. Cabe a marca na coluna 3, preservando inclusive o ID completo. `app/docs/BACKLOG.md:2205-2206`, `logs/AUDITA-REGISTROS/consolida/x_3_cemiterio_l3.md:23-24`
-- **REPETIDA.** Em 2465 existe uma candidata literal na cópia, com os termos sobre iterator e casefold. Em 2724, o complemento traz os itens 13/14, correspondentes ao P13 da implementação citada. Em 2914, os 14 registros, 13 pessoas e a janela de 60 minutos identificam a sonda histórica. A linha 2612 contém outro pedido, retomado em 11/12. `app/docs/BACKLOG.md:2296,2465,2724,2612,2914`, `app/api/views.py:734`
-- **SEM_DONO.** A prova de 2617 destina expressamente o cadastro à lista do admin pela L-099. As provas de 2167 e 2652 carecem dessa atribuição. `logs/AUDITA-REGISTROS/consolida/x_5_cemiterio_l5.md:41,59`, `logs/AUDITA-REGISTROS/consolida/x_2_cemiterio_l2.md:97`
-
-**Leitores e escritores conferidos**
-
-| Leitor | Efeito |
-|---|---|
-| `bin/hook_stop_fila1.py:282,307,399,430` | Reconhece a marca terminal e retira a linha da fila andável. |
-| `bin/backlog_estado.py:48-55` | Aceita as curtas depois do preenchimento e mantém o teto de 300 caracteres. |
-| `bin/disjuntor.py:3285` | Consome a fila andável do hook. |
-| `bin/rc_sem_colher.py:713-724` | Usa a primeira ocorrência do ID. Arquivar uma segunda ocorrência preserva o veredito da primeira. |
-| `bin/handoff_sessao.sh:184,229` | Reconhece o fechamento pelo hook, com preferência pela primeira ocorrência na consulta de avais. |
-| `bin/interrompidas_estado.py:103-126` | Reconhece o fechamento de interrompidas. Se o estado antigo precisar ser transferido, a interrupção histórica passa a constar da descrição. |
-| `bin/fabricante_alvo.py:252-282` | Possui filtro próprio. Para IDs numéricos O/F, incluo `corte` na marca para evitar a seleção pelo antigo texto `livre`. |
-| `bin/gerar_backlog_topo.py:19-26` | **Achado residual.** Possui filtro próprio para O-NN, buscando FEITO/NO AR na descrição e na coluna 4. Pode publicar uma obra arquivada como aberta. |
-
-**Não verificado:** o motivo original de 2465 ter sido classificado como REPETIDA apesar de apresentar uma candidata, os logs e a atividade das obras no ambiente vivo, o total final efetivamente arquivável e a execução da bateria de selos. O script foi entregue sem execução. A primeira janela de leitura do hook excedeu o limite solicitado da dieta.
-
-O retorno será 0 para ensaio ou aplicação com exclusões listadas, 1 para falha da conferência em memória e 2 para erro operacional ou recusa por alteração concorrente do BACKLOG. A proteção contra concorrência usa a última comparação imediatamente antes de `os.replace`, permanecendo a pequena janela entre essas duas operações. A coordenação com todos os demais escritores é [nao verificado].
-
-```python
-#!/usr/bin/env python3
-import argparse
-from collections import Counter, defaultdict, namedtuple
-import os
-from pathlib import Path
-import re
-import stat
-import sys
-import tempfile
-import time
-
-sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path.cwd() / "bin"))
-import hook_stop_fila1 as H
-
-
-BACKLOG = Path("app/docs/BACKLOG.md")
-LOGS = Path("logs")
-
-TETO = 300
-JANELA_NS = 24 * 60 * 60 * 1_000_000_000
-
-ALVOS = {"FEITA", "ABSORVIDA", "MORTA", "SEM PROVA"}
-
-ESPERADO = {
-    "FEITA": 178,
-    "ABSORVIDA": 110,
-    "MORTA": 33,
-    "SEM PROVA": 42,
-    "DIVIDA": 229,
-}
-
-CABECALHO = "## OBRAS PEDIDAS POR PROMPT (fora do registro por sitio)"
-FIM = "<!-- OBRAS:FIM -->"
-
-MARCA = " **FECHADA** ARQUIVADA 18/12 REGISTRO-LIMPO"
-TRANSFERE = " [ESTADO ANTERIOR INTEGRAL] "
-PONTEIRO = " Estado anterior integral na descricao. "
-
-# app/docs/BACKLOG.md:1366
-# Cinco celulas de conteudo, incluindo ID.
-LARGURA_TABELA = 7
-
-FONTE = re.compile(
-    r"logs/AUDITA-REGISTROS/consolida/"
-    r"(?:x_[1-6]_cemiterio_l[1-6]\.md"
-    r"|x_7_semprova_s1\.md"
-    r"|x_8_semprova_s2\.md"
-    r"|x_9_sonda\.txt):[1-9][0-9]*"
-)
-
-Veredito = namedtuple(
-    "Veredito", "numero obra balde dinheiro fonte prova"
-)
-
-Alteracao = namedtuple(
-    "Alteracao", "registro marca modo nomes_logs"
-)
-
-
-class ErroEntrada(ValueError):
-    pass
-
-
-class ErroConferencia(ValueError):
-    pass
-
-
-# Donos expressamente presentes nas provas de x_1.
-DONOS_X1 = """
-1464 O271
-1511 PREVISTO-ZERADO-SEM-GUARDA; REGEN-09-PREVISTO-612-935
-1512 O50-DESLIGAR-ENCERRA-TUDO; O50-CELULA-APOS-DESLIGAMENTO
-1564 ATA-X-TURNO; ESCALA-NAO-DESCREVE
-1621 O167; O-OUTBOX; VARREDURA-VIRA-EVENTO-24-CRONS
-1660 FOLHA-ESTRATIFICA-1712-1845
-1730 PERGUNTA-RESPONDIDA-E-MARCO-ACESO
-1737 C5-FALTA-MAIOR-QUE-PREVISTO
-1741 CRON-NAO-CABE-SOMBRA-65-MIN
-1758 MOTOR-LE-O-TURNO
-1800 FURO-APURADO-FALSO-EM-20378-LINHAS
-1829 PERGUNTA-SEM-SELO
-1863 V3-BATERIA-DE-CASOS-PELA-REGRA
-1890 PAR-RELAMPAGO-A-LISTA-DO-ADMIN
-1945 SELOS-DE-HOST-VERMELHOS-NO-MAIN
-1958 REABRIR-PERGUNTA-A-PREMISSA
-1959 REABRIR-PERGUNTA-A-PREMISSA
-1973 V-FASE-DONO-AS-OF
-1983 MANHA-0511
-1986 ORDEM-VIVA-2811-1310
-1987 ORDEM-VIVA-2811-1320
-1988 ORDEM-VIVA-2811-1350
-1989 ORDEM-VIVA-2811-1355
-1990 ORDEM-VIVA-2811-1400
-1991 ORDEM-VIVA-2811-1405
-1992 ORDEM-VIVA-2811-1450
-2051 CODEX-FECHA-A-VOLTA-VIVA; COLHEITA-NUM-BASH
-2057 FAXINA-E-N4
-2063 ORDEM-POS-E4A2
-2107 LEI-H12H06-B-A
-2120 P4-SYNC-FERIADO; MAPA-TRAVAS
-2121 SUITE-OOM-ESTADOS-ANTES-2211-1025; WATCHDOG-NOS-LANCADORES [nao verificado]
-2122 SIMPLIFICA-V3-2211-1726
-2147 SELOS-DE-HOST-VERMELHOS-NO-MAIN; ATOMICIDADE-PORTA-NO-MAIN; ORFAOS-DOS-CENSOS-DE-HOST; GRADE-FONTE-EM-DADOS
-2154 E1-PREVISAO-24H
-2178 FERIADO-UM-JUIZ
-2183 BO-TRI-R6-6-CDV-D2-ROTULO
-2190 E4C-F1-B2b
-2191 E4C no modelo da F8
-2203 FERIADO-P4-MINIMO-V2-2211-1105
-2205 SIMPLIFICA-V2-2211-1202
-2206 SIMPLIFICA-V3-2211-1726
-2209 CLAUDE-MD-ENXUTO-2
-2222 E4C-F5-CONSTROI; E4C-F5-SILENCIO-ADMIN; E4D-PROJECAO-UM-ESCRITOR
-2228 RAIZ-DA-DISPUTA
-2232 VINCULO-LINHA-DO-TEMPO; VIGENCIA-SOBREPOSTA-COL515
-2233 E4D-PROJECAO-UM-ESCRITOR
-2237 GRADE-FONTE-EM-DADOS; INVENTARIO-PELA-REGRA
-2243 TIPO-NA-FONTE
-2245 RAZAO-DA-SOBRA
-2286 DIA-DA-BATIDA-JUIZ-UNICO; MOTOR-LE-O-TURNO
-2296 BO-[nome]-0611-V2
-2317 ORACULO-E6-43-DEFEITOS; MOTOR-LE-O-TURNO-DIA-DO-PAR
-2320 N4-CONTRATO-V2
-2323 E4D-CONTRATO-ROTA-B
-2326 CUSTO-DE-COORDENACAO
-2346 SELOS-DE-HOST-VERMELHOS-NO-MAIN; SELOS-DE-HOST-SALDO-M10
-2347 FAXINA-E-N4
-2362 E4C-F5-82-FALTA
-2365 DESLIGADO-PORTA-DO-CHAMADO
-2369 INVENTARIO-PELA-REGRA; INVENTARIO-GERADOR
-2404 INVENTARIO-PELA-REGRA
-2413 E4D-PROJECAO-UM-ESCRITOR; E4D-CONTRATO-ROTA-B
-2415 E4D-PROJECAO-UM-ESCRITOR
-2425 E4C-F5-INSTANTE
-2448 CUSTO-DE-COORDENACAO; PISTA3-NA-ESTEIRA; CRON-15-FIM-0512-1100
-2454 AGENTE-NO-MODELO-V5; CODEX-FAZ-TUDO-WRAPPER-2
-2457 E4D-PROJECAO-UM-ESCRITOR
-2458 E4D-PROJECAO-UM-ESCRITOR
-2459 E4D-PROJECAO-UM-ESCRITOR
-2460 E4D-PROJECAO-UM-ESCRITOR
-2489 ESPURIA-TELA-C11-FILA
-2502 E3-RESTO-R3; E4C-F1-NOVA-JUIZ-RESPONDIDA
-2521 APOSENTA-ORACULO-1112-1645
-2533 COMPETENCIA-PAGA-UM-JUIZ
-2543 SELOS-DE-HOST-VERMELHOS-NO-MAIN; ATOMICIDADE-PORTA-NO-MAIN; ORFAOS-DOS-CENSOS-DE-HOST
-2577 CLASSE-D/LU2-07
-2582 INTERMITENTE-CONVOCACAO-CADASTRO; O10-TROCA-DE-PLANTAO-ENTRA
-2616 FOLHA-ONLINE-DEFASAGEM-DO-GRAVADO
-2648 BUG-PAR-DO-INTERVALO-EM-DOIS-ATOS
-2653 E3-RESTO-R3-MATRIZ
-2658 E3-RESTO-R2
-2659 E3-POUSA-O-VERDE; E3-RESTO-R3 [nao verificado]
-2663 PISTA2-JA; ROTA-PISTA-PRIMEIRO; PISTA-CERTIFICA-POUSO [nao verificado]
-2670 UI-ANEXO-AUSENCIA; O30; O30-F3-CONSTRUIR; HJ-058
-2682 RAIZ-DA-DISPUTA
-2684 GRADE-MESTRA
-2685 GABARITO-FABLE-VIRA-SOMBRA
-2712 GRADE-MESTRA
-2740 F5-CONTRATO-V2
-2775 SELOS-HOST-VERMELHOS-HEAD; SELOS-DE-HOST-VERMELHOS-NO-MAIN
-2778 ESMERIL-V2
-2787 FERIADO-POR-POSTO
-2817 SELOS-HOST-VERMELHOS-HEAD; SELOS-DE-HOST-VERMELHOS-NO-MAIN
-2819 E4CAL-L1-P1
-2826 BACKFILL-UNICO
-2838 SUITE-POR-IMPACTO [nao verificado]
-2849 TIPO-ATA-12-CHAVES-A
-2859 EV-NA-BRECHA-1611; R1-SEM-DONO-2611
-2862 APOSENTA-ORACULO-1112-1645
-2866 O48; O252; O254; O257
-2867 PORTAO-FATURAMENTO-RESTO
-2870 MIUDOS-REABRE-O-ITEM-3
-"""
-
-
-# app/docs/BACKLOG.md:2205-2206
-# Sucessoras expressamente identificadas por x_1.
-SUBSTITUIDAS = {
-    (2205, "SIMPLIFICA-2211-1040"):
-        "SIMPLIFICA-V2-2211-1202",
-    (2206, "SIMPLIFICA-V2-2211-1202"):
-        "SIMPLIFICA-V3-2211-1726",
-}
-
-
-# Cada entrada exige simultaneamente os textos da prova
-# e os textos caracteristicos da linha historica.
-#
-# 2465: app/docs/BACKLOG.md:2465
-# 2724: app/docs/BACKLOG.md:2296,2724; app/api/views.py:734
-# 2914: app/docs/BACKLOG.md:2914
-DESEMPATES = {
-    (2465, "E4C-F5-FILA-OPUS"): (
-        ("Iterator", "Casefold"),
-        ("3 fontes de respondida", "iterator", "casefold"),
-    ),
-    (2724, "BUG-PLANTIO-NOTURNO-MAIS-1"): (
-        ("app/api/views.py:739",
-         "migrar_data_evento_dia_do_turno.py:445"),
-        ("COMPLEMENTO de FIO-E0-V4-E1-ENTRADAS",
-         "itens 13/14"),
-    ),
-    (2914, "DECLARADO-X-GRAVADO"): (
-        ("14 pares de 13 colaboradores", "guarda de 60 min"),
-        ("14 plantadas/13 pessoas", "janela 60"),
-    ),
-}
-
-
-def exige_entrada(condicao, mensagem):
-    if not condicao:
-        raise ErroEntrada(mensagem)
-
-
-def exige_conferencia(condicao, mensagem):
-    if not condicao:
-        raise ErroConferencia(mensagem)
-
-
-def le_vereditos(caminho):
-    registros = []
-
-    for n, linha in enumerate(
-        caminho.read_text(encoding="utf-8").splitlines(), 1
-    ):
-        if not re.match(r"^\s*\d+\s*\|", linha):
-            continue
-
-        partes = linha.strip().split(" | ", 5)
-
-        exige_entrada(
-            len(partes) == 6,
-            f"x_1:{n}: formato invalido",
-        )
-
-        numero, obra, balde, dinheiro, fonte, prova = (
-            campo.strip() for campo in partes
-        )
-
-        exige_entrada(
-            numero.isdecimal() and bool(obra),
-            f"x_1:{n}: identificacao invalida",
-        )
-
-        exige_entrada(
-            balde in ESPERADO,
-            f"x_1:{n}: balde invalido",
-        )
-
-        registros.append(
-            Veredito(int(numero), obra, balde, dinheiro, fonte, prova)
-        )
-
-    contagem = Counter(v.balde for v in registros)
-    print("BALDES X_1", dict(contagem))
-
-    exige_entrada(
-        contagem == Counter(ESPERADO),
-        f"Universo divergente: {dict(contagem)}",
-    )
-
-    return registros
-
-
-def assinatura(st):
-    return (
-        st.st_dev,
-        st.st_ino,
-        st.st_size,
-        st.st_mtime_ns,
-        st.st_ctime_ns,
-        st.st_mode,
-        st.st_uid,
-        st.st_gid,
-    )
-
-
-def foto():
-    antes = os.lstat(BACKLOG)
-
-    exige_entrada(
-        stat.S_ISREG(antes.st_mode),
-        "BACKLOG nao e arquivo regular",
-    )
-
-    with BACKLOG.open("rb") as arquivo:
-        aberto = os.fstat(arquivo.fileno())
-        bruto = arquivo.read()
-        depois = os.fstat(arquivo.fileno())
-
-    exige_entrada(
-        assinatura(antes)
-        == assinatura(aberto)
-        == assinatura(depois)
-        == assinatura(os.lstat(BACKLOG)),
-        "BACKLOG mudou durante a leitura",
-    )
-
-    return bruto, antes
-
-
-def marcador_unico(linhas, marcador):
-    casas = [
-        i for i, linha in enumerate(linhas)
-        if linha.rstrip("\r\n") == marcador
-    ]
-
-    exige_entrada(
-        len(casas) == 1,
-        f"Marcador ambiguo ou ausente: {marcador}",
-    )
-
-    return casas[0]
-
-
-def limites(linhas):
-    comeco = marcador_unico(linhas, H.MARCA_OBRAS)
-    inicio = marcador_unico(linhas, CABECALHO)
-    fim = marcador_unico(linhas, FIM)
-
-    exige_entrada(
-        comeco < inicio < fim,
-        "Marcadores OBRAS fora de ordem",
-    )
-
-    return comeco + 1, inicio + 1, fim
-
-
-def id_da_linha(linha):
-    return linha.split("|")[1].strip()
-
-
-def indexa(linhas, inicio, fim):
-    indice = defaultdict(list)
-
-    for i in range(inicio, fim):
-        linha = linhas[i]
-
-        if not linha.startswith("|"):
-            continue
-
-        oid = id_da_linha(linha)
-
-        if oid in {"", "#", "id", "ID"}:
-            continue
-
-        if re.fullmatch(r":?-+:?", oid):
-            continue
-
-        indice[oid].append(i)
-
-    return indice
-
-
-def candidatas(oid, indice):
-    if "[nome]" not in oid:
-        return list(indice.get(oid, []))
-
-    padrao = re.compile(
-        re.escape(oid).replace(
-            re.escape("[nome]"), r".+?"
-        )
-    )
-
-    return [
-        i
-        for candidato, posicoes in indice.items()
-        if padrao.fullmatch(candidato)
-        for i in posicoes
-    ]
-
-
-def todas_as_candidatas(v, indice):
-    casas = candidatas(v.obra, indice)
-
-    # Autoriza exclusivamente os dois sufixos conferidos.
-    # O ID original da celula permanece intacto.
-    sucessora = SUBSTITUIDAS.get((v.numero, v.obra))
-
-    if (
-        sucessora
-        and v.balde == "ABSORVIDA"
-        and H._casa_id_inteiro(sucessora, v.prova)
-    ):
-        completo = f"{v.obra} (SUBSTITUIDO por {sucessora})"
-        casas.extend(indice.get(completo, []))
-
-    return sorted(set(casas))
-
-
-def contem_todos(texto, trechos):
-    texto = texto.casefold()
-    return all(t.casefold() in texto for t in trechos)
-
-
-def posicao_corroborada(numero, i, ancoras):
-    # O numero historico e apenas corroboracao.
-    # Quando houve deslocamento, exige as duas ancoras
-    # univocas mais proximas, uma de cada lado.
-    if i + 1 == numero:
-        return True
-
-    anteriores = [n for n in ancoras if n < numero]
-    posteriores = [n for n in ancoras if n > numero]
-
-    if not anteriores or not posteriores:
-        return False
-
-    anterior = max(anteriores)
-    posterior = min(posteriores)
-
-    deslocamento = i + 1 - numero
-
-    return (
-        ancoras[anterior] + 1 - anterior
-        == deslocamento
-        == ancoras[posterior] + 1 - posterior
-    )
-
-
-def resolve_repetida(v, casas, linhas, ancoras):
-    regra = DESEMPATES.get((v.numero, v.obra))
-
-    if regra is None:
-        return None
-
-    prova_esperada, texto_esperado = regra
-
-    if not contem_todos(v.prova, prova_esperada):
-        return None
-
-    if v.numero == 2724:
-        # O BO identifica expressamente os itens 13+14.
-        # app/docs/BACKLOG.md:2296
-        if not any(
-            "itens 13+14 = BUG-PLANTIO-NOTURNO-MAIS-1" in ln
-            for ln in linhas
-        ):
-            return None
-
-    textuais = [
-        i for i in casas
-        if contem_todos(linhas[i], texto_esperado)
-    ]
-
-    if len(textuais) != 1:
-        return None
-
-    i = textuais[0]
-
-    if not posicao_corroborada(v.numero, i, ancoras):
-        return None
-
-    return i
-
-
-def localiza_ausente(v, linhas, indice_total, permitido):
-    casas = set(candidatas(v.obra, indice_total))
-
-    for oid, posicoes in indice_total.items():
-        if "[nome]" not in v.obra and H._casa_id_inteiro(v.obra, oid):
-            casas.update(posicoes)
-
-    locais = []
-
-    for i in sorted(casas):
-        secao = "(sem cabecalho)"
-
-        for linha in reversed(linhas[:i]):
-            if linha.startswith("#"):
-                secao = linha.strip()
-                break
-
-        motivo = (
-            "ID ou variante sem prova suficiente"
-            if i in permitido
-            else "FORA DA TABELA AUTORIZADA"
-        )
-        locais.append(
-            f"BACKLOG:{i + 1} {secao} [{motivo}]"
-        )
-
-    return locais
-
-
-def casa_vereditos(
-    registros, linhas, indice, indice_total, permitido
-):
-    casas = [
-        todas_as_candidatas(v, indice)
-        for v in registros
-    ]
-
-    numeros = Counter(v.numero for v in registros)
-    ids_x1 = Counter(v.obra for v in registros)
-    referencias = Counter(i for lista in casas for i in lista)
-
-    # As DIVIDA reservam inclusive suas candidatas ambiguas.
-    reservadas = {
-        i
-        for v, lista in zip(registros, casas)
-        if v.balde == "DIVIDA"
-        for i in lista
-    }
-
-    ancoras = {
-        v.numero: lista[0]
-        for v, lista in zip(registros, casas)
-        if len(lista) == 1
-        and numeros[v.numero] == 1
-        and ids_x1[v.obra] == 1
-        and referencias[lista[0]] == 1
-        and id_da_linha(linhas[lista[0]]) == v.obra
-    }
-
-    casadas = {}
-    fora = {}
-
-    for k, (v, lista) in enumerate(zip(registros, casas)):
-        if not lista:
-            motivo = localiza_ausente(
-                v, linhas, indice_total, permitido
-            )
-            fora[k] = ("AUSENTE", motivo)
-            continue
-
-        # Um ID raspado precisa ter uma unica candidata.
-        if "[nome]" in v.obra and len(lista) != 1:
-            fora[k] = (
-                "REPETIDA_RASPADA",
-                [i + 1 for i in lista],
-            )
-            continue
-
-        # Dois vereditos com o mesmo numero historico
-        # exigem esclarecimento no proprio x_1.
-        if numeros[v.numero] != 1:
-            fora[k] = (
-                "NUMERO_X1_REPETIDO",
-                [i + 1 for i in lista],
-            )
-            continue
-
-        ambiguo = (
-            len(lista) > 1
-            or ids_x1[v.obra] > 1
-            or any(referencias[i] > 1 for i in lista)
-            or (v.numero, v.obra) in DESEMPATES
-        )
-
-        if ambiguo:
-            i = resolve_repetida(v, lista, linhas, ancoras)
-
-            if i is None:
-                fora[k] = (
-                    "REPETIDA_SEM_DESEMPATE",
-                    [j + 1 for j in lista],
-                )
-                continue
-        else:
-            i = lista[0]
-
-        casadas[k] = i
-
-    # Uma linha por veredito e um veredito por linha.
-    contagem = Counter(casadas.values())
-
-    incertas = {
-        i
-        for k in fora
-        for i in casas[k]
-    }
-
-    for k, i in list(casadas.items()):
-        if contagem[i] > 1 or i in incertas:
-            fora[k] = ("COLISAO_VEREDITOS", [i + 1])
-            del casadas[k]
-
-    return casadas, fora, reservadas
-
-
-def protegidas(texto):
-    topos = re.findall(
-        r"<!--\s*ORDEM-VIVA-TOPO:\s*([^\r\n]+?)\s*-->",
-        texto,
-    )
-
-    exige_entrada(
-        len(topos) == 1,
-        "ORDEM-VIVA-TOPO ambiguo ou ausente",
-    )
-
-    topo = topos[0].strip()
-
-    # Considera a RAIAS que corresponde ao ponteiro vigente.
-    raias = re.findall(
-        r"<!--\s*RAIAS[ \t]+"
-        + re.escape(topo)
-        + r"[ \t]*:[ \t]*(.*?)-->",
-        texto,
-        flags=re.S,
-    )
-
-    exige_entrada(
-        len(raias) == 1,
-        "RAIAS vigente ambigua ou ausente",
-    )
-
-    ids = {topo}
-
-    for parte in raias[0].strip().split(";"):
-        nome, separador, itens = parte.partition("=")
-
-        exige_entrada(
-            bool(separador and nome.strip()),
-            "RAIAS malformada",
-        )
-
-        ids.update(
-            x.strip() for x in itens.split(",")
-            if x.strip()
-        )
-
-    return ids
-
-
-def esta_protegida(nomes, ids_vivos):
-    return any(
-        H._casa_id_inteiro(nome, vivo)
-        or H._casa_id_inteiro(vivo, nome)
-        for nome in nomes
-        for vivo in ids_vivos
-    )
-
-
-def mapa_donos():
-    resultado = {}
-
-    for linha in DONOS_X1.strip().splitlines():
-        numero, nomes = linha.split(" ", 1)
-        resultado[int(numero)] = [
-            nome.strip() for
-
-[truncado em 20000 de 37979 caracteres]
-
-## 18/12 18:55 · sessao 32a9f89b6ab4 · REGISTRO-LIMPO-1812-1830 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir forma E e ajustar o PRONTO | onde: app/docs/LEIS.md:137
-
-**A. Números e referências**
-
-- 592 = 178 + 110 + 33 + 229 + 42. Os 363 arquiváveis e as 74 dívidas de dinheiro fecham aritmeticamente com x_3. Classificação individual e execução do consolidador [nao verificado].
-- 242 PENDENTES confirmados na cópia: 108 tela, 123 portas, 11 feriado/prazo. `app/core/juizes.py:387,494,770,1073`.
-- A divisão 105/26/111 fecha aritmeticamente. Validade semântica integral [nao verificado].
-
-**B. Escopo**
-
-- **ARQUIVO:** x_2 E encolhe justificadamente o aval. Existe exceção concreta entre os 363: ORFAS-VOLTOU, classificada SEM PROVA em x_3, foi reaberta em 18/12. `app/docs/BACKLOG.md:2247`, `app/docs/CORTES.md:745`. Os números da reabertura em produção [nao verificado].
-- **PENEIRA:** A, B, C e as regras finais de x_6 corrigem as divergências anteriores. Exigem causa, FP/FN zero, quarta pergunta e destino conforme L-099. A repetição na competência anterior deve usar o mesmo filtro, sem ajuste nem identificador pessoal. Exportada entregue exige também lista ao DP. `app/docs/CORTES.md:724`, `app/docs/LEIS.md:124,160`, `app/docs/PROMPTS.md:3906`.
-- **O31:** a interpretação sobre o construtor da baixa cabe no aval. A proibição está no pedaço 2. A emenda vigente da L-126 permite ao Codex escrever `core/juizes.py`, pelo rito normal. `app/docs/LEIS.md:149`, `bin/codex_pergunta.sh:274`.
-
-**C. Leis e divergências restantes**
-
-- **L-109:** E continua divergente. O teto de 300 caracteres foi respeitado, mas transferir o histórico integral para a descrição contraria a determinação de que a história mora no RELATO. A correção é preservar o texto no destino previsto pela lei, com ponteiro. `app/docs/LEIS.md:137`.
-- **L-118:** D e a correção 2 acertam o rito. Os 26 são candidatos à baixa. Cada saída exige condição escrita em corte, medição literal na frota não vazia, contador com teste que morde e reversão registrada. TELA-55 continua expressamente pendente. Encontrar smoke por correspondência textual tampouco prova clique. `app/docs/LEIS.md:141`, `app/core/juizes.py:898-900`, `app/core/portas_da_tela.py:101-106,151`.
-
-**Fonte única:** os três registros existem. O INVENTARIO-GERADOR consome a GRADE-MESTRA.json, e o gerador do BACKLOG deriva os sítios de PENDENTES e preserva OBRAS. A correção F confere. Contudo, a GRADE da cópia ainda contém 469 obras, enquanto o BACKLOG registra a conciliação para 236. `app/docs/GRADE-MESTRA.md:2-23`, `app/docs/BACKLOG.md:2366`, `bin/gerar_inventario.py:698-719`, `bin/gerar_backlog.py:63-100,119-148`.
-
-A fonte dos três em conjunto ainda é decisão do contrato. Já existe corte definindo o JSON como fonte da própria GRADE. `app/docs/PROMPTS.md:3495`, `app/docs/LEIS.md:59-65`.
-
-**D. PRONTO verificável**
-
-- Arquivo: contar marcas, exceções e preservação integral, respeitando L-109. `bin/hook_stop_fila1.py:157-177`, `app/docs/LEIS.md:137`.
-- Peneira: 229 destinos contabilizados, medidas pela função real e provas conforme estratificação. Impactos em produção [nao verificado]. `app/docs/CORTES.md:717,724`.
-- O31: conferir as 111 conclusões e cada baixa por arquivo/impressão, com as quatro provas da L-118. Saldo incompleto deve permanecer explícito. `app/core/registro_baixa.py:84-104`, `app/docs/LEIS.md:141`.
-- Fonte única: contrato apresentado ao chat, conforme x_1. Entrega futura [nao verificado].
-
-perguntas de lei: 0
-
-## 18/12 18:55 · sessao 2676e5a1a425 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
-
-Corrigida a fixture do R9 com escala noturna 19:00–07:00, vínculo vigente e geração regular das duas células. As asserções originais foram preservadas. [Teste R9](ponto/tests/test_envio_justificativa_unico.py:319)
-
-O [r.md](/home/ronald/wt-codex-app-mensagens-msg-0-185200/app/r.md) contém a cadeia causal e o mutante `r9_dia_da_saida`, que desloca a justificativa para 21/11 e deve provocar falha na busca da pendente de 20/11.
-
-O `git apply --check` retornou 0. [r.md:40](/home/ronald/wt-codex-app-mensagens-msg-0-185200/app/r.md:40)
-
-Resultado do R9, suíte e morte do mutante [nao verificado]. [nao verificado]
-
-_4475 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4478 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

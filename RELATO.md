@@ -1,4 +1,4 @@
-PAREI: censo-PISTA-PESO | espera Codex
+PAREI: censo-PISTA-PESO | RESPONDIDA por brief corrigido (18/12 19:39, escritores com arquivo:linha)
 
 PAREI: ! CLEAR | RESPONDIDA por Ronald (19:11, segue)
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (19:02)
@@ -10435,6 +10435,12 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 19:33 colhido MOTOR-LE-O-TURNO volta_n1f/r.rc (19:32 rc=1): suite inteira em 7b69cbb8a, Ran 20737, 2 falhas, as duas de registro: composicao da medida do turno do par e sitio de data novo em turnos.py:1545. Nenhum teste de regra caiu. Verificador e DIFF de frota nao abriram
 - 19:33 DESPACHO MOTOR-LE-O-TURNO: construtor_n1g (so os dois registros) -> Codex, armado para depois da volta_o3 da B3; recorte_n1f ainda sem rc
 - 19:35 retomada depois do clear automatico (PAREI do topo ja respondido). LIMPEZA-3-ORIGEM: as 10 copias que ficaram seguem no mesmo commit; causa provavel, nao provada: a conferencia final da maquina nao repete quando ve processo ilegivel de passagem, a inicial repete 20 vezes. Das 46 fora do lote, 42 sao de obra com processo vivo e 4 tem pasta de outro dono. ato6 armado para depois da volta_o3 da B3, mesmo aval e mesma guarda
+- 19:39 colhido LIMPEZA-3-ORIGEM-1212-2010 ato6/r.rc (19:37 rc=0): sairam as 9 que restavam elegiveis, 0,72 GiB; no total 380 das 437. Das 57 que ficam, 4 tem pasta de outro dono e as outras sao de obra com processo vivo
+- 19:39 colhido B3-SOLTA-INSTAVEL volta_o3/r.rc (19:36 rc=1): caiu so o test_leis_indice, 11 cortes de 18/12 sem linha no LEIS.md. Curado na main em 46f7fe473 (17 linhas, ATO). O B3 recusou juntar a main na copia (arquivo guardado), entao a obra foi refeita em copia nova bdbaa34ff, selo identico; volta_o4 no ar
+- 19:39 superado B3-SOLTA-INSTAVEL verif_o3/r.rc (19:36 rc=3): nao abriu porque a volta_o3 ficou vermelha; segue no verif_o4
+- 19:39 superado PISTA-PESO construtor_c1/r.rc (19:36 rc=2): censo recusado, escritores sem arquivo:linha; nada construido; brief corrigido no construtor_c2
+- 19:39 colhido UI-SETAS-CLASSE verif_s14/r.rc (19:36 rc=0): bloqueia 1, fila 7. O bloqueio de Exportar fechou; resta a gaveta generica, onde a resposta atrasada de uma abertura escreve sobre a seguinte (ja existia na main). Bug no caminho, cura na gaveta: construtor_s15. Nao dispara LACO (arquivo diferente do verif_s13)
+- 19:39 DESPACHO UI-SETAS-CLASSE: s15 (gaveta) -> Codex construtor | PISTA-PESO: c2 -> Codex construtor; os dois esperam vaga (2 de 2 em uso: MOTOR n1g e PREVISTO c14)
 - 17:58 LIMPEZA-3-ORIGEM-1212-2010: ! do Ronald recebido; conferencia das 494 no ar com o veto novo (commit fora de todo branch fica) e o veto de citada refeito; o apagar vem depois dela
 - 17:55 colhido MOTOR-LE-O-TURNO laco_n1e/r.rc (17:53 rc=0): DECIDIDO PELA LEI L-085, L-123 e LEI-AKITA 9: redesenhar | contestavel. O fechamento autorizado so se materializa depois que os pares seguintes foram julgados; _vespera nao ganha excecao. O dinheiro se prova por DIFF de frota nas comps 10, 11 e 12, sem aumento residual de HE paga sem decisao. 0 perguntas de lei.
 - 17:55 colhido MOTOR-LE-O-TURNO selos_n1e/r.rc (17:50 rc=0): selos de host verdes na n1e.
@@ -13427,6 +13433,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 19:39:35 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6c82eaf56f (36 car., na trilha privada)
 
 **18/12 19:36:46 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6c82eaf56f (36 car., na trilha privada)
 
