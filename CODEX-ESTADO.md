@@ -1,7 +1,74 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 06:42** · publicado em **18/12/2026 06:47** (UTC-3)
+> Ultima resposta processada: **18/12/2026 06:58** · publicado em **18/12/2026 06:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 06:58 · sessao 066b57d3134a · O317 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: certificar os dois mutantes isoladamente | onde: app/chamados/tests/test_o317_b1_lavra_unica.py:504
+
+## 1. Porta de produção — conforme
+
+Os dois testes novos alcançam a conferência real pelo seguinte caminho. [nao verificado]
+
+- O auxiliar chama o comando real com `--apply` e exige uma batida plantada. `app/chamados/tests/test_o317_b1_lavra_unica.py:78-91`
+- O passivo compartilha o mapa de lavras, planta pela porta oficial e executa a REGEN. `app/chamados/services/passivo_validado.py:533-551,633` · `app/chamados/services/materializacao.py:1703-1711`
+- O registro da batida encaminha o mapa ao callback. A REGEN preenche esse mapa com os insumos efetivamente lavrados. `app/ponto/registro_batida.py:228-278` · `app/ponto/portas/regen_exportada.py:283-305`
+- Após o commit, o callback relê o colaborador sob trava e chama `_insumos_da_lavra_conferem`. O observador do teste executa a função original e preserva seu retorno. `app/ponto/services/fechamento.py:2214-2238,2252-2257,2283-2303` · `app/chamados/tests/test_o317_b1_lavra_unica.py:473-484`
+
+A fixture monta as precondições do passivo. A prova de lavra é produzida pelo escritor real. `app/chamados/tests/test_o317_b1_lavra_unica.py:66-91,309-326` · `app/ponto/services/fechamento.py:1553-1559`
+
+**Corrida alcançável em produção.** O cadastro de feriado e a alteração do corte possuem escritores reais capazes de gravar entre o commit do par e a releitura do callback. O teste força essa sequência registrando previamente o callback da alteração. `app/core/views_config.py:83-86` · `app/colaboradores/views.py:564-566` · `app/colaboradores/services/estrutura.py:18-22` · `app/chamados/tests/test_o317_b1_lavra_unica.py:485-500`
+
+Ocorrência efetiva dessa corrida em produção [nao verificado].
+
+## 2. Expectativas pela regra — conforme
+
+| Expectativa | Fundamento |
+|---|---|
+| Nova lavra | A prova anterior perdeu validade pela alteração de um insumo financeiro. `app/docs/LEIS.md:115,147` |
+| HE de feriado positiva | Jornada diurna de 02/07, com quatro batidas, escala 6x1 e cadastro nacional posterior. L-085 e L-086 emendada. `app/docs/LEIS.md:119-120` · `app/chamados/tests/test_o317_passivo_pela_porta.py:59-65` · `app/chamados/tests/test_o317_b1_lavra_unica.py:391-398,514-529` |
+| Retirada de 20/07 | O corte passa de 21 para 20. Julho passa a terminar em 19/07, conservando a competência da batida de 08/07. `app/docs/LEIS.md:77,125` · `app/chamados/tests/test_o317_b1_lavra_unica.py:536-558` |
+
+O uso de `_feriados_da_lavra` em R11 serve para controlar a igualdade do calendário. A expectativa financeira e as datas da janela são independentes dessa comparação. `app/chamados/tests/test_o317_b1_lavra_unica.py:550-558`
+
+Relógio fixado em 09/07/2026, fuso explícito e ordem dos callbacks controlada dentro do próprio teste. Nenhuma dependência de ordem entre testes identificada. `app/chamados/tests/test_o317_b1_lavra_unica.py:41-57,483-500`
+
+## 3. Preservação dos R10/R11 originais — conforme
+
+Comparação com o delta x_3.
+
+| Trecho b9 | Trecho b10 | Resultado |
+|---|---|---|
+| 390–399 | 389–398 | Preparação extraída, preservadas as duas asserções das batidas. |
+| 401–441 | 405–445 | R10 preservado integralmente, incluindo pendência, conteúdo do pedido, ausência de lavra pelo cadastro, baixa, contagem de lavras e HE positiva. |
+| 443–466 | 447–470 | R11 preservado integralmente, incluindo limites, pendência, duas lavras, retirada da ponta e baixa. |
+
+Referência de conferência na cópia: `app/chamados/tests/test_o317_b1_lavra_unica.py:388-470`. Nenhuma asserção antiga afrouxada.
+
+## 4. BLOQUEIO — certificação dos mutantes
+
+A análise estática indica que ambos os mutantes, aplicados conforme as substituições descritas em x_4, devem cair por `AssertionError` fora do callback. [nao verificado]
+
+| Mutante | Teste | Falha prevista | [nao verificado]
+|---|---|---|
+| `b4_m_i_feriado_r10` | R10 novo, linha 509 | `assertFalse(confere)` na linha 504, pois a janela confere e o mutante aceita o calendário alterado. |
+| `b4_m_j_r11` | R11 novo, linha 531 | `assertFalse(confere)` na linha 504, pois o calendário confere e o mutante aceita a janela alterada. |
+
+`app/ponto/services/fechamento.py:636-645` · `app/chamados/tests/test_o317_b1_lavra_unica.py:502-558`
+
+O anexo x_9 registra candidata `rc=0`, 189 testes, e um RED com `failures=1` identificado como R10 novo. Falta a identificação inequívoca do mutante executado e o resultado individual de R11. `x_9_red.txt:1-3` [nao verificado]
+
+**Certificação individual dos dois mutantes por FAIL, sem ERROR, [nao verificado].** Esse é o único bloqueio desta volta. A prova por mutantes é obrigatória em mão única. `CLAUDE.md:163-173`
+
+## FILA — 2 achados anteriores
+
+1. **Recusa tardia do emissor.** O evento é criado antes da validação de `agora` pela porta de baixa. `app/ponto/portas/celula.py:1517-1545`
+2. **Baixa com grade incompleta.** A falha de grade pode deixar campos nulos e ainda contabilizar o mensal como processado. O consumidor decide a baixa por `lavrados`. `app/ponto/services/fechamento.py:1360-1372,1552-1559` · `app/chamados/reconciliador.py:1651-1656`
+
+Ambos são anteriores à b10 e permanecem fora do delta de testes apresentado em x_3. [nao verificado]
+
+**Parecer:** construção estática aprovada. Certificação final pendente dos dois resultados individuais de mutação. `app/chamados/tests/test_o317_b1_lavra_unica.py:472-558` · `CLAUDE.md:163-173`
 
 ## 18/12 06:42 · sessao b2130e0c2e29 · DESLIGADO-PORTA-DO-CHAMADO · verificador · origem=Code
 
@@ -1178,18 +1245,4 @@ Confirme o universo oficial de outubro e novembro, uma captura motor por colabor
 
 Compatibilidade da API no hash anterior e execução na sombra [nao verificado].
 
-## 18/12 05:21 · sessao 6662e1d41a3a · O122-ETAPA-2 · construtor · origem=Code
-
-**O122-ETAPA-2 c13 — cura e RED entregues**, sem commit. [nao verificado]
-
-- Recorte, destaque e abertura do painel usam a mesma identificação de pessoas. [views.py:224](/home/ronald/wt-codex-o122-etapa-2-051741/app/escala/views.py:224)
-- Termos distribuídos entre nome e escala contam como pessoa encontrada. [r.md:11](/home/ronald/wt-codex-o122-etapa-2-051741/app/r.md:11)
-- RED escrito antes da cura. [test_o122_etapa2_filtro_em_tipos.py:356](/home/ronald/wt-codex-o122-etapa-2-051741/app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:356)
-
-**Mutante para o Code.** Restaurar `tipos_de_pessoas` exclusivamente a partir do `cfiltro.aplicar`, em `views.py:235`.
-
-Sonda em memória retornou RED `rc=1`, cura `rc=0` e mutante `rc=1`. Teste Django, suíte e smoke [nao verificado]. [nao verificado]
-
-[Relatório completo — app/r.md](/home/ronald/wt-codex-o122-etapa-2-051741/app/r.md:1).
-
-_4107 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4108 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
