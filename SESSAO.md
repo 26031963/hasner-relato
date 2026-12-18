@@ -6,10 +6,17 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 05:38:08.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (16.8 MB). Acoes na janela: **815**.
+**Medido em 18/12/2026 05:43:28.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (16.9 MB). Acoes na janela: **822**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:39:05 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 05:39:03 | Bash | Record bw6 volta and bw7 dispatch | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py SELOS-LENTOS-CENSO-300 "colhido SELOS-LENTOS-CENSO-300 volta_bw6/r.rc (05:38 rc=1, 1308 s): import_tardio VERDE; vermelho novo test_handoff_sessao (a copia julgada passou por raiz instalada): regressao da bw6 (tmpfs na copia + .git remontada fazem o mountinfo ver a copia como raiz que guarda o .git, test ...` |
+| 05:38:57 | Bash | Relaunch bw7 with full sha | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; H=$(git rev-parse da77cb2cb); echo $H; ls -d /home/ronald/wt-codex-selos-lentos-censo-300-05* ; bash $S/constr.sh SELOS-LENTOS-CENSO-300 bw7 $H; grep -c "construtor_bw7/r.rc" app/docs/RELATO.md` |
+| 05:38:54 | Bash | Dispatch CENSO bw7 builder, record | `cd /home/ronald/saas-hasner; O=logs/SELOS-LENTOS-CENSO-300; D=$O/construtor_bw7; mkdir -p $D; W=/home/ronald/wt-codex-selos-lentos-censo-300-050858; head -5 $O/volta_bw6/host.out > $D/x_1_volta_bw6_falha.txt; sed -n 60,80p bin/tests/test_handoff_sessao.sh > $D/x_2_selo_guarda_o_git.sh; sed -n 140,160p bin/tests/test_handoff_sessao.sh >> $D/x_2_selo_guarda_o_git.sh; git -C $W diff d45f52906 HEAD >  ...` |
+| 05:38:29 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 70,135p bin/tests/test_handoff_sessao.sh` |
+| 05:38:27 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/SELOS-LENTOS-CENSO-300/volta_bw6; grep -n -B3 -A8 "test_handoff_sessao: VERMELHO" $D/host.out \| cut -c1-250 \| head -30; grep -n "raiz instalada" bin/tests/test_handoff_sessao.sh \| head` |
+| 05:38:26 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/SELOS-LENTOS-CENSO-300/volta_bw6; cat $D/r.rc; grep -E "FALHOU\|VERMELHO\|FAIL\|rc=[1-9]" $D/host.out \| head -15 \| cut -c1-250` |
 | 05:37:57 | Bash | Mark in-progress rc, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py MOTOR-LE-O-TURNO "colhido MOTOR-LE-O-TURNO diff_t9/r.rc (05:37 rc=em_curso): marcador de inicio do lancador do DIFF, nao e resultado; o resultado reescreve o mesmo arquivo" "- travada por: logs/MOTOR-LE-O-TURNO/diff_t9/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\| ...` |
 | 05:37:51 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 05:37:18 | Bash |  | `cd /home/ronald/saas-hasner; sleep 30; D=logs/MOTOR-LE-O-TURNO/diff_t9; cat $D/r.rc; tail -5 $D/par.out; tail -5 $D/rodar.err 2>/dev/null` |
