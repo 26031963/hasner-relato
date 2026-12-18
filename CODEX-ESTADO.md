@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **17/12/2026 23:44** · publicado em **17/12/2026 23:44** (UTC-3)
+> Ultima resposta processada: **17/12/2026 23:53** · publicado em **17/12/2026 23:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 17/12 23:53 · sessao 167b7f3ef603 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: achado | proximo: identificar o dono da trava e medir com commit real | onde: app/folha/export.py:612
+
+## 1. Quem é o PID 810576?
+
+**É uma sessão bloqueadora externa ao conjunto conhecido do roteiro.** Seu programa de origem permanece [nao verificado]. Foram 527,1 s estimados de bloqueio em 16 aquisições, com `application_name` vazio. Os PIDs conhecidos do roteiro são 811670 e 811673. (`x_1_bloqueadores_v4.md:9,82-93`)
+
+### Pela porta da batida
+
+| Caminho | Constatação |
+|---|---|
+| `registrar_batida` | Criação ORM seguida do agendamento do fechamento. `app/ponto/registro_batida.py:222-262` |
+| Cartório | Executado sincronamente pelo `post_save`. `app/ponto/signals.py:97-114,167-171` |
+| Mensal | `on_commit(_rodar)` chama diretamente o recálculo. `app/ponto/services/fechamento.py:2178-2216` |
+| Travas | Empresa → colaborador, na conexão transacional corrente. `app/ponto/services/cartorio.py:1064-1091`, `app/ponto/services/fechamento.py:2243-2263` |
+
+Nenhuma abertura de outra conexão escritora foi encontrada nesses caminhos. O `threading.local()` do cartório guarda contexto local. O `atomic(using=...)` do signal contempla savepoint na conexão existente. A configuração SaaS declara apenas o alias `default`. (`app/ponto/services/cartorio.py:37`, `app/ponto/signals.py:97-114`, `app/config/settings/saas.py:83-93`)
+
+### Pelo envelope e instrumento
+
+- `--rodar` executa sequencialmente a guarda, a importação da lavra e o roteiro. (`bin/sombra.sh:136-167,618-628`)
+- Preparo, porta e drenagem manual dos callbacks compartilham o atomic exterior, encerrado por rollback. (`decomp_c4.py:2143-2232`)
+- O observador possui conexão independente, declarada somente leitura, com seu PID registrado no conjunto conhecido do roteiro. (`x_2`, função `Observador.abrir`, linha [nao verificado]; `x_1_bloqueadores_v4.md:9`)
+
+**Há um candidato concreto a concorrência na sombra.** `bin/r5_idempotencia_frota.sh:7-27` abre diretamente um container sem adquirir o `flock` da sombra e executa cartório e fechamento mensal, alcançando a trava da Empresa. Sua execução durante a v4 e sua identidade com 810576 são [nao verificado]. (`bin/r5_idempotencia_frota.py:104-119`, `app/ponto/services/cartorio.py:1064-1091`)
+
+**Os `xact_start` coincidem com o início das batidas?** [nao verificado]. O extrato agrega seis timestamps distintos em 16 aquisições, sem associação temporal absoluta por batida. O roteiro utiliza relógio monotônico e tempos relativos. (`x_1_bloqueadores_v4.md:13-93`, `decomp_c4.py:2112,2352`)
+
+## 2. A espera acontece em PROD?
+
+A v4 demonstra bloqueio **na sombra**.
+
+| Fase | Segundos |
+|---|---:|
+| Aquisição da trava da Empresa | 529,38 |
+| Bloqueio estimado pelo PID 810576 | 527,1 |
+| Mensal | 47,15 |
+| Cartório | 30,19 |
+
+Fonte: `x_1_bloqueadores_v4.md:7,82-93`.
+
+O SQL registrado do bloqueador é recortado. A identidade do escritor, o comando que originalmente adquiriu a trava e sua cadeia de bloqueio permanecem [nao verificado].
+
+O mecanismo de disputa existe no código vivo, pois cartório e mensal adquirem a mesma trava da Empresa. Sua contribuição causal à latência em PROD permanece [nao verificado]. (`app/ponto/services/cartorio.py:1067`, `app/ponto/services/fechamento.py:2256`, `app/folha/export.py:612-613`, `x_1_bloqueadores_v4.md:9`)
+
+**Faltam três passos:**
+
+1. Repetir em sombra isolada, com fotografia anterior e commit efetivo. Identificar todas as conexões, registrar início absoluto de cada batida e capturar a posse e a espera em `pg_locks`. (`decomp_c4.py:2143-2232`) [nao verificado]
+2. Correlacionar em PROD, por sonda de leitura, PID, empresa, request ou comando, aquisição e liberação da trava. Causa em PROD [nao verificado]. (`app/folha/export.py:599-627`)
+3. Estratificar o alcance causal por colaborador e dia no universo integral, conferindo a competência anterior. O estrato lento continua incompleto. (`x_1_bloqueadores_v4.md:5,9`, `app/docs/CORTES.md:713`)
+
+## 3. ENTRADA-DE-OBRA
+
+**Obra registrada, abertura da cura pendente.** (`app/docs/BACKLOG.md:819`, `CLAUDE.md:233-239`)
+
+| Pergunta | Resposta |
+|---|---|
+| **JÁ FAZ?** | O mensal recalcula e deduplica competências. A execução fora da pilha é candidata. `app/ponto/services/fechamento.py:2178-2216` |
+| **QUANTO AFETA?** | Houve 68 batidas medidas entre 931 do universo. Alcance causal em PROD [nao verificado]. `x_1_bloqueadores_v4.md:5,9` |
+| **CABE NA ORIGEM?** | Sítio candidato no agendamento de `recalcular_por_evento`, chamado pela porta da batida. Sua eficácia sobre a contenção depende da identificação do bloqueador. `app/ponto/registro_batida.py:254-262` |
+
+O padrão candidato é **Transactional Outbox — O-OUTBOX**. Já existem `EventoCelula`, `pedido_recalculo`, `recalculado_em` e consumidor financeiro para regenerações. O reaproveitamento deve ser avaliado no contrato de entrada do padrão. (`app/docs/GLOSSARIO.md:17`, `app/docs/PLANO-PADROES.md:10-22`, `app/escala/models.py:1987-2017`, `app/chamados/reconciliador.py:1635-1660`)
+
+**Decisão pela lei viva:** medir a identidade e a posse do bloqueador antes de abrir a cura. (`CLAUDE.md:233-239`, `app/docs/CORTES.md:713`)
+
+Somente leitura. Linhas do roteiro contadas a partir do anexo. Hash Git da cópia [nao verificado].
+
+## 17/12 23:53 · sessao a0f498214b87 · - · - · origem=Ronald (tmux)
+
+**PID 810576 permanece sem identidade confirmada.** O anexo identifica uma sessão externa aos PIDs conhecidos do roteiro, com 527,1 s estimados de bloqueio em 16 aquisições (`x_1_bloqueadores_v4.md:85-93`).
+
+- A execução normal do envelope é sequencial. A guarda consulta `current_database()`, a lavra importa snapshots em processo separado e termina antes da execução do roteiro (`bin/sombra.sh:80,136-167,182-192,618-628`).
+- O observador utiliza uma conexão independente identificada em `PIDS_ROTEIRO`, com autocommit e leitura exclusiva. O preparo, a porta e a drenagem executam no mesmo atomic exterior (`x_2`, `Observador.abrir`, linha [nao verificado], `decomp_c4.py:2143-2232`).
+- Existe um caminho concorrente concreto na cópia, `bin/r5_idempotencia_frota.sh:7-27`, que executa diretamente na sombra sem adquirir o flock. Ele chama cartório e fechamento (`bin/r5_idempotencia_frota.py:104-119`), alcançando a trava da Empresa (`app/ponto/management/commands/processar_cartorio.py:55-70`, `app/ponto/services/cartorio.py:1064-1091`). Sua execução contemporânea ao roteiro e sua identidade com 810576 permanecem [nao verificado].
+- A coincidência entre `xact_start` e os inícios das batidas está [nao verificado]. O extrato agrega os timestamps do bloqueador, enquanto o roteiro utiliza `perf_counter()` e emite tempos relativos (`x_1_bloqueadores_v4.md:14-93`, `decomp_c4.py:2112,2352`).
+
+A próxima medida precisa identificar a origem da conexão, correlacionar ambos os lados da espera por timestamp absoluto e caracterizar a trava disputada. A ocorrência e frequência do mesmo fenômeno em produção continuam [nao verificado].
+
+As referências de `decomp_c4.py` foram contadas a partir do texto fornecido e ancoradas na linha 2493 registrada no anexo. Não houve escrita em arquivos.
+
+## 17/12 23:51 · sessao 0ccfa8e6471d · - · - · origem=Ronald (tmux)
+
+- A porta `registrar_batida` executa a criação ORM e o agendamento mensal sequencialmente. O cartório roda síncrono no `post_save`, e o mensal usa `on_commit`, cujo callback chama o recálculo diretamente. (`app/ponto/registro_batida.py:222-230,254-262`, `app/ponto/signals.py:97-114,167-171`, `app/ponto/services/fechamento.py:2178-2216`)
+- Os dois caminhos adquirem Empresa → Colaborador usando `transaction.atomic()` na conexão corrente. As sentinelas são registros nessa própria fila transacional. (`app/ponto/services/cartorio.py:1064-1091`, `app/ponto/services/fechamento.py:2243-2263`, `app/folha/export.py:599-627`, `app/chamados/models.py:3196-3203`)
+- O `atomic(using=...)` dos signals condiciona-se a uma conexão previamente em atomic, e o signal da batida deixa esse argumento no padrão `None`. `threading.local()` do cartório guarda contexto local. A configuração SaaS tem somente `default`, cujo banco é substituído pela sombra. (`app/ponto/signals.py:97-114,167-171`, `app/ponto/services/cartorio.py:34-37`, `app/config/settings/saas.py:83-93`, `app/config/settings/sombra.py:47-51`)
+- Há subprocesso em `fechamento.py` para trancar período, acionado pela view administrativa, sem caminho encontrado a partir da batida. (`app/ponto/services/fechamento.py:1706,1725-1734`, `app/chamados/services/competencia_trancada.py:305-326`, `app/ponto/views.py:1391`)
+- A busca e leitura da pilha nomeada não encontraram abertura de outra conexão escritora. Identidade funcional do PID 810576, SQL que adquiriu a trava e correlação temporal de seus `xact_start` com cada batida permanecem [nao verificado].
+
+## 17/12 23:51 · sessao 11d0d3b4254a · - · - · origem=Ronald (tmux)
+
+**Obra registrada, entrada da cura pendente.** O BACKLOG já identifica o fechamento inline como candidato ao O-OUTBOX e exige medir a latência real em produção antes de propor mudança. (`app/docs/BACKLOG.md:819`)
+
+- **Já faz?** O fechamento mensal calcula e deduplica competências, mas ainda agenda a execução via `on_commit`. (`app/ponto/services/fechamento.py:2178-2216`)
+- **Quanto afeta?** A espera em produção e o alcance causal por colaborador e dia permanecem [nao verificado]. A ENTRADA-DE-OBRA exige alcance medido, e o corte vigente exige estratificação causal no universo integral, com conferência na competência anterior. (`CLAUDE.md:233-239`, `app/docs/CORTES.md:713`)
+- **Cabe na origem?** O sítio candidato é o agendamento em `recalcular_por_evento`, chamado pela porta da batida e também pela lavra da célula. (`app/ponto/registro_batida.py:254-262`, `app/ponto/services/fechamento.py:2178-2216`, `app/ponto/portas/celula.py:1526-1546`)
+
+O padrão é **Transactional Outbox — O-OUTBOX**. Já existem o escritor `emitir_evento_celula`, os campos `pedido_recalculo` e `recalculado_em`, e o consumidor financeiro de regenerações, que reaproveita `recalcular_fechamento_mes`. A migração do fechamento da batida para esse mecanismo é candidata, com identidade do fato, atomicidade e idempotência a demonstrar. (`app/docs/GLOSSARIO.md:17`, `app/ponto/portas/celula.py:1488-1514`, `app/escala/models.py:1987-2017`, `app/chamados/reconciliador.py:1591-1592,1635-1660`)
+
+O plano exige contrato de entrada com tabela, chave de idempotência, consumidores e vigias, custo antes/depois pela porta real e capacidade de processamento. (`app/docs/PLANO-PADROES.md:10,15-22`)
+
+## 17/12 23:50 · sessao 1e7c1425df69 · O122-ETAPA-2 · construtor · origem=Code
+
+**O122-ETAPA-2 c9 — cura entregue na cópia.**
+
+- **B1:** busca pelo nome canônico, descritor do desenho e horários das pausas, mantendo a proteção do cadastro legado. `app/core/templatetags/hasner_filters.py:212`
+- **B2:** aviso com os tipos inalcançáveis, suas pessoas e respectivos contadores. `app/escala/views.py:236` · `app/templates/escala/_tipos_resultado.html:66`
+
+**RED-CERTO**
+
+- `m18_busca_sem_texto_exibido_e_canonico` restaura a busca reduzida da c8. Selo em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:398`.
+- `m19_omitir_tipos_inalcancaveis` suprime o aviso, mantendo a divergência do contador. Selo em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:251`.
+
+A sonda em memória reproduziu ambos os defeitos na c8 e nos respectivos mutantes. Os dois diffs passaram no `git apply --check`. `app/r.md:11`
+
+A suíte Django, os REDs executados e a aplicação de m01–m17 permanecem **[nao verificado]**. `app/r.md:9`
+
+Mutantes e mensagem do commit único com `LEI-AKITA` entregues em [r.md](/home/ronald/wt-codex-o122-etapa-2-234358/app/r.md). [nao verificado]
 
 ## 17/12 23:44 · sessao 131b3e307dd4 · O122-ETAPA-2 · sonda · origem=Code
 
@@ -1618,188 +1737,4 @@ A cura conserva a validação na origem e dispensa mecanismo novo. Sua execuçã
 
 Conferência exclusivamente em leitura. Identidade independente do HEAD [nao verificado].
 
-## 17/12 22:56 · sessao 78ca6ecd7c49 · - · - · origem=Ronald (tmux)
-
-- A recusa do oráculo deve ser identificada no registro específico de `fechamento.py:1510-1514`, verificando `RecusaDeProcedencia` no argumento da mensagem. A lista de campos pode ser extraída de `_sem_dono` em `dia_pago.py:349-353`, validada contra `CAMPOS_DIA` em `dia_pago.py:34-40`. O mensal continua em `fechamento.py:1522-1527`.
-- As subfases do cartório devem usar tempos exclusivos na mesma pilha de fases da v2. Instrumentar `julgar_celula`, `julgar_colab`, `_julgar_colab_corpo`, `chamados_que_falam_de_batida`, `ata_do_dia`, `lampadas_do_dia`, `impressao_insumos`, `dispensar_por_ausencia`, `insumos_da_ata`, `_reescrita_da_folga_cobrada` e `aplicar_precedencia_na_celula`. (`app/ponto/services/cartorio.py:2397,1006,1271,133,763,630,500,851,888,2506,2372`).
-- Convém medir também montagem de grade, classificação, carregamento de cadastro, encerramentos, fábrica e reconciliação de cluster, quando chamadas dentro da fase cartório. (`app/ponto/services/cartorio.py:1160-1172,1318,1329,1370-1374`).
-- Os aliases importados estaticamente para `carimbar` e `carimbar_precedencia` exigem instrumentação nas duas referências, com o mesmo nome de função no agregado. (`app/ponto/services/cartorio.py:32`, `app/ponto/portas/celula.py:1786,1810`).
-- O callback `julgar_apos_commit` possui guarda explícita contra execução no atomic. Conservar a indicação de drenagem parcial quando aparecer. (`app/ponto/services/cartorio.py:2429-2435`).
-- O runner executa a sonda com `exec(open(...).read())`. Mapear `<string>` do traceback para `decomp_c3.py`. (`bin/sombra.sh:618-627`).
-
-Execução da proposta [nao verificado]. Nenhum arquivo alterado.
-
-## 17/12 22:56 · sessao 4d8887aa4b6a · - · - · origem=Ronald (tmux)
-
-- A porta real é `registrar_batida` (`app/ponto/registro_batida.py:171-230`), chamada pela API em `app/api/views.py:658-674`. A reprodução dos argumentos originais HTTP permanece [nao verificado].
-- O preparo alternativo consiste em carregar a batida original, reservar um timestamp anterior ao mínimo daquele colaborador por três dias e executar `QuerySet.update(timestamp=..., retratada_em=b.timestamp, aprovada=False)`, preservando a PK e as FKs, dentro do atomic. Retratar isoladamente não permite recriação, pois a porta deduplica pela chave exata independentemente da retratação (`app/ponto/registro_batida.py:185-201`, `app/ponto/models.py:107-113`). A execução do preparo permanece [nao verificado].
-- A equivalência à fotografia anterior não pode ser demonstrada. Existem efeitos persistidos anteriormente pelos receivers (`app/ponto/signals.py:45-62,167-176,245-276`) e relações de episódio que permanecem vinculadas à PK original (`app/chamados/models.py:2957-2962`). O roteiro deve registrar a aproximação e seu limite.
-- O timestamp de estacionamento deve evitar expansão excessiva do histórico, pois as marcas cruas reapresentam retratadas e podem ampliar a carga temporal (`app/ponto/turnos.py:3117-3137,3185-3225,3239-3243`).
-- `--rodar` executa o roteiro no banco sombra existente após importar a lavra atual, conforme `bin/sombra.sh:136-167,618-627`. Uma fotografia imediatamente anterior a cada batida permanece [nao verificado].
-
-## 17/12 22:55 · sessao 5bb073a91f20 · - · - · origem=Ronald (tmux)
-
-- V1 mediu o conjunto de 15–16/12 e encontrou 70 medidas lentas. Inclua prioritariamente os IDs de ambos os dias, com controles exclusivamente de 16/12. `app/docs/RELATO.md:9556,9590,9592`.
-- A lista integral e o cabeçalho de `x_1_fases.tsv` estão [nao verificado]. Os três IDs recuperáveis são 183393, 183395 e 183456, citados no anexo x_1. Aceitar manifesto de IDs internos em `/sombra/decomp_c3_lentas.json`, registrar explicitamente a cobertura incompleta quando ausente.
-- `bin/sombra.sh:618-628` executa o script em `logs/sombra/`, montado em `/sombra` conforme `bin/sombra.sh:182-192`. O mecanismo disponível restaura o dump atual ou último backup, sem fotografia individual por batida. `bin/sombra.sh:327-351`.
-- Estimar capacidade após piloto contabilizando preparo, porta, drenagem, rollback e atributos. Priorizar todas as lentas e selecionar controles cada k-ésima posição por `criado_em,pk`, com teto de 1470 segundos e reserva de 30 segundos. O custo integral do novo preparo permanece [nao verificado].
-
-## 17/12 22:55 · sessao f9df1d16322b · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: cadeia t5 | onde: app/ponto/tests/test_teto_vira_aviso.py:84
-
-As quatro falhas eram de fixture.
-
-- **Comercial:** corrigi o cadastro dominical e a geração do DNA pelo produtor real. [test_teto_vira_aviso.py:191](/home/ronald/wt-codex-motor-le-o-turno-224710/app/ponto/tests/test_teto_vira_aviso.py:191)
-- **O95:** a batida posterior era absorvida como volta de pausa. Corrigi seu horário para exercitar o fecho de 26 h. Ambos os subtestes passaram no ensaio isolado. [test_teto_vira_aviso.py:84](/home/ronald/wt-codex-motor-le-o-turno-224710/app/ponto/tests/test_teto_vira_aviso.py:84)
-
-**Entrega:** [r.md](/home/ronald/wt-codex-motor-le-o-turno-224710/app/r.md), com causas, evidências, três mutantes aplicáveis e mensagem de commit LEI-AKITA. As 43 asserções foram preservadas. [r.md:17](/home/ronald/wt-codex-motor-le-o-turno-224710/app/r.md:17) [nao verificado]
-
-Django integrado e execução dos M1–M12 herdados [nao verificado].
-
-O diff está na cópia. O commit ficou pendente pela proibição expressa de `git commit` e escrita em `.git*`. [nao verificado]
-
-## 17/12 22:54 · sessao bbbd4b70a073 · O122-ETAPA-2 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 8 | proximo: proteger a busca textual contra cadastro legado inválido e selar as três leituras | onde: app/escala/views.py:95
-
-## BLOQUEIO
-
-**A c7 resolveu integralmente o bloqueio específico da c6.** Resta uma regressão da obra diante de cadastro legado. `app/escala/views.py:130` · `app/escala/models.py:433`
-
-Uma escala semanal antiga com `dias_trabalho_semana='7'` e horário de 08:00 a 12:00 fornece um contraexemplo:
-
-- A validação anterior permitia esse CSV preenchido. A nova validação impede sua gravação, mas os registros anteriores continuam possíveis. `x_1_diff.txt:7` · `app/escala/models.py:837`
-- A busca textual chama `nome_canonico()` de todo o catálogo, que tenta acessar `_WD[7]` e lança `IndexError`. Uma escala inválida pode derrubar a busca por outra escala válida. `app/escala/views.py:151` · `app/escala/models.py:433` · `app/escala/models.py:471`
-- O JSON também passou a ter esse caminho de erro. O rótulo visual da base já possuía tratamento de exceção para cadastro ilegível. Portanto, existe regressão de leitura além do defeito cadastral preexistente. `app/escala/views.py:277` · `app/core/templatetags/hasner_filters.py:79` · `x_1_diff.txt:1`
-
-O mutante m13 registra inclusive um erro no teste que aceita uma escala válida e tenta buscar depois da gravação inválida. O traceback completo e a existência desse cadastro na frota estão [nao verificado]. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:376` · `x_9_red.txt:53`
-
-## Conferência específica da c7
-
-| Pergunta | Veredito |
-|---|---|
-| Exclusão concorrente com texto | Curada. O tipo ausente sai da população antes da montagem de `textos`. `app/escala/views.py:130` |
-| Painel do tipo excluído | Curado. O grupo ausente jamais chega a `por_id[pk]`. `app/escala/views.py:132` · `app/escala/views.py:203` |
-| Total sem busca | Curado. `total`, `uso` e painel derivam da população já filtrada. `app/escala/views.py:162` · `app/escala/views.py:200` |
-| Catálogo avaliado duas vezes | Uma avaliação SQL. As iterações posteriores reutilizam o cache do mesmo `QuerySet`. `app/escala/views.py:131` · `app/escala/views.py:194` |
-| Consulta adicional | Zero introduzidas pela c7. `app/escala/views.py:130` |
-| Criação concorrente | Continua protegida pela avaliação do catálogo depois dos vínculos. `app/escala/views.py:116` · `app/escala/views.py:131` |
-| JSON fora do filtro do catálogo | Continua usando os tipos carregados pelos próprios vínculos. Pode devolver o retrato anterior à exclusão numa requisição concorrente. Comportamento preservado pelo brief. `app/escala/views.py:140` · `app/escala/views.py:277` |
-| Praça e posto sem pessoa | Possível. Os mapas de opções são montados antes da retirada da pessoa. Se ela era a única daquele posto e praça, ambos continuam oferecidos com zero pessoas. **FILA 7.** `app/escala/views.py:117` · `app/escala/views.py:132` · `app/escala/views.py:162` |
-
-Uma eventual exclusão do posto entre as leituras também produziria `KeyError` em `postos[vinculo.posto_id]`. Contudo, o posto tem referências protegidas e seu admin é somente leitura. Porta normal que permita concretizar essa exclusão [nao verificado]. `app/escala/views.py:125` · `app/escala/models.py:1009` · `app/colaboradores/admin.py:33` · `app/core/admin.py:65`
-
-## Conferência dos 11 pontos
-
-**1. Escritores e leitores.** `_pessoas_por_tipo` produz os grupos em memória. A lista deriva `uso`, o fragmento reutiliza a lista e o JSON serializa o mesmo agrupador. O painel lê `grupos_painel`. A lixeira lê `editavel`, `tem_vinculo` e `tem_filha`. A exclusão efetiva reconsulta as referências e grava por `excluir_tipo()`. Permanecem duas contagens cadastrais na exclusão e uma consulta de vigência no quadro DP, para perguntas distintas do uso diário. `app/escala/views.py:158` · `app/escala/views.py:194` · `app/escala/views.py:262` · `app/escala/views.py:275` · `app/escala/views.py:317` · `app/escala/services/cadastro_tipo.py:415` · `app/templates/escala/_tipos_resultado.html:49`
-
-**2. Universo de pessoas.**
-
-| Caso | Resultado |
-|---|---|
-| Desligado ou afastado | Conta se a juíza ainda devolver vínculo para o dia. `app/escala/views.py:115` |
-| Sem vínculo decidido | Fica fora. `app/escala/views.py:123` |
-| Dois vínculos sem geradora | Vence o maior par `(ativa, data_inicio)` entre os vigentes. `app/escala/alimentacao.py:294` |
-| Célula com geradora de outro tipo | Conta na escala da geradora válida. `app/escala/alimentacao.py:281` |
-| Geradora de outra pessoa | Fica fora, mesmo havendo vínculo concorrente. `app/escala/alimentacao.py:150` · `app/escala/alimentacao.py:290` |
-| Futuro ou encerrado antes de hoje | Fica fora, inclusive se apontado pela célula. `app/escala/alimentacao.py:292` |
-| Encerrado hoje | Conta, pois o fim é inclusivo. `app/escala/alimentacao.py:224` |
-
-O desligamento fecha vínculos ativos já iniciados e preserva os futuros existentes para correção cadastral. `app/colaboradores/services/desligamento.py:185` · `app/colaboradores/services/vinculo.py:853`
-
-**3. Filtro.** Praça E posto do vínculo decidido E `q`. Posto inválido resulta em zero pessoas. Espaços são descartados, aspas são literais e a querystring é codificada. O texto usa trecho contínuo em maiúsculas, preservando acentos. A busca antiga dobrava acentos e aceitava termos separados. A busca de um ou dois dígitos até 23 continua usando a faixa da hora inicial, conforme a decisão da c3. `app/core/filtro.py:68` · `app/core/filtro.py:181` · `app/core/filtro.py:200` · `app/core/filtro.py:208` · `app/escala/views.py:100` · `app/static/js/hasner-filter.js:4`
-
-**4. Partial compartilhado.** Três consumidores encontrados:
-
-- Plano de Escalas — `app/templates/escala/tipos_lista.html:71`
-- Drawer do Holerite — `app/templates/holerite/_drawer_celula.html:49`
-- Retrato da Folha — `app/templates/folha/retrato_folha.html:50`
-
-Somente o Plano fornece as novas chaves. As demais telas seguem com faixa, escala, rótulo e placeholder padrão. Comparação do HTML renderizado [nao verificado]. `app/templates/core/_filtro_universal.html:22` · `app/templates/core/_filtro_campos.html:56` · `app/templates/core/_filtro_campos.html:91` · `app/escala/views.py:229`
-
-**5. JS e IDs retirados.** A busca na árvore não encontrou outro leitor executável das funções removidas. Os testes anteriores que usam `form-raiz-*` e `filho-row-*` continuam atendidos. A memória dos grupos e a busca por horário permanecem. Desapareceram a busca dentro do grupo, a dica visível de horários e o clique genérico na linha. A retirada da busca interna foi expressamente decidida na c3. `app/escala/tests/test_ui_editar_raiz.py:30` · `app/escala/tests/test_o74_pilula_le_desenho.py:27` · `app/templates/escala/tipos_lista.html:89` · `app/templates/escala/_tipos_resultado.html:31` · `x_2_brief.md:20`
-
-**6. Gestos.** O contador tem prova em Chromium de preservação dos grupos, inclusive antes do *settle*. Lápis e `+` dentro do `summary` interrompem a propagação. A lixeira fica fora do `summary`. Sem JS, `details` funciona nativamente, contador e lápis navegam pelo `href`, `+` fica inerte e a lixeira navega diretamente ao GET de exclusão. Prova em navegador dos gestos sem JS, lápis, `+` e lixeira [nao verificado]. `app/templates/escala/_tipos_resultado.html:7` · `app/templates/escala/_tipos_resultado.html:20` · `app/templates/escala/_tipos_resultado.html:27` · `app/templates/escala/_tipos_resultado.html:50` · `app/escala/tests/test_o122_etapa2_clique.py:194`
-
-**7. Permissão e dados pessoais.** Para autenticado sem `ver_escalas`, lista e JSON comuns recusam com 302, fragmento com 204 e aviso. O JSON acrescenta o posto do vínculo. O painel entrega ID, nome, matrícula, empresa e posto. O CPF cadastrado serve à busca, podendo o valor digitado em `q` reaparecer no campo, chip e URL. `app/escala/views.py:187` · `app/escala/views.py:274` · `app/colaboradores/mixins.py:334` · `app/core/respostas.py:159` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:532` · `app/templates/core/_filtro_campos.html:107`
-
-**8. Custo e ciclo.**
-
-| Leitura | Consultas de dados, fora da casca |
-|---|---:|
-| Lista ou fragmento | Até 7 |
-| Lista DP | Até 8 |
-| JSON | Até 5 |
-| JSON textual | Até 6 |
-
-Os tetos vêm do carregamento em lote e dos testes de crescimento. A memória cresce linearmente com colaboradores, células do dia, vínculos candidatos, postos, tipos e blocos. Mesmo o JSON de um tipo carrega toda a população. SQL efetivo, memória em bytes e tamanho da frota [nao verificado]. `app/escala/alimentacao.py:332` · `app/escala/views.py:114` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:452` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:504`
-
-Um ciclo em `template_pai` é inalcançável pela recursão iniciada nas raízes de pai nulo. Ele pode, contudo, esconder tipos que contribuem para `fu.n`. **FILA 8.** `app/escala/views.py:167` · `app/escala/views.py:231`
-
-## 9. Selos e mutantes
-
-As três provas novas da c7 mordem exatamente os sintomas da c6, nas duas rotas.
-
-| Teste | Mutantes derrubados | [nao verificado]
-|---|---|
-| `test_busca_textual_omite_tipo_excluido...` | c7_1. Dois erros registrados. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:213` |
-| `test_painel_de_tipo_excluido...` | c7_1 e c7_2. Dois erros por mutante. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:223` |
-| `test_total_sem_busca_nem_painel...` | c7_1, c7_2 e c7_3. Duas falhas por mutante. Também exige os números íntegros antes da exclusão. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:233` |
-
-O registro confirma a distribuição esperada. A correspondência com `KeyError` e total divergente é demonstrável pelo código anterior. Tracebacks integrais [nao verificado]. `x_9_red.txt:2` · `x_6_delta_c7.txt:1`
-
-Os demais grupos de mutantes registrados cobrem:
-
-- m01–m05: clique, grupo aberto e fechado, recarga, filtro e ausência de painel sem clique. `app/escala/tests/test_o122_etapa2_clique.py:194`
-- m06–m09: faixa horária, prioridade numérica e nome canônico. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:309`
-- m10–m12: praça cumulativa e virada local. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:413`
-- m13–m15: validação dos dias e consultas de blocos. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:36` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:504`
-- m16–m17: ordem das leituras e descarte silencioso dos tipos criados e excluídos. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:148` · `x_9_red.txt:1`
-
-Os demais testes possuem asserts específicos de vigência, geradora, paridade, lixeira, permissão, consultas e URLs. Seus REDs isolados pelo motivo pretendido estão [nao verificado]. `app/escala/tests/test_escala_roster.py:49` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:118` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:435`
-
-**Mutante que falta:** usar uma escala legada com dia fora do domínio, já existente antes da validação nova, e buscar outra escala válida. Também falta a exclusão concorrente da única pessoa de um posto e praça distintos. Os três testes da c7 usam o mesmo posto para ambas as pessoas. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:190` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:376`
-
-## 10. Classes de falha e FILA
-
-A nova contagem diária usa a juíza existente, lê o relógio local na borda e centraliza lista, painel e JSON. L1 fica atendida na exclusão concorrente corrigida pela c7. L6 usa o aplicador universal e contempla a interpretação horária aprovada. L8 usa o diálogo da casa. A duração necessária para avaliar L5 está [nao verificado]. `app/escala/alimentacao.py:332` · `app/escala/views.py:134` · `app/escala/views.py:190` · `app/escala/views.py:277` · `app/templates/core/_dialogo.html:223`
-
-Os oito itens de FILA são:
-
-1. **Juiz duplicado, L2 e L4.** Elegibilidade da lixeira calculada na apresentação e na porta. Leitores sem edição ainda veem controles de escrita, e filha de sistema oferece lápis que recebe 400. `app/escala/views.py:195` · `app/escala/views.py:308` · `app/escala/views_wizard.py:65` · `app/templates/escala/_tipos_resultado.html:37`
-2. **Sem JS.** `+` inerte e exclusão direta por GET, herdados. `app/templates/escala/_tipos_resultado.html:27` · `app/templates/escala/_tipos_resultado.html:50` · `x_1_diff.txt:1`
-3. **L7 e L10.** Legenda embarcada e emojis de lua, cópia e lixeira, herdados. `app/docs/LEIS-UI.md:77` · `app/docs/LEIS-UI.md:120` · `app/templates/escala/_tipos_resultado.html:42`
-4. **Relógio legado.** O desvínculo ainda usa `datetime.date.today()`. `app/escala/views.py:421`
-5. **CSV com dois leitores.** Cadastro e rótulo aceitam vírgula sobrando, enquanto `eh_dia_trabalho()` pode lançar `ValueError`. `app/escala/models.py:410` · `app/escala/models.py:969`
-6. **Derivação paralela de rótulo.** Personalizada legada sem blocos pode exibir `horarios_por_dia`, mas omiti-los em `nome_canonico()`. `app/escala/models.py:449` · `app/escala/models.py:517`
-7. **Opções fora da população final.** Praça e posto podem sobreviver à exclusão do último tipo que lhes fornecia pessoa. `app/escala/views.py:120` · `app/escala/views.py:132`
-8. **Hierarquia legada cíclica.** Tipo invisível na árvore pode contribuir para o total. Existência na frota [nao verificado]. `app/escala/views.py:167` · `app/escala/views.py:231`
-
-## 11. Portas de gravação de TipoEscala
-
-| Porta | Caminho |
-|---|---|
-| Wizard, criação e edição | `app/escala/views_wizard.py:108` → `app/escala/services/cadastro_tipo.py:309` |
-| Correção de folgas pelo chamado | `app/chamados/services/limbo_folgas.py:92` |
-| Admin | `app/escala/admin.py:24` → `app/escala/services/cadastro_tipo.py:379` |
-| Cópia | `app/escala/services/cadastro_tipo.py:393` |
-| Derivação automática | `app/escala/services/escala_auto_executor.py:84` → `app/escala/services/cadastro_tipo.py:440` |
-| Reclassificação | `app/escala/services/cadastro_tipo.py:136` |
-
-Todas essas gravações chegam a `save()`, `full_clean()` e `_validar_semanal()`, inclusive com `update_fields`. `app/escala/models.py:899` · `app/escala/models.py:934` · `app/escala/models.py:356`
-
-- Espaços e vírgula final com dias válidos são aceitos.
-- Campo vazio em ciclo não semanal é aceito.
-- Campo herdado com dias válidos é aceito em qualquer ciclo.
-- CSV inválido legado pode barrar edição, cópia e reclassificação, mesmo quando o ciclo já deixou de usar o campo. `app/escala/models.py:410` · `app/escala/models.py:837` · `app/escala/services/cadastro_tipo.py:264` · `app/escala/services/cadastro_tipo.py:406`
-
-`update`, `bulk_update`, `bulk_create` e fixtures brutas podem contornar `save()`. Não localizei porta normal que grave esse CSV por tais caminhos. Fixture, semente ou cadastro legítimo atingido na frota [nao verificado]. `app/escala/models.py:934` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:438`
-
----
-
-A medida fornecida registra **5 pessoas e 5 tipos com contagem alterada**. A candidata registra **1.591 testes verdes**. Causas individuais, ocorrências reais de 500 e reexecução independente [nao verificado]. `x_4_medida.txt:3` · `x_9_red.txt:1` [nao verificado]
-
-Conferência realizada somente em leitura, sem subagentes. Houve releitura de uma janela de `tipos_lista.html` após saída truncada. A cópia contém o filtro e os três testes da c7. Confirmação independente do HEAD [nao verificado], pois a cópia não contém metadados Git. `app/escala/views.py:130` · `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:213`
-
-_4015 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4020 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
