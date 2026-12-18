@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 05:51:13.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (17.0 MB). Acoes na janela: **830**.
+**Medido em 18/12/2026 05:54:30.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (17.0 MB). Acoes na janela: **831**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:54:28 | Bash | Wait for next result | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
 | 05:49:22 | Bash | Triage and record O122 verif, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 bin/disjuntor.py --triagem logs/O122-ETAPA-2/verif_c13/r.md procedente 2>&1 \| tail -1; python3 $S/marca.py O122-ETAPA-2 "colhido O122-ETAPA-2 verif_c13/r.rc (05:49 rc=0): achado \| bloqueia 0 \| fila 10 (B novo fechado; B1 na fila pelo LACO c12); proximo: inteira c13 (mutantes + suite), opus final, smoke de clique  ...` |
 | 05:49:18 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/O122-ETAPA-2; head -1 $O/verif_c13/r.md \| cut -c1-300; grep -n "^### B\\|^## B\\|BLOQUEIO" $O/verif_c13/r.md \| head -8 \| cut -c1-250` |
 | 05:47:13 | Bash | Record O122 volta, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py O122-ETAPA-2 "colhido O122-ETAPA-2 volta_c13/r.rc (05:47 rc=0): volta larga verde com os estaticos; verificador c13 aberto" "- travada por: logs/O122-ETAPA-2/verif_c13/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
