@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 04:18** · publicado em **18/12/2026 04:18** (UTC-3)
+> Ultima resposta processada: **18/12/2026 04:25** · publicado em **18/12/2026 04:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 04:25 · sessao ebb671270911 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+# INTERVALO-PRE-ASSINALADO-CONTRATO — c62
+
+**Cura entregue na cópia. Certificação oficial pendente.**
+
+A procedência julgada acompanha o dia durante a herança e a virada. A chave da pausa rejeita datas de origem civil, atribuindo `None` e chave própria ao par. `app/ponto/motor_calculo_v2.py:2783-2830`
+
+## RED-CERTO
+
+Ensaio em memória, com dublês de infraestrutura e execução do código da cópia.
+
+| Execução | Resultado |
+|---|---|
+| Base c61 + RED | 420 minutos em vez de 480 |
+| Cura c62 | 30 testes verdes | [nao verificado]
+| Mutante c62 | Mesma falha de 420 contra 480 |
+| Controle com ambos os pares julgados | Verde | [nao verificado]
+
+`app/ponto/tests/test_intervalo_pre_assinalado.py:47,108-134`
+
+A execução Django dos 13 módulos foi bloqueada pela ausência de `django.core` (`app/manage.py:11`). A correspondência exata entre a lista reconstituída e os módulos do x_2 permanece [nao verificado].
+
+## Mutante `c62_aceita_dia_civil_herdado`
+
+Restaura a aceitação do dia civil herdado. O RED falha na asserção de minutos trabalhados. `app/ponto/tests/test_intervalo_pre_assinalado.py:132`
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2783,8 +2783,7 @@
+         def chave_da_pausa(entrada, dia_atribuido):
+             entrada_local = localizar(entrada)
+             # A pausa exige o dia julgado, inclusive quando a data veio por herança.
+-            dia = dia_atribuido if (entrada_local in _dia_turno_juiz
+-                                    and entrada_local not in entradas_com_dia_civil) else None
++            dia = dia_atribuido if entrada_local in _dia_turno_juiz else None
+             # Cada par sem dia julgado tem sua própria apuração, como o avulso.
+             return dia, entrada_local if dia is None else None
+ 
+```
+
+## Entrega
+
+Dois arquivos preparados para os commits RED e cura, reservados ao Code pela proibição expressa do brief. [nao verificado]
+
+- `app/ponto/tests/test_intervalo_pre_assinalado.py:108`
+- `app/ponto/motor_calculo_v2.py:2760`
+
+Corpo preparado para a cura:
+
+```text
+OBRA: INTERVALO-PRE-ASSINALADO-CONTRATO
+LEI-AKITA: origem=_dia_turno_juiz,
+testemunha=chave_da_pausa, RED=c62,
+juizes novos=0, padrao=juiz unico
+```
+
+Suite oficial e certificação Code/Opus [nao verificado]. [nao verificado]
 
 ## 18/12 04:18 · sessao a117fc4941f8 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -1559,105 +1619,4 @@ Pronto da cura exige RED, MORDE, bateria completa e inteira verde, preservando o
 
 Implementação e certificação da proposta [nao verificado].
 
-## 18/12 02:54 · sessao 32c343f5a4f1 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
-
-**OBRA: SELOS-LENTOS-CENSO-300 — bw1 parcialmente construída, bloqueada pela LISTA FECHADA.**
-
-### Cura entregue
-
-- O executor coleta `pg_database` e a lista de nomes no host, monta os arquivos somente para leitura e preserva o isolamento de `/run` e da rede. `bin/suite_impacto_host.sh:58-105`.
-- Os dois selos consomem `SELOS_MUNDO_DIR` e preservam a medição direta quando chamados manualmente. Medição indisponível resulta em vermelho. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:38-50`, `bin/tests/test_publicacao_sem_nome.sh:37-59`.
-- O tempo da aquisição é descontado do teto do selo. `bin/suite_impacto_host.sh:9-24,58-64`.
-
-### Bloqueio dos três selos restantes
-
-O JUIZ-FECHADA também proíbe selos que nomeiam arquivos protegidos em comentários ou código. `bin/codex_pergunta.sh:293-302`.
-
-| Selo protegido | Ocorrência |
-|---|---|
-| Inventário pessoal | `bin/tests/test_inventario_pessoal_no_commit.sh:6` |
-| Prepush | `bin/tests/test_prepush_testa_o_commit.sh:4,59` |
-| Cpuset | `bin/tests/test_cpuset_de_teste.sh:23` |
-
-Esses três arquivos precisam da construção pelo Code.
-
-### RED observado
-
-| Caso | Antes | Depois |
-|---|---|---|
-| Lista de bancos limpa | Vermelho | Verde | [nao verificado]
-| `sombra` ou `juliani_ref_x` | Sem medição | Vermelho pelo banco proibido |
-| Leitura falha ou vazia | Sem leitura do host | Vermelho |
-| Publicação limpa | Vermelho | Verde | [nao verificado]
-| Publicação com nome sintético | Sem medição | Vermelho pelo achado |
-| `docker ps` falho | Falso verde | Falso verde, pendente | [nao verificado]
-
-Fonte do ensaio local com dublês: `bin/tests/test_suite_impacto_host_mundo.sh:135-167`.
-
-O novo teste permanece com **rc 1 exclusivamente pelo cpuset protegido**. Os sete testes existentes do executor passaram localmente. `bin/tests/test_suite_impacto.py:957-1041`.
-
-### Mutantes para o verificador
-
-**m_bw_socket_montado** — o dublê de bwrap acusa exposição do socket. `bin/tests/test_suite_impacto_host_mundo.sh:37`.
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -105 +105 @@
--  bwrap --die-with-parent --unshare-net --unshare-pid --ro-bind / / --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run \
-+  bwrap --die-with-parent --unshare-net --unshare-pid --ro-bind / / --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run --ro-bind /run/docker.sock /run/docker.sock \
-```
-
-**m_bw_ausente_lista_vazia** — os casos de leitura falha e vazia devem matar o mutante. `bin/tests/test_suite_impacto_host_mundo.sh:138-139`.
-
-```diff
---- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
-+++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
-@@ -45,2 +45 @@
--if ! _lista="$(_ler_bancos 2>/dev/null)" \
--   || [ -z "$_lista" ]; then
-+if ! _lista="$(_ler_bancos 2>/dev/null || true)"; then
-```
-
-**m_bw_docker_direto** — o selo volta a consultar Docker dentro do isolamento. `bin/tests/test_suite_impacto_host_mundo.sh:66,113-114`.
-
-```diff
---- a/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
-+++ b/bin/tests/test_ensaio_fora_do_postgres_de_prod.sh
-@@ -39 +39 @@
--  if [[ -v SELOS_MUNDO_DIR ]]; then
-+  if false; then
-```
-
-**m_bw_publicacao_docker_direto** — mesma regressão no selo de publicação. `bin/tests/test_suite_impacto_host_mundo.sh:148`.
-
-```diff
---- a/bin/tests/test_publicacao_sem_nome.sh
-+++ b/bin/tests/test_publicacao_sem_nome.sh
-@@ -38 +38 @@
--if [[ -v SELOS_MUNDO_DIR ]]; then
-+if false; then
-```
-
-**m_bw_cpuset_ps_falho** — mutante reservado à cura do Code. A forma abaixo é proposta para a futura implementação, ainda [nao verificado]. O RED existente está em `bin/tests/test_suite_impacto_host_mundo.sh:165`.
-
-```diff
--    nomes=$(docker ps --format '{{.Names}}' 2>/dev/null) || exit 1
-+    nomes=$(docker ps --format '{{.Names}}' 2>/dev/null || true)
-```
-
-### Estado da entrega
-
-Quatro arquivos construídos na cópia. A conclusão dos três selos protegidos, a medição real do host, a suíte inteira e a certificação dos mutantes permanecem pendentes [nao verificado]. [nao verificado]
-
-Commit reservado ao Code, conforme a proibição expressa do brief. Corpo previsto: [nao verificado]
-
-```text
-LEI-AKITA 6 e 8 — corrigir a fronteira de medição do MUNDO no executor confiável.
-
-OBRA: SELOS-LENTOS-CENSO-300
-```
-
-
-
-_4073 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4074 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
