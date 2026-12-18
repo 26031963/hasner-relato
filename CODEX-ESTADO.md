@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 19:36** · publicado em **18/12/2026 19:37** (UTC-3)
+> Ultima resposta processada: **18/12/2026 19:40** · publicado em **18/12/2026 19:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 19:40 · sessao 4df8ce87d035 · - · - · origem=Ronald (tmux)
+
+**Risco técnico confirmado no código.** A assinatura da lavra abrange empresa, colaborador, competência, limites da janela e feriados globais da janela acrescida de um dia em cada ponta. A conferência não relê a CCT efetiva. `app/ponto/services/fechamento.py:627-645,1563-1568,2261-2264`, `app/ponto/janelas.py:9`.
+
+- A supressão específica da REGEN acontece no plantio exportado, cujo mapa chega ao callback da batida criada. A publicação exige lavra efetiva e grade completa. `app/chamados/services/passivo_validado.py:534-550`, `app/ponto/registro_batida.py:255-277`, `app/ponto/portas/regen_exportada.py:284-306`.
+- CCT, aplicação de convenção e catálogo de tipos de ausência podem confirmar alterações em linhas diferentes das travadas pela REGEN. As portas não possuem recálculo mensal próprio. `app/core/views_config.py:260-347,390-433`, `app/core/services/aplicacao_convencao.py:100-159`, `app/ponto/services/ausencia.py:1946-1960`.
+- As travas do plantio incluem colaborador, disputa, chamado e pergunta. A aquisição da empresa pela regeneração de células é condicional. Após o commit, o callback adquire novamente empresa e colaborador, deixando possível uma escrita interposta inclusive para produtores que compartilham essas travas. `app/chamados/services/passivo_validado.py:431-449`, `app/chamados/services/materializacao.py:2367-2376`, `app/ponto/portas/celula.py:267-281`, `app/ponto/services/fechamento.py:2314-2334`.
+- O restante dos fatos, portas, recálculos e limites está detalhado nas mensagens de consolidação enviadas ao agente principal.
+
+A cura localizada, quando admitida pela medida, pode aproveitar a impressão efetiva dos quatro parâmetros CCT e a assinatura existente. A lavra já produz a régua por fatia e por dia. Reutilizar a mesma resolução de fatias e `get_motor_cct` na conferência preserva a autoridade existente. `app/core/regua_cct.py:396-489`, `app/ponto/services/fechamento.py:327-348,440-444,1000-1003`.
+
+O RED deve interpor o POST de CCT antes do callback real, combinando o cenário noturno R13 com o helper de R10/R11, e exigir a correção para 8 horas noturnas. Os testes existentes documentam os componentes, mas a execução e incidência em produção permanecem [nao verificado]. `app/chamados/tests/test_o317_b1_lavra_unica.py:473-508,606-712`.
+
+Nenhum arquivo foi alterado.
+
+## 18/12 19:40 · sessao c36e37d484b3 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+Registros atualizados conforme o censo.
+
+- Composição com 56 integrantes, incluindo `_identidade_batida` no índice 30. [Registro](/home/ronald/wt-codex-motor-le-o-turno-193300/app/core/tests/test_medida_turno_do_par.py:166)
+- Sítio de data registrado como classe P. O contrato agora apresenta zero divergências. [Registro](/home/ronald/wt-codex-motor-le-o-turno-193300/app/ponto/tests/test_contract_no_batida_date.py:402)
+- Contadores preservados em 9 e 54. [Medição](/home/ronald/wt-codex-motor-le-o-turno-193300/app/r.md:8)
+
+Os mutantes em memória, removendo separadamente cada inclusão, reproduziram as duas divergências originais. [Evidências](/home/ronald/wt-codex-motor-le-o-turno-193300/app/r.md:29)
+
+Certificação Django pendente do Code [nao verificado].
+
+**Entrega:** [r.md](/home/ronald/wt-codex-motor-le-o-turno-193300/app/r.md:1).
+
+## 18/12 19:39 · sessao 90979a1452b3 · - · - · origem=Ronald (tmux)
+
+**Frequência histórica [nao verificado].** A trilha permite contar REGENs registradas e alterações auditadas, mas não correlacioná-las com a janela crítica entre a leitura dos insumos e a conferência do callback.
+
+- A REGEN registra `LogAuditoria` com ação `regen_em_exportada`, PK do colaborador, competência, recorte, hashes, campos, régua e vínculos. A auditoria ocorre após a lavra, dentro do atomic. `app/ponto/portas/regen_exportada.py:271-328`.
+- `LogAuditoria.criado_em` registra a criação da linha, sem instante de início, commit ou callback. A auditoria é best-effort. `app/core/models.py:285-316`, `app/core/observ.py:94-110,128-153`.
+- A supressão do callback não registra decisão individual. `app/ponto/services/fechamento.py:2261-2264`.
+- CCT tem trilha dos valores anteriores e posteriores, mas alterações dos vínculos de praça ocorrem depois dessa trilha. Empresa, pela tela normal, grava diretamente sem registrar auditoria própria. `app/core/views_config.py:235-257,323-343`, `app/colaboradores/services/estrutura.py:18-22`.
+- A régua gravada inclui a distribuição de `DiaPago.versao_motor` e seu máximo `lavrado_em`. As linhas atuais substituem as anteriores. `app/folha/porta_export.py:286-293`, `app/ponto/services/dia_pago.py:394-395`.
+- Os eventos duráveis guardam solicitação e baixa, mas a baixa da REGEN usa o relógio da borda do ato. Eventos processados expiram após sete dias. `app/escala/models.py:2018-2035`, `app/chamados/tests/test_o317_b1_lavra_unica.py:643-665`, `app/chamados/reconciliador.py:1434,1631`.
+
+Não cabe entregar sonda histórica com números causais. A medida na sombra deve interpor commits pelas portas reais, após a leitura financeira e antes do callback, e confrontar o gravado com `recalcular_fechamento_mes(..., somente_leitura=True, calcular_devido=True)` por competência, colaborador, dia e rubrica. `app/ponto/services/fechamento.py:649-672`. A incidência histórica em produção permaneceria [nao verificado].
+
+**Decisão pela ENTRADA-DE-OBRA e LACO-MEDE-IMPACTO: medir antes de reentrar.** A medida de duas lavras consecutivas não estabelece a incidência da corrida. Se o impacto justificar cura, ampliar a conferência dos insumos existente, aproveitando a régua efetivamente lida pelo motor por fatia. `CLAUDE.md:233-238`, `app/docs/CORTES.md:717,724`, `app/ponto/services/fechamento.py:1563-1568`, `app/core/regua_cct.py:396-425`.
+
+O RED de CCT deve interpor a edição real da tela antes do callback e exigir a correção de 10,29 h para 8 h. R13 atual edita a CCT após o commit, e demonstra que o pedido independente corrige o gravado. `app/chamados/tests/test_o317_b1_lavra_unica.py:651-712`.
+
+**Perguntas de lei: 0.** `CLAUDE.md:193-203`, `app/docs/LEIS.md:59-61,161`.
 
 ## 18/12 19:36 · sessao 69dd5e82d736 · UI-SETAS-CLASSE · verificador · origem=Code
 
@@ -2765,121 +2813,4 @@ A repeticao reaproveita refs corretas e conserva patches anteriores divergentes 
 
 O aval permite remover copias sujas desde que a guarda seja realizada antes de cada remocao. A autorizacao expressa para retirar o piso e a conferencia integral do lote e [nao verificado]. [x_1_aval.txt:1]
 
-## 18/12 18:37 · sessao dd3d3cc269c1 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: corrigir o vínculo de escala da fixture R9 e repetir o controle | onde: app/ponto/tests/test_envio_justificativa_unico.py:319
-
-## 1. Cadeia completa da execução
-
-1. **A porta web identifica corretamente o dia do início.** `abrir_justificativa` chama `_abrir_justificativa_fluxo`, que encaminha o PK da entrada e a saída informada para `enviar_justificativa_colaborador`. O serviço encontra o turno aberto pelo PK e adota seu `data_turno`, 20/11. A cobrança é selecionada pela data da célula vinculada.  
-   `app/ponto/views.py:1575-1589`, `app/ponto/views.py:1618-1642`, `app/ponto/services/justificativa.py:76-90`, `app/chamados/juizes.py:103-104`.
-
-2. **A justificativa é inicialmente criada pendente.** Seu `post_save` chama `_cartorio_post_save_justificativa`, que executa `_julgar_dias` e chega a `julgar_celula` ainda durante o envio.  
-   `app/ponto/services/justificativa.py:163-172`, `app/ponto/signals.py:197-204`, `app/ponto/signals.py:97-114`.
-
-3. **`classificar_dia` determina o novo veredito.** O ramo exato é o de `PREVISTO_COM_DIA_INDEFINIDO`, com estas condições simultâneas:
-
-   - célula de trabalho sem vínculo válido;
-   - zero minutos previstos;
-   - data civil passada;
-   - dia igual ou posterior à adesão;
-   - nenhuma cobrança com fio vivo;
-   - nenhuma cobertura integral aprovada.
-
-   `app/ponto/supra_juiz.py:211-224`, `app/ponto/supra_juiz.py:505-507`. O mapeamento desse código produz `indefinida`. `app/escala/models.py:1773-1789`.
-
-4. **O próprio cartório encerra o chamado.** `_protesta` retorna falso porque a ata recém-calculada tem `tipo_dia='folga'`, mesmo com `CelulaDia.trabalha=True`. O chamado entra em `_cand_porm` e passa por `transicionar_com_pauta(... ato=x.reconciliar)`.  
-   `app/ponto/services/cartorio.py:1713-1714`, `app/chamados/juizes.py:507-522`, `app/ponto/services/cartorio.py:1828-1851`.
-
-   Para `turno_aberto`, `premissa_regularizada` consulta `_celula_furada`. Esta encontra a ata de folga, recua para 19/11 e, como a fixture não possui célula nessa data, considera regularizada a premissa. `reconciliar` grava o encerramento.  
-   `app/chamados/models.py:1381-1402`, `app/chamados/juizes.py:555-568`, `app/chamados/models.py:695-710`.
-
-5. **`rejeitar_justificativas_dos_chamados` rejeita a pendente.** Ela já pertence ao chamado por `chamado_origem`. Após o sucesso do fechamento e a verificação das retenções, `_gravar_rejeicao` grava `status='rejeitada'` e acrescenta exatamente o motivo observado em x_1.  
-   `app/ponto/services/cartorio.py:1856-1859`, `app/ponto/services/cartorio.py:44`, `app/ponto/services/justificativa.py:454-467`, `app/ponto/services/justificativa.py:555-572`, `app/ponto/services/justificativa.py:474-487`.
-
-**A ordem é importante.** O veredito é calculado e disponibilizado em memória antes do fechamento. O gate consulta a ata desse julgamento. A gravação definitiva de `indefinida` ocorre pela operação `lavrar_veredito`, seguida de `carimbar`.  
-`app/ponto/services/cartorio.py:1785-1789`, `app/chamados/juizes.py:477-491`, `app/ponto/services/cartorio.py:2183-2214`, `app/ponto/portas/celula.py:1724-1732`.
-
-## 2. Por que a entrada de 19:00 vira órfã
-
-Falta **o vínculo `EscalaColaborador` vigente no dia, associado a um `TipoEscala` válido**. A fixture cria o colaborador e fabrica células com `trabalha=True`, sem esse cadastro.  
-`app/ponto/tests/test_envio_justificativa_unico.py:34-59`.
-
-A grade procura o vínculo e, encontrando `None`, pula a montagem dos marcos antes mesmo de consultar o DNA. Produz folga, zero minutos previstos e devolve a entrada não consumida como órfã. Isso explica as quatro variantes de x_1, inclusive aquelas com DNA preenchido.  
-`app/escala/utils.py:1746-1755`, `app/escala/utils.py:1923-1946`, `app/escala/utils.py:1961-1983`.
-
-O pareador de turnos admite uma entrada sem saída mesmo sem escala. Por isso a porta consegue selecionar o turno aberto enquanto a grade registra a mesma entrada como órfã.  
-`app/ponto/turnos.py:319-331`, `app/ponto/turnos.py:1917-1933`.
-
-A prova mais direta da incoerência da fixture está no próprio produtor de células. `montar_dna(None, data, True)` levanta `ValueError`. A geração regular grava vínculo gerador e DNA correspondente.  
-`app/ponto/management/commands/gerar_celulas.py:73-113`, `app/ponto/portas/celula.py:1453-1473`.
-
-## 3. Pode acontecer em produção?
-
-**Com vínculo vigente, célula e previsão coerentes, o mesmo ramo de `indefinida` é impossível.** `_insumos_do_vinculo` devolve `sem_vinculo_em_dia_de_trabalho=False`.  
-`app/ponto/supra_juiz.py:217-224`.
-
-Com registros completos, porém incoerentes entre si, existe um estado capaz de reproduzi-lo:
-
-- célula de trabalho apontando para uma geradora fora da vigência, mesmo existindo outro vínculo vigente;
-- entrada sem saída, em dia passado;
-- chamado preexistente vivo, sem fio impeditivo e sem cobertura integral;
-- véspera sem furo.
-
-`app/escala/alimentacao.py:281-298`, `app/ponto/supra_juiz.py:505-507`, `app/ponto/services/cartorio.py:1836-1859`, `app/chamados/juizes.py:562-568`.
-
-Uma folga genuína também pode produzir o mesmo ramo de fechamento e rejeição de uma cobrança preexistente, desde que passe pelas guardas indicadas. Nesse caso, o código de falta de vínculo que produz `indefinida` não dispara.  
-`app/chamados/juizes.py:507-522`, `app/ponto/supra_juiz.py:224`, `app/ponto/services/cartorio.py:1843-1859`.
-
-Ocorrência efetiva em produção [nao verificado].
-
-## 4. Responsabilidade e ajuste mínimo
-
-**FIXTURE.** A causa material está demonstrada pela ausência de vínculo e pela fabricação de uma célula que o produtor regular recusaria.  
-`app/ponto/tests/test_envio_justificativa_unico.py:34-59`, `app/ponto/management/commands/gerar_celulas.py:80-84`.
-
-Ajuste local ao R9:
-
-- Criar uma escala noturna 19:00–07:00 e um vínculo vigente que preveja trabalho em `DIA`.
-- Gerar as células pela rotina regular, com `escala_geradora` e DNA. Um ciclo semanal que preveja ambos os dias permite conservar também a segunda cobrança como controle legítimo.
-- Preservar integralmente as asserções do R9, inclusive a justificativa pendente vinculada ao chamado do dia inicial.
-
-`app/ponto/portas/celula.py:1415-1473`, `app/escala/models.py:966-970`, `app/ponto/tests/test_envio_justificativa_unico.py:319-331`.
-
-Resultado verde após a correção [nao verificado]. A atribuição histórica entre produto anterior e diff da obra também permanece [nao verificado], pois a cópia não disponibiliza histórico Git. [nao verificado]
-
-## 5. Destino da saída informada
-
-**É gravada na justificativa antes do julgamento**, como `saida_informada=21/11/2026 07:00`, mantendo `data_turno=20/11/2026`. A saída efetiva como `Batida` somente seria materializada na aprovação pelo DP.  
-`app/ponto/views.py:1625-1642`, `app/ponto/services/justificativa.py:85-86`, `app/ponto/services/justificativa.py:163-172`, `app/ponto/services/justificativa.py:353-382`.
-
-O cartório recebe as batidas apuráveis e as justificativas aprovadas como insumos. Portanto, a saída proposta ainda pendente não completa o turno durante esse julgamento.  
-`app/ponto/services/cartorio.py:1365-1376`, `app/ponto/services/efeito_ausencia.py:40-45`.
-
-Nota de leitura: os recortes `app/chamados/juizes.py:1568-1723` e `app/ponto/supra_juiz.py:345-485` excederam o limite solicitado. Nenhum arquivo foi alterado.
-
-## 18/12 18:36 · sessao b34e8ab3190c · - · - · origem=Ronald (tmux)
-
-**Causa material — FIXTURE.** `PortasEnvio.setUp` cria colaborador sem vínculo de escala, e `cobranca` fabrica célula de trabalho sem geradora e sem DNA (`app/ponto/tests/test_envio_justificativa_unico.py:34-59`). O produtor real recusa expressamente `montar_dna(None, data, True)` (`app/ponto/management/commands/gerar_celulas.py:73-84`).
-
-- A grade exige vínculo válido antes de consultar os marcos do DNA. Sem vínculo, produz folga, minutos previstos zero e a entrada órfã (`app/escala/utils.py:1746-1767,1923-1946,1961-1983`).
-- A correção localizada no R9 pode criar escala semanal noturna para sexta e sábado, `tipo_base='turno_partido'`, vínculo vigente e `trabalha_em_feriado=True`. Gerar ambas as células pelo produtor real antes das duas cobranças preserva a disputa entre datas e todas as asserções originais (`app/escala/models.py:362-375,966-970,1515-1527`; `app/ponto/portas/celula.py:1460-1471`; `app/ponto/tests/test_envio_justificativa_unico.py:319-331`).
-- Com cadastro válido e saída faltante, o chamado protesta, fica fora do fechamento por marco e a pendência subsiste (`app/ponto/services/cartorio.py:1713-1741,1828-1858`; `app/ponto/supra_juiz.py:489-501`). Execução da fixture corrigida [nao verificado].
-- Cadastro preenchido porém inconsistente também pode provocar o ramo original. A geradora fora da vigência devolve vínculo `None`, mesmo com outro vínculo vigente (`app/escala/alimentacao.py:281-298`). O caso é especificado pelo teste `test_RED_geradora_fora_da_vigencia_e_cadastro_nao_furo` (`app/ponto/tests/test_fnd_pergunta_a_juiza.py:54-76`). Ocorrência em produção pela porta web [nao verificado].
-- A atribuição histórica da regra ao diff ou ao produto anterior [nao verificado]. A cópia não disponibiliza histórico Git consultável [nao verificado].
-
-## 18/12 18:36 · sessao 2713136f96ec · - · - · origem=Ronald (tmux)
-
-**Causa da sonda: FIXTURE.** O cadastro criado pelo teste deixa a célula de trabalho sem vínculo válido. O classificador acusa `PREVISTO_COM_DIA_INDEFINIDO` mesmo sem minutos previstos e com turno ainda aberto, conforme `app/ponto/supra_juiz.py:211-224,505-507`.
-
-- `_protesta` considera a ata de folga suficiente para retirar o protesto do chamado. `app/ponto/services/cartorio.py:1713-1714`; `app/chamados/juizes.py:507-522`.
-- O fecho imediato `_porm` acontece antes da lavra definitiva, quando não há fio vivo nem outras guardas impeditivas. `app/ponto/services/cartorio.py:1828-1859`.
-- Para `turno_aberto`, a premissa consulta a célula da véspera quando a ata indica folga. A ausência dessa célula resulta em premissa regularizada. `app/chamados/models.py:1381-1402`; `app/chamados/juizes.py:555-568`.
-- A justificativa já foi criada pendente com `chamado_origem` antes do julgamento síncrono disparado pelo `post_save`. `app/ponto/services/justificativa.py:163-178`; `app/ponto/signals.py:197-204,97-114`.
-- A rejeição automática escreve status e descrição em `_gravar_rejeicao`, após o fechamento e a consulta das retenções. `app/ponto/services/justificativa.py:474-487,555-572`.
-
-O mesmo resultado é possível com registros persistidos cuja célula geradora esteja fora da vigência do vínculo, mesmo existindo outro vínculo válido. `app/escala/alimentacao.py:281-298`; `app/ponto/tests/test_fnd_pergunta_a_juiza.py:38-76`. Entretanto, uma pergunta viva impede o fechamento enquanto o veredito `indefinida` continuar acusando. `app/escala/models.py:1927-1928`; `app/chamados/juizes.py:1687-1691`; `app/chamados/models.py:469-483`.
-
-Ocorrência efetiva em produção e comparação histórica do diff [nao verificado].
-
-_4471 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
