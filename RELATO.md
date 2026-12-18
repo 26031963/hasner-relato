@@ -10221,6 +10221,17 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
 - 12:23 colhido MOTOR-LE-O-TURNO lei_criterio/r.rc (12:21 rc=0)
 - 12:23 DESPACHO MOTOR-LE-O-TURNO: sonda_origem (origem dos 432 min de HE100, so o par escolhido fecha, comp 10) -> Codex
 - 12:23 MOTOR 1/N: lacuna de alcance: o predicado existente turno_cruza_meia_noite separa os 11 da origem e leva junto 3 domingos da comp 10; col788 (2 pares) vai ao admin. A pergunta sobe com os numeros da sonda
+- 12:25 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_c69/r.rc (12:24 rc=1)
+- 12:25 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_c69/r.rc (12:24 rc=3)
+- 12:25 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_c69/r.rc (12:24 rc=3)
+- 12:25 INTERVALO-PRE-ASSINALADO-CONTRATO c69 VERMELHA no recorte (25 nomes de 1086): testes que cobravam desconto em dia L-084, assinatura, mypy, contratos e 6 casos de janela
+- 12:25 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO c70 -> vaga 1
+- 12:27 colhido O317 construtor_f3/r.rc (12:26 rc=0)
+- 12:27 O317 f3 sobre a main 161af1299: RED 545e10183, cura 6a5ee401b em /home/ronald/wt-o317-main-1226; cadeia f3 lancada (recorte, volta, verificador, 16 mutantes, inteira)
+- 12:27 PUXA ESMERIL-DA-FABRICA -> SELOS-LENTOS-CENSO-300: a fatia do censo entra depois dela
+- 12:27 colhido MOTOR-LE-O-TURNO lei_criterio/r.rc (12:21 rc=0)
+- 12:28 colhido SELOS-LENTOS-CENSO-300 volta_e4b/r.rc (12:26 rc=0)
+- 12:28 SELOS-LENTOS-CENSO-300 bateria fechada (86 de 86, 1 vermelho herdado); ensaio e5 e8a9756d56752127dc2c99e105fe27a0d408a9d2 sobre a main 161af1299; inteira_e5 e opus final abertos
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
