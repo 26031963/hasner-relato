@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 15:05** · publicado em **18/12/2026 15:06** (UTC-3)
+> Ultima resposta processada: **18/12/2026 15:13** · publicado em **18/12/2026 15:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 15:13 · sessao f25bc1c396a8 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+**Bloqueia 1 — parada obrigatória por D2.**
+
+O juiz pode devolver `None` para uma batida gravada e retratada (`app/ponto/turnos.py:3094-3096`).
+
+D1 demonstrada. A BASE já corrige a data provisória antes da emissão (`app/api/views.py:747`, `app/api/views_core.py:735`).
+
+Entreguei o [r.md](/home/ronald/wt-codex-dia-da-batida-juiz-unico-150948/app/r.md) com as provas, os casos R1–R4 e o RED esperado. A dívida permanece em 46.
+
+Cura, testes e mutantes pendentes por D2. Execução da suíte [nao verificado]. [nao verificado]
 
 ## 18/12 15:05 · sessao 1e5b63b543b9 · UI-SETAS-CLASSE · construtor · origem=Code
 
@@ -1524,181 +1536,4 @@ def publicacoes(linha, dia):
 
 [truncado em 20000 de 31040 caracteres]
 
-## 18/12 14:29 · sessao 01970209ff8e · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado 12 | proximo: certificar a retirada das derivações civis, sítio por sítio | onde: app/ponto/tests/test_contract_no_batida_date.py:445
-
-Há caminhos de alteração real do código para os 12 sítios examinados. A dificuldade é que o juiz já calcula o dia físico e o dia da jornada internamente, mas sua interface pública devolve apenas o mapa do dia atribuído à jornada. `app/ponto/turnos.py:3027-3054`, `app/ponto/turnos.py:3187-3191`, `app/ponto/turnos.py:3226-3232`.
-
-Os exemplos abaixo são contracasos construídos a partir do código. Sua ocorrência em produção, os REDs executados e os impactos financeiros estão [nao verificado].
-
-## Exame individual
-
-### 04 — Plantio na hora do slot
-
-`app/chamados/juizes.py:283`
-
-1. **Pergunta e efeito da troca.** Busca uma marca plantada a até 20 minutos do horário ajustado. Sem `data_evento`, utiliza o dia físico desse instante e o seguinte. Exemplo: E dia 10 às 19h, S dia 11 às 07h. A busca atual examina os dias 11 e 12. Usando o dia da jornada, examinaria 10 e 11, podendo selecionar uma plantada anterior, do dia 10 às 07h, pelo menor PK. `app/chamados/juizes.py:261-294`.
-2. **Lei.** O slot deve conservar o instante ajustado e a âncora forte quando existente. L-061, L-085 e corte LEIS-AGRUPA-87, item 2. `app/docs/LEIS.md:97`, `app/docs/LEIS.md:119`, `app/docs/CORTES.md:690`.
-3. **Saída.** Quando há `data_evento`, conservar a construção atual dos dois instantes. Quando inexiste, usar diretamente `localtime(ts)` e esse instante acrescido de um dia civil, preservando a hora local e `fold`. Aplicar as mesmas janelas de 20 minutos. Desaparece `_local.date()`. `app/chamados/juizes.py:279-294`.
-
-### 06 — Data física da entrada
-
-`app/chamados/services/disputa_emissao.py:790`
-
-1. **Pergunta e efeito da troca.** Compara o dia físico da entrada com o da saída. Exemplo: jornada prevista do dia 10, E dia 11 às 00h10, S dia 11 às 07h50, ambas reclamadas pelo dia 10. Hoje `de == ds` e o predicado retorna `False`. Substituir apenas `de` pelo dia julgado produz `True`. `app/chamados/services/disputa_emissao.py:783-795`, `app/ponto/turnos.py:264-308`.
-2. **Lei.** A jornada pertence ao dia julgado. A guarda existente também protege a supressão de falsos órfãos com contexto legado, inclusive quando o contexto informa a data física. `app/docs/LEIS.md:119`, `app/chamados/tests/test_guard_cross_meianoite.py:30-48`.
-3. **Saída.** Construir os limites de meia-noite do `dref` já recebido do juiz `dia_do_fato`. Substituir `de` por `entrada_no_dia = inicio <= entrada.timestamp < fim`. O predicado passa a ser `entrada_no_dia != (ds == dref)`. A equivalência decorre da condição original `de != ds and dref in (de, ds)`. `app/chamados/services/disputa_emissao.py:790-792`, `app/chamados/services/disputa_emissao.py:859-861`.
-
-### 07 — Data física da saída
-
-`app/chamados/services/disputa_emissao.py:791`
-
-1. **Pergunta e efeito da troca.** Determina se uma saída fechou fisicamente um turno atravessando a meia-noite. E dia 10 às 22h, S dia 11 às 06h, jornada julgada dia 10. Hoje retorna `True`. Substituindo apenas `ds` pelo dia do turno, retorna `False`, perdendo a guarda do par fechado. `app/chamados/services/disputa_emissao.py:783-795`, `app/chamados/tests/test_cross_meianoite_nucleo.py:39-45`.
-2. **Lei.** O fechamento pertence ao dia 10. A cobertura de contextos legados da saída física também tem teste próprio. `app/docs/LEIS.md:119`, `app/chamados/tests/test_guard_cross_meianoite.py:30-48`.
-3. **Saída.** Substituir `ds` por `saida_no_dia = inicio <= saida.timestamp < fim`. Depois da baixa do 06, a condição completa fica `entrada_no_dia != saida_no_dia`. Preserva exatamente o predicado físico, usando o dia recebido. `app/chamados/services/disputa_emissao.py:790-795`.
-
-**Pendência de lei dos sítios 06 e 07.** Uma órfã independente do dia 11 pode encontrar a guarda satisfeita pelo par fechado do dia 10. Trocar tudo por `t.data_turno == dref and t.cross_meianoite` quebraria a proteção do contexto legado. A identificação inequívoca da órfã quando falta PK está [nao verificado]. A retirada das duas derivações pode anteceder essa decisão de negócio. `app/chamados/services/disputa_emissao.py:783-795`, `app/chamados/tests/test_guard_cross_meianoite.py:30-48`, `app/ponto/turnos.py:329`.
-
-### 09 — Borda inferior da semana muda
-
-`app/chamados/services/limbo_folgas.py:158`
-
-1. **Pergunta e efeito da troca.** Houve comparecimento apurável desde o primeiro dia da janela? Janela 8–14/12, E dia 7 às 22h e S dia 8 às 02h, sem outras marcas. Hoje `semana_muda=False`. Pela jornada do dia 7, a saída seria excluída e `semana_muda=True`, impedindo o silenciamento. `app/chamados/services/limbo_folgas.py:145-170`.
-2. **Lei.** A pergunta é presença apurável em dias corridos. L-025 e LEIS-AGRUPA-87, item 4. `app/docs/LEIS.md:76`, `app/docs/CORTES.md:690`.
-3. **Saída.** Receber `ini`, já calculado, construir sua meia-noite local e utilizar `batidas_apuraveis(colab, inicio)`. Manter a borda superior nesta primeira alteração. Desaparece `timestamp__date__gte`. `app/ponto/turnos.py:2992-3025`.
-
-### 10 — Borda superior da semana muda
-
-`app/chamados/services/limbo_folgas.py:158`
-
-1. **Pergunta e efeito da troca.** Houve comparecimento até o último dia civil? Janela 8–14/12, E dia 15 às 00h10 e S às 05h, reclamadas pelo plantão previsto do dia 14. Sem outras marcas, hoje `semana_muda=True`. Pela jornada, admitiria as marcas e passaria a `False`. `app/chamados/services/limbo_folgas.py:145-170`, `app/ponto/turnos.py:57-61`.
-2. **Lei.** Preservar o comparecimento efetivo dentro dos sete dias corridos e excluir retratadas. `app/docs/LEIS.md:76`, `app/docs/CORTES.md:690`.
-3. **Saída.** Usar `timestamp__lt=fim_exclusivo`, sendo esse limite a meia-noite do dia seguinte a `data`. A consulta continua sendo de existência, incluindo o último dia inteiro. `app/chamados/services/limbo_folgas.py:155-158`, `app/ponto/turnos.py:3017-3024`.
-
-### 11 — Plantio sem pergunta
-
-`app/chamados/services/materializacao.py:454`
-
-1. **Pergunta e efeito da troca.** Qual célula deve fornecer os furos para um plantio sem pergunta? Plantão do dia 21, plantios às 01h e 02h do dia 22, célula 21 com furo e 22 de folga. Hoje consulta 22 e recusa a absolvição. Usando 21, poderia absolver pelo furo da véspera. Esse contracaso está escrito em teste. `app/chamados/services/materializacao.py:453-461`, `app/chamados/tests/test_bug_par_sem_banco.py:52-80`.
-2. **Lei.** O corte preserva expressamente o dia civil do plantio sem pergunta. Quando há pergunta, prevalecem a célula dona e a âncora forte. `app/docs/CORTES.md:599`, `app/docs/CORTES.md:690`.
-3. **Saída.** Receber `dia_civil` pronto como argumento obrigatório no ramo sem pergunta e selecionar `data=dia_civil`. Todos os três chamadores diretos de produção localizados já fornecem `pergunta`. Outra possibilidade é delegar a normalização à função existente `core.filtro.dia_de(loc)`. `app/chamados/services/materializacao.py:236`, `app/chamados/services/materializacao.py:1032`, `app/chamados/services/materializacao.py:1607`, `app/core/filtro.py:118-138`.
-
-A inexistência de chamador dinâmico sem pergunta está [nao verificado].
-
-### 13 — Destino da sobra da grade
-
-`app/escala/utils.py:1965`
-
-1. **Pergunta e efeito da troca.** Em qual linha civil colocar provisoriamente uma marca ainda não consumida pela grade? Existe o caso E 03/10 18h55, S 22h, E 23h e S 04/10 08h59. O juiz fecha o turno de 03/10. A reconciliação recolhe a saída inicialmente posicionada em 04/10. Trocando isoladamente pelo dia julgado, a sobra iria para 03/10 e a reconciliação continuaria procurando em 04/10. `app/escala/tests/test_saida_valida_cross_meia_noite.py:60-92`, `app/escala/utils.py:2121-2159`.
-2. **Lei.** A atribuição final é do juiz. A sobra genuinamente sem reclamante fica no dia físico. A saída posicional reconhecida deve ser conservada. L-085, L-115 e PDF-SEM-REGRA-PROPRIA. `app/docs/LEIS.md:119`, `app/docs/LEIS.md:158`, `app/docs/CORTES.md:361`.
-3. **Saída.** Construir os intervalos civis das linhas já conhecidas em `_idx_por_data`, usando `_aware(d, time.min)`. Localizar a sobra pelo intervalo que contém seu instante e recuperar a própria data da linha. Preservar a reconciliação posterior pelo turno julgado. Desaparece `locs[_k][0].date()`. `app/escala/utils.py:1421-1422`, `app/escala/utils.py:1961-1983`, `app/escala/utils.py:2107-2159`.
-
-### 14 — Marca dentro de férias
-
-`app/folha/export.py:518`
-
-1. **Pergunta e efeito da troca.** Houve marca apurável fisicamente dentro das férias? E dia 10 às 22h, S dia 11 às 02h, férias iniciando dia 11. Hoje retém pelo dia civil 11 e informa separadamente a jornada 10. A substituição pelo dia do turno eliminaria a retenção. `app/folha/export.py:478-531`, `app/folha/export.py:999-1010`.
-2. **Lei.** Conservar o universo apurável e a atribuição da jornada ao seu início. O contrato do export exige o cruzamento físico com as férias. `app/docs/LEIS.md:76`, `app/docs/LEIS.md:119`, `app/folha/export.py:478-496`. Corte específico adicional sobre essa retenção [nao verificado].
-3. **Saída.** Usar as datas já fornecidas pelas faixas de férias para construir intervalos de instantes. Acumular a data da faixa que contém cada marca e conservar suas PKs. O mapa de jornadas continua vindo de `dia_das_batidas`, como hoje. `app/folha/export.py:502-531`.
-
-Também é possível publicar, pela própria autoridade existente, o mapa `dias_civis` que ela já calcula junto do mapa julgado. `app/ponto/turnos.py:3187`, `app/ponto/turnos.py:3226-3232`.
-
-### 17 — Competência fechada
-
-`app/ponto/janelas.py:96`
-
-1. **Pergunta e efeito da troca.** A correção alcança alguma competência fechada? Corte 21, E 20/10 às 22h, S 21/10 às 02h, jornada do dia 20. Competência 10 aberta e 11 aprovada. Hoje bloqueia pela competência 11. Usando exclusivamente o dia do turno, liberaria a correção. `app/ponto/janelas.py:96-105`.
-2. **Lei.** Competência pelo corte cadastrado da empresa, conforme L-026, L-090 e K8. `app/docs/LEIS.md:77`, `app/docs/LEIS.md:125`, `app/docs/CORTES.md:392`.
-3. **Saída.** Obter diretamente a competência física com `periodo_apuracao_atual(_tz.localtime(timestamp), corte)[1]`. A função existente já opera sobre `day`, `month` e `year`. Obter separadamente a competência de `data_turno` quando fornecida, conservando ordem, deduplicação e guarda dos fechamentos. `app/ponto/janelas.py:36-45`, `app/ponto/janelas.py:96-105`.
-
-### 30 — Alimentação física da fatia
-
-`app/ponto/services/fechamento.py:253`
-
-1. **Pergunta e efeito da troca.** Quais marcas entram na carga física da fatia e de suas bordas? Fatia do dia 21/10, pad 20–22, E dia 19 às 22h e S dia 20 às 02h. Hoje a S entra na borda. Atribuí-la ao dia julgado 19 retiraria essa marca da carga. A geometria também pode perder a quantidade mínima de marcas para examinar a virada. `app/ponto/services/fechamento.py:253-261`, `app/ponto/services/fechamento.py:317-318`, `app/ponto/services/fechamento.py:349-357`, `app/ponto/services/fechamento.py:395-397`.
-2. **Lei.** A geometria necessita da carga física. O julgamento da jornada deve respeitar seu início e a troca de vínculo. L-085 e L-132. `app/docs/LEIS.md:119`, `app/docs/LEIS.md:155`.
-3. **Saída.** Trabalhar com o lote apurável e recortar por intervalos de instantes dos dias já fornecidos pela fatia, da virada e das bordas. Preservar ordem, identidade das marcas e o julgamento que já ocorre em `_turnos_do_juiz`. A comparação por instantes tem precedente explícito. `app/ponto/services/fechamento.py:349-418`, `app/ponto/services/vigia_pareador_celula.py:32-33`, `app/ponto/services/vigia_pareador_celula.py:84-89`.
-
-A equivalência integral desse recorte e seu DIFF financeiro estão [nao verificado].
-
-### 33 — Normalização de datetime aware
-
-`app/ponto/services/fechamento.py:1958`
-
-1. **Pergunta e efeito da troca.** Qual a data civil do instante do evento? E 20/10 às 22h, S 21/10 às 02h, turno do dia 20. A revisão reúne os dias 20 e 21, alcançando competências 10 e 11. Substituir a data física por 20 eliminaria a competência 11 da revisão. `app/ponto/services/fechamento.py:1947-1959`, `app/ponto/services/fechamento.py:2355-2360`.
-2. **Lei.** Normalizar no fuso local e identificar competências pelo corte cadastrado. L-080, L-026 e L-090. `app/docs/LEIS.md:109`, `app/docs/LEIS.md:77`, `app/docs/LEIS.md:125`.
-3. **Saída.** Delegar o corte civil à função já existente `core.filtro.dia_de(timezone.localtime(quando))`. Preservar a união com `dias_do_fato`, que contém os dias julgados fornecidos ao evento. `app/core/filtro.py:118-138`, `app/ponto/services/fechamento.py:2355`.
-
-### 34 — Normalização de datetime naive
-
-`app/ponto/services/fechamento.py:1958`
-
-1. **Pergunta e efeito da troca.** Qual data veio no datetime sem informação de fuso? A saída anterior, entregue como `datetime` naive de 21/10 às 02h, hoje devolve 21/10. Forçar o dia da jornada devolveria 20/10. O mesmo normalizador recebe extremos de intervalos de ausência, que podem atravessar várias competências. `app/ponto/services/fechamento.py:1947-1989`.
-2. **Lei.** Preservar as competências atravessadas pelo fato inteiro, seguindo L-026 e L-090. `app/docs/LEIS.md:77`, `app/docs/LEIS.md:125`.
-3. **Saída.** Delegar a normalização do datetime naive a `core.filtro.dia_de(quando)`, preservando o retorno original para entradas que não sejam datetime. A função existente contempla ambos os tipos de datetime. `app/core/filtro.py:118-138`, `app/ponto/services/fechamento.py:1956-1959`.
-
-Chamador de produção que forneça especificamente uma batida naive e comportamento com objetos de fuso inválidos [nao verificado].
-
-## Limite literal do corte
-
-As mudanças propostas removem derivações locais reais. Algumas reformulam a pergunta em termos de instantes e datas já fornecidas. Outras reutilizam a normalização civil existente. O mapa público de `dia_das_batidas` continua sendo o responsável pela atribuição da jornada. `app/ponto/turnos.py:3027-3054`, `app/core/filtro.py:118-138`.
-
-**SEM SAIDA PELA LEI**, caso se exija substituir toda resposta civil exclusivamente pelo valor de jornada devolvido pelo juiz. Nesse entendimento há duas opções.
-
-- Conservar as respostas civis legítimas, com a retirada das derivações demonstrada acima. O custo é explicitar que essas perguntas podem consumir limites físicos ou a projeção civil já calculada pela autoridade.
-- Impor o dia da jornada em todos os sítios. O custo é alterar materialização, cobrança, retenção de férias e competências, conforme os contracasos 04, 06, 07, 09, 10, 11, 13, 14, 17, 30, 33 e 34. Isso colide com as respectivas regras e com a proibição de mudar cálculo durante a troca. `x_1_corte_dia.md.txt:1`, `app/docs/LEIS.md:119`, `app/docs/CORTES.md:599`, `app/docs/CORTES.md:690`.
-
-## Trocar J por P ou E afrouxaria a allowlist?
-
-**Sim, para uma ocorrência que permanecesse no código.** A sequência documental sustenta essa conclusão.
-
-| Marco | Evidência |
-|---|---|
-| 27/10 | O corte original determina três classes, registro motivado por sítio e célula vermelha enquanto persistir juízo paralelo. `app/docs/PROMPTS.md:1535-1536`, `app/docs/BACKLOG.md:1925` |
-| 26/11 | A célula volta a vermelho com a introdução da catraca, então declarada com 102 J. `app/core/placar_estrutural.py:445-448` |
-| 06/12 | Censo de 87 J e agrupamento por pergunta. Corte das sete perguntas da C1 pelo juiz existente. `app/docs/PROMPTS.md:3599-3601`, `app/docs/CORTES.md:690` |
-| 11/12 | Registro de 38 baixas dos 87, restando 49. `app/docs/PROMPTS.md:3782`, `app/docs/BACKLOG.md:1925` |
-| 16/12 | Determinação expressa de que `DIVIDA_DIA_DA_BATIDA` só desce. `app/docs/BACKLOG.md:3370` |
-| 18/12 | Alvo zero e proibição de afrouxar catraca ou allowlist. `x_1_corte_dia.md.txt:1` |
-
-O mecanismo atual torna a adulteração particularmente simples:
-
-- A identidade registrada inclui arquivo, função, expressão AST e ordinal. `app/ponto/tests/test_contract_no_batida_date.py:110-129`.
-- A classe fica no valor associado à chave. A catraca filtra somente os valores J. `app/ponto/tests/test_contract_no_batida_date.py:426-445`.
-- O selo de cobertura compara as **chaves** dos sítios existentes e registrados. Uma mera troca J → P/E conserva a chave e reduz artificialmente a dívida. `app/ponto/tests/test_contract_no_batida_date.py:452-472`.
-
-Portanto, a baixa legítima exige desaparecer a ocorrência que originou a dívida, com a retirada correspondente do registro. Há precedente dessa modalidade na migração da adesão pós-vínculo e seu mutante de retorno das duas chaves. `app/ponto/tests/test_contract_no_batida_date.py:146-149`, `app/ponto/tests/test_contract_no_batida_date.py:559-569`.
-
-O histórico completo de alterações individuais do registro por commits e a identidade da baixa de 49 para 48 estão [nao verificado]. [nao verificado]
-
-## L-111 — retirada por ausência de chamador
-
-Nenhuma das funções integrais dos 12 sítios está comprovadamente órfã.
-
-| Sítio | Chamador localizado |
-|---|---|
-| 04 | `app/chamados/juizes.py:853` |
-| 06 | `app/chamados/services/disputa_emissao.py:861` |
-| 07 | `app/chamados/services/disputa_emissao.py:861` |
-| 09 | `app/chamados/services/limbo_folgas.py:167` |
-| 10 | `app/chamados/services/limbo_folgas.py:167` |
-| 11 | `app/chamados/services/materializacao.py:236` |
-| 13 | `app/ponto/management/commands/reconciliar_grade.py:118` |
-| 14 | `app/folha/export.py:1000-1009` |
-| 17 | `app/ponto/registro_batida.py:208` |
-| 30 | `app/ponto/services/fechamento.py:991` |
-| 33 | `app/ponto/services/fechamento.py:2355` |
-| 34 | `app/ponto/services/fechamento.py:1984-1985` |
-
-O sítio **11** é o candidato mais próximo de código sem uso localizado. Entretanto, o ramo sem pergunta possui proteção explícita em corte e testes próprios. Sua retirada pela L-111 exigiria resolver essa proteção. `app/docs/CORTES.md:599`, `app/chamados/tests/test_bug_par_sem_banco.py:52-80`, `app/docs/LEIS.md:139`.
-
-A L-111 estabelece a retirada da função órfã, dos testes que a sustentam e do pendente no mesmo ato. **Baixas comprovadas por L-111 nesta leitura: zero.** `app/docs/LEIS.md:139`, `app/docs/CORTES.md:417`.
-
-## Conclusão
-
-A catraca permanece em **48 J**, com a célula turno/marcos declarada vermelha. Os 12 sítios têm propostas de alterações reais, condicionadas à certificação da equivalência e à resolução dos casos ambíguos identificados. `app/ponto/tests/test_contract_no_batida_date.py:445`, `app/core/contratos_estruturais.py:225-231`.
-
-Nenhum arquivo foi alterado. Execução dos REDs, placar efetivo 20/20 e DIFF das competências 10, 11 e 12 [nao verificado].
-
-_4296 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4297 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
