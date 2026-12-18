@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 12:43** · publicado em **18/12/2026 12:47** (UTC-3)
+> Ultima resposta processada: **18/12/2026 12:50** · publicado em **18/12/2026 12:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 12:50 · sessao f9bd82d89a06 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
 ## 18/12 12:43 · sessao e00391bc4e95 · - · - · origem=Ronald (tmux)
 
@@ -1561,86 +1565,4 @@ A competência 10 pode ter seu gravado recalculado. O aval posterior libera 10 e
 
 Se ocorreu regravação efetiva em produção na competência 10, **[nao verificado]**.
 
-## 18/12 11:56 · sessao 922e51d805df · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: retirar a excecao de HE da c68 e alimentar a pausa pelo julgamento diario da L-084 | onde: app/ponto/motor_calculo_v2.py:2186
-
-## A. Conferência do aval INTERVALO-PERGUNTA-A-L084-1812-1145
-
-| Referência | Conferência independente |
-|---|---|
-| L-084 | Correta. Exige ambas as pontas estritamente acima de 3 h dos marcos. `app/docs/LEIS.md:118` |
-| Juiz único | Existe no sítio indicado. `app/ponto/motor_calculo_v2.py:2186` |
-| Janela de HE | As chamadas existentes julgam o par e o dia, respectivamente. `app/ponto/motor_calculo_v2.py:1749,1790` |
-| L-097 | O dia L-084 fica dispensado do recorte da janela. `app/docs/LEIS.md:117-118` |
-| L-031 e complemento | Cadastro decide a pausa não batida. Pausa batida a menor indeniza sem tolerância pela regra geral. `app/docs/LEIS.md:79-81` |
-| L-032 | Fundamenta o desconto cadastral nos dias descritos pelo cadastro. `app/docs/LEIS.md:82` |
-| L-131 | Déficit diário atribuído ao período após o último vão reconhecido. `app/docs/LEIS.md:154` |
-| L-099 | Cadastro inconsistente vai à lista do admin. `app/docs/LEIS.md:124` |
-| ATA-X-TURNO-PAUSA | A referência existe e a obra está interrompida. `app/docs/BACKLOG.md:1930` |
-| CLAUDE.md | Juiz único, escopo literal, RED, aval explícito do motor e proteção das exportadas conferem. `CLAUDE.md:12-43,119,162-180,189-212` |
-| CORTES.md | Confirma o escopo sem PAR e o tratamento do turno curto. `app/docs/CORTES.md:702,708` |
-
-**Sem DIVERGE no aval novo.** O corte literal estabelece a preservação do resultado da MAIN como exceção para o dia L-084, inclusive quanto à indenização. Sua aplicação prevalece dentro desse alcance. `x_1:item 1`, `CLAUDE.md:208-212`
-
-**Sim, x_1 supera x_6 item 2 somente nos dias L-084.** Nos demais dias permanece o desconto da parcela alcançada e a regra normal de HE. `x_1:itens 1-2`, `x_6:item 2`
-
-A confirmação independente do hash Git, o registro dos avais de 18/12 em CORTES.md e os números produtivos de col1023 estão [nao verificado].
-
-## B. Complementos ao x_9
-
-As fórmulas dos quatro motores conferem, com duas ressalvas:
-
-- **Partido:** quando as batidas adjacentes pertencem ao mesmo turno, mas o vão não consta dos intervalos reconhecidos, a MAIN usa `gap_min = 0` e pode indenizar o mínimo integral. `app/ponto/motor_calculo_v2.py:3271-3297`
-- O mínimo antigo consulta o previsto pela data de `e` no Comercial e 12x36, ou pela saída anterior no Partido. Trocar essa alimentação pelo dia atribuído pode alterar o resultado que x_1 manda preservar. `app/ponto/motor_calculo_v2.py:1399,3074,3286,3540`
-
-## C. Complementos ao encaixe
-
-Há dois pontos adicionais indispensáveis.
-
-- **A publicação precisa sair do julgamento diário.** O ramo individual da janela apenas contabiliza a dispensa. A pontualidade pode eliminar o marco de saída por proximidade à pausa, impedindo a acusação posterior. Isso alcança justamente a geometria do exemplo col1023. `app/ponto/motor_calculo_v2.py:1749-1758,2426-2429`
-- Separar a alimentação dos operandos da vigência da janela, reaproveitando o julgamento de `:1769-1814`. Entregar seu resultado à preparação dos pares e à apuração diária. Usar `_l084_do_dia_acusado` para publicar uma vez e impedir nova acusação pela pontualidade. O contador `_janela_fora_por_l084` continua contando os dias efetivamente dispensados da janela. `app/ponto/motor_calculo_v2.py:1792-1814,2241-2257,2556,2658`
-
-Atenção a `chave_da_pausa`. Sua guarda atual pode perder um dia legitimamente herdado quando a entrada não consta originalmente do mapa. A resposta deve acompanhar `origem_julgada` e chegar também ao crédito R3. `x_2:motor_calculo_v2.py:2861-2867,2894-2908,3006-3028`
-
-## D. Complemento ao descarte da c68
-
-O descarte e a preservação enumerados em x_9 conferem.
-
-A cura D9 da precedência tem alcance específico. A chave do par é publicada quando `_dmap.get(ent) == dia`. A família das entradas E com dia geométrico divergente permanece na fila descrita pelo x_4. `x_3:motor_calculo_v2.py:745-760`, `x_4:FILA item 1` [nao verificado]
-
-A reivindicação exclusiva permanece necessária, com a substituição da comparação de distância pela chamada ao juiz existente. `x_3:turnos.py:1808-1823`, `app/escala/utils.py:636-642`
-
-## E. Correção de precisão
-
-O contraexemplo do x_9 confirma **+90 min de HE50 paga** dentro da janela efetiva após o desconto parcial. `app/ponto/motor_calculo_v2.py:3691-3715`, `x_2:motor_calculo_v2.py:2188-2240`
-
-Os 60 min indicados como pendentes são seguramente `minutos_fora_janela` no motor. A publicação no espelho depende da atribuição das células e das guardas do relato. A pendência efetivamente publicada nesse cadastro legado está [nao verificado]. `app/ponto/janela_he.py:192-201,278-398`
-
-A L-099 determina o destino do cadastro inválido. `app/docs/LEIS.md:124`
-
-## F. Complementos ao censo
-
-**leitores:**
-
-- Medição e DIFF — `app/core/medida_leitor_do_dia.py:53`, `app/ponto/management/commands/diff_calculador.py:254`, `app/ponto/management/commands/diff_janela_he.py:70`, `app/ponto/management/commands/diff_reclassificar_partido.py:223`.
-- Lista administrativa — `app/escala/services/cadastro_realidade.py:447-450`.
-
-**escritores:**
-
-- Apuração própria das rubricas no calculador — `app/ponto/calculador/regras.py:829-830,862-867`. Na obra passa a consumir os valores apurados pelo motor. `x_2:regras.py:775-797,850-860`.
-- Composição efetiva da lista CxR — `app/ponto/services/fechamento.py:423`.
-
-## G. Complementos aos REDs
-
-| Caso | Asserção adicional em minutos |
-|---|---|
-| Pares partidos, figura col577 do x_9 | Comercial: trabalhado 438, desconto 0, devido 0, suprimido 0, indenizado 0. Os dois trechos de 267 e 171 minutos ficam abaixo do gatilho de indenização da MAIN. `app/ponto/motor_calculo_v2.py:2801-2855,3530-3551` |
-| Janela desligada | Exigir uma publicação de L-084 em CxR, inclusive quando a própria pontualidade deixa de ter marco de saída. `app/ponto/motor_calculo_v2.py:1720-1722,2426-2429`, `x_1:item 1` |
-| Partido com vão não reconhecido dentro do mesmo turno | Com mínimo 60, confirmar indenização 60 pela fórmula antiga quando `gap_min = 0`. `app/ponto/motor_calculo_v2.py:3271-3297` |
-
-Pronto produtivo, partição dos 15 dias/814 minutos, impacto por competência e execução dos REDs [nao verificado].
-
-perguntas de lei: 0
-
-_4210 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4211 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
