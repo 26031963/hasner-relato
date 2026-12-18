@@ -10336,6 +10336,10 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 20:24 colhido APP-MENSAGENS-MSG-0 recorte_c4/r.rc (20:24 rc=1): controle ou mutante do R9 fora do esperado; motivo ainda nao lido, leitura logo depois da medida do selo da B3-SOLTA
+- 20:21 colhido LIMPEZA-3-ORIGEM-1212-2010 construtor_s1/r.rc (20:21 rc=0): construtor Codex verde pelo laudo dele (regra na skill, selo novo, .ref com 2 linhas a mais e 0 a menos); falta a sessao conferir o diff e os selos
+- 20:21 PETREA-CODEX-1212-0945 primeiro efeito real: o Codex construtor escreveu .claude/skills/raias-e-pouso/SKILL.md na copia da LIMPEZA-3-ORIGEM, prova logs/LIMPEZA-3-ORIGEM-1212-2010/construtor_s1/r.rc 20:21:18
+- 20:21 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_f16/r.rc (20:20 rc=0): VOLTA_VERDE em 789cbbd55 (F1 a F4), 2644 s; o verificador f16 abre sozinho
 - 20:20 colhido PISTA-PESO-1812-1905 r.rc (20:19 rc=0): conferencia VERMELHA, 0 pergunta de lei: na volta, o servidor anterior ignora a entrada fechada e reabre antes da conferencia dos arquivos; falta a condicao de desligamento
 - 20:20 colhido PISTA-PESO-SCRIPTS-1812-1920 r.rc (20:19 rc=0): conferencia VERMELHA, 0 pergunta de lei: mesmo ponto da volta, e reverter so o cliente deixa as pistas elegiveis
 - 20:20 colhido PISTA-PESO construtor_c3/r.rc (20:19 rc=3): nao abriu, as conferencias nao estavam verdes
