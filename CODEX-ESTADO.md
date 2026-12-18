@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 16:00** · publicado em **18/12/2026 16:00** (UTC-3)
+> Ultima resposta processada: **18/12/2026 16:09** · publicado em **18/12/2026 16:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 16:09 · sessao 03200a34e235 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+F6 construída na cópia autorizada.
+
+- Sítio 08 usa o dia da jornada julgado por PK. [limbo_folgas.py:19](chamados/services/limbo_folgas.py:19)
+- Sítios 09 e 10 usam os limites civis por instantes locais. [limbo_folgas.py:137](chamados/services/limbo_folgas.py:137)
+- Catraca medida por AST com **39 → 36 J**, zero ocorrências sem registro. [r.md:56](r.md:56)
+- Nove testes escritos, cobrindo R1–R8, e sete mutantes com diffs aplicáveis. [r.md:13](r.md:13) [nao verificado]
+
+**Ressalva D4.** Retirei também as duas chaves P obsoletas da carga do sítio 08. A autorização específica dessa retirada está [nao verificado]. [r.md:59](r.md:59)
+
+**Entrega** — [r.md](r.md), com resultados esperados, consumidores, custo em consultas e mutantes.
+
+Certificação Django, RED-CERTO, suite e morte dos mutantes [nao verificado]. [nao verificado]
 
 ## 18/12 16:00 · sessao 18fee7c18878 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1601,38 +1616,4 @@ Análise sintática dos quatro arquivos Python e `git diff --check` concluídos.
 
 O Code recebe a cura e os testes na cópia, sem commit. [nao verificado]
 
-## 18/12 15:01 · sessao b9ff50a909e1 · ORFAS-VOLTOU-REABRE-1812-1410 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: comprovar o fecho das 54 mudas e o alcance das quatro respostas | onde: app/chamados/juizes.py:1633
-
-**A. Conferência**
-
-- Conferem a referência da obra, o universo do vigia, o escritor único e a brecha do nascimento. `app/docs/BACKLOG.md:2247`; `app/chamados/reconciliador.py:1842`; `app/chamados/models.py:3674`; `app/chamados/services/disputa_emissao.py:490`.
-- 4.758, 215, novembro 1.454, dezembro 964, quatro validadas, 209 indefinidas e 99 furos [nao verificado]. Sustentam a investigação, mas a evolução do contador e o cruzamento corrigido pela L-130 permanecem pendentes.
-- x_2 corrige corretamente o conceito de respondida. Entretanto, x_5 implica 293 respondidas (188+105), frente às 269 anteriores. São sondas de horários distintos; a diferença de 24 está [nao verificado]. `app/chamados/juizes.py:1783`.
-- Os 44 retornos significam pai inexistente ou resolvido/fechado. A função exclui `ENCERRADOS`, que difere de `TERMINAIS`. A correção de x_2 é aproximada. `app/chamados/services/disputa_emissao.py:2228`; `app/chamados/catalogo/motor.py:30`.
-- A existência do PROXIMO é apresentada em x_6. Sua presença no disco e a alegação de que 72012–72015 já são validáveis em produção estão [nao verificado]. Existe a porta correspondente. `app/chamados/services/fio.py:405`.
-
-**B. Escopo**
-
-- F1–F4 cabem no aval, preservadas as guardas e as conversas legítimas. `app/chamados/models.py:3443`; `app/chamados/services/validacao.py:777`; `app/chamados/models.py:2137`.
-- **Divergência decisiva:** x_2 transforma 54 mudas mortas pelo C6 em casos de encerramento. C6 também retira vitalidade por validação ou tranca. São candidatas, cuja resolução precisa ser comprovada individualmente. `app/chamados/juizes.py:1633`.
-- As 499 carecem das duas portas pesquisadas. x_4 não comprova a publicação na lista administrativa nem o dono de cada residual. A entrega precisa consultar a autoridade existente. `app/chamados/services/vigia_fio.py:252`; `app/escala/services/cadastro_realidade.py:827`.
-
-**C. Leis**
-
-- L-033 e L-088 exigem preservar a cobrança do furo. A condição de preservar ação e elegibilidade C11 é indispensável no mesmo pouso. `app/docs/LEIS.md:83,122`; `app/escala/services/cadastro_realidade.py:549`.
-- L-099, L-129 e C7 sustentam o encaminhamento por dono e o fechamento conjunto. `app/docs/LEIS.md:124,151`; `app/docs/CORTES.md:448,648`.
-- A retenção das 82 pela L-130 é coerente com a guarda existente. Para as demais exportadas, distinguir competência entregue de competência guardada. `app/chamados/services/validacao.py:415`; `app/docs/LEIS.md:153,161`.
-
-**D. PRONTO**
-
-Verificável mediante:
-
-- RED dos quatro motivos, destino obrigatório, batida preservada e nenhuma perda de ação; medição do mesmo vigia e do alcance geral. `app/chamados/tests/test_emissao_reata_orfa.py:102`; `app/chamados/services/vigia_fio.py:524`.
-- GET administrativo das quatro perguntas nominais e POST pela validação existente em teste. `app/chamados/services/fio.py:405,845`.
-- DIFF antes do pouso, acompanhado da bateria pela regra. `app/ponto/services/diff_frota.py:45`; `app/docs/LEIS.md:144,159`.
-
-**perguntas de lei: 0** nesta conferência. As cinco lacunas de x_7 ainda dependem de demonstrar casos concretos sem solução pelas leis existentes. `CLAUDE.md:193–205`; `app/docs/CORTES.md:567,648,664`.
-
-_4314 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4315 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
