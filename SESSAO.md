@@ -6,10 +6,17 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 07:30:52.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (18.9 MB). Acoes na janela: **929**.
+**Medido em 18/12/2026 07:36:23.** Transcript: `04756dac-451d-426f-9d02-d6b287de928f.jsonl` (19.0 MB). Acoes na janela: **936**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:32:57 | Bash | Check scan start, wait | `cd /home/ronald/saas-hasner; sleep 5; cat logs/SELOS-LENTOS-CENSO-300/varre_bw9/host.out \| head -5; S=/tmp/claude-1001/s/846293020352/scratchpad; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
+| 07:32:53 | Bash | Scan remaining host selos on throwaway copy | `cd /home/ronald/saas-hasner; T=/home/ronald/wt-varre-selos-0733; git worktree add -q --detach $T HEAD && rm $T/bin/tests/test_leitores_de_chave.sh && ls $T/bin/tests/test_*.sh \| wc -l; D=$PWD/logs/SELOS-LENTOS-CENSO-300/varre_bw9; mkdir -p $D; cat > $D/lanca.sh <<X #!/bin/bash cd /home/ronald/saas-hasner; s=\$(date +%s); bash bin/suite_impacto_host.sh $T > $D/host.out 2>&1 </dev/null; r=\$?; echo ...` |
+| 07:32:43 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 40,75p bin/suite_impacto_host.sh` |
+| 07:32:39 | Bash | Dispatch selo fix builder | `cd /home/ronald/saas-hasner; O=$PWD/logs/SELOS-LENTOS-CENSO-300; D=$O/construtor_bw9; mkdir -p $D; H=$(git rev-parse HEAD); cp logs/SELOS-LENTOS-CENSO-300/volta_bw8/host.out $D/x_1_host_bw8.txt; cp /tmp/claude-1001/s/831112477667/scratchpad/ldc_main.out $D/x_2_selo_na_main.txt; git show c01c188e7 -- app/ponto/services/diagnostico_escala.py > $D/x_3_c01c188e7.patch cat > $D/brief.md <<B PAPEL: cons ...` |
+| 07:32:19 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 150,170p app/ponto/services/diagnostico_escala.py; git show c01c188e7 -- app/ponto/services/diagnostico_escala.py \| head -50` |
+| 07:32:17 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "lampadas\\|luz" app/ponto/services/diagnostico_escala.py \| head; git log -3 --format='%h %ad %s' --date=format:%d/%m-%H:%M -- app/ponto/services/diagnostico_escala.py \| cut -c1-140` |
+| 07:32:15 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "diagnostico" bin/tests/test_leitores_de_chave.sh \| head; git log -3 --format='%h %ad %s' --date=format:%d/%m-%H:%M -- bin/tests/test_leitores_de_chave.sh bin/leitores_de_chave.py \| cut -c1-140` |
 | 07:29:54 | Bash | Run leitores_de_chave selo on main | `cd /home/ronald/saas-hasner; timeout 400 bash bin/tests/test_leitores_de_chave.sh > /tmp/claude-1001/s/831112477667/scratchpad/ldc_main.out 2>&1; echo rc=$?; grep -E "FALHA\|VERMELHO\|VERDE" /tmp/claude-1001/s/831112477667/scratchpad/ldc_main.out` |
 | 07:29:49 | Bash |  | `cd /home/ronald/saas-hasner; B=logs/SELOS-LENTOS-CENSO-300/volta_bw8; cat $B/r.rc; grep -nE "vermelho\|verde\(s\)\|: RED" $B/host.out \| head; wc -l < $B/host.out; head -40 $B/host.out \| cut -c1-220` |
 | 07:29:23 | Bash | Refresh ESMERIL, wait | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/846293020352/scratchpad; python3 $S/marca.py ESMERIL-DA-FABRICA "ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS, que espera a CENSO (volta_bw8)" "- travada por: logs/SELOS-LENTOS-CENSO-300/volta_bw8/r.rc"; bash $S/espera.sh > $S/e.out 2>&1; grep -E 'SEM COLHER\|OCIOSA\|PARADA\|RAIAS\|SEM PROXIMA' $S/e.out \| sort -u; tail -1 $S/e.out` |
