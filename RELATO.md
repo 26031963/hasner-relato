@@ -1,3 +1,5 @@
+AVISO: CLEAR devido desde 02:30 (janela sem operador; main em a2f671609, BO-[nome] no ar; proximo pouso RECALCULO -> BO-ROTULO -> PAUTA-09)
+
 RESPONDIDA por confere.rc (01:24 rc=0 verde, grava-confere ok): ESPERANDO: bin/codex_pergunta.sh | pid=2522026 | arquivo=logs/avais/CURAS-PELO-OPUS-1812-0120/confere.rc
 
 RESPONDIDA por censo_1 (01:21 rc=0, brief em logs/B3-SOLTA-INSTAVEL/construtor_opus1/brief.md): PAREI: censo-B3-SOLTA-INSTAVEL | espera Codex
@@ -9756,6 +9758,16 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 02:24 RECALCULO-APAGA-APROVACAO: aprovada no comboio; pouso espera o ensaio da sombra de hoje (sombra.sh --bloco do cron 00:13 em curso, pid 2004678: 82 comandos do bloco; carimbo REFEITA ate fechar) e depois a BO-[nome]
 - 02:24 ESMERIL-DA-FABRICA: segue travada pela n9 da SELOS; curas na volta do meio (CENSO em curso, B3 volta 2 armada)
 - 02:25 colhido DESLIGADO-PORTA-DO-CHAMADO construtor_k11/r.rc (02:25 rc=0): os 7 vermelhos da volta k10 eram catalogo deslocado em 1 linha (mesmos _gravar_estado da k9, EXCECOES vazio) e duble _PD sem VIA_DESLIGAMENTO; commit aa178e283 (so testes, padrao=Single Writer Principle). Cadeia k11 lancada (24 mutantes da k10b; verificador com adendo: nenhum selo afrouxou)
+- 02:27 colhido O122-ETAPA-2 volta_c10/r.rc (02:27 rc=0): volta do meio verde; verificador c10 segue na cadeia
+- 02:28 colhido DESLIGADO-PORTA-DO-CHAMADO recorte_k11/r.rc (02:28 rc=0): RED morde, candidata verde; volta do meio segue
+- 02:28 colhido MOTOR-LE-O-TURNO recorte_t8/r.rc (02:28 rc=0): RED morde, candidata verde; volta do meio, verificador e inteira t8 seguem
+- 02:30 colhido BO-[nome]-DESTRAVA pouso_e2/r.rc (02:29 rc=0): POUSADA a2f671609 (merge de 0fb2bb6c7 sobre a6537934b), deploy pelo bin/deploy.sh, health 200; sombra OK de hoje (carimbo 20261218). Fila 3 do opus final ao BACKLOG no fecho
+- 02:30 RECALCULO-APAGA-APROVACAO: BO-[nome] no ar (a2f671609); proximo = pouso da RECALCULO (dadf660c8) sobre a main, com cmp contra a arvore 1b6bc59ee do comboio certificado; depois BO-ROTULO (a80d68421, arvore 402994453) e PAUTA-09 (f89a91d2d, arvore 1b04dbf52)
+- 02:30 BO-ROTULO-TERCEIRO-VOCABULARIO: aprovada no comboio; pousa depois da RECALCULO na sequencia do comboio
+- 02:30 PAUTA-09-TERCEIRO-LADO: aprovada no comboio; pousa depois da RECALCULO na sequencia do comboio
+- 02:32 pouso do comboio lancado (logs/RECALCULO-APAGA-APROVACAO/pouso_comboio/lanca.sh): RECALCULO -> BO-ROTULO -> PAUTA-09 em 3 merges sobre a main (= ensaio BO-[nome] fora de app/docs), cada arvore igual ao passo do ensaio 1b6bc59ee/402994453/46ebd9932, cmp com a copia certificada, inteira 46ebd9932 certificada na pista, um deploy no fim
+- 02:32 BO-ROTULO-TERCEIRO-VOCABULARIO: no pouso do comboio (logs/RECALCULO-APAGA-APROVACAO/pouso_comboio)
+- 02:32 PAUTA-09-TERCEIRO-LADO: no pouso do comboio (logs/RECALCULO-APAGA-APROVACAO/pouso_comboio)
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
