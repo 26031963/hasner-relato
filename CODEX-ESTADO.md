@@ -1,7 +1,486 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 14:28** · publicado em **18/12/2026 14:28** (UTC-3)
+> Ultima resposta processada: **18/12/2026 14:30** · publicado em **18/12/2026 14:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 14:30 · sessao df6b8100ce2d · BO-ROTULO-TERCEIRO-VOCABULARIO · leitura · origem=Code
+
+RESUMO: achado | proximo: unificar a publicação do dono cadastral por dia e garantir sua entrada na lista do admin | onde: app/folha/retrato_folha.py:1213
+
+## 1. Tela e origem da divergência
+
+A tela identificada é a **gaveta do colaborador aberta pelo Retrato da Folha**, no bloco **O que fazer · folha**. Os textos literais do relato não foram localizados, mas os geradores encontrados reproduzem a contradição descrita. `app/folha/urls.py:31`, `app/colaboradores/urls.py:48`, `app/templates/folha/_retrato_o_que_fazer.html:27-48`
+
+### Caminho do detalhe
+
+| Passo | Sítio |
+|---|---|
+| Seleciona os dias retidos por `espelho_indefinida` | `app/folha/retrato_folha.py:1189-1198` |
+| Carrega o vínculo correspondente à data | `app/folha/retrato_folha.py:1200-1205` |
+| Consulta `defeito_folga_nao_definida` | `app/folha/retrato_folha.py:1206-1212` |
+| Consulta `dono_da_divergencia`, que devolve `CADASTRO` | `app/folha/retrato_folha.py:1213-1215` |
+| Gera a frase sobre cadastro de folga pendente e Plano de Folgas | `app/folha/retrato_folha.py:1216-1220` |
+| Grava o aviso dentro da linha do Retrato | `app/folha/retrato_folha.py:1263`, `app/folha/retrato_folha.py:1310-1311` |
+| Acrescenta o aviso ao rótulo da data na gaveta | `app/folha/retrato_folha.py:1057-1060` |
+| Exibe data e rótulo | `app/templates/folha/_retrato_o_que_fazer.html:92-96` |
+
+### Caminho do resumo
+
+| Passo | Sítio |
+|---|---|
+| Obtém os dias que retêm o colaborador | `app/folha/fora_da_folha.py:129-165` |
+| Consulta a tarefa do dia e sua porta | `app/folha/fora_da_folha.py:70-77` |
+| Decide o fio operacional, incluindo responder, validar e decidir | `app/chamados/services/tarefa_do_dia.py:811-877` |
+| Publica fio, dono e ação por data | `app/folha/portas_retencao.py:328-352` |
+| Agrega os fios dos dias no grupo da pessoa | `app/folha/fora_da_folha.py:98-116`, `app/folha/fora_da_folha.py:253-274` |
+| Grava o fio agregado na chave `dono` | `app/folha/retrato_folha.py:1276-1299` |
+| Converte o fio gravado em responsável da interface | `app/folha/retrato_folha.py:477-490`, `app/folha/retrato_folha.py:509-537` |
+| Produz **Depende de** e **O que destrava** | `app/folha/retrato_folha.py:1104-1139` |
+| Exibe o resumo na gaveta | `app/templates/folha/_retrato_o_que_fazer.html:33-41` |
+
+O texto equivalente a mandar validar no chamado tem duas origens possíveis.
+
+- A frase `o colaborador responder a pergunta; depois o admin valida`, em `app/folha/fora_da_folha.py:50`.
+- O botão **Validar no fio**, em `app/chamados/services/tarefa_do_dia.py:917-923`.
+
+**O defeito está comprovado no código.** O aviso cadastral é acrescentado depois de produzidos o dono e as ações do Retrato, sem reconciliar essas respostas. `app/folha/retrato_folha.py:1057-1060,1261-1263,1276-1299,1310-1311`
+
+Há inclusive um [teste de coexistência:140](/home/ronald/codex_ws/8338ce24e2c14ab2e3f58f189c28b35baa405b70/app/folha/tests/test_bo_deise_destrava.py:140) que verifica o fio `colab` junto ao aviso cadastral e aceita a frase que manda o colaborador responder.
+
+A ocorrência específica em 13/12/2026 e 16/12/2026 permanece [nao verificado].
+
+## 2. Autoridade registrada
+
+| Pergunta | Autoridade |
+|---|---|
+| De quem é a divergência do dia, pela L-099? | `dono_da_divergencia`, em `app/ponto/management/commands/e6_oraculo.py:53-110` |
+| Quais ações estão exigíveis, de quem e por qual porta? | C19, `tarefa_do_dia`, registrado em `app/docs/JUIZES.md:86-101`, `app/core/juizes.py:152-158,313` |
+| Qual o destino de CADASTRO e BATIDA? | Lista do admin, conforme `app/docs/LEIS.md:124` e `app/docs/CORTES.md:648` |
+
+A regra da L-099 é inequívoca para esta classe. **Folga não definida implica CADASTRO, inclusive quando há batidas ímpares.** Essa condição tem precedência no próprio juiz. `app/ponto/management/commands/e6_oraculo.py:77-83,98-110`
+
+O C19 também tem contrato explícito. Uma resposta efetivamente devida e alcançável no app dá o fio ao colaborador, conforme L-129. `app/docs/LEIS.md:151`, `app/docs/CORTES.md:539,567`
+
+**O resumo não consulta o dono da divergência da L-099.** Ele consulta o C19. O detalhe consulta a L-099 especificamente para o aviso de folga. `app/folha/fora_da_folha.py:70-95`, `app/folha/retrato_folha.py:1213-1218`
+
+A obra `JUIZ-DE-DONO-DO-DIA` já registra a questão geral de encaminhamento dos dias de perguntas pela L-099. Para a classe de folga indefinida, a autoridade necessária existe e já possui leitores de produção. `app/docs/BACKLOG.md:1239`, `app/docs/CORTES.md:648`, `app/escala/services/cadastro_realidade.py:592-598`
+
+## 3. Tabela dos estados
+
+O aviso cadastral exige dia retido como `espelho_indefinida`, vínculo encontrado e defeito de folga confirmado. A vida da pergunta, o chamado aberto e a existência de resposta ficam fora desse predicado. `app/folha/retrato_folha.py:1189-1221`
+
+Considerando um dia retido, os estados possíveis são:
+
+| Célula indefinida | Defeito de folga | Pergunta viva | Chamado/porta | Resposta | Detalhe | Publicação diária atual |
+|---|---|---|---|---|---|---|
+| Não | Sim | Qualquer | Qualquer | Qualquer | Sem aviso desta classe | C19 |
+| Sim | Não | Qualquer | Qualquer | Qualquer | Sem aviso desta classe | C19 |
+| Sim | Sim | Sim | Ação alcançável no app | Não | CADASTRO | **Colab** |
+| Sim | Sim | Sim | Validação alcançável na Central | Sim | CADASTRO | **Admin / Validar no fio** |
+| Sim | Sim | Sim | Sem âncora ou âncora terminal, sem porta | Sim | CADASTRO | Sem ação disponível ou ação direta do DP, conforme o C19 |
+| Sim | Sim | Não | Chamado residual com verbo `decidir` | — | CADASTRO | **Admin / Decidir no fio** |
+| Sim | Sim | Não | Sem rota anterior, ação cadastral ofertada | — | CADASTRO | Admin / Plano de Folgas |
+| Sim | Sim | Qualquer | Leitura inconclusiva, sem ação alcançável | Qualquer | CADASTRO | Sem leitura ou sem ação disponível |
+
+Fontes da tabela: `app/folha/retrato_folha.py:1189-1221`, `app/chamados/services/tarefa_do_dia.py:150-205,775-785,811-877`, `app/folha/portas_retencao.py:14-30,112-131`
+
+Há três agravantes:
+
+- `aberto` sozinho é insuficiente para determinar o responsável. O C19 verifica a ação exigível, a disponibilidade da porta e a participação na fila. `app/chamados/services/tarefa_do_dia.py:800-850`
+- O resumo é agregado por pessoa. Um dia com fio `colab` pode influenciar o responsável apresentado para toda a linha, incluindo outros dias de cadastro. `app/folha/fora_da_folha.py:98-116`
+- O resumo lê o fio da foto gravada, enquanto os destinos dos botões podem ser consultados novamente no instante de abertura da gaveta. Isso permite divergência adicional por atualização temporal. `app/folha/retrato_folha.py:477-490,1041-1056`, `app/folha/portas_retencao.py:281-305`
+
+## 4. Censo dos leitores
+
+### Leitores da autoridade L-099
+
+| Leitor | Fonte |
+|---|---|
+| Aviso cadastral do Retrato | `app/folha/retrato_folha.py:1213-1218` |
+| Cadastro x Realidade, C5/C9/C10/C11/C12/C14 | `app/escala/services/cadastro_realidade.py:1198-1267` |
+| Lista do teto do dia | `app/ponto/services/teto_na_lista.py:19,103-106` |
+| Lista das divergências publicadas pelo motor | `app/ponto/services/cxr_na_lista.py:17,135-138` |
+| Censo da fase 12x36 | `app/ponto/management/commands/censo_fase_12x36.py:284-313` |
+| Previsto cego | `app/escala/services/previsto_cego.py:121,155` |
+| Pautas dos discordantes | `app/ponto/management/commands/pautas_discordantes.py:70-102` |
+| Listagem de férias com batida | `app/ferias/management/commands/listar_ferias_com_batida.py:2-22` |
+| Vigia que consulta a mesa do admin | `app/chamados/services/vigia_fio.py:197-221` |
+
+### Leitores do C19
+
+| Leitor | Fonte |
+|---|---|
+| `fora_da_folha` e `o_que_segura` | `app/folha/fora_da_folha.py:70-95,307-353` |
+| Retrato, dono, LED, filtros e pílulas | `app/folha/retrato_folha.py:509-537,560-576,632-634,948-956` |
+| PDF e Raio-X do Retrato | `app/folha/views_retrato.py:425-461,529-550` |
+| Destinos por data na gaveta | `app/folha/portas_retencao.py:281-305` |
+| Calendário, ação de resolver dia | `app/colaboradores/services/calendario.py:141-164` |
+| API das perguntas, campo `aguarda_admin` | `app/api/views.py:2506-2533` |
+| Vigia de alcance e fio | `app/chamados/services/vigia_fio.py:310,391,545,644` |
+| Furo sem canal | `app/chamados/services/furo_sem_canal.py:51,90-98` |
+| Beco C11 da lista admin | `app/escala/services/cadastro_realidade.py:527,558` |
+| Pauta dos dias sem fio | `app/ponto/services/pautas_dos_discordantes.py:46-55` |
+
+### Leitores com critérios próprios ou de outras autoridades
+
+Estes pontos precisam entrar na análise de impacto da cura, especialmente quando apresentam uma ação sobre o mesmo dia.
+
+| Leitor | Autoridade ou regra atual |
+|---|---|
+| Central de Atendimento e pílulas | Natureza e partição dos chamados por verbo. `app/chamados/services/painel.py:229-230,382-384`, `app/chamados/catalogo/natureza.py:41-75` |
+| Modal do fio e desenlace | Estado da pergunta, lastro e pendência administrativa. `app/chamados/services/fio.py:98-147,560-572`, `app/chamados/services/desenlace.py:84-101` |
+| Pílula do titular | Leitura da pergunta e da oferta de formulário. `app/chamados/views.py:224-237`, `app/chamados/services/fio.py:226-251` |
+| Badge de chamados do admin | Contagem de validar e decidir. `app/core/management/commands/lavrar_badge_navbar.py:68-76` |
+| App, pendências, avisos e contadores | C6, resposta e disputa aberta. `app/chamados/services/pergunta_no_app.py:45-78,107-152` |
+| API de chamados do app | Estado do chamado e permissão de resposta por `ENCERRADOS`. `app/api/views.py:1114-1154` |
+| API `/me` e dashboard do colaborador | Contagem das perguntas do app. `app/api/views.py:322-326,366-367`, `app/api/views_core.py:307-311,351-352`, `app/core/views.py:248-251` |
+| Ficha do colaborador | Mapeamento de responsáveis e próximas ações pelos verbos. `app/colaboradores/services/ficha.py:153-196` |
+| API mensageria, pendências e validação | Fila por verbo e respostas a validar. `app/api/views_mensageria.py:403-436,537-565` |
+| API mensageria, dia do colaborador | Leitura de fatos, ata e perguntas daquele dia. `app/ponto/services/dia_do_colab.py:8-164` |
+| Fila por causa | Escada própria de causas, donos e ações. `app/chamados/services/fila_por_causa.py:92-112,214-292` |
+| API mensageria, cadastro pendente | Consulta de 6x1 ativo sem calendário, com recomendação de cadastrar folga. `app/api/views_mensageria.py:1221-1284` |
+| Relatório Pendências de Cadastro/Espelho | Receitas por classificação da escala. `app/relatorios/pendencias.py:10-33` |
+| Relatório de Furos | Detecção de LIMBO e recomendação cadastral. `app/relatorios/furos.py:70-118` |
+| Ranking Quem Cobrar | Classificação por furos e batidas no período. `app/escala/services/furos_diarios.py:258-287` |
+| Esmeril e respectivas pautas | Assinaturas A1–A11, incluindo LIMBO. `app/ponto/services/esmeril_espelho.py:14-27,96-101`, `app/ponto/services/pautas_do_esmeril.py:14-40` |
+| Gestão de HE | Autoridade própria sobre limite e decisão de HE. `app/ponto/services/gestao_he.py:32-40,360-361` |
+| Ausências | Estado documental e decisão do DP. `app/ponto/services/ausencia.py:998-1016` |
+| Cobrança efetiva | Perguntas pendentes no app e C6. `app/chamados/services/cobranca.py:47-48,225-242` |
+| Cobrança pela mensageria | Consumo da fila do servidor por verbo. `mensageria/nucleo/management/commands/cobrar.py:2-17,50` |
+
+Completude de leitores em clientes externos ao código disponível [nao verificado].
+
+## 5. O dia já entra na lista do admin?
+
+**Pode entrar, mas não existe garantia de que todo dia com o aviso de folga apareça individualmente na lista.** O aviso do Retrato e a assinatura C11 possuem condições distintas. `app/folha/retrato_folha.py:1189-1221`, `app/escala/services/cadastro_realidade.py:538-598`
+
+Para entrar pela C11, todas estas condições precisam valer:
+
+1. Empresa ativa, competência atual ou anterior ainda não entregue, com data até ontem. `app/escala/services/cadastro_realidade.py:612-641`
+2. Colaborador ativo, célula `indefinida` e protesto `PREVISTO_COM_DIA_INDEFINIDO`. `app/escala/services/cadastro_realidade.py:538-542`
+3. Pergunta viva e `porta_da_tarefa(...) is None`. `app/escala/services/cadastro_realidade.py:546-560`
+4. Alguma pergunta viva sob âncora terminal, ou todas as vivas sem âncora e respondidas. `app/escala/services/cadastro_realidade.py:575-585`
+5. Folga não definida no vínculo e mês civil daquele dia. `app/escala/services/cadastro_realidade.py:585`, `app/escala/models.py:1388-1397`
+
+A existência de uma porta `colab` ou `admin` no C19 já exclui o dia da C11. `app/escala/services/cadastro_realidade.py:558-560`
+
+O dia também pode aparecer por C12, caso o motor tenha publicado a divergência, ou por outra assinatura datada. A assinatura A11 indica LIMBO da pessoa de forma agregada. `app/escala/services/cadastro_realidade.py:129-134,1041-1047,1141-1147,1278-1300`
+
+O que retira o dia da C11:
+
+- Correção da folga no cadastro.
+- Mudança do veredito ou protesto da célula.
+- Extinção da pergunta viva.
+- Surgimento de porta alcançável.
+- Saída da janela de competência aberta.
+
+`app/escala/services/cadastro_realidade.py:538-585,612-641`
+
+A presença real de cada um dos dois dias relatados deve ser verificada com `dias_na_lista(lista(...))`, que identifica o dia individualmente. `app/escala/services/cadastro_realidade.py:1278-1300`
+
+## 6. Contrato de cura da classe
+
+### Sítios
+
+| Sítio | Contrato proposto |
+|---|---|
+| `app/folha/fora_da_folha.py:247-274` | Publicar o dono da divergência junto ao dia antes da agregação do resumo. |
+| `app/folha/portas_retencao.py:328-352` | A publicação de uma retenção cadastral deve carregar a ação cadastral correspondente. |
+| `app/folha/retrato_folha.py:1189-1221` | O aviso consume a mesma resposta diária que alimenta o resumo. |
+| `app/folha/retrato_folha.py:1027-1139` | Resumo, detalhe e botões leem a publicação coerente, respeitando permissões. |
+| `app/folha/retrato_folha.py:983-990` | Na união de linhas, impedir que o dono da primeira linha seja imputado aos dias das demais. |
+| `app/escala/services/cadastro_realidade.py:501-641,1278-1300` | Garantir a entrada datada dos dias CADASTRO desta classe pelo mecanismo existente da lista admin. |
+| `app/chamados/services/tarefa_do_dia.py:775-785,925-950` | Reutilizar a porta existente Plano de Folgas para o tratamento cadastral. |
+
+O contrato reaproveita `InsumosDoDono.dono`, `dono_da_divergencia`, a publicação diária do Retrato e a lista Cadastro x Realidade. `app/ponto/management/commands/e6_oraculo.py:113-125,182-195`, `app/folha/portas_retencao.py:328-352`, `app/escala/services/cadastro_realidade.py:1278-1300`
+
+A C11 também alimenta o procedimento de reatar perguntas a chamados LIMBO. Qualquer ampliação da cobertura precisa preservar o predicado específico desse procedimento. `app/escala/services/cadastro_realidade.py:596-607`, `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:51-54`
+
+### Casos RED exigidos
+
+| Caso | Resultado esperado |
+|---|---|
+| Indefinida, folga ausente, pergunta pendente no app | Pendência cadastral apresentada como CADASTRO/Admin nas duas partes e dia na lista admin. `app/docs/LEIS.md:124`, `app/folha/retrato_folha.py:1213-1218` |
+| Idem, com resposta aguardando validação | A ação indicada para corrigir a folga é Plano de Folgas. `app/folha/portas_retencao.py:14-30,53` |
+| Idem, sem chamado ou com chamado terminal | Encaminhamento cadastral continua disponível. `app/escala/services/cadastro_realidade.py:575-607` |
+| Folga ausente e quantidade ímpar de batidas | CADASTRO. `app/ponto/management/commands/e6_oraculo.py:98-110` |
+| Folga já cadastrada no mês do dia | Cessa o aviso desta classe. `app/folha/retrato_folha.py:1206-1212` |
+| Dois dias CADASTRO e um terceiro com resposta legítima devida | Cada data conserva seu próprio responsável, respeitando L-129. `app/docs/LEIS.md:151`, `app/folha/fora_da_folha.py:98-116` |
+| Vínculo trocado durante a competência | Plano de Folgas corresponde ao vínculo e mês civil históricos do dia. `app/folha/retrato_folha.py:1200-1210`, `app/escala/services/cadastro_realidade.py:799-804` |
+| Retrato antigo, várias linhas ou usuário sem acesso ao Plano de Folgas | Dono consistente e indisponibilidade da porta explicitada. `app/folha/retrato_folha.py:983-990,1041-1060` |
+| Competência exportada | Preservação do gravado, conforme L-092. `app/docs/LEIS.md:127` |
+
+### Dinheiro e cobrança
+
+- **Dinheiro:** a cura da publicação e do encaminhamento é de leitura. O juiz que determina retenção e entrada no TXT permanece sendo `classificar_export`. A igualdade financeira precisa ser aferida no DIFF da implementação. `app/folha/export.py:879-900`
+- **Cobrança:** existe impacto potencial se a implementação também retirar do app as perguntas atribuídas ao defeito cadastral. A cobrança efetiva consulta as perguntas pendentes. O corte que registrou essa questão é `app/docs/CORTES.md:503`, e a cobrança utiliza `app/chamados/services/cobranca.py:47-48,225-242`.
+
+Recomenda-se que a implementação comprove separadamente a divergência de apresentação e a existência de cobrança indevida, preservando o contrato das perguntas legítimas da L-129. `app/docs/LEIS.md:151`
+
+## 7. Sonda somente de leitura
+
+O script abaixo consulta a foto gravada que a gaveta lê, a derivação atual em memória, o C19, o dono da L-099 e a lista admin. Usa as funções reais de `app/folha/retrato_folha.py:992,1027,1079,1224`, `app/chamados/services/tarefa_do_dia.py:1264` e `app/escala/services/cadastro_realidade.py:1278`.
+
+Conta pares distintos `(colaborador_id, data)` com aviso CADASTRO e publicação diária incompatível com a ação cadastral. Também conta quando o resumo agregado atribui a pendência ao colaborador. Essas métricas preservam a distinção entre o dia e a agregação da pessoa. `app/folha/fora_da_folha.py:98-116`, `app/folha/portas_retencao.py:328-352`
+
+Mede tanto a competência 12/2026 quanto dezembro civil, pois o corte da competência depende da empresa. `app/ponto/janelas.py:20-44,66-76`
+
+**Como achar o ID:** pela matrícula interna, que possui restrição de unicidade. `app/colaboradores/models.py:302-305`
+
+```python
+from colaboradores.models import Colaborador
+
+matricula = int(input("Matrícula interna: "))
+print(list(
+    Colaborador.objects.filter(matricula_hasner=matricula)
+    .values_list("pk", flat=True)
+))
+```
+
+Para a sonda completa, cole o código no shell aberto com `python -B manage.py shell`. A transação PostgreSQL é configurada como somente leitura, de acordo com o backend de produção em `app/config/settings/prod.py:9-11`.
+
+```python
+from datetime import date
+from collections import defaultdict
+from types import SimpleNamespace
+from contextlib import redirect_stdout, redirect_stderr
+from io import StringIO
+import logging
+
+from django.contrib.auth import get_user_model
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Colaborador
+from colaboradores.queries import empresas_visiveis
+from colaboradores.views import (
+    _pode_ver_retratos_na_gaveta,
+    _pode_abrir_porta_do_retrato,
+)
+from folha.models import RetratoFolha
+from folha.retrato_folha import (
+    linha_do_colab,
+    linhas_por_colab_do_retrato,
+    montar_linhas,
+    dono_da_linha,
+    portas_e_dias_da_linha,
+    o_que_fazer,
+)
+from folha.fora_da_folha import o_que_segura
+from chamados.services.tarefa_do_dia import (
+    tarefa_do_dia,
+    porta_da_tarefa,
+)
+from escala.services.cadastro_realidade import (
+    lista,
+    dias_na_lista,
+)
+from ponto.management.commands.e6_oraculo import InsumosDoDono
+from ponto.services.cxr_na_lista import cxr_lavrado
+from ponto.janelas import janela_atual
+
+
+# Preencher com os IDs reais.
+PARES = [
+    # (123, "2026-12-13"),
+    # (123, "2026-12-16"),
+]
+
+ADMIN_ID = int(input("ID do admin que abre a gaveta: "))
+
+INI = date(2026, 12, 1)
+FIM = date(2026, 12, 31)
+
+saida = []
+
+
+def emitir(*campos):
+    saida.append(campos)
+
+
+def publicacoes(linha, dia):
+    return [
+        p for p in linha.get("tarefas_retencao") or ()
+        if 
+
+[truncado em 20000 de 31040 caracteres]
+
+## 18/12 14:29 · sessao 01970209ff8e · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado 12 | proximo: certificar a retirada das derivações civis, sítio por sítio | onde: app/ponto/tests/test_contract_no_batida_date.py:445
+
+Há caminhos de alteração real do código para os 12 sítios examinados. A dificuldade é que o juiz já calcula o dia físico e o dia da jornada internamente, mas sua interface pública devolve apenas o mapa do dia atribuído à jornada. `app/ponto/turnos.py:3027-3054`, `app/ponto/turnos.py:3187-3191`, `app/ponto/turnos.py:3226-3232`.
+
+Os exemplos abaixo são contracasos construídos a partir do código. Sua ocorrência em produção, os REDs executados e os impactos financeiros estão [nao verificado].
+
+## Exame individual
+
+### 04 — Plantio na hora do slot
+
+`app/chamados/juizes.py:283`
+
+1. **Pergunta e efeito da troca.** Busca uma marca plantada a até 20 minutos do horário ajustado. Sem `data_evento`, utiliza o dia físico desse instante e o seguinte. Exemplo: E dia 10 às 19h, S dia 11 às 07h. A busca atual examina os dias 11 e 12. Usando o dia da jornada, examinaria 10 e 11, podendo selecionar uma plantada anterior, do dia 10 às 07h, pelo menor PK. `app/chamados/juizes.py:261-294`.
+2. **Lei.** O slot deve conservar o instante ajustado e a âncora forte quando existente. L-061, L-085 e corte LEIS-AGRUPA-87, item 2. `app/docs/LEIS.md:97`, `app/docs/LEIS.md:119`, `app/docs/CORTES.md:690`.
+3. **Saída.** Quando há `data_evento`, conservar a construção atual dos dois instantes. Quando inexiste, usar diretamente `localtime(ts)` e esse instante acrescido de um dia civil, preservando a hora local e `fold`. Aplicar as mesmas janelas de 20 minutos. Desaparece `_local.date()`. `app/chamados/juizes.py:279-294`.
+
+### 06 — Data física da entrada
+
+`app/chamados/services/disputa_emissao.py:790`
+
+1. **Pergunta e efeito da troca.** Compara o dia físico da entrada com o da saída. Exemplo: jornada prevista do dia 10, E dia 11 às 00h10, S dia 11 às 07h50, ambas reclamadas pelo dia 10. Hoje `de == ds` e o predicado retorna `False`. Substituir apenas `de` pelo dia julgado produz `True`. `app/chamados/services/disputa_emissao.py:783-795`, `app/ponto/turnos.py:264-308`.
+2. **Lei.** A jornada pertence ao dia julgado. A guarda existente também protege a supressão de falsos órfãos com contexto legado, inclusive quando o contexto informa a data física. `app/docs/LEIS.md:119`, `app/chamados/tests/test_guard_cross_meianoite.py:30-48`.
+3. **Saída.** Construir os limites de meia-noite do `dref` já recebido do juiz `dia_do_fato`. Substituir `de` por `entrada_no_dia = inicio <= entrada.timestamp < fim`. O predicado passa a ser `entrada_no_dia != (ds == dref)`. A equivalência decorre da condição original `de != ds and dref in (de, ds)`. `app/chamados/services/disputa_emissao.py:790-792`, `app/chamados/services/disputa_emissao.py:859-861`.
+
+### 07 — Data física da saída
+
+`app/chamados/services/disputa_emissao.py:791`
+
+1. **Pergunta e efeito da troca.** Determina se uma saída fechou fisicamente um turno atravessando a meia-noite. E dia 10 às 22h, S dia 11 às 06h, jornada julgada dia 10. Hoje retorna `True`. Substituindo apenas `ds` pelo dia do turno, retorna `False`, perdendo a guarda do par fechado. `app/chamados/services/disputa_emissao.py:783-795`, `app/chamados/tests/test_cross_meianoite_nucleo.py:39-45`.
+2. **Lei.** O fechamento pertence ao dia 10. A cobertura de contextos legados da saída física também tem teste próprio. `app/docs/LEIS.md:119`, `app/chamados/tests/test_guard_cross_meianoite.py:30-48`.
+3. **Saída.** Substituir `ds` por `saida_no_dia = inicio <= saida.timestamp < fim`. Depois da baixa do 06, a condição completa fica `entrada_no_dia != saida_no_dia`. Preserva exatamente o predicado físico, usando o dia recebido. `app/chamados/services/disputa_emissao.py:790-795`.
+
+**Pendência de lei dos sítios 06 e 07.** Uma órfã independente do dia 11 pode encontrar a guarda satisfeita pelo par fechado do dia 10. Trocar tudo por `t.data_turno == dref and t.cross_meianoite` quebraria a proteção do contexto legado. A identificação inequívoca da órfã quando falta PK está [nao verificado]. A retirada das duas derivações pode anteceder essa decisão de negócio. `app/chamados/services/disputa_emissao.py:783-795`, `app/chamados/tests/test_guard_cross_meianoite.py:30-48`, `app/ponto/turnos.py:329`.
+
+### 09 — Borda inferior da semana muda
+
+`app/chamados/services/limbo_folgas.py:158`
+
+1. **Pergunta e efeito da troca.** Houve comparecimento apurável desde o primeiro dia da janela? Janela 8–14/12, E dia 7 às 22h e S dia 8 às 02h, sem outras marcas. Hoje `semana_muda=False`. Pela jornada do dia 7, a saída seria excluída e `semana_muda=True`, impedindo o silenciamento. `app/chamados/services/limbo_folgas.py:145-170`.
+2. **Lei.** A pergunta é presença apurável em dias corridos. L-025 e LEIS-AGRUPA-87, item 4. `app/docs/LEIS.md:76`, `app/docs/CORTES.md:690`.
+3. **Saída.** Receber `ini`, já calculado, construir sua meia-noite local e utilizar `batidas_apuraveis(colab, inicio)`. Manter a borda superior nesta primeira alteração. Desaparece `timestamp__date__gte`. `app/ponto/turnos.py:2992-3025`.
+
+### 10 — Borda superior da semana muda
+
+`app/chamados/services/limbo_folgas.py:158`
+
+1. **Pergunta e efeito da troca.** Houve comparecimento até o último dia civil? Janela 8–14/12, E dia 15 às 00h10 e S às 05h, reclamadas pelo plantão previsto do dia 14. Sem outras marcas, hoje `semana_muda=True`. Pela jornada, admitiria as marcas e passaria a `False`. `app/chamados/services/limbo_folgas.py:145-170`, `app/ponto/turnos.py:57-61`.
+2. **Lei.** Preservar o comparecimento efetivo dentro dos sete dias corridos e excluir retratadas. `app/docs/LEIS.md:76`, `app/docs/CORTES.md:690`.
+3. **Saída.** Usar `timestamp__lt=fim_exclusivo`, sendo esse limite a meia-noite do dia seguinte a `data`. A consulta continua sendo de existência, incluindo o último dia inteiro. `app/chamados/services/limbo_folgas.py:155-158`, `app/ponto/turnos.py:3017-3024`.
+
+### 11 — Plantio sem pergunta
+
+`app/chamados/services/materializacao.py:454`
+
+1. **Pergunta e efeito da troca.** Qual célula deve fornecer os furos para um plantio sem pergunta? Plantão do dia 21, plantios às 01h e 02h do dia 22, célula 21 com furo e 22 de folga. Hoje consulta 22 e recusa a absolvição. Usando 21, poderia absolver pelo furo da véspera. Esse contracaso está escrito em teste. `app/chamados/services/materializacao.py:453-461`, `app/chamados/tests/test_bug_par_sem_banco.py:52-80`.
+2. **Lei.** O corte preserva expressamente o dia civil do plantio sem pergunta. Quando há pergunta, prevalecem a célula dona e a âncora forte. `app/docs/CORTES.md:599`, `app/docs/CORTES.md:690`.
+3. **Saída.** Receber `dia_civil` pronto como argumento obrigatório no ramo sem pergunta e selecionar `data=dia_civil`. Todos os três chamadores diretos de produção localizados já fornecem `pergunta`. Outra possibilidade é delegar a normalização à função existente `core.filtro.dia_de(loc)`. `app/chamados/services/materializacao.py:236`, `app/chamados/services/materializacao.py:1032`, `app/chamados/services/materializacao.py:1607`, `app/core/filtro.py:118-138`.
+
+A inexistência de chamador dinâmico sem pergunta está [nao verificado].
+
+### 13 — Destino da sobra da grade
+
+`app/escala/utils.py:1965`
+
+1. **Pergunta e efeito da troca.** Em qual linha civil colocar provisoriamente uma marca ainda não consumida pela grade? Existe o caso E 03/10 18h55, S 22h, E 23h e S 04/10 08h59. O juiz fecha o turno de 03/10. A reconciliação recolhe a saída inicialmente posicionada em 04/10. Trocando isoladamente pelo dia julgado, a sobra iria para 03/10 e a reconciliação continuaria procurando em 04/10. `app/escala/tests/test_saida_valida_cross_meia_noite.py:60-92`, `app/escala/utils.py:2121-2159`.
+2. **Lei.** A atribuição final é do juiz. A sobra genuinamente sem reclamante fica no dia físico. A saída posicional reconhecida deve ser conservada. L-085, L-115 e PDF-SEM-REGRA-PROPRIA. `app/docs/LEIS.md:119`, `app/docs/LEIS.md:158`, `app/docs/CORTES.md:361`.
+3. **Saída.** Construir os intervalos civis das linhas já conhecidas em `_idx_por_data`, usando `_aware(d, time.min)`. Localizar a sobra pelo intervalo que contém seu instante e recuperar a própria data da linha. Preservar a reconciliação posterior pelo turno julgado. Desaparece `locs[_k][0].date()`. `app/escala/utils.py:1421-1422`, `app/escala/utils.py:1961-1983`, `app/escala/utils.py:2107-2159`.
+
+### 14 — Marca dentro de férias
+
+`app/folha/export.py:518`
+
+1. **Pergunta e efeito da troca.** Houve marca apurável fisicamente dentro das férias? E dia 10 às 22h, S dia 11 às 02h, férias iniciando dia 11. Hoje retém pelo dia civil 11 e informa separadamente a jornada 10. A substituição pelo dia do turno eliminaria a retenção. `app/folha/export.py:478-531`, `app/folha/export.py:999-1010`.
+2. **Lei.** Conservar o universo apurável e a atribuição da jornada ao seu início. O contrato do export exige o cruzamento físico com as férias. `app/docs/LEIS.md:76`, `app/docs/LEIS.md:119`, `app/folha/export.py:478-496`. Corte específico adicional sobre essa retenção [nao verificado].
+3. **Saída.** Usar as datas já fornecidas pelas faixas de férias para construir intervalos de instantes. Acumular a data da faixa que contém cada marca e conservar suas PKs. O mapa de jornadas continua vindo de `dia_das_batidas`, como hoje. `app/folha/export.py:502-531`.
+
+Também é possível publicar, pela própria autoridade existente, o mapa `dias_civis` que ela já calcula junto do mapa julgado. `app/ponto/turnos.py:3187`, `app/ponto/turnos.py:3226-3232`.
+
+### 17 — Competência fechada
+
+`app/ponto/janelas.py:96`
+
+1. **Pergunta e efeito da troca.** A correção alcança alguma competência fechada? Corte 21, E 20/10 às 22h, S 21/10 às 02h, jornada do dia 20. Competência 10 aberta e 11 aprovada. Hoje bloqueia pela competência 11. Usando exclusivamente o dia do turno, liberaria a correção. `app/ponto/janelas.py:96-105`.
+2. **Lei.** Competência pelo corte cadastrado da empresa, conforme L-026, L-090 e K8. `app/docs/LEIS.md:77`, `app/docs/LEIS.md:125`, `app/docs/CORTES.md:392`.
+3. **Saída.** Obter diretamente a competência física com `periodo_apuracao_atual(_tz.localtime(timestamp), corte)[1]`. A função existente já opera sobre `day`, `month` e `year`. Obter separadamente a competência de `data_turno` quando fornecida, conservando ordem, deduplicação e guarda dos fechamentos. `app/ponto/janelas.py:36-45`, `app/ponto/janelas.py:96-105`.
+
+### 30 — Alimentação física da fatia
+
+`app/ponto/services/fechamento.py:253`
+
+1. **Pergunta e efeito da troca.** Quais marcas entram na carga física da fatia e de suas bordas? Fatia do dia 21/10, pad 20–22, E dia 19 às 22h e S dia 20 às 02h. Hoje a S entra na borda. Atribuí-la ao dia julgado 19 retiraria essa marca da carga. A geometria também pode perder a quantidade mínima de marcas para examinar a virada. `app/ponto/services/fechamento.py:253-261`, `app/ponto/services/fechamento.py:317-318`, `app/ponto/services/fechamento.py:349-357`, `app/ponto/services/fechamento.py:395-397`.
+2. **Lei.** A geometria necessita da carga física. O julgamento da jornada deve respeitar seu início e a troca de vínculo. L-085 e L-132. `app/docs/LEIS.md:119`, `app/docs/LEIS.md:155`.
+3. **Saída.** Trabalhar com o lote apurável e recortar por intervalos de instantes dos dias já fornecidos pela fatia, da virada e das bordas. Preservar ordem, identidade das marcas e o julgamento que já ocorre em `_turnos_do_juiz`. A comparação por instantes tem precedente explícito. `app/ponto/services/fechamento.py:349-418`, `app/ponto/services/vigia_pareador_celula.py:32-33`, `app/ponto/services/vigia_pareador_celula.py:84-89`.
+
+A equivalência integral desse recorte e seu DIFF financeiro estão [nao verificado].
+
+### 33 — Normalização de datetime aware
+
+`app/ponto/services/fechamento.py:1958`
+
+1. **Pergunta e efeito da troca.** Qual a data civil do instante do evento? E 20/10 às 22h, S 21/10 às 02h, turno do dia 20. A revisão reúne os dias 20 e 21, alcançando competências 10 e 11. Substituir a data física por 20 eliminaria a competência 11 da revisão. `app/ponto/services/fechamento.py:1947-1959`, `app/ponto/services/fechamento.py:2355-2360`.
+2. **Lei.** Normalizar no fuso local e identificar competências pelo corte cadastrado. L-080, L-026 e L-090. `app/docs/LEIS.md:109`, `app/docs/LEIS.md:77`, `app/docs/LEIS.md:125`.
+3. **Saída.** Delegar o corte civil à função já existente `core.filtro.dia_de(timezone.localtime(quando))`. Preservar a união com `dias_do_fato`, que contém os dias julgados fornecidos ao evento. `app/core/filtro.py:118-138`, `app/ponto/services/fechamento.py:2355`.
+
+### 34 — Normalização de datetime naive
+
+`app/ponto/services/fechamento.py:1958`
+
+1. **Pergunta e efeito da troca.** Qual data veio no datetime sem informação de fuso? A saída anterior, entregue como `datetime` naive de 21/10 às 02h, hoje devolve 21/10. Forçar o dia da jornada devolveria 20/10. O mesmo normalizador recebe extremos de intervalos de ausência, que podem atravessar várias competências. `app/ponto/services/fechamento.py:1947-1989`.
+2. **Lei.** Preservar as competências atravessadas pelo fato inteiro, seguindo L-026 e L-090. `app/docs/LEIS.md:77`, `app/docs/LEIS.md:125`.
+3. **Saída.** Delegar a normalização do datetime naive a `core.filtro.dia_de(quando)`, preservando o retorno original para entradas que não sejam datetime. A função existente contempla ambos os tipos de datetime. `app/core/filtro.py:118-138`, `app/ponto/services/fechamento.py:1956-1959`.
+
+Chamador de produção que forneça especificamente uma batida naive e comportamento com objetos de fuso inválidos [nao verificado].
+
+## Limite literal do corte
+
+As mudanças propostas removem derivações locais reais. Algumas reformulam a pergunta em termos de instantes e datas já fornecidas. Outras reutilizam a normalização civil existente. O mapa público de `dia_das_batidas` continua sendo o responsável pela atribuição da jornada. `app/ponto/turnos.py:3027-3054`, `app/core/filtro.py:118-138`.
+
+**SEM SAIDA PELA LEI**, caso se exija substituir toda resposta civil exclusivamente pelo valor de jornada devolvido pelo juiz. Nesse entendimento há duas opções.
+
+- Conservar as respostas civis legítimas, com a retirada das derivações demonstrada acima. O custo é explicitar que essas perguntas podem consumir limites físicos ou a projeção civil já calculada pela autoridade.
+- Impor o dia da jornada em todos os sítios. O custo é alterar materialização, cobrança, retenção de férias e competências, conforme os contracasos 04, 06, 07, 09, 10, 11, 13, 14, 17, 30, 33 e 34. Isso colide com as respectivas regras e com a proibição de mudar cálculo durante a troca. `x_1_corte_dia.md.txt:1`, `app/docs/LEIS.md:119`, `app/docs/CORTES.md:599`, `app/docs/CORTES.md:690`.
+
+## Trocar J por P ou E afrouxaria a allowlist?
+
+**Sim, para uma ocorrência que permanecesse no código.** A sequência documental sustenta essa conclusão.
+
+| Marco | Evidência |
+|---|---|
+| 27/10 | O corte original determina três classes, registro motivado por sítio e célula vermelha enquanto persistir juízo paralelo. `app/docs/PROMPTS.md:1535-1536`, `app/docs/BACKLOG.md:1925` |
+| 26/11 | A célula volta a vermelho com a introdução da catraca, então declarada com 102 J. `app/core/placar_estrutural.py:445-448` |
+| 06/12 | Censo de 87 J e agrupamento por pergunta. Corte das sete perguntas da C1 pelo juiz existente. `app/docs/PROMPTS.md:3599-3601`, `app/docs/CORTES.md:690` |
+| 11/12 | Registro de 38 baixas dos 87, restando 49. `app/docs/PROMPTS.md:3782`, `app/docs/BACKLOG.md:1925` |
+| 16/12 | Determinação expressa de que `DIVIDA_DIA_DA_BATIDA` só desce. `app/docs/BACKLOG.md:3370` |
+| 18/12 | Alvo zero e proibição de afrouxar catraca ou allowlist. `x_1_corte_dia.md.txt:1` |
+
+O mecanismo atual torna a adulteração particularmente simples:
+
+- A identidade registrada inclui arquivo, função, expressão AST e ordinal. `app/ponto/tests/test_contract_no_batida_date.py:110-129`.
+- A classe fica no valor associado à chave. A catraca filtra somente os valores J. `app/ponto/tests/test_contract_no_batida_date.py:426-445`.
+- O selo de cobertura compara as **chaves** dos sítios existentes e registrados. Uma mera troca J → P/E conserva a chave e reduz artificialmente a dívida. `app/ponto/tests/test_contract_no_batida_date.py:452-472`.
+
+Portanto, a baixa legítima exige desaparecer a ocorrência que originou a dívida, com a retirada correspondente do registro. Há precedente dessa modalidade na migração da adesão pós-vínculo e seu mutante de retorno das duas chaves. `app/ponto/tests/test_contract_no_batida_date.py:146-149`, `app/ponto/tests/test_contract_no_batida_date.py:559-569`.
+
+O histórico completo de alterações individuais do registro por commits e a identidade da baixa de 49 para 48 estão [nao verificado]. [nao verificado]
+
+## L-111 — retirada por ausência de chamador
+
+Nenhuma das funções integrais dos 12 sítios está comprovadamente órfã.
+
+| Sítio | Chamador localizado |
+|---|---|
+| 04 | `app/chamados/juizes.py:853` |
+| 06 | `app/chamados/services/disputa_emissao.py:861` |
+| 07 | `app/chamados/services/disputa_emissao.py:861` |
+| 09 | `app/chamados/services/limbo_folgas.py:167` |
+| 10 | `app/chamados/services/limbo_folgas.py:167` |
+| 11 | `app/chamados/services/materializacao.py:236` |
+| 13 | `app/ponto/management/commands/reconciliar_grade.py:118` |
+| 14 | `app/folha/export.py:1000-1009` |
+| 17 | `app/ponto/registro_batida.py:208` |
+| 30 | `app/ponto/services/fechamento.py:991` |
+| 33 | `app/ponto/services/fechamento.py:2355` |
+| 34 | `app/ponto/services/fechamento.py:1984-1985` |
+
+O sítio **11** é o candidato mais próximo de código sem uso localizado. Entretanto, o ramo sem pergunta possui proteção explícita em corte e testes próprios. Sua retirada pela L-111 exigiria resolver essa proteção. `app/docs/CORTES.md:599`, `app/chamados/tests/test_bug_par_sem_banco.py:52-80`, `app/docs/LEIS.md:139`.
+
+A L-111 estabelece a retirada da função órfã, dos testes que a sustentam e do pendente no mesmo ato. **Baixas comprovadas por L-111 nesta leitura: zero.** `app/docs/LEIS.md:139`, `app/docs/CORTES.md:417`.
+
+## Conclusão
+
+A catraca permanece em **48 J**, com a célula turno/marcos declarada vermelha. Os 12 sítios têm propostas de alterações reais, condicionadas à certificação da equivalência e à resolução dos casos ambíguos identificados. `app/ponto/tests/test_contract_no_batida_date.py:445`, `app/core/contratos_estruturais.py:225-231`.
+
+Nenhum arquivo foi alterado. Execução dos REDs, placar efetivo 20/20 e DIFF das competências 10, 11 e 12 [nao verificado].
 
 ## 18/12 14:28 · sessao da6276027950 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1213,26 +1692,4 @@ Uma exigência de ocultar tipos de outros postos mesmo com o toggle desmarcado d
 
 O resultado da execução dos testes e o comportamento efetivo em produção permanecem [nao verificado]. [nao verificado]
 
-## 18/12 14:21 · sessao ee0ce5b30f8b · - · - · origem=Ronald (tmux)
-
-A sonda deve simular cada commit lógico com um savepoint dentro de um `atomic` físico revertido ao final. A fila sobrevivente deve ser desanexada antes da execução e drenada integralmente, inclusive `_AtoNaTransacao` e `_RegistroDaLavra`. A primeira sentinela exige `in_atomic_block=False` e referências fortes aos registros ainda na fila. O julgamento adiado também exige essa fronteira. `app/ponto/services/efeito_mensal.py:43-65,105-153`, `app/ponto/services/cartorio.py:2424-2437`.
-
-A contagem mensal deve observar o `UPDATE` dos campos financeiros e seu `rowcount`. A contagem diária observa o retorno positivo de `lavrar`, que efetivamente substitui as linhas. Escritas revertidas por savepoints devem sair do contador. `app/chamados/tests/test_o317_b1_lavra_unica.py:94-111`, `app/ponto/services/fechamento.py:1633-1664`, `app/ponto/services/dia_pago.py:379-396`.
-
-Para minutos, use os campos canônicos do mensal, convertendo horas e saldo do banco por 60. Os três campos `minutos_*` já estão na unidade pedida. `app/ponto/management/commands/aplicar_09_corte_b.py:71-79`, `app/ponto/models.py:418-453`.
-
-Desabilitar a conferência da fotografia ainda preservaria mudanças da candidata no despacho tardio e na baixa do pedido. A igualdade com a main exigiria a main real ou permaneceria [nao verificado]. `app/ponto/portas/celula.py:1545-1553`, `app/chamados/reconciliador.py:1652-1663`.
-
-A execução, o impacto financeiro e o custo atual permanecem [nao verificado].
-
-## 18/12 14:20 · sessao 7a5d352f0aaf · - · - · origem=Ronald (tmux)
-
-Matriz RED e referências encaminhadas ao agente principal.
-
-O impedimento estrutural está demonstrado em `app/chamados/tests/test_o317_b1_lavra_unica.py:471-564,1111-1130`. R35 exige que a primeira lavra esteja disponível antes da edição da CCT, enquanto R10/R11 simulam mudança concorrente após uma REGEN síncrona. Reunir pedidos pendentes é possível, assim como estabelecer fronteiras antes de efeitos observáveis. A inexistência de fatos externos silenciosos entre essas fronteiras permanece [nao verificado].
-
-R37 requer testemunha própria. R36 demonstra mudança da ata e duas lavras, mas a conservação dos insumos pelo julgamento adiado ainda está [nao verificado]. `app/chamados/tests/test_o317_b1_lavra_unica.py:1226-1255`.
-
-Os REDs propostos preservam a referência pela regra, as contagens de escrita, a baixa financeira e a separação de atos independentes. `app/docs/LEIS.md:138,159`. Sua execução está [nao verificado].
-
-_4276 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4278 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
