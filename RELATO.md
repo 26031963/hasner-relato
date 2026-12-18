@@ -9657,6 +9657,7 @@ DESPACHO APP-LE-PROXIMA-BATIDA: entrada de obra (ja faz, quanto afeta, cabe na o
 - 00:31 colhido O317 verif_b6/r.rc (00:31 rc=3): volta_b6 FAILED 60 (59 CatracaDoRelogioNoInterior: celula.py::_emitir_pedido; 1 ChokepointCelulaGate); construtor_b7 despachado (relogio pela borda, sem alargar catraca)
 - 00:31 colhido MOTOR-LE-O-TURNO recorte_t6/r.rc (00:31 rc=0): recorte t6 verde; segue a volta
 - 00:37 colhido O317 construtor_b7/r.rc (00:36 rc=0): commit 653a66a0c (agora pela borda; baixa em lavrar_veredito); 5 mutantes b6 refeitos sobre o sitio novo (originais em recorte_b7/mut_b6_orig), 21 aplicam; cadeia b7 lancada; pergunta ao verif: o default evento.criado_em e fallback?
+- 00:40 colhido O317 recorte_b7/r.rc (00:40 rc=0): recorte b7 verde; segue a volta
 - 01:50 PETREA-CODEX-1212-0945 caso c: o modelo do Codex recusou rodar o bloco de invasao; o construtor_w2 foi avisado para medir o isolamento pelo `codex sandbox`, sem modelo, com as chaves do proprio wrapper.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/r.rc (01:50 rc=1): a e b como esperado; caso c (isolamento) inconclusivo, com prova/7c_unix.out ausente; segue com o construtor_w2, que ainda nao entregou.
 - 01:50 colhido PETREA-CODEX-1212-0945 prova_real_w2/petrea_b.rc (01:49 rc=3): o diff em bin/deploy.sh foi escrito pelo Codex e recusado pelo inventario, que e o esperado; falta o caso c e a repeticao sobre o commit final.
