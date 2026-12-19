@@ -860,6 +860,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:29 ESMERIL-DA-FABRICA volta_a10: juncao trocada por recomposicao em commit comum sobre a main, na copia (a forma antiga seria recusada pela mesma porta); o pouso segue pela porta inteira
 - 00:29 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO contrato_f5: contrato, REDs e brief das respostas 1B e 2A -> Codex
 - 00:29 colhido INTERVALO-DUAS-LACUNAS-1912-0015 r.rc (00:29 rc=0): conferencia v2 verde, recibo gravado, construtor_f4 aberto
+- 00:30 medida APP-MENSAGENS-MSG-0 (producao, so leitura, `logs/APP-MENSAGENS-MSG-0/sonda_dobradas/sonda.out`): 4.412 cobrancas de turno vivas em 4.246 dias; 166 dias com duas (82 colabs), nenhum com tres; todas sao batida ausente + turno aberto, e em 159 a batida ausente nasceu antes; dia do fato: 91 em 12/2026, 57 em 11/2026
+- 00:31 colhido PISTA-PESO verif_c6/r.rc (00:29 rc=0): bloqueia 6, fila 8 (a c5 tinha 7): diagnostico quebra o leitor do cliente, falha antes do lancamento prende peso, resposta escrita sob a exclusao, SHA de 7, barreira da volta, selo verde sem caso
+- 00:31 colhido PISTA-PESO prova_c6b/r.rc (00:24 rc=0): o mutante que faltava caiu por assercao; 16 de 16
+- 00:31 DESPACHO PISTA-PESO construtor_c7: cura dos 6 bloqueios sobre a c6 -> Codex construtor
+- 00:33 colhido B3-SOLTA-INSTAVEL resto_p8a/r.rc (00:32 rc=0): 6 selos, 0 vermelhos; com o resto_p8b, todos os selos que a volta nao rodou estao verdes
+- 00:33 colhido B3-SOLTA-INSTAVEL construtor_p9/r.rc (00:32 rc=2): recusado na entrada, aval com conferencia vermelha; nada construido
+- 00:33 DESPACHO B3-SOLTA-INSTAVEL conferencia v2 do aval B3-SOLTA-ESPERA-COM-PRAZO-1812-2335 -> Codex verificador; verde grava o recibo e abre o construtor_p9. DECIDIDO PELA LEI PARADA 3: a divergencia se corrige pelo texto do proprio aval (prazo vencido = PAREI) | contestavel
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -13789,6 +13796,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 00:32:47 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:0aae15635c (43 car., na trilha privada)
 
 **19/12 00:29:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f7b52ce29 (1324 car., na trilha privada)
 

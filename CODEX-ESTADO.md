@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:32** · publicado em **19/12/2026 00:32** (UTC-3)
+> Ultima resposta processada: **19/12/2026 00:35** · publicado em **19/12/2026 00:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 00:35 · sessao 3bd90fcf0614 · B3-SOLTA-INSTAVEL · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o vencimento do laco usado pela p9 | onde: x_4_codex_prazo.sh.txt:5-10
+
+**A. Esperas**
+
+- **x_4 — bloqueio de construção.** O prazo só é conferido depois da chamada e se o `grep` casar. Após dormir 60 s, pode iniciar outra tentativa já vencida e sair sem PAREI. O `timeout 10800` também pode continuar esperando após TERM, sem escalada nem aviso independente. `x_4_codex_prazo.sh.txt:5-10`
+- Quando retorna 124, escreve PAREI para Ronald. Quando reconhece falta de vaga ou cota após o prazo, escreve PAREI e retorna 75. `x_4_codex_prazo.sh.txt:7-9`
+- **x_5.** Espera pelo pouso e pela carga até 12:00, com PAREI e recibos no vencimento. Verificador até 18:00 pelo x_4, herdando sua falha. Volta, inteira e `wait` carecem de prazo global próprio. `x_5_volta_a10.sh.txt:5-9,22-32` [nao verificado]
+- **x_7.** Espera pelos dois recibos até 01:30, com PAREI e rc=3. A criação da cópia carece de prazo. O construtor até 06:00 herda diretamente o defeito de x_4. `x_7_construtor_p9.sh.txt:4-13`
+- O RELATO avisa Ronald. Os recibos acordam a sessão pelo juiz de colheita. `CLAUDE.md:187,251-260`
+
+**B. ESMERIL — pendências de entrega**
+
+- O gatilho inicial é o rc=0 do pouso, seguido das condições de integridade, recomposição e carga. O glob aceita recibo antigo e qualquer linha começada por `rc=0 `. Também rejeita `0` isolado, aceito pelo juiz existente. `x_5_volta_a10.sh.txt:8-22`, `bin/acorda.py:81-82`
+- Falhas que podem deixá-la muda incluem `cd` inicial, Git/Docker/SSH bloqueados, falha de escrita do RELATO ou recibos e interrupção do lançador. Falhas de recomposição que retornam normalmente recebem rc=5. `x_5_volta_a10.sh.txt:4-7,11-32`, `bin/volta_intermediaria.sh:61-72`, `bin/suite.sh:712-716`
+- Existência de recibo antigo e ocorrência efetiva dessas falhas [nao verificado]. Não impedem construir p9.
+
+**C. Aval e PRONTO**
+
+- Cumpridos conforme registro, largada às 23:35, colheita do rc=1 às 00:21 e ambos os restos verdes. `x_2_registros.md:4,29-30`
+- Construir p9 cabe no aval para curar a volta vermelha. Faltam volta verde, verificador, três mutantes, inteira, aprovação final, pouso e relançamento efetivo da ESMERIL. `x_1_aval.txt:2-4`, `x_2_registros.md:20,31` [nao verificado]
+- O conteúdo integral do brief da p9 [nao verificado]. Sua ausência não constitui bloqueio adicional. O impedimento demonstrado é a espera do próprio construtor.
+
+**D. Lei viva**
+
+- L-004, L-008 e L-078 sustentam o escopo autorizado e a cura da espera. L-074 exige preservar o rc real. `app/docs/LEIS.md:62,66,103,107`
+- L-105, L-107 e L-126 regem a certificação e o pouso. A construção da petrea cabe ao Codex pelo rito vigente. `app/docs/LEIS.md:133,135,149`, `CLAUDE.md:297-307`
+- ESMERIL-ANDA, MUTANTE-SO-NO-FIM e SELOS-LENTOS-JA são compatíveis com a dependência específica e a cadeia final autorizadas. `app/docs/CORTES.md:711,720,727`, `x_1_aval.txt:4`
+
+perguntas de lei: 0
 
 ## 19/12 00:32 · sessao 775af37e89f5 · - · - · origem=Ronald (tmux)
 
@@ -1479,87 +1511,4 @@ A cura do juiz, quando demonstrado o alcance exigido, deve integrar a obra MOTOR
 
 Nenhuma lei nova é necessária. `CLAUDE.md:193-203`.
 
-## 18/12 23:59 · sessao d46296cc4897 · PREVISTO-ZERADO-SEM-GUARDA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | proximo: Code rodar suite inteira | onde: app/ponto/services/fechamento.py:2019
-
-## BLOQUEIO
-
-Nenhum identificado dentro do aval e do diff fornecido. A cópia está sem `.git`, portanto a identidade do hash e a integralidade do diff contra a base permanecem [nao verificado].
-
-## Verificação
-
-**1. Escopo.** O diff fornecido altera exclusivamente os dois invalidadores autorizados e acrescenta 13 testes. Nenhuma linha de produção fora do escopo no anexo. `app/ponto/services/fechamento.py:2019`, `:2034`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:31`.
-
-**2. Empresa, competência e juiz.**
-
-- `invalidar_previsto` pergunta pela competência de cada mensal com `previsto_em` preenchido. `app/ponto/services/fechamento.py:2027`.
-- `invalidar_fechamento` pergunta por cada competência atravessada pelo intervalo do fato. `app/ponto/services/fechamento.py:2070`.
-- Ambos resolvem a empresa pela FK atualmente gravada do colaborador e consultam a mesma cadeia existente, `empresas_com_competencia_guardada` → `empresas_exportadas_no_escopo` → `marcos_da_competencia` → K6. `app/ponto/services/fechamento.py:1932`, `:1886`, `:1910`, `app/folha/export.py:668`.
-
-| Caso | Resultado pela leitura |
-|---|---|
-| Transferência concluída | A empresa de destino decide. O mensal pertence ao colaborador. `app/ponto/models.py:410`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:212` |
-| TXT revogado | Libera ambos. O TXT anterior não ressuscita. `app/folha/export.py:699` |
-| Várias competências | Cada competência recebe sua própria decisão. `app/ponto/services/fechamento.py:2028`, `:2073` |
-| Sem mensal | Nenhum registro criado ou alterado. `app/ponto/services/fechamento.py:2027`, `:2075` |
-| Exportada fora da guarda | Continua invalidável, conforme L-113. `app/ponto/services/fechamento.py:1940`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:145` |
-
-Existe uma limitação anterior à obra: a janela do fato pode usar a empresa em cache na instância, enquanto a guarda consulta a FK gravada. O teste de transferência usa o dia 15, pertencente à mesma competência nos dois cortes. `app/ponto/services/fechamento.py:1982`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:23`, `:212`.
-
-Ocorrência adicional em produção [nao verificado].
-
-**3. Competência aberta.** Em execução serial e sem erro SQL, conserva-se a seleção da base para competências livres, inclusive aquelas com TXT revogado. A exclusão introduzida depende exclusivamente da guarda existente. `app/ponto/services/fechamento.py:2027–2031`, `:2073–2081`.
-
-**4. Erros SQL.** O previsto ganhou savepoint próprio e continua propagando a exceção ao signal, que registra WARNING. O derivado mantém os savepoints por competência, o WARNING e o retorno zero em caso de falha. `app/ponto/services/fechamento.py:2026`, `:2072`, `:2088`, `app/escala/signals.py:144–150`.
-
-**5. Consultas adicionais por gravação de escala.** Contagem estática em relação à base, considerando empresa existente e execução bem-sucedida.
-
-| Situação | Delta esperado de consultas de dados |
-|---|---:|
-| Nenhum mensal com previsto | 0 |
-| Mensais somente fora da chave da guarda | +1 |
-| Mensal na chave, empresa sem TXT | +6 |
-| Mensal guardado e outro livre | +7 |
-| Somente mensal guardado | +6 |
-
-Há ainda dois comandos de controle transacional por chamada dentro de um atomic. O custo se acumula por gravação no lote. `app/ponto/services/fechamento.py:2026–2031`, `:1886–1915`, `app/folha/export.py:699`, `app/folha/models.py:203`, `app/escala/views.py:642`, `app/colaboradores/services/vinculo.py:490`.
-
-Nenhuma quebra demonstrada de catraca. Contagem SQL efetiva e catracas fora do recorte [nao verificado].
-
-**6. Gravado da 09.** Os dois updates alcançam apenas carimbos das linhas livres. A linha guardada fica fora do update e nenhum motor é invocado pelos invalidadores. `app/ponto/services/fechamento.py:2031`, `:2073–2081`. O teste compara a linha inteira e seu hash. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:118–119`. Preservação efetiva em produção [nao verificado].
-
-**7. RED e mutantes.** O placar fornecido registra 380 testes verdes, 11 REDs na base e nove mutantes mortos. `x_3_provas.txt:1–11`. [nao verificado]
-
-| Linha do teste novo | Motivo esperado do RED | [nao verificado]
-|---|---|
-| 99, 122 | Alteração da linha protegida |
-| 128, 145 | Invalidação indevida da empresa ou competência guardada |
-| 158, 175 | Invalidação antes da revogação ou na chave deslocada |
-| 185 | Contagem indevida na sonda |
-| 212 | Desrespeito à guarda da empresa gravada |
-| 229, 246, 268 | Ausência das novas consultas onde se injeta o erro |
-| 287, 307 | Controles esperados verdes também na base |
-
-Referência: `app/ponto/tests/test_previsto_zerado_sem_guarda.py`, nas linhas indicadas. Os motivos correspondem às asserções por leitura. Tracebacks individuais [nao verificado].
-
-**8. Classes de reprovação.**
-
-- Juiz duplicado e derivação paralela: nenhuma introdução identificada. `app/ponto/services/fechamento.py:2029`, `:2073`.
-- Escritor fora da porta: ambos permanecem no dono declarado. `app/folha/tests/test_chokepoint_folha_gate.py:72`.
-- Relógio fora da borda: chamadas de `timezone.now()` mantidas nos updates. `app/ponto/services/fechamento.py:2031`, `:2081`.
-- Selo sem mordida: há REDs funcionais e controles de falha SQL. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:99`, `:229`.
-- Ordem de trava: nenhuma aquisição explícita de trava acrescentada. `app/ponto/services/fechamento.py:2026–2031`, `:2072–2081`.
-
-## FILA — 4
-
-1. **BACKLOG autorizado:** concorrência com primeira exportação ou transferência. `app/ponto/services/fechamento.py:2022`, `:2053`.
-2. **BACKLOG autorizado:** aprovar, reabrir e reabrir período em competência exportada. `app/ponto/services/fechamento.py:1633`, `:1681`, `:1803`.
-3. **Mutante faltante:** deslocar somente o UPDATE do previsto para fora do savepoint. M9 retira a proteção das consultas também, portanto sua morte não prova isoladamente a proteção do UPDATE. `app/ponto/services/fechamento.py:2031`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:229–287`.
-4. **Medir custo SQL em lote**, inclusive com mensal guardado persistentemente carimbado. `app/ponto/services/fechamento.py:2028`, `app/escala/views.py:642`.
-
-**Próximo passo:** suite inteira da cópia c16, conforme `bin/suite.sh:30`. Resultado [nao verificado].
-
-Nota de procedimento: uma janela de leitura de `app/escala/signals.py:1` excedeu o limite pedido. Nenhum arquivo foi criado, editado ou apagado.
-
-_4639 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4640 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
