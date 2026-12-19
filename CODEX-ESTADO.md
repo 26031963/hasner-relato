@@ -1,7 +1,86 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 05:52** · publicado em **19/12/2026 05:53** (UTC-3)
+> Ultima resposta processada: **19/12/2026 05:55** · publicado em **19/12/2026 05:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 05:55 · sessao baee23938702 · - · - · origem=Ronald (tmux)
+
+**Bloqueio 2 confirmado. Há uma lacuna de precedência.** A f11 determina separadamente o desconto da base e o desconto noturno, admitindo uma combinação sem distribuição física possível. `app/ponto/juiz_batida.py:262-272,337-356`.
+
+### Respostas em minutos
+
+Turno cadastrado 22h–05h, saída 06h, pausa escalar de 60 minutos, janela ativa, sem autorização, sem prorrogação noturna, flag falsa, dia comum com previsto geométrico de 420 minutos.
+
+| Medida | Main | f11 | Base primeiro | Diurno primeiro |
+|---|---:|---:|---:|---:|
+| Trabalhado | 480 | 420 | 420 | 420 |
+| Base HE | 420 | 360 | 360 | 420 |
+| Cauda líquida | 60 | 60 | 60 | 0 |
+| HE paga | 0 | 0 | 0 | 0 |
+| Noturno relógio | 420 | 420 | 360 | 420 |
+| Indenização | 60 | 0 | 0 | 0 |
+
+Fontes: patch x_2, `app/ponto/juiz_batida.py:262-272,759-782`, `app/ponto/motor_calculo_v2.py:1978-1984,3219-3226,3282-3296`, `app/escala/utils.py:2430-2480`. Execução [nao verificado].
+
+Com previsto explicitamente fixado em 360 no teste, a opção base primeiro entrega HE zero e a opção diurno primeiro entrega HE50 de 60, inteiramente noturna. O noturno legal de cada escolha será respectivamente 360/420 com afastamento da redução, ou 411,428571/480 com fator 8/7. `app/ponto/motor_calculo_v2.py:46,1120-1122,3282-3296`.
+
+X_3 §2 descreve A como desconto primeiro da base HE, privilegiando o trecho diurno. X_4 escolhe A e repete as duas prioridades. A primeira leitura tem apoio textual mais direto, mas falta decidir se o privilégio diurno tem alcance dentro da base ou também entre base e cauda. O rateio B do x_3 já foi rejeitado. O impacto de 103.041,6 minutos exportáveis entre A e rateio não mede o desempate atual. X_3 §2 e x_4, dado fornecido.
+
+As candidatas não resolvem esse desempate: L-032 fixa desconto total, L-035/L-036 determinam régua noturna, L-097 classifica a cauda, L-093 trata pontualidade, RAMO2-B-C2 resolve a pausa localizada, INTERVALO-TURNO-CURTO determina incidência acima de quatro horas, e a remissão “noturno como na base” carece da precedência quantitativa. `app/docs/LEIS.md:82,85-86,113,117`, `app/docs/PROMPTS.md:3071,3718`, `app/docs/CORTES.md:719,767`.
+
+Custo sintético do desempate: base primeiro reduz 60 minutos de noturno de relógio, diurno primeiro reduz 60 minutos da cauda líquida. Custo agregado específico [nao verificado].
+
+A cauda sem autorização fica fora da HE paga. A pendência administrativa geométrica continua de 60 minutos nas duas opções porque lê a batida contra o marco, inclusive quando integralmente incluída no envelope efetivo. `app/ponto/motor_calculo_v2.py:1936-1984,3282-3296`, `app/ponto/janela_he.py:234-310`, `app/ponto/services/espelho.py:743-762`, `app/folha/porta_export.py:155-243`.
+
+### Universo exato
+
+Consumir `periodos_com_decisao_intervalo` da alimentação real do fechamento. Candidatos R2 têm decisão determinada, pausa `modo='duracao'`, `estado='B1'`, `desconto>0`. `app/ponto/calculador/alimentacao.py:99-106,721-726`, `app/ponto/management/commands/diff_calculador.py:301,325-328,539-570`.
+
+Sejam B/C os minutos brutos da base/cauda, NB/NC os respectivos noturnos brutos e DB/DC os diurnos. Medir pelo carimbo `efetivo_entrada`, `efetivo_saida`, `saida_da_base_da_he` e régua `regua_noturna`, usando `minutos_noturnos` e `minutos_noturnos_dos_intervalos` como o próprio juiz. Em composição, ler o envelope publicado na decisão. `app/ponto/juiz_batida.py:244-252,348-350,1098-1101`.
+
+Para D = `desconto`, X = `desconto_base`, Y = `desconto_noturno`, o predicado de inconsistência é:
+
+- `Y < max(0,X-DB)+max(0,D-X-DC)-1e-7`, ou
+- `Y > min(X,NB)+min(D-X,NC)+1e-7`.
+
+As duas desigualdades testam a existência de uma distribuição nas quatro interseções. Aplicam a tolerância das guardas atuais. `app/ponto/juiz_batida.py:337-356`.
+
+Contar conjuntos de colaborador/dia julgado por competência e empresa, deduplicando o envelope composto. A saída textual atual só publica os escalares D/X/Y e o booleano de base integral noturna, logo exige acesso ao resultado real em memória. `app/ponto/management/commands/diff_calculador.py:539-570`. O censo marginal de x_3 registra 77/971, 84/1.026 e 86/856 colaboradores/dias R2, respectivamente. A incidência do conflito específico [nao verificado].
+
+### Contrato da f12, condicionado à decisão da precedência
+
+- Origem em `_valorar_duracao_b1` e `_concluir_intervalo`. Distribuição coerente nos quatro trechos, sem inventar segmentos. `app/ponto/juiz_batida.py:262-272,326-356`.
+- Consumidores existentes: `_consumir_intervalo`, `_escrever_noturnas`, `_gravar_base_da_he`, `_aplicar_he_noturna`, oráculo e releitura. `app/ponto/motor_calculo_v2.py:2120-2164,1124-1162,2023-2029`, `app/ponto/calculador/regras.py:945-969`, `app/ponto/calculador/periodo.py:796-808`.
+- RED com a geometria 22h–05h, saída 06h, nominal 60 e previsto 420. Exigir os valores da tabela, descontos coerentes, segmentos vazios e acordo com lavra. Controle com previsto 360 para morder a classificação de HE e HE noturna. `app/ponto/tests/test_intervalo_duas_lacunas_f5.py:129-158`, `app/ponto/tests/test_intervalo_reducao_f9.py:55-78`.
+- Mutantes: restaurar os dois descontos independentes atuais e inverter a precedência decidida. Preservar dia curto, pausa localizada, jornada inteiramente noturna, mista, base insuficiente e ponta autorizada. `app/ponto/juiz_batida.py:262-272`, `app/ponto/tests/test_intervalo_duas_lacunas_f5.py:129-180`.
+
+Nenhum arquivo escrito. Registro uma releitura incidental das linhas 352–356 do juiz ao completar seu retorno. Execução, mutantes e censo [nao verificado].
+
+## 19/12 05:55 · sessao cf0d3a89946f · - · - · origem=Ronald (tmux)
+
+**Bloqueio 1 confirmado.** A main já apura 120 minutos de HE50 para o caso indicado. A regressão da f11 é conservar esses minutos após reduzir a base da parcela. A diferença de HE contra a main é zero, enquanto a diferença contra a regra recomposta é de 60 minutos. `app/ponto/motor_calculo_v2.py:2965-2998,3275-3296`; anexo x_2, hunks antigos de `calcular_periodo` e crédito aberto.
+
+| 12x36, 07h E / 17h S / 21h E, duração 60 | Main | f11 | f12 pela R1 |
+|---|---:|---:|---:|
+| Trabalhado e base | 600 | 540 | 540 |
+| Indenização | 60 | 0 | 0 |
+| HE50 | 120 | 120 | 60 |
+
+Previsto geométrico 480, declaração descontada no previsto zero, flag False, janela desligada, dia não feriado. O previsto ignora duração sem marcos e o limite devolve apenas a pausa efetivamente subtraída do previsto. `app/escala/utils.py:2378-2389,2466-2481`; `app/ponto/motor_calculo_v2.py:2055-2084`. Execução [nao verificado].
+
+**Cura:** mover literalmente o cálculo existente da HE12x36 para uma rotina reutilizável no MotorBase, mantendo os leitores e a fórmula de `calcular_periodo`. Reutilizá-la após a recomposição apenas nas parcelas previamente pagas. Zerar antes todos os valores de HE, seus subconjuntos e `hora_extra_100`, pois o split só atribui valores positivos. MotorPlantao reutiliza o método da classe irmã, motivo pelo qual a rotina precisa estar acessível na base. Comercial já recalcula o dia no próprio override. `app/ponto/motor_calculo_v2.py:3231-3298,2990-2998,1147-1167,3927-3930,3715-3812`.
+
+A R1 está resolvida pelo aval x_4 e pelo corte `app/docs/CORTES.md:699`. HE por jornada no 12x36 permanece fora do recorte `app/docs/CORTES.md:713,732`; `app/docs/BACKLOG.md:2903`.
+
+**Lavra:** as propriedades mensais somam os campos dos períodos, o fechamento chama a lavra única com o mapa do dia e o oráculo copia os mesmos campos de HE da composição. `app/ponto/motor_calculo_v2.py:346-364`; `app/ponto/services/fechamento.py:1215-1221,1454-1505,1514-1544`; `app/ponto/services/dia_pago.py:202-209,356-395`; `app/ponto/calculador/alimentacao.py:728-741`. Pagamento em produção [nao verificado].
+
+**Universo:** composição aberta determinada, parcela `creditada=False` e alteração de base ou déficit em relação a `referencia`. Para identificar divergência financeira exata, comparar o vetor completo de HE da parcela f11 com a resposta da própria rotina reaplicada nos mesmos insumos da f12. A referência publicada não carrega HE anterior e o DIFF existente publica agregados por dia. Deduplicar por colaborador e dia do juiz, por competência e empresa. `app/ponto/motor_calculo_v2.py:2965-2975`; `app/ponto/calculador/alimentacao.py:94-108`; `app/ponto/management/commands/diff_calculador.py:132-171,539-570`. Incidência específica [nao verificado].
+
+**REDs:** principal 540/0/60; tolerância 07h–16h05, 485 de base e 0 HE; cruzamento do teto HE50 07h–18h, 600 de base, 120 HE50 e 0 HE100; crédito novo mantém HE zero no 12x36; plantão 1440 conserva 480 normais e 960 HE. `app/ponto/tests/test_intervalo_duas_lacunas_f5.py:38-62`; `app/ponto/motor_calculo_v2.py:3282-3296,3002-3014`; `app/ponto/tests/test_intervalo_reducao_f9.py:20`. Mutantes devem omitir revaloração, introduzir HE por jornada/crédito novo, conservar HE100 antiga ou deixar split antigo.
+
+A fixture de duração deve declarar explicitamente `livre=True`, `pausa=None`, `nominal_previsto=0`. O padrão de `rodar` simula 60 minutos subtraídos do previsto inclusive no modo duração, inadequado para esse RED. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:22-27,63-66`.
+
+Leitura estática somente. Houve sobreposição acidental de oito linhas em duas janelas de `dia_pago.py:198-205`. Nenhum arquivo foi criado, editado ou apagado.
 
 ## 19/12 05:52 · sessao ce50a148d5d7 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
 
@@ -2811,196 +2890,4 @@ Avais e decisões registrados em `app/docs/RELATO-ARQUIVO.md:44476,44490` e `app
 
 **Resto:** Estancar nascimento sem destino, dar destino terminal ao estoque, alinhar pai/disputa, publicar vigia e provar queda, quatro validações e DIFF. `app/docs/CORTES.md:745-750`.
 
-## 19/12 04:48 · sessao 39dbc46812d9 · - · - · origem=Ronald (tmux)
-
-### FIO-E0-V4-E4B — ABERTA COM RESTO
-
-- **FEITO** — backfill pela porta canônica, com planejamento pelo C19, reabertura pelo S143, registro append-only e fábrica/materializador. Código `app/chamados/management/commands/backfill_fio_morto_e4b.py:79-121,202-238`. Testes `app/chamados/tests/test_e4_backfill.py:117-145,167-184` e `test_e4_passivo.py:57-97`. Aval `app/docs/PROMPTS.md:2042,2075`.
-- **FEITO** — DRY padrão por competência, rollback, DIFF, relação de exportadas, guarda e revalidação. Código `app/chamados/management/commands/backfill_fio_morto_e4b.py:358-405,435-446,509-510,594-613,646-656`. Testes `app/chamados/tests/test_e4b_classe_e_memoria.py:733-798` e `test_e4b_c4_orm.py:668-687`.
-- **SUPERADO** — divergência de 116+112 dias entre tarefa e vigia, pela E3-TROCA-PELO-DIFF (`app/docs/PROMPTS.md:2078`, `app/docs/BACKLOG.md:2570`). O vigia consulta a tarefa em `app/chamados/services/vigia_fio.py:644-654`, testado em `app/chamados/tests/test_e3_leitores_c17_chamadores.py:174-198`. Contagem atual [nao verificado].
-- **SUPERADO** — pergunta de lei dos 42+3 dias pelo aval E4B-CLASSE-E-ALCANCE (`app/docs/PROMPTS.md:2075`, `app/docs/RELATO-ARQUIVO.md:46969`). Implementação `app/chamados/services/disputa_emissao.py:2102-2150`, testes `app/chamados/tests/test_e4_passivo.py:74-97`.
-- **ABERTO** — itens 18–19 permanecem no fim do programa, expressamente em `app/docs/PROMPTS.md:2141,2320,2326` e `app/docs/GRADE-MESTRA.md:765`. O apply dos 24 depende da COMP-PAGA (`app/docs/BACKLOG.md:2411`). Execução produtiva, DIFF atual, push e números atuais [nao verificado]. Funções reais `app/chamados/services/vigia_fio.py:524`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:365`.
-
-**Resto** — Itens 18–19 no fim do programa: DIFF das exportadas, autorização ! e apply/recalculo. (`app/docs/GRADE-MESTRA.md:765`, `app/docs/PROMPTS.md:2320,2326`)
-
-### GRADE-MESTRA — ARQUIVA FEITA
-
-- **FEITO** — documento por obra, nove casas, estados, contagem por balde, complementos por mãe e obsoletas separadas. `app/docs/GRADE-MESTRA.md:1-30,574,1608`, `bin/placar_grade.py:32-45,72-85,415-511`. Testes `bin/tests/test_grade_fonte_em_dados.py:146-175,608-656`.
-- **SUPERADO** — Markdown como fonte, pelo aval GRADE-FONTE-EM-DADOS (`app/docs/PROMPTS.md:3495,3551`). JSON com um registro por linha (`app/docs/GRADE-MESTRA.json:3-8`), Markdown gerado (`bin/placar_grade.py:520-550`). MAPA-20-DERIVADO declarado obsoleto em `app/docs/GRADE-MESTRA.md:1674`.
-- **FEITO** — escritor único do cabeçalho e placar, selo e caminho de publicação. `bin/placar_grade.py:520-550,722-746`, `bin/relato.sh:114-127,224,246,260-262`, `bin/tests/test_placar_grade.sh:8-21`, `bin/tests/test_grade_fonte_em_dados.py:289-332`.
-- A segunda passada histórica está registrada em `app/docs/GRADE-MESTRA.md:7`. O instrumento prova a existência das categorias, a amostra histórica, os logs e a publicação externa permanecem [nao verificado]. A manutenção em cada commit é conduta pela L-106, `app/docs/LEIS.md:134`. Cumprimento em todos os commits [nao verificado].
-
-## 19/12 04:47 · sessao bbe992f5a8be · APP-MENSAGENS-MSG-0 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, R1–R4, tetos e suite | onde: app/chamados/reconciliador.py:1141
-
-## 1. Cura entregue
-
-- **D1.** A posse da trava é consultada antes da primeira leitura de `_ex`. Quem chega a `abrir` sem essa posse adquire a trava e relê o chamado. A recusa barata antecede o atomic. `app/chamados/reconciliador.py:1111-1152`.
-- **D2.** A função local `_vetada` reúne os vetos existentes. Quando B perde a condição de vivo, eles voltam a valer sob a trava, seguidos da consulta de cobrança viva. `app/chamados/reconciliador.py:1042-1108,1144-1152`.
-- **D3.** A classificação é atualizada nos dois sentidos. Se B passou a vivo, a costura prossegue pelo destino vigente. `app/chamados/reconciliador.py:1145-1152`.
-- **D6.** R1–R3 foram preservados integralmente. Os testes novos foram acrescentados depois deles. `app/chamados/tests/test_emissao_reemite_c2.py:402-441,496-587`.
-
-A chamada da régua permanece na origem, avaliada sob demanda, para preservar o censo AST existente. A conferência isolada desse censo em memória encontrou a ocorrência esperada. `app/chamados/reconciliador.py:1039,1104`, `app/chamados/tests/test_o261_veto_na_porta.py:186,292`.
-
-`abrir` continua sendo a porta de nascimento e renascimento. O reaponte permanece posterior ao atomic da emissão. `app/chamados/models.py:998-1024`, `app/chamados/reconciliador.py:1171,1215`.
-
-## 2. D5 — lavra no mesmo ato
-
-**A lavra pode invalidar a classificação mesmo com o Colaborador travado.**
-
-`julgar_celula` admite julgamento síncrono sob essa trava e o cartório pode executar `reconciliar` por dedup. `app/ponto/services/cartorio.py:2426-2447,2482,1113,1966`.
-
-Por isso, `_ctx_c2` registra a tentativa de lavra. Depois dela, o C2 relê B e recompõe a autorização, inclusive quando a tentativa levantou uma exceção capturada pelo contexto. `app/chamados/reconciliador.py:865,895,1162-1170`.
-
-Acrescentei um RED específico que simula a chamada síncrona do cartório utilizando as portas reais de lavra e encerramento. `app/chamados/tests/test_emissao_reemite_c2.py:557-587`. Execução PostgreSQL [nao verificado].
-
-## 3. D4 — conta de consultas
-
-Convenções da conta estática:
-
-- **G** — consultas dos gates comuns.
-- **E** — consultas adicionais dos vetos de emissão.
-- **V** — custo de reaplicar `_vetada(False)`.
-- **Q** — consulta C8 e eventual busca das outras cobranças.
-- **A** — preparação do contexto, `abrir` e costura, quando autorizados.
-
-`app/chamados/reconciliador.py:1042-1137,1159-1215`.
-
-| Caminho | Base | Entrega | Delta |
-|---|---:|---:|---:|
-| Recusa barata de emissão | Mesmo prefixo de gates | Mesmo prefixo | 0 |
-| B vivo, C já travado | 1 + G + 1 + A | 1 + G + A | −1 |
-| B continua vivo, C ainda livre | 1 + G + 1 + A | 1 + G + 4 + A | +3 |
-| Emissão, C já travado | 1 + G + E + 3 + Q + A | 1 + G + E + 2 + Q + A | −1 |
-| Emissão, C ainda livre | 1 + G + E + 3 + Q + A | 1 + G + E + 4 + Q + A | +1 |
-
-A conta considera uma execução sem tentativa de lavra, com o custo transacional equivalente ao caminho medido no anexo x_3. A consulta de protestos anteriormente feita na costura viva foi dispensada. `app/chamados/reconciliador.py:1068-1075,1141-1152`.
-
-Nos caminhos de mudança de estado:
-
-- **Vivo → terminal:** a emissão passa a pagar V e, se autorizada, Q.
-- **Terminal → vivo:** a releitura acrescenta uma consulta e dispensa Q.
-- **Tentativa de lavra:** acrescenta uma releitura, com reposição dos vetos se B perdeu a condição de vivo.
-
-`app/chamados/reconciliador.py:1144-1170`.
-
-**Teto 224:** a fixture cria os chamados pela porta que registra C antes da medição. A costura ordinária reutiliza essa posse, com delta estático de −1 por costura. `app/ponto/tests/test_selo_chokepoint_escrita.py:512-534`, `app/chamados/models.py:1157-1165`, `app/chamados/services/trava_do_colaborador.py:55-84`.
-
-**Teto 32:** o veto barato permanece anterior à aquisição da trava, com delta estático zero. `app/ponto/tests/test_selo_chokepoint_escrita.py:404-414`, `app/chamados/reconciliador.py:1111-1118`.
-
-Os dois tetos permanecem intactos. Resultado medido [nao verificado].
-
-## 4. RED-CERTO
-
-| Teste | Resultado exigido | Mutante | [nao verificado]
-|---|---|---|
-| RED A — B fecha por dedup | False, B resolvido, T único vivo, zero renascimentos | M1 |
-| RED B — B renasce durante a espera | True, pergunta costurada em B | M3 |
-| Controle — B continua vivo | Costura mesmo abaixo do piso e com T vivo | Controle |
-| RED C — B fecha sem T | False, B terminal, zero renascimentos | M2 |
-| RED da lavra síncrona | B terminal, T único vivo, zero renascimentos | M4 |
-
-`app/chamados/tests/test_emissao_reemite_c2.py:496,515,534,547,557`.
-
-O intercalador existente confirma a espera pela trava através de `pg_blocking_pids`. O primeiro encerramento permanece sem commit enquanto a segunda conexão lê o estado anteriormente confirmado. A trilha de renascimento é conferida diretamente em `LogAuditoria`. `app/chamados/tests/test_emissao_reemite_c2.py:327-384,466-493`.
-
-Os REDs A e C também verificam que o próprio gate admitiria o renascimento pelo marco de saída, evitando um teste verde por recusa independente da cura. `app/chamados/tests/test_emissao_reemite_c2.py:466-475`.
-
-Execução dos REDs e morte dos mutantes [nao verificado].
-
-## 5. Mutantes sobre a entrega
-
-Os quatro textos mutantes foram compilados em memória. Execução ORM [nao verificado].
-
-### M1 — retira a releitura sob C
-
-RED esperado em `test_RED_A_b_fecha_por_dedup_entre_leitura_e_trava`, pela transição indevida de renascimento. `app/chamados/tests/test_emissao_reemite_c2.py:486,496`.
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1142,8 +1142,6 @@
-         if not _ja_travado:
-             PerguntaDisputa.trava_do_colaborador(colab)
-             _era_costura = _costura_no_vivo
--            _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
--            _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
-             # Se perdeu a dispensa de emissao, os vetos antes dispensados voltam sob C.
-             if _era_costura and not _costura_no_vivo and _vetada(False):
-                 return False
-```
-
-### M2 — relê sem repor os vetos de emissão
-
-RED esperado em `test_RED_C_b_fecha_sem_outra_cobranca_e_o_piso_veta_renascimento`. A consulta C8 encontra o dia sem cobrança viva e o piso deixa de impedir o renascimento. `app/chamados/tests/test_emissao_reemite_c2.py:547`.
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1144,9 +1144,6 @@
-             _era_costura = _costura_no_vivo
-             _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
-             _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
--            # Se perdeu a dispensa de emissao, os vetos antes dispensados voltam sob C.
--            if _era_costura and not _costura_no_vivo and _vetada(False):
--                return False
-         if not _costura_no_vivo and _outra_cobranca_responde():
-             return False
- 
-```
-
-### M3 — elimina o sentido inverso
-
-RED esperado em `test_RED_B_b_renasce_entre_leitura_e_trava`, porque C8 veta a costura no próprio B renascido. `app/chamados/tests/test_emissao_reemite_c2.py:515`.
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1143,7 +1143,7 @@
-             PerguntaDisputa.trava_do_colaborador(colab)
-             _era_costura = _costura_no_vivo
-             _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
--            _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
-+            _costura_no_vivo = _era_costura and _ex is not None and _ex.status_local in VIVOS
-             # Se perdeu a dispensa de emissao, os vetos antes dispensados voltam sob C.
-             if _era_costura and not _costura_no_vivo and _vetada(False):
-                 return False
-```
-
-### M4 — elimina a revalidação após a lavra
-
-RED esperado em `test_RED_lavra_do_contexto_fecha_b_sob_a_trava`, pela possibilidade de renascimento de B após o encerramento síncrono. `app/chamados/tests/test_emissao_reemite_c2.py:557`.
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1159,15 +1159,6 @@
-         contexto = _ctx_c2(colab, dia, data_ctx, ao_tentar_lavra=_avisar_lavra)
-         # A lavra pode emitir ou reconciliar chamados no proprio ato, mesmo sob C.
-         # Revalida apos a tentativa, inclusive se a nomeacao do marco falhou.
--        if tentou_lavrar:
--            _era_costura = _costura_no_vivo
--            _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
--            _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
--            if not _costura_no_vivo:
--                if _era_costura and _vetada(False):
--                    return False
--                if _outra_cobranca_responde():
--                    return False
-         ch_novo, _cr = ChamadoColaborador.abrir(
-             colaborador=colab, **_chave_c2,
-             defaults={
-```
-
-## 6. Verificações realizadas
-
-- Compilação em memória dos três arquivos alterados: OK.
-- Selo de memória: 2 testes OK, com ajuste exclusivo dos dublês. `app/chamados/tests/test_e4b_c4v11_memoria.py:89,115`.
-- Censo AST isolado da régua: ocorrência esperada preservada. `app/chamados/tests/test_o261_veto_na_porta.py:186,292`.
-
-Django, PostgreSQL, R1–R4, REDs ORM, mutantes executados, tetos medidos, suite integral e causalidade em produção [nao verificado]. [nao verificado]
-
-**LEI-AKITA** — origem=`app/chamados/reconciliador.py:953`, testemunha=`_ex` lido sob a trava em `:1145`, RED=`app/chamados/tests/test_emissao_reemite_c2.py:496`, quem-mais-le=reates por batida, emissão e encerramento de filho (`app/ponto/signals.py:245`, `app/chamados/services/disputa_emissao.py:498`, `app/chamados/signals.py:383`), juízes novos=0, padrão=escritor único.
-
-_4822 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4824 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
