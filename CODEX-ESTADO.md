@@ -1,7 +1,111 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:07** · publicado em **19/12/2026 17:07** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:12** · publicado em **19/12/2026 17:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:12 · sessao 96c01ebe411e · - · - · origem=Ronald (tmux)
+
+- HE: `dias_na_janela` chama o espelho com `hoje=fim` e recorta pela competência antes de contar pontas, minutos ou dias trabalhados. Os dias anteriores ao início da competência só podem influir indiretamente no motor e no pareamento. Impacto efetivo [nao verificado]. `app/ponto/services/he_pendente_lavrado.py:76–117`
+- Lavra HE: snapshot, revisão de recusas e recálculo de FechamentoMensal/DiaPago podem mudar se os minutos dentro da competência mudarem. `app/ponto/services/he_pendente_lavrado.py:186–258,287–310`; `app/ponto/portas/he.py:536–550`; `app/ponto/services/fechamento.py:1417–1478,2238–2247`
+- Portão: mede HE mesmo de pessoas retidas por HE, filtra HE, soma realizada e teto de rubricas pela competência. HE ficou informativa no carimbo estrutural; a retenção individual do TXT usa o retrato lavrado e decisões vigentes. `app/folha/porta_export.py:187–202,345–349,532–564,706–780`; `app/folha/export.py:1109–1150`
+- Há escrita adicional do retrato HE pelo próprio job do portão antes de concluir o carimbo. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:29–60,254–257`
+- CxR: filtra itens do motor por competência, mas mantém contador dos itens externos descartados. A lista lavrada alimenta C12, C5 e C11, e o juiz do dono. `app/ponto/services/cxr_na_lista.py:78–149,165–185`; `app/escala/services/cadastro_realidade.py:234–244,447–466,589–599`
+- Teto C9 e pautas: universo vem de pares ou células, independentemente do piso; a lista CxR pode mudar dono ESTRUTURA/CADASTRO. Pautas podem abrir/fechar como consequência. `app/ponto/services/teto_na_lista.py:67–87,110–117`; `app/ponto/management/commands/e6_oraculo.py:104–110,162–195`; `app/ponto/services/pautas_dos_discordantes.py:76–98,147–220`
+- A lavra CxR também alimenta o motivo das sobras da grade, que pode chegar à ata gravada no cartório. `app/escala/utils.py:1034–1058`; `app/escala/orfa_classe.py:105–108`; `app/ponto/services/cartorio.py:807–809,1614–1618,2192–2224`; `app/ponto/portas/celula.py:1835–1838`.
+- Sonda pode usar `patch.object(espelho, 'piso_visual', return_value=date.max)`, conservando os tetos reais de cada leitor, `apurar_lote(..., aplicar=False)`, `medir`, `Command.apurar`, `sincronizar(..., apply=False)` e o fechamento em `somente_leitura=True, retornar_objeto=True`. Escrita monetária hipotética requer projetar as recusas que a própria porta revogaria em `dry_run=True`. `app/ponto/services/espelho.py:1295–1302`; `app/ponto/services/he_pendente_lavrado.py:186–203`; `app/ponto/models.py:1292–1298,1316–1319`; `app/ponto/services/fechamento.py:746,1383–1389`
+
+Nenhum arquivo criado, alterado ou apagado. Impactos em produção [nao verificado]. Na leitura, duas janelas de 125 e 135 linhas foram solicitadas sem justificativa prévia e a saída agregada foi truncada.
+
+## 19/12 17:12 · sessao aae28dbc0b15 · - · - · origem=Ronald (tmux)
+
+**Chamadores diretos de `espelho_do_colab`, além dos escritores de HE/CXR e portão**
+
+| Chamador | Janela e consumidor |
+|---|---|
+| Admin | Competência navegada, de `min(piso,I)` até hoje. A faixa semanal usa todo o intervalo recebido, sem recorte pela competência. Os cards aparecem quando há dados do dia. `app/ponto/views.py:158-164,203-222`, `app/ponto/services/espelho.py:173-201`, `app/templates/ponto/espelho.html:149-185` |
+| App | Competência atual se mês civil atual, competência navegada nos outros casos. Resposta contém todos os dias do mês civil. Cortar passado pode retirar batidas, palavras e valores do motor nos dias sem lavratura, mas a resposta mantém os dias civis. `app/api/views.py:1295-1304,1427-1458,1488-1515,1543-1601,1619-1652` |
+| Cartão/PDF | Sempre `periodo_exato=True`, de I até `min(F,hoje-1)`. Piso inerte inclusive na rescisão. `app/relatorios/pdf_espelho.py:239-243,258-259,293-323`, `app/ponto/services/espelho.py:1295-1300` |
+| Extrato parcial | Mês civil, até `min(hoje,último dia)`. Só consome `resumo.turnos_abertos`; dinheiro vem de DiaPago. Publicação CSV e tela. `app/relatorios/views.py:532-541,557-569,578-588,615-622,636-639` |
+| Ficha/copiloto | Competência atual, até hoje. Consome resumo de trabalhadas, extras, turnos, abertos e fonte. Cabeçalho usa `com_horas=False`. `app/colaboradores/services/ficha.py:117-119,198-211,267-283`, `app/api/views_mensageria.py:1149-1150` |
+
+**Comandos e cron**
+
+- `e6_oraculo` usa competência e hoje opcional. Compara exclusivamente I..F e calcula dono da divergência, podendo escrever CSV se solicitado. `app/ponto/management/commands/e6_oraculo.py:296-342,362-381,406-452`.
+- `InsumosDoDono.cxr()` carrega espelho quando necessário e `dono(data)` consulta pertencimento da data ao conjunto CXR. `app/ponto/management/commands/e6_oraculo.py:149-172,182-195`.
+- `e6_piso_autopsia` usa F+1, mas soma, cap e detalhe só I..F. `app/ponto/management/commands/e6_piso_autopsia.py:65-67,118-150`.
+- `vinculo_do_dia_divergentes --topo-x-coluna` usa F+1 e compara topo, soma da coluna limitada a I..F e gravado. `app/relatorios/management/commands/vinculo_do_dia_divergentes.py:67-75`.
+- `pdf_x_espelho_divergentes` usa F+1. Só confronta dias presentes no PDF. `app/relatorios/management/commands/pdf_x_espelho_divergentes.py:56-73,92-108`.
+- `diff_pdf_x_espelho` usa hoje real menos um dia, e compara resumo por chaves e tamanho das listas. `app/relatorios/management/commands/diff_pdf_x_espelho.py:50-51,74-76,89-113`.
+- Esses comparadores são sob demanda. `app/config/crons.py:1023-1031,1143-1154,1163-1167,1204-1212,1225-1230`.
+- Cron HE, CXR, teto e portão chegam pelos serviços escritores. `app/config/crons.py:561-562,1683-1711,1915-1935`. Pautas discordantes são sob demanda, dry por padrão. `app/config/crons.py:1577-1593`.
+
+**Passado e recortes**
+
+O admin efetivamente utiliza dias anteriores à apuração para a faixa e os cards. O app também pode precisar desse passado quando o dia corrente já ultrapassou o corte: a competência muda para a seguinte, mas o mês civil exibido continua inteiro. `app/ponto/services/espelho.py:173-201`, `app/templates/ponto/espelho.html:149-185`, `app/ponto/janelas.py:36-45`, `app/api/views.py:1299-1304,1543-1601`.
+
+A autoridade já carrega a borda de um dia em cada extremidade para apurar batidas, feriados e geometria. A necessidade dessa borda já tem resposta própria. `app/ponto/janelas.py:9-19`, `app/ponto/services/espelho.py:1080-1089,1107-1109,1222-1229`.
+
+Turnos, soma de períodos, inconsistências e abertos são recortados pela competência no montador. `app/ponto/services/espelho.py:473-480,634-637,694-695`. `folha_manda` lê a competência independentemente do piso e sobrescreve os valores disponíveis. `app/ponto/services/espelho.py:1369-1372`, `app/relatorios/cartao_pela_celula.py:189-201,318-325,349-384`. Há chaves do resumo que vêm do resultado integral, como `dias_abono` e `dias_acima_do_teto_da_janela`. `app/ponto/services/espelho.py:1313-1322`. Efeitos indiretos sobre períodos dentro da competência e quantidades reais [nao verificado].
+
+**Sonda**
+
+O teste existente comprova chamada da API por `APIRequestFactory` e `force_authenticate`, retornando `.data`. `app/api/tests/test_espelho_app_fonte_e_geometria.py:72-75`. Usar o coletor do PDF, pois a emissão auditável persiste registro. `app/relatorios/pdf_espelho.py:812-851`. Para simular apenas a retirada do piso, substituir temporariamente `piso_visual` por função que retorna `date.max`, forçando o `min` a escolher I sem alterar o teto. `app/ponto/services/espelho.py:1295-1300`. Execução da sonda [nao verificado].
+
+## 19/12 17:11 · sessao 9b076cf0ff5e · - · - · origem=Ronald (tmux)
+
+**Leitura confirmada — achado.** O período solicitado já prevalece sobre o piso no espelho. O vínculo ativo ainda determina quanto passado adicional entra na janela dos chamadores não exatos. A gaveta continua usando o piso como corte (app/ponto/services/espelho.py:1296-1302; app/colaboradores/services/drawer.py:110-124).
+
+### 4. Regra escrita e alternativas
+
+- **L-037:** cobertura do período solicitado pelas células de cada dia, qualquer vínculo. Cita expressamente `min(piso, apur_ini)` (app/docs/LEIS.md:87).
+- **L-038:** PDF consome a mesma autoridade do espelho (app/docs/LEIS.md:88).
+- **PISO-NAO-SOBE-POR-BATIDA:** ainda prescreve `max(DIO, início da escala vigente)` e impede que primeira batida eleve o piso. O corte registra que seu selo de igualdade entre dias previstos e exibidos ainda não foi construído (app/docs/CORTES.md:406).
+- **JUIZ-VINCULO-DO-DIA-NASCE:** a pergunta declarada é qual vínculo vale **neste dia** (app/docs/CORTES.md:490). A autoridade considera a geradora dentro da vigência e pode devolver `None` (app/escala/alimentacao.py:240-298). Para vários dias existe o carregador único `vinculos_dos_dias` (app/escala/alimentacao.py:346-370).
+
+| Alternativa | Consequência |
+|---|---|
+| Manter | Preserva histórico adicional, condicionado ao início do vínculo ativo hoje. Trocar o vínculo pode alterar esse histórico. Na gaveta pode cortar dias anteriores, inclusive dias com outro dono válido (app/ponto/services/espelho.py:43-51,1300; app/colaboradores/services/drawer.py:110-124). |
+| Perguntar ao dono dos dias | Preserva a autoridade histórica por célula e vigência. Precisa de horizonte explicitamente definido, pois o juiz responde por dia e pode retornar `None` (app/escala/alimentacao.py:240-298,346-370). |
+| Usar a janela solicitada | Satisfaz a cobertura de L-037. Retira a expansão anterior à apuração no espelho. O ramo `periodo_exato` já segue essa solução, com teto em `ate_ontem` (app/docs/LEIS.md:87; app/ponto/services/espelho.py:1296-1300). |
+
+A alteração da janela cabe na origem compartilhada. A retirada do helper inteiro também exigiria resolver seu consumidor direto na gaveta e a prescrição explícita do corte de O25 (app/ponto/services/espelho.py:1300; app/colaboradores/services/drawer.py:103-124; app/docs/CORTES.md:406). Impacto efetivo nas competências 11 e 12 [nao verificado].
+
+### 6. Testes confirmados [nao verificado]
+
+| Arquivo e linha | Teste | Contrato | [nao verificado]
+|---|---|---|
+| app/ponto/tests/test_caracterizacao_espelho_unit.py:164 | `test_piso_default_dio` | DIO sem escala |
+| Mesmo arquivo:170 | `test_MORDE_a_escala_puxa_o_piso_e_a_batida_NAO` | Início da escala ativa fixa piso |
+| Mesmo arquivo:193 | `test_piso_clampa_em_hoje` | Piso limitado a hoje |
+| app/ponto/tests/test_piso_nao_sobe_por_batida.py:71 | `test_MORDE_a_primeira_batida_nao_eleva_o_piso` | Primeira batida não eleva |
+| Mesmo arquivo:79 | `test_MORDE_quem_bateu_e_quem_nao_bateu_tem_o_MESMO_piso` | Independência da batida |
+| Mesmo arquivo:86 | `test_a_batida_tambem_nao_REBAIXA_o_piso` | Batida anterior não reduz |
+| Mesmo arquivo:91 | `test_os_outros_dois_degraus_seguem_de_pe` | DIO e início do vínculo |
+| Mesmo arquivo:104 | `test_o_piso_nunca_passa_de_hoje` | Limite superior |
+| Mesmo arquivo:119 | `test_MORDE_o_dia_previsto_antes_da_1a_batida_CHEGA_ao_espelho` | Dias anteriores à primeira batida exibidos |
+| app/relatorios/tests/test_cartao_cobre_o_periodo.py:66 | `test_MORDE_periodo_que_comeca_ANTES_do_vinculo_novo_cobre_TUDO` | Período partido integral |
+| Mesmo arquivo:79 | `test_MORDE_o_outro_lado_periodo_curto_nao_alarga` | Cartão curto exato |
+| Mesmo arquivo:88 | `test_um_vinculo_so_tambem_cobre` | Vínculo único |
+| Mesmo arquivo:98,118-130 | `test_MORDE_a_TELA_tambem_cobre_o_periodo_e_nao_so_o_cartao` | Piso expressamente fixado em 12/09, vínculo novo, tela cobre anterior |
+| app/ponto/tests/test_caracterizacao_espelho.py:53,75-79 | `test_contrato_context` | Começo <= apur_ini e primeira batida, fim = hoje. Aceita histórico adicional, sem exigi-lo |
+| app/core/tests/test_espelho_tela_le_a_folha.py:121,133-134 | `test_o_que_ainda_NAO_fecha_esta_declarado_e_e_a_JANELA` | Começo <= apur_ini; texto registra que igualar janelas resolveria divergências geométricas |
+| app/api/tests/test_bug139_espelho_app_mesma_fonte.py:73 | `test_MORDE_app_e_admin_incluem_o_vinculo_ANTERIOR_do_periodo` | App e admin somam vínculo anterior dentro da competência |
+| app/ponto/tests/test_espelho_piso_adocao.py:36,60 | `test_piso_adocao_nao_floda_inconsistencia`, `test_sangria_anomalia_nao_pinta_mes_inteiro` | Limite de inconsistências |
+| app/ponto/tests/test_espelho_tela_le_o_juiz_do_dia.py:235-246 | `test_MORDE_o_recorte_da_soma_le_o_dia_da_jornada` | Soma por dia da jornada; piso não chama `dia_das_batidas` |
+| app/ponto/tests/test_o81_celula_da_competencia.py:38,45 | `test_RED_a_celula_e_lida_de_max_data_ini_apur_ini`, `test_RED_o_builder_cobre_SO_o_que_vem_antes` | Recorte da célula e tratamento histórico |
+| app/relatorios/tests/test_falta_um_significado.py:144,165 | `test_MORDE_ha_UM_sitio_que_aplica_a_folha_e_os_dois_caminhos_passam_por_ele` | Chamada PDF obrigatoriamente `periodo_exato=True` |
+| app/relatorios/tests/test_pdf_sem_regra_propria.py:135 | `test_MORDE_nenhuma_linha_do_cartao_e_de_fora_da_competencia` | Exclui linhas e marcas de jornada fora da competência |
+
+A gaveta também cristaliza seu piso atual nos testes `test_RED_troca_escala_ouve_a_geradora_do_dia`, linha 185, e `test_RED_consulta_em_lote_uma_vez_para_a_janela_inteira`, linhas 230-250. O primeiro exige começo no vínculo novo, o segundo exige os pares iniciados nele. O fallback em mês civil artificialmente invertido fica fixado em `test_envelope_e_valores`, linhas 97-103 (app/colaboradores/tests/test_drawer_caracterizacao.py).
+
+### 7. ENTRADA-DE-OBRA
+
+- **Já faz?** Sim, cobertura da competência no espelho e cartão. O uso de vínculo ativo para decidir histórico continua declarado em ABERTO (app/ponto/services/espelho.py:1296-1302; app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:242-243).
+- **Quanto afeta?** [nao verificado]. A lei exige colabs e dias medidos, com corte inferior a 10 pessoas e nenhum dinheiro já exportado incorretamente (CLAUDE.md:233-238). Os cortes posteriores requerem medição real em minutos e estratificação causal, universo inteiro e conferência na competência anterior (app/docs/CORTES.md:736,743).
+- **Cabe na origem?** Sim, pela escolha da janela no espelho e uso da autoridade diária existente. A gaveta requer tratamento próprio por usar o helper diretamente (app/ponto/services/espelho.py:1296-1302; app/colaboradores/services/drawer.py:103-124).
+- **Mesma classe?** A obra REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE tinha a mesma classe de leitura corrente sobre período passado. O BACKLOG registra encerramento sem pouso em 17/12 após medida de alcance (app/docs/BACKLOG.md:1816). CASA-ESCALA-E4/E5 compõe a família de cobertura e escolha do vínculo (app/docs/BACKLOG.md:1885-1886). A obra atual consta como complemento de DOSSIES-DAS-CELULAS (app/docs/GRADE-MESTRA.json:566).
+
+**Limite:** Uma janela solicitada de 135 linhas do teste de cartão excedeu a dieta de aproximadamente 120 linhas sem motivo prévio. Nenhum arquivo foi alterado. Produção e execução dos testes [nao verificado]. [nao verificado]
 
 ## 19/12 17:07 · sessao b679b166642d · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -2248,178 +2352,4 @@ O erro de abertura está comprovado no recorte. A prova de git-montagem fabrica 
 
 **Próximo passo:** confirmar a montagem, reservar a VM pela conduta operacional existente, registrar a pausa com condição de saída e executar a a11 preservando os portões. (.claude/skills/paradas-e-avais/SKILL.md:40-50; bin/pausar.sh:8-10)
 
-## 19/12 16:27 · sessao f51d9fc3fe4d · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code conferir suite e RED-CERTO | onde: app/ponto/tests/test_resolver_passa_na_frente.py:202
-
-### Decisões
-
-- **D1** — Módulo falso passou a oferecer a função real, extraída com `funcao(...)`. `app/ponto/tests/test_resolver_passa_na_frente.py:200-203`.
-- **D2** — Diff restrito ao arquivo autorizado, preservando todas as asserções existentes.
-- **D3** — Novo teste exercita o lote justificado com dois dias e exige um único aviso contendo ambas as datas. `app/ponto/tests/test_resolver_passa_na_frente.py:548-560`. O caso com banco também existe em `app/ponto/tests/test_aviso_abono_portas_f2.py:415`.
-
-### Censo dos outros módulos falsos
-
-| Arquivo | Caminho exercitado | Mesma falha |
-|---|---|---|
-| `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:41` | Espelho API, linha 53 | Não |
-| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:255` | Espelho e PDF, linhas 294-296 | Não |
-| `app/ponto/tests/test_dia_batida_leitores_c10.py:182` | Regularização, linha 187 | Não |
-| `app/ponto/tests/test_feriado_l097_c11.py:259` | Espelho, linha 273 | Não |
-
-Os quatro dublês também carecem da função de aviso, mas os caminhos identificados dispensam sua importação.
-
-### RED-CERTO
-
-- **RED observado no dado fornecido:** `ImportError` em `app/ponto/views.py:3639`.
-- **Mutante proposto:** eliminar o acréscimo do aviso à mensagem em `app/ponto/views.py:3641-3642`. A asserção da linha 558 deverá receber zero ocorrências em vez de uma. [nao verificado]
-
-`python3 -m py_compile` e `git diff --check` concluídos com código 0 para o arquivo alterado. Suíte e mutante [nao verificado]. [nao verificado]
-
-### Diff
-
-```diff
-@@ -197,7 +197,10 @@
--            'ponto.services.ausencia': dict(criar_ausencia=self.agenda, AusenciaInvalida=ValueError),
-+            'ponto.services.ausencia': dict(
-+                criar_ausencia=self.agenda, AusenciaInvalida=ValueError,
-+                texto_aviso_abono_com_batidas=funcao('ponto/services/ausencia.py', 'texto_aviso_abono_com_batidas'),
-+            ),
-@@ -288,8 +291,8 @@
--    def _post(self, *datas, motivo=MOTIVO, lote=False, veredito='faltou'):
--        dados = Post(colab=self.colab.pk, veredito=veredito, motivo=motivo)
-+    def _post(self, *datas, motivo=MOTIVO, lote=False, veredito='faltou', tipo_ausencia=None):
-+        dados = Post(colab=self.colab.pk, veredito=veredito, motivo=motivo, tipo_ausencia=tipo_ausencia)
-@@ -542,6 +545,20 @@
-+    def test_RED_lote_justificado_reune_datas_em_um_aviso(self):
-+        inicio, fim = DIA - dt.timedelta(days=1), DIA
-+        for dia in (inicio, fim):
-+            self._dia(dia)
-+        with patch.object(sys.modules['ponto.services.ausencia'], 'datas_de_abono_com_batidas',
-+                          side_effect=[[inicio], [fim]], create=True):
-+            resultado = self._post(fim, inicio, lote=True, veredito='justificado', tipo_ausencia='abono')
-+        self.assertEqual(resultado['tipo'], 'sucesso')
-+        self.assertEqual(resultado['recusas'], [])
-+        self.assertIn('2 dia(s) resolvido(s)', resultado['msg'])
-+        self.assertEqual(resultado['msg'].count('Atenção: há batidas de ponto apuráveis no período'), 1)
-+        self.assertIn(f'Atenção: há batidas de ponto apuráveis no período ({inicio:%d/%m/%Y}, {fim:%d/%m/%Y}).',
-+                      resultado['msg'])
-+
-```
-
-LEI-AKITA: origem=app/ponto/tests/test_resolver_passa_na_frente.py:119, testemunha=app/ponto/services/ausencia.py:279, RED=app/ponto/tests/test_resolver_passa_na_frente.py:548, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico.
-
-## 19/12 16:24 · sessao 99d525e5590a · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/escala/tests/test_leituras_vinculo_do_dia.py:35
-
-[Diff completo dos seis arquivos](</tmp/tmp.JPr9KgUxJq/vinculo-de-hoje-fora-do-censo.diff>), incluindo o teste novo. [nao verificado]
-
-## Decisões implementadas
-
-- **D1.** Uma chamada a `vinculos_dos_dias` por janela em cada leitor. `app/colaboradores/views.py:2383`, `app/escala/services/impacto_troca.py:42`, `app/escala/management/commands/celulas_contra_o_template.py:37`.
-- **D2.** Trabalho, marcos e rótulo vêm do vínculo do dia. O vínculo ativo permanece no cabeçalho. Preservada a precedência de AgendaDia. `app/colaboradores/views.py:2386`, `app/templates/colaboradores/partials/agenda_modal.html:25`, `:106`, `:130`.
-- **D3.** Furos anteriores apurados pelo dono do dia, excluindo dias sem dono. Herança da âncora preservada e docstring atualizada. `app/escala/services/impacto_troca.py:8`, `:36`, `:42`.
-- **D4.** Universo de todas as células geradas de trabalho, com contador próprio `celulas_sem_dono`. Preservado o formato consumido pelo placar. `app/escala/management/commands/celulas_contra_o_template.py:33`, `:81`, `bin/placar_code.sh:262`.
-- **D5.** Modal e impacto movidos para `HOJE`, com motivos. Contador movido para `CURADOS`. Asserções preservadas. `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:44`, `:96`, `:124`, `:362`.
-- **D6.** Alterações restritas aos leitores e testes. Caminho de gravação do histórico preservado. `app/colaboradores/services/vinculo.py:376`.
-- **D7.** Sete testes novos, relógio congelado, vínculos reais e geração pela porta real. A fixture verifica também a ausência de células nos dias necessários ao RED. `app/escala/tests/test_leituras_vinculo_do_dia.py:35`, `:72`, `:74`.
-
-## Testes existentes [nao verificado]
-
-| Teste | Compatibilidade preservada | [nao verificado]
-|---|---|
-| `colaboradores/tests/test_agenda_modal.py:46` | Rota, sete dias, navegação e restrição de acesso. |
-| `colaboradores/tests/test_j2_politica_dp.py:61` | Gate de leitura do DP. |
-| `escala/tests/test_horarios_por_dia.py:282` | Horário específico de sábado. |
-| `colaboradores/tests/test_troca_escala_porta.py:50` | Contagem anterior e posterior, troca futura, aviso e histórico. |
-| `escala/tests/test_foto_nao_apaga_o_ciclo.py:83` | Contradição do ciclo e exclusão de células editadas. |
-| `escala/tests/test_foto_nao_apaga_o_ciclo.py:119` | Contador de folgas com marcos. |
-
-Compatibilidade avaliada por leitura estática. Execução pendente [nao verificado].
-
-## RED-CERTO
-
-Resultados esperados para certificação pelo Code [nao verificado].
-
-| Teste novo em `app/escala/tests/test_leituras_vinculo_do_dia.py` | Motivo do RED | Mutante |
-|---|---|---|
-| `:93` | Segunda perde o horário anterior. | M1 |
-| `:106` | Quarta sem dono recebe resposta do ativo. | M1 |
-| `:113` | A lista inclui dias sem dono e perde a segunda-feira. | M2 |
-| `:122` | Acusa células coerentes e perde a contradição do vínculo anterior. | M3 |
-| `:132` | A célula órfã deixa de entrar na sua conta própria. | M3 |
-| `:166` | Ausência da carga em lote no impacto. | M2 |
-| `:169` | Ausência da carga em lote no contador. | M3 |
-
-A medição de queries envolve a execução real do carregador em ambas as janelas. `app/escala/tests/test_leituras_vinculo_do_dia.py:140`.
-
-## Mutantes
-
-Os três blocos passaram em `git apply --check --recount --unidiff-zero`.
-
-**M1 — modal volta ao vínculo ativo.** Testes esperados em RED nas linhas 93 e 106 do arquivo novo. [nao verificado]
-
-```diff
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -2354 +2353,0 @@
--    from escala.alimentacao import vinculos_dos_dias
-@@ -2383 +2381,0 @@
--    donos = vinculos_dos_dias((colab.pk, d) for d in datas)
-@@ -2386 +2384 @@
--        dono = donos[(colab.pk, d)]
-+        dono = escala_ativa
-```
-
-**M2 — impacto volta ao vínculo ativo.** Testes esperados em RED nas linhas 113 e 166. [nao verificado]
-
-```diff
-diff --git a/app/escala/services/impacto_troca.py b/app/escala/services/impacto_troca.py
---- a/app/escala/services/impacto_troca.py
-+++ b/app/escala/services/impacto_troca.py
-@@ -27 +26,0 @@
--    from escala.alimentacao import vinculos_dos_dias
-@@ -42 +40,0 @@
--    donos = vinculos_dos_dias((colaborador.pk, d) for d in dias)
-@@ -45 +43 @@
--        dono = donos[(colaborador.pk, d)]
-+        dono = ec
-```
-
-**M3 — contador volta ao template do vínculo ativo.** Testes esperados em RED nas linhas 122, 132 e 169. [nao verificado]
-
-```diff
-diff --git a/app/escala/management/commands/celulas_contra_o_template.py b/app/escala/management/commands/celulas_contra_o_template.py
---- a/app/escala/management/commands/celulas_contra_o_template.py
-+++ b/app/escala/management/commands/celulas_contra_o_template.py
-@@ -31,2 +31,2 @@
--    from escala.alimentacao import vinculos_dos_dias
--    from escala.models import CelulaDia
-+    from escala.models import CelulaDia, EscalaColaborador
-+    vs = {v.colaborador_id: v for v in EscalaColaborador.objects.filter(ativa=True).select_related('tipo_escala')}
-@@ -37 +36,0 @@
--    donos = vinculos_dos_dias((cel.colaborador_id, cel.data) for cel in celulas)
-@@ -40 +39 @@
--        dono = donos[(cel.colaborador_id, cel.data)]
-+        dono = vs.get(cel.colaborador_id)
-```
-
-## Prova executada
-
-- `python3 -m py_compile` dos cinco arquivos Python alterados, rc 0.
-- `git diff --check`, rc 0.
-- Checagem reversa do diff completo, rc 0.
-
-Suíte, RED e morte dos mutantes aguardam certificação pelo Code [nao verificado]. [nao verificado]
-
-## 19/12 16:22 · sessao bf72f82d3ec1 · - · - · origem=Ronald (tmux)
-
-Sítio (9) conferido em `app/ponto/management/commands/reconciliar_fantasmas.py:148–316`. O vínculo ativo alimenta o diagnóstico histórico (`:179–194`), exibido no comando e persistido como ocorrência e trilha quando há reconciliação (`:262–304`). O diagnóstico também alcança o PDF do histórico de chamados (`app/relatorios/pdf_chamados.py:140–149`).
-
-Pode integrar uma fatia sem dinheiro, preservando as decisões do núcleo e do catálogo (`app/ponto/management/commands/reconciliar_fantasmas.py:229–244`).
-
-Trechos literais, testes, consumidores e referências enviados ao agente principal. Testes executados [nao verificado]. [nao verificado]
-
-_5106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5109 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
