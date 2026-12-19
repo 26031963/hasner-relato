@@ -1,7 +1,382 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 10:27** · publicado em **19/12/2026 10:27** (UTC-3)
+> Ultima resposta processada: **19/12/2026 10:33** · publicado em **19/12/2026 10:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 10:33 · sessao 4d1a52c42c82 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | bloqueia 1 | proximo: Code certificar RED-CERTO, mutantes, inteira e DIFF sombra | onde: app/ponto/tests/test_intervalo_regressoes_f15.py:20
+
+A construção está entregue. A pendência é a certificação da execução. Os 11 arquivos alterados passaram pela análise sintática AST. RED, mutantes, suíte Django e DIFF sombra permanecem [nao verificado]. [nao verificado]
+
+## 1. Diff por decisão
+
+| Decisão | Alteração |
+|---|---|
+| D1 — B1 | Publicação integral da HE e dos splits das parcelas creditadas valoradas pela dobra, no portador. `app/ponto/motor_calculo_v2.py:2184`, `:3110` |
+| D2 — B2 | Desconto da duração no previsto, no declarado e na grade, pela mesma resposta do juiz. `app/ponto/juiz_batida.py:298`, `app/escala/utils.py:1789`, `:2393`, `:2493` |
+| D2 — Comercial | Limite diário consome o intervalo descontado pela autoridade do previsto. `app/ponto/motor_calculo_v2.py:3855` |
+| D3 — B3 | O oráculo recebe o split final publicado pela dobra determinada. `app/ponto/calculador/alimentacao.py:742` |
+| D4 — MARCA | Juiz declara as duas faltas sem hora nominal, mediante testemunha das batidas apuráveis. Cartório lavra e emite pela fábrica existente. `app/ponto/juiz_batida.py:267`, `:276`, `:798`, `app/ponto/services/cartorio.py:1710`, `app/chamados/services/disputa_emissao.py:980` |
+| D5 — F7c | Conservada a classe `EFEITO_RESERVADO_FATIA_1`. `app/ponto/juiz_batida.py:355` |
+| D6 | Mantida a autoridade de `periodos_do_dia`, com indenização zero na duração sem batida. `app/ponto/juiz_batida.py:255`, `:310`, `:1175` |
+
+Na reapuração da dobra, incluí também a base creditada que ficou vazia, para que a publicação receba seu valor final zerado. `app/ponto/motor_calculo_v2.py:2043`.
+
+**Achado adicional no censo da MARCA.** Migrei dois arquivos de produção além dos enumerados no brief, ambos dentro de `app/`:
+
+- `app/chamados/juizes.py:570`, `:1027`, `:2093`. A premissa, a luz da pergunta e a validação passam a reconhecer a falta escalar lavrada.
+- `app/ponto/services/lastro.py:202`. A cobrança recebe o lastro da pausa sem hora nominal.
+
+Essas alterações atendem à reemissão e evitam que a validação atribua à pausa o horário da ponta externa do turno.
+
+## 2. REDs escritos primeiro
+
+Gabaritos inscritos nos testes, com execução [nao verificado]. [nao verificado]
+
+| Caso | P | T | I | HE50 | HE100 feriado | HE100 noturna |
+|---|---:|---:|---:|---:|---:|---:|
+| B1 | — | 390 | 45 | 0 | 345 | 90 |
+| B2 — E07/S17 | 480 | 540 | 0 | 60 | 0 | 0 |
+| B2 — E07/S16 | 480 | 480 | 0 | 0 | 0 | 0 |
+| B2 — E07/S11 | 480 | 240 | 0 | 0 | 0 | 0 |
+| Cadastro de quatro horas | 240 | 240 | 0 | 0 | 0 | 0 |
+| B3 | 480 | 482 | 2 | 0 | 480 | 362 |
+
+- B1, incluindo publicação na lavra e no oráculo. `app/ponto/tests/test_intervalo_regressoes_f15.py:20`.
+- B2, nas duas famílias e nas duas flags, com consulta real ao produtor do previsto. `app/ponto/tests/test_intervalo_regressoes_f15.py:57`.
+- B3, motor e oráculo, nas duas flags. `app/ponto/tests/test_intervalo_regressoes_f15.py:85`.
+- MARCA, duas rodadas de emissão, repasse repetido, identidade das perguntas, contadores, lastro, ausência de hora nominal e controles de uma ponta, quatro horas e pausa batida. `app/ponto/tests/test_intervalo_pergunta_duracao_f15.py:60`.
+
+Apliquei a declaração de falta escalar às duas flags, conforme a formulação de D4. `app/ponto/juiz_batida.py:310`, `:409`.
+
+## 3. Testes existentes com valores a rever [nao verificado]
+
+Todos os testes abaixo estão fora da lista ARQUIVOS e foram somente examinados. [nao verificado]
+
+| Arquivo e linha | Valor anterior → devido pela fonte corrigida |
+|---|---|
+| `app/ponto/tests/test_o280_bateria_da_lei.py:1384`, `:1757` | B6, previsto 360 → 300 = 360 − 60 |
+| `app/ponto/tests/test_o280_bateria_da_lei.py:5125` | N12S, previsto 720 → 660 = 720 − 60 |
+| `app/ponto/tests/test_o280_bateria_da_lei.py:5674` | D12F e N12S, 720 → 660. COM7 conserva 525 = 600 − 75 |
+| `app/ponto/tests/test_o280_bateria_da_lei.py:6087` | G5 injeta previsto bruto 720. Com previsto 660 e T240, teto da pontualidade = 420 |
+| `app/ponto/tests/test_bateria_lavratura.py:641`, `:818` | Previsto 540 → 480 = 540 − 60 |
+| `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:327` | Declarado 0 → 60, quando a duração do cadastro responde pelo dia. Cadastro 07–15, previsto 480 − 60 = 420 |
+| `app/ponto/tests/test_intervalo_he_parcela_f13.py:108` | Controle feriado com gozo integral. HE100 pago 600 + crédito 10 = 610; portador recebe HE100 de 10 |
+
+O I26-A6/A7 também fixa a premissa de previsto bruto720. Quando o juiz desconta a duração, as contas passam a T670/T671 contra P660, preservando as fronteiras HE0/HE11. `app/ponto/tests/test_o280_bateria_da_lei.py:5737`.
+
+Os casos de `app/ponto/tests/test_ramo2b_c2_base_da_he.py:255`, `:270` merecem conferência na inteira. A fixture congela DNA v1 sem modo de intervalo em `:151`, situação em que a resposta escalar permanece indeterminada. Resultados da inteira [nao verificado].
+
+## 4. Quem mais lê o previsto da duração
+
+Para um cadastro de 540 minutos com duração60, o previsto passa a 480 e o declarado a 60, pela fonte única. `app/escala/utils.py:2361`, `:2400`.
+
+| Leitor do censo | Efeito pela leitura do código |
+|---|---|
+| `_previsto_do_dia` | P540 → P480 no insumo do motor. `app/ponto/motor_calculo_v2.py:1395` |
+| `_intervalo_descontado_no_dia` | Declarado 0 → 60. O limite devolve até esse desconto quando há déficit. `app/ponto/motor_calculo_v2.py:1499`, `:2058` |
+| `_reapurar_he_das_parcelas` | Continua lendo o previsto da primeira valoração e publica a dobra creditada. `app/ponto/motor_calculo_v2.py:2184`, `:3110` |
+| `rubricas_por_dia` | Previsto e declarado corrigem o limite; split final da dobra acompanha o motor. `app/ponto/calculador/alimentacao.py:689`, `:742` |
+| `Regua` | Recebe o novo par previsto/declarado para HE e pontualidade. `app/ponto/calculador/periodo.py:522` |
+| Espelho | Alimenta os dois memos do motor com os valores corrigidos. `app/ponto/services/espelho.py:1214`, `:1217` |
+| Ausência | Falta aprovada sem minutos informados deriva menos 60 por dia alcançado. `app/ponto/models.py:896` |
+| Porta do export | A aferição do limite da HE recebe P e declarado casados. `app/folha/porta_export.py:589` |
+| Export | A existência de previsto continua consultada por dia. P540 e P480 satisfazem igualmente esse predicado. `app/folha/export.py:1065` |
+| Folgas | A projeção da edição passa a calcular a jornada líquida da célula candidata. `app/escala/folgas.py:744` |
+| Régua de defesa | O limiar de realizado longo recebe previsto menor em 60 minutos. `app/escala/regua_defesa.py:357` |
+| Leitor da célula | Sem previsto lavrado na ata, consulta o valor líquido corrigido. `app/escala/services/leitor_celula.py:533` |
+| Previsto cego | Continua testando previsto positivo. P540 e P480 produzem a mesma resposta. `app/escala/services/previsto_cego.py:111` |
+| Cartório | Consome a grade líquida e os marcos escalares faltantes declarados pelo juiz. `app/escala/utils.py:1789`, `app/ponto/services/cartorio.py:2347` |
+
+O alcance financeiro e operacional das mudanças nesses leitores está [nao verificado].
+
+## 5. Mutantes
+
+Todos os mutantes abaixo estão descritos para o Code. Execução [nao verificado].
+
+**M1 — Perda da HE creditada.** B1 deve perder os 90 minutos creditados. `app/ponto/motor_calculo_v2.py:3110`.
+
+```diff
+-                            if dobra_reapurada:
++                            if False:
+```
+
+**M2 — Previsto bruto.** B2 deve receber P540 em vez de P480. `app/escala/utils.py:2493`.
+
+```diff
+-        span -= duracao_descontada_do_dia(esc.tipo_escala, data, span, celula=celulas.get((colab.pk, data)))
++        span -= 0
+```
+
+**M3 — Declarado descasado do previsto.** B2 deve receber P480/declarado0. `app/escala/utils.py:2393`.
+
+```diff
+-        return duracao_descontada_do_dia(esc.tipo_escala, data, span, celula=celulas.get((colab.pk, data)))
++        return 0
+```
+
+**M4 — Split reconstruído pelo oráculo.** B3 deve voltar à reconstrução da f14. `app/ponto/calculador/alimentacao.py:742`.
+
+```diff
+-        elif decisao is not None and _dobra_normal.get(k, 0) > 0 and k not in _rubricas_ft:
++        elif False:
+```
+
+**M5 — Pergunta omitida.** A duração descontável perde seus marcos faltantes. `app/ponto/juiz_batida.py:268`.
+
+```diff
+-    if not desconto:
++    if True:
+```
+
+**M6 — Pergunta duplicada.** A fábrica volta a solicitar o mesmo nascimento à porta. O RED verifica também o número de chamadas à porta, cuja identidade permanece protegida por `PerguntaDisputa.abrir`. `app/chamados/services/disputa_emissao.py:934`, `app/ponto/tests/test_intervalo_pergunta_duracao_f15.py:60`.
+
+```diff
+-    if _ja_perguntou(disputa, motivo, data_evento):
++    if False:
+```
+
+**M7 — Horário inventado.** O RED deve acusar hora nominal no marco escalar. `app/ponto/juiz_batida.py:271`.
+
+```diff
+-        dict(marco='intervalo_duracao', tipo='S', motivo='intervalo_saida', hora=None),
++        dict(marco='intervalo_duracao', tipo='S', motivo='intervalo_saida', hora='12:00'),
+```
+
+**Mutantes complementares da seção 4 do contrato**
+
+Tolerância indevida na intra. B3 deve perder seu déficit exato de dois minutos. `app/ponto/juiz_batida.py:359`.
+
+```diff
+-        deficit = max(0.0, pausa['devido'] - desconto_base)
++        deficit = max(0.0, pausa['devido'] - desconto_base) if pausa['devido'] - desconto_base > 10 else 0.0
+```
+
+Flag sem trilha impede indevidamente o desconto. `app/ponto/juiz_batida.py:312`.
+
+```diff
+-    if bruto <= 240:
++    if bruto <= 240 or pausa['flag_indenizavel']:
+```
+
+Contador duplicado. `app/ponto/services/cartorio.py:2179`.
+
+```diff
+-                    out['emitiria_furo_parcial'] = out.get('emitiria_furo_parcial', 0) + 1
++                    out['emitiria_furo_parcial'] = out.get('emitiria_furo_parcial', 0) + 2
+```
+
+## 6. Medida e pendências
+
+| Competência | Exposição B2 ao previsto bruto | B3 medido |
+|---|---:|---:|
+| 10 | 141 colabs, 1.670 dias, 100.200 min | 0 |
+| 11 | 149 colabs, 1.751 dias, 105.060 min | 7 colabs, 9 dias, 15,282 min |
+| 12 | 144 colabs, 1.516 dias, 90.960 min | 1 colab, 1 dia, 0,135 min |
+
+Fonte: `x_3_alcance.txt:4-27`, anexo fornecido. A medida após a cura permanece [nao verificado].
+
+F7c segue reservada pelo recorte D5. `app/ponto/juiz_batida.py:355`.
+
+**LEI-AKITA:** origem em `app/ponto/juiz_batida.py:1175` e `app/escala/utils.py:2400`. Testemunha na decisão do intervalo. RED financeiro em `app/ponto/tests/test_intervalo_regressoes_f15.py:20`. Juízes novos = 0.
+
+**Perguntas de lei: 0.**
+
+Certificação Code, DIFF sombra 10–12, lista DP, inteira e aprovação Opus permanecem [nao verificado]. Nenhuma execução Django, commit, deploy ou consulta à produção foi realizada. A análise dos diretórios de trabalho encontrou zero arquivos de bytecode. [nao verificado]
+
+## 19/12 10:32 · sessao 8381cac6da48 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: certificar suite integral e medir encerramento dos envelopes | onde: app/ponto/services/justificativa.py:214
+
+A cópia contém a guarda da c15, a correção do subteste da c18 e os testes da c19. A identidade Git da cópia e da main indicada está [nao verificado], pois o diretório não contém o repositório Git. A comparação com a main utiliza os trechos anteriores à alteração fornecidos em x_1. [nao verificado]
+
+## 1. Matriz de comportamento
+
+O catálogo contém sete estados. As equivalências abaixo abrangem todos eles.
+
+| Estado da origem | Grupo |
+|---|---|
+| `aberto` | V |
+| `em_analise` | V |
+| `registrado` | V |
+| `resolvido` | T |
+| `fechado` | T |
+| `cancelado` | T |
+| `superado` | T |
+| Origem nula | N |
+
+Fonte: `app/chamados/catalogo/motor.py:19-32`.
+
+Na matriz, cada resultado representa **main → c15**, considerando uma J pendente, entrada válida quando selecionada e ponteiro disponível.
+
+| Origem | Cobrança do dia | App | Web por dia | Web por entrada |
+|---|---|---|---|---|
+| V | Mesma | Aceita → aceita | Aceita → aceita | Aceita → aceita |
+| V | Outra viva | Aceita → recusa | Recusa → recusa | Aceita → recusa |
+| V | Nenhuma | Envelope → envelope ou recusa¹ | Recusa → envelope ou recusa¹ | Aceita sem envelope → envelope ou recusa¹ |
+| V | Várias, origem eleita pelo C8 | Recusa → aceita | Recusa² → aceita | Aceita → aceita |
+| V | Várias, origem diferente da eleita | Recusa → recusa | Recusa² → recusa | Aceita → recusa |
+| T | Mesma viva | Impossível | Impossível | Impossível |
+| T | Outra viva | Aceita → aceita | Recusa → aceita | Aceita → aceita |
+| T | Nenhuma | Envelope → envelope | Recusa → envelope | Aceita sem envelope → envelope |
+| T | Várias | Recusa → eleição C8 | Recusa → eleição C8 | Aceita → eleição C8 |
+| N | Mesma | Impossível | Impossível | Impossível |
+| N | Outra viva | Aceita → aceita | Aceita → aceita | Aceita → aceita |
+| N | Nenhuma | Envelope → envelope | Recusa → envelope | Aceita sem envelope → envelope |
+| N | Várias | Recusa → eleição C8 | Recusa² → eleição C8 | Aceita → eleição C8 |
+
+Fundamentação da main, conforme x_1: `app/ponto/services/justificativa.py:16-34`, `app/api/views.py:1947-1997`, `app/ponto/views.py:1657-1730`. Na cópia: `app/ponto/services/justificativa.py:16-44,88-183`.
+
+¹ Uma origem viva pode ser o próprio envelope do dia. Nesse caso, o reuso passa pela guarda. Se a origem viva for diferente do envelope encontrado, a c15 recusa e desfaz o nascimento. `app/ponto/services/justificativa.py:106-141`.
+
+² A main web por dia contava somente cobranças com célula vinculada. Com várias cobranças, mas apenas uma com célula, podia aceitar. A main web por entrada escolhia por PK crescente. A c15 delega ao C8, que ordena por nascimento decrescente e PK decrescente, exigindo dia forte. Sem eleição, recusa ambiguidade. `app/chamados/juizes.py:2467-2484`, `app/ponto/services/justificativa.py:29-41`; main conforme x_1, `app/ponto/services/justificativa.py:16-34`.
+
+As recusas por entrada divergente, decisão concorrente e ponteiro ocupado continuam aplicáveis. Particularmente, o app da main podia devolver sucesso mesmo quando o apontamento falhava. A c15 desfaz a gravação. `app/ponto/services/justificativa.py:131-150,177-183`; main conforme x_1, `app/api/views.py:1982-1997`.
+
+### FILA 1 — origem viva divergente
+
+Resta um envio aceito pela main e recusado pela c15.
+
+Contraexemplo concreto:
+
+- O colaborador envia uma J quando ainda não existe cobrança e recebe um envelope vivo.
+- Depois, o alertador do turno abre `turno_aberto`. Seu `get_or_create` encontra a J existente e conserva a origem anterior.
+- No reenvio, a cobrança eleita é diferente do envelope vivo. A main app atualiza a J. A c15 exige a recusa prevista em D1.
+
+O produtor está no caminho operacional de `processar_alertas_turno`, agendado a cada cinco minutos. `app/ponto/management/commands/processar_alertas_turno.py:304-347,392-414`, `app/config/crons.py:397`, `app/ponto/services/justificativa.py:137-141`.
+
+A incidência desse encadeamento em produção permanece [nao verificado]. A sonda fornecida registra 274 origens vivas coincidentes e nenhuma divergente. Classifico em fila porque a recusa é expressamente contratada em D1. Falta medir envelope vivo seguido pelo nascimento de cobrança do mesmo dia. `x_5_medida_por_origem.txt:4-13`, `x_4_contrato_c15.md`, `app/ponto/services/justificativa.py:137-141`.
+
+A antiga fila 5 de x_3, referente à **origem encerrada**, está curada. Os 192 casos motivadores deixam de sofrer aquela recusa específica, sendo 13 com outra cobrança viva e 179 sem cobrança viva. `x_5_medida_por_origem.txt:5-8`, `app/ponto/services/justificativa.py:137-141`.
+
+## 2. Trava e atualidade da origem
+
+**Conforme, para origem pertencente ao colaborador da J.**
+
+- A transação adquire C, disputas abertas e chamados vivos antes da seleção da cobrança. `app/ponto/services/justificativa.py:70-88`, `app/chamados/models.py:3300-3336`.
+- A pendente é relida com `select_for_update`. A existência da origem viva é consultada diretamente no banco depois dessa releitura. `app/ponto/services/justificativa.py:127-141`.
+- O escritor de estado do chamado adquire a mesma trava do colaborador antes do `save`. Se outro ato encerrar a origem primeiro, o envio lê o estado encerrado. Se o envio adquirir C primeiro, o encerramento concorrente espera sua conclusão. `app/chamados/models.py:325-337`.
+- A consulta acrescentada pela c15 é um `exists()`, sem aquisição de nova trava de linha. A ordem de aquisição da c14 permanece. `app/ponto/services/justificativa.py:138-139`.
+
+A existência de origem pertencente a outro colaborador está [nao verificado]. Falta medir a identidade dos donos nos vínculos históricos. A FK admite referência a um chamado por PK. `app/ponto/models.py:178-182`.
+
+## 3. Decisões posteriores sobre a J
+
+| Ato | Resultado |
+|---|---|
+| Aprovação | O fechamento direto procura a origem histórica e retorna `False` se encerrada. `app/ponto/services/justificativa.py:203-217,393`. |
+| Aprovação com saída | A batida produzida pode regularizar a premissa e acordar os fechadores existentes. `app/ponto/services/justificativa.py:365-380`. |
+| Aprovação sem saída | O signal acorda o cartório. A justificativa aprovada pode dispensar os marcos. `app/ponto/signals.py:197-204`, `app/ponto/services/cartorio.py:874-886`. |
+| Rejeição pelo DP | Grava a decisão e, na porta individual, cria o chamado informativo B5. `app/ponto/services/justificativa.py:492-509,610-638`. |
+| Cobrança retratada pelo sistema | A rejeição alcança a J pelo ponteiro, mesmo com origem diferente e encerrada. `app/ponto/services/justificativa.py:454-468,558-573`. |
+| Vencimento do SLA | O comando alerta o DP. Os estados da J são pendente, aprovada e rejeitada. `app/ponto/management/commands/alertar_justificativas_sla.py:19-39`, `app/ponto/models.py:135-139`. |
+
+A aprovação também torna verdadeira a consulta `premissa_regularizada` da cobrança que aponta para a J. O fechamento continua sujeito aos demais gates. `app/chamados/models.py:1367-1368,810-870`.
+
+A rejeição pelo ponteiro possui selo específico, `test_R5_ponteiro_com_origem_ALHEIA_rejeita_pelo_ponteiro`. `app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:157-167`.
+
+**Contraexemplo de permanência:** uma cobrança `turno_aberto` sem célula, com turno ainda aberto, cuja J de tipo `outro` é aprovada sem saída. O fechamento direto retorna pela origem encerrada, o cartório retorna pela falta de célula e o reconciliador continua encontrando o turno aberto. `app/ponto/services/justificativa.py:214-217,327,393`, `app/ponto/services/cartorio.py:2420-2422`, `app/chamados/reconciliador.py:282-292`.
+
+Essa limitação já alcançava a main app quando ela apontava a J de origem encerrada para outra cobrança. A frequência efetiva de permanência após aprovação está [nao verificado].
+
+## 4. Envelope sem cobrança
+
+A c15 abre ou recupera o envelope vivo pela chave do colaborador, módulo, categoria e dia. A aquisição de C serializa consultas e nascimentos concorrentes. `app/ponto/services/justificativa.py:106-121`, `app/chamados/models.py:996-1024`.
+
+O R13 verifica segundo envio pela mesma porta, conservando J, envelope e origem. R3 e R6 verificam reuso entre app e web pelo escritor compartilhado. `app/ponto/tests/test_envio_justificativa_unico.py:434-474,259-268,307-316`.
+
+### FILA 2 — encerramento do atendimento que recebe a J
+
+Contraexemplo concreto: origem `fechado`, nenhuma cobrança viva, envio pela web com entrada. Nasce envelope ligado à J. O DP aprova a J e o fechamento direto retorna pela origem histórica encerrada. O envelope fica fora do universo automático de furos e do catálogo de premissas do reconciliador. `app/ponto/services/justificativa.py:106-121,160-180,214-217`, `app/chamados/catalogo/furo_modulos.py:15-16`, `app/chamados/catalogo/premissa.py:46-75,116-128`.
+
+O gestor pode encerrá-lo pela mudança de estado do atendimento, após a decisão da J. `app/chamados/models.py:167-174`, `app/chamados/services/acoes_chamado.py:322-330`.
+
+A main app já apresentava essa limitação. A main web por entrada aceitava a resposta sem criar envelope, enquanto a c15 passa a criá-lo por determinação de D2. O saldo operacional merece fila. Falta medir quantos envelopes de J decidida permanecem vivos e por quanto tempo. `x_1_c14_contra_main.patch`, `app/ponto/services/justificativa.py:106-121,214-217`.
+
+## 5. Pendente automática e texto lido pelo DP
+
+O produtor automático é `processar_alertas_turno`. Ele cria a J com tipo `esqueci_saida`, descrição automática, entrada e origem. `app/ponto/management/commands/processar_alertas_turno.py:392-414`.
+
+A resposta da c15 modifica tipo, descrição, atualização e os campos de entrada e saída quando apresentados. Conserva o PK, a origem existente e os demais campos da J. `app/ponto/services/justificativa.py:151-165`.
+
+O texto anterior da J é substituído, inclusive se o DP já o leu. O painel apresenta diretamente `j.descricao`. A main app e a main web já faziam essa substituição. `app/templates/ponto/partials/painel_justificativa.html:33-37`; main conforme x_1, `app/api/views.py:1982-1988`, `app/ponto/views.py:1699-1709`.
+
+A conservação de uma versão histórica de cada texto lido pelo DP está [nao verificado]. A medida faltante é a trilha de alterações de descrição.
+
+Disponibilidade efetiva da resposta pela tela:
+
+- Web oferece entradas dentro de 48 horas e dias com cobrança viva. `app/ponto/views.py:1599-1613`.
+- App GET oferece turnos abertos nos últimos 30 dias. `app/api/views.py:1946-1967`.
+- Das 179 pendentes sem cobrança viva do dado fornecido, 114 estão sem turno aberto, 63 com turno aberto fora das 48 horas e duas com turno oferecido pela tela. `x_6_medida_por_turno.txt:7-9`.
+
+A proporção efetivamente respondida pelo cliente nativo está [nao verificado].
+
+## 6. Testes e mutantes [nao verificado]
+
+Os testes R13 mordem a regra. São quatro estados terminais × três portas × dois cenários, totalizando 24 subtestes. A verificação exige a mesma J, texto novo, origem integralmente preservada, ponteiro da cobrança e conjunto esperado dos chamados. `app/ponto/tests/test_envio_justificativa_unico.py:369-474`.
+
+| Mutante | Asserção atingida | Placar fornecido |
+|---|---|---|
+| M1 — restaurar recusa incondicional | Sucesso dos R13, linha 370 | 25 falhas |
+| M2 — permitir origem viva divergente | Recusa e estado intacto no R8/E4, linhas 344-347 | 3 falhas |
+| M3 — substituir origem | Conservação do PK, linha 376 | 25 falhas |
+| M4 — suprimir ponteiro | Igualdade do ponteiro, linha 377 | 60 falhas, 1 erro |
+
+Fonte das asserções: `app/ponto/tests/test_envio_justificativa_unico.py:334-384`. Placares: `x_8_placares.txt:2-5`.
+
+O R8/E4 conserva o corpo fornecido em x_1, incluindo as três portas e a igualdade integral do estado. `app/ponto/tests/test_envio_justificativa_unico.py:334-348`.
+
+**Asserção antiga alterada:** sim. Na c18, `origem_elegivel=False` passou de recusa para sucesso, com conservação da origem, ponteiro novo e identidade de todos os registros. É a correção expressamente autorizada em x_12 e corresponde à regra c15. `app/ponto/tests/test_justificativa_sem_pk_c15.py:94-122`.
+
+O controle fornecido registra 39 testes verdes. O RED registra 25 falhas nos R13 e no subteste corrigido. M5–M8 também apresentam falhas nos testes pertinentes. O vínculo criptográfico desses placares com a cópia e a execução da suíte integral estão [nao verificado]. `x_8_placares.txt:1-10`. [nao verificado]
+
+## 7. Classes
+
+| Classe | Verificação |
+|---|---|
+| Segundo juiz vivo/encerrado | A guarda lê `VIVOS` do catálogo. `app/ponto/services/justificativa.py:137-139`. |
+| Segundo escritor de envio | App e web delegam ao mesmo serviço. `app/api/views.py:1938`, `app/ponto/views.py:1639`. |
+| Derivação paralela | Seleção usa `dia_do_fato`, eleição usa C8. `app/ponto/services/justificativa.py:16-44`. |
+| Órfão | O envelope recebe ponteiro para J. Seu ciclo posterior está na fila 2. `app/ponto/services/justificativa.py:177-180`. |
+| Comentário falso | O comentário novo sobre serialização corresponde à ordem dos escritores examinados, para origem do mesmo colaborador. `app/ponto/services/justificativa.py:137`, `app/chamados/models.py:325`. |
+| Tetos | Os valores presentes continuam **224 e 32**. `app/ponto/tests/test_selo_chokepoint_escrita.py:291,296`. |
+
+Medição executada dos tetos [nao verificado].
+
+Nenhuma mudança de classe das demais filas de x_3 e x_7 demonstrada [nao verificado quanto à comparação integral das árvores].
+
+## 8. CASO-DE-ORIGEM — portão de pouso [nao verificado]
+
+**Cumprido pela leitura da c19 e pelo controle fornecido.**
+
+Todos os cenários abaixo usam o helper que exige uma única cobrança viva antes do envio, nenhuma J prévia, texto persistido, vínculo recíproco, cobrança viva e igualdade dos conjuntos de IDs de chamados depois do envio. `app/ponto/tests/test_envio_justificativa_unico.py:90-109,529-546`.
+
+| Porta | Prova pelo estado gravado |
+|---|---|
+| App | `test_caso_de_origem_tres_portas_sem_justificativa_previa`, linha 551. |
+| Web por dia | Mesmo teste, linha 551, com `dia:` produzido na linha 361. | [nao verificado]
+| Web por entrada | Mesmo teste, linhas 554-566, com cobrança emitida pelo cartório. | [nao verificado]
+| Ícone Justificar antigo | `test_caso_de_origem_percurso_dos_dois_icones`, linhas 571-612. |
+| Ícone Justificar v2 | Mesmo teste, segundo template, linhas 571-612. | [nao verificado]
+
+Arquivo dos testes: `app/ponto/tests/test_envio_justificativa_unico.py`.
+
+Os dois ícones são renderizados, o endereço efetivo é seguido por GET, a opção de cobrança é extraída do formulário entregue e o POST termina na mesma conferência de banco. `app/ponto/tests/test_envio_justificativa_unico.py:568-612`.
+
+Nenhuma das cinco portas ficou sem asserção de persistência. Os placares M4, M5, M6, M7 e M8 registram falhas nos testes novos pertinentes. `x_8_placares.txt:5-9`. [nao verificado]
+
+Entradas fora da obra, apenas nomeadas:
+
+- Meu Atendimento, `app/templates/chamados/meu_atendimento.html:48,122,139`.
+- Abertura livre e fallback do formulário, `app/chamados/views.py:146-219`, `app/templates/ponto/justificativa_form.html:21`.
+- Bater Ponto legado, `app/templates/ponto/bater_ponto.html:167,197`.
+- Regularização de retorno, `app/api/urls.py:106`, `app/ponto/views.py:3329`.
+- Entradas de gestão, `app/templates/chamados/painel_gestao.html:17`, `app/templates/ponto/partials/painel_justificativa.html:104`.
+
+A equivalência da linha de base com a sonda original de 11/11 e a redução semanal após pouso permanecem [nao verificado]. Falta a mesma consulta, com os mesmos predicados e recortes temporais. [nao verificado]
+
+**Conclusão:** nenhum bloqueio novo demonstrado no contrato da c15 ou no CASO-DE-ORIGEM da c19. As duas filas dizem respeito à divergência viva residual e ao ciclo posterior dos atendimentos ligados à J. `app/ponto/services/justificativa.py:137-141,186-218`. A certificação integral da suíte permanece [nao verificado].
 
 ## 19/12 10:27 · sessao dd710313c5ab · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1311,52 +1686,4 @@ O formulário livre continua acessível diretamente a usuários autenticados, ex
 
 Qualquer entrada acessível que termine em POST próprio válido de módulo `chamados` pode continuar produzindo chamado solto com cobrança viva (`app/chamados/services/abertura.py:47–65`, `app/chamados/models.py:1156–1196`, `app/chamados/catalogo/modulos.py:149–150`). A MSG-0 cobre a justificativa formal. A porta única do servidor pertence à MSG-1 (`app/docs/BACKLOG.md:2693–2694`). A meta agregada de novos casos perto de zero depende dessa etapa, e a taxa pós-pouso permanece [nao verificado].
 
-## 19/12 09:49 · sessao be2cd17538ac · - · - · origem=Ronald (tmux)
-
-**Conferência do aval x₁**
-
-| Item | Veredito | Amparo |
-|---|---|---|
-| Sonda antes da c18, com definição original | Verde na autorização, vermelho na comprovação da equivalência | CLAUDE.md:29-32; app/docs/LEIS.md:61-62 |
-| CASO-DE-ORIGEM como portão | Verde | app/docs/CORTES.md:728; app/docs/PROMPTS.md:3988; app/docs/LEIS.md:547; CLAUDE.md:162-165 |
-| Medição semanal após pouso | Verde, como acompanhamento do resultado | app/docs/LEIS.md:159 |
-| Retorno ao chat caso demonstrada queda | Verde | CLAUDE.md:31-32,225-226 | [nao verificado]
-| Preservar c17, sem script ou juiz novo | Verde | CLAUDE.md:33-34,70-72,216-218; app/docs/CORTES.md:728 |
-| Respeitar contrato MSG-0 | Verde | app/docs/PROMPTS.md:2105; app/docs/BACKLOG.md:2693-2694 |
-| Corrigir ponteiro | Verde na autorização, vermelho no registro atual | app/docs/BACKLOG.md:2693; app/docs/PROMPTS.md:2105 |
-| Seguir fila, PAREI só em lei ou ! | Verde | CLAUDE.md:193-203,231-232 | [nao verificado]
-
-O corte CASO-DE-ORIGEM consta como obra em construção, embora sua regra já esteja registrada. A frase específica ainda está ausente da LEI-AKITA 13 nesta cópia. app/docs/CORTES.md:343,728; CLAUDE.md:39-45.
-
-**Linha de base**, conforme x₂ [nao verificado fora do anexo]:
-
-| Universo | Até 11/11 | Hoje | ULT4, da mais antiga à recente |
-|---|---:|---:|---|
-| Portal, turno vivo, sem filtro de ponto | 343/579 | 405/664 | 5/8, 10/14, 13/20, 17/20 |
-| Portal, turno vivo, fala de ponto | 306/514 | 368/592 | 5/7, 10/13, 13/18, 17/19 |
-
-O histórico registrado é 339/579 (app/docs/BACKLOG.md:2693). Nenhuma variante reproduz esse valor. Ambas apresentam crescimento dos casos acumulados e da proporção. A identidade do predicado original, a janela de 30 dias, a execução antes da c18 e o corpo da sonda permanecem [nao verificado]. A comprovação da condição exige equivalência literal, conforme CLAUDE.md:29-32.
-
-O ponteiro atual aparece em ambos os documentos. `app/docs/PROMPTS.md:2105` contém o registro resumido do aval de novembro e pode ser referenciado pelo BACKLOG. O literal integral e a existência do log em produção permanecem [nao verificado].
-
-## 19/12 09:49 · sessao d1ae430c8124 · - · - · origem=Ronald (tmux)
-
-## Caso literal
-
-| Porta | Arquivo:linha | Ligação | Prova gravada |
-|---|---|---|---|
-| App | `app/api/urls.py:84`, `app/api/views.py:1938` | Dia informado | `app/ponto/tests/test_envio_justificativa_unico.py:284-304`, `:386-431` |
-| Web por dia | `app/ponto/views.py:1620-1642`, `app/templates/ponto/justificativa_form.html:34-36` | Dia selecionado | `app/ponto/tests/test_envio_justificativa_unico.py:386-431`, `:492-499` |
-| Web por entrada | `app/ponto/views.py:1639-1642`, `app/templates/ponto/justificativa_form.html:31-32` | Dia canônico da entrada | `app/ponto/tests/test_envio_justificativa_unico.py:209-226`, `:386-431` |
-
-As três variantes estão presentes no R13, que confere texto persistido, origem encerrada conservada, cobrança viva apontando para a J, uma única J e igualdade dos IDs de todos os chamados antes e depois do envio (`app/ponto/tests/test_envio_justificativa_unico.py:368-431`). Execução [nao verificado].
-
-O serviço seleciona cobranças vivas do mesmo colaborador pelo dia do fato, cria envelope somente na ausência de cobrança e desfaz o ato se o apontamento falhar (`app/ponto/services/justificativa.py:16-40`, `:75-123`, `:137-183`).
-
-Os dois ícones Justificar também são cobertos (`app/templates/core/dashboard_colaborador.html:97`, `app/templates/core/dashboard_colaborador_v2.html:82`). R11 verifica os links renderizados e R10 verifica o formulário e o envio (`app/ponto/tests/test_envio_justificativa_unico.py:492-526`).
-
-**Lacuna de percurso integral dos ícones:** renderizar cada dashboard com cobrança viva, seguir o link Justificar, selecionar opção oferecida, enviar e conferir texto, ligação persistida e igualdade do conjunto de IDs dos chamados. O R11 atual termina na conferência do link (`app/ponto/tests/test_envio_justificativa_unico.py:518-526`).
-
-O GET da API oferece turnos abertos dos últimos 30 dias (`app/api/views.py:1946-1965`, `:1979-1982`). O contrato x3 cobre a gravação pelo POST. A disponibilidade das opções no cliente nativo em produção permanece [nao verificado].
-
-_4946 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4948 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
