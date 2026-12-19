@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:56** · publicado em **19/12/2026 02:56** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:57** · publicado em **19/12/2026 02:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:57 · sessao 5a58308d8021 · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
+
+RESUMO: verde | proximo: abrir REDs e construtor da fatia 2 em copia | onde: app/docs/RELATO.md:1048
+
+**A. Aval confere com o recorte vivo fornecido.**
+
+- PETREA: `416c4bc7e`, árvore `11116fb482adfb5b9cb2ef6e12255d45f7b3fe71`, ACHADO na p1, cura na p6 e w14 APROVADO. Pousou em `4ea9994d6`. `x_2_recorte_vivo.md:14`, `logs/PETREA-CODEX-1212-0945/final/laudo_w14.md:2`
+- ABONO: `4ec74be05`, árvore `bc4daef0bc939d4aa9ac1b6e1c40693c84320ab4`, ACHADO na j10, cura e aprovação na c11. Junção refeita, p4 APROVADO e pouso `f66bbb392`. `x_2_recorte_vivo.md:23`, `logs/AVISO-ABONO-EM-DIA-TRABALHADO/final/laudo_p4.md:1`
+- Ambos os B3 rearmados às 20:06:46. `app/docs/RELATO.md:14-15`
+
+PROMPTS resume fielmente a autorização e sua condição, omitindo detalhes dos achados. O estado de espera pelo rearme foi superado. `app/docs/PROMPTS.md:4027`, `app/docs/RELATO.md:14-15`
+
+**B. Indiferente à abertura da fatia 2.** x_1 limita a soltura do B3 às árvores identificadas e às junções condicionadas. A autorização de origem cobre a ampliação informativa pretendida. `x_1_aval.txt:1`, `app/docs/PROMPTS.md:3418,3927`, `app/docs/BACKLOG.md:2906`
+
+- Juiz e texto existentes confirmados. O lote efetivamente descarta os avisos dos sucessos. `app/ponto/services/ausencia.py:251-276`, `app/ponto/views.py:3657-3686`
+- Aprovação atingiu 23/9 colaboradores e edição 19/8 nas competências 11/12. Commands atingiram 2/0. Nenhuma empresa atingida com TXT entregue. A atribuição isolada a Lançar ausência ou API permanece [nao verificado]. Cabe o aviso simples autorizado, conforme a ENTRADA-DE-OBRA. `app/docs/RELATO.md:1048`, `CLAUDE.md:233-238`
+
+**C. Nenhuma oposição encontrada.** A lei permite a liberação do B3 nos limites autorizados, mantém o juiz único, exige aviso informativo conforme B-B21 e preserva o rito de mão única. `CLAUDE.md:159-178,189-192`, `.claude/skills/paradas-e-avais/SKILL.md:20-31`, `app/docs/LEIS.md:59-60,160`, `app/docs/CORTES.md:464`
+
+**D. PRONTO verificável pelas árvores, rearme, inteira, laudo final e pouso.** Abono cumpriu a condição com 20.751 testes verdes, p4 APROVADO e pouso rc=0. `app/docs/RELATO.md:881,1020`
+
+Inteira final da PETREA sobre a w14, horário exato da reprovação j10 e conferência Git independente [nao verificado]. Essas lacunas limitam a certificação retrospectiva dos pousos, sem alterar a autorização da fatia 2. `CLAUDE.md:189-192`, `app/docs/BACKLOG.md:2906`
+
+perguntas de lei: 0
 
 ## 19/12 02:56 · sessao c89bd55a213d · REGISTRO-LIMPO · leitura · origem=Code
 
@@ -2889,45 +2914,4 @@ def principal():
 
 [truncado em 20000 de 21101 caracteres]
 
-## 19/12 02:43 · sessao 9504d6467f33 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: resolver o alcance da reabertura por lei | onde: app/docs/PROMPTS.md:3998
-
-**A. Conferência do aval**
-
-- Confirmados 86 de 86, com um vermelho herdado, e pouso em `8338ce24e`, às 12:44:43 (x_3, PROXIMO de 12:17 e registro do pouso). A íntegra dos respectivos recibos está [nao verificado].
-- Mapa entregue às 12:50, rc=0, bloqueia 0. Congelamento registrado. A fatia seguinte recebeu corte próprio. `app/docs/BACKLOG.md:2965`, `app/docs/CORTES.md:729`.
-- Os seis componentes citados existem. `bin/disjuntor.py:2`, `bin/hook_stop_fila1.py:2`, `bin/codex_pergunta.sh:2`, `bin/rc_sem_colher.py:2`, `bin/suite.sh:2`, `bin/acorda.py:2`.
-- Cobertura integral dos oito tipos de job, sete dias, seis conceitos e classificação das peças [nao verificado]. O corpo do mapa não foi fornecido.
-
-**B. Alcance do PROIBIDO**
-
-**A sessao nao abre o construtor.** O item 1 de x_1 autorizou seguir o pouso em curso, já consumado. O PROIBIDO está redigido sem ressalva que autorize nova construção da SELOS. Estender essa autorização à volta posterior exige resolver seu alcance literal. `x_1_aval.txt:2–7`, `CLAUDE.md:31`, `app/docs/LEIS.md:62`.
-
-Há uma lacuna sobre reabertura autônoma. A obra está **NO AR**, estado terminal pelo juiz existente. `app/docs/BACKLOG.md:1528` (recorte x_3), `bin/hook_stop_fila1.py:66`, `:157–178`.
-
-**perguntas de lei: 1**
-
-1. Pode reabrir essa obra de instrumento já pousada para os três barateamentos?
-
-   - SELOS-LENTOS-JA e CURAS-PELO-OPUS autorizam expressamente o barateamento Git, já aplicado. Não explicitam a volta posterior. `app/docs/CORTES.md:727`, `app/docs/PROMPTS.md:3983`, `bin/disjuntor.py:1498–1523`.
-   - TRES-LEIS altera a ordem e as tentativas da n9. `app/docs/PROMPTS.md:3982`.
-   - B3-SOLTA-PRAZO-CUMPRIDO delimita a p9 à cura do vermelho da p8b. A autorização adicional para SELOS permanece [nao verificado].
-   - A moratória preserva obras em comboio e admite exceção por bug provado que trave pouso de produto. Seu encerramento e essa condição no caso atual estão [nao verificado]. `app/docs/BACKLOG.md:3326–3328`, `app/docs/PROMPTS.md:3870`.
-   - A autonomia geral autoriza curas, mas a reabertura após pouso sob este corte continua sem resposta expressa. `app/docs/LEIS.md:66`, `CLAUDE.md:25–31`.
-
-**C. Leis vivas**
-
-O congelamento original da 3b foi parcialmente corrigido pelo RUNNER-ORQUESTRADOR, agora condicionado ao pouso do registro do job. `app/docs/CORTES.md:735–739`.
-
-O rito proposto em x_2 respeita os requisitos de mão única, opus final e preservação dos mutantes. Isso não resolve a autorização de escopo. `CLAUDE.md:301`, `app/docs/CORTES.md:720`.
-
-**D. PRONTO**
-
-- Mapa entregue. Completude das partes (a), (b) e (c) [nao verificado].
-- SELOS ainda fora da meta. O dado fornecido registra 423,4 s, excedendo em 3,4 s o teto vigente de 420 s. `logs/B3-SOLTA-INSTAVEL/mede_censo_p9/r.rc:1` (x_3), `bin/suite_impacto_host.sh:25–26`.
-- PRONTO original verificável por oito origens, oito controles e 168 mutantes mortos em até 300 s, com folga medida na VM, seguido da n9 verde. `bin/tests/test_censo_antes_da_vaga.sh:34`, `:157–161`, `app/docs/BACKLOG.md:1528`, `app/docs/CORTES.md:727`.
-
-Os ganhos dos três barateamentos e a identidade Git da cópia estão [nao verificado]. Essas lacunas não alteram a decisão de manter o construtor fechado.
-
-_4763 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4764 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
