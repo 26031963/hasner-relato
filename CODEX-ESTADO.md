@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:28** · publicado em **19/12/2026 17:27** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:28** · publicado em **19/12/2026 17:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:28 · sessao a614f9e976f1 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | proximo: abrir a cura de origem da O50 e a validacao da P14 | onde: app/docs/BACKLOG.md:1513
+
+## Sete candidatas a obra
+
+### 1. L1513 — O50-CELULA-APOS-DESLIGAMENTO
+
+- **Defeito atual.** O desligamento deixa ativos os vínculos com início posterior à demissão. O gerador continua podendo criar células de trabalho por esses vínculos. `app/colaboradores/services/vinculo.py:883`, `app/ponto/portas/celula.py:1455`.
+- **Impacto.** 108 colaboradores e 2.546 células medidos em produção em 11/11. Remedição de 17/12 na sombra encontrou 2.580 dias. Número atualizado de pessoas [nao verificado]. `app/docs/BACKLOG.md:1513`, `app/docs/RELATO.md:9863`.
+- **Cura na origem.** Corrigir a porta de desligamento e a regeneração futura.
+- **Precedente e lei.** A DESLIGADO já pousou sua primeira fatia. A lei da origem está respondida. O passivo exige `!` próprio. `app/docs/RELATO.md:11155`, `:9863`, `app/docs/BACKLOG.md:1513`.
+- **Arquivos.** `app/colaboradores/services/desligamento.py`, `vinculo.py`, `app/ponto/portas/celula.py`, `app/ponto/services/cadastro_futuro.py`.
+
+### 2. L1142 — P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO
+
+- **Defeito atual.** A validação aceita uma resposta implausível mediante confirmação booleana, sem exigir motivo escrito. `app/chamados/services/validacao.py:795`, `:809`.
+- **Impacto.** [nao verificado]. Contar colaboradores distintos com perguntas respondidas, pendentes de validação e consideradas implausíveis pelo juiz existente. A trilha atual impede reconstruir as confirmações históricas. `app/docs/RELATO.md:11707`.
+- **Cura na origem.** Sim. Exigir motivo quando o admin confirma a resposta implausível e gravá-lo na trilha.
+- **Precedente e lei.** L-007, aval de 30/10 e decisão de 18/12 respondem. A O317, que impedia a abertura, encerrou. `app/docs/LEIS.md:65`, `app/docs/PROMPTS.md:1692`, `app/docs/RELATO.md:11572`, `:11683`.
+- **Arquivos.** `app/chamados/services/validacao.py`, `acoes_disputa.py`, `declaracao_texto.py`, `app/ponto/services/veredito_celula.py` e os formulários de confirmação.
+
+### 3. L1204 — O121-A1-VINCULO-CORRIGE-O-PASSADO
+
+- **Defeito atual.** A porta ainda recusa início anterior ao piso de apuração. A regeneração mantém a guarda por competência exportada. `app/colaboradores/services/vinculo.py:83`, `:99`, `app/ponto/portas/celula.py:248`.
+- **Impacto.** Um colaborador, 31 dias barrados no caso histórico já corrigido. Total atual [nao verificado]. Contar colaboradores pela trilha `NAO regenerados: competencia LAVRADA` e conferir células ainda divergentes. `app/docs/BACKLOG.md:1408`, `app/docs/PROMPTS.md:1674`.
+- **Cura na origem.** Corrigir as guardas da porta de vínculo e regeneração.
+- **Precedente e lei.** As cláusulas 1 e 3 da L-113 foram curadas. Falta a cláusula 2. O VETO A pousou e a O65 fechou. A guarda financeira da competência 09 continua aplicável. `app/docs/LEIS.md:160`, `:161`, `:209`, `app/docs/BACKLOG.md:1184`, `:1547`.
+- **Arquivos.** `app/colaboradores/services/vinculo.py`, `app/colaboradores/views_fase.py`, `app/ponto/portas/celula.py`, `app/folha/export.py`.
+
+### 4. L1159 — FOLGA-TRABALHADA-RESOLVE
+
+- **Defeito atual.** O juiz de oferta do botão exclui `folga_trabalhada` e o serviço recusa o veredito de trabalho em dia de folga. `app/colaboradores/services/calendario.py:93`, `:104`, `app/ponto/services/veredito_celula.py:400`.
+- **Impacto.** Um caso nominal, col502, 10/10. Total [nao verificado]. Contar colaboradores com folga trabalhada, batidas vivas em quantidade par e tipos divergentes da ordem E/S. `app/docs/BACKLOG.md:1159`.
+- **Cura na origem.** Ação humana na porta existente, usando `flip_tipo`, com recusa explicada para quantidade ímpar.
+- **Precedente e lei.** RESOLVER-PASSA-NA-FRENTE já pousou. O aval de 30/10 define expressamente o tratamento da folga. `app/docs/BACKLOG.md:2183`, `app/docs/PROMPTS.md:1666`.
+- **Arquivos.** `app/colaboradores/services/calendario.py`, `app/ponto/services/veredito_celula.py`, `app/ponto/services/flip_batida.py` e template do veredito.
+
+### 5. L1128 — GRADE-FOLGA-GERADOR
+
+- **Defeito atual.** O gerador consulta folgas do próprio vínculo. Uma folga manual ligada ao vínculo anterior pode desaparecer da célula gerada pelo novo. `app/escala/models.py:1431`, `:1436`, `app/ponto/portas/celula.py:1465`.
+- **Impacto.** [nao verificado]. Cruzar folgas manuais de vínculos anteriores com células de outra geradora marcadas como trabalho, contando colaboradores distintos.
+- **Cura na origem.** Fazer o gerador perguntar ao juiz existente da folga lançada.
+- **Precedente e lei.** GRADE-FOLGA-JUIZ já curou a classe no leitor. A regra da folga pessoal está respondida. A origem futura pode ser corrigida, o passivo exige `!`. `app/docs/BACKLOG.md:986`, `:1128`, `app/docs/CORTES.md:567`.
+- **Arquivos.** `app/escala/models.py`, `app/ponto/precedencia.py` e a alimentação do gerador.
+
+### 6. L1174 — VETO-ATO-HUMANO-MOSTRA-E-TRILHA
+
+- **Defeito atual.** A reabertura humana pula a consulta ao veto. A porta registra a recusa automática, mas não registra o veto ultrapassado pelo administrador. `app/chamados/models.py:1442`, `:1492`.
+- **Impacto.** [nao verificado]. Contar colaboradores distintos nos achados do vigia de chamados vivos em dias vetados, cruzados com os atos humanos da auditoria. `app/ponto/services/furos_vetados.py:88`.
+- **Cura na origem.** Sim. Aviso e trilha com motivo na reabertura.
+- **Precedente e lei.** VETO A já pousou. A lei exige expressamente mostrar o veto e registrar o motivo do ato humano. `app/docs/BACKLOG.md:1184`, `app/docs/PROMPTS.md:1659`.
+- **Arquivos.** `app/chamados/models.py`, `services/trilha_reabertura.py`, `views_arquivar.py`, `views.py` e formulários de reabertura.
+
+### 7. L746 — HJ-091-REJEITADA-SOBREVIVE-A-JANELA
+
+- **Defeito atual.** A troca da janela apaga inclusive ausências rejeitadas. Se o dia voltar à janela, pode nascer novamente aprovado. `app/ferias/services.py:733`, `app/ponto/services/ausencia.py:1681`, `:1610`.
+- **Impacto.** 18 colaboradores candidatos, zero sequências efetivamente provadas. `app/docs/BACKLOG.md:746`.
+- **Cura na origem.** Avisar o DP antes da edição que elimina uma rejeição.
+- **Precedente e lei.** HJ-091-LISTA já pousou. O aviso foi decidido em 13/12. Preservar automaticamente a rejeição ainda exige resposta de lei. `app/docs/BACKLOG.md:764`, `:746`.
+- **Arquivos.** `app/ferias/services.py`, `app/ferias/views.py`.
+
+## Contagem do anexo
+
+Classificação exclusiva das linhas fornecidas de `app/docs/BACKLOG.md:742` a `:1513`.
+
+| Grupo | Linhas |
+|---|---:|
+| Instrumento, selo, pista, cron, hook e registro técnico | 133 |
+| Pousada, absorvida, fechada ou destinada a lista | 51 |
+| Espera de lei, corte ou `!` | 28 |
+| Dependência de obra aberta ou já em execução | 56 |
+| Medida restante ou dano ainda indeterminado | 19 |
+| Espera do app | 1 |
+| Residual sem defeito de produto independente suficientemente confirmado | 24 |
+| **Candidatas acima** | **7** |
+| **Total** | **319** |
+
+**Limite da leitura.** Os descartes foram classificados pelos registros do BACKLOG. A verificação integral dos fluxos de produção das 24 linhas residuais permanece [nao verificado]. As medidas de produção são as registradas no material fornecido e na documentação da cópia. Nenhum arquivo foi alterado.
 
 ## 19/12 17:28 · sessao bf20beaaf59a · FILA-LIVRE · leitura · origem=Code
 
@@ -1180,141 +1260,4 @@ A gaveta também cristaliza seu piso atual nos testes `test_RED_troca_escala_ouv
 
 **Limite:** Uma janela solicitada de 135 linhas do teste de cartão excedeu a dieta de aproximadamente 120 linhas sem motivo prévio. Nenhum arquivo foi alterado. Produção e execução dos testes [nao verificado]. [nao verificado]
 
-## 19/12 17:07 · sessao b679b166642d · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_vinculo_de_referencia_em_lote.py:65
-
-Implementação entregue nos cinco arquivos da obra. `py_compile` passou em todos. Os quatro mutantes passaram em `git apply --check`. [nao verificado]
-
-[Diff completo, incluindo o teste novo](/tmp/tmp.2art8zGM3m/VINCULO-DE-HOJE-FORA-DO-CENSO.diff). As alterações estão na cópia autorizada. [nao verificado]
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Carregador em duas etapas, com delegação a `vinculos_dos_dias` e referência ao irmão singular. `app/escala/alimentacao.py:373` |
-| D2 | Janela calculada uma vez por empresa. Ausência de referência excluída do mapa. `app/ponto/services/fechamento_lista.py:75` e `:83` |
-| D3 | Recorte por ciclo histórico, condicionado à presença de `ciclo`. `app/folha/services/ranking_he.py:129` |
-| D4 | `tipo_escala` já carregado nas duas consultas de candidatos. `app/escala/alimentacao.py:154` e `:160` |
-| D5 | Ambos os leitores transferidos para CURADOS. `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:44` |
-| D6 | Preservados os caminhos da prontidão, TXT, travas e fechamento gravado. `app/ponto/services/fechamento_lista.py:92`, `:100`, `:117` e `app/folha/services/ranking_he.py:146` |
-| D7 | Quatro testes com relógio congelado, objetos reais e células produzidas pela porta de geração. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:28`, `:58`, `:65`, `:121`, `:142` e `:152` |
-
-A contagem de consultas compara 2 e 6 colaboradores nas mesmas duas empresas, usando o modo Todas para isolar o carregamento dos rótulos da lista. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:121` e `:152`.
-
-## Testes existentes [nao verificado]
-
-Por inspeção, seguem válidos os contratos abaixo. Execução da suíte [nao verificado]. [nao verificado]
-
-- Tique do TXT e ausência de veredito em Todas. Preservada a chamada ao juiz. `app/ponto/tests/test_fech_tique_pelo_juiz.py:88` e `:112`.
-- Aprovação, âncora e travas. Preservada a leitura de `travas_aprovacao`. `app/ponto/tests/test_tela_fechamento_le_o_juiz.py:80` e `:113`.
-- Rescisão por janela da empresa. Preservado o mesmo fim da competência. `app/ponto/tests/test_h12_rescisao_na_linha.py:41`.
-- Universo da tela e do lote. Preservados os colaboradores recebidos pelo construtor. `app/ponto/tests/test_fechamento_tela_escopo.py:97` e `:109`.
-- Turnos abertos gravados e retenção de HE. Preservadas as respectivas autoridades. `app/ponto/tests/test_selo_turnos_abertos_gravados.py:68` e `app/folha/tests/test_he_retem_so_o_colab.py:600`.
-- Ranking sem ciclo, ordenação, somas, filtro de posto e carimbo. Preservados os caminhos existentes. `app/folha/tests/test_ranking_he.py:57`, `:106`, `:124` e `app/folha/tests/test_k6_competencia_entregue.py:169`.
-- Referência singular. Preservada sua implementação. `app/ponto/tests/test_referencia_pergunta_a_juiza.py:40`, `:45` e `:52`.
-
-## Mutantes RED-CERTO
-
-Os resultados comportamentais abaixo são esperados por inspeção. Execução dos mutantes [nao verificado].
-
-### M1 — Lista volta ao vínculo ativo
-
-Devem falhar `test_RED_lista_traz_a_escala_da_competencia_em_lote` e `test_RED_lista_sem_referencia_fica_fora_do_mapa_mesmo_com_ativo_hoje`, respectivamente pela escala posterior e pela inclusão indevida no mapa. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:121` e `:142`.
-
-```diff
-diff --git a/app/ponto/services/fechamento_lista.py b/app/ponto/services/fechamento_lista.py
---- a/app/ponto/services/fechamento_lista.py
-+++ b/app/ponto/services/fechamento_lista.py
-@@ -81,5 +81,9 @@
-     # VINCULO inteiro: a coluna usa a grafia canonica do plano de escalas
-     # ({% rotulo_escala %} + 'desde'). Chave ausente alimenta sem_escala.
--    _esc_lbl = {cid: ec for cid, ec in vinculos_de_referencia(janelas).items() if ec is not None}
-+    _esc_lbl = {}
-+    for _e in _ECr.objects.filter(
-+            colaborador__in=qs_colab, ativa=True).select_related('tipo_escala'):
-+        if _e.tipo_escala:
-+            _esc_lbl[_e.colaborador_id] = _e
-     # FECH-TIQUE-PELO-JUIZ (22/09): quem entra no TXT e pergunta do juiz do TXT, feita UMA vez por lista.
-     _veredito = {}
-```
-
-### M2 — Ranking volta ao vínculo ativo
-
-Deve falhar `test_RED_ranking_recorta_pelo_ciclo_da_competencia_em_lote`. O mutante inverte os colaboradores incluídos e altera os totais de HE. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:171`.
-
-```diff
-diff --git a/app/folha/services/ranking_he.py b/app/folha/services/ranking_he.py
---- a/app/folha/services/ranking_he.py
-+++ b/app/folha/services/ranking_he.py
-@@ -128,16 +128,10 @@
- 
-     if ciclo:
--        from escala.alimentacao import vinculos_de_referencia
--        from folha.export import janela_competencia
--
--        janelas_por_emp = {}
--        janelas = {}
--        for x in linhas:
--            colab = x.colaborador
--            if colab.empresa_id not in janelas_por_emp:
--                janelas_por_emp[colab.empresa_id] = janela_competencia(colab.empresa, mes, ano)
--            janelas[colab.pk] = janelas_por_emp[colab.empresa_id]
--        ciclos = {cid: ec.tipo_escala.tipo_ciclo
--                  for cid, ec in vinculos_de_referencia(janelas).items() if ec is not None}
-+        from escala.models import EscalaColaborador
-+
-+        ciclos = {ec.colaborador_id: getattr(ec.tipo_escala, 'tipo_ciclo', None)
-+                  for ec in EscalaColaborador.objects.filter(
-+                      ativa=True, colaborador_id__in=[x.colaborador_id for x in linhas]
-+                  ).select_related('tipo_escala')}
-         linhas = [x for x in linhas if ciclos.get(x.colaborador_id) == ciclo]
- 
-```
-
-### M3 — Lote para no último dia
-
-Deve falhar `test_RED_lote_iguala_singular_inclusive_quando_o_fim_e_orfao`. O colaborador com vínculo encerrado antes do fim recebe `None` indevidamente. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:85` e `:94`.
-
-```diff
-diff --git a/app/escala/alimentacao.py b/app/escala/alimentacao.py
---- a/app/escala/alimentacao.py
-+++ b/app/escala/alimentacao.py
-@@ -382,13 +382,4 @@
-     ultimos = vinculos_dos_dias((cid, fim) for cid, (ini, fim) in janelas.items())
-     referencias = {cid: ultimos[cid, fim] for cid, (ini, fim) in janelas.items()}
--    pendentes = {cid: janelas[cid] for cid, ec in referencias.items() if ec is None}
--    if pendentes:
--        dias = vinculos_dos_dias(
--            (cid, ini + datetime.timedelta(days=n))
--            for cid, (ini, fim) in pendentes.items()
--            for n in range((fim - ini).days + 1))
--        for (cid, _dia), ec in sorted(dias.items(), reverse=True):
--            if referencias[cid] is None and ec is not None:
--                referencias[cid] = ec
-     return referencias
- 
-```
-
-### M4 — Lote escolhe o dia mais antigo
-
-Deve falhar `test_RED_lote_iguala_singular_inclusive_quando_o_fim_e_orfao`. A janela órfã no final contém dois vínculos sucessivos. O mutante escolhe o 5x2 anterior ao 12x36 esperado. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:81` e `:94`.
-
-```diff
-diff --git a/app/escala/alimentacao.py b/app/escala/alimentacao.py
---- a/app/escala/alimentacao.py
-+++ b/app/escala/alimentacao.py
-@@ -388,5 +388,5 @@
-             for cid, (ini, fim) in pendentes.items()
-             for n in range((fim - ini).days + 1))
--        for (cid, _dia), ec in sorted(dias.items(), reverse=True):
-+        for (cid, _dia), ec in sorted(dias.items()):
-             if referencias[cid] is None and ec is not None:
-                 referencias[cid] = ec
-```
-
-LEI-AKITA: origem=app/ponto/services/fechamento_lista.py::montar_resumos e app/folha/services/ranking_he.py::ranking, testemunha=escala/alimentacao.py::vinculos_dos_dias, RED=app/ponto/tests/test_vinculo_de_referencia_em_lote.py, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico
-
-**Validação pendente do Code e do opus verificador.** Suíte, RED e morte comportamental dos mutantes [nao verificado]. [nao verificado]
-
-_5125 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5126 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
