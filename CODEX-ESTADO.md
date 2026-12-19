@@ -1,7 +1,431 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:45** · publicado em **18/12/2026 21:46** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:49** · publicado em **18/12/2026 21:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:49 · sessao 7924ff6ad460 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | proximo: construir o núcleo determinável da fatia 2 após ! do Ronald no motor | onde: app/ponto/motor_calculo_v2.py:3068
+
+## 1. Soma sem dupla contagem
+
+A segunda medida completa a primeira para as fatias 2 e 3. Os 28 pares competência–colaborador de `CASOS` da sonda são exatamente os 28 pares publicados como `FALHA_CONTROLE` em x₁. A seleção é por competência e ID conjuntamente. São 22 colaboradores em outubro e seis em novembro. Dezembro já estava completo. (`x_4_sonda.py:10`; `x_1_medida_frota.txt:4-31`) [nao verificado]
+
+| Competência | Colabs lidos x₁ + x₂ | Dias-colab lidos x₁ + x₂ | Controle zero |
+|---|---:|---:|---:|
+| 10 | 675 + 22 = 697 | 20.250 + 660 = 20.910 | 20.910 |
+| 11 | 647 + 6 = 653 | 20.057 + 186 = 20.243 | 20.243 |
+| 12 | 602 + 0 = 602 | 18.060 + 0 = 18.060 | 18.060 |
+| **Total** | **1.952** | **59.213** | **59.213** |
+
+Fonte — `x_1_medida_frota.txt:32-47`; `x_2_medida_846.txt:364-366,432-434,485-492`.
+
+A partição por chave está comprovada. A identidade do conteúdo da base entre os dois momentos de medição está [nao verificado].
+
+### Efeito consolidado da fatia 2
+
+| Competência | Colabs com delta | Dias-colab com delta | Colabs com delta mensal | Colabs com delta no exportador |
+|---|---:|---:|---:|---:|
+| 10 | 438 + 21 = **459** | 3.637 + 161 = **3.798** | 448 | 445 |
+| 11 | 473 + 6 = **479** | 4.002 + 48 = **4.050** | 464 | 460 |
+| 12 | **465** | **3.284** | 452 | 449 |
+| **Total** | **1.403** | **11.132** | **1.364** | **1.354** |
+
+Fonte — `x_1_medida_frota.txt:34,39,44`; `x_2_medida_846.txt:366,434,487`.
+
+O total de colaboradores representa pares colaborador–competência. O número de pessoas únicas nas três competências está [nao verificado].
+
+Nas duas medidas, o delta de grade, competências exportadas e guardadas foi zero. A fatia 3 também apresentou zero delta nos 59.213 dias-colab. (`x_1_medida_frota.txt:32-47`; `x_2_medida_846.txt:366,423,434,476,487,489`)
+
+### Minutos líquidos por rubrica diária — x₁ + x₂
+
+Valores aproximados. As somas por classe de x₁ foram publicadas com uma casa decimal. [nao verificado]
+
+| Rubrica | Comp. 10 | Comp. 11 | Comp. 12 |
+|---|---:|---:|---:|
+| horas_intra_indenizada | −79.260,3 | −83.983,8 | −67.363,1 |
+| horas_trabalhadas | −85.823,1 | −92.525,3 | −74.264,6 |
+| horas_noturnas | −6.371,4 | −6.008,6 | −5.262,9 |
+| horas_atraso | +1.332,7 | +1.876,1 | +1.496,1 |
+| horas_saida_antecipada | +1.081,8 | +1.183,3 | +710,4 |
+| horas_extras_100 | −195,2 | −231,3 | −41,0 |
+| horas_extras_100_feriado | −181,0 | −227,4 | −21,6 |
+| horas_extras_100_noturna | −60,0 | 0 | 0 |
+| horas_extras_50 | −8,8 | −5,6 | −0,6 |
+| horas_extras_50_noturna | 0 | 0 | −0,1 |
+
+Fonte — soma das classes de `x_1_medida_frota.txt:50-111` com `RUBRICAS_DIA TOTAL` de `x_2_medida_846.txt:421,474`.
+
+As HE de feriado e noturnas incluem classificações da HE. Somá-las entre si como se fossem rubricas independentes duplicaria minutos. (`app/folha/export.py:419-475`)
+
+**Limites da soma**
+
+- Minutos mensais, eventos do exportador, ajustes sem dia, medidas auxiliares do motor e volumes absolutos estão disponíveis em x₂. Seus correspondentes integrais de x₁ estão [nao verificado]. (`x_2_medida_846.txt:384-421,450-474`)
+- Para a fatia 4, x₁ já informa cobertura integral do censo. Somar posteriormente o censo de x₂ ao de x₁ duplicaria a exposição dos casos selecionados. O agregado da frota da fatia 4 está [nao verificado]. (`x_1_medida_frota.txt:47`; `x_4_sonda.py:10`)
+
+Os 11.132 dias medem o efeito da troca experimental. A quantidade de dias que receberiam uma cura integralmente correta ainda está [nao verificado].
+
+## 2. Tamanho das lacunas
+
+### Contagem efetivamente publicada [nao verificado]
+
+Cada célula contém **dias / colaboradores**.
+
+| Lacuna | Comp. 10, x₂ | Comp. 11, x₂ | Comp. 12, x₂ | Frota completa |
+|---|---:|---:|---:|---|
+| a. Crédito admitido em jornada aberta | 3 / 2 | 4 / 2 | 0 / 0 | [nao verificado] |
+| b. Duração sem distribuição na base HE | 0 / 0 | 0 / 0 | 0 / 0 | [nao verificado] |
+| c. Destino do déficit da pausa interna fundida | 0 / 0 | 0 / 0 | 0 / 0 | [nao verificado] |
+
+Fonte — `x_2_medida_846.txt:380-383,425-431,446-449,478-484,490-491`.
+
+Os zeros de b e c representam ausência dessas pendências na publicação de x₂. Em dezembro, a segunda sonda sequer tem colaboradores selecionados. A publicação fornecida de x₁ não contém o censo correspondente de pendências. (`x_2_medida_846.txt:380-383,446-449,485-492`; `x_1_medida_frota.txt:32-47`)
+
+### a. Crédito da fatia 4 em jornada aberta
+
+| Competência | Dias abertos avaliados | Crédito admitido | Trabalhado creditado | Déficit calculado no par |
+|---|---:|---:|---:|---:|
+| 10 | 14 / 7 | 3 / 2 | 689,7443 min | 0 min |
+| 11 | 7 / 3 | 4 / 2 | 1.406,8206 min | 180 min |
+| 12 | 0 / 0 | 0 / 0 | 0 min | 0 min |
+
+Fonte — `x_2_medida_846.txt:426-431,479-484,491`.
+
+**Lei escrita parcial.** L-031 determina o déficit, L-032 determina a dedução da pausa e L-131 determina a atribuição do déficit depois do último vão reconhecido. A composição com pagamentos anteriores em jornada aberta continua sem resposta localizada. (`app/docs/LEIS.md:79-82,154`)
+
+A main calcula o período candidato e transporta trabalhado, minutos fora da janela e base HE para o período aberto. O déficit indenizável calculado naquele candidato não é transportado pelo mesmo ramo. (`app/ponto/motor_calculo_v2.py:2836-2857`)
+
+Os 180 minutos da competência 11 representam exposição calculada no candidato. Seu efeito financeiro independente está [nao verificado].
+
+**MENOS-E-MAIS.** Os sete dias de quatro pessoas de x₂ caberiam numericamente em lista ao DP, e suas exposições estão publicadas como não exportadas e não guardadas. Falta o censo de crédito admitido, conflito com par pago e proteção financeira da frota de x₁ para aplicar definitivamente o critério. (`x_2_medida_846.txt:92-93,165-166,336,344-348,426-431,479-484`; `CLAUDE.md:175-180,233-239`) [nao verificado]
+
+### b. Duração sem horário com cauda HE
+
+**Lei escrita parcial.** A dedução da duração cadastrada está estabelecida. A classificação da cauda também. A divisão do desconto entre a base HE e a cauda permanece sem regra quantitativa localizada. (`app/docs/LEIS.md:82,117`; `app/docs/CORTES.md:708`)
+
+Falta publicar, para toda a frota, `DURACAO_SEM_DISTRIBUICAO_BASE_HE`, com dias distintos, IDs distintos, duração descontável, duração da cauda e situação exportada/guardada. (`x_2_medida_846.txt:380-383,446-449`; `app/ponto/motor_calculo_v2.py:1950-1975`)
+
+**Há uma distribuição igualmente necessária no noturno.** A classe `DURACAO_PARCIALMENTE_NOTURNA + PAUSA_NOMINAL` produziu os seguintes efeitos em x₁.
+
+| Competência | Dias com delta | Colabs da classe |
+|---|---:|---:|
+| 10 | 511 | 61 |
+| 11 | 569 | 70 |
+| 12 | 427 | 74 |
+
+Fonte — `x_1_medida_frota.txt:54,74,96`.
+
+Esses números identificam dias com delta da classe. O número exato de dias que precisam de distribuição noturna permanece [nao verificado].
+
+O histórico registra a pergunta sobre o desconto noturno por duração como respondida. A resposta disponível diz que o noturno segue a base. O critério quantitativo de distribuição continua [nao verificado]. (`app/docs/RELATO.md:10395`; `app/docs/PROMPTS.md:3718`)
+
+**MENOS-E-MAIS.** Para a cauda HE falta o censo integral. Para o noturno parcialmente atingido, a classe medida tem dimensão superior ao limiar de dez colaboradores em cada competência. (`CLAUDE.md:233-239`; `x_1_medida_frota.txt:54,74,96`)
+
+### c. Último gozo dentro de período fundido
+
+**Lei escrita parcial.** L-131 decide completamente os vãos entre períodos distintos. Para o exemplo de 480 minutos trabalhados e dois vãos de 15 minutos, com devido de 60, a indenização correta é 0/0/30. A atribuição dentro de um único período fundido permanece em aberto. (`app/docs/LEIS.md:154`; `x_1_medida_frota.txt:2`)
+
+Falta o censo integral de `DESTINO_DEFICIT_PAUSA_INTERNA`, distinguindo gozo interno, déficit positivo e período destinatário. O zero delta da fatia 3 não mede essa pendência. (`app/ponto/motor_calculo_v2.py:3198-3209,3257-3297`; `x_2_medida_846.txt:422-424,475-477`)
+
+Os quatro dias de `SEM_DESTINATARIO_UNICO_DA_PAUSA` em outubro pertencem à guarda da fatia 2, que exige um par destinatário único. São uma contagem diferente. (`x_2_medida_846.txt:383`; x₄, função `validar_par_unico`)
+
+**MENOS-E-MAIS.** A aplicação definitiva depende da contagem ausente de x₁. (`CLAUDE.md:175-180,233-239`)
+
+### Perguntas de lei restantes ao Ronald
+
+As três perguntas abaixo ficam condicionadas à recuperação do censo integral e à aplicação do MENOS-E-MAIS. Seus casos ficam fora da construção imediata.
+
+1. **Quando parte de uma jornada aberta já foi paga, como acertar o intervalo?** Sete dias e quatro pessoas conhecidos.
+
+   - A. Conservar o crédito atual e entregar os conflitos ao DP. Custo conhecido de sete dias para conferir.
+   - B. Recompor o dia inteiro, acertando uma única vez a pausa e o suprimido. Exige alterar a composição do crédito aberto. Há 180 minutos de déficit candidato a conferir.
+
+   Dimensão restante e custo financeiro [nao verificado]. (`x_2_medida_846.txt:426-431,479-484`; `app/ponto/motor_calculo_v2.py:2836-2857`)
+
+2. **Quando a pausa tem somente duração, de qual trecho devem sair os minutos?**
+
+   - A. Descontar primeiro da base HE e, quando houver parte diurna suficiente, primeiro do diurno.
+   - B. Ratear o desconto pela duração dos trechos efetivamente trabalhados, inclusive cauda e noturno.
+
+   No exemplo bruto 780, base 720 e pausa 60, a opção A produz base líquida 660 e cauda 60. O rateio produz base líquida aproximada de 664,62 e cauda de 55,38. O trabalhado total é 720 em ambas. O custo é escolher uma regra nova para distribuição, com reflexo em HE e adicional noturno. Foram publicados 1.507 dias alterados da classe parcialmente noturna. O número de dias com cauda nessa situação e o custo em dinheiro estão [nao verificado]. (`app/docs/LEIS.md:82,85-86,117`; `x_1_medida_frota.txt:54,74,96`)
+
+3. **Quando o último intervalo fica dentro de um único período fundido, onde registrar o suprimido?**
+
+   - A. Registrar todo o déficit uma vez naquele período.
+   - B. Exigir a resolução administrativa da geometria antes de atribuir o déficit.
+
+   A opção A exige completar a atribuição da L-131. A opção B exige trabalho do DP para cada ocorrência. x₂ publicou zero ocorrências. Quantidade na frota e custo financeiro [nao verificado]. (`app/docs/LEIS.md:154`; `x_2_medida_846.txt:422-424,475-477`)
+
+## 3. LAMPADA_ACESA_SEM_INSTANTE
+
+| Competência | Dias | Colabs |
+|---|---:|---:|
+| 10 | 39 | 22 |
+| 11 | 9 | 6 |
+| 12 | 0 | 0 |
+
+Fonte — `x_2_medida_846.txt:382,449`.
+
+**Sim, existe um produtor que acende a lâmpada sem batida.** A dispensa por ausência integral ou justificativa aprovada grava `acesa=True`, `luz=None` e o motivo `dispensada`. Uma ausência parcial pode dispensar especificamente o marco alcançado por sua cobertura. (`app/ponto/services/cartorio.py:852-883`; `app/escala/utils.py:1352-1378`)
+
+Também é possível faltar um instante legível. A identificação do motivo particular dos 48 dias está [nao verificado]. (`app/ponto/marcos.py:20-29`; `app/ponto/juiz_batida.py:89-122`)
+
+### Resposta pela regra
+
+A dispensa satisfaz a obrigação de marcar. O gozo apurável exige seu próprio fundamento temporal. A resposta validada torna-se registro de intervalo, enquanto falta de resposta ou recusa mantém a indenização aplicável. (`app/docs/LEIS.md:97,121`; `app/docs/CORTES.md:449`)
+
+### Resposta atual da main
+
+Em `periodos_do_dia`, o ramo de pausa batida exige ambos os instantes. Quando essa condição falha, `elif ii or fi` responde:
+
+- `minutos = cad_min`
+- `fonte = cad_fonte`
+- Acrescenta pergunta de intervalo sem batida completa quando o nominal é positivo.
+
+A saída ainda pode conter `inicio=None`, `fim=None`, lista de pausas vazia e nominal positivo. (`app/ponto/juiz_batida.py:385-406,430-439`)
+
+O B1 de duas lâmpadas apagadas, a marcação de uma ponta e a lâmpada acesa sem instante podem cair nesse mesmo retorno. (`app/ponto/juiz_batida.py:385-406`)
+
+**Contrato:** transportar a dispensa e distinguir esses estados por pausa. A ausência de instante impede fabricar um gozo. Havendo ato de dispensa, respeitar a autoridade da ausência. Sem evidência suficiente, preservar a pendência e encaminhá-la à origem. (`app/ponto/services/cartorio.py:623-627,873-882`; `app/docs/LEIS.md:124`)
+
+O dinheiro efetivamente apurado nesses 48 dias está [nao verificado].
+
+## 4. Contrato da fatia 2
+
+### 4.1 Origem única
+
+Construir no juiz existente `periodos_do_dia`, com o leitor cadastral `intervalo_cadastrado`. Preservar os papéis, instantes e geometria fornecidos pelas autoridades atuais. (`app/core/juizes.py:1214-1221`; `app/ponto/juiz_batida.py:136-188,225-239`)
+
+O cadastro vem do vínculo vigente e do DNA do dia, utilizando `pausas_do_dia`, com template na ausência de célula. Validar piso, modo e janelas na origem cadastral. (`app/escala/models.py:594-623,1313-1355`)
+
+Proposta de contrato de saída por pausa:
+
+- Origem e valor nominal, modo fixo ou duração, flag indenizável e devido aplicável.
+- Evidências reais, dispensa, resposta validada ou recusada e estado de completude.
+- Janela cadastral, quando existente, e segmento de gozo reconhecido, quando existente.
+- Decisão de dedução, déficit aplicável e atribuição temporal determinável.
+- Motivo explícito de pendência quando faltar julgamento.
+
+Manter a assinatura e as chaves existentes de `periodos_do_dia`, inclusive `com_intervalo=False`. O juiz entrega a decisão e seus fundamentos. Os escritores financeiros existentes materializam as rubricas. (`app/ponto/juiz_batida.py:225-234,371-372,430-439`; `app/ponto/tests/test_juiz_batida.py:222-250`)
+
+### 4.2 Tabela de casos pela regra
+
+**Gabarito de construção.** Valores em minutos. T é trabalhado, I é indenizado, N é noturno de relógio e HE é hora extra. Exemplos condicionados a jornada ordinária, sem feriado, sem cauda, com o previsto líquido correspondente e regime noturno 22h–05h sem prorrogação. São casos construídos pela regra, com execução [nao verificado]. (`app/docs/LEIS.md:79-86`; `app/ponto/motor_calculo_v2.py:2018-2055,3148-3166`)
+
+| Classe | Cadastro e batidas | T | I | N | HE |
+|---|---|---:|---:|---:|---:|
+| PAUSA_NOMINAL, flag False | 07–19, fixa 12–13. E07 S19 | 660 | 0 | 0 | 0 |
+| PAUSA_NOMINAL + RECORTE_NOTURNO | 19–07, fixa 01–02. E19 S07 | 660 | 0 | 360 | 0 |
+| DURACAO_PARCIALMENTE_NOTURNA + PAUSA_NOMINAL | 19–07, duração 60. E19 S07 | 660 | 0 | 360–420 | 0* |
+| MINIMO | 07–19, devido 60. E07 S12 E12:58 S19 | 662 | 2 | 0 | 0 |
+| MINIMO + RECORTE_NOTURNO | 19–07, devido 60. E19 S01 E01:58 S07 | 662 | 2 | 362 | 0 |
+| DURACAO_PARCIALMENTE_NOTURNA + MINIMO | 14–02, duração 60. E14 S18 E18:58 S02 | 662 | 2 | 240 | 0 |
+| DURACAO_PARCIALMENTE_NOTURNA + MINIMO + RECORTE_NOTURNO | 14–02, duração 60. E14 S23 E23:58 S02 | 662 | 2 | 182 | 0 |
+| PAUSA_EM_PARTE + PAUSA_NOMINAL | 07–19, fixa 12–13. E12:50 S17 | 240 | 0 | 0 | 0 |
+| PAUSA_EM_PARTE + PAUSA_NOMINAL + RECORTE_NOTURNO | 18–06, fixa 22–23. E22:58 S06 | 420 | 0 | 360 | 0 |
+| MINIMO + UMA_PONTA, sem validação | 07–19, pausa 12–13. E07 S12 S19, bordas reconhecidas | 720 | 60 | 0 | 0 |
+| L084_COM_PAUSA + PAUSA_NOMINAL | 07–19, fixa 12–13. E14 S02 | 720 | 60 | 240 | 0 |
+| L084_COM_PAUSA + PAUSA_NOMINAL + RECORTE_NOTURNO | 13–01, fixa 23–00. E17 S05 | 720 | 60 | 420 | 0 |
+
+Fontes — L-031/L-032/L-035/L-036 e L-084 em `app/docs/LEIS.md:79-86,118`; `app/docs/CORTES.md:449,708`; `app/docs/BACKLOG.md:1754`; `app/ponto/motor_calculo_v2.py:1738-1762,1875-1878,1927-1929,3070-3093,3151-3165`.
+
+\* O exemplo estabelece T e I, sem cauda HE. O valor exato do noturno permanece sujeito à distribuição da pausa sem horário. (`app/docs/LEIS.md:82,85-86`)
+
+### Casos complementares obrigatórios
+
+| Caso | Cadastro e batidas | T | I | N | HE |
+|---|---|---:|---:|---:|---:|
+| Jornada toda noturna, pausa por duração | 22–05, duração 60, False. E22 S05 | 360 | 0 | 360 | 0 |
+| Até 4h, duração | 07–19, duração 60. E07 S11 | 240 | 0 | 0 | 0 |
+| Até 4h, fixa fora da presença | Fixa 12–13. E07 S11 | 240 | 0 | 0 | 0 |
+| Até 4h, fixa parcialmente alcançada | Fixa 12–13. E12:50 S16:50 | 230 | 0 | 0 | 0 |
+| Ajuste individual comprovado | 07–19, devido 30. Pausa batida de 20 | 700 | 10 | 0 | 0 |
+| SDF válido, B1, pré-assinalado | 07–19, pausa 60. E07 S19 | 660 | 0 | 0 | Regra SDF |
+| SDF válido, gozo efetivo | 07–19, pausa batida de 20 | 700 | 0 | 0 | Regra SDF |
+
+Fontes — `app/docs/LEIS.md:79-86,625,632-633`; `app/docs/CORTES.md:708`; `app/docs/BACKLOG.md:1754`; `app/escala/models.py:6-21`.
+
+**Condições que o construtor precisa respeitar**
+
+- **Flag True:** na ausência de gozo, aplicar o suprimido da L-031. Preservar a valoração do núcleo vigente nesse ramo. A troca universal para T660/I0 é incorreta. (`app/docs/LEIS.md:79-80`; `app/docs/PROMPTS.md:3715`; `app/docs/RELATO.md:260,1802`)
+- **Flag False:** pré-assinalação B1 elegível, com desconto nominal incidente e I0. A cobrança das marcas segue o núcleo vigente. (`app/docs/LEIS.md:79,82`; `app/docs/BACKLOG.md:2903`)
+- **Pausa batida a menor:** indenizar exatamente o devido menos o gozo reconhecido, independentemente da flag. Preservar o piso de reconhecimento do par, inclusive o caso das duas marcas separadas por dois minutos. (`app/docs/LEIS.md:80`; `app/docs/PROMPTS.md:3718`)
+- **Ajuste individual:** exigir fundamento válido para o devido de 30 minutos. Cadastro abaixo do piso sem fundamento segue a validação existente e a lista ao DP. (`app/docs/LEIS.md:80,632`; `app/docs/BACKLOG.md:2948`)
+- **SDF:** zerar a indenização somente com reconhecimento cadastral próprio. A existência de leitor SDF completo na cópia está [nao verificado]. (`app/docs/LEIS.md:81,625`)
+- **Uma ponta validada:** utilizar o registro resultante da validação e retirar a indenização conforme o corte. Recusa ou falta de resposta mantém o suprimido. Validação sem registro temporal suficiente fica pendente para quantificação do gozo. (`app/docs/CORTES.md:449`)
+
+### 4.3 Limites imediatos da construção
+
+| Pendência adicional em x₂ | Comp. 10, dias/colabs | Comp. 11, dias/colabs |
+|---|---:|---:|
+| ATA_SEM_RESPOSTA_FINANCEIRA_SEGURA | 30/14 | 3/2 |
+| FOLGA_SEM_MARCO | 10/6 | 3/2 |
+| SEM_DESTINATARIO_UNICO_DA_PAUSA | 4/3 | 0/0 |
+| DEFICIT_DIA_CURTO_SEM_REGRA_ESPECIFICA | 0/0 | 1/1 |
+
+Fonte — `x_2_medida_846.txt:380-383,446-449`.
+
+Preservar a resposta vigente nas chamadas sem autoridade suficiente, L-084, crédito da fatia 4, Partido e gozo real do 12x36 curto reservado à fatia 1. (`app/docs/LEIS.md:118,124`; `app/ponto/motor_calculo_v2.py:2183-2201,2796-2857,3061-3068,3198-3209`)
+
+Nos três dias de x₁ com classe combinada L-084 e PAUSA_NOMINAL houve delta. A origem desse delta em uma chamada L-084 específica está [nao verificado]. (`x_1_medida_frota.txt:88-91,110-111`)
+
+A fatia 3 pode permanecer sem construção. O precedente de encerramento sem pouso por impacto zero existe. Antes de encerrá-la definitivamente, falta recuperar seu censo de pendências de x₁. (`app/docs/BACKLOG.md:3342`; `CLAUDE.md:233-239`)
+
+### 4.4 Propriedades fixas
+
+1. Cada pausa é julgada uma vez, pela origem existente, com cadastro do dia e evidência correspondente.
+2. A geometria e os instantes reais conservam sua testemunha. A duração declarada é uma quantidade escalar.
+3. T resulta do bruto menos o desconto devido. A base HE e a cauda conservam sua atribuição própria.
+4. N de relógio fica entre zero e T de relógio. A conversão legal de N utiliza a régua vigente do regime.
+5. I é o déficit exato quando devido. A mesma parcela já retirada do previsto entra uma única vez no limite da HE.
+6. A soma das partes coincide com o total. Recalcular é idempotente. O previsto conserva independência do realizado.
+7. DiaPago, mensal, espelho, PDF e TXT leem os resultados da mesma decisão. Grade e realizado factual conservam sua finalidade própria.
+
+Fontes — `CLAUDE.md:11-25,39-45`; `app/docs/LEIS.md:80-86,117,159`; `app/ponto/motor_calculo_v2.py:1089-1146,2018-2055`; `app/ponto/services/es
+
+[truncado em 20000 de 25883 caracteres]
+
+## 18/12 21:48 · sessao 26140206359f · ESCADA-PELA-COTA-1312-1825 · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 5 | proximo: curar rearme concorrente, falhas de desarme, selos e regra vigente | onde: bin/disjuntor.py:2932
+
+## 1. Conferência dos bloqueios de c2
+
+| Bloqueio | Veredito c3 |
+|---|---|
+| B1 — Rearme | Curado na sequência serial. Agent e Stop removem `b4_para` quando observam o desarme. Restam os problemas B6 e B7 abaixo. `bin/disjuntor.py:2932`, `:2940`, `:2967` |
+| B2 — Aviso divergente | Curado no caminho normal. As duas portas recebem a medida da própria decisão e o Stop avisa quando ela é ilegível. Resta a exceção descrita em B7. `bin/disjuntor.py:2922`, `:2941`, `:2966` |
+| B3 — Mutante de igualdade | Curado. Ambas as portas são cobradas a 99%, sem a palavra. O mutante `>=` → `==` encontra essas cobranças. `bin/tests/test_disjuntor.sh:735`, `:2396` |
+| B4 — Selo consumindo disparo real | Curado com os arquivos estáveis. O hook recebe raiz temporária e o alarme consulta a trilha original. Resta a deficiência de certificação B9. `bin/tests/test_hook_stop_vivo.sh:47`, `:59`, `:78` |
+| B5 — Regra vigente contraditória | **Continua bloqueando.** A lei operacional ainda declara escada exclusivamente pela palavra. `.claude/skills/paradas-e-avais/SKILL.md:14` |
+
+**B5 não pode ficar para depois.** O texto integra a lei vigente da casa e contradiz diretamente o novo comportamento autorizado. `CLAUDE.md:312`, `app/docs/PROMPTS.md:3895`. Destino pelo PRINCÍPIO 7b, `CLAUDE.md:163`.
+
+**F1 e F3 podem ficar para a fila.** O AST incompleto é deficiência estrutural anterior, e o produtor normal exclui booleanos antes de gravar a cota. `bin/tests/test_disjuntor.sh:889`, `bin/statusline_cota.py:28`, `CLAUDE.md:166`, `:168`.
+
+## 2. Bloqueios restantes
+
+### B6 — Desarme atrasado apaga disparo posterior
+
+A condição `se` está corretamente dentro da trava. A observação da cota, entretanto, ocorre antes de adquiri-la. O desarme apaga qualquer `b4_para` encontrado. `bin/disjuntor.py:399`, `:2932`, `:2937`, `:2963`.
+
+Intercalação possível pelas portas reais:
+
+1. Agent lê 97% e demora a adquirir a trava. `bin/disjuntor.py:2937`
+2. A status line grava 98%. `bin/statusline_cota.py:54`
+3. Stop adquire a trava e grava novo disparo. `bin/disjuntor.py:2976`
+4. Agent retoma e apaga esse disparo posterior à sua leitura. `bin/disjuntor.py:2932`
+5. O próximo Stop volta a emitir o primeiro `siga`, podendo exigir outro handoff. `bin/disjuntor.py:2974`, `:2978`, `:2981`
+
+A trava preserva escritas de outros campos, mas permite essa inversão temporal da transição B4. A ocorrência real dessa intercalação [nao verificado].
+
+**Destino: bloqueia.** Regressão concorrente introduzida pelo desarme no Agent. `CLAUDE.md:163`, `:173`.
+
+### B7 — Desarme que falha conserva a autorização antiga
+
+Se `_com_estado` falhar ao gravar, registra FALHA e devolve o resultado da transição em memória. `_b4_desarma` descarta esse resultado e o Agent passa. `bin/disjuntor.py:407`, `:414`, `:419`, `:2932`, `:2941`.
+
+Estado errado alcançável:
+
+- Disparo anterior atendido com handoff e `PAREI`.
+- Cota cai para 97%. A remoção de `b4_para` falha na gravação.
+- Agent passa. A cota retorna a 98%.
+- Stop encontra o disparo conservado e aceita o handoff anterior. `bin/disjuntor.py:2940`, `:2978`
+
+Há também perda do AVISO de ilegibilidade no Agent se a trava estiver ocupada ou o estado estiver ilegível. A exceção ocorre antes do aviso e alcança o caminho de falha aberta do PreToolUse. `bin/disjuntor.py:389`, `:396`, `:2940`, `:4507`.
+
+**Destino: bloqueia.** A cura introduziu dependência de uma transição persistida sem conferir seu sucesso. `CLAUDE.md:163`.
+
+### B8 — Selo aceita desarme incorreto diante de cota ilegível
+
+Mutante sobrevivente por inspeção em `bin/disjuntor.py:2940`:
+
+```python
+if medida is not None:
+    _b4_desarma(raiz)
+```
+
+O caso de rearme cobra somente a queda para 97%. Os casos de cota ilegível começam depois de o disparo já ter sido removido. `bin/tests/test_disjuntor.sh:707`, `:715`, `:746`, `:755`.
+
+Esse mutante conserva `b4_para` quando o Agent observa cota ilegível, permite outro Agent e posteriormente aceita o handoff antigo. O AST também admite essa alteração. `bin/tests/test_disjuntor.sh:890`, `:897`.
+
+A preservação de estado alheio também é cobrada apenas quando `b4_para` está ausente. Uma remoção que apagasse todo o estado quando ele estivesse presente escaparia dessa testemunha. `bin/tests/test_disjuntor.sh:768`, `:775`.
+
+**Destino: bloqueia.** Falta mordida na transição central da cura. `CLAUDE.md:164`, `:173`. Sobrevivência por execução [nao verificado].
+
+### B9 — A cópia temporária do selo pode passar sem provar a execução
+
+O selo descarta o stderr e aceita stdout vazio independentemente do RC do hook. `bin/tests/test_hook_stop_vivo.sh:59`, `:60`, `:70`.
+
+Mutante sobrevivente por inspeção em `bin/tests/test_hook_stop_vivo.sh:49`:
+
+```bash
+HOOK="$_tmp/bin/inexistente.py"
+```
+
+Na fase de base ausente, o Python falharia, o selo declararia silêncio e a testemunha encontraria a base viva ainda ausente. O caso passaria pela verificação de isolamento. `bin/tests/test_disjuntor.sh:841`, `:843`.
+
+Além disso, essa segunda fase confere exclusivamente a ausência da base. Uma regressão que redirecionasse o hook à raiz viva somente nessa modalidade escaparia da comparação dos logs, feita na primeira fase. `bin/tests/test_disjuntor.sh:835`, `:843`.
+
+**Destino: bloqueia.** A nova modalidade de execução precisa provar que o hook realmente decidiu e preservou a raiz viva. `CLAUDE.md:164`, `:173`.
+
+## 3. Saldo da queda invisível
+
+**Fila.** A queda e o retorno entre duas observações podem conservar o disparo. A autoridade concedida é a cota lida pelas portas existentes, enquanto a status line permanece escritora da medida. Nesse intervalo, nenhuma porta B4 observou o desarme. `bin/disjuntor.py:2913`, `:2937`, `:2963`, `bin/statusline_cota.py:54`.
+
+B6 e B7 são distintos desse saldo porque envolvem queda efetivamente observada e transição perdida ou malsucedida. `bin/disjuntor.py:2932`, `:2940`, `:414`. A deficiência fora do marco observado segue o destino do saldo. `CLAUDE.md:168`.
+
+## 4. Estado, concorrência e censo
+
+| Objeto | Resultado da conferência |
+|---|---|
+| `_com_estado` | Condição conferida após leitura e validação do estado, sob `flock`. Retorno antecipado fecha o descritor pelo `finally`. Preserva inode e bytes quando não há disparo. `bin/disjuntor.py:384`, `:399`, `:421` |
+| `escada` | Um único predicado, palavra prioritária e limiar inclusivo. `bin/disjuntor.py:2917`, `:2925` |
+| `b4_decide` | Porta Agent existente em `_pretool`. `bin/disjuntor.py:4421` |
+| `b4_stop` | Porta Stop existente, com raiz explícita. `bin/hook_stop_fila1.py:1700` |
+| `ler_cota` | Continua delegando à mesma leitura e validação de `ler_cota_e_reset`. `bin/disjuntor.py:2820`, `:2838` |
+| `cota.json` | Escritor único conserva gravação atômica. Arquivo segue excluído como prova de ESPERANDO. `bin/statusline_cota.py:54`, `bin/hook_stop_fila1.py:800` |
+| ESTADO | Continua consumindo a medida numérica pelo leitor existente. `bin/disjuntor.py:4625`, `bin/gerar_estado.py:279` |
+
+O censo não revelou segundo juiz ou segundo escritor de cota. O desarme utiliza o escritor existente do estado. `bin/disjuntor.py:2922`, `:2932`, `:407`.
+
+## 5. Saída da sessão
+
+No caminho serial, o par `PAREI: ! COTA` e handoff posterior ao disparo libera. O primeiro `siga` transforma-se em lembrete se o par faltar. A guarda DIFF/apply permanece. `bin/disjuntor.py:2972`, `:2978`, `:2981`, `bin/hook_stop_fila1.py:1876`.
+
+A concorrência de B6 pode repetir o primeiro `siga` e invalidar handoffs sucessivos. O estado é compartilhado pela raiz e contém apenas `desde`. `bin/disjuntor.py:141`, `:2976`, `.claude/settings.json:9`, `:68`.
+
+Uma cota de 99% antiga permanece válida até seu reset ou substituição, inclusive após troca de login. Isso decorre do contrato existente de validade da medida. `bin/statusline_cota.py:8`, `:11`, `bin/disjuntor.py:2827`. Frequência e duração desse estado em sessões reais [nao verificado].
+
+## 6. Selo e isolamento
+
+As novas testemunhas cobram rearme serial pelas duas portas, preservação do estado sem disparo, leitura única, aviso do Stop, precisão de 97,9% e isolamento inicial. Os respectivos mutantes estão declarados. `bin/tests/test_disjuntor.sh:740`, `:760`, `:781`, `:809`, `:817`, `:823`, `:2396`.
+
+Os casos B4 usam cota de prova e raiz temporária. R15 também recebeu raiz explícita, vazia. `bin/tests/test_disjuntor.sh:57`, `:124`, `:619`, `bin/tests/test_orcamento_contexto.sh:798`.
+
+O selo irmão, em sua configuração normal, consulta settings, HEAD e trilha da raiz viva. O hook de prova recebe outra raiz. A criação da base fica isolada quando sua ausência é constatada antes da chamada. Resta uma janela entre a verificação de existência e a leitura do checador caso a base desapareça nesse intervalo. `bin/tests/test_hook_stop_vivo.sh:21`, `:47`, `:59`, `:78`, `bin/relato_afirma_com_prova.py:94`, `:101`. Produtor dessa remoção concorrente [nao verificado].
+
+## 7. Fila
+
+| Achado | Estado errado ou saldo | Destino |
+|---|---|---|
+| F1 | Leitor indireto em auxiliar fora do conjunto `DECISAO` escapa do AST. `bin/tests/test_disjuntor.sh:890` | Fila |
+| F2 | AVISO de 97,9% corrigido, mas ESTADO e status line ainda mostram 98% arredondados. `bin/disjuntor.py:2949`, `:4862`, `bin/statusline_cota.py:62` | Fila |
+| F3 | Booleano gravado externamente pode ser aceito como 1%. O produtor normal o rejeita. `bin/disjuntor.py:2827`, `bin/statusline_cota.py:28` | Fila |
+| F4 | Queda e retorno sem observação intermediária pelas portas. `bin/disjuntor.py:2937`, `:2963` | Fila |
+| F5 | Selo principal, quando chamado diretamente sem proteção contra bytecode, pode gerar cache Python na árvore julgada. `bin/tests/test_disjuntor.sh:124`, `:127`, `:2305` | Fila, deficiência preexistente |
+
+Classificação dos cinco saldos pelo `CLAUDE.md:166`, `:168`.
+
+## 8. Portão do pouso [nao verificado]
+
+O BACKLOG mantém a dependência da PETREA-CODEX-1212-0945. A autorização técnica existe no wrapper da cópia. O pouso do pré-requisito na main [nao verificado]. `app/docs/BACKLOG.md:3367`, `bin/codex_pergunta.sh:355`.
+
+Continuam obrigatórios selo integral verde, opus final e APROVA-DIFF da candidata. `CLAUDE.md:172`, `:301`. Resultados de execução declarados em x_4 [nao verificado]. [nao verificado]
+
+**Veredito: devolver ao construtor pelos cinco bloqueios.** `CLAUDE.md:163`, `:164`.
+
+Inspeção exclusivamente estática, sem executar selos ou modificar arquivos.
 
 ## 18/12 21:45 · sessao 7bf6d47000be · - · - · origem=Ronald (tmux)
 
@@ -1459,413 +1883,4 @@ Os selos de preservação do C19, cardinalidade, vínculo histórico, autorizaç
 
 [truncado em 20000 de 20920 caracteres]
 
-## 18/12 21:04 · sessao e7372122dec8 · PREVISTO-ZERADO-SEM-GUARDA · leitura · origem=Code
-
-RESUMO: achado | proximo: executar os REDs e certificar os mutantes | onde: app/ponto/tests/test_previsto_zerado_sem_guarda.py:187
-
-```json
-[
-  {
-    "nome": "c14_inline",
-    "item": "1 — Chamados",
-    "arquivo": "app/chamados/views_cobrar.py",
-    "trocas": [
-      {
-        "de": "            travar_colaboradores_do_evento([d.colaborador_id])\n",
-        "para": "            from chamados.models import PerguntaDisputa\n            PerguntaDisputa.trava_na_ordem(d.colaborador_id)\n            travar_colaboradores_do_evento([d.colaborador_id])\n"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_validacao_inline_espera_empresa_antes_do_colaborador"], [nao verificado]
-    "motivo": "Em app/chamados/views_cobrar.py:218, C passa a preceder E. A recusa de ordem em app/ponto/services/fechamento.py:2400 impede a espera exigida pelo assertTrue(bloqueada) de app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
-  },
-  {
-    "nome": "c14_fio",
-    "item": "1 — Chamados",
-    "arquivo": "app/chamados/services/fio.py",
-    "trocas": [
-      {
-        "de": "                travar_colaboradores_do_evento([colaborador.pk])\n",
-        "para": "                PerguntaDisputa.trava_na_ordem(colaborador.pk)\n                travar_colaboradores_do_evento([colaborador.pk])\n"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_fio_valida_hora_e_planta_irma_declara_falta"], [nao verificado]
-    "motivo": "Em app/chamados/services/fio.py:876, C é registrado antes da aquisição de E. A recusa de ordem impede o plantio e a espera exigida pelo assertTrue(bloqueada) de app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
-  },
-  {
-    "nome": "c14_lote_classe_a",
-    "item": "1 — Chamados",
-    "arquivo": "app/chamados/services/validacao.py",
-    "trocas": [
-      {
-        "de": "            travar_colaboradores_do_evento([perg.disputa.colaborador_id])\n            perg = (PerguntaDisputa.objects.filter(pk=perg.pk).select_related('disputa')\n",
-        "para": "            PerguntaDisputa.trava_na_ordem(perg.disputa.colaborador_id)\n            travar_colaboradores_do_evento([perg.disputa.colaborador_id])\n            perg = (PerguntaDisputa.objects.filter(pk=perg.pk).select_related('disputa')\n"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_lote_classe_a_planta_irma_declara_falta"], [nao verificado]
-    "motivo": "Em app/chamados/services/validacao.py:1205, o lote registra C primeiro. A aquisição de E é recusada pela guarda de ordem e cai assertTrue(bloqueada) em app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
-  },
-  {
-    "nome": "c14_comando_classe_a",
-    "item": "1 — Chamados",
-    "arquivo": "app/chamados/management/commands/validar_classe_a.py",
-    "trocas": [
-      {
-        "de": "                travar_colaboradores_do_evento([d.colaborador_id])\n",
-        "para": "                PerguntaDisputa.trava_na_ordem(d.colaborador_id)\n                travar_colaboradores_do_evento([d.colaborador_id])\n"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_comando_classe_a_espera_empresa_antes_de_validar"], [nao verificado]
-    "motivo": "Em app/chamados/management/commands/validar_classe_a.py:125, o comando registra C antes de E. A recusa de ordem impede a espera exigida pelo assertTrue(bloqueada) de app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
-  },
-  {
-    "nome": "c14_validacao_direta",
-    "item": "1 — Chamados",
-    "arquivo": "app/chamados/services/validacao.py",
-    "trocas": [
-      {
-        "de": "        if not somente_pergunta:\n            from ponto.services.fechamento import travar_colaboradores_do_evento\n            travar_colaboradores_do_evento([perg.disputa.colaborador_id])\n",
-        "para": "        if not somente_pergunta:\n            from ponto.services.fechamento import travar_colaboradores_do_evento\n            PerguntaDisputa.trava_na_ordem(perg.disputa.colaborador_id)\n            travar_colaboradores_do_evento([perg.disputa.colaborador_id])\n"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_validacao_direta_e_irma_no_mesmo_atomic"], [nao verificado]
-    "motivo": "Em app/chamados/services/validacao.py:759, a validação direta adquire C antes de E. A guarda de ordem recusa o ato antes do plantio. Cai assertTrue(bloqueada) em app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
-  },
-  {
-    "nome": "c14_materializador_disputa",
-    "item": "1 — Chamados",
-    "arquivo": "app/chamados/services/materializacao.py",
-    "trocas": [
-      {
-        "de": "            travar_colaboradores_do_evento([disputa.colaborador_id])\n",
-        "para": "            PerguntaDisputa.trava_na_ordem(disputa.colaborador_id)\n            travar_colaboradores_do_evento([disputa.colaborador_id])\n"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_materializador_de_disputa_espera_antes_da_primeira_irma"], [nao verificado]
-    "motivo": "Em app/chamados/services/materializacao.py:2498, C antecede E no materializador. A recusa de ordem impede a espera pela Empresa exigida em app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
-  },
-  {
-    "nome": "c14_ferias_admin_sem_borda",
-    "item": "1 — Férias",
-    "arquivo": "app/ferias/views.py",
-    "trocas": [
-      {
-        "de": "            from ponto.services.fechamento import travar_colaboradores_do_evento\n            travar_colaboradores_do_evento([colaborador.pk])\n",
-        "para": ""
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_edicao_admin_de_ferias_espera_empresa_antes_do_agendamento"], [nao verificado]
-    "motivo": "Retirada a aquisição de app/ferias/views.py:536, Agendamento e Período são travados antes da Empresa (app/ferias/services.py:652). Cai o assertFalse de trava anterior à Empresa em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191."
-  },
-  {
-    "nome": "c14_ferias_solicitacao_sem_borda",
-    "item": "1 — Férias",
-    "arquivo": "app/ferias/views.py",
-    "trocas": [
-      {
-        "de": "        from ponto.services.fechamento import travar_colaboradores_do_evento\n        travar_colaboradores_do_evento(\n            lambda: SolicitacaoFerias.objects.filter(pk=sid, status='pendente')\n            .values_list('colaborador_id', flat=True))\n",
-        "para": ""
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_avaliar_solicitacao_espera_empresa_antes_da_solicitacao"], [nao verificado]
-    "motivo": "Retirada a aquisição de app/ferias/views.py:804, Solicitação recebe SELECT FOR UPDATE antes de E. Cai o assertFalse de trava anterior à Empresa em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191."
-  },
-  {
-    "nome": "c14_regularizacao_trava_tardia",
-    "item": "1 — Regularização",
-    "arquivo": "app/ponto/services/regularizacao.py",
-    "trocas": [
-      {
-        "de": "        colab = travar_colaboradores_do_evento([colab.pk])[colab.pk]\n",
-        "para": ""
-      },
-      {
-        "de": "            j.save(update_fields=['saida_informada', 'descricao', 'status', 'atualizado_em'])\n\n        # 5b) Ausencias para dias intermediarios",
-        "para": "            j.save(update_fields=['saida_informada', 'descricao', 'status', 'atualizado_em'])\n        colab = travar_colaboradores_do_evento([colab.pk])[colab.pk]\n\n        # 5b) Ausencias para dias intermediarios"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_regularizacao_espera_empresa_antes_de_gravar_justificativa"], [nao verificado]
-    "motivo": "A Justificativa é escrita antes da aquisição de Empresa (app/ponto/services/regularizacao.py:89 e app/ponto/services/regularizacao.py:106). Cai o assertFalse de escrita anterior à Empresa em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191."
-  },
-  {
-    "nome": "c14_posto_antes_dos_donos",
-    "item": "1 — Posto e feriado",
-    "arquivo": "app/colaboradores/services/estrutura.py",
-    "trocas": [
-      {
-        "de": "            donos = travar_colaboradores_do_evento(lambda: ecs.values_list('colaborador_id', flat=True))\n            antes = (Posto.objects.select_for_update(no_key=True).filter(pk=posto_pk)\n                     .values_list('municipio_id', flat=True).first())",
-        "para": "            antes = (Posto.objects.select_for_update(no_key=True).filter(pk=posto_pk)\n                     .values_list('municipio_id', flat=True).first())\n            donos = travar_colaboradores_do_evento(lambda: ecs.values_list('colaborador_id', flat=True))"
-      }
-    ],
-    "teste": [ [nao verificado]
-      "ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_posto_espera_empresa_antes_de_alterar_municipio",
-      "ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_definir_municipio_espera_empresa_antes_do_posto"
-    ],
-    "motivo": "A função compartilhada em app/colaboradores/services/estrutura.py:60 passa a travar Posto antes dos donos. Cai o assertFalse de trava anterior à Empresa em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191 nas duas portas."
-  },
-  {
-    "nome": "c14_feriado_retratacao_posto_primeiro",
-    "item": "1 — Posto e feriado",
-    "arquivo": "app/colaboradores/services/feriado_do_posto.py",
-    "trocas": [
-      {
-        "de": "    for previsto, _ in plano['alvo']:\n        with transaction.atomic():\n            from ponto.services.fechamento import travar_colaboradores_do_evento\n            travar_colaboradores_do_evento([previsto.colaborador_id])\n            relido = Posto.objects.select_for_update(no_key=True).get(pk=posto.pk)",
-        "para": "    for previsto, _ in plano['alvo']:\n        with transaction.atomic():\n            from ponto.services.fechamento import travar_colaboradores_do_evento\n            relido = Posto.objects.select_for_update(no_key=True).get(pk=posto.pk)\n            travar_colaboradores_do_evento([previsto.colaborador_id])"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_retratacao_feriado_espera_empresa_antes_do_posto"], [nao verificado]
-    "motivo": "Na retratação de app/colaboradores/services/feriado_do_posto.py:346, Posto passa a ser travado antes de E. Cai o assertFalse de trava anterior à Empresa em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191."
-  },
-  {
-    "nome": "c14_auto_inicio_antigo",
-    "item": "1/2 — Escala automática",
-    "arquivo": "app/escala/services/escala_auto_executor.py",
-    "trocas": [
-      {
-        "de": "    with transaction.atomic():\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio",
-        "para": "    with transaction.atomic():\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_escala_auto_espera_empresa_e_usa_corte_relido"], [nao verificado]
-    "motivo": "Em app/escala/services/escala_auto_executor.py:99, o início é calculado com o corte antigo antes da espera. O assertEqual de 25/10 deve receber 21/11 em app/ponto/tests/test_previsto_zerado_sem_guarda.py:549."
-  },
-  {
-    "nome": "c14_auto_template_precoce",
-    "item": "1/2 — Escala automática",
-    "arquivo": "app/escala/services/escala_auto_executor.py",
-    "trocas": [
-      {
-        "de": "    with transaction.atomic():\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio\n        derivado = derivar_template(ec, acoes)",
-        "para": "    with transaction.atomic():\n        derivado = derivar_template(ec, acoes)\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_escala_auto_espera_empresa_e_usa_corte_relido"], [nao verificado]
-    "motivo": "Antecipar derivar_template em app/escala/services/escala_auto_executor.py:99 faz a escrita de TipoEscala anteceder E (app/escala/services/cadastro_tipo.py:456). Cai o assertFalse de escrita anterior em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191."
-  },
-  {
-    "nome": "c14_transferencia_fk_antiga",
-    "item": "2 — Transferência",
-    "arquivo": "app/colaboradores/views.py",
-    "trocas": [
-      {
-        "de": "                    if novo_posto.empresa_id != empresa_destino:\n                        _tx.set_rollback(True)\n                        continue",
-        "para": "                    if novo_posto.empresa_id != empresa_destino:\n                        novo_posto.empresa_id = empresa_destino"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_transferencia_rele_empresa_do_posto_de_destino_apos_espera"], [nao verificado]
-    "motivo": "Em app/colaboradores/views.py:1521, a FK anterior à espera volta ao Posto em memória e é gravada no colaborador. Cai o assertEqual do par (posto_b.pk, destino.pk) após refresh em app/ponto/tests/test_previsto_zerado_sem_guarda.py:511."
-  },
-  {
-    "nome": "c14_vinculo_veredito_antigo",
-    "item": "2 — Vínculo",
-    "arquivo": "app/colaboradores/services/vinculo.py",
-    "trocas": [
-      {
-        "de": "    v = julgar_vinculo(colaborador, {\n        'template_id': v['template'].pk,\n        'data_inicio': v['data_inicio'].isoformat(),\n        'data_ancora': v['data_ancora'].isoformat() if v['data_ancora'] else '',\n        'modo': v['modo'],\n        'confirm_txt': v.get('confirm_txt', ''),\n    }, None, hoje=_hoje)\n",
-        "para": ""
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_vinculo_rejulga_piso_quando_corte_muda_na_espera"], [nao verificado]
-    "motivo": "Retirado o novo julgamento de app/colaboradores/services/vinculo.py:212, o veredito anterior à espera é consumido. Falta o ValueError com minimo 21/09/2026 exigido pelo assertRaisesRegex em app/ponto/tests/test_previsto_zerado_sem_guarda.py:530."
-  },
-  {
-    "nome": "c14_wizard_frota_sem_filtro",
-    "item": "2 — Wizard/calendário",
-    "arquivo": "app/escala/services/cadastro_tipo.py",
-    "trocas": [
-      {
-        "de": "        vinculo_ids = list(ecs.filter(colaborador_id__in=donos).values_list('pk', flat=True))",
-        "para": "        vinculo_ids = list(ecs.values_list('pk', flat=True))"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_wizard_limita_propagacao_ao_conjunto_confirmado"], [nao verificado]
-    "motivo": "Em app/escala/services/cadastro_tipo.py:159, o entrante posterior à confirmação passa ao universo das duas propagações. A tentativa de alcançar sua Empresa depois de C provoca EntregaNaoTravada (app/ponto/services/fechamento.py:2401), antes da asserção sobre a célula preservada em app/ponto/tests/test_previsto_zerado_sem_guarda.py:758."
-  },
-  {
-    "nome": "c14_calendario_frota_sem_filtro",
-    "item": "2 — Wizard/calendário",
-    "arquivo": "app/escala/views.py",
-    "trocas": [
-      {
-        "de": "        for ec in ecs.filter(colaborador_id__in=donos).order_by('colaborador_id', 'pk'):\n            ec.colaborador = donos[ec.colaborador_id]",
-        "para": "        for ec in ecs.order_by('colaborador_id', 'pk'):\n            if ec.colaborador_id in donos:\n                ec.colaborador = donos[ec.colaborador_id]"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_calendario_limita_aplicacao_ao_conjunto_confirmado"], [nao verificado]
-    "motivo": "Em app/escala/views.py:645, o vínculo entrante alcança trocar_calendario_de_folga. A aquisição da Empresa ausente é recusada em app/ponto/services/fechamento.py:2401. O POST falha antes das asserções de vínculo alterado e assertIsNone do calendário do entrante em app/ponto/tests/test_previsto_zerado_sem_guarda.py:766 e app/ponto/tests/test_previsto_zerado_sem_guarda.py:769."
-  },
-  {
-    "nome": "c14_sonda_derivado",
-    "item": "3 — Sonda",
-    "arquivo": "app/ponto/services/fechamento.py",
-    "trocas": [
-      {
-        "de": "            if not somente_leitura:\n                colaborador = travar_colaboradores_do_evento([colaborador.pk])[colaborador.pk]\n            comps = competencias_do_fato(colaborador, quando, ate)",
-        "para": "            colaborador = travar_colaboradores_do_evento([colaborador.pk])[colaborador.pk]\n            comps = competencias_do_fato(colaborador, quando, ate)"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_frota_sonda_count_em_transacao_read_only"], [nao verificado]
-    "motivo": "Em app/ponto/services/fechamento.py:2110, a sonda volta a tentar a trava SQL de Empresa em READ ONLY (app/folha/export.py:612). A exceção é absorvida e retorna 0 em app/ponto/services/fechamento.py:2143. Cai assertEqual(contagens, [1]) em app/ponto/tests/test_previsto_zerado_sem_guarda.py:278."
-  },
-  {
-    "nome": "c14_tranca_antes_commit",
-    "item": "4 — Tranca",
-    "arquivo": "app/chamados/services/competencia_trancada.py",
-    "trocas": [
-      {
-        "de": "    transaction.on_commit(iniciar_processo)",
-        "para": "    iniciar_processo()"
-      }
-    ],
-    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_tranca_grande_dispara_processo_so_depois_do_commit"], [nao verificado]
-    "motivo": "Em app/chamados/services/competencia_trancada.py:334, Popen é executado ainda no primeiro atomic que seria revertido. Cai popen.assert_not_called() em app/ponto/tests/test_previsto_zerado_sem_guarda.py:1494."
-  },
-  {
-    "nome": "c14_duble_ordem",
-    "item": "5 — Teste sem banco", [nao verificado]
-    "arquivo": "app/ponto/tests/test_razao_sobra_c15n_sem_banco.py",
-    "trocas": [
-      {
-        "de": "            self.travar_empresa(self.colab.empresa_id)\n            self.travar_colab(self.colab.pk)",
-        "para": "            self.travar_colab(self.colab.pk)\n            self.travar_empresa(self.colab.empresa_id)"
-      }
-    ],
-    "teste": ["ponto.tests.test_razao_sobra_c15n_sem_banco.EventoDoMensalTest.test_template_invalida_as_competencias_tocadas_sem_recalcular_no_commit"], [nao verificado]
-    "motivo": "Falha confirmada em memória. A inversão no dublê em app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:85 derruba self.assertTrue(self.travada) em app/ponto/tests/test_razao_sobra_c15n_s
-
-[truncado em 20000 de 24958 caracteres]
-
-## 18/12 21:01 · sessao 8e30beb78ebc · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 1
-
-## 1. Fidelidade ao aval
-
-| Cláusula do aval (`x_2_aval.txt:1`) | Conferência |
-|---|---|
-| Criador limpa no mesmo ato, preservando as duas mais novas | Literal. |
-| Pouso remove todas as cópias da obra pousada | Literal. | [nao verificado]
-| Ref em `refs/rescaldo` antes da remoção | Preservada. |
-| `git worktree remove` sem `--force` | Literal. |
-| Sem script operacional novo | Preservada. |
-| Seis proibições de remoção | Todas presentes. |
-
-Todas constam de `.claude/skills/raias-e-pouso/SKILL.md:75`.
-
-A ressalva da linha 76 acrescenta uma distinção necessária para compatibilizar o descarte por inventário recusado, porém admite interpretação mais ampla que a regra existente. Ver B1 abaixo.
-
-O diff preserva `bin/retencao_disco.py` (`x_1_diff.patch:1-61`).
-
-## 2. Compatibilidade com regras vivas
-
-**B1 — BLOQUEIA — alcance da ressalva impreciso.**
-
-O conflito original está resolvido para a recusa do inventário final com ordem de descarte na `.recusa` (`.claude/skills/raias-e-pouso/SKILL.md:76`, `.claude/skills/codex-e-agentes/SKILL.md:44-46`).
-
-Entretanto, o mesmo inventário também pode recusar a cópia no pre-check e na revalidação, com rc 2 e sem emitir essa ordem de descarte (`bin/codex_pergunta.sh:193`, `:799-801`, `:1107-1114`).
-
-**Estado que falha:** uma cópia recusada no pre-check por estar suja, posteriormente regularizada, com ref, sem processo vivo e excedente ao limite de duas. Pela redação da linha 76, ela pode ficar excluída da limpeza indefinidamente, sem possuir comando na `.recusa`.
-
-A ressalva precisa delimitar o inventário final, rc 3, nos termos do CODEX item 1. O caso `LEASE_PERDIDA` continua protegido pela regra existente (`bin/codex_pergunta.sh:1205-1214`).
-
-Bloqueia por dúvida de alcance de regra obrigatória (`CLAUDE.md:164-167`).
-
-Demais compatibilidades:
-
-- O limite de duas cópias tem aval posterior ao corte de uma cópia por obra (`app/docs/CORTES.md:669`, `x_2_aval.txt:1`).
-- A remoção no pouso deve respeitar a sequência indivisível de merge, commit e deploy (`app/docs/LEIS.md:135`).
-- O ato único continua condicionado ao `!` (`app/docs/CORTES.md:768`).
-
-## 3. Mordida do selo
-
-Executei o próprio juiz Python em memória, sem criar arquivos (`bin/tests/test_copias_por_obra.sh:15-74`).
-
-| Cláusula | Apagada | Trocada |
-|---|---|---|
-| Título | Vermelho | Vermelho |
-| Limite e responsabilidade do criador | Vermelho | Vermelho |
-| Limpeza no pouso | Vermelho | Vermelho | [nao verificado]
-| Ref anterior à remoção | Vermelho | Vermelho |
-| Remoção sem força | Vermelho | Vermelho |
-| Sem script novo | Vermelho | Vermelho |
-| Cada uma das seis proibições | Vermelho | Vermelho |
-| Ressalva da cópia recusada | Vermelho | Vermelho |
-
-**B2 — BLOQUEIA — ainda existe estado errado que passa.**
-
-O juiz reconhece comentários HTML e cercas de crases ou tis, porém aceita texto dentro de um bloco HTML `<pre>` como regra vigente (`bin/tests/test_copias_por_obra.sh:21-60`).
-
-Estado reproduzido em memória, preservando integralmente as três linhas originais dentro do bloco:
-
-```markdown
-<pre>
-## Copias por obra (LIMPEZA-3-ORIGEM-1212-2010)
-[corpo literal da linha 75]
-[ressalva literal da linha 76]
-## Fim do exemplo
-</pre>
-
-## Regra vigente das copias
-Todas as copias da obra podem ser mantidas.
-```
-
-Resultado com o juiz real:
-
-- Estado errado: rc 0.
-- Oito mutações correspondentes aos MORDE: rc 3 em todas.
-- Nenhum hash original perdido.
-
-O recorte termina no primeiro `##` seguinte, inclusive dentro do bloco preformatado (`bin/tests/test_copias_por_obra.sh:66-74`). O preservador também aceita os hashes conservados (`bin/tests/test_claude_md_regras_preservadas.sh:122-129`).
-
-Bloqueia porque o selo da regra vigente é entrega obrigatória (`x_2_aval.txt:1`, `CLAUDE.md:164`).
-
-## 4. Referências
-
-**Conferem.** SHA-256 calculados segundo a convenção do leitor (`bin/tests/test_claude_md_regras_preservadas.sh:122-123`).
-
-| Linha da skill | SHA-256 abreviado | Linha do `.ref` |
-|---|---|---|
-| 74 | `bf0e4b9640b08064…` | 642 |
-| 75 | `dbd184a88fe83d2e…` | 774 |
-| 76 | `ea26bfeb043b5bbf…` | 823 |
-
-O diff acrescenta exatamente três hashes e retira zero (`x_1_diff.patch:17-47`). A conferência do composto inteiro encontrou zero linhas faltantes e zero excedentes em relação a `bin/tests/claude_md_linhas.ref`.
-
-**B3 anterior fechado.** O nome novo consta de `bin/tests/claude_md_regras.ref:122`.
-
-## 5. Quem lê
-
-| Leitor da skill | Local |
-|---|---|
-| Agentes pelo gatilho | `CLAUDE.md:76-81` |
-| Selo novo | `bin/tests/test_copias_por_obra.sh:9-74` |
-| Instrumento com efeito | `bin/tests/test_instrumento_so_com_efeito.sh:11-31` |
-| Preservação das regras | `bin/tests/test_claude_md_regras_preservadas.sh:93-96` |
-| Modelo de agente | `bin/tests/test_agente_no_modelo.sh:357-365`, `:433-440` |
-| Segredo | `bin/tests/test_segredo_fora_do_argv.sh:34-40` |
-| Suite | `bin/tests/test_suite_sh.sh:20-24` |
-| Teto de construtores | `bin/tests/test_teto_construtores_fonte_unica.sh:15` |
-
-O leitor dos `.ref` permanece em `bin/tests/test_claude_md_regras_preservadas.sh:125-150`, com escritor de linhas em `:138`. O selo novo entra na régua e na suite de host pelos mecanismos existentes (`bin/regua.sh:138-145`, `bin/suite_impacto_host.sh:18-48`).
-
-Nenhuma quebra dos leitores identificada nos trechos citados. Execução integral dos selos [nao verificado].
-
-## 6. Reconferência do laudo anterior
-
-| Item de x_4 | Resultado desta volta |
-|---|---|
-| B1 | Conflito original resolvido; alcance residual bloqueia. Skill:76 e `bin/codex_pergunta.sh:799-801`. |
-| B2 | Mutante anterior corrigido; novo estado errado passa. `bin/tests/test_copias_por_obra.sh:21-74`. |
-| B3 | Fechado. `bin/tests/claude_md_regras.ref:122`. |
-| F1 | Permanece em fila. |
-
-**F1 — FILA.** O BACKLOG determina opus construtor, enquanto a cláusula pétrea vigente entrega `.claude/` ao Codex para obras novas (`app/docs/BACKLOG.md:2967`, `CLAUDE.md:297-300`).
-
-**Estado que falha:** despacho de opus construtor com os quatro arquivos deste diff. A porta o recusa (`bin/disjuntor.py:4219-4223`). Permanece na fila por ser divergência externa à fatia textual (`CLAUDE.md:168-170`). Autoria efetiva [nao verificado].
-
-## Próximo passo
-
-Curar B1 e B2, reconferir e cumprir opus final com `APROVA-DIFF` antes do merge (`CLAUDE.md:301-305`).
-
-PROXIMO vigente, suite integral, efeito em produção, GB liberados e teto efetivo de cópias [nao verificado]. [nao verificado]
-
-_4553 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4555 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
