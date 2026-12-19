@@ -1384,6 +1384,16 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:11 colhido REGISTRO-LIMPO construtor_g1/r.rc (09:10 rc=0): gerar o BACKLOG passa a trocar so as tabelas tecnicas; RED, verde, copia do BACKLOG vivo, commit, verificador e volta encadeados para depois da medida do selo do censo
 - 09:11 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_j1/r.rc (09:10 rc=0): volta da juncao 8f10d6cbe verde, testes=20884; inteira aberta, depois leitura final do opus e pouso
 - 09:12 colhido MOTOR-LE-O-TURNO construtor_n1x/r.rc (09:11 rc=0): as duas curas na origem (turnos.py); commit, recorte com RED e 9 mutantes, volta, verificador e inteira encadeados para depois da medida do selo do censo
+- 09:14 colhido ABONO-LE-O-CATALOGO construtor_a5/r.rc (09:12 rc=0): so os dois cenarios de teste mudam, para um turno de 4 h; o diff foi lido e commitado na copia, 9b45e8bbc.
+- 09:14 DESPACHO ABONO-LE-O-CATALOGO: recorte_a5 (controle, RED e 11 mutantes) e volta_a5 -> pista | verif_a5 -> Codex verificador | inteira_a5 -> pista; os dois ultimos so abrem com os dois primeiros verdes. A volta da a4 saiu 71 porque o job foi cancelado na pista, nao por teste vermelho.
+- 09:15 SELOS-LENTOS-CENSO-300: a cadeia a5 da ABONO largou as 09:13 sem esperar a medida do selo do censo; a candidata ja estava medida (09:11), a base ficou com carga alheia e a diferenca entre as duas nao se cita sem repetir.
+- 09:16 colhido APP-MENSAGENS-MSG-0 construtor_c17/r.rc (09:16 rc=0): a cobranca do teste nasce do cartorio real e os chamados se comparam por identidade; so teste muda.
+- 09:16 DESPACHO APP-MENSAGENS-MSG-0: recorte_c17 e volta_c17 -> pista | verif_c17 -> Codex verificador | inteira_c17 -> pista; os dois ultimos so abrem com os dois primeiros verdes.
+- 09:19 colhido MOTOR-LE-O-TURNO recorte_n1x/r.rc (09:17 rc=1): controle com 2 de 82 vermelhos, os dois em testes novos (F1 na borda da competencia e V3 na troca de vinculo).
+- 09:19 colhido MOTOR-LE-O-TURNO volta_n1x/r.rc (09:16 rc=71): nao rodou; a cadeia criou app/staticfiles vazio na copia e a montagem recusou.
+- 09:19 colhido MOTOR-LE-O-TURNO verif_n1x/r.rc (09:17 rc=3): nao aberto, recorte vermelho.
+- 09:19 colhido MOTOR-LE-O-TURNO inteira_n1x/r.rc (09:17 rc=3): nao aberta, recorte vermelho.
+- 09:19 DESPACHO MOTOR-LE-O-TURNO: diag_n1x (dois testes, com impressao) -> pista | causa_n1x (produto, cenario ou gabarito) -> Codex leitura.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -14313,6 +14323,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 09:18:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f2bf427f84 (7376 car., na trilha privada)
 
 **19/12 08:50:34 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d471256291 (48 car., na trilha privada)
 

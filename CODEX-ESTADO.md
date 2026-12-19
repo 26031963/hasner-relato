@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:12** · publicado em **19/12/2026 09:12** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:15** · publicado em **19/12/2026 09:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:15 · sessao c68c8d600d94 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code certificar RED, GREEN, mutantes e suite | onde: app/ponto/tests/test_envio_justificativa_unico.py:386
+
+## 1. Cura aplicada [nao verificado]
+
+O cenário web com entrada agora emite a cobrança pelo cartório real e comprova, antes do POST:
+
+- Célula do DIA julgada e cobrança `batida_ausente` viva, vinculada pelo PK à célula. `app/ponto/tests/test_envio_justificativa_unico.py:397-404`.
+- Pergunta `orfao_14h` identificada por `PerguntaDisputa.do_fato`, vinculada à cobrança e ainda não materializada. `app/ponto/tests/test_envio_justificativa_unico.py:405-406`.
+- Disputa aberta, com chamado pai existente e vivo. `app/ponto/tests/test_envio_justificativa_unico.py:407-413`.
+- Eleição da cobrança pelo C8. `app/ponto/tests/test_envio_justificativa_unico.py:417`.
+
+## 2. Diferenças em relação a x_1
+
+- Confirmado o caminho de emissão pelo cartório, seguido pelo repasse real da cobrança à disputa. `app/ponto/services/cartorio.py:2159-2165,2226-2229`, `app/ponto/management/commands/detectar_ausencias.py:786-787,824-831`.
+- Acrescentadas as verificações explícitas do PK da célula, do estado vivo do pai e da eleição pelo C8. `app/ponto/tests/test_envio_justificativa_unico.py:404,412,417`.
+- Tornado obrigatório o argumento `esperados` no helper compartilhado. Cada R13 fornece explicitamente os PKs esperados. `app/ponto/tests/test_envio_justificativa_unico.py:368,426,464-471`.
+
+## 3. Preservação do contrato
+
+| Cenário | Identidades exigidas |
+|---|---|
+| Web com entrada e cobrança | Origem, cobrança e pai da disputa. `:395-423` |
+| App e web sem entrada, com cobrança | Origem e cobrança. `:415-423` |
+| R13 sem cobrança | Origem antes do envio, origem e envelope após o primeiro envio e após o complemento. `:453-473` |
+
+Referências da tabela em `app/ponto/tests/test_envio_justificativa_unico.py`.
+
+A comparação integral da origem encerrada e a conservação dos quatro estados terminais permanecem exigidas nos 24 subTests. `app/ponto/tests/test_envio_justificativa_unico.py:375-378,390-391,438-439`, `app/chamados/catalogo/motor.py:30-31`.
+
+## 4. RED-CERTO
+
+**Mutante do cenário:** retirar a chamada a `julgar_celula` no ramo com entrada. O RED esperado é a ausência da lavra ou da cobrança real exigida antes do POST. `app/ponto/tests/test_envio_justificativa_unico.py:397-403`.
+
+**Mutante de identidade:** introduzir um chamado adicional durante o envio. O PK excedente deve reprovar a comparação posterior. `app/ponto/tests/test_envio_justificativa_unico.py:384,421-426`.
+
+Pela leitura, nenhum dos quatro mutantes de produto da c15 perde cobertura.
+
+| Mutante | Verificação que deve reprová-lo |
+|---|---|
+| M1 — Remover a exigência de origem viva da recusa | Sucesso dos dois R13. `:369` |
+| M2 — Suprimir a recusa de origem viva divergente | Recusa e estado preservado no R8/E4. `:343-346` |
+| M3 — Sobrescrever a origem encerrada | PK original preservado. `:375` |
+| M4 — Suprimir o apontamento para J | Ponteiro da cobrança igual ao PK de J. `:376` |
+
+Referências em `app/ponto/tests/test_envio_justificativa_unico.py`. Morte dos mutantes e RED em execução [nao verificado].
+
+## 5. Entrega
+
+- Diff restrito ao arquivo autorizado, com 36 adições e 7 remoções. `app/ponto/tests/test_envio_justificativa_unico.py:368-474`.
+- AST válida, compilação em memória e `git diff --check` aprovados. Comparação estrutural confirmou a preservação das asserções preexistentes, com fortalecimento das comparações por identidade. `app/ponto/tests/test_envio_justificativa_unico.py:368-474`.
+- Django, RED, GREEN, suite, Ruff e ocorrência em produção [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=app/ponto/tests/test_envio_justificativa_unico.py, testemunha=cartório e `PerguntaDisputa.do_fato` (:397-405), RED=R13 web com entrada, quem-mais-le=0, juizes novos=0, padrao=escritor unico.
 
 ## 19/12 09:12 · sessao 0b20edccad17 · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -1637,202 +1693,4 @@ Usar `recalcular_fechamento_mes(somente_leitura=True)`, `insumos_do_calculador` 
 
 **perguntas de lei: 0** — no recorte deste aval. `CLAUDE.md:193-212`.
 
-## 19/12 08:57 · sessao 1c3d63949e09 · - · - · origem=Ronald (tmux)
-
-**Sonda estática para f14**. Captura a apuração real do fechamento em leitura, incluindo os créditos temporários que desaparecem em B1. B2 mede a sensibilidade da HE ao limite líquido pelos escritores reais, inclusive o Comercial. B3 compara minutos de HE100 noturna entre motor e oráculo, com o mesmo total de HE100 feriado. Execução [nao verificado].
-
-Referências:
-
-- Leitura sem lavratura e partição real: `app/ponto/services/fechamento.py:746,1222-1226,1383-1390,1453`.
-- Insumos do oráculo, capturados da própria chamada do fechamento: `app/ponto/services/fechamento.py:1514-1526`.
-- B1: `app/ponto/motor_calculo_v2.py:2183-2199,3107-3124`.
-- B2: `app/ponto/motor_calculo_v2.py:2057-2094,2153-2176,3722,3845`.
-- B3: `app/ponto/calculador/alimentacao.py:149-155,355-367,449-451`, `app/ponto/calculador/regras.py:938-955`.
-- Entrega é classificação pelo juiz existente, sem provar erro do exportado: `app/folha/export.py:668-699`.
-
-```python
-from collections import defaultdict
-import logging
-import sys
-from unittest.mock import patch
-
-from django.db import connection, transaction
-from django.utils import timezone
-from folha.export import competencia_entregue
-from ponto.services import fechamento as f
-from ponto.motor_calculo_v2 import MotorBase
-from ponto.calculador import regras
-from ponto.calculador.alimentacao import (
-    insumos_do_calculador, rubricas_por_dia,
-)
-
-orig_r = MotorBase._reapurar_he_das_parcelas
-orig_l = MotorBase._limite_com_suprimido
-orig_p = regras.particionar_ft
-EPS = 1e-7
-logging.disable(logging.CRITICAL)
-
-
-def soma(ps, campo):
-    return sum(getattr(p, campo) for p in ps)
-
-
-def he(ps):
-    return soma(ps, 'minutos_extra_50') + soma(ps, 'minutos_extra_100')
-
-
-with transaction.atomic():
-    with connection.cursor() as cur:
-        cur.execute(
-            'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'
-        )
-    agora = timezone.now()
-
-    for mes in (10, 11, 12):
-        b1, b2, b3 = {}, {}, {}
-        antes, depois = {}, {}
-        rastros1, rastros2, empresas = {}, {}, {}
-        contrafactual = False
-
-        def reapurar(m, pagos, creditos, dia):
-            r = orig_r(m, pagos, creditos, dia)
-            if pagos and creditos and m._feriado_dobra_no_dia(dia):
-                perdida = soma(creditos, 'minutos_extra_100_feriado')
-                deficit = soma(creditos, 'minutos_intrajornada_indenizada')
-                if perdida > EPS and deficit > EPS:
-                    rastros1[id(pagos[0])] = (pagos[0], perdida)
-            return r
-
-        def limite(m, valor, ps, quando):
-            if len(ps) == 1 and ps[0].saida is not None:
-                p = ps[0]
-                d = p.decisao_intervalo
-                if d and not d['conservar_main'] and not d.get('composicao_aberta'):
-                    dur = [
-                        x for x in d['pausas']
-                        if x['modo'] == 'duracao'
-                        and x['estado'] == 'B1'
-                        and x['desconto'] > EPS
-                    ]
-                    if (
-                        len(dur) == 1 and d['deficit'] == 0
-                        and valor is not None
-                        and valor > dur[0]['nominal']
-                        and m._previsto_do_dia(quando) == valor
-                        and m._intervalo_descontado_no_dia(quando) == 0
-                    ):
-                        data_lida = quando.date() if hasattr(quando, 'date') else quando
-                        rastros2[id(p)] = (p, data_lida)
-                        if contrafactual:
-                            valor -= dur[0]['nominal']
-            return orig_l(m, valor, ps, quando)
-
-        def particao(c, resultado, contexto, cache, **vigencia):
-            ft = orig_p(c, resultado, contexto, cache, **vigencia)
-            loc = sys._getframe(1).f_locals
-            empresas[c.pk] = c.empresa_id
-            grupos = defaultdict(list)
-            for p in resultado.periodos:
-                grupos[resultado.dia_da_jornada[id(p)]].append(p)
-
-            for dia, ps in grupos.items():
-                chave = (c.pk, dia)
-                if any(
-                    id(p) in rastros2 and rastros2[id(p)][1] == dia
-                    for p in ps
-                ):
-                    (depois if contrafactual else antes)[chave] = he(ps)
-                if not contrafactual:
-                    perdido = sum(
-                        rastros1[id(p)][1] for p in ps
-                        if id(p) in rastros1
-                    )
-                    if perdido > EPS:
-                        b1[chave] = perdido
-
-            if contrafactual:
-                return ft
-
-            ins = insumos_do_calculador(
-                c, resultado, loc['_data_ini'], loc['_data_fim'],
-                celulas=loc['_cels_lote'],
-            )
-            rub = rubricas_por_dia(
-                c, resultado, loc['_data_ini'], loc['_data_fim'],
-                insumos=ins, celulas=loc['_cels_lote'],
-                certa_cache=cache, tipo_escala=loc['tipo_escala'],
-                escala_colaborador=loc['esc'], feriados=loc['feriados'],
-                particao_ft=ft if loc['feriado_classificado'] else None,
-                feriado_classificado=loc['feriado_classificado'],
-                batidas_locais=[
-                    timezone.localtime(b.timestamp) for b in loc['batidas']
-                ],
-                dias_com_ausencia_inteira=loc['_dias_aus_inteira'],
-            )
-            rn = 'horas_extras_100_noturna'
-            rf = 'horas_extras_100_feriado'
-            for dia, ps in grupos.items():
-                ds = [
-                    p.decisao_intervalo for p in ps if p.decisao_intervalo
-                ]
-                if any(p.turno_aberto for p in ps) or not any(
-                    not d['conservar_main'] and d['deficit'] > EPS
-                    and d['regua_noturna'][0] is False
-                    for d in ds
-                ):
-                    continue
-                r = rub.get(dia)
-                if (
-                    r is None or rn not in r.valores or rf not in r.valores
-                    or rn in r.nao_decide or rf in r.nao_decide
-                ):
-                    continue
-                fer = soma(ps, 'minutos_extra_100_feriado')
-                delta = soma(ps, 'minutos_extra_100_noturna') - 60 * r.valores[rn]
-                if fer > EPS and abs(fer - 60 * r.valores[rf]) < EPS and delta > EPS:
-                    b3[c.pk, dia] = delta
-            return ft
-
-        with (
-            patch.object(MotorBase, '_reapurar_he_das_parcelas', reapurar),
-            patch.object(MotorBase, '_limite_com_suprimido', limite),
-            patch.object(regras, 'particionar_ft', particao),
-        ):
-            f.recalcular_fechamento_mes(
-                mes, 2026, somente_leitura=True,
-                lavrar_dias_pagos=False, propagar_falha=True, agora=agora,
-            )
-            contrafactual = True
-            rastros2.clear()
-            f.recalcular_fechamento_mes(
-                mes, 2026, colaborador_ids=sorted({cid for cid, _ in antes}),
-                somente_leitura=True, lavrar_dias_pagos=False,
-                propagar_falha=True, agora=agora,
-            )
-
-        for chave in antes.keys() & depois.keys():
-            delta = depois[chave] - antes[chave]
-            if delta > EPS:
-                b2[chave] = delta
-
-        entregues = {
-            eid for eid in set(empresas.values())
-            if competencia_entregue(eid, mes, 2026)
-        }
-        for rotulo, medidas in [('B1', b1), ('B2', b2), ('B3', b3)]:
-            ids = sorted({cid for cid, _ in medidas})
-            exp = [k for k in medidas if empresas[k[0]] in entregues]
-            print(
-                mes, rotulo, 'colabs', len(ids), 'dias', len(medidas),
-                'min', round(sum(medidas.values()), 3), 'ids', ids,
-                'entregues_colabs', len({cid for cid, _ in exp}),
-                'entregues_dias', len(exp),
-            )
-        sem_contra = antes.keys() - depois.keys()
-        print(mes, 'B2_sem_contra', len(sem_contra),
-              'ids', sorted({cid for cid, _ in sem_contra}))
-```
-
-B1 mede o caso específico de déficit creditado com HE feriado residual perdida. B2 troca somente o insumo do limite e deixa o escritor original calcular a HE. Sua atribuição exige a coincidência do dia efetivamente lido com o dia julgado. B3 usa horas do oráculo multiplicadas por 60 e minutos de relógio dos campos de HE do motor. O contrafactual é uma medida parcial da f14, e o DIFF integral contra a main segue [nao verificado].
-
-_4913 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4914 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
