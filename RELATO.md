@@ -1278,6 +1278,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 07:21 colhido ABONO-LE-O-CATALOGO recorte_a2/r.rc (07:19 rc=1): controle com 4 vermelhos de 151: 3 testes novos cadastram tipo sem faixa (recusado desde a LASTRO) e 1 selo da versao exige o helper no argumento regra=. A volta segue ate o fim para dar a lista inteira antes da a3.
 - 07:22 colhido MOTOR-LE-O-TURNO sonda_controle_n1r/r.rc (07:19 rc=0): a sonda enxerga os fechos (4, 11 e 3 pares nas comps 10, 11 e 12) e as trocas de vinculo (38, 70 e 36 colabs), e nenhum fecho atravessa troca: a reducao nao tira nenhum caso real. Construtor n1s lancado sobre a main atual.
 - 07:29 colhido APP-MENSAGENS-MSG-0 construtor_c13/r.rc (07:28 rc=0): so quatro arquivos de teste, 114 assercoes antigas intactas, 56 novas, ruff limpo; commit 9814b1a79. Recorte com 3 mutantes e volta no ar; verdes abrem verificador e inteira.
+- 07:32 colhido APP-MENSAGENS-MSG-0 recorte_c13/r.rc (07:31 rc=0): controle verde (38) e os 3 mutantes mortos.
+- 07:32 colhido ABONO-LE-O-CATALOGO volta_a2/r.rc (07:31 rc=1): 20858 testes, 6 vermelhos: 3 de fixture sem faixa, 1 do selo o219 (cura no produto), 2 testes antigos sem o insumo novo. DESPACHO ABONO-LE-O-CATALOGO a3: cura dos seis -> Codex construtor.
+- 07:32 superado ABONO-LE-O-CATALOGO verif_a2/r.rc (07:31 rc=3): nao abriu, volta vermelha.
+- 07:32 superado ABONO-LE-O-CATALOGO inteira_a2/r.rc (07:31 rc=3): nao abriu, volta vermelha.
+- 07:33 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f13b/r.rc (07:32 rc=0): so o auxiliar do teste recebe o motor por parametro, ruff limpo, nenhuma conta mudou. Recorte e volta no ar; verdes abrem verificador e inteira.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
