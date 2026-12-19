@@ -1,7 +1,290 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 03:29** · publicado em **19/12/2026 03:30** (UTC-3)
+> Ultima resposta processada: **19/12/2026 03:41** · publicado em **19/12/2026 03:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 03:41 · sessao 9d61609dbdf8 · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: selar a concordancia entre segmentos e decidir o caso sem peça sobrevivente | onde: app/ponto/turnos.py:1543-1558
+
+## 1. O col129 de 25/10 é exigência do aval?
+
+**Sim.** O corte HJ026 identifica col129 e col155, inclui 25/10 entre os domingos medidos e determina que a entrada antecipada pertence à mesma jornada. O corte seguinte determina:
+
+> antecipacao e prorrogacao sao a mesma jornada; o teto previsto+4h deixa de cortar o par e vira aviso
+
+`app/docs/CORTES.md:707,710`.
+
+O aval x_3 também explicita que os onze pares são o PRONTO da obra. O x_4 decide especificamente o tratamento do col879. `x_3_aval_1320.txt:2`, `x_4_aval_2320.txt:1` (anexos fornecidos).
+
+A medida identifica o col129 em 25/10, com entrada 17:30, saída 06:30, vão de 780 minutos e teto de 732. Ela registra o par separado. A identidade e a vigência dos dois vínculos reais estão [nao verificado]. `x_5_medida_19_pares.txt:11-16` (anexo fornecido).
+
+A troca entre vínculos do mesmo template está explicitamente construída na fixture, tanto para col129 quanto para o misto. O teste exige o turno fechado e o C9 `fechado_com_aviso`. `app/ponto/tests/test_teto_vira_aviso.py:500-513,544-568,801-807`.
+
+## 2. O julgamento anterior ao filtro
+
+Considere `e` e `s` as PKs de E em D às 17:30 e S em D+1 às 06:30. A termina em D e B começa em D+1. Ambas as cargas recebem as duas marcas, pelo pad existente. `app/ponto/turnos.py:1988-2004`.
+
+### Mesmo template, marcos 21:30–05:42
+
+| Segmento | Peça antes do filtro | Dia julgado | PKs |
+|---|---|---|---|
+| A | Aberto | D | `e` |
+| A | Órfã | D+1 | `s` |
+| B | Aberto | D | `e` |
+| B | Órfã | D+1 | `s` |
+
+O vão excede 732 minutos. Os dois julgamentos podem produzir o pendente de fecho com aviso em D. Durante o laço, o aberto ocupa D, razão pela qual a órfã recebe D+1. A guarda da n1o impede materializar o pendente em ambos. O filtro conserva o aberto de A e a órfã de B. `app/ponto/turnos.py:73-89,1293-1300,1444-1485,1531-1558,2008-2013`.
+
+### Template diferente
+
+**Há uma inconsistência no R4 referido.** O R4 escrito em x_1, assim como o R4 da n1o, utiliza o mesmo template. A fixture admite um segundo template diferente, mas o R4 não fornece esse argumento. Portanto, o seu gabarito de separação conflita diretamente com o contrato do col129. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:253-290,366-373`.
+
+Horários diferentes também podem produzir julgamentos concordantes. Por exemplo, A livre 21:30–05:42 e B 20:00–07:00, com pausa 00:30–01:30 e DNA dos dois dias conforme os respectivos vínculos. Com somente E e S, os dois segmentos produzem as mesmas peças da tabela anterior. O teto do fecho consulta o DNA do dia D em ambos. Dedução por leitura, execução [nao verificado]. `app/ponto/turnos.py:1217-1256,1444-1485,2001-2005`.
+
+Há também dissenso efetivo possível. Considere A livre 21:30–05:42, B 21:00–09:00 com pausa 06:00–07:00, D+1 sem marcos no DNA e nenhuma ata. A usa os seus marcos para julgar S. B encontra a pausa da sua escala e absorve S.
+
+| Segmento | Peça antes do filtro | Dia julgado | PKs |
+|---|---|---|---|
+| A | Aberto | D | `e` |
+| A | Órfã | D+1 | `s` |
+| B | Aberto com S interna | D | `e,s` |
+
+B não fecha pela O95, pois o vão ultrapassa os 732 minutos da jornada D. O filtro da n1o conserva somente `e`. Este contraexemplo é deduzido por leitura, reprodução ORM [nao verificado]. `app/escala/utils.py:85-110`, `app/ponto/turnos.py:1223-1246,1373-1393,1160-1175,2008-2013`.
+
+## 3. Regra mínima
+
+**Concordância dos julgamentos dos segmentos proprietários das duas peças, seguida de uma única materialização.**
+
+A unidade de concordância deve ser o pendente já certificado após O68b e O95, incluindo:
+
+- Identidade das duas pontas e PKs ordenadas de cada peça.
+- Dias julgados do aberto, da órfã e do fecho.
+- Fatos efetivos do aviso, incluindo marcos de borda, teto e vão.
+
+Esses fatos já existem no pareador quando ele chega à guarda de segmento. `app/ponto/turnos.py:1471-1477,1527-1558`.
+
+Para o fecho entre vínculos:
+
+1. O dia do fecho coincide com o dia do aberto, e o dia julgado da órfã é o seguinte.
+2. O segmento dono do aberto e o segmento dono da órfã apresentam o mesmo pendente certificado.
+3. As duas peças proprietárias sobrevivem ao filtro, com todas as suas PKs presentes exatamente uma vez no agregado.
+4. A composição substitui essas duas peças pelo fecho previamente julgado.
+
+Proposta deduzida de `app/ponto/turnos.py:1531-1558,1973-2013`.
+
+A conservação decorre da própria substituição. Antes, o agregado contém as PKs das duas peças. Depois, contém a concatenação das mesmas PKs, uma única vez. Nenhum outro turno participa da operação. `app/ponto/turnos.py:1534-1554`.
+
+### Comparação das alternativas
+
+| Alternativa | Resultado |
+|---|---|
+| Conferir a concordância após todos os pareamentos | Permite verificar as peças efetivamente sobreviventes e a multiplicidade global das PKs. Conserva a decisão do pareador. `app/ponto/turnos.py:1531-1558,2008-2013` |
+| Comparar templates ou marcos antecipadamente | A igualdade dos marcos é insuficiente. A carga, os papéis da ata, o modo de absorção e as batidas posteriores podem mudar o julgamento. Templates diferentes também podem produzir o mesmo resultado pelo DNA compartilhado. `app/ponto/turnos.py:1210-1256,449-477,1362-1393` |
+| Conferir somente o dia do fecho | Permite conservar o fecho em A e a órfã em B quando B discorda. `app/ponto/turnos.py:1543-1554,2008-2013` |
+
+A composição consulta os dias e pendentes produzidos pelo próprio juiz. Cada segmento continua executando uma chamada a `parear_turnos`. O69/O142 continua escolhendo o proprietário dos dias e `_data_do_turno` continua atribuindo os dias às peças. `app/escala/alimentacao.py:240-298`, `app/ponto/turnos.py:255-332,1973-2013`.
+
+### A lei responde?
+
+A obrigação de fechar o col129 está respondida pelos cortes. A escolha em caso de dissenso efetivo entre segmentos tem uma lacuna.
+
+| Lei candidata | O que resolve |
+|---|---|
+| L-085 | Jornada pertence ao dia em que começou, uma vez identificada a jornada. `app/docs/LEIS.md:119` |
+| L-020, L-021 e O142 | Autoridade do DNA, vigência e proprietário do dia. Falta a precedência quando os segmentos atribuem papéis diferentes à mesma PK. `app/docs/LEIS.md:71-72`, `app/escala/alimentacao.py:281-298` |
+| L-087 e L-061 | Papel julgado pela ata e consumo do julgamento existente. `app/docs/LEIS.md:97,121` |
+| L-088 | Conservação do furo em aberto. `app/docs/LEIS.md:122` |
+| L-081 | Cura mais restritiva entre candidatas de bug provado. `app/docs/LEIS.md:110` |
+| L-099 | Coerência, determinismo, idempotência e destino do dado defeituoso. `app/docs/LEIS.md:124` |
+| TETO-VIRA-AVISO | Fecha a classe autorizada, com aviso e controle de dinheiro. `app/docs/CORTES.md:710` |
+
+**Lei que falta:** quando os segmentos discordam e nenhuma peça proprietária conserva determinada PK, pode a composição conservar a órfã já julgada pelo outro segmento, apesar do julgamento divergente do proprietário daquele dia?
+
+A segunda tabela da seção 2 demonstra a necessidade dessa decisão. Nenhuma composição limitada à substituição de peças sobreviventes consegue recuperar essa S. A resposta universal de conservação de PKs depende dessa lei. `CLAUDE.md:193-203`, `app/docs/LEIS.md:138,140`, `app/ponto/turnos.py:2008-2013`.
+
+## 4. Adversariais
+
+Gabaritos propostos por leitura. Execução ORM [nao verificado].
+
+| Caso | Resposta esperada |
+|---|---|
+| Três vínculos consecutivos A, B, C | A e B podem concordar sobre `e,s`. O eventual julgamento de C fora dos seus dias é descartado normalmente. Se C conservar uma reivindicação de qualquer dessas PKs, a guarda de multiplicidade impede a união. `app/ponto/turnos.py:1973-2013` |
+| D+1 sem dono entre A e B | O segmento `None` conserva seus turnos. A composição exige os dois proprietários reais e dias adjacentes. `app/ponto/turnos.py:1967-1982` |
+| S em D+2 | A não recebe S. Falta o pendente certificado de A. R1 permanece separado. `app/ponto/turnos.py:1991-1994`, `app/ponto/tests/test_o142_turno_invariante_na_janela.py:332-345` |
+| Pausa declarada somente em B | Deve-se conferir o julgamento resultante. Quando B absorve S e a peça proprietária desaparece, incide a lacuna da seção 3. `app/ponto/turnos.py:1223-1237,1362-1393,2008-2013` |
+| Duas órfãs, 06:30 e 07:00 de D+1 | Com marcos 21:30–05:42, a concordância sobre E e S1 fecha somente essas pontas. S2 permanece órfã, com PK própria. `app/ponto/turnos.py:449-477,1475-1485,1514-1558` |
+| Aberto em D e fecho proposto em D+1 | Continua separado, mesmo que ambas as peças sobrevivam. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:375-382` |
+| Foto de um dia contra consulta ampla | A composição ocorre no histórico antes do recorte de apresentação. Comparar todos os dias afetados, inclusive D+1 quando fica vazio. `app/ponto/turnos.py:3244-3248,3284-3297` |
+
+A comparação deve incluir `assertCountEqual` das PKs e C9 na janela que contém as duas pontas. A `_foto` atual compara somente dia e horários. A `_consulta_virada` deve passar também pelos dias esvaziados pelo fecho. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:155-159,301-330`.
+
+A invariância com células fornecidas diferentes ou instante `ate` diferente está [nao verificado]. `app/ponto/turnos.py:3217-3230,3269-3273`.
+
+## 5. Diff de produção proposto
+
+O menor diff que considero defensável para a **concordância comprovada** conserva a guarda local da n1o, expõe os pendentes certificados que ela recusou e permite a composição exclusivamente sobre peças proprietárias existentes. A cura integral do dissenso sem peça continua dependendo da decisão acima.
+
+Hunks propostos, aplicação e execução [nao verificado]. Origem em `app/ponto/turnos.py:46-50,1531-1559,1988-2013`.
+
+```diff
+@@ class _TurnosComAta(list):
+-    def __init__(self, turnos, recusadas, batidas):
++    def __init__(self, turnos, recusadas, batidas, fechos_adiados=()):
+         super().__init__(turnos)
+         self.atas_recusadas = recusadas
+         self.batidas = batidas
++        self.fechos_adiados = fechos_adiados
+
+@@ antes de parear_turnos
++def _materializar_fecho_com_aviso(aberto, orfa, dia, marcos, teto_s, vao_s):
++    _declara_excesso_do_teto(
++        aberto.entrada, orfa.saida, marcos, teto_s, vao_s,
++        PAR_FECHADO_COM_AVISO)
++    return aberto._replace(
++        data_turno=dia, saida=orfa.saida, aberto=False,
++        batidas=aberto.batidas + orfa.batidas,
++        cross_meianoite=data_local(orfa.saida.timestamp) != dia)
+
+@@ parear_turnos, depois de O68b e O95
++    adiados = []
+     for entrada, saida, dia, marcos, teto_s, vao_s, separado in pendentes:
+         ...
+             if (aberto.aberto and aberto.entrada is not None and aberto.saida is None
+                     and _identidade_batida(aberto.entrada) == chave_e
+                     and orfa.entrada is None and orfa.saida is not None
+-                    and _identidade_batida(orfa.saida) == chave_s
+-                    and (segmento is None or all(
+-                        segmento[0] <= d <= segmento[1]
+-                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
+-                turnos[i] = aberto._replace(...)
+-                del turnos[j]
+-                _declara_excesso_do_teto(...)
+-                continue
++                    and _identidade_batida(orfa.saida) == chave_s):
++                if segmento is None or all(
++                        segmento[0] <= d <= segmento[1]
++                        for d in (aberto.data_turno, orfa.data_turno, dia)):
++                    turnos[i] = _materializar_fecho_com_aviso(
++                        aberto, orfa, dia, marcos, teto_s, vao_s)
++                    del turnos[j]
++                    continue
++                adiados.append((aberto, orfa, dia, marcos, teto_s, vao_s))
+         if separado is not None:
+             ...
+-    return _TurnosComAta(turnos, recusadas, batidas)
++    return _TurnosComAta(turnos, recusadas, batidas, adiados)
+
+@@ antes de _turnos_do_colab_puro
++def _compor_fechos_adiados(turnos, adiados):
++    if not adiados:
++        return turnos
++
++    usos = {}
++    for i, turno in enumerate(turnos):
++        for b in turno.batidas:
++            usos.setdefault(b.pk, []).append(i)
++
++    votos = {}
++    for aberto, orfa, dia, marcos, teto_s, vao_s in adiados:
++        if (dia != aberto.data_turno or
++                orfa.data_turno != dia + datetime.timedelta(days=1)):
++            continue
++        pe = tuple(b.pk for b in aberto.batidas)
++        ps = tuple(b.pk for b in orfa.batidas)
++        e, s = aberto.entrada.pk, orfa.saida.pk
++        if (e not in pe or s not in ps or None in pe + ps or
++                any(len(usos.get(pk, ())) != 1 for pk in pe + ps)):
++            continue
++        i, j = usos[e][0], usos[s][0]
++        if (i == j or any(usos[pk] != [i] for pk in pe)
++                or any(usos[pk] != [j] for pk in ps)):
++            continue
++
++        chave = (i, j, dia, pe, ps, tuple(marcos[:2]), teto_s, vao_s)
++        if turnos[i] is aberto:
++            votos.setdefault(chave, {})['aberto'] = marcos
++        if turnos[j] is orfa:
++            votos.setdefault(chave, {})['orfa'] = marcos
++
++    retirados = set()
++    for (i, j, dia, pe, ps, bordas, teto_s, vao_s), lados in votos.items():
++        if len(lados) != 2:
++            continue
++        orfa = turnos[j]
++        saida = _copy.copy(orfa.saida)
++        saida.__dict__.pop('_excesso_do_teto', None)
++        orfa = orfa._replace(
++            saida=saida,
++            batidas=tuple(saida if b.pk == saida.pk else b
++                          for b in orfa.batidas))
++        turnos[i] = _materializar_fecho_com_aviso(
++            turnos[i], orfa, dia, lados['aberto'], teto_s, vao_s)
++        retirados.add(j)
++    return [t for j, t in enumerate(turnos) if j not in retirados]
+
+@@ _turnos_do_colab_puro
+     out = []
++    adiados = []
+     for seg_ini, seg_fim, _dono_id, esc in segmentos:
+         ...
+-        out.extend(t for t in parear_turnos(seg_bs, ...)
+-                   if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
++        julgados = parear_turnos(
++            seg_bs, papel_por_minuto=_papel, marcos_intervalo=mi,
++            marcos_borda=mb, marcos_por_dia=_mpd_seg,
++            ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
++        out.extend(t for t in julgados
++                   if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
++        if esc is not None:
++            adiados.extend(julgados.fechos_adiados)
++    out = _compor_fechos_adiados(out, adiados)
+     out.sort(key=lambda t: t.data_turno)
+```
+
+A cópia da saída aceita é necessária porque o escritor do C9 conserva o primeiro carimbo. A composição precisa declarar o fecho na saída resultante, e o leitor existente reconhecerá as duas pontas pela PK. `app/ponto/turnos.py:176-221`.
+
+A exclusividade entre acordos decorre do pendente consumir a entrada corrente e zerar `cur` no laço. Com PK única na carga histórica, o segmento proprietário apresenta uma única proposta para aquela entrada. `app/ponto/turnos.py:1471-1485,3217-3230`. Certificação de interações entre múltiplos pendentes [nao verificado].
+
+### R1 a R6 de x_1
+
+| RED | Resposta |
+|---|---|
+| R1, S em D+2 | Permanece separado. `test_o142_turno_invariante_na_janela.py:332-345` |
+| R2, pausa em B e folga D+2 | Permanece separado, sem C9. `test_o142_turno_invariante_na_janela.py:347-355` |
+| R3, S posterior | Permanece separado. A perda herdada de S1 continua explicitada no teste. `test_o142_turno_invariante_na_janela.py:357-364` | [nao verificado]
+| **R4 literal, mesmo template** | **Muda para fechado em D, 780/732, cada PK uma vez.** `test_o142_turno_invariante_na_janela.py:366-373`, `test_teto_vira_aviso.py:544-568` |
+| R4 adversarial, dia do fecho diferente do aberto | Permanece separado. `test_o142_turno_invariante_na_janela.py:375-382` |
+| R5, tudo em A | Permanece fechado com aviso. `test_o142_turno_invariante_na_janela.py:384-392` |
+| R6, D2 | Preserva o fecho de 1.380 minutos em S1 e o saldo declarado de S2. `test_o142_turno_invariante_na_janela.py:428-443` |
+
+Os resultados da tabela são os gabaritos da proposta, execução [nao verificado].
+
+### REDs adicionais e mutantes
+
+| RED | Mutante que deve matar |
+|---|---|
+| Col129 25/10 e misto C9. Fechado em D, PKs únicas. `test_teto_vira_aviso.py:557-568,801-807` | Manter apenas a guarda n1o |
+| Templates diferentes, julgamentos iguais | Exigir igualdade de template. `app/ponto/turnos.py:1223-1256` |
+| Dissenso com aberto e órfã proprietários sobreviventes | Aceitar somente o pendente de A. `app/ponto/turnos.py:1531-1558` |
+| R1 e R3 | Reintroduzir segunda passada ou aceitar pendente de B sozinho. `test_o142_turno_invariante_na_janela.py:332-364` |
+| R4 adversarial | Retirar igualdade entre dia do aberto e dia do fecho. `test_o142_turno_invariante_na_janela.py:375-382` |
+| Três segmentos com reivindicação concorrente | Retirar conferência global de multiplicidade. `app/ponto/turnos.py:2008-2013` |
+| Dia sem dono | Permitir composição com segmento `None`. `app/ponto/turnos.py:1967-1982` |
+| Duas órfãs | Escolher S por ordem ou proximidade, em vez da identidade certificada. `app/ponto/turnos.py:1534-1546` |
+| C9 fechado e consulta estreita/ampla | Reutilizar o carimbo separado ou executar composição depois do recorte. `app/ponto/turnos.py:176-221,3284-3297` |
+
+Morte dos mutantes [nao verificado].
+
+**Portão:** os dois vermelhos fornecidos são compatíveis com a guarda n1o, conforme mostram as asserções das linhas 557 e 801 de `app/ponto/tests/test_teto_vira_aviso.py`. A cura proposta precisa dos REDs ORM e de medida de impacto por competência. `CLAUDE.md:162-174`, `app/docs/CORTES.md:706,710`.
+
+`LEI-AKITA: origem=app/ponto/turnos.py:1531-1558,2008-2013, testemunha=pendentes e peças proprietárias, RED=R4+concordância+dissenso, quem-mais-le=pares_separados_pelo_teto e projeção histórica, juizes novos=0 para a concordância, padrao=juiz unico`
+
+`CLAUDE.md:58-66`, `app/docs/GLOSSARIO.md:12`.
+
+**1 pergunta de lei restante.** O destino de uma PK quando o dissenso elimina a sua peça proprietária. `CLAUDE.md:193-203`.
+
+Leitura concluída. Diff apresentado em texto, sem aplicação. Suíte, mutantes e medida financeira [nao verificado]. [nao verificado]
 
 ## 19/12 03:29 · sessao 579714009f0c · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -2172,31 +2455,4 @@ Nenhum arquivo criado, alterado ou apagado.
 
 Command genérico de lançamento de abono, escrita operacional externa à cópia e atribuição histórica exata por porta permanecem [nao verificado]. A auditoria registra o objeto e a transição, porém seu modelo não possui campo de rota. `app/core/models.py:285`, `app/ponto/services/ausencia.py:719`, `app/ponto/services/ausencia.py:1167`
 
-## 19/12 02:49 · sessao 6a7f44c3e19c · - · - · origem=Ronald (tmux)
-
-**Obras e cruzamentos**
-
-| Obra | Cruzamento comprovado |
-|---|---|
-| DIA-DA-BATIDA-JUIZ-UNICO | Reaberta para zerar 48 sítios de dívida. `api/views.py` consta na catraca pelo `api_bater_ponto`. Os sítios de `turnos.py` estão classificados P/E. `app/docs/BACKLOG.md:1925`, `app/ponto/tests/test_contract_no_batida_date.py:151-159`, `:389-405`, `:445` |
-| APP-MENSAGENS-MSG-0 | Compartilha `api/views.py` e `ponto/views.py`, embora trabalhe nas portas de justificativa. Há instrução explícita de espera por arquivo comum. `app/docs/BACKLOG.md:2693`, `app/docs/RELATO.md:10399` |
-| BO-ROTULO-TERCEIRO-VOCABULARIO | Fatia anterior tocou `templates/ponto/partials/painel_justificativa.html` e pousou. Fatia atual trata resumo/detalhe/lista e aponta `folha/retrato_folha.py`. Arquivo compartilhado obrigatório com esta fatia [nao verificado]. `app/docs/RELATO.md:9725`, `:9807`, `:10442`, `:10484` |
-| INTERVALO-PRE-ASSINALADO-CONTRATO | Refatoração no juiz `periodos_do_dia`, compartilhando `turnos.py` com MOTOR. `app/docs/BACKLOG.md:2903`, `app/docs/PROMPTS.md:4013`, `app/docs/RELATO.md:10338` |
-| MOTOR-LE-O-TURNO | `turnos.py`, particularmente a atribuição da jornada que cruza meia-noite. `app/docs/BACKLOG.md:2538`, `app/docs/RELATO.md:10338` |
-| COMPETENCIA-PAGA-UM-JUIZ | Já registra alteração de `ausencia.py` e selo zero SQL na competência 09. Sua fila inclui aviso ao DP com dois números para ausência criada/aprovada em competência entregue. `app/docs/RELATO.md:2638`, `:2642`, `app/docs/BACKLOG.md:2531` |
-
-**Fila x_3**
-
-- Entram 1–4, com reuso/custo da leitura comum, duração de travas, entrega real do aviso no lote e teste do fim indeterminado. Anexo x_3:2907. [nao verificado]
-- O item 5 pede o recorte temporal explícito do mesmo juiz. O vigia atualmente mede segunda a domingo da semana anterior. Mudança da janela semanal requer medida e justificativa própria. `app/ponto/services/vigia_ausencia.py:54-75`, `CLAUDE.md:233-238`.
-- Ficam no esmeril 6–8. A falha de uma ausência interrompe o contador `vigia_ausencia.py:61-63`, a revisão geral captura falhas por família `app/api/views_mensageria.py:2235-2240`. Comparação semanal exclusivamente por números `app/pautas/semanal.py:245-253`. APIs perdem `ocorrencias` em `app/api/views_mensageria.py:1441-1443`, `:2245-2246`. Rótulos obsoletos em `:1424`, `:1445`, `mensageria/nucleo/ferramentas.py:916-917`, `:1680`, `:1685`, `mensageria/nucleo/core_client.py:207`. Cron atual documentado em `app/config/crons.py:789`.
-- Item 9: quatro leitores indiretos encontrados em `mensageria/nucleo/core_client.py:206-208`, `:287-289`, `mensageria/nucleo/ferramentas.py:929-937`, `:1675-1692`. Correspondência literal com os quatro omitidos do laudo [nao verificado].
-- Item 10: usar referência ao aval raspado em `app/docs/PROMPTS.md:3418`, sem reproduzir o literal pessoal.
-
-**Leis:** L-001 origem, L-002 testemunha lê, L-004 escopo, L-007 escritor único, L-025 universo, L-085 jornada pertence ao início, L-099 dados para lista do admin, L-110 casos pela regra, L-113 ausência de trava financeira (`app/docs/LEIS.md:59`, `:60`, `:62`, `:65`, `:76`, `:119`, `:124`, `:138`, `:160`). B-B21 determina abono apenas do previsto descoberto (`app/docs/PROMPTS.md:1370`). O aval do aviso informativo consta em `:3418`, `:3927`.
-
-**Zero perguntas de lei.** A falha técnica da consulta é tratada no mesmo atomic da fatia 1, decisão documentada em `app/docs/RELATO.md:6032`, `:6037` e selada em `app/ponto/tests/test_veredito_view.py:164`, `:194`, `app/core/tests/test_haiku_cirurgico.py:176`. A existência de marcas nunca recusa a operação.
-
-O critério abaixo de dez colaboradores e sem dinheiro errado exportado está em `CLAUDE.md:233-238`. A classificação mão única está em `:159-174`. Template base, service worker ou `static/js/` exigem smoke de clique nas duas cascas pela L-072, `app/docs/LEIS.md:101`. Nenhum desses arquivos é necessário pelo desenho com os retornos já existentes.
-
-_4772 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4773 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
