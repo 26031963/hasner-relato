@@ -1,7 +1,165 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 10:00** · publicado em **19/12/2026 09:59** (UTC-3)
+> Ultima resposta processada: **19/12/2026 10:11** · publicado em **19/12/2026 10:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 10:11 · sessao 275db9383de7 · ORDEM-VIVA-1912-1005 · leitura · origem=Code
+
+RESUMO: verde | proximo: volta_c1b da SELOS-LENTOS-CENSO-300 | onde: app/docs/RELATO.md:1454
+
+**A. Registro — confere.**
+
+- Marcador, ID, precedência e ordem das raias fiéis ao aval. Ordem anterior fechada às 10:09. `BACKLOG.md:8-10,2020-2021`.
+- A enumeração das saídas foi invertida sem efeito na prioridade. O registro no mesmo commit está [nao verificado]. `CORTES.md:807`, `BACKLOG.md:2021`. [nao verificado]
+
+**B. Fatos — conferem.**
+
+- RECALCULO pousada, O317 encerrada e PETREA pousada. A PETREA ainda deve o primeiro efeito e possui fatia aberta. A O317 conserva saldo histórico. O corte autoriza as três saídas. `BACKLOG.md:3363,1811,2983`.
+- As cinco esperas pela B3 conferem. ESMERIL, PISTA-PESO, PUBLICADOR, EC141 e LIMPEZA. `x_2_registros.md:14,17,20,23,26`. [nao verificado]
+- A precedência da SELOS sobre REGISTRO foi aplicada às 10:09. As restrições de vaga ociosa e pouso após o reset estão registradas. `RELATO.md:1407,1454-1456`, `BACKLOG.md:2021`. [nao verificado]
+- A trava antiga da ESMERIL por `pouso_p8` já está corrigida no registro. A PISTA cita `volta_p9/r.rc`, embora declare esperar o pouso. Lançadores [nao verificado]. `x_2_registros.md:14,17`, `RELATO.md:1458`.
+- EC141 e PIRAMIDE continuam com perguntas abertas. Dial permanece em duas vagas. `RELATO.md:371,407`, `bin/codex_vagas.conf:1`.
+
+**C. Leis — nenhuma oposição ao corte literal.**
+
+A precedência respeita DEPENDENCIA-PUXA. A restrição de pouso e a inversão entre c1b e g1b possuem autorização específica. Permanecem exigíveis os selos e a medição sob carga normal. `.claude/skills/fila-e-dossie/SKILL.md:35-36`, `CLAUDE.md:31`, `CORTES.md:797-798,810-811`, `LEIS.md:140,567`.
+
+As divergências documentais acima não alteram a decisão de fila. `CORTES.md:806-814`.
+
+perguntas de lei: 0
+
+## 19/12 10:11 · sessao 1a7e310747f5 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: verde 48 | proximo: Code e opus certificarem a volta inteira | onde: app/ponto/tests/dia_batida_c1_apoio.py:145
+
+## Cura entregue
+
+- D1. Carregada a fonte real de `ponto.janelas` antes de executar `turnos.py`, preservando o timezone do dublê e a precedência dos atributos de `extras`. `app/ponto/tests/dia_batida_c1_apoio.py:133-149`
+- D2. Registrada a composição. Contadores medidos: pareadores=9, derivações=47, A1=6, B1=44. `app/core/tests/test_medida_turno_do_par.py:131-145`
+- D3. Retirada exclusivamente a linha correspondente ao teste curado. `app/core/tests/testes_sem_relogio.txt:341`
+
+O diff contém somente os três arquivos autorizados.
+
+## RED-CERTO
+
+Execução local por `unittest`, sem Django, com bytecode desabilitado.
+
+| Execução | Resultado |
+|---|---|
+| Antes da cura | 45 testes, 7 erros e 2 falhas | [nao verificado]
+| Após a cura | 48 testes passaram | [nao verificado]
+| Mutante D1 | 43 testes, os mesmos 7 erros | [nao verificado]
+| Mutante D2 | Falha da composição |
+| Mutante D3 | Falha da lista de dívida |
+
+Os sete erros reproduzidos na base e no mutante são `ImportError` em `app/ponto/turnos.py:42`.
+
+| Teste | Local | [nao verificado]
+|---|---|
+| Lote publica veto K6 | `app/chamados/tests/test_dia_batida_c1.py:219` |
+| Lote reapresenta saída overnight | `app/chamados/tests/test_dia_batida_c1.py:237` |
+| Presença na borda inicial | `app/escala/tests/test_dia_batida_c1.py:55` |
+| Presença na borda final | `app/escala/tests/test_dia_batida_c1.py:62` |
+| Retratada única | `app/escala/tests/test_dia_batida_c1.py:68` |
+| Parou conta cinco dias | `app/ponto/tests/test_dia_batida_c1.py:241` |
+| Preserva volume da pauta | `app/ponto/tests/test_dia_batida_c1.py:249` |
+
+As duas falhas restantes foram reproduzidas em `app/core/tests/test_medida_turno_do_par.py:497` e `app/core/tests/test_selo_teste_sem_relogio.py:74`.
+
+Volta inteira de 20.910 testes após a cura e certificação pelo Code e opus [nao verificado]. [nao verificado]
+
+## Censo dos demais dublês
+
+A busca estática encontrou os seguintes casos relevantes.
+
+- `app/ponto/tests/test_feriado_l097_c11.py:399` e `:455` montam o pacote `ponto` falso com o atributo `janelas`. Exercitam `apurar_lote`, que consome esse atributo em `app/ponto/services/he_pendente_lavrado.py:188`.
+- `app/ponto/tests/test_dedup_retratada_c1.py:127-129` extrai exclusivamente `batidas_apuraveis`.
+- `app/chamados/tests/e3_c8b_apoio.py:134-167` extrai funções selecionadas e fornece seus próprios módulos.
+- `app/chamados/tests/test_os6_relogio_memoria.py:700` e `app/ponto/tests/test_juiz_unico_eventos.py:162` usam a importação normal de `ponto.turnos`.
+
+Nenhum caso adicional exigindo a mesma cura foi identificado nesses leitores. Execução dos demais dublês [nao verificado].
+
+## Diff
+
+```diff
+diff --git a/app/core/tests/test_medida_turno_do_par.py b/app/core/tests/test_medida_turno_do_par.py
+@@ -140,6 +140,7 @@ COMPOSICAO_REGISTRADA = [
+     'escala/servico_jornada.py::turno_cruza_meia_noite',
+     'escala/utils.py::donos_da_janela',
+     'escala/utils.py::marcos_dna_periodo',
++    'ponto/janelas.py::limites_das_batidas_da_apuracao',
+     # DIA-DA-BATIDA-JUIZ-UNICO f22: periodos_do_dia carrega a candidata da ata.
+     'ponto/juiz_batida.py::_carregar_candidata_da_ata',
+     'ponto/juiz_batida.py::_hhmm',
+diff --git a/app/core/tests/testes_sem_relogio.txt b/app/core/tests/testes_sem_relogio.txt
+@@ -338,7 +338,6 @@ ponto/tests/test_coberto_range_aberto.py
+ ponto/tests/test_cobertura_caracterizacao.py
+ ponto/tests/test_cobertura_followup.py
+ ponto/tests/test_cobranca_suspensa_por_ausencia_aberta.py
+-ponto/tests/test_colabs_em_turno_stored.py
+ ponto/tests/test_contract_competencia_lavrada.py
+ ponto/tests/test_credito_no_proprio_dia.py
+ ponto/tests/test_declarar_dia.py
+diff --git a/app/ponto/tests/dia_batida_c1_apoio.py b/app/ponto/tests/dia_batida_c1_apoio.py
+@@ -130,8 +130,10 @@ def alimentacao(batidas=(), vinculo=None, dna=None, **extras):
+     escala.update(extras.pop('escala.alimentacao', {}))
+     servico = {'turno_cruza_meia_noite': funcao('escala/servico_jornada.py', 'turno_cruza_meia_noite')}
+     servico.update(extras.pop('escala.servico_jornada', {}))
++    janelas_extras = extras.pop('ponto.janelas', {})
+     with modulos(**{
+         'django.utils': {'timezone': timezone},
++        'ponto.janelas': {},
+         'ponto.models': modelos,
+         'ponto.management.commands.detectar_par_relampago': {'DURACAO_ECO_SEG': 60},
+         'ponto.motor_calculo_v2': {'MotorBase': SimpleNamespace(CADASTRO_NAO_DESCREVE_MIN=180)},
+@@ -140,6 +142,10 @@ def alimentacao(batidas=(), vinculo=None, dna=None, **extras):
+         'escala.utils': {'marcos_dna_periodo': lambda *_a, **_kw: dna or {}},
+         **extras,
+     }):
++        arquivo_janelas = 'ponto/janelas.py'
++        janelas = vars(sys.modules['ponto.janelas'])
++        exec(compile(fonte_real(arquivo_janelas), arquivo_janelas, 'exec'), janelas)
++        janelas.update(janelas_extras)
+         exec(compile(fonte_real(arquivo), arquivo, 'exec'), jd)
+         # O lote não tem atas. O dublê entrega somente essa alimentação.
+         jd['papel_por_minuto_da_ata'] = lambda *_a, **_kw: {}
+```
+
+## Mutante D1
+
+Executado em memória. Remove a alimentação da fonte real de `ponto.janelas` e restaura o comportamento da base.
+
+```diff
+--- a/app/ponto/tests/dia_batida_c1_apoio.py
++++ b/app/ponto/tests/dia_batida_c1_apoio.py
+@@ -133,5 +133,3 @@
+-    janelas_extras = extras.pop('ponto.janelas', {})
+     with modulos(**{
+         'django.utils': {'timezone': timezone},
+-        'ponto.janelas': {},
+         'ponto.models': modelos,
+@@ -145,5 +143,1 @@
+-        arquivo_janelas = 'ponto/janelas.py'
+-        janelas = vars(sys.modules['ponto.janelas'])
+-        exec(compile(fonte_real(arquivo_janelas), arquivo_janelas, 'exec'), janelas)
+-        janelas.update(janelas_extras)
+         exec(compile(fonte_real(arquivo), arquivo, 'exec'), jd)
+```
+
+Resultado observado: os sete erros retornaram por ausência de `limites_das_batidas_da_apuracao` em `app/ponto/turnos.py:42`.
+
+Também foram exercitados em memória os mutantes de D2, retirando o registro da composição, e D3, reinserindo a linha de dívida. Ambos reproduziram suas respectivas falhas.
+
+## LEI-AKITA
+
+- Origem: `app/ponto/tests/dia_batida_c1_apoio.py:115`
+- Testemunha: `app/ponto/janelas.py:12`
+- RED: nove vermelhos reproduzidos localmente.
+- Quem mais lê: os três `test_dia_batida_c1.py` enumerados acima.
+- Juízes novos: 0.
+- Padrão: juiz único.
+
+`git diff --check` passou. Nenhum commit realizado ou `__pycache__` encontrado na conferência final. [nao verificado]
 
 ## 19/12 10:00 · sessao 3b277b5d9d20 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -1101,111 +1259,4 @@ O leitor está correto ao transmitir os quatro marcos existentes no DNA e seleci
 
 M7 e M8 continuam confrontados pelo DNA noturno de D com o vínculo vigente diurno. M6 também é confrontado pelo DNA verdadeiramente diurno de D+1. M9 permanece coberto por V4. Nenhum mutante precisa perder cobertura com a cura proposta. Execução dos mutantes [nao verificado].
 
-## 19/12 09:20 · sessao d6be870a9cb9 · REGISTRO-LIMPO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3 | proximo: corrigir emissao e reconhecimento da fronteira, repetir RED/verde e bateria de host | onde: bin/gerar_backlog.py:107
-
-## Bloqueios
-
-**B1 — O gerador consegue publicar um BACKLOG que ele próprio recusará na geração seguinte.**
-
-Contraexemplo: `pergunta='primeira\nsegunda'`, `arquivo='a\nb.py'` ou `impressao='linha1\nlinha2'`. O registro aceita esses valores, a emissão conserva a quebra de linha e o documento seguinte contém um sítio repartido em duas linhas. A primeira geração termina normalmente. A segunda encontra fronteira inconclusiva e recusa. `app/core/juizes.py:382–387`, `bin/gerar_backlog.py:125–128`, `bin/gerar_backlog.py:167–170`, `bin/gerar_backlog.py:192–204`.
-
-**B2 — Uma linha manual pode ser consumida como sítio técnico. O tripwire antigo também perde cobertura neste caso.**
-
-Na fixture do selo, retire a última linha técnica `PORT-01`, conserve o saldo declarado e coloque imediatamente depois do cabeçalho uma linha escrita pela sessão:
-
-```text
-| PORT-01 | **smoke** | nota manual <!-- ORDEM-VIVA-TOPO: O999 --> | `a.py` :: `nota` |
-```
-
-O ID, o portão e o saldo conferem. A fronteira engloba a linha manual, que desaparece na substituição. Se essa for a única ocorrência de `ORDEM-VIVA-TOPO`, o tripwire removido impediria a escrita. A guarda nova permite a perda. `bin/tests/test_prompt_virou_item.sh:85–105`, `bin/gerar_backlog.py:118–138`, `bin/gerar_backlog.py:197–204`, anexo x_1.
-
-**B3 — A guarda da cauda aceita tabela técnica excedente e recusa linha inequivocamente manual.**
-
-- Acrescente uma segunda tabela `PORTAS` da fixture com dois espaços finais no cabeçalho de sítios e na linha `PORT-01`. A comparação literal e o `fullmatch` deixam passar a tabela excedente, que permanece na cauda.
-- Acrescente somente a linha manual `| O997 | **ABERTA** | obra | `​`` `a.py` :: `nota` ``​` |`. O regex da cauda também a reconhece como sítio, embora o ID e o portão sejam impossíveis na emissão técnica. A regeneração recusa uma fronteira que o saldo já delimitou.
-
-O selo exercita a tabela excedente com formatação idêntica à original. As duas variantes escapam dessa prova. `bin/gerar_backlog.py:53–62`, `bin/gerar_backlog.py:107`, `bin/gerar_backlog.py:133–138`, `bin/gerar_backlog.py:166`, `bin/tests/test_prompt_virou_item.sh:167–180`.
-
-## Fila
-
-**F1 — Colisão de IDs entre famílias.** `tela` e `tela-extra` produzem ambas `TELA-01`. A geração seguinte aceita as duas. O inventário deixa de resolver automaticamente a referência pelo ID duplicado. A fórmula de identificação é anterior à cura. `bin/gerar_backlog.py:118–128`, `bin/gerar_backlog.py:154–166`, `bin/gerar_inventario.py:380–393`.
-
-**F2 — Delimitadores Markdown.** Um arquivo `a|b.py` adiciona uma barra vertical sem escape à célula. Crases internas também podem interferir na apresentação. O reconhecimento da fronteira aceita esses caracteres. A emissão já apresentava esse comportamento na base. `bin/gerar_backlog.py:107`, `bin/gerar_backlog.py:167–170`, anexo x_1.
-
-**F3 — Leitores ainda reconhecem marcadores por substring.** Uma citação de `OBRAS:INICIO` seguida de outra de `OBRAS:FIM`, antes da janela estrutural, faz o hook ler o trecho errado. A raspagem do topo tem problema equivalente. A cura conserva essas citações e, consequentemente, conserva o problema preexistente dos leitores. `bin/hook_stop_fila1.py:266–284`, `bin/gerar_backlog_topo.py:13–16`, `bin/rc_sem_colher.py:704–707`, `bin/interrompidas_estado.py:94–96`.
-
-## Demais respostas
-
-**Registro vazio e regeneração.** `PENDENTES={}` produz total zero, aceito pela fronteira. Uma família vazia é omitida. A repetição exata de família fica excluída pelas chaves do dicionário e pela composição de `ORDEM`. Barras e crases em campos de uma linha são aceitas pelo regex. Um BACKLOG existente de zero bytes provoca recusa. `bin/gerar_backlog.py:83–138`, `bin/gerar_backlog.py:154–179`.
-
-**Chamadores e pouso.** A busca encontrou a entrada CLI e a chamada pelo selo. Hook, handoff, fabricante e publicação leem o documento existente. A recusa preserva o arquivo e deixa o saldo anterior disponível a esses consumidores. `bin/gerar_backlog.py:192–213`, `bin/tests/test_prompt_virou_item.sh:133–139`, `bin/handoff_sessao.sh:58–74`, `bin/fabricante_alvo.py:238–253`, `bin/relato.sh:39,240`. Chamadores externos, cron instalado e efeito efetivo no deploy [nao verificado].
-
-**Selo.** O x_4 comprova RED com oito falhas, verde dos cinco casos e morte dos cinco mutantes pelos motivos exigidos. O código confere os motivos das falhas e executa a regeneração em diretório temporário. Os casos B1–B3 continuam descobertos. `bin/tests/test_prompt_virou_item.sh:119–259`.
-
-**Bateria de host.** O selo entra pelo glob `test_*.sh`, e alterações em `bin/` acionam a seleção da bateria. `bin/suite_impacto_host.sh:16–19,437`, `bin/suite_impacto.py:199–218`, `bin/regua.sh:138–145`. Execução integral da bateria [nao verificado].
-
-**Tripwire antigo.** O incidente original, com o marcador acima da janela OBRAS, fica coberto pela igualdade integral do prefixo e pelo veredito explícito do hook na fixture. Permanece o contraexemplo B2. `bin/gerar_backlog.py:197–201`, `bin/tests/test_prompt_virou_item.sh:73–84,205–212`.
-
-**Prova sobre a cópia do vivo.** O x_4 registra saldo 242, prefixo e cauda iguais, e segunda geração idêntica. Isso confirma a preservação naquele documento. `bin/gerar_backlog.py:197–204`. O x_4 não apresenta o veredito do hook sobre essa cópia [nao verificado].
-
-Inspeção somente leitura. Identidade Git da cópia e nova execução independente dos testes [nao verificado]. [nao verificado]
-
-## 19/12 09:15 · sessao c68c8d600d94 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code certificar RED, GREEN, mutantes e suite | onde: app/ponto/tests/test_envio_justificativa_unico.py:386
-
-## 1. Cura aplicada [nao verificado]
-
-O cenário web com entrada agora emite a cobrança pelo cartório real e comprova, antes do POST:
-
-- Célula do DIA julgada e cobrança `batida_ausente` viva, vinculada pelo PK à célula. `app/ponto/tests/test_envio_justificativa_unico.py:397-404`.
-- Pergunta `orfao_14h` identificada por `PerguntaDisputa.do_fato`, vinculada à cobrança e ainda não materializada. `app/ponto/tests/test_envio_justificativa_unico.py:405-406`.
-- Disputa aberta, com chamado pai existente e vivo. `app/ponto/tests/test_envio_justificativa_unico.py:407-413`.
-- Eleição da cobrança pelo C8. `app/ponto/tests/test_envio_justificativa_unico.py:417`.
-
-## 2. Diferenças em relação a x_1
-
-- Confirmado o caminho de emissão pelo cartório, seguido pelo repasse real da cobrança à disputa. `app/ponto/services/cartorio.py:2159-2165,2226-2229`, `app/ponto/management/commands/detectar_ausencias.py:786-787,824-831`.
-- Acrescentadas as verificações explícitas do PK da célula, do estado vivo do pai e da eleição pelo C8. `app/ponto/tests/test_envio_justificativa_unico.py:404,412,417`.
-- Tornado obrigatório o argumento `esperados` no helper compartilhado. Cada R13 fornece explicitamente os PKs esperados. `app/ponto/tests/test_envio_justificativa_unico.py:368,426,464-471`.
-
-## 3. Preservação do contrato
-
-| Cenário | Identidades exigidas |
-|---|---|
-| Web com entrada e cobrança | Origem, cobrança e pai da disputa. `:395-423` |
-| App e web sem entrada, com cobrança | Origem e cobrança. `:415-423` |
-| R13 sem cobrança | Origem antes do envio, origem e envelope após o primeiro envio e após o complemento. `:453-473` |
-
-Referências da tabela em `app/ponto/tests/test_envio_justificativa_unico.py`.
-
-A comparação integral da origem encerrada e a conservação dos quatro estados terminais permanecem exigidas nos 24 subTests. `app/ponto/tests/test_envio_justificativa_unico.py:375-378,390-391,438-439`, `app/chamados/catalogo/motor.py:30-31`.
-
-## 4. RED-CERTO
-
-**Mutante do cenário:** retirar a chamada a `julgar_celula` no ramo com entrada. O RED esperado é a ausência da lavra ou da cobrança real exigida antes do POST. `app/ponto/tests/test_envio_justificativa_unico.py:397-403`.
-
-**Mutante de identidade:** introduzir um chamado adicional durante o envio. O PK excedente deve reprovar a comparação posterior. `app/ponto/tests/test_envio_justificativa_unico.py:384,421-426`.
-
-Pela leitura, nenhum dos quatro mutantes de produto da c15 perde cobertura.
-
-| Mutante | Verificação que deve reprová-lo |
-|---|---|
-| M1 — Remover a exigência de origem viva da recusa | Sucesso dos dois R13. `:369` |
-| M2 — Suprimir a recusa de origem viva divergente | Recusa e estado preservado no R8/E4. `:343-346` |
-| M3 — Sobrescrever a origem encerrada | PK original preservado. `:375` |
-| M4 — Suprimir o apontamento para J | Ponteiro da cobrança igual ao PK de J. `:376` |
-
-Referências em `app/ponto/tests/test_envio_justificativa_unico.py`. Morte dos mutantes e RED em execução [nao verificado].
-
-## 5. Entrega
-
-- Diff restrito ao arquivo autorizado, com 36 adições e 7 remoções. `app/ponto/tests/test_envio_justificativa_unico.py:368-474`.
-- AST válida, compilação em memória e `git diff --check` aprovados. Comparação estrutural confirmou a preservação das asserções preexistentes, com fortalecimento das comparações por identidade. `app/ponto/tests/test_envio_justificativa_unico.py:368-474`.
-- Django, RED, GREEN, suite, Ruff e ocorrência em produção [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=app/ponto/tests/test_envio_justificativa_unico.py, testemunha=cartório e `PerguntaDisputa.do_fato` (:397-405), RED=R13 web com entrada, quem-mais-le=0, juizes novos=0, padrao=escritor unico.
-
-_4933 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4935 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
