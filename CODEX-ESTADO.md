@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:38** · publicado em **19/12/2026 11:38** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:38** · publicado em **19/12/2026 11:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:38 · sessao a36f24ad66d2 · - · - · origem=Ronald (tmux)
+
+- **Rubricas atuais por dia:** capturar os insumos finais do fechamento em `_forma_da_leitura` e a projeção em memória de `dia_pago.lavrar`, interrompendo-a antes da linha 391. As duas operações de persistência estão nas linhas 394–395. `app/ponto/services/fechamento.py:1389,1463–1498`, `app/ponto/services/dia_pago.py:377–395`.
+- **F7c:** capturar retornos reais de `Motor12x36.calcular_periodo`, medindo a pausa por `_intra_real` e confrontando `intra_descontada`. `app/ponto/motor_calculo_v2.py:2145,3044–3089`.
+- **B3 INTERVALO:** requer a candidata f14. O campo `decisao_intervalo` utilizado pelo anexo x_2 não existe no `PeriodoCalculo` da cópia. `app/ponto/motor_calculo_v2.py:208–264`, `app/docs/RELATO.md:1421,1432`.
+
+Assinaturas, pontos de captura e fragmentos foram enviados ao agente principal. Execução e resultados na sombra [nao verificado].
 
 ## 19/12 11:38 · sessao 2e2439f0bfdb · - · - · origem=Ronald (tmux)
 
@@ -2428,40 +2436,4 @@ index 5334e1c0e..cbc0eb457 100644
 
 [truncado em 20000 de 23334 caracteres]
 
-## 19/12 10:45 · sessao db67b0a81f48 · ABONO-LE-O-CATALOGO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: resolver a garantia transacional de D2 | onde: app/ponto/management/commands/lavrar_status_competencia.py:56
-
-**Parei antes de editar, conforme a decisão D2.** Encontrei um caminho com `apply_=True` sem transação abrangendo a seleção inteira.
-
-## Conferência de D2
-
-| Chamador | Resultado |
-|---|---|
-| `processar_cartorio` | Transação pela opção `reler_lote=True`. `app/ponto/management/commands/processar_cartorio.py:70-73` |
-| `julgar_celula` | Transação abrange julgamento e precedência. `app/ponto/services/cartorio.py:2526-2551` |
-| `rejulgar_furos_do_vinculo` | Transação pela opção `reler_lote=True`. `app/escala/regua_defesa.py:690-692` |
-| `celula_veredito_velho` | Transação externa abrange a seleção. `app/ponto/management/commands/celula_veredito_velho.py:158-174` |
-| `lavrar_status_competencia` | **Sem transação abrangente.** Usa `completar_status=True`, com `reler_lote=False` por padrão. `app/ponto/management/commands/lavrar_status_competencia.py:52-57`, `app/ponto/services/cartorio.py:1015-1016,1084-1100` |
-
-O último caminho grava o status individualmente pela porta em `app/ponto/services/cartorio.py:1009-1012`. A entrada transacional de `reler_lote` fica desativada.
-
-Os chamadores unitários enumerados em x_1 passam pela transação interna de `julgar_celula`. A conferência individual desses chamadores nesta volta permanece [nao verificado].
-
-## Efeitos externos
-
-Encontrei também dois impedimentos à garantia solicitada.
-
-- **Push:** a emissão chama `push_supervisao` diretamente, que chega ao envio por `webpush` sem aguardar o commit. `app/ponto/services/cartorio.py:2155,2199,2263`, `app/ponto/management/commands/detectar_ausencias.py:789-799`, `app/chamados/push_utils.py:89-110,33-45`.
-- **Saída:** `julgar_colab` chama diretamente o escritor recebido, inclusive antes do encerramento da transação. A porta unitária entrega suas linhas pelo `finally`, inclusive após rollback. `app/ponto/services/cartorio.py:1050,2137,1277,2557-2559`.
-
-## Entrega
-
-A1–A3 continuam pendentes. Interrompi a construção pela condição expressa de parada em D2.
-
-- Alterações realizadas nesta volta: nenhuma.
-- REDs e diffs dos mutantes: não produzidos.
-- Suite, rollback efetivo e mortes dos mutantes: [nao verificado]. [nao verificado]
-- Django não foi executado.
-
-_4971 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4972 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
