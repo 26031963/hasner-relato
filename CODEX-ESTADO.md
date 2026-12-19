@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:29** · publicado em **19/12/2026 14:29** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:37** · publicado em **19/12/2026 14:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:37 · sessao 972d75219635 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code ajustar lista do relógio e certificar RED-CERTO no PostgreSQL | onde: app/core/tests/testes_sem_relogio.txt:342
+
+### Entrega
+
+- Matrículas explícitas na fixture. `app/ponto/tests/test_contract_competencia_lavrada.py:39`
+- Sem motivo, o teste exige retorno zero, célula, eventos e auditoria preservados. `app/ponto/tests/test_contract_competencia_lavrada.py:145`
+- Com motivo, exige retorno um, DNA regenerado, DNA anterior preservado e motivo integral na auditoria. `app/ponto/tests/test_contract_competencia_lavrada.py:169`
+
+**Bloqueio de escopo.** O congelamento do relógio faz o detector retornar zero, mas o arquivo permanece na lista de exceções. O selo exige retirar essa entrada. A retirada depende de autorização para alterar o segundo arquivo. `app/core/tests/test_selo_teste_sem_relogio.py:72` · `app/core/tests/testes_sem_relogio.txt:342`
+
+Sintaxe, `git diff --check` e aplicabilidade dos três mutantes conferidas. PostgreSQL, RED e morte dos mutantes [nao verificado].
+
+### Mutantes
+
+Aplicar individualmente a partir da raiz.
+
+**M01 — retirar o veto.** RED esperado na asserção de retorno zero. `app/ponto/tests/test_contract_competencia_lavrada.py:164` [nao verificado].
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -245,7 +245,7 @@
+     # String vazia (o default) mantem tudo como estava. O motivo vai para a
+     # trilha de cada celula reescrita -- quem for ler o passado daqui a um ano
+     # encontra a razao junto com o ato, nao num chat.
+-    if apesar_da_lavra:
++    if True:
+         _exp = []
+     else:
+         _exp = _competencias_exportadas(_empresa_do_colab(ec.colaborador_id), colaborador_id=ec.colaborador_id)
+```
+
+**M02 — forçar veto apesar do motivo.** RED esperado na asserção de retorno um. `app/ponto/tests/test_contract_competencia_lavrada.py:184` [nao verificado].
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -245,7 +245,7 @@
+     # String vazia (o default) mantem tudo como estava. O motivo vai para a
+     # trilha de cada celula reescrita -- quem for ler o passado daqui a um ano
+     # encontra a razao junto com o ato, nao num chat.
+-    if apesar_da_lavra:
++    if False:
+         _exp = []
+     else:
+         _exp = _competencias_exportadas(_empresa_do_colab(ec.colaborador_id), colaborador_id=ec.colaborador_id)
+```
+
+**M03 — retirar o motivo da trilha.** RED esperado na asserção do motivo integral. `app/ponto/tests/test_contract_competencia_lavrada.py:193` [nao verificado].
+
+```diff
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -446,7 +446,7 @@
+                         desde, ate, rotulo, motivo or 'porta', n,
+                         '; %d dia(s) NAO regenerados: competencia LAVRADA por %s'
+                         % (_barr, _fonte_barr) if _barr else '',
+-                        '; GUARDA DE COMPETENCIA LAVRADA ABERTA POR ATO: %s' % apesar_da_lavra
++                        '; GUARDA DE COMPETENCIA LAVRADA ABERTA POR ATO'
+                         if apesar_da_lavra else '')),
+                     valor_depois={'desde': desde.isoformat(), 'ate': ate.isoformat(), 'alteradas': n,
+                                   # ate 26/09 esta chave se chamava `barrados_exportado`, e o
+@@ -454,7 +454,7 @@
+                                   'barrados_dias': _barr,
+                                   'barrados_lavra': _fonte_barr if _barr else None,
+-                                  'apesar_da_lavra': apesar_da_lavra or None,
++                                  'apesar_da_lavra': None,
+                                   'cobrancas_orfas_marcadas': _marcadas})
+             except Exception:  # trilha nao pode derrubar a correcao; loud no log
+                 import logging; logging.getLogger('ponto').exception('regenerar_celulas_vinculo: trilha falhou ec=%s', ec.pk)
+```
+
+LEI-AKITA: origem=app/ponto/portas/celula.py:248, testemunha=CelulaDia e LogAuditoria, RED=veto/regeneração/trilha [nao verificado], quem-mais-le=contrato da lavra, juizes novos=0, padrao=fitness function.
 
 ## 19/12 14:29 · sessao fc4488bd591b · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
 
@@ -2111,30 +2187,4 @@ Duas fatias. F1 imediatamente construtível, segunda dependendo do alcance decid
 
 Uma cura de origem comum a B1 e fila 1 é publicar e transportar integralmente as quantidades da valoração conservada de cada período, já presentes em app/ponto/juiz_batida.py:913-915,1270-1273. O motor as consome em app/ponto/motor_calculo_v2.py:2290-2311. Os leitores precisam preservar as grandezas publicadas. O corte da obra exige a decisão no juiz existente (app/docs/CORTES.md:767). O contrato x_3 e a execução dos mutantes [nao verificado].
 
-## 19/12 14:14 · sessao eca4631fd0c3 · - · - · origem=Ronald (tmux)
-
-### Fila 3 — BLOQUEIA, PREEXISTENTE
-
-- Comercial noturno com P660, T610, I0. Motor conserva limite480 e HE130 (120/10), oráculo aplica P660 e HE0. Mesma divergência pela main, conforme diff fornecido e RED `app/ponto/tests/test_ramo2b_motor_reds.py:82–113`, `app/ponto/motor_calculo_v2.py:3852–3887`, `app/ponto/calculador/regras.py:881–900`.
-- A porta real admite comercial diurno com HPD noturno, embora rejeite template comercial escalar noturno. `app/escala/models.py:362–380,676–703,758–792`, `app/escala/services/cadastro_tipo.py:154–180,267–269,309`, `app/ponto/management/commands/gerar_celulas.py:73–103`. Teste ORM confirma comercial com DNA noturno `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:236–280,311–315`.
-- A lei mantém 480 para RAMO2-B, reservando a mudança do limite da virada pela grade à E1C. `app/docs/PROMPTS.md:3148,3160`.
-- Grava HE divergente no DiaPago oráculo `app/ponto/services/fechamento.py:1509–1544`, `app/ponto/services/dia_pago.py:344–362`.
-- Cura na origem da resposta financeira do juiz já existente, compartilhando referência HE do comercial para o dia com B2. RED ORM HPD 19–07, pausa00–01, batidas19:50/S00/E01/S07, exigir 130 nos três leitores. Mutante tira referência 480 no noturno. Execução [nao verificado].
-
-### Fila 4 — BLOQUEIA, ENTREGA
-
-- Dobra F15 comercial com 300 diurnos, crédito90 noturnos, gozo15, déficit45. Esperado pago255 + crédito90, total345, split noturno90. A recomposição entrega N90, mas o comercial reinicializa a HE e dobra seus portadores. O portador aberto recebe noturna0, fazendo o déficit sair de um crédito que foi falsamente considerado diurno. Resultado pago300 + portador45, total345, HE100 noturna0. `app/ponto/tests/test_intervalo_regressoes_f15.py:21–42`, `app/ponto/juiz_batida.py:1213–1229`, `app/ponto/motor_calculo_v2.py:3144–3151,3797–3806,3825,2048–2083,1148–1151,782–820`.
-- Main conservava T390 sem transportar noturno creditado ou déficit recomposto, I0, dobra390, split0, conforme x_2. Split preexistente, entrega da recomposição incompleta, inclusive conferência por bloco exigida pela L-131 `app/docs/LEIS.md:154`.
-- `registrar_batida` aceita a sequência espaçada E17/S22/E22:15/E23:45 `app/ponto/registro_batida.py:171–230`. Sem testemunha de ata fixa, o pareador pode fechar primeiro par e deixar as duas E abertas, permitindo a borda posicional, que o motor credita. `app/ponto/turnos.py:1363–1377,1424–1427,1474–1504,656–687`, `app/ponto/adaptador_motor.py:36–81`, `app/ponto/motor_calculo_v2.py:3076–3103`. F9 pela porta de fatia tem geometria análoga sem mock do pareador `app/ponto/tests/test_intervalo_reducao_f9.py:35–53`. Geometria exata efetiva em produção [nao verificado].
-- Escritores `dia_pago.py:208`, `fechamento.py:1221`. Oráculo reproduz HE dos portadores `alimentacao.py:734–746`, releitura conserva `periodo.py:627–635`.
-- Cura em `_escrever_dobra_do_dia` `motor_calculo_v2.py:2048–2083`, usando a resposta das parcelas fechadas antes de publicar a dobra no portador, preservando-a na reapuração comercial. RED ORM feriado comercial, sem mock de pareador, exigindo 255/90, N90, I45. Mutante volta a dobrar portador sem parcelas. Execução [nao verificado].
-
-### Fila 6 — PREEXISTENTE
-
-- D1–D3, três jornadas com P240, T300, HE60, vínculo encerra D3, janela até D5. Juíza devolve None em D5, esmeril pula inteiro a apuração por fatia, perde A6 de três dias. `app/escala/alimentacao.py:213–224,294–298`, `app/ponto/services/esmeril_espelho.py:190–214,233–241`, `app/ponto/tests/test_esmeril_espelho.py:180–190`. Guarda igual na main pelo x_2.
-- Porta real `app/escala/views.py:488–514` chama `app/colaboradores/services/vinculo.py:854–880`. O retrato individual alcança a falha `app/api/views_mensageria.py:1825`. A frota requer vínculo hoje `app/colaboradores/queries.py:50–65`, mas a janela encerra ontem `app/ponto/services/esmeril_espelho.py:57–78`. Um vínculo novo hoje após lacuna ontem permite omissão também na lavra. Ocorrência [nao verificado].
-- Lavra persistida pelo cron `app/config/crons.py:694` e `app/ponto/services/esmeril_espelho.py:383–417`, silenciosamente sem A6. Folha usa exclusivamente A2/A8 `app/escala/services/escala_certa.py:42`, `app/ponto/services/esmeril_espelho.py:132–136`.
-- Cura na autoridade de assinatura, retirando o portão do último dia em `esmeril_espelho.py:190–191` e deixando apuração resolver vigência `fechamento.py:278–316`. Leitores `esmeril_espelho.py:257,292,383–417`, `api/views_mensageria.py:1810,1825`, `escala/services/cadastro_realidade.py:1127–1156`, `chamados/services/validacao.py:1364–1375`. RED ORM encerramento por serviço depois de três dias HE60 e janela estendida, exigir A6 dos três dias. Mutante repõe guarda do último dia.
-- Destino BLOQUEIA se considerada a omissão persistida ou obrigatoriedade da apuração por fatia. Mesmo sendo diagnóstico regravável, a ausência de produtor não se sustenta. O contrato literal x_3 [nao verificado]. Pela regra de dúvida, BLOQUEIA.
-
-_5052 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5053 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
