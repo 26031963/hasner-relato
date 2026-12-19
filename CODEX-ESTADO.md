@@ -1,7 +1,94 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 15:47** · publicado em **19/12/2026 15:47** (UTC-3)
+> Ultima resposta processada: **19/12/2026 15:52** · publicado em **19/12/2026 15:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 15:52 · sessao 2f5688ee98ce · - · - · origem=Ronald (tmux)
+
+**13 — OBRA (tela).** A lista do fechamento escolhe um vínculo ativo por sobrescrita de dicionário. A sonda conta todos os dias cobertos do colaborador quando o PK escolhido diverge da referência da competência, respectivamente 187/4567, 111/2390 e 30/520. Embora compare objetos, há consequência direta na apresentação, pois a coluna imprime a data de início, única por colaborador, além do template. Sem gravação. Fonte `app/ponto/services/fechamento_lista.py:70–76`, `app/templates/ponto/_fech_linha.html:38–44`, `app/escala/models.py:1150–1151`. Cura na origem, lendo `app/ponto/services/fechamento.py:133–150`. Leitores página e lote em `app/ponto/views.py:1106,1174`; possível alteração do contador sem escala em `:1201`, quantidade [nao verificado].
+
+**14 — OBRA (contador).** A sonda conta células geradas de trabalho cuja inclusão no conjunto de contradições muda ao comparar o template corrente com o vínculo do dia. São 12/36, 9/28 e 6/11, com 11 colaboradores distintos nas abertas. A mudança líquida do contador [nao verificado]. O comando real percorre o acervo, opcionalmente desde uma data, enquanto a sonda delimita competências e exige dono. A sonda também capta omissões do universo que exige vínculo ativo. Sem escrita. Fonte `app/escala/management/commands/celulas_contra_o_template.py:25–41,64–69`. Consumidor `bin/placar_code.sh:261–263`. Cura na origem lendo `app/escala/alimentacao.py:346–369`.
+
+**15 — [nao verificado].** Sonda conta dias cuja jornada declarada ou dicionário retornado por `periodos_do_dia` diverge, 47/682, 31/411 e 13/104. A saída C2 real exige pelo menos oito dias completos e média discrepante acima de 45 minutos, na competência corrente. O número de alertas efetivamente alterados e impactos financeiros [nao verificado]. A saída é aviso e botão de revisão do template para o admin, em tela e PDF. Sem escrita automática. Fonte `app/escala/services/cadastro_realidade.py:270–325,805–808,1040,1204–1207`, `app/escala/views.py:760–762`. C2 tampouco constitui dia de cobrança em `app/escala/services/cadastro_realidade.py:1365–1386`. Medir a saída real e, se passar a porta, corrigir na origem a alimentação por vínculo do dia e o template associado ao botão.
+
+**18 — OBRA (consulta histórica de HE).** A sonda conta dias cobertos de pessoas com HE gravada cujo ciclo difere da referência da competência, 14/416, 9/207 e 1/25. São 18 pessoas distintas nas três competências, nove nas duas abertas. Com o filtro opcional por ciclo, a consulta inclui/exclui indevidamente essas pessoas e seu HE dos totais. O caminho histórico permanece selecionável. Sem modificar valores de HE gravados ou TXT. Fonte `app/folha/services/ranking_he.py:130–159`, `app/api/views_mensageria.py:1645–1662`. Cura lendo a referência existente em `app/ponto/services/fechamento.py:133–150`. O export já separa o vínculo histórico da classificação mensal vigente em `app/folha/export.py:357–398`.
+
+Os quatro sítios constam no censo aberto `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:216–230,246`. Classificações aplicam `CLAUDE.md:233–238`. Nenhum dos quatro é escritor monetário direto.
+
+## 19/12 15:52 · sessao 53d9da41895e · - · - · origem=Ronald (tmux)
+
+- **9 — OBRA pelo corte de 10 colaboradores vivos**, dos quais nove estão nas competências abertas. A divergência da tupla implica diagnóstico textual diferente. A decisão de reconciliar já consulta núcleo e catálogo. O texto pode ser gravado mediante `--apply`, mas o cron roda em alarme. Quantidade de gravações efetivamente alteradas [nao verificado]. `app/ponto/management/commands/reconciliar_fantasmas.py:179–194,229–249,262–300`, `app/config/crons.py:427`.
+- **10 — NADA.** Zero casos do gate que impede reconciliação de colaborador sem vínculo ativo hoje. A apuração efetiva lê a célula. A escrita depende de premissa morta e transição autorizada. `app/ponto/management/commands/detectar_intervalo_ausente.py:29–88,117–145`.
+- **11 — [nao verificado].** Quatro colaboradores únicos nas abertas com divergência de identidade de template. Sonda usa suspeita por competência, enquanto a métrica aplica janela móvel e gate por ciclo, expondo texto do template. Mudança da lista, contagem ou texto ainda não demonstrada. Persiste snapshot. `app/inteligencia/calculadores.py:319–345`, `app/inteligencia/metricas.py:36–57`, `app/api/views_mensageria.py:1190–1217`.
+- **12 — NADA.** Contribuição de `FuroDiario` potencialmente atribuída ao template errado ou multiplicada. O eixo template de `ranking()` carece de consumidor de produção encontrado. Telas atuais usam `ranking_colabs`; leitores externos [nao verificado]. `app/escala/services/furos_diarios.py:113,150–156`, `app/relatorios/views.py:1704–1705`, `app/relatorios/views_pend.py:23–26`.
+- **16 — [nao verificado] pela ENTRADA estrita.** Quatorze colaboradores únicos nas abertas têm contribuições candidatas divergentes. O serviço expõe totais agregados por posto/template para correção do cadastro, sem gravação. A sonda usa pareamento com autoridade do dia, enquanto o serviço usa pareamento direto e seleciona o último vínculo ativo elegível por ciclo. Diferença efetiva dos agregados [nao verificado]. `app/escala/services/meio_periodo.py:152–223`, `app/ponto/turnos.py:1864–1879,1926,1959–1964`, `app/api/views_mensageria.py:1390–1417`.
+- **17 — NADA.** Zero divergência no gate de override e jornada curta em chamados vivos de fim de semana. O comando efetivamente fecha chamados apenas com `--apply`, pela porta auditada. `app/ponto/management/commands/fechar_chamados_meio_periodo.py:60–115`.
+
+A cura comum consulta `vinculo_do_dia` por meio de `vinculos_dos_dias`, mantendo os consumidores nos respectivos arquivos. `app/escala/alimentacao.py:240–299,346–359`, `app/docs/GLOSSARIO.md:27`.
+
+## 19/12 15:51 · sessao efb26fdd5430 · VINCULO-DE-HOJE-FORA-DO-CENSO · censo · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 5 | proximo: fechar live-cell e as leituras de HE | onde: app/core/live_cell.py:18
+
+## A) Alteração de dados de terceiros
+
+**Nenhuma alteração de negócio sem autorização confirmada.** As escritas de HE continuam sujeitas à permissão `autorizar_he`. `app/ponto/portas/he.py:197`. Execução em produção [nao verificado].
+
+## B) Exposição de dados de terceiros
+
+| Rota | View | Dado exposto | Guarda ausente |
+|---|---|---|---|
+| `/colaboradores/pendencias-disputa/` | `pendencias_disputa` — app/colaboradores/views.py:3168 | Nomes, identificadores, situação e idade das disputas abertas. app/chamados/relatorios_disputa.py:48 | Apenas login. `coletar()` consulta todas as disputas abertas, sem receber o usuário. |
+| `/live-cell/<tipo>/<ident>/` | `live_cell` — app/core/live_cell.py:18 | Nomes, marcações de ponto, postos, localização, situação de dispositivo e disputa. app/core/cell.py:7, app/colaboradores/painel_cell.py:75 | Dispatcher e ambos os renderizadores sem autenticação ou recorte de titularidade. |
+| `/ponto/gestao-he/recusar-lote/` | `recusar_he_em_lote` — app/ponto/views.py:553 | Identificadores e datas de HE pendente, além da quantidade de recusas. app/ponto/views.py:597,628 | Consulta coletiva anterior à verificação de `autorizar_he`. A porta recusa a escrita, mas a resposta divulga os itens recusados. |
+| `/ponto/gestao-he/periodo/previa/` | `previa_he_periodo` — app/ponto/views.py:680 | Nome, dias pendentes e minutos por rubrica, incluindo HE. app/templates/ponto/gestao_he_periodo_previa.html:21,51 | O serviço calcula os valores antes da permissão e devolve o resultado mesmo com as escritas recusadas. app/ponto/services/autorizacao_he_periodo.py:271,286 |
+| `/ponto/gestao-he/periodo/autorizar/` | `autorizar_he_periodo` — app/ponto/views.py:731 | Nome, dias pendentes e situação da decisão de HE. app/ponto/views.py:763,769 | A recusa por falta de permissão é acumulada em `erros`, permitindo que a view devolva informações de terceiros. app/ponto/portas/he.py:642 |
+
+**Descartadas por guarda dentro do serviço (6 views)** — duas por RBAC (`decidir_he` e `decidir_par_relampago`) e quatro por titularidade da batida (`regularizar_retorno`, as duas versões de `api_regularizar_turno` e `abrir_justificativa`). `app/ponto/portas/he.py:197`, `app/ponto/services/par_relampago_na_lista.py:387`, `app/ponto/services/regularizacao.py:52`, `app/ponto/services/justificativa.py:84`.
+
+## 3. Guarda global
+
+**Não encontrei bloqueio global por perfil colaborador.** A lista de middlewares está em `app/config/settings/base.py:54`. O gate de plataforma julga dispositivo e plataforma, enquanto `ServiceClassMiddleware` controla carga. `app/core/middleware.py:253`, `app/core/service_class.py:65`.
+
+O RBAC é aplicado mediante chamadas explícitas a `tem_acao` ou seus decorators. `app/colaboradores/mixins.py:322,334`.
+
+## 4. Exposição sem login
+
+**Uma view confirmada, com dois renderizadores vulneráveis.**
+
+| Rota | View |
+|---|---|
+| `/live-cell/<tipo>/<ident>/` | `live_cell`, app/core/live_cell.py:18. Renderizadores em app/core/cell.py:7 e app/colaboradores/painel_cell.py:75. |
+
+As verificações públicas de holerite exigem HMAC ou link assinado. A verificação de PDF de chamado exige seu hash próprio. Essas rotas foram excluídas da fila. `app/holerite/views.py:870,893,1411`, `app/holerite/comprovante.py:105`, `app/chamados/views.py:1223`.
+
+## 5. Universo
+
+Contagem estática por declaração de rota, incluindo aliases. Consideradas guardas de ação, perfil, titularidade, credencial própria e destino protegido.
+
+| Arquivo de rotas | Total | Com guarda | Sem guarda |
+|---|---:|---:|---:|
+| app/api/urls.py:9 e urls_core.py:7 | 97 | 90 | 7 |
+| app/chamados/urls.py:9 | 47 | 47 | 0 |
+| app/colaboradores/urls.py:7 | 66 | 65 | 1 |
+| app/comunicados/urls.py:7 | 9 | 8 | 1 |
+| app/core/urls.py:14 | 63 | 56 | 7 |
+| app/escala/urls.py:7 | 27 | 27 | 0 |
+| app/ferias/urls.py:6 | 20 | 20 | 0 |
+| app/folha/urls.py:6 | 27 | 27 | 0 |
+| app/holerite/urls.py:6 | 27 | 27 | 0 |
+| app/inteligencia/urls.py:6 | 6 | 6 | 0 |
+| app/pautas/urls.py:7 | 7 | 7 | 0 |
+| app/ponto/urls.py:8 | 70 | 64 | 6 |
+| app/relatorios/urls.py:8 | 26 | 26 | 0 |
+| app/config/urls*.py:4 | 10 | 4 | 6 |
+| **Total** | **502** | **474** | **28** |
+
+Das 28 rotas sem guarda, cinco apresentam a exposição acima e 23 devolvem conteúdo fora do universo de dados pessoais pesquisado.
+
+Foram inventariadas 533 declarações, incluindo 28 inclusões de URLconf e três montagens do Django Admin. As rotas geradas internamente pelo Admin, a configuração efetiva em produção, os 720 usuários informados e a reprodução HTTP dos achados ficam [nao verificado].
+
+Nenhum arquivo criado, editado ou apagado.
 
 ## 19/12 15:47 · sessao 029d50828b66 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -1924,544 +2011,4 @@ Aplicar individualmente a partir da raiz.
 
 LEI-AKITA: origem=app/ponto/portas/celula.py:248, testemunha=CelulaDia e LogAuditoria, RED=veto/regeneração/trilha [nao verificado], quem-mais-le=contrato da lavra, juizes novos=0, padrao=fitness function.
 
-## 19/12 14:29 · sessao fc4488bd591b · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_aviso_abono_portas_f2.py:115.
-
-## Entrega
-
-- Lançamento, aprovação individual e edição consultam o juiz sobre a ausência devolvida pelo ato, dentro da transação. `app/ponto/views.py:2580`, `:2811`, `:2862`, `:3019`.
-- Aprovação em lote agrega datas por colaborador e preserva os contadores. `app/ponto/views.py:2388`.
-- Resolver lote recebe as datas já julgadas e monta um aviso consolidado. `app/ponto/services/veredito_celula.py:540`, `app/ponto/views.py:3640`.
-- A tela recupera e consome o toast após a recarga. `app/templates/ponto/ausencias.html:212`, `:314`.
-- 17 testes RED escritos, com relógio congelado, incluindo atomicidade, madrugada, retratação, estados, contadores e recarga. `app/ponto/tests/test_aviso_abono_portas_f2.py:47`, `:115`.
-
-Verificações locais realizadas incluem sintaxe Python e JavaScript, simulação isolada da recuperação do toast e aplicabilidade dos nove diffs de mutação abaixo. Os arquivos envolvidos estão identificados nos respectivos blocos.
-
-Execução dos REDs, GREEN, mortes dos mutantes, smoke Chromium e suite pelo Code [nao verificado]. [nao verificado]
-
-## Mutantes
-
-Cada bloco é independente e aplicável sobre a cura entregue. A mordida indicada é a esperada [nao verificado].
-
-**M1 — Lançamento sem aviso.** `app/ponto/tests/test_aviso_abono_portas_f2.py:115`, `:181`.
-
-```diff
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -2541,3 +2541,3 @@
-             from ponto.services.ausencia import (
--                criar_ausencia, AusenciaInvalida, datas_de_abono_com_batidas, texto_aviso_abono_com_batidas,
-+                criar_ausencia, AusenciaInvalida,
-             )
-@@ -2579,3 +2579,3 @@
-                             _gravar_colab(colab, 'situacao', {'situacao': 'afastado'})
--                        aviso_abono = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(ausencia))
-+                        aviso_abono = ''
-                 except Exception:                                   # noqa: BLE001 -- limpa e SOBE inteira
-```
-
-**M2 — Aprovação individual sem aviso dos irmãos.** `app/ponto/tests/test_aviso_abono_portas_f2.py:204`, `:224`.
-
-```diff
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -2770,3 +2770,3 @@
-         AusenciaInvalida, abrir_decisao_individual, gate_aprovacao_ausencia,
--        datas_de_abono_com_batidas, texto_aviso_abono_com_batidas,
-+        texto_aviso_abono_com_batidas,
-     )
-@@ -2810,3 +2810,3 @@
-                                       confirmado=_irmao.pk != a.pk or confirmado)
--                datas_aviso.update(datas_de_abono_com_batidas(decidido))
-+                datas_aviso.update(())
-                 if _irmao.pk == a.pk:
-```
-
-**M3 — Aprovação em lote sem datas julgadas.** `app/ponto/tests/test_aviso_abono_portas_f2.py:246`, `:296`.
-
-```diff
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -2367,3 +2367,3 @@
-     from ponto.services.ausencia import (
--        AusenciaInvalida, datas_de_abono_com_batidas, texto_aviso_abono_com_batidas,
-+        AusenciaInvalida, texto_aviso_abono_com_batidas,
-     )
-@@ -2387,3 +2387,3 @@
-                                decisor=request.user)
--                datas_aviso = datas_de_abono_com_batidas(a)
-+                datas_aviso = []
-                 if datas_aviso:
-```
-
-**M4 — Edição de tipo e faixa sem aviso.** `app/ponto/tests/test_aviso_abono_portas_f2.py:323`, `:339`, `:349`.
-
-```diff
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -2962,3 +2962,3 @@
-     from .services.ausencia import (
--        AusenciaInvalida, editar_ausencia_registro, datas_de_abono_com_batidas, texto_aviso_abono_com_batidas,
-+        AusenciaInvalida, editar_ausencia_registro,
-     )
-@@ -3018,3 +3018,3 @@
-                                                 'minutos': a.minutos})
--                    aviso_abono = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(a))
-+                    aviso_abono = ''
-             except AusenciaInvalida as e:
-```
-
-**M5 — Edição de período parcial sem aviso.** `app/ponto/tests/test_aviso_abono_portas_f2.py:374`, `:384`.
-
-```diff
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -2851,5 +2851,3 @@
-     from django.db import transaction
--    from ponto.services.ausencia import (
--        AusenciaInvalida, datas_de_abono_com_batidas, texto_aviso_abono_com_batidas,
--    )
-+    from ponto.services.ausencia import AusenciaInvalida
-     volta = reverse('ponto:lista_ausencias')
-@@ -2861,3 +2859,3 @@
-             a = _a4_decidir(a, 'aprovada', por=request.user, request=request, hora_ini=ini, hora_fim=fim)
--            aviso_abono = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(a))
-+            aviso_abono = ''
-     except (AusenciaInvalida, ValueError, Ausencia.DoesNotExist) as e:
-```
-
-**M6 — Resolver lote volta a descartar as datas.** `app/ponto/tests/test_aviso_abono_portas_f2.py:415`, `:428`.
-
-```diff
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -3611,3 +3611,2 @@
-             oks.append('%s: %s' % (data.strftime('%d/%m'), '; '.join(r['acoes']) or 'nada a escrever'))
--            datas_aviso.update(r['datas_aviso_abono'])
-         else:
-```
-
-**M7 — Dia civil substitui o dia do turno.** A saída às 07h passa a acender D+1. `app/ponto/tests/test_aviso_abono_portas_f2.py:148`.
-
-```diff
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -267,3 +267,3 @@
-     from ponto.catalogo.ausencias import ABONA
--    from ponto.turnos import batidas_do_dia_turno, dias_da_ausencia
-+    from ponto.turnos import batidas_apuraveis, dias_da_ausencia
- 
-@@ -275,3 +275,7 @@
-                            inicio or ausencia.data, fim)
--    return [dia for dia in dias if batidas_do_dia_turno(ausencia.colaborador_id, dia)]
-+    return [dia for dia in dias if batidas_apuraveis(
-+        ausencia.colaborador_id,
-+        timezone.make_aware(datetime.datetime.combine(dia, datetime.time.min)),
-+        timezone.make_aware(datetime.datetime.combine(dia, datetime.time.max)),
-+    ).exists()]
- 
-```
-
-**M8 — Aviso informativo entra na recusa crítica.** `app/ponto/tests/test_aviso_abono_portas_f2.py:115`, `:137`.
-
-```diff
---- a/app/ponto/views.py
-+++ b/app/ponto/views.py
-@@ -2620,3 +2620,3 @@
-                 _msg_aus += ' | ' + ' | '.join(_avisos)
--            return resposta_acao(request, tipo='aviso' if _avisos and not aviso_abono else 'sucesso', msg=_msg_aus, redirect_url=reverse('ponto:lancar_ausencia'))
-+            return resposta_acao(request, tipo='aviso' if _avisos else 'sucesso', msg=_msg_aus, redirect_url=reverse('ponto:lancar_ausencia'))
-         except Exception as e:
-```
-
-**M9 — Toast perdido na recarga.** `app/ponto/tests/test_aviso_abono_portas_f2.py:449`.
-
-```diff
---- a/app/templates/ponto/ausencias.html
-+++ b/app/templates/ponto/ausencias.html
-@@ -315,3 +315,2 @@
-   hxToast(d.msg, !d.ok);
--  history.replaceState({...history.state, ausenciaLote: {msg: d.msg, tipo: d.ok ? 'sucesso' : 'erro'}}, '');
-   setTimeout(function(){ location.reload(); }, 900);
-```
-
-**LEI-AKITA:** origem=app/ponto/services/ausencia.py:260, testemunha=datas_de_abono_com_batidas, RED=test_aviso_abono_portas_f2, juizes novos=0, padrao=Single Source of Truth.
-
-## 19/12 14:25 · sessao cd501a2ba54a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, medir frota e submeter ao opus | onde: app/ponto/propositor.py:358.
-
-**Construção entregue nos dois arquivos autorizados.**
-
-- Leitura dos marcos congelados pela autoridade `ec.marcos_do_dia(dia, celulas=celulas)`. [app/ponto/propositor.py:358](app/ponto/propositor.py#L358)
-- REDs simétricos usando os produtores reais, com conferência do DNA preservado e das PKs atribuídas ao dia. [app/ponto/tests/test_propositor_dia_do_juiz.py:95](app/ponto/tests/test_propositor_dia_do_juiz.py#L95)
-- Controles de igualdade, DNA sem marcos e célula ausente. [app/ponto/tests/test_propositor_dia_do_juiz.py:122](app/ponto/tests/test_propositor_dia_do_juiz.py#L122) e [app/ponto/tests/test_propositor_dia_do_juiz.py:183](app/ponto/tests/test_propositor_dia_do_juiz.py#L183)
-
-**Mutante M1 — retorno ao template vivo**
-
-```diff
---- a/app/ponto/propositor.py
-+++ b/app/ponto/propositor.py
-@@ -358,1 +358,1 @@
--    hi, hf, hii, hfi = ec.marcos_do_dia(dia, celulas=celulas)
-+    hi, hf, hii, hfi = ec.tipo_escala.marcos_do_dia(dia)
-```
-
-Mortes esperadas nos dois REDs históricos, linhas 149 e 153. [nao verificado]
-
-**Mutante M2 — retirada da alimentação**
-
-```diff
---- a/app/ponto/propositor.py
-+++ b/app/ponto/propositor.py
-@@ -358,1 +358,1 @@
--    hi, hf, hii, hfi = ec.marcos_do_dia(dia, celulas=celulas)
-+    hi, hf, hii, hfi = ec.marcos_do_dia(dia)
-```
-
-Morte esperada pelo SELECT adicional de célula, violando o teto de consultas em `app/ponto/tests/test_propositor_dia_do_juiz.py:161`. [nao verificado]
-
-**Verificações realizadas**
-
-- Sintaxe dos dois arquivos e `git diff --check` aprovados.
-- Régua posicional pura executada com 09h e 13h. Quatro marcos produziram furo `S`, dois marcos produziram completude. [app/ponto/propositor.py:277]
-- REDs ORM, mortes dos mutantes, suite e medida de impacto na frota pendentes do Code. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=L-020, testemunha=EscalaColaborador.marcos_do_dia, RED=app/ponto/tests/test_propositor_dia_do_juiz.py:149, quem-mais-le=chamados/reconciliador.py:113,142,171 + chamados/services/disputa_emissao.py:140 + ponto/management/commands/processar_alertas_turno.py:204, juizes novos=0, padrao=Single Source of Truth.
-
-## 19/12 14:25 · sessao 704f95a92ae3 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: executar a sonda no tenant | onde: app/chamados/models.py:1367
-
-O coletor `premissa_regularizada()` devolve `True` imediatamente quando o chamado aponta para uma J aprovada. Para medir também a situação efetiva do dia, a sonda consulta `_celula_furada(para='folha')`, distinguindo dia sem furo, furado e indeterminado. `app/chamados/models.py:1367-1368`, `app/chamados/juizes.py:520-585`.
-
-A cronologia da origem usa o carimbo `resolvido_em`. O instante exato do reenvio e da vinculação permanece [nao verificado]. `app/chamados/models.py:274-277`, `app/chamados/services/vinculos.py:81-90`.
-
-```python
-import logging
-from collections import defaultdict
-from datetime import timedelta
-
-from django.core.management import get_commands
-from django.db import connection, transaction
-from django.db.models import F, Q
-from django.utils import timezone
-
-from chamados.catalogo.motor import VIVOS, TERMINAIS, VIAS_ENCERRAMENTO
-from chamados.catalogo.modulos import COBRANCAS_DO_TURNO
-from chamados.juizes import _celula_furada, dia_do_fato
-from chamados.models import ChamadoColaborador as CH
-from core.models import LogAuditoria
-from ponto.janelas import janela_atual
-from ponto.models import Justificativa as J
-
-# VIVOS e TERMINAIS: app/chamados/catalogo/motor.py:24-31
-# COBRANCAS_DO_TURNO: app/chamados/catalogo/modulos.py:83
-# Envelope: app/ponto/services/justificativa.py:107-111
-ENVELOPE = "justificativa_colab"
-MODULOS = (*COBRANCAS_DO_TURNO, ENVELOPE)
-TODOS = ("*",) * 5
-
-
-def sonda():
-    if (
-        connection.vendor != "postgresql"
-        or getattr(connection, "schema_name", None) in (None, "public")
-        or not connection.get_autocommit()
-    ):
-        raise RuntimeError("tenant/transacao")
-
-    dados = defaultdict(lambda: (set(), set(), set()))
-    dias = {}
-
-    def contar(medida, dimensoes=(), j=None, ch=None):
-        js, chamados, colabs = dados[(medida, *dimensoes)]
-        if j is not None:
-            js.add(j.pk)
-            colabs.add(j.colaborador_id)
-        if ch is not None:
-            chamados.add(ch.pk)
-
-    def cronologia(j):
-        origem = j.chamado_origem.resolvido_em
-        if not origem or not j.aprovada_em:
-            return "sem_carimbo"
-        if origem < j.aprovada_em:
-            return "origem_antes"
-        if origem > j.aprovada_em:
-            return "origem_depois"
-        return "mesmo_instante"
-
-    def dimensoes(j, ch):
-        # Competencia pelo corte da empresa.
-        # app/ponto/janelas.py:23-76
-        mes = (
-            timezone.localtime(j.aprovada_em).strftime("%Y-%m")
-            if j.aprovada_em else "sem_carimbo"
-        )
-        competencia = janela_atual(
-            j.data_turno, j.colaborador.empresa
-        )[1].strftime("%Y-%m")
-        origem = j.chamado_origem.modulo_origem
-        alvo = ch.modulo_origem
-        tempo = cronologia(j)
-
-        return {
-            TODOS,
-            (tempo, "*", "*", "*", "*"),
-            ("*", origem, "*", "*", "*"),
-            ("*", "*", alvo, "*", "*"),
-            ("*", "*", "*", mes, "*"),
-            ("*", "*", "*", "*", competencia),
-            ("*", origem, alvo, mes, competencia),
-            (tempo, origem, alvo, mes, competencia),
-        }
-
-    medidas = (
-        "Q1_VIVAS",
-        "Q2_APROVACAO_MAIS24H",
-        "Q2_VIDA_OBSERVADA_MAIS24H",
-        "Q2_SEM_DATA_APROVACAO",
-        "Q2_PREMISSA_REGULARIZADA",
-        "Q2_DIA_SEM_FURO",
-        "Q2_DIA_FURADO",
-        "Q2_DIA_INDETERMINADO",
-        "Q2_MAIS24H_E_DIA_SEM_FURO",
-        "Q2_DIA_ALVO_DIVERGENTE",
-        "Q2_DIA_ALVO_DESCONHECIDO",
-    )
-
-    for medida in medidas:
-        contar(medida, TODOS)
-
-    for medida in (
-        "Q0_APROVADAS_ORIGEM_TERMINAL",
-        "Q3_PENDENTES_ORIGEM_TERMINAL",
-        "Q3_ENVELOPE_QUALQUER_ESTADO",
-        "Q3_ENVELOPE_VIVO",
-        "Q3_COBRANCA_VIVA",
-        "Q3_UNIAO_VIVA",
-        "Q4_APROVADAS_30D_ORIGEM_TERMINAL",
-        "Q4_LIGADO_ENCERRADO_DEPOIS",
-        "Q4_OUTRO_LIGADO_ENCERRADO_DEPOIS",
-        "Q4_LIGADO_TERMINAL_SEM_CARIMBO",
-    ):
-        contar(medida)
-
-    with transaction.atomic(durable=True):
-        with connection.cursor() as cursor:
-            cursor.execute(
-                "SET TRANSACTION ISOLATION LEVEL "
-                "REPEATABLE READ, READ ONLY"
-            )
-
-        agora = timezone.now()
-        limite24 = agora - timedelta(hours=24)
-        limite30 = agora - timedelta(days=30)
-
-        # Origem historica e ponteiro atual:
-        # app/ponto/models.py:169-181
-        # app/chamados/models.py:83-87
-        base = J.objects.filter(
-            status__in=("aprovada", "pendente"),
-            chamado_origem__modulo_origem__in=COBRANCAS_DO_TURNO,
-            chamado_origem__status_local__in=TERMINAIS,
-        )
-
-        for j in base.select_related("chamado_origem").iterator(1000):
-            if j.status == "aprovada":
-                contar("Q0_APROVADAS_ORIGEM_TERMINAL", (), j)
-                contar(
-                    "Q0_APROVADAS_ORIGEM_TERMINAL",
-                    (cronologia(j),), j,
-                )
-                if j.aprovada_em and limite30 <= j.aprovada_em <= agora:
-                    contar("Q4_APROVADAS_30D_ORIGEM_TERMINAL", (), j)
-            else:
-                contar("Q3_PENDENTES_ORIGEM_TERMINAL", (), j)
-
-        alvos = CH.objects.filter(
-            justificativa_relacionada_id__in=base.order_by().values("pk"),
-            modulo_origem__in=MODULOS,
-        ).filter(
-            Q(status_local__in=VIVOS)
-            | Q(
-                modulo_origem=ENVELOPE,
-                justificativa_relacionada__status="pendente",
-            )
-            | Q(
-                status_local__in=TERMINAIS,
-                justificativa_relacionada__status="aprovada",
-                justificativa_relacionada__aprovada_em__gte=limite30,
-                justificativa_relacionada__aprovada_em__lte=agora,
-            )
-        ).select_related(
-            "justificativa_relacionada__chamado_origem",
-            "justificativa_relacionada__colaborador__empresa",
-            "colaborador", "celula",
-        ).order_by("pk")
-
-        comandos = {"sistema:" + c for c in get_commands()}
-
-        for ch in alvos.iterator(500):
-            j = ch.justificativa_relacionada
-            vivo = ch.status_local in VIVOS
-
-            if j.status == "pendente":
-                if ch.modulo_origem == ENVELOPE:
-                    contar("Q3_ENVELOPE_QUALQUER_ESTADO", (), j, ch)
-                    if vivo:
-                        contar("Q3_ENVELOPE_VIVO", (), j, ch)
-                elif vivo:
-                    contar("Q3_COBRANCA_VIVA", (), j, ch)
-                    contar("Q3_COBRANCA_VIVA", (ch.modulo_origem,), j, ch)
-                if vivo:
-                    contar("Q3_UNIAO_VIVA", (), j, ch)
-                continue
-
-            # Trilha canonica de transicao:
-            # app/chamados/models.py:324-333
-            # app/core/models.py:295-307
-            trilha = LogAuditoria.objects.filter(
-                modelo="ChamadoColaborador",
-                objeto_id=ch.pk,
-                acao="estado_chamado",
-                criado_em__lte=agora,
-            ).order_by("-criado_em", "-pk")
-
-            if vivo:
-                chave = (j.colaborador_id, j.data_turno)
-
-                if chave not in dias:
-                    # Juiz do dia usado pelo coletor da premissa.
-                    # app/chamados/juizes.py:520-585
-                    # app/chamados/models.py:1406-1408
-                    dias[chave] = _celula_furada(
-                        j.colaborador, j.data_turno.isoformat(),
-                        para="folha",
-                    )
-
-                furo = dias[chave]
-
-                # Coletor real do gate de fechamento.
-                # app/chamados/models.py:810-834,1353-1368
-                regularizada = ch.premissa_regularizada(para="folha")
-
-                # Ultimo renascimento observado na trilha.
-                # app/chamados/models.py:281-283,324-333
-                reabertura = trilha.filter(
-                    valor_antes__status_local__in=TERMINAIS,
-                    valor_depois__status_local__in=VIVOS,
-                ).values_list("criado_em", flat=True).first()
-
-                mais24 = bool(
-                    j.aprovada_em and j.aprovada_em < limite24
-                )
-                vida24 = mais24 and max(
-                    ch.criado_em,
-                    reabertura or ch.criado_em,
-                    j.aprovada_em,
-                ) < limite24
-
-                # Dia canonico do alvo, inclusive divergencia da J.
-                # app/chamados/juizes.py:90-131
-                dia_alvo = dia_do_fato(ch, fortes=True)
-
-                testes = ( [nao verificado]
-                    True,
-                    mais24,
-                    vida24,
-                    j.aprovada_em is None,
-                    regularizada is True,
-                    furo is False,
-                    furo is True,
-                    furo is None,
-                    mais24 and furo is False,
-                    dia_alvo is not None and dia_alvo != j.data_turno,
-                    dia_alvo is None,
-                )
-
-                for grupo in dimensoes(j, ch):
-                    for medida, resultado in zip(medidas, testes): [nao verificado]
-                        contar(medida, grupo)
-                        if resultado:
-                            contar(medida, grupo, j, ch)
-                continue
-
-            # Q4: encerramento posterior pelo carimbo canonico.
-            # app/chamados/models.py:266-279
-            if not ch.resolvido_em:
-                contar("Q4_LIGADO_TERMINAL_SEM_CARIMBO", (), j, ch)
-                continue
-
-            if not j.aprovada_em < ch.resolvido_em <= agora:
-                continue
-
-            contar("Q4_LIGADO_ENCERRADO_DEPOIS", (), j, ch)
-
-            papel = "origem" if ch.pk == j.chamado_origem_id else "outro"
-            if papel == "outro":
-                contar("Q4_OUTRO_LIGADO_ENCERRADO_DEPOIS", (), j, ch)
-
-            fecho = trilha.filter(
-                criado_em__gte=ch.resolvido_em,
-                valor_antes__status_local__in=VIVOS,
-                valor_depois__status_local__in=TERMINAIS,
-            ).values(
-                "usuario_id", "ator", "valor_depois__via",
-            ).first() or {}
-
-            # Autoria declarada e via canonica.
-            # app/core/observ.py:22-32,113-127
-            # app/chamados/catalogo/motor.py:88-96
-            usuario = fecho.get("usuario_id")
-            ator = fecho.get("ator")
-            via = fecho.get("valor_depois__via")
-            if via not in VIAS_ENCERRAMENTO:
-                via = ch.via_encerramento
-
-            contar(
-                "Q4_POR_ATOR_VIA",
-                (
-                    cronologia(j),
-                    papel,
-                    j.chamado_origem.modulo_origem,
-                    ch.modulo_origem,
-                    str(usuario) if usuario is not None else "-",
-                    ator if ator in comandos else "-",
-                    via if via in VIAS_ENCERRAMENTO else "-",
-                    "trilha" if fecho else "sem_trilha",
-                ),
-                j, ch,
-            )
-
-    print("INSTANTE", agora.isoformat())
-    print("MEDIDAS: dimensoes | justificativas chamados colabs")
-    print("Q1/Q2: cronologia modulo_origem modulo_alvo mes competencia")
-    print("Q4_POR_ATOR_VIA: cronologia papel origem alvo uid comando via trilha")
-
-    for chave, conjuntos in sorted(dados.items()):
-        print(*chave, "|", *(len(s) for s in conjuntos))
-
-
-# Evita que mensagens internas exponham contexto pessoal.
-nivel_anterior = logging.root.manager.disable
-try:
-    logging.disable(logging.CRITICAL)
-    sonda()
-except Exception:
-    print("ERRO", 1)
-finally:
-    logging.disable(nivel_anterior)
-
-print("FIM")
-```
-
-- `Q2_APROVACAO_MAIS24H` mede a exposição atual após 24 horas da aprovação. `Q2_VIDA_OBSERVADA_MAIS24H` considera também a criação e o último renascimento registrado. A continuidade histórica do ponteiro está [nao verificado]. `app/chamados/models.py:81-87,281-283,332-333`.
-- `Q2_DIA_SEM_FURO` inclui as coberturas reconhecidas pelo juiz da folha. `app/chamados/juizes.py:520-585`.
-- `Q4_POR_ATOR_VIA` identifica a autoria pela trilha de transição e conserva a via canônica quando falta autoria. `app/chamados/models.py:266-277,332-333`.
-
-Execução da sonda e incidência na frota [nao verificado].
-
-_5069 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5072 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
