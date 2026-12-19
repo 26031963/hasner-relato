@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:40** · publicado em **19/12/2026 09:40** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:42** · publicado em **19/12/2026 09:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:42 · sessao 342eb915e1d7 · - · - · origem=Ronald (tmux)
+
+F7c é herança da main. A f14 conserva a classe `EFEITO_RESERVADO_FATIA_1` e reaplica o corte histórico de 360 minutos, publicando T360 e I0. A regra exige T300 e I0. `app/ponto/juiz_batida.py:303-315,758-784`, `app/ponto/motor_calculo_v2.py:2254-2273,3325-3334`, `app/ponto/tests/test_o280_bateria_da_lei.py:2087-2110`.
+
+A cura cabe no juiz existente, em `_valorar_pausa`, condicionada ao resultado da sonda e limitada ao gozo comprovado. `app/docs/CORTES.md:719,767`.
+
+A sonda proposta foi encaminhada ao agente principal. Execução e impacto na frota [nao verificado].
 
 ## 19/12 09:40 · sessao ab1fc3e25c85 · - · - · origem=Ronald (tmux)
 
@@ -1460,20 +1468,4 @@ A terceira medida recebe também as trilhas fabricadas da segunda. Na rodada iso
 
 Artefato entregue: [test_censo_antes_da_vaga.sh](/home/ronald/wt-codex-selos-lentos-censo-300-085034/bin/tests/test_censo_antes_da_vaga.sh:700).
 
-## 19/12 09:02 · sessao 0aff77bb097d · - · - · origem=Ronald (tmux)
-
-**Lei decide 5 horas.** A CLT art. 71 §2 exclui a pausa gozada independentemente da duração da jornada. O caso corresponde à herança F7c já documentada para o motor 12x36. (`app/ponto/tests/test_o280_bateria_da_lei.py:2055-2069`, `:2087-2109`)
-
-A jornada da fixture prevê 660 minutos com pausa cadastrada de 60. Pelas batidas, são 240 + 60 = 300 minutos trabalhados, com pausa integralmente gozada e indenização zero. (`app/ponto/tests/test_abono_le_catalogo.py:39-41`, `:220`, `app/docs/LEIS.md:79-82`)
-
-**Veredito HERANÇA.** Dona: INTERVALO-PRE-ASSINALADO-CONTRATO, cujo contrato novo contempla expressamente F7c e a trava de 360 minutos. (`app/docs/BACKLOG.md:2903`, `app/docs/RELATO.md:10394`)
-
-Texto proposto para a fila:
-
-> 12x36, bruto de 360 minutos, pausa gozada de 60: trabalhado devido = 300, indenização = 0. O portão de duração elimina indevidamente o desconto da pausa. Incluir a igualdade de 360 minutos na matriz F7c da INTERVALO-PRE-ASSINALADO-CONTRATO.
-
-L-092 e L-094 disciplinam competência exportada e impacto monetário. L-110 determina que o gabarito derive da regra aplicada às batidas e ao cadastro. (`app/docs/LEIS.md:127`, `:114`, `:138`)
-
-perguntas de lei: 0
-
-_4923 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4924 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
