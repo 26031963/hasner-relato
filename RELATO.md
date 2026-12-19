@@ -966,6 +966,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:01 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8 relargadas na mesma espera, sem criar app/logs e app/media vazias na copia (a causa do vermelho da volta_p9b)
 - 02:01 colhido B3-SOLTA-INSTAVEL selo_rm_p9c/r.rc (02:01 rc=0): mesmo selo, mesma arvore 382022dc4, verde e sem aviso; causa do vermelho da volta_p9b confirmada
 - 02:01 colhido REGISTRO-LIMPO peneira/d4/r.rc (01:59 rc=0): lote 4 de dinheiro; entra no relato da peneira
+- 02:04 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_f21/r.rc (02:03 rc=0): piso de adesao pelo mesmo mapa historico nos tres comandos; commit 5ef98feb6 na copia, ruff limpo; recorte (RED + 8 mutantes) e volta_j2 no ar
+- 02:06 colhido REGISTRO-LIMPO peneira/r1/r.rc (02:05 rc=0): lote r1, 26 achados; entra no relato da peneira
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
