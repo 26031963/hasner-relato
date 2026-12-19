@@ -566,6 +566,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `APP-AVISOS-E-CHAMADOS-1912-0955` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `ORDEM-VIVA-1912-1005` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `ORDEM-VIVA-1912-1012` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `CAMINHO-DO-20-1912-1020` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `B3-SOLTA-ESPERA-COM-PRAZO-1812-2335` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `LIBERA-B3-PREVISTO-1812-2400` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `MOTOR-879-AO-DP-1812-2320` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
