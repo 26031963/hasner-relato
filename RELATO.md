@@ -1,3 +1,9 @@
+lei: PIRAMIDE-DOS-JUIZES P1 | PERGUNTA 1, espera corte literal do Ronald (L-117) -- (19/12 19:40) qual leitura entre camadas a guarda deve aceitar? O aval de 06/12 diz que ninguem pula camada, mas o juiz da competencia fechada le outro juiz e tambem o holerite cru, por corte de 24/10. Universo: 1.031 faces em 623 fichas; com dinheiro, 216 faces em 124 fichas.
+  (A) uma camada por vez, com excecao so para o que a lei ja autoriza. Custo: ate 623 fatias de migracao, mais o desenho e a guarda; risco de criar intermediario sem uso.
+  (B) ler direto a autoridade do fato quando ela responde a pergunta inteira, com composicao declarada, sem ciclo e sem recalcular. Custo: 35 fatias no 1o lote (34 fichas de dinheiro e a HL31), mais o desenho e a guarda; risco de uma classificacao errada esconder um segundo juiz. Recomendada.
+  Leis lidas que nao respondem: L-002 e L-007 (quem decide e quem grava, nao quem le quem), L-024 e L-095 (so previsto e dinheiro do dia), CORTES.md:87 (so aquele juiz). Laudo: logs/PIRAMIDE-DOS-JUIZES/leis_p1_1/r.md
+lei: LEITURA-LONGA-1912-1930 item 2 | espera Ronald -- (19/12 19:40) conferencia vermelha em 2 pontos, so no item 2: (i) leitura antes do primeiro da fila contraria a ORDEM-VIVA-1912-1012 (CORTES.md:822), e o texto nao diz corte Ronald; (ii) segurar toda obra nova e mais amplo que a PECA-E-PISTA (PROMPTS.md:3906), que segura so a fila livre e com as duas pistas cheias. Os itens 1 e 3 passaram. Ate a resposta vale o mais restritivo: obra nova fica no BACKLOG sem construtor, e obra ja aprovada anda.
+
 PAREI: censo-ENTRADA-DE-OBRA-1112-1620 | RESPONDIDA por censo com arquivo:linha no brief (19/12 16:14, construtor_cl1 em voo)
 
 PAREI: ! APP-MENSAGENS-MSG-0 aval | RESPONDIDA por Ronald (14:29, LIBERA-B3-APP-MSG0-V2-1912-1430) -- (19/12 14:25) so a fatia da contagem do encerramento; a c22 segue no ar. A conferencia do aval LIBERA-B3-APP-MSG0-1912-1350 saiu vermelha em 1 ponto: o DESENHO diz que a aprovacao encerra a cobranca ligada, e isso nao vale quando a origem ja estava encerrada ou e de outro modulo (app/ponto/services/justificativa.py:222-229), caso que o opus final ja tinha posto na fila. Saida: aval com o DESENHO corrigido, ou a linha do Ronald `aval sem conferencia LIBERA-B3-APP-MSG0-1912-1350: <motivo>`. Laudo: logs/avais/LIBERA-B3-APP-MSG0-1912-1350/r.md
@@ -1878,6 +1884,15 @@ DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_gv1 (gaveta), construtor_rj1 
 - 19:27 colhido O-OUTBOX-PUSH-ANTES-DO-COMMIT leitura_pc1/r.rc (19:21 rc=0). Medido em prod 19:26 (medida_1/saida.txt): PORTA-CONFERE-TRAVA-C3 nao abre, 0 disputas em que so a tranca cala a resposta e 0 de 15 periodos reabertos.
 - 19:27 colhido A4-FILA-DO-OPUS leitura_af1/r.rc (19:24 rc=0): nao abre. Medido em prod 19:26: os estados abertos e as palavras de espera sao o mesmo conjunto, e ha 0 ferias em estado aberto; o item do Historico ja foi curado em 17/12. Fica na reserva.
 - 19:27 colhido O38 leitura_vm1/r.rc (19:25 rc=0): o aviso de ponto gravado sai tambem quando a resposta nao cria batida; alcance atual em medicao.
+- 19:40 DESPACHO LEITURA-LONGA-1912-1930: a (DIA, dossies do censo_16), b (ESMERIL, contratos das etapas 3, 4 e 5), c (PIRAMIDE, leis da P1) -> Codex; largadas 19:30, antes de eu colher a conferencia do aval
+- 19:40 colhido LEITURA-LONGA-1912-1930 r.rc (19:31 rc=0): vermelho so no item 2; as tres leituras sao permitidas e seguem; a correcao do item 2 esta no topo, para o Ronald
+- 19:40 colhido PIRAMIDE-DOS-JUIZES leis_p1_1/r.rc (19:38 rc=0): tres das quatro camadas ja tem lei escrita; falta 1 corte, a matriz de leitura entre camadas; pergunta numerada no topo com duas opcoes e custo
+- 19:40 colhido ESMERIL-DA-FABRICA contratos_345_1/r.rc (19:38 rc=0): contratos das etapas 3, 4 e 5 escritos; 7 itens dependem da a13. As 3 perguntas do laudo nao sobem: a conferencia do RED e dos achados segue na sessao (cura-e-selos item 5 b), rota nova so se a obra precisar, VM exclusiva so na bateria de host (aval V2 das 18:10)
+- 19:40 PUXADA P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO -> vaga 1: construtor_mi1 no ar 19:39 sobre a rq1; confirmar hora implausivel passa a exigir motivo escrito e trilha; entrada aprovada 17:33, antes do aval das 19:30
+- 19:40 superado FOLGA-TRABALHADA-RESOLVE verif_ft1/r.rc (19:25 rc=3) e superado FOLGA-TRABALHADA-RESOLVE recorte_ft1/r.rc (19:25 rc=1): a ft2 substitui
+- 19:40 superado COMPETENCIA-PAGA-UM-JUIZ volta_s2/r.rc (19:23 rc=1), superado COMPETENCIA-PAGA-UM-JUIZ volta_k2/r.rc (19:23 rc=1) e superado COMPETENCIA-PAGA-UM-JUIZ verif_k2/r.rc (19:23 rc=3): 13 erros no montador do teste, um nome fora da lista; s3 01afb66a3 e k3 78fb94fce corrigem, volta_k3 e verif_s3 no ar
+- 19:40 superado VINCULO-DE-HOJE-FORA-DO-CENSO volta_rf1/r.rc (19:23 rc=1): 1 teste montava a fixture por create e o evento a encerrava; rf2 no ar com recorte, volta e verificador; o job que sobrou da rf1 na pista3 foi cancelado
+- 19:40 O38 medida (logs/O38/medida_1/saida.txt, 30 dias): 64 respostas de escolha, de 13 pessoas, sem batida criada recebem o aviso de ponto gravado; cura em validacao.py:912, mesmo arquivo da P14
 - 15:13 colhido ABONO-LE-O-CATALOGO verif_a8g_c/r.rc (15:11 rc=0): bloqueia 1, o mesmo da parte b (a semente cria atraso e saida antecipada numa combinacao que a admissao nova recusa). Triagem procedente
 - 15:13 ABONO-LE-O-CATALOGO a9 num brief so: trava dos donos nas tres portas de ferias e semente compativel. DECIDIDO PELA LEI PRINCIPIO 7b e contrato da a8 secao 1 item 4 ("os consumidores herdados conservam o modo atual de leitura"): palavra do dia e lista de faltas que leem o efeito vigente em dia ja lavrado vao a fila, porque a main ja faz igual e a troca mexe no 8792 do TXT | contestavel. PUXADA ABONO-LE-O-CATALOGO -> vaga 1, parte assim que a medicao de tempo da volta_j3b acabar, para nao disputar CPU com ela
 - 15:11 colhido APP-MENSAGENS-MSG-0 construtor_d2/r.rc (15:10 rc=0): 4 arquivos, diff lido e conforme o brief; testes ainda nao rodados. Cadeia recorte_d2 (controle, RED e 8 mutantes), volta_d2 e verif_d2 parte depois da volta_j3b. Saldo registrado pela D6: envelope novo de justificativa cuja origem historica ja encerrou segue vivo
@@ -14820,6 +14835,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 19:37:33 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:546bd2a6d1 (8218 car., na trilha privada)
 
 **19/12 19:31:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4fbb6c405e (3149 car., na trilha privada)
 
