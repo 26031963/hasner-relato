@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:20** · publicado em **19/12/2026 04:21** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:23** · publicado em **19/12/2026 04:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:23 · sessao fea81b8a27be · - · - · origem=Ronald (tmux)
+
+**39 e 40 — corrigir os casos.** As duas escalas são cadastradas em 22h–07h, sem horários de pausa, com duração padrão de 60 minutos e flag False. Os ciclos são 6x1 e 12x36, ambos com empresa CLT declarada. `app/ponto/tests/test_regua_por_fatia_na_janela.py:115-152`; `app/escala/models.py:105-109,241-251,928-932`.
+
+- **6x1, 23/09:** E22h, S07h do dia seguinte. 420 minutos de janela noturna + 120 de prorrogação − 60 de pausa = 480 minutos trabalhados, integralmente noturnos. 480 ÷ 52,5 = **9,14 h**. L-032, L-035, CLT art. 73 §§1º e 5º, `app/docs/LEIS.md:82,85`; `x_2_respostas_ronald.txt:3`.
+- **12x36, 10/10:** E22h, S07h do dia seguinte. 420 minutos noturnos e 120 diurnos. A pausa sai primeiro dos diurnos, restando 480 trabalhados e 420 noturnos. 420 ÷ 52,5 = **8 h**. L-035, CLT art. 59-A, parágrafo único, `app/docs/LEIS.md:85`; `x_2_respostas_ronald.txt:3`.
+
+**Total devido pela regra: 17,14 h noturnas**, com indenização zero pela flag False e pausa pre-assinalada. `app/docs/LEIS.md:79,82`; `app/docs/CORTES.md:719`.
+
+Declarar expressamente os 60 minutos e a flag False nas duas fixtures e mudar `NOT_FATIA_A` para `round(480 / 52.5, 2)`. A soma passa a 17,14. Conservar a rejeição de 16 h, que continuaria sendo o resultado de aplicar a régua 12x36 às duas fatias. O controle isolado, o espelho e o PDF devem cobrar os mesmos valores novos, sem mudar tolerâncias. `app/ponto/tests/test_regua_por_fatia_na_janela.py:96-99,124-132,160-216`; `app/docs/LEIS.md:115,138`.
+
+**42 — corrigir o caso.** A CCT fictícia está inicialmente cadastrada com prorrogação True, e a escala 6x1/base12x36 tem E22h de 02/07 e S07h de 03/07. Modo duração derivado, 60 minutos por default, sem marcos e flag False. `app/chamados/tests/test_o317_b1_lavra_unica.py:615-638`; `app/escala/models.py:105-109,241-251,928-932`.
+
+- Antes da edição, `(540 − 60) ÷ 52,5 = 9,14 h`.
+- Após a edição que desliga a prorrogação, os 60 minutos saem dos 120 diurnos, deixando `420 ÷ 52,5 = 8 h`.
+
+`app/docs/LEIS.md:82,85`; `x_2_respostas_ronald.txt:3`; `app/chamados/tests/test_o317_b1_lavra_unica.py:674-685,706-712`.
+
+O passivo adicional é diurno, com escala 08h–17h, saída 17h02 e entrada 08h03 validada. `app/chamados/tests/test_o317_passivo_pela_porta.py:43,58-63,93-97,130-139,157-168`.
+
+Declarar os 60 minutos e a flag False no tipo noturno, corrigir 10,29 para 9,14 na asserção da lavra e manter 8 h após a nova apuração. Conservar todas as verificações da baixa, da lavra única e da ausência de reapuração no consumo do pedido coberto. `app/chamados/tests/test_o317_b1_lavra_unica.py:627-630,656-712`.
+
+As conclusões financeiras pressupõem a validade cadastral dos 60 minutos. Execução dos testes [nao verificado]. Nenhuma escrita realizada. [nao verificado]
 
 ## 19/12 04:20 · sessao 0848a1b2c0b7 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1900,38 +1924,4 @@ Origem `app/ponto/precedencia.py:104`. Testemunha `_FAIXA_DE_TIPO`, `app/ponto/p
 
 Padrão Single Source of Truth. Juízes novos = 0. D3 preservada pelo escopo dos dois arquivos de teste. Certificação do RED-CERTO pendente pelo Code e pelo opus verificador [nao verificado]. [nao verificado]
 
-## 19/12 03:48 · sessao da696655bfa0 · LASTRO-FAIXA-SEM-DEFAULT · construtor · origem=Code
-
-RESUMO: bloqueia 10 | proximo: autorizar bordas D7 e conferir RED-CERTO pelo Code | onde: app/api/views.py:1558
-
-Construção entregue nos 12 arquivos autorizados, com 18 testes novos e 27 mutantes descritos. [nao verificado]
-
-**Relatório integral:** [r.md](/tmp/tmp.ShthHWiKnU/r.md). Contém os resultados esperados na BASE e na saída, referências por linha e os 27 blocos diff independentes, cuja aplicabilidade foi conferida com `git apply --check`.
-
-## Validação
-
-- A execução isolada de `faixa_de` confirmou quatro divergências na BASE e as 30 classificações esperadas na saída (`app/ponto/precedencia.py:50–109`).
-- O código desconhecido passou de `atestado` para `TipoSemFaixa`, com a mensagem exigida (`app/ponto/precedencia.py:96–109`).
-- AST dos 12 arquivos e `git diff --check` passaram.
-- Suite Django, RED de integração e morte dos mutantes [nao verificado]. A certificação cabe ao Code e ao opus. [nao verificado]
-
-## Bloqueios encontrados pelo D7
-
-| Borda | Local |
-|---|---|
-| Diagnóstico do dia futuro no app | `app/api/views.py:1558–1585` |
-| Lote de chamados espúrios | `app/chamados/services/feriado_reavaliar.py:24–41` |
-| Emissão de chamados | `app/ponto/management/commands/detectar_ausencias.py:623–625` |
-| Abriu e não bateu | `app/ponto/services/abriu_nao_bateu.py:123` |
-| Faltas de hoje | `app/ponto/services/faltas_de_hoje.py:61` |
-| Deslogados | `app/ponto/services/deslogados.py:166` |
-| Placar sem furo | `app/folha/services/sem_furo.py:28` |
-| Diagnóstico da semana na API | `app/api/views_mensageria.py:2136–2152` |
-| Selo antigo exige oito contadores | `app/ponto/tests/test_a6_vigia_familia_ausencia.py:141` |
-| Selo antigo exige rótulo de tipo inédito | `app/relatorios/tests/test_rotulo_ausencia_pdf.py:57–64` |
-
-A execução dessas bordas está [nao verificado]. Os casos e as alterações necessárias estão registrados no relatório, conforme D7.
-
-LEI-AKITA: origem=app/ponto/precedencia.py::faixa_de, testemunha=mapa _FAIXA_DE_TIPO, RED=ponto/tests/test_faixa_sem_default.py, quem-mais-le=censo do brief, juizes novos=0, padrao=Single Source of Truth.
-
-_4793 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4794 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
