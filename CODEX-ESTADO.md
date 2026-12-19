@@ -1,7 +1,221 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:43** · publicado em **19/12/2026 16:43** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:44** · publicado em **19/12/2026 16:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:44 · sessao d6b4739d1b3b · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 6 | proximo: fechar a abertura por motivo em branco e completar os contracasos do selo | onde: app/ponto/portas/celula.py:248
+
+## 1. Contrato antigo versus novo
+
+As cinco asserções retiradas em `x_1_diff.patch` tiveram os seguintes destinos.
+
+| Asserção antiga | Destino no contrato novo |
+|---|---|
+| `assertIn('colaborador_id=ec.colaborador_id', src)` | Veto comportamental ao colaborador com holerite. Linha 164. |
+| `assertEqual(len(_competencias_exportadas(...)), 1)` | Permanece nas linhas 73–78, inclusive por herança. |
+| `assertIn("apesar_da_lavra=''", ...)` | Chamada sem o argumento seguida de veto. Linhas 160–167. |
+| `assertIn('if apesar_da_lavra:', src)` | Veto e abertura exercitados nas linhas 164 e 184. |
+| `assertIn('GUARDA DE COMPETENCIA LAVRADA ABERTA POR ATO', src)` | Motivo integral conferido no JSON e na descrição. Linhas 193–194. |
+
+Referências ao arquivo `app/ponto/tests/test_contract_competencia_lavrada.py`.
+
+**FILA 1 — Perda de especificidade.** A chamada usando sempre o primeiro colaborador da empresa passaria pelos novos casos, pois `self.com` é criado primeiro e é o único colaborador regenerado. Também passaria uma descrição contendo o motivo sem identificar expressamente a abertura da guarda. O default literal deixou de ser exigido, embora seu efeito seja exercitado. `app/ponto/tests/test_contract_competencia_lavrada.py:38-43, 126-143, 160-194`
+
+## 2. Fixture e relógio
+
+A criação e a reescrita da célula atravessam a porta real. A fixture exige nascimento de uma célula de trabalho, com marco às 08h, e conserva a foto após alterar o cadastro. `app/ponto/tests/test_contract_competencia_lavrada.py:118-143`
+
+As matrículas explícitas evitam envolver a aquisição de trava e a numeração automática do colaborador. `app/colaboradores/models.py:427-439`
+
+**FILA 2 — Publicação simulada pelo ORM.** A fixture grava diretamente o lote e o holerite. O produtor real grava o PDF e posteriormente carimba o lote como `PUBLICADO`, enquanto a fixture conserva o estado default `PENDENTE`. O dado necessário ao K9 é equivalente, pois ele consulta `lote__publicado_em`. O fluxo completo de publicação permanece [nao verificado]. `app/ponto/tests/test_contract_competencia_lavrada.py:45-64`, `app/holerite/models.py:45-53`, `app/holerite/motor.py:504-507`, `app/holerite/management/commands/processar_lote_holerite.py:124-147`, `app/folha/export.py:729-740`
+
+**FILA 3 — Bordas temporais.** O dia exercitado, 10/08, está no interior da competência 21/07–20/08. Trocar a comparação inclusiva `a <= d <= z` por `a < d < z` deixaria este contrato verde e liberaria 21/07 e 20/08 indevidamente. O congelamento às 15h também não exercita a divergência de datas UTC/local próxima da meia-noite. A injeção explícita de `hoje` reduz essa dependência. `app/ponto/tests/test_contract_competencia_lavrada.py:28,35,113-114,162`, `app/ponto/janelas.py:22-33`, `app/ponto/portas/celula.py:336`, `app/config/settings/base.py:94-96`
+
+## 3. Asserções e mutantes
+
+As novas provas mordem pelo comportamento persistido. Conferem retorno, célula completa, eventos, auditoria, DNA anterior e motivo integral. `app/ponto/tests/test_contract_competencia_lavrada.py:154-194`
+
+| Mutante | Falha esperada pelo código | Resultado informado |
+|---|---|---|
+| M01 | Retorno 1 em vez de 0, linha 164 | Teste sem motivo falhou. | [nao verificado]
+| M02 | Retorno 0 em vez de 1, linha 184 | Teste com motivo falhou. | [nao verificado]
+| M03 | Motivo `None` em vez do texto integral, linha 193 | Teste com motivo falhou. | [nao verificado]
+
+`app/ponto/portas/celula.py:248-251,449-457`, `app/ponto/tests/test_contract_competencia_lavrada.py:164,184,193`, `x_4_placar.txt:2-4`
+
+**FILA 4 — RED-CERTO incompleto.** O placar confirma a morte dos três mutantes nos métodos esperados. A asserção exata que falhou permanece [nao verificado]. M03 altera simultaneamente o JSON e a descrição, portanto sua morte isolada pela perda do motivo na descrição também permanece [nao verificado]. `x_2_construtor.md` (M03), `x_4_placar.txt:2-4`
+
+## 4. Furos que passam verdes
+
+**BLOQUEIA 1 — Espaços abrem a guarda.** O comando `corrigir_escala_retroativa` aceita `--apesar-da-lavra '   '` e repassa o texto sem normalização. A porta considera a string verdadeira, esvazia `_exp` e permite reescrever o DNA. Com uma célula gerada de competência exportada e um cadastro corrigido, esse caminho altera a célula sem motivo escrito inteligível.
+
+O produtor está identificado no código. Ocorrência efetiva em produção [nao verificado]. O defeito pertence ao escritor preexistente, fora do diff desta fatia. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:42-45,158-162,231-234`, `app/ponto/portas/celula.py:248-251,349-357`, `x_1_diff.patch`
+
+A porta específica de regeneração em exportada já demonstra a validação adequada, fazendo `strip()` e exigindo pelo menos dez caracteres. `app/ponto/portas/regen_exportada.py:93-104`
+
+**FILA 5 — Outras portas e fontes de lavra.** Remover o veto de `editar_dia` ou de `reverter_regeneracao_dia` passaria por este contrato. Ignorar exclusivamente a lavra por TXT durante a regeneração também passaria, pois a fixture usa holerite. Existem selos específicos para exportação e reversão em outros arquivos. `app/ponto/portas/celula.py:710-725,1344-1347`, `app/ponto/tests/test_contract_competencia_lavrada.py:136-194`, `app/ponto/tests/test_hx_regen_nao_toca_exportado.py:68-89`, `app/ponto/tests/test_porta_celula_dia.py:227-241`
+
+**FILA 6 — Evento da abertura permitida.** Suprimir a emissão do evento da folga reescrita deixaria verde a prova com motivo, que verifica apenas célula e auditoria. O efeito financeiro também está fora dessa prova, pois ela chama a porta com `recalculo=False`. `app/ponto/portas/celula.py:382,1548-1554`, `app/ponto/tests/test_contract_competencia_lavrada.py:180-194`
+
+## 5. Selo do relógio e volta
+
+**Correto.** A entrada retirada corresponde ao arquivo congelado. Na cópia, as entradas vizinhas são consecutivas nas linhas 341–342. O detector reconhece `freeze_time`, e o selo exige retirar arquivos curados da lista. `app/core/tests/testes_sem_relogio.txt:341-342`, `app/core/tests/test_selo_teste_sem_relogio.py:28-35,72-74`, `app/ponto/tests/test_contract_competencia_lavrada.py:27-29`
+
+A volta fornecida registra 20.942 testes, zero vermelhos, zero fora da catraca e Ruff zero. `x_5_volta.txt:1` [nao verificado]
+
+A autoridade permanece no K9, que compõe K6 e holerite publicado. A mudança do selo reutiliza essa autoridade. `app/core/juizes.py:352-362`, `app/folha/export.py:729-740`, `app/ponto/management/commands/gerar_celulas.py:181-189`
+
+Certificação independente do hash da cópia, PostgreSQL e execução dos mutantes [nao verificado].
+
+## 19/12 16:44 · sessao 5edb4aa7b78d · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: certificar a fatia e enfileirar divergencias de RBAC | onde: app/colaboradores/views.py:3170
+
+## 1. Guarda
+
+A guarda consulta `tem_acao` antes de importar e executar `coletar()`. A recusa devolve 403 vazio. A leitura das permissões é necessária para o próprio julgamento. `app/colaboradores/views.py:3167-3173`, `app/colaboradores/mixins.py:322-331`.
+
+O command conserva acesso ao universo global das disputas abertas. `app/chamados/relatorios_disputa.py:33-62`, `app/chamados/management/commands/relatorio_pendencias_disputa.py:15`.
+
+## 2. Achados
+
+**FILA 1 — Segundo juiz preexistente no lote do painel.**
+
+Contraexemplo: um staff sem `ver_painel_situacional` recebe 403 no painel principal, mas consegue solicitar diretamente `/colaboradores/painel-situacional/linhas/`. O lote publica nome, PK e LED vermelho dos colaboradores em disputa. A divergência já existia antes da cura.
+
+`app/colaboradores/views.py:2726`, `:2918`, `app/colaboradores/services/situacional.py:56-63`, `:117`, `app/templates/colaboradores/partials/_ps_linha.html:1-8`.
+
+**FILA 2 — Semeadura divergente e botão oferecido sem a ação.**
+
+A semente atual concede a ação a Supervisão, DP e TI. A migration 0035 concede a Supervisão e TI, omitindo DP. O signal semeia somente grupos recém-criados. `app/colaboradores/mixins.py:354-388`, `app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:17-38`, `app/colaboradores/signals.py:24-30`.
+
+Contraexemplo: DP migrado pela 0035, sem concessão posterior, possui o botão do painel por ser staff, mas recebe 403 ao abri-lo. O botão já apresentava essa divergência antes da obra. `app/core/views_usuarios.py:54-55`, `:295-299`, `app/templates/colaboradores/partials/botao_painel_situacional.html:2-4`, `:29-41`, `app/colaboradores/views.py:2726-2728`.
+
+Se a aba de pendências receber 403, permanece em “Carregando...” e o toast informa sessão expirada ou página velha, inclusive quando a causa é falta de permissão. `app/templates/colaboradores/partials/painel_situacional.html:322-323`, `app/templates/core/_dialogo.html:56-73`.
+
+Existência de DP nessa condição em produção e perda de acesso legítimo efetivo: [nao verificado].
+
+**FILA 3 — Outros caminhos para dados de disputas.**
+
+Contraexemplo: um staff sem a ação consegue consultar `/chamados/colaborador/<id>/disputas/`, obtendo nome, identificadores e perguntas das disputas abertas. Pelo detalhe de um chamado local vinculado, consegue também consultar a data de abertura da disputa. `app/chamados/views_disputa_admin.py:38-59`, `app/templates/chamados/disputa_admin.html:7-30`, `app/chamados/views.py:38-41`, `:389-400`, `app/templates/chamados/detalhe_local.html:41`, `:276-281`.
+
+São portas preexistentes com autoridades próprias. A exposição da mesma lista global por essas portas e a necessidade de unificar suas permissões com a ação do painel: [nao verificado].
+
+**FILA 4 — Cobertura incompleta da ordem da guarda.**
+
+Contraexemplo: mover `coletar()` para antes da guarda ainda satisfaria todas as asserções do teste novo. Um mutante que concedesse acesso adicional a qualquer staff também passaria pelos três cenários atuais. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:22-50`.
+
+O teste cobre a recusa HTTP, mas falta provar a ausência de chamada ao coletor e a recusa de staff sem ação. [nao verificado]
+
+## 3. RED e volta
+
+- O teste usa `Client`, a rota real, uma disputa aberta e os três cenários solicitados. A criação da disputa segue o padrão vizinho. `app/colaboradores/urls.py:85`, `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:10-50`, `app/chamados/tests/test_relatorio_pendencias.py:20-23`.
+- O controle passou e o RED registrou uma única falha no teste esperado. A remoção da guarda explica a falha esperada de 200 contra 403. A mensagem exata da asserção executada: [nao verificado]. `x_4_placar.txt:1-2`, `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:34-39`.
+- O selo de desempenho autentica superusuário e exige 200 nos dois GETs. Uma recusa 403 não conseguiria mascarar seu custo. `app/core/tests/test_selo_performance.py:290`, `:337`, `:344-353`, `:384-387`.
+- A volta fornecida registra 20.945 testes, zero vermelhos e Ruff zero. `x_5_volta.txt:1`. [nao verificado]
+
+## 4. Classes de reprovação
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz | Divergência preexistente, FILA 1. `app/colaboradores/views.py:2918` |
+| Derivação paralela | A nova guarda delega ao juiz existente. `app/colaboradores/views.py:3170`, `app/colaboradores/mixins.py:322` |
+| Selo sem mordida | Mordida na retirada da guarda registrada no RED. Lacunas na FILA 4. `x_4_placar.txt:2` |
+| Órfão | Rota, consumidor HTMX e command permanecem ligados. `app/colaboradores/urls.py:85`, `app/templates/colaboradores/partials/painel_situacional.html:323`, `app/chamados/management/commands/relatorio_pendencias_disputa.py:15` |
+
+O delta restringe a leitura da lista sem introduzir escrita de negócio. `x_7_delta.patch:57-69`. Nenhuma regressão bloqueante demonstrada no material fornecido.
+
+## 19/12 16:44 · sessao 76937104207b · - · - · origem=Ronald (tmux)
+
+**Sítio (1) — `piso_visual`**
+
+O caminho permanece correto. A função seleciona o vínculo ativo com início mais recente e devolve uma data entre `DATA_INICIO_OPERACAO` e `hoje` (`app/ponto/services/espelho.py:17-51`).
+
+### Trecho do chamador direto
+
+`app/ponto/services/espelho.py`
+
+```text
+1260 def espelho_do_colab(colaborador, hoje: 'datetime.date', apur_ini, apur_fim, *, ano=None,
+1261                      modo_gestor=False, agora, periodo_exato=False, lavratura_parcial: bool = False):
+1295     if periodo_exato:
+1296         from relatorios.cartao_pela_celula import ate_ontem
+1297
+1298         vis_ini, vis_fim = apur_ini, ate_ontem(apur_fim, hoje=hoje)
+1299     else:
+1300         vis_ini, vis_fim = min(piso_visual(colaborador, hoje), apur_ini), hoje
+1301     # A AUTORIDADE E UMA SO (E4-CALENDARIO): esta tela nao monta mais o motor, ela o pede.
+1302     _aut = autoridade_do_periodo(colaborador, vis_ini, vis_fim)
+1303     batidas, feriados, esc = _aut.batidas, _aut.feriados, _aut.esc
+1304     tipo_escala, resultado = _aut.tipo_escala, _aut.resultado
+1323     dias = montar_dias(colaborador, esc, resultado, batidas, vis_ini, vis_fim,
+1324                        hoje=hoje, apur_ini=apur_ini, apur_fim=min(apur_fim, vis_fim),
+1325                        resumo_mes=resumo, modo_gestor=modo_gestor,
+1326                        # CARTAO=ESPELHO: o dia leva o feriado consigo, para o desenho nao
+1327                        # ter de perguntar a ninguem.
+1328                        feriados=feriados, agora=agora)
+1365     from relatorios.cartao_pela_celula import folha_manda as _folha_manda
+1366
+1367     totais_da_folha: dict[str, float | int | str | list[datetime.date] | None] = {}
+1368     # Nos cartões, hoje é o dia civil do pedido. Na tela, pode ser um teto visual.
+1369     _folha_manda(colaborador, apur_ini, apur_fim, resumo, agora=agora,
+1370                  hoje=hoje if periodo_exato or lavratura_parcial else None,
+1371                  lavratura_parcial=lavratura_parcial,
+1372                  totais_aplicados=totais_da_folha)
+1391     return {'esc': esc, 'tipo_escala': tipo_escala, 'batidas': batidas, 'data_ini': vis_ini,
+1392             'data_fim': vis_fim, 'resultado': resultado, 'dias': dias, 'resumo': resumo, 'autoridade': _aut,
+1393             'totais_da_folha': totais_da_folha,
+1394             'carimbo_convencao': carimbo_da_convencao(_aut.regua_por_fatia, apur_ini, apur_fim)}
+```
+
+### Dia representado
+
+A pergunta original é onde começa o histórico visual. `hoje` também pode ser o teto de uma janela histórica, como em `he_pendente_lavrado.py:86` e `relatorios/views.py:568`. A competência pedida ganha do piso pela operação `min`, mas mudar o piso modifica a janela usada para alimentar o motor. A escolha do vínculo de cada dia já tem autoridade em `escala/alimentacao.py:240-298,346-370`. A escolha de qual data deve determinar o novo início visual exige critério explícito, pois a função atual calcula um limite de janela (`app/ponto/services/espelho.py:1295-1328,1080-1130,1222-1243`).
+
+### Leitores e escritores
+
+- Tela admin/perfil, `app/ponto/views.py:158-164,203,212-222` → `app/templates/ponto/espelho.html:40,60-68,149-163`.
+- App, `app/api/views.py:1295-1304,1336-1341,1364-1379,1619-1652`. A mesma casca alimenta opções de justificativas de turnos abertos em `:1946-1964,1979-1980`.
+- Ficha/copiloto, `app/colaboradores/services/ficha.py:198-211,235-245,275-283` → `app/api/views_mensageria.py:1149-1150`. Cabeçalho de ficha tem `com_horas=False` em `ficha.py:267-272`.
+- Extrato, `app/relatorios/views.py:551-569,587,606-622,636-639` → coluna de turnos abertos de CSV e `app/templates/relatorios/extrato_parcial.html:79-80`. As horas do extrato são lidas de `DiaPago` em `views.py:551-558`.
+- **PDF não passa pelo piso**, inclusive rescisão, pois `app/relatorios/pdf_espelho.py:239-243` usa `periodo_exato=True`.
+- Verificadores por comando, `app/relatorios/management/commands/vinculo_do_dia_divergentes.py:68-75`, `pdf_x_espelho_divergentes.py:92-114`, `diff_pdf_x_espelho.py:74-111`, `app/ponto/management/commands/e6_piso_autopsia.py:66-67,107-108` e `e6_oraculo.py:316-379`. Executados por ato conforme `app/config/crons.py:1023-1031,1143-1167,1204-1212,1225-1230`.
+- CXR, `app/ponto/services/cxr_na_lista.py:78-103,125-149` mede e grava `MetricaSnapshot`; `:152-160` lê carimbo → `app/escala/services/cadastro_realidade.py:447-466,1110` → tela/PDF `app/escala/views.py:756-767`, `app/templates/escala/cadastro_x_realidade.html:31`. Cron `lavrar_cxr_do_motor --apply`, `app/config/crons.py:1923-1925`.
+- `InsumosDoDono.cxr`, `app/ponto/management/commands/e6_oraculo.py:162-172,182-195`, consulta espelho sob demanda. Alimenta `app/ponto/services/teto_na_lista.py:67-86`, lavra `MetricaSnapshot` em `:110-117`, lido em `app/escala/services/cadastro_realidade.py:433-435`. Cron `lavrar_teto_do_dia --apply`, `app/config/crons.py:561-562`.
+- Também alimenta `app/ponto/management/commands/pautas_discordantes.py:86,101-119,133-134` → `app/ponto/services/pautas_dos_discordantes.py:168-220`, que abre/fecha pauta de DP com `--apply`. Comando por ato, `app/config/crons.py:1577-1593`.
+- Chamadas de dono com `sem_motor=True` consultam lavra e evitam espelho em `app/escala/services/cadastro_realidade.py:240-241,592-593,1338-1339`. A rotina de fase também evita esse ramo porque consulta precisamente os dias de fase já conhecidos (`app/ponto/management/commands/censo_fase_12x36.py:288-290`, `e6_oraculo.py:98-110,189-195`).
+
+**Export e fechamento**.
+
+- O portão `app/folha/porta_export.py:540-564,585-591` lê dias, resumo e resultado, compara PDF/tela e topo/coluna, mede HE. Em `:713-719,784-820` forma e grava o carimbo; `:824-870` recusa TXT divergente, lido por `app/folha/views.py:155-162`. Comando `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:254-257`, cron `app/config/crons.py:1933-1935`.
+- `app/ponto/services/he_pendente_lavrado.py:85-95` recorta os dias da competência, `:165-183,186-235` pode provocar revogação de recusa, `:238-258` grava retrato de HE. Comando `app/ponto/management/commands/lavrar_he_pendente.py:29-42`, cron `app/config/crons.py:1696-1698`.
+- A revogação chama `recalcular_por_evento` na mesma transação (`app/ponto/portas/he.py:536-550`), que chama o escritor de fechamento (`app/ponto/services/fechamento.py:2238-2247`). O retrato de HE também pode reter o colaborador no TXT (`app/folha/export.py:1109-1151`).
+- Ponta pequena por evento lê os minutos em `app/ponto/services/ponta_pequena.py:65-106`, chamada de `app/chamados/reconciliador.py:1677,1718`. Sua recusa grava `DecisaoHE` em `app/ponto/portas/he.py:409-412`. O cron `recusar_ponta_pequena --alarme` apenas vigia (`app/config/crons.py:1706-1711`).
+- Os totais da folha seguem a competência pedida independentemente de `vis_ini`, via `app/relatorios/cartao_pela_celula.py:322-325,349-351,368-384,55-70`, com `fechamento_lido` explicitamente `somente_leitura=True` em `app/ponto/services/fechamento.py:2178-2186`. Entretanto, o resultado do motor e dias usados para decisões de HE dependem da janela visual.
+
+### Testes [nao verificado]
+
+- `app/ponto/tests/test_caracterizacao_espelho_unit.py:164` fixa DIO sem vínculo; `:170` fixa início da escala e independência de batida; `:193` fixa clamp em hoje.
+- `app/ponto/tests/test_piso_nao_sobe_por_batida.py:71,79,86` fixa independência da primeira batida; `:91` DIO e início da escala; `:104` clamp no caso de início futuro; `:119` exibição dos dias previstos anteriores à primeira batida.
+- **Caracterização explícita da seleção atual do ativo**, `app/relatorios/tests/test_cartao_cobre_o_periodo.py:98`, asserção `:118-119` exige 12/09, início do vínculo novo, e `:121-130` garante os dias do antigo no espelho. Os testes `:66,79,88` guardam período exato do PDF.
+- `app/ponto/tests/test_caracterizacao_espelho.py:53,75-79` exige início ≤ período pedido/primeira batida e fim hoje.
+- `app/api/tests/test_bug139_espelho_app_mesma_fonte.py:68,73-107` exige igualdade app/admin e inclusão do vínculo anterior.
+- `app/ponto/tests/test_espelho_piso_adocao.py:36,60-82` controla inconsistências publicadas.
+- `app/ponto/tests/test_espelho_tela_le_o_juiz_do_dia.py:235-246` proíbe AST de `dia_das_batidas` em `piso_visual`.
+- Testes com piso simulado, `app/ponto/tests/test_ramo2_heranca_vao.py:611-678,680-727`, guardam igualdade tela/PDF na borda da competência, mas não exercitam a consulta real do ativo.
+
+### Censo e lei
+
+- `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:242-243`: `'ponto/services/espelho.py::piso_visual': 'piso visual do espelho (data_inicio do vinculo ativo) para qualquer periodo pedido'`.
+- `app/docs/LEIS.md:87`, L-037, período pedido e célula do dia. `:88`, L-038, PDF lê juiz do espelho.
+- `app/docs/CORTES.md:406`, PISO-NAO-SOBE-POR-BATIDA, fixa `max(DIO, inicio da escala vigente)` e independência da primeira batida.
+- `app/docs/CORTES.md:490`, JUIZ-VINCULO-DO-DIA-NASCE, declara a pergunta sobre qual vínculo vale em cada dia.
+
+**Conclusão:** separar o piso da fatia declarada sem dinheiro até provar a preservação dos resultados de HE, export e fechamento, pois os respectivos leitores podem chegar a uma revogação que dispara o escritor de `FechamentoMensal` (`app/ponto/portas/he.py:536-550`, `app/ponto/services/fechamento.py:2238-2247`). Mudança efetiva de minutos em frota [nao verificado].
+
+Leitura estática, sem testes executados. Uma janela da juíza em `escala/alimentacao.py:240-380` excedeu inadvertidamente o limite aproximado de 120 linhas. Nenhum arquivo foi alterado.
 
 ## 19/12 16:43 · sessao ae91ff6b1ef0 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1974,382 +2188,4 @@ finally:
 - Empates na ordenação do vínculo ativo são identificados separadamente. Desempate exato [nao verificado]. `app/chamados/juizes.py:2099`
 - Execução, desempenho na sombra e contagens resultantes [nao verificado].
 
-## 19/12 16:02 · sessao 6d0fd182848f · ENTRADA-DE-OBRA-1112-1620 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: completar x_2 e reconferir | onde: CLAUDE.md:233
-
-## DIVERGENCIA
-
-**1. x_2 omite a vigencia expressa do item (3) de x_1.** O aval alcanca toda obra viva na proxima colheita, enquanto a ENTRADA-DE-OBRA vigente fala em obra nova. A omissao perde uma condicao do aval e fere a LEI-AKITA 9. (`x_1_aval.txt:4`, `CLAUDE.md:233`, `CLAUDE.md:30`)
-
-Frase corrigida, ao final das emendas:
-
-> Vale ja para toda obra viva, na proxima colheita de verificador dela.
-
-**2. A frase vizinha da quarta pergunta precisa comportar o destino em fatia.** Trocar apenas "tres" por "quatro" deixa a regra geral de registrar a "saida simples" e fechar, embora o novo item (4) determine incorporar uma fatia à dona. O PRINCIPIO exige nome canonico e registro da fatia k/N. (`CLAUDE.md:170-171`, `CLAUDE.md:237-238`, `x_1_aval.txt:2`)
-
-Frase corrigida:
-
-> Passou nas quatro = obra; senao, registra o destino definido pelas perguntas no RELATO e no BACKLOG e fecha a entrada como obra independente. [nao verificado]
-
-## NOTA — Conferencia das referencias
-
-| Referencia | Resultado |
-|---|---|
-| ENTRADA-DE-OBRA-1112-1620 | Confere. `CLAUDE.md:233-238`, `app/docs/BACKLOG.md:2964`. |
-| LACO-PARA-SOZINHO-1112-0750 | Confere. `CLAUDE.md:204-217`, `app/docs/BACKLOG.md:2956`. |
-| LACO-SUITE-1112-0820 | Confere. `CLAUDE.md:214`, `app/docs/BACKLOG.md:2958`. |
-| MOTOR-VIRA-FATIA-V4-1912-1150 | Confere, inclusive 19/12 às 11:50, as duas classes barradas e o destino na DIA. `app/docs/CORTES.md:834-835`. |
-| Encerramento da MOTOR | Registrado às 11:54. `app/docs/BACKLOG.md:2553`. |
-
-As 14 versoes em 19/12, os arquivos do `onde:` dos dois laudos e o nao disparo efetivo do laco permanecem [nao verificado]. O ganho esperado tambem permanece [nao verificado].
-
-## NOTA — Compatibilidade de x_1 com a lei
-
-- **PRINCIPIO 7b:** compativel. A absorcao pela dona respeita o destino de ESTRUTURA elegivel, mantendo os criterios de bloqueio por achado e os destinos de CADASTRO e BATIDA. `CLAUDE.md:157-174`.
-- **PARADA 2 e LEI-AKITA 9:** o encaixe como fatia e a decisao do laco permanecem sujeitos ao escopo literal e aos atos que exigem `!`. `CLAUDE.md:193-196`, `CLAUDE.md:30`.
-- **PARADA 3 e L-117:** compativel. Trata-se de corte literal, com decisao pela lei viva e sem numeracao de lei por iniciativa do Code. `CLAUDE.md:197-203`, `app/docs/LEIS.md:140`.
-- **PARADA 4 e B3:** compativel. A pausa de construtor decorre do laco. A liberacao do B3 segue seu rito proprio. `.claude/skills/paradas-e-avais/SKILL.md:20-38`, `bin/disjuntor.py:2473-2505`.
-- **PARADA 5:** o encaixe em obra dona cabe na autonomia tecnica ja escrita. `.claude/skills/paradas-e-avais/SKILL.md:39-46`.
-- **MENOS-E-MAIS:** compativel com a emenda de conduta e o aproveitamento da colheita existente. `CLAUDE.md:175-180`, `CLAUDE.md:217-218`.
-- **PETREA:** o rito indicado confere para esta nova fatia. `CLAUDE.md:297-305`, `app/docs/BACKLOG.md:2986`.
-
-## NOTA — Encaixe e demais textos
-
-- **Item (a):** a ancora textual existe em `CLAUDE.md:217`. Convem explicitar que a falta de prova de arquivo ou contagem impede o gatilho por arquivo, preservando o gatilho independente por classe. Ajustar tambem "a condicao usa" para "os gatilhos usam".
-- **Item (b):** o lugar correto e imediatamente depois de "nunca mecanismo.", antes de "Passou nas tres". As tres perguntas anteriores permanecem cumulativas. `CLAUDE.md:233-238`. [nao verificado]
-- **.ref:** acrescentar o novo identificador depois da linha 60, preservando a ordenacao exigida pelo selo. `bin/tests/claude_md_regras.ref:60-61`, `bin/tests/test_claude_md_regras_preservadas.sh:11`, `bin/tests/test_claude_md_regras_preservadas.sh:53-54`.
-- **Skills:** `cura-e-selos` ja manda registrar classe e remete ao LACO nos seus proprios termos. `codex-e-agentes` ja define a colheita conforme bloqueios. Ambas permanecem coerentes. `.claude/skills/cura-e-selos/SKILL.md:42-50`, `.claude/skills/codex-e-agentes/SKILL.md:61-72`.
-- **Hooks:** a porta B3 e independente do novo gatilho de conduta. `bin/disjuntor.py:4363-4366`. Outra implementacao mecanica do LACO [nao verificado].
-
-**Atencao a duas emendas anteriores ainda sem incorporacao ao texto do CLAUDE.md:**
-
-- **LACO-MEDE-IMPACTO-1712-1530:** toda decisao de laco deve medir QUANTO AFETA antes de escolher o destino. `app/docs/CORTES.md:736`, `app/docs/BACKLOG.md:2964`.
-- **FOLHA-ESTRATIFICA-1712-1845:** QUANTO AFETA deve ser respondido por estratificacao, inclusive em abertura, LACO e BO. `app/docs/CORTES.md:743`, `app/docs/BACKLOG.md:2634`.
-
-Esses dois cortes integram a lei viva que o novo laco deve consultar. A expressao "mesmo rito" preserva sua aplicabilidade. `CLAUDE.md:215-226`.
-
-## 19/12 16:02 · sessao a8c386d05461 · ENTRADA-DE-OBRA-1112-1620 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a condicao das obras antigas e reconferir; PETREA ja liberada | onde: CLAUDE.md:30–31,233–238
-
-## DIVERGÊNCIA
-
-**1. A frase de x_3 amplia a condição das obras antigas.** O aval diz «que nunca passou pela ENTRADA-DE-OBRA». A frase proposta diz «sem registro de entrada». A ausência de registro não comprova que a obra nunca passou pela avaliação. Aplica-se o escopo literal da LEI-AKITA 9. (CLAUDE.md:30–31,233–238) [nao verificado]
-
-**Frase corrigida pela lei escrita:**
-
-> LACO-MEDE-IMPACTO (corte Ronald LACO-MEDE-IMPACTO-1712-1530): antes de decidir o LACO e na proxima colheita de obra aberta antes de 11/12 que nunca passou pela ENTRADA-DE-OBRA, o Codex responde a pergunta (2) pela funcao real, em colabs e minutos por competencia. Abaixo de 10 colabs e sem dinheiro errado ja exportado, reduz o escopo a lista ao DP ou aviso, respeitados a MENOS-E-MAIS, os bloqueios e portoes vigentes; nos demais casos, segue o rito atual. [nao verificado]
-
-A redação explicita as duas condições cumulativas do limite e preserva o destino previsto pelo aval. (CLAUDE.md:175–180,212–226,235–236; app/docs/CORTES.md:736)
-
-## NOTAS
-
-### 1. Referências e horários
-
-- LACO-MEDE-IMPACTO, 17/12 às 15:30, confere com o corte registrado. (app/docs/CORTES.md:736)
-- CLAUDE.md:214 pertence ao item (c). A decisão está nas linhas 215–218. A ENTRADA começa na linha 233 e a pergunta 2 está nas linhas 235–236.
-- A PETREA pousou em 18/12 às 20:07. `416c4bc7e` é o commit da candidata e `4ea9994d6` é o merge registrado. A espera apontada por x_2 está vencida. (app/docs/RELATO.md:30,11375,11500; app/docs/BACKLOG.md:2986)
-- Os oito casos nas competências 08 a 10 e zero na 11 constam da medida registrada. A conferência posterior encontrou diferenças na 11 em outro universo. Os 24 dias e aproximadamente 245 voltas, como contagem independentemente comprovada, ficam [nao verificado]. (app/docs/RELATO.md:124,207; app/docs/CORTES.md:736)
-
-### 2. Compatibilidade com as leis
-
-A ressalva de x_3 resolve a divergência principal de x_2.
-
-| Lei | Conferência |
-|---|---|
-| PRINCIPIO 7b | Dinheiro errado, regressão, bug provado e PRONTO pendente continuam bloqueando, independentemente do número de afetados. CLAUDE.md:158–170 |
-| PARADA 2 e AKITA 9 | Os atos sujeitos a `!` continuam sujeitos à autorização literal. CLAUDE.md:30–31,189–192 |
-| PARADA 3 e L-117 | Há corte literal registrado. A correção pela lei escrita é permitida. CLAUDE.md:193–203,222–228; app/docs/LEIS.md:140,538 |
-| PARADA 4 e B3 | Permanecem as condições de liberação do merge de mão única. .claude/skills/paradas-e-avais/SKILL.md:19–38 |
-| PARADA 5 | Bug provado com alternativas de cura segue a mais restritiva. .claude/skills/paradas-e-avais/SKILL.md:40–46 |
-| MENOS-E-MAIS | A trava na origem continua obrigatória quando aplicável. CLAUDE.md:175–180 |
-
-### 3. Inserção
-
-**Lugar correto.** Imediatamente depois de `PAREI so em lei ou !`, em parágrafo próprio com a mesma indentação, antes de ENTRADA-DE-OBRA. As duas frases vizinhas permanecem legíveis. (CLAUDE.md:232–233)
-
-### 4. Textos relacionados e selos
-
-- **CLAUDE.md:175–180,235–236.** Preservar a MENOS-E-MAIS e a medida da pergunta 2. O corte acrescenta minutos por competência à decisão de laço.
-- **FOLHA-ESTRATIFICA-1712-1845.** O corte posterior acrescenta estratificação à pergunta 2, inclusive para LACO e BO. A obra de medição foi encerrada, mas não há revogação expressa da regra geral no corte de encerramento. (app/docs/CORTES.md:743; app/docs/BACKLOG.md:2634; app/docs/PROMPTS.md:3985)
-- **CASO-DE-ORIGEM-1812-0825.** Acrescenta a conferência do caso de origem ao LACO e ao PRONTO. (app/docs/CORTES.md:747)
-- **REGISTRO-LIMPO.** Repete o limite de redução e também se submete ao PRINCIPIO 7b. (app/docs/CORTES.md:792; CLAUDE.md:158–170)
-- **Skill cura-e-selos.** Remete ao LACO nos seus próprios termos. Compatível com a inserção. (.claude/skills/cura-e-selos/SKILL.md:50)
-- **Referências dos selos.** Acrescentar os novos nomes a `claude_md_regras.ref` e atualizar `claude_md_linhas.ref` no mesmo commit, conforme o selo existente. (bin/tests/test_claude_md_regras_preservadas.sh:9–11,54–56,116–121)
-- **Wrapper e hooks.** A escrita do CLAUDE.md da raiz pelo Codex já está habilitada, com mão única e APROVA-DIFF. (bin/codex_pergunta.sh:324–358,961–963; bin/commit_msg.sh:31–51)
-
-A aplicação da régua de colabs e minutos a obras exclusivamente de instrumento permanece [nao verificado]. Nenhum arquivo foi alterado. O hash da cópia não pôde ser confirmado por Git [nao verificado].
-
-## 19/12 15:59 · sessao 7a75f46a292f · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suite | onde: app/core/live_cell.py:23
-
-## Entrega
-
-- **D1.** Registro exige ação RBAC. O despachante consulta `tem_acao` antes do renderizador e devolve 403 vazio na recusa. `app/core/live_cell.py:14-30`
-- **D2.** `colab-status` declara `ver_painel_situacional`, conforme a tela hospedeira. `app/colaboradores/painel_cell.py:74`, `app/colaboradores/views.py:2726`
-- **D3.** Removidos o renderizador órfão `ultimas-batidas` e seu import. O template `_d2_feed.html` permanece por ter leitor em `app/core/views.py:1158`. Censo no hash confirma o único `data-cell` em `app/templates/colaboradores/partials/_ps_linha.html:1`.
-- **D4.** Preservada `montar_linha_colab`. Os testes existentes consultam diretamente a função, conforme `app/colaboradores/tests/test_led_pelo_juiz.py:67`, `app/colaboradores/tests/test_o200c_raio_de_um_sitio.py:148` e `app/colaboradores/tests/test_o200_pino_geo_le_o_juiz.py:115`.
-- **D5.** Seis testes novos, com relógio congelado, cobrindo os casos solicitados. `app/core/tests/test_live_cell_exige_acao.py:14-77`
-
-A catraca L-085 também dependia do módulo excluído. Retirei seus dois registros obsoletos e transferi os testes de sensibilidade para o leitor vivo `dashboard_dados`. `app/ponto/tests/test_contract_no_batida_date.py:427-453`
-
-**Prova executada.** `python3 -m py_compile` retornou rc 0 nos cinco arquivos Python alterados ou criados. Ambos os mutantes passaram em `git apply --check --recount --unidiff-zero`. Suite, RED e morte efetiva dos mutantes [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/core/live_cell.py::register, testemunha=colaboradores/mixins.py::tem_acao, RED=app/core/tests/test_live_cell_exige_acao.py, quem-mais-le=censo D3/D4, juizes novos=0, padrao=Policy Enforcement Point
-
-## Mutantes
-
-**M1 — Retirar a cobrança do despachante.** Deve produzir 200 onde os testes exigem 403, em `app/core/tests/test_live_cell_exige_acao.py:33`, `:40` e `:46`. [nao verificado]
-
-```diff
-diff --git a/app/core/live_cell.py b/app/core/live_cell.py
---- a/app/core/live_cell.py
-+++ b/app/core/live_cell.py
-@@ -7 +7 @@
--from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseForbidden
-+from django.http import HttpResponse, HttpResponseBadRequest
-@@ -10,2 +9,0 @@
--from colaboradores.mixins import tem_acao
--
-@@ -27,3 +25 @@
--    acao, fn = registro
--    if not tem_acao(request.user, acao):
--        return HttpResponseForbidden()
-+    _, fn = registro
-```
-
-**M2 — Trocar a ação pela de outra tela.** `test_so_a_acao_do_painel_libera_a_linha` deve falhar na primeira requisição, recebendo 403 em vez de 200. `app/core/tests/test_live_cell_exige_acao.py:46-48` [nao verificado]
-
-```diff
-diff --git a/app/colaboradores/painel_cell.py b/app/colaboradores/painel_cell.py
---- a/app/colaboradores/painel_cell.py
-+++ b/app/colaboradores/painel_cell.py
-@@ -74 +74 @@
--@register('colab-status', 'ver_painel_situacional')
-+@register('colab-status', 'ver_dashboard_gestao')
-```
-
-Demais motivos esperados do RED, pendentes de execução pelo Code.
-
-| Teste | Mutação que deve fazê-lo falhar | [nao verificado]
-|---|---|
-| `:56` | Restaurar o registro de `ultimas-batidas`, contrariando o 400 esperado. |
-| `:62` | Introduzir ação válida como argumento padrão ou aceitar ação vazia. |
-| `:69` | Registrar somente a função ou declarar ação inexistente no RBAC. |
-
-## Diff da cura
-
-```patch
-diff --git a/app/colaboradores/painel_cell.py b/app/colaboradores/painel_cell.py
---- a/app/colaboradores/painel_cell.py
-+++ b/app/colaboradores/painel_cell.py
-@@ -74 +74 @@
--@register('colab-status')
-+@register('colab-status', 'ver_painel_situacional')
-diff --git a/app/core/apps.py b/app/core/apps.py
---- a/app/core/apps.py
-+++ b/app/core/apps.py
-@@ -10 +9,0 @@
--        from core import cell  # noqa: F401
-diff --git a/app/core/cell.py b/app/core/cell.py
-deleted file mode 100644
---- a/app/core/cell.py
-+++ /dev/null
-@@ -1,20 +0,0 @@
--import datetime
--from core.live_cell import register, render_cell
--from ponto.models import Batida, AlertaGeofence
--
--
--@register('ultimas-batidas')
--def cell_ultimas_batidas(request, ident):
--    hoje = datetime.date.today()
--    ultimas_batidas = list(
--        Batida.objects.filter(timestamp__date=hoje)
--        .select_related('colaborador', 'colaborador__posto')
--        .order_by('-timestamp')[:30]
--    )
--    geofence_hoje = set(
--        AlertaGeofence.objects.filter(batida__timestamp__date=hoje, obsoleto_em__isnull=True)
--        .values_list('batida_id', flat=True)
--    )
--    for b in ultimas_batidas:
--        b.tem_geofence = b.pk in geofence_hoje
--    return render_cell('core/_d2_feed.html', {'ultimas_batidas': ultimas_batidas})
-diff --git a/app/core/live_cell.py b/app/core/live_cell.py
---- a/app/core/live_cell.py
-+++ b/app/core/live_cell.py
-@@ -1,24 +1,32 @@
- """
- live-cell — resolvedor universal de celulas vivas.
- Cada celula tem um endereco "tipo:id". Um renderizador por tipo devolve o HTML
--do fragmento daquela celula. Registrar tipo novo = registrar um renderizador.
-+do fragmento daquela celula. Registrar tipo novo exige declarar a acao RBAC.
- Transporte (polling escalonado) e do lado do cliente; aqui so resolve o fragmento.
- """
--from django.http import HttpResponse, HttpResponseBadRequest
-+from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseForbidden
- from django.template.loader import render_to_string
- 
-+from colaboradores.mixins import tem_acao
-+
- _RENDERERS: dict = {}
- 
--def register(tipo):
-+def register(tipo, acao):
-+    if not isinstance(acao, str) or not acao.strip():
-+        raise TypeError('a celula viva exige uma acao RBAC')
-+
-     def deco(fn):
--        _RENDERERS[tipo] = fn
-+        _RENDERERS[tipo] = (acao, fn)
-         return fn
-     return deco
- 
- def live_cell(request, tipo, ident):
--    fn = _RENDERERS.get(tipo)
--    if fn is None:
-+    registro = _RENDERERS.get(tipo)
-+    if registro is None:
-         return HttpResponseBadRequest(f"celula desconhecida: {tipo}")
-+    acao, fn = registro
-+    if not tem_acao(request.user, acao):
-+        return HttpResponseForbidden()
-     html = fn(request, ident)
-     if html is None:
-         return HttpResponse(status=204)  # nada a mostrar
-diff --git a/app/ponto/tests/test_contract_no_batida_date.py b/app/ponto/tests/test_contract_no_batida_date.py
---- a/app/ponto/tests/test_contract_no_batida_date.py
-+++ b/app/ponto/tests/test_contract_no_batida_date.py
-@@ -199,10 +199,6 @@
- E | contexto_detalhe | 1,2 | timestamp__date__gte=geo_de | Janela civil da evidência de GPS no detalhe.
- E | contexto_detalhe | 1,2 | timestamp__date__lte=geo_ate | Janela civil da evidência de GPS no detalhe.
- 
--@ core/cell.py | core
--E | cell_ultimas_batidas | 1 | timestamp__date=hoje | Contador civil de marcações e alertas da tela de hoje.
--E | cell_ultimas_batidas | 1 | batida__timestamp__date=hoje | Contador civil de marcações e alertas da tela de hoje.
--
- @ core/esteira_vigia.py | core
- P | instante_de_ontem | 1 | quando.date() | Escolhe o relógio fixo da suíte pelo dia anterior. [nao verificado]
- 
-@@ -437,22 +433,24 @@
-                          f'Sítios sem registro: {novos}\nRegistros obsoletos: {obsoletos}')
- 
-     def test_mutante_novo_em_funcao_registrada(self):
--        arquivo = 'core/cell.py'
-+        arquivo = 'core/views.py'
-         fonte = _fonte(arquivo).replace(
--            '    hoje = datetime.date.today()',
--            '    hoje = datetime.date.today()\n    Batida.objects.filter(timestamp__date=hoje)')
-+            '    ultimas = list(',
-+            '    Batida.objects.filter(timestamp__date=hoje)\n    ultimas = list(')
-         registrados = {chave: dados for chave, dados in ALLOWLIST.items() if chave[0] == arquivo}
-         novos, obsoletos = _diferencas(_sitios(arquivo, fonte), registrados)
-         self.assertEqual((len(novos), obsoletos), (1, []))
--        self.assertIn('cell_ultimas_batidas [2] timestamp__date=hoje', novos[0])
-+        self.assertIn('dashboard_dados [2] timestamp__date=hoje', novos[0])
- 
-     def test_mutante_registro_obsoleto_na_mesma_funcao(self):
--        arquivo = 'core/cell.py'
--        fonte = _fonte(arquivo).replace('batida__timestamp__date=hoje, ', '')
-+        arquivo = 'core/views.py'
-+        fonte = _fonte(arquivo).replace(
-+            'geo = set(AlertaGeofence.objects.filter(batida__timestamp__date=hoje, ',
-+            'geo = set(AlertaGeofence.objects.filter(')
-         registrados = {chave: dados for chave, dados in ALLOWLIST.items() if chave[0] == arquivo}
-         novos, obsoletos = _diferencas(_sitios(arquivo, fonte), registrados)
-         self.assertEqual((novos, len(obsoletos)), ([], 1))
--        self.assertIn('cell_ultimas_batidas [1] batida__timestamp__date=hoje', obsoletos[0])
-+        self.assertIn('dashboard_dados [1] batida__timestamp__date=hoje', obsoletos[0])
- 
-     def test_mutante_localdate_terminal_com_apelido_de_modulo(self):
-         fonte = """
-diff --git a/app/core/tests/test_live_cell_exige_acao.py b/app/core/tests/test_live_cell_exige_acao.py
-new file mode 100644
---- /dev/null
-+++ b/app/core/tests/test_live_cell_exige_acao.py
-@@ -0,0 +1,77 @@
-+"""A celula viva cobra a acao da tela que entrega a mesma linha."""
-+from unittest.mock import patch
-+
-+from django.contrib.auth.models import Permission, User
-+from django.test import TestCase
-+from django.urls import reverse
-+from freezegun import freeze_time
-+
-+from colaboradores import painel_cell
-+from colaboradores.models import Colaborador, Empresa
-+from core.live_cell import _RENDERERS, register
-+
-+
-+@freeze_time('2026-12-19 15:00:00')
-+class LiveCellExigeAcaoTest(TestCase):
-+    @classmethod
-+    def setUpTestData(cls):
-+        empresa = Empresa.objects.create(razao_social='EMPRESA CELULA VIVA', cnpj='45723174000114')
-+        cls.alvo = Colaborador.objects.create(
-+            cpf='[cpf]', nome='COLABORADOR ALVO', empresa=empresa, situacao='ativo')
-+        cls.comum = User.objects.create_user(username='[cpf]')
-+        Colaborador.objects.create(cpf='[cpf]', nome='COLABORADOR LEITOR',
-+                                   empresa=empresa, usuario=cls.comum, perfil='colaborador',
-+                                   deve_trocar_senha=False)
-+        cls.leitor = User.objects.create_user(username='leitor-situacional')
-+        cls.acao_painel = Permission.objects.get(
-+            content_type__app_label='colaboradores', codename='rbac_ver_painel_situacional')
-+        cls.acao_dashboard = Permission.objects.get(
-+            content_type__app_label='colaboradores', codename='rbac_ver_dashboard_gestao')
-+        cls.leitor.user_permissions.add(cls.acao_painel)
-+        cls.url = reverse('core:live_cell', args=['colab-status', cls.alvo.pk])
-+
-+    def test_anonimo_recebe_403_vazio_antes_de_renderizar(self):
-+        with patch.object(painel_cell, 'montar_linha_colab', wraps=painel_cell.montar_linha_colab) as montar:
-+            resposta = self.client.get(self.url)
-+        self.assertEqual(resposta.status_code, 403)
-+        self.assertEqual(resposta.content, b'')
-+        montar.assert_not_called()
-+
-+    def test_colaborador_sem_acao_recebe_403_vazio(self):
-+        self.client.force_login(self.comum)
-+        resposta = self.client.get(self.url)
-+        self.assertEqual(resposta.status_code, 403)
-+        self.assertEqual(resposta.content, b'')
-+
-+    def test_so_a_acao_do_painel_libera_a_linha(self):
-+        self.client.force_login(self.leitor)
-+        self.assertContains(self.client.get(self.url), self.alvo.nome, status_code=200)
-+
-+        # Uma acao real de outra tela nao autoriza esta celula.
-+        self.leitor.user_permissions.set([self.acao_dashboard])
-+        resposta = self.client.get(self.url)
-+        self.assertEqual(resposta.status_code, 403)
-+        self.assertEqual(resposta.content, b'')
-+
-+    def test_tipo_desconhecido_e_celula_orfa_recebem_400(self):
-+        for tipo in ('desconhecido', 'ultimas-batidas'):
-+            with self.subTest(tipo=tipo):
-+                resposta = self.client.get(reverse('core:live_cell', args=[tipo, self.alvo.pk]))
-+                self.assertContains(resposta, f'celula desconhecida: {tipo}', status_code=400)
-+
-+    def test_registro_sem_acao_levanta_type_error(self):
-+        with self.assertRaises(TypeError):
-+            register('sem-acao')
-+        for acao in (None, '', ' '):
-+            with self.subTest(acao=acao), self.assertRaises(TypeError):
-+                register('sem-acao', acao)
-+
-+    def test_todo_tipo_registrado_tem_acao_no_catalogo_rbac(self):
-+        self.assertTrue(_RENDERERS)
-+        for tipo, registro in _RENDERERS.items():
-+            with self.subTest(tipo=tipo):
-+                self.assertIsInstance(registro, tuple, f'{tipo} deve declarar sua acao')
-+                acao, _ = registro
-+                self.assertTrue(Permission.objects.filter(
-+                    content_type__app_label='colaboradores', codename='rbac_' + acao).exists(),
-+                    f'{tipo} declara acao ausente do RBAC: {acao}')
-```
-
-Base conferida em `90bcd7bdb85cdee424a6551a0170cd1636ad5d2d`. Entrega escrita na cópia autorizada.
-
-_5095 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5098 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
