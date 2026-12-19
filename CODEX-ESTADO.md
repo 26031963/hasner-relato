@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 12:05** · publicado em **19/12/2026 12:05** (UTC-3)
+> Ultima resposta processada: **19/12/2026 12:06** · publicado em **19/12/2026 12:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 12:06 · sessao bc606ba5f8eb · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code certificar R14 e mutante | onde: app/ponto/tests/test_envio_justificativa_unico.py:555.
+
+- O R14 exige exatamente uma disputa `disputa_supervisao`, com contexto `orfao_14h` de `DIA` e sem justificativa relacionada. `app/ponto/tests/test_envio_justificativa_unico.py:555-560`
+- O segundo envio fixa o PK da disputa. O terceiro exige igualdade da coleção completa de PKs. `app/ponto/tests/test_envio_justificativa_unico.py:561-564`
+- As demais asserções foram preservadas. Somente o arquivo de teste foi alterado. `app/ponto/tests/test_envio_justificativa_unico.py:531-564`
+
+**Mutante proposto [nao verificado]**
+
+Reemitir o chamado da disputa já existente a cada novo envio.
+
+```diff
+--- a/app/ponto/signals.py
++++ b/app/ponto/signals.py
+@@ -203,2 +203,10 @@
++    from chamados.models import ChamadoColaborador
++    disputa = ChamadoColaborador.objects.filter(
++        colaborador=instance.colaborador,
++        modulo_origem='disputa_supervisao',
++        contexto_json__orfao_14h__data=instance.data_turno.isoformat(),
++    ).first()
+     _julgar_dias(instance.colaborador, lambda: [instance.data_turno],
+                  usando_savepoint=using if rejeicao_dp else None, justificativa_id=instance.pk)
++    if disputa is not None:
++        disputa.pk = None
++        ChamadoColaborador.objects.bulk_create([disputa])
+```
+
+Falha esperada no terceiro envio por duplicidade da disputa em `app/ponto/tests/test_envio_justificativa_unico.py:557` [nao verificado].
+
+**Verificação:** sintaxe Python e `git diff --check` passaram. R14, RED, mutante e suíte Django [nao verificado]. [nao verificado]
 
 ## 19/12 12:05 · sessao 66c045f5574c · - · - · origem=Ronald (tmux)
 
@@ -1219,25 +1252,4 @@ Nenhum teste executado ou arquivo alterado. [nao verificado]
 
 Arquivos da cura desses três grupos: `app/ponto/motor_calculo_v2.py:4006` e `app/ponto/tests/test_intervalo_regressoes_f17.py:108,175`. Nenhuma alteração realizada.
 
-## 19/12 11:46 · sessao 3492816be3c0 · - · - · origem=Ronald (tmux)
-
-**72 erros, uma regressão de produção.** A f17 introduziu `self._base_financeira_main(ps)` no teto importado pelo oráculo, mas `_ContextoPontualidade` ficou sem esse método. `app/ponto/motor_calculo_v2.py:1338`, `app/ponto/calculador/regras.py:118-121`.
-
-- x₁: 16 B2 e 2 B3, total 18.
-- x₂: 1 ContratoDaTroca, 5 V3Absurdo, 10 V3Familia3, 6 V3Frota, 4 V3Propriedades, 28 V3Reapontar, total 54. Todos convergem para `regras.py:287` e `motor_calculo_v2.py:1338`, conforme as pilhas fornecidas.
-
-A falha alcança a lavratura do oráculo e o DIFF pela entrada real de um dia fechado sujeito à pontualidade. A lavratura sombra possui isolamento transacional. Incidência efetiva em produção [nao verificado]. `app/ponto/services/fechamento.py:1508-1544`, `app/ponto/management/commands/diff_calculador.py:466`.
-
-A cura mínima do erro é chamar o método estático pela própria classe `MotorBase`, preservando também o dublê `_Teto`. `app/ponto/motor_calculo_v2.py:2070`, `app/ponto/tests/test_l093_trabalhado_real.py:27-47`.
-
-**A cura financeira exige transportar a decisão completa.** A projeção atual elimina `decisao_intervalo` e os períodos mínimos não possuem esse campo. `app/ponto/calculador/alimentacao.py:350,683`, `app/ponto/calculador/regras.py:169-181,280-287`, `app/ponto/calculador/periodo.py:475-479`.
-
-Os limites da HE e o piso também precisam consumir a base histórica entregue pelo juiz. Hoje, a alimentação descarta a decisão conservada e entrega o previsto cadastral a esses cálculos. O exemplo comercial da f17 produziria HE80 no oráculo, quando a conservação exige 560−540=20. Execução posterior à cura [nao verificado]. `app/ponto/tests/test_intervalo_regressoes_f17.py:128-136`, `app/ponto/calculador/alimentacao.py:618-638,689-690`, `app/ponto/calculador/regras.py:857-883,913-927`.
-
-A releitura v3 sofre a mesma lacuna na régua de mínimo, pontualidade e HE. `app/ponto/calculador/periodo.py:201-208,415-424,627-636,776-790,838,877`. Chamador de produção da releitura não localizado na cópia.
-
-A catraca deve alcançar o helper transitivo do teto e exigir a presença e alimentação do novo campo. Hoje ela mede somente os acessos diretos ao período. `app/ponto/tests/test_fronteira_pontualidade_completa.py:39-52,68-98`. Acrescentar aos REDs financeiros da f17 a conferência pela porta do oráculo e pela releitura, seguindo a prova de identidade da decisão já existente em `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:57-80`.
-
-Regras aplicáveis à cura: L-001, L-002, L-003, L-093 e L-110. `app/docs/LEIS.md:59-61,113,138`. Nenhum arquivo alterado ou teste executado.
-
-_4997 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4998 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
