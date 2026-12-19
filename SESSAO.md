@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 15:13:36.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (27.5 MB). Acoes na janela: **381**.
+**Medido em 19/12/2026 15:18:43.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (27.5 MB). Acoes na janela: **382**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 15:13:52 | Bash | Arma o construtor da ABONO, registra e espera o próximo veredito | `cd /home/ronald/saas-hasner; N=$PWD/logs/ABONO-LE-O-CATALOGO/construtor_a9; cat > $N/brief.md <<'EOF' OBRA: ABONO-LE-O-CATALOGO, volta a9 (trava dos donos nas portas de ferias e semente compativel com a admissao) ARQUIVOS: app/ponto/services/ausencia.py app/ponto/catalogo/ausencias.py app/ponto/migrations/0082_semente_desconta_parcial.py app/ponto/tests/semente_tipos_ausencia.py app/ponto/tests/te ...` |
 | 15:13:18 | Bash |  | `cd /home/ronald/wt-codex-abono-le-o-catalogo-151300/app; sed -n 20,130p ponto/tests/test_contract_rotulo_x_efeito.py; echo =====; sed -n 1,110p ponto/tests/test_rotulo_x_efeito.py; echo =====; sed -n 1,40p ponto/tests/test_cadastro_tipo.py; sed -n 15,45p ponto/tests/test_catalogo_ausencias.py; echo ==; sed -n 165,200p ponto/services/vigia_ausencia.py; echo ==; sed -n 360,380p ponto/catalogo/ausenc ...` |
 | 15:13:07 | Bash |  | `cd /home/ronald/wt-codex-abono-le-o-catalogo-151300/app; grep -rnE "'(atraso\|saida_antecipada)'\|\"(atraso\|saida_antecipada)\"" --include=*.py . \| grep -E "ausenc\|efeito\|SUPRIME\|DESCONTA\|tipo=\|catalogo\|TipoAus" \| cut -c1-210; echo "== 0052"; sed -n 1,75p ponto/migrations/0052_seed_tipoausencia.py; echo "== quem le 0052/CATALOGO"; grep -rnE "0052_seed\|CATALOGO\b" --include=*.py . \| grep ...` |
 | 15:12:51 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/ABONO-LE-O-CATALOGO; date +%H:%M; cut -c1-2200 $O/verif_a8g/x_3_contrato.md \| head -120; W=/home/ronald/wt-codex-abono-le-o-catalogo-151300/app; echo "== leitor"; sed -n 535,575p $W/escala/services/leitor_celula.py; echo "== pendente do contrato p/ ferias atomic"; sed -n 625,735p $W/ferias/services.py; grep -rn "apagar_ausencias_de_ferias\\|espelhar_ferias(\\|r ...` |
