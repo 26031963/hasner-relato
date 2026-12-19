@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:48** · publicado em **19/12/2026 00:48** (UTC-3)
+> Ultima resposta processada: **19/12/2026 00:49** · publicado em **19/12/2026 00:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 00:49 · sessao ae19bfd32b50 · B3-SOLTA-INSTAVEL · verificador · origem=Code
+
+RESUMO: verde | proximo: abrir construtor_p9 | onde: x_7_construtor_p9.sh.txt:4-13 [nao verificado]
+
+### A. Esperas
+
+- **x_4:** prazo conferido antes da tentativa, na fila, após a saída do filho e entre tentativas. Vencimento gera PAREI e rc=75. Chamada excedendo 3 h recebe TERM, KILL após 60 s e PAREI. A corrida do v4 foi curada nos ensaios. (x_4:8-25, x_9:7-17)
+- **x_5:** pouso e carga até 12:00, com PAREI e rc=75. Criação da cópia, merge e commit têm 600 s cada, KILL após 30 s, PAREI e rc=5. Verificador até 18:00 pelo x_4. Volta e inteira têm 6 h, escalada após 60 s, PAREI e recibo. O `wait` reúne essas duas cadeias. (x_5:13-39) [nao verificado]
+- **x_7:** recibos até 01:30, com PAREI e rc=3. Cópia com 600 s, KILL após 30 s, PAREI e rc=2, comprovados no ensaio. Codex até 06:00 pelo x_4. O teste dos recibos precede o relógio, mas ambos já chegaram verdes. (x_7:4-13, x_9:19-20, x_2:30) [nao verificado]
+
+Ronald recebe o PAREI no topo do RELATO e a sessão colhe os recibos pelo juiz existente. (CLAUDE.md:187,251-260)
+
+**Os bloqueios específicos do v4 estão sanados.** (x_6:1, x_9:7-20)
+
+### B. ESMERIL
+
+O único gatilho é o recibo de pouso com `rc=0` na primeira linha, seguido das condições de preparo e carga. O glob aceita outro pouso ou recibo antigo regravado após a marca, pois `-newer` compara mtime. O ensaio rejeitou o recibo velho intacto. O dado informa zero recibos existentes. (x_5:11-29, x_9:22-25, x_2:37) [nao verificado]
+
+Podem deixá-la muda:
+
+- Falha no `cd` anterior à instalação da trap, KILL ou reboot. (x_5:4-8)
+- Falha de escrita do PAREI ou dos recibos, inclusive na trap. Recibo preexistente não vazio também impede a proteção rc=9. (x_5:7-13)
+- Travamento nas operações auxiliares Git e de arquivos sem teto próprio. (x_5:15-28,38)
+
+TERM e saída sem veredito recebem rc=9 quando a escrita funciona. A detecção pelo juiz de obra parada ou ociosa é condicional. (x_5:7-8, bin/rc_sem_colher.py:87-114)
+
+Ocorrência dessas falhas em produção [nao verificado]. São pendências de **entrega**.
+
+### C. Aval e PRONTO
+
+A p9 cabe no aval. A cura remove o ambiente herdado na fronteira do isolamento, com RED comportamental, preservando tetos e asserções. O código confirma a fronteira e a escrita no caminho herdado. (x_1:2-4, x_8:18-26, bin/suite_impacto_host.sh:218-219, bin/suite.sh:260-276, bin/tests/test_suite_impacto_host_mundo.sh:212)
+
+- **Cumprido:** largada às 23:35, rc=1 colhido às 00:21 e ambos os restos verdes. (x_2:29-30)
+- **Falta entregar:** p9 verde, verificador, três mutantes, inteira, APROVA-DIFF, pouso e relançamento efetivo da ESMERIL. (x_2:20,31) [nao verificado]
+
+Nenhuma dessas etapas impede construir a p9. (x_1:2-4, x_8:18-26)
+
+### D. Lei viva
+
+- L-001, L-004, L-005 e L-008 permitem a cura na origem, em cópia, dentro do aval. (app/docs/LEIS.md:59,62-63,66)
+- L-074 preserva o veredito pelo rc. L-078 veda espera longa da sessão, e a ESMERIL está destacada. (app/docs/LEIS.md:103,107, x_2:6)
+- L-105, L-107, L-123 e L-126 são compatíveis com a construção e o rito de pouso. (app/docs/LEIS.md:133,135,146,149)
+- ESMERIL-ANDA, MUTANTE-SO-NO-FIM e SELOS-LENTOS-JA são compatíveis com a sequência do aval atual. (app/docs/CORTES.md:711,720,727, x_1:4)
+
+perguntas de lei: 0
 
 ## 19/12 00:48 · sessao f1040a6ea7a4 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2694,37 +2740,4 @@ Os testes funcionais do c71, a decisão financeira única da pausa e a conserva�
 
 **Resultado:** duas perguntas financeiras abertas. O núcleo determinável pode prosseguir dentro do aval vigente. A certificação da entrega permanece [nao verificado].
 
-## 19/12 00:03 · sessao 942314a556ae · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e suite; opus verificar diff | onde: app/escala/services/cadastro_realidade.py:644
-
-Construção dos três bloqueios concluída, com validação sintática dos quatro arquivos. Execução dos testes e morte dos mutantes [nao verificado]. [nao verificado]
-
-## Diff por função
-
-- **B1 — `o_que_fazer`** recebe os estados por data já calculados pelo detalhe. A falta de permissão é identificada por `sem_portao`. Foi necessária uma alteração adicional no chamador para encaminhar esses estados. `app/folha/retrato_folha.py:1200`, `app/colaboradores/views.py:1091`
-- **B2 — `_folgas_retidas_publicadas`** consulta o juiz mensal vigente, com cache por vínculo, ano e mês civil. Preserva o aviso quando o vínculo não é resolvido. `app/escala/services/cadastro_realidade.py:678-691`
-- **B3 — `_folgas_retidas_publicadas`** inicia pela competência atual, consulta K6 e pula sua publicação quando entregue. A caminhada prossegue pelas anteriores abertas. `app/escala/services/cadastro_realidade.py:665-668`, `app/ponto/services/esmeril_espelho.py:47-54`
-
-## RED-CERTO
-
-| Caso | Motivo esperado do RED na base | Mutante proposto |
-|---|---|---|
-| B1 | O resumo acusa falta de acesso após a retirada da oferta. `app/folha/tests/test_dono_cadastral_do_dia.py:302` | Restaurar o critério de ausência do botão em `app/folha/retrato_folha.py:1200`. |
-| B2 | A A11 de outubro sobrevive à correção cadastral. O selo verifica também `dias_na_lista`, o formato legado e outro mês civil do mesmo vínculo. `app/folha/tests/test_dono_cadastral_do_dia.py:592` | Retirar o `continue` que elimina o defeito resolvido em `app/escala/services/cadastro_realidade.py:690-691`. |
-| B3 | A competência 12 entregue impede a leitura da 11 aberta. `app/folha/tests/test_dono_cadastral_do_dia.py:628` | Retirar `incluir_atual_entregue=True` de `app/escala/services/cadastro_realidade.py:665`. |
-
-O selo anterior de F6 foi ajustado para exercitar diretamente o desempate com as assinaturas divergentes, preservando a prova do juiz vigente diante da filtragem antecipada de B2. `app/folha/tests/test_dono_cadastral_do_dia.py:664-717`
-
-## Quem mais lê
-
-- Gaveta da Folha — `app/colaboradores/views.py:1088-1103`.
-- Lista admin e PDF — `app/escala/views.py:756-765`.
-- Vigia e `dias_na_lista` — `app/chamados/services/vigia_fio.py:192-208`.
-- Backfill do fio morto — `app/chamados/management/commands/backfill_fio_morto_e4b.py:79-82`.
-
-LEI-AKITA: origem=app/escala/services/cadastro_realidade.py e app/folha/retrato_folha.py, testemunha=competencia_entregue, destinos_vigentes e o defeito mensal do vinculo, RED=app/folha/tests/test_dono_cadastral_do_dia.py, quem-mais-le=lista admin, PDF da lista e gaveta da Folha, juizes novos=0, padrao=juiz unico
-
-Certificação RED-CERTO e comportamento em produção [nao verificado].
-
-_4646 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4647 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
