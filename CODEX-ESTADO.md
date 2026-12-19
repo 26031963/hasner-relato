@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:15** · publicado em **19/12/2026 09:19** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:20** · publicado em **19/12/2026 09:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:20 · sessao d6be870a9cb9 · REGISTRO-LIMPO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3 | proximo: corrigir emissao e reconhecimento da fronteira, repetir RED/verde e bateria de host | onde: bin/gerar_backlog.py:107
+
+## Bloqueios
+
+**B1 — O gerador consegue publicar um BACKLOG que ele próprio recusará na geração seguinte.**
+
+Contraexemplo: `pergunta='primeira\nsegunda'`, `arquivo='a\nb.py'` ou `impressao='linha1\nlinha2'`. O registro aceita esses valores, a emissão conserva a quebra de linha e o documento seguinte contém um sítio repartido em duas linhas. A primeira geração termina normalmente. A segunda encontra fronteira inconclusiva e recusa. `app/core/juizes.py:382–387`, `bin/gerar_backlog.py:125–128`, `bin/gerar_backlog.py:167–170`, `bin/gerar_backlog.py:192–204`.
+
+**B2 — Uma linha manual pode ser consumida como sítio técnico. O tripwire antigo também perde cobertura neste caso.**
+
+Na fixture do selo, retire a última linha técnica `PORT-01`, conserve o saldo declarado e coloque imediatamente depois do cabeçalho uma linha escrita pela sessão:
+
+```text
+| PORT-01 | **smoke** | nota manual <!-- ORDEM-VIVA-TOPO: O999 --> | `a.py` :: `nota` |
+```
+
+O ID, o portão e o saldo conferem. A fronteira engloba a linha manual, que desaparece na substituição. Se essa for a única ocorrência de `ORDEM-VIVA-TOPO`, o tripwire removido impediria a escrita. A guarda nova permite a perda. `bin/tests/test_prompt_virou_item.sh:85–105`, `bin/gerar_backlog.py:118–138`, `bin/gerar_backlog.py:197–204`, anexo x_1.
+
+**B3 — A guarda da cauda aceita tabela técnica excedente e recusa linha inequivocamente manual.**
+
+- Acrescente uma segunda tabela `PORTAS` da fixture com dois espaços finais no cabeçalho de sítios e na linha `PORT-01`. A comparação literal e o `fullmatch` deixam passar a tabela excedente, que permanece na cauda.
+- Acrescente somente a linha manual `| O997 | **ABERTA** | obra | `​`` `a.py` :: `nota` ``​` |`. O regex da cauda também a reconhece como sítio, embora o ID e o portão sejam impossíveis na emissão técnica. A regeneração recusa uma fronteira que o saldo já delimitou.
+
+O selo exercita a tabela excedente com formatação idêntica à original. As duas variantes escapam dessa prova. `bin/gerar_backlog.py:53–62`, `bin/gerar_backlog.py:107`, `bin/gerar_backlog.py:133–138`, `bin/gerar_backlog.py:166`, `bin/tests/test_prompt_virou_item.sh:167–180`.
+
+## Fila
+
+**F1 — Colisão de IDs entre famílias.** `tela` e `tela-extra` produzem ambas `TELA-01`. A geração seguinte aceita as duas. O inventário deixa de resolver automaticamente a referência pelo ID duplicado. A fórmula de identificação é anterior à cura. `bin/gerar_backlog.py:118–128`, `bin/gerar_backlog.py:154–166`, `bin/gerar_inventario.py:380–393`.
+
+**F2 — Delimitadores Markdown.** Um arquivo `a|b.py` adiciona uma barra vertical sem escape à célula. Crases internas também podem interferir na apresentação. O reconhecimento da fronteira aceita esses caracteres. A emissão já apresentava esse comportamento na base. `bin/gerar_backlog.py:107`, `bin/gerar_backlog.py:167–170`, anexo x_1.
+
+**F3 — Leitores ainda reconhecem marcadores por substring.** Uma citação de `OBRAS:INICIO` seguida de outra de `OBRAS:FIM`, antes da janela estrutural, faz o hook ler o trecho errado. A raspagem do topo tem problema equivalente. A cura conserva essas citações e, consequentemente, conserva o problema preexistente dos leitores. `bin/hook_stop_fila1.py:266–284`, `bin/gerar_backlog_topo.py:13–16`, `bin/rc_sem_colher.py:704–707`, `bin/interrompidas_estado.py:94–96`.
+
+## Demais respostas
+
+**Registro vazio e regeneração.** `PENDENTES={}` produz total zero, aceito pela fronteira. Uma família vazia é omitida. A repetição exata de família fica excluída pelas chaves do dicionário e pela composição de `ORDEM`. Barras e crases em campos de uma linha são aceitas pelo regex. Um BACKLOG existente de zero bytes provoca recusa. `bin/gerar_backlog.py:83–138`, `bin/gerar_backlog.py:154–179`.
+
+**Chamadores e pouso.** A busca encontrou a entrada CLI e a chamada pelo selo. Hook, handoff, fabricante e publicação leem o documento existente. A recusa preserva o arquivo e deixa o saldo anterior disponível a esses consumidores. `bin/gerar_backlog.py:192–213`, `bin/tests/test_prompt_virou_item.sh:133–139`, `bin/handoff_sessao.sh:58–74`, `bin/fabricante_alvo.py:238–253`, `bin/relato.sh:39,240`. Chamadores externos, cron instalado e efeito efetivo no deploy [nao verificado].
+
+**Selo.** O x_4 comprova RED com oito falhas, verde dos cinco casos e morte dos cinco mutantes pelos motivos exigidos. O código confere os motivos das falhas e executa a regeneração em diretório temporário. Os casos B1–B3 continuam descobertos. `bin/tests/test_prompt_virou_item.sh:119–259`.
+
+**Bateria de host.** O selo entra pelo glob `test_*.sh`, e alterações em `bin/` acionam a seleção da bateria. `bin/suite_impacto_host.sh:16–19,437`, `bin/suite_impacto.py:199–218`, `bin/regua.sh:138–145`. Execução integral da bateria [nao verificado].
+
+**Tripwire antigo.** O incidente original, com o marcador acima da janela OBRAS, fica coberto pela igualdade integral do prefixo e pelo veredito explícito do hook na fixture. Permanece o contraexemplo B2. `bin/gerar_backlog.py:197–201`, `bin/tests/test_prompt_virou_item.sh:73–84,205–212`.
+
+**Prova sobre a cópia do vivo.** O x_4 registra saldo 242, prefixo e cauda iguais, e segunda geração idêntica. Isso confirma a preservação naquele documento. `bin/gerar_backlog.py:197–204`. O x_4 não apresenta o veredito do hook sobre essa cópia [nao verificado].
+
+Inspeção somente leitura. Identidade Git da cópia e nova execução independente dos testes [nao verificado]. [nao verificado]
 
 ## 19/12 09:15 · sessao c68c8d600d94 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -1656,41 +1707,4 @@ Para isolar os testes de SUPRIME, trocar a última saída para 14h em ambos. A c
 
 perguntas de lei: 0
 
-## 19/12 08:58 · sessao a78937e709d5 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: completar a pergunta do B1 e seguir a volta dos bloqueios | onde: app/ponto/juiz_batida.py:407
-
-**A. Aval confere no seu escopo.**
-
-- 26/09 adia a leitura financeira da marca até cadastro com trilha. 24/11 determina o desconto do cadastrado. `app/docs/PROMPTS.md:38,2901`.
-- A invariante (c) vale para intervalo não batido. A pausa batida a menor segue o complemento posterior, independentemente da marca. `app/docs/PROMPTS.md:3700,3704`; `app/docs/LEIS.md:79-82`.
-- A ausência de trilha está comprovada nos tipos medidos, com cobertura parcial. A afirmação universal está [nao verificado]. Não muda a decisão para o universo medido. `x_4_medida.txt:18-20,35-37,52-54`.
-- A cópia antecede os registros de 19/12. O RELATO:6 daquele dia e o hash da f14 estão [nao verificado]. O aval consta literalmente em x₂, `CORTES.md:797`. A diferença de versão não muda a decisão.
-
-**B. f14 faz parcialmente a opção A.**
-
-- **Desconta e zera a indenização.** `_pausa_duracao` e `_valorar_duracao_b1`, inclusive com marca verdadeira. Até 240 minutos conserva a presença integral. `x_5_juiz_batida_f14.py.txt:255-272`.
-- **Falta a pergunta.** `_concluir_intervalo` não a publica. O leitor legado também exclui duração de `perguntas`, e o detector exige marcos fixos. `x_5_juiz_batida_f14.py.txt:337-356`; `app/ponto/juiz_batida.py:407-419`; `app/ponto/management/commands/detectar_intervalo_ausente.py:57-63`.
-- **Uma ponta preserva a valoração histórica** pelos ramos de `_valorar_pausa` e `_valoracao_intervalo_main`. Paridade integral executada [nao verificado]. `x_5_juiz_batida_f14.py.txt:294-322,759-782`.
-
-Menor ajuste — publicar a falta no juiz existente e alimentar a emissão de pergunta pelo fato julgado, sem inventar horário. `app/docs/CORTES.md:767`; `app/chamados/services/disputa_emissao.py:921-950`.
-
-**C. Lei viva.** O corte literal resolve a tensão entre L-031 e o adiamento da marca. A pergunta mais recente prevalece dentro do caso autorizado. `CLAUDE.md:193-212`; `app/docs/LEIS.md:79-83`; `app/docs/BACKLOG.md:2903`.
-
-Ressalva de alcance — as CCTs PR000573 e PR000687 registram exigência de ACT. Sua incidência nas empresas medidas está [nao verificado]. Isso limita a generalização do aval. `app/docs/LEIS.md:697,759`.
-
-**D. Precisa de medida nova.** X₄ fornece a exposição B1 duração/True:
-
-| Competência | Colabs | Dias | Horas de delta literal |
-|---|---:|---:|---:|
-| 10/2026 | 133 | 1.567 | 1.567 |
-| 11/2026 | 142 | 1.649 | 1.649 |
-| 12/2026 | 137 | 1.430 | 1.430 |
-
-`x_4_medida.txt:14,31,48`. Falta cruzar escala, colaborador, dia julgado e delta efetivo contra a main.
-
-Usar `recalcular_fechamento_mes(somente_leitura=True)`, `insumos_do_calculador` e `vinculo_do_dia`. A lista segue para Pauta DP no ato do pouso. `app/ponto/management/commands/diff_calculador.py:126-169`; `app/ponto/calculador/alimentacao.py:322`; `app/escala/alimentacao.py:240`; `app/docs/CORTES.md:699`.
-
-**perguntas de lei: 0** — no recorte deste aval. `CLAUDE.md:193-212`.
-
-_4914 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4915 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
