@@ -1,7 +1,163 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 03:59** · publicado em **19/12/2026 03:59** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:01** · publicado em **19/12/2026 04:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:01 · sessao 3664f3c3ede9 · - · - · origem=Ronald (tmux)
+
+**Dano demonstrável:** uma transição extra de B para `em_analise`, acompanhada de uma nota de sistema e possível cobrança adicional no celular. O renascimento pode devolver perguntas elegíveis à fila, mas exclui duplicatas carimbadas. A costura relê o estado do destino e recusa vincular pergunta viva a chamado terminal em competência aberta. `app/chamados/models.py:1121-1126,1544-1558,1600-1608,2992`, `app/chamados/catalogo/motor.py:113`, `app/chamados/services/fio.py:1033-1069`, `app/api/views.py:986-1013`.
+
+A escrita direta altera estado, urgência, carimbos e trilha. O receiver pode provocar nova lavra e recálculo mensal. A retenção financeira consulta a célula, cujos vereditos `furo` e `cobrado` são ambos acusadores. Alteração efetiva de dinheiro, minutos ou TXT [nao verificado]. `app/chamados/models.py:261-286,330-337`, `app/chamados/signals.py:216-241`, `app/ponto/portas/celula.py:1557-1577`, `app/folha/export.py:1482-1486`, `app/escala/models.py:1927-1928`.
+
+A hipótese específica de intervalo exige competência aberta. A cerca impede seu alcance à entregue ou trancada. Os motivos C1 anteriores seguem sujeitos à regra geral que permite renascimento em exportada. `app/chamados/reconciliador.py:926-948,1003,1035-1042,1101-1102`, `app/chamados/models.py:1095-1112`, `app/docs/LEIS.md:160-161`.
+
+**Contagem somente leitura:** aproveitar `trocas_de_estado_em_loop`, restringindo os pares de transição a `batida_ausente` encerrado por dedup de `turno_aberto` e depois renascido, com T ainda vivo no instante, mesmo colab-dia e ausência de fato novo. Contar eventos distintos de renascimento, colab-dias distintos e colaboradores distintos. A trilha de dedup contém dia e PK sobrevivente. `app/chamados/services/vigia_loop.py:20-58`, `app/chamados/models.py:748-751,849-854,1319-1322`.
+
+Essa medida quantifica o sintoma registrado. A trilha não contém o valor anteriormente lido de `_costura_no_vivo`, e a nota de renascimento serve a todos os emissores. A trilha também é best-effort. Contagem causal exata desse intercalamento e ocorrência efetiva em produção [nao verificado]. `app/chamados/models.py:327-333,1123-1126`, `app/core/observ.py:94-110`, `app/chamados/reconciliador.py:1031-1032`.
+
+## 19/12 04:01 · sessao 35964ee72d6f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado 5 | proximo: reduzir, f9 por subtracao dos mecanismos de HE e restricao da resposta do juiz | onde: app/ponto/motor_calculo_v2.py:3311
+
+## 1. Decisão do LAÇO
+
+**DECIDIDO PELA LEI — reduzir escopo | contestável.**
+
+O LAÇO disparou corretamente: quatro bloqueios passaram a cinco, com o mesmo arquivo no `onde:`. A condição de `CLAUDE.md:212-218` está satisfeita pelos dois laudos.
+
+A f9 deve conservar a refatoração para `periodos_do_dia`, retirando a reclassificação financeira que excede o contrato da pausa. O corte exclui expressamente HE por jornada e manda concentrar a decisão da pausa no juiz declarado. `app/docs/CORTES.md:713,767`, `app/docs/BACKLOG.md:2903`, `CLAUDE.md:175-180`.
+
+A decisão técnica é reduzir. A confirmação quantitativa exigida pelo LAÇO ainda está pendente. X5 contém somente o cabeçalho da sonda, sem resultados. Incidência por bloqueio e impacto exportado [nao verificado]. `app/docs/CORTES.md:717`.
+
+## 2. B1–B5 — confirmação e comparação com a main
+
+A porta comum de produção é `get_motor_cct` → `apurar_por_fatia` → `calcular_mes`, utilizada pelo fechamento. `app/ponto/services/fechamento.py:395-418,961-991`.
+
+| Bloqueio | Confirmação e produtor | A main já fazia? |
+|---|---|---|
+| **B1** | **Confirmado.** `MotorPlantao` herda `MotorBase` e chama o método da classe irmã. O helper extraído pertence exclusivamente a `Motor12x36`. Qualquer par que alcance esse ramo pode quebrar, mesmo com HE zero. `MotorIntermitente` herda `Motor12x36` e possui o helper. `app/ponto/motor_calculo_v2.py:3311,3314,3943,3969,4006` | **Não.** O corpo do excedente estava dentro do método reutilizado, conforme lado removido de x3. `app/ponto/motor_calculo_v2.py:3311` |
+| **B2** | **Confirmado.** R3 transporta créditos de partes fechadas. A obra zera as HE das parcelas e calcula um excedente único pela base do dia. Há produtor pela borda posicional do pareador. `app/ponto/turnos.py:621-688`, `app/ponto/motor_calculo_v2.py:2950-2964,3019-3048`. O contraexemplo específico do laudo usa pareador substituído por testemunha. `app/ponto/tests/test_intervalo_duas_lacunas_f5.py:38-57` | **Não.** A main transportava trabalhado, fora da janela e base; descartava a HE do crédito temporário, conforme x3. `app/ponto/motor_calculo_v2.py:2973-3037` |
+| **B3** | **Confirmado.** A pausa por duração determina abatimento escalar, deixando vazios os segmentos. O split recua pela geometria bruta e pode devolver HE noturna zero mesmo quando todo o trabalho líquido é noturno. `app/ponto/juiz_batida.py:255-272`, `app/ponto/motor_calculo_v2.py:432-477,1184-1194` | O algoritmo do split fechado já existia. A incompatibilidade com o novo abatimento escalar nasce da obra. `app/ponto/motor_calculo_v2.py:1184-1194` |
+| **B4** | **Confirmado.** O produtor real é R3. O teste C6 já contém dois turnos abertos com crédito histórico de 300 minutos. O juiz pode devolver pendência e o calculador introduzir zero na rubrica da versão oráculo. `app/ponto/tests/test_o280_bateria_da_lei.py:3255-3281`, `app/ponto/juiz_batida.py:1072-1075`, `app/ponto/calculador/alimentacao.py:581-625` | A main não acrescentava esse zero por pendência de composição. A substituição ocorre na versão oráculo. Consequência efetiva no TXT [nao verificado]. `app/ponto/services/fechamento.py:1504-1543`, `app/ponto/services/dia_pago.py:345-365` |
+| **B5** | **Confirmado.** A ata fixa com entrada, saída e apenas uma ponta interna produz `UMA_PONTA`, com peças vazias. O déficit novo alcança esse estado mesmo abaixo do gatilho histórico de 360 minutos. `app/ponto/motor_calculo_v2.py:665-746`, `app/ponto/juiz_batida.py:294-302,437-473,742-751` | **Não**, para o dia curto do contraexemplo. A main podia indenizar a jornada longa sem pausa apurável. Essa valoração histórica precisa ser preservada enquanto a ativação da flag estiver adiada. `app/docs/LEIS.md:79-80`, `app/docs/CORTES.md:460` |
+
+## 3. Causa comum a B2, B3 e B5
+
+**Existe uma causa comum de desenho:** a resposta que deveria valorar a pausa passou a reclassificar outras consequências financeiras da jornada. Os três efeitos possuem sítios distintos. `app/ponto/motor_calculo_v2.py:1154-1179,3019-3048`, `app/ponto/juiz_batida.py:294-302`.
+
+A supressão necessária é:
+
+- Voltar o cálculo do excedente 12x36 ao corpo da main e retirar a recomposição de HE por jornada. Fecha B1 e B2. `app/ponto/motor_calculo_v2.py:3019-3022,3040-3048,3311-3338`.
+- Retirar o split especial do portador aberto, inclusive `por_dia` e `he_pontas_credito`. `app/ponto/motor_calculo_v2.py:263,1144-1179,3853`.
+- Restringir o déficit novo à pausa efetivamente apurada e autorizada pela regra. `UMA_PONTA` sem resposta financeira suficiente conserva a valoração histórica. Fecha B5. `app/ponto/juiz_batida.py:294-306,454-473,729-754`, `app/docs/LEIS.md:79-80`.
+
+B3 exige ainda a leitura coerente da resposta R2. Quando todo o trabalho líquido da base é noturno, toda HE dessa base é necessariamente noturna. Essa consequência deve vir da decisão existente do juiz e ser consumida pelos escritores atuais. `app/ponto/juiz_batida.py:262-272`, `app/ponto/motor_calculo_v2.py:1184-1194`, `app/ponto/calculador/regras.py:939-955`.
+
+Restaurar isoladamente o split da main deixaria B3 aberto.
+
+### O que x4 continua exigindo
+
+- **R1:** recompor a parte fechada, aplicar a pausa uma vez e conservar a entrada aberta. Os 27 dias sem projeção completa seguem para a lista administrativa. `x_4_aval_duas_lacunas.txt:2`, `app/docs/CORTES.md:699`, `app/docs/LEIS.md:124`.
+- **R2:** desconto primeiro da base e do trecho diurno, inclusive quando há cauda. Preservar a resposta escalar do juiz. `x_4_aval_duas_lacunas.txt:3`, `app/ponto/juiz_batida.py:262-272`.
+
+## 4. QUANTO AFETA — consulta faltante na sombra
+
+X4 informa **365 dias R1, 27 pendentes e 2.853 dias R2**. Esses números são universos das respostas autorizadas, sem identificação da incidência dos bloqueios. `x_4_aval_duas_lacunas.txt:2-3`.
+
+A consulta deve usar o mesmo insumo na main e na candidata, pelas competências 10, 11 e 12, agrupando por empresa, colaborador distinto e dia do juiz. A classe efetiva do motor deve ser obtida pela fábrica, pois o rótulo do cadastro pode divergir da geometria. `app/ponto/motor_calculo_v2.py:4084-4132`, `app/docs/CORTES.md:717,767`.
+
+| B | Universo elegível | Predicado exato para contar |
+|---|---|---|
+| B1 | Plantão efetivo, qualquer pausa ou flag | Par fechado alcança o ramo de excedente e candidata levanta `AttributeError`. Contar colabs, dias e minutos devidos pela main. `app/ponto/motor_calculo_v2.py:3282-3314,3943-3972` |
+| B2 | 12x36 efetivo, exceto Intermitente, composição R1 determinada, qualquer modo e flag | `composicao_aberta=True` e HE paga candidata diferente da main. Destacar aumento sem `DecisaoHE`, excluindo a dobra devida pelo ciclo. `app/ponto/motor_calculo_v2.py:2983-3048`, `app/docs/CORTES.md:732` |
+| B3 | Comercial e 12x36 contínuos, duração B1, qualquer flag | Decisão determinada, segmentos vazios, desconto positivo, HE positiva e base integralmente noturna líquida, mas HE noturna inferior à HE total. Estratificar prorrogação, cauda e casos mistos. `app/ponto/juiz_batida.py:255-272`, `app/ponto/motor_calculo_v2.py:1184-1194` |
+| B4 | Comercial e 12x36 contínuos, jornada aberta pendente, qualquer pausa ou flag | `pendencia_credito=True`, crédito histórico positivo e rubrica afirmada pelo oráculo inferior ao trabalhado conservado. Contar separadamente perda integral e parcial. `app/ponto/calculador/alimentacao.py:581-625` |
+| B5 | Comercial e 12x36 contínuos, pausa fixa, ata com `UMA_PONTA` | Decisão determinada, sem validação, déficit diferente do histórico. Separar flag True/False e base até/acima de 360, incluindo eventual delta de HE por alteração do suprimido. `app/ponto/juiz_batida.py:294-306,454-473,742-751` |
+
+Resultado dessas cinco consultas, quantidade de colaboradores distintos e minutos efetivamente afetados **[nao verificado]**.
+
+O DIFF atual publica R1/R2 e pendências, mas pula empresas guardadas. Sua saída isolada é insuficiente para provar identidade das exportadas. `app/ponto/management/commands/diff_calculador.py:110-120,516-532`.
+
+**Aplicação do limite:** menos de dez colaboradores e nenhum dinheiro errado exportado levam à redução para lista ao DP ou aviso. Essa condição ainda precisa ser medida. As regressões introduzidas pela própria candidata devem sair antes do pouso. `CLAUDE.md:162-169,233-238`, `app/docs/CORTES.md:717`.
+
+## 5. Contrato fechado da f9
+
+**Escopo de arquivos**
+
+| Arquivo | Alteração autorizada |
+|---|---|
+| `app/ponto/motor_calculo_v2.py` | Restaurar excedente e split anteriores à obra. Conservar transporte de crédito, consumo da pausa decidida e publicação L-084. |
+| `app/ponto/juiz_batida.py` | Restringir déficit sem par apurável. Conservar R1/R2 e entregar a consequência noturna determinada da pausa. |
+| `app/ponto/calculador/alimentacao.py` | Retirar dependência do split especial de crédito. Pendência financeira usa a recusa existente `nao_decide`. |
+| `app/ponto/calculador/regras.py` e `periodo.py` | Consumir a mesma decisão e conservar a contribuição histórica quando indeterminada. |
+| `app/ponto/management/commands/diff_calculador.py` | Usar a projeção existente para medir e declarar as pendências sem transformá-las em zero financeiro. |
+| `app/ponto/tests/` | REDs abaixo e controles já existentes. |
+
+Fundamento do recorte: `app/docs/CORTES.md:713,767`, `app/ponto/services/dia_pago.py:198-211,355-365`, `app/ponto/calculador/regras.py:671-676`.
+
+### REDs pela regra, antes do código
+
+Minutos esperados, com execução [nao verificado].
+
+| RED | Cadastro e batidas | Resposta exigida |
+|---|---|---|
+| **B1** | Plantão 24x48, previsto 480, sem pausa, E07/S07 do dia seguinte | Trabalhado 1.440, HE50 120, HE100 840. Sem exceção. Controle Intermitente pela herança própria. `app/ponto/tests/test_plantao_he_8a_hora.py:19-49`, `app/ponto/tests/test_plantao_he_distribuicao.py:23-31` |
+| **B2** | 12x36 07–19, previsto 660, pausa fixa 08–09, janela desligada. E07/S12/E12:30/E20:30 | Pela borda posicional, trabalhado 780, pausa realizada 30, déficit 30, HE50/100 zero. A recomposição atual pode escrever HE50 90. `app/ponto/turnos.py:621-688`, `app/ponto/motor_calculo_v2.py:2950-2964,3040-3048`, `app/docs/LEIS.md:80,154` |
+| **B3** | 12x36 22–04, previsto bruto 360, pausa duração 60, E22/S05:30 autorizada, prorrogação afastada e hora de relógio | Trabalhado 390, base 390, noturno 390, indenização zero, HE50 30 e HE50 noturna 30. `app/ponto/juiz_batida.py:262-272`, `app/ponto/motor_calculo_v2.py:432-477,3314-3337` |
+| **B4** | 12x36 07–19, pausa fixa 12–13, E07/S12/E13/E19, última marca gravada como entrada | R3 conserva trabalhado 300, desconto zero, indenização zero e dois turnos abertos. Oráculo conserva 300 e publica pendência. `app/ponto/tests/test_o280_bateria_da_lei.py:3255-3281`, `app/ponto/services/dia_pago.py:198-211,355-365` |
+| **B5** | 12x36 07–19, previsto 660, pausa fixa 12–13, flag False, ata E07/S12/S12:55, pergunta sem validação, janela desligada | Trabalhado 355, desconto zero, indenização zero, HE zero, pergunta preservada. Controle longo existente conserva os 60 minutos históricos. `app/ponto/juiz_batida.py:454-473,742-751`, `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:203-215` |
+
+### Controles obrigatórios da f9
+
+- R1 determinada, anteriormente paga e pendente. R2 diurna, mista, integralmente noturna, com cauda e dia interrompido até 240 minutos. `app/ponto/tests/test_intervalo_duas_lacunas_f5.py:59-211`, `app/docs/CORTES.md:719`.
+- Déficit de pausa batida exato, sem tolerância. Tolerância da HE mantida. `app/docs/LEIS.md:80`, `app/ponto/motor_calculo_v2.py:3327,3844`.
+- Col1023 e publicação L-084, com precedência da pontualidade e uma linha da janela por dia. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:260-268`, `app/ponto/tests/test_l084_acusa_com_dia.py:65-137`.
+- DIFF sombra 10/11/12 por dono e rubrica, exportadas intocadas, suíte inteira e opus final. `app/docs/CORTES.md:767`, `app/docs/PROMPTS.md:3700`.
+
+## 6. Saldo
+
+| Saldo | Destino |
+|---|---|
+| Partido e regras financeiras históricas de Plantão/Intermitente | Conservar nesta fatia. `app/ponto/juiz_batida.py:847` |
+| Os 27 dias R1 sem projeção completa | Lista do admin, com classe e crédito preservado. `x_4_aval_duas_lacunas.txt:2`, `app/docs/LEIS.md:124` |
+| Split misto por duração cuja localização permaneça indeterminada | Medida específica pela função real e lista ao DP, conforme incidência. `app/docs/CORTES.md:717`, `app/ponto/juiz_batida.py:262-272` |
+| Flag histórica, SDF, realizado factual do espelho e duplicações entre fatias | Saldo registrado. `app/docs/LEIS.md:79-81`, `app/docs/BACKLOG.md:2906`, `app/ponto/services/espelho.py:284-289`, `app/ponto/services/fechamento.py:423-430` |
+
+## 7. Perguntas de lei
+
+**Zero para os cinco REDs da f9.** L-031 responde ao déficit batido e à conservação da flag adiada. L-032 e o corte do turno curto respondem ao desconto. X4 resolve R1/R2. A exclusão da HE por jornada está expressa no corte de 17/12. `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:713,719`, `x_4_aval_duas_lacunas.txt:2-3`.
+
+A eventual lacuna do split misto seria a posição da pausa escalar entre dois trechos diurnos. X4 fixa prioridade diurna, L-035 fixa a janela noturna e L-097 rege a autorização da HE. Nenhuma fixa essa posição. A incidência dessa geometria com HE paga está [nao verificado], portanto ainda falta fundamento quantitativo para subir pergunta. `app/docs/LEIS.md:85,117`, `CLAUDE.md:199-202`.
+
+**Pronto da f9:** remover a ampliação financeira, passar os cinco REDs pela porta real e concluir a medida obrigatória. A autorização de pouso permanece pendente. `app/docs/CORTES.md:717,767`.
+
+Leitura somente. Nenhum arquivo criado, editado ou apagado.
+
+## 19/12 04:00 · sessao 88e507a51ec4 · - · - · origem=Ronald (tmux)
+
+- **B1 confirmado.** A fábrica seleciona `MotorPlantao`, que herda de `MotorBase` e chama o cálculo da classe irmã. A chamada de `_escrever_excedente_12x36` produz exceção mesmo quando o excedente seria zero. Intermitente herda efetivamente de `Motor12x36`, portanto possui o método. Restaurar a conta da main dentro de `calcular_periodo`. `app/ponto/motor_calculo_v2.py:3311-3338,3943-3972,4006-4021,4086-4132`.
+
+- **B2 confirmado quanto ao mecanismo.** A testemunha específica de x1 usa pareador substituído por mock. Com pareador real, a S20:30 pode fechar o primeiro par que já produzia 90 minutos de HE na main. RED adicional proposto com geometria real, janela desligada, escala 07–19, pausa fixa 10–11, previsto 660, batidas E07/S13/E14/E22:30. A borda posicional pode creditar 510 minutos além dos 360 fechados, resultando em 870 trabalhados e HE zero histórica contra 210 de HE pela recomposição nova. Execução [nao verificado]. `app/ponto/tests/test_intervalo_duas_lacunas_f5.py:40-57`, `app/ponto/turnos.py:621-688,1391-1505`, `app/ponto/motor_calculo_v2.py:2949-3048`.
+
+- **B3 confirmado como inconsistência entre os novos escalares e o split histórico.** No exemplo de x1, a main tinha 450 trabalhados, 60 indenizados e 30 HE50, com HE50 noturna zero. A candidata tem 390 trabalhados, zero indenizado e os mesmos 30 HE50, ainda com HE50 noturna zero. O split fechado já era assim. Restaurar o split aberto da main não resolve essa inconsistência. `app/ponto/motor_calculo_v2.py:432-477,1184-1194,2080-2118`, `app/ponto/juiz_batida.py:262-272`.
+
+- **B4 possui testemunha histórica pela porta real.** Caso C6, escala 07–19, pausa 12–13, E07/S12/E13/E19, dois períodos abertos. A referência credita 300 minutos; o juiz novo pode declarar composição insegura pelo par marcado que ultrapassa a parte fechada. Seu RED deve cobrar 300 no motor e ausência de afirmação de zero pelo oráculo. A lavratura oráculo tem versão própria e a exportação lê a versão motor. `app/ponto/tests/test_o280_bateria_da_lei.py:3255-3281`, `app/ponto/juiz_batida.py:964-971,1072-1075`, `app/ponto/calculador/alimentacao.py:581-625`, `app/ponto/services/fechamento.py:1504-1543`.
+
+- **B5 possui produtor real.** Ata fechada pelas bordas hi/hf com uma ponta interna permite julgamento `UMA_PONTA`. A regra nova calcula déficit sem peça apurável. O caso longo histórico de uma ponta já indeniza 60; a correção deve preservar esse resultado e impedir a ampliação para jornadas curtas. `app/ponto/juiz_batida.py:455-473,634-649,683-719,930-940`, `app/ponto/motor_calculo_v2.py:681-741`, `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:203-210`.
+
+A medida necessária é por competência, classe efetiva do motor por fatia, regime de pausa e flag. Contar colaboradores distintos, dias e minutos divergentes contra a main. B1 inclui todo par fechado que alcança o excedente, B2 composições determinadas com delta HE, B3 decisões escalares com HE noturna inferior ao mínimo implicado pelo trabalho noturno líquido, B4 somente pendências com crédito positivo que o oráculo perde e B5 déficit novo sem par reconhecido. O anexo x5 não traz as contagens, portanto o critério inferior a dez colaboradores permanece [nao verificado]. `app/docs/CORTES.md:717`, `CLAUDE.md:233-238`, `app/ponto/services/fechamento.py:413,961-991`, `app/ponto/management/commands/diff_calculador.py:110-120,516-532`.
+
+Exportada é competência com TXT vigente pelo juiz existente; o DIFF não certifica sozinho as competências guardadas que exclui. A identidade do gravado e do TXT precisa de prova própria contra os mesmos insumos. `app/folha/export.py:668-705`, `app/ponto/services/fechamento.py:39-49`, `app/ponto/management/commands/diff_calculador.py:115-120`.
+
+## 19/12 03:59 · sessao c15d5c61272b · - · - · origem=Ronald (tmux)
+
+**B1 confirmado.** Plantão herda `MotorBase`, reutiliza método de `Motor12x36` e não herda `_escrever_excedente_12x36`. Intermitente herda `Motor12x36`, portanto não tem essa quebra. A regressão alcança qualquer par fechado que passe pelo ramo ordinário de excedente, inclusive HE zero. Restaurar o corpo inline da main. (`app/ponto/motor_calculo_v2.py:3299-3338,3943,3969-3972,4006-4021`)
+
+**B2 confirmado, com produtor real alternativo.** O exemplo de três batidas do verificador usa pareador substituído. A porta posicional real permite cadastro 07–19, pausa 08–09, previsto 660, janela desligada, E07/S12/E12:30/E20:30. O primeiro par é pago e o segundo recebe crédito pela L-115. Trabalhado 780, déficit 30, HE50 indevida 90. A main transportava o crédito sem sua HE. Retirar zeragem e recomputação de HE por jornada, mantendo a recomposição da pausa. (`app/ponto/turnos.py:658-687,1424-1427,1472-1487`, `app/ponto/motor_calculo_v2.py:2950-2961,3019-3048`, `app/ponto/juiz_batida.py:974-989,1017-1024`). Execução [nao verificado].
+
+**B3 confirmado com cadastro real alternativo.** Cadastro 22–04, duração 60, previsto bruto 360 pelo leitor atual do previsto, E22/S05:30, saída autorizada, prorrogação afastada. A candidata produz trabalhado/noturno líquido 390, HE50 30 e HE50 noturna zero, embora todo o trabalhado líquido seja noturno. O resultado devido pelo abatimento decidido é HE50 noturna 30. A main produz trabalhado 450, noturno 420, HE50 90 e HE50 noturna 60. (`app/escala/utils.py:2379-2388,2426-2435,2452-2481`, `app/ponto/juiz_batida.py:255-272`, `app/ponto/motor_calculo_v2.py:432-474,1184-1192,2118`). Execução [nao verificado].
+
+A causa compartilhada é a ampliação da valoração financeira da pausa para efeitos de HE e indenização fora da resposta autorizada. Não existe uma única reversão textual que resolva B2, B3 e B5. B2 exige retirar recomputação por jornada, B3 exige que os leitores existentes consumam o abatimento julgado, e B5 exige restringir o déficit ao estado autorizado pela lei. (`app/ponto/motor_calculo_v2.py:3019-3048`, `app/ponto/juiz_batida.py:262-272,294-302`, `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:732,767`).
 
 ## 19/12 03:59 · sessao ddd2c7d17e6c · - · - · origem=Ronald (tmux)
 
@@ -2378,379 +2534,4 @@ Inteira final da PETREA sobre a w14, horário exato da reprovação j10 e confer
 
 perguntas de lei: 0
 
-## 19/12 02:56 · sessao c89bd55a213d · REGISTRO-LIMPO · leitura · origem=Code
-
-RESUMO: achado 4 | proximo: Ronald aprovar o BACKLOG como fonte das obras | onde: bin/gerar_backlog.py:119
-
-**Recomendo o BACKLOG como fonte única da identidade, do dono e do estado de cada obra.** A GRADE passa a derivar essa situação pelo ID da obra. PENDENTES conserva a declaração técnica de cada sítio, vinculada à obra responsável. Esse desenho aproveita a fila existente e o rito de baixa por impressão. `bin/hook_stop_fila1.py:242–310`, `bin/gerar_inventario.py:376–403`, `app/core/registro_baixa.py:44–104`.
-
-## 1. Quatro achados
-
-| Achado | Evidência |
-|---|---|
-| GRADE desatualizada | O BACKLOG registra a redução de 469 para 236 obras em 11/12. A GRADE desta cópia ainda conta 469. `app/docs/BACKLOG.md:2366`, `app/docs/GRADE-MESTRA.md:23`. |
-| BACKLOG desatualizado | A tabela publicada contém 278 sítios, contra 242 em PENDENTES. Diferença de 36, conforme o anexo x_1. `app/docs/BACKLOG.md:2970`, `app/core/juizes.py:387`. |
-| **Regeneração perigosa** | `gerar_backlog.py` preserva somente a janela até `OBRAS:FIM`. As 166 linhas posteriores à tabela de sítios seriam perdidas. Duas obras da raia vigente estão exclusivamente nessa região. `bin/gerar_backlog.py:102–140`, `app/docs/BACKLOG.md:3297–3462,3346,3355`. |
-| Contador paralelo incompleto | `sitios_por_pergunta.py` lê a declaração inicial de PENDENTES, mas ignora as atribuições posteriores por família. Pode apresentar zero com sítios registrados. `bin/sitios_por_pergunta.py:59–98`, `app/core/juizes.py:387–407,494,770,1073`. |
-
-O próprio BACKLOG já registrou uma ocorrência anterior de obras fora da janela preservada pelo gerador. `app/docs/BACKLOG.md:1255`.
-
-## 2. Censo de escritores e leitores
-
-Censo das referências executáveis encontradas na cópia, incluindo consumidores indiretos. Instalação efetiva de serviços, crontab e execução em produção [nao verificado].
-
-### GRADE-MESTRA
-
-| Papel | Sítio |
-|---|---|
-| Escritor da fonte JSON | Sessão, no commit do marco. `app/docs/GRADE-MESTRA.md:2–9`. |
-| Gerador de Markdown e placar | `bin/placar_grade.py:243–313,520–549,722–767`. |
-| Publicador | Leitura da emissão privada, raspagem e publicação. `bin/relato.sh:93–143,246,260–261`. |
-| INVENTARIO-GERADOR | Lê GRADE, BACKLOG, RELATO, bateria e FILA. Emite seis documentos e manifesto. `bin/gerar_inventario.py:71–79,376–403,433–491,698–732`. |
-| Publicação do inventário | `bin/relato.sh:169–209`. |
-| Agendamento | RELATO a cada cinco minutos pelo timer declarado. `bin/hasner-relato.timer:5–7`, `bin/hasner-relato.service:12–15`. |
-| Selos | `bin/tests/test_placar_grade.sh:6–21`, `bin/tests/test_grade_fonte_em_dados.py:88,732`, `bin/tests/test_inventario_gerador.sh:6–9`, `bin/tests/test_grade_publicada.py:454,646,853,923,932,1172`. |
-| Hook ou tela de produto diretamente consumidora | [nao verificado]. |
-
-### BACKLOG
-
-| Papel | Sítio |
-|---|---|
-| Escritor das obras e ordem viva | Sessão, a partir dos prompts e cortes. `CLAUDE.md:272`, `app/docs/BACKLOG.md:1360–1364`. |
-| Escritor da célula de estado | `bin/backlog_estado.py:25–70`. Pesquisa o ID e escreve a primeira linha encontrada. |
-| Escritor da tabela de sítios | `bin/gerar_backlog.py:63–140`. Lê PENDENTES e regenera o documento. |
-| Gerador do topo | `bin/gerar_backlog_topo.py:11–42`. Resume os IDs numéricos O seguida de número. |
-| Publicador e timer | `bin/relato.sh:39,239–261`, `bin/hasner-relato.service:15`, `bin/hasner-relato.timer:6`. |
-| Hook Stop | `.claude/settings.json:3–9`, `bin/hook_stop_fila1.py:203–235,247–310,381–435`. |
-| Hook de passagem de contexto | `.claude/settings.json:14–20`, `bin/handoff_sessao.sh:53–85,300–327`. |
-| Disjuntor, raias e colheita | `bin/disjuntor.py:3280–3291,3895,3954–3956,4035–4037`, `bin/rc_sem_colher.py:679–725,828–870,894`, `bin/rito.py:16,87`, `bin/colher_rc.py:16`. |
-| Obras interrompidas e ESTADO | `bin/interrompidas_estado.py:85–135`, `bin/gerar_estado.py:214–218`. |
-| Inventário | `bin/gerar_inventario.py:376–403,451–481`. |
-| Fabricante residual | `bin/fabricante_alvo.py:238–284,310–320`. Desligamento previsto em `app/docs/CORTES.md:707`. |
-| Raspagem/publicação | `bin/nome_no_texto.py:29–37`. |
-| Tela | Documentos publicados pelo RELATO. Tela Django consumidora direta [nao verificado]. | [nao verificado]
-
-Selos consumidores do BACKLOG, em `bin/tests/`:
-
-- `test_prompt_virou_item.sh:14–18`, `test_hook_le_o_marcador.sh:5,49`, `test_hook_nao_cobra_congelado.sh:117`, `test_hook_stop_borda.sh:13,19`, `test_hook_estado_e_a_coluna.sh:80–81`.
-- `test_handoff_sessao.sh:211–216`, `test_raias_viva.sh:2,15,63`, `test_interrompidas_estado.sh:14`.
-- `test_fabricante_backlog.sh:8–11,53–54`, `test_fabricante_le_a_ordem.sh:4–12`, `test_publicacao_sem_nome.sh:19`, `test_grade_fonte_em_dados.py:735`.
-
-A régua chama os selos de host. Há também leitura específica de obra pelo verificador E4B. `bin/regua.sh:138–145`, `app/chamados/tests/e4b_c4_verificar.py:208–215`.
-
-### PENDENTES
-
-| Papel | Sítio |
-|---|---|
-| Declaração dos sítios e contadores | `app/core/juizes.py:382–387,1396–1405,1511–1517`. |
-| Escritor de baixa diferida | `app/core/registro_baixa.py:10–19,44–104`. |
-| Integração da baixa antes da suíte e reversão | `app/core/integrador_lote.py:324–340,410–480`. |
-| Agendamento declarado do integrador | `bin/integrador.sh:3,24,52`, `bin/hasner-integrador.timer:1–7`. |
-| Geradores e censo | `bin/gerar_backlog.py:63–100`, `bin/censo_registro.py:34–71`, `bin/sitios_por_pergunta.py:42–98`. |
-| Fabricante residual | `bin/fabricante_alvo.py:287–322`, ainda utilizado parcialmente pelo `bin/censo_registro.py:27,43`. |
-| Mapa e arquitetura | `bin/gerar_mapa_juizes.py:15–24,54–69`, `app/core/management/commands/gerar_diagrama.py:341–347,627–650,751–775`. |
-| Placar | `bin/placar_code.sh:336,362–363,394,447,502–504`, `app/core/placar_registro.py:17`. |
-| Matriz estrutural | `app/core/contratos_estruturais.py:167,227,252,268,360,382,451`. |
-| Copiloto | `app/api/urls.py:32`, `app/api/views_mensageria.py:1451–1475`, `mensageria/nucleo/core_client.py:211–213`, `mensageria/nucleo/ferramentas.py:412,1695–1726`. |
-| Hook e suíte indiretos | `bin/regua.sh:134–138,168`, `app/core/hooks/pre-push.sh:80–87`, `bin/molde_autocura/cadeia.sh:40–42`, `bin/molde_fatia/cadeia.sh:41–42`. |
-| Tela administrativa direta | [nao verificado]. |
-
-**Selos que dependem do registro técnico:**
-
-- `app/core/tests/test_contract_juiz_tela.py:36–90`, `test_contract_portas.py:17–27`, `test_selo_contratos_estruturais.py:24–25,85–93`, `test_selo_estrutural.py:28–31`.
-- Em `app/ponto/tests/`, `test_contract_juiz_ausencia.py:106–128`, `test_contract_juiz_fechamento.py:142–166`, `test_contract_juiz_celula.py:97–110`, `test_contract_juiz_feriado.py:90–100`, `test_contract_juiz_batida.py:474–480`, `test_contract_juiz_turno.py:80–82`.
-- `app/chamados/tests/test_contract_juiz_chamado.py:79–94`, `app/escala/tests/test_contract_juiz_escala.py:321–331`.
-- `app/core/tests/test_placar_registro_ausencia.py:10–13`, `test_selo_diagrama_do_codigo.py:172–185`, `test_selo_baixa_diferida.py:100–129,202`, `bin/tests/test_baixa_diferida_host.sh:56–66`.
-- Há consumidores específicos de regressão, como `app/core/tests/test_badge_navbar_consome_particao.py:61`, `app/ponto/tests/test_realizado_do_dia_autoridade.py:154` e `app/escala/tests/test_dia_batida_c1.py:75`.
-- Os 24 selos de smoke consumidores das portas abrangem os cadastros, comunicados, feriados, pautas, regularização e escala. Exemplos de dependências diretas: `app/core/tests/test_smoke_clique_console_sininho.py:143`, `app/pautas/tests/test_smoke_clique_pauta_escrever.py:198`, `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:137`, `app/escala/tests/test_smoke_clique_wizard_preview.py:236`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:171`.
-
-O mapa de juízes e o fabricante estão abrangidos pelo corte de limpeza. Seus consumidores residuais precisam ser considerados antes da retirada. `app/docs/CORTES.md:707`, `app/docs/BACKLOG.md:3324`.
-
-## 3. O que cada registro responde
-
-| Registro | Informação própria | Chave proposta |
-|---|---|---|
-| BACKLOG | Qual obra existe, seu mandato, dono, andamento, ordem, dependência e prova de fechamento. `app/docs/BACKLOG.md:722,1364,1489`. | ID literal da obra. |
-| GRADE | Balde, nove etapas de execução, complementos, dependências, portão e quantidade de BOs que a obra resolve. `bin/placar_grade.py:31–51`, `app/docs/GRADE-MESTRA.md:9–10`. | Mesmo ID da obra e ID da obra-mãe. |
-| PENDENTES | Qual sítio ainda responde por conta própria, qual pergunta, impressão, zona e motivo. `app/core/juizes.py:382–383`. | Família + arquivo + impressão, com referência ao ID da obra dona. |
-
-A baixa atual recebe a família, mas a busca efetiva casa arquivo e impressão. A associação deve exigir unicidade da chave completa. `app/core/registro_baixa.py:44–104`.
-
-### Correspondência medida
-
-| Comparação literal | Resultado |
-|---|---:|
-| Registros na GRADE JSON | 1.164 |
-| Obras principais | 469 |
-| Complementos | 554 |
-| Obsoletas | 141 |
-| IDs da GRADE encontrados no bloco OBRAS | 1.152 |
-| IDs da GRADE sem correspondência literal | **12** |
-| Correspondências ambíguas | 3 |
-| IDs distintos do BACKLOG, contando a cauda | 2.373 |
-| IDs literais do BACKLOG ausentes da GRADE | **1.221** |
-
-Base da contagem por primeira célula literal e ID JSON, `app/docs/GRADE-MESTRA.json:3–1166`, `app/docs/BACKLOG.md:722–2968,3297–3462`. A equivalência semântica dos IDs sujeitos a raspagem, aliases, complementos e renomeações permanece [nao verificado]. Esses totais têm universo diferente dos 592 itens do laudo.
-
-**271 IDs ainda aparecem como obra na GRADE**, embora o BACKLOG tenha marca de saída para 83 e marca de morte para outros 188. `app/docs/BACKLOG.md:722–2968`, `app/docs/GRADE-MESTRA.json:3–1166`.
-
-Exemplo concreto: PERGUNTA-SEM-SELO está `REGISTRADA` na GRADE, mas recebeu a marca de saída em 11/12 no BACKLOG. `app/docs/GRADE-MESTRA.json:3`, `app/docs/BACKLOG.md:817`.
-
-### PENDENTES × obras
-
-- Dos 278 sítios históricos, 36 desapareceram do registro, permanecendo 242. O anexo x_1 estabelece a correspondência por arquivo e impressão. `app/docs/BACKLOG.md:2970–3296`, `app/core/juizes.py:494–515,770–1200`.
-- Os 231 sítios restantes de tela e portas têm origem histórica na O31. Os 11 de feriado/prazo têm origem histórica em S6. A titularidade atual dos 11 precisa de conferência. `app/docs/BACKLOG.md:1489`, `app/docs/TICKETS.md:970`.
-- Os **242 carecem de vínculo explícito com um ID de obra** no formato atual. `app/core/juizes.py:382–383`.
-
-O ID ordinal `TELA-01`, `PORT-01` etc. muda a cada baixa. O número de linha também envelhece. O INVENTARIO-GERADOR já procura a obra pelo ID literal quando a referência à linha deixa de servir. `bin/gerar_backlog.py:84–92`, `bin/gerar_inventario.py:376–403`.
-
-## 4. Opções
-
-### A — Recomendada. BACKLOG como fonte das obras
-
-- **Fonte.** O bloco OBRAS governa identidade, dono, estado, arquivamento e prova. A ordem viva conserva seu escritor atual. `app/docs/LEIS.md:142`, `.claude/skills/fila-e-dossie/SKILL.md:26–29`.
-- **Derivação.** GRADE JSON mantém seus campos próprios e recebe o estado e o destino da obra pelo ID do BACKLOG, reaproveitando a resolução de referências do INVENTARIO-GERADOR. O `placar_grade.py` continua gerando Markdown e placar. `bin/gerar_inventario.py:376–403`, `bin/placar_grade.py:520–549`.
-- **PENDENTES.** Acrescentar o ID da obra dona à declaração existente. O rito de baixa continua baixando o sítio pela impressão. `gerar_backlog.py` publica o saldo técnico junto à referência da dona. O fechamento da obra exige seu próprio critério de conclusão. `app/core/juizes.py:382–383`, `app/core/registro_baixa.py:84–104`, `bin/gerar_backlog.py:63–100`.
-- **O que se apaga.** A manutenção manual duplicada do estado na GRADE, a tabela antiga dos 278 quando regenerada e as entradas efetivamente baixadas pelo rito. As obras arquivadas conservam ID, destino e prova, conforme x_2. `bin/gerar_backlog.py:63–140`, `app/docs/LEIS.md:141`.
-- **O que se quebra se mal migrado.** A perda da cauda elimina 166 linhas, incluindo duas obras da raia vigente. IDs duplicados podem fazer o escritor escolher a obra errada. Estados incompatíveis podem alterar a decisão do Stop. `app/docs/BACKLOG.md:9,3297–3462`, `bin/backlog_estado.py:35–59`, `bin/hook_stop_fila1.py:157–188`.
-
-**Custo estimado de 10 a 12 arquivos existentes**, abrangendo:
-
-- BACKLOG, GRADE JSON e MD.
-- `bin/gerar_backlog.py`, `bin/gerar_inventario.py`, `bin/relato.sh`.
-- `app/core/juizes.py`, `app/core/registro_baixa.py`.
-- Dois selos existentes para a preservação das obras e a baixa.
-- Eventualmente `bin/placar_grade.py` e `bin/gerar_backlog_topo.py`, se o formato dos estados exigir adaptação.
-
-Estimativa fundada nos escritores e consumidores de `bin/gerar_backlog.py:102–140`, `bin/gerar_inventario.py:376–403`, `bin/relato.sh:169–261` e `app/core/registro_baixa.py:44–104`. O diff e o custo definitivo estão [nao verificado].
-
-### B — GRADE JSON como fonte integral das obras
-
-- **Fonte.** GRADE JSON recebe todas as obras do BACKLOG, seu estado, mandato, histórico e destino, usando o ID literal. `bin/placar_grade.py:31–51`.
-- **Derivação.** BACKLOG passa a apresentar essas obras e continua publicando os sítios de PENDENTES. PENDENTES aponta para o ID da GRADE. `bin/gerar_backlog.py:63–140`, `app/core/juizes.py:382–383`.
-- **O que se apaga.** A escrita direta nas células de estado do BACKLOG, substituída pela atualização da fonte JSON. `bin/backlog_estado.py:25–70`.
-- **O que se quebra se mal migrado.** A fila, o Stop, o handoff, o disjuntor e o retorno das interrompidas dependem do formato e da ordem do BACKLOG. Há ainda a L-119, que manda registrar a interrupção no BACKLOG. `bin/hook_stop_fila1.py:242–310`, `bin/rc_sem_colher.py:679–725`, `app/docs/LEIS.md:142`.
-- **Custo estimado de 12 a 16 arquivos**, somando ao perímetro da opção A a adaptação de `backlog_estado.py`, `hook_stop_fila1.py`, `rc_sem_colher.py` e consumidores da ordem viva conforme a compatibilidade da projeção. Diff definitivo [nao verificado].
-
-A opção A exige menor alteração do caminho que já governa a execução da fila. `.claude/skills/fila-e-dossie/SKILL.md:26–36`.
-
-## 5. CONTRATO — opção A
-
-1. **Quem chama** — A sessão, no marco de alteração de obra ou baixa, pelos geradores existentes. RELATO publica a emissão conferida. `bin/gerar_backlog.py:140–148`, `bin/relato.sh:169–209`.
-2. **Quem espera** — A publicação dos documentos administrativos espera a conciliação. A fila de produto segue seu rito vigente. `app/docs/LEIS.md:133`, `bin/relato.sh:169–209`.
-3. **Falha ou limite** — ID ambíguo, dona ausente, perda de linha ou divergência entre fonte e projeção retêm a publicação afetada. Preservar a emissão anterior. `bin/gerar_backlog.py:125–140`, `bin/gerar_inventario.py:531–563`.
-4. **Medida** — Zero obras perdidas, zero vínculos órfãos no universo conciliado, saldo de sítios idêntico ao PENDENTES e zero estados publicados divergentes da fonte. `bin/placar_grade.py:542–549`, `bin/gerar_backlog.py:63–100`.
-5. **Quem desliga** — A sessão, por determinação de Ronald, retém a geração pelo caminho existente e restaura a última emissão conferida. `bin/hasner-relato.service:7–15`, `bin/gerar_inventario.py:650–697`.
-
-## 6. Leis e cortes limitadores
-
-| Regra | Consequência |
-|---|---|
-| LEI-AKITA 1, 2, 7 e 8 | Cura na origem, leitores consultam a autoridade, escritor único e medida na fonte. `CLAUDE.md:11–29`. |
-| L-105 e L-106 | Alteração de instrumento em pouso próprio. Documentação no commit do marco. `app/docs/LEIS.md:133–134`. |
-| L-111 | Sítio órfão de produção sai com lápide, testes associados e baixa correspondente. `app/docs/LEIS.md:139`. |
-| L-117 e L-118 | Moratória de lei até 20/20. Baixa por condição escrita exige universo real, número literal, contador no mesmo commit e reversão no RELATO. `app/docs/LEIS.md:140–141`, `app/docs/CORTES.md:448`. |
-| L-119 | Preservar o registro das interrompidas e sua volta à ordem viva. `app/docs/LEIS.md:142`. |
-| L-120 | Confiabilidade cotidiana do admin continua critério de faturamento. Limpar registros, isoladamente, não satisfaz esse critério. `app/docs/LEIS.md:143`. |
-| L-123 | Padrões aplicáveis são escritor único e projeção reconstruível. `app/docs/LEIS.md:146`, `app/docs/CORTES.md:498`. |
-| CONCILIA-FECHA-1112-1700 | Pousadas, absorvidas e renomeadas saem da grade ativa com destino. Mortas envolvendo dinheiro ou segurança exigem comprovação adicional. `app/docs/PROMPTS.md:3768`. |
-| Moratória de instrumento | FIM-DAS-FERRAMENTAS mantém INVENTARIO-GERADOR como exceção nomeada. Instrumento novo somente por bug provado travando a fila. `app/docs/PROMPTS.md:3502`. |
-| ENTRADA-DE-OBRA e LACO-MEDE-IMPACTO | Medir impacto real. Menos de dez colaboradores e nenhuma exportada errada levam a lista ao DP ou aviso. `CLAUDE.md:233–239`, `app/docs/CORTES.md:717`. |
-
-As 111 pendências inconclusivas do aval x_2 continuam sujeitas à leitura prevista no pedaço 3. A fonte única é uma mudança de registro e publicação, independente da prova de cura desses sítios. `app/docs/LEIS.md:141,559`, anexo x_2.
-
-## 7. Decisão de Ronald
-
-**Aprova o BACKLOG como fonte única do estado das obras, com GRADE derivada pelo ID e PENDENTES apontando para a obra dona, conforme a opção A?**
-
-A proposta está entregue em leitura somente. Nenhum arquivo criado, editado ou apagado. Hash Git e situação efetiva em produção [nao verificado].
-
-## 19/12 02:54 · sessao adc088037d66 · - · - · origem=Ronald (tmux)
-
-**GRADE/INVENTARIO-GERADOR — achado.**
-
-- JSON contém 1.164 registros, todos com ID distinto, sendo 469 obras, 554 complementos e 141 obsoletas. Cabeçalho derivado registra 446 obras faltantes. `app/docs/GRADE-MESTRA.json:3–1166`, `app/docs/GRADE-MESTRA.md:23`.
-- BACKLOG declara conciliação de 469 para 236 obras em 11/12. Na cópia, permanecem 469. Há 188 IDs marcados MORTA e outros 83 IDs marcados SAIU DA GRADE ainda classificados como obra no JSON. `app/docs/BACKLOG.md:817,913,2062,2366,2579`.
-- Correspondência literal entre IDs encontra 1.152 dos 1.164 registros. Os 12 restantes têm identificadores sujeitos à raspagem. Identidade semântica [nao verificado]. Existem três correspondências ambíguas. `app/docs/GRADE-MESTRA.json:3–1166`, `app/docs/BACKLOG.md:722–2968`.
-- Das 1.164 linhas, 1.155 têm referência BACKLOG por número. Nenhuma referência numérica coincide com a primeira célula literal do ID atual. Exemplo, `app/docs/GRADE-MESTRA.json:3` aponta para `app/docs/BACKLOG.md:751`, enquanto o ID está em `app/docs/BACKLOG.md:817`.
-- A cauda contém 166 linhas, 161 IDs distintos, todos ausentes da GRADE por comparação literal. PAR-PELO-TURNO ocupa seis linhas da cauda e uma no bloco principal. `app/docs/BACKLOG.md:2165,3297–3462,3340–3345`.
-
-**Escritores e leitores**
-
-- Sessão mantém JSON no marco. `app/docs/GRADE-MESTRA.md:6`.
-- `placar_grade.py` lê JSON, valida tipos e IDs, gera MD e PLACAR, sela a tomada e confere igualdade byte a byte. `bin/placar_grade.py:31–51,104–134,243–313,520–549,722–767`.
-- RELATO copia a fonte, gera o placar, raspa e publica. `bin/relato.sh:93–143,246,260–261`.
-- INVENTARIO-GERADOR consome a mesma emissão, lê também BACKLOG, RELATO, testes e FILA, gera seis saídas e manifesto. `bin/gerar_inventario.py:3–40,71–79,376–401,433–491,698–732`.
-- Publicação do inventário pelo RELATO. `bin/relato.sh:169–209`.
-- Timer de cinco minutos, serviço executa RELATO. `bin/hasner-relato.timer:5–7`, `bin/hasner-relato.service:12–15`.
-- Selos existentes: `bin/tests/test_placar_grade.sh:6–21`, `bin/tests/test_inventario_gerador.sh:6–9`, `bin/tests/test_grade_publicada.py:454,646,853,923,932,1172`.
-- Hook, tela de produto ou cron Django consumidor direto da GRADE [nao verificado].
-
-A fonte de gestão indicada é o BACKLOG por ID, incorporando os campos exclusivos da GRADE sob a obra correspondente. O INVENTARIO-GERADOR já recupera ID único quando a linha citada muda, em `bin/gerar_inventario.py:376–401`. A derivação tem de preservar os campos de rito, balde, obra-mãe, resolução, portão e BO de `bin/placar_grade.py:31–51`, além da cauda integral do BACKLOG. Nenhum arquivo alterado.
-
-## 19/12 02:54 · sessao 59a581492536 · - · - · origem=Ronald (tmux)
-
-**Achado bloqueador:** `gerar_backlog.py` apagaria 166 linhas existentes depois da tabela de sítios. Dessas, 162 têm formato aceito pelo hook, abrangendo 157 IDs distintos, 156 exclusivos daquela região. Duas das 15 obras da raia vigente só aparecem fora do bloco: RECALCULO-APAGA-APROVACAO e PUBLICADOR-NUMA-PASSADA. `app/docs/BACKLOG.md:9,2968,3297–3462,3346,3355`; `bin/gerar_backlog.py:119–140`; `bin/hook_stop_fila1.py:128–141,288–310`.
-
-A recomendação é conservar BACKLOG como autoridade de identidade, dono e andamento de obra, com PENDENTES apontando para a dona pelo ID inteiro e GRADE derivando situação e referência de obra. A identidade técnica do sítio continua `família + arquivo + impressão`; o ordinal da tabela é descartável. `app/docs/BACKLOG.md:722,736,1360`; `bin/gerar_backlog.py:76–92`; `app/core/registro_baixa.py:17`.
-
-Antes de regenerar, reunir e preservar as linhas externas e resolver IDs duplicados. A alteração de fonte exigiria aproximadamente oito arquivos existentes, conforme o desenho enviado ao agente principal. O custo final depende da escolha entre projeção e referência.
-
-Censo completo de escritores, leitores e selos transmitido ao agente principal. Nenhum arquivo alterado.
-
-## 19/12 02:54 · sessao 1d349e472eea · REGISTRO-LIMPO · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: instruir baixa pela L-118 | onde: app/core/juizes.py:1182
-
-## 1. Contagem atual
-
-| Família | Pendentes | Fonte |
-|---|---:|---|
-| Célula/precedência | 0 | app/core/juizes.py:387 |
-| Turno/marcos | 0 | app/core/juizes.py:417 |
-| Ausência/férias | 0 | app/core/juizes.py:460 |
-| Chamado | 0 | app/core/juizes.py:491 |
-| Feriado/prazo | 11 | app/core/juizes.py:494–515 |
-| Fechamento | 0 | app/core/juizes.py:517 |
-| Tela | 108 | app/core/juizes.py:770–1062 |
-| Portas | 123 | app/core/juizes.py:1073–1197 |
-| Batida | 0 | app/core/juizes.py:1301 |
-| Escala | 0 | app/core/juizes.py:1383 |
-| **Total** | **242** | app/core/juizes.py:1513–1517 |
-
-A distribuição do laudo fornecido fecha aritmeticamente sobre o registro atual.
-
-| Família | Válidos | Superados ou cobertos | Sem conclusão |
-|---|---:|---:|---:|
-| Tela | 84 | 22 | 2 |
-| Portas | 12 | 2 | 109 |
-| Feriado/prazo | 9 | 2 | 0 |
-| **Total** | **105** | **26** | **111** |
-
-Fonte da distribuição: laudo x_1 fornecido. Contagem do registro conferida em `app/core/juizes.py:494,770,1073`.
-
-**Minha metade compreende 62 portas**, ordinais atuais 62–123, adotando 61 entradas para a primeira metade. Dessas, 56 estavam sem conclusão e seis pertenciam à amostra anterior. `app/core/juizes.py:1135–1196`.
-
-## 2. Segunda metade das portas
-
-A pergunta comum, indicada por **Q** na tabela, é «a porta de escrita tem uso humano e smoke de clique?». Seu juiz declarado é `core/portas_da_tela.py::censo`. `app/core/juizes.py:1065–1073`.
-
-Os ordinais são os **atuais**, posteriores à retirada da antiga PORT-69. Asterisco identifica a amostra anteriormente examinada pelo laudo.
-
-Em todas as linhas VALIDO, a conclusão refere-se à existência da porta e à falta de cobertura específica demonstrada na leitura. Uso humano atual, execução dos smokes e resultado em produção [nao verificado].
-
-| familia | pergunta | arquivo:linha lido | conclusao | prova |
-|---|---|---|---|---|
-| portas 62 | Q — confirmar_ciencia | app/holerite/views.py:1508 | VALIDO | Grava ciência na linha 1528. Formulário em app/templates/holerite/meus.html:30–32. |
-| portas 63 | Q — ver_holerite_erro | app/holerite/views.py:1361 | VALIDO | Recebe beacon e grava auditoria, linhas 1361–1385. Disparo automático em app/templates/holerite/ver.html:86–108. |
-| portas 64 | Q — drawer_celula | app/holerite/views.py:414 | VALIDO | Consome POST `modo` para renderizar, linhas 432–545. Permanece no critério sintático do censo, app/core/portas_da_tela.py:55–62. |
-| portas 65 | Q — validar_e_enviar | app/holerite/views.py:604 | VALIDO | Escrita nas linhas 604–616. Botão em app/templates/holerite/_celula_lista.html:29. |
-| portas 66 | Q — reenviar_filtro | app/holerite/views.py:733 | VALIDO | Reenvio nas linhas 733–746. Botão em app/templates/holerite/_celula_lista.html:37. |
-| portas 67 | Q — upload_lote_v2 | app/holerite/views.py:1673 | VALIDO | Importação nas linhas 1714–1734. Formulário em app/templates/holerite/_drawer_modo_lote.html:13–15. |
-| portas 68 | Q — avisar_lote | app/holerite/views.py:1743 | VALIDO | Envio nas linhas 1743–1753. POST em app/templates/holerite/historico_lotes.html:57. |
-| portas 69 | Q — upload_holerite | app/holerite/views.py:1144 | VALIDO | Upload nas linhas 1144–1178. Formulário em app/templates/holerite/_drawer_modo_avulso.html:11. |
-| portas 70* | Q — aprovar_colaborador | app/ponto/views.py:1484 | VALIDO | Aprovação na linha 1538. Formulário em app/templates/ponto/partials/painel_fechamento.html:86. |
-| portas 71 | Q — aprovar_fechamento | app/ponto/views.py:1280 | VALIDO | Aprovação nas linhas 1385–1390. Formulário em app/templates/ponto/fechamento.html:224. |
-| portas 72 | Q — reabrir_colaborador | app/ponto/views.py:1457 | VALIDO | Reabertura nas linhas 1457–1475. Botão em app/templates/ponto/_fech_linha.html:59. |
-| portas 73 | Q — reabrir_periodo | app/ponto/views.py:1543 | VALIDO | Reabertura nas linhas 1543–1566. Formulário em app/templates/ponto/fechamento.html:238. |
-| portas 74 | Q — reavaliar_vazios | app/ponto/views.py:1406 | VALIDO | Reavaliação na linha 1446. Formulário em app/templates/ponto/fechamento.html:91. |
-| portas 75* | Q — recalcular_fechamento | app/ponto/views.py:1249 | VALIDO | POST nas linhas 1249–1251. Formulário em app/templates/ponto/fechamento.html:102,204. |
-| portas 76 | Q — espelho_pdf_avulso | app/relatorios/views.py:1105 | VALIDO | Processa pedido nas linhas 1105–1155. Formulário em app/templates/relatorios/espelho_pdf_avulso.html:18. |
-| portas 77 | Q — anexar_espelho_chamado | app/relatorios/views.py:1026 | VALIDO | Anexação nas linhas 1026–1060. Formulário em app/templates/chamados/detalhe_local.html:347. |
-| portas 78* | Q — login_view | app/core/views.py:42 | VALIDO | POST na linha 53. Smoke genérico usa `force_login`, app/core/tests/test_smoke_chromium.py:152. |
-| portas 79 | Q — admitir_colaborador | app/colaboradores/views.py:1210 | VALIDO | Admissão nas linhas 1210–1252. Formulário em app/templates/colaboradores/admitir.html:21. |
-| portas 80 | Q — editar_colaborador | app/colaboradores/views.py:1352 | VALIDO | Edição nas linhas 1352–1412. Formulário em app/templates/colaboradores/editar.html:25. |
-| portas 81 | Q — resetar_senha | app/colaboradores/views.py:1620 | VALIDO | Redefinição nas linhas 1620–1632. Formulário em app/templates/colaboradores/editar.html:231. |
-| portas 82 | Q — form_posto | app/colaboradores/views.py:781 | VALIDO | Criação/edição nas linhas 781–835. Rotas em app/colaboradores/urls.py:38–39. |
-| portas 83 | Q — colab_regularizar | app/colaboradores/views.py:3115 | VALIDO | Cria regularização na linha 3150. Formulário em app/templates/colaboradores/partials/_form_regularizar.html:2,25. |
-| portas 84 | Q — desligar_colaborador | app/colaboradores/views.py:1566 | VALIDO | Desliga na linha 1573. Rota em app/colaboradores/urls.py:52. |
-| portas 85 | Q — reativar_colaborador | app/colaboradores/views.py:1545 | VALIDO | Reativa na linha 1556. Rota em app/colaboradores/urls.py:53. |
-| portas 86 | Q — trocar_senha | app/core/views.py:272 | VALIDO | Troca senha na linha 292. Rota em app/core/urls.py:25. |
-| portas 87 | Q — conta_bancaria | app/colaboradores/views.py:1747 | VALIDO | Salva conta na linha 1774. Rota em app/colaboradores/urls.py:65. |
-| portas 88 | Q — definir_senha_manual | app/colaboradores/views.py:1702 | VALIDO | Define senha temporária na linha 1722. Rota em app/colaboradores/urls.py:62. |
-| portas 89 | Q — disparar_onboarding | app/colaboradores/views.py:1660 | VALIDO | Grava onboarding pendente na linha 1669. Rota em app/colaboradores/urls.py:60. |
-| portas 90 | Q — linhas_transporte | app/colaboradores/views.py:2268 | VALIDO | Cria linha na linha 2281. Rota em app/colaboradores/urls.py:78. |
-| portas 91 | Q — alterar_perfil | app/colaboradores/views.py:1603 | VALIDO | Altera perfil na linha 1613. Rota em app/colaboradores/urls.py:57. |
-| portas 92 | Q — resetar_onboarding | app/colaboradores/views.py:1637 | VALIDO | Redefine onboarding na linha 1649. Rota em app/colaboradores/urls.py:59. |
-| portas 93 | Q — toggle_acesso | app/colaboradores/views.py:1729 | VALIDO | Alterna acesso na linha 1737. Rota em app/colaboradores/urls.py:63. |
-| portas 94 | Q — transferir_posto | app/colaboradores/views.py:1490 | VALIDO | Salva posto na linha 1516. Rota em app/colaboradores/urls.py:51. |
-| portas 95 | Q — cancelar_beneficio | app/colaboradores/views.py:2021 | VALIDO | Cancela na linha 2028. Rota em app/colaboradores/urls.py:71. Chamador de tela [nao verificado]. |
-| portas 96 | Q — lancar_beneficio_lote | app/colaboradores/views.py:1964 | VALIDO | Cria benefícios na linha 1993. Rota em app/colaboradores/urls.py:70. |
-| portas 97 | Q — lancar_beneficio | app/colaboradores/views.py:1913 | VALIDO | Cria benefício na linha 1940. Rota em app/colaboradores/urls.py:69. |
-| portas 98 | Q — avaliar_solicitacao_beneficio | app/colaboradores/views.py:2205 | VALIDO | Conclui solicitação na linha 2246. Rota em app/colaboradores/urls.py:76. |
-| portas 99 | Q — solicitar_beneficio | app/colaboradores/views.py:2119 | VALIDO | Registra solicitação na linha 2148. Rota em app/colaboradores/urls.py:74. |
-| portas 100 | Q — configuracao_va | app/colaboradores/views.py:2309 | VALIDO | Salva configuração na linha 2325. Rota em app/colaboradores/urls.py:80. |
-| portas 101 | Q — disparar_onboarding_massa | app/colaboradores/views.py:1680 | VALIDO | Grava onboarding na linha 1691. Rota em app/colaboradores/urls.py:61. Chamador de tela [nao verificado]. |
-| portas 102* | Q — form_empresa | app/colaboradores/views.py:540 | VALIDO | Cria/atualiza empresa nas linhas 576,587. Rotas em app/colaboradores/urls.py:28–29. |
-| portas 103 | Q — passe_livre | app/colaboradores/views.py:153 | VALIDO | Grava isenção na linha 184. Formulário em app/templates/colaboradores/passe_livre.html:13,26. |
-| portas 104 | Q — posto_add_colab | app/colaboradores/views.py:693 | VALIDO | Vincula posto na linha 710. Rota em app/colaboradores/urls.py:43. |
-| portas 105 | Q — posto_remove_colab | app/colaboradores/views.py:723 | VALIDO | Remove posto na linha 737. Rota em app/colaboradores/urls.py:44. |
-| portas 106 | Q — toggle_posto | app/colaboradores/views.py:943 | VALIDO | Altera estado ativo na linha 960. Formulário em app/templates/colaboradores/partials/painel_posto.html:67. |
-| portas 107 | Q — form_praca | app/colaboradores/views.py:613 | VALIDO | Cria/edita praça nas linhas 635–638. Rotas em app/colaboradores/urls.py:33–34. |
-| portas 108 | Q — importar_feriados_nacionais | app/core/views_config.py:156 | VALIDO | Importa na linha 167. O smoke de formulário exclui outras portas em app/core/tests/test_smoke_clique_feriado_form.py:157–169. |
-| **portas 109** | **Q — parametros_sistema** | **app/core/views_config.py:483** | **SUPERADO** | POST recusado nas linhas 489–495. Formulário exclusivamente GET em app/templates/core/config/parametros.html:8,23. A porta de escrita morreu pela O124. |
-| portas 110* | Q — form_sindicato | app/core/views_config.py:261 | VALIDO | Cobertura parcial. Edição tem clique em app/core/tests/test_smoke_clique_sindicato_p5h.py:139–169. Cadastro novo usa `client.post` nas linhas 173–181. Duas rotas em app/core/urls.py:47–48. |
-| portas 111 | Q — marcar_alerta_lido | app/inteligencia/views.py:419 | VALIDO | Atualiza alerta na linha 424. Botão em app/templates/inteligencia/index.html:334. |
-| portas 112 | Q — marcar_todos_lidos | app/inteligencia/views.py:432 | VALIDO | Atualiza todos na linha 437. Botão em app/templates/inteligencia/index.html:343. |
-| portas 113 | Q — onboarding_aceitar_termos | app/core/views.py:1088 | VALIDO | Grava aceite na linha 1096. Disparo em app/templates/core/onboarding.html:312. |
-| portas 114 | Q — concluir_onboarding | app/core/views.py:468 | VALIDO | Grava conclusão na linha 484. Disparo em app/templates/core/onboarding.html:318. |
-| portas 115 | Q — onboarding_confirmar_contato | app/core/views.py:1105 | VALIDO | Salva contato na linha 1126. Disparo em app/templates/core/onboarding.html:288. |
-| portas 116 | Q — onboarding_permissoes | app/core/views.py:1059 | VALIDO | Salva permissões na linha 1080. Disparos em app/templates/core/onboarding.html:227,251,269. |
-| portas 117 | Q — onboarding_salvar_selfie | app/core/views.py:1028 | VALIDO | Salva selfie nas linhas 1049–1051. Disparo em app/templates/core/onboarding.html:220. |
-| portas 118 | Q — bater_ponto | app/ponto/views.py:261 | VALIDO | Registra batida na linha 368. Teste de navegador intercepta API distinta em app/ponto/tests/test_camera_alternativa_previa.py:59–64,112–127. |
-| portas 119 | Q — criar_cobertura | app/ponto/views.py:3300 | VALIDO | Designa cobertura na linha 3311. Botão em app/templates/core/painel_operacional.html:410. |
-| portas 120 | Q — salvar_foto_batida | app/ponto/views.py:3157 | VALIDO | Anexa foto na linha 3165. Rota em app/ponto/urls.py:14. Chamador atual de tela [nao verificado]. |
-| portas 121 | Q — batidas_offline_pendentes | app/ponto/views.py:444 | VALIDO | Aprova/apaga batida nas linhas 482–490. Formulário em app/templates/ponto/batidas_offline_pendentes.html:105–115. |
-| portas 122 | Q — notificacao_negada | app/ponto/views.py:2026 | VALIDO | Grava negativa na linha 2050. Disparo em app/static/pwa.js:262. |
-| portas 123* | Q — regularizar_retorno | app/ponto/views.py:3416 | VALIDO | Regulariza turno na linha 3478. Formulário em app/templates/ponto/regularizar_retorno.html:23,54. |
-
-### Ressalvas ao censo
-
-- **63 e 64** continuam válidas pelo critério formal de reconhecimento de POST. Uma é beacon automático e a outra renderiza conteúdo. A adequação dessas duas ao universo de portas de escrita oferecidas ao humano merece decisão. `app/holerite/views.py:1361–1385,414–545`, `app/core/portas_da_tela.py:55–62`.
-- **110** possui cobertura de edição demonstrada. Reclassifico a impressão inteira como VALIDO porque ela também registra `novo_sindicato`, cujo teste usa POST direto. `app/core/juizes.py:1183`, `app/core/tests/test_smoke_clique_sindicato_p5h.py:139–181`.
-- O censo reconhece smoke por nome ou prefixo textual da rota. A correspondência pode inflar a cobertura de cliques. `app/core/portas_da_tela.py:101–106,151`.
-
-## 3. Baixa dos superados pela L-118 e O141
-
-**Nenhuma das 27 candidatas examinadas tem baixa sem pergunta integralmente demonstrada.**
-
-A L-118 exige condição escrita em corte do Ronald e quatro provas cumulativas:
-
-1. Medição na frota inteira pela função real, com universo não vazio.
-2. Resultado correspondente à condição literal.
-3. Contador no código no mesmo commit, com valor esperado e caso que morde. [nao verificado]
-4. Linha no RELATO com números e frase de reversão do pendente.
-
-Fundamento em `app/docs/LEIS.md:141`, `app/docs/PROMPTS.md:1194`, `app/docs/CORTES.md:448`.
-
-Na tabela seguinte mantenho os IDs **originais do laudo** para facilitar a conciliação. Para todas as linhas, a medição atual da frota e o cumprimento do valor literal estão [nao verificado]. Os números históricos encontrados nos documentos são expressamente identificados como históricos.
-
-| Item | Condição escrita em corte | Função real e universo da medida | Contador no mesmo commit | RELATO com números e reversão | [nao verificado]
-|---|---|---|---|---|
-| TELA-01 | Proposta de baixa em app/docs/RELATO-ARQUIVO.md:16338. Resposta específica [nao verificado]. | `turno_aberto_de`, app/colaboradores/painel_cell.py:68–70. | Casos do LED em app/colaboradores/tests/test_led_pelo_juiz.py:69,96. Contador específico [nao verificado]. | Registro histórico da proposta, app/docs/RELATO-ARQUIVO.md:16338. Reversão [nao verificado]. |
-| TELA-05 | BALAO-DO-ADMIN, corte 16/09 registrado em app/docs/TICKETS.md:1194. | Fila, app/core/context_processors.py:131–155. | Selo funcional em app/chamados/tests/test_balao_do_admin.py:80,94. Contador específico [nao verificado]. | Medição histórica 836/738 em app/docs/TICKETS.md:1194. Linha de baixa com reversão [nao verificado]. |
-| TELA-16 | Condição geral O31, app/docs/BACKLOG.md:1489. Corte específico [nao verificado]. | Janela e partição, app/chamados/services/fila_por_causa.py:349–379. | [nao verificado] | [nao verificado] |
-| TELA-23 | Proposta de retirar a casca PDF, app/docs/RELATO-ARQUIVO.md:16340. Resposta [nao verificado]. | Ranking recebido, app/relatorios/views.py:1740–1749. | [nao verificado] | Proposta histórica na linha 16340. Reversão [nao verificado]. |
-| TELA-36 | FECH-ENCERRADA, app/docs/TICKETS.md:1082. Proposta de retirar a linha órfã, app/docs/RELATO-ARQUIVO.md:16341. | `janela_anterior`, app/inteligencia/calculadores.py:181–210. | Selo de competência, app/holerite/test_fech_encerrada_pelo_juiz.py:41–56. Contador específico [nao verificado]. | app/docs/RELATO-ARQUIVO.md:16341. Reversão [nao verificado]. |
-| TELA-37 | Corte específico de baixa [nao verificado]. | Janela e juiz, app/ponto/views.py:1017–1027. | [nao verificado] | [nao verificado] |
-| TELA-52 | Corte específico de baixa [nao verificado]. | Resultado do espelho, app/api/views.py:1411–1415. Confronto integral com `realizado_do_dia` [nao verificado]. | [nao verificado] | [nao verificado] |
-| TELA-53 | E4-CALENDARIO, app/docs/PROMPTS.md:1775. | `status_dos_dias_lavrados`, app/core/juizes.py:885–889. | Catraca AST em app/core/tests/test_medida_leitor_do_dia.py:39–55. Contador específico na frota [nao verificado]. | app/docs/RELATO-ARQUIVO.md:48021 registra catraca 5→3 e medidas históricas da obra. Reversão do pendente [nao verificado]. |
-| TELA-55 | Corte específico [nao verificado]. O próprio registro declara que a tela segue classe C, app/core/juizes.py:898–901. | `contexto_calendario`, app/colaboradores/services/drawer.py:116–127. | [nao verificado] | [nao verificado] |
-| TELA-59 | NOITE-0411, app/docs/PROMPTS.md:1839. | `status_dos_dias_lavrados`, app/core/juizes.py:907–911. | Catraca AST, app/core/tests/test_medida_leitor_do_dia.py:39–55. | Catraca histórica 2→1, app/docs/RELATO-ARQUIVO.md:47971. Reversão do pendente [nao verificado]. |
-| TELA-63 | ESPELHO-TELA-LE-A-FOLHA, app/docs/TICKETS.md:1254. | Resumo e totais da folha, app/relatorios/pdf_espelho.py:240–248,292. | Selo funcional citado em app/docs/TICKETS.md:1254. Contador específico [nao verificado]. | Medição histórica de 40 colaboradores em app/docs/TICKETS.md:1254. Linha de baixa com reversão [nao verificado]. |
-| TELA-82 | Corte específico [nao verificado]. | Janela por empresa, app/inteligencia/views.py:113–124. | [nao verificado] | [nao verificado] |
-| TELA-85 | BALAO-DO-ADMIN, app/docs/TICKETS.md:1194. | Placar lavrado, app/core/management/commands/lavrar_badge_navbar.py:80–83. | Selo funcional em app/chamados/tests/test_balao_do_admin.py:94. Contador específico [nao verificado]. | app/docs/RELATO-ARQUIVO.md:17546. Reversão [nao verificado]. |
-| TELA-87 | Condição específica de baixa [nao verificado]. | Grade e contagem comum, app/inteligencia/calculadores.py:126–153. | [nao verificado] | [nao verificado] |
-| TELA-91 | A própria fila exige O141/L-118, app/docs/BACKLOG.md:1972. Condição específica [nao verificado]. | Lavra de fase, app/escala/services/fase_12x36.py:67–75. | [nao verificado] | Medida histórica da obra V-FASE em app/docs/RELATO-ARQUIVO.md:48365. Reversão do pendente [nao verificado]. |
-| TELA-93 | Corte específico [nao verificado]. | Impressão em docstring, app/api/views_mensageria.py:2159–2176. Função julgadora correspondente [nao verificado]. | [nao verificado] | [nao verificado] |
-| TELA-94 | Corte específico [nao verificado]. | Histórico e VIVOS, app/chamados/services/historico.py:143,180–182. | [nao verificado] | [nao verificado] |
-| TELA-95 | Corte específico [nao verificado]. | Juiz de validação, app/chamados/juizes.py:2282–2300. | [nao verificado] | [nao verificado] |
-| TELA-104 | Condição de retirada específica [nao verificado]. | Redirecionamento, app/escala/views.py:663–672. Universo de usos [nao verificado]. | [nao verificado] | Alvo aposentado registrado em app/docs/RELATO-ARQUIVO.md:16365. Reversão [nao verificado]. |
-| TELA-105 | FECH-ENCERRADA, app/docs/TICKETS.md:1082. | `janela_anterior`, app/holerite/matriz.py:24–49. Universo multiempresa atual [nao verificado]. | Selo funcional em app/holerite/test_fech_encerrada_pelo_juiz.py:41–56. Contador específico [nao verificado]. | Linha de baixa com reversão [nao verificado]. |
-| TELA-109 | Condição específica de baixa [nao verificado]. | `status_de_periodo`, app/relatorios/views.py:425–427. | [nao verificado] | [nao verificado] |
-| TELA-114 | Corte A-AFASTADO-JUIZ registrado em app/docs/TICKETS.md:1076. | `afastamentos_no_dia`, app/relatorios/views.py:462–478. | Selo funcional em app/ponto/tests/test_afastado_hoje.py:190. Contador específico [nao verificado]. | Medida histórica 12→11 em app/docs/TICKETS.md:1076. Linha de baixa com reversão [nao verificado]. |
-| FERI-04 | Corte 27/09 reproduzido em app/ponto/motor_calculo_v2.py:1017–1037. | `_feriado_dobra_no_dia`, app/ponto/motor_calculo_v2.py:3383–3400. | Selo AST com mutantes, app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:3
-
-[truncado em 20000 de 24084 caracteres]
-
-_4779 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4783 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -1107,6 +1107,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 03:55 colhido LASTRO-FAIXA-SEM-DEFAULT construtor_h4/r.rc (03:54 rc=0): so os 2 testes antigos, nenhuma assercao perdida, ruff verde; volta_h4 e recorte_h4 (RED e 29 mutantes) no ar, verdes abrem verificador e inteira.
 - 03:56 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_f8b/r.rc (03:55 rc=0): bloqueia 5, fila 4; B1 conferido no codigo (plantao chama metodo que so existe no 12x36).
 - 03:56 LACO INTERVALO-PRE-ASSINALADO-CONTRATO: motor_calculo_v2.py nos dois ultimos verificadores, 4 -> 5 bloqueios. DESPACHO laco_f8 -> Codex leitura; sem construtor ate a decisao.
+- 03:59 colhido APP-MENSAGENS-MSG-0 verif_c9/r.rc (03:55 rc=0): bloqueia 1, fila 10; corrida residual na decisao de costurar (reconciliador.py:1031).
+- 03:59 LACO APP-MENSAGENS-MSG-0: reconciliador.py nos dois ultimos verificadores, 1 -> 1 bloqueio. DESPACHO laco_c9 -> Codex leitura; sem construtor ate a decisao.
+- 03:59 colhido MOTOR-LE-O-TURNO construtor_n1p/r.rc (03:57 rc=0): ruff limpo, 13 mutantes novos aplicam; DESPACHO recorte_n1p e volta_n1p, depois verificador e inteira.
+- 03:59 DESPACHO REGISTRO-LIMPO: proxima_obra -> Codex leitura, escolhe entre as dividas medidas a que pode andar na vaga livre.
+- 03:59 VAGAS (RETOMA-VAGA 03:55): havia 1 construtor vivo (MOTOR n1p, 03:43 a 03:57); as duas vagas esperam agora as decisoes de INTERVALO e APP. Travadas por resposta do Ronald: BO-ROTULO, REGISTRO-LIMPO, B3-SOLTA e as seis atras dela, entre elas a EC141.
+- 03:59 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_f8/r.rc (03:59 rc=1): 20799 testes, 21 falhas e 36 erros; 8 sao o plantao (B1), ha diferenca de valor em noturno e regua por fatia, e catracas por registrar. Lista em inteira_f8/falhas_57.txt, entra no contrato da f9.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
