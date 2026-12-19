@@ -568,6 +568,8 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `ORDEM-VIVA-1912-1012` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `CAMINHO-DO-20-1912-1020` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `MOTOR-VIRA-FATIA-V4-1912-1150` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `RUNNER-QUADRO-VIVO-1912-1425` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `LIBERA-B3-APP-MSG0-V2-1912-1430` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `B3-SOLTA-ESPERA-COM-PRAZO-1812-2335` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `LIBERA-B3-PREVISTO-1812-2400` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `MOTOR-879-AO-DP-1812-2320` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
