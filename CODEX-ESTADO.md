@@ -1,7 +1,538 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:09** · publicado em **19/12/2026 14:10** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:11** · publicado em **19/12/2026 14:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:11 · sessao 22a69df1f5f6 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: verde 0 | proximo: executar as duas sondas na sombra e comparar [nao verificado] | onde: app/ponto/propositor.py:341
+
+## 1. Universo
+
+O universo é composto pelos pares distintos `(colaborador_id, data_turno)` de `TurnoMaterializado` com entrada presente e saída ausente, incluindo colaboradores inativos, sem limite de competência. A consulta do veto alcança o dia solicitado e sua véspera. Cada dia materializado será julgado individualmente, inclusive quando o `all()` do veto interromperia a avaliação. `app/chamados/reconciliador.py:84-116`.
+
+| Leitor | Alcance incluído |
+|---|---|
+| Reconciliador | Chamados vivos com premissa de turno e perguntas órfãs reatáveis. `app/chamados/reconciliador.py:246-312`, `1842-1981` |
+| Disputa emissão | Candidatos que chegam ao desempate pelo turno. `app/chamados/services/disputa_emissao.py:102-167`, `238-248` |
+| Alertas de turno | Chamados encontrados pelo resolvedor de turnos encerrados. `app/ponto/management/commands/processar_alertas_turno.py:75-88`, `153-218` |
+| Reconciliar fantasmas | Chamados vivos dos módulos-alvo com dia estruturado. `app/ponto/management/commands/reconciliar_fantasmas.py:154-177`, `227-239` |
+| Auditor A4 | Chamados encerrados reabríveis, com furo apurado. Seus dias entram no universo e recebem a indicação do leitor A4. `app/chamados/management/commands/auditar_invariantes_chamados.py:1361-1379`, `1404-1455` |
+
+## 2. Assinaturas conferidas
+
+Encontrei ambas as árvores locais. As assinaturas abaixo coincidem, inclusive os números das linhas, na main `5140f952b` e na cópia `119edc4afd38ce4e281ae28369be6460c437a2ba`.
+
+| Função | Assinatura e localização nas duas árvores |
+|---|---|
+| Completude | `dia_posicional_completo(colab, dia)` — `app/ponto/propositor.py:341` |
+| Veto | `turnos_abertos_de(colab, dia)` — `app/chamados/reconciliador.py:84` |
+| Turno específico | `turno_do_chamado_aberto(ch, *, dia=None)` — `app/chamados/reconciliador.py:119` |
+| Janela aberta | `_tem_turno_aberto(colab, dia=None)` — `app/chamados/reconciliador.py:160` |
+| Premissa | `_premissa_viva(ch)` — `app/chamados/reconciliador.py:307` |
+| C1 | `lavrar_sem_turno_aberto(p, colab=None, dia=None)` — `app/chamados/reconciliador.py:343` |
+| Órfãs | `perguntas_orfas_reatavies(colab)` — `app/chamados/reconciliador.py:1842` |
+| Reatamento | `reatar_pergunta_orfa(p, colab)` — `app/chamados/reconciliador.py:1890` |
+| Dia do chamado | `dia_do_fato(chamado, fortes=False, *, so_contexto=False, estruturado=False)` — `app/chamados/juizes.py:90` |
+| Vitalidade | `pergunta_viva(p, hoje=None, *, carga=None, agora=None)` — `app/chamados/juizes.py:936` |
+| Resposta | `pergunta_respondida(p)` — `app/chamados/juizes.py:1745` |
+| Leitura composta | `composta(cls, p, *, agora=None)` — `app/chamados/models.py:5150` |
+| Fato da classe | `fato_da_classe(modulo_origem, subcategoria=None)` — `app/chamados/catalogo/premissa.py:138` |
+| Competência | `competencia_do_fato(colaborador, quando)` — `app/ponto/services/fechamento.py:1991` |
+| Exportação | `empresas_exportadas_no_escopo(mes, ano, empresa_id=None, colaborador_ids=None, *, empresa_ids=None)` — `app/ponto/services/fechamento.py:1867` |
+| Guarda | `empresas_com_competencia_guardada(mes, ano, empresa_id=None, colaborador_ids=None, *, empresa_ids=None, exportadas=None)` — `app/ponto/services/fechamento.py:1932` |
+
+A assinatura interna de `dia_das_batidas` mudou. A sonda consulta o coletor comum às duas revisões, `dia_posicional_completo`. `app/ponto/turnos.py:3027`, `app/ponto/propositor.py:341`.
+
+**Intercepção do c1.** A sonda executa também as guardas internas de `carimbar`, inclusive o segundo julgamento do C6, e interrompe o ato na entrada de `DecisaoPergunta.registrar`. Nesse ponto, todas as guardas anteriores à persistência já foram ultrapassadas. `app/chamados/reconciliador.py:343-419`, `app/chamados/models.py:3802-3940`, `5296-5308`.
+
+## 3. Sonda
+
+`resposta` representa a completude para `dia`, a premissa para `chamado` e a vitalidade C6 para `pergunta`. `c1_no_reatar=null` identifica o caso em que o fluxo real escolheu outro ramo antes do c1. `c1` contém o resultado da consulta isolada ao c1. `app/ponto/propositor.py:341`, `app/chamados/reconciliador.py:307-312`, `1890-2000`, `app/chamados/juizes.py:936`.
+
+```python
+import io
+import json
+import logging
+import sys
+import traceback
+from collections import defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import date, datetime, timedelta
+from functools import lru_cache
+from unittest.mock import patch
+
+AGORA = datetime.fromisoformat("2026-12-19T14:00:00-03:00")
+UM_DIA = timedelta(days=1)
+TIPOS = ("dia", "chamado", "pergunta", "alerta", "a4")
+
+
+class C1Escolheu(BaseException):
+    pass
+
+
+class OutroRamo(BaseException):
+    pass
+
+
+class DiaIndeterminado(Exception):
+    pass
+
+
+def erro_seguro(exc):
+    quadros = traceback.extract_tb(exc.__traceback__)
+    if quadros:
+        q = quadros[-1]
+        nome = q.filename
+        if "/app/" in nome:
+            nome = "app/" + nome.rsplit("/app/", 1)[1]
+        else:
+            nome = nome.rsplit("/", 1)[-1]
+        local = f"{nome}:{q.lineno}"
+    else:
+        local = None
+
+    return {"erro": type(exc).__name__, "linha": local}
+
+
+def linha_base(tipo, identificador, cid, dia=None):
+    return {
+        "tipo": tipo,
+        "id": identificador,
+        "colab_id": cid,
+        "dia": dia.isoformat() if dia else None,
+        "resposta": None,
+        "competencia": None,
+        "empresa_id": None,
+        "exportada": None,
+        "guardada": None,
+    }
+
+
+def totais(linhas):
+    resultado = {
+        tipo: {"total": 0, "erros": 0}
+        for tipo in TIPOS
+    }
+    for linha in linhas:
+        t = resultado[linha["tipo"]]
+        t["total"] += 1
+        t["erros"] += int("erro" in linha)
+    return {"tipo": "totais", "por_tipo": resultado}
+
+
+def coletar():
+    # Infraestrutura do molde x_coleta.py fornecido.
+    from django.contrib.auth.models import User
+    from django.db import connection, transaction
+    from django.utils import timezone
+    from django_tenants.utils import schema_context
+
+    from colaboradores.models import Colaborador
+    from colaboradores.queries import colaboradores_em_uso
+    from core.constants import isento_ponto
+    from core import utils as core_utils
+    from escala.models import FuroDiario
+
+    from chamados import reconciliador as rec
+    from chamados import juizes
+    from chamados.catalogo import premissa
+    from chamados.catalogo.motor import VIVOS, TERMINAIS, decidir
+    from chamados.models import ChamadoColaborador, DecisaoPergunta
+    from chamados.services import disputa_emissao, fio
+
+    from ponto.models import TurnoMaterializado
+    from ponto.propositor import dia_posicional_completo
+    from ponto.services import fechamento
+    from ponto.management.commands import processar_alertas_turno
+
+    # Modelos:
+    # app/ponto/models.py:1244
+    # app/chamados/models.py:41,3005
+    # app/colaboradores/models.py:283,321
+    # app/escala/models.py:2040
+
+    linhas = []
+    bruto = defaultdict(set)
+    origens = defaultdict(set)
+    extras_chamado = defaultdict(set)
+    atual = None
+
+    veto_real = rec.turnos_abertos_de
+    c1_real = rec.lavrar_sem_turno_aberto
+
+    codigo_alerta = (
+        processar_alertas_turno.Command
+        ._resolver_chamado_do_turno.__code__
+    )
+    codigo_desempate = disputa_emissao._desempatar_pelo_turno.__code__
+
+    @lru_cache(maxsize=None)
+    def estado_competencia(empresa_id, mes, ano):
+        # app/ponto/services/fechamento.py:1867,1932
+        ids = [empresa_id]
+        exportadas = set(
+            fechamento.empresas_exportadas_no_escopo(
+                mes, ano, empresa_ids=ids,
+            )
+        )
+        guardadas = set(
+            fechamento.empresas_com_competencia_guardada(
+                mes, ano,
+                empresa_ids=ids,
+                exportadas=exportadas,
+            )
+        )
+        return empresa_id in exportadas, empresa_id in guardadas
+
+    def classificar_competencia(linha, colab):
+        linha["empresa_id"] = colab.empresa_id
+        if linha["dia"] is None:
+            raise DiaIndeterminado()
+
+        # app/ponto/services/fechamento.py:1991
+        mes, ano = fechamento.competencia_do_fato(
+            colab, date.fromisoformat(linha["dia"]),
+        )
+        linha["competencia"] = f"{ano:04d}-{mes:02d}"
+        (
+            linha["exportada"],
+            linha["guardada"],
+        ) = estado_competencia(colab.empresa_id, mes, ano)
+
+    def janela_bruta(cid, dia):
+        return bruto[cid].intersection((dia - UM_DIA, dia))
+
+    def observar_veto(colab, dia):
+        # Observa a entrada da funcao REAL.
+        # app/chamados/reconciliador.py:84-116
+        cid = getattr(colab, "pk", colab)
+        dias = janela_bruta(cid, dia)
+
+        if atual is not None and dias:
+            fonte = atual["fonte"]
+            chamador = sys._getframe(1)
+
+            # As duas funcoes recebem o turno pelo veto, mas nao
+            # entregam o chamado ao observador. Capturamos os objetos
+            # que o leitor real ja selecionou.
+            # app/chamados/services/disputa_emissao.py:138-167
+            if chamador.f_code is codigo_desempate:
+                fonte = "disputa_emissao"
+                for ch, _ in chamador.f_locals["cands"]:
+                    extras_chamado[ch.pk].add(
+                        (fonte, dia.isoformat())
+                    )
+
+            # app/ponto/management/commands/processar_alertas_turno.py:164-207
+            elif chamador.f_code is codigo_alerta:
+                fonte = "processar_alertas_turno"
+                ch = chamador.f_locals["_ch"]
+                extras_chamado[ch.pk].add(
+                    (fonte, dia.isoformat())
+                )
+                atual["linha"]["chamado_id"] = ch.pk
+
+            atual["consultas"].add(dia.isoformat())
+            atual["leitores"].add(fonte)
+
+            for d in dias:
+                origens[(cid, d)].add(fonte)
+
+        return veto_real(colab, dia)
+
+    def observar_log(logger, registro):
+        # Captura excecoes registradas pelos leitores sem emitir
+        # mensagem, contexto ou texto pessoal.
+        # app/core/observ.py:73-85
+        if atual is not None and registro.exc_info:
+            exc = registro.exc_info[1]
+            if exc is not None:
+                atual["falhas"].append(erro_seguro(exc))
+
+    def medir(linha, colab, fonte, operacao):
+        nonlocal atual
+        atual = {
+            "linha": linha,
+            "fonte": fonte,
+            "consultas": set(),
+            "leitores": set(),
+            "falhas": [],
+        }
+
+        manter = False
+        try:
+            # Savepoint por item. Uma falha SQL nao inutiliza
+            # a transacao de leitura da frota inteira.
+            try:
+                with transaction.atomic():
+                    manter = bool(operacao())
+            except Exception as exc:
+                atual["falhas"].append(erro_seguro(exc))
+
+            if manter or atual["falhas"]:
+                try:
+                    with transaction.atomic():
+                        classificar_competencia(linha, colab)
+                except Exception as exc:
+                    atual["falhas"].append(erro_seguro(exc))
+
+                linha["dias_consulta_veto"] = sorted(
+                    atual["consultas"]
+                )
+                linha["leitores"] = sorted(atual["leitores"])
+
+                if atual["falhas"]:
+                    falhas = atual["falhas"]
+                    linha.update(falhas[0])
+                    linha["falhas"] = falhas
+
+                linhas.append(linha)
+        finally:
+            atual = None
+
+    def usuario_sistema_leitura():
+        # Intercepta o get_or_create da funcao original.
+        # app/core/utils.py:6-17
+        return User.objects.get(username="sistema")
+
+    def simular_c1(p, colab=None, dia=None):
+        def parar_registro(linhas_ato, *, projecao=None):
+            # app/chamados/models.py:3929-3940,5296
+            if (
+                linhas_ato
+                or projecao is None
+                or projecao[0] is not p
+                or p.via_resolucao != p.VIA_SEM_TURNO_ABERTO
+            ):
+                raise RuntimeError()
+
+            raise C1Escolheu()
+
+        with (
+            patch.object(
+                core_utils, "get_user_sistema",
+                new=usuario_sistema_leitura,
+            ),
+            patch.object(
+                DecisaoPergunta, "registrar",
+                new=parar_registro,
+            ),
+        ):
+            try:
+                # app/chamados/reconciliador.py:343
+                return c1_real(p, colab=colab, dia=dia)
+            except C1Escolheu:
+                return True
+
+    def medir_orfa(p, colab, linha):
+        # Juiz de resposta composta.
+        # app/chamados/models.py:5150
+        # app/chamados/juizes.py:1745
+        if juizes.pergunta_respondida(DecisaoPergunta.composta(p)):
+            return False
+
+        # app/chamados/juizes.py:936
+        linha["resposta"] = juizes.pergunta_viva(p)
+        linha["c1"] = None
+        linha["c1_no_reatar"] = None
+        linha["destino_escolhido_id"] = None
+
+        def observar_c1(pergunta, colab=None, dia=None):
+            if linha["dia"] is None and dia is not None:
+                linha["dia"] = dia.isoformat()
+
+            resultado = simular_c1(
+                pergunta, colab=colab, dia=dia,
+            )
+            linha["c1_no_reatar"] = resultado
+            linha["c1"] = resultado
+            return resultado
+
+        def parar_costura(pergunta, chamado, *args, **kwargs):
+            # app/chamados/services/fio.py:1114
+            linha["destino_escolhido_id"] = chamado.pk
+            raise OutroRamo()
+
+        def parar_c2(pergunta, colaborador, dia):
+            # app/chamados/reconciliador.py:951
+            raise OutroRamo()
+
+        # Executa a ordem real derivacao -> historico -> c1 -> c2.
+        # app/chamados/reconciliador.py:1890-2033
+        with (
+            patch.object(
+                rec, "lavrar_sem_turno_aberto", new=observar_c1,
+            ),
+            patch.object(
+                fio, "reapontar_resolvedora", new=parar_costura,
+            ),
+            patch.object(
+                rec, "reemitir_chamado_do_dia", new=parar_c2,
+            ),
+        ):
+            try:
+                rec.reatar_pergunta_orfa(p, colab)
+            except OutroRamo:
+                pass
+
+        linha["veto_no_reatar"] = bool(atual["consultas"])
+
+        # A data pode ter chegado pelo contexto da disputa,
+        # exatamente pela consulta observada do leitor real.
+        if linha["dia"] is None and len(atual["consultas"]) == 1:
+            linha["dia"] = next(iter(atual["consultas"]))
+            linha["dia_fonte"] = "contexto_do_veto"
+
+        if linha["c1"] is None:
+            atual["fonte"] = "c1_isolado"
+            dia = (
+                date.fromisoformat(linha["dia"])
+                if linha["dia"] else None
+            )
+            linha["c1"] = simular_c1(p, colab=colab, dia=dia)
+
+        return bool(atual["consultas"])
+
+    def medir_chamado(ch, linha):
+        # app/chamados/juizes.py:90
+        dia = juizes.dia_do_fato(ch)
+        linha["dia"] = dia.isoformat() if dia else None
+
+        # Registra os chamados escolhidos por outros leitores,
+        # inclusive os candidatos de um desempate.
+        for fonte, consulta in extras_chamado.get(ch.pk, ()):
+            atual["leitores"].add(fonte)
+            atual["consultas"].add(consulta)
+
+        # app/chamados/reconciliador.py:307-312
+        linha["resposta"] = rec._premissa_viva(ch)
+
+        # Caminho do reconciliar_fantasmas.
+        # app/ponto/management/commands/reconciliar_fantasmas.py:165,227-239
+        if ch.modulo_origem in premissa.MODULOS_FANTASMAS:
+            estruturado = juizes.dia_do_fato(ch, estruturado=True)
+            if estruturado is not None:
+                atual["fonte"] = "reconciliar_fantasmas"
+                linha["fantasmas_janela_aberta"] = (
+                    rec._tem_turno_aberto(
+                        ch.colaborador, dia=estruturado,
+                    )
+                )
+
+        linha["c1"] = None
+        return bool(atual["consultas"])
+
+    def medir_alerta(tm):
+        # Intercepta a retratacao apos o leitor real decidir.
+        # app/chamados/reconciliador.py:673
+        # app/ponto/management/commands/processar_alertas_turno.py:153
+        def sem_retratar(ch, *args, **kwargs):
+            return True
+
+        with patch.object(rec, "retratar", new=sem_retratar):
+            processar_alertas_turno.Command()._resolver_chamado_do_turno(tm)
+
+        # Chamado encontrado sera medido no laco de chamados.
+        # Esta linha adicional so sai em caso de falha.
+        return False
+
+    def medir_a4(ch, linha):
+        # Universo anterior ao veto real do A4.
+        # app/chamados/management/commands/auditar_invariantes_chamados.py:1361-1455
+        dia = juizes.dia_do_fato(ch)
+        linha["dia"] = dia.isoformat() if dia else None
+
+        if dia is None or not janela_bruta(ch.colaborador_id, dia):
+            return False
+
+        if not FuroDiario.objects.filter(
+            colaborador_id=ch.colaborador_id,
+            data=dia,
+            marcos_furados__gt=0,
+        ).exists():
+            return False
+
+        linha["resposta"] = rec._premissa_viva(ch)
+        if linha["resposta"] is not True:
+            if rec.turno_do_chamado_aberto(ch) is None:
+                rec._tem_turno_aberto(ch.colaborador, dia=dia)
+
+        # O A4 alimenta as origens dos dias.
+        # Uma linha a4 adicional identifica falha de leitura.
+        return False
+
+    with (
+        schema_context("juliani"),
+        transaction.atomic(),
+    ):
+        with connection.cursor() as cur:
+            cur.execute(
+                "SET TRANSACTION ISOLATION LEVEL "
+                "REPEATABLE READ, READ ONLY"
+            )
+            cur.execute(
+                "SELECT current_database(), "
+                "current_schema(), current_user"
+            )
+            if cur.fetchone() != ("sombra", "juliani", "leitor"):
+                raise RuntimeError()
+
+            cur.execute("SHOW transaction_read_only")
+            if cur.fetchone() != ("on",):
+                raise RuntimeError()
+
+            cur.execute("SHOW transaction_isolation")
+            if cur.fetchone() != ("repeatable read",):
+                raise RuntimeError()
+
+        # Universo INDEPENDENTE da resposta do veto.
+        # app/chamados/reconciliador.py:97-104
+        pares = list(
+            TurnoMaterializado.objects.filter(
+                entrada__isnull=False,
+                saida__isnull=True,
+            ).order_by(
+                "colaborador_id", "data_turno",
+            ).values_list(
+                "colaborador_id", "data_turno",
+            ).distinct()
+        )
+
+        for cid, dia in pares:
+            bruto[cid].add(dia)
+
+        colabs = {
+            c.pk: c for c in Colaborador.objects.filter(
+                pk__in=bruto,
+            ).select_related("empresa")
+        }
+        cids = sorted(colabs)
+
+        with (
+            patch.object(timezone, "now", return_value=AGORA),
+            patch.object(
+                logging.Logger, "handle", new=observar_log,
+            ),
+            patch.object(
+                rec, "turnos_abertos_de", new=observar_veto,
+            ),
+        ):
+            # Alertas. Reproduz somente a selecao da leitura.
+            # app/colaboradores/queries.py:32
+            # app/core/constants.py:13
+            # app/ponto/management/commands/processar_alertas_turno.py:49-88
+            em_uso = set(
+                colaboradores_em_uso().values_list(
+                    "pk", flat=True,
+                )
+            )
+            desde = (AGORA - timedelta(hours=36)).date()
+
+            alertas = TurnoMaterializado.objects.filter(
+                colaborador_id__in=em_uso.interse
+
+[truncado em 20000 de 30243 caracteres]
 
 ## 19/12 14:09 · sessao 89f06ba45b66 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2780,300 +3311,4 @@ Colaboradores distintos entre competências [nao verificado], pois a saída forn
 
 Os valores efetivamente apurados, exportados ou descontados em folha para essas ausências estão [nao verificado].
 
-## 19/12 13:01 · sessao 147a92220f15 · MOTOR-LE-O-TURNO · leitura · origem=Code
-
-RESUMO: achado | proximo: fechar a lista nominal do DP antes do export da comp 12 e incorporar os RED na DIA-DA-BATIDA-JUIZ-UNICO | onde: CORTES.md:834-839, x_1_destinos.txt:20-107
-
-## 1. Apuração por caso
-
-A sonda mediu 68 dias-colaborador, distribuídos em 88 registros de grupos, com zero erros. As referências abaixo usam a numeração física de `x_1_destinos.txt`, incluindo o cabeçalho e a linha vazia inicial. (x_1_destinos.txt:20-109)
-
-Na tabela, a coluna **main** contém seis valores em minutos, na ordem **trabalhado / noturno / dobra de feriado / falta / previsto / realizado**. A dobra corresponde a `horas_extras_100_feriado`, rubrica própria da lavratura. (app/ponto/services/dia_pago.py:202-208)
-
-Na última coluna:
-
-- **O** indica minutos do oráculo.
-- **E** indica minutos do espelho.
-- **T** indica tempo demonstrável pelas batidas.
-- Para todas as rubricas devidas que não puderem ser determinadas pelos campos apresentados, vale **[nao verificado]**.
-
-O oráculo mede os pares fechados e desconhece o cadastro. Portanto, seu resultado por si só não determina todos os valores financeiros devidos. (app/ponto/calculador/nucleo.py:42-65, app/ponto/management/commands/e6_oraculo.py:215-241)
-
-### HJ-026
-
-| Colab | Dia | Comp | Grupo | Main | Evidência do dia | x_1 |
-|---|---|---:|---|---|---|---|
-| col129 | 11/10 | 10 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 780,06 | 25-26 |
-| col129 | 25/10 | 11 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 780,29 | 27-28 |
-| col129 | 01/11 | 11 | H_C9 | 0/0/0/0/492/0 | O 780,01 | 29 |
-| col129 | 02/11 | 11 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 779,01 | 30-31 |
-| col129 | 08/11 | 11 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 780,29 | 32-33 |
-| col129 | 15/11 | 11 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 779,99 | 34-35 |
-| col129 | 29/11 | 12 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 780,01 | 36-37 |
-| col155 | 04/10 | 10 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 782,25 | 38-39 |
-| col155 | 18/10 | 10 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 783,99 | 40-41 |
-| col155 | 25/10 | 11 | H_C9 | 0/0/0/0/492/0 | O 781,02 | 42 |
-| col155 | 01/11 | 11 | H_C9 | 0/0/0/0/492/0 | O 781,71 | 43 |
-| col155 | 15/11 | 11 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 782,82 | 44-45 |
-| col155 | 22/11 | 12 | H_C9 | 0/0/0/0/492/0 | O 778,76 | 46 |
-| col155 | 29/11 | 12 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 780,07 | 47-48 |
-
-Nos 14 dias existem entrada e saída na evidência C9, com marco 21h30–05h42, intervalo de duração declarada de 60 minutos e teto de 732 minutos. A main deixa a entrada aberta e grava zero de trabalho. O valor financeiro após o julgamento da HE e do intervalo é [nao verificado]. (x_1_destinos.txt:25-48)
-
-### J e J_CAUDA
-
-| Colab | Dia | Comp | Grupo | Main | Evidência do dia | x_1 |
-|---|---|---:|---|---|---|---|
-| col37 | 14/11 | 11 | J | 0/0/0/0/660/241 | E 241, par fechado parcial T 240,73 | 20 |
-| col110 | 12/11 | 11 | J | 0/0/0/0/720/0 | Saída isolada, dia [nao verificado] | 22 |
-| col113 | 30/10 | 11 | J | 242/137,14/0/0/660/242 | T parcial 242 | 23 |
-| col113 | 01/11 | 11 | J | 241/137,14/0/0/660/241 | T parcial 241 | 24 |
-| col174 | 26/10 | 11 | J | 0/0/0/0/420/142 | E 142, sequência E/S/S | 49 |
-| col174 | 14/11 | 11 | J | 512,93/446/0/0/420/420 | O 661,31, E 539 | 50 |
-| col200 | 29/10 | 11 | J | 0/0/0/0/420/180 | E 180, par fechado parcial T 179,28 | 51 |
-| col200 | 02/11 | 11 | J | 239,70/205,07/239,44/0/420/180 | E 180, sequência S/E/S/S | 52 |
-| col218 | 14/11 | 11 | J | 420,02/411,37/0/0/420/420 | O = T 420,02 | 53 |
-| col218 | 21/11 | 12 | J | 98,22/111,93/0/0/420/98 | T parcial 98,22 | 54 |
-| col218 | 30/11 | 12 | J | 91,01/103,86/0/0/420/91 | T parcial 91,01 | 55 |
-| col272 | 03/12 | 12 | J | 0/0/0/0/660/252 | E 252, par fechado parcial T 256,96 | 56 |
-| col296 | 02/11 | 11 | J | 405,36/284,68/0/0/660/345 | E 345, sequência E/E/S | 57 |
-| col302 | 06/12 | 12 | J | 0/0/0/0/660/0 | Entrada isolada | 58 |
-| col382 | 10/11 | 11 | J | 417,73/283,23/0/0/420/418 | T 417,73, intervalo 50,93 | 60 |
-| col516 | 23/10 | 11 | J | 0/0/0/0/0/0 | E 361, par E/S de 361,15 | 64 |
-| col516 | 24/10 | 11 | J_CAUDA | 650,10/346,84/0/0/660/651 | O = T 650,10 | 65 |
-| col601 | 22/11 | 12 | J | 575,27/214,95/0/0/660/576 | T 575,27, pausa batida 59,63 | 66 |
-| col727 | 10/11 | 11 | J | 0/0/0/0/660/307 | E 307, par fechado parcial T 306,76 | 68 |
-| col727 | 11/11 | 11 | J | 0/0/0/0/0/0 | O 60,05, espelho sem lavratura | 69 |
-| col727 | 12/11 | 11 | J_CAUDA | 660,15/359,94/0/0/660/660 | O = T 660,15 | 70 |
-| col841 | 16/11 | 11 | J | 0/0/0/0/0/0 | E 178, sequência S/E | 86 |
-| col857 | 28/11 | 12 | J | 363,28/277,13/0/0/540/303 | E 303, par bruto 363,28 | 87 |
-| col865 | 08/11 | 11 | J | 500,80/411,98/0/0/480/480 | O 500,80, E 500, última marca E | 89 |
-| col911 | 06/10 | 10 | J | 58,39/0/0/0/660/58 | O = T 58,39 | 94 |
-| col922 | 29/10 | 11 | J | 402,05/322,24/0/0/480/480 | O 402,05, E 577 | 95 |
-| col992 | 01/12 | 12 | J | 391,16/309,08/0/0/420/420 | O 426,10, E 426 | 104 |
-| col1010 | 04/11 | 11 | J | 0/0/0/0/0/0 | O 428,59 | 106 |
-| col1010 | 05/11 | 11 | J | 980,86/595,07/0/0/720/720 | O 687,20, E 982 | 107 |
-
-### F, F7c, B, H_CENSO, I e V
-
-Nas linhas com mais de um grupo, as rubricas repetidas correspondem ao mesmo dia-colaborador.
-
-| Colab | Dia | Comp | Grupo | Main | Evidência do dia | x_1 |
-|---|---|---:|---|---|---|---|
-| col81 | 25/09 | 10 | F7c | 320,10/133,55/0/0/480/260 | T 260,27, pausa 59,84 sem desconto | 21 |
-| col369 | 13/12 | 12 | F7c | 353,60/0/0/0/420/409 | T 409,72, pausa 60,86 | 59 |
-| col451 | 05/10 | 10 | H_CENSO_C9 | 0/0/0/0/720/0 | Vão 1443, teto 960, dia [nao verificado] | 61 |
-| col451 | 23/10 | 11 | H_CENSO, H_CENSO_C9 | 0/0/0/0/720/0 | Vão 1447, teto 960, dia [nao verificado] | 62-63 |
-| col638 | 19/10 | 10 | B | 0/0/0/0/450/0 | Vão 917, teto 780 | 67 |
-| col784 | 23/11 | 12 | B | 120,93/0/0/0/240/188 | O 481,82, jornada diurna | 71 |
-| col784 | 30/11 | 12 | B | 115,53/0/0/0/240/181 | O 476,23, jornada diurna | 72 |
-| col788 | 24/09 | 10 | H_CENSO_C9, B | 537,86/57,86/0/0/420/420 | O 54,89, E 1089 | 73-74 |
-| col788 | 30/09 | 10 | H_CENSO, H_CENSO_C9, B | 53,57/0/0/0/420/54 | O 423,64 | 75-77 |
-| col788 | 02/10 | 10 | H_CENSO, H_CENSO_C9, B | 56,51/0/0/0/420/420 | O 125,63, E 1010 | 78-80 |
-| col788 | 10/10 | 10 | F7c | 272,39/155,30/0/0/420/215 | T 214,88, pausa 57,50 sem desconto | 81 |
-| col788 | 12/10 | 10 | H_CENSO_C9, B, F7c | 274,16/0/0/0/420/420 | O 281,37, E 740, gozo observado 45,65 | 82-84 |
-| col789 | 18/12 | 12 | B | 239,04/0/0/0/440/359 | O 679,88, jornada diurna | 85 |
-| col865 | 12/10 | 10 | F | 434,05/354,15/309,88/0/540/434 | O = T 434,05 | 88 |
-| col866 | 29/09 | 10 | B | 0/0/0/0/720/0 | Vão 963, teto 960 | 90 |
-| col868 | 16/11 | 11 | I_CONTRAPROVA | 693,35/480/0/0/660/577 | T 636,75, intervalo efetivo 56,60 | 91 |
-| col879 | 16/10 | 10 | F | 480/411,43/0/0/480/480 | O 484,62, E 485, HE recusada 5 | 92 |
-| col882 | 19/10 | 10 | V | 651,05/50,66/0/0/660/655 | O 65,05, E 655, sequência de tipos irregular | 93 |
-| col924 | 21/09 | 10 | F, B | 96,14/0/0/0/440/196 | T fechado 195,62, outra entrada aberta | 96-97 |
-| col934 | 16/10 | 10 | F | 420,34/0/0/0/720/421 | T fechado 420,43, outra entrada aberta | 98 |
-| col936 | 04/11 | 11 | F7c | 260,93/0/0/0/720/244 | T fechado 243,47, pausa 17,46, abono 476 | 99 |
-| col988 | 16/10 | 10 | F | [nao verificado]/0/0/0/420/420 | O 275,31, E 729, HE50 120 e HE100 188,49 | 100 |
-| col988 | 17/10 | 10 | B | 988,02/0/0/0/420/420 | O 276,70, E 988, HE50 120 e HE100 448,02 | 101 |
-| col988 | 29/10 | 11 | F, B | 516,49/0/0/0/420/420 | O 516,49, HE50 96,49 | 102-103 |
-| col996 | 30/10 | 11 | B | 387,07/0/0/0/440/390 | O 959,85, E 390 | 105 |
-
-**Divergência entre projeção da main e gravado:** col865, 12/10, tem 434,05 trabalhados na projeção e 309,88 gravados. A HE100 noturna também diverge, 309,88 contra 185,71. Ambas as diferenças são de 124,17 minutos. (x_1_destinos.txt:88)
-
-## 2. Competência 12
-
-A janela é 21/11 a 20/12. São **14 dias de 11 colaboradores**, contando cada dia uma vez. (x_1_destinos.txt:5,36-37,46-48,54-59,66,71-72,85,87,104)
-
-| Grupo | Casos | Trabalhado | Noturno | Dobra | Falta | Previsto | Realizado |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| HJ-026 | 3 | 0 | 0 | 0 | 0 | 1476 | 0 |
-| J | 7 | 1518,95 | 1016,95 | 0 | 0 | 3780 | 1740 |
-| B | 3 | 475,50 | 0 | 0 | 0 | 920 | 728 |
-| F7c | 1 | 353,60 | 0 | 0 | 0 | 420 | 409 |
-| **Total** | **14** | **2348,05** | **1016,95** | **0** | **0** | **6596** | **2877** |
-
-Fonte da soma: x_1_destinos.txt:36-37,46-48,54-59,66,71-72,85,87,104. Há ainda 60 minutos de intrajornada indenizada em col857, e as demais rubricas financeiras registradas nesses casos estão zeradas. (x_1_destinos.txt:87)
-
-### 22/11 e 29/11
-
-| Colab | Dia | Trabalho na main | Evidência | x_1 |
-|---|---|---:|---|---|
-| col155 | 22/11 | 0 | Oráculo 778,76 | 46 |
-| col601 | 22/11 | 575,27 | Batidas líquidas 575,27 | 66 |
-| col129 | 29/11 | 0 | Oráculo 780,01 | 36-37 |
-| col155 | 29/11 | 0 | Oráculo 780,07 | 47-48 |
-
-Os três pares HJ-026 da comp 12 somam **2338,83 minutos brutos** pelo oráculo, diante de zero trabalhado na main. As respectivas antecipações ao marco de 21h30 somam 720 minutos, arredondando para cima cada ocorrência. O valor líquido por rubrica após a cura é [nao verificado]. (x_1_destinos.txt:37,46,48)
-
-## 3. Conferência do item (4) do aval
-
-### Números do impacto
-
-| Número do aval | Conferência | Resultado |
-|---|---|---|
-| 2 colaboradores | col129 e col155 | **Bate**. x_1:25-48 |
-| 1626,6 trabalhados na comp 10 | Main = 0. Oráculo bruto = 2346,30. Vãos após 21h30 = 1626,38 | Aproxima o cenário do aval. Valor da candidata [nao verificado]. x_1:26,39,41 |
-| 1755,6 noturnos na comp 10 | Main = 0. Estimativa condicional com prorrogação e redutor = 1755,86 | Valor da candidata [nao verificado]. x_1:26,39,41; app/ponto/motor_calculo_v2.py:82-118,1089-1112 |
-| 1728 de dobra na comp 11 | Quatro dias de 432 minutos, segundo a regra descrita no RELATO. Main = 0 | Aritmética compatível. Valor da rubrica após a cura [nao verificado]. RELATO.md:51; x_1:31,33,35,45 |
-| col988, 472 minutos | HE sem decisão na main dos dias 16 e 29/10 = 308,49 + 96,49 = **404,98** | **Não bate como medida da main**. x_1:100,102 |
-| 2404 minutos | Dez domingos, antecipações arredondadas por dia = 2404 | **Bate** pelo cálculo indicado abaixo. x_1:28-48 |
-
-Os 472 minutos de col988 eram o resíduo medido na candidata t10, composto por 196 e 276 minutos. (RELATO.md:60,10925)
-
-O registro adicional de col988 em 17/10 apresenta 568,02 minutos de HE sem decisão. (x_1_destinos.txt:101)
-
-### Os 11 pares do HJ-026
-
-| Colab | Dia | Comp | Vão bruto, min | Antecipação arredondada, min | x_1 |
-|---|---|---:|---:|---:|---|
-| col129 | 25/10 | 11 | 780,29 | 240 | 28 |
-| col129 | 01/11 | 11 | 780,01 | 240 | 29 |
-| col129 | 02/11 | 11 | 779,01 | 239 | 31 |
-| col129 | 08/11 | 11 | 780,29 | 240 | 33 |
-| col129 | 15/11 | 11 | 779,99 | 240 | 35 |
-| col155 | 25/10 | 11 | 781,02 | 242 | 42 |
-| col155 | 01/11 | 11 | 781,71 | 241 | 43 |
-| col155 | 15/11 | 11 | 782,82 | 241 | 45 |
-| col155 | 22/11 | 12 | 778,76 | 240 | 46 |
-| col129 | 29/11 | 12 | 780,01 | 238 | 37 |
-| col155 | 29/11 | 12 | 780,07 | 242 | 48 |
-
-Dos 11 pares, oito são da comp 11 e três da comp 12. Os dez domingos somam 1684 + 720 = **2404 minutos**, utilizando arredondamento individual para cima. A antecipação da segunda-feira, 02/11, acrescenta 239 minutos. O método de arredondamento utilizado na sonda anterior é [nao verificado]. (x_1_destinos.txt:28-48)
-
-Os três domingos adicionais da comp 10 elevam o inventário a 14 pares, exatamente a contagem da sonda. (CORTES.md:749-752; x_1_destinos.txt:108)
-
-A referência aos 2404 minutos no aval está deslocada em uma linha. O dado dos domingos consta em **CORTES.md:737**. A linha 736 contém o corte LACO-MEDE-IMPACTO.
-
-## 4. Lista do DP
-
-### Casos já nominalmente documentados
-
-| Colab | Dia | Destino documentado | Fonte |
-|---|---|---|---|
-| col879 | 16/10 | 747 minutos para redecisão pelo DP | CORTES.md:796; BACKLOG.md:2553; RELATO.md:809 |
-| col1010 | 04 e 05/11 | Pendência de 120 minutos HE50 e 114,6 HE100 | RELATO.md:12294,12360; BACKLOG.md:2332,2553 |
-| col788 | 30/09 | Aviso anterior de 57,4 minutos de HE | RELATO.md:5826 |
-
-A obrigação de enviar os três domingos da comp 10 ao DP está documentada, com impacto agregado. A entrega nominal dessa lista é [nao verificado]. (RELATO.md:51; CORTES.md:750)
-
-Col451 em 23/10, col302 em 06/12 e col992 em 01/12 têm destino para a lista do admin. Os F7c pertencem à INTERVALO-PRE-ASSINALADO-CONTRATO. (CORTES.md:737; BACKLOG.md:2553)
-
-Col516 em 24/10 e col727 em 12/11 são controles com trabalho igual ao oráculo. Col922 em 29/10 aparece como liberado. (x_1_destinos.txt:65,70,95; BACKLOG.md:2332; RELATO.md:12294)
-
-### Lista nominal que precisa ser conferida com o DP
-
-A ausência de uma entrada nominal nos três documentos permite identificar a pendência documental. A eventual entrega por outro meio é [nao verificado]. Os minutos abaixo são as diferenças ou evidências identificáveis, conforme o motivo de cada linha.
-
-- col129 — 11/10 — 780,06 min brutos — Jornada cortada pelo teto. x_1:26
-- col129 — 25/10 — 780,29 min brutos — Jornada cortada pelo teto. x_1:28
-- col129 — 01/11 — 780,01 min brutos — Jornada cortada pelo teto. x_1:29
-- col129 — 02/11 — 779,01 min brutos — Jornada cortada pelo teto. x_1:31
-- col129 — 08/11 — 780,29 min brutos — Jornada cortada pelo teto. x_1:33
-- col129 — 15/11 — 779,99 min brutos — Jornada cortada pelo teto. x_1:35
-- col129 — 29/11 — 780,01 min brutos — Jornada cortada pelo teto. x_1:37
-- col155 — 04/10 — 782,25 min brutos — Jornada cortada pelo teto. x_1:39
-- col155 — 18/10 — 783,99 min brutos — Jornada cortada pelo teto. x_1:41
-- col155 — 25/10 — 781,02 min brutos — Jornada cortada pelo teto. x_1:42
-- col155 — 01/11 — 781,71 min brutos — Jornada cortada pelo teto. x_1:43
-- col155 — 15/11 — 782,82 min brutos — Jornada cortada pelo teto. x_1:45
-- col155 — 22/11 — 778,76 min brutos — Jornada cortada pelo teto. x_1:46
-- col155 — 29/11 — 780,07 min brutos — Jornada cortada pelo teto. x_1:48
-- col865 — 12/10 — 124,17 min — Trabalhado e HE100 noturna divergem entre projeção e gravado. x_1:88
-- col924 — 21/09 — 99,48 min — Parte fechada da jornada perdeu minutos. x_1:96-97
-- col988 — 16/10 — 308,49 min — HE registrada sem decisão. x_1:100
-- col988 — 17/10 — 568,02 min — HE registrada sem decisão. x_1:101
-- col988 — 29/10 — 96,49 min — HE registrada sem decisão. x_1:102-103
-- col516 — 23/10 — 361 min de espelho — Jornada com trabalho e adicional noturno zerados. x_1:64; RELATO.md:11047
-- col727 — 10/11 — 307 min de espelho — Jornada com trabalho zerado. x_1:68
-- col727 — 11/11 — 60,05 min de oráculo — Dia sem lavratura relacionado à cauda da jornada anterior. x_1:69; RELATO.md:11047
-- col37 — 14/11 — 241 min de espelho — Trecho realizado sem trabalho gravado. x_1:20
-- col174 — 26/10 — 142 min de espelho — Trecho realizado sem trabalho gravado. x_1:49
-- col200 — 29/10 — 180 min de espelho — Trecho realizado sem trabalho gravado. x_1:51
-- col272 — 03/12 — 252 min de espelho — Trecho realizado sem trabalho gravado. x_1:56
-- col784 — 23/11 — 360,89 min de diferença para o oráculo — Jornada diurna cortada. x_1:71
-- col784 — 30/11 — 360,70 min de diferença para o oráculo — Jornada diurna cortada. x_1:72
-- col789 — 18/12 — 440,84 min de diferença para o oráculo — Jornada diurna incompleta no motor. x_1:85
-- col868 — 16/11 — 56,60 min — Pausa efetiva sem desconto pelo motor. x_1:91
-
-Para os demais casos da tabela, a diferença financeira líquida que necessita de correção pelo DP é [nao verificado]. A classificação de cadastro e de batidas precisa respeitar os respectivos destinos. (app/ponto/management/commands/e6_oraculo.py:53-110)
-
-## 5. RED da DIA-DA-BATIDA-JUIZ-UNICO
-
-### Portão obrigatório
-
-O aval exige os 14 pares HJ-026, col879 e col988 como casos de origem, além das duas classes de contraexemplos dos verificadores. (CORTES.md:834-835)
-
-**HJ-026:** usar o cadastro com jornada atravessando meia-noite, marco 21h30–05h42, previsto 492, duração de intervalo declarada de 60 minutos e teto atual 732.
-
-| Colab | Dia | Entrada | Saída no dia seguinte | x_1 |
-|---|---|---|---|---|
-| col129 | 11/10 | 17:31:27 | 06:31:31 | 26 |
-| col129 | 25/10 | 17:30:12 | 06:30:29 | 28 |
-| col129 | 01/11 | 17:30:07 | 06:30:08 | 29 |
-| col129 | 02/11 | 17:31:11 | 06:30:12 | 31 |
-| col129 | 08/11 | 17:30:08 | 06:30:26 | 33 |
-| col129 | 15/11 | 17:30:15 | 06:30:14 | 35 |
-| col129 | 29/11 | 17:32:25 | 06:32:26 | 37 |
-| col155 | 04/10 | 17:29:10 | 06:31:26 | 39 |
-| col155 | 18/10 | 17:29:26 | 06:33:25 | 41 |
-| col155 | 25/10 | 17:28:22 | 06:29:24 | 42 |
-| col155 | 01/11 | 17:29:30 | 06:31:13 | 43 |
-| col155 | 15/11 | 17:29:21 | 06:32:10 | 45 |
-| col155 | 22/11 | 17:30:10 | 06:28:55 | 46 |
-| col155 | 29/11 | 17:28:59 | 06:29:03 | 48 |
-
-O RED de 02/11 deve incluir também a saída de 06:30:08, pertencente ao turno iniciado em 01/11. O julgamento deve conservar a jornada anterior e atribuir corretamente as duas sequências. (x_1_destinos.txt:29-31)
-
-A dobra devida pelo ciclo deve ser coberta nos quatro dias de col129, 02, 08 e 15/11, e col155, 15/11. (RELATO.md:51; CORTES.md:750-752)
-
-**col879, 16/10**
-
-- Batidas E19:55:22, S00:00, E01:00, S05:00 e entrada seguinte às 08:00.
-- Cadastro 12x36, previsto 480, pausa batida de 60 minutos.
-- RED de atribuição ao dia 16 e de respeito à decisão HE. A HE devida em 16/10 deve permanecer zero. (x_1_destinos.txt:92; RELATO.md:10921; CORTES.md:796)
-
-**col988, Comercial**
-
-| Dia | Batidas principais | Cadastro observável | x_1 |
-|---|---|---|---|
-| 16/10 | S12:00 E15:38 E19:06 E20:03 E23:51 S12:00 do dia seguinte | Previsto 420, pausa declarada 60 | 100 |
-| 17/10 | E15:39 S18:55 E19:52 E22:48 S12:00 do dia seguinte | Marco 07–15, previsto 420, pausa 60, teto 720 | 101 |
-| 29/10 | E13:25 S18:01 E18:45 E22:46, evidência de S14:31 no dia seguinte | Marco 07–15, previsto 420, pausa 60, teto 720 | 102-103 |
-
-O RED deve verificar a atribuição dos turnos ao dia, os períodos abertos e a soma da jornada que gerou HE sem decisão. (RELATO.md:10921,10925; app/ponto/motor_calculo_v2.py:3625,3701)
-
-### RED das duas classes dos verif_n1v e verif_n1y
-
-- **Borda da competência:** o espelho precisa fornecer ao juiz a célula da véspera usada pelas outras portas. (app/ponto/services/espelho.py:1107-1114; app/ponto/services/fechamento.py:840-843; app/ponto/services/teto_na_lista.py:69-75)
-- **Turno vivo:** validar, pelo mesmo julgamento, dia da jornada, presença individual, presença em lote, sequência e próximo tipo. (RELATO.md:1357,1502; CORTES.md:834)
-
-Exemplos concretos disponíveis para a segunda classe:
-
-| Colab | Dia | Marcos | Batidas de borda | x_1 |
-|---|---|---|---|---|
-| col638 | 19/10 | 11–20 | 06:56–22:14 | 67 |
-| col784 | 23/11 | 10–14 | 08:52–17:49 | 71 |
-| col784 | 30/11 | 10–14 | 08:54–17:49 | 72 |
-| col789 | 18/12 | 10–18:20 | 08:00–20:20 | 85 |
-| col866 | 29/09 | 06–18 | 05:54–21:58 | 90 |
-| col996 | 30/10 | 07–15:50 | 06:57–21:28 | 105 |
-
-A identidade dos contraexemplos B-vivo originais e os insumos exatos dos laudos n1v/n1y são [nao verificado]. A própria sonda marca `identidade_B_vivo_original` dessa forma. (x_1_destinos.txt:67,71-72,85,90,105,108)
-
-## 6. Competência exportada
-
-**Nenhum dos 68 dias medidos consta em competência entregue.** Todos apresentam `txt.competencia_entregue: false`. Os 12 resumos por empresa e competência também apresentam `entregue: false`. (x_1_destinos.txt:7-18,20-107)
-
-Existe divergência documental com a referência à comp 11 exportada em CORTES.md:737. A condição observada pela sonda fornecida é `false`. O histórico de eventual entrega anterior é [nao verificado].
-
-**Conclusão:** o inventário de 14 pares HJ-026 está confirmado, os 2404 minutos são reproduzíveis e os 472 minutos de col988 pertencem à medição anterior da candidata. A rubrica devida após a cura e a entrega efetiva da lista nominal ao DP são [nao verificado]. (x_1_destinos.txt:25-48,100-103,108; RELATO.md:51,60; CORTES.md:835-839)
-
-_5030 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5031 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
