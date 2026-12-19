@@ -1,7 +1,114 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:42** · publicado em **19/12/2026 19:42** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:47** · publicado em **19/12/2026 19:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:47 · sessao 4b16ae98e7dd · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o V2, conferir os laudos e colher seus caminhos no RELATO | onde: app/docs/CORTES.md:822
+
+## DIVERGENCIA
+
+**Nenhuma comprovada.** As duas divergências do aval anterior foram corrigidas pelo item 2 do V2. (x_1, x_2, app/docs/CORTES.md:822, app/docs/RELATO.md:6456-6457)
+
+## NOTA — conferência dos fatos
+
+| Item | Conferência |
+|---|---|
+| Substituição do aval 1930 | Confere com as duas divergências registradas no x_2 e no topo do RELATO vivo, reproduzido no x_3. |
+| DIA-DA-BATIDA | Censo de 16 sítios em 10 fatias. Os seis desenhos foram entregues às 10:25 e 10:27 e preservados expressamente pelo V4 das 11:50. (app/docs/RELATO.md:1284,1494-1496, app/docs/CORTES.md:834-839) |
+| ESMERIL | Etapas 3, 4 e 5 correspondem ao orquestrador, isolamento da volta e isolamento da inteira. A etapa 3 espera o pouso do registro do job. (x_3, RUNNER, app/docs/CORTES.md:754-757) |
+| PIRAMIDE | A leitura P1 foi entregue às 19:38:02, com um enunciado rascunhado e três respondidos pela lei escrita. O corte literal da matriz permanece pendente. (x_3, `leis_p1_1`, app/docs/RELATO.md:417) |
+| Dial | Continua em 2. O V2 respeita o corte de 18/12 às 18:05. (bin/codex_vagas.conf:1, app/docs/CORTES.md:790) |
+
+## NOTA — conformidade com as leis
+
+- **ORDEM VIVA e VAGA-NUNCA-OCIOSA:** preservadas. SELOS → B3 → ESMERIL e PISTA-PESO mantêm a precedência quando houver passo andável. As demais vagas seguem a ordem existente. (app/docs/CORTES.md:822, .claude/skills/fila-e-dossie/SKILL.md:16-29, x_1 item 2)
+- **ENTRADA-DE-OBRA:** preservada. O bloqueio por pista cheia alcança a obra nova da fila livre, com ocupação confirmada nas duas pistas. Permanecem as quatro perguntas de entrada. (CLAUDE.md:233-238, app/docs/PROMPTS.md:3906, app/docs/RELATO.md:6456-6457)
+- **L-117 e PARADA 3:** respeitadas. A leitura da PIRAMIDE aguarda corte literal para a lei de camada. (app/docs/LEIS.md:140, CLAUDE.md:193-203, x_3, `leis_p1_1`)
+- **PARADAS 2, 4 e 5:** o aval autoriza leitura e contratos, preservando os ritos de `!`, desenho, B3 e encaixe técnico. (x_1, CLAUDE.md:189-192, .claude/skills/paradas-e-avais/SKILL.md:20-46)
+- **DOSSIE-ANTES-DO-CONSTRUTOR:** compatível. A abertura de cada construtor continua condicionada ao dossiê conferido e aos pré-requisitos pousados. (.claude/skills/fila-e-dossie/SKILL.md:32-36)
+- **L-002 e L-111:** nenhuma violação no texto do aval. A conformidade das soluções descritas nos laudos integrais está [nao verificado]. (app/docs/LEIS.md:60,139, x_1)
+
+## NOTA — cumprimento do PRONTO
+
+| Entrega | Estado comprovado |
+|---|---|
+| DIA — `leitura_fatias_1` | rc=0 às 19:42:42, declara 6/6 fatias prontas e zero perguntas de lei. Cobertura integral do censo e conteúdo dos dossiês [nao verificado]. (x_3) |
+| ESMERIL — `contratos_345_1` | rc=0 às 19:38:41, declara 3/3 contratos, com sete itens dependentes da a13. Conteúdo integral dos contratos [nao verificado]. (x_3) |
+| PIRAMIDE — `leis_p1_1` | Leitura entregue. Corte literal da P1 pendente. (x_3) |
+
+**PRONTO parcialmente comprovado.** Os dois laudos exigidos pelo V2 aparecem nos anexos. Falta comprovar a conferência integral e o registro dos respectivos caminhos no RELATO vivo. (x_1, PRONTO, x_3)
+
+O texto integral dos cortes posteriores ENTRADA-E-LACO-POR-CLASSE-1912-1600 e V2 da volta, mencionados no x_2, permanece [nao verificado]. A identidade do hash também está [nao verificado], pois a cópia não contém metadados Git.
+
+## 19/12 19:47 · sessao 4a20db2f485d · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar P1 e abrir P2 (ADR + matriz) | onde: app/docs/PROMPTS.md:3602
+
+## DIVERGENCIAS
+
+Nenhuma encontrada. O aval responde literalmente à opção B da pergunta viva e substitui expressamente a restrição de adjacência do aval anterior. (Anexo x_1; anexo x_3, RELATO topo; `app/docs/PROMPTS.md:3602`.)
+
+## NOTAS
+
+### 1. Conferência dos registros
+
+- **Obra e etapas conferem.** Programa aberto em 06/12 às 18:20, com sequência P0 → P1 → P2 → P3 → P4. A migração continua sendo uma pergunta por vez, da base para cima. (`app/docs/PROMPTS.md:3602`, `app/docs/BACKLOG.md:2402`.)
+- **Estado confere.** P0 fechado em 06/12. P1 rascunhada em 19/12 às 19:40, esperando corte literal. O aval das 19:45 responde a essa espera. (Anexo x_3, PROXIMO e BACKLOG; anexo x_1.)
+- **Contagens conferem.** 658 + 25 + 348 = 1.031 faces, diferença zero. São 623 fichas, das quais 124 financeiras, correspondentes a 216 faces. (Anexo x_2, §1; anexo x_3, RELATO topo e PROXIMO.)
+- **Referência móvel.** O endereço `RELATO:424` identifica a pergunta pelo conteúdo. O número exato da linha no vivo é [nao verificado]. A cópia contém o registro anterior em `app/docs/RELATO.md:417`.
+- **Horário de fechamento.** PROXIMO registra 23:31 e RELATO registra 23:32. Ambos registram P0 fechado. (Anexo x_3; `app/docs/RELATO.md:2158`.)
+
+### 2. Conferência das leis e cortes
+
+| Regra | Resultado |
+|---|---|
+| L-117 e PARADA 3 | Conforme. Pergunta com números, alternativas, custos e resposta por corte literal de Ronald. (`app/docs/LEIS.md:140`, `CLAUDE.md:193-209`, anexos x_1 e x_3.) |
+| PARADA 2 | Conforme. O aval autoriza registro e desenho. Atos que exigem `!` continuam sujeitos à autorização própria. (`CLAUDE.md:190-192`, anexo x_1.) |
+| PARADA 4 | Conforme. P2 é etapa de desenho já prevista no programa. Eventual liberação B3 permanece sujeita ao seu rito. (`app/docs/PROMPTS.md:3602`, `.claude/skills/paradas-e-avais/SKILL.md:20-39`.) |
+| PARADA 5 | Conforme. A definição da matriz recebeu corte literal. O encaixe técnico compete ao Code, dentro dessa resposta. (`CLAUDE.md:208-210`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.) |
+| ENTRADA-DE-OBRA | Conforme. Trata-se da continuação de programa aberto em 06/12. (`CLAUDE.md:233-239`, `app/docs/BACKLOG.md:2402`.) |
+| VAGA-NUNCA-OCIOSA | Conforme com a ordem de seguir a fila. (`.claude/skills/fila-e-dossie/SKILL.md:16-29`, anexo x_1.) |
+| DOSSIE-ANTES-DO-CONSTRUTOR | Conforme. A abertura de P2 precede a construção. A existência do dossiê completo de cada futura fatia é [nao verificado]. (`.claude/skills/fila-e-dossie/SKILL.md:32-34`, `app/docs/PROMPTS.md:3602`.) |
+| L-002 e L-111 | Conforme. A autoridade continua única, o recálculo está proibido e os respondedores redundantes devem desaparecer, inclusive aqueles com zero chamadores. (`app/docs/LEIS.md:60,139`, anexo x_1.) |
+
+**Cortes vivos compatíveis com B**
+
+- K9, de 24/10, compõe `competencia_entregue` com o holerite publicado. A implementação confirma as duas consultas. (`app/docs/CORTES.md:482`, `app/folha/export.py:709-741`.)
+- FIO-E0-V4 autoriza juiz composto puro, com zero escritores. (`app/docs/CORTES.md:569`.)
+- JUIZ-TEM-GPS-NASCE exige que todos os leitores consultem a mesma autoridade. (`app/docs/CORTES.md:572`.)
+- L-025 autoriza expressamente a leitura do fato cru na exibição de marcações. A matriz precisa preservar essa distinção de perguntas. (`app/docs/LEIS.md:76`.)
+
+O corte LACO-MEDE-IMPACTO também exige medida de impacto nas decisões de laço, inclusive para obras anteriores a 11/12 nas condições previstas. O impacto em colaboradores e minutos desta obra é [nao verificado]. (`app/docs/CORTES.md:736`.)
+
+### 3. Origem das 35 fatias
+
+**Conferem com o laudo.**
+
+| Componente | Fichas | Faces |
+|---|---:|---:|
+| Financeiras com pelo menos um leitor R | 34 | 57 |
+| HL31 | 1 | 1 |
+| Total do primeiro lote | **35** | **58** |
+
+Fonte: anexo x_2, §§1, 2 e 4, opção B.
+
+HL31 tem prova concreta de divergência, gaveta 1 e CSV 0. A cópia confirma que a gaveta utiliza o filtro universal, enquanto o CSV aplica predicado próprio. (`app/docs/RELATO.md:2139`, `app/holerite/views.py:397-434,1077-1079`, `app/holerite/matriz.py:379-380`.)
+
+As 35 fatias são o custo nominal de triagem e eventual migração. A lista nominal das 34 fichas, a recontagem independente delas e o custo efetivo são [nao verificado]. O anexo x_2 fornece a contagem consolidada, mas as tabelas nominais citadas pelo laudo não foram fornecidas.
+
+### 4. O que P2 precisa receber
+
+1. O corte literal B, com as quatro camadas e a substituição pontual da adjacência obrigatória. (Anexo x_1; `app/docs/PROMPTS.md:3602`.)
+2. O ADR com contexto, alternativa A descartada, consequências, padrão conhecido e armadilha de esconder um segundo juiz. (`app/docs/LEIS.md:145`, anexo x_2, §4.)
+3. A matriz de dependências por pergunta e autoridade, com critérios verificáveis de leitura integral, composição declarada, ausência de ciclos e ausência de recálculo. (Anexo x_1; anexo x_2, §§2-3.)
+4. A lista nominal do primeiro lote, identificando camada, autoridade, consumidores e dinheiro de cada ficha. (`app/docs/PROMPTS.md:3602`, anexo x_2, §4.)
+5. Os critérios dos selos P3, incluindo detecção de respondedores redundantes sem chamadores, arestas proibidas, ciclos e mutantes de recálculo. (`app/docs/LEIS.md:139`, anexo x_2, §2.)
+
+A guarda deverá distinguir dependências entre autoridades das dependências entre módulos. Os 81 vazamentos do mapa medem importações, conforme `app/core/mapa/contrato.py:15-30,91-113`. A quantidade de saltos ou ciclos proibidos entre juízes é [nao verificado].
+
+**Encaminhamento:** registrar o aval em PROMPTS e CORTES, marcar a pergunta P1 como RESPONDIDA, atualizar BACKLOG e PROXIMO e abrir P2 pela fila vigente. (`CLAUDE.md:271-273`, `.claude/skills/paradas-e-avais/SKILL.md:54`, anexo x_1.)
 
 ## 19/12 19:42 · sessao 9ac5ce2cee3b · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -2146,359 +2253,4 @@ A entrada concreta é uma ausência `tipo='ferias'`, `status='aguardando_decisao
 
 Os recortes, escritores, leitores e casos de teste com mutantes foram encaminhados ao agente principal. [nao verificado]
 
-## 19/12 19:20 · sessao 0e849502a99d · - · - · origem=Ronald (tmux)
-
-**Ponto 3 — curado.** O BACKLOG registra a baixa pela A4-HISTORICO-UMA-ESPERA em 17/12, após identificar 21 lançamentos de 12 pessoas. (app/docs/BACKLOG.md:2159)
-
-- A entrada com `tipo='atestado', status='aguardando_documento', documento=None` tem veredito `PENDENTE`; a função `linha_do_tempo` usa `ESPERA` no compositor único, que devolve `Atestado aguardando documento`. A guia Histórico imprime `h.rotulo`. (app/ponto/services/dia_decidido.py:146-149,259-267,498-509,668-674; app/templates/ponto/partials/painel_ausencia.html:198)
-- O relatório em lote usa as mesmas linhas e imprime o mesmo rótulo na tabela e no CSV. (app/ponto/services/atestados_lote.py:46-65,128; app/templates/relatorios/atestados_lote.html:79)
-- O selo existente cobre ambos os estados abertos, todos os tipos, presença de anexo, minutos, status fora do mapa e os estados finais. (app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:110-166)
-- Nenhuma nova cura necessária. O aval autoriza exclusivamente alterar texto da autoridade, sem regra de dia. (app/docs/PROMPTS.md:2954)
-
-**Consulta somente leitura** para quantificar lançamentos atualmente pertencentes à classe anteriormente afetada, respeitando as raízes do Histórico:
-
-```python
-from django.db.models import Count
-from ponto.models import Ausencia
-from ponto.services.ausencia import ABERTAS
-
-Ausencia.objects.filter(
-    documento_referencia__isnull=True,
-    status__in=ABERTAS,
-).values('status').annotate(
-    lancamentos=Count('pk'),
-    pessoas=Count('colaborador', distinct=True),
-)
-```
-
-Campos confirmados em app/ponto/models.py:748-750,806-815. Resultado em produção [nao verificado].
-
-**Sobreposição A4-PUSH** [nao verificado]
-
-- O push ainda tem corpo fixo `Aguarda validacao do DP.`, inclusive na entrada cujo estado é `aguardando_documento`. O título já informa `SEM DOCUMENTO`. Cabe corrigir a frase na origem lendo o estado escrito por `estado_inicial`. (app/ponto/services/ausencia.py:954-987,1085-1103)
-- O lote no hash só oferece CSV e ZIP. Um GET manual com `formato=pdf` cai em HTML, porém o botão PDF do lote já desapareceu do template. (app/templates/relatorios/atestados_lote.html:43-48; app/relatorios/views.py:385-398)
-- O botão PDF do drawer Histórico continua encaminhando a uma view HTML. (app/templates/ponto/partials/painel_ausencia.html:258; app/ponto/views.py:2035,3055)
-- O texto de reversão ainda afirma que o anexo está presente quando o estado é `aguardando_decisao`, inclusive para tipos que podem começar nesse estado sem documento. O painel também escreve literalmente `Aguardando o documento`. (app/ponto/views.py:2739-2742; app/ponto/services/ausencia.py:1097-1103; app/templates/ponto/partials/painel_ausencia.html:341)
-- Esses textos estão registrados como fila conjunta da A4-PUSH. (app/docs/BACKLOG.md:3485-3486)
-
-**Leis** L-001, L-002, L-003, L-007 e L-123. (app/docs/LEIS.md:59-65,146) A ordem específica determina o mesmo compositor para o Histórico e a distinção dos dois estados no espelho e PDF. (app/docs/PROMPTS.md:123,2948,2954) Perguntas de lei sem resposta escrita para o ponto 3: 0.
-
-**Trecho central já curado** (app/ponto/services/dia_decidido.py:669-674)
-
-```python
-v = veredito_do_lancamento(a)
-if v != cartao['veredito']:
-    # ainda em espera: a palavra diz o TIPO e o estado, nunca o efeito que ele teria
-    cartao = dict(cartao, veredito=v, cor=CORES[v],
-                  rotulo=palavra_do_dia(v, tipo=a.tipo,
-                                        espera=ESPERA.get(a.status, a.get_status_display())))
-```
-
-**Trecho do push ainda pendente** (app/ponto/services/ausencia.py:985-988)
-
-```python
-if criado:
-    push_dp(titulo=titulo, corpo='Aguarda validacao do DP.', [nao verificado]
-            url='/ponto/ausencias/?registro=%s' % ausencia.pk)
-return chamado
-```
-
-Testes do Histórico já existentes verificam os mutantes de prefixo duplicado, fusão ou troca dos estados, compositor paralelo, ausência de alternativa textual para estado novo e alteração indevida dos estados finais. (app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:125-166) Execução nesta leitura [nao verificado].
-
-## 19/12 19:20 · sessao df199dbfbcc7 · A-TELA-PARTE-2 · leitura · origem=Code
-
-RESUMO: achado | proximo: unificar a palavra e o predicado pelo D4, corrigindo a lavra na origem | onde: app/ponto/status_dia.py:201
-
-## 1. Respostas da entrada
-
-| Pergunta | Resposta |
-|---|---|
-| **Já faz?** | **Parcialmente. O defeito permanece.** O calendário lê o status do D4, mas calcula a palavra por `datas_em_aberto`. O PDF recebe essa palavra pelo espelho. `app/colaboradores/services/calendario.py:834-849`, `app/ponto/services/espelho.py:1388` |
-| **Quanto afeta?** | A última medida registrada, de 17/12, encontrou **79 dias de 55 pessoas** com divergência calendário/PDF e **101 dias de 66 pessoas** com aberto e ok simultaneamente, na competência 11. `app/docs/BACKLOG.md:2186`. Remedição no hash fornecido [nao verificado]. |
-| **Cabe na origem com validação ou aviso simples?** | **Não.** Existe um defeito de classificação na lavra e uma duplicidade de autoridade na leitura. A correção exige os dois pontos. `app/ponto/supra_juiz.py:343-356`, `app/docs/CORTES.md:705` |
-| **Depende de juiz em obra?** | **Sim.** Consome a geometria e o dia da batida, a célula e a guarda da competência entregue. Compartilha diretamente o juiz do botão com FOLGA-TRABALHADA-RESOLVE. `app/ponto/status_dia.py:282-300`, `app/ponto/services/cartorio.py:1660`, `app/docs/BACKLOG.md:1159,1929,2546` |
-
-A primeira parte está registrada como pousada em `4bac7b0f9`. A parte 2 continua registrada e perdeu a dependência da PAR em 17/12. `app/docs/BACKLOG.md:2141,2186`.
-
-## 2. Onde nasce a contradição
-
-Existem três respostas no mesmo dia.
-
-| Resposta | Autoridade atual |
-|---|---|
-| Status, como `ok`, `irregular`, `aberto` | D4, lendo a coluna lavrada ou o relógio. `app/ponto/status_dia.py:201-217,282-300` |
-| Palavra, como `Em aberto`, `Trabalhou`, `Falta` | `do_dia`, alimentado pela lista derivada em `folha_manda`. `app/ponto/services/dia_decidido.py:358-434`, `app/relatorios/cartao_pela_celula.py:469-472` |
-| Botão Resolver dia | Status D4, pergunta aberta ou último recurso, dia passado e ausência de recusa. `app/colaboradores/services/calendario.py:93-104` |
-
-A lista antiga de abertos reúne:
-
-- Turnos abertos descontadas as sobras.
-- Saídas órfãs.
-- Furos apurados pelo motor, respeitando o teto temporal e a isenção.
-- Subtração das faltas decididas e do turno vivo.
-
-`app/ponto/services/espelho.py:371-386`, `app/ponto/services/dia_decidido.py:346-355`.
-
-Portanto, uma célula lavrada `ok` pode coexistir com um candidato a aberto produzido pelo motor. O calendário publica ambos no mesmo dicionário. `app/colaboradores/services/calendario.py:782-849`.
-
-**A lei de 24/11 já determina a autoridade de destino, o D4.** `app/docs/CORTES.md:705`.
-
-## 3. Censo dos leitores
-
-O registro original enumera nove sítios. `app/docs/RELATO.md:12735`. O caminho atual é este.
-
-| Leitor ou produtor | O que responde | Autoridade atual |
-|---|---|---|
-| API do espelho | Palavra, cor e veredito | Espelho. O status vem separadamente do D4. `app/api/views.py:1364-1385,1454-1466` |
-| Espelho, compositor | Palavra individual | `do_dia` e lista de abertos. `app/ponto/services/espelho.py:301-334` |
-| Espelho, montagem final | Aplica palavra aos dias | `folha_manda`. `app/ponto/services/espelho.py:1369-1388` |
-| Pauta do DP | Pessoas e dias com passivo aberto | Lista do cartão. `app/ponto/services/dias_em_aberto.py:115-129` |
-| `folha_manda` | Datas e quantidade de dias abertos | Motor, geometria, decisões e fechamento mensal. `app/relatorios/cartao_pela_celula.py:393-395,469-472` |
-| PDF, cabeçalho | Quantidade de dias a decidir | `dias_em_aberto`. `app/relatorios/pdf_espelho.py:490-491` |
-| PDF, linha | Palavra do dia | Espelho. `app/relatorios/pdf_espelho.py:238-259,641-643` |
-| Painel de furos | Dias a cobrar | D4, status `irregular`. Abre o calendário com `NAO_PERGUNTADO`. `app/relatorios/furos.py:146-188` |
-| Diff PDF/espelho | Divergência entre resumos | Compara cardinalidade das listas. `app/relatorios/management/commands/diff_pdf_x_espelho.py:36,80-92` |
-
-O censo atual ainda inclui os seguintes consumidores.
-
-- **Calendário:** status D4, palavra pela lista antiga e botão pelo predicado próprio da oferta. `app/colaboradores/services/calendario.py:719-725,832-849,897-901`.
-- **Tarefa do dia:** consome a oferta plural de Resolver dia. `app/chamados/services/tarefa_do_dia.py:760-766`.
-- **Placar da folha e vigias:** agregam `dias_em_aberto`. `app/folha/porta_export.py:647,762-763`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:64,78`.
-
-## 4. Em que entradas calendário e PDF divergem
-
-**O PDF atual é uma projeção do espelho. Ambos os caminhos apuram fatos vivos e consultam dados gravados.** `app/relatorios/pdf_espelho.py:238-259`, `app/ponto/services/espelho.py:390-404`, `app/relatorios/cartao_pela_celula.py:347-351`.
-
-| Entrada concreta | Calendário | PDF |
-|---|---|---|
-| Ausência aguardando documento | Omite `pendente` | Recebe `pendente` e escreve `Atestado aguardando documento` |
-| Ausência aguardando decisão | Mesma omissão | Escreve `Atestado aguardando decisao do DP` |
-| Geometria | `CargaDaJanela.turnos(ate=agora)` | `turnos_do_colab` sem esse corte explícito |
-| Janela de apuração | Até hoje | Período exato, até ontem |
-| Alimentação da precedência A2 | Pode fornecer o vínculo ativo e sua foto de folgas | Consulta A2 sem esses argumentos |
-
-Fontes, respectivamente, `app/colaboradores/services/calendario.py:357-361,634-647,834-839`, `app/ponto/services/espelho.py:329-332,634-637,665-668,915-918,1295-1302`, `app/ponto/services/dia_decidido.py:474-480`.
-
-### O leitor que não migrou
-
-**O calendário ficou fora da migração da palavra de ausência pendente.** Ele já carrega `_aus_map` pela autoridade da cobertura para cobrança, mas omite esse insumo ao chamar `do_dia`. O espelho entrega o insumo e o PDF imprime sua resposta. `app/colaboradores/services/calendario.py:619-623,834-839`, `app/ponto/services/espelho.py:915-918,329-332`.
-
-Há também o painel de furos, cujo código declara expressamente que ainda deixa de perguntar a palavra, esperando poder lê-la pela lavra. `app/relatorios/furos.py:170-188`.
-
-### Casos nominais registrados
-
-- Col945, 24, 26 e 28/10, estava entre os casos de `ok` com texto Em aberto. `app/docs/PROMPTS.md:2814`.
-- Col94, 719/720 minutos, col438, 659/660, col220, 418/420, e col922, 474/480, motivaram a lei da tolerância de dia cheio. `app/docs/RELATO.md:12735`.
-- Col941, 16–19/11, tinha uma falta aprovada de 1.920 minutos. A palavra repetia 32h por dia, embora o rateio fosse 480 minutos por dia. Esse defeito permanece no compositor usado pelos dois leitores. `app/docs/RELATO.md:12825`, `app/ponto/services/dia_decidido.py:543-556`, `app/folha/export.py:113-141`.
-
-A identificação individual dos 79 e dos 101 dias de 17/12, assim como sua distribuição entre essas causas, está [nao verificado].
-
-## 5. Consulta de produção, somente leitura
-
-A medida precisa chamar os produtores reais. `em_aberto`, `palavra_dia` e `resolver_dia_oferecido` são chaves de respostas em memória. `CelulaDia.status_dia` e `DiaPago.furo_apurado` são campos persistidos. `app/colaboradores/services/calendario.py:840-849,900`, `app/escala/models.py:1976-1977`, `app/ponto/models.py:374-376`.
-
-Consulta proposta, com transação explicitamente de leitura, seguindo o precedente de `app/chamados/management/commands/medir_passivo_slot_celula.py:184`. Universo pela porta existente em `app/ponto/services/fechamento.py:505-566`.
-
-```python
-from collections import defaultdict
-from django.db import connection, transaction
-from django.utils import timezone
-from ponto.services.fechamento import universo_da_competencia
-from ponto.janelas import janela_fechamento
-from colaboradores.services.calendario import contexto_calendario
-from relatorios.pdf_espelho import _coletar_dados_espelho
-
-achados = defaultdict(set)
-erros = []
-
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute(
-            'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'
-        )
-
-    agora = timezone.now()
-    colabs = universo_da_competencia(11, 2026).select_related('empresa')
-
-    for c in colabs:
-        try:
-            with transaction.atomic():
-                di, df = janela_fechamento(11, 2026, c.empresa)
-                cal = contexto_calendario(c, {
-                    'modo': 'competencia', 'mes': '11', 'ano': '2026',
-                }, agora=agora)
-                pdf = _coletar_dados_espelho(c, di, df, agora=agora)
-
-                C = {x['data']: x for x in cal['dias']}
-                P = {x['data']: x for x in pdf['dias']}
-
-                for d in C.keys() ^ P.keys():
-                    achados['sem_linha'].add((c.pk, d))
-
-                for d in C.keys() & P.keys():
-                    x, y = C[d], P[d]
-                    par = (c.pk, d)
-
-                    if not x['em_aberto_perguntado']:
-                        achados['nao_medido'].add(par)
-                        continue
-
-                    aberto = x['veredito_dia'] == 'em_aberto'
-
-                    if aberto != (y['veredito_dia'] == 'em_aberto'):
-                        achados['predicado_diverge'].add(par)
-                    if x['palavra_dia'] != y['palavra_dia']:
-                        achados['texto_diverge'].add(par)
-                    if aberto and x['status'] == 'ok':
-                        achados['aberto_e_ok'].add(par)
-        except Exception as e:
-            erros.append((c.pk, str(e)))
-
-for classe, pares in achados.items():
-    print(classe, len(pares), len({p for p, _ in pares}))
-    print(sorted(pares))
-
-print('erros', erros)
-```
-
-As assinaturas e chaves existem em `app/ponto/janelas.py:66-69`, `app/colaboradores/services/calendario.py:293-316,840-849` e `app/relatorios/pdf_espelho.py:176-259`.
-
-Para cada par divergente, complementar a consulta com:
-
-- `CelulaDia.colaborador_id`, `data`, `ata`, `veredito`, `protestos`, `status_dia`.
-- `DiaPago.colaborador_id`, `data`, `mes`, `ano`, `tipo`, `versao`, `furo_apurado`.
-- `FechamentoMensal.colaborador_id`, `mes`, `ano`, `turnos_abertos`.
-
-`app/escala/models.py:1839-1859,1930-1977`, `app/ponto/models.py:320-328,374-376,410-434`.
-
-A consulta está proposta, sem execução em produção. O universo exato da medição anterior está [nao verificado].
-
-## 6. Dependência das obras vivas
-
-| Obra | Relação comprovada |
-|---|---|
-| DIA-DA-BATIDA-JUIZ-UNICO | **Direta.** D4 consome turnos e encerramento. `app/ponto/status_dia.py:282-295`, `app/docs/BACKLOG.md:1929` |
-| INTERVALO-PRE-ASSINALADO-CONTRATO | **Entrada compartilhada.** Muda períodos e realizado, que alimentam a classificação de dia cheio. `app/ponto/supra_juiz.py:343`, `app/docs/BACKLOG.md:2923` |
-| FOLGA-TRABALHADA-RESOLVE | **Direta.** Mesmo juiz `resolver_dia_oferecido`. `app/docs/BACKLOG.md:1159` |
-| COMPETENCIA-PAGA-UM-JUIZ | **Direta na cura da lavra.** A ponta sem par passa pela guarda de competência entregue. `app/ponto/services/cartorio.py:1660`, `app/docs/BACKLOG.md:2546` |
-| O50-CELULA-APOS-DESLIGAMENTO | **Entrada compartilhada.** Corrige `CelulaDia.trabalha`, lida pela precedência e pelo D4. `app/ponto/precedencia.py:415-434`, `app/docs/BACKLOG.md:1513` |
-| VINCULO-DE-HOJE-FORA-DO-CENSO | **Entrada compartilhada.** O calendário alimenta A2 com vínculo ativo em determinado ramo. `app/colaboradores/services/calendario.py:634-647`, `app/docs/BACKLOG.md:1953` |
-| BUG-ORFAO-COM-PAR | Consome a mesma geometria. Cura própria do emissor. `app/docs/BACKLOG.md:3448` |
-| ABONO-LE-O-CATALOGO | Corrige rubrica de abono. O D4 já consulta o catálogo. `app/ponto/status_dia.py:324-325`, `app/docs/BACKLOG.md:2326` |
-| AVISO-ABONO-EM-DIA-TRABALHADO | Consome fato de trabalho para aviso. `app/ponto/services/ausencia.py:260-285`, `app/docs/BACKLOG.md:2920` |
-| ROTULO-APLICADA-SEM-BATIDA | Atua sobre estado da materialização da pergunta. `app/docs/BACKLOG.md:2520` |
-| A4-PUSH-E-BOTAO-DA-ESPERA | Compartilha o significado da espera. Sua fila trata frase do push e formato de documento. `app/docs/BACKLOG.md:3485` |
-
-A troca dos leitores pode consumir o D4 existente. A correção da origem precisa coordenar as entradas do turno, a proteção da competência e a extensão do botão. `app/docs/CORTES.md:705`, `app/ponto/status_dia.py:201-217`, `app/docs/BACKLOG.md:1159,1929,2546`.
-
-## 7. Desenho mínimo
-
-1. **Corrigir a lavra da ponta sem par.** Aplicar a lei de dia cheio com lacuna de até dez minutos em `app/ponto/supra_juiz.py:343-356`. Hoje a comparação é estrita, `real < prev`.
-
-2. **Publicar a resposta comum pelo D4.** Estender a composição existente com a decisão lavrada, a fonte, o andamento e a informação de ausência necessária. O predicado `status in STATUS_QUE_PEDEM_DECISAO` sozinho falha nos casos registrados de turno vivo e isento sem certidão. `app/ponto/status_dia.py:201-217`, `app/docs/RELATO.md:12735`.
-
-3. **Migrar os produtores de palavra e lista.** Substituir a classificação antiga de `folha_manda` pela resposta comum, alimentando calendário e espelho. PDF, app e Pauta herdam a publicação. `app/relatorios/cartao_pela_celula.py:469-472`, `app/ponto/services/espelho.py:301-334`, `app/colaboradores/services/calendario.py:834-849`.
-
-4. **Completar o insumo da ausência pendente e do rateio diário.** Reutilizar `_aus_map`, `ABERTAS`, `ESPERA` e a autoridade de rateio. `app/colaboradores/services/calendario.py:623`, `app/ponto/services/dia_decidido.py:146-149,474-480,543-556`, `app/folha/export.py:113-141`.
-
-5. **Migrar painel e vigia.** Comparar identidade das datas e resposta da regra por dia. `app/relatorios/furos.py:170-188`, `app/relatorios/management/commands/diff_pdf_x_espelho.py:80-92`.
-
-### Escritores e leitores dos campos envolvidos
-
-| Campo | Escritor | Leitor relevante |
-|---|---|---|
-| `CelulaDia.veredito`, `protestos`, `ata`, `status_dia`, `status_rotulo` | Porta P13 `lavrar_veredito`, inclusive decisão humana | D4 e consumidores da célula. `app/ponto/portas/celula.py:1622-1659`, `app/ponto/services/cartorio.py:2192`, `app/ponto/status_dia.py:297-300` |
-| `DiaPago.furo_apurado` | Lavratura diária | Vigia da folha. `app/ponto/services/dia_pago.py:378,710-712`, `app/folha/porta_export.py:488-504` |
-| `FechamentoMensal.turnos_abertos` | Fechamento mensal | `folha_manda`, que hoje usa zero como veto sobre candidatos. `app/ponto/services/fechamento.py:1272-1278`, `app/relatorios/cartao_pela_celula.py:48-70,393-395` |
-| `Ausencia.status`, `minutos` | Serviço de ausência | Cobertura, compositor e rateio. `app/ponto/services/ausencia.py:629,1132-1159`, `app/ponto/services/dia_decidido.py:474-486,543-556` |
-| `datas_em_aberto`, `dias_em_aberto` | Publicação em `folha_manda` | Espelho, PDF, Pauta e placar. `app/relatorios/cartao_pela_celula.py:469-472`, `app/ponto/services/espelho.py:1388`, `app/ponto/services/dias_em_aberto.py:115` |
-
-## 8. Casos de teste e mutantes [nao verificado]
-
-Proposta de bateria pela regra, com valores esperados explícitos.
-
-| Caso | Resposta esperada | Mutante que deve morrer | Arquivo |
-|---|---|---|---|
-| E sem S, dia encerrado, marcos acesos, 320/480 | FURO_PARCIAL, aberto | Lavrar concorde | `app/ponto/tests/test_atela_pergunta_sem_par.py:77` |
-| S órfã com realizado positivo | FURO_PARCIAL, falta entrada | Ignorar saída órfã | Mesmo arquivo, linha 79 |
-| Lacunas 0, 1, 6 e 10 min, ponta sobrando | Dia cheio | `real < prev` ou excluir exatamente 10 | Mesmo arquivo, linha 86. Lei em `app/docs/PROMPTS.md:2868` |
-| Lacuna 11 min, ponta sem par | FURO_PARCIAL | Tolerar 11 | Mesmo arquivo, linha 77. `app/docs/PROMPTS.md:2868` |
-| Turno vivo às 10h | Andamento, sem palavra de furo | Usar simplesmente o status `aberto` | `app/relatorios/tests/test_o197_futuro_nao_e_em_aberto.py:339` |
-| Isento sem batidas, inclusive sem célula | Sem acusação de furo | Todo `sem_certidao` vira aberto | Mesmo arquivo, linha 272 |
-| Isento com entrada sem saída, turno vencido | Aberto | Excluir todo isento | Mesmo arquivo, linha 306 |
-| Aguardando documento e aguardando decisão | Frases distintas e iguais nos leitores | Omitir `pendente` ou fundir esperas | `app/relatorios/tests/test_a4_pdf_espera_da_ausencia.py:36-47` |
-| Falta aprovada, quatro dias, 1.920 minutos | 8h por dia | Repetir total do lançamento | `app/folha/tests/test_bug8792_rateio_da_falta_por_dia.py`, autoridade em `app/folha/export.py:125-141` |
-| Status lavrado concorde versus apuração viva acusando | Palavra e oferta coerentes com a lavra | Restaurar lista do motor no leitor | `app/colaboradores/tests/test_e4cal_l1_calendario_le_o_d4.py:241` |
-| Dia com pergunta aberta e status elegível | Resolver disponível, respeitando guardas | Exigir ausência de pergunta aberta | `app/colaboradores/tests/test_calendario_ultimo_recurso_le_o_c6.py`, regra em `app/colaboradores/services/calendario.py:96-104` |
-| Competência entregue | Gravado preservado | Relavrar unicamente pela cura | `app/ponto/tests/test_atela_pergunta_sem_par.py:132-134` |
-
-## 9. Leis e perguntas pendentes
-
-- **L-002 e L-061:** testemunhas leem a mesma autoridade e a lâmpada. `app/docs/LEIS.md:60,97`.
-- **L-039 e L-088:** falta decidida e furo em aberto têm significados distintos. `app/docs/LEIS.md:89,122`.
-- **L-099:** coerência estrutural entre leitores. `app/docs/LEIS.md:124`.
-- **L-092 e L-095:** proteção do gravado exportado e autoridade do dinheiro lavrado. `app/docs/LEIS.md:115,127`.
-- **L-102:** palavra própria para ata com minuto e sem turno pareável. `app/docs/LEIS.md:130`.
-- **ADR 0002, D1–D5:** escritor único, precedência humana, D4 e relógio. `app/docs/ADR/0002-celula-e-o-dia.md:8-36`.
-- **RESPOSTA-LEI-A-TELA-2411-0050:** texto, aberto e botão pelo D4, com correção prévia da lavra. `app/docs/CORTES.md:705`.
-- **RESPOSTAS-1-11-2411-0815, item 11:** parte 2 separada e lacuna de até dez minutos considerada dia cheio. `app/docs/PROMPTS.md:2868`.
-
-**Perguntas de lei substantivas sem resposta confirmadas: 0.** Resta uma pendência de autoridade para a espúria de dia cheio. A classificação de cluster continua registrada em `SEM_JUIZ`, com dois sítios de decisão. A exclusão do FURO_PARCIAL está autorizada pela lei, enquanto o tratamento definitivo da espúria precisa respeitar essa pendência. `app/docs/RELATO.md:12735`, `app/core/juizes.py:1236-1241`.
-
-## 10. Trechos para o construtor
-
-**`app/ponto/supra_juiz.py:343-346` — defeito na origem.**
-
-```python
-if (dia_encerrado and dia_de_cobranca and 0 <= real < prev
-        and not (dia.get('justificado') or sem_ancora or sem_vinculo)
-        and insumo.get('trabalha') is not False):
-```
-
-**`app/ponto/status_dia.py:297-300` — autoridade lavrada.**
-
-```python
-if not em_curso and cel is not None and cel.status_dia:
-    out[(_pk, data)] = {'status': cel.status_dia,
-                        'rotulo': cel.status_rotulo or ROTULO_STATUS[cel.status_dia], 'fonte': 'lavrado'}
-    continue
-```
-
-**`app/ponto/services/dia_decidido.py:346-355` — derivador antigo.**
-
-```python
-universo = set(resumo.get('datas_turno_aberto') or [])
-universo |= set(resumo.get('datas_saida_orfa') or [])
-if not isento:
-    universo |= {d for d in (resumo.get('datas_furo_apurado') or []) if d <= ate}
-fora = set(decididas or ())
-if em_curso is not None:
-    fora.add(em_curso)
-return sorted(universo - fora)
-```
-
-**`app/relatorios/cartao_pela_celula.py:469-472` — publicação a migrar.**
-
-```python
-_aberto = datas_em_aberto_de(resumo, ate=_ate, isento=_isento_fn(colaborador),
-                             decididas=_decididas, em_curso=_em_curso)
-resumo['dias_em_aberto'] = len(_aberto)
-resumo['datas_em_aberto'] = _aberto
-```
-
-**`app/colaboradores/services/calendario.py:834-839` — leitor com insumo ausente.**
-
-```python
-_dd = _do_dia(_fd, houve_trabalho=bool(entradas or saidas),
-              em_aberto=data in _em_aberto,
-              cobertura=_aus_folha_map.get(data), decisao=_decididos.get(data),
-              ata_sem_turno=_ata_sem_turno(ata_minutos=ata_min_map.get(data),
-                                           sem_turno=not turnos_dia),
-              falta_marcos=falta_map.get(data))
-```
-
-**`app/ponto/services/espelho.py:329-332` — leit
-
-[truncado em 20000 de 20782 caracteres]
-
-_5221 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5223 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
