@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:25** · publicado em **19/12/2026 19:26** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:31** · publicado em **19/12/2026 19:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:31 · sessao c70d72ae2ba4 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a prioridade das vagas e a abrangencia do bloqueio de obras novas | onde: app/docs/CORTES.md:822, app/docs/RELATO.md:6456-6457
+
+## DIVERGENCIA
+
+1. **Prioridade das três leituras.** O item (2) dá preferência às leituras quando houver espera de pista superior a 30 minutos. A ORDEM-VIVA-1912-1012 reserva a primeira vaga à cadeia SELOS-LENTOS → B3 → ESMERIL e à PISTA-PESO, quando houver passo andável. O aval altera essa precedência sem declarar `corte Ronald`. (`app/docs/CORTES.md:822`, `CLAUDE.md:208-212`, `.claude/skills/fila-e-dossie/SKILL.md:16-35`)
+
+2. **Bloqueio indiscriminado de obras novas.** O item (2) retém qualquer obra nova admitida pela ENTRADA-DE-OBRA. PECA-E-PISTA restringe esse bloqueio à fila livre, preservando o topo da ORDEM VIVA. A definição vigente de pista cheia exige ocupação confirmada nas duas pistas. A espera de um job por 30 minutos é um critério diferente. (`app/docs/PROMPTS.md:3906`, `app/docs/RELATO.md:6456-6457`, `app/docs/BACKLOG.md:3389`)
+
+## NOTA — conferência dos estados
+
+| Item do aval | Conferência |
+|---|---|
+| DIA-DA-BATIDA | Confere. dna1 está verificada sem bloqueio, aguardando INTERVALO, rebase, baixa da catraca, inteira e opus final. (x_2, PROXIMO, 19/12 18:11) |
+| Seis desenhos do censo_16 | Já entregues. O V4 preserva expressamente os desenhos colhidos. (`app/docs/RELATO.md:1494-1496`, `app/docs/CORTES.md:836`) |
+| ESMERIL, a13 em voo | Confere. Treze mutantes mortos, volta aguardando VM. Pouso ainda pendente. (x_2, PROXIMO e RUNNER, 19/12 19:17) | [nao verificado]
+| Congelamento da 3b | Confere para o construtor sobre o wrapper antigo. O corte das 13:45 autorizou o objetivo do orquestrador sobre o runner, condicionado ao pouso do registro do job. (`app/docs/CORTES.md:754-757`) |
+| Etapas 3, 4 e 5 | Confere. Orquestrador, isolamento da volta e isolamento da inteira. Todas ainda sem início registrado. (x_2, RUNNER.md, 19:17) |
+| PIRAMIDE P0 fechado | Confere. 1.031 faces, diferença zero, 124 fichas com dinheiro correspondentes a 216 faces. O PROXIMO está desatualizado. (x_2, RELATO:424, leitura_c19 e PROXIMO) |
+| Dial 2 | Confere. (`bin/codex_vagas.conf:1`, `app/docs/CORTES.md:790`) |
+| Espera superior a 30 minutos e custo de 0,1 a 0,25% por rodada | [nao verificado] |
+
+## NOTA — conformidade com as demais leis
+
+- **L-117 e PARADA 3.** O rascunho solicitado para P1 é compatível com a moratória. Cada pergunta publicada precisa demonstrar a lacuna real, citar as leis candidatas e explicar por que elas não respondem. Questão resolvida pela lei escrita recebe `DECIDIDO PELA LEI`. (`app/docs/LEIS.md:140`, `CLAUDE.md:193-203,219-228`)
+- **PARADA 2, 4 e 5.** As leituras são permitidas. Eventual ampliação do `!`, pergunta de desenho ou liberação de B3 segue seu rito próprio. O encaixe técnico cabe ao Code. (`CLAUDE.md:190-192`, `.claude/skills/paradas-e-avais/SKILL.md:20-44`)
+- **ENTRADA-DE-OBRA.** Incluir a quarta pergunta sobre peça padrão de mercado. O x_2 também registra ENTRADA-E-LACO-POR-CLASSE-1912-1600, cujo texto integral está [nao verificado]. (`app/docs/PROMPTS.md:3906`, x_2 CORTES:852)
+- **DOSSIE-ANTES-DO-CONSTRUTOR.** O objetivo de abrir a fatia seguinte imediatamente exige dossiê completo, conferido, pré-requisitos pousados e vaga disponível. (`.claude/skills/fila-e-dossie/SKILL.md:32-35`)
+- **Registros.** A atualização do PROXIMO e as perguntas no RELATO cabem ao Code na colheita. (`.claude/skills/codex-e-agentes/SKILL.md:16-21`, `CLAUDE.md:204-207`)
+
+## O que entregar às três leituras
+
+### A. DIA-DA-BATIDA-JUIZ-UNICO
+
+- **censo_16 integral**, com as dez fatias, autoridades, leitores, REDs e as duas catracas compartilhadas. O trecho fornecido termina no sítio 4. (x_2, censo_16 resumo)
+- Laudos **desenho_a e desenho_b**, cobrindo os sítios 5, 6, 7, 11, 15 e 16. (`app/docs/RELATO.md:1483,1494-1496`)
+- Dossiês e laudos da prop4 e dna1, inventário dos arquivos em voo na INTERVALO e situação atual das duas catracas. A lista exata das fatias ainda sem construtor está [nao verificado]. (x_2, PROXIMO, 14:03-18:11)
+- V4 integral, casos de origem da MOTOR, contraexemplos n1v/n1y e quatro invariantes. (`app/docs/CORTES.md:829,834-839`)
+
+**Entrega esperada:** dossiê por fatia restante, com trechos de código, censo fechado, contrato de entrada, matriz RED, padrão, dependências e perguntas de lei. (`.claude/skills/fila-e-dossie/SKILL.md:32-35`, x_2, CONSTRUTOR-COM-RECORTE)
+
+### B. ESMERIL-DA-FABRICA
+
+- **mapa_runner/r.md integral**, **fatia3b_contrato/r.md**, dossiê do registro do job e RUNNER.md atualizado. (`app/docs/BACKLOG.md:2985`, `app/docs/RELATO.md:6933`, x_2, RUNNER.md)
+- Cortes do registro, orquestrador, ESTOQUE-PARADO e V2 da volta. Incluir diff e laudos da a13 disponíveis na colheita. (`app/docs/CORTES.md:748,754-757,787`, x_2, CORTES:860 e PROXIMO)
+- Referências já medidas para os contratos: 276 turnos e 1,208 ponto de cota em 99 minutos, 341 minutos perdidos na volta e 166 na inteira. (x_2, RUNNER.md)
+
+**Entrega esperada:** três contratos com responsáveis, dependências, falhas, limites, medidas de aceite e desligamento, preservando a política nos juízes. (`.claude/skills/fila-e-dossie/SKILL.md:36`, `app/docs/CORTES.md:748,754-757`)
+
+### C. PIRAMIDE-DOS-JUIZES
+
+- Aval original com as quatro camadas e etapas P0–P4. (`app/docs/PROMPTS.md:3602`)
+- **leitura_c19 integral**, manifesto c16 e deltas c5/c14, fichas da c15 e mapa consolidado das perguntas, juízes e consumidores. (x_2, leitura_c19)
+- RELATO:424 vivo e leis existentes sobre autoridade, célula soberana e escritor único. (x_2, RELATO:424, `CLAUDE.md:12-28`, `app/docs/LEIS.md:71`)
+
+**Entrega esperada:** perguntas de lei de camada com juízes identificados, lacuna demonstrada, duas opções e seus custos. Preservar as ressalvas existentes sobre leitores exaustivos, despachos dinâmicos, cliente móvel e produção [nao verificado]. (x_2, leitura_c19, `CLAUDE.md:199-203,220-221`)
+
+**Cuidado comum aos três despachos:** entregar recortes completos em lotes. O wrapper limita o conjunto dos anexos raspados a 300.000 bytes, com possibilidade de truncamento da evidência. (`bin/codex_pergunta.sh:948-952`)
+
+
 
 ## 19/12 19:25 · sessao 7db0c16f31d5 · O38 · leitura · origem=Code
 
@@ -2017,95 +2079,4 @@ RED esperado nos mesmos dois testes. Com anúncio incompleto, a requisição alc
 
 Suite, RED efetivo e certificação dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
 
-## 19/12 18:56 · sessao dc00349f9f75 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED e M7 | onde: app/chamados/tests/e3_lu3_apoio.py:120
-
-### Decisões
-
-- **D1.** Os três dublês carregam `tipos_fora_da_ordem` pelo extrator da função real, antes da troca em `sys.modules` e sem ORM. `app/chamados/tests/e4_apoio.py:14`, `app/ponto/services/flip_batida.py:10`.
-- **D2.** Preservados os três valores de `flips_de`. Nenhum assert, teste ou código de produção alterado. `app/chamados/tests/e3_lu3_apoio.py:118`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:667`, `app/chamados/tests/test_e3_r3_c11_sem_banco.py:107`.
-- **D3.** Nenhum dublê adicional encontrado que alcance o calendário. O de C10 exercita `flip_automatico.handle`, com `flip_tipo` e `texto_desvio` dublados. `app/ponto/tests/test_dia_batida_leitores_c10.py:140`, `app/ponto/management/commands/flip_automatico.py:67`.
-- **D4.** Os 29 vermelhos têm explicação compatível com a ausência da função no dublê. Os cinco grupos abaixo totalizam 29 ocorrências. Confirmação por execução [nao verificado].
-
-| Grupo | Ocorrências | Caminho |
-|---|---:|---|
-| Razão sobra C11 | 8 | `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:62` |
-| Grade F1a | 6 | `app/ponto/tests/test_resolver_f1a_grade.py:174` |
-| LU3 | 8 | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:792` |
-| Matriz Resolver | 5 | `app/ponto/tests/test_resolver_passa_na_frente.py:382` |
-| Calendário direto | 2 | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:671`, `app/chamados/tests/test_e3_r3_c11_sem_banco.py:113` |
-
-### Prova
-
-- `python3 -m py_compile` retornou 0 nos três arquivos, com cache temporário removido.
-- `git diff --check` retornou 0.
-- Suite e execução do mutante reservadas ao Code [nao verificado]. [nao verificado]
-
-### M7
-
-Remove `tipos_fora_da_ordem` do dublê compartilhado. O teste esperado para matar M7 é `ResolverGradeTest.test_RED_resolver_dia_oculta_validar_com_pendencia_admin`, por `ImportError` em `app/colaboradores/services/calendario.py:301`. `app/ponto/tests/test_resolver_f1a_grade.py:221`.
-
-Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`.
-
-```diff
-diff --git a/app/chamados/tests/e3_lu3_apoio.py b/app/chamados/tests/e3_lu3_apoio.py
---- a/app/chamados/tests/e3_lu3_apoio.py
-+++ b/app/chamados/tests/e3_lu3_apoio.py
-@@ -118,3 +118,1 @@
--        'ponto.services.flip_batida': dict(
--            flips_de=lambda *a: {},
--            tipos_fora_da_ordem=funcao('ponto/services/flip_batida.py', 'tipos_fora_da_ordem')),
-+        'ponto.services.flip_batida': dict(flips_de=lambda *a: {}),
-```
-
-### Diff da cura
-
-```patch
-diff --git a/app/chamados/tests/e3_lu3_apoio.py b/app/chamados/tests/e3_lu3_apoio.py
---- a/app/chamados/tests/e3_lu3_apoio.py
-+++ b/app/chamados/tests/e3_lu3_apoio.py
-@@ -115,7 +115,9 @@
-     pontas_fora = Mock(return_value=[])
-     mods = {
-         'django.utils': dict(timezone=relogio),
--        'ponto.services.flip_batida': dict(flips_de=lambda *a: {}),
-+        'ponto.services.flip_batida': dict(
-+            flips_de=lambda *a: {},
-+            tipos_fora_da_ordem=funcao('ponto/services/flip_batida.py', 'tipos_fora_da_ordem')),
-         'ponto.janelas': dict(janela_fechamento=lambda *a: (dia, dia),
-                              janela_atual=lambda *a: (agora.date(), agora.date())),
-         'ponto.turnos': dict(CargaDaJanela=carregar,
-diff --git a/app/chamados/tests/test_e3_degrau_dono_e_porta.py b/app/chamados/tests/test_e3_degrau_dono_e_porta.py
---- a/app/chamados/tests/test_e3_degrau_dono_e_porta.py
-+++ b/app/chamados/tests/test_e3_degrau_dono_e_porta.py
-@@ -663,7 +663,11 @@
-         env = {'timezone': relogio}
-         exec(compile(ast.Module(body=[instante, ctx], type_ignores=[]), 'contexto_real', 'exec'), env)
-         contexto = env['contexto_calendario']
--        with patch.dict(sys.modules, {'ponto.services.flip_batida': modulo('ponto.services.flip_batida', flips_de=None)}):
-+        with patch.dict(sys.modules, {
-+            'ponto.services.flip_batida': modulo(
-+                'ponto.services.flip_batida', flips_de=None,
-+                tipos_fora_da_ordem=funcao('ponto/services/flip_batida.py', 'tipos_fora_da_ordem')),
-+        }):
-             hoje = contexto(None, {}, agora=AGORA)
-             relogio.now.assert_not_called()
-             relogio.localtime.assert_called_once_with(AGORA)
-diff --git a/app/chamados/tests/test_e3_r3_c11_sem_banco.py b/app/chamados/tests/test_e3_r3_c11_sem_banco.py
---- a/app/chamados/tests/test_e3_r3_c11_sem_banco.py
-+++ b/app/chamados/tests/test_e3_r3_c11_sem_banco.py
-@@ -104,7 +104,9 @@
-                    timezone=N(localtime=lambda x: x),
-                    mes_ou=lambda v, d: int(v or d), ano_ou=lambda v, d: int(v or d))
-         with patch.dict(sys.modules, {
--            'ponto.services.flip_batida': modulo('ponto.services.flip_batida', flips_de=Mock()),
-+            'ponto.services.flip_batida': modulo(
-+                'ponto.services.flip_batida', flips_de=Mock(),
-+                tipos_fora_da_ordem=funcao('ponto/services/flip_batida.py', 'tipos_fora_da_ordem')),
-             'ponto.janelas': modulo('ponto.janelas', janela_fechamento=lambda *a: (D1, D2)),
-         }):
-             exec(compile(ast.Module(body=[instante, no], type_ignores=[]), 'calendario.py', 'exec'), env)
-```
-
-_5211 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

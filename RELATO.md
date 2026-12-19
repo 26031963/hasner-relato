@@ -1873,6 +1873,11 @@ DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_gv1 (gaveta), construtor_rj1 
 - 19:17 colhido ESMERIL-DA-FABRICA mut_a13/r.rc (19:16 rc=0): controle verde, RED vermelho e os 13 mutantes mortos; volta_a13 espera a trava da VM, e verde abre verif_a13 e inteira_a13
 - 19:17 DESPACHO O38: entrada (4 perguntas) e desenho curto -> Codex leitura_vm1; aviso que diz gravado sem batida
 - 19:17 DESPACHO A4-FILA-DO-OPUS: entrada (4 perguntas) e desenho curto -> Codex leitura_af1; os 4 pontos do registro
+- 19:27 colhido BUG-ORFAO-COM-PAR volta_or1/r.rc (19:19 rc=1): 20.955 testes, 1 vermelho, e teste novo da propria obra (repasse com lista gravada). Lido no codigo: criar o chamado na fixture ja dispara a pergunta pelo sinal, e o chamado nao nomeava o marco. Corrigida so a fixture, producao igual; or2 = 09c6daf31 largada. recorte_or1 e verif_or1 superados.
+- 19:27 colhido A-TELA-PARTE-2 leitura_at1/r.rc (19:20 rc=0): nao abre, pergunta 4 = sim. O botao Resolver dia e o texto do calendario dividem juiz com a FOLGA-TRABALHADA-RESOLVE, que esta em obra; vira fatia dela, depois do pouso.
+- 19:27 colhido O-OUTBOX-PUSH-ANTES-DO-COMMIT leitura_pc1/r.rc (19:21 rc=0). Medido em prod 19:26 (medida_1/saida.txt): PORTA-CONFERE-TRAVA-C3 nao abre, 0 disputas em que so a tranca cala a resposta e 0 de 15 periodos reabertos.
+- 19:27 colhido A4-FILA-DO-OPUS leitura_af1/r.rc (19:24 rc=0): nao abre. Medido em prod 19:26: os estados abertos e as palavras de espera sao o mesmo conjunto, e ha 0 ferias em estado aberto; o item do Historico ja foi curado em 17/12. Fica na reserva.
+- 19:27 colhido O38 leitura_vm1/r.rc (19:25 rc=0): o aviso de ponto gravado sai tambem quando a resposta nao cria batida; alcance atual em medicao.
 - 15:13 colhido ABONO-LE-O-CATALOGO verif_a8g_c/r.rc (15:11 rc=0): bloqueia 1, o mesmo da parte b (a semente cria atraso e saida antecipada numa combinacao que a admissao nova recusa). Triagem procedente
 - 15:13 ABONO-LE-O-CATALOGO a9 num brief so: trava dos donos nas tres portas de ferias e semente compativel. DECIDIDO PELA LEI PRINCIPIO 7b e contrato da a8 secao 1 item 4 ("os consumidores herdados conservam o modo atual de leitura"): palavra do dia e lista de faltas que leem o efeito vigente em dia ja lavrado vao a fila, porque a main ja faz igual e a troca mexe no 8792 do TXT | contestavel. PUXADA ABONO-LE-O-CATALOGO -> vaga 1, parte assim que a medicao de tempo da volta_j3b acabar, para nao disputar CPU com ela
 - 15:11 colhido APP-MENSAGENS-MSG-0 construtor_d2/r.rc (15:10 rc=0): 4 arquivos, diff lido e conforme o brief; testes ainda nao rodados. Cadeia recorte_d2 (controle, RED e 8 mutantes), volta_d2 e verif_d2 parte depois da volta_j3b. Saldo registrado pela D6: envelope novo de justificativa cuja origem historica ja encerrou segue vivo
@@ -14815,6 +14820,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 19:31:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4fbb6c405e (3149 car., na trilha privada)
 
 **19/12 18:52:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4e7224d6b8 (1457 car., na trilha privada)
 
