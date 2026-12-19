@@ -1,7 +1,191 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 03:26** · publicado em **19/12/2026 03:26** (UTC-3)
+> Ultima resposta processada: **19/12/2026 03:29** · publicado em **19/12/2026 03:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 03:29 · sessao 579714009f0c · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar REDs ORM, mutantes M1–M5 e suíte | onde: app/ponto/turnos.py:1547
+
+## 1. Construção entregue
+
+- Retirada a segunda passada e restaurada a cópia rasa das batidas por segmento. `app/ponto/turnos.py:1999-2012`
+- O fecho com aviso exige que os dias do aberto, da órfã e do fecho pertençam ao mesmo segmento. A separação conserva o carimbo C9 existente. `app/ponto/turnos.py:1543-1558`
+- `_pks_do_turno` permanece disponível para seus demais consumidores. `app/ponto/turnos.py:2210,2224,2246,3312`
+- Implementados R1–R6, o adversarial de R4 e os controles da n1m. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:301-457`
+
+## 2. RED-CERTO
+
+Conferi BASE e saída executando as funções puras extraídas do código, com os vínculos, marcos e batidas dos casos fornecidos em memória. A reprodução pela porta ORM, a suíte e a morte efetiva dos mutantes estão **[nao verificado]**. [nao verificado]
+
+Os testes escritos consultam `turnos_do_colab`, comparam a fotografia diária com o recorte da consulta ampla e conferem a multiplicidade das PKs por `assertCountEqual`. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:301-309`
+
+| Caso | BASE — resultado observado no corpo puro | Saída — resultado observado no corpo puro |
+|---|---|---|
+| R1 | Fecho de 1.530 e 1.560 min. Vermelho pela mudança de contrato. `BASE:2005-2024` | Aberto e órfã, C9 separado, cada PK uma vez. `turnos.py:1547-1558` |
+| R2 | PK da saída duplicada. `BASE:2017-2024` | Aberto e órfã, cada PK uma vez. `turnos.py:2008-2012` |
+| R3 | Fecho indevido E–S1 de 1.530 min. `BASE:2014-2023` | E aberta e S2 órfã. S1 permanece saldo. `turnos.py:459-477,2008-2012` |
+| R4 | Fecho de 780 min entre segmentos. `BASE:1539-1547` | Aberto e órfã, C9 separado de 780/732 min. `turnos.py:1547-1558` |
+| R4 adversarial | PK da entrada duplicada. `BASE:1539-1547,2024` | Aberto em D, órfã em D+1, C9 separado de 1.320/732 min. `turnos.py:1547-1558` |
+| R5 | Fecho autorizado de 780 min. Controle positivo. `BASE:1539-1547` | Mesmo fecho, C9 `fechado_com_aviso`. `turnos.py:1550-1554` |
+| R6 | Fecho de 1.380 min com S1, nos dois subcasos. `BASE:2003-2024` | Mesmo fecho com S1. Perda herdada de S2 permanece saldo. `turnos.py:459-477,2008-2012` |
+
+### Controles da n1m
+
+- L3b conserva 1.560 contra 1.561 minutos dentro do segmento A. O teto de 27 h também passou para esse segmento. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:394-414`
+- Fecho anterior de 492 minutos preservado. As pontas seguintes permanecem separadas. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:416-425`
+- Preservados D2 e o controle do par degenerado. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:427-457`
+- Os controles de teto, col879 e dinheiro em `test_teto_vira_aviso.py` continuam com as asserções originais. `app/ponto/tests/test_teto_vira_aviso.py:105-129,643-707,762-788`
+
+## 3. Mutantes
+
+Cada diff deve ser aplicado independentemente sobre a saída. Os cinco passaram em `git apply --check`. A morte pela execução ORM fica **[nao verificado]**. [nao verificado]
+
+### M1 — Retirar a guarda
+
+Teste que deve matar: R1, `test_MORDE_virada_de_vinculo_com_saida_em_d_mais_2`. A saída desaparece no recorte de B. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:303,332-345`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1543,10 +1543,7 @@
+             if (aberto.aberto and aberto.entrada is not None and aberto.saida is None
+                     and _identidade_batida(aberto.entrada) == chave_e
+                     and orfa.entrada is None and orfa.saida is not None
+-                    and _identidade_batida(orfa.saida) == chave_s
+-                    and (segmento is None or all(
+-                        segmento[0] <= d <= segmento[1]
+-                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
++                    and _identidade_batida(orfa.saida) == chave_s):
+                 turnos[i] = aberto._replace(data_turno=dia, saida=orfa.saida, aberto=False,
+                                            batidas=aberto.batidas + orfa.batidas,
+                                            cross_meianoite=data_local(orfa.saida.timestamp) != dia)
+```
+
+### M2 — Conferir somente o dia do fecho
+
+Testes que devem matar: R4 e seu adversarial. O primeiro expõe a duplicação da saída e o segundo expõe a duplicação da entrada. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:366-382`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1544,9 +1544,7 @@
+                     and _identidade_batida(aberto.entrada) == chave_e
+                     and orfa.entrada is None and orfa.saida is not None
+-                    and _identidade_batida(orfa.saida) == chave_s
+-                    and (segmento is None or all(
+-                        segmento[0] <= d <= segmento[1]
+-                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
++                    and _identidade_batida(orfa.saida) == chave_s
++                    and (segmento is None or segmento[0] <= dia <= segmento[1])):
+                 turnos[i] = aberto._replace(data_turno=dia, saida=orfa.saida, aberto=False,
+                                            batidas=aberto.batidas + orfa.batidas,
+                                            cross_meianoite=data_local(orfa.saida.timestamp) != dia)
+```
+
+### M3 — Desligar a materialização no histórico
+
+Teste que deve matar: R5, `test_controle_fecho_com_aviso_dentro_do_mesmo_segmento`. O fecho autorizado passa a duas peças separadas. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:384-392`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1544,9 +1544,7 @@
+                     and _identidade_batida(aberto.entrada) == chave_e
+                     and orfa.entrada is None and orfa.saida is not None
+-                    and _identidade_batida(orfa.saida) == chave_s
+-                    and (segmento is None or all(
+-                        segmento[0] <= d <= segmento[1]
+-                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
++                    and _identidade_batida(orfa.saida) == chave_s
++                    and segmento is None):
+                 turnos[i] = aberto._replace(data_turno=dia, saida=orfa.saida, aberto=False,
+                                            batidas=aberto.batidas + orfa.batidas,
+                                            cross_meianoite=data_local(orfa.saida.timestamp) != dia)
+```
+
+### M4 — Retirar a alimentação do segmento
+
+Teste que deve matar: R1, pela perda da saída. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:303,332-345`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -2007,7 +2007,7 @@
+         # meia-correcao, e o colab com troca de escala no mes e' justamente quem mais tem dia torto.
+         out.extend(t for t in parear_turnos(seg_bs, papel_por_minuto=_papel, marcos_intervalo=mi,
+                                             marcos_borda=mb, marcos_por_dia=_mpd_seg,
+-                                            ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
++                                            ultima_batida=ultima_bat)
+                    if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
+     out.sort(key=lambda t: t.data_turno)
+     return out
+```
+
+### M5 — Reintroduzir a segunda passada da BASE
+
+Mantém a alimentação da guarda na primeira passada e restaura a segunda carga original, com julgamento ampliado e substituição pela mesma PK de entrada. R2 deve morrer pela duplicação de S e R3 pelo fechamento indevido com S1. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:347-364`
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1996,7 +1996,7 @@
+         # batida (aviso em turnos.py ~898-900), e a mesma instancia aparecia em mais de um segmento --
+         # o carimbo de um vazava para o julgamento do outro. Copia rasa: mesmo pk, mesmos campos,
+         # carimbo por segmento.
+-        seg_bs = [_copy.copy(b) for b in bs if b_lo_dt <= b.timestamp < b_hi_dt]
++        seg_bs = [b for b in bs if b_lo_dt <= b.timestamp < b_hi_dt]
+         mi, mb = _marcos_de(esc)
+         _te_s = getattr(esc, 'tipo_escala', None)
+         _mpd_seg = None
+@@ -2005,10 +2005,30 @@
+             _mpd_seg = mpd_do_periodo()
+         # o segmento recebe a mesma alimentacao do caminho de antes: papel meio-alimentado seria
+         # meia-correcao, e o colab com troca de escala no mes e' justamente quem mais tem dia torto.
+-        out.extend(t for t in parear_turnos(seg_bs, papel_por_minuto=_papel, marcos_intervalo=mi,
+-                                            marcos_borda=mb, marcos_por_dia=_mpd_seg,
+-                                            ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
+-                   if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
++        insumos = dict(papel_por_minuto=_papel, marcos_intervalo=mi, marcos_borda=mb,
++                       marcos_por_dia=_mpd_seg, ultima_batida=ultima_bat)
++        seg_turnos = [t for t in parear_turnos([_copy.copy(b) for b in seg_bs], segmento=(seg_ini, seg_fim), **insumos)
++                      if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
++        abertos = [i for i, t in enumerate(seg_turnos)
++                   if t.aberto and t.entrada is not None and t.entrada.pk is not None]
++        if abertos:
++            # Busca a saída faltante até o envelope contado da meia-noite seguinte ao segmento.
++            # O novo julgamento usa cópias próprias: os turnos já fechados mantêm seus carimbos.
++            b_hi_fecho = timezone.make_aware(datetime.datetime.combine(
++                seg_fim + datetime.timedelta(days=1), datetime.time.min)) + datetime.timedelta(
++                    seconds=ENVELOPE_FECHO_SEGUNDOS)
++            extras = [b for b in bs if b_hi_dt <= b.timestamp <= b_hi_fecho]
++            if extras:
++                novos = [t for t in parear_turnos([_copy.copy(b) for b in seg_bs + extras], **insumos)
++                         if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
++                for i in abertos:
++                    fechado = next((t for t in novos if not t.aberto and t.entrada is not None
++                                    and t.saida is not None and t.entrada.pk == seg_turnos[i].entrada.pk), None)
++                    if fechado is not None and not any(
++                            _pks_do_turno(fechado) & _pks_do_turno(t)
++                            for j, t in enumerate(seg_turnos) if j != i):
++                        seg_turnos[i] = fechado
++        out.extend(seg_turnos)
+     out.sort(key=lambda t: t.data_turno)
+     return out
+ 
+```
+
+## 4. Fechamento da construção
+
+A conferência sintática por AST e `git diff --check` passaram nos arquivos editados. O histórico contém uma única chamada ao pareador por segmento. `app/ponto/turnos.py:2008`
+
+Os comentários da materialização e dos controles foram atualizados. A ocorrência externa localizada sobre segunda passada trata do reaproveitamento de instâncias pelo motor, assunto distinto desta retirada. `app/ponto/turnos.py:1472,1530`, `app/docs/TICKETS.md:311`
+
+Django, suíte, medida financeira das competências 10–12 e certificação final: **[nao verificado]**. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/turnos.py:1543-1558, testemunha=data_turno e limites do segmento, RED=R1-R5 pela porta turnos_do_colab, quem-mais-le=pares_separados_pelo_teto e julgamento histórico, juizes novos=0, padrao=juiz unico
+
+Perguntas de lei: 0.
 
 ## 19/12 03:26 · sessao 7ce1ace56201 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -2015,33 +2199,4 @@ Command genérico de lançamento de abono, escrita operacional externa à cópia
 
 O critério abaixo de dez colaboradores e sem dinheiro errado exportado está em `CLAUDE.md:233-238`. A classificação mão única está em `:159-174`. Template base, service worker ou `static/js/` exigem smoke de clique nas duas cascas pela L-072, `app/docs/LEIS.md:101`. Nenhum desses arquivos é necessário pelo desenho com os retornos já existentes.
 
-## 19/12 02:48 · sessao 1f68ab01300f · - · - · origem=Ronald (tmux)
-
-Portas 83–102: **20 VÁLIDOS, 0 SUPERADOS, 0 PORTAS COBERTAS**, sendo 19 novas conclusões e uma já confirmada pelo laudo. `app/core/juizes.py:1156–1175`.
-
-| Atual | Sítio lido | Prova |
-|---:|---|---|
-| 83 | `app/colaboradores/views.py:3115` | Cria regularização, linha 3150. |
-| 84 | `app/colaboradores/views.py:1566` | Executa desligamento, linha 1573. |
-| 85 | `app/colaboradores/views.py:1545` | Executa reativação, linha 1556. |
-| 86 | `app/core/views.py:272` | Troca senha, linha 292. |
-| 87 | `app/colaboradores/views.py:1747` | Salva conta, linha 1774. |
-| 88 | `app/colaboradores/views.py:1702` | Define senha temporária, linha 1722. |
-| 89 | `app/colaboradores/views.py:1660` | Dispara onboarding, linha 1669. |
-| 90 | `app/colaboradores/views.py:2268` | Cria linha de transporte, linha 2281. |
-| 91 | `app/colaboradores/views.py:1603` | Altera perfil, linha 1613. |
-| 92 | `app/colaboradores/views.py:1637` | Reseta onboarding, linha 1649. |
-| 93 | `app/colaboradores/views.py:1729` | Alterna acesso, linha 1737. |
-| 94 | `app/colaboradores/views.py:1490` | Salva posto, linha 1516. |
-| 95 | `app/colaboradores/views.py:2021` | Cancela benefício, linha 2028. |
-| 96 | `app/colaboradores/views.py:1964` | Cria benefícios em lote, linha 1993. |
-| 97 | `app/colaboradores/views.py:1913` | Cria benefício, linha 1940. |
-| 98 | `app/colaboradores/views.py:2205` | Conclui solicitação, linha 2246. |
-| 99 | `app/colaboradores/views.py:2119` | Registra solicitação, linha 2148. |
-| 100 | `app/colaboradores/views.py:2309` | Salva configuração VA, linha 2325. |
-| 101 | `app/colaboradores/views.py:1680` | Grava onboarding em massa, linha 1691. |
-| 102 | `app/colaboradores/views.py:540` | Atualiza e cadastra empresa, linhas 576 e 587. Já confirmado pelo laudo. |
-
-Todas mantêm rotas de escrita (`app/colaboradores/urls.py:28–29,51–80,87`; `app/core/urls.py:25`). Chamadores de tela de 95 e 101 [nao verificado]. Smoke específico e execução atual [nao verificado], após busca dos testes segundo `app/core/portas_da_tela.py:101–106`. O reconhecimento de prefixos pelo censo (`app/core/portas_da_tela.py:151`) pode atribuir cobertura sem clique específico.
-
-_4771 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4772 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
