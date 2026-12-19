@@ -1893,6 +1893,10 @@ DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_gv1 (gaveta), construtor_rj1 
 - 19:40 superado COMPETENCIA-PAGA-UM-JUIZ volta_s2/r.rc (19:23 rc=1), superado COMPETENCIA-PAGA-UM-JUIZ volta_k2/r.rc (19:23 rc=1) e superado COMPETENCIA-PAGA-UM-JUIZ verif_k2/r.rc (19:23 rc=3): 13 erros no montador do teste, um nome fora da lista; s3 01afb66a3 e k3 78fb94fce corrigem, volta_k3 e verif_s3 no ar
 - 19:40 superado VINCULO-DE-HOJE-FORA-DO-CENSO volta_rf1/r.rc (19:23 rc=1): 1 teste montava a fixture por create e o evento a encerrava; rf2 no ar com recorte, volta e verificador; o job que sobrou da rf1 na pista3 foi cancelado
 - 19:40 O38 medida (logs/O38/medida_1/saida.txt, 30 dias): 64 respostas de escolha, de 13 pessoas, sem batida criada recebem o aviso de ponto gravado; cura em validacao.py:912, mesmo arquivo da P14
+- 19:45 colhido DIA-DA-BATIDA-JUIZ-UNICO leitura_fatias_1/r.rc (19:42 rc=0): dossies das 6 fatias restantes do censo_16 prontos, 0 pergunta de lei, 9 sitios; ordem: pouso da dna1, JANELAS, DISPUTA-EMISSAO, ESCALA, entrada unica, e o resto no item 9 do laudo. Laudo: logs/DIA-DA-BATIDA-JUIZ-UNICO/leitura_fatias_1/r.md
+- 19:45 DESPACHO PIRAMIDE-P1-OPCAO-B-1912-1945: conferencia do corte -> Codex verificador (no ar 19:45); verde registra a P1 e abre a P2
+- 19:45 DESPACHO LEITURA-LONGA-V2-1912-1945: conferencia do aval -> Codex verificador (no ar 19:45); as leituras dele ja estao entregues
+- 19:46 PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> vaga 2: construtor_jan1 da fatia JANELAS sobre a dna1; a porta recusou 19:46 porque o aval mais recente que cita a obra ainda nao tinha conferencia verde; armado para abrir so com o verde do LEITURA-LONGA-V2-1912-1945
 - 15:13 colhido ABONO-LE-O-CATALOGO verif_a8g_c/r.rc (15:11 rc=0): bloqueia 1, o mesmo da parte b (a semente cria atraso e saida antecipada numa combinacao que a admissao nova recusa). Triagem procedente
 - 15:13 ABONO-LE-O-CATALOGO a9 num brief so: trava dos donos nas tres portas de ferias e semente compativel. DECIDIDO PELA LEI PRINCIPIO 7b e contrato da a8 secao 1 item 4 ("os consumidores herdados conservam o modo atual de leitura"): palavra do dia e lista de faltas que leem o efeito vigente em dia ja lavrado vao a fila, porque a main ja faz igual e a troca mexe no 8792 do TXT | contestavel. PUXADA ABONO-LE-O-CATALOGO -> vaga 1, parte assim que a medicao de tempo da volta_j3b acabar, para nao disputar CPU com ela
 - 15:11 colhido APP-MENSAGENS-MSG-0 construtor_d2/r.rc (15:10 rc=0): 4 arquivos, diff lido e conforme o brief; testes ainda nao rodados. Cadeia recorte_d2 (controle, RED e 8 mutantes), volta_d2 e verif_d2 parte depois da volta_j3b. Saldo registrado pela D6: envelope novo de justificativa cuja origem historica ja encerrou segue vivo
@@ -14835,6 +14839,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 19:46:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:478b40d6d1 (50 car., na trilha privada)
 
 **19/12 19:37:33 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:546bd2a6d1 (8218 car., na trilha privada)
 
