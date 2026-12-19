@@ -1,7 +1,242 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 10:25** · publicado em **19/12/2026 10:26** (UTC-3)
+> Ultima resposta processada: **19/12/2026 10:27** · publicado em **19/12/2026 10:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 10:27 · sessao dd710313c5ab · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | perguntas de lei: 0 | proximo: fechar brief dos sitios 7, 15 e 16 para construcao apos o comboio | onde: app/ponto/janelas.py:87-104, app/ponto/services/fechamento.py:2254-2268
+
+## 1. Resultado do desenho
+
+Os três sítios comportam reclassificação de **J para P**, condicionada à eliminação da possibilidade de usar a data civil como resposta substituta do dia da jornada. A conversão civil permanece necessária para perguntas específicas de guarda, revisão e normalização de datas administrativas. (`app/ponto/tests/test_contract_no_batida_date.py:258,344-345`, `app/ponto/services/fechamento.py:2355-2368`)
+
+| Pergunta | Resposta que deve prevalecer |
+|---|---|
+| A qual dia pertence a batida? | T1, por `dia_do_turno_da_batida`. (`app/ponto/turnos.py:3070-3096`) |
+| Posso escrever o ajuste? | F6, considerando a competência do turno e a do instante físico. (`app/ponto/janelas.py:87-104`) |
+| Quais competências um evento ordinário de batida afetou? | Dias julgados pelo evento, incluindo mudanças de outros turnos. (`app/ponto/turnos.py:3246-3292`) |
+| Quais competências a revisão C13 deve proteger? | União dos dias julgados e do dia físico, submetida à guarda existente. (`app/ponto/services/fechamento.py:2355-2368`) |
+| Quais competências uma ausência toca? | Intervalo administrativo declarado, pela autoridade das janelas. (`app/ponto/services/dia_pago.py:748-764`) |
+
+A marca sem reclamante pode receber o dia civil **por decisão expressa do próprio T1**. Ausência de resposta do juiz continua sendo desconhecimento. (`app/ponto/turnos.py:3027-3034,3070-3096,3105-3114`)
+
+O desenho independe de alterações em `ResultadoMes.dia_da_jornada`, pois estas três portas trabalham com fatos de escrita ou eventos anteriores à apuração mensal. (`app/ponto/registro_batida.py:202-230,267-277`, `app/ponto/services/fechamento.py:2219-2226`)
+
+## 2. Sítio 7 — `app/ponto/janelas.py:96`
+
+### 2.1. Pergunta e autoridade atual
+
+`competencia_fechada` responde se uma escrita administrativa pode ocorrer. Consulta o `FechamentoMensal` do colaborador, pelo corte da empresa, e recusa os estados aprovado e exportado. Quando recebe `data_turno`, consulta também a competência daquele dia. (`app/ponto/janelas.py:87-104`)
+
+A parte civil é legítima porque protege a competência em que a marca existe fisicamente. A brecha está em permitir que `data_turno=None` reduza a guarda de uma batida administrativa à competência civil. (`app/ponto/janelas.py:96-99`)
+
+F6, K4 e K6 conservam suas respectivas perguntas. O registro dos juízes já distingue a permissão de escrever um ajuste da permissão de recalcular ou exportar. (`app/core/juizes.py:76-86`, `app/chamados/services/materializacao.py:913-931`)
+
+### 2.2. Chamadores
+
+**Quatro chamadores produtivos diretos encontrados.**
+
+| Chamador | O que possui |
+|---|---|
+| `app/ponto/registro_batida.py:208` | Colaborador, instante, tipo, dia do turno opcional. |
+| `app/ponto/services/flip_batida.py:38-45` | Colaborador, PK da batida sob trava e dia respondido pelo T1. |
+| `app/chamados/services/materializacao.py:925-931` | Colaborador, pergunta, instante e dia declarado da pergunta. |
+| `app/escala/management/commands/lavrar_foto_folgas.py:90-98` | Colaborador e datas administrativas das pontas do mês. |
+
+A testemunha de materialização chega ainda por `materializacao.py:1017,1041,1679`. A chamada de `:2125` usa somente a guarda de entrega. (`app/chamados/services/materializacao.py:913-931,1017,1041,1679,2125`)
+
+**Portas administrativas que chegam ao escritor sem transportar necessariamente um dia julgado.**
+
+| Porta | Insumos disponíveis |
+|---|---|
+| Aprovação de exceção | Colaborador, instante, tipo e sequência. A sequência responde outra pergunta e devolve inteiro. (`app/chamados/services/acoes_chamado.py:35-51`, `app/ponto/turnos.py:2454-2465`) |
+| Primeira entrada por disputa | Pergunta, colaborador, instante declarado e âncora do plantio. (`app/chamados/services/materializacao.py:623-674,1794-1821`) |
+| Aprovação de justificativa | Justificativa, `j.data_turno`, colaborador e saída informada. (`app/ponto/services/justificativa.py:206-223`) |
+| Materialização posterior de saída | Os mesmos insumos e a batida de entrada vinculada. (`app/ponto/services/justificativa.py:538-554`) |
+| Aprovação em lote | Justificativa, data do turno e timestamp informado. (`app/ponto/views.py:1883-1903`) |
+| Veredito da célula | Colaborador, data da célula, novas marcas. Fornece `data_turno` condicionalmente. (`app/ponto/services/veredito_celula.py:480-497`) |
+
+A materialização de resposta de hora já transporta `_dia_de_turno_da_pergunta(p)`. Esse leitor devolve o dia do turno declarado na pergunta e devolve `None` para conversa. (`app/chamados/services/materializacao.py:1683-1693`, `app/chamados/juizes.py:346-350`)
+
+As portas de chão e as que chegam com `autoridade_humana=False` sem `fato_de_chao=False` seguem o contrato vigente de `registrar_batida`. Estão nesse caminho regularização externa, API e triagem. Alterar a política dessas portas ampliaria esta fatia. (`app/ponto/registro_batida.py:202-210`, `app/chamados/services/regularizacao_ext.py:61-72`, `app/api/views.py:660-662`, `app/api/views_core.py:648-650`, `app/ponto/services/triagem_batida.py:715-717`)
+
+### 2.3. Desenho para o brief
+
+Assinatura proposta de F6, com dois modos explícitos.
+
+`competencia_fechada(colaborador, timestamp=None, *, data_turno=None, dia_administrativo=None)`
+
+- **Marca:** instante físico e dia julgado são necessários. F6 conserva a projeção civil de `timestamp` e verifica a união das competências.
+- **Fato administrativo:** recebe diretamente `dia_administrativo`.
+- **Marca sem dia julgado:** impedimento explícito por ausência de resposta. Nenhuma autorização de escrita decorre do calendário.
+
+Fundamento dos três contratos em `app/ponto/janelas.py:87-104`, `app/ponto/tests/test_dia_batida_leitores_c4.py:19-39` e `app/escala/management/commands/lavrar_foto_folgas.py:85-98`.
+
+**Quem fornece o dia.**
+
+- `registrar_batida` aproveita o dia autoritativo disponível. Para ajuste que chega sem ele, consulta T1 por `tentativa=(timestamp, tipo)`, uma vez, depois do dedup e antes da F6. O T1 aceita tentativa sem PK. (`app/ponto/registro_batida.py:185-210`, `app/ponto/turnos.py:3070-3096`)
+- Flip conserva o dia que já consultou sob trava. (`app/ponto/services/flip_batida.py:20-45`)
+- Materialização conserva a leitura do dia da pergunta. Quando a origem é célula, existe `dia_do_turno_da_celula`. Declaração de formulário permanece âncora a validar pelo plantio. (`app/chamados/juizes.py:346-350`, `app/ponto/turnos.py:3099-3103`, `app/chamados/services/materializacao.py:623-674`)
+- Folgas entregam as datas administrativas que já possuem. (`app/escala/management/commands/lavrar_foto_folgas.py:90-98`)
+
+A testemunha e o escritor devem usar a mesma resposta para o mesmo slot. A testemunha mantém a precedência K6/F6, sem carregar novamente o histórico do turno. (`app/chamados/services/materializacao.py:913-931,1677-1693`)
+
+**Achado adicional de encanamento.** A aprovação de exceção usa `_batida` no tratamento de conflito sem verificar previamente se a porta devolveu `None`. O brief deve incluir o tratamento da recusa antes de anotar, anexar foto ou aprovar a ocorrência. (`app/chamados/services/acoes_chamado.py:44-68`)
+
+**L-111.** Morre `_meio_dia`, que tem como finalidade fabricar um timestamp para a consulta administrativa. Morre também o ramo da F6 que aceita uma marca sem dia julgado mediante a competência civil. A função F6 permanece viva. (`app/escala/management/commands/lavrar_foto_folgas.py:85-98`, `app/ponto/janelas.py:98`, `app/docs/LEIS.md:139`)
+
+### 2.4. Testes existentes [nao verificado]
+
+| Teste | Tratamento | [nao verificado]
+|---|---|
+| `app/ponto/tests/test_dia_batida_leitores_c4.py:19-39` | **Preservar integralmente a guarda dupla.** |
+| `app/ponto/tests/test_ajuste_retroativo_folha_fechada.py:28-70` | Manter aprovado recusa, aberto aceita, ausência de mensal aceita e chão entra. Usar julgamento da tentativa ou fornecer sentença autoritativa na fixture. |
+| `app/ponto/tests/test_f4e_ordem_batida.py:241-242` | Migrar as consultas diretas sem dia para o contrato administrativo explícito. |
+| `app/ponto/tests/test_dia_batida_c1.py:41-54` | Fornecer o dia à fixture de escrita. Preservar a prova de que ausência de oposta dispensa a consulta de geometria da colisão. |
+| `app/ponto/tests/test_registrar_batida.py:32-78` | Preservar dedup, colisão e autoridade humana. Adaptar a entrada da guarda. |
+| `app/chamados/tests/test_bug_par_projetado.py:684-727,817-822,987-998` | Adaptar as chamadas diretas e dublês de F6. Preservar igualdade entre recusa da porta e testemunha, seletividade por slot e atomicidade do par. |
+| `app/chamados/tests/test_dia_batida_c1.py:407-424` | Preservar a testemunha lendo o dia forte. |
+| `app/ponto/tests/test_dia_batida_leitores_c10.py:17-47` | Preservar o flip usando o julgamento real. |
+| `app/ponto/tests/test_flip_auto.py:29-58` | Preservar a recusa e a trilha do flip. |
+| `app/escala/tests/test_foto_folga_continua.py:199-206` | Preservar a guarda da foto administrativa. |
+| `app/chamados/tests/test_bug_par_sem_banco.py:152-178` | Preservar a precedência de K6. |
+
+### 2.5. REDs e mutantes
+
+Casos sintéticos propostos, com corte 21 e cadastro de plantão 20/11 19h–21/11 07h. E20/11 19h e tentativa S21/11 02h. O dia do turno é 20/11 e a marca física é de 21/11. Fundamento em `app/docs/LEIS.md:119`, `app/ponto/turnos.py:3070-3096` e no caso selado em `app/ponto/tests/test_dia_batida_leitores_c4.py:19-39`.
+
+| Situação | Resposta | Mutante |
+|---|---|---|
+| Novembro fechado, dezembro aberto | Recusa | Guarda somente civil |
+| Novembro aberto, dezembro fechado | Recusa | Guarda somente turno |
+| Ambas abertas | F6 permite | Recusar toda virada |
+| T1 indisponível ou devolve `None` | Não sei, ajuste recusado | Autorizar pelo civil |
+| Marca duplicada já existente | Dedup vigente, sem nova escrita | Subordinar dedup à nova guarda |
+| Batida de chão | Registrar o fato | Aplicar F6 ao chão |
+| Folga administrativa abrangendo o corte | Consultar as duas competências das datas declaradas | Exigir turno para fato administrativo |
+
+Os controles de dedup, chão e guarda administrativa estão em `app/ponto/registro_batida.py:185-210`, `app/escala/management/commands/lavrar_foto_folgas.py:90-98`. Execução dos novos REDs e mutantes [nao verificado].
+
+### 2.6. Dinheiro
+
+Uma autorização indevida pode criar ou inverter marca, modificar períodos e provocar nova lavra mensal. Uma recusa indevida pode manter o gravado desatualizado. (`app/ponto/registro_batida.py:202-230,267-277`, `app/ponto/services/flip_batida.py:51-60`)
+
+Na sombra, medir por colaborador e PK ou tentativa os conjuntos de competências consultadas, aceitações e recusas antes/depois, seguindo o ato até `FechamentoMensal` e `DiaPago`. O impacto real na frota está [nao verificado].
+
+## 3. Sítio 15 — ramo aware
+
+### 3.1. Pergunta atual
+
+`_so_a_data` recebe um fato possivelmente representado por datetime e o normaliza para data civil localizada. O ramo aware mantém a localização do projeto. (`app/ponto/services/fechamento.py:1947-1959`)
+
+A distinção decisiva está no uso da resposta.
+
+- Evento ordinário de batida já entrega `dias_da_jornada`. O timestamp recebido em `quando` fica fora da seleção quando o conjunto foi fornecido, inclusive quando vazio. (`app/ponto/services/fechamento.py:2254-2265`)
+- Revisão C13 acrescenta deliberadamente a data física aos dias do turno. (`app/ponto/services/fechamento.py:2355-2368`)
+- Invalidação administrativa trabalha sobre a data ou intervalo do fato. (`app/ponto/services/fechamento.py:1962-1993,2070-2082`)
+
+### 3.2. Censo direto de `_so_a_data`
+
+Este censo também vale para o sítio 16, pois ambos os ramos pertencem à mesma função.
+
+| Chamador | Insumos e pergunta |
+|---|---|
+| `app/ponto/services/fechamento.py:1984-1985` | Colaborador, início e fim do fato. Quais competências o intervalo toca? |
+| `app/ponto/services/fechamento.py:2260` | Colaborador ou PK, dias julgados ou data do outro fato. Qual competência recalcular? |
+| `app/ponto/services/fechamento.py:2364` | Colaborador, instante físico, dias julgados e empresas da revisão. Quais competências distintas relavrar? |
+| `app/ponto/registro_batida.py:48` | Colaborador/ID, instante e dia da célula. Qual a distância física para coalescer os efeitos? |
+| `app/ponto/services/par_relampago_na_lista.py:106` | Colaborador, batida e dia julgado. Os vínculos dos dois dias concordam? |
+| `app/ponto/services/par_relampago_na_lista.py:337` | Batida, colaborador, dia julgado e julgamento do evento. Qual a janela física protegida da recomposição? |
+| `app/ponto/services/par_relampago_na_lista.py:505` | Batida, empresa do fato, dia do turno e dias afetados. Quais competências entram na reabertura? |
+
+São oito chamadas estáticas, contando separadamente os dois endpoints do intervalo. Chamadas dinâmicas [nao verificado].
+
+### 3.3. Chamadores das portas de competência
+
+| Família | Chamador e fato que possui |
+|---|---|
+| Salvamento de batida | `app/ponto/registro_batida.py:267-277` — PK, colaborador, dias do salvamento, dias lavrados e eventual dia declarado. |
+| Anotação/retratação | `app/ponto/registro_batida.py:387-402` — batida e julgamento do salvamento. |
+| Exclusão | `app/ponto/registro_batida.py:435-447` — PK e união de dias julgados antes/depois da exclusão. |
+| Restauração C13 | `app/ponto/registro_batida.py:404-420` — batida, colaborador, empresas e dias do fato/salvamento. |
+| Ausência | `app/ponto/services/ausencia.py:226-242` — colaborador e intervalos administrativos. |
+| Justificativa | `app/ponto/services/justificativa.py:242,573`, `app/ponto/views.py:1883` — colaborador e `j.data_turno`. |
+| HE | `app/ponto/portas/he.py:161,250,549` — colaborador e data da decisão. |
+| Célula | `app/ponto/portas/celula.py:129-132,1406-1411,1532,1577` — colaborador/PK e datas das células. |
+| Folga | `app/escala/folgas.py:745,831`, `app/chamados/services/validacao.py:636` — colaborador e data declarada. |
+| Validação de pergunta | `app/chamados/services/validacao.py:820` — colaborador e `perg.data_evento`. |
+| Reconciliação | `app/chamados/reconciliador.py:1650` — colaborador e `evento.data`. |
+| Lavra de efeito mensal | `app/chamados/services/foto_e4b.py:78`, `app/ponto/services/fechamento.py:2302-2309` — efeito com colaborador e dia. |
+
+Consumidores de comando/script que chegam pela mesma porta:
+
+- `app/chamados/management/commands/backfill_decisoes_pergunta.py:80,150`
+- `app/chamados/management/commands/medir_passivo_slot_celula.py:154`
+- `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:342`
+- `app/ponto/management/commands/marcar_abandono_provisorio.py:98`
+- `app/ponto/management/commands/aplicar_col900.py:63`
+- `app/scripts/medir_custo_frota_razao.py:46`
+
+Todos esses últimos trabalham com datas declaradas ou já selecionadas nos respectivos fatos. Os dois chamadores produtivos encontrados que transportam diretamente timestamps de batida para `recalcular_por_evento` já transportam o conjunto dos dias julgados. (`app/ponto/registro_batida.py:276,446`)
+
+### 3.4. Desenho para o brief
+
+Assinaturas propostas.
+
+| Porta | Contrato |
+|---|---|
+| `_data_civil(quando: date \| datetime) -> date` | Nome explícito para a normalização de `_so_a_data`, preservando os ramos civis. |
+| `competencias_do_fato(colaborador, de: date, ate: date \| None = None)` | Receber datas do fato e delegar o percurso de janelas existente. |
+| `competencia_do_fato(colaborador, dia: date)` | Fato individual com data explícita. |
+| `invalidar_fechamento(colaborador, dia: date, *, motivo, ate=None, ...)` | Datas administrativas ou julgadas anteriormente. |
+| `recalcular_por_evento(colaborador, dia_do_fato=None, *, dias_da_jornada=None, ...)` | Entrada administrativa por data ou evento de batida por conjunto de dias julgados. |
+| `recalcular_na_revisao(colaborador, dia_civil: date, *, empresas_da_revisao, dias_do_fato)` | Dia físico e dias julgados transportados separadamente. |
+
+Base dessas assinaturas em `app/ponto/services/fechamento.py:1947-1993,2034-2082,2219-2299,2346-2368`.
+
+Decisões:
+
+1. `registro_batida` passa o conjunto que já recebeu do juiz do evento. O leitor mensal usa aquele conjunto. Se vazio, nenhuma lavra é inventada. (`app/ponto/registro_batida.py:267-277,435-447`)
+2. A exclusão continua conservando os dias julgados antes do delete, inclusive quando o julgamento posterior falha. (`app/ponto/tests/test_juiz_unico_eventos.py:429-452`)
+3. C13 conserva o dia físico, o dia julgado e os demais dias afetados. A revisão sem resposta sobre o turno segue a recusa existente. (`app/ponto/services/par_relampago_na_lista.py:324-342`)
+4. Fatos administrativos conservam ordenação dos endpoints, intervalos inclusivos e corte da empresa. (`app/ponto/services/fechamento.py:1984-1989`, `app/ponto/services/dia_pago.py:748-764`)
+5. A normalização civil permanece pura e disponível para coalescência, vínculo e guardas da revisão. (`app/ponto/registro_batida.py:48`, `app/ponto/services/par_relampago_na_lista.py:106,337,505`)
+
+**L-111.** Na assinatura escolhida, apagar o nome `_so_a_data` depois da migração, com lápide e atualização dos dublês. Morre a entrada genérica que aceita timestamp como candidato a dia da jornada na porta mensal. Também perde finalidade o `dia_do_evento` que alterna dia do turno e timestamp antes de entregar os dias julgados. (`app/ponto/services/fechamento.py:1947-1959,2254-2265`, `app/ponto/registro_batida.py:219-230`, `app/docs/LEIS.md:139`)
+
+### 3.5. REDs e mutantes específicos do aware
+
+| Cadastro e batidas/fato | Resposta | Mutante |
+|---|---|---|
+| Corte 21, turno 20/07 19h–21/07 07h, E19h/S02h. Evento julgado somente em 20/07 | Recalcular julho | Acrescentar agosto pela saída civil |
+| Mesmo turno, revisão, ambas livres | Recalcular julho e agosto | Retirar qualquer uma das competências |
+| Mesmo turno, prova unitária da porta de revisão, julho entregue | Recalcular somente agosto | Recalcular entregue |
+| Mesmo turno, restauração C13 com agosto entregue | Impedir restauração pela guarda da janela física | Proteger exclusivamente o turno |
+| Instante UTC 21/07 02h, localizado em 20/07 23h | Competência civil julho | `.date()` diretamente no UTC |
+| Evento sem dias julgados | Nenhuma competência inventada | `dias_da_jornada or (quando,)` |
+
+Gabaritos derivados de `app/ponto/services/fechamento.py:1957-1959,2254-2265,2355-2368`, `app/ponto/tests/test_revisar_par_relampago.py:177-195,820-829` e `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:137-184`. Execução [nao verificado].
+
+### 3.6. Dinheiro
+
+A escolha errada pode deixar uma competência aberta com mensal velho, provocar relavra de outra competência ou invalidar o carimbo de uma projeção que não foi afetada. A revisão possui recálculo dentro do atomic e a invalidação altera o carimbo, com guarda própria. (`app/ponto/services/fechamento.py:2070-2082,2346-2368`)
+
+O valor afetado precisa ser medido no escritor real por competência e colaborador. Impacto de produção [nao verificado].
+
+## 4. Sítio 16 — ramo naive
+
+### 4.1. Pergunta, autoridade e chamadores
+
+O ramo naive devolve a data escrita no próprio valor, pois o datetime não carrega fuso. Ele integra a mesma normalização civil e os mesmos oito sítios de chamada do item 3.2. (`app/ponto/services/fechamento.py:1947-1959`)
+
+Existe prova de que algumas portas administrativas recebem datas declaradas, inclusive justificativas, ausências e células. Ocorrência produtiva de timestamp naive de batida chegando a `_so_a_data` [nao verificado]. (`app/ponto/services/justificativa.py:242,573`, `app/ponto/services/ausencia.py:226-242`, `app/ponto/portas/celula.py:129-132`)
+
+### 4.2. Desenho
+
+Conservar o ramo naive na assinatura civil explícita `_data_civil`. Um datetime naive pode ser interpretado como representação de um fato civil declarado nessa entrada. O contrato de eventos de batida recebe dias julgados e exige datas, as
+
+[truncado em 20000 de 33279 caracteres]
 
 ## 19/12 10:25 · sessao e1994adde775 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1124,299 +1359,4 @@ Os dois ícones Justificar também são cobertos (`app/templates/core/dashboard_
 
 O GET da API oferece turnos abertos dos últimos 30 dias (`app/api/views.py:1946-1965`, `:1979-1982`). O contrato x3 cobre a gravação pelo POST. A disponibilidade das opções no cliente nativo em produção permanece [nao verificado].
 
-## 19/12 09:44 · sessao 148fc6d1dc6a · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: bloqueia 4 | proximo: medir F7c e fechar o recorte f15 | onde: app/ponto/motor_calculo_v2.py:3107
-
-São três regressões financeiras demonstradas e uma entrega faltante do aval MARCA-SEM-TRILHA. F7c é herança, com alcance ainda [nao verificado]. `CLAUDE.md:158-168`, `app/ponto/juiz_batida.py:707-725`.
-
-## 1. Conferência da medida e decisão do LAÇO
-
-A sonda alcançou os 698, 654 e 603 colaboradores das três competências. Não houve falta de apuração nem de contrafactual nos casos selecionados. Isso comprova a cobertura do universo pelos **predicados da sonda**, cuja abrangência tem as limitações abaixo. `x_2_alcance.txt:4-27` (anexo fornecido).
-
-| Caso | Comp. 10 | Comp. 11 | Comp. 12 | Destino pelo LAÇO |
-|---|---:|---:|---:|---|
-| B1 | 0 | 0 | 0 | Lista ao DP, atualmente vazia |
-| B2 | 0 | 0 | 0 | Lista ao DP, atualmente vazia |
-| B3 | 0 | 7 colabs, 9 dias, 15,282 min | 1 colab, 1 dia, 0,135 min | Aviso na liquidação do oráculo |
-
-`x_2_alcance.txt:4-27`, `app/docs/CORTES.md:717`, `app/docs/PROMPTS.md:3766`.
-
-Nenhum candidato medido pertence a competência entregue. Dinheiro efetivamente exportado errado [nao verificado].
-
-**O PRINCIPIO prevalece sobre o LAÇO.** A redução por incidência pequena permite encaminhar heranças ao DP ou a aviso. As regressões criadas pela volta continuam bloqueando o pouso. `CLAUDE.md:158-168,233-238`. [nao verificado]
-
-### B1 — Medida válida para o contraexemplo, com cobertura restrita
-
-A sonda captura a perda quando há parcelas pagas e creditadas, dobra e, simultaneamente, HE100 e déficit positivos nos créditos. Deixa de fora créditos com déficit destinado a outra parcela e o Comercial, que não passa pela mesma reapuração. `app/ponto/motor_calculo_v2.py:2183-2199,3107-3113`.
-
-- **Regressão criada:** HE100 feriado passa de 300 na main para 255 na f14, quando o devido é 345. A contribuição creditada calculada desaparece na publicação. `app/ponto/motor_calculo_v2.py:2045-2055,3107-3124`.
-- **Cura mínima escolhida:** transportar para o portador a contribuição financeira já calculada, incluindo HE e split noturno. O gabarito fica T390, I45, HE100345 e HE100 noturna90. Isso cumpre a recomposição da parte fechada aprovada em x_5. `app/ponto/motor_calculo_v2.py:2183-2199,3107-3124`.
-- A alternativa de redução é conservar integralmente a composição financeira da main pela classe existente, preservando HE300 e I0, encaminhando o devido ao DP. `app/ponto/juiz_batida.py:225-230,1102-1139`.
-
-### B2 — Medida válida da HE recuperável, impacto geral incompleto
-
-O contrafactual altera somente o insumo do limite da HE, para dia com período único fechado, duração determinada, desconto positivo, déficit zero e previsto bruto identificado. Não mede todos os efeitos da alteração do previsto. `app/ponto/motor_calculo_v2.py:2057-2094,3827-3845`.
-
-| Competência | Expostos ao previsto bruto | Dias | Minutos nominais |
-|---|---:|---:|---:|
-| 10 | 141 | 1.670 | 100.200 |
-| 11 | 149 | 1.751 | 105.060 |
-| 12 | 144 | 1.516 | 90.960 |
-
-`x_2_alcance.txt:7,15,23`.
-
-Esses minutos representam a exposição ao previsto bruto. O efeito sobre grade, faltas, abonos, banco e pontualidade permanece [nao verificado].
-
-- **Regressão criada:** HE50 passa de 60 para zero. O produtor conserva previsto540 enquanto a obra reduz trabalhado de 600 para 540. `app/escala/utils.py:2391-2395,2470-2480`, `app/ponto/motor_calculo_v2.py:2153-2176`.
-- A conservação integral devolveria T600/I60/HE60. Porém, para a duração não batida, o aval MARCA e a L-032 exigem o desconto. `app/ponto/juiz_batida.py:758-784`, `app/docs/LEIS.md:82`, x_5.
-- **Cura mínima escolhida:** corrigir a duração na fonte existente do previsto, com seu intervalo descontado correspondente, migrando os leitores da grade e do Comercial. Medir o alcance desse delta antes do pouso. `app/escala/utils.py:1744-1785,2358-2480`, `app/ponto/motor_calculo_v2.py:3827-3845`.
-
-O zero da HE recuperável dispensa uma obra adicional para esse resíduo. A incompatibilidade introduzida pela f14 precisa ser eliminada. `CLAUDE.md:158-168`, `app/docs/CORTES.md:717`.
-
-### B3 — Medida válida do split divergente
-
-Mede a diferença positiva entre motor e oráculo com HE100 feriado igual, pausa batida, déficit dentro da antiga tolerância e régua noturna estrita. Outros splits e déficits maiores estão [nao verificado]. `app/ponto/calculador/regras.py:938-955`.
-
-- **Regressão criada:** main publica 362 minutos noturnos, f14 motor mantém 362, mas o oráculo passa a 360. Essa rubrica chega à versão paralela lavrada. `app/ponto/calculador/alimentacao.py:146-158`, `app/ponto/services/dia_pago.py:353-365`.
-- **Cura mínima escolhida:** a projeção existente de `rubricas_por_dia` consome o split final já calculado pelo escritor da dobra, como faz com a composição aberta. Gabarito I2/T482/HE100480/noturna362. `app/ponto/calculador/alimentacao.py:729-741`, `app/ponto/motor_calculo_v2.py:2039-2055`.
-- Os resíduos históricos seguem como aviso na aposentadoria do oráculo, cujo pouso próprio já foi determinado. `app/docs/PROMPTS.md:3766`.
-
-A comparação direta executada contra a main permanece [nao verificado]. As três regressões acima são demonstradas pela referência reconstruída em x_1 e pelo código da cópia.
-
-## 2. F7c — Herança no ponto único
-
-A reprodução está preservada na f14.
-
-1. Presença 07h–13h corresponde a 360 minutos.
-2. Pausa reconhecida de 60 minutos.
-3. `_valorar_pausa` encontra família 12x36, bruto `<= 360` e desconto positivo, retornando `EFEITO_RESERVADO_FATIA_1`.
-4. `_valoracao_intervalo_main` exige bruto `> 360` para descontar, logo devolve desconto zero.
-5. `_consumir_intervalo` entrega 360 ao escritor de trabalhado.
-
-`app/ponto/juiz_batida.py:285-307,758-784`, `app/ponto/motor_calculo_v2.py:2254-2273,3325-3334`.
-
-**Pela regra, T300 e I0.** O teste F7c registra a mesma herança para 330 minutos de presença e 60 de pausa, com gabarito270. O diff x_4 confirma a origem histórica do portão de 360 minutos. `app/ponto/tests/test_o280_bateria_da_lei.py:2055-2110`.
-
-Cabe no ponto único existente, `_valorar_pausa`. A eventual cura aproveita o desconto já calculado do gozo comprovado. A fronteira de quatro horas para duração **não batida** continua regida pelo corte específico. `app/ponto/juiz_batida.py:285-324`, `app/docs/CORTES.md:719`.
-
-A decisão de incluir essa cura depende da sonda do item 5.
-
-## 3. INTERVALO-MARCA-SEM-TRILHA
-
-**Já feito na f14:** `_pausa_duracao` carrega a marca e inicia déficit zero. `_valorar_duracao_b1` desconta o nominal acima de quatro horas, primeiro da base e do diurno. Em decisão determinada sem batidas internas, isso vale inclusive com marca verdadeira. `app/ponto/juiz_batida.py:255-273,825-831`.
-
-**Falta a pergunta.** `_periodos_da_ata` identifica faltas de pontas fixas, mas dispensa expressamente perguntas no modo duração. `_decisao_intervalo_motor` encaminha esse modo à geometria. `app/ponto/juiz_batida.py:707-725,967-979`.
-
-O caminho de emissão existente é:
-
-- Cartório, `FURO_PARCIAL` e `_marcos_do_furo_parcial`, chamando `emissor._abrir_chamado`. `app/ponto/services/cartorio.py:2120-2156,2261-2324`.
-- Fábrica `criar_disputa_a_partir_de_chamados_orfaos`, `_complementar_marcos_faltantes` e `_criar_pergunta_se_couber`. `app/ponto/management/commands/detectar_ausencias.py:808-830`, `app/chamados/services/disputa_emissao.py:901-992`.
-- Porta `PerguntaDisputa.abrir`, com identidade pelo colaborador, motivo e dia julgado. `app/chamados/models.py:3424-3440`.
-
-A f15 precisa fazer esses leitores consumirem a falta de batida declarada pelo juiz, mesmo sem hora nominal. Os leitores atuais exigem marco com hora, mas a porta da pergunta e os textos de `intervalo_saida` e `intervalo_volta` permitem solicitar o horário ao colaborador. `app/chamados/services/declaracao_texto.py:87-144`, `app/chamados/models.py:4587-4601`.
-
-Uma ponta conserva a resposta histórica. `app/ponto/juiz_batida.py:294-320,484-504,805-821`.
-
-Pelo aval x_5, após o pouso, a Pauta DP deve conter escala, colaboradores, dias e horas por competência, perguntando se essas escalas recebem hoje a indenização no Domínio. Os quantitativos específicos dessa classe estão [nao verificado]. [nao verificado]
-
-## 4. Contrato reduzido da f15 — 13 linhas
-
-1. `ponto/juiz_batida.py::periodos_do_dia` permanece juiz da pausa, com `intervalo_cadastrado` como fonte do nominal. `app/core/juizes.py:1220-1221`, `app/ponto/juiz_batida.py:136`.
-2. `motor_calculo_v2.py::_consumir_intervalo` consome a resposta única; conservar main em L-084, uma ponta, famílias fora do escopo e falta de autoridade, sem default, data civil ou guarda nova. `app/ponto/juiz_batida.py:862-979`.
-3. B1, publicar integralmente a HE da composição já julgada pelo escritor da dobra; manter a régua histórica de HE por par. `app/ponto/motor_calculo_v2.py:2183-2199,3107-3124`.
-4. B2, casar `escala/utils.py::minutos_previstos_do_dia` e `intervalo_declarado_do_dia` para duração, migrando grade e limite do Comercial. `app/escala/utils.py:1744-1785,2358-2480`, `app/ponto/motor_calculo_v2.py:3827-3845`.
-5. B3, `calculador/alimentacao.py::rubricas_por_dia` lê o split final da dobra existente. `app/ponto/calculador/alimentacao.py:729-741`.
-6. MARCA, juiz declara falta de batida sem fabricar horário; cartório e fábrica existentes emitem pelas portas atuais. `app/ponto/services/cartorio.py:2261-2324`, `app/chamados/services/disputa_emissao.py:901-992`.
-7. F7c, incluir a retirada do gozo comprovado conforme a medida do item 5; se reduzida, manter main e lista ao DP. `app/ponto/juiz_batida.py:300-307`, `app/docs/CORTES.md:717`.
-8. RED B1, cadastro17–23h45, pausa19–20, dobra, E17/S22/E22h15/E23h45 → T390/I45/HE100345/noturna90. `app/docs/LEIS.md:154`, `app/ponto/motor_calculo_v2.py:782-819`.
-9. RED B2/MARCA, cadastro07–16 duração60, ambas flags, E07/S17 → P480/T540/I0/HE50 60; E07/S16 → T480/I0; marca verdadeira gera perguntas; E07/S11 → T240/I0. `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:719`.
-10. RED B3, cadastro22–07 pausa01–02, dobra estrita, E22/S01/E01h58/S07 → T482/I2/HE100480/noturna362 em ambas flags e leitores. `app/docs/LEIS.md:80,85`, `app/docs/PROMPTS.md:2956`.
-11. RED F7c, condicional, 12x36 cadastro07–19 pausa11–12, E07/S11/E12/S13 → T300/I0; controles de uma ponta, janela autorizada, duas pausas e jornada aberta. `app/ponto/tests/test_o280_bateria_da_lei.py:2055-2110`, `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:210-217,425-468`.
-12. Mutantes obrigatórios de perda da HE creditada, previsto bruto, reconstrução do split, tolerância na intra, flag sem trilha, pergunta omitida/duplicada, horário inventado, contador duplicado e, se F7c entrar, portão360. `CLAUDE.md:172-174`, `app/ponto/tests/test_intervalo_he_parcela_f13.py:122-145`.
-13. DIFF sombra 10–12 por rubrica e dono, lista DP dos afetados e pendentes, aviso B3, inteira e opus final, sob as quatro invariantes do `!`; gravado e exportadas intocados. `app/docs/PROMPTS.md:3700-3704`, `app/docs/CORTES.md:767`.
-
-**Arquivos do contrato modificados pela main desde a base da f14:** [nao verificado]. A cópia não contém repositório Git acessível para essa comparação.
-
-## 5. Sonda Django somente leitura — F7c
-
-Três passagens pelo fechamento real. A primeira mede a f14, a segunda altera em memória somente a resposta financeira da classe reservada F7c, a terceira mede também o alcance potencial da retirada do gozo nas demais classes conservadas. Usa os segmentos reconhecidos pela autoridade existente, sem fabricar uma pausa. `app/ponto/juiz_batida.py:758-784`, `app/ponto/turnos.py:485-529`.
-
-Portas conferidas em `app/ponto/services/fechamento.py:648-675,1222-1226`, `app/ponto/juiz_batida.py:1102-1139`, `app/folha/export.py:668-704`. Execução [nao verificado].
-
-```python
-from collections import defaultdict
-import logging
-from unittest.mock import patch
-
-from django.db import connection, transaction
-from django.utils import timezone
-from folha.export import competencia_entregue
-from ponto import juiz_batida as j
-from ponto.motor_calculo_v2 import MotorBase
-from ponto.calculador import regras
-from ponto.services import fechamento as f
-
-orig_j = j.periodos_do_dia
-orig_p = regras.particionar_ft
-EPS = 1e-7
-logging.disable(logging.CRITICAL)
-
-
-def julgar(*args, **kw):
-    resp = orig_j(*args, **kw)
-    ctx = kw.get('contexto_intervalo') or {}
-    d = resp.get('decisao_intervalo') or {}
-    v = d.get('valoracao')
-
-    if fase == 0 or ctx.get('familia') != '12x36' or not v:
-        return resp
-
-    if fase == 1 and d['classe'] != 'EFEITO_RESERVADO_FATIA_1':
-        return resp
-
-    e, s, s_he, bruto, _, _ = j._medidas_intervalo(ctx)
-    if not 0 < bruto <= 360 or v['desconto'] or not v['segmentos']:
-        return resp
-
-    gozo = MotorBase._intra_real(v['segmentos'])
-    base = MotorBase._intra_real(
-        MotorBase._intervalos_na_janela(e, s_he, v['segmentos'])
-    )
-
-    return dict(
-        resp,
-        decisao_intervalo=dict(
-            d,
-            valoracao=dict(v, desconto=gozo, desconto_base=base),
-        ),
-    )
-
-
-def particao(c, resultado, contexto, cache, **vigencia):
-    ft = orig_p(c, resultado, contexto, cache, **vigencia)
-    empresas[c.pk] = c.empresa_id
-    vistos[fase].add(c.pk)
-
-    for p in resultado.periodos + resultado.periodos_ft:
-        dia = resultado.dia_da_jornada[id(p)]
-        totais[fase][c.pk, dia] += p.minutos_trabalhados or 0
-
-    return ft
-
-
-def contar(mes, rotulo, medidas):
-    ids = sorted({cid for cid, _ in medidas})
-    print(
-        mes, rotulo,
-        'colabs', len(ids),
-        'dias', len(medidas),
-        'min', round(sum(medidas.values()), 3),
-        'ids', ids,
-    )
-
-
-with transaction.atomic():
-    with connection.cursor() as cur:
-        cur.execute(
-            'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'
-        )
-
-    agora = timezone.now()
-
-    for mes in (10, 11, 12):
-        universo = set(
-            f.universo_da_competencia(mes, 2026)
-            .values_list('pk', flat=True)
-        )
-        empresas = {}
-        vistos = [set() for _ in range(3)]
-        totais = [defaultdict(float) for _ in range(3)]
-
-        with (
-            patch.object(j, 'periodos_do_dia', julgar),
-            patch.object(regras, 'particionar_ft', particao),
-        ):
-            for fase in range(3):
-                f.recalcular_fechamento_mes(
-                    mes, 2026,
-                    somente_leitura=True,
-                    lavrar_dias_pagos=False,
-                    calcular_devido=True,
-                    propagar_falha=True,
-                    agora=agora,
-                )
-
-        entregues = {
-            eid for eid in set(empresas.values())
-            if competencia_entregue(eid, mes, 2026)
-        }
-
-        for rotulo, x, y in (
-            ('F7c_reserva', 0, 1),
-            ('outras_classes', 1, 2),
-            ('F7c_total_potencial', 0, 2),
-        ):
-            antes, depois = totais[x], totais[y]
-            comuns = antes.keys() & depois.keys()
-
-            delta = {
-                k: antes[k] - depois[k]
-                for k in comuns
-                if antes[k] - depois[k] > EPS
-            }
-            exp = {
-                k: v for k, v in delta.items()
-                if empresas[k[0]] in entregues
-            }
-            aumentou = {
-                k: depois[k] - antes[k]
-                for k in comuns
-                if depois[k] - antes[k] > EPS
-            }
-            sem_contra = antes.keys() ^ depois.keys()
-
-            contar(mes, rotulo, delta)
-            contar(mes, rotulo + '_entregues', exp)
-            contar(mes, rotulo + '_aumentou', aumentou)
-
-            print(
-                mes, rotulo, 'sem_contra', len(sem_contra),
-                'ids', sorted({cid for cid, _ in sem_contra}),
-            )
-
-        faltantes = universo - set.intersection(*vistos)
-        print(
-            mes, 'universo', len(universo),
-            'sem_apuracao', len(faltantes),
-            'ids', sorted(faltantes),
-        )
-```
-
-**Decisão após a medida**
-
-- Menos de 10 colaboradores por competência e nenhum dinheiro exportado errado → herança F7c em lista ao DP, conservando main nessa fatia.
-- A partir de 10 colaboradores ou dinheiro exportado errado → segue o rito de cura em `_valorar_pausa`, limitada aos casos com gozo comprovado, cadastro suficiente e déficit resolvido pela regra.
-- `outras_classes` indica exposição adicional. Cada pendência conserva sua autoridade e exige conferência antes de qualquer inclusão na cura.
-
-`app/docs/CORTES.md:717,767`, `CLAUDE.md:233-238`, `app/ponto/juiz_batida.py:285-324`.
-
-A sonda mede minutos trabalhados publicados pelo motor. O valor financeiro correspondente e a diferença efetivamente exportada permanecem [nao verificado]. [nao verificado]
-
-## Perguntas de lei
-
-**perguntas de lei: 0**
-
-| Candidata lida | Resposta encontrada |
-|---|---|
-| L-024 e L-032 | Fonte única do previsto e desconto da pausa cadastrada. `app/docs/LEIS.md:75,82` |
-| L-031 e complemento | Déficit exato da pausa batida, independentemente da flag. `app/docs/LEIS.md:79-81` |
-| MARCA-SEM-TRILHA | Desconto, indenização zero, pergunta e conservação de uma ponta. x_5, `app/docs/PROMPTS.md:38,2901` |
-| L-035, L-085 e L-086 | Régua noturna, dia da jornada e condição da dobra. `app/docs/LEIS.md:85,119-120` |
-| FERIADO-C1-LEIS-2511 e L-131 | Retirada prioritária do diurno e destinatário do déficit. `app/docs/PROMPTS.md:2956`, `app/docs/LEIS.md:154` |
-| INTERVALO-TURNO-CURTO | Fronteira de quatro horas para duração não batida. `app/docs/CORTES.md:719` |
-| L-099, L-110 e L-114 | Destinação dos resíduos, gabaritos pela regra e distinção entre impacto e certificado. `app/docs/LEIS.md:124,138,159` |
-
-Resta decisão técnica condicionada à medida de F7c e à eliminação das três regressões. `CLAUDE.md:158-168`, `app/docs/CORTES.md:717`.
-
-_4945 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4946 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
