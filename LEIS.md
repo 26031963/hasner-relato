@@ -571,6 +571,8 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `ENTRADA-E-LACO-POR-CLASSE-1912-1600` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `CONSTRUTOR-COM-RECORTE-1912-1620` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `ESMERIL-VOLTA-SOZINHA-V2-1912-1810` (aval de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `PIRAMIDE-P1-OPCAO-B-1912-1945` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `LEITURA-LONGA-V2-1912-1945` (aval de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `ESMERIL-VOLTA-SOZINHA-1912-1625` (aval de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `RUNNER-QUADRO-VIVO-1912-1425` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `LIBERA-B3-APP-MSG0-V2-1912-1430` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
