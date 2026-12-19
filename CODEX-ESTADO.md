@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:37** · publicado em **19/12/2026 18:37** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:45** · publicado em **19/12/2026 18:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:45 · sessao a03c66d33a7f · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: unificar a guarda do lote situacional e certificar pela rota real | onde: app/colaboradores/views.py:2918
+
+### 1. Caminhos sem a ação
+
+**BLOQUEIA 1 — Outra casca entrega a mesma linha sem a ação RBAC.**
+
+`/colaboradores/painel-situacional/linhas/` exige apenas `is_staff` ou `is_superuser`. A resposta inclui precisamente `_ps_linha.html`, usada pela célula viva. É uma rota consumida pelo próprio painel. `app/colaboradores/urls.py:82`, `app/colaboradores/views.py:2918`, `app/colaboradores/views.py:2973`, `app/templates/colaboradores/partials/_ps_lote.html:11`.
+
+Contraexemplo concreto: funcionário administrativo com `is_staff=True`, sem `ver_painel_situacional`, recebe 403 na célula viva, mas consegue obter as linhas pelo endpoint de lote. A revogação da ação pelo quadro de permissões permite produzir essa condição. `app/core/views_quadro.py:45`, `app/core/live_cell.py:28`, `app/colaboradores/views.py:2918`.
+
+Ocorrência efetiva em produção [nao verificado].
+
+A rota `/live-cell/` está protegida independentemente de cabeçalho HTMX ou método HTTP. Toda chamada que chega ao despachante passa por `tem_acao` antes do renderizador. `app/core/urls.py:16`, `app/core/live_cell.py:23`, `app/colaboradores/mixins.py:322`.
+
+### 2. Correspondência das ações
+
+| Célula | Ação declarada | Correspondência |
+|---|---|---|
+| `colab-status` | `ver_painel_situacional` | Correta para a tela principal. `app/colaboradores/painel_cell.py:74`, `app/colaboradores/views.py:2726` |
+| `ultimas-batidas` | `ver_dashboard_gestao` | Correta para o dashboard. `app/core/cell.py:6`, `app/core/views.py:1141` |
+
+O leitor autorizado pelo painel principal continua autorizado a atualizar a linha. Existe também a divergência inversa do BLOQUEIA 1: usuário com a ação e sem `is_staff` abre o painel, mas recebe 403 nos lotes subsequentes. `app/colaboradores/views.py:2726`, `app/colaboradores/views.py:2918`.
+
+### 3. Cliente diante do 403
+
+**FILA 1 — Repetição indefinida da recusa.** O cliente preserva a linha, decrementa `inflight` e reagenda o polling. Uma linha visível cuja permissão foi revogada continuará recebendo 403, com intervalo nominal de 45 segundos e jitter. `app/static/js/live-cell.js:41`, `app/static/js/live-cell.js:55`, `app/static/js/live-cell.js:75`, `app/templates/colaboradores/partials/_ps_linha.html:1`.
+
+**FILA 2 — Linhas tardias podem ficar sem polling.** Se um lote chegar depois do `scan()` inicial, seu listener reaplica filtros, mas não registra as novas células. `app/templates/colaboradores/partials/painel_situacional.html:114`, `app/templates/colaboradores/partials/painel_situacional.html:327`, `app/static/js/live-cell.js:80`. Reprodução em navegador [nao verificado].
+
+### 4. Import e subida
+
+Nenhum ciclo novo identificado. `mixins.py` importa `wraps` e `redirect` no topo, enquanto os registradores são carregados em `ready()`. A nova dependência não exige consultar permissões durante o registro. `app/colaboradores/mixins.py:7`, `app/core/apps.py:8`, `app/colaboradores/apps.py:7`, `app/core/live_cell.py:14`.
+
+### 5. RED e mutantes
+
+Os testes de autorização passam pela rota real, com `Client`, `reverse` e relógio congelado. `app/core/tests/test_live_cell_exige_acao.py:14`, `app/core/tests/test_live_cell_exige_acao.py:31`.
+
+| Prova | Resultado informado | Juízo |
+|---|---|---|
+| Controle | 52 testes, OK | `x_4_placar.txt:1` | [nao verificado]
+| RED | 7 falhas | Compatíveis com a ausência da guarda e o registro antigo. `x_4_placar.txt:2` |
+| M1 | 4 falhas | Compatíveis com a retirada da cobrança. `x_4_placar.txt:3` |
+| M2 | 1 falha | Compatível com a troca da ação do painel. `x_4_placar.txt:4` |
+| M3 | 1 falha | Teste do feed identificado. Mutação exata e motivo específico [nao verificado]. `x_4_placar.txt:5` | [nao verificado]
+
+O placar demonstra sensibilidade da guarda central. Falta um RED para a casca de lotes identificada no BLOQUEIA 1. `app/core/tests/test_live_cell_exige_acao.py:31`, `app/colaboradores/views.py:2918`.
+
+A volta informa 20.951 testes, zero vermelhos e Ruff zero. `x_5_volta.txt:1`. [nao verificado]
+
+### 6. Censo dos registros
+
+Os dois registradores de produção encontrados declaram ação. `app/core/cell.py:6`, `app/colaboradores/painel_cell.py:74`.
+
+O registro sem ação obrigatoriamente falha, e o teste do mapa verifica a existência das ações no catálogo RBAC. `app/core/live_cell.py:14`, `app/core/tests/test_live_cell_exige_acao.py:68`, `app/core/tests/test_live_cell_exige_acao.py:75`.
+
+### 7. Classes de reprovação
+
+- **Segundo juiz:** BLOQUEIA 1, pela guarda alternativa do lote.
+- **FILA 3 — Derivação paralela preexistente.** A carga inicial publica `estado_app='ativo'` para um colaborador com device ativo e adesão no período. A célula viva omite `estado_app`, fazendo o mesmo template passar a exibir `sem device ativo` após a atualização. `app/colaboradores/services/situacional.py:177`, `app/colaboradores/painel_cell.py:41`, `app/templates/colaboradores/partials/_ps_linha.html:12`. Caso efetivo em produção [nao verificado].
+- **Selo sem mordida:** a lacuna do teste da casca alternativa integra o BLOQUEIA 1. [nao verificado]
+- **FILA 4 — Órfão.** `ultimas-batidas` permanece registrado após a reversão da exclusão, sem consumidor encontrado no censo da cópia. O dashboard atualiza seu feed por `/dashboard/dados/`, que mantém o template necessário. `app/core/cell.py:6`, `app/core/apps.py:10`, `app/templates/core/dashboard2.html:179`, `app/core/views.py:1158`. Consumidores externos [nao verificado].
+
+**Certificação:** conferência estática em somente leitura. A execução dos testes foi considerada conforme os anexos. A identidade Git da cópia e a ocorrência dos contraexemplos em produção permanecem [nao verificado]. [nao verificado]
 
 ## 19/12 18:37 · sessao 0d3f521fd414 · F-346-FILA-OPUS · leitura · origem=Code
 
@@ -2288,17 +2354,4 @@ A reprodução pelo fluxo completo, a inspeção dos fallbacks de contexto e uma
 
 **Desenho.** Um único objeto de leitura GPS no cliente, preservar seus quatro campos na confirmação e sincronização, acrescentar horário de captura nullable ao modelo caso se deseje persistência, validar metadados na origem e preservar a decisão de gravar quando faltar GPS. [LEIS.md:59](app/docs/LEIS.md:59), [LEIS.md:78](app/docs/LEIS.md:78), [BACKLOG.md:2737](app/docs/BACKLOG.md:2737). Quantidade afetada, uso real das cascas e idade das capturas históricas [não verificado]. Consulta somente leitura e mapa detalhado enviados ao agente principal.
 
-## 19/12 18:22 · sessao ad61a7ebd364 · - · - · origem=Ronald (tmux)
-
-- **Obra registrada, cura pendente.** A retirada da barreira sem GPS foi entregue pela BO-0611-05. A classe de leitores divergentes continua na BO-0611-05-TEM-GPS-LEITORES. O estado apresentado pelo navegador é o complemento GPS-ESTADO-NA-TELA. `app/docs/BACKLOG.md:2613,2736-2737`, `app/docs/JUIZES.md:58-62`.
-- **Rito atual de mão única.** A alteração dos templates `ponto/` exige censo, mutantes, verificação Codex, opus final e suite verde. Os arquivos `pwa.js`, `sw.js` e `bater_ponto_v2.html` também estão na exceção nominal de classe A. `CLAUDE.md:158-174`, `bin/mao_unica.py:233-241`, `app/docs/CORTES.md:575-577`.
-- **Smoke obrigatório.** Clique de Ronald nas duas cascas antes do push, incluindo iPhone/PWA conforme o registro específico. `app/docs/LEIS.md:100-101`, `.claude/skills/front-ui/SKILL.md:14-17`, `app/docs/BACKLOG.md:2737`.
-- **Selos existentes.** A forma JS impede retornos e confirmações causados pela falta de GPS, incluindo ambos os ramos offline da v2. As duas telas são renderizadas nas duas cascas. Os testes da API provam batida sem coordenadas e preservação de zero/parcial pelo escritor. `app/ponto/tests/test_l030_forma_js.py:31-112`, `app/ponto/tests/test_l030_templates_renderizados.py:14-37`, `app/api/tests/test_l030_batida_pela_porta.py:59-96`. O Chromium genérico mede o espelho e overlay, enquanto o selo PWA verifica URLs e o node_check verifica sintaxe estática. `app/core/tests/test_smoke_chromium.py:151-222`, `app/core/tests/test_pwa_endpoints.py:42-67`, `bin/node_check.sh:11-20,33-47`. Execução neste hash [não verificado].
-
-**Leis:** L-001, L-002, L-003, L-007, L-030, L-070, L-071, L-072, L-077, L-123 (`app/docs/LEIS.md:59-65,78,99-106,146`), UI L2, L5, L7, L8 (`app/docs/LEIS-UI.md:23-29,56-66,77-93`), corte JUIZ-TEM-GPS-NASCE (`app/docs/CORTES.md:572`). Padrão Single Source of Truth (`app/docs/GLOSSARIO.md:11`).
-
-**Perguntas de lei:** 0 para a correção visual e de transporte preservando o juiz do GPS. Caso a proposta modifique a admissibilidade geográfica de coordenadas antigas, falta decisão escrita sobre seu tratamento. `app/docs/CORTES.md:572`, `app/templates/ponto/bater_ponto_v2.html:336-341`, `app/templates/ponto/triagem/apto.html:216-227`. A definição técnica do payload cabe à construção (`CLAUDE.md:199-203`).
-
-A quantidade de colaboradores e dias atingidos em produção é [não verificado]. As 35 divergências entre 41 leitores são censo histórico de código (`app/docs/BACKLOG.md:2736`).
-
-_5183 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5184 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
