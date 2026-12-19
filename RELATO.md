@@ -985,6 +985,24 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:19 colhido APP-MENSAGENS-MSG-0 verif_j2/r.rc (02:17 rc=0): 1 bloqueio (a reemissao C2 consulta a cobranca viva antes da trava e outra pode nascer no meio) e 9 de fila. DECISAO TECNICA: a consulta entra sob a trava comum que `abrir` ja pega; volta c7 aberta
 - 02:19 PUXADA APP-MENSAGENS-MSG-0 c7 -> vaga 2
 - 02:19 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_j1/r.rc (02:17 rc=0): 20.812 testes verdes no 5db2f1f28 (arvore da volta anterior; a f21 tem inteira propria)
+- 02:22 colhido MOTOR-LE-O-TURNO construtor_n1m/r.rc (02:20 rc=0): cura restrita ao turno aberto na virada de vinculo, diff lido e ruff limpo; commit 8bb681392; recorte_n1m (RED + 15 mutantes) e volta_n1m no ar
+- 02:25 REGISTRO-LIMPO, pedaco 2, PENEIRA das 229 dividas classificada: 208 a medir, 14 avisos, 7 a lista do admin, 0 fatias. Nenhum impacto atual medido: os numeros dos laudos sao historicos. O pedaco 2 so fecha com a medida; divida por divida em logs/REGISTRO-LIMPO/peneira/lista_229.md
+  - lote d1 (dinheiro): a medir 16: 2693, 2711, 2691, 2562, 2725, 2565, 2780, 2606, 2200, 2239, 2240, 2184, 2695, 1828, 2708, 1553 | lista do admin 3: 2196, 2197, 2198
+  - lote d2 (dinheiro): a medir 18: 2841, 2832, 2236, 2840, 1369, 2311, 1402, 1593, 1787, 2744, 2845, 1550, 2328, 2330, 2350, 2702, 2235, 2788 | lista do admin 1: 2837
+  - lote d3 (dinheiro): a medir 18: 2193, 2254, 2830, 1706, 2699, 2844, 2700, 2799, 2266, 2241, 1522, 2195, 1549, 2782, 2692, 2718, 1930, 1941
+  - lote d4 (dinheiro): a medir 17: 2079, 2091, 2135, 2137, 2139, 2141, 2155, 2163, 2170, 2358, 2405, 2410, 2416, 2475, 2512, 2536, 2596 | lista do admin 1: 2151
+  - lote r1: a medir 26: 2654, 2607, 1807, 2738, 2633, 2260, 2755, 2757, 1825, 2276, 2259, 2587, 2589, 2677, 2566, 2737, 2763, 2216, 2217, 1718, 1370, 2590, 2591, 2572, 2218, 2727
+  - lote r2: a medir 15: 2293, 2201, 2964, 2703, 2754, 2747, 2774, 2679, 2283, 2811, 2636, 1695, 1834, 2761, 1783 | aviso 11: 1371, 2758, 2701, 2292, 2210, 1835, 2478, 2676, 1732, 2634, 1788
+  - lote r3: a medir 22: 2745, 2925, 2854, 1701, 1382, 2672, 2746, 2749, 2720, 2842, 2821, 1652, 2748, 2752, 2815, 1803, 2721, 1548, 2269, 2194, 2256, 1641 | aviso 3: 1623, 2820, 2271 | lista do admin 1: 2818
+  - lote r4: a medir 26: 1917, 1939, 1954, 1957, 1962, 1975, 2055, 2074, 2075, 2087, 2100, 2102, 2110, 2126, 2128, 2133, 2134, 2138, 2140, 2144, 2146, 2162, 2171, 2173, 2202, 2208
+  - lote r5: a medir 26: 2306, 2325, 2370, 2371, 2372, 2375, 2406, 2407, 2408, 2409, 2412, 2417, 2423, 2444, 2447, 2455, 2462, 2466, 2469, 2470, 2471, 2473, 2474, 2476, 2477, 2485
+  - lote r6: a medir 24: 2487, 2490, 2493, 2496, 2506, 2514, 2518, 2519, 2520, 2523, 2524, 2525, 2526, 2544, 2553, 2567, 2568, 2651, 2668, 2732, 2733, 2769, 2884, 2926 | lista do admin 1: 2578
+- 02:25 DESPACHO REGISTRO-LIMPO: script das medidas das 74 de dinheiro (4 lotes), O31 (2 metades) e contrato da fonte unica -> Codex leitura (logs/REGISTRO-LIMPO/sondas_dinheiro/lanca.sh)
+- 02:25 colhido REGISTRO-LIMPO peneira/r5/r.rc (02:21 rc=0): 26 dividas, todas a medir
+- 02:25 colhido REGISTRO-LIMPO peneira/r6/r.rc (02:22 rc=0): 25 dividas, 24 a medir e 1 a lista do admin
+- 02:25 colhido REGISTRO-LIMPO peneira/r.rc (02:22 rc=0): os 10 lotes fecham em 229
+- 02:25 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_f4m/r.rc (02:23 rc=0): 1 bloqueio, cadastro_realidade.py:1230; a lista do admin pode repetir a mesma pendencia de folga depois de troca retroativa de vinculo. LACO: mesmo arquivo e mesma contagem do verif_f4k
+- 02:25 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: continuar, reduzir ou redesenhar -> Codex leitura (laco_f4m); sem construtor novo ate a resposta
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
