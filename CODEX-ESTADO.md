@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 08:35** · publicado em **19/12/2026 08:36** (UTC-3)
+> Ultima resposta processada: **19/12/2026 08:40** · publicado em **19/12/2026 08:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 08:40 · sessao 7d08eb26531f · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code executar RED, M1–M3 e suíte | onde: app/ponto/tests/test_regen_previsto_exato_orm.py:41
+
+## Cura entregue
+
+- Auxiliar único que descobre a sequência com `pg_get_serial_sequence` e aplica `setval` com `GREATEST` entre o maior PK gravado e o valor atual da sequência. (`app/ponto/tests/test_regen_previsto_exato_orm.py:41-52`)
+- Chamadas pelos escritores de Empresa e Colaborador, abrangendo também o PK 936. (`app/ponto/tests/test_regen_previsto_exato_orm.py:35`, `:58`, `:113`)
+- PKs fixos e asserções existentes preservados.
+
+## RED determinístico
+
+Teste novo em `app/ponto/tests/test_regen_previsto_exato_orm.py:151-179`.
+
+| Sequência preparada | Falha esperada sem a cura |
+|---|---|
+| Colaborador = 611 | Colisão no PK 612 |
+| Colaborador = 934 | Colisão no PK 935 |
+| Empresa = 1 | Colisão no PK 2 |
+| Ambas adiantadas | Recuo detectado pelas asserções com M3 |
+
+O teste chama o próprio `setUp` e reutiliza `SeloL092Test.setUpTestData`, a mesma rotina envolvida no erro original. (`app/ponto/tests/test_regen_previsto_exato_orm.py:175-178`)
+
+## Mutantes para certificação
+
+**M1 — retirar o avanço de Colaborador.** Deve morrer nos subtestes 611 e 934 (`:168-176`).
+
+```diff
+--- a/app/ponto/tests/test_regen_previsto_exato_orm.py
++++ b/app/ponto/tests/test_regen_previsto_exato_orm.py
+@@ -55,5 +55,4 @@
+     def _colaborador(cls, pk, cpf, empresa):
+         colaborador = Colaborador.objects.create(pk=pk, cpf=cpf, empresa=empresa, nome=f'Fixture {pk}',
+                                                data_admissao=date(2025, 1, 1), matricula_hasner=1000 + pk)
+-        cls._avancar_sequencia(Colaborador)
+         return colaborador
+```
+
+**M2 — retirar o avanço de Empresa.** Deve morrer no subteste com sequência em 1 (`:168-176`).
+
+```diff
+--- a/app/ponto/tests/test_regen_previsto_exato_orm.py
++++ b/app/ponto/tests/test_regen_previsto_exato_orm.py
+@@ -35,1 +35,0 @@
+-        self._avancar_sequencia(Empresa)
+```
+
+**M3 — retirar `GREATEST`.** Deve morrer no caso das sequências adiantadas (`:177-178`).
+
+```diff
+--- a/app/ponto/tests/test_regen_previsto_exato_orm.py
++++ b/app/ponto/tests/test_regen_previsto_exato_orm.py
+@@ -48,5 +48,4 @@
+             cursor.execute(
+-                f'SELECT setval(%s::regclass, GREATEST((SELECT MAX({coluna}) FROM {tabela}), '
+-                f'(SELECT last_value FROM {sequencia})))',
++                f'SELECT setval(%s::regclass, (SELECT MAX({coluna}) FROM {tabela}))',
+                 [sequencia],
+             )
+```
+
+## Verificação
+
+Sintaxe Python compilada em memória e `git diff --check` aprovado. Único arquivo alterado: `app/ponto/tests/test_regen_previsto_exato_orm.py`.
+
+**Linhas não provadas por execução:**
+
+- `:41-59` — comportamento do auxiliar no PostgreSQL.
+- `:113` — avanço após criação do PK 936.
+- `:151-179` — RED, cura e morte dos três mutantes.
+- Suíte completa — [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/tests/test_regen_previsto_exato_orm.py::setUp, testemunha=sequencia do banco, RED=sequencia em 934, quem-mais-le=0, juizes novos=0, padrao=escritor unico.
 
 ## 19/12 08:35 · sessao 1c0c2a554c10 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -2700,18 +2774,4 @@ O dia anterior à primeira batida viva, sem fato pertencente ao turno, recebe `F
 
 A revalidação da c12 conserva a lei da célula vigente. `app/docs/LEIS.md:97,124`, `app/chamados/reconciliador.py:1083-1087,1194-1208`.
 
-## 19/12 07:11 · sessao e46e9a9483cf · - · - · origem=Ronald (tmux)
-
-**Decisão C.** A adesão anterior corrige a causa do veto, mas a sonda com adesão ainda falha em quatro testes e gera um erro. A cura precisa preservar o caminho específico exercitado pelas asserções [nao verificado]. `app/chamados/reconciliador.py:1083-1087,1203-1207`.
-
-- Os oito primeiros cenários sem batida anterior recebem `nunca_bateu`, sem protestos cobráveis. O cenário de premissa viva tem uma entrada posterior ao dia cobrado e recebe `FURO_PRE_ADOCAO`. `app/ponto/services/cartorio.py:1417-1425,1513-1522`, `app/ponto/supra_juiz.py:387`, `app/chamados/tests/test_orfa_sem_candidato.py:37,91-97`.
-- Com adesão, o cartório pode emitir antes do C2, deixando `cobrado` e permitindo costura. O chamado emitido pelo cartório carece da origem exigida pelos dois testes de premissa. `app/ponto/services/cartorio.py:2080-2112,1198-1208`, `app/ponto/management/commands/detectar_ausencias.py:705-723`, `app/chamados/tests/test_orfa_sem_candidato.py:84-85,108`.
-- As falhas de trilha podem decorrer das perguntas adicionais produzidas pela emissão interna. Os asserts específicos que falham no braço com adesão estão [nao verificado]. `app/chamados/tests/test_emissao_reata_orfa.py:257-269,275-301`, `app/ponto/management/commands/detectar_ausencias.py:808-822`.
-- O erro do chamado preexistente pode decorrer da lavra disparada na abertura de sua fixture. Traceback [nao verificado]. `app/chamados/tests/test_emissao_reata_orfa.py:123-135`, `app/chamados/signals.py:203-241`.
-- A c13 pode controlar somente a emissão interna e as perguntas laterais, mantendo a lavra real, conforme precedente da c12. `app/ponto/tests/test_cobparc7_instante_do_ato.py:148-155`.
-- O teste de premissa viva precisa alinhar a E ao dia do `TurnoMaterializado`, preservar o turno aberto e testemunhar a premissa antes da chamada. `app/chamados/tests/test_orfa_sem_candidato.py:91-109`, `app/chamados/reconciliador.py:84-116`.
-- `test_o_cron_nao_tem_mais_o_que_fazer` pode passar sem a emissão inicial, pois só verifica zero reates posteriores. `app/chamados/tests/test_emissao_reata_orfa.py:97-101`.
-
-A aprovação da proposta em execução permanece [nao verificado].
-
-_4880 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4881 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
