@@ -1040,6 +1040,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:46 colhido DIA-DA-BATIDA-JUIZ-UNICO diff_f21/r.rc (02:45 rc=0): coleta e comparacao das 26 rubricas do fechamento por colab, competencias 10, 11 e 12, revisadas; a rodada base a53b892e4 contra f21 5ef98feb6 espera a trava da sombra, presa pela sonda do MOTOR.
 - 02:46 colhido REGISTRO-LIMPO sondas_dinheiro/d4/r.rc (02:46 rc=0): 18 dividas lidas, 9 com medida por leitura; sonda revisada e no ar em roda_d4.
 - 02:50 colhido REGISTRO-LIMPO o31/a/r.rc (02:50 rc=0): 181 de 181 pendentes da metade classificados: 154 validos, 24 superados, 3 portas cobertas, 0 sem conclusao. Baixas demonstradas pela L-118: zero (faltam medida de frota, numero literal, contador no mesmo commit e linha de reversao). Achado: test_contract_portas.py:17 exige mais de 100 portas e fica vermelho quando a lista cair a 100.
+- 02:52 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_j2/r.rc (02:52 rc=0): suite inteira verde na f21 5ef98feb6, 20822 testes em 1015 s, 95 pulados, 28 falhas esperadas, copia igual. Falta o impacto 10, 11 e 12 na sombra para o opus final.
+- 02:52 colhido REGISTRO-LIMPO sondas_dinheiro/roda_d4/r.rc (02:52 rc=0): 42 medidas, 0 erros, producao so leitura; numeros em sondas_dinheiro/roda_d4/d4.out (exposicoes, minutos da folha nao medidos).
+- 02:54 colhido APP-MENSAGENS-MSG-0 recorte_c8/r.rc (02:53 rc=0): controle verde, RED vermelho pelo teste certo, 3 de 3 mutantes mortos; segue a volta_c8.
+- 02:54 colhido AVISO-ABONO-EM-DIA-TRABALHADO DOSSIE/fatia2/r.rc (02:54 rc=0): o lote do Resolver ja consulta o juiz e descarta o aviso; faltam Lancar ausencia, aprovacao, edicao, API e commands. Uso por porta em 11 e 12 medindo em mede_f2 (ENTRADA-DE-OBRA: abaixo de 10 colabs a porta vira aviso simples ou lista).
+- 02:54 colhido REGISTRO-LIMPO o31/b/r.rc (02:54 rc=0): portas 62 a 123 classificadas. Somadas as metades (porta 62 repetida, contada uma vez): 242 pendentes = 214 validos, 25 superados, 3 portas cobertas, 0 sem conclusao. Baixas prontas pela L-118: zero. Superado novo: porta 109, parametros_sistema, app/core/views_config.py:483.
+- 02:55 colhido AVISO-ABONO-EM-DIA-TRABALHADO mede_f2/r.rc (02:54 rc=0): abono aprovado em dia com batida, 11 = 37 colabs e 53 dias; 12 = 18 colabs e 20 dias; nenhum em empresa com TXT entregue. Por marca (sobrepostas): aprovacao 23 e 9 colabs, edicao 19 e 8, commands 2 e 0, Resolver e Haiku 0. DECIDIDO (PARADA 5, ENTRADA-DE-OBRA): a fatia 2 fica em Lancar ausencia, aprovacao e edicao, mais o texto que o lote ja calcula e descarta; commands e API saem (o aviso da API chega ao DP na aprovacao).
+- 02:55 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: conferencia do aval LIBERA-B3-PETREA-E-ABONO-1812-2005, que o portao do construtor pede -> Codex verificador. PUXA AVISO-ABONO-EM-DIA-TRABALHADO fatia 2 -> APP-MENSAGENS-MSG-0: as duas tocam app/ponto/views.py; brief em rascunho (construtor_g1).
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -13969,6 +13976,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 02:55:09 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:bb90227f1f (55 car., na trilha privada)
 
 **19/12 02:35:29 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d471256291 (48 car., na trilha privada)
 
