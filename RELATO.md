@@ -1,4 +1,6 @@
-lei: MOTOR-LE-O-TURNO | (19/12 11:39) aval MOTOR-VIRA-FATIA-V2-1912-1135 conferido VERMELHO e devolvido, como ele manda: as 3 correcoes entraram; falta 1 ponto, o portao da comp 12 cita 29/11 e deixa 22/11 de fora (app/docs/CORTES.md:736,749: os 11 pares do HJ-026 e os 3 domingos da comp 10). Texto corrigido em logs/avais/MOTOR-VIRA-FATIA-V2-1912-1135/texto_corrigido.txt; espera Ronald: vale o corrigido?
+PAREI: ! CLEAR | espera Ronald -- (19/12 11:46) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: B3-SOLTA volta_j1b, INTERVALO triagem_f17 (dela sai a f18), ABONO laco_a7 (a8 parada ate a decisao), APP volta_c21 (recorte, volta, verificador e inteira), MOTOR sonda_destinos_roda e pre_confere do texto corrigido do V3, ESMERIL volta_a10 e PISTA-PESO volta_c8
+lei: MOTOR-LE-O-TURNO | (19/12 11:45) aval MOTOR-VIRA-FATIA-V3-1912-1145 conferido VERMELHO e devolvido, como ele manda: 22/11 e 29/11 entraram; falta 1 par no portao, col129 em 02/11 (segunda-feira), porque a letra fala so em domingos e o corte pede os 11 pares (app/docs/CORTES.md:746,749). Texto corrigido inteiro em logs/avais/MOTOR-VIRA-FATIA-V3-1912-1145/texto_corrigido.txt; so falta o aval dele
+lei: MOTOR-LE-O-TURNO | RESPONDIDA por MOTOR-VIRA-FATIA-V3-1912-1145 -- (19/12 11:39) aval MOTOR-VIRA-FATIA-V2-1912-1135 conferido VERMELHO e devolvido, como ele manda: as 3 correcoes entraram; falta 1 ponto, o portao da comp 12 cita 29/11 e deixa 22/11 de fora (app/docs/CORTES.md:736,749: os 11 pares do HJ-026 e os 3 domingos da comp 10). Texto corrigido em logs/avais/MOTOR-VIRA-FATIA-V2-1912-1135/texto_corrigido.txt; espera Ronald: vale o corrigido?
 PAREI: ! CLEAR | RESPONDIDA por Ronald (11:35, aval MOTOR-VIRA-FATIA-V2-1912-1135) -- (19/12 11:26) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: B3-SOLTA volta_j1, inteira_j1 e mutantes_j1, INTERVALO construtor_f17, APP construtor_c20, MOTOR verif_n2b, inteira_n2b e sonda_destinos (larga depois da volta_j1), ABONO recorte_a7 e verif_a7 (brief a8 pronto), ESMERIL a10 e PISTA-PESO c8
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (11:23) -- (19/12 11:20) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: INTERVALO construtor_f17 e recorte_f16, APP construtor_c20, B3-SOLTA verif_j1, volta_j1, inteira_j1 e mutantes_j1, ABONO recorte_a7 e verif_a7 (brief a8 pronto), MOTOR recorte_n2b e destino_casos, ESMERIL a10 e PISTA-PESO c8
 lei: MOTOR-LE-O-TURNO | RESPONDIDA por MOTOR-VIRA-FATIA-V2-1912-1135 -- (19/12 11:20) aval MOTOR-VIRA-FATIA-DA-DIA-1912-1115 conferido VERMELHO e devolvido, como ele manda: faltam os 2 pares de 29/11 (comp 12) no portao; minutos 1.626,6 e 1.755,6; a DIA so constroi ja em arquivo que a INTERVALO nao toca. Texto com as 3 correcoes em logs/avais/MOTOR-VIRA-FATIA-DA-DIA-1912-1115/texto_corrigido.txt; espera Ronald: vale o corrigido?
@@ -1543,6 +1545,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 11:39 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f17/r.rc (11:36 rc=0): f17 171343ea0 lida e commitada na copia; recorte_f17 na pista; B-I28 aberto
 - 11:39 colhido B3-SOLTA-INSTAVEL volta_j1: so test_cortes_registrados vermelho, corte HAIKU-OPERADOR sem fatia no CORTES.json; curado na origem, selo rc=0; volta_j1b na mesma arvore
 - 11:39 colhido B3-SOLTA-INSTAVEL mutantes_j1/r.rc (11:38 rc=0)
+- 11:45 colhido APP-MENSAGENS-MSG-0 construtor_c21/r.rc (11:42 rc=0): so a montagem do teste mudou, producao igual a c20; commit 61d9946f1 na copia. DESPACHO APP-MENSAGENS-MSG-0: recorte, volta, verificador e inteira da c21 em cadeia, depois da medida de tempo da B3
+- 11:45 colhido ABONO-LE-O-CATALOGO verif_a7/r.rc (11:42 rc=0): 3 bloqueios: a recusa do efeito ainda pode vir depois do push, o Plano de Folgas esconde o motivo da recusa, jornada desconhecida vale zero no cartao. LACO dispara (mesmo arquivo do verif_a6, 3 e 3). DESPACHO ABONO-LE-O-CATALOGO: laco_a7 -> Codex leitura; a8 nao abre ate a decisao
+- 11:45 colhido MOTOR-LE-O-TURNO sonda_destinos/r.rc (11:42 rc=0): o Codex escreveu a sonda nominal dos destinos, ainda nao rodada. DESPACHO MOTOR-LE-O-TURNO: roda na sombra depois da medida de tempo da B3
+- 11:45 aval MOTOR-VIRA-FATIA-V3-1912-1145 recebido 11:41, em conferencia
+- 11:45 colhido MOTOR-VIRA-FATIA-V3-1912-1145 r.rc (11:44 rc=0): vermelha, sem recibo, 1 ponto (col129 em 02/11 fora do portao); devolvido ao chat, nada registrado. DESPACHO MOTOR-VIRA-FATIA-V3-1912-1145: conferencia adiantada do texto corrigido -> Codex leitura, sem recibo
+- 11:46 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f17/r.rc (11:45 rc=1): controle e bateria vermelhos, mutantes nao valem; a causa esta na triagem_f17 em curso e dela sai a f18
 - 09:41 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8: o passo de recomposicao quebraria (o repositorio recusa merge --squash com merge.ff=false); trocado por aplicar o diff em 3 vias e relancados, sem nada perdido. As duas juntam com a main sem conflito; o apply so roda na largada. Seguem esperando o pouso da B3-SOLTA-INSTAVEL.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
@@ -14473,6 +14481,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 11:42:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5fb3e8a4e3 (728 car., na trilha privada)
 
 **19/12 11:35:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ed02e3c7df (686 car., na trilha privada)
 
