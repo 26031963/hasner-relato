@@ -1,7 +1,88 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:24** · publicado em **19/12/2026 00:23** (UTC-3)
+> Ultima resposta processada: **19/12/2026 00:24** · publicado em **19/12/2026 00:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 00:24 · sessao 90de17e8d866 · MOTOR-LE-O-TURNO · verificador · origem=Code
+
+RESUMO: verde | proximo: liberar construtor n1k | onde: app/ponto/turnos.py:1458
+
+**A. Aval**
+
+- Conferem o dia 16/10, o vão de 180 min, a herança de 6 h, as L-085 e L-097 e os seis trechos do motor indicados no laudo. (`app/docs/LEIS.md:117-119`, `app/ponto/motor_calculo_v2.py:1562,1743,1820,1928,2663,3044`)
+- x_2 corrige a divergência factual: a main medida tem HE zero nos dois dias. A candidata acrescenta 120 + 627 = 747 min indevidos. A correção sustenta a decisão de conservar o resultado e encaminhar ao DP. (`x_4_desenho.md:7-30`)
+- Os 747 min são a decisão gravada. A nova pendência efetiva depende de reapuração [nao verificado]. A porta administrativa existente permite redecidir. (`app/ponto/portas/he.py:178-250`)
+- x_8 informa o hash implantado e o corte INTERVALO-REFATORA-NO-JUIZ. A confirmação independente permanece [nao verificado], pois os registros da cópia são anteriores. Isso não altera a autorização de construção. (`x_8_prova_sem_produtor.md:11`, `app/docs/HANDOFF-SESSAO.md:3-7`)
+
+**B. Cada ponto de x_9**
+
+1. **N9 — respondido.** x_7 demonstra ausência das três configurações de janela entre os 248 colaboradores que cruzam. x_8 cobre 92.365/92.365 dias pelo pareador e demonstra ausência do quarto produtor, inclusive pelas pontas do dia inteiro. O diff informado entre n1h e n1i altera somente testes. Cabe transferir integralmente os quatro N9 para a bateria V3 pelo PRINCÍPIO 7b. (`x_7_janela_por_empresa.txt:3-10`, `x_8_prova_sem_produtor.md:2-10`, `app/ponto/motor_calculo_v2.py:1743-1795`, `CLAUDE.md:164-170`)
+
+2. **Largura de D1 — respondida.** O envelope alcança potencialmente vãos superiores a 6 h. D3b declara essa redução restritiva e exige teste de 7 h. Dos 19 pares medidos, somente col879 é alcançado. Devem ser respeitadas as precondições de jornada cruzada e turno anterior efetivamente fechado. (`x_5_brief_do_construtor.md:19-24`, `x_8_prova_sem_produtor.md:7`, `app/ponto/turnos.py:224-240`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`)
+
+3. **test_x2 — respondido.** D5(c) agora determina a decomposição correta. Nos três subcasos, o pareador atribui o segundo par a D+1, pois o primeiro permanece pendente durante o laço. O controle D+2 permanece. O gabarito normativo D/D, 1.050 min e pertença financeira segue integralmente para a V3. (`app/ponto/turnos.py:1289-1294,1458-1469,1518-1542`, `app/ponto/tests/test_teto_vira_aviso.py:521-569`, `x_5_brief_do_construtor.md:24`)
+
+**C. Leis**
+
+Nenhuma oposição identificada. A redução pela classe, o motor intocado, a lista ao DP e o destino dos casos respeitam o aval e a autoridade única. Os demais portões continuam exigíveis. (`app/docs/LEIS.md:124,146`, `app/docs/PROMPTS.md:3497`, `CLAUDE.md:162-174,189-192`)
+
+**D. Pronto**
+
+Verificável pelo RED de conservação de col879, onze casos de origem, três domingos adicionais, vizinhos de D1, `test_x2`, N3/N4/N8, mutantes, suíte inteira e DIFF das competências 10–12, incluindo HE recusada e dobra devida. (`x_5_brief_do_construtor.md:24-29`, `app/ponto/tests/test_teto_vira_aviso.py:495-499,688-714`, `app/docs/LEIS.md:159`)
+
+Execução, entrega efetiva ao DP e certificação financeira integral dos 10.019 dias sem leitura do motor [nao verificado]. São pendências anteriores ao pouso, sem impedir o construtor. (`x_8_prova_sem_produtor.md:2`, `CLAUDE.md:162-174`) [nao verificado]
+
+perguntas de lei: 0
+
+## 19/12 00:24 · sessao c61598e1008b · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: conferir o ! do escritor do credito na proxima fatia; liberar o nucleo atual | onde: app/ponto/motor_calculo_v2.py:2909
+
+### A. Conferência do aval
+
+- **365 dias:** 86+103+176. Projeção completa em 338; pendentes 27. Confere. (`x_1_custo.txt:28-29,80-81,132-133`, conforme x_3).
+- **2.853 dias:** 971+1.026+856. Confere. A diferença entre distribuições soma 103.041,6 minutos de adicional noturno exportável. (`x_1_custo.txt:241,411,572`, conforme x_3).
+- ESPELHO-ONLINE-0312-1810 está na linha 699 da cópia e na 709 do vivo fornecido. O literal coincide. A divergência de endereço não muda a decisão. (`app/docs/CORTES.md:699`; `x_2_registros.md:2-3`).
+- O corte determina o efeito do recálculo e seu encaminhamento ao DP. A escolha B vem do próprio x_1. (`app/docs/CORTES.md:699`; `x_1_aval.txt:2`).
+- RELATO:3-4 vivo, laudo original no caminho citado, hash efetivo, dados brutos e exportada intocada [nao verificado]. A ausência dessas provas não invalida as escolhas, mas impede certificar a entrega.
+
+### B. Ordem de execução
+
+Cabe concluir o oráculo agora e aplicar as duas respostas na volta seguinte. A esteira pode avançar pelos itens independentes. (`CLAUDE.md:193-203`; `x_2_registros.md:6`; `x_4_brief_do_construtor.md:6-19`).
+
+Retirar o teste de execução única da L-084, preservando o teste de decisão financeira única, respeita o escopo demonstrado. (`CLAUDE.md:31-32`; `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:323-339`).
+
+### C. Lei e impedimento
+
+- **R3:** somente pares fechados, crédito rotulado, nenhuma saída presumida nem duplicação de pagamento. (`app/docs/PROMPTS.md:1356-1358`).
+- **L-031/L-032:** desconto cadastral incidente; déficit batido a menor indenizado exatamente, independentemente da flag; flag fundamentada para não batido. (`app/docs/LEIS.md:79-82`).
+- **L-097:** cauda integra trabalhado e noturno, preservada a classificação da HE. (`app/docs/LEIS.md:117`).
+- **L-099:** os 27 pendentes precisam de dono e destino administrativo. (`app/docs/LEIS.md:124`).
+
+**Impedimento da resposta 1:** o contexto financeiro é limpo após calcular o par (`app/ponto/motor_calculo_v2.py:2800-2814`). O crédito posterior chama `calcular_periodo` novamente e aproveita trabalhado, fora da janela e base HE, descartando déficit e noturno daquele cálculo (`app/ponto/motor_calculo_v2.py:2909-2929`). Alterar somente o juiz não basta.
+
+A autorização desse trecho adicional para recompor as rubricas do crédito precisa ser demonstrada na próxima fatia. O corte vigente delimita a decisão da pausa e o brief atual exclui crédito aberto. (`app/docs/CORTES.md:767`; `app/docs/PROMPTS.md:3700`; `x_4_brief_do_construtor.md:10-11`). Isso muda o resultado da conferência integral, sem impedir o núcleo atual.
+
+### D. Pronto e REDs mínimos
+
+REDs sintéticos pela regra, em minutos, com B1 elegível quando indicado. Execução [nao verificado].
+
+| Resposta | Cadastro e batidas | Esperado |
+|---|---|---|
+| 1 | 07–19, pausa fixa 12–13; E07 S14 E15; juiz confirma parcela fechada 07–14, B1 | T360, I0, aberto preservado. L-032, R3. |
+| 1 | 07–19, devido 60; E07 S12 E12:20 S15 E16; juiz confirma parte fechada e gozo de 20 | T460, I40 uma única vez. L-031, R3. |
+| 1 | 07–19; somente E07 | T0, aberto. R3. |
+| 2 | 19–07, duração 60; E19 S07 | T660, base660, noturno de relógio420, I0. |
+| 2 | Mesmo cadastro; E19 S08, janela ligada, HE sem autorização | T720, base660, cauda60 pendente, noturno de relógio420, I0. |
+| 2 | 22–05, duração 60; E22 S05 | T360, noturno de relógio360, I0. |
+
+Fundamento dos valores: `app/docs/LEIS.md:79-86,117`; `app/docs/PROMPTS.md:1356-1358`; `x_1_aval.txt:2-3`. Noturno sem prorrogação.
+
+Acrescentar a guarda do conflito col749, sem crédito duplo; composição segura desse caso [nao verificado]. (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:221-232`).
+
+O pronto é verificável pela bateria L-114, sete casos c71, mapa com zero derivações próprias da pausa, identidade motor/oráculo, DIFF 10/11/12 por rubrica e dono, inteira e opus final. (`app/docs/LEIS.md:159`; `app/docs/CORTES.md:767`; `app/docs/PROMPTS.md:3700`). Resultado dessas provas [nao verificado].
+
+**perguntas de lei: 0** — as escolhas financeiras foram respondidas. Resta delimitar a autorização técnica do escritor do crédito. (`x_1_aval.txt:2-3`; `CLAUDE.md:31-32,199-203`).
 
 ## 19/12 00:24 · sessao 0d86a7b55a8e · B3-SOLTA-INSTAVEL · verificador · origem=Code
 
@@ -1942,67 +2023,4 @@ Essas regras não fornecem o predicado do novo recorte. Sua existência permanec
 
 **Entrega em leitura.** Nenhum arquivo criado, editado ou apagado. Nenhuma escrita em produção. DIFF integral de n1i, suíte e certificação do pouso [nao verificado]. [nao verificado]
 
-## 18/12 23:24 · sessao c79ded248ce7 · - · - · origem=Ronald (tmux)
-
-**Conclusão do desenho.** A classe já recorta escalas que cruzam meia-noite. Col879 pertence à classe, portanto manter o filtro atual de `turno_cruza_meia_noite` deixa passar seu par de 1.287 min, contra teto 780 e envelope 1.560. (`app/ponto/turnos.py:1439-1463`, `app/escala/servico_jornada.py:104-111`, x_3_2, `/dias_que_mudam`).
-
-| Alternativa | Julgamento |
-|---|---|
-| Recortar novamente a classe | Só seria admissível com atributo causal demonstrado e compatível com o aval 1320. Antecedência, duração arbitrária e ocupação da véspera podem excluir outros pares. Alcance [nao verificado]. |
-| Veto por decisão gravada em outro dia | Distinguiria o col879 dos demais 18 no raspado. Em execução, o dia financeiro nasce após o pareamento no motor. Copiar a herança de seis horas viola QUATRO-B. Consultar o motor nesse ponto produz dependência circular. (`app/ponto/motor_calculo_v2.py:501-555,578,2663-2693`, `app/ponto/turnos.py:1178-1204`) |
-| Retirar materialização dos pendentes | Preserva a separação da main, mas perde todos os 19 fechamentos recuperados, inclusive os 11 casos de origem. Mantém C9 separado pelo escritor existente. (`app/ponto/turnos.py:1518-1542`, `app/ponto/tests/test_teto_vira_aviso.py:22-75`) |
-
-**Minutos.** Se o veto alcançar precisamente a divergência observada, preserva os 18 demais e os 11 de origem, com 1.287 min a menos que a candidata para col879 e zero perda frente à main. No juiz, são 1.227 min de realizado recuperado que deixam de entrar. Retirar o ramo inteiro suprime contribuições candidatas de 11.562,252630 min, sendo 10.275,252630 dos demais 18 e 5.944,738634 dos 11 de origem. Delta financeiro líquido dos demais dias [nao verificado]. (x_3_1, linhas 1–19, x_3_2, `/dias_que_mudam`).
-
-O aval x_1 muda a decisão do x_2 ao determinar preservação do resultado anterior nesse caso e destino ao DP. O limite é esse resultado medido. A classe do aval x_3_3, a proibição de casuísmo e o PRONTO financeiro continuam vigentes. (`app/docs/LEIS.md:146,159`, `CLAUDE.md:162-179`, x_1:1, x_3_3:2-4).
-
-**Ponto mínimo de eventual alteração:** `app/ponto/turnos.py:1518-1542`, antes da materialização, conservando O68b, O95, identidade e carimbo de separado. O predicado que alcança exatamente o caso pela causa, sem segundo juiz, permanece [nao verificado]. A sonda precisa trazer predecessor, sucessor, dia financeiro e decisões vigentes, além de testar o atributo causal nas três competências. Filtro apenas no produtor `turnos_do_colab` deixaria de alcançar os caminhos do próprio motor. (`app/ponto/turnos.py:1992-1995`, `app/ponto/motor_calculo_v2.py:501-555,970-985`).
-
-Nenhuma edição, execução ou medição adicional realizada.
-
-## 18/12 23:23 · sessao 643c9003ac54 · - · - · origem=Ronald (tmux)
-
-### Testes [nao verificado]
-
-O controle `x_5_vermelhos_do_controle.txt` registra seis métodos vermelhos, contabilizando os subcasos separadamente.
-
-- `test_col879_decisao_de_he_pertence_ao_dia_da_jornada` — preservar o caso normativo integral na V3 e escrever o RED de conservação dos valores da main nesta fatia. `app/ponto/tests/test_teto_vira_aviso.py:571–633`, `app/docs/BACKLOG.md:1763`.
-- `test_x2_pertenca_dos_pares_seguintes_pela_porta` — conservar identidades, fechos e durações de 870/180. Separar o contrato transitório do pareador e a pertença normativa, que exige 1.050 minutos em D nos três casos com vão de 30 minutos. O controle D+2 permanece. A correção estrutural pertence à autoridade única do dia da jornada. `app/ponto/tests/test_teto_vira_aviso.py:521–569`, `app/docs/BACKLOG.md:2397`, `app/docs/PROMPTS.md:3497`.
-- Quatro N9 — transferir intactas as exigências financeiras normativas à bateria pela regra, conservando trabalhadas, intra e HE zero. Os contraexemplos previstos são 120/168, 120/168 nos dois subcasos, 48/0 e 120/708. A transferência dos testes não sana uma regressão que continue reproduzível pela porta. `app/ponto/tests/test_teto_vira_aviso.py:762–826`, `CLAUDE.md:162–170`.
-- Conservar N3, N4 e N8, inclusive pendências de 288 minutos, dobra legítima de 432 minutos, C9 por par e idempotência da lavra. `app/ponto/tests/test_teto_vira_aviso.py:688–760`.
-
-### Caso V3
-
-Fixture representativa, conforme `app/ponto/tests/test_teto_vira_aviso.py:584–604`.
-
-- CLT, ciclo/base 12x36, marcos 20:00–05:00, intervalo 01:00–02:00, previsto 480 minutos, HE ativa, piso 0, tetos 60, adicionais declarados zero.
-- 16/10 E 19:55, 17/10 S 01:00/E 02:00/S 05:00/E 08:00, 18/10 S 05:27.
-- Recusa de 5 minutos em D e autorização de 747 minutos em D+1.
-- Ambos os pares pertencem a D pelo vão de 180 minutos. `app/docs/LEIS.md:119`, `app/docs/PROMPTS.md:3497`.
-
-| Rubrica | D, gabarito do laudo | D+1 | Autoridade |
-|---|---:|---:|---|
-| Trabalhadas | 1.767 | 0 | L-085, L-097 |
-| Noturnas | 891,428571 | 0 | L-035, L-097 |
-| HE50, HE100 e respectivos noturnos | 0 | 0 | L-097 |
-| Dobra | 0 | 0 | L-097 |
-| Intrajornada indenizada | 0 | 0 | L-031, L-032, base da HE |
-| Previsto | 480 | Cadastro do dia | L-110 |
-
-Referências `app/docs/LEIS.md:79–86,117–119,138`, `app/ponto/motor_calculo_v2.py:3053–3094`.
-
-A regra posterior da entrada antecipada determina que os cinco minutos também componham trabalhadas na fixture cruzada, produzindo **1.772 minutos** na V3 pela lei viva. A geometria exata do dado raspado acrescentaria 4,622266 minutos se confirmada a classe cadastral. Convém registrar tanto o gabarito encaminhado ao DP pelo aval quanto a incidência da emenda na bateria V3. `app/docs/CORTES.md:704,715`.
-
-Regime/CCT efetivo, horários das marcas internas reais e incidência da emenda no col879 [nao verificado].
-
-### Mutantes
-
-- `r_sem_l084` — `app/ponto/tests/test_teto_vira_aviso.py:131–154`.
-- `sem_excesso` — `app/ponto/tests/test_teto_vira_aviso.py:156–179`.
-- M1, absorção indevida de pausa — `app/ponto/tests/test_teto_vira_aviso.py:280–301,635–656`.
-- M2, pontas reutilizadas — `app/ponto/tests/test_teto_vira_aviso.py:303–350`.
-- M3, declaração dupla — `app/ponto/tests/test_teto_vira_aviso.py:290–301`.
-
-Execução e morte dos mutantes [nao verificado]. Nenhum arquivo alterado.
-
-_4631 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4633 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
