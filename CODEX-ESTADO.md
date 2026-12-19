@@ -1,7 +1,193 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:19** · publicado em **19/12/2026 18:19** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:22** · publicado em **19/12/2026 18:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:22 · sessao 79bc6eb4c2d0 · - · - · origem=Ronald (tmux)
+
+A emissão foi centralizada e corrigida nas origens conhecidas. Ainda existe uma lacuna estrutural para perguntas MARCO com dois dias pedidos incorretamente. `dia_do_turno_da_linha` aceita o dia informado e o índice inclui esse dia, permitindo duas identidades distintas. Ocorrência atual em produção [nao verificado]. `app/chamados/services/fio.py:2160-2170`, `app/chamados/models.py:4435-4446`.
+
+A reprodução pelo fluxo completo, a inspeção dos fallbacks de contexto e uma validação da origem do dia são os próximos passos. Os detalhes, emissores e trechos literais foram enviados ao agente principal.
+
+## 19/12 18:22 · sessao 9d3fef6606b4 · - · - · origem=Ronald (tmux)
+
+**Servidor e persistência.** Os três escritores de coordenadas e precisão da batida são a porta web e as duas implementações da API. Todas chegam a `registrar_batida`, que grava os campos em `Batida` ([triagem_batida.py:715](app/ponto/services/triagem_batida.py:715), [api/views.py:659](app/api/views.py:659), [api/views_core.py:648](app/api/views_core.py:648), [registro_batida.py:223](app/ponto/registro_batida.py:223)).
+
+- Latitude e longitude são decimais com sete casas. Precisão é float nullable, em metros. [models.py:63](app/ponto/models.py:63)
+- Não existe `gps_captured_at` no modelo. Hora da batida, hora bruta do dispositivo e hora de sincronização têm significados distintos. [models.py:28](app/ponto/models.py:28), [models.py:80](app/ponto/models.py:80)
+- A confirmação web recupera lat/lon separadamente, sem recuperar a precisão. [views.py:338](app/ponto/views.py:338), [triagem_batida.py:503](app/ponto/services/triagem_batida.py:503)
+- A fila PWA mantém precisão e captura no IndexedDB, mas omite ambos no POST. A API grava o registro como `app`, canal `pwa`, indistinguível por esses campos da batida online web. [pwa.js:107](app/static/pwa.js:107), [pwa.js:140](app/static/pwa.js:140), [api/views.py:659](app/api/views.py:659), [registro_batida.py:83](app/ponto/registro_batida.py:83)
+
+**Leitores.** O juiz `tem_gps` já existe, sendo usado pelo geofence, pelos feeds e pelo relatório/modal de chamados. Outros leitores ainda aplicam predicados próprios, incluindo vínculo, histórico, drawer e painel situacional. [geofence.py:126](app/ponto/services/geofence.py:126), [hasner_filters.py:38](app/core/templatetags/hasner_filters.py:38), [vinculo_na_lista.py:50](app/ponto/services/vinculo_na_lista.py:50), [detalhe.py:22](app/colaboradores/services/detalhe.py:22), [drawer.py:68](app/colaboradores/services/drawer.py:68), [colaboradores/views.py:2633](app/colaboradores/views.py:2633). A classe remanescente está registrada em [BACKLOG.md:2736](app/docs/BACKLOG.md:2736).
+
+**Desenho.** Um único objeto de leitura GPS no cliente, preservar seus quatro campos na confirmação e sincronização, acrescentar horário de captura nullable ao modelo caso se deseje persistência, validar metadados na origem e preservar a decisão de gravar quando faltar GPS. [LEIS.md:59](app/docs/LEIS.md:59), [LEIS.md:78](app/docs/LEIS.md:78), [BACKLOG.md:2737](app/docs/BACKLOG.md:2737). Quantidade afetada, uso real das cascas e idade das capturas históricas [não verificado]. Consulta somente leitura e mapa detalhado enviados ao agente principal.
+
+## 19/12 18:22 · sessao ad61a7ebd364 · - · - · origem=Ronald (tmux)
+
+- **Obra registrada, cura pendente.** A retirada da barreira sem GPS foi entregue pela BO-0611-05. A classe de leitores divergentes continua na BO-0611-05-TEM-GPS-LEITORES. O estado apresentado pelo navegador é o complemento GPS-ESTADO-NA-TELA. `app/docs/BACKLOG.md:2613,2736-2737`, `app/docs/JUIZES.md:58-62`.
+- **Rito atual de mão única.** A alteração dos templates `ponto/` exige censo, mutantes, verificação Codex, opus final e suite verde. Os arquivos `pwa.js`, `sw.js` e `bater_ponto_v2.html` também estão na exceção nominal de classe A. `CLAUDE.md:158-174`, `bin/mao_unica.py:233-241`, `app/docs/CORTES.md:575-577`.
+- **Smoke obrigatório.** Clique de Ronald nas duas cascas antes do push, incluindo iPhone/PWA conforme o registro específico. `app/docs/LEIS.md:100-101`, `.claude/skills/front-ui/SKILL.md:14-17`, `app/docs/BACKLOG.md:2737`.
+- **Selos existentes.** A forma JS impede retornos e confirmações causados pela falta de GPS, incluindo ambos os ramos offline da v2. As duas telas são renderizadas nas duas cascas. Os testes da API provam batida sem coordenadas e preservação de zero/parcial pelo escritor. `app/ponto/tests/test_l030_forma_js.py:31-112`, `app/ponto/tests/test_l030_templates_renderizados.py:14-37`, `app/api/tests/test_l030_batida_pela_porta.py:59-96`. O Chromium genérico mede o espelho e overlay, enquanto o selo PWA verifica URLs e o node_check verifica sintaxe estática. `app/core/tests/test_smoke_chromium.py:151-222`, `app/core/tests/test_pwa_endpoints.py:42-67`, `bin/node_check.sh:11-20,33-47`. Execução neste hash [não verificado].
+
+**Leis:** L-001, L-002, L-003, L-007, L-030, L-070, L-071, L-072, L-077, L-123 (`app/docs/LEIS.md:59-65,78,99-106,146`), UI L2, L5, L7, L8 (`app/docs/LEIS-UI.md:23-29,56-66,77-93`), corte JUIZ-TEM-GPS-NASCE (`app/docs/CORTES.md:572`). Padrão Single Source of Truth (`app/docs/GLOSSARIO.md:11`).
+
+**Perguntas de lei:** 0 para a correção visual e de transporte preservando o juiz do GPS. Caso a proposta modifique a admissibilidade geográfica de coordenadas antigas, falta decisão escrita sobre seu tratamento. `app/docs/CORTES.md:572`, `app/templates/ponto/bater_ponto_v2.html:336-341`, `app/templates/ponto/triagem/apto.html:216-227`. A definição técnica do payload cabe à construção (`CLAUDE.md:199-203`).
+
+A quantidade de colaboradores e dias atingidos em produção é [não verificado]. As 35 divergências entre 41 leitores são censo histórico de código (`app/docs/BACKLOG.md:2736`).
+
+## 19/12 18:22 · sessao 233a84e66535 · - · - · origem=Ronald (tmux)
+
+## Frontend da batida
+
+**O código mantém os três fatos registrados.** `app/templates/ponto/bater_ponto_v2.html:197-220`, `:315-342`; `app/static/pwa.js:107-119`, `:143-157`.
+
+### Telas e uso
+
+- O dashboard selecionado por padrão envia o colaborador para `/ponto/bater-v2/`. `app/core/views.py:269-270`; `app/templates/core/dashboard_colaborador_v2.html:31`; `app/ponto/urls.py:12`.
+- A v2 encaminha pendências para `/ponto/bater/`, que renderiza a triagem apropriada, incluindo `triagem/apto.html`. `app/templates/ponto/bater_ponto_v2.html:64-74`; `app/ponto/views.py:244-254,374-376`.
+- `bater_ponto.html` ainda existe, porém não foi localizado render explícito desse template. Uso em produção [não verificado].
+- V2 e triagem herdam literalmente `base.html`. Ambas as bases carregam `pwa.js`. `app/templates/ponto/bater_ponto_v2.html:1`; `app/templates/ponto/triagem/base_triagem.html:1`; `app/templates/base.html:20`; `app/templates/base_app.html:20`.
+- O selo de ambas as cascas substitui deliberadamente `base.html` pelo loader de teste. `app/ponto/tests/test_l030_templates_renderizados.py:15-37`. Uso real da casca `base_app.html` nessa rota [não verificado].
+- A existência de uma tela nativa Android está registrada historicamente em `app/docs/BACKLOG.md:2646`, com arquivamento posterior por falta de prova. Uso atual [não verificado].
+
+### Estados atuais
+
+| Estado | V2 | Triagem apta |
+|---|---|---|
+| Obtendo | “aguardando GPS” (`v2:95`) | Captura silenciosa; durante clique online “Obtendo localizacao...” (`base_triagem:53-73`, `apto:213-219`) |
+| Leitura atual | Dentro do posto, fora do raio, localização obtida, GPS fraco >200 m (`v2:227-254`) | “Localizacao obtida” se lat e lng verdadeiros (`apto:221-224`) |
+| Negado inicialmente | Placeholder explicativo e selo “sem GPS” (`v2:213-218`) | Erro silencioso, no clique aviso genérico (`base_triagem:68`, `apto:225-227`) |
+| Indisponível inicialmente | “GPS indisponível”, selo “sem GPS”; sem API permanece aguardando (`v2:207-218`) | Aviso “Sem GPS - registrando para revisao”, offline toast uma vez (`apto:225-227,275-282`) |
+| Leitura antiga, nova tentativa falha | Mantém coordenadas antigas e selo anterior, inclusive verde (`v2:212,336-342`) | Mantém coordenadas antigas e exibe verde quando verdadeiras (`apto:216-224`) | [nao verificado]
+
+### Campos, inconsistências e trechos
+
+`app/templates/ponto/bater_ponto_v2.html:200-203`
+
+```js
+if(gpsLat!=null && gpsAccuracy!=null && acc>gpsAccuracy && (Date.now()-gpsCapturedAt)<120000) return;
+gpsLat=pos.coords.latitude; gpsLng=pos.coords.longitude; gpsAccuracy=acc; gpsCapturedAt=Date.now();
+window._gpsAccuracy=gpsAccuracy; window._gpsCapturedAt=gpsCapturedAt;
+$('v2-lat').value=gpsLat; $('v2-lng').value=gpsLng;
+```
+
+A falha posterior retorna imediatamente se existe latitude (`:212`). O clique repete uma captura com idade máxima de 10 segundos, devolve somente lat/lng/acc (`:315-323`) e grava `Date.now()` de novo. Uma captura bem sucedida no clique não redesenha mapa nem selo (`:339`).
+
+A v2 envia precisão arredondada online e omite horário da leitura (`:357-369`). Na exceção de rede usa lat/lng locais combinadas com metadados globais, que podem ter sido alterados por outra captura em segundo plano (`:357-377`). Offline passa a leitura global (`:390`). A triagem faz renovação apenas de lat/lng e não transporta precisão no formulário online (`app/templates/ponto/triagem/apto.html:86-92,198-235`). O legado também combina coordenadas do retry com precisão/hora globais na fila (`app/templates/ponto/bater_ponto.html:480-505,530-543`).
+
+`app/static/pwa.js:113-119`
+
+```js
+tx.objectStore('batidas_pendentes').add({
+  tipo, timestamp: tsCorrigido,
+  timestamp_dispositivo: new Date().toISOString(),
+  timestamp_gap_ms: gap, latitude: lat, longitude: lng,
+  gps_accuracy: accuracy, gps_captured_at: capturedAt,
+  foto: fotoBlob || null,
+});
+```
+
+`app/static/pwa.js:143-147`
+
+```js
+const form = new FormData();
+form.append('tipo', b.tipo || '');
+if (b.latitude != null) form.append('latitude', b.latitude);
+if (b.longitude != null) form.append('longitude', b.longitude);
+if (b.timestamp_dispositivo) form.append('timestamp_dispositivo', b.timestamp_dispositivo);
+```
+
+A fila retém os dois campos inicialmente, porém ambos ficam fora do multipart enviado ao endpoint (`app/static/pwa.js:148-157`).
+
+O helper público `JulianiPWA.capturarGPS` devolve `capturedAt: new Date().toISOString()` (`app/static/pwa.js:289-318`). Sua inicialização não o invoca (`:323-346`). Chamada de prewarm efetiva [não verificado]. O ping geográfico separado envia lat/lng/accuracy para outra rota (`:392-423`).
+
+### Desenho mínimo proposto
+
+- Unificar os quatro valores capturados e estado numa leitura indivisível, usando `pos.timestamp`. Origem `v2:197-220`, `:315-342`, `base_triagem:53-73`, `apto:198-235`.
+- Renderizar selo e mapa a partir da mesma leitura usada no envio. Ao falhar após sucesso, marcar desatualizada e preservar a possibilidade de gravar sem GPS. `v2:212-218,336-342`; `apto:215-235`.
+- Snapshot único da leitura por toque para impedir mistura durante o fallback de rede. `v2:357-390`.
+- Transportar precisão e captura guardadas pelo sincronizador, conforme contrato do backend a confirmar. `app/static/pwa.js:113-119,143-157`.
+
+Casos de teste propostos [não verificado]: [nao verificado]
+
+1. Sucesso seguido de erro após expiração, sela desatualizado e permite batida. Mata retorno antecipado que conserva verde. [nao verificado]
+2. Cache de 25 s, preserva instante original. Mata `Date.now()` como captura.
+3. Sucesso no retry muda selo e mapa junto com as coordenadas. Mata atualização parcial.
+4. Background muda posição enquanto POST falha. Fila mantém tuple do toque. Mata mistura de globais.
+5. Offline com precisão e hora, verifica multipart na sincronização. Mata omissão de cada campo.
+6. Negado, indisponível, timeout e API ausente registram sem GPS. Mata qualquer barreira GPS.
+
+O smoke deve incluir as duas bases e iPhone/PWA, conforme `app/docs/BACKLOG.md:2737`.
+
+## 19/12 18:22 · sessao 2934699e9c64 · - · - · origem=Ronald (tmux)
+
+## COMP11-EVENTO-SEM-DESDE
+
+**Verde quanto ao limite temporal do suplemento.** Um evento de atributo sem `desde` alcança células geradas existentes estritamente posteriores ao dia do ato, inclusive dentro da competência corrente. As 12 células de 19–20/11, com `hoje=18/11`, satisfazem essa regra; o registro relata comportamento idêntico antes e depois da cura. `app/ponto/services/cadastro_futuro.py:8-34`, `app/docs/BACKLOG.md:3434`, `app/docs/RELATO-ARQUIVO.md:44954`.
+
+- O alcance termina quando acabam as células existentes. Sem `desde`, o único piso temporal é `data__gt=hoje`. O atributo respeita o vínculo do dia e cada reescrita passa pela porta da célula com `estender_horizonte=False`. `app/ponto/services/cadastro_futuro.py:23-34,37-67`.
+- O template e o município chamam o suplemento sem `desde`. Existem também caminhos deliberados de correção até hoje, sujeitos à guarda da lavra. `app/escala/services/cadastro_tipo.py:334-382`, `app/colaboradores/services/vinculo.py:986-999`.
+- A vigência continua sendo exigida. `EscalaColaborador.data_inicio` é obrigatório e a cobertura exige início declarado. `app/escala/models.py:1007-1013`, `app/escala/alimentacao.py:213-225`.
+- A porta registra `trabalha`, `escala_geradora`, `dna`, `dna_anterior`, `regenerada_em` e `regeneracoes`; conserva células humanas, barra a lavra e deixa trilha. `app/ponto/portas/celula.py:248-251,337-364,439-457`.
+- Pode haver repercussão no previsto mensal da competência aberta. Dias futuros ficam fora do julgamento pelo cartório, mas a porta encaminha o efeito mensal. `app/ponto/portas/celula.py:531-549,567-581,611-627`. Impacto financeiro real das 12 células [nao verificado].
+
+**Quanto afeta:** registro de 12 células, seis colaboradores, resultado igual nas duas árvores do DRY. Estoque atual [nao verificado]. `app/docs/RELATO-ARQUIVO.md:44954`.
+
+Consulta somente leitura, universo exposto e divergência atual:
+
+```python
+qs = alcance_celulas_geradas(hoje=hoje)
+qs.count()
+qs.order_by().values("colaborador_id").distinct().count()
+
+medir(hoje + timedelta(days=1), None, hoje=hoje)
+```
+
+`app/ponto/services/cadastro_futuro.py:8-34`, `app/ponto/services/vigia_cadastro_futuro.py:24-99`.
+
+Uma consulta histórica por `CelulaDia.regenerada_em__date=18/11`, `data__range=(19/11,20/11)` e `origem='gerada'`, cruzada com `LogAuditoria` de ação `regenerar_celulas_vinculo`, mede reescritas gravadas candidatas. O DNA anterior registra somente a última regeneração, por isso o DRY histórico exato exige a foto da base. `app/escala/models.py:1840-1880`, `app/core/models.py:285-310`, `app/ponto/portas/celula.py:439-457`.
+
+**Desenho mínimo:** nenhum trecho de negócio a mudar por esse achado. Guardas já existentes atendem a correção do futuro na origem. A obra mãe consta em `app/docs/BACKLOG.md:3431-3432`.
+
+| Caso pela regra | Mutante que deve morrer |
+|---|---|
+| `hoje=18/11`, sem `desde`: geradas divergentes 19, 20 e 21/11 mudam, dias ≤18 ficam | `data__gte=hoje`, teto da competência |
+| Com `desde=21/11`, dias 19–20 ficam | Remover filtro `desde` |
+| Editada permanece | Remover filtro de origem |
+| Dia de outro vínculo permanece | `d2_sem_juiza` |
+| Juíza calada e vínculo elegível segue à porta | `d2_juiza_calada_barra` |
+| Nenhuma célula nova, segunda execução idempotente | Estender horizonte ou reescrever DNA igual |
+
+Referências dos testes existentes em `app/ponto/tests/test_cadastro_futuro_sem_banco.py:499,504,523,529,737,846`, `app/ponto/tests/test_residuo_alem_da_competencia.py:58-83,106-115`, `app/ponto/tests/test_cadastro_futuro_c5b.py:31-35,122-145`. Execução [nao verificado].
+
+Leis L-020, L-007, L-026, L-128 (`app/docs/LEIS.md:71,65,77,152`), D1/D3 (`app/docs/PROMPTS.md:2179`). A proteção do pouso da cura consta em `app/docs/PROMPTS.md:2518`, com a distinção do DRY em `app/docs/RELATO-ARQUIVO.md:44954`. Perguntas de lei para manter o comportamento atual: 0.
+
+Trechos para o construtor, `app/ponto/services/cadastro_futuro.py:23-29,58-67`:
+
+```python
+qs = CelulaDia.objects.filter(origem='gerada', data__gt=hoje)
+if colaborador_id is not None:
+    qs = qs.filter(colaborador_id=colaborador_id)
+if desde is not None:
+    qs = qs.filter(data__gte=desde)
+if datas is not None:
+    qs = qs.filter(data__in=datas)
+```
+
+```python
+if dias and not substitui_dono:
+    from escala.alimentacao import vinculos_dos_dias
+    dono = vinculos_dos_dias((ec.colaborador_id, d) for d in dias)
+    dias = [d for d in dias if dono[(ec.colaborador_id, d)] is None
+            or dono[(ec.colaborador_id, d)].pk == ec.pk]
+total = 0
+for dia in dias:
+    total += regenerar_celulas_vinculo(
+        ec, dia, dia, hoje=hoje, estender_horizonte=False, **opcoes)
+return total
+```
+
+
 
 ## 19/12 18:19 · sessao 77f76c42bf43 · BUG-ORFAO-COM-PAR · leitura · origem=Code
 
@@ -1769,363 +1955,4 @@ Casos pela regra proposta, limite 15: ciência 20→20 ou 20→35 permanece, 20�
 
 Leis aplicáveis L-001, L-002, L-003, L-006, L-007, L-095, L-097, L-099, L-110 e L-123 (`app/docs/LEIS.md:59-65,115,117,124,138,146`). Padrões existentes escritor/juiz único e projeção reconstruível (`app/docs/GLOSSARIO.md:12,24`).
 
-## 19/12 18:02 · sessao 547d24becdd3 · A4-PUSH-E-BOTAO-DA-ESPERA · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: Code comprova REDs, mutantes e suite | onde: app/ponto/services/ausencia.py:986
-
-Construção entregue nos cinco arquivos solicitados. `py_compile` retornou rc=0.
-
-- [Diff completo](</tmp/tmp.O4qQJhCq0U/A4-PUSH-E-BOTAO-DA-ESPERA.diff>) [nao verificado]
-- [r.md com D1–D7, censo de leitores, referências e três mutantes aplicáveis](</tmp/tmp.O4qQJhCq0U/r.md>)
-
-Os três mutantes passaram pelo `git apply --check`. A morte dos mutantes, os REDs e a suite permanecem **[nao verificado]**, conforme o rito solicitado. [nao verificado]
-
-## 19/12 18:00 · sessao 34ba68e7ed2d · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
-
-RESUMO: achado | proximo: medir a classe e preparar RED da porta humana | onde: app/ponto/services/veredito_celula.py:400
-
-## 1. JÁ FAZ?
-
-**Não.** A cura aprovada em 30/10 continua faltando em dois pontos.
-
-- **Oferta:** `resolver_dia_oferecido` aceita os status `falta`, `irregular`, `aberto` e `sem_certidao`. `folga_trabalhada` está ausente. Uma folga sem lavra ou com turno aberto pode oferecer o botão pelas condições atuais. `app/colaboradores/services/calendario.py:93-104` · `app/ponto/status_dia.py:157-163,290-305`.
-- **Botão:** quando aparece, oferece «Trabalhou no horário da escala». `app/templates/ponto/partials/_veredito_dia.html:34-36,50`.
-- **Recusa:** o tratador rejeita expressamente qualquer dia cuja grade seja diferente de `trabalho`:
-
-  ```python
-  if dd0.get('tipo_dia') != 'trabalho':
-      return {'ok': False, ...}
-  ```
-
-  A mensagem é «a escala nao preve trabalho nesse dia (...) -- nada a materializar». `app/ponto/services/veredito_celula.py:399-401`.
-
-| Outra porta | O que entrega hoje |
-|---|---|
-| Pauta DP | Encaminhamento humano. Marcar feita grava a conclusão da pauta. `app/templates/colaboradores/partials/_calendario_grade.html:160` · `app/pautas/services.py:256-275` |
-| Gestão de HE | Decisão de autorização ou recusa de HE e recálculo. `app/ponto/portas/he.py:194-250` |
-| Inverter tipo | Corrige uma batida por clique pelo escritor autorizado. É solução parcial disponível hoje. `app/ponto/views.py:3433-3442` |
-| Declarar folga | Declara a folga e fecha o fio. `app/ponto/services/declarar_dia.py:179-210` |
-
-A cura integral em um clique permanece ausente. `app/ponto/services/veredito_celula.py:400-401`.
-
-## 2. Estado da classe e validade do aval
-
-**O aval continua de pé, sujeito às guardas posteriores.**
-
-- A obra permanece registrada na fila 2. `app/docs/BACKLOG.md:1159`.
-- R1-FLIP-NAO-VIROU encerrou a medida dos casos de trabalho. A folga sem marco permaneceu com dono BATIDA. `app/docs/BACKLOG.md:1961`.
-- RESOLVER-PASSA-NA-FRENTE pousou com a solução do fio e das perguntas abertas. A recusa de folga sobreviveu. `app/docs/BACKLOG.md:2183` · `app/ponto/services/veredito_celula.py:400`.
-- Os cortes posteriores exigem motivo quando há pergunta aberta, encerramento sob trava e recusa de dia trancado. Permitem nova decisão humana após correção. `app/docs/CORTES.md:694,708,717`.
-- O corte de 06/12 exige presença apurável e atribuição pelo dia do turno. `app/docs/CORTES.md:720`.
-- Há registro de sondagem em 18/12. O resultado numérico está [nao verificado]. `app/docs/RELATO.md:11707,11710`.
-
-A entrada em construção depende da medida e da ordem vigente da fila. `app/docs/CORTES.md:792`.
-
-## 3. Censo das portas
-
-| Elemento | Escritores e leitores |
-|---|---|
-| `flip_tipo` | Chamadores de produção: inversão manual, veredito do dia e comando automático existente. `app/ponto/views.py:3440` · `app/ponto/services/veredito_celula.py:484` · `app/ponto/management/commands/flip_automatico.py:55-85` |
-| Tipo gravado e trilha | `flip_tipo` delega a escrita física a `anotar`. `flips_de` lê a auditoria e alimenta o calendário. `app/ponto/services/flip_batida.py:49-60,64-103` · `app/colaboradores/services/calendario.py:728,760-764` |
-| `veredito_celula` | POST avulso e lote chegam ao mesmo despachante. `declarar_dia` também o chama para falta. `app/ponto/views.py:3512-3566` · `app/ponto/services/declarar_dia.py:213-219` |
-| Veredito persistido | `fechar_o_fio_do_dia` encerra perguntas, chama `lavrar_veredito` e reconcilia chamados. Calendário e app leem a decisão. `app/ponto/services/veredito_celula.py:208-245` · `app/ponto/portas/celula.py:1705-1739` · `app/colaboradores/services/calendario.py:528-531` · `app/api/views.py:1397-1402` |
-| `resolver_dia_oferecido` | Juiz TT11. Alimenta o campo do calendário, a consulta plural e a tarefa do dia, da qual o vigia lê a oferta. `app/core/juizes.py:762` · `app/colaboradores/services/calendario.py:186-218,221-267,897-904` · `app/chamados/services/tarefa_do_dia.py:758-774` |
-
-**Travas, guardas e efeitos**
-
-| Porta | Contrato atual |
-|---|---|
-| Flip | Atomic, trava colaborador → batida, relê a linha, recusa retratada e competência aprovada/exportada. Recomputação de turnos ±2 dias, com recálculo por evento. `app/ponto/services/flip_batida.py:10-61` · `app/ponto/janelas.py:87-104` · `app/ponto/registro_batida.py:267-277` |
-| Veredito | Atomic, trava colaborador, consulta C20, exige motivo quando há pergunta aberta. Flips consultam também as demais datas atingidas. Recomputação ±1 dia, lavra e fechamento do fio. `app/ponto/services/veredito_celula.py:365-384,472-498,523-534` |
-| Pós-veredito | Rejulga o trecho, reapura furos e adesão, preservando as decisões humanas. `app/ponto/views.py:3572-3576` · `app/colaboradores/services/pos_vinculo.py:56-103` |
-| Oferta | Leitura pura. Passado, pergunta aberta ou último recurso, status D4 e ausência de recusa de precedência. A apresentação consulta a tranca do acervo. `app/colaboradores/services/calendario.py:96-104,142-165,178-183` |
-
-**Achado de desenho:** competência entregue pelo K6, competência aprovada/exportada do fechamento individual e tranca C20 são guardas distintas. O ramo novo precisa verificá-las inclusive quando houver zero flips. A serialização da entrega exige trava da empresa antes da trava do colaborador. `app/ponto/services/veredito_celula.py:259-267,372-374` · `app/ponto/janelas.py:87-104` · `app/folha/export.py:599-618,668-706`.
-
-## 4. Matriz pela regra, antes do código
-
-| Caso | Resposta esperada | Fundamento |
-|---|---|---|
-| E,S,S,E | Dois flips, resulta E,S,E,S. Lavra `trabalhou`. | `app/docs/BACKLOG.md:1159` |
-| E,S,E,S | Zero flips. Lavra e fecha o fio. | `app/docs/PROMPTS.md:1666` |
-| Ímpar | Recusa explicada, zero alteração. | `app/docs/PROMPTS.md:1666` |
-| Dia de trabalho | Comportamento atual. | `app/docs/BACKLOG.md:1159` |
-| Competência exportada | Recusa integral, inclusive se os tipos estiverem certos. | `app/ponto/janelas.py:87-104` · `app/docs/CORTES.md:717` |
-| Retratada no meio | Excluir da apuração antes de contar e ordenar. Preservar o registro retratado. | `app/docs/LEIS.md:76` |
-| Virada da meia-noite | Considerar as batidas atribuídas à mesma jornada pelo T1. | `app/ponto/turnos.py:3027-3054` · `app/docs/LEIS.md:119` |
-| Seis ou mais batidas | Número par admite alternância E,S repetida. | `app/docs/PROMPTS.md:1666` |
-| Batidas intocáveis | Recusa se a correção exigir retipá-las. Grupo misto fica fora do alcance literal do aval. | `app/ponto/services/veredito_celula.py:20,420-421` · `app/docs/LEIS.md:110` |
-| Dia já com veredito | Respeitar a decisão existente. Repetição idempotente e nova decisão mediante ato humano autorizado. | `app/ponto/portas/celula.py:1694-1717` · `app/docs/CORTES.md:694` |
-
-## 5. Desenho mínimo
-
-**Juízes novos = 0.** `app/docs/BACKLOG.md:1159`.
-
-| Sítio | Mudança proposta |
-|---|---|
-| `app/colaboradores/services/calendario.py:93-104` | Ampliar o TT11 para folga efetiva com batidas. Consumir a faixa da precedência A2 já existente. |
-| `app/colaboradores/services/calendario.py:214-217,848-862,897-904` | Alimentar a mesma oferta na tela e na consulta plural. Preservar a guarda de competência corrente sem pergunta. |
-| `app/templates/ponto/partials/_veredito_dia.html:34-36,50` | Exibir «Trabalhou — as batidas valem na ordem em que foram feitas» para a folga. |
-| `app/ponto/services/veredito_celula.py:365-384` | Para o ato novo, compor a trava de entrega, C20 e as guardas existentes antes das escritas. |
-| `app/ponto/services/veredito_celula.py:399-402` | Inserir o tratamento de folga junto à recusa atual, reconhecendo folga efetiva pela A2 e pela grade. |
-| `app/ponto/services/veredito_celula.py:480-498,514-534` | Reutilizar o escritor do flip, recomputação e fechamento do fio. Garantir célula para lavrar a decisão pela porta existente. |
-
-O núcleo da mudança é ordenar as batidas apuráveis atribuídas pelo T1 por `(timestamp, pk)`, verificar paridade e intocáveis, e inverter exclusivamente os tipos divergentes, com esta chamada:
-
-```python
-flip_tipo(
-    b,
-    request=request,
-    autor=autor,
-    motivo='folga trabalhada: tipos pela ordem, decisao do admin',
-    acao_log='veredito_flip',
-)
-```
-
-`app/ponto/turnos.py:2992-3054,3158-3163` · `app/ponto/services/veredito_celula.py:480-484` · `app/docs/BACKLOG.md:1159`.
-
-**Ponto obrigatório do RED:** qualquer flip recusado deve reverter o ato inteiro da folga. Hoje o laço admite erro parcial e o rollback só ocorre quando há erros sem ações. A repetição também deve provar ausência de novos flips e de duplicação da decisão. `app/ponto/services/veredito_celula.py:485-487,511-534` · `app/ponto/portas/celula.py:1710-1717`.
-
-Ficam fora cron, motor, autorização de HE, retipagem por outro escritor, fallback de data e cura geral do POST sem oferta, que possui dívida própria. `app/docs/BACKLOG.md:1159,2184`.
-
-## 6. Arquivos em comum
-
-| Obra | Interseção |
-|---|---|
-| REABRIR-QUESTIONARIO-DESTRUTIVO | **0 arquivos** no desenho acima. Os sítios da outra obra estão em `app/chamados/services/acoes_disputa.py:106-121,241`, `app/chamados/views.py:1416`, `app/templates/chamados/partials/modal_fio.html:407`, `app/templates/chamados/detalhe_local.html:325`. |
-| AVISO-ABONO-EM-DIA-TRABALHADO | **1 arquivo**, `app/ponto/services/veredito_celula.py:535-541`. Fatia 1 consta no ar, fatia 2 aberta. `app/docs/BACKLOG.md:2920-2921`. |
-
-## 7. Consulta ORM — somente leitura e contagem
-
-Universo: pessoas distintas e pares pessoa-dia com folga efetiva, número positivo e par de batidas apuráveis e tipos divergentes de E/S. Competências pelo corte de cada empresa. Os últimos 90 dias incluem hoje. A contagem inclui exportadas e intocáveis para medir a classe bruta.
-
-Fontes da consulta: `app/ponto/janelas.py:22-69` · `app/ponto/turnos.py:2992-3054,3380-3383` · `app/ponto/precedencia.py:466-489` · `app/ponto/services/simular_dia.py:5-8`.
-
-```python
-from collections import defaultdict
-from datetime import datetime, time, timedelta
-
-from django.utils import timezone
-from colaboradores.models import Colaborador
-from ponto.janelas import janela_fechamento
-from ponto.turnos import CargaDaJanela, batidas_apuraveis
-from ponto.precedencia import fatos_do_periodo
-from ponto.services.simular_dia import grade_dia
-
-agora = timezone.now()
-hoje = timezone.localdate(agora)
-periodos = ('11/2026', '12/2026', '90d')
-
-colabs = list(Colaborador.objects.filter(
-    pk__in=batidas_apuraveis(None)
-        .filter(timestamp__lte=agora).values('colaborador_id')
-).select_related('empresa'))
-
-janelas = {
-    c.pk: dict(zip(periodos, (
-        janela_fechamento(11, 2026, c.empresa),
-        janela_fechamento(12, 2026, c.empresa),
-        (hoje - timedelta(days=89), hoje),
-    )))
-    for c in colabs
-}
-
-pessoas = {p: set() for p in periodos}
-dias = dict.fromkeys(periodos, 0)
-
-if colabs:
-    ini = min(a for j in janelas.values() for a, z in j.values())
-    carga = CargaDaJanela(colabs, ini, hoje)
-
-    for c in colabs:
-        mapa = carga.dia_das_batidas(c, ate=agora)
-        tipos = defaultdict(list)
-
-        for b in batidas_apuraveis(c).filter(
-            pk__in=mapa, timestamp__lte=agora
-        ).order_by('timestamp', 'pk'):
-            d = mapa[b.pk]
-            if d is not None and ini <= d <= hoje:
-                tipos[d].append(b.tipo)
-
-        fatos = fatos_do_periodo(
-            c, ini, hoje,
-            celulas_geradoras=carga.celulas_de(c.pk, ini, hoje),
-            diagnosticar=True,
-        )
-
-        for d, ts in tipos.items():
-            if len(ts) % 2 or ts == ['E', 'S'] * (len(ts) // 2):
-                continue
-            if fatos[d].get('faixa') != 'folga':
-                continue
-
-            j0 = timezone.make_aware(datetime.combine(d, time.min))
-            bs = list(batidas_apuraveis(c).filter(
-                timestamp__gte=j0,
-                timestamp__lt=j0 + timedelta(days=2),
-                timestamp__lte=agora,
-            ).order_by('timestamp', 'pk'))
-
-            _, dd = grade_dia(c, bs, d, agora=agora)
-            if dd.get('tipo_dia') != 'folga':
-                continue
-
-            for p, (a, z) in janelas[c.pk].items():
-                if a <= d <= z:
-                    pessoas[p].add(c.pk)
-                    dias[p] += 1
-
-for p in periodos:
-    print(p, len(pessoas[p]), dias[p])
-```
-
-| Período | Pessoas | Dias |
-|---|---:|---:|
-| 11/2026 | [nao verificado] | [nao verificado] |
-| 12/2026 | [nao verificado] | [nao verificado] |
-| Últimos 90 dias | [nao verificado] | [nao verificado] |
-
-## 8. Perguntas de lei
-
-**0 no escopo literal aprovado.** Candidatas conferidas:
-
-| Lei | Resposta aplicável |
-|---|---|
-| L-007, L-025 | Escritor único, trilha e exclusão das retratadas. `app/docs/LEIS.md:65,76` |
-| L-073, L-085, L-132 | Bordas temporais, dia da jornada e troca de vínculo. `app/docs/LEIS.md:102,119,155` |
-| L-081 | Cura mais restritiva diante das alternativas. `app/docs/LEIS.md:110` |
-| L-087, L-115 | Desempate por marcos e alcance da regra posicional. O ato humano sem marco está expresso no aval de 30/10. `app/docs/LEIS.md:121,158` · `app/docs/PROMPTS.md:1483,1666` |
-| L-090, L-092, L-113 | Competência e tratamento da exportada. Permanecem as guardas específicas das portas. `app/docs/LEIS.md:125,127,160-161` |
-| L-097, L-099 | HE tem decisão própria. A correção da batida pertence ao admin. `app/docs/LEIS.md:117,124` |
-| L-114 | Matriz pela regra e prova de idempotência. `app/docs/LEIS.md:159` |
-
-**PRONTO ainda pendente:** col502, 10/10, chamado #35892, resolvido em um clique na sombra. `app/docs/BACKLOG.md:1159`. Resultado [nao verificado].
-
-Leitura somente, nenhum arquivo criado ou alterado. A cópia não contém metadados Git acessíveis para confirmar o hash. Algumas janelas de leitura excederam as aproximadamente 120 linhas solicitadas. [nao verificado] quanto ao hash e à execução dos testes. [nao verificado]
-
-## 19/12 17:57 · sessao f15461f8e7db · - · - · origem=Ronald (tmux)
-
-**Item 7 — consulta ORM de leitura para contagem total.**
-
-O período é a competência pelo corte da empresa, usando `janela_fechamento`; a competência não corresponde ao mês civil (`app/ponto/janelas.py:22-33,48-69`). O dia de cada batida vem de `CargaDaJanela.dia_das_batidas`, incluindo a atribuição pelo juiz de turno que atravessa a meia-noite (`app/ponto/turnos.py:3027-3054,3380-3383`). Batida viva tem `retratada_em IS NULL`, inclusive pendente de aprovação (`app/ponto/turnos.py:2992-2998,3014-3024`).
-
-```python
-from collections import defaultdict
-from datetime import datetime, time, timedelta
-
-from django.utils import timezone
-from colaboradores.models import Colaborador
-from ponto.janelas import janela_fechamento
-from ponto.turnos import CargaDaJanela, batidas_apuraveis
-from ponto.precedencia import fatos_do_periodo
-from ponto.services.simular_dia import grade_dia
-
-agora = timezone.now()
-hoje = timezone.localdate(agora)
-nomes = ('11/2026', '12/2026', '90d')
-cs = list(Colaborador.objects.filter(
-    pk__in=batidas_apuraveis(None)
-    .filter(timestamp__lte=agora).values('colaborador_id')
-).select_related('empresa'))
-
-js = {
-    c.pk: dict(zip(nomes, (
-        janela_fechamento(11, 2026, c.empresa),
-        janela_fechamento(12, 2026, c.empresa),
-        (hoje - timedelta(days=89), hoje),
-    ))) for c in cs
-}
-
-pessoas = {s: set() for s in nomes}
-dias = dict.fromkeys(nomes, 0)
-
-if cs:
-    ini = min(a for j in js.values() for a, z in j.values())
-    carga = CargaDaJanela(cs, ini, hoje)
-    for c in cs:
-        mapa = carga.dia_das_batidas(c, ate=agora)
-        tipos = defaultdict(list)
-        for b in batidas_apuraveis(c).filter(
-            pk__in=mapa, timestamp__lte=agora
-        ):
-            d = mapa[b.pk]
-            if d is not None and ini <= d <= hoje:
-                tipos[d].append(b.tipo)
-
-        fatos = fatos_do_periodo(
-            c, ini, hoje,
-            celulas_geradoras=carga.celulas_de(c.pk, ini, hoje),
-            diagnosticar=True,
-        )
-        for d, ts in tipos.items():
-            if not ts or len(ts) % 2 or ts == ['E', 'S'] * (len(ts) // 2):
-                continue
-            if fatos[d].get('faixa') != 'folga':
-                continue
-            j0 = timezone.make_aware(datetime.combine(d, time.min))
-            bs = list(batidas_apuraveis(c).filter(
-                timestamp__gte=j0,
-                timestamp__lt=j0 + timedelta(days=2),
-                timestamp__lte=agora,
-            ))
-            _, dd = grade_dia(c, bs, d, agora=agora)
-            if dd.get('tipo_dia') != 'folga':
-                continue
-            for s, (a, z) in js[c.pk].items():
-                if a <= d <= z:
-                    pessoas[s].add(c.pk)
-                    dias[s] += 1
-
-for s in nomes:
-    print(s, len(pessoas[s]), dias[s])
-```
-
-A consulta mede folga efetiva pela precedência A2, confirmada pela mesma grade do ramo `trabalhou` (`app/ponto/precedencia.py:415-431,466-489`, `app/ponto/services/simular_dia.py:5-8`, `app/ponto/services/veredito_celula.py:390-401`). Se a obra incluir feriado dispensado, a seleção da faixa deve incorporar `feriado`, que possui precedência própria (`app/ponto/precedencia.py:466-489`). `status_dia='folga_trabalhada'` sozinho incluiria outros fatos sem previsão (`app/ponto/status_dia.py:143-158`).
-
-O universo contado inclui todas as batidas vivas, mesmo protegidas ou em competência exportada. As restrições para o ato são distintas (`app/ponto/services/veredito_celula.py:20,417-424`, `app/ponto/janelas.py:87-104`). Resultado numérico [nao verificado], consulta não executada.
-
-## 19/12 17:55 · sessao a0fed11ec7ce · - · - · origem=Ronald (tmux)
-
-Censo concluído e repassado ao agente principal.
-
-- Três chamadores de `flip_tipo`: porta manual, `veredito_celula` e comando automático. Escritor, trava, guardas e rejulgamentos identificados. (`app/ponto/views.py:3434-3442`; `app/ponto/services/veredito_celula.py:480-498`; `app/ponto/management/commands/flip_automatico.py:52-85`)
-- TT11 hoje exclui `folga_trabalhada`. O status de uma folga com batidas é determinado pela lavra, antes de verificar irregularidade. (`app/colaboradores/services/calendario.py:93-104`; `app/ponto/status_dia.py:157-163`)
-- A cura exige verificar K6 mesmo quando todas as batidas já estão nos tipos certos. A trava da entrega precede a do colaborador. (`app/folha/export.py:599-618,668-706`)
-- Deve aproveitar o mapa T1 e o universo apurável para selecionar as batidas, inclusive na virada da meia-noite. (`app/ponto/turnos.py:2992-3054`)
-- A recusa de qualquer flip na folga deve impedir o fechamento parcial do ato. O ramo atual admite parcialidade quando existem ações bem-sucedidas. (`app/ponto/services/veredito_celula.py:485-487,511-528`)
-
-Nenhum arquivo alterado.
-
-## 19/12 17:55 · sessao 32a29894602e · - · - · origem=Ronald (tmux)
-
-**Obra ainda aberta.** `app/docs/BACKLOG.md:1159` conserva o aval de 30/10. `app/docs/RELATO.md:11707,11710` registra a sondagem sem resultado numérico fornecido. A recusa continua em `app/ponto/services/veredito_celula.py:398-399`.
-
-O aval continua aplicável à correção humana. O corte de 26/10 preserva o tipo gravado quando inexistem marcos, enquanto o de 30/10 autoriza expressamente a correção pelo admin (`app/docs/PROMPTS.md:1483,1666`). A R1-FLIP-NAO-VIROU foi encerrada como medida dos dias de trabalho (`app/docs/BACKLOG.md:1961`).
-
-Cortes posteriores:
-
-- Pergunta aberta exige motivo, trilha e encerramento pela porta existente. O supervisor pode corrigir e decidir novamente (`app/docs/CORTES.md:694,708,717`).
-- Presença apurável e atribuição pelo dia do turno (`app/docs/CORTES.md:720`).
-- A entrada efetiva na fila depende da medição de impacto, pelo corte REGISTRO-LIMPO (`app/docs/CORTES.md:792`).
-- Exportada tem duas guardas distintas. O recálculo segue L-113 (`app/docs/LEIS.md:160-161`). O flip exige reabertura de competência aprovada/exportada (`app/ponto/janelas.py:87-104`) e o Resolver recusa dia trancado pelo C20 (`app/ponto/services/veredito_celula.py:374-375`).
-
-**Perguntas de lei = 0**, dentro do escopo literal aprovado. Candidatas lidas em `app/docs/LEIS.md`:
-
-- L-007:65, escritor e trilha.
-- L-025:76, exclusão de retratadas.
-- L-073:102, teto temporal.
-- L-081:110, cura mais restritiva.
-- L-097:117, decisão de HE própria.
-- L-085:119, dia de início.
-- L-087:121, marcos determinam papel quando existem.
-- L-099:124, dado BATIDA tratado pelo admin.
-- L-090:125, janela de competência.
-- L-092:127 e L-113:160-161, efeito da exportação.
-- L-132:155, jornada não atravessa troca de vínculo.
-- L-115:158, saída posicional limitada ao caso de pausa fechada.
-- L-114:159, matriz pela regra e idempotência.
-
-Casos com intocáveis incompatíveis com a alternância devem receber recusa integral, preservando `ORIGENS_INTOCAVEIS` e `aprovada_por_id` (`app/ponto/services/veredito_celula.py:20,420`, L-081). A implementação precisa evitar o sucesso parcial hoje admitido pelo fluxo de erros (`app/ponto/services/veredito_celula.py:479-486,512-514`).
-
-_5161 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5166 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
