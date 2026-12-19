@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 07:28** · publicado em **19/12/2026 07:29** (UTC-3)
+> Ultima resposta processada: **19/12/2026 07:32** · publicado em **19/12/2026 07:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 07:32 · sessao b628c24ccd31 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado 0 | proximo: Code executar ruff | onde: app/ponto/tests/test_intervalo_he_parcela_f13.py:186
+
+**Cura D1 e D2 aplicada. Diff integral:** [nao verificado]
+
+```diff
+diff --git a/app/ponto/tests/test_intervalo_he_parcela_f13.py b/app/ponto/tests/test_intervalo_he_parcela_f13.py
+index 191020ca9..23f3fa685 100644
+--- a/app/ponto/tests/test_intervalo_he_parcela_f13.py
++++ b/app/ponto/tests/test_intervalo_he_parcela_f13.py
+@@ -183,16 +183,16 @@ class IntervaloHEParcelaF13Test(SimpleTestCase):
+                 motor._previsto_min = {DIA: 480}
+                 motor._intervalo_desc_min = {DIA: 60}
+ 
+-                def parcela(a, z, base):
++                def parcela(motor, a, z, base):
+                     p = PeriodoCalculo(entrada=instante(a), saida=instante(z),
+                                        efetivo_entrada=instante(a), efetivo_saida=instante(z),
+                                        minutos_trabalhados=base)
+                     motor._escrever_he_por_par(p, base, p.efetivo_entrada, DIA)
+                     return p
+ 
+-                primeira = parcela('00:00', '09:00', 540)
+-                segunda = parcela('09:15', '18:15', 540)
+-                credito = parcela('18:30', '18:40', 10)
++                primeira = parcela(motor, '00:00', '09:00', 540)
++                segunda = parcela(motor, '09:15', '18:15', 540)
++                credito = parcela(motor, '18:30', '18:40', 10)
+                 credito.minutos_intrajornada_indenizada = 30  # destino único do juiz
+                 motor._reapurar_he_das_parcelas([segunda, primeira], [credito], DIA)
+                 self.assertEqual([p.minutos_intrajornada_indenizada for p in (primeira, segunda, credito)],
+```
+
+**Verificações**
+
+- Sintaxe válida. A tabela de símbolos confirma que `motor` passou de variável livre a parâmetro local. [nao verificado]
+- Nenhuma asserção, valor, caso ou nome de teste mudou. Confirmado por comparação da AST integral. [nao verificado]
+- `git diff --check` passou. Único arquivo alterado: `app/ponto/tests/test_intervalo_he_parcela_f13.py:186`.
+- Juízes novos: zero.
+
+**RED e mutante**
+
+O mutante consiste em reverter as quatro linhas alteradas, restaurando a captura de `motor` em `parcela`, na linha 190.
+
+- Ruff B023 na base e no mutante: [nao verificado].
+- Ruff na cura: [nao verificado]. Executável indisponível no ambiente.
+- Django e suíte: [nao verificado], conforme instrução. [nao verificado]
+
+Certificação reservada ao Code e ao opus verificador.
 
 ## 19/12 07:28 · sessao c0fd6e276fab · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -2701,15 +2752,4 @@ A auditoria foi feita por leitura estática. Execução atual dos testes e confi
 - **ESMERIL-V2/O243 espera Ronald.** Registrar PAREI no topo do RELATO na virada, com disparo manual. `app/docs/PROMPTS.md:3508`, `app/docs/BACKLOG.md:843,1932`.
 - **Demais filas têm condições próprias.** A fila congelada de 10/09 exige menos de 100 toques pendentes semanais. `app/docs/TICKETS.md:836-845`. O encerramento integral do estrutural exige quatro parâmetros. `app/docs/CORTES.md:693`. O faturamento exige também 15 invariantes zerados em sequência de rodadas. `app/docs/LEIS.md:143`.
 
-## 19/12 06:40 · sessao b39e39d684fb · - · - · origem=Ronald (tmux)
-
-- Grade viva: `escala.utils.grade_espelho_janela(c, batidas, ini, fim, hoje=hoje, agora=agora)`. O retorno contém `marcos`, `dias`, com dias ordenados `fim-i`. Capturar `minutos_realizados`, `minutos_previstos`, `realizado_sem_turno`, `realizado_turno_aberto`, `realizado_turno_longo` e `tipo_dia`. `app/escala/utils.py:2484-2504,1007-1025,2202-2232`.
-- Dono L-099: `InsumosDoDono(c, ini, fim, hoje, espelho={'resultado': resultado}, agora=agora, cadastro=cadastro_do_dia(c, escalas, celulas)).dono(dia)`. `app/ponto/management/commands/e6_oraculo.py:128-195, app/ponto/supra_juiz.py:162-187`.
-- Extra declarada: `ec.extra_declarada_do_dia(dia, celulas=celulas)`, com vínculo consultado pela autoridade `vinculo_do_dia`. `app/escala/models.py:1357-1386, app/escala/alimentacao.py:240`.
-- Janela desligada, vigência, saída desligada e piso vêm dos campos da empresa. Para medir piso efetivamente aplicado, observar `dentro_da_janela` durante chamadas reais aos clipadores, identificando sobra positiva e retorno verdadeiro. `app/ponto/motor_calculo_v2.py:1544-1567,1830-1836,1887-1891,1937-1939, app/ponto/janela_he.py:72-137,194-200`.
-- L-084 deixa carimbos em `_janela_fora_por_l084` e no relato `dias_cadastro_x_realidade`. Observar todos os motores das fatias, pois a autoridade devolve somente a última instância. `app/ponto/motor_calculo_v2.py:1754-1757,1792-1812,2239-2257, app/ponto/services/espelho.py:1250-1255`.
-- O custo da grade pode crescer no intermitente, cujo início de reserva alcança 60 dias adicionais. `app/escala/utils.py:1579-1600`.
-
-As assinaturas foram conferidas na cópia local e encaminhadas ao agente principal. Execução e incidência efetiva [nao verificado].
-
-_4865 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4866 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
