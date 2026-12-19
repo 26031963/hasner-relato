@@ -1,7 +1,154 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:08** · publicado em **19/12/2026 18:08** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:14** · publicado em **19/12/2026 18:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:14 · sessao c33aaa682f62 · - · - · origem=Ronald (tmux)
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 19/12 18:13 · sessao 48729d4a52c3 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e opus verificar o diff | onde: app/ponto/services/veredito_celula.py:349
+
+Cura construída na cópia solicitada. `py_compile` e `git diff --check` passaram. Os seis mutantes passaram na conferência de aplicabilidade. Suíte, RED e morte dos mutantes [nao verificado]. [nao verificado]
+
+[Diff completo da obra](</tmp/tmp.wcYHcUEUvi/folga-trabalhada-resolve.diff>)
+
+## Decisões implementadas
+
+| Decisão | Evidência |
+|---|---|
+| D1 | Função pura compartilhada em `app/ponto/services/flip_batida.py:10`. |
+| D2 | Ramo próprio para folga em `app/ponto/services/veredito_celula.py:451`. |
+| D3 | Universo apurável, ordenação, recusa sem batidas e quantidade ímpar em `app/ponto/services/veredito_celula.py:358`. |
+| D4 | Proteção das batidas intocáveis a inverter em `app/ponto/services/veredito_celula.py:366`. |
+| D5 | Três guardas antes das escritas em `app/ponto/services/veredito_celula.py:371`. |
+| D6 | Flip com autor e motivo, releitura do dia e rollback em `app/ponto/services/veredito_celula.py:383`, `:393` e `:455`. |
+| D7 | Zero inversões, geração da célula, fechamento do fio e idempotência em `app/ponto/services/veredito_celula.py:460`, `:578` e `:588`. |
+| D8 | Predicado ampliado e fato calculado sobre batidas carregadas em `app/colaboradores/services/calendario.py:96` e `:788`. |
+| D9 | Explicação e botão em `app/templates/ponto/partials/_veredito_dia.html:35` e `:55`. |
+| D10 | Alterações restritas aos sete arquivos indicados. [Diff](</tmp/tmp.wcYHcUEUvi/folga-trabalhada-resolve.diff:1>). |
+| D11 | Dezoito testes com relógio congelado, serviço real, view real e consulta plural. `app/ponto/tests/test_folga_trabalhada_resolve.py:35`. |
+
+## Leitores da oferta
+
+- A tarefa do dia passa a publicar `resolver_dia`, `admin`, `porta_acao` quando a nova oferta alcança um dia elegível sem outra porta. `app/chamados/services/tarefa_do_dia.py:758` e `:853`.
+- O vigia lê essa porta publicada. Nos dias de seu universo, ela conta como fio vivo e porta alcançável do admin. `app/chamados/services/vigia_fio.py:391`, `:406` e `:644`.
+- A paridade da consulta plural e a publicação da tarefa têm teste específico. `app/ponto/tests/test_folga_trabalhada_resolve.py:345` e `:382`.
+
+## Mutantes para o Code
+
+Aplicar individualmente sobre a cura com `git apply --recount --unidiff-zero`. A aplicabilidade foi conferida com `--check`. Os resultados esperados abaixo permanecem [nao verificado].
+
+### M1 — Ímpar aceito
+
+Deve falhar `test_impar_recusa_com_contagem_e_sem_escrita` (`app/ponto/tests/test_folga_trabalhada_resolve.py:153`).
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -363,2 +362,0 @@
+-    if len(batidas) % 2:
+-        return False, ['Há %d batidas no dia (número ímpar). Corrija uma batida antes de resolver.' % len(batidas)]
+```
+
+### M2 — Intocável invertida
+
+Devem falhar os testes de batida manual e validada a inverter (`app/ponto/tests/test_folga_trabalhada_resolve.py:178` e `:190`).
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -366,4 +365,0 @@
+-    for b in inversoes:
+-        if b.origem in ORIGENS_INTOCAVEIS or b.aprovada_por_id:
+-            return False, ['Batida das %s intocável. Corrija o dia antes de resolver.' %
+-                           timezone.localtime(b.timestamp).strftime('%d/%m %H:%M')]
+```
+
+### M3 — Guardas de competência removidas
+
+Devem falhar os testes de competência aprovada, entregue e trancada, todos com zero inversões (`app/ponto/tests/test_folga_trabalhada_resolve.py:209`, `:219` e `:230`).
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -371,10 +370,0 @@
+-    if dia_da_pergunta_trancado(colaborador=colaborador, dia=data):
+-        return False, ['Competência trancada.']
+-    if colaborador.empresa_id is not None:
+-        _, fim = janela_atual(data, colaborador.empresa)
+-        if competencia_entregue(colaborador.empresa_id, fim.month, fim.year):
+-            return False, ['Competência do dia do turno entregue.']
+-    for b in batidas:
+-        msg = competencia_fechada(colaborador, b.timestamp, data_turno=data)
+-        if msg:
+-            return False, [msg]
+```
+
+### M4 — Recusa do segundo flip preserva o primeiro
+
+Deve falhar `test_segundo_flip_recusado_desfaz_o_primeiro_e_sua_trilha` (`app/ponto/tests/test_folga_trabalhada_resolve.py:263`).
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -455 +454,0 @@
+-                    transaction.set_rollback(True)
+```
+
+### M5 — Retratada entra na conta
+
+Deve falhar `test_retratada_no_meio_nao_conta` (`app/ponto/tests/test_folga_trabalhada_resolve.py:165`). O mutante reintroduz a retratada explicitamente, pois o próprio `dia_das_batidas` já a exclui (`app/ponto/turnos.py:3153`).
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -360 +360,5 @@
+-    batidas = list(batidas_apuraveis(colaborador).filter(pk__in=ids).order_by('timestamp', 'pk'))
++    from django.db.models import Q
++    from ponto.models import Batida
++    batidas = list(Batida.objects.filter(colaborador=colaborador).filter(
++        Q(pk__in=ids) | Q(retratada_em__isnull=False, timestamp__date=data)
++    ).order_by('timestamp', 'pk'))
+```
+
+### M6 — Folga em ordem sem pergunta oferecida
+
+Deve falhar `test_oferta_tela_e_plural_concordam_so_folga_par_fora_da_ordem` (`app/ponto/tests/test_folga_trabalhada_resolve.py:345`).
+
+```diff
+diff --git a/app/colaboradores/services/calendario.py b/app/colaboradores/services/calendario.py
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -107,2 +107 @@
+-                     or (dia.get('status') == 'folga_trabalhada'
+-                         and (pergunta_aberta or dia.get('batidas_pares_fora_da_ordem')))))
++                     or dia.get('status') == 'folga_trabalhada'))
+```
+
+## Demais alvos do RED-CERTO
+
+| Mutação proposta | Teste que deve falhar | [nao verificado]
+|---|---|
+| Suprimir flips ou alterar motivo e autor | `test_folga_trabalhada_resolve.py:117` |
+| Suprimir geração da célula sem pergunta | `test_folga_trabalhada_resolve.py:142` |
+| Recusar intocável que já está correta | `test_folga_trabalhada_resolve.py:200` |
+| Selecionar batidas pela data civil | `test_folga_trabalhada_resolve.py:241` |
+| Limitar a correção a quatro batidas | `test_folga_trabalhada_resolve.py:252` |
+| Suprimir a verificação de deslocamento do dia | `test_folga_trabalhada_resolve.py:281` |
+| Registrar novamente a mesma decisão | `test_folga_trabalhada_resolve.py:305` |
+| Aplicar a regra de folga em dia de trabalho | `test_folga_trabalhada_resolve.py:322` |
+| Suprimir o texto específico da folga na tela | `test_folga_trabalhada_resolve.py:345` |
+| Suprimir a oferta por pergunta aberta | `test_folga_trabalhada_resolve.py:382` e `:421` |
+
+A certificação funcional permanece pendente do Code e do opus verificador [nao verificado].
 
 ## 19/12 18:08 · sessao 22c9802312b4 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1971,147 +2118,4 @@ O censo das consultas diretas encontra cálculo e defeito mensal do vínculo, ca
 
 A prévia do Plano requer preservação da simulação em memória, pois acrescenta e retira dias ainda não gravados antes de chamar o cálculo. `app/escala/folgas.py:725-742`. O C5 ainda aplica regra própria, excluindo exportadas, e pode contar foto de calendário do vínculo velho. `app/chamados/management/commands/auditar_invariantes_chamados.py:1564-1584`.
 
-## 19/12 17:50 · sessao a22007e0c10a · - · - · origem=Ronald (tmux)
-
-**Achado confirmado.** O gerador ainda filtra exclusivamente o próprio vínculo, embora o juiz reconheça a folga manual pertencente à pessoa. `app/escala/models.py:1430-1438,1459-1467`; `app/ponto/precedencia.py:226-271`.
-
-Chamadores diretos de produção:
-
-- Leitor com fallback — `app/escala/models.py:1243`.
-- Regeneração e geração periódica — `app/ponto/portas/celula.py:341,1465`.
-- Precedência — `app/ponto/precedencia.py:434`.
-- Projeção do Plano de Folgas — `app/escala/folgas.py:741`.
-- Vigia — `app/ponto/services/vigia_cadastro_futuro.py:85`.
-- Censo e tripwire — `app/ponto/management/commands/censo_col900.py:115`, `app/ponto/management/commands/tripwire_celulas.py:27`.
-- Correção retroativa — `app/colaboradores/management/commands/corrigir_escala_retroativa.py:120`.
-
-Desenho proposto: perguntar ao juiz antes da aritmética, transportar suas candidatas em lote por pessoa, preservar o contrato separado da foto de fase e remover os filtros diretos do gerador junto com a entrada da ALLOWLIST. `app/escala/models.py:1399-1521`; `app/escala/alimentacao.py:83-104`; `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:160-181`.
-
-A consulta do juiz é pura depois da carga. O cálculo atual pode executar até quatro consultas FolgaDia por dia. A carga por pessoa e período custa uma consulta e permite eliminar as consultas diárias. `app/ponto/precedencia.py:226-251`; `app/escala/models.py:1436-1438,1459-1460,1506-1511`.
-
-A alteração de código deixa intacto o passivo já gravado até um ato de regeneração. O cron pula células existentes futuras, e a regeneração formal protege células humanas e competências exportadas na operação ordinária. `app/ponto/portas/celula.py:336-365,1474-1491`. Contagens efetivas de produção [nao verificado].
-
-## 19/12 17:47 · sessao bb203f52405e · ROTULO-APLICADA-SEM-BATIDA · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code executar suite, RED e mutantes | onde: app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:87
-
-**Obra ROTULO-APLICADA-SEM-BATIDA construída.** [nao verificado]
-
-[Diff completo contra a base 90bcd7b](</tmp/tmp.d94r96Tq9s/ROTULO-APLICADA-SEM-BATIDA.diff>).
-
-`py_compile` passou nos dez arquivos indicados. `git diff --check` passou. Os quatro mutantes tiveram sua aplicabilidade conferida. Suite, RED e execução dos mutantes ficam pendentes da certificação pelo Code. [nao verificado]
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D1 | `RAMOS_COM_BATIDA` declara os três ramos do juiz existente. `app/chamados/juizes.py:752` |
-| D2 | Uma chamada ao juiz detalhado fornece `prova_batida` e o motivo da resolução. `app/chamados/services/explicador.py:122` |
-| D3 | Preservada a semântica de `gravou=False`. `app/chamados/services/explicador.py:136` |
-| D4 | Resumo distingue batida provada, outra via e recusa. Ausência da chave equivale a prova ausente. `app/chamados/services/desenlace.py:67` |
-| D5 | Testemunha retorna `carimbada`, com o mesmo custo de leitura. `app/chamados/services/materializacao.py:954,975` |
-| D6 | Censo não encontrou leitor do literal nos arquivos vedados. `app/chamados/services/fio.py:380,599`, `app/templates/chamados/partials/modal_fio.html:237` |
-| D7 | Oito cenários solicitados e um cenário adicional de validada sem gravar juntamente com outra via. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:87` |
-| D8 | Expectativas e dublê migrados conforme o censo abaixo. |
-
-## Censo D5
-
-**Expectativas migradas:**
-
-- `app/chamados/tests/test_estado_aplicacao.py:75`
-- `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:123`
-- `app/chamados/tests/test_bug_par_projetado.py:1168,1173,1213`
-
-**Leitores de produção inspecionados:**
-
-- Fio e guarda de validação. `app/chamados/services/fio.py:362,380,599`
-- Explicador, que consulta os estados de recusa. `app/chamados/services/explicador.py:134`
-- Calendário, que consulta `aplicavel` e `ja_satisfeita`. `app/colaboradores/services/calendario.py:126`
-- Tags e modal. `app/chamados/templatetags/chamados_tags.py:164`, `app/templates/chamados/partials/modal_fio.html:237`
-
-As referências históricas a `aplicada` em `app/chamados/tests/test_badge_via_paridade.py:2,32` são mensagens do teste cuja expectativa continua sendo `recusada_paridade`.
-
-Preservados os homônimos em `app/core/intake_conversa.py:18`, `app/core/views_ia.py:892` e `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:191,263,275`.
-
-## D8 — Dublês
-
-- Migrado o item resolvido sintético para `prova_batida=True`. `app/chamados/tests/test_bug_par_projetado.py:312`
-- Acrescentado teste de item legado sem a chave. `app/chamados/tests/test_desenlace.py:40`
-- Nenhum dublê da projeção booleana alcançando diretamente o explicador foi localizado no censo estático. `app/chamados/tests/test_explicador_disputa.py:46`, `app/chamados/tests/test_o261_paridade_respeita_a_lampada.py:202`. Alcance transitivo em execução [nao verificado].
-
-## RED-CERTO
-
-Razões esperadas de falha contra a base, pendentes de execução.
-
-| Cenário | RED esperado | Teste | [nao verificado]
-|---|---|---|
-| Slot vivo | Prova ausente no item | `test_resumo_so_diz_gravado_com_batida.py:87` |
-| Célula absolveu | Resumo afirma gravado | `test_resumo_so_diz_gravado_com_batida.py:97` |
-| Caso misto | Resumo omite outra via | `test_resumo_so_diz_gravado_com_batida.py:107` |
-| Vinculada retratada | Trilha sem batida vira afirmação de gravado | `test_resumo_so_diz_gravado_com_batida.py:116` |
-| Recusa mais outra via | Contagem incompleta | `test_resumo_so_diz_gravado_com_batida.py:138` |
-| Validada sem gravar mais outra via | Contagem incompleta | `test_resumo_so_diz_gravado_com_batida.py:151` |
-| Madrugada do mesmo turno | Prova ausente no item | `test_resumo_so_diz_gravado_com_batida.py:161` |
-| Consultas | Resumo sem distinção entre provas | `test_resumo_so_diz_gravado_com_batida.py:171` |
-| Carimbo sem batida | Estado incorreto | `test_resumo_so_diz_gravado_com_batida.py:187` |
-| Item legado | Afirmação de gravado sem prova | `test_desenlace.py:40` |
-
-A conta estática da base é de cinco consultas, discriminadas no teste. A medição em execução permanece [nao verificado]. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:175,180`.
-
-## Mutantes
-
-**M1 — Todo ramo aprovado conta como batida.**
-
-Deve falhar `test_RED_celula_absolveu_sem_batida_e_outra_via`, linha 97.
-
-```diff
-diff --git a/app/chamados/services/explicador.py b/app/chamados/services/explicador.py
---- a/app/chamados/services/explicador.py
-+++ b/app/chamados/services/explicador.py
-@@ -124,1 +124,1 @@
--        prova_batida = ramo in RAMOS_COM_BATIDA
-+        prova_batida = veredito
-```
-
-**M2 — Desenlace ignora `prova_batida`.**
-
-Deve falhar `test_RED_uma_batida_e_uma_outra_via`, linha 107.
-
-```diff
-diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
---- a/app/chamados/services/desenlace.py
-+++ b/app/chamados/services/desenlace.py
-@@ -70,1 +70,1 @@
--            _outras = sum(1 for i in _itens if i.get('gravou') is not False and not i.get('prova_batida'))
-+            _outras = 0
-```
-
-**M3 — Recusa conta também como outra via.**
-
-Deve falhar `test_RED_recusa_e_outra_via_contam_uma_vez_cada`, linha 138.
-
-```diff
-diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
---- a/app/chamados/services/desenlace.py
-+++ b/app/chamados/services/desenlace.py
-@@ -70,1 +70,1 @@
--            _outras = sum(1 for i in _itens if i.get('gravou') is not False and not i.get('prova_batida'))
-+            _outras = sum(1 for i in _itens if not i.get('prova_batida'))
-```
-
-**M4 — Testemunha volta a dizer `aplicada`.** [nao verificado]
-
-Deve falhar `test_RED_testemunha_diz_carimbada_mesmo_sem_batida`, linha 187.
-
-```diff
-diff --git a/app/chamados/services/materializacao.py b/app/chamados/services/materializacao.py
---- a/app/chamados/services/materializacao.py
-+++ b/app/chamados/services/materializacao.py
-@@ -975,1 +975,1 @@
--        return {'estado': 'carimbada', 'detalhe': ''}
-+        return {'estado': 'aplicada', 'detalhe': ''} [nao verificado]
-```
-
-**Certificação funcional pendente do Code e do opus verificador.** [nao verificado]
-
-_5152 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5154 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
