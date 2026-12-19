@@ -706,6 +706,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 21:51 colhido MOTOR-LE-O-TURNO recorte_n1f/r.rc (21:49 rc=1): 21 de 22 mutantes caem, do codigo anterior; sobrevive r_sem_l084 (trocar _teto_do_fecho por _teto_da_jornada no pareador). O recorte_n1h nao tem esse mutante: entra caso que o derrube antes do verificador.
 - 22:20 colhido MOTOR-LE-O-TURNO lei_879/r.rc (22:19 rc=0): pela L-085 o turno do col879 é de 16/10; o juiz erra o dia e o motor paga 747 min de HE recusada, regressão desta volta (na main, zero). DECIDIDO PELA LEI L-085, L-097 e PRINCIPIO 7b: a cura é no juiz e no motor, com `!` novo no topo | contestavel.
 - 22:20 DESPACHO MOTOR-LE-O-TURNO: construtor_n1i (só testes: RED do col879, pertença dos pares seguintes e os casos dos 2 mutantes vivos; motor intocado) -> Codex
+- 22:26 colhido ESCADA-PELA-COTA-1312-1825 selo_c4/r.rc (22:21 rc=1): o caso b3_atomico reprova porque o Agent toma a trava do estado duas vezes; as outras duas partes do selo passam.
+- 22:26 colhido ESCADA-PELA-COTA-1312-1825 verif_c4/r.rc (22:21 rc=0): bloqueia 2, eram 5. O B10 (um Stop atrasado aceita handoff antigo) vai ao construtor_c5.
+- 22:26 DECIDIDO PELO PADRAO PRINCIPIO 7b (ESCADA, B7): autorizacao antiga que sobra quando o estado nao grava fica na fila como limite declarado. O disjuntor.log tem 0 falhas de gravacao e 0 travas ocupadas em 19.115 linhas desde 31/10. | contestavel
+- 22:26 colhido UI-SETAS-CLASSE laco_s16/r.rc (22:22 rc=0): o Codex manda reduzir o escopo; a gaveta compartilhada vira classe propria.
+- 22:26 DECIDIDO PELA LEI PRINCIPIO 7b e PARADA 3 (UI-SETAS-CLASSE): pousa a s14 (925d8b1a6) sem a s15 e a s16. Arvore do pouso 6cc7f69b4, com a suite inteira e o opus final no ar. | contestavel
+- 22:26 DESPACHO UI-GAVETA-ESCRITOR-UNICO: entrada de obra -> Codex leitura | ESCADA-PELA-COTA-1312-1825: construtor_c5 -> Codex construtor
+- 22:26 colhido PISTA-PESO prova_c4/r.rc (22:23 rc=1): controle 19 de 19, RED pelo motivo certo e os 14 mutantes caem. O rc 1 vem do meu criterio: B2 e B3 caem por estouro do prazo que o proprio caso mede, e eu exigia AssertionError.
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_f4h/r.rc (22:17 rc=1): 13 vermelhos em 20.736, todos desta volta (a f4g passou inteira), 3 causas: dia derivado do carimbo da lavra na lista do admin, except que engole, e leitor da folha importando oferta de endereco alem da tarefa (L-129). Os selos estao certos.
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_f4h/r.rc (22:17 rc=3): nao abriu, a volta nao ficou verde.
