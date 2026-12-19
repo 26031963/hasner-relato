@@ -1,7 +1,144 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:04** · publicado em **19/12/2026 17:05** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:07** · publicado em **19/12/2026 17:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:07 · sessao b679b166642d · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_vinculo_de_referencia_em_lote.py:65
+
+Implementação entregue nos cinco arquivos da obra. `py_compile` passou em todos. Os quatro mutantes passaram em `git apply --check`. [nao verificado]
+
+[Diff completo, incluindo o teste novo](/tmp/tmp.2art8zGM3m/VINCULO-DE-HOJE-FORA-DO-CENSO.diff). As alterações estão na cópia autorizada. [nao verificado]
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Carregador em duas etapas, com delegação a `vinculos_dos_dias` e referência ao irmão singular. `app/escala/alimentacao.py:373` |
+| D2 | Janela calculada uma vez por empresa. Ausência de referência excluída do mapa. `app/ponto/services/fechamento_lista.py:75` e `:83` |
+| D3 | Recorte por ciclo histórico, condicionado à presença de `ciclo`. `app/folha/services/ranking_he.py:129` |
+| D4 | `tipo_escala` já carregado nas duas consultas de candidatos. `app/escala/alimentacao.py:154` e `:160` |
+| D5 | Ambos os leitores transferidos para CURADOS. `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:44` |
+| D6 | Preservados os caminhos da prontidão, TXT, travas e fechamento gravado. `app/ponto/services/fechamento_lista.py:92`, `:100`, `:117` e `app/folha/services/ranking_he.py:146` |
+| D7 | Quatro testes com relógio congelado, objetos reais e células produzidas pela porta de geração. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:28`, `:58`, `:65`, `:121`, `:142` e `:152` |
+
+A contagem de consultas compara 2 e 6 colaboradores nas mesmas duas empresas, usando o modo Todas para isolar o carregamento dos rótulos da lista. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:121` e `:152`.
+
+## Testes existentes [nao verificado]
+
+Por inspeção, seguem válidos os contratos abaixo. Execução da suíte [nao verificado]. [nao verificado]
+
+- Tique do TXT e ausência de veredito em Todas. Preservada a chamada ao juiz. `app/ponto/tests/test_fech_tique_pelo_juiz.py:88` e `:112`.
+- Aprovação, âncora e travas. Preservada a leitura de `travas_aprovacao`. `app/ponto/tests/test_tela_fechamento_le_o_juiz.py:80` e `:113`.
+- Rescisão por janela da empresa. Preservado o mesmo fim da competência. `app/ponto/tests/test_h12_rescisao_na_linha.py:41`.
+- Universo da tela e do lote. Preservados os colaboradores recebidos pelo construtor. `app/ponto/tests/test_fechamento_tela_escopo.py:97` e `:109`.
+- Turnos abertos gravados e retenção de HE. Preservadas as respectivas autoridades. `app/ponto/tests/test_selo_turnos_abertos_gravados.py:68` e `app/folha/tests/test_he_retem_so_o_colab.py:600`.
+- Ranking sem ciclo, ordenação, somas, filtro de posto e carimbo. Preservados os caminhos existentes. `app/folha/tests/test_ranking_he.py:57`, `:106`, `:124` e `app/folha/tests/test_k6_competencia_entregue.py:169`.
+- Referência singular. Preservada sua implementação. `app/ponto/tests/test_referencia_pergunta_a_juiza.py:40`, `:45` e `:52`.
+
+## Mutantes RED-CERTO
+
+Os resultados comportamentais abaixo são esperados por inspeção. Execução dos mutantes [nao verificado].
+
+### M1 — Lista volta ao vínculo ativo
+
+Devem falhar `test_RED_lista_traz_a_escala_da_competencia_em_lote` e `test_RED_lista_sem_referencia_fica_fora_do_mapa_mesmo_com_ativo_hoje`, respectivamente pela escala posterior e pela inclusão indevida no mapa. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:121` e `:142`.
+
+```diff
+diff --git a/app/ponto/services/fechamento_lista.py b/app/ponto/services/fechamento_lista.py
+--- a/app/ponto/services/fechamento_lista.py
++++ b/app/ponto/services/fechamento_lista.py
+@@ -81,5 +81,9 @@
+     # VINCULO inteiro: a coluna usa a grafia canonica do plano de escalas
+     # ({% rotulo_escala %} + 'desde'). Chave ausente alimenta sem_escala.
+-    _esc_lbl = {cid: ec for cid, ec in vinculos_de_referencia(janelas).items() if ec is not None}
++    _esc_lbl = {}
++    for _e in _ECr.objects.filter(
++            colaborador__in=qs_colab, ativa=True).select_related('tipo_escala'):
++        if _e.tipo_escala:
++            _esc_lbl[_e.colaborador_id] = _e
+     # FECH-TIQUE-PELO-JUIZ (22/09): quem entra no TXT e pergunta do juiz do TXT, feita UMA vez por lista.
+     _veredito = {}
+```
+
+### M2 — Ranking volta ao vínculo ativo
+
+Deve falhar `test_RED_ranking_recorta_pelo_ciclo_da_competencia_em_lote`. O mutante inverte os colaboradores incluídos e altera os totais de HE. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:171`.
+
+```diff
+diff --git a/app/folha/services/ranking_he.py b/app/folha/services/ranking_he.py
+--- a/app/folha/services/ranking_he.py
++++ b/app/folha/services/ranking_he.py
+@@ -128,16 +128,10 @@
+ 
+     if ciclo:
+-        from escala.alimentacao import vinculos_de_referencia
+-        from folha.export import janela_competencia
+-
+-        janelas_por_emp = {}
+-        janelas = {}
+-        for x in linhas:
+-            colab = x.colaborador
+-            if colab.empresa_id not in janelas_por_emp:
+-                janelas_por_emp[colab.empresa_id] = janela_competencia(colab.empresa, mes, ano)
+-            janelas[colab.pk] = janelas_por_emp[colab.empresa_id]
+-        ciclos = {cid: ec.tipo_escala.tipo_ciclo
+-                  for cid, ec in vinculos_de_referencia(janelas).items() if ec is not None}
++        from escala.models import EscalaColaborador
++
++        ciclos = {ec.colaborador_id: getattr(ec.tipo_escala, 'tipo_ciclo', None)
++                  for ec in EscalaColaborador.objects.filter(
++                      ativa=True, colaborador_id__in=[x.colaborador_id for x in linhas]
++                  ).select_related('tipo_escala')}
+         linhas = [x for x in linhas if ciclos.get(x.colaborador_id) == ciclo]
+ 
+```
+
+### M3 — Lote para no último dia
+
+Deve falhar `test_RED_lote_iguala_singular_inclusive_quando_o_fim_e_orfao`. O colaborador com vínculo encerrado antes do fim recebe `None` indevidamente. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:85` e `:94`.
+
+```diff
+diff --git a/app/escala/alimentacao.py b/app/escala/alimentacao.py
+--- a/app/escala/alimentacao.py
++++ b/app/escala/alimentacao.py
+@@ -382,13 +382,4 @@
+     ultimos = vinculos_dos_dias((cid, fim) for cid, (ini, fim) in janelas.items())
+     referencias = {cid: ultimos[cid, fim] for cid, (ini, fim) in janelas.items()}
+-    pendentes = {cid: janelas[cid] for cid, ec in referencias.items() if ec is None}
+-    if pendentes:
+-        dias = vinculos_dos_dias(
+-            (cid, ini + datetime.timedelta(days=n))
+-            for cid, (ini, fim) in pendentes.items()
+-            for n in range((fim - ini).days + 1))
+-        for (cid, _dia), ec in sorted(dias.items(), reverse=True):
+-            if referencias[cid] is None and ec is not None:
+-                referencias[cid] = ec
+     return referencias
+ 
+```
+
+### M4 — Lote escolhe o dia mais antigo
+
+Deve falhar `test_RED_lote_iguala_singular_inclusive_quando_o_fim_e_orfao`. A janela órfã no final contém dois vínculos sucessivos. O mutante escolhe o 5x2 anterior ao 12x36 esperado. `app/ponto/tests/test_vinculo_de_referencia_em_lote.py:81` e `:94`.
+
+```diff
+diff --git a/app/escala/alimentacao.py b/app/escala/alimentacao.py
+--- a/app/escala/alimentacao.py
++++ b/app/escala/alimentacao.py
+@@ -388,5 +388,5 @@
+             for cid, (ini, fim) in pendentes.items()
+             for n in range((fim - ini).days + 1))
+-        for (cid, _dia), ec in sorted(dias.items(), reverse=True):
++        for (cid, _dia), ec in sorted(dias.items()):
+             if referencias[cid] is None and ec is not None:
+                 referencias[cid] = ec
+```
+
+LEI-AKITA: origem=app/ponto/services/fechamento_lista.py::montar_resumos e app/folha/services/ranking_he.py::ranking, testemunha=escala/alimentacao.py::vinculos_dos_dias, RED=app/ponto/tests/test_vinculo_de_referencia_em_lote.py, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico
+
+**Validação pendente do Code e do opus verificador.** Suíte, RED e morte comportamental dos mutantes [nao verificado]. [nao verificado]
 
 ## 19/12 17:04 · sessao cca23e99b44a · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -2285,203 +2422,4 @@ Pode integrar uma fatia sem dinheiro, preservando as decisões do núcleo e do c
 
 Trechos literais, testes, consumidores e referências enviados ao agente principal. Testes executados [nao verificado]. [nao verificado]
 
-## 19/12 16:20 · sessao 1d3264b01fba · - · - · origem=Ronald (tmux)
-
-## (18) `app/folha/services/ranking_he.py::ranking`
-
-**a. Trecho integral e imports.** O caminho indicado está correto. A consulta ao vínculo ativo fica nas linhas 130–135. Os imports são locais, dentro da função.
-
-`app/folha/services/ranking_he.py:94-164`
-
-```python
-94  def ranking(mes=None, ano=None, ciclo=None, posto=None, empresa=None,
-95              limite=10):
-96      """Quem tem mais HE na competencia. -> dict
-97
-98      FILTRO UNIVERSAL por parametro (ciclo, posto, empresa) -- o mesmo recorte
-99      que a tela usa, e nao um filtro proprio: quem pergunta "no 12x36" e quem
-100     pergunta "no Shopping Boulevard" recebem a mesma conta com recorte
-101     diferente, nunca duas contas.
-102     """
-103     from escala.models import EscalaColaborador
-104     from ponto.models import FechamentoMensal
-105
-106     if mes is None or ano is None:
-107         # FROTA: atravessa empresas, entao a janela e a do corte default (medido: as 7 iguais).
-108         # O ramo "nao ha competencia apurada" SAIU porque nao existe mais: o juiz sempre responde
-109         # qual e a encerrada, e "sem numero nela" e o `carimbo` que diz, com `n=0`.
-110         mes, ano = competencia_default()
-111
-112     qs = (FechamentoMensal.objects.filter(mes=mes, ano=ano)
-113           .select_related('colaborador', 'colaborador__posto',
-114                           'colaborador__empresa'))
-115     # O RECORTE PASSA PELO JUIZ DA BUSCA, e o contrato `busca_a_mao` cobra
-116     # isso por AST: `core.busca.buscar` resolve o termo em IDS e o filtro vira
-117     # `__in`. Um `icontains` proprio aqui seria a decima primeira busca a mao
-118     # da casa, e a lista delas so encolhe desde que o juiz nasceu.
-119     from core.busca import buscar
-120     if posto:
-121         ids = [int(x['id']) for x in buscar('posto', posto) if str(x['id']).isdigit()]
-122         qs = qs.filter(colaborador__posto_id__in=ids) if ids else qs.none()
-123     if empresa:
-124         from colaboradores.models import Empresa
-125         alvo = [e.pk for e in Empresa.objects.all()
-126                 if empresa.lower() in (e.razao_social or '').lower()]
-127         qs = qs.filter(colaborador__empresa_id__in=alvo) if alvo else qs.none()
-128     linhas = list(qs)
-129
-130     if ciclo:
-131         ciclos = {ec.colaborador_id: getattr(ec.tipo_escala, 'tipo_ciclo', None)
-132                   for ec in EscalaColaborador.objects.filter(
-133                       ativa=True, colaborador_id__in=[x.colaborador_id for x in linhas]
-134                   ).select_related('tipo_escala')}
-135         linhas = [x for x in linhas if ciclos.get(x.colaborador_id) == ciclo]
-136
-137     fora = []
-138     for x in linhas:
-139         h50 = float(x.horas_extras_50 or 0)
-140         h100 = float(x.horas_extras_100 or 0)
-141         if not (h50 or h100):
-142             continue
-143         fora.append({
-144             'colaborador_id': x.colaborador_id,
-145             'nome': x.colaborador.nome,
-146             'posto': getattr(x.colaborador.posto, 'nome', None),
-147             'empresa': getattr(x.colaborador.empresa, 'razao_social', None),
-148             'he_50': round(h50, 2),
-149             'he_100': round(h100, 2),
-150             'he_100_feriado': round(float(x.horas_extras_100_feriado or 0), 2),
-151             'he_total': round(h50 + h100, 2),
-152             'status': x.status,
-153         })
-154     fora.sort(key=lambda r: -r['he_total'])
-155     return {
-156         'competencia': '%02d/%s' % (mes, ano),
-157         'carimbo': _carimbo({x.status for x in linhas}, {x.colaborador.empresa_id for x in linhas}, mes, ano),
-158         'filtros': {'ciclo': ciclo, 'posto': posto, 'empresa': empresa},
-159         'n': len(fora),
-160         'total_50': round(sum(r['he_50'] for r in fora), 2),
-161         'total_100': round(sum(r['he_100'] for r in fora), 2),
-162         'total_100_feriado': round(sum(r['he_100_feriado'] for r in fora), 2),
-163         'linhas': fora[:limite],
-164     }
-```
-
-Chamador direto de produção, `app/api/views_mensageria.py:1648-1662`.
-
-```python
-1648     if not _token_ok(request):
-1649         return JsonResponse({'erro': 'nao autorizado'}, status=403)
-1650     from folha.services.ranking_he import ranking
-1651     g = request.GET
-1652     def _int(k):
-1653         try:
-1654             return int(g.get(k)) if g.get(k) else None
-1655         except (TypeError, ValueError):
-1656             return None
-1657     return JsonResponse(ranking(
-1658         mes=_int('mes'), ano=_int('ano'),
-1659         ciclo=(g.get('ciclo') or '').strip() or None,
-1660         posto=(g.get('posto') or '').strip() or None,
-1661         empresa=(g.get('empresa') or '').strip() or None,
-1662         limite=_int('limite') if _int('limite') is not None else 10))
-```
-
-**b. Leitores e escritores.**
-
-- API registrada em `app/api/urls.py:38`, consumida pelo cliente HTTP em `mensageria/nucleo/core_client.py:261-265`.
-
-```python
-261     from urllib.parse import urlencode
-262     q = {k: v for k, v in (('ciclo', ciclo), ('posto', posto),
-263                            ('empresa', empresa), ('mes', mes), ('ano', ano),
-264                            ('limite', limite)) if v not in (None, '')}
-265     return _get_json(cliente, '/api/mensageria/ranking-he/?' + urlencode(q), timeout)
-```
-
-- O intermediário adiciona o cliente ao resultado e devolve o dicionário. `mensageria/nucleo/ferramentas.py:1654-1657`.
-
-```python
-1654     d = core_client.ranking_he(cliente, ciclo=ciclo, posto=posto,
-1655                                empresa=empresa, mes=mes, ano=ano, limite=limite)
-1656     d['cliente'] = cliente.slug
-1657     return d
-```
-
-- O roteador reconhece os ciclos na pergunta do administrador (`mensageria/nucleo/ferramentas.py:1582,1588-1598`), produz o bloco abaixo e o incorpora ao contexto em `:428`.
-
-```python
-1621 def he_da_pergunta(cliente, pergunta=''):
-1622     """O bloco de HORA EXTRA, so quando a pergunta pede. -> dict"""
-1623     recorte = _recorte_de_he(pergunta)
-1624     if recorte is None:
-1625         return {}
-1626     try:
-1627         return {'hora_extra': ranking_he(cliente, limite=10, **recorte)}
-1628     except Exception:
-1629         return {'hora_extra': {'sem_medida': True,
-1630                                'motivo': 'core indisponivel para HE'}}
-```
-
-- O copiloto serializa o bloco no prompt, consulta o modelo e aplica a guarda do carimbo. `mensageria/nucleo/copiloto.py:379-381,660-667,571-577`.
-
-```python
-571     _he = (contexto or {}).get('hora_extra') or {}
-572     if _he.get('carimbo') in ('parcial', 'nao_apurado') and _digitos(texto):
-573         if not any(p in texto.lower() for p in
-574                    ('parcial', 'nao lavrad', 'não lavrad', 'nao apurad',
-575                     'não apurad', 'ainda pode mudar', 'ate o fechamento',
-576                     'até o fechamento', 'aberto')):
-577             return '', 'dinheiro_sem_carimbo', _he.get('carimbo') or ''
-```
-
-- Leitores finais são o chat HTML (`mensageria/nucleo/views.py:101-108`) e a API JSON do copiloto (`:146-158`). Esta chega ao proxy `app/core/views_ia.py:920-930` e à bolha `IA-HASNER` do template `app/templates/core/_copiloto.html:181-187`.
-- Escrita derivada no diário do copiloto: `mensageria/nucleo/copiloto.py:637-640` chama `diario.gravar`, que grava a resposta textual e os nomes das ferramentas em `ConversaDoChat.objects.create` (`mensageria/nucleo/diario.py:134-144`).
-- Comando e cron indiretos: `app/config/crons.py:753-755` agenda `negou_fogo_diario.sh` às 08:27. O script executa `digest_negou_fogo` e `expurgar_diario` (`mensageria/bin/negou_fogo_diario.sh:10-11`). O primeiro lê o diário e imprime respostas (`mensageria/nucleo/diario.py:163-175`, `mensageria/nucleo/management/commands/digest_negou_fogo.py:42-58`). O segundo expurga registros antigos (`mensageria/nucleo/diario.py:212-221`). Cron que execute diretamente o ranking [nao verificado].
-- O oráculo de avaliação também chama o wrapper com `ciclo='12x36'` e `empresa='J.A'`. `eval/oraculo.py:36-37`, `eval/golden.py:285-290`.
-
-**c. Período perguntado.** A competência informada ou a última encerrada, escolhida por `janela_anterior` em `app/folha/services/ranking_he.py:70-74`. É pergunta histórica, como evidencia a seleção por `mes` e `ano` (`:112-114`). A janela de cada empresa é atendida por `app/ponto/janelas.py:66-69`. O carregador correto do dono de cada dia é `app/escala/alimentacao.py:346-370`.
-
-Existe precedente de escolha do vínculo do **fim da competência** em `app/folha/export.py:341-360::_ciclo_do_colab`, destinado à regra 59-A do TXT. A aplicação desse critério ao ranking, ou o tratamento de HE por fatias em competência com troca de ciclo, permanece [nao verificado]. Atualmente a inclusão pelo ciclo seleciona a linha mensal inteira (`ranking_he.py:130-151`).
-
-**d. Alcance.** Leitura de HE 50/100 e feriado em `FechamentoMensal`, filtro do universo que determina nomes, ordem, total de horas, quantidade e carimbo enviados à IA (`ranking_he.py:112-164`). Os campos são gravados pelo recálculo (`app/ponto/services/fechamento.py:1217-1220,1417-1425`) e também consumidos pelo exportador (`app/folha/export.py:437-457`). A saída específica do ranking chega à resposta do administrador e ao diário, conforme a cadeia acima. A função faz SELECT e devolve um dicionário.
-
-**e. Testes existentes.** [nao verificado]
-
-| Arquivo e linha | Teste | Comportamento fixado | [nao verificado]
-|---|---|---|
-| `app/folha/tests/test_ranking_he.py:57` | `test_MORDE_sem_fechamento_o_carimbo_e_NAO_APURADO_e_nao_zero` | Sem linhas, `nao_apurado`. |
-| `app/folha/tests/test_ranking_he.py:65` | `test_MORDE_competencia_ABERTA_e_parcial` | Competência aberta, parcial. |
-| `app/folha/tests/test_ranking_he.py:78` | `test_MORDE_competencia_ENTREGUE_e_LAVRADO` | TXT vigente determina lavrado. |
-| `app/folha/tests/test_ranking_he.py:93` | `test_MORDE_linha_aberta_nao_derruba_o_entregue` | Status aberto da linha não desfaz entrega. |
-| `app/folha/tests/test_ranking_he.py:106` | `test_ordena_por_HE_TOTAL_e_soma_os_dois_percentuais` | Ordenação e totais de HE mensal gravada. |
-| `app/folha/tests/test_ranking_he.py:116` | `test_MORDE_quem_nao_tem_HE_nao_entra_na_lista` | HE zero exclui pessoa. |
-| `app/folha/tests/test_ranking_he.py:124` | `test_filtro_de_posto_recorta_sem_mudar_a_conta` | Posto existente inclui, inexistente esvazia. |
-| `app/holerite/test_fech_encerrada_pelo_juiz.py:87` | `test_MORDE_com_linha_na_competencia_ABERTA_o_default_e_a_ENCERRADA` | Default da encerrada mesmo com linha na aberta. |
-| `app/holerite/test_fech_encerrada_pelo_juiz.py:122` | `test_MORDE_sem_linha_na_encerrada_a_resposta_e_nao_apurado_e_NAO_a_aberta` | Sem linha na encerrada, não troca de competência. |
-| `app/holerite/test_fech_encerrada_pelo_juiz.py:134` | `test_MORDE_antes_do_dia_21_a_encerrada_e_a_do_mes_anterior` | Default antes do corte do dia 21. |
-| `app/folha/tests/test_k6_competencia_entregue.py:169` | `test_MORDE_linha_aberta_com_txt_vigente_e_LAVRADO` | Carimbo lavrado pelo TXT vigente. |
-| `app/folha/tests/test_k6_competencia_entregue.py:176` | `test_MORDE_linha_aprovada_sem_txt_e_PARCIAL` | Aprovada sem TXT, parcial. |
-| `app/folha/tests/test_k6_competencia_entregue.py:182` | `test_sem_linha_segue_nao_apurado` | Sem fechamento mesmo com TXT, não apurado. |
-| `app/folha/tests/test_k6_competencia_entregue.py:187` | `test_frota_com_uma_empresa_nao_entregue_e_parcial` | Só lavra a resposta se todas as empresas pertinentes foram entregues. |
-
-Teste com oráculo independente que fixe o ciclo pelo vínculo ativo atual [nao verificado]. A avaliação `eval/golden.py:285-287` pergunta por 12x36, usando o próprio ranking como oráculo (`eval/oraculo.py:36`). O teste estrutural `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:350-355` exige que o sítio atual esteja declarado e que a entrada seja retirada quando o sítio for curado.
-
-**f. ABERTO.** `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:230-231`
-
-```python
-230     'folha/services/ranking_he.py::ranking':
-231         'ciclo do ranking de HE de uma competencia lido do vinculo ativo',
-```
-
-**g. Leis.**
-
-- `app/docs/CORTES.md:481` (também `:86`) — **JUIZ-COMPETENCIA-ENTREGUE-NASCE**, cita `ranking_he` diretamente no corte do K6.
-- `app/docs/CORTES.md:490` — **JUIZ-VINCULO-DO-DIA-NASCE**, declara a pergunta “qual vinculo vale neste dia?”.
-- `app/docs/LEIS.md:60` — L-002, testemunhas leem a mesma autoridade.
-- `app/docs/LEIS.md:115` — L-095, dinheiro lavrado uma vez e lido por todos.
-- Citação literal de `ranking_he` em `LEIS.md` [nao verificado].
-
-**Fatia.** Recomendo separar (18). Sua consulta é somente leitura, mas a troca do critério de ciclo modifica quem entra no ranking e os totais de HE apresentados. A regra para competências atravessadas por troca de ciclo ainda precisa ser estabelecida. `app/folha/services/ranking_he.py:130-163`, `app/folha/export.py:341-360`.
-
-_5105 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
