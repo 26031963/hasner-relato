@@ -1191,6 +1191,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 05:18 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_a3/r.rc (05:16 rc=1): so 6.835 testes; o Postgres da pista3 ficou sem memoria compartilhada ("could not resize shared memory segment: No space left on device") com duas suites juntas, e levou tambem a volta_h5 da LASTRO. Ja havia ocorrido em INTERVALO-ABAIXO volta_c25c e RETRATO volta_c2. Mesma arvore repete em volta_a3b.
 - 05:18 colhido REGISTRO-LIMPO nove_sombra/r.rc (05:17 rc=0): script unico das sondas pronto; 1 curada no caso original, 4 com cura parcial ou a conferir, 4 abertas; leitura do script antes de rodar na sombra.
 - 05:20 colhido MOTOR-LE-O-TURNO construtor_n1r/r.rc (05:18 rc=0): 4 linhas em 2 arquivos, so rotulos internos e o registro; ruff limpo; junta a main 1cce2d11c; volta_n1r no ar.
+- 05:25 colhido APP-MENSAGENS-MSG-0 volta_c10/r.rc (05:25 rc=0): volta verde na c10 8fc63937b, 20863 testes.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
