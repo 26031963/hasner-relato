@@ -1854,6 +1854,15 @@ DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_gv1 (gaveta), construtor_rj1 
 - 18:46 colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_lc1/r.rc (18:45 rc=0): bloqueia 1, fila 4; o bloqueio e o lote do painel (colaboradores/views.py:2918), rota vizinha que ja pedia so is_staff, fora do diff; medida_lote em prod: 1 de 27 usuarios de equipe sem a acao; nao grava, nao e regressao: vai a fila desta obra como construtor_lt1, sem segurar a cura da live-cell aberta sem login. Fila: 403 repetido pelo cliente, linha tardia sem polling, estado_app diverge na celula, ultimas-batidas sem consumidor
 - 18:46 superado A4-PUSH-E-BOTAO-DA-ESPERA recorte_pb1/r.rc (18:43 rc=1): controle vermelho pelo mesmo selo de estilo; superado pelo construtor_pb2
 - 18:46 superado A4-PUSH-E-BOTAO-DA-ESPERA verif_pb1/r.rc (18:43 rc=3): nao abriu, recorte e volta vermelhos; superado pelo construtor_pb2
+- 18:48 colhido ESMERIL-DA-FABRICA verif_a11/r.rc (18:46 rc=0): bloqueia 10, fila 3; conferidos no codigo: procedentes B1, B2, B3 (provado: TERM apos comando verde, trap ve 0, processo sai 143), B5, B6, B7, B9 e o rotulo da obra no B10; fila: B4 (2 s estao no contrato), B8 (fica aberto como DONO MORTO, nao mente) e campos nulos do B10. inteira_a11 cancelada (a arvore vai mudar). LACO por classe, disparo 2: classe_a11 compara com verif_r5; construtor_a13 so abre se a resposta for nao
+- 18:50 colhido BO-ROTULO-FILA-DO-VERIF-C6 construtor_rf1/r.rc (18:48 rc=0): app, PDF, nota de SLA, detalhe e manual leem a palavra unica do estado; 6 testes e 6 mutantes a provar; recorte, volta e verificador largados. Fatia C (POST de reabrir recusado devolve o fio de terceiro a quem nao e gestor, app/chamados/views.py:1440-1458) abre sobre a rq1
+- 18:50 colhido UI-PILULA-HE-CENTRAL-SALDO construtor_uh1/r.rc (18:48 rc=0): o servico produz o endereco com empresa e competencia, Central e Relatorios so o imprimem, contador le estado_do_dia; 7 testes e 6 mutantes a provar; recorte, volta e verificador largados
+- 18:50 colhido ESMERIL-DA-FABRICA classe_a11/r.rc (18:49 rc=0): LACO por classe, disparo 2: mesma classe? nao (verif_r5 era do comparador do runner; verif_a11 e do registro do job); construtor_a13 liberado. superado ESMERIL-DA-FABRICA inteira_a11/r.rc (18:47 rc=71): cancelada por mim, a arvore muda na a13
+- 18:53 colhido FOLGA-TRABALHADA-RESOLVE volta_ft1/r.rc (18:49 rc=1): 29 vermelhos em 20.963; os tracos lidos caem no import de tipos_fora_da_ordem em modulo falso de teste (3 sitios: e3_lu3_apoio:118, test_e3_degrau:666, test_e3_r3_c11:107), nao na regra; construtor_ft2 aberto com os trechos e a ordem de apontar vermelho que nao se explique por isso
+- 18:53 colhido A4-PUSH-E-BOTAO-DA-ESPERA construtor_pb2/r.rc (18:50 rc=0): link Historico na classe do molde, diff lido; recorte_pb2, volta_pb2 e verif_pb2 largados 18:51 com 4 mutantes
+- 18:53 colhido ESMERIL-DA-FABRICA construtor_a13/r.rc (18:49 rc=2): recusado na porta, faltava a conferencia gravada do aval ESMERIL-VOLTA-SOZINHA-V2-1912-1810; conferencia largada 18:51, a13 relanca quando ela gravar verde
+- 18:53 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_lt1/r.rc (18:51 rc=0): o lote do painel situacional passa a cobrar ver_painel_situacional, diff lido (1 guarda + teste pela rota real); recorte_lt1, volta_lt1 e verif_lt1 largados com 2 mutantes
+- 18:54 colhido ESMERIL-VOLTA-SOZINHA-V2-1912-1810 r.rc (18:53 rc=0): conferencia verde e gravada; construtor_a13 relancado pelo lancador que esperava por ela
 - 15:13 colhido ABONO-LE-O-CATALOGO verif_a8g_c/r.rc (15:11 rc=0): bloqueia 1, o mesmo da parte b (a semente cria atraso e saida antecipada numa combinacao que a admissao nova recusa). Triagem procedente
 - 15:13 ABONO-LE-O-CATALOGO a9 num brief so: trava dos donos nas tres portas de ferias e semente compativel. DECIDIDO PELA LEI PRINCIPIO 7b e contrato da a8 secao 1 item 4 ("os consumidores herdados conservam o modo atual de leitura"): palavra do dia e lista de faltas que leem o efeito vigente em dia ja lavrado vao a fila, porque a main ja faz igual e a troca mexe no 8792 do TXT | contestavel. PUXADA ABONO-LE-O-CATALOGO -> vaga 1, parte assim que a medicao de tempo da volta_j3b acabar, para nao disputar CPU com ela
 - 15:11 colhido APP-MENSAGENS-MSG-0 construtor_d2/r.rc (15:10 rc=0): 4 arquivos, diff lido e conforme o brief; testes ainda nao rodados. Cadeia recorte_d2 (controle, RED e 8 mutantes), volta_d2 e verif_d2 parte depois da volta_j3b. Saldo registrado pela D6: envelope novo de justificativa cuja origem historica ja encerrou segue vivo
@@ -14796,6 +14805,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 18:52:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4e7224d6b8 (1457 car., na trilha privada)
+
+**19/12 18:49:11 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:6019e7e2ed (44 car., na trilha privada)
 
 **19/12 18:06:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b7a0a39bc7 (322 car., na trilha privada)
 

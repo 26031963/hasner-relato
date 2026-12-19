@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:50** · publicado em **19/12/2026 18:50** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:53** · publicado em **19/12/2026 18:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:53 · sessao a4b22bc245c3 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar a conferencia e seguir a fila | onde: bin/suite.sh:827
+
+## DIVERGENCIA
+
+Nenhuma comprovada. A liberação da trava após a bateria de host é compatível com a rota de execução das suites. `bin/suite.sh:821-827`, `bin/suite.sh:886-896`.
+
+## 1. Conferência dos fatos
+
+- **Obra correta.** A ESMERIL-DA-FABRICA tem a fatia de registro do job aberta e integra a ORDEM VIVA. `app/docs/BACKLOG.md:2985`, `app/docs/BACKLOG.md:9`.
+- **Selo e teto corretos.** O `test_censo_antes_da_vaga.sh` tem teto próprio de 420 s, enquanto o padrão é 300 s. Há teste específico dessa exceção. `bin/suite_impacto_host.sh:18-27`, `bin/tests/test_suite_impacto.py:957-971`.
+- **Horários corroborados.** Largada às 16:40, bateria verde às 17:37, liberação da trava às 18:09:44 e término verde às 18:39. `x_2_registros.txt`, RELATO:1757,1829,1850. [nao verificado]
+- **Substituição do aval anterior registrada.** O 1625 consta como substituído integralmente pelo V2-1810. `x_2_registros.txt`, RELATO:17079,17082.
+
+## 2. Conferência das leis
+
+| Lei | Resultado |
+|---|---|
+| UM RUN POR BANCO | Respeitada. A suite remota encerra pela rota da pista. A execução na VM continua obrigada a adquirir a trava. `CLAUDE.md:142-145`, `bin/suite.sh:827`, `bin/suite.sh:886-896`. |
+| PRINCIPIO 7b | Compatível. Todos os portões de pouso continuam exigíveis. `CLAUDE.md:162-174`. | [nao verificado]
+| PARADA 2 | O aval preserva a execução dos testes, sem pedir ato sujeito a `!`. `CLAUDE.md:189-192`. | [nao verificado]
+| PARADA 3 | A fila independente pode prosseguir. `CLAUDE.md:193-203`. |
+| PARADA 4 | A liberação da VM é compatível com a restrição do B3 ao merge de mão única. `.claude/skills/paradas-e-avais/SKILL.md:20-28`. |
+| PARADA 5 | A organização dos lançamentos é decisão técnica prevista. `.claude/skills/paradas-e-avais/SKILL.md:40-46`. |
+| LEI-AKITA | A cura das montagens atende ao princípio de corrigir o bug no caminho e tem contraprovas relatadas. `CLAUDE.md:22-25`, `x_2_registros.txt`, RELATO:1754,1757. |
+| L-117 | O aval aplica regras operacionais existentes, sem propor nova lei numerada. `app/docs/LEIS.md:140`. |
+
+## 3. Cumprido segundo o recorte
+
+- **Item 1:** bateria de 143 selos verdes, trava liberada às 18:09:44, volta preservada na pista3 e fila retomada. Lançadores da a11, p5, c9 e cl1 ajustados. `x_2_registros.txt`, RELATO:1829.
+- **Item 2:** a11 corrigiu a montagem do selo do mundo, a12 corrigiu o `setUp` do teste de impacto. Foram relatados 88 testes verdes e contraprovas sem o registro do job. `x_2_registros.txt`, RELATO:1754,1757. [nao verificado]
+- **Volta concluída:** rc=0, seguido da abertura de verif_a11 e inteira_a11. `x_2_registros.txt`, RELATO:1850.
+
+## NOTA
+
+- O início exato da execução na pista3 às 18:05, o VERRUN das 18:06 e a lista de suites efetivamente aguardando a trava estão [nao verificado].
+- `--na-vez` pertence ao `suite.sh`. A trava recebe esse comando como argumento depois de `--`. Trata-se de imprecisão na descrição operacional do aval. `bin/trava_teste.sh:25-31`, `bin/suite.sh:888-889`.
+- As duas correções de montagem ainda não aparecem na cópia fornecida. Os sítios originais são confirmados pelo código, e as curas são relatadas no recorte de outra árvore. `bin/tests/test_suite_impacto_host_mundo.sh:170`, `bin/tests/test_suite_impacto.py:112-116`, `x_2_registros.txt`, RELATO:1757.
+- A exclusividade nas próximas baterias permanece [nao verificado]. O lançador fornecido tem a linha de liberação truncada. `x_2_registros.txt`, trecho da trava:11.
+- O verde da bateria exclusiva não comprova o PRONTO da SELOS-LENTOS-CENSO-300, que exige medição sob carga normal da fábrica. `app/docs/CORTES.md:801`.
+- A conferência do aval anterior ocorreu depois da abertura do construtor a11, desvio já registrado no próprio relato. `x_2_registros.txt`, RELATO:1753. O recibo formal da conferência do V2 está [nao verificado].
+- O custo incremental zero está [nao verificado]. O ganho operacional de liberar a fila enquanto a a11 continuava na pista foi registrado. `x_2_registros.txt`, RELATO:1829,1850.
+
+## 19/12 18:51 · sessao 5774b6b39edf · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/colaboradores/views.py:2918
+
+### Decisões
+
+- **D1.** O lote passou a exigir `tem_acao(request.user, 'ver_painel_situacional')`, com a mesma recusa 403 da tela mãe. (app/colaboradores/views.py:2918)
+- **D2.** O diff altera exclusivamente a guarda de acesso e sua mensagem. (app/colaboradores/views.py:2918)
+- **D3.** O teste novo cobre os quatro casos exigidos pelas rotas reais, com uma linha de colaborador em operação. (app/colaboradores/tests/test_lote_situacional_exige_acao.py:46)
+- Os dois selos existentes já utilizam superusuários, autorizados pelo juiz. Suas fixtures e asserts foram preservados. (app/colaboradores/tests/test_selo_lotes_x_paginador.py:38, app/core/tests/test_selo_placar_situacional.py:159, app/colaboradores/mixins.py:328)
+
+### Mutantes
+
+**M1 — Restaurar a guarda antiga.** RED esperado nos dois testes novos: staff sem ação recebe 200 e leitor autorizado sem staff recebe 403 no lote. (app/colaboradores/tests/test_lote_situacional_exige_acao.py:55,66) [nao verificado]
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -2918,3 +2918,3 @@
+-    if not tem_acao(request.user, 'ver_painel_situacional'):
++    if not (request.user.is_superuser or request.user.is_staff):
+         from django.http import HttpResponseForbidden
+-        return HttpResponseForbidden('Acesso restrito a TI / Supervisao / Superuser.')
++        return HttpResponseForbidden('Acesso restrito.')
+```
+
+**M2 — Suprimir a guarda RBAC.** O teste `test_lote_recusa_staff_sem_acao_e_redireciona_anonimo` deve matar o mutante ao exigir 403 do staff. (app/colaboradores/tests/test_lote_situacional_exige_acao.py:55) [nao verificado]
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -2918,4 +2917,0 @@
+-    if not tem_acao(request.user, 'ver_painel_situacional'):
+-        from django.http import HttpResponseForbidden
+-        return HttpResponseForbidden('Acesso restrito a TI / Supervisao / Superuser.')
+-
+```
+
+### Prova
+
+- `py_compile` aprovado nos quatro arquivos indicados, com a gravação de bytecode interceptada.
+- `git diff --check` sem apontamentos.
+- Ambos os mutantes aprovados em `git apply --check --recount --unidiff-zero`, a partir da raiz.
+
+RED, execução dos mutantes, suite e certificação pendentes do Code e do opus verificador. [nao verificado] [nao verificado]
 
 ## 19/12 18:50 · sessao 89638efd32b2 · A4-PUSH-E-BOTAO-DA-ESPERA · construtor · origem=Code
 
@@ -1834,337 +1926,4 @@ self.assertEqual((self.ag.confirmacao, self.ag.confirmado_em, self.ag.obs),
                  ('confirmado', quando, 'carimbo F346'))
 ```
 
-## 19/12 18:30 · sessao 3be34230bb5e · - · - · origem=Ronald (tmux)
-
-**ENTRADA-DE-OBRA.** CLAUDE.md:233-238 exige confirmar o que já funciona, medir colaboradores e dias afetados e demonstrar que a cura cabe na origem. CORTES.md:736,743 acrescenta medição pela função real e estratificação das causas. A abertura depende da medida, ainda [nao verificado].
-
-**Classe e destino.** app/docs/BACKLOG.md:2292 registra a classe original como entregue. A linha 2293 registra expressamente os oito saldos. O item 3 também herda a classe BO-GESTAO-HE-ACESSO, cujo contrato é `ver_folha OU autorizar_he` (app/docs/BACKLOG.md:1978). O item 8 pertence à lista do DP pelo próprio registro.
-
-**Leis aplicáveis**
-
-- Contador, lista e ação compartilham universo e autoridade. app/docs/LEIS-UI.md:12-29.
-- Quem não pode realizar a ação não vê seu botão. app/docs/LEIS-UI.md:39-54.
-- Contrato único de filtros e texto originado do mapa do juiz. app/docs/LEIS-UI.md:68-85.
-- Competência pela janela da empresa. app/docs/LEIS.md:77,125.
-- Competência entregue pelo TXT vigente, não invalidado. app/docs/JUIZES.md:45-47.
-- Permissão de tela por `tem_acao`. app/docs/JUIZES.md:56.
-- Coerência de píllulas e contadores. app/docs/LEIS.md:124,143.
-- Cura na fonte, testemunha pela autoridade única, RED adversarial, medição pela função real e prova pela regra. CLAUDE.md:11-43.
-- Padrão Single Source of Truth. app/docs/LEIS.md:146 e app/docs/GLOSSARIO.md:11-12.
-- Validação ou aviso simples se suficiente. CLAUDE.md:175-179,233-238.
-- Abertura como fatia da obra dona somente após a medida. app/docs/CORTES.md:792.
-
-**Perguntas de lei: 0.** A escrita da chave, preservação de identidade entre href e destino, atualização do aviso e formato de exibição são decisões técnicas subordinadas às leis existentes. CLAUDE.md:199-203,216-222.
-
-## 19/12 18:26 · sessao 921959bd16d7 · PERGUNTA-DUPLA · leitura · origem=Code
-
-RESUMO: achado | proximo: provar a emissao D/D+1 pela porta real e medir colisoes do acervo | onde: app/chamados/services/fio.py:2160
-
-## 1. PERGUNTA-DUPLA — diagnóstico
-
-A cura original do plantio noturno está incorporada à FIO-E0-V4-E1-ENTRADAS. Entretanto, a unicidade das perguntas de marco ainda depende de o emissor fornecer o dia correto. Uma segunda pergunta com D+1 constitui outra identidade perante o índice. `app/docs/BACKLOG.md:2295`, `app/chamados/models.py:4435-4446`.
-
-### Emissores atuais
-
-| Origem | Dia fornecido | Referência |
-|---|---|---|
-| Detector de anomalias, entrada sem saída | Dia do turno, pelo juiz da batida de entrada | `app/chamados/detector_anomalias.py:29-53` |
-| API de batida e sua implementação gêmea | Dia do turno resolvido pelo juiz, depois do registro | `app/api/views.py:627-650,736-758`, `app/api/views_core.py:616-639,725-747` |
-| Triagem PWA | Dia do turno da saída sem entrada | `app/ponto/services/triagem_batida.py:659-670,739-755` |
-| Fábrica da célula e cartório | Data da célula julgada | `app/chamados/services/fabrica_da_celula.py:160-176,221,303`, `app/ponto/services/cartorio.py:1171` |
-| Entradas pendentes | Dia do turno da batida, seguido da classificação da falta | `app/chamados/services/disputa_emissao.py:275-304` |
-| Questionário da disputa | GRADE, contexto ou juiz da batida, conforme a origem | `app/chamados/services/disputa_emissao.py:355-478` |
-| Repasse de chamados órfãos | Dia do turno da entrada aberta, com caminho residual pelo contexto | `app/chamados/services/disputa_emissao.py:1356-1415` |
-| Alertas avançados e alertas de turno | `TurnoMaterializado.data_turno` | `app/ponto/management/commands/processar_alertas_avancados.py:56-65,135,192`, `app/ponto/management/commands/processar_alertas_turno.py:316-321,349,385` |
-| Detecção de ausências | Dia julgado | `app/ponto/management/commands/detectar_ausencias.py:718,818,830` |
-| Declaração de horário pelo colaborador ou admin | Data do marco da ata, considerando também o turno da véspera | `app/chamados/services/declaracao_texto.py:96-151,323-404,630-710` |
-
-**Ponto residual:** `data_evento_do_contexto` aceita `data_batida` e `entrada_timestamp` quando falta `data_turno`. Esses valores podem representar o dia civil. O repasse ainda consome esse contexto, embora consulte a classificação da falta e a ata antes de emitir. `app/chamados/data_evento.py:16-38`, `app/chamados/services/disputa_emissao.py:1393-1415`.
-
-### Escritores de `data_evento`
-
-O campo é um `DateField`. Pergunta de fato armazena o dia do turno. Conversa possui semântica própria e armazena o dia civil de nascimento. `app/chamados/models.py:3026,3424-3450`.
-
-Existe **um escritor físico**, com quatro caminhos de utilização:
-
-| Caminho | Referência |
-|---|---|
-| `gravar_dia_do_fato` | `app/chamados/services/fio.py:1072-1083` |
-| Nascimento de pergunta de fato | `app/chamados/models.py:3673-3676` |
-| Nascimento de conversa | `app/chamados/models.py:3445-3450,3676` |
-| Costura de pergunta sem dia | `app/chamados/services/fio.py:1190-1228` |
-| Rechaveamento do acervo | `app/chamados/services/fio.py:1313-1384` |
-
-O selo P13 possui allowlist com apenas `gravar_dia_do_fato` e cobra a inexistência de escritores externos. `app/chamados/tests/test_selo_p13_data_evento_porta_unica.py:34-40,139-176`.
-
-### Leitores decisivos
-
-- Leitura do dia pelo juiz de vitalidade C6, tranca e cobertura do marco. `app/chamados/juizes.py:346-350,449,783,861,996-1039,1114,1666`.
-- Identidade, deduplicação, fecho do fato e contrato de saída. `app/chamados/models.py:3345-3403,3468-3474`, `app/chamados/services/fio.py:1881-1884,1956-2007,2160-2170,2285-2363`.
-- Plantio da resposta, incluindo o ajuste noturno. `app/chamados/services/materializacao.py:615-643,689-768`, `app/chamados/juizes.py:308-338`.
-- Vencimento da pergunta. `app/chamados/veredito_lavrado.py:119-145,286`.
-- Reconciliação e encerramento pela célula. `app/chamados/reconciliador.py:375,622,1396-1404,1642-1646,2022-2033`.
-- Competência, tarefa do dia e filas. `app/chamados/services/competencia_trancada.py:120-155`, `app/chamados/services/tarefa_do_dia.py:280,579-585,666`, `app/chamados/services/pergunta_no_app.py:95-100,149,192`.
-- Exposição ao colaborador e admin. `app/api/views.py:1135-1136`, `app/api/views_mensageria.py:584`, `app/chamados/templatetags/chamados_extras.py:15-58`.
-
-**Censo complementar das referências explícitas ao campo**, abrangendo consultas, apresentação e instrumentos:
-
-```text
-app/chamados/models.py:416,442-443,3601,3617,3623,4014,4030
-app/chamados/juizes.py:83-84,215-216,268,425,721,927,2096,2643-2647
-app/chamados/services/fio.py:1058,1190,1205,1242,1267-1268,1287,1348,
-  1403,1444,1468,1690,1921,1928,1969,2004,2330,2384,2486,2516,2536,2555
-app/chamados/services/disputa_emissao.py:422,443,1202,1594,1731,1760,2358,2420
-app/chamados/services/materializacao.py:145,301,562-566,653,864-868,
-  1000,1075-1078,1122,1137,1178,1292,2228,2318
-app/chamados/services/validacao.py:385,492,544,820,888,901,1107
-app/chamados/services/carga_pergunta_viva.py:132,144
-app/chamados/services/relavra_via.py:103,154
-app/chamados/services/declaracao_texto.py:619
-app/chamados/services/fabrica_da_celula.py:148,172
-app/chamados/services/passivo_validado.py:111,405,505,636-637
-app/chamados/services/aviso_pendencia.py:16
-app/chamados/services/historico.py:109
-app/chamados/services/cobranca.py:83
-app/chamados/services/explicador.py:98,171
-app/chamados/services/limbo_folgas.py:196
-app/chamados/services/vigia_fio.py:833
-app/chamados/services/ordem_perguntas.py:3
-app/chamados/rejuncao.py:132,143
-app/chamados/canal.py:67,74,81
-app/chamados/views_cobrar.py:189
-app/ponto/services/veredito_celula.py:170,270
-app/ponto/services/dia_do_colab.py:67
-app/colaboradores/services/desligamento.py:239
-app/colaboradores/services/calendario.py:211,593,602-614
-app/folha/previa.py:67-69
-mensageria/nucleo/ferramentas.py:127
-```
-
-Instrumentos e leitores do acervo:
-
-```text
-app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:98,145-164,
-  206-212,325,415,439,489,497,537-543
-app/chamados/management/commands/backfill_decisoes_pergunta.py:61,70,132,
-  145-150,312-313,405,539
-app/chamados/management/commands/backfill_fio_morto_e4b.py:92,267-283
-app/chamados/management/commands/backfill_veredito_lavrado.py:111
-app/chamados/management/commands/dedup_perguntas_fato.py:86-87
-app/chamados/management/commands/medir_ramo_slot_celula.py:193,215
-app/chamados/management/commands/medir_passivo_slot_celula.py:34,46-47,117,151,154,227
-app/chamados/management/commands/encerrar_perguntas_com_fato.py:75
-app/chamados/management/commands/estoque_l130_instante_sem_texto.py:57
-app/chamados/management/commands/bug_par_103.py:65
-app/chamados/management/commands/auditar_invariantes_chamados.py:66-77,151-165,
-  286,302,329-377,901-968,1700,1743,1813-1839
-app/ponto/management/commands/vigia_plantio_overnight.py:75,86,90
-app/ponto/management/commands/mapa_divergencia.py:272-273
-```
-
-Templates com leitura direta ou pelo filtro:
-
-```text
-app/templates/chamados/partials/modal_fio.html:165-166
-app/templates/chamados/partials/_card_atendimento.html:89-92,175
-app/templates/chamados/partials/_lote_preview.html:25
-app/templates/chamados/meu_atendimento.html:19
-app/templates/chamados/disputa_admin.html:26
-```
-
-Exaustividade das chamadas indiretas e dinâmicas [nao verificado].
-
-## 2. Ainda pode nascer a pergunta dupla?
-
-**Sim, estruturalmente. A reprodução pelos emissores atuais em produção permanece [nao verificado].**
-
-A distinção decisiva é entre famílias de identidade:
-
-| Família | Chave | Guarda |
-|---|---|---|
-| MARCO | Colaborador, `data_evento`, motivo, instância | Índice único por marco |
-| BATIDA | `batida_origem`, motivo | Índice único por episódio, dentro do horizonte |
-
-`orfao_14h`, `saida_sem_entrada` e faltas de intervalo pertencem à família MARCO. `app/chamados/catalogo/motivos.py:34-49`, `app/chamados/models.py:4403-4446`.
-
-Para MARCO, o caminho é:
-
-1. O emissor entrega D ou D+1. `app/chamados/models.py:3424-3438`.
-2. `dia_do_turno_da_linha` aceita o dia pedido, convertido pelo `dia_do_turno_da_celula`. Essa conversão apenas aplica o tipo `DiaDoTurno`. `app/chamados/services/fio.py:2160-2170`, `app/ponto/turnos.py:3099-3104`.
-3. A busca pelo fato utiliza o dia recebido. `app/chamados/models.py:3366-3403,3565-3568`.
-4. D e D+1 satisfazem chaves diferentes. A trava serializa os atos e o índice permite as duas identidades. `app/chamados/models.py:3499-3504,4435-4440`.
-5. O contrato de saída confere a igualdade com o dia recebido pela porta. `app/chamados/models.py:3468-3474`.
-
-A própria validação da resolvedora admite certas diferenças de um dia para costuras de turno noturno. `app/chamados/juizes.py:2599-2611`.
-
-Portanto, **a guarda impede duplicidade da chave e a origem correta impede a duplicação do turno**. Falta comprovar uma guarda que rejeite a origem MARCO datada incorretamente.
-
-## 3. Passivo e resposta de uma das perguntas
-
-### Encerramento existente
-
-A porta é `retratar_para_canonica`, que usa `retratar_duplicata` e `carimbar_identidade`.
-
-- Canônica eleita pela existência de resposta válida, com desempate pelo menor PK. `app/chamados/services/fio.py:1560-1571`.
-- Decisões de mérito, episódios distintos e certos registros sem episódio são protegidos. `app/chamados/services/fio.py:1574-1637`.
-- Execução sob transação e travas ordenadas. `app/chamados/services/fio.py:1828-1851`.
-- A perdedora recebe `via_resolucao='duplicata'` e indicação da canônica em `recusa_motivo`. `app/chamados/services/fio.py:1854-1872`.
-- O executor de backfill registra a auditoria da perdedora e do grupo. `app/chamados/management/commands/backfill_decisoes_pergunta.py:363-379`.
-
-### Lacuna específica do passivo D/D+1
-
-A migração do dia do turno detecta outra pergunta no dia correto, declara `FORA colisao` e conserva o registro antigo. Existe teste exigindo esse comportamento. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:168-176`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:183-198`.
-
-O deduplicador atual agrupa pela identidade do fato e limita o fecho ao dia correspondente. Portanto, o agrupamento automático por MARCO pode deixar de reunir as duas datas. `app/chamados/services/fio.py:1881-1884,2285-2307,2454-2523`.
-
-### Quando uma delas é respondida
-
-- A resposta grava texto, instante e ato `RESPOSTA` naquela pergunta. `app/chamados/services/disputa_emissao.py:1700-1740`.
-- A validação da hora pode materializar a batida. `app/chamados/services/validacao.py:705-708,759-848`.
-- O evento subsequente pode encerrar uma irmã ainda muda, mediante confirmação do próprio marco pela célula e encerramento do dia. Uma irmã já respondida fica protegida dessa passagem. `app/chamados/reconciliador.py:1396-1418,1477-1505`.
-- A irmã datada em D+1 pode consultar a célula errada. A resposta dada em D, por si só, não garante seu encerramento. `app/chamados/juizes.py:996-1039`.
-- Uma pergunta efetivamente retratada como duplicata fica terminal inclusive quando respondida. `app/chamados/models.py:3950-3984`, `app/chamados/juizes.py:1612-1613`.
-
-Há também absorção por resposta de ausência, cujo universo são as irmãs do mesmo dia. `app/chamados/services/materializacao.py:1110-1138`.
-
-## 4. Respostas da entrada — PERGUNTA-DUPLA
-
-| Pergunta | Resposta |
-|---|---|
-| Já faz? | Parcialmente. Emissão centralizada, semântica do turno e unicidade por família existem. A colisão entre dois dias permanece possível na porta MARCO. `app/chamados/services/fio.py:1072-1083,2160-2170`, `app/chamados/models.py:4435-4446`. |
-| Quanto afeta? | O dado histórico identifica dois pares, 47199/47210 e 53458/53628, além da batida 147824 no passivo. Quantidade atual [nao verificado]. `app/docs/BACKLOG.md:3449`, `app/docs/RELATO-ARQUIVO.md:46706`. |
-| Cabe na origem? | Sim, para nascimento. Validar o dia pelo testemunho da batida ou da célula na entrada da porta existente. O passivo exige reconciliação com trilha. `app/chamados/services/fio.py:2160-2170,1313-1384,1828-1872`. |
-| Classe já curada ou outra obra? | A emissão original está fechada pela E1. A deduplicação de mesma identidade consta fechada em PERGUNTA-DUPLICATA-1110. A absolvição pela data errada permanece registrada em ABSOLVIDA-PELA-FOLGA. `app/docs/BACKLOG.md:2295,2571,2704,2740-2741`. |
-
-O RELATO histórico registra o ensaio verde da pergunta dupla e o mutante `dia+1` vermelho. A presença daquele teste nominal na cópia atual [nao verificado]. Há testes disponíveis do plantio noturno e de dois turnos distintos. `app/docs/RELATO-ARQUIVO.md:46688`, `app/chamados/tests/test_plantio_noturno_mais1.py:78-144`.
-
-### Consulta somente leitura em produção
-
-Medir primeiro colisões identificáveis pela fonte inequívoca do turno, usando o classificador existente.
-
-```python
-from chamados.models import PerguntaDisputa
-from chamados.management.commands.migrar_data_evento_dia_do_turno import (
-    classificar,
-)
-
-qs = PerguntaDisputa.objects.filter(
-    motivo="orfao_14h",
-    tipo_resposta="hora",
-    conversa=False,
-    data_evento__isnull=False,
-).exclude(
-    via_resolucao__in=PerguntaDisputa.VIAS_FORA_DO_FATO,
-).select_related("disputa__colaborador", "celula").prefetch_related("decisoes")
-
-colisoes = [
-    linha for linha in classificar(list(qs))
-    if linha.get("fora", "").startswith("colisao")
-]
-```
-
-Campos e classificação conferidos em `app/chamados/models.py:3012-3052,3102-3105,4311`, `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:95-177`.
-
-Para ampliar a sonda ao acervo, agrupar as linhas por `colaborador_id`, `motivo`, `instancia_marco` e procurar datas consecutivas. São **candidatas**, pois dois plantões distintos podem legitimamente produzir duas perguntas. Confirmar pelo juiz do turno e contar vitalidade pelo C6. `app/chamados/models.py:3036-3038`, `app/ponto/turnos.py:3070-3096`, `app/chamados/juizes.py:1595-1666`.
-
-A batida passiva pode ser consultada separadamente:
-
-```python
-from ponto.models import Batida
-
-Batida.objects.filter(pk=147824).values(
-    "pk", "colaborador_id", "timestamp", "tipo", "origem",
-    "aprovada", "retratada_em",
-    "pergunta_origem_id", "pergunta_origem__data_evento",
-)
-```
-
-`app/ponto/models.py:27-29,45-50,68-84`.
-
-O classificador isolado faz leitura. O comando completo de migração em modo dry simula escritas com rollback, portanto fica fora desta sonda exclusivamente de leitura. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:5-6,130-177`.
-
-Resultado das consultas [nao verificado].
-
-## 5. COMP11-EVENTO-SEM-DESDE
-
-**Verde quanto à regra temporal.** As 12 células de 19–20/11, considerando o ato em 18/11, pertencem ao futuro daquele ato. O registro descreve movimento idêntico na base anterior à cura. `app/docs/BACKLOG.md:3434`, `app/docs/RELATO-ARQUIVO.md:44954`.
-
-O suplemento de cadastro futuro seleciona células:
-
-- De origem `gerada`.
-- Estritamente posteriores a `hoje`.
-- A partir de `desde`, quando informado.
-- Limitadas às células já existentes.
-
-`app/ponto/services/cadastro_futuro.py:8-34`.
-
-Os chamadores de template e troca de município podem omitir `desde`. O evento de atributo respeita o vínculo dono do dia e utiliza a porta existente. `app/escala/services/cadastro_tipo.py:363-373`, `app/colaboradores/services/vinculo.py:986-999`, `app/ponto/services/cadastro_futuro.py:37-67`.
-
-A vigência do vínculo continua obrigatória. `app/escala/models.py:1007-1013`, `app/escala/alimentacao.py:213-225`.
-
-Pode haver alteração do previsto de competência aberta, porque a própria porta encaminha o efeito mensal. A célula futura fica fora do julgamento corrente pelo cartório. Impacto financeiro das 12 células [nao verificado]. `app/ponto/portas/celula.py:531-549,567-581,611-627`.
-
-A guarda da competência entregue lê o TXT vigente ou holerite publicado. `app/folha/export.py:709-740`, `app/ponto/portas/celula.py:248-251,337-364`.
-
-| Pergunta da entrada | Resposta |
-|---|---|
-| Já faz? | Sim. Alcance futuro com guarda de origem, vigência e dono. `app/ponto/services/cadastro_futuro.py:23-67`. |
-| Quanto afeta? | 12 células, seis colaboradores no registro histórico. Atual [nao verificado]. `app/docs/BACKLOG.md:3434`. |
-| Cabe em aviso ou validação? | A guarda temporal existente já responde ao caso. O vigia existente mede divergência de cadastro futuro. `app/ponto/services/vigia_cadastro_futuro.py:24-99`. |
-| Classe curada ou outra obra? | A obra responsável é BUG-CADASTRO-NAO-ALCANCA-O-FUTURO e seu RESIDUO. `app/docs/BACKLOG.md:3431-3434`. |
-
-Consulta de leitura para medir universo exposto e divergências atuais:
-
-```python
-from datetime import timedelta
-from ponto.services.cadastro_futuro import alcance_celulas_geradas
-from ponto.services.vigia_cadastro_futuro import medir
-
-qs = alcance_celulas_geradas(hoje=hoje)
-qs.count()
-qs.order_by().values("colaborador_id").distinct().count()
-
-medir(hoje + timedelta(days=1), None, hoje=hoje)
-```
-
-`app/ponto/services/cadastro_futuro.py:8-34`, `app/ponto/services/vigia_cadastro_futuro.py:24-99`.
-
-Para procurar reescritas históricas candidatas, consultar `CelulaDia` com `origem='gerada'`, `data` entre 19–20/11 e `regenerada_em__date=18/11`, cruzando a auditoria `acao='regenerar_celulas_vinculo'`. A reprodução exata daquele DRY requer a foto histórica da base. `app/escala/models.py:1840-1880`, `app/core/models.py:285-310`, `app/ponto/portas/celula.py:439-457`.
-
-## 6. Desenho mínimo para o construtor
-
-### Emissão
-
-1. Construir primeiro o RED de dois emissores, alternando a ordem. Instrumentar o dia entregue às portas de emissão. `app/chamados/services/disputa_emissao.py:355-478,1356-1415`.
-2. Caso reproduzido, validar a origem do dia MARCO pelo juiz da batida ou pela célula da ata. O sítio comum de validação é `dia_do_turno_da_linha`, aproveitando os testemunhos existentes. `app/chamados/services/fio.py:2138-2170`, `app/escala/servico_jornada.py:495-510`.
-3. Data sem testemunho suficiente deve produzir recusa identificável e trilha. A fila PLANTIO-SILENCIO-SEM-DIA já registra a necessidade de aviso. `app/docs/BACKLOG.md:2796`, `CLAUDE.md:26-28`.
-
-### Passivo
-
-Quando houver prova de que D e D+1 representam o mesmo marco, tratar a colisão pelo mecanismo de retratação e rechaveamento existente, sob um ato transacional.
-
-Se a canônica eleita estiver em D+1, a sequência proposta é retratar a perdedora, rechavear a canônica para D e reverter o ato inteiro caso haja recusa. Preservar mérito, horizonte e entrega. A integração dessa sequência para MARCO em dias distintos ainda exige prova pelo RED. `app/chamados/services/fio.py:1313-1384,1560-1655,1828-1872`.
-
-Campos envolvidos:
-
-| Campo | Escritor | Leitores principais |
-|---|---|---|
-| `data_evento` | `fio.gravar_dia_do_fato` | Censo da seção 1 |
-| `via_resolucao`, `materializada_em`, `materializada_por`, `recusa_motivo` | `carimbar_identidade` | C6, identidade e critérios do backfill. `app/chamados/models.py:3950-4006,4265`, `app/chamados/juizes.py:1595-1631` |
-| `celula` no rechaveamento | `fio.rechavear_data_evento` | Fecho, reconhecimento do marco e reconciliação. `app/chamados/services/fio.py:1348-1384`, `app/chamados/juizes.py:996-1039`, `app/chamados/reconciliador.py:622` |
-
-A proposta reutiliza os campos e portas existentes. A batida 147824 segue a classificação de passivo BATIDA para tratamento administrativo. `app/docs/RELATO-ARQUIVO.md:46688`, `app/docs/LEIS.md:124`.
-
-### Testes pela regra e mutantes propostos [nao verificado]
-
-| Caso | Resposta da regra | Mutante que deve morrer |
-|---|---|---|
-| E às 19h de D, saída faltante, detector e cartório em ordens alternadas | Uma pergunta `orfao_14h`, data D | Emissor usa D+1 |
-| Resposta 07h ao marco do turno noturno | Saída plantada em D+1 | Soma +1 novamente |
-| Dois turnos realmente distintos com saída faltante | Duas perguntas | Dedup apenas por colaborador e motivo |
-| Duas emissões concorrentes do mesmo marco | Um fato | Retirar trava ou unicidade |
-| Passivo D/D+1, ambas mudas, fonte inequívoca | Uma canônica, uma retratada, trilha 
-
-[truncado em 20000 de 26708 caracteres]
-
-_5189 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5191 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
