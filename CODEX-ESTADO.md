@@ -1,7 +1,146 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 07:15** · publicado em **19/12/2026 07:17** (UTC-3)
+> Ultima resposta processada: **19/12/2026 07:28** · publicado em **19/12/2026 07:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 07:28 · sessao c0fd6e276fab · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar ruff, suite e mutantes | onde: app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:90
+
+## 1. Entrega
+
+Os quatro arquivos de teste foram editados. As **114 asserções originais permanecem intactas**, conferidas por comparação AST com as cópias anteriores à edição. [nao verificado]
+
+A emissão lateral do cartório foi isolada conforme o precedente de `app/ponto/tests/test_cobparc7_instante_do_ato.py:148`. Os cenários positivos exigem chamado vivo com origem `reconciliador_c2`.
+
+## 2. Censo dos nove vermelhos e da parcial
+
+| Teste | Premissa antiga | Premissa nova | Fundamento em produção | [nao verificado]
+|---|---|---|---|
+| `test_MORDE_furo_sem_cobranca_emite` | Nunca bateu | Par aprovado na véspera e emissão pelo C2 | `app/ponto/supra_juiz.py:419` |
+| `test_MORDE_falha_da_trilha_do_nascimento_preserva_emissao_e_reate` | Nunca bateu | Adesão anterior e isolamento da emissão lateral | `app/chamados/models.py:3693` |
+| `test_MORDE_falha_da_trilha_do_reate_preserva_emissao_e_reate` | Nunca bateu | Adesão anterior e reate real | `app/chamados/services/disputa_emissao.py:490` |
+| `test_MORDE_repetir_o_fato_nao_acrescenta_trilha_de_nascimento_ou_reate` | Nunca bateu | Emissão inicial válida, seguida da repetição | `app/chamados/services/disputa_emissao.py:435` |
+| `test_MORDE_trilha_de_falha_do_reate_apos_rollback` | Nunca bateu | Reate real com origem registrada antes do rollback | `app/chamados/services/disputa_emissao.py:496` |
+| `test_orfao_nasce_com_o_chamado_do_dia` | Nunca bateu | Adesão anterior ao furo cobrável | `app/chamados/services/disputa_emissao.py:490` |
+| `test_saida_sem_entrada_tambem` | Nunca bateu, inclusive sem saída | Adesão anterior e saída aprovada no dia cobrado | `app/ponto/services/triagem_batida.py:715` |
+| `test_premissa_morta_SEM_o_juiz_de_acordo_nao_carimba_reemite` | Nunca bateu | Adesão anterior, núcleo sem turno aberto e pergunta viva | `app/chamados/reconciliador.py:343` |
+| `test_premissa_viva_reemite_e_reata` | Entrada posterior ao dia cobrado | Entrada, turno materializado e pergunta no mesmo dia, conferidos pelo leitor real | `app/chamados/reconciliador.py:84` |
+| `test_RED_parcial_com_periodo_o_resto_e_reemitido` | Sem adesão e foto sobrescrita | Adesão anterior, ata real da parcial e ampliação da declaração como fato novo | `app/ponto/services/cartorio.py:383`, `app/ponto/supra_juiz.py:419` |
+
+**Localização da entrega**
+
+- [test_c2_le_o_protesto_que_cobra.py](/home/ronald/wt-codex-app-mensagens-msg-0-071412/app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:90)
+- [test_emissao_reata_orfa.py](/home/ronald/wt-codex-app-mensagens-msg-0-071412/app/chamados/tests/test_emissao_reata_orfa.py:58)
+- [test_orfa_sem_candidato.py](/home/ronald/wt-codex-app-mensagens-msg-0-071412/app/chamados/tests/test_orfa_sem_candidato.py:31)
+- [test_cobparc_v4_procedentes.py](/home/ronald/wt-codex-app-mensagens-msg-0-071412/app/ponto/tests/test_cobparc_v4_procedentes.py:212)
+
+Resultado dos dez cenários após a edição [nao verificado].
+
+### Decisão sobre a parcial — D5
+
+A primeira declaração cobre 08h–11h e aciona a lavra real. A fixture exige `furo`, `FURO_SEM_COBRANCA`, cobertura parcial e somente S17 apagada. Depois, amplia a declaração até 12h, mediante atualização do fato, preservando integralmente a ata anterior. O leitor real `houve_fato_novo` deve reconhecer a alteração antes da emissão pelo C2. `app/ponto/tests/test_cobparc_v4_procedentes.py:230-280`.
+
+A produção efetiva dessa ata e o cumprimento de D5 dependem da execução pelo Code [nao verificado].
+
+## 3. Asserções originais preservadas
+
+| Arquivo | Originais | Acrescentadas | Retiradas |
+|---|---:|---:|---:|
+| `test_c2_le_o_protesto_que_cobra.py` | 6 | 19 | 0 |
+| `test_emissao_reata_orfa.py` | 62 | 11 | 0 |
+| `test_orfa_sem_candidato.py` | 14 | 11 | 0 |
+| `test_cobparc_v4_procedentes.py` | 32 | 15 | 0 |
+| **Total** | **114** | **56** | **0** |
+
+Contagem conferida estaticamente por função nos quatro arquivos entregues.
+
+### Emissão e trilha
+
+- Pré-adoção, indefinida e concorde continuam com zero chamados. Furo cobrável continua exigindo um chamado e destino preenchido. `test_c2_le_o_protesto_que_cobra.py:74-99`.
+- Trilha de nascimento com destino original, cardinalidade de um ou dois eventos, ordem dos eventos, descrição, conteúdo e reconstrução do destino e carimbo. `test_emissao_reata_orfa.py:89-109`.
+- Órfã com destino, módulo `batida_ausente`, data correta e ausência de materialização. Saída sem entrada com destino. Cron com zero reates posteriores. `test_emissao_reata_orfa.py:111-143`.
+- Controles de desligado, pré-adoção, materialização pelo C1 e retenção na competência entregue. `test_emissao_reata_orfa.py:145-274`.
+- Chamado preexistente com mesmo identificador e contagem unitária. `test_emissao_reata_orfa.py:165-181`.
+- Rollback com uma tentativa, retorno verdadeiro, destino intermediário existente, destino final nulo, ausência de materialização e chamado intermediário desfeito. `test_emissao_reata_orfa.py:276-307`.
+- Repetição com destino preenchido, uma pergunta e trilha idêntica. `test_emissao_reata_orfa.py:309-323`.
+- Falhas de auditoria com uma tentativa referente à pergunta testada, destino preservado, ausência de materialização, chamado existente e conteúdo original do evento sobrevivente. `test_emissao_reata_orfa.py:325-364`.
+- Reate histórico com célula, data, destino, materialização, pergunta morta, histórico resolvido e contagem unitária. `test_emissao_reata_orfa.py:366`.
+
+### Premissas e parcial
+
+- Premissa morta com pergunta viva, um reate, nenhum carimbo, nenhuma resposta ou validação, disputa aberta, destino preenchido e origem C2. `test_orfa_sem_candidato.py:89-105`.
+- Premissa viva com um reate, ausência de materialização, destino preenchido, origem C2 e data correta. `test_orfa_sem_candidato.py:130-136`.
+- Cobertura parcial conforme parâmetro, declaração parcial com uma emissão, atestado integral com zero e parcial sem fato novo com zero. `test_cobparc_v4_procedentes.py:247-290`.
+- Asserções dos cenários de grade noturna, leitura da célula, âncora, desempate, calendário e auditoria dos espelhos preservadas. `test_cobparc_v4_procedentes.py:81`, `:109`, `:136`, `:163`, `:296`, `:326`.
+
+## 4. Mutantes de produto — RED-CERTO
+
+Os três diffs abaixo tiveram correspondência textual e sintaxe conferidas em memória. A morte dos mutantes permanece [nao verificado].
+
+### M1 — C2 deixa de emitir em dia cobrável
+
+Deve morrer em `test_MORDE_furo_sem_cobranca_emite`, que exige `n == 1`. `app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:96`.
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1206,6 +1206,8 @@
+                         return False
+                     if _outra_cobranca_responde():
+                         return False
++        if not _costura_no_vivo:
++            return False
+         ch_novo, _cr = ChamadoColaborador.abrir(
+             colaborador=colab, **_chave_c2,
+             defaults={
+```
+
+### M2 — C2 ignora os protestos depois da lavra
+
+Acrescentei `test_RED_pre_adocao_descoberta_na_lavra_veta_a_emissao`. A foto inicial admite cobrança, mas a primeira batida posterior ao dia deve levar a lavra real a `FURO_PRE_ADOCAO`. A testemunha de `abrir` exige que o C2 sequer tente a emissão. `app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:106`.
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1080,7 +1080,7 @@
+         # celula, `batida_ausente` nao nasce: corte 10/09, ver `ponto/marcos.py::celula_veta_cobranca`).
+         from escala.models import CelulaDia as _Cel_c2
+         from ponto.services.furos_sem_cobranca import PROTESTOS_QUE_COBRAM as _PQC_c2
+-        if not costura_no_vivo:
++        if not costura_no_vivo and instante_lavra is None:
+             _prot_c2 = _Cel_c2.objects.filter(colaborador_id=colab.pk, data=data_ctx).values_list(
+                 'protestos', flat=True).first()
+             if not (set(_prot_c2 or []) & set(_PQC_c2)):
+```
+
+### M3 — C2 abre o chamado e deixa a pergunta órfã
+
+Deve morrer em `test_orfao_nasce_com_o_chamado_do_dia`, que exige o destino persistido e confere a trilha do reate. `app/chamados/tests/test_emissao_reata_orfa.py:111-125`.
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1250,6 +1250,8 @@
+         _d_c2 = dia_do_turno_da_celula(_dt.date.fromisoformat(str(data_ctx)[:10]))  # dia do chamado do dia (P13)
+     except ValueError:
+         _d_c2 = None          # contexto sem dia parseavel: a porta nao data
++    if ch_novo.status_local in VIVOS:
++        return True
+     _ok, _mot = reapontar_resolvedora(p, ch_novo, data_evento=_d_c2, religar_celula=True)
+     if not _ok:
+         _log.info('E4-c: costura recusada pergunta=%s -- %s', p.pk, _mot)
+```
+
+## 5. Verificação pendente
+
+- Sintaxe Python dos quatro arquivos conferida em memória.
+- Ruff indisponível no ambiente local (`No module named ruff`). Resultado [nao verificado].
+- Suíte Django, RED e morte dos mutantes [nao verificado]. [nao verificado]
+- Tetos 224 e 32 preservados na fonte. Medição [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:291`, `:296`.
+- Certificação pelo Code e opus pendente [nao verificado].
+
+**LEI-AKITA:** origem=fixtures dos quatro arquivos de teste, testemunha=lavra real do cartorio, RED=9 vermelhos da volta c12, quem-mais-le=ninguem, juizes novos=0, padrao=n/a (instrumento). [nao verificado]
 
 ## 19/12 07:15 · sessao b8d7feadd288 · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -2573,15 +2712,4 @@ A auditoria foi feita por leitura estática. Execução atual dos testes e confi
 
 As assinaturas foram conferidas na cópia local e encaminhadas ao agente principal. Execução e incidência efetiva [nao verificado].
 
-## 19/12 06:40 · sessao e10bc76ac1bb · - · - · origem=Ronald (tmux)
-
-- `turnos_do_colab(colab, None, None)` fornece o histórico integral para comparar `Counter` das PKs presentes com `Counter` das PKs de `batidas_apuraveis(colab)`. Ambos aceitam corte temporal quando informado. `app/ponto/turnos.py:1921-1937,3104-3137,3263-3344`.
-- A fotografia diária deve comparar as PKs ordenadas de cada turno, as pontas e C9 lido sobre o próprio recorte. Um C9 separado pode depender de dois dias. `app/ponto/turnos.py:189-220,3337-3344`.
-- Os votos efetivamente elegíveis dos dois donos podem ser observados no retorno de `_compor_fechos_adiados` via `sys.setprofile`, acessando `frame.f_locals["votos"]`. A composição mantém propostas e votos distintos, possibilitando contar rejeições e dissensos. Compatibilidade do instrumento em execução [nao verificado]. `app/ponto/turnos.py:1942-1990`.
-- O dono oficial da divergência vem de `InsumosDoDono(..., agora=agora, cxr=dias_cxr).dono(data)`, tal como na lavra C9. `app/ponto/management/commands/e6_oraculo.py:113-195`, `app/ponto/services/teto_na_lista.py:56-78`.
-- Cada consulta estreita carrega e julga o histórico completo. Caso se comparem todos os dias, esse é um custo potencial dominante. `app/ponto/turnos.py:3263-3344`.
-- Recortes adicionais podem ler `pausas_abaixo_do_piso(turno)`, `EscalaColaborador.extra_declarada_do_dia(data)` e as acusações de L-084 publicadas pelo motor. `app/ponto/turnos.py:533-550`, `app/escala/models.py:1357`, `app/ponto/motor_calculo_v2.py:1798-1810,2241-2257`.
-
-Nenhum arquivo alterado. Execução na sombra [nao verificado].
-
-_4864 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4865 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
