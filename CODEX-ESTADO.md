@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 06:46** · publicado em **19/12/2026 06:46** (UTC-3)
+> Ultima resposta processada: **19/12/2026 06:49** · publicado em **19/12/2026 06:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 06:49 · sessao b8a538b70a55 · - · - · origem=Ronald (tmux)
+
+**DECIDIDO PELA LEI — REDUZIR ESCOPO | contestável**, sujeito à medida real e à preservação dos casos de origem. A regressão criada pela obra bloqueia independentemente da incidência. A ampliação da cura na virada depende do critério de impacto. `CLAUDE.md:162-179,212-220,233-238`, `app/docs/CORTES.md:717,728,730-733`.
+
+**Brief de testes para a redução** [nao verificado]
+
+- R4, templates diferentes e três vínculos sem reivindicação concorrente passam a exigir aberto em D, órfã em D+1, C9 separado 780/732 e cada PK uma vez. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:386-402,469-476`.
+- Duas órfãs passam a exigir três turnos, preservando ambas as saídas e o C9 da primeira. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:438-450`.
+- R5, limites 1.560/1.561, fechos anteriores, dissenso e reivindicação concorrente conservam seus gabaritos. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:404-436,452-467,478-556`.
+- RED financeiro reproduz os casos de 1.050 e 870 minutos pela porta real do espelho/apuração por fatia, exigindo ausência do período indevidamente fechado. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:404-413,487-495`, `app/ponto/services/espelho.py:1222-1229`.
+- RED da tentativa consulta S sem PK antes de gravar e consulta a mesma S gravada depois, ambas em D+1. Controle dentro do segmento exige D em ambas as consultas, preservando também virada comum dentro do teto. `app/ponto/turnos.py:3182-3225`, `app/ponto/tests/test_dia_das_batidas_estavel_na_janela.py:74-80`.
+- As duas APIs consomem o dia antes de tipar e escrever. `app/api/views.py:591-607,660`, `app/api/views_core.py:574-590,648`. Preservar os controles de retipagem existentes. `app/api/tests/test_dia_batida_c1.py:42-48,103-109`.
+
+**Atenção aos casos de origem.** A fixture cria artificialmente uma troca em D+1 para col129 e misto. O controle dos onze mais três pares exige fecho em todas as jornadas. Só se pode retirar essa virada artificial do col129 se a sonda comprovar que a origem real permanece curada. A fixture mista pode conservar a troca diurno/noturno anterior a D para continuar verificando C9 misto, com teste separado da virada recusada. `app/ponto/tests/test_teto_vira_aviso.py:500-520,544-586,794-852`, `app/docs/CORTES.md:731-733`. Incidência real [nao verificado].
+
+Mutantes específicos devem retirar separadamente a guarda da porta sem segmento, retirar a guarda histórica, conferir apenas o dia do fecho, equiparar templates em vez de vínculos e desligar todos os fechos de um colaborador que teve virada. Os respectivos controles são B1, R4/B2, adversarial de 1.050 minutos, R4 de template idêntico e R5. Execução [nao verificado]. `app/ponto/turnos.py:1557-1562`, `app/ponto/tests/test_o142_turno_invariante_na_janela.py:386-393,487-505`.
+
+Retirar `_compor_fechos_adiados`, `fechos_adiados`, `Counter` e os dois registros da composição. `_pks_do_turno` tem outros consumidores e permanece. `app/ponto/turnos.py:38,47-51,1942-1990,2072-2073,2286,2308,3374`, `app/core/tests/test_medida_turno_do_par.py:157-159`.
+
+A alimentação financeira precisa carregar identidade dos segmentos. O mapa de marcos sozinho não distingue vínculos de horário idêntico. O fornecedor atual devolve quatro horários por dia apenas quando há DNA com marcos. `app/escala/utils.py:85-109`. A autoridade do vínculo é `app/escala/alimentacao.py:240-298`. Qualquer enriquecimento precisa contemplar folga, dias sem célula e sequência A→B→A. Consultar diretamente o banco em `turnos_de_batidas` violaria seu contrato de pureza. `app/ponto/turnos.py:1583-1601`.
+
+Perguntas de lei: **0**. A lacuna é de impacto e certificação. `CLAUDE.md:193-203`. Nenhum arquivo foi alterado.
 
 ## 19/12 06:46 · sessao 6ddf1183bc01 · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -2742,199 +2765,4 @@ Os diffs abaixo foram gerados sobre a entrega e compilados em memória. Execuç�
 
 **Certificação pendente:** Django, RED-CERTO, morte dos mutantes, inteira, DIFF de sombra e opus final [nao verificado].
 
-## 19/12 06:08 · sessao 4f475a0d44c1 · LASTRO-FAIXA-SEM-DEFAULT · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 14 | proximo: certificar os tetos de consultas e a volta inteira da h5 | onde: app/ponto/tests/test_selo_chokepoint_escrita.py:348
-
-Verificação estática da cópia e dos anexos fornecidos. A certificação independente do hash, da execução dos testes e da coleta de produção permanece [nao verificado]. [nao verificado]
-
-## 1. Tabela
-
-**Conforme.** As 30 entradas correspondem à tabela A, incluindo os quatro códigos históricos, com a seguinte distribuição. `app/ponto/precedencia.py:45–109`
-
-| Faixa | Códigos |
-|---|---|
-| Férias | ferias |
-| Afastamento | afastamento_inss, suspensao, licenca_maternidade, licenca_paternidade, licenca_luto |
-| Atestado | atestado, atestado_inss, abon_hr, abono, atraso, aviso_home_office, declaracao, declaracao_acompanhante_sem_ab, declaracao_de_acompanhante, desligamento, falta, reciclagem, reducao_de_7_dias_do_aviso, saida_antecipada, treinamento, atestado_medico, atestado_acompanhante, obito, outros |
-| Folga | folga_compensatoria, feriado_folga, folga, folga_abonada, troca_de_plantao |
-
-As choices atuais, o catálogo congelado e a migration de semeadura estão integralmente contemplados. `app/ponto/models.py:666–683` · `app/ponto/catalogo/ausencias.py:85–104` · `app/ponto/migrations/0052_seed_tipoausencia.py:9–26`
-
-A sonda fornecida registra 5.735 ausências, zero código gravado fora do mapa e somente `troca_de_posto`, inativo, fora do mapa cadastrado. `x_7_sonda_prod.txt:3–6`
-
-## 2. Porta
-
-A busca pelos produtores encontrou as seguintes entradas de produção:
-
-- Tela administrativa e API passam por `criar_ausencia`. `app/ponto/views.py:2637,2772` · `app/api/views.py:1792`
-- Materialização de disputas, regularização e abandono passam pela mesma porta. `app/chamados/services/materializacao.py:1087,1126` · `app/ponto/services/regularizacao.py:116` · `app/ponto/management/commands/marcar_abandono_provisorio.py:104`
-- Férias materializam pela porta, e edição passa por `editar_ausencia_registro`. `app/ponto/services/ausencia.py:1615` · `app/ponto/views.py:3053`
-
-A guarda antecede os retornos idempotentes. Para tipo mapeado, o reenvio vivo continua devolvendo o registro existente e a API responde `ja_recebido`. `app/ponto/services/ausencia.py:418,516–526` · `app/api/views.py:1818–1824`
-
-O `save` do modelo ainda admite escrita bruta. Nenhum produtor operacional de código fora do mapa foi identificado na busca realizada. `app/ponto/models.py:883–926`
-
-**FILA 9 — Prévia divergente da confirmação.** O cadastro pode criar um tipo ativo sem faixa. O copiloto lê o catálogo vivo, oferece a confirmação do lançamento e só depois recebe a recusa A2. Na MAIN, esse lançamento poderia prosperar. O defeito exige cadastrar um novo tipo sem faixa, possibilidade autorizada pelo brief. `app/ponto/views_tipos_ausencia.py:87–95` · `app/core/intake.py:359–369` · `app/ponto/services/checar_ausencia.py:23–40` · `app/core/views_ia.py:943–955,1000–1005`
-
-## 3. Troca de plantão
-
-O juiz lê `CelulaDia.trabalha` e retira a carta `troca_de_plantao` dos candidatos. A porta da troca confirmada edita cedente e substituto dentro do mesmo ato atômico. `app/ponto/precedencia.py:426–456` · `app/ponto/portas/celula.py:855–911`
-
-| Situação | MAIN, pela regra anterior | H5 |
-|---|---|---|
-| Pedido pendente ou aprovado sem par | Disputa como atestado | Prevalece o previsto e os demais fatos |
-| Par confirmado, sem fato superior concorrente | Carta disputa como atestado | Cedente folga, substituto trabalho |
-| Rejeitado | Excluído | Excluído |
-| Cancelado por remoção ou rejeição | Excluído | Excluído |
-
-`app/ponto/precedencia.py:291–306,447–481` · `x_1_producao.diff` [nao verificado quanto à linha do anexo]
-
-Cancelamento por outro estado persistido e eventual reversão de override [nao verificado].
-
-**FILA 10 — Cobertura da carta aprovada.** A2 passa a seguir o previsto, mas a cobertura da folha continua admitindo qualquer ausência aprovada. Contraexemplo: carta solo aprovada, com efeito `abona`, em jornada prevista sem batida. A grade ainda pode classificá-la como ausência e abonar o previsto, inclusive na h5. A MAIN já tem esse comportamento. O efeito cadastrado das 78 incidências de troca e sua situação documental estão [nao verificado]. `app/ponto/turnos.py:2599–2608,2888–2920` · `app/escala/utils.py:1310–1356` · `app/ponto/services/dia_pago.py:421–437`
-
-O teste novo comprova a natureza A2. Faltam as comparações de diária, cobrança e cancelamento nos dois lados. `app/ponto/tests/test_faixa_sem_default.py:346–366`
-
-## 4. Mudança de faixa e dinheiro
-
-Há dois caminhos relevantes na cópia.
-
-**Caminho do dinheiro.** A cobertura aprovada escolhe a ausência mais recente. O efeito cadastrado alimenta justificadas, suprimidas e crédito parcial. O fechamento entrega esses insumos ao motor e deriva da grade os minutos previstos, abonados e realizados. `app/ponto/turnos.py:2888–2920` · `app/ponto/services/fechamento.py:918–981,1333–1356` · `app/ponto/services/dia_pago.py:421–437`
-
-**Caminho da decisão.** A2 altera natureza, rótulo e fatos suprimidos. Seus consumidores podem alterar a apresentação, a seleção de chamados espúrios e o veto do emissor por feriado. `app/ponto/precedencia.py:447–503` · `app/ponto/status_dia.py:323–334` · `app/chamados/services/feriado_reavaliar.py:24–57` · `app/ponto/management/commands/detectar_ausencias.py:623–625`
-
-| Código | Delta possível em relação à MAIN |
-|---|---|
-| `folga` | Dia passa de atestado a folga. Pode entrar na seleção de chamados espúrios. |
-| `folga_abonada` | Folga ou vitória de feriado efetivo/ausência superior. Pode mudar D4 e veto por feriado. |
-| `licenca_luto` | Ganha de atestado, inclusive de falta anteriormente vencedora na A2. |
-| `troca_de_plantao` | Carta deixa de determinar a natureza A2, expondo o previsto de cada lado. |
-
-`app/ponto/precedencia.py:45–83,447–503` · `app/chamados/services/feriado_reavaliar.py:34–41` · `app/ponto/status_dia.py:323–334`
-
-Os quatro códigos continuam submetidos à cobertura e ao efeito cadastrado no caminho financeiro. DSR, HE, falta e demais rubricas saem do motor e do fechamento. `app/ponto/services/efeito_ausencia.py:30–64` · `app/ponto/services/fechamento.py:1215–1271,1376,1462–1468`
-
-O TXT também depende da retenção pelo **veredito gravado** e seus protestos. Uma diferença de cobrança pode alcançar esse caminho mesmo quando os totais mensais inicialmente coincidem. `app/folha/export.py:1096,1356–1373,1482–1499`
-
-**FILA 11 — Alcance da medida na sombra.** O x_11 informa identidade das competências 10, 11 e 12, com `rc=0`. A linha de campos fornecida está truncada. `x_11_folha_na_sombra.txt:1–5`
-
-A medida ainda precisa distinguir:
-
-- Valores mensais dos valores de cada `DiaPago`, evitando compensações entre dias. `app/ponto/services/fechamento.py:1333–1356,1462–1468`
-- Natureza ao vivo, status lavrado, veredito, cobranças e retenção do export. `app/ponto/status_dia.py:300–334` · `app/folha/export.py:1482–1499`
-- Os quatro códigos alterados, concorrências entre ausências, feriado efetivo, feriado só no pagamento e troca por lado/status. `app/ponto/precedencia.py:444–503`
-- O delta adicional de `folga_compensatoria` e `feriado_folga`. O novo `folga_humana_ou_feriado` reconhece esses subtipos mesmo sem `FolgaDia`, podendo alterar o status diante de `indefinida`. `app/ponto/precedencia.py:208–223` · `app/ponto/status_dia.py:143–147`
-
-A identidade do TXT, das retenções e das diárias individualizadas, bem como o impacto financeiro depois de relavrar, permanece [nao verificado].
-
-**FILA 12 — Competência exportada.** A guarda financeira de 09/2026 barra a escrita genérica de mensal e diária nas empresas com entrega vigente. Fora da guarda, a L-113 autoriza recálculo. `app/ponto/services/fechamento.py:39–53,745–774,1106–1134` · `app/docs/LEIS.md:160–161`
-
-Existe, contudo, produtor operacional de alteração da **ata** em competência antiga. O signal de ausência chama o cartório unitário, cujo carimbo de precedência grava a ata quando o conteúdo difere. A exclusão de dias entregues no cartório está associada a ramos específicos. A MAIN já admitia o carimbo ordinário. `app/ponto/signals.py:179–184` · `app/ponto/services/cartorio.py:1239,1490,1660,2496–2513` · `app/ponto/portas/celula.py:1841–1853`
-
-Contraexemplo: folga já registrada em 09, com ata ordinária contendo a faixa antiga, submetida posteriormente a julgamento unitário. Há diferença nova de conteúdo da ata. A ocorrência concreta em empresa efetivamente exportada e a alteração de valores financeiros guardados estão [nao verificado]. O x_11 não abrange 09/2026. `x_11_folha_na_sombra.txt:1`
-
-## 5. Status do dia e contrato de consultas
-
-A consulta de recusas custa um SELECT por chamada não vazia sem `fatos` fornecidos. Com `fatos`, o D4 aproveita a alimentação. Lote vazio continua sem consultas. `app/ponto/status_dia.py:267–280` · `app/ponto/precedencia.py:309–331`
-
-O calendário fornece os fatos completos. Painel, espelho e API têm chamadas sem essa alimentação. `app/colaboradores/services/calendario.py:722–723` · `app/core/services/painel_op.py:308` · `app/ponto/services/espelho.py:180` · `app/api/views.py:1458`
-
-Sem código recusado, a consulta isoladamente conserva a resposta. Os deltas dos códigos mapeados aparecem no ramo de natureza ao vivo, depois da preferência pela lavra existente. `app/ponto/status_dia.py:277–334`
-
-**BLOQUEIA 1 — Contrato de custo no caminho da batida.**
-
-A pré-conferência do cartório acrescenta uma consulta em **toda passada do corpo**, inclusive no acervo limpo. Pode executar até três vezes por ato. `app/ponto/services/cartorio.py:1113,1148,1205,1286–1293`
-
-O produtor é real: o signal da batida executa o cartório unitário. `app/ponto/signals.py:97–114,168–171`
-
-O selo de escrita possui tetos explícitos, declarados com folga zero:
-
-| Caso | Teto |
-|---|---:|
-| Um chamado fecha | 254 |
-| Três chamados fecham | 318 |
-| Um chamado fica | 148 |
-| Três chamados ficam | 224 |
-
-`app/ponto/tests/test_selo_chokepoint_escrita.py:218,254,277,291`
-
-As asserções percorrem o caminho real e exigem o comportamento dos chamados antes de cobrar o teto. `app/ponto/tests/test_selo_chokepoint_escrita.py:343–354,462–535`
-
-A MAIN não pagava essa pré-conferência. O incremento está demonstrado pelo código, enquanto o total SQL efetivo da h5 e eventual margem surgida desde a última medição do selo permanecem [nao verificado]. A certificação desse contrato está pendente.
-
-O selo D4 de custo constante para 1, 50 e 500 pessoas permanece compatível com o acréscimo de uma consulta por lote. O limite absoluto do calendário continua sendo 63. `app/core/tests/test_e4_7iii_lote_d4.py:43–61,149–153` · `app/colaboradores/tests/test_e4cal_l1_calendario_le_o_d4.py:52,230–237`
-
-## 6. Cartório
-
-A pré-conferência encontra também a ausência sem faixa suprimida por outro fato. Ela reutiliza a consulta temporal e o predicado de cobertura da A2. A grade, por sua vez, só fornece a cobertura aprovada vencedora. `app/ponto/precedencia.py:291–331` · `app/escala/utils.py:1310–1313` · `app/ponto/services/cartorio.py:1286–1293`
-
-No comando, a recusa interrompe o colaborador afetado e prossegue para o seguinte. `app/ponto/management/commands/processar_cartorio.py:64–77`
-
-**FILA 13 — Ordem com limite.** Com `--limite=1`, a MAIN selecionava o primeiro identificador devolvido pelo banco, sem ordenação explícita. A h5 seleciona o menor identificador. É uma diferença real de seleção para execução limitada. O cron declarado executa todos os colaboradores, sem esse argumento. Uso operacional de `--limite` [nao verificado]. `app/ponto/management/commands/processar_cartorio.py:28,51–61` · `app/config/crons.py:671`
-
-## 7. Calendário, espelho, ficha e semana do posto
-
-| Consumidor | Verificação |
-|---|---|
-| Calendário | Recebe recusa por dia, monta palavra e impede `resolver_dia_oferecido`. O template apresenta a mensagem tanto no chip quanto no ramo sem ausência. `app/colaboradores/services/calendario.py:102,794,830–850` · `app/templates/colaboradores/partials/_calendario_grade.html:109–110` |
-| Espelho/PDF | Publica a palavra da recusa e o D4 entrega seu rótulo. O PDF consome a palavra pronta. `app/ponto/services/espelho.py:180–185,326–333,665–668` · `app/relatorios/pdf_espelho.py:641–643` |
-| Ficha | O diagnóstico passa pelo leitor `dia_do_colab`, cujo veredito retorna a recusa. `app/ponto/services/dia_do_colab.py:18,89–92,124–125` · `app/colaboradores/services/ficha.py:281–282` |
-| Semana | Mantém o buraco, acrescenta `recusa` e exclui a linha das propostas cruzadas. `app/escala/services/semana_do_posto.py:153–159,206–208` |
-
-### Saldo previamente decidido
-
-Mantidas as oito bordas fora da obra, pois a sonda registra zero lançamento sem faixa e a porta recusa novos lançamentos. Não identifiquei produtor que derrote essa premissa. `x_7_sonda_prod.txt:3–6` · `app/ponto/services/ausencia.py:75–81,418,779`
-
-| Fila | Contraexemplo condicionado à existência de legado |
-|---|---|
-| 1 | API de espelho futuro pode perder o diagnóstico. `app/api/views.py:1558–1585` |
-| 2 | Lote de espúrios pode ser interrompido pela exceção. `app/chamados/services/feriado_reavaliar.py:34` |
-| 3 | Emissor de chamados pode propagar a recusa. `app/ponto/management/commands/detectar_ausencias.py:624` |
-| 4 | Abriu e não bateu pode propagar. `app/ponto/services/abriu_nao_bateu.py:123` |
-| 5 | Faltas de hoje pode propagar. `app/ponto/services/faltas_de_hoje.py:61` |
-| 6 | Deslogados pode propagar. `app/ponto/services/deslogados.py:166` |
-| 7 | Placar sem furo pode interromper a leitura. `app/folha/services/sem_furo.py:28` |
-| 8 | A API da semana conta o buraco recusado, mas omite seu motivo na resposta. `app/api/views_mensageria.py:2136–2155` |
-
-Na MAIN esses casos recebiam a classificação padrão atestado. A captura ou perda de diagnóstico após o pouso em produção está [nao verificado]. [nao verificado]
-
-## 8. Testes [nao verificado]
-
-As expectativas principais correspondem às respostas do dossiê: tabela literal, folga lançada, feriado concorrente, luto, histórico, recusa, isolamento da janela, troca e parcial. `app/ponto/tests/test_faixa_sem_default.py:25–45,75–151,192–342,346–382`
-
-A troca das asserções antigas de oito contadores e do rótulo de tipo inédito tem substitutas compatíveis com a regra nova. `app/ponto/tests/test_a6_vigia_familia_ausencia.py:141–144` · `app/relatorios/tests/test_rotulo_ausencia_pdf.py:57–95`
-
-Os testes novos dependentes de data estão congelados. `app/ponto/tests/test_faixa_sem_default.py:19,48,344,369`
-
-**FILA 14 — Certificação e cobertura restante.** O placar fornecido registra controle verde de 42 testes na h4 e 24 na h5, RED e mutantes mortos nos respectivos recortes. A volta inteira da h5, a matriz de cobrança/diária da troca e a execução dos tetos permanecem [nao verificado]. `x_8_placares.txt:1–38` · `app/ponto/tests/test_faixa_sem_default.py:346–366`
-
-## 9. Classes de reprovação
-
-- **Segundo juiz de faixa:** `faixa_de` continua sendo a autoridade. `recusas_de_faixa` reutiliza o universo e o predicado temporal da A2. `app/ponto/precedencia.py:104–109,291–331,447–456`
-- **Segundo escritor:** a publicação da precedência continua passando por `carimbar_precedencia`. `app/ponto/services/cartorio.py:2393–2403` · `app/ponto/portas/celula.py:1841–1853`
-- **Derivação paralela:** a prévia do copiloto apresenta a divergência descrita na fila 9. `app/ponto/services/checar_ausencia.py:15–46`
-- **Except que engole:** a captura genérica da semana continua herdada, enquanto `TipoSemFaixa` passa a propagar até o tratamento específico. `app/escala/services/semana_do_posto.py:181–190`
-
-## 10. H5 — conservação dos testes e rollback [nao verificado]
-
-| Alteração | Parecer estático |
-|---|---|
-| R6 | Completa `fonte`, preservando os status simulados. `app/chamados/tests/test_e3_r3_c5_sem_banco.py:298–299` |
-| O66 | Fornece declaração e férias efetivamente usadas nos casos. `app/chamados/tests/test_o66_classe_c_memoria.py:162–174,272,318` |
-| C7 | Coleção vazia coerente com os casos de sobra. `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:115–116` |
-| E4B e tela sem par | Completa o modelo e a cobertura pendente, conservando as guardas e asserções. `app/ponto/tests/test_e4b_c5_sem_banco.py:1199–1203,1238–1239,1553–1558` |
-| OS6 | Completa ausência vazia e mantém a asserção de que nenhum receiver falhou. `app/ponto/tests/test_os6_turno_aberto_saida.py:505–506,668` |
-| Calendário | `abono` com efeito `desconta` continua matando decisão exclusiva pelo código `falta`. `app/colaboradores/tests/test_calendario_ausencia_pela_autoridade.py:53–60` |
-| Inventário | Conserva três dias, documento, 1.440 minutos abonados e 480 em cada diária. `app/ponto/tests/test_inventario_ausencia.py:233–254` |
-| RC1 | Conserva os efeitos e as exigências documentais distintos, com as mesmas asserções de estado e prazo. `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:37–84` |
-
-A recusa no carimbo sai do savepoint como exceção, é capturada depois do rollback e relançada após a saída de `engolir`. O `ExitStack` externo recebe a exceção e desfaz a transação do ato. `app/ponto/services/cartorio.py:1082–1089,2490–2513`
-
-A falha ordinária também sai do savepoint, sendo registrada uma vez pelo `engolir`, que chama `registrar_engolido`. É a mesma borda best-effort da MAIN. `app/ponto/services/cartorio.py:2506–2513` · `app/core/observ.py:73–92`
-
-O selo unitário verifica a ausência de julgamento e de precedência gravada após a recusa. O placar fornecido acusa a morte do mutante que suprime a propagação. `app/ponto/tests/test_faixa_sem_default.py:325–342` · `x_8_placares.txt:36`
-
-**Fecho:** a h5 conserva a finalidade observável das fixtures alteradas. O bloqueio encontrado está no contrato de custo do caminho operacional do cartório. A coleta financeira fornecida é favorável, com o alcance limitado às competências e campos demonstrados no anexo. `app/ponto/services/cartorio.py:1286–1293` · `app/ponto/tests/test_selo_chokepoint_escrita.py:348–354` · `x_11_folha_na_sombra.txt:1–5`
-
-_4853 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4854 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
