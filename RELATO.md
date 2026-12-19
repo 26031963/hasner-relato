@@ -1003,6 +1003,15 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:25 colhido REGISTRO-LIMPO peneira/r.rc (02:22 rc=0): os 10 lotes fecham em 229
 - 02:25 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_f4m/r.rc (02:23 rc=0): 1 bloqueio, cadastro_realidade.py:1230; a lista do admin pode repetir a mesma pendencia de folga depois de troca retroativa de vinculo. LACO: mesmo arquivo e mesma contagem do verif_f4k
 - 02:25 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: continuar, reduzir ou redesenhar -> Codex leitura (laco_f4m); sem construtor novo ate a resposta
+- 02:27 colhido APP-MENSAGENS-MSG-0 construtor_c7/r.rc (02:26 rc=0): parou pelo limite de arquivos, nada escrito; falta o duble da trava em test_e4b_c4v11_memoria.py. construtor_c8 no ar com ele na lista (PARADA 5, encaixe)
+- 02:27 colhido B3-SOLTA-INSTAVEL volta_p9d/r.rc (02:26 rc=71): o selo test_censo_antes_da_vaga.sh passou de 420 s outra vez, com largada em carga 3,4 e pico 13,9
+- 02:27 colhido B3-SOLTA-INSTAVEL verif_p9/r.rc (02:26 rc=3): nao aberto, a volta_p9d nao ficou verde
+- 02:27 colhido B3-SOLTA-INSTAVEL mutantes_p9/r.rc (02:26 rc=3): nao aberto, a volta_p9d nao ficou verde
+- 02:27 colhido B3-SOLTA-INSTAVEL inteira_p9/r.rc (02:26 rc=3): nao aberto, a volta_p9d nao ficou verde
+- 02:27 PUXA B3-SOLTA-INSTAVEL -> SELOS-LENTOS-CENSO-300: o selo do censo estoura 420 s com a VM ocupada pelo ensaio e pelos crons; sem nova volta as cegas. DESPACHO: onde o selo gasta o tempo -> Codex leitura (onde_gasta); medida unica sem teto -> shell destacado, depois do ensaio (mede_censo_p9)
+- 02:29 VAGA: 1 de 2 construtores Codex livre, sem obra pronta. LASTRO-FAIXA-SEM-DEFAULT (fila 1, dossie pronto, precedencia.py sem mudanca desde 12/12) perdeu a trava antiga (PAR-PELO-TURNO encerrada sem pouso), mas divide ponto/services/ausencia.py e vigia_ausencia.py com AVISO-ABONO e DIA-DA-BATIDA: abre depois do pouso das duas (RAIAS item 1). REGUA-DO-PERIODO divide esmeril_espelho.py com DIA e BO-ROTULO: idem
+- 02:30 colhido MOTOR-LE-O-TURNO volta_n1m/r.rc (02:29 rc=0): volta verde na arvore 8bb681392; segue o recorte com os 15 mutantes
+- 02:30 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_j2/r.rc (02:30 rc=0): volta verde na arvore 5ef98feb6; seguem verif_j2, inteira_j2 e recorte_f21
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
