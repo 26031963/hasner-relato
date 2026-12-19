@@ -1,7 +1,192 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:16** · publicado em **18/12/2026 21:16** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:29** · publicado em **18/12/2026 21:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:29 · sessao 0e52996e0129 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e suite, seguido de verificacao Opus | onde: app/ponto/services/esmeril_espelho.py:187
+
+Construção entregue. Os seis arquivos alterados passaram pela análise sintática. Os testes Django e a morte efetiva dos mutantes estão [nao verificado]. [nao verificado]
+
+## 1. Cura por função
+
+- **B1 — `assinaturas_do_colab`:** A6 acumula conjuntos de dias distintos por faixa de HE. A cardinalidade e a lista publicada passam a representar dias de jornada. `app/ponto/services/esmeril_espelho.py:187-207`.
+- **B2 — `assinaturas_do_colab`:** período sem resposta do juiz é descartado e contado. A porta pública histórica relê as batidas. `app/ponto/turnos.py:3027-3054,3156-3165`. As funções `anomalias_do_colab` e `anomalias_da_frota` publicam `periodos_sem_dia`. `app/ponto/services/esmeril_espelho.py:190-202,219-226,249-276`.
+- **B3 — `_completude`:** usa `turnos_do_colab(colab_id, None, None)`. A janela cobre todo o histórico apurável, incluindo a próxima abertura, com DNA diário, papéis da ata e vínculos. A entrada e o dia fornecidos a `_eh_abertura` vêm do mesmo turno julgado. `app/ponto/management/commands/reconciliar_fantasmas.py:69-125`, `app/ponto/turnos.py:1864-1961`.
+- **B4 — `handle`:** mantém a geração pelo dia do turno e pergunta K6 somente pelos dias adicionais. Os dois limites civis são expressos pela comparação do instante da entrada com a meia-noite local correspondente. Competência entregue recusa o lançamento adicional e incrementa o contador. `app/ponto/management/commands/marcar_abandono_provisorio.py:23-32,51-121`.
+- **B4b — `handle`:** a primeira passagem identifica os candidatos. A segunda adquire as travas de todas as empresas candidatas, ordenadas por PK, antes da primeira chamada a `garantir_ausencia`. O `atomic` abrange ambas as passagens e o rollback do dry-run. `app/ponto/management/commands/marcar_abandono_provisorio.py:22-24,69-128`, `app/folha/export.py:599-619`, `app/ponto/services/ausencia.py:75-85`.
+
+## 2. RED-CERTO
+
+| Caso | Resultado cobrado | Motivo previsto do RED na BASE |
+|---|---|---|
+| B1 — dois dias, três períodos | A6 ausente | A6 publica `[D1,D1,D2]`. `app/ponto/tests/test_esmeril_espelho.py:184-195` |
+| B1 — três dias, três períodos | A6 publica três dias | Controle existente. `app/ponto/tests/test_esmeril_espelho.py:154-168` |
+| B1 — três dias, quatro períodos | A6 publica `[D1,D2,D3]` | A6 publica quatro ocorrências. `app/ponto/tests/test_esmeril_espelho.py:197-204` |
+| B2 — retratação intercalada | Retrato da frota publicado, um período descartado e três dias em A6 | `KeyError` pela PK da entrada retratada pela porta real. `app/ponto/tests/test_esmeril_espelho.py:206-245` |
+| B3 — segunda, terça e quarta com marcos divergentes | Diagnóstico `2026-10-19 [E23:00 S07:00](ok)` pelo comando real | Pareamento com marcos fixos absorve a saída de quarta. `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:119-157` |
+| B4 — competência 10 entregue | 71h59: nenhuma. 72h: 21 e 22/10. Dia 24: 21, 22 e 23/10 | A BASE cria também 20/10. `app/ponto/tests/test_abandono_nucleo.py:117-125` |
+| B4 — competências 10 e 11 entregues | 71h59 e 72h: nenhuma. Dia 24: 21, 22 e 23/10 | A BASE cria três faltas aos 72h. `app/ponto/tests/test_abandono_nucleo.py:128-153` |
+| B4 — competências abertas | 72h: 20, 21 e 22/10 | Controle existente. `app/ponto/tests/test_abandono_nucleo.py:86-97` |
+| B4b — todas as faltas recusadas | As consultas reais a K6 ocorrem sob a trava da entrega | A retirada da aquisição antecipada deixa K6 sem trava. `app/ponto/tests/test_abandono_nucleo.py:128-153` |
+
+Execução e confirmação dos motivos dos REDs [nao verificado].
+
+## 3. Mutantes
+
+Todos os blocos abaixo passaram por `git apply --check --no-index` na cópia corrigida. Cada bloco deve ser aplicado independentemente para a certificação. Morte dos mutantes [nao verificado]. [nao verificado]
+
+### B1 — restaurar a contagem de períodos
+
+Caem `test_RED_A6_dois_dias_distintos_nao_acendem` e `test_RED_A6_tres_dias_com_periodo_repetido_listam_tres_dias`. `app/ponto/tests/test_esmeril_espelho.py:184-204`.
+
+```diff
+--- a/app/ponto/services/esmeril_espelho.py
++++ b/app/ponto/services/esmeril_espelho.py
+@@ -185,7 +185,7 @@
+             pk_por_instante = {b.timestamp: b.pk for b in bs}
+             dia_por_pk = dia_das_batidas(c, ini, fim)
+             grandes = set()
+-            he = collections.defaultdict(set)
++            he = collections.defaultdict(list)
+             sem_dia = 0
+             for p in r.periodos:
+                 dia = dia_por_pk.get(pk_por_instante.get(p.entrada))
+@@ -197,7 +197,7 @@
+                 if (p.minutos_saida_antecipada or 0) > 180 or (p.minutos_atraso or 0) > 180:
+                     grandes.add(dia)
+                 if (p.minutos_extra or 0) >= 10:
+-                    he[round(p.minutos_extra / 10)].add(dia)
++                    he[round(p.minutos_extra / 10)].append(dia)
+             if medida is not None:
+                 medida['periodos_sem_dia'] = sem_dia
+             if len(grandes) >= 3:
+```
+
+### B2 — restaurar o acesso obrigatório à PK
+
+Cai `test_RED_retrato_com_entrada_retratada_entre_motor_e_juiz`. `app/ponto/tests/test_esmeril_espelho.py:206`.
+
+```diff
+--- a/app/ponto/services/esmeril_espelho.py
++++ b/app/ponto/services/esmeril_espelho.py
+@@ -188,7 +188,7 @@
+             he = collections.defaultdict(set)
+             sem_dia = 0
+             for p in r.periodos:
+-                dia = dia_por_pk.get(pk_por_instante.get(p.entrada))
++                dia = dia_por_pk[pk_por_instante[p.entrada]]
+                 # O juiz rele o historico: uma entrada pode ter sido retratada
+                 # entre a carga do motor e esta consulta.
+                 if dia is None:
+```
+
+### B3 — restaurar o pareamento com marcos fixos
+
+Cai `test_RED_diagnostico_usa_marcos_historicos_de_cada_turno`. `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:119`.
+
+```diff
+--- a/app/ponto/management/commands/reconciliar_fantasmas.py
++++ b/app/ponto/management/commands/reconciliar_fantasmas.py
+@@ -72,14 +72,14 @@
+     Janela = da abertura ate a proxima abertura; intervalo-volta e orfas-S do
+     mesmo turno entram (preserva a contagem all-S do desenho inline anterior).
+     Retorna (completo, marcos_str, esperado_s, n_saidas, motivo)."""
+-    from ponto.turnos import turnos_do_colab
++    from ponto.turnos import batidas_apuraveis, parear_turnos
+     # CLASSE D (censo-autoridades 27/07): esperado do DIA vem da FONTE UNICA
+     # TipoEscala.marcos_do_dia (override sabado-reduzido etc.), nao do horario
+     # cru — o cru exigia 2 saidas e fim padrao num dia de override sem
+     # intervalo, e o fantasma nunca era reconhecido. \`tem_int\` do caller vira
+     # fallback ignorado (mantido na assinatura pelos 2 call-sites).
+     # F4-CELULA-3A: DNA congelado da celula; fallback template
+-    _, _hf_d0, _, _ = ec.marcos_do_dia(d0)
++    _hi_d0, _hf_d0, _hii_d0, _hfi_d0 = ec.marcos_do_dia(d0)
+     # F2-OPCAO-A (21/08): a autoridade agora consome o intervalo como batida
+     # INTERNA do turno (marcos do historico) — saida de TURNO esperada
+     # e' sempre 1; contar a S do intervalo como saida era morfologia do
+@@ -88,7 +88,10 @@
+     esp = 1
+     # O247 (L-025): o historico inteiro, inclusive a proxima abertura, pela
+     # porta que alimenta o juiz com DNA por dia, papel da ata e vinculos.
+-    turnos = turnos_do_colab(colab_id, None, None)
++    bats = batidas_apuraveis(colab_id)
++    _mi_d0 = tuple(x for x in (_hii_d0, _hfi_d0) if x) or None
++    _mb_d0 = tuple(x for x in (_hi_d0, _hf_d0) if x) or None
++    turnos = parear_turnos(bats, marcos_intervalo=_mi_d0, marcos_borda=_mb_d0)
+ 
+     def _abre(t):
+         if t.entrada is None:
+```
+
+### B4 — apagar a proteção do alcance adicional
+
+Caem os dois R5 com competências entregues. `app/ponto/tests/test_abandono_nucleo.py:117-153`.
+
+```diff
+--- a/app/ponto/management/commands/marcar_abandono_provisorio.py
++++ b/app/ponto/management/commands/marcar_abandono_provisorio.py
+@@ -94,11 +94,6 @@
+                 # So o alcance adicional precisa perguntar K6.
+                 alcancado_antes = (instante_e < limite_civil
+                                    and instante_e < timezone.make_aware(datetime.combine(dia, time.min)))
+-                if not alcancado_antes:
+-                    mes, ano = competencia_do_fato(colab, dia)
+-                    if competencia_entregue(colab.empresa_id, mes, ano):
+-                        ignorados_entregue += 1
+-                        continue
+                 # B5-F1 (04/09): PORTA UNICA. O `bot` e' o usuario real
+                 # desta porta e vira ator na trilha P14.
+                 _, criada = _garantir_ausencia(
+```
+
+### B4b — retirar somente a aquisição antecipada
+
+Mutante complementar para isolar a ordem das travas. Cai a asserção de K6 sob trava em `test_RED_R5_competencias_10_e_11_entregues_sob_trava`. `app/ponto/tests/test_abandono_nucleo.py:128-153`.
+
+```diff
+--- a/app/ponto/management/commands/marcar_abandono_provisorio.py
++++ b/app/ponto/management/commands/marcar_abandono_provisorio.py
+@@ -73,8 +73,6 @@
+         # O atomic abrange todo o comando (inclusive o dry-run). Trava todas
+         # as empresas candidatas, em ordem, antes de a porta de ausencia
+         # adquirir a primeira trava de colaborador.
+-        for empresa_id in sorted({colab.empresa_id for colab, _, _, _ in abandonos}):
+-            travar_entrega(empresa_id)
+ 
+         for colab, instante_e, data_e, dias_ausente in abandonos:
+ 
+```
+
+## 4. Catracas e selos existentes
+
+Conferência estática, em memória, sem Django:
+
+- Primeira catraca: diferenças vazias nos dois sentidos. `app/ponto/tests/test_contract_no_batida_date.py:410-456`.
+- Segunda catraca: 9 pareadores, 51 derivações, A1=6, B1=48. Identidades, multiplicidades, composição e `CLASSIFICAR` coincidiram com os registros. `app/core/tests/test_medida_turno_do_par.py:526-558,624-630`.
+
+O teste existente de A6 que exigia duplicidade passou a exigir ausência da assinatura com somente dois dias distintos. `app/ponto/tests/test_esmeril_espelho.py:184-195`.
+
+Devem ser conferidos também os diagnósticos de completude e retratação, os testes de paridade e os selos de concorrência do abandono. `app/ponto/tests/test_completude_marcos_do_dia.py:50-99`, `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:119-137`, `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:71-117`, `app/ponto/tests/test_lost_update_ausencia_c5.py:136-183,379-411`, `app/ponto/tests/test_lost_update_ausencia_c7.py:72-93`. Resultados [nao verificado].
+
+## 5. Fila de x_1
+
+Os três itens seguem na fila, sem intervenção nesta volta.
+
+| Item | Sítio |
+|---|---|
+| Fila 1 — mapa parcialmente ausente | `app/ponto/management/commands/diff_calculador.py:215-229,278-299` |
+| Fila 2 — autópsia agrupa jornadas distintas | `app/ponto/management/commands/e6_piso_autopsia.py:84-106` |
+| Fila 3 — hora da tentativa offline | `app/api/views.py:751-756`, `app/api/views_core.py:739-744` |
+
+## 6. LEI-AKITA
+
+LEI-AKITA: origem=três sítios corrigidos acima, testemunha=turnos_do_colab e competencia_entregue, RED=casos da seção 2, quem-mais-le=censo fechado do brief, juizes novos=0, padrao=juiz unico.
+
+Autoridades utilizadas em `app/ponto/turnos.py:1864-1880,3027-3054` e `app/folha/export.py:668-707`. Escrita pela porta existente `app/ponto/services/ausencia.py:714-723`.
+
+**Entrega ao Code para certificar.** Suíte, RED-CERTO, impacto financeiro e verificação final Opus [nao verificado]. [nao verificado]
 
 ## 18/12 21:16 · sessao e6bdeb85fe94 · B3-SOLTA-INSTAVEL · construtor · origem=Code
 
@@ -1533,14 +1718,4 @@ for frame, linha in traceback.walk_tb(exc.__traceback__):
 
 A pilha inteira permite identificar tanto o acesso defeituoso quanto seu chamador. A execução desse diagnóstico permanece [nao verificado].
 
-## 18/12 20:44 · sessao 84fa8e06836c · - · - · origem=Ronald (tmux)
-
-**Fatia 2 tem defeitos comprováveis da main e uma limitação financeira da troca.** A regra da pausa real batida a menor elimina a tolerância de dez minutos, inclusive para déficits fracionários. A main ainda aplica essa tolerância. (`app/docs/LEIS.md:80`; `app/ponto/motor_calculo_v2.py:3084,3541`)
-
-A pausa pré-assinalada exclusivamente por duração pode reduzir 60 minutos trabalhados e eliminar 60 minutos indenizados em um dia que exige intervalo. Em jornada parcialmente noturna, os minutos de incidência do adicional permanecem indeterminados sem posição temporal da pausa. A troca deixa os segmentos vazios e o escritor conserva o noturno bruto. (`app/docs/CORTES.md:719`; `app/docs/LEIS.md:82,85-86`; `app/ponto/motor_calculo_v2.py:1089-1125`; anexo x₂, `decidir2`)
-
-Em dia L-084, o corte manda conservar a resposta da main e encaminhar a divergência cadastral. Os três dias classificados simultaneamente L084 e PAUSA_NOMINAL com delta exigem revisão da classificação/exclusão da sonda. O acesso por chamada e a agregação por dia impedem identificar a origem exata desses deltas pelo anexo. (`app/docs/BACKLOG.md:2903,1930`; `app/docs/PROMPTS.md:3996`; anexo x₁)
-
-Os doze casos representativos e suas respectivas respostas foram encaminhados ao agente principal. Os cadastros e batidas exatos dos colaboradores medidos permanecem [nao verificado].
-
-_4538 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4539 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
