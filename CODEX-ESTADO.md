@@ -1,7 +1,171 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:25** · publicado em **19/12/2026 14:27** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:29** · publicado em **19/12/2026 14:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:29 · sessao fc4488bd591b · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_aviso_abono_portas_f2.py:115.
+
+## Entrega
+
+- Lançamento, aprovação individual e edição consultam o juiz sobre a ausência devolvida pelo ato, dentro da transação. `app/ponto/views.py:2580`, `:2811`, `:2862`, `:3019`.
+- Aprovação em lote agrega datas por colaborador e preserva os contadores. `app/ponto/views.py:2388`.
+- Resolver lote recebe as datas já julgadas e monta um aviso consolidado. `app/ponto/services/veredito_celula.py:540`, `app/ponto/views.py:3640`.
+- A tela recupera e consome o toast após a recarga. `app/templates/ponto/ausencias.html:212`, `:314`.
+- 17 testes RED escritos, com relógio congelado, incluindo atomicidade, madrugada, retratação, estados, contadores e recarga. `app/ponto/tests/test_aviso_abono_portas_f2.py:47`, `:115`.
+
+Verificações locais realizadas incluem sintaxe Python e JavaScript, simulação isolada da recuperação do toast e aplicabilidade dos nove diffs de mutação abaixo. Os arquivos envolvidos estão identificados nos respectivos blocos.
+
+Execução dos REDs, GREEN, mortes dos mutantes, smoke Chromium e suite pelo Code [nao verificado]. [nao verificado]
+
+## Mutantes
+
+Cada bloco é independente e aplicável sobre a cura entregue. A mordida indicada é a esperada [nao verificado].
+
+**M1 — Lançamento sem aviso.** `app/ponto/tests/test_aviso_abono_portas_f2.py:115`, `:181`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -2541,3 +2541,3 @@
+             from ponto.services.ausencia import (
+-                criar_ausencia, AusenciaInvalida, datas_de_abono_com_batidas, texto_aviso_abono_com_batidas,
++                criar_ausencia, AusenciaInvalida,
+             )
+@@ -2579,3 +2579,3 @@
+                             _gravar_colab(colab, 'situacao', {'situacao': 'afastado'})
+-                        aviso_abono = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(ausencia))
++                        aviso_abono = ''
+                 except Exception:                                   # noqa: BLE001 -- limpa e SOBE inteira
+```
+
+**M2 — Aprovação individual sem aviso dos irmãos.** `app/ponto/tests/test_aviso_abono_portas_f2.py:204`, `:224`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -2770,3 +2770,3 @@
+         AusenciaInvalida, abrir_decisao_individual, gate_aprovacao_ausencia,
+-        datas_de_abono_com_batidas, texto_aviso_abono_com_batidas,
++        texto_aviso_abono_com_batidas,
+     )
+@@ -2810,3 +2810,3 @@
+                                       confirmado=_irmao.pk != a.pk or confirmado)
+-                datas_aviso.update(datas_de_abono_com_batidas(decidido))
++                datas_aviso.update(())
+                 if _irmao.pk == a.pk:
+```
+
+**M3 — Aprovação em lote sem datas julgadas.** `app/ponto/tests/test_aviso_abono_portas_f2.py:246`, `:296`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -2367,3 +2367,3 @@
+     from ponto.services.ausencia import (
+-        AusenciaInvalida, datas_de_abono_com_batidas, texto_aviso_abono_com_batidas,
++        AusenciaInvalida, texto_aviso_abono_com_batidas,
+     )
+@@ -2387,3 +2387,3 @@
+                                decisor=request.user)
+-                datas_aviso = datas_de_abono_com_batidas(a)
++                datas_aviso = []
+                 if datas_aviso:
+```
+
+**M4 — Edição de tipo e faixa sem aviso.** `app/ponto/tests/test_aviso_abono_portas_f2.py:323`, `:339`, `:349`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -2962,3 +2962,3 @@
+     from .services.ausencia import (
+-        AusenciaInvalida, editar_ausencia_registro, datas_de_abono_com_batidas, texto_aviso_abono_com_batidas,
++        AusenciaInvalida, editar_ausencia_registro,
+     )
+@@ -3018,3 +3018,3 @@
+                                                 'minutos': a.minutos})
+-                    aviso_abono = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(a))
++                    aviso_abono = ''
+             except AusenciaInvalida as e:
+```
+
+**M5 — Edição de período parcial sem aviso.** `app/ponto/tests/test_aviso_abono_portas_f2.py:374`, `:384`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -2851,5 +2851,3 @@
+     from django.db import transaction
+-    from ponto.services.ausencia import (
+-        AusenciaInvalida, datas_de_abono_com_batidas, texto_aviso_abono_com_batidas,
+-    )
++    from ponto.services.ausencia import AusenciaInvalida
+     volta = reverse('ponto:lista_ausencias')
+@@ -2861,3 +2859,3 @@
+             a = _a4_decidir(a, 'aprovada', por=request.user, request=request, hora_ini=ini, hora_fim=fim)
+-            aviso_abono = texto_aviso_abono_com_batidas(datas_de_abono_com_batidas(a))
++            aviso_abono = ''
+     except (AusenciaInvalida, ValueError, Ausencia.DoesNotExist) as e:
+```
+
+**M6 — Resolver lote volta a descartar as datas.** `app/ponto/tests/test_aviso_abono_portas_f2.py:415`, `:428`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -3611,3 +3611,2 @@
+             oks.append('%s: %s' % (data.strftime('%d/%m'), '; '.join(r['acoes']) or 'nada a escrever'))
+-            datas_aviso.update(r['datas_aviso_abono'])
+         else:
+```
+
+**M7 — Dia civil substitui o dia do turno.** A saída às 07h passa a acender D+1. `app/ponto/tests/test_aviso_abono_portas_f2.py:148`.
+
+```diff
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -267,3 +267,3 @@
+     from ponto.catalogo.ausencias import ABONA
+-    from ponto.turnos import batidas_do_dia_turno, dias_da_ausencia
++    from ponto.turnos import batidas_apuraveis, dias_da_ausencia
+ 
+@@ -275,3 +275,7 @@
+                            inicio or ausencia.data, fim)
+-    return [dia for dia in dias if batidas_do_dia_turno(ausencia.colaborador_id, dia)]
++    return [dia for dia in dias if batidas_apuraveis(
++        ausencia.colaborador_id,
++        timezone.make_aware(datetime.datetime.combine(dia, datetime.time.min)),
++        timezone.make_aware(datetime.datetime.combine(dia, datetime.time.max)),
++    ).exists()]
+ 
+```
+
+**M8 — Aviso informativo entra na recusa crítica.** `app/ponto/tests/test_aviso_abono_portas_f2.py:115`, `:137`.
+
+```diff
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -2620,3 +2620,3 @@
+                 _msg_aus += ' | ' + ' | '.join(_avisos)
+-            return resposta_acao(request, tipo='aviso' if _avisos and not aviso_abono else 'sucesso', msg=_msg_aus, redirect_url=reverse('ponto:lancar_ausencia'))
++            return resposta_acao(request, tipo='aviso' if _avisos else 'sucesso', msg=_msg_aus, redirect_url=reverse('ponto:lancar_ausencia'))
+         except Exception as e:
+```
+
+**M9 — Toast perdido na recarga.** `app/ponto/tests/test_aviso_abono_portas_f2.py:449`.
+
+```diff
+--- a/app/templates/ponto/ausencias.html
++++ b/app/templates/ponto/ausencias.html
+@@ -315,3 +315,2 @@
+   hxToast(d.msg, !d.ok);
+-  history.replaceState({...history.state, ausenciaLote: {msg: d.msg, tipo: d.ok ? 'sucesso' : 'erro'}}, '');
+   setTimeout(function(){ location.reload(); }, 900);
+```
+
+**LEI-AKITA:** origem=app/ponto/services/ausencia.py:260, testemunha=datas_de_abono_com_batidas, RED=test_aviso_abono_portas_f2, juizes novos=0, padrao=Single Source of Truth.
 
 ## 19/12 14:25 · sessao cd501a2ba54a · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1973,14 +2137,4 @@ Uma cura de origem comum a B1 e fila 1 é publicar e transportar integralmente a
 - Cura na autoridade de assinatura, retirando o portão do último dia em `esmeril_espelho.py:190–191` e deixando apuração resolver vigência `fechamento.py:278–316`. Leitores `esmeril_espelho.py:257,292,383–417`, `api/views_mensageria.py:1810,1825`, `escala/services/cadastro_realidade.py:1127–1156`, `chamados/services/validacao.py:1364–1375`. RED ORM encerramento por serviço depois de três dias HE60 e janela estendida, exigir A6 dos três dias. Mutante repõe guarda do último dia.
 - Destino BLOQUEIA se considerada a omissão persistida ou obrigatoriedade da apuração por fatia. Mesmo sendo diagnóstico regravável, a ausência de produtor não se sustenta. O contrato literal x_3 [nao verificado]. Pela regra de dúvida, BLOQUEIA.
 
-## 19/12 14:13 · sessao f9a63fd74b7d · - · - · origem=Ronald (tmux)
-
-B3, B4 e B5 **BLOQUEIAM**. Os três defeitos decorrem da introdução dos marcos escalares na obra, ausentes na main conforme o diff fornecido. Comparação independente pelo Git [nao verificado].
-
-- **B3 — REGRESSÃO.** O cartório publica duas faltas escalares, mas os leitores contam zero. O contexto do chamado recriado também perde as faltas. Origem da cura em `app/ponto/services/lastro.py:120-147`, com prova positiva publicada pelo juiz existente. A retenção financeira pela falta exclusiva de pausa já está isentada em `app/folha/export.py:1328-1335`.
-- **B4 — REGRESSÃO/ENTREGA.** A impressão atual provoca pulo antes da publicação escalar. A segunda guarda também compara exclusivamente `batida_sem_par`. Cura pelo mecanismo existente de versão da regra e pelas guardas de idempotência, respeitando o horizonte de `app/docs/LEIS.md:147`. Evidências em `app/ponto/services/cartorio.py:162-164,1640-1667,1690-1712,1775-1783`.
-- **B5 — REGRESSÃO/ENTREGA.** Retratar as únicas duas batidas pela porta humana alcança o ramo sem adesão, cuja guarda omite o escalar. O escritor substitui a ata anteriormente entregue. Produtor em `app/ponto/views.py:3537-3546`, `app/ponto/services/retratar_humano.py:159-199` e `app/ponto/registro_batida.py:392-401`. Perda em `app/ponto/services/cartorio.py:1490-1556`. Violação expressa de `app/docs/CORTES.md:767`, que exige exportada intocada.
-
-Enviei ao agente principal os chamadores, as propostas de RED e mutantes e o modo de sondar os estados usando as autoridades reais em leitura. O molde `x_4_coleta.py` está ausente da cópia examinada [nao verificado].
-
-_5051 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5052 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
