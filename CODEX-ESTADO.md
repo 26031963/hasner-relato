@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:22** · publicado em **19/12/2026 09:22** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:24** · publicado em **19/12/2026 09:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:24 · sessao a42cb4bfe7a3 · - · - · origem=Ronald (tmux)
+
+**F1 — CENÁRIO.** O espelho recebe `hoje=fim` no teste (`app/ponto/tests/test_o142_turno_invariante_na_janela.py:701`). Isso reduz o fim efetivo da consulta para 19/10 (`app/ponto/services/espelho.py:1295-1304`, `app/relatorios/cartao_pela_celula.py:37-39`). O motor exclui a jornada de 20/10 pela guarda `data_jornada > data_fim` (`app/ponto/motor_calculo_v2.py:2713-2716`). A jornada de 13/10 permanece dentro do recorte.
+
+Cura proposta na linha 701, preservando todas as asserções:
+
+```python
+agora = timezone.now()
+espelho = espelho_do_colab(
+    colab, timezone.localdate(agora), ini, fim,
+    agora=agora, periodo_exato=True,
+)
+```
+
+O helper anterior apresenta o mesmo erro na linha 383, mas conferia apenas períodos fechados nas linhas 385-387. A guarda do produto antecede a obra, conforme ausência dos arquivos `espelho.py`, `cartao_pela_celula.py` e `motor_calculo_v2.py` no diff integral x_5.
+
+**Regra.** A abertura deve ser conservada como `(E, None)`, acompanhada de anomalia, sem minutos trabalhados inventados. A órfã produz anomalia, sem período próprio (`app/ponto/adaptador_motor.py:36-50,61-82`, `app/ponto/motor_calculo_v2.py:3044-3049`). Fundamentos:
+
+- L-025, exibição da marcação crua (`app/docs/LEIS.md:76`).
+- L-073, teto temporal pelo instante ou fato encerrado (`app/docs/LEIS.md:102`).
+- L-085, pertença ao dia de início (`app/docs/LEIS.md:119`).
+- L-088, furo como pergunta em aberto (`app/docs/LEIS.md:122`).
+- L-133, entrada aberta gera pergunta ao supervisor (`app/docs/LEIS.md:156`).
+- Corte R3, dia ímpar declarado em aberto (`app/docs/CORTES.md:465`).
+- CLT art. 74 §2, registro do ocorrido, referência local em `app/ponto/tests/test_o280_bateria_da_lei.py:491,528`.
+- CCT, registro de início e término, resumos locais em `app/docs/LEIS.md:650,696`. Textos integrais externos [nao verificado].
+
+**Leitores.** O espelho normal usa o relógio do ato (`app/ponto/views.py:101-102,157-164`), e o PDF usa o dia civil real (`app/relatorios/pdf_espelho.py:186-196,243,258-259`). A folha conta períodos abertos na apuração própria (`app/ponto/services/fechamento.py:1272-1278`). A emissão retroativa de turno aberto lê diretamente o turno e sua entrada (`app/ponto/management/commands/emitir_turno_aberto_retroativo.py:88-110,128,151-168`). A fábrica só reconhece travessia resolvida com ambas as pontas (`app/chamados/services/disputa_emissao.py:802-814,874-894`). A perda efetiva em produção ou o nascimento da pergunta específica estão [nao verificado].
+
+A correção mantém os controles de F1/F2 (`app/ponto/tests/test_o142_turno_invariante_na_janela.py:690-705`). Nenhum mutante precisa perder sua cobertura por essa alteração. Execução dos mutantes [nao verificado]. O contrato x_2 e as leis acima respondem ao caso, dispensando pergunta de lei.
+
+## 19/12 09:23 · sessao 8aa15a96b947 · - · - · origem=Ronald (tmux)
+
+**F1 — CENÁRIO.**
+
+- O espelho devolve `[]` por receber `hoje=fim` em `app/ponto/tests/test_o142_turno_invariante_na_janela.py:701`, embora o relógio esteja congelado em 25/11 (`:675`).
+- `app/ponto/services/espelho.py:1295-1304` calcula `vis_fim=ate_ontem(apur_fim, hoje=hoje)`. A função devolve `min(data_fim, hoje − 1 dia)` (`app/relatorios/cartao_pela_celula.py:37-39`). A competência 10 passa a terminar dia 19, e `app/ponto/motor_calculo_v2.py:2715-2716` exclui o período cuja jornada pertence ao dia 20. Dia 13 permanece dentro desse recorte.
+- A competência 10 deve conservar `(E, None)` mais a anomalia, sem duração trabalhada. A competência 11 recebe a S órfã como anomalia, sem período. L-026, L-085, L-088 (`app/docs/LEIS.md:77,119,122`), contrato x_2 F1 e `app/ponto/adaptador_motor.py:61-81`, `app/ponto/motor_calculo_v2.py:3044-3049`.
+- A folha usa o fim integral (`app/ponto/services/fechamento.py:859-870,991-994`). Tela, PDF e API normalmente recebem o dia do relógio (`app/ponto/views.py:102,162`, `app/relatorios/pdf_espelho.py:186-196,239-244`, `app/api/views.py:1296-1305`). O cartório lê janela própria e emite segundo a ata (`app/ponto/services/cartorio.py:1361-1379,2149-2165`). Perda real em produção [nao verificado].
+- Herança da main. x_5 não modifica `espelho.py`, `cartao_pela_celula.py` nem `motor_calculo_v2.py`. O recorte exclui qualquer jornada do último dia quando `hoje=fim`, inclusive fechada. Para competência passada com relógio real, o recorte inclui o último dia.
+- Cura única, corrigir o relógio do cenário em `app/ponto/tests/test_o142_turno_invariante_na_janela.py:701` e na chamada equivalente do helper `:383`:
+
+```python
+agora = timezone.now()
+espelho = espelho_do_colab(
+    colab, timezone.localdate(agora), ini, fim,
+    agora=agora, periodo_exato=True,
+)
+```
+
+Preserva as asserções e elimina a comparação de períodos distintos. Nenhum mutante previsto perde sua asserção, em especial M1/F1 e M2/F2 (`x_2`, `app/ponto/tests/test_o142_turno_invariante_na_janela.py:690-705`). Execução dos mutantes [nao verificado].
+
+O F1 não exige pergunta de lei. O contrato determina a resposta e as leis citadas sustentam o recorte, a atribuição ao dia inicial, a exibição da marca e o furo. L-025 e L-037/038 (`app/docs/LEIS.md:76,87-88`) reforçam a exibição pelo período pedido. A correção trata exclusivamente da data fornecida ao leitor.
 
 ## 19/12 09:22 · sessao 35d92210c241 · - · - · origem=Ronald (tmux)
 
@@ -1680,29 +1734,4 @@ Nenhum arquivo alterado.
 
 **perguntas de lei: 0**
 
-## 19/12 09:00 · sessao e8b64142138a · - · - · origem=Ronald (tmux)
-
-**HERANÇA da main, dono ESTRUTURA / INTERVALO-PRE-ASSINALADO-CONTRATO.** O defeito já está documentado e pinado com `@unittest.expectedFailure` no caso F7c. `app/ponto/tests/test_o280_bateria_da_lei.py:2087–2110`, `app/docs/LEIS.md:124`, `app/docs/BACKLOG.md:2903`.
-
-- A jornada pela regra vale **5h**. Presença 360 min, intervalo gozado 60 min, trabalho 300 min, indenização zero. CLT 71 §2 citado em `app/ponto/tests/test_o280_bateria_da_lei.py:2056–2068`, L-031 e L-032 em `app/docs/LEIS.md:79–82`.
-- O motor desconta a pausa somente sob `_liq > 360`, deixando 360 min neste caso. `app/ponto/motor_calculo_v2.py:3058–3093`.
-- O realizado da ata é fato de relógio e desconta a pausa reconhecida. `app/ponto/turnos.py:693–700,739–754`. O fechamento guarda horas remuneráveis, enquanto realizado mensal tem cap diário. `app/ponto/models.py:447–450`.
-- Para isolar SUPRIME, alterar a saída dos dois testes para 14h. A conta passa a 420−60=360 min, sem tocar no motor. Atualizar os valores esperados para 360 min na ata e 6h financeiras e de saldo. `app/ponto/tests/test_abono_le_catalogo.py:220–233`, `app/relatorios/tests/test_lavratura_parcial.py:143–160`. Execução da variante [nao verificado].
-
-O contrato de intervalo já contempla o F7c e a trava de 360 minutos. `app/docs/RELATO.md:10394`.
-
-`perguntas de lei: 0`
-
-## 19/12 09:00 · sessao 5e4efebc45f0 · - · - · origem=Ronald (tmux)
-
-**HERANÇA da main.** A 12x36 registra o envelope 07:00–13:00, totalizando 360 minutos. O desconto da pausa fica dentro de `if _liq > 360`, condição falsa neste caso. O motor grava 360 minutos em `minutos_trabalhados`, correspondentes a 6 horas. `app/ponto/motor_calculo_v2.py:3058-3093`.
-
-Pela regra, o dia vale **300 minutos trabalhados (5 h)**. O intervalo cadastrado e gozado é de 60 minutos, superior ao piso de 15 minutos. A indenização é zero. `app/escala/models.py:6-18`, `app/ponto/turnos.py:482-530`, `app/docs/LEIS.md:80-82`.
-
-O realizado da célula representa o fato das batidas. O fechamento representa a apuração financeira do motor, e a lavratura recebe separadamente os mapas da grade. `app/ponto/turnos.py:690-755`, `app/ponto/services/fechamento.py:1244-1251`, `app/ponto/services/dia_pago.py:196-210,316-322`.
-
-O x_2 preserva a origem da rubrica financeira. A igualdade com a main decorre da leitura do diff fornecido. Execução independente da main [nao verificado].
-
-Dono da herança sugerido é **INTERVALO-PRE-ASSINALADO-CONTRATO**, `app/docs/BACKLOG.md:2903`. Os testes da obra podem isolar SUPRIME com 07E–11S, 12E–14S. A regra passa a produzir `420−60=360` minutos, 6 horas trabalhadas, zero indenização, previsto zero e saldo positivo de 6 horas. `app/ponto/tests/test_abono_le_catalogo.py:217-233`, `app/relatorios/tests/test_lavratura_parcial.py:140-161`. Resultado dessa fixture ainda não executado [nao verificado].
-
-_4916 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4918 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
