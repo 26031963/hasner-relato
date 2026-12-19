@@ -1,7 +1,135 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 20:50** · publicado em **19/12/2026 20:49** (UTC-3)
+> Ultima resposta processada: **19/12/2026 20:50** · publicado em **19/12/2026 20:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 20:50 · sessao 64710b6026c5 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar SEM-TRANSBORDO-VM-V4-1912-2045 e abrir a fatia pelo rito da petrea | onde: bin/suite.sh:496-654
+
+## DIVERGENCIA
+
+**Nenhuma.** A mudança de rota está delimitada, preserva as rotas protegidas e é compatível com a escolha autorizada em `app/docs/PROMPTS.md:3426` e com a obra PISTA-PESO (`app/docs/CORTES.md:801`, x_2).
+
+## NOTAS
+
+### 1. Conferência do x_1
+
+| Item | Resultado |
+|---|---|
+| Lei respondida e versão substituída | Conferem com x_5, RELATO:2. |
+| Conferência prévia verde às 20:38 | Consta expressamente em x_5, RELATO:2. | [nao verificado]
+| Sítio da cura | Correto. `bin/suite.sh:594-606`. |
+| Fatia da PISTA-PESO | Correta. `app/docs/BACKLOG.md:2919`. |
+| Dois selos nomeados | Corretos. `bin/tests/test_suite_rota_pista.sh:368-369,654-657` e `bin/tests/test_suite_pista_c16.sh:210-233`. |
+| PECA-E-PISTA preservada | Expressamente preservada em x_2, conforme `app/docs/PROMPTS.md:3906` e `app/docs/CORTES.md:870`. |
+
+As quatro omissões são pertinentes ao recorte da conferência.
+
+- SMOKE-PRAZO-CURTO-DEMAIS trata do prazo de nascimento de processo Chromium, já pousado. `app/docs/BACKLOG.md:2972`.
+- V3-RETOMA e V3-RETOMA-PERIODOS-DA-CELULA tratam do transbordo de HE e períodos. `app/docs/BACKLOG.md:1122-1123`.
+- ESCREVER-CORTA-PAUTA-EM-SILENCIO trata do truncamento de texto de pauta. `app/docs/BACKLOG.md:1837`.
+
+### 2. Fatos do x_2 contra o código
+
+| Afirmação | Prova |
+|---|---|
+| Fila cheia pode desviar para a VM | `bin/suite.sh:547,594-606` |
+| Fila sem medida também desvia | `bin/suite.sh:539,596-606` |
+| Data inconversível pode contar como vaga | `bin/suite.sh:509-516` |
+| Data inconversível pode resultar em fila sem medida | `bin/suite.sh:539-541` |
+| Pedido sem ID tenta outra pista elegível | `bin/suite.sh:637-654,664-678` |
+| Erro de transporte após aceite, na rota comum, retorna 71 | `bin/suite.sh:399-410,735-770` |
+| REGUA_DB e cópias incompatíveis seguem pela VM nas rotas comuns | `bin/suite.sh:554-587` |
+| Régua e pre-push usam diretamente a trava | `bin/regua.sh:165`, `bin/pre-push.sh:142` |
+
+Os fatos conferem, com duas precisões para o construtor.
+
+- O teto atual de 1800 s é reduzido quando `--espera` for menor. Essa redução continua valendo para pouso e ACORDA. `bin/suite.sh:589-593`, x_2, FICA COMO ESTA.
+- O pouso protegido é a inteira certificável. O recorte com motivo de pouso tem encaminhamento próprio à VM e deve conservar esse comportamento. `bin/suite.sh:813-825`, `bin/tests/test_suite_rota_pista.sh:354-359`.
+
+### 3. Leis e cortes vivos
+
+- **ROTA-PISTA-PRIMEIRO e DESENHO-SEIS.** A decisão anterior admite expressamente esperar quando ambas estão cheias. A V4 escolhe essa alternativa e preserva a prioridade da vaga. `app/docs/PROMPTS.md:3425-3426,3435`.
+- **TRES-B e CINCO.** Permanecem a certificação pela própria cópia, a proteção do pouso e o vermelho real sem repetição, inclusive Chromium. `app/docs/PROMPTS.md:3453,3462`, `bin/suite.sh:799-818`.
+- **PISTA-PESO.** A admissão por peso e o parallel da certificação continuam sujeitos ao corte original. O pouso B de estimativa por peso está previsto no BACKLOG. `app/docs/CORTES.md:801`, `app/docs/BACKLOG.md:2919`, x_2.
+- **PECA-E-PISTA.** Continuam valendo as retenções anteriores ao despacho e o cancelamento de volta superada. `app/docs/PROMPTS.md:3906`, `app/docs/BACKLOG.md:3389`, x_2.
+- **L-074 e L-117.** Preservadas a trava por banco e a autoridade do corte literal do Ronald. `app/docs/LEIS.md:103,140`, x_1 e x_2.
+- **ORDEM-VIVA.** A PISTA-PESO tem precedência quando possuir passo andável. `app/docs/CORTES.md:829-830`.
+
+### 4. Cobertura da ESCOLHA
+
+Matriz derivada dos seis itens da ESCOLHA de x_2. Ilegível inclui data de job rodando inconversível.
+
+| Pista3 ↓ / Pista 2 → | Fora | Ilegível | Vaga | Cheia medida | Cheia sem medida |
+|---|---|---|---|---|---|
+| Fora | VM | VM | 2 | 2 | 2 |
+| Ilegível | VM | VM | 2 | 2 | 2 |
+| Vaga | 3 | 3 | 3 | 3 | 3 |
+| Cheia medida | 3 | 3 | 2 | Menor estimativa | Menor ocupação |
+| Cheia sem medida | 3 | 3 | 2 | Menor ocupação | Menor ocupação |
+
+Ocupação é rodando + fila. Empates favorecem pista3. As 25 combinações têm decisão única pela ordem expressa dos itens 1–6 de x_2.
+
+### 5. SEGUNDA TENTATIVA
+
+| Primeiro pedido | Outra pista | Decisão |
+|---|---|---|
+| ID válido | Qualquer estado | Coletar no host do aceite |
+| Sem ID válido | Fora ou ilegível | VM, com os motivos |
+| Sem ID válido | Viva, em qualquer dos três estados | Pedir na outra |
+| Segundo pedido com ID válido | — | Coletar na segunda |
+| Segundo pedido sem ID válido | — | VM, com ambas as recusas |
+
+Fundamento em x_2, SEGUNDA TENTATIVA e CONTRATO, e `bin/suite.sh:637-678`. Continua valendo a definição de aceite por ID válido, inclusive quando o SSH devolve rc diferente de zero (`bin/suite.sh:670-678`).
+
+**Nenhuma combinação fica sem decisão ou com duas decisões.** (x_2, ESCOLHA e SEGUNDA TENTATIVA).
+
+### 6. Obrigações da fatia e limites da prova
+
+- Registrar o contrato de cinco linhas no RELATO antes da construção. `app/docs/PISTA.md:174-179`. Seu registro efetivo está [nao verificado].
+- Preservar os casos protegidos, inclusive nas reancoragens dos mutantes. `bin/tests/test_suite_rota_pista.sh:692-713,824-839`, `bin/tests/test_suite_pouso_na_pista.sh:680-695`.
+- Cumprir mão única, opus final completo e APROVA-DIFF pela alteração da skill. `CLAUDE.md:293-305`.
+- A sonda mostra 413 linhas ROTA, 356 PISTA, 57 VM, 52 esperadores da trava e uma pista com dois jobs rodando e cinco na fila (x_4). A distribuição das 57 rotas por causa, o estado simultâneo das duas pistas e a base discriminada das duas horas estão [nao verificado].
+- O primeiro efeito real continua obrigatório para fechar a fatia. `.claude/skills/raias-e-pouso/SKILL.md:67-72`.
+- Os laudos originais da V2 e da V3, a identidade byte a byte do texto referenciado pelo x_1 e a confirmação independente do HEAD da cópia estão [nao verificado]. O hash declarado no vivo confere com o solicitado (x_5, cabeçalho).
+
+Nenhum desses pontos comprova divergência do aval.
+
+## 19/12 20:50 · sessao 0d22acca1509 · - · - · origem=Ronald (tmux)
+
+Censo fechado no universo solicitado, por busca literal com `rg --hidden --no-ignore`, sem modificações. [nao verificado]
+
+### Arquivos e cláusula pétrea
+
+| Arquivo | Situação |
+|---|---|
+| `bin/suite.sh` | Muda. Fora da lista pétrea. `bin/codex_pergunta.sh:345` |
+| `bin/tests/test_suite_rota_pista.sh` | Muda. Pétrea por nomear `pista_certifica.sh`. `bin/tests/test_suite_rota_pista.sh:15,44,92`; `bin/codex_pergunta.sh:345-350` |
+| `bin/tests/test_suite_pista_c16.sh` | Muda. Fora da pétrea pelo texto atual, que divide o nome do certificador em duas strings. `bin/tests/test_suite_pista_c16.sh:16`; `bin/codex_pergunta.sh:346-358` |
+| `.claude/skills/suite-e-pistas/SKILL.md` | Muda. Pétrea. `bin/codex_pergunta.sh:357-358` |
+
+O diff completo exige mão única, opus final e APROVA-DIFF. `CLAUDE.md:293-305`.
+
+### Chamadores operacionais
+
+- Volta comum, pre-opus comum e pouso pela própria cópia, respectivamente em `bin/volta_intermediaria.sh:71-78`. Mantém chamadas e classificação dos rc. `bin/volta_intermediaria.sh:85-104`.
+- ACORDA exporta geração e SHA ao lançador. Mantém. `bin/acorda.py:238-244`.
+- Régua e pre-push chamam diretamente a trava. Mantêm. `bin/regua.sh:165`; `bin/pre-push.sh:142,149-150`.
+- Skill apresenta comando canônico sem `--dir`, portanto VM, e documenta as demais rotas. `.claude/skills/suite-e-pistas/SKILL.md:12-24`.
+- CLAUDE.md remete à skill e à volta intermediária. Mantém. `CLAUDE.md:85,101,146-150`.
+- Chamadores operacionais exteriores ao universo pesquisado [nao verificado].
+
+### Texto atual da skill atingido
+
+`.claude/skills/suite-e-pistas/SKILL.md:16-17`
+
+> (com recorte -- `--only` ou `--volta` -- ou com a INTEIRA `--motivo "pre-opus <OBRA>"` VAI A PISTA3 e depois a pista 2 (ROTA-PISTA3-2811-1625; ordem pela lei DESENHO-SEIS-0312-1750 (2)), `ROTA PISTA: host=<h> job=<id> sha=<40>`, e a coleta fica no host do aceite; VM so com as duas fora (fora ou fila
+> acima de 30 min) = `ROTA VM: <motivo>` pela trava; pedido sem id tenta a outra pista; depois do aceite nunca cai na VM: falha de transporte = `ERRO-INFRA PISTA`
+
+A linha 18 contém a continuidade do rc 71 e a regra protegida de pouso. A linha 19 documenta o repasse de `--espera`, cujo significado precisa acompanhar o aval. A linha 46 documenta certificação de pouso e fica. `.claude/skills/suite-e-pistas/SKILL.md:18-19,46`.
+
+Os levantamentos internos, leitores de saída, âncoras de mutantes e chamadores dos selos foram enviados à consolidação. [nao verificado]
 
 ## 19/12 20:50 · sessao 327f7bb9af2d · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -1438,54 +1566,4 @@ A forma canônica literal de `JUIZES` é exigida por `bin/mao_unica.py:84-142`. 
 
 Perguntas de lei demonstradas — **zero**, conforme o ADR, L-011, L-025 e PARADA item 5. Nenhum arquivo foi modificado.
 
-## 19/12 20:02 · sessao 19412febb306 · - · - · origem=Ronald (tmux)
-
-**Selos existentes e ampliação P3**
-
-- **Aresta proibida:** o `@nao-importa` já impede a folha de importar o motor e distingue a leitura autorizada da régua CCT. A cobertura é parcial, por importação. `app/core/tests/test_selo_bolha_nao_importa.py:27-65`.
-- **Ciclo entre autoridades:** há algoritmo de percurso de dependências com detecção de ciclo para crons, reutilizável para o grafo das perguntas. A guarda sobre autoridades permanece [nao verificado]. `app/chamados/tests/test_contract_crons.py:463-471`.
-- **Leitor que recalcula:** a guarda `fora_da_autoridade` já detecta padrões proibidos. Atualmente isenta arquivos inteiros contendo pendências ou autoridades. `app/ponto/tests/test_contract_juiz_celula.py:48-60`. O classificador AST de chamados distingue formas de recálculo, leitura e escrita, inclusive templates, verificando contagem individual e declarações mortas. `app/chamados/tests/test_e3_catraca_respondedores.py:403-458,485-505,658-679`.
-- **Respondedor sem chamador:** existe guarda explícita contra o retorno de `minutos_realizados_do_dia`, mediante inspeção AST das definições e prova de universo. `app/ponto/tests/test_realizado_do_dia_autoridade.py:176-195`. Há ainda censo de órfãos da superfície de batidas, com mutante dedicado. `bin/esmeril_batida_censo.py:203-221`, `bin/tests/test_esmeril_batida_censo.sh:111-120`.
-
-**Menor extensão existente**
-
-O resolvedor `le_o_juiz` do diagrama já reconhece referências por arquivo e símbolo, aliases, imports relativos e reexportações. `app/core/management/commands/gerar_diagrama.py:533-576`. A P3 pode estender esse resolvedor para produzir arestas por função e reaproveitar `classificar_pendente`, que já identifica o escopo onde a pergunta é respondida. `app/core/management/commands/gerar_diagrama.py:579-607`.
-
-A insuficiência atual está expressa no código. O índice recolhe imports do arquivo inteiro e uma leitura em nível de módulo pode corresponder a mero import. `app/core/management/commands/gerar_diagrama.py:520-529,575-576`. Os mutantes existentes cobrem aliases, homônimos, escopo e novos leitores. `app/core/tests/test_selo_diagrama_do_codigo.py:187-259`.
-
-A catraca existente oferece precedentes para dívida nominal que encolhe, baixa obrigatória no mesmo commit, mutação em memória e registro de desconhecidos. `app/ponto/tests/test_contract_juiz_celula.py:70-82,103-110`, `app/chamados/tests/test_e3_catraca_respondedores.py:437-458,491-495`, `app/core/management/commands/gerar_diagrama.py:587-607`.
-
-**Contagem comprovada**
-
-Dois recálculos expressamente classificados como vivos no ADR, FE05 e HL31. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:49-52`, `app/ferias/models.py:233-234`, `app/templates/ferias/saldo.html:46`, `app/holerite/views.py:397-413,1079`, `app/holerite/matriz.py:379-380`. Totais exaustivos por selo [nao verificado].
-
-O verde da catraca com essas dívidas nominais ainda abertas é distinto do verde estrutural, que requer exceções vazias. `app/core/contratos_estruturais.py:21-31`. O contrato a estender é “um juiz por pergunta”, preservando o universo de vinte células da matriz. `app/core/contratos_estruturais.py:7-19,45-59`.
-
-Leitura encerrada sem alterações de arquivos ou execução dos selos.
-
-## 19/12 20:02 · sessao eac9f62b18b7 · - · - · origem=Ronald (tmux)
-
-### Obras vivas e autorização
-
-- A P3 já possui escopo autorizado e lugar na raia INSTRUMENTO. P4 migra uma pergunta por vez. `app/docs/BACKLOG.md:9,2402`, `app/docs/PROMPTS.md:3602`, `app/docs/CORTES.md:863-866`.
-- **REGISTRO-LIMPO** compartilha comprovadamente `app/core/juizes.py`. Sua atuação recai sobre `PENDENTES`. Serializar alterações nesse arquivo. O BACKLOG é a fonte única das obras, conforme corte específico. `app/docs/BACKLOG.md:2918`, `app/docs/CORTES.md:800,809`, `app/docs/PROMPTS.md:3573`.
-- **COMPETENCIA-PAGA-UM-JUIZ** possui autoridade nova autorizada e menciona `juizes.py` entre seus arquivos. A identidade exata desse caminho e o diff vivo estão [nao verificado]. `app/docs/BACKLOG.md:2546`, `app/docs/PROMPTS.md:2328`.
-- **ESMERIL-V2** contempla import-linter e mutantes das autoridades, mas está registrada sem autorização para construir. A P3 aproveita os selos existentes. `app/docs/BACKLOG.md:9,1943`.
-- DIA, INTERVALO, ABONO, VINCULO e COMP são cruzamentos potenciais da migração P4. A guarda P3 pode operar sobre metadados, leitores estruturais e mutantes sintéticos. `app/docs/BACKLOG.md:1929,1953,2326,2546,2923`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:60-76`.
-
-### Cláusula pétrea
-
-`app/core/juizes.py`, `app/core/contratos_estruturais.py`, `app/core/mapa/contrato.py`, `bin/gerar_mapa*.py` e testes Django ficam fora da lista pétrea. Um eventual teste em `bin/tests/` deve ser conferido pelo seu conteúdo, pois nomear arquivos da lista fechada o inclui na pétrea. `CLAUDE.md:293-305`, `bin/codex_pergunta.sh:317-359`.
-
-Registrar camada e composição de autoridade já registrada representa zero juízes novos. Inscrever uma autoridade anteriormente ausente do registro aciona a TRAVA, inclusive se sua implementação já existir. `CLAUDE.md:70-72`, `app/docs/LEIS.md:69`, `app/docs/BACKLOG.md:1752`.
-
-### Entrada de obra
-
-1. Já faz parcialmente, pelas guardas de juiz único e existência. Os quatro selos integrados continuam previstos para P3. `app/docs/LEIS.md:60,139`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:66-76`.
-2. Há dois recálculos vivos explicitamente reconhecidos pelo ADR. Os 35 IDs são o lote P4. Impacto atual por colaborador, dia, minuto ou real e total de violações [nao verificado]. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:49-64`.
-3. Cabe na origem, estendendo registro e guardas estruturais. `app/docs/LEIS.md:59-60,139`.
-4. A quarta pergunta está escrita no corte de 19/12. Se a obra muda ou consome juiz, célula ou entrada ainda em unificação por outra obra, vira fatia da dona. Metadados e guardas de autoridades existentes permitem o recorte P3. A interseção com REGISTRO-LIMPO exige serialização. `app/docs/CORTES.md:855-857`, `app/docs/BACKLOG.md:2918`, `app/docs/PROMPTS.md:3573`.
-
-**Perguntas de lei: zero.** L-001, L-002, L-007, L-011, L-025, L-110, L-111, L-117, L-118, L-123 e o corte B respondem ao escopo da guarda. `app/docs/LEIS.md:59-60,65,69,76,138-141,146`, `app/docs/CORTES.md:863-866`.
-
-_5250 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5252 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
