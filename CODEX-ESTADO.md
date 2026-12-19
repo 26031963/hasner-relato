@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:15** · publicado em **18/12/2026 23:16** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:16** · publicado em **18/12/2026 23:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:16 · sessao 83de59fc9883 · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir selo e encaminhar ao opus final | onde: bin/disjuntor.py:2974
+
+**B11 implementado.** Retirado `agora` de `b4_decide`, do chamador e dos seis usos do selo. O relógio sob a trava e a assinatura de `b4_stop` foram preservados. `bin/disjuntor.py:2938,2974,3000,4455`.
+
+**Selo integral:** RC 0 nas duas partes, totalizando 365 jobs. Controles passaram e mutantes caíram. `disjuntor-parte1.log:21-22`, `disjuntor-parte2.log:1-2`.
+
+RED novo n/a, conforme o brief. Os mutantes existentes que antecipam o relógio ou admitem handoff antigo estão descritos no [r.md](/tmp/tmp.6UesdU7clh/r.md). `bin/tests/test_disjuntor.sh:2736-2740`.
+
+Um `.pyc` surgiu durante a execução e foi removido. A parte 2 repetida com `-B` passou. Cópia final sem bytecode, HEAD na base original e apenas os dois arquivos autorizados modificados. `conferencia-final.log:1-9`. [nao verificado]
+
+F1 a F8 seguem na fila. Produção e demais selos [nao verificado].
 
 ## 18/12 23:15 · sessao 615785792135 · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
 
@@ -3574,62 +3588,4 @@ LEI-AKITA: origem=ponto/turnos.py (dia do par) e motor_calculo_v2.py (decisao pe
 
 **Pendente:** certificação pelo Code e opus, cura autorizada do motor e do juiz e DIFF financeiro das competências 10, 11 e 12 [nao verificado].
 
-## 18/12 22:29 · sessao f75c70b08277 · UI-GAVETA-ESCRITOR-UNICO · leitura · origem=Code
-
-RESUMO: achado | proximo: medir impacto antes de abrir a obra | onde: app/templates/core/_drawer_generico.html:12-39
-
-**1. JÁ FAZ? Não.** A cópia ainda permite que respostas superadas escrevam na gaveta vigente. A cura x_3 continua necessária. `app/templates/core/_drawer_generico.html:12-39,74-79`
-
-**Holerites — existe sequência de cliques pelo código:**
-
-1. Abrir o quadrinho A, fechar antes da resposta e abrir B. Receber B primeiro e A depois. O título permanece B enquanto o formulário passa a ser A. `app/templates/holerite/_quadrinho_celula.html:17` `app/templates/core/_drawer_generico.html:12-39`
-2. Analisar o PDF de A. O formulário interno é substituído pela prévia, cujo cabeçalho omite a empresa. `app/templates/holerite/_drawer_modo_lote.html:9-19` `app/templates/holerite/_lote_progresso.html:35-49`
-3. Publicar envia `lote_id` de A. A porta verifica permissão, existência e publicação anterior. O job processa o arquivo e a competência de A, identificando a empresa pelo CNPJ impresso. Nenhuma dessas conferências compara a empresa exibida na gaveta. `app/templates/holerite/_lote_progresso.html:119-127` `app/holerite/views.py:1672-1676,1700-1713` `app/holerite/management/commands/processar_lote_holerite.py:86-94` `app/holerite/motor.py:490-511`
-
-Outras portas:
-
-- **Histórico +Lote:** análise atrasada escreve no corpo global após fechar e reabrir. O título é genérico. `app/templates/holerite/historico_lotes.html:7` `app/templates/holerite/_lote_drawer.html:19`
-- **Erro da matriz:** devolve o formulário com alvo global. Alcance desse retorno por clique normal [nao verificado]. `app/holerite/views.py:1584-1593,1716-1718`
-- **Postos:** o POST grava a operação em A e pode reinjetar seu painel enquanto B está selecionado. `app/colaboradores/views.py:693-746` `app/templates/colaboradores/postos.html:62-65,94-101`
-- **Folha:** trocar o trio mantém o Raio-X anterior aberto. `app/templates/folha/index.html:25-33,84-117`
-
-Reprodução executada e ocorrência em produção [nao verificado].
-
-**2. QUANTO AFETA?** Universo de usuários autorizados, lotes, titulares dos holerites e vínculos alcançados pelas portas. Quantidade afetada [nao verificado]. `app/holerite/views.py:1671-1676,1724-1735` `app/colaboradores/views.py:693-746`
-
-**Sonda somente leitura proposta:** por tenant e competência, cruzar requisições temporalmente sobrepostas do mesmo usuário com auditoria de publicação e históricos de vínculo. Emitir exclusivamente contagens de candidatos, lotes, colaboradores distintos, dias, documentos publicados e vistos, com cobertura temporal. `app/gunicorn.conf.py:48-49,83` `app/holerite/management/commands/processar_lote_holerite.py:149-155` `app/colaboradores/models.py:548-589`
-
-A trilha disponível no código carece da identidade da abertura e empresa exibida. Confirmação causal dos candidatos [nao verificado]. `app/gunicorn.conf.py:48-49` `app/holerite/views.py:1664-1668`
-
-**3. CABE NA ORIGEM? Sim.** Aplicar x_3, fechar na troca do recorte e fazer todo escritor respeitar a mesma identidade de abertura, inclusive alvos HTMX, retornos de erro e callbacks. Razão social na prévia ajuda a detectar a divergência, mas o botão continuaria publicando pelo ID antigo. `app/templates/core/_drawer_generico.html:12-39` `app/templates/folha/index.html:84-117` `app/templates/holerite/_lote_progresso.html:119-127`
-
-### Mapa da candidata a obra
-
-As duas cascas compartilham `_drawer_generico.html`. `app/templates/base.html:403` `app/templates/base_app.html:154`
-
-| Escritores e arquivos a tocar | Sítio |
-|---|---|
-| Autoridade comum, abertura e fechamento | `app/templates/core/_drawer_generico.html:12-39,74-79` |
-| Folha, troca do recorte | `app/templates/folha/index.html:84-117` |
-| Postos, reinjeção | `app/templates/colaboradores/postos.html:94-101` |
-| Holerites, formulários, progresso e erro | `app/templates/holerite/_lote_drawer.html:19`, `_drawer_modo_lote.html:13-19`, `_lote_progresso.html:7-9,119-127`, `app/holerite/views.py:1584-1593` |
-| Mapas, abertura e callbacks | `app/static/js/geo-colab-map.js:33-89`, `app/templates/chamados/fio_colaborador.html:311-337`, `app/templates/chamados/painel_gestao.html:605-643` |
-| Arquivados, reinjeção | `app/templates/chamados/partials/_busca_arquivados.html:64-72`, `_meus_arquivados.html:45-52` — ativação normal [nao verificado] |
-
-Leitores da autoridade incluem calendário, restauração de posição, eventos de conteúdo e popover. `app/templates/core/_drawer_generico.html:98-184` `app/templates/core/_posicao_volta.html:144-164` `app/static/js/popover-acao.js:40,174`
-
-**RED:** preservar os casos de x_3 e acrescentar troca de trio pendente/carregado, POST A após abertura B em Postos, quadrinhos A/B e publicação efetiva em banco de teste, histórico reaberto, mapas e arquivados nas duas cascas. `app/templates/folha/index.html:84-117` `app/templates/colaboradores/postos.html:94-101` `app/templates/holerite/_lote_drawer.html:19` `app/static/js/geo-colab-map.js:33-89`
-
-**Obra viva cruzando sítio:** UI-SETAS-CLASSE, fatia aberta de Fechamento → Folha. Há também o achado TELA-PREFIXO-SEM-GUARDA na gaveta genérica. `app/docs/BACKLOG.md:3380,1106`
-
-**Mão única:** juiz executado sobre os caminhos propostos, rc 1 por `app/templates/folha/index.html`. `bin/mao_unica.py:240-292,343-350`
-
-**Leis suficientes:** L-001, L-002, L-003 e L-007, origem, autoridade, medida e escritor único. O corte de impacto exige medir antes de decidir. `app/docs/LEIS.md:59-65` `app/docs/CORTES.md:717`
-
-**Veredito:** candidata estrutural com risco grave. A entrada como obra ainda depende da resposta 2, conforme o corte Ronald. `CLAUDE.md:233-238`
-
-**Perguntas de lei: 0.** Juízes novos: 0. Padrão Single Writer Principle. `CLAUDE.md:26-28,193-202` `app/docs/GLOSSARIO.md:512`
-
-Identidade Git independente do hash [nao verificado].
-
-_4602 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4603 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -760,6 +760,19 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:08 UI-SETAS-CLASSE smoke de leitura em prod (role leitor): 2 empresas em 11/2026 e 10/2026, menu e atalho abrem a Folha e o Exportar na mesma empresa e mes; com Todas as empresas a Folha abre em 12/2026, o item ja na fila. Clique do Ronald: pendente.
 - 23:11 colhido PISTA-PESO verif_c5/r.rc (23:10 rc=0): bloqueia 7, fila 9 (c3 4, c4 5). O onde mudou de arquivo, o LACO nao dispara pela letra; a tendencia pede decisao de escopo antes de outro construtor.
 - 23:11 DESPACHO PISTA-PESO: curar, reduzir ou redesenhar (laco_2311) -> Codex leitura, pela lei viva e pelos laudos
+- 23:12 colhido LIMPEZA-3-ORIGEM-1212-2010 verif_s5/r.rc (23:10 rc=0): bloqueia 1, fila 1; titulo repetido com enfase em Markdown passa no selo. Mesmo arquivo e mesma contagem do verif_s4: LACO dispara.
+- 23:12 DESPACHO LIMPEZA-3-ORIGEM-1212-2010: continuar, reduzir ou redesenhar o selo (laco_2312) -> Codex leitura; sem construtor ate aplicar
+- 23:13 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_f4i/r.rc (23:11 rc=1): 20738 testes, 1 vermelho, so o ruff (3 B023 em test_dono_cadastral_do_dia.py:284); os 13 da volta h sairam.
+- 23:13 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_f4i/r.rc (23:11 rc=3): nao abriu, a volta nao fechou verde.
+- 23:13 colhido BO-ROTULO-TERCEIRO-VOCABULARIO inteira_f4i/r.rc (23:11 rc=3): nao abriu, a volta nao fechou verde.
+- 23:13 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: ruff do teste (construtor_f4j) -> Codex construtor
+- 23:13 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4i/r.rc (23:13 rc=0): controle verde (263 testes), RED e os 6 mutantes vermelhos. Falta so o ruff do teste (construtor_f4j).
+- 23:16 colhido MOTOR-LE-O-TURNO recorte_n1i/r.rc (23:15 rc=1): controle certo, sem_excesso morto, sem_l084 vivo. O mutante rodado era o da 2a chamada (par da vespera), nao o do corpo que o teste novo mira; o do corpo roda no recorte_n1j. O caso da vespera fica devido na volta da cura (CASO-PARA-A-CURA.md).
+- 23:16 colhido LIMPEZA-3-ORIGEM-1212-2010 laco_2312/r.rc (23:15 rc=0): DECIDIDO PELA LEI CLAUDE.md PRINCIPIO (MENOS-E-MAIS) e PARADA 3: reduzir a promessa do selo ao que o juiz confere | contestavel. O aval pede a linha na skill com selo; unicidade sob qualquer formatacao Markdown era acrescimo nosso. As 20 MORDE ficam. Saldo (titulo equivalente em Markdown), dono Code.
+- 23:16 DESPACHO LIMPEZA-3-ORIGEM-1212-2010: comentario do selo (construtor_s6) -> Codex construtor
+- 23:17 colhido ESCADA-PELA-COTA-1312-1825 construtor_c6/r.rc (23:16 rc=0): b4_decide perde o `agora` orfao; commit d95b5c814 na copia.
+- 23:17 DESPACHO ESCADA-PELA-COTA-1312-1825: verificacao da c6 (verif_c6) -> Codex verificador; os tres selos (selo_c6) em shell destacado
+- 23:17 colhido MOTOR-LE-O-TURNO recorte_n1j/r.rc (23:17 rc=0): o mutante da L-084 no corpo da funcao morre pelo test_l084_noturna; o teste novo morde. Resta o caso da vespera, devido na volta da cura.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
