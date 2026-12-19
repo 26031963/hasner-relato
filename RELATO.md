@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (09:37) -- (19/12 09:36) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: MOTOR n1y, ABONO a5, APP c17, REGISTRO g1b, SELOS-LENTOS c1b
 DESENHO BO-ROTULO-TERCEIRO-VOCABULARIO: lei=juiz unico pergunta=o dono do dia e o que o C19 responde, e resumo, gaveta, lista e aviso datado leem essa mesma resposta? sim app/core/juizes.py:313 -- aval TRES-PARADAS-1912-0850
 AVISO: CLEAR devido desde 08:25
 PERGUNTA DE DESENHO: BO-ROTULO-TERCEIRO-VOCABULARIO | RESPONDIDA por Ronald (08:50, aval TRES-PARADAS-1912-0850): B3 liberado; juncao, inteira e pouso pelo rito
@@ -1408,6 +1409,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:30 DESPACHO MOTOR-LE-O-TURNO: recorte_n1y (controle, RED, M1 a M9) e volta_n1y -> pistas | verif_n1y -> Codex verificador, com o recorte verde | inteira_n1y -> pista, com os dois verdes.
 - 09:32 colhido BO-ROTULO-TERCEIRO-VOCABULARIO inteira_j1/r.rc (09:31 rc=0): inteira verde na pista3, 20884 testes, sha 8f10d6cbe, copia igual; a base da j1 e a main atual c9cb5068b.
 - 09:32 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: leitura final da j1 (laudo_j1.md) -> opus verificador.
+- 09:35 BO-ROTULO-TERCEIRO-VOCABULARIO: opus final APROVADO na arvore e6d564bde (final/laudo_j1.md, bloqueia 0, fila 7); laudo lido pela sessao; sem caminho guardado, APROVA-DIFF nao se aplica.
+- 09:35 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: pouso_j1 (merge da 8f10d6cbe e deploy) -> shell destacado.
+- 09:36 colhido BO-ROTULO-TERCEIRO-VOCABULARIO pouso_j1/r.rc (09:35 rc=0): NO AR, merge 5140f952b, 13 arquivos, tres cascas recarregadas e tres rotas respondendo. Saldo F1 a F7 no BACKLOG. Falta ver em producao os dias 13/12 e 16/12 depois da proxima lavra.
+- 09:36 colhido INTERVALO-PRE-ASSINALADO-CONTRATO alcance_f14/r.rc (09:34 rc=0): B1 e B2 zero nas comps 10, 11 e 12; B3 zero na 10, 7 colabs e 15,3 min na 11, 1 colab e 0,1 min na 12; nada em competencia entregue. Abaixo de 10 colabs: vale a LACO-MEDE-IMPACTO, contrato reduzido.
+- 09:38 colhido APP-MENSAGENS-MSG-0 recorte_c17/r.rc (09:37 rc=0): controle verde com 31 testes, RED vermelho e M1 a M5 mortos. Falta a volta_c17, na pista.
+- 09:38 colhido ABONO-LE-O-CATALOGO recorte_a5/r.rc (09:37 rc=0): controle verde com 30 testes, RED vermelho e M1 a M11 mortos. Falta a volta_a5, na pista.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -14337,6 +14344,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 09:34:34 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:86826ab56a (641 car., na trilha privada)
+
+**19/12 09:33:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c4170b17a3 (527 car., na trilha privada)
 
 **19/12 09:18:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f2bf427f84 (7376 car., na trilha privada)
 
