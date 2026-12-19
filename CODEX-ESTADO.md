@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:04** · publicado em **19/12/2026 18:04** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:06** · publicado em **19/12/2026 18:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:06 · sessao 58de5fb5de5f · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: seguir com a fatia e censar as duas rotas remanescentes | onde: app/ponto/views.py:505
+
+## 1. Guarda na entrada
+
+**Conferido.** As três rotas cobram `autorizar_he` antes de executar o corpo da view, inclusive antes de consultar colaboradores, pendências ou chamar o ensaio. `acao_required` retorna imediatamente quando `tem_acao` recusa. (`app/ponto/views.py:553,577,681,707,733,749`; `app/colaboradores/mixins.py:334,342,346`).
+
+Há outras leituras:
+
+- A listagem e o PDF permitem leitura com `ver_folha`. Essa permissão é prevista pelo código. (`app/ponto/views.py:925,796`).
+- **FILA 1 — Decisão avulsa.** Um usuário logado sem `autorizar_he` consegue distinguir um colaborador existente de um inexistente pelo POST em `gestao-he/decidir/`. No primeiro caso recebe a recusa da porta. No segundo, recebe «Colaborador ou dia invalido». (`app/ponto/views.py:505,533,536,542`; `app/ponto/portas/he.py:197`).
+- **FILA 2 — Espelho de terceiros.** Um usuário `is_staff=True`, mesmo sem `ver_folha` e `autorizar_he`, pode pedir `espelho/?colab=<id>` e receber nome, datas e minutos de HE. A leitura usa `_is_gestor`, que aceita qualquer staff. (`app/chamados/views.py:38`; `app/ponto/views.py:118,124,161`; `app/templates/ponto/espelho.html:27,185,204`).
+
+Ocorrência desses dois caminhos em produção [nao verificado].
+
+## 2. Acesso legítimo e volta
+
+| Perfil semeado | Acesso aos três atos |
+|---|---|
+| Supervisão | Sem a ação por padrão. (`app/colaboradores/mixins.py:355`) |
+| DP | Leitura da folha, sem autorização por padrão. (`app/colaboradores/mixins.py:363`) |
+| TI | Autorização concedida. (`app/colaboradores/mixins.py:371,386`) |
+| Superuser | Autorizado. (`app/colaboradores/mixins.py:328`) |
+
+O usuário que possui somente `autorizar_he` continua abrindo a Gestão de HE. Os controles de ciência global, ciência individual e prévia dependem de `pode_autorizar`. (`app/ponto/views.py:925,986`; `app/templates/ponto/gestao_he.html:61,135,144,171`).
+
+Os formulários usam `form.submit()`. Uma recusa comum retorna 302 para o dashboard com mensagem genérica. Por HTMX, retorna 204 com `HX-Trigger` contendo o toast de erro, sem troca de página. (`app/templates/ponto/gestao_he.html:350,360,382`; `app/templates/ponto/gestao_he_periodo_previa.html:111`; `app/core/respostas.py:167,173,175`; `app/templates/core/_dialogo.html:79`).
+
+Regressão de acesso legítimo não identificada no código. Permissões efetivamente concedidas aos usuários de produção [nao verificado].
+
+## 3. Entrada versus porta
+
+**Mesmo juiz e mesma ação.** Ambas consultam `tem_acao(..., 'autorizar_he')`. Os lotes continuam chamando `decidir_he` por dia. A equivalência da autorização está preservada. (`app/colaboradores/mixins.py:342`; `app/ponto/portas/he.py:197,285,642`).
+
+## 4. Testes existentes [nao verificado]
+
+Os três ajustes preservam suas propriedades:
+
+- Recusa em lote pela tela continua exigindo zero decisões gravadas e acrescenta a prova da recusa genérica. (`app/ponto/tests/test_tela_gestao_he_filtros.py:251,261,264`).
+- Prévia sem permissão passa a exigir resposta vazia, mensagem genérica e redirect. É uma exigência mais forte que a ausência anterior de `+100`. (`app/ponto/tests/test_o214_item2_autorizar_periodo.py:652,659,662`; `x_7_delta.patch`, hunk correspondente).
+- Volta conserva as asserções de colaborador, competência, âncora e posição, com usuário apto a atravessar a nova guarda. (`app/core/tests/test_volta_ao_contexto.py:132,144,148,152,153`).
+
+O teste direto da porta permanece capaz de detectar a remoção da permissão. Usa dois itens válidos e exige zero recusas gravadas, dois erros e a identificação de `autorizar_he`. (`app/ponto/tests/test_tela_gestao_he.py:416,421,503,509`).
+
+## 5. RED e mutantes
+
+Os três REDs usam `Client.post(reverse(...))`, usuários com permissões reais, relógio congelado e cinco pendências lavradas. Também exercitam o caminho positivo. (`app/ponto/tests/test_atos_he_exigem_acao_na_entrada.py:18,27,37,47,65,72,83,97`).
+
+| Mutante | Motivo esperado da falha, conferido no código | Placar |
+|---|---|---|
+| M1 | Mensagem volta a carregar IDs e datas. (`app/ponto/views.py:628`) | Morto (`x_4_placar.txt:3`) |
+| M2 | Prévia volta a renderizar dados do colaborador. (`app/ponto/views.py:716,719`) | Morto (`x_4_placar.txt:4`) |
+| M3 | Confirmação volta a calcular e devolver divergência por rubrica. (`app/ponto/services/autorizacao_he_periodo.py:344,352`) | Morto (`x_4_placar.txt:5`) |
+
+Controle verde, RED com cinco falhas e todos os mutantes mortos, conforme o placar fornecido. (`x_4_placar.txt:1,2,3,4,5`). A asserção exata que derrubou cada execução [nao verificado]. [nao verificado]
+
+## 6. Dinheiro e exportada
+
+O diff de produção acrescenta somente as três guardas e o import. O cálculo, a escrita por dia, o recalculo e a conferência do DIFF permanecem nos mesmos caminhos. (`app/ponto/views.py:553,681,733`; `app/ponto/portas/he.py:226,250`; `app/ponto/services/autorizacao_he_periodo.py:271,277,280,344,355`).
+
+Alteração de horas, rubricas, fechamento ou competência exportada pela fatia não identificada no diff. Efeito efetivo em produção [nao verificado].
+
+## 7. Classes de reprovação
+
+- **Segundo juiz:** ausente. (`app/colaboradores/mixins.py:322,342`).
+- **Derivação paralela:** ausente na fatia. (`app/ponto/views.py:598,669,716,762`).
+- **Selo sem mordida:** os três mutantes foram mortos. (`x_4_placar.txt:3,4,5`).
+- **Órfão:** os formulários possuem rotas correspondentes e o ator autorizado mantém acesso à tela. (`app/ponto/urls.py:21,24,25`; `app/ponto/views.py:925`).
+
+A volta fornecida registra 20.947 testes, zero vermelhos, zero fora da catraca e Ruff zero. (`x_5_volta.txt:1`). [nao verificado]
+
+**Veredito:** nenhuma reprovação demonstrada na fatia. Duas leituras remanescentes em fila, com os contraexemplos acima. (`app/ponto/views.py:533,124`).
 
 ## 19/12 18:04 · sessao fd20ea239951 · - · - · origem=Ronald (tmux)
 
@@ -1892,70 +1966,4 @@ O número final de consultas da tela depois da cura permanece [nao verificado]. 
 
 [truncado em 20000 de 27334 caracteres]
 
-## 19/12 17:32 · sessao 1e9e243cf29b · - · - · origem=Ronald (tmux)
-
-**Consumidores, telas e custo — achado.**
-
-- A função hoje devolve `aplicada` sem detalhe, mas o modal não possui ramo que renderize esse estado. Mostra **Validada** pelo ato, ou pendência administrativa e motivo de recusa. Um estado novo ficaria invisível. `app/chamados/services/materializacao.py:974`, `app/templates/chamados/partials/modal_fio.html:224-284`.
-- A mesma tela já diz que a batida falta, quando uma proposta de declaração por texto encontra o marco faltante e sua porta recusa pelo carimbo. A verdade aparece também no PWA mediante a projeção O318. Esses caminhos têm alcance próprio. `app/templates/chamados/partials/modal_fio.html:131-149`, `app/templates/chamados/partials/_card_atendimento.html:219-227,300-302`, `app/chamados/services/declaracao_texto.py:280-287,456-508,626-632`.
-- O desenlace tem uma mentira adicional possível, **Tudo validado e gravado**. O explicador só marca `gravou=False` para estados de recusa conhecidos ou quando reprova a materialização. O desenlace interpreta todo `gravou=False` cujo estado difere de `validada_sem_gravar` como recusa da porta. A gaveta do modal omite itens cujo estado é `resolvida`. `app/chamados/services/explicador.py:121-146`, `app/chamados/services/desenlace.py:63-83`, `app/templates/chamados/partials/modal_fio.html:118-121,477-489`.
-
-**Censo de consumidores**
-
-| Local | Consumo / efeito de estado novo |
-|---|---|
-| `app/chamados/models.py:5590` | Reexportação. |
-| `app/chamados/services/fio.py:362-387` | Repassa dicionário. Guarda de Validar usa lista de estados impeditivos. Estado desconhecido não impede por si. |
-| `app/chamados/services/fio.py:405-444` | Testemunha por pergunta selecionada, para saber se há formulário no fio. |
-| `app/chamados/services/tarefa_do_dia.py:1035-1057` | Consumidor indireto da disponibilidade do formulário. Determina destino `com_botao` ou `acao_indisponivel`. |
-| `app/chamados/services/fio.py:599` | Calcula por pergunta listada, inclusive no caminho quente do colaborador. |
-| `app/chamados/templatetags/chamados_tags.py:150-166,292-301` | Filtros encaminham para testemunha/guarda. |
-| `app/templates/chamados/partials/_pergunta_card.html:26-54` | Mostra Validada e evidência física. Consulta aplicação apenas para não validada com ação permitida. Estado novo não ganha texto automaticamente. |
-| `app/templates/chamados/detalhe_local.html:290`, `app/chamados/views.py:439` | Página e resposta HTMX usam o cartão anterior. |
-| `app/colaboradores/services/calendario.py:106-135,165` | Resolver F1a permite validar apenas `aplicavel`/`ja_satisfeita`. Estado novo gera motivo pelo detalhe, sem oferecer validação. |
-| `app/templates/colaboradores/partials/_calendario_grade.html:158`, `app/templates/ponto/partials/_veredito_dia.html:9-13` | Exibem motivo produzido pelo Resolver. |
-| `app/chamados/services/explicador.py:121-141` | Reconhece somente `ESTADOS_DE_RECUSA` dentro do ramo materializada de fato. Novo estado não muda diagnóstico automaticamente. |
-| `app/chamados/services/materializacao.py:313-384` | Contador U163 pula carimbadas, salvo tratamento paridade/K6. Novo estado em não carimbada cairia em `outras`. |
-| `app/chamados/management/commands/bug_par_103.py:81-92` | Lê contador U163. |
-| `app/chamados/services/materializacao.py:830-838`, `app/chamados/services/validacao.py:790` | Espera declarado × gravado lê somente estado exato de espera. |
-| `app/chamados/services/materializacao.py:841-853` | Escrita consulta derivador sem confiar no carimbo. Preservar esse caminho. |
-
-A API `chamados_v2` não serializa estado de aplicação. A API de perguntas serializa `p.estado`, que é outro contrato, e a exigência de tarefa. O PWA mostra resposta enviada por campo independente. `app/api/views.py:1004-1011,1118-1144,2442-2498`, `app/templates/chamados/partials/_card_atendimento.html:97-108,396-397`. Código dos aplicativos nativos [nao verificado].
-
-**Custo**
-
-A montagem chama por pergunta. A carga seleciona disputa, colaborador, célula, destino e decisões em lote. O explicador compartilha objetos e carrega batidas numa consulta por disputa, mas consulta o juiz de materialização sem fornecer-lhe essas batidas. `app/chamados/services/fio.py:284-351,559-599`, `app/chamados/services/explicador.py:151-177`.
-
-- `fato_do_marco_no_espelho` aproveita a célula carregada e normalmente não acrescenta consulta. `app/chamados/juizes.py:1004-1067`.
-- `_decisao_materializacao_de_fato` pode acrescentar até três leituras diretas no caminho de slot, além da derivação variável de tipo, grade e vínculo. Consulta vinculadas, janela e trilha. `app/chamados/juizes.py:806-833,884-900`.
-- A carga existente `carga_da_vida(tarefa, perguntas)` lê testemunhas, trilhas, grades, vínculos e turnos em lote. Já serve C6 e calendário. `app/chamados/services/carga_pergunta_viva.py:67-169`, `app/chamados/services/tarefa_do_dia.py:677`, `app/colaboradores/services/calendario.py:210`.
-- `_batidas_na_janela_do_plantio` faz uma consulta bruta e, se encontra marca, outra pela autoridade apurável. `app/chamados/services/materializacao.py:1052-1061`.
-- `_fatos_das_perguntas` carrega efeitos das batidas apuráveis vinculadas numa consulta. Isso identifica origem vinculada e não garante satisfação pela batida de chão. `app/chamados/services/tarefa_do_dia.py:489-495`.
-
-**Testes existentes** [nao verificado]
-
-Mudariam as expectativas de `aplicada` sem batida em `app/chamados/tests/test_estado_aplicacao.py:72-77`, `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:117-123` e `app/chamados/tests/test_bug_par_projetado.py:1192-1219`.
-
-Preservar os positivos de par gravado em `app/chamados/tests/test_bug_par_projetado.py:1153-1173`, satisfação prévia por chão em `:1124-1138`, falha da testemunha em `:1176-1190` e recusa por paridade em `app/chamados/tests/test_badge_via_paridade.py:12-32`.
-
-Demais consumidores de teste encontrados pela busca textual: [nao verificado]
-
-- `app/chamados/tests/test_contract_leitores_vitalidade.py:117`
-- `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:338-357`
-- `app/chamados/tests/test_e4c_f5_volta1_leem_o_ato.py:145`
-- `app/chamados/tests/test_e4c_f5_volta2_juizes.py:179`
-- `app/chamados/tests/test_bug_par_volta.py:60-575`
-- `app/chamados/tests/test_bug_par_sem_banco.py:26-32`
-- `app/chamados/tests/test_bug_par_c2_sem_banco.py:51`
-- `app/chamados/tests/test_fio_k6_sem_banco.py:21-46`
-- `app/chamados/tests/test_botao_do_dia_c17.py:29`
-- `app/chamados/tests/bug_par_mutantes.py:94-96`
-- `app/folha/tests/test_os6_botao_do_dia_c2.py:100-117,301-315`
-- `app/ponto/tests/test_resolver_f1a.py:270-507`
-- `app/ponto/tests/test_resolver_f1a_grade.py:286`
-
-Impacto individual de todos os cenários restantes [nao verificado]. Fixtures históricas `rota_b_legacy` também contêm a seleção explícita de estados, mas não constituem produção corrente. `app/chamados/tests/fixtures/rota_b_legacy/_pergunta_card.html:43-49`, `modal_fio.html:230-276`.
-
-Nenhum arquivo alterado.
-
-_5149 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5150 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
