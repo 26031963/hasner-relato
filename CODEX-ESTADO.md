@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:45** · publicado em **18/12/2026 21:45** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:45** · publicado em **18/12/2026 21:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:45 · sessao 7bf6d47000be · - · - · origem=Ronald (tmux)
+
+**Exemplos condicionados a uma jornada ordinária 12x36, com cadastro de 60 minutos, sem feriado, cauda ou ajuste individual.** São resultados deduzidos do código, sem execução.
+
+| Cadastro e batidas | T | I | N relógio | HE |
+|---|---:|---:|---:|---:|
+| L084, 07–19, E14 S02 | 720 | 60 | 240 | 0 |
+| L084, 13–01, E17 S05 | 720 | 60 | 420 | 0 |
+| Dia curto, fixa 12–13, E07 S11 | 240 | 0 | 0 | 0 |
+| Dia curto, duração 60, E07 S11 | 240 | 0 | 0 | 0 |
+| Uma ponta sem validação, E07 S12 S19 | 720 | 60 | 0 | 0 |
+
+Fontes: `app/ponto/motor_calculo_v2.py:90-123,1738-1762,1875-1878,1927-1929,2018-2055,3068-3093,3151-3165`; `app/docs/CORTES.md:449,708`; `app/docs/LEIS.md:80-82`.
+
+Para HE de outras famílias, aplicar os respectivos limites, feriados e CCT. O comercial usa 480 minutos no cálculo do par e recalcula por marcos no mês quando o turno não cruza a meia-noite (`motor_calculo_v2.py:3578-3590,3679-3718`).
+
+SDF explicitamente cadastrado, plantão ordinário diurno 07–19: B1 de 60 minutos resulta em T660/I0/N0, gozo reconhecido de 20 em T700/I0/N0. A HE segue as parcelas e condições da cláusula 25. O cadastro SDF com leitor ainda está pendente (`app/docs/LEIS.md:81,625`).
+
+O oráculo de produção precisa consumir a resposta financeira em `app/ponto/calculador/alimentacao.py:518-525,600-608` e `app/ponto/calculador/regras.py:823-830,849-871,925-953`. O caminho `periodo.py:748-780` também recompõe T/I/N, mas as chamadas localizadas de `reler` são testes. O efeito no oráculo de produção permanece [nao verificado].
+
+Nenhum arquivo alterado.
+
+## 18/12 21:45 · sessao 40dfed7f4e39 · - · - · origem=Ronald (tmux)
+
+- **B1 `True`:** indeniza o devido integral se não houve gozo. T bruto é coerente com o núcleo existente e com o registro que reprova 720/60 → 660/0, mas a L-032 não explicita a relação entre trabalhado e base HE nesse caso. `app/docs/LEIS.md:79-82`; `app/docs/RELATO.md:1802`.
+- **SDF cadastrado:** I=0, com ou sem batida. A regra não exige valor específico da flag nem determina T próprio. `app/docs/LEIS.md:81`.
+- **Uma ponta:** sem resposta ou recusada, conserva indenização do suprimido. Validada, torna-se registro do intervalo e retira a indenização. O desconto de T depende do gozo apurável registrado. `app/docs/CORTES.md:449`; `app/docs/LEIS.md:80,82`; `app/docs/PROMPTS.md:3718`.
+- O resumo antigo do B1 diverge da regra posterior expressamente registrada, que manda observar a flag no intervalo totalmente não batido. `app/docs/BACKLOG.md:2903`; `app/docs/RELATO.md:260`; `app/docs/PROMPTS.md:3715`.
 
 ## 18/12 21:45 · sessao 19988c9f2083 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
 
@@ -1839,202 +1868,4 @@ Curar B1 e B2, reconferir e cumprir opus final com `APROVA-DIFF` antes do merge 
 
 PROXIMO vigente, suite integral, efeito em produção, GB liberados e teto efetivo de cópias [nao verificado]. [nao verificado]
 
-## 18/12 21:01 · sessao 806346410d2f · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e opus final com APROVA-DIFF | onde: bin/disjuntor.py:2910
-
-## 1. Cura entregue
-
-| Função ou sítio | Alteração |
-|---|---|
-| `COTA_ESCADA` | Limite único de 98,0%. `bin/disjuntor.py:162` |
-| `escada` | Prioridade da palavra preservada. Consulta `ler_cota` e arma com cota válida ≥ 98%. `bin/disjuntor.py:2910` |
-| `b4_decide` | Usa a decisão comum da escada. `bin/disjuntor.py:2923` |
-| `_b4_so_aviso` | Cota ilegível gera AVISO. O aviso anterior permanece na faixa inferior ao disparo. `bin/disjuntor.py:2931` |
-| `b4_stop` | Usa a mesma decisão e limpa `b4_para` quando desarmada. `bin/disjuntor.py:2949` |
-| Hook de Stop | Alterado exclusivamente o comentário do B4. `bin/hook_stop_fila1.py:1871` |
-
-A chamada sem raiz indicada no brief encontra-se em `test_orcamento_contexto.sh`, linha 798. Foi isolada numa raiz temporária vazia, cumprindo a decisão 5. Esse é o quarto arquivo do diff.
-
-## 2. RED-CERTO
-
-Caso `escada_cota` executado contra o disjuntor original da base `4ea9994d6e272b6169e201bd7d62ab7453954866`.
-
-Saída observada:
-
-```text
-escada_cota: rc=4
-Disjuntor:
-2026-12-18 20:47:33 AVISO B4-SEM-FREIO-DE-COTA: cota 7d 98% (faltam 24.0 h para o reset semanal): o Agent passa; o Ronald providencia
-```
-
-O RED chegou à negativa esperada do Agent em 98% e falhou porque a base o autorizava. `bin/tests/test_disjuntor.sh:696`
-
-Após a cura:
-
-```text
-escada_cota: rc=0
-```
-
-O caso cobre:
-
-- 97,9% com AVISO e passagem pelas duas portas. `bin/tests/test_disjuntor.sh:689`
-- 98% com negativa do Agent, pedido do Stop e liberação após topo e handoff. `bin/tests/test_disjuntor.sh:694`
-- Queda para 3% com remoção de `b4_para`. `bin/tests/test_disjuntor.sh:707`
-- Cota vencida, ausente, JSON inválido, tipo textual e NaN. `bin/tests/test_disjuntor.sh:717`
-- Palavra com cota ilegível e prioridade da palavra quando ambos os gatilhos armam. `bin/tests/test_disjuntor.sh:730`
-
-## 3. Execuções completas
-
-| Selo | Resultado |
-|---|---|
-| `test_disjuntor.sh` | rc 0 — 178 de 314 jobs, 240 s |
-| `test_disjuntor_b3cx.sh` | rc 0 — 136 de 314 jobs, 206 s |
-| `test_orcamento_contexto.sh` | rc 0 — 24 mutantes mortos com a falha nomeada |
-
-As duas partes do disjuntor emitiram `OK`, com todos os controles e mutantes aprovados pelo mecanismo do selo. `bin/tests/test_disjuntor.sh:2655`
-
-O selo de orçamento também emitiu `OK`. `bin/tests/test_orcamento_contexto.sh:880`
-
-## 4. Mutantes diretamente ligados à obra
-
-Reexecutados individualmente para registrar o motivo e o código do RED.
-
-| Mutante | Alteração plantada | Caso | RC |
-|---|---|---|---:|
-| `escada-cota-limiar-99` | Limite 98 → 99 | `escada_cota` | 4 |
-| `escada-cota-limiar-estrito` | `>=` → `>` | `escada_cota` | 4 |
-| `escada-cota-ilegivel-arma` | Cota `None` retorna motivo de escada | `escada_cota` | 14 |
-| `escada-cota-sem-ramo` | Substitui a condição do gatilho por `False` | `escada_cota` | 4 |
-| `freio-religado-agent` | Restaura negativa gradual | `b4_sem_freio` | 1 |
-| `freio-religado-codex` | Restaura negativa do Codex | `b4_sem_freio` | 5 |
-| `freio-religado-estado` | Restaura mensagem de freio no ESTADO | `b4_sem_freio` | 11 |
-| `b4-aviso-calado` | Suprime AVISO a 97% | `b4_sem_freio` | 2 |
-
-Declarações em `bin/tests/test_disjuntor.sh:2254` e `bin/tests/test_disjuntor.sh:2281`. Os controles correspondentes passaram.
-
-### Demais mutantes do B4
-
-- `escada_palavra` matou `escada-sem-palavra`, `escada-qualquer-lugar`, `escada-le-harness`, `escada-le-tool-result`. `bin/tests/test_disjuntor.sh:2287`
-- `b4` matou `P5-diff-cala-tudo`, `P6-nan-na-cota`, `P6-nan-na-statusline`, `P7-tipo-solto`, `P13-estado-vira-vazio`. `bin/tests/test_disjuntor.sh:2476`
-
-O AST permite `ler_cota` exclusivamente em `escada` dentre as funções de decisão examinadas e mantém as proibições anteriores. `bin/tests/test_disjuntor.sh:782`
-
-## 5. Inventário restante do selo do disjuntor
-
-Caso que matou cada mutante, conforme as declarações executadas nas duas partes.
-
-**C1**
-
-- `c1_par` — `sem-handoff`. `bin/tests/test_disjuntor.sh:2271`
-- `c1_limiar` — `teto-velho`. `bin/tests/test_disjuntor.sh:2272`
-- `c1_piso` — `piso-fixo`, `piso-nao-registra`, `piso-no-stop`, `piso-semear-ultimo`, `piso-sem-boundary`, `P18-pula-turno-zero`, `P18-consome-sem-medir`. `bin/tests/test_disjuntor.sh:2273`
-- `c1_dez_min` — `janela-30`. `bin/tests/test_disjuntor.sh:2304`
-- `c1_diff` — `sem-guarda-diff`. `bin/tests/test_disjuntor.sh:2305`
-- `c1_agente` — `sem-entrega`. `bin/tests/test_disjuntor.sh:2312`
-- `c1_orc_quebrado` — `P14-clear-preso-sem-orcamento`. `bin/tests/test_disjuntor.sh:2582`
-
-**B1**
-
-- `b1_nega` — `b1-sem-mtime`, `b1-handback`. `bin/tests/test_disjuntor.sh:2328`
-- `b1_nao_nega` — `b1-volta-a-15`, `P12-copia-cega`, `P12-meta-calado`. `bin/tests/test_disjuntor.sh:2260`
-- `b1_filho` — `b1-sem-filho`, `b1-vinculo-so-no-campo`, `b1-filho-ilegivel-dispara`. `bin/tests/test_disjuntor.sh:2330`
-- `b1_filho_dispara` — `b1-filho-de-qualquer`, `b1-filho-citado`, `b1-vinculo-qualquer-caminho`, `b1-filho-leitor`, `b1-filho-zumbi`, `b1-filho-opaco-antigo`. `bin/tests/test_disjuntor.sh:2331`
-- `b1_filho_formas` — `b1-conteudo-em-lista-ignorado`, `b1-id-sem-caminho-dispara`. `bin/tests/test_disjuntor.sh:2335`
-
-**B3**
-
-- `b3` — `b3-curta-conta`, `B-final-literal`, `B-obra-sem-markdown`, `B-veredito-com-markdown`, `B-sem-contador`, `B3-stop-cala`, `P2-rearme-ignorado`, `B3-liberado-volta`, `B3-so-a-1a-candidata`, `B3-sem-consumo`, `B3-sem-topo-no-disparo`, `B3-sitio-nao-confere-integrado`, `B3-topo-so-linha-1`, `B3-sem-migracao`, `B3-topo-branco-encerra`, `B3-topo-bloco-inteiro`, `P13-gravacao-derruba`, `B-cauda-sem-markdown`, `v2-verificador-nao-varre`, `v2-commit-nao-varre`, `v2-id-cru`. `bin/tests/test_disjuntor.sh:2342`
-- `b3_sem_obra_historico` — `historico-reconta`, `forma-invalida-vira-zero`, `duplicata-reconta`. `bin/tests/test_disjuntor.sh:2261`
-- `b3_final_sem_obra` — `final-sem-obra-passa`, `prefixo-do-disparo`, `regra-sem-hifen`. `bin/tests/test_disjuntor.sh:2266`
-- `b3_limiar` — `B3-limiar-3`, `B3-sem-lei-escritor`, `B3-sem-foto-tardia`, `B3-gravou-mente`, `B3-foto-ilegivel-vira-vazia`, `B3-foto-ilegivel-calada`, `B3-anuncia-antes-de-gravar`, `B3-libera-sem-gravar`. `bin/tests/test_disjuntor.sh:2369`
-- `b3_topo` — `B3-sem-lei-juiz`, `B3-sem-lei-escritor-topo`, `B3-sem-lei-celula`, `B3-sem-lei-lampada`, `B3-acento-conta`, `B3-linha-zero`, `B3-linha-alem-do-fim`, `B3-ultima-sem-quebra`, `B3-fora-da-raiz`, `B3-desenho-no-meio`, `B3-id-substring`, `B3-obra-fora-do-cabecalho`, `B3-sem-lei`, `B3-sem-arquivo-linha`, `B3-pergunta-sem-texto`, `B3-bobo-qualquer`, `B3-bobo-pontuacao`, `B3-bobo-underscore`, `B3-sitio-nao-confere`, `B3-sitio-so-o-1o`, `B3-numero-sem-fronteira`, `B3-ref-ruim-ignorada`, `B3-ref-fora-da-pergunta`, `B3-symlink`, `B3-topo-sem-lookbehind`, `B3-topo-sem-sublinhado`, `B3-topo-sem-re-I`, `B3-topo-sem-validacao`, `B3-identidade-sem-hifen`, `B3-identidade-sem-upper`, `B3-topo-parcial-vira-none`, `B3-topo-sem-cauda`. `bin/tests/test_disjuntor.sh:2373`
-- `b3_atomico` — `B3-sem-mtime`, `B3-mtime-estrito`, `B3-observacao-sem-restat`, `B3-topo-fora-da-trava`, `B3-duas-travas`. `bin/tests/test_disjuntor.sh:2391`
-- `b3_v4` — `B3-migra-sobrescreve`, `B3-foto-parcial`, `B3-foto-parcial-engolida`, `B3-foto-sem-bytes`, `B3-sem-refoto`, `B3-instante-do-relogio`, `B3-anuncia-fora-da-trava`, `B3-rearma-fora-da-trava`, `B3-anuncia-hook-calado`. `bin/tests/test_disjuntor.sh:2395`
-- `b3_codex` — `b3-sem-codex`, `b3-codex-conta-descartado`, `b3-codex-limiar-2`, `b3-codex-sem-sidecar`, `b3-codex-libera-sem-limpar`, `b3-codex-por-achado`, `b3-codex-acumula`, `b3-codex-rearme-sem-pendente`, `b3-codex-sem-sha`, `v2-merge-sem-linha-passa`, `v2-merge-armada-passa`, `v2-obra-cruza-linha`, `v2-ff-passa`, `v2-ff-regex-no-texto`, `v2-ff-so-ff-only`, `v2-ff-then-ignorado`, `v4-comentario-ignorado`, `v4-comentario-ate-o-fim`, `v4-sem-ansi-c`, `v4-aspas-viram-operador`, `v4-merge-sem-agora`, `v2-ff-config-ignorada`. `bin/tests/test_disjuntor.sh:2313`
-
-**B3 — portas e triagem**
-
-- `b3cx_porta_dispara` — `cx1-porta-le-estado`. `bin/tests/test_disjuntor.sh:2350`
-- `b3cx_porta_libera` — `cx2-porta-nao-libera`. `bin/tests/test_disjuntor.sh:2351`
-- `b3cx_porta_sidecar` — `cx12-sidecar-preso-passa`. `bin/tests/test_disjuntor.sh:2352`
-- `b3cx_parser` — `cx3-primeira-vale`, `cx3-sem-shell`. `bin/tests/test_disjuntor.sh:2353`
-- `b3cx_reset` — `cx6-libera-so-a-lista`, `cx6-rearme-so-a-lista`. `bin/tests/test_disjuntor.sh:2355`
-- `b3cx_rearme_novo` — `cx7-rearme-sem-registro`. `bin/tests/test_disjuntor.sh:2358`
-- `b3cx_fonte` — `cx8-ausente-e-vazia`, `cx8-ausente-sem-falha`. `bin/tests/test_disjuntor.sh:2359`
-- `b3cx_trilha_ruim` — `cx9-linha-ruim-pula`, `cx9-encolheu-passa`, `cx9-sem-quebra-passa`. `bin/tests/test_disjuntor.sh:2361`
-- `b3cx_trava` — `cx10-sem-trava`. `bin/tests/test_disjuntor.sh:2364`
-- `b3cx_naosei_porta` — `v4-juiz-naosei-livre`, `v4-decisao-sem-naosei`. `bin/tests/test_disjuntor.sh:2518`
-- `b3cx_naosei_pretool` — `v4-stop-naosei-calado`, `v2-merge-naosei-passa`. `bin/tests/test_disjuntor.sh:2522`
-- `b3cx_herdado` — `v4-herdado-ausente-vazio`, `v4-herdado-reduzido-passa`. `bin/tests/test_disjuntor.sh:2525`
-- `b3cx_naosei_obra` — `ns-obra-vira-todas`, `ns-obra-chave-sem-obra`, `ns-obra-juiz-calado`, `ns-obra-tria-por-cima`, `ns-obra-rearma-por-cima`, `ns-obra-recalcula`. `bin/tests/test_disjuntor.sh:2528`
-- `b3cx_nasce_vazia` — `ns-leitor-rebaixa`, `ns-ato-trunca`, `ns-ato-sem-motivo`. `bin/tests/test_disjuntor.sh:2535`
-- `b3cx_naosei_stop` — `ns-stop-obra-calado`, `ns-stop-sem-nso`. `bin/tests/test_disjuntor.sh:2539`
-- `b3cx_naosei_solta` — `ns-obra-solta`. `bin/tests/test_disjuntor.sh:2543`
-- `b3cx_naosei_desenho` — `ns-obra-libera`. `bin/tests/test_disjuntor.sh:2544`
-- `b3cx_painel` — `v4-painel-zero`, `v4-painel-instante-pula`. `bin/tests/test_disjuntor.sh:2545`
-- `b3cx_resposta_trava` — `v4-resposta-sem-trava`, `v4-triagem-sem-trava`, `v4-identidade-por-mtime`. `bin/tests/test_disjuntor.sh:2551`
-
-**Codex, chave e trilha**
-
-- `codex` — `anexo-cheio-passa`, `marca-solta`, `P11-fifo-prende`, `P16-bash-perde-marca`, `P16-echo-conta`, `A-sem-subshell`, `A-sem-continuacao`, `A-heredoc-e-comando`, `A-sem-palavra-chave`, `A-herestring-vira-heredoc`, `A-redirecao-colada`. `bin/tests/test_disjuntor.sh:2302`
-- `desligado` — `chave-nao-desliga`, `chave-env-volta`, `chave-stop-surda`. `bin/tests/test_disjuntor.sh:2292`
-- `chave` — `chave-sem-guarda`, `chave-guarda-so-ligado`, `chave-settings-livre`, `chave-rearme-livre`. `bin/tests/test_disjuntor.sh:2294`
-- `trilha_relato` — `trilha-calada`, `trilha-no-fim`, `C-alvo-cru`, `C-sem-trava-de-saida`, `P8-negou-depois`, `P8-ausente-mudo`, `P8-estado-nao-conta`, `P9-novo-fixo`, `P9-sem-trava`, `P10-trava-sem-prazo`. `bin/tests/test_disjuntor.sh:2297`
-
-Total declarado de **215 mutantes** do disjuntor, sujeitos à conferência do inventário fechado. `bin/tests/test_disjuntor.sh:2586`
-
-## 6. Mutantes do orçamento de contexto
-
-Saída observada, condensada por mutante, caso e RC. `bin/tests/test_orcamento_contexto.sh:827`
-
-```text
-M1-noite-so-com-disparo          _r1    11
-M2-sem-ramo-clear-noturno        _r2    22
-M3-sem-pop-da-troca              _r3    33
-M4-armamento-diurno              _r4    41
-M5-recado-noturno-repete          _r5    53
-M5L-sem-return-noturno           _r5    55
-M6-sem-handoff-min               _r6    61
-M7-ausencia-maior-ou-igual       _r7    72
-M7b-borda-da-hora                _r7    73
-M8-recado-interpola-a-forma      _r8m   82
-M9-p14-libera-de-noite           _r9    91
-M9b-quebrado-libera-de-noite     _r9    92
-M9c-quebrado-sem-limite          _r9    95
-M9d-limite-alternado             _r9    96
-M10-contador-sem-ramo            _r10  101
-M11-janela-le-o-transcript       _r11  113
-M12-recado-le-a-fila             _r12  121
-M13-marca-antes-do-recado        _r13  132
-M14a-sem-volta-do-operador       _r14a 141
-M14b-compact-apaga-o-aviso       _r14b 143
-M14c-volta-sem-disparo           _r14c 147
-M14d-clear-nao-atende-o-aviso    _r14d 148
-M15-carimbo-pula-a-fala          _r15  151
-M16-troca-sem-noite-visto        _r16  161
-```
-
-## 7. Texto da casa
-
-- **Desatualizado:** `.claude/skills/paradas-e-avais/SKILL.md:14` ainda declara cota no ESTADO, sem freio, e escada exclusivamente pela palavra.
-- Registros históricos da regra anterior em `app/docs/PROMPTS.md:2926` e `app/docs/PROMPTS.md:2933`. O novo aval consta em `app/docs/PROMPTS.md:3895`.
-- A referência encontrada no `CLAUDE.md:187` trata da liberação de `PAREI: ! COTA` pela porta própria do Stop e permanece compatível com a cura.
-
-## 8. Fecho da cópia
-
-A conferência final mostrou quatro arquivos modificados, `git diff --check` sem ocorrências e HEAD ainda em `4ea9994d6e272b6169e201bd7d62ab7453954866`.
-
-O `find` final em `bin/` e `app/` retornou vazio para `__pycache__`, `.pyc` e `.pyo`.
-
-**Sem rodar:** demais selos da casa, execução em produção, handoff real, retomada por login novo e colheita de jobs reais em voo [nao verificado].
-
-LEI-AKITA — origem `bin/disjuntor.py:2910`, testemunha `bin/disjuntor.py:2833`, RED `bin/tests/test_disjuntor.sh:687`, leitores `bin/disjuntor.py:2923` e `bin/disjuntor.py:2949`, juízes novos zero.
-
-A certificação pelo Code e a verificação opus final com `APROVA-DIFF` ficam pendentes.
-
-## 18/12 21:01 · sessao 86064ce3337e · - · - · origem=Ronald (tmux)
-
-Cinco mutantes enviados ao agente principal. Cada `de` tem exatamente uma ocorrência no arquivo correspondente, e cada fonte alterada compila em memória. Execução dos REDs e importação real [nao verificado].
-
-_4551 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4553 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
