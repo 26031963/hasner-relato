@@ -1,7 +1,273 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:44** · publicado em **19/12/2026 16:44** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:49** · publicado em **19/12/2026 16:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:49 · sessao 27531d77b8eb · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO e matar M1–M3 | onde: app/colaboradores/views.py:2918
+
+## Decisões
+
+- **D1.** O lote usa a mesma ação e o mesmo `tem_acao` do painel, antes da consulta de colaboradores. `app/colaboradores/views.py:2726`, `2918`, `2943`.
+- **D2.** Teste pela rota real com `Client`, cobrindo staff sem ação (403, sem nome) e usuário autorizado (200, com nome). `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:74`.
+- **D3.** A lista testa a recusa do staff, `assert_not_called()` e a chamada efetiva de `coletar()` no caso autorizado, com `wraps`. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:47`.
+- **D4.** Nenhum ajuste necessário nos testes existentes. Ambos usam superusuário. `app/colaboradores/tests/test_selo_lotes_x_paginador.py:38`, `app/core/tests/test_selo_placar_situacional.py:159`.
+
+`python3 -m py_compile` passou nos dois arquivos alterados. `git diff --check` passou. [nao verificado]
+
+Suite e execução dos REDs pendentes do Code. [nao verificado] [nao verificado]
+
+## Mutantes
+
+Os três patches passaram em `git apply --check --recount --unidiff-zero`.
+
+### M1 — Restaurar a guarda por staff
+
+Deve falhar `test_lote_exige_acao_do_painel_situacional`, nos dois subtestes. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:81`, `87`. [nao verificado]
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -2918 +2918 @@
+-    if not tem_acao(request.user, 'ver_painel_situacional'):
++    if not (request.user.is_superuser or request.user.is_staff):
+```
+
+### M2 — Remover a guarda da lista
+
+Deve falhar `test_lista_exige_acao_do_painel_situacional` na exigência de 403 dos usuários sem ação. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:57`. [nao verificado]
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -3170,2 +3169,0 @@
+-    if not tem_acao(request.user, 'ver_painel_situacional'):
+-        return HttpResponse(status=403)
+```
+
+### M3 — Executar `coletar()` antes da autorização
+
+Deve falhar `test_lista_exige_acao_do_painel_situacional` em `coleta.assert_not_called()`. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:59`. [nao verificado]
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -3170,4 +3170,4 @@
++    from chamados.relatorios_disputa import coletar, ORDEM_HUMANA, TECNICAS
++    buckets = coletar()
+     if not tem_acao(request.user, 'ver_painel_situacional'):
+         return HttpResponse(status=403)
+-    from chamados.relatorios_disputa import coletar, ORDEM_HUMANA, TECNICAS
+-    buckets = coletar()
+```
+
+## Diff entregue
+
+```diff
+diff --git a/app/colaboradores/tests/test_pendencias_disputa_exige_acao.py b/app/colaboradores/tests/test_pendencias_disputa_exige_acao.py
+index 389f77cee..02722678b 100644
+--- a/app/colaboradores/tests/test_pendencias_disputa_exige_acao.py
++++ b/app/colaboradores/tests/test_pendencias_disputa_exige_acao.py
+@@ -1,21 +1,36 @@
++from datetime import date, time
++from unittest.mock import patch
++
+ from django.contrib.auth.models import Permission, User
+ from django.test import Client, TestCase
+ from django.urls import reverse
+ from freezegun import freeze_time
+ 
+ from chamados.models import DisputaSupervisao
++from chamados.relatorios_disputa import coletar
+ from colaboradores.models import Colaborador, Empresa, Posto, Praca
++from escala.models import EscalaColaborador, TipoEscala
+ 
+ 
+ @freeze_time('2026-12-19 15:00:00')
+ class PendenciasDisputaExigeAcaoTest(TestCase):
+     @classmethod
+     def setUpTestData(cls):
+-        empresa = Empresa.objects.create(razao_social='Pendencias', cnpj='11222333000181')
++        empresa = Empresa.objects.create(
++            razao_social='Pendencias', cnpj='11222333000181', ativa=True, em_rollout=True)
+         praca = Praca.objects.create(nome='Pendencias', cidade='Londrina', estado='PR')
+         posto = Posto.objects.create(nome='Pendencias', empresa=empresa, praca=praca, ativo=True)
++        usuario_colab = User.objects.create_user(username='[cpf]')
+         cls.colab = Colaborador.objects.create(
+-            cpf='[cpf]', nome='Colab em Disputa', empresa=empresa, posto=posto)
++            cpf='[cpf]', nome='Colab em Disputa', empresa=empresa, posto=posto,
++            usuario=usuario_colab, onboarding_completo=True, situacao='ativo')
++        tipo = TipoEscala.objects.create(
++            codigo='PEND_12X36', descricao='Pendencias', tipo_ciclo='12x36',
++            hora_inicio=time(7, 0), hora_fim=time(19, 0), minutos_jornada=720)
++        EscalaColaborador.objects.create(
++            colaborador=cls.colab, posto=posto, tipo_escala=tipo,
++            data_inicio=date(2026, 12, 1), data_ancora_colaborador=date(2026, 12, 1),
++            ativa=True)
+         DisputaSupervisao.objects.create(
+             colaborador=cls.colab, motivos=['orfao_14h'], contexto={})
+ 
+@@ -24,6 +39,7 @@ class PendenciasDisputaExigeAcaoTest(TestCase):
+             cpf='[cpf]', nome='Colab Leitor', empresa=empresa, posto=posto,
+             usuario=cls.leitor, perfil='colaborador', onboarding_completo=True)
+ 
++        cls.staff = User.objects.create_user(username='pendencias_staff', is_staff=True)
+         cls.autorizado = User.objects.create_user(username='pendencias_autorizado')
+         cls.autorizado.user_permissions.add(Permission.objects.get(
+             codename='rbac_ver_painel_situacional', content_type__app_label='colaboradores'))
+@@ -31,20 +47,41 @@ class PendenciasDisputaExigeAcaoTest(TestCase):
+     def test_lista_exige_acao_do_painel_situacional(self):
+         url = reverse('colaboradores:pendencias_disputa')
+ 
+-        with self.subTest('colaborador sem acao'):
+-            client = Client()
+-            client.force_login(self.leitor)
+-            resposta = client.get(url)
+-            self.assertNotContains(resposta, self.colab.nome, status_code=403)
+-            self.assertEqual(resposta.content, b'')
++        for descricao, usuario in (('colaborador sem acao', self.leitor),
++                                   ('staff sem acao', self.staff)):
++            with self.subTest(descricao):
++                client = Client()
++                client.force_login(usuario)
++                with patch('chamados.relatorios_disputa.coletar', wraps=coletar) as coleta:
++                    resposta = client.get(url)
++                self.assertNotContains(resposta, self.colab.nome, status_code=403)
++                self.assertEqual(resposta.content, b'')
++                coleta.assert_not_called()
+ 
+         with self.subTest('usuario com acao'):
+             client = Client()
+             client.force_login(self.autorizado)
+-            resposta = client.get(url)
++            with patch('chamados.relatorios_disputa.coletar', wraps=coletar) as coleta:
++                resposta = client.get(url)
+             self.assertContains(resposta, self.colab.nome, status_code=200)
++            coleta.assert_called_once_with()
+ 
+         with self.subTest('anonimo'):
+             self.assertRedirects(
+                 Client().get(url), f"{reverse('core:login')}?next={url}",
+                 fetch_redirect_response=False)
++
++    def test_lote_exige_acao_do_painel_situacional(self):
++        url = reverse('colaboradores:painel_situacional_linhas')
++
++        with self.subTest('staff sem acao'):
++            client = Client()
++            client.force_login(self.staff)
++            resposta = client.get(url)
++            self.assertNotContains(resposta, self.colab.nome, status_code=403)
++
++        with self.subTest('usuario com acao'):
++            client = Client()
++            client.force_login(self.autorizado)
++            resposta = client.get(url)
++            self.assertContains(resposta, self.colab.nome, status_code=200)
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+index d7575aa29..9a7f4a6ba 100644
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -2915,7 +2915,7 @@ def painel_situacional_linhas(request):
+     from colaboradores.queries import colaboradores_em_operacao
+     from colaboradores.services.situacional import ids_do_recorte, montar_situacional
+ 
+-    if not (request.user.is_superuser or request.user.is_staff):
++    if not tem_acao(request.user, 'ver_painel_situacional'):
+         from django.http import HttpResponseForbidden
+         return HttpResponseForbidden('Acesso restrito.')
+ 
+```
+
+
+
+## 19/12 16:48 · sessao 738c2d9ff465 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: mesma classe nao | proximo: unificar a validacao do motivo de abertura e migrar os leitores booleanos | onde: app/ponto/portas/regen_exportada.py:101
+
+## 1. Comparação dos bloqueios
+
+**mesma classe: nao**
+
+Trechos literais dos laudos fornecidos:
+
+- **x_1, bloqueio 3:** “A marca pode confirmar depois dessa leitura e a escrita prosseguir com o resultado anterior.”
+- **x_2, bloqueio 1:** “A porta considera a string verdadeira, esvazia `_exp` e permite reescrever o DNA.”
+
+O primeiro aponta uma corrida entre consulta e escrita. O segundo aponta uma abertura indevida por validação insuficiente do argumento. Ambos alcançam a mesma guarda. `app/ponto/portas/celula.py:248,267,710,726,1344,1354`
+
+| Bloqueio de x_1 | Comparação com x_2 |
+|---|---|
+| 1 — F12.1 | Origem da evidência de cobrança. Classe distinta. `app/chamados/services/cobranca.py:256` |
+| 2 — F12.4 | Ordem das travas e propagação de exceções. Classe distinta. `app/ponto/services/cartorio.py:2438` |
+| 3 — K9 | Serialização da guarda. Mesmo sítio, mecanismo de falha distinto. `app/ponto/portas/celula.py:248,267` |
+| 4 — FURO4 | Compatibilidade das rubricas do TXT. Classe distinta. `app/folha/export.py:215,280` |
+| 5 — F12.5 | Dublês e evidência dos REDs. Classe distinta. `app/ponto/tests/test_cartorio_adiamento.py:28,56` |
+| 6 — F12.6 | Prova de pouso e medição. Classe distinta. `app/docs/MAPA.md:215`, `app/docs/CORTES.md:636` |
+| 7 — Migrações | Reversibilidade do esquema e alcance do backfill. Classe distinta conforme o laudo. [nao verificado] |
+
+A cópia ainda contém as asserções AST antigas descritas por x_2. A correspondência integral entre esta árvore e as candidatas dos dois laudos permanece [nao verificado]. `app/ponto/tests/test_contract_competencia_lavrada.py:93,123,128-132`
+
+## 2. Censo dos produtores
+
+**Há produtores reais no código de produção.** As três guardas aceitam a veracidade da string, incluindo uma string composta somente de espaços. `app/ponto/portas/celula.py:248,710,1344`
+
+| Chamador | Destino | Espaços chegam à guarda? |
+|---|---|---|
+| `app/colaboradores/management/commands/corrigir_escala_retroativa.py:231-234` | `regenerar_celulas_vinculo` | **Sim.** Argumento CLI repassado cru. |
+| `app/colaboradores/management/commands/corrigir_escala_retroativa.py:243-245` | Regeneração futura | **Sim.** Via `app/ponto/services/cadastro_futuro.py:65-66`. |
+| `app/ponto/services/cadastro_futuro.py:65-66` | `regenerar_celulas_vinculo` | **Sim.** Repassa `**opcoes`. |
+| `app/ponto/portas/regen_exportada.py:279-280` | `regenerar_celulas_vinculo` | Não. Validação prévia em `:101-104,214`. |
+| `app/escala/folgas.py:399-401` | `editar_dia` | Não. O mesmo texto é passado como `motivo`, que a porta valida em `app/ponto/portas/celula.py:703-704`. |
+| `app/escala/folgas.py:395,408-409,414-415,418` | Regeneração por vínculo e futura | Aceita espaços se recebidos pelo serviço. As entradas da tela fornecem motivos fixos em `app/escala/views_plano_folgas.py:166,238`. |
+| `app/ponto/portas/celula.py:842-843` | `_trocar_plantao` | Sim, por repasse direto do argumento. |
+| `app/ponto/portas/celula.py:901-907` | `editar_dia` | Sim, com motivo ordinário válido. A permuta concreta usa o default vazio em `:1234-1237`. |
+| `app/ponto/portas/celula.py:1297-1300` | `regenerar_celulas_vinculo` pela porta de dia | Sim, por repasse direto. |
+| `app/ponto/management/commands/diff_col900.py:72-76` | `regenerar_celulas_dia` | Sim, durante ensaio com rollback em `app/ponto/services/diff_frota.py:72-90`. |
+| `app/ponto/management/commands/aplicar_col900.py:236-241` | `regenerar_celulas_dia` | Não. O motivo é normalizado em `:148` e exige 20 caracteres em `:207-209`. |
+| `app/ponto/management/commands/aplicar_col900.py:188-189` | `reverter_regeneracao_dia` | **Sim.** `--apesar-da-lavra` segue cru. A validação em `:148-156` incide sobre o argumento separado `--motivo`. |
+
+Há ainda o produtor indireto `escala.services.propositor.aplicar`, que repassa `apesar_da_lavra` ao comando de correção retroativa sem normalizar. Os chamadores identificados usam o default vazio. `app/escala/services/propositor.py:730,765-770`, `app/escala/management/commands/propostas_de_escala.py:68`, `app/chamados/services/proposta_no_fio.py:151`, `app/core/views_ia.py:672`
+
+**Dois comandos permitem alcançar uma abertura persistente com espaços**, pela correção retroativa e pela reversão COL900, satisfeitas as demais condições dos respectivos atos. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:158-162,231-234`, `app/ponto/management/commands/aplicar_col900.py:185-189`
+
+Ocorrência efetiva em produção [nao verificado].
+
+## 3. Origem única da regra
+
+### Lei viva
+
+- **L-001 e L-007** — cura na origem, escritor único e motivo obrigatório na trilha da ação crítica. `app/docs/LEIS.md:59,65`
+- **L-052, L-092 e L-113** — proteção da lavra e preservação da trilha nas correções, considerando as alterações posteriores da regra de exportação. `app/docs/LEIS.md:95,127,160`
+- **CORTES** — declara K9 como autoridade da competência fechada para a célula e determina que a correção de folga alcance o dia pela mesma porta. `app/docs/CORTES.md:87,716`
+- **CLAUDE.md, LEI-AKITA 1, 4 e 7** — a cura deve morar na fonte, reaproveitar a lei existente e exigir motivo na ação crítica. `CLAUDE.md:11-13,18-20,26-28`
+
+### Validação existente
+
+`app/ponto/portas/regen_exportada.py:101-104` já contém:
+
+```python
+motivo = (motivo or '').strip()
+if len(motivo) < 10:
+    raise RegenRecusada(...)
+return motivo
+```
+
+A origem executável proposta é compartilhar essa validação textual entre as portas e seus leitores. O mínimo de dez caracteres já é exigido pela porta específica de exportada. Sua obrigatoriedade universal está [nao verificado]. `app/ponto/portas/regen_exportada.py:93-104`
+
+### Leitores booleanos anteriores à porta
+
+- `app/colaboradores/management/commands/corrigir_escala_retroativa.py:81` — elimina as competências barradas na projeção.
+- `app/colaboradores/management/commands/corrigir_escala_retroativa.py:84-86` — anuncia abertura da guarda.
+- `app/ponto/management/commands/aplicar_col900.py:169-172` — decide preparar a trilha de reversão.
+
+Esses leitores precisam consumir a mesma validação usada pelas guardas de regeneração, edição e reversão. `app/ponto/portas/celula.py:248,710,1344`
+
+Execução de testes, banco e ocorrência em produção [nao verificado]. [nao verificado]
 
 ## 19/12 16:44 · sessao d6b4739d1b3b · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
 
@@ -1518,674 +1784,4 @@ As 14 versões, os arquivos do `onde:` dos laudos, o efetivo não disparo do la�
 - **Selos e refs:** correto acrescentar o identificador depois da linha 60 e regravar a referência de linhas no mesmo commit. (`bin/tests/claude_md_regras.ref:60-61`, `bin/tests/test_claude_md_regras_preservadas.sh:116-138`)
 - **Hooks:** a porta B3 permanece independente. (`bin/disjuntor.py:4363-4366`) Outra implementação mecânica do gatilho do laço [nao verificado].
 
-## 19/12 16:08 · sessao 051e3a292314 · ENTRADA-DE-OBRA-1112-1620 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: explicitar a vigencia da pergunta (4) em x_2(b) e reconferir | onde: CLAUDE.md:233
-
-## DIVERGENCIA
-
-**1. A primeira divergência de x_3 foi resolvida apenas parcialmente.** A vigência foi acrescentada dentro do item (c) da LEI-PELO-CODEX. A ENTRADA-DE-OBRA continua limitada à abertura de obra nova. O item (3) do aval estende as duas emendas às obras vivas. Lei aplicável: LEI-AKITA 9, escopo literal do aval. (`x_1_aval.txt:4`, `x_2_texto_proposto.md:2`, `CLAUDE.md:31`, `CLAUDE.md:233-238`)
-
-Acrescentar ao final de x_2(b):
-
-> A pergunta (4) vale ja tambem para toda obra viva, na proxima colheita de verificador dela.
-
-## NOTAS
-
-### Divergências da volta anterior
-
-- **Item 1:** parcialmente resolvido, conforme a divergência acima. (`x_2_texto_proposto.md:2`)
-- **Item 2:** resolvido. A nova frase contempla o destino em fatia e o encerramento da entrada independente, preservando o registro exigido pelo PRINCÍPIO. (`x_2_texto_proposto.md:4-6`, `CLAUDE.md:168-170`)
-
-### Referências e horários
-
-| Referência | Conferência |
-|---|---|
-| ENTRADA-DE-OBRA-1112-1620 | Confere. `CLAUDE.md:233-238`, `app/docs/BACKLOG.md:2964` |
-| LACO-PARA-SOZINHO-1112-0750 | Confere. `CLAUDE.md:204-218`, `app/docs/BACKLOG.md:2956` |
-| LACO-SUITE-1112-0820 | Confere. `CLAUDE.md:214`, `app/docs/BACKLOG.md:2958` |
-| MOTOR-VIRA-FATIA-V4-1912-1150 | Confere. 19/12 às 11:50, mesmas duas classes barradas e entrada única pertencente à DIA. `app/docs/CORTES.md:834-835` |
-| Encerramento da MOTOR | Registrado às 11:54. `app/docs/BACKLOG.md:2553` |
-
-As 14 versões, os arquivos do `onde:` dos dois verificadores, o efetivo não disparo do laço e o ganho esperado permanecem [nao verificado]. O hash Git também permanece [nao verificado].
-
-### Compatibilidade do aval com as leis
-
-| Lei | Resultado |
-|---|---|
-| PRINCÍPIO 7b | Compatível, preservados os destinos de CADASTRO, BATIDA e ESTRUTURA elegível. `CLAUDE.md:157-174` |
-| PARADA 2 e LEI-AKITA 9 | Compatível. Permanecem os atos sujeitos a `!` e o escopo literal. `CLAUDE.md:189-192`, `CLAUDE.md:31-32` |
-| PARADA 3 e L-117 | Compatível. Corte literal e decisão pela lei viva. `CLAUDE.md:193-203`, `app/docs/LEIS.md:140` |
-| PARADA 4 e B3 | Compatível. Permanecem as condições próprias de liberação do merge. `.claude/skills/paradas-e-avais/SKILL.md:20-38`, `bin/disjuntor.py:2473-2505` |
-| PARADA 5 | Compatível com o encaixe técnico em obra dona. `.claude/skills/paradas-e-avais/SKILL.md:40-46` |
-| MENOS-E-MAIS | Compatível com a reutilização da colheita existente. `CLAUDE.md:175-180`, `CLAUDE.md:216-218` |
-| PETREA | Rito correto para a nova fatia. `CLAUDE.md:297-305` |
-
-### Encaixe e textos relacionados
-
-- **Item (a):** âncora correta. Preserva os gatilhos anteriores, a comparação por classe e a continuidade da frase seguinte. (`CLAUDE.md:212-221`, `x_2_texto_proposto.md:2`)
-- **Item (b):** inserção correta depois de “nunca mecanismo.”, ressalvada a divergência de vigência. (`CLAUDE.md:237-238`)
-- **Refs e selo:** correto acrescentar o identificador depois da linha 60 e regravar as referências de linhas no mesmo commit. (`bin/tests/claude_md_regras.ref:60-61`, `bin/tests/test_claude_md_regras_preservadas.sh:116-138`)
-- **Skills:** a triagem já registra classe e remete ao LACO. A colheita já prevê leitura integral dos laudos com bloqueio. (`.claude/skills/cura-e-selos/SKILL.md:42-50`, `.claude/skills/codex-e-agentes/SKILL.md:61-72`)
-- **Hooks:** a porta B3 permanece independente. Outra implementação mecânica do gatilho do LACO [nao verificado]. (`bin/disjuntor.py:4363-4366`)
-- **REGISTRO-LIMPO:** o corte vigente ainda manda responder às “tres perguntas” da ENTRADA-DE-OBRA. A instrução operacional da peneira precisará observar a quarta. A repetição literal consta também da fonte JSON. (`app/docs/CORTES.md:792`, `app/docs/CORTES.json:2867`)
-
-### Emendas anteriores ainda pendentes no CLAUDE.md
-
-- **LACO-MEDE-IMPACTO:** medir QUANTO AFETA antes de decidir o destino. (`app/docs/CORTES.md:736`)
-- **FOLHA-ESTRATIFICA:** medir por estratificação em toda abertura, LACO e BO. (`app/docs/CORTES.md:743`)
-
-Ambas permanecem aplicáveis pelo rito de decisão pela lei viva. (`CLAUDE.md:215-226`)
-
-
-
-## 19/12 16:02 · sessao e675e243bc9c · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
-
-RESUMO: verde | proximo: rodar na sombra | onde: app/chamados/juizes.py:2090
-
-```python
-import sys
-sys.dont_write_bytecode = True
-
-import datetime as dt
-import json
-import logging
-import signal
-from bisect import bisect_left
-from collections import defaultdict
-from copy import copy
-from types import SimpleNamespace
-from unittest.mock import patch
-
-logging.disable(logging.CRITICAL)
-
-from django.db import connection, transaction
-from django.db.models import OuterRef, Subquery
-from django.utils import timezone
-
-from colaboradores.models import Colaborador
-from chamados.models import PerguntaDisputa, DecisaoPergunta
-from chamados import juizes as j
-from chamados.services import validacao as v
-from chamados.services.carga_pergunta_viva import (
-    carga_da_vida, LinhasLidas,
-)
-from chamados.services.pergunta_no_app import particao_do_app
-from escala.models import EscalaColaborador
-from escala.alimentacao import vinculos_dos_dias
-from ponto.models import Batida
-from ponto.janelas import janela_fechamento
-from ponto import turnos
-
-PD = PerguntaDisputa
-D = DecisaoPergunta
-EC = EscalaColaborador
-COMPETENCIAS = (202611, 202612)
-MARCO_REAL = j._marco_esperado_da_grade
-UM = dt.timedelta(days=1)
-
-ESTADOS = (
-    'ja_validada',
-    'recusada',
-    'aguardando_decisao',
-    'sem_resposta',
-)
-
-MEDIDAS = (
-    'universo',
-    'sem_vinculo_do_dia',
-    'sem_referencia_nos_dois',
-    'referencia_mudou',
-    'referencia_igual',
-    'respostas_mensuradas',
-    'classe_mudou',
-    'implausibilidade_mudou',
-    'virou_implausivel',
-    'deixou_implausivel',
-    'elegibilidade_lote_mudou',
-    'entrou_no_lote',
-    'saiu_do_lote',
-    'recusa_porta_mudou',
-    'resultados_iguais',
-    'validada_virou_implausivel',
-    'validada_virou_implausivel_com_plantio',
-    'validada_virou_implausivel_sem_plantio',
-    'validada_virou_implausivel_com_plantio_vivo',
-    'recusada_deixou_implausivel',
-    'recusada_indicio_implausivel_deixou_implausivel',
-    'recusada_indicio_implausivel_com_plantio',
-    'recusada_indicio_implausivel_sem_plantio',
-    'recusada_indicio_implausivel_com_plantio_vivo',
-    'recusa_indicio_sem_ato',
-    'recusada_sem_resposta_recuperavel',
-    'aberta_sem_resposta',
-    'aberta_sem_resposta_referencia_mudou',
-    'empate_vinculo_hoje',
-)
-
-
-def prazo(*args):
-    raise SystemExit(2)
-
-
-def chave(p):
-    return p.disputa.colaborador_id, p.data_evento
-
-
-def tipo_marco(p):
-    # Mesmo direcionamento de delta_da_resposta: juizes.py:2145.
-    return 'E' if p.motivo in (
-        'saida_sem_entrada', 'intervalo_volta', 'ancora_ausente',
-    ) else 'S'
-
-
-def marco_com_vinculo(p, ec, celulas=None):
-    # Executa integralmente o leitor de juizes.py:2090.
-    # Substitui somente a alimentação da consulta do vínculo.
-    escolhido = ec
-
-    if ec is not None and celulas is not None:
-        escolhido = SimpleNamespace(
-            tipo_escala=SimpleNamespace(
-                marcos_do_dia=lambda d: ec.marcos_do_dia(
-                    d, celulas=celulas,
-                ),
-            ),
-        )
-
-    consulta = SimpleNamespace(
-        order_by=lambda *args: SimpleNamespace(
-            first=lambda: escolhido,
-        ),
-    )
-
-    with patch.object(
-        EC.objects, 'filter', new=lambda **kwargs: consulta,
-    ):
-        return MARCO_REAL(p, tipo_marco(p))
-
-
-def foto_da_resposta(p):
-    # models.py:5150 e models.py:5125.
-    leitura = D.composta(p)
-    respondida = j.pergunta_respondida(leitura)
-    atos, reducao = D._reais_reduzidos(p)
-
-    if leitura.validada_em is not None:
-        return 'ja_validada', p if respondida else None, '', False
-
-    fonte_v = reducao['fonte_validada']
-    fonte_r = reducao['fonte_respondida']
-
-    if respondida:
-        if (
-            fonte_v is not None
-            and fonte_v.ato == D.DEVOLUCAO
-            and fonte_v.ato_em >= leitura.respondida_em
-            and fonte_v.ato_texto == p.resposta_colab
-        ):
-            return 'recusada', p, fonte_v.ato_motivo, False
-
-        if p.recusa_motivo and not p.pendencia_admin:
-            return 'recusada', p, p.recusa_motivo, True
-
-        return 'aguardando_decisao', p, '', False
-
-    # A recusa humana retira a resposta da projeção.
-    # disputa_emissao.py:1867.
-    if fonte_r is not None and fonte_r.ato == D.RECUSA:
-        recusa = fonte_r
-        anterior = copy(p)
-        anterior.resposta_colab = recusa.ato_texto
-        anterior.respondida_em = recusa.respondida_original_em
-        anterior.validada_em = recusa.validada_original_em
-        anterior.validada_por_id = recusa.validada_original_por_id
-
-        anteriores = [
-            a for a in atos
-            if (a.ato_em, a.pk) < (recusa.ato_em, recusa.pk)
-        ]
-        anterior._prefetched_objects_cache = {
-            'decisoes': LinhasLidas(anteriores),
-        }
-
-        if j.pergunta_respondida(D.composta(anterior)):
-            return 'recusada', anterior, recusa.ato_motivo, False
-
-        return 'recusada', None, recusa.ato_motivo, False
-
-    if p.recusa_motivo and not p.pendencia_admin:
-        return 'recusada', None, p.recusa_motivo, True
-
-    return 'sem_resposta', None, '', False
-
-
-def indicio_implausivel(motivo):
-    return 'implausivel' in v._sem_acento(motivo or '').lower()
-
-
-def carregar_conflitos(fotos, slots):
-    # Universo real de batidas apuráveis: ponto/turnos.py:2992.
-    # Carrega por mês do slot, inclusive data_hora fora da competência.
-    grupos = defaultdict(list)
-    perto = dt.timedelta(minutes=v.CONFLITO_LOTE_MIN)
-
-    for p in fotos:
-        slot = slots[p.pk]
-        if slot.motivo == 'SLOT':
-            grupos[(slot.ts.year, slot.ts.month)].append(
-                (p.disputa.colaborador_id,
-                 slot.ts - perto, slot.ts + perto)
-            )
-
-    conflitos = {}
-
-    for janelas in grupos.values():
-        ids = {cid for cid, _, _ in janelas}
-        ini = min(a for _, a, _ in janelas)
-        fim = max(b for _, _, b in janelas)
-
-        por_colab = defaultdict(list)
-        linhas = turnos.batidas_apuraveis(None, ini, fim).filter(
-            colaborador_id__in=ids,
-        ).values_list('colaborador_id', 'timestamp')
-
-        for cid, ts in linhas:
-            por_colab[cid].append(ts)
-
-        for cid, a, b in janelas:
-            instantes = por_colab[cid]
-            pos = bisect_left(instantes, a)
-            conflitos[(cid, a, b)] = (
-                pos < len(instantes) and instantes[pos] <= b
-            )
-
-    return conflitos
-
-
-def julgar(p, referencia):
-    # Juízes reais: juizes.py:2244,2265;
-    # validacao.py:1308 e guarda de validacao.py:794.
-    with patch.object(
-        j, '_marco_esperado_da_grade',
-        new=lambda perg, tipo: referencia,
-    ):
-        c = j.classificar_resposta_validacao(p)
-        imp = bool(j.motivo_implausivel_validacao(p))
-        lote = v.classe_do_lote(p)[0] == v.LOTE_A
-
-        return SimpleNamespace(
-            classe=c['classe'] if c else None,
-            implausivel=imp,
-            lote=lote,
-            recusa_porta=imp,
-        )
-
-
-def contagem(pares):
-    colaboradores = sorted({cid for cid, _ in pares})
-    perguntas = sorted({pk for _, pk in pares})
-
-    return {
-        'colaboradores': len(colaboradores),
-        'perguntas': len(perguntas),
-        'colaborador_pks': colaboradores,
-        'pergunta_pks': perguntas,
-    }
-
-
-def emitir(resultados):
-    for comp in COMPETENCIAS:
-        for medida in MEDIDAS:
-            linha = {
-                'competencia': comp,
-                'medida': medida,
-                'total': contagem(
-                    resultados[comp, medida, 'total'],
-                ),
-            }
-
-            for estado in ESTADOS:
-                linha[estado] = contagem(
-                    resultados[comp, medida, estado],
-                )
-
-            print(json.dumps(linha, separators=(',', ':')))
-
-    print('FIM')
-
-
-def medir(agora):
-    ontem = timezone.localdate(agora) - UM
-    resultados = defaultdict(set)
-
-    def marca(comp, medida, estado, p):
-        par = (p.disputa.colaborador_id, p.pk)
-        resultados[comp, medida, 'total'].add(par)
-        resultados[comp, medida, estado].add(par)
-
-    # Reproduz a seleção atual, inclusive a ordenação original.
-    # juizes.py:2099-2101.
-    atual = (
-        EC.objects.filter(
-            colaborador_id=OuterRef('pk'), ativa=True,
-        )
-        .order_by('-data_inicio')
-        .values('pk')[:1]
-    )
-
-    colabs = {
-        c.pk: c for c in Colaborador.objects.select_related(
-            'empresa',
-        ).annotate(sonda_vinculo_hoje=Subquery(atual))
-    }
-
-    janelas = defaultdict(list)
-
-    for cid, c in colabs.items():
-        for comp in COMPETENCIAS:
-            ano, mes = divmod(comp, 100)
-            ini, fim = janela_fechamento(mes, ano, c.empresa)
-            fim = min(fim, ontem)
-
-            if ini <= fim:
-                janelas[cid].append((comp, ini, fim))
-
-    limites = [
-        (ini, fim)
-        for js in janelas.values()
-        for _, ini, fim in js
-    ]
-
-    if not limites:
-        return resultados
-
-    ini_global = min(ini for ini, _ in limites)
-    fim_global = max(fim for _, fim in limites)
-
-    perguntas = []
-    competencia = {}
-
-    qs = PD.objects.filter(
-        tipo_resposta__in=('hora', 'data_hora'),
-        data_evento__range=(ini_global, fim_global),
-    ).select_related(
-        'disputa__colaborador',
-        'disputa__chamado',
-        'chamado_destino',
-        'celula',
-    ).prefetch_related('decisoes')
-
-    for p in qs.iterator(chunk_size=1000):
-        cid, dia = chave(p)
-        comp = next(
-            (n for n, a, b in janelas[cid] if a <= dia <= b),
-            None,
-        )
-
-        if comp is None:
-            continue
-
-        if j._marco_faltante(
-            p.chamado_destino, p.motivo, tipo_marco(p),
-        ):
-            continue
-
-        p.disputa.colaborador = colabs[cid]
-        perguntas.append(p)
-        competencia[p.pk] = comp
-
-    if not perguntas:
-        return resultados
-
-    pares = {chave(p) for p in perguntas}
-    ids = {cid for cid, _ in pares}
-
-    # Juíza do vínculo do dia, com sua alimentação oficial.
-    # escala/alimentacao.py:346-370.
-    donos = vinculos_dos_dias(pares)
-
-    antigas = defaultdict(list)
-    for ec in EC.objects.filter(
-        colaborador_id__in=ids, ativa=True,
-    ).select_related('tipo_escala').order_by('-data_inicio'):
-        antigas[ec.colaborador_id].append(ec)
-
-    por_pk = {
-        ec.pk: ec for es in antigas.values() for ec in es
-    }
-
-    # Seleção das perguntas realmente pendentes no aplicativo.
-    # pergunta_no_app.py:49-79,106-119.
-    pendentes_pre = particao_do_app(perguntas)['pendentes']
-    vivas_sql = set(PD.objects.filter(
-        PD.q_vivas(),
-        pk__in=[p.pk for p in pendentes_pre],
-    ).values_list('pk', flat=True))
-
-    candidatas = [
-        p for p in pendentes_pre if p.pk in vivas_sql
-    ]
-
-    pares_tranca = [
-        (p.disputa.colaborador, j._dia_de_turno_da_pergunta(p))
-        for p in candidatas
-    ]
-
-    trancados = {
-        (c.pk, dia)
-        for (c, dia), t in zip(
-            pares_tranca, j.dias_trancados(pares_tranca),
-        )
-        if t
-    }
-
-    tarefa = SimpleNamespace(
-        _cadastro={cid: colabs[cid] for cid in ids},
-        ini=ini_global,
-        fim=fim_global,
-        agora=agora,
-        _trancado=trancados,
-    )
-
-    carga = carga_da_vida(tarefa, candidatas)
-
-    abertas = {
-        p.pk for p in candidatas
-        if j.pergunta_viva(
-            p, hoje=timezone.localdate(agora),
-            carga=carga, agora=agora,
-        )
-    }
-
-    # Mesma derivação do slot usada pelo lote, com as fontes
-    # carregadas. O slot não depende do marco de juizes.py:2090.
-    carga_slot = SimpleNamespace(
-        agora=None,
-        slots={},
-        grade=carga.grade,
-        vinculo=carga.vinculo,
-        celulas=carga.celulas,
-    )
-
-    fotos = {}
-    respostas = []
-
-    for p in perguntas:
-        info = foto_da_resposta(p)
-        fotos[p.pk] = info
-
-        if info[1] is not None:
-            respostas.append(info[1])
-
-    slots = {
-        p.pk: j._slot_esperado(p, carga=carga_slot)
-        for p in respostas
-    }
-
-    conflitos = carregar_conflitos(respostas, slots)
-
-    def batidas_perto(colab, ini, fim):
-        return SimpleNamespace(
-            exists=lambda: conflitos[(colab.pk, ini, fim)],
-        )
-
-    # Testemunha explícita de plantio: ponto/models.py:45.
-    plantadas = set()
-    plantadas_vivas = set()
-
-    for pk, retratada in Batida.objects.filter(
-        pergunta_origem_id__in=competencia,
-    ).values_list('pergunta_origem_id', 'retratada_em'):
-        plantadas.add(pk)
-        if retratada is None:
-            plantadas_vivas.add(pk)
-
-    def marca_plantio(comp, prefixo, estado, p):
-        sufixo = (
-            '_com_plantio'
-            if p.pk in plantadas else '_sem_plantio'
-        )
-        marca(comp, prefixo + sufixo, estado, p)
-
-        if p.pk in plantadas_vivas:
-            marca(comp, prefixo + '_com_plantio_vivo', estado, p)
-
-    with patch.object(
-        j, '_slot_esperado', new=lambda p: slots[p.pk],
-    ), patch.object(
-        turnos, 'batidas_apuraveis', new=batidas_perto,
-    ):
-        for p in perguntas:
-            comp = competencia[p.pk]
-            cid, dia = chave(p)
-            estado, foto, motivo, indicio_sem_ato = fotos[p.pk]
-
-            velho_ec = por_pk.get(colabs[cid].sonda_vinculo_hoje)
-            novo_ec = donos[cid, dia]
-
-            velho = marco_com_vinculo(p, velho_ec)
-            novo = marco_com_vinculo(
-                p, novo_ec, celulas=carga.celulas,
-            )
-
-            def m(medida):
-                marca(comp, medida, estado, p)
-
-            m('universo')
-
-            es = antigas[cid]
-            if len(es) > 1 and es[0].data_inicio == es[1].data_inicio:
-                m('empate_vinculo_hoje')
-
-            if novo_ec is None:
-                m('sem_vinculo_do_dia')
-
-            if velho is None and novo is None:
-                m('sem_referencia_nos_dois')
-
-            m('referencia_mudou' if velho != novo else 'referencia_igual')
-
-            if p.pk in abertas:
-                m('aberta_sem_resposta')
-                if velho != novo:
-                    m('aberta_sem_resposta_referencia_mudou')
-
-            if indicio_sem_ato:
-                m('recusa_indicio_sem_ato')
-
-            if foto is None:
-                if estado == 'recusada':
-                    m('recusada_sem_resposta_recuperavel')
-                continue
-
-            m('respostas_mensuradas')
-
-            a = julgar(foto, velho)
-            b = julgar(foto, novo)
-
-            if a.classe != b.classe:
-                m('classe_mudou')
-
-            if a.implausivel != b.implausivel:
-                m('implausibilidade_mudou')
-
-                if b.implausivel:
-                    m('virou_implausivel')
-                else:
-                    m('deixou_implausivel')
-
-            if a.lote != b.lote:
-                m('elegibilidade_lote_mudou')
-                m('entrou_no_lote' if b.lote else 'saiu_do_lote')
-
-            if a.recusa_porta != b.recusa_porta:
-                m('recusa_porta_mudou')
-
-            if vars(a) == vars(b):
-                m('resultados_iguais')
-
-            if (
-                estado == 'ja_validada'
-                and not a.implausivel and b.implausivel
-            ):
-                m('validada_virou_implausivel')
-                marca_plantio(
-                    comp, 'validada_virou_implausivel', estado, p,
-                )
-
-            if (
-                estado == 'recusada'
-                and a.implausivel and not b.implausivel
-            ):
-                m('recusada_deixou_implausivel')
-
-                if indicio_implausivel(motivo):
-                    m('recusada_indicio_implausivel_deixou_implausivel')
-                    marca_plantio(
-                        comp, 'recusada_indicio_implausivel', estado, p,
-                    )
-
-    return resultados
-
-
-signal.signal(signal.SIGALRM, prazo)
-signal.alarm(570)
-
-try:
-    with transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute(
-                "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-            )
-            cursor.execute("SET LOCAL statement_timeout = '120s'")
-            cursor.execute("SELECT CURRENT_TIMESTAMP")
-            agora = cursor.fetchone()[0]
-
-        with patch.object(timezone, 'now', new=lambda: agora):
-            resultados = medir(agora)
-
-    emitir(resultados)
-
-except Exception:
-    print('FALHA', 1)
-    raise SystemExit(1)
-
-finally:
-    signal.alarm(0)
-```
-
-**Suposições**
-
-- Competências pelo corte de cada empresa, até ontem pelo relógio do banco, conforme o recorte de x_2. `app/ponto/janelas.py:66`
-- A regra de classificação permanece integralmente na função original. `app/chamados/juizes.py:2244`
-- Elegibilidade significa pertencer à classe A do lote, inclusive conflito com batida próxima. `app/chamados/services/validacao.py:1308`
-- Recusa na porta mede a guarda sem confirmação, condicionada à chegada nela. Resultado integral da materialização e guarda da irmã [nao verificado]. `app/chamados/services/validacao.py:794`, `app/chamados/services/materializacao.py:219`
-- Recusas humanas recuperam a resposta do ato anterior. Motivo textual e recusa sem ato são indícios. A guarda imediata não persiste sua negativa. `app/chamados/services/disputa_emissao.py:1867`, `app/chamados/services/validacao.py:794`
-- Aguardando decisão significa resposta vigente sem validação ou recusa identificada. `app/chamados/models.py:5150`
-- Plantio comprovado pela FK, inclusive retratado, com contador adicional de plantio vivo. `app/ponto/models.py:45`
-- Perguntas pendentes medem divergência da referência esperada. A API entrega texto persistido; alteração efetivamente exibida ao colaborador [nao verificado]. `app/api/views.py:2488`
-- Empates na ordenação do vínculo ativo são identificados separadamente. Desempate exato [nao verificado]. `app/chamados/juizes.py:2099`
-- Execução, desempenho na sombra e contagens resultantes [nao verificado].
-
-_5098 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5100 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
