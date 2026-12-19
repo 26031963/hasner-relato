@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:32** · publicado em **19/12/2026 17:32** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:32** · publicado em **19/12/2026 17:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:32 · sessao 1e9e243cf29b · - · - · origem=Ronald (tmux)
+
+**Consumidores, telas e custo — achado.**
+
+- A função hoje devolve `aplicada` sem detalhe, mas o modal não possui ramo que renderize esse estado. Mostra **Validada** pelo ato, ou pendência administrativa e motivo de recusa. Um estado novo ficaria invisível. `app/chamados/services/materializacao.py:974`, `app/templates/chamados/partials/modal_fio.html:224-284`.
+- A mesma tela já diz que a batida falta, quando uma proposta de declaração por texto encontra o marco faltante e sua porta recusa pelo carimbo. A verdade aparece também no PWA mediante a projeção O318. Esses caminhos têm alcance próprio. `app/templates/chamados/partials/modal_fio.html:131-149`, `app/templates/chamados/partials/_card_atendimento.html:219-227,300-302`, `app/chamados/services/declaracao_texto.py:280-287,456-508,626-632`.
+- O desenlace tem uma mentira adicional possível, **Tudo validado e gravado**. O explicador só marca `gravou=False` para estados de recusa conhecidos ou quando reprova a materialização. O desenlace interpreta todo `gravou=False` cujo estado difere de `validada_sem_gravar` como recusa da porta. A gaveta do modal omite itens cujo estado é `resolvida`. `app/chamados/services/explicador.py:121-146`, `app/chamados/services/desenlace.py:63-83`, `app/templates/chamados/partials/modal_fio.html:118-121,477-489`.
+
+**Censo de consumidores**
+
+| Local | Consumo / efeito de estado novo |
+|---|---|
+| `app/chamados/models.py:5590` | Reexportação. |
+| `app/chamados/services/fio.py:362-387` | Repassa dicionário. Guarda de Validar usa lista de estados impeditivos. Estado desconhecido não impede por si. |
+| `app/chamados/services/fio.py:405-444` | Testemunha por pergunta selecionada, para saber se há formulário no fio. |
+| `app/chamados/services/tarefa_do_dia.py:1035-1057` | Consumidor indireto da disponibilidade do formulário. Determina destino `com_botao` ou `acao_indisponivel`. |
+| `app/chamados/services/fio.py:599` | Calcula por pergunta listada, inclusive no caminho quente do colaborador. |
+| `app/chamados/templatetags/chamados_tags.py:150-166,292-301` | Filtros encaminham para testemunha/guarda. |
+| `app/templates/chamados/partials/_pergunta_card.html:26-54` | Mostra Validada e evidência física. Consulta aplicação apenas para não validada com ação permitida. Estado novo não ganha texto automaticamente. |
+| `app/templates/chamados/detalhe_local.html:290`, `app/chamados/views.py:439` | Página e resposta HTMX usam o cartão anterior. |
+| `app/colaboradores/services/calendario.py:106-135,165` | Resolver F1a permite validar apenas `aplicavel`/`ja_satisfeita`. Estado novo gera motivo pelo detalhe, sem oferecer validação. |
+| `app/templates/colaboradores/partials/_calendario_grade.html:158`, `app/templates/ponto/partials/_veredito_dia.html:9-13` | Exibem motivo produzido pelo Resolver. |
+| `app/chamados/services/explicador.py:121-141` | Reconhece somente `ESTADOS_DE_RECUSA` dentro do ramo materializada de fato. Novo estado não muda diagnóstico automaticamente. |
+| `app/chamados/services/materializacao.py:313-384` | Contador U163 pula carimbadas, salvo tratamento paridade/K6. Novo estado em não carimbada cairia em `outras`. |
+| `app/chamados/management/commands/bug_par_103.py:81-92` | Lê contador U163. |
+| `app/chamados/services/materializacao.py:830-838`, `app/chamados/services/validacao.py:790` | Espera declarado × gravado lê somente estado exato de espera. |
+| `app/chamados/services/materializacao.py:841-853` | Escrita consulta derivador sem confiar no carimbo. Preservar esse caminho. |
+
+A API `chamados_v2` não serializa estado de aplicação. A API de perguntas serializa `p.estado`, que é outro contrato, e a exigência de tarefa. O PWA mostra resposta enviada por campo independente. `app/api/views.py:1004-1011,1118-1144,2442-2498`, `app/templates/chamados/partials/_card_atendimento.html:97-108,396-397`. Código dos aplicativos nativos [nao verificado].
+
+**Custo**
+
+A montagem chama por pergunta. A carga seleciona disputa, colaborador, célula, destino e decisões em lote. O explicador compartilha objetos e carrega batidas numa consulta por disputa, mas consulta o juiz de materialização sem fornecer-lhe essas batidas. `app/chamados/services/fio.py:284-351,559-599`, `app/chamados/services/explicador.py:151-177`.
+
+- `fato_do_marco_no_espelho` aproveita a célula carregada e normalmente não acrescenta consulta. `app/chamados/juizes.py:1004-1067`.
+- `_decisao_materializacao_de_fato` pode acrescentar até três leituras diretas no caminho de slot, além da derivação variável de tipo, grade e vínculo. Consulta vinculadas, janela e trilha. `app/chamados/juizes.py:806-833,884-900`.
+- A carga existente `carga_da_vida(tarefa, perguntas)` lê testemunhas, trilhas, grades, vínculos e turnos em lote. Já serve C6 e calendário. `app/chamados/services/carga_pergunta_viva.py:67-169`, `app/chamados/services/tarefa_do_dia.py:677`, `app/colaboradores/services/calendario.py:210`.
+- `_batidas_na_janela_do_plantio` faz uma consulta bruta e, se encontra marca, outra pela autoridade apurável. `app/chamados/services/materializacao.py:1052-1061`.
+- `_fatos_das_perguntas` carrega efeitos das batidas apuráveis vinculadas numa consulta. Isso identifica origem vinculada e não garante satisfação pela batida de chão. `app/chamados/services/tarefa_do_dia.py:489-495`.
+
+**Testes existentes** [nao verificado]
+
+Mudariam as expectativas de `aplicada` sem batida em `app/chamados/tests/test_estado_aplicacao.py:72-77`, `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:117-123` e `app/chamados/tests/test_bug_par_projetado.py:1192-1219`.
+
+Preservar os positivos de par gravado em `app/chamados/tests/test_bug_par_projetado.py:1153-1173`, satisfação prévia por chão em `:1124-1138`, falha da testemunha em `:1176-1190` e recusa por paridade em `app/chamados/tests/test_badge_via_paridade.py:12-32`.
+
+Demais consumidores de teste encontrados pela busca textual: [nao verificado]
+
+- `app/chamados/tests/test_contract_leitores_vitalidade.py:117`
+- `app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:338-357`
+- `app/chamados/tests/test_e4c_f5_volta1_leem_o_ato.py:145`
+- `app/chamados/tests/test_e4c_f5_volta2_juizes.py:179`
+- `app/chamados/tests/test_bug_par_volta.py:60-575`
+- `app/chamados/tests/test_bug_par_sem_banco.py:26-32`
+- `app/chamados/tests/test_bug_par_c2_sem_banco.py:51`
+- `app/chamados/tests/test_fio_k6_sem_banco.py:21-46`
+- `app/chamados/tests/test_botao_do_dia_c17.py:29`
+- `app/chamados/tests/bug_par_mutantes.py:94-96`
+- `app/folha/tests/test_os6_botao_do_dia_c2.py:100-117,301-315`
+- `app/ponto/tests/test_resolver_f1a.py:270-507`
+- `app/ponto/tests/test_resolver_f1a_grade.py:286`
+
+Impacto individual de todos os cenários restantes [nao verificado]. Fixtures históricas `rota_b_legacy` também contêm a seleção explícita de estados, mas não constituem produção corrente. `app/chamados/tests/fixtures/rota_b_legacy/_pergunta_card.html:43-49`, `modal_fio.html:230-276`.
+
+Nenhum arquivo alterado.
 
 ## 19/12 17:32 · sessao aae5f5a21357 · - · - · origem=Ronald (tmux)
 
@@ -1278,43 +1344,4 @@ A cura restrita a `views.py`, `acoes_disputa.py`, templates e testes da reabertu
 
 Nenhum arquivo foi alterado. Execução de sondas, testes e comprovação em produção [nao verificado]. [nao verificado]
 
-## 19/12 17:12 · sessao 89b064502249 · - · - · origem=Ronald (tmux)
-
-**Conclusão:** a disputa mista continua entrando primeiro na reabertura destrutiva das respostas vigentes, mesmo após DESLIGADO-PORTA-DO-CHAMADO. `app/chamados/views.py:1468–1495`
-
-### Portas conferidas
-
-| Porta | Encaminhamento |
-|---|---|
-| Detalhe e modal/fio | `app/templates/chamados/detalhe_local.html:320–337`; `app/templates/chamados/partials/modal_fio.html:402–415` → `app/chamados/urls.py:21` → `app/chamados/views.py:1415–1519` |
-| HTML do colaborador | `app/templates/chamados/partials/_card_atendimento.html:201–211` → `app/chamados/urls.py:20` → `app/chamados/views.py:1354–1412` → `app/chamados/models.py:2731–2823` |
-| API do colaborador | `app/api/urls.py:94` → `app/api/views.py:2626–2664` → mesma porta do modelo |
-| Recusa explícita | `app/chamados/views.py:537–552`, `app/chamados/services/fio.py:898–911`, `app/ponto/services/veredito_celula.py:295–302` → `app/chamados/services/validacao.py:934–1061` |
-| Lote de ausência rejeitada | `app/ponto/signals.py:300–301` → `app/chamados/services/materializacao.py:1307–1377` |
-| Comando de cura | `app/chamados/management/commands/curar_perguntas_em_limbo.py:19–72` |
-
-Os callsites executáveis de `reabrir_para_correcao` encontrados são `views.py:1477`, `models.py:2811`, `services/validacao.py:1032`, `services/materializacao.py:1365` e `management/commands/curar_perguntas_em_limbo.py:71`, todos sob `app/chamados/`. O reexport empregado pelo gestor está em `models.py:5595`.
-
-### Escrita e decisão
-
-- Escritor completo, incluindo imports internos: `app/chamados/services/disputa_emissao.py:1801–1892`.
-- Recobrança completa: `app/chamados/services/disputa_emissao.py:1987–2035`, import global `:1`.
-- Escritor físico em lote: `app/chamados/models.py:4066–4107`.
-- Trava e releitura da disputa: `app/chamados/services/acoes_disputa.py:105–117`.
-- Ordem real C→D→Ch→P: `app/chamados/models.py:3239–3342`.
-
-O predicado de pendência já compartilhado pelo cartão é `aguarda_o_colaborador`, apoiado em `espera_o_texto_do_colaborador` e na leitura composta, combinado com o juiz de vitalidade. `app/chamados/services/fio.py:226–252`; `app/chamados/juizes.py:1707–1720`
-
-A decisão da supervisão cabe nessa porta comum sob a trava, reusando os dois escritores conforme a intenção. A recobrança atualmente conta todas as perguntas sem resposta pelo pré-filtro SQL, embora o POST exija pelo menos uma viva. `app/chamados/views.py:1480–1495`; `app/chamados/services/disputa_emissao.py:2009–2010`
-
-### Mudanças pós-DESLIGADO
-
-- O juiz exclui `VIA_DESLIGAMENTO`. `app/chamados/juizes.py:1962–1968`
-- O escritor exclui essa via e relê a situação de desligamento sob trava. `app/chamados/services/disputa_emissao.py:1846–1854`
-- O lote preserva essa via. `app/chamados/models.py:4098–4107`
-- A correção pelo próprio colaborador recusa dono desligado sob trava. `app/chamados/models.py:2797–2799`
-- A recusa explícita protege pergunta encerrada no desligamento. `app/chamados/services/validacao.py:980–982`
-
-Os 198 afetados são registrados na triagem do backlog. A contagem efetiva e a execução da sonda permanecem [nao verificado]. `app/docs/BACKLOG.md:3331`
-
-_5129 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5130 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
