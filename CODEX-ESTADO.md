@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 03:12** · publicado em **19/12/2026 03:12** (UTC-3)
+> Ultima resposta processada: **19/12/2026 03:15** · publicado em **19/12/2026 03:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 03:15 · sessao 54ae6f7ef882 · - · - · origem=Ronald (tmux)
+
+**Escolho (i), com cura localizada na materialização do fecho com aviso.** Retirar apenas a segunda passada reproduz a perda de S demonstrada em x_2. A recebe E aberta, B recebe ambas as batidas, materializa o fecho em D e o descarta pelo filtro de pertença. `app/ponto/turnos.py:1441-1478,1527-1551,1984-2004`.
+
+A solução menor é materializar somente quando os dois pedaços originais e o resultado pertencem ao segmento que será devolvido:
+
+```diff
+-                  ultima_batida=None):
++                  ultima_batida=None, segmento=None):
+```
+
+```diff
+-                    and _identidade_batida(orfa.saida) == chave_s):
++                    and _identidade_batida(orfa.saida) == chave_s
++                    and (segmento is None or all(
++                        segmento[0] <= d <= segmento[1]
++                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
+```
+
+`app/ponto/turnos.py:1179,1542`.
+
+Restaurar o pareamento único anterior a x_3 em `app/ponto/turnos.py:1992-2024`, acrescentando apenas `segmento=(seg_ini, seg_fim)` à chamada. A declaração da situação separada permanece no ramo existente das linhas 1550-1551.
+
+A guarda conserva a multiplicidade das PKs na composição: os dois pedaços substituídos seriam ambos devolvidos pelo filtro, e o resultado concatenado também será devolvido. Os fechos anteriores à materialização continuam iguais. `app/ponto/turnos.py:1524-1551,2003-2004`.
+
+A guarda somente sobre o dia materializado seria insuficiente, pois permitiria que A fundisse os pedaços enquanto B retivesse a órfã. O mesmo defeito pode ocorrer com S dentro da carga original. A restituição da separação precisa alcançar ambas as pontas. `app/ponto/turnos.py:1467-1478,1543-1547,2003-2004`.
+
+**REDs pela porta ORM:**
+
+- x_2, 1.530 e 1.560 min, espera E aberta e S órfã, C9 separado, cada PK uma vez. 1.561 min permanece sem aviso.
+- x_1 B1, com templates diferentes, espera E aberta e S órfã, cada PK uma vez.
+- x_1 B2, com S1 e S2, espera E aberta, S2 órfã e ausência do falso fecho de 1.530 min. A perda de S1 permanece saldo herdado.
+- E D 23:00, S D+1 23:59:59, virada após D, espera preservação dos pedaços mesmo com S dentro da carga.
+- E D+1 05:00, S D+2 03:00, virada após D, espera E aberta em D e S órfã em D+1. A materialização sem guarda pode duplicar E, pois o dia do fecho retorna ao dia civil da entrada.
+- Controle de 750 minutos em segmento único, marcos 21:30–05:42, espera fecho com aviso de 750/732 min.
+
+`app/ponto/turnos.py:300-316,449-477,1244-1253,1441-1478,1527-1551,1984-2004`. Fixtures e testes efetivamente executados [nao verificado].
+
+Mutantes: retirar a guarda, suprimir a conferência da entrada, suprimir a conferência da órfã, retirar o filtro de pertença, reintroduzir a segunda passada, impedir toda materialização. Os REDs acima distinguem esses comportamentos. A guarda do dia materializado, isoladamente, tende a ser redundante quando ambos os pedaços têm pertença conferida, pois o dia fechado está entre os dias dos pedaços. `app/ponto/turnos.py:300-316,1290-1294,1540-1547,2003-2024`.
+
+Nos testes n1m, reescrever 292-318 e 327-335 para os pedaços preservados, retirar 320-325 que certifica a faixa abolida, manter 337-350 como controle D2, retirar ou rebatizar 352-364 como caso de degeneração, sem proteção específica da segunda passada. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:292-364`.
+
+A medida x_5 não abrange os casos em que a materialização da carga original atravessaria segmentos. O alcance financeiro dessa redução e a quantidade real de colaboradores envolvidos estão [nao verificado]. A decisão do laço deve explicitar essa condição e preservar o aval da classe aplicável dentro do segmento. `app/docs/CORTES.md:706,710`, `CLAUDE.md:162-179,233-238`. Nenhum arquivo alterado.
 
 ## 19/12 03:12 · sessao 1c417d650845 · - · - · origem=Ronald (tmux)
 
@@ -1586,15 +1630,4 @@ Portas atuais 01–31, conforme `app/core/juizes.py:1074–1104`.
 
 A pergunta comum consta em `app/core/juizes.py:1070–1072`. Nas portas válidas, o smoke de clique específico permanece [nao verificado] após busca pelas famílias enumeradas em `app/core/portas_da_tela.py:101–106`. Uso atual, execução atual dos testes e oferta humana atual das portas 08 e 09 estão [nao verificado]. A porta 27 possui histórico de flake documentado em `app/docs/RELATO.md:2960,3210`.
 
-## 19/12 02:47 · sessao 947cde8c1c48 · - · - · origem=Ronald (tmux)
-
-Tela tem 108 registros e feriado/prazo tem 11. Os dois inconclusivos de tela permanecem válidos, totalizando 86 válidos e 22 superados. Feriado/prazo tem 9 válidos e 2 superados. `app/core/juizes.py:494–515,770–1062`.
-
-| família | pergunta | arquivo:linha lido | conclusão | prova |
-|---|---|---|---|---|
-| tela-52 | Score atual | `app/inteligencia/resumo.py:10–15` | VALIDO | Seleciona autonomamente o último score gravado. Pergunta ainda em SEM_JUIZ (`app/core/juizes.py:766–768`). L-111 mantém a dívida enquanto existir o sítio (`app/docs/LEIS.md:139`). |
-| tela-58 | Competência da tela | `app/relatorios/views.py:1225–1256,1285` | VALIDO | Default e seleção de mês/ano civis. O serviço de PDF já respeita as datas explícitas ou o juiz da janela (`app/relatorios/services.py:243–248`). |
-
-Nenhum dos 24 superados demonstrou conjuntamente as condições necessárias à baixa sem pergunta. `app/docs/LEIS.md:141`. As evidências individuais e os cortes históricos encontrados foram encaminhados ao agente principal.
-
-_4768 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4769 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
