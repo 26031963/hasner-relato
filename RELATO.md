@@ -1553,6 +1553,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 11:45 aval MOTOR-VIRA-FATIA-V3-1912-1145 recebido 11:41, em conferencia
 - 11:54 aval MOTOR-VIRA-FATIA-V4-1912-1150 recebido 11:50; DESPACHO MOTOR-VIRA-FATIA-V4-1912-1150: conferencia -> Codex verificador, verde 11:52 (r.rc rc=0), 0 divergencia, recibo gravado; registrado em BACKLOG, RAIAS, CORTES e PROMPTS. MOTOR-LE-O-TURNO encerrada sem pouso, destino de cada caso na linha dela do BACKLOG
 - 11:54 colhido INTERVALO-PRE-ASSINALADO-CONTRATO triagem_f17/r.rc (rc=0): 75 vermelhos, 72 por dois defeitos da f17 no contexto de pontualidade e na releitura da decisao, 2 de montagem de teste, 1 de plantao. DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: f18 -> Codex construtor
+- 12:00 retomada depois do CLEAR (clear_auto); colhido B3-SOLTA-INSTAVEL volta_j1b/r.rc (11:59 rc=1): so test_cortes_registrados vermelho, porque a bateria monta a copia sobre a raiz viva e o CORTES.json da j1 e anterior a cura das 11:39 (copia 359, vivo 360); relancar a mesma arvore nunca passaria
+- 12:00 B3-SOLTA-INSTAVEL juncao j2 56def3e97 = j1 + docs da main 64694b79f, diff contra a main igual ao da j1 (cmp em logs/B3-SOLTA-INSTAVEL/juncao_j2/); inteira_j2 na pista3, volta_j2 encadeada com a VM calma; mutantes_j1 seguem valendo, bin/ nao mudou
+- 12:01 colhido APP-MENSAGENS-MSG-0 recorte_c21/r.rc (12:00 rc=1): controle com 2 subcasos web por entrada vermelhos, 4 na c20; um 3o chamado nasce no dia. DESPACHO APP-MENSAGENS-MSG-0: diag_c21 na pista, nas producoes c21 e base
+- 12:03 colhido ABONO-LE-O-CATALOGO contrato_a8/r.rc (12:01 rc=0): desenho fechado, 0 pergunta de lei; a recusa sai do julgamento e a trava fica no cadastro do tipo e na admissao da ausencia. DESPACHO ABONO-LE-O-CATALOGO: a8 a partir da main -> Codex construtor; texto da sonda do acervo -> Codex leitura
+- 12:03 ABONO-LE-O-CATALOGO construtor_a8b na fila de vaga (teto 2: INTERVALO e DIA ocupam); insiste sozinho a cada minuto
+- 12:03 colhido APP-MENSAGENS-MSG-0 diag_c21/r.rc (12:03 rc=0): o 3o chamado e a disputa_supervisao (orfao_14h), nasce uma vez e nao repete; a base nao a mostra porque recusa o 2o envio. Producao certa, conta do teste incompleta. DESPACHO APP-MENSAGENS-MSG-0: c22 so de teste -> Codex construtor, na fila de vaga
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
 - 11:54 colhido ABONO-LE-O-CATALOGO laco_a7/r.rc (rc=0): DECIDIDO redesenhar, trava na origem em ausencia.py::gravar_tipo_ausencia, recusa dentro do julgamento sai, zero provado por eh_dia_trabalho; 0 pergunta de lei. DESPACHO ABONO-LE-O-CATALOGO: contrato da a8 -> Codex leitura
 - 11:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: 1a fatia PROPOSITOR -> Codex construtor quando houver vaga; propositor.py esta livre, test_medida_turno_do_par.py e da INTERVALO e a baixa nele espera o pouso dela
@@ -14490,6 +14496,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 12:02:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:934f47bd5f (659 car., na trilha privada)
+
+**19/12 12:01:32 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:2e64550791 (5180 car., na trilha privada)
 
 **19/12 11:56:00 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:5a2058f1f5 (976 car., na trilha privada)
 
