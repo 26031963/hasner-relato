@@ -1,7 +1,214 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:19** · publicado em **19/12/2026 14:19** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:21** · publicado em **19/12/2026 14:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:21 · sessao 202a095ae2a7 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
+
+RESUMO: achado | proximo: reduzir a f23 aos bloqueios vivos e conferir x_4/x_5 | onde: app/ponto/services/fechamento.py:2073
+
+**BASE:** e3b107e69bf13fb63ffcf5fb36df95c6291a3f70, conforme informado. Hash Git [nao verificado].
+
+O dado recebido termina durante o hunk de `test_cartorio_adiamento.py`. O restante de x_3 e as listas x_4/x_5 estão [nao verificado]. Portanto, a classificação cobre os 52 arquivos visíveis, com briefs condicionados à conferência das interseções.
+
+## 1. Os sete bloqueios
+
+| Bloqueio da f23 | Situação na main atual | Evidência |
+|---|---|---|
+| 1. Invalidação da 09 guardada | **Respondido.** | `invalidar_fechamento` consulta a guarda antes de executar o UPDATE. `app/ponto/services/fechamento.py:2073` |
+| 2. Fixture dos 12 erros de trava | **Aberto.** | A fixture continua criando colaboradores com matrícula automática, que adquire a trava de Colaborador. `app/ponto/tests/test_contract_competencia_lavrada.py:31`, `app/colaboradores/models.py:427` |
+| 3. Abertura da lavra por motivo, M01–03 | **Aberto no selo.** | A guarda e a trilha existem, mas o teste ainda inspeciona o fonte. `app/ponto/portas/celula.py:248`, `app/ponto/portas/celula.py:444`, `app/ponto/tests/test_contract_competencia_lavrada.py:118` |
+| 4. FURO4, foto e aviso, M04 | **Aberto.** | A montagem usa faltas atuais, o leitor fixa 8792 e falta o aviso nas duas portas da ausência. `app/folha/export.py:851`, `app/folha/services/vigia_txt.py:91`, `app/ponto/services/ausencia.py:744`, `app/ponto/services/ausencia.py:1326` |
+| 5. Callback robusto, M05 | **Aberto no Cartório.** | O BACKLOG registra encerramento, mas a chamada continua com `robust=True`. `app/docs/BACKLOG.md:2547`, `app/ponto/services/cartorio.py:2444` |
+| 6. Precedência depois do veto, M06 | **Respondido em código.** | A publicação depende da ausência de veto da lavra. Há teste comportamental correspondente. `app/ponto/services/cartorio.py:2496`, `app/ponto/tests/test_cartorio_c13_sem_banco.py:76` |
+| 7. Certificação integral | **Aberto.** | PostgreSQL, concorrência, migração, RED-CERTO, mutantes, sombra e opus sobre esta base [nao verificado]. |
+
+### Decisões sobre os bloqueios
+
+**DECIDIDO PELA LEI L-113 × DINHEIRO 2 e PREVISTO-DOIS-INVALIDADORES-1812-2316:** a cura da invalidação já pertence à porta central de fechamento e está implementada. A causa dos 14 FAILs relatados na f22 foi removida para a competência previamente guardada. Reexecução dos 14 casos [nao verificado]. `app/docs/LEIS.md:161`, `app/docs/CORTES.md:795`, `app/ponto/services/fechamento.py:2073`
+
+O teste atual da PREVISTO compara a linha completa do mensal e cobre a competência guardada, outra empresa sem TXT e outubro. Esta prova deve servir ao novo teste integrado do FURO4, pois o hash individual exclui os carimbos de frescor. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:122`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:145`, `app/ponto/portas/regen_exportada.py:35`
+
+A corrida da primeira entrega e da transferência de empresa tem destino expresso no saldo da PREVISTO, condicionado a caso real medido. `app/docs/CORTES.md:795`, `app/docs/BACKLOG.md:1537`
+
+**Resultado:** dois bloqueios respondidos em código, três pendências de construção da própria obra, uma pendência do Cartório e uma de certificação. `app/ponto/services/fechamento.py:2073`, `app/ponto/services/cartorio.py:2444`, `app/ponto/services/cartorio.py:2496`, `app/docs/BACKLOG.md:2546` — certificação [nao verificado].
+
+## 2. Rebase dos arquivos de x_3
+
+Legenda:
+
+- **A** — alteração ainda cabe no corpo atual.
+- **R** — hunk precisa ser refeito sobre a main.
+- **J** — comportamento já presente.
+- **N** — arquivo novo no diff.
+
+Classificação por leitura dos corpos. Aplicação literal do patch [nao verificado].
+
+### API, Chamados e Colaboradores
+
+| Arquivo | Situação e fundamento |
+|---|---|
+| `app/api/views.py` | **A.** Ainda calcula `ja_respondida` antes do escritor e traduz recusas em 400. `app/api/views.py:2577`, `app/api/views.py:2583` |
+| `app/chamados/fcm_utils.py` | **A.** Parâmetro de propagação de erros ausente. `app/chamados/fcm_utils.py:49`, `app/chamados/fcm_utils.py:89` |
+| `app/chamados/models.py` | **A/R.** Migração da guarda K6 para K10 cabe. Refazer `_nascer`, preservando releitura dos donos e veto por desligamento incorporados. `app/chamados/models.py:405`, `app/chamados/models.py:3497` |
+| `app/chamados/services/cobranca.py` | **A/R.** Notas de envio e leitura consistente no atomic ainda cabem. Refazer `_calados`, considerando também o contador sem canal. `app/chamados/services/cobranca.py:83`, `app/chamados/services/cobranca.py:164`, `app/chamados/services/cobranca.py:247` |
+| `app/chamados/services/cobranca_folha.py` | **A.** Continua consultando exportação. `app/chamados/services/cobranca_folha.py:46`, `app/chamados/services/cobranca_folha.py:68` |
+| `app/chamados/services/declaracao_texto.py` | **R.** A trava do ato mudou e as entradas ganharam guardas de desligamento. `app/chamados/services/declaracao_texto.py:294`, `app/chamados/services/declaracao_texto.py:376`, `app/chamados/services/declaracao_texto.py:696` |
+| `app/chamados/services/disputa_emissao.py` | **R.** Incorporar K10 e o veto de destino à ordem e à releitura atuais. `app/chamados/services/disputa_emissao.py:575`, `app/chamados/services/disputa_emissao.py:1098`, `app/chamados/services/disputa_emissao.py:1636` |
+| `app/chamados/services/fio.py` | **A/R.** Lista DP e veto de reúso por pagamento ainda cabem. Refazer a costura sobre a nova releitura do dono. `app/chamados/services/fio.py:298`, `app/chamados/services/fio.py:1047`, `app/chamados/services/fio.py:1403`, `app/chamados/services/fio.py:1645` |
+| `app/chamados/services/painel.py` | **A.** Continua usando o prefixo amplo de cobrança. `app/chamados/services/painel.py:355` |
+| `app/chamados/services/pergunta_no_app.py` | **A.** Partição ainda desconhece o destino das ressuscitadas. `app/chamados/services/pergunta_no_app.py:79`, `app/chamados/services/pergunta_no_app.py:106` |
+| `app/chamados/services/relavra_via.py` | **R.** Descarimbo passou a trabalhar com foto, trava dos dois donos e releitura de pertencimento. `app/chamados/services/relavra_via.py:210`, `app/chamados/services/relavra_via.py:259` |
+| `app/chamados/services/tarefa_do_dia.py` | **A/R/J.** Destinos e K10 ausentes. Refazer integração com a carga atual. Suporte ao fragmento já existe, com endereço estruturado e URL produzida na leitura. `app/chamados/services/tarefa_do_dia.py:150`, `app/chamados/services/tarefa_do_dia.py:608`, `app/chamados/services/tarefa_do_dia.py:673`, `app/chamados/services/tarefa_do_dia.py:908`, `app/chamados/services/tarefa_do_dia.py:1176` |
+| `app/chamados/services/verbos.py` | **A.** Filtro amplo de notas permanece. `app/chamados/services/verbos.py:287` |
+| `app/chamados/services/vigia_fio.py` | **A.** Classificação dos carimbos ainda usa K6. `app/chamados/services/vigia_fio.py:805`, `app/chamados/services/vigia_fio.py:835` |
+| `app/chamados/views.py` | **A.** Resposta HTML ainda calcula o estado anterior antes do escritor. `app/chamados/views.py:1313` |
+| `app/colaboradores/views.py` | **A/R.** Permissão para a rota administrativa cabe. Adaptar à autoridade atual do endereço do retrato. `app/colaboradores/views.py:994`, `app/chamados/services/tarefa_do_dia.py:1150` |
+| `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py` | **A.** Caso da marca externa e referência ao juiz ainda cabem. `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py:84`, `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py:157` |
+| `app/chamados/tests/test_competencia_paga_cartorio.py` | **N/R.** Reaproveitar casos, adaptando à nova ordem de travas e ao Cartório atual. `app/ponto/services/cartorio.py:2435`, `app/chamados/services/relavra_via.py:210` |
+| `app/chamados/tests/test_competencia_paga_f7_fila.py` | **N/R.** Adaptar as provas ao contrato estruturado de endereço e às portas atuais de cobrança. `app/chamados/services/tarefa_do_dia.py:1164`, `app/chamados/views_cobrar.py:24` |
+| `app/chamados/tests/test_declaracao_texto.py` | **A/R.** Casos novos válidos, com adaptação à trava atual. `app/chamados/tests/test_declaracao_texto.py:117`, `app/chamados/services/declaracao_texto.py:294` |
+| `app/chamados/tests/test_e1_v15d.py` | **A.** Substituir mock de K6 pela entrega real e acrescentar marca e concorrência. `app/chamados/tests/test_e1_v15d.py:122` |
+| `app/chamados/tests/test_e3_c8b_sem_banco.py` | **A.** Atualizar carga e prova de custo do lote. `app/chamados/tests/test_e3_c8b_sem_banco.py:478` |
+| `app/chamados/tests/test_e4c_f5_voltaB_sitios.py` | **A/R.** Prova comportamental e rollback ainda cabem, adaptando fixtures às novas travas. `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:83`, `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:204` |
+| `app/chamados/tests/test_e4c_f8_fila_pos_pouso.py` | **A.** Inserir casos de destino DP e silêncio administrativo. `app/chamados/tests/test_e4c_f8_fila_pos_pouso.py:58` |
+| `app/chamados/tests/test_f2_ressuscitar_tarefa_igual.py` | **R.** Reconciliar a foto esperada com o contrato atual de endereço. `app/chamados/tests/test_f2_ressuscitar_tarefa_igual.py:154`, `app/chamados/services/tarefa_do_dia.py:908` |
+| `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py` | **A/R.** Matrículas e casos de K10 reaproveitáveis. Refazer provas de ordem e custo considerando os dois donos. `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:39`, `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:207`, `app/chamados/services/relavra_via.py:210` |
+| `app/chamados/tests/test_o261e_f1_porta_encerramento.py` | **A.** Entrega real e separação dos atos da fixture ainda cabem. `app/chamados/tests/test_o261e_f1_porta_encerramento.py:113`, `app/chamados/tests/test_o261e_f1_porta_encerramento.py:377` |
+
+### Core, Comunicados e Folha
+
+| Arquivo | Situação e fundamento |
+|---|---|
+| `app/comunicados/services.py` | **A.** Tratamento legado de exceções permanece. `app/comunicados/services.py:85` |
+| `app/core/censo_escritas.py` | **A.** Inferência específica de escrita por ModelAdmin ausente. `app/core/censo_escritas.py:501`, `app/core/censo_escritas.py:560`, `app/core/censo_escritas.py:614` |
+| `app/core/contratos_estruturais.py` | **A.** Matriz ainda descreve K9 como K6 mais holerite. `app/core/contratos_estruturais.py:365` |
+| `app/core/juizes.py` | **A.** K10 autorizado e ainda ausente do registro. `app/core/juizes.py:188`, `app/core/juizes.py:362`, `app/docs/PROMPTS.md:2328` |
+| `app/core/portas.py` | **A.** Falta entidade e porta da marca. `app/core/portas.py:74`, `app/core/portas.py:510` |
+| `app/folha/admin.py` | **A.** Arquivo ainda vazio de registros de admin. `app/folha/admin.py:1` |
+| `app/folha/models.py` | **A.** Cadastro da marca ausente entre RubricaDominio e ExportacaoDominio. `app/folha/models.py:46`, `app/folha/models.py:75` |
+| `app/folha/migrations/0014_competenciapagaforadosistema.py` | **N.** Dependência 0013 disponível. Migração executada [nao verificado]. `app/folha/migrations/0013_retrato_lavrado_em_help_text_e3r3.py:6` |
+| `app/folha/services/competencia_paga.py` | **N.** K6 e trava de Empresa existentes para a composição autorizada. `app/folha/export.py:599`, `app/folha/export.py:668` |
+| `app/folha/management/commands/carregar_competencias_pagas.py` | **N.** Corte histórico vigente. `app/docs/PROMPTS.md:2416` |
+| `app/folha/export.py` | **A/R.** Parser, prova da foto e K9 ainda precisam da alteração. Reencaixar montagem e classificação preservando os crivos atuais. `app/folha/export.py:215`, `app/folha/export.py:709`, `app/folha/export.py:743`, `app/folha/export.py:851`, `app/folha/export.py:879`, `app/folha/export.py:1148` |
+| `app/folha/services/vigia_txt.py` | **A.** Parser fixa 8792, Q1 relê a exportação e Q2 confere apenas hash. `app/folha/services/vigia_txt.py:53`, `app/folha/services/vigia_txt.py:91`, `app/folha/services/vigia_txt.py:228`, `app/folha/services/vigia_txt.py:312` |
+| `app/folha/tests/test_chokepoint_folha_gate.py` | **A.** Inserir entidade e respectivos mutantes do escritor. `app/folha/tests/test_chokepoint_folha_gate.py:28`, `app/folha/tests/test_chokepoint_folha_gate.py:56` |
+| `app/folha/tests/test_competencia_ja_paga.py` | **N/R.** Separar provas do cadastro e FURO4 das provas integradas que exigem rebase das portas. `app/ponto/services/ausencia.py:706`, `app/ponto/portas/celula.py:872`, `app/ponto/services/cartorio.py:2435` |
+| `app/folha/tests/test_competencia_paga_f22_txt_sem_banco.py` | **N.** Apoio de leitura do fonte disponível. `app/chamados/tests/e4_apoio.py:52` |
+| `app/folha/tests/test_k6_competencia_entregue.py` | **A.** Acrescentar controles de K9 e marca isolada. `app/folha/tests/test_k6_competencia_entregue.py:58` |
+| `app/folha/tests/test_l113_a0b_vigia_do_txt.py` | **A.** Novos casos de Q1 e Q2 cabem. `app/folha/tests/test_l113_a0b_vigia_do_txt.py:380`, `app/folha/tests/test_l113_a0b_vigia_do_txt.py:413` |
+
+### Ponto
+
+| Arquivo | Situação e fundamento |
+|---|---|
+| `app/ponto/management/commands/celula_veredito_velho.py` | **A.** Lote ainda ordena colaboradores sem adquirir antes as Empresas. `app/ponto/management/commands/celula_veredito_velho.py:159` |
+| `app/ponto/management/commands/gerar_celulas.py` | **A.** Universo e frase da lavra ainda contemplam TXT e holerite. `app/ponto/management/commands/gerar_celulas.py:135`, `app/ponto/management/commands/gerar_celulas.py:192` |
+| `app/ponto/portas/celula.py` | **R.** A troca e a permuta já adquirem Colaborador antes das edições. Inserir a trava de Empresa conforme a f23 criaria inversão. Preservar também o outbox atual. `app/ponto/portas/celula.py:410`, `app/ponto/portas/celula.py:872`, `app/ponto/portas/celula.py:1160` |
+| `app/ponto/services/ausencia.py` | **R.** Inserir aviso nos atos atuais, preservando o insumo lido dentro do atomic. A invalidação já está protegida na origem. `app/ponto/services/ausencia.py:706`, `app/ponto/services/ausencia.py:1326`, `app/ponto/services/fechamento.py:2073` |
+| `app/ponto/services/cartorio.py` | **R/J.** Ordem e adiamento precisam de rebase pelo dono. Precedência após veto já respondida. `app/ponto/services/cartorio.py:1171`, `app/ponto/services/cartorio.py:2444`, `app/ponto/services/cartorio.py:2496` |
+| `app/ponto/services/fechamento.py` | **A.** Hunk do marco `paga` cabe. Preservar a guarda atual dos invalidadores. `app/ponto/services/fechamento.py:1914`, `app/ponto/services/fechamento.py:2073` |
+| `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py` | **A.** Selo adicional de retorno do veto e preservação do gravado cabe. `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:203`, `app/ponto/services/fechamento.py:1619` |
+| `app/ponto/tests/test_cartorio_adiamento.py` | **R.** Apenas início do hunk recebido. O teste atual recebe `robust` e descarta a informação. `app/ponto/tests/test_cartorio_adiamento.py:42`. Restante [nao verificado]. |
+
+### Dois cuidados indispensáveis no rebase
+
+1. **Ordem da lavra.** A aquisição indiscriminada da Empresa para toda regeneração prevista pela f23 conflita com a restrição posterior de escala. A solução deve respeitar a porta e o outbox atuais. `app/docs/PROMPTS.md:3574`, `app/ponto/portas/celula.py:410`
+
+2. **Destino das ressuscitadas.** A lei distingue paga → lista DP, silêncio decidido em aberta → admin e sem ato → colaborador. O hunk de `_calados` ainda permite contar uma pessoa retirada da fila no indicador sem canal. A prova precisa cobrir esse consumidor e o controle com outra pergunta efetivamente pendente. `app/docs/CORTES.md:653`, `app/docs/PROMPTS.md:2472`, `app/chamados/services/cobranca.py:247`, `app/chamados/services/cobranca.py:276`
+
+## 3. Fatias independentes
+
+A ausência de interseção com x_4/x_5 está [nao verificado]. Há três recortes com independência funcional identificável.
+
+| Fatia | Fundamento |
+|---|---|
+| Fixture e selo da lavra | A porta de produção já implementa o veto e a trilha. A alteração pode concentrar-se no teste existente. `app/ponto/portas/celula.py:248`, `app/ponto/portas/celula.py:444` |
+| Cadastro e K10 | A construção lateral de cadastro, juiz e RED está expressamente registrada. A migração completa dos consumidores é condição do pouso. `app/docs/BACKLOG.md:2546`, `app/docs/CORTES.md:636` |
+| FURO4 | Foto, emissão, vigia e aviso dependem de K6, da guarda e das portas existentes. Constituem uma entrega funcional independente do cadastro de pagamento externo. `app/docs/PROMPTS.md:3341`, `app/folha/export.py:668`, `app/ponto/services/fechamento.py:1932` |
+
+A **fatia FURO4** é a candidata de produto mais autocontida após a PREVISTO responder à invalidação. `app/ponto/services/fechamento.py:2073`, `app/docs/PROMPTS.md:3341`
+
+### Brief 1 — FURO4
+
+```markdown
+OBRA: COMPETENCIA-PAGA-UM-JUIZ — fatia FURO4
+BASE: e3b107e69bf13fb63ffcf5fb36df95c6291a3f70
+Condição de despacho: interseção com x_4/x_5 [nao verificado].
+
+ARQUIVOS:
+- app/folha/export.py
+- app/folha/services/vigia_txt.py
+- app/ponto/services/ausencia.py
+- app/folha/tests/test_competencia_ja_paga.py
+- app/folha/tests/test_competencia_paga_f22_txt_sem_banco.py
+- app/folha/tests/test_l113_a0b_vigia_do_txt.py
+
+A REGRA
+Em competência guardada, o TXT lê as faltas congeladas. Uma ausência
+criada ou aprovada em competência entregue persiste e avisa ao DP
+com as faltas entregues e as apuradas.
+app/docs/PROMPTS.md:3341
+app/docs/LEIS.md:161
+
+O QUE MUDA
+- Ler registros 10/11 da foto vigente, incluindo rubrica de falta
+  configurada diferente de 8792.
+- Montagem e homologação consultam a mesma fonte de faltas congeladas.
+- Q1 trabalha sobre a mesma foto, Q2 confere conteúdo/hash/contagem.
+- Nas portas atuais de criação e aprovação, emitir o aviso pela
+  escrita de Pauta existente.
+- Quando a foto é inconferível, informar indeterminação no aviso e
+  recusar a emissão guardada que dependeria dessa foto.
+app/folha/export.py:215
+app/folha/export.py:851
+app/folha/export.py:1181
+app/folha/services/vigia_txt.py:91
+app/ponto/services/ausencia.py:706
+app/ponto/services/ausencia.py:1326
+app/pautas/services.py:176
+
+FORA
+K10, cadastro externo, fila de ressuscitadas, Cartório e edição
+da guarda. Aviso na tela Decidir o dia pertence à RESOLVER.
+app/docs/PROMPTS.md:3341
+app/docs/CORTES.md:795
+
+TESTES [nao verificado]
+- RED por montar_linhas_export e classificar_export: foto contém
+  uma falta, apuração atual contém duas. Em guardada, emitir uma.
+- RED por criar_ausencia e decidir: ausência persiste e cada ato
+  produz exatamente um aviso com suas duas contagens.
+- Repetir com 8792/8793, matrícula não numérica, foto legada,
+  data impossível, truncamento, hash e contagem divergentes.
+- Provar zero UPDATE/INSERT/DELETE sobre FechamentoMensal e
+  ExportacaoDominio nos atos guardados. Comparar a linha completa,
+  conteúdo e hash.
+- RED de Q1 com troca de exportação durante a varredura.
+- RED de Q2 com divergência apenas na contagem.
+- Mutantes: fixar 8792, consultar faltas atuais, omitir cada aviso,
+  ignorar hash ou total de linhas.
+app/ponto/tests/test_previsto_zerado_sem_guarda.py:122
+app/folha/tests/test_l113_a0b_vigia_do_txt.py:380
+app/folha/tests/test_l113_a0b_vigia_do_txt.py:413
+
+leitores: app/folha/export.py:668 app/folha/export.py:802 app/folha/export.py:879 app/folha/export.py:1164 app/folha/services/vigia_txt.py:53 app/folha/services/vigia_txt.py:207 app/folha/services/vigia_txt.py:287
+escritores: app/folha/models.py:174 app/ponto/services/ausencia.py:706 app/ponto/services/ausencia.py:1326 app/pautas/services.py:176 app/ponto/services/fechamento.py:2034
+
+perguntas de lei: 0
+
+DECISOES:
+- D1. Preservar a guarda já implementada nos invalidadores.
+  app/ponto/services/fechamento.py:2073
+- D2. K6 fornece a foto e a guarda existente define sua aplicação.
+  app/folha/export.py:668 app/ponto/services/fechamento.py:1932
+- D3. Aviso simples pela porta de pauta já existente.
+  app/docs/PROMPTS.md:3341 app/pautas/services.py:176
+
+LEI-AKITA: origem=folha/export.py, testemunha=TXT vigente e Pauta DP,
+RED=montagem/ausência/Q1/Q2, quem-mais
+
+[truncado em 20000 de 26060 caracteres]
 
 ## 19/12 14:19 · sessao 73f48a31143f · APP-MENSAGENS-MSG-0 · leitura · origem=Code
 
@@ -2020,19 +2227,4 @@ Falta incluir a semente nesses três arquivos para que seus cenários também se
 
 [truncado em 20000 de 20615 caracteres]
 
-## 19/12 13:48 · sessao 8bc54c656d0c · ABONO-LE-O-CATALOGO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: autorizar o chamador adicional | onde: app/chamados/tests/test_o261_e1_ausencia_rejeitada_devolve.py:123
-
-A remoção de `checar_parcial` exigida pela D5 encontrou dois chamadores adicionais:
-
-- `app/ponto/tests/test_lost_update_ausencia_c10.py:137` — autorizado.
-- `app/chamados/tests/test_o261_e1_ausencia_rejeitada_devolve.py:123` — fora da lista ARQUIVOS.
-
-O segundo chamador precisa ser corrigido para preservar a compatibilidade com a assinatura de `criar_ausencia` (`app/ponto/services/ausencia.py:392`).
-
-Parei conforme D7. Nenhum arquivo alterado. Diff vazio.
-
-Cura dos 25 vermelhos, varredura complementar e M13 [nao verificado].
-
-_5045 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5046 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
