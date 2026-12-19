@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 05:17** · publicado em **19/12/2026 05:16** (UTC-3)
+> Ultima resposta processada: **19/12/2026 05:18** · publicado em **19/12/2026 05:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 05:18 · sessao 6348eb2b9285 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação Code e opus verificador | onde: app/ponto/turnos.py:1974.
+
+### D1 e D2 — cura
+
+- Os escritores passaram a usar `dono_aberto` e `dono_orfa`, e o leitor usa `dono_aberto`. O diff contém exclusivamente as três substituições de rótulo. `app/ponto/turnos.py:1974`, `:1976`, `:1988`.
+- O registro passou para `_materializar_fecho_com_aviso`, preservando classe, expressão, ordinal e motivo. `app/ponto/tests/test_contract_no_batida_date.py:367`.
+- A classe **P** continua correta. A função recebe `dia` já decidido e compara a data civil da saída para preencher `cross_meianoite`. `app/ponto/turnos.py:1178`, `:1182`, `:1559`.
+
+### D3 — RED-CERTO
+
+Executei os métodos originais dos selos sobre a árvore `app/`, carregados por AST com `unittest.TestCase`, sem importar Django. [nao verificado]
+
+| Selo | Base | Cura | Mutante |
+|---|---|---|---|
+| Status literal (`app/chamados/tests/test_contract_status_literal.py:70`) | RED | Verde | RED |
+| Registro por sítio (`app/ponto/tests/test_contract_no_batida_date.py:437`) | RED | Verde | RED |
+
+**Mutantes executados em memória**
+
+- D1. Restaurar os três rótulos antigos. O selo acusa novamente `app/ponto/turnos.py:1974` e `:1988`.
+- D2. Restaurar o escopo `parear_turnos` no registro. O selo acusa um sítio sem registro e um registro obsoleto. `app/ponto/tests/test_contract_no_batida_date.py:367`, `:437`.
+
+**Medição AST antes e depois**
+
+| Contador | Antes | Depois |
+|---|---:|---:|
+| Pareadores | 9 | 9 |
+| Derivações | 47 | 47 |
+| Funções na composição | 60 | 60 |
+| Arquivos examinados | 804 | 804 |
+| Ilegíveis | 0 | 0 |
+
+O resultado integral do censo apresentou SHA-256 idêntico nas duas medições. As três catracas existentes passaram. `app/core/medida_turno_do_par.py:335`, `app/core/tests/test_medida_turno_do_par.py:499`, `:525`, `:555`.
+
+### D4 — censo de leitores
+
+A busca textual na cópia localizou todos os usos de `votos` dentro de `_compor_fechos_adiados`. Nenhum outro leitor, teste ou mutante refere os rótulos antigos. As referências externas encontradas nomeiam a função. `app/ponto/turnos.py:1942`, `:2073`, `app/core/tests/test_medida_turno_do_par.py:158`.
+
+### Entrega
+
+- Diff restrito a quatro linhas nos dois arquivos autorizados. `app/ponto/turnos.py:1974`, `app/ponto/tests/test_contract_no_batida_date.py:367`.
+- Juízes novos e testes novos = 0. LEI-AKITA preservada. [nao verificado]
+- `git diff --check` limpo. HEAD conferido na base solicitada. Ausência de bytecode e `__pycache__` conferida por `find`.
+- Suíte Django inteira após a cura e certificação final pelo Code e opus [nao verificado]. [nao verificado]
 
 ## 19/12 05:17 · sessao 6faea2b6b846 · REGISTRO-LIMPO · leitura · origem=Code
 
@@ -2489,23 +2536,4 @@ Referências:
 
 A entrega contém exclusivamente os dois arquivos autorizados. Django não foi executado. A certificação cabe ao Code e ao opus verificador.
 
-## 19/12 04:24 · sessao fd048654000c · - · - · origem=Ronald (tmux)
-
-**G03 — corrigir a asserção da fixture, com fundamento na L-020 e na decisão R4.** `app/docs/LEIS.md:71`, `app/docs/PROMPTS.md:197`, `app/docs/BACKLOG.md:1270`.
-
-- Cadastro comum de 12x36, 19h–07h, pausa fixa 23h–00h, jornada 660 minutos, flag `False` e duração padrão 60. `app/ponto/tests/test_o10b_editar_dia_troca.py:79-89`, `app/escala/models.py:105-109,915-930`.
-- Ambos batem entrada às 19h de 03/11 e saída às 07h de 04/11. `app/ponto/tests/test_o10b_editar_dia_troca.py:172-173`.
-- Assumido: 720 − 60 = 660 minutos trabalhados. Noturno de relógio: 420 − 60 = 360 minutos, equivalentes a 6,857142857 horas legais. `app/docs/LEIS.md:82,85`, `app/ponto/motor_calculo_v2.py:1097-1122`.
-- Controle: 720 minutos trabalhados, com 420 noturnos de relógio, equivalentes a 8 horas legais. A célula de folga carece de pausa declarada. A R4 impede herdar os marcos do template nesse caso. `app/escala/models.py:1282-1305,1349-1355`, `app/docs/BACKLOG.md:1270`.
-
-A troca escreve `trabalha=True` e congela os marcos do dia assumido. A folga do controle conserva `marcos=None`. `app/ponto/portas/celula.py:905-907,736,752-758`, `app/ponto/management/commands/gerar_celulas.py:73-93,104-112`.
-
-O sítio exato da reserva é `app/ponto/juiz_batida.py:892-893`, que devolve `FOLGA_SEM_MARCO`. `:1128-1129` encaminha a valoração reservada, cujo desconto depende dos segmentos efetivamente reconhecidos (`:763-780`). Já existe controle explícito dessa reserva em `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:178-186,217-227`.
-
-O contrato da troca exige dia normal com AN/intra e sem HE100. O contrato da folga trabalhada exige o adicional noturno sobre os minutos trabalhados e indenização pela pausa suprimida. As duas leis são compatíveis com a diferença entre os dias. `app/docs/CORTES.md:374,715`, `app/docs/PROMPTS.md:299`.
-
-**Destino do teste:** conservar as verificações do status e das HE, substituindo a igualdade de `:187` pelos dois valores calculados acima, com verificação explícita da pausa declarada no DNA. Declarar também `regime_trabalhista='clt'` no caso, pois a empresa atualmente nasce com regime vazio, enquanto a L-035 condiciona a janela estrita à CLT declarada ou à CCT correspondente. `app/ponto/tests/test_o10b_editar_dia_troca.py:75-76,175-187`, `app/colaboradores/models.py:150-157`, `app/docs/LEIS.md:85`.
-
-Execução e incidência em produção [nao verificado].
-
-_4814 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4815 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
