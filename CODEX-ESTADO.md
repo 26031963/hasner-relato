@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 15:52** · publicado em **19/12/2026 15:52** (UTC-3)
+> Ultima resposta processada: **19/12/2026 15:53** · publicado em **19/12/2026 15:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 15:53 · sessao 8d116265da95 · - · - · origem=Ronald (tmux)
+
+## Itens 1–8 e 90
+
+Números em colaboradores/dias, na ordem competências 10, 11 e 12, conforme x_2.
+
+| Item | Medição efetiva da sonda e consequência | Classificação |
+|---|---|---|
+| 1 | **0/0, 89/1626, 33/426.** Dias com vínculo reconhecido dentro da janela da gaveta que são cortados pelo piso. A gaveta migrou a escolha diária, mas ainda corta a janela antes dessa escolha. Calendário incompleto, sem escrita. `app/ponto/services/espelho.py:43-49`, `app/colaboradores/services/drawer.py:110-137`. | **OBRA** |
+| 2 | **151/992, 115/678, 45/181.** Pares colaborador/dia contendo pergunta de hora sem marco explícito cujo marco esperado diverge. Compara HH:MM ou None, inclusive divergência entre template vivo e DNA congelado. Afeta entrada da classificação e da guarda de validação. Quantas respostas, classes, recusas ou batidas efetivamente mudam [nao verificado]. `app/chamados/juizes.py:2090-2118`, `app/escala/models.py:1245-1280`, `app/chamados/services/validacao.py:794-810,1328-1341`. | **OBRA** pelo marco incorreto |
+| 3 | **110/2361, 84/1512, 29/475.** Dias sem AgendaDia superior com divergência em trabalho/folga/indefinido ou nos horários inicial/final. Modal semanal navegável apresenta esses valores, sem escrita. O painel dos próximos dias compartilha o problema, mas seu impacto futuro não foi medido. `app/colaboradores/views.py:279-301,2354-2403`, `app/templates/colaboradores/partials/agenda_modal.html:118-135`. | **OBRA** |
+| 4 | **0/0 nas três.** Comparação entre dois resultados completos de `fatos_do_periodo`, quando a ativa cobre as duas pontas. Nenhuma divergência medida. `app/colaboradores/services/calendario.py:632-652`. | **NADA** |
+| 5 | **56/799, 33/461, 13/107.** Diferença na presença de uma linha apurada com previsão positiva, sob o rótulo da régua do dono do dia. Muda a projeção FuroDiario e pode modificar cobrança, classificação e pauta. A quantidade de marcos furados e pautas efetivamente alteradas [nao verificado]. `app/escala/services/furos_diarios.py:18-51,92-103`, `app/ponto/portas/celula.py:1877-1905`. | **OBRA** |
+| 6 | **16/304, 13/199, 3/33.** Divergência de existência de vínculo, rótulo da régua ou previsão de trabalho, em ativos sem FuroDiario. A sonda não calcula a classe final. Por exemplo, True e False podem terminar igualmente em `sem_dia`. `app/escala/services/furos_diarios.py:240-340`. | **[nao verificado]** |
+| 7 | **168/1761, 135/1338, 106/566.** Dias com batida cujo conjunto de marcos do dono diverge da referência única do diagnóstico ou cujo diagnóstico é None. Inclui amostra insuficiente e variação natural do template. Não mede mudança final em medianas, deslocamento ou texto. Há consumo no explicador e na causa gravada pelo flip automático. `app/chamados/services/desvio_escala.py:45-97,110-143`, `app/chamados/services/explicador.py:200-204`, `app/ponto/management/commands/flip_automatico.py:70-83`. | **[nao verificado]** |
+| 8 | **19/19, 70/461, 29/170.** Dias cujo pertencimento à lista `dias_furo_antes` muda, sem turno fechado, nos últimos 60 dias. A frase produzida usa a contagem e é apresentada e gravada no histórico quando há troca. Quantas frases finais mudariam, considerando cancelamento das diferenças e períodos de trocas solicitadas [nao verificado]. `app/escala/services/impacto_troca.py:22-48`, `app/colaboradores/services/vinculo.py:168-176,377-386`. | **OBRA** pela lista divergente |
+| 90 | **290/2706, 385/3694, 455/4525.** Pares colaborador/dia de perguntas em disputas abertas, cujo colaborador está fora da visibilidade de pelo menos um usuário ativo. A rota lista indiscriminadamente o coletor. Não mede acessos realizados, número de usuários atingidos ou disputas distintas. Sem escrita. `app/colaboradores/views.py:3167-3183`, `app/chamados/relatorios_disputa.py:33-55`, `app/colaboradores/mixins.py:238-264`. | **OBRA**, pd1 em construção conforme x_3 |
+
+Classificações conforme a porta `CLAUDE.md:233-239`. Os itens 1, 2, 3, 5 e 8 têm cura na origem, lendo o juiz `app/escala/alimentacao.py:240-277,346-370`. O item 90 lê o juiz de escopo. Os itens 6 e 7 precisam de medição da saída efetiva.
+
+## Primeira fatia candidata, apuração dos furos
+
+O item 5 merece prioridade pela repercussão na cobrança. O item 6 pertence ao mesmo arquivo, condicionado à medição das classes finais.
+
+**Censo dos produtores, escritores e leitores localizados**
+
+- `escala/services/furos_diarios.py:18-51` produz linhas. O cron `escala/management/commands/apurar_furos_diarios.py:8-13` chama `apurar` (`furos_diarios.py:53-108`).
+- `colaboradores/services/pos_vinculo.py:86-103` reapura e registra o placar. Chamadores em `colaboradores/services/vinculo.py:373`, `colaboradores/management/commands/corrigir_escala_retroativa.py:238` e `ponto/views.py:3576`.
+- Escritor único `ponto/portas/celula.py:1877-1905`, com contrato em `core/portas.py:114`.
+- Leitores da projeção: `furos_diarios.py:82-85,126-158,171-238`, `relatorios/views.py:1704-1713,1740-1767`, `relatorios/views_pend.py:23-26` e auditor `chamados/management/commands/auditar_invariantes_chamados.py:1410-1414`.
+- `relatorios/pendencias.py:123-135,169-195` separa cadastro de pendências do espelho e orienta cobranças.
+- `ponto/services/deslogados.py:92-103,125-195` usa FuroDiario para formar corrida de plantões sem batida. `ponto/management/commands/lavrar_deslogados.py:67-85` grava snapshot e sincroniza pauta. `ponto/services/pautas_dos_deslogados.py:52-84` abre e fecha pautas de supervisão. Cron com `--apply` em `config/crons.py:1680-1682`.
+- A exportação utiliza diretamente a célula, conforme `config/crons.py:1750-1751`.
+
+**REDs propostos**, conforme `CLAUDE.md:11-25,39-46`:
+
+1. Vínculo antigo confiável e novo suspeito. Somente os dias do dono confiável com previsão positiva geram FuroDiario.
+2. Caso inverso, incluindo linha anterior que deve desaparecer.
+3. Sobreposição, vínculo encerrado com fim válido, vínculo morto sem fim, futuro e célula cuja geradora perdeu vigência. Ler `alimentacao.py:240-277,346-370`.
+4. Preservar isenção, folga, ausência parcial, previsão zero e teto temporal. `furos_diarios.py:21-51`.
+5. Exercitar cron e pós-vínculo, idempotência e descarte da premissa morta. `ponto/portas/celula.py:1877-1905`.
+6. Conferir quem-cobrar, PDF, pendências, auditor e dependência de pauta de dois plantões sem batida.
+7. Atualizar o censo estrutural `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:213-228`.
+
+**Perguntas de lei da cura do item 5: 0.** A autoridade já existe em `LEIS.md:60`, `escala/alimentacao.py:240-277`, `escala/regua_defesa.py:618-631` e `escala/services/furos_diarios.py:31-50`.
+
+Para eventual ampliação ao item 6, a nova classe de pessoa com trabalho previsto e sem apuração permanece expressamente sem corte em `app/docs/PENDENTES_RONALD.json:1224-1232`. A mudança de vigência pode preservar as classes atuais. Criar outra classe exige decisão específica.
 
 ## 19/12 15:52 · sessao 2f5688ee98ce · - · - · origem=Ronald (tmux)
 
@@ -1935,80 +1983,4 @@ Blocos independentes, com aplicabilidade conferida na cópia. As mortes indicada
 
 O pouso continua condicionado à migração integral dos consumidores determinada pelo corte. `app/docs/PROMPTS.md:2328`
 
-## 19/12 14:37 · sessao 972d75219635 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code ajustar lista do relógio e certificar RED-CERTO no PostgreSQL | onde: app/core/tests/testes_sem_relogio.txt:342
-
-### Entrega
-
-- Matrículas explícitas na fixture. `app/ponto/tests/test_contract_competencia_lavrada.py:39`
-- Sem motivo, o teste exige retorno zero, célula, eventos e auditoria preservados. `app/ponto/tests/test_contract_competencia_lavrada.py:145`
-- Com motivo, exige retorno um, DNA regenerado, DNA anterior preservado e motivo integral na auditoria. `app/ponto/tests/test_contract_competencia_lavrada.py:169`
-
-**Bloqueio de escopo.** O congelamento do relógio faz o detector retornar zero, mas o arquivo permanece na lista de exceções. O selo exige retirar essa entrada. A retirada depende de autorização para alterar o segundo arquivo. `app/core/tests/test_selo_teste_sem_relogio.py:72` · `app/core/tests/testes_sem_relogio.txt:342`
-
-Sintaxe, `git diff --check` e aplicabilidade dos três mutantes conferidas. PostgreSQL, RED e morte dos mutantes [nao verificado].
-
-### Mutantes
-
-Aplicar individualmente a partir da raiz.
-
-**M01 — retirar o veto.** RED esperado na asserção de retorno zero. `app/ponto/tests/test_contract_competencia_lavrada.py:164` [nao verificado].
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -245,7 +245,7 @@
-     # String vazia (o default) mantem tudo como estava. O motivo vai para a
-     # trilha de cada celula reescrita -- quem for ler o passado daqui a um ano
-     # encontra a razao junto com o ato, nao num chat.
--    if apesar_da_lavra:
-+    if True:
-         _exp = []
-     else:
-         _exp = _competencias_exportadas(_empresa_do_colab(ec.colaborador_id), colaborador_id=ec.colaborador_id)
-```
-
-**M02 — forçar veto apesar do motivo.** RED esperado na asserção de retorno um. `app/ponto/tests/test_contract_competencia_lavrada.py:184` [nao verificado].
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -245,7 +245,7 @@
-     # String vazia (o default) mantem tudo como estava. O motivo vai para a
-     # trilha de cada celula reescrita -- quem for ler o passado daqui a um ano
-     # encontra a razao junto com o ato, nao num chat.
--    if apesar_da_lavra:
-+    if False:
-         _exp = []
-     else:
-         _exp = _competencias_exportadas(_empresa_do_colab(ec.colaborador_id), colaborador_id=ec.colaborador_id)
-```
-
-**M03 — retirar o motivo da trilha.** RED esperado na asserção do motivo integral. `app/ponto/tests/test_contract_competencia_lavrada.py:193` [nao verificado].
-
-```diff
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -446,7 +446,7 @@
-                         desde, ate, rotulo, motivo or 'porta', n,
-                         '; %d dia(s) NAO regenerados: competencia LAVRADA por %s'
-                         % (_barr, _fonte_barr) if _barr else '',
--                        '; GUARDA DE COMPETENCIA LAVRADA ABERTA POR ATO: %s' % apesar_da_lavra
-+                        '; GUARDA DE COMPETENCIA LAVRADA ABERTA POR ATO'
-                         if apesar_da_lavra else '')),
-                     valor_depois={'desde': desde.isoformat(), 'ate': ate.isoformat(), 'alteradas': n,
-                                   # ate 26/09 esta chave se chamava `barrados_exportado`, e o
-@@ -454,7 +454,7 @@
-                                   'barrados_dias': _barr,
-                                   'barrados_lavra': _fonte_barr if _barr else None,
--                                  'apesar_da_lavra': apesar_da_lavra or None,
-+                                  'apesar_da_lavra': None,
-                                   'cobrancas_orfas_marcadas': _marcadas})
-             except Exception:  # trilha nao pode derrubar a correcao; loud no log
-                 import logging; logging.getLogger('ponto').exception('regenerar_celulas_vinculo: trilha falhou ec=%s', ec.pk)
-```
-
-LEI-AKITA: origem=app/ponto/portas/celula.py:248, testemunha=CelulaDia e LogAuditoria, RED=veto/regeneração/trilha [nao verificado], quem-mais-le=contrato da lavra, juizes novos=0, padrao=fitness function.
-
-_5072 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5073 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
