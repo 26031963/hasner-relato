@@ -1,7 +1,182 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 15:32** · publicado em **19/12/2026 15:32** (UTC-3)
+> Ultima resposta processada: **19/12/2026 15:34** · publicado em **19/12/2026 15:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 15:34 · sessao 3d3052f2a0cc · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | proximo: decompor os 160 fechamentos por dia e resolver as 25 lacunas de previsto | onde: app/escala/services/leitor_celula.py:527
+
+## 1. Origem do número
+
+- **Escritor:** `recalcular_fechamento_mes` soma o previsto dos dias classificados como `trabalho` ou `ausencia` e atribui o resultado a `FechamentoMensal.minutos_previstos`. Se a grade não responde, atribui `None`. `app/ponto/services/fechamento.py:1319-1322,1356-1372`.
+- **Fonte:** `grade_do_fechamento` chama `grade_da_celula`, que lê o previsto lavrado na ata. Quando ausente, consulta `minutos_previstos_do_dia`. `app/folha/export.py:329-338`, `app/escala/services/leitor_celula.py:527-540`.
+- **Leitores:** prontidão da folha, cartão de ponto e auditoria. `app/folha/export.py:1221-1258`, `app/relatorios/cartao_pela_celula.py:110-114`, `app/ponto/management/commands/e6_piso_autopsia.py:136-138`.
+
+Na coleta x_2, o número sai de `recalcular_fechamento_mes`, pelo retorno `_forma_da_leitura`. O observador de `apurar_por_fatia` recolhe o trabalhado por dia. `app/ponto/services/fechamento.py:1383-1389,2171-2175`.
+
+## 2. Mudança responsável
+
+A main devolvia o bruto quando o dia tinha intervalo por duração, sem marcos fixos. A f19 passou a deduzir a duração declarada, em dois sítios. [nao verificado]
+
+- `minutos_previstos_do_dia`. `app/escala/utils.py:2497-2500`.
+- `montar_grade_prevista_periodo_por_turno`, antes da inserção dos intervalos derivados das batidas. `app/escala/utils.py:1784-1790`.
+
+Ambos consultam `duracao_descontada_do_dia`, cuja regra é:
+
+| Condição | Efeito |
+|---|---|
+| Jornada bruta superior a 240 minutos, duração positiva que cabe no turno | Deduz o nominal |
+| Jornada bruta de até 240 minutos | Dedução zero |
+| Intervalo fixo ou múltiplas pausas posicionais | Conserva o cálculo pelos marcos |
+| Intervalo livre com célula | Exige `dna.intervalo_livre is True` |
+| Intervalo livre sem célula | Consulta o modo cadastrado no template |
+
+Referências: `app/ponto/juiz_batida.py:153-157,262-264,298-325`, `app/escala/utils.py:2480-2500`.
+
+A alteração escalar abrange as famílias contínuas comercial e 12x36, inclusive suas representações previstas pelo juiz. Exclui intermitente e turno efetivamente partido. `app/ponto/juiz_batida.py:298-313`.
+
+## 3. Por que somente dezembro?
+
+**O mecanismo está identificado. A distribuição dos dias afetados em produção permanece [nao verificado].**
+
+A grade tem quatro comportamentos relevantes:
+
+| Estado do dia | Previsto utilizado |
+|---|---|
+| Ata com previsto lavrado | Valor da ata |
+| Célula de trabalho sem previsto lavrado | Autoridade cadastral alterada pela f19 |
+| Sem célula | Zero na parcela da grade |
+| Fora do vínculo | Zero |
+
+`app/escala/services/leitor_celula.py:515-551`.
+
+O cartório em lote seleciona dias anteriores a hoje, e a porta unitária recusa dias futuros. A lavratura de hoje depende também do encerramento do turno e dos marcos vencidos. `app/ponto/management/commands/processar_cartorio.py:52-69`, `app/ponto/services/cartorio.py:2439-2462,2493-2498`.
+
+Com o corte padrão 21, o relógio da coleta, 19/12/2026 às 14h, produz estas janelas:
+
+| Competência | Janela | Situação |
+|---|---|---|
+| 10 | 21/09–20/10 | Passada |
+| 11 | 21/10–20/11 | Passada |
+| 12 | 21/11–20/12 | Em curso |
+
+`app/ponto/janelas.py:22-69`.
+
+O corte varia por empresa. Outubro e novembro estão integralmente passados para todos os cortes admitidos. Dezembro contém dias futuros se o corte for maior ou igual a 21. Os cortes efetivos das empresas estão [nao verificado].
+
+A grade percorre a janela inteira, inclusive o futuro, pois `grade_do_fechamento` recebe a competência sem repassar o `agora` da coleta. `app/folha/export.py:329-338`, `app/escala/services/leitor_celula.py:513-540`.
+
+A seleção do vínculo respeita sua vigência e a escala geradora da célula. `app/escala/utils.py:2343-2358`, `app/escala/alimentacao.py:213-224,284-298`.
+
+**Limite da conclusão:** a hipótese de dezembro concentrar células ainda sem previsto lavrado é consistente com o código. Também podem existir dias passados nessa condição. As datas, atas e vigências dos 160 casos estão [nao verificado].
+
+O próprio x_1 registra:
+
+| Competência | Universo | Lacunas de previsto | Mudanças verificáveis |
+|---|---:|---:|---:|
+| 10 | 698 | 9 | 0 |
+| 11 | 654 | 9 | 0 |
+| 12 | 603 | 7 | 160 |
+
+Fonte: x_1, seções `EXPORTACAO_E_GUARDA`, `COMPETENCIA` e `LACUNAS`. As 125 lacunas abrangem cinco campos que o escritor torna indisponíveis diante de uma grade sem resposta. `app/ponto/services/fechamento.py:1367-1372`.
+
+## 4. Independência entre previsto e realizado
+
+**A mudança escalar preserva essa propriedade.** Seus insumos são família, modo de intervalo, jornada bruta cadastrada e duração nominal. A presença ou duração de batidas fica fora dessa conta. `app/ponto/juiz_batida.py:298-325`, `app/escala/utils.py:1784-1796,2497-2500`.
+
+Existe uma exceção preexistente no tratamento do intermitente, cujo previsto na grade nasce dos pares efetivos. A dedução nova exclui essa família. `app/escala/utils.py:1679-1723`, `app/ponto/juiz_batida.py:303-308`.
+
+Há um selo que especifica previsto constante de 480 minutos diante de realizações distintas. `app/ponto/tests/test_intervalo_regressoes_f15.py:63-105`. Execução do teste [nao verificado].
+
+## 5. Qual valor está certo?
+
+Para um dia que satisfaz as guardas da nova regra, **o previsto líquido da f19 é o devido**.
+
+Exemplos sintéticos com jornada cadastral de 07h às 19h:
+
+| Duração cadastrada | Main | f19 | Delta diário |
+|---:|---:|---:|---:|
+| 60 min | 720 | 720 − 60 = 660 | −60 |
+| 120 min | 720 | 720 − 120 = 600 | −120 |
+| 140 min | 720 | 720 − 140 = 580 | −140 |
+
+`app/escala/utils.py:2445-2451,2497-2500`, `app/ponto/juiz_batida.py:262-264`.
+
+Os deltas mensais também podem resultar de vários dias. Dois dias com pausa de 70 minutos produzem −140 no fechamento. A decomposição real dos colaboradores do x_1 está [nao verificado].
+
+Há ainda uma precisão aritmética importante no x_1. **9.905 não é múltiplo de 20.** Portanto, as três magnitudes exibidas, 60, 120 e 140, são insuficientes para explicar o agregado. A distribuição completa está [nao verificado].
+
+## 6. Defeito ou correção devida?
+
+**Correção devida na declaração do previsto**, condicionada ao cadastro vigente.
+
+A L-032 determina a retirada do intervalo cadastrado da jornada. O corte `INTERVALO-TURNO-CURTO-1712-1710` estabelece a guarda superior a quatro horas. `app/docs/LEIS.md:82`, `app/docs/CORTES.md:719`.
+
+A origem corrigida é a dedução ausente em `app/escala/utils.py:2497-2500`. Existe teste que fixa 720 − 60 = 660 em `app/ponto/tests/test_intervalo_regressoes_f17.py:87-97`.
+
+O RED complementar pela porta real seria uma célula de trabalho sem previsto lavrado, jornada de 720 minutos e pausa livre de 60. Chamar `recalcular_fechamento_mes` com `somente_leitura=True` e `calcular_devido=True` deve produzir parcela de 660 minutos. O mutante que faz `duracao_descontada_do_dia` devolver zero deve produzir 720 e derrubar o selo. Execução [nao verificado].
+
+A certificação individual dos 160 ainda requer o cadastro de cada dia. O DNA congela o modo e os marcos, enquanto a duração numérica vem do template selecionado. `app/ponto/management/commands/gerar_celulas.py:104-113`, `app/ponto/juiz_batida.py:153-157`.
+
+## 7. Sonda curta de leitura
+
+Acrescentar ao observador existente em x_2, nas duas árvores, a captura da grade efetivamente consumida pelo escritor. Na f19, capturar também a resposta escalar do juiz. `app/ponto/services/fechamento.py:1285-1287,1319-1322`, `app/ponto/juiz_batida.py:315-325`.
+
+```python
+from contextlib import nullcontext
+from folha import export
+from ponto import juiz_batida as juiz
+
+grade_real = export.grade_do_fechamento
+desconto_real = getattr(juiz, "duracao_descontada_do_dia", None)
+grades = {}
+
+def observar_grade(fech):
+    parcelas = {}
+
+    def observar(te, dia, bruto, *, celula):
+        desconto = desconto_real(te, dia, bruto, celula=celula)
+        parcelas[dia] = {
+            "bruto": bruto,
+            "nominal": te.intervalo_duracao_min,
+            "desconto": desconto,
+            "tipo_escala": te.pk,
+            "geradora": celula.escala_geradora_id if celula else None,
+        }
+        return desconto
+
+    contexto = (
+        patch.object(juiz, "duracao_descontada_do_dia", new=observar)
+        if desconto_real else nullcontext()
+    )
+
+    with contexto:
+        grade = grade_real(fech)
+
+    grades[fech.colaborador_id] = {
+        d["data"].isoformat(): {
+            "tipo": d["tipo_dia"],
+            "celula": d.get("celula_id"),
+            "previsto": d["minutos_previstos"],
+            "parcela": d["minutos_previstos"] or 0
+            if d["tipo_dia"] in ("trabalho", "ausencia") else 0,
+            **parcelas.get(d["data"], {}),
+        }
+        for d in grade["dias"]
+    }
+    return grade
+```
+
+Adicionar `patch.object(export, "grade_do_fechamento", new=observar_grade)` ao `with` existente de x_2 e incluir `grades.get(cid)` na saída de cada colaborador.
+
+Comparar pelo identificador `(competencia, empresa, cid, dia)` e emitir somente parcelas divergentes, conferindo:
+
+- Soma dos deltas diários igual ao delta mensal de cada fechamento.
+- Total de 160 fechamentos e −9.905 minutos.
+- Mapas ausentes e campos indisponíveis registrados como lacunas.
+
+A conferência reproduz a soma do escritor, conforme `app/ponto/services/fechamento.py:1319-1322`. A sonda foi descrita, sua execução permanece [nao verificado]. Nenhum arquivo foi criado, alterado ou apagado.
 
 ## 19/12 15:32 · sessao 2a3e136898bf · - · - · origem=Ronald (tmux)
 
@@ -2515,238 +2690,4 @@ A criação, atualização e vinculação estão centralizadas no serviço. (`ap
 
 A correção do DESENHO deve passar por reconferência conforme o rito do aval conferido. (`CLAUDE.md:221-225`).
 
-## 19/12 14:24 · sessao e0b97eafa803 · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
-
-RESUMO: achado 2 | proximo: medir por sitio e fechar o escopo das portas | onde: app/chamados/juizes.py:2101
-
-OBRA: VINCULO-DE-HOJE-FORA-DO-CENSO  
-BASE informada: `e3b107e69bf13fb63ffcf5fb36df95c6291a3f70`. Identidade Git da cópia [nao verificado].
-
-## 1. A lei existente e o censo
-
-Há duas classes de defeito demonstráveis pelo código: seleção temporal do vínculo e autorização de acesso ao colaborador. `app/escala/alimentacao.py:240-298`, `app/colaboradores/mixins.py:238-265`.
-
-As autoridades existentes são:
-
-| Pergunta | Autoridade |
-|---|---|
-| Qual vínculo responde pelo dia? | `app/escala/alimentacao.py:240-298` |
-| O vínculo declarado cobre a data? | `app/escala/alimentacao.py:213-237` |
-| Qual vínculo representa a janela do fechamento? | `app/ponto/services/fechamento.py:133-152` |
-| Quais eram os marcos do dia? | `app/escala/models.py:1245-1276` |
-| Quais colaboradores o solicitante pode acessar? | `app/colaboradores/mixins.py:238-265` |
-| O solicitante pode praticar a ação? | `app/colaboradores/mixins.py:322-331` |
-
-**O censo já tem uma lista nominal da dívida.** O `ABERTO` do selo de 27/10 está em `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:203-252`. Seus limites de detecção estão declarados em `:8-28`.
-
-Uma precisão sobre o anexo x_1: o censo dos tomadores da geradora está em `app/escala/tests/test_contract_juiz_escala.py:102-126`. O censo da pergunta 2 procura cópias do predicado de vigência, envolvendo início e fim, em `app/core/censo_pergunta2.py:10-20,70-117`. Consultas secas por `ativa=True` podem escapar dessas duas contagens.
-
-### Sítios com `.first()` e pergunta temporal
-
-**Entrada** abaixo corresponde ao terceiro item da ENTRADA-DE-OBRA, isto é, a possibilidade de corrigir na origem. O segundo item, quantidade de colaboradores, dias e dinheiro exportado errado, permanece [nao verificado] para todos os sítios. `CLAUDE.md:233-238`.
-
-| ID | Sítio | Dia perguntado e efeito demonstrável | Já faz? / Entrada |
-|---:|---|---|---|
-| 1 | `app/ponto/services/espelho.py:45-51` — `piso_visual` | O drawer pede duas competências e eleva o início à data do vínculo ativo. Pode suprimir dias válidos do vínculo anterior. `app/colaboradores/services/drawer.py:108-135`. | Parcial. Espelho e cartão já protegem a janela pedida em `app/ponto/services/espelho.py:1295-1302`. Cabe no recorte do drawer pela L-037, `app/docs/LEIS.md:87`. |
-| 2 | `app/chamados/juizes.py:2090-2117` — `_marco_esperado_da_grade` | `perg.data_evento`. Lê o template ativo diretamente, inclusive ignorando o DNA daquele dia. Pode classificar uma resposta correta como implausível e impedir validação ou materialização. `app/chamados/services/validacao.py:794-820`, `app/chamados/services/materializacao.py:219-223`. | Não. Cabe na origem, perguntando ao vínculo do dia e aos marcos congelados. |
-| 3 | `app/colaboradores/views.py:2346-2416` — `agenda_modal_view` | Semana histórica solicitada. Sem ativo, pode exibir “sem escala” apesar de existir vínculo histórico. Com ativo, os métodos já consultam a célula. `app/escala/models.py:1216-1276`, `app/templates/colaboradores/partials/agenda_modal.html:118-133`. | Parcial. Cabe no leitor da semana. |
-| 4 | `app/colaboradores/services/calendario.py:382,634-648` — `contexto_calendario` | Janela solicitada. Verifica cobertura das duas pontas, mas pode restringir a foto de folgas ao ativo. A precedência completa as geradoras faltantes sem necessariamente completar a foto. `app/ponto/precedencia.py:380-434`. Quando `trabalha=None`, isso pode alterar a resposta. `app/escala/models.py:1430-1431,1844-1847`. | Parcial. Cabe na alimentação já existente. |
-| 5 | `app/escala/services/furos_diarios.py:18-51` — `apurar_colab` | `[ini, min(fim, ontem)]`. A régua suspeita do ativo pode calar toda a janela, inclusive dias de outro vínculo confiável. O escritor pode apagar os `FuroDiario` omitidos. `app/ponto/portas/celula.py:1877-1905`. | Não. Cabe na origem, preservando o predicado da régua de `app/escala/regua_defesa.py:618-631`, com o vínculo do dia. |
-| 6 | `app/escala/services/furos_diarios.py:289-321` — `universo_empresa` | Competência da referência solicitada, até o dia anterior. Classifica quem não tem apuração como sem escala, limbo ou suspeita pelo ativo. Há navegação histórica real em `app/relatorios/views.py:1677-1705`. | Parcial. A consulta diária já lê célula. Cabe na origem da classificação. O pendente específico de `sem_dia` está declarado em `:319-321`. |
-| 7 | `app/chamados/services/desvio_escala.py:45-99` — `medir_desvio` | Marcos dos últimos 14 dias contra batidas de 84 dias. Pode omitir quem ficou sem ativo ou confrontar amostras de regimes diferentes. O resultado chega ao explicador. `app/chamados/services/explicador.py:200-201`. | Parcial. Marcos já leem DNA. Cabe na escolha da referência e na atribuição da amostra. |
-| 8 | `app/escala/services/impacto_troca.py:22-48` | Trecho histórico da troca, limitado a 60 dias. Pode alterar o conjunto de furos anteriores à troca quando falta célula ou ativo. O aviso é consumido em `app/colaboradores/services/vinculo.py:167-177`. | Parcial. A célula existente já prevalece em `app/escala/models.py:1216-1243`. Cabe na origem da comparação. |
-| 9 | `app/ponto/management/commands/reconciliar_fantasmas.py:168-194` | Dia do fato do chamado vivo. A escala ativa alimenta diagnóstico textual de completude. A decisão já consulta o núcleo em `:229-240`. | Decisão já faz. O diagnóstico pode divergir. Cabe no leitor; dinheiro errado [nao verificado]. |
-| 10 | `app/ponto/management/commands/detectar_intervalo_ausente.py:116-144` | Dias de chamados vivos de intervalo. A ausência de ativo pode impedir a leitura da premissa histórica. `furos_intervalo` já lê a ata em `:29-87`. | Parcial. Cabe no gate de entrada. O cron usa alarme, `app/config/crons.py:533`. |
-| 11 | `app/inteligencia/calculadores.py:300-345` — `_calc_escalas_desvio` | Últimos 30 dias até ontem. O filtro por intermitente, a exclusão por ausência de ativo e o rótulo vêm de hoje. | Parcial. A grade e `template_suspeito` já respondem pela célula em `:329-330`. Cabe no gate e no rótulo. |
-
-### Seleções em lote com o mesmo defeito
-
-Esses sítios fazem a seleção equivalente por dicionário ou relacionamento. O `Meta.ordering` do vínculo é `-data_inicio`. Uma compreensão que sobrescreve a chave do colaborador pode acabar conservando o ativo mais antigo quando há múltiplos ativos. `app/escala/models.py:1150`.
-
-| ID | Sítio | Efeito e pergunta | Já faz? / Entrada |
-|---:|---|---|---|
-| 12 | `app/escala/services/furos_diarios.py:116-157` | `ranking(eixo='template')`: atribui os furos do período aos templates ativos de hoje. Pode multiplicar a contribuição com múltiplos ativos. | Não. Cabe na origem do agrupamento. Chamador real [nao verificado]. |
-| 13 | `app/ponto/services/fechamento_lista.py:67-85,135` | Competência selecionada. Coluna escala e indicador sem escala podem refletir hoje. | Prontidão e classificação do TXT já utilizam as autoridades existentes, `:80-98`. Cabe na coluna ou na indicação de sua referência temporal. |
-| 14 | `app/escala/management/commands/celulas_contra_o_template.py:25-40` | Células geradas de dias passados contra template ativo. Pode acusar trabalho onde o template atual declara folga. | Não. Cabe na origem do diagnóstico. |
-| 15 | `app/escala/services/cadastro_realidade.py:270-327` | C2 compara jornada declarada atual com dias fechados da janela examinada. Pode atribuir o defeito ao template errado. | Parcial. `periodos_do_dia` consulta a geradora, mas ainda consome o template recebido para intervalo. `app/ponto/juiz_batida.py:249-259,375,417,438`. |
-| 16 | `app/escala/services/meio_periodo.py:120-219` | Fins de semana dos últimos 60 dias. Atribui a observação ao template e posto atuais. Pode dirigir a correção à escala errada. | Não. Cabe no agrupamento da observação pelo vínculo do dia. |
-| 17 | `app/ponto/management/commands/fechar_chamados_meio_periodo.py:44-113` | Dia passado do chamado. Usa override e duração do template ativo para decidir os candidatos a fechamento. | Não. Cabe na seleção do template do fato. Execução manual em produção [nao verificado]. |
-| 18 | `app/folha/services/ranking_he.py:130-164` | Competência solicitada. O filtro de ciclo atual pode alterar os colaboradores e a soma de HE exibida. | Não quanto ao filtro. A HE individual permanece lida do fechamento gravado. Cabe na referência da competência. |
-| 19 | `app/ponto/services/bordas_realizado.py:54-89` | Dias da janela do vigia. Usa modalidade de intervalo livre do ativo para o realizado histórico. | Parcial. Já existe composição pelo vínculo diário em `app/ponto/services/espelho.py:262-281`. |
-| 20 | `app/ponto/services/piso_intervalo.py:18-71` | Janela solicitada. Seleciona modalidade de intervalo e marcos de borda pelo ativo. Pode alterar os pares apontados pelo diagnóstico. | Parcial. O pareamento e o piso já são autoridades existentes. Cabe na alimentação temporal. |
-
-O caso de maior consequência persistida desta família, demonstrável por leitura, é o ID 5. Há dois caminhos até o escritor de furos: a apuração periódica e a reconciliação posterior à alteração de vínculo. `app/escala/services/furos_diarios.py:89-102`, `app/colaboradores/services/pos_vinculo.py:86-93`, `app/ponto/portas/celula.py:1890-1905`. Sua incidência atual e sua posição por quantidade afetada [nao verificado].
-
-### Sítios do inventário antigo que precisam de outro veredito
-
-| Sítio | Veredito pela cópia |
-|---|---|
-| `app/ponto/portas/regen_exportada.py:225-280` | **Já faz.** Usa `vinculo_cobre_a_data` e monta trechos por vínculo. A pergunta desta porta é sobre o cadastro que regenerará a célula. |
-| `app/ponto/services/faltas_de_hoje.py:28-42` | Pergunta explicitamente o dia corrente do vigia. |
-| `app/ponto/services/abriu_nao_bateu.py:104-140,182-203` | O chamador utiliza hoje. |
-| `app/ponto/services/espelho.py:204-244` | Cabeçalho lê hoje, inclusive ao navegar em competência antiga. `app/ponto/views.py:201-222`. Necessidade de representar outro dia nesse cabeçalho [nao verificado]. |
-| `app/folha/views_retrato.py:19-27,89-125` | Junta explicitamente cadastro na hora da exibição. Necessidade de filtro histórico [nao verificado]. |
-| `app/holerite/views.py:279-313,552-584` | Leitura de cadastro atual usada nas ações de entrega da competência. Necessidade de filtro histórico [nao verificado]. |
-| `app/api/views.py:887-950` | Hoje e próximos 14 dias. |
-| `app/colaboradores/views.py:2982-3030` | Disponibilidade de hoje aos próximos sete dias. |
-| `app/relatorios/pendencias.py:68-105` | Diagnóstico do regime atual contra o observado, finalidade expressa em `app/escala/regua_defesa.py:118-170`. |
-| `app/ponto/worklist.py:54-75` | Posto é rótulo atual. O gap vem da ata, `:11-35`. |
-| `app/ponto/management/commands/censo_fase_12x36.py:404-428` | O ramo manual de cura utiliza o ativo ao montar o POST da virada histórica. O cron usa `--lavrar`, `app/config/crons.py:692-693`. Uso do ramo de cura em produção [nao verificado]. |
-| `app/relatorios/management/commands/diff_extrato_parcial.py:102-131` | Baseline deliberada de comparação. |
-| `app/ponto/management/commands/diff_espelho_alimentacao.py:87-111` | Baseline deliberada de comparação. |
-
-## 2. Porta ENTRADA-DE-OBRA
-
-A regra exige obrigação estrutural, incidência medida e solução na origem. Abaixo de dez colaboradores, sem dinheiro errado já exportado, determina saída simples. `CLAUDE.md:233-238`.
-
-- **Já faz:** há correções completas e parciais identificadas nas tabelas. O caso mais evidente de dívida encerrada é `regen_exportada`. `app/ponto/portas/regen_exportada.py:225-280`.
-- **Quanto afeta:** o anexo x_1, reproduzido em `app/docs/BACKLOG.md:1953`, não fornece a incidência dos sítios por colaborador e dia. Colaboradores afetados, dias e dinheiro errado exportado [nao verificado].
-- **Cabe na origem:** os leitores diários têm autoridade existente em `app/escala/alimentacao.py:240-298`. A referência do fechamento existe em `app/ponto/services/fechamento.py:133-152`. Nos rótulos, deve-se observar a pergunta efetivamente contratada por cada tela.
-
-**Nenhum novo construtor temporal tem a entrada quantitativa demonstrada.** `CLAUDE.md:233-238`.
-
-As leis L-002, L-020, L-037 e L-099 respondem respectivamente pela autoridade única, pelo DNA congelado, pela janela pedida e pela distinção entre defeito estrutural e dado. `app/docs/LEIS.md:60,71,87,124`. As correções temporais demonstradas dispensam pergunta de lei nova.
-
-## 3. Itens 4 e 5 — acesso entre empresas
-
-**Sim, existem portas reais com quebra de escopo demonstrável pelo código.** O alcance demonstrado é entre empresas do mesmo tenant. A ocorrência de acesso indevido efetivo em produção [nao verificado]. `app/colaboradores/mixins.py:238-265`, `app/config/settings/saas.py:67-78`.
-
-### Item 4 — pendências de disputa
-
-Caminho do pedido até a resposta:
-
-1. A URL chega a `pendencias_disputa`, protegida somente por autenticação. `app/colaboradores/urls.py:85`, `app/colaboradores/views.py:3167-3171`.
-2. `coletar()` consulta disputas abertas globalmente. `app/chamados/relatorios_disputa.py:47-52`.
-3. A coleta devolve IDs, identificação do colaborador, idade e motivos. `app/chamados/relatorios_disputa.py:55-60`.
-4. O template expõe essas informações e o link da gaveta. `app/colaboradores/views.py:3178-3184`, `app/templates/colaboradores/partials/pendencias_disputa.html:4-12`.
-5. Ao abrir o link, a gaveta exige a ação e a visibilidade do colaborador. `app/colaboradores/views.py:3105-3114`.
-
-Portanto, **o resumo já contém divulgação fora do escopo, enquanto a gaveta de destino barra o acesso**. A correção cabe na consulta que alimenta o resumo. `app/chamados/relatorios_disputa.py:47-60`.
-
-### Item 5 — portas irmãs
-
-| Porta real | Caminho até a resposta ou escrita |
-|---|---|
-| Calendário | `app/colaboradores/urls.py:24` → ação e consulta global por PK em `app/colaboradores/views.py:2081-2117` → turnos e retratações em `app/colaboradores/services/calendario.py:357-364` → dados exibidos em `app/templates/colaboradores/partials/_calendario_grade.html:69,141,145`. |
-| Regularização | `app/colaboradores/urls.py:87` → permissão de ação e PK global em `app/colaboradores/views.py:3118-3164` → criação de chamado, regularização e itens em `app/chamados/regularizacao_ext.py:234-262`. |
-| Fila humana do flip | `app/ponto/urls.py:65` → `app/ponto/views.py:3498-3508` → coleta global de batidas e perguntas em `app/ponto/services/flip_auto.py:31-47,122-158` → nomes, IDs, dias e contadores em `app/templates/ponto/flip_fila.html:6-17`. |
-| Resolver dia | `app/ponto/urls.py:58` → consulta global do colaborador em `app/ponto/views.py:3512-3525` → despacho F1A ou veredito em `:3542-3576` → escritores de batida ou ausência em `app/ponto/services/veredito_celula.py:484-507`. |
-| Feriado vira trabalho | `app/ponto/urls.py:59` → ação e consulta global por PK em `app/ponto/views.py:3612-3631` → calendário e escritor em `:3641-3654` → persistência e trilha em `app/ponto/portas/celula.py:748-761`. |
-
-Há irmãs imediatamente anteriores ao trecho citado no anexo:
-
-- Detalhe geográfico por batida, com leitura de coordenadas. `app/ponto/views.py:3419-3430`, `app/ponto/presenca.py:108-130`.
-- Flip, retratação e desfazer retratação, com consulta global por PK. `app/ponto/views.py:3434-3468`.
-- A decisão de par relâmpago já verifica visibilidade na porta. `app/ponto/services/par_relampago_na_lista.py:385-415`.
-
-A autorização de ação, isoladamente, permite que uma supervisão habilitada para regularizar ou editar escalas alcance essas consultas globais. `app/colaboradores/mixins.py:322-331,355-362`.
-
-**A lei de acesso existe.** O precedente explícito da gaveta exige `ver_cadastro` e `get_colaboradores_visiveis`. `app/docs/RELATO.md:1197`, `app/colaboradores/views.py:3105-3114`.
-
-Também existem `get_postos_visiveis`, que responde pelo recorte de postos, e `empresas_visiveis`, que responde pelo universo de empresas dos filtros de UI. `app/colaboradores/mixins.py:200-235`, `app/colaboradores/queries.py:78-87`. Para as portas examinadas, a autoridade diretamente aplicável ao objeto solicitado é `get_colaboradores_visiveis`.
-
-## 4. Sonda de leitura
-
-A sonda abaixo usa as janelas das empresas e a autoridade diária real. Nos sítios de cálculo agregado, conta divergências nas entradas que alimentam os diagnósticos. Nos sítios em que é possível comparar diretamente a resposta, estreita a contagem ao efeito observado pela função real. `app/ponto/janelas.py:66-75`, `app/escala/alimentacao.py:346-370`, `CLAUDE.md:29-30`.
-
-Saída por linha: `ID_SITIO COMP N_COLABS N_DIA_COLABS IDS...`.
-
-O ID `90` acrescenta a população potencialmente exposta pelo resumo de disputas, usando os dias dos fatos associados às disputas fora do escopo. Acessos efetivamente realizados dependem de logs [nao verificado].
-
-Executar no shell Django do tenant pretendido. A transação é explicitamente de leitura. Execução da sonda e resultados [nao verificado].
-
-```python
-import datetime as dt
-import logging
-from collections import defaultdict
-
-from django.db import connection, transaction
-from django.utils import timezone
-from django.contrib.auth import get_user_model
-
-from colaboradores.models import Colaborador
-from colaboradores.mixins import get_colaboradores_visiveis
-from colaboradores.queries import colaboradores_em_operacao
-from chamados.models import ChamadoColaborador, PerguntaDisputa
-from chamados.catalogo.motor import VIVOS
-from chamados.juizes import (
-    dia_do_fato, _marco_faltante, _marco_esperado_da_grade,
-    ausencia_parcial_cobra_o_resto,
-)
-from chamados.relatorios_disputa import coletar
-from chamados.services.desvio_escala import (
-    medir_desvio, _batidas_do_periodo, _marcos_min,
-)
-from core.constants import isento_ponto
-from core.feriados import feriados_do_colab
-from escala.models import EscalaColaborador, AgendaDia, FuroDiario
-from escala.alimentacao import (
-    celulas_do_periodo, escalas_do_periodo, folgas_do_periodo,
-    vinculos_dos_dias, vinculo_cobre_a_data,
-)
-from escala.regua_defesa import rotulo_regua_para_espelho
-from escala.services.leitor_celula import grade_da_celula
-from escala.services.furos_diarios import apurar_colab, _furos_do_dia
-from escala.services.impacto_troca import _trabalhados, JANELA
-from escala.services.meio_periodo import _jornada_min, CICLOS_SEM_DIA_DA_SEMANA
-from ponto.janelas import janela_fechamento, janela_atual, janela_anterior
-from ponto.services.espelho import piso_visual
-from ponto.services.fechamento import (
-    universo_da_competencia, vinculo_de_referencia,
-)
-from ponto.precedencia import fatos_do_periodo
-from ponto.models import FechamentoMensal
-from ponto.juiz_batida import periodos_do_dia
-from ponto.propositor import template_suspeito
-from ponto.turnos import dias_das_batidas_identificadas, turnos_do_colab
-from ponto.management.commands.reconciliar_fantasmas import (
-    MODULOS_ALVO, _completude,
-)
-from ponto.management.commands.detectar_intervalo_ausente import (
-    MODULO_ORIGEM, furos_intervalo, premissa_morta, FATO_FURO_INTERVALO,
-)
-from ponto.management.commands.fechar_chamados_meio_periodo import MODULOS
-from ponto.supra_juiz import perguntas_que_seguram_csf
-
-logging.disable(logging.CRITICAL)
-hoje = timezone.localdate()
-um = dt.timedelta(days=1)
-
-
-def dias(ini, fim):
-    return (ini + i * um for i in range(max(0, (fim - ini).days + 1)))
-
-
-def pk(ec):
-    return getattr(ec, 'pk', None)
-
-
-def tipo(ec):
-    return ec.tipo_escala if ec else None
-
-
-def ciclo(ec):
-    return getattr(tipo(ec), 'tipo_ciclo', None)
-
-
-def marcos(ec, d):
-    return ec.marcos_do_dia(d) if ec else (None,) * 4
-
-
-def agenda_prevista(ec, d):
-    trabalho = ec.eh_dia_trabalho(d) if ec else None
-    return trabalho, marcos(ec, d)[:2] if trabalho else (None, None)
-
-
-def marco_para_comparacao(p, ec, d, t):
-    hi, hf, hii, hfi = marcos(ec, d)
-    if p.motivo == 'intervalo_saida':
-        alvo = hii or hf
-    elif p.motivo == 'intervalo_volta':
-        alvo = hfi or hi
-    else:
- 
-
-[truncado em 20000 de 39364 caracteres]
-
-_5066 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5067 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
