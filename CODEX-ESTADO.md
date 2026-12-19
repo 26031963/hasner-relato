@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:49** · publicado em **19/12/2026 09:50** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:51** · publicado em **19/12/2026 09:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:51 · sessao 5c231a56edc3 · - · - · origem=Ronald (tmux)
+
+### Entradas remanescentes
+
+| Entrada | Público e situação |
+|---|---|
+| Meu Atendimento, nova solicitação (`app/templates/chamados/meu_atendimento.html:48`) | Colaborador, com flag da empresa ligada. Ativa. |
+| Meu Atendimento, aba Pendências vazia (`app/templates/chamados/meu_atendimento.html:122`) | Colaborador, com flag ligada e nenhuma pendência visível. Ativa. |
+| Meu Atendimento, aba Solicitações vazia (`app/templates/chamados/meu_atendimento.html:139`) | Colaborador, com flag ligada e nenhuma solicitação. Ativa. |
+| Lista parcial sem tickets (`app/templates/chamados/partials/tabela_chamados.html:64`) | Qualquer usuário autenticado. Endpoint ativo (`app/chamados/urls.py:14`, `app/chamados/views.py:345–373`). Chamador habitual [nao verificado]. |
+| Central de Atendimento (`app/templates/chamados/painel_gestao.html:17`) | Gestão, conforme `app/chamados/views.py:38–41,756–760`. |
+| Dashboard2, Justificar Ausência (`app/templates/core/dashboard2.html:137`) | Ramo não staff do dashboard de gestão. Colaborador comum recebe dashboard v2 (`app/core/views.py:224–227,269–270`). |
+| Painel de justificativa sem chamado vinculado (`app/templates/ponto/partials/painel_justificativa.html:104`) | Usuário com `ver_justificativas`, tela de gestão (`app/ponto/views.py:1650–1656,1684–1687`). |
+| Bater Ponto, justificar saída esquecida (`app/templates/ponto/bater_ponto.html:167,197`) | Template legado. A view atual seleciona triagem ou v2 (`app/ponto/views.py:244–253,348–376`). |
+| Formulário de justificativa vazio (`app/templates/ponto/justificativa_form.html:21`) | Colaborador, sem turno oferecido nem dia de cobrança. Ativo e previsto no teste `app/ponto/tests/test_envio_justificativa_unico.py:501–505`. |
+| Redirecionamento de Justificar (`app/ponto/views.py:1587`) | Colaborador sem dia de cobrança elegível e sem justificativa pendente. Ativo pelos ícones dos dashboards (`app/templates/core/dashboard_colaborador.html:97`, `dashboard_colaborador_v2.html:82`). |
+
+As três entradas do Meu Atendimento dependem da flag por empresa, desligada por padrão (`app/chamados/views.py:650–677`, `app/chamados/services/solicitacoes_no_app.py:1–19`). Configuração efetiva [nao verificado]. O recorte das pendências admite chamados vivos fora da lista (`app/chamados/services/janela_colab.py:49–74`).
+
+Os dois fallbacks de Justificar admitem cobrança viva fora dos módulos cobertos ou sem dia canônico (`app/chamados/catalogo/modulos.py:83`, `app/ponto/services/justificativa.py:16–44`). Uma cobrança coberta com dia válido conduz ao formulário próprio.
+
+O formulário livre continua acessível diretamente a usuários autenticados, exigindo vínculo com colaborador no POST (`app/config/urls.py:28`, `app/chamados/urls.py:11`, `app/chamados/views.py:146–219`).
+
+**Persistência.** A entrada de navegação não é gravada. O POST transmite módulo, assunto, descrição e classificação, e cria um chamado novo (`app/templates/chamados/form_abertura.html:19–23,76,83,114`, `app/chamados/views.py:168–207`, `app/chamados/services/abertura.py:47–65`). A trilha registra nascimento, módulo e via `criar` (`app/chamados/models.py:1197,1319–1322`). A atribuição dos 579/405 casos a entradas específicas permanece [nao verificado].
+
+Qualquer entrada acessível que termine em POST próprio válido de módulo `chamados` pode continuar produzindo chamado solto com cobrança viva (`app/chamados/services/abertura.py:47–65`, `app/chamados/models.py:1156–1196`, `app/chamados/catalogo/modulos.py:149–150`). A MSG-0 cobre a justificativa formal. A porta única do servidor pertence à MSG-1 (`app/docs/BACKLOG.md:2693–2694`). A meta agregada de novos casos perto de zero depende dessa etapa, e a taxa pós-pouso permanece [nao verificado].
 
 ## 19/12 09:49 · sessao be2cd17538ac · - · - · origem=Ronald (tmux)
 
@@ -1604,14 +1631,4 @@ A geometria proposta fecha um par de 240 minutos sem sobreposição com o interv
 - L-092 e L-094 disciplinam competência exportada e impacto monetário. (`app/docs/LEIS.md:127,114`)
 - L-110 determina o gabarito pela regra aplicada ao cadastro e às batidas. (`app/docs/LEIS.md:138`)
 
-## 19/12 09:03 · sessao 3566f8b4fc01 · - · - · origem=Ronald (tmux)
-
-**HERANÇA da main, dono ESTRUTURA.** O teste F7c já documenta e mantém como `expectedFailure` o mesmo defeito do 12x36 curto, cujo motor computa a pausa gozada dentro das horas trabalhadas. [app/ponto/tests/test_o280_bateria_da_lei.py:2087] [nao verificado]
-
-O caso pertence à obra INTERVALO-PRE-ASSINALADO-CONTRATO, que recebeu expressamente F7c e a trava dos 360 minutos. [app/docs/BACKLOG.md:2903] [app/docs/RELATO.md:10394]
-
-A cura mínima dos dois testes de SUPRIME é usar `((15, 0, 'E'), (19, 0, 'S'))`, esperar 240 minutos realizados na ata, quatro horas trabalhadas e saldo positivo de quatro horas. Preserva o teste da ausência sem envolver o defeito da pausa. [app/ponto/tests/test_abono_le_catalogo.py:217] [app/relatorios/tests/test_lavratura_parcial.py:140] [nao verificado]
-
-A comparação executada contra a main está [nao verificado], pois a cópia carece dos metadados Git. O diff fornecido e o teste F7c sustentam a origem herdada. [nao verificado]
-
-_4928 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4929 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
