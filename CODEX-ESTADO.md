@@ -1,7 +1,457 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:56** · publicado em **18/12/2026 21:58** (UTC-3)
+> Ultima resposta processada: **18/12/2026 22:01** · publicado em **18/12/2026 22:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 22:01 · sessao 334d17b2023f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: construir o núcleo determinável da fatia 2 e medir as duas lacunas restantes | onde: app/docs/CORTES.md:767
+
+## A. ESCOPO DO `!`
+
+**O aval foi restringido quanto à arquitetura, sem revogação integral da autorização para tocar o motor.** A cópia contém o corte de 18/12 às 16:15, inclusive seu texto integral. (`app/docs/PROMPTS.md:3700,4013`; `app/docs/CORTES.md:767`)
+
+O aval vigente autoriza retirar as decisões locais, transportar a resposta do juiz e consumi-la num único sítio. A linha c73 termina como medida. (`app/docs/CORTES.md:767`)
+
+| Sítio da seção 5 de x₁ | Situação do `!` |
+|---|---|
+| `motor_calculo_v2.py:625-677,725-769` | Autorizado para transportar a resposta e sua testemunha. |
+| `motor_calculo_v2.py:2741-2744` | Autorizado para entregar a resposta ao consumidor. |
+| `motor_calculo_v2.py:3068-3093` | Perde o `!` para desenvolver julgamento próprio do 12x36. Autorizado para retirar a derivação. |
+| `motor_calculo_v2.py:3530-3550` | Mesma restrição para o Comercial. |
+| `motor_calculo_v2.py:1089-1125,3100,3555` | Autorizado para consumir o abatimento noturno decidido pelo juiz e preservar o escritor da régua. A escolha local da distribuição perde o `!`. |
+
+Fundamento de todas as linhas da tabela — `app/docs/CORTES.md:767`; `CLAUDE.md:189-192`.
+
+Há três outras delimitações vigentes.
+
+- Dia L-084 conserva integralmente a resposta da main e segue para Cadastro × Realidade. (`app/docs/PROMPTS.md:3996`)
+- O contrato deve partir da main sem a PAR, inclusive sem herdar seu C9 oficial e sua HE por jornada. (`app/docs/CORTES.md:713`)
+- As sondas antigas c71 e c73 tiveram seu destino encerrado posteriormente. A entrega abaixo é um instrumento de custo para as lacunas identificadas neste contrato. (`app/docs/PROMPTS.md:4015`; `app/docs/RELATO.md:10389,10397`)
+
+Nenhuma proibição posterior localizada individualiza os endereços de x₁ por número de linha. A restrição é sobre a decisão que cada sítio pode exercer. (`app/docs/CORTES.md:767`)
+
+## B. LACUNAS
+
+### B.1. Crédito em jornada aberta
+
+**LACUNA REAL — composição financeira da pausa entre a parcela anteriormente paga e o crédito admitido.**
+
+| Comp. | Dias abertos avaliados / colabs | Crédito admitido / colabs | Conflito com par pago / colabs | Déficit candidato, min |
+|---|---:|---:|---:|---:|
+| 10 | 259 / 136 | 74 / 54 | 12 / 2 | 840 |
+| 11 | 278 / 154 | 100 / 70 | 3 / 3 | 790 |
+| 12 | 415 / 249 | 175 / 112 | 1 / 1 | 1.320 |
+| Total | 952 / 539 | **349 / 236** | 16 / 6 | **2.950** |
+
+Fonte — `x_4_censo.txt:40-66`. Os totais de colaboradores são pares colaborador–competência.
+
+Os créditos admitidos representam 92.883,5274 minutos trabalhados na main. Os 2.950 minutos de déficit são valores calculados nos candidatos, cujo efeito financeiro independente continua bloqueado. (`x_4_censo.txt:48,57,66`; `app/ponto/motor_calculo_v2.py:2838-2857`)
+
+**Candidatas examinadas**
+
+| Lei ou corte | Por que não completa a resposta |
+|---|---|
+| R3, BO-B-DIAPAGO-SE-CONTRADIZ | Determina o crédito dos pares fechados, rotulado, sem presumir saída. A composição da indenização com os períodos anteriormente valorados fica sem fórmula. (`app/docs/PROMPTS.md:1356-1358`) |
+| L-031 | Determina o suprimido e seu fundamento. Falta determinar como aplicá-lo uma única vez ao conjunto parcialmente pago. (`app/docs/LEIS.md:79-81`) |
+| L-032 | Determina a dedução da pausa. Falta estabelecer qual parte do crédito absorve uma dedução já incidente no outro período. (`app/docs/LEIS.md:82`) |
+| L-095 e L-007 | Determinam lavratura e escritor únicos. A quantidade financeira da recomposição permanece em aberto. (`app/docs/LEIS.md:65,115`) |
+| L-115 | Decide a saída posicional. A composição financeira permanece distinta dessa decisão geométrica. (`app/docs/LEIS.md:158`) |
+| L-131 | Determina o destinatário após o último vão reconhecido. Falta a regra de composição com períodos anteriormente pagos em jornada aberta. (`app/docs/LEIS.md:154`) |
+
+Existe uma guarda expressa para o conflito de geometria. No caso col749, o juiz responde 447 minutos, o motor conserva 351 e registra o conflito. Esse comportamento é selado pelo teste vigente. (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:221-232`)
+
+**Opções a medir**
+
+- **A:** conservar o crédito financeiro atual e encaminhar os conflitos ao DP.
+- **B:** recompor, uma única vez, a porção fechada conhecida da jornada e valorar nela a pausa e o suprimido.
+
+O volume de crédito admitido supera o limiar MENOS-E-MAIS nas três competências. A questão financeira merece medição. A proteção por exportação ou guarda desses dias está [nao verificado]. (`x_4_censo.txt:40-66`; `CLAUDE.md:233-239`)
+
+### B.2. Duração sem distribuição entre base HE, cauda e noturno
+
+**LACUNA REAL — distribuição quantitativa de uma pausa escalar entre trechos de natureza financeira diferente.**
+
+| Comp. | Duração sem distribuição base HE, dias / colabs | Dias com delta da classe parcialmente noturna / colabs |
+|---|---:|---:|
+| 10 | 460 / 61 | 511 / 61 |
+| 11 | 457 / 63 | 569 / 70 |
+| 12 | 429 / 66 | 427 / 74 |
+| Total | **1.346 / 190** | **1.507 / 205** |
+
+Fontes — `x_4_censo.txt:4,17,30`; `x_1_medida_frota.txt:54,74,96`, reproduzido em x₁.
+
+A interseção entre as duas colunas e o número exato de dias que exigem distribuição noturna estão [nao verificado]. Os 1.346 dias da primeira coluna têm zero ocorrências protegidas no censo publicado. (`x_4_censo.txt:4,17,30`) [nao verificado]
+
+**Candidatas examinadas**
+
+- **L-032:** estabelece quanto descontar do trabalhado integral. A localização de uma duração sem horário fica indeterminada. (`app/docs/LEIS.md:82`)
+- **L-097:** classifica a base e a cauda. Falta a fração da pausa escalar correspondente a cada trecho. (`app/docs/LEIS.md:117`)
+- **RAMO2-B-C2-RESPOSTA-PAUSA-2611-1600:** resolve a pausa cuja localização na cauda é conhecida, inclusive HE, indenização e pendência. A duração sem localização permanece sem distribuição. (`app/docs/PROMPTS.md:3071`)
+- **L-035 e L-036:** determinam a janela noturna, a prorrogação e a conversão legal. A quantidade escalar a retirar da parte noturna permanece em aberto. (`app/docs/LEIS.md:85-86`)
+- **INTERVALO-TURNO-CURTO-1712-1710:** determina quando incide a dedução da duração. A divisão entre os trechos permanece em aberto. (`app/docs/CORTES.md:719`)
+
+#### O sentido de «noturno como na base»
+
+O histórico da obra usa *base* para a árvore de referência da construção e para a base de incidência da HE. O aval de 11/12 não identifica um commit nem uma fórmula quantitativa de distribuição. (`app/docs/RELATO.md:325,2913`; `app/docs/PROMPTS.md:3718`; `app/docs/BACKLOG.md:2903`)
+
+A pergunta quantitativa já aparece no histórico como respondida. O registro da resposta localizada contém a remissão à base, sem revelar a quantidade a retirar do noturno. (`app/docs/RELATO.md:11149`; `app/docs/PROMPTS.md:3026,3718`)
+
+Na cópia atual, o noturno desconta os segmentos reconhecidos de pausa. Uma duração escalar sem segmentos carece desse abatimento. (`app/ponto/motor_calculo_v2.py:1089-1107,2167-2182`)
+
+| Situação | Julgamento |
+|---|---|
+| 19–07, pausa por duração de 60, sem prorrogação | T660. N de relógio entre 360 e 420. **Lacuna real** quanto ao valor exato. (`app/docs/LEIS.md:82,85-86`) |
+| 22–05, pausa por duração de 60, sem cauda | **DECIDIDO PELA LEI L-032, L-035 e L-036:** T360, N360 de relógio. Toda a presença descontável é noturna. (`app/docs/LEIS.md:82,85-86`) |
+| Pausa batida ou fixa com localização conhecida | **DECIDIDO PELA LEI L-032:** retirar a interseção alcançada, inclusive da parcela noturna correspondente. (`app/docs/PROMPTS.md:3990`; `app/ponto/motor_calculo_v2.py:121-139`) |
+
+O próprio histórico rejeitou N420 com T375 no caso parcialmente noturno da c25 e a remuneração noturna da pausa no caso 22–05. (`app/docs/RELATO.md:2913,2934`)
+
+Portanto, a remissão à base é ambígua para distribuição escalar mista. A jornada integralmente noturna, sem cauda, tem resposta aritmética única. O commit específico referido no aval de 11/12 está [nao verificado]. [nao verificado]
+
+**Opções a medir**, conforme x₁.
+
+- A — descontar primeiro da base HE, privilegiando a parcela diurna dentro de cada trecho.
+- B — ratear o desconto proporcionalmente entre os trechos trabalhados.
+
+Para bruto 780, base 720 e duração 60, A deixa base líquida 660 e cauda 60. B deixa base líquida 664,6154 e cauda 55,3846. O total trabalhado é 720 em ambas. A incidência na HE noturna pode ainda depender da posição da pausa dentro da base. (`app/ponto/motor_calculo_v2.py:399-472,1950-1975`)
+
+### B.3. Déficit com último gozo dentro de período fundido
+
+**Lacuna teórica, sem abertura de construção pelo MENOS-E-MAIS.**
+
+A L-131 resolve os vãos reconhecidos entre períodos distintos. Seu exemplo de 480 minutos trabalhados, devido 60 e dois vãos de 15 resulta em 0/0/30 de indenização. A expressão «período após o último vão» deixa em aberto o destinatário quando existe apenas um período fundido. (`app/docs/LEIS.md:154`)
+
+A L-031 determina o montante do déficit. A L-007 exige escrita única. Ambas deixam em aberto esse destinatário específico. (`app/docs/LEIS.md:65,80`)
+
+O censo integral identificou **zero ocorrências** de `DESTINO_DEFICIT_PAUSA_INTERNA`. (`x_4_censo.txt:1,38`)
+
+**DECIDIDO PELA LEI MENOS-E-MAIS:** registrar a lacuna latente, encerrar sua construção nesta fatia e reavaliar diante de ocorrência medida. Nenhuma pergunta adicional de lei precisa subir agora. (`CLAUDE.md:175-180,233-239`)
+
+A fatia 3 experimental teve delta zero nos 59.213 dias. O precedente de atribuição da L-131 fica como propriedade da lei para os casos com períodos distintos. (`x_1_contrato_f2.md:seção 1`; `app/docs/LEIS.md:154`)
+
+## C. SONDAS DE CUSTO
+
+Código completo do **condutor das duas sondas**, reutilizando literalmente o envelope e os instrumentos fornecidos em `x_2_sonda.py`. O anexo é entrada do programa. O laço original limitado a `CASOS` fica fora da execução.
+
+O condutor utiliza a porta real de fechamento, a projeção em memória do escritor real de DiaPago, uma transação `REPEATABLE READ, READ ONLY`, rollback e controle zero integral por colaborador. (`app/ponto/services/fechamento.py:648-676,1389`; `app/ponto/services/dia_pago.py:369-396`)
+
+**Hipóteses explícitas da medida**
+
+- Para a lacuna a, B recompõe a geometria fechada conhecida usando a valoração vigente, preservando as sentinelas abertas. Isso mede o efeito independente da composição. Jornadas cuja recomposição exigiria decidir outro vão ou inventar uma saída são publicadas como pendentes. (`app/ponto/turnos.py:592-687`; `app/ponto/motor_calculo_v2.py:2796-2857`)
+- Para a lacuna b, os segmentos hipotéticos existem exclusivamente em memória, para permitir que os escritores reais calculem as rubricas. Em A, a prioridade lexicográfica é base, diurno, posição. Em B, o rateio é por trecho. O início de cada trecho é o desempate experimental. Isso condiciona especialmente o custo de HE noturna. (`app/ponto/motor_calculo_v2.py:399-472,1089-1145`)
+- A flag histórica é publicada como estrato da exposição. Nas duas alternativas de b é utilizada a mesma hipótese B1 da x₂, com indenização zero, em conformidade com o adiamento da ativação da flag. (`app/docs/PROMPTS.md:3717-3718`; `app/docs/LEIS.md:79`)
+
+Uso previsto no shell Django da sombra, fornecendo o conteúdo de x₂ pela entrada padrão ou o caminho de um anexo existente pela variável `SONDA_X2`. `SONDA_LACUNA=a`, `b` ou `ambas` seleciona a medida.
+
+**Execução, valores resultantes e cobertura da nova sonda [nao verificado].**
+
+```python
+import sys
+
+sys.dont_write_bytecode = True
+
+import os
+from pathlib import Path
+
+# Reutiliza integralmente o envelope de x_2_sonda.py,
+# inclusive conferir(), rodar(), projetar_dia_pago(),
+# diferencas(), cadastro_do_dia() e as guardas de evidência.
+# O laço antigo de CASOS não é executado.
+
+caminho = os.environ.get("SONDA_X2")
+fonte = (
+    Path(caminho).read_text(encoding="utf-8")
+    if caminho else sys.stdin.read()
+)
+
+ancora = "\nuniverso = Counter()"
+if fonte.count(ancora) != 1:
+    raise RuntimeError("anexo x2 divergente")
+
+prefixo = fonte.split(ancora, 1)[0]
+exec(compile(prefixo, "<x_2_sonda.py>", "exec"), globals())
+
+from ponto.turnos import _fim_fechado
+
+BASE_MES = REAL_MES
+ALVO_A = set()
+
+SELECAO = os.environ.get("SONDA_LACUNA", "ambas")
+if SELECAO not in ("a", "b", "ambas"):
+    raise RuntimeError("SONDA_LACUNA inválida")
+
+
+# ==========================================================
+# LACUNA A
+# motor_calculo_v2.py:2796-2857
+# turnos.py:592-687
+# ==========================================================
+
+def recompor_aberto(
+    motor, dia, abertos, turnos, pos, candidatos,
+    pagos, resultado, donos,
+):
+    if dia not in ALVO_A:
+        return False
+
+    marcar(4, dia, "CREDITO_OU_CONFLITO_A_RECOMPOR")
+
+    if ATUAL["modo"] != "B4":
+        return False
+
+    try:
+        if not isinstance(motor, (m.Motor12x36, m.MotorComercial)):
+            raise Pendente("FAMILIA_FORA_DA_HIPOTESE")
+
+        if any(donos[id(p)] == dia for p in resultado.periodos_ft):
+            raise Pendente("FOLGA_MISTA")
+
+        if pos is not None:
+            turno, ultima, (a, z) = pos
+            ini = m.localizar(turno.entrada.timestamp)
+            fim = m.localizar(ultima.timestamp)
+            itvs = ((m.localizar(a.timestamp),
+                     m.localizar(z.timestamp)),)
+        else:
+            partes = []
+
+            for t in turnos:
+                f = _fim_fechado(t)
+                if f is None:
+                    continue
+
+                a = m.localizar(t.entrada.timestamp)
+                z = m.localizar(f.timestamp)
+
+                if a < z:
+                    pausas = tuple(
+                        (m.localizar(i), m.localizar(j))
+                        for i, j in intervalos_do_turno(t)
+                        if j <= f.timestamp
+                    )
+                    partes.append((a, z, pausas))
+
+            if len(partes) != 1:
+                raise Pendente(
+                    "VAOS_ENTRE_PARES_SEM_COMPOSICAO_RESOLVIDA"
+                )
+
+            ini, fim, itvs = partes[0]
+
+        if not ini < fim:
+            raise Pendente("ENVELOPE_INVERTIDO")
+
+        if any(not ini <= a < z <= fim for a, z in itvs):
+            raise Pendente("GOZO_FORA_DO_ENVELOPE")
+
+        ps = resultado.periodos
+        antigos = [
+            p for p in ps
+            if donos[id(p)] == dia and not p.turno_aberto
+        ]
+
+        if any(
+            p.saida is None
+            or not ini <= m.localizar(p.entrada)
+            < m.localizar(p.saida) <= fim
+            for p in antigos
+        ):
+            raise Pendente("PAR_PAGO_FORA_DA_GEOMETRIA")
+
+        if motor._dia_do_turno_do_par(ini)[0] != dia:
+            raise Pendente("DONO_NAO_RESOLVIDO")
+
+        if classificar_l084(motor, ini, fim) != "L084_NEGATIVA":
+            raise Pendente("L084_OU_MARCO_INDETERMINADO")
+
+        # Cenário de recomposição com a mesma valoração
+        # vigente, isolando a composição da lacuna B.
+        q = motor.calcular_periodo(
+            ini, fim, itvs, dia_jornada=dia
+        )
+
+        if q.turno_aberto or q.minutos_trabalhados <= 0:
+            raise Pendente("SEM_CREDITO_RECOMPOSTO")
+
+        # Preserva a pontualidade anteriormente julgada.
+        # O teto real do motor continua sendo executado.
+        q.minutos_atraso = sum(
+            p.minutos_atraso or 0 for p in antigos
+        )
+        q.minutos_saida_antecipada = sum(
+            p.minutos_saida_antecipada or 0 for p in antigos
+        )
+
+        # Troca a parcela financeira em memória.
+        # Todas as sentinelas abertas permanecem.
+        velhos = {id(p) for p in antigos}
+        ultimo = max(
+            i for i, p in enumerate(ps)
+            if donos[id(p)] == dia
+        )
+
+        novos = []
+        for i, p in enumerate(ps):
+            if id(p) not in velhos:
+                novos.append(p)
+            if i == ultimo:
+                novos.append(q)
+
+        ps[:] = novos
+
+        for k in velhos:
+            donos.pop(k)
+
+        donos[id(q)] = dia
+        motor._dia_aberto_creditado += 1
+        ATUAL["aplicados"][4].add(dia) [nao verificado]
+        return True
+
+    except Pendente as exc:
+        pendencia(4, dia, str(exc))
+        return False
+
+    except Exception:
+        ATUAL["erro"] = True
+        raise
+
+
+def inserir_a(linha):
+    return emitir_linhas(linha, [
+        "if _recompor_aberto(self, _d_a, _abs, _do_dia_a, "
+        "_pos_a, _pares_a, _pagos_a, resultado, "
+        "_dia_jornada_por_periodo): continue"
+    ])
+
+
+def inicializar_a(linha):
+    return emitir_linhas(linha, [
+        "_cred_a = _fora_a = _base_a = 0.0; "
+        "_saida_base_a = None"
+    ])
+
+
+# Duas linhas substituídas por duas.
+# Preserva as âncoras do trace de rodar() da x2.
+SONDA_A = compilar_metodo(
+    BASE_MES,
+    [
+        (2833, "_cred_a =", inserir_a),
+        (2834, "_saida_base_a = None", inicializar_a),
+    ],
+    {"_recompor_aberto": recompor_aberto},
+)
+
+
+# ==========================================================
+# LACUNA B
+# motor_calculo_v2.py:121-193,399-472,1089-1145
+# motor_calculo_v2.py:3068-3093,3530-3550
+# ==========================================================
+
+def make_b(modo):
+    def decidir(
+        motor, entrada, saida, e, s, s_he,
+        base, bruto, intervalos, dia_jornada, corte,
+    ):
+        ctx = contexto(motor, entrada, dia_jornada)
+        geo, origem, dia, dono, laco, credito = ctx
+
+        if bruto <= 240:
+            return None
+
+        try:
+            if not elegibilidade(
+                2, motor, entrada, saida, ctx, bruto
+            ):
+                return None
+
+            cad = cadastro_do_dia(motor, geo)
+            if not cad["livre"]:
+                return None
+
+            validar_par_unico(motor, entrada, saida, geo, laco)
+            raw = raw_do_par(entrada, saida, laco)
+
+            ev = evidencia_pela_geometria(
+                motor, cad, geo, entrada, saida, raw
+            )
+
+            if {k for k, _, _ in ev} != {"B1"}:
+                return None
+
+            bruto_n = m.minutos_noturnos(
+                e, s,
+                prorrogacao=motor.prorrogacao_noturna_pos5h,
+            )
+
+            if s_he != s:
+                marcar(2, dia, "DURACAO_SEM_DISTRIBUICAO_BASE_HE")
+
+            if 0 < bruto_n < bruto:
+                marcar(2, dia, "DURACAO_SEM_DISTRIBUICAO_NOTURNO")
+
+            if s_he == s and not 0 < bruto_n < bruto:
+                return None
+
+            marcar(2, dia, "LACUNA_B")
+
+            flag = cad["te"].intervalo_indenizavel
+            marcar(2, dia, "FLAG_TRUE" if flag else "FLAG_FALSE")
+
+            desconto = float(cad["nominal"])
+
+            if (
+                intervalos
+                or not 0 < desconto <= bruto
+                or not 0 <= bruto_n <= bruto
+                or not e <= s_he <= s
+            ):
+                raise Pendente("B_GEOMETRIA_OU_MEDIDA_INCONSISTENTE")
+
+            if modo == "B0":
+                return None
+
+            pecas = []
+            a = e
+
+            while a < s:
+                hora_cheia = (
+                    m.localizar(a).replace(
+                        tzinfo=None,
+                        minute=0,
+                        second=0,
+                        microsecond=0,
+                    )
+                    + dt.timedelta(hours=1)
+                )
+
+                proxima = m.localizar(
+                    m.TZ_LOCAL.localize(hora_cheia)
+                )
+
+                if proxima <= a:
+                    proxima = a + dt.timedelta(minutes=1)
+
+                z = min(s, proxima)
+                if a < s_he < z:
+                    z = s_he
+
+                n = motor._noturno_dos_intervalos(
+                    e, s, ((a, z),)
+                )
+                t = minutos(a, z)
+
+                if min(abs(n), abs(n - t)) > 1e-6:
+                    raise Pendente("B_JANELA_NAO_HOMOGENEA")
+
+                pecas.append((a, z, t, n > 1e-6, a >= s_he))
+                a = z
+
+            if abs
+
+[truncado em 20000 de 48535 caracteres]
 
 ## 18/12 21:56 · sessao 89bb4bb83c96 · - · - · origem=Ronald (tmux)
 
@@ -1336,41 +1786,4 @@ A configuração efetiva do comando forçado SSH, o HOME e a versão instalada d
 
 **Veredito do pouso A: bloqueado pelos quatro achados acima.** Revisão exclusivamente por leitura. Execução dos selos, Docker e consultas às pistas [nao verificado]. [nao verificado]
 
-## 18/12 21:39 · sessao 8745206e5a2c · LIMPEZA-3-ORIGEM-1212-2010 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar suite e RED, opus final com APROVA-DIFF | onde: bin/tests/test_copias_por_obra.sh:140
-
-Relatório completo em [r.md](/tmp/tmp.WUhvXlMqDh/r.md).
-
-## Cura entregue
-
-- **B1:** ressalva literal conforme a decisão, distinguindo rc 2, rc 3 e LEASE_PERDIDA. Linha 75 preservada. `.claude/skills/raias-e-pouso/SKILL.md:74-76`.
-- **B2:** função `linhas_vigentes` removida, leitura crua da seção, proibição das marcações e cinco mordidas acrescentadas. `bin/tests/test_copias_por_obra.sh:15-49`, `:115-137`.
-- **Referência:** somente o hash da linha 76 foi substituído. O composto contém 882 linhas, zero faltantes e zero excedentes. `bin/tests/claude_md_linhas.ref:312`.
-
-## RED observado
-
-| Estado | Juiz | RC |
-|---|---|---:|
-| `<pre>` de x_1 | Base | 0 — defeito |
-| `<pre>` de x_1 | Novo | 3 |
-| Ressalva antiga de B1 | Novo | 3 |
-
-Evidência em [r.md](/tmp/tmp.WUhvXlMqDh/r.md:11).
-
-**Mutante do selo:** retirada integral da guarda de marcação em `bin/tests/test_copias_por_obra.sh:28-33`. As cinco mordidas novas acusaram `deu verde` e o selo mutante terminou com rc 1.
-
-## Execução dos selos
-
-| Selo | RC | Mordidas vermelhas |
-|---|---:|---:|
-| `test_copias_por_obra.sh` | 0 | 13/13 |
-| `test_claude_md_regras_preservadas.sh` | 0 | 8/8 |
-
-As saídas de cada mordida e o aviso `Broken pipe` do segundo selo estão registrados em [r.md](/tmp/tmp.WUhvXlMqDh/r.md:35).
-
-HEAD permanece na base solicitada, com apenas os três arquivos autorizados modificados. Conferência registrada em [r.md](/tmp/tmp.WUhvXlMqDh/r.md:68).
-
-**Pendentes:** suite integral, certificação pelo Code, opus final e efeitos em produção [nao verificado]. [nao verificado]
-
-_4563 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4564 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
