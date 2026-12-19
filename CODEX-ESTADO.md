@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:33** · publicado em **19/12/2026 18:33** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:34** · publicado em **19/12/2026 18:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:34 · sessao 08be42d6b36f · - · - · origem=Ronald (tmux)
+
+### Itens 4 e 5
+
+- **4 — Ainda existe.** Os detalhes exibem `Aberto em`, `· Resolvido em` e `Este chamado está fechado.` O carimbo `resolvido_em` representa a saída da condição viva, inclusive por cancelamento ou superação, segundo `models.py:261-281`. O histórico já usa `Encerrado em`. `templates/chamados/detalhe.html:60-61,122,153`, `detalhe_local.html:67-68,374,414`, `templates/relatorios/historico_chamados.html:130`.
+- Manual autenticado ensina nomes antigos no seletor e nas tabelas de estados. O seletor real já usa `rotulo_de_movimento`. `core/views.py:329-331`, `templates/core/manual.html:207,215-225,249-254,278-294`, `chamados/templatetags/chamados_tags.py:98-108`.
+- SLA continua lavrando `⚠️ SLA estourado — chamado aberto há ...`. O relógio mede tempo desde última resposta DP ou criação. Preservar a palavra `SLA` no texto, pois `ja_avisado` a compara. `chamados/management/commands/alertar_chamados_sla.py:30-50`, `chamados/services/sla.py:17-45`.
+- GLPI tem mapa remoto independente e tabela própria. `chamados/glpi_client.py:126-143`, `chamados/views.py:345-373`, `templates/chamados/partials/tabela_chamados.html:43`.
+- **5 — Ainda existe e pede fatia própria.** GET do modal tem guarda `_is_gestor`. POST de reabertura autenticado pode renderizar modal administrativo em recusa, com todos os chamados e `is_gestor=True`. `chamados/views.py:903-909,1415-1457`, `chamados/services/fio.py:448-469,697-742`. O corpo inclui nome, ficha e conteúdo de chamados. `templates/chamados/partials/modal_fio.html:13-14,85,498,515`. Incidência real [nao verificado]. A recusa é registrada em arquivo de log. `core/respostas.py:181-192`, `core/recusa_critica.py:70-85`.
+
+### Censo adicional
+
+Tooltip do calendário exibe código cru `Chamado #<pk> (<status>) — abrir`, inclusive marcador sintético `cadastro`. `colaboradores/services/calendario.py:545-566,860`, `templates/colaboradores/partials/_calendario_grade.html:120`. Aparece no calendário do perfil, drawer diagnóstico e relatório de furos. `templates/colaboradores/calendario_partial.html:72`, `templates/colaboradores/partials/_drawer_diagnostico.html:37`, `templates/relatorios/furos.html:44`.
+
+Há três tooltips fixos indevidos `Em analise`, em data de followup, nome da área e distância geográfica. `templates/chamados/detalhe.html:106`, `fio_colaborador.html:229`, `partials/_relatorio_geo.html:22`.
+
+### Desenho e provas
+
+- Detalhes: alinhar texto ao histórico, mantendo carimbo e portas. Testar quatro terminais, vivo, titular e gestor. Mutantes texto antigo, perda da data, alteração da guarda.
+- Manual: consumir rótulos dos movimentos e explicar estados pela fonte comum. Teste com mapa alterado mata literal. [nao verificado]
+- SLA: usar `SLA estourado — sem resposta há ...`; manter identidade do evento e palavra `SLA`. Testar chamado em análise com resposta DP, relógio reiniciado e segunda execução sem aviso duplicado. Mutantes frase antiga ou remoção do marcador. `chamados/services/nota.py:75-109`, `chamados/tests/test_sla_pela_fila.py:55-113`.
+- Modal: aplicar guarda administrativa antes do retorno de fragmento, incluindo recusa HTMX. Testar autenticado sem visão administrativa, gestor com recusa de ação e retorno nativo. Mutantes guarda apenas GET, renderização anterior à guarda ou substituição da guarda de visão pela de ação.
+- Calendário: acrescentar rótulo humano separado, preservar código/marcador contratual. Testar três vivos e agrupado `cadastro`, os três consumidores e mutante com código no tooltip.
+
+Medidas somente leitura, não executadas: contagem de `ChamadoColaborador` por `status_local`, `resolvido_em__isnull` e `ticket_id_glpi__isnull`; `FollowupChamado.objects.filter(autor_tipo='sistema', conteudo__contains='SLA estourado — chamado aberto há').count()`; universo potencial do modal por `colaborador_id` distinto. `chamados/models.py:52-83,1887-1918`. Acessos reais ao manual, fragmento e GLPI [nao verificado].
+
+Leis aplicáveis L-002 (`docs/LEIS.md:60`), UI L2 (`docs/LEIS-UI.md:23`), L4 (`:39`), L7 (`:77`) e L10 (`:120`). A cura anterior do seletor está registrada em `docs/RELATO-ARQUIVO.md:46725,46796`; a fila atual segue aberta em `docs/BACKLOG.md:2731`.
 
 ## 19/12 18:33 · sessao 7edee6fb3b11 · - · - · origem=Ronald (tmux)
 
@@ -2085,37 +2113,4 @@ Executar o dict real em processo de teste isolado, redirecionando os arquivos pa
 
 [truncado em 20000 de 29706 caracteres]
 
-## 19/12 18:16 · sessao fb362a1871be · - · - · origem=Ronald (tmux)
-
-**Classe curada em `saas`, com registro de fila desatualizado.** A obra original permanece FILA em `app/docs/BACKLOG.md:3336`. A cura aparece como FECHADA em LOG-BEST-EFFORT-EM-DOBRO, `app/docs/BACKLOG.md:1250`, e está descrita com raiz WARNING, dois handlers e propagação desabilitada em `app/docs/RELATO-ARQUIVO.md:50506-50512`. Estado atual dos processos de produção [nao verificado].
-
-**Leitores e efeitos**
-
-- `bin/importerror_na_janela.sh:16,27-48`, chamado por `bin/deploy.sh:407`, lê `errors.log` ativo e conta ocorrências por timestamp, `Internal Server Error:` e traceback ImportError. Duplicação correspondente duplica contador.
-- `bin/selo_paginas_500.sh:15-19`, chamado pelo placar em `bin/placar_code.sh:174`, conta qualquer linha de docker logs contendo ` -> 50[0-9] `. Duplicação correspondente aumenta resultado.
-- `bin/vigia_logins.sh:45-54` e `bin/vigia_logins_conta.py:20-38` contam chamadas de login. Duplicação idêntica aumenta tentativas e 401, mas conserva conjuntos de status por IP e percentual de aparelhos. O modo automático pode reverter deploy, `bin/vigia_logins.sh:60-90`.
-- `bin/lavrar_abriu_nao_bateu.sh:20-24` e `app/ponto/services/abriu_nao_bateu.py:31-90` extraem eventos e usam conjuntos de colaboradores e pior status. Duplicata idêntica não modifica a conta.
-- `bin/placar_code.sh:428-442` lê p95 de acesso UI, sensível à alteração da distribuição de linhas. `app/core/portas_da_tela.py:109-125` conta POST em access-ui.log, sensível à duplicação. `bin/codex_pergunta.sh:787-790` lê latência access-core.log.
-- Gunicorn tem destinos próprios, propagação False e raiz deliberadamente vazia, `app/gunicorn.conf.py:103-115`, `app/gunicorn.core.conf.py:95-107`. O selo exige esse arranjo pela fusão de configuração, `app/core/tests/test_access_log_persistido.py:61-85`.
-- A recusa tem leitor único e parser dependente do formato completo, `app/core/recusa_critica.py:46-51,95-151`. ESTADO utiliza `bin/recusa_estado.py:35-68` e `bin/gerar_estado.py:247-256`. HAIKU utiliza `app/api/views_mensageria.py:1873-1888`. Duplicar linhas em ponto.log aumenta as contagens. O contrato prova escrita e leitura de uma recusa em `app/core/tests/test_contrato_recusa_critica.py:203-228`.
-- Crons capturam ambas as saídas em arquivo, `app/config/crons.py:2020-2034`. Vigia de cron utiliza exit code e duração, `bin/cron_run.sh:11-36`.
-- Sondas capturam stdout ou stdout+stderr, `bin/sonda_frota.sh:41-47`, `bin/sonda_leitura.sh:235-243`. `bin/sondas.sh:36-42` lê o último marcador `SONDA_ROLLBACK|`. O marcador é emitido por print, `bin/sondas_rollback.py:66-72`.
-- A mudança stderr→stdout pode afetar consumidores de saída de comandos. `bin/placar_code.sh:514-516` seleciona `tail -2` com stderr descartado. Ocorrência de novas linhas após as métricas [nao verificado]. O command escreve suas três linhas explicitamente em `app/core/management/commands/placar_haiku_acoes.py:16-21`.
-- Vigia árvore roda CI e captura os dois streams, `bin/vigia_arvore.sh:85-86,105,113,133-135,148`, e procura marcadores de unittest. Veredito lê `^OK`, `^FAILED`, `Ran 0 tests`, `bin/vigia_veredito.sh:11-15`.
-- Vigia esteira é programa stdlib executado no host, `bin/vigia_esteira.sh:11`, `app/core/esteira_vigia.py:19,39,936,1653-1698`. Seu stdout e stderr vão ao mesmo arquivo de serviço, `bin/hasner-esteira.service:15-17`. Settings Django não configuram esse processo.
-
-**Testes** [nao verificado]
-
-Os `assertLogs` e `assertNoLogs` encontrados usam nomes específicos, por exemplo `app/core/tests/test_engolir_loud.py:15-37`, `app/api/tests/test_ausencia_4xx_com_motivo.py:76-166` e `app/ponto/tests/test_juiz_unico_eventos.py:598-638`. Testam emissão de records e conteúdo, com destino de captura temporário. A configuração efetiva de produção fica fora dessa prova.
-
-Testes que leem stderr de commands capturam `self.stderr`, por exemplo `app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:386-396`, `app/escala/tests/test_desfazer_corroboracao_regua_sem_banco.py:24,66` e `app/chamados/tests/test_medir_passivo_slot_celula.py:130-140`. Os respectivos escritores usam streams de command, como `app/escala/management/commands/desfazer_corroboracao_regua.py:52` e `app/chamados/management/commands/medir_passivo_slot_celula.py:194`.
-
-**Selo da raiz existente e lacunas**
-
-`app/ponto/tests/test_logging_de_todo_app.py:26-50` enumera nomes literais de getLogger e engolir. `:53-65` reconstrói cadeia. `:74-101` verifica não vacuidade, presença de handler, ausência de repetição de nomes de handlers, nível e nome do formatter. O extrator lê exclusivamente `saas.py`, `app/ponto/tests/test_logger_ponto_vai_para_arquivo.py:34-45`.
-
-Lacunas concretas do selo são configuração de outros settings, logger `__name__` e constantes, formato real de `full`, nível de `errfile`, dois handlers diferentes para mesmo destino e emissão real da raiz. A constante `LOGGER` de recusa exemplifica chamada omitida pelo censo, `app/core/recusa_critica.py:30,85`.
-
-Nenhum teste executado. Nenhum arquivo criado, editado ou apagado. [nao verificado]
-
-_5178 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5179 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
