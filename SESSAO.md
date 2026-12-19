@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 06:16:08.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (82.5 MB). Acoes na janela: **1347**.
+**Medido em 19/12/2026 06:18:43.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (82.5 MB). Acoes na janela: **1349**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:17:43 | Bash | Espera única por resultado novo das obras | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 06:17:35 | Bash |  | `cd /home/ronald/saas-hasner; /bin/grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/blvqkav2w.output \| cut -c1-250; bash /tmp/claude-1001/s/863293328147/scratchpad/colhe.sh 2>/dev/null \| cut -c1-2500 \| head -45; echo == novos; find logs -mindepth 2 -name 'r.rc' -mmin -8 -printf '%TH:%TM %p ' -exec head -c 200 {} \; 2>/dev/null; echo ...` |
 | 06:14:26 | Bash | Corrige a árvore citada na mensagem do pouso | `cd /home/ronald/saas-hasner; f=logs/VINCULO-DE-HOJE-FORA-DO-CENSO/pouso_j1/msg.txt; sed -i 's/^Arvore certificada: 4ca7aac0a (inteira_j1)/Arvore certificada: 37f420099 (inteira_j1, main com a LASTRO)/' $f; grep -n certificada $f; pgrep -fc 'find logs -mindepth 2'` |
 | 06:14:08 | Bash | Monta a junção lastro+vínculo, testa e reordena os pousos | `cd /home/ronald/saas-hasner; R=$PWD; V=$R/logs/VINCULO-DE-HOJE-FORA-DO-CENSO; W=/home/ronald/wt-vinculo-j1-0614; LA=9ecc7769febc3001308c361059ca7cd49a14e90d; VC=4ca7aac0a0aa94cf066282008ef796a2f582f3ce; T=37f4200998dfc5566cc0c8e2435102ddc158ad53; MAIN=1cce2d11c5e377bf164361cfffc323869b6d8038 [ "$(git rev-parse HEAD)" = $MAIN ] \|\| echo MAIN ANDOU kill $(pgrep -f 'VINCULO-DE-HOJE-FORA-DO-CENSO/pou ...` |
 | 06:13:24 | Bash |  | `cd /home/ronald/saas-hasner; V=logs/VINCULO-DE-HOJE-FORA-DO-CENSO; sed -n 11,40p $V/pouso_a3/lanca.sh; comm -12 <(LC_ALL=C sort $V/pouso_a3/esperados.txt) logs/LASTRO-FAIXA-SEM-DEFAULT/pouso_h5/esperados.txt; echo ==comum; cat $V/pouso_a3/esperados.txt; git merge-tree --write-tree 9ecc7769febc3001308c361059ca7cd49a14e90d 4ca7aac0a0aa94cf066282008ef796a2f582f3ce; cat logs/APP-MENSAGENS-MSG-0/inteir ...` |
