@@ -1319,6 +1319,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 08:30 DESPACHO ABONO-LE-O-CATALOGO: diff_a3 (main x a3 na sombra, so leitura) -> sessao destacada; valida os scripts antes da a4.
 - 08:32 colhido ABONO-LE-O-CATALOGO decisao_a3/r.rc (08:31 rc=0): dos 7 bloqueios, 5 procedem (B1 so a parcial, B2, B5, B6, B7); B3 e B4 viram prova na a4; 0 perguntas de lei.
 - 08:32 DESPACHO ABONO-LE-O-CATALOGO: a4 (5 curas + provas de lote, horizonte e emissao) -> Codex construtor. PUXADA ABONO-LE-O-CATALOGO -> vaga Codex.
+- 08:36 colhido MOTOR-LE-O-TURNO recorte_n1v/r.rc (08:35 rc=0): controle verde, RED vermelho, 9 mutantes mortos.
+- 08:36 colhido MOTOR-LE-O-TURNO volta_n1v/r.rc (08:32 rc=1): 20904 testes, 1 erro fora da obra: test_regen_previsto_exato_orm.py:119 fixa o colaborador 935 e a sequencia do banco chegou nele (teste da main, depende da ordem).
+- 08:36 superado MOTOR-LE-O-TURNO verif_n1v/r.rc (08:35 rc=3): nao aberto pela volta; relancado agora.
+- 08:36 superado MOTOR-LE-O-TURNO inteira_n1v/r.rc (08:35 rc=3): nao aberta; a inteira roda na n1w.
+- 08:36 DESPACHO MOTOR-LE-O-TURNO: verificador da n1v e construtor n1w (so o teste da sequencia, LEI-AKITA 6) -> Codex. PUXADA MOTOR-LE-O-TURNO -> vaga Codex quando abrir.
+- 08:36 colhido APP-MENSAGENS-MSG-0 construtor_c15/r.rc (08:35 rc=0): a recusa por origem so vale com a origem viva; gravada como b55139fbf, recorte e volta no ar, verdes abrem verificador e inteira.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -14248,6 +14254,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 08:35:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e8c14beb58 (350 car., na trilha privada)
 
 **19/12 08:30:26 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7716da7b8a (805 car., na trilha privada)
 

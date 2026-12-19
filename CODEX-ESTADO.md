@@ -1,7 +1,157 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 08:31** · publicado em **19/12/2026 08:32** (UTC-3)
+> Ultima resposta processada: **19/12/2026 08:35** · publicado em **19/12/2026 08:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 08:35 · sessao 1c0c2a554c10 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code certificar RED, mutantes, Ruff e suite, seguido do opus verificador | onde: app/ponto/services/justificativa.py:137.
+
+## 1. Cura c15
+
+A recusa `origem_divergente` passa a exigir simultaneamente origem diferente da cobrança do dia e estado pertencente a `VIVOS`. A alteração está na fonte, em `app/ponto/services/justificativa.py:137-141`.
+
+- A origem encerrada é conservada como trilha. Tipo, descrição, entrada e saída seguem pelo escritor existente. `app/ponto/services/justificativa.py:151-163`.
+- O chamado do dia aponta para a mesma J pela porta `apontar_justificativa`. `app/ponto/services/justificativa.py:175-180`.
+- A consulta do estado ocorre após a trava do colaborador e a releitura travada da J. O escritor de estado do chamado também adquire a trava do colaborador antes de persistir. `app/ponto/services/justificativa.py:70-71,131-139` e `app/chamados/models.py:325,3304`.
+- A seleção do envelope continua vinculada ao dia. `app/ponto/services/justificativa.py:106-120`.
+
+O dado fornecido registra **192 pendentes com origem encerrada**, das quais 13 têm outra cobrança viva, 179 estão sem cobrança viva e 137 pertencem aos últimos 30 dias. Anexo `x_1_medida_por_origem.txt:4-13`.
+
+## 2. Main × c14 × c15
+
+Main consultada pelo objeto Git local `c9cb5068b`. Os resultados abaixo são previsões por leitura do código. Execução [nao verificado].
+
+| Caso | Main | c14 | c15 |
+|---|---|---|---|
+| A — App, encerrada com cobrança viva | Atualiza a mesma J e tenta apontar a cobrança | Recusa | Atualiza e aponta, conservando a origem |
+| A — Web por dia | Recusa origem divergente | Recusa | Atualiza e aponta |
+| A — Web por entrada | Atualiza a mesma J e aponta | Recusa | Atualiza e aponta |
+| B — App, encerrada sem cobrança viva | Abre ou reutiliza envelope e atualiza a J | Recusa e desfaz o envelope nascente | Encontra ou cria envelope do dia e aponta para J |
+| B — Web por dia | Recusa ausência de cobrança | Recusa | Cria envelope do dia e aponta para J |
+| B — Web por entrada | Atualiza J sem criar envelope | Recusa | Cria envelope do dia e aponta para J |
+| C — Segundo envio de B | App reutiliza envelope vivo, sem chave de dia | Recusa | Reutiliza a mesma J e envelope |
+| D — Duas cobranças vivas, origem perdedora do C8 | App e web por dia recusam ambiguidade. Web por entrada escolhe a mais antiga por PK | Recusa origem divergente | Preserva a recusa |
+
+Fontes da tabela:
+
+- Main `app/api/views.py:1947-1992`, `app/ponto/views.py:1657-1730` e `app/ponto/services/justificativa.py:16-34`.
+- c14 `app/ponto/services/justificativa.py:106-139`.
+- c15 `app/ponto/services/justificativa.py:106-180`.
+- Portas atuais `app/api/views.py:1938-1944` e `app/ponto/views.py:1639-1648`.
+
+## 3. RED-CERTO
+
+Os testes novos percorrem `TERMINAIS`, abrangendo `resolvido`, `fechado`, `cancelado` e `superado`. Fonte do conjunto em `app/chamados/catalogo/motor.py:30-31`.
+
+| Caso | Teste | Motivo previsto do RED na base | [nao verificado]
+|---|---|---|
+| A | `test_R13_origem_encerrada_com_outra_cobranca_viva` | A resposta é recusada apesar de a origem estar encerrada. |
+| B e C | `test_R13_origem_encerrada_sem_cobranca_reutiliza_J_e_envelope` | O primeiro envio é recusado e o envelope nascente sofre rollback. |
+| D | `test_R8_E4_pendente_da_perdedora_preserva_estado_e_mensagem` | Controle existente, preservado conforme D6. |
+
+Referências dos testes, respectivamente, `app/ponto/tests/test_envio_justificativa_unico.py:383`, `:399` e `:333`.
+
+Os casos A e B exercitam app, web por dia e web por entrada. O último também verifica a saída informada. O caso C verifica o segundo envio, a permanência do PK da J e do envelope. Relógio fixado em `AGORA`. `app/ponto/tests/test_envio_justificativa_unico.py:30-37,358-422`.
+
+RED, GREEN e morte dos mutantes em execução [nao verificado].
+
+## 4. Mutantes de PRODUTO
+
+Os quatro patches tiveram sua aplicabilidade conferida com `git apply --check` sobre a entrega. A morte dos testes permanece [nao verificado]. [nao verificado]
+
+### M1 — Recusar novamente a origem encerrada
+
+Devem morrer os dois testes R13 na verificação de sucesso do primeiro envio. `app/ponto/tests/test_envio_justificativa_unico.py:368,383,408`.
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -134,9 +134,7 @@
+                 if j is None:
+                     transaction.set_rollback(True)
+                     return None, 'decidida', 'Esta justificativa já foi decidida.'
+-                # A trava do colaborador também serializa as transições da origem.
+-                if (j.chamado_origem_id not in (None, chamado_turno.pk)
+-                        and ChamadoColaborador.objects.filter(pk=j.chamado_origem_id, status_local__in=VIVOS).exists()):
++                if j.chamado_origem_id not in (None, chamado_turno.pk):
+                     transaction.set_rollback(True)
+                     return None, 'origem_divergente', 'A justificativa pendente já pertence a outra cobrança.'
+                 if (entrada_pk is None and batida_entrada is not None
+```
+
+### M2 — Permitir também a origem viva divergente
+
+Deve morrer `test_R8_E4_pendente_da_perdedora_preserva_estado_e_mensagem`, que exige a recusa e o estado intacto. `app/ponto/tests/test_envio_justificativa_unico.py:333-347`.
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -134,11 +134,6 @@
+                 if j is None:
+                     transaction.set_rollback(True)
+                     return None, 'decidida', 'Esta justificativa já foi decidida.'
+-                # A trava do colaborador também serializa as transições da origem.
+-                if (j.chamado_origem_id not in (None, chamado_turno.pk)
+-                        and ChamadoColaborador.objects.filter(pk=j.chamado_origem_id, status_local__in=VIVOS).exists()):
+-                    transaction.set_rollback(True)
+-                    return None, 'origem_divergente', 'A justificativa pendente já pertence a outra cobrança.'
+                 if (entrada_pk is None and batida_entrada is not None
+                         and j.batida_entrada_id not in (None, batida_entrada.pk)):
+                     transaction.set_rollback(True)
+```
+
+### M3 — Sobrescrever a origem encerrada
+
+Devem morrer os dois R13 na asserção de conservação da origem. `app/ponto/tests/test_envio_justificativa_unico.py:374`.
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -157,7 +157,7 @@
+                 if batida_entrada is not None:
+                     j.batida_entrada = batida_entrada
+                     campos.append('batida_entrada')
+-                if j.chamado_origem_id is None:
++                if j.chamado_origem_id != chamado_turno.pk:
+                     j.chamado_origem = chamado_turno
+                     campos.append('chamado_origem')
+                 j.save(update_fields=campos)
+```
+
+### M4 — Deixar o chamado do dia sem apontar para J
+
+Devem morrer os dois R13 na asserção do ponteiro persistido. `app/ponto/tests/test_envio_justificativa_unico.py:375`.
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -172,7 +172,7 @@
+                     status='pendente',
+                     chamado_origem=chamado_turno,
+                 )
+-            if chamado_turno.justificativa_relacionada_id != j.pk:
++            if chamado_turno.justificativa_relacionada_id == j.pk:
+                 if not _vinc.apontar_justificativa(chamado_turno, j):
+                     chamado_turno.refresh_from_db(fields=['justificativa_relacionada'])
+                     if chamado_turno.justificativa_relacionada_id != j.pk:
+```
+
+## 5. Aprovação posterior pelo DP
+
+A main apresenta a mesma limitação no fechamento direto pela aprovação. `encerrar_chamado_de_origem` busca a origem da J e retorna `False` quando ela está encerrada. Main `app/ponto/services/justificativa.py:54-68,244` e c15 `app/ponto/services/justificativa.py:203-217,393`.
+
+O coletor `premissa_regularizada` reconhece a justificativa aprovada pelo ponteiro do chamado vivo, tanto na main quanto na c15. `app/chamados/models.py:1367-1368`. A permanência da cobrança aberta para sempre é [nao verificado].
+
+## 6. Entrega e certificação pendente
+
+- Diff restrito aos dois arquivos indicados. Sintaxe AST e `git diff --check` conferidos.
+- Métodos de teste preexistentes preservados integralmente, conferidos por AST. [nao verificado]
+- Juízes novos: zero. Tetos 224 e 32 preservados em `app/ponto/tests/test_selo_chokepoint_escrita.py:291,296`.
+- Ruff [nao verificado]. O módulo está ausente no Python local. A versão do projeto consta em `app/requirements.txt:34`.
+- Django, suite e testes de mutação [nao verificado], conforme o escopo do construtor. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/justificativa.py::enviar_justificativa_colaborador, testemunha=estado vivo do chamado de origem, RED=casos A, B e C, quem-mais-le=app/api/views.py:1938 e app/ponto/views.py:1639, juizes novos=0, padrao=escritor unico (`app/docs/GLOSSARIO.md:12`).
 
 ## 19/12 08:31 · sessao 413187a51c0a · ABONO-LE-O-CATALOGO · leitura · origem=Code
 
@@ -2564,39 +2714,4 @@ A revalidação da c12 conserva a lei da célula vigente. `app/docs/LEIS.md:97,1
 
 A aprovação da proposta em execução permanece [nao verificado].
 
-## 19/12 07:11 · sessao e88c8fcc8d50 · - · - · origem=Ronald (tmux)
-
-**Q4 — Sim.** O teste `C2ReemiteORestoTest.test_RED_parcial_com_periodo_o_resto_e_reemitido` possui a mesma incoerência. [nao verificado]
-
-- Cria colaborador com vínculo, sem batidas. `app/ponto/tests/test_cobparc_v4_procedentes.py:198-209`
-- O signal da ausência provoca lavra real, mas a fixture sobrescreve posteriormente veredito, protestos e instante do julgamento, preservando a ata. `app/ponto/signals.py:179-183`, `app/ponto/tests/test_cobparc_v4_procedentes.py:216-226`
-- Espera uma cobrança pelo reconciliador. `app/ponto/tests/test_cobparc_v4_procedentes.py:227-235`
-- A ata existente contém lâmpadas produzidas pelo cartório, inclusive no ramo `nunca_bateu`. Assim, `_ctx_c2` pode dispensar nova lavra e conservar o protesto artificial. `app/ponto/services/cartorio.py:1466,1516-1522,763-806`, `app/chamados/reconciliador.py:884-902,1194-1208`
-
-Proposta para c13, após `app/ponto/tests/test_cobparc_v4_procedentes.py:209`, usando `_aware` já definido em `:38-39`:
-
-```python
-from ponto.models import Batida
-Batida.objects.bulk_create([
-    Batida(
-        colaborador=cls.colab,
-        tipo=tipo,
-        aprovada=True,
-        timestamp=_aware(
-            cls.DIA - datetime.timedelta(days=1), hora),
-    )
-    for tipo, hora in (('E', 8), ('S', 17))
-])
-```
-
-A ausência pode provocar emissão interna antecipada após a adesão. Controlar exclusivamente essa emissão durante a criação da ausência, usando o padrão de `app/ponto/tests/test_cobparc7_instante_do_ato.py:148-156`, e exigir zero cobrança antes da chamada do reconciliador. Manter as três asserções existentes de `app/ponto/tests/test_cobparc_v4_procedentes.py:235,238,241`. Resultado efetivo [nao verificado].
-
-Outros candidatos conferidos:
-
-- `app/chamados/tests/test_reemissao_c2.py:75-80` possui entrada real no dia investigado.
-- `app/chamados/tests/test_o261_c_viva_sem_chamado_do_dia.py:86-100` possui entrada real e documenta expressamente o problema da fixture sem adesão.
-- `app/chamados/tests/test_raiz_disputa_acervo.py:270-282` e `app/chamados/tests/test_porta_reapontamento_pergunta.py:238-245,285-303` exercitam costura em chamado existente.
-
-A exaustividade dos caminhos indiretos de todos os testes permanece [nao verificado]. [nao verificado]
-
-_4879 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4880 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
