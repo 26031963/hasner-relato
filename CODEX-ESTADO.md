@@ -1,7 +1,130 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 07:32** · publicado em **19/12/2026 07:32** (UTC-3)
+> Ultima resposta processada: **19/12/2026 07:38** · publicado em **19/12/2026 07:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 07:38 · sessao 3b930890ae4d · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: verde 2 | proximo: Code certificar os seis casos, mutantes e inteira | onde: app/ponto/services/cartorio.py:1495.
+
+**Entrega:** quatro arquivos alterados. Os dois REDs executáveis isoladamente por AST foram reproduzidos na base e passaram na cópia. Os cinco mutantes provocaram falhas nas fatias das asserções existentes. A certificação integral permanece [nao verificado].
+
+## D1 a D5
+
+| Decisão | Alteração | Referência |
+|---|---|---|
+| D1 | Os dois ramos voltam a chamar diretamente `_regra_do_dia` em `regra=`. `incluir_efeito` é calculado junto de `incluir_razoes` no ramo com batida. | `app/ponto/services/cartorio.py:1485`, `:1495`, `:1626`, `:1657` |
+| D2 | Ambiente do OS6 recebe `incluir_efeito=True`. | `app/ponto/tests/test_os6_lastro_sem_banco.py:48` |
+| D3 | C2b afirma que o efeito existe e incorpora o valor da própria grade aos insumos esperados. | `app/ponto/tests/test_x1_folga_sem_adesao.py:135`, `:148` |
+| D4 | Cadastro pela tela preservado. `desconto_especial` recebe explicitamente a faixa `atestado` mediante `patch.dict`, com limpeza registrada por `enterContext`. | `app/ponto/tests/test_abono_le_catalogo.py:59–63` |
+| D5 | Censo dos demais consumidores concluído sem identificar outra alteração necessária. | Referências abaixo. |
+
+### Censo D5
+
+- `app/ponto/tests/test_e3_nb_impressao_memoria.py:22`, `:98`, `:402–412` recompõe a impressão de ausência em novembro com versão 4 explicitamente fixada.
+- `app/chamados/tests/test_e3_pos_suite_sem_banco.py:143–150` usa grade sintética e versão `None`.
+- `app/ponto/tests/test_x1_folga_sem_adesao.py:173–196` recompõe a impressão de ausência aguardando decisão. A própria grade exclui essa cobertura.
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:1455–1463` intercepta a impressão real, repassando seus argumentos.
+- `app/ponto/tests/test_selo_b5u_nunca_bateu_ve_ausencia.py:177` já contempla a retirada do efeito no seu mutante.
+
+## Os seis REDs da base
+
+Evidência da inteira de 20.858 testes fornecida no anexo x_3. [nao verificado]
+
+| Teste | Motivo do RED na base | [nao verificado]
+|---|---|
+| `test_relavra_e_idempotencia_com_batida` | Recusa de `desconto_especial` sem faixa. `app/ponto/tests/test_abono_le_catalogo.py:84` (base). |
+| `test_relavra_e_idempotencia_sem_batida` | Mesma recusa. `app/ponto/precedencia.py:109`. |
+| `test_so_ausencia_aprovada_transporta_o_efeito` | Mesma recusa ao julgar. `app/ponto/tests/test_abono_le_catalogo.py:166` (base). |
+| `test_cartorio_lavra_ids_dos_chamados_que_protestaram` | `NameError` de `regra` na fatia executada. `app/ponto/services/cartorio.py:1631` (base). Reproduzido localmente. |
+| `test_c2b_folga_com_ausencia_parcial_aprovada_guarda_o_marcador` | Impressão esperada sem o efeito da ausência. `app/ponto/tests/test_x1_folga_sem_adesao.py:148` (base). |
+| `test_a_regra_vem_do_helper_unico_e_nao_de_conta_propria` | `ast.Name` onde o selo exige `ast.Call`. `app/ponto/tests/test_o219_versao_da_regra.py:241`. Reproduzido localmente. |
+
+## Mutantes
+
+Todos foram exercitados em memória, mediante extração das funções e asserções reais. Nenhum teste novo foi necessário para os cinco mutantes nas fatias exercitadas. A execução integral dos respectivos testes permanece [nao verificado]. [nao verificado]
+
+### M2 — Ata sem o efeito
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -814,3 +814,1 @@
+-    if incluir_efeito and 'ausencia_efeito' in dia:
+-        _ata['ausencia_efeito'] = dia['ausencia_efeito']
+     if incluir_razoes and _ata['n_orfas']:
+```
+
+**RED observado na fatia:** `None != 'desconta'`.
+
+Testes que mordem `test_relavra_e_idempotencia_sem_batida` e `test_relavra_e_idempotencia_com_batida`, pela asserção de `app/ponto/tests/test_abono_le_catalogo.py:109`.
+
+### M12 — Retirada da versão 6
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -164,1 +163,0 @@
+-    (6, '2026-11'),
+```
+
+**RED observado na fatia:** `5 != 6`.
+
+Teste que morde `test_horizonte_e_ata_09_sem_efeito`, em `app/ponto/tests/test_abono_le_catalogo.py:146`.
+
+### M13 — Impressão sem o efeito
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -592,3 +592,1 @@
+-    if ausencia_efeito is not None and (regra or 0) >= 6:
+-        partes.append('ausencia_efeito:%s' % ausencia_efeito)
+     return hashlib.sha256('|'.join(partes).encode()).hexdigest()[:64]
+```
+
+**RED observado na fatia:** impressões de `desconta` e `suprime` iguais.
+
+Teste que morde `test_horizonte_e_ata_09_sem_efeito`, em `app/ponto/tests/test_abono_le_catalogo.py:157–159`.
+
+### N1 — Efeito incondicional com batida
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -1627,1 +1627,1 @@
+-        incluir_efeito = (_regra_do_dia(data) or 0) >= 6
++        incluir_efeito = True
+```
+
+**RED observado na fatia:** presença indevida de `ausencia_efeito` na ata v5.
+
+Teste que morde `test_relavra_e_idempotencia_com_batida`, pela asserção de `app/ponto/tests/test_abono_le_catalogo.py:90`.
+
+### N2 — Efeito incondicional sem batida
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -1485,1 +1485,1 @@
+-                ata_do_dia(_dia_nb, marcos, dna=cel.dna, incluir_efeito=(_regra_do_dia(cel.data) or 0) >= 6)
++                ata_do_dia(_dia_nb, marcos, dna=cel.dna, incluir_efeito=True)
+```
+
+**RED observado na fatia:** presença indevida de `ausencia_efeito` na ata v5.
+
+Teste que morde `test_relavra_e_idempotencia_sem_batida`, pela asserção de `app/ponto/tests/test_abono_le_catalogo.py:90`.
+
+## Linhas não provadas integralmente
+
+- Lavra e persistência pelos dois ramos de `_julgar_colab_corpo` — `app/ponto/services/cartorio.py:1484–1498`, `:1626–1660` [nao verificado].
+- Cadastro pela tela, relavra, aprovação e limpeza da faixa durante o ciclo completo do teste — `app/ponto/tests/test_abono_le_catalogo.py:59–63`, `:75–174` [nao verificado].
+- As duas igualdades de impressão de C2b com ORM — `app/ponto/tests/test_x1_folga_sem_adesao.py:150`, `:166` [nao verificado].
+- Inteira após a cura e execução integral dos mutantes [nao verificado].
+
+Os quatro arquivos compilam em memória e `git diff --check` passou. Django não foi executado. Nenhum bytecode foi gerado. [nao verificado]
+
+**LEI-AKITA:** juiz único preservado em `app/ponto/services/cartorio.py:1411–1414`. Juízes novos: zero.
 
 ## 19/12 07:32 · sessao b628c24ccd31 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2741,15 +2864,4 @@ A célula ainda não pode virar. Quando a dívida estiver efetivamente zerada:
 
 A auditoria foi feita por leitura estática. Execução atual dos testes e confirmação independente do HEAD [nao verificado]. [nao verificado]
 
-## 19/12 06:41 · sessao a529d9fd2767 · - · - · origem=Ronald (tmux)
-
-- **Chamado já está verde.** O aval de 07/12 10:41 levantou a condição anterior sobre o LASTRO e exigiu os testes com a célula verde. O código registra o resultado de 12 testes aprovados. `app/docs/PROMPTS.md:3628`, `app/core/contratos_estruturais.py:265-275`.
-- **E4B cumprida.** Pouso original em 12/11 e complemento SCA-25 em 06/12, ambos com deploy registrado. `app/docs/BACKLOG.md:2594`, `app/docs/RELATO.md:899`.
-- **LASTRO implementado.** Mapa explícito, recusa nomeada, teste do caso 5356 e vigia dos tipos ativos. `app/ponto/precedencia.py:48-109`, `app/ponto/tests/test_faixa_sem_default.py:24-45,75-100,150-200`. Pouso de 19/12 informado pelo usuário. Recibo de deploy e execução dos testes nesse hash [nao verificado].
-- **A catraca do dia da batida permanece aberta.** O corte vigente de 18/12 14:10 substituiu integralmente o de 14:05. Exige dívida zero, célula turno/marcos verde e DIFF das competências 10, 11 e 12 antes de cada pouso que toque o motor. `app/docs/CORTES.md:751-757`, `app/docs/BACKLOG.md:1925`.
-- **CONGELA-O-20 disciplina a fila**, com lista fechada e exceção para quebra provada de contrato ou fio morto novo. A meta das três sombras com alcance zero permanece registrada como aberta. `app/docs/CORTES.md:557`, `app/docs/BACKLOG.md:2581,2828`. Cumprimento integral das três sombras [nao verificado].
-- **20/20 torna violações vermelhas no commit e extingue a moratória de lei.** `.claude/skills/estrutural/SKILL.md:13`, `app/docs/LEIS.md:140`.
-- **ESMERIL-V2/O243 espera Ronald.** Registrar PAREI no topo do RELATO na virada, com disparo manual. `app/docs/PROMPTS.md:3508`, `app/docs/BACKLOG.md:843,1932`.
-- **Demais filas têm condições próprias.** A fila congelada de 10/09 exige menos de 100 toques pendentes semanais. `app/docs/TICKETS.md:836-845`. O encerramento integral do estrutural exige quatro parâmetros. `app/docs/CORTES.md:693`. O faturamento exige também 15 invariantes zerados em sequência de rodadas. `app/docs/LEIS.md:143`.
-
-_4866 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4867 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
