@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:23** · publicado em **19/12/2026 17:23** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:24** · publicado em **19/12/2026 17:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:24 · sessao 66d5b631a295 · - · - · origem=Ronald (tmux)
+
+Recorte 1525–1969, 65 linhas do anexo. Candidatas confirmadas no código desta cópia:
+
+- **1705 — [nome]-HE-NAO-POR-MINUTO.** A gestão usa decisão por dia, ignorando os minutos já recusados (`app/ponto/services/gestao_he.py:92-108,302-310`). Caso histórico de um colaborador (`app/docs/BACKLOG.md:1705`); frota [nao verificado], cruzar recusas vigentes do admin e minutos novos da lavra. Cura de tela em `gestao_he.py`. A regra está respondida (`app/docs/CORTES.md:480`), e a recusa do sistema já recebeu tratamento equivalente (`app/docs/RELATO.md:5672`).
+- **1699 — RETRATO-PDF-HORA-DA-GERACAO.** A tela conhece o instante da lavra, mas o PDF só mostra instante da geração (`app/folha/views_retrato.py:205,243,431-439,477-483`; `app/relatorios/pdf_base.py:74,145`). Um colaborador documentado (`app/docs/BACKLOG.md:1699`); total [nao verificado], comparar retratos com fechamento posterior. Aviso simples no PDF, em `views_retrato.py`. A autoridade e seu frescor já são tratados na tela (`app/docs/BACKLOG.md:1698`; `app/folha/views_retrato.py:205-212`).
+- **1854 — FURO-APURADO-FALSE-EM-VEZ-DE-NONE.** O encerramento filtra a lista de furos (`app/ponto/services/fechamento.py:1141-1145`), mas as duas lavras passam essa lista integral (`:1487,1541`) e todos os dias ausentes recebem `False` (`app/ponto/services/dia_pago.py:378`). Alcance [nao verificado], contar colaboradores com dia não encerrado na hora da lavra e `furo_apurado=False`. Exige alteração da semântica diária da lavra, em `fechamento.py`, `dia_pago.py` e leitores. L-073 (`app/docs/LEIS.md:102`), triestado (`app/ponto/services/dia_pago.py:178`). O teto já curou a afirmação prematura de `True` (`app/ponto/services/fechamento.py:451-486`).
+- **1966 — FICHA-LE-O-CARIMBO.** A ficha passa vínculos sem a célula (`app/colaboradores/services/ficha.py:120-128`), embora a autoridade seja a geradora (`app/escala/alimentacao.py:240-259,281-289`). Alcance [nao verificado], comparar a seleção atual com a seleção alimentada pela célula de hoje. Cura em `ficha.py` e caminho que carrega a célula. Lei O69 (`app/docs/BACKLOG.md:1556`); mesma classe curada em outros leitores (`app/docs/CORTES.md:490`; `app/docs/BACKLOG.md:1967`). Custo da consulta excederia teto em uma query (`app/docs/BACKLOG.md:1966`).
+
+Grupos exclusivos, números referentes a `app/docs/BACKLOG.md`:
+
+- Instrumento/conduta/limpeza técnica/medida/registro (23) — 1528, 1529, 1532, 1533, 1534, 1535, 1539, 1551, 1736, 1739, 1807, 1811, 1829, 1834, 1839, 1840, 1842, 1859, 1921, 1935, 1938, 1950, 1952.
+- Curadas/absorvidas (4) — 1712, 1730, 1735, 1872. Esta última pousou segundo `app/docs/RELATO.md:6322`; choice presente em `app/ponto/models.py:24`.
+- Espera corte, ordem, censo obrigatório ou dependência (24) — 1525, 1537, 1541, 1704, 1728, 1729, 1733, 1805, 1808, 1831, 1846, 1848, 1850, 1853, 1868, 1930, 1931, 1932, 1933, 1934, 1936, 1937, 1941, 1969.
+- Sem confirmação suficiente de classe, código ou nexo (7) — 1597, 1710, 1722, 1818, 1845, 1877, 1911.
+- Evolução/cadastro/zero sem obra (3) — 1527, 1838, 1844. A classe de truncamento de 1838 teve zero de alcance (`app/docs/BACKLOG.md:1837`).
+
+Total de 65, incluindo quatro candidatas.
+
+## 19/12 17:24 · sessao 72d6ddbc0a3f · - · - · origem=Ronald (tmux)
+
+**Candidatos confirmados**
+
+- **829 — RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER.** As recusas de sobreposição ainda omitem fatos e ações necessárias ao DP. A mensagem de criação pede que o próprio DP procure o DP, e a edição informa apenas número, tipo e início. `app/ponto/services/ausencia.py:571-575`, `:608-614`, `:793-800`. Caso nominal de uma pessoa, col298. Total [nao verificado]. As duas dependências pousaram (`BACKLOG.md:2510`, `:2688`). Cabe aviso na origem usando o juiz existente (`app/ponto/turnos.py:2941`). Lei respondida em `CORTES.md:544`. Cura em `ponto/services/ausencia.py`, `ponto/views.py` e respectivos templates.
+- **746 — HJ-091-REJEITADA-SOBREVIVE-A-JANELA.** A troca de datas apaga ausências rejeitadas fora da janela e uma troca posterior pode recriá-las aprovadas (`app/ferias/services.py:733-746`, `app/ponto/services/ausencia.py:1681-1687`, `:1610-1620`). Há 18 candidatos e zero sequências provadas (`BACKLOG.md:746`). Cabe aviso ao DP decidido em 13/12. Preservar a rejeição exige resposta de lei. Cura em `ferias/services.py`, `ferias/views.py` e `ponto/services/ausencia.py`.
+
+**Contagem exclusiva, 107 linhas**
+
+- Instrumento, selo, pista, cron, medida ou registro — 63.
+- Baixa, absorção ou decisão de lista sem obra — 23.
+- Espera de lei, corte ou `!` — 7.
+- Dependência de obra ou investigação existente — 7.
+- Resíduo estrutural sem defeito de produto demonstrado — 5.
+- Candidatos confirmados — 2.
+
+Os mecanismos dos demais itens foram classificados pelos respectivos registros do `BACKLOG.md:742-949`. Não conferi individualmente toda a implementação dos descartados.
+
+## 19/12 17:24 · sessao 44e302b929ed · - · - · origem=Ronald (tmux)
+
+**Candidatos confirmados**
+
+- **3460 LASTRO-GUARDA-NO-CADASTRO.** A origem permite ativar tipo sem faixa. A validação já existe para lançar ausências, mas falta no cadastro e na prévia do chat. `app/ponto/services/ausencia.py:75,1987`, `app/ponto/views_tipos_ausencia.py:79`, `app/ponto/services/checar_ausencia.py:23`. Cabe guarda simples pela regra registrada em `app/docs/BACKLOG.md:2269`. Impacto específico [nao verificado].
+- **3351 DP-LOTE-ACHADOS-FILA.** A regularização de retorno pode recolocar uma justificativa decidida sem saída no estado pendente. `app/ponto/services/regularizacao.py:87-104`. A classe já foi curada na porta de justificativa do app, `app/ponto/services/justificativa.py:126-138`. Cabe guarda sob trava. Impacto [nao verificado].
+- **2827 F-346-FILA-OPUS.** Confirmar férias antigas deixa confirmação válida após remarcação, e a tela esconde o reenvio. A remarcação também carece de trilha própria. `app/ferias/services.py:729-749`, `app/templates/ferias/_secao_colab.html:118-135`, `app/ferias/views.py:741-758`. Cabe aviso e trilha pela L-007. Invalidar confirmação exige decisão específica, pois a preservação é testada em `app/ferias/test_remarcar_limpa_janela_f346.py:107-120`.
+- **3374 AVISO-12X36-CLAUSULA-LIGADA.** Aviso cadastral possível independentemente de mudança no motor. Zero pessoas nas datas medidas em `app/docs/BACKLOG.md:3374`. Cabe somente o aviso de que falta resposta de lei, `app/core/views_config.py:282-346`, `app/ponto/motor_calculo_v2.py:1643-1664`.
+
+**Descartes recomendados**
+
+- Medida pendente ou lista ao DP — 2834, 2864, 2944, 3353–3355, 3461–3463 (`app/docs/BACKLOG.md` nas respectivas linhas).
+- Dependência, corte ou lei pendente — 2804, 2806, 2837, 2867, 3332, 3341 (`app/docs/BACKLOG.md` nas respectivas linhas).
 
 ## 19/12 17:23 · sessao 266f6a7a554e · - · - · origem=Ronald (tmux)
 
@@ -2168,212 +2219,4 @@ index d7575aa29..9a7f4a6ba 100644
 
 
 
-## 19/12 16:48 · sessao 738c2d9ff465 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
-
-RESUMO: mesma classe nao | proximo: unificar a validacao do motivo de abertura e migrar os leitores booleanos | onde: app/ponto/portas/regen_exportada.py:101
-
-## 1. Comparação dos bloqueios
-
-**mesma classe: nao**
-
-Trechos literais dos laudos fornecidos:
-
-- **x_1, bloqueio 3:** “A marca pode confirmar depois dessa leitura e a escrita prosseguir com o resultado anterior.”
-- **x_2, bloqueio 1:** “A porta considera a string verdadeira, esvazia `_exp` e permite reescrever o DNA.”
-
-O primeiro aponta uma corrida entre consulta e escrita. O segundo aponta uma abertura indevida por validação insuficiente do argumento. Ambos alcançam a mesma guarda. `app/ponto/portas/celula.py:248,267,710,726,1344,1354`
-
-| Bloqueio de x_1 | Comparação com x_2 |
-|---|---|
-| 1 — F12.1 | Origem da evidência de cobrança. Classe distinta. `app/chamados/services/cobranca.py:256` |
-| 2 — F12.4 | Ordem das travas e propagação de exceções. Classe distinta. `app/ponto/services/cartorio.py:2438` |
-| 3 — K9 | Serialização da guarda. Mesmo sítio, mecanismo de falha distinto. `app/ponto/portas/celula.py:248,267` |
-| 4 — FURO4 | Compatibilidade das rubricas do TXT. Classe distinta. `app/folha/export.py:215,280` |
-| 5 — F12.5 | Dublês e evidência dos REDs. Classe distinta. `app/ponto/tests/test_cartorio_adiamento.py:28,56` |
-| 6 — F12.6 | Prova de pouso e medição. Classe distinta. `app/docs/MAPA.md:215`, `app/docs/CORTES.md:636` |
-| 7 — Migrações | Reversibilidade do esquema e alcance do backfill. Classe distinta conforme o laudo. [nao verificado] |
-
-A cópia ainda contém as asserções AST antigas descritas por x_2. A correspondência integral entre esta árvore e as candidatas dos dois laudos permanece [nao verificado]. `app/ponto/tests/test_contract_competencia_lavrada.py:93,123,128-132`
-
-## 2. Censo dos produtores
-
-**Há produtores reais no código de produção.** As três guardas aceitam a veracidade da string, incluindo uma string composta somente de espaços. `app/ponto/portas/celula.py:248,710,1344`
-
-| Chamador | Destino | Espaços chegam à guarda? |
-|---|---|---|
-| `app/colaboradores/management/commands/corrigir_escala_retroativa.py:231-234` | `regenerar_celulas_vinculo` | **Sim.** Argumento CLI repassado cru. |
-| `app/colaboradores/management/commands/corrigir_escala_retroativa.py:243-245` | Regeneração futura | **Sim.** Via `app/ponto/services/cadastro_futuro.py:65-66`. |
-| `app/ponto/services/cadastro_futuro.py:65-66` | `regenerar_celulas_vinculo` | **Sim.** Repassa `**opcoes`. |
-| `app/ponto/portas/regen_exportada.py:279-280` | `regenerar_celulas_vinculo` | Não. Validação prévia em `:101-104,214`. |
-| `app/escala/folgas.py:399-401` | `editar_dia` | Não. O mesmo texto é passado como `motivo`, que a porta valida em `app/ponto/portas/celula.py:703-704`. |
-| `app/escala/folgas.py:395,408-409,414-415,418` | Regeneração por vínculo e futura | Aceita espaços se recebidos pelo serviço. As entradas da tela fornecem motivos fixos em `app/escala/views_plano_folgas.py:166,238`. |
-| `app/ponto/portas/celula.py:842-843` | `_trocar_plantao` | Sim, por repasse direto do argumento. |
-| `app/ponto/portas/celula.py:901-907` | `editar_dia` | Sim, com motivo ordinário válido. A permuta concreta usa o default vazio em `:1234-1237`. |
-| `app/ponto/portas/celula.py:1297-1300` | `regenerar_celulas_vinculo` pela porta de dia | Sim, por repasse direto. |
-| `app/ponto/management/commands/diff_col900.py:72-76` | `regenerar_celulas_dia` | Sim, durante ensaio com rollback em `app/ponto/services/diff_frota.py:72-90`. |
-| `app/ponto/management/commands/aplicar_col900.py:236-241` | `regenerar_celulas_dia` | Não. O motivo é normalizado em `:148` e exige 20 caracteres em `:207-209`. |
-| `app/ponto/management/commands/aplicar_col900.py:188-189` | `reverter_regeneracao_dia` | **Sim.** `--apesar-da-lavra` segue cru. A validação em `:148-156` incide sobre o argumento separado `--motivo`. |
-
-Há ainda o produtor indireto `escala.services.propositor.aplicar`, que repassa `apesar_da_lavra` ao comando de correção retroativa sem normalizar. Os chamadores identificados usam o default vazio. `app/escala/services/propositor.py:730,765-770`, `app/escala/management/commands/propostas_de_escala.py:68`, `app/chamados/services/proposta_no_fio.py:151`, `app/core/views_ia.py:672`
-
-**Dois comandos permitem alcançar uma abertura persistente com espaços**, pela correção retroativa e pela reversão COL900, satisfeitas as demais condições dos respectivos atos. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:158-162,231-234`, `app/ponto/management/commands/aplicar_col900.py:185-189`
-
-Ocorrência efetiva em produção [nao verificado].
-
-## 3. Origem única da regra
-
-### Lei viva
-
-- **L-001 e L-007** — cura na origem, escritor único e motivo obrigatório na trilha da ação crítica. `app/docs/LEIS.md:59,65`
-- **L-052, L-092 e L-113** — proteção da lavra e preservação da trilha nas correções, considerando as alterações posteriores da regra de exportação. `app/docs/LEIS.md:95,127,160`
-- **CORTES** — declara K9 como autoridade da competência fechada para a célula e determina que a correção de folga alcance o dia pela mesma porta. `app/docs/CORTES.md:87,716`
-- **CLAUDE.md, LEI-AKITA 1, 4 e 7** — a cura deve morar na fonte, reaproveitar a lei existente e exigir motivo na ação crítica. `CLAUDE.md:11-13,18-20,26-28`
-
-### Validação existente
-
-`app/ponto/portas/regen_exportada.py:101-104` já contém:
-
-```python
-motivo = (motivo or '').strip()
-if len(motivo) < 10:
-    raise RegenRecusada(...)
-return motivo
-```
-
-A origem executável proposta é compartilhar essa validação textual entre as portas e seus leitores. O mínimo de dez caracteres já é exigido pela porta específica de exportada. Sua obrigatoriedade universal está [nao verificado]. `app/ponto/portas/regen_exportada.py:93-104`
-
-### Leitores booleanos anteriores à porta
-
-- `app/colaboradores/management/commands/corrigir_escala_retroativa.py:81` — elimina as competências barradas na projeção.
-- `app/colaboradores/management/commands/corrigir_escala_retroativa.py:84-86` — anuncia abertura da guarda.
-- `app/ponto/management/commands/aplicar_col900.py:169-172` — decide preparar a trilha de reversão.
-
-Esses leitores precisam consumir a mesma validação usada pelas guardas de regeneração, edição e reversão. `app/ponto/portas/celula.py:248,710,1344`
-
-Execução de testes, banco e ocorrência em produção [nao verificado]. [nao verificado]
-
-## 19/12 16:44 · sessao d6b4739d1b3b · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 6 | proximo: fechar a abertura por motivo em branco e completar os contracasos do selo | onde: app/ponto/portas/celula.py:248
-
-## 1. Contrato antigo versus novo
-
-As cinco asserções retiradas em `x_1_diff.patch` tiveram os seguintes destinos.
-
-| Asserção antiga | Destino no contrato novo |
-|---|---|
-| `assertIn('colaborador_id=ec.colaborador_id', src)` | Veto comportamental ao colaborador com holerite. Linha 164. |
-| `assertEqual(len(_competencias_exportadas(...)), 1)` | Permanece nas linhas 73–78, inclusive por herança. |
-| `assertIn("apesar_da_lavra=''", ...)` | Chamada sem o argumento seguida de veto. Linhas 160–167. |
-| `assertIn('if apesar_da_lavra:', src)` | Veto e abertura exercitados nas linhas 164 e 184. |
-| `assertIn('GUARDA DE COMPETENCIA LAVRADA ABERTA POR ATO', src)` | Motivo integral conferido no JSON e na descrição. Linhas 193–194. |
-
-Referências ao arquivo `app/ponto/tests/test_contract_competencia_lavrada.py`.
-
-**FILA 1 — Perda de especificidade.** A chamada usando sempre o primeiro colaborador da empresa passaria pelos novos casos, pois `self.com` é criado primeiro e é o único colaborador regenerado. Também passaria uma descrição contendo o motivo sem identificar expressamente a abertura da guarda. O default literal deixou de ser exigido, embora seu efeito seja exercitado. `app/ponto/tests/test_contract_competencia_lavrada.py:38-43, 126-143, 160-194`
-
-## 2. Fixture e relógio
-
-A criação e a reescrita da célula atravessam a porta real. A fixture exige nascimento de uma célula de trabalho, com marco às 08h, e conserva a foto após alterar o cadastro. `app/ponto/tests/test_contract_competencia_lavrada.py:118-143`
-
-As matrículas explícitas evitam envolver a aquisição de trava e a numeração automática do colaborador. `app/colaboradores/models.py:427-439`
-
-**FILA 2 — Publicação simulada pelo ORM.** A fixture grava diretamente o lote e o holerite. O produtor real grava o PDF e posteriormente carimba o lote como `PUBLICADO`, enquanto a fixture conserva o estado default `PENDENTE`. O dado necessário ao K9 é equivalente, pois ele consulta `lote__publicado_em`. O fluxo completo de publicação permanece [nao verificado]. `app/ponto/tests/test_contract_competencia_lavrada.py:45-64`, `app/holerite/models.py:45-53`, `app/holerite/motor.py:504-507`, `app/holerite/management/commands/processar_lote_holerite.py:124-147`, `app/folha/export.py:729-740`
-
-**FILA 3 — Bordas temporais.** O dia exercitado, 10/08, está no interior da competência 21/07–20/08. Trocar a comparação inclusiva `a <= d <= z` por `a < d < z` deixaria este contrato verde e liberaria 21/07 e 20/08 indevidamente. O congelamento às 15h também não exercita a divergência de datas UTC/local próxima da meia-noite. A injeção explícita de `hoje` reduz essa dependência. `app/ponto/tests/test_contract_competencia_lavrada.py:28,35,113-114,162`, `app/ponto/janelas.py:22-33`, `app/ponto/portas/celula.py:336`, `app/config/settings/base.py:94-96`
-
-## 3. Asserções e mutantes
-
-As novas provas mordem pelo comportamento persistido. Conferem retorno, célula completa, eventos, auditoria, DNA anterior e motivo integral. `app/ponto/tests/test_contract_competencia_lavrada.py:154-194`
-
-| Mutante | Falha esperada pelo código | Resultado informado |
-|---|---|---|
-| M01 | Retorno 1 em vez de 0, linha 164 | Teste sem motivo falhou. | [nao verificado]
-| M02 | Retorno 0 em vez de 1, linha 184 | Teste com motivo falhou. | [nao verificado]
-| M03 | Motivo `None` em vez do texto integral, linha 193 | Teste com motivo falhou. | [nao verificado]
-
-`app/ponto/portas/celula.py:248-251,449-457`, `app/ponto/tests/test_contract_competencia_lavrada.py:164,184,193`, `x_4_placar.txt:2-4`
-
-**FILA 4 — RED-CERTO incompleto.** O placar confirma a morte dos três mutantes nos métodos esperados. A asserção exata que falhou permanece [nao verificado]. M03 altera simultaneamente o JSON e a descrição, portanto sua morte isolada pela perda do motivo na descrição também permanece [nao verificado]. `x_2_construtor.md` (M03), `x_4_placar.txt:2-4`
-
-## 4. Furos que passam verdes
-
-**BLOQUEIA 1 — Espaços abrem a guarda.** O comando `corrigir_escala_retroativa` aceita `--apesar-da-lavra '   '` e repassa o texto sem normalização. A porta considera a string verdadeira, esvazia `_exp` e permite reescrever o DNA. Com uma célula gerada de competência exportada e um cadastro corrigido, esse caminho altera a célula sem motivo escrito inteligível.
-
-O produtor está identificado no código. Ocorrência efetiva em produção [nao verificado]. O defeito pertence ao escritor preexistente, fora do diff desta fatia. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:42-45,158-162,231-234`, `app/ponto/portas/celula.py:248-251,349-357`, `x_1_diff.patch`
-
-A porta específica de regeneração em exportada já demonstra a validação adequada, fazendo `strip()` e exigindo pelo menos dez caracteres. `app/ponto/portas/regen_exportada.py:93-104`
-
-**FILA 5 — Outras portas e fontes de lavra.** Remover o veto de `editar_dia` ou de `reverter_regeneracao_dia` passaria por este contrato. Ignorar exclusivamente a lavra por TXT durante a regeneração também passaria, pois a fixture usa holerite. Existem selos específicos para exportação e reversão em outros arquivos. `app/ponto/portas/celula.py:710-725,1344-1347`, `app/ponto/tests/test_contract_competencia_lavrada.py:136-194`, `app/ponto/tests/test_hx_regen_nao_toca_exportado.py:68-89`, `app/ponto/tests/test_porta_celula_dia.py:227-241`
-
-**FILA 6 — Evento da abertura permitida.** Suprimir a emissão do evento da folga reescrita deixaria verde a prova com motivo, que verifica apenas célula e auditoria. O efeito financeiro também está fora dessa prova, pois ela chama a porta com `recalculo=False`. `app/ponto/portas/celula.py:382,1548-1554`, `app/ponto/tests/test_contract_competencia_lavrada.py:180-194`
-
-## 5. Selo do relógio e volta
-
-**Correto.** A entrada retirada corresponde ao arquivo congelado. Na cópia, as entradas vizinhas são consecutivas nas linhas 341–342. O detector reconhece `freeze_time`, e o selo exige retirar arquivos curados da lista. `app/core/tests/testes_sem_relogio.txt:341-342`, `app/core/tests/test_selo_teste_sem_relogio.py:28-35,72-74`, `app/ponto/tests/test_contract_competencia_lavrada.py:27-29`
-
-A volta fornecida registra 20.942 testes, zero vermelhos, zero fora da catraca e Ruff zero. `x_5_volta.txt:1` [nao verificado]
-
-A autoridade permanece no K9, que compõe K6 e holerite publicado. A mudança do selo reutiliza essa autoridade. `app/core/juizes.py:352-362`, `app/folha/export.py:729-740`, `app/ponto/management/commands/gerar_celulas.py:181-189`
-
-Certificação independente do hash da cópia, PostgreSQL e execução dos mutantes [nao verificado].
-
-## 19/12 16:44 · sessao 5edb4aa7b78d · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | proximo: certificar a fatia e enfileirar divergencias de RBAC | onde: app/colaboradores/views.py:3170
-
-## 1. Guarda
-
-A guarda consulta `tem_acao` antes de importar e executar `coletar()`. A recusa devolve 403 vazio. A leitura das permissões é necessária para o próprio julgamento. `app/colaboradores/views.py:3167-3173`, `app/colaboradores/mixins.py:322-331`.
-
-O command conserva acesso ao universo global das disputas abertas. `app/chamados/relatorios_disputa.py:33-62`, `app/chamados/management/commands/relatorio_pendencias_disputa.py:15`.
-
-## 2. Achados
-
-**FILA 1 — Segundo juiz preexistente no lote do painel.**
-
-Contraexemplo: um staff sem `ver_painel_situacional` recebe 403 no painel principal, mas consegue solicitar diretamente `/colaboradores/painel-situacional/linhas/`. O lote publica nome, PK e LED vermelho dos colaboradores em disputa. A divergência já existia antes da cura.
-
-`app/colaboradores/views.py:2726`, `:2918`, `app/colaboradores/services/situacional.py:56-63`, `:117`, `app/templates/colaboradores/partials/_ps_linha.html:1-8`.
-
-**FILA 2 — Semeadura divergente e botão oferecido sem a ação.**
-
-A semente atual concede a ação a Supervisão, DP e TI. A migration 0035 concede a Supervisão e TI, omitindo DP. O signal semeia somente grupos recém-criados. `app/colaboradores/mixins.py:354-388`, `app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:17-38`, `app/colaboradores/signals.py:24-30`.
-
-Contraexemplo: DP migrado pela 0035, sem concessão posterior, possui o botão do painel por ser staff, mas recebe 403 ao abri-lo. O botão já apresentava essa divergência antes da obra. `app/core/views_usuarios.py:54-55`, `:295-299`, `app/templates/colaboradores/partials/botao_painel_situacional.html:2-4`, `:29-41`, `app/colaboradores/views.py:2726-2728`.
-
-Se a aba de pendências receber 403, permanece em “Carregando...” e o toast informa sessão expirada ou página velha, inclusive quando a causa é falta de permissão. `app/templates/colaboradores/partials/painel_situacional.html:322-323`, `app/templates/core/_dialogo.html:56-73`.
-
-Existência de DP nessa condição em produção e perda de acesso legítimo efetivo: [nao verificado].
-
-**FILA 3 — Outros caminhos para dados de disputas.**
-
-Contraexemplo: um staff sem a ação consegue consultar `/chamados/colaborador/<id>/disputas/`, obtendo nome, identificadores e perguntas das disputas abertas. Pelo detalhe de um chamado local vinculado, consegue também consultar a data de abertura da disputa. `app/chamados/views_disputa_admin.py:38-59`, `app/templates/chamados/disputa_admin.html:7-30`, `app/chamados/views.py:38-41`, `:389-400`, `app/templates/chamados/detalhe_local.html:41`, `:276-281`.
-
-São portas preexistentes com autoridades próprias. A exposição da mesma lista global por essas portas e a necessidade de unificar suas permissões com a ação do painel: [nao verificado].
-
-**FILA 4 — Cobertura incompleta da ordem da guarda.**
-
-Contraexemplo: mover `coletar()` para antes da guarda ainda satisfaria todas as asserções do teste novo. Um mutante que concedesse acesso adicional a qualquer staff também passaria pelos três cenários atuais. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:22-50`.
-
-O teste cobre a recusa HTTP, mas falta provar a ausência de chamada ao coletor e a recusa de staff sem ação. [nao verificado]
-
-## 3. RED e volta
-
-- O teste usa `Client`, a rota real, uma disputa aberta e os três cenários solicitados. A criação da disputa segue o padrão vizinho. `app/colaboradores/urls.py:85`, `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:10-50`, `app/chamados/tests/test_relatorio_pendencias.py:20-23`.
-- O controle passou e o RED registrou uma única falha no teste esperado. A remoção da guarda explica a falha esperada de 200 contra 403. A mensagem exata da asserção executada: [nao verificado]. `x_4_placar.txt:1-2`, `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:34-39`.
-- O selo de desempenho autentica superusuário e exige 200 nos dois GETs. Uma recusa 403 não conseguiria mascarar seu custo. `app/core/tests/test_selo_performance.py:290`, `:337`, `:344-353`, `:384-387`.
-- A volta fornecida registra 20.945 testes, zero vermelhos e Ruff zero. `x_5_volta.txt:1`. [nao verificado]
-
-## 4. Classes de reprovação
-
-| Classe | Veredito |
-|---|---|
-| Segundo juiz | Divergência preexistente, FILA 1. `app/colaboradores/views.py:2918` |
-| Derivação paralela | A nova guarda delega ao juiz existente. `app/colaboradores/views.py:3170`, `app/colaboradores/mixins.py:322` |
-| Selo sem mordida | Mordida na retirada da guarda registrada no RED. Lacunas na FILA 4. `x_4_placar.txt:2` |
-| Órfão | Rota, consumidor HTMX e command permanecem ligados. `app/colaboradores/urls.py:85`, `app/templates/colaboradores/partials/painel_situacional.html:323`, `app/chamados/management/commands/relatorio_pendencias_disputa.py:15` |
-
-O delta restringe a leitura da lista sem introduzir escrita de negócio. `x_7_delta.patch:57-69`. Nenhuma regressão bloqueante demonstrada no material fornecido.
-
-_5116 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5119 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
