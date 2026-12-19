@@ -1,7 +1,307 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 07:13** · publicado em **19/12/2026 07:13** (UTC-3)
+> Ultima resposta processada: **19/12/2026 07:15** · publicado em **19/12/2026 07:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 07:15 · sessao b8d7feadd288 · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: achado 0 | proximo: Code executar RED-CERTO, mutantes e volta intermediaria | onde: app/ponto/services/dia_pago.py:399
+
+Construção entregue na cópia da base `c9cb5068b1b59cdfe5e8c4dbe3c646aaf85d3dd8`. Checagem estática de sintaxe dos 13 arquivos Python e `git diff --check` concluídos. Suite e RED-CERTO **[nao verificado]**.
+
+## 1. Mudanças por decisão
+
+| Decisão | Implementação | Onde |
+|---|---|---|
+| D1 | A ausência vencedora da cobertura fornece `ausencia_efeito` pelo catálogo vigente. | `app/escala/utils.py:1312,1335` |
+| D1 | O cartório lavra a chave e o leitor da célula a transporta. | `app/ponto/services/cartorio.py:814-815`, `app/escala/services/leitor_celula.py:566-567` |
+| D2 | SUPRIME retira o dia do previsto exigível. O cap diário resulta em realizado zero. DESCONTA conserva o previsto e elimina o abono. ABONA cobre o descoberto. | `app/ponto/services/dia_pago.py:429-440` |
+| D3 | O mensal materializa os três totais e a quantidade de dias pelos mapas do derivador. Os dias incertos são contados dentro do previsto exigível. | `app/ponto/services/fechamento.py:1324-1349` |
+| D4 | O predicado de afastamento integral alimenta o classificador legado e a regra (i) das parciais. Órfã conserva precedência. | `app/folha/causas.py:28-37,80-89,162-164` |
+| D4 | A foto lê a causa gravada. O caminho ao vivo usa o derivador e o classificador existentes. | `app/folha/export.py:1243-1247,1269-1283` |
+| D4 | Mapeamento de `afastado` para `TIPO_SEM_CAUSA` e rótulo na tela. | `app/folha/retrato_folha.py:295`, `app/templates/ponto/_fech_linha.html:6-8,37` |
+| D5 | Versão 6 com horizonte `2026-11`. O efeito participa da impressão nos dois ramos do cartório. | `app/ponto/services/cartorio.py:164,592-593,1486-1497,1627-1658` |
+| D5 | Ata legada conserva a derivação histórica. A guarda da exportada antecede o derivador do retrato. | `app/ponto/services/dia_pago.py:433,485-501` |
+| D6 | Cobertura parcial conserva seus carimbos. Falta literal permanece fora do universo do derivador. | `app/escala/utils.py:1336-1356`, `app/ponto/services/dia_pago.py:425-426` |
+
+As horas trabalhadas continuam materializadas pelo cálculo existente em `app/ponto/services/fechamento.py:1247-1251`.
+
+### Prova de D3 sem SUPRIME
+
+Na base, o previsto mensal era a soma dos minutos dos dias `trabalho` e `ausencia`, e a quantidade correspondia ao tamanho dessa lista. `app/ponto/services/fechamento.py:1319-1323` **(base)**.
+
+A grade da célula entrega uma linha datada por dia da janela. Para dias sem SUPRIME, o derivador mantém esse universo, inclusive linhas de zero minutos. Portanto, `sum(prev.values())` equivale à soma anterior e `len(prev)` equivale à quantidade anterior. O teste materializa ABONA, DESCONTA e SUPRIME pelo fechamento real. `app/escala/services/leitor_celula.py:515-576`, `app/ponto/services/dia_pago.py:425-436`, `app/ponto/tests/test_abono_le_catalogo.py:175`.
+
+## 2. Bateria RED-CERTO
+
+Valores sintéticos em minutos, deduzidos por inspeção da base `dia_pago.py:422-437` e `export.py:1271-1290`. A resposta esperada está em `app/folha/tests/test_abono_le_catalogo.py:56`.
+
+| Caso | Base P/R/A | Regra P/R/A | Prontidão base → regra |
+|---|---:|---:|---:|
+| ABONA sem batida | 660/0/660 | 660/0/660 | 100% → 100% |
+| ABONA com 300 min | 660/300/360 | 660/300/360 | 100% → 100% |
+| ABONA cumprido | 660/660/0 | 660/660/0 | 100% → 100% |
+| DESCONTA cadastrado | 660/0/660 | 660/0/0 | 100% → 0% |
+| Falta literal, D6 | 0/0/0 | 0/0/0 | Sem escala |
+| INSS integral | 660/0/660 | 0/0/0 | 100% → afastado |
+| INSS com 300 min batidos | 660/300/360 | 0/0/0 | 100% → afastado |
+| INSS + trabalho cumprido | 1320/660/660 | 660/660/0 | 100% → 100% |
+| INSS batido + trabalho vazio | 1320/300/360 | 660/0/0 | 50% → 0% |
+| Pendente ou rejeitada | 660/0/0 | 660/0/0 | 0% → 0% |
+| Folga coberta por ABONA | 0/0/0 | 0/0/0 | Sem escala |
+| Ata legada com 300 min | 660/300/360 | 660/300/360 | 100% → 100% |
+| Excedente de um dia + outro vazio | 1320/660/0 | 1320/660/0 | 50% → 50% |
+
+P = previsto exigível, R = realizado limitado, A = abono.
+
+### Testes novos e motivo esperado do RED [nao verificado]
+
+| Teste | Resposta da base que deve produzir o RED | [nao verificado]
+|---|---|
+| `test_relavra_e_idempotencia_sem_batida` | Grade sem efeito declarado. |
+| `test_relavra_e_idempotencia_com_batida` | Grade sem efeito declarado. |
+| `test_horizonte_e_ata_09_sem_efeito` | Competências 11 e 12 respondem versão 5, esperada 6. |
+| `test_so_ausencia_aprovada_transporta_o_efeito` | DESCONTA aprovado recebe 660 minutos de abono. |
+| `test_mensal_materializa_os_mapas_inclusive_dias_previstos` | INSS mais trabalho vazio conserva 1320 minutos previstos e dois dias, esperados 660 minutos e um dia. |
+| `test_matriz_D7_e_igualdade_foto_ao_vivo` | Divergências da tabela acima. |
+| `test_foto_le_afastado_gravado_e_rescisao_tem_precedencia` | Motivo `sem_escala` diante da causa gravada `afastado`. |
+| `test_causa_e_prontidao_legado_e_regra_i_com_e_sem_orfa` | Classificação `sem_escala` no afastamento integral. |
+| `test_tela_rotula_afastado` | Zero rótulos `afastado`, esperados dois. |
+
+Testes em `app/ponto/tests/test_abono_le_catalogo.py:136-175` e `app/folha/tests/test_abono_le_catalogo.py:56-128`. Execução dos REDs e confirmação do motivo **[nao verificado]**.
+
+Três testes existentes foram adequados à versão 6 e ao novo insumo da impressão, preservando seus contratos anteriores. `app/ponto/tests/test_o219_versao_da_regra.py:81`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:163-164`, `app/ponto/tests/test_selo_b5u_nunca_bateu_ve_ausencia.py:177`.
+
+## 3. Mutantes para a sessão
+
+Aplicar cada mutante isoladamente sobre a cura. Os resultados abaixo são os REDs esperados por inspeção **[nao verificado]**.
+
+### D1 — grade cega ao efeito
+
+`app/escala/utils.py:1335`
+
+```diff
+-            dia['ausencia_efeito'] = _efeito
+```
+
+Mata os dois testes de relavra, na asserção que exige `desconta` na grade. `app/ponto/tests/test_abono_le_catalogo.py:96`.
+
+### D1 — efeito perdido na ata
+
+`app/ponto/services/cartorio.py:814`
+
+```diff
+-    if incluir_efeito and 'ausencia_efeito' in dia:
+-        _ata['ausencia_efeito'] = dia['ausencia_efeito']
+```
+
+Mata os dois testes de relavra quando a ata v6 deveria trazer `desconta`. `app/ponto/tests/test_abono_le_catalogo.py:108-109`.
+
+### D1 — efeito perdido pelo leitor
+
+`app/escala/services/leitor_celula.py:566`
+
+```diff
+-            if 'ausencia_efeito' in ata:
+-                _dia['ausencia_efeito'] = ata['ausencia_efeito']
+```
+
+Mata `test_so_ausencia_aprovada_transporta_o_efeito` e os dois testes de relavra. `app/ponto/tests/test_abono_le_catalogo.py:111,160`.
+
+### D2 — SUPRIME conserva previsto
+
+`app/ponto/services/dia_pago.py:420,430`
+
+```diff
+-    from ponto.catalogo.ausencias import ABONA, SUPRIME
++    from ponto.catalogo.ausencias import ABONA
+
+-        _suprimido = _d.get('tipo_dia') == 'ausencia' and _efeito == SUPRIME
++        _suprimido = False
+```
+
+Mata `test_matriz_D7_e_igualdade_foto_ao_vivo`. INSS batido volta a conservar 660 minutos previstos e 300 realizados. `app/folha/tests/test_abono_le_catalogo.py:56`.
+
+### D2 — DESCONTA volta a abonar
+
+`app/ponto/services/dia_pago.py:420,433`
+
+```diff
+-    from ponto.catalogo.ausencias import ABONA, SUPRIME
++    from ponto.catalogo.ausencias import SUPRIME
+
+-        if _d.get('tipo_dia') == 'ausencia' and (_efeito == ABONA or 'ausencia_efeito' not in _d):
++        if _d.get('tipo_dia') == 'ausencia':
+```
+
+Mata a matriz D7 e o teste do DESCONTA cadastrado pela tela. Abono observado pelo mutante: 660 minutos. `app/folha/tests/test_abono_le_catalogo.py:56`, `app/ponto/tests/test_abono_le_catalogo.py:160`.
+
+### D3 — restauração da soma paralela do mensal
+
+`app/ponto/services/fechamento.py:1346-1347`
+
+```diff
+-                    fechamento.minutos_previstos = sum(_prev_dia_m.values())
+-                    fechamento.dias_previstos = len(_prev_dia_m)
++                    _dt_trab = [d for d in _dias_g
++                                if d.get('tipo_dia') in ('trabalho', 'ausencia')]
++                    fechamento.minutos_previstos = sum(d.get('minutos_previstos') or 0 for d in _dt_trab)
++                    fechamento.dias_previstos = len(_dt_trab)
+```
+
+Mata `test_mensal_materializa_os_mapas_inclusive_dias_previstos`. O caso SUPRIME mais trabalho recupera 1320 minutos e dois dias no mensal. `app/ponto/tests/test_abono_le_catalogo.py:175`.
+
+### D4 — classificador perde afastamento
+
+`app/folha/causas.py:28-37`
+
+```diff
+ def _afastado(uteis):
+     """Janela sem previsto exigivel e com efeito SUPRIME lavrado."""
+-    from ponto.catalogo.ausencias import SUPRIME
+-    from ponto.services.dia_pago import por_dia_da_grade
+-
+-    if not any(d.get('tipo_dia') == 'ausencia' and d.get('ausencia_efeito') == SUPRIME
+-               for d in uteis):
+-        return False
+-    _, previsto, _ = por_dia_da_grade({'dias': uteis})
+-    return not any(previsto.values())
++    return False
+```
+
+Mata `test_causa_e_prontidao_legado_e_regra_i_com_e_sem_orfa`. `app/folha/tests/test_abono_le_catalogo.py:104`.
+
+### D4 — foto ignora a causa gravada
+
+`app/folha/export.py:1243-1245`
+
+```diff
+             _mot = ('rescisao' if (colab.data_demissao and colab.data_demissao < _ini_j)
+-                    else 'afastado' if (fech.causa_espelho or {}).get('causa') == 'afastado'
+                     else 'sem_escala')
+```
+
+Mata `test_foto_le_afastado_gravado_e_rescisao_tem_precedencia`. `app/folha/tests/test_abono_le_catalogo.py:91`.
+
+### D4 — ao vivo ignora o classificador
+
+`app/folha/export.py:1274-1279`
+
+```diff
+     if previsto <= 0:
+-        from folha.causas import classificar_causa
+-
+-        causa = classificar_causa(_g)['causa']
+         return {'pct': None, 'trab': trab, 'previsto': 0.0,
+-                'cego': True, 'motivo': 'afastado' if causa == 'afastado' else 'sem_escala'}
++                'cego': True, 'motivo': 'sem_escala'}
+```
+
+Mata a matriz D7 e o teste de igualdade foto/ao vivo com afastamento integral. `app/folha/tests/test_abono_le_catalogo.py:56,104`.
+
+### D4 — prontidão volta a somar abono próprio
+
+`app/folha/export.py:1280`
+
+```diff
+-    _abon = sum(abono.values()) / 60.0
++    _abon = sum((d.get('minutos_previstos') or 0) for d in _g.get('dias', [])
++                if d.get('tipo_dia') == 'ausencia') / 60.0
+```
+
+Mata a matriz D7 pelo DESCONTA, cuja prontidão volta a 100%. `app/folha/tests/test_abono_le_catalogo.py:56`.
+
+### D4 — rótulo removido
+
+`app/templates/ponto/_fech_linha.html:6-8`
+
+```diff
+-            {% if r.pront and r.pront.cego and r.pront.motivo == 'afastado' %}
+-              <span title="Afastamento suprimiu a jornada prevista na competência." style="font-size:10px;color:#7c3aed;background:#faf5ff;border:1px solid #e9d5ff;border-radius:999px;padding:1px 7px;">afastado</span>
+-            {% elif r.pront and r.pront.cego %}
++            {% if r.pront and r.pront.cego %}
+```
+
+Mata `test_tela_rotula_afastado`. `app/folha/tests/test_abono_le_catalogo.py:128`.
+
+### D5 — versão retirada
+
+`app/ponto/services/cartorio.py:164`
+
+```diff
+-    (6, '2026-11'),
+```
+
+Mata `test_horizonte_e_ata_09_sem_efeito` e o selo da declaração de versões. `app/ponto/tests/test_abono_le_catalogo.py:142`, `app/ponto/tests/test_o219_versao_da_regra.py:79-82`.
+
+### D5 — impressão cega à edição do efeito
+
+`app/ponto/services/cartorio.py:592-593`
+
+```diff
+-    if ausencia_efeito is not None and (regra or 0) >= 6:
+-        partes.append('ausencia_efeito:%s' % ausencia_efeito)
+```
+
+Mata a comparação de impressões DESCONTA/SUPRIME da versão 6. `app/ponto/tests/test_abono_le_catalogo.py:156-158`.
+
+### D5 — ata histórica perde a regra legada
+
+`app/ponto/services/dia_pago.py:433`
+
+```diff
+-        if _d.get('tipo_dia') == 'ausencia' and (_efeito == ABONA or 'ausencia_efeito' not in _d):
++        if _d.get('tipo_dia') == 'ausencia' and _efeito == ABONA:
+```
+
+Mata a matriz D7 no caso de ata legada, que perde 360 minutos de abono, e a relavra a partir da foto v5. `app/folha/tests/test_abono_le_catalogo.py:56`, `app/ponto/tests/test_abono_le_catalogo.py:100-104`.
+
+## 4. Censo dos leitores e saldo
+
+- `porta_export` e o retrato da exportada continuam chamando o mesmo derivador. `app/folha/porta_export.py:145`, `app/ponto/services/dia_pago.py:501`.
+- O cartão lê as horas previstas e abonadas materializadas. Seu saldo é a diferença entre horas trabalhadas e previstas. A redução do previsto por SUPRIME alcança esse saldo. `app/relatorios/cartao_pela_celula.py:110-114,158-176`.
+- O PDF consome os campos de abono, conforme o censo fornecido. `app/relatorios/pdf_espelho.py:474-485`.
+- A falta literal conserva sua exclusão do previsto e, consequentemente, a resposta histórica do saldo. `app/ponto/services/dia_pago.py:425-426`, `app/relatorios/cartao_pela_celula.py:113-114`.
+
+## 5. Comandos para o Code
+
+Executar o recorte primeiro com os testes novos sobre a base, depois sobre a cura e sobre cada mutante isolado. A porta de recorte está em `bin/suite.sh:198-199,226-231`.
+
+```bash
+WT=/home/ronald/wt-codex-abono-le-o-catalogo-065001
+
+PYTHONDONTWRITEBYTECODE=1 bash "$WT/bin/suite.sh" \ [nao verificado]
+  --dir "$WT" \
+  --only "ponto.tests.test_abono_le_catalogo folha.tests.test_abono_le_catalogo"
+```
+
+Recorte complementar dos contratos existentes.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bash "$WT/bin/suite.sh" \ [nao verificado]
+  --dir "$WT" \
+  --only "ponto.tests.test_o219_versao_da_regra ponto.tests.test_c7_razao_sobra_sem_banco ponto.tests.test_selo_b5u_nunca_bateu_ve_ausencia ponto.tests.test_retrato_exportada ponto.tests.test_dia_pago_soma ponto.tests.test_bob_b2_abono_feriado_guarda ponto.tests.test_grade_v5_cartorio_rejulga_a_exportada folha.tests.test_causas folha.tests.test_retrato_folha_quadros.CausaExaustivaTest"
+```
+
+Volta intermediária conforme `bin/volta_intermediaria.sh:8-12`.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bash "$WT/bin/volta_intermediaria.sh" \
+  "$WT" c9cb5068b1b59cdfe5e8c4dbe3c646aaf85d3dd8 \
+  /tmp/abono-le-o-catalogo
+```
+
+## 6. Linhas não provadas
+
+- Suite, Ruff, REDs e mutantes executados **[nao verificado]**. [nao verificado]
+- Idempotência efetiva das duas relavras e materialização ORM mensal/diária **[nao verificado]**. Testes escritos em `app/ponto/tests/test_abono_le_catalogo.py:136-139,175`.
+- Identidade efetiva do TXT da 09 exportada **[nao verificado]**. Contrato existente em `app/ponto/tests/test_grade_v5_cartorio_rejulga_a_exportada.py:118`.
+- DIFF quantitativo por colaborador, competência, saldo e rubrica nas abertas **[nao verificado]**.
+- Impacto indireto sobre elegibilidade e prontidão em produção **[nao verificado]**.
+
+Nenhum apply, comando Django, migration, commit ou operação em produção foi executado nesta sessão. [nao verificado]
+
+**LEI-AKITA:** origem=app/ponto/services/dia_pago.py::por_dia_da_grade, testemunha=efeito lavrado na ata, RED=tabela D7, quem-mais-le=fechamento, export, porta_export, cartao, pdf, juizes novos=0, padrao=juiz unico.
 
 ## 19/12 07:13 · sessao aaf4734b018d · APP-MENSAGENS-MSG-0 · leitura · origem=Code
 
@@ -2284,32 +2584,4 @@ As assinaturas foram conferidas na cópia local e encaminhadas ao agente princip
 
 Nenhum arquivo alterado. Execução na sombra [nao verificado].
 
-## 19/12 06:40 · sessao 60823b89f7dc · - · - · origem=Ronald (tmux)
-
-**A célula faltante é `turno/marcos × um juiz por pergunta`.** Está com `verde=False` e duas listas de exceções, em `app/core/contratos_estruturais.py:225-231`. `PENDENTES_TURNO` está vazia (`app/core/juizes.py:417-442`, `:1397`). A dívida efetiva é `DIVIDA_DIA_DA_BATIDA`, com 30 sítios `J` em 11 arquivos, contados pelos ordinais (`app/ponto/tests/test_contract_no_batida_date.py:391-410`).
-
-| Arquivo sob `app/` | Sítios | Registro em `test_contract_no_batida_date.py` |
-|---|---:|---|
-| chamados/services/disputa_emissao.py | 2 | 172-174 |
-| escala/utils.py | 1 | 232-238 |
-| folha/export.py | 1 | 243-244 |
-| ponto/calculador/nucleo.py | 2 | 249-255 |
-| ponto/janelas.py | 1 | 257-258 |
-| ponto/motor_calculo_v2.py | 14 | 295-310 |
-| ponto/propositor.py | 1 | 312-314 |
-| ponto/services/cartorio.py | 1 | 319-320 |
-| ponto/services/credito_parcial.py | 1 | 323-324 |
-| ponto/services/dia_pago.py | 1 | 326-327 |
-| ponto/services/fechamento.py | 5 | 337-345 |
-
-A dona dos 30 sítios é **DIA-DA-BATIDA-JUIZ-UNICO** (`app/docs/BACKLOG.md:1925`). O corte vigente de 18/12 14:10 substituiu integralmente o das 14:05, que remetia os 14 sítios do motor ao v3 e os restantes às obras dos arquivos (`app/docs/CORTES.md:740-744`, `:751-757`). O novo corte autoriza os 14 sítios do motor exclusivamente para leitura do juiz existente, exige dívida zero e DIFF 10/11/12 antes de cada pouso que toque o motor. MOTOR-LE-O-TURNO tem escopo cruzado sobre motor e DiaPago (`app/docs/BACKLOG.md:2538`).
-
-A diferença para os 48 do BACKLOG é histórica: a a32 baixou um dos 49 e as fatias seguintes avançaram (`app/docs/RELATO.md:10342`, `:10444`, `:10359`, `:10507`). A quantidade de 30 vem do código atual.
-
-O selo `JuizTurnoContratoTest` cobra zero pendentes (`app/ponto/tests/test_contract_juiz_turno.py:66-84`). `ContractNoBatidaDateTest` exige coincidência exata entre sítios AST e registro, sem entradas novas ou obsoletas (`app/ponto/tests/test_contract_no_batida_date.py:431-437`), e célula vermelha enquanto houver dívida (`:600-606`). A edição futura do `verde=False` em `app/core/contratos_estruturais.py:229` depende de zerar efetivamente os `J`, manter ambos os registros coerentes e demonstrar a frase 20/20 (`app/docs/CORTES.md:753-756`).
-
-A célula chamado já está verde pelo aval de 07/12 que levantou a condição LASTRO, com O168/O169 pousadas, listas vazias e prova registrada (`app/core/contratos_estruturais.py:265-275`). A E4B pousou em `dd003c450`, 06/12 15:50, com aprovação opus, inteira verde e deploy confirmado (`app/docs/RELATO.md:406-407`, `:427`, `:899`).
-
-LASTRO está materializada no mapa explícito de faixas e na recusa `TipoSemFaixa` (`app/ponto/precedencia.py:48-84`, `:96-109`), com teste da tabela completa e da recusa (`app/ponto/tests/test_faixa_sem_default.py:24-45`). Pouso de 19/12 06:36 e execução da suite desse hash [nao verificado]. O workspace não contém metadados Git acessíveis [nao verificado por arquivo:linha].
-
-_4863 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4864 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

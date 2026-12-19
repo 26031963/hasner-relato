@@ -1273,6 +1273,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 07:08 colhido APP-MENSAGENS-MSG-0 verif_c12/r.rc (07:07 rc=3): nao aberto, volta vermelha.
 - 07:08 colhido APP-MENSAGENS-MSG-0 inteira_c12/r.rc (07:07 rc=3): nao aberta, volta vermelha.
 - 07:08 colhido MOTOR-LE-O-TURNO sonda_virada_n1r/r.rc (07:07 rc=0): comps 10/11/12 com 517/525/531 colabs com batida, zero casos nos 2 bloqueios e zero fechos perdidos pela reducao, zero erros. Zero sem controle positivo nao decide: repetida com contadores do que a sonda enxerga.
+- 07:14 colhido APP-MENSAGENS-MSG-0 laco_c12/r.rc (07:13 rc=0): decisao C, os 9 vermelhos sao cenarios irreais de teste (8 nunca bateram, 1 pre-adocao), nenhum cala cobranca devida; c13 cura 4 arquivos de teste, produto intocado. Decisao tecnica (PARADA 5).
+- 07:17 colhido ABONO-LE-O-CATALOGO construtor_a2/r.rc (07:15 rc=0): entrega 479a5daa6, 9 arquivos de produto, 2 testes novos, 3 antigos ajustados a versao 6; ruff limpo; recorte com RED e 14 mutantes e volta largados juntos.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -14202,6 +14204,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 07:16:49 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ad09da2384 (6213 car., na trilha privada)
 
 **19/12 04:30:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4b4c16c9e0 (9715 car., na trilha privada)
 
