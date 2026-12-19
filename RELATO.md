@@ -1200,6 +1200,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 05:41 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_a3b/r.rc (05:41 rc=0): mesma arvore 4ca7aac0a verde, 20830 testes; as 8 falhas e 3313 erros da volta_a3 eram da queda do Postgres da pista3. Espera recorte_a3.
 - 05:42 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f11/r.rc (05:42 rc=0): controle verde (48), 2 de 2 mutantes mortos; verif_f11 e inteira_f11 abrem sozinhos.
 - 05:42 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: sonda das contagens B1-B5 -> Codex leitura (sonda_b15); folha 10/11/12 da f11 na sombra -> shell (diff_f11, atras da REGISTRO-LIMPO na trava da sombra).
+- 05:44 colhido REGISTRO-LIMPO roda_nove/r.rc (05:42 rc=0): nove medidas na sombra gravadas nas linhas do BACKLOG; PARTIDO-HE sem universo (nao sei), RESOLVER so alcance, V2-I2 com cobertura parcial do esmeril. Prova logs/REGISTRO-LIMPO/roda_nove/sonda.out.
+- 05:45 colhido APP-MENSAGENS-MSG-0 verif_c10/r.rc (05:43 rc=0): bloqueia 2 (autorizacao de emissao vencida com a cobranca encerrada nas duas leituras; releitura apos a lavra sem savepoint na batida). LACO: mesmo reconciliador.py da c9, de 1 para 2; sem construtor ate a decisao.
+- 05:45 DESPACHO APP-MENSAGENS-MSG-0: decisao do laco com a sonda do impacto -> Codex leitura (laco_c10).
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
