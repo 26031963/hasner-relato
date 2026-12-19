@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 01:29** · publicado em **19/12/2026 01:29** (UTC-3)
+> Ultima resposta processada: **19/12/2026 01:42** · publicado em **19/12/2026 01:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 01:42 · sessao 19c94a6acadd · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code rodar a prova e confirmar o resíduo de atraso do Partido | onde: app/ponto/tests/test_intervalo_nucleo_motor_f2.py:315
+
+### Alterações
+
+Todas as 13 comparações autorizadas passaram a usar `assertEqual` diretamente em horas.
+
+| Arquivo e linha | Expectativa em horas |
+|---|---|
+| app/ponto/tests/test_intervalo_nucleo_motor_f2.py:245 | `i / 60` — 0 ou 1 |
+| app/ponto/tests/test_intervalo_nucleo_motor_f2.py:246 | `t / 60` — 5,5, 7, 8,333333333333334 ou 12 |
+| app/ponto/tests/test_intervalo_nucleo_motor_f2.py:247 | `n / 60` — 0 ou 4 |
+| app/ponto/tests/test_intervalo_nucleo_motor_f2.py:302 | `300 / 60 = 5` |
+| app/ponto/tests/test_intervalo_nucleo_motor_f2.py:314 | `290 / 60 = 4.833333333333333` |
+| app/ponto/tests/test_intervalo_nucleo_motor_f2.py:315 | `round(190 * 90 / 330, 2) / 60 = 0.8636666666666667` |
+| app/ponto/tests/test_intervalo_nucleo_motor_f2.py:316 | `round(190 * 240 / 330, 2) / 60 = 2.303` |
+| app/ponto/tests/test_intervalo_nucleo_motor_f2.py:359 | `900 / 60 = 15` |
+| app/ponto/tests/test_intervalo_nucleo_motor_f2.py:360 | `360 / 60 = 6` |
+| app/ponto/tests/test_intervalo_nucleo_motor_f2.py:390 | `357 / 60 = 5.95` ou `351 / 60 = 5.85` |
+| app/ponto/tests/test_intervalo_nucleo_motor_f2.py:428 | `720 / 60 = 12` |
+| app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:65 | `minutos / 60` na rubrica |
+| app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:66 | `minutos / 60` na lavratura |
+
+As duas últimas comparações cobrem as expectativas abaixo, conforme `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:63` e os casos das linhas 85, 94, 101 e 113.
+
+| Rubrica | Contas |
+|---|---|
+| Trabalhadas | 360/60 = 6; 662/60 = 11,033333333333333; 450/60 = 7,5; 720/60 = 12 |
+| Intrajornada | 0/60 = 0; 2/60 = 0,03333333333333333 |
+| Noturnas | 0/60 = 0; 360/60 = 6 |
+| HE 50% | 0/60 = 0; 90/60 = 1,5 |
+| HE 100% | 0/60 = 0 |
+
+### D2 — Achado no Partido
+
+A Zona 5 atribui atraso e antecipada aos respectivos períodos (`app/ponto/motor_calculo_v2.py:3519-3522`). O teto aplica o fator `190 / 330` e arredonda cada período individualmente (`app/ponto/motor_calculo_v2.py:1384-1389`).
+
+| Minutos brutos | Arredondamento após o fator | Arredondamento antes e após o fator |
+|---|---:|---:|
+| 60 | 34,55 | 34,55 |
+| 30 | 17,27 | 17,27 |
+| 120 | 69,09 | 69,09 |
+
+O arredondamento prévio dos minutos inteiros produz o mesmo resultado por período. A soma mensal apresenta um resíduo binário (`app/ponto/motor_calculo_v2.py:371`).
+
+- Atraso entregue — `(34.55 + 17.27) / 60 = 0.8636666666666666`.
+- Atraso exigido por D2 — `round(190 * 90 / 330, 2) / 60 = 0.8636666666666667`.
+
+**Espero vermelho na linha 315**, compatível com os `51.81999999999999` observados em `x_1_falhas.txt`. Confirmação na suíte [nao verificado]. A expectativa permanece exatamente como autorizada em D2.
+
+### D4 — Asserções posteriores às falhas
+
+| Asserção | Previsão fundamentada |
+|---|---|
+| Noturno nas duas datas, motor:247 | Igual a `0 / 60`, conforme a propriedade em `app/ponto/motor_calculo_v2.py:344`. |
+| Rubricas lavradas, motor:252 | Igualdade esperada. Trabalhadas = `500 / 60`, intra = `60 / 60`, demais campos zero. A lavratura usa a divisão direta em `app/ponto/services/dia_pago.py:193-210`. |
+| Cadastro × realidade, motor:267 | Verdadeiro esperado nas duas datas. Ambas as pontas distam 280 minutos dos marcos. O registro é acrescentado em `app/ponto/motor_calculo_v2.py:1846-1856` e publicado na linha 3192. |
+| Saída antecipada do Partido, motor:316 | Igualdade esperada quando alcançada. `(69.09 + 69.09) / 60 = 2.303`, conforme `app/ponto/motor_calculo_v2.py:383,1389`. |
+| Retrato inicial, oráculo:143 | Igualdade esperada. As duas fixtures são idênticas em `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:172-173`. |
+| Valores, `nao_decide` e classe, oráculo:148-150 | Igualdade esperada. A classe conservada utiliza a geometria legada em `app/ponto/calculador/alimentacao.py:615-626`, mantendo o carimbo na linha 702. |
+| Detalhes, oráculo:151 | Igualdade esperada após retirar `classes_intervalo`. O acréscimo de respostas R1/R2 depende das condições em `app/ponto/calculador/alimentacao.py:705-718`. |
+| Lavratura, oráculo:152 | Igualdade esperada, pois os mesmos valores alimentam o mesmo escritor em `app/ponto/services/dia_pago.py:354-362`. |
+| Retrato após releitura, oráculo:157 | Igualdade esperada. A classe conservada e a referência sem decisão seguem a mesma valoração em `app/ponto/calculador/periodo.py:352-365,765-790`. |
+
+Nenhum vermelho adicional previsto nas asserções posteriores [nao verificado].
+
+### RED-CERTO
+
+- D1 — restaurar `horas_trabalhadas * 60 == t` na linha 246 reproduz as quatro falhas de 500 minutos registradas em `x_1_falhas.txt`.
+- D2 — o mutante que elimina o `round(..., 2)` do fator em `app/ponto/motor_calculo_v2.py:1387,1389` deve violar as expectativas arredondadas. A certificação está pendente [nao verificado].
+
+### Entrega
+
+Somente os dois arquivos autorizados foram alterados. AST válida, `git diff --check` limpo e zero comparações restantes com `* 60` nesses arquivos.
+
+Suite Django e mutantes [nao verificado]. Certificação reservada ao Code e ao verificador. [nao verificado]
 
 ## 19/12 01:29 · sessao 74ad56d53fa9 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -2685,223 +2763,4 @@ O crédito de ausências parciais é outro mecanismo, com abatimento próprio em
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 19/12 00:29 · sessao 5795be962327 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: bloqueia 6 | fila 8 | proximo: corrigir os seis bloqueios e repetir os REDs | onde: bin/pista.sh:193
-
-O pouso reduzido eliminou o ciclo `create/start`, retomou a execução anexada do predecessor e tornou indivisível a admissão ponderada. A principal regressão está na comunicação entre o servidor novo e o cliente que continuará rodando até B. `bin/pista_roda.sh:72-145`, `bin/suite.sh:505-511`.
-
-## BLOQUEIO — 6
-
-### B1. O diagnóstico de um abandono torna a pista inelegível
-
-Intercalamento pela porta real:
-
-1. Um executor morre conservando sua reserva.
-2. `estado` informa o job em stdout e o diagnóstico em stderr.
-3. `suite.sh` reúne os dois canais com `2>&1`. [nao verificado]
-4. O parser encontra o diagnóstico fora da gramática e elimina a pista, mesmo que exista capacidade restante.
-
-O mesmo acontece durante um cancelamento pendente. O caso13 verifica o rc de `estado`, mas deixa de exercitar o parser real do cliente. `bin/pista.sh:190-198`, `bin/suite.sh:505-511`, `bin/tests/test_pista_admissao.sh:480-486`.
-
-**Correção mínima:** conservar a resposta ordinária de `estado` estritamente compatível e disponibilizar os motivos mediante `estado --diagnostico`. Exercitar a saída combinada pelo parser atual.
-
-### B2. Falha comprovadamente anterior ao lançamento ainda pode prender peso
-
-Um `pede` é aceito quando `$HOME/pista/repo` está indisponível. O `fetch` falha, `suite()` devolve corretamente 71, mas `limpa()` executa `git worktree prune` nesse mesmo repositório indisponível. A segunda falha impede publicar o rc. O peso fica reservado indefinidamente, embora nenhum container da suíte tenha sido lançado. O predecessor concluía 71 diretamente nesse caminho. `bin/pista_roda.sh:53-55,62-81,135-145`, `x_5_roda_atual.sh:49-50`.
-
-Outra ocorrência é a abertura de `log` falhar antes do `Popen`. Essa abertura está fora do tratamento específico de falhas anteriores ao lançamento. `bin/pista_roda.sh:82-93,141-145`.
-
-**Correção mínima:** distinguir preparação que chegou a tentar criar o worktree de preparação interrompida antes dessa etapa. Concluir infraestrutura quando houver prova de ausência de lançamento e de trabalho de limpeza pendente. Exercitar falhas simultâneas de `fetch` e `prune`, além da abertura do log.
-
-### B3. A resposta de `estado` pode bloquear a admissão inteira
-
-`estado` escreve diretamente nos canais de saída enquanto conserva `.admissao`. Com muitos pedidos abertos e um canal de saída congestionado, o `print` pode bloquear mantendo a exclusão. `ping`, `pede` e os executores passam a esperar atrás dessa consulta. `bin/pista.sh:33-36,185-200,283-290`, `bin/pista_roda.sh:121-134`.
-
-O intercalamento é reproduzível em fixture com muitos abandonados e um leitor que deixa de drenar a saída. Os limites do cliente são 30 segundos para consultas e 60 segundos para pedidos. `bin/suite.sh:429,501-505`.
-
-**Correção mínima:** recolher os dados necessários sob exclusão e emitir a resposta depois de soltá-la.
-
-### B4. Regressão na porta de SHA e ID legados
-
-O servidor anterior aceita SHA de sete a quarenta caracteres. O novo exige oito a quarenta. Uma chamada direta com sete caracteres passa de aceite para rc 64. O cliente ordinário fornece SHA completo, portanto sua expressão regular dispensa essa retirada da compatibilidade anterior. `x_4_servidor_atual.sh:12-27`, `bin/pista.sh:130-133`, `bin/suite.sh:665-672`.
-
-Além disso, `estado` exclui todos os terminados com ID de sete caracteres, mesmo quando deveriam integrar os oito recibos mais recentes. `bin/pista.sh:189-200`.
-
-**Correção mínima:** preservar a porta direta legada e estabelecer explicitamente a apresentação desses IDs em `estado`, considerando a gramática de oito caracteres do cliente. Uso efetivo de SHA7 nas pistas [nao verificado].
-
-### B5. A prova da barreira de instalação e volta permanece incompleta
-
-O caso16 demonstra que **um produtor antigo portando o descritor herdável** conserva a barreira antes de `mkdir`, durante `setsid` e durante `inspect`. Essa parte melhorou perante a c5. `bin/tests/test_pista_admissao.sh:697-725`.
-
-Contudo, o descritor é introduzido diretamente pelo selo. A porta administrativa real verifica somente pedidos já publicados. Um produtor suspenso antes da publicação permanece invisível a essa verificação. `bin/tests/test_pista_admissao.sh:700-702`, `bin/pista.sh:259-278`.
-
-Na volta, o selo não suspende um produtor novo antes da publicação. Inclusive, o pedido novo do caso16 é executado enquanto a trava simulada permanece exclusiva. `bin/tests/test_pista_admissao.sh:703-749`.
-
-**Correção mínima:** identificar a contenção administrativa efetivamente disponível, provar que abrange todos os produtores e exercitar a volta com produtor novo ainda capaz de publicar. A alternativa de reinicialização descrita em `x_8_entrega_c6.md` exige comprovação operacional [nao verificado].
-
-### B6. O selo pode sair verde sem executar caso algum [nao verificado]
-
-Uma seleção inexistente, como `caso99`, faz todas as iterações executarem `continue`. O programa chega ao fim com sucesso sem executar nenhuma asserção. `bin/tests/test_pista_admissao.sh:752-762`.
-
-Isso importa porque a entrega prevê execução individual dos casos para os mutantes.
-
-**Correção mínima:** validar os nomes solicitados e recusar uma seleção vazia de casos.
-
-## 1. Os sete bloqueios da c5
-
-| Bloqueio de x_6 | Julgamento | Evidência |
-|---|---|---|
-| B1 — ordenação concorrente | **Fechado** | Identificação da cabeça, conferência de peso e reserva acontecem sob a mesma exclusão. `bin/pista.sh:174-182`, `bin/pista_roda.sh:121-134`. |
-| B2 — recusa definitiva de criação | **Aberto na obrigação remanescente** | O mecanismo `rpc=create` saiu autorizado por x_2, seções 3 e 5. Persistem falhas comprovadamente anteriores ao lançamento que prendem reserva, conforme B2 deste laudo. `bin/pista_roda.sh:62-93,135-145`. |
-| B3 — infraestrutura convertida em cancelamento | **Fechado** | Falha de `nproc` após aceite publica 71. `bin/pista_roda.sh:125-131`. |
-| B4 — perda do log cancelado | **Fechado** | Captura direta antes e durante o run, preservada após remoção do container. `bin/pista_roda.sh:82-112`. |
-| B5 — prune omitido na retomada | **Saiu com o escopo** | Recuperação automática retirada por x_2, seção 5. A limpeza ordinária executa e confere prune mesmo com a cópia ausente. `bin/pista_roda.sh:62-69`. |
-| B6 — barreira de instalação | **Aberto** | Prova condicionada à contenção simulada, conforme B5 deste laudo. `bin/tests/test_pista_admissao.sh:697-749`. |
-| B7 — cobertura perdida | **Fechado na parte remanescente** | Caso13 reúne três donos mortos, Docker lento e consultas concorrentes. A prova específica de `start` saiu autorizada por x_2, seção 3. `bin/tests/test_pista_admissao.sh:463-487`. |
-
-## 2. Decisões da seção 6 de x_2
-
-| Decisão | Julgamento | Evidência |
-|---|---|---|
-| D1 — preservar execução do predecessor | **Cumprida** | Imagem, argumentos, credenciais, montagens e log direto preservados. `bin/pista_roda.sh:34-112`. |
-| D2 — publicação indivisível e ID exclusivo | **Cumprida** | Pasta temporária, dono, peso, ordem e publicação por rename, com colisões verificadas nas duas raízes. `bin/pista.sh:145-171`. |
-| D3 — peso, FIFO e exclusão curta | **Parcial** | Admissão correta. A exclusão pode permanecer tomada durante a emissão de respostas. `bin/pista.sh:174-200`. |
-| D4 — Docker, Git e limpeza fora da exclusão | **Parcial** | Operações externas corretamente situadas, mas prazo das consultas prejudicado por B3. `bin/pista_roda.sh:34-112,135-145`. |
-| D5 — liberação somente comprovada | **Parcial** | Conservação diante de término incerto correta. Falhas definitivas anteriores ao lançamento ainda prendem reserva. `bin/pista_roda.sh:72-112,135-145`. |
-| D6 — cancela coordenado com admissão | **Cumprida no escopo A** | Retirada da fila sob exclusão e conservação do peso em voo. `bin/pista.sh:240-256`. |
-| D7 — histórico limitado e consultável | **Parcial** | Retenção e consulta histórica implementadas. Oito terminados exibidos excluem IDs legados. `bin/pista.sh:76-81,112-127,185-200`. |
-| D8 — gramática do cliente | **Parcial** | Ping compatível. Diagnóstico de `estado` quebra o parser. `bin/pista.sh:193-198,283-288`, `bin/suite.sh:501-511`. |
-| D9 — capacidade variável e falha de nproc | **Cumprida** | Consulta dentro da exclusão, recusa de peso impossível e conclusão 71 após aceite. `bin/pista.sh:84-91,145-147`, `bin/pista_roda.sh:125-132`. |
-| D10 — instalação e volta | **Parcial** | Procedimento entregue e prova condicionada, conforme B5. `bin/tests/test_pista_admissao.sh:686-749`. |
-
-**Decisões adicionais do brief x_7:**
-
-- **D11 cumprida.** O ping conserva as posições antigas e a data final. `bin/pista.sh:283-288`.
-- **D12 parcial.** Estados persistidos correspondem ao desenho, incluindo o contador `.ordem` explicado na entrega. O diagnóstico existe, mas compromete D8. `bin/pista.sh:157-170,193-198`.
-- **D13 meta excedida e justificada.** Produção 464 linhas, selo 762 linhas. `bin/pista.sh:312`, `bin/pista_roda.sh:152`, `bin/tests/test_pista_admissao.sh:762`, `x_8_entrega_c6.md`.
-- **D14 cumprida estruturalmente.** Consultas percorrem `runs`, e consultas por ID usam caminhos exatos em ambas as raízes. `bin/pista.sh:68-81,185-200`.
-
-### O que pode emagrecer?
-
-O desenho já eliminou o principal excesso, que era administrar separadamente `create`, `start` e recuperação automática. A publicação indivisível, a identificação do dono, a reserva persistida e a abertura dos recibos sob exclusão atendem diretamente ao contrato. `bin/pista.sh:50-65,145-182,203-237`.
-
-Há três simplificações possíveis:
-
-- Usar o relógio do próprio Python no lugar do subprocesso `date` sob exclusão. `bin/pista.sh:148-156`.
-- Encerrar a varredura do prefixo de erros do log assim que encontrar os sessenta previstos. `bin/pista.sh:230-237`.
-- Reavaliar se o contador global `.ordem` precisa sobreviver a todos os pedidos concluídos. A FIFO exige ordem relativa entre pedidos pendentes. A economia de substituir o contador por uma varredura adicional é [nao verificado]. `bin/pista.sh:103-104,157-158,174-182`.
-
-A meta de linhas, por si, não constitui bloqueio segundo o brief x_7, D13.
-
-## 3. Segurança da reserva e FIFO
-
-**Capacidade constante:** não encontrei intercalamento de excesso de peso entre os produtores novos. A soma e a criação de `inicio` são indivisíveis. Dono morto continua contado e cancelamento em voo conserva a reserva. `bin/pista.sh:72-74,94-100,174-182,240-256`.
-
-**Capacidade variável:** uma redução dos núcleos durante uma execução pode deixar o peso já reservado acima da capacidade nova. A admissão seguinte respeita a capacidade consultada. `bin/pista_roda.sh:125-132`.
-
-**FIFO:** nenhum pedido publicado posteriormente pode entrar antes da cabeça. A ordem é a da publicação, inclusive na virada do ano. A chegada pela rede antes da publicação pode ter ordem diferente. `bin/pista.sh:145-182`.
-
-**Pode parar indefinidamente? Sim.**
-
-| Condição | Consequência |
-|---|---|
-| Dono morto na cabeça da fila | Bloqueia pedidos posteriores, mesmo leves. `bin/pista.sh:174-178`. |
-| Dono morto em voo | Conserva peso. `bin/pista.sh:72-74,98-100`. |
-| Run/inspect inconclusivo | Conserva peso e diagnóstico. `bin/pista_roda.sh:94-99,141-145`. |
-| Limpeza recusada | Conserva a reserva. `bin/pista_roda.sh:62-69,135-145`. |
-| Preparação ou comando externo bloqueado | O executor pode continuar vivo indefinidamente. `bin/pista_roda.sh:30-55,94-97`. |
-
-O operador recebe o diagnóstico ao consultar `estado`. `espera` continua bloqueada e inexiste aviso ativo nesse caminho. Um executor vivo preso numa chamada externa aparece simplesmente como rodando. `bin/pista.sh:190-220`.
-
-A conservação administrativa de reservas inconclusivas foi autorizada em x_2, seções 3 e 5. A intervenção real continua [nao verificado].
-
-## 4. Exclusão e prazo
-
-Nenhuma chamada de Docker, Git ou limpeza de worktree acontece sob `.admissao` no fluxo ordinário. A preparação e o prune usam `.prepara`. O kill é executado depois de soltar a admissão. `bin/pista_roda.sh:34-112,135-145`, `bin/pista.sh:240-256`.
-
-Ainda existem fontes de demora sob a exclusão:
-
-- Cada executor na fila consulta `nproc`, mesmo antes de descobrir se é a cabeça. Cada consulta pode consumir dois segundos. `bin/pista_roda.sh:121-134`, `bin/pista.sh:84-91`.
-- `pede` chama `date` sem timeout e procura IDs disponíveis sucessivamente. `bin/pista.sh:145-156`.
-- `estado` lê diagnósticos e emite respostas sob exclusão, conforme B3. `bin/pista.sh:185-200`.
-
-O caso14 migra 5.566 recibos sintéticos e verifica nove pedidos, retenção e oito terminados. As latências reais com os 1,7 GB informados no aval, sob carga, estão [nao verificado]. `bin/tests/test_pista_admissao.sh:490-516`, `x_3_avais.txt:2`.
-
-## 5. Resultado recebido pelos consumidores atuais
-
-| Resultado do servidor | Tratamento atual |
-|---|---|
-| Verde, recibo completo e log coerente | Pode retornar 0. No pouso, depende do certificador. `bin/suite.sh:779-797`. |
-| Vermelho, `FAILED`, testes executados e SHA comprovado | Retorna 1. `bin/suite.sh:799-802`. |
-| Cancelado, rc 130 e texto `cancelado` | Acaba em infraestrutura 71 por falta do recibo esperado. `bin/pista.sh:249`, `bin/pista_roda.sh:108-109`, `bin/suite.sh:725-748,410`. |
-| Infraestrutura conhecida, rc 71 | Interrompe a coleta e retorna infraestrutura. `bin/suite.sh:732-748,410`. |
-| Reserva inconclusiva | A espera permanece aberta. `bin/pista.sh:203-220`. |
-
-Existe também um término natural 137 sem OOM que pode virar 130 se `cancela` for chamado depois da saída do container e antes da leitura do marcador pelo executor. O marcador antecede a confirmação do kill. `bin/pista.sh:247-256`, `bin/pista_roda.sh:96-109`.
-
-Essa ambiguidade causal pertence ao saldo do contrato integral do `cancela`, autorizado por x_2, seção 5.
-
-Não encontrei caminho novo para certificar como verde um cancelamento concluído. O certificador exige identidade, SHA, rc zero, `oom=0`, camadas e prova da inteira. `bin/pista_certifica.sh:48-111`.
-
-O leitor de impacto continua aceitando exclusivamente 0 e 1 no TSV. A publicação efetiva desses registros e a interpretação dos painéis estão [nao verificado]. `bin/suite_impacto_estado.py:45-57`.
-
-## 6. Comparação com o par que roda hoje
-
-| Aspecto | Comparação |
-|---|---|
-| CPU e memória | Mantidos `--cpus "$par"` e `--memory 6g`. `x_5_roda_atual.sh:58`, `bin/pista_roda.sh:84-85`. |
-| Rede e credenciais | Mantidos `pista_net` e `env_pista` no host. `x_5_roda_atual.sh:58-59`, `bin/pista_roda.sh:85-86`. |
-| Variáveis | Preservadas `REGUA_DB`, `PYTHONDONTWRITEBYTECODE` e as cinco variáveis `HASNER_*`. `x_5_roda_atual.sh:59-60`, `bin/pista_roda.sh:86-88`. |
-| Montagens | App e staticfiles somente leitura preservados. `x_5_roda_atual.sh:61`, `bin/pista_roda.sh:89`. |
-| Shm e ulimits | Ambos usam os padrões do Docker. `x_5_roda_atual.sh:58-63`, `bin/pista_roda.sh:84-91`. |
-| Imagem | Novo executor usa o ID da imagem conferida. `bin/pista_roda.sh:39-51,90`. |
-| Vagas | Saem `PISTA_VAGAS`, `.trava`, `.trava.N` e `vaga`. Mudança solicitada. `x_5_roda_atual.sh:25-35`, `bin/pista.sh:174-182`. |
-| Processo destacado | `setsid nohup` passa a `start_new_session=True`. A imunidade explícita de `nohup` a SIGHUP desaparece. `x_4_servidor_atual.sh:26`, `bin/pista.sh:163-165`. |
-| PID | O marcador `pid` é substituído por `dono` com PID, boot e instante inicial. `x_5_roda_atual.sh:9`, `bin/pista.sh:56-65,166-169`. |
-| Log | Captura direta preservada. A pesquisa dos sessenta erros passa a percorrer o arquivo inteiro. `x_4_servidor_atual.sh:45-46`, `bin/pista.sh:230-237`. |
-| Mensagens | Desaparece `imagem camadas local=... vm=...`. Falhas de preparação passam a diagnóstico de infraestrutura. `x_5_roda_atual.sh:38-54`, `bin/pista_roda.sh:34-81`. |
-| Ping | Prefixo anterior preservado, pesos acrescentados e data repetida ao final. `bin/pista.sh:283-288`. |
-| ID | Colisões evitadas, segundos incrementados quando necessário e SHA7 novo recusado. `bin/pista.sh:130-156`. |
-| Cancela | Fila termina em 130 sob exclusão. Em voo, kill é tentativa e o executor conserva autoridade sobre a reserva. `bin/pista.sh:240-256`. |
-
-O default remoto permanece oito, inclusive quando o cliente omite `--parallel`. `bin/pista.sh:134-139`, `bin/suite.sh:665`.
-
-## 7. Instalação, arquivamento e volta
-
-A pausa do ACORDA é efetiva para os produtores que consultam sua geração e trava. Ela não abrange automaticamente chamadas SSH diretas e produtores locais. `bin/pausar.sh:34-41,74-91`, `bin/acorda.py:218-245`, `bin/suite.sh:417-429`.
-
-A inteira noturna do mapa executa `manage.py test` diretamente. Sua concorrência real com os pedidos ponderados está [nao verificado]. `bin/suite_impacto_mapa.py:476-482`.
-
-**Arquivamento:** sob a exclusão e com produtores drenados, os movimentos não sobrescrevem destinos existentes. `espera` e `log` abrem o arquivo antes de soltar a exclusão, preservando a leitura após rename. `bin/pista.sh:112-127,203-237,263-274`.
-
-**Volta:** a conferência prévia de colisões protege os movimentos. Uma interrupção durante a volta pode deixar o histórico dividido entre as duas raízes. Com a entrada fechada, é possível repetir a operação. `bin/pista.sh:263-274`.
-
-O predecessor restaurado volta a usar IDs calculados pelo segundo e `mkdir -p`. Ele pode reutilizar um ID já existente, inclusive um segundo antecipado pelo servidor novo para evitar colisão. Nesse cenário pode truncar `roda.out` e substituir `pid` de um recibo restaurado. `x_4_servidor_atual.sh:24-27`, `x_5_roda_atual.sh:6-9`, `bin/pista.sh:148-156`.
-
-## 8. Selo
-
-A inspeção encontrou as seguintes lacunas adicionais:
-
-- **Caso10:** exercita fetch recusado com prune bem-sucedido. Falha anterior ao lançamento combinada com limpeza indisponível permanece descoberta. `bin/tests/test_pista_admissao.sh:424-434`.
-- **Caso11:** os dublês não fornecem as provas `AMBIENTE` nem exercitam o certificador real. O caso verifica a forma básica do recibo e a disponibilidade do log. `bin/tests/test_pista_admissao.sh:89-105,437-449`.
-- **Caso13:** prova que as três consultas terminam perante inspect pausado, mas não que o cliente aceita seus resultados. B1 demonstra a diferença. `bin/tests/test_pista_admissao.sh:463-487`.
-- **Caso16:** prova a exclusão herdável para o produtor antigo selecionado. Falta a prova de fechamento integral para a volta. `bin/tests/test_pista_admissao.sh:697-749`.
-
-Os prazos de 15 segundos e a consulta de capacidade limitada a dois segundos podem causar oscilações numa máquina carregada. `ate()` também converte ausência de evento por prazo em `AssertionError`, portanto a classe da exceção sozinha é insuficiente para provar que um mutante caiu pela propriedade pretendida. `bin/tests/test_pista_admissao.sh:120-124,188-196`, `bin/pista.sh:84-91`.
-
-A rotina `mata` usa pidfd e confere boot e instante inicial. A rotina `encerra` sinaliza qualquer processo cujo ambiente contenha o HOME temporário. Esse critério é seguro enquanto o HOME for exclusivo do fixture, condição cuja violação permitiria alcançar um processo externo. Ocorrência real [nao verificado]. `bin/tests/test_pista_admissao.sh:245-277`.
-
-## 9. Compatibilidade SSH, Bash e Python
-
-O cabeçalho permite execução pelo shell e carregamento por `runpy`. As chamadas remotas continuam interpretadas por `SSH_ORIGINAL_COMMAND`. O executor carrega o servidor instalado em `$HOME/pista/pista.sh`, o que exige troca consistente do par. `bin/pista.sh:1-6,20,259-301`, `bin/pista_roda.sh:1-6,17-23`.
-
-As APIs de produção utilizadas exigem pelo menos Python 3.7, em particular `time.time_ns()` e `subprocess` com `text=True`. O selo usa adicionalmente `os.pidfd_open` e `signal.pidfd_send_signal`, disponíveis em Python 3.9 com suporte correspondente do kernel. `bin/pista.sh:86,157`, `bin/tests/test_pista_admissao.sh:247-251`.
-
-A questão anterior de parsing de timestamp Docker deixou de existir nesse desenho, que consulta somente status, ExitCode e OOMKilled. `bin/pista_roda.sh:96-101`.
-
-Comando forç
-
-[truncado em 20000 de 22298 caracteres]
-
-_4655 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4656 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
