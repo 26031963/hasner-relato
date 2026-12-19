@@ -1,7 +1,282 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:01** · publicado em **18/12/2026 21:02** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:04** · publicado em **18/12/2026 21:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:04 · sessao e7372122dec8 · PREVISTO-ZERADO-SEM-GUARDA · leitura · origem=Code
+
+RESUMO: achado | proximo: executar os REDs e certificar os mutantes | onde: app/ponto/tests/test_previsto_zerado_sem_guarda.py:187
+
+```json
+[
+  {
+    "nome": "c14_inline",
+    "item": "1 — Chamados",
+    "arquivo": "app/chamados/views_cobrar.py",
+    "trocas": [
+      {
+        "de": "            travar_colaboradores_do_evento([d.colaborador_id])\n",
+        "para": "            from chamados.models import PerguntaDisputa\n            PerguntaDisputa.trava_na_ordem(d.colaborador_id)\n            travar_colaboradores_do_evento([d.colaborador_id])\n"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_validacao_inline_espera_empresa_antes_do_colaborador"], [nao verificado]
+    "motivo": "Em app/chamados/views_cobrar.py:218, C passa a preceder E. A recusa de ordem em app/ponto/services/fechamento.py:2400 impede a espera exigida pelo assertTrue(bloqueada) de app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
+  },
+  {
+    "nome": "c14_fio",
+    "item": "1 — Chamados",
+    "arquivo": "app/chamados/services/fio.py",
+    "trocas": [
+      {
+        "de": "                travar_colaboradores_do_evento([colaborador.pk])\n",
+        "para": "                PerguntaDisputa.trava_na_ordem(colaborador.pk)\n                travar_colaboradores_do_evento([colaborador.pk])\n"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_fio_valida_hora_e_planta_irma_declara_falta"], [nao verificado]
+    "motivo": "Em app/chamados/services/fio.py:876, C é registrado antes da aquisição de E. A recusa de ordem impede o plantio e a espera exigida pelo assertTrue(bloqueada) de app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
+  },
+  {
+    "nome": "c14_lote_classe_a",
+    "item": "1 — Chamados",
+    "arquivo": "app/chamados/services/validacao.py",
+    "trocas": [
+      {
+        "de": "            travar_colaboradores_do_evento([perg.disputa.colaborador_id])\n            perg = (PerguntaDisputa.objects.filter(pk=perg.pk).select_related('disputa')\n",
+        "para": "            PerguntaDisputa.trava_na_ordem(perg.disputa.colaborador_id)\n            travar_colaboradores_do_evento([perg.disputa.colaborador_id])\n            perg = (PerguntaDisputa.objects.filter(pk=perg.pk).select_related('disputa')\n"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_lote_classe_a_planta_irma_declara_falta"], [nao verificado]
+    "motivo": "Em app/chamados/services/validacao.py:1205, o lote registra C primeiro. A aquisição de E é recusada pela guarda de ordem e cai assertTrue(bloqueada) em app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
+  },
+  {
+    "nome": "c14_comando_classe_a",
+    "item": "1 — Chamados",
+    "arquivo": "app/chamados/management/commands/validar_classe_a.py",
+    "trocas": [
+      {
+        "de": "                travar_colaboradores_do_evento([d.colaborador_id])\n",
+        "para": "                PerguntaDisputa.trava_na_ordem(d.colaborador_id)\n                travar_colaboradores_do_evento([d.colaborador_id])\n"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_comando_classe_a_espera_empresa_antes_de_validar"], [nao verificado]
+    "motivo": "Em app/chamados/management/commands/validar_classe_a.py:125, o comando registra C antes de E. A recusa de ordem impede a espera exigida pelo assertTrue(bloqueada) de app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
+  },
+  {
+    "nome": "c14_validacao_direta",
+    "item": "1 — Chamados",
+    "arquivo": "app/chamados/services/validacao.py",
+    "trocas": [
+      {
+        "de": "        if not somente_pergunta:\n            from ponto.services.fechamento import travar_colaboradores_do_evento\n            travar_colaboradores_do_evento([perg.disputa.colaborador_id])\n",
+        "para": "        if not somente_pergunta:\n            from ponto.services.fechamento import travar_colaboradores_do_evento\n            PerguntaDisputa.trava_na_ordem(perg.disputa.colaborador_id)\n            travar_colaboradores_do_evento([perg.disputa.colaborador_id])\n"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_validacao_direta_e_irma_no_mesmo_atomic"], [nao verificado]
+    "motivo": "Em app/chamados/services/validacao.py:759, a validação direta adquire C antes de E. A guarda de ordem recusa o ato antes do plantio. Cai assertTrue(bloqueada) em app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
+  },
+  {
+    "nome": "c14_materializador_disputa",
+    "item": "1 — Chamados",
+    "arquivo": "app/chamados/services/materializacao.py",
+    "trocas": [
+      {
+        "de": "            travar_colaboradores_do_evento([disputa.colaborador_id])\n",
+        "para": "            PerguntaDisputa.trava_na_ordem(disputa.colaborador_id)\n            travar_colaboradores_do_evento([disputa.colaborador_id])\n"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_materializador_de_disputa_espera_antes_da_primeira_irma"], [nao verificado]
+    "motivo": "Em app/chamados/services/materializacao.py:2498, C antecede E no materializador. A recusa de ordem impede a espera pela Empresa exigida em app/ponto/tests/test_previsto_zerado_sem_guarda.py:187."
+  },
+  {
+    "nome": "c14_ferias_admin_sem_borda",
+    "item": "1 — Férias",
+    "arquivo": "app/ferias/views.py",
+    "trocas": [
+      {
+        "de": "            from ponto.services.fechamento import travar_colaboradores_do_evento\n            travar_colaboradores_do_evento([colaborador.pk])\n",
+        "para": ""
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_edicao_admin_de_ferias_espera_empresa_antes_do_agendamento"], [nao verificado]
+    "motivo": "Retirada a aquisição de app/ferias/views.py:536, Agendamento e Período são travados antes da Empresa (app/ferias/services.py:652). Cai o assertFalse de trava anterior à Empresa em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191."
+  },
+  {
+    "nome": "c14_ferias_solicitacao_sem_borda",
+    "item": "1 — Férias",
+    "arquivo": "app/ferias/views.py",
+    "trocas": [
+      {
+        "de": "        from ponto.services.fechamento import travar_colaboradores_do_evento\n        travar_colaboradores_do_evento(\n            lambda: SolicitacaoFerias.objects.filter(pk=sid, status='pendente')\n            .values_list('colaborador_id', flat=True))\n",
+        "para": ""
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_avaliar_solicitacao_espera_empresa_antes_da_solicitacao"], [nao verificado]
+    "motivo": "Retirada a aquisição de app/ferias/views.py:804, Solicitação recebe SELECT FOR UPDATE antes de E. Cai o assertFalse de trava anterior à Empresa em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191."
+  },
+  {
+    "nome": "c14_regularizacao_trava_tardia",
+    "item": "1 — Regularização",
+    "arquivo": "app/ponto/services/regularizacao.py",
+    "trocas": [
+      {
+        "de": "        colab = travar_colaboradores_do_evento([colab.pk])[colab.pk]\n",
+        "para": ""
+      },
+      {
+        "de": "            j.save(update_fields=['saida_informada', 'descricao', 'status', 'atualizado_em'])\n\n        # 5b) Ausencias para dias intermediarios",
+        "para": "            j.save(update_fields=['saida_informada', 'descricao', 'status', 'atualizado_em'])\n        colab = travar_colaboradores_do_evento([colab.pk])[colab.pk]\n\n        # 5b) Ausencias para dias intermediarios"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_regularizacao_espera_empresa_antes_de_gravar_justificativa"], [nao verificado]
+    "motivo": "A Justificativa é escrita antes da aquisição de Empresa (app/ponto/services/regularizacao.py:89 e app/ponto/services/regularizacao.py:106). Cai o assertFalse de escrita anterior à Empresa em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191."
+  },
+  {
+    "nome": "c14_posto_antes_dos_donos",
+    "item": "1 — Posto e feriado",
+    "arquivo": "app/colaboradores/services/estrutura.py",
+    "trocas": [
+      {
+        "de": "            donos = travar_colaboradores_do_evento(lambda: ecs.values_list('colaborador_id', flat=True))\n            antes = (Posto.objects.select_for_update(no_key=True).filter(pk=posto_pk)\n                     .values_list('municipio_id', flat=True).first())",
+        "para": "            antes = (Posto.objects.select_for_update(no_key=True).filter(pk=posto_pk)\n                     .values_list('municipio_id', flat=True).first())\n            donos = travar_colaboradores_do_evento(lambda: ecs.values_list('colaborador_id', flat=True))"
+      }
+    ],
+    "teste": [ [nao verificado]
+      "ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_posto_espera_empresa_antes_de_alterar_municipio",
+      "ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_definir_municipio_espera_empresa_antes_do_posto"
+    ],
+    "motivo": "A função compartilhada em app/colaboradores/services/estrutura.py:60 passa a travar Posto antes dos donos. Cai o assertFalse de trava anterior à Empresa em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191 nas duas portas."
+  },
+  {
+    "nome": "c14_feriado_retratacao_posto_primeiro",
+    "item": "1 — Posto e feriado",
+    "arquivo": "app/colaboradores/services/feriado_do_posto.py",
+    "trocas": [
+      {
+        "de": "    for previsto, _ in plano['alvo']:\n        with transaction.atomic():\n            from ponto.services.fechamento import travar_colaboradores_do_evento\n            travar_colaboradores_do_evento([previsto.colaborador_id])\n            relido = Posto.objects.select_for_update(no_key=True).get(pk=posto.pk)",
+        "para": "    for previsto, _ in plano['alvo']:\n        with transaction.atomic():\n            from ponto.services.fechamento import travar_colaboradores_do_evento\n            relido = Posto.objects.select_for_update(no_key=True).get(pk=posto.pk)\n            travar_colaboradores_do_evento([previsto.colaborador_id])"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_retratacao_feriado_espera_empresa_antes_do_posto"], [nao verificado]
+    "motivo": "Na retratação de app/colaboradores/services/feriado_do_posto.py:346, Posto passa a ser travado antes de E. Cai o assertFalse de trava anterior à Empresa em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191."
+  },
+  {
+    "nome": "c14_auto_inicio_antigo",
+    "item": "1/2 — Escala automática",
+    "arquivo": "app/escala/services/escala_auto_executor.py",
+    "trocas": [
+      {
+        "de": "    with transaction.atomic():\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio",
+        "para": "    with transaction.atomic():\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_escala_auto_espera_empresa_e_usa_corte_relido"], [nao verificado]
+    "motivo": "Em app/escala/services/escala_auto_executor.py:99, o início é calculado com o corte antigo antes da espera. O assertEqual de 25/10 deve receber 21/11 em app/ponto/tests/test_previsto_zerado_sem_guarda.py:549."
+  },
+  {
+    "nome": "c14_auto_template_precoce",
+    "item": "1/2 — Escala automática",
+    "arquivo": "app/escala/services/escala_auto_executor.py",
+    "trocas": [
+      {
+        "de": "    with transaction.atomic():\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio\n        derivado = derivar_template(ec, acoes)",
+        "para": "    with transaction.atomic():\n        derivado = derivar_template(ec, acoes)\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_escala_auto_espera_empresa_e_usa_corte_relido"], [nao verificado]
+    "motivo": "Antecipar derivar_template em app/escala/services/escala_auto_executor.py:99 faz a escrita de TipoEscala anteceder E (app/escala/services/cadastro_tipo.py:456). Cai o assertFalse de escrita anterior em app/ponto/tests/test_previsto_zerado_sem_guarda.py:191."
+  },
+  {
+    "nome": "c14_transferencia_fk_antiga",
+    "item": "2 — Transferência",
+    "arquivo": "app/colaboradores/views.py",
+    "trocas": [
+      {
+        "de": "                    if novo_posto.empresa_id != empresa_destino:\n                        _tx.set_rollback(True)\n                        continue",
+        "para": "                    if novo_posto.empresa_id != empresa_destino:\n                        novo_posto.empresa_id = empresa_destino"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_transferencia_rele_empresa_do_posto_de_destino_apos_espera"], [nao verificado]
+    "motivo": "Em app/colaboradores/views.py:1521, a FK anterior à espera volta ao Posto em memória e é gravada no colaborador. Cai o assertEqual do par (posto_b.pk, destino.pk) após refresh em app/ponto/tests/test_previsto_zerado_sem_guarda.py:511."
+  },
+  {
+    "nome": "c14_vinculo_veredito_antigo",
+    "item": "2 — Vínculo",
+    "arquivo": "app/colaboradores/services/vinculo.py",
+    "trocas": [
+      {
+        "de": "    v = julgar_vinculo(colaborador, {\n        'template_id': v['template'].pk,\n        'data_inicio': v['data_inicio'].isoformat(),\n        'data_ancora': v['data_ancora'].isoformat() if v['data_ancora'] else '',\n        'modo': v['modo'],\n        'confirm_txt': v.get('confirm_txt', ''),\n    }, None, hoje=_hoje)\n",
+        "para": ""
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_vinculo_rejulga_piso_quando_corte_muda_na_espera"], [nao verificado]
+    "motivo": "Retirado o novo julgamento de app/colaboradores/services/vinculo.py:212, o veredito anterior à espera é consumido. Falta o ValueError com minimo 21/09/2026 exigido pelo assertRaisesRegex em app/ponto/tests/test_previsto_zerado_sem_guarda.py:530."
+  },
+  {
+    "nome": "c14_wizard_frota_sem_filtro",
+    "item": "2 — Wizard/calendário",
+    "arquivo": "app/escala/services/cadastro_tipo.py",
+    "trocas": [
+      {
+        "de": "        vinculo_ids = list(ecs.filter(colaborador_id__in=donos).values_list('pk', flat=True))",
+        "para": "        vinculo_ids = list(ecs.values_list('pk', flat=True))"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_wizard_limita_propagacao_ao_conjunto_confirmado"], [nao verificado]
+    "motivo": "Em app/escala/services/cadastro_tipo.py:159, o entrante posterior à confirmação passa ao universo das duas propagações. A tentativa de alcançar sua Empresa depois de C provoca EntregaNaoTravada (app/ponto/services/fechamento.py:2401), antes da asserção sobre a célula preservada em app/ponto/tests/test_previsto_zerado_sem_guarda.py:758."
+  },
+  {
+    "nome": "c14_calendario_frota_sem_filtro",
+    "item": "2 — Wizard/calendário",
+    "arquivo": "app/escala/views.py",
+    "trocas": [
+      {
+        "de": "        for ec in ecs.filter(colaborador_id__in=donos).order_by('colaborador_id', 'pk'):\n            ec.colaborador = donos[ec.colaborador_id]",
+        "para": "        for ec in ecs.order_by('colaborador_id', 'pk'):\n            if ec.colaborador_id in donos:\n                ec.colaborador = donos[ec.colaborador_id]"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_calendario_limita_aplicacao_ao_conjunto_confirmado"], [nao verificado]
+    "motivo": "Em app/escala/views.py:645, o vínculo entrante alcança trocar_calendario_de_folga. A aquisição da Empresa ausente é recusada em app/ponto/services/fechamento.py:2401. O POST falha antes das asserções de vínculo alterado e assertIsNone do calendário do entrante em app/ponto/tests/test_previsto_zerado_sem_guarda.py:766 e app/ponto/tests/test_previsto_zerado_sem_guarda.py:769."
+  },
+  {
+    "nome": "c14_sonda_derivado",
+    "item": "3 — Sonda",
+    "arquivo": "app/ponto/services/fechamento.py",
+    "trocas": [
+      {
+        "de": "            if not somente_leitura:\n                colaborador = travar_colaboradores_do_evento([colaborador.pk])[colaborador.pk]\n            comps = competencias_do_fato(colaborador, quando, ate)",
+        "para": "            colaborador = travar_colaboradores_do_evento([colaborador.pk])[colaborador.pk]\n            comps = competencias_do_fato(colaborador, quando, ate)"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_frota_sonda_count_em_transacao_read_only"], [nao verificado]
+    "motivo": "Em app/ponto/services/fechamento.py:2110, a sonda volta a tentar a trava SQL de Empresa em READ ONLY (app/folha/export.py:612). A exceção é absorvida e retorna 0 em app/ponto/services/fechamento.py:2143. Cai assertEqual(contagens, [1]) em app/ponto/tests/test_previsto_zerado_sem_guarda.py:278."
+  },
+  {
+    "nome": "c14_tranca_antes_commit",
+    "item": "4 — Tranca",
+    "arquivo": "app/chamados/services/competencia_trancada.py",
+    "trocas": [
+      {
+        "de": "    transaction.on_commit(iniciar_processo)",
+        "para": "    iniciar_processo()"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_tranca_grande_dispara_processo_so_depois_do_commit"], [nao verificado]
+    "motivo": "Em app/chamados/services/competencia_trancada.py:334, Popen é executado ainda no primeiro atomic que seria revertido. Cai popen.assert_not_called() em app/ponto/tests/test_previsto_zerado_sem_guarda.py:1494."
+  },
+  {
+    "nome": "c14_duble_ordem",
+    "item": "5 — Teste sem banco", [nao verificado]
+    "arquivo": "app/ponto/tests/test_razao_sobra_c15n_sem_banco.py",
+    "trocas": [
+      {
+        "de": "            self.travar_empresa(self.colab.empresa_id)\n            self.travar_colab(self.colab.pk)",
+        "para": "            self.travar_colab(self.colab.pk)\n            self.travar_empresa(self.colab.empresa_id)"
+      }
+    ],
+    "teste": ["ponto.tests.test_razao_sobra_c15n_sem_banco.EventoDoMensalTest.test_template_invalida_as_competencias_tocadas_sem_recalcular_no_commit"], [nao verificado]
+    "motivo": "Falha confirmada em memória. A inversão no dublê em app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:85 derruba self.assertTrue(self.travada) em app/ponto/tests/test_razao_sobra_c15n_s
+
+[truncado em 20000 de 24958 caracteres]
 
 ## 18/12 21:01 · sessao 8e30beb78ebc · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
 
@@ -1186,27 +1461,4 @@ A lei responde às obrigações. A sequência de instalação, a representação
 
 Hash efetivo da cópia, identidade dos scripts instalados, medidas de produção e resultados dos REDs: [nao verificado]. Nenhum arquivo foi alterado.
 
-## 18/12 20:36 · sessao 99b0a1322557 · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: certificacao Code e opus final | onde: bin/disjuntor.py:2909
-
-A escada automática arma em 98%, desarma abaixo desse limite e avisa quando a cota está ilegível. [Implementação](../bin/disjuntor.py#L2909)
-
-**Resultados locais**
-
-| Teste | Resultado | [nao verificado]
-|---|---|
-| RED contra a base | rc 4, negativa ausente a 98% |
-| Disjuntor, parte 1 | rc 0, 178 jobs |
-| Disjuntor, parte 2 | rc 0, 136 jobs |
-| Orçamento de contexto | rc 0 |
-
-Os quatro mutantes novos caíram: limite em 99%, comparação `>`, armamento com cota ilegível e remoção do ramo da cota. `bin/tests/test_disjuntor.sh:2263-2271`
-
-A chamada sem raiz foi isolada no seu local efetivo, `bin/tests/test_orcamento_contexto.sh:798`.
-
-**[r.md completo](/tmp/tmp.yW5Y1nLVNi/r.md)** — diff por função, RED, inventário dos mutantes, textos pendentes e verificações restantes.
-
-Sem commit. Certificação independente pelo Code e opus final pendentes. Produção [nao verificado]. [nao verificado]
-
-_4534 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4535 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
