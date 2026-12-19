@@ -1,3 +1,5 @@
+PAREI: censo-DIA-DA-BATIDA-JUIZ-UNICO | espera Codex
+
 PAREI: ! CLEAR | RESPONDIDA por Ronald (11:50, aval MOTOR-VIRA-FATIA-V4-1912-1150) -- (19/12 11:46) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: B3-SOLTA volta_j1b, INTERVALO triagem_f17 (dela sai a f18), ABONO laco_a7 (a8 parada ate a decisao), APP volta_c21 (recorte, volta, verificador e inteira), MOTOR sonda_destinos_roda e pre_confere do texto corrigido do V3, ESMERIL volta_a10 e PISTA-PESO volta_c8
 lei: MOTOR-LE-O-TURNO | RESPONDIDA por MOTOR-VIRA-FATIA-V4-1912-1150 -- (19/12 11:45) aval MOTOR-VIRA-FATIA-V3-1912-1145 conferido VERMELHO e devolvido, como ele manda: 22/11 e 29/11 entraram; falta 1 par no portao, col129 em 02/11 (segunda-feira), porque a letra fala so em domingos e o corte pede os 11 pares (app/docs/CORTES.md:746,749). Texto corrigido inteiro em logs/avais/MOTOR-VIRA-FATIA-V3-1912-1145/texto_corrigido.txt; so falta o aval dele
 lei: MOTOR-LE-O-TURNO | RESPONDIDA por MOTOR-VIRA-FATIA-V3-1912-1145 -- (19/12 11:39) aval MOTOR-VIRA-FATIA-V2-1912-1135 conferido VERMELHO e devolvido, como ele manda: as 3 correcoes entraram; falta 1 ponto, o portao da comp 12 cita 29/11 e deixa 22/11 de fora (app/docs/CORTES.md:736,749: os 11 pares do HJ-026 e os 3 domingos da comp 10). Texto corrigido em logs/avais/MOTOR-VIRA-FATIA-V2-1912-1135/texto_corrigido.txt; espera Ronald: vale o corrigido?
@@ -1554,6 +1556,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
 - 11:54 colhido ABONO-LE-O-CATALOGO laco_a7/r.rc (rc=0): DECIDIDO redesenhar, trava na origem em ausencia.py::gravar_tipo_ausencia, recusa dentro do julgamento sai, zero provado por eh_dia_trabalho; 0 pergunta de lei. DESPACHO ABONO-LE-O-CATALOGO: contrato da a8 -> Codex leitura
 - 11:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: 1a fatia PROPOSITOR -> Codex construtor quando houver vaga; propositor.py esta livre, test_medida_turno_do_par.py e da INTERVALO e a baixa nele espera o pouso dela
+- 11:55 PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> vaga 2: construtor_prop1 da fatia PROPOSITOR
+- 11:56 colhido MOTOR-VIRA-FATIA-V4-1912-1150 r.rc (11:52 rc=0): conferencia verde, aval registrado em 64694b79f
 - 11:45 colhido MOTOR-VIRA-FATIA-V3-1912-1145 r.rc (11:44 rc=0): vermelha, sem recibo, 1 ponto (col129 em 02/11 fora do portao); devolvido ao chat, nada registrado. DESPACHO MOTOR-VIRA-FATIA-V3-1912-1145: conferencia adiantada do texto corrigido -> Codex leitura, sem recibo
 - 11:46 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f17/r.rc (11:45 rc=1): controle e bateria vermelhos, mutantes nao valem; a causa esta na triagem_f17 em curso e dela sai a f18
 - 09:41 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8: o passo de recomposicao quebraria (o repositorio recusa merge --squash com merge.ff=false); trocado por aplicar o diff em 3 vias e relancados, sem nada perdido. As duas juntam com a main sem conflito; o apply so roda na largada. Seguem esperando o pouso da B3-SOLTA-INSTAVEL.
@@ -14486,6 +14490,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 11:56:00 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:5a2058f1f5 (976 car., na trilha privada)
+
+**19/12 11:55:43 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:478b40d6d1 (50 car., na trilha privada)
+
+**19/12 11:55:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fe941637d7 (5722 car., na trilha privada)
 
 **19/12 11:51:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1c5d59f7d2 (5619 car., na trilha privada)
 
