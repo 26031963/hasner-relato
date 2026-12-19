@@ -1,7 +1,8 @@
+PAREI: ! APP-MENSAGENS-MSG-0 B3 | espera Ronald -- (19/12 13:46) c22 pronta: inteira verde com 20944 testes, opus final APROVADO com 0 bloqueios (logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md); aval LIBERA-B3-APP-MSG0-1912-1350 recebido 13:50 (logs/AVAIS-1912/libera_b3_app_msg0_1912_1350.txt); o disjuntor so aceita o rearme feito no terminal dele, falta esse comando
 PAREI: censo-DIA-DA-BATIDA-JUIZ-UNICO | RESPONDIDA por censo e construtor_prop1 (12:04 rc=0)
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 
 PAREI: ! CLEAR | RESPONDIDA por Ronald (11:50, aval MOTOR-VIRA-FATIA-V4-1912-1150) -- (19/12 11:46) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: B3-SOLTA volta_j1b, INTERVALO triagem_f17 (dela sai a f18), ABONO laco_a7 (a8 parada ate a decisao), APP volta_c21 (recorte, volta, verificador e inteira), MOTOR sonda_destinos_roda e pre_confere do texto corrigido do V3, ESMERIL volta_a10 e PISTA-PESO volta_c8
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 lei: MOTOR-LE-O-TURNO | RESPONDIDA por MOTOR-VIRA-FATIA-V4-1912-1150 -- (19/12 11:45) aval MOTOR-VIRA-FATIA-V3-1912-1145 conferido VERMELHO e devolvido, como ele manda: 22/11 e 29/11 entraram; falta 1 par no portao, col129 em 02/11 (segunda-feira), porque a letra fala so em domingos e o corte pede os 11 pares (app/docs/CORTES.md:746,749). Texto corrigido inteiro em logs/avais/MOTOR-VIRA-FATIA-V3-1912-1145/texto_corrigido.txt; so falta o aval dele
 lei: MOTOR-LE-O-TURNO | RESPONDIDA por MOTOR-VIRA-FATIA-V3-1912-1145 -- (19/12 11:39) aval MOTOR-VIRA-FATIA-V2-1912-1135 conferido VERMELHO e devolvido, como ele manda: as 3 correcoes entraram; falta 1 ponto, o portao da comp 12 cita 29/11 e deixa 22/11 de fora (app/docs/CORTES.md:736,749: os 11 pares do HJ-026 e os 3 domingos da comp 10). Texto corrigido em logs/avais/MOTOR-VIRA-FATIA-V2-1912-1135/texto_corrigido.txt; espera Ronald: vale o corrigido?
 PAREI: ! CLEAR | RESPONDIDA por Ronald (11:35, aval MOTOR-VIRA-FATIA-V2-1912-1135) -- (19/12 11:26) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: B3-SOLTA volta_j1, inteira_j1 e mutantes_j1, INTERVALO construtor_f17, APP construtor_c20, MOTOR verif_n2b, inteira_n2b e sonda_destinos (larga depois da volta_j1), ABONO recorte_a7 e verif_a7 (brief a8 pronto), ESMERIL a10 e PISTA-PESO c8
@@ -1608,6 +1609,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 13:39 colhido APP-MENSAGENS-MSG-0 inteira_c22/r.rc (13:39 rc=0): inteira verde na 322468100; opus final aberto
 - 13:42 APP-MENSAGENS-MSG-0: opus final APROVADO, 0 bloqueios (final/laudo_c22.md); pouso destacado em fila atras da volta_j3, que mede tempo na VM
 - 13:43 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_prop4/r.rc (13:42 rc=1): 20898 testes, 6 vermelhos, todos a catraca que desceu de 47 para 46 (a baixa entra no rebase sobre a INTERVALO); fora dela 0, ruff 0; o verificador abre com o recorte
+- 13:46 colhido APP-MENSAGENS-MSG-0 pouso_c22/r.rc (13:43 rc=3): merge recusado pelo B3 e abortado, main intacta em 300da8438; a reprovacao da c19 (ACHADO) e da sessao 6319702b, anterior ao CLEAR, e a aprovacao da c22 nao a solta; pergunta no topo
+- 13:46 colhido B3-SOLTA-INSTAVEL volta_j3/r.rc (13:43 rc=1): unico vermelho test_rm_com_guarda; a copia tinha app/logs e app/media vazias, criadas pela sessao as 12:59 na juncao (a bateria monta a copia no caminho da viva); nada da obra; pastas tiradas por `suite.sh --limpa-montagens`, volta j3b a seguir
+- 13:47 colhido LIMPEZA-3-ORIGEM-1212-2010 ato6/confere/r.rc (13:45 rc=0): 734 de 775 copias elegiveis, 395 com patch, 530 com commit fora de branch; ficam as citadas por cadeia em voo; aplicacao destacada as 13:47 em ato6/aplica_1912. A volta_j3b da B3-SOLTA espera ela acabar, porque a bateria monta toda copia registrada
+- 13:48 colhido ABONO-LE-O-CATALOGO volta_a8c/r.rc (13:47 rc=1): 28 vermelhos em 20926 testes; 3 ja curados na a8e, 24 sao vizinhos sem a semente do catalogo na tabela e 1 e o parametro sem leitor checar_parcial
+- 13:48 DESPACHO ABONO-LE-O-CATALOGO: a8f (semente unica nos testes vizinhos e saida do parametro) -> Codex construtor, sobre a a8e
+- 13:49 colhido ABONO-LE-O-CATALOGO construtor_a8f/r.rc (13:48 rc=0): parou sem diff, o brief esqueceu o chamador test_o261_e1_ausencia_rejeitada_devolve.py:123; reaberto como a8f2 na mesma copia, com o arquivo na lista
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
 - 11:54 colhido ABONO-LE-O-CATALOGO laco_a7/r.rc (rc=0): DECIDIDO redesenhar, trava na origem em ausencia.py::gravar_tipo_ausencia, recusa dentro do julgamento sai, zero provado por eh_dia_trabalho; 0 pergunta de lei. DESPACHO ABONO-LE-O-CATALOGO: contrato da a8 -> Codex leitura
 - 11:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: 1a fatia PROPOSITOR -> Codex construtor quando houver vaga; propositor.py esta livre, test_medida_turno_do_par.py e da INTERVALO e a baixa nele espera o pouso dela
@@ -14545,6 +14552,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 13:49:46 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:26f9a0460f (3664 car., na trilha privada)
 
 **19/12 13:06:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fbf4ecf072 (1017 car., na trilha privada)
 

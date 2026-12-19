@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:36** · publicado em **19/12/2026 13:37** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:48** · publicado em **19/12/2026 13:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:48 · sessao 8bc54c656d0c · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: autorizar o chamador adicional | onde: app/chamados/tests/test_o261_e1_ausencia_rejeitada_devolve.py:123
+
+A remoção de `checar_parcial` exigida pela D5 encontrou dois chamadores adicionais:
+
+- `app/ponto/tests/test_lost_update_ausencia_c10.py:137` — autorizado.
+- `app/chamados/tests/test_o261_e1_ausencia_rejeitada_devolve.py:123` — fora da lista ARQUIVOS.
+
+O segundo chamador precisa ser corrigido para preservar a compatibilidade com a assinatura de `criar_ausencia` (`app/ponto/services/ausencia.py:392`).
+
+Parei conforme D7. Nenhum arquivo alterado. Diff vazio.
+
+Cura dos 25 vermelhos, varredura complementar e M13 [nao verificado].
 
 ## 19/12 13:36 · sessao 768fd067a52f · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -2487,231 +2502,4 @@ Ambos expressamente excluídos da lista anterior. RELATO.md:11047.
 
 Os demais casos sem registro nominal identificável devem ser conferidos pela lista do item 1. A presença em listas externas citadas pelos documentos e sua entrega ao DP estão [nao verificado]. A lista do admin de col451, col302 e col992 está registrada no BACKLOG.md:2553 e CORTES.md:737.
 
-## 19/12 12:28 · sessao 4a5f3f4fd28e · ABONO-LE-O-CATALOGO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | leis 1 | proximo: construir a parte independente da a8 e completar a sonda para a O28 | onde: app/ponto/migrations/0052_seed_tipoausencia.py:12-13; app/docs/BACKLOG.md:1489
-
-Os dois bloqueios são a incompatibilidade determinística da trava com a semente e a falta de comprovação da condição de pouso em produção. A O28 ainda exige autorização para a troca de efeito. `app/ponto/migrations/0052_seed_tipoausencia.py:12-13`; `app/docs/BACKLOG.md:1489`; `x_5_sonda_acervo.md:42-48`.
-
-## 1. O que x_5 prova
-
-**O quadro D está ausente do material recebido.** A própria sonda declara que a saída foi truncada e que os códigos dos tipos ativos SUPRIME parciais ficaram sem verificação. `x_5_sonda_acervo.md:3,42-44`.
-
-| Informação | Resultado |
-|---|---|
-| Total de tipos cadastrados | 27 (`saída:7`) |
-| Tipos ativos | 26 (`saída:7`) |
-| `atraso` ativo, SUPRIME, parcial | [nao verificado] |
-| `saida_antecipada` ativo, SUPRIME, parcial | [nao verificado] |
-| Ausências vinculadas a cada tipo em 2026 | [nao verificado] |
-| Acervo inválido alcançado pela v6 | [nao verificado] |
-
-A sonda apresenta 231 competências completas, de `0026-03` a `0045-05`, com união A ∪ B ∪ C zerada. A saída termina em `0045-06`. Esses resultados não alcançam as competências de 2026. `x_5`, `saída:24-6261`.
-
-O **código da MAIN** comprova que os dois tipos nascem ativos, SUPRIME e parciais. O catálogo congelado repete a combinação. `app/ponto/migrations/0052_seed_tipoausencia.py:12-13,33-37`; `app/ponto/catalogo/ausencias.py:90-91`.
-
-Há também uma medida histórica de setembro registrada nos selos.
-
-| Tipo | Medida histórica registrada |
-|---|---|
-| `atraso` | 0 lançamentos desde 21/06 |
-| `saida_antecipada` | 16 aprovadas, 13 colaboradores, 3.963 minutos |
-
-`app/ponto/tests/test_contract_rotulo_x_efeito.py:12-22`.
-
-A permanência desses números em dezembro está [nao verificado].
-
-## 2. Alcance da trava e regressão para o DP
-
-Se o cadastro vivo conservar a combinação semeada, a trava contratada recusará qualquer admissão desses tipos, inclusive com zero minutos. A edição que conserva o tipo ou troca para ele também será recusada. A edição para um tipo válido poderá passar. `app/ponto/services/ausencia.py:417-437,776-787`; x_3, seção 1.
-
-### Portas atingidas
-
-| Entrada | Consequência |
-|---|---|
-| DP — Lançar ausência | Recusa lançamento aprovado. A tela oferece expressamente minutos para atraso e saída antecipada. `app/ponto/views.py:2637-2643,2667-2668`; `app/templates/ponto/lancar_ausencia.html:68` |
-| Colaborador — PWA | Recusa solicitação. `app/ponto/views.py:2702-2737,2772-2781` |
-| Colaborador — aplicativo/API | Recusa POST, com resposta de erro. `app/api/views.py:1658,1792-1819` |
-| DP — Editar ausência | Recusa edição cujo tipo resultante continue inválido. `app/ponto/views.py:3012-3019,3053-3064` |
-| Resolver dia — individual e lote | Recusa o veredito justificado que materializa um desses tipos. `app/ponto/views.py:3601-3607,3651-3661`; `app/ponto/services/veredito_celula.py:500-513` |
-| Copiloto — confirmar lançamento | Recusa a materialização pela porta de ausência. `app/core/views_ia.py:983-1005`; `app/ponto/services/checar_ausencia.py:43-48` |
-
-### Produtores internos examinados
-
-- Materialização de disputas produz falta ou atestado. `app/chamados/models.py:4676-4679`; `app/chamados/services/materializacao.py:1265-1268`.
-- Regularização de retorno e abandono provisório produzem falta. `app/ponto/services/regularizacao.py:116-122`; `app/ponto/management/commands/marcar_abandono_provisorio.py:104-112`.
-- Espelhamento de férias produz `ferias`. `app/ponto/services/ausencia.py:1615-1623`.
-- Atestados em lote consulta e exporta registros. `app/ponto/services/atestados_lote.py:46-66,118-128`.
-
-Esses produtores específicos não têm os dois códigos como destino fixo, conforme os sítios acima.
-
-Aprovar, rejeitar e editar apenas o período horário possuem percursos próprios, fora dos três escritores que o contrato manda validar. `app/ponto/services/ausencia.py:1217-1307,1495-1554`; `app/ponto/views.py:2909-2924`.
-
-**É regressão funcional para o DP**, caso o cadastro continue inválido. Uma operação oferecida pela tela e aceita hoje passará a ser recusada. `app/templates/ponto/lancar_ausencia.html:68`; `app/ponto/services/ausencia.py:436-437,786-787`; `CLAUDE.md:162-167`.
-
-Frequência demonstrável pela regra proposta — 100% das tentativas que alcançarem os escritores com a combinação inválida. Quantidade efetiva de tentativas, separadas por porta, tipo e competência [nao verificado].
-
-## 3. Leis aplicáveis
-
-### (i) Efeito de `saida_antecipada`
-
-**DECIDIDO PELA LEI — DESCONTA em minutos.**
-
-O corte de 24/09 determina expressamente esse efeito e o uso de `palavra_do_dia` para apresentar o desconto. A O28 mantém a decisão e condiciona sua aplicação financeira ao `!`. `app/docs/CORTES.md:408,410`; `app/docs/BACKLOG.md:1489`.
-
-### (ii) Efeito de `atraso`
-
-| Candidata | Resposta |
-|---|---|
-| Corte original de 24/09 | Favorece DESCONTA pela expressão “sem abono”, mas manda **revisar** os demais SUPRIME. `app/docs/PROMPTS.md:51,119` |
-| CATALOGO-SAIDA-ANTICIPADA-DESCONTA | Decide saída antecipada. Mantém a revisão dos outros tipos. `app/docs/CORTES.md:408` |
-| L-084 | Determina desconto da pontualidade real em relação aos marcos. Não define individualmente o efeito cadastral de `atraso`. `app/docs/LEIS.md:118` |
-| L-093 | Limita a soma do atraso e da saída antecipada ao tempo efetivamente faltante. Não escolhe o efeito do cadastro. `app/docs/LEIS.md:113` |
-| L-039 | Define falta decidida pelo efeito DESCONTA do cadastro. Não estabelece quais tipos devem ganhar esse efeito. `app/docs/LEIS.md:89` |
-| L-089 | Limita abono e desconto aos dias previstos. Não escolhe o efeito. `app/docs/LEIS.md:123` |
-| L-095 | Determina como o dinheiro diário é lavrado e consumido. Não define o cadastro. `app/docs/LEIS.md:115` |
-
-DESCONTA parcial é a escolha coerente com o nome e a finalidade de `atraso`. A decisão específica para esse código permanece aberta, pois o corte manda revisar os outros SUPRIME. `app/ponto/catalogo/ausencias.py:90`; `app/docs/CORTES.md:408`.
-
-### (iii) Quem pode trocar o cadastro de produção
-
-| Candidata | Resposta |
-|---|---|
-| L-006 | Cadastro pela UI, com leitor declarado. `app/docs/LEIS.md:64` |
-| L-007 | Escritor canônico. `app/docs/LEIS.md:65` |
-| L-099 | Cadastro incorreto pertence à lista do DP/admin. `app/docs/LEIS.md:124` |
-| L-008 | Autoriza construção, medida, sombra e cadastro de rotina. `app/docs/LEIS.md:66` |
-| L-009 e L-004 | Apply de dinheiro exige autorização específica e escopo literal. `app/docs/LEIS.md:62,67` |
-| L-126 | Codex constrói em cópia. Banco e deploy pertencem ao Code. `app/docs/LEIS.md:149` |
-| O28 | Exige medida na competência aberta e `!` de Ronald. Competência paga segue ao DP. `app/docs/BACKLOG.md:1489` |
-
-Tecnicamente, o superusuário ou usuário com `editar_ausencias` pode modificar efeito e parcialidade pela tela existente, usando `gravar_tipo_ausencia`. A permissão da tela não satisfaz por si só a autorização financeira da O28. `app/ponto/views_tipos_ausencia.py:19-20,57-96`; `app/ponto/services/ausencia.py:1987-2000`; `app/docs/BACKLOG.md:1489`.
-
-### (iv) A trava pode pousar antes da troca?
-
-**Com cadastro inválido, não.**
-
-- L-001, L-002 e L-007 determinam origem, testemunha e escritor único. `app/docs/LEIS.md:59-65`.
-- MENOS-E-MAIS determina a validação na origem com aviso simples. `CLAUDE.md:175-180`.
-- O portão de pouso bloqueia regressão criada pela obra e condição obrigatória sem comprovação. `CLAUDE.md:162-167`. [nao verificado]
-- L-113 e L-124 determinam os alcances da relavra. Não concedem autorização para a troca de efeito da O28. `app/docs/LEIS.md:147,160-161`.
-
-A construção da trava pode avançar em cópia. Seu pouso depende da compatibilidade do cadastro vivo, da semente para novas instalações e da condição de acervo. `app/ponto/migrations/0052_seed_tipoausencia.py:12-13`; `CLAUDE.md:162-173`.
-
-## 4. Comparação dos desenhos
-
-A troca de SUPRIME para DESCONTA já possui consequência financeira na MAIN. SUPRIME retira o previsto. DESCONTA o conserva e inclui minutos das ausências aprovadas na apuração de falta. `app/ponto/services/efeito_ausencia.py:10-13,54-63`; `app/folha/export.py:125-143`; `app/ponto/services/fechamento.py:1163-1165,1270`.
-
-| Desenho | Produção e dinheiro | Tenant novo e fixtures |
-|---|---|---|
-| Trava estrita imediata | Recusa admissões com o cadastro inválido. Produz regressão. | A 0052 já nasce incompatível. Quatro arquivos de testes canônicos precisam de adequação. `app/ponto/migrations/0052_seed_tipoausencia.py:12-13`; `app/ponto/tests/test_lost_update_ausencia_c12.py:45` |
-| Exceção para os dois códigos | Conserva SUPRIME parcial e admite novamente a combinação inválida. | Repete a dívida em novos tenants. Contraria a origem definida pelo contrato. `app/ponto/catalogo/ausencias.py:90-91`; `CLAUDE.md:175-180` |
-| Desligar `parcial` | Conserva SUPRIME, perde lançamento em minutos e pode transformar cobertura parcial em integral. A retirada é vedada se houver uso efetivamente parcial. | Exige adequação do cadastro semeado e contraria a prova de saída habilitada para minutos. `app/ponto/turnos.py:2673-2690`; `app/ponto/tests/test_camada2_parcial.py:37-47` |
-| Corrigir efeito pela porta existente e depois ativar a trava | Grava DESCONTA com `parcial=True` para saída e, mediante decisão, atraso. Conserva os lançamentos por minutos e muda a apuração conforme o catálogo. | Fixtures locais podem declarar o cadastro válido. Cada tenant criado pela 0052 ainda exige correção de cadastro. `app/ponto/services/ausencia.py:1987-2000`; `app/folha/export.py:125-143`; `app/ponto/migrations/0052_seed_tipoausencia.py:12-13` |
-
-**Escolha — corrigir o cadastro pela porta existente e depois pousar a trava estrita.** É o desenho que satisfaz a O28 e MENOS-E-MAIS sem introduzir juiz novo. `app/docs/BACKLOG.md:1489`; `CLAUDE.md:175-180`.
-
-### A semente precisa de tratamento próprio
-
-A 0052 usa `get_or_create` com valores históricos congelados. As migrations 0062 e 0063 alteram duração e parcialidade do atestado, respectivamente. `app/ponto/migrations/0052_seed_tipoausencia.py:1-5,33-37`; `app/ponto/migrations/0062_fim_dos_17_tipos.py:48-55`; `app/ponto/migrations/0063_atestado_aceita_horas.py:19-24`.
-
-O tenant novo cria seu schema e passa pelo bootstrap, que cadastra empresa, setores e administrador. Esse bootstrap não corrige os dois tipos. `app/tenants/models.py:21`; `app/tenants/services.py:11-21`; `app/tenants/bootstrap.py:19-43`.
-
-Há duas saídas técnicas usando mecanismos existentes.
-
-- Corrigir cada cadastro novo pela UI antes de oferecer os lançamentos.
-- Tratar a semente em uma fatia autorizada da O28, com migration posterior, preservando a história da 0052.
-
-A segunda saída excede a D7 da a8b, que veda migration. A primeira deixa uma obrigação operacional por tenant. `app/ponto/migrations/0052_seed_tipoausencia.py:1-5`; `app/ponto/services/ausencia.py:1987-2000`; x_2, D7.
-
-O impacto financeiro líquido da troca em produção está [nao verificado]. O caso histórico da O28 tinha 300 minutos sem desconto. `app/docs/BACKLOG.md:1489`.
-
-## 5. Censo fechado dos testes da MAIN [nao verificado]
-
-Censo estático consolidado de **8 arquivos, 21 métodos e 44 casos**, contando subtestes e métodos herdados que recebem fixtures desses tipos. A quantidade de INSERTs físicos está [nao verificado].
-
-| Arquivo e sítios | Métodos/casos | Necessidade |
-|---|---:|---|
-| `app/ponto/tests/test_lost_update_ausencia_c12.py:45,55,98,102` | 3/4 | Fixture saída DESCONTA parcial. Preserva edição de 45 minutos e trilha. |
-| `app/ponto/tests/test_lost_update_ausencia_c13.py:27-30,48,66,79,83` | 2/8 | Fixture dos dois tipos. Atraso nasce por ORM, saída passa por edição canônica. |
-| `app/ponto/tests/test_ausencia_tipo_rejulga.py:33,44,53,61,83,87,94` | 6/6 | Fixture saída DESCONTA parcial nas quatro provas canônicas. Dois métodos usam ORM e rejulgamento de status. |
-| `app/ponto/tests/test_ausencia_doc_na_tela.py:21,31,36` | 2/2 | Fixture saída DESCONTA parcial na preparação compartilhada. |
-| `app/ponto/tests/test_lost_update_ausencia.py:97-107,239-246,340-348` | 2/2 | ORM. A edição para atestado resulta em tipo válido. |
-| `app/ponto/tests/test_lost_update_ausencia_c15.py:25-33,89-93,109-121` | 2/18 | ORM, atraso de 30 minutos. Declarar cadastro coerente na fixture. |
-| `app/ponto/tests/test_abono_dia_inteiro_zera_pontualidade.py:53-60,123-138` | 1/1 | ORM. DESCONTA preserva a exigência `efeito != ABONA`. |
-| `app/chamados/tests/test_cobparc5_parcial_sem_periodo_so_lista.py:55,107,147,157,160,176-177` | 3/3 | ORM. Fixture saída DESCONTA parcial, conservando os 195 minutos e as provas de parcial sem período. |
-
-Os primeiros quatro arquivos concentram as admissões canônicas dos tipos em questão. Os demais usam ORM nos registros desses tipos. O resultado da suíte após adequar fixtures está [nao verificado]. [nao verificado]
-
-### Selos adicionais atingidos por uma correção global
-
-Há três selos que registram o estado congelado do catálogo.
-
-- `app/ponto/tests/test_catalogo_ausencias.py:36-37` exige que somente falta tenha efeito DESCONTA.
-- `app/ponto/tests/test_rotulo_x_efeito.py:30,48-63` declara a lista atual de conflitos entre rótulo e efeito.
-- `app/ponto/tests/test_contract_rotulo_x_efeito.py:30,45-53` exige redução explícita da lista quando uma cura elimina conflito.
-
-Consequentemente, corrigir globalmente o catálogo congelado exige alterar os valores esperados desses selos. Essa alteração precisa pertencer à obra de mudança de efeito. A D7 da a8b permite somente as alterações de gabarito de versão especificadas no contrato. x_2, D7.
-
-## 6. O que pode ser construído já
-
-Os REDs genéricos podem ser desenvolvidos usando cadastros válidos e inválidos criados expressamente pelas respectivas provas. A definição do efeito real de `atraso` e o `!` da O28 não são dependências para construir essas validações em cópia. x_3, seções 1 e 4; `app/docs/LEIS.md:66,149`.
-
-| Fatia | Arquivos da MAIN | REDs |
-|---|---|---|
-| Validação comum e serialização dos três escritores | `app/ponto/services/ausencia.py:84-108,357,475-485,767-817,1987-2000`; `app/ponto/views_tipos_ausencia.py:57-96` | R1 e R2, incluindo as duas ordens concorrentes de inativação/admissão |
-| Fotografia fresca do cadastro | `app/ponto/catalogo/ausencias.py:240-281`; `app/escala/utils.py:1274-1353` | R2, cadastro recém-criado, processo com cache anterior, erro de banco |
-| Transporte do efeito pela ata e impressão v6 | `app/ponto/services/cartorio.py:162-165,500,763,1475-1484,1614-1645`; `app/escala/services/leitor_celula.py:562-563` | R2 e R6, relavra, horizonte e idempotência |
-| Três mapas, mensal, prontidão e causa | `app/ponto/services/dia_pago.py:399-444`; `app/ponto/services/fechamento.py:1317-1366`; `app/folha/causas.py:28,58,119`; `app/folha/export.py:1201`; `app/folha/retrato_folha.py:271`; `app/templates/ponto/_fech_linha.html:6,37` | R5 e R6 |
-| Prova positiva do previsto zero | `app/ponto/services/dia_pago.py:399`; `app/relatorios/cartao_pela_celula.py:119,146-189,289`; `app/escala/services/leitor_celula.py:38`; `app/escala/models.py:1216-1244` | R4, vínculo, folga, trabalho, indeterminação e ata legada |
-| Plano de Folgas, cobrança e vigia pelas portas atuais | `app/escala/views_plano_folgas.py:135,182`; `app/chamados/services/cobrar_dia.py:16`; `app/ponto/services/furos_sem_cobranca.py:117`; `app/ponto/services/vigia_de_hora.py:128` | R3 e R7 |
-
-As contas de R5 permanecem as especificadas pelo contrato.
-
-| Efeito | Previsto | Real limitado | Abono |
-|---|---:|---:|---:|
-| ABONA, sem batida | 660 | 0 | 660 |
-| ABONA, 300 batidos | 660 | 300 | 360 |
-| DESCONTA, 600 batidos | 660 | 600 | 0 |
-| SUPRIME, 240 batidos | 0 | 0 | 0 |
-
-x_3, seção 4, R5. A MAIN contém o derivador que será estendido em `app/ponto/services/dia_pago.py:399-444`.
-
-Também podem avançar as adaptações previstas de versão nos testes abaixo. [nao verificado]
-
-- `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:160-167`
-- `app/ponto/tests/test_o219_versao_da_regra.py:79-82`
-- `app/ponto/tests/test_os6_lastro_sem_banco.py:48`
-- `app/ponto/tests/test_selo_b5u_nunca_bateu_ve_ausencia.py:177`
-- `app/ponto/tests/test_x1_folga_sem_adesao.py:135-151`
-- `app/relatorios/tests/test_lavratura_parcial.py:140-237`
-
-Os três arquivos novos de testes previstos no x_2 são `app/ponto/tests/test_abono_le_catalogo.py`, `app/ponto/tests/test_abono_a4_portas.py` e `app/folha/tests/test_abono_le_catalogo.py`. x_2, ARQUIVOS.
-
-A ordem definitiva das travas e a execução dos REDs, mutantes e inteira estão [nao verificado].
-
-## 7. Perguntas de lei — 1
-
-**Qual efeito cadastral deve ter `atraso`?**
-
-| Opção | Custo |
-|---|---|
-| A — DESCONTA parcial | Conserva lançamento por minutos. Passa a apurar os minutos aprovados como falta, com possível alteração financeira. |
-| B — SUPRIME integral | Conserva a supressão do previsto. Perde o lançamento por minutos e exige regularizar usos efetivamente parciais para retirar a flag. |
-
-`app/ponto/services/efeito_ausencia.py:10-13`; `app/folha/export.py:125-143`; `app/ponto/turnos.py:2673-2690`.
-
-**Número disponível:** historicamente, zero lançamentos de atraso desde 21/06 na medida registrada em setembro. Quantidade atual de ausências, colaboradores e minutos de cada opção [nao verificado]. `app/ponto/tests/test_contract_rotulo_x_efeito.py:13`.
-
-As demais decisões são técnicas ou já possuem lei escrita.
-
-- Saída antecipada DESCONTA, com `!` após medida. `app/docs/BACKLOG.md:1489`.
-- Trava na origem, sem recusa no julgamento. `CLAUDE.md:175-180`.
-- Compatibilização das fixtures, semente e ordem de aquisição das travas. x_2, D1, D2 e D7.
-- Acervo incorreto entregue à lista do DP. `app/docs/LEIS.md:124`.
-
-**Próximo passo de leitura:** receber o quadro D e os quadros de ausências alcançadas pela v6 completos. Isso permite quantificar a decisão de atraso e preparar o impacto da O28 na competência aberta. `app/docs/BACKLOG.md:1489`; `x_5_sonda_acervo.md:42-48`.
-
-Leitura exclusivamente estática, sem alteração de arquivos, acesso a banco ou execução de testes. Identidade Git da cópia [nao verificado]. [nao verificado]
-
-_5025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5026 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
