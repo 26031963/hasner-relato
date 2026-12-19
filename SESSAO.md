@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 12:31:16.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (5.0 MB). Acoes na janela: **81**.
+**Medido em 19/12/2026 12:36:05.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (5.0 MB). Acoes na janela: **82**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:33:51 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 12:28:46 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 12:28:45 | Bash | Registra a colheita da leitura da ABONO no RELATO e no PROXIMO | `cd /home/ronald/saas-hasner; h=$(date +%H:%M); python3 -I - "$h" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; t=open(p).read() k='DESPACHO ABONO-LE-O-CATALOGO: sonda do acervo compacta' assert t.count(k)==1,t.count(k) i=t.index('\n',t.index(k))+1 t=t[:i]+f"- {h} colhido ABONO-LE-O-CATALOGO lei_a8c/r.rc (12:28 rc=0): bloqueia 2, leis 1; a parte da a8 que nao depende de atraso e saida_a ...` |
 | 12:28:35 | Bash |  | `cd /home/ronald/saas-hasner; A=logs/ABONO-LE-O-CATALOGO; date; cat $A/lei_a8c/r.rc; echo "== q"; cat $A/lei_a8c/q.md; echo "== r"; cat $A/lei_a8c/r.md; echo "== carga"; tail -1 logs/B3-SOLTA-INSTAVEL/volta_j2/carga.txt; cat logs/B3-SOLTA-INSTAVEL/volta_j2/r.rc 2>/dev/null` |
