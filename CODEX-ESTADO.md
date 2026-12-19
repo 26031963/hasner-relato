@@ -1,7 +1,221 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:51** · publicado em **19/12/2026 16:51** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:58** · publicado em **19/12/2026 16:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:58 · sessao 177eb9f95e0e · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_contract_competencia_lavrada.py:192
+
+**Diff entregue:** [competencia-paga-um-juiz.diff](/tmp/tmp.EVAQZaGFel/competencia-paga-um-juiz.diff).
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Normalizador único, utilizado pelas três guardas e respectivas trilhas. `app/ponto/portas/celula.py:140,175,707,1346,1396` |
+| D2 | Normalização antes da projeção retroativa e da preparação da reversão. Mínimo de dez caracteres preservado na porta exportada. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:64`, `app/ponto/management/commands/aplicar_col900.py:150`, `app/ponto/portas/regen_exportada.py:102` |
+| D3 | Autoridade da lavra, assinaturas, defaults e mensagens preservados. `app/ponto/portas/celula.py:145,254,669,717,1311,1353` |
+| D4 | Selos das três guardas, dos comandos e do motivo normalizado na trilha. `app/ponto/tests/test_contract_competencia_lavrada.py:192,201,216,228,263,282,296,337` |
+| D5 | Bordas de 21/07 e 20/08 cobertas. O colaborador sem holerite precede o regenerado tanto por nome quanto por PK. `app/ponto/tests/test_contract_competencia_lavrada.py:38,174,195,198` |
+| D6 | Asserções existentes preservadas. A montagem do selo sem banco da reversão passou a carregar o normalizador real, ajuste adicional aos cinco arquivos inicialmente enumerados. `app/ponto/tests/test_reverter_exportada_sem_banco.py:31,167,511,537` |
+
+## Censo
+
+**Zero leitores testando `apesar_da_lavra` cru antes da guarda.**
+
+- Regeneração, edição e reversão normalizam na entrada. `app/ponto/portas/celula.py:175,707,1346`.
+- Os comandos normalizam antes de decidir a projeção ou preparar a trilha. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:64,83,86`, `app/ponto/management/commands/aplicar_col900.py:150,170`.
+- A trilha composta da troca também recebe o texto normalizado. `app/ponto/portas/celula.py:907,933`.
+- Os demais escritores repassam o motivo à porta responsável. `app/escala/folgas.py:395,401`, `app/escala/services/propositor.py:769`, `app/ponto/services/cadastro_futuro.py:65`, `app/ponto/management/commands/diff_col900.py:76`.
+
+## Mutantes
+
+Os sete blocos foram conferidos individualmente com `git apply --check --recount --unidiff-zero`. As falhas abaixo são os REDs esperados **[nao verificado]**.
+
+### M1 — regeneração sem normalização
+
+Deve falhar `test_MORDE_regeneracao_motivo_em_branco_barra`, pela regeneração indevida do dia. `app/ponto/tests/test_contract_competencia_lavrada.py:192`.
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -175 +174,0 @@
+-    apesar_da_lavra = normalizar_motivo_lavra(apesar_da_lavra)
+```
+
+### M2 — edição sem normalização
+
+Deve falhar `test_MORDE_edicao_motivo_em_branco_barra`, pelo retorno de edição em lugar de `barrada`. `app/ponto/tests/test_contract_competencia_lavrada.py:201`.
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -707 +706,0 @@
+-    apesar_da_lavra = normalizar_motivo_lavra(apesar_da_lavra)
+```
+
+### M3 — reversão sem normalização
+
+Deve falhar `test_MORDE_reversao_motivo_em_branco_barra`, pela reposição indevida do DNA anterior. `app/ponto/tests/test_contract_competencia_lavrada.py:216`.
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1346 +1345,0 @@
+-    apesar_da_lavra = normalizar_motivo_lavra(apesar_da_lavra)
+```
+
+### M4 — corretor retroativo sem normalização
+
+Deve falhar `test_MORDE_comando_retroativo_motivo_em_branco_barra`, pelo anúncio indevido de abertura. A proteção da célula pela porta continua efetiva, mas a projeção mente. Portanto, o mutante tem efeito observável. `app/ponto/tests/test_contract_competencia_lavrada.py:228,246`.
+
+```diff
+diff --git a/app/colaboradores/management/commands/corrigir_escala_retroativa.py b/app/colaboradores/management/commands/corrigir_escala_retroativa.py
+--- a/app/colaboradores/management/commands/corrigir_escala_retroativa.py
++++ b/app/colaboradores/management/commands/corrigir_escala_retroativa.py
+@@ -64 +63,0 @@
+-        o['apesar_da_lavra'] = normalizar_motivo_lavra(o.get('apesar_da_lavra'))
+```
+
+### M5 — comando de reversão sem normalização
+
+Deve falhar `test_MORDE_comando_reversao_motivo_em_branco_barra_sem_preparar_trilha`, pela chamada indevida a `_preparar_reversao`. A porta ainda barra a escrita, mas a preparação de abertura foi acionada. O mutante tem efeito observável. `app/ponto/tests/test_contract_competencia_lavrada.py:263,278`.
+
+```diff
+diff --git a/app/ponto/management/commands/aplicar_col900.py b/app/ponto/management/commands/aplicar_col900.py
+--- a/app/ponto/management/commands/aplicar_col900.py
++++ b/app/ponto/management/commands/aplicar_col900.py
+@@ -150 +149,0 @@
+-            o['apesar_da_lavra'] = normalizar_motivo_lavra(o['apesar_da_lavra'])
+```
+
+### M6 — fronteiras estritas
+
+Devem falhar `test_MORDE_regeneracao_barra_primeiro_dia_da_competencia` e `test_MORDE_regeneracao_barra_ultimo_dia_da_competencia`, pela passagem indevida nas duas bordas. `app/ponto/tests/test_contract_competencia_lavrada.py:195,198`.
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -342 +342 @@
+-            if any(a <= d <= z for a, z, _m, _a in _exp):
++            if any(a < d < z for a, z, _m, _a in _exp):
+```
+
+### M7 — consulta ao colaborador errado
+
+Deve falhar `test_MORDE_sem_motivo_a_guarda_NAO_cede`, pois o primeiro colaborador da empresa está sem holerite publicado. `app/ponto/tests/test_contract_competencia_lavrada.py:38,313`.
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -257 +257,2 @@
+-        _exp = _competencias_exportadas(_empresa_do_colab(ec.colaborador_id), colaborador_id=ec.colaborador_id)
++        _exp = _competencias_exportadas(_empresa_do_colab(ec.colaborador_id),
++                                          colaborador_id=ec.colaborador.empresa.colaboradores.order_by('pk').first().pk)
+```
+
+## Prova executada
+
+- `python3 -m py_compile` — rc 0 nos seis arquivos alterados.
+- `git diff --check` — rc 0.
+- Aplicabilidade dos sete mutantes — conferida por `git apply --check`.
+
+Suite, RED e morte dos mutantes reservados à certificação pelo Code **[nao verificado]**. [nao verificado]
+
+## 19/12 16:58 · sessao d276535a425a · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code executar RED-CERTO e suite | onde: app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:72
+
+## Entrega
+
+Diff construído na cópia indicada, com sintaxe aprovada por `python3 -m py_compile` nos sete arquivos alterados. Os três mutantes passaram na conferência de aplicabilidade com `git apply --check --recount --unidiff-zero`.
+
+Resultado comportamental e morte dos mutantes [nao verificado].
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Autoridade `vinculos_dos_dias`. `app/ponto/management/commands/reconciliar_fantasmas.py:33` |
+| D2 | Nova assinatura, consulta de d0 e consulta em lote após pareamento. Mesmo arquivo, linhas 69, 77 e 99. |
+| D3 | `_abre` consulta o vínculo de `t.data_turno`. Ausência de dono permite abertura. Mesmo arquivo, linhas 103–113. |
+| D4 | Tupla de ausência de escala e caminho único de formatação. Mesmo arquivo, linhas 79 e 190. |
+| D5 | Preservadas as decisões do núcleo, premissa, retratação, recusas, contadores e alarme. Mesmo arquivo, linhas 226–313. |
+| D6 | Censo atualizado em `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:44` e `app/ponto/tests/test_c3_crons_perguntam_a_juiza.py:36`. |
+| D7 | Chamadas adaptadas em `app/ponto/tests/test_completude_marcos_do_dia.py:53` e `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:132`, com asserções preservadas. |
+| D8 | Quatro casos escritos em `app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:72`. |
+
+As células de folga são produzidas pela porta real. Seu DNA possui `marcos=None`, permitindo que a escolha do template errado seja observável. A fixture verifica a geradora e a ausência de marcos congelados (`app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:45–64`, `app/ponto/management/commands/gerar_celulas.py:73`).
+
+## Testes existentes [nao verificado]
+
+Validade por inspeção:
+
+- `app/ponto/tests/test_reconciliar_fantasmas.py:63` e `:111` continuam verificando preservação do turno aberto e encerramento pelo núcleo.
+- `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:69` continua protegendo as decisões nos cenários de intervalo e virada de dia.
+- `app/ponto/tests/test_selo_s141_pergunta_ao_nucleo.py:97` preserva a autoridade do núcleo.
+- `app/ponto/tests/test_fantasmas_catalogo_premissa.py:57` preserva a premissa viva do catálogo.
+- `app/ponto/tests/test_jz1_autoridade_unica.py:145` protege a retratação pela unidade.
+- `app/ponto/tests/test_varredura_fantasmas_evento.py:38` protege alarme, código de saída e ausência de escrita.
+- `app/chamados/tests/test_e4c_b2_cerca_retratar.py:397` e `:408` protegem as recusas por competência entregue.
+- `app/ponto/tests/test_dia_batida_c1.py:113` continua exercitando a saída antecipada por falta de âncora.
+- **Arquivo adicional necessário:** `app/ponto/tests/test_dia_batida_reconciliacao_c4.py:116` executa `handle` isolado pela AST. Substituí o dublê da antiga consulta pelo dublê de `_completude`, preservando as asserções.
+
+Execução desses testes [nao verificado]. [nao verificado]
+
+## Mutantes
+
+### M1 — Dono de d0 passa a ser o vínculo de hoje
+
+```diff
+diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
+--- a/app/ponto/management/commands/reconciliar_fantasmas.py
++++ b/app/ponto/management/commands/reconciliar_fantasmas.py
+@@ -77 +77,2 @@
+-    vinculos = vinculos_dos_dias([(colab_id, d0)])
++    hoje = timezone.localdate()
++    vinculos = {(colab_id, d0): vinculos_dos_dias([(colab_id, hoje)])[(colab_id, hoje)]}
+```
+
+Devem falhar `test_RED_fim_do_vinculo_encerrado_no_dia_do_fato` e `test_RED_dry_run_exibe_diagnostico_antigo_sem_escrever`. Saída às 16h passa a ficar 360 minutos distante do fim previsto às 22h. (`app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:72` e `:96`).
+
+### M2 — `_abre` usa o dono de d0 em todo o histórico
+
+```diff
+diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
+--- a/app/ponto/management/commands/reconciliar_fantasmas.py
++++ b/app/ponto/management/commands/reconciliar_fantasmas.py
+@@ -107 +107 @@
+-        ec_t = vinculos.get((colab_id, t.data_turno))
++        ec_t = ec
+```
+
+Deve falhar `test_RED_proxima_abertura_le_o_vinculo_do_seu_dia`. A entrada das 13h do novo vínculo passa a parecer volta do intervalo antigo, acrescentando `S22:00` ao diagnóstico (`app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:78`).
+
+### M3 — Dia sem dono cai no vínculo mais recente
+
+```diff
+diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
+--- a/app/ponto/management/commands/reconciliar_fantasmas.py
++++ b/app/ponto/management/commands/reconciliar_fantasmas.py
+@@ -80 +80,5 @@
+-        return (False, 'sem escala no dia', 0, 0, 'sem diagnostico')
++        from escala.models import EscalaColaborador
++        ec = EscalaColaborador.objects.filter(colaborador_id=colab_id).order_by('-data_inicio', '-pk').first()
++        if ec is None:
++            return (False, 'sem escala no dia', 0, 0, 'sem diagnostico')
++        vinculos[(colab_id, d0)] = ec
+```
+
+Deve falhar `test_RED_dia_sem_dono_com_vinculo_ativo_hoje`. O diagnóstico passa a apresentar `E13:00 S22:00` com motivo `ok` (`app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:87`).
+
+A certificação dos REDs, dos mutantes e da suite fica pendente para o Code e o opus verificador [nao verificado]. [nao verificado]
 
 ## 19/12 16:51 · sessao 37e4a9314645 · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
 
@@ -2213,123 +2427,4 @@ Cabe numa fatia sem dinheiro, preservando os cálculos independentes de prontid�
 
 Trechos integrais, consumidores, testes existentes e entrada ABERTO foram enviados ao agente principal. [nao verificado]
 
-## 19/12 16:18 · sessao 019523dccdf2 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar e aplicar a conduta no proximo brief | onde: app/docs/CORTES.md:787
-
-## DIVERGENCIA
-
-Nenhuma encontrada. O aval é compatível com as regras examinadas. (`CLAUDE.md:158-174`, `CLAUDE.md:189-232`, `app/docs/CORTES.md:787`)
-
-## NOTAS
-
-**1. Obras e itens conferem.**
-
-- A ESMERIL-DA-FABRICA recebeu o restante da CUSTO-DE-COORDENACAO-TURNOS na etapa 3. (`app/docs/CORTES.md:787`, `app/docs/BACKLOG.md:2985`)
-- O item 4 pede expressamente saída curta, grep e proibição de log grande. (`app/docs/BACKLOG.md:2977`)
-
-**2. Compatibilidade com as leis.**
-
-- PRINCIPIO 7b e LEI-AKITA — os testes, a revisão e os critérios de pouso permanecem exigíveis. (`CLAUDE.md:17-23`, `CLAUDE.md:171-174`) [nao verificado]
-- PARADA 2 a 5 — a conduta respeita os atos que exigem `!`, as perguntas de lei, o B3 e a autonomia técnica. (`CLAUDE.md:189-203`, `.claude/skills/paradas-e-avais/SKILL.md:20-46`)
-- L-117 — o próprio aval se apresenta como corte Ronald, forma autorizada pela lei. (`app/docs/LEIS.md:140`)
-- DOSSIE-ANTES-DO-CONSTRUTOR — os recortes complementam o dossiê obrigatório, incluindo censo, matriz e leis herdadas. (`.claude/skills/fila-e-dossie/SKILL.md:32-34`)
-- CODEX itens 1 a 5 — o despacho, a independência da verificação e a certificação continuam aplicáveis. (`CLAUDE.md:274-289`, `.claude/skills/codex-e-agentes/SKILL.md:16-24`, `.claude/skills/cura-e-selos/SKILL.md:32-57`)
-
-**3. Wrapper aceita anexos no construtor.**
-
-- `--anexo` é repetível e aceita arquivos regulares com caminho resolvido. (`bin/codex_pergunta.sh:115-125`, `bin/codex_pergunta.sh:167-170`)
-- Os anexos passam pela raspagem e devem conter texto UTF-8. (`bin/codex_pergunta.sh:948-952`, `bin/raspar_publico.py:28`)
-- **Teto conjunto de 300.000 bytes após a raspagem**, com truncamento silencioso. Já existe conduta para somar os anexos e dividir quando ultrapassarem esse limite. (`bin/codex_pergunta.sh:952`, `app/docs/BACKLOG.md:3368`)
-
-**4. Texto que ficará desencontrado.**
-
-A CODEX-CONTEXTO-DA-CASA prevê brief do wrapper somente com caminhos, hash e pergunta. Está interrompida, mas seu contrato precisa ser conciliado com este aval antes da retomada. (`app/docs/BACKLOG.md:1201`)
-
-As medidas dos logs fornecidas no anexo ficam [nao verificado], conforme o recorte solicitado.
-
-## 19/12 16:16 · sessao 3b8d323460ea · ENTRADA-DE-OBRA-1112-1620 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessao regravar claude_md_linhas.ref e encaminhar ao verificador | onde: CLAUDE.md:217 [nao verificado]
-
-Conferência literal concluída, com preservação integral do texto fora dos trechos autorizados.
-
-**Linhas alteradas**
-
-- CLAUDE.md:217–223 — gatilho por classe.
-- CLAUDE.md:239–244 — medição de impacto.
-- CLAUDE.md:249–254 — quarta pergunta e destino da entrada.
-- bin/tests/claude_md_regras.ref:61,115–116 — três nomes reconhecidos pelo extrator.
-
-**RED previsto**
-
-- Mutante que remove as duas inserções de `ENTRADA-E-LACO-POR-CLASSE-1912-1600`.
-- Mutante que remove o parágrafo de `LACO-MEDE-IMPACTO`.
-
-Ambos devem falhar pela ausência dos nomes exigidos pelo selo (bin/tests/test_claude_md_regras_preservadas.sh:54–73). Suíte e mutantes [nao verificado].
-
-**Diff**
-
-```diff
---- a/CLAUDE.md
-+++ b/CLAUDE.md
-@@ -215,5 +215,11 @@
-      mesmo rito para decidir pela lei viva e pelos laudos entre continuar, reduzir escopo ou redesenhar, e a obra fica
-      sem construtor novo ate o Code conferir e aplicar a decisao e registrar uma linha no RELATO por disparo; arquivo ou
--     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara; a condicao usa a colheita
-+     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara o gatilho por arquivo; dispara
-+     tambem por CLASSE (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600): na colheita de verificador com bloqueio, se o
-+     verificador anterior da mesma obra tambem bloqueou, o Code despacha Codex leitura que compara os dois laudos e
-+     responde "mesma classe? sim/nao", com o trecho de cada laudo; sim = o mesmo rito (continuar, reduzir escopo ou
-+     redesenhar, pela lei viva e pelos laudos) antes de qualquer construtor novo, mesmo com arquivo diferente, com uma
-+     linha no RELATO por disparo; os gatilhos por arquivo e o da suite seguem como estao; vale ja para toda obra viva, na [nao verificado]
-+     proxima colheita de verificador dela; os gatilhos usam a colheita
-      existente, sem script, instrumento ou juiz novo. Registro: lei escrita que responde = `DECIDIDO PELA LEI <L-NNN ou
-      secao>: <opcao> | contestavel` (PARADA 3); decisao tecnica = PARADA 5; pergunta de lei so sobe ao Ronald em lacuna
-@@ -231,10 +237,20 @@
-      registro inicial = esta linha no CLAUDE.md em commit e uma linha de conclusao no RELATO. A fila independente segue; [nao verificado]
-      PAREI so em lei ou `!`.
-+
-+     LACO-MEDE-IMPACTO (corte Ronald LACO-MEDE-IMPACTO-1712-1530): antes de decidir o LACO e na proxima colheita de obra
-+     aberta antes de 11/12 que nunca passou pela ENTRADA-DE-OBRA, o Codex responde a pergunta (2) pela funcao real, em [nao verificado]
-+     colabs e minutos por competencia. Abaixo de 10 colabs e sem dinheiro errado ja exportado, reduz o escopo a lista ao
-+     DP ou aviso, respeitados a MENOS-E-MAIS, os bloqueios e portoes vigentes; nos demais casos, segue o rito atual.
-+
-      ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO): nenhuma obra nova
-      abre -- inclusive a que nasce de aval do chat, BO ou LACO -- sem o Codex responder, com arquivo:linha: (1) JA FAZ? se o
-      sistema ja calcula certo, nao e obra: vira aviso ou cadastro; (2) QUANTO AFETA? colabs e dias medidos; abaixo de 10
-      colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra; (3) CABE NA ORIGEM? se
--     validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo. Passou nas tres = obra; senao, registra a [nao verificado]
--     saida simples no RELATO e no BACKLOG e fecha.
-+     validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo.
-+     (4) DEPENDE DE JUIZ EM OBRA (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600)? a obra muda ou consome juiz, celula
-+     ou entrada de juiz que outra obra viva ainda esta unificando? se sim, nao abre: vira fatia k/N da dona. A pergunta
-+     (4) vale ja tambem para toda obra viva, na proxima colheita de verificador dela.
-+     Passou nas quatro = obra; senao, registra o destino definido pelas perguntas no RELATO e no BACKLOG e fecha a [nao verificado]
-+     entrada como obra independente.
-   (itens 4 a 8 da PARADA: `paradas-e-avais`, `fila-e-dossie` e `raias-e-pouso`) [nao verificado]
-
---- a/bin/tests/claude_md_regras.ref
-+++ b/bin/tests/claude_md_regras.ref
-@@ -58,6 +58,7 @@
- E1-E6
- EMENDA-V3-1212-2015
- ENTRADA-DE-OBRA-1112-1620
-+ENTRADA-E-LACO-POR-CLASSE-1912-1600
- ERRO-BOBO
- ERRO-INFRA
- ESMERIL-DO-MARCO
-@@ -111,6 +112,8 @@
- L-126
- L-NNN
- L113-2511
-+LACO-MEDE-IMPACTO
-+LACO-MEDE-IMPACTO-1712-1530
- LACO-PARA-SOZINHO-1112-0750
- LACO-SUITE-1112-0820 [nao verificado]
- LEI-AKITA
-```
-
-LEI-AKITA — origem=CLAUDE.md PARADA 3, testemunha=bin/tests/claude_md_regras.ref, RED=bin/tests/test_claude_md_regras_preservadas.sh, quem-mais-le=a sessao, juizes novos=0, padrao=n/a (instrumento).
-
-_5102 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5104 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
