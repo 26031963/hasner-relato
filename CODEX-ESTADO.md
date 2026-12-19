@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 08:57** · publicado em **19/12/2026 08:57** (UTC-3)
+> Ultima resposta processada: **19/12/2026 08:58** · publicado em **19/12/2026 08:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 08:58 · sessao a78937e709d5 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: completar a pergunta do B1 e seguir a volta dos bloqueios | onde: app/ponto/juiz_batida.py:407
+
+**A. Aval confere no seu escopo.**
+
+- 26/09 adia a leitura financeira da marca até cadastro com trilha. 24/11 determina o desconto do cadastrado. `app/docs/PROMPTS.md:38,2901`.
+- A invariante (c) vale para intervalo não batido. A pausa batida a menor segue o complemento posterior, independentemente da marca. `app/docs/PROMPTS.md:3700,3704`; `app/docs/LEIS.md:79-82`.
+- A ausência de trilha está comprovada nos tipos medidos, com cobertura parcial. A afirmação universal está [nao verificado]. Não muda a decisão para o universo medido. `x_4_medida.txt:18-20,35-37,52-54`.
+- A cópia antecede os registros de 19/12. O RELATO:6 daquele dia e o hash da f14 estão [nao verificado]. O aval consta literalmente em x₂, `CORTES.md:797`. A diferença de versão não muda a decisão.
+
+**B. f14 faz parcialmente a opção A.**
+
+- **Desconta e zera a indenização.** `_pausa_duracao` e `_valorar_duracao_b1`, inclusive com marca verdadeira. Até 240 minutos conserva a presença integral. `x_5_juiz_batida_f14.py.txt:255-272`.
+- **Falta a pergunta.** `_concluir_intervalo` não a publica. O leitor legado também exclui duração de `perguntas`, e o detector exige marcos fixos. `x_5_juiz_batida_f14.py.txt:337-356`; `app/ponto/juiz_batida.py:407-419`; `app/ponto/management/commands/detectar_intervalo_ausente.py:57-63`.
+- **Uma ponta preserva a valoração histórica** pelos ramos de `_valorar_pausa` e `_valoracao_intervalo_main`. Paridade integral executada [nao verificado]. `x_5_juiz_batida_f14.py.txt:294-322,759-782`.
+
+Menor ajuste — publicar a falta no juiz existente e alimentar a emissão de pergunta pelo fato julgado, sem inventar horário. `app/docs/CORTES.md:767`; `app/chamados/services/disputa_emissao.py:921-950`.
+
+**C. Lei viva.** O corte literal resolve a tensão entre L-031 e o adiamento da marca. A pergunta mais recente prevalece dentro do caso autorizado. `CLAUDE.md:193-212`; `app/docs/LEIS.md:79-83`; `app/docs/BACKLOG.md:2903`.
+
+Ressalva de alcance — as CCTs PR000573 e PR000687 registram exigência de ACT. Sua incidência nas empresas medidas está [nao verificado]. Isso limita a generalização do aval. `app/docs/LEIS.md:697,759`.
+
+**D. Precisa de medida nova.** X₄ fornece a exposição B1 duração/True:
+
+| Competência | Colabs | Dias | Horas de delta literal |
+|---|---:|---:|---:|
+| 10/2026 | 133 | 1.567 | 1.567 |
+| 11/2026 | 142 | 1.649 | 1.649 |
+| 12/2026 | 137 | 1.430 | 1.430 |
+
+`x_4_medida.txt:14,31,48`. Falta cruzar escala, colaborador, dia julgado e delta efetivo contra a main.
+
+Usar `recalcular_fechamento_mes(somente_leitura=True)`, `insumos_do_calculador` e `vinculo_do_dia`. A lista segue para Pauta DP no ato do pouso. `app/ponto/management/commands/diff_calculador.py:126-169`; `app/ponto/calculador/alimentacao.py:322`; `app/escala/alimentacao.py:240`; `app/docs/CORTES.md:699`.
+
+**perguntas de lei: 0** — no recorte deste aval. `CLAUDE.md:193-212`.
 
 ## 19/12 08:57 · sessao 1c3d63949e09 · - · - · origem=Ronald (tmux)
 
@@ -2423,37 +2460,4 @@ RED de inativação pela tela após ata ABONA de 660 minutos. A relavra deve rec
 
 Identidade Git [nao verificado], pois a cópia disponibilizada não contém repositório Git. Comparação da main efetuada pelo trecho removido no x3 e pelo código aberto da cópia.
 
-## 19/12 08:26 · sessao 894cddac3d86 · - · - · origem=Ronald (tmux)
-
-### B3 — Horizonte
-
-A main já recalculava competências exportadas fora da guarda temporária. A a3 acrescenta um gatilho de relavra pela v6, mantendo a permissão anterior. Main reconstruída pelo lado removido de x_3, pois a cópia não contém `.git` e a identidade Git permanece [nao verificado]. `app/ponto/services/fechamento.py:699-717,754-792,1404-1437`, `app/ponto/services/cartorio.py:159-164`.
-
-A L-124 determina horizonte literal, estável e declarado junto à versão. Derivar a versão da entrega faria a v6 retroceder à v5 após o TXT, provocando outra relavra. `app/docs/LEIS.md:147,161`, `app/docs/CORTES.md:549`, `app/ponto/services/cartorio.py:191-198,288-307`.
-
-**Destino:** não é defeito atual demonstrado. A x_5 mede sete empresas, todas com corte 21, e nenhuma entregue nas competências 10, 11, 12 e 01/2027. A 09 é guardada pela lei, mas sua entrega atual não foi medida. Conservar a declaração estável e as guardas existentes. `app/ponto/services/cartorio.py:1305-1324,1502-1504,1674-1678`, `app/ponto/services/fechamento.py:39-55`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:24-44`.
-
-RED de proteção: versões 09=1, 10=4, 11 em diante=6. Entregar a competência mantém a versão 6. Dentro da guarda, conservar o mensal e o DiaPago. `app/ponto/services/cartorio.py:159-164,288-307`, `app/ponto/services/fechamento.py:773-792`.
-
-### B4 — Transição
-
-O comando seleciona as células passadas do colaborador e chama `julgar_colab` com `reler_lote=True`. O cartório adquire as travas, relê as células sob a transação e encerra essa transação no `finally`. A porta agenda recálculo por evento em `on_commit`. Assim, os callbacks do lote normal leem as atas do colaborador após a conclusão. `app/ponto/management/commands/processar_cartorio.py:45-79`, `app/ponto/services/cartorio.py:1080-1107,1264-1277`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/fechamento.py:2210-2287`.
-
-O signal unitário pode produzir foto intermediária. A próxima lavra bem-sucedida recompõe o mensal por toda a grade da competência. `app/ponto/signals.py:97-114,179-184`, `app/folha/export.py:329-339`, `app/ponto/services/fechamento.py:1324-1350`.
-
-Guardas:
-
-- Batida sem par em competência entregue. Zero pelas entregas medidas entre 10 e 01. `app/ponto/services/cartorio.py:1502-1504,1674-1678`.
-- Fora do vínculo em competência fechada por TXT ou holerite. O próprio leitor exclui a linha fora do vínculo. Quantidade de holerites publicados [nao verificado]. `app/ponto/services/cartorio.py:1305-1324`, `app/folha/export.py:707-738`, `app/escala/services/leitor_celula.py:519-523`.
-- Tipo sem faixa recusa a passada inteira. Todos os tipos das tabelas de ausências aprovadas da x_5 e os três códigos históricos sem efeito estão mapeados. Falta medir não rejeitadas fora dessas tabelas e períodos anteriores. `app/ponto/precedencia.py:50-81,291-331`, `app/ponto/services/cartorio.py:1294-1301`.
-- Falha do callback pode preservar o mensal anterior, caminho herdado e registrado em log. Ocorrências [nao verificado]. `app/ponto/services/fechamento.py:2275-2289`.
-
-**Destino:** transição normal não é defeito. A permanência de mistura errada no final do lote está [nao verificado]. Exigir RED da porta real, sem estado de transição novo: dois dias INSS de 660 minutos, antes 1320 previstos e 1320 abonados, lavra unitária 660/660, lote completo 0/0 com zero dias previstos, motivo afastado e DiaPago coerente. Segunda passada idempotente. `app/ponto/services/dia_pago.py:425-440`, `app/ponto/services/fechamento.py:1324-1350`.
-
-### F5 — Emissão
-
-A v6 invalida também a impressão de dias sem ausência. O portão aceita furo com cobrança morta. A proteção contra falta de fato novo cobre especificamente as parciais e os encerramentos administrativos. `app/ponto/services/cartorio.py:535-536,592-594,2077-2118,428-459`, `app/chamados/models.py:1437-1451`.
-
-**Destino:** fila de estrutura e RED de efeito lateral. A x_5 não mede impressões, cobranças mortas, reaberturas, perguntas ou fatos novos. Ocorrências em produção [nao verificado]. Há precedente de marcador específico por dia sem bump global no `app/docs/BACKLOG.md:2911`, porém D5 exige o mecanismo existente de versões. Qualquer redução desse contrato precisa ser deliberada, preservando o horizonte estável.
-
-_4894 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4895 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
