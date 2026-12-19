@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 07:54** · publicado em **19/12/2026 07:54** (UTC-3)
+> Ultima resposta processada: **19/12/2026 07:56** · publicado em **19/12/2026 07:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 07:56 · sessao 2dd39dadd2ff · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: achado 1 corrigido | proximo: Code validar o recorte [nao verificado] | onde: app/ponto/tests/test_teto_vira_aviso.py:871
+
+**D1 — Cumprida.** A asserção exige igualdade de vínculo entre D e D+1, com mensagem explicando a continuidade que autoriza o fecho com aviso. Todas as demais asserções foram conservadas.
+
+**D2 — Cumprida.** Nenhuma outra referência obsoleta encontrada. O controle `col129` cria deliberadamente uma troca artificial em fixture própria, conforme `app/ponto/tests/test_teto_vira_aviso.py:604-631`.
+
+**Diff integral**
+
+```diff
+@@ -868,7 +868,8 @@ class TetoViraAvisoPortasTest(TestCase):
+         self.assertEqual([x['ec'] for x in d['itens']],
+                          [vinculo_do_dia_carregado(colab.pk, dia).pk for dia in (D - 2 * UM_DIA, D)])
+         self.assertNotEqual(d['itens'][0]['ec'], d['itens'][1]['ec'])
+-        self.assertNotEqual(d['itens'][1]['ec'], vinculo_do_dia_carregado(colab.pk, D + UM_DIA).pk)
++        self.assertEqual(d['itens'][1]['ec'], vinculo_do_dia_carregado(colab.pk, D + UM_DIA).pk,
++                         'A continuidade do vínculo entre D e D+1 autoriza o fecho com aviso.')
+         # O resumo do command deve apresentar o mesmo universo misto.
+         stdout = StringIO()
+         with mock.patch('ponto.management.commands.lavrar_teto_do_dia.medir', return_value=d):
+```
+
+**LEI-AKITA**
+
+- Origem — `app/ponto/turnos.py:1566`.
+- Testemunha — `app/escala/alimentacao.py:240`.
+- RED informado — desigualdade entre vínculos iguais (`75 == 75`), na linha 871.
+- Mutante proposto — restaurar `assertNotEqual` na linha 871, reproduzindo o RED informado. [nao verificado]
+- Juízes novos — 0.
+
+**Verificação:** `git diff --check` limpo. Apenas o arquivo autorizado foi modificado. Django, suíte e mutante não executados. [nao verificado] [nao verificado]
 
 ## 19/12 07:54 · sessao 56f68025a40e · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -2634,172 +2667,4 @@ def diario(colab, ini, fim, hist, ap, grades):
 
 [truncado em 20000 de 49695 caracteres]
 
-## 19/12 06:46 · sessao dea77e30807a · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 6 | proximo: corrigir a HE quando o deficit migra para parcela creditada e tornar a reapuracao idempotente | onde: app/ponto/motor_calculo_v2.py:3074-3075
-
-## BLOQUEIOS
-
-### 1. A cura da HE falha quando o déficit migra entre parcelas
-
-**MUDOU.** O contraexemplo original de x_4 está curado. Entretanto, a f12 pode produzir excesso de HE quando o déficit da jornada é atribuído à parcela creditada. `app/ponto/motor_calculo_v2.py:3074-3075`, `app/ponto/juiz_batida.py:1061-1085`.
-
-Contraexemplo sintético, pela mesma testemunha de pareamento admitida no teste da f12. [nao verificado]
-
-- Cadastro 07h–16h, pausa fixa 12h–13h, previsto líquido 480 minutos.
-- Batidas 07h E, 16h S, 16h15 E, 16h25 E.
-- Janela desligada, jornada aberta, primeiro par pago e segundo creditado.
-
-A borda posicional reconhece 15 minutos de pausa e 10 minutos de crédito. O déficit de 45 minutos pousa na segunda parcela, conforme L-131. `app/ponto/turnos.py:621-686`, `app/ponto/juiz_batida.py:1061-1085`, `app/docs/LEIS.md:154`.
-
-| Minutos | Main | F12 |
-|---|---:|---:|
-| Base do par pago | 540 | 540 |
-| Déficit do par pago | 60 | 0 |
-| Déficit no portador | 0 | 45 |
-| HE50 paga | 0 | **60** |
-
-Pela conta do dia, mesmo incluindo os dez minutos creditados, o excedente máximo seria `550 − (480 + 45) = 25`. A f12 paga **35 minutos acima desse máximo** porque `_limite_com_suprimido` recebe somente `[periodo]`. `app/ponto/motor_calculo_v2.py:2054-2092,2151-2167,3064-3078`.
-
-Em feriado com dobra, geometria 12x36 e ciclo 6x1 que trabalha no feriado, a mesma composição produz:
-
-- Main = 540 − 60 = 480 minutos de HE100.
-- F12 = 540 minutos de HE100.
-- Teto pela regra da dobra do dia = 550 − 45 = 505 minutos.
-
-Novamente, **35 minutos pagos a maior**. A regra da dobra exige retirar o suprimido do dia inteiro. `app/ponto/motor_calculo_v2.py:781-817,2122-2125,4107-4108`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:1-11`.
-
-O oráculo reproduz a HE do motor e a lavra soma seus campos. Assim, a divergência pode passar silenciosamente pelos dois leitores. `app/ponto/calculador/alimentacao.py:729-741`, `app/ponto/services/dia_pago.py:202-211`.
-
-Execução dos contraexemplos e incidência na produção [nao verificado].
-
-### 2. A segunda chamada duplica contadores
-
-A reapuração executa novamente `_jornada_do_dia` e incrementa `_dias_sem_previsto` quando o previsto é zero. Quando a autoridade responde `None`, também repete o incremento de `_dias_sem_juiz`. `app/ponto/motor_calculo_v2.py:1453-1468,2147-2149,3075`.
-
-Exemplo de entrada admitida pelo contrato: jornada D, cadastro 19h–07h, parcela paga 00h–06h de D+1, entrada aberta às 08h, com previsto zero em D+1. O juiz pode atribuir os períodos a D, enquanto a HE consulta a data civil da entrada efetiva. A primeira valoração conta uma ocorrência e a recomposição conta outra. `app/ponto/motor_calculo_v2.py:995-1007,1420-1426,2822-2884,3075`.
-
-É regressão diagnóstica da f12. Existe selo antigo exigindo contagem exata de dia sem previsto. `app/ponto/tests/test_e3_completa_o_marco_manda.py:144-154`.
-
-Efeito monetário desse contador e incidência na frota [nao verificado].
-
-## 0. O bloqueio original de x_4
-
-**CURADO no caso original.** A f12 reapura a HE depois de escrever o novo trabalhado, a base e o noturno. `app/ponto/motor_calculo_v2.py:3068-3075`.
-
-| Caso | Gabarito da f12 | Teste | [nao verificado]
-|---|---|---|
-| Excedente da parcela | 600 − 60 − 480 = 60 | `test_intervalo_he_parcela_f12.py:64` |
-| Tolerância | 545 − 60 − 480 = 5 → 0 | `test_intervalo_he_parcela_f12.py:68` |
-| Limite HE100 | 660 − 60 − 480 = 120 HE50 | `test_intervalo_he_parcela_f12.py:72` |
-| Split HE50 antigo | 540 − 60 − 480 = 0 | `test_intervalo_he_parcela_f12.py:76` |
-| Split HE100 antigo | HE100 passa de 60 a zero | `test_intervalo_he_parcela_f12.py:82` |
-
-O anexo x_10 informa 57 testes verdes no controle, cinco falhas no RED e mutantes M1/M2/M3/M4 mortos por 5/3/2/2 falhas, respectivamente. Reprodução independente dos placares [nao verificado]. [nao verificado]
-
-## 1. Equivalência da fórmula nos quatro motores
-
-| Motor | Conferência contra o delta x_3 |
-|---|---|
-| 12x36 | Mesma fórmula, mesma duração líquida, entrada efetiva e dia resolvido. `app/ponto/motor_calculo_v2.py:2094-2168,3296-3312` |
-| Plantão | Reutiliza o 12x36, preservando a ausência de tolerância específica dessa classe. `app/ponto/motor_calculo_v2.py:2157,3943-3948` |
-| Comercial | Conserva sua fórmula por par e sua reapuração mensal por dia. `app/ponto/motor_calculo_v2.py:3669-3700,3733-3827` |
-| Partido | Conserva o cálculo diário e a régua semanal, quando aplicável. `app/ponto/motor_calculo_v2.py:3551-3609` |
-
-A chamada nova recebe `base, e, _d_a`, provenientes da parcela recomposta e do mesmo agrupamento mensal. É a mudança financeira pretendida pela f12. `app/ponto/motor_calculo_v2.py:3000-3002,3064-3075`.
-
-## 2. Efeitos da segunda chamada
-
-| Campo | Resultado |
-|---|---|
-| HE50, HE100 e HE100 feriado | Zerados antes da reapuração. `app/ponto/motor_calculo_v2.py:2096-2100` |
-| Splits noturnos e flag HE100 | Zerados, inclusive quando o novo excedente desaparece. `app/ponto/motor_calculo_v2.py:2100-2102` |
-| Dobra | Recalculada sobre a base atual. Persiste o bloqueio 1 quando o déficit migra. `app/ponto/motor_calculo_v2.py:2030-2052` |
-| Base da HE | Atualizada antes da reapuração, pela porta existente. `app/ponto/motor_calculo_v2.py:3071-3075` |
-| Alertas de feriado | Prefixo da data removido da lista do próprio período. Os escritores localizados desse prefixo são financeiros. Nenhuma colisão demonstrada. `app/ponto/motor_calculo_v2.py:2104-2139,3535-3547,3679-3686,3766-3785` |
-| Contadores | Duplicação demonstrada no bloqueio 2. `app/ponto/motor_calculo_v2.py:2147-2149` |
-
-## 3. Casos de fronteira
-
-| Caso | Resultado da leitura |
-|---|---|
-| Feriado | Reapuração correta para parcela isolada. Contraexemplo de composição no bloqueio 1. `app/ponto/motor_calculo_v2.py:2122-2129` |
-| Folga trabalhada | Períodos encaminhados a `periodos_ft`, fora da reapuração R1 examinada. `app/ponto/motor_calculo_v2.py:2942-2990` |
-| L-084 | Conservação da referência. A segunda chamada fica inacessível nessa classe. `app/ponto/juiz_batida.py:900-914`, `app/ponto/motor_calculo_v2.py:3063` |
-| Dois pares pagos | A composição exige correspondência integral das testemunhas e dos vãos reconhecidos. `app/ponto/juiz_batida.py:1001-1033` |
-| Cauda de madrugada | O escritor recebe a base recortada ao marco, com a cauda no trabalhado e no noturno. `app/ponto/motor_calculo_v2.py:1981-2008,3070-3075` |
-| Crédito novo e portador aberto | A segunda chamada exclui a parcela creditada. Os controles exigem HE zero nesse portador. `app/ponto/tests/test_intervalo_he_parcela_f12.py:97-127` |
-| Plantão | Controle exige 1.440 trabalhados, 120 HE50 e 840 HE100. `app/ponto/tests/test_intervalo_he_parcela_f12.py:129-137` |
-
-## 4. Tolerância e limite com duas parcelas
-
-No 12x36, ambos continuam aplicados **por par**. Comercial e Partido aplicam a tolerância e o limite consolidado na apuração diária. `app/ponto/motor_calculo_v2.py:2151-2167,3574-3589,3813-3827`.
-
-Exemplo histórico: dois pares de 245 minutos, previsto diário 480. O 12x36 entrega zero HE nos dois pares. Pela soma, seriam dez minutos de excesso, ainda tolerados. Com 246 minutos em cada par, seriam 12 minutos de HE diária, porém a main e a f12 entregam zero. Essa diferença já está registrada como `HE-12X36-DOIS-PARES`. `app/docs/BACKLOG.md:2439`, `app/ponto/motor_calculo_v2.py:2151-2167`.
-
-Na composição aberta, a f12 pode aumentar a HE contra a main pela transferência do déficit, conforme bloqueio 1. `app/ponto/juiz_batida.py:1083`, `app/ponto/motor_calculo_v2.py:3075`.
-
-## 5. HE ou noturno adicional sem decisão
-
-**Existe aumento de HE contra a main**, inclusive com a janela desligada, pelo contraexemplo do bloqueio 1. A perda do déficit no limite do par pago explica os 60 minutos novos. `app/ponto/motor_calculo_v2.py:2151-2167,3075`.
-
-A f12 também reapura o subconjunto noturno dessa HE. O adicional noturno integral já era recomposto na f11. `app/ponto/motor_calculo_v2.py:1147-1165,3073-3075`.
-
-A liberação de minutos efetivamente excluídos pela janela L-097 em decorrência exclusiva da f12 está [nao verificado].
-
-## 6. Qualidade dos testes [nao verificado]
-
-Os cinco gabaritos RED derivam de contas independentes com previsto de 480 minutos, pausa de 60, tolerância de dez e divisão após 120 minutos. As asserções incluem os seis campos de HE e a flag HE100. `app/ponto/tests/test_intervalo_he_parcela_f12.py:31-86`.
-
-A deficiência da bateria está nos insumos comuns: feriados vazios, janela desligada e nominal descontado do previsto igual a zero. O controle misto usa pausa integral, com déficit zero. Portanto, deixa escapar os dois bloqueios acima. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:63`, `app/ponto/tests/test_intervalo_he_parcela_f12.py:35,111-127`.
-
-O delta x_3 acrescenta o arquivo de testes da f12. As mudanças de asserções antigas pertencem ao delta acumulado x_2, incluindo: [nao verificado]
-
-- Espelho, 11 h; adicional noturno, 9,14 h; fatias, 17,14 h. As contas incorporam a pausa declarada. `app/api/tests/test_espelho_app_fonte_e_geometria.py:120`, `app/chamados/tests/test_o317_b1_lavra_unica.py:673`, `app/ponto/tests/test_regua_por_fatia_na_janela.py:96-98`.
-- Pausa de 59 minutos passa a indenizar um minuto, conforme complemento da L-031. `app/ponto/tests/test_intra_tolerancia.py:19`, `app/docs/LEIS.md:80`.
-
-## 7. Quatro invariantes
-
-A íntegra de x_7 e x_8 está [nao verificado]. Conferência pelas invariantes registradas em `app/docs/PROMPTS.md:3700-3703`.
-
-| Invariante | Veredito sobre a f12 |
-|---|---|
-| Juiz único | Cumpre. O novo método é escritor financeiro e consome a decisão existente. `app/ponto/motor_calculo_v2.py:3064-3075` |
-| Sem default ou data civil substituindo o juiz | Repete a consulta histórica pela entrada efetiva e agrava os contadores. Bloqueio 2. `app/ponto/motor_calculo_v2.py:1420,2147-2149` |
-| L-031, L-032 e tolerância da HE | Cura o exemplo original, mas falha no limite quando o déficit muda de destinatário. Bloqueio 1. `app/ponto/motor_calculo_v2.py:2151,3075` |
-| DIFF e opus final | [nao verificado] |
-
-**Banco e exportadas.** A f12 muda valores que chegam à lavra existente, cujo caminho de escrita executa `delete` e `bulk_create` de DiaPago. A guarda da competência 09 permanece, incluindo sua reconferência sob trava. Competências entregues fora dessa guarda podem passar pelo recálculo histórico da L-113. `app/ponto/services/dia_pago.py:394-395`, `app/ponto/services/fechamento.py:39-55,755-774,1106-1130`.
-
-O delta x_3 limitado ao escritor examinado opera sobre `PeriodoCalculo`. Alteração de batidas, escrita direta nova em banco e alteração efetiva de exportadas em produção [nao verificado].
-
-## FILA — 6 itens
-
-1. Migração parcial dos leitores históricos do intervalo, incluindo o Partido. `app/ponto/motor_calculo_v2.py:3415-3450`, `app/ponto/calculador/regras.py:866-876`.
-2. Consulta histórica do previsto pela data civil. `app/ponto/motor_calculo_v2.py:1420,1504`.
-3. Unicidade incompleta das acusações L-084 de pontualidade. `app/ponto/motor_calculo_v2.py:1865-1873,2405`.
-4. HE e tolerância por par no 12x36, dívida registrada da main. `app/docs/BACKLOG.md:2439`.
-5. **Precedência base noturna × cauda diurna.** Continuam possíveis 360 minutos de base líquida noturna, 60 de cauda diurna e 420 de adicional noturno no exemplo de x_4. A fórmula do juiz permanece a mesma. `app/ponto/juiz_batida.py:262-272,337-356`.
-6. **Flag `intervalo_indenizavel`.** B1 com flag verdadeira continua aceitando desconto de 60 e déficit zero. Uma ponta conserva a valoração histórica. A f12 não altera essas decisões. `app/ponto/juiz_batida.py:255-272,313-318`, `app/ponto/tests/test_intervalo_nucleo_f2.py:168-172`.
-
-Os itens 5 e 6 seguem ao Ronald com medida, conforme escopo solicitado. Agravamento independente dessas duas perguntas pela f12 [nao verificado].
-
-## 8. Predicados obrigatórios do DIFF de 10, 11 e 12
-
-Comparar **main × f11 × f12**, por empresa, colaborador, competência, dia do juiz e par. O comando existente oferece `--periodos-do-fechamento`, `--pares-da-autoridade` e `--intervalos-f5`. Sua projeção atual exige complementação para mostrar a HE antes e depois por parcela. `app/ponto/management/commands/diff_calculador.py:50-61,539-570`.
-
-| Predicado | Medida exigida |
-|---|---|
-| R1 determinada, parcela paga | HE antes/depois, base, déficit e todos os splits. `app/ponto/motor_calculo_v2.py:3064-3075` |
-| R1 com crédito e déficit deslocado | HE paga contra o limite e o déficit do dia inteiro. `app/ponto/juiz_batida.py:1061-1097` |
-| Previsto zero ou ausente | Diferença dos contadores por jornada recomposta. `app/ponto/motor_calculo_v2.py:1453-1468,2147-2149` |
-| Feriado, folga, L-084, famílias reservadas | Conferência da conservação nos caminhos excluídos. `app/ponto/motor_calculo_v2.py:2942-2967,3034-3063` |
-| Dia D × D+1, cauda e decisão de HE | HE paga adicional sem autorização, base efetiva e minutos fora da janela. `app/ponto/motor_calculo_v2.py:1835-1843,1978-1984` |
-| R2 e flag | Distribuição do desconto entre base/noturno/cauda e valores por estado da pausa e flag. `app/ponto/juiz_batida.py:255-272,337-356` |
-| Lavra e guardadas | Equivalência das rubricas, DSR, banco, recusa do oráculo e integridade do gravado exportado. `app/ponto/services/dia_pago.py:202-211,356-365`, `app/ponto/services/fechamento.py:1106-1130` |
-
-**Veredito:** a cura original morde, mas a f12 introduz uma reapuração incompleta do limite financeiro e duplica contadores. Os dois bloqueios precisam de RED específico. `app/ponto/motor_calculo_v2.py:2147-2152,3074-3075`.
-
-Identidade Git da cópia, íntegra de x_5–x_8, execução independente da bateria e resultados da sombra [nao verificado].
-
-_4870 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4871 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
