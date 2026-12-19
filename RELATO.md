@@ -1430,6 +1430,18 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:48 DESPACHO APP-MENSAGENS-MSG-0: conferencia do aval e caso literal por porta -> Codex (confere_caso_origem) | recorte, volta, verificador e inteira da c18 -> cadeia volta_c18
 - 09:48 BACKLOG APP-MENSAGENS-MSG-0: ponteiro do aval corrigido para PROMPTS.md:2105, que guarda o resumo; o arquivo do literal de 11/11 nao existe no disco
 - 09:52 aval APP-AVISOS-E-CHAMADOS-1912-0955 registrado na linha APP-MENSAGENS-MSG-0 do BACKLOG (desenho das fases MSG-2 e MSG-3); sem construtor; a MSG-0 em voo (c18) nao muda
+- 09:54 colhido APP-MENSAGENS-MSG-0 logs/APP-MENSAGENS-MSG-0/confere_caso_origem/r.rc (09:52 rc=0): o aval tem amparo nos 9 itens; o vermelho e de prova, nao do aval. Faltam o envio web por entrada sem justificativa previa com todos os chamados conferidos e o percurso inteiro dos dois icones. A meta de casos novos perto de zero depende tambem da MSG-1: o formulario livre continua no ar e o registro nao guarda por qual tela o colab entrou
+- 09:54 colhido APP-MENSAGENS-MSG-0 logs/APP-MENSAGENS-MSG-0/recorte_c18/r.rc (09:52 rc=0): controle 37 testes OK; RED e M1 a M5 mortos
+- 09:54 CASO-DE-ORIGEM: colab com cobranca viva de turno no dia do fato envia justificativa pelo app, web por dia e web por entrada (icones Justificar) -> texto gravado na justificativa do dia, cobranca aponta para ela, mesmos chamados antes e depois
+- 09:54 DESPACHO APP-MENSAGENS-MSG-0: construtor_c19, so teste, as duas provas que faltam -> Codex construtor | diff, commit e mutantes -> sessao
+- 09:54 colhido ABONO-LE-O-CATALOGO logs/ABONO-LE-O-CATALOGO/volta_a5/r.rc (09:52 rc=1): 20873 testes, 1 erro: o duble do cartorio em test_e4b_c5_sem_banco.py nao tem EfeitoAusenciaRecusado, que a obra passou a importar; produto certo
+- 09:54 colhido ABONO-LE-O-CATALOGO logs/ABONO-LE-O-CATALOGO/verif_a5/r.rc (09:52 rc=3): nao aberto, volta vermelha
+- 09:54 colhido ABONO-LE-O-CATALOGO logs/ABONO-LE-O-CATALOGO/inteira_a5/r.rc (09:52 rc=3): nao aberta, volta vermelha
+- 09:54 DESPACHO ABONO-LE-O-CATALOGO: construtor_a6 (completar o duble, sobre a a5 recomposta na main 5140f952b) -> Codex construtor | diff e commit -> sessao
+- 09:55 APP-MENSAGENS-MSG-0: o censo recusou o construtor_c19 as 09:53 (rc=2, Codex nao chamado): aval APP-AVISOS-E-CHAMADOS-1912-0955 sem conferencia. DESPACHO APP-MENSAGENS-MSG-0: conferencia do aval -> Codex verificador; verde grava o recibo e reabre o construtor_c19
+- 09:57 colhido APP-AVISOS-E-CHAMADOS-1912-0955 logs/avais/APP-AVISOS-E-CHAMADOS-1912-0955/r.rc (09:56 rc=0): verde, recibo gravado; o aval nao impede a c19, que so acrescenta testes; construtor_c19 da APP-MENSAGENS-MSG-0 aberto as 09:57
+- 09:58 colhido ABONO-LE-O-CATALOGO logs/ABONO-LE-O-CATALOGO/construtor_a6/r.rc (09:58 rc=0): 5 linhas no duble do cartorio, nenhuma assercao mudada; commit 4c1fb1f26 na copia
+- 09:58 DESPACHO ABONO-LE-O-CATALOGO: recorte_a6 e volta_a6 -> pista; verdes abrem verif_a6 -> Codex verificador e inteira_a6 -> pista
 - 09:41 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8: o passo de recomposicao quebraria (o repositorio recusa merge --squash com merge.ff=false); trocado por aplicar o diff em 3 vias e relancados, sem nada perdido. As duas juntam com a main sem conflito; o apply so roda na largada. Seguem esperando o pouso da B3-SOLTA-INSTAVEL.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
