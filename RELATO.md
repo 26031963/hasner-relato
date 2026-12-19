@@ -10336,6 +10336,7 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 21:01 colhido MOTOR-LE-O-TURNO conta_frota_n1h/r.rc (20:59 rc=0): script do censo dos bloqueios 2 e 3 pronto, so leitura; ensaio de ate 13 colaboradores e depois a frota, na fila da sombra (censo_n1h).
 - 20:58 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4g/r.rc (20:57 rc=0): recorte verde; com a volta verde, a cadeia abre verificador e inteira
 - 20:57 colhido PREVISTO-ZERADO-SEM-GUARDA recorte_c14/r.rc (20:54 rc=0): controle verde (238 testes), RED e os 2 mutantes da c14 mortos. DESPACHO PREVISTO-ZERADO-SEM-GUARDA: volta -> pista | mutantes da tabela da c13 -> Codex leitura
 - 20:57 colhido LIMPEZA-3-ORIGEM-1212-2010 construtor_s2/r.rc (20:54 rc=0): 3 bloqueios curados, commit 84ff00185 na copia, selo da obra e regras preservadas verdes. DESPACHO LIMPEZA-3-ORIGEM-1212-2010: verificador -> Codex; bateria de selos de host so com a VM folgada

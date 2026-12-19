@@ -1,7 +1,141 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:01** · publicado em **18/12/2026 21:00** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:01** · publicado em **18/12/2026 21:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:01 · sessao 8e30beb78ebc · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 1
+
+## 1. Fidelidade ao aval
+
+| Cláusula do aval (`x_2_aval.txt:1`) | Conferência |
+|---|---|
+| Criador limpa no mesmo ato, preservando as duas mais novas | Literal. |
+| Pouso remove todas as cópias da obra pousada | Literal. | [nao verificado]
+| Ref em `refs/rescaldo` antes da remoção | Preservada. |
+| `git worktree remove` sem `--force` | Literal. |
+| Sem script operacional novo | Preservada. |
+| Seis proibições de remoção | Todas presentes. |
+
+Todas constam de `.claude/skills/raias-e-pouso/SKILL.md:75`.
+
+A ressalva da linha 76 acrescenta uma distinção necessária para compatibilizar o descarte por inventário recusado, porém admite interpretação mais ampla que a regra existente. Ver B1 abaixo.
+
+O diff preserva `bin/retencao_disco.py` (`x_1_diff.patch:1-61`).
+
+## 2. Compatibilidade com regras vivas
+
+**B1 — BLOQUEIA — alcance da ressalva impreciso.**
+
+O conflito original está resolvido para a recusa do inventário final com ordem de descarte na `.recusa` (`.claude/skills/raias-e-pouso/SKILL.md:76`, `.claude/skills/codex-e-agentes/SKILL.md:44-46`).
+
+Entretanto, o mesmo inventário também pode recusar a cópia no pre-check e na revalidação, com rc 2 e sem emitir essa ordem de descarte (`bin/codex_pergunta.sh:193`, `:799-801`, `:1107-1114`).
+
+**Estado que falha:** uma cópia recusada no pre-check por estar suja, posteriormente regularizada, com ref, sem processo vivo e excedente ao limite de duas. Pela redação da linha 76, ela pode ficar excluída da limpeza indefinidamente, sem possuir comando na `.recusa`.
+
+A ressalva precisa delimitar o inventário final, rc 3, nos termos do CODEX item 1. O caso `LEASE_PERDIDA` continua protegido pela regra existente (`bin/codex_pergunta.sh:1205-1214`).
+
+Bloqueia por dúvida de alcance de regra obrigatória (`CLAUDE.md:164-167`).
+
+Demais compatibilidades:
+
+- O limite de duas cópias tem aval posterior ao corte de uma cópia por obra (`app/docs/CORTES.md:669`, `x_2_aval.txt:1`).
+- A remoção no pouso deve respeitar a sequência indivisível de merge, commit e deploy (`app/docs/LEIS.md:135`).
+- O ato único continua condicionado ao `!` (`app/docs/CORTES.md:768`).
+
+## 3. Mordida do selo
+
+Executei o próprio juiz Python em memória, sem criar arquivos (`bin/tests/test_copias_por_obra.sh:15-74`).
+
+| Cláusula | Apagada | Trocada |
+|---|---|---|
+| Título | Vermelho | Vermelho |
+| Limite e responsabilidade do criador | Vermelho | Vermelho |
+| Limpeza no pouso | Vermelho | Vermelho | [nao verificado]
+| Ref anterior à remoção | Vermelho | Vermelho |
+| Remoção sem força | Vermelho | Vermelho |
+| Sem script novo | Vermelho | Vermelho |
+| Cada uma das seis proibições | Vermelho | Vermelho |
+| Ressalva da cópia recusada | Vermelho | Vermelho |
+
+**B2 — BLOQUEIA — ainda existe estado errado que passa.**
+
+O juiz reconhece comentários HTML e cercas de crases ou tis, porém aceita texto dentro de um bloco HTML `<pre>` como regra vigente (`bin/tests/test_copias_por_obra.sh:21-60`).
+
+Estado reproduzido em memória, preservando integralmente as três linhas originais dentro do bloco:
+
+```markdown
+<pre>
+## Copias por obra (LIMPEZA-3-ORIGEM-1212-2010)
+[corpo literal da linha 75]
+[ressalva literal da linha 76]
+## Fim do exemplo
+</pre>
+
+## Regra vigente das copias
+Todas as copias da obra podem ser mantidas.
+```
+
+Resultado com o juiz real:
+
+- Estado errado: rc 0.
+- Oito mutações correspondentes aos MORDE: rc 3 em todas.
+- Nenhum hash original perdido.
+
+O recorte termina no primeiro `##` seguinte, inclusive dentro do bloco preformatado (`bin/tests/test_copias_por_obra.sh:66-74`). O preservador também aceita os hashes conservados (`bin/tests/test_claude_md_regras_preservadas.sh:122-129`).
+
+Bloqueia porque o selo da regra vigente é entrega obrigatória (`x_2_aval.txt:1`, `CLAUDE.md:164`).
+
+## 4. Referências
+
+**Conferem.** SHA-256 calculados segundo a convenção do leitor (`bin/tests/test_claude_md_regras_preservadas.sh:122-123`).
+
+| Linha da skill | SHA-256 abreviado | Linha do `.ref` |
+|---|---|---|
+| 74 | `bf0e4b9640b08064…` | 642 |
+| 75 | `dbd184a88fe83d2e…` | 774 |
+| 76 | `ea26bfeb043b5bbf…` | 823 |
+
+O diff acrescenta exatamente três hashes e retira zero (`x_1_diff.patch:17-47`). A conferência do composto inteiro encontrou zero linhas faltantes e zero excedentes em relação a `bin/tests/claude_md_linhas.ref`.
+
+**B3 anterior fechado.** O nome novo consta de `bin/tests/claude_md_regras.ref:122`.
+
+## 5. Quem lê
+
+| Leitor da skill | Local |
+|---|---|
+| Agentes pelo gatilho | `CLAUDE.md:76-81` |
+| Selo novo | `bin/tests/test_copias_por_obra.sh:9-74` |
+| Instrumento com efeito | `bin/tests/test_instrumento_so_com_efeito.sh:11-31` |
+| Preservação das regras | `bin/tests/test_claude_md_regras_preservadas.sh:93-96` |
+| Modelo de agente | `bin/tests/test_agente_no_modelo.sh:357-365`, `:433-440` |
+| Segredo | `bin/tests/test_segredo_fora_do_argv.sh:34-40` |
+| Suite | `bin/tests/test_suite_sh.sh:20-24` |
+| Teto de construtores | `bin/tests/test_teto_construtores_fonte_unica.sh:15` |
+
+O leitor dos `.ref` permanece em `bin/tests/test_claude_md_regras_preservadas.sh:125-150`, com escritor de linhas em `:138`. O selo novo entra na régua e na suite de host pelos mecanismos existentes (`bin/regua.sh:138-145`, `bin/suite_impacto_host.sh:18-48`).
+
+Nenhuma quebra dos leitores identificada nos trechos citados. Execução integral dos selos [nao verificado].
+
+## 6. Reconferência do laudo anterior
+
+| Item de x_4 | Resultado desta volta |
+|---|---|
+| B1 | Conflito original resolvido; alcance residual bloqueia. Skill:76 e `bin/codex_pergunta.sh:799-801`. |
+| B2 | Mutante anterior corrigido; novo estado errado passa. `bin/tests/test_copias_por_obra.sh:21-74`. |
+| B3 | Fechado. `bin/tests/claude_md_regras.ref:122`. |
+| F1 | Permanece em fila. |
+
+**F1 — FILA.** O BACKLOG determina opus construtor, enquanto a cláusula pétrea vigente entrega `.claude/` ao Codex para obras novas (`app/docs/BACKLOG.md:2967`, `CLAUDE.md:297-300`).
+
+**Estado que falha:** despacho de opus construtor com os quatro arquivos deste diff. A porta o recusa (`bin/disjuntor.py:4219-4223`). Permanece na fila por ser divergência externa à fatia textual (`CLAUDE.md:168-170`). Autoria efetiva [nao verificado].
+
+## Próximo passo
+
+Curar B1 e B2, reconferir e cumprir opus final com `APROVA-DIFF` antes do merge (`CLAUDE.md:301-305`).
+
+PROXIMO vigente, suite integral, efeito em produção, GB liberados e teto efetivo de cópias [nao verificado]. [nao verificado]
 
 ## 18/12 21:01 · sessao 806346410d2f · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
 
@@ -1075,145 +1209,4 @@ A chamada sem raiz foi isolada no seu local efetivo, `bin/tests/test_orcamento_c
 
 Sem commit. Certificação independente pelo Code e opus final pendentes. Produção [nao verificado]. [nao verificado]
 
-## 18/12 20:36 · sessao 140995dd9db4 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: limitar o alcance de B4 e reproduzir a regressão diagnóstica de B3 | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:56
-
-## B4 — Abandono provisório
-
-### 1. Quais faltas passam a nascer e quando?
-
-O comando exige simultaneamente:
-
-- Entrada de turno aberto ocorrida há **pelo menos 72 horas**.
-- Diferença de **pelo menos quatro dias** entre hoje e o dia de referência.
-- Lançamento dos dias seguintes à referência até ontem, inclusive.
-
-A F3 altera a referência para `data_turno`. As duas condições temporais continuam existindo. `app/ponto/management/commands/marcar_abandono_provisorio.py:46-81`.
-
-No cenário R5, a entrada física é em 20/10 às 00h50 e pertence ao turno de 19/10.
-
-| Execução | BASE | F3 |
-|---|---|---|
-| 23/10, 00h49 | Nenhuma | Nenhuma |
-| 23/10, 00h50 | Nenhuma | 20, 21 e 22/10 |
-| 24/10, 00h00 | 21, 22 e 23/10 | 20, 21, 22 e 23/10 |
-
-Fonte: `app/ponto/tests/test_abandono_nucleo.py:83-94`, `app/ponto/management/commands/marcar_abandono_provisorio.py:49-81`, x_2 fornecido.
-
-Portanto, há duas ampliações: antecipação da elegibilidade em um dia civil e inclusão permanente de uma data adicional. Quando a entrada pertence ao próprio dia civil, os resultados permanecem iguais. `app/ponto/turnos.py:293-317`, `app/ponto/tests/test_abandono_nucleo.py:96-105`.
-
-Com corte 21, a falta adicional de 20/10 pertence à competência 10. A BASE começaria seus lançamentos na competência 11. A entrada física também pertence à competência 10. `app/ponto/janelas.py:22-45`.
-
-### 2. Alcança FechamentoMensal, DiaPago e TXT?
-
-**Pode alcançar o gravado do fechamento e de DiaPago. A diferença monetária causada pela falta provisória está [nao verificado].**
-
-O caminho de escrita é:
-
-| Etapa | Comportamento |
-|---|---|
-| `garantir_ausencia` | A porta admite o lançamento em exportada e grava a ausência. `app/ponto/services/ausencia.py:421-444,666,714-723` |
-| `post_save` | Dispara o julgamento da célula. `app/ponto/signals.py:97-113,180-183` |
-| Cartório | A proteção de competência fechada depende de vínculo e das condições específicas de batida sem par. Uma célula vigente sem essas condições pode seguir para lavra. `app/ponto/services/cartorio.py:1287-1304,1648-1657` |
-| `carimbar` | Grava `CelulaDia.ausencia`. Quando ata ou veredito mudam, agenda o recálculo mensal. `app/ponto/portas/celula.py:1500,1557-1577,1817-1840` |
-| Recálculo | Executa `recalcular_fechamento_mes` após o commit, na competência do fato. `app/ponto/services/fechamento.py:2245-2288` |
-
-A falta nasce em `aguardando_decisao`. A folha considera ausências aprovadas, enquanto a cobrança considera também as abertas. O nascimento da falta pode suspender cobranças, mas não acrescenta diretamente minutos de desconto. `app/ponto/services/ausencia.py:1044-1063`, `app/ponto/turnos.py:2599-2609`.
-
-A guarda financeira efetiva depende da competência:
-
-- **09/2026 exportada:** `GUARDA_COMPETENCIA` barra o recálculo antes da escrita mensal e de DiaPago. `app/ponto/services/fechamento.py:39-54,854-857,1106-1131,1932-1944`.
-- **Demais competências exportadas:** o recálculo pode atualizar `FechamentoMensal`, substituir linhas de `DiaPago` e publicar Pauta DP quando houver diferença. `app/ponto/services/fechamento.py:1397-1448,1461-1462,1559-1560`, `app/ponto/services/dia_pago.py:394-395`.
-- **TXT entregue:** conserva conteúdo e hash. A gravação de uma nova versão ocorre na porta de exportação. `app/folha/models.py:174-188`, `app/folha/views.py:260-281`.
-
-**A BASE já podia alcançar competências exportadas.** A porta de ausência registra expressamente que o comando já possuía dispensa da antiga recusa. O que a F3 amplia é o conjunto de dias alcançados e o momento do lançamento. `app/ponto/services/ausencia.py:421-444`, `app/ponto/management/commands/marcar_abandono_provisorio.py:53-81`, x_2.
-
-Exportação efetiva da competência 10 no cenário R5, diferenças monetárias e alteração de projeções em produção [nao verificado].
-
-### 3. Quem executa em produção?
-
-**Comando de RH executado sob ordem**, conforme a classificação oficial `FORA_DE_PIPELINE`. `app/config/crons.py:825,1520`.
-
-O comando exige `--apply` para efetivar as escritas. `app/ponto/management/commands/marcar_abandono_provisorio.py:18-20,93-99`.
-
-Identidade do executor, frequência efetiva e eventual disparo externo em produção [nao verificado].
-
-### 4. O que dizem as leis vivas?
-
-| Lei ou corte | Resposta |
-|---|---|
-| L-085 | A jornada pertence ao dia de início. Fundamenta contar pelo dia julgado. `app/docs/LEIS.md:119` |
-| LEIS-AGRUPA-87-0612-1900, item 7 | Quando parou no meio, os dois lados usam o dia do turno. `app/docs/CORTES.md:690` |
-| L-073 | Exige respeito ao instante do corte temporal. Não especifica 72 horas ou quatro dias de abandono. `app/docs/LEIS.md:102` |
-| L-092, L-052 e L-113 | A L-113 altera as proteções anteriores. Fora da guarda temporária, admite recálculo de exportada, preservado o TXT anterior. `app/docs/LEIS.md:95,127,160-161` |
-| ESPELHO-ONLINE-0312-1810 | Determina atualização da folha online e comunicação das diferenças ao DP, sem TXT automático de reposição. `app/docs/CORTES.md:688` |
-| PRINCÍPIO 7b e PARADA 2 | Bloqueiam ampliação de alcance sobre exportada e exigem aval para tocar seu gravado. `CLAUDE.md:162-167,189-197` |
-
-**DECIDIDO PELA LEI L-085, L-113 e seção 7b:** contar pelo dia do juiz, respeitar os cortes temporais existentes e preservar o alcance anteriormente autorizado sobre competências exportadas.
-
-Os limiares específicos de 72 horas e quatro dias estão no comando. Lei específica que autorize ampliá-los sobre exportadas [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:49-61`.
-
-### 5. Menor mudança e RED
-
-Manter a contagem e a geração de faltas pelo `data_turno`. Antes de `garantir_ausencia`, aplicar um filtro exclusivamente aos lançamentos adicionais em relação à BASE.
-
-O predicado de alcance anterior é:
-
-```python
-alcancado_antes = (hoje - civil).days >= 4 and dia > civil
-```
-
-Para cada dia adicional, consultar `competencia_do_fato` e o juiz existente `competencia_entregue`. Se estiver entregue, pular o lançamento. A referência civil serve ao cotejo com o alcance da BASE. `app/ponto/management/commands/marcar_abandono_provisorio.py:49-81`, `app/ponto/services/fechamento.py:1991-1994`, `app/folha/export.py:668-707`.
-
-A decisão deve compartilhar a trava de entrega utilizada na escrita da ausência. O encaixe com a ordem das travas do comando está [nao verificado]. `app/folha/export.py:599-619`, `app/ponto/services/ausencia.py:75-85`.
-
-**RED proposto:** repetir R5 com corte 21 e TXT vigente na competência 10.
-
-| Execução | Esperado |
-|---|---|
-| Aos 71h59 | Nenhuma falta |
-| Aos 72h | 21 e 22/10 |
-| Em 24/10 | 21, 22 e 23/10 |
-
-Segundo controle, com competência 11 também exportada: aos 72h nenhuma falta. Em 24/10, as três faltas já alcançadas pela BASE.
-
-O R5 original, em competência aberta, deve conservar 20, 21 e 22/10. `app/ponto/tests/test_abandono_nucleo.py:83-105`, `app/folha/models.py:174-188`.
-
-Execução dos REDs propostos [nao verificado].
-
-## B3 — `_completude`
-
-### 6. Preexistência, regressão e classificação
-
-**O pareamento com marcos fixos de `d0` já existia na BASE**, conforme x_2. O juiz histórico recebe adicionalmente marcos por dia, papéis da ata e segmentação por vínculo. `app/ponto/management/commands/reconciliar_fantasmas.py:82-108`, `app/ponto/turnos.py:1898-1961`.
-
-O contraexemplo original do x_1 demonstra um defeito preexistente. Com `d0` terça-feira e atribuição local equivocada à segunda-feira, a condição `t.data_turno == d0` excluía aquele turno nas duas versões. `app/ponto/management/commands/reconciliar_fantasmas.py:107-110`.
-
-**Existe, entretanto, um contraexemplo estático de piora introduzida pela F3.**
-
-| Dia | Escala | Intervalo |
-|---|---|---|
-| Segunda | 23h–07h | 03h–04h |
-| Terça | 13h–22h | 17h–18h |
-| Quarta | 04h–10h30 | 07h–08h |
-
-Batidas: E23h segunda, S07h terça, E00h50 quarta, S10h30 quarta.
-
-Ao consultar `_completude` da segunda, o pareador local usa seus marcos fixos. Atribui o segundo par à terça, pois a saída cabe no limite de 11h daquele turno. O histórico atribui à quarta porque a escala de terça não cruza a meia-noite. `app/ponto/turnos.py:73-89,223-238,293-317,1283-1290`.
-
-- **BASE:** `_eh_abertura` consulta quarta-feira. As distâncias da entrada aos marcos de abertura e volta são 190 e 430 minutos. Reconhece nova abertura.
-- **F3:** consulta a terça-feira indevidamente julgada. As distâncias são 710 e 410 minutos. A abertura deixa de ser reconhecida.
-- **Resultado:** a completude de segunda absorve S10h30 e passa de `ok` para incompleta por morfologia, com desvio de 210 minutos do fim previsto.
-
-`app/escala/utils.py:174-205`, `app/ponto/management/commands/reconciliar_fantasmas.py:44,98-132`.
-
-Reprodução independente desse cenário pela porta e ocorrência na frota [nao verificado].
-
-**O efeito é diagnóstico.** A decisão de reconciliar usa núcleo e premissa separadamente. O diagnóstico pode mudar a saída do cron e o texto persistido na ocorrência e na auditoria do `--apply`. `app/ponto/management/commands/reconciliar_fantasmas.py:186-195,228-305`, `app/config/crons.py:427`.
-
-**Parecer pelo PRINCÍPIO 7b:** o defeito preexistente isolado seria elegível à fila. B3 permanece bloqueante pela dúvida concreta de regressão introduzida e pelo contrato de autoridade da própria obra. O RED precisa percorrer a porta real do reconciliador. `CLAUDE.md:162-170`, `app/docs/BACKLOG.md:1925`.
-
-A confirmação em produção, a execução dos testes e a identidade criptográfica da cópia estão [nao verificado]. [nao verificado]
-
-_4533 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4534 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
