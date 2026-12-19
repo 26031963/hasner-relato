@@ -968,6 +968,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:01 colhido REGISTRO-LIMPO peneira/d4/r.rc (01:59 rc=0): lote 4 de dinheiro; entra no relato da peneira
 - 02:04 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_f21/r.rc (02:03 rc=0): piso de adesao pelo mesmo mapa historico nos tres comandos; commit 5ef98feb6 na copia, ruff limpo; recorte (RED + 8 mutantes) e volta_j2 no ar
 - 02:06 colhido REGISTRO-LIMPO peneira/r1/r.rc (02:05 rc=0): lote r1, 26 achados; entra no relato da peneira
+- 02:08 colhido MOTOR-LE-O-TURNO laco_n1k/r.rc (02:07 rc=0): DECIDIDO PELA LEI PRINCIPIO e MENOS-E-MAIS: reduzir escopo | contestavel. A n1l cura so o par que some na troca de vinculo; as duas duvidas de dinheiro se medem na sombra (main x candidata, 10/11/12) e o pouso exige zero minuto novo sem autorizacao
+- 02:08 colhido REGISTRO-LIMPO peneira/r2/r.rc (02:06 rc=0): lote r2, 26 achados; entra no relato da peneira
+- 02:08 colhido APP-MENSAGENS-MSG-0 volta_j2/r.rc (02:06 rc=0): volta verde; verif_j2 e inteira_j2 no ar
+- 02:08 DESPACHO MOTOR-LE-O-TURNO: construtor n1l -> Codex | sonda de dinheiro main x n1l na sombra -> Codex/shell depois da n1l | comentario do crons.py -> opus
+- 02:11 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f8/r.rc (02:08 rc=0): o dia recusado pela L-084 na janela de HE passa a aparecer em CADASTRO x REALIDADE, uma vez por dia; nenhum minuto muda. Commit 75fe478ac, ruff limpo
+- 02:11 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: recorte_f8 (RED e 61 mutantes) e volta_f8 no ar -> verif_f8 (Codex) e inteira_f8; DIFF na sombra depois do ensaio
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
