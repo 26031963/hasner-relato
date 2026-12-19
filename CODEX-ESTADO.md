@@ -1,7 +1,272 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:57** · publicado em **19/12/2026 04:58** (UTC-3)
+> Ultima resposta processada: **19/12/2026 05:06** · publicado em **19/12/2026 05:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 05:06 · sessao 24b66e5aa9fa · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/colaboradores/views.py:3107
+
+**Entrega construída. Verificação estática concluída.** Execução Django e homologação [nao verificado].
+
+## 1. Mudanças
+
+- x_1 aplicado integralmente por `git apply`. O blob de `drawer.py` corresponde a `82d37b010076c19264c888300b985ebbc9ddf903`. Os testes de x_1 foram preservados integralmente, com o blob original `db4d5c20365eb3d6b5b250c5a959a5eb77ca7c0d` conferido antes dos acréscimos.
+- A view exige `ACAO_ABRIR_CALENDARIO`, devolvendo 403 quando ausente. Busca o colaborador no queryset de `get_colaboradores_visiveis`, devolvendo 404 fora do escopo. `app/colaboradores/views.py:3107-3113`.
+- Supervisão e DP possuem `ver_cadastro` no catálogo existente. Os novos testes utilizam setores reais, com permissões semeadas pelo signal. `app/colaboradores/mixins.py:355-368`, `app/colaboradores/signals.py:24-33`.
+- D4 conserva a condição original para janela invertida, exercitada pelo controle que espera o calendário do mês civil. `app/colaboradores/services/drawer.py:115-118`, `app/colaboradores/tests/test_drawer_caracterizacao.py:97-103`.
+
+`git diff --check`, análise sintática via AST e conferência dos blobs passaram. A identidade da base foi confirmada como `1cce2d11c5e377bf164361cfffc323869b6d8038`.
+
+## 2. Censo D9
+
+| Leitor | Acesso conferido pelo código |
+|---|---|
+| `test_guarda_views_smoke.py:24,34,60` | Superusuário |
+| `test_volta_calendario_chamado.py:25,140` | Superusuário e renderização direta do parcial |
+| `test_chip_ausencia_duas_linhas.py:146,168,403` | Superusuário |
+| `test_kaua_feriado_pela_tela.py:46,115` | Superusuário |
+| `test_kaua_feriado_pela_tela.py:47,125-126,139` | Staff com `ver_cadastro` explícito, perfil legado `dp_rh` |
+| `test_selo_volta_ao_contexto.py:557-575` | Renderização direta do parcial |
+
+O perfil legado `dp_rh` possui visibilidade integral. D9 não encontrou impedimento na leitura estática. `app/colaboradores/mixins.py:177-178,248-250`.
+
+## 3. REDs
+
+Respostas previstas pela leitura da base. Resultados efetivos [nao verificado].
+
+Todos os testes pertencem a `app/colaboradores/tests/test_drawer_caracterizacao.py`.
+
+| Caso | Linha | Base esperada | Entrega esperada |
+|---|---:|---|---|
+| A — Encerrado com batidas | 125 | `cal=None` | Calendário contém D |
+| B — Encerrado sem batidas | 137 | `cal=None` | Calendário contém D |
+| C — Sem vigência declarada | 142 | `cal=None` | `cal=None` |
+| D — Ativo | 73 | Calendário presente | Calendário presente |
+| E — Troca com geradora válida | 155 | Aviso verdadeiro | Calendário presente, aviso falso |
+| F — Lote | 216 | Nenhuma chamada à autoridade em lote | Uma chamada para toda a janela, consultas constantes |
+| Personalizado encerrado | 194 | Aviso falso | Aviso verdadeiro |
+| Ativo fora da janela | 203 | Calendário presente | `cal=None` |
+| G — Colaborador comum | 252 | HTTP 200 | HTTP 403 |
+| H — Supervisão fora da empresa | 269 | HTTP 200 | HTTP 404 |
+| I — Supervisão dentro da empresa | 298 | HTTP 200 | HTTP 200 |
+| J — DP e superusuário | 292 | HTTP 200 | HTTP 200 |
+
+G e H verificam o status, a ausência do nome e posto do colaborador, a ausência do marcador do drawer e a ausência de renderização do parcial. `app/colaboradores/tests/test_drawer_caracterizacao.py:264-267,303-306`.
+
+## 4. Mutantes
+
+Os sete diffs abaixo passaram em `git apply --check` sobre a entrega. A morte efetiva de cada mutante permanece [nao verificado].
+
+### M1 — Voltar a decidir pelo vínculo ativo
+
+Devem morrer A, B, E, personalizado encerrado, ativo fora da janela e F.
+
+```diff
+diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -112,16 +112,7 @@
+     if _ini < _floor:
+         _ini = _floor
+ 
+-    if _ini > _fim:
+-        # D4: conserva a condicao original para a janela invertida, que o
+-        # contexto_calendario ja interpreta como mes civil.
+-        tipos = [esc.tipo_escala] if esc and esc.tipo_escala else []
+-    else:
+-        # O dono de cada dia da janela vem da autoridade da escala, em lote.
+-        vinculos = vinculos_dos_dias(
+-            (colab.pk, _ini + timedelta(days=i)) for i in range((_fim - _ini).days + 1)
+-        )
+-        tipos = [v.tipo_escala for v in vinculos.values() if v is not None]
++    tipos = [esc.tipo_escala] if esc and esc.tipo_escala else []
+ 
+     _posicionavel = any(te.tipo_ciclo != 'personalizado' or te.horarios_por_dia for te in tipos)
+     escala_sem_previsao = bool(tipos) and not _posicionavel
+```
+
+### M2 — Substituir a autoridade por filtro próprio
+
+Deve morrer E na primeira consulta, pois o candidato encerrado com blocos passa a abrir o calendário mesmo quando o ativo sem blocos vence. `app/colaboradores/tests/test_drawer_caracterizacao.py:168-173`.
+
+```diff
+diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -118,10 +118,14 @@
+         tipos = [esc.tipo_escala] if esc and esc.tipo_escala else []
+     else:
+         # O dono de cada dia da janela vem da autoridade da escala, em lote.
+-        vinculos = vinculos_dos_dias(
+-            (colab.pk, _ini + timedelta(days=i)) for i in range((_fim - _ini).days + 1)
+-        )
+-        tipos = [v.tipo_escala for v in vinculos.values() if v is not None]
++        from django.db.models import Q
++        candidatos = EscalaColaborador.objects.filter(
++            colaborador=colab, data_inicio__lte=_fim,
++        ).filter(
++            Q(ativa=True) | Q(data_fim__isnull=False),
++            Q(data_fim__isnull=True) | Q(data_fim__gte=_ini),
++        ).select_related('tipo_escala')
++        tipos = [v.tipo_escala for v in candidatos]
+ 
+     _posicionavel = any(te.tipo_ciclo != 'personalizado' or te.horarios_por_dia for te in tipos)
+     escala_sem_previsao = bool(tipos) and not _posicionavel
+```
+
+### M3 — Ignorar o tipo do vínculo do dia
+
+Devem morrer E, personalizado encerrado e F, pela abertura indevida da grade quando todos os tipos são personalizados sem blocos. `app/colaboradores/tests/test_drawer_caracterizacao.py:172,200-201,242-243`.
+
+```diff
+diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -123,7 +123,7 @@
+         )
+         tipos = [v.tipo_escala for v in vinculos.values() if v is not None]
+ 
+-    _posicionavel = any(te.tipo_ciclo != 'personalizado' or te.horarios_por_dia for te in tipos)
++    _posicionavel = bool(tipos)
+     escala_sem_previsao = bool(tipos) and not _posicionavel
+     cal = None
+     if _posicionavel:
+```
+
+### M4 — Retirar a ação da view
+
+Deve morrer G. O escopo restante devolve 404, contrariando o 403 obrigatório. `app/colaboradores/tests/test_drawer_caracterizacao.py:264`.
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -3104,8 +3104,6 @@
+ @login_required
+ def colab_diagnostico_drawer(request, cid):
+     """Diagnostico seco para o drawer (casca F2.3/F5)."""
+-    if not tem_acao(request.user, ACAO_ABRIR_CALENDARIO):
+-        return HttpResponse(status=403)
+     from colaboradores.mixins import get_colaboradores_visiveis
+     colab = get_object_or_404(get_colaboradores_visiveis(request.user), pk=cid)
+     from colaboradores.services.drawer import contexto_drawer
+```
+
+### M5 — Retirar o escopo de visibilidade
+
+Deve morrer H, recebendo HTTP 200 da outra empresa. `app/colaboradores/tests/test_drawer_caracterizacao.py:303`.
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -3107,7 +3107,7 @@
+     if not tem_acao(request.user, ACAO_ABRIR_CALENDARIO):
+         return HttpResponse(status=403)
+     from colaboradores.mixins import get_colaboradores_visiveis
+-    colab = get_object_or_404(get_colaboradores_visiveis(request.user), pk=cid)
++    colab = get_object_or_404(Colaborador.objects, pk=cid)
+     from colaboradores.services.drawer import contexto_drawer
+     return render(request, 'colaboradores/partials/_drawer_diagnostico.html',
+                   contexto_drawer(colab, request.user))
+```
+
+### M6 — Consultar um dia por vez
+
+Deve morrer F, pela multiplicação das consultas e das chamadas. `app/colaboradores/tests/test_drawer_caracterizacao.py:248-250`.
+
+```diff
+diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -118,9 +118,9 @@
+         tipos = [esc.tipo_escala] if esc and esc.tipo_escala else []
+     else:
+         # O dono de cada dia da janela vem da autoridade da escala, em lote.
+-        vinculos = vinculos_dos_dias(
+-            (colab.pk, _ini + timedelta(days=i)) for i in range((_fim - _ini).days + 1)
+-        )
++        vinculos = {}
++        for i in range((_fim - _ini).days + 1):
++            vinculos.update(vinculos_dos_dias([(colab.pk, _ini + timedelta(days=i))]))
+         tipos = [v.tipo_escala for v in vinculos.values() if v is not None]
+ 
+     _posicionavel = any(te.tipo_ciclo != 'personalizado' or te.horarios_por_dia for te in tipos)
+```
+
+### M7 — Apagar a preservação da janela invertida
+
+Deve morrer o controle D4. `app/colaboradores/tests/test_drawer_caracterizacao.py:102`.
+
+```diff
+diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -115,7 +115,7 @@
+     if _ini > _fim:
+         # D4: conserva a condicao original para a janela invertida, que o
+         # contexto_calendario ja interpreta como mes civil.
+-        tipos = [esc.tipo_escala] if esc and esc.tipo_escala else []
++        tipos = []
+     else:
+         # O dono de cada dia da janela vem da autoridade da escala, em lote.
+         vinculos = vinculos_dos_dias(
+```
+
+## 5. Comandos para a sessão
+
+Executar na raiz da cópia de verificação, com os testes da entrega preservados. A porta de recorte aceita labels pontuados. `bin/suite.sh:26,226-231`.
+
+**RED contra a base**
+
+```bash
+patch_red="$(mktemp /tmp/vinculo-red.XXXXXX)"
+git diff 1cce2d11c5e377bf164361cfffc323869b6d8038 \
+  -- app/colaboradores/views.py \
+     app/colaboradores/services/drawer.py > "$patch_red"
+
+git apply -R "$patch_red"
+PYTHONDONTWRITEBYTECODE=1 bin/suite.sh --dir "$PWD" \
+  --only colaboradores.tests.test_drawer_caracterizacao --parallel 1
+git apply "$patch_red"
+```
+
+**Entrega e leitores**
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bin/suite.sh --dir "$PWD" --parallel 1 --only \
+"colaboradores.tests.test_drawer_caracterizacao \
+colaboradores.tests.test_guarda_views_smoke \
+colaboradores.tests.test_volta_calendario_chamado \
+colaboradores.tests.test_chip_ausencia_duas_linhas \
+ponto.tests.test_kaua_feriado_pela_tela \
+core.tests.test_selo_volta_ao_contexto \
+ponto.tests.test_e3_badge_chamado \
+ponto.tests.test_o137_esmeril_ausencia_le_o_cadastro \
+chamados.tests.test_e3_r3_c16_sem_banco \
+escala.tests.test_semselo5_ativo_nao_responde_por_dia"
+```
+
+Para cada mutante, aplicar seu diff individualmente, executar `test_drawer_caracterizacao` pelo mesmo recorte, conferir o motivo da falha e reverter com `git apply -R`.
+
+**Inteira**
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bin/suite.sh --dir "$PWD" \
+  --motivo "pre-opus VINCULO-DE-HOJE-FORA-DO-CENSO"
+```
+
+## 6. Pendências de prova
+
+- Motivos efetivos dos REDs, morte dos mutantes, controles HTTP e suíte inteira [nao verificado]. [nao verificado]
+- Igualdade efetiva das consultas em F [nao verificado].
+- Permanecem as ressalvas de x_2 sobre o piso visual em trocas normais e o relógio dos testes. `app/ponto/services/espelho.py:44-51`, `app/colaboradores/tests/test_drawer_caracterizacao.py:40,225-250`.
+- O anexo x_3 informa oito acessos, todos de `admin_ti`, zero fora do escopo. Conferência independente em produção [nao verificado].
+
+**LEI-AKITA:** origem=app/colaboradores/services/drawer.py::contexto_drawer, testemunha=app/escala/alimentacao.py::vinculos_dos_dias, RED=casos a, b, e de D5 e g, h de D8, quem-mais-le=colaboradores/views.py e o parcial do drawer, juizes novos=0, padrao=juiz unico.
+
+A entrega contém alterações nos três arquivos autorizados. Nenhum commit foi criado e nenhum Django foi executado. [nao verificado]
 
 ## 19/12 04:57 · sessao b9338f63e5bb · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
@@ -2375,116 +2640,4 @@ Fonte da matriz: `app/escala/alimentacao.py:240-299`, `app/ponto/precedencia.py:
 
 Leitura realizada sem alteração de arquivos. Hash Git da cópia [nao verificado].
 
-## 19/12 04:04 · sessao 3cdc8e8252ae · APP-MENSAGENS-MSG-0 · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: continuar, selar a decisão de costura sob a trava existente | onde: app/chamados/reconciliador.py:1031
-
-**DECIDIDO PELA LEI — PRINCIPIO e L-081: continuar | contestavel.** A brecha antecede a obra, mas está no caminho diretamente alterado pela D1. Existem produtores de produção para o renascimento indevido. `CLAUDE.md:158-170`, `app/docs/LEIS.md:110`, `app/chamados/reconciliador.py:1031-1033,1105-1137`.
-
-## 1. O bloqueio de x_1 se confirma?
-
-**Sim, por leitura estática, com uma ressalva importante no primeiro passo.**
-
-| Passo | Porta de produção |
-|---|---|
-| 1. B e T vivos, pergunta órfã de intervalo | C2 produz B. O alertador produz T pela sua chave própria. `gerar_perguntas_disputa` cria a pergunta sem destino quando o derivador não resolve a ambiguidade. `app/chamados/reconciliador.py:1125-1137`, `app/ponto/management/commands/processar_alertas_turno.py:335-354`, `app/chamados/services/disputa_emissao.py:230-248,426-479`. |
-| 2. C2 lê B vivo | O encerramento de outro filho pode disparar o reconciliador por `on_commit`, sem a trava anterior retida. O C2 fixa `_costura_no_vivo=True`. `app/chamados/signals.py:383-403`, `app/chamados/reconciliador.py:1031-1032,1784-1785,1903-1911,2001-2004`. |
-| 3. Outra transação encerra B | O cartório fecha pela porta `reconciliar`, inclusive quando todo o fio está carimbado como duplicata. C8 preserva T, o mais novo. `app/ponto/services/cartorio.py:1957-1984`, `app/chamados/models.py:841-854`, `app/docs/CORTES.md:528`. |
-| 4. C2 usa a decisão antiga | A c9 dispensa a consulta D1 para costura. `abrir` toma a trava, encontra B encerrado pela mesma chave e solicita seu renascimento. `app/chamados/reconciliador.py:1105-1137`, `app/chamados/models.py:998-1024`. |
-| 5. B renasce | B emitido pelo C2 pode ter marcos nomeados sem `entrada_timestamp`. O juiz de irmão vivo devolve `None`. Com os demais vetos satisfeitos, `reabrir` grava a transição para vivo. `app/chamados/reconciliador.py:880-898`, `app/chamados/juizes.py:2495-2502,2550-2552`, `app/chamados/models.py:1105-1126,1452-1464,1544-1547`. |
-
-### Guardas que restringem o contraexemplo
-
-- **Desempate pelo turno.** O alertador grava `entrada_timestamp`. Se T corresponde à única entrada efetivamente aberta, o derivador escolhe T e sequer chega ao C2. O contraexemplo exige ausência desse desempate. Um turno fisicamente encerrado, com intervalo faltante e T ainda vivo, é compatível com as portas existentes. `app/ponto/management/commands/processar_alertas_turno.py:335-354`, `app/chamados/services/disputa_emissao.py:138-167`, `app/chamados/models.py:831-854`.
-- **Trava anterior.** A emissão imediata da pergunta já possui a trava de Colaborador. O contraexemplo concorrente precisa de um chamador como o callback após commit. `app/chamados/services/disputa_emissao.py:490-504,704-720`, `app/chamados/signals.py:397-403`.
-- **Costura posterior.** A porta relê o estado do destino e recusa pendurar pergunta viva em chamado terminal de competência aberta. Essa guarda pode impedir a costura depois de um novo fechamento de B. `app/chamados/services/fio.py:1033-1069`.
-
-Execução integral do intercalamento em PostgreSQL e ocorrência real em produção [nao verificado].
-
-## 2. MAIN, regressão ou resíduo?
-
-**Brecha anterior, no caminho da fatia.** Pelo diff inteiro x_3, a MAIN já fazia a leitura de `_ex` antes da trava de `abrir`. Também permitia renascer B na presença de T, mesmo sequencialmente, pois ainda não existia o veto D1. `app/chamados/reconciliador.py:1028-1033,1105-1137`, `app/chamados/models.py:998-1024`.
-
-A c8 fechou a corrida do nascimento concorrente. A c9 recuperou o custo da costura, deixando a classificação antiga autorizar o renascimento. O defeito antecede ambas as voltas, mas demonstra cumprimento incompleto da entrega D1 da própria obra. `app/chamados/reconciliador.py:1031-1033,1105-1125`.
-
-O PRINCIPIO manda bloquear bug provado no caminho da fatia e entrega obrigatória incompleta. O destino de saldo exige demonstrar ausência de produtor pertinente. As portas acima existem. A dúvida restante também bloqueia. `CLAUDE.md:163-170`.
-
-A cura cabe na origem e no padrão já autorizado da obra, sem novo juiz. Redesenhar seria desproporcional. `app/docs/LEIS.md:59,110`, `app/docs/BACKLOG.md:2693`.
-
-## 3. QUANTO AFETA
-
-| Efeito | Limite demonstrável |
-|---|---|
-| Celular | B renascido representa até **uma cobrança adicional por execução**, reutilizando o mesmo PK. Pode aparecer novamente ao colaborador e receber a pergunta órfã. `app/chamados/models.py:1020-1024,1544-1558`, `app/api/views.py:986-1013`. |
-| Dinheiro | A transição grava estado, carimbos e trilha. O receiver pode provocar lavra e recálculo mensal. Alteração de minutos ou valores [nao verificado]. `app/chamados/models.py:261-286,330-337`, `app/chamados/signals.py:216-241`, `app/ponto/portas/celula.py:1557-1577`. |
-| Exportada | O contraexemplo de intervalo exige competência aberta pela cerca existente. Os motivos C1 anteriores têm alcance distinto. `app/chamados/reconciliador.py:926-948,1003,1035-1042,1101-1102`, `app/docs/LEIS.md:160-161`. |
-
-### Contagem necessária, somente leitura
-
-Aproveitar o leitor existente `trocas_de_estado_em_loop` e as trilhas já gravadas. `app/chamados/services/vigia_loop.py:20-58`.
-
-Contar os episódios que satisfaçam conjuntamente:
-
-1. B, `batida_ausente`, passou de vivo a encerrado por `fechamento_por_dedup`, identificando T como sobrevivente. `app/chamados/models.py:748-751,849-854`.
-2. A próxima transição de B foi de encerrado para vivo, enquanto T continuava vivo, pelo mesmo dia forte. `app/chamados/models.py:327-337`, `app/chamados/juizes.py:2505-2521`.
-3. Não houve fato novo entre os dois atos, consultando a mesma autoridade utilizada pelo vigia de loops. `app/chamados/services/vigia_loop.py:20-58`.
-
-Apurar, por competência, **eventos distintos de renascimento, colab-dias distintos e colaboradores distintos**. Essa contagem mede o sintoma registrado. A trilha não registra o valor antecipado de `_costura_no_vivo`, portanto a atribuição causal à corrida específica permanece [nao verificado].
-
-Os 126 colab-dias mencionados em x_1 e x_2 representam coexistência intermodular. O subconjunto efetivamente atingido pelo renascimento [nao verificado].
-
-O corte LACO-MEDE-IMPACTO exige a medida e prevê redução abaixo de dez colaboradores, sem dinheiro exportado errado. O próprio registro informa que a incorporação da frase aguarda pouso. Com os dados fornecidos, o requisito quantitativo para reduzir permanece [nao verificado]. `app/docs/CORTES.md:717`, `CLAUDE.md:233-238`.
-
-## 4. Cura mínima e custo
-
-**Escolha: releitura seletiva sob a trava existente, aproveitando a posse de Colaborador quando já registrada.**
-
-O registro `colaboradores_travados()` existe, custa zero consultas e acompanha a duração transacional da trava. `app/chamados/services/trava_do_colaborador.py:32-84`.
-
-| Alternativa | Consequência |
-|---|---|
-| Mover incondicionalmente `_ex` para um atomic antecipado | Fecha a corrida, porém pode acrescentar SAVEPOINT, trava e RELEASE inclusive em órfã vetada. Ameaça os tetos de 224 e 32. `app/chamados/reconciliador.py:1031-1033`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291-296`. |
-| Reler sempre dentro da trava | Acrescenta uma consulta redundante quando Colaborador já está travado. O teto de 224 tem folga zero. `app/ponto/tests/test_selo_chokepoint_escrita.py:291`. |
-| Releitura seletiva | Quando C já está retido, a leitura original vale. Sem C, a leitura antecipada serve às recusas sem escrita. Somente quem alcança a autorização de `abrir` toma C e relê `_ex`. `app/chamados/reconciliador.py:726-733,1031-1107`, `app/chamados/services/trava_do_colaborador.py:55-84`. |
-
-### Efeito por ramo
-
-- **B continua vivo:** costura pela porta existente, sem veto D1. Se Colaborador já estiver travado, conserva o custo da c9.
-- **B deixou de estar vivo:** aplica novamente os vetos de emissão anteriormente dispensados — piso, protesto, parcial e régua — e consulta D1 sob C. Se T responde ao motivo, retorna `False`.
-- **B inexistente ou encerrado:** mantém nascimento ou renascimento autorizado somente após os vetos e a consulta D1 sob C.
-- **Recusa barata:** conserva a possibilidade de sair antes da aquisição da trava, sem escrita.
-
-`app/chamados/reconciliador.py:1031-1099,1105-1137`.
-
-A batida real pode chegar sem Colaborador retido. O selo de 224 usa `TestCase` e cria chamados pela porta antes da medição. O selo de 32 prepara uma órfã sem essa mesma garantia. Por isso a antecipação universal do atomic merece descarte. `app/ponto/registro_batida.py:223-230`, `app/ponto/tests/test_selo_chokepoint_escrita.py:322,404-414,512-534`, `app/chamados/models.py:1157-1165`.
-
-Custo exato da solução proposta [nao verificado]. O teto permanece 224, e o selo de 32 também deve passar.
-
-### RED e mutante
-
-Reutilizar o intercalador PostgreSQL existente. `app/chamados/tests/test_emissao_reemite_c2.py:327-384`.
-
-- Primeira conexão encerra B pela porta real `reconciliar`, conservando T e retendo C antes do commit. [nao verificado]
-- Segunda conexão inicia o reate, aguarda C, comprovadamente pelo PostgreSQL.
-- Primeira confirma. O C2 deve devolver `False`, B permanece terminal, T é o único vivo e a pergunta conserva destino e materialização.
-- Exigir **zero transições de renascimento de B na trilha**, mesmo que um receiver pudesse fechá-lo novamente.
-
-`app/chamados/models.py:748-751,841-854,327-337`, `app/chamados/tests/test_emissao_reemite_c2.py:402-428`.
-
-**Mutante:** retirar somente a releitura sob C, tornando novamente decisiva a classificação antecipada. O novo RED precisa morrer, com R1 preservado. `app/chamados/reconciliador.py:1031-1032,1105-1125`.
-
-## 5. Contrato fechado da próxima volta
-
-- **Arquivos:** `app/chamados/reconciliador.py`, `app/chamados/tests/test_emissao_reemite_c2.py` e, se necessário, somente dublês em `app/chamados/tests/test_e4b_c4v11_memoria.py:69-121`.
-- **Regra:** a decisão que autoriza nascer ou renascer deve refletir o estado sob C. Reutilizar `abrir`, C8, `dia_do_fato`, `motivos_atendidos` e a catraca existente. `app/chamados/reconciliador.py:1105-1137`.
-- **Fronteira:** preservar o isolamento da emissão e manter `reapontar_resolvedora` posterior ao atomic. `app/chamados/reconciliador.py:1105-1137,1169`.
-- **Verificação adicional:** `_ctx_c2` pode provocar lavra antes de `abrir`. Conferir se essa lavra pode invalidar a própria classificação no mesmo ato. A conjunção concreta necessária [nao verificado]. `app/chamados/reconciliador.py:882-903`, `app/ponto/services/cartorio.py:2421-2447`.
-- **Pronto:** RED comprovado, mutante morto, R1–R3 verdes, asserções anteriores preservadas, tetos 224 e 32 verdes, suíte integral e verificação final. `app/chamados/tests/test_emissao_reemite_c2.py:402-440`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291-296`, `CLAUDE.md:171-175`.
-
-**LEI-AKITA:** origem=`reemitir_chamado_do_dia`, testemunha=`_ex` + C8 sob trava de Colaborador, RED=fechamento concorrente de B, quem-mais-le=reates por batida, emissão e encerramento de filho, juizes novos=0, padrao=Single Writer Principle. `CLAUDE.md:59`, `app/docs/BACKLOG.md:2693`.
-
-A obra fica bloqueada para pouso até fechar a D1. O quantitativo de produção deve orientar a aplicação do corte de impacto antes de nova construção. `CLAUDE.md:163-175,212-218`, `app/docs/CORTES.md:717`.
-
-**Registro:** leitura exclusiva, sem alteração de arquivos, execução de testes ou acesso a banco e logs. Hash Git independente [nao verificado]. [nao verificado]
-
-_4808 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4809 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
