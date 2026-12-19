@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:00** · publicado em **19/12/2026 18:00** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:02** · publicado em **19/12/2026 18:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:02 · sessao 547d24becdd3 · A4-PUSH-E-BOTAO-DA-ESPERA · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: Code comprova REDs, mutantes e suite | onde: app/ponto/services/ausencia.py:986
+
+Construção entregue nos cinco arquivos solicitados. `py_compile` retornou rc=0.
+
+- [Diff completo](</tmp/tmp.O4qQJhCq0U/A4-PUSH-E-BOTAO-DA-ESPERA.diff>) [nao verificado]
+- [r.md com D1–D7, censo de leitores, referências e três mutantes aplicáveis](</tmp/tmp.O4qQJhCq0U/r.md>)
+
+Os três mutantes passaram pelo `git apply --check`. A morte dos mutantes, os REDs e a suite permanecem **[nao verificado]**, conforme o rito solicitado. [nao verificado]
 
 ## 19/12 18:00 · sessao 34ba68e7ed2d · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
 
@@ -1965,84 +1976,4 @@ diff --git a/app/chamados/views.py b/app/chamados/views.py
 
 LEI-AKITA: origem=app/chamados/services/acoes_disputa.py::corrigiveis_sob_a_trava, testemunha=chamados/juizes.py::pergunta_viva e perguntas_corrigiveis, RED=app/chamados/tests/test_reabrir_cobra_so_a_pendente.py, quem-mais-le=censo D10 e consumidores D1–D7, juizes novos=0, padrao=juiz unico
 
-## 19/12 17:28 · sessao a614f9e976f1 · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: abrir a cura de origem da O50 e a validacao da P14 | onde: app/docs/BACKLOG.md:1513
-
-## Sete candidatas a obra
-
-### 1. L1513 — O50-CELULA-APOS-DESLIGAMENTO
-
-- **Defeito atual.** O desligamento deixa ativos os vínculos com início posterior à demissão. O gerador continua podendo criar células de trabalho por esses vínculos. `app/colaboradores/services/vinculo.py:883`, `app/ponto/portas/celula.py:1455`.
-- **Impacto.** 108 colaboradores e 2.546 células medidos em produção em 11/11. Remedição de 17/12 na sombra encontrou 2.580 dias. Número atualizado de pessoas [nao verificado]. `app/docs/BACKLOG.md:1513`, `app/docs/RELATO.md:9863`.
-- **Cura na origem.** Corrigir a porta de desligamento e a regeneração futura.
-- **Precedente e lei.** A DESLIGADO já pousou sua primeira fatia. A lei da origem está respondida. O passivo exige `!` próprio. `app/docs/RELATO.md:11155`, `:9863`, `app/docs/BACKLOG.md:1513`.
-- **Arquivos.** `app/colaboradores/services/desligamento.py`, `vinculo.py`, `app/ponto/portas/celula.py`, `app/ponto/services/cadastro_futuro.py`.
-
-### 2. L1142 — P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO
-
-- **Defeito atual.** A validação aceita uma resposta implausível mediante confirmação booleana, sem exigir motivo escrito. `app/chamados/services/validacao.py:795`, `:809`.
-- **Impacto.** [nao verificado]. Contar colaboradores distintos com perguntas respondidas, pendentes de validação e consideradas implausíveis pelo juiz existente. A trilha atual impede reconstruir as confirmações históricas. `app/docs/RELATO.md:11707`.
-- **Cura na origem.** Sim. Exigir motivo quando o admin confirma a resposta implausível e gravá-lo na trilha.
-- **Precedente e lei.** L-007, aval de 30/10 e decisão de 18/12 respondem. A O317, que impedia a abertura, encerrou. `app/docs/LEIS.md:65`, `app/docs/PROMPTS.md:1692`, `app/docs/RELATO.md:11572`, `:11683`.
-- **Arquivos.** `app/chamados/services/validacao.py`, `acoes_disputa.py`, `declaracao_texto.py`, `app/ponto/services/veredito_celula.py` e os formulários de confirmação.
-
-### 3. L1204 — O121-A1-VINCULO-CORRIGE-O-PASSADO
-
-- **Defeito atual.** A porta ainda recusa início anterior ao piso de apuração. A regeneração mantém a guarda por competência exportada. `app/colaboradores/services/vinculo.py:83`, `:99`, `app/ponto/portas/celula.py:248`.
-- **Impacto.** Um colaborador, 31 dias barrados no caso histórico já corrigido. Total atual [nao verificado]. Contar colaboradores pela trilha `NAO regenerados: competencia LAVRADA` e conferir células ainda divergentes. `app/docs/BACKLOG.md:1408`, `app/docs/PROMPTS.md:1674`.
-- **Cura na origem.** Corrigir as guardas da porta de vínculo e regeneração.
-- **Precedente e lei.** As cláusulas 1 e 3 da L-113 foram curadas. Falta a cláusula 2. O VETO A pousou e a O65 fechou. A guarda financeira da competência 09 continua aplicável. `app/docs/LEIS.md:160`, `:161`, `:209`, `app/docs/BACKLOG.md:1184`, `:1547`.
-- **Arquivos.** `app/colaboradores/services/vinculo.py`, `app/colaboradores/views_fase.py`, `app/ponto/portas/celula.py`, `app/folha/export.py`.
-
-### 4. L1159 — FOLGA-TRABALHADA-RESOLVE
-
-- **Defeito atual.** O juiz de oferta do botão exclui `folga_trabalhada` e o serviço recusa o veredito de trabalho em dia de folga. `app/colaboradores/services/calendario.py:93`, `:104`, `app/ponto/services/veredito_celula.py:400`.
-- **Impacto.** Um caso nominal, col502, 10/10. Total [nao verificado]. Contar colaboradores com folga trabalhada, batidas vivas em quantidade par e tipos divergentes da ordem E/S. `app/docs/BACKLOG.md:1159`.
-- **Cura na origem.** Ação humana na porta existente, usando `flip_tipo`, com recusa explicada para quantidade ímpar.
-- **Precedente e lei.** RESOLVER-PASSA-NA-FRENTE já pousou. O aval de 30/10 define expressamente o tratamento da folga. `app/docs/BACKLOG.md:2183`, `app/docs/PROMPTS.md:1666`.
-- **Arquivos.** `app/colaboradores/services/calendario.py`, `app/ponto/services/veredito_celula.py`, `app/ponto/services/flip_batida.py` e template do veredito.
-
-### 5. L1128 — GRADE-FOLGA-GERADOR
-
-- **Defeito atual.** O gerador consulta folgas do próprio vínculo. Uma folga manual ligada ao vínculo anterior pode desaparecer da célula gerada pelo novo. `app/escala/models.py:1431`, `:1436`, `app/ponto/portas/celula.py:1465`.
-- **Impacto.** [nao verificado]. Cruzar folgas manuais de vínculos anteriores com células de outra geradora marcadas como trabalho, contando colaboradores distintos.
-- **Cura na origem.** Fazer o gerador perguntar ao juiz existente da folga lançada.
-- **Precedente e lei.** GRADE-FOLGA-JUIZ já curou a classe no leitor. A regra da folga pessoal está respondida. A origem futura pode ser corrigida, o passivo exige `!`. `app/docs/BACKLOG.md:986`, `:1128`, `app/docs/CORTES.md:567`.
-- **Arquivos.** `app/escala/models.py`, `app/ponto/precedencia.py` e a alimentação do gerador.
-
-### 6. L1174 — VETO-ATO-HUMANO-MOSTRA-E-TRILHA
-
-- **Defeito atual.** A reabertura humana pula a consulta ao veto. A porta registra a recusa automática, mas não registra o veto ultrapassado pelo administrador. `app/chamados/models.py:1442`, `:1492`.
-- **Impacto.** [nao verificado]. Contar colaboradores distintos nos achados do vigia de chamados vivos em dias vetados, cruzados com os atos humanos da auditoria. `app/ponto/services/furos_vetados.py:88`.
-- **Cura na origem.** Sim. Aviso e trilha com motivo na reabertura.
-- **Precedente e lei.** VETO A já pousou. A lei exige expressamente mostrar o veto e registrar o motivo do ato humano. `app/docs/BACKLOG.md:1184`, `app/docs/PROMPTS.md:1659`.
-- **Arquivos.** `app/chamados/models.py`, `services/trilha_reabertura.py`, `views_arquivar.py`, `views.py` e formulários de reabertura.
-
-### 7. L746 — HJ-091-REJEITADA-SOBREVIVE-A-JANELA
-
-- **Defeito atual.** A troca da janela apaga inclusive ausências rejeitadas. Se o dia voltar à janela, pode nascer novamente aprovado. `app/ferias/services.py:733`, `app/ponto/services/ausencia.py:1681`, `:1610`.
-- **Impacto.** 18 colaboradores candidatos, zero sequências efetivamente provadas. `app/docs/BACKLOG.md:746`.
-- **Cura na origem.** Avisar o DP antes da edição que elimina uma rejeição.
-- **Precedente e lei.** HJ-091-LISTA já pousou. O aviso foi decidido em 13/12. Preservar automaticamente a rejeição ainda exige resposta de lei. `app/docs/BACKLOG.md:764`, `:746`.
-- **Arquivos.** `app/ferias/services.py`, `app/ferias/views.py`.
-
-## Contagem do anexo
-
-Classificação exclusiva das linhas fornecidas de `app/docs/BACKLOG.md:742` a `:1513`.
-
-| Grupo | Linhas |
-|---|---:|
-| Instrumento, selo, pista, cron, hook e registro técnico | 133 |
-| Pousada, absorvida, fechada ou destinada a lista | 51 |
-| Espera de lei, corte ou `!` | 28 |
-| Dependência de obra aberta ou já em execução | 56 |
-| Medida restante ou dano ainda indeterminado | 19 |
-| Espera do app | 1 |
-| Residual sem defeito de produto independente suficientemente confirmado | 24 |
-| **Candidatas acima** | **7** |
-| **Total** | **319** |
-
-**Limite da leitura.** Os descartes foram classificados pelos registros do BACKLOG. A verificação integral dos fluxos de produção das 24 linhas residuais permanece [nao verificado]. As medidas de produção são as registradas no material fornecido e na documentação da cópia. Nenhum arquivo foi alterado.
-
-_5145 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5146 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
