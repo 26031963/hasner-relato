@@ -1,7 +1,164 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 06:55** · publicado em **19/12/2026 06:55** (UTC-3)
+> Ultima resposta processada: **19/12/2026 06:59** · publicado em **19/12/2026 06:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 06:59 · sessao 15385f2e567e · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado 2 | proximo: Code executar RED-CERTO e opus conferir DIFF | onde: app/ponto/motor_calculo_v2.py:2153
+
+**Cura f13 entregue na cópia da base `0724b5168ed281c89987cd05b0f0924925be89a4`.**
+
+### 1. O que mudou
+
+| Alteração | Local |
+|---|---|
+| Previsto resolvido na primeira valoração guardado no período e reutilizado na reapuração, preservando os contadores. | `app/ponto/motor_calculo_v2.py:264,2153-2157` |
+| Déficit da parcela creditada incorporado ao limite da HE pela função existente, uma única vez. | `app/ponto/motor_calculo_v2.py:2160-2165,2193-2199` |
+| Dobra calculada sobre todas as parcelas do dia, com o resultado individual de cada parcela paga. | `app/ponto/motor_calculo_v2.py:2131,2188-2191` |
+| Reapuração transferida para depois do consumo de todas as decisões de intervalo da composição. | `app/ponto/motor_calculo_v2.py:3096-3106` |
+| Nove testes acrescentados. | `app/ponto/tests/test_intervalo_he_parcela_f13.py:79-211` |
+
+A decisão de implementação para múltiplas parcelas pagas foi aplicar o déficit creditado à primeira parcela, em ordem cronológica, com HE a pagar cujo limite aumenta. O déficit próprio continua atribuído à sua parcela. `app/ponto/motor_calculo_v2.py:2183-2199`.
+
+### 2. Contas dos testes [nao verificado]
+
+Todos os valores abaixo estão em minutos.
+
+| Caso | Conta pela regra | Teste em f13 | [nao verificado]
+|---|---|---|
+| **a — Dia comum** | Déficit `60 − 15 = 45`. Limite `480 + 45 = 525`. HE50 paga `540 − 525 = 15`. Excedente máximo diário `550 − 525 = 25`. | Linha 79 |
+| **b — Feriado** | `550 − 45 = 505`. Retiram-se 10 do crédito e 35 do pago. HE100 paga = 505. | Linha 87 |
+| **c — Déficit próprio** | Base `615 − 15 = 600`. HE50 `600 − 525 = 75`. Na dobra, `600 − 45 = 555`. | Linha 94 |
+| **d — Pausa integral** | Déficit zero. HE50 `600 − 480 = 120`. Na dobra, parcela paga = 600. Crédito de 10 permanece fora da HE do portador. | Linha 108 |
+| **e — Previsto zero** | `360 − 60 = 300` trabalhados, HE zero e `_dias_sem_previsto = 1`. | Linha 122 |
+| **f — Juiz sem resposta** | `600 − 60 − 480 = 60` HE50. `_dias_sem_juiz = 1`, correspondente à primeira valoração. | Linha 134 |
+| **g — Ordem invertida** | Repetição de a e b com as parcelas da decisão invertidas. HE50 = 15 e HE100 = 505. | Linha 147 |
+| **h — Plantão 24h** | `1.440 − 480 = 960` excedentes, sendo 120 HE50 e 840 HE100. | Linha 167 |
+
+**Duas pagas e uma creditada.** Testemunha financeira adicional com bases 540, 540 e 10, dois vãos de 15 e déficit de 30 atribuído ao crédito.
+
+- Dia comum: primeira HE50 `540 − (480 + 30) = 30`, segunda `540 − 480 = 60`. Total de 90.
+- Dobra: `1.090 − 30 = 1.060`. Crédito absorve 10, primeira paga absorve 20 e recebe 520, segunda recebe 540.
+
+`app/ponto/tests/test_intervalo_he_parcela_f13.py:176`.
+
+Esse teste exercita a fronteira financeira com parcelas já julgadas. A borda posicional exige um único turno fechado. `app/ponto/turnos.py:621-658`.
+
+### 3. Verificação realizada
+
+Sondagem isolada das funções financeiras extraídas do código, sem Django:
+
+| Predicado | F12 | Entrega |
+|---|---:|---:|
+| HE50 de a | 60 | 15 |
+| HE100 de b | 540 | 505 |
+| HE50 com déficit próprio | 75 | 75 |
+| Contador de previsto zero | 2 | 1 |
+| Contador de juiz sem resposta | 2 | 1 |
+| HE50 total das duas pagas | 120 | 90 |
+| Dobra total das duas pagas | 1.080 | 1.060 |
+
+Referências das funções sondadas: `app/ponto/motor_calculo_v2.py:781-818,1454-1469,2031-2199`.
+
+A sondagem da borda posicional confirmou os 15 minutos de pausa e os 10 de crédito das quatro batidas originais. `app/ponto/turnos.py:658-686`. A chegada à composição aberta pela execução mensal completa dos testes a e b está **[nao verificado]**.
+
+Sintaxe Python conferida nos dois arquivos e `git diff --check` sem apontamentos. Suíte Django, RED-CERTO integral, execução dos mutantes, incidência em produção e certificação pelo Code e opus **[nao verificado]**. [nao verificado]
+
+### 4. Censo de consumidores
+
+| Consumidor | Efeito |
+|---|---|
+| Alimentação | Continua lendo os cinco campos de HE da composição. `app/ponto/calculador/alimentacao.py:728-741` |
+| DiaPago | Continua lavrando os valores dos períodos. `app/ponto/services/dia_pago.py:202-211` |
+| 12x36 | Primeira valoração pelo escritor existente. `app/ponto/motor_calculo_v2.py:3343` |
+| Plantão | Reutiliza o cálculo por par. `app/ponto/motor_calculo_v2.py:3974-3977` |
+| Partido | Conserva o limite por dia. `app/ponto/motor_calculo_v2.py:3605` |
+| Comercial | Conserva a apuração por par e por dia. `app/ponto/motor_calculo_v2.py:3721,3844` |
+| Juiz do intervalo | Conserva a atribuição do déficit ao destinatário. `app/ponto/juiz_batida.py:1061-1085` |
+
+A tolerância, os splits e a separação HE50/HE100 continuam no escritor único. `app/ponto/motor_calculo_v2.py:2165-2179`.
+
+### 5. Mutantes para RED-CERTO
+
+Os diffs abaixo aplicam-se individualmente sobre a entrega. Sintaxe dos mutantes conferida. Morte dos selos na execução Django **[nao verificado]**.
+
+**M1 — Ignorar o déficit creditado no limite.** O teste a (linha 79) deve morrer com HE50 de 60 em vez de 15. [nao verificado]
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2160,5 +2160,5 @@
+             limite = self._limite_com_suprimido(_prev_dia, [periodo], e) if _prev_dia else duracao
+             if creditos and duracao - limite > (TOLERANCIA_HE_MIN_DIA if isinstance(self, Motor12x36) else 0):
+-                limite_com_creditos = self._limite_com_suprimido(_prev_dia, [periodo, *creditos], e)
++                limite_com_creditos = self._limite_com_suprimido(_prev_dia, [periodo], e)
+                 credito_aplicado = limite_com_creditos > limite
+                 limite = limite_com_creditos
+```
+
+**M2 — Ignorar o déficit creditado na dobra.** O teste b (linha 87) deve morrer com HE100 de 540 em vez de 505. [nao verificado]
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2188,5 +2188,5 @@
+         dobra = self._feriado_dobra_no_dia(dia)
+         if dobra:
+-            partes = sorted(pagos + creditos, key=lambda p: p.entrada)
++            partes = pagos
+             self._escrever_dobra_do_dia(partes, reapuracao=True)
+         # Na régua por par, o déficit creditado entra uma vez, no primeiro par
+```
+
+**M3 — Contar novamente na segunda valoração.** Os testes e e f (linhas 122 e 134) devem morrer com contador 2 em vez de 1. [nao verificado]
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2151,8 +2151,7 @@
+             # (limite 0) transformaria o dia inteiro em HE por falta de cadastro, que e o erro mais
+             # caro possivel para quem recebe.
+-            if not reapuracao:
+-                periodo._previsto_he = self._jornada_do_dia(e)
+-                if not periodo._previsto_he:
+-                    self._dias_sem_previsto += 1
++            periodo._previsto_he = self._jornada_do_dia(e)
++            if not periodo._previsto_he:
++                self._dias_sem_previsto += 1
+             _prev_dia = periodo._previsto_he
+             # BUG-HE-INTRA-DOBRADA: o previsto do juiz e LIQUIDO; o suprimido indenizado entra no
+```
+
+**M4a — Descontar o déficit creditado em duas parcelas pagas.** O teste da linha 176 deve morrer com 30 + 30 = 60 HE50, em vez de 90. [nao verificado]
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2197,5 +2197,5 @@
+             if self._escrever_he_por_par(p, base, p.efetivo_entrada, dia, reapuracao=True,
+                                         creditos=creditos_limite, dobra_reapurada=dobra and base > 0):
+-                creditos_limite = ()
++                pass
+ 
+     def _intra_minima(self, quando, bruto_min=None):
+```
+
+**M4b — Descontar duas vezes o déficit próprio.** O teste c (linha 94) deve morrer com HE50 de 60, pois o limite incorporaria 60 de suprimido em vez de 45. [nao verificado]
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2158,5 +2158,5 @@
+             # BUG-HE-INTRA-DOBRADA: o previsto do juiz e LIQUIDO; o suprimido indenizado entra no
+             # limite, senao a mesma hora sai como HE e como intra.
+-            limite = self._limite_com_suprimido(_prev_dia, [periodo], e) if _prev_dia else duracao
++            limite = self._limite_com_suprimido(_prev_dia, [periodo, periodo] if reapuracao else [periodo], e) if _prev_dia else duracao
+             if creditos and duracao - limite > (TOLERANCIA_HE_MIN_DIA if isinstance(self, Motor12x36) else 0):
+                 limite_com_creditos = self._limite_com_suprimido(_prev_dia, [periodo, *creditos], e)
+```
+
+**LEI-AKITA:** origem=app/ponto/motor_calculo_v2.py::_escrever_he_por_par, testemunha=decisão do intervalo do dia, RED=app/ponto/tests/test_intervalo_he_parcela_f13.py:79,87,122, quem-mais-le=alimentacao e dia_pago, juizes novos=0, padrao=escritor unico.
 
 ## 19/12 06:55 · sessao 10b9a859a42d · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -2139,31 +2296,4 @@ A cura proposta preserva o julgamento anterior à tentativa, inclusive `None`, e
 
 Execução dos REDs propostos, incidência em produção e conta efetiva de consultas [nao verificado].
 
-## 19/12 06:32 · sessao 7aa7a8f8f693 · - · - · origem=Ronald (tmux)
-
-**Q3 — Prevalece o julgamento válido da lavra atual.**
-
-- L-061 manda o consumidor ler a lâmpada. L-099 exige coerência entre os consumidores do mesmo dado. `app/docs/LEIS.md:97,124`.
-- O comentário de 23/10 estabelece que o C2 só cobra o que a emissão cobra, exigindo protesto cobrável. `app/chamados/reconciliador.py:1068-1082`.
-- O corte de 31/10 expressamente manda consultar a ata deste julgamento. A exposição da ata e do veredito em curso foi criada precisamente porque consultar o julgamento anterior gerava decisões erradas. `app/docs/CORTES.md:547`, `app/ponto/services/cartorio.py:69-87`.
-- O comentário de falha na nomeação do marco protege a cobrança quando a tentativa falha. A sonda demonstrou julgamento novo que concluiu `nunca_bateu`, hipótese distinta. `app/chamados/reconciliador.py:892-907`, anexo x_11.
-
-**Q4 — Existe uma regressão temporal potencial na parcial.**
-
-A lei JUIZ-PERIODO-DA-PARCIAL determina que ausência parcial declarada com fato novo emite. Sem fato novo, vai à lista. Ausência parcial sem período permanece na lista. `app/docs/CORTES.md:506,510`, `app/ponto/services/cartorio.py:424-455`.
-
-A cadeia causal é demonstrável:
-
-1. `julgar_colab` captura o julgamento anterior e o relógio antes do corpo. `app/ponto/services/cartorio.py:1105-1113`.
-2. A emissão interna consulta essa referência temporal. `app/ponto/services/cartorio.py:2076-2077,2093-2112,2147-2156`.
-3. O escritor grava a ata atual e `julgada_em=agora`. `app/ponto/services/cartorio.py:2183-2215`, `app/ponto/portas/celula.py:1817-1838`.
-4. Ao retornar, o cartório restaura o contexto anterior. Fora de julgamento, os leitores devolvem o carimbo persistido e `agora=None`. `app/ponto/services/cartorio.py:90-108,1263-1266,2481-2485`.
-5. O C2 pergunta novamente pela parcial, usando esse carimbo recém-gravado como limite inferior estrito da busca de fatos novos. `app/chamados/reconciliador.py:1093-1101,1184-1198`, `app/ponto/services/cartorio.py:383-421,450-455`.
-
-Logo, a releitura pode produzir `PARCIAL_SO_LISTA` após a própria lavra mesmo quando existia fato novo no início dela. Se a lavra já tornou B vivo, a costura dispensa esse veto. A incidência efetiva de cobrança devida perdida quando B permanece encerrado está [nao verificado]. `app/chamados/reconciliador.py:1192-1198`.
-
-O selo COBPARC v7 atual monta a ata pronta e o contexto temporal manualmente. Ele assegura o instante anterior dentro do ato, mas a chamada que relavra e retorna ao C2 precisa de RED próprio. `app/ponto/tests/test_cobparc7_instante_do_ato.py:62-92`.
-
-**Decisão C.** Preservar a revalidação da fotografia atual, corrigir a fixture incoerente e fazer a parcial pós-lavra receber a ata atual com os instantes próprios daquela lavra, conservando `parcial_so_lista` como predicado único. RED com parcial declarada e fato novo ou primeiro julgamento, sem cobrança viva após a lavra, exigindo emissão e destino. Controles sem fato novo e sem período exigem recusa. Mutante restaura a leitura do carimbo recém-gravado como julgamento anterior. Execução e custo [nao verificado]. `app/chamados/reconciliador.py:884-900,1083-1101,1184-1198`, `app/ponto/services/cartorio.py:424-455,1105-1113`.
-
-_4858 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4859 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

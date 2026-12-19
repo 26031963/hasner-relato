@@ -1264,6 +1264,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 06:50 DECISAO TECNICA (PARADA 5) ABONO-LE-O-CATALOGO: a distincao vai na causa ja gravada (`causa_espelho`, escritor unico fechamento.py:1353), sem coluna; retrato_folha.py ganha uma linha e a BO-ROTULO, parada no Ronald, resolve na juncao que ja deve. DESPACHO ABONO-LE-O-CATALOGO: a2 -> Codex
 - 06:50 superado INTERVALO-PRE-ASSINALADO-CONTRATO inteira_f12/r.rc (06:47 rc=71): job cancelado, a f12 foi reprovada e a f13 a substitui.
 - 06:50 colhido DIA-DA-BATIDA-JUIZ-UNICO censo_16/r.rc (06:50 rc=0): 16 sitios em 10 fatias, 0 perguntas de lei, nenhuma so de registro; todas mexem em dois selos em voo na MOTOR e na INTERVALO. 1a da fila: PROPOSITOR.
+- 06:55 colhido MOTOR-LE-O-TURNO laco_n1r/r.rc (06:55 rc=0): reduzir; 2 bloqueios reais so na virada de vinculo, 0 perguntas de lei. DESPACHO MOTOR-LE-O-TURNO: sonda de incidencia -> sombra (sonda_virada_n1r), antes do construtor (LACO-MEDE-IMPACTO-1712-1530).
+- 06:56 colhido APP-MENSAGENS-MSG-0 recorte_c12/r.rc (06:55 rc=0): controle 74 verde, RED da c11 (8 falhas) e da c10 (11), 6 mutantes mortos (M1-M4, N1, N3).
+- 06:59 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f13/r.rc (06:59 rc=0): os dois erros do verif_f12 curados no motor, 9 testes; ruff acusa B023 no teste novo (linha 190), volta ao construtor junto com o que o recorte achar.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
