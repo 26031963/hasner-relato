@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | RESPONDIDA por MSG0-CASO-DE-ORIGEM-1912-0945 (o aval manda seguir a fila) -- (19/12 09:41) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: APP construtor_c18, INTERVALO contrato_f15, ABONO a5, MOTOR n1y, REGISTRO g1b, SELOS-LENTOS c1b, ESMERIL a10 e PISTA-PESO c8
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (09:37) -- (19/12 09:36) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: MOTOR n1y, ABONO a5, APP c17, REGISTRO g1b, SELOS-LENTOS c1b
 DESENHO BO-ROTULO-TERCEIRO-VOCABULARIO: lei=juiz unico pergunta=o dono do dia e o que o C19 responde, e resumo, gaveta, lista e aviso datado leem essa mesma resposta? sim app/core/juizes.py:313 -- aval TRES-PARADAS-1912-0850
 AVISO: CLEAR devido desde 08:25
@@ -1415,6 +1416,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:36 colhido INTERVALO-PRE-ASSINALADO-CONTRATO alcance_f14/r.rc (09:34 rc=0): B1 e B2 zero nas comps 10, 11 e 12; B3 zero na 10, 7 colabs e 15,3 min na 11, 1 colab e 0,1 min na 12; nada em competencia entregue. Abaixo de 10 colabs: vale a LACO-MEDE-IMPACTO, contrato reduzido.
 - 09:38 colhido APP-MENSAGENS-MSG-0 recorte_c17/r.rc (09:37 rc=0): controle verde com 31 testes, RED vermelho e M1 a M5 mortos. Falta a volta_c17, na pista.
 - 09:38 colhido ABONO-LE-O-CATALOGO recorte_a5/r.rc (09:37 rc=0): controle verde com 30 testes, RED vermelho e M1 a M11 mortos. Falta a volta_a5, na pista.
+- 09:38 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: contrato_f15 (contrato reduzido pela medida, mais F7c e a pergunta da pausa por duracao) -> Codex leitura.
+- 09:40 colhido APP-MENSAGENS-MSG-0 volta_c17/r.rc (09:38 rc=1): 20905 testes, 1 falha. Um teste da main (test_justificativa_sem_pk_c15.py:109) ainda exige recusar a resposta com a cobranca de origem fechada, e a c15 decidiu aceitar (192 das 474 pendentes de producao). O recorte nao listava esse arquivo.
+- 09:40 colhido APP-MENSAGENS-MSG-0 verif_c17/r.rc (09:38 rc=3): nao aberto, volta vermelha.
+- 09:40 colhido APP-MENSAGENS-MSG-0 inteira_c17/r.rc (09:38 rc=3): nao aberta, volta vermelha.
+- 09:40 DESPACHO APP-MENSAGENS-MSG-0: construtor_c18 (inverter so esse subcaso, sobre a c17 recomposta na main 5140f952b) -> Codex construtor | diff e commit -> sessao | recorte com o arquivo que faltava, volta, verificador e inteira -> pista e Codex.
+- 09:41 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8: o passo de recomposicao quebraria (o repositorio recusa merge --squash com merge.ff=false); trocado por aplicar o diff em 3 vias e relancados, sem nada perdido. As duas juntam com a main sem conflito; o apply so roda na largada. Seguem esperando o pouso da B3-SOLTA-INSTAVEL.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -14344,6 +14351,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 09:41:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:bb2b754579 (2043 car., na trilha privada)
+
+**19/12 09:40:13 disjuntor (NEGOU B3-MERGE)** -- agente principal -- Bash -- alvo sha1:6a76c9116f (6788 car., na trilha privada)
 
 **19/12 09:34:34 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:86826ab56a (641 car., na trilha privada)
 
