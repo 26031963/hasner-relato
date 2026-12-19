@@ -1,7 +1,221 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:06** · publicado em **19/12/2026 11:06** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:10** · publicado em **19/12/2026 11:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:10 · sessao eda405528e6f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: casar previsto e trabalhado na origem e corrigir a retencao L-033 | onde: app/ponto/juiz_batida.py:298
+
+## 1. Classificação dos 56 vermelhos
+
+| Grupo | Causa | Classe | Testes | [nao verificado]
+|---|---|---|---:|
+| F1 | Motor e oráculo alimentados incompletamente | F | 8 |
+| F2 | Destino da migração deixou de ser um dia sem furo | F | 26 |
+| F3 | Fixture do declarado zero montada depois da asserção | F | 1 |
+| G1 | Cartório agora reconhece a falta da pausa por duração | G | 9 |
+| G2 | Previsto cadastral anteriormente bruto | G | 7 |
+| G3 | Publicação da HE de crédito em feriado | G | 1 |
+| R1 | Previsto líquido combinado com valoração financeira conservada | R | 1 |
+| C1 | Composição estática do juiz | C | 1 |
+| C2 | Censo da geradora captura alimentação legítima | C | 1 |
+| C3 | Contrato do teto temporal | C | 1 |
+| **Total** | | | **56** |
+
+A classificação individual está ao final, com os respectivos arquivos e linhas. Além da R1, encontrei a **R2, retenção indevida pela folha**, exposta pelos testes do cartório. Os dois defeitos de produção bloqueiam o pouso pelo PRINCIPIO de `CLAUDE.md:158-168`. [nao verificado]
+
+Os nove vermelhos da L-086 ficam fora desta contagem, conforme o recorte fornecido. A cura em curso e a execução da f14 foram informadas pelo solicitante. Sua reprodução independente permanece [nao verificado].
+
+## 2. Atraso que some
+
+### F1 — O caso imediato nos oito testes [nao verificado]
+
+**A regra manda descontar a pausa por duração também do trabalhado**, quando a jornada efetiva supera quatro horas e cabe nela a pausa cadastrada. Até quatro horas, sem pausa batida, conserva-se a presença integral. A indenização da duração sem batida fica zerada no recorte contratado. `app/docs/LEIS.md:82`, `app/docs/CORTES.md:719`, `app/docs/PROMPTS.md:2901`, `app/ponto/juiz_batida.py:310-324`.
+
+O I26-A1 apresenta dois insumos em bases diferentes:
+
+- O previsto é produzido líquido por `app/escala/utils.py:2490-2493`.
+- O teste chama o motor sem carregar `celulas_alimentadas`. O juiz financeiro responde `CELULAS_SEM_ALIMENTACAO` e conserva a valoração histórica, cujo desconto depende de segmentos de pausa. Sem segmentos, conserva o trabalhado bruto. `app/ponto/tests/test_o280_bateria_da_lei.py:129-160`, `app/ponto/juiz_batida.py:833-849,951-960`.
+- A L-093 aplica corretamente sua fórmula aos insumos recebidos. O teto torna-se `max(0,660−680)=0`. `app/docs/LEIS.md:113`, `app/ponto/motor_calculo_v2.py:1338-1363`.
+
+As contas devidas nos casos determinados, em minutos, são:
+
+| Caso | Cadastro e batidas | P | T líquido | Atraso | Antecipada |
+|---|---|---:|---:|---:|---:|
+| I26-A1 | 07–19, E07:40/S19 | 660 | 680−60=620 | 40 | 0 |
+| I26-A4 | 07–19, E07/S17 | 660 | 600−60=540 | 0 | 120 |
+| I26-F1 | 19–07, E19:15/S07 | 660 | 705−60=645 | 15 | 0 |
+| I26-F2 | 19–07, E19/S06:30 | 660 | 690−60=630 | 0 | 30 |
+| I26-F3 | 19–07, E19:12/S06:48 | 660 | 696−60=636 | 12 | 12 |
+| DNA congelado | 07–19, E09/S19 | 660 | 600−60=540 | 120 | 0 |
+| O73 | 16–00, E16:30/S23:55 | 420 | 445−60=385 | 30 | 0 |
+| Lote | 08–17, E09/S17 | 480 | 480−60=420 | 60 | 0 |
+
+Fontes dos casos: `app/ponto/tests/test_o280_bateria_da_lei.py:5684-5685,5720-5721,5913-5932`, `app/ponto/tests/test_motor_dna.py:41-53`, `app/ponto/tests/test_o73_volta_do_intervalo.py:67-69,104`, `app/ponto/tests/test_lote_de_celulas_nao_troca_de_colaborador.py:109-120`. Régua: `app/docs/LEIS.md:82,113`.
+
+O DNA congelado continua exigindo 120 minutos de atraso. O resultado de 60 decorre do teto aplicado ao trabalhado bruto de 600 contra previsto660. `app/ponto/tests/test_motor_dna.py:41-54`, `app/ponto/motor_calculo_v2.py:1355-1363`.
+
+A fixture do lote fabrica `_PerFalso` com trabalhado bruto, zero intervalo descontado e nenhuma `decisao_intervalo`. Deve consumir um período efetivamente calculado ou representar a decisão determinada completa. O atraso precisa ser 1h tanto isoladamente quanto no lote. `app/ponto/tests/test_lote_de_celulas_nao_troca_de_colaborador.py:35-49,109-120,149-159`.
+
+**Cura dos testes F1:** alimentar os mapas de células e vínculos como fazem as portas de produção, mantendo a geometria e as assertivas de pontualidade. `app/ponto/services/fechamento.py:400-418,987`, `app/ponto/services/espelho.py:1191,1214-1219`.
+
+### R1 — A incompatibilidade também existe em produção
+
+A classificação F dos oito testes resolve sua causa imediata. Há uma regressão financeira mais abrangente. [nao verificado]
+
+O produtor da duração descontada limita apenas intermitentes, modo do intervalo, nominal e duração. O juiz financeiro tem outras condições de conservação. `app/ponto/juiz_batida.py:298-307,947-975`.
+
+| Caminho | Por que P e T podem ficar descasados |
+|---|---|
+| Plantão | Desconta no previsto, embora a família financeira fique fora do recorte. `app/ponto/juiz_batida.py:298-307,949-950`, `app/ponto/motor_calculo_v2.py:2242-2246,3961-3989` |
+| Múltiplos pares fechados | O contexto informa ausência de destinatário único e o juiz conserva a valoração histórica. `app/ponto/motor_calculo_v2.py:2953-2955`, `app/ponto/juiz_batida.py:974-975` |
+| Ata recusada ou evidência incompleta | A decisão financeira é conservada, enquanto a fonte do previsto pode descontar a duração. `app/ponto/juiz_batida.py:879-892,970-972,1005-1007` |
+| L-084 | Conserva expressamente o resultado histórico. O novo previsto pode alterar o limite da HE. `app/docs/PROMPTS.md:3996`, `app/ponto/juiz_batida.py:972-990` |
+| F7c reservada | O gozo comprovado em presença de até 360 minutos permanece sem desconto na valoração histórica do 12x36. `app/ponto/juiz_batida.py:355,833-849` |
+| Perfil divergente | O juiz conserva a valoração. A incidência em produção está [nao verificado]. `app/ponto/juiz_batida.py:876-877`, `app/core/configuracao_efeito.py:57` |
+
+Existe inclusive um leitor de produção que carrega as células e chama o motor sem alimentá-las, o esmeril do espelho. A omissão afeta seus indicadores de pontualidade e HE. `app/ponto/services/esmeril_espelho.py:122-134,193-226`.
+
+**O contraexemplo B-I27f independe da fixture incompleta.** Plantão 07–07, E07:30/S07 do dia seguinte. O previsto passa a 1.380, o trabalhado permanece 1.410 e desaparece o atraso30. A exclusão da família financeira permanece mesmo com alimentação completa. `app/ponto/tests/test_o280_bateria_da_lei.py:1195-1197,1315`, `app/ponto/motor_calculo_v2.py:2242-2246,3961-3989`.
+
+Pela conservação exigida no contrato para famílias fora da fatia, o controle deve manter P1440/T1410/A30. A ampliação dessa família exigiria casar também a valoração do trabalhado. `x_2_contrato.md`, §4, item 2, `app/ponto/juiz_batida.py:949-950`.
+
+**Quem perde dinheiro:** a redução indevida de atraso ou antecipada diminui o desconto. A redução do limite de HE, combinada com trabalho bruto, também pode aumentar a HE a pagar. O efeito depende do suprimido que retorna ao limite. `app/ponto/motor_calculo_v2.py:1355-1363,2093,2160-2178,3851-3867`.
+
+Na L-084, a ausência de cobrança de pontualidade é legítima. O risco dessa classe está na mudança do resultado financeiro conservado, especialmente a HE. `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:3996`.
+
+**Cura na origem:** `app/ponto/juiz_batida.py:298-324,947-975` e seus consumidores `app/escala/utils.py:2393,2493`, `app/ponto/motor_calculo_v2.py:2229-2273`. A decisão única deve fornecer bases financeiras compatíveis, inclusive nas classes conservadas. O previsto cadastral continua independente das batidas, conforme L-110, `app/docs/LEIS.md:138`.
+
+**REDs necessários:**
+
+- I26-A1 pela porta de produção, com célula, vínculo e batidas reais, exigindo P660/T620/A40/HE0. `app/ponto/tests/test_o280_bateria_da_lei.py:5684-5685`.
+- Plantão 24h, com alimentação completa, exigindo a conservação P1440/T1410/A30. `app/ponto/tests/test_o280_bateria_da_lei.py:1315`.
+- B6 21–03, E21/S22/E23/S03, gozo60. A regra dá P300/T300/I0/HE0. A classe reservada pode conservar T360 e criar HE60 pela redução do previsto. Caso proposto para certificação, execução [nao verificado]. `app/ponto/juiz_batida.py:355,833-849`, `app/ponto/motor_calculo_v2.py:2163-2178`.
+
+**Grava dinheiro errado?** Sim, o descasamento alcança rubricas graváveis de atraso, antecipada e HE no fechamento e DiaPago. Incidência efetiva e valores exportados [nao verificado]. `app/ponto/services/fechamento.py:1217-1218,1268-1269,1422-1429`, `app/ponto/services/dia_pago.py:204-209,296`.
+
+**Já existia na f14?** O trabalhado histórico da classe F7c é herança, registrada no contrato x2. O descasamento específico causado pela redução do previsto nasce na f15, conforme o diff fornecido de `app/escala/utils.py:2493`. Comparação executável com a f14 [nao verificado].
+
+## 3. Migração que não aplica — F2
+
+Os 26 vermelhos compartilham a fixture `_Cenario`, diretamente ou por herança. O colaborador da pergunta materializada tem cadastro 19–07, duração padrão60, entrada plantada às 19h e saída às 07h do dia seguinte. Faltam as duas batidas da pausa. `app/chamados/tests/test_plantio_noturno_mais1.py:48-56`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:53-84`, `app/escala/models.py:107-109,928-930`.
+
+A cadeia causal dedutível é:
+
+1. A f15 reconhece a falta dos dois marcos da duração e lavra um furo no dia de destino. `app/ponto/services/cartorio.py:1690-1713`.
+2. A migração vincula a pergunta materializada ao dia correto. `app/chamados/services/fio.py:1369-1378`.
+3. A pergunta encontra um dia acusador. A concordância da resposta com a luz exige também veredito coerente. `app/chamados/juizes.py:1572,1622-1634`.
+4. `_descarimbados` consulta `pergunta_viva` nos dias velho e novo. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:477-500`.
+5. O comando veta a aplicação quando `desc`, `delta` ou `erros` são positivos, faz rollback e deixa de criar o JSON. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:250-283`.
+
+O DRY é especialmente esclarecedor. Passou pelas afirmações de três candidatas e três migrações tentadas. Falhou em `descarimbaria=0`. `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:136-144`.
+
+O veto compatível com essa cadeia é `descarimbaria >= 1`. O texto integral do veto, o valor exato, o delta e eventual exceção adicional estão [nao verificado]. Os três `ValueError` do anexo acontecem posteriormente, ao tentar encontrar o JSON de reversão inexistente. `app/chamados/tests/test_e1_v15f.py:222,250,263`.
+
+### O veto deve permanecer
+
+O aval PERGUNTA-RESPONDIDA-E-MARCO-ACESO exige explicitamente veredito que não acusa para a morte pela resposta concordante. Há selos que cobram essa condição. `app/docs/PROMPTS.md:1442,1445`, `app/chamados/tests/test_bug117_marco_no_espelho.py:145-153`, `app/chamados/tests/test_pergunta_respondida_e_marco_aceso.py:62-63`.
+
+**Cura F2:** montar no `c_mat` a pausa efetivamente batida, por exemplo S00:00/E01:00, além das duas pontas já existentes. Assim a fixture volta a testar uma migração para destino limpo. `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:53-84`.
+
+O controle complementar deve conservar o caso com duas batidas e exigir o veto, e usar quatro batidas para exigir `descarimbaria=0`, `modo=APLICADO` e arquivo de reversão. A proteção é a mesma para produção. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:263-283`.
+
+Ocorrências reais da migração com esse veto [nao verificado].
+
+## 4. Cartório, protestos e O222 — G1
+
+Os nove testes utilizam um produtor real de cadastro e DNA. A escala é 5x2, 08–17, sem janela de intervalo, com nominal persistido de 60 e flag falsa. O `save` deriva o modo duração. `app/ponto/tests/test_bateria_lavratura.py:448-465`, `app/escala/models.py:107-109,928-930`, `app/ponto/management/commands/gerar_celulas.py:95-112`.
+
+O dia de controle E08/S17 tem previsto `540−60=480`, presença factual540 e duas batidas internas faltantes. A L-031 manda perguntar pela pausa pré-assinalada e o contrato da f15 estende o caso à marca verdadeira. `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:719`, `x_2_contrato.md`, §4, item 9.
+
+Portanto, **a pergunta nova é legítima nesses dias**. O cartório injeta os dois marcos faltantes na classificação, preservando as lâmpadas externas efetivamente acesas. Surge `FURO_PARCIAL` e veredito `furo`. `app/ponto/juiz_batida.py:784-799`, `app/ponto/services/cartorio.py:1690-1713`, `app/ponto/supra_juiz.py:468-478`, `app/escala/models.py:1769-1770`.
+
+As contas dos contadores são:
+
+- O222, quatro releituras, sendo uma do dia 23 originalmente sem batida e três dos dias 21, 22 e 24 com pausa faltante. `app/ponto/tests/test_bateria_lavratura.py:1169-1174,1214`.
+- K2, dois protestos dos dias 21 e 24. O admin do dia 22 mantém a coluna vazia. `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:83-89`.
+- K3, três protestos, sendo dois novos e um congelado pelo admin. `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:91-95`.
+- DRY K3, classificação `FURO_PARCIAL` e contador1 pela coluna vigente do admin. `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:194-215`, `app/ponto/services/cartorio.py:1216-1224`.
+
+As releituras adicionais decorrem de dias adicionais alcançados pela emissão. O contador da falta escalar tem deduplicação por dia e ato. `app/ponto/services/cartorio.py:1204-1207,2177-2179,2279-2285`.
+
+Para conservar a finalidade original dos nove REDs, a melhor atualização da fixture é declarar janela12–13 e bater S12/E13 nos dias que devem representar jornadas completas. A conta desses dias passa a ser P=T=`240+240=480`. Os dias propositalmente incompletos continuam discriminando O222, a precedência administrativa e o contador. `app/ponto/tests/test_bateria_lavratura.py:448-465,1169-1174`, `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:69-107`, `app/ponto/portas/celula.py:1693-1703`.
+
+### R2 — A pergunta legítima pode indevidamente segurar a folha
+
+A L-033 determina que um dia com entrada e saída batidas, cujo único furo seja a pausa, é pagável. A pergunta ao colaborador continua aberta. `app/docs/LEIS.md:83`.
+
+O leitor `_furo_so_da_pausa` exige pelo menos uma lâmpada posicional apagada. Na nova classe escalar, as duas lâmpadas externas estão acesas e as faltas estão em `marcos_intervalo_faltantes`. Consequentemente, `apagadas=[]` e a isenção retorna falso. `app/folha/export.py:1327-1335`, `app/ponto/services/cartorio.py:1710-1713`.
+
+O veredito acusador segue então para a retenção por `espelho_furo`. `app/folha/export.py:1353,1424-1429,1482-1486`.
+
+**Cura na origem:** fazer o juiz da pausa entregar, na leitura da ata lavrada, a identidade das faltas escalares. `_furo_so_da_pausa` deve consumir essa resposta, preservando as recusas de ponta externa aberta, dúvida e desalinhamento. `app/ponto/juiz_batida.py:576-582`, `app/folha/export.py:1327-1335`.
+
+**RED:** cadastro07–16, duração60, ambas as flags, E07/S16. P480/T480/I0, duas perguntas legitimamente abertas, `FURO_PARCIAL` somente da pausa e export pagável. Controle com ponta externa faltante continua retido. `app/docs/LEIS.md:82-83`, `app/folha/tests/test_furo_so_intervalo_nao_retem.py`.
+
+**Grava dinheiro errado?** A falha comprovada pelo caminho de código é retenção indevida de pagamento, inclusive a exclusão pelo classificador do export. Dinheiro efetivamente gravado ou exportado errado [nao verificado]. `app/folha/export.py:1096-1102,1427-1429,1482-1486`.
+
+**Já existia na f14?** A falta escalar lavrada é criação da f15. O leitor antigo da L-033 permaneceu restrito às lâmpadas posicionais. `x_4_diff_producao.patch`, alteração de `app/ponto/services/cartorio.py:1690-1713`, `app/folha/export.py:1327-1335`. Reprodução comparativa da f14 [nao verificado].
+
+**Punição:** há alteração de veredito, protesto, chamado, push e retenção. Plantio de batida depende de resposta e anuência. Advertência disciplinar ou falta aprovada decorrente dessas perguntas na produção [nao verificado]. `app/ponto/management/commands/detectar_ausencias.py:786-807`, `app/chamados/services/materializacao.py:1546-1557`.
+
+## 5. Teto temporal — C3
+
+A emissão da pausa por duração tem teto de produção.
+
+O único chamador de produção que fornece `batidas_para_perguntas` está no cartório. Ele exige `_turno_encerrado(data)` antes de consultar o juiz. `app/ponto/services/cartorio.py:1690-1701`.
+
+Esse predicado utiliza `dias_encerrados`, que verifica turno vivo e instante de fim previsto, inclusive na virada da meia-noite. `app/ponto/services/cartorio.py:1336-1342`, `app/ponto/turnos.py:2074-2092,2127-2140`.
+
+Ainda exige duas pontas com testemunha unívoca, ausência de órfãs, dispensas e pendências. `app/ponto/juiz_batida.py:276-295,784-799`.
+
+O acusador estático encontrou a consulta de `PerguntaDisputa` e os campos de marcos faltantes dentro do juiz. A consulta trata validação existente. A emissão passa pela lavra do cartório. `app/ponto/juiz_batida.py:540-548`, `app/ponto/tests/test_contract_teto_temporal.py:19-25`.
+
+Registrar em `app/ponto/tests/test_contract_teto_temporal.py:27`, dentro de `EXEMPT`:
+
+```python
+# Consulta de validacao existente. A declaracao escalar emitivel exige
+# par fechado e _turno_encerrado no cartorio (teto por instante).
+"ponto/juiz_batida.py",
+```
+
+RED adicional pela porta do cartório, turno 19–07, julgamento antes e depois das 07h, com controle de turno ainda aberto. `app/ponto/services/cartorio.py:1690-1701`.
+
+Emissão efetiva antes do encerramento [nao verificado].
+
+## 6. Outros gabaritos financeiros
+
+### G2 — O previsto do PDF confirma 55h
+
+O cadastro é 07–19, 12x36, com cinco dias de trabalho e duração padrão60. O `minutos_jornada=480` é deliberadamente diferente do previsto obtido dos marcos. `app/relatorios/tests/test_pdf_previsto_pelo_juiz.py:36-58`, `app/escala/models.py:109,928-930`.
+
+Pela L-024, L-032 e pelo corte do turno curto:
+
+**5 × (720−60) / 60 = 55 horas.**
+
+O PDF deve afirmar 55h, preservar o confronto com 40h provenientes do campo `minutos_jornada` e ler o saldo pela mesma fonte. `app/docs/LEIS.md:75,82`, `app/docs/CORTES.md:719`, `app/relatorios/tests/test_pdf_previsto_pelo_juiz.py:56-60`.
+
+Os demais valores:
+
+- B6, cadastro21–03, duração60, E21/S03. P300, T300, I0, noturno300 de relógio e 342,86 legais. F2 tem HE0. F11r em dobra tem HE100300, toda noturna. `app/ponto/tests/test_o280_bateria_da_lei.py:1182-1185,1384-1390,1757-1763`, `app/docs/LEIS.md:82,85`, `app/docs/CORTES.md:719`.
+- I26, D12F e N12S passam a P660=`720−60`. COM7 conserva P525=`600−75`. `app/ponto/tests/test_o280_bateria_da_lei.py:1238-1250,5674-5676`.
+- Isento, P480=`540−60`, uma batida e realizado0. Órfãs, P480 pela mesma conta cadastral, realizado1180=`22:50−03:10` sob L-084. `app/ponto/tests/test_bateria_lavratura.py:633-645,811-819`.
+- B-I28, P660 e P0 na folga seguinte. E18:51/S07:04, E07:32/S07:43. A base do primeiro par, pela janela e duração, é `720−60=660`. A cauda de 11 minutos pertence à discussão explicitamente pinada da L-097, cujo devido de HE é zero. O restante do gabarito de trabalhado precisa respeitar a decisão sobre essa cauda e a pendência multipar de R1. `app/ponto/tests/test_o280_bateria_da_lei.py:5125-5147,5240-5274`, `app/docs/LEIS.md:117`.
+
+### F3 — Declarado zero no feriado
+
+O teste do feriado consulta o declarado antes de `_batidas` montar a célula com DNA v1 sem modo de intervalo. Até esse ponto, o cadastro07–15 possui duração padrão60, logo P420=`480−60` e declarado60. `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:231-247,323-328`.
+
+A cura que preserva a finalidade discriminante é deslocar a asserção para depois da montagem da célula histórica. Com DNA v1 sem modo, o declarado permanece zero e a valoração conserva a classe histórica. `app/ponto/juiz_batida.py:298-307,951-957`.
+
+O teste pode então continuar cobrando a retirada dos 60 minutos de suprimido da dobra integral de 540, obtendo HE100480. `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:329-333`, `app/docs/PROMPTS.md:2956`.
+
+### G3 — HE do crédito em feriado
+
+Cadastro07–16, intervalo60. Batidas E07/S17, E18/E18:10, com crédito fechado10 e gozo60 ent
+
+[truncado em 20000 de 30901 caracteres]
 
 ## 19/12 11:06 · sessao fbd84fa04cbb · - · - · origem=Ronald (tmux)
 
@@ -2376,102 +2590,4 @@ A materialização de hora já passa o dia da pergunta em `app/chamados/services
 
 **Perguntas de lei: 0.** L-085 resolve o dia da jornada, a F6 responde à permissão da escrita e o teste C4 sela a proteção simultânea das duas competências. (`app/docs/LEIS.md:119`, `app/core/juizes.py:80-82`, `app/ponto/tests/test_dia_batida_leitores_c4.py:19-39`)
 
-## 19/12 10:21 · sessao 1a87f6196e9a · CAMINHO-DO-20-1912-1020 · verificador · origem=Code
-
-RESUMO: verde | proximo: desenho dos seis sítios em leitura e comboio pela regra | onde: app/docs/CORTES.md:828-831
-
-O aval é compatível com a lei vigente, observadas as correções de contrato abaixo. Nenhuma pergunta nova de lei foi identificada. (`app/docs/PROMPTS.md:3700`; `app/docs/CORTES.md:769-775,828-831`)
-
-## 1. Catraca J — confirmado 30 = 14 + 16
-
-O registro expande cada ordinal individualmente e conta exclusivamente a classe J. (`app/ponto/tests/test_contract_no_batida_date.py:391-410`)
-
-| Nº | Função | Sítio em `app/ponto/motor_calculo_v2.py` | Registro J |
-|---:|---|---|---:|
-| 1 | `_periodos_pelo_marco` | 626 — dia da batida | 299 |
-| 2 | `_periodos_pelo_marco` | 734 — dia do período | 300 |
-| 3 | `_periodos_pelo_marco` | 735 — dia do intervalo | 301 |
-| 4 | `MotorBase._dia_do_turno_do_par` | 1054 — `_ent.date()` | 302 |
-| 5 | `MotorBase._previsto_do_dia` | 1399 — `quando.date()` | 303 |
-| 6 | `MotorBase._intervalo_descontado_no_dia` | 1485 — `quando.date()` | 304 |
-| 7 | `MotorBase._julgar_pontualidade` | 2306 — marcos | 305 |
-| 8 | `MotorBase._julgar_pontualidade` | 2346 — entrada prevista | 305 |
-| 9 | `MotorBase._julgar_pontualidade` | 2371 — volta do intervalo | 305 |
-| 10 | `MotorBase._julgar_pontualidade` | 2451 — início na véspera | 305 |
-| 11 | `MotorBase._julgar_pontualidade` | 2453 — início no dia | 305 |
-| 12 | `MotorBase._julgar_pontualidade` | 2463 — referência da saída | 306 |
-| 13 | `MotorBase.calcular_mes` | 2663 — fallback civil | 307 |
-| 14 | `MotorBase.calcular_mes` | 2691 — herança por distância | 310 |
-
-Registro dos 14 em `app/ponto/tests/test_contract_no_batida_date.py:295-310`.
-
-Os 16 restantes estão distribuídos nos dez arquivos indicados pelo censo_16. A contagem confere. (`app/ponto/tests/test_contract_no_batida_date.py:173-174,238,244,251-258,314,320,324,327,338-345`)
-
-## 2. As quatro invariantes
-
-**Confirmado.** O item 1 incorpora expressamente as mesmas quatro invariantes do aval de 10/12. (`app/docs/CORTES.md:828`; `app/docs/PROMPTS.md:3700`)
-
-| Invariante | Condição vigente |
-|---|---|
-| a | Zero juiz novo. |
-| b | Sem default fora do juiz. Ausência de dia julgado significa “não sei”. |
-| c | L-031/L-032 e CLT art. 58 §1º. Desconto pelo cadastro e indenização exclusivamente pela marca declarada com trilha. |
-| d | DIFF na sombra por competência e opus final antes do pouso. | [nao verificado]
-
-Continuam vinculantes o escritor único de C9 e a proibição de tocar a GUARDA_COMPETENCIA. (`app/docs/PROMPTS.md:3700`; `app/docs/CORTES.md:801,828`)
-
-### Divergência já respondida pela invariante (b)
-
-Há quatro sítios com fallback civil explícito.
-
-- `app/ponto/motor_calculo_v2.py:734-735` — o filtro de períodos e intervalos recorre ao calendário quando falta a chave julgada.
-- `app/ponto/motor_calculo_v2.py:1054` — devolve a data civil quando falta a resposta do juiz.
-- `app/ponto/motor_calculo_v2.py:2663` — preenche a ausência do dia julgado com a data civil da entrada.
-
-Dois testes exigem expressamente o comportamento antigo. [nao verificado]
-
-- `app/ponto/tests/test_filtro_do_marco_pelo_dia_da_jornada.py:73-74` — exige apagar a cauda pelo dia civil quando falta o mapa.
-- `app/ponto/tests/test_ramo2_heranca_vao.py:251-272` — exige `(DIA_21, None)` sem resposta geométrica.
-
-Além disso, o sítio 2691 substitui o dia do juiz pela herança por distância, comportamento protegido pelo teste das bordas legadas. (`app/ponto/motor_calculo_v2.py:2663-2691`; `app/ponto/tests/test_ramo2_heranca_vao.py:854-864`)
-
-**Lei e correção:** aplicar a L-085, a L-110 e a invariante (b). Alimentar os leitores com o julgamento existente e corrigir os testes que exigem fallback. Na ausência efetiva de resposta, propagar “não sei”. A marca sem reclamante pode receber o dia civil quando essa for a resposta do próprio juiz. (`app/docs/LEIS.md:119,138`; `app/docs/PROMPTS.md:3700`; `app/ponto/turnos.py:3027-3034`)
-
-## 3. Comboio, DINHEIRO e MOTOR-879
-
-- **RAIAS item 4.** O comboio exige uma árvore conjunta certificada, uma suite e pousos em sequência. Permanecem aplicáveis o limite de espera de 30 minutos, a separação em caso de vermelho e a exclusão por conflito de merge. A remissão expressa à regra resolve essas condições. A DIA espera ambos os pousos. (`.claude/skills/raias-e-pouso/SKILL.md:41-45`; `app/docs/CORTES.md:829-831`)
-- **DINHEIRO.** O aval mantém a exigência específica de DIFF antecipado das competências 10, 11 e 12 e a proteção das exportadas. A L-113 admite recálculo fora da guarda em outros escopos. (`app/docs/CORTES.md:773,828`; `.claude/skills/dinheiro-e-exportacao/SKILL.md:25-39`)
-- **GUARDA_COMPETENCIA.** A única entrada ativa no cadastro é 09/2026. A competência 10 foi retirada pelo aval GUARDA-10-B. (`app/ponto/services/fechamento.py:39-53`)
-- **MOTOR-879-AO-DP.** Sem conflito de escopo. A 1/N da MOTOR pousa com o motor fechado e preserva o resultado do col879. O novo `!` pertence exclusivamente aos 14 sítios da DIA, cuja construção começa depois do comboio. Os 747 minutos seguem para redecisão do admin e o caso entra na bateria v3. (`app/docs/CORTES.md:795,828-831`; `app/docs/BACKLOG.md:2552`)
-
-Prontidão simultânea para o comboio, ausência de conflito de merge e DIFF realizados [nao verificado].
-
-## 4. Os seis sítios do desenho
-
-**Conferem integralmente com x_3.**
-
-| Censo | Sítio |
-|---:|---|
-| 5 | `app/ponto/calculador/nucleo.py:141` |
-| 6 | `app/ponto/calculador/nucleo.py:241` |
-| 7 | `app/ponto/janelas.py:96` |
-| 11 | `app/ponto/services/dia_pago.py:132` |
-| 15 | `app/ponto/services/fechamento.py:1958` — aware |
-| 16 | `app/ponto/services/fechamento.py:1958` — naive |
-
-O desenho deve contemplar os contratos de entrada sem dia, os dois ramos do normalizador e a guarda das duas competências. Esta última possui teste expresso que exige consultar a competência do turno e a do instante. (`app/ponto/tests/test_e6_oraculo_julga_impar.py:186-192`; `app/ponto/tests/test_o116_lavratura_le_o_dia_do_motor.py:55-76`; `app/ponto/tests/test_dia_batida_leitores_c4.py:19-39`; `app/ponto/janelas.py:96-104`)
-
-## 5. ORDEM-VIVA-1912-1012
-
-**Sem conflito de precedência.** O marcador está atualizado, a linha RAIAS coloca a cadeia na raia INSTRUMENTO e a ordem mantém a prioridade da primeira vaga andável. (`app/docs/BACKLOG.md:8-9,2023`)
-
-- SELOS-LENTOS tem escopo declarado no `bin/tests/test_censo_antes_da_vaga.sh`. (`app/docs/CORTES.md:800`)
-- B3-SOLTA tem escopo declarado no disjuntor e no selo `bin/tests/test_b3_solta_sozinho.sh`. (`app/docs/BACKLOG.md:1196`)
-
-Os escopos registrados são de instrumento, permitindo sua precedência conforme a ordem viva. O conjunto efetivo de arquivos das candidatas em voo [nao verificado].
-
-A fila de produto permanece INTERVALO, MOTOR e DIA, com a barreira de pousos sobre `ponto/` até completar o par. (`app/docs/BACKLOG.md:9,2023`; `app/docs/CORTES.md:829-831`)
-
-**Conferência concluída por leitura estática.** HEAD, execução dos testes, DIFF e estado de produção [nao verificado]. [nao verificado]
-
-_4958 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4959 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
