@@ -1,7 +1,91 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:13** · publicado em **19/12/2026 16:14** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:16** · publicado em **19/12/2026 16:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:16 · sessao 3b8d323460ea · ENTRADA-DE-OBRA-1112-1620 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessao regravar claude_md_linhas.ref e encaminhar ao verificador | onde: CLAUDE.md:217 [nao verificado]
+
+Conferência literal concluída, com preservação integral do texto fora dos trechos autorizados.
+
+**Linhas alteradas**
+
+- CLAUDE.md:217–223 — gatilho por classe.
+- CLAUDE.md:239–244 — medição de impacto.
+- CLAUDE.md:249–254 — quarta pergunta e destino da entrada.
+- bin/tests/claude_md_regras.ref:61,115–116 — três nomes reconhecidos pelo extrator.
+
+**RED previsto**
+
+- Mutante que remove as duas inserções de `ENTRADA-E-LACO-POR-CLASSE-1912-1600`.
+- Mutante que remove o parágrafo de `LACO-MEDE-IMPACTO`.
+
+Ambos devem falhar pela ausência dos nomes exigidos pelo selo (bin/tests/test_claude_md_regras_preservadas.sh:54–73). Suíte e mutantes [nao verificado].
+
+**Diff**
+
+```diff
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -215,5 +215,11 @@
+      mesmo rito para decidir pela lei viva e pelos laudos entre continuar, reduzir escopo ou redesenhar, e a obra fica
+      sem construtor novo ate o Code conferir e aplicar a decisao e registrar uma linha no RELATO por disparo; arquivo ou
+-     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara; a condicao usa a colheita
++     contagem sem prova em qualquer dos dois laudos fica `[nao verificado]` e nao dispara o gatilho por arquivo; dispara
++     tambem por CLASSE (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600): na colheita de verificador com bloqueio, se o
++     verificador anterior da mesma obra tambem bloqueou, o Code despacha Codex leitura que compara os dois laudos e
++     responde "mesma classe? sim/nao", com o trecho de cada laudo; sim = o mesmo rito (continuar, reduzir escopo ou
++     redesenhar, pela lei viva e pelos laudos) antes de qualquer construtor novo, mesmo com arquivo diferente, com uma
++     linha no RELATO por disparo; os gatilhos por arquivo e o da suite seguem como estao; vale ja para toda obra viva, na [nao verificado]
++     proxima colheita de verificador dela; os gatilhos usam a colheita
+      existente, sem script, instrumento ou juiz novo. Registro: lei escrita que responde = `DECIDIDO PELA LEI <L-NNN ou
+      secao>: <opcao> | contestavel` (PARADA 3); decisao tecnica = PARADA 5; pergunta de lei so sobe ao Ronald em lacuna
+@@ -231,10 +237,20 @@
+      registro inicial = esta linha no CLAUDE.md em commit e uma linha de conclusao no RELATO. A fila independente segue; [nao verificado]
+      PAREI so em lei ou `!`.
++
++     LACO-MEDE-IMPACTO (corte Ronald LACO-MEDE-IMPACTO-1712-1530): antes de decidir o LACO e na proxima colheita de obra
++     aberta antes de 11/12 que nunca passou pela ENTRADA-DE-OBRA, o Codex responde a pergunta (2) pela funcao real, em [nao verificado]
++     colabs e minutos por competencia. Abaixo de 10 colabs e sem dinheiro errado ja exportado, reduz o escopo a lista ao
++     DP ou aviso, respeitados a MENOS-E-MAIS, os bloqueios e portoes vigentes; nos demais casos, segue o rito atual.
++
+      ENTRADA-DE-OBRA (corte Ronald ENTRADA-DE-OBRA-1112-1620, complemento da MENOS-E-MAIS do PRINCIPIO): nenhuma obra nova
+      abre -- inclusive a que nasce de aval do chat, BO ou LACO -- sem o Codex responder, com arquivo:linha: (1) JA FAZ? se o
+      sistema ja calcula certo, nao e obra: vira aviso ou cadastro; (2) QUANTO AFETA? colabs e dias medidos; abaixo de 10
+      colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra; (3) CABE NA ORIGEM? se
+-     validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo. Passou nas tres = obra; senao, registra a [nao verificado]
+-     saida simples no RELATO e no BACKLOG e fecha.
++     validacao de cadastro ou aviso simples resolvem, e isso, nunca mecanismo.
++     (4) DEPENDE DE JUIZ EM OBRA (corte Ronald ENTRADA-E-LACO-POR-CLASSE-1912-1600)? a obra muda ou consome juiz, celula
++     ou entrada de juiz que outra obra viva ainda esta unificando? se sim, nao abre: vira fatia k/N da dona. A pergunta
++     (4) vale ja tambem para toda obra viva, na proxima colheita de verificador dela.
++     Passou nas quatro = obra; senao, registra o destino definido pelas perguntas no RELATO e no BACKLOG e fecha a [nao verificado]
++     entrada como obra independente.
+   (itens 4 a 8 da PARADA: `paradas-e-avais`, `fila-e-dossie` e `raias-e-pouso`) [nao verificado]
+
+--- a/bin/tests/claude_md_regras.ref
++++ b/bin/tests/claude_md_regras.ref
+@@ -58,6 +58,7 @@
+ E1-E6
+ EMENDA-V3-1212-2015
+ ENTRADA-DE-OBRA-1112-1620
++ENTRADA-E-LACO-POR-CLASSE-1912-1600
+ ERRO-BOBO
+ ERRO-INFRA
+ ESMERIL-DO-MARCO
+@@ -111,6 +112,8 @@
+ L-126
+ L-NNN
+ L113-2511
++LACO-MEDE-IMPACTO
++LACO-MEDE-IMPACTO-1712-1530
+ LACO-PARA-SOZINHO-1112-0750
+ LACO-SUITE-1112-0820 [nao verificado]
+ LEI-AKITA
+```
+
+LEI-AKITA — origem=CLAUDE.md PARADA 3, testemunha=bin/tests/claude_md_regras.ref, RED=bin/tests/test_claude_md_regras_preservadas.sh, quem-mais-le=a sessao, juizes novos=0, padrao=n/a (instrumento).
 
 ## 19/12 16:13 · sessao c1ded90e6baa · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -2042,293 +2126,4 @@ O leitor da grade percorre toda a janela sem condição relativa a hoje. A difer
 
 A distribuição integral dos deltas permanece [nao verificado]. A soma fornecida de 9.905 minutos não é divisível por 20, embora os três deltas exibidos sejam. Isso exclui a hipótese de que as três magnitudes esgotem os 160 casos, caso o agregado esteja correto.
 
-## 19/12 15:27 · sessao 4f25b7fe1906 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar REDs, mutantes e suíte, depois opus APROVA-DIFF | onde: app/ponto/tests/test_intervalo_regressoes_f20.py:108
-
-## 1. Entrega
-
-Alterações realizadas nos 18 arquivos autorizados, incluindo o novo [test_intervalo_regressoes_f20.py](ponto/tests/test_intervalo_regressoes_f20.py).
-
-- Sintaxe dos 18 arquivos validada por AST.
-- `git diff --check` passou. [nao verificado]
-- **D10 permanece na fila**, conforme a condição expressa do contrato. A preservação das asserções existentes exige conservar a geometria histórica da releitura. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:348`.
-- Execução dos REDs, mutantes, suíte Django, DIFF financeiro na sombra e certificação pelo Code e pelo opus [nao verificado]. [nao verificado]
-
-## 2. Diff por decisão
-
-| Decisão | Alteração |
-|---|---|
-| D1 | O oráculo recebe as decisões por período e soma os déficits publicados. A releitura consome o déficit da valoração conservada. `app/ponto/calculador/alimentacao.py:715`, `app/ponto/calculador/regras.py:891`, `app/ponto/calculador/periodo.py:363`. |
-| D2 | A mesma aritmética das pausas fixas serve ao previsto e ao declarado. O limite comercial consome o desconto integral. `app/escala/utils.py:2361`, `:2408`, `:2495`, `app/ponto/juiz_batida.py:920`. |
-| D3 | `base_he_comercial` publica a referência financeira pelo juiz existente. A geometria da virada continua sendo perguntada à autoridade registrada. Motor, oráculo e releitura recebem essa referência. `app/ponto/juiz_batida.py:920`, `app/ponto/motor_calculo_v2.py:3791`, `:3881`, `app/ponto/calculador/regras.py:904`, `app/ponto/calculador/periodo.py:882`. |
-| D4 | A dobra comercial é valorada nas parcelas fechadas antes da publicação no portador aberto. A reapuração mensal conserva as contribuições publicadas. `app/ponto/motor_calculo_v2.py:3153`, `:3821`, `:3856`. |
-| D5 | `marcos_apagados` inclui as faltas escalares da ata. Relatório, inteligência e worklist tratam a identidade quando a hora é `None`. A prova positiva é publicada pelo cartório e lida pelo lastro. `app/ponto/services/lastro.py:120`, `:184`, `:191`, `app/relatorios/furos.py:53`, `:60`, `app/inteligencia/calculadores.py:69`, `app/ponto/worklist.py:26`. |
-| D6 | A testemunha positiva exige gozo reconhecido unívoco, turno fechado e correspondência com as batidas apuráveis. `app/ponto/juiz_batida.py:298`. |
-| D7 | Versão 6 declarada com horizonte `2026-11`. As duas guardas da passagem ordinária consideram a identidade escalar. `app/ponto/services/cartorio.py:162`, `:1685`, `:1801`. |
-| D8 | Guarda compartilhada de competência entregue nos ramos normal e sem adesão. A lavratura unitária reconhece a ata escalar na verificação da ordem das travas. `app/ponto/services/cartorio.py:1435`, `:1512`, `:1681`, `:2515`. |
-| D9 | A apuração por fatia resolve as vigências da janela do esmeril. `app/ponto/services/esmeril_espelho.py:209`. |
-| D10 | Fora desta volta. A releitura das classes conservadas mantém a geometria histórica exigida pelo selo existente. `app/ponto/calculador/periodo.py:781`, `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:348`. |
-| D11 | Mantida a cobrança estrutural da autoridade da virada no motor. `app/ponto/tests/test_turno_meia_noite_comercial.py:19`, `app/ponto/motor_calculo_v2.py:3799`. Preservação de todas as asserções na execução [nao verificado]. |
-| D12 | Os dois leitores de chamados consultam a testemunha escalar pela identidade cobrada. Conservada a régua de concordância. `app/chamados/juizes.py:1069`, `:1560`. |
-| D13 | Constante `VERSAO_INTERVALO_ESCALAR = 6`, horizonte literal e ensaio pendente de medida na sombra. Ajustados os selos O219 e C7. `app/ponto/services/cartorio.py:162`, `:275`, `app/ponto/tests/test_o219_versao_da_regra.py:79`, `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:164`. |
-| D14 | O teste cobra a base 720 na chamada feita pelo juiz e ausência de chamada a `Regua.minimo_de_intervalo` na releitura. `app/ponto/tests/test_intervalo_regressoes_f17.py:177`, `:193`. |
-| D15 | Entregues as alterações independentes. A pendência explícita é D10, descrita abaixo com as asserções envolvidas. |
-
-## 3. Contas dos REDs e controles
-
-Valores esperados pela regra. Execução [nao verificado].
-
-| RED | Conta e motivo esperado do vermelho na base |
-|---|---|
-| D1 12x36 | T = 600 + 50 = 650. O primeiro período tem I60, o segundo I0. P660, referência720, HE0. A conta agregada pelo vão70 produz indevidamente I0. O RED realiza também a lavratura pelo fechamento. `app/ponto/tests/test_intervalo_regressoes_f20.py:98`, `:108`. |
-| D1 comercial | T = 330 + 230 = 560. Ambos os períodos abaixo do gatilho, I0. Referência540, HE20. A conta agregada pelo vão30 produz I30. `app/ponto/tests/test_intervalo_regressoes_f20.py:117`. |
-| D2 12x36 | P = 720 − 170 = 550. Gozo40, T680, I = 65 + 65 = 130. Limite680, HE0. Com declarado85, a recomposição daria limite635 e HE45. `app/ponto/tests/test_intervalo_regressoes_f20.py:126`, `:140`. |
-| D2 comercial | Mesma conta P550, declarado170, T680, I130, limite680, HE0. `app/ponto/tests/test_intervalo_regressoes_f20.py:144`. |
-| D2 controles de excesso | Presença750 − gozo40 = T710. I130, limite680, HE30 nas duas famílias. `app/ponto/tests/test_intervalo_regressoes_f20.py:148`, `:152`. |
-| D3 | T = 250 + 360 = 610. P660, I0, referência financeira480. HE130 = HE50 de 120 + HE100 de 10. `app/ponto/tests/test_intervalo_regressoes_f20.py:156`. |
-| D4 | Pago300, crédito90, gozo15, I45. Dobra390 − 45 = 345. Diurna255, noturna90. O RED usa feriado ORM e pareador real, com o destinatário do crédito identificado pela composição publicada. `app/ponto/tests/test_intervalo_regressoes_f20.py:169`. |
-| D5 | E07/S16, duração60. P480, dois marcos externos acesos e duas faltas escalares. Quatro previstos, dois furados, duas linhas sem proposta de hora e duas identidades na reemissão. `app/ponto/tests/test_intervalo_regressoes_f20.py:210`. |
-| D12 concordância | S12/E13 produzem gozo60. Respostas 12:00/13:00, deltas0. Fatos positivos e perguntas resolvidas. `app/ponto/tests/test_intervalo_regressoes_f20.py:253`. |
-| D12 divergência | S12:40/E13:40 mantêm gozo60, mas as respostas diferem 40 minutos das luzes. Perguntas permanecem vivas. `app/ponto/tests/test_intervalo_regressoes_f20.py:266`. |
-| D12 sem batida | Duas faltas permanecem lavradas. Fato `False`, concordância `None`, perguntas vivas. `app/ponto/tests/test_intervalo_regressoes_f20.py:277`. |
-| D6 | Dois gozos reconhecidos, de 20 e 60 minutos. Sem identidade unívoca para escolher a pausa da pergunta, concordância `None`. `app/ponto/tests/test_intervalo_regressoes_f20.py:284`. |
-| D7 estoque | Impressão da versão5, zero faltas e zero perguntas. Passagem ordinária da versão6 publica duas faltas e duas perguntas. Segunda passagem preserva a fotografia e os PKs das perguntas. `app/ponto/tests/test_intervalo_regressoes_f20.py:323`. |
-| D7 guardas | Mesmo hash, ata incompleta com uma identidade. A passagem ordinária precisa repor a segunda identidade. O caso prende separadamente as duas guardas. `app/ponto/tests/test_intervalo_regressoes_f20.py:336`. |
-| D7 controles | A foto entregue e a foto da competência anterior ao horizonte conservam a impressão e a ata. `app/ponto/tests/test_intervalo_regressoes_f20.py:349`, `:356`. |
-| D8 | Duas marcas apuráveis passam a zero após retratação pela porta humana. O RED verifica a chamada adiada após commit e compara ata, veredito, protestos, impressão e instante de lavra. A competência aberta constitui o controle. `app/ponto/tests/test_intervalo_regressoes_f20.py:363`, `:385`, `:394`. |
-| D9 | Três dias com P240/T300/HE60. Vínculo encerrado no terceiro dia, janela até o quinto. A6 deve conter os três dias. `app/ponto/tests/test_esmeril_espelho.py:199`. |
-| D14 | P660/T650/A30/I60. O juiz recebe base720 para o mínimo e a releitura realiza zero chamadas a `Regua.minimo_de_intervalo`. `app/ponto/tests/test_intervalo_regressoes_f17.py:177`, `:193`. |
-
-Os casos que conservam um estado anterior constituem controles do respectivo RED causal. Placar, pilhas de falha e morte dos mutantes [nao verificado].
-
-## 4. Contraexemplos adicionais
-
-Contas por leitura do código. Execução [nao verificado].
-
-| Decisão | Contraprova |
-|---|---|
-| D1 | Comercial E04:30/S10/E13:10/S17. T560, vão190, I0, referência540, HE20. A cura mantém esse caso vizinho. `app/ponto/tests/test_intervalo_regressoes_f17.py:207`. |
-| D2 | Uma pausa85, gozo20, presença720. P635, T700, I65, limite700. A restituição integral continua correta quando existe somente uma pausa. `app/escala/utils.py:2361`, `:2408`. |
-| D3 | Comercial diurno 07–17, pausa72. P528 e T558 resultam em HE30. A passagem diurna conserva a referência pelos marcos. `app/ponto/tests/test_comercial_he_marcos.py:41`. |
-| D4 | Pago300, dois créditos45 e 30, I30. Dobra345, dos quais 75 noturnos. `app/ponto/tests/test_intervalo_regressoes_f15.py:44`. |
-| D5 | E07 sem saída externa conserva a cobrança pela ponta externa e sua retenção. `app/ponto/tests/test_intervalo_regressoes_f17.py:249`. |
-| D6 | Duas marcas separadas por 10 minutos ficam abaixo do piso de reconhecimento da pausa. A publicação positiva depende de gozo reconhecido. `app/ponto/turnos.py:482`, `app/ponto/juiz_batida.py:298`. |
-| D7 | Com corte21, 20/10 pertence à competência10 e 21/10 à competência11. Somente a segunda alcança a versão6. `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:42`. |
-| D8 | Nova batida em dia com ata escalar entregue alcança a guarda compartilhada antes da relavratura. `app/ponto/services/cartorio.py:1681`. |
-| D9 | Períodos repetidos em apenas dois dias distintos continuam insuficientes para A6. `app/ponto/tests/test_esmeril_espelho.py:243`. |
-| D10 | L-084 com E08/S10:30/E11/S13:30. Motor T330 e releitura histórica T300. O selo existente cobra T300. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:338`, `:348`. |
-| D11 | A retirada da consulta geométrica à travessia da meia-noite faria falhar a asserção estrutural existente. A consulta permanece como alimentação do juiz financeiro. `app/ponto/tests/test_turno_meia_noite_comercial.py:19`, `app/ponto/motor_calculo_v2.py:3799`. |
-| D12 | Uma luz a quatro minutos da resposta pode resolver pela classe A se o veredito permitir. A tolerância existente é aplicada sobre a luz publicada. `app/chamados/juizes.py:1520`, `:1579`. |
-| D13 | Competência08 permanece sem versão, 09 na versão1 e 10 na versão4. `app/ponto/tests/test_o219_versao_da_regra.py:94`. |
-| D14 | No comercial com períodos330 e230, ambos ficam abaixo do gatilho, logo o déficit publicado é zero por período. `app/ponto/juiz_batida.py:946`. |
-| D15 | O conflito do L-084 acima impede ampliar a cura da geometria conservada sem alterar as asserções de `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:348` e `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:197`. A D1 financeira prossegue e D10 permanece na fila. |
-
-## 5. Quem mais lê os campos modificados
-
-Os seguintes sítios incluem os leitores enumerados no censo. As referências dos arquivos preservados correspondem à base fornecida.
-
-**Valoração financeira, déficit e referência de HE**
-
-- Consumo pelo motor e recomposição do limite. `app/ponto/motor_calculo_v2.py:2267`, `:2092`, `:3881`.
-- Projeção financeira e decisão diária. `app/ponto/calculador/alimentacao.py:106`, `:620`, `:715`, `app/ponto/calculador/regras.py:891`, `:904`.
-- Releitura e limite do dia. `app/ponto/calculador/periodo.py:363`, `:882`.
-- Lavratura do oráculo e coluna de intra. `app/ponto/services/fechamento.py:1510`, `app/ponto/services/dia_pago.py:354`.
-
-**Intervalo declarado integral**
-
-- Previsto e declarado compartilham a conta. `app/escala/utils.py:2361`, `:2375`, `:2495`.
-- Memo do motor e referência conservada. `app/ponto/motor_calculo_v2.py:1516`, `app/ponto/juiz_batida.py:912`.
-- Espelho, oráculo, régua da releitura e guarda da exportação. `app/ponto/services/espelho.py:1204`, `app/ponto/calculador/alimentacao.py:694`, `app/ponto/calculador/periodo.py:520`, `app/folha/porta_export.py:387`.
-
-**Parcelas da dobra e HE100 noturna**
-
-- Escritor único da dobra e seu portador. `app/ponto/motor_calculo_v2.py:2048`, `:3153`.
-- Projeção das parcelas e releitura da composição aberta. `app/ponto/calculador/alimentacao.py:110`, `:734`, `app/ponto/calculador/periodo.py:627`.
-- Fechamento e lavratura diária. `app/ponto/services/fechamento.py:1221`, `app/ponto/services/dia_pago.py:208`.
-
-**Identidades escalares apagadas**
-
-- Relatórios, contagem de marcos e worklist. `app/relatorios/furos.py:46`, `:60`, `:219`, `app/inteligencia/calculadores.py:69`, `:154`, `app/ponto/worklist.py:26`.
-- Prévia e colaboradores sem furo. `app/folha/previa.py:85`, `app/folha/services/sem_furo.py:23`.
-- Reemissão C2 e classificação da ponta. `app/chamados/reconciliador.py:895`, `app/ponto/supra_juiz.py:347`, `app/ponto/services/cartorio.py:2367`.
-- Leitores adicionais da base. `app/relatorios/dia_da_frota.py:24`, `app/chamados/management/commands/nomear_marco_por_lampada.py:61`, `app/ponto/management/commands/curar_residuo_bug115.py:84`.
-
-**Testemunha escalar positiva**
-
-- Origem, publicação e leitura. `app/ponto/juiz_batida.py:298`, `app/ponto/services/cartorio.py:1731`, `app/ponto/services/lastro.py:184`.
-- Fato do marco e concordância da resposta. `app/chamados/juizes.py:1004`, `:1520`.
-- Consumidores do fato publicado e do lastro. `app/chamados/models.py:1389`, `:1632`, `:3850`, `app/chamados/services/materializacao.py:279`, `app/chamados/services/vigia_fio.py:887`, `app/chamados/services/rejuncao.py:147`, `app/chamados/reconciliador.py:1289`, `app/chamados/management/commands/encerrar_perguntas_com_fato.py:44`, `app/ponto/signals.py:231`, `app/ponto/management/commands/detectar_ausencias.py:406`.
-
-**Versão e impressão do cartório**
-
-- Versão declarada, leitura da competência e guardas. `app/ponto/services/cartorio.py:162`, `:284`, `:1685`, `:1801`.
-- Passagem ordinária e lavratura unitária. `app/ponto/management/commands/processar_cartorio.py:70`, `app/ponto/services/cartorio.py:2439`.
-
-**Assinaturas do esmeril**
-
-- Apuração por fatia, retrato individual, lavra da frota e validação. `app/ponto/services/esmeril_espelho.py:209`, `:257`, `:383`, `app/api/views_mensageria.py:1825`, `app/escala/services/cadastro_realidade.py:1127`, `app/chamados/services/validacao.py:1364`.
-
-## 6. Mutantes para o Code
-
-Mutantes descritos abaixo para aplicação isolada. Execução e certificação [nao verificado].
-
-### M1 — intra pelo agregado do dia
-
-`app/ponto/calculador/regras.py:891`
-
-```diff
--        if valoracoes and all(v['deficit'] is not None for v in valoracoes):
--            suprimido = sum(v['deficit'] for v in valoracoes)
--        else:
--            suprimido = max(0.0, _minimo - _pausa_he) if _trab_he > 360 else 0.0
--            if suprimido <= TOLERANCIA_INTRA_MIN:
--                suprimido = 0.0
-+        suprimido = max(0.0, _minimo - _pausa_he) if _trab_he > 360 else 0.0
-+        if suprimido <= TOLERANCIA_INTRA_MIN:
-+            suprimido = 0.0
-```
-
-Morte esperada pelos REDs D1, respectivamente I0 em lugar de I60 e I30 em lugar de I0. `app/ponto/tests/test_intervalo_regressoes_f20.py:108`, `:117`.
-
-### M1b — retirar a valoração também da releitura
-
-`app/ponto/calculador/periodo.py:363`
-
-```diff
--    deficit = (valoracao['deficit'] if valoracao is not None
--               else intra_indenizada_do_dia(bruto, gozado, regua, trab))
-+    deficit = intra_indenizada_do_dia(bruto, gozado, regua, trab)
-```
-
-Morte esperada pela chamada indevida a `Regua.minimo_de_intervalo` na D14. `app/ponto/tests/test_intervalo_regressoes_f17.py:177`.
-
-### M2 — somente a primeira pausa no declarado
-
-`app/escala/utils.py:2408`
-
-```diff
--        return _desconto_das_pausas(span, pausas or ((hii, hfi),))
-+        return _desconto_das_pausas(span, (pausas or ((hii, hfi),))[:1])
-```
-
-Morte esperada pelo declarado85 em lugar de170. `app/ponto/tests/test_intervalo_regressoes_f20.py:137`.
-
-### M3 — limite comercial pela primeira pausa
-
-`app/ponto/juiz_batida.py:939`
-
-```diff
--                limite -= _desconto_das_pausas(limite, pausas or ((hii, hfi),))
-+                limite -= _desconto_das_pausas(limite, ((hii, hfi),))
-```
-
-Morte esperada no controle comercial T710. Limite mutante635 + 130 = 765 e HE0, diante de limite680 e HE30. `app/ponto/tests/test_intervalo_regressoes_f20.py:148`.
-
-### M4 — retirar a referência histórica480
-
-`app/ponto/juiz_batida.py:930`
-
-```diff
-         hi, hf, hii, hfi, cruza = marcos_da_referencia(dia)
-+        if hi and hf and cruza:
-+            limite = contexto['ler_previsto'](dia)
-         if hi and hf and not cruza:
-```
-
-Morte esperada por referência660 e HE0 em lugar de130. `app/ponto/tests/test_intervalo_regressoes_f20.py:156`.
-
-### M5 — reapurar a dobra sobre o portador aberto
-
-`app/ponto/motor_calculo_v2.py:3821`
-
-```diff
--        dobras_compostas = {dia_da_jornada[id(p)] for p in resultado.periodos
--                            if (p.decisao_intervalo or {}).get('composicao_aberta')
--                            and self._feriado_dobra_no_dia(dia_da_jornada[id(p)])}
-+        dobras_compostas = set()
-```
-
-O reset mensal elimina a publicação das parcelas da composição. Morte esperada pela perda do split255/90 e da HE100 noturna90. `app/ponto/tests/test_intervalo_regressoes_f20.py:169`.
-
-### M6 — escalares fora de `marcos_apagados`
-
-`app/ponto/services/lastro.py:139`
-
-```diff
--    fora.extend(ata.get('marcos_intervalo_faltantes') or ())
-```
-
-Morte esperada pelas faltas omitidas e pela contagem2/0 em lugar de4/2. `app/ponto/tests/test_intervalo_regressoes_f20.py:210`.
-
-### M7 — testemunha positiva fora da ata
-
-`app/ponto/services/cartorio.py:1730`
-
-```diff
--                if acesos:
--                    ata['marcos_intervalo_acesos'] = acesos
-```
-
-Morte esperada pela falta da testemunha das luzes e pela ausência de resolução da resposta concordante. `app/ponto/tests/test_intervalo_regressoes_f20.py:253`.
-
-### M8 — versão nova fora da impressão
-
-`app/ponto/services/cartorio.py:165`
-
-```diff
--    (VERSAO_INTERVALO_ESCALAR, '2026-11'),
-```
-
-Morte esperada no processamento ordinário do estoque da regra5 e no selo da declaração O219. `app/ponto/tests/test_intervalo_regressoes_f20.py:323`, `app/ponto/tests/test_o219_versao_da_regra.py:79`.
-
-### M8a — primeira guarda sem identidade escalar
-
-`app/ponto/services/cartorio.py:1685`
-
-```diff
-         if (_em_dia and not forcar and not ata_anterior.get('batida_sem_par')
--                and not ata_anterior.get('marcos_intervalo_faltantes')
-                 and not (ponta_sem_par and incluir_razoes)):
-```
-
-### M8b — segunda guarda sem identidade escalar
-
-`app/ponto/services/cartorio.py:1801`
-
-```diff
-         if (_em_dia and not forcar
--                and all(ata_anterior.get(chave) == _ata_agora.ata.get(chave)
--                        for chave in ('batida_sem_par', 'marcos_intervalo_faltantes', 'marcos_intervalo_acesos'))):
-+                and ata_anterior.get('batida_sem_par') == _ata_agora.ata.get('batida_sem_par')):
-```
-
-Morte esperada dos dois mutantes, isoladamente, pela ata com apenas uma identidade e impressão igual. `app/ponto/tests/test_intervalo_regressoes_f20.py:336`.
-
-### M9 — guarda sem adesão sem identidade escalar
-
-`app/ponto/services/cartorio.py:1512`
-
-```diff
--            if _proteger_ata_entregue(cel):
-+            if (getattr(cel, 'ata', None) or {}).get('batida_sem_par') and _proteger_ata_entregue(cel):
-```
-
-Morte esperada após o commit da retratação das duas batidas em competência entregue, pela alteração da fotografia protegida. `app/ponto/tests/test_intervalo_regressoes_f20.py:385`.
-
-### M10 — exigir vínculo no último dia
-
-`app/ponto/services/esmeril_espelho.py:209`
-
-```diff
--        r = apurar_por_fatia(c, ini, fim, bs, _escalas, _celulas, montar_motor).resultado
-+        ec = vinculo_do_dia_carregado(c.pk, fim)
-+        r = (apurar_por_fatia(c, ini, fim, bs, _escalas, _celulas, montar_motor).resultado
-+             if ec and ec.tipo_escala else None)
-```
-
-Morte esperada pela ausência
-
-[truncado em 20000 de 21913 caracteres]
-
-_5082 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5083 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
