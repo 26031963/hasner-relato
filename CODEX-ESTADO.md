@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 15:27** · publicado em **19/12/2026 15:27** (UTC-3)
+> Ultima resposta processada: **19/12/2026 15:32** · publicado em **19/12/2026 15:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 15:32 · sessao 2a3e136898bf · - · - · origem=Ronald (tmux)
+
+Correção devida pela L-032 (`app/docs/LEIS.md:82`) e pelo corte INTERVALO-TURNO-CURTO-1712-1710 (`app/docs/CORTES.md:719`), condicionada ao cadastro efetivamente vigente.
+
+- A mudança está em `app/escala/utils.py:1787-1790,2497-2499`. Desconta a duração cadastrada antes de considerar batidas.
+- `app/ponto/juiz_batida.py:153-157,262-264,298-325` restringe a mudança às famílias contínuas, ao modo duração e à jornada prevista superior a 240 minutos, com nominal positivo que caiba na jornada.
+- O teste `app/ponto/tests/test_intervalo_regressoes_f15.py:78-105` especifica previsto constante de 480 minutos para três realizações distintas. Execução [nao verificado].
+- `app/escala/services/leitor_celula.py:527-551` preserva o previsto lavrado na ata e chama a autoridade alterada quando esse valor está ausente. Esse mecanismo explica a hipótese de concentração em dezembro. A distribuição efetiva das atas [nao verificado].
+- `app/escala/utils.py:1611-1616,2222-2230` mantém a exceção preexistente do intermitente.
+- A duração numérica vem do template, enquanto o DNA congela o modo e os marcos (`app/ponto/management/commands/gerar_celulas.py:104-113`). A duração histórica de cada cadastro [nao verificado].
+
+Exemplos aritméticos pela regra, com jornada bruta de 720 minutos e duração cadastrada respectivamente de 60, 120 e 140 minutos, resultam em 660, 600 e 580 minutos. Os deltas mensais também podem resultar da soma de vários dias (`app/ponto/services/fechamento.py:1321`).
+
+Os 9.905 minutos informados são incompatíveis com uma distribuição composta exclusivamente por múltiplos de 20. Os exemplos do anexo constituem apenas uma parte da distribuição [nao verificado].
+
+## 19/12 15:32 · sessao 7c1eae970389 · - · - · origem=Ronald (tmux)
+
+**Origem do número.** `recalcular_fechamento_mes` soma os minutos da grade dos dias `trabalho` e `ausencia` e atribui o total a `FechamentoMensal.minutos_previstos`. Persiste por `save()` ou `update()`, e publica `None` quando a grade não responde. Na coleta, retorna o atributo em memória pelo dicionário canônico. `app/ponto/services/fechamento.py:1285-1322,1356-1372,1383-1396,1418-1438,2171-2175`.
+
+**Por que dezembro.** A grade da folha percorre toda a janela de competência e prefere o previsto já lavrado na ata. Somente quando esse valor é `None` e `cel.trabalha` é verdadeiro chama `minutos_previstos_do_dia`, diretamente atingido pelo diff. `app/folha/export.py:329-338`, `app/escala/services/leitor_celula.py:515-552`.
+
+O cartório em lote seleciona datas anteriores a hoje e o cartório unitário recusa futuras. A lavratura de hoje depende do encerramento do turno ou do teto do vigia. Atas antigas podem ser preservadas quando a impressão continua válida. `app/ponto/management/commands/processar_cartorio.py:52-69`, `app/ponto/services/cartorio.py:1651-1677,2439-2462,2493-2498`.
+
+Com corte 21, a competência 12 abrange 21/11–20/12, incluindo hoje e o dia seguinte ao relógio da coleta. A competência efetiva e o horizonte dependem do corte de cada empresa. `app/ponto/janelas.py:22-72`. Os cortes reais, datas afetadas e estados das atas dos 160 colaboradores são [nao verificado].
+
+A guarda contém somente 09/2026 e o modo `calcular_devido=True` deriva em memória, inclusive se guardada. Assim, a diferença observada decorre da leitura da grade e da mudança do juiz. `app/ponto/services/fechamento.py:39-54,746-757,792-810,1932-1944`.
+
+**Lacunas.** O anexo x_1 registra 9, 9 e 7 fechamentos sem valor comparável para previsto nas três competências. Os universos comparáveis são 689, 645 e 596. A redução de 160 observações totaliza 9.905 minutos. Os três deltas exibidos constituem amostra, pois 9.905 não é múltiplo de 20. Distribuição integral [nao verificado].
+
+**Leitores.** Prontidão da folha, cartão de ponto, auditoria e regeneração da exportada. `app/folha/export.py:1221-1258`, `app/relatorios/cartao_pela_celula.py:110-114`, `app/ponto/management/commands/e6_piso_autopsia.py:136-138`, `app/ponto/portas/regen_exportada.py:79-81,302-303`.
+
+**Sonda.** Instrumentar `folha.export.grade_do_fechamento` na própria coleta x_2, observando por empresa, colaborador, competência e data o tipo, a contribuição ao somatório, a existência de célula, a origem ata/juiz e o modo do DNA. Comparar os mapas produzidos pelas duas árvores, emitir somente dias com contribuição divergente e reconciliar seus deltas à diferença mensal. `app/ponto/services/fechamento.py:1285-1322`, `app/escala/services/leitor_celula.py:515-552`. Sonda proposta, execução [nao verificado].
+
+## 19/12 15:31 · sessao 0815fe6af562 · - · - · origem=Ronald (tmux)
+
+A sonda deve observar `folha.export.grade_do_fechamento` durante a própria coleta, pois o fechamento soma `minutos_previstos` das parcelas diárias classificadas como trabalho ou ausência. `app/ponto/services/fechamento.py:1286-1287,1319-1322`.
+
+Dentro da proteção transacional de x_2, acrescentar este observador no f19:
+
+```python
+from folha import export
+from ponto import juiz_batida as juiz
+
+grade_real = export.grade_do_fechamento
+desconto_real = juiz.duracao_descontada_do_dia
+grades = {}
+
+def observar_grade(fech):
+    parcelas = {}
+
+    def observar(te, dia, bruto, *, celula):
+        desconto = desconto_real(te, dia, bruto, celula=celula)
+        parcelas[dia] = {
+            "bruto": bruto,
+            "nominal": te.intervalo_duracao_min,
+            "desconto": desconto,
+            "tipo_escala": te.pk,
+            "celula": celula.pk if celula else None,
+            "geradora": celula.escala_geradora_id if celula else None,
+        }
+        return desconto
+
+    with patch.object(juiz, "duracao_descontada_do_dia", new=observar):
+        nova = grade_real(fech)
+    with patch.object(juiz, "duracao_descontada_do_dia", return_value=0):
+        base = grade_real(fech)
+
+    def por_dia(g):
+        return {
+            d["data"]: d["minutos_previstos"] or 0
+            if d["tipo_dia"] in ("trabalho", "ausencia") else 0
+            for d in g["dias"]
+        }
+
+    antes, depois = por_dia(base), por_dia(nova)
+    grades[fech.colaborador_id] = [
+        {
+            "dia": d.isoformat(),
+            "antes": antes[d],
+            "depois": depois[d],
+            "delta": depois[d] - antes[d],
+            **parcelas.get(d, {}),
+        }
+        for d in depois if antes[d] != depois[d]
+    ]
+    return nova
+```
+
+Adicionar `patch.object(export, "grade_do_fechamento", new=observar_grade)` ao `with` original de x_2. Emitir `grades[cid]` com competência, empresa e identificador do colaborador. O mutante isola o desconto escalar introduzido em `app/escala/utils.py:2497-2500`, cuja autoridade está em `app/ponto/juiz_batida.py:315-325`. A reprodução dos 160 fechamentos e dos 9.905 minutos permanece [nao verificado].
+
+O corte contratual é variável por empresa. Em 19/12/2026, dezembro é corrente para corte ≥20 e contém dias civis futuros para corte ≥21. Outubro e novembro estão integralmente passados para qualquer corte permitido. `app/ponto/janelas.py:22-45,48-69`.
+
+O leitor da grade percorre toda a janela sem condição relativa a hoje. A diferença depende de existir célula trabalhável cujo previsto não esteja lavrado na ata, situação em que chama a autoridade cadastral. `app/escala/services/leitor_celula.py:513-540,573-574`.
+
+A distribuição integral dos deltas permanece [nao verificado]. A soma fornecida de 9.905 minutos não é divisível por 20, embora os três deltas exibidos sejam. Isso exclui a hipótese de que as três magnitudes esgotem os 160 casos, caso o agregado esteja correto.
 
 ## 19/12 15:27 · sessao 4f25b7fe1906 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2653,456 +2749,4 @@ def marco_para_comparacao(p, ec, d, t):
 
 [truncado em 20000 de 39364 caracteres]
 
-## 19/12 14:21 · sessao 202a095ae2a7 · COMPETENCIA-PAGA-UM-JUIZ · leitura · origem=Code
-
-RESUMO: achado | proximo: reduzir a f23 aos bloqueios vivos e conferir x_4/x_5 | onde: app/ponto/services/fechamento.py:2073
-
-**BASE:** e3b107e69bf13fb63ffcf5fb36df95c6291a3f70, conforme informado. Hash Git [nao verificado].
-
-O dado recebido termina durante o hunk de `test_cartorio_adiamento.py`. O restante de x_3 e as listas x_4/x_5 estão [nao verificado]. Portanto, a classificação cobre os 52 arquivos visíveis, com briefs condicionados à conferência das interseções.
-
-## 1. Os sete bloqueios
-
-| Bloqueio da f23 | Situação na main atual | Evidência |
-|---|---|---|
-| 1. Invalidação da 09 guardada | **Respondido.** | `invalidar_fechamento` consulta a guarda antes de executar o UPDATE. `app/ponto/services/fechamento.py:2073` |
-| 2. Fixture dos 12 erros de trava | **Aberto.** | A fixture continua criando colaboradores com matrícula automática, que adquire a trava de Colaborador. `app/ponto/tests/test_contract_competencia_lavrada.py:31`, `app/colaboradores/models.py:427` |
-| 3. Abertura da lavra por motivo, M01–03 | **Aberto no selo.** | A guarda e a trilha existem, mas o teste ainda inspeciona o fonte. `app/ponto/portas/celula.py:248`, `app/ponto/portas/celula.py:444`, `app/ponto/tests/test_contract_competencia_lavrada.py:118` |
-| 4. FURO4, foto e aviso, M04 | **Aberto.** | A montagem usa faltas atuais, o leitor fixa 8792 e falta o aviso nas duas portas da ausência. `app/folha/export.py:851`, `app/folha/services/vigia_txt.py:91`, `app/ponto/services/ausencia.py:744`, `app/ponto/services/ausencia.py:1326` |
-| 5. Callback robusto, M05 | **Aberto no Cartório.** | O BACKLOG registra encerramento, mas a chamada continua com `robust=True`. `app/docs/BACKLOG.md:2547`, `app/ponto/services/cartorio.py:2444` |
-| 6. Precedência depois do veto, M06 | **Respondido em código.** | A publicação depende da ausência de veto da lavra. Há teste comportamental correspondente. `app/ponto/services/cartorio.py:2496`, `app/ponto/tests/test_cartorio_c13_sem_banco.py:76` |
-| 7. Certificação integral | **Aberto.** | PostgreSQL, concorrência, migração, RED-CERTO, mutantes, sombra e opus sobre esta base [nao verificado]. |
-
-### Decisões sobre os bloqueios
-
-**DECIDIDO PELA LEI L-113 × DINHEIRO 2 e PREVISTO-DOIS-INVALIDADORES-1812-2316:** a cura da invalidação já pertence à porta central de fechamento e está implementada. A causa dos 14 FAILs relatados na f22 foi removida para a competência previamente guardada. Reexecução dos 14 casos [nao verificado]. `app/docs/LEIS.md:161`, `app/docs/CORTES.md:795`, `app/ponto/services/fechamento.py:2073`
-
-O teste atual da PREVISTO compara a linha completa do mensal e cobre a competência guardada, outra empresa sem TXT e outubro. Esta prova deve servir ao novo teste integrado do FURO4, pois o hash individual exclui os carimbos de frescor. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:122`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:145`, `app/ponto/portas/regen_exportada.py:35`
-
-A corrida da primeira entrega e da transferência de empresa tem destino expresso no saldo da PREVISTO, condicionado a caso real medido. `app/docs/CORTES.md:795`, `app/docs/BACKLOG.md:1537`
-
-**Resultado:** dois bloqueios respondidos em código, três pendências de construção da própria obra, uma pendência do Cartório e uma de certificação. `app/ponto/services/fechamento.py:2073`, `app/ponto/services/cartorio.py:2444`, `app/ponto/services/cartorio.py:2496`, `app/docs/BACKLOG.md:2546` — certificação [nao verificado].
-
-## 2. Rebase dos arquivos de x_3
-
-Legenda:
-
-- **A** — alteração ainda cabe no corpo atual.
-- **R** — hunk precisa ser refeito sobre a main.
-- **J** — comportamento já presente.
-- **N** — arquivo novo no diff.
-
-Classificação por leitura dos corpos. Aplicação literal do patch [nao verificado].
-
-### API, Chamados e Colaboradores
-
-| Arquivo | Situação e fundamento |
-|---|---|
-| `app/api/views.py` | **A.** Ainda calcula `ja_respondida` antes do escritor e traduz recusas em 400. `app/api/views.py:2577`, `app/api/views.py:2583` |
-| `app/chamados/fcm_utils.py` | **A.** Parâmetro de propagação de erros ausente. `app/chamados/fcm_utils.py:49`, `app/chamados/fcm_utils.py:89` |
-| `app/chamados/models.py` | **A/R.** Migração da guarda K6 para K10 cabe. Refazer `_nascer`, preservando releitura dos donos e veto por desligamento incorporados. `app/chamados/models.py:405`, `app/chamados/models.py:3497` |
-| `app/chamados/services/cobranca.py` | **A/R.** Notas de envio e leitura consistente no atomic ainda cabem. Refazer `_calados`, considerando também o contador sem canal. `app/chamados/services/cobranca.py:83`, `app/chamados/services/cobranca.py:164`, `app/chamados/services/cobranca.py:247` |
-| `app/chamados/services/cobranca_folha.py` | **A.** Continua consultando exportação. `app/chamados/services/cobranca_folha.py:46`, `app/chamados/services/cobranca_folha.py:68` |
-| `app/chamados/services/declaracao_texto.py` | **R.** A trava do ato mudou e as entradas ganharam guardas de desligamento. `app/chamados/services/declaracao_texto.py:294`, `app/chamados/services/declaracao_texto.py:376`, `app/chamados/services/declaracao_texto.py:696` |
-| `app/chamados/services/disputa_emissao.py` | **R.** Incorporar K10 e o veto de destino à ordem e à releitura atuais. `app/chamados/services/disputa_emissao.py:575`, `app/chamados/services/disputa_emissao.py:1098`, `app/chamados/services/disputa_emissao.py:1636` |
-| `app/chamados/services/fio.py` | **A/R.** Lista DP e veto de reúso por pagamento ainda cabem. Refazer a costura sobre a nova releitura do dono. `app/chamados/services/fio.py:298`, `app/chamados/services/fio.py:1047`, `app/chamados/services/fio.py:1403`, `app/chamados/services/fio.py:1645` |
-| `app/chamados/services/painel.py` | **A.** Continua usando o prefixo amplo de cobrança. `app/chamados/services/painel.py:355` |
-| `app/chamados/services/pergunta_no_app.py` | **A.** Partição ainda desconhece o destino das ressuscitadas. `app/chamados/services/pergunta_no_app.py:79`, `app/chamados/services/pergunta_no_app.py:106` |
-| `app/chamados/services/relavra_via.py` | **R.** Descarimbo passou a trabalhar com foto, trava dos dois donos e releitura de pertencimento. `app/chamados/services/relavra_via.py:210`, `app/chamados/services/relavra_via.py:259` |
-| `app/chamados/services/tarefa_do_dia.py` | **A/R/J.** Destinos e K10 ausentes. Refazer integração com a carga atual. Suporte ao fragmento já existe, com endereço estruturado e URL produzida na leitura. `app/chamados/services/tarefa_do_dia.py:150`, `app/chamados/services/tarefa_do_dia.py:608`, `app/chamados/services/tarefa_do_dia.py:673`, `app/chamados/services/tarefa_do_dia.py:908`, `app/chamados/services/tarefa_do_dia.py:1176` |
-| `app/chamados/services/verbos.py` | **A.** Filtro amplo de notas permanece. `app/chamados/services/verbos.py:287` |
-| `app/chamados/services/vigia_fio.py` | **A.** Classificação dos carimbos ainda usa K6. `app/chamados/services/vigia_fio.py:805`, `app/chamados/services/vigia_fio.py:835` |
-| `app/chamados/views.py` | **A.** Resposta HTML ainda calcula o estado anterior antes do escritor. `app/chamados/views.py:1313` |
-| `app/colaboradores/views.py` | **A/R.** Permissão para a rota administrativa cabe. Adaptar à autoridade atual do endereço do retrato. `app/colaboradores/views.py:994`, `app/chamados/services/tarefa_do_dia.py:1150` |
-| `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py` | **A.** Caso da marca externa e referência ao juiz ainda cabem. `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py:84`, `app/chamados/tests/test_cobrar_so_o_que_muda_a_folha.py:157` |
-| `app/chamados/tests/test_competencia_paga_cartorio.py` | **N/R.** Reaproveitar casos, adaptando à nova ordem de travas e ao Cartório atual. `app/ponto/services/cartorio.py:2435`, `app/chamados/services/relavra_via.py:210` |
-| `app/chamados/tests/test_competencia_paga_f7_fila.py` | **N/R.** Adaptar as provas ao contrato estruturado de endereço e às portas atuais de cobrança. `app/chamados/services/tarefa_do_dia.py:1164`, `app/chamados/views_cobrar.py:24` |
-| `app/chamados/tests/test_declaracao_texto.py` | **A/R.** Casos novos válidos, com adaptação à trava atual. `app/chamados/tests/test_declaracao_texto.py:117`, `app/chamados/services/declaracao_texto.py:294` |
-| `app/chamados/tests/test_e1_v15d.py` | **A.** Substituir mock de K6 pela entrega real e acrescentar marca e concorrência. `app/chamados/tests/test_e1_v15d.py:122` |
-| `app/chamados/tests/test_e3_c8b_sem_banco.py` | **A.** Atualizar carga e prova de custo do lote. `app/chamados/tests/test_e3_c8b_sem_banco.py:478` |
-| `app/chamados/tests/test_e4c_f5_voltaB_sitios.py` | **A/R.** Prova comportamental e rollback ainda cabem, adaptando fixtures às novas travas. `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:83`, `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:204` |
-| `app/chamados/tests/test_e4c_f8_fila_pos_pouso.py` | **A.** Inserir casos de destino DP e silêncio administrativo. `app/chamados/tests/test_e4c_f8_fila_pos_pouso.py:58` |
-| `app/chamados/tests/test_f2_ressuscitar_tarefa_igual.py` | **R.** Reconciliar a foto esperada com o contrato atual de endereço. `app/chamados/tests/test_f2_ressuscitar_tarefa_igual.py:154`, `app/chamados/services/tarefa_do_dia.py:908` |
-| `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py` | **A/R.** Matrículas e casos de K10 reaproveitáveis. Refazer provas de ordem e custo considerando os dois donos. `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:39`, `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:207`, `app/chamados/services/relavra_via.py:210` |
-| `app/chamados/tests/test_o261e_f1_porta_encerramento.py` | **A.** Entrega real e separação dos atos da fixture ainda cabem. `app/chamados/tests/test_o261e_f1_porta_encerramento.py:113`, `app/chamados/tests/test_o261e_f1_porta_encerramento.py:377` |
-
-### Core, Comunicados e Folha
-
-| Arquivo | Situação e fundamento |
-|---|---|
-| `app/comunicados/services.py` | **A.** Tratamento legado de exceções permanece. `app/comunicados/services.py:85` |
-| `app/core/censo_escritas.py` | **A.** Inferência específica de escrita por ModelAdmin ausente. `app/core/censo_escritas.py:501`, `app/core/censo_escritas.py:560`, `app/core/censo_escritas.py:614` |
-| `app/core/contratos_estruturais.py` | **A.** Matriz ainda descreve K9 como K6 mais holerite. `app/core/contratos_estruturais.py:365` |
-| `app/core/juizes.py` | **A.** K10 autorizado e ainda ausente do registro. `app/core/juizes.py:188`, `app/core/juizes.py:362`, `app/docs/PROMPTS.md:2328` |
-| `app/core/portas.py` | **A.** Falta entidade e porta da marca. `app/core/portas.py:74`, `app/core/portas.py:510` |
-| `app/folha/admin.py` | **A.** Arquivo ainda vazio de registros de admin. `app/folha/admin.py:1` |
-| `app/folha/models.py` | **A.** Cadastro da marca ausente entre RubricaDominio e ExportacaoDominio. `app/folha/models.py:46`, `app/folha/models.py:75` |
-| `app/folha/migrations/0014_competenciapagaforadosistema.py` | **N.** Dependência 0013 disponível. Migração executada [nao verificado]. `app/folha/migrations/0013_retrato_lavrado_em_help_text_e3r3.py:6` |
-| `app/folha/services/competencia_paga.py` | **N.** K6 e trava de Empresa existentes para a composição autorizada. `app/folha/export.py:599`, `app/folha/export.py:668` |
-| `app/folha/management/commands/carregar_competencias_pagas.py` | **N.** Corte histórico vigente. `app/docs/PROMPTS.md:2416` |
-| `app/folha/export.py` | **A/R.** Parser, prova da foto e K9 ainda precisam da alteração. Reencaixar montagem e classificação preservando os crivos atuais. `app/folha/export.py:215`, `app/folha/export.py:709`, `app/folha/export.py:743`, `app/folha/export.py:851`, `app/folha/export.py:879`, `app/folha/export.py:1148` |
-| `app/folha/services/vigia_txt.py` | **A.** Parser fixa 8792, Q1 relê a exportação e Q2 confere apenas hash. `app/folha/services/vigia_txt.py:53`, `app/folha/services/vigia_txt.py:91`, `app/folha/services/vigia_txt.py:228`, `app/folha/services/vigia_txt.py:312` |
-| `app/folha/tests/test_chokepoint_folha_gate.py` | **A.** Inserir entidade e respectivos mutantes do escritor. `app/folha/tests/test_chokepoint_folha_gate.py:28`, `app/folha/tests/test_chokepoint_folha_gate.py:56` |
-| `app/folha/tests/test_competencia_ja_paga.py` | **N/R.** Separar provas do cadastro e FURO4 das provas integradas que exigem rebase das portas. `app/ponto/services/ausencia.py:706`, `app/ponto/portas/celula.py:872`, `app/ponto/services/cartorio.py:2435` |
-| `app/folha/tests/test_competencia_paga_f22_txt_sem_banco.py` | **N.** Apoio de leitura do fonte disponível. `app/chamados/tests/e4_apoio.py:52` |
-| `app/folha/tests/test_k6_competencia_entregue.py` | **A.** Acrescentar controles de K9 e marca isolada. `app/folha/tests/test_k6_competencia_entregue.py:58` |
-| `app/folha/tests/test_l113_a0b_vigia_do_txt.py` | **A.** Novos casos de Q1 e Q2 cabem. `app/folha/tests/test_l113_a0b_vigia_do_txt.py:380`, `app/folha/tests/test_l113_a0b_vigia_do_txt.py:413` |
-
-### Ponto
-
-| Arquivo | Situação e fundamento |
-|---|---|
-| `app/ponto/management/commands/celula_veredito_velho.py` | **A.** Lote ainda ordena colaboradores sem adquirir antes as Empresas. `app/ponto/management/commands/celula_veredito_velho.py:159` |
-| `app/ponto/management/commands/gerar_celulas.py` | **A.** Universo e frase da lavra ainda contemplam TXT e holerite. `app/ponto/management/commands/gerar_celulas.py:135`, `app/ponto/management/commands/gerar_celulas.py:192` |
-| `app/ponto/portas/celula.py` | **R.** A troca e a permuta já adquirem Colaborador antes das edições. Inserir a trava de Empresa conforme a f23 criaria inversão. Preservar também o outbox atual. `app/ponto/portas/celula.py:410`, `app/ponto/portas/celula.py:872`, `app/ponto/portas/celula.py:1160` |
-| `app/ponto/services/ausencia.py` | **R.** Inserir aviso nos atos atuais, preservando o insumo lido dentro do atomic. A invalidação já está protegida na origem. `app/ponto/services/ausencia.py:706`, `app/ponto/services/ausencia.py:1326`, `app/ponto/services/fechamento.py:2073` |
-| `app/ponto/services/cartorio.py` | **R/J.** Ordem e adiamento precisam de rebase pelo dono. Precedência após veto já respondida. `app/ponto/services/cartorio.py:1171`, `app/ponto/services/cartorio.py:2444`, `app/ponto/services/cartorio.py:2496` |
-| `app/ponto/services/fechamento.py` | **A.** Hunk do marco `paga` cabe. Preservar a guarda atual dos invalidadores. `app/ponto/services/fechamento.py:1914`, `app/ponto/services/fechamento.py:2073` |
-| `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py` | **A.** Selo adicional de retorno do veto e preservação do gravado cabe. `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:203`, `app/ponto/services/fechamento.py:1619` |
-| `app/ponto/tests/test_cartorio_adiamento.py` | **R.** Apenas início do hunk recebido. O teste atual recebe `robust` e descarta a informação. `app/ponto/tests/test_cartorio_adiamento.py:42`. Restante [nao verificado]. |
-
-### Dois cuidados indispensáveis no rebase
-
-1. **Ordem da lavra.** A aquisição indiscriminada da Empresa para toda regeneração prevista pela f23 conflita com a restrição posterior de escala. A solução deve respeitar a porta e o outbox atuais. `app/docs/PROMPTS.md:3574`, `app/ponto/portas/celula.py:410`
-
-2. **Destino das ressuscitadas.** A lei distingue paga → lista DP, silêncio decidido em aberta → admin e sem ato → colaborador. O hunk de `_calados` ainda permite contar uma pessoa retirada da fila no indicador sem canal. A prova precisa cobrir esse consumidor e o controle com outra pergunta efetivamente pendente. `app/docs/CORTES.md:653`, `app/docs/PROMPTS.md:2472`, `app/chamados/services/cobranca.py:247`, `app/chamados/services/cobranca.py:276`
-
-## 3. Fatias independentes
-
-A ausência de interseção com x_4/x_5 está [nao verificado]. Há três recortes com independência funcional identificável.
-
-| Fatia | Fundamento |
-|---|---|
-| Fixture e selo da lavra | A porta de produção já implementa o veto e a trilha. A alteração pode concentrar-se no teste existente. `app/ponto/portas/celula.py:248`, `app/ponto/portas/celula.py:444` |
-| Cadastro e K10 | A construção lateral de cadastro, juiz e RED está expressamente registrada. A migração completa dos consumidores é condição do pouso. `app/docs/BACKLOG.md:2546`, `app/docs/CORTES.md:636` |
-| FURO4 | Foto, emissão, vigia e aviso dependem de K6, da guarda e das portas existentes. Constituem uma entrega funcional independente do cadastro de pagamento externo. `app/docs/PROMPTS.md:3341`, `app/folha/export.py:668`, `app/ponto/services/fechamento.py:1932` |
-
-A **fatia FURO4** é a candidata de produto mais autocontida após a PREVISTO responder à invalidação. `app/ponto/services/fechamento.py:2073`, `app/docs/PROMPTS.md:3341`
-
-### Brief 1 — FURO4
-
-```markdown
-OBRA: COMPETENCIA-PAGA-UM-JUIZ — fatia FURO4
-BASE: e3b107e69bf13fb63ffcf5fb36df95c6291a3f70
-Condição de despacho: interseção com x_4/x_5 [nao verificado].
-
-ARQUIVOS:
-- app/folha/export.py
-- app/folha/services/vigia_txt.py
-- app/ponto/services/ausencia.py
-- app/folha/tests/test_competencia_ja_paga.py
-- app/folha/tests/test_competencia_paga_f22_txt_sem_banco.py
-- app/folha/tests/test_l113_a0b_vigia_do_txt.py
-
-A REGRA
-Em competência guardada, o TXT lê as faltas congeladas. Uma ausência
-criada ou aprovada em competência entregue persiste e avisa ao DP
-com as faltas entregues e as apuradas.
-app/docs/PROMPTS.md:3341
-app/docs/LEIS.md:161
-
-O QUE MUDA
-- Ler registros 10/11 da foto vigente, incluindo rubrica de falta
-  configurada diferente de 8792.
-- Montagem e homologação consultam a mesma fonte de faltas congeladas.
-- Q1 trabalha sobre a mesma foto, Q2 confere conteúdo/hash/contagem.
-- Nas portas atuais de criação e aprovação, emitir o aviso pela
-  escrita de Pauta existente.
-- Quando a foto é inconferível, informar indeterminação no aviso e
-  recusar a emissão guardada que dependeria dessa foto.
-app/folha/export.py:215
-app/folha/export.py:851
-app/folha/export.py:1181
-app/folha/services/vigia_txt.py:91
-app/ponto/services/ausencia.py:706
-app/ponto/services/ausencia.py:1326
-app/pautas/services.py:176
-
-FORA
-K10, cadastro externo, fila de ressuscitadas, Cartório e edição
-da guarda. Aviso na tela Decidir o dia pertence à RESOLVER.
-app/docs/PROMPTS.md:3341
-app/docs/CORTES.md:795
-
-TESTES [nao verificado]
-- RED por montar_linhas_export e classificar_export: foto contém
-  uma falta, apuração atual contém duas. Em guardada, emitir uma.
-- RED por criar_ausencia e decidir: ausência persiste e cada ato
-  produz exatamente um aviso com suas duas contagens.
-- Repetir com 8792/8793, matrícula não numérica, foto legada,
-  data impossível, truncamento, hash e contagem divergentes.
-- Provar zero UPDATE/INSERT/DELETE sobre FechamentoMensal e
-  ExportacaoDominio nos atos guardados. Comparar a linha completa,
-  conteúdo e hash.
-- RED de Q1 com troca de exportação durante a varredura.
-- RED de Q2 com divergência apenas na contagem.
-- Mutantes: fixar 8792, consultar faltas atuais, omitir cada aviso,
-  ignorar hash ou total de linhas.
-app/ponto/tests/test_previsto_zerado_sem_guarda.py:122
-app/folha/tests/test_l113_a0b_vigia_do_txt.py:380
-app/folha/tests/test_l113_a0b_vigia_do_txt.py:413
-
-leitores: app/folha/export.py:668 app/folha/export.py:802 app/folha/export.py:879 app/folha/export.py:1164 app/folha/services/vigia_txt.py:53 app/folha/services/vigia_txt.py:207 app/folha/services/vigia_txt.py:287
-escritores: app/folha/models.py:174 app/ponto/services/ausencia.py:706 app/ponto/services/ausencia.py:1326 app/pautas/services.py:176 app/ponto/services/fechamento.py:2034
-
-perguntas de lei: 0
-
-DECISOES:
-- D1. Preservar a guarda já implementada nos invalidadores.
-  app/ponto/services/fechamento.py:2073
-- D2. K6 fornece a foto e a guarda existente define sua aplicação.
-  app/folha/export.py:668 app/ponto/services/fechamento.py:1932
-- D3. Aviso simples pela porta de pauta já existente.
-  app/docs/PROMPTS.md:3341 app/pautas/services.py:176
-
-LEI-AKITA: origem=folha/export.py, testemunha=TXT vigente e Pauta DP,
-RED=montagem/ausência/Q1/Q2, quem-mais
-
-[truncado em 20000 de 26060 caracteres]
-
-## 19/12 14:19 · sessao 73f48a31143f · APP-MENSAGENS-MSG-0 · leitura · origem=Code
-
-RESUMO: achado | proximo: construir F1 e resolver uma pergunta de lei sobre origem encerrada | onde: app/ponto/services/justificativa.py:752
-
-**Duas fatias.** A F1 é uma correção de contrato e contagem com lei suficiente. A segunda altera o alcance da aprovação e ainda depende de decisão de lei. `app/ponto/services/justificativa.py:222-229,752-760`, `app/docs/LEIS.md:60,65`, `app/docs/BACKLOG.md:1235`.
-
-## 1. F1 — retorno do encerramento
-
-### Censo dos chamadores de produção
-
-| Chamador | O que conta ou mostra hoje | Contrato correto |
-|---|---|---|
-| Aprovação individual | Ignora o retorno. Exibe a aprovação da J e eventuais avisos. | Continua ignorando a quantidade. `app/ponto/services/justificativa.py:405,444-447` |
-| Aprovação em lote | Ignora o retorno. Incrementa `aprovadas` uma vez por J processada. | Continua contando justificativas. `app/ponto/views.py:1826-1845` |
-| Materialização retroativa | Acrescenta um ao contador se o retorno for verdadeiro. | Soma a quantidade efetiva de encerramentos devolvida pela função. `app/ponto/services/justificativa.py:752-753` |
-
-A materialização é o **único consumidor direto do valor retornado**. Seu contador alimenta três testemunhas.
-
-- Descrição da auditoria `mat_saida_retro`. `app/ponto/services/justificativa.py:755-759`.
-- Campo `valor_depois.chamados_fechados`. `app/ponto/services/justificativa.py:760`.
-- Mensagem apresentada tanto pela materialização retroativa quanto pelo Resolver dia. `app/ponto/services/justificativa.py:762`, `app/ponto/views.py:3320-3325`, `app/ponto/services/veredito_celula.py:345-346`, `app/ponto/views.py:3549-3552`.
-
-### Contrato correto
-
-O retorno deve ser um inteiro correspondente à quantidade de retratações efetivamente realizadas pela função.
-
-| Caso | Retorno correto |
-|---|---:|
-| J não aprovada, origem inexistente ou ausente | 0 |
-| Origem viva encerrada, nenhuma cobrança adicional encerrada | 1 |
-| Envelope encerrado anteriormente, uma cobrança relacionada encerrada agora | 1 |
-| Envelope vivo e duas cobranças relacionadas encerrados agora | 3 |
-| Todos os alvos retidos ou anteriormente encerrados | 0 |
-
-Fundamento dos casos: `app/ponto/services/justificativa.py:207-229`, `app/chamados/reconciliador.py:593-606`.
-
-A autoridade para contabilizar cada sucesso continua sendo o retorno de `retratar`. A materialização soma esse número ao contador da cascata existente. `app/chamados/reconciliador.py:673-677`, `app/ponto/services/justificativa.py:737-753`.
-
-O contraexemplo de x_1 é consistente com o código. O dia canônico pode vir da célula enquanto a cascata consulta `contexto_json.data_turno`. Assim, uma cobrança pode escapar da cascata e ser encerrada pelo laço ampliado junto com o envelope. Hoje dois sucessos produzem um único `True`. `app/chamados/juizes.py:90-103`, `app/ponto/services/justificativa.py:222-244,752-753`.
-
-A incidência integral desse caso em produção está [nao verificado].
-
-## 2. Origem em cobrança já encerrada
-
-### O que nasce e por onde
-
-O reenvio conserva a origem histórica preenchida e vincula o chamado selecionado à mesma J pendente. `app/ponto/services/justificativa.py:139-144,154-183`.
-
-| Situação no reenvio | Resultado |
-|---|---|
-| Nenhuma cobrança viva do dia | Abre ou reutiliza envelope `justificativa_colab`. `app/ponto/services/justificativa.py:89-124` |
-| Cobrança viva do dia | Seleciona a cobrança e estabelece o ponteiro para J. `app/ponto/services/justificativa.py:29-40,178-183` |
-
-As três portas de envio chegam ao serviço comum. `app/api/views.py:1938-1944`, `app/ponto/views.py:1617-1648`.
-
-A nova cobrança pode ter sido produzida pelo alertador de turno aberto ou pela emissão de batida ausente, inclusive pelo cartório. `app/ponto/management/commands/processar_alertas_turno.py:324-354`, `app/chamados/reconciliador.py:1209-1221`, `app/ponto/services/cartorio.py:2119,2163,2227`.
-
-Os R13 já caracterizam essas alternativas nas três portas e nos quatro estados terminais da origem. A prova termina no reenvio. `app/ponto/tests/test_envio_justificativa_unico.py:350-475`.
-
-### O que acontece na aprovação
-
-A função encontra a origem terminal, pula sua retratação e também pula o laço adicional, pois o módulo da origem histórica é uma cobrança. `app/ponto/services/justificativa.py:222-229`.
-
-- **Envelope novo:** permanece vivo pelos caminhos de encerramento examinados. Está fora dos módulos da cascata e do catálogo de premissas do reconciliador reativo. `app/ponto/services/justificativa.py:237,752`, `app/chamados/catalogo/premissa.py:46-68`.
-- **Cobrança nova:** pode permanecer viva após aprovação individual ou em lote sem geração de saída. Na ausência de célula, o julgamento disparado pelo save da J também não atua. `app/ponto/services/justificativa.py:393-406`, `app/ponto/views.py:1781-1826`, `app/ponto/signals.py:197-204`, `app/ponto/services/cartorio.py:2427-2429`.
-- Com geração de saída, a cobrança pode ser retratada pelo reconciliador acionado pela batida. Na materialização retroativa, pode também ser encerrada pela cascata conforme seu contexto. `app/ponto/signals.py:245-254`, `app/chamados/reconciliador.py:1900-1918`, `app/ponto/services/justificativa.py:232-244,737-748`.
-
-O dado fornecido em x_2 identifica 171 pendentes expostas em 57 colaboradores. Quantas aprovações efetivamente deixaram envelopes ou cobranças vivos está [nao verificado].
-
-### A lei escrita responde?
-
-Leis e cortes candidatos examinados:
-
-| Candidato | Resposta e limite |
-|---|---|
-| JUSTIFICATIVA-ENCERRA-ORIGEM | A aprovação encerra o chamado de origem pela porta canônica, dentro do atomic. O caso escrito alcança a origem histórica. `app/docs/BACKLOG.md:1235`, `app/ponto/services/justificativa.py:190-201` |
-| L-001, L-002, L-007 e L-061 | Determinam autoridade única, leitores da mesma fonte e escritor canônico. O alcance da aprovação permanece indefinido. `app/docs/LEIS.md:59-60,65,97` |
-| L-088 e L-125 | Distinguem furo de falta e exigem lastro para encerramento de cluster. O caso envolve novos vínculos de J. `app/docs/LEIS.md:122,148` |
-| L-129 e L-130 | Regem responsabilidade e resposta das perguntas. O alcance da aprovação sobre chamados adicionais permanece indefinido. `app/docs/LEIS.md:151,153` |
-| SELO-FECHAR3-QUEM-SOBREVIVE | Elege o sobrevivente na deduplicação da cobertura. A decisão posterior da J é outro ato. `app/docs/CORTES.md:547` |
-| JUSTIFICATIVA-PAGA-O-PERIODO-B e JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO | Definem efeitos da J sobre período e pagamento. `app/docs/CORTES.md:542,621` |
-| DESLIGAMENTO-ENCERRA-PERGUNTA-RESPONDIDA | Protege a resposta pendente no desligamento. `app/docs/CORTES.md:548` |
-| LU-16 | Exige fato na célula para fechamento, independentemente do silêncio. O alcance por vínculo da J permanece indefinido. `app/docs/CORTES.md:613` |
-| CORTE-CADERNO-1330-1-CHAMADO-SEM-PERGUNTA | Determina encerramento pelo evento que resolve o caso, com trilha. Falta determinar quais chamados adicionais têm seu caso resolvido pela aprovação dessa J. `app/docs/CORTES.md:676` |
-| CORTE-CADERNO-1330-2-MOTIVO-NOVO-REABRE | Determina reabertura da discussão original quando surge motivo novo. Trata de outro ato. `app/docs/CORTES.md:677` |
-| LEI-RESOLVER-COM-PERGUNTA-ABERTA-2311-1306 | Define o ato humano de resolver o dia. `app/docs/CORTES.md:694` |
-| ORFAS-VOLTOU-REABRE-1812-1410 | Define destino de perguntas órfãs e encerramento das perguntas sem resposta cujo dia foi resolvido. `app/docs/CORTES.md:764-766` |
-| APP-AVISOS-E-CHAMADOS-1912-0955 | Exige vinculação de mensagens e cobranças na entrada das fases MSG-2/3. O encerramento após aprovação segue indefinido. `app/docs/CORTES.md:803-807` |
-
-Há uma distinção importante. O coletor existente já responde que a premissa da cobrança apontando para J aprovada está regularizada. Isso estabelece sua elegibilidade para retratação, enquanto o alcance obrigatório do ato de aprovação permanece em aberto. `app/chamados/models.py:1353-1368`, `app/ponto/services/justificativa.py:222-229`.
-
-**LEI FALTA: quando a origem histórica de uma J já é uma cobrança encerrada, a aprovação deve também encerrar o envelope e/ou a nova cobrança viva vinculada à mesma J, preservando as guardas existentes da retratação?** `app/ponto/services/justificativa.py:163-183,207-229`.
-
-## 3. BRIEF — F1 pronta para construtor
-
-```markdown
-OBRA: APP-MENSAGENS-MSG-0 — complemento F1 de x_1
-
-BASE: e3b107e69bf13fb63ffcf5fb36df95c6291a3f70
-(hash informado; identidade Git da cópia [nao verificado])
-
-ARQUIVOS
-- app/ponto/services/justificativa.py
-- app/ponto/tests/test_materializar_saida_caracterizacao.py
-- app/ponto/tests/test_resolver_f1a.py
-
-A REGRA
-Cada encerramento efetivo acrescenta uma unidade ao retorno.
-Contador, mensagem e trilha leem o mesmo resultado.
-L-002 e L-007 (app/docs/LEIS.md:60,65).
-
-Caso: envelope vivo e cobrança viva ligada à mesma J,
-ambos encerrados no fecho ampliado. O retorno é 2.
-(app/ponto/services/justificativa.py:222-229).
-
-O QUE MUDA
-- encerrar_chamado_de_origem devolve int, de 0 a N.
-  Cada retratar bem-sucedido soma 1.
-  (app/ponto/services/justificativa.py:207-229).
-- Corrigir a docstring, inclusive o caso de envelope
-  anteriormente encerrado com cobrança elegível viva.
-  (app/ponto/services/justificativa.py:189-206).
-- Materialização soma diretamente o inteiro ao contador
-  existente da cascata.
-  (app/ponto/services/justificativa.py:739-753).
-- Adequar o dublê do Resolver ao contrato inteiro.
-  (app/ponto/tests/test_resolver_f1a.py:165-169).
-
-FORA
-- Alcance da aprovação para origem em cobrança encerrada
-  e origem de outro módulo (app/ponto/services/justificativa.py:223).
-- Eleição, envio, cascata, travas, retenção, dinheiro e
-  escritores existentes (app/ponto/services/justificativa.py:16-40,
-  215-244; app/chamados/reconciliador.py:571-606).
-
-TESTES [nao verificado]
-RED pela porta de produção materializar_saida_retroativa
-(app/ponto/urls.py:44;
- app/ponto/tests/test_materializar_saida_caracterizacao.py:46-58).
-
-R1. Envelope vivo + batida_ausente viva apontando para J.
-Célula de D, contexto da cobrança em D+1.
-Provar ambos vivos à entrada do fecho ampliado.
-Após o POST, exigir ambos encerrados, duas retratações
-gravadas, auditoria chamados_fechados=2, descrição e
-mensagem com 2. HEAD informa 1 se ambos chegarem ao fecho.
-(app/ponto/services/justificativa.py:222-244,737-762).
-
-Montagem candidata: D=hoje, relógio antes do fim da escala,
-saída posterior à entrada e anterior ao relógio.
-O teto temporal do cartório permite preservar os alvos.
-(app/ponto/services/cartorio.py:2460-2465).
-Montagem integral [nao verificado]. Confirmar o RED com
-os sinais e escritores reais ativos.
-
-R2. Zero encerramentos, um encerramento e envelope já
-encerrado com cobrança viva. Exigir quantidade e estado.
-(app/ponto/services/justificativa.py:207-229).
-
-R3. Alvo retido por guarda existente. Contabilizar
-somente os sucessos e preservar o estado retido.
-(app/chamados/reconciliador.py:593-606).
-
-R4. Cobrança encerrada pela cascata e envelope pelo fecho
-ampliado. Exigir soma, sem duplicar o encerramento.
-Repetir o POST e comprovar a idempotência.
-(app/ponto/services/justificativa.py:690,737-753).
-
-R5. POST pelo Resolver dia e conferência da mensagem
-da materialização.
-(app/ponto/urls.py:58;
- app/ponto/services/veredito_celula.py:345-346;
- app/ponto/views.py:3549-3552).
-
-MUTANTES
-- M1. Retorno reduzido a bool.
-- M2. Consumidor volta a somar apenas 1 por retorno verdadeiro.
-- M3. Soma por tentativa, inclusive retratação recusada.
-- M4. Retorno antecipado quando a origem é envelope terminal.
-- M5. Contagem duplicada de cobrança já encerrada pela cascata.
-- M6. Descarte da contagem acumulada antes do fecho ampliado.
-Sítios: app/ponto/services/justificativa.py:207-229,737-753.
-
-leitores: app/ponto/services/justificativa.py:405, app/ponto/views.py:1826, app/ponto/services/justificativa.py:752, app/ponto/views.py:3320, app/ponto/services/veredito_celula.py:345, app/ponto/views.py:3552
-
-escritores: app/ponto/services/justificativa.py:222, app/ponto/services/justificativa.py:227, app/ponto/services/justificativa.py:739, app/ponto/services/justificativa.py:753, app/chamados/reconciliador.py:673, app/chamados/models.py:233, app/core/observ.py:137
-
-perguntas de lei: 0
-
-DECISOES:
-- D1. Retorno inteiro conta sucessos de retratar no ato
-  (app/chamados/reconciliador.py:593-606).
-- D2. A materialização soma esse retorno à cascata existente
-  (app/ponto/services/justificativa.py:737-753).
-- D3. Aprovação individual e lote conservam seus indicadores
-  de aprovação de J (app/ponto/services/justificativa.py:405,447;
-  app/ponto/views.py:1826-1845).
-- D4. Preservar o universo de encerramento da c22
-  (app/ponto/services/justificativa.py:215-229).
-
-LEI-AKITA: origem=app/ponto/services/justificativa.py:222-229; testemunha=app/chamados/reconciliador.py:593-606; RED=R1 por POST; quem-mais-le=leitores acima; juizes novos=0; padrao=Single Writer Principle (app/docs/GLOSSARIO.md:12)
-```
-
-Suíte, execução dos REDs, mutantes e identidade Git do HEAD [nao verificado]. Nenhum arquivo alterado. [nao verificado]
-
-## 19/12 14:19 · sessao 3bc35538c383 · - · - · origem=Ronald (tmux)
-
-## Censo de ponto e escala
-
-A entrada da obra exige medir colaboradores e dias, com limite de 10 colaboradores salvo dinheiro já exportado errado, e verificar correção pela origem. Nenhum sítio abaixo tem incidência atual demonstrada pelo dado fornecido. CLAUDE.md:233-238.
-
-O juiz de vínculo do dia é `vinculo_do_dia`, com carregadores existentes singular e plural. app/escala/alimentacao.py:240-298,301-327,346-370.
-
-| Sítio de produção | Pergunta e consequência | Entrada de obra |
-|---|---|---|
-| `piso_visual`, app/ponto/services/espelho.py:45-51 | O drawer pede duas competências e corta pela data inicial da escala ativa. Pode esconder dias do vínculo anterior. O cartão e espelho já protegem o período pedido. app/colaboradores/services/drawer.py:108-135, app/ponto/services/espelho.py:1295-1302, app/docs/LEIS.md:87. | Correção na origem do recorte. Impacto [nao verificado]. |
-| `resumo_escala`, app/ponto/services/espelho.py:204-244 | Cabeçalho usa hoje, inclusive em competência antiga, imprime tipo, posto e horários. app/ponto/views.py:201-222, app/templates/ponto/espelho.html:134-145. A autoridade do período responde pelo dia final em app/ponto/services/espelho.py:1125. | Possível aviso indicando referência atual. Impacto [nao verificado]. |
-| `apurar_colab`, app/escala/services/furos_diarios.py:18-51 | Régua suspeita atual cala todos os dias pedidos até ontem. O escritor pode apagar FuroDiario de vínculo anterior confiável. app/ponto/portas/celula.py:1877-1905. Juiz da régua app/escala/regua_defesa.py:618-631, composição diária existente app/chamados/juizes.py:575-582. | Correção na origem do leitor. Impacto [nao verificado]. |
-| `universo_empresa`, app/escala/services/furos_diarios.py:289-321 | Ativos sem linha de apuração são classificados pela escala de hoje. A porta recebe referência histórica em app/relatorios/views.py:1677-1705. `eh_dia_trabalho` já respeita a célula existente, app/escala/models.py:1216-1243. | Medir mudança da classe; já existe decisão pendente sobre `sem_dia` quando o juiz diz trabalho, app/escala/services/furos_diarios.py:319-321. |
-| `impacto_da_troca`, app/escala/services/impacto_troca.py:22-48 | Compara furos desde o início solicitado, limitado a 60 dias, até ontem. O vínculo atual pode alterar a previsão sem célula e a âncora reaproveitada. A célula existente já manda em `eh_dia_trabalho`. app/escala/models.py:1216-1243. Aviso da porta em app/colaboradores/services/vinculo.py:167-177. | Correção na origem da previsão, impacto [nao verificado]. |
-| `reconciliar_fantasmas`, app/ponto/management/commands/reconciliar_fantasmas.py:168-194 | Usa escala ativa no diagnóstico textual de dia passado. Decisão de fechar já usa o núcleo, :229-240. Cron somente alarme, app/config/crons.py:427. | Decisão já correta quanto a este sítio. Diagnóstico e incidência [nao verificado]. |
-| `detectar_intervalo_ausente`, app/ponto/management/commands/detectar_intervalo_ausente.py:116-144 | Gate por existência de escala ativa pode impedir reconciliação do acervo. `furos_intervalo` já lê DNA/ata, :29-87. Emissão aposentada, :154-167. Cron somente alarme, app/config/crons.py:533. | Medir reconciliações realmente omitidas, [nao verificado]. |
-| `censo_fase_12x36 --curar`, app/ponto/management/commands/censo_fase_12x36.py:404-428 | Usa template ativo no POST de correção da virada passada, apesar de consultar vínculo da virada com `escala_vigente`. Cron usa `--lavrar`, app/config/crons.py:692-693; ramo manual :268-269. | Correção na origem do POST. Uso manual e impacto [nao verificado]. |
-
-### Seleções por lote
-
-- `montar_resumos`, app/ponto/services/fechamento_lista.py:67-85,97-98,135: coluna escala e indicador sem escala usam ativos atuais; cálculo da prontidão e juiz do TXT já usam histórico. app/ponto/views.py:1174,1199-1201.
-- `ranking`, app/escala/services/furos_diarios.py:116-157: contribuição de cada FuroDiario ao template depende dos vínculos ativos atuais. Chamador de produção [nao verificado].
-- `contra_o_template`, app/escala/management/commands/celulas_contra_o_template.py:25-40: vigia de células geradas usa template ativo para dias antigos. Interpretar diferença como diagnóstico, não dinheiro.
-- `_jornada_que_mente`, app/escala/services/cadastro_realidade.py:270-327: comparação C2 da jornada declarada atual com dias antigos. O cálculo de períodos valida a geradora, mas continua usando template recebido para o intervalo. app/ponto/juiz_batida.py:249-259,375,417,438.
-- `observado_meio_periodo`, app/escala/services/meio_periodo.py:120-219: observa fins de semana passados sob template/posto atual, pode atribuir necessidade de corrigir template errado. Porta app/api/views_mensageria.py:1391-1397.
-- `fechar_chamados_meio_periodo`, app/ponto/management/commands/fechar_chamados_meio_periodo.py:44-82,95-113: candidatos ao fechamento são escolhidos pelo template atual, mesmo que fato anterior. Aplicação efetiva [nao verificado].
-- `bordas_do_realizado`, app/ponto/services/bordas_realizado.py:54-89: modo livre atual para vigiar dias da competência corrente, inclusive passados. Porta app/ponto/management/commands/bordas_realizado.py:23-25.
-- `pares_abaixo_do_piso`, app/ponto/services/piso_intervalo.py:18-71: vigia na janela requerida usa modo de intervalo e marcos do ativo atual. Porta app/api/views_mensageria.py:161.
-
-### Sítios já resolvidos ou de outro efeito
-
-- `regen_exportada`: já seleciona cobertura por cadastro, planeja trechos por vínculo e explicita ambiguidades. app/ponto/portas/regen_exportada.py:225-280.
-- `faltas_de_hoje`: pergunta hoje, pela definição e pelo instante recebido. app/ponto/services/faltas_de_hoje.py:28-42.
-- `abriu_nao_bateu`: helper recebe data, mas produção usa hoje. app/ponto/services/abriu_nao_bateu.py:104-140,182-203.
-- `worklist`: o gap já vem da ata. O posto é rótulo atual, explícito no inventário anterior. app/ponto/worklist.py:11-35,54-75, app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:193-194.
-- `diff_espelho_alimentacao`: ativo é baseline deliberada de comparação. app/ponto/management/commands/diff_espelho_alimentacao.py:87-111.
-
-O maior efeito efetivo exige a sonda. A fatia de apuração de furos tem consequência persistida demonstrável por leitura, tanto no cron quanto após alteração de vínculo. app/escala/services/furos_diarios.py:89-102, app/colaboradores/services/pos_vinculo.py:86-93, app/ponto/portas/celula.py:1890-1905. A quantidade atual permanece [nao verificado].
-
-_5063 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5066 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
