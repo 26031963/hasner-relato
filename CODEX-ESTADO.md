@@ -1,7 +1,184 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:20** · publicado em **19/12/2026 02:19** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:20** · publicado em **19/12/2026 02:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:20 · sessao 3352326a9cff · - · - · origem=Ronald (tmux)
+
+| BACKLOG | Causa | Resultado e destino | Origem, peça padrão e dona |
+|---|---|---|---|
+| 2487 | ESTRUTURA | MEDIR. A2 prioriza ausência pendente. Teste injeta combinação artificial, e a tela utiliza o veredito real. `app/ponto/precedencia.py:46–78,273–280,381–398`, `app/ponto/tests/test_espelho_decidiu_icone.py:185–189,235–244`. | Aviso na classe do dia, pela fonte única já usada. ESPURIA-TELA-C11, `app/docs/BACKLOG.md:2484–2485`. |
+| 2490 | ESTRUTURA | MEDIR. Recusa preservada, comentário incorreto. Título genérico deliberado em `app/templates/ponto/partials/_decidiu_icone.html:9`. Autoridade em `app/ponto/services/dia_decidido.py:400–404,484–488`. Os 22 rejeitados não constituem censo causal. | Aviso ou correção de comentário na origem. ESPURIA-TELA-C11, `app/docs/BACKLOG.md:2490`. |
+| 2493 | ESTRUTURA | MEDIR. Escritores diretos seguem vivos em `app/ponto/services/entrada_sincronizada.py:43–47` e `app/ponto/services/triagem_batida.py:619–626`. Universo D3 e retenção na porta `app/ponto/services/justificativa.py:289–322,363–425`. | Single Writer, porta existente. DST-L2-JZ1, `app/docs/BACKLOG.md:2420`. |
+| 2496 | ESTRUTURA | MEDIR. Risco declarado de aborto integral pelo PostgreSQL. `app/ponto/services/regularizacao.py:87–104,124–135`, `app/ponto/signals.py:198–204`, `app/ponto/services/justificativa.py:117–132,167–171`. | Ordenação de locks e transação atômica na porta. DST-L2-JZ1, `app/docs/BACKLOG.md:2496`. |
+| 2506 | ESTRUTURA | MEDIR. Login público herda SessionAuthentication. `app/api/views.py:209–216`, `app/api/views_core.py:192–199`, `app/config/settings/base.py:34–41`. | Policy Enforcement Point, na configuração de autenticação da rota. LOGIN-PUBLICO-HERDA-SESSAO, `app/docs/BACKLOG.md:2506`. |
+| 2518 | ESTRUTURA | MEDIR. Alimentação classificada da V3 neutraliza calendário intermitente, o teste literal V3 de 12 h permanece ausente. `app/ponto/calculador/alimentacao.py:613–617`, `app/ponto/tests/test_feriado_um_juiz.py:831–855`, `app/ponto/tests/test_s6_intermitente_feriado.py:115–137`. | Teste parametrizado pela regra. V3-BATERIA-DE-CASOS-PELA-REGRA, `app/docs/BACKLOG.md:1763`. |
+| 2519 | ESTRUTURA | MEDIR. Flag sem efeito no intermitente por calendário vazio. `app/ponto/motor_calculo_v2.py:3881–3885,3995–4006`. | Aviso pelo padrão de efeito parcial já existente, `app/core/regua_cct.py:103–124`. S6-INTERMITENTE-FERIADO-CURA-A, `app/docs/BACKLOG.md:2516`. |
+| 2520 | ESTRUTURA | MEDIR. Divergência de prosa, comportamento já declarado por `app/ponto/motor_calculo_v2.py:1076–1087,3881–3885`. | Aviso documental em `app/core/contrato_feriado.py:33–38`. S6-INTERMITENTE-FERIADO-CURA-A, `app/docs/BACKLOG.md:2516`. |
+
+Colaboradores, minutos e exportada errada de todas as oito linhas [nao verificado].
+
+Sondas na competência 12/2026 e repetição na 11/2026, universo integral, conforme filtro causal.
+
+- 2487/2490. Em sombra, `app/ponto/services/espelho.py:1258` e `:301–342`, A2 e `do_dia`. Censo de perda de classe com pedido aberto e de rejeição sem rótulo explícito, conferindo renderização, colabs/dias e rubricas.
+- 2493/2496. Em sombra, reprodução dos atos reais de sincronização, triagem e DP com `pendentes_do_vinculo`, `retencao_da_retratacao` e transações concorrentes de regularização. Contar seleções divergentes, rejeições indevidas, deadlocks e minutos resultantes. `app/chamados/reconciliador.py:442–468`, `app/chamados/services/fecho_runtime.py:146–175`.
+- 2506. Censo de todos POST de login e replay de cookies/CSRF em sombra. Identificar colabs efetivamente bloqueados, cruzar perda de batida com minutos. Limite de observabilidade em `app/core/views.py:1182–1209`, trilha CSRF durável apenas para POST de batida.
+- 2518/2519/2520. Em sombra, `app/ponto/management/commands/diff_calculador.py:416–425`, filtrar vínculo intermitente e feriado real, separar par de 720 minutos, contar diferenças de horas normais, HE100 e dobra. Vigência da classificação desde 11/2026, `app/folha/export.py:385`.
+
+Comparação de exportada pelo juiz já existente em `app/ponto/services/fechamento.py:1867` e leitores em `app/folha/porta_export.py:374`.
+
+## 19/12 02:20 · sessao 2df172e139f1 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/ponto/turnos.py:2001
+
+## Cura B2
+
+A construção está restrita aos três arquivos autorizados.
+
+- O pareamento original mantém a borda em D+2 00:00. Havendo entrada aberta com PK e batidas adicionais dentro do envelope, ocorre um segundo pareamento com cópias independentes e os mesmos insumos. `app/ponto/turnos.py:1984-2016`
+- Somente o turno fechado com a mesma PK de entrada pode substituir o aberto. A substituição é recusada se compartilhar alguma PK com outro turno do segmento. `app/ponto/turnos.py:2017-2024`
+- A borda adicional é inclusiva e deriva de `ENVELOPE_FECHO_SEGUNDOS`. `app/ponto/turnos.py:2010-2013`
+
+## RED esperado na BASE
+
+`app/ponto/tests/test_o142_turno_invariante_na_janela.py:288::test_MORDE_virada_de_vinculo_com_saida_em_d_mais_2`
+
+Na BASE, o segmento A exclui S pela borda superior (`app/ponto/turnos.py:1986-1992`, numeração original). O segmento B forma o par, mas o descarta pelo filtro de `data_turno` (`app/ponto/turnos.py:2001-2004`, numeração original). A primeira falha esperada é a ausência da PK de S na asserção da linha 296.
+
+| Caso | Resultado exigido pelo teste | [nao verificado]
+|---|---|
+| 1.530 min | Fechado em D, C9 de 1.530/732 |
+| 1.560 min | Fechado em D, C9 de 1.560/732 |
+| 1.561 min | Separado, ambas as PKs presentes |
+| D2 | Fecho em S1, 1.380 min |
+| PK compartilhada | Entrada permanece aberta e S1 órfã |
+
+`app/ponto/tests/test_o142_turno_invariante_na_janela.py:288-364`. Execução [nao verificado].
+
+## D2 — Controle e colisão
+
+Pela leitura do caminho de fechamento normal da main representada no anexo x_5, S2 já desaparece. No segmento B, S1 torna-se interna, S2 fecha o turno pertencente a D e o filtro descarta esse turno. A perda de S2 fica como saldo. `app/ponto/turnos.py:459-472,1514-1517,2003-2004`. Identidade com a main implantada [nao verificado].
+
+O controle adicional inclui uma entrada aberta na véspera para garantir que L4 alcance o segundo pareamento. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:337-350`
+
+A colisão foi construída com marcos 23:00–22:00, E às 12:00 de D+1, S1 às 12:00:30 e S2 às 00:30 de D+2. S1 é órfã no primeiro julgamento e seria interna no segundo. A guarda recusa a substituição que repetiria essa PK. `app/ponto/turnos.py:459-472,1510-1513,2018-2023`, `app/ponto/tests/test_o142_turno_invariante_na_janela.py:352-364`. Execução [nao verificado].
+
+## Mutantes
+
+Cada diff é independente, preparado sobre a candidata, com três linhas de contexto. As mordidas descritas são esperadas pela leitura do código. Execução [nao verificado].
+
+### L1 — Retirar a busca da saída
+
+Morre no subcaso de 1.530 minutos, pela PK ausente. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:296`
+
+```diff
+diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -2004,7 +2004,7 @@
+                       if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
+         abertos = [i for i, t in enumerate(seg_turnos)
+                    if t.aberto and t.entrada is not None and t.entrada.pk is not None]
+-        if abertos:
++        if False:
+             # Busca a saída faltante até o envelope contado da meia-noite seguinte ao segmento.
+             # O novo julgamento usa cópias próprias: os turnos já fechados mantêm seus carimbos.
+             b_hi_fecho = timezone.make_aware(datetime.datetime.combine(
+```
+
+### L2 — Retirar a identidade da entrada
+
+Morre no subcaso `mesma PK de entrada`. Escolhe o turno anterior já fechado, a guarda de colisão recusa a substituição e o turno de D permanece aberto. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:327-335`
+
+```diff
+diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -2016,7 +2016,7 @@
+                          if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
+                 for i in abertos:
+                     fechado = next((t for t in novos if not t.aberto and t.entrada is not None
+-                                    and t.saida is not None and t.entrada.pk == seg_turnos[i].entrada.pk), None)
++                                    and t.saida is not None), None)
+                     if fechado is not None and not any(
+                             _pks_do_turno(fechado) & _pks_do_turno(t)
+                             for j, t in enumerate(seg_turnos) if j != i):
+```
+
+### L3 — Borda superior exclusiva
+
+Morre no subcaso `borda superior da carga inclusiva`, cuja S está exatamente à meia-noite de D+1 mais 26 horas. O teto declarado de 27 horas permite esse fecho normal. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:320-325`
+
+```diff
+diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -2010,7 +2010,7 @@
+             b_hi_fecho = timezone.make_aware(datetime.datetime.combine(
+                 seg_fim + datetime.timedelta(days=1), datetime.time.min)) + datetime.timedelta(
+                     seconds=ENVELOPE_FECHO_SEGUNDOS)
+-            extras = [b for b in bs if b_hi_dt <= b.timestamp <= b_hi_fecho]
++            extras = [b for b in bs if b_hi_dt <= b.timestamp < b_hi_fecho]
+             if extras:
+                 novos = [t for t in parear_turnos([_copy.copy(b) for b in seg_bs + extras], **insumos)
+                          if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
+```
+
+**L3b — Mutação complementar do limite de duração do pareador.** Morre no subcaso de 1.560 minutos. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:292-318`
+
+```diff
+diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1449,7 +1449,7 @@
+                 _separa = _vao_fecho > _teto_fecho
+                 if _separa:
+                     _aviso_pendente = False
+-                    if _vao_fecho <= ENVELOPE_FECHO_SEGUNDOS:
++                    if _vao_fecho < ENVELOPE_FECHO_SEGUNDOS:
+                         _dia_fecho = _data_do_turno(cur["entrada"], _vespera_fecho, b, cont_max_s)
+                         _m_jornada = (marcos_por_dia or {}).get(_dia_fecho)
+                         _teto_jornada, _do_dia_jornada = _teto_do_fecho(_m_jornada, cur["entrada"], b)
+```
+
+### L4 — Devolver o segundo pareamento inteiro
+
+Morre no controle D2 com `aberto_anterior=True`. A saída passa de S1 para S2, produzindo 1.530 minutos contra os 1.380 exigidos. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:337-350`
+
+```diff
+diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -2014,13 +2014,7 @@
+             if extras:
+                 novos = [t for t in parear_turnos([_copy.copy(b) for b in seg_bs + extras], **insumos)
+                          if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
+-                for i in abertos:
+-                    fechado = next((t for t in novos if not t.aberto and t.entrada is not None
+-                                    and t.saida is not None and t.entrada.pk == seg_turnos[i].entrada.pk), None)
+-                    if fechado is not None and not any(
+-                            _pks_do_turno(fechado) & _pks_do_turno(t)
+-                            for j, t in enumerate(seg_turnos) if j != i):
+-                        seg_turnos[i] = fechado
++                seg_turnos = novos
+         out.extend(seg_turnos)
+     out.sort(key=lambda t: t.data_turno)
+     return out
+```
+
+## D4 — Comentários
+
+Corrigidos em `app/escala/services/cadastro_realidade.py:78,107,120` e `app/ponto/turnos.py:1522`.
+
+Redação sugerida para o Opus em `app/config/crons.py:556-558`:
+
+> Lavra os pares acima do teto do dia, separados ou fechados com aviso, para a lista Cadastro x Realidade (C9). A situação é declarada pelo pareador. Aqui só se grava.
+
+## Entrega
+
+A leitura AST dos três arquivos foi concluída com sucesso. Django não foi executado. RED, GREEN, mutantes, suíte e medida financeira B1/B3 permanecem [nao verificado]. [nao verificado]
+
+`LEI-AKITA: origem=app/ponto/turnos.py:1984, testemunha=ENVELOPE_FECHO_SEGUNDOS e data_turno, RED=test_o142_turno_invariante_na_janela virada de vinculo com saida em D+2, quem-mais-le=turnos_do_colab e pares_separados_pelo_teto, juizes novos=0, padrao=juiz unico`
 
 ## 19/12 02:20 · sessao 4ef9031d0684 · - · - · origem=Ronald (tmux)
 
@@ -1255,283 +1432,4 @@ Regra comum para todas as sondas de competência: universo integral por empresa,
 
 **Total: 26/26 dívidas.** A ausência de medida causal válida impede fechar o destino definitivo destas linhas, conforme `app/docs/CORTES.md:724` e `CLAUDE.md:233-240`.
 
-## 19/12 02:03 · sessao 07bb767a4cd5 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir REDs, mutantes e suite | onde: app/ponto/tests/test_pisos_adesao_f5.py:196
-
-## 1. Cura e diff por arquivo
-
-| Arquivo | Diff | Alteração |
-|---|---:|---|
-| `emitir_furo_retroativo.py:60-65` | +2/-2 | Piso extraído do próprio mapa histórico. |
-| `supra_juiz.py:110-115` | +2/-4 | Piso e contagem extraídos do mesmo mapa. |
-| `reconciliar_grade.py:104-107` | +4/-5 | Uma carga histórica em lote para todos os colaboradores selecionados. |
-| `test_pisos_adesao_f5.py:89-339` | +126/-10 | Sete casos de corrida, dois de universo F20 e um controle da primeira PK. |
-
-As asserções existentes foram preservadas. O observador do lote passou a acompanhar o retorno da autoridade utilizada pela produção. `app/ponto/tests/test_pisos_adesao_f5.py:307-339`.
-
-### D1 — Contraexemplo confirmado
-
-Uma S de intervalo às 00h01, seguida de E às 00h02 e S às 07h50, produz este mapa histórico, reproduzido em memória pelo juiz real.
-
-| PK | Dia julgado |
-|---|---|
-| 3 | 21/11 |
-| 1 | 20/11 |
-| 2 | 20/11 |
-
-A primeira PK apurável tem dia **21/11**, enquanto o menor dia é **20/11**. A marca de intervalo sem turno conserva o dia civil. O par posterior pertence à véspera. `app/ponto/turnos.py:319-331,1333-1383,3105-3114`.
-
-Por isso, os três comandos utilizam a primeira resposta do mapa, cuja ordem é estabelecida pela carga `(timestamp, pk)` e preservada pela projeção. `app/ponto/turnos.py:3162-3163,3187,3105-3114`.
-
-### D2 — Lote
-
-`reconciliar_grade` entrega todos os colaboradores selecionados à carga histórica. Quem possui marca viva recebe o piso daquela carga. A ausência de histórico mantém o piso ausente. `app/ponto/management/commands/reconciliar_grade.py:104-115`.
-
-## 2. RED-CERTO
-
-A interposição utiliza `patch.object(..., wraps=interpor)`.
-
-- Nos classificadores, a alteração ocorre depois da resposta histórica e antes da seleção da primeira PK existente na base. `app/ponto/tests/test_pisos_adesao_f5.py:196-237`.
-- Na grade, ocorre imediatamente antes da carga histórica, quando a base já selecionou as primeiras PKs. `app/ponto/tests/test_pisos_adesao_f5.py:239-276`.
-- F20 inclui retratada dentro do pad e primeira viva fora dele. `app/ponto/tests/test_pisos_adesao_f5.py:278-290`.
-
-Execução dos REDs com banco e morte efetiva dos mutantes [nao verificado].
-
-## 3. Mutantes de produção
-
-Os oito blocos abaixo passaram individualmente por `git apply --check` contra a cópia construída. A certificação comportamental cabe ao Code.
-
-### M1 — Reintroduzir a segunda consulta no emissor
-
-Testes que devem matar o mutante: [nao verificado]
-
-- `test_RED_B1_furo_gravada_entre_leituras`
-- `test_RED_B1_furo_retratada_entre_leituras`
-
-A primeira PK recém-gravada fica ausente do mapa, ou a primeira marca retratada desaparece da consulta posterior. O piso esperado D+2 perde-se. `app/ponto/tests/test_pisos_adesao_f5.py:196-231`.
-
-```diff
---- a/app/ponto/management/commands/emitir_furo_retroativo.py
-+++ b/app/ponto/management/commands/emitir_furo_retroativo.py
-@@ -62,7 +62,8 @@
-             if not contagem_por_dia:
-                 continue
-             # O mapa histórico preserva a ordem (timestamp, pk) das marcas apuráveis.
--            adesao = next(iter(dias_por_batida.values()))
-+            _p = batidas_apuraveis(c).order_by('timestamp', 'pk').first()
-+            adesao = dias_por_batida.get(_p.pk) if _p else None
-             # T4.2-LEITOR (01/09): pergunta a CELULA. Enquanto montasse a grade,
-             # este passe perguntava com uma fonte e o cartorio respondia com
-             # outra — a mesma discordancia que o T6.1 curou no supra_juiz.
-```
-
-### M2 — Reintroduzir a segunda consulta no supra-juiz
-
-Testes que devem matar o mutante: [nao verificado]
-
-- `test_RED_B1_supra_gravada_entre_leituras`
-- `test_RED_B1_supra_retratada_entre_leituras`
-
-O teste exige o piso D+2 e a classificação real `FURO_PRE_ADOCAO`. `app/ponto/tests/test_pisos_adesao_f5.py:196-237`.
-
-```diff
---- a/app/ponto/management/commands/supra_juiz.py
-+++ b/app/ponto/management/commands/supra_juiz.py
-@@ -112,7 +112,8 @@
-             if not contagem_por_dia:
-                 continue
-             # A primeira marca apurável vem do mesmo histórico da contagem, em ordem (timestamp, pk).
--            adesao = next(iter(dias_por_batida.values()))
-+            _p = batidas_apuraveis(c).order_by('timestamp', 'pk').first()
-+            adesao = dias_por_batida.get(_p.pk) if _p else None
-             # CASA-CHAMADO-C1 (lei 25/10 15:1x (a)): "o dia acabou?" e a juiza do dia encerrado, pela janela.
-             from ponto.turnos import dias_encerrados
-             _enc = dias_encerrados(c, ini, fim, agora=agora, motivos=True)
-```
-
-### M3 — Separar novamente identidade e julgamento na grade
-
-| Teste | Motivo esperado do RED | [nao verificado]
-|---|---|
-| `test_RED_B1_grade_gravada_entre_leituras` | Piso antigo D+2 produz duas pré-adesões. Esperada uma. |
-| `test_RED_B1_grade_primeira_viva_gravada_entre_leituras` | Seleção inicial vazia perde a primeira viva de D+1. |
-| `test_RED_B1_grade_retratada_entre_leituras` | PK retratada perde a resposta, apesar da S viva em D+2. Esperadas duas pré-adesões. |
-
-`app/ponto/tests/test_pisos_adesao_f5.py:255-276`.
-
-```diff
---- a/app/ponto/management/commands/reconciliar_grade.py
-+++ b/app/ponto/management/commands/reconciliar_grade.py
-@@ -101,10 +101,11 @@
-         if o['limit']:
-             colabs = colabs[:o['limit']]
-         colabs = list(colabs)
--        from ponto.turnos import _carregar_dias_das_batidas
--        historicos = _carregar_dias_das_batidas([c.pk for c in colabs])
--        # Cada mapa histórico preserva a ordem (timestamp, pk) da mesma carga apurável.
--        piso = {cid: next(iter(dias.values())) for cid, (_, dias) in historicos.items() if dias}
-+        from ponto.turnos import batidas_apuraveis, dias_das_batidas_identificadas
-+        primeiras = list(batidas_apuraveis(None).filter(colaborador_id__in=[c.pk for c in colabs])
-+                         .order_by('colaborador_id', 'timestamp', 'pk').distinct('colaborador_id'))
-+        dias_por_batida = dias_das_batidas_identificadas(primeiras)
-+        piso = {b.colaborador_id: dias_por_batida.get(b.pk) for b in primeiras}
- 
-         self.stdout.write('[%s] reconciliar_grade  empresa=%s  janela %s..%s  universo=%d'
-                           % ('APPLY' if apply else 'SHADOW', emps, win0, ref, len(batted)))
-```
-
-### M4 — F20 no supra-juiz
-
-Teste `test_RED_F20_supra_retratada_no_pad_primeira_viva_fora`. A consulta crua admite o colaborador indevidamente. `app/ponto/tests/test_pisos_adesao_f5.py:278-283`.
-
-```diff
---- a/app/ponto/management/commands/supra_juiz.py
-+++ b/app/ponto/management/commands/supra_juiz.py
-@@ -104,7 +104,8 @@
-         fim_pad = _tz.make_aware(dt.datetime.combine(pad_fim + dt.timedelta(days=1), dt.time.min))
-         # A janela do mapa anterior exigia ao menos uma marca física no pad.
-         # Conserva esse universo antes de pedir o mapa histórico completo.
--        marcas_na_janela = batidas_apuraveis(None).filter(
-+        from ponto.models import Batida
-+        marcas_na_janela = Batida.objects.filter(
-             colaborador_id=OuterRef('pk'), timestamp__gte=inicio_pad, timestamp__lt=fim_pad)
-         for c in Colaborador.objects.filter(empresa_id=o['empresa'], situacao='ativo').filter(Exists(marcas_na_janela)):
-             dias_por_batida = dia_das_batidas(c, None, None)
-```
-
-### M5 — F20 no emissor
-
-Teste adicional `test_RED_F20_furo_retratada_no_pad_primeira_viva_fora`, pela mesma regra do universo. `app/ponto/tests/test_pisos_adesao_f5.py:285-290`.
-
-```diff
---- a/app/ponto/management/commands/emitir_furo_retroativo.py
-+++ b/app/ponto/management/commands/emitir_furo_retroativo.py
-@@ -54,7 +54,8 @@
-         fim_pad = _tz.make_aware(dt.datetime.combine(pad_fim + dt.timedelta(days=1), dt.time.min))
-         # A janela do mapa anterior exigia ao menos uma marca física no pad.
-         # Conserva esse universo antes de pedir o mapa histórico completo.
--        marcas_na_janela = batidas_apuraveis(None).filter(
-+        from ponto.models import Batida
-+        marcas_na_janela = Batida.objects.filter(
-             colaborador_id=OuterRef('pk'), timestamp__gte=inicio_pad, timestamp__lt=fim_pad)
-         for c in Colaborador.objects.filter(empresa_id=o['empresa'], situacao='ativo').filter(Exists(marcas_na_janela)):
-             dias_por_batida = dia_das_batidas(c, None, None)
-```
-
-### M6 — Menor dia no emissor
-
-Teste `test_controle_piso_primeira_pk_com_dia_maior_que_o_minimo`. O piso esperado D+1 vira D. `app/ponto/tests/test_pisos_adesao_f5.py:292-304`.
-
-```diff
---- a/app/ponto/management/commands/emitir_furo_retroativo.py
-+++ b/app/ponto/management/commands/emitir_furo_retroativo.py
-@@ -62,7 +62,7 @@
-             if not contagem_por_dia:
-                 continue
-             # O mapa histórico preserva a ordem (timestamp, pk) das marcas apuráveis.
--            adesao = next(iter(dias_por_batida.values()))
-+            adesao = min(dias_por_batida.values())
-             # T4.2-LEITOR (01/09): pergunta a CELULA. Enquanto montasse a grade,
-             # este passe perguntava com uma fonte e o cartorio respondia com
-             # outra — a mesma discordancia que o T6.1 curou no supra_juiz.
-```
-
-### M7 — Menor dia no supra-juiz
-
-Mesmo controle, no subteste do supra-juiz. `app/ponto/tests/test_pisos_adesao_f5.py:301-304`.
-
-```diff
---- a/app/ponto/management/commands/supra_juiz.py
-+++ b/app/ponto/management/commands/supra_juiz.py
-@@ -112,7 +112,7 @@
-             if not contagem_por_dia:
-                 continue
-             # A primeira marca apurável vem do mesmo histórico da contagem, em ordem (timestamp, pk).
--            adesao = next(iter(dias_por_batida.values()))
-+            adesao = min(dias_por_batida.values())
-             # CASA-CHAMADO-C1 (lei 25/10 15:1x (a)): "o dia acabou?" e a juiza do dia encerrado, pela janela.
-             from ponto.turnos import dias_encerrados
-             _enc = dias_encerrados(c, ini, fim, agora=agora, motivos=True)
-```
-
-### M8 — Menor dia na grade
-
-Mesmo controle. A pré-adesão de D desaparece. `app/ponto/tests/test_pisos_adesao_f5.py:305`.
-
-```diff
---- a/app/ponto/management/commands/reconciliar_grade.py
-+++ b/app/ponto/management/commands/reconciliar_grade.py
-@@ -104,7 +104,7 @@
-         from ponto.turnos import _carregar_dias_das_batidas
-         historicos = _carregar_dias_das_batidas([c.pk for c in colabs])
-         # Cada mapa histórico preserva a ordem (timestamp, pk) da mesma carga apurável.
--        piso = {cid: next(iter(dias.values())) for cid, (_, dias) in historicos.items() if dias}
-+        piso = {cid: min(dias.values()) for cid, (_, dias) in historicos.items() if dias}
- 
-         self.stdout.write('[%s] reconciliar_grade  empresa=%s  janela %s..%s  universo=%d'
-                           % ('APPLY' if apply else 'SHADOW', emps, win0, ref, len(batted)))
-```
-
-Os controles F20 e de primeira PK protegem regras existentes na base. Seu RED é esperado sob os respectivos mutantes. `app/ponto/tests/test_pisos_adesao_f5.py:278-305`.
-
-## 4. Catracas
-
-Medição pelas funções reais, antes e depois da alteração.
-
-| Medida | Antes | Depois |
-|---|---:|---:|
-| J | 30 | 30 |
-| P | 83 | 83 |
-| E | 55 | 55 |
-| Pareadores | 9 | 9 |
-| Derivações de dia | 47 | 47 |
-| A1 | 6 | 6 |
-| A2 | 15 | 15 |
-| B1 | 44 | 44 |
-| B2 | 165 | 165 |
-| Composição | 54 | 54 |
-
-Identidades, multiplicidades, composição e `CLASSIFICAR` iguais. Diferenças de sítios vazias. `app/ponto/tests/test_contract_no_batida_date.py:430-437`, `app/core/medida_turno_do_par.py:335-453`.
-
-## 5. Verificação
-
-**129 testes sem banco passaram**, distribuídos pelos seguintes selos. [nao verificado]
-
-- `app/ponto/tests/test_e4b_c5_sem_banco.py:153`
-- `app/ponto/tests/test_cadastro_futuro_sem_banco.py:318`
-- `app/ponto/tests/test_os6_lastro_sem_banco.py:24`
-- `app/ponto/tests/test_dia_batida_leitores_c10.py:16`
-- `app/ponto/tests/test_dia_batida_reconciliacao_c4.py:19`
-
-Os três arquivos de dublês previstos no brief dispensaram alterações.
-
-Suíte Django, REDs com banco, morte comportamental dos mutantes e impacto financeiro [nao verificado]. [nao verificado]
-
-## 6. LEI-AKITA
-
-- Origem: os três comandos de piso.
-- Testemunha: `app/ponto/turnos.py:3027-3061`.
-- Consumidor: `app/ponto/supra_juiz.py:314,385-420`.
-- Juízes novos: **0**.
-- Padrão: Single Source of Truth.
-
-**Perguntas de lei: 0.**
-
-## 19/12 02:03 · sessao 6627bb0dfa46 · - · - · origem=Ronald (tmux)
-
-| BACKLOG | Causa | Resultado | Obra dona | Prova |
-|---|---|---|---|---|
-| 2293 | ESTRUTURA | MEDIR. Prazo vencido retorna à fila, mas permanece oculto pela partição. Fonte única e Clock Injection. | ESMERIL-V2 | verbos.py:48-51; painel.py:190,324-331; tarefa_do_dia.py:833; PROMPTS.md:1918 |
-| 1371 | ESTRUTURA | AVISO. Selos, recuperação em memória e autor cobertos. Resta rótulo impreciso. | O261-E | test_o261e_f2_ramo_e_i20.py:12,197-198,266; test_o261e_f2_fila.py:184-234; models.py:3861-3864,3932-3945 |
-| 2758 | ESTRUTURA | AVISO. Substring no teste. Contador real deduplica os alvos. Fitness function. | FIO-E0-V4-E4A-2 | test_selo_emissor_fio_mudo.py:272; disparar_perguntas_competencia.py:77-126,200-201 | [nao verificado]
-| 2201 | ESTRUTURA | MEDIR. Ordem inversa das travas permanece. | MAPA-TRAVAS | vinculo.py:1053-1073; cadastro_futuro.py:52-66; celula.py:267-279,726-737; BACKLOG.md:2829 |
-| 2701 | ESTRUTURA | AVISO. Permissão curada, compatibilidade histórica intencional, repetição da leitura de protestos permanece. Projeção reconstruível. | FDS-FERIAS-COM-BATIDA-PORTA | views.py:994-1002; portas_retencao.py:14-21,123-126,397-403; test_os6_fio_unico_sem_banco.py:587-597; test_retrato_porta_pelo_motivo.py:491-524 |
-| 2964 | ESTRUTURA | MEDIR. Falha de carimbo admite retorno zero, janela fixa e margem estreita. Shadow mode. | CRON-NAO-CABE-SOMBRA-87-MIN | sombra.sh:526,529-542; trava.sh:25-37; crons.py:241,385-387,801-803; pipeline_placar.py:19-37 |
-| 2292 | ESTRUTURA | AVISO. Papel de medida explicitamente declarado. Projeção reconstruível. | ESMERIL-V2 | espelho_verdade.py:24-33,61,94,181,200-219 |
-| 2703 | ESTRUTURA | AVISO. Guarda textual parcial; extensão e agente misto são escolhas expressas. Instrumento. | ESMERIL-DA-FABRICA | codex_pergunta.sh:329,345-356,414-416; CLAUDE.md:245-248; BACKLOG.md:2703,2965-2966 |
-| 2754 | ESTRUTURA | MEDIR. Alarme de negócio visível individualmente e omitido na agregação. | CRON-NAO-CABE-SOMBRA-87-MIN | pipeline_placar.py:63-84,132-150,171-176; crons_quebrados.py:1-7,46 |
-
-Números de produção, minutos e exportações incorretas [nao verificado]. Sondas e referências detalhadas encaminhadas à consolidação.
-
-_4710 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4712 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

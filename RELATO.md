@@ -978,6 +978,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:12 colhido B3-SOLTA-INSTAVEL inteira_p9/r.rc (02:10 rc=3): nao aberta, dependia da volta_p9c
 - 02:12 colhido MOTOR-LE-O-TURNO construtor_n1l/r.rc (02:11 rc=0): nada alterado; parou na condicao D2 do pedido, porque alargar a borda para todos os turnos podia trocar a saida de um turno ja fechado (exemplo: 1.380 min virariam 1.530). Decisao tecnica (PARADA 5, a cura mais restritiva): so a entrada que sobrou aberta procura a saida no envelope de 26 h. DESPACHO MOTOR-LE-O-TURNO: n1m -> Codex
 - 02:14 colhido REGISTRO-LIMPO peneira/r4/r.rc (02:13 rc=0): lote r4, 26 achados, a medir por causa; entra no relato da peneira
+- 02:16 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_f8/r.rc (02:16 rc=0): volta verde no 75fe478ac; recorte_f8 segue, e verif_f8 e inteira_f8 abrem quando ele fechar verde
+- 02:16 B3-SOLTA-INSTAVEL: volta_p9d largou 02:14 com a carga de 5 min em 7,88
+- 02:16 colhido REGISTRO-LIMPO peneira/r3/r.rc (02:16 rc=0): lote r3, achado 26; entra no relato da peneira
+- 02:17 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_f4m/r.rc (02:16 rc=0): volta verde no a45c340df; verif_f4m e inteira_f4m abertos
+- 02:19 colhido APP-MENSAGENS-MSG-0 verif_j2/r.rc (02:17 rc=0): 1 bloqueio (a reemissao C2 consulta a cobranca viva antes da trava e outra pode nascer no meio) e 9 de fila. DECISAO TECNICA: a consulta entra sob a trava comum que `abrir` ja pega; volta c7 aberta
+- 02:19 PUXADA APP-MENSAGENS-MSG-0 c7 -> vaga 2
+- 02:19 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_j1/r.rc (02:17 rc=0): 20.812 testes verdes no 5db2f1f28 (arvore da volta anterior; a f21 tem inteira propria)
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
