@@ -1192,6 +1192,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 05:18 colhido REGISTRO-LIMPO nove_sombra/r.rc (05:17 rc=0): script unico das sondas pronto; 1 curada no caso original, 4 com cura parcial ou a conferir, 4 abertas; leitura do script antes de rodar na sombra.
 - 05:20 colhido MOTOR-LE-O-TURNO construtor_n1r/r.rc (05:18 rc=0): 4 linhas em 2 arquivos, so rotulos internos e o registro; ruff limpo; junta a main 1cce2d11c; volta_n1r no ar.
 - 05:25 colhido APP-MENSAGENS-MSG-0 volta_c10/r.rc (05:25 rc=0): volta verde na c10 8fc63937b, 20863 testes.
+- 05:36 colhido APP-MENSAGENS-MSG-0 recorte_c10/r.rc (05:35 rc=0): controle verde (60 testes), RED vermelho (4 falhas), 4 de 4 mutantes mortos; verif_c10 e inteira_c10 abrem sozinhos.
+- 05:38 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_f11/r.rc (05:38 rc=0): volta verde na f11 1185c4f58, 20806 testes; espera recorte_f10 e recorte_f11 para abrir verif_f11 e inteira_f11.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
