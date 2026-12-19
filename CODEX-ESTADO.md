@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 01:59** · publicado em **19/12/2026 01:59** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:00** · publicado em **19/12/2026 02:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:00 · sessao cb2bf5f8cfbe · - · - · origem=Ronald (tmux)
+
+A sonda deve comparar **main c4a379f9b e candidata n1k**, usando a mesma fotografia da sombra e o universo integral de `universo_da_competencia`, por empresa e competência. A identidade das árvores permanece [nao verificado]. `app/ponto/services/fechamento.py:505-566`, `app/ponto/janelas.py:66-69`.
+
+- **A:** confrontar as entradas pelos PKs das batidas, associadas aos timestamps dos períodos, e ler `resultado.dia_da_jornada`. A main pode atribuir D ao período aberto das 09:01, mesmo sem pagar minutos. A candidata passa a pagar no mesmo D. Portanto é necessário informar também os fechamentos com aviso cujo dia financeiro diverge do dia declarado e os pares seguintes cujo dia financeiro mudou. `app/ponto/adaptador_motor.py:71-81`, `app/ponto/motor_calculo_v2.py:2663-2707,2742-2744`.
+- **B:** obter todos os turnos históricos por `turnos_do_colab(c,None,None)` e usar as assinaturas de `julgar_evento_da_batida`. Contar separadamente os turnos desaparecidos que perderam PKs e aqueles legitimamente consumidos pelo fechamento autorizado. A união histórica dos PKs evita que um deslocamento entre competências pareça perda. `app/ponto/turnos.py:1907-1922,3263-3275,3316-3320`.
+- **C:** calcular HE50 + HE100 − HE100_feriado por dia financeiro, somente entre períodos que integram as rubricas pagas, cruzando decisões vigentes. Somar os aumentos positivos diários sem compensação por reduções de outros dias. A dobra promovida de folga-feriado fica excluída por construção. `app/ponto/motor_calculo_v2.py:345-357`, `app/ponto/services/gestao_he.py:69-95`, `app/ponto/services/fechamento.py:1216-1238`.
+
+`autoridade_do_periodo(c,ini,fim,competencia=(2026,mes))` fornece os períodos e seus dias com a alimentação real da folha. Seu ramo sem escala exige identificação de lacunas de cobertura. `app/ponto/services/espelho.py:1029,1220-1255`.
+
+A forma de DIFF existente contém as três colunas GRAVADO, HOJE e NOVO, mas `medir` aceita mutações e restringe o universo aos fechamentos gravados. Reutilizar o cálculo somente leitura e a comparação das três colunas, com `propagar_falha=True` e `lavrar_dias_pagos=False`. `app/ponto/services/diff_frota.py:7-12,21-22,61-88`, `app/ponto/services/fechamento.py:648-676`.
+
+A execução futura pode usar duas cópias montadas para leitura conforme `bin/sonda_leitura.sh:229-240`, com usuário leitor previamente provisionado e transação `READ ONLY`, conforme `bin/sombra.sh:244-260`. A sonda e os números da candidata atual continuam [nao verificado]. Nenhuma execução Django ou alteração de arquivo foi realizada.
+
+## 19/12 02:00 · sessao c649395034ad · - · - · origem=Ronald (tmux)
+
+**B3 permanece pendente de medida financeira.**
+
+- O anexo x_9 comprova a ausência do quarto N9 nas geometrias medidas, inclusive pelas pontas do dia inteiro. A cobertura é de 92.365 dias-colaborador pelo pareador, mas há 10.019 dias sem fatia julgada pelo motor. A equivalência declarada alcança n1i, e a recontagem da n1k está [nao verificado]. `x_9_prova_sem_produtor.md:1-6`.
+- Os outros três N9 continuam alcançáveis pelas configurações admitidas em produção. Falta medir ativação, vigência, ponta de saída, piso, extra declarada, previsto e decisão viva no dia financeiro. `app/colaboradores/models.py:58-75,101-120`, `app/ponto/motor_calculo_v2.py:1509-1592,1825-1948,3147-3162`.
+- O residual diário deve ser `HE50 + HE100 − HE100_feriado` quando inexiste autorização vigente daquele dia. A autorização é por dia e `minutos_na_decisao` é fotografia, não limite. `app/ponto/models.py:1322-1358`, `app/ponto/services/gestao_he.py:69-108`.
+- Calcular pela autoridade real, `autoridade_do_periodo(colab, ini, fim, competencia=(2026, mes))`, usando `periodos_do_resultado(resultado, ft=False)` para HE paga e `resultado.dia_da_jornada[id(p)]`. As folgas promovidas a feriado acrescentam valores iguais a HE100 e HE100_feriado, cancelando-se no residual. `app/ponto/services/espelho.py:1029-1254`, `app/ponto/calculador/nucleo.py:367`, `app/ponto/services/fechamento.py:1217-1238`.
+- Somar somente os aumentos positivos do residual por colaborador e dia, sem compensá-los por reduções em outros dias. O limite de pouso é zero, conforme `x_6_aval_1320.txt:3`. [nao verificado]
+- O DIFF mensal atual parte do gravado, omite colaboradores sem `FechamentoMensal` e agrega por colaborador e rubrica. Precisa ser acompanhado da medida diária e da cobertura real das fatias. `app/ponto/services/diff_frota.py:61-88,101-119`, `app/ponto/services/fechamento.py:438-444`.
+
+Nenhum arquivo foi alterado e nenhuma sonda foi executada.
+
+## 19/12 02:00 · sessao 68b08f86b82f · - · - · origem=Ronald (tmux)
+
+**B1.** A herança de 241 minutos do caso 09:01 já ocorre na main perante a entrada aberta. A candidata fecha o período e passa a calcular minutos no dia financeiro anteriormente herdado. A decisão continua indexada pelo dia D+1 do pareador. `app/ponto/adaptador_motor.py:71-81`, `app/ponto/motor_calculo_v2.py:1039-1054,1719,1837,2663-2693,3044-3049`.
+
+A variante do predecessor pendente cria uma regressão de pertença: a main tem `_prev_fim=None`; a candidata materializa a saída anterior e habilita a herança de 180 minutos. Há caminho de produção sem ata. `app/ponto/turnos.py:1458-1480,1527-1547`, `app/ponto/motor_calculo_v2.py:551-579,619-624,659-686,2707`.
+
+Nenhum dos 18 pares modificados apresenta vão comprovado de até seis horas no raspado. O único caso mostrado é 879, com 180 minutos, preservado pelo D1. `x_8_medida_19_pares.txt`, `app/ponto/turnos.py:1458-1466`. A ausência de outras ocorrências na candidata atual está [nao verificado].
+
+**B2.** A perda é regressão criada pela obra. A cura mínima consiste em ampliar a carga superior do segmento em `_turnos_do_colab_puro` para cobrir o envelope existente de 26 horas após a última meia-noite do segmento, conservando o filtro por `data_turno`. O histórico já carrega todas as batidas. `app/ponto/turnos.py:390,1984-2006,3201-3268`.
+
+RED ORM com vínculo A terminando em D, B começando em D+1, E D 23:00 e S D+2 00:30, DNA 21:30–05:42, sem ata. Exigir um turno D com ambas as PKs, uma C9 de 1.530/732 minutos, nenhuma ponta perdida ou duplicada. Mutante restaura o limite D+2 00:00. O teste F atual exercita somente cópias de instâncias. `app/ponto/turnos.py:73-89,292-316,1984-2006`, `app/ponto/tests/test_col129_par_separado_pelo_teto.py:104-114`.
+
+A perda silenciosa bloqueia independentemente da contagem da frota. `CLAUDE.md:162-167`. A ocorrência na frota e execução dos REDs estão [nao verificado].
 
 ## 19/12 01:59 · sessao 0eeb7c282d2d · REGISTRO-LIMPO · leitura · origem=Code
 
@@ -1093,51 +1134,4 @@ AST e `git diff --check` passaram. Ruff indisponível localmente, suite e mutant
 
 LEI-AKITA: origem=fixtures dos dois testes, testemunha=escala/alimentacao.py::vinculos_dos_dias, RED=volta_f4l (1 erro, 1 falha), quem-mais-le=nenhum, juizes novos=0, padrao=juiz unico. [nao verificado]
 
-## 19/12 01:51 · sessao 36fdf98a8bad · - · - · origem=Ronald (tmux)
-
-Os sete itens têm causa estrutural. A medida atual estratificada continua pendente.
-
-- **1402:** rateio curado, leitor residual fora da lavratura. Dona O140. `app/folha/export.py:169`, `app/docs/RELATO-ARQUIVO.md:1539-1548`.
-- **1593:** migração parcial, relatório normal já consulta o juiz de desligamento. Dona O134/DOSSIES. `app/relatorios/services.py:124-130`, `app/folha/export.py:930`.
-- **1787:** duplicação permanece na pontualidade v3. Dona O280. `app/ponto/calculador/alimentacao.py:318`, `app/ponto/calculador/regras.py:278-284`.
-- **2744:** trilha da VOLTA curada, IDA residual. Dona REVERTER-DIA-SEM-RECALCULO. `app/ponto/management/commands/aplicar_col900.py:207-252`.
-- **2845:** DNA cru e instante sem fuso permanecem. Dona TIPO-NA-FONTE. `app/ponto/management/commands/gerar_celulas.py:68-69`, `app/ponto/services/lastro.py:165-177`.
-- **1550:** plano B permanece. Dona O68. O número histórico mistura dias e chamadas de motor. `app/ponto/motor_calculo_v2.py:594-623`, `app/ponto/management/commands/plano_b_no_dinheiro.py:20-29`.
-- **2328:** defeito permanece, medida histórica zero na competência 11 e decisão de somente registrar. Competência anterior e situação atual [não verificado]. `app/ponto/motor_calculo_v2.py:3199-3205`, `app/docs/RELATO.md:10929`.
-
-Sondas detalhadas encaminhadas ao agente principal. Nenhum arquivo alterado.
-
-## 19/12 01:51 · sessao 3340cb6e9cd4 · - · - · origem=Ronald (tmux)
-
-Conferidas as seis dívidas.
-
-- **MEDIR — ESTRUTURA:** 2330, 2350, 2702, 2235 e 2788. Os defeitos remanescentes têm prova no código, mas o impacto causal de frota permanece [nao verificado].
-- **LISTA AO DP — CADASTRO:** 2837, por decisão expressa sobre os 16 lançamentos históricos SOLO, sem substituto identificado. `app/docs/RELATO-ARQUIVO.md:47629,47634`. A quantidade de colaboradores e minutos permanece [nao verificado].
-
-As provas, obras donas, padrões candidatos e sondas foram encaminhados ao agente principal. Nenhum arquivo foi alterado.
-
-## 19/12 01:50 · sessao d47a4fc08e1c · - · - · origem=Ronald (tmux)
-
-| BACKLOG linha | obra | já faz | colabs | minutos | exportada errada | cabe na origem | destino | obra dona | prova |
-|---|---|---|---|---|---|---|---|---|---|
-| 2693 | APP-MENSAGENS-MSG-0 | ESTRUTURA. Juiz da cobrança existe, mas ambos os escritores permanecem. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, escritor único. Aviso insuficiente. Padrão Single Writer Principle. | MEDIR | APP-MENSAGENS (MSG-1..4) | app/api/views.py:1946-1994, app/ponto/views.py:1679-1727, app/ponto/services/justificativa.py:16, app/chamados/juizes.py:2505, app/docs/CORTES.md:528, app/docs/BACKLOG.md:2693-2694 |
-| 2562 | E1-FILA-V2-3-A-6 | ESTRUTURA. V2-3 permanece como acesso direto, efeito depende da entrega do dono pela porta. V2-4 já captura relógio único, mas não o repassa ao juiz. V2-5 curado. V2-6 retirado. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, pela entrega do dono e relógio na porta existente. Aviso insuficiente. | MEDIR | FIO-E0-V4-E1-ENTRADAS | app/chamados/juizes.py:921,654, app/chamados/management/commands/backfill_veredito_lavrado.py:94-106, app/config/crons.py:926, app/docs/CORTES.md:683, app/docs/GRADE-MESTRA.json:578 |
-| 2565 | E1-FILA-V2-2-OUTRAS-PORTAS | ESTRUTURA. Ordem global e fecho transitivo existem, escritores ainda alcançam universos locais. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, fecho antes da escrita. Single Writer Principle. | MEDIR | FIO-E0-V4-E1-ENTRADAS | app/chamados/models.py:324,3239, app/chamados/services/materializacao.py:2348-2388, app/chamados/services/disputa_emissao.py:1030, app/docs/BACKLOG.md:2565, app/docs/GRADE-MESTRA.json:575 |
-| 2606 | REGULARIZAR-TRAVA-PELO-DIA | ESTRUTURA. Disputa de qualquer dia barra lote antes da iteração dos itens. | [nao verificado] | [nao verificado] | [nao verificado] | Aviso pré-lote ajuda. A guarda precisa julgar pelo dia do item. Aggregate Root. | MEDIR | RAIZ-DA-DISPUTA F1 | app/chamados/services/regularizacao_ext.py:37,118-128, app/chamados/juizes.py:974, app/docs/PROMPTS.md:2158, app/docs/BACKLOG.md:2606 |
-| 2695 | APP-MENSAGENS-BECO-ACEITE-AGENDA | ESTRUTURA. Aceite específico funciona no detalhe, mas mensagem livre da API e do fio só registra ocorrência. | [nao verificado] | [nao verificado] | [nao verificado] | Aviso com acesso ao detalhe mitiga. Ação canônica de aceite já existe. Peça de mercado específica [nao verificado]. | MEDIR | APP-MENSAGENS | app/colaboradores/views.py:2500-2542, app/chamados/views.py:495,1079-1163, app/api/views.py:956-984, app/chamados/services/acoes_chamado.py:84, app/escala/services/agenda.py:39, app/docs/BACKLOG.md:2695 |
-
-**Medidas históricas:** 2693 registrou 579 chamados, dos quais 339 com cobrança viva em 11/11. Em 18/12, sonda de leitura encontrou 463 pendentes de 177 colabs, 126 colab-dias recusados em 65 colabs e 127 justificativas ambíguas em 66 colabs com vínculo correto. Os números carecem de estratificação por competência, minutos e repetição anterior. app/docs/BACKLOG.md:2693, app/docs/RELATO.md:10380,10400,10429.
-
-2565 tem acervo A3=0 registrado em 09/11. 2606 e 2695 têm casos-prova individuais. app/docs/BACKLOG.md:2565,2606,2695.
-
-**Sondas agrupadas**
-
-- 2693/2695: universo integral de chamados, justificativas e agendas pelos dias das competências 12/2026 e 11/2026. Comparar cobrança real com C8, origem e ponteiro da justificativa, mensagens do titular, ocorrência `agenda_respondida` e proposta vinculada. Escritores somente na sombra. app/ponto/services/justificativa.py:16, app/chamados/juizes.py:2505, app/chamados/services/acoes_chamado.py:84.
-- 2562/2565/2606: universo integral de colaboradores, disputas, chamados, perguntas e lotes confirmados nas mesmas competências. Comparar juiz com dono relido e relógio único, conjuntos locais com fecho transitivo, guarda de regularização com pergunta viva do dia. Ensaios concorrentes e materialização na sombra. app/chamados/juizes.py:756,974, app/chamados/services/trava_do_colaborador.py:103, app/chamados/services/disputa_emissao.py:1030, app/chamados/services/regularizacao_ext.py:37.
-- Para ambas, validar filtro causal com FP/FN zero, contar colabs únicos e minutos por rubrica, repetir na competência anterior sem ajuste. Comparar devido com exportado pelo recálculo em leitura (`calcular_devido=True`) e exportadores existentes. app/docs/CORTES.md:724, app/ponto/services/fechamento.py:648, app/folha/export.py:802,879.
-
-Causas comuns: 2693/2695, portas do colaborador com operações divergentes, dona APP-MENSAGENS. 2562 V2-6/2565, ordem das travas, dona FIO-E0-V4-E1-ENTRADAS. app/docs/BACKLOG.md:2693-2695,2562-2565, app/docs/GRADE-MESTRA.json:575,578.
-
-Total parcial: **5 MEDIR**.
-
-_4682 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4685 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -954,6 +954,18 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:54 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_j1/r.rc (01:53 rc=0): bloqueia 1, fila 8; antes eram 4 bloqueios, todos curados ou saldo. O novo: o piso de adesao sai de duas leituras e uma batida gravada entre elas deixa o piso vazio (emitir_furo_retroativo.py:59-80, supra_juiz.py:110-128, reconciliar_grade.py:104-108)
 - 01:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: construtor_f21 (piso e universo do mesmo retrato + mordida do item 8) -> Codex; PUXADA -> vaga 1; inteira_j1 segue so para achar outros vermelhos
 - 01:55 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4m/r.rc (01:55 rc=0): controle 65 testes verdes, mutante morto por 7 falhas; volta_f4m segue rodando e abre verificador e inteira
+- 01:57 colhido MOTOR-LE-O-TURNO verif_n1k/r.rc (01:55 rc=0): bloqueia 3, fila 7; absorcao do par seguinte curada; ficam heranca do dia pago fora do envelope, par que some na virada de vinculo e HE nova sem prova de frota
+- 01:57 LACO MOTOR-LE-O-TURNO: verif_n1g e verif_n1k no mesmo arquivo (app/ponto/turnos.py), 3 e 3 bloqueios; sem construtor novo ate a decisao do Codex
+- 01:57 DESPACHO MOTOR-LE-O-TURNO: laco_n1k (decisao pela lei viva, quanto afeta e script de sonda) -> Codex leitura
+- 01:58 colhido INTERVALO-PRE-ASSINALADO-CONTRATO leitura_f8/r.rc (01:57 rc=0): a main tem a mesma omissao; a janela recusa o dia pela L-084 e nao publica; dinheiro nao muda, a lista do admin fica muda
+- 01:58 DECIDIDO PELA LEI L-084 e aval INTERVALO-PERGUNTA-A-L084-1812-1145: o motor publica o dia em CADASTRO x REALIDADE | contestavel
+- 01:58 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: f8 (um publicador, um item por dia, 5 mutantes) -> Codex construtor
+- 01:59 colhido B3-SOLTA-INSTAVEL volta_p9b/r.rc (01:58 rc=1): unico vermelho test_rm_com_guarda; a copia tinha app/logs e app/media vazias, criadas pela sessao as 00:55; nada da obra. Verificador, mutantes e inteira nao abriram (01:58 rc=3)
+- 01:59 B3-SOLTA-INSTAVEL volta_p9c no ar na mesma arvore 382022dc4, sem as duas pastas; selo_rm_p9c confirma a causa ao lado
+- 02:01 colhido REGISTRO-LIMPO peneira/d3/r.rc (01:59 rc=0): lote 3 de dinheiro, 18 dividas de estrutura, todas a medir, com 4 sondas descritas; entra no relato da peneira
+- 02:01 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8 relargadas na mesma espera, sem criar app/logs e app/media vazias na copia (a causa do vermelho da volta_p9b)
+- 02:01 colhido B3-SOLTA-INSTAVEL selo_rm_p9c/r.rc (02:01 rc=0): mesmo selo, mesma arvore 382022dc4, verde e sem aviso; causa do vermelho da volta_p9b confirmada
+- 02:01 colhido REGISTRO-LIMPO peneira/d4/r.rc (01:59 rc=0): lote 4 de dinheiro; entra no relato da peneira
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
