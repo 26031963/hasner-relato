@@ -1,5 +1,5 @@
 DESENHO PREVISTO-ZERADO-SEM-GUARDA: lei=escritor unico pergunta=o previsto_em so morre pelos dois invalidadores do fechamento, e a c16 protege so eles? sim app/ponto/services/fechamento.py:2019 -- aval LIBERA-B3-PREVISTO-1812-2400
-AVISO: CLEAR devido desde 04:25
+AVISO: CLEAR devido desde 04:29
 PERGUNTA DE DESENHO: BO-ROTULO-TERCEIRO-VOCABULARIO -- (19/12 03:18) o B3 armou em 18/12 17:26 por 3 voltas reprovadas pelo Codex (17/12 18:18, 17/12 19:25, 18/12 17:16); nenhuma reprovacao do opus final, entao ERRO-BOBO nao solta e so o Ronald libera. Desenho de agora (f4n ed031b468): o dono do dia e o que o C19 responde, e resumo, gaveta, lista e aviso datado leem essa mesma resposta. Prova: verif_f4n 0 bloqueio e 1 fila, 4 mutantes mortos, inteira 20.748 testes OK; opus final APROVADO 03:22, 0 bloqueio e 4 filas. O desenho vale e a obra pode pousar quando a inteira da juncao com a main der verde?
 lei: SELOS-LENTOS-CENSO-300 | pode reabrir a obra, que esta no ar desde 18/12, para deixar mais leve o selo do censo? NUMEROS: 423,4 s medidos as 02:39 contra teto de 420 s; a B3-SOLTA esta parada por isso e atras dela ESMERIL, PISTA-PESO, LIMPEZA-3, ESCADA, PUBLICADOR e EC141. LIDAS E NAO RESPONDEM: ESMERIL-MAPA-DO-RUNNER-1812-1240 diz PROIBIDO construir e mudar bin/, e so deixou terminar o pouso que ja saiu; SELOS-LENTOS-JA-1712-2020 autorizou so o barateamento do git, ja aplicado; B3-SOLTA-PRAZO-CUMPRIDO-1912-0050 limita a p9 ao vermelho da p8b e proibe mexer no teto. (A) abrir uma volta so em bin/tests/test_censo_antes_da_vaga.sh, com os 168 mutantes e o teto de 420 s intactos: custo = 1 construtor, verificador, inteira e opus final; o ganho ainda nao foi medido. (B) nao abrir: custo = a B3-SOLTA e as seis atras dela seguem paradas. Recomendo (A). Laudo: logs/avais/ESMERIL-MAPA-DO-RUNNER-1812-1240/r.md
 lei: REGISTRO-LIMPO | qual registro e a fonte unica das obras? O aval REGISTRO-LIMPO-1812-1830 item 4 manda o contrato voltar ao chat antes de construir. (A) BACKLOG e a fonte, GRADE deriva pelo ID e PENDENTES aponta a dona, 10 a 12 arquivos (recomendada); (B) GRADE e a fonte, 12 a 16 arquivos. NUMEROS: 271 obras da GRADE ja sairam ou morreram no BACKLOG; 242 sitios sem obra dona. Contrato: logs/REGISTRO-LIMPO/fonte_unica/r.md secao 5
@@ -1144,6 +1144,19 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 04:25 colhido APP-MENSAGENS-MSG-0 inteira_j3/r.rc (04:24 rc=0): 20858 testes verdes em e04fe00d3; leitura final aberta e pouso_j3 armado, so pousa com APROVADO na arvore b13cfc6d2.
 - 04:25 DESPACHO APP-MENSAGENS-MSG-0: leitura final da j3 -> opus.
 - 04:25 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_a2/r.rc (04:24 rc=0): so o lint (1 linha de teste), drawer.py identico ao provado no recorte_a1, ruff verde; commit 76edf5a47 na copia; volta_a2 no ar, verde abre verificador e inteira.
+- 04:28 colhido MOTOR-LE-O-TURNO recorte_n1p/r.rc (04:27 rc=1): 130 de 131 verdes; caiu so o registro da composicao (funcoes novas de turnos.py fora da lista congelada), nenhum minuto.
+- 04:28 colhido MOTOR-LE-O-TURNO volta_n1p/r.rc (04:27 rc=3): nao aberto, o controle nao ficou verde.
+- 04:28 colhido MOTOR-LE-O-TURNO verif_n1p/r.rc (04:27 rc=3): nao aberto, o controle nao ficou verde.
+- 04:28 colhido MOTOR-LE-O-TURNO inteira_n1p/r.rc (04:27 rc=3): nao aberto, o controle nao ficou verde.
+- 04:28 DESPACHO MOTOR-LE-O-TURNO: n1q, so o registro da catraca -> Codex | mutantes_n1p (mesma producao) -> suite.
+- 04:31 colhido INTERVALO-PRE-ASSINALADO-CONTRATO leitura_f9/r.rc (04:28 rc=0): DECIDIDO PELA LEI L-032, L-020 e O235: as cinco assercoes antigas estao erradas, o codigo certo; perguntas de lei 0 | contestavel.
+- 04:31 colhido INTERVALO-PRE-ASSINALADO-CONTRATO falhas_f9/r.rc (04:27 rc=1): das 57 falhas sobram 5, exatamente as cinco decididas.
+- 04:31 colhido APP-MENSAGENS-MSG-0 pouso_j3/r.rc (04:29 rc=2): nao publicou; leitura final REPROVADA (ACHADO) por um ponto, a corrida de reconciliador.py:1031. A reducao a saldo nao tinha prova completa; vai a cura.
+- 04:31 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: f10 (2 controles + 5 casos) -> Codex.
+- 04:31 DESPACHO APP-MENSAGENS-MSG-0: c10 (releitura sob a trava, dois sentidos) -> Codex.
+- 04:32 colhido MOTOR-LE-O-TURNO construtor_n1q/r.rc (04:30 rc=0): quatro nomes registrados, numeros iguais; commit c79b24b2f; volta_n1q no ar.
+- 04:32 colhido LASTRO-FAIXA-SEM-DEFAULT volta_h4/r.rc (04:30 rc=1): testes de dez modulos vizinhos caem, a maioria por duble que nao conhece o nome novo e por tipo de ausencia inventado na fixture.
+- 04:32 DESPACHO LASTRO-FAIXA-SEM-DEFAULT: h5 (falhas uma a uma, sem tocar assercao) -> Codex.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -14073,6 +14086,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 04:30:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4b4c16c9e0 (9715 car., na trilha privada)
 
 **19/12 04:10:36 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:db4fc648d4 (55 car., na trilha privada)
 
