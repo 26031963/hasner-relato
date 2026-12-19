@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 06:25** · publicado em **19/12/2026 06:25** (UTC-3)
+> Ultima resposta processada: **19/12/2026 06:32** · publicado em **19/12/2026 06:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 06:32 · sessao 7aa7a8f8f693 · - · - · origem=Ronald (tmux)
+
+**Q3 — Prevalece o julgamento válido da lavra atual.**
+
+- L-061 manda o consumidor ler a lâmpada. L-099 exige coerência entre os consumidores do mesmo dado. `app/docs/LEIS.md:97,124`.
+- O comentário de 23/10 estabelece que o C2 só cobra o que a emissão cobra, exigindo protesto cobrável. `app/chamados/reconciliador.py:1068-1082`.
+- O corte de 31/10 expressamente manda consultar a ata deste julgamento. A exposição da ata e do veredito em curso foi criada precisamente porque consultar o julgamento anterior gerava decisões erradas. `app/docs/CORTES.md:547`, `app/ponto/services/cartorio.py:69-87`.
+- O comentário de falha na nomeação do marco protege a cobrança quando a tentativa falha. A sonda demonstrou julgamento novo que concluiu `nunca_bateu`, hipótese distinta. `app/chamados/reconciliador.py:892-907`, anexo x_11.
+
+**Q4 — Existe uma regressão temporal potencial na parcial.**
+
+A lei JUIZ-PERIODO-DA-PARCIAL determina que ausência parcial declarada com fato novo emite. Sem fato novo, vai à lista. Ausência parcial sem período permanece na lista. `app/docs/CORTES.md:506,510`, `app/ponto/services/cartorio.py:424-455`.
+
+A cadeia causal é demonstrável:
+
+1. `julgar_colab` captura o julgamento anterior e o relógio antes do corpo. `app/ponto/services/cartorio.py:1105-1113`.
+2. A emissão interna consulta essa referência temporal. `app/ponto/services/cartorio.py:2076-2077,2093-2112,2147-2156`.
+3. O escritor grava a ata atual e `julgada_em=agora`. `app/ponto/services/cartorio.py:2183-2215`, `app/ponto/portas/celula.py:1817-1838`.
+4. Ao retornar, o cartório restaura o contexto anterior. Fora de julgamento, os leitores devolvem o carimbo persistido e `agora=None`. `app/ponto/services/cartorio.py:90-108,1263-1266,2481-2485`.
+5. O C2 pergunta novamente pela parcial, usando esse carimbo recém-gravado como limite inferior estrito da busca de fatos novos. `app/chamados/reconciliador.py:1093-1101,1184-1198`, `app/ponto/services/cartorio.py:383-421,450-455`.
+
+Logo, a releitura pode produzir `PARCIAL_SO_LISTA` após a própria lavra mesmo quando existia fato novo no início dela. Se a lavra já tornou B vivo, a costura dispensa esse veto. A incidência efetiva de cobrança devida perdida quando B permanece encerrado está [nao verificado]. `app/chamados/reconciliador.py:1192-1198`.
+
+O selo COBPARC v7 atual monta a ata pronta e o contexto temporal manualmente. Ele assegura o instante anterior dentro do ato, mas a chamada que relavra e retorna ao C2 precisa de RED próprio. `app/ponto/tests/test_cobparc7_instante_do_ato.py:62-92`.
+
+**Decisão C.** Preservar a revalidação da fotografia atual, corrigir a fixture incoerente e fazer a parcial pós-lavra receber a ata atual com os instantes próprios daquela lavra, conservando `parcial_so_lista` como predicado único. RED com parcial declarada e fato novo ou primeiro julgamento, sem cobrança viva após a lavra, exigindo emissão e destino. Controles sem fato novo e sem período exigem recusa. Mutante restaura a leitura do carimbo recém-gravado como julgamento anterior. Execução e custo [nao verificado]. `app/chamados/reconciliador.py:884-900,1083-1101,1184-1198`, `app/ponto/services/cartorio.py:424-455,1105-1113`.
 
 ## 19/12 06:25 · sessao 5564cc39d188 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -3244,14 +3271,4 @@ O dado de x_11 registra historicamente 2.853 dias R2 e redução de 171.180 minu
 
 A inteira, a prova na sombra e o opus final permanecem [nao verificado].
 
-## 19/12 05:45 · sessao 4d47b519559e · - · - · origem=Ronald (tmux)
-
-**B3.** Contar períodos com decisão `DETERMINADO`, pausa `modo='duracao'`, `estado='B1'`, desconto positivo, segmentos vazios, `base_integral_noturna=True` e HE50+HE100 positiva. Medir HE total menos HE noturna pelos campos publicados, estratificando `saida_da_base_da_he` e `regua_noturna[0]`. (`app/ponto/juiz_batida.py:255-271`, `:326-357`, `:1133-1134`; `app/ponto/motor_calculo_v2.py:213-225`, `:235-263`, `:1147-1166`.)
-
-**B5.** Observar a chamada real de `_valorar_pausa` para pausa fixa `UMA_PONTA` comprova que passou pela verificação de validação. Observar o retorno real de `_valoracao_intervalo_main` permite comparar o déficit histórico com `minutos_intrajornada_indenizada`. Na composição aberta, o histórico pode estar ausente. Estratificar flag, base efetiva bruta até/acima de 360, déficit publicado e histórico conhecido. O DIFF externo responde pelo delta de HE. (`app/ponto/juiz_batida.py:244-252`, `:285-323`, `:465-516`, `:758-783`, `:1131-1135`; `app/ponto/motor_calculo_v2.py:2138-2153`, `:2977-2986`.)
-
-**Saldo do split misto.** Sem cauda, a base mista é aferível por `0 < minutos_noturnos_relogio < _trabalhado_da_base_da_he(p)`, juntamente com o predicado de duração B1, HE positiva e flag integral falsa. Com cauda, a decisão publica descontos de base e noturno total, permitindo limites mediante o medidor existente `minutos_noturnos_dos_intervalos`. Os casos cuja mistura não puder ser comprovada devem aparecer como desconhecidos. (`app/ponto/motor_calculo_v2.py:121-196`, `:235-243`, `:282-286`; `app/ponto/juiz_batida.py:343-357`.)
-
-Os testes escritos ilustram B3, saldo misto e B5. (`app/ponto/tests/test_intervalo_reducao_f9.py:55-80`, `:96-106`.) Execução dos testes, incidência na sombra e deltas contra a main [nao verificado].
-
-_4838 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4839 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
