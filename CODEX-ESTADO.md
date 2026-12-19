@@ -1,7 +1,164 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:18** · publicado em **19/12/2026 13:18** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:21** · publicado em **19/12/2026 13:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:21 · sessao a67e93a21998 · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: bloqueia 2 | proximo: fechar a ordem global das travas e adequar a fixture sem banco | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:79
+
+## 1. Bloqueios
+
+**B1 — D2: ordem de aquisição entre transações.**
+
+O diff candidato estabelece Empresa → Colaborador → Ausência existente → TipoAusencia nos escritores canônicos. `app/ponto/services/ausencia.py:109,133,497,537,559,801`.
+
+Entretanto, existe um produtor fora de ARQUIVOS que mantém uma transação abrangendo vários colaboradores. O contraexemplo é:
+
+1. O comando de abandono lança uma falta para o colaborador A e conserva a trava do tipo até o commit. [nao verificado]
+2. O Resolver Dia trava o colaborador B e tenta lançar uma falta.
+3. O comando de abandono tenta adquirir a trava de B enquanto o Resolver espera pela linha do tipo.
+
+Sítios: `app/ponto/management/commands/marcar_abandono_provisorio.py:22,76,79,104` e `app/ponto/services/veredito_celula.py:365,367,501,505`.
+
+A ordem global exige antecipar as travas dos colaboradores desse lote. A construção dependente foi suspensa pela D2. Reprodução concorrente [nao verificado].
+
+**B2 — Fixture sem banco incompatível com D3.**
+
+`GradeNoturnaTest` simula a cobertura e `parciais_vigentes`, mas a fotografia fresca exige outra alimentação. O arquivo está fora de ARQUIVOS. É necessária uma adequação do dublê, preservando suas asserções. `app/ponto/tests/test_cobparc_marco_no_periodo.py:49,57,59,64`.
+
+## 2. Construção deixada na cópia
+
+| Entrega candidata | Sítio |
+|---|---|
+| Validação compartilhada de efeito, parcialidade e minutos | `app/ponto/services/ausencia.py:75,91` |
+| Cadastro transacional e proteção das referências, inclusive rejeitadas | `app/ponto/services/ausencia.py:2005,2019,2024` |
+| Admissão e edição sob a trava do cadastro | `app/ponto/services/ausencia.py:559,801` |
+| Aviso na porta do cadastro | `app/ponto/views_tipos_ausencia.py:94` |
+| Catálogo fresco, propagação de erro e resposta vazia | `app/ponto/catalogo/ausencias.py:240,269,277` |
+| Fotografia única de efeito, rótulo e parcialidade | `app/escala/utils.py:1310,1338` |
+| Impressão e ata v6 nos dois ramos do cartório | `app/ponto/services/cartorio.py:164,592,814,1485,1496,1630,1657` |
+| Projeção do efeito lavrado | `app/escala/services/leitor_celula.py:566` |
+| Três mapas comuns e interpretação das atas legadas | `app/ponto/services/dia_pago.py:399` |
+| Materialização mensal e diária | `app/ponto/services/fechamento.py:1321,1343,1461,1521` |
+| Prova positiva do previsto zero | `app/ponto/services/dia_pago.py:437,481,486` |
+| Prontidão e causa afastado | `app/folha/export.py:1244,1268`, `app/folha/causas.py:28,80,162` |
+| Categoria e apresentação de afastado | `app/folha/retrato_folha.py:296`, `app/templates/ponto/_fech_linha.html:6,37` |
+| Cartão com competência e recorte da prova | `app/relatorios/cartao_pela_celula.py:143,162,339` |
+
+A validade operacional dessas alterações permanece [nao verificado].
+
+## 3. REDs escritos
+
+| RED | Testemunha |
+|---|---|
+| R1 — Cadastro inválido, inativação, retirada da parcialidade e alteração válida | `app/ponto/tests/test_abono_le_catalogo.py:125,132,143,211` |
+| R2 — Quatro ordens concorrentes, cadastro recente e falha da leitura fresca | `app/ponto/tests/test_abono_a4_portas.py:156,344,429`; `app/ponto/tests/test_abono_le_catalogo.py:186,197` |
+| R3 — Ambas as entradas do Plano de Folgas | `app/ponto/tests/test_abono_a4_portas.py:293,296` |
+| R4 — Cartão, jornada desconhecida, ausência de escala, ata legada e vínculo | `app/relatorios/tests/test_lavratura_parcial.py:142,166,189,198,243,260` |
+| R5 — Matriz, fechamento, DiaPago, causa e prontidão | `app/folha/tests/test_abono_le_catalogo.py:55,92,100,113,135`; `app/ponto/tests/test_abono_le_catalogo.py:270,295,346` |
+| R6 — Transição INSS, idempotência, horizonte, entrega e cobrança encerrada | `app/ponto/tests/test_abono_a4_portas.py:59,107,118,178,208,239` |
+| R7 — Cobrança manual, passivo e vigia | `app/ponto/tests/test_abono_a4_portas.py:299,324` |
+
+Todos os REDs e seus motivos de falha na execução [nao verificado].
+
+As quatro fixtures da D7b foram adequadas, preservando suas asserções. `app/ponto/tests/test_lost_update_ausencia_c12.py:19`, `app/ponto/tests/test_lost_update_ausencia_c13.py:19`, `app/ponto/tests/test_ausencia_tipo_rejulga.py:24`, `app/ponto/tests/test_ausencia_doc_na_tela.py:22`.
+
+## 4. Mutantes para o rito RED-CERTO
+
+Os nove diffs abaixo descrevem mutantes independentes. Nenhum foi executado. O motivo esperado de cada morte está [nao verificado].
+
+**M1 — Cadastro aceita SUPRIME parcial.** `app/ponto/services/ausencia.py:82`
+
+```diff
+-    if tipo_ausencia.efeito == SUPRIME and tipo_ausencia.parcial:
+-        raise AusenciaInvalida('Tipo que suprime a jornada nao pode ser lancavel por minutos.',
+-                               codigo='suprime_parcial')
+```
+
+Mata: `test_cadastro_recusa_suprime_parcial_e_efeito_invalido`. O POST criaria o tipo incompatível. `app/ponto/tests/test_abono_le_catalogo.py:125`.
+
+**M2 — Cadastro permite inativação referenciada.** `app/ponto/services/ausencia.py:2025`
+
+```diff
+-        if not tipo_ausencia.ativo and referencias.exists():
+-            raise AusenciaInvalida('Tipo de ausencia em uso. Corrija as ausencias vinculadas antes de inativar.')
+```
+
+Mata: `test_cadastro_recusa_inativar_tipo_com_referencia_em_qualquer_estado`. `app/ponto/tests/test_abono_le_catalogo.py:132`.
+
+**M3 — Admissão sem trava da linha do tipo.** `app/ponto/services/ausencia.py:94`
+
+```diff
+-    cadastro = TipoAusencia.objects.select_for_update().filter(codigo=tipo).first()
++    cadastro = TipoAusencia.objects.filter(codigo=tipo).first()
+```
+
+Matam: as quatro provas concorrentes, pela ausência de espera comprovada em `pg_blocking_pids`. `app/ponto/tests/test_abono_a4_portas.py:429,432,435,438`.
+
+**M4 — Edição sem validação do cadastro.** `app/ponto/services/ausencia.py:801`
+
+```diff
+-    _validar_admissao_do_tipo(tipo, minutos=minutos)
+```
+
+Mata: `test_admissao_e_edicao_recusam_cadastro_invalido_e_minutos`. `app/ponto/tests/test_abono_le_catalogo.py:163`.
+
+**M5 — Grade consulta o catálogo em cache.** `app/escala/utils.py:1310`
+
+```diff
+-    cadastro = vigente(fresco=True) if _aus_por_dia else {}
++    cadastro = vigente() if _aus_por_dia else {}
+```
+
+Matam: a fotografia de efeito, rótulo e parcialidade e o lote com cadastro recente. `app/ponto/tests/test_abono_le_catalogo.py:197`, `app/ponto/tests/test_abono_a4_portas.py:156`.
+
+**M6 — Leitura fresca recorre ao congelado.** `app/ponto/catalogo/ausencias.py:277`
+
+```diff
+     if fresco:
+-        return _do_banco(fresco=True)
++        return _do_banco() or CATALOGO
+```
+
+Mata: `test_leitura_fresca_propaga_erro_e_retorna_vazio`. `app/ponto/tests/test_abono_le_catalogo.py:186`.
+
+**M7 — Prova do zero aceita jornada desconhecida.** `app/ponto/services/dia_pago.py:486`
+
+```diff
+-        if esc.eh_dia_trabalho(data, celulas=celulas, folgas=folgas, feriados=feriados) is not False:
++        if esc.eh_dia_trabalho(data, celulas=celulas, folgas=folgas, feriados=feriados) is True:
+```
+
+Matam: as provas de célula com `trabalha=None` e 12x36 sem âncora. `app/relatorios/tests/test_lavratura_parcial.py:198,243`.
+
+**M8 — Prova do zero ignora o vínculo.** `app/ponto/services/dia_pago.py:481`
+
+```diff
+-        if julgar_vinculo(data, ata).fora_vinculo:
+-            continue
+```
+
+Mata: `test_dia_fora_do_vinculo_prova_zero_mesmo_com_plantao_na_escala`. `app/relatorios/tests/test_lavratura_parcial.py:260`.
+
+**M9 — Impressão v6 omite o efeito.** `app/ponto/services/cartorio.py:592`
+
+```diff
+-    if ausencia_efeito is not None and (regra or 0) >= 6:
+-        partes.append('ausencia_efeito:%s' % ausencia_efeito)
+```
+
+Matam: as provas de relavra sem forçar e de distinção das impressões v6. `app/ponto/tests/test_abono_le_catalogo.py:264,267,314`.
+
+## 5. Estado da entrega
+
+A conferência estática passou no `git diff --check` e na análise AST dos 25 arquivos Python alterados. O HEAD permaneceu em `64694b79f4ea83abfc120a4386c7eace25f66d86`.
+
+Suíte, catraca 24/1, REDs, mutantes, condição de acervo e O28 [nao verificado]. [nao verificado]
+
+**A cópia contém a construção candidata, bloqueada para pouso pela D2.** [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/ausencia.py:75,91,2005, testemunha=app/ponto/services/cartorio.py:814 e app/escala/utils.py:1310, RED=R1–R7, quem-mais-le=censo fornecido, juizes novos=0, padrao=juiz unico.
 
 ## 19/12 13:18 · sessao b34abc003e97 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1951,35 +2108,4 @@ Lista do DP por tipo e competência, com contagens de aprovadas e demais estados
 
 Nenhuma contradição aritmética comprovada nos quadros completos. A consistência do restante da medida [nao verificado].
 
-## 19/12 12:10 · sessao dfb6fd7d81ae · ABONO-LE-O-CATALOGO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: autorizar adequação das fixtures da MAIN | onde: app/ponto/migrations/0052_seed_tipoausencia.py:13
-
-**PAREI pela D7.** O contrato de admissão conflita com o cadastro semeado na MAIN.
-
-A migration declara `atraso` e `saida_antecipada` com `efeito='suprime'` e `parcial=True`. A nova validação obrigatoriamente recusará esses tipos. `app/ponto/migrations/0052_seed_tipoausencia.py:12-13,33-35`.
-
-Há testes preexistentes que exigem justamente a admissão desses registros pelas portas canônicas. [nao verificado]
-
-| Selo da MAIN | Resultado exigido |
-|---|---|
-| `app/ponto/tests/test_lost_update_ausencia_c12.py:45,94` | Edição para saída antecipada de 45 minutos, com trilha correspondente. |
-| `app/ponto/tests/test_lost_update_ausencia_c13.py:48,66` | Edição bem-sucedida para saída antecipada. |
-| `app/ponto/tests/test_ausencia_tipo_rejulga.py:37,39` | Edição seguida de estado `aguardando_decisao`. |
-| `app/ponto/tests/test_ausencia_doc_na_tela.py:21` | Criação pela porta canônica. |
-
-Esses arquivos estão fora da lista da obra. A solução que preserva suas asserções é explicitar, nas respectivas fixtures, um cadastro válido com DESCONTA e parcial habilitada. Essa ampliação precisa de aval.
-
-**Travas encontradas na origem**
-
-- Criação adquire as travas dos donos dentro da transação. `app/ponto/services/ausencia.py:475-480`.
-- Edição adquire as travas de entrega, colaborador e Ausencia, nessa ordem. `app/ponto/services/ausencia.py:84-108,776`.
-- Cadastro atualmente grava diretamente. `app/ponto/services/ausencia.py:1987-2000`.
-
-Ordem definitiva com a nova trava [nao verificado].
-
-**Entrega:** base conferida no hash solicitado, árvore limpa. Cura, REDs R1–R7, mutantes e suíte pendentes [nao verificado]. Nenhum arquivo alterado. [nao verificado]
-
-Perguntas de lei: 0. O bloqueio é de compatibilidade das fixtures dentro do escopo autorizado.
-
-_5020 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5021 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
