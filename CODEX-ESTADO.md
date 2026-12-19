@@ -1,7 +1,222 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:18** · publicado em **19/12/2026 16:18** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:22** · publicado em **19/12/2026 16:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:22 · sessao bf72f82d3ec1 · - · - · origem=Ronald (tmux)
+
+Sítio (9) conferido em `app/ponto/management/commands/reconciliar_fantasmas.py:148–316`. O vínculo ativo alimenta o diagnóstico histórico (`:179–194`), exibido no comando e persistido como ocorrência e trilha quando há reconciliação (`:262–304`). O diagnóstico também alcança o PDF do histórico de chamados (`app/relatorios/pdf_chamados.py:140–149`).
+
+Pode integrar uma fatia sem dinheiro, preservando as decisões do núcleo e do catálogo (`app/ponto/management/commands/reconciliar_fantasmas.py:229–244`).
+
+Trechos literais, testes, consumidores e referências enviados ao agente principal. Testes executados [nao verificado]. [nao verificado]
+
+## 19/12 16:20 · sessao 1d3264b01fba · - · - · origem=Ronald (tmux)
+
+## (18) `app/folha/services/ranking_he.py::ranking`
+
+**a. Trecho integral e imports.** O caminho indicado está correto. A consulta ao vínculo ativo fica nas linhas 130–135. Os imports são locais, dentro da função.
+
+`app/folha/services/ranking_he.py:94-164`
+
+```python
+94  def ranking(mes=None, ano=None, ciclo=None, posto=None, empresa=None,
+95              limite=10):
+96      """Quem tem mais HE na competencia. -> dict
+97
+98      FILTRO UNIVERSAL por parametro (ciclo, posto, empresa) -- o mesmo recorte
+99      que a tela usa, e nao um filtro proprio: quem pergunta "no 12x36" e quem
+100     pergunta "no Shopping Boulevard" recebem a mesma conta com recorte
+101     diferente, nunca duas contas.
+102     """
+103     from escala.models import EscalaColaborador
+104     from ponto.models import FechamentoMensal
+105
+106     if mes is None or ano is None:
+107         # FROTA: atravessa empresas, entao a janela e a do corte default (medido: as 7 iguais).
+108         # O ramo "nao ha competencia apurada" SAIU porque nao existe mais: o juiz sempre responde
+109         # qual e a encerrada, e "sem numero nela" e o `carimbo` que diz, com `n=0`.
+110         mes, ano = competencia_default()
+111
+112     qs = (FechamentoMensal.objects.filter(mes=mes, ano=ano)
+113           .select_related('colaborador', 'colaborador__posto',
+114                           'colaborador__empresa'))
+115     # O RECORTE PASSA PELO JUIZ DA BUSCA, e o contrato `busca_a_mao` cobra
+116     # isso por AST: `core.busca.buscar` resolve o termo em IDS e o filtro vira
+117     # `__in`. Um `icontains` proprio aqui seria a decima primeira busca a mao
+118     # da casa, e a lista delas so encolhe desde que o juiz nasceu.
+119     from core.busca import buscar
+120     if posto:
+121         ids = [int(x['id']) for x in buscar('posto', posto) if str(x['id']).isdigit()]
+122         qs = qs.filter(colaborador__posto_id__in=ids) if ids else qs.none()
+123     if empresa:
+124         from colaboradores.models import Empresa
+125         alvo = [e.pk for e in Empresa.objects.all()
+126                 if empresa.lower() in (e.razao_social or '').lower()]
+127         qs = qs.filter(colaborador__empresa_id__in=alvo) if alvo else qs.none()
+128     linhas = list(qs)
+129
+130     if ciclo:
+131         ciclos = {ec.colaborador_id: getattr(ec.tipo_escala, 'tipo_ciclo', None)
+132                   for ec in EscalaColaborador.objects.filter(
+133                       ativa=True, colaborador_id__in=[x.colaborador_id for x in linhas]
+134                   ).select_related('tipo_escala')}
+135         linhas = [x for x in linhas if ciclos.get(x.colaborador_id) == ciclo]
+136
+137     fora = []
+138     for x in linhas:
+139         h50 = float(x.horas_extras_50 or 0)
+140         h100 = float(x.horas_extras_100 or 0)
+141         if not (h50 or h100):
+142             continue
+143         fora.append({
+144             'colaborador_id': x.colaborador_id,
+145             'nome': x.colaborador.nome,
+146             'posto': getattr(x.colaborador.posto, 'nome', None),
+147             'empresa': getattr(x.colaborador.empresa, 'razao_social', None),
+148             'he_50': round(h50, 2),
+149             'he_100': round(h100, 2),
+150             'he_100_feriado': round(float(x.horas_extras_100_feriado or 0), 2),
+151             'he_total': round(h50 + h100, 2),
+152             'status': x.status,
+153         })
+154     fora.sort(key=lambda r: -r['he_total'])
+155     return {
+156         'competencia': '%02d/%s' % (mes, ano),
+157         'carimbo': _carimbo({x.status for x in linhas}, {x.colaborador.empresa_id for x in linhas}, mes, ano),
+158         'filtros': {'ciclo': ciclo, 'posto': posto, 'empresa': empresa},
+159         'n': len(fora),
+160         'total_50': round(sum(r['he_50'] for r in fora), 2),
+161         'total_100': round(sum(r['he_100'] for r in fora), 2),
+162         'total_100_feriado': round(sum(r['he_100_feriado'] for r in fora), 2),
+163         'linhas': fora[:limite],
+164     }
+```
+
+Chamador direto de produção, `app/api/views_mensageria.py:1648-1662`.
+
+```python
+1648     if not _token_ok(request):
+1649         return JsonResponse({'erro': 'nao autorizado'}, status=403)
+1650     from folha.services.ranking_he import ranking
+1651     g = request.GET
+1652     def _int(k):
+1653         try:
+1654             return int(g.get(k)) if g.get(k) else None
+1655         except (TypeError, ValueError):
+1656             return None
+1657     return JsonResponse(ranking(
+1658         mes=_int('mes'), ano=_int('ano'),
+1659         ciclo=(g.get('ciclo') or '').strip() or None,
+1660         posto=(g.get('posto') or '').strip() or None,
+1661         empresa=(g.get('empresa') or '').strip() or None,
+1662         limite=_int('limite') if _int('limite') is not None else 10))
+```
+
+**b. Leitores e escritores.**
+
+- API registrada em `app/api/urls.py:38`, consumida pelo cliente HTTP em `mensageria/nucleo/core_client.py:261-265`.
+
+```python
+261     from urllib.parse import urlencode
+262     q = {k: v for k, v in (('ciclo', ciclo), ('posto', posto),
+263                            ('empresa', empresa), ('mes', mes), ('ano', ano),
+264                            ('limite', limite)) if v not in (None, '')}
+265     return _get_json(cliente, '/api/mensageria/ranking-he/?' + urlencode(q), timeout)
+```
+
+- O intermediário adiciona o cliente ao resultado e devolve o dicionário. `mensageria/nucleo/ferramentas.py:1654-1657`.
+
+```python
+1654     d = core_client.ranking_he(cliente, ciclo=ciclo, posto=posto,
+1655                                empresa=empresa, mes=mes, ano=ano, limite=limite)
+1656     d['cliente'] = cliente.slug
+1657     return d
+```
+
+- O roteador reconhece os ciclos na pergunta do administrador (`mensageria/nucleo/ferramentas.py:1582,1588-1598`), produz o bloco abaixo e o incorpora ao contexto em `:428`.
+
+```python
+1621 def he_da_pergunta(cliente, pergunta=''):
+1622     """O bloco de HORA EXTRA, so quando a pergunta pede. -> dict"""
+1623     recorte = _recorte_de_he(pergunta)
+1624     if recorte is None:
+1625         return {}
+1626     try:
+1627         return {'hora_extra': ranking_he(cliente, limite=10, **recorte)}
+1628     except Exception:
+1629         return {'hora_extra': {'sem_medida': True,
+1630                                'motivo': 'core indisponivel para HE'}}
+```
+
+- O copiloto serializa o bloco no prompt, consulta o modelo e aplica a guarda do carimbo. `mensageria/nucleo/copiloto.py:379-381,660-667,571-577`.
+
+```python
+571     _he = (contexto or {}).get('hora_extra') or {}
+572     if _he.get('carimbo') in ('parcial', 'nao_apurado') and _digitos(texto):
+573         if not any(p in texto.lower() for p in
+574                    ('parcial', 'nao lavrad', 'não lavrad', 'nao apurad',
+575                     'não apurad', 'ainda pode mudar', 'ate o fechamento',
+576                     'até o fechamento', 'aberto')):
+577             return '', 'dinheiro_sem_carimbo', _he.get('carimbo') or ''
+```
+
+- Leitores finais são o chat HTML (`mensageria/nucleo/views.py:101-108`) e a API JSON do copiloto (`:146-158`). Esta chega ao proxy `app/core/views_ia.py:920-930` e à bolha `IA-HASNER` do template `app/templates/core/_copiloto.html:181-187`.
+- Escrita derivada no diário do copiloto: `mensageria/nucleo/copiloto.py:637-640` chama `diario.gravar`, que grava a resposta textual e os nomes das ferramentas em `ConversaDoChat.objects.create` (`mensageria/nucleo/diario.py:134-144`).
+- Comando e cron indiretos: `app/config/crons.py:753-755` agenda `negou_fogo_diario.sh` às 08:27. O script executa `digest_negou_fogo` e `expurgar_diario` (`mensageria/bin/negou_fogo_diario.sh:10-11`). O primeiro lê o diário e imprime respostas (`mensageria/nucleo/diario.py:163-175`, `mensageria/nucleo/management/commands/digest_negou_fogo.py:42-58`). O segundo expurga registros antigos (`mensageria/nucleo/diario.py:212-221`). Cron que execute diretamente o ranking [nao verificado].
+- O oráculo de avaliação também chama o wrapper com `ciclo='12x36'` e `empresa='J.A'`. `eval/oraculo.py:36-37`, `eval/golden.py:285-290`.
+
+**c. Período perguntado.** A competência informada ou a última encerrada, escolhida por `janela_anterior` em `app/folha/services/ranking_he.py:70-74`. É pergunta histórica, como evidencia a seleção por `mes` e `ano` (`:112-114`). A janela de cada empresa é atendida por `app/ponto/janelas.py:66-69`. O carregador correto do dono de cada dia é `app/escala/alimentacao.py:346-370`.
+
+Existe precedente de escolha do vínculo do **fim da competência** em `app/folha/export.py:341-360::_ciclo_do_colab`, destinado à regra 59-A do TXT. A aplicação desse critério ao ranking, ou o tratamento de HE por fatias em competência com troca de ciclo, permanece [nao verificado]. Atualmente a inclusão pelo ciclo seleciona a linha mensal inteira (`ranking_he.py:130-151`).
+
+**d. Alcance.** Leitura de HE 50/100 e feriado em `FechamentoMensal`, filtro do universo que determina nomes, ordem, total de horas, quantidade e carimbo enviados à IA (`ranking_he.py:112-164`). Os campos são gravados pelo recálculo (`app/ponto/services/fechamento.py:1217-1220,1417-1425`) e também consumidos pelo exportador (`app/folha/export.py:437-457`). A saída específica do ranking chega à resposta do administrador e ao diário, conforme a cadeia acima. A função faz SELECT e devolve um dicionário.
+
+**e. Testes existentes.** [nao verificado]
+
+| Arquivo e linha | Teste | Comportamento fixado | [nao verificado]
+|---|---|---|
+| `app/folha/tests/test_ranking_he.py:57` | `test_MORDE_sem_fechamento_o_carimbo_e_NAO_APURADO_e_nao_zero` | Sem linhas, `nao_apurado`. |
+| `app/folha/tests/test_ranking_he.py:65` | `test_MORDE_competencia_ABERTA_e_parcial` | Competência aberta, parcial. |
+| `app/folha/tests/test_ranking_he.py:78` | `test_MORDE_competencia_ENTREGUE_e_LAVRADO` | TXT vigente determina lavrado. |
+| `app/folha/tests/test_ranking_he.py:93` | `test_MORDE_linha_aberta_nao_derruba_o_entregue` | Status aberto da linha não desfaz entrega. |
+| `app/folha/tests/test_ranking_he.py:106` | `test_ordena_por_HE_TOTAL_e_soma_os_dois_percentuais` | Ordenação e totais de HE mensal gravada. |
+| `app/folha/tests/test_ranking_he.py:116` | `test_MORDE_quem_nao_tem_HE_nao_entra_na_lista` | HE zero exclui pessoa. |
+| `app/folha/tests/test_ranking_he.py:124` | `test_filtro_de_posto_recorta_sem_mudar_a_conta` | Posto existente inclui, inexistente esvazia. |
+| `app/holerite/test_fech_encerrada_pelo_juiz.py:87` | `test_MORDE_com_linha_na_competencia_ABERTA_o_default_e_a_ENCERRADA` | Default da encerrada mesmo com linha na aberta. |
+| `app/holerite/test_fech_encerrada_pelo_juiz.py:122` | `test_MORDE_sem_linha_na_encerrada_a_resposta_e_nao_apurado_e_NAO_a_aberta` | Sem linha na encerrada, não troca de competência. |
+| `app/holerite/test_fech_encerrada_pelo_juiz.py:134` | `test_MORDE_antes_do_dia_21_a_encerrada_e_a_do_mes_anterior` | Default antes do corte do dia 21. |
+| `app/folha/tests/test_k6_competencia_entregue.py:169` | `test_MORDE_linha_aberta_com_txt_vigente_e_LAVRADO` | Carimbo lavrado pelo TXT vigente. |
+| `app/folha/tests/test_k6_competencia_entregue.py:176` | `test_MORDE_linha_aprovada_sem_txt_e_PARCIAL` | Aprovada sem TXT, parcial. |
+| `app/folha/tests/test_k6_competencia_entregue.py:182` | `test_sem_linha_segue_nao_apurado` | Sem fechamento mesmo com TXT, não apurado. |
+| `app/folha/tests/test_k6_competencia_entregue.py:187` | `test_frota_com_uma_empresa_nao_entregue_e_parcial` | Só lavra a resposta se todas as empresas pertinentes foram entregues. |
+
+Teste com oráculo independente que fixe o ciclo pelo vínculo ativo atual [nao verificado]. A avaliação `eval/golden.py:285-287` pergunta por 12x36, usando o próprio ranking como oráculo (`eval/oraculo.py:36`). O teste estrutural `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:350-355` exige que o sítio atual esteja declarado e que a entrada seja retirada quando o sítio for curado.
+
+**f. ABERTO.** `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:230-231`
+
+```python
+230     'folha/services/ranking_he.py::ranking':
+231         'ciclo do ranking de HE de uma competencia lido do vinculo ativo',
+```
+
+**g. Leis.**
+
+- `app/docs/CORTES.md:481` (também `:86`) — **JUIZ-COMPETENCIA-ENTREGUE-NASCE**, cita `ranking_he` diretamente no corte do K6.
+- `app/docs/CORTES.md:490` — **JUIZ-VINCULO-DO-DIA-NASCE**, declara a pergunta “qual vinculo vale neste dia?”.
+- `app/docs/LEIS.md:60` — L-002, testemunhas leem a mesma autoridade.
+- `app/docs/LEIS.md:115` — L-095, dinheiro lavrado uma vez e lido por todos.
+- Citação literal de `ranking_he` em `LEIS.md` [nao verificado].
+
+**Fatia.** Recomendo separar (18). Sua consulta é somente leitura, mas a troca do critério de ciclo modifica quem entra no ranking e os totais de HE apresentados. A regra para competências atravessadas por troca de ciclo ainda precisa ser estabelecida. `app/folha/services/ranking_he.py:130-163`, `app/folha/export.py:341-360`.
+
+## 19/12 16:20 · sessao 2d2794b1ee93 · - · - · origem=Ronald (tmux)
+
+Sítio (13) concluído em leitura. O ramo `ativa=True` alimenta exclusivamente o rótulo da escala, sua ordenação e o contador de ausência de escala na competência (`app/ponto/services/fechamento_lista.py:70–76,135,143`, `app/ponto/views.py:1201`, `app/templates/ponto/_fech_linha.html:38–45`).
+
+Cabe numa fatia sem dinheiro, preservando os cálculos independentes de prontidão, classificação e aprovação (`app/ponto/services/fechamento_lista.py:66–69,77–85,97–114`). A representação de uma competência com vários vínculos exige decisão sobre o rótulo [nao verificado].
+
+Trechos integrais, consumidores, testes existentes e entrada ABERTO foram enviados ao agente principal. [nao verificado]
 
 ## 19/12 16:18 · sessao 019523dccdf2 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1890,212 +2105,4 @@ diff --git a/app/ponto/tests/semente_tipos_ausencia.py b/app/ponto/tests/semente
 
 **Pendente:** certificação pelo Code e verificação pelo opus. [nao verificado]
 
-## 19/12 15:34 · sessao 3d3052f2a0cc · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado | proximo: decompor os 160 fechamentos por dia e resolver as 25 lacunas de previsto | onde: app/escala/services/leitor_celula.py:527
-
-## 1. Origem do número
-
-- **Escritor:** `recalcular_fechamento_mes` soma o previsto dos dias classificados como `trabalho` ou `ausencia` e atribui o resultado a `FechamentoMensal.minutos_previstos`. Se a grade não responde, atribui `None`. `app/ponto/services/fechamento.py:1319-1322,1356-1372`.
-- **Fonte:** `grade_do_fechamento` chama `grade_da_celula`, que lê o previsto lavrado na ata. Quando ausente, consulta `minutos_previstos_do_dia`. `app/folha/export.py:329-338`, `app/escala/services/leitor_celula.py:527-540`.
-- **Leitores:** prontidão da folha, cartão de ponto e auditoria. `app/folha/export.py:1221-1258`, `app/relatorios/cartao_pela_celula.py:110-114`, `app/ponto/management/commands/e6_piso_autopsia.py:136-138`.
-
-Na coleta x_2, o número sai de `recalcular_fechamento_mes`, pelo retorno `_forma_da_leitura`. O observador de `apurar_por_fatia` recolhe o trabalhado por dia. `app/ponto/services/fechamento.py:1383-1389,2171-2175`.
-
-## 2. Mudança responsável
-
-A main devolvia o bruto quando o dia tinha intervalo por duração, sem marcos fixos. A f19 passou a deduzir a duração declarada, em dois sítios. [nao verificado]
-
-- `minutos_previstos_do_dia`. `app/escala/utils.py:2497-2500`.
-- `montar_grade_prevista_periodo_por_turno`, antes da inserção dos intervalos derivados das batidas. `app/escala/utils.py:1784-1790`.
-
-Ambos consultam `duracao_descontada_do_dia`, cuja regra é:
-
-| Condição | Efeito |
-|---|---|
-| Jornada bruta superior a 240 minutos, duração positiva que cabe no turno | Deduz o nominal |
-| Jornada bruta de até 240 minutos | Dedução zero |
-| Intervalo fixo ou múltiplas pausas posicionais | Conserva o cálculo pelos marcos |
-| Intervalo livre com célula | Exige `dna.intervalo_livre is True` |
-| Intervalo livre sem célula | Consulta o modo cadastrado no template |
-
-Referências: `app/ponto/juiz_batida.py:153-157,262-264,298-325`, `app/escala/utils.py:2480-2500`.
-
-A alteração escalar abrange as famílias contínuas comercial e 12x36, inclusive suas representações previstas pelo juiz. Exclui intermitente e turno efetivamente partido. `app/ponto/juiz_batida.py:298-313`.
-
-## 3. Por que somente dezembro?
-
-**O mecanismo está identificado. A distribuição dos dias afetados em produção permanece [nao verificado].**
-
-A grade tem quatro comportamentos relevantes:
-
-| Estado do dia | Previsto utilizado |
-|---|---|
-| Ata com previsto lavrado | Valor da ata |
-| Célula de trabalho sem previsto lavrado | Autoridade cadastral alterada pela f19 |
-| Sem célula | Zero na parcela da grade |
-| Fora do vínculo | Zero |
-
-`app/escala/services/leitor_celula.py:515-551`.
-
-O cartório em lote seleciona dias anteriores a hoje, e a porta unitária recusa dias futuros. A lavratura de hoje depende também do encerramento do turno e dos marcos vencidos. `app/ponto/management/commands/processar_cartorio.py:52-69`, `app/ponto/services/cartorio.py:2439-2462,2493-2498`.
-
-Com o corte padrão 21, o relógio da coleta, 19/12/2026 às 14h, produz estas janelas:
-
-| Competência | Janela | Situação |
-|---|---|---|
-| 10 | 21/09–20/10 | Passada |
-| 11 | 21/10–20/11 | Passada |
-| 12 | 21/11–20/12 | Em curso |
-
-`app/ponto/janelas.py:22-69`.
-
-O corte varia por empresa. Outubro e novembro estão integralmente passados para todos os cortes admitidos. Dezembro contém dias futuros se o corte for maior ou igual a 21. Os cortes efetivos das empresas estão [nao verificado].
-
-A grade percorre a janela inteira, inclusive o futuro, pois `grade_do_fechamento` recebe a competência sem repassar o `agora` da coleta. `app/folha/export.py:329-338`, `app/escala/services/leitor_celula.py:513-540`.
-
-A seleção do vínculo respeita sua vigência e a escala geradora da célula. `app/escala/utils.py:2343-2358`, `app/escala/alimentacao.py:213-224,284-298`.
-
-**Limite da conclusão:** a hipótese de dezembro concentrar células ainda sem previsto lavrado é consistente com o código. Também podem existir dias passados nessa condição. As datas, atas e vigências dos 160 casos estão [nao verificado].
-
-O próprio x_1 registra:
-
-| Competência | Universo | Lacunas de previsto | Mudanças verificáveis |
-|---|---:|---:|---:|
-| 10 | 698 | 9 | 0 |
-| 11 | 654 | 9 | 0 |
-| 12 | 603 | 7 | 160 |
-
-Fonte: x_1, seções `EXPORTACAO_E_GUARDA`, `COMPETENCIA` e `LACUNAS`. As 125 lacunas abrangem cinco campos que o escritor torna indisponíveis diante de uma grade sem resposta. `app/ponto/services/fechamento.py:1367-1372`.
-
-## 4. Independência entre previsto e realizado
-
-**A mudança escalar preserva essa propriedade.** Seus insumos são família, modo de intervalo, jornada bruta cadastrada e duração nominal. A presença ou duração de batidas fica fora dessa conta. `app/ponto/juiz_batida.py:298-325`, `app/escala/utils.py:1784-1796,2497-2500`.
-
-Existe uma exceção preexistente no tratamento do intermitente, cujo previsto na grade nasce dos pares efetivos. A dedução nova exclui essa família. `app/escala/utils.py:1679-1723`, `app/ponto/juiz_batida.py:303-308`.
-
-Há um selo que especifica previsto constante de 480 minutos diante de realizações distintas. `app/ponto/tests/test_intervalo_regressoes_f15.py:63-105`. Execução do teste [nao verificado].
-
-## 5. Qual valor está certo?
-
-Para um dia que satisfaz as guardas da nova regra, **o previsto líquido da f19 é o devido**.
-
-Exemplos sintéticos com jornada cadastral de 07h às 19h:
-
-| Duração cadastrada | Main | f19 | Delta diário |
-|---:|---:|---:|---:|
-| 60 min | 720 | 720 − 60 = 660 | −60 |
-| 120 min | 720 | 720 − 120 = 600 | −120 |
-| 140 min | 720 | 720 − 140 = 580 | −140 |
-
-`app/escala/utils.py:2445-2451,2497-2500`, `app/ponto/juiz_batida.py:262-264`.
-
-Os deltas mensais também podem resultar de vários dias. Dois dias com pausa de 70 minutos produzem −140 no fechamento. A decomposição real dos colaboradores do x_1 está [nao verificado].
-
-Há ainda uma precisão aritmética importante no x_1. **9.905 não é múltiplo de 20.** Portanto, as três magnitudes exibidas, 60, 120 e 140, são insuficientes para explicar o agregado. A distribuição completa está [nao verificado].
-
-## 6. Defeito ou correção devida?
-
-**Correção devida na declaração do previsto**, condicionada ao cadastro vigente.
-
-A L-032 determina a retirada do intervalo cadastrado da jornada. O corte `INTERVALO-TURNO-CURTO-1712-1710` estabelece a guarda superior a quatro horas. `app/docs/LEIS.md:82`, `app/docs/CORTES.md:719`.
-
-A origem corrigida é a dedução ausente em `app/escala/utils.py:2497-2500`. Existe teste que fixa 720 − 60 = 660 em `app/ponto/tests/test_intervalo_regressoes_f17.py:87-97`.
-
-O RED complementar pela porta real seria uma célula de trabalho sem previsto lavrado, jornada de 720 minutos e pausa livre de 60. Chamar `recalcular_fechamento_mes` com `somente_leitura=True` e `calcular_devido=True` deve produzir parcela de 660 minutos. O mutante que faz `duracao_descontada_do_dia` devolver zero deve produzir 720 e derrubar o selo. Execução [nao verificado].
-
-A certificação individual dos 160 ainda requer o cadastro de cada dia. O DNA congela o modo e os marcos, enquanto a duração numérica vem do template selecionado. `app/ponto/management/commands/gerar_celulas.py:104-113`, `app/ponto/juiz_batida.py:153-157`.
-
-## 7. Sonda curta de leitura
-
-Acrescentar ao observador existente em x_2, nas duas árvores, a captura da grade efetivamente consumida pelo escritor. Na f19, capturar também a resposta escalar do juiz. `app/ponto/services/fechamento.py:1285-1287,1319-1322`, `app/ponto/juiz_batida.py:315-325`.
-
-```python
-from contextlib import nullcontext
-from folha import export
-from ponto import juiz_batida as juiz
-
-grade_real = export.grade_do_fechamento
-desconto_real = getattr(juiz, "duracao_descontada_do_dia", None)
-grades = {}
-
-def observar_grade(fech):
-    parcelas = {}
-
-    def observar(te, dia, bruto, *, celula):
-        desconto = desconto_real(te, dia, bruto, celula=celula)
-        parcelas[dia] = {
-            "bruto": bruto,
-            "nominal": te.intervalo_duracao_min,
-            "desconto": desconto,
-            "tipo_escala": te.pk,
-            "geradora": celula.escala_geradora_id if celula else None,
-        }
-        return desconto
-
-    contexto = (
-        patch.object(juiz, "duracao_descontada_do_dia", new=observar)
-        if desconto_real else nullcontext()
-    )
-
-    with contexto:
-        grade = grade_real(fech)
-
-    grades[fech.colaborador_id] = {
-        d["data"].isoformat(): {
-            "tipo": d["tipo_dia"],
-            "celula": d.get("celula_id"),
-            "previsto": d["minutos_previstos"],
-            "parcela": d["minutos_previstos"] or 0
-            if d["tipo_dia"] in ("trabalho", "ausencia") else 0,
-            **parcelas.get(d["data"], {}),
-        }
-        for d in grade["dias"]
-    }
-    return grade
-```
-
-Adicionar `patch.object(export, "grade_do_fechamento", new=observar_grade)` ao `with` existente de x_2 e incluir `grades.get(cid)` na saída de cada colaborador.
-
-Comparar pelo identificador `(competencia, empresa, cid, dia)` e emitir somente parcelas divergentes, conferindo:
-
-- Soma dos deltas diários igual ao delta mensal de cada fechamento.
-- Total de 160 fechamentos e −9.905 minutos.
-- Mapas ausentes e campos indisponíveis registrados como lacunas.
-
-A conferência reproduz a soma do escritor, conforme `app/ponto/services/fechamento.py:1319-1322`. A sonda foi descrita, sua execução permanece [nao verificado]. Nenhum arquivo foi criado, alterado ou apagado.
-
-## 19/12 15:32 · sessao 2a3e136898bf · - · - · origem=Ronald (tmux)
-
-Correção devida pela L-032 (`app/docs/LEIS.md:82`) e pelo corte INTERVALO-TURNO-CURTO-1712-1710 (`app/docs/CORTES.md:719`), condicionada ao cadastro efetivamente vigente.
-
-- A mudança está em `app/escala/utils.py:1787-1790,2497-2499`. Desconta a duração cadastrada antes de considerar batidas.
-- `app/ponto/juiz_batida.py:153-157,262-264,298-325` restringe a mudança às famílias contínuas, ao modo duração e à jornada prevista superior a 240 minutos, com nominal positivo que caiba na jornada.
-- O teste `app/ponto/tests/test_intervalo_regressoes_f15.py:78-105` especifica previsto constante de 480 minutos para três realizações distintas. Execução [nao verificado].
-- `app/escala/services/leitor_celula.py:527-551` preserva o previsto lavrado na ata e chama a autoridade alterada quando esse valor está ausente. Esse mecanismo explica a hipótese de concentração em dezembro. A distribuição efetiva das atas [nao verificado].
-- `app/escala/utils.py:1611-1616,2222-2230` mantém a exceção preexistente do intermitente.
-- A duração numérica vem do template, enquanto o DNA congela o modo e os marcos (`app/ponto/management/commands/gerar_celulas.py:104-113`). A duração histórica de cada cadastro [nao verificado].
-
-Exemplos aritméticos pela regra, com jornada bruta de 720 minutos e duração cadastrada respectivamente de 60, 120 e 140 minutos, resultam em 660, 600 e 580 minutos. Os deltas mensais também podem resultar da soma de vários dias (`app/ponto/services/fechamento.py:1321`).
-
-Os 9.905 minutos informados são incompatíveis com uma distribuição composta exclusivamente por múltiplos de 20. Os exemplos do anexo constituem apenas uma parte da distribuição [nao verificado].
-
-## 19/12 15:32 · sessao 7c1eae970389 · - · - · origem=Ronald (tmux)
-
-**Origem do número.** `recalcular_fechamento_mes` soma os minutos da grade dos dias `trabalho` e `ausencia` e atribui o total a `FechamentoMensal.minutos_previstos`. Persiste por `save()` ou `update()`, e publica `None` quando a grade não responde. Na coleta, retorna o atributo em memória pelo dicionário canônico. `app/ponto/services/fechamento.py:1285-1322,1356-1372,1383-1396,1418-1438,2171-2175`.
-
-**Por que dezembro.** A grade da folha percorre toda a janela de competência e prefere o previsto já lavrado na ata. Somente quando esse valor é `None` e `cel.trabalha` é verdadeiro chama `minutos_previstos_do_dia`, diretamente atingido pelo diff. `app/folha/export.py:329-338`, `app/escala/services/leitor_celula.py:515-552`.
-
-O cartório em lote seleciona datas anteriores a hoje e o cartório unitário recusa futuras. A lavratura de hoje depende do encerramento do turno ou do teto do vigia. Atas antigas podem ser preservadas quando a impressão continua válida. `app/ponto/management/commands/processar_cartorio.py:52-69`, `app/ponto/services/cartorio.py:1651-1677,2439-2462,2493-2498`.
-
-Com corte 21, a competência 12 abrange 21/11–20/12, incluindo hoje e o dia seguinte ao relógio da coleta. A competência efetiva e o horizonte dependem do corte de cada empresa. `app/ponto/janelas.py:22-72`. Os cortes reais, datas afetadas e estados das atas dos 160 colaboradores são [nao verificado].
-
-A guarda contém somente 09/2026 e o modo `calcular_devido=True` deriva em memória, inclusive se guardada. Assim, a diferença observada decorre da leitura da grade e da mudança do juiz. `app/ponto/services/fechamento.py:39-54,746-757,792-810,1932-1944`.
-
-**Lacunas.** O anexo x_1 registra 9, 9 e 7 fechamentos sem valor comparável para previsto nas três competências. Os universos comparáveis são 689, 645 e 596. A redução de 160 observações totaliza 9.905 minutos. Os três deltas exibidos constituem amostra, pois 9.905 não é múltiplo de 20. Distribuição integral [nao verificado].
-
-**Leitores.** Prontidão da folha, cartão de ponto, auditoria e regeneração da exportada. `app/folha/export.py:1221-1258`, `app/relatorios/cartao_pela_celula.py:110-114`, `app/ponto/management/commands/e6_piso_autopsia.py:136-138`, `app/ponto/portas/regen_exportada.py:79-81,302-303`.
-
-**Sonda.** Instrumentar `folha.export.grade_do_fechamento` na própria coleta x_2, observando por empresa, colaborador, competência e data o tipo, a contribuição ao somatório, a existência de célula, a origem ata/juiz e o modo do DNA. Comparar os mapas produzidos pelas duas árvores, emitir somente dias com contribuição divergente e reconciliar seus deltas à diferença mensal. `app/ponto/services/fechamento.py:1285-1322`, `app/escala/services/leitor_celula.py:515-552`. Sonda proposta, execução [nao verificado].
-
-_5084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5087 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
