@@ -1103,6 +1103,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 03:50 colhido LASTRO-FAIXA-SEM-DEFAULT construtor_h3/r.rc (03:48 rc=0): 12 arquivos, 18 testes novos, ruff verde; parou em 8 bordas fora do escopo e 2 testes antigos.
 - 03:50 colhido LASTRO-FAIXA-SEM-DEFAULT sonda_h3/r.rc (03:49 rc=0): producao com 5735 ausencias, ZERO com tipo fora da tabela nova; zero tipo ativo fora dela (1 inativo, troca_de_posto, sem uso).
 - 03:50 DECIDIDO PELA LEI ENTRADA-DE-OBRA-1112-1620 (2)(3): as 8 bordas ficam como saldo da LASTRO (a porta ja recusa tipo sem faixa; nenhum caso gravado), ao BACKLOG no pouso | contestavel. Volta h4 so ajusta os 2 testes. PUXADA LASTRO-FAIXA-SEM-DEFAULT -> construtor_h4
+- 03:51 colhido LASTRO-FAIXA-SEM-DEFAULT prova_h3/r.rc (03:51 rc=1): 41 testes, 39 verdes com os 18 novos; as 2 falhas sao os 2 testes antigos que a volta h4 ajusta.
+- 03:55 colhido LASTRO-FAIXA-SEM-DEFAULT construtor_h4/r.rc (03:54 rc=0): so os 2 testes antigos, nenhuma assercao perdida, ruff verde; volta_h4 e recorte_h4 (RED e 29 mutantes) no ar, verdes abrem verificador e inteira.
+- 03:56 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_f8b/r.rc (03:55 rc=0): bloqueia 5, fila 4; B1 conferido no codigo (plantao chama metodo que so existe no 12x36).
+- 03:56 LACO INTERVALO-PRE-ASSINALADO-CONTRATO: motor_calculo_v2.py nos dois ultimos verificadores, 4 -> 5 bloqueios. DESPACHO laco_f8 -> Codex leitura; sem construtor ate a decisao.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
