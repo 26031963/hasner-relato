@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:48** · publicado em **19/12/2026 18:48** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:50** · publicado em **19/12/2026 18:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:50 · sessao 89638efd32b2 · A4-PUSH-E-BOTAO-DA-ESPERA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir suite, RED e mutante | onde: app/templates/ponto/partials/painel_ausencia.html:258
+
+- **D1.** Classe `hx-btn` e estilo inline exatamente como solicitado. Href, title e rótulo preservados. `app/templates/ponto/partials/painel_ausencia.html:258`
+- **D2.** Assert atualizado e selo original intacto. `app/ponto/tests/test_drawer_ausencia_no_molde.py:142` e `:184`
+- **D3.** Diff restrito aos dois arquivos autorizados.
+
+Provas executadas:
+
+- `py_compile` passou, com gravação de bytecode suprimida. [nao verificado]
+- `git diff --check` passou. [nao verificado]
+- Aplicabilidade do mutante conferida com `git apply --check --recount --unidiff-zero`.
+
+**Mutante**
+
+```diff
+--- a/app/templates/ponto/partials/painel_ausencia.html
++++ b/app/templates/ponto/partials/painel_ausencia.html
+@@ -258 +258 @@
+-      <a href="{{ historico_url }}" class="hx-btn" title="Atestados deste colaborador no ano, em pagina" style="font-size:11px;padding:3px 10px;flex-shrink:0;text-decoration:none;">Historico</a>
++      <a href="{{ historico_url }}" class="hx-btn hx-btn-sm" title="Atestados deste colaborador no ano, em pagina" style="flex-shrink:0;">Historico</a>
+```
+
+Teste que deve matar o mutante: `app/ponto/tests/test_drawer_ausencia_no_molde.py:184`, pela reintrodução de `hx-btn-sm` fora da allowlist.
+
+Suíte e morte do mutante [nao verificado], conforme instrução do brief. [nao verificado]
+
+## 19/12 18:49 · sessao b0625582e1d8 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: achado | mesma classe? nao | proximo: corrigir os bloqueios atuais e repetir os selos | onde: bin/tests/test_suite_impacto.py:121
+
+## Laudo anterior — 2 bloqueios
+
+1. **Cobertura insuficiente da matriz.** Os casos encerram antes de exercitar o comportamento que deveriam certificar — «Os dois casos com `--encadeia` terminam em rc 2, antes do executor». `bin/codex_runner_compara.py:74`
+2. **Perda de informação na resolução de caminho.** A substituição de comando altera o nome do anexo — «A substituição `$(realpath …)` remove a quebra final e o `cat` lê `nota`». `bin/codex_pergunta.sh:164`
+
+## Laudo atual — 10 bloqueios
+
+- **B1 — Violação de pétrea.** «O próprio juiz torna pétreo qualquer selo que nomeie um desses arquivos». `bin/codex_pergunta.sh:346-359`
+- **B2 — Regressão de compatibilidade.** «Uma candidata anterior ao pouso, sem `registro_job.py`, passa a reprovar na prova de git-montagem». `bin/tests/test_suite_impacto_host_mundo.sh:138-160`
+- **B3 — Captura incorreta do status sob sinal.** «Sob TERM, o status observado pelo trap pode ser zero enquanto o processo termina com 143». `bin/suite.sh:66`
+- **B4 — Espera adicional dentro da seção crítica.** «A subporta `--na-vez` agora espera uma escrita do registro antes da limpeza e devolução do RC». `bin/suite.sh:209-221`
+- **B5 — Confirmação prematura de lançamento.** «Um módulo existente, porém ilegível ou inválido, satisfaz essa guarda e pode fazer Python sair antes de executar o Bash». `bin/acorda.py:198-213`
+- **B6 — Tentativa invisível ao censo.** «Falha antes de criar o JSON deixa apenas aviso no stderr». `bin/registro_job.py:501-555`
+- **B7 — Correlação sem identidade da tentativa.** «O cruzamento de disparos aceita qualquer registro anterior com o mesmo `insumo`, sem limite superior, geração ou identidade do lançamento». `bin/registro_job.py:505-522`
+- **B8 — Reconciliação incompleta.** «Mesmo após morrerem dono e executor, um registro externo permanece aberto indefinidamente». `bin/registro_job.py:341-347`
+- **B9 — Substituição do RC bruto pelo traduzido após falha de anotação.** «Se a anotação falha e o fechamento posterior funciona, `termina` utiliza 1 como bruto». `bin/registro_job.py:326-328`
+- **B10 — Captura incompleta dos metadados efetivos.** «A suite conhece a árvore medida e os recursos efetivos, mas abre o registro antes dessas decisões e nunca entrega a árvore ao escritor». `bin/suite.sh:930-940`
+
+## mesma classe? nao
+
+Há semelhanças parciais:
+
+- **Anterior 1 e atual B3/B7** permitem resultados falsamente favoráveis. As causas são, respectivamente, interrupção da prova antes do executor, captura incorreta do status e correlação indevida entre tentativas. `bin/codex_runner_compara.py:74`, `bin/suite.sh:66`, `bin/registro_job.py:505-522`
+- **Anterior 2 e atual B9** perdem informação original. No anterior, pela remoção da quebra de linha. No atual, pelo uso do RC traduzido após falha de anotação. `bin/codex_pergunta.sh:164`, `bin/registro_job.py:326-328`
+
+A repetição de uma mesma causa entre os bloqueios dos dois laudos permanece **[nao verificado]**.
+
+Os trechos foram extraídos dos laudos fornecidos. Os módulos `codex_runner_compara.py`, `codex_runner.py` e `registro_job.py` não foram encontrados na cópia disponível. A confirmação independente desses trechos permanece **[nao verificado]**.
 
 ## 19/12 18:48 · sessao f24e0f402cca · UI-PILULA-HE-CENTRAL-SALDO · construtor · origem=Code
 
@@ -2106,564 +2167,4 @@ A proposta reutiliza os campos e portas existentes. A batida 147824 segue a clas
 
 [truncado em 20000 de 26708 caracteres]
 
-## 19/12 18:26 · sessao 274386b583a9 · GPS-ESTADO-NA-TELA · leitura · origem=Code
-
-RESUMO: achado | proximo: medir alcance e corrigir a captura na origem | onde: app/templates/ponto/bater_ponto_v2.html:197-220
-
-## 1. Os três fatos do registro continuam presentes?
-
-| Fato de 10/11 | Situação na cópia atual | Evidência |
-|---|---|---|
-| Selo verde após falha de GPS | **Sim.** Depois de uma leitura bem-sucedida, a falha retorna sem atualizar selo ou coordenadas. | `app/templates/ponto/bater_ponto_v2.html:212-218` |
-| Hora do aparelho usada como hora da captura | **Sim.** Tanto a captura inicial quanto a renovação usam `Date.now()`. | `app/templates/ponto/bater_ponto_v2.html:201,320,339` |
-| Precisão e hora da captura perdidas na sincronização | **Sim.** Ambos os campos entram no IndexedDB, mas ficam fora do POST de sincronização. | `app/static/pwa.js:113-119,143-157` |
-
-**Achado adicional:** a hora da captura sequer possui campo correspondente no modelo `Batida`. Acrescentá-la somente ao POST deixaria a persistência incompleta. `app/ponto/models.py:28,63-85`
-
-O vínculo criptográfico entre a cópia fornecida e o hash informado não pôde ser conferido por Git. [nao verificado]
-
-## 2. Telas que servem a batida hoje
-
-| Caminho | Tela e responsável |
-|---|---|
-| Dashboard principal do colaborador | `dashboard_colaborador_v2.html`, cujo botão abre `/ponto/bater-v2/`. `app/core/views.py:269-270`, `app/templates/core/dashboard_colaborador_v2.html:31` |
-| `/ponto/bater-v2/` | `bater_ponto_v2.html`, com JavaScript inline, Leaflet local e `pwa.js`. `app/ponto/urls.py:12`, `app/ponto/views.py:374-375`, `app/templates/ponto/bater_ponto_v2.html:136-145` |
-| `/ponto/bater/` | Triagem `apto`, `turno_regularizar`, `fora_horario` ou `turno_confirmar`, segundo o contexto. A v2 encaminha pendências para essa rota. `app/ponto/views.py:244-254,376`, `app/templates/ponto/bater_ponto_v2.html:64-74` |
-| Template antigo | `bater_ponto.html` permanece na árvore, com implementação própria de GPS. Seu uso por uma rota atual está [nao verificado]. `app/templates/ponto/bater_ponto.html:286-310` |
-
-### As duas cascas
-
-- `base.html` e `base_app.html` carregam `pwa.js`. `app/templates/base.html:20`, `app/templates/base_app.html:20`
-- A v2 e a base da triagem herdam literalmente `base.html`. Existe um seletor geral `base_tpl`, mas esses templates utilizam herança fixa. `app/templates/ponto/bater_ponto_v2.html:1`, `app/templates/ponto/triagem/base_triagem.html:1`, `app/core/context_processors.py:194-210`
-- O teste das duas cascas substitui deliberadamente a base pelo loader de teste. Isso prova a composição pretendida sob ambas as bases. `app/ponto/tests/test_l030_templates_renderizados.py:14-37`
-- O service worker inclui `/ponto/bater/` no tratamento de navegação offline e delega a sincronização à página. `app/static/sw.js:67-85,112-131`
-
-**Quem efetivamente usa cada caminho em produção:** [nao verificado]. O dado raspado fornecido contém o registro da obra, sem eventos, usuários ou contagens de utilização.
-
-## 3. O que o colaborador vê atualmente
-
-| Estado | V2 | Triagem apta |
-|---|---|---|
-| Obtendo | “aguardando GPS” na abertura. | Captura silenciosa inicialmente. No clique online, “Obtendo localizacao...”. |
-| Atual | “dentro do posto”, “fora do raio”, “localização obtida” ou “GPS fraco” acima de 200 m. | “Localizacao obtida”, verde, quando latitude e longitude são verdadeiras. | [nao verificado]
-| Negado | Primeira falha mostra orientação sobre permissão e selo “sem GPS”. | Erro silencioso na captura inicial e aviso genérico durante o envio. |
-| Indisponível | “GPS indisponível”. Se a API de geolocalização inexiste, permanece aguardando. | “Sem GPS - registrando para revisao”. Offline, aviso apresentado uma vez. |
-| Desatualizado | Mantém a leitura anterior e pode conservar o selo verde. | Pode exibir verde com coordenadas antigas após falhar a renovação. | [nao verificado]
-
-Fontes da tabela: `app/templates/ponto/bater_ponto_v2.html:95,197-254,315-342`, `app/templates/ponto/triagem/base_triagem.html:53-73`, `app/templates/ponto/triagem/apto.html:198-238,275-282`.
-
-A v2 ainda apresenta dois problemas de coerência:
-
-- Uma renovação bem-sucedida no clique atualiza as coordenadas sem redesenhar o mapa e o selo. `app/templates/ponto/bater_ponto_v2.html:339`
-- Entre o POST e uma falha de rede, uma captura em segundo plano pode alterar a precisão e a hora globais. A fila então recebe coordenadas locais combinadas com metadados de outra leitura. `app/templates/ponto/bater_ponto_v2.html:357-377`
-
-A falta de GPS permite seguir ao POST ou à fila, conforme a regra vigente. `app/templates/ponto/bater_ponto_v2.html:336-342,377,390`, `app/templates/ponto/triagem/apto.html:225-235,275-282`, `app/docs/LEIS.md:78`
-
-## 4. Escritores e leitores dos campos
-
-### Da captura ao banco
-
-| Campo | Escritores e transporte | Persistência e significado |
-|---|---|---|
-| `latitude`, `longitude` | Capturas v2 e triagem, formulário web, POST API e fila PWA. | Decimal com sete casas, nullable. Coordenadas em graus. |
-| `gps_accuracy` | `pos.coords.accuracy`. V2 arredonda no POST online. Triagem online omite. Fila recebe o valor, mas sincronizador omite. | Float nullable, incerteza em metros. |
-| `gps_captured_at` | As telas guardam `Date.now()` em milissegundos. O helper público PWA retorna a hora do callback em ISO. A fila armazena `capturedAt`. | Campo ausente em `Batida`. |
-| `timestamp` | Servidor web ou decisão de `hora_do_aparelho` na API. | Instante efetivo da batida. |
-| `timestamp_dispositivo` | Fila PWA gera ISO da hora do aparelho. A API interpreta e preserva o instante recebido. | Hora bruta da batida informada pelo aparelho. |
-| `timestamp_gap_ms`, `sincronizado_em` | A fila calcula e guarda o gap localmente. O sincronizador atual não envia esses campos ao escritor. | Campos nullable existentes, respectivamente diferença em ms e recepção no servidor. |
-
-Fontes: `app/templates/ponto/bater_ponto_v2.html:200-203,222-224,339,363-390`, `app/templates/ponto/triagem/base_triagem.html:59-66`, `app/templates/ponto/triagem/apto.html:86-92,203-235,282`, `app/static/pwa.js:107-157,289-303`, `app/ponto/models.py:28,63-85`, `app/api/hora_do_aparelho.py:124-153`.
-
-### Portas de escrita
-
-1. **Web:** `ponto/views.py` lê o formulário e chama `ramo_registrar_es`. A confirmação de turno guarda apenas latitude e longitude na sessão e recupera cada coordenada separadamente. Outra perda possível de precisão e associação entre campos. `app/ponto/views.py:287-292,334-370`, `app/ponto/services/triagem_batida.py:503-523,715-728`
-2. **API UI:** `api/views.py` lê latitude, longitude e `gps_accuracy` ou `accuracy`. `app/api/urls.py:67`, `app/api/views.py:427-429,659-673`
-3. **API core:** implementação correspondente de `views_core.py`, com os mesmos campos. `app/api/urls_core.py:5,14`, `app/api/views_core.py:411-413,648-662`
-
-As três convergem em `registrar_batida`. O escritor transforma vazio e não numérico em `None`, preserva zero, faz deduplicação e cria a batida. A lista de campos modificáveis posteriormente não inclui GPS. `app/ponto/registro_batida.py:5-24,171-224,297-300`
-
-Plantios por materialização e regularização também utilizam o escritor, omitindo os campos GPS. `app/chamados/services/materializacao.py:1685-1695,1809-1821`, `app/chamados/services/regularizacao_ext.py:67-73`
-
-### Do banco aos consumidores
-
-| Leitor | O que lê e faz |
-|---|---|
-| Geofence | Coordenadas, precisão e posto efetivo. Classifica posição e cria alertas. `app/ponto/services/geofence.py:254-353` |
-| Chamados | Recebem coordenadas, distância, raio e referência à batida no `contexto_json`. `app/ponto/services/geofence.py:344-401` |
-| Feeds e contador offline | Perguntam ao juiz `tem_gps`. `app/templates/core/_d2_feed.html:16-19`, `app/templates/ponto/batidas_offline_pendentes.html:95-100`, `app/ponto/views.py:495` |
-| Modal e relatório geográfico | Leem o par do contexto pelo filtro `par_tem_gps`. `app/templates/chamados/partials/modal_fio.html:523`, `app/templates/chamados/partials/_relatorio_geo.html:31-33` |
-| Dashboard e detalhes | JSON da batida fornece coordenadas e hora da batida. O mapa JS testa o par diretamente. `app/core/views.py:994-1023`, `app/templates/core/dashboard2.html:250-253,295-296` |
-| Fio do colaborador | Exibe coordenadas e hora da batida. `app/chamados/views.py:727-738`, `app/templates/chamados/fio_colaborador.html:120-130` |
-| Painel situacional | Lê coordenadas e precisão e utiliza a classificação de posição. `app/colaboradores/painel_cell.py:37,54-57`, `app/colaboradores/services/situacional.py:135-142`, `app/colaboradores/views.py:2633-2651` |
-| Drawer, histórico e vínculo | Ainda existem predicados próprios sobre presença de coordenadas. `app/colaboradores/services/drawer.py:68`, `app/colaboradores/services/detalhe.py:22,53,82-83`, `app/ponto/services/vinculo_na_lista.py:50-57` |
-
-### Unidade, hora e significado coincidem?
-
-**Parcialmente.**
-
-- A precisão é expressa em metros. O front usa limiar de GPS fraco de 200 m, enquanto o juiz do servidor usa 100 m e considera também `distancia - accuracy`. Portanto, selo visual de localização e classificação do geofence representam perguntas diferentes. `app/templates/ponto/bater_ponto_v2.html:197,240-253`, `app/ponto/services/geofence.py:23,95-123`
-- O juiz `tem_gps` considera uma coordenada zero, nula ou um par parcial como ausência de GPS. A v2 verifica principalmente nulidade. `app/ponto/services/geofence.py:126-145`, `app/templates/ponto/bater_ponto_v2.html:212,336`
-- As horas apresentadas nos relatórios e na lista offline correspondem à batida, ao dispositivo ou à sincronização. A hora específica da posição inexiste na persistência atual. `app/templates/ponto/batidas_offline_pendentes.html:66-90`, `app/ponto/models.py:63-85`
-- O acompanhamento periódico por `PingGeo` constitui entidade própria. Possui precisão e campos temporais próprios. `app/static/pwa.js:392-423`, `app/ponto/models.py:1041-1063`
-
-## 5. Quatro perguntas da entrada
-
-| Pergunta | Resposta |
-|---|---|
-| Já faz? | **Não integralmente.** Os três defeitos continuam provados pela leitura. `app/templates/ponto/bater_ponto_v2.html:201,212,339`, `app/static/pwa.js:143-157` |
-| Quanto afeta? | Colaboradores, dias e batidas em produção [nao verificado]. |
-| Cabe na origem? | Sim. Estado e leitura indivisível na captura, aviso derivado desse estado, transporte completo e validação no escritor existente. `app/templates/ponto/bater_ponto_v2.html:197-220`, `app/static/pwa.js:107-157`, `app/ponto/registro_batida.py:10-24` |
-| A classe já foi curada? | Parcialmente. O juiz de presença de GPS já nasceu. Os leitores divergentes restantes pertencem à BO-0611-05-TEM-GPS-LEITORES. GPS-ESTADO-NA-TELA segue registrada como complemento. `app/docs/JUIZES.md:58-62`, `app/docs/BACKLOG.md:2736-2737` |
-
-A ENTRADA-DE-OBRA exige colaboradores e dias medidos. Abaixo de dez colaboradores, sem dinheiro incorreto exportado, prevê saída simples. O dado recebido não permite concluir essa classificação. `CLAUDE.md:233-238`
-
-### Consulta somente leitura para produção
-
-Proposta de sonda de 30 dias por canal, usando `tem_gps` real e somente campos existentes em `Batida`. `app/ponto/models.py:28,50-85`, `app/ponto/services/geofence.py:126-145`, `app/docs/LEIS.md:61`
-
-```python
-from collections import defaultdict
-from datetime import timedelta
-from django.utils import timezone
-from ponto.models import Batida
-from ponto.services.geofence import tem_gps
-
-fim = timezone.now()
-ini = fim - timedelta(days=30)
-
-linhas = Batida.objects.filter(
-    origem="app", criado_em__gte=ini, criado_em__lt=fim
-).values_list(
-    "canal", "colaborador_id", "timestamp",
-    "timestamp_dispositivo", "criado_em",
-    "latitude", "longitude", "gps_accuracy",
-)
-
-medida = defaultdict(lambda: [0, set(), set()])
-
-for canal, colab, ts, dispositivo, criado, lat, lon, acc in linhas.iterator():
-    dia = timezone.localtime(ts).date()
-    gps = tem_gps(lat, lon)
-    atraso = (
-        dispositivo is not None
-        and criado - dispositivo > timedelta(minutes=5)
-    )
-
-    grupos = ["total"]
-    if not gps:
-        grupos.append("sem_gps")
-    if gps and acc is None:
-        grupos.append("gps_sem_precisao")
-    if atraso:
-        grupos.append("possivel_offline")
-    if atraso and gps and acc is None:
-        grupos.append("possivel_offline_sem_precisao")
-
-    for grupo in grupos:
-        r = medida[(canal, grupo)]
-        r[0] += 1
-        r[1].add(colab)
-        r[2].add((colab, dia))
-
-for chave, (n, colabs, colabs_dias) in medida.items():
-    print(chave, n, len(colabs),
-          len({dia for _, dia in colabs_dias}),
-          len(colabs_dias))
-```
-
-O atraso de cinco minutos é aproximação para selecionar possíveis sincronizações tardias. A API grava tanto a batida PWA online quanto a sincronizada com `origem='app'` e canal `pwa`. `app/static/pwa.js:140-158`, `app/api/views.py:659-672`, `app/ponto/registro_batida.py:83-92`
-
-A quantidade de selos verdes indevidos, capturas antigas, sincronizações rápidas e leituras efetivamente perdidas permanece [nao verificado]. Faltam estado da captura, instante original e identificador do fluxo offline no registro persistido.
-
-## 6. Desenho mínimo para o construtor
-
-**Padrão: Single Source of Truth.** `app/docs/BACKLOG.md:2736-2737`, `app/docs/GLOSSARIO.md:11`
-
-| Alteração proposta | Arquivos e pontos de partida |
-|---|---|
-| Uma autoridade cliente para a leitura, contendo estado, latitude, longitude, precisão e instante da posição. | `app/static/pwa.js:289-303`, `app/templates/ponto/bater_ponto_v2.html:197-220`, `app/templates/ponto/triagem/base_triagem.html:53-73` |
-| Selo e mapa consumirem a mesma leitura, incluindo falhas e envelhecimento. Utilizar os 60 segundos já empregados para solicitar renovação. | `app/templates/ponto/bater_ponto_v2.html:226-254,315-342`, `app/templates/ponto/triagem/apto.html:216-227` |
-| Congelar os quatro campos juntos por toque. Usar essa mesma leitura no POST, na falha de rede e na fila offline. | `app/templates/ponto/bater_ponto_v2.html:357-390`, `app/templates/ponto/triagem/apto.html:216-235,282` |
-| Transportar precisão e captura no multipart, preservando a precisão numérica e arredondando apenas sua apresentação. | `app/static/pwa.js:107-157` |
-| Preservar o conjunto completo no formulário e na confirmação de turno. | `app/templates/ponto/triagem/turno_confirmar.html:11-13`, `app/ponto/views.py:287-292,337-347`, `app/ponto/services/triagem_batida.py:503-523` |
-| Receber os metadados nas três portas, sanitizá-los no escritor e persistir a captura em um `DateTimeField` nullable com migração. | `app/api/views.py:427-429,659-673`, `app/api/views_core.py:411-413,648-662`, `app/ponto/services/triagem_batida.py:715-728`, `app/ponto/registro_batida.py:10-24`, `app/ponto/models.py:63-65` |
-
-**Decisões técnicas propostas:**
-
-- Usar `pos.timestamp` e serialização ISO UTC para o instante da posição. Os demais relógios conservam seus significados atuais. `app/templates/ponto/bater_ponto_v2.html:201,339`, `app/api/hora_do_aparelho.py:124-153`
-- Expor o estado desatualizado e identificar a última leitura disponível. Preservar seu transporte conforme a semântica vigente da batida. `app/templates/ponto/bater_ponto_v2.html:336-342`, `app/docs/CORTES.md:572`
-- Identificar novas entradas da fila com origem comprovada do timestamp. Entradas antigas carregam horas de callback e podem ter metadados misturados. Para elas, preservar a sincronização anterior, com captura desconhecida. `app/static/pwa.js:113-119`, `app/templates/ponto/bater_ponto_v2.html:201,357-377`
-
-O efeito esperado de recuperar a precisão é que o juiz volte a dispor da incerteza real para classificar posições. A regra **sem GPS grava** permanece aplicável. `app/ponto/services/geofence.py:95-145`, `app/docs/LEIS.md:78`
-
-## 7. Casos e mutantes necessários
-
-Proposta de RED antes da alteração. Execução neste hash [nao verificado].
-
-| Caso | Resposta esperada pela regra | Mutante que deve reprovar |
-|---|---|---|
-| API GPS inexistente | Indisponível. Batida segue. | Retorno silencioso mantendo “aguardando”. |
-| Permissão negada inicialmente | Negado. Batida segue sem coordenadas. | Erro vira sucesso ou impede envio. |
-| Timeout sem leitura | Indisponível. POST ou fila segue. | Exigir confirmação de GPS. |
-| Sucesso, envelhecimento e nova falha | Desatualizado, com aviso sobre a leitura anterior. | `if(gpsLat!=null)return` conserva verde. | [nao verificado]
-| Leitura em cache de 25 segundos | Captura conserva o instante original. | Substituir `pos.timestamp` por `Date.now()`. |
-| Renovação bem-sucedida no toque | Mapa, selo e payload correspondem à renovação. | Atualizar somente coordenadas. |
-| Nova captura durante POST que falha | Fila conserva os quatro campos congelados no toque. | Ler novamente `_gpsAccuracy` e `_gpsCapturedAt`. |
-| Precisão zero ou decimal | Preservação do valor válido nas portas. | `or None` descarta zero numérico ou arredondamento no transporte. |
-| Offline, depois reconexão | Precisão e captura chegam ao banco. | Omitir um dos campos do multipart ou do escritor. |
-| Fila antiga | Sincroniza sem fabricar hora de captura. | Converter hora antiga do callback em captura certificada. |
-| Confirmação de turno | Coordenadas e metadados pertencem à mesma leitura. | Recuperar latitude e longitude isoladamente. |
-
-Arquivos-alvo dos casos: `app/templates/ponto/bater_ponto_v2.html:197-220,315-397`, `app/templates/ponto/triagem/apto.html:198-282`, `app/static/pwa.js:107-157`, `app/ponto/services/triagem_batida.py:503-523`, `app/api/views.py:429`, `app/api/views_core.py:413`.
-
-## 8. Selos, smokes e clique antes de subir
-
-| Selo existente | Cobertura |
-|---|---|
-| `app/ponto/tests/test_l030_forma_js.py:31-112` | Impede barreira GPS antes do POST e dos dois caminhos de fila. Tem mutantes com `return` e `hxConfirmar`. |
-| `app/ponto/tests/test_l030_templates_renderizados.py:14-37` | Renderiza v2 e triagem apta nas duas cascas e repete a prova de ausência de barreira. |
-| `app/api/tests/test_gps_obrigatorio.py:19-41` | Batida sem GPS retorna sucesso, grava nulos e fica sem log de recusa GPS. |
-| `app/api/tests/test_l030_batida_pela_porta.py:31-96` | Exercita os dois kernels, incluindo ausência, zero e par parcial. |
-| `app/ponto/tests/test_bo061105_tem_gps_juiz_unico.py:149-178,223-255,281-289` | Presença de geolocalização nos leitores curados, com mutantes de nulidade e do juiz. |
-| `app/ponto/tests/test_geofence_sinal_ruim.py:41-50` | Classificações com precisão boa, ruim e posição dentro. |
-| `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:30-33,141-170` | Chromium nas duas cascas, confirmação visual da resposta do servidor. |
-| `app/ponto/tests/test_camera_alternativa_previa.py:51-55,178` | Câmera alternativa e prévia. |
-| `app/core/tests/test_pwa_endpoints.py:42-66` | Existência das URLs chamadas pelo PWA. |
-| `app/core/tests/test_sw_casca_versao.py:35-126` | Versionamento do service worker, incluindo `pwa.js`. |
-| `app/core/tests/test_smoke_chromium.py:151-208`, `bin/node_check.sh:11-20,33-47` | Piso mecânico Chromium e sintaxe de JS estático. |
-
-Os stubs de câmera e confirmação atuais simulam GPS bem-sucedido sem `pos.timestamp`. Precisam fornecer o instante explícito para a nova prova. `app/ponto/tests/test_camera_alternativa_previa.py:51-55`, `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:30-33`
-
-**Pouso exige clique do Ronald.** O registro determina smoke nas duas cascas e iPhone/PWA. A alteração toca arquivos nominalmente classificados como A e o caminho `ponto/`, sujeito ao rito atual de mão única. Censo, mutantes, Codex, opus final, suite verde e deploy pela porta prevista. `app/docs/BACKLOG.md:2737`, `app/docs/LEIS.md:100-101`, `app/docs/CORTES.md:575-577`, `CLAUDE.md:158-174`
-
-Roteiro de clique proposto: permitir GPS, negar permissão, perder sinal após sucesso, tirar selfie, bater sem GPS, perder rede durante envio, reabrir conexão e conferir a fila. Cobertura motivada por `app/templates/ponto/bater_ponto_v2.html:197-220,315-397` e `app/static/pwa.js:107-181`.
-
-## 9. Lei
-
-[truncado em 20000 de 23352 caracteres]
-
-## 19/12 18:24 · sessao 0b411792ce8b · PRE-VETO-DA-TELA-DO-COLAB-NAO-LE-A-ABSOLVICAO-DO-BUG-107 · leitura · origem=Code
-
-RESUMO: achado | proximo: medir os POSTs web e as recusas do pre-veto, depois RED pela porta web | onde: app/ponto/views.py:2672
-
-## 1. Onde está o defeito
-
-O achado de 20/10 continua presente na cópia.
-
-- **View:** `submeter_ausencia`, em `app/ponto/views.py:2614`.
-- **Pré-veto:** chamada de `ausencia_sobrepoe`, em `app/ponto/views.py:2672`.
-- **Rota:** `/ponto/ausencias/submeter/`, registrada em `app/ponto/urls.py:66` e `app/config/urls.py:29`.
-- **Autorização:** usuário autenticado com colaborador vinculado. A view obtém o colaborador da sessão e recusa usuário sem vínculo. `app/ponto/views.py:2613-2619`.
-- O middleware também aplica o portão de plataforma, incluindo restrições ao navegador Android e exceções para sessões do aplicativo. `app/core/middleware.py:240-295`.
-
-**Existe caminho pela interface.** O dashboard do colaborador renderiza `dashboard_colaborador_v2.html`, que oferece o botão **Ausência**, na seção Solicitações. O formulário possui POST próprio, com CSRF e upload. `app/core/views.py:269-270`, `app/templates/core/dashboard_colaborador_v2.html:75-91`, `app/templates/ponto/submeter_ausencia.html:16-17`.
-
-O endpoint do aplicativo é `/api/ausencias/`, e chama diretamente `criar_ausencia`. `app/api/urls.py:82`, `app/api/views.py:1791-1800`.
-
-## 2. As duas decisões
-
-### Pré-veto web
-
-`ausencia_sobrepoe` devolve a última ausência não rejeitada que intersecta o intervalo solicitado, ordenada por data e PK. Considera intervalos fechados, dias únicos e ausências existentes em aberto. `app/ponto/turnos.py:2941-2988`.
-
-A view recusa se houver qualquer resultado, independentemente do tipo solicitado. `app/ponto/views.py:2671-2675`.
-
-### Porta de gravação
-
-`criar_ausencia` valida o cadastro, deriva o intervalo e abre a transação com trava do colaborador. `app/ponto/services/ausencia.py:418-486`.
-
-A decisão sobre sobreposição é feita por `linha_que_veta`, que consulta todas as linhas do intervalo. A absolvição do BUG 107 permite um tipo que abona sobre uma `falta`. Basta uma linha não absolvida para recusar o lançamento. `app/ponto/precedencia.py:136-180`, `app/ponto/services/ausencia.py:590-615`.
-
-| Caso | Pré-veto web | Porta de gravação |
-|---|---|---|
-| Atestado abonável sobre falta aprovada | Recusa | Aceita |
-| Atestado sobre várias faltas | Recusa | Aceita |
-| Atestado sobre falta e outro atestado | Recusa, podendo nomear a falta | Recusa, nomeando a linha que efetivamente veta |
-| Falta sobre falta | Recusa | Recusa |
-| Somente ausência rejeitada | Passa | Pode reabrir a rejeitada do mesmo fato |
-| Folga lançada, sem ausência sobreposta | Passa | Recusa |
-| Falta em dia declarado sem jornada | Passa | Recusa |
-
-Fundamentos da tabela em `app/ponto/precedencia.py:158-180`, `app/ponto/precedencia.py:546-629`, `app/ponto/services/ausencia.py:518-577`.
-
-O pedido aceito nasce em `aguardando_documento` quando falta documento exigido, ou `aguardando_decisao` nos demais casos. A aprovação continua sendo decisão do DP. `app/ponto/services/ausencia.py:1085-1103`.
-
-## 3. Pode retirar o pré-veto?
-
-**Sim para a sobreposição comum de intervalo fechado. A cobertura integral exige dois casos adicionais de RED.**
-
-A porta já possui:
-
-- Veto sobre todas as ausências sobrepostas não absolvidas. `app/ponto/services/ausencia.py:595-615`.
-- Veto de precedência sobre folga lançada e falta em dia sem jornada. `app/ponto/precedencia.py:591-629`.
-- Validação de modelo e tradução da violação da constraint de unicidade em `AusenciaInvalida`. `app/ponto/services/ausencia.py:674-726`.
-- Tratamento de `AusenciaInvalida` pela própria view, com `str(e)` enviado à tela. `app/ponto/views.py:2690-2692`.
-
-A mensagem chega ao formulário por Django messages ou pelo envelope HTMX. `app/core/respostas.py:168-178`, `app/templates/ponto/submeter_ausencia.html:12-14`.
-
-**Duas diferenças de cobertura que precisam de teste antes da retirada:** [nao verificado]
-
-1. Tipo em aberto com data final informada. O pré-veto consulta o intervalo do formulário, enquanto a porta pode derivar `data_fim=None` e consultar somente a data inicial. `app/ponto/views.py:2660-2672`, `app/ponto/services/ausencia.py:245-258`, `app/ponto/services/ausencia.py:502`.
-2. Reabertura de rejeitada. Esse ramo consulta sobreposições e retorna por `_reabrir` antes do veto completo de lançamento. A reabertura conserva o intervalo antigo da linha. `app/ponto/services/ausencia.py:540-577`, `app/ponto/services/ausencia.py:664-672`, `app/ponto/services/ausencia.py:1525-1556`.
-
-Ocorrência desses dois casos em produção: [nao verificado].
-
-## 4. Medida em produção, somente leitura
-
-### Trilha e origem
-
-| Fonte | O que permite medir |
-|---|---|
-| `LogAuditoria` | Criações, autoria, tipo, intervalo e estado. `app/core/models.py:285-307`, `app/ponto/services/ausencia.py:732-740` |
-| `Ausencia.registrado_por` | Registro cujo autor é o próprio colaborador. `app/ponto/models.py:819-833`, `app/colaboradores/models.py:351` |
-| `Ausencia.chamado_origem` | Chamado que gerou a ausência, quando existente. `app/ponto/models.py:791-795` |
-| `ChamadoColaborador.modulo_origem='ausencia_colab'` | Aviso persistente emitido pelos caminhos web e API. `app/ponto/services/ausencia.py:942-989`, `app/ponto/views.py:2693-2694`, `app/api/views.py:1825-1827` |
-
-O model `Ausencia` não possui campo de canal web/app. Ambos os caminhos passam `registrado_por=request.user`, e a trilha de criação não grava a rota. `app/ponto/models.py:752-833`, `app/ponto/views.py:2683-2689`, `app/api/views.py:1791-1800`, `app/ponto/services/ausencia.py:732-740`.
-
-### Log de acesso persistido
-
-O arquivo pertinente é `/app/logs/access-ui.log` e seus rotados `access-ui.log.AAAA-MM-DD`. A retenção configurada é de sete dias. `Caddyfile:8-10`, `app/gunicorn.conf.py:98`, `app/core/management/commands/rotacionar_access_log.py:31-32`, `app/core/management/commands/rotacionar_access_log.py:47-82`.
-
-Padrão para contar acessos e tentativas:
-
-```regex
-colab=(u?[0-9]+) cli=\S+ (GET|POST) /ponto/ausencias/submeter/ -> ([0-9]+)
-```
-
-Formato definido em `app/gunicorn.conf.py:48-49`. O identificador pode ser o PK do colaborador ou `u<id>` do usuário, conforme `app/core/middleware.py:132-162`.
-
-**Atenção ao censo existente.** O documento registra uso zero em 18/09, porém seu leitor atual filtra `colab=u(\d+)`, enquanto colaboradores também recebem identificador numérico sem `u`. Esse zero não prova ausência de uso por colaboradores. `app/docs/CENSO_PORTAS.md:4-5`, `app/docs/CENSO_PORTAS.md:47`, `app/core/portas_da_tela.py:109-125`, `app/core/middleware.py:157-162`.
-
-### Log que identifica a recusa específica
-
-Há uma fonte mais precisa para esta obra. `/app/logs/ponto.log` e os rotados `.1`, `.2`, `.3` recebem dois eventos pertinentes:
-
-```text
-ponto.ausencia_upload upload_ausencia origem=pwa user=...
-```
-
-`app/ponto/views.py:2650-2654`.
-
-```text
-ponto.recusa_critica RECUSA-ACAO-CRITICA porta=ponto:submeter_ausencia usuario=... colab=- dia=- objeto=- tipo=erro motivo=Voce ja tem ...
-```
-
-`app/ponto/views.py:2675`, `app/core/respostas.py:158-161`, `app/core/recusa_critica.py:58-85`.
-
-Persistência configurada em `app/config/settings/saas.py:160-181`.
-
-A sonda deve contar:
-
-1. POSTs web e colaboradores distintos pelo access log.
-2. Recusas com o texto específico do pré-veto.
-3. Recusas que nomeiam falta, correlacionadas com o tipo enviado pelo evento de upload.
-4. Pedidos cujo intervalo e demais condições possam ser reconstruídos com evidência suficiente para consultar `linha_que_veta` e `veto_de_lancamento`.
-
-As linhas de upload não levam o intervalo solicitado, e a recusa atual não preenche `dia` nem `colab`. Portanto, a correlação pode produzir candidatos sem comprovar o defeito individual ou todos os dias afetados. `app/ponto/views.py:2651-2654`, `app/core/recusa_critica.py:70-85`.
-
-### Consulta ORM proposta
-
-Leitura do universo registrado pelo próprio colaborador, usando somente campos existentes.
-
-```python
-from django.db.models import Count, F
-from ponto.models import Ausencia
-from core.models import LogAuditoria
-
-q = Ausencia.objects.filter(
-    criado_em__gte=inicio,
-    criado_em__lt=fim,
-    registrado_por_id=F("colaborador__usuario_id"),
-)
-
-q.aggregate(
-    registros=Count("pk"),
-    colabs=Count("colaborador_id", distinct=True),
-)
-
-q.values(
-    "pk", "colaborador_id", "tipo",
-    "data", "data_fim", "status", "criado_em",
-)
-
-LogAuditoria.objects.filter(
-    modelo="Ausencia",
-    acao="criar",
-    objeto_id__in=q.values("pk"),
-).values(
-    "objeto_id", "usuario_id",
-    "criado_em", "valor_depois",
-)
-```
-
-Campos em `app/ponto/models.py:752-833`, `app/colaboradores/models.py:351`, `app/core/models.py:294-307`.
-
-Para medir exposição potencial dos colaboradores encontrados nos POSTs web:
-
-```python
-from ponto.turnos import dias_da_ausencia
-
-faltas = Ausencia.objects.filter(
-    colaborador_id__in=colabs_web,
-    tipo="falta",
-).exclude(status="rejeitada")
-
-dias = {
-    (a.colaborador_id, dia)
-    for a in faltas
-    for dia in dias_da_ausencia(
-        a.tipo, a.data, a.data_fim, dia_ini, dia_fim
-    )
-}
-```
-
-Autoridade da expansão do intervalo em `app/ponto/turnos.py:2922-2938`.
-
-Essa consulta mede exposição potencial. A quantidade de pedidos indevidamente recusados exige os eventos da porta e a reconstrução do pedido.
-
-**Resultado de produção:** colaboradores afetados, dias afetados, POSTs e dinheiro errado exportado [nao verificado]. O registro fornecido confirma que a triagem de 17/12 ainda precisava distinguir universo de defeito. `app/docs/BACKLOG.md:3335`.
-
-## 5. As quatro perguntas de entrada
-
-| Pergunta | Resposta |
-|---|---|
-| Já faz? | A porta de gravação e a API já aplicam o BUG 107. A entrada web ainda o impede. `app/ponto/services/ausencia.py:608`, `app/api/views.py:1791`, `app/ponto/views.py:2672` |
-| Quanto afeta? | [nao verificado]. Medir pela sonda acima, antes de abrir construção. `app/docs/BACKLOG.md:3335` |
-| Cabe na origem? | Sim. Retirada de decisão redundante da view, com validação na porta existente e mensagem já disponível. `app/ponto/views.py:2671-2692` |
-| A classe já foi curada ou está em outra obra? | A absolvição excessiva do range e o problema de reenvio da API já receberam cura. O pré-veto web permanece registrado nesta obra; há também o censo PORT-34. `app/docs/BACKLOG.md:1253`, `app/docs/BACKLOG.md:1701`, `app/docs/BACKLOG.md:3159`, `app/docs/BACKLOG.md:3335` |
-
-A edição administrativa ainda possui consulta singular de sobreposição, em `app/ponto/services/ausencia.py:793`. Aplicabilidade da absolvição à edição administrativa e eventual obra que cubra esse ramo [nao verificado].
-
-## 6. Desenho mínimo para o construtor
-
-Após a medida e o RED:
-
-1. Retirar o bloco `ausencia_sobrepoe` da view. `app/ponto/views.py:2670-2675`.
-2. Preservar o encaminhamento a `criar_ausencia` e o tratamento da exceção. `app/ponto/views.py:2680-2692`.
-3. Se os REDs de intervalo aberto ou reabertura demonstrarem perda de veto legítimo, completar a validação na origem usando `veto_de_lancamento` e o intervalo efetivamente julgado, nos ramos pertinentes de `app/ponto/services/ausencia.py:502-577`, `app/ponto/services/ausencia.py:664-672`.
-
-**Campos novos ou migrações necessárias: zero.** O desenho reutiliza os campos e a autoridade já existentes em `app/ponto/services/ausencia.py:625-642`.
-
-| Campos relevantes | Escritor | Leitor |
-|---|---|---|
-| `tipo`, `data`, `data_fim`, `dias_corridos` | `criar_ausencia`, edição e derivação do model | `ausencias_sobrepostas`, `linha_que_veta` |
-| `status`, `prazo_documento` | Nascimento e `mudar_estado` | Sobreposição, feedback web |
-| `registrado_por` | Porta de criação | Trilha, identificação do autor |
-| `documento` | Criação, reabertura, anexação | `estado_inicial`, chamado do DP |
-
-Referências dos escritores e leitores em `app/ponto/services/ausencia.py:625-642`, `app/ponto/services/ausencia.py:767-825`, `app/ponto/services/ausencia.py:1132-1190`, `app/ponto/services/ausencia.py:1525-1556`, `app/ponto/models.py:884-920`, `app/ponto/turnos.py:2963-2973`, `app/ponto/views.py:2703-2705`.
-
-### Casos RED e mutantes
-
-Proposta de bateria pela regra, sem execução nesta leitura.
-
-| Caso | Resposta esperada | Mutante que pega |
-|---|---|---|
-| Atestado sobre falta aprovada, sem anexo | Cria `aguardando_documento`, com prazo | Pré-veto cru preservado |
-| Mesmo caso, com anexo | Cria `aguardando_decisao` | Aprovação automática ou recusa indevida |
-| Range com duas faltas | Cria uma ausência | Exceção restrita a um dia |
-| Atestado existente na primeira ponta, falta na última | Recusa, nomeia atestado | Absolvição da última linha aplicada ao range | [nao verificado]
-| Falta sobre falta | Recusa, sem duplicação | Remoção indiscriminada da proteção |
-| Rejeitada do mesmo fato, sem outro impedimento | Reabre a linha | Rejeitada ocupando o dia ou segunda linha |
-| Folga lançada | Recusa com mensagem | Retirada do veto de precedência |
-| Falta em dia sem jornada declarada | Recusa com explicação | Retirada do veto O198 |
-| Intervalo informado maior que um dia, tipo em aberto e colisão posterior | Testar preservação do veto legítimo no intervalo informado | Perda da consulta da parte final |
-| Reabertura sobre intervalo com folga lançada | Testar aplicação da precedência à reabertura | Retorno antecipado sem veto completo |
-
-Regra dos casos em `app/ponto/precedencia.py:149-180`, `app/ponto/precedencia.py:546-629`, `app/ponto/services/ausencia.py:540-577`, `app/ponto/services/ausencia.py:1085-1103`.
-
-Arquivos de teste a utilizar: [nao verificado]
-
-- `app/ponto/tests/test_submeter_casca.py:34` — RED pelo POST web real.
-- `app/ponto/tests/test_p2_sobreposicao_colab.py:33` — proteção contra sobreposição.
-- `app/ponto/tests/test_bug107_justificar_falta.py:64` — regra de absolvição.
-- `app/ponto/tests/test_bo_atestado_range_absolve_tudo.py:106` — range misto, constraint e reabertura.
-- `app/ponto/tests/test_aus_f1_documento_na_porta.py:30` — estado com documento faltante.
-- `app/ponto/tests/test_porta_web_corpo_cortado.py:73` — preservação da guarda de upload.
-
-## 7. Leis
-
-- **L-001 e L-002:** cura na fonte e testemunha lendo a mesma autoridade. `app/docs/LEIS.md:59-60`.
-- **L-007:** escritor único e trilha. `app/docs/LEIS.md:65`.
-- **L-070:** teste que distingue resultados pela regra. `app/docs/LEIS.md:99`.
-- **L-077:** nenhuma tentativa de POST em produção como teste. `app/docs/LEIS.md:106`.
-- **L-089:** efeito da ausência em dia previsto. `app/docs/LEIS.md:123`.
-- **L-110:** referência pela regra. `app/docs/LEIS.md:138`.
-- **L-111:** retirada de decisão redundante. `app/docs/LEIS.md:139`.
-- **LEI-AKITA 5 e 8:** RED primeiro e medida na autoridade real. `CLAUDE.md:20-29`.
-- **ENTRADA-DE-OBRA:** medida de colaboradores e dias, avaliação de solução simples. `CLAUDE.md:233-238`.
-
-**Perguntas de lei sem resposta escrita para o BUG 107: 0.** A absolvição está expressamente definida em `app/ponto/precedencia.py:149-156`.
-
-Para eventual extensão ao horizonte futuro de uma ausência nova em aberto, o horizonte de validação a adotar além do intervalo informado [nao verificado].
-
-## 8. Trechos para o construtor
-
-**`app/ponto/views.py:2671-2675` — origem do defeito**
-
-```python
-from ponto.turnos import ausencia_sobrepoe
-_conflito = ausencia_sobrepoe(colab, data_inicio, data_fim)
-if _conflito:
-    from django.urls import reverse
-    return resposta_acao(request, ok=False, msg=f'Voce ja tem {_conflito.get_tipo_display()} registrado em {_conflito.data.strftime("%d/%m/%Y")}. Procure o DP para ajustes.', redirect_url=reverse('ponto:submeter_ausencia'))
-```
-
-**`app/ponto/views.py:2680-2692` — encaminhamento existente**
-
-```python
-from ponto.services.ausencia import criar_ausencia, AusenciaInvalida
-_dias = (data_fim - data_inicio).days + 1
-try:
-    _aus = criar_ausencia(
-        colaborador=colab, tipo=tipo, data=data_inicio,
-        dias_corridos=_dias, descricao=descricao, documento=documento,
-        minutos=_min,  # HX-MINUTOS-COLAB
-        # A4 (09/09): status sai de `estado_inicial`, nao do sitio.
-        registrado_por=request.user,
-    )
-except AusenciaInvalida as e:
-    from django.urls import reverse
-    return resposta_acao(request, ok=False, msg=str(e), redirect_url=reverse('ponto:submeter_ausencia'))
-```
-
-**`app/ponto/precedencia.py:158-164` — absolvição existente**
-
-```python
-if getattr(ausencia_existente, 'tipo', None) != 'falta':
-    return False
-try:
-    from ponto.catalogo import ausencias as _cat
-    return tipo_novo in _cat.abonam_vigentes()
-except Exception:
-    return False
-```
-
-**`app/ponto/precedencia.py:176-180` — decisão por linha**
-
-```python
-for a in sobrepostas or ():
-    if not abona_sobre_falta(tipo_novo, a):
-        return a
-return None
-```
-
-**`app/ponto/services/ausencia.py:607-615` — recusa da porta**
-
-```python
-from ponto.precedencia import linha_que_veta
-_veta = linha_que_veta(tipo, _sobrepostas)
-if _veta is not None:
-    _ate = (' ate ' + _veta.data_fim.strftime('%d/%m/%Y')) if _veta.data_fim else ''
-    raise AusenciaInvalida(
-        f'Ja existe {_veta.get_tipo_display()} em '
-        f'{_veta.data.strftime("%d/%m/%Y")}{_ate}. '
-        f'Procure o DP para corrigir.', codigo='sobreposicao')
-```
-
-**Conclusão:** manter em FALTA MEDIR. O defeito está provado por leitura, e a medida de produção permanece pendente. `app/ponto/views.py:2672`, `app/docs/BACKLOG.md:3335`.
-
-Leitura concluída sem criar, editar ou apagar arquivos. Testes, banco e logs de produção não executados. Confirmação independente do hash por Git [nao verificado], pois a cópia não contém metadados Git acessíveis. [nao verificado]
-
-_5187 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5189 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
