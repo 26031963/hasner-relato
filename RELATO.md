@@ -1493,6 +1493,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 10:44 DESPACHO ABONO-LE-O-CATALOGO: construtor_a7, com 7 casos RED pelas portas reais -> Codex construtor; recorte, volta e verificador a7 depois. O pouso segue atras do comboio MOTOR + INTERVALO
 - 10:46 colhido ABONO-LE-O-CATALOGO construtor_a7/r.rc (10:45 rc=0): parou na condicao da transacao, diff vazio: o push sai antes do commit, entao recusar no meio do laco deixaria aviso de chamado desfeito
 - 10:46 DECISAO TECNICA (PARADA 5) ABONO: a conferencia do efeito segue antes do primeiro efeito do colaborador e passa a perguntar a mesma decisao de pular que o laco usa; completar_status nao confere | contestavel. DESPACHO ABONO-LE-O-CATALOGO: construtor_a7b -> Codex construtor
+- 10:51 colhido MOTOR-LE-O-TURNO inteira_n1z/r.rc (10:51 rc=3): nao abriu, como esperado, porque o verif_n1y bloqueou 2; a inteira sai sobre a n2b
+- 10:52 colhido MOTOR-LE-O-TURNO volta_n1z/r.rc (10:51 rc=0): 20945 testes verdes sobre a main 5140f952b
+- 10:52 colhido MOTOR-LE-O-TURNO construtor_n2b/r.rc (10:51 rc=0): os dois bloqueios curados, 4 arquivos, +211/-20; diff lido inteiro e commitado so na copia, 894d670a5; suite, RED e mutantes em curso
+- 10:52 DESPACHO MOTOR-LE-O-TURNO: recorte_n2b (3 RED, 12 mutantes, 2 copias) e volta_n2b nas pistas remotas -> sessao; verif_n2b -> Codex verificador com o recorte verde; a inteira_n2b abre com tudo verde
 - 09:41 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8: o passo de recomposicao quebraria (o repositorio recusa merge --squash com merge.ff=false); trocado por aplicar o diff em 3 vias e relancados, sem nada perdido. As duas juntam com a main sem conflito; o apply so roda na largada. Seguem esperando o pouso da B3-SOLTA-INSTAVEL.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
