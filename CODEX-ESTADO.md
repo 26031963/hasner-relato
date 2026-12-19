@@ -1,7 +1,267 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:02** · publicado em **19/12/2026 09:01** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:03** · publicado em **19/12/2026 09:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:03 · sessao 3566f8b4fc01 · - · - · origem=Ronald (tmux)
+
+**HERANÇA da main, dono ESTRUTURA.** O teste F7c já documenta e mantém como `expectedFailure` o mesmo defeito do 12x36 curto, cujo motor computa a pausa gozada dentro das horas trabalhadas. [app/ponto/tests/test_o280_bateria_da_lei.py:2087] [nao verificado]
+
+O caso pertence à obra INTERVALO-PRE-ASSINALADO-CONTRATO, que recebeu expressamente F7c e a trava dos 360 minutos. [app/docs/BACKLOG.md:2903] [app/docs/RELATO.md:10394]
+
+A cura mínima dos dois testes de SUPRIME é usar `((15, 0, 'E'), (19, 0, 'S'))`, esperar 240 minutos realizados na ata, quatro horas trabalhadas e saldo positivo de quatro horas. Preserva o teste da ausência sem envolver o defeito da pausa. [app/ponto/tests/test_abono_le_catalogo.py:217] [app/relatorios/tests/test_lavratura_parcial.py:140] [nao verificado]
+
+A comparação executada contra a main está [nao verificado], pois a cópia carece dos metadados Git. O diff fornecido e o teste F7c sustentam a origem herdada. [nao verificado]
+
+## 19/12 09:03 · sessao 30adf1fed74c · APP-MENSAGENS-MSG-0 · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: corrigir a montagem do R13 pelo emissor real | onde: app/ponto/tests/test_envio_justificativa_unico.py:392
+
+**Veredito: CENÁRIO DO TESTE.** A cobrança sintética foi criada sem o fio de perguntas que acompanha a emissão real. O terceiro chamado identificado é o pai da disputa que conduz esse questionário. (`app/ponto/tests/test_envio_justificativa_unico.py:54`, `app/ponto/management/commands/detectar_ausencias.py:803-818`).
+
+### 1. Cadeia de nascimento
+
+| Sítio | Ato |
+|---|---|
+| `app/ponto/views.py:1639-1642` | Envia a PK da entrada e a saída informada ao serviço. |
+| `app/ponto/services/justificativa.py:63-90` | Identifica o turno aberto e elege a cobrança viva. |
+| `app/ponto/services/justificativa.py:127-163` | Reutiliza a justificativa pendente, preserva a origem terminal e executa `j.save(update_fields=campos)`. |
+| `app/ponto/signals.py:197-204` | O `post_save` da justificativa chama `_julgar_dias`, mesmo estando pendente. |
+| `app/ponto/signals.py:97-114` | Chama `cartorio.julgar_celula`. |
+| `app/ponto/services/cartorio.py:1155-1173` | A célula julgada aciona `perguntar_pela_celula`. |
+| `app/chamados/services/fabrica_da_celula.py:52-74,139-157` | Identifica o marco vencido e apagado que ainda precisa de pergunta. |
+| `app/chamados/services/fabrica_da_celula.py:174,209-222` | Chama `criar_ou_atualizar_disputa` com `{'orfao_14h': {'data': DIA}}`. |
+| `app/chamados/services/disputa_emissao.py:742-753,580-582,622-637` | Na ausência de disputa aberta, `ChamadoColaborador.abrir` cria o pai `disputa_supervisao`, sem passar célula. |
+
+**Ressalva sobre o instante do nascimento.** O R13 já chama `julgar_celula` antes do POST. A checagem anterior ao envio conta exclusivamente chamados vivos com célula vinculada. O pai sem célula escapa dessa checagem, e o relógio congelado torna iguais os carimbos de criação. (`app/ponto/tests/test_envio_justificativa_unico.py:30-37,393-399`). Se o terceiro nasceu na montagem ou durante o POST, [nao verificado].
+
+### 2. Comparação com a main
+
+Comparação pelos trechos anteriores fornecidos em `x_2`.
+
+| Ramo | Main | Obra |
+|---|---|---|
+| Web com entrada | Salva a entrada e a saída na pendente, preservando sua origem não nula. Cartório ativo. | Mesmo comportamento relevante ao nascimento. |
+| App | Reutiliza a pendente, preserva origem e salva sem entrada ou saída. | Mesmo comportamento neste cenário. |
+| Web sem entrada | Recusa a origem divergente, inclusive terminal. O formato `dia:...` também era desconhecido. | Aceita a origem terminal e salva a pendente. |
+
+Fontes: `app/ponto/views.py:1625-1741` (main, x_2), `app/api/views.py:1935-1996` (main, x_2), `app/ponto/services/justificativa.py:63-103,127-163` (obra).
+
+No R13, somente o ramo com entrada prepara escala e batida. Os demais entram no julgamento sem adesão. O silêncio explícito do cartório se aplica quando há saída informada sem PK de entrada. (`app/ponto/tests/test_envio_justificativa_unico.py:358-366`, `app/ponto/services/cartorio.py:1426-1434`, `app/ponto/services/justificativa.py:63-68`).
+
+A alteração do C2 trata a emissão de `batida_ausente`. A criação do pai da disputa ocorre antes de eventual reate pelo C2. (`app/chamados/reconciliador.py:1038,1156-1210`, `app/chamados/services/disputa_emissao.py:622-637,483-515`).
+
+### 3. Predicado que dispensa a disputa
+
+A fábrica calcula os motivos já representados por uma pergunta e retorna:
+
+```python
+return [m for m in pela_ata if m not in ja]
+```
+
+`app/chamados/services/fabrica_da_celula.py:145-157`.
+
+O predicado `PerguntaDisputa.q_dos_fatos` exige identidade de colaborador, motivo, data e instância do marco, excluindo conversas e as vias `duplicata` e `motivo_retratado`. (`app/chamados/models.py:2992,3394-3403`).
+
+Portanto, uma cobrança viva acompanhada da pergunta canônica `orfao_14h` dispensa nova emissão desse motivo. A existência isolada de um `batida_ausente` não satisfaz esse predicado.
+
+O emissor real tenta estabelecer esse fio ao abrir a cobrança. O julgamento completa a pergunta após lavrar a ata. O `bulk_create` usado pelo R13 pula a primeira dessas etapas. (`app/ponto/management/commands/detectar_ausencias.py:803-818`, `app/ponto/services/cartorio.py:1155-1173`, `app/ponto/tests/test_envio_justificativa_unico.py:49-60`).
+
+A ocorrência em produção, inclusive sua frequência, está **[nao verificado]**.
+
+### 4. Cura única
+
+Montar a cobrança pelo cartório real no ramo com entrada e exigir a identidade exata de todos os chamados antes e depois do envio. O pai preexistente tem fundamento no emissor (`app/chamados/services/disputa_emissao.py:1253-1281,1314-1342`).
+
+Em `app/ponto/tests/test_envio_justificativa_unico.py:384`, acrescentar a importação local:
+
+```python
+from chamados.models import PerguntaDisputa
+```
+
+Substituir as linhas 392-395 por:
+
+```python
+esperados = {origem['id']}
+if com_entrada:
+    julgar_celula(self.colab, DIA)
+    chamado = ChamadoColaborador.objects.get(
+        colaborador=self.colab,
+        modulo_origem='batida_ausente',
+        celula__data=DIA,
+        status_local__in=VIVOS,
+    )
+    p = PerguntaDisputa.do_fato(
+        self.colab.pk, 'orfao_14h', DIA,
+    ).get(chamado_destino=chamado)
+    self.assertIsNone(p.materializada_em)
+    self.assertIsNone(p.disputa.fechada_em)
+    self.assertIn(p.disputa.chamado.modulo_origem, (
+        'disputa_supervisao', 'disputa_supervisao_manual',
+    ))
+    esperados.add(p.disputa.chamado_id)
+else:
+    chamado = self.cobranca(
+        contexto_json={'data_turno': DIA.isoformat()},
+    )
+esperados.add(chamado.pk)
+self.assertCountEqual(
+    ChamadoColaborador.objects.filter(
+        colaborador=self.colab,
+    ).values_list('pk', flat=True),
+    esperados,
+)
+```
+
+No helper da linha 368, acrescentar `esperados=None` após `descricao`. Substituir a asserção da linha 382 por:
+
+```python
+js, chamados = self.estado()
+if esperados is None:
+    esperados = {origem['id'], chamado.pk}
+self.assertEqual(len(js), 1)
+self.assertCountEqual([c['id'] for c in chamados], esperados)
+```
+
+Na chamada ao helper, linha 400, acrescentar `esperados=esperados`.
+
+Isso exige os dois chamados nos ramos sem entrada e, no ramo real, os dois chamados mais o pai **comprovadamente existente antes do POST**. Qualquer nascimento adicional reprova o teste. A execução da proposta permanece [nao verificado]. [nao verificado]
+
+### 5. Consulta de produção
+
+Inaplicável à classificação de cenário do teste. A ocorrência histórica em produção permanece [nao verificado]. [nao verificado]
+
+**perguntas de lei: 0**
+
+O contrato MSG-0 define a gravação única e a ligação à cobrança (`app/docs/PROMPTS.md:2105`). O C8 elege a cobrança sobrevivente (`app/docs/CORTES.md:528`) e a regra do fio estabelece a relação entre cobrança e pergunta (`app/docs/CORTES.md:440`). O emissor e o predicado de identidade já resolvem o caso.
+
+## 19/12 09:02 · sessao 85be11038ac7 · - · - · origem=Ronald (tmux)
+
+O motor 12x36 conserva 360 minutos porque a condição `_liq > 360` é falsa para 07–13. O desconto de 60 minutos e a indenização ficam dentro dessa condição (`app/ponto/motor_calculo_v2.py:3057-3093`). A pausa supera o piso de 15 minutos (`app/ponto/turnos.py:482,525-529`). A soma mensal apenas converte minutos em horas (`app/ponto/motor_calculo_v2.py:316-317`).
+
+Para isolar SUPRIME preservando as expectativas de 300 minutos e 5 horas, proponho em ambos os testes: [nao verificado]
+
+```python
+self._bater(DIA, ((14, 0, 'E'), (19, 0, 'S')))
+```
+
+As batidas estão fora do raio de absorção dos marcos de intervalo, fecham um período de 300 minutos e não sobrepõem a janela declarada de pausa. (`app/ponto/turnos.py:1366-1375,1499-1504,608-619,743-753`). Execução dos testes [nao verificado].
+
+## 19/12 09:02 · sessao 99c89d746627 · - · - · origem=Ronald (tmux)
+
+**CENÁRIO DO TESTE.** A montagem por `bulk_create` pula o emissor que cria o fio da cobrança. `app/ponto/tests/test_envio_justificativa_unico.py:49-60`, `app/ponto/management/commands/detectar_ausencias.py:803-818`.
+
+A fábrica dispensa nova emissão quando já existe pergunta do mesmo colaborador, motivo, dia e instância do marco, excluídas as vias `duplicata` e `motivo_retratado`. A existência isolada de `batida_ausente` não satisfaz esse predicado. `app/chamados/services/fabrica_da_celula.py:139-157`, `app/chamados/models.py:2992`, `app/chamados/models.py:3394-3403`.
+
+O emissor real pode criar o chamado-pai `disputa_supervisao_manual` durante o repasse ou `disputa_supervisao` pela fábrica. Ambos integram o fio necessário à pergunta. `app/chamados/services/disputa_emissao.py:622-646`, `app/chamados/services/disputa_emissao.py:1253-1281`.
+
+A cura em `app/ponto/tests/test_envio_justificativa_unico.py:392-395` é substituir a cobrança sintética do ramo com entrada pela cobrança emitida por `julgar_celula`, verificar a pergunta `PerguntaDisputa.do_fato(self.colab.pk, 'orfao_14h', DIA)` com destino nessa cobrança e comprovar os três IDs **antes e depois** do POST. Nos outros ramos, preservar os dois IDs. A asserção compartilhada em `:382` deve receber a quantidade exata dos IDs previamente comprovados. `app/ponto/services/cartorio.py:2159-2177`, `app/ponto/services/cartorio.py:1155-1174`, `app/chamados/models.py:3345-3376`.
+
+O anexo x1 não determina se o pai nasceu antes ou durante o POST. A asserção pré-envio filtra chamados com célula, excluindo o pai sem célula, e o relógio é congelado. `app/ponto/tests/test_envio_justificativa_unico.py:30-37`, `app/ponto/tests/test_envio_justificativa_unico.py:396-399`. Incidência em produção [nao verificado].
+
+`perguntas de lei: 0`
+
+## 19/12 09:02 · sessao 89aef6644fd1 · SELOS-LENTOS-CENSO-300 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir os REDs e medir A/B na VM | onde: bin/tests/test_censo_antes_da_vaga.sh:700
+
+## Cura entregue
+
+| Decisão | Mudança | Local |
+|---|---|---|
+| D1 | `_base_aval` apaga `chamadas.log` junto dos recibos antigos, antes de recriar os três recibos-base. | `bin/tests/test_censo_antes_da_vaga.sh:700-704` |
+| D2 | `casos_linha` cria um HOME próprio, com históricos Claude e Codex vazios. O protocolo do forno transporta o HOME até o processo filho. | `bin/tests/test_censo_antes_da_vaga.sh:443-451`, `:464`, `:497`, `:538`, `:1898-1906`, `:1942`, `:1966` |
+| D3 | `_foto` e `_ficha` calculam o prefixo relativo uma vez por diretório. Conservam os caminhos e atributos examinados. | `bin/tests/test_censo_antes_da_vaga.sh:241-249`, `:292-301` |
+
+## Preservação da prova
+
+- **Recibos.** A sequência de PID/hash continua crescente e o log acumula chamadas entre as reconstruções da base. As negativas por ausência, troca ou desvio da prova continuam com suas fixtures e asserções originais. `bin/tests/test_censo_antes_da_vaga.sh:658-704`, `:1036-1094`.
+- **Medida.** As três chamadas `--linha` conservam as trilhas fabricadas, os números esperados, o CLI e os processos independentes. `bin/tests/test_censo_antes_da_vaga.sh:479`, `:1903-1971`.
+- **Cópia julgada.** A restauração continua seguida da conferência independente do molde, incluindo presença, modo e comparação dos arquivos alterados. `bin/tests/test_censo_antes_da_vaga.sh:304-331`.
+- **Inventário.** Conferência textual contra a base encontrou 8 origens, 8 controles e 168 declarações de mutantes idênticas, totalizando 184 unidades distintas. Os quatro lotes e o teto de 420 s estão preservados. `bin/tests/test_censo_antes_da_vaga.sh:33-34`, `:148-158`, `:2220-2567`, `bin/suite_impacto_host.sh:25-27`.
+
+## Sondas locais
+
+| Sonda | Resultado | Referência |
+|---|---|---|
+| `casos_rc`, `casos_pretool`, `casos_linha` | `SO_CASOS falhas=0` | `bin/tests/test_censo_antes_da_vaga.sh:2212-2216` |
+| Recibos acumulados e reconstruídos | 10 linhas antes do reset, 6 depois. Retirada da limpeza produziu 16 linhas e falha na sonda. | `bin/tests/test_censo_antes_da_vaga.sh:700-704` |
+| Histórico externo fabricado com 123M tokens | As três chamadas produziram 0M na origem e no forno. Retirada do transporte de HOME produziu 123M no forno. | `bin/tests/test_censo_antes_da_vaga.sh:497-500`, `:1906`, `:1942`, `:1966` |
+| Fotografia e ficha | Iguais à base em árvore com arquivos aninhados, ocultos e links. | `bin/tests/test_censo_antes_da_vaga.sh:241-249`, `:292-301` |
+
+As sondas foram temporárias. O inventário final apresentou somente a alteração do selo solicitado e a busca por `__pycache__` retornou vazia. `bin/tests/test_censo_antes_da_vaga.sh:237-345`.
+
+## Três mutantes do próprio selo
+
+Os três diffs passaram em `git apply --check` sobre a candidata.
+
+### M1 — Unidade omitida
+
+O trecho real do fechamento do pai, exercitado com recibos fabricados para o inventário mutilado, retornou rc 2 e `FALHA (anti-vacuidade)` com 183 unidades, das quais sete origens. `bin/tests/test_censo_antes_da_vaga.sh:148-158`.
+
+```diff
+--- a/bin/tests/test_censo_antes_da_vaga.sh
++++ b/bin/tests/test_censo_antes_da_vaga.sh
+@@ -2223,5 +2223,4 @@
+ _origem "papel que prova o PAREI censo (o hook e o do main) e a espera por arquivo do aval" casos_papel
+ _origem "import (fail-closed antes dos imports)" casos_import
+-_origem "medida no ESTADO" casos_linha
+ _origem "pertenca a fila 1 (token de id da celula)" casos_pertenca
+ _origem "obra pelo caminho (leituras rivais, fila lida uma vez)" casos_caminho
+```
+
+### M2 — Cópia contaminada
+
+A execução de `volta` com a contaminação injetada levantou `ValueError: a copia julgada nao voltou ao molde: censo-contaminado sobra`. No executor integral, esse erro derruba o lote. `bin/tests/test_censo_antes_da_vaga.sh:304-309`, `:480-482`, `:549-550`.
+
+```diff
+--- a/bin/tests/test_censo_antes_da_vaga.sh
++++ b/bin/tests/test_censo_antes_da_vaga.sh
+@@ -329,4 +329,6 @@
+             elif c in antes:
+                 shutil.copy2(de, em)
++        with open(os.path.join(uso, 'censo-contaminado'), 'w') as fh:
++            fh.write('sobra')
+         _confere(molde, uso, antes)
+ 
+```
+
+### M3 — Histórico misturado
+
+A terceira medida recebe também as trilhas fabricadas da segunda. Na rodada isolada pelo forno, o mutante produziu `FALHA (linha-consumo-unico-sem)` e `SO_CASOS falhas=1`. `bin/tests/test_censo_antes_da_vaga.sh:1948-1967`.
+
+```diff
+--- a/bin/tests/test_censo_antes_da_vaga.sh
++++ b/bin/tests/test_censo_antes_da_vaga.sh
+@@ -1949,5 +1949,5 @@
+   #   obra+pid+hash 10 s um do outro -> com 1, sem 1 (a aprovacao casa UM ini). T: aprovado agora, ini 2 min no
+   #   FUTURO -> nao conta. U: NEGOU 1 h no futuro -> nao conta. Esperado: sem 1, com 1, aprovacoes 2, negados 0.
+-  rm -rf "${A2:?}"; mkdir -p "$A2/app/docs" "$A2/logs/sessao" "$A2/logs/codex"
++  mkdir -p "$A2/app/docs" "$A2/logs/sessao" "$A2/logs/codex"
+   cp "$A/app/docs/BACKLOG.md" "$A/app/docs/RELATO.md" "$A2/app/docs/"
+   python3 - "$A2" <<'MEDE2'
+@@ -1957,10 +1957,10 @@
+ s = lambda x: (agora + datetime.timedelta(seconds=x)).strftime('%Y-%m-%d %H:%M:%S')
+ H1 = 'abcdef012345'
+-open(a + '/logs/sessao/disjuntor.log', 'w').write(
++open(a + '/logs/sessao/disjuntor.log', 'a').write(
+     '%s CENSO APROVADO OBRA-S :: via=wrapper pid=900 hash=%s brief=logs/OBRA-S/brief.md\n' % (s(-100), H1) +
+     '%s CENSO APROVADO OBRA-T :: via=wrapper pid=901 hash=%s brief=logs/OBRA-T/brief.md\n' % (s(-30), H1) +
+     '%s NEGOU DISJUNTOR CENSO: construtor de OBRA-U sem CENSO fechado (x) -- Agent\n' % s(3600))
+ c = lambda t, o, pid: '%s\t%s\tconstrutor\t%s\t%s\tini\tq\n' % (t, o, H1, pid)
+-open(a + '/logs/codex/chamadas.log', 'w').write(c(s(-50), 'OBRA-S', 900) + c(s(-40), 'OBRA-S', 900) + c(s(120), 'OBRA-T', 901))
++open(a + '/logs/codex/chamadas.log', 'a').write(c(s(-50), 'OBRA-S', 900) + c(s(-40), 'OBRA-S', 900) + c(s(120), 'OBRA-T', 901))
+ MEDE2
+   L="$(HOOK_STOP_RAIZ="$A2" HOME="$H" CODEX_SESSIONS_DIR="$H/.codex/sessions" _dj_teto 30 "$B/disjuntor.py" --linha 2>/dev/null)"
+```
+
+## Portão pendente
+
+- RED temporal de origem registrado no aval, com estouro de 420 s. `app/docs/CORTES.md:727`.
+- Tempo integral da candidata e morte efetiva dos 168 mutantes **[nao verificado]**. A certificação segue com o Code e o opus verificador.
+- Ressalva da dieta de leitura. A janela `bin/tests/test_censo_antes_da_vaga.sh:560-702` da base teve 143 linhas, acima das aproximadamente 120 solicitadas.
+
+Artefato entregue: [test_censo_antes_da_vaga.sh](/home/ronald/wt-codex-selos-lentos-censo-300-085034/bin/tests/test_censo_antes_da_vaga.sh:700).
 
 ## 19/12 09:02 · sessao 0aff77bb097d · - · - · origem=Ronald (tmux)
 
@@ -1316,301 +1576,4 @@ Essas chamadas não alcançam o candidato baseado no teto diário sem a alimenta
 
 [truncado em 20000 de 36342 caracteres]
 
-## 19/12 08:54 · sessao 432728457493 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
-
-RESUMO: verde | proximo: abrir construtor_c1b | onde: bin/tests/test_censo_antes_da_vaga.sh:696
-
-**A. Conferência do aval**
-
-- **BO:** C19 corresponde ao juiz `tarefa_do_dia`. O limiar de três voltas do Codex confere. O anexo x_2 registra aprovação às 03:22, zero bloqueios e B3 LIVRE. `app/core/juizes.py:313`, `bin/disjuntor.py:152`, `logs/BO-ROTULO-TERCEIRO-VOCABULARIO/PROXIMO.md:2-5`. A contagem exata de 20.748 testes, as três reprovações individuais e os quatro leitores na candidata são [nao verificado]. A liberação permanece válida, com a junção sujeita ao rito.
-- **SELOS:** 423,4 s excedem o teto em 3,4 s. Conferem os 168 mutantes, oito origens, oito controles, quatro lotes e teto de 420 s. A p9 espera o pouso. `bin/tests/test_censo_antes_da_vaga.sh:33-34`, `bin/suite_impacto_host.sh:25-26`, `logs/B3-SOLTA-INSTAVEL/PROXIMO.md:1-2`.
-- **REGISTRO:** confirmados 469 na GRADE, 278 na tabela histórica e 242 em PENDENTES. O risco de perda da cauda existe. **A opção A confere.** `app/docs/GRADE-MESTRA.md:23`, `app/docs/BACKLOG.md:2978`, `app/core/juizes.py:494,770,1073`, `bin/gerar_backlog.py:119-140`.
-
-A cópia documental antecede a coleta x_2. Identidade Git [nao verificado]. Os registros posteriores fornecidos sustentam a decisão. `app/docs/RELATO.md:1-5`, `app/docs/BACKLOG.md:1528,2715`.
-
-**B. Brief**
-
-Cabe integralmente no item 2, com uma correção de remissão: os barateamentos estão em **x_4, seção 3**.
-
-- D1 preserva os recibos vigentes. `bin/tests/test_censo_antes_da_vaga.sh:654-701`.
-- D2 exige isolar também o `HOME` consultado pelos leitores e transportá-lo pelo protocolo do forno. `bin/disjuntor.py:4494,4785`, `bin/tests/test_censo_antes_da_vaga.sh:439-447,493-496,534`.
-- D3 preserva caminhos, atributos e conferência. `bin/tests/test_censo_antes_da_vaga.sh:241-247,290-328`.
-
-Os três mutantes adicionais de prova do próprio selo cabem como ensaios separados, conservando o inventário de 168. `bin/tests/test_censo_antes_da_vaga.sh:34,157-158,2238-2251`.
-
-**C. Lei**
-
-Nenhuma oposição de mérito. O corte literal resolve a restrição anterior nos seus limites. Permanecem o rito da pétrea, a prova integral, o pouso próprio e uma bateria de host por vez. `CLAUDE.md:208-225,293-299`, `app/docs/CORTES.md:709,720,727`, `app/docs/BACKLOG.md:3328`, `app/docs/LEIS.md:133,149`.
-
-O item 3 autoriza construir o contrato da seção 5 de x_5. Preservam-se a fonte única, a ordem viva e as condições de baixa da L-118. `app/docs/LEIS.md:140-142,146`, `CLAUDE.md:11-32`.
-
-**D. Pronto verificável**
-
-- **BO:** junção, inteira verde, convergência dos leitores do C19 e pouso. `app/core/juizes.py:313`, `CLAUDE.md:146-169`.
-- **SELOS:** rc=0, 184 unidades completas, 168 mutantes mortos e tempo dentro de 420 s sob carga normal. Ganho da cura [nao verificado]. `bin/tests/test_censo_antes_da_vaga.sh:140-161`, `bin/suite_impacto_host.sh:25-60`.
-- **REGISTRO:** zero obras perdidas, zero vínculos órfãos, saldo idêntico ao PENDENTES e zero estados divergentes. Retenção e reversão da publicação também verificáveis. `bin/gerar_backlog.py:63-140`, `bin/placar_grade.py:542-549`, `bin/gerar_inventario.py:531-563,669-695`.
-
-perguntas de lei: 0
-
-## 19/12 08:49 · sessao a799a76cce98 · - · - · origem=Ronald (tmux)
-
-Sonda encaminhada ao agente principal, com cinco contagens:
-
-- `A_civil` e `A_julgado` medem o excesso da carga financeira pela competência civil da E e pelo dia julgado, respectivamente. `app/ponto/janelas.py:12-20,72-75`.
-- `retirada` mede os fechos com aviso atingidos pela redução proposta, incluindo todas as marcas. `app/ponto/turnos.py:1536-1572`.
-- `B` compara as mesmas PKs fechadas na projeção da main e separadas no turno vivo atual. `app/ponto/turnos.py:2354-2401`.
-- `B_vivo` identifica a mudança efetiva de presença no instante posterior à saída. `app/ponto/turnos.py:2048-2061`.
-
-A sonda emprega ORM, schema do cliente e transação somente leitura, seguindo `app/chamados/tests/cef_c3_sonda.py:8-22`. A exposição a TXT utiliza os registros e o juiz existente. `app/folha/models.py:75-105`, `app/folha/export.py:310-321,668-706`.
-
-O replay usa a fotografia cadastral e as atas atuais, com marcas limitadas ao fim de 18/12. A reprodução histórica integral, incidência real e dinheiro exportado errado permanecem [nao verificado]. A main é simulada conforme o diff fornecido, pois a cópia não disponibiliza o repositório Git [nao verificado].
-
-Nenhum arquivo criado, editado ou apagado.
-
-## 19/12 08:49 · sessao 3bfe97ba8e80 · - · - · origem=Ronald (tmux)
-
-**B2 confirmado por leitura estática.** O turno vivo passou a fornecer DNA dos três dias (`app/ponto/turnos.py:2398-2401`), enquanto a MAIN fornecia os marcos de hoje, sem esse mapa, conforme o diff x_2.
-
-- E04:00/S17:01, cadastro 08:00–17:00, excede o teto de 780 minutos. A cópia separa e O68b não recupera. `app/ponto/turnos.py:73-89,1451-1490,1069-1080`.
-- Às 20:30 a E permanece aberta, pois expira às 21:00. A sugestão passa de E para S. `app/ponto/turnos.py:2054-2080,2651-2655`.
-- Os dois kernels calculam previamente a sequência, consultam a tipagem em `ts_efetivo`, substituem o tipo informado e encaminham à gravação. `app/api/views.py:561,576-584,660-674`, `app/api/views_core.py:544,559-567,648-662`, `app/ponto/registro_batida.py:223-225`.
-- Na MAIN, o histórico já separava esse par e o vivo fechava pelo envelope. O diff x_2 demonstra a alimentação anteriormente distinta. A regressão de tipagem é da volta atual.
-
-**Cura escolhida:** restringir a alimentação diária nova, em `_turno_aberto_puro`, aos dias cujos marcos satisfazem `turno_cruza_meia_noite`. É o recorte autorizado em `app/docs/CORTES.md:730-733`, pela autoridade de `app/escala/servico_jornada.py:104-111`. O mapa de papéis continua transportando o dono. `app/ponto/turnos.py:1823-1825,2390-2394`.
-
-O filtro deve respeitar os dias de uma janela mista, inclusive véspera noturna, folga, marcos iguais e intervalo2. Um mapa vazio conserva a geometria sem mapa usada na MAIN. Um mapa misto pode modificar a resposta da véspera, por isso exige selo próprio. `app/ponto/turnos.py:1230-1245,1304-1307,2372-2385`.
-
-**RED:** preservar, nos dois kernels reais, presença falsa, sugestão E e nova E efetivamente gravada com sequência 1. Usar data fixa e o padrão `APIRequestFactory` já existente. `app/api/tests/test_desligado_recusa_chamado.py:27-44`. Mutantes obrigatórios: reintroduzir mapa diurno integral, desligar toda alimentação noturna ou selecionar pelo template vigente hoje em uma janela mista.
-
-A cura não exige modificar o motor v2. A medida financeira sobre a mesma fotografia deve preservar as rubricas do cenário diurno. O leitor do turno vivo no cartão altera o contador de dias em aberto, explicitamente fora do bloqueio da exportação. `app/relatorios/cartao_pela_celula.py:376-392,449-472`, `app/folha/porta_export.py:762-768`.
-
-Incidência real, execução dos REDs, mutantes e efeito financeiro medido [nao verificado].
-
-## 19/12 08:48 · sessao 00515375afa4 · - · - · origem=Ronald (tmux)
-
-**BLOQUEIO 1 confirmado por leitura estática.** A cura mínima proposta é restringir o novo fecho com aviso à janela diária que a autoridade financeira já alcança, com a guarda no pareador. `app/ponto/turnos.py:1553–1572`, `app/ponto/janelas.py:12–19`.
-
-- A divergência na competência da entrada nasce nesta obra. MAIN separava o par de 1.560 minutos pelo teto de 732, e o financeiro recebia apenas a E. A candidata fecha no histórico porque julga todas as marcas antes do recorte. `app/ponto/turnos.py:3247–3253,3274–3280,3310–3320`; `app/ponto/services/fechamento.py:859,868–870`; lado removido de x_2.
-- Para D=20/10, S=22/10 às 01:00 ultrapassa a carga de 21/10 às 23:59:59. O recorte da fatia também termina em D+1. `app/ponto/janelas.py:12–33`, `app/ponto/services/fechamento.py:317–318,395–418`.
-- A guarda deve consultar `limites_das_batidas_da_apuracao(dia, dia)` com o dia já julgado e exigir que todas as marcas das peças estejam dentro dos limites. Isso protege inclusive consultas financeiras estreitas e conserva o fecho ordinário herdado de 1.620 minutos. `app/ponto/turnos.py:1553–1567`, `app/ponto/tests/test_o142_turno_invariante_na_janela.py:667–673`.
-- Ampliar a margem de carga exigiria também ampliar o recorte por fatia e investigar os consumidores da margem, inclusive o registro. `app/ponto/services/fechamento.py:318,395`, `app/ponto/registro_batida.py:45–48`.
-- A redução é contestável até medir os avisos novos que perderiam o fecho, inclusive D+2 no interior da competência. O critério de menos de dez colaboradores e nenhuma exportada errada autoriza a saída simples, mas a regressão exige RED. `app/docs/CORTES.md:717,721,731–733`, `CLAUDE.md:162–179,233–238`.
-- RED principal reproduz 1.560 minutos em vínculo contínuo na borda financeira, conserva aberto e órfã no histórico, tentativa e gravação, espelho e mensal. Controles preservam 1.560 minutos terminando em D+1, recusam 1.561 e mantêm o fecho ordinário de 1.620. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:651–673`, `app/ponto/tests/test_teto_vira_aviso.py:105–120`.
-- Mutantes retiram a guarda, comparam apenas a data civil, usam o dia civil da E em lugar do julgado, cortam toda duração superior a 24 horas ou aplicam a restrição ao fecho ordinário. `app/ponto/turnos.py:255–332,1553–1572`, `app/ponto/janelas.py:18`.
-- O DIFF financeiro deve ser repetido, pois a retirada de avisos no interior da competência pode alterar rubricas e pares seguintes por herança de até seis horas. `app/ponto/motor_calculo_v2.py:2665–2707`.
-
-Arquivos de produção para essa cura B1 somente `app/ponto/turnos.py`. O motor fica fora conforme x_6. A cobertura executada e a incidência real permanecem [nao verificado].
-
-## 19/12 08:48 · sessao d77daf8b50d8 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 5 | proximo: corrigir a dobra das parcelas creditadas e conferir a valoração contra o previsto real | onde: app/ponto/motor_calculo_v2.py:3107
-
-Verificação estática da cópia no diretório do hash informado. Identidade Git, execução dos testes e incidência em produção [nao verificado]. O material recebido termina durante x_4. Os anexos x_5 a x_9 estão [nao verificado]. [nao verificado]
-
-## 0. Bloqueios de x_4
-
-| Bloqueio | Veredito | Implementação | Teste | [nao verificado]
-|---|---|---|---|
-| Déficit migra para a parcela creditada | **MUDOU**. Cura o contraexemplo original, mas resta B1 abaixo. | `app/ponto/motor_calculo_v2.py:2161-2164,2183-2199` | `app/ponto/tests/test_intervalo_he_parcela_f13.py:79-92` |
-| Contadores duplicados na reapuração | **CURADO**. Reutiliza o previsto da primeira valoração. | `app/ponto/motor_calculo_v2.py:2153-2157` | `app/ponto/tests/test_intervalo_he_parcela_f13.py:122-145` |
-
-## BLOQUEIOS
-
-### B1 — A dobra calcula a HE da creditada e perde essa contribuição
-
-A f14 reapura a dobra sobre pagos **e** créditos. Em seguida, transporta somente trabalhado, base, déficit e noturno do crédito para o portador aberto. A HE residual da creditada fica no objeto temporário. `app/ponto/motor_calculo_v2.py:2188-2191,3107-3124,2255-2258`.
-
-Contraexemplo alcançável pelo mesmo mecanismo posicional de x_4:
-
-- Cadastro 17h–23h45, pausa fixa 19h–20h, feriado com dobra, janela desligada.
-- Batidas 17h E, 22h S, 22h15 E, 23h45 E.
-- Parcela paga de 300 minutos diurnos e creditada de 90 minutos noturnos.
-- Pausa reconhecida de 15 minutos, déficit de 45 minutos atribuído à creditada. `app/ponto/turnos.py:621-687`, `app/ponto/juiz_batida.py:1061-1085`.
-
-| Minutos | Main | F14 | Regra da dobra |
-|---|---:|---:|---:|
-| Trabalhado | 390 | 390 | 390 |
-| Déficit | 0 | 45 | 45 |
-| HE100 feriado | 300 | **255** | **345** |
-
-A dobra retira os 45 minutos diurnos da paga e mantém 90 de HE100 noturna na creditada. O motor publica somente os 255. A insuficiência aumenta de 45 para 90 minutos em relação à regra da composição. A regra exige retirar o suprimido do trabalhado do dia, primeiro dos minutos diurnos. `app/ponto/motor_calculo_v2.py:782-817,2045-2055,3107-3124`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:1-12`.
-
-**Bloqueia:** há agravamento monetário em relação à main. A soma das parcelas efetivamente publicadas chega ao mensal e ao DiaPago. `app/ponto/motor_calculo_v2.py:351-365`, `app/ponto/services/dia_pago.py:202-211`.
-
-### B2 — Duração descontada do trabalhado com previsto bruto
-
-Este defeito está no conjunto anterior à f13.
-
-Cadastro 07h–16h, duração de intervalo 60 minutos, sem marcos fixos, batidas 07h E e 17h S, dia comum, janela desligada. Pela L-032, são 540 minutos trabalhados contra jornada líquida de 480, portanto 60 minutos de HE. `app/docs/LEIS.md:82`, `app/docs/CORTES.md:719`.
-
-O produtor real de previsto responde **540**, pois ignora `intervalo_duracao_min`. O produtor de intervalo descontado do previsto responde zero. A decisão nova desconta os 60 do trabalhado.
-
-| Minutos | Main | F14 |
-|---|---:|---:|
-| Trabalhado | 600 | 540 |
-| Déficit | 60 | 0 |
-| Limite HE | 540 | 540 |
-| HE50 | 60 | **0** |
-
-`app/escala/models.py:335-354`, `app/escala/utils.py:2358-2394,2470-2480`, `app/ponto/juiz_batida.py:262-273`, `app/ponto/motor_calculo_v2.py:2158-2176`.
-
-Os testes de duração alimentam diretamente o previsto e o nominal. Assim, podem passar com previsto líquido de 480 sem exercitar a resposta real de 540. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:68-85`.
-
-**Bloqueia:** perda de 60 minutos de HE causada pela interação entre o desconto novo e o previsto histórico.
-
-### B3 — Split noturno divergente na lavra do oráculo
-
-Também anterior ao delta da f13.
-
-Feriado com dobra, régua noturna estrita, jornada fechada 22h–07h, pausa noturna batida de 58 minutos contra 60 declarados. A combinação de dobra e régua estrita é admitida pela fábrica CCT. `app/core/regua_cct.py:466-479`.
-
-- Trabalhado = 540 − 58 = 482.
-- Déficit = 2.
-- HE100 = 480.
-- Noturno trabalhado = 420 − 58 = 362.
-- HE100 noturna correta = 362, pois os dois minutos suprimidos saem do diurno.
-
-O motor obtém 362. O oráculo recebe HE100 já reduzida para 480 e reconstrói a ponta retrocedendo 480 minutos trabalhados, eliminando dois minutos noturnos do início. Resultado do oráculo = **360**. `app/ponto/motor_calculo_v2.py:414-429,782-817,2045-2055`, `app/ponto/calculador/alimentacao.py:149-155`, `app/ponto/calculador/regras.py:938-950`.
-
-Na main, o déficit de dois minutos zerava pela tolerância. A obra cria a divergência neste caso ao corrigir a indenização. `app/ponto/juiz_batida.py:285-324,758-784`.
-
-**Bloqueia pela divergência persistida.** A versão `oraculo` do DiaPago recebe essa rubrica por substituição. Mensal e TXT continuam lendo os números do motor. `app/ponto/services/fechamento.py:1506-1544`, `app/ponto/services/dia_pago.py:353-365`.
-
-## 1. Contraexemplo original de x_4
-
-07h E, 16h S, 16h15 E, 16h25 E. Previsto 480, nominal 60.
-
-Trabalhado = 540 + 10 = 550. Gozo = 15. Déficit = 45, integralmente no crédito. `app/ponto/juiz_batida.py:1017-1029,1061-1085`.
-
-| Rubrica em minutos | Main | F12 | F14 |
-|---|---:|---:|---:|
-| HE50, dia comum | 0 | 60 | **15** |
-| HE100, feriado com dobra | 480 | 540 | **505** |
-
-- Comum: `540 − (480 + 45) = 15`. Os 10 creditados ficam fora da HE por par.
-- Feriado: `550 − 45 = 505`. Consomem-se os 10 diurnos creditados e 35 diurnos pagos.
-
-`app/ponto/motor_calculo_v2.py:2045-2055,2158-2176`, `app/ponto/tests/test_intervalo_he_parcela_f13.py:79-92`. Valores da main reconstruídos pelo delta x_1.
-
-**Alcançabilidade real:** com as condições cadastrais do contraexemplo, o pareador admite o primeiro par fechado e duas entradas abertas. A diferença de dez minutos entre as entradas supera o limite de duplicata de três minutos. `app/ponto/motor_calculo_v2.py:70,1009-1024`, `app/ponto/turnos.py:1440-1458,1532-1549`.
-
-O adaptador publica esses períodos. A borda posicional reconhece exatamente um vão interior de 15 minutos. O motor reúne o pago e o crédito e entrega ambos ao juiz da composição. `app/ponto/adaptador_motor.py:65-81`, `app/ponto/turnos.py:621-687`, `app/ponto/motor_calculo_v2.py:3028-3094`.
-
-O teste f13 usa pareador substituído e espera um único aberto. A alimentação real pode entregar dois abertos, permanecendo válida a composição financeira. `app/ponto/tests/test_intervalo_he_parcela_f13.py:42-60`, `app/ponto/tests/test_intervalo_reducao_f9.py:35-55`.
-
-## 2. Duas pagas e uma creditada
-
-Previsto 480 por par, déficit creditado 30. Contas em minutos.
-
-| Bases pagas em ordem cronológica | HE da primeira | HE da segunda | Total |
-|---|---:|---:|---:|
-| 540, 540 | 30 | 60 | 90 |
-| 500, 540 | 0 | 60 | **60** |
-| 540, 500 | 30 | 20 | **50** |
-| 515, 540 | 0 | 60 | **60** |
-| 540, 515 | 30 | 35 | **65** |
-| 480, 540 | 0 | 30 | 30 |
-
-No segundo caso, somente 20 dos 30 minutos de déficit encontram excedente na primeira parcela. Os dez restantes somem da redução. No quarto caso, a tolerância elimina os cinco minutos remanescentes da primeira HE. Um par sem excedente é corretamente pulado. `app/ponto/motor_calculo_v2.py:2161-2176,2183-2199`.
-
-**FILA 1 — ausência de produtor demonstrável para três parcelas numa composição admitida.**
-
-- Com borda posicional, exige-se exatamente um turno com fim fechado e acrescenta-se uma parcela. Máximo de duas.
-- Sem borda posicional, um vão positivo entre parcelas precisa coincidir com pausa reconhecida dentro dos turnos. As demais guardas recusam sobreposição e testemunhas duplicadas. Três parcelas contíguas exigiriam repetir instantes de fronteira, recusados pela comparação das testemunhas cruas.
-
-`app/ponto/turnos.py:657-687`, `app/ponto/juiz_batida.py:1002-1049`.
-
-O teste de três parcelas chama diretamente o escritor financeiro. Seu gabarito simétrico 540/540 é correto, mas não distingue perda de déficit residual. `app/ponto/tests/test_intervalo_he_parcela_f13.py:176-209`.
-
-## 3. Déficit descontado duas vezes
-
-- Na dobra, a segunda valoração parte da base trabalhada, substitui os campos de HE e usa `dobra_reapurada` para preservar o resultado do cálculo conjunto. `app/ponto/motor_calculo_v2.py:2045-2055,2100-2107,2131`.
-- No dia comum, o déficit próprio e o creditado entram juntos no limite. O juiz atribui o déficit integral a um único destinatário. `app/ponto/motor_calculo_v2.py:2160-2164`, `app/ponto/juiz_batida.py:1061-1085`.
-- A primeira valoração é sobrescrita pela segunda. O defeito de B1 é a perda da contribuição residual, e o da fila 1 é o consumo incompleto do déficit entre parcelas.
-
-## 4. Contadores, alertas e estado
-
-**Contadores:** a reapuração deixa de invocar `_jornada_do_dia`. Os testes distinguem resposta zero de ausência de juiz, exigindo respectivamente um `_dias_sem_previsto` e um `_dias_sem_juiz`. `app/ponto/motor_calculo_v2.py:1454-1469,2153-2157`, `app/ponto/tests/test_intervalo_he_parcela_f13.py:122-145`.
-
-**Alertas:** a segunda valoração remove o alerta antigo de supressão e o de feriado antes de publicar o novo. Os splits de HE são zerados para reapuração. `app/ponto/motor_calculo_v2.py:2100-2112,2251-2267`.
-
-**Estado novo:** `_previsto_he` pertence à instância do período. O contexto financeiro do par é limpo em `finally`. Os contextos abertos são locais ao cálculo mensal. `app/ponto/motor_calculo_v2.py:264,2916,2949-2965`.
-
-**FILA 2:** `_previsto_do_dia` e `_intervalo_descontado_no_dia` continuam consultando a data civil da entrada efetiva. É comportamento anterior à f13. `app/ponto/motor_calculo_v2.py:1420-1426,1499-1518`.
-
-**FILA 3:** os memos e contadores históricos são mantidos na instância. A reutilização arbitrária do mesmo motor entre colaboradores pode reter respostas antigas. O fechamento normal constrói motor por fatia. Agravamento pela f13 [nao verificado]. `app/ponto/motor_calculo_v2.py:960-966,1505-1509`, `app/ponto/services/fechamento.py:961-989`.
-
-## 5. Primeira valoração nos quatro motores
-
-Conferência contra x_1 e x_3, pois a base Git não está disponível.
-
-| Motor | Resultado |
-|---|---|
-| 12x36 | A f13 preserva a fórmula para primeira valoração. As decisões determinadas da obra alteram valores, inclusive B2. `app/ponto/motor_calculo_v2.py:2153-2176,3315-3345` |
-| Comercial | Conserva o ramo por par e a reapuração mensal. `app/ponto/motor_calculo_v2.py:3677-3744,3761-3859` |
-| Partido | Conserva a valoração histórica por período e agregação diária. `app/ponto/motor_calculo_v2.py:3366-3386,3561-3592` |
-| Plantão | Reutiliza o 12x36, preservando o limite da oitava hora e a ausência da tolerância específica do 12x36. `app/ponto/motor_calculo_v2.py:2170,3949-3980` |
-
-Para classes de conservação, os gatilhos históricos de desconto, mínimo e tolerância foram transferidos ao juiz. `app/ponto/juiz_batida.py:758-784`.
-
-Identidade integral executada contra a main [nao verificado].
-
-## 6. Demais impactos monetários
-
-Os caminhos novos demonstrados são B1, B2 e B3.
-
-- **FILA 4:** aplicação da flag `intervalo_indenizavel`, já reservada ao Ronald. `app/docs/LEIS.md:79`, `app/ponto/tests/test_intervalo_nucleo_f2.py:174-178`.
-- **FILA 5:** precedência entre base noturna e cauda diurna, já reservada. `app/ponto/juiz_batida.py:262-273,344-359`.
-
-Piora dessas duas reservas pela f13 [nao verificado].
-
-## 7. Gabaritos e asserções antigas
-
-Os testes f13 a–f têm contas independentes e explícitas. O teste g comprova a inversão da lista devolvida pelo juiz, com somente uma parcela paga. O teste de três parcelas é limitado pelo exemplo simétrico. `app/ponto/tests/test_intervalo_he_parcela_f13.py:79-209`.
-
-O teste d, que espera 600 de HE100 diante de 610 trabalhados e déficit zero, preserva a exclusão da HE do crédito. Esse gabarito perpetua a insuficiência histórica da dobra, relevante para B1. `app/ponto/tests/test_intervalo_he_parcela_f13.py:108-120`.
-
-**Asserções antigas alteradas no conjunto da obra:**
-
-- Pausa de 59 minutos passa de zero para um minuto indenizado. `app/ponto/tests/test_intra_tolerancia.py:19-22`.
-- Noturno da fatia 6x1 passa de 10,29h para 9,14h. `app/ponto/tests/test_regua_por_fatia_na_janela.py:96-98`.
-- O teste do espelho passa a exigir 11,0h com desconto da pausa. `app/api/tests/test_espelho_app_fonte_e_geometria.py:120-123`.
-- O teste da troca de plantão passa a distinguir o noturno do dia trabalhado e da folga, comparando também dois plantões com os mesmos marcos. `app/ponto/tests/test_o10b_editar_dia_troca.py:188-201`.
-
-O selo L-086 exige chamada ao escritor da dobra dentro do juízo positivo. A forma da f14 satisfaz essa estrutura. Execução do selo, RED e seis mutantes [nao verificado]. `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:385-395`, `app/ponto/motor_calculo_v2.py:2188-2191`.
-
-## 8. Quatro invariantes do aval
-
-O aval localizado na árvore é COMBOIO-PELA-REGRA-1012-2130. `app/docs/PROMPTS.md:3700`.
-
-| Invariante | Veredito |
-|---|---|
-| Sem juiz novo | Atendido no desenho. A decisão reside no juiz registrado. `app/core/juizes.py:1220`, `app/ponto/juiz_batida.py:1102-1139` |
-| Sem default fora do juiz nem data civil | Decisão nova recusa dia ausente ou divergente. Subsiste a dívida histórica da fila 2. `app/ponto/juiz_batida.py:869-876`, `app/ponto/motor_calculo_v2.py:1420-1426` |
-| L-031/L-032/CLT 58 §1 | Parcial. Déficit exato e tolerância de HE separados, com B1–B3 e as reservas registradas. `app/ponto/juiz_batida.py:285-324`, `app/ponto/motor_calculo_v2.py:2165-2176` |
-| DIFF sombra e opus final | [nao verificado] |
-
-**Batidas:** o cálculo trabalha sobre cópias. Os contextos financeiros são fornecidos pelo motor. `app/ponto/motor_calculo_v2.py:2681-2707,2248,3087`.
-
-**Banco:** alcança a lavra existente de mensal e DiaPago. `app/ponto/services/fechamento.py:1215-1221,1383-1408,1470-1544`.
-
-**Exportadas:** a competência 09/2026 guardada tem recusa anterior à escrita e reconferência transacional. A guarda específica contempla somente essa competência. Para demais competências entregues, a L-113 mantém a possibilidade histórica de recálculo. Exportadas efetivamente intocadas pela obra [nao verificado]. `app/ponto/services/fechamento.py:39-56,773-789,1106-1134,1932-1946`, `app/docs/LEIS.md:160`.
-
-## 9. Predicados do DIFF da sombra 10, 11 e 12
-
-A comparação precisa de main, f11, f12 e f14 sobre os mesmos insumos. A diferença f11→f12 identifica a reapuração da parcela paga. A diferença f12→f14 identifica a migração do déficit e a reutilização do previsto. `app/ponto/motor_calculo_v2.py:2153-2199,3107`.
-
-Por empresa, colaborador e dia de jornada, exigir:
-
-- Classe da decisão, `conservar_main`, composição aberta, pendência, família e ciclo.
-- Parcelas pagas e creditadas, bases, descontos, déficit de cada parcela e destinatário.
-- Previsto real, intervalo descontado do previsto, `_previsto_he`, data civil e dia julgado.
-- Dobra, HE50/100, respectivos splits noturnos, déficit, trabalhado e HE remanescente nos créditos.
-- Quantidade de abertos, contadores, alertas e recusas.
-- Estado `entregue`, guarda, hashes dos exportados e rubricas gravadas.
-
-O instrumento atual publica R1/R2, pendências, escalares, dono e estado de entrega. A decomposição financeira específica da f13 precisa ser acrescentada à medida. `app/ponto/management/commands/diff_calculador.py:440-470,539-568`.
-
-**Veredito:** a cura dos contadores procede e a aritmética do contraexemplo original procede. A volta permanece bloqueada pela perda demonstrada na dobra, pelo previsto bruto no intervalo por duração e pela divergência do split noturno lavrado. Os respectivos resultados de execução e números da frota permanecem [nao verificado].
-
-_4904 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4909 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
