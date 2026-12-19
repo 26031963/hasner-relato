@@ -10336,6 +10336,12 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 21:32 colhido B3-SOLTA-INSTAVEL volta_p8/r.rc (21:30 rc=71): sem teste vermelho; o selo da B3 coube no teto de 300 s e quem passou do tempo foi test_censo_antes_da_vaga.sh (420 s), fora do diff da obra, com dois DIFF da sombra e um recorte nos mesmos 4 nucleos (logs/B3-SOLTA-INSTAVEL/volta_p8/volta.log)
+- 21:32 DESPACHO B3-SOLTA-INSTAVEL: volta_p8b, mesmo commit, larga so com os nucleos de teste livres; teto e selo intocados -> shell | verde abre verificador e mutantes -> Codex
+- 21:30 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_f17/r.rc (21:29 rc=0): os 4 bloqueios do verif_f16 curados, diff lido inteiro, commit 0b65b9b6d na copia; RED e mutantes ainda nao executados
+- 21:30 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: recorte_f17 (controle, RED e 5 mutantes) -> pista, depois da volta_p8 da B3 | juncao com F5, F6, F7 e F7b espera os recortes
+- 21:28 colhido PREVISTO-ZERADO-SEM-GUARDA volta_c14/r.rc (21:26 rc=1): Ran 20799, 25 failures, 237 errors; 194 = EntregaNaoTravada, a guarda da c13 cobra a Empresa travada e portas reais nao travam (resposta no app, validar pergunta, aprovar, TXT, ferias); nada pousou (logs/PREVISTO-ZERADO-SEM-GUARDA/volta_c14/classes.txt)
+- 21:28 DESPACHO PREVISTO-ZERADO-SEM-GUARDA: desenho da trava (portas, trava na origem ou escopo menor) e triagem das outras 68 -> Codex leitura, depois da volta_p8 da B3 | sem construtor ate aplicar
 - 21:17 colhido B3-SOLTA-INSTAVEL construtor_p8/r.rc (21:16 rc=0): selo em 3 partes, inventario igual, 235 s com carga 9 a 13, teto 300 s; diff lido, commit e30b8b769
 - 21:17 DESPACHO B3-SOLTA-INSTAVEL: volta p8 -> sessao destacada | verde abre verificador -> Codex e 3 mutantes da divisao -> sessao destacada
 - 21:14 RETOMADA depois do clear automatico: nenhum PAREI ! CLEAR aberto no topo, nada a marcar; juiz de rc limpo (rc=0); toda obra em curso com produtor vivo; vagas de construtor Codex cheias (vagas_codex=2), com BO-ROTULO, ESCADA e LIMPEZA-3-ORIGEM na fila; espera unica religada.
