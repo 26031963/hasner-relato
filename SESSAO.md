@@ -6,10 +6,15 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 15:26:51.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (27.6 MB). Acoes na janela: **385**.
+**Medido em 19/12/2026 15:29:07.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (28.4 MB). Acoes na janela: **390**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 15:28:08 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; ls -t $D \| head -20; echo; ls $D/recorte_f19 2>/dev/null; grep -n "^### M" $D/construtor_f20c/r.md; sed -n '/^## 6/,/^### M3/p' $D/construtor_f20c/r.md; tail -25 $D/construtor_f20c/r.md \| cut -c1-700; cat logs/B3-SOLTA-INSTAVEL/volta_j3b/r.rc 2>/dev/null; date +%H:%M` |
+| 15:28:06 | Bash |  | `cd /home/ronald/wt-codex-intervalo-pre-assinalado-contrato-142900; git diff -U2 -- app ':!app/*/tests/*' \| cut -c1-200 \| sed -n '330,760p'` |
+| 15:28:03 | Bash |  | `cd /home/ronald/wt-codex-intervalo-pre-assinalado-contrato-142900; git diff -U2 -- app ':!app/*/tests/*' \| cut -c1-200 \| head -330` |
+| 15:28:03 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/INTERVALO-PRE-ASSINALADO-CONTRATO/construtor_f20c; W=/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-142900; sed -n 14,140p $D/r.md \| cut -c1-900; echo "== status"; git -C $W status --porcelain; git -C $W diff --shortstat` |
+| 15:28:01 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/INTERVALO-PRE-ASSINALADO-CONTRATO/construtor_f20c; W=/home/ronald/wt-codex-intervalo-pre-assinalado-contrato-142900; cut -c1-1600 $D/r.md \| head -260; echo "== status"; git -C $W status --porcelain; git -C $W diff --stat; git -C $W diff -- app ':!app/*/tests/*' \| head -420; date +%H:%M` |
 | 15:24:09 | Bash | Atualiza o PROXIMO da SELOS-LENTOS e espera o próximo veredito | `cd /home/ronald/saas-hasner; h=$(date +%H:%M); sed -i "1i - 19/12 $h: a parte de testes da volta_j3b foi a pista3; falta o veredito dela -- travada por: logs/B3-SOLTA-INSTAVEL/volta_j3b/r.rc" logs/SELOS-LENTOS-CENSO-300/PROXIMO.md M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -nam ...` |
 | 15:24:02 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s" 2>/dev/null; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r =  ...` |
 | 15:18:57 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s" 2>/dev/null; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r =  ...` |
