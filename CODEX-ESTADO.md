@@ -1,7 +1,445 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:37** · publicado em **19/12/2026 14:37** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:39** · publicado em **19/12/2026 14:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:39 · sessao 0c26b5b12503 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar suite, RED-CERTO e mutantes | onde: app/folha/tests/test_competencia_ja_paga.py:55
+
+### Entrega
+
+- Cadastro com unicidade da marca ativa e preservação do histórico. `app/folha/models.py:77`
+- K10 individual e em lote, composto com K6. `app/folha/services/competencia_paga.py:12`
+- Marcação e desfazimento pelo admin, com responsável, motivo, trava da Empresa e trilha. `app/folha/admin.py:49`, `app/folha/services/competencia_paga.py:83`
+- Carga histórica até 08/2026, planejamento, aplicação e reversão por lote. `app/folha/management/commands/carregar_competencias_pagas.py:19`
+- Migração reversível preservando o cadastro físico. `app/folha/migrations/0014_competenciapagaforadosistema.py:7`
+- Entidade registrada no censo, com reconhecimento de escrita direta pelo admin. `app/core/portas.py:512`, `app/core/censo_escritas.py:609`
+
+**LEI-AKITA:** origem=`app/folha/services/competencia_paga.py:25`, testemunha=K6 + marca ativa, RED=`app/folha/tests/test_competencia_ja_paga.py:55`, quem-mais-le=`app/core/portas.py:78`, juízes novos=K10 autorizado em `app/docs/PROMPTS.md:2328`, padrão=juiz único.
+
+### RED-CERTO
+
+| Prova | Teste | [nao verificado]
+|---|---|
+| Admin, K10 e trilha | `app/folha/tests/test_competencia_ja_paga.py:55` |
+| TXT vigente, revogado e marca desfeita | `app/folha/tests/test_competencia_ja_paga.py:99` |
+| Lote e custo de consultas | `app/folha/tests/test_competencia_ja_paga.py:123` |
+| Janela da Empresa | `app/folha/tests/test_competencia_ja_paga.py:158` |
+| Holerite individual | `app/folha/tests/test_competencia_ja_paga.py:165` |
+| Unicidade e idempotência | `app/folha/tests/test_competencia_ja_paga.py:177` |
+| Motivo e responsável | `app/folha/tests/test_competencia_ja_paga.py:195` |
+| Trava, trilha e rollback | `app/folha/tests/test_competencia_ja_paga.py:212`, `:244` |
+| Carga, reversão e setembro integral | `app/folha/tests/test_competencia_ja_paga.py:257`, `:338` |
+| Migração 0014 | `app/folha/tests/test_competencia_ja_paga.py:375` |
+| Escrita direta pelo admin e carga | `app/folha/tests/test_chokepoint_folha_gate.py:89`, `:99`, `:122` |
+
+A tentativa de duplicata física exige escrita direta na fixture porque `marcar` devolve a marca ativa existente. `app/folha/services/competencia_paga.py:93`, `app/folha/tests/test_competencia_ja_paga.py:177`
+
+Conferência estática realizada nos nove arquivos. O censo identificou os dois sítios de escrita da entidade no serviço. `app/folha/services/competencia_paga.py:96`, `:122`
+
+**Suite, motivo do RED em execução, morte dos mutantes e preservação física na migração** [nao verificado]. Certificação reservada ao Code e ao opus verificador. [nao verificado]
+
+### Mutantes
+
+Blocos independentes, com aplicabilidade conferida na cópia. As mortes indicadas são esperadas [nao verificado].
+
+**M1 — Ignorar marca externa.** RED em `app/folha/tests/test_competencia_ja_paga.py:55`, `:99`, `:123`, `:165`.
+
+```diff
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -47,6 +47,4 @@
+         if competencia_entregue(*tripla, exportacoes=exportacoes[tripla]):
+             fonte = 'exportacao'
+-        elif tripla in marcas:
+-            fonte = 'paga_fora_do_sistema'
+         resultado[tripla] = fonte if fontes else fonte is not None
+     return resultado
+```
+
+**M2 — Aceitar TXT revogado.** RED em `app/folha/tests/test_competencia_ja_paga.py:99`.
+
+```diff
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -45,5 +45,5 @@
+     for tripla in chaves:
+         fonte = None
+-        if competencia_entregue(*tripla, exportacoes=exportacoes[tripla]):
++        if exportacoes[tripla]:
+             fonte = 'exportacao'
+         elif tripla in marcas:
+```
+
+**M3 — Aceitar marca desfeita.** RED em `app/folha/tests/test_competencia_ja_paga.py:99`, `:123`.
+
+```diff
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -33,5 +33,5 @@
+         'ano__in': {ano for _, _, ano in chaves},
+     }
+-    marcas = set(CompetenciaPagaForaDoSistema.objects.filter(**filtro, ativo=True)
++    marcas = set(CompetenciaPagaForaDoSistema.objects.filter(**filtro)
+                  .values_list('empresa_id', 'mes', 'ano'))
+     exportacoes = defaultdict(list)
+```
+
+**M4 — Consultar K6 por tripla sem reaproveitar o lote.** RED em `app/folha/tests/test_competencia_ja_paga.py:123`.
+
+```diff
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -45,5 +45,5 @@
+     for tripla in chaves:
+         fonte = None
+-        if competencia_entregue(*tripla, exportacoes=exportacoes[tripla]):
++        if competencia_entregue(*tripla):
+             fonte = 'exportacao'
+         elif tripla in marcas:
+```
+
+**M5 — Usar mês civil.** RED em `app/folha/tests/test_competencia_ja_paga.py:158`.
+
+```diff
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -20,5 +20,5 @@
+ 
+     _, fim = janela_atual(dia, empresa)
+-    return _tripla(empresa, fim.month, fim.year)
++    return _tripla(empresa, dia.month, dia.year)
+ 
+ 
+```
+
+**M6 — Gravar diretamente pelo admin.** RED em `app/folha/tests/test_chokepoint_folha_gate.py:60`.
+
+```diff
+--- a/app/folha/admin.py
++++ b/app/folha/admin.py
+@@ -55,2 +55,3 @@
+             obj.pk = registro.pk
+         obj.refresh_from_db()
++        super().save_model(request, obj, form, change)
+```
+
+**M7 — Gravar diretamente pela carga.** RED em `app/folha/tests/test_chokepoint_folha_gate.py:60` e `app/folha/tests/test_competencia_ja_paga.py:257`.
+
+```diff
+--- a/app/folha/management/commands/carregar_competencias_pagas.py
++++ b/app/folha/management/commands/carregar_competencias_pagas.py
+@@ -95,5 +95,6 @@
+         self.stdout.write(f'Reversão: {arquivo}')
+         for empresa_id, mes, ano in triplas:
+-            marcar(empresa_id, mes, ano, ator=ator, motivo=MOTIVO, carga_id=carga_id)
++            CompetenciaPagaForaDoSistema.objects.create(empresa_id=empresa_id, mes=mes, ano=ano,
++                                                          marcado_por=ator, motivo_marcacao=MOTIVO, carga_id=carga_id)
+ 
+     def _reverter(self, pasta, arquivo, ator):
+@@ -124,3 +125,3 @@
+         if ator is not None:
+             for pk in registros:
+-                desfazer(pk, ator=ator, motivo=f'Reversão da carga histórica ({arquivo.name}).')
++                CompetenciaPagaForaDoSistema.objects.filter(pk=pk).update(ativo=False)
+```
+
+**M8 — Cegar o censo para o admin.** RED em `app/folha/tests/test_chokepoint_folha_gate.py:99`, `:122`.
+
+```diff
+--- a/app/core/censo_escritas.py
++++ b/app/core/censo_escritas.py
+@@ -590,7 +590,6 @@
+                 else:
+                     self._anotar(no, None, op, '%s.%s()' % (_texto(f.value), op))
+-            elif op in ('save', 'save_model'):
+-                if not self._escrita_do_admin(no, f, op) and op == 'save':
+-                    self._variavel(no, f, op)
++            elif op == 'save':
++                self._variavel(no, f, op)
+             # a porta da projecao pode morar ABAIXO do chamador no mesmo models.py (a classe ainda nao foi visitada)
+             dono = self._modelo_de(f.value) or (f.value.id if isinstance(f.value, ast.Name)
+```
+
+**M9 — Retirar entidade da família.** RED em `app/folha/tests/test_chokepoint_folha_gate.py:68`, `:89`.
+
+```diff
+--- a/app/core/portas.py
++++ b/app/core/portas.py
+@@ -76,5 +76,4 @@
+     'EmpresaIntegracao': 'folha/export', 'CatalogoDominio': 'folha/export',
+     'RubricaCatalogo': 'folha/export', 'PerfilApuracao': 'folha/export',
+-    'CompetenciaPagaForaDoSistema': 'folha/export',
+     # pauta
+     'Pauta': 'pauta', 'ContadorPauta': 'pauta',
+```
+
+**M10 — Dispensar motivo.** RED em `app/folha/tests/test_competencia_ja_paga.py:195`.
+
+```diff
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -60,6 +60,4 @@
+ def _motivo_obrigatorio(motivo):
+     motivo = (motivo or '').strip()
+-    if not motivo:
+-        raise ValueError('Informe o motivo da alteração.')
+     return motivo
+ 
+```
+
+**M11 — Dispensar responsável.** RED em `app/folha/tests/test_competencia_ja_paga.py:195`.
+
+```diff
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -87,6 +87,4 @@
+     date(ano, mes, 1)
+     motivo = _motivo_obrigatorio(motivo)
+-    if getattr(ator, 'pk', None) is None:
+-        raise ValueError('Informe o responsável pela marcação.')
+     travar_entrega(empresa_id)
+     chave = {'empresa_id': empresa_id, 'mes': mes, 'ano': ano}
+@@ -108,6 +106,4 @@
+     """Inativa a marca indicada, preservando atos posteriores da mesma tripla."""
+     motivo = _motivo_obrigatorio(motivo)
+-    if getattr(ator, 'pk', None) is None:
+-        raise ValueError('Informe o responsável pelo desfazimento.')
+     empresa_id = CompetenciaPagaForaDoSistema.objects.values_list('empresa_id', flat=True).get(pk=registro_id)
+     travar_entrega(empresa_id)
+```
+
+**M12 — Dispensar propagação da falha na trilha.** RED em `app/folha/tests/test_competencia_ja_paga.py:244`.
+
+```diff
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -99,5 +99,5 @@
+     observ.evento(
+         'marcar_competencia_paga', type(registro).__name__, registro.pk, descricao=motivo,
+-        antes={**chave, 'ativo': False}, depois=_foto(registro), ator=ator, estrito=True,
++        antes={**chave, 'ativo': False}, depois=_foto(registro), ator=ator, estrito=False,
+     )
+     return registro
+@@ -123,5 +123,5 @@
+     observ.evento(
+         'desfazer_competencia_paga', type(registro).__name__, registro.pk, descricao=motivo,
+-        antes=antes, depois=_foto(registro), ator=ator, estrito=True,
++        antes=antes, depois=_foto(registro), ator=ator, estrito=False,
+     )
+     return registro
+```
+
+**M13 — Retirar trava da Empresa.** RED em `app/folha/tests/test_competencia_ja_paga.py:212`.
+
+```diff
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -89,5 +89,4 @@
+     if getattr(ator, 'pk', None) is None:
+         raise ValueError('Informe o responsável pela marcação.')
+-    travar_entrega(empresa_id)
+     chave = {'empresa_id': empresa_id, 'mes': mes, 'ano': ano}
+     registro = CompetenciaPagaForaDoSistema.objects.filter(**chave, ativo=True).first()
+@@ -111,5 +110,4 @@
+         raise ValueError('Informe o responsável pelo desfazimento.')
+     empresa_id = CompetenciaPagaForaDoSistema.objects.values_list('empresa_id', flat=True).get(pk=registro_id)
+-    travar_entrega(empresa_id)
+     registro = CompetenciaPagaForaDoSistema.objects.get(pk=registro_id)
+     if not registro.ativo:
+```
+
+**M14 — Suprimir idempotência.** RED em `app/folha/tests/test_competencia_ja_paga.py:177`.
+
+```diff
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -92,6 +92,4 @@
+     chave = {'empresa_id': empresa_id, 'mes': mes, 'ano': ano}
+     registro = CompetenciaPagaForaDoSistema.objects.filter(**chave, ativo=True).first()
+-    if registro is not None:
+-        return registro
+     registro = CompetenciaPagaForaDoSistema.objects.create(
+         **chave, marcado_por=ator, motivo_marcacao=motivo, carga_id=carga_id,
+@@ -113,6 +111,4 @@
+     travar_entrega(empresa_id)
+     registro = CompetenciaPagaForaDoSistema.objects.get(pk=registro_id)
+-    if not registro.ativo:
+-        return registro
+     antes = _foto(registro)
+     registro.ativo = False
+```
+
+**M15 — Permitir duplicata ativa física.** RED em `app/folha/tests/test_competencia_ja_paga.py:177`.
+
+```diff
+--- a/app/folha/models.py
++++ b/app/folha/models.py
+@@ -95,5 +95,5 @@
+         constraints = [
+             models.UniqueConstraint(
+-                fields=('empresa', 'mes', 'ano'), condition=models.Q(ativo=True),
++                fields=('empresa', 'mes', 'ano', 'id'), condition=models.Q(ativo=True),
+                 name='folha_competencia_paga_ativa_unica',
+             ),
+--- a/app/folha/migrations/0014_competenciapagaforadosistema.py
++++ b/app/folha/migrations/0014_competenciapagaforadosistema.py
+@@ -57,5 +57,5 @@
+                 'constraints': [
+                     models.UniqueConstraint(
+-                        fields=('empresa', 'mes', 'ano'), condition=models.Q(ativo=True),
++                        fields=('empresa', 'mes', 'ano', 'id'), condition=models.Q(ativo=True),
+                         name='folha_competencia_paga_ativa_unica',
+                     ),
+```
+
+**M16 — Incluir setembro na carga histórica.** RED em `app/folha/tests/test_competencia_ja_paga.py:257`, `:338`.
+
+```diff
+--- a/app/folha/management/commands/carregar_competencias_pagas.py
++++ b/app/folha/management/commands/carregar_competencias_pagas.py
+@@ -17,5 +17,5 @@
+ 
+ 
+-LIMITE = date(2026, 9, 1)
++LIMITE = date(2026, 10, 1)
+ MOTIVO = 'Carga histórica de pagamento externo (complemento R4-E1PORTA de 16/11).'
+ 
+```
+
+**M17 — Reverter marcas alheias ao lote.** RED em `app/folha/tests/test_competencia_ja_paga.py:257`.
+
+```diff
+--- a/app/folha/management/commands/carregar_competencias_pagas.py
++++ b/app/folha/management/commands/carregar_competencias_pagas.py
+@@ -110,5 +110,5 @@
+         if any(competencia >= LIMITE for competencia in competencias):
+             raise CommandError('A reversão histórica aceita competências anteriores a 09/2026.')
+-        ativas = CompetenciaPagaForaDoSistema.objects.filter(carga_id=carga_id, ativo=True)
++        ativas = CompetenciaPagaForaDoSistema.objects.filter(ativo=True)
+         if ator is not None:
+             empresas = ativas.order_by('empresa_id').values_list('empresa_id', flat=True).distinct()
+```
+
+**M18 — Reverter triplas ausentes do manifesto.** RED em `app/folha/tests/test_competencia_ja_paga.py:257`.
+
+```diff
+--- a/app/folha/management/commands/carregar_competencias_pagas.py
++++ b/app/folha/management/commands/carregar_competencias_pagas.py
+@@ -118,5 +118,4 @@
+             pk for pk, empresa_id, mes, ano in
+             ativas.order_by('empresa_id', 'ano', 'mes').values_list('pk', 'empresa_id', 'mes', 'ano')
+-            if (empresa_id, mes, ano) in triplas
+         ]
+         modo = 'APPLY' if ator is not None else 'DRY'
+```
+
+**M19 — Permitir carga parcial na falha.** RED em `app/folha/tests/test_competencia_ja_paga.py:338`.
+
+```diff
+--- a/app/folha/management/commands/carregar_competencias_pagas.py
++++ b/app/folha/management/commands/carregar_competencias_pagas.py
+@@ -59,5 +59,4 @@
+         parser.add_argument('--reverter', metavar='JSON', help='Arquivo da carga em logs/ para planejar a reversão.')
+ 
+-    @transaction.atomic
+     def handle(self, *args, desde, apply, ator_id, reverter, **options):
+         if bool(desde) == bool(reverter):
+```
+
+**M20 — Destruir histórico na volta da migração.** RED em `app/folha/tests/test_competencia_ja_paga.py:375`.
+
+```diff
+--- a/app/folha/migrations/0014_competenciapagaforadosistema.py
++++ b/app/folha/migrations/0014_competenciapagaforadosistema.py
+@@ -15,5 +15,5 @@
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+         # A volta retira o modelo do estado. Marcas e inativações continuam na tabela.
+-        pass
++        super().database_backwards(app_label, schema_editor, from_state, to_state)
+ 
+ 
+```
+
+**M21 — Recriar tabela preservada na reaplicação.** RED em `app/folha/tests/test_competencia_ja_paga.py:375`.
+
+```diff
+--- a/app/folha/migrations/0014_competenciapagaforadosistema.py
++++ b/app/folha/migrations/0014_competenciapagaforadosistema.py
+@@ -10,6 +10,5 @@
+     def database_forwards(self, app_label, schema_editor, from_state, to_state):
+         modelo = to_state.apps.get_model(app_label, self.name)
+-        if modelo._meta.db_table not in schema_editor.connection.introspection.table_names():
+-            super().database_forwards(app_label, schema_editor, from_state, to_state)
++        super().database_forwards(app_label, schema_editor, from_state, to_state)
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+```
+
+**M22 — Permitir exclusão física pelo admin.** RED em `app/folha/tests/test_competencia_ja_paga.py:55`.
+
+```diff
+--- a/app/folha/admin.py
++++ b/app/folha/admin.py
+@@ -36,5 +36,5 @@
+ 
+     def has_delete_permission(self, request, obj=None):
+-        return False
++        return super().has_delete_permission(request, obj)
+ 
+     def render_change_form(self, request, context, add=False, change=False, form_url='', obj=None):
+```
+
+**M23 — Suprimir trilha.** RED em `app/folha/tests/test_competencia_ja_paga.py:55`, `:212`, `:244`.
+
+```diff
+--- a/app/folha/services/competencia_paga.py
++++ b/app/folha/services/competencia_paga.py
+@@ -97,8 +97,4 @@
+         **chave, marcado_por=ator, motivo_marcacao=motivo, carga_id=carga_id,
+     )
+-    observ.evento(
+-        'marcar_competencia_paga', type(registro).__name__, registro.pk, descricao=motivo,
+-        antes={**chave, 'ativo': False}, depois=_foto(registro), ator=ator, estrito=True,
+-    )
+     return registro
+ 
+@@ -121,7 +117,3 @@
+     registro.motivo_desfazimento = motivo
+     registro.save(update_fields=['ativo', 'desfeito_por', 'desfeito_em', 'motivo_desfazimento'])
+-    observ.evento(
+-        'desfazer_competencia_paga', type(registro).__name__, registro.pk, descricao=motivo,
+-        antes=antes, depois=_foto(registro), ator=ator, estrito=True,
+-    )
+     return registro
+```
+
+**M24 — Retirar serialização prévia do lote.** RED em `app/folha/tests/test_competencia_ja_paga.py:257`.
+
+```diff
+--- a/app/folha/management/commands/carregar_competencias_pagas.py
++++ b/app/folha/management/commands/carregar_competencias_pagas.py
+@@ -84,7 +84,4 @@
+             raise CommandError('A primeira competência precisa ser anterior a 09/2026.')
+         empresas = list(Empresa.objects.order_by('pk').values_list('pk', flat=True))
+-        if apply:
+-            for empresa_id in empresas:
+-                travar_entrega(empresa_id)
+         triplas = _planejar(empresas, inicio)
+         self.stdout.write(f'{"APPLY" if apply else "DRY"}: {len(triplas)} marcas de {desde} a 2026-08.')
+@@ -111,8 +108,4 @@
+             raise CommandError('A reversão histórica aceita competências anteriores a 09/2026.')
+         ativas = CompetenciaPagaForaDoSistema.objects.filter(carga_id=carga_id, ativo=True)
+-        if ator is not None:
+-            empresas = ativas.order_by('empresa_id').values_list('empresa_id', flat=True).distinct()
+-            for empresa_id in list(empresas):
+-                travar_entrega(empresa_id)
+         registros = [
+             pk for pk, empresa_id, mes, ano in
+```
+
+O pouso continua condicionado à migração integral dos consumidores determinada pelo corte. `app/docs/PROMPTS.md:2328`
 
 ## 19/12 14:37 · sessao 972d75219635 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -2177,14 +2615,4 @@ A cobrança nova que aponta para J fica elegível pela premissa existente. O env
 
 Duas fatias. F1 imediatamente construtível, segunda dependendo do alcance decidido.
 
-## 19/12 14:15 · sessao cb3acf16e018 · - · - · origem=Ronald (tmux)
-
-**B1 — PREEXISTENTE, BLOQUEIA.** O contraexemplo literal está errado. T560 e pausa190, portanto I0 nos três leitores. O oráculo soma o vão entre pares (app/ponto/calculador/nucleo.py:147-158). O RED ORM inverso prova a divergência: T650, pausa70, motor I60 e oráculo I0 (app/ponto/tests/test_intervalo_regressoes_f17.py:185-196). A main tinha as mesmas contas pelo x_2. Um possível RED no sentido original usa E10:30/S16:00/E16:30/S20:20, com cadastro 07–16, pausa30 entre os dois períodos e janela desligada. O produtor recusa classificar S16 como pausa porque coincide com a borda, portanto o motor conserva I0 e o oráculo calcula I30 (app/ponto/turnos.py:393-442,1497-1508). Execução desse segundo RED [nao verificado].
-
-**B2 — PREEXISTENTE, BLOQUEIA.** P550, T680, I130. O declarado atual é85, limite do oráculo635, HE45. Comercial usa limite720, obtém HE0 por cancelamento. O cadastro ORM original usa base12x36 por default, também permitindo HE45 no motor e fechamento, pois utiliza diretamente P550 (app/escala/models.py:169-174, app/ponto/motor_calculo_v2.py:2195-2210). A guarda da exportação aceita HE45 porque usa o mesmo D85 (app/folha/porta_export.py:344-370,590). A origem é a dupla autoridade do previsto e desconto (app/escala/utils.py:2361-2403,2482-2496) e o limite comercial independente (app/ponto/motor_calculo_v2.py:3852-3880). A main mantinha os mesmos cálculos no x_2. Mutantes propostos: restituir somente a primeira pausa e voltar ao limite comercial construído pela primeira pausa.
-
-**Fila 1 — PREEXISTENTE, FILA.** A releitura recupera a pausa60 mesmo com desconto zero e devolve T300 contra T360 (app/ponto/calculador/periodo.py:771-797). A guarda é anterior à obra conforme x_2. A busca `rg -n '\breler\b|calculador\.periodo' app --glob '*.py' --glob '!**/tests/**'` encontrou a definição e comentários, além dos imports de funções distintas em app/ponto/calculador/alimentacao.py:63,480. Chamador de produção de `reler` [nao verificado].
-
-Uma cura de origem comum a B1 e fila 1 é publicar e transportar integralmente as quantidades da valoração conservada de cada período, já presentes em app/ponto/juiz_batida.py:913-915,1270-1273. O motor as consome em app/ponto/motor_calculo_v2.py:2290-2311. Os leitores precisam preservar as grandezas publicadas. O corte da obra exige a decisão no juiz existente (app/docs/CORTES.md:767). O contrato x_3 e a execução dos mutantes [nao verificado].
-
-_5053 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5054 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
