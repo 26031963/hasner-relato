@@ -1,7 +1,212 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:57** · publicado em **19/12/2026 00:57** (UTC-3)
+> Ultima resposta processada: **19/12/2026 01:02** · publicado em **19/12/2026 01:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 01:02 · sessao faefeb81014a · BO-ROTULO-TERCEIRO-VOCABULARIO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: devolver ao construtor na mesma obra | onde: app/escala/services/cadastro_realidade.py:685
+
+## Bloqueios da volta anterior — x_10
+
+| Bloqueio | Veredicto |
+|---|---|
+| B1 — Resumo acusa falta de permissão quando a oferta desapareceu | **Curado.** O resumo recebe os estados calculados pelo detalhe. `app/colaboradores/views.py:1088-1092`, `app/folha/retrato_folha.py:1200` |
+| B2 — Terceira competência aberta conserva A11 falsa | **Curado parcialmente.** A correção no mesmo vínculo e mês elimina a A11 datada. Uma troca retroativa de vínculo produz o bloqueio abaixo. `app/escala/services/cadastro_realidade.py:678-691` |
+| B3 — Atual entregue esconde anterior aberta | **Curado.** A caminhada inclui inicialmente a atual, exclui sua fotografia quando entregue e termina na primeira anterior entregue. `app/escala/services/cadastro_realidade.py:665-668`, `app/ponto/services/esmeril_espelho.py:47-54` |
+
+## BLOQUEIA
+
+### B1 — O filtro mensal julga o vínculo da fotografia, mesmo depois de ele perder autoridade sobre o dia
+
+Contraexemplo concreto, construído pelas portas existentes.
+
+1. Uma fotografia publica aviso de 08/12 para o vínculo A, 6x1 sem folga definida. `app/folha/portas_retencao.py:346-381`
+2. O administrador troca retroativamente a escala a partir de 07/12, criando o vínculo B, também 6x1 sem folga definida. A porta encerra A e regenera as células do trecho, passando B a ser a geradora do dia. `app/colaboradores/views.py:465-478`, `app/colaboradores/services/vinculo.py:245-252,316-330,350-361`, `app/ponto/portas/celula.py:349-356`
+3. O administrador cadastra uma folga em 03/12 no vínculo A, dentro da sua vigência. O defeito mensal de A passa a falso. B continua com o defeito verdadeiro. `app/escala/views_plano_folgas.py:145-176`, `app/escala/models.py:1388-1397`
+4. A lista consulta A pelo identificador gravado na fotografia, elimina a A11 de 08/12 e ignora B. O juiz vigente do vínculo responderia B. `app/escala/services/cadastro_realidade.py:678-691`, `app/escala/alimentacao.py:286-299`
+
+A A11 datada desaparece apesar de o defeito daquele dia continuar vigente. Uma A11 agregada eventualmente existente não recompõe a data. `app/escala/services/cadastro_realidade.py:1230-1243,1395-1397`
+
+O contraexemplo inverso também existe. Caso B tenha folga definida e A continue sem folga, a fotografia pode conservar uma A11 indevida. Quando A é apagado, o leitor conserva seu identificador e pode oferecer um endereço que já não existe. Há produtor dessa exclusão na recusa do aceite de escala. `app/colaboradores/services/vinculo.py:1055-1073`, `app/chamados/services/acoes_chamado.py:143-151`, `app/escala/services/cadastro_realidade.py:683-696,881-884`
+
+**BLOQUEIA por regressão da volta e descumprimento da L-099.** O identificador histórico é testemunha da publicação. A vigência do defeito exige consultar o vínculo que atualmente responde pelo dia, conforme a composição já estabelecida em `app/ponto/supra_juiz.py:162-187,216-224`.
+
+Ocorrência desses contraexemplos na frota fornecida [nao verificado].
+
+## FILA NOVA
+
+**F1 — Consulta mensal por vínculo no request da lista.** Para 100 colaboradores com um vínculo 6x1 defeituoso cada, em dois meses civis, o caminho pode acrescentar 200 consultas de existência de `FolgaDia`, além da carga em lote dos vínculos. O cache limita a consulta por vínculo/mês. O custo e a latência efetivos em produção estão [nao verificado]. `app/escala/services/cadastro_realidade.py:678-691`, `app/escala/models.py:1393-1397`
+
+Os nove itens de fila de x_10 não foram recontados.
+
+## 1. UM DONO
+
+Para os dias da medida fornecida, a apresentação esperada pela cópia é:
+
+| Dia | Resumo e detalhe da Folha | Lista admin |
+|---|---|---|
+| 13/12 | Admin · Validar no fio · aviso cadastral | A11 · CADASTRO · 13/12 |
+| 16/12 | Colab · Responder no app · aviso cadastral | A11 · CADASTRO · 16/12 |
+
+Fundamento em `x_4_medida.txt:4`, `app/folha/retrato_folha.py:580-600,1121-1127,1192-1205`. Resultado efetivo em produção [nao verificado].
+
+- **Escritor:** conserva fio, dono operacional e verbo vindos do C19. O aviso cadastral ocupa campo próprio. `app/folha/portas_retencao.py:369-407`
+- **Resumo e detalhe:** compartilham `_rotulos_dos_dias_publicados`. `app/folha/retrato_folha.py:580-600,1121-1127,1192-1205`
+- **PDF e Raio-X da Folha:** consomem o mesmo LED e a distribuição dos donos. As ações individuais por data ficam na gaveta. `app/folha/views_retrato.py:440-459,535-542`
+- **Retenção individual:** conserva o fio, verbo, destinos autorizados e aviso. `app/folha/fora_da_folha.py:351-365`
+- **Vigia:** dá precedência à porta do C19. Consulta a classificação cadastral quando inexiste porta operacional. `app/chamados/services/vigia_fio.py:644-667`
+
+A indisponibilidade do Plano agora resulta em `sem_destino`. A negativa de permissão resulta em `sem_portao`, que o resumo e o detalhe utilizam. O contraexemplo anterior foi eliminado. `app/chamados/services/tarefa_do_dia.py:1008-1020`, `app/folha/retrato_folha.py:1103-1110,1196-1202`
+
+Permanece a questão do endereço histórico quando o vínculo muda. A leitura da gaveta consulta a oferta vigente e reaplica nela o EC e posto da fotografia. `app/folha/portas_retencao.py:297-312`
+
+## 2. SEMÂNTICA
+
+| Campo | Escritor, significado e leitores |
+|---|---|
+| `dono` da linha | Fio agregado da pessoa, gravado por `montar_linhas`. Lido por `fio_da_linha`, baldes e LED. `app/folha/retrato_folha.py:478-491,1331-1354` |
+| `fio`, `dono` da tarefa | Fio do C19 e balde correspondente. Lidos pela agregação, gaveta e retenção individual. `app/folha/portas_retencao.py:383-403`, `app/folha/fora_da_folha.py:263-289` |
+| `acao` | Verbo, rota, ausência, turno e alvo quando aplicáveis. Usado para consultar a oferta vigente. `app/folha/portas_retencao.py:149-153,247-267,397-403` |
+| `enderecos` | Ofertas estruturadas do C19, com EC e posto acrescentados ao Plano. `app/chamados/services/tarefa_do_dia.py:925-950`, `app/folha/portas_retencao.py:390-403` |
+| `destinos` | Referências resumidas de tela/id, utilizadas também pelo leitor do acervo. `app/folha/portas_retencao.py:394-403` |
+| `aviso_cadastral` | Classificação L-099, data, vínculo, posto e texto. Lido pela gaveta, retenção individual e lista A11. `app/folha/portas_retencao.py:369-381,411-417`, `app/escala/services/cadastro_realidade.py:673-696` |
+| `avisos_cadastrais` | Projeção plural dos avisos diários, incluindo a representação antiga. `app/folha/retrato_folha.py:1271-1275,1365-1366` |
+| `tarefas_retencao` | Acervo das publicações diárias e bloqueios do export. `app/folha/retrato_folha.py:1332-1354` |
+
+A data do aviso é a data da célula retida. O defeito mensal usa o mês civil dessa data. `dia_do_turno` é transportado separadamente para localizar a operação no Fio. `app/folha/export.py:1373-1374`, `app/folha/portas_retencao.py:149-153,369-378`, `app/chamados/services/tarefa_do_dia.py:997-1009`
+
+Os significados dos campos estão preservados. O bloqueio novo está no emprego da identidade histórica como autoridade cadastral vigente. `app/escala/services/cadastro_realidade.py:678-691`
+
+## 3. FOTO
+
+| Caso | Comportamento |
+|---|---|
+| Foto antiga com aviso plural | Recupera o aviso e, se faltar EC gravado, resolve o vínculo do dia em lote. `app/folha/portas_retencao.py:411-417`, `app/escala/services/cadastro_realidade.py:678-696` |
+| Foto anterior aos avisos | Conserva o fio agregado e os mecanismos legados. `app/folha/retrato_folha.py:478-491,1098-1099,1141-1143` |
+| Linha mista | Exibe contagens de datas por dono. `app/folha/retrato_folha.py:603-629` |
+| União | Concatena publicações e agrega os fios das partes. `app/folha/retrato_folha.py:1037-1048` |
+| DP sem edição de escala | Exibe a indicação de indisponibilidade e omite o link. `app/colaboradores/views.py:1003-1006`, `app/folha/retrato_folha.py:1103-1110,1133-1137` |
+| Usuário sem permissão de Retrato | Recebe queryset vazio. `app/colaboradores/views.py:981-991` |
+| Colaborador sem vínculo | A publicação deixa de criar o aviso de folga indefinida. O C19 pode oferecer a correção do vínculo. `app/folha/portas_retencao.py:14-20,346-352`, `app/chamados/services/tarefa_do_dia.py:778-784` |
+
+Sem fotografia ou aviso conhecido, a A11 datada fica ausente. Sem endereço operacional, a lista ainda consegue consumir o aviso. Sem EC recuperável, apresenta a indicação de falta de vínculo publicado. O leitor está fora da guarda de exceções usada para outros produtores da lista. `app/escala/services/cadastro_realidade.py:661-681,881-887,1105-1114`
+
+## 4. LISTA
+
+A C15 desta funcionalidade saiu do produtor, do registro de assinaturas e da apresentação. A ocorrência `MatrizC15Test` pertence a outro selo. `app/escala/services/cadastro_realidade.py:692-696,1197-1199,1294`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:200`
+
+A medida contém 500 dias publicados, dos quais 401 pertenciam a pessoas já presentes pela A11 agregada. A identidade do respectivo vínculo/mês e a cobertura efetiva após o pouso estão [nao verificado]. `x_4_medida.txt:1-4` [nao verificado]
+
+- A supressão da agregada exige EC medido, EC atualmente resolvido e mês civil da medição coincidentes com a datada. `app/escala/services/cadastro_realidade.py:1141-1148,1230-1237`
+- A cobertura da datada falha no bloqueio novo, quando muda a autoridade sobre a data. `app/escala/services/cadastro_realidade.py:685-691`
+- O desempate em discordância consulta o juiz atual ou reaproveita a resposta vigente da C11. A remoção da C14 utiliza a data da própria iteração. `app/escala/services/cadastro_realidade.py:1325-1359`
+- A data e o link aparecem no HTML e no PDF da lista. `app/templates/escala/cadastro_x_realidade.html:31`, `app/escala/services/cadastro_realidade.py:1451-1459`
+
+**Consumidores de `dias_na_lista`**
+
+- Reatamento conserva o produtor próprio C11 e exige pai LIMBO vivo na fila. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:51-72`
+- Alarme passa a reconhecer a A11 datada como CADASTRO e pode retirar o dia sem porta do fio morto. A supressão indevida do bloqueio novo pode retirar essa proteção. `app/chamados/services/vigia_fio.py:196-208,268-279`
+- Backfill de disputas pode receber outro conjunto de candidatos, pois seleciona os dias classificados como `sem_porta`. Sua execução permanece sob ordem. `app/chamados/management/commands/backfill_fio_morto_e4b.py:79-82`, `app/config/crons.py:888-889`
+
+## 5. DINHEIRO
+
+**Nenhuma alteração direta de minuto, fechamento ou TXT encontrada no caminho estático.**
+
+1. A geração do TXT obtém a apuração em somente leitura e chama `classificar_export`. `app/folha/views.py:182-188`
+2. A classificação consulta o retentor das células julgadas. `app/folha/export.py:1096-1101,1356-1392`
+3. A publicação do aviso acontece depois da classificação e da obtenção dos dias retidos. `app/folha/fora_da_folha.py:150-169,218-258`
+4. As rubricas continuam saindo dos fechamentos e da seleção de entrada. `app/folha/export.py:826-850`
+5. O cron automático chama o lavrador do Retrato, que grava `linhas` e `lavrado_em`. `app/config/crons.py:1774-1776`, `app/folha/management/commands/lavrar_retrato_folha.py:65-79`
+
+O juiz monetário de escala certa consulta `assinaturas_do_colab` diretamente. Os novos metadados somente são registrados quando existe dicionário `medida`. `app/escala/services/escala_certa.py:26-47`, `app/ponto/services/esmeril_espelho.py:115-119`
+
+A alteração dos candidatos a uma futura execução do backfill pode ter efeitos indiretos nos atos executados. Esses efeitos e a igualdade monetária e de hashes da frota estão [nao verificado]. `app/chamados/management/commands/backfill_fio_morto_e4b.py:536-552`
+
+## 6. LEIS
+
+- **L-129 vigente.** A pergunta exigível e alcançável pelo colaborador dá precedência ao fio colab. Essa decisão permanece dentro do C19. `app/docs/LEIS.md:151`, `app/chamados/services/tarefa_do_dia.py:814-847`
+- **L-099 vigente.** Folga indefinida é CADASTRO, inclusive na batida ímpar. O novo bloqueio viola a coerência do vínculo do dia. `app/docs/LEIS.md:124`, `app/ponto/management/commands/e6_oraculo.py:77-110`
+- **C11 preservada.** Mantém célula indefinida, pergunta viva, ausência de porta, defeito mensal e terminal ou M1. `app/escala/services/cadastro_realidade.py:538-609`
+- **F6 preservada no desempate.** A seleção anterior ao desempate ainda pode fornecer o insumo errado, conforme o bloqueio. `app/docs/PROMPTS.md:1858`, `app/escala/services/cadastro_realidade.py:685-691,1325-1359`
+
+A L-129 continua dando ao colaborador o dono operacional do dia em que ele deve responder. A decisão cadastral da L-099 responde à divergência, conforme os cortes vigentes. `app/docs/CORTES.md:567,648`
+
+## 7. SELO
+
+O recibo fornecido registra **266 testes verdes, quatro mutantes mortos e quatro falhas no RED**. `x_9_red_mutantes.txt:1-6` [nao verificado]
+
+Os novos testes mordem estados, cardinalidade, destino, vigência mensal e preservação da fotografia, além do texto apresentado. `app/folha/tests/test_dono_cadastral_do_dia.py:302-333,592-662,664-717`
+
+Limites da certificação:
+
+- O selo de correção mensal lança uma folga pela porta existente, porém mantém a identidade do EC. Escapa a troca de geradora do bloqueio novo. `app/folha/tests/test_dono_cadastral_do_dia.py:592-625`
+- A fixture das três competências cria fotografias diretamente. As datas 19/10 e 23/11 ficam fora do intervalo das células criadas pela fixture, que vai de 21/10 a 20/11. O formato é possível em produção com células indefinidas correspondentes. A geração integral dessas fotografias pelo lavrador está [nao verificado]. `app/folha/tests/test_dono_cadastral_do_dia.py:37,76-81,175-188,575-582`
+- A fixture da resposta aguardando validação inclui o chamado-container, mas força o veredito e os protestos da célula. Reprodução integral pelos escritores naturais [nao verificado]. `app/folha/tests/test_dono_cadastral_do_dia.py:87-116`
+- O selo de C11 conserva os candidatos mediante supressão artificial de uma oferta DP. Equivalência sem mock [nao verificado]. `app/folha/tests/test_dono_cadastral_do_dia.py:782-804`
+
+## 9. LAVRA DO ESMERIL
+
+Os novos campos são justificáveis para identificar a pendência efetivamente medida.
+
+- `medido_ate` indica o fim da janela da medição.
+- `ecs_a11` identifica o vínculo que produziu a A11, inclusive sem célula.
+
+A identidade sai da própria medição, e os dois campos são gravados pelo escritor existente. `app/ponto/services/esmeril_espelho.py:115-119,250-283,348-382`
+
+### Leitores de `ler_lavra`
+
+| Leitor | Lavra antiga |
+|---|---|
+| Cadastro x Realidade | Conserva agregada e datada quando falta identidade da medição. `app/escala/services/cadastro_realidade.py:1141-1148,1230-1243` |
+| Aplicação da proposta | Consome `proposta` e `por_colab`. `app/escala/views.py:728-741` |
+| Escala automática | Consome `por_colab`. `app/escala/services/escala_auto.py:168-185` |
+| Validação de chamados | Consome `por_colab` e vínculo vigente. `app/chamados/services/validacao.py:1364-1375` |
+| Pautas do Esmeril | Consomem as assinaturas anteriores. `app/ponto/services/pautas_do_esmeril.py:27-33,57-61` |
+| Pauta semanal | Consome `por_assinatura`. `app/ponto/services/esmeril_espelho.py:410-419` |
+| Comando Esmeril | Imprime assinaturas, universo e carimbo. `app/ponto/management/commands/esmeril_espelho.py:17-24` |
+| API da mensageria | Seleciona os quatro campos anteriores. `app/api/views_mensageria.py:1810-1814` |
+
+A lavra vazia conserva a inclusão das A11 datadas, sujeitas ao filtro mensal. A lista reúne o cadastro antes de verificar se existe conteúdo no Esmeril. `app/escala/services/cadastro_realidade.py:1111-1112,1131-1137`
+
+**`janela` conserva o resultado anterior**, inclusive sem empresa e quando a atual está entregue. Começa na atual, examina cada anterior pelo K6 e pela existência de célula, e termina ontem. Sem empresa, usa o corte padrão e dispensa a consulta K6. `app/ponto/services/esmeril_espelho.py:38-78`, `app/ponto/janelas.py:48-84`
+
+## 10. CAMPO NOVO
+
+`sem_acesso` exige usuário identificado, consulta fora da lavra, estado de permissão negada e existência de destino. `app/folha/portas_retencao.py:353-358`
+
+O campo é removido nas duas entradas da fotografia e consumido pela retenção individual. O app continua lendo sua própria consulta de perguntas pendentes. `app/folha/fora_da_folha.py:269,309-313,359-365`, `app/chamados/services/pergunta_no_app.py:70-79`
+
+Sem `medido_ate`, conservar as duas A11 é coerente com a identidade desconhecida da medição. Suprimir a agregada poderia apagar a pendência de outro vínculo/mês. `app/escala/services/cadastro_realidade.py:1141-1148,1230-1237`
+
+A duplicação temporária termina na primeira lavra nova bem-sucedida. O cron está agendado diariamente às **08:52**. Duração efetiva e eventuais atrasos em produção [nao verificado]. `app/config/crons.py:694`, `app/ponto/services/esmeril_espelho.py:355-382`
+
+## 8. CLASSES DE REPROVAÇÃO
+
+| Classe | Veredicto |
+|---|---|
+| Segundo juiz | C19 preservado. O filtro cadastral usa vínculo histórico sem confirmar a autoridade vigente, conforme o bloqueio novo. `app/folha/portas_retencao.py:383-407`, `app/escala/services/cadastro_realidade.py:685-691` |
+| Segundo escritor | Campos novos passam pelo escritor existente. `app/ponto/services/esmeril_espelho.py:348-382` |
+| Relógio fora da borda | A derivação pelo carimbo saiu. Permanece o resíduo anteriormente declarado do retentor financeiro. `app/escala/services/cadastro_realidade.py:1141-1148`, `app/folha/fora_da_folha.py:141-144` |
+| Derivação paralela | A composição do vínculo e defeito mensal diverge da autoridade de cadastro do dia. `app/ponto/supra_juiz.py:162-187,216-224` |
+| Consulta por linha | Nova F1 desta volta. `app/escala/services/cadastro_realidade.py:686-691` |
+| Selo sem mordida | Mutantes relatados mortos. Escapa o caso de troca de vínculo após a fotografia. `x_9_red_mutantes.txt:1-6`, `app/folha/tests/test_dono_cadastral_do_dia.py:592-625` |
+| Campo com dois significados | Fio operacional e classificação cadastral separados. `app/folha/portas_retencao.py:374-407` |
+| Comentário falso | A descrição de aviso cujo defeito mensal ainda vigora é mais forte que a garantia oferecida pelo leitor, conforme o bloqueio. `app/escala/services/cadastro_realidade.py:645,685-691` |
+
+## 11. ESTA VOLTA
+
+**(a) Filtro e inversão do teste.** Sim, a troca de vínculo pode esconder um aviso ainda válido. EC apagado conserva o aviso, mas pode deixar endereço inválido. A competência atravessando meses está tratada corretamente pelo uso de `dia.year` e `dia.month`. `app/escala/services/cadastro_realidade.py:678-696`
+
+A inversão do teste com juiz retornando `None` é correta **quando o defeito mensal foi efetivamente corrigido no vínculo que responde pelo dia**. A consulta mensal fornece essa resposta independentemente da disponibilidade do desempate F6. O teste direto do desempate ainda conserva o aviso com resposta `None`. `app/folha/tests/test_dono_cadastral_do_dia.py:675-690,713-717`
+
+**(b) Consultas adicionais.** Uma consulta por chave distinta de EC/ano/mês cujo template seja 6x1 sem folga semanal, além da carga `in_bulk` e de uma consulta K6 para a competência atual por empresa com fotografia. Para a mesma chave mensal, o custo permanece constante ao aumentar o número de dias. `app/escala/services/cadastro_realidade.py:665-691`, `app/escala/models.py:1393-1397`
+
+**(c) Caminhada.** Correta. Atual entregue e anterior aberta visita a anterior. Atual entregue e anterior entregue encerra a caminhada antes de alcançar a terceira. O selo cobre ambas as situações. `app/ponto/services/esmeril_espelho.py:47-54`, `app/folha/tests/test_dono_cadastral_do_dia.py:628-648`
+
+**(d) Chamadores sem `dias_visiveis`.** O censo localizou como único chamador de produção de `o_que_fazer` o painel do colaborador, que agora fornece esse argumento. Os chamadores de teste podem continuar omitindo-o para formatar a foto. `app/colaboradores/views.py:1091-1092`, `app/folha/retrato_folha.py:1146,1200`, `app/folha/tests/
+
+[truncado em 20000 de 20456 caracteres]
 
 ## 19/12 00:57 · sessao 5992728da6f1 · ORFAS-VOLTOU · verificador · origem=Code
 
@@ -2283,35 +2488,4 @@ O pronto é verificável pela bateria L-114, sete casos c71, mapa com zero deriv
 
 **perguntas de lei: 0** — as escolhas financeiras foram respondidas. Resta delimitar a autorização técnica do escritor do crédito. (`x_1_aval.txt:2-3`; `CLAUDE.md:31-32,199-203`).
 
-## 19/12 00:24 · sessao 0d86a7b55a8e · B3-SOLTA-INSTAVEL · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver divergencias ao chat | onde: x_4_porta_nova.sh.txt:22
-
-**A. Conferência do aval**
-
-- Porta antiga e horários 21:32 e 17:08 conferem. Eram seis leituras consecutivas, separadas por 10 s. A espera antiga tinha prazo de quatro horas, com vencimento sem PAREI. `x_2_registros.md:2,21,25`, `x_3_porta_velha.txt:4-8`
-- Carga 27/17/14, CADEIAS=6, duração exata da sombra e retorno efetivo do `rc_sem_colher` às 23:30 [nao verificado]. Isso não muda a decisão.
-- `rc_sem_colher=0` significa ausência de pendências detectadas pelo juiz. `bin/rc_sem_colher.py:918-927`
-
-**B. Escopo e PROIBIDO**
-
-- Largada às 23:35 cumpre 00:30, segundo o registro. Teto e asserções preservados segundo o relato. Nenhum sinal de morte foi relatado. Substituir a espera da própria p8b preserva o objetivo autorizado. `x_2_registros.md:3-7`
-- Conteúdo efetivamente substituído e ausência de largada duplicada [nao verificado]. Não altera o vermelho.
-- **Bloqueio:** ambos os laços Codex admitem 360 tentativas, seis horas só de sleeps, e terminam sem PAREI. O verificador ainda pode bloquear indefinidamente no gate ou rodízio de slots, antes do timeout de execução. `x_4_porta_nova.sh.txt:22-23`, `x_5_volta_a10.sh.txt:25-26`, `bin/codex_pergunta.sh:1007-1037`
-- O PRONTO permanece [nao verificado]. O lançamento foi registrado, mas a colheita e o pouso ainda precisam acontecer. `x_2_registros.md:6,20` [nao verificado]
-
-**C. ESMERIL**
-
-- O gatilho é o `rc=0` do pouso. A execução depende também da integridade da cópia, junção e carga. `x_5_volta_a10.sh.txt:8-21` [nao verificado]
-- O glob aceita qualquer `pouso_*`, inclusive recibo antigo. Recibo ausente, ilegível ou escrito como `0` isolado impede o disparo. O formato real do futuro recibo [nao verificado]. `x_5_volta_a10.sh.txt:8-9`, `bin/acorda.py:81-82`
-- Junção recusada registra rc 5. Falha no `cd`, travamento do Git ou Docker, morte da máquina ou falha de escrita do recibo podem deixar a cadeia muda. `x_5_volta_a10.sh.txt:4-7,14-19`
-
-**D. Lei viva**
-
-- L-004 exige cumprimento literal. L-078 condena espera longa presa à sessão. L-074 preserva o veredito pelo rc do processo. `app/docs/LEIS.md:62,103,107`
-- A espera única rege a sessão. O processo destacado com recibo atende ao rito posterior. `CLAUDE.md:251-266`, `.claude/skills/raias-e-pouso/SKILL.md:58-65`
-- MUTANTE-SO-NO-FIM admite os três mutantes na cadeia final anunciada. ESMERIL-ANDA deve ser lida junto da dependência posterior expressa no aval atual. `app/docs/CORTES.md:720,711`, `x_1_aval.txt:4`
-
-perguntas de lei: 0
-
-_4650 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4651 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
