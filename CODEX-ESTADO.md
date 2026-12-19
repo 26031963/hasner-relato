@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 12:28** · publicado em **19/12/2026 12:28** (UTC-3)
+> Ultima resposta processada: **19/12/2026 12:59** · publicado em **19/12/2026 12:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 12:59 · sessao f50691766347 · - · - · origem=Ronald (tmux)
+
+O inventário completo dos RED e portões está em `app/docs/BACKLOG.md:2553`.
+
+- **Portão da DIA:** 14 pares HJ-026, col879, col988, col924, col934, col865, col516 e col727. Os cinco casos R10–R11/R29–R30/R66 e os 62 dias em 23 colaboradores também pertencem ao portão, com identificação nominal [nao verificado].
+- **Matriz RED:** as duas classes dos verificadores n1v/n1y, os 13 candidatos B, A9 e os complementos registrados. As batidas e os cadastros disponíveis foram encaminhados à consolidação com as respectivas linhas de x_1. `app/docs/RELATO.md:1357,1502`; `app/docs/BACKLOG.md:2553`.
+- **HJ-026:** testar jornada que cruza meia-noite, marcos 21:30–05:42, previsto 492, intervalo declarado 60 e teto 732 convertido em aviso, preservando a autorização de HE e a dobra de feriado devida pelo ciclo. `x_1_destinos.txt:26–48`; `app/docs/CORTES.md:749–752`.
+- **col879:** HE devida zero no dia 16/10. Os 747 minutos autorizados em 17/10 precisam ser redecididos no dia correto. `app/docs/CORTES.md:796`. A decisão de 17/10 está [nao verificado] em x_1.
+- Os insumos exatos dos contraexemplos n1v/n1y, B3 e as identidades dos nove casos B vivo originais estão [nao verificado].
+
+## 19/12 12:59 · sessao c931d0356021 · - · - · origem=Ronald (tmux)
+
+### Conferência do aval, item 4
+
+- **2 colaboradores e 14 pares conferem.** São 3 casos adicionais da comp 10 e 11 pares do HJ-026 nas comps 11–12. `x_1:26,28–48,108`.
+- **1.626,6 trabalhados e 1.755,6 noturnos** são impactos da candidata documentados em `app/docs/RELATO.md:51`. A main grava zero nas duas rubricas. Os vãos após 21:30 somam 1.626,381 min, compatíveis aproximadamente com a projeção histórica. A nova lavra permanece [nao verificado]. `x_1:26,39,41`.
+- **1.728 de dobra** correspondem a 4 × (492 − 60), nos dias col129 02, 08 e 15/11 e col155 15/11. A main grava zero. A nova rubrica permanece [nao verificado]. `x_1:31,33,35,45`; `app/docs/RELATO.md:51`.
+- **472 min col988** conferem como resíduo histórico da candidata t10, 196 + 276. Na main, os extras são 308,49 em 16/10 e 96,49 em 29/10, total de 404,98, divergente de 472. `app/docs/RELATO.md:60,10925`; `x_1:100,102–103`.
+- **2.404 min** reproduzidos somando antecipações dos dez domingos, arredondadas para cima individualmente. O método da sonda anterior permanece [nao verificado]. A referência correta é `app/docs/CORTES.md:737`, também documentada em `app/docs/RELATO.md:103`.
+
+| Colab | Dia | Comp. | Antecipação arredondada | Fonte |
+|---|---|---:|---:|---|
+| col129 | 25/10 | 11 | 240 | x_1:28 |
+| col129 | 01/11 | 11 | 240 | x_1:29 |
+| col129 | 02/11 | 11 | 239 (segunda-feira) | x_1:31 |
+| col129 | 08/11 | 11 | 240 | x_1:33 |
+| col129 | 15/11 | 11 | 240 | x_1:35 |
+| col155 | 25/10 | 11 | 242 | x_1:42 |
+| col155 | 01/11 | 11 | 241 | x_1:43 |
+| col155 | 15/11 | 11 | 241 | x_1:45 |
+| col155 | 22/11 | 12 | 240 | x_1:46 |
+| col129 | 29/11 | 12 | 238 | x_1:37 |
+| col155 | 29/11 | 12 | 242 | x_1:48 |
+
+Os dez domingos somam 2.404 min, dos quais 720 na comp 12. Incluindo 02/11, são 2.643 min nos 11 pares. `x_1:28–48`.
+
+### Competência 12
+
+14 dias únicos, 11 colaboradores, 16 registros com repetições de grupo. Total apurado e gravado deduplicado, em minutos.
+
+| Rubrica | Total |
+|---|---:|
+| Trabalhado | 2.348,05 |
+| Noturno | 1.016,95 |
+| Dobra | 0 |
+| Falta | 0 |
+| Previsto | 6.596 |
+| Realizado | 2.877 |
+| Intrajornada indenizada | 60 |
+
+`x_1:37,46,48,54–56,58–59,66,71–72,85,87,104`.
+
+## 19/12 12:59 · sessao 4ca5c27da37b · - · - · origem=Ronald (tmux)
+
+**DP documentado**
+
+- col879 16/10, 747 min de HE para redecisão. CORTES.md:796, BACKLOG.md:2553, RELATO.md:824.
+- col1010 04–05/11, HE50 de 120 min e HE100 de 114,6 min em disputa. Pendente nominal escrito. RELATO.md:12294, BACKLOG.md:2332.
+- col788 30/09, aviso de 57,4 min de HE relativo à PAR. RELATO.md:5826. A inclusão da divergência atual de pareamento está [nao verificado].
+- col129 11/10 e col155 04/10 e 18/10, obrigação de encaminhamento ao DP já registrada. CORTES.md:750.
+- Os cinco F7c já têm destinação para lista DP. RELATO.md:1488.
+
+**Faltantes confirmados**
+
+- col516 23/10, cerca de 240 min de noturno, cauda de turno.
+- col727 11/11, cerca de 240 min de noturno, cauda de turno.
+
+Ambos expressamente excluídos da lista anterior. RELATO.md:11047.
+
+Os demais casos sem registro nominal identificável devem ser conferidos pela lista do item 1. A presença em listas externas citadas pelos documentos e sua entrega ao DP estão [nao verificado]. A lista do admin de col451, col302 e col992 está registrada no BACKLOG.md:2553 e CORTES.md:737.
 
 ## 19/12 12:28 · sessao 4a5f3f4fd28e · ABONO-LE-O-CATALOGO · leitura · origem=Code
 
@@ -1647,331 +1718,4 @@ RED pela porta real `_coletar_dados_espelho(..., origem=ORIGEM_RESCISAO)`, verif
 
 Censo e referências adicionais enviados ao agente principal. Execução e ocorrência desses cenários em produção [nao verificado].
 
-## 19/12 11:52 · sessao 3f6750de47bf · MOTOR-VIRA-FATIA-V4-1912-1150 · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o aval V4 e atualizar os contratos | onde: app/docs/RELATO.md:2, app/docs/CORTES.md:746,749-751
-
-## DIVERGÊNCIAS
-
-Nenhuma encontrada nos trechos alterados. A V4 corrige integralmente o alcance do portão exigido pelas três conferências. (`x_1_aval.txt:1-2`, `app/docs/RELATO.md:2-6`)
-
-## 1. As cinco correções
-
-| Correção pedida | Resultado | Prova |
-|---|---|---|
-| Dois pares de 29/11 | Entrou | `x_1_aval.txt:2`, `app/docs/CORTES.md:751` |
-| Precisão de 1626,6 e 1755,6 min | Entrou | `x_1_aval.txt:5`, `app/docs/RELATO.md:49` |
-| Construção em arquivos livres | Entrou | `x_1_aval.txt:4`, `.claude/skills/raias-e-pouso/SKILL.md:36-40` |
-| Inclusão de 22/11 | Entrou | `x_1_aval.txt:2`, `app/docs/CORTES.md:736` |
-| Col129 em 02/11 | Entrou | `x_1_aval.txt:2`, `app/docs/RELATO.md:2,10278` |
-
-**5/5 correções atendidas.**
-
-## 2. Alcance literal do portão
-
-| Caso | Cobertura pela V4 | Fundamento |
-|---|---|---|
-| Dez pares dos domingos das comps 11 e 12, incluindo 22/11 e ambos de 29/11 | Integral | `CORTES.md:736,751` |
-| Col129 em 02/11, segunda-feira | Expressamente abrangido por «qualquer dia da semana» | `RELATO.md:2,10278` |
-| Col129 em 11/10 | Integral | `CORTES.md:749` |
-| Col155 em 04/10 e 18/10 | Integral | `CORTES.md:749` |
-| Col879 em 16/10 | Expresso | `CORTES.md:795` |
-| Col988 em 16/10 e 29/10 | Ambos abrangidos pela referência ao colaborador sem restrição de data | `RELATO.md:58` |
-
-Todos estão cobertos por `x_1_aval.txt:2`. As referências abreviadas pertencem a `app/docs/`.
-
-**Nenhum dos 14 pares exigidos pelo corte fica de fora pela letra.** A referência ao conjunto inteiro também abrange os pares cujas chaves nominais ainda estão [nao verificado]. (`app/docs/CORTES.md:749`, `app/docs/RELATO.md:10278`)
-
-Quanto ao inventário mais amplo de x_5, col924, col934 e os demais complementos precisam ter seus destinos individualizados no contrato. O aval proíbe expressamente o desaparecimento de qualquer caso e exige seu destino no BACKLOG. (`x_1_aval.txt:5,7`, `app/docs/RELATO.md:58`, `app/docs/BACKLOG.md:2552`)
-
-## 3. Veracidade dos trechos alterados
-
-- **RELATO:2 correto.** É precisamente a lei das 11:45 que devolveu a V3 pela ausência de col129 em 02/11. (`app/docs/RELATO.md:2`)
-- **Cinco correções de três conferências correto.** Três às 11:20, uma às 11:39 e uma às 11:45. (`app/docs/RELATO.md:2,3,6`)
-- **Fonte do portão correta.** O corte MOTOR-1N-ALCANCE-E-DOBRA estabelece os onze pares como casos de origem e PRONTO, acrescentando os três domingos da competência 10. (`app/docs/CORTES.md:749`)
-
-## NOTAS para o contrato
-
-- Completar as chaves nominais e os resultados pela regra de todos os casos de origem, conforme CASO-DE-ORIGEM-1812-0825. (`app/docs/CORTES.md:746`)
-- Preservar col924, col934, os complementos estruturais, os REDs dos verificadores e os inventários adicionais do x_5. (`app/docs/RELATO.md:58`, `app/docs/BACKLOG.md:1928,2552`, `x_1_aval.txt:2,5,7`)
-- Manter os destinos próprios de col451, col302 e col992 na lista do admin, F7c e B3 na INTERVALO e A9 na matriz da DIA. (`app/docs/CORTES.md:736`, `app/docs/RELATO.md:1429,1486`, `app/docs/LEIS.md:156`)
-- Registrar os 180 min de intrajornada da comp 10 e qualificar os 472 min de col988 como resíduo de HE sem decisão da candidata t10. (`app/docs/RELATO.md:49,58`)
-- Preservar o DIFF 10–12, a exceção da dobra devida pelo ciclo e a proteção da competência 09. (`app/docs/CORTES.md:743,749-751`)
-- Reapontar as dependências do comboio encerrado. (`app/docs/BACKLOG.md:1928,2552`, `x_1_aval.txt:4,6`)
-- Impacto individual da comp 12, impacto integral do encerramento e entrega efetiva da lista ao DP [nao verificado]. O próprio aval exige a medição e o encaminhamento. (`x_1_aval.txt:5`)
-
-**Veredito:** V4 verde para registro, com as notas acima incorporadas ao contrato. (`app/docs/RELATO.md:2`, `app/docs/CORTES.md:746,749-751`)
-
-Identidade Git da cópia [nao verificado]. A conferência foi realizada exclusivamente por leitura.
-
-## 19/12 11:50 · sessao 0c094b20c365 · MOTOR-LE-O-TURNO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o texto e reconferir | onde: app/docs/RELATO.md:1-5, app/docs/CORTES.md:735
-
-**O portão está corrigido.** Col129 em 02/11 entrou, completando os 11 pares do HJ-026, além dos três domingos da competência 10. (`app/docs/CORTES.md:736,746,749-751`, `app/docs/RELATO.md:10275`)
-
-## DIVERGÊNCIAS
-
-**1. Cabeçalho desatualizado.** Foram cinco correções em três conferências. (`app/docs/RELATO.md:1,2,5`)
-
-Substituir por:
-
-> incorporadas as 5 correcoes das tres conferencias.
-
-**2. Fundamentação e ponteiro do C9 imprecisos.** O C9 consulta o histórico na linha 68. A linha 69 extrai o dia julgado. O turno vivo possui montagem própria, relevante para a segunda classe de bloqueios. A classificação como «degrau 2 da escada» está [nao verificado]. (`app/ponto/services/teto_na_lista.py:68-69`, `app/ponto/turnos.py:2280-2312`)
-
-Substituir a fundamentação por:
-
-> Corte de codigo: verif_n1v e verif_n1y barram as mesmas duas classes (borda da competencia e turno vivo). Espelho e fechamento alimentam o motor com janelas de celulas diferentes, C9 consulta o historico e o turno vivo monta marcos e papeis proprios. A entrada unica pertence a celula turno/marcos da DIA-DA-BATIDA-JUIZ-UNICO.
-
-(`app/docs/RELATO.md:1354,1499`, `app/ponto/services/espelho.py:1107-1109`, `app/ponto/services/fechamento.py:819,840-841`, `app/ponto/services/teto_na_lista.py:68-69`, `app/ponto/turnos.py:2280-2312`, `app/core/contratos_estruturais.py:225-231`)
-
-**3. Referência textual do item 1 inexata.** A expressão indicada, «dez pares de domingo», não é a redação localizada no registro. (`app/docs/RELATO.md:10275`)
-
-Substituir o ponteiro por:
-
-> app/docs/RELATO.md:10275
-
-**4. IMPACTO com rotulagem incompleta.** Os 472 minutos de col988 são resíduos de HE sem decisão na candidata t10. A LEI-AKITA 8 exige identificar o que cada medida representa. (`CLAUDE.md:29-30`, `app/docs/RELATO.md:57`)
-
-Substituir o trecho de impacto por:
-
-> IMPACTO MEDIDO: no recorte de col129 e col155, 2 colabs, 1626,6 min trabalhados, 1755,6 noturnos e 180 de intrajornada na comp 10; 1728 min de dobra de feriado na comp 11 (RELATO:48). Col988: 472 min residuais de HE sem decisao na candidata t10 (RELATO:57). Os dias 22/11 e 29/11 integram os 2404 min coletivos de antecipacao da sonda de 17/12 (CORTES:736).
-
-**5. Prazo da medida de impacto.** O LACO-MEDE-IMPACTO exige medir pela função real antes de decidir reduzir ou redesenhar. O aval determina o encerramento e deixa somente a medição da comp 12 para depois. A sonda nominal dos destinos ainda aguardava execução. O impacto integral atual está [nao verificado]. (`app/docs/CORTES.md:735`, `app/docs/RELATO.md:1549`)
-
-Acrescentar ao item 4:
-
-> Antes de decidir o encerramento e a transferencia, consolidar pela funcao real o impacto integral por competencia, em colabs e minutos. Os casos destinados ao DP entram na lista antes do primeiro entre o pouso da DIA e o export da comp 12. [nao verificado]
-
-(`app/docs/CORTES.md:735,739`)
-
-## Conferência do portão, par a par
-
-| Par | Colab | Dia | Comp. | Coberto | Fonte |
-|---:|---|---|---:|---|---|
-| 1 | 129 | 25/10 | 11 | Sim | `RELATO.md:1115` |
-| 2 | 155 | 25/10 | 11 | Sim | `BACKLOG.md:757` |
-| 3 | 155 | 01/11 | 11 | Sim | `BACKLOG.md:757` |
-| 4 | 129 | 08/11 | 11 | Sim | `RELATO.md:48` |
-| 5 | 155 | 08/11 | 11 | Sim | `BACKLOG.md:757` |
-| 6 | 129 | 15/11 | 11 | Sim | `RELATO.md:48` |
-| 7 | 155 | 15/11 | 11 | Sim | `RELATO.md:48` |
-| 8 | [nao verificado] | 22/11 | 12 | Sim | `CORTES.md:736` |
-| 9 | [nao verificado] | 29/11 | 12 | Sim | `CORTES.md:751` |
-| 10 | [nao verificado] | 29/11 | 12 | Sim | `CORTES.md:751` |
-| 11 | 129 | 02/11 | 11 | **Sim, corrigido** | `RELATO.md:48,10275` |
-| 12 | 129 | 11/10 | 10 | Sim | `CORTES.md:749` |
-| 13 | 155 | 04/10 | 10 | Sim | `CORTES.md:749` |
-| 14 | 155 | 18/10 | 10 | Sim | `CORTES.md:749` |
-
-Os caminhos da tabela pertencem a `app/docs/`. As datas de col155 fundamentadas no BACKLOG são deduzidas do registro histórico dos cinco domingos consecutivos entre 18/10 e 15/11. A identificação nominal dos três pares da comp 12 na sonda permanece [nao verificado]. (`app/docs/BACKLOG.md:757`, `app/docs/RELATO.md:10275`)
-
-**Resultado do portão: 14/14 abrangidos pela redação.** (`x_1_texto_corrigido.txt:2`, `app/docs/CORTES.md:736,749-751`)
-
-## Demais cláusulas conferidas
-
-| Trecho | Resultado | Fonte |
-|---|---|---|
-| Lei do topo e cadeia dos avais | Confere | `app/docs/RELATO.md:1-5` |
-| CAMINHO-DO-20-1912-1020 | Confere | `app/docs/PROMPTS.md:4049` |
-| 14 sítios e quatro invariantes | Confere | `app/docs/CORTES.md:828,831` |
-| Seis desenhos | Confere | `app/docs/RELATO.md:1491,1493` |
-| Encerramento da PAR sem pouso | Confere | `app/docs/CORTES.md:730,746` |
-| Nome canônico da DIA | Confere | `app/docs/CORTES.md:769-775` |
-| Prazo condicionado à cota | Confere | `app/docs/CORTES.md:827` |
-| Construção em arquivos livres | Compatível | `.claude/skills/raias-e-pouso/SKILL.md:36-40` |
-| ORDEM-VIVA-1912-1012 e marcador | Confere | `app/docs/CORTES.md:817-823` |
-
-## NOTAS para o contrato e registro
-
-- Preservar a cura pela classe que cruza a meia-noite, o teto como aviso, corte de 26 horas, exceção da dobra devida pelo ciclo e DIFF das comps 10–12. (`app/docs/CORTES.md:739,749-751`)
-- Col879 em 16/10 permanece com 747 min a redecidir pelo admin e seu padrão integra a bateria v3. (`app/docs/CORTES.md:795`)
-- Dar destino explícito a col924 e col934, aos complementos Comercial, L-084, NOTURNO D+1 e demais casos estruturais da MOTOR, inclusive os 62 dias em 23 colaboradores registrados historicamente. (`app/docs/RELATO.md:57`, `app/docs/BACKLOG.md:2552`)
-- Preservar os REDs dos verificadores, o gabarito de A9 e os destinos próprios da INTERVALO e do admin. (`app/docs/RELATO.md:1354,1396,1485,1499`, `app/docs/LEIS.md:124,156`, `app/docs/CORTES.md:736`)
-- Manter a proteção da comp 09, a L-113 e as condições de dinheiro e exportação. (`app/docs/CORTES.md:743`, `app/docs/LEIS.md:160-161`)
-- Preservar o PRONTO original da DIA, com catraca zero e 20/20. Qualquer toque no motor além dos 14 sítios exige novo `!`. (`app/docs/CORTES.md:769-775,828,831`)
-- Reapontar as dependências do comboio extinto. A DIA deve aparecer uma única vez na raia PRODUTO. (`app/docs/CORTES.md:820-823`, `app/docs/BACKLOG.md:1928,2023,2922`, `.claude/skills/fila-e-dossie/SKILL.md:35`)
-- Se Ronald confirmar o texto como ordem literal de escopo e ordem, explicitar `corte Ronald` no registro. Até a aprovação, permanece hipótese submetida à conferência. (`CLAUDE.md:208-225`, `app/docs/RELATO.md:1,1550`)
-
-Entrega efetiva da lista ao DP, data do export da comp 12, incidência atual dos demais casos e identidade Git do hash informado estão [nao verificado].
-
-Conferência realizada exclusivamente por leitura, sem alterar arquivos ou executar a aplicação.
-
-## 19/12 11:50 · sessao 7c4148536862 · ABONO-LE-O-CATALOGO · leitura · origem=Code
-
-RESUMO: vermelho | decisao C | proximo: redesenhar a recusa na origem do cadastro e corrigir a prova do zero | onde: app/ponto/services/ausencia.py:1987
-
-**DECIDIDO PELA LEI — MENOS-E-MAIS, CLAUDE.md:175-180 | C, redesenhar | contestável.**
-
-A obra conserva a finalidade de fazer o abono obedecer ao catálogo. A validação do cadastro sai do julgamento. A pré-conferência introduzida para acomodar essa validação deve sair junto. `app/docs/BACKLOG.md:2311`, `CLAUDE.md:175-180`.
-
-## 1. Os três bloqueios
-
-| a7 | Relação com a6 | Classificação |
-|---|---|---|
-| B1 — Recusa depois do push | Outra manifestação da recusa durante o ato completo. Já era possível na a6. | Risco introduzido pela obra, com intercalação efetiva [nao verificado]. O defeito original do push é **saldo** registrado. `app/ponto/services/cartorio.py:1122,1157,1214`, `app/docs/BACKLOG.md:2234`. |
-| B2 — Plano de Folgas | Continuação do A2. O censo da a6 já identificava a propagação por `apos_julgar`. | **Bug no caminho**, demonstrado pelo encadeamento das portas de produção. Reprodução executada [nao verificado]. `app/escala/folgas.py:393-409`, `app/ponto/portas/celula.py:540-563`, `app/escala/views_plano_folgas.py:244-254`. |
-| B3 — Jornada desconhecida aceita como zero | Continuação do A3, com defeito específico introduzido pela tentativa de cura. | **Regressão criada pela a7.** A prova confunde desconhecido com zero. `app/ponto/services/dia_pago.py:481-493`, `app/escala/utils.py:2428-2433`. |
-
-O princípio admite bloquear regressões e bugs provados pelo caminho de produção. A dúvida permanece bloqueante, mas a reprodução em memória, sem produtor pertinente, tem destino de saldo. `CLAUDE.md:162-170`.
-
-### Quanto afeta
-
-A medida registrada da finalidade original justifica conservar a obra. `app/docs/CORTES.md:717`, `app/docs/BACKLOG.md:2311`.
-
-| Universo | Medida disponível | Fonte |
-|---|---:|---|
-| Correção original, competência 11 | 12 colaboradores, 73.380 minutos | `app/docs/BACKLOG.md:2311` |
-| INSS, competência 11 | 253 dias com previsto positivo, 182.988 minutos previstos | `x_8_medida_prod.txt:60,63`, citado pelo laudo a6 |
-| INSS, competência 12 | 257 dias com previsto positivo, 180.060 minutos previstos | `x_8_medida_prod.txt:79,82`, citado pelo laudo a6 |
-| B1, B2 e B3 individualmente | Colaboradores, dias e minutos efetivamente atingidos | [nao verificado] |
-
-O anexo bruto x_8 está ausente do material fornecido. Os números acima são os reproduzidos no laudo, sem conferência independente [nao verificado].
-
-## 2. B1 — O produtor e o push [nao verificado]
-
-**Existe produtor de produção para a intercalação.**
-
-- O cron executa o julgamento com `--apply`. `app/config/crons.py:671`.
-- O DP pode editar o tipo pelo escritor do cadastro, sem adquirir as travas do julgamento. `app/ponto/services/ausencia.py:1987-2000`.
-- O catálogo tem cache local com validade de 60 segundos. A segunda passada pode encontrar outro efeito depois da expiração. `app/ponto/catalogo/ausencias.py:257-281`.
-- A emissão chama o push antes do encerramento da transação do julgamento. `app/ponto/management/commands/detectar_ausencias.py:788-799`, `app/ponto/services/cartorio.py:2185-2205,1276-1277`.
-
-A coincidência temporal necessária para o contraexemplo da a7 permanece [nao verificado].
-
-**O push anterior ao commit é defeito herdado da main.** Já tem destino explícito na O-OUTBOX-PUSH-ANTES-DO-COMMIT, com três fluxos identificados. `app/docs/BACKLOG.md:2234`.
-
-A cura desta obra deve eliminar o novo motivo de recusa tardia. A atomicidade geral da emissão pertence à O-OUTBOX. `CLAUDE.md:169-180`, `app/docs/BACKLOG.md:2234`.
-
-## 3. Recusa na origem
-
-O cadastro é a autoridade apropriada para impedir a criação de combinações inválidas. A própria tela já possui resposta simples de validação, e a regra MENOS-E-MAIS determina essa solução. `app/ponto/views_tipos_ausencia.py:64-66`, `CLAUDE.md:175-180`.
-
-### Censo de escritores
-
-**Um escritor operacional**, com dois sítios de persistência.
-
-| Entrada | Escrita |
-|---|---|
-| Criar tipo | `app/ponto/services/ausencia.py:2000` |
-| Editar efeito, parcial ou ativo | `app/ponto/services/ausencia.py:1998` |
-
-As duas rotas convergem no mesmo serviço. Existe somente **um sítio operacional que altera ou inativa tipo existente**. `app/ponto/urls.py:85-86`, `app/ponto/views_tipos_ausencia.py:57-96`, `app/core/portas.py:492`.
-
-As migrations de semeadura e alteração de flags ficam identificadas no censo histórico. `app/ponto/migrations/0052_seed_tipoausencia.py:30-46`, `app/ponto/migrations/0062_fim_dos_17_tipos.py:46-64`, `app/ponto/migrations/0063_atestado_aceita_horas.py:20-24`.
-
-### O custo da trava na origem
-
-| Caso | Consequência da trava |
-|---|---|
-| Inativar tipo referenciado | Preserva o efeito e as ausências existentes. Perde-se a possibilidade de retirar aquele tipo utilizado do dropdown enquanto vigorar essa restrição. `app/ponto/models.py:612-613`, `app/ponto/catalogo/ausencias.py:240-254`. |
-| Transformar tipo parcial em SUPRIME | Preserva a interpretação dos minutos já declarados. A alteração incompatível é recusada. `app/ponto/turnos.py:2656-2689`. |
-| Desligar `parcial` simultaneamente | Também exige proteção dos usos parciais existentes, pois a classificação consulta a flag viva. `app/ponto/turnos.py:2656-2689`. |
-| Alterar efeito entre combinações válidas | Continua permitido, inclusive com relavra pela mudança de impressão. `app/ponto/tests/test_abono_le_catalogo.py:133-168`. |
-| Ausência antiga cujo tipo já desapareceu | A trava preventiva deixa esse acervo pendente de correção pelo DP. `app/docs/BACKLOG.md:2093`. |
-
-A inativação deve considerar também registros pendentes e rejeitados reversíveis. A reversão existente pode reabrir o mesmo registro. `app/ponto/services/ausencia.py:1236-1283,1495-1554`.
-
-### Limite importante da solução
-
-Uma validação baseada somente na contagem de usos ainda deixa dois problemas:
-
-- Outro processo pode consultar um catálogo desatualizado. `app/ponto/catalogo/ausencias.py:257-281`.
-- O catálogo congelado contém `atraso` e `saida_antecipada` como SUPRIME e parcial, combinação que a obra pretende impedir. `app/ponto/catalogo/ausencias.py:89-91`.
-
-O segundo problema já está registrado em EFEITO-SEM-FALLBACK-CATALOGO. `app/docs/BACKLOG.md:2831`.
-
-Portanto, seria incorreto simplesmente apagar a exceção e aceitar qualquer efeito na ata v6. Uma chave com valor `None` conserva o previsto e elimina o abono. Isso produz a consequência numérica de DESCONTA sem decisão correspondente do cadastro. `app/ponto/services/dia_pago.py:425-443`.
-
-O acervo conhecido tem seis registros fora do catálogo, três aprovados, todos em competência entregue, e zero em aberta na medição de 05/11. Seu destino já foi decidido como lista ao DP. Situação atual [nao verificado]. `app/docs/BACKLOG.md:2093`.
-
-## 4. B3 — A autoridade já existe
-
-`EscalaColaborador.eh_dia_trabalho` distingue três respostas:
-
-- `True` — trabalho.
-- `False` — folga.
-- `None` — fase desconhecida.
-
-`app/escala/models.py:1216-1244,1514-1521`.
-
-A L-022 confirma expressamente a resposta indeterminada para a fase desconhecida. `app/docs/LEIS.md:73,172`.
-
-O diagnóstico de previsto cego já distingue falta de vínculo, tipo ausente, fase indefinida e marcos incompletos. A autoridade das fronteiras do vínculo empregatício também existe no leitor da célula. `app/escala/services/previsto_cego.py:69-115`, `app/escala/services/leitor_celula.py:38-65`.
-
-### Quem mais lê `minutos_previstos_do_dia`
-
-**14 chamadas herdadas e uma da obra, em 14 arquivos**, incluindo comandos de diagnóstico.
-
-| Leitor | Sítio |
-|---|---|
-| Defesa da régua | `app/escala/regua_defesa.py:357` |
-| Previsto cego | `app/escala/services/previsto_cego.py:111` |
-| Leitor da célula | `app/escala/services/leitor_celula.py:539` |
-| Folgas | `app/escala/folgas.py:744` |
-| Calculador | `app/ponto/calculador/periodo.py:515`, `app/ponto/calculador/alimentacao.py:604` |
-| Ausência | `app/ponto/models.py:900` |
-| Espelho | `app/ponto/services/espelho.py:1214,1341` |
-| Motor | `app/ponto/motor_calculo_v2.py:1425` |
-| Diagnósticos | `app/ponto/management/commands/diff_calculador.py:515`, `app/ponto/management/commands/e6_piso_autopsia.py:124` |
-| Folha | `app/folha/export.py:1070`, `app/folha/porta_export.py:589` |
-| Prova nova | `app/ponto/services/dia_pago.py:492` |
-
-Alterar globalmente o retorno para `None` alcançaria inclusive consumidores que somam diretamente o resultado. A cura cabe na prova do zero, consultando a autoridade triestado existente. `app/ponto/models.py:900`, `app/ponto/services/espelho.py:1341`.
-
-## 5. Contrato da próxima volta
-
-### Arquivos e decisões
-
-| D | Arquivos | Contrato |
-|---|---|---|
-| D1 | `app/ponto/services/ausencia.py:1987`, `app/ponto/views_tipos_ausencia.py:64` | Validar no escritor canônico. Recusar inativação de tipo referenciado, SUPRIME parcial e alteração que apague a interpretação de usos parciais. Devolver aviso pela resposta existente. |
-| D2 | `app/ponto/catalogo/ausencias.py:240-295`, `app/escala/utils.py:1310-1335` | Garantir que o efeito levado à lavra venha do cadastro válido. Conferir a janela de cache e concorrência antes de eliminar a recusa. Acervo inválido vai à lista DP existente, sem atribuição automática de efeito. |
-| D3 | `app/ponto/services/cartorio.py:1429-1847` | Restaurar o percurso original das guardas e contadores. Conservar o transporte do efeito para a ata e a impressão v6. |
-| D4 | `app/ponto/services/dia_pago.py:447-493` | Provar zero para todo o recorte. Dia sem linha exige folga conhecida ou exclusão comprovada pelo juiz existente do vínculo. Jornada indeterminada conserva a projeção `None`. |
-| D5 | `app/core/tests/test_tripwire_contagem_de_pendencia.py:134-146` | A restauração do laço resolve a catraca. Conservar declarações, tetos e ordem das consultas. |
-| D6 | `app/ponto/services/cartorio.py:288-307`, `app/ponto/tests/test_abono_a4_portas.py:110-129` | Preservar horizonte, competência guardada e idempotência. |
-
-### O que se apaga da a7
-
-- `_erro_de_efeito`, `_recusar_efeito`, `_celulas_a_conferir`, a pré-conferência com `chain`, `_pulo_nb`, `_pulo_normal`, `_contar_pulo` e o tratamento de publicação temporária criado exclusivamente para conferir. `app/ponto/services/cartorio.py:1323-1333,1429-1463,1481-1549,1653-1755,1830-1847`.
-- `EfeitoAusenciaRecusado` e seus tratamentos especializados, incluindo os de versões anteriores da obra, depois de fechada a garantia da origem. `app/ponto/services/cartorio.py:1280,2593-2599`, `app/ponto/management/commands/processar_cartorio.py:80-85`, `app/ponto/services/vigia_de_hora.py:185-195`, `app/ponto/services/furos_sem_cobranca.py:130-136`, `app/chamados/services/cobrar_dia.py:39-46`.
-- O teste que simula `None` no retorno do juiz numérico. `app/relatorios/tests/test_lavratura_parcial.py:235-237`.
-
-Os testes exclusivos da recusa tardia devem ser substituídos por provas da nova origem. A remoção dos sítios órfãos segue a L-111. `app/docs/LEIS.md:139`.
-
-### REDs por porta de produção
-
-1. **POST criar/editar tipo.** Recusar SUPRIME parcial e inativação de tipo referenciado. Conferir cadastro, ausência e ata preservados, com aviso simples. Controle positivo com mudança de efeito válida. `app/ponto/tests/test_abono_le_catalogo.py:58-83,133-211`.
-
-2. **Cadastro e lote real.** Exercitar edição concorrente e catálogo anteriormente carregado. Provar que a origem impede a produção de efeito inválido durante a relavra, inclusive para código recém-cadastrado. `app/ponto/services/ausencia.py:1987-2000`, `app/ponto/catalogo/ausencias.py:257-281`, `app/ponto/tests/test_abono_a4_portas.py:275-307`.
-
-3. **POST Plano de Folgas.** Depois da tentativa recusada de invalidar o tipo, retirar a folga pela tela e verificar a relavra e a persistência do ato. `app/escala/urls.py:9-10`, `app/escala/views_plano_folgas.py:244-254`.
-
-4. **Cartão parcial real.** SUPRIME lavrado junto de dia sem DiaPago e escala sem âncora nem foto. Repetir com `CelulaDia.trabalha=None`. Exigir `horas_previstas=None` na projeção da lavratura. Controles positivos com folga conhecida e plantão de 660 minutos sem linha. `app/relatorios/pdf_espelho.py:240-247`, `app/relatorios/tests/test_lavratura_parcial.py:193-237`.
-
-5. **Catraca e provas anteriores.** Inteira verde, contagem no corpo declarado, transição 1320/1320 → 660/660 → 0/0, segunda passada idêntica e 09 guardada intacta. `app/core/tests/test_tripwire_contagem_de_pendencia.py:134-146`, `app/ponto/tests/test_abono_a4_portas.py:52-129`.
-
-REDs executados e inteiras posteriores [nao verificado].
-
-## 6. Destinos e pergunta de lei
-
-| Saldo | Destino existente |
-|---|---|
-| Push antes do commit | O-OUTBOX, `app/docs/BACKLOG.md:2234` |
-| Acervo sem efeito | Lista DP, `app/docs/BACKLOG.md:2093` |
-| Fallback congelado | EFEITO-SEM-FALLBACK-CATALOGO, `app/docs/BACKLOG.md:2831` |
-| Abono parcial acima do período | Lista DP, `app/docs/BACKLOG.md:2312` |
-
-**Perguntas de lei necessárias para decidir o laço: 0.**
-
-Resta uma lacuna condicional se aparecer ausência de competência aberta com efeito genuinamente desconhecido. A L-006 determina a autoridade do cadastro, a L-099 determina o destino do dado incorreto e a L-124 protege o histórico. Nenhuma delas atribui ABONA, DESCONTA ou SUPRIME a um tipo desaparecido. O corte específico de saída antecipada também carece de alcance para outros códigos. `app/docs/LEIS.md:64,124,147`, `app/docs/CORTES.md:389`.
-
-A existência atual desse universo permanece [nao verificado]. Cabe conferir o acervo antes de liberar a relavra v6.
-
-**LEI-AKITA:** origem=`gravar_tipo_ausencia`; testemunhas=catálogo, ata e juiz da jornada; juízes novos=0; padrão=juiz único e validação na origem. `CLAUDE.md:11-27,175-180`.
-
-Leitura exclusivamente estática. Nenhum arquivo alterado, teste executado ou dado de produção consultado. [nao verificado]
-
-_5006 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5009 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
