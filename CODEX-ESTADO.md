@@ -1,7 +1,74 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 12:10** · publicado em **19/12/2026 12:09** (UTC-3)
+> Ultima resposta processada: **19/12/2026 12:22** · publicado em **19/12/2026 12:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 12:22 · sessao 4a2ab95ff21f · ABONO-LE-O-CATALOGO · sonda · origem=Code
+
+RESUMO: bloqueia 1 | proximo: obter a saída compacta completa e a seção 6 de x_1 | onde: bin/codex_pergunta.sh:952.
+
+**A medida está incompleta.** O wrapper limita o dado raspado a 300.000 bytes e o trecho recebido termina no cabeçalho `competencia=0045-06`. (`bin/codex_pergunta.sh:952,979`, `saída:6261`).
+
+As referências `saída:N` numeram o dado fornecido a partir de `sonda_leitura`, inclusive linhas em branco.
+
+### 1. Competências sem TXT vigente
+
+Cada par representa ausências/colaboradores.
+
+| Competência | Universo | A | B | C | União | Saída |
+|---|---:|---:|---:|---:|---:|---|
+| 0026-03 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 24–49 |
+| 0026-04 a 0026-09 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 51–211 |
+| 0026-10 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 213–238 |
+| 0026-11 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 240–265 |
+| 0026-12 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 267–292 |
+| 0027-01 a 0045-05 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 294–6259 |
+
+Em cada uma das 231 competências com quadro completo, a distribuição é:
+
+| Estado | A | B | C | União |
+|---|---:|---:|---:|---:|
+| Aprovada | 0/0 | 0/0 | 0/0 | 0/0 |
+| Aguardando documento | 0/0 | 0/0 | 0/0 | 0/0 |
+| Aguardando decisão | 0/0 | 0/0 | 0/0 | 0/0 |
+| Rejeitada | 0/0 | 0/0 | 0/0 | 0/0 |
+| Outros | 0/0 | 0/0 | 0/0 | 0/0 |
+
+Fonte — `saída:24–6259`. Demais competências [nao verificado].
+
+### 2. Competências entregues alcançadas pela v6
+
+| Medida | Resultado |
+|---|---|
+| Janelas entregues no universo geral | 7 (`saída:12`) |
+| Competências alcançadas pela v6 | [nao verificado] |
+| Células alcançadas | [nao verificado] |
+| Colaboradores alcançados | [nao verificado] |
+| Acervo inválido nas entregues | [nao verificado] |
+
+### 3. Tipos ativos SUPRIME com flag parcial
+
+Códigos e respectivas contagens de ausências [nao verificado]. O cabeçalho informa 27 tipos, dos quais 26 ativos (`saída:7`).
+
+### 4. Condição de pouso [nao verificado]
+
+**Cumprimento [nao verificado].** A seção 6 de `x_1` não foi localizada na cópia.
+
+O código permite identificar as responsabilidades pelas correções:
+
+- **Cadastro do tipo:** administrador autorizado a editar ausências, responsável por código, efeito e flag parcial. `app/ponto/views_tipos_ausencia.py:19–20,64–94`.
+- **Ausência:** administrador responsável por corrigir tipo, período e minutos do lançamento. `app/ponto/services/ausencia.py:767–811`.
+
+Lista do DP por tipo e competência, com contagens de aprovadas e demais estados [nao verificado].
+
+### 5. Consistência da sonda
+
+- **Achado:** 48.078 janelas empresa-competência, abrangendo de `0026-03` a `2029-09`. `saída:11–13`.
+- Das 231 competências integralmente exibidas, 227 têm universo vazio. `saída:24–6259`.
+- A causa do ano `0026` e eventual defeito de seleção da sonda [nao verificado].
+- O defeito comprovado é o truncamento da entrega, que impede aferir a condição de pouso. `bin/codex_pergunta.sh:952`, `saída:6261`.
+
+Nenhuma contradição aritmética comprovada nos quadros completos. A consistência do restante da medida [nao verificado].
 
 ## 19/12 12:10 · sessao dfb6fd7d81ae · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -1866,16 +1933,4 @@ Conferência por leitura. Nenhum arquivo alterado.
 
 O impacto integral atual do encerramento está [nao verificado]. Caso a decisão seja tomada pelo rito do LACO(c), a medida integral pela função real deve preceder a escolha de redução ou redesenho. A lista deve atender tanto ao prazo do pouso quanto ao novo prazo do export. `CORTES.md:735,739`. [nao verificado]
 
-## 19/12 11:48 · sessao 2578f9a1fff0 · - · - · origem=Ronald (tmux)
-
-**Origem recomendada:** `gravar_tipo_ausencia`, escritor operacional único do cadastro, com validação e aviso pela tela. As duas rotas convergem nesse serviço. `app/ponto/services/ausencia.py:1987-2000`, `app/ponto/views_tipos_ausencia.py:57-96`, `app/ponto/urls.py:85-86`.
-
-- A inativação de tipo utilizado pode comprometer inclusive ausências rejeitadas reversíveis. `app/ponto/models.py:612-613`, `app/ponto/services/ausencia.py:1495-1554`.
-- A flag `parcial` autoriza lançamento por minutos. Alterá-la pode mudar a classificação das ausências existentes. A autoridade da cobertura é `cobre_parte_do_dia`. `app/ponto/turnos.py:2656-2689`.
-- A trava de cadastro não elimina o cache obsoleto entre processos nem o fallback congelado. `_do_banco()` devolve `None` em falha ou vazio, `vigente()` usa fallback e `efeito_vigente()` sempre consulta `vigente()`. `app/ponto/catalogo/ausencias.py:240-295`.
-- O push anterior ao commit é defeito herdado, já destinado à O-OUTBOX. A nova intercalação tem produtores identificados no código, mas ocorrência efetiva [nao verificado]. `app/docs/BACKLOG.md:2234`, `app/ponto/services/cartorio.py:1195-1214`, `app/config/crons.py:671`.
-- O acervo sem catálogo já tem destino de lista ao DP. `app/docs/BACKLOG.md:2093`.
-
-Nenhuma API estrita ou histórica de efeito foi identificada no catálogo. A preservação do histórico está declarada, mas o efeito retroativo de tipos inativos carece de decisão específica de lei. `app/ponto/models.py:612-613`, `app/ponto/catalogo/ausencias.py:240-359`.
-
-_5001 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5002 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

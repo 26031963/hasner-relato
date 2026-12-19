@@ -1568,6 +1568,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 12:14 superado APP-MENSAGENS-MSG-0 volta_c21/r.rc (12:10 rc=1): vermelho no R14, conta do teste; a c22 cura
 - 12:14 superado APP-MENSAGENS-MSG-0 inteira_c21/r.rc (12:10 rc=3): nao aberta, a c22 substitui
 - 12:14 vagas de construtor: 2 livres, nenhuma obra aberta com brief pronto e sem trava; a ordem espera INTERVALO (recorte_f18), B3-SOLTA (inteira_j2) e a leitura lei_a8c da ABONO
+- 12:20 colhido B3-SOLTA-INSTAVEL inteira_j2/r.rc (12:19 rc=0): inteira da juncao 56def3e97 verde; falta a volta_j2, que mede o tempo do selo com a VM quieta
+- 12:21 B3-SOLTA-INSTAVEL volta_j2 largada ja, com a carga normal da fabrica, como pede o PRONTO do aval B3-SOLTA-PRAZO-CUMPRIDO-1912-0050; a espera pela VM quieta era condicao minha e saiu
+- 12:22 colhido ABONO-LE-O-CATALOGO sonda_acervo/r.rc (12:22 rc=0): medida incompleta, a sonda listou 48078 janelas porque o acervo tem data no ano 0026 e a saida foi cortada em 300 KB; sonda refeita compacta
+- 12:22 DESPACHO ABONO-LE-O-CATALOGO: sonda do acervo compacta -> Codex sonda (sonda_acervo2, larga depois da volta_j2); lei_a8c em curso
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
 - 11:54 colhido ABONO-LE-O-CATALOGO laco_a7/r.rc (rc=0): DECIDIDO redesenhar, trava na origem em ausencia.py::gravar_tipo_ausencia, recusa dentro do julgamento sai, zero provado por eh_dia_trabalho; 0 pergunta de lei. DESPACHO ABONO-LE-O-CATALOGO: contrato da a8 -> Codex leitura
 - 11:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: 1a fatia PROPOSITOR -> Codex construtor quando houver vaga; propositor.py esta livre, test_medida_turno_do_par.py e da INTERVALO e a baixa nele espera o pouso dela
