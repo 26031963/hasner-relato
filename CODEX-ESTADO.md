@@ -1,7 +1,361 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 05:51** · publicado em **19/12/2026 05:51** (UTC-3)
+> Ultima resposta processada: **19/12/2026 05:52** · publicado em **19/12/2026 05:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 05:52 · sessao ce50a148d5d7 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: continuar, medir o impacto antes de abrir construtor e aplicar a reducao se abaixo do corte | onde: app/chamados/reconciliador.py:1141
+
+**DECIDIDO PELA LEI — LACO-MEDE-IMPACTO-1712-1530 e ENTRADA-DE-OBRA: decisão condicional, contestável.** O número de colaboradores efetivamente atingidos e o impacto financeiro em produção estão [nao verificado]. O corte determina a saída abaixo de dez colaboradores, sem dinheiro exportado errado. `app/docs/CORTES.md:717`, `CLAUDE.md:212-238`.
+
+## 1. BLOQUEIA 1 — Autorização vencida
+
+A main já possuía a mesma lacuna lógica para B encerrado. Os sete vetos eram consultados antes de `_ctx_c2` e de `abrir`. A c10 acrescentou a aquisição antecipada de C e as releituras, aumentando o trabalho entre a autorização inicial e a abertura. A autorização continua sendo reaplicada somente quando B passa de vivo para encerrado. `x_5_diff_inteiro.patch`, `app/chamados/reconciliador.py:1111-1171`.
+
+Há três níveis de compromisso.
+
+- **Aval original x_6:** escritor único da justificativa, eleição da cobrança pelo dia, envelope e formulário. A proteção concorrente do C2 ficou fora desse pedido literal. `app/docs/BACKLOG.md:2693`, `app/docs/PROMPTS.md:2105`.
+- **Contrato posterior x_3:** classificação de B e consulta D1 sob C, inclusive quando a costura se transforma em renascimento. O caso encerrado → encerrado com alteração independente de cadastro ultrapassa a corrida especificamente examinada naquele contrato. `x_3_laco_c9.md`, `app/chamados/reconciliador.py:1143-1152`.
+- **Promessa escrita pela c10:** a leitura antecipada somente autoriza recusa. O ramo encerrado → encerrado contraria essa afirmação, pois conserva a autorização inicial dos sete vetos. `app/chamados/reconciliador.py:1139-1170`.
+
+### Os sete vetos
+
+| Veto | Proteção posterior em `abrir` ou no renascimento | Escritor que pode alterar a resposta |
+|---|---|---|
+| Piso | Dispensado pela porta de renascimento. `app/chamados/models.py:1105-1126` | Alteração do corte da empresa. `app/colaboradores/views.py:550-578`, `app/colaboradores/services/estrutura.py:18-22` |
+| Isenção | A releitura do colaborador existe, porém o fluxo verifica desligamento e régua. O silenciador posterior mantém o estado do chamado. `app/chamados/models.py:1105-1126,1560-1567`, `app/chamados/services/silencio_isentos.py:44-50` | Passe livre, pela porta `gravar`. `app/colaboradores/views.py:181-185`, `app/colaboradores/services/colaborador.py:126-137` |
+| Ausência | Proteção parcial. O renascimento pede efeito de folha, que considera aprovada. A emissão pede efeito de cobrança, que inclui pendente. `app/chamados/models.py:1452-1454`, `app/ponto/turnos.py:2599-2608` | Lançamento pela porta de ausência, que adquire os donos do ato. `app/ponto/services/ausencia.py:75-85,466-478` |
+| Protesto | A premissa consulta a célula, mas o veredito `furo` pode coexistir com `FURO_PRE_ADOCAO`. O conjunto de protestos cobráveis do C2 é mais específico. `app/escala/models.py:1770,1927`, `app/chamados/reconciliador.py:1070-1074,1291-1295` | `lavrar_veredito`. `app/ponto/portas/celula.py:1724-1739` |
+| Parcial | A premissa consulta cobertura e lâmpadas. A condição específica `parcial_so_lista`, dependente também do fato novo, permanece no emissor. `app/chamados/models.py:1376-1403`, `app/ponto/services/cartorio.py:424-455` | Lavra da ata pelo cartório. `app/ponto/portas/celula.py:1670-1685,1724-1739` |
+| Célula | Existem proteções posteriores para célula absolutória, folga, decisão humana e marcos regularizados. Equivalência integral com `celula_veta_cobranca` [nao verificado]. `app/chamados/models.py:1204-1217,1376-1403`, `app/ponto/marcos.py:205-210` | Lavra do veredito da célula. `app/escala/models.py:1979-1989` |
+| Régua | Reconsulta explícita pelo juiz canônico no nascimento e no renascimento automático. `app/chamados/models.py:1068-1072,1115-1120,1227-1244` | Alteração do template ou do escore do vínculo. `app/escala/services/cadastro_tipo.py:310-311`, `app/colaboradores/services/vinculo.py:1086-1122` |
+
+**Uma ressalva decisiva para a cura proposta em x_1:** reaplicar `_vetada(False)` sob C pode continuar lendo a instância antiga de `colab.empresa`. Além disso, a atualização do corte da empresa e a gravação do escore da régua possuem escritores próprios que não adquirem explicitamente C. A trava do colaborador, por si, não garante estabilidade conjunta dos sete vetos. `app/chamados/reconciliador.py:1043-1044`, `app/ponto/janelas.py:49-62`, `app/colaboradores/services/estrutura.py:18-22`, `app/colaboradores/services/vinculo.py:1104-1122`.
+
+**Classificação:**
+
+- Regressão de autorização causada pela c10: [nao verificado].
+- Bug demonstrável por caminhos de produção: autorização anterior pode permitir renascimento posteriormente vetado, inclusive pelo piso. `app/chamados/reconciliador.py:1148,1167`, `app/chamados/models.py:1105-1126`.
+- Resíduo anterior à MSG-0: a lacuna temporal dos vetos no emissor. Ela volta a ser relevante enquanto a proteção concorrente integrar o contrato da obra. `x_5_diff_inteiro.patch`, `CLAUDE.md:163-170`.
+
+## 2. BLOQUEIA 2 — SQL fora do savepoint
+
+**A consulta de `:1164` é regressão da c10. A classe de falha já existia na main.** `x_4_volta_c10.patch`, `app/chamados/reconciliador.py:1162-1170`.
+
+Na main, o caminho já executava consultas capazes de falhar dentro da transação da batida:
+
+| Sítio | Operação anterior |
+|---|---|
+| `app/chamados/reconciliador.py:1111-1114` | Primeira leitura de B e vetos. |
+| `app/chamados/reconciliador.py:1070-1089` | Consultas de protestos e ata. |
+| `app/chamados/reconciliador.py:883-900` | Consultas da célula antes e depois de tentar lavrá-la. |
+| `app/chamados/services/fio.py:1177-1188` | Costura sob `atomic(savepoint=False)`. |
+
+O tratador externo captura a exceção individualmente. Capturá-la não recupera uma transação PostgreSQL abortada. A aprovação que criou a batida pode falhar nas consultas seguintes e sofrer rollback integral. `app/chamados/reconciliador.py:1953-1958`, `app/ponto/services/justificativa.py:362-397`.
+
+A c10 acrescenta uma oportunidade concreta dessa falha no ramo pré-travado, que utiliza `nullcontext()`. No ramo que adquire C, o atomic externo oferece isolamento adicional em relação à main. `app/chamados/reconciliador.py:1141-1184`.
+
+O precedente executável da classe de falha está em `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:440-454`. Perda efetiva de batida em produção [nao verificado].
+
+## 3. A fonte — Comparação das três alternativas
+
+**Existe uma redução por subtração. A cura integral dos dois bloqueios, preservando toda a ampliação D1 e sem consultas adicionais, permanece [nao verificado].** `app/chamados/reconciliador.py:1111-1184`.
+
+| Alternativa | Resultado |
+|---|---|
+| **(a) Reaplicar autorização sob C** | Pode fechar a variação encerrado → encerrado ocorrida antes de C, desde que leia dados atuais. Conserva as proteções de x_2 e da lavra. Exige resolver também a fronteira transacional de `:1164`. Escritores independentes de C continuam exigindo demonstração específica. `app/chamados/reconciliador.py:1042-1108,1141-1170` |
+| **(b) Retirar a releitura posterior à lavra** | Elimina a consulta nova apontada pelo BLOQUEIA 2. Conserva a classificação protegida na entrada, mas devolve a corrida em que a própria lavra encerra B, mantendo T vivo. Reabre o caso do RED da lavra. `app/chamados/tests/test_emissao_reemite_c2.py:557-587` |
+| **(c) Restaurar o trecho da main** | Retira a ampliação D1, a trava antecipada, a classificação adicional e a releitura posterior à lavra. Devolve as corridas antigas e o comportamento sequencial de emitir ou renascer mesmo havendo outra cobrança do dia. Elimina a regressão SQL específica da c10. `x_5_diff_inteiro.patch`, `app/chamados/reconciliador.py:1111-1184` |
+
+A opção **(b) é insuficiente** para conservar o contrato D1. A opção **(c) é a redução coerente** quando o corte quantitativo permite retirar essa ampliação da MSG-0. `CLAUDE.md:233-238`, `app/docs/CORTES.md:717`.
+
+### Consultas
+
+| Alternativa | Custo estático |
+|---|---|
+| (a) | Cada reaplicação integral pode repetir ausência, protestos, parcial, célula e régua. A releitura do dono pode acrescentar um SELECT. Um savepoint adicional custa SAVEPOINT + RELEASE no caminho bem-sucedido. `app/chamados/reconciliador.py:1042-1108`, `app/chamados/services/trava_do_colaborador.py:103-105,137-145` |
+| (b) | Retira um SELECT de B por tentativa de lavra e, quando B está encerrado, a eventual repetição dos vetos e da consulta D1. `app/chamados/reconciliador.py:1162-1170` |
+| (c) | Retira os custos acrescentados pelo bloco concorrente. A main volta a executar a consulta de protestos também na costura viva. `x_5_diff_inteiro.patch`, `app/chamados/reconciliador.py:1070-1074,1124-1170` |
+
+Os tetos são **224 e 32**, com contagem efetiva em `registrar_batida`. O cenário de 32 exige que a órfã vetada saia antes da cerca cara. A c8 acrescentou três operações no cenário de costura, segundo x_2. A aprovação independente dos totais da c10 está [nao verificado]. `app/ponto/tests/test_selo_chokepoint_escrita.py:291-296,404-414,519-534`.
+
+### REDs e mutantes
+
+| Selo | (a), mantendo a proteção da c10 | (b) | (c) |
+|---|---|---|---|
+| REDs sequenciais D1 | Preservados | Preservados | Perdem a proteção introduzida pela obra |
+| R1, alertador primeiro | Preservado | Preservado | Volta o contraexemplo original |
+| A, B fecha entre as leituras | Preservado | Preservado | Volta o contraexemplo de x_2 |
+| B, B renasce entre as leituras | Preservado | Preservado | `abrir` ainda relê B, podendo costurá-lo |
+| C, piso após fechamento | Preservado | Preservado | Pode voltar a autorização vencida |
+| RED da lavra | Preservado | Reaberto | Reaberto |
+
+Fontes: `app/chamados/tests/test_emissao_reemite_c2.py:163-248,402-440,496-587`, `app/chamados/models.py:1005-1024`.
+
+No ramo (a), faltam os REDs de B encerrado nas duas leituras com mudança de veto e de erro SQL após lavra no ramo pré-travado. Os mutantes correspondentes devem retirar somente a revalidação ou o isolamento, respectivamente. `app/chamados/reconciliador.py:1141-1170`, `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:440-454`.
+
+No ramo (c), saem junto os testes e dublês acrescentados exclusivamente para certificar D1. Os selos anteriores à obra conservam suas asserções. Os REDs retirados ficam documentados como evidência do saldo. `x_5_diff_inteiro.patch`, `app/docs/LEIS.md:139`, `CLAUDE.md:168-175`.
+
+## 4. SONDA — Quanto afeta
+
+A sonda abaixo mede três coisas pelas autoridades existentes:
+
+- Renascimentos registrados pela transição `ENCERRADOS → VIVOS`, com outra cobrança compatível com os motivos do C2 viva naquele instante pela trilha. `app/chamados/models.py:330-337`, `app/chamados/juizes.py:2443-2455`.
+- Os sete vetos aplicáveis **hoje**, consultando os mesmos predicados do emissor. `app/chamados/reconciliador.py:1042-1108`.
+- Competência pelo dia forte e pelo corte da empresa, com exportação vigente pelo K6. `app/chamados/juizes.py:90-133`, `app/ponto/janelas.py:72-75`, `app/folha/export.py:668-706`.
+
+A trilha permite reconstruir a sequência registrada dos estados. Visibilidade exata entre transações, completude da auditoria e autoria específica do C2 permanecem [nao verificado]. O escritor de auditoria trabalha em regime best-effort. `app/core/observ.py:94-110`.
+
+O vigia existente serve como confirmação complementar de chamados em loop. Para identificar o evento individual, a sonda usa a trilha e o mesmo juiz `houve_fato_novo`. `app/chamados/services/vigia_loop.py:19-58`.
+
+O número de renascimentos em competência entregue e o número de TXT divergentes são medidas de exposição. A atribuição de minutos errados ao renascimento permanece [nao verificado], inclusive quando existe divergência atual do TXT. `app/folha/export.py:743-793`.
+
+Script para `bin/sonda_leitura.sh`, sem `--sombra`. O wrapper fornece a role de leitura e a árvore montada em modo somente leitura. `bin/sonda_leitura.sh:4-17,235-241`. Execução em produção [nao verificado].
+
+```python
+import logging
+from collections import defaultdict
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from chamados.catalogo.modulos import MOTIVOS, cala_para_isento
+from chamados.catalogo.motor import ENCERRADOS, VIVOS
+from chamados.juizes import dia_do_fato, motivos_atendidos
+from chamados.models import ChamadoColaborador, MOTIVOS_DO_DIA_SEM_FECHAR
+from chamados.services.materializacao import _coberto_por_ausencia
+from chamados.services.vigia_loop import trocas_de_estado_em_loop
+from core.constants import isento_ponto
+from core.models import LogAuditoria
+from escala.models import CelulaDia
+from folha.export import competencia_entregue, txt_vigente_x_gravado
+from folha.models import ExportacaoDominio
+from ponto.janelas import janela_atual
+from ponto.marcos import celula_veta_cobranca
+from ponto.services.cartorio import (
+    emissao_no_horizonte,
+    houve_fato_novo,
+    parcial_so_lista,
+    julgada_antes_deste_julgamento,
+)
+from ponto.services.furos_sem_cobranca import PROTESTOS_QUE_COBRAM
+from ponto.services.furos_vetados import motivo_do_veto, vinculo_do_emissor
+
+COMPS = ("2026-10", "2026-11", "2026-12")
+ESTADOS = set(dict(ChamadoColaborador.STATUS_CHOICES))
+
+# app/chamados/reconciliador.py:1042-1108
+def vetos_hoje(colab, dia, agora):
+    cel = CelulaDia.objects.filter(
+        colaborador_id=colab.pk, data=dia
+    ).values("protestos", "ata", "julgada_em").first()
+
+    parcial = bool(
+        cel and parcial_so_lista(
+            colab.pk, dia, cel["ata"],
+            julgada_antes_deste_julgamento(
+                colab.pk, dia, cel["julgada_em"]
+            ),
+            agora,
+        )
+    )
+    motivos = {
+        "piso": not emissao_no_horizonte(dia, colab.empresa),
+        "isento": cala_para_isento("batida_ausente") and isento_ponto(colab),
+        "ausencia": _coberto_por_ausencia(colab, dia),
+        "protesto": not bool(
+            set((cel or {}).get("protestos") or [])
+            & set(PROTESTOS_QUE_COBRAM)
+        ),
+        "parcial": parcial,
+        "celula": bool(celula_veta_cobranca(colab.pk, dia)),
+        "regua": bool(
+            motivo_do_veto(colab, vinculo_do_emissor(colab, dia), dia)
+        ),
+    }
+    return {nome for nome, veta in motivos.items() if veta}
+
+
+medidas = defaultdict(lambda: defaultdict(set))
+exemplos = []
+exportacoes = {}
+empresas_afetadas = {}
+
+def registrar(comp, grupo, evento, cid, dia, exportada, ja_gerou):
+    for periodo in (comp, "TOTAL"):
+        for sufixo in ("", "_exportada", "_ja_gerou_txt"):
+            if sufixo == "_exportada" and not exportada:
+                continue
+            if sufixo == "_ja_gerou_txt" and not ja_gerou:
+                continue
+            campos = medidas[periodo]
+            campos[grupo + sufixo].add((evento, cid, dia))
+
+
+def imprimir(comp, grupo):
+    linhas = medidas[comp][grupo]
+    if not medidas[comp]["universo"]:
+        print(grupo, "nao sei")
+        return
+    print(
+        grupo,
+        "eventos", len({e for e, c, d in linhas}),
+        "datas", len({d for e, c, d in linhas}),
+        "colab_dias", len({(c, d) for e, c, d in linhas}),
+        "colabs", len({c for e, c, d in linhas}),
+    )
+
+
+# Reconstrucao da trilha pelo molde x_7.
+# app/chamados/models.py:330-337,1310-1322
+def viva_em(ch, instante):
+    if ch.criado_em > instante[0]:
+        return False
+
+    anterior = None
+    posterior = ch.status_local
+    encontrou_anterior = False
+    encontrou_posterior = False
+
+    for chave, acao, antes, depois in trilhas[ch.pk]:
+        if acao == "fechamento_por_dedup":
+            continue
+        if chave < instante:
+            anterior = (depois or {}).get("status_local")
+            encontrou_anterior = True
+        else:
+            posterior = (antes or {}).get("status_local")
+            encontrou_posterior = True
+            break
+
+    if not encontrou_anterior:
+        if encontrou_posterior and posterior in ESTADOS:
+            return posterior in VIVOS
+        return None
+
+    if anterior not in ESTADOS or anterior != posterior:
+        return None
+    return anterior in VIVOS
+
+
+nivel_log = logging.root.manager.disable
+logging.disable(logging.CRITICAL)
+
+try:
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+            )
+
+        agora = timezone.now()
+
+        # Transicoes, inclusive as que ocorreram depois do mes do fato.
+        # app/chamados/catalogo/motor.py:24-30
+        renascimentos = LogAuditoria.objects.filter(
+            modelo="ChamadoColaborador",
+            acao="estado_chamado",
+            criado_em__lte=agora,
+            valor_antes__status_local__in=ENCERRADOS,
+            valor_depois__status_local__in=VIVOS,
+        )
+
+        bases = {}
+        sem_dia_forte = 0
+        sem_competencia = 0
+
+        qs = ChamadoColaborador.objects.filter(
+            modulo_origem="batida_ausente",
+            pk__in=renascimentos.values("objeto_id"),
+        ).select_related("celula", "colaborador__empresa")
+
+        for b in qs.iterator(chunk_size=500):
+            dia = dia_do_fato(b, fortes=True)
+            if dia is None:
+                sem_dia_forte += 1
+                continue
+
+            colab = b.colaborador
+            if colab.empresa_id is None:
+                sem_competencia += 1
+                continue
+
+            _, fim = janela_atual(dia, colab.empresa)
+            comp = fim.strftime("%Y-%m")
+            if comp in COMPS:
+                bases[b.pk] = (b, dia, comp, fim)
+
+        chaves = {
+            (b.colaborador_id, dia)
+            for b, dia, comp, fim in bases.values()
+        }
+        colabs = {cid for cid, _ in chaves}
+
+        # Mesmo universo e mesmas autoridades de D1.
+        # app/chamados/reconciliador.py:1124-1137
+        por_dia = defaultdict(list)
+        sem_dia = defaultdict(list)
+        chamados = {pk: base[0] for pk, base in bases.items()}
+
+        outras = ChamadoColaborador.objects.filter(
+            colaborador_id__in=colabs,
+            modulo_origem__in=MOTIVOS,
+        ).select_related("celula")
+
+        for ch in outras.iterator(chunk_size=500):
+            if not set(motivos_atendidos(
+                ch.categoria, ch.subcategoria
+            )).intersection(MOTIVOS_DO_DIA_SEM_FECHAR):
+                continue
+
+            dia = dia_do_fato(ch, fortes=True)
+            if dia is None:
+                sem_dia[ch.colaborador_id].append(ch)
+                chamados[ch.pk] = ch
+            elif (ch.colaborador_id, dia) in chaves:
+                por_dia[(ch.colaborador_id, dia)].append(ch)
+                chamados[ch.pk] = ch
+
+        trilhas = defaultdict(list)
+
+        for oid, pk, em, acao, antes, depois in (
+            LogAuditoria.objects.filter(
+                modelo="ChamadoColaborador",
+                objeto_id__in=list(chamados),
+                criado_em__lte=agora,
+                acao__in=(
+                    "estado_chamado",
+                    "nascimento_chamado",
+                    "fechamento_por_dedup",
+                ),
+            ).order_by("criado_em", "pk").values_list(
+                "objeto_id", "pk", "criado_em", "acao",
+                "valor_antes", "valor_depois",
+            ).iterator(chunk_size=2000)
+        ):
+            trilhas[oid].append(((em, pk), acao, antes, depois))
+
+        vetos_por_dia = {}
+        inicio_vigia = None
+
+        for chave, acao, antes, depois in (
+            linha
+            for pk in bases
+            for linha in trilhas[pk]
+            if linha[1] == "estado_chamado"
+        ):
+            # Os eventos sao processados abaixo por objeto.
+            # A trilha de cada objeto preserva a ordem cronologica.
+            pass
+
+        for pk, (b, dia, comp, fim) in bases.items():
+            colab = b.colaborador
+            cid = b.colaborador_id
+            dia_colab = (cid, dia)
+       
+
+[truncado em 20000 de 32332 caracteres]
 
 ## 19/12 05:51 · sessao f2980fc2a88a · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2649,21 +3003,4 @@ Django, PostgreSQL, R1–R4, REDs ORM, mutantes executados, tetos medidos, suite
 
 **LEI-AKITA** — origem=`app/chamados/reconciliador.py:953`, testemunha=`_ex` lido sob a trava em `:1145`, RED=`app/chamados/tests/test_emissao_reemite_c2.py:496`, quem-mais-le=reates por batida, emissão e encerramento de filho (`app/ponto/signals.py:245`, `app/chamados/services/disputa_emissao.py:498`, `app/chamados/signals.py:383`), juízes novos=0, padrão=escritor único.
 
-## 19/12 04:47 · sessao 1c0b80c038fe · - · - · origem=Ronald (tmux)
-
-## QUEIMA-ATE-1800
-
-- **FEITO — FERIADO-SEM-LIMITE.** O motor desconta a intra indenizada da dobra, e o vigia usa a mesma função. Testes reproduzem a geometria dos dois casos e demonstram que o vigia aceita o cálculo corrigido e acusa o anterior. `app/ponto/motor_calculo_v2.py:774`, `:1994`, `app/folha/porta_export.py:341`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:172`, `:367`. Pouso registrado em `app/docs/BACKLOG.md:2142`. DIFF e contador atual em produção [nao verificado].
-- **SUPERADO — E4d matriz.** Os nove grupos receberam resposta pelo aval E4D-MATRIZ-RESPOSTAS-2511 e passaram à E4D-CONTRATO-ROTA-B. `app/docs/PROMPTS.md:2950`, `app/docs/BACKLOG.md:841`. A reabertura pelo caminho autorizado está implementada e testada em `app/chamados/views.py:1459`, `app/chamados/services/acoes_disputa.py:105`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:121`. Resultados integrais da matriz [nao verificado].
-- **SUPERADO — despacho DXG v11g.** A continuidade passou a DXG-R1-RODA-2511, versão v11k. `app/docs/PROMPTS.md:2961`, `app/docs/BACKLOG.md:2153`. Cura de apply33:709, causa dos pushes do col516 e COMMIT [nao verificado]. O relato registra 516 ainda barrado e rollback falso. `app/docs/RELATO.md:11243`. O teste anterior do col516 trata da recusa por paridade de outubro. `app/chamados/tests/test_o261_recusa_fala.py:1`.
-
-**Destino: ARQUIVA SUPERADA.** O despacho de abertura paralela foi absorvido pelas linhas próprias das três obras. `app/docs/PROMPTS.md:2946`, `app/docs/BACKLOG.md:2142`, `:841`, `:2153`. A pendência DXG continua na última.
-
-## GUARDA-LE-O-JUIZ
-
-- **SUPERADO — substituir cadastro manual pelo juiz de exportação.** Os avais LEI-EXPORTADA-B-2511 e DINHEIRO-2-x-L113-2511 restringiram a guarda às competências cadastradas. `app/docs/PROMPTS.md:2957`, `:2958`, `app/docs/LEIS.md:161`. O código mantém apenas setembro e consulta as empresas exportadoras dentro dessa competência. `app/ponto/services/fechamento.py:39`, `:1867`, `:1932`. O teste prova que outubro com TXT e sem chave recalcula, com zero barrados. `app/ponto/tests/test_guarda_10_b.py:152`.
-- **SUPERADO — incluir 06/07/08.** O aval posterior determina expressamente que essas competências não pousam na guarda. `app/docs/PROMPTS.md:2957`. Outubro também saiu pelo GUARDA-10-B. `app/docs/PROMPTS.md:2967`, `app/ponto/services/fechamento.py:39`.
-
-**Destino: ARQUIVA SUPERADA**, pelo aval LEI-EXPORTADA-B-2511. `app/docs/PROMPTS.md:2957`.
-
-_4821 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4822 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
