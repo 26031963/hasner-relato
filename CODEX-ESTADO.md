@@ -1,7 +1,157 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:10** · publicado em **19/12/2026 11:10** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:18** · publicado em **19/12/2026 11:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:18 · sessao cc47b0baaa21 · MOTOR-VIRA-FATIA-DA-DIA-1912-1115 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o alcance dos casos, os numeros e a ordem das fatias; reconferir o aval | onde: app/docs/CORTES.md:749-751
+
+## DIVERGÊNCIAS
+
+**1. Os casos da competência 12 ficaram fora da enumeração do aval.** O item 1 cita os domingos das competências 10 e 11. O aval anterior inclui expressamente os dois pares de 29/11, da competência 12.
+
+Lei e correção pelo MOTOR-1N-ALCANCE-E-DOBRA e CASO-DE-ORIGEM. Incluir as três competências no portão da DIA. (`app/docs/CORTES.md:746,749-751`)
+
+**2. IMPACTO com perda de precisão.** A fonte registra **1.626,6 minutos trabalhados e 1.755,6 minutos noturnos**, além de 180 minutos de intrajornada. O aval truncou os dois primeiros valores. (`x_7_relato_motor.txt:43`)
+
+**3. Construção simultânea tem condição de arquivo livre.** A autorização para construir a DIA já precisa respeitar RAIAS item 1. A espera apenas pelo pouso da INTERVALO é insuficiente para liberar a escrita nos arquivos compartilhados. (`.claude/skills/raias-e-pouso/SKILL.md:36-40`; `x_9_arquivos.txt:6-7,14`)
+
+Correção pela lei escrita. Liberar somente fatia com dossiê completo, arquivos livres e duração compatível com a cota. (`.claude/skills/fila-e-dossie/SKILL.md:34`; `app/docs/CORTES.md:827`)
+
+## NOTAS PARA O CONTRATO
+
+### 1. Fato de origem
+
+**Confirmadas as mesmas duas classes de bloqueio.**
+
+| Classe | n1v | n1y |
+|---|---|---|
+| Borda da competência | Fecho autorizado ultrapassa a carga financeira | Espelho exclui o DNA da véspera |
+| Turno vivo | Muda a tipagem no diurno | Muda dia, expiração e tipagem mesmo com uma única entrada |
+
+(`x_7_relato_motor.txt:1344,1489`)
+
+Os três sítios citados conferem, com uma particularidade. C9 utiliza diretamente o histórico, enquanto espelho e fechamento alimentam o motor.
+
+| Porta | Montagem |
+|---|---|
+| Espelho | Recorta as células pela competência. `app/ponto/services/espelho.py:1107-1109,1191` |
+| Fechamento | Carrega células pelo envelope mensal. `app/ponto/services/fechamento.py:819,840,987` |
+| C9 | Consulta `turnos_do_colab`. `app/ponto/services/teto_na_lista.py:68` |
+
+**Outras portas que precisam entrar no censo da entrada única:**
+
+- Turno vivo, `_turno_aberto_puro`, monta marcos e papéis próprios antes de chamar o pareador. `app/ponto/turnos.py:2258-2312`
+- Histórico e julgamento por PK, com segmentação por vínculo e carregamento de DNA. `app/ponto/turnos.py:1895-1959,3223-3225`
+- Motor, com montagem de marcos, DNA e papéis, e uma segunda passagem para consultar os turnos do juiz. `app/ponto/motor_calculo_v2.py:505-554,970-985`
+
+Há ainda chamadas diretas ou com alimentação reduzida do pareador em `app/ponto/utils_turno_orfao.py:31`, `app/ponto/services/diagnostico_escala.py:143`, `app/ponto/services/piso_intervalo.py:48`, `app/ponto/services/lastro.py:317`, `app/escala/regua_defesa.py:153`, `app/escala/services/semana_do_posto.py:120`, `app/escala/services/meio_periodo.py:168`, `app/escala/services/propositor.py:117,152`, `app/chamados/services/fila_por_causa.py:197` e `app/ponto/management/commands/reconciliar_fantasmas.py:95`.
+
+A necessidade de migrar cada uma dessas chamadas depende da semântica de sua pergunta [nao verificado].
+
+### 2. Destino
+
+**A DIA é a dona adequada.** A célula turno/marcos × um juiz por pergunta permanece vermelha, com dívida de 30 sítios, sendo 14 no motor e 16 fora. (`app/core/contratos_estruturais.py:225-231`; `app/docs/BACKLOG.md:1928`)
+
+O novo corte amplia expressamente a DIA com a fatia da entrada única. O contrato deve incorporar essa ampliação ao objetivo anterior de zerar a catraca. (`app/docs/CORTES.md:769-775`)
+
+O encerramento da MOTOR fica coberto pela decisão expressa de encerrá-la no x_1. Devem sobreviver as obrigações materiais dos avais anteriores:
+
+- Col879 na lista do DP, redecisão dos 747 minutos e padrão na bateria v3. (`app/docs/CORTES.md:795`)
+- Alcance pela classe que cruza a meia-noite, dobra devida pelo ciclo, demais HE sem decisão proibidas de subir e DIFF das competências 10–12. (`app/docs/CORTES.md:749-751`)
+
+**O que cai do x_2 pela substituição integral:**
+
+- Comboio MOTOR + INTERVALO.
+- Barreira geral de pousos em `ponto/` até o comboio.
+- Proibição de construir a DIA antes desses dois pousos.
+- Cláusula específica «Nada exportado se toca», cuja repetição deixou de existir no x_1.
+
+As quatro invariantes, o limite dos 14 sítios, a regra de cota e os desenhos permanecem. A proteção das competências pela legislação interna e a GUARDA também seguem vigentes. (`app/docs/CORTES.md:827-831`; `app/docs/PROMPTS.md:3700`; `app/docs/LEIS.md:160-161`)
+
+### 3. Casos e lista do DP
+
+Datas de competência consideradas pelo corte 21, conforme `app/ponto/janelas.py:22-34`.
+
+| Caso | Dias identificados | Comp. | Minutos comprovados | Destino DP |
+|---|---|---:|---|---|
+| col129 | 11/10 | 10 | Parcela dos totais conjuntos de 1.626,6 trabalhados e 1.755,6 noturnos. Individual [nao verificado] | Lista determinada pelo. `app/docs/CORTES.md:749` |
+| col155 | 04 e 18/10 | 10 | Mesma medida conjunta. Individual [nao verificado] | `app/docs/CORTES.md:749` |
+| col129 | 02, 08 e 15/11 | 11 | 432 min de dobra por dia | `x_7_relato_motor.txt:43,422` |
+| col155 | 15/11 | 11 | 432 min de dobra | `x_7_relato_motor.txt:43,422` |
+| col879 | 16/10 | 10 | 747 min a redecidir. Main com 480 trabalhados e HE zero | Lista determinada e registrada em `app/docs/BACKLOG.md:2552`; `x_7_relato_motor.txt:796,811` |
+| col988 | 16/10 | 10 | 196 min residuais de HE sem decisão | `x_7_relato_motor.txt:52,10874` |
+| col988 | 29/10 | 11 | 276 min residuais de HE sem decisão | `x_7_relato_motor.txt:52,10874` |
+
+A inclusão efetiva de cada linha na lista entregue ao DP está [nao verificado]. O dado fornecido comprova encaminhamentos e medidas, mas não contém o conteúdo nominal da lista.
+
+Outros casos que precisam de destino explícito:
+
+- **HJ-026:** 25/10, 01/11, 08/11, 15/11, 22/11 e 29/11 aparecem no corte de origem. São dez pares, mais col129 em 02/11. A distribuição nominal completa dos dez pares e seus minutos individuais está [nao verificado]. (`app/docs/CORTES.md:736`; `x_7_relato_motor.txt:10242`)
+- **Pares B:** 13 pares em oito colaboradores, incluindo nove B_vivo em cinco. O aval não os enumera como RED. Identidades, dias e minutos individuais [nao verificado]. (`x_5_verif_n1y.md`, item 3.5; `x_7_relato_motor.txt:1386`)
+- **col924 e col934:** 786 min em 21/09 e 658 min em 16/10, respectivamente, zerados na t10. Com o encerramento sem pouso, precisam de destino comprovado. (`x_7_relato_motor.txt:52`) [nao verificado]
+- **F7c:** caso de bateria com 330 min apurados contra 270 devidos e 60 de pausa. Sua incidência real e inclusão na lista DP [nao verificado]. (`app/ponto/tests/test_o280_bateria_da_lei.py:2087-2110`)
+- **B3:** o B3 Comercial havia sido apontado pelo verificador t3. Há também B3 da INTERVALO, medido separadamente. O destino integral desses resíduos está [nao verificado]. (`x_7_relato_motor.txt:10531,1418`)
+
+O BACKLOG da MOTOR contém outros complementos e casos de origem além dos quatro colaboradores enumerados no novo aval. O encerramento deve dar destino também a eles. (`app/docs/BACKLOG.md:2552`; `x_7_relato_motor.txt:1902,1973,2583`)
+
+### 4. Números do impacto
+
+| Aval | Fonte | Conferência |
+|---|---|---|
+| 2 colaboradores | col129 e col155 | Confere |
+| 1.626 min trabalhados, comp. 10 | 1.626,6 min | Corrigir |
+| 1.755 min noturnos, comp. 10 | 1.755,6 min | Corrigir |
+| 1.728 min de dobra, comp. 11 | 4 × 432 min de HE100 de feriado | Confere |
+| col988, 472 min | 196 + 276 min de HE sem decisão residuais na t10 | Confere com esse rótulo |
+
+(`x_7_relato_motor.txt:43,52,2138,10874`)
+
+Os 472 minutos são uma medida da candidata t10. O valor atualmente devido na produção está [nao verificado].
+
+### 5. Ordem da construção
+
+O x_9 comprova dois arquivos em comum entre MOTOR n2b e INTERVALO f16:
+
+- `app/core/tests/test_medida_turno_do_par.py`
+- `app/escala/utils.py`
+
+(`x_9_arquivos.txt:6-7,37,40`)
+
+Com a DIA, a INTERVALO compartilha também `motor_calculo_v2.py`, `disputa_emissao.py`, `cartorio.py` e a segunda catraca. Esta exige registrar a baixa no mesmo commit. (`x_9_arquivos.txt:4,6-7,14-15`; `app/core/tests/test_medida_turno_do_par.py:518-550`)
+
+Os seis desenhos constituem parte do dossiê. O dossiê atualizado da entrada única, com censo das portas, contrato de entrada e matriz RED fechados, está [nao verificado].
+
+**A entrada única pode começar fora do motor.** Existem carregadores de DNA, de células e de papéis que permitem unificar a alimentação pelas autoridades existentes. Porém, o motor possui duas montagens próprias que também precisam entrar no censo. A suficiência de uma cura inteiramente externa está [nao verificado]. (`app/escala/utils.py:85-107`; `app/ponto/turnos.py:1958-1959`; `app/ponto/motor_calculo_v2.py:505-554,970-985`)
+
+Qualquer toque no motor além dos 14 sítios autorizados exige novo `!`. (`app/docs/CORTES.md:772,828`)
+
+### 6. Exportação
+
+**A entrega da lista antes do export da competência 12 é compatível com a lei.** A L-113 permite o encaminhamento da diferença ao DP, preservando a trilha e o TXT anterior quando houver. (`app/docs/LEIS.md:160-161`)
+
+A LACO-MEDE-IMPACTO exige medida pela função real, em colaboradores e minutos por competência, antes da decisão de redução. Abaixo de dez colaboradores e sem exportada errada, cabe lista ou aviso. (`app/docs/CORTES.md:735`)
+
+O impacto de dois colaboradores corresponde ao recorte dos domingos. Há outras medidas da MOTOR, inclusive 19 pares em seis colaboradores e uma rodada anterior com 14 colaboradores afetados. O impacto integral do encerramento para lista está [nao verificado]. (`x_7_relato_motor.txt:1533,10804`)
+
+### 7. Ordem viva e dependências
+
+| Obra | Espera vigente identificada | Correção de ponteiro |
+|---|---|---|
+| INTERVALO | Comboio com MOTOR | Passa a pousar pelo rito próprio. `app/docs/BACKLOG.md:2922` |
+| DIA | Pousos de MOTOR e INTERVALO | Assume a fatia MOTOR e espera a INTERVALO para pousar. `app/docs/BACKLOG.md:1928,2023` |
+| ABONO | Pouso atrás do comboio | Retirar espera pela MOTOR e conferir arquivos com a DIA. `x_7_relato_motor.txt:1471,1494` | [nao verificado]
+| APP | Pouso atrás do comboio | Mesma correção de dependência. `x_7_relato_motor.txt:1471` | [nao verificado]
+| COMPETENCIA-PAGA | PREVISTO/FOLHA-ONLINE | Dependência direta atual da MOTOR [nao verificado]. `app/docs/BACKLOG.md:2545`; `x_7_relato_motor.txt:10854` |
+| EC141 | INTERVALO, B3 e condições próprias | Eliminar referência histórica ao comboio encerrado. `app/docs/BACKLOG.md:2023-2024` |
+| VAO-DA-JORNADA | 20/20 | Reconferir o dono do sítio 2691 com a DIA. `app/docs/BACKLOG.md:2411`; `x_7_relato_motor.txt:3385` |
+
+O item 5 deve incluir o reaponte das dependências, além da troca do marcador da ORDEM-VIVA, para evitar esperas por pouso inexistente. (`.claude/skills/fila-e-dossie/SKILL.md:35`; `app/docs/BACKLOG.md:8-9`)
+
+**Veredito:** transferência arquitetural procedente. O vermelho decorre da enumeração incompleta dos casos, dos números truncados e da condição de construção em arquivos compartilhados.
+
+Conferência somente por leitura, sem alterações. Identidade Git da cópia [nao verificado]. Uma janela de leitura de `app/ponto/turnos.py:3100-3235` excedeu o limite solicitado.
 
 ## 19/12 11:10 · sessao eda405528e6f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2554,40 +2704,4 @@ A implementação aguarda o comboio e deve receber a versão já pousada de mapa
 
 Leitura somente estática. Nenhum arquivo alterado. Uma janela de leitura ultrapassou o limite aproximado solicitado, em `test_o116_lavratura_le_o_dia_do_motor.py:106-244`.
 
-## 19/12 10:21 · sessao 02daf6e46c70 · - · - · origem=Ronald (tmux)
-
-**Sítio 7 — competência da escrita.** A F6 utiliza o dia físico da marca e o dia do turno, quando fornecido, convertendo ambos em competência pelo corte da empresa. Recusa `aprovado` ou `exportado` por colaborador. A pergunta é distinta de K4 e K6. (`app/ponto/janelas.py:87-104`, `app/core/juizes.py:76-82`, `app/chamados/services/passivo_validado.py:132-145`)
-
-**Chamadores diretos da F6**
-
-| Chamador | Insumos disponíveis |
-|---|---|
-| `app/ponto/registro_batida.py:208` | Colaborador, instante, tipo, dia opcional. |
-| `app/ponto/services/flip_batida.py:38-45` | Colaborador, PK da marca sob trava, dia já julgado por T1. |
-| `app/chamados/services/materializacao.py:925-930` | Colaborador, pergunta, instante e dia da pergunta. |
-| `app/escala/management/commands/lavrar_foto_folgas.py:90-98` | Colaborador e datas administrativas das duas pontas do mês civil. |
-
-**Chamadores produtivos de `registrar_batida` sujeitos à F6 que deixam o dia ausente**
-
-| Chamador | Dia disponível ou fonte existente |
-|---|---|
-| `app/chamados/services/acoes_chamado.py:35-51` | Colaborador, instante, tipo. T1 por tentativa. |
-| `app/chamados/services/materializacao.py:1794-1821` | Pergunta, colaborador, instante da primeira entrada. Âncora declarada em `:623-643` e T1 por tentativa. |
-| `app/ponto/views.py:1883-1903` | `j.data_turno`, colaborador, instante informado de saída. |
-| `app/ponto/services/justificativa.py:206-223` | Justificativa, colaborador, instante informado de saída. |
-| `app/ponto/services/justificativa.py:538-554` | Justificativa, colaborador, batida de entrada, instante de saída. |
-| `app/ponto/services/veredito_celula.py:480-497` | Colaborador, célula do dia, nova marca. Dia ausente se `motivo is None`. |
-
-A materialização de hora já passa o dia da pergunta em `app/chamados/services/materializacao.py:1683-1693`. T1 admite tentativa em memória com colaborador, instante e tipo, sem exigir PK. (`app/ponto/turnos.py:3070-3096`)
-
-**Desenho.** F6 com dois modos explícitos, marca com instante e dia julgado obrigatório ou data administrativa. Guarda física e da jornada continuam no mesmo juiz. Sem resposta do dia, ajuste/flip recusado com motivo explícito. O leitor da pergunta recebe o dia existente e conserva a ordem K6/F6. Morre `_meio_dia`, cujo único chamador transforma datas administrativas em timestamps artificiais. (`app/ponto/tests/test_dia_batida_leitores_c4.py:19-39`, `app/chamados/services/materializacao.py:913-931`, `app/escala/management/commands/lavrar_foto_folgas.py:85-98`, `app/docs/LEIS.md:139`)
-
-**Controles legados.** Adaptar entradas sem dia ou mocks da assinatura em `app/ponto/tests/test_f4e_ordem_batida.py:241-242`, `app/chamados/tests/test_bug_par_projetado.py:684-727,817-822,987-998`, `app/chamados/tests/test_dia_batida_c1.py:41-54,407-424`, `app/ponto/tests/test_ajuste_retroativo_folha_fechada.py:28-70` e `app/ponto/tests/test_registrar_batida.py:45-78`. Conservar as asserções de recusa, aceitação, dedup, colisão e rollback. Preservar os selos de flip, folga civil e K6 prioritário em `app/ponto/tests/test_dia_batida_leitores_c10.py:17-47`, `app/ponto/tests/test_flip_auto.py:29-58`, `app/escala/tests/test_foto_folga_continua.py:199-206` e `app/chamados/tests/test_bug_par_sem_banco.py:152-178`.
-
-**REDs propostos.** Corte 21, cadastro 20/11 19h–21/11 07h, E19h e tentativa S02h: novembro fechado/dezembro aberto recusa, novembro aberto/dezembro fechado recusa, ambos abertos aceita. Mutantes por dia civil sozinho, dia do turno sozinho, dia desconhecido tomado por civil, mês civil no lugar da competência e inversão K6/F6. Uma tentativa sem resposta do T1 recusa explicitamente. A prova da execução permanece [nao verificado]. (`app/ponto/tests/test_dia_batida_leitores_c4.py:19-39`, `app/ponto/tests/test_dia_batida_leitores_c10.py:17-47`, `app/ponto/janelas.py:36-45,87-104`)
-
-**Dinheiro.** A alteração de permissão pode modificar marcas e períodos. Medir em sombra divergências de autorização por colaborador/PK ou tentativa, competências envolvidas, rubricas e `FechamentoMensal` por competência, além da invariância de exportadas. (`app/ponto/registro_batida.py:202-230,267-277`, `app/ponto/services/flip_batida.py:51-60`, `app/ponto/management/commands/diff_calculador.py:30-47,625`) Resultados [nao verificado].
-
-**Perguntas de lei: 0.** L-085 resolve o dia da jornada, a F6 responde à permissão da escrita e o teste C4 sela a proteção simultânea das duas competências. (`app/docs/LEIS.md:119`, `app/core/juizes.py:80-82`, `app/ponto/tests/test_dia_batida_leitores_c4.py:19-39`)
-
-_4959 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4960 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
