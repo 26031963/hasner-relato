@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:16** · publicado em **19/12/2026 19:15** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:17** · publicado em **19/12/2026 19:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:17 · sessao 3d91eb8d0d00 · - · - · origem=Ronald (tmux)
+
+**Achado.** O defeito permanece. O calendário lê o status e o botão pelo D4, mas a palavra continua derivada de `datas_em_aberto`. O espelho/PDF seguem a mesma lista derivada, sem ler D4 na composição do texto. A lei manda substituir essa autoridade. `app/docs/CORTES.md:705`, `app/colaboradores/services/calendario.py:722`, `app/colaboradores/services/calendario.py:834`, `app/ponto/services/espelho.py:329`, `app/ponto/services/espelho.py:1388`.
+
+### Divergências comprováveis
+
+- **Ausência aguardando documento ou decisão.** O calendário omite o parâmetro `pendente` na chamada de `do_dia`, embora já tenha carregado a ausência para cobrança. O espelho puxa essa ausência e passa `pendente`, permitindo que a palavra diferencie quem deve agir. É o leitor que ficou fora dessa migração. `app/colaboradores/services/calendario.py:623`, `app/colaboradores/services/calendario.py:834`, `app/ponto/services/espelho.py:329`, `app/ponto/services/espelho.py:915`, `app/ponto/services/dia_decidido.py:474`.
+- **Geometria.** O calendário usa turnos com `ate=agora`, enquanto o espelho consulta `turnos_do_colab` sem esse corte. `app/colaboradores/services/calendario.py:358`, `app/ponto/services/espelho.py:634`.
+- **Janela.** O calendário apura até hoje, enquanto o cartão usa período exato até ontem. Para competências passadas idênticas, ambos consultam a mesma contagem mensal gravada. `app/ponto/services/espelho.py:390`, `app/ponto/services/espelho.py:1299`, `app/relatorios/cartao_pela_celula.py:348`.
+- **Falta de vários dias.** Ambos repetem os minutos do lançamento inteiro na palavra de cada dia. O caso registrado de 16–19/11 tem 1.920 minutos, quando o rateio diário é 480 minutos. `app/docs/RELATO.md:12825`, `app/ponto/services/dia_decidido.py:543`, `app/ponto/services/dia_decidido.py:615`, `app/folha/export.py:113`.
+
+A distribuição das 79 divergências de 17/12 entre essas causas está [nao verificado]. A regra própria de alimentação dos leitores existe mesmo em períodos passados.
+
+### Leitores
+
+O registro dos nove sítios consta em `app/docs/RELATO.md:12735`. No hash atual:
+
+- `app/api/views.py:1364` copia palavra e veredito publicados pelo espelho.
+- `app/ponto/services/espelho.py:301` compõe a palavra e `:1388` aplica a lista derivada.
+- `app/ponto/services/dias_em_aberto.py:115` conta o passivo a partir do PDF.
+- `app/relatorios/cartao_pela_celula.py:469` escreve a lista e sua contagem.
+- `app/relatorios/pdf_espelho.py:490` lê a contagem do topo, `:641` lê a palavra da linha.
+- `app/relatorios/furos.py:164` lê status irregular do D4 e `:188` declara que não perguntou a palavra. Esse leitor continua explicitamente sem migração da palavra.
+- `app/relatorios/management/commands/diff_pdf_x_espelho.py:80` compara somente cardinalidade das listas, podendo perder a substituição de uma data por outra.
+
+Além deles, o calendário compõe sua própria entrada para `do_dia`, `app/colaboradores/services/calendario.py:834`, e publica o botão por `:900`. A tarefa do dia lê a porta plural da oferta, `app/chamados/services/tarefa_do_dia.py:760`. O placar da folha agrega a contagem, `app/folha/porta_export.py:647`.
+
+**Teste prioritário.** Estender os casos A4 dos dois estados de espera ao calendário e PDF, assertando a frase inteira, com mutantes que omitem `pendente`, trocam as duas esperas ou copiam o texto da fonte. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:35`, `app/relatorios/tests/test_a4_pdf_espera_da_ausencia.py:36`, `app/docs/PROMPTS.md:2948`.
+
+A4-PUSH-E-BOTAO-DA-ESPERA é fila de frase do push e formato do lote. O ajuste da entrada `pendente` consome `ABERTAS` e `ESPERA`, já existentes. `app/docs/BACKLOG.md:3485`, `app/ponto/services/ausencia.py:1071`, `app/ponto/services/dia_decidido.py:146`.
+
+## 19/12 19:17 · sessao e1351bd3fc59 · - · - · origem=Ronald (tmux)
+
+**PORTA-CONFERE-TRAVA-C3 — achado confirmado.**
+
+1. **Já faz?** O defeito permanece. `RecusaDaPorta` deriva de `ValueError` (`app/chamados/models.py:1936`). A guarda da porta levanta essa exceção quando `_pend` contém resposta sem veredito (`:2274-2286`). A guarda roda antes da trava (`:2304`) e novamente sob ela (`:2338`). O laço de `encerrar` espera retorno booleano, mas a exceção interrompe as disputas seguintes e a criação da pauta (`app/chamados/services/competencia_trancada.py:221-237`).
+2. **Quanto afeta?** A incidência histórica é [nao verificado]. O contorno do fechamento registra o erro em logger e contador em memória (`app/ponto/services/fechamento.py:1794-1799`, `app/core/observ.py:52-93`). Para medir a exposição presente, consultar períodos com `PeriodoFechado.objects.filter(reaberto_em__isnull=True)` e executar `medir(empresa_id, mes, ano)` para cada período. Contar `r['disputas']`, `r['decidir_pelo_dp']` e, nas disputas candidatas, as respostas em `d.respostas_sem_veredito(ignorar_tranca=True)` (`app/ponto/models.py:956-982`, `app/chamados/services/competencia_trancada.py:66-186`, `app/chamados/models.py:2082-2135`). Cruzar a existência de pautas por `ancora_tipo='competencia'`, `ancora_id=f'{empresa_id}:{ano}-{mes:02}'`, `texto__startswith='[TRANCA]'` (`app/pautas/models.py:83-96`, `app/chamados/services/competencia_trancada.py:241-254`). Executar em transação de leitura e verificar previamente a existência do usuário `sistema`, pois o auxiliar usa `get_or_create` (`app/core/utils.py:6-17`).
+3. **Cabe na origem?** Sim. A origem é a guarda da porta. Quando `_pend` estiver preenchido e `motivo_pedido == self.FECHOU_COMPETENCIA_TRANCADA`, retornar `[], None, instante_efetivo`, usando o caminho de recusa existente (`app/chamados/models.py:2279-2294,2304-2307,2338-2341`). Preservar a exceção das demais modalidades, conforme o teste de fechamento administrativo (`app/chamados/tests/test_f5_contrato_v1_guarda_sob_trava.py:173-218`).
+4. **Depende de juiz em obra?** A alteração proposta opera sobre o resultado já calculado pelo juiz da resposta. C6, C7, C20 e C21 continuam com seus endereços registrados em `app/core/juizes.py:300-315`. A fatia própria está registrada em `app/docs/BACKLOG.md:2140`.
+
+### Produtor real
+
+Uma disputa contém uma pergunta da competência A e uma resposta sem julgamento da competência B, ambas trancadas. A resposta existe, mas a tranca de B a exclui da guarda (`app/chamados/models.py:2127-2135`, `app/chamados/juizes.py:1092-1113`).
+
+Entre a primeira guarda e a aquisição da trava, o [nome] reabre B pela rota real `app/ponto/views.py:1543-1570`, que chama `app/ponto/services/fechamento.py:1803-1819` e grava `reaberto_em`. A autorização referente à competência A continua válida (`app/chamados/models.py:2252-2254`). A nova leitura sob a trava encontra a resposta da irmã. O memo da tranca é renovado pela estampa de aquisição (`app/chamados/juizes.py:1269-1292`).
+
+A resposta original é produzida pela API (`app/api/views.py:2540-2585`), que entra no escritor canônico (`app/chamados/services/disputa_emissao.py:1636-1740`). Outra forma de reaparecimento é o toque humano **Cobrar este dia**, cuja trilha nasce antes do cartório (`app/chamados/services/cobrar_dia.py:32-45`) e é lida pelo juiz (`app/chamados/juizes.py:1210-1221,1378-1458`).
+
+### Testes e mutantes propostos [nao verificado]
+
+- Interpor a reabertura real da competência irmã antes da aquisição da trava de D1. Resultado esperado: D1 fica aberta, sua resposta intacta, D2 fecha e conta, a pauta prevista nasce. Pega o `raise` atual, a perda da guarda sob a trava e o fecho indevido. Aproveitar `app/chamados/tests/test_f5_v3_guarda_sob_trava.py:28-45`, `app/chamados/tests/test_porta_confere_trava_c2d.py:123-133` e `app/chamados/tests/test_competencia_trancada.py:140-162`.
+- Controle sem mudança concorrente: fecha e conta (`app/chamados/tests/test_porta_confere_trava_c2d.py:91-94`). Pega recusa incondicional.
+- Resposta concorrente na modalidade administrativa continua causando recusa explicada. Pega a transformação indiscriminada das exceções em `False` (`app/chamados/tests/test_f5_contrato_v1_guarda_sob_trava.py:200-218`).
+- Recusa barata e recusa sob a trava da modalidade competência retornam `False` e `RECUSA_COMPETENCIA`, exercitando a mesma guarda (`app/chamados/models.py:2304-2307,2338-2341`).
+
+Nenhum campo persistente precisa mudar. `recusa_do_fechamento` é atributo em memória da porta (`app/chamados/models.py:2027-2036`). O escritor do estado do fechamento continua no mesmo `save` (`:2390-2402`).
+
+Leis aplicáveis: L-001, L-002, L-003 e L-007 (`app/docs/LEIS.md:59-65`), L-051 (`:94`), L-130 (`:153`), C7 (`app/docs/CORTES.md:478`), C20 (`:570`), decisão específica de recusa sem `except` (`app/docs/RELATO.md:12328`, `app/docs/BACKLOG.md:2140`). Perguntas de lei em aberto para essa cura: **0**.
+
+Trecho indispensável para o construtor (`app/chamados/models.py:2274-2280`):
+
+```python
+_pend = self.respostas_sem_veredito(perguntas=perguntas, **corte)
+if alvo is not None:
+    _pend = [q for q in _pend if q.pk in alvo]
+if _pend:
+    raise RecusaDaPorta(
+```
+
+Inserir a recusa específica de competência antes desse `raise`, seguindo o retorno já consumido em `app/chamados/models.py:2338-2341`:
+
+```python
+vivas, motivo, instante_efetivo = _guardas(relogio_do_fecho)
+if motivo is None:
+    self.recusa_do_fechamento = self.RECUSA_COMPETENCIA
+    return False
+```
+
+Leitura concluída. Testes executados e valores de produção [nao verificado]. [nao verificado]
 
 ## 19/12 19:16 · sessao 657b9160ec87 · - · - · origem=Ronald (tmux)
 
@@ -2081,60 +2161,4 @@ Medidas somente leitura, não executadas: contagem de `ChamadoColaborador` por `
 
 Leis aplicáveis L-002 (`docs/LEIS.md:60`), UI L2 (`docs/LEIS-UI.md:23`), L4 (`:39`), L7 (`:77`) e L10 (`:120`). A cura anterior do seletor está registrada em `docs/RELATO-ARQUIVO.md:46725,46796`; a fila atual segue aberta em `docs/BACKLOG.md:2731`.
 
-## 19/12 18:33 · sessao 7edee6fb3b11 · - · - · origem=Ronald (tmux)
-
-### Corrida de remarcação
-
-- **Mesmo agendamento ou mesmo PA:** há serialização. `_travar_agendamento` relê AG e PA via `select_for_update` dentro da transação. `_trocar_janela` calcula o saldo sobre as linhas travadas. A classe de saldo perdido foi absorvida por HJ-090. `app/ferias/services.py:638-658,723-749`; `app/docs/BACKLOG.md:2316-2317`.
-- Se dois POSTs válidos alterarem o mesmo AG sucessivamente de 10 para 14 e depois 20 dias, o resultado é 20 dias, com `dias_concedidos` acrescido de 10 sobre o original. A janela anterior é limpa pela origem. Se o primeiro ato tornar as férias iniciadas, o segundo será recusado. `app/ferias/services.py:725-748`.
-- A tela admite duas edições sucessivas porque envia somente início e dias, sem versão. A regra para rejeitar um segundo POST baseado numa tela antiga não foi encontrada [nao verificado]. `app/templates/ferias/_secao_colab.html:127-137`.
-- **Residual cross-PA:** AGs distintos em PAs distintos do mesmo colaborador podem passar pelo veto antes de qualquer nova ausência estar visível. A constraint impede duas ausências vivas de férias para o mesmo dia, mas o AG concorrente pode permanecer gravado sem parte do espelho, com a recusa encaminhada à pauta. `app/ferias/models.py:396-449,456-459`; `app/ponto/models.py:831-846`; `app/ponto/services/ausencia.py:475-486,705-724,1610-1632`. Reprodução e ocorrência produtiva [nao verificado].
-
-### Caminho e trilha
-
-Gestão de Férias, clique no colaborador, drawer e botão Editar. `app/templates/base.html:254`; `app/templates/ferias/_tabela_ferias.html:24,36`; `app/templates/ferias/lista.html:78-82`; `app/ferias/views.py:852-862`; `app/templates/ferias/_secao_colab.html:127-137`; `app/ferias/urls.py:22`.
-
-A remarcação comum ainda não grava a trilha do AG. `app/ferias/views.py:744-757`; `app/ferias/services.py:758-762`. O autor real da operação é `request.user`. Ausências derivadas e respectivas trilhas de criação usam o autor original `agendado_por`. `app/ferias/views.py:711`; `app/ferias/models.py:320-322`; `app/ponto/services/ausencia.py:1615-1620,726-740`.
-
-Cancelamento admin e correção de concluídas chamam `registrar_log`. A correção de datas já possui a alternativa obrigatória `_trilha`, que chama `core.observ.evento` dentro da transação e desfaz a escrita se retornar `None`. `app/ferias/views.py:410-417,459-465,534-550`; `app/ferias/services.py:460-468`; `app/core/observ.py:94-153`.
-
-### Desenho
-
-1. Trilha da remarcação no escritor comum, com ator real, motivo, datas/dias/status e concedidos antes/depois sob a mesma trava. Aproveitar `_trilha`. Traduzir falha para mensagem usando `_resp`. `app/ferias/services.py:460-468,711-762`; `app/ferias/views.py:534-550,718-722`.
-2. Para o residual cross-PA, reaproveitar a chave advisory de colaborador existente antes de AG→PA→Ausência. Tomar a chave também nas entradas criadoras de janela, inclusive composição gozo/abono e aprovação. `app/ferias/services.py:297-300,471-487,526-527,574-575,723-724,772-783`. Não adquirir a chave indiscriminadamente em `_travar_periodo`, pois a reversão de realinhamento já entra com PAs travados e inverteria a ordem. `app/ferias/management/commands/realinhar_concedidos_ferias.py:125-132`; `app/ferias/services.py:228-230`.
-3. Provar por `TransactionTestCase`, duas conexões independentes, barreira determinística. Casos mesmo AG, cross-PA sobreposto, remarcação versus criação e falha na trilha. Mutantes removendo advisory, relendo foto, alterando autor, omitindo `_trilha` ou deslocando-a para depois do commit. Testes existentes de foto velha e SQL de uma conexão não demonstram concorrência real. `app/ferias/test_cancelar_2x.py:227-250`; `app/ferias/test_hj090_volta7.py:150-194,260-272`; `app/ferias/tests/test_atomicidade_da_porta.py:28-45`; `app/docs/BACKLOG.md:2550`.
-
-### Medição
-
-`ferias_concedidos_x_soma()` e `ferias_espelho_x_agendamento()` já são consultas de leitura. `app/ferias/services.py:116-165`.
-
-Consultar pares de AGs não cancelados com colaborador igual, PA diferente, e `a.data_inicio <= b.data_fim` e `a.data_fim >= b.data_inicio`. Contar colabs distintos e dias da interseção. Campos existentes em `app/ferias/models.py:119-132,309-329`. Mede anomalias presentes.
-
-Consultar `LogAuditoria.objects.filter(modelo='AgendamentoFerias',acao='editar').values('objeto_id','usuario_id','descricao','valor_antes','valor_depois','criado_em')`, campos `app/core/models.py:295-307`. Mede trilhas existentes. Remarcações sem trilha não são reconstituíveis com exatidão, pois AG tem `criado_em` e não possui timestamp de edição. `app/ferias/models.py:309-329`. Quantidade em produção [nao verificado].
-
-Lei suficiente para integridade e trilha é L-007 e LEI-AKITA 7. `app/docs/LEIS.md:65`; `CLAUDE.md:26-30`. A decisão sobre rejeitar POST antigo, caso se queira alterar o comportamento atual de última remarcação válida, carece de resposta escrita identificada [nao verificado]. A decisão de abrir obra depende das medidas da ENTRADA-DE-OBRA. `CLAUDE.md:233-238`.
-
-## 19/12 18:33 · sessao 31fc52d8eeff · - · - · origem=Ronald (tmux)
-
-**Item 1 continua aberto.** `app/api/views.py:1112-1116` retorna `status` cru e `status_display` por mapa legado. O GET autenticado pertence ao titular (`:952-960`), lista todos os estados visíveis na janela ou com pergunta viva, excluindo módulos internos e chamados silenciados (`app/chamados/services/janela_colab.py:49-74`).
-
-A fonte adequada da espera é `app/chamados/services/verbos.py:114-123,162-167`. Alterar `status_display` para essa fonte preserva os códigos e a regra de `pode_responder` (`app/api/views.py:1122`). Dependências do texto literal no APK [nao verificado].
-
-A mensageria transmite três campos crus:
-
-- `status_local` em pendências (`app/api/views_mensageria.py:430`). O consumidor usa `verbo == 'cobrar'` (`mensageria/nucleo/management/commands/cobrar.py:50-85`).
-- `situacao` na consulta da pessoa (`app/api/views_mensageria.py:1101`).
-- `estado` no histórico do chamado (`app/chamados/services/historico.py:158`, `app/api/views_mensageria.py:2189`).
-
-Os últimos dois passam ao contexto da IA (`mensageria/nucleo/ferramentas.py:698-704,1005-1008`, `mensageria/nucleo/copiloto.py:379`). O texto efetivamente recebido pela pessoa [nao verificado]. Preservar esses campos e acrescentar o rótulo derivado mantém as comparações conhecidas.
-
-**Leitores adicionais do censo**
-
-- Calendário do colaborador. O título do link imprime `ticket_falta.status` cru (`app/colaboradores/services/calendario.py:556,559`; `app/templates/colaboradores/partials/_calendario_grade.html:120`). A mesma grade integra calendário, drawer e relatório de furos.
-- Auditoria e cronologia. O escritor registra `status %s -> %s via %s` (`app/chamados/models.py:330-333`). A descrição aparece na auditoria (`app/templates/core/log_auditoria.html:73`) e nos eventos enviados à mensageria (`app/chamados/services/historico.py:92,197-214`).
-
-**Teste proposto:** GET para os sete estados, conferindo código cru, `status_display == rotulo_para_pessoa(st)[0]` e `pode_responder` inalterado. Um patch da função de rótulo com resultado sentinela prova delegação. Cobriria mapa legado, substituição acidental do código, mapa copiado e alteração indevida da regra de resposta. Base em `app/api/tests/test_chamados_v2_destino.py:18-58`. A classe de erro de mapa de exibição já teve cura equivalente para Ausencia (`app/api/tests/test_a4_ausencia_aberta_api.py:92-101`).
-
-Leis aplicáveis L-002 (`app/docs/LEIS.md:60`), L-007 (`:65`) e L7 (`app/docs/LEIS-UI.md:78`). Quantidade afetada em produção [nao verificado].
-
-_5196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5198 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
