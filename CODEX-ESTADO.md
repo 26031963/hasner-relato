@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:59** · publicado em **19/12/2026 19:59** (UTC-3)
+> Ultima resposta processada: **19/12/2026 20:02** · publicado em **19/12/2026 20:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 20:02 · sessao 19412febb306 · - · - · origem=Ronald (tmux)
+
+**Selos existentes e ampliação P3**
+
+- **Aresta proibida:** o `@nao-importa` já impede a folha de importar o motor e distingue a leitura autorizada da régua CCT. A cobertura é parcial, por importação. `app/core/tests/test_selo_bolha_nao_importa.py:27-65`.
+- **Ciclo entre autoridades:** há algoritmo de percurso de dependências com detecção de ciclo para crons, reutilizável para o grafo das perguntas. A guarda sobre autoridades permanece [nao verificado]. `app/chamados/tests/test_contract_crons.py:463-471`.
+- **Leitor que recalcula:** a guarda `fora_da_autoridade` já detecta padrões proibidos. Atualmente isenta arquivos inteiros contendo pendências ou autoridades. `app/ponto/tests/test_contract_juiz_celula.py:48-60`. O classificador AST de chamados distingue formas de recálculo, leitura e escrita, inclusive templates, verificando contagem individual e declarações mortas. `app/chamados/tests/test_e3_catraca_respondedores.py:403-458,485-505,658-679`.
+- **Respondedor sem chamador:** existe guarda explícita contra o retorno de `minutos_realizados_do_dia`, mediante inspeção AST das definições e prova de universo. `app/ponto/tests/test_realizado_do_dia_autoridade.py:176-195`. Há ainda censo de órfãos da superfície de batidas, com mutante dedicado. `bin/esmeril_batida_censo.py:203-221`, `bin/tests/test_esmeril_batida_censo.sh:111-120`.
+
+**Menor extensão existente**
+
+O resolvedor `le_o_juiz` do diagrama já reconhece referências por arquivo e símbolo, aliases, imports relativos e reexportações. `app/core/management/commands/gerar_diagrama.py:533-576`. A P3 pode estender esse resolvedor para produzir arestas por função e reaproveitar `classificar_pendente`, que já identifica o escopo onde a pergunta é respondida. `app/core/management/commands/gerar_diagrama.py:579-607`.
+
+A insuficiência atual está expressa no código. O índice recolhe imports do arquivo inteiro e uma leitura em nível de módulo pode corresponder a mero import. `app/core/management/commands/gerar_diagrama.py:520-529,575-576`. Os mutantes existentes cobrem aliases, homônimos, escopo e novos leitores. `app/core/tests/test_selo_diagrama_do_codigo.py:187-259`.
+
+A catraca existente oferece precedentes para dívida nominal que encolhe, baixa obrigatória no mesmo commit, mutação em memória e registro de desconhecidos. `app/ponto/tests/test_contract_juiz_celula.py:70-82,103-110`, `app/chamados/tests/test_e3_catraca_respondedores.py:437-458,491-495`, `app/core/management/commands/gerar_diagrama.py:587-607`.
+
+**Contagem comprovada**
+
+Dois recálculos expressamente classificados como vivos no ADR, FE05 e HL31. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:49-52`, `app/ferias/models.py:233-234`, `app/templates/ferias/saldo.html:46`, `app/holerite/views.py:397-413,1079`, `app/holerite/matriz.py:379-380`. Totais exaustivos por selo [nao verificado].
+
+O verde da catraca com essas dívidas nominais ainda abertas é distinto do verde estrutural, que requer exceções vazias. `app/core/contratos_estruturais.py:21-31`. O contrato a estender é “um juiz por pergunta”, preservando o universo de vinte células da matriz. `app/core/contratos_estruturais.py:7-19,45-59`.
+
+Leitura encerrada sem alterações de arquivos ou execução dos selos.
+
+## 19/12 20:02 · sessao eac9f62b18b7 · - · - · origem=Ronald (tmux)
+
+### Obras vivas e autorização
+
+- A P3 já possui escopo autorizado e lugar na raia INSTRUMENTO. P4 migra uma pergunta por vez. `app/docs/BACKLOG.md:9,2402`, `app/docs/PROMPTS.md:3602`, `app/docs/CORTES.md:863-866`.
+- **REGISTRO-LIMPO** compartilha comprovadamente `app/core/juizes.py`. Sua atuação recai sobre `PENDENTES`. Serializar alterações nesse arquivo. O BACKLOG é a fonte única das obras, conforme corte específico. `app/docs/BACKLOG.md:2918`, `app/docs/CORTES.md:800,809`, `app/docs/PROMPTS.md:3573`.
+- **COMPETENCIA-PAGA-UM-JUIZ** possui autoridade nova autorizada e menciona `juizes.py` entre seus arquivos. A identidade exata desse caminho e o diff vivo estão [nao verificado]. `app/docs/BACKLOG.md:2546`, `app/docs/PROMPTS.md:2328`.
+- **ESMERIL-V2** contempla import-linter e mutantes das autoridades, mas está registrada sem autorização para construir. A P3 aproveita os selos existentes. `app/docs/BACKLOG.md:9,1943`.
+- DIA, INTERVALO, ABONO, VINCULO e COMP são cruzamentos potenciais da migração P4. A guarda P3 pode operar sobre metadados, leitores estruturais e mutantes sintéticos. `app/docs/BACKLOG.md:1929,1953,2326,2546,2923`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:60-76`.
+
+### Cláusula pétrea
+
+`app/core/juizes.py`, `app/core/contratos_estruturais.py`, `app/core/mapa/contrato.py`, `bin/gerar_mapa*.py` e testes Django ficam fora da lista pétrea. Um eventual teste em `bin/tests/` deve ser conferido pelo seu conteúdo, pois nomear arquivos da lista fechada o inclui na pétrea. `CLAUDE.md:293-305`, `bin/codex_pergunta.sh:317-359`.
+
+Registrar camada e composição de autoridade já registrada representa zero juízes novos. Inscrever uma autoridade anteriormente ausente do registro aciona a TRAVA, inclusive se sua implementação já existir. `CLAUDE.md:70-72`, `app/docs/LEIS.md:69`, `app/docs/BACKLOG.md:1752`.
+
+### Entrada de obra
+
+1. Já faz parcialmente, pelas guardas de juiz único e existência. Os quatro selos integrados continuam previstos para P3. `app/docs/LEIS.md:60,139`, `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:66-76`.
+2. Há dois recálculos vivos explicitamente reconhecidos pelo ADR. Os 35 IDs são o lote P4. Impacto atual por colaborador, dia, minuto ou real e total de violações [nao verificado]. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:49-64`.
+3. Cabe na origem, estendendo registro e guardas estruturais. `app/docs/LEIS.md:59-60,139`.
+4. A quarta pergunta está escrita no corte de 19/12. Se a obra muda ou consome juiz, célula ou entrada ainda em unificação por outra obra, vira fatia da dona. Metadados e guardas de autoridades existentes permitem o recorte P3. A interseção com REGISTRO-LIMPO exige serialização. `app/docs/CORTES.md:855-857`, `app/docs/BACKLOG.md:2918`, `app/docs/PROMPTS.md:3573`.
+
+**Perguntas de lei: zero.** L-001, L-002, L-007, L-011, L-025, L-110, L-111, L-117, L-118, L-123 e o corte B respondem ao escopo da guarda. `app/docs/LEIS.md:59-60,65,69,76,138-141,146`, `app/docs/CORTES.md:863-866`.
 
 ## 19/12 19:59 · sessao b77829930aeb · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1670,259 +1720,4 @@ O corte vigente determina o orquestrador sobre o registro do job, proíbe constr
 
 Nenhuma execução ou alteração de arquivo efetuada.
 
-## 19/12 19:31 · sessao c70d72ae2ba4 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a prioridade das vagas e a abrangencia do bloqueio de obras novas | onde: app/docs/CORTES.md:822, app/docs/RELATO.md:6456-6457
-
-## DIVERGENCIA
-
-1. **Prioridade das três leituras.** O item (2) dá preferência às leituras quando houver espera de pista superior a 30 minutos. A ORDEM-VIVA-1912-1012 reserva a primeira vaga à cadeia SELOS-LENTOS → B3 → ESMERIL e à PISTA-PESO, quando houver passo andável. O aval altera essa precedência sem declarar `corte Ronald`. (`app/docs/CORTES.md:822`, `CLAUDE.md:208-212`, `.claude/skills/fila-e-dossie/SKILL.md:16-35`)
-
-2. **Bloqueio indiscriminado de obras novas.** O item (2) retém qualquer obra nova admitida pela ENTRADA-DE-OBRA. PECA-E-PISTA restringe esse bloqueio à fila livre, preservando o topo da ORDEM VIVA. A definição vigente de pista cheia exige ocupação confirmada nas duas pistas. A espera de um job por 30 minutos é um critério diferente. (`app/docs/PROMPTS.md:3906`, `app/docs/RELATO.md:6456-6457`, `app/docs/BACKLOG.md:3389`)
-
-## NOTA — conferência dos estados
-
-| Item do aval | Conferência |
-|---|---|
-| DIA-DA-BATIDA | Confere. dna1 está verificada sem bloqueio, aguardando INTERVALO, rebase, baixa da catraca, inteira e opus final. (x_2, PROXIMO, 19/12 18:11) |
-| Seis desenhos do censo_16 | Já entregues. O V4 preserva expressamente os desenhos colhidos. (`app/docs/RELATO.md:1494-1496`, `app/docs/CORTES.md:836`) |
-| ESMERIL, a13 em voo | Confere. Treze mutantes mortos, volta aguardando VM. Pouso ainda pendente. (x_2, PROXIMO e RUNNER, 19/12 19:17) | [nao verificado]
-| Congelamento da 3b | Confere para o construtor sobre o wrapper antigo. O corte das 13:45 autorizou o objetivo do orquestrador sobre o runner, condicionado ao pouso do registro do job. (`app/docs/CORTES.md:754-757`) |
-| Etapas 3, 4 e 5 | Confere. Orquestrador, isolamento da volta e isolamento da inteira. Todas ainda sem início registrado. (x_2, RUNNER.md, 19:17) |
-| PIRAMIDE P0 fechado | Confere. 1.031 faces, diferença zero, 124 fichas com dinheiro correspondentes a 216 faces. O PROXIMO está desatualizado. (x_2, RELATO:424, leitura_c19 e PROXIMO) |
-| Dial 2 | Confere. (`bin/codex_vagas.conf:1`, `app/docs/CORTES.md:790`) |
-| Espera superior a 30 minutos e custo de 0,1 a 0,25% por rodada | [nao verificado] |
-
-## NOTA — conformidade com as demais leis
-
-- **L-117 e PARADA 3.** O rascunho solicitado para P1 é compatível com a moratória. Cada pergunta publicada precisa demonstrar a lacuna real, citar as leis candidatas e explicar por que elas não respondem. Questão resolvida pela lei escrita recebe `DECIDIDO PELA LEI`. (`app/docs/LEIS.md:140`, `CLAUDE.md:193-203,219-228`)
-- **PARADA 2, 4 e 5.** As leituras são permitidas. Eventual ampliação do `!`, pergunta de desenho ou liberação de B3 segue seu rito próprio. O encaixe técnico cabe ao Code. (`CLAUDE.md:190-192`, `.claude/skills/paradas-e-avais/SKILL.md:20-44`)
-- **ENTRADA-DE-OBRA.** Incluir a quarta pergunta sobre peça padrão de mercado. O x_2 também registra ENTRADA-E-LACO-POR-CLASSE-1912-1600, cujo texto integral está [nao verificado]. (`app/docs/PROMPTS.md:3906`, x_2 CORTES:852)
-- **DOSSIE-ANTES-DO-CONSTRUTOR.** O objetivo de abrir a fatia seguinte imediatamente exige dossiê completo, conferido, pré-requisitos pousados e vaga disponível. (`.claude/skills/fila-e-dossie/SKILL.md:32-35`)
-- **Registros.** A atualização do PROXIMO e as perguntas no RELATO cabem ao Code na colheita. (`.claude/skills/codex-e-agentes/SKILL.md:16-21`, `CLAUDE.md:204-207`)
-
-## O que entregar às três leituras
-
-### A. DIA-DA-BATIDA-JUIZ-UNICO
-
-- **censo_16 integral**, com as dez fatias, autoridades, leitores, REDs e as duas catracas compartilhadas. O trecho fornecido termina no sítio 4. (x_2, censo_16 resumo)
-- Laudos **desenho_a e desenho_b**, cobrindo os sítios 5, 6, 7, 11, 15 e 16. (`app/docs/RELATO.md:1483,1494-1496`)
-- Dossiês e laudos da prop4 e dna1, inventário dos arquivos em voo na INTERVALO e situação atual das duas catracas. A lista exata das fatias ainda sem construtor está [nao verificado]. (x_2, PROXIMO, 14:03-18:11)
-- V4 integral, casos de origem da MOTOR, contraexemplos n1v/n1y e quatro invariantes. (`app/docs/CORTES.md:829,834-839`)
-
-**Entrega esperada:** dossiê por fatia restante, com trechos de código, censo fechado, contrato de entrada, matriz RED, padrão, dependências e perguntas de lei. (`.claude/skills/fila-e-dossie/SKILL.md:32-35`, x_2, CONSTRUTOR-COM-RECORTE)
-
-### B. ESMERIL-DA-FABRICA
-
-- **mapa_runner/r.md integral**, **fatia3b_contrato/r.md**, dossiê do registro do job e RUNNER.md atualizado. (`app/docs/BACKLOG.md:2985`, `app/docs/RELATO.md:6933`, x_2, RUNNER.md)
-- Cortes do registro, orquestrador, ESTOQUE-PARADO e V2 da volta. Incluir diff e laudos da a13 disponíveis na colheita. (`app/docs/CORTES.md:748,754-757,787`, x_2, CORTES:860 e PROXIMO)
-- Referências já medidas para os contratos: 276 turnos e 1,208 ponto de cota em 99 minutos, 341 minutos perdidos na volta e 166 na inteira. (x_2, RUNNER.md)
-
-**Entrega esperada:** três contratos com responsáveis, dependências, falhas, limites, medidas de aceite e desligamento, preservando a política nos juízes. (`.claude/skills/fila-e-dossie/SKILL.md:36`, `app/docs/CORTES.md:748,754-757`)
-
-### C. PIRAMIDE-DOS-JUIZES
-
-- Aval original com as quatro camadas e etapas P0–P4. (`app/docs/PROMPTS.md:3602`)
-- **leitura_c19 integral**, manifesto c16 e deltas c5/c14, fichas da c15 e mapa consolidado das perguntas, juízes e consumidores. (x_2, leitura_c19)
-- RELATO:424 vivo e leis existentes sobre autoridade, célula soberana e escritor único. (x_2, RELATO:424, `CLAUDE.md:12-28`, `app/docs/LEIS.md:71`)
-
-**Entrega esperada:** perguntas de lei de camada com juízes identificados, lacuna demonstrada, duas opções e seus custos. Preservar as ressalvas existentes sobre leitores exaustivos, despachos dinâmicos, cliente móvel e produção [nao verificado]. (x_2, leitura_c19, `CLAUDE.md:199-203,220-221`)
-
-**Cuidado comum aos três despachos:** entregar recortes completos em lotes. O wrapper limita o conjunto dos anexos raspados a 300.000 bytes, com possibilidade de truncamento da evidência. (`bin/codex_pergunta.sh:948-952`)
-
-
-
-## 19/12 19:25 · sessao 7db0c16f31d5 · O38 · leitura · origem=Code
-
-RESUMO: achado | proximo: medir os desfechos e corrigir o retorno na origem | onde: app/chamados/services/validacao.py:912
-
-## 1. JÁ FAZ?
-
-**Parcialmente. O38 continua procedente.** A casca web já informa recusas, mas o serviço ainda termina com “Pergunta validada e ponto gravado no espelho” mesmo quando a resposta pertence ao ramo `escolha`, cuja resolução ocorre sem criar Batida. `app/chamados/services/acoes_disputa.py:42-74`, `app/chamados/services/validacao.py:912-913`, `app/chamados/services/materializacao.py:1865-1884`.
-
-Os outros dois requisitos continuam pendentes. O fio informa quantas respostas aguardam validação, sem identificar explicitamente cada marco e PK, e cada toast cria uma nova caixa. `app/chamados/services/explicador.py:193-195`, `app/templates/chamados/partials/modal_fio.html:473-489`, `app/templates/core/_dialogo.html:35-43`.
-
-## 2. QUANTO AFETA?
-
-O registro histórico encontrou 105 perguntas validadas sem `materializada_em`, das quais 90 em disputas abertas. Eram 52 do universo-alvo do materializador e 53 fora dele. `app/docs/BACKLOG.md:1499`.
-
-A incidência atual em produção está [nao verificado].
-
-### Consulta somente leitura
-
-Primeiro, reproduzir a contagem histórica e medir o universo vigente pela sequência de decisões. Campos confirmados em `app/chamados/models.py:3020-3052`, `:3170-3173`, `:4165-4227`, `:4295-4320` e `app/ponto/models.py:45-49`, `:72`.
-
-```python
-from django.db.models import Exists, OuterRef, Count
-from chamados.models import PerguntaDisputa as P
-from ponto.models import Batida
-
-historico = P.objects.filter(
-    validada_em__isnull=False,
-    materializada_em__isnull=True,
-)
-print(historico.count())
-print(historico.filter(disputa__fechada_em__isnull=True).count())
-
-vigentes = P.objects.filter(P.q_validada_pelo_ato()).annotate(
-    tem_batida=Exists(
-        Batida.objects.filter(
-            pergunta_origem_id=OuterRef('pk'),
-            retratada_em__isnull=True,
-        )
-    )
-)
-
-print(list(vigentes.values(
-    'tipo_resposta', 'motivo', 'via_resolucao',
-    'tem_batida', 'recusa_motivo',
-).annotate(
-    perguntas=Count('pk'),
-    pessoas=Count('colaborador_id', distinct=True),
-)))
-```
-
-A ausência de FK é um indicador de investigação. O vínculo poderá faltar em registros históricos, e a batida pode ter sido registrada anteriormente. `app/ponto/models.py:45-49`, `app/chamados/services/materializacao.py:1567-1581`.
-
-Para medir o lastro efetivo, já existe um censo somente leitura que distingue ausência de plantio, plantio fora do slot e slot não derivável. `app/chamados/services/vigia_carimbo.py:52-79`, `:114-144`.
-
-```python
-from chamados.services.vigia_carimbo import censo
-
-print(censo())
-```
-
-Para contar tentativas recusadas, cruzar a trilha existente com as perguntas. `app/core/models.py:295-307`, `app/chamados/services/validacao.py:872-889`, `app/chamados/services/acoes_disputa.py:29-32`.
-
-```python
-from core.models import LogAuditoria
-
-print(list(LogAuditoria.objects.filter(
-    modelo='PerguntaDisputa',
-    acao__in=[
-        'val_perg_disp',
-        'val_perg_nao_gravou',
-        'validacao_devolvida',
-        'validar_pergunta_plantio_mudou',
-        'veto_competencia_do_fato',
-    ],
-).values('acao').annotate(
-    tentativas=Count('pk'),
-    perguntas=Count('objeto_id', distinct=True),
-)))
-```
-
-Para o caso nominal 25092, consultar também `FechamentoMensal` pelo mês e ano retornados por `janela_atual(data_evento, empresa)`, `PeriodoFechado` da mesma empresa e as Batidas do slot. A guarda de plantio consulta o status mensal, enquanto a tranca do dia consulta o período da empresa. `app/ponto/models.py:403-415`, `:956-985`, `app/ponto/janelas.py:72-75`, `:87-104`, `app/chamados/juizes.py:2337-2355`.
-
-Quantidade de toasts efetivamente apresentados ao DP [nao verificado]. A trilha registra operações e recusas, e o toast é produzido no navegador. `app/core/model​s.py:295-307`, `app/templates/core/_dialogo.html:78-86`.
-
-## 3. CABE NA ORIGEM?
-
-**Sim, para o defeito de comunicação.** O materializador já conhece a Batida retornada, a criação naquele toque, o reuso e o motivo da recusa. A validação descarta parte dessas informações antes de compor sua mensagem. `app/ponto/registro_batida.py:171-230`, `app/chamados/services/materializacao.py:1576-1581`, `:1685-1708`, `app/chamados/services/validacao.py:835-865`.
-
-A cura proposta é devolver o desfecho efetivo por pergunta e fazer todas as cascas consumirem esse resultado. Juízes novos previstos = 0. `app/docs/BACKLOG.md:1499`, `app/docs/LEIS.md:59-61`.
-
-## 4. DEPENDE DE JUIZ EM OBRA?
-
-**Consome autoridades envolvidas em obras vivas. A correção do aviso pode ser construída preservando essas autoridades.** `app/chamados/services/materializacao.py:509-565`, `:856-931`, `:1683-1689`.
-
-| Obra viva | Interseção com O38 |
-|---|---|
-| ROTULO-APLICADA-SEM-BATIDA | Sobreposição direta. A testemunha ainda devolve `aplicada` pelo carimbo. A obra registrou 361 perguntas de 88 colaboradores. `app/chamados/services/materializacao.py:970-975`, `app/docs/BACKLOG.md:2520`. |
-| COMPETENCIA-PAGA-UM-JUIZ | A validação consome K6 e F6. Preservar as guardas e seus retornos durante a correção textual. `app/chamados/services/validacao.py:214-240`, `app/docs/BACKLOG.md:2546`. |
-| INTERVALO-PRE-ASSINALADO-CONTRATO / DIA-DA-BATIDA-JUIZ-UNICO | O plantio consome o juiz do par, os marcos da célula e o dia do turno. `app/chamados/services/validacao.py:657-688`, `app/chamados/services/materializacao.py:509-565`, `:1683-1689`, `app/docs/BACKLOG.md:1929`, `:2923`. |
-| VINCULO-DE-HOJE-FORA-DO-CENSO / O50-CELULA-APOS-DESLIGAMENTO / BUG-ORFAO-COM-PAR | A declaração consome a grade e a identidade do fato. A validação verifica o encerramento por desligamento. `app/chamados/services/declaracao_texto.py:87-113`, `app/chamados/services/validacao.py:761-763`, `app/docs/BACKLOG.md:1513`, `:1953`, `:3448`. |
-| ABONO-LE-O-CATALOGO / AVISO-ABONO-EM-DIA-TRABALHADO | Interseção pelos efeitos de ausência. A escolha pode declarar falta pela porta existente. `app/chamados/services/materializacao.py:1064-1087`, `:1873-1884`, `app/docs/BACKLOG.md:2326`, `:2920`. |
-| FOLGA-TRABALHADA-RESOLVE | O aceite de folga já decide o dia por porta própria e tem mensagens próprias. `app/chamados/services/validacao.py:514-541`, `:577-587`, `app/docs/BACKLOG.md:1159`. |
-| A4-PUSH-E-BOTAO-DA-ESPERA | Pertence à comunicação das esperas de ausência. Dependência direta da validação de resposta [nao verificado]. `app/docs/BACKLOG.md:3485`. |
-
-**Classe parcialmente curada em outras obras.** O39 absorveu o item (a) de O38, mas O44 suspendeu O39 e alterou a regra da tranca. O199 curou o aceite de folga. O261 devolve a validação de horário recusada quando a pergunta continua pendente. `app/docs/BACKLOG.md:1500`, `:1505`, `:1654`, `app/chamados/services/validacao.py:243-265`.
-
----
-
-## 5. As portas até o aviso
-
-| Porta | Caminho e resultado visível |
-|---|---|
-| Web, detalhe do chamado | Exige pergunta pertencente ao cartão e disputa aberta. Chama `acao_validar_pergunta`, que traduz a recusa e devolve mensagem por HX-Trigger ou redirect. `app/chamados/views.py:407-452`, `:516-535`, `app/chamados/services/acoes_disputa.py:13-74`. |
-| Modal e fio | Compartilham `processar_post_fio`. Aceitam inclusive pergunta viva em disputa fechada, com `sem_reabrir`. Usam o mesmo adaptador do serviço. `app/chamados/views.py:694-709`, `:904-989`, `app/chamados/services/fio.py:845-889`. |
-| Lote classe A | Conta validações pelo ato persistido. Contudo, usa o tipo do aviso para determinar `nao_gravados`. Uma gravação bem-sucedida com aviso de irmã travada pode entrar nessa lista. `app/chamados/services/validacao.py:1208-1226`, `app/chamados/services/acoes_disputa.py:68-74`. |
-| Tela do lote | Mostra motivos dos recusados, mas somente referências dos `nao_gravados`. O copiloto ignora esta última lista e pode anunciar “Todos entraram”. `app/templates/chamados/partials/_lote_preview.html:6-10`, `app/templates/core/_copiloto.html:248-258`. |
-| Validação inline | Conta pelo tipo `sucesso`. Quando há sucesso parcial, o texto final omite avisos dos demais itens. `app/chamados/views_cobrar.py:204-232`, `app/templates/chamados/partials/_lista_chamados.html:150-172`. |
-| Veredito da célula | `resolver_horario` consulta as guardas de competência, chama `validar_pergunta` com `somente_pergunta=True` e devolve `ok` mais os erros concatenados ou `msg`. `app/ponto/services/veredito_celula.py:259-315`, `app/ponto/views.py:3550-3553`. |
-| Declaração por texto | O serviço chama `validar_pergunta`, mas descarta `erros`, `devolvida` e `irmas`. O detalhe mostra somente `msg`. Uma recusa cujo motivo esteja em `erros` perde a explicação. `app/chamados/services/declaracao_texto.py:745-749`, `app/chamados/views.py:510-514`. |
-| Declaração pelo modal | **Botão sem ação correspondente.** O formulário posta `aplicar_declaracao_texto`, mas o roteador do fio não trata essa ação e cai em “Nada a fazer.” `app/templates/chamados/partials/modal_fio.html:138-145`, `app/chamados/views.py:986-989`, `app/chamados/services/fio.py:760-819`, `:981-1019`. |
-| Correção de resposta | Também chama a validação central, mas substitui o sucesso pela frase fixa de horário corrigido e gravado, perdendo a informação de reuso. `app/chamados/services/acoes_disputa.py:439-455`. |
-
-Há ainda dois consumidores sem toast do DP. A API de foto conta `r.ok`, e o comando `validar_classe_a` agrega resultados e exige autor existente. `app/api/foto_recebida.py:92-99`, `app/chamados/management/commands/validar_classe_a.py:105-138`.
-
-## 6. Cada desfecho do serviço
-
-| Desfecho | Serviço e aviso atual | Corresponde ao fato? |
-|---|---|---|
-| Batida nova | `ok=True`, `estado=validada`, “ponto gravado no espelho”. `app/chamados/services/validacao.py:912-913`. | Sim, quando a Batida foi efetivamente criada. `app/ponto/registro_batida.py:223-230`. |
-| Batida reaproveitada | `ok=True`, `ja_no_espelho`, mensagem de que a batida já existia. `app/chamados/services/validacao.py:903-907`. | Geralmente sim. Há risco de atribuir à principal o primeiro reuso de uma irmã, pois a lista é agregada. `app/chamados/services/validacao.py:863-864`. |
-| Escolha sem Batida | Materializador retorna `True` por resolução da escolha, podendo declarar ausência. A validação anuncia ponto gravado. `app/chamados/services/materializacao.py:1865-1884`, `app/chamados/services/validacao.py:912-913`. | **Não. Defeito confirmado por desenho.** |
-| Pergunta previamente materializada | A unidade e o lote pulam o plantio. A validação pode chegar ao sucesso genérico. `app/chamados/services/validacao.py:829-835`, `app/chamados/services/materializacao.py:2479-2488`. | O carimbo sozinho é insuficiente para afirmar gravação. |
-| Competência trancada, `PeriodoFechado` | O44 permite o toque humano na validação geral. O Resolver dia, por sua vez, retorna `False, 'Competência trancada.'` pela guarda própria. `app/chamados/services/materializacao.py:2178-2180`, `app/ponto/services/veredito_celula.py:262-267`. | A regra atual distingue os caminhos. Os testes expressamente exigem que a tranca isolada permita a validação geral. `app/chamados/tests/test_validacao_respeita_tranca.py:57-80`. |
-| Competência aprovada/exportada, F6 | `registrar_batida` retorna `(None, motivo)` com “reabra antes de ajustar”. A validação devolve `nao_gravou`, podendo desfazer o carimbo. `app/ponto/janelas.py:100-104`, `app/ponto/registro_batida.py:205-210`, `app/chamados/services/validacao.py:881-896`. | A recusa aparece, mas o catálogo afirma “a validacao existe” inclusive quando o prefixo diz que a validação foi devolvida. `app/chamados/catalogo/recusa.py:54-59`, `app/chamados/services/acoes_disputa.py:45-51`. |
-| Competência entregue, K6 | Retorno `ok=False`, `bloqueada_competencia_entregue`, motivo e indicação de Pauta DP. Guarda específica das metades de intervalo na validação geral. `app/chamados/services/validacao.py:214-240`, `app/chamados/services/materializacao.py:872-894`. | Sim, a guarda fala expressamente e precede o carimbo. |
-| Colisão | O registro recusa com motivo. O materializador pode encerrar pela via `fato_ocupado` quando o carimbo é aceito, ou manter a pergunta pendente. `app/ponto/registro_batida.py:213-220`, `app/chamados/services/materializacao.py:1921-1933`, `app/chamados/models.py:3846-3852`. | A tela informa a colisão. A instrução “depois valide novamente” é inadequada quando a pergunta ficou terminal e já validada. `app/chamados/catalogo/recusa.py:85-89`, `app/chamados/services/validacao.py:781-783`. |
-| Disputa fechada | Detalhe local recusa. Fio e Resolver podem validar uma pergunta ainda viva. O retorno do materializador contém `disputa_fechada`, que a validação central não propaga. `app/chamados/services/validacao.py:765-772`, `app/chamados/services/fio.py:845-889`, `app/ponto/services/veredito_celula.py:278-315`, `app/chamados/services/materializacao.py:2495-2501`. | A mensagem pode informar corretamente a validação, porém omite a situação final da disputa. |
-| Sem autor | `validar_pergunta` admite `autor=None` no carimbo. Os dois campos de autoria são anuláveis. `Disputa.fechar()` exige autor e pode levantar `ValueError` depois da validação/materialização. `app/chamados/services/validacao.py:165-180`, `app/chamados/models.py:4295-4301`, `:4852-4857`, `:2240-2241`. | Falta retorno específico `sem_autor` na porta central. A execução sem autor pelas telas autenticadas está [nao verificado]. O comando já recusa autor inexistente. `app/chamados/management/commands/validar_classe_a.py:105-109`. |
-| Recusa genérica do registro | Exceções e reprovações viram `erros`; `_carimbar_recusa` registra o motivo. A web traduz pelo catálogo, a célula mostra o erro cru e a declaração perde o detalhe. `app/chamados/services/materializacao.py:2249-2265`, `app/chamados/catalogo/recusa.py:96-107`, `app/ponto/services/veredito_celula.py:315`, `app/chamados/services/declaracao_texto.py:749`. | Parcial. A informação existe na origem e se perde em consumidores. |
-| Projeção adiada | A validação grava ato e coluna juntos e emite `EventoCelula`. O consumidor roda pelo cron a cada minuto e pode deixar o evento pendente para nova passada. `app/chamados/models.py:5328-5355`, `:4043-4064`, `app/config/crons.py:429`, `app/chamados/reconciliador.py:1722-1732`. | A validação não informa o estado da projeção ao DP. Falhas do recálculo mensal também ficam em log. `app/ponto/services/fechamento.py:2285-2299`, `app/chamados/services/validacao.py:912-913`. |
-
-O RED original precisa distinguir **tranca da empresa, aprovação mensal e competência entregue**, conforme as guardas vigentes. `app/docs/BACKLOG.md:1499`, `app/ponto/janelas.py:87-104`, `app/chamados/services/materializacao.py:872-894`.
-
-## 7. Fio e toasts
-
-- **Marco faltante:** o item já possui `pergunta_id`, texto, dia e estado `aguarda_validacao`. A gaveta mostra “Resposta aguardando decisão”, mas deixa o PK fora do texto visível. `app/chamados/services/explicador.py:96-109`, `app/templates/chamados/partials/modal_fio.html:473-489`.
-- **Quem impede o fechamento:** já existe `DisputaSupervisao.respostas_sem_veredito`, consumida por `pode_fechar`. O marco tem identidade persistida em `instancia_marco`. `app/chamados/models.py:2082-2146`, `:3030-3037`.
-- **Empilhamento:** sim. Cada chamada cria um `div`, acrescenta ao contêiner e espera dez segundos para removê-lo. Nove avisos rápidos podem ocupar nove caixas. Ambas as cascas usam o componente. `app/templates/core/_dialogo.html:26-43`, `app/templates/base.html:405`, `app/templates/base_app.html:145`.
-
-## 8. Desenho mínimo para construção
-
-Proposta de alterações, derivada dos pontos acima.
-
-| Trecho | Mudança |
-|---|---|
-| `app/chamados/services/materializacao.py:1576-1581`, `:1685-1698`, `:2098-2113` | Transportar o desfecho por PK, identificando Batida criada ou reaproveitada, decisão sem batida, recusa e eventual efeito pendente. |
-| `app/chamados/services/validacao.py:705`, `:835-913` | Fazer o resultado final consumir o desfecho da própria pergunta. Preservar erros e reusos por dono. Verificar autor antes do carimbo. |
-| `app/chamados/catalogo/recusa.py:54-59`, `:85-89` | Ajustar a mensagem para respeitar se a validação ficou, se a pergunta encerrou e qual recusa ocorreu. |
-| `app/chamados/services/acoes_disputa.py:33-74`, `:439-455` | Compartilhar a apresentação do resultado com as demais portas. |
-| `app/chamados/services/validacao.py:1208-1226`, `app/chamados/views_cobrar.py:204-232` | Contabilizar o resultado de negócio por pergunta, exibindo os motivos de todas as recusas. |
-| `app/chamados/services/declaracao_texto.py:747-749`, `app/chamados/services/fio.py:818-827` | Preservar o retorno integral e religar a ação do formulário do modal pela guarda existente. |
-| `app/ponto/services/veredito_celula.py:310-315` | Usar a mesma apresentação do resultado. |
-| `app/chamados/services/explicador.py:96-109`, `app/templates/chamados/partials/modal_fio.html:473-489` | Exibir `falta validar: <marco> (<pk>)`, consumindo a lista existente que o C7 consulta. |
-| `app/templates/core/_dialogo.html:26-43` | Uma caixa por conjunto de avisos consecutivos, total acumulado e motivos distintos preservados. |
-
-### Campos envolvidos
-
-| Campo | Escritor e leitor existentes |
-|---|---|
-| `validada_em`, `validada_por` | `_carimbar_validacao` e `devolver_validacao_recusada` pela sequência. Leitores `DecisaoPergunta.composta`, validação e lote. `app/chamados/services/validacao.py:165-180`, `:301-313`, `:773-783`, `:1216-1226`. |
-| `materializada_em`, `materializada_por`, `via_resolucao` | `_escrever_carimbo` e `carimbar`. Leitores materializador, testemunha e juiz do lastro. `app/chamados/models.py:3796-3816`, `app/chamados/services/materializacao.py:958-975`, `:2484-2488`. |
-| `recusa_motivo` | `_carimbar_recusa` e a pendência de tipo. Leitores devolução e apresentação da recusa. `app/chamados/services/materializacao.py:1555-1559`, `:1925-1933`, `app/chamados/services/validacao.py:286-291`. |
-| `Batida.pergunta_origem`, `retratada_em` | Porta de registro/anotação. Leitores vigia e juiz do slot. `app/chamados/services/materializacao.py:1745-1749`, `app/ponto/registro_batida.py:392-398`, `app/chamados/juizes.py:809-817`. |
-| `EventoCelula.processado_em`, `tentativas`, `erro` | Consumidor do outbox. A emissão nasce na porta de célula. `app/ponto/portas/celula.py:1503-1514`, `app/chamados/reconciliador.py:1723-1732`. |
-
-O desenho pode usar somente o envelope de retorno em memória. Migração de model [nao verificado como necessária].
-
-## 9. Casos de teste e mutantes [nao verificado]
-
-Casos propostos, execução [nao verificado].
-
-| Caso e resposta da regra | Mutante que deve morrer | Arquivo de teste | [nao verificado]
-|---|---|---|
-| Competência aberta, horário válido. Batida correta presente e aviso de gravação. | Sucesso pelo carimbo sozinho. | `app/chamados/tests/test_service_validar_puro.py:56-74` |
-| Tranca isolada versus FM aprovado e K6 entregue. Cada guarda produz seu efeito e motivo vigente. | Confundir tranca da empresa com aprovação da linha. | `app/chamados/tests/test_validacao_respeita_tranca.py:57-80` |
-| Colisão terminal e colisão que devolve a pergunta. Avisos distintos, zero Batida nova. | Afirmar nova gravação ou mandar validar de novo uma terminal. | `app/chamados/tests/test_o261_recusa_fala.py:87-110` |
-| Escolha resolvida, zero Batida criada. Aviso de decisão realizada. | Retorno fixo “ponto gravado”. | `app/chamados/tests/test_service_validar_puro.py:56` |
-| Principal gravada, irmã recusada ou reaproveitada. A principal mantém sua verdade. | Primeiro erro/reuso de outra pergunta vence o desfecho próprio. | `app/chamados/tests/test_validar_diz_o_seu.py:51-105` |
-| Autor ausente, tentativa por serviço. Recusa antes de qualquer carimbo. | Gravar primeiro e falhar no fecho. | `app/chamados/tests/test_service_validar_puro.py:67` |
-| Lote misto, preservar contagens e causas em HTML e JSON. | Inferir Batida pelo tipo `sucesso`. | `app/chamados/tests/test_e4c_f5_voltaD_portas
-
-[truncado em 20000 de 25225 caracteres]
-
-_5230 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5232 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
