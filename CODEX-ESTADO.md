@@ -1,7 +1,14 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:31** · publicado em **19/12/2026 02:31** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:32** · publicado em **19/12/2026 02:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:32 · sessao 7ac6914864e5 · - · - · origem=Ronald (tmux)
+
+- A otimização A/B está no código da cópia. `_git_b3` lança Git diretamente, preservando prazo e códigos de retorno. `bin/disjuntor.py:1495-1523`. O vínculo independente com o SHA da main permanece [nao verificado].
+- O executor cobra 420 s integralmente do censo. As leituras do MUNDO e a preparação da montagem antecedem a bateria. Sobrecusto temporal [nao verificado]. `bin/suite_impacto_host.sh:19-48,218-219,375-439`.
+- Cada handoff do topo lança 1 Bash, 4 Python e 6 Git esperados na fixture sem repositório. São dois handoffs por unidade `casos_topo`. `bin/tests/test_censo_antes_da_vaga.sh:1746-1750,1783,1800`; `bin/handoff_sessao.sh:36-48,233-241,283-319`.
+- A candidata de maior interesse adicional é isolar as fontes de métricas de `casos_linha`. Até 24 chamadas `--linha` podem provocar 48 varreduras do histórico Claude. Seus números de censo vêm de fixtures próprias. O ganho temporal é [nao verificado]. `bin/disjuntor.py:4492-4523,4600-4606,4783-4802`; `bin/tests/test_censo_antes_da_vaga.sh:1899,1935-1940,1959-1963,2272,2317-2318,2325,2343-2344`.
 
 ## 19/12 02:31 · sessao 75e087e11739 · - · - · origem=Ronald (tmux)
 
@@ -833,12 +840,4 @@ Conferidas as dez dívidas. Todas têm causa **ESTRUTURA**, conforme os sítios 
 
 Colaboradores, minutos e competências exportadas erradas permanecem [nao verificado] para todas. Pelo critério literal de ausência de medida, destino MEDIR. Sondas, donos e evidências detalhadas já encaminhados à consolidação. Nenhum arquivo alterado.
 
-## 19/12 02:19 · sessao dfc900598f84 · - · - · origem=Ronald (tmux)
-
-Conferidas as nove dívidas atribuídas, sem escrita. Todas são ESTRUTURA, com causas instrumentais ou documentais. As provas, donos e sondas foram enviadas ao agente principal.
-
-O contrato v2 do CONTADOR-ELEGIVEIS-DA-11 determina a leitura por `classificar_export` e a classificação por dia-colaborador, sem agregação mensal exclusiva por dono (`app/docs/RELATO-ARQUIVO.md:45767`).
-
-A reprovação histórica da virada 6x1 registra perda de 240 minutos em um caso (`app/docs/RELATO-ARQUIVO.md:56935`). O impacto na frota permanece [nao verificado].
-
-_4725 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4726 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
