@@ -10336,6 +10336,7 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 21:14 RETOMADA depois do clear automatico: nenhum PAREI ! CLEAR aberto no topo, nada a marcar; juiz de rc limpo (rc=0); toda obra em curso com produtor vivo; vagas de construtor Codex cheias (vagas_codex=2), com BO-ROTULO, ESCADA e LIMPEZA-3-ORIGEM na fila; espera unica religada.
 - 21:11 colhido ESCADA-PELA-COTA-1312-1825 verif_c2/r.rc (21:09 rc=0): bloqueia 5, 1o verificador da obra, LACO nao dispara. Handoff velho libera no rearme, aviso e decisao com leituras diferentes, 99 sem prova, selo irmao mexe no estado vivo, texto da skill vencido.
 - 21:11 DESPACHO ESCADA-PELA-COTA-1312-1825: volta c3 (B1 a B4) -> Codex construtor | texto da skill (B5) na mesma obra, depois da LIMPEZA-3-ORIGEM-1212-2010: as duas tocam bin/tests/claude_md_linhas.ref
 - 21:09 colhido PISTA-PESO antes/r.rc (21:06 rc=0): base de 2 h medida antes da troca. pista estado: n=24 mediana=2372 ms max=20645 ms falhas=0; pista ping: n=24 mediana=663 ms max=20038 ms falhas=0; pista3 estado: n=24 mediana=944 ms max=20089 ms falhas=0; pista3 ping: n=24 mediana=554 ms max=1264 ms falhas=0; pista fila mediana=0 max=3; pista3 fila mediana=11 max=18.

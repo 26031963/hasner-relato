@@ -1,7 +1,112 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:09** · publicado em **18/12/2026 21:09** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:16** · publicado em **18/12/2026 21:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:16 · sessao e6bdeb85fe94 · B3-SOLTA-INSTAVEL · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code certificar suite/RED/mutantes e opus conferir APROVA-DIFF | onde: bin/tests/test_b3_solta_sozinho.sh:185
+
+## Cura
+
+A candidata final passou em **235 s, rc 0**, com as 289 unidades do inventário. (`b3-candidata-tempo.txt:1`, `b3-candidata.txt:144`) [nao verificado]
+
+- Três partes simultâneas, com pastas e sessões próprias. O pai reúne as saídas em ordem e exige os resumos, os rc e o inventário completo. (`bin/tests/test_b3_solta_sozinho.sh:43`, `:57`, `:140`)
+- Cada caso, controle, mutante e autoprova correspondente usa a mesma atribuição. (`:1853`, `:1927`, `:2214`, `:2509`, `:2655`)
+- `_norm` roda na parte 0. Cada parte confere seu próprio molde. O comparador conserva o texto da base. (`:2086`, `:2177`, `:2675`)
+- O vigia detecta a morte do pai pelo fechamento do pipe e encerra o grupo inteiro. (`:70`, `:125`)
+
+## Medições
+
+Arquivos de evidência em `/tmp/tmp.nLULY7qpMv/`.
+
+| Execução | Tempo | Carga inicial → final | rc | Evidência |
+|---|---:|---|---:|---|
+| Primeira divisão | 292 s | 21,66 → 14,00 | 0 | `b3-primeira-tempo.txt:1` |
+| Reequilibrada | 229 s | 8,63 → 13,36 | 0 | `b3-final-tempo.txt:1` |
+| Candidata final | 235 s | 9,25 → 13,07 | 0 | `b3-candidata-tempo.txt:1` |
+
+Comparação de velocidade com a base sob carga idêntica: [nao verificado].
+
+## Equilíbrio
+
+A primeira medição permitiu estimar o custo dos 81 controles, ponderado pelo número de execuções do caso. Três trocas entre partes aproximaram os pesos estimados de 216/283/315 para 271/272/271. (`bin/tests/test_b3_solta_sozinho.sh:1850`)
+
+| Parte | Casos | Controles | Mutantes | Autoprovas |
+|---|---:|---:|---:|---:|
+| 0 | 27 | 27 | 35 | 7 |
+| 1 | 27 | 27 | 30 | 11 |
+| 2 | 27 | 27 | 36 | 8 |
+| **Total** | **81** | **81** | **101** | **26** |
+
+Resultado observado em `b3-candidata.txt:54`, `:97`, `:143`, `:144`.
+
+Um caso novo exige sua inclusão em `CASOS`, atribuição a exatamente uma parte, atualização do inventário e dos resumos sintéticos das provas do juntador. (`bin/tests/test_b3_solta_sozinho.sh:1566`, `:1853`, `:44`, `:202`)
+
+## Provas da divisão
+
+| Prova | Resultado observado |
+|---|---|
+| Parte sem resumo, mesmo com soma completa | rc 2 |
+| Uma unidade a menos | rc 2 |
+| Parte com rc 2 e inventário completo | rc 2 |
+| TERM e INT | rc 2, zero processos vivos, zero pastas |
+| KILL | zero processos vivos, uma pasta-raiz restante |
+
+Evidências em `b3-provas-candidata.txt:4`, `:44`, `:45`, `:46`.
+
+A remoção da guarda do resumo ausente e a desativação da comparação do inventário produziram RED nas respectivas autoprovas. (`b3-provas-candidata.txt:17`, `:29`)
+
+## Mutantes da divisão
+
+Os três diffs passaram em `git apply --check` sobre a candidata final. Aplicar individualmente. (`b3-provas-candidata.txt:1`)
+
+**A — ignorar o rc de uma parte.** Morre em `auto-divisao-rc`, que detecta o falso verde. (`b3-provas-candidata.txt:42`) [nao verificado]
+
+```diff
+--- a/bin/tests/test_b3_solta_sozinho.sh
++++ b/bin/tests/test_b3_solta_sozinho.sh
+@@ -153,5 +153,5 @@
+         except OSError as erro:
+             falha(nome, 'saida indisponivel: %s' % erro)
+-        if rc != 0:
++        if False:
+             falha(nome, 'rc %d' % rc)
+         resumo = pasta / 'resumo'
+```
+
+**B — pular `nova-incompleta`.** Morre na conferência do inventário, com 100 mutantes. A sonda focada exercitou `_mutante` e o juntador reais. (`b3-provas-focadas.txt:24`, `:26`)
+
+```diff
+--- a/bin/tests/test_b3_solta_sozinho.sh
++++ b/bin/tests/test_b3_solta_sozinho.sh
+@@ -2213,4 +2213,5 @@
+   [ -n "${_DONO[$5]:-}" ] || { _falha "mutante-$1" "o caso $5 nao tem parte"; return; }
+   _da_parte "$5" || return 0
++  [ "$1" = nova-incompleta ] && return 0
+   if [ -n "$2" ] && [[ " $_CASOS_REAIS " == *" $5 "* ]] && [ ! -f "$_tmp/ctl_portas_$5" ]; then
+     _falha "mutante-$1" "controle de $5 ausente na parte $_PARTE"
+```
+
+**C — deslocar o controle de `c_achado_solta` para a parte 2.** Morre nas provas de controle ausente e controle gravado fora da parte, além da guarda do mutante. (`b3-provas-focadas.txt:27`, `:28`, `:29`)
+
+```diff
+--- a/bin/tests/test_b3_solta_sozinho.sh
++++ b/bin/tests/test_b3_solta_sozinho.sh
+@@ -2212,5 +2212,9 @@
+     || { _falha "mutante-$1" "o caso $5 nao existe ou nao esta em CASOS"; return; }
+   [ -n "${_DONO[$5]:-}" ] || { _falha "mutante-$1" "o caso $5 nao tem parte"; return; }
+-  _da_parte "$5" || return 0
++  if [ -z "$2" ] && [ "$5" = c_achado_solta ]; then
++    [ "$_PARTE" = 2 ] || return 0
++  else
++    _da_parte "$5" || return 0
++  fi
+   if [ -n "$2" ] && [[ " $_CASOS_REAIS " == *" $5 "* ]] && [ ! -f "$_tmp/ctl_portas_$5" ]; then
+     _falha "mutante-$1" "controle de $5 ausente na parte $_PARTE"
+```
+
+Execuções integrais com os três patches e certificação pelo Code e opus final: [nao verificado].
 
 ## 18/12 21:09 · sessao e7f618dccf09 · ESCADA-PELA-COTA-1312-1825 · verificador · origem=Code
 
@@ -1438,225 +1543,4 @@ Em dia L-084, o corte manda conservar a resposta da main e encaminhar a divergê
 
 Os doze casos representativos e suas respectivas respostas foram encaminhados ao agente principal. Os cadastros e batidas exatos dos colaboradores medidos permanecem [nao verificado].
 
-## 18/12 20:44 · sessao e1e2d87a3acf · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: certificar os REDs e mutantes pelo Code e obter aval para a cura financeira | onde: app/ponto/motor_calculo_v2.py:2663
-
-## 1. Construção
-
-- `parear_turnos` registra o candidato autorizado dentro do ramo `_separa` e executa integralmente a separação, inclusive o `continue`. Preserva o predicado de elegibilidade e seus limites. (`app/ponto/turnos.py:1439-1471`, `1243-1252`)
-- O fecho normal da saída volta a ter um único caminho após a guarda do marco degenerado. (`app/ponto/turnos.py:1501-1508`)
-- Após O68b e O95, a fronteira exige uso exclusivo das identidades e sobrevivência das duas pontas nas formas aberta e órfã. (`app/ponto/turnos.py:1515-1537`)
-- **Declaração exclusiva:** o candidato materializado recebe `PAR_FECHADO_COM_AVISO` e executa `continue`. O descartado recebe `PAR_SEPARADO_PELO_TETO` quando os fatos civis justificavam a declaração da main. O escritor existente permanece como autoridade. (`app/ponto/turnos.py:1461-1466`, `1538-1542`, `176-180`)
-- `pares_separados_pelo_teto` continua determinando a sobrevivência da ocorrência C9. O68b e O95 podem consumir a ponta e, assim, retirar a ocorrência da lista. (`app/ponto/turnos.py:188-219`)
-
-### Propriedade do caminho separado
-
-Para uma entrada sem candidato da classe autorizada, `pendentes` permanece vazio. Cada separação conserva a declaração, os dois turnos, a limpeza do estado e o `continue` do caminho original. Os demais fechos seguem pelas guardas existentes. A fronteira final não tem candidato a materializar. Essa é a demonstração estrutural da propriedade solicitada. (`app/ponto/turnos.py:1448-1471`, `1482-1508`, `1515-1545`)
-
-Certificação por execução [nao verificado].
-
-## 2. REDs e controles
-
-As previsões abaixo decorrem da leitura da BASE e do redesenho. A execução dos REDs está [nao verificado].
-
-| Caso | Resposta exigida e motivo do RED |
-|---|---|
-| Pausa deslocada, última S 22:30 | 840 min com aviso em D e 720 em D+1. Na BASE, a exceção alcança a absorção e o vão subsequente chega a 1.590 min. `app/ponto/tests/test_teto_vira_aviso.py:516-537` |
-| N8, última S 12:00 | 840 min com aviso e 90 em D+1. A expectativa anterior de fusão foi invertida pela decisão do LAÇO. O teste também exige uma única chamada ao escritor. `app/ponto/tests/test_teto_vira_aviso.py:230-251` |
-| Diurno seguinte, sem marcos, marcos iguais e D+2 | 870 min em D e 180 no dia do segundo par. Preservada a cobrança do pareador e acrescentada a cobrança do dia financeiro. `app/ponto/tests/test_teto_vira_aviso.py:471-514` |
-| O95 | Conserva o fecho de 450 min e a ausência de C9. O RED adicional cobra o carimbo de separado correspondente ao julgamento civil. `app/ponto/tests/test_teto_vira_aviso.py:253-265` |
-| O68b | Conserva o fecho de 930 min na véspera e a ausência de C9. O RED adicional cobra o carimbo civil de separado. `app/ponto/tests/test_teto_vira_aviso.py:267-279` |
-| PK repetido em E ou S | Conserva as pontas separadas e exige a declaração C9 que faltava na BASE. `app/ponto/tests/test_teto_vira_aviso.py:281-300` |
-| N7, V1 e V2 | Controles preservados de recuperação, pertença e C9. `app/ponto/tests/test_teto_vira_aviso.py:131-197` |
-| Limites 732/733, 1.560/1.561 e previsto de 23 h | Expectativas existentes preservadas. `app/ponto/tests/test_teto_vira_aviso.py:105-129` |
-| Onze pares, três domingos e dobra | Expectativas existentes preservadas. `app/ponto/tests/test_teto_vira_aviso.py:22-75`, `445-449`, `588-595` |
-
-## 3. Mutantes
-
-Aplicar cada bloco independentemente sobre a construção entregue. Diffs gerados com três linhas de contexto e sintaxe Python conferida. Aplicação por `git apply` e morte dos mutantes [nao verificado].
-
-### M1 — A exceção volta a alcançar a pausa deslocada
-
-Mordida esperada em N8 e `test_pausa_deslocada_preserva_par_diurno_pela_porta`. A absorção volta a consumir as pontas do segundo par. (`app/ponto/tests/test_teto_vira_aviso.py:243-251`, `531-537`)
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1446,22 +1446,16 @@
-                 from escala.servico_jornada import turno_cruza_meia_noite
-                 _vespera_fecho = _vespera(cur)
-                 _separa = _vao_fecho > _teto_fecho
--                if _separa:
--                    _aviso_pendente = False
--                    if _vao_fecho <= ENVELOPE_FECHO_SEGUNDOS:
--                        _dia_fecho = _data_do_turno(cur["entrada"], _vespera_fecho, b, cont_max_s)
--                        _m_jornada = (marcos_por_dia or {}).get(_dia_fecho)
--                        _teto_jornada, _do_dia_jornada = _teto_do_fecho(_m_jornada, cur["entrada"], b)
--                        _aviso_pendente = (_do_dia_jornada
--                                           and _vao_fecho > _teto_jornada
--                                           and turno_cruza_meia_noite(*_m_jornada[:2]))
--                    if _aviso_pendente:
--                        # Guarda tambem os fatos da separacao civil, caso as pontas
--                        # sejam consumidas pelos pos-passes. So uma situacao sera declarada.
--                        separado = (_m_fecho, _teto_fecho) if _excesso_do_dia else None
--                        pendentes.append((cur["entrada"], b, _dia_fecho, _m_jornada,
--                                          _teto_jornada, _vao_fecho, separado))
--                    elif _excesso_do_dia:
-+                _aviso_pendente = False
-+                if _separa and _vao_fecho <= ENVELOPE_FECHO_SEGUNDOS:
-+                    _dia_fecho = _data_do_turno(cur["entrada"], _vespera_fecho, b, cont_max_s)
-+                    _m_jornada = (marcos_por_dia or {}).get(_dia_fecho)
-+                    _teto_jornada, _do_dia_jornada = _teto_do_fecho(_m_jornada, cur["entrada"], b)
-+                    _aviso_pendente = (_do_dia_jornada
-+                                       and _vao_fecho > _teto_jornada
-+                                       and turno_cruza_meia_noite(*_m_jornada[:2]))
-+                if _separa and not _aviso_pendente:
-+                    if _excesso_do_dia:
-                         _declara_excesso_do_teto(cur["entrada"], b, _m_fecho, _teto_fecho,
-                                                 _vao_fecho, PAR_SEPARADO_PELO_TETO)
-                     turnos.append(_mk(cur, None, _vespera(cur), cont_max_s))
-@@ -1502,8 +1496,15 @@
-                     _declara_degenerado(cur["entrada"], b)
-                     turnos.append(_mk({"entrada": None, "batidas": [b]}, b, _vespera(None, b), cont_max_s))
-                     continue
--                cur["batidas"].append(b)
--                turnos.append(_mk(cur, b, _vespera_fecho, cont_max_s))
-+                if _aviso_pendente:
-+                    separado = (_m_fecho, _teto_fecho) if _excesso_do_dia else None
-+                    pendentes.append((cur["entrada"], b, _dia_fecho, _m_jornada,
-+                                      _teto_jornada, _vao_fecho, separado))
-+                    turnos.append(_mk(cur, None, _vespera_fecho, cont_max_s))
-+                    turnos.append(_mk({"entrada": None, "batidas": [b]}, b, _vespera(None, b), cont_max_s))
-+                else:
-+                    cur["batidas"].append(b)
-+                    turnos.append(_mk(cur, b, _vespera_fecho, cont_max_s))
-                 cur = None
-                 _ult_iv_s = None
-             else:
-```
-
-### M2 — Fronteira sem conferir as pontas livres
-
-Mordida esperada nos controles O95, O68b e PK repetido. O mutante reutiliza uma ponta consumida ou compartilhada. (`app/ponto/tests/test_teto_vira_aviso.py:262-300`)
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1524,19 +1524,15 @@
-                 usos_e.append(i)
-             if chave_s in chaves:
-                 usos_s.append(i)
--        if len(usos_e) == 1 and len(usos_s) == 1:
-+        if usos_e and usos_s:
-             i, j = usos_e[0], usos_s[0]
-             aberto, orfa = turnos[i], turnos[j]
--            if (aberto.aberto and aberto.entrada is not None and aberto.saida is None
--                    and _identidade_batida(aberto.entrada) == chave_e
--                    and orfa.entrada is None and orfa.saida is not None
--                    and _identidade_batida(orfa.saida) == chave_s):
--                turnos[i] = aberto._replace(data_turno=dia, saida=orfa.saida, aberto=False,
--                                           batidas=aberto.batidas + orfa.batidas,
--                                           cross_meianoite=data_local(orfa.saida.timestamp) != dia)
--                del turnos[j]
--                _declara_excesso_do_teto(aberto.entrada, orfa.saida, marcos, teto_s, vao_s, PAR_FECHADO_COM_AVISO)
--                continue
-+            turnos[i] = aberto._replace(data_turno=dia, saida=orfa.saida, aberto=False,
-+                                       batidas=aberto.batidas + orfa.batidas,
-+                                       cross_meianoite=data_local(orfa.saida.timestamp) != dia)
-+            del turnos[j]
-+            _declara_excesso_do_teto(aberto.entrada, orfa.saida, marcos, teto_s, vao_s, PAR_FECHADO_COM_AVISO)
-+            continue
-         if separado is not None:
-             marcos_civis, teto_civil = separado
-             _declara_excesso_do_teto(entrada, saida, marcos_civis, teto_civil, vao_s, PAR_SEPARADO_PELO_TETO)
-```
-
-### M3 — Declaração dupla
-
-Mordida esperada em N8, precisamente em `assert_called_once_with`. Mesmo que a guarda do escritor impeça a segunda gravação, o teste detecta a segunda chamada. (`app/ponto/tests/test_teto_vira_aviso.py:240-251`, `app/ponto/turnos.py:176-180`)
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1536,7 +1536,6 @@
-                                            cross_meianoite=data_local(orfa.saida.timestamp) != dia)
-                 del turnos[j]
-                 _declara_excesso_do_teto(aberto.entrada, orfa.saida, marcos, teto_s, vao_s, PAR_FECHADO_COM_AVISO)
--                continue
-         if separado is not None:
-             marcos_civis, teto_civil = separado
-             _declara_excesso_do_teto(entrada, saida, marcos_civis, teto_civil, vao_s, PAR_SEPARADO_PELO_TETO)
-```
-
-## 4. Vermelhos esperados no motor
-
-### Bloqueio 2 — Herança de seis horas
-
-`test_x2_pertenca_dos_pares_seguintes_pela_porta`, na conferência financeira de `app/ponto/tests/test_teto_vira_aviso.py:505-514`.
-
-| Subcaso | Dia exigido | Dia previsto pelo código atual |
-|---|---|---|
-| Diurno seguinte | D+1 | D |
-| Sem marcos | D+1 | D |
-| Marcos iguais | D+1 | D |
-| D+2 — controle | D+2 | D+2 |
-
-A causa é a herança após a saída do primeiro par fechado. (`app/ponto/motor_calculo_v2.py:2663-2693`, `2707`)
-
-### Bloqueio 3 — HE sem decisão
-
-Cada teste cobra zero HE automática na fixture de dia comum. Os números dos contraexemplos permanecem registrados nos comentários e abaixo. [nao verificado]
-
-| Teste | HE50/HE100 esperadas pela regra | HE50/HE100 previstas pelo código atual | [nao verificado]
-|---|---:|---:|
-| `test_n9_janela_desligada_contraexemplo_do_diff` (`app/ponto/tests/test_teto_vira_aviso.py:643-654`) | 0/0 | 120/168 |
-| `test_n9_janela_sem_vigencia_contraexemplo_do_diff`, desde `None` (`app/ponto/tests/test_teto_vira_aviso.py:656-666`) | 0/0 | 120/168 |
-| Mesmo teste, desde dia posterior (`app/ponto/tests/test_teto_vira_aviso.py:656-666`) | 0/0 | 120/168 |
-| `test_n9_saida_desligada_contraexemplo_do_diff` (`app/ponto/tests/test_teto_vira_aviso.py:668-675`) | 0/0 | 48/0 |
-| `test_n9_janela_integral_afastada_pela_l084` (`app/ponto/tests/test_teto_vira_aviso.py:677-707`) | 0/0 | 120/708 |
-
-A derivação decorre das guardas da janela e do cálculo de excedente. (`app/ponto/motor_calculo_v2.py:1562-1567`, `1743-1758`, `1928-1948`, `3147-3162`)
-
-A dobra devida mantém seu controle de 432 min. (`app/ponto/tests/test_teto_vira_aviso.py:588-595`)
-
-Execução individual dos vermelhos esperados [nao verificado].
-
-## 5. Motor — trecho conferido em leitura
-
-`app/ponto/motor_calculo_v2.py:2663-2693`, com miolo da decisão de virada omitido.
-
-```python
-data_jornada = _dia_turno_juiz.get(entrada_local, entrada_local.date())
-_na_virada = False
-if _prev_fim is not None and _prev_dj is not None:
-    _gap_h = (entrada_local - _prev_fim).total_seconds() / 3600
-    if 0 <= _gap_h <= 6:
-        cobertura = (
-            data_jornada == entrada_local.date() > _prev_dj
-            and _prev_fim.date() == _prev_dj
-            and (_prev_fim, _prev_dj) in fechamentos_do_partido
-            and pares_da_fatia.get(_par) == data_jornada
-        )
-        ...
-        if dia_da_virada is not None:
-            data_jornada = dia_da_virada
-        elif not cobertura:
-            data_jornada = _prev_dj
-_prev_dj = data_jornada
-```
-
-A atribuição de `_prev_fim` em `app/ponto/motor_calculo_v2.py:2707` habilita a herança após um fecho. O dia resultante é publicado em `dia_da_jornada` na linha 2744.
-
-## 6. LEI-AKITA e conferência
-
-- Origem e juiz único: `app/ponto/turnos.py:1448-1471`.
-- Testemunha de produção: `app/ponto/turnos.py:1983-1998`.
-- Escritor: `app/ponto/turnos.py:176-180`.
-- Leitores do censo: `_vespera`, pausa deslocada, adaptador, motor e C9. (`app/ponto/turnos.py:1289-1292`, `1482-1495`, `app/ponto/adaptador_motor.py:71-86`, `app/ponto/motor_calculo_v2.py:2663-2693`, `app/ponto/services/teto_na_lista.py:61-94`)
-
-Arquivos entregues: `app/ponto/turnos.py` e `app/ponto/tests/test_teto_vira_aviso.py`. Ambos passaram pela análise sintática com `ast.parse`, sem Django.
-
-Identidade Git da BASE, REDs executados, mutantes executados, suíte inteira, DIFF financeiro de frota e certificação pelo Code e opus [nao verificado]. [nao verificado]
-
-_4537 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4538 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
