@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:02** · publicado em **19/12/2026 16:02** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:08** · publicado em **19/12/2026 16:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:08 · sessao 051e3a292314 · ENTRADA-DE-OBRA-1112-1620 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: explicitar a vigencia da pergunta (4) em x_2(b) e reconferir | onde: CLAUDE.md:233
+
+## DIVERGENCIA
+
+**1. A primeira divergência de x_3 foi resolvida apenas parcialmente.** A vigência foi acrescentada dentro do item (c) da LEI-PELO-CODEX. A ENTRADA-DE-OBRA continua limitada à abertura de obra nova. O item (3) do aval estende as duas emendas às obras vivas. Lei aplicável: LEI-AKITA 9, escopo literal do aval. (`x_1_aval.txt:4`, `x_2_texto_proposto.md:2`, `CLAUDE.md:31`, `CLAUDE.md:233-238`)
+
+Acrescentar ao final de x_2(b):
+
+> A pergunta (4) vale ja tambem para toda obra viva, na proxima colheita de verificador dela.
+
+## NOTAS
+
+### Divergências da volta anterior
+
+- **Item 1:** parcialmente resolvido, conforme a divergência acima. (`x_2_texto_proposto.md:2`)
+- **Item 2:** resolvido. A nova frase contempla o destino em fatia e o encerramento da entrada independente, preservando o registro exigido pelo PRINCÍPIO. (`x_2_texto_proposto.md:4-6`, `CLAUDE.md:168-170`)
+
+### Referências e horários
+
+| Referência | Conferência |
+|---|---|
+| ENTRADA-DE-OBRA-1112-1620 | Confere. `CLAUDE.md:233-238`, `app/docs/BACKLOG.md:2964` |
+| LACO-PARA-SOZINHO-1112-0750 | Confere. `CLAUDE.md:204-218`, `app/docs/BACKLOG.md:2956` |
+| LACO-SUITE-1112-0820 | Confere. `CLAUDE.md:214`, `app/docs/BACKLOG.md:2958` |
+| MOTOR-VIRA-FATIA-V4-1912-1150 | Confere. 19/12 às 11:50, mesmas duas classes barradas e entrada única pertencente à DIA. `app/docs/CORTES.md:834-835` |
+| Encerramento da MOTOR | Registrado às 11:54. `app/docs/BACKLOG.md:2553` |
+
+As 14 versões, os arquivos do `onde:` dos dois verificadores, o efetivo não disparo do laço e o ganho esperado permanecem [nao verificado]. O hash Git também permanece [nao verificado].
+
+### Compatibilidade do aval com as leis
+
+| Lei | Resultado |
+|---|---|
+| PRINCÍPIO 7b | Compatível, preservados os destinos de CADASTRO, BATIDA e ESTRUTURA elegível. `CLAUDE.md:157-174` |
+| PARADA 2 e LEI-AKITA 9 | Compatível. Permanecem os atos sujeitos a `!` e o escopo literal. `CLAUDE.md:189-192`, `CLAUDE.md:31-32` |
+| PARADA 3 e L-117 | Compatível. Corte literal e decisão pela lei viva. `CLAUDE.md:193-203`, `app/docs/LEIS.md:140` |
+| PARADA 4 e B3 | Compatível. Permanecem as condições próprias de liberação do merge. `.claude/skills/paradas-e-avais/SKILL.md:20-38`, `bin/disjuntor.py:2473-2505` |
+| PARADA 5 | Compatível com o encaixe técnico em obra dona. `.claude/skills/paradas-e-avais/SKILL.md:40-46` |
+| MENOS-E-MAIS | Compatível com a reutilização da colheita existente. `CLAUDE.md:175-180`, `CLAUDE.md:216-218` |
+| PETREA | Rito correto para a nova fatia. `CLAUDE.md:297-305` |
+
+### Encaixe e textos relacionados
+
+- **Item (a):** âncora correta. Preserva os gatilhos anteriores, a comparação por classe e a continuidade da frase seguinte. (`CLAUDE.md:212-221`, `x_2_texto_proposto.md:2`)
+- **Item (b):** inserção correta depois de “nunca mecanismo.”, ressalvada a divergência de vigência. (`CLAUDE.md:237-238`)
+- **Refs e selo:** correto acrescentar o identificador depois da linha 60 e regravar as referências de linhas no mesmo commit. (`bin/tests/claude_md_regras.ref:60-61`, `bin/tests/test_claude_md_regras_preservadas.sh:116-138`)
+- **Skills:** a triagem já registra classe e remete ao LACO. A colheita já prevê leitura integral dos laudos com bloqueio. (`.claude/skills/cura-e-selos/SKILL.md:42-50`, `.claude/skills/codex-e-agentes/SKILL.md:61-72`)
+- **Hooks:** a porta B3 permanece independente. Outra implementação mecânica do gatilho do LACO [nao verificado]. (`bin/disjuntor.py:4363-4366`)
+- **REGISTRO-LIMPO:** o corte vigente ainda manda responder às “tres perguntas” da ENTRADA-DE-OBRA. A instrução operacional da peneira precisará observar a quarta. A repetição literal consta também da fonte JSON. (`app/docs/CORTES.md:792`, `app/docs/CORTES.json:2867`)
+
+### Emendas anteriores ainda pendentes no CLAUDE.md
+
+- **LACO-MEDE-IMPACTO:** medir QUANTO AFETA antes de decidir o destino. (`app/docs/CORTES.md:736`)
+- **FOLHA-ESTRATIFICA:** medir por estratificação em toda abertura, LACO e BO. (`app/docs/CORTES.md:743`)
+
+Ambas permanecem aplicáveis pelo rito de decisão pela lei viva. (`CLAUDE.md:215-226`)
+
+
 
 ## 19/12 16:02 · sessao e675e243bc9c · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
 
@@ -2395,105 +2456,4 @@ Os oito diffs foram conferidos individualmente com `git apply --check` sobre a c
 
 **Certificação pelo Code e pelo verificador opus pendente [nao verificado].** Nenhuma suíte com banco executada. [nao verificado]
 
-## 19/12 15:06 · sessao d15a8edb5f85 · ABONO-LE-O-CATALOGO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3 | proximo: fechar os leitores históricos e a compatibilidade do cadastro | onde: app/ponto/services/dia_decidido.py:527
-
-## 1. Cumprimento do contrato x_3
-
-| Item | Veredito | Evidência |
-|---|---|---|
-| Cadastro validado sob trava exclusiva | Cumprido | `app/ponto/services/ausencia.py:2008-2036` |
-| Admissão e edição sob trava compartilhada | Cumprido | `app/ponto/services/ausencia.py:91-103,501-508,563,791-805` |
-| Fotografia fresca após selecionar cobertura | Cumprido para efeito, rótulo e parcialidade | `app/escala/utils.py:1307-1317` |
-| Leitura fresca sem fallback | Cumprido | `app/ponto/catalogo/ausencias.py:240-278` |
-| Transporte pela ata e impressão v6 | Cumprido nos dois ramos | `app/ponto/services/cartorio.py:1484-1497,1627-1657` |
-| Derivação única dos três mapas | Cumprido | `app/ponto/services/dia_pago.py:399-434` |
-| Materialização mensal e diária | Cumprido | `app/ponto/services/fechamento.py:1320-1347,1461-1462,1521-1522` |
-| Prontidão e causa afastado | Cumprido no cálculo principal | `app/folha/export.py:1244-1283`, `app/folha/causas.py:28-37,80-88,162-164` |
-| Prova positiva do zero | Cumprido no caminho de leitura da lavratura diária | `app/ponto/services/dia_pago.py:437-488` |
-| R1–R7 | Casos presentes na cópia e controle fornecido verde | `app/ponto/tests/test_abono_le_catalogo.py:125-383`, `app/ponto/tests/test_abono_a4_portas.py:102-347,454-592`, `x_6_placar.txt:1` |
-| Catraca 24/1 | Execução individual [nao verificado] | `app/core/tests/test_tripwire_contagem_de_pendencia.py:134-146` |
-| Condição de acervo para liberação | Pendente | [nao verificado] |
-
-O placar fornecido registra 274 testes verdes, RED da obra e RED da trava exclusiva. Registra também 13 mutantes vermelhos. M3, o mutante específico da limpeza de `pg_stat_activity` e a inteira permanecem sem comprovação individual. `x_6_placar.txt:1-16`. [nao verificado]
-
-### BLOQUEIA 1 — Semente incompatível com a admissão
-
-Uma instalação nova recebe `atraso` e `saida_antecipada` como SUPRIME parcial. Qualquer lançamento desses tipos, inclusive de zero minutos, encontra a recusa da nova guarda. Os ajustes locais dos testes permitem que suas fixtures passem, enquanto a semente histórica conserva a combinação incompatível. `app/ponto/migrations/0052_seed_tipoausencia.py:12-13`, `app/ponto/services/ausencia.py:79-89`, `app/ponto/tests/semente_tipos_ausencia.py:9-20`.
-
-**Contraexemplo:** lançamento pelo DP de saída antecipada de 60 minutos em instalação recém-semeada. A nova porta recusa. A MAIN admitia o lançamento pela flag parcial, conforme x_1 e `app/ponto/services/ausencia.py:563`.
-
-A necessidade de compatibilização independe da medida financeira reservada à sombra. Situação atual dos dois tipos em produção [nao verificado].
-
-### BLOQUEIA 2 — Condição obrigatória de acervo sem prova
-
-Uma ausência aprovada cujo tipo desapareceu do cadastro ativo recebe `ausencia_efeito=None`. A ata conserva a chave e o derivador mantém o previsto, com abono zero. Assim, um plantão de 660 minutos anteriormente abonado integralmente pode passar a 660 previstos e zero abonados. `app/escala/utils.py:1315-1317,1338`, `app/ponto/services/cartorio.py:814-815`, `app/ponto/services/dia_pago.py:420-430`.
-
-A MAIN abonava o dia classificado como ausência, conforme x_1. O contraexemplo decorre da leitura estática. Sua existência no acervo alcançado pela v6 permanece [nao verificado].
-
-O contrato condiciona a liberação à sonda desse universo. O material recebido ainda não comprova essa condição.
-
-### FILA 1 — Resíduo sem efeito
-
-`prontidao` conserva o argumento `rows` sem leitura no corpo. A lista de fechamento continua carregando `_esc_rows` para fornecê-lo, embora a resposta venha da fotografia ou da grade. `app/folha/export.py:1201-1283`, `app/ponto/services/fechamento_lista.py:66-69,97`.
-
-**Contraexemplo:** alterar o conteúdo fornecido em `rows` conserva a resposta da função. A MAIN já apresentava esse resíduo, conforme x_1.
-
-O parâmetro `checar_parcial` saiu da assinatura e dos chamadores encontrados. Os mecanismos de recusa tardia nominados em x_3 estão ausentes no diff final. `app/ponto/services/ausencia.py:388-392,1636-1639`, `app/ponto/services/cartorio.py:1280,1484-1505`.
-
-Outro órfão específico da a7 [nao verificado].
-
-## 5. Quem escreve e quem lê
-
-| Campo ou fato | Escritor | Leitor |
-|---|---|---|
-| Efeito candidato | `escala/utils.py:1310-1338` | `ponto/services/cartorio.py:814-815` |
-| Efeito lavrado | `ponto/portas/celula.py:1698,1725` | `escala/services/leitor_celula.py:566-567` |
-| Impressão v6 | `ponto/services/cartorio.py:592-593` | `ponto/portas/celula.py:1829-1835` |
-| Mapas de abono, previsto e realizado | `ponto/services/dia_pago.py:399-434` | `ponto/services/fechamento.py:1320-1324`, `folha/export.py:1271`, `folha/porta_export.py:145`, `ponto/services/dia_pago.py:548` |
-| Mensal, dias previstos e incertos | `ponto/services/fechamento.py:1343-1347,1425-1433` | `folha/export.py:1225-1256`, `relatorios/cartao_pela_celula.py:110-114` |
-| DiaPago, três minutos | `ponto/services/dia_pago.py:319-323,393-395,565-567` | `ponto/services/dia_pago.py:634,849`, `relatorios/cartao_pela_celula.py:137-144,338-340` |
-| Causa afastado | `folha/causas.py:28-37,80-88,162-164`, materializada em `ponto/services/fechamento.py:1340` | `folha/export.py:1244`, `ponto/services/fechamento_lista.py:134`, `folha/retrato_folha.py:296`, `templates/ponto/_fech_linha.html:6,37` |
-| Prova do zero | `ponto/services/dia_pago.py:437-488` | `relatorios/cartao_pela_celula.py:160-165,194-204` |
-
-### BLOQUEIA 3 — Leitores históricos ficaram fora da mão única
-
-O sítio principal é `veredito_do_tipo`, que continua consultando o efeito vigente. Espelho e calendário passam a ausência atual para esse julgador. `app/ponto/services/dia_decidido.py:398-399,485,527-540`, `app/ponto/services/espelho.py:329-334`, `app/colaboradores/services/calendario.py:836`.
-
-**Contraexemplo:** dia lavrado ABONA com previsto/abono de 660/660. O DP altera validamente o tipo para DESCONTA. Antes da relavra, o leitor dos mapas conserva ABONA, mas a palavra do espelho passa a DESCONTADO. A edição do catálogo e o leitor histórico pertencem a caminhos de produção demonstrados. `app/ponto/views_tipos_ausencia.py:80-94`, `app/ponto/services/dia_pago.py:420-430`, `app/ponto/services/dia_decidido.py:527-533`.
-
-O mesmo problema alcança a identificação das faltas decididas no cartão, que consulta `descontam_vigentes()` para datas passadas. `app/folha/export.py:169-181`, `app/relatorios/cartao_pela_celula.py:415-417`.
-
-A MAIN já consultava o catálogo nesses leitores. A obra introduz a testemunha histórica necessária e deixa esses consumidores fora dela. Reprodução dinâmica [nao verificado].
-
-### FILA 2 — Seleção da cobertura ainda depende do cache para ranges abertos
-
-A fotografia fresca ocorre depois de expandir os ranges. A expansão consulta `TIPOS_EM_ABERTO`, alimentado pelo catálogo cacheado. `app/ponto/turnos.py:2894-2918`, `app/ponto/models.py:694`, `app/ponto/catalogo/ausencias.py:435-439,469`.
-
-**Contraexemplo:** processo com cache anterior desconhece um tipo recém-cadastrado como indeterminado. Uma ausência desse tipo iniciada antes do recorte pode ficar fora da seleção, impedindo que chegue à fotografia fresca.
-
-A MAIN já apresentava essa dependência. Ocorrência efetiva [nao verificado].
-
-### FILA 3 — Tooltip coletivo ainda confunde afastamento com falta de vigência
-
-A linha individual exibe corretamente afastado. O filtro coletivo de competências cegas conserva o tooltip de ausência de vigência e inclui os afastados na mesma faixa. `app/templates/ponto/_fech_linha.html:6-7`, `app/templates/ponto/fechamento.html:200`, `app/ponto/services/fechamento_lista.py:125`.
-
-**Contraexemplo:** colaborador com escala válida e jornada integralmente suprimida entra na faixa cujo tooltip informa ausência de vigência. A MAIN já usava essa faixa, mas ainda não possuía a causa afastado.
-
-## 6. Ata antiga, competência exportada e horizonte
-
-- **Ata antiga:** a ausência da chave conserva o abono histórico pelo saldo entre previsto e realizado limitado. `app/ponto/services/dia_pago.py:420-430`.
-- **Antes do horizonte:** v6 começa na competência 11/2026. A versão aplicável é determinada pela janela da empresa. O efeito fica fora da ata e da impressão anteriores à v6. `app/ponto/services/cartorio.py:162-165,288-307,592-593,1484-1496,1627-1630`.
-- **Dentro do horizonte:** haverá relavra mesmo sem alteração de ausência, pela mudança da versão na impressão. Essa transição é intencional e possui caso de cobrança encerrada. `app/ponto/services/cartorio.py:533-534,1665-1682`, `app/ponto/tests/test_abono_a4_portas.py:184-212`.
-- **Persistência:** a ata e a impressão passam pelas portas existentes. A lavra da célula acorda o recálculo mensal, que materializa os mapas no DiaPago. `app/ponto/portas/celula.py:1557-1577,1725,1829-1835`.
-- **Setembro guardado:** o fechamento e o retrato consultam a guarda existente. O teste compara integralmente os registros antes e depois. `app/ponto/services/fechamento.py:773-789`, `app/ponto/services/dia_pago.py:535-544`, `app/ponto/tests/test_abono_a4_portas.py:124-141`.
-- **Exportada fora da guarda:** pode relavrar pela L-113. A proteção da ata com batida sem par permanece no ramo normal. Isso corresponde ao contrato de preservar aquela ata e permitir a lavra do outro dia. `app/docs/LEIS.md:160-161`, `app/ponto/services/cartorio.py:1673-1678`, `app/ponto/tests/test_abono_a4_portas.py:214-243`.
-
-Nos caminhos examinados, não identifiquei escrita nova fora das portas canônicas. A ausência de movimento indevido em toda a frota permanece [nao verificado].
-
-**Veredito:** a trava a8e, a semente de testes a8f e o observador a8g estão implementados. Os três bloqueios acima permanecem. O impacto financeiro reservado à sombra não integra a contagem. `app/ponto/services/ausencia.py:91-103`, `app/ponto/tests/semente_tipos_ausencia.py:8-22`, `app/ponto/tests/test_abono_a4_portas.py:423-433`.
-
-Laudo entregue em texto, conforme a restrição de somente leitura.
-
-_5079 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5080 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
