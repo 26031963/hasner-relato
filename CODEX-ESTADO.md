@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:52** · publicado em **19/12/2026 11:52** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:54** · publicado em **19/12/2026 11:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:54 · sessao 899b4327ec82 · - · - · origem=Ronald (tmux)
+
+D4 fechado por leitura estática.
+
+- Preservar a prova existente sobre todas as linhas diárias, exigindo ata SUPRIME, pelo derivador único. `app/ponto/services/dia_pago.py:459-479`.
+- Nas datas sem linha, consultar `_fora(colab)(data, ata).fora_vinculo`. Se dentro do vínculo, selecionar `esc = vinculo_do_dia(colab.pk, data, escalas, celulas=celulas)` e exigir `esc.eh_dia_trabalho(data, celulas=celulas, folgas=folgas, feriados=feriados) is False`. `app/escala/services/leitor_celula.py:38-65`, `app/escala/alimentacao.py:240-298`, `app/escala/models.py:1216-1244`.
+- Folga conhecida ou exclusão comprovada contribui para provar zero. Trabalho, fase desconhecida, escala ausente ou geradora inválida conservam a projeção `None`. Apenas a prova integral permite publicar `0.0`. `app/relatorios/cartao_pela_celula.py:162-167,194-204`.
+- Reutilizar `feriados_do_colab` para alimentação completa, evitando consultas por data. `app/core/feriados.py:135-167`.
+
+RED pela porta real `_coletar_dados_espelho(..., origem=ORIGEM_RESCISAO)`, verificando também `espelho_do_colab(...)['totais_da_folha']['horas_previstas']`. Plantão ausente da lavratura com 660 minutos mantém resumo de 11 horas. Fase desconhecida e célula `trabalha=None` mantêm projeção `None`. Folga conhecida permite zero. SUPRIME lavrado com 240 minutos trabalhados produz previsto 0, trabalhadas 4 e saldo +4 horas. `app/relatorios/pdf_espelho.py:240-247`, `app/ponto/services/espelho.py:1337-1372,1393`, `app/relatorios/tests/test_lavratura_parcial.py:140-237`.
+
+Censo e referências adicionais enviados ao agente principal. Execução e ocorrência desses cenários em produção [nao verificado].
 
 ## 19/12 11:52 · sessao 3f6750de47bf · MOTOR-VIRA-FATIA-V4-1912-1150 · verificador · origem=Code
 
@@ -1638,16 +1651,4 @@ Assinaturas, pontos de captura e fragmentos foram enviados ao agente principal. 
 
 Nenhuma rotina do produto executada. Medidas na sombra [nao verificado].
 
-## 19/12 11:37 · sessao 8ec173d0f9d9 · - · - · origem=Ronald (tmux)
-
-H e B devem partir do C9 efetivamente declarado por `pares_separados_pelo_teto(turnos_do_colab(...))`, com os campos `data_turno`, `entrada`, `saida`, `hi`, `hf`, `teto_min` e `vao_min`. `app/ponto/turnos.py:190-222,1864-1881`.
-
-A seleção dos domingos dos colaboradores 129 e 155, incluindo o caso 129 de 02/11, corresponde ao inventário fornecido. `app/docs/RELATO.md:45,10257`.
-
-Para B, a classificação diurna usa `turno_cruza_meia_noite(hi,hf)`. A sonda pode confrontar a contagem C9 diurna com os 13 pares esperados. A correspondência com os nove B_vivo permanece [nao verificado], pois o predicado e o instante de consulta da sonda original não constam do material fornecido. `app/escala/servico_jornada.py:104`, `app/docs/RELATO.md:1388`.
-
-As consultas retrospectivas de presença exigem cuidado com marcas posteriores ao instante consultado e com o desligamento atual. `app/ponto/turnos.py:2250-2255,2337-2351,2430-2451`.
-
-As assinaturas e limitações foram encaminhadas ao agente principal. Nenhuma rotina do produto foi executada.
-
-_4989 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4990 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
