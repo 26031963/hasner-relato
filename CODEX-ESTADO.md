@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:05** · publicado em **19/12/2026 11:05** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:06** · publicado em **19/12/2026 11:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:06 · sessao fbd84fa04cbb · - · - · origem=Ronald (tmux)
+
+**Cartório — 9 G e 1 C, com regressão adicional na retenção da folha.**
+
+Os nove testes de cartório usam cadastro real 5x2, 08–17, sem janela declarada. O modo duração é derivado pelo `save`, com nominal persistido de 60 minutos e flag falsa. O DNA vem do produtor real. `app/ponto/tests/test_bateria_lavratura.py:448-465`, `app/escala/models.py:107-109,928`, `app/ponto/management/commands/gerar_celulas.py:95-112`.
+
+A L-031 manda perguntar para flag falsa, e o contrato x2 item 9 estende a pergunta à marca verdadeira. Pela L-032 e pelo corte de turno curto, P = 540−60 = 480. A presença lavrada pelas duas batidas continua 540. As duas faltas escalares entram no classificador, gerando `FURO_PARCIAL` e veredito `furo`. `app/docs/LEIS.md:79-83`, `app/docs/CORTES.md:719`, `app/ponto/services/cartorio.py:1690-1712`, `app/ponto/supra_juiz.py:468-478`, `app/escala/models.py:1769-1770`.
+
+- O222 `test_O222_o_furo_ja_sai_cobrado_na_PRIMEIRA_passada` — G, 4 releituras = dia 23 sem batida + três dias com pausa não batida. `test_bateria_lavratura.py:1214`.
+- `test_MORDE_os_dias_batidos_sao_ponto_fixo_na_PRIMEIRA_passada` — G, dias 21/22/24 = (`furo`, [`FURO_PARCIAL`], 540). `test_bateria_lavratura.py:1285`.
+- `test_RED1_K2_primeira_passada` — G, 2 releituras e 2 protestos dos dias 21/24, admin22 coluna vazia. `test_a_tela_v18_protestos_gravado.py:76,98`.
+- `test_RED1_K2_com_releitura` — G, 2 protestos dos dias 21/24. `:87,101`.
+- `test_RED1_K3_primeira_passada` — G, 2 releituras dos dias 21/24, 3 protestos = 2 novos + 1 congelado admin22. `:76,104`.
+- `test_RED1_K3_com_releitura` — G, `cods[22]=[FURO_PARCIAL]`. `:93,107`.
+- `test_K1_cartorio_furo_que_vira_cobrado_na_releitura_nao_conta` — G, 3 protestos dos dias 21/22/24, dia 23 cobrado sem protesto. `:119`.
+- `test_P1_segundo_ato_sem_forcar_nao_conta_dia_pulado` — G, primeiro ato 3 protestos = 2 novos + 1 congelado. Segundo ato deve contar zero pelo contrato de idempotência, execução da asserção [nao verificado]. `:127-129`.
+- `test_DRY_K3_le_a_coluna_vigente_e_nao_grava` — G, `cods[22]=[FURO_PARCIAL]`, contador continua 1 pela coluna congelada. `:213-215`.
+
+Para preservar os REDs originais, declarar janela 12–13 e bater S12/E13 nos dias completos, inclusive admin22 em K3. P=T=(12−8+17−13)×60=480. K2 mantém somente E08 no dia admin, e O222 mantém dia 23 totalmente sem batida. A propriedade do contador e precedência do admin permanece testável. `app/ponto/services/cartorio.py:1204-1224`, `app/ponto/portas/celula.py:1693-1703`.
+
+**R adicional L-033.** A pergunta da pausa pode reter indevidamente o pagamento. `folha/export.py:1327-1335` exige lâmpada de pausa apagada, embora a falta escalar seja publicada em chave separada e as duas lâmpadas externas estejam acesas. A isenção falha, conduzindo a `espelho_furo` e colaborador fora do export. `app/folha/export.py:1424-1429,1482-1486,1096-1102`. Cura na resposta de leitura do juiz da pausa e seu consumo em `_furo_so_da_pausa`. RED com cadastro 07–16, pausa duração60, duas flags, E07/S16, pergunta viva, P/T480 e folha liberada. L-033 `app/docs/LEIS.md:83`. A classe escalar de falta nasceu na f15 conforme x4; ocorrência e dinheiro efetivamente exportado [nao verificado].
+
+As perguntas e chamados novos são legítimos nesse cadastro. A sanção disciplinar efetiva permanece [nao verificado]. Plantio exige anuência e resposta humana, `app/chamados/services/materializacao.py:1546-1557`. Há opção humana `FALTA_DIA`, que pode gerar ausência aprovada, `app/chamados/catalogo/perguntas.py:124-136`, `app/chamados/services/materializacao.py:1266`. A simples emissão não demonstra essa escolha.
+
+**C teto temporal.** Registrar em `EXEMPT`, `app/ponto/tests/test_contract_teto_temporal.py:26`, `ponto/juiz_batida.py`, com justificativa nominal: consulta `PerguntaDisputa` em `:540-548`, não emite. A falta escalar exige duas pontas com testemunha unívoca (`:276-295,784-799`) e seu único chamador com `batidas_para_perguntas` verifica `_turno_encerrado(data)` (`app/ponto/services/cartorio.py:1336-1342,1690-1701`), que exige ausência de turno vivo e fim previsto atingido (`app/ponto/turnos.py:2074-2092,2127-2140`). RED noturno antes/depois do fim previsto. Não há prova de emissão em turno aberto no dado fornecido.
+
+## 19/12 11:06 · sessao ba00f8540419 · - · - · origem=Ronald (tmux)
+
+**Financeiro: 18 testes.** Classificação por causa imediata, com uma regressão de produção adicional demonstrável pela leitura. [nao verificado]
+
+- **F — 8 testes:** I26-A1/A4/F1/F2/F3, DNA, O73, pontualidade no lote. A bateria, DNA e O73 chamam o motor sem alimentar `celulas_alimentadas`; o juiz então conserva a valoração histórica, embora o previsto já seja líquido. O lote fabrica o período bruto sem decisão de intervalo. `app/ponto/tests/test_o280_bateria_da_lei.py:129-160`, `app/ponto/tests/test_motor_dna.py:41-53`, `app/ponto/tests/test_o73_volta_do_intervalo.py:76-89`, `app/ponto/tests/test_lote_de_celulas_nao_troca_de_colaborador.py:35-49,109-120`, `app/ponto/juiz_batida.py:951-960`.
+- **R — 1 teste:** B-I27f plantão. O desconto do previsto alcança plantão, mas sua família financeira fica expressamente fora do recorte. Previsto 1380 contra trabalhado 1410 apaga atraso30; pela conservação exigida, P1440/T1410/A30. `app/ponto/juiz_batida.py:295-307,949-950`, `app/ponto/motor_calculo_v2.py:2242-2246,3961-3989`.
+- **G — 8 testes:** previstos da bateria (2), F2/F11r (2), I26, B-I28, PDF e HE f13. [nao verificado]
+- **F — 1 teste:** declarado zero no feriado. A asserção precede a construção da célula DNA v1 sem modo, a qual faria o declarado voltar a zero. Mover a asserção para depois da fixture preserva a discriminação pretendida. Antes dela, P480−60=420 e declarado60 são devidos. `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:231-247,323-333`.
+
+**Contas da pontualidade:** L-032 e intervalo de duração acima de quatro horas exigem desconto também do trabalhado. `app/docs/LEIS.md:82,113`, `app/docs/CORTES.md:719`.
+
+| Caso | Conta devida |
+|---|---|
+| I26-A1 | P660, T680−60=620, A40 |
+| I26-A4 | P660, T600−60=540, S120 |
+| I26-F1 | P660, T705−60=645, A15 |
+| I26-F2 | P660, T690−60=630, S30 |
+| I26-F3 | P660, T696−60=636, A12/S12 |
+| DNA | P660, T600−60=540, A120 pelo DNA congelado 07–19 |
+| O73 | P420, T445−60=385, A30, saída 5 tolerada |
+| Lote | P480, T480−60=420, A60=1h |
+
+`app/ponto/tests/test_o280_bateria_da_lei.py:5684-5685,5720-5721,5913-5932`, `app/ponto/tests/test_motor_dna.py:41-53`, `app/ponto/tests/test_o73_volta_do_intervalo.py:46-49,67-69`, `app/ponto/tests/test_lote_de_celulas_nao_troca_de_colaborador.py:95-96,109-120`.
+
+**Regressão de produção no casamento P/T:** folha e espelho alimentam as células, porém esmeril carrega células e omite a alimentação ao calcular, contaminando seus indicadores A1/A6. Além disso, a conservação financeira por múltiplos pares, ata recusada, L-084, evidência interna inconclusiva e F7c independe dessa omissão. O produtor de previsto desconhece todas essas recusas. `app/ponto/services/fechamento.py:987,400-418`, `app/ponto/services/espelho.py:1191,1214-1219`, `app/ponto/services/esmeril_espelho.py:122-134,193-226`, `app/ponto/juiz_batida.py:295-307,355,970-975,879-892`.
+
+RED integral proposto: B6, 21–03, E21/S22/E23/S03, gozo reconhecido60. O ramo reservado F7c conserva T360, I0. A f15 reduz P a300, o que permitiria HE60 indevida. Pela regra T300/I0/HE0. A diferença de HE é nova, enquanto o T bruto pertence à herança F7c. Corrigir no juiz de intervalo e no casamento da fonte prevista, respeitando o recorte de conservação. `app/ponto/juiz_batida.py:355,833-849`, `app/ponto/motor_calculo_v2.py:2163-2178`, `app/docs/LEIS.md:82`. Execução desse RED [nao verificado].
+
+Outro RED L-084 proposto para ciclo comercial 08–17, duração60, E13/S17/E17:30/S23. Se atribuída à mesma jornada e reconhecida a pausa30, T570/I30 em ambas versões, mas HE30 vira HE60 pela troca do limite 540 por 480+30. Viola o aval de conservação da main para L-084. `app/docs/PROMPTS.md:3996`, `app/docs/LEIS.md:118`, `app/ponto/motor_calculo_v2.py:3851-3867`. Execução [nao verificado]. Perfil divergente é possível pelo juiz, mas os leitores declaram o ramo `parametros=` morto. `app/ponto/juiz_batida.py:876-877`, `app/core/configuracao_efeito.py:57`.
+
+O erro alcança rubricas graváveis no fechamento e DiaPago. `app/ponto/services/fechamento.py:1217-1218,1268-1269,1422-1429`, `app/ponto/services/dia_pago.py:204-209,296`. Incidência e dinheiro efetivamente gravado/exportado [nao verificado].
+
+**Gabaritos pela regra:**
+
+- Bateria lavratura, órfãs e isento: P540−60=480. Órfãs 03:10–22:50, realizado1180 preservado pela L-084. Isento com uma E08:05, realizado0. `app/ponto/tests/test_bateria_lavratura.py:448-481,633-645,811-819`.
+- F2/F11r: P360−60=300, E21/S03, T300, I0, noturno300 relógio/342,86 reduzido, abatimento pelo diurno; F2 HE0 e F11r HE100300, noturna300. Alimentar a autoridade para os valores seguintes à primeira asserção. `app/ponto/tests/test_o280_bateria_da_lei.py:1182-1185,1384-1390,1757-1763`, `app/docs/CORTES.md:719`.
+- Previsto I26: COM7 600−75=525; D12F/N12S 720−60=660. `app/ponto/tests/test_o280_bateria_da_lei.py:1238-1250,5674-5676`.
+- B-I28: P660, dia seguinte P0. Lei da cauda: E18:51/S07:04 e E07:32/S07:43, T(720+4−60)+11=675, I0, HE0 mediante atribuição da pausa ao primeiro turno. O teste é um gêmeo medido que afirma HE11, associado a um PINADO HE0 pela lei; conservar o mecanismo de teste e certificar separadamente a pausa, pois a composição multipar continua recusada. `app/ponto/tests/test_o280_bateria_da_lei.py:5125-5147,5240-5274`, `app/docs/LEIS.md:117`.
+- PDF: cinco dias de 07–19, P=5×(720−60)/60=55 h. `app/relatorios/tests/test_pdf_previsto_pelo_juiz.py:36-58`.
+- HE f13: E07/S17 + crédito18–18:10, gozo60, I0, HE100 feriado600+10=610, portador `(10,0,10,10,0,0,True)`. Dia comum conserva portador zero e HE50 paga120=600−480. `app/ponto/tests/test_intervalo_he_parcela_f13.py:108-120`, `app/docs/PROMPTS.md:2956`, `app/docs/LEIS.md:154`.
+
+A duração60 vem do cadastro, inclusive quando omitida na construção do objeto, e `save()` deriva o modo duração na falta de janela. `app/escala/models.py:109,928-931`. A reprodução direta da f14 permanece [nao verificado], embora sua volta verde tenha sido informada e o anexo x2 registre o previsto bruto nessa versão.
 
 ## 19/12 11:05 · sessao 72042ddb0133 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2405,118 +2474,4 @@ A fila de produto permanece INTERVALO, MOTOR e DIA, com a barreira de pousos sob
 
 **Conferência concluída por leitura estática.** HEAD, execução dos testes, DIFF e estado de produção [nao verificado]. [nao verificado]
 
-## 19/12 10:21 · sessao c6df53715d5d · OS6-VOLTA-SMOKE · leitura · origem=Code
-
-RESUMO: achado | proximo: medir colabs e dias afetados | onde: app/folha/retrato_folha.py:1101
-
-## 1. JÁ FAZ? Parcialmente
-
-- **Balde:** `dono_da_linha` lê o fio gravado e consulta `dono_e_acao_do_fio`, que usa `DONO_DO_FIO`. (`app/folha/retrato_folha.py:530-538`, `app/chamados/services/tarefa_do_dia.py:1222-1227`)
-- **Botão:** a gaveta recupera o verbo gravado por data e consulta novamente o C19 pelo destino vigente. (`app/folha/retrato_folha.py:1101-1103`, `app/folha/portas_retencao.py:295-305`)
-- **Fonte comum:** na lavra atual, `fora_da_folha` recolhe fio e ação da mesma publicação da tarefa. (`app/folha/fora_da_folha.py:256-289`)
-- **Divergência:** a gaveta pode publicar o botão vigente independentemente do balde gravado. O ramo de leitura por data antecede a guarda `not tem_fio`. (`app/folha/retrato_folha.py:1096-1143`)
-
-A BO-ROTULO compartilha os rótulos das publicações gravadas entre resumo e detalhe. (`app/folha/retrato_folha.py:580-629`, `:1190-1193`)
-
-## 2. Os dois sintomas
-
-### Sem ação COM botão
-
-**Ainda alcançável pelo leitor do acervo gravado.** (`app/folha/retrato_folha.py:1101-1137`)
-
-Estado de entrada suficiente:
-
-- Retrato bloqueado por `furo_espelho`, com `dono='ninguem'`, data passada e ação explícita gravada nessa data. (`app/folha/retrato_folha.py:478-538`)
-- C19 vigente oferece o mesmo verbo e o usuário possui permissão para abrir seu destino. (`app/chamados/services/tarefa_do_dia.py:953-956`, `:1008-1016`)
-
-A porta real `colaboradores:painel_colaborador` entrega simultaneamente o balde gravado e o botão vigente ao template. (`app/colaboradores/views.py:1084-1093`, `app/templates/folha/_retrato_o_que_fazer.html:67-87`)
-
-A inferência antiga de botão pelo tipo ou fio foi fechada. O teste `test_RED_retrato_gravado_nao_infere_porta_pelo_tipo_ou_fio` guarda essa correção. Outro teste preserva deliberadamente a ação explicitamente gravada mesmo em data marcada sem porta. (`app/folha/tests/test_os6_fio_unico_sem_banco.py:340-355`, `app/folha/tests/test_os6_botao_do_dia_c6.py:159-165`)
-
-A existência desse JSON contraditório em produção e sua geração pelo lavrador atual estão [nao verificado].
-
-### Sem leitura sem porta
-
-**Continua alcançável pela própria lavra atual.**
-
-Dia passado, retido, sem veredito ou com ata sem lâmpadas vencidas, sem outra ação alcançável e sem oferta de resolução. A tarefa publica `nao_sei=True`, `rota=None`. O agrupador devolve E quando nenhum dia possui ação, levando ao balde `sem_leitura_sistema`. (`app/folha/export.py:1480-1489`, `app/chamados/services/tarefa_do_dia.py:248-258`, `:837-851`, `app/folha/fora_da_folha.py:98-116`, `app/folha/retrato_folha.py:233-234`)
-
-O teste `test_sem_porta_e_sem_leitura_nomeiam_a_data_nas_duas_partes` guarda expressamente essa apresentação. O contador estrutural continua com esperado zero. (`app/folha/tests/test_dono_cadastral_do_dia.py:1086-1099`, `app/folha/vigia_retido_calado.py:117-119`)
-
-## 3. Contagem de produção necessária
-
-| Sintoma | Funções reais para contar |
-|---|---|
-| Sem ação com botão | `dono_da_linha` + `portas_e_dias_da_linha`, contando colabs distintos e datas com `com_botao`. (`app/folha/retrato_folha.py:510`, `:1086-1137`) |
-| Sem leitura sem porta | `fora_da_folha`, contando colabs do grupo E e os respectivos `dias_sem_leitura`. (`app/folha/fora_da_folha.py:279-298`) |
-
-A sonda `sondar_botoes_do_retrato` já usa o leitor da gaveta, porém imprime identificadores. A medição solicitada deve usar o mesmo leitor e devolver somente totais. (`app/folha/management/commands/sondar_botoes_do_retrato.py:65-92`)
-
-Registro de 03/12 — **3 colabs e 1 colab**, respectivamente. (`app/docs/BACKLOG.md:2061`). Quantidades atuais, dias afetados e dinheiro errado exportado [nao verificado].
-
-## 4. ENTRADA-DE-OBRA
-
-**Segue aberta para medição.** A correção do botão avançou, mas resta um caminho de divergência na leitura e permanece o estado estrutural sem leitura. (`app/folha/retrato_folha.py:1101-1137`, `app/folha/vigia_retido_calado.py:117-119`)
-
-A aprovação como obra depende dos números atuais, do impacto financeiro e da possibilidade de correção na origem. Abaixo de dez colabs, sem dinheiro errado exportado, cabe saída simples. (`CLAUDE.md:233-238`)
-
-Essas condições estão [nao verificado]. Testes examinados por leitura, execução [nao verificado]. [nao verificado]
-
-## 19/12 10:21 · sessao 5153b94bbc2c · - · - · origem=Ronald (tmux)
-
-## Sítio 5 — desenho confirmado
-
-**Curar o ramo que recebe pares julgados.** A pergunta é qual dia recebe o trabalho, pausa, envelope e condição de aberto. Hoje a terceira posição do par responde, mas sua omissão ou `None` ativa a data civil da entrada. É dívida J efetiva, pela L-085 e pela catraca. (`app/ponto/calculador/nucleo.py:135-159`, `app/docs/LEIS.md:119`, `app/ponto/tests/test_contract_no_batida_date.py:251`)
-
-### Chamadores
-
-| Chamador direto | Informação disponível |
-|---|---|
-| `rubricas_por_dia`, integral e base HE | Colaborador, resultado, células e segmentos já julgados pelo mapa de identidades. (`app/ponto/calculador/alimentacao.py:87-102,145-175,518-524`) |
-| `diff_calculador`, com `--pares-da-autoridade` | Colaborador, `aut.batidas` com PK, resultado e mapa. Já recupera ausência de dia pelo juiz quando há concordância das marcas e passa uma cópia local do resultado à alimentação. (`app/ponto/management/commands/diff_calculador.py:216-299,346-351,448`) |
-| `periodo_do_dia` | Entrada, saída, intervalos, régua e dia fornecido por `reler`, que lê o mapa por identidade. (`app/ponto/calculador/periodo.py:334-356,596-615,755-763`) |
-
-`reler` só tem chamadores de teste encontrados pelo censo textual. Sua definição e chamadas internas sobrevivem em `app/ponto/calculador/periodo.py:537,755,762`. Confirmar a baixa L-111 da releitura experimental antes de alterar seu contrato. Chamador dinâmico [nao verificado]. O caminho efetivamente lavrado chama `rubricas_por_dia` pelo fechamento e escreve a versão `oraculo` em DiaPago, isolada em savepoint. (`app/ponto/services/fechamento.py:1505-1541`)
-
-### Desenho
-
-- Receber obrigatoriamente pares `(entrada, saída, dia)` e permitir quarto elemento `True` para pausa de borda. A alimentação já constrói essa representação. O dia vem de `ResultadoMes.dia_da_jornada[id(p)]`. (`app/ponto/calculador/periodo.py:287-304`, `app/ponto/calculador/alimentacao.py:87-102,145-175`, `app/ponto/motor_calculo_v2.py:313,3011`)
-- Par sem dia gera desconhecimento explícito. Matar a compatibilidade com pares de dois elementos e o fallback para triplas cujo terceiro elemento é `None`. A alimentação já contabiliza `sem_dia_da_jornada`. O DIFF e a lavra precisam tratar o total como incompleto, inclusive quando existem outros pares corretamente identificados no mesmo mês. (`app/ponto/calculador/nucleo.py:135-141`, `app/ponto/calculador/alimentacao.py:92-96,331,518`, `app/ponto/services/fechamento.py:1509-1550`)
-- Se sobreviver à baixa L-111, `periodo_do_dia` precisa recusar dia desconhecido antes de consultar os mapas de minutos com default zero. (`app/ponto/calculador/periodo.py:347-356`)
-- Após APOSENTA, tornar `pares` obrigatório também na assinatura da função sobrevivente, eliminando a entrada de sequência. (`app/ponto/calculador/nucleo.py:42,110-111,141,163`, `app/docs/PROMPTS.md:3766`)
-- Custo adicional zero de consulta para os leitores que já têm o mapa. Preservar teste de pureza de `periodo_do_dia` se essa porta continuar viva. (`app/ponto/tests/test_o280_bateria_da_lei.py:3744-3770`)
-
-### Testes e mutantes [nao verificado]
-
-| Teste existente | Destino | [nao verificado]
-|---|---|
-| `test_e6_oraculo_julga_impar.py:151-170` | Preservar 667 trabalhados, 60 pausa, tudo no dia 22/09. |
-| Mesmo arquivo `:172-185` | Inverter o teste que exige divisão pelo calendário. Sem dia, desconhecido. | [nao verificado]
-| Mesmo arquivo `:187-192` | Inverter o teste que exige aceitação de dois elementos. | [nao verificado]
-| Mesmo arquivo `:195-202` | Preservar aberto na jornada anterior. |
-| `test_calculador_regras.py:157-189` | Fornecer dia explícito e manter 502 min do par fechado e zero trabalho do aberto. A comparação com 262 min por sequência morre na APOSENTA. |
-| `test_e6_turno_nao_cresce_sem_fim.py:157-170` | Preservar a invariância à ordenação, com dia date, 540 trabalhados, 60 pausa, 600 envelope. |
-| `test_ramo2b_c2t_escopo.py:40,75`, `test_ramo2b_c2u_escopo.py:53`, `test_ramo2b_c2h_saida.py:275-284`, `test_ramo2b_c2_base_da_he.py:498-516` | Preservar os pares já carimbados e as medidas da base HE e pausa de borda conforme o comboio. |
-| `test_s5b_porta_unica.py:108-135` | Preservar proibição de segundo pareamento e adaptar ao contrato obrigatório de pares. |
-| `test_instrumentos_dia_do_turno.py:114-135,150-166` | Preservar o dia publicado, a recuperação pelo juiz e a declaração de ausência. Migrar o auxiliar do DIFF, hoje executado por sequência (`:83-89`), quando esta morrer. | [nao verificado]
-
-REDs propostos:
-
-- Cadastro 12x36, D 18:53–D+1 07:00, pausa batida 01:00–02:00. Resultado 667 trabalhados e 60 de pausa em D. Mutante civil divide 367/300 minutos e perde os 60 de pausa entre segmentos. (`app/ponto/tests/test_e6_oraculo_julga_impar.py:151-185`, `app/ponto/calculador/nucleo.py:141-157`)
-- Cadastro D 23:50–D+1 07:50, entrada D+1 00:02 e saída 07:50. Resultado do juiz D. Mutante civil atribui 468 min a D+1. Caso de cadastro e marcas já existente. (`app/ponto/tests/test_instrumentos_dia_do_turno.py:45-80,137-148`)
-- Remover o mapa e tornar a marca de entrada não apurável. Nenhum dia recebe a parcela. Mutantes descartam a parcela sem contar, criam chave `"None"` ou afirmam zero. (`app/ponto/tests/test_instrumentos_dia_do_turno.py:150-166`, `app/ponto/calculador/alimentacao.py:92-96`)
-- Pausa colada à entrada com quarto elemento `True`; conservar sua contribuição ao envelope e pausa, sem somá-la como trabalho. Mutante perde a quarta posição. (`app/ponto/calculador/periodo.py:296-304`, `app/ponto/calculador/nucleo.py:148-157`, `app/ponto/tests/test_ramo2b_c2h_saida.py:275-284`)
-
-Execução dos REDs e mutantes [nao verificado].
-
-### Dinheiro, sombra e pouso [nao verificado]
-
-O erro pode mover trabalho para folga, dividir pausa e envelope, afetar rubricas, HE, dobra e teto de pontualidade. Os números históricos registrados no código são −952,38 h de trabalhadas na competência 10 por omissão do dia, +1.035,67 h de folga trabalhada e −1.231,24 h de trabalhadas. Sua ocorrência na produção atual [nao verificado]. (`app/ponto/calculador/nucleo.py:79-82,123-130`, `app/ponto/calculador/alimentacao.py:538-624`)
-
-Medir em sombra por competência e dia-colab/rubrica, mais contagem de períodos e minutos sem atribuição. Lacunas tornam o total incompleto e o excluem da comparação. Conservar identidade do resultado publicado e comparar com o gravado sem escrita, conforme os contadores e relatório existentes. (`app/ponto/management/commands/diff_calculador.py:273-274,553-578,614-633`)
-
-Arquivos previstos para a cura são `nucleo.py`, `alimentacao.py`, `diff_calculador.py`, controles citados e ambas as catracas. `periodo.py` e seus testes dependem do recenso L-111 da releitura experimental. O chamador de sombra em `fechamento.py:1509-1550` e a procedência de `dia_pago.py:344-352` devem coordenar a recusa de total incompleto. A INTERVALO altera a interpretação das pausas que chegam por esses caminhos, e o MOTOR altera o dia publicado. Recompor e verificar os contratos depois do comboio obrigatório. (`app/docs/PROMPTS.md:4049`, `app/ponto/calculador/alimentacao.py:129-175`, `app/ponto/tests/test_contract_no_batida_date.py:251`, `app/core/tests/test_medida_turno_do_par.py:212,270`)
-
-**Perguntas de lei — 0.** L-085 resolve a pertença diária, L-095 estabelece leitura da lavratura e L-111 determina baixa de sítios sem chamador. (`app/docs/LEIS.md:119,115,139`)
-
-_4956 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4958 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
