@@ -1164,6 +1164,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 04:39 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f10/r.rc (04:38 rc=0): pausa abaixo do piso separada da de uma ponta, cinco testes antigos com a conta da L-032; commit f4f32bba1; recorte, volta, verificador e inteira armados.
 - 04:39 PRE-APROVADO (a) volta superada: cancelados na pista3 os jobs 1219042200_49fa1275 (INTERVALO f9) e 1219042806_56ed26e4 (MOTOR n1p).
 - 04:40 superado INTERVALO-PRE-ASSINALADO-CONTRATO volta_f9/r.rc (04:39 rc=71): job cancelado pela sessao, a f10 f4f32bba1 substitui a f9; nao e vermelho de teste.
+- 04:44 DESPACHO REGISTRO-LIMPO: estado provado dos 7 registros restantes -> Codex leitura.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.

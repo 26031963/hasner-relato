@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:38** · publicado em **19/12/2026 04:38** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:47** · publicado em **19/12/2026 04:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:47 · sessao 1c0b80c038fe · - · - · origem=Ronald (tmux)
+
+## QUEIMA-ATE-1800
+
+- **FEITO — FERIADO-SEM-LIMITE.** O motor desconta a intra indenizada da dobra, e o vigia usa a mesma função. Testes reproduzem a geometria dos dois casos e demonstram que o vigia aceita o cálculo corrigido e acusa o anterior. `app/ponto/motor_calculo_v2.py:774`, `:1994`, `app/folha/porta_export.py:341`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:172`, `:367`. Pouso registrado em `app/docs/BACKLOG.md:2142`. DIFF e contador atual em produção [nao verificado].
+- **SUPERADO — E4d matriz.** Os nove grupos receberam resposta pelo aval E4D-MATRIZ-RESPOSTAS-2511 e passaram à E4D-CONTRATO-ROTA-B. `app/docs/PROMPTS.md:2950`, `app/docs/BACKLOG.md:841`. A reabertura pelo caminho autorizado está implementada e testada em `app/chamados/views.py:1459`, `app/chamados/services/acoes_disputa.py:105`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:121`. Resultados integrais da matriz [nao verificado].
+- **SUPERADO — despacho DXG v11g.** A continuidade passou a DXG-R1-RODA-2511, versão v11k. `app/docs/PROMPTS.md:2961`, `app/docs/BACKLOG.md:2153`. Cura de apply33:709, causa dos pushes do col516 e COMMIT [nao verificado]. O relato registra 516 ainda barrado e rollback falso. `app/docs/RELATO.md:11243`. O teste anterior do col516 trata da recusa por paridade de outubro. `app/chamados/tests/test_o261_recusa_fala.py:1`.
+
+**Destino: ARQUIVA SUPERADA.** O despacho de abertura paralela foi absorvido pelas linhas próprias das três obras. `app/docs/PROMPTS.md:2946`, `app/docs/BACKLOG.md:2142`, `:841`, `:2153`. A pendência DXG continua na última.
+
+## GUARDA-LE-O-JUIZ
+
+- **SUPERADO — substituir cadastro manual pelo juiz de exportação.** Os avais LEI-EXPORTADA-B-2511 e DINHEIRO-2-x-L113-2511 restringiram a guarda às competências cadastradas. `app/docs/PROMPTS.md:2957`, `:2958`, `app/docs/LEIS.md:161`. O código mantém apenas setembro e consulta as empresas exportadoras dentro dessa competência. `app/ponto/services/fechamento.py:39`, `:1867`, `:1932`. O teste prova que outubro com TXT e sem chave recalcula, com zero barrados. `app/ponto/tests/test_guarda_10_b.py:152`.
+- **SUPERADO — incluir 06/07/08.** O aval posterior determina expressamente que essas competências não pousam na guarda. `app/docs/PROMPTS.md:2957`. Outubro também saiu pelo GUARDA-10-B. `app/docs/PROMPTS.md:2967`, `app/ponto/services/fechamento.py:39`.
+
+**Destino: ARQUIVA SUPERADA**, pelo aval LEI-EXPORTADA-B-2511. `app/docs/PROMPTS.md:2957`.
 
 ## 19/12 04:38 · sessao 4980c40b9d9b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1908,122 +1925,4 @@ A hipótese específica de intervalo exige competência aberta. A cerca impede s
 
 Essa medida quantifica o sintoma registrado. A trilha não contém o valor anteriormente lido de `_costura_no_vivo`, e a nota de renascimento serve a todos os emissores. A trilha também é best-effort. Contagem causal exata desse intercalamento e ocorrência efetiva em produção [nao verificado]. `app/chamados/models.py:327-333,1123-1126`, `app/core/observ.py:94-110`, `app/chamados/reconciliador.py:1031-1032`.
 
-## 19/12 04:01 · sessao 35964ee72d6f · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado 5 | proximo: reduzir, f9 por subtracao dos mecanismos de HE e restricao da resposta do juiz | onde: app/ponto/motor_calculo_v2.py:3311
-
-## 1. Decisão do LAÇO
-
-**DECIDIDO PELA LEI — reduzir escopo | contestável.**
-
-O LAÇO disparou corretamente: quatro bloqueios passaram a cinco, com o mesmo arquivo no `onde:`. A condição de `CLAUDE.md:212-218` está satisfeita pelos dois laudos.
-
-A f9 deve conservar a refatoração para `periodos_do_dia`, retirando a reclassificação financeira que excede o contrato da pausa. O corte exclui expressamente HE por jornada e manda concentrar a decisão da pausa no juiz declarado. `app/docs/CORTES.md:713,767`, `app/docs/BACKLOG.md:2903`, `CLAUDE.md:175-180`.
-
-A decisão técnica é reduzir. A confirmação quantitativa exigida pelo LAÇO ainda está pendente. X5 contém somente o cabeçalho da sonda, sem resultados. Incidência por bloqueio e impacto exportado [nao verificado]. `app/docs/CORTES.md:717`.
-
-## 2. B1–B5 — confirmação e comparação com a main
-
-A porta comum de produção é `get_motor_cct` → `apurar_por_fatia` → `calcular_mes`, utilizada pelo fechamento. `app/ponto/services/fechamento.py:395-418,961-991`.
-
-| Bloqueio | Confirmação e produtor | A main já fazia? |
-|---|---|---|
-| **B1** | **Confirmado.** `MotorPlantao` herda `MotorBase` e chama o método da classe irmã. O helper extraído pertence exclusivamente a `Motor12x36`. Qualquer par que alcance esse ramo pode quebrar, mesmo com HE zero. `MotorIntermitente` herda `Motor12x36` e possui o helper. `app/ponto/motor_calculo_v2.py:3311,3314,3943,3969,4006` | **Não.** O corpo do excedente estava dentro do método reutilizado, conforme lado removido de x3. `app/ponto/motor_calculo_v2.py:3311` |
-| **B2** | **Confirmado.** R3 transporta créditos de partes fechadas. A obra zera as HE das parcelas e calcula um excedente único pela base do dia. Há produtor pela borda posicional do pareador. `app/ponto/turnos.py:621-688`, `app/ponto/motor_calculo_v2.py:2950-2964,3019-3048`. O contraexemplo específico do laudo usa pareador substituído por testemunha. `app/ponto/tests/test_intervalo_duas_lacunas_f5.py:38-57` | **Não.** A main transportava trabalhado, fora da janela e base; descartava a HE do crédito temporário, conforme x3. `app/ponto/motor_calculo_v2.py:2973-3037` |
-| **B3** | **Confirmado.** A pausa por duração determina abatimento escalar, deixando vazios os segmentos. O split recua pela geometria bruta e pode devolver HE noturna zero mesmo quando todo o trabalho líquido é noturno. `app/ponto/juiz_batida.py:255-272`, `app/ponto/motor_calculo_v2.py:432-477,1184-1194` | O algoritmo do split fechado já existia. A incompatibilidade com o novo abatimento escalar nasce da obra. `app/ponto/motor_calculo_v2.py:1184-1194` |
-| **B4** | **Confirmado.** O produtor real é R3. O teste C6 já contém dois turnos abertos com crédito histórico de 300 minutos. O juiz pode devolver pendência e o calculador introduzir zero na rubrica da versão oráculo. `app/ponto/tests/test_o280_bateria_da_lei.py:3255-3281`, `app/ponto/juiz_batida.py:1072-1075`, `app/ponto/calculador/alimentacao.py:581-625` | A main não acrescentava esse zero por pendência de composição. A substituição ocorre na versão oráculo. Consequência efetiva no TXT [nao verificado]. `app/ponto/services/fechamento.py:1504-1543`, `app/ponto/services/dia_pago.py:345-365` |
-| **B5** | **Confirmado.** A ata fixa com entrada, saída e apenas uma ponta interna produz `UMA_PONTA`, com peças vazias. O déficit novo alcança esse estado mesmo abaixo do gatilho histórico de 360 minutos. `app/ponto/motor_calculo_v2.py:665-746`, `app/ponto/juiz_batida.py:294-302,437-473,742-751` | **Não**, para o dia curto do contraexemplo. A main podia indenizar a jornada longa sem pausa apurável. Essa valoração histórica precisa ser preservada enquanto a ativação da flag estiver adiada. `app/docs/LEIS.md:79-80`, `app/docs/CORTES.md:460` |
-
-## 3. Causa comum a B2, B3 e B5
-
-**Existe uma causa comum de desenho:** a resposta que deveria valorar a pausa passou a reclassificar outras consequências financeiras da jornada. Os três efeitos possuem sítios distintos. `app/ponto/motor_calculo_v2.py:1154-1179,3019-3048`, `app/ponto/juiz_batida.py:294-302`.
-
-A supressão necessária é:
-
-- Voltar o cálculo do excedente 12x36 ao corpo da main e retirar a recomposição de HE por jornada. Fecha B1 e B2. `app/ponto/motor_calculo_v2.py:3019-3022,3040-3048,3311-3338`.
-- Retirar o split especial do portador aberto, inclusive `por_dia` e `he_pontas_credito`. `app/ponto/motor_calculo_v2.py:263,1144-1179,3853`.
-- Restringir o déficit novo à pausa efetivamente apurada e autorizada pela regra. `UMA_PONTA` sem resposta financeira suficiente conserva a valoração histórica. Fecha B5. `app/ponto/juiz_batida.py:294-306,454-473,729-754`, `app/docs/LEIS.md:79-80`.
-
-B3 exige ainda a leitura coerente da resposta R2. Quando todo o trabalho líquido da base é noturno, toda HE dessa base é necessariamente noturna. Essa consequência deve vir da decisão existente do juiz e ser consumida pelos escritores atuais. `app/ponto/juiz_batida.py:262-272`, `app/ponto/motor_calculo_v2.py:1184-1194`, `app/ponto/calculador/regras.py:939-955`.
-
-Restaurar isoladamente o split da main deixaria B3 aberto.
-
-### O que x4 continua exigindo
-
-- **R1:** recompor a parte fechada, aplicar a pausa uma vez e conservar a entrada aberta. Os 27 dias sem projeção completa seguem para a lista administrativa. `x_4_aval_duas_lacunas.txt:2`, `app/docs/CORTES.md:699`, `app/docs/LEIS.md:124`.
-- **R2:** desconto primeiro da base e do trecho diurno, inclusive quando há cauda. Preservar a resposta escalar do juiz. `x_4_aval_duas_lacunas.txt:3`, `app/ponto/juiz_batida.py:262-272`.
-
-## 4. QUANTO AFETA — consulta faltante na sombra
-
-X4 informa **365 dias R1, 27 pendentes e 2.853 dias R2**. Esses números são universos das respostas autorizadas, sem identificação da incidência dos bloqueios. `x_4_aval_duas_lacunas.txt:2-3`.
-
-A consulta deve usar o mesmo insumo na main e na candidata, pelas competências 10, 11 e 12, agrupando por empresa, colaborador distinto e dia do juiz. A classe efetiva do motor deve ser obtida pela fábrica, pois o rótulo do cadastro pode divergir da geometria. `app/ponto/motor_calculo_v2.py:4084-4132`, `app/docs/CORTES.md:717,767`.
-
-| B | Universo elegível | Predicado exato para contar |
-|---|---|---|
-| B1 | Plantão efetivo, qualquer pausa ou flag | Par fechado alcança o ramo de excedente e candidata levanta `AttributeError`. Contar colabs, dias e minutos devidos pela main. `app/ponto/motor_calculo_v2.py:3282-3314,3943-3972` |
-| B2 | 12x36 efetivo, exceto Intermitente, composição R1 determinada, qualquer modo e flag | `composicao_aberta=True` e HE paga candidata diferente da main. Destacar aumento sem `DecisaoHE`, excluindo a dobra devida pelo ciclo. `app/ponto/motor_calculo_v2.py:2983-3048`, `app/docs/CORTES.md:732` |
-| B3 | Comercial e 12x36 contínuos, duração B1, qualquer flag | Decisão determinada, segmentos vazios, desconto positivo, HE positiva e base integralmente noturna líquida, mas HE noturna inferior à HE total. Estratificar prorrogação, cauda e casos mistos. `app/ponto/juiz_batida.py:255-272`, `app/ponto/motor_calculo_v2.py:1184-1194` |
-| B4 | Comercial e 12x36 contínuos, jornada aberta pendente, qualquer pausa ou flag | `pendencia_credito=True`, crédito histórico positivo e rubrica afirmada pelo oráculo inferior ao trabalhado conservado. Contar separadamente perda integral e parcial. `app/ponto/calculador/alimentacao.py:581-625` |
-| B5 | Comercial e 12x36 contínuos, pausa fixa, ata com `UMA_PONTA` | Decisão determinada, sem validação, déficit diferente do histórico. Separar flag True/False e base até/acima de 360, incluindo eventual delta de HE por alteração do suprimido. `app/ponto/juiz_batida.py:294-306,454-473,742-751` |
-
-Resultado dessas cinco consultas, quantidade de colaboradores distintos e minutos efetivamente afetados **[nao verificado]**.
-
-O DIFF atual publica R1/R2 e pendências, mas pula empresas guardadas. Sua saída isolada é insuficiente para provar identidade das exportadas. `app/ponto/management/commands/diff_calculador.py:110-120,516-532`.
-
-**Aplicação do limite:** menos de dez colaboradores e nenhum dinheiro errado exportado levam à redução para lista ao DP ou aviso. Essa condição ainda precisa ser medida. As regressões introduzidas pela própria candidata devem sair antes do pouso. `CLAUDE.md:162-169,233-238`, `app/docs/CORTES.md:717`.
-
-## 5. Contrato fechado da f9
-
-**Escopo de arquivos**
-
-| Arquivo | Alteração autorizada |
-|---|---|
-| `app/ponto/motor_calculo_v2.py` | Restaurar excedente e split anteriores à obra. Conservar transporte de crédito, consumo da pausa decidida e publicação L-084. |
-| `app/ponto/juiz_batida.py` | Restringir déficit sem par apurável. Conservar R1/R2 e entregar a consequência noturna determinada da pausa. |
-| `app/ponto/calculador/alimentacao.py` | Retirar dependência do split especial de crédito. Pendência financeira usa a recusa existente `nao_decide`. |
-| `app/ponto/calculador/regras.py` e `periodo.py` | Consumir a mesma decisão e conservar a contribuição histórica quando indeterminada. |
-| `app/ponto/management/commands/diff_calculador.py` | Usar a projeção existente para medir e declarar as pendências sem transformá-las em zero financeiro. |
-| `app/ponto/tests/` | REDs abaixo e controles já existentes. |
-
-Fundamento do recorte: `app/docs/CORTES.md:713,767`, `app/ponto/services/dia_pago.py:198-211,355-365`, `app/ponto/calculador/regras.py:671-676`.
-
-### REDs pela regra, antes do código
-
-Minutos esperados, com execução [nao verificado].
-
-| RED | Cadastro e batidas | Resposta exigida |
-|---|---|---|
-| **B1** | Plantão 24x48, previsto 480, sem pausa, E07/S07 do dia seguinte | Trabalhado 1.440, HE50 120, HE100 840. Sem exceção. Controle Intermitente pela herança própria. `app/ponto/tests/test_plantao_he_8a_hora.py:19-49`, `app/ponto/tests/test_plantao_he_distribuicao.py:23-31` |
-| **B2** | 12x36 07–19, previsto 660, pausa fixa 08–09, janela desligada. E07/S12/E12:30/E20:30 | Pela borda posicional, trabalhado 780, pausa realizada 30, déficit 30, HE50/100 zero. A recomposição atual pode escrever HE50 90. `app/ponto/turnos.py:621-688`, `app/ponto/motor_calculo_v2.py:2950-2964,3040-3048`, `app/docs/LEIS.md:80,154` |
-| **B3** | 12x36 22–04, previsto bruto 360, pausa duração 60, E22/S05:30 autorizada, prorrogação afastada e hora de relógio | Trabalhado 390, base 390, noturno 390, indenização zero, HE50 30 e HE50 noturna 30. `app/ponto/juiz_batida.py:262-272`, `app/ponto/motor_calculo_v2.py:432-477,3314-3337` |
-| **B4** | 12x36 07–19, pausa fixa 12–13, E07/S12/E13/E19, última marca gravada como entrada | R3 conserva trabalhado 300, desconto zero, indenização zero e dois turnos abertos. Oráculo conserva 300 e publica pendência. `app/ponto/tests/test_o280_bateria_da_lei.py:3255-3281`, `app/ponto/services/dia_pago.py:198-211,355-365` |
-| **B5** | 12x36 07–19, previsto 660, pausa fixa 12–13, flag False, ata E07/S12/S12:55, pergunta sem validação, janela desligada | Trabalhado 355, desconto zero, indenização zero, HE zero, pergunta preservada. Controle longo existente conserva os 60 minutos históricos. `app/ponto/juiz_batida.py:454-473,742-751`, `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:203-215` |
-
-### Controles obrigatórios da f9
-
-- R1 determinada, anteriormente paga e pendente. R2 diurna, mista, integralmente noturna, com cauda e dia interrompido até 240 minutos. `app/ponto/tests/test_intervalo_duas_lacunas_f5.py:59-211`, `app/docs/CORTES.md:719`.
-- Déficit de pausa batida exato, sem tolerância. Tolerância da HE mantida. `app/docs/LEIS.md:80`, `app/ponto/motor_calculo_v2.py:3327,3844`.
-- Col1023 e publicação L-084, com precedência da pontualidade e uma linha da janela por dia. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:260-268`, `app/ponto/tests/test_l084_acusa_com_dia.py:65-137`.
-- DIFF sombra 10/11/12 por dono e rubrica, exportadas intocadas, suíte inteira e opus final. `app/docs/CORTES.md:767`, `app/docs/PROMPTS.md:3700`.
-
-## 6. Saldo
-
-| Saldo | Destino |
-|---|---|
-| Partido e regras financeiras históricas de Plantão/Intermitente | Conservar nesta fatia. `app/ponto/juiz_batida.py:847` |
-| Os 27 dias R1 sem projeção completa | Lista do admin, com classe e crédito preservado. `x_4_aval_duas_lacunas.txt:2`, `app/docs/LEIS.md:124` |
-| Split misto por duração cuja localização permaneça indeterminada | Medida específica pela função real e lista ao DP, conforme incidência. `app/docs/CORTES.md:717`, `app/ponto/juiz_batida.py:262-272` |
-| Flag histórica, SDF, realizado factual do espelho e duplicações entre fatias | Saldo registrado. `app/docs/LEIS.md:79-81`, `app/docs/BACKLOG.md:2906`, `app/ponto/services/espelho.py:284-289`, `app/ponto/services/fechamento.py:423-430` |
-
-## 7. Perguntas de lei
-
-**Zero para os cinco REDs da f9.** L-031 responde ao déficit batido e à conservação da flag adiada. L-032 e o corte do turno curto respondem ao desconto. X4 resolve R1/R2. A exclusão da HE por jornada está expressa no corte de 17/12. `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:713,719`, `x_4_aval_duas_lacunas.txt:2-3`.
-
-A eventual lacuna do split misto seria a posição da pausa escalar entre dois trechos diurnos. X4 fixa prioridade diurna, L-035 fixa a janela noturna e L-097 rege a autorização da HE. Nenhuma fixa essa posição. A incidência dessa geometria com HE paga está [nao verificado], portanto ainda falta fundamento quantitativo para subir pergunta. `app/docs/LEIS.md:85,117`, `CLAUDE.md:199-202`.
-
-**Pronto da f9:** remover a ampliação financeira, passar os cinco REDs pela porta real e concluir a medida obrigatória. A autorização de pouso permanece pendente. `app/docs/CORTES.md:717,767`.
-
-Leitura somente. Nenhum arquivo criado, editado ou apagado.
-
-_4801 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4802 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
