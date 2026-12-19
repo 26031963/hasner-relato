@@ -6,10 +6,16 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 15:35:05.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (30.2 MB). Acoes na janela: **422**.
+**Medido em 19/12/2026 15:39:50.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (30.4 MB). Acoes na janela: **428**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 15:39:23 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; pgrep -af vernoc \| head; for d in $(find logs -mindepth 3 -maxdepth 3 -name r.rc -mmin -8 -printf '%h\n' 2>/dev/null); do echo "$d $(cat $d/r.rc) \| $(head -1 $d/r.md 2>/dev/null \| cut -c1-250)"; done` |
+| 15:39:21 | Bash |  | `cat -n /home/ronald/vernoc.py \| cut -c1-330` |
+| 15:39:14 | Bash |  | `cd /home/ronald; date +%H:%M; timeout 60 grep -lsE "VERPISTA" *.py *.sh *.html .bashrc .tmux.conf .config/*/* .claude/*.json .claude/*/*.{js,ts,json,md} .local/bin/* .local/share/*/* saas-hasner/bin/* saas-hasner/.claude/*.json saas-hasner/app/*/*.py saas-hasner/app/templates/*/*.html 2>/dev/null \| head -20; echo "== bashrc"; grep -nE "ver(codex\|run\|pista\|regua)\|noc" .bashrc \| cut -c1-240; e ...` |
+| 15:39:07 | Bash |  | `cd ~/.local/bin; ls -la noc* ver*; echo "== noc"; cat -n noc \| cut -c1-260; echo "== verrun"; cat verrun \| cut -c1-260; echo "== vivo"; pgrep -af "local/bin/noc\|[ /]noc( \|$)\|verrun" \| head; tmux ls 2>/dev/null \| head` |
+| 15:38:59 | Read |  | `/tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b2n08hod9.output` |
+| 15:38:58 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; echo "== gerador"; grep -rlE "VERCODEX\|VERPISTA\|VERREGUA\|vercodex\|verregua" bin app/core app/config ~/bin ~/.local/bin ~/.bashrc ~/noc* 2>/dev/null \| head -20; type vercodex verrun verpista 2>/dev/null \| head -40; echo "== quadro"; cat logs/ESMERIL-DA-FABRICA/RUNNER.md; echo "== PROMPTS cauda"; tail -3 app/docs/PROMPTS.md \| cut -c1-500; echo "== pro ...` |
 | 15:34:38 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s" 2>/dev/null; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r =  ...` |
 | 15:34:36 | Bash |  | `cd /home/ronald/saas-hasner; python3 -I - <<'E' import datetime R='/home/ronald/saas-hasner/'; h=datetime.datetime.now().strftime('%H:%M') p=R+'app/docs/RELATO.md'; t=open(p).read(); a='merge abortado, nada no ar; pergunta no topo\n'; assert t.count(a)==1 open(p,'w').write(t.replace(a,a+f'- {h} colhido INTERVALO-PRE-ASSINALADO-CONTRATO previsto_c12/r.rc (15:34 rc=0): a queda do previsto na 12 (160 ...` |
 | 15:34:27 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/122912467093/scratchpad; T=$(git merge-tree --write-tree HEAD 0b3a9e3f262a3a4e06e108600f93224c2b515d25 \| head -1); printf 'teste\n\nOBRA: B3-SOLTA-INSTAVEL\n' > $S/m_b3.txt; python3 bin/disjuntor.py --merge-obra $S/m_b3.txt --arvore $T 2>&1 \| cut -c1-260; echo "so B3-SOLTA rc=${PIPESTATUS[0]}"; sed -n 3p app/docs/RELATO.md \| cut -c1-120 echo "== ...` |

@@ -1,7 +1,150 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 15:34** · publicado em **19/12/2026 15:34** (UTC-3)
+> Ultima resposta processada: **19/12/2026 15:39** · publicado em **19/12/2026 15:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 15:39 · sessao 70bf9f4d9013 · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e suite | onde: app/ponto/tests/test_abono_a4_portas.py:589
+
+**ABONO-LE-O-CATALOGO — a9**
+
+[Diff completo, incluindo a migration 0082](</tmp/tmp.Ay2RM8Agg0/abono-a9.diff>).
+
+`python3 -m py_compile` passou nos 16 arquivos indicados. `git diff --check` passou. A aplicabilidade dos dez mutantes foi conferida com `git apply --check --recount --unidiff-zero`. [nao verificado]
+
+Suite, RED em execução e resultado dos mutantes: [nao verificado]. [nao verificado]
+
+### Decisões
+
+| Decisão | Entrega |
+|---|---|
+| D1 | Trava comum nas três portas. `app/ponto/services/ausencia.py:1623`, `:1717`, `:1746`. |
+| D2 | Transação nas três portas e preservação da recusa por dia com Pauta. `app/ponto/services/ausencia.py:1586`, `:1648`, `:1705`, `:1741`. |
+| D3 | Conferência simples, retorno sem trava quando não há escrita e releitura após a trava. `app/ponto/services/ausencia.py:1620`, `:1714`, `:1743`. |
+| D4 | Migration 0082 com os três filtros, dependência da 0081 e reversão `noop`. Produção com zero linhas a alterar conforme o brief [nao verificado]. `app/ponto/migrations/0082_semente_desconta_parcial.py:1`. |
+| D5 | Ambos os tipos passam a DESCONTA. `app/ponto/catalogo/ausencias.py:90`. |
+| D6 | Conflito restante `suspensao` e lista exata dos três tipos que descontam. `app/ponto/tests/test_contract_rotulo_x_efeito.py:9`, `app/ponto/tests/test_rotulo_x_efeito.py:9`, `app/ponto/tests/test_catalogo_ausencias.py:36`. |
+| D7 | Semente deriva os códigos da 0082. Retirados os quatro ajustes artificiais dos testes. `app/ponto/tests/semente_tipos_ausencia.py:11`, `app/ponto/tests/test_lost_update_ausencia_c12.py:17`, `app/ponto/tests/test_lost_update_ausencia_c13.py:17`, `app/ponto/tests/test_ausencia_tipo_rejulga.py:19`, `app/ponto/tests/test_ausencia_doc_na_tela.py:15`. |
+| D8 | Corridas de remarcação, cancelamento admin e espelho pelo cancelamento DP, com duas conexões e cartório ativo. `app/ponto/tests/test_abono_a4_portas.py:532`, `:589`, `:604`, `:619`. |
+| D9 | Admissão dos dois tipos e prova dos filtros e da idempotência da migration. `app/ponto/tests/test_abono_le_catalogo.py:128`, `:139`. |
+| D10 | Fora do diff os leitores e as demais portas reservadas. `app/ponto/services/dia_decidido.py:512`, `app/folha/export.py:169`, `:1201`, `app/ponto/services/regularizacao.py:19`, `app/ponto/services/justificativa.py:159`. |
+| D11 | A busca estática não encontrou outra asserção explícita que fixe os dois efeitos antigos. Suite [nao verificado]. | [nao verificado]
+
+### RED-CERTO — mutantes
+
+Resultados esperados, pendentes de execução pelo Code.
+
+**1. Trava em apagar.** Deve falhar `test_remarcar_ferias_contra_lancamento_na_mesma_competencia`. A remarcação pode adquirir o fechamento antes da entrega. `app/ponto/tests/test_abono_a4_portas.py:589`.
+
+```diff
+diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -1717 +1716,0 @@
+-    _travar_donos(colab.empresa_id, colab.pk)
+```
+
+**2. Trava em rejeitar.** Deve falhar `test_cancelamento_admin_contra_lancamento_na_mesma_competencia`. Para o cenário futuro escolhido, a base pode completar o cancelamento sem formar o ciclo. A prova exige a ordem das consultas capturadas, inclusive antes da primeira trava de Ausência. `app/ponto/services/cartorio.py:2438`, `app/ponto/tests/test_abono_a4_portas.py:584`, `:604`.
+
+```diff
+diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -1746 +1745,0 @@
+-        _travar_donos(colab.empresa_id, colab.pk)
+```
+
+**3. Trava em espelhar.** Deve falhar `test_espelho_inativo_contra_lancamento_na_mesma_competencia`. O cancelamento DP alcança a exclusão pelo espelho. `app/ferias/services.py:674`, `app/ponto/tests/test_abono_a4_portas.py:619`.
+
+```diff
+diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -1623 +1622,0 @@
+-    _travar_donos(colab.empresa_id, colab.pk)
+```
+
+**4. Filtro por efeito.** Deve falhar `test_migration_corrige_so_suprime_parcial_dos_dois_codigos`, pois alteraria ABONA e contaria atualizações redundantes de DESCONTA. `app/ponto/tests/test_abono_le_catalogo.py:145`.
+
+```diff
+diff --git a/app/ponto/migrations/0082_semente_desconta_parcial.py b/app/ponto/migrations/0082_semente_desconta_parcial.py
+--- a/app/ponto/migrations/0082_semente_desconta_parcial.py
++++ b/app/ponto/migrations/0082_semente_desconta_parcial.py
+@@ -14 +14 @@
+-        codigo__in=CODIGOS, efeito='suprime', parcial=True,
++        codigo__in=CODIGOS, parcial=True,
+```
+
+**5. Filtro por parcial.** O mesmo teste deve falhar ao alterar o SUPRIME integral. `app/ponto/tests/test_abono_le_catalogo.py:147`.
+
+```diff
+diff --git a/app/ponto/migrations/0082_semente_desconta_parcial.py b/app/ponto/migrations/0082_semente_desconta_parcial.py
+--- a/app/ponto/migrations/0082_semente_desconta_parcial.py
++++ b/app/ponto/migrations/0082_semente_desconta_parcial.py
+@@ -14 +14 @@
+-        codigo__in=CODIGOS, efeito='suprime', parcial=True,
++        codigo__in=CODIGOS, efeito='suprime',
+```
+
+**6. Filtro por código.** O mesmo teste deve falhar ao alterar `declaracao`. `app/ponto/tests/test_abono_le_catalogo.py:142`.
+
+```diff
+diff --git a/app/ponto/migrations/0082_semente_desconta_parcial.py b/app/ponto/migrations/0082_semente_desconta_parcial.py
+--- a/app/ponto/migrations/0082_semente_desconta_parcial.py
++++ b/app/ponto/migrations/0082_semente_desconta_parcial.py
+@@ -14 +14 @@
+-        codigo__in=CODIGOS, efeito='suprime', parcial=True,
++        efeito='suprime', parcial=True,
+```
+
+**7. Catálogo de atraso.** Deve falhar `test_MORDE_nenhum_conflito_NOVO`. `app/ponto/tests/test_contract_rotulo_x_efeito.py:21`.
+
+```diff
+diff --git a/app/ponto/catalogo/ausencias.py b/app/ponto/catalogo/ausencias.py
+--- a/app/ponto/catalogo/ausencias.py
++++ b/app/ponto/catalogo/ausencias.py
+@@ -90 +90 @@
+-    'atraso': (DESCONTA, 'Atraso - sem abono', False, False, True, DIA_UNICO, False),
++    'atraso': (SUPRIME, 'Atraso - sem abono', False, False, True, DIA_UNICO, False),
+```
+
+**8. Catálogo de saída antecipada.** Deve falhar o mesmo teste. `app/ponto/tests/test_contract_rotulo_x_efeito.py:21`.
+
+```diff
+diff --git a/app/ponto/catalogo/ausencias.py b/app/ponto/catalogo/ausencias.py
+--- a/app/ponto/catalogo/ausencias.py
++++ b/app/ponto/catalogo/ausencias.py
+@@ -91 +91 @@
+-    'saida_antecipada': (DESCONTA, 'Saida antecipada - sem abono', False, False, True, DIA_UNICO, False),
++    'saida_antecipada': (SUPRIME, 'Saida antecipada - sem abono', False, False, True, DIA_UNICO, False),
+```
+
+**9. Escrita da migration.** Deve falhar `test_semente_migrada_admite_saida_antecipada_e_atraso_por_minutos` com cadastro recém-migrado sob o mutante, e também `test_migration_corrige_so_suprime_parcial_dos_dois_codigos`. `app/ponto/tests/test_abono_le_catalogo.py:128`, `:139`.
+
+```diff
+diff --git a/app/ponto/migrations/0082_semente_desconta_parcial.py b/app/ponto/migrations/0082_semente_desconta_parcial.py
+--- a/app/ponto/migrations/0082_semente_desconta_parcial.py
++++ b/app/ponto/migrations/0082_semente_desconta_parcial.py
+@@ -13,3 +13 @@
+-    return TipoAusencia.objects.filter(
+-        codigo__in=CODIGOS, efeito='suprime', parcial=True,
+-    ).update(efeito='desconta')
++    return 0
+```
+
+**10. Correção da semente dos testes.** Deve falhar `test_semente_recompoe_catalogo_apos_esvaziamento`. `app/ponto/tests/test_abono_a4_portas.py:364`.
+
+```diff
+diff --git a/app/ponto/tests/semente_tipos_ausencia.py b/app/ponto/tests/semente_tipos_ausencia.py
+--- a/app/ponto/tests/semente_tipos_ausencia.py
++++ b/app/ponto/tests/semente_tipos_ausencia.py
+@@ -16 +16 @@
+-            efeito='desconta' if codigo in descontam and efeito == 'suprime' and parcial else efeito,
++            efeito=efeito,
+```
+
+**Pendente:** certificação pelo Code e verificação pelo opus. [nao verificado]
 
 ## 19/12 15:34 · sessao 3d3052f2a0cc · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2634,60 +2777,4 @@ A L-113 permite recalcular em determinadas competências após fato novo. A prot
 
 [truncado em 20000 de 45357 caracteres]
 
-## 19/12 14:24 · sessao fce2fac74b15 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir a resposta literal do DESENHO e reconferir o aval | onde: app/ponto/services/justificativa.py:222-229
-
-## DIVERGENCIA
-
-1. **A aprovação nem sempre encerra a cobrança ligada.** O envio permite conservar uma origem histórica encerrada ou de outro módulo e vincular uma cobrança nova. Na aprovação, o laço que alcança essa cobrança executa somente quando a origem é `justificativa_colab`. O próprio opus final reconhece esses dois casos como saldo de fila. (`app/ponto/services/justificativa.py:139-183,222-229`; `logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:56-57`).
-
-   **DECIDIDO PELA LEI** do escritor único (`CLAUDE.md:26-28`; `app/docs/BACKLOG.md:1235`).
-
-   Correção do DESENHO. As duas portas delegam o envio ao mesmo serviço. A aprovação delega o encerramento à unidade `retratar`, alcançando a origem viva e, quando a origem é o envelope, as cobranças elegíveis vinculadas à justificativa, respeitando as retenções existentes. (`app/ponto/services/justificativa.py:189-229`).
-
-   A divergência está na abrangência da resposta literal do aval. Os casos residuais já estão identificados no laudo aprovado. (`logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:54-59`).
-
-## NOTA
-
-### 1. Conferência dos fundamentos
-
-| Afirmação do aval | Conferência |
-|---|---|
-| Parada às 13:46 | Confere. `logs/APP-MENSAGENS-MSG-0/PROXIMO.md:3` |
-| Inteira verde, 20.944 testes | Confere. `logs/APP-MENSAGENS-MSG-0/inteira_c22/r.rc:1`; `logs/APP-MENSAGENS-MSG-0/inteira_c22/suite.log:9675-9677` |
-| Verificador, 0 bloqueios | Confere, com um item de fila. `logs/APP-MENSAGENS-MSG-0/verif_c22/r.md:1` |
-| Opus final APROVADO, 0 bloqueios | Confere. `logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:1-6` |
-| Árvore `0a9fab79beef16ac929359534f32ba719674860f` | Confere com a árvore declarada da c22 no laudo. `logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:1-4` |
-| `justificativa.py:47` | Confere com a definição de `enviar_justificativa_colaborador`. `app/ponto/services/justificativa.py:47` |
-| Lei escritor único | Confere. `CLAUDE.md:26-28`; `bin/disjuntor.py:155` |
-
-A inteira identifica o commit `3224681004ab93a37febd31ca337c57fca838702`, compatível com o commit abreviado do laudo. A identidade criptográfica entre commit, árvore e HEAD da cópia permanece [nao verificado], pois a cópia não contém metadados Git.
-
-### 2. Motivo da recusa do B3
-
-Confere com o motivo registrado. A reprovação anterior da c19 permaneceu armada, e a recusa da c22 foi atribuída à reprovação de outra sessão. (`logs/sessao/disjuntor.log:20706-20707`; `logs/APP-MENSAGENS-MSG-0/PROXIMO.md:3`).
-
-O código exige acesso à ocorrência anterior para a liberação automática. (`bin/disjuntor.py:2068-2086`). A execução exata desse predicado às 13:46 está [nao verificado].
-
-O rearme por Ronald ocorreu às 13:55:04, e o deploy está registrado como concluído às 14:12. (`logs/sessao/disjuntor.log:20813`; `logs/APP-MENSAGENS-MSG-0/PROXIMO.md:2`).
-
-### 3. Portas de envio
-
-| Porta | Chamada |
-|---|---|
-| App, POST `justificativas/` | `api_justificativas` → `enviar_justificativa_colaborador`, com `porta='justificativa_app'`. `app/api/urls.py:84`; `app/api/views.py:1938-1940` |
-| Web por dia | `abrir_justificativa` → `_abrir_justificativa_fluxo` → mesmo serviço, com `porta='justificativa_web'`. `app/ponto/views.py:1575-1592,1618-1641` |
-| Web por entrada | Mesmo fluxo web, passando `entrada_pk` ao serviço. `app/ponto/views.py:1618-1641` |
-
-A criação, atualização e vinculação estão centralizadas no serviço. (`app/ponto/services/justificativa.py:150-183`). A aprovação individual, em lote e a materialização retroativa usam `encerrar_chamado_de_origem`. (`app/ponto/services/justificativa.py:405,752`; `app/ponto/views.py:1826`).
-
-### 4. Fatia seguinte e rito de pouso [nao verificado]
-
-- **Junção refeita.** Compatível com a lei da suite por árvore, desde que a inteira e o novo opus certifiquem a junção correspondente. O rearme manual permite nova árvore. (`.claude/skills/raias-e-pouso/SKILL.md:41-45`; `bin/disjuntor.py:2291`).
-- **F1 da contagem e docstring.** Cabe como fatia da mesma obra, conforme a classificação de saldo ESTRUTURA confirmada pelo opus. O contrato deve devolver a quantidade efetiva de encerramentos, acertar o leitor do contador e corrigir a docstring, com RED pela porta real. (`app/ponto/services/justificativa.py:204-206,222-229,752-762`; `logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:42`; `CLAUDE.md:21-23,162-170`). A ocorrência em produção permanece [nao verificado].
-- O BACKLOG vivo ainda apresenta a obra como “registrado, nada construído”, embora o pouso e a fatia seguinte estejam registrados no PROXIMO. É pendência de registro. (`app/docs/BACKLOG.md:2708`; `logs/APP-MENSAGENS-MSG-0/PROXIMO.md:1-2`).
-
-A correção do DESENHO deve passar por reconferência conforme o rito do aval conferido. (`CLAUDE.md:221-225`).
-
-_5067 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5068 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
