@@ -1,7 +1,187 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:03** · publicado em **19/12/2026 09:04** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:10** · publicado em **19/12/2026 09:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:10 · sessao cc07312fc665 · REGISTRO-LIMPO · construtor · origem=Code
+
+RESUMO: verde | proximo: certificacao pelo Code e verificacao opus | onde: bin/gerar_backlog.py:69
+
+## Cura entregue
+
+- `bin/gerar_backlog.py:75–88` — reconhecimento dos marcadores pela linha inteira.
+- `bin/gerar_backlog.py:90–138` — delimitação das tabelas anteriores pelos cabeçalhos, saldos, famílias e IDs dos sítios.
+- `bin/gerar_backlog.py:192–204` — substituição atômica exclusiva do trecho técnico, com preservação integral do prefixo e da cauda. Fronteira inconclusiva provoca recusa.
+- `bin/tests/test_prompt_virou_item.sh:133–259` — cinco casos RED e execução dos mutantes em fixtures temporárias. Casos preexistentes preservados nas linhas 15–47.
+
+## RED contra c9cb5068
+
+`bin/tests/test_prompt_virou_item.sh:133–212`
+
+```text
+prompts_prometidos_sem_item=0 (esperado 0; dono=Code)
+test_cauda ... FAIL
+test_duas_geracoes ... FAIL
+test_fronteira_ambigua ... FAIL (4 subcasos)
+test_marcadores_em_celula ... FAIL
+test_saldo_alterado ... FAIL
+
+Ran 5 tests in 0.012s
+FAILED (failures=8)
+rc RED: 1
+```
+
+Motivos observados:
+
+| Caso | RED | Onde |
+|---|---|---|
+| Cauda | Perda de obra, prosa ou formato antigo | `bin/tests/test_prompt_virou_item.sh:137` |
+| Duas gerações | Perda de linhas manuais | `bin/tests/test_prompt_virou_item.sh:165` |
+| Fronteira ambígua | `SystemExit not raised` | `bin/tests/test_prompt_virou_item.sh:177` |
+| Marcadores citados | Janela estrutural recortada | `bin/tests/test_prompt_virou_item.sh:154` |
+| Saldo alterado | Documento esperado difere do publicado | `bin/tests/test_prompt_virou_item.sh:207` |
+
+## Verde com a cura [nao verificado]
+
+`bin/tests/test_prompt_virou_item.sh:214–259`
+
+```text
+prompts_prometidos_sem_item=0 (esperado 0; dono=Code)
+test_cauda ... ok
+test_duas_geracoes ... ok
+test_fronteira_ambigua ... ok
+test_marcadores_em_celula ... ok
+test_saldo_alterado ... ok
+
+Ran 5 tests in 0.007s
+
+OK
+mutante sem-cauda: morto por test_cauda
+mutante sem-cauda: morto por test_duas_geracoes
+mutante primeiro-marcador-substring: morto por test_marcadores_em_celula
+mutante so-linhas-de-obra: morto por test_cauda
+mutante ignora-tabela-extra: morto por test_fronteira_ambigua
+mutante saldo-antigo: morto por test_saldo_alterado
+test_prompt_virou_item: OK -- toda ordem citada tem item
+```
+
+**RC 0.**
+
+## Prova adicional sobre fixture do BACKLOG da base
+
+`app/docs/BACKLOG.md:2970–3296`, `bin/gerar_backlog.py:192–204`
+
+```text
+fronteira encontrada: 2970..3296; esperada: 2970..3296
+prefixo=2969 linhas; cauda=166 linhas; saldo=242
+portoes={'livre': 202, 'smoke': 36, 'dinheiro-ate-export': 4}
+marcador/veredito anterior e posterior: ('ok', 'ORDEM-VIVA-1712-1320')
+segunda geracao identica em bytes
+```
+
+- Zero linhas manuais perdidas ou duplicadas na fixture. `bin/gerar_backlog.py:198–201`
+- Saldo técnico atualizado de 278 para 242. `app/docs/BACKLOG.md:2978`, `bin/gerar_backlog.py:151–179`
+- Criação inicial, saldo zero e retorno a um sítio também exercitados com cauda intacta. `bin/gerar_backlog.py:180–204`
+
+## Mutantes obrigatórios
+
+Cada diff abaixo passou individualmente por `git apply --check` com RC 0. A execução dos mutantes consta em `bin/tests/test_prompt_virou_item.sh:222–259`.
+
+### 1. Eliminar a reposição da cauda
+
+Mortos por `test_cauda` e `test_duas_geracoes`. `bin/tests/test_prompt_virou_item.sh:133–139`, `:158–165`.
+
+```diff
+--- a/bin/gerar_backlog.py
++++ b/bin/gerar_backlog.py
+@@ -198,7 +198,7 @@
+         prefixo = ''.join(velhas[:inicio])
+         cauda = ''.join(velhas[fim:])
+         trecho = '\n'.join(linhas[inicio_tecnico:]) + '\n'
+-        novo = prefixo + trecho + cauda
++        novo = prefixo + trecho
+     with open(destino + '.novo', 'w', encoding='utf-8', newline='') as fh:
+         fh.write(novo)
+     os.replace(destino + '.novo', destino)   # arquivo novo + os.replace
+```
+
+### 2. Reconhecer o primeiro marcador por substring
+
+Morto por `test_marcadores_em_celula`, que recebe recusa indevida de uma fixture válida. `bin/tests/test_prompt_virou_item.sh:140–156`.
+
+```diff
+--- a/bin/gerar_backlog.py
++++ b/bin/gerar_backlog.py
+@@ -73,7 +73,7 @@
+     Cada familia declara quantas linhas tem, com ids numerados pelo gerador.
+     """
+     def posicoes(marca):
+-        return [i for i, linha in enumerate(linhas) if linha == marca]
++        return [i for i, linha in enumerate(linhas) if marca in linha][:1]
+ 
+     inicios = posicoes('<!-- OBRAS:INICIO -->')
+     fins = posicoes('<!-- OBRAS:FIM -->')
+```
+
+### 3. Repor somente linhas reconhecidas como obras
+
+Morto por `test_cauda`, pela perda da prosa. `bin/tests/test_prompt_virou_item.sh:133–139`.
+
+```diff
+--- a/bin/gerar_backlog.py
++++ b/bin/gerar_backlog.py
+@@ -198,7 +198,7 @@
+         prefixo = ''.join(velhas[:inicio])
+         cauda = ''.join(velhas[fim:])
+         trecho = '\n'.join(linhas[inicio_tecnico:]) + '\n'
+-        novo = prefixo + trecho + cauda
++        novo = prefixo + trecho + ''.join(l for l in cauda.splitlines(keepends=True) if re.match(r'^\| [A-Z0-9][A-Za-z0-9 ()._-]* \|', l))
+     with open(destino + '.novo', 'w', encoding='utf-8', newline='') as fh:
+         fh.write(novo)
+     os.replace(destino + '.novo', destino)   # arquivo novo + os.replace
+```
+
+## Dois mutantes complementares
+
+Incluídos para provar especificamente as regras de recusa e atualização do saldo. `bin/tests/test_prompt_virou_item.sh:234–240`.
+
+**Retirar a guarda contra tabela extra.** Morto por `test_fronteira_ambigua`.
+
+```diff
+--- a/bin/gerar_backlog.py
++++ b/bin/gerar_backlog.py
+@@ -133,8 +133,6 @@
+     if observado != declarado:
+         return None
+     # Outro cabecalho ou sitio tecnico apos o saldo declarado torna o fim duvidoso.
+-    if any(l == CABECALHO_SITIOS or sitio.fullmatch(l) for l in linhas[fim:]):
+-        return None
+     return inicio, fim
+ 
+ 
+```
+
+**Manter o saldo técnico anterior.** Morto por `test_saldo_alterado`.
+
+```diff
+--- a/bin/gerar_backlog.py
++++ b/bin/gerar_backlog.py
+@@ -197,7 +197,7 @@
+         inicio, fim = fronteira
+         prefixo = ''.join(velhas[:inicio])
+         cauda = ''.join(velhas[fim:])
+-        trecho = '\n'.join(linhas[inicio_tecnico:]) + '\n'
++        trecho = ''.join(velhas[inicio:fim])
+         novo = prefixo + trecho + cauda
+     with open(destino + '.novo', 'w', encoding='utf-8', newline='') as fh:
+         fh.write(novo)
+```
+
+## Entrega
+
+Diff restrito aos dois arquivos autorizados. `git diff --check` e `bash -n` passaram. HEAD permanece em `c9cb5068b1b59cdfe5e8c4dbe3c646aaf85d3dd8`.
+
+Suite integral, BACKLOG vivo e certificações pelo Code e opus: [nao verificado]. [nao verificado]
 
 ## 19/12 09:03 · sessao 9be358d2291d · ABONO-LE-O-CATALOGO · leitura · origem=Code
 
@@ -1384,23 +1564,4 @@ Nenhum arquivo criado, editado ou apagado. Nenhum Django executado e nenhum suba
 
 **perguntas de lei: 0**. Dobra, destino do déficit, pausa batida e regime noturno têm resposta escrita. `app/docs/PROMPTS.md:2956,3703-3704`, `app/docs/LEIS.md:80,85,120,154`.
 
-## 19/12 08:55 · sessao 20e6f03a5a8e · - · - · origem=Ronald (tmux)
-
-**B2 confirmado, com caminho de produção demonstrável e incidência na frota [nao verificado].**
-
-- O cadastro determina o modo duração, retirando os marcos internos da pausa. O previsto recebe 07h–16h e nenhuma pausa com horário, devolvendo 540 minutos. Seu leitor complementar devolve zero. `app/escala/models.py:252-259,335-354,1245-1280,1313-1355`; `app/escala/utils.py:2358-2395,2419-2480`.
-- A decisão financeira conhece os 60 minutos declarados e os subtrai dos 600 trabalhados entre 07h e 17h. O motor confronta 540 trabalhados com 540 previstos, zerando a HE50. Main tinha 600 trabalhados, 60 indenizados e 60 HE50. `app/ponto/juiz_batida.py:136-160,255-273`; `app/ponto/motor_calculo_v2.py:2153-2176`.
-- A origem da cura é o juiz do previsto registrado em `app/core/juizes.py:193`. Os dois leitores de `app/escala/utils.py:2358-2480` devem compartilhar o valor efetivamente descontado e consultar o nominal pela autoridade existente `app/ponto/juiz_batida.py:136`. Há ainda um segundo produtor independente no builder da grade, que soma os segmentos E→S e expressamente ignora a duração livre. `app/escala/utils.py:1744-1785,1952-1956`.
-- O `MotorComercial.calcular_mes` recompõe independentemente o limite pelos marcos. Corrigir o juiz do previsto exige migrar também esse consumidor para a resposta do dia julgado. `app/ponto/motor_calculo_v2.py:3797-3827`.
-- O cartório copia o previsto da grade para a ata, e o leitor da célula prefere a ata existente, consultando o juiz somente quando o previsto está ausente. `app/ponto/services/cartorio.py:765-775`; `app/escala/services/leitor_celula.py:528-551`.
-- Impactos a medir pela fonte corrigida: teto de atraso e saída antecipada, faltas e abonos, piso Art. 71, HE e DSR, banco semanal, saldo de espelho, minutos da ausência sem valor preenchido, cap do realizado e previsto mensal/DiaPago. `app/ponto/motor_calculo_v2.py:1338-1362,1471-1497,2223,3181-3185,3590,3861-3893`; `app/ponto/services/espelho.py:1212-1217,1336-1343`; `app/ponto/models.py:891-903`; `app/ponto/services/fechamento.py:1318-1336,1356`; `app/ponto/services/dia_pago.py:423-438`. O oráculo e a porta de exportação também consomem ambos os valores. `app/ponto/calculador/alimentacao.py:687-691`; `app/ponto/calculador/regras.py:857-883`; `app/folha/porta_export.py:585-591`.
-
-**RED pela porta real:** escala diurna 6x1, modo duração de 60 minutos, flag falsa, 07h–16h, batidas 07h E/17h S. Esperado previsto 480, intervalo descontado do previsto 60, trabalhado/base 540, HE50 60, indenização e noturno zero. Fazer nas geometrias comercial e 12x36, sem injetar os memos do teste atual. Controle 07h E/16h S resulta em 480 trabalhados e zero HE. Interrupção 07h–11h contabiliza a presença inteira de 240 minutos. `app/docs/LEIS.md:79-82`; `app/docs/CORTES.md:719`; `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:68-85`.
-
-O DNA congela marcos e modo livre, mas não a duração nominal. A edição histórica do nominal está [nao verificado]. Preservar L-020 e não inventar valores históricos. `app/ponto/management/commands/gerar_celulas.py:103-116`; `app/docs/LEIS.md:71`. Preservar também os controles existentes de duas pausas e a colisão conhecida da célula sem marco. `app/escala/tests/test_previsto_desconta_as_duas_pausas.py:58-109`.
-
-Caso a medida determine retirada de B2 nesta obra, conservar integralmente a valoração da main para a classe duração pelo juiz existente, mantendo previsto e respectivas leituras históricas. Nesse exemplo, volta a pagar 60 HE50 e 60 intra, com 600 trabalhados, até a correção de origem. A decisão permanece sujeita ao corte de impacto. `app/ponto/juiz_batida.py:758-784`; `CLAUDE.md:233-238`; `app/docs/CORTES.md:717`.
-
-A L-032 e o corte dos turnos curtos respondem à matemática de B2. A L-031 distingue a pausa não batida da pausa batida a menor. A questão residual de histórico do cadastro exige evidência, atualmente [nao verificado]. `app/docs/LEIS.md:79-82`; `app/docs/CORTES.md:719`.
-
-_4910 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4911 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
