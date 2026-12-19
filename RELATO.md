@@ -878,6 +878,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:39 colhido ORFAS-VOLTOU verif_f4/r.rc (00:36 rc=3): nao abriu; substituido pela verif_f5
 - 00:39 colhido INTERVALO-PRE-ASSINALADO-CONTRATO contrato_f5/r.rc (00:37 rc=0): 0 pergunta de lei, 17 mutantes, motor dentro do ! de 10/12; a f5 abre sobre o hash da f4
 - 00:39 colhido AVISO-ABONO-EM-DIA-TRABALHADO inteira_p4/r.rc (00:37 rc=0): 20.751 testes OK, copia igual; o pouso_p4 so espera o ensaio de 19/12
+- 00:43 colhido B3-SOLTA-ESPERA-COM-PRAZO-1812-2335 r.rc (00:39 rc=0): conferencia v3 vermelha, vaga surgida logo apos o prazo passava calada; laco curado (antes 4 de 4 passavam, agora nenhuma), conferencia v4 no ar
+- 00:43 colhido B3-SOLTA-INSTAVEL construtor_p9/r.rc (00:39 rc=3): nao abriu, espera a conferencia v4
+- 00:43 volta_a10 da ESMERIL-DA-FABRICA trocada: so recibo de pouso novo, prazo na volta e na inteira, nenhuma saida sem rc
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -13807,6 +13810,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 00:43:00 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:412cb9c4bf (2087 car., na trilha privada)
 
 **19/12 00:32:47 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:0aae15635c (43 car., na trilha privada)
 
