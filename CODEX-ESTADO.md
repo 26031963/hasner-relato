@@ -1,7 +1,124 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:51** · publicado em **19/12/2026 09:51** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:52** · publicado em **19/12/2026 09:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:52 · sessao 331098acd173 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
+
+RESUMO: vermelho | proximo: conferir a equivalencia da sonda e provar o caso literal no PRONTO | onde: CLAUDE.md:29-32, app/docs/CORTES.md:728
+
+## 1. Conferência do aval x_1
+
+| Item | Veredito | Amparo e conflito |
+|---|---|---|
+| Linha de base antes da c18 | **Verde no aval, vermelho na prova** | A medição é autorizada pela LEI-AKITA 8 e L-003. A equivalência com 11/11 e a antecedência à c18 estão [nao verificado]. CLAUDE.md:29-32, app/docs/LEIS.md:61-62. |
+| CASO-DE-ORIGEM como portão do PRONTO | **Verde** | Expressamente previsto no corte vigente. app/docs/CORTES.md:728, app/docs/PROMPTS.md:3988, app/docs/LEIS.md:547. |
+| Medição semanal após pouso | **Verde** | Acompanhamento do efeito em produção. O portão previsto é a prova do caso literal. app/docs/LEIS.md:159, CLAUDE.md:162-165. |
+| Voltar ao chat se demonstrada queda | **Verde** | Respeita a condição literal do aval. CLAUDE.md:31-32,225-226. | [nao verificado]
+| Preservar a c17 | **Verde** | Respeita construção em cópia e escopo autorizado. CLAUDE.md:33-34,189-192. | [nao verificado]
+| Sonda existente, sem instrumento ou juiz novo | **Verde** | CLAUDE.md:216-218, app/docs/CORTES.md:728. |
+| Limitar ao contrato MSG-0 | **Verde** | O aval original delimita a justificativa formal e seus dois leitores. app/docs/PROMPTS.md:2105, app/docs/BACKLOG.md:2693-2694. |
+| Corrigir o ponteiro do BACKLOG | **Verde no aval, vermelho no registro** | BACKLOG:2693 ainda aponta para o log dado como ausente em x_1. PROMPTS:2105 contém o registro do aval original. O literal integral está [nao verificado]. | [nao verificado]
+| Seguir fila, PAREI só em lei ou ! | **Verde** | CLAUDE.md:193-203,231-232. | [nao verificado]
+
+A incorporação do CASO-DE-ORIGEM à LEI-AKITA 13 ainda consta como trabalho em construção. O corte já determina sua aplicação às obras abertas. (CLAUDE.md:39-45, app/docs/CORTES.md:343,728)
+
+### Conferência da linha de base
+
+| Recorte | Até 11/11 | Hoje | Sem ligação hoje |
+|---|---:|---:|---:|
+| Aval original | 339/579 (58,5%) | — | — |
+| Turno vivo, todos os textos | 343/579 (59,2%) | 405/664 (61,0%) | 405 |
+| Turno vivo, texto sobre ponto | 306/514 (59,5%) | 368/592 (62,2%) | 368 |
+
+Fontes dos números: app/docs/BACKLOG.md:2693, x_1_aval.txt:1, x_2_linha_de_base.txt:36-52.
+
+| Últimas quatro semanas (ULT4) | Todos os textos | Texto sobre ponto |
+|---|---:|---:|
+| 4 | 5/8 (62,5%) | 5/7 (71,4%) |
+| 3 | 10/14 (71,4%) | 10/13 (76,9%) |
+| 2 | 13/20 (65,0%) | 13/18 (72,2%) |
+| 1 | 17/20 (85,0%) | 17/19 (89,5%) |
+
+Fonte: x_2_linha_de_base.txt:39-42,54-57.
+
+**Achado:** ambas as variantes cresceram 62 casos acumulados desde 11/11. Nenhuma reproduz os 339/579 originais. A janela de 30 dias, o predicado textual e a identidade da consulta original estão [nao verificado]. O dado fornecido não demonstra queda. (x_1_aval.txt:1-2, x_2_linha_de_base.txt:36-57)
+
+**Ponteiro documental:** o destino localizável é `app/docs/PROMPTS.md:2105`. A correção cabe no aval x_1. (app/docs/BACKLOG.md:2693)
+
+## 2. Caso literal por porta
+
+A MSG-0 seleciona cobranças vivas do mesmo colaborador dos módulos `turno_aberto` e `batida_ausente`, pelo `dia_do_fato`. Envelopes são criados quando falta cobrança elegível. (app/chamados/catalogo/modulos.py:83, app/ponto/services/justificativa.py:16-44,105-123)
+
+Na tabela, os testes citados pertencem a `app/ponto/tests/test_envio_justificativa_unico.py`.
+
+| Porta | Arquivo:linha | Como liga a cobrança | Teste pelo estado gravado | Falta prova? | [nao verificado]
+|---|---|---|---|---|
+| App POST | app/api/urls.py:84, app/api/views.py:1938 | Dia informado ao serviço único | R5_E8 (:284-304), R13 (:368-431) | Execução [nao verificado] |
+| Web por dia | app/ponto/views.py:1620-1642, app/templates/ponto/justificativa_form.html:34-36 | `dia:AAAA-MM-DD` resolve o dia | R5_E8 (:284-304), R10 (:492-499), R13 (:368-431) | Execução [nao verificado] |
+| Web por entrada | app/ponto/views.py:1639-1642, app/templates/ponto/justificativa_form.html:31-32 | Entrada resolve o dia canônico do turno | E6/E7 (:209-246), R9 (:476-490), R13 (:368-431) | Falta conferir todos os IDs de chamados no cenário sem J prévia |
+| Ícone Justificar antigo | app/templates/core/dashboard_colaborador.html:97 | Abre formulário web | R11 (:518-526), R10 (:492-499) | Percurso integral |
+| Ícone Justificar v2 | app/templates/core/dashboard_colaborador_v2.html:82 | Abre formulário web | R11 (:518-526), R10 (:492-499) | Percurso integral |
+
+**R13 contém a prova mais direta do contrato c15.** Percorre os estados terminais da origem e as três variantes de POST. Reconsulta a justificativa e a cobrança, verifica texto, mesma J, origem antiga preservada, ponteiro para a J e igualdade do conjunto de IDs de chamados antes e depois. (app/ponto/tests/test_envio_justificativa_unico.py:368-431)
+
+### Provas faltantes
+
+- **Web por entrada sem J prévia:** registrar os IDs de todos os chamados do colaborador. Enviar pela entrada oferecida. Reconsultar J, conferir texto, os dois ponteiros e igualdade dos IDs de chamados. E6/E7 contam chamados na célula e envelopes, deixando descoberta a criação de um chamado solto sem célula. (app/ponto/tests/test_envio_justificativa_unico.py:138-146,209-246)
+- **Percurso dos dois ícones:** renderizar cada dashboard com cobrança viva, seguir o link, selecionar a opção apresentada e enviar. Conferir texto persistido, cobrança ligada, uma J e mesmos IDs de chamados. R11 encerra na verificação do endereço. (app/ponto/tests/test_envio_justificativa_unico.py:518-526)
+
+O GET da API oferece turnos abertos dos últimos 30 dias. A disponibilidade do fluxo completo no cliente nativo em produção está [nao verificado]. O POST integra o contrato vigente. (app/api/views.py:1946-1982, x_3_contrato.md:12,21)
+
+## 3. Entradas que permanecem
+
+O censo encontrou dez links diretos e um redirecionamento para `chamados:abrir`.
+
+| Entrada | Quem vê | Tela ativa para colaborador? | Arquivo:linha |
+|---|---|---|---|
+| Meu Atendimento, botão + Nova solicitação | Colaborador com flag ligada | Sim, condicional | app/templates/chamados/meu_atendimento.html:48 |
+| Meu Atendimento, Pendências vazias | Idem, sem pendências visíveis | Sim, condicional | app/templates/chamados/meu_atendimento.html:122 |
+| Meu Atendimento, Solicitações vazias | Idem, sem solicitações | Sim, condicional | app/templates/chamados/meu_atendimento.html:139 |
+| Tabela de chamados vazia | Usuário autenticado | Endpoint ativo, chamador habitual [nao verificado] | app/templates/chamados/partials/tabela_chamados.html:64, app/chamados/views.py:344-373 |
+| Central de Atendimento | Gestão | Restrita à gestão | app/templates/chamados/painel_gestao.html:17, app/chamados/views.py:756-760 |
+| Dashboard2, Justificar Ausência | Ramo não staff do dashboard de gestão | Colaborador comum recebe v2 | app/templates/core/dashboard2.html:137, app/core/views.py:224-227,269-270 |
+| Painel de justificativa, Iniciar conversa | Usuário com permissão `ver_justificativas` | Tela de gestão | app/templates/ponto/partials/painel_justificativa.html:104, app/ponto/views.py:1650-1656 |
+| Bater Ponto, saída esquecida | Colaborador | Template legado | app/templates/ponto/bater_ponto.html:167, app/ponto/views.py:348-376 |
+| Bater Ponto, confirmação pendente | Colaborador | Template legado | app/templates/ponto/bater_ponto.html:197, app/ponto/views.py:348-376 |
+| Formulário de justificativa vazio | Colaborador sem opções oferecidas | Sim | app/templates/ponto/justificativa_form.html:21, app/ponto/views.py:1599-1615 |
+| Redirecionamento de Justificar | Colaborador sem dia de cobrança elegível e sem J pendente | Sim | app/ponto/views.py:1585-1587 |
+
+A flag das três entradas do Meu Atendimento nasce desligada por empresa. Seus valores em produção estão [nao verificado]. A aba Pendências usa um recorte que pode deixar cobranças vivas fora da lista. (app/chamados/services/solicitacoes_no_app.py:1-19, app/chamados/views.py:650-677, app/chamados/services/janela_colab.py:49-74)
+
+Há também caminhos indiretos:
+
+- Os dois ícones Justificar passam pelo redirecionamento acima. O dashboard atualmente selecionado para o colaborador é o v2. (app/templates/core/dashboard_colaborador.html:97, app/templates/core/dashboard_colaborador_v2.html:82, app/core/views.py:269-270)
+- O push N3 aponta para o formulário de justificativa. O service worker do PWA abre a raiz ou focaliza uma janela existente. Entrega e navegação nativas [nao verificado]. (app/ponto/management/commands/processar_alertas_avancados.py:208-222, app/static/sw.js:102-109)
+- A URL direta `/chamados/abrir/` permanece acessível ao autenticado. O POST próprio exige vínculo de colaborador. (app/config/urls.py:28, app/chamados/urls.py:11, app/chamados/views.py:146-219)
+
+### O registro identifica a entrada?
+
+**Não.** A abertura grava módulo, assunto, descrição, classificação e contexto do chamado. O registro não contém a tela ou o link de procedência. (app/chamados/views.py:168-207, app/chamados/services/abertura.py:47-65, app/chamados/models.py:52-85)
+
+A atribuição dos 579 chamados históricos ou dos 405 casos com cobrança viva a cada uma das entradas permanece [nao verificado].
+
+### Quais caminhos ainda produzem chamado solto?
+
+- Meu Atendimento, se a flag permitir, inclusive com cobrança viva. (app/chamados/views.py:650-677)
+- URL direta e tabela parcial, quando alcançada e enviado um formulário próprio válido. (app/chamados/views.py:167-207,344-373)
+- Fallbacks de Justificar, quando há cobrança viva fora dos dois módulos cobertos ou sem dia canônico elegível. (app/ponto/services/justificativa.py:16-44, app/ponto/views.py:1585-1615)
+- Entradas de gestão, se o usuário também possuir vínculo de colaborador e fizer abertura própria. (app/chamados/views.py:164-207)
+
+A causa é comum: `abrir_chamado_local` chama `ChamadoColaborador.criar`, que insere um chamado novo. O módulo `chamados` não declara chave de dia e a abertura livre não fornece ponteiro de justificativa ou de cobrança. (app/chamados/services/abertura.py:47-65, app/chamados/models.py:1156-1196,1325-1341, app/chamados/catalogo/modulos.py:149-150)
+
+**Conclusão:** a MSG-0 pode resolver integralmente seu caso literal e ainda deixar o contador agregado acima de zero. A meta geral depende da MSG-1, cuja porta única no servidor já está registrada. A redução efetiva após o pouso está [nao verificado]. (app/docs/BACKLOG.md:2693-2694)
+
+## 4. Linha CASO-DE-ORIGEM do PRONTO
+
+CASO-DE-ORIGEM: colab com cobrança viva de turno no dia do fato envia justificativa pelo app, web por dia e web por entrada (ícones Justificar) -> texto gravado na J do dia, cobrança aponta para a J, origem encerrada preservada, uma J e mesmos IDs de chamados antes/depois. app/ponto/tests/test_envio_justificativa_unico.py:368-431
+
+---
+
+Leitura somente. Nenhum arquivo alterado, nenhum teste executado. Identidade Git do hash e resultados de produção [nao verificado]. [nao verificado]
 
 ## 19/12 09:51 · sessao 5c231a56edc3 · - · - · origem=Ronald (tmux)
 
@@ -1552,83 +1669,4 @@ Diff restrito aos dois arquivos autorizados. `git diff --check` e `bash -n` pass
 
 Suite integral, BACKLOG vivo e certificações pelo Code e opus: [nao verificado]. [nao verificado]
 
-## 19/12 09:03 · sessao 9be358d2291d · ABONO-LE-O-CATALOGO · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: encaminhar herança ao dono e isolar SUPRIME nos testes | onde: app/ponto/motor_calculo_v2.py:3068
-
-**1. Origem da hora a mais**
-
-O motor 12x36 calcula:
-
-- Duração bruta: 13h − 7h = 360 minutos.
-- Pausa batida: 60 minutos.
-- Condição para descontar a pausa: `_liq > 360`.
-- Como 360 > 360 é falso, o motor conserva os 360 minutos.
-
-A subtração da pausa e o cálculo da indenização estão dentro dessa condição. A pausa supera o piso de 15 minutos. (`app/ponto/motor_calculo_v2.py:3057-3093`, `app/ponto/turnos.py:482,525-529`)
-
-O fechamento recebe 360 ÷ 60 = 6 h. O DiaPago recebe os minutos do mesmo resultado do motor. O arredondamento conserva o número. (`app/ponto/services/fechamento.py:1245-1251,1452-1455`, `app/ponto/services/dia_pago.py:197-210`)
-
-O cartão lê essas 6 h da lavratura e calcula saldo = 6 − 0 = +6 h. (`app/relatorios/cartao_pela_celula.py:161-168,395-397`)
-
-**2. Quanto vale o dia pela regra**
-
-**5 h.** A conta legal é 240 + 60 = 300 minutos trabalhados, com pausa integralmente gozada e indenização zero. O art. 71 §2 exclui a pausa da duração do trabalho. (`app/ponto/tests/test_o280_bateria_da_lei.py:2055-2069`, `app/docs/LEIS.md:79-82`)
-
-As grandezas têm finalidades distintas:
-
-| Grandeza | Valor | Fonte |
-|---|---:|---|
-| Previsto na ata | 660 min | `app/ponto/tests/test_abono_le_catalogo.py:224` |
-| Realizado factual na ata | 300 min | `app/ponto/turnos.py:690-754` |
-| Previsto exigível após SUPRIME | 0 min | `app/ponto/services/dia_pago.py:430-439` |
-| Realizado para cumprimento do previsto | 0 min | `app/ponto/services/dia_pago.py:432-443` |
-| Horas trabalhadas devidas | 5 h | `app/ponto/tests/test_o280_bateria_da_lei.py:2055-2069` |
-| Horas trabalhadas publicadas | 6 h | `x_1_diagnostico.txt:2` | [nao verificado]
-
-**3. Comparação com a main**
-
-Pelo diff de produto fornecido, a conta monetária foi preservada. A obra alterou os mapas de previsto, realizado e abono. (`app/ponto/services/dia_pago.py:430-444`, `app/ponto/services/fechamento.py:1323-1326,1345-1348`)
-
-A herança já está documentada no teste F7c, marcado como `expectedFailure`. Ele registra o mesmo defeito do ramo 12x36, com 330 minutos brutos, pausa de 60 minutos, 270 devidos e 330 devolvidos pelo motor. (`app/ponto/tests/test_o280_bateria_da_lei.py:2087-2110`)
-
-A comparação direta com a ref main e sua execução estão [nao verificado], pois a cópia veio sem `.git`.
-
-**4. Veredito: HERANÇA**
-
-Dono da fila **ESTRUTURA — INTERVALO-PRE-ASSINALADO-CONTRATO**. O contrato dessa obra contempla expressamente F7c e a trava de 360 minutos. (`app/docs/BACKLOG.md:2903`, `app/docs/RELATO.md:10394`)
-
-Texto para a fila:
-
-> F7c, fronteira de 360 minutos brutos: pausa gozada de 60 minutos, trabalho devido de 300 minutos, trabalho publicado de 360 minutos e indenização zero. [nao verificado]
-
-**Cura única proposta para esta volta:** isolar SUPRIME com um par de 4 h, fora da janela de pausa cadastrada.
-
-Nos dois testes (`app/ponto/tests/test_abono_le_catalogo.py:220`, `app/relatorios/tests/test_lavratura_parcial.py:143`), substituir a chamada por:
-
-```python
-# 15h-19h = 240 min trabalhados, sem intervalo obrigatorio.
-self._bater(DIA, ((15, 0, 'E'), (19, 0, 'S')))
-```
-
-Ajustar os esperados:
-
-| Arquivo | Linha | Novo esperado |
-|---|---:|---|
-| `test_abono_le_catalogo.py` | 224 | `(660, 240)` |
-| `test_abono_le_catalogo.py` | 229 | `4` |
-| `test_abono_le_catalogo.py` | 233 | `(0, 0, 0, 4)` |
-| `test_lavratura_parcial.py` | 148 | `('suprime', 660, 240)` |
-| `test_lavratura_parcial.py` | 151 | `(0, 4)` |
-| `test_lavratura_parcial.py` | 160 | `(0, 4, 4)` |
-
-A geometria proposta fecha um par de 240 minutos sem sobreposição com o intervalo declarado. (`app/ponto/turnos.py:608-619,743-753,1409-1429,1499-1504`) Execução da variante [nao verificado].
-
-**perguntas de lei: 0**
-
-- CLT 71 §2 e L-032 resolvem o desconto da pausa gozada. (`app/ponto/tests/test_o280_bateria_da_lei.py:2055-2069`, `app/docs/LEIS.md:82`)
-- L-031 resolve a indenização da pausa. (`app/docs/LEIS.md:79-80`)
-- L-092 e L-094 disciplinam competência exportada e impacto monetário. (`app/docs/LEIS.md:127,114`)
-- L-110 determina o gabarito pela regra aplicada ao cadastro e às batidas. (`app/docs/LEIS.md:138`)
-
-_4929 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4930 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

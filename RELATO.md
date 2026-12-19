@@ -1429,6 +1429,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:48 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: sonda da F7c na sombra -> shell (alcance_f7c)
 - 09:48 DESPACHO APP-MENSAGENS-MSG-0: conferencia do aval e caso literal por porta -> Codex (confere_caso_origem) | recorte, volta, verificador e inteira da c18 -> cadeia volta_c18
 - 09:48 BACKLOG APP-MENSAGENS-MSG-0: ponteiro do aval corrigido para PROMPTS.md:2105, que guarda o resumo; o arquivo do literal de 11/11 nao existe no disco
+- 09:52 aval APP-AVISOS-E-CHAMADOS-1912-0955 registrado na linha APP-MENSAGENS-MSG-0 do BACKLOG (desenho das fases MSG-2 e MSG-3); sem construtor; a MSG-0 em voo (c18) nao muda
 - 09:41 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8: o passo de recomposicao quebraria (o repositorio recusa merge --squash com merge.ff=false); trocado por aplicar o diff em 3 vias e relancados, sem nada perdido. As duas juntam com a main sem conflito; o apply so roda na largada. Seguem esperando o pouso da B3-SOLTA-INSTAVEL.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
@@ -14359,6 +14360,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 09:53:43 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:5751e457fd (45 car., na trilha privada)
 
 **19/12 09:41:05 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:bb2b754579 (2043 car., na trilha privada)
 
