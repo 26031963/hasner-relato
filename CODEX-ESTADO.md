@@ -1,7 +1,112 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:47** · publicado em **19/12/2026 19:47** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:50** · publicado em **19/12/2026 19:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:50 · sessao 9adbcc8f1fa0 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code certificar RED-CERTO e Opus verificar diff | onde: app/chamados/tests/test_implausivel_exige_motivo.py:133
+
+**P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO**
+
+Cura construída. Compilação de sintaxe aprovada, `git diff --check` aprovado e cinco mutantes conferidos quanto à aplicabilidade.
+
+[Diff completo, incluindo os testes novos](</tmp/tmp.IkjzF2SNhb/p14.patch>). [nao verificado]
+
+Execução da suíte, RED e morte dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
+
+## Decisões
+
+- **D1.** Argumento exclusivamente nomeado, normalização dos espaços, estado cadastrado e recusa antes do carimbo. `app/chamados/services/validacao.py:57`, `:707`, `:795`.
+- **D2.** Trilha `val_perg_disp` registra hora respondida, prevista, diferença, motivo, autor e valores antes/depois. A descrição original é preservada nas validações comuns. `app/chamados/services/validacao.py:881-896`. O aceite de folga usa `FOLGA_CONTESTA`, código que o juiz não consegue interpretar como hora. A porta de folga foi preservada. `app/chamados/services/validacao.py:92`, `:509-511`, `app/chamados/juizes.py:2066-2076`, `:2265-2285`.
+- **D3.** Detalhe e fio encaminham o motivo e devolvem `aviso` com a mensagem do service. O Resolver encaminha o motivo e devolve `ok=False` com a mesma mensagem, pelo contrato existente. `app/chamados/services/acoes_disputa.py:24`, `:41`, `app/ponto/services/veredito_celula.py:313-316`.
+- **D4.** A declaração em texto deixa de confirmar automaticamente. A resposta já gravada permanece disponível ao administrador pela listagem de perguntas vivas. `app/chamados/services/declaracao_texto.py:732-749`, `app/chamados/juizes.py:1619-1629`, `app/chamados/services/acoes_chamado.py:365-369`, `app/templates/chamados/detalhe_local.html:289-291`.
+- **D5.** Os três formulários apresentam o rótulo visível, `required` e `maxlength="300"` no ramo do alerta. O servidor também recusa motivos superiores a 300 caracteres. `app/templates/chamados/partials/_pergunta_card.html:85-89`, `app/templates/chamados/partials/modal_fio.html:305-309`, `app/templates/ponto/partials/_veredito_dia.html:22-31`, `app/chamados/services/validacao.py:804-806`.
+- **D6.** POST legado sem motivo recebe a recusa da nova guarda. O código da base extrai campos conhecidos do POST, permitindo o campo adicional do template novo. Os contratos de renderização cruzada permanecem nos testes existentes. `app/chamados/tests/test_implausivel_exige_motivo.py:107-134`, base `app/chamados/services/acoes_disputa.py:21-24`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:133-165`. Compatibilidade em execução [nao verificado].
+- **D7.** Novos testes pelas portas reais do detalhe, fio, modal, Resolver, service e declaração em texto. A comparação de estado abrange pergunta, decisões, batidas e auditoria. `app/chamados/tests/test_implausivel_exige_motivo.py:81`, `:133-239`.
+- **D8.** Adequações dos testes existentes listadas abaixo. [nao verificado]
+- **D9.** A cura utiliza o juiz existente `motivo_implausivel_validacao`. Inventário das alterações disponível no [diff completo](</tmp/tmp.IkjzF2SNhb/p14.patch>). `app/chamados/services/validacao.py:795`.
+
+## Testes existentes adequados [nao verificado]
+
+| Arquivo | Caso |
+|---|---|
+| `app/chamados/tests/test_validacao_implausivel.py:75` | Confirmação de 05:00 contra 17:00. |
+| `app/chamados/tests/test_service_validar_puro.py:86` | Confirmação pelo service puro. |
+| `app/chamados/tests/test_bug31_irma_orfa.py:90` | Resposta de 07:00 contra saída prevista às 19:00. |
+| `app/chamados/tests/test_bug_par_projetado.py:334` | Volta de 14:00 contra 02:00. |
+| `app/chamados/tests/test_e3_porta_A_reabrir_nao_planta_segunda.py:125` | Confirmações de 21:00 e 03:00. |
+| `app/chamados/tests/test_e3_porta_A_reabrir_nao_planta_segunda.py:178` | Mesmas horas no caminho do limbo. |
+
+As alterações nesses testes acrescentam os motivos de confirmação, preservando as asserções, conforme o diff. [nao verificado]
+
+## Mutantes RED-CERTO
+
+Todos os patches abaixo passaram em `git apply --check --recount --unidiff-zero`. A morte de cada mutante pela suíte aguarda certificação [nao verificado]. [nao verificado]
+
+**M1 — Retira a recusa do motivo vazio.** O teste `test_RED_detalhe_recusa_post_legado_e_exige_motivo` exige a recusa do POST legado e a preservação da pergunta, batida e trilha. `app/chamados/tests/test_implausivel_exige_motivo.py:133`, `:120-128`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -801,3 +800,0 @@
+-            if not motivo_implausivel:
+-                return {'ok': False, 'estado': 'implausivel_sem_motivo',
+-                        'msg': 'Informe o motivo para validar a hora implausivel.', 'erros': [], 'implausivel': imp}
+```
+
+**M2 — Permite motivo composto por espaços.** O teste `test_RED_service_recusa_sem_motivo_e_com_espacos_e_trilha_o_aceite` exige recusa e preservação integral do estado. `app/chamados/tests/test_implausivel_exige_motivo.py:145-153`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -800 +800 @@
+-            motivo_implausivel = (motivo_implausivel or '').strip()
++            motivo_implausivel = (motivo_implausivel or '')
+```
+
+**M3 — Cobra motivo de uma hora plausível.** O teste `test_RED_service_motivo_so_para_hora_implausivel_preserva_folga` exige sucesso para 17:00 contra 17:00, inclusive com confirmação. `app/chamados/tests/test_implausivel_exige_motivo.py:163-178`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -799 +799 @@
+-        if imp and confirmar_implausivel:
++        if confirmar_implausivel:
+```
+
+**M4 — Retira o motivo da descrição e dos dados estruturados da trilha.** O teste `test_RED_service_recusa_sem_motivo_e_com_espacos_e_trilha_o_aceite` exige o motivo registrado e a autoria. `app/chamados/tests/test_implausivel_exige_motivo.py:98-105`, `:158-161`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -886,2 +886,2 @@
+-                          'diferenca=%d min, motivo=%s' % (
+-                              imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
++                          'diferenca=%d min' % (
++                              imp['resp'], imp['esperada'], imp['delta_min']))
+@@ -892 +892 @@
+-                                 'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel,
++                                 'delta_min': imp['delta_min'],
+```
+
+**M5 — Restaura a confirmação automática na declaração em texto.** O mutante fornece também um motivo automático para atravessar D1. O teste `test_RED_declaracao_texto_implausivel_fica_respondida_no_cartao` exige a mensagem do juiz, resposta sem validação, ausência de batida nova e manutenção do cartão. `app/chamados/tests/test_implausivel_exige_motivo.py:196-239`.
+
+```diff
+diff --git a/app/chamados/services/declaracao_texto.py b/app/chamados/services/declaracao_texto.py
+--- a/app/chamados/services/declaracao_texto.py
++++ b/app/chamados/services/declaracao_texto.py
+@@ -747 +747,2 @@
+-    r = validar_pergunta(perg.pk, autor, disputa=d, request=request,
++    r = validar_pergunta(perg.pk, autor, confirmar_implausivel=True, disputa=d, request=request,
++                         motivo_implausivel='Declaracao em texto',
+```
+
+LEI-AKITA: origem=app/chamados/services/validacao.py::validar_pergunta, testemunha=app/chamados/juizes.py::motivo_implausivel_validacao, RED=app/chamados/tests/test_implausivel_exige_motivo.py, quem-mais-le=acoes_disputa.py:21, veredito_celula.py:310, declaracao_texto.py:747, chamados/views.py:513, juizes novos=0, padrao=juiz unico.
 
 ## 19/12 19:47 · sessao 4b16ae98e7dd · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -2237,20 +2342,4 @@ cartao = dict(cartao, veredito=v, cor=CORES[v],
 
 Nenhum arquivo foi alterado.
 
-## 19/12 19:21 · sessao bca3fdca4ea1 · - · - · origem=Ronald (tmux)
-
-**Ponto 4 permanece no hash.** A API oferece `Anexar comprovante` em qualquer ausência aberta sem documento, inclusive férias. O POST recusa essa ação com 409 e `ferias_derivada`. A escrita já foi protegida pelo HJ-091, mas a oferta ainda ignora essa guarda. `app/api/views.py:1018-1039,1123,3073-3081`; `app/ponto/services/ausencia.py:139-145,1190-1213`.
-
-A entrada concreta é uma ausência `tipo='ferias'`, `status='aguardando_decisao'` ou `'aguardando_documento'`, documento vazio, associada a um chamado visível do mesmo colaborador por `contexto_json.ausencia_id`. O problema é demonstrável pelo contrato HTTP. A renderização nativa [nao verificado]. `app/chamados/services/janela_colab.py:49-74`; `app/api/tests/test_api_chamado_anexo_pendente.py:3-5`.
-
-**Alcance:** contar os cruzamentos de férias abertas sem documento com chamados visíveis `modulo_origem='ausencia_colab'`, comparando seus identificadores e colaboradores. A consulta deve usar `chamados_visiveis_colab`, pois o GET grava marcações de leitura. Volume em produção [nao verificado]. `app/ponto/models.py:716-725,751-755,782-785,812-814`; `app/chamados/models.py:52,60-61`; `app/api/views.py:1015-1039`.
-
-**Desenho:** compartilhar a consulta à guarda de férias entre o leitor API e a porta de anexo. Preservar a oferta para ambos os estados abertos dos demais tipos. O card web também tem um leitor independente que usa `contexto_json.tem_documento`, em vez da ausência atual, e oferece essa mesma porta. `app/ponto/services/ausencia.py:139-145,1071,1200-1207`; `app/templates/chamados/partials/_card_atendimento.html:67-73`.
-
-**Leis:** L-001, L-002, L-003, L-007, UI L2/L4 e a exclusão expressa de férias da A4. Zero perguntas de lei pendentes para ocultar a oferta ilegal. `app/docs/LEIS.md:59-65`; `app/docs/LEIS-UI.md:23-26,39-49`; `app/ponto/services/ausencia.py:114-145,1053-1057`.
-
-**Dependência:** a obra A4-PUSH-E-BOTAO-DA-ESPERA tem a mesma classe de incoerência na apresentação, mas o BACKLOG descreve mudança no push e nos formatos oferecidos pelo lote, sem indicar alteração no bloco `anexo_pendente`. `app/docs/BACKLOG.md:3485-3486`. Detalhes da obra em prova [nao verificado].
-
-Os recortes, escritores, leitores e casos de teste com mutantes foram encaminhados ao agente principal. [nao verificado]
-
-_5223 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5224 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
