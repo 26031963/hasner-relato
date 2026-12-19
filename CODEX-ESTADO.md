@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 22:51** · publicado em **18/12/2026 22:51** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:00** · publicado em **18/12/2026 23:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:00 · sessao 18b177ad4268 · PISTA-PESO · construtor · origem=Code
+
+RESUMO: achado | proximo: certificacao Code dos REDs e mutantes, opus final APROVA-DIFF | onde: bin/pista.sh:339
+
+## Entrega c5
+
+Implementação concluída nos três arquivos autorizados.
+
+- [bin/pista.sh](../bin/pista.sh:339) — reconciliação pelo estado do Docker, cancelamento, admissão e retenção.
+- [bin/pista_roda.sh](../bin/pista_roda.sh:90) — criação e início separados, preparação com prazo e execução pela identidade imutável do container.
+- [bin/tests/test_pista_admissao.sh](../bin/tests/test_pista_admissao.sh:343) — **22 casos passaram na execução final**, rc 0.
+
+O diff contra `main` passou de **2.006 para 1.894 linhas**, redução de 112 linhas. Contagem por arquivo obtida com `git diff --numstat main`. [nao verificado]
+
+**[r.md completo — relatório, REDs, 16 mutantes em blocos diff aplicáveis e procedimento de instalação e volta](/tmp/tmp.O9H8FumRol/r.md)**
+
+## Ciclo de vida
+
+O arquivo adicional `rpc` registra uma requisição enviada ou em preparação cuja resposta ainda precisa ser confirmada. O subprocesso responsável pela requisição sobrevive à morte do dono entre a gravação dessa marca e o envio. A consulta inconclusiva conserva o peso. `bin/pista_roda.sh:90-121`, `bin/pista.sh:339-405`.
+
+O log completo e o recibo precedem a remoção do container. O rc terminal sucede a confirmação de saída e a limpeza. Uma suíte efetivamente terminada conserva seu resultado. `bin/pista.sh:288-405`.
+
+Há uma tensão entre preservar um rc natural 130 e reservar o número 130 ao cancelamento. Nesta implementação, o término natural 130 conserva seu recibo, enquanto o cancelamento concluído devolve `cancelado`, rc 130. `bin/pista.sh:312,437,544`, `bin/tests/test_pista_admissao.sh:659`.
+
+## RED e mutantes
+
+O RED direto sobre a c4 demonstrou a conversão indevida de um término verde em cancelamento. Os 16 mutantes foram aplicados e executados individualmente em cópias temporárias. Todos caíram por asserção. [nao verificado]
+
+| Mutante | Caso que caiu |
+|---|---|
+| M1 — admissão fora da exclusão | `capacidade`, bin/tests/test_pista_admissao.sh:343 |
+| M2 — ultrapassagem da FIFO | `fifo`, :369 |
+| M3 — perda do término real | `termino_real`, :659 |
+| M4 — recusa definitiva tratada como inconclusiva | `criacao`, :718 |
+| M5 — liberação de criação inconclusiva | `criacao`, :718 |
+| M6 — preparação sem prazo | `prazo_preparacao`, :748 |
+| M7 — start posterior ao aceite | `cancela_antes_start`, :777 |
+| M8 — limpeza SQL por prefixo | `cancelamento`, :463 |
+| M9 — falha de coleta ignorada | `coleta_falha`, :674 |
+| M10 — consulta ignora o arquivo | `espera_arquivada`, :556 |
+| M11 — pedido durante fechamento | `fechamento`, :912 |
+| M12 — Docker mudo interpretado como ausência | `morto`, :407 |
+| M13 — morte do dono suprime a requisição marcada | `morte_durante_create`, :796 |
+| M14 — retenção de 201 terminados | `historico`, :498 |
+| M15 — Docker sob a exclusão de admissão | `docker_lento`, :440 |
+| M16 — publicação do rc antes da limpeza | `recibo_antes_rm`, :697 |
+
+Os blocos `diff` de cada mutante, com três linhas de contexto, estão no [r.md](/tmp/tmp.O9H8FumRol/r.md).
+
+## Pendências de verificação
+
+- Certificação pelo Code, opus final e APROVA-DIFF [nao verificado].
+- Instalação, drenagem dos produtores legados, restauração do histórico e conferência dos hashes nas pistas reais [nao verificado].
+- Resposta perdida de `kill`, seguida de rc 137 sem OOM, pode exigir prova administrativa do sinal. A reserva permanece enquanto essa prova estiver inconclusiva. `bin/pista.sh:339-405`.
+- Medições operacionais das duas horas anteriores e posteriores [nao verificado].
+
+LEI-AKITA: origem=bin/pista.sh e bin/pista_roda.sh, testemunha=peso gravado pelo pede, RED=bin/tests/test_pista_admissao.sh, quem-mais-le=bin/suite.sh, juizes novos=0, padrao=n/a (instrumento).
 
 ## 18/12 22:51 · sessao 754b705e6bb1 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
 
@@ -2915,123 +2973,4 @@ A decisão está coberta pelo PRINCIPIO, pela PARADA 3(c), por MENOS-E-MAIS e pe
 
 perguntas de lei: 0
 
-## 18/12 22:21 · sessao c47f0880cb73 · ESCADA-PELA-COTA-1312-1825 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 7 | proximo: curar persistencia e identidade temporal do disparo | onde: bin/disjuntor.py:2960
-
-## 1. Bloqueios da c3
-
-| Achado | Veredito c4 | Evidência |
-|---|---|---|
-| B5 | Fora desta volta e da contagem | Atualização após LIMPEZA-3-ORIGEM, antes do pouso da ESCADA. `.claude/skills/paradas-e-avais/SKILL.md:14` |
-| B6 | Curado | Observação e remoção seletiva ocorrem sob a mesma trava. `bin/disjuntor.py:399`, `:2946`, `:2955` |
-| B7 | Parcialmente curado. **Bloqueia** | AVISO recuperado e falha de persistência diagnosticada. Autorização antiga ainda pode valer. `bin/disjuntor.py:2960`, `:2967`, `:3007` |
-| B8 | Curado | Cinco formas de ilegibilidade, ambas as portas, disparo previamente atendido e preservação de chaves alheias. `bin/tests/test_disjuntor.sh:914`, `:947`, `:2671` |
-| B9 | Curado | Existência da cópia, RC, decisão na trilha temporária e preservação dos logs nas duas modalidades. `bin/tests/test_hook_stop_vivo.sh:51`, `:62`, `:76`, `bin/tests/test_disjuntor.sh:1036` |
-
-A mordida dessas testemunhas é demonstrável por inspeção. Resultados efetivos dos controles e mutantes relatados em x_4 [nao verificado].
-
-## 2. B7 — Limite da falha de persistência
-
-**Bloqueia pelo D3 literal.** A seção 4 de x_4 reconhece precisamente o estado incorreto que D3 exigia eliminar.
-
-- Disparo anterior atendido.
-- Agent observa 80%, tenta remover `b4_para` e a gravação falha.
-- Agent passa, com diagnóstico na trilha.
-- Cota retorna a 98%. Stop aceita o handoff anterior. `bin/disjuntor.py:409`, `:2955`, `:2967`, `:3007`.
-
-O mesmo saldo existe quando falha a aquisição da trava. A observação recuperada permite a passagem, mas nenhuma remoção ocorre. `bin/disjuntor.py:2963-2966`.
-
-A testemunha atual introduz obrigatoriamente outra observação desarmada bem-sucedida antes do retorno a 98%. Portanto, cobra a recuperação posterior, deixando escapar a sequência defeituosa. `bin/tests/test_disjuntor.sh:907-910`.
-
-O relato do construtor não comprova uma alteração do aval que dispense D3. Essa dispensa [nao verificado]. Pelo PRINCÍPIO 7b, a entrega obrigatória continua incompleta. `CLAUDE.md:163-167`.
-
-## 3. B10 — Identidade temporal do novo disparo
-
-**Bloqueia, inclusive quando todas as gravações funcionam.** O instante registrado em `desde` é obtido antes da aquisição da trava e da observação que arma a escada. `bin/hook_stop_fila1.py:1698`, `bin/disjuntor.py:2947`, `:3005`.
-
-Intercalação possível:
-
-1. Stop A começa em T0 e demora a adquirir a trava.
-2. Em T1, outro Stop aceita o handoff do disparo anterior.
-3. Agent observa 97% e remove `b4_para`.
-4. A cota retorna a 98%.
-5. Stop A retoma, observa 98% e grava `desde=T0`.
-6. O próximo Stop aceita o handoff de T1, pois T1 é posterior a T0, embora pertença ao disparo anterior.
-
-A comparação que permite isso está em `bin/disjuntor.py:3005-3008`. As portas compartilham o mesmo estado em `bin/disjuntor.py:141`, `:4451` e `bin/hook_stop_fila1.py:1700`.
-
-A testemunha concorrente fornece ao Stop posterior um `agora` artificialmente posterior, deixando essa inversão temporal sem cobrança. `bin/tests/test_disjuntor.sh:812`, `:827`.
-
-**Destino:** bloqueia por violar a identidade do disparo exigida em D1. `CLAUDE.md:163-167`. Reprodução executada e ocorrência real [nao verificado].
-
-## 4. Travas e latência
-
-- **Posse alongada:** sim. A seção crítica passa a incluir a leitura e análise de até aproximadamente 4 MiB do transcript, a leitura da cota e eventualmente a escrita do AVISO. `bin/disjuntor.py:2865-2903`, `:2937-2949`.
-- **Espera adicional:** mesmo um Agent com escada armada tenta adquirir a trava. São 20 tentativas não bloqueantes, com espera acumulada nominal de um segundo em caso de contenção. `bin/disjuntor.py:383-389`, `:2959`.
-- **Reentrada:** não encontrei. `_b4_so_aviso` chama `trilha`, que abre e escreve o arquivo diretamente. O caminho termina em I/O, sem chamada a `_com_estado`. `bin/disjuntor.py:216-233`, `:2980-2987`.
-- **Inversão de travas:** não encontrei caminho novo de estado para RELATO. O rearme B3 conserva RELATO → estado. A consulta a `sombra.lock` pelo Stop já existia e usa `LOCK_NB`. `bin/disjuntor.py:2258-2269`, `:440-459`, `:3001`.
-
-Impacto de latência e contenção sob carga real [nao verificado]. Destino na fila, F6.
-
-## 5. Exceções e estado indisponível
-
-| Situação | Resultado |
-|---|---|
-| Agent armado | Continua negado pela observação recuperada. `bin/disjuntor.py:2963`, `:2975` |
-| Agent desarmado | Passa com AVISO quando cabível. `bin/disjuntor.py:2938-2942`, `:2977` |
-| Stop armado | Devolve `None` ao hook, que segue seu caminho normal de recuperação. `bin/disjuntor.py:2965`, `:3012`, `bin/hook_stop_fila1.py:1875-1887` |
-| Erro após observação | Continua propagado ao tratador da porta. `bin/disjuntor.py:2961-2962` |
-
-As negativas anteriores do censo, do juiz do aval e do modelo continuam ocorrendo antes de B4. `bin/disjuntor.py:4443-4451`, `:4518-4527`.
-
-O Stop continua respondendo, mas pode deixar de exigir o handoff quando o estado está indisponível. Essa recuperação já existia na porta do Stop. `bin/hook_stop_fila1.py:1718-1725`. O reaproveitamento posterior da autorização integra B7.
-
-## 6. Selo do Stop
-
-- **Múltiplas linhas:** a busca aceita qualquer linha nova correspondente ao padrão, independentemente de avisos intermediários. `bin/tests/test_hook_stop_vivo.sh:76`.
-- **BLOCK:** as quatro saídas de bloqueio usam o mesmo escritor e formato, com motivos diferentes aceitos pelo padrão. `bin/hook_stop_fila1.py:48`, `:1858`, `:1881`, `:1890`, `:1896`.
-- **Raiz sem logs:** `_trilha` cria o diretório. A ausência da trilha original gera apenas alarme. `bin/hook_stop_fila1.py:46`, `bin/tests/test_hook_stop_vivo.sh:93-99`.
-- **Silêncio por falha aberta:** fica corretamente vermelho no cenário neutro, pois exige `ALLOW fila 1 vazia`. `bin/tests/test_hook_stop_vivo.sh:65`, `:76`, `bin/hook_stop_fila1.py:1973`.
-
-Os testes concorrentes usam eventos para ordenar a execução, mas dependem do prazo real de aquisição da trava e dos timeouts de 15 segundos. Sob atraso suficiente, podem falhar por carga. `bin/tests/test_disjuntor.sh:785`, `:803-826`, `bin/disjuntor.py:383-389`. Ocorrência [nao verificado]. F6.
-
-## 7. Censo de leitores e escritores
-
-| Objeto | Resultado |
-|---|---|
-| `escada` | Juiz único, palavra prioritária e limiar inclusivo. `bin/disjuntor.py:2913-2927` |
-| `b4_decide` e `b4_stop` | Usam a transição comum. `bin/disjuntor.py:2974`, `:3012` |
-| `ler_cota` | Delega ao leitor existente. `bin/disjuntor.py:2836-2839` |
-| `cota.json` | Escritor existente preserva publicação atômica. `bin/statusline_cota.py:45-54` |
-| Codex | Decisão continua pelo anexo, sem freio de cota. `bin/disjuntor.py:3140-3156` |
-| ESTADO | Continua consumindo a medida existente. `bin/disjuntor.py:4655`, `bin/gerar_estado.py:279` |
-| R15 | Leitor direto recebe raiz vazia explícita. `bin/tests/test_orcamento_contexto.sh:798` |
-
-Não encontrei segundo juiz, segundo escritor de cota ou derivação paralela no caminho examinado. `bin/disjuntor.py:2820`, `:2930`, `bin/statusline_cota.py:54`.
-
-## 8. Fila
-
-| Achado | Estado incorreto ou saldo | Destino |
-|---|---|---|
-| F1 | AST admite leitura indireta fora das funções enumeradas. `bin/tests/test_disjuntor.sh:1122` | Fila |
-| F2 | ESTADO e status line ainda arredondam 97,9% para 98%. `bin/disjuntor.py:4892`, `bin/statusline_cota.py:62` | Fila |
-| F3 | Leitor aceita booleano produzido externamente. O produtor normal o rejeita. `bin/disjuntor.py:2827`, `bin/statusline_cota.py:28` | Fila |
-| F4 | Queda e retorno sem observação pelas portas conservam o disparo. `bin/disjuntor.py:2947`, `bin/statusline_cota.py:54` | Fila |
-| F5 | Selo principal chamado diretamente pode gerar bytecode. `bin/tests/test_disjuntor.sh:124-127` | Fila |
-| F6 | Sensibilidade dos prazos concorrentes à carga e aumento da posse da trava. `bin/tests/test_disjuntor.sh:785-826`, `bin/disjuntor.py:383-389` | Fila |
-| F7 | Desaparecimento da base entre a escolha da raiz do selo e a execução do checador pode provocar escrita na raiz julgada. Produtor concorrente [nao verificado]. `bin/tests/test_hook_stop_vivo.sh:47`, `bin/relato_afirma_com_prova.py:101` | Fila |
-
-Classificação pelo `CLAUDE.md:166-168`.
-
-## 9. Portão do pouso [nao verificado]
-
-Permanecem B5 na ordem decidida em D6, a dependência registrada da PETREA-CODEX, selo integral verde, opus final e APROVA-DIFF. `app/docs/BACKLOG.md:3367`, `CLAUDE.md:172-174`, `:301`.
-
-Pouso dos pré-requisitos, resultados do selo integral e aprovações [nao verificado]. [nao verificado]
-
-**Veredito: devolver pelos dois bloqueios B7 e B10.** Ambos permitem reaproveitar autorização de disparo anterior após desarme efetivamente observado. `bin/disjuntor.py:2965-2968`, `:3005-3008`, `CLAUDE.md:163-167`.
-
-Inspeção exclusivamente estática, sem executar selos ou modificar arquivos.
-
-_4596 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4597 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
