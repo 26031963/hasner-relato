@@ -1,7 +1,237 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 01:57** · publicado em **19/12/2026 01:56** (UTC-3)
+> Ultima resposta processada: **19/12/2026 01:57** · publicado em **19/12/2026 01:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 01:57 · sessao 268a2a785e00 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: publicar a recusa L-084 e executar o RED | onde: app/ponto/motor_calculo_v2.py:1794
+
+## 1. Caminho exato
+
+**A hipótese se confirma. A main contém a mesma omissão**, por comparação estática com a cópia `4ea9994d6e272b6169e201bd7d62ab7453954866`. (`motor_calculo_v2.py:1791-1803`; main:1746-1758).
+
+O caminho nas duas datas é:
+
+1. O teste usa a família 12x36, previsto de 440 minutos e janela ativa. (`app/ponto/tests/test_intervalo_nucleo_motor_f2.py:22-42,260-267`).
+2. `_cadastro_nao_descreve` reconhece as duas pontas a 280 minutos dos respectivos marcos, acima do corte de 180 minutos. (`app/ponto/motor_calculo_v2.py:1791-1794,2289-2292`).
+3. O primeiro ramo registra o dia em `_janela_fora_por_l084` e retorna `None`. A publicação existente no segundo ramo fica inalcançada. (`app/ponto/motor_calculo_v2.py:1799-1803,1835-1858`).
+4. `_julgar_pontualidade` encontra a saída às 18:20, a 20 minutos do início da pausa e a 280 minutos da saída cadastrada. A guarda elimina `hora_prev_saida`. (`app/ponto/motor_calculo_v2.py:2515-2520`).
+5. `aplicar_tolerancia` recebe `_de=-280` e `_ds=None`. O predicado L-084 falha, os descontos ficam zerados e a lista permanece vazia. (`app/ponto/motor_calculo_v2.py:2313-2353,2560,2626,3192`).
+
+Na main, esses mesmos passos estão em `app/ponto/motor_calculo_v2.py:1746-1758,2184-2202,2223-2263,2425-2430,2470,3013`.
+
+A obra passou a transportar o marcador L-084 ao juiz para conservar a valoração financeira. O carimbo `l084_publicada` lê `_janela_fora_por_l084`, independentemente da publicação efetiva na lista. (`app/ponto/motor_calculo_v2.py:2146,2991`; `app/ponto/juiz_batida.py:860-861`).
+
+Execução da main [nao verificado].
+
+## 2. Lei escrita
+
+| Dispositivo | Texto literal relevante |
+|---|---|
+| L-084 | “o dia vai para **CADASTRO x REALIDADE** com o horario real ao lado do cadastrado” — `app/docs/LEIS.md:118` |
+| L-040 | “uma so lista de ‘o cadastro diz uma coisa e o ponto mostra outra’” — `app/docs/LEIS.md:90` |
+| L-097 | “Fora do teto (>60 min) o dia conta do marco **e** entra na lista CADASTRO x REALIDADE.” — `app/docs/LEIS.md:117` |
+
+**Há ainda um corte específico para este caso**, posterior ao aval x_3, registrado em `app/docs/PROMPTS.md:3996`:
+
+> INTERVALO-PERGUNTA-A-L084-1812-1145 [...] vale o resultado da main e o dia vai a CADASTRO x REALIDADE; col1023 06/11 e 12/11 iguais a main
+
+O corte posterior da refatoração mantém expressamente os casos L-084 e col1023 no contrato da INTERVALO. (`app/docs/CORTES.md:767`).
+
+Portanto, a publicação é uma entrega expressamente exigida pela lei e pelo aval da obra. (`app/docs/LEIS.md:118`; `app/docs/PROMPTS.md:3996`).
+
+## 3. Dinheiro e admin
+
+**Dinheiro.** A ausência da publicação não altera diretamente a valoração deste caso. A janela preserva as batidas e a base da HE fica `None`. (`app/ponto/motor_calculo_v2.py:1920-1922,1972-1974,2032-2037`).
+
+| Campo | Resultado esperado nas duas datas |
+|---|---:|
+| Trabalhado | 500 min |
+| Intrajornada indenizada | 60 min |
+| HE50 | 0 min |
+| Noturno | 0 min |
+
+Os valores são cobrados por `conferir_main`, que passa antes da falha registrada no x_1. (`app/ponto/tests/test_intervalo_nucleo_motor_f2.py:231-267`). O cálculo financeiro efetivo de produção permanece [nao verificado].
+
+**Admin.** A omissão deixa muda a C12:
+
+- A lavra extrai exclusivamente os itens publicados em `resultado.dias_cadastro_x_realidade`. (`app/ponto/services/cxr_na_lista.py:78-99`).
+- A tela formata essa lavra como C12. (`app/escala/services/cadastro_realidade.py:447-469`).
+- C9 e C10 têm predicados próprios. As assinaturas A são agregadas por colaborador, sem identificação do dia. (`app/escala/services/cadastro_realidade.py:431-445,473-489,1141-1148`).
+- `pontas_do_relato` depende de publicação existente da janela de HE. (`app/ponto/janela_he.py:343-372`).
+
+Nenhuma dessas portas recupera obrigatoriamente o dia omitido pela L-084. A ocorrência de outra classe independente nas duas datas está [nao verificado].
+
+Há também possível repercussão no dono da divergência, pois o oráculo utiliza a presença em CxR para distinguir CADASTRO de ESTRUTURA. (`app/ponto/management/commands/e6_oraculo.py:99-111,163-172`).
+
+## 4. ENTRADA-DE-OBRA
+
+**(1) Já faz?** O motor reconhece a L-084 e possui um publicador para ela, mas o primeiro ramo retorna antes de publicar. (`app/ponto/motor_calculo_v2.py:1794-1803,1835-1858`).
+
+**(2) Quanto afeta?** Dois dias de um caso reproduzido no teste. O número de colaboradores e dias afetados na frota permanece [nao verificado]. (`app/ponto/tests/test_intervalo_nucleo_motor_f2.py:260-267`).
+
+### Sonda proposta, sem execução
+
+Usa a mesma porta da lavra C12, captura todas as instâncias reais do motor e conta a diferença de conjuntos. Isso é necessário porque a autoridade devolve em `.motor` somente a última fatia. (`app/ponto/services/cxr_na_lista.py:62-99`; `app/ponto/services/espelho.py:1051,1169,1221-1256,1300`).
+
+```python
+import datetime as dt
+from collections import Counter
+from unittest.mock import patch
+
+from django.conf import settings
+from django.db import connection
+from django.utils import timezone
+
+from colaboradores.models import Colaborador, Empresa
+from core import regua_cct
+from ponto.janelas import janela_fechamento
+from ponto.models import Batida
+from ponto.services.espelho import espelho_do_colab
+
+assert settings.SETTINGS_MODULE == "config.settings.sombra"
+assert connection.schema_name == "juliani"
+
+with connection.cursor() as cursor:
+    cursor.execute("SHOW transaction_read_only")
+    assert cursor.fetchone()[0] == "on"
+
+agora = timezone.now()
+hoje = timezone.localtime(agora).date()
+fabrica = regua_cct.get_motor_cct
+falhas = Counter()
+
+for mes in (10, 11, 12):
+    recusados = set()
+    omitidos = set()
+    universo = set()
+
+    for emp in Empresa.objects.all().order_by("pk"):
+        ini, fim = janela_fechamento(mes, 2026, emp)
+
+        lo = timezone.make_aware(
+            dt.datetime.combine(ini, dt.time.min)
+        )
+        hi = timezone.make_aware(
+            dt.datetime.combine(
+                fim + dt.timedelta(days=1), dt.time.min
+            )
+        )
+
+        ids = set(Batida.objects.filter(
+            timestamp__gte=lo,
+            timestamp__lt=hi,
+            colaborador__empresa_id=emp.pk,
+        ).order_by().values_list("colaborador_id", flat=True))
+
+        universo.update(ids)
+
+        for pk in sorted(ids):
+            motores = []
+
+            def registrar(*args, **kwargs):
+                motor = fabrica(*args, **kwargs)
+                motores.append(motor)
+                return motor
+
+            try:
+                c = Colaborador._base_manager.select_related(
+                    "empresa"
+                ).get(pk=pk)
+
+                with patch.object(
+                    regua_cct, "get_motor_cct",
+                    side_effect=registrar,
+                ):
+                    r = espelho_do_colab(
+                        c, hoje, ini, fim, agora=agora
+                    )["resultado"]
+
+                fora = {
+                    d
+                    for motor in motores
+                    for d in getattr(
+                        motor, "_janela_fora_por_l084", ()
+                    )
+                    if d is not None and ini <= d <= fim
+                }
+
+                publicados = { [nao verificado]
+                    item.get("dia")
+                    for item in r.dias_cadastro_x_realidade
+                }
+
+                recusados.update((pk, d) for d in fora)
+                omitidos.update((pk, d) for d in fora - publicados) [nao verificado]
+
+            except Exception as exc:
+                falhas[(mes, type(exc).__name__)] += 1
+
+        pares = {(pk, d) for pk, d in omitidos if pk in ids}
+
+        print(mes, emp.pk,
+              "colabs", len({pk for pk, d in pares}),
+              "dias", len(pares))
+
+    print(mes, "universo", len(universo))
+    print(mes, "L084", len({pk for pk, d in recusados}),
+          len(recusados))
+    print(mes, "omitidos", len({pk for pk, d in omitidos}),
+          len(omitidos))
+
+print("falhas", dict(falhas))
+assert not falhas, "Medicao incompleta"
+```
+
+Porta prevista para execução futura:
+
+```bash
+SONDA_ARVORE=<copia>/app bin/sonda_leitura.sh --sombra <sonda.py>
+```
+
+A porta seleciona o banco sombra e utiliza a role de leitura. (`bin/sonda_leitura.sh:42,94,226-240`). Resultado da sonda [nao verificado].
+
+**(3) Cabe na origem?** Sim. O primeiro ramo pode reutilizar a publicação e a deduplicação existentes para a L-084. A solução pertence à entrega já aprovada, sem abertura de outra obra. (`app/ponto/motor_calculo_v2.py:1794-1803,1841-1858`; `app/docs/PROMPTS.md:3996`; `CLAUDE.md:233-237`).
+
+## 5. Alcance do aval
+
+**Sim, para esta publicação.**
+
+O COMBOIO-PELA-REGRA libera o motor dentro do escopo de cada obra. O corte de 18/12 inclui literalmente a publicação das duas datas do col1023. (`app/docs/PROMPTS.md:3700,3996`).
+
+As quatro invariantes são atendíveis:
+
+- **(a)** Reutilizar a decisão L-084 já tomada. (`app/ponto/motor_calculo_v2.py:1794`).
+- **(b)** Publicar pelo dia do juiz, `_dia_t`. (`app/ponto/motor_calculo_v2.py:1058-1059,1764`).
+- **(c)** Conservar a apuração financeira cobrada pelo teste e a regra vigente da L-031. (`app/ponto/tests/test_intervalo_nucleo_motor_f2.py:231-266`; `app/docs/PROMPTS.md:3704,3715`).
+- **(d)** DIFF na sombra e opus final continuam obrigatórios. (`app/docs/CORTES.md:767`).
+
+A autorização abrange esta publicação. A HE por jornada permanece fora do escopo literal da INTERVALO. (`CLAUDE.md:31-32`; `app/docs/CORTES.md:713`).
+
+## 6. DECISÃO
+
+**(b) A obra publica o dia no motor. DECIDIDO PELA LEI L-084 e pelo corte INTERVALO-PERGUNTA-A-L084-1812-1145.** (`app/docs/LEIS.md:118`; `app/docs/PROMPTS.md:3996`).
+
+Reutilizar o publicador do segundo ramo, com deduplicação por dia diante das chamadas repetidas da janela e da publicação pela pontualidade. (`app/ponto/motor_calculo_v2.py:1841-1858,2331-2348,2750,3968-3969`).
+
+Substituir a asserção de `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:267` por:
+
+```python
+self.assertEqual(
+    [
+        (x["dia"], x["delta_entrada_min"], x["delta_saida_min"])
+        for x in r.dias_cadastro_x_realidade
+    ],
+    [(dia, -280.0, 280.0)],
+)
+```
+
+**Mutante:** retirar somente a publicação da primeira recusa, conservando `_janela_fora_por_l084` e o `return None`. O mutante reproduz a lista vazia do x_1 e deve derrubar a asserção após passar por `conferir_main`. (`app/ponto/motor_calculo_v2.py:1794-1803`; `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:266-267`). Execução do mutante [nao verificado].
+
+Nenhuma pergunta de lei necessária. (`CLAUDE.md:193-203`).
+
+Leitura somente, sem alteração de arquivos. Registro dois desvios da dieta de leitura, nas janelas `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:45-186` e `app/escala/services/cadastro_realidade.py:1-140`, que excederam o limite aproximado sem justificativa prévia.
 
 ## 19/12 01:57 · sessao b9afce7b2963 · - · - · origem=Ronald (tmux)
 
@@ -792,17 +1022,4 @@ Seis dívidas conferidas, todas ESTRUTURA pela L-099 (app/docs/LEIS.md:124). Des
 
 Sondas detalhadas e peças de mercado encaminhadas ao agente principal. Nenhum arquivo alterado.
 
-## 19/12 01:50 · sessao 900c6e4c02ed · - · - · origem=Ronald (tmux)
-
-As seis dívidas foram verificadas no código.
-
-- **2200 — ESTRUTURA, MEDIR.** A sequência de travas exigida segue ausente. Dona P4-SYNC-FERIADO, dependente de MAPA-TRAVAS. Padrão Lock Ordering. `app/docs/BACKLOG.md:2200`, `app/colaboradores/management/commands/sincronizar_feriado_admin.py:45–73`.
-- **2196 — CADASTRO, LISTA AO DP.** O ato humano edita a folga da escala e atribui os marcos do dia. Cabe aviso específico no popover. `app/ponto/portas/celula.py:728–758`, `app/ponto/management/commands/gerar_celulas.py:88–110`, `app/templates/ponto/partials/_feriado_vira_trabalho.html:11`.
-- **2239 — ESTRUTURA, MEDIR.** A precedência de cargo e marca está declarada, e o sync já preserva a marca nos ciclos abrangidos. Persiste a exclusão dos vínculos futuros. Dona FERIADO-POR-POSTO. `app/escala/models.py:1041–1064`, `app/colaboradores/services/feriado_do_posto.py:209–225`, `app/docs/BACKLOG.md:2117`.
-- **2240 — ESTRUTURA, MEDIR.** Persistem a reabertura com chave antiga, a amplitude histórica da trilha e o relógio relido pelos signals. Donas FERIADO-POR-POSTO, BUG-A/BUG-D e RELOGIO-NA-BORDA. `app/colaboradores/services/vinculo.py:1163–1190`, `app/escala/services/vigencia_sem_trilha.py:43–76`, `app/docs/TICKETS.md:578,582`, `app/docs/BACKLOG.md:2840–2841`.
-- **2197 — CADASTRO, LISTA AO DP.** A porta de edição da chave existe. A escolha entre chave humana e derivada aguarda corte. `app/colaboradores/services/vinculo.py:897–952`, `app/docs/BACKLOG.md:2197`.
-- **2198 — CADASTRO, LISTA AO DP.** A porta da marca existe, exige motivo, autor e trilha, e o formulário comum recusa essa escrita. `app/colaboradores/services/feriado_do_posto.py:271–374`, `app/colaboradores/services/estrutura.py:66–79`.
-
-Colaboradores, minutos e exportadas erradas nas seis dívidas: [nao verificado]. A sonda integrada e as referências adicionais foram encaminhadas ao agente principal.
-
-_4679 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4680 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
