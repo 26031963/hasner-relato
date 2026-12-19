@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:20** · publicado em **19/12/2026 09:20** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:22** · publicado em **19/12/2026 09:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:22 · sessao 35d92210c241 · - · - · origem=Ronald (tmux)
+
+**V3 — CENÁRIO.** O `a.save(update_fields=['data_fim'])` dispara a regeneração síncrona das células apenas na troca V3. V4 mantém o vínculo contínuo. `app/ponto/tests/test_teto_vira_aviso.py:712-721`, `app/escala/signals.py:18-32,34-76`.
+
+A regeneração reescreve D pelo template noturno com intervalo 01:00–02:00 e transforma D+1 em dia sem marcos, pois B ainda não existe. Criar B e atualizar apenas `escala_geradora` deixa o DNA de D+1 incorreto. Isso corresponde ao diagnóstico x_4. `app/ponto/portas/celula.py:290-357`, `app/ponto/management/commands/gerar_celulas.py:73-113`, `app/ponto/tests/test_teto_vira_aviso.py:505-510`.
+
+O leitor está correto ao transmitir os quatro marcos existentes no DNA e selecionar a classe pela jornada de cada dia. A regeneração por correção cadastral é prevista pela L-020. `app/escala/utils.py:173-182`, `app/ponto/turnos.py:2397-2405`, `app/escala/servico_jornada.py:104-112`, `app/docs/LEIS.md:71`.
+
+**Cura proposta:** ajustar `_colab_sem_ata` para receber a troca opcional `(data, tipo)`, criando A com sua vigência final e B antes de montar as células e inserir as batidas. Cada célula recebe sua geradora e seus marcos respectivos. Remover a alteração posterior de vigência no caso V3. Preservar todas as asserções. `app/ponto/tests/test_teto_vira_aviso.py:603-621,712-730`.
+
+M7 e M8 continuam confrontados pelo DNA noturno de D com o vínculo vigente diurno. M6 também é confrontado pelo DNA verdadeiramente diurno de D+1. M9 permanece coberto por V4. Nenhum mutante precisa perder cobertura com a cura proposta. Execução dos mutantes [nao verificado].
 
 ## 19/12 09:20 · sessao d6be870a9cb9 · REGISTRO-LIMPO · verificador · origem=Code
 
@@ -1693,18 +1705,4 @@ O x_2 preserva a origem da rubrica financeira. A igualdade com a main decorre da
 
 Dono da herança sugerido é **INTERVALO-PRE-ASSINALADO-CONTRATO**, `app/docs/BACKLOG.md:2903`. Os testes da obra podem isolar SUPRIME com 07E–11S, 12E–14S. A regra passa a produzir `420−60=360` minutos, 6 horas trabalhadas, zero indenização, previsto zero e saldo positivo de 6 horas. `app/ponto/tests/test_abono_le_catalogo.py:217-233`, `app/relatorios/tests/test_lavratura_parcial.py:140-161`. Resultado dessa fixture ainda não executado [nao verificado].
 
-## 19/12 09:00 · sessao 89a76e9067c1 · - · - · origem=Ronald (tmux)
-
-**HERANÇA da main, dono ESTRUTURA.** A bateria preexistente já documenta precisamente esse defeito como `expectedFailure` F7c, com pausa gozada paga como trabalho no 12x36 curto. [app/ponto/tests/test_o280_bateria_da_lei.py:2086–2110]
-
-O cálculo correto é 360 − 60 = 300 minutos, ou 5 horas, conforme o art. 71 §2 reproduzido na bateria. O motor condiciona indevidamente o desconto da pausa a `_liq > 360`, devolvendo 360 minutos. [app/ponto/tests/test_o280_bateria_da_lei.py:2055–2067; app/ponto/motor_calculo_v2.py:3058–3093]
-
-A fila já contempla o F7c e a trava dos 360 minutos na obra INTERVALO-PRE-ASSINALADO-CONTRATO. [app/docs/RELATO.md:10394; app/docs/BACKLOG.md:2903]
-
-O diff fornecido preserva o cálculo do motor. A execução independente na main permanece [nao verificado], pois a cópia não contém repositório Git.
-
-Para isolar os testes de SUPRIME, trocar a última saída para 14h em ambos. A conta passa a ser `420 − 60 = 360 min = 6 h`. Ajustar os gabaritos correspondentes, preservando o zero de previsto e abono. [app/ponto/tests/test_abono_le_catalogo.py:220–233; app/relatorios/tests/test_lavratura_parcial.py:143–160]
-
-perguntas de lei: 0
-
-_4915 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4916 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

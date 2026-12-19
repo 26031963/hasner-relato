@@ -1394,6 +1394,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:19 colhido MOTOR-LE-O-TURNO verif_n1x/r.rc (09:17 rc=3): nao aberto, recorte vermelho.
 - 09:19 colhido MOTOR-LE-O-TURNO inteira_n1x/r.rc (09:17 rc=3): nao aberta, recorte vermelho.
 - 09:19 DESPACHO MOTOR-LE-O-TURNO: diag_n1x (dois testes, com impressao) -> pista | causa_n1x (produto, cenario ou gabarito) -> Codex leitura.
+- 09:21 colhido MOTOR-LE-O-TURNO diag_n1x/r.rc (09:20 rc=1): diagnostico completo, as 2 falhas se repetem. F1 em 20/10: a autoridade devolve a entrada aberta e o espelho devolve lista vazia (em 13/10 os dois devolvem). V3: a celula de 25/10 foi regenerada com o intervalo 01:00-02:00 antes da consulta. Causa em julgamento na leitura causa_n1x.
+- 09:22 colhido REGISTRO-LIMPO verif_g1/r.rc (09:20 rc=0): 3 achados e 3 de fila; medidos no registro real (242 itens), os 3 sem produtor hoje, seguem como saldo da obra (verif_g1/triagem.md); o opus final pode devolver a bloqueio. Volta rodando.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
