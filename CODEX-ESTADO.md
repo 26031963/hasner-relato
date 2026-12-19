@@ -1,7 +1,214 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:22** · publicado em **19/12/2026 02:22** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:23** · publicado em **19/12/2026 02:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:23 · sessao 5071b605304e · BO-ROTULO-TERCEIRO-VOCABULARIO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 0 | proximo: corrigir a identidade usada na supressão da A11 agregada | onde: app/escala/services/cadastro_realidade.py:1230
+
+## BLOQUEIA
+
+**B1 — A A11 agregada pode duplicar a pendência do mesmo vínculo e mês depois de uma troca retroativa.**
+
+Contraexemplo pelas portas de produção.
+
+1. Em 18/12, o Esmeril mede até 17/12. O vínculo A está em LIMBO e a lavra registra sua identidade em `ecs_a11`. `app/ponto/services/esmeril_espelho.py:75-78,115-119,250-260`
+2. O Retrato contém aviso de 16/12 para A, ainda sem folga definida em dezembro. `app/folha/portas_retencao.py:346-385`
+3. O administrador cria um vínculo B retroativo a 17/12, com folga semanal definida. A termina em 16/12. A porta regenera as células a partir de 17/12. `app/colaboradores/services/vinculo.py:245-252,316-330,350-361`
+4. A lista resolve corretamente A para 16/12 e B para 17/12. A A11 datada continua válida. Entretanto, `ec_medido=A` e `ec_da_lavra=B` impedem a supressão da agregada. `app/escala/services/cadastro_realidade.py:675-693,1137-1145,1225-1232`
+5. Aparecem duas A11 cuja origem é a mesma pendência de A em dezembro. A agregada ainda oferece o Plano filtrado pelo posto vigente da pessoa, potencialmente o de B. `app/escala/services/cadastro_realidade.py:884-885,925-930,1234-1240`
+
+**BLOQUEIA por contrato não cumprido.** A identidade efetivamente medida está disponível. A condição adicional sobre o vínculo atualmente responsável pelo fim da medição impede reconhecer a pendência já representada pela datada. O caso difere daquele em que a datada pertence a B e a agregada pertence a A, corretamente coberto pelo teste existente. `app/escala/services/cadastro_realidade.py:1225-1232`, `app/folha/tests/test_dono_cadastral_do_dia.py:564-576`
+
+Há produtor real de LIMBO para o cenário de folga indefinida. `app/escala/regua_defesa.py:139-148,761-765`
+
+Ocorrência na frota fornecida [nao verificado].
+
+## Bloqueios anteriores
+
+| Bloqueio | Veredicto |
+|---|---|
+| Resumo acusa falta de permissão quando a oferta desapareceu | **Curado.** O resumo recebe o estado calculado pelo detalhe. `app/colaboradores/views.py:1088-1092`, `app/folha/retrato_folha.py:1197-1202` |
+| Terceira competência aberta conserva A11 falsa | **Curado.** O filtro consulta o defeito mensal do vínculo que responde atualmente pela data. `app/escala/services/cadastro_realidade.py:675-693` |
+| Atual entregue esconde anterior aberta | **Curado.** A caminhada visita a anterior e exclui a fotografia da atual entregue. `app/escala/services/cadastro_realidade.py:665-671`, `app/ponto/services/esmeril_espelho.py:47-54` |
+| Troca retroativa de vínculo faz o defeito e endereço seguirem a fotografia antiga | **Curado.** Lista e oferta vigente da gaveta passam pelo carregador oficial. `app/escala/services/cadastro_realidade.py:675-693`, `app/folha/portas_retencao.py:306-317` |
+
+## 11. ESTA VOLTA
+
+**(a) Endereço vigente.** A lista e a gaveta passaram a resolver o vínculo pela geradora da data. O carregador delega ao juiz existente. A leitura histórica continua utilizando os endereços lavrados. `app/escala/alimentacao.py:286-299,346-370`, `app/folha/portas_retencao.py:306-317`, `app/chamados/services/tarefa_do_dia.py:1103-1107`
+
+**(b) Sem vínculo.** A lista conserva o aviso, com EC, posto e URL vazios. Na gaveta, o `continue` conserva exclusivamente o endereço produzido naquela consulta pelo C19. O endereço antigo deixou de ser copiado. Em condições estáveis, o próprio C19 oferece correção do vínculo quando o vínculo do dia inexiste. O Plano genérico do teste é uma oferta injetada. `app/escala/services/cadastro_realidade.py:689-693,877-883`, `app/folha/portas_retencao.py:18-20,306-317`, `app/chamados/services/tarefa_do_dia.py:775-784,945-950`, `app/folha/tests/test_dono_cadastral_do_dia.py:699-709`
+
+**(c) Supressão.** A tabela abaixo representa o comportamento da condição atual, considerando o mesmo mês civil. `app/escala/services/cadastro_realidade.py:1225-1240`
+
+| EC medido | EC atual no fim medido | EC da datada | Resultado |
+|---|---|---|---|
+| A | A | A | Só datada |
+| A | B | B | Ambas, identidades distintas |
+| A | B | A | Ambas, pendência duplicada — B1 |
+| A | Ausente | A | Ambas, pendência duplicada — B1 |
+| A | A | Ausente | Ambas |
+
+**(d) C10 e propositor.** Continuam lendo a identidade do censo de fase. Seus endereços e critérios de identidade permanecem os anteriores. O encontro de C10 e A11 pode provocar o desempate F6 pelo juiz atual. `app/escala/services/cadastro_realidade.py:477-487,1177-1183,1325-1359`, `app/escala/services/propositor.py:489-515`
+
+**(e) Consultas adicionais relativas à f4k.**
+
+- **Lista:** para fotografias exclusivamente no formato novo, troca uma consulta `in_bulk` por duas ou três consultas do carregador. Acréscimo de uma ou duas consultas. A quantidade de consultas mensais depende das chaves EC/ano/mês efetivamente resolvidas. `x_11_delta_da_volta.patch:1-36`, `app/escala/alimentacao.py:54-83,146-163,363-370`, `app/escala/services/cadastro_realidade.py:679-687`
+- **Gaveta:** duas ou três consultas adicionais em lote quando existe oferta autorizada do Plano. Zero se não há pares a carregar. `app/folha/portas_retencao.py:306-317`, `app/escala/alimentacao.py:363-370`
+
+Latência e quantidade efetiva na frota [nao verificado].
+
+## 1. UM DONO
+
+Para os dois dias da medida fornecida, a apresentação esperada é esta. `x_4_medida.txt:4`, `app/folha/retrato_folha.py:580-600,1121-1127,1192-1205`
+
+| Dia | Resumo e detalhe | Lista admin |
+|---|---|---|
+| 13/12 | Admin · Validar no fio · aviso cadastral | A11 · CADASTRO · 13/12 |
+| 16/12 | Colab · Responder no app · aviso cadastral | A11 · CADASTRO · 16/12 |
+
+- Escritor conserva o fio e a ação do C19. O aviso ocupa campo próprio. `app/folha/portas_retencao.py:369-411`
+- PDF e Raio-X leem a distribuição de donos pelo mesmo `desenho_do_led`. As ações diárias ficam na gaveta. `app/folha/views_retrato.py:440-459,535-542`
+- Retenção individual conserva o fio, verbo e destinos autorizados, acrescentando o aviso. `app/folha/fora_da_folha.py:351-365`
+- O vigia dá precedência à porta publicada pelo C19. `app/chamados/services/vigia_fio.py:644-667`
+- A indicação de falta de acesso ao Plano distingue oferta negada de oferta desaparecida. A permissão exigida corresponde à capacidade de editar escalas, conforme o contrato. `app/chamados/services/tarefa_do_dia.py:1008-1020`, `app/colaboradores/views.py:1003-1006`, `app/folha/retrato_folha.py:1103-1110,1197-1202`
+
+Resultado efetivo nos dois dias em produção [nao verificado].
+
+## 2. SEMÂNTICA
+
+| Campo | Escritor e leitor |
+|---|---|
+| `dono` da linha | Fio agregado da pessoa, gravado pelo Retrato e consumido por `fio_da_linha`. `app/folha/retrato_folha.py:478-491,1331-1354` |
+| `fio`, `dono` da publicação | Fio C19 e respectivo balde. Consumidos pela agregação e apresentação diária. `app/folha/portas_retencao.py:387-407`, `app/folha/fora_da_folha.py:263-289` |
+| `acao` | Verbo, rota, ausência, turno e alvo quando aplicáveis. Alimenta a consulta vigente. `app/folha/portas_retencao.py:149-154,245-267,301-305` |
+| `enderecos` | Ofertas estruturadas, com identidade do Plano quando conhecida. `app/folha/portas_retencao.py:390-407` |
+| `destinos` | Referências resumidas de tela/id, lidas também pelo caminho histórico. `app/folha/portas_retencao.py:394-407`, `app/chamados/services/tarefa_do_dia.py:1103-1131` |
+| `aviso_cadastral` | Classificação da divergência, data, EC, posto e texto. Consumido pela gaveta, lista e retenção individual. `app/folha/portas_retencao.py:369-385,415-421`, `app/escala/services/cadastro_realidade.py:673-693` |
+| `avisos_cadastrais` | Projeção plural dos avisos diários, compatível com fotografia anterior. `app/folha/retrato_folha.py:1271-1275,1365-1366` |
+| `tarefas_retencao` | Acervo das publicações diárias e demais bloqueios do export. `app/folha/retrato_folha.py:1332-1354` |
+
+A data do aviso vem da célula retida. O mês é civil. `dia_do_turno` é transportado separadamente para localizar a operação no Fio. `app/folha/export.py:1460-1467`, `app/folha/portas_retencao.py:149-154,369-385`, `app/chamados/services/tarefa_do_dia.py:997-1009`
+
+A inconsistência semântica encontrada está na identidade da A11 agregada, conforme B1.
+
+## 3. FOTO
+
+| Situação | Resultado |
+|---|---|
+| Fotografia anterior com aviso plural | Recupera o aviso e resolve o vínculo atualmente responsável pelo dia. `app/folha/portas_retencao.py:415-421`, `app/escala/services/cadastro_realidade.py:673-693` |
+| Fotografia anterior aos avisos | Conserva o fio agregado e a leitura legada. `app/folha/retrato_folha.py:478-491,1141-1143` |
+| Linha mista | Apresenta contagens de datas por dono. `app/folha/retrato_folha.py:603-629` |
+| União de linhas | Concatena publicações e agrega os fios gravados. `app/folha/retrato_folha.py:1037-1048` |
+| Usuário sem edição da escala | Apresenta indisponibilidade da ação e omite seu botão. `app/colaboradores/views.py:1003-1006`, `app/folha/retrato_folha.py:1103-1110,1133-1137` |
+| Usuário sem permissão do Retrato | Recebe queryset vazio. `app/colaboradores/views.py:981-991` |
+| Colaborador sem vínculo | A lista conserva o aviso publicado sem endereço. A nova publicação depende do vínculo resolvido. `app/escala/services/cadastro_realidade.py:681-693`, `app/folha/portas_retencao.py:346-352` |
+
+Fotografia ausente é ignorada. Fotografia sem endereço ainda permite extrair o aviso. A leitura da A11 está fora das guardas de exceção dos demais produtores. `app/escala/services/cadastro_realidade.py:661-681,1105-1114`
+
+## 4. LISTA
+
+- A C15 desta funcionalidade saiu do produtor, registro de assinaturas e apresentação. `app/escala/services/cadastro_realidade.py:36,689-693,1029,1290`
+- `MatrizC15Test` pertence a outro selo. `app/folha/tests/test_os6_fio_unico_sem_banco.py:200`
+- A cobertura datada percorre as competências abertas e utiliza o K6 da empresa. `app/escala/services/cadastro_realidade.py:654-674`, `app/folha/export.py:668-705`
+- O desempate consulta o juiz atual ou reaproveita a resposta atual da C11. A remoção da C14 utiliza a data da própria iteração. `app/escala/services/cadastro_realidade.py:1325-1359`
+- A data e o endereço chegam ao HTML e ao PDF. `app/templates/escala/cadastro_x_realidade.html:31`, `app/escala/services/cadastro_realidade.py:1450-1459`
+
+A medida contém 500 dias publicados, com 401 pertencentes a pessoas já presentes pela A11 agregada. A coincidência de EC/mês e a cobertura efetiva após o pouso permanecem [nao verificado]. `x_4_medida.txt:1-4` [nao verificado]
+
+### Consumidores de `dias_na_lista`
+
+- **Reatamento:** conserva seu produtor próprio C11 e a exigência de pai LIMBO vivo na fila. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:51-72`
+- **Alarme:** passa a reconhecer os novos dias CADASTRO e pode retirar um dia sem porta do conjunto de fio morto. `app/chamados/services/vigia_fio.py:196-208,273-279`
+- **Disputas:** o backfill pode receber outro conjunto de candidatos porque seleciona `sem_porta`. Sua execução continua sob ordem. `app/chamados/management/commands/backfill_fio_morto_e4b.py:79-82`, `app/config/crons.py:888-889`
+
+## 5. DINHEIRO
+
+Nenhuma alteração direta de minuto, fechamento ou TXT encontrada no caminho estático.
+
+1. O TXT obtém a apuração em somente leitura e consulta `classificar_export`. `app/folha/views.py:182-188`
+2. A classificação utiliza o retentor das células julgadas. `app/folha/export.py:1096-1103,1356-1392`
+3. Os avisos são publicados depois da classificação e da obtenção dos dias retidos. `app/folha/fora_da_folha.py:150-169,218-258`
+4. As rubricas saem dos fechamentos e do conjunto selecionado pelo export. `app/folha/export.py:826-850`
+5. A relavra automática grava `RetratoFolha.linhas` e `lavrado_em`, inclusive nas competências anterior e atual. `app/config/crons.py:1774-1776`, `app/folha/retrato_folha.py:1486-1502`, `app/folha/management/commands/lavrar_retrato_folha.py:65-79`
+
+O juiz monetário de escala certa chama `assinaturas_do_colab` diretamente, sem os novos metadados da lavra. `app/escala/services/escala_certa.py:26-47`, `app/ponto/services/esmeril_espelho.py:115-119`
+
+Igualdade monetária e de hashes na frota [nao verificado].
+
+## 6. LEIS
+
+- A L-129 continua dando precedência ao colaborador com pergunta exigível e alcançável. `app/docs/LEIS.md:151`, `app/docs/CORTES.md:565-567`, `app/chamados/services/tarefa_do_dia.py:814-847`
+- A L-099 classifica folga indefinida como CADASTRO, inclusive com batida ímpar. `app/docs/LEIS.md:124`, `app/ponto/management/commands/e6_oraculo.py:77-110`
+- A C11 conserva seu predicado de célula indefinida, pergunta viva, ausência de porta, defeito mensal e terminal ou M1. `app/escala/services/cadastro_realidade.py:538-609`
+- A F6 continua consultando a autoridade vigente. `app/docs/PROMPTS.md:1858`, `app/escala/services/cadastro_realidade.py:1325-1359`
+
+A violação encontrada é a duplicação da mesma pendência medida, conforme B1.
+
+## 7. SELO
+
+O recibo fornecido informa 271 testes verdes no recorte f4l, três mutantes mortos e RED com nove falhas. `x_9_red_mutantes.txt`, bloco `recorte_f4l`. Os casos correspondentes estão em `app/folha/tests/test_dono_cadastral_do_dia.py:634-803`.
+
+Na f4m, o recibo registra 65 testes verdes e sete falhas com o mutante reaplicado. `x_9_placares.txt:1-3` [nao verificado]
+
+**As duas fixtures da f4m mordem pela regra:**
+
+- Fio único exige a rota e os parâmetros empresa, mês, ano, EC e posto da oferta vigente. `app/folha/tests/test_os6_fio_unico_sem_banco.py:480,546-550`
+- Destinos do Retrato exige a conservação dos oito endereços históricos e a consulta exata ao carregador para o endereço vigente do Plano. `app/folha/tests/test_retrato_destinos_no_core.py:234-260`
+
+Os selos de troca retroativa utilizam as portas reais de alteração do vínculo e lançamento de folga. A fixture força a lâmpada indefinida, e o caso sem vínculo injeta a oferta do Plano. A reprodução integral pelo cartório está [nao verificado]. `app/folha/tests/test_dono_cadastral_do_dia.py:614-632,644-646,699-730`
+
+Os testes de troca consultam a lista com `ler_lavra=None`. Escapa-lhes, portanto, o encontro com a A11 agregada do B1. `app/folha/tests/test_dono_cadastral_do_dia.py:647-648,673-674,692-693`
+
+## 9. LAVRA DO ESMERIL
+
+Os campos novos são justificáveis para identificar a medição.
+
+- `medido_ate` identifica o fim da janela medida, que pode pertencer a mês diferente do carimbo da lavra.
+- `ecs_a11` identifica o vínculo que produziu a assinatura agregada, inclusive sem célula.
+
+Ambos saem da própria medição e passam pelo escritor existente. `app/ponto/services/esmeril_espelho.py:115-119,250-283,348-382`
+
+| Leitor de `ler_lavra` | Comportamento com lavra antiga |
+|---|---|
+| Cadastro x Realidade | Conserva agregada e datada quando falta a identidade medida. `app/escala/services/cadastro_realidade.py:1137-1145,1225-1240` |
+| Aplicação da proposta | Consome `proposta` e `por_colab`. `app/escala/views.py:728-741` |
+| Escala automática | Consome `por_colab`. `app/escala/services/escala_auto.py:168-185` |
+| Validação de chamados | Consome `por_colab` e vínculo vigente. `app/chamados/services/validacao.py:1364-1375` |
+| Pautas do Esmeril | Consomem as assinaturas anteriores. `app/ponto/services/pautas_do_esmeril.py:27-33,57-61` |
+| Pauta semanal | Consome `por_assinatura`. `app/ponto/services/esmeril_espelho.py:410-419` |
+| Comando Esmeril | Imprime assinaturas, universo e carimbo. `app/ponto/management/commands/esmeril_espelho.py:17-24` |
+| API da mensageria | Seleciona os quatro campos anteriores. `app/api/views_mensageria.py:1810-1814` |
+
+A lavra vazia conserva as A11 datadas pertinentes, pois o cadastro é reunido antes da leitura do Esmeril. `app/escala/services/cadastro_realidade.py:1107-1108,1127-1134`
+
+`janela` conserva estaticamente o resultado anterior, inclusive sem empresa e com a atual entregue. Continua partindo da atual, examinando as anteriores pelo K6 e pela existência de célula, e terminando ontem. `app/ponto/services/esmeril_espelho.py:38-78`, `app/ponto/janelas.py:48-84`
+
+## 10. CAMPO NOVO
+
+`sem_acesso` é calculado para consulta individual com usuário identificado e oferta cuja permissão foi negada. É retirado das duas entradas da fotografia. O app mantém seu leitor próprio de perguntas. `app/folha/portas_retencao.py:358-363`, `app/folha/fora_da_folha.py:269,309-313,359-365`, `app/chamados/services/pergunta_no_app.py:70-79`
+
+Sem `medido_ate`, conservar ambas as A11 evita apagar uma pendência cuja identidade medida é desconhecida. A duplicação transitória dura até uma nova lavra bem-sucedida, prevista diariamente às 08:52. `app/escala/services/cadastro_realidade.py:1137-1145,1225-1232`, `app/config/crons.py:694`
+
+Duração efetiva em produção [nao verificado].
+
+## 8. CLASSES DE REPROVAÇÃO
+
+| Classe | Veredicto |
+|---|---|
+| Segundo juiz | C19 e juiz do vínculo preservados. `app/folha/portas_retencao.py:301-317,387-407` |
+| Segundo escritor | Metadados passam pelo escritor existente. `app/ponto/services/esmeril_espelho.py:348-382` |
+| Relógio fora da borda | Nenhuma nova leitura de relógio nos dois leitores desta volta. `app/escala/services/cadastro_realidade.py:644-696`, `app/folha/portas_retencao.py:281-318` |
+| Derivação paralela | Ambos delegam ao carregador oficial. `app/escala/alimentacao.py:346-370` |
+| Consulta por linha | Carga de vínculos em lote. Persiste a consulta mensal por EC/mês já registrada na fila anterior. `app/escala/services/cadastro_realidade.py:677-687` |
+| Selo sem mordida | Mutante de endereço vigente morto pelo recibo f4m. `x_9_placares.txt:2-3` |
+| Campo com dois significados | B1 demonstra a inconsistência entre identidade medida e identidade utilizada na supressão. `app/escala/services/cadastro_realidade.py:1225-1232` |
+| Comentário falso | A descrição de supressão da mesma pendência é mais forte que a garantia efetiva, conforme B1. `app/escala/services/cadastro_realidade.py:1135-1136,1230-1232` |
+
+**Veredicto:** devolver ao construtor na mesma obra pelo B1. Os bloqueios anteriores de autoridade do vínculo foram curados.
+
+Verificação exclusivamente por leitura, sem alterações de arquivos, execução de Django ou subagentes. A cópia não disponibilizou metadados Git. Identidade do hash, completude contra a base e resultados de produção [nao verificado].
 
 ## 19/12 02:22 · sessao 7bc8776f276f · REGISTRO-LIMPO · leitura · origem=Code
 
@@ -995,454 +1202,4 @@ A sonda na sombra deve conferir
 
 Resultados da sombra [nao verificado].
 
-## 19/12 02:07 · sessao adc045a243a5 · MOTOR-LE-O-TURNO · leitura · origem=Code
-
-RESUMO: bloqueia 3 | proximo: reduzir escopo da n1l, curar a perda entre segmentos e medir a frota | onde: app/ponto/turnos.py:1984-2004
-
-**DECIDIDO PELA LEI — REDUZIR ESCOPO | contestavel.** Reduzir a intervenção corretiva da n1l, preservando a classe autorizada pelo Ronald. A cura localizada é B2. B1 e B3 exigem a medida financeira antes do pouso. `CLAUDE.md:162-179`, `app/docs/CORTES.md:710`, `x_6_aval_1320.txt:2-4`.
-
-A comparação com a main usa o lado anterior do patch x_4. A cópia não contém metadados Git para conferir a identidade integral das duas árvores. [nao verificado]
-
-## 1. B1 — Herança financeira de seis horas
-
-O laudo x_1 precisa de uma distinção.
-
-| Caso | Main | Candidata |
-|---|---|---|
-| Entrada às 09:01, 241 min depois do fecho anterior | Período aberto, já atribuído financeiramente a D | Período fechado, com minutos atribuídos a D |
-| Predecessor pendente, vão de 180 min | Predecessor aberto, `_prev_fim=None` | Predecessor materializado, habilitando a herança de D |
-
-`app/ponto/adaptador_motor.py:71-81`, `app/ponto/motor_calculo_v2.py:2660-2707,3044-3049`, `app/ponto/turnos.py:1527-1547`.
-
-No primeiro caso, a atribuição financeira é herdada da main. O fechamento introduz a consequência monetária. No segundo, a obra pode efetivamente mudar o dia financeiro.
-
-A janela continua consultando o dia do turno pela entrada crua. Portanto, pode ler uma autorização de D+1 enquanto o cálculo atribui o período a D. `app/ponto/motor_calculo_v2.py:1039-1054,1825-1837,2690-2691`.
-
-**Existe caminho de produção.** O motor recebe os períodos do pareador e aplica essa herança. A ocorrência das duas novas geometrias na frota da n1k está [nao verificado]. `app/ponto/motor_calculo_v2.py:551-579,2665-2707`.
-
-### O que x_8 efetivamente mede
-
-| Pares | Vão anterior informado |
-|---|---:|
-| 14 de 129 e 155 | 653–662 min |
-| 1 de 174 e 3 de 450/451 | Sem fecho anterior demonstrado no raspado |
-| 1 de 879 | 180 min |
-
-`x_8_medida_19_pares.txt:5-107`.
-
-Dos 18 pares que D1 permite fechar, **zero apresenta vão anterior demonstrado de até 360 minutos**. O único caso demonstrado nessa faixa é 879, que D1 conserva separado. `x_8_medida_19_pares.txt:102-107`, `app/ponto/turnos.py:1458-1466`.
-
-**O aval x_5 alcança o mecanismo de B1.** Ronald mandou expressamente a herança de seis horas com autorização no dia seguinte para a bateria da v3. Também determinou preservar o resultado de 879 e pousar a fatia sem tocar o motor. `x_5_aval_2320.txt:1`.
-
-A extensão dessa dispensa a uma regressão financeira adicional depende da sonda. O aval tem escopo literal e a dúvida bloqueia. `CLAUDE.md:31-32,162-167`.
-
-## 2. B2 — Par desaparece entre vínculos
-
-**Procede. É regressão da obra.**
-
-`turnos_do_colab` julga o histórico e delega o pareamento por segmento a `_turnos_do_colab_puro`. `app/ponto/turnos.py:1907-1922,3263-3275`.
-
-Contraexemplo de x_1:
-
-- Vínculo A termina em D, vínculo B começa em D+1.
-- Marcos 21:30–05:42.
-- E em D às 23:00, S em D+2 às 00:30.
-- Vão de 1.530 min, teto de 732 min.
-
-`app/ponto/turnos.py:85-89,1244-1253,1441-1466`.
-
-| Segmento | Main representada por x_4 | Candidata |
-|---|---|---|
-| A | Entrada aberta em D | Entrada aberta em D |
-| B | Saída órfã pertencente a D+1, aproveitada na lista final | Par fechado em D, descartado pelo filtro de pertença do segmento B |
-
-`app/ponto/turnos.py:300-316,1984-2004,1543-1547`.
-
-A saída deixa de aparecer nos turnos e o leitor C9 perde o par. `app/ponto/turnos.py:195-221`.
-
-### Cura mínima na origem
-
-Em `app/ponto/turnos.py::_turnos_do_colab_puro`, ampliar a borda superior da carga do segmento para alcançar as 26 horas existentes, contadas da meia-noite seguinte a `seg_fim`. Para o segmento A do exemplo, o limite passa de D+2 00:00 para D+2 02:00.
-
-Usar `ENVELOPE_FECHO_SEGUNDOS`, preservando o filtro por `data_turno`. A carga histórica já contém as batidas. `app/ponto/turnos.py:390,1984-2004,3201-3208,3263-3268`.
-
-**RED pela porta ORM**, em `app/ponto/tests/test_o142_turno_invariante_na_janela.py`:
-
-- Caso acima com dois vínculos reais e DNA, sem ata interveniente.
-- Um único turno fechado em D, ambas as PKs presentes uma vez, C9 de 1.530/732 min.
-- Mesmo resultado na consulta estreita e na ampla.
-- Controles de 1.560 min e 1.561 min, preservando a separação acima das 26 horas.
-
-`app/ponto/tests/test_o142_turno_invariante_na_janela.py:182-199`, `app/ponto/turnos.py:1445-1452,1984-2004`.
-
-O teste F existente exercita cópias de um turno fechado e deixa descoberta a carga de dois segmentos. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:104-113`.
-
-Aplica-se literalmente o PRINCÍPIO: **“Bloqueia o achado que [...] corrompe ou mistura dado em silencio”** e **“Bloqueiam a regressao criada pela volta”**. A quantidade na frota mede impacto. A reprodução pela porta real certifica a cura. `CLAUDE.md:162-167`.
-
-## 3. B3 — HE nova sem decisão
-
-**X_9 responde parcialmente à ausência de produtor.**
-
-- Quarto N9, L-084, incluindo as pontas do dia inteiro em 18 pares: zero ocorrência demonstrada no censo da n1i. `x_9_prova_sem_produtor.md:4-8`.
-- Os três N9 de configuração da janela continuam sem prova de ausência no material fornecido. A janela pode estar desligada, sem vigência ou com a saída desligada. `app/colaboradores/models.py:58-75,101-120`, `app/ponto/motor_calculo_v2.py:1562-1567,1928-1948`.
-- O censo declara 92.365 dias-colaborador lidos pelo pareador e 10.019 dias sem fatia julgada pelo motor. A recontagem da n1k está [nao verificado]. `x_9_prova_sem_produtor.md:2-3`.
-
-O que falta medir são a vigência efetiva, as duas pontas da janela, piso, extra declarada, previsto líquido, decisão vigente **do dia financeiro** e HE efetivamente calculada, em ambas as árvores. `app/ponto/motor_calculo_v2.py:1544-1592,1746-1790,1825-1837,3146-3165`.
-
-O PRONTO de frota é:
-
-\[
-\sum_{\text{colaborador,dia}}
-\max(0,\ residual_{\text{candidata}}-residual_{\text{main}})=0
-\]
-
-Onde o residual é HE50 + HE100 − HE100 de feriado devido pelo ciclo, nos dias sem autorização vigente. A dobra integra HE100 e sai uma única vez. `app/ponto/motor_calculo_v2.py:345-357`, `app/docs/LEIS.md:117`, `x_6_aval_1320.txt:3`.
-
-**O DIFF mensal sozinho é insuficiente.** O instrumento atual parte de colaboradores com `FechamentoMensal` gravado e agrega diferenças por colaborador e rubrica. Ele permite compensações entre dias e carece da chave da decisão. `app/ponto/services/diff_frota.py:61-88,101-119`.
-
-## 4. Sonda única para a sombra
-
-As três contagens exigem a **main efetivamente implantada**, indicada como `c4a379f9b` no anexo, e a candidata n1k. Depois da cura, repetir contra a n1l. Identidade das árvores [nao verificado]. `x_9_prova_sem_produtor.md:9`.
-
-A sonda abaixo reutiliza o cálculo do escritor em modo de leitura e as três colunas GRAVADO/HOJE/NOVO do DIFF existente. Observa os resultados reais de `apurar_por_fatia`, inclusive sua cobertura, sem substituir a função ou inventar julgamento. `app/ponto/services/diff_frota.py:7-22`, `app/ponto/services/fechamento.py:438-444,648-676,991-998`.
-
-Para B2, conta tanto as assinaturas desaparecidas quanto aquelas que perderam efetivamente uma PK no resultado histórico. Isso distingue a materialização autorizada da perda de dado. `app/ponto/turnos.py:1543-1547,3316-3320`.
-
-**Execução futura**, com a mesma fotografia estável da sombra, credenciais do leitor já provisionadas e as duas árvores disponíveis. A sonda não foi executada. [nao verificado]
-
-```python
-# sonda.py
-# python -B sonda.py /main/app /n1k/app 2026-12-19T02:00:00-03:00
-
-import json
-import logging
-import os
-import subprocess
-import sys
-from collections import defaultdict
-from datetime import date, datetime, timedelta
-from pathlib import Path
-from unittest.mock import patch
-
-ALVO = ("2026-10", "2026-11", "2026-12")
-JANELAS = ("2026-09", *ALVO, "2027-01")
-UM = timedelta(days=1)
-
-
-def dias(ini, fim):
-    while ini <= fim:
-        yield ini
-        ini += UM
-
-
-def coletar(arvore, instante):
-    # Processo separado por árvore. Sem arquivos de log ou bytecode.
-    sys.dont_write_bytecode = True
-    os.chdir(arvore)
-    sys.path.insert(0, os.getcwd())
-    os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings.sombra"
-
-    import django
-    from django.conf import settings
-
-    settings.LOGGING_CONFIG = None
-    logging.disable(logging.CRITICAL)
-    django.setup()
-
-    from django.db import connection, transaction
-    from django_tenants.utils import schema_context
-
-    from colaboradores.models import Colaborador, Empresa
-    from escala.alimentacao import (
-        celulas_do_periodo, escalas_do_periodo, vinculo_do_dia,
-    )
-    from ponto.calculador.nucleo import periodos_do_resultado
-    from ponto.janelas import janela_fechamento
-    from ponto.models import FechamentoMensal
-    from ponto.motor_calculo_v2 import localizar
-    from ponto.services import fechamento
-    from ponto.services.diff_frota import num
-    from ponto.services.gestao_he import estado_por_dia, estado_do_dia
-    from ponto.turnos import (
-        batidas_apuraveis, turnos_do_colab, pares_separados_pelo_teto,
-    )
-
-    agora = datetime.fromisoformat(instante)
-    assert agora.tzinfo is not None
-    dados = {}
-
-    campos_he = (
-        "horas_extras_50",
-        "horas_extras_100",
-        "horas_extras_100_feriado",
-    )
-
-    def rubricas(linha):
-        if linha is None:
-            return None
-        return [60 * num(linha[c]) for c in campos_he]
-
-    def pk(b):
-        return b.pk if b is not None else 0
-
-    with schema_context("juliani"), transaction.atomic():
-        with connection.cursor() as cur:
-            cur.execute(
-                "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-            )
-            cur.execute(
-                "SELECT current_database(), current_schema(), current_user"
-            )
-            assert cur.fetchone() == ("sombra", "juliani", "leitor")
-
-        for emp in Empresa.objects.all().order_by("pk"):
-            ids = list(
-                Colaborador._base_manager.filter(empresa_id=emp.pk)
-                .order_by("pk").values_list("pk", flat=True)
-            )
-            marcas = {}
-
-            for cid in ids:
-                ts = turnos_do_colab(cid, None, None)
-                avisos = [
-                    [str(p["data_turno"]), p["entrada"].pk,
-                     p["saida"].pk, p["vao_min"]]
-                    for p in pares_separados_pelo_teto(ts)
-                    if p.get("situacao") == "fechado_com_aviso"
-                ]
-
-                dados[str(cid)] = {
-                    "empresa": emp.pk,
-                    "turnos": [
-                        [str(t.data_turno), pk(t.entrada), pk(t.saida),
-                         [b.pk for b in t.batidas], int(t.aberto)]
-                        for t in ts
-                    ],
-                    "avisos": avisos,
-                    "comp": {},
-                }
-
-                # Identidade real. Timestamp usado só internamente.
-                por_instante = defaultdict(set)
-                for b in batidas_apuraveis(cid).only("pk", "timestamp"):
-                    por_instante[localizar(b.timestamp)].add(b.pk)
-                marcas[cid] = por_instante
-
-            for comp in JANELAS:
-                ano, mes = map(int, comp.split("-"))
-                ini, fim = janela_fechamento(mes, ano, emp)
-                universo = set(
-                    fechamento.universo_da_competencia(mes, ano, emp.pk)
-                    .values_list("pk", flat=True)
-                )
-                vivos = estado_por_dia(universo, ini, fim)
-                apuracoes = {}
-                apurar_real = fechamento.apurar_por_fatia
-
-                def observar(colab, *args, **kwargs):
-                    ap = apurar_real(colab, *args, **kwargs)
-                    apuracoes[colab.pk] = ap
-                    return ap
-
-                with patch.object(fechamento, "apurar_por_fatia", new=observar):
-                    calculado = fechamento.recalcular_fechamento_mes(
-                        mes, ano, empresa_id=emp.pk,
-                        colaborador_ids=sorted(universo),
-                        somente_leitura=True, lavrar_dias_pagos=False,
-                        calcular_devido=True, propagar_falha=True,
-                        agora=agora,
-                    ) if universo else {}
-
-                gravado = {
-                    x["colaborador_id"]: rubricas(x)
-                    for x in FechamentoMensal.objects.filter(
-                        mes=mes, ano=ano, colaborador__empresa_id=emp.pk
-                    ).values("colaborador_id", *campos_he)
-                }
-
-                for cid in ids:
-                    lo, hi = ini - 2 * UM, fim + 2 * UM
-                    celulas = celulas_do_periodo([cid], lo, hi)
-                    escalas = escalas_do_periodo(
-                        cid, lo, hi,
-                        mais={c.escala_geradora_id for c in celulas.values()
-                              if c.escala_geradora_id},
-                    )
-                    donos = {
-                        d: vinculo_do_dia(cid, d, escalas, celulas=celulas)
-                        for d in dias(lo, hi)
-                    }
-                    vinculos = sorted({v.pk for v in donos.values() if v})
-                    vinculos_estritos = sorted({
-                        v.pk for d, v in donos.items() if ini <= d <= fim and v
-                    })
-
-                    ap = apuracoes.get(cid)
-                    linha = calculado.get(cid)
-                    snap = {
-                        "ini": str(ini), "fim": str(fim),
-                        "vinculos": vinculos,
-                        "vinculos_estritos": vinculos_estritos,
-                        "universo": int(cid in universo),
-                        "lido": int(ap is not None and linha is not None),
-                        "sem_fatia": [],
-                        "periodos": [],
-                        "he": {},
-                        "gravado": gravado.get(cid),
-                        "calculado": rubricas(linha),
-                    }
-                    dados[str(cid)]["comp"][comp] = snap
-
-                    if ap is None or linha is None:
-                        continue
-
-                    snap["sem_fatia"] = [
-                        str(d) for d in dias(ini, fim)
-                        if d not in ap.dias_cobertos
-                    ]
-                    r = ap.resultado
-
-                    def identidade(ts):
-                        if ts is None:
-                            return 0
-                        encontrados = marcas[cid].get(localizar(ts), set())
-                        return next(iter(encontrados)) if len(encontrados) == 1 else -1
-
-                    for p in periodos_do_resultado(r):
-                        d = r.dia_da_jornada[id(p)]
-                        snap["periodos"].append([
-                            identidade(p.entrada), identidade(p.saida),
-                            str(d), p.minutos_trabalhados,
-                        ])
-
-                    # Só períodos que alimentam HE50/HE100 da folha.
-                    for p in periodos_do_resultado(r, ft=False):
-                        d = r.dia_da_jornada[id(p)]
-                        assert ini <= d <= fim
-                        estado = estado_do_dia(vivos, cid, d)
-                        if estado == "autorizado":
-                            continue
-                        residual = (
-                            p.minutos_extra_50 + p.minutos_extra_100
-                            - p.minutos_extra_100_feriado
-                        )
-                        linha_dia = snap["he"].setdefault(str(d), [0.0, 0.0])
-                        indice = 0 if estado == "sem_decisao" else 1
-                        linha_dia[indice] += residual
-
-    return dados
-
-
-def assinatura(t):
-    d, e, s, internas, aberto = t
-    return d, e, s, tuple(internas), aberto
-
-
-def mapa_periodos(colab):
-    out = defaultdict(list)
-    for comp in colab["comp"].values():
-        for p in comp["periodos"]:
-            out[p[0]].append(p)
-    return out
-
-
-def comparar(main, nova):
-    assert main.keys() == nova.keys()
-    saida = {comp: defaultdict(list) for comp in ALVO}
-
-    for chave, n in nova.items():
-        cid = int(chave)
-        m = main[chave]
-        emp = n["empresa"]
-        assert emp == m["empresa"]
-
-        mp, np = mapa_periodos(m), mapa_periodos(n)
-        formas_n = {assinatura(t) for t in n["turnos"]}
-        pks_n = {b for t in n["turnos"] for b in t[3]}
-        entradas_aviso = {a[1] for a in n["avisos"]}
-
-        for comp in ALVO:
-            a, b = m["comp"][comp], n["comp"][comp]
-            assert (a["ini"], a["fim"], a["universo"]) == (
-                b["ini"], b["fim"], b["universo"]
-            )
-
-            out = saida[comp]
-            ini, fim = b["ini"], b["fim"]
-
-            # A: comparação do dia financeiro pela mesma entrada,
-            # inclusive quando o período da main ficou aberto.
-            for d, e, s, vao in n["avisos"]:
-                if not ini <= d <= fim:
-                    continue
-
-                anterior = mp.get(e, [])
-                atual = [p for p in np.get(e, []) if p[1] == s]
-
-                if len(anterior) != 1 or len(atual) != 1:
-                    out["a_lacuna"].append([emp, cid, d, e, s, vao])
-                    continue
-
-                velho, novo = anterior[0], atual[0]
-                linha = [emp, cid, e, s, d, velho[2], novo[2],
-                         velho[3], novo[3]]
-
-                if velho[2] != novo[2]:
-                    out["a"].append(linha)
-                if novo[2] != d:
-                    out["a_dia_financeiro_diverge_c9"].append(linha)
-
-            # Efeito indireto nos demais períodos, inclusive os diurnos.
-            for e in mp.keys() & np.keys():
-                if e <= 0 or e in entradas_aviso:
-                    continue
-                if len(mp[e]) != 1 or len(np[e]) != 1:
-                    continue
-                velho, novo = mp[e][0], np[e][0]
-                if ini <= velho[2] <= fim and velho[2] != novo[2]:
-                    out["a_outros"].append([
-                        emp, cid, e, velho[2], novo[2], velho[3], novo[3],
-                    ])
-
-            # B: assinaturas ausentes e perda efetiva na lista inteira.
-            # O pad inclui a troca de vínculo na borda da competência.
-            if len(a["vinculos"]) > 1:
-                for t in m["turnos"]:
-                    d, e, s, internas, aberto = t
-                    if not ini <= d <= fim or assinatura(t) in formas_n:
-                        continue
-                    perdidas = sorted(set(internas) - pks_n)
-                    linha = [emp, cid, d, e, s, perdidas,
-                             int(len(a["vinculos_estritos"]) > 1)]
-                    out["b_assinaturas"].append(linha)
-                    if perdidas:
-                        out["b_perda"].append(linha)
-
-            if not a["universo"]:
-                continue
-            if not a["lido"] or not b["lido"]:
-                out["financeiro_lacuna"].append([emp, cid, ini, fim])
-                continue
-
-            for lado, foto in enumerate((a, b)):
-                for d in foto["sem_fatia"]:
-                    out["sem_fatia"].append([lado, emp, cid, d])
-
-            # C: delta positivo diário, sem compensação entre dias.
-            for d in dias(date.fromisoformat(ini), date.fromisoformat(fim)):
-                d = str(d)
-                antes = a["he"].get(d, [0.0, 0.0])
-                depois = b["he"].get(d, [0.0, 0.0])
-                delta = [max(0, n - v) for v, n in zip(antes, depois)]
-                if any(delta):
-                    out["c"].append([emp, cid, d, antes, depois, delta])
-
-            # Três colunas do DIFF existente, em minutos.
-            if a["calculado"] != b["calculado"]:
-                out["diff_he"].append([
-                    emp, cid, ini, fim,
-                    a["gravado"], a["calculado"], b["calculad
-
-[truncado em 20000 de 28216 caracteres]
-
-_4714 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4715 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
