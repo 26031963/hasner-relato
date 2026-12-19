@@ -1,6 +1,6 @@
 {
-  "deploy": "2026-12-18 23:07:20.137077 c4a379f9b94d195898996ba730d5626a3e7f6011 0",
-  "hora": "2026-12-18T23:12:23-03:00",
+  "deploy": "2026-12-19 02:33:24.262661 fa56fd3597bbc12b1039699d1d07124180ceca85 0",
+  "hora": "2026-12-19T02:38:35-03:00",
   "casos": [
     {
       "classe": "CMP-01",
@@ -760,7 +760,7 @@
       "classe": "ESC-09",
       "família": "escala",
       "frente": "espelho",
-      "nascente": "app/docs/BACKLOG.md:2168",
+      "nascente": "app/docs/BACKLOG.md:2169",
       "caso em": "app/ponto/tests/test_inventario_escala.py:350",
       "teste": "ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_09_descanso_entre_jornadas_de_22h_a_8h",
       "dono": "ESTRUTURA",

@@ -1012,6 +1012,17 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:29 VAGA: 1 de 2 construtores Codex livre, sem obra pronta. LASTRO-FAIXA-SEM-DEFAULT (fila 1, dossie pronto, precedencia.py sem mudanca desde 12/12) perdeu a trava antiga (PAR-PELO-TURNO encerrada sem pouso), mas divide ponto/services/ausencia.py e vigia_ausencia.py com AVISO-ABONO e DIA-DA-BATIDA: abre depois do pouso das duas (RAIAS item 1). REGUA-DO-PERIODO divide esmeril_espelho.py com DIA e BO-ROTULO: idem
 - 02:30 colhido MOTOR-LE-O-TURNO volta_n1m/r.rc (02:29 rc=0): volta verde na arvore 8bb681392; segue o recorte com os 15 mutantes
 - 02:30 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_j2/r.rc (02:30 rc=0): volta verde na arvore 5ef98feb6; seguem verif_j2, inteira_j2 e recorte_f21
+- 02:34 colhido BO-ROTULO-TERCEIRO-VOCABULARIO laco_f4m/r.rc (02:30 rc=0): DECIDIDO PELA LEI PRINCIPIO (EMENDA-V3) e LACO-MEDE-IMPACTO-1712-1530: CONTINUAR com cura local | contestavel. Medida em producao desde 01/10 (mede_b1/saida2 a saida4.out): 7 pessoas com troca de vinculo depois da lavra, 10 com vinculo encerrado sem sucessor, teto 35 com qualquer ato de data; menos de 10 nao fica provado, entao nao reduz a lista. Nada exportado errado.
+- 02:34 PUXADA BO-ROTULO-TERCEIRO-VOCABULARIO -> vaga de construtor: construtor_f4n, 2 arquivos, 0 pergunta de lei.
+- 02:34 colhido DIA-DA-BATIDA-JUIZ-UNICO classe_c_f17/r.rc (02:32 rc=0): alcance da 3a classe na sombra: comp 10 = 35 dias e 11 colabs (14 dias mudam de turno), comp 11 = 36 e 12 (13), comp 12 = 50 e 14 (16).
+- 02:34 colhido PREVISTO-ZERADO-SEM-GUARDA pouso_c16/r.rc (02:32 rc=0): NO AR 7378466ec, deploy ok; em producao os mensais 09/2026 dos colabs 612 e 935 seguem com previsto_em de 30/09 (apos_pouso/sonda.py). Reversao: git revert do merge e bin/deploy.sh.
+- 02:34 colhido AVISO-ABONO-EM-DIA-TRABALHADO pouso_p4/r.rc (02:33 rc=0): fatia 1/2 NO AR f66bbb392, deploy ok.
+- 02:34 colhido ORFAS-VOLTOU pouso_j1/r.rc (02:33 rc=0): fatia 2 NO AR fa56fd359, deploy ok. As filas das tres foram ao BACKLOG.
+- 02:34 MOTOR-LE-O-TURNO: sonda_n1m no ar, duas coletas na mesma sombra com a trava presa; a 1a tentativa (02:33) caiu por falta de staticfiles na copia e nao mediu nada.
+- 02:35 colhido SELOS-LENTOS-CENSO-300 onde_gasta/r.rc (02:33 rc=0): o ganho do git direto ja esta no codigo; 111 dos 168 mutantes rodam a familia casos_rc inteira. Tres barateamentos conservam a prova; o brief construtor_c1b esta pronto e so abre se a medida mede_censo_p9 passar do teto de 420 s.
+- 02:35 colhido REGISTRO-LIMPO sondas_dinheiro/d2/r.rc (02:34 rc=0): script de medida pronto; roda junto com d1, d3 e d4 depois de conferido.
+- 02:38 colhido APP-MENSAGENS-MSG-0 construtor_c8/r.rc (02:35 rc=0): a reemissao C2 trava o colaborador antes de consultar a cobranca do dia; 4 arquivos, ruff limpo, commit 07cb95dab na copia. Recorte (RED e 3 mutantes) e volta no ar; verdes abrem verif_c8 e inteira_c8.
+- 02:38 colhido APP-MENSAGENS-MSG-0 inteira_j2/r.rc (02:36 rc=0): verde, informativa; a arvore que pousa e a da c8.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -13941,6 +13952,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 02:35:29 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d471256291 (48 car., na trilha privada)
 
 **19/12 01:20:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:74080809d7 (602 car., na trilha privada)
 
