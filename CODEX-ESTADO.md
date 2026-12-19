@@ -1,7 +1,316 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:33** · publicado em **19/12/2026 13:34** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:36** · publicado em **19/12/2026 13:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:36 · sessao 768fd067a52f · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e opus verificar o diff | onde: app/ponto/services/ausencia.py:91
+
+## 1. Construção entregue
+
+- **D1–D2:** admissão com `FOR SHARE`, consulta parametrizada e tabela obtida de `_meta.db_table`. Cadastro conserva `select_for_update`. `app/ponto/services/ausencia.py:91-103,2025`.
+- **D3:** preservadas as recusas de tipo inexistente e inativo. A chamada em autocommit levanta `TransactionManagementError`. `app/ponto/services/ausencia.py:94-103`.
+- **D4:** comentário da ordem de aquisição corrigido. `app/ponto/services/ausencia.py:541`.
+- **D5:** cada sentido da corrida exige seu próprio modo de trava. `app/ponto/tests/test_abono_a4_portas.py:412`.
+- **D6:** dublê alimentado com os sete campos do catálogo, preservando as asserções e o `SimpleTestCase`. `app/ponto/tests/test_cobparc_marco_no_periodo.py:55-65`.
+
+### D3 — Fronteiras da transação
+
+| Entrada | Evidência |
+|---|---|
+| Criação | `atomic` em `app/ponto/services/ausencia.py:501`, admissão em `:565` |
+| Edição | `@transaction.atomic` em `app/ponto/services/ausencia.py:793`, admissão em `:807` |
+| Cadastro | `@transaction.atomic` em `app/ponto/services/ausencia.py:2010` |
+| Tipo vazio na criação | Recusa pela faixa, `app/ponto/services/ausencia.py:451` |
+| Tipo vazio na edição | Recupera o tipo existente, `app/ponto/services/ausencia.py:804` |
+
+A leitura após a espera ocorre na própria consulta bloqueante que alimenta a validação. Comportamento efetivo no PostgreSQL [nao verificado].
+
+## 2. RED-CERTO
+
+| Prova | Motivo esperado do RED | Onde |
+|---|---|---|
+| R1 | Deadlock `40P01` após as duas primeiras admissões em ordem oposta | `app/ponto/tests/test_abono_a4_portas.py:499` |
+| R2 | B deixa de concluir dentro do prazo enquanto A conserva a trava exclusiva do tipo | `app/ponto/tests/test_abono_a4_portas.py:526` |
+| R3 | Controle da serialização nos dois sentidos, para criação e edição | `app/ponto/tests/test_abono_a4_portas.py:433-443` |
+| R4 | Segunda admissão não termina enquanto a primeira conserva a trava exclusiva e o cadastro espera | `app/ponto/tests/test_abono_a4_portas.py:548` |
+
+R1 e R2 usam duas conexões. R4 usa três para manter simultaneamente a primeira admissão, o cadastro bloqueado e uma segunda admissão independente. `app/ponto/tests/test_abono_a4_portas.py:511,537,557-572`.
+
+Execução dos REDs, controles, mutantes e suíte [nao verificado]. [nao verificado]
+
+### Outros testes que observam a trava [nao verificado]
+
+A busca não encontrou outro teste que exija especificamente o modo de trava de `TipoAusencia`. O selo que menciona sua tabela trata de contagem de consultas. `app/ponto/tests/test_selo_chokepoint_escrita.py:564-568`.
+
+## 3. Contraexemplo adicional
+
+A admite um atestado parcial de 60 minutos enquanto B tenta retirar a flag `parcial` do cadastro.
+
+Sem a trava da admissão, B poderia concluir a alteração antes de encontrar a referência ainda pendente de commit. Com a cura, a ordem vencedora determina a recusa pela autoridade existente: [nao verificado]
+
+- Admissão primeiro: retirada da parcialidade recusada pelo uso efetivamente parcial. `app/ponto/services/ausencia.py:2033-2036`; `app/ponto/turnos.py:2673-2689`.
+- Cadastro primeiro: admissão de minutos recusada pela flag atualizada. `app/ponto/services/ausencia.py:85-89,100-103`.
+
+Reprodução [nao verificado].
+
+## 4. Diff integral
+
+```diff
+diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
+index bab6a5eb1..bcebc8198 100644
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -93,3 +93,9 @@ def _validar_admissao_do_tipo(tipo, *, minutos=0):
+
+-    cadastro = TipoAusencia.objects.select_for_update().filter(codigo=tipo).first()
++    if transaction.get_autocommit():
++        raise transaction.TransactionManagementError('A admissao do tipo exige transacao aberta.')
++    # Admissoes compartilham a linha ate o commit; o cadastro a trava [nao verificado]
++    # exclusivamente. Rele a versao viva inclusive apos esperar pelo cadastro.
++    tabela = TipoAusencia._meta.db_table
++    cadastro = next(iter(TipoAusencia.objects.raw(
++        f'SELECT * FROM "{tabela}" WHERE codigo = %s FOR SHARE', [tipo])), None)
+     if cadastro is None or not cadastro.ativo:
+@@ -534,3 +540,3 @@ def _lancar_ausencia(*, colaborador, tipo, data, dias_corridos, minutos, descric
+     devolver_mesmo_fato = se_existir == 'devolver_mesmo_fato'
+-    # Ordem dos escritores: donos, linha de Ausencia existente, cadastro.
++    # Ordem da admissao: donos, linha de Ausencia existente, cadastro em FOR SHARE.
+     # A eventual reabertura já estará sob a trava da própria ausência.
+diff --git a/app/ponto/tests/test_abono_a4_portas.py b/app/ponto/tests/test_abono_a4_portas.py
+index 8424c71bc..04c28a18b 100644
+--- a/app/ponto/tests/test_abono_a4_portas.py
++++ b/app/ponto/tests/test_abono_a4_portas.py
+@@ -2,2 +2,4 @@
+ import json
++from concurrent.futures import ThreadPoolExecutor
++from contextlib import contextmanager, ExitStack
+ from copy import deepcopy
+@@ -6,3 +8,3 @@ from io import StringIO
+ from queue import Queue
+-from threading import Event, Thread
++from threading import Barrier, Event, Thread
+ from unittest.mock import patch
+@@ -18,3 +20,4 @@ from freezegun import api as freezegun_api
+ from chamados.catalogo.motor import VIA_ADMIN
+-from chamados.models import ChamadoColaborador
++from chamados.models import ChamadoColaborador, PerguntaDisputa
++from colaboradores.models import Colaborador, Empresa
+ from core.models import LogAuditoria
+@@ -27,2 +30,3 @@ from ponto.models import Ausencia, DiaPago, FechamentoMensal, TipoAusencia
+ from ponto.services import cartorio
++from ponto.services.ausencia import AusenciaInvalida, criar_ausencia, gravar_tipo_ausencia
+ from ponto.services.dia_pago import dias_com_abono, por_dia_da_grade, retratar_exportada, soma_da_competencia
+@@ -407,3 +411,3 @@ class AbonoAdmissaoConcorrenteTest(AbonoCatalogoFixture, TransactionTestCase):
+                 self.assertIn(TipoAusencia._meta.db_table, atividade[1])
+-                self.assertIn('FOR UPDATE', atividade[1])
++                self.assertIn('FOR UPDATE' if ausencia_primeiro else 'FOR SHARE', atividade[1])
+         finally:
+@@ -439 +443,138 @@ class AbonoAdmissaoConcorrenteTest(AbonoCatalogoFixture, TransactionTestCase):
+         self._corrida(edicao=True, ausencia_primeiro=False)
++
++    def _outro_colaborador(self, *, outra_empresa):
++        empresa = self.empresa
++        if outra_empresa:
++            empresa = Empresa.objects.create(razao_social='E ABONO 2', cnpj='99999999000199')
++        return Colaborador.objects.create(nome='COLAB ABONO 2', empresa=empresa,
++                                          situacao='ativo', data_admissao=self.colab.data_admissao)
++
++    def _tipos_do_lote(self):
++        # TransactionTestCase pode ter esvaziado o cadastro no flush anterior.
++        TipoAusencia.objects.get_or_create(codigo='falta', defaults={'nome': 'Falta', 'efeito': 'desconta'})
++        TipoAusencia.objects.get_or_create(codigo='atestado', defaults={
++            'nome': 'Atestado', 'efeito': 'abona', 'exige_documento': True, 'parcial': True})
++        CAT.invalidar_cache()
++
++    def _lancar(self, colab, tipo, data=DIA):
++        with cartorio.calado():
++            return criar_ausencia(colaborador=colab, tipo=tipo, data=data, registrado_por=self.dp)
++
++    @contextmanager
++    def _concorrente(self, ato):
++        terminou, pid = Event(), Queue()
++
++        def rodar():
++            try:
++                with connection.cursor() as cursor:
++                    cursor.execute('SET statement_timeout = 15000')
++                    cursor.execute('SELECT pg_backend_pid()')
++                    pid.put(cursor.fetchone()[0])
++                return ato()
++            finally:
++                connection.close()
++
++        executor = ThreadPoolExecutor(max_workers=1)
++        futuro = executor.submit(rodar)
++        futuro.add_done_callback(lambda _: terminou.set())
++        try:
++            yield pid.get(timeout=10), terminou, futuro
++        finally:
++            executor.shutdown(wait=False)
++            self.assertTrue(terminou.wait(20), 'conexao concorrente nao terminou')
++
++    def _atividade(self, pid):
++        with connection.cursor() as cursor:
++            cursor.execute('SELECT pg_stat_clear_snapshot()')
++            cursor.execute('SELECT pg_backend_pid() = ANY(pg_blocking_pids(pid)), query '
++                           'FROM pg_stat_activity WHERE pid = %s', [pid])
++            return cursor.fetchone()
++
++    def _concluiu(self, concorrente):
++        pid, terminou, futuro = concorrente
++        if not terminou.wait(10):
++            self.fail('ato concorrente nao terminou no prazo: %r' % (self._atividade(pid),))
++        return futuro.result(timeout=1)
++
++    def test_lotes_admitem_tipos_em_ordem_oposta(self):
++        self._tipos_do_lote()
++        outro = self._outro_colaborador(outra_empresa=True)
++        segundo_dia = DIA + timedelta(days=2)
++        primeiras_gravadas = Barrier(2, timeout=10)
++
++        def lote_b():
++            with transaction.atomic():
++                self._lancar(outro, 'atestado')
++                primeiras_gravadas.wait()
++                self._lancar(outro, 'falta', segundo_dia)
++
++        # Empresas distintas: a trava da entrega nao esconde a corrida dos tipos.
++        with ExitStack() as fios, transaction.atomic():
++            with connection.cursor() as cursor:
++                cursor.execute('SET LOCAL statement_timeout = 15000')
++            self._lancar(self.colab, 'falta')
++            concorrente = fios.enter_context(self._concorrente(lote_b))
++            primeiras_gravadas.wait()
++            # FOR UPDATE nas admissoes fecha o ciclo aqui (40P01).
++            self._lancar(self.colab, 'atestado', segundo_dia)
++        self._concluiu(concorrente)
++        self.assertCountEqual(Ausencia.objects.values_list('colaborador_id', 'tipo', 'data'), [
++            (self.colab.pk, 'falta', DIA), (self.colab.pk, 'atestado', segundo_dia),
++            (outro.pk, 'atestado', DIA), (outro.pk, 'falta', segundo_dia),
++        ])
++
++    def test_abandono_nao_retem_admissao_do_outro_colaborador(self):
++        self._tipos_do_lote()
++        outro = self._outro_colaborador(outra_empresa=False)
++        dono_travado = Event()
++
++        def resolver_b():
++            with transaction.atomic():
++                PerguntaDisputa.trava_na_ordem(outro.pk)
++                dono_travado.set()
++                self._lancar(outro, 'falta')
++
++        with ExitStack() as fios, transaction.atomic():
++            self._lancar(self.colab, 'falta')
++            concorrente = fios.enter_context(self._concorrente(resolver_b))
++            self.assertTrue(dono_travado.wait(10))
++            # B tem que confirmar enquanto A ainda conserva sua falta sem commit. [nao verificado]
++            self._concluiu(concorrente)
++            self.assertTrue(Ausencia.objects.filter(colaborador=outro, tipo='falta', data=DIA).exists())
++        self.assertCountEqual(Ausencia.objects.values_list('colaborador_id', 'tipo', 'data'), [
++            (self.colab.pk, 'falta', DIA), (outro.pk, 'falta', DIA),
++        ])
++
++    def test_segunda_admissao_passa_com_cadastro_esperando(self):
++        tipo = self._cadastrar_tipo('abona')
++        outro = self._outro_colaborador(outra_empresa=True)
++
++        def inativar():
++            with self.assertRaisesRegex(AusenciaInvalida, 'Tipo de ausencia em uso'):
++                gravar_tipo_ausencia(tipo, campos={'ativo': False})
++
++        with ExitStack() as fios, transaction.atomic():
++            self._lancar(self.colab, tipo.codigo)
++            cadastro = fios.enter_context(self._concorrente(inativar))
++            pid, terminou, _ = cadastro
++            limite = freezegun_api.real_monotonic() + 10
++            atividade = None
++            while freezegun_api.real_monotonic() < limite:
++                atividade = self._atividade(pid)
++                if (atividade and atividade[0]) or terminou.wait(.01):
++                    break
++            self.assertTrue(atividade and atividade[0], 'cadastro precisa esperar a primeira admissao')
++            self.assertIn(TipoAusencia._meta.db_table, atividade[1])
++            self.assertIn('FOR UPDATE', atividade[1])
++
++            # Uma terceira transacao admite o mesmo tipo antes de liberar A.
++            segunda = fios.enter_context(self._concorrente(lambda: self._lancar(outro, tipo.codigo)))
++            self._concluiu(segunda)
++            self.assertTrue(Ausencia.objects.filter(colaborador=outro, tipo=tipo.codigo, data=DIA).exists())
++            self.assertFalse(terminou.is_set(), 'cadastro ainda espera a primeira admissao')
++        self._concluiu(cadastro)
++        tipo.refresh_from_db()
++        self.assertTrue(tipo.ativo)
++        self.assertCountEqual(Ausencia.objects.values_list('colaborador_id', 'tipo', 'data'), [
++            (self.colab.pk, tipo.codigo, DIA), (outro.pk, tipo.codigo, DIA),
++        ])
+diff --git a/app/ponto/tests/test_cobparc_marco_no_periodo.py b/app/ponto/tests/test_cobparc_marco_no_periodo.py
+index e89ea0805..703e84777 100644
+--- a/app/ponto/tests/test_cobparc_marco_no_periodo.py
++++ b/app/ponto/tests/test_cobparc_marco_no_periodo.py
+@@ -54,2 +54,3 @@ def _grade_pura(dia, marcos, aus, hi=_HI_NOITE, hf=_HF_NOITE, pausas=()):
+     from escala.utils import _marcar_ausencias, cadeia_do_dia, deslocamentos_na_cadeia
++    from ponto.catalogo.ausencias import CATALOGO
+     desl = {D: deslocamentos_na_cadeia(D, cadeia_do_dia(D, (hi, hf, None, None), pausas), marcos)}
+@@ -58,3 +59,3 @@ def _grade_pura(dia, marcos, aus, hi=_HI_NOITE, hf=_HF_NOITE, pausas=()):
+             mock.patch('ponto.turnos.cobre_parte_do_dia', return_value=True), \
+-            mock.patch('ponto.catalogo.ausencias.parciais_vigentes', return_value=frozenset()):
++            mock.patch('ponto.catalogo.ausencias.vigente', return_value={aus.tipo: CATALOGO[aus.tipo]}):
+         _marcar_ausencias(colab, [dia], D, 1, desl)
+```
+
+## 5. Mutantes independentes
+
+**M10 — Admissão volta à trava exclusiva.** `app/ponto/services/ausencia.py:100`.
+
+```diff
+-        f'SELECT * FROM "{tabela}" WHERE codigo = %s FOR SHARE', [tipo])), None)
++        f'SELECT * FROM "{tabela}" WHERE codigo = %s FOR UPDATE', [tipo])), None)
+```
+
+Testes que devem matá-lo: [nao verificado]
+
+- `test_lotes_admitem_tipos_em_ordem_oposta`, pelo deadlock. `app/ponto/tests/test_abono_a4_portas.py:499`.
+- `test_abandono_nao_retem_admissao_do_outro_colaborador`, pela espera indevida. `:526`.
+- `test_segunda_admissao_passa_com_cadastro_esperando`, pela segunda admissão bloqueada. `:548`.
+
+**M11 — Admissão sem trava.** `app/ponto/services/ausencia.py:100`.
+
+```diff
+-        f'SELECT * FROM "{tabela}" WHERE codigo = %s FOR SHARE', [tipo])), None)
++        f'SELECT * FROM "{tabela}" WHERE codigo = %s', [tipo])), None)
+```
+
+Os quatro controles R3 devem acusar ausência da espera obrigatória. R4 também deve acusar que o cadastro deixou de esperar pela primeira admissão. `app/ponto/tests/test_abono_a4_portas.py:410,433-443,566`.
+
+**M12 — Admissão com `FOR KEY SHARE`.** `app/ponto/services/ausencia.py:100`.
+
+```diff
+-        f'SELECT * FROM "{tabela}" WHERE codigo = %s FOR SHARE', [tipo])), None)
++        f'SELECT * FROM "{tabela}" WHERE codigo = %s FOR KEY SHARE', [tipo])), None)
+```
+
+`test_inativacao_ganha_do_lancamento` e `test_inativacao_ganha_da_edicao` devem matá-lo pela exigência do modo `FOR SHARE` na consulta bloqueada da admissão. `app/ponto/tests/test_abono_a4_portas.py:412,436,442`.
+
+Morte efetiva dos três mutantes [nao verificado].
+
+## 6. Estado da entrega
+
+Conferência estática executada com sucesso, incluindo `git diff --check` e análise AST dos três arquivos autorizados.
+
+```text
+HEAD e62b880fcd813250033f89bfc5f2124f93c47883
+
+8     2    app/ponto/services/ausencia.py
+144   3    app/ponto/tests/test_abono_a4_portas.py
+2     1    app/ponto/tests/test_cobparc_marco_no_periodo.py
+```
+
+Suíte, RED-CERTO, efeitos concorrentes reais e comportamento no acervo [nao verificado]. [nao verificado]
+
+**LEI-AKITA** — origem=`app/ponto/services/ausencia.py:91`, testemunha=linha viva de `TipoAusencia` em `:99-103`, RED=`app/ponto/tests/test_abono_a4_portas.py:499,526,548`, quem-mais-le=censo fornecido, juízes novos=0, padrão=juiz único.
 
 ## 19/12 13:33 · sessao 58374cbc8778 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
 
@@ -2405,26 +2714,4 @@ As demais decisões são técnicas ou já possuem lei escrita.
 
 Leitura exclusivamente estática, sem alteração de arquivos, acesso a banco ou execução de testes. Identidade Git da cópia [nao verificado]. [nao verificado]
 
-## 19/12 12:25 · sessao 1b6199ec8e58 · - · - · origem=Ronald (tmux)
-
-**Leis e decisões conferidas**
-
-- **Saída antecipada** — DESCONTA em minutos. O corte de 24/09 manda trocar seu efeito e revisar os demais SUPRIME. A O28 exige DIFF na competência aberta seguido do `!` de Ronald. Competências pagas vão ao DP. `app/docs/CORTES.md:408,410`, `app/docs/BACKLOG.md:1489`.
-- **Atraso** — DESCONTA é a opção coerente com o rótulo e a pontualidade. A L-084 e a L-093 regulam descontos por atraso real e seu teto, mas não fixam expressamente o efeito do tipo cadastrado. O corte original diz revisar os outros SUPRIME. `app/docs/LEIS.md:113,118`, `app/docs/PROMPTS.md:51,119`.
-- **Demais candidatas** — L-039 define falta decidida, L-089 limita efeitos a dias previstos, L-095 regula a lavratura, L-006 determina cadastro pela UI e L-099 atribui o cadastro incorreto ao DP. Nenhuma delas define individualmente o efeito cadastral de `atraso`. `app/docs/LEIS.md:64,89,115,123,124`.
-- **Autorização** — superusuário ou usuário com `editar_ausencias` pode alterar o cadastro pela UI. O escritor é `gravar_tipo_ausencia`. O `!` exigido pela O28 é autorização do ato da obra. `app/ponto/views_tipos_ausencia.py:19-20,55-96`, `app/ponto/services/ausencia.py:1987-2000`, `app/docs/BACKLOG.md:1489`.
-- **Pouso** — MENOS-E-MAIS exige trava na origem. O princípio de pouso bloqueia regressão e dúvida demonstrada. O contrato integral precisa de cadastro compatível e sonda completa antes do pouso. `CLAUDE.md:162-180`. [nao verificado]
-- **Dinheiro** — a troca para DESCONTA preserva previsto e inclui minutos aprovados na apuração de faltas. Isso pode alterar `horas_falta` antes mesmo da a8. `app/ponto/services/fechamento.py:903-938,1163-1165,1270`, `app/folha/export.py:125-143`. Impacto líquido [nao verificado].
-
-**Pergunta de lei restante — 1**
-
-Qual efeito deve ser definido para `atraso`?
-
-- DESCONTA parcial — conserva lançamento por minutos e passa a computar a ausência aprovada como falta.
-- SUPRIME integral — conserva a semântica de retirar previsto, perde a admissão em minutos e exige regularização dos registros efetivamente parciais antes de retirar a flag.
-
-`app/ponto/models.py:576-594`, `app/ponto/services/efeito_ausencia.py:10-13`, `app/folha/export.py:125-143`, contrato x_3 seção 1.
-
-Universo e impacto de ambas as opções [nao verificado]. O x_5 fornecido foi truncado antes do quadro D. Seu relatório informa 27 tipos e 26 ativos, sem identificar quais possuem a combinação inválida. O `!` da saída já está exigido pela lei escrita. Sonda, alteração de fixtures e ordem das travas são condicionantes técnicos. `app/docs/BACKLOG.md:1489`, `CLAUDE.md:199-203`.
-
-_5024 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
