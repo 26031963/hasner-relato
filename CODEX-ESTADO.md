@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:26** · publicado em **19/12/2026 02:27** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:28** · publicado em **19/12/2026 02:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:28 · sessao cb908123a405 · - · - · origem=Ronald (tmux)
+
+**A cura cabe na própria SELOS-LENTOS-CENSO-300.** O aval específico manda executar a fatia 2/2 como pré-requisito da SELOS n9, mantendo 420 s até comprovar folga em 300 s. Proíbe aumento de teto e retirada do selo. O PRONTO continua exigindo 168 mutantes mortos sem amostrar nem pular. `app/docs/CORTES.md:727`, `app/docs/BACKLOG.md:1528`.
+
+- A moratória de ferramentas impede **obra nova** que toque `bin/`, `.claude/` ou `CLAUDE.md`, mas preserva as obras do comboio. Também admite exceção por bug provado que trave pouso de produto e estabelece uma bateria de host por vez na VM. Seu encerramento efetivo está [nao verificado]. `app/docs/BACKLOG.md:3326-3328`.
+- A L-117 veda propor ou numerar lei nova sem corte literal. O aval SELOS-LENTOS-JA está expressamente registrado como regra de obra. `app/docs/LEIS.md:140`, `app/docs/LEIS.md:544`.
+- O congelamento posterior da ESMERIL alcança a troca do wrapper. O orquestrador foi redirecionado ao runner e espera o pouso do registro do job. A dependência declarada é a ESMERIL esperar SELOS, conforme seu aval. `app/docs/CORTES.md:711`, `app/docs/CORTES.md:727`, `app/docs/CORTES.md:729`, `app/docs/CORTES.md:735-739`, `app/docs/BACKLOG.md:2965`.
+- MUTANTE-SO-NO-FIM altera o momento da bateria de mutantes da obra, preservando integralmente sua lista e o portão. Não autoriza reduzir os 168 mutantes internos do selo. `app/docs/CORTES.md:720`.
+- Contrato de volta: RED que morde, mutantes, inteira da cópia, opus final e pouso próprio do instrumento, observando o rito da petrea. `app/docs/LEIS.md:133`, `app/docs/LEIS.md:149`, `app/docs/BACKLOG.md:2966`.
+
+## 19/12 02:28 · sessao 52bd7a2fb0c2 · - · - · origem=Ronald (tmux)
+
+**1553 — O70** admite medida em leitura dos dias com célula sem geradora e vínculo reconhecido pelo juiz. O mesmo juiz exclui as células intencionalmente sem vínculo. `app/escala/alimentacao.py:240-298`, `app/ponto/services/vigia_cadastro_futuro.py:64-88`.
+
+**2239 — FERIADO-NASCER-ACHADOS-V1** admite medida parcial da exposição atual de vínculos futuros excluídos da propagação, com alteração efetiva da classificação do dia pelos juízes de feriado e jornada. `app/colaboradores/services/feriado_do_posto.py:181-225`, `app/escala/models.py:1399-1553`.
+
+As funções e assinaturas verificadas foram encaminhadas ao agente principal. Minutos e divergências efetivas do TXT permanecem [nao verificado].
+
+As demais dívidas deste grupo exigem reprodução de portas, concorrência ou decisão cadastral do DP. `app/docs/BACKLOG.md:2196-2200,2240`.
+
+## 19/12 02:28 · sessao 6da8ea4292a2 · - · - · origem=Ronald (tmux)
+
+| Linha | Obra | Medida causal em leitura |
+|---:|---|---|
+| 2711 | BATIDA-DEDUP-RESIDUOS | Não. Reprodução concorrente das portas na sombra. As consultas precedem a criação, protegida por chave única. Trilha das tentativas descartadas [nao verificado]. `app/ponto/registro_batida.py:171-230`, `app/ponto/models.py:111`. |
+| 2691 | BO-0611-05-RESTO-DA-CLASSE | Não. Reprodução das portas e do aparelho. A colisão retorna sucesso e a fila elimina a tentativa. A selfie pode impedir o envio. `app/api/views_core.py:664-678`, `app/static/pwa.js:158-162`, `app/templates/ponto/bater_ponto_v2.html:329-335`. |
+| 2184 | CDV-D3-SAVE-INTEGRAL | Não. Reprodução concorrente na sombra. O escritor grava todos os campos e o histórico da transferência registra o posto, sem evidência do valor concorrente sobrescrito. `app/colaboradores/services/colaborador.py:152-160`, `app/colaboradores/views.py:1513-1528`. |
+| 1828 | CADASTRO-DE-CCT-SEM-CARTORIO | Não. Reconstrução histórica e motor na sombra. O carimbo contém quatro parâmetros, enquanto o cartório registra alterações cadastrais. Múltiplas impressões também decorrem legitimamente da mudança de vínculo. `app/core/regua_cct.py:396-425`, `app/core/services/aplicacao_convencao.py:84-97`, `app/ponto/services/fechamento.py:167-180`. |
+
+A função `regua_para(colaborador, competencia, tipo_ciclo=None)` consulta as aplicações ativas atuais e não aceita um estado histórico da aplicação. Por isso, o cruzamento com `regua_das_linhas(colab, mes, ano)` permite identificar exposição a divergências de régua. A atribuição causal à alteração de convenção permanece [nao verificado]. `app/core/regua_cct.py:231-275,297-380`, `app/folha/porta_export.py:286-293`.
+
+## 19/12 02:28 · sessao cd297fa3e441 · - · - · origem=Ronald (tmux)
+
+- **2235** pode medir exposição atual por efeito direto da regeneração: célula gerada, vínculo reconhecido por `vinculo_do_dia`, outro vínculo cobrindo o dia e ausência de guarda pela `competencia_fechada_para_celula`. As cargas são em lote. Dano consumado e minutos exigem reprodução na sombra (app/escala/alimentacao.py:54,107,213,240; app/ponto/portas/celula.py:248,285,336-357; app/folha/export.py:709).
+- **2236** exige reprodução da invalidação. O log registra apenas a mudança da flag, sem a fotografia anterior do carimbo (app/colaboradores/services/vinculo.py:928-934; app/ponto/services/fechamento.py:2019-2025).
+- **2840 e 2841** exigem reprodução da virada de dia e de falhas técnicas nas portas (app/colaboradores/services/vinculo.py:199-226,702-781; app/escala/signals.py:67,119).
+- **2744** exige reprodução e trilha por ato indisponível (app/ponto/management/commands/aplicar_col900.py:207-241).
+- **2788** exige reprodução de concorrência, carta multidiária e reversão (app/ponto/portas/celula.py:710-728,894-909,1393-1397).
+- **2837** depende da lista do admin. O legado SOLO utiliza ausência genérica, com identificação textual, enquanto `CartaPermuta` exige contraparte (app/ponto/tests/test_o10b_editar_dia_troca.py:351-355; app/ponto/models.py:925-953; app/docs/PROMPTS.md:1907).
 
 ## 19/12 02:26 · sessao 00a0a9361e3a · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -1031,62 +1071,4 @@ A construção foi interrompida pela condição expressa de D2. Nenhum arquivo f
 
 Sondas agrupadas e provas adicionais enviadas ao agente principal.
 
-## 19/12 02:11 · sessao 2868ab80ba93 · - · - · origem=Ronald (tmux)
-
-Verifiquei as nove dívidas solicitadas. Todas têm causa ESTRUTURA pela L-099 (`app/docs/LEIS.md:124`). Nenhum laudo fornecido permite fechar a medida de impacto conforme `app/docs/CORTES.md:724`.
-
-- **2745 e 2925:** defeitos confirmados na durabilidade das reversões. `aplicar_col900.py:78–89` e `censo_fase_12x36.py:398–423`.
-- **2854 e 2842:** compartilham a divergência temporal do vigia. O armazenamento civil das órfãs é deliberado em `escala/utils.py:1958–1983`, exigindo conciliação com a classificação por turno em `supra_juiz.py:560–565`.
-- **1701:** o estado administrativo vale pelo dia, embora o corte declare a recusa pelos minutos decididos. `he.py:520–522`, `gestao_he.py:302–310`, `CORTES.md:461`.
-- **1382:** testemunha temporal inadequada e identificação incorreta do objeto confirmadas. `fechamento.py:2019–2025`, `regen_exportada.py:315`.
-- **2672:** referência viva e rollback externo permanecem riscos estruturais. `ausencia.py:278–297,427–454`.
-- **1623:** comparação pela própria célula já evita o efeito alegado entre dias diferentes. `cartorio.py:1631–1644`.
-- **2746 e 2749:** mesma função e dona O169. Não medidos escapam do contador, e o vocabulário retornado contraria a L-099. `cluster_espurio.py:116–152`.
-
-Encaminhei ao agente principal as sondas consolidadas, os padrões aplicáveis e as obras donas. Nenhuma escrita executada. Uma janela de leitura excedeu aproximadamente 120 linhas e houve repetição parcial após truncagem da saída.
-
-## 19/12 02:10 · sessao ad70588b191e · - · - · origem=Ronald (tmux)
-
-Conferidas as oito linhas. Destinos indicados:
-
-- **1803 — MEDIR, ESTRUTURA.** O309. Ajuda correta em conteúdo, ainda fixada no template. Peça existente `AJUDA` da matriz. `app/templates/core/config/aplicacoes.html:35–52`, `app/docs/LEIS-UI.md:78–85`, `app/holerite/matriz.py:394–416`.
-- **2721 — MEDIR, ESTRUTURA.** BO-0611-05. GPS usa relógio de recebimento e perde metadados na sincronização. Estado único e transmissão integral. `app/templates/ponto/bater_ponto_v2.html:198–218`, `app/static/pwa.js:107–117,144–153`.
-- **1548 — MEDIR, ESTRUTURA**, com segregação causal das subclasses CADASTRO/BATIDA para o admin. O67/O66. Guardas e cálculo já presentes, chip inline persiste. `app/ponto/services/flip_auto.py:258–333`, `app/ponto/services/cartorio.py:928–959,1586–1624`, `app/ponto/motor_calculo_v2.py:2885–2915`, `app/templates/ponto/espelho.html:206–207`.
-- **2269 — MEDIR, ESTRUTURA.** ESPURIA-TELA. Número da disputa aberta aparece; origem da ausência não aparece no chip. `app/templates/ponto/espelho.html:14–20,206–210`, `app/ponto/models.py:791–794,816–820`.
-- **2271 — AVISO, ESTRUTURA.** ESPURIA-TELA. Opção atual explicitamente declarada. `app/docs/BACKLOG.md:2271`, `app/templates/ponto/espelho.html:181`, `app/ponto/services/espelho.py:895`.
-- **2194 — MEDIR, ESTRUTURA.** Dona registrada na própria linha. Predicado compartilhado; falta alerta contextual de posto fechado. `app/colaboradores/services/calendario.py:871–873`, `app/ponto/views.py:3702–3747`, `app/templates/ponto/partials/_feriado_vira_trabalho.html:11`, `app/escala/models.py:1041–1065`. Testes residuais também registrados no BACKLOG.
-- **2256 — MEDIR, ESTRUTURA.** TRIAGEM-OFFLINE-SEM-CAMERA. Offline esconde confirmação quando câmera indisponível, contrariando a lei. `app/templates/ponto/triagem/apto.html:124,150–165,243–257`, `app/ponto/registro_batida.py:110–121,171–231`, `app/docs/LEIS.md:78`. Máquina de estados, admissibilidade única.
-- **1641 — MEDIR, ESTRUTURA.** SUITE-DO-NUCLEO-ENTRA-NA-REGUA. Vigia só chama Django; porta ausente na cópia. `bin/vigia_arvore.sh:72–89`, `app/docs/BACKLOG.md:1339` registra 515 testes na raia. Impacto em colabs/minutos [nao verificado].
-
-Total 7 MEDIR, 1 AVISO. Sondas detalhadas comunicadas ao agente principal. `git rev-parse HEAD` não encontrou `.git`, portanto verificação independente do hash [nao verificado].
-
-## 19/12 02:10 · sessao 705b3a1d6e66 · - · - · origem=Ronald (tmux)
-
-Os sete itens examinados permanecem abertos por causas de ESTRUTURA. As medidas causais de colaboradores, minutos e competências exportadas permanecem [nao verificado].
-
-- 1917: sete definições sem chamador de produção, confirmadas nos sítios do anexo.
-- 1939: contador existente sem leitor, `app/api/hora_do_aparelho.py:156` e `bin/esmeril_batida_censo_de_hoje.txt:15`.
-- 1954: ficha omite célula deliberadamente, `app/colaboradores/services/ficha.py:125-129`. O teto atual é 92, `app/core/tests/test_selo_performance.py:146-153`.
-- 1957: dois propositores continuam independentes, `app/escala/services/regua_na_lista.py:38` e `app/ponto/services/esmeril_espelho.py:243`.
-- 1962: gerador continua apontando ao container fixo, `bin/gerar_diagrama.py:15-16`.
-- 1975: primeira proposta, flag antiga e demais resíduos permanecem. A porta C10 atualmente independe da flag e oferece Plano de Folgas, `app/escala/services/cadastro_realidade.py:1098-1105`.
-- 2055: a guarda verifica o formato do motivo, `bin/suite.sh:255,331-345`. T2 tem registro próprio, `app/docs/BACKLOG.md:2060`.
-
-Sondas causais e referências adicionais foram transmitidas ao agente principal.
-
-## 19/12 02:10 · sessao 6dd256b55352 · - · - · origem=Ronald (tmux)
-
-| BACKLOG | Causa | Destino sugerido | Prova e obra dona |
-|---|---|---|---|
-| 2074 | ESTRUTURA | AVISO | Segundo número ainda publicado. Fonte única, R1-REMEDE. `bin/gerar_estado.py:146,166-175` |
-| 2075 | ESTRUTURA | AVISO | Rótulo dos excluídos corrigido. Data máxima da glob, rótulo PRODUCAO e selo de caminhos permanecem. R1-REMEDE. `app/core/espelho_verdade.py:189`, `bin/gerar_estado.py:48-57`, `app/core/placar_estrutural.py:120-133`, `app/core/tests/test_r1_termometro_uma_medicao.py:48-71` |
-| 2087 | ESTRUTURA | AVISO | Cobertura declarada parcial. BATERIA-DINHEIRO, testes por cenários. `app/core/placar_estrutural.py:74-114` |
-| 2100 | ESTRUTURA | AVISO | Regra correta, combinação ainda ausente do teste. O169, teste de regressão. `app/ponto/services/cluster_espurio.py:27-32`, `app/chamados/juizes.py:507-522`, `app/ponto/tests/test_o169_cluster_nao_fecha_por_idade.py:86-111` |
-| 2102 | ESTRUTURA | MEDIR | Mesmo limiar com representações temporais diferentes. O169, fonte única da razão da sobra. `app/escala/orfa_classe.py:16-24,78-89`, `app/ponto/services/cluster_espurio.py:33-39` |
-| 2110 | ESTRUTURA | MEDIR | Reversão por pauta individual e autor fora do atomic. H12H06-B-PAUTA-08, atomicidade do agregado. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:197-198,225-228,283-293`, `app/pautas/services.py:304-319` |
-| 2126 | ESTRUTURA | MEDIR | Recusa sob trava pode interromper lote antes da pauta. PORTA-CONFERE-TRAVA, revalidação transacional. `app/chamados/models.py:2274-2293`, `app/chamados/services/competencia_trancada.py:221-237` |
-| 2128 | ESTRUTURA | MEDIR | Contador em objetos de memória e possibilidade de mascarar exceção. A-TELA-DO-DIA-LE-UM-JUIZ, concorrência e publicação pós-ato. `app/ponto/services/cartorio.py:1199-1224,2458-2503` |
-
-2074 e 2075 compartilham a causa de publicação e procedência da medida, cuja dona é R1-REMEDE (`app/docs/BACKLOG.md:2073-2075`). As sondas causais e ressalvas foram encaminhadas para consolidação. Colaboradores e minutos efetivamente afetados, exportações erradas e adoção externa de padrões de mercado permanecem [nao verificado].
-
-_4716 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4720 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
