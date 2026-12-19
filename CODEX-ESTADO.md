@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 20:05** · publicado em **19/12/2026 20:05** (UTC-3)
+> Ultima resposta processada: **19/12/2026 20:15** · publicado em **19/12/2026 20:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 20:15 · sessao 881cd8f141ca · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver o aval ao chat para acertar os limites da rota e o PRONTO | onde: bin/suite.sh:606
+
+## DIVERGENCIAS
+
+1. **O PRONTO contraria o proprio OBJETIVO.** Exige fila da VM exclusivamente com bateria de host, embora preserve rotas legitimas para a VM. Uma suite com `REGUA_DB`, copia incompativel ou recorte de pouso poderia reprovar o PRONTO mesmo com a cura funcionando corretamente. `bin/regua.sh` e `bin/pre-push.sh` tambem usam a trava. (x_1; `bin/suite.sh:554-588`, `:824`, `:888`; `bin/regua.sh:165`; `bin/pre-push.sh:142`).
+
+2. **O criterio de menor estimativa nao cobre toda pista cheia.** Uma pista pode estar funcionando, ocupada e sem nenhum recibo valido para estimar a espera. Se ambas estiverem assim, cumprir literalmente o OBJETIVO exige uma regra adicional de escolha, que o PROIBIDO impede. (`bin/suite.sh:518-540`; x_1).
+
+## NOTAS
+
+### 1. Conferencia dos fatos
+
+| Afirmacao | Conferencia |
+|---|---|
+| Linha 606 e limite de 1800 s na 589 | Confere. `bin/suite.sh:589,606`. |
+| 57 rotas para a VM | Confere a contagem de **linhas** em x_2. O motivo inclui pista fora, fila acima do limite e fila sem medida. |
+| 57/258, 22% | Aritmetica correta. X_2 registra 57/413, aproximadamente 13,8%, minutos depois. A medida original de 258 jobs distintos e [nao verificado]. |
+| Trava da PUBLICADOR, 46 min, 52 esperadores | Compativel. X_2 registra `volta_p5` desde 19:23:21, aproximadamente 49 min depois, com 52 esperadores. | [nao verificado]
+| Carga 2 de 8 threads | [nao verificado]. X_2 registra load average 3,57/3,86/5,20. |
+| Espera de 36 a 78 min | [nao verificado]. X_2 mostra dois jobs rodando e cinco na fila, sem essa medida de espera. |
+| PISTA-PESO c8 caiu por VM cheia | Confere com a linha das 16:28 em x_2. |
+| Copia em voo toca somente tres arquivos | X_2 confirma isso em duas worktrees. As outras duas mostram diff parcial de 17 arquivos. A base `90bcd7bdb` e qual copia esta efetivamente em voo ficam [nao verificado]. |
+
+Os 57 registros demonstram a existencia da rota agregada. Quantos foram efetivamente causados por fila cheia permanece [nao verificado]. (`bin/suite.sh:503-547,606`; x_2).
+
+### 2. Leis e cortes
+
+- **ROTA-PISTA3-2811-1625 e DESENHO-SEIS (2):** a proibicao original de alterar estimativa pertencia ao corte da troca de host. A lei posterior 1445 permite esperar com ambas cheias. Ha fundamento para retirar o transbordo por saturacao, mediante o novo aval e a atualizacao da skill no mesmo commit. (`app/docs/PROMPTS.md:3253,3425-3426,3435`; `.claude/skills/suite-e-pistas/SKILL.md:16-18`).
+- **TRES-B e CINCO:** pouso certificado pela propria copia, nenhuma VM para a inteira de pouso e vermelho real rc 1, inclusive Chromium. As tres exigencias continuam obrigatorias. (`app/docs/PROMPTS.md:3453,3462`; `bin/suite.sh:399-408,803-819`).
+- **PISTA-PESO:** o aval e compativel com a admissao por peso e o parallel da certificacao. O pouso B ja contempla estimativa por peso, portanto existe sobreposicao futura em `bin/suite.sh` que precisa ser coordenada. (`app/docs/CORTES.md:801`; `app/docs/BACKLOG.md:2919`).
+- **PECA-E-PISTA:** continuam valendo a retencao da inteira de pre-opus, a retencao de obra nova da fila livre e o cancelamento de volta superada. O aval e uma fatia da obra existente. (`app/docs/PROMPTS.md:3906`; x_1).
+- **ORDEM-VIVA:** PISTA-PESO tem precedencia expressa quando houver passo andavel. A antecipacao da fatia cabe nessa ordem. (`app/docs/CORTES.md:829-830`).
+- **ENTRADA-DE-OBRA e L-117:** a fatia pertence a obra registrada e existe decisao literal do Ronald sobre sua finalidade. (`CLAUDE.md:233-239`; `app/docs/BACKLOG.md:2919`; `app/docs/LEIS.md:140`; x_1).
+- **CONTRATO-DE-INSTRUMENTO:** antes do construtor, exige contrato de cinco linhas, incluindo falha, limite e quem desliga. O contrato completo no RELATO esta [nao verificado]. (`app/docs/PISTA.md:174-179`; `.claude/skills/fila-e-dossie/SKILL.md:36`).
+
+### 3. Comportamento da rota
+
+| Situacao | Comportamento atual de `_rp_estima` |
+|---|---|
+| Ping ou estado falha | Diagnostico de pista fora, retorna 1. `:503-504`. |
+| Estado ilegivel | Retorna 1. `:511`. |
+| Fila sem medida | Retorna 1. `:539`. |
+| Estimativa acima do limite | Calcula o valor e retorna 1. `:544-547`. |
+
+Todos esses retornos sao descartados igualmente pelo chamador em `bin/suite.sh:596`. A escolha inicial e a tentativa da segunda pista precisam reconhecer as causas separadamente. (`bin/suite.sh:596-606,639-654`).
+
+- **`--espera`:** hoje reduz o limite da estimativa quando inferior a 1800 s e e repassado a trava da VM. Retirar simplesmente o corte da estimativa altera o contrato desse argumento. (`bin/suite.sh:185-187,205-206,589-593,888`; `bin/trava_teste.sh:35-38`).
+- **Job aceito:** o cliente possui tres tentativas de coleta e keepalive SSH, sem teto explicito de duracao total do job. O teto no servidor remoto esta [nao verificado]. (`bin/suite.sh:688-735`).
+- **Pouso:** eliminar o transbordo da VM cabe sem alterar sua certificacao. Aplicar tambem ao pouso a espera acima de 1800 s mudaria sua elegibilidade atual, que termina em rc 71 quando falta pista elegivel. (`bin/suite.sh:399-410,589-606,792-819`).
+
+### 4. Selos e chamadores
+
+| Selo | Comportamento fixado |
+|---|---|
+| `bin/tests/test_suite_rota_pista.sh:368-369,654-657` | Filas cheias levam a VM sem pedido na pista. |
+| `bin/tests/test_suite_pista_c16.sh:211-217,303,354` | Fila sem amostra leva a VM. |
+| `bin/tests/test_suite_pista_c16.sh:224-233,304,365-366` | Estimativa de 1800,5 s leva a VM. |
+| `bin/tests/test_suite_rota_pista.sh:692-713,824-827` | ACORDA com ambas cheias sai rc 71, sem pedido e sem VM. |
+| `bin/tests/test_suite_pouso_na_pista.sh:615-630,680-695` | Pouso sem medida ou acima do limite sai rc 71. |
+
+Os tres primeiros fixam diretamente o comportamento objeto da cura. Os dois ultimos exigem compatibilizacao caso a nova espera alcance ACORDA e pouso, preservando a proibicao da VM. [nao verificado]
+
+O chamador operacional direto encontrado e `bin/volta_intermediaria.sh:71-78`, para volta intermediaria, pre-opus e pouso. Ele repassa `VOLTA_ESPERA` e distingue rc 75 de rc 71 (`:89-94`). A dependencia de cada lancador vivo em `logs/` esta [nao verificado].
+
+### 5. PRONTO
+
+**Parcialmente mensuravel.**
+
+- Zero ocorrencias da mensagem e contavel, mas tambem exigiria eliminar o texto agregado atualmente emitido quando ambas as pistas estao fora. (`bin/suite.sh:606`).
+- A contagem por destino deve distinguir linhas de rota de jobs aceitos. A troca de host tambem imprime `ROTA PISTA`. (`bin/suite.sh:644,678`).
+- A espera media efetiva e a composicao historica da fila da trava nao estao demonstradas por x_2. [nao verificado].
+- A janela de duas horas e objetiva. A homologacao deve manter as medicoes proprias da PISTA-PESO exigidas pelo corte original. (`app/docs/CORTES.md:801`; x_1).
+
+**Conclusao:** a retirada do transbordo por saturacao tem amparo na lei existente. O aval precisa decidir a fila sem medida e compatibilizar o PRONTO com as rotas legitimas da VM antes do construtor. (x_1; `app/docs/PROMPTS.md:3426`; `app/docs/PISTA.md:174-179`).
 
 ## 19/12 20:05 · sessao 47aedcc873cd · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -1865,35 +1942,4 @@ Fundamentos `app/escala/utils.py:666-717,1849-1852,1962-1983,2070-2197`, `app/po
 
 **Perguntas de lei.** Zero nas duas fatias. A atribuição está determinada pela L-085, L-020 e L-002. (`app/docs/LEIS.md:60,71,119`) Coerência da passagem de mapas, existência de recusa da grade e cobertura dos REDs exigem conferência de construção [nao verificado]. Nenhum arquivo criado, editado ou apagado.
 
-## 19/12 19:35 · sessao 1ccf38488b4b · - · - · origem=Ronald (tmux)
-
-## Etapa 4 — isolamento da volta
-
-**Objetivo e medida.** Reduzir os 341 minutos de ambiente registrados em sete dias, correspondentes a 14 registros, um deles sem duração conhecida. Medir novamente em janela equivalente, por tentativa única, distinguindo espera, execução, causa, cobertura do registro e quantidade de testes executados. Os 211 minutos dos selos de host não devem ser somados automaticamente, pois a sobreposição permanece [nao verificado]. (`logs/ESMERIL-DA-FABRICA/mapa_runner/r.md:67`, x_1, x_2)
-
-**Contrato do instrumento.** O orquestrador despacha uma tentativa com árvore, base, mapa, recursos, versão dos instrumentos e saídas identificadas. A porta conserva Ruff, seleção de impacto, contratos estruturais e selos de host pelo escopo vigente. A seleção conservadora de inteira continua válida. São preservadas as precedências dos rc e os limites vigentes de espera e execução, inclusive 300 segundos por selo, 420 para o censo e desconto das leituras do MUNDO. O teto total da volta fica [nao verificado]. (`bin/volta_intermediaria.sh:38–109`, `bin/suite_impacto.py:34–71,181–233,289–325`, `bin/suite_impacto_host.sh:16–68`, `CLAUDE.md:142–150`)
-
-**Estados e morte.** A tentativa tem área descartável e manifesto próprios. O registro é escritor único dos estados reservado, rodando e terminado, o juiz mantém a decisão, o titular mantém os recursos até prova de encerramento. Morte sem veredito exige reconciliação do executor, grupo, contêiner e pedido remoto. Incerteza impede novo GO e promove divergência à sessão. Cancelamento de volta superada pertence ao orquestrador, com execução mecânica pelo supervisor. (`app/docs/CORTES.md:748,754–758`, `app/docs/PROMPTS.md:3906`, x_5, `registro_job.py::recupera`)
-
-**Peças.**
-
-- Absorver execução, montagem, jaula, coleta e publicação mecânica. (`bin/volta_intermediaria.sh:43–82`, `bin/suite_impacto_host.sh:147–220,282–435`, `bin/arvore_do_push.sh:35–83,94–104`)
-- Preservar seleção de escopo, consumidor do mapa, fonte única dos labels, prioridade dos vereditos, trava do banco e regras da pista. (`bin/suite_impacto.py:181–233,289–325`, `bin/suite.sh:255–347,366–410`, `bin/trava_teste.sh:21–42`)
-- Eliminar, nos jobs migrados, compensações por resíduos de montagem e reutilização da saída. Desligar leitores X na etapa 6, conforme o quadro. (`bin/suite.sh:43–103`, `bin/volta_intermediaria.sh:42,105–109`, x_2)
-
-**Pétrea.** Os executores comuns da volta não integram diretamente a lista fechada. Leis, configuração protegida e selos que nomeiem arquivos da lista na base ou candidata exigem mão única, Opus final e `APROVA-DIFF`. A cópia já incorpora a distinção entre a lista pétrea e os resíduos exclusivamente Opus. (`bin/codex_pergunta.sh:338–359`, `bin/mao_unica.py:155–169,254–268`, `CLAUDE.md:293–307`)
-
-**Fatias propostas.**
-
-1. Materialização e identidade. RED para duas tentativas concorrentes com alteração posterior de HEAD, mapa e montagem. Mutantes usando HEAD móvel, mapa corrente ou árvore viva. (`bin/tests/test_suite_impacto.py:837–858`)
-2. Jaula, Ruff e host. RED de escrita externa, alias Git errado, rename/ignorado no escopo, falha de montagem, timeout comprovado e rc124 sem disparo. Mutantes desligando jaula, montando RW, omitindo origem de rename ou classificando por rc isolado. (`bin/suite_impacto_host.sh:16–68,147–249`, `bin/tests/test_suite_impacto.py:774–819,957–1035`)
-3. Recursos, morte e veredito. RED de TERM/KILL antes/depois do GO, executor remoto ainda vivo e conclusão divergente. Mutantes liberando recurso cedo, aceitando zero do trap ou repetindo após aceite na pista. (`bin/suite.sh:659–789`, x_5, `registro_job.py::executa`, `::termina`, `::recupera`)
-4. Equivalência e efeito real. RED comparando saídas, seleção, argv, identidade e vereditos. Mutantes omitindo selos ou reutilizando recibo de outra tentativa. (`bin/volta_intermediaria.sh:38–109`, `bin/suite_impacto.py:289–325`)
-
-**Dependências a13.** Identidade, parentesco e estados via `reserva/rodando/anota`; fecho único e separação de `rc_executor`/`rc_job` via `termina` e `fecha --decidido`; medição via `medida`, `_cobertura` e `_perdas`. Faltam no diff garantias de associação da volta ao SHA, digest da evidência, identificação do contêiner e recuperação de execução externa. Abertura do registro é fail-open. As medições por duração e janela fechada exigem extensão explícita. (x_5, `bin/registro_job.py`, hunk `+1,742`; `bin/volta_intermediaria.sh`, hunk `+13,37`)
-
-**Pergunta de lei.** Se o isolamento exigir alterar a fonte das leituras confiáveis do MUNDO ou impor exclusividade permanente da VM, qual o alcance autorizado? As leis lidas preservam seleção, rota e trava por banco. O aval específico fornecido restringe a exclusividade da VM à bateria de host da ESMERIL. Eles não autorizam essa alteração geral. A materialização por tentativa preservando a porta confiável pode ser decidida desde já. (`CLAUDE.md:142–150`, `.claude/skills/suite-e-pistas/SKILL.md:13–26,47–54`, `bin/suite_impacto_host.sh:376–431`, x_6)
-
-Leitura concluída sem execução de instrumentos ou alteração de arquivos.
-
-_5234 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5235 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
