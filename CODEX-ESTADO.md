@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:39** · publicado em **19/12/2026 02:39** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:40** · publicado em **19/12/2026 02:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:40 · sessao db53be6e1a13 · - · - · origem=Ronald (tmux)
+
+- **2799 — parcial verificável.** Carimbos de competências futuras mediante `FechamentoMensal.derivado_em` e `janela_fechamento`. app/ponto/models.py:403-474, app/ponto/janelas.py:66.
+- **1941 — parcial verificável.** O drawer eleva efetivamente seu limite inferior pelo `piso_visual`. Confrontar os dias excluídos com `vinculo_do_dia`, utilizando alimentação em lote. app/colaboradores/services/drawer.py:114-126, app/ponto/services/espelho.py:17-53, app/escala/alimentacao.py:54-164,240-300.
+- **1549 — item 9 verificável.** Confrontar `rotulo_de` sobre atestado incidente em folga com abono lavrado igual a zero. app/ponto/services/dia_decidido.py:485,543-556, app/ponto/precedencia.py:358-411, app/ponto/services/dia_pago.py:726-740, app/relatorios/pdf_espelho.py:636-646.
+- **2266 — sombra.** O estoque O85 tem minutos identificáveis, mas o espelho já lê a linha paga. app/ponto/services/dia_pago.py:300-303, app/ponto/services/espelho.py:798-804.
+- **2241 — sombra e trilha incompleta.** A apuração dos minutos chama o espelho, enquanto eventos processados são expurgados. app/ponto/services/he_pendente_lavrado.py:85-90, app/chamados/reconciliador.py:1631.
+- **1930 — sombra.** A prova causal exige reproduzir o alinhamento com a classificação L-084. app/escala/utils.py:617-656.
 
 ## 19/12 02:39 · sessao 945bcee6d264 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -1829,15 +1838,4 @@ As funções e assinaturas verificadas foram encaminhadas ao agente principal. M
 
 As demais dívidas deste grupo exigem reprodução de portas, concorrência ou decisão cadastral do DP. `app/docs/BACKLOG.md:2196-2200,2240`.
 
-## 19/12 02:28 · sessao 6da8ea4292a2 · - · - · origem=Ronald (tmux)
-
-| Linha | Obra | Medida causal em leitura |
-|---:|---|---|
-| 2711 | BATIDA-DEDUP-RESIDUOS | Não. Reprodução concorrente das portas na sombra. As consultas precedem a criação, protegida por chave única. Trilha das tentativas descartadas [nao verificado]. `app/ponto/registro_batida.py:171-230`, `app/ponto/models.py:111`. |
-| 2691 | BO-0611-05-RESTO-DA-CLASSE | Não. Reprodução das portas e do aparelho. A colisão retorna sucesso e a fila elimina a tentativa. A selfie pode impedir o envio. `app/api/views_core.py:664-678`, `app/static/pwa.js:158-162`, `app/templates/ponto/bater_ponto_v2.html:329-335`. |
-| 2184 | CDV-D3-SAVE-INTEGRAL | Não. Reprodução concorrente na sombra. O escritor grava todos os campos e o histórico da transferência registra o posto, sem evidência do valor concorrente sobrescrito. `app/colaboradores/services/colaborador.py:152-160`, `app/colaboradores/views.py:1513-1528`. |
-| 1828 | CADASTRO-DE-CCT-SEM-CARTORIO | Não. Reconstrução histórica e motor na sombra. O carimbo contém quatro parâmetros, enquanto o cartório registra alterações cadastrais. Múltiplas impressões também decorrem legitimamente da mudança de vínculo. `app/core/regua_cct.py:396-425`, `app/core/services/aplicacao_convencao.py:84-97`, `app/ponto/services/fechamento.py:167-180`. |
-
-A função `regua_para(colaborador, competencia, tipo_ciclo=None)` consulta as aplicações ativas atuais e não aceita um estado histórico da aplicação. Por isso, o cruzamento com `regua_das_linhas(colab, mes, ano)` permite identificar exposição a divergências de régua. A atribuição causal à alteração de convenção permanece [nao verificado]. `app/core/regua_cct.py:231-275,297-380`, `app/folha/porta_export.py:286-293`.
-
-_4737 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

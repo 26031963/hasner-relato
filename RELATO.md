@@ -1023,6 +1023,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:35 colhido REGISTRO-LIMPO sondas_dinheiro/d2/r.rc (02:34 rc=0): script de medida pronto; roda junto com d1, d3 e d4 depois de conferido.
 - 02:38 colhido APP-MENSAGENS-MSG-0 construtor_c8/r.rc (02:35 rc=0): a reemissao C2 trava o colaborador antes de consultar a cobranca do dia; 4 arquivos, ruff limpo, commit 07cb95dab na copia. Recorte (RED e 3 mutantes) e volta no ar; verdes abrem verif_c8 e inteira_c8.
 - 02:38 colhido APP-MENSAGENS-MSG-0 inteira_j2/r.rc (02:36 rc=0): verde, informativa; a arvore que pousa e a da c8.
+- 02:38 PUXA COMPETENCIA-PAGA-UM-JUIZ -> DIA-DA-BATIDA-JUIZ-UNICO, APP-MENSAGENS-MSG-0 e BO-ROTULO-TERCEIRO-VOCABULARIO: mesmos arquivos (app/api/views.py e app/colaboradores/views.py); as tres ja estao em voo.
+- 02:40 colhido B3-SOLTA-INSTAVEL mede_censo_p9/r.rc (02:39 rc=0): o selo do censo passa verde em 423,4 s com carga normal, teto 420 s. Nao cabe; a cura do selo vem antes do pouso (aval B3-SOLTA-PRAZO-CUMPRIDO-1912-0050, PRONTO).
+- 02:40 DESPACHO SELOS-LENTOS-CENSO-300: conferencia do aval ESMERIL-MAPA-DO-RUNNER-1812-1240 -> Codex verificador (o proibido dele alcanca a cura do selo?) | cura -> Codex construtor, so com a conferencia verde
+- 02:40 colhido REGISTRO-LIMPO sondas_dinheiro/d1/r.rc (02:35 rc=0): script de medida de 6 dividas pronto e lido; d1 e d2 rodando em sequencia, so leitura (sondas_dinheiro/roda_d12).
+- 02:41 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_j2/r.rc (02:39 rc=0): 0 bloqueio, 7 itens de fila (ao BACKLOG no pouso), perguntas de lei 0; o bloqueio da f20 fechou na origem.
+- 02:41 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: scripts do impacto em dinheiro 10, 11 e 12 -> Codex leitura (diff_f21), servem tambem a INTERVALO-PRE-ASSINALADO-CONTRATO | rodada na sombra -> sessao, depois da sonda do MOTOR
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
