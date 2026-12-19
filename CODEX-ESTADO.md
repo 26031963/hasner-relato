@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:27** · publicado em **19/12/2026 16:28** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:31** · publicado em **19/12/2026 16:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:31 · sessao dfdbd688a53a · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: conferir a git-montagem e garantir a exclusividade da VM na a11 | onde: app/docs/CORTES.md:822
+
+## DIVERGENCIA
+
+**Nenhuma comprovada.** A exclusividade temporária é compatível com a precedência vigente e com a autonomia técnica do Code. (app/docs/CORTES.md:822; .claude/skills/paradas-e-avais/SKILL.md:40-50)
+
+## NOTAS
+
+### 1. Obras citadas
+
+- **ESMERIL-DA-FABRICA** — a fatia de registro do job existe e está autorizada. O orquestrador espera seu pouso. (app/docs/BACKLOG.md:2985; app/docs/CORTES.md:748)
+- **SELOS-LENTOS-CENSO-300** — registrada como EM CURSO, com 168 mutantes e teto de 420 s preservados. O estado posterior «NO AR SEM EFEITO» está [nao verificado]. (app/docs/BACKLOG.md:1531; app/docs/CORTES.md:801)
+- **B3-SOLTA-INSTAVEL** — existe, e seu pouso verde é pré-requisito da ESMERIL. O pouso efetivo e os 68 minutos da j3b estão [nao verificado]. (app/docs/CORTES.md:800,826)
+- O anexo x_2 comprova o timeout de 420 s na a10 e na c8, coerente com o tratamento de infra rc 71. As ocorrências na a8 e a9, a evolução da carga e o PROXIMO das 16:12 estão [nao verificado]. (x_2_porque.txt:2-14; bin/suite_impacto_host.sh:25-26,47-53)
+
+### 2. Conferência das leis
+
+| Lei | Resultado |
+|---|---|
+| UM RUN POR BANCO | Compatível com a exclusividade solicitada. (CLAUDE.md:142-145) |
+| PRINCIPIO 7b | A cura do bug provado no caminho cabe na fatia. Os portões de pouso continuam exigíveis. (CLAUDE.md:162-173) | [nao verificado]
+| PARADA 2 | Nenhum ato que exija `!` foi solicitado. (CLAUDE.md:189-192) |
+| PARADA 3 | O aval de ordem e escopo passa pela conferência da lei viva. A precedência favorece a ESMERIL. (CLAUDE.md:204-212; app/docs/CORTES.md:822) |
+| PARADA 4 | Seguem exigíveis as condições de liberação do B3 quando aplicáveis. (.claude/skills/paradas-e-avais/SKILL.md:20-34) |
+| PARADA 5 e L-117 | Reservar a VM temporariamente é decisão técnica. Criar política ou mecanismo permanente excederia o escopo da fatia. (.claude/skills/paradas-e-avais/SKILL.md:40-50; app/docs/LEIS.md:140; app/docs/CORTES.md:748) |
+| LEI-AKITA | A investigação da montagem é correta. A cura exige confirmação da origem e RED evidenciado. (CLAUDE.md:11-24,29-34) |
+| INSTRUMENTO-SO-COM-EFEITO | Correto manter «NO AR SEM EFEITO» até a medição real, registrada com arquivo e hora. (.claude/skills/raias-e-pouso/SKILL.md:67-72) |
+
+**Ressalva de aceite:** uma a11 verde com a VM exclusiva pode demonstrar efeito real. O PRONTO da SELOS exige também medição dentro do teto com a carga normal da fábrica. (app/docs/CORTES.md:801)
+
+### 3. Segurar a trava durante toda a volta basta?
+
+**Não.** O dispositivo protege os chamadores que disputam `/tmp/juliani_db_test.lock`. (bin/trava_teste.sh:21-42)
+
+Escapam dele:
+
+- **Bateria de host da volta:** executada antes da aquisição da trava. (bin/suite.sh:255-277,887-889)
+- **Selos da régua:** executados antes da trava do Django. (bin/regua.sh:138-165)
+- **Sombra:** possui trava própria, `logs/sombra.lock`. (bin/sombra_trava.sh:15-28)
+- **Ruff e preparação da volta:** executados anteriormente. (bin/volta_intermediaria.sh:60-72)
+- **Testes avulsos e suítes com banco próprio:** há chamadas diretas em `bin/isolamento.sh:24-34`, `bin/placar_code.sh:137-142`, `bin/regua_calendario.sh:39-46` e `bin/molde_autocura/rodar.sh:18-25`.
+- **Comandos manuais:** o próprio selo admite exceções à cobertura da trava. (bin/tests/test_trava_teste.sh:40-64)
+
+Há ainda dois problemas operacionais:
+
+- **Autobloqueio:** envolver toda a a11 na trava faria a etapa Django local disputar novamente o mesmo flock. (bin/suite.sh:887-889; .claude/skills/suite-e-pistas/SKILL.md:23-26)
+- **Retomada:** o timeout padrão é de 3.600 s, com rc 75 ao vencer. A retomada automática após uma volta de 68 minutos está [nao verificado]. (bin/trava_teste.sh:22,35-39)
+
+### 4. Ausência do registro_job.py
+
+O erro de abertura está comprovado no recorte. A prova de git-montagem fabrica uma candidata sintética dentro de um diretório temporário, tornando pertinente investigar se a fixture acompanha os arquivos novos. A causa exata permanece [nao verificado]. (x_2_porque.txt:3-4; bin/tests/test_suite_impacto_host_mundo.sh:26-50,105-127)
+
+**Próximo passo:** confirmar a montagem, reservar a VM pela conduta operacional existente, registrar a pausa com condição de saída e executar a a11 preservando os portões. (.claude/skills/paradas-e-avais/SKILL.md:40-50; bin/pausar.sh:8-10)
 
 ## 19/12 16:27 · sessao f51d9fc3fe4d · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
 
@@ -2015,68 +2071,4 @@ Os quatro sítios constam no censo aberto `app/escala/tests/test_semselo5_ativo_
 
 A cura comum consulta `vinculo_do_dia` por meio de `vinculos_dos_dias`, mantendo os consumidores nos respectivos arquivos. `app/escala/alimentacao.py:240–299,346–359`, `app/docs/GLOSSARIO.md:27`.
 
-## 19/12 15:51 · sessao efb26fdd5430 · VINCULO-DE-HOJE-FORA-DO-CENSO · censo · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 5 | proximo: fechar live-cell e as leituras de HE | onde: app/core/live_cell.py:18
-
-## A) Alteração de dados de terceiros
-
-**Nenhuma alteração de negócio sem autorização confirmada.** As escritas de HE continuam sujeitas à permissão `autorizar_he`. `app/ponto/portas/he.py:197`. Execução em produção [nao verificado].
-
-## B) Exposição de dados de terceiros
-
-| Rota | View | Dado exposto | Guarda ausente |
-|---|---|---|---|
-| `/colaboradores/pendencias-disputa/` | `pendencias_disputa` — app/colaboradores/views.py:3168 | Nomes, identificadores, situação e idade das disputas abertas. app/chamados/relatorios_disputa.py:48 | Apenas login. `coletar()` consulta todas as disputas abertas, sem receber o usuário. |
-| `/live-cell/<tipo>/<ident>/` | `live_cell` — app/core/live_cell.py:18 | Nomes, marcações de ponto, postos, localização, situação de dispositivo e disputa. app/core/cell.py:7, app/colaboradores/painel_cell.py:75 | Dispatcher e ambos os renderizadores sem autenticação ou recorte de titularidade. |
-| `/ponto/gestao-he/recusar-lote/` | `recusar_he_em_lote` — app/ponto/views.py:553 | Identificadores e datas de HE pendente, além da quantidade de recusas. app/ponto/views.py:597,628 | Consulta coletiva anterior à verificação de `autorizar_he`. A porta recusa a escrita, mas a resposta divulga os itens recusados. |
-| `/ponto/gestao-he/periodo/previa/` | `previa_he_periodo` — app/ponto/views.py:680 | Nome, dias pendentes e minutos por rubrica, incluindo HE. app/templates/ponto/gestao_he_periodo_previa.html:21,51 | O serviço calcula os valores antes da permissão e devolve o resultado mesmo com as escritas recusadas. app/ponto/services/autorizacao_he_periodo.py:271,286 |
-| `/ponto/gestao-he/periodo/autorizar/` | `autorizar_he_periodo` — app/ponto/views.py:731 | Nome, dias pendentes e situação da decisão de HE. app/ponto/views.py:763,769 | A recusa por falta de permissão é acumulada em `erros`, permitindo que a view devolva informações de terceiros. app/ponto/portas/he.py:642 |
-
-**Descartadas por guarda dentro do serviço (6 views)** — duas por RBAC (`decidir_he` e `decidir_par_relampago`) e quatro por titularidade da batida (`regularizar_retorno`, as duas versões de `api_regularizar_turno` e `abrir_justificativa`). `app/ponto/portas/he.py:197`, `app/ponto/services/par_relampago_na_lista.py:387`, `app/ponto/services/regularizacao.py:52`, `app/ponto/services/justificativa.py:84`.
-
-## 3. Guarda global
-
-**Não encontrei bloqueio global por perfil colaborador.** A lista de middlewares está em `app/config/settings/base.py:54`. O gate de plataforma julga dispositivo e plataforma, enquanto `ServiceClassMiddleware` controla carga. `app/core/middleware.py:253`, `app/core/service_class.py:65`.
-
-O RBAC é aplicado mediante chamadas explícitas a `tem_acao` ou seus decorators. `app/colaboradores/mixins.py:322,334`.
-
-## 4. Exposição sem login
-
-**Uma view confirmada, com dois renderizadores vulneráveis.**
-
-| Rota | View |
-|---|---|
-| `/live-cell/<tipo>/<ident>/` | `live_cell`, app/core/live_cell.py:18. Renderizadores em app/core/cell.py:7 e app/colaboradores/painel_cell.py:75. |
-
-As verificações públicas de holerite exigem HMAC ou link assinado. A verificação de PDF de chamado exige seu hash próprio. Essas rotas foram excluídas da fila. `app/holerite/views.py:870,893,1411`, `app/holerite/comprovante.py:105`, `app/chamados/views.py:1223`.
-
-## 5. Universo
-
-Contagem estática por declaração de rota, incluindo aliases. Consideradas guardas de ação, perfil, titularidade, credencial própria e destino protegido.
-
-| Arquivo de rotas | Total | Com guarda | Sem guarda |
-|---|---:|---:|---:|
-| app/api/urls.py:9 e urls_core.py:7 | 97 | 90 | 7 |
-| app/chamados/urls.py:9 | 47 | 47 | 0 |
-| app/colaboradores/urls.py:7 | 66 | 65 | 1 |
-| app/comunicados/urls.py:7 | 9 | 8 | 1 |
-| app/core/urls.py:14 | 63 | 56 | 7 |
-| app/escala/urls.py:7 | 27 | 27 | 0 |
-| app/ferias/urls.py:6 | 20 | 20 | 0 |
-| app/folha/urls.py:6 | 27 | 27 | 0 |
-| app/holerite/urls.py:6 | 27 | 27 | 0 |
-| app/inteligencia/urls.py:6 | 6 | 6 | 0 |
-| app/pautas/urls.py:7 | 7 | 7 | 0 |
-| app/ponto/urls.py:8 | 70 | 64 | 6 |
-| app/relatorios/urls.py:8 | 26 | 26 | 0 |
-| app/config/urls*.py:4 | 10 | 4 | 6 |
-| **Total** | **502** | **474** | **28** |
-
-Das 28 rotas sem guarda, cinco apresentam a exposição acima e 23 devolvem conteúdo fora do universo de dados pessoais pesquisado.
-
-Foram inventariadas 533 declarações, incluindo 28 inclusões de URLconf e três montagens do Django Admin. As rotas geradas internamente pelo Admin, a configuração efetiva em produção, os 720 usuários informados e a reprodução HTTP dos achados ficam [nao verificado].
-
-Nenhum arquivo criado, editado ou apagado.
-
-_5089 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5090 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
