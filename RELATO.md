@@ -927,6 +927,14 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:39 colhido INTERVALO-PRE-ASSINALADO-CONTRATO prova_f5/r.rc (01:38 rc=1): 92 testes, 5 falhas, todas de expectativa escrita na f3 (500/60*60 em ponto flutuante; atraso gravado com 2 casas, regra ja na main); nenhum teste da f5 caiu, nem o gemeo noturno do test_bob
 - 01:39 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: construtor_f6 (so testes) -> Codex
 - 01:39 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO -> vaga Codex livre
+- 01:42 REGISTRO-LIMPO ensaio do script final em copia do BACKLOG (logs/REGISTRO-LIMPO/ensaio_4/copia_1.txt, copia_2.txt): 356 de 363 marcadas, 2a rodada 0, nenhuma obra viva atingida; vivo intacto
+- 01:42 colhido REGISTRO-LIMPO arquivo_3/r.rc (19:06 rc=0): script final, o ensaiado acima
+- 01:42 DESPACHO REGISTRO-LIMPO-1812-1830: reconferencia com os dois pontos corrigidos -> Codex | gravar as 356 e largar a peneira, se verde -> sessao
+- 01:43 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f6/r.rc (01:42 rc=0): 13 comparacoes em hora exata, commit cc14f1a92; achado: a conta do Partido que a sessao mandou estava errada (o motor arredonda por periodo e soma)
+- 01:43 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: construtor_f7 (uma expectativa) -> Codex
+- 01:45 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_f4l/r.rc (01:44 rc=1): 20.746 testes, 2 vermelhos, os dois em fixture vizinha que simula vinculo sem posto ou nao simula o carregador; producao conferida
+- 01:45 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: construtor_f4m (duas fixtures) -> Codex
+- 01:45 PUXADA BO-ROTULO-TERCEIRO-VOCABULARIO -> vaga Codex livre
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
