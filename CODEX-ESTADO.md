@@ -1,7 +1,660 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:10** · publicado em **18/12/2026 23:10** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:11** · publicado em **18/12/2026 23:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:11 · sessao 5241138037b6 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: autorizar a reutilização do julgamento L-084 na janela e na pontualidade | onde: app/ponto/motor_calculo_v2.py:1758,1799,2285,3855
+
+## 1. Entrega
+
+Os quatro sítios financeiros do núcleo foram migrados para uma leitura comum da resposta de `periodos_do_dia`. O motor transporta essa resposta no próprio período, incluindo a valoração de referência das classes de conservação. (`app/ponto/motor_calculo_v2.py:2093,3129,3552,1129`)
+
+**Bloqueio B2 de x_5:** a resposta negativa da L-084 continua sendo julgada repetidamente pela janela e pela pontualidade. O RED específico exige uma avaliação única, inclusive quando negativa. Sua resolução exige alterar sítios além das quatro derivações financeiras autorizadas nesta volta. (`app/ponto/motor_calculo_v2.py:1758,1799,2285,3855`; `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:330`)
+
+O oráculo permanece pendente, conforme a prioridade dos itens 1 e 2 do brief. (`app/ponto/calculador/alimentacao.py:42,416`; `app/ponto/calculador/periodo.py:307,537`)
+
+### Arquivos alterados
+
+| Arquivo | Alteração |
+|---|---|
+| `app/ponto/juiz_batida.py:233` | Mínimo legado recebido pela origem financeira. |
+| `app/ponto/juiz_batida.py:262` | Valoração compartilhada da duração e das pausas localizadas. |
+| `app/ponto/juiz_batida.py:733` | Valoração de conservação, reproduzindo os cortes da main. |
+| `app/ponto/juiz_batida.py:761` | Evidência pela geometria do pareador, incluindo duração batida. |
+| `app/ponto/juiz_batida.py:916` | Resposta financeira para o contexto transportado pelo motor. |
+| `app/ponto/motor_calculo_v2.py:2093` | Consumidor financeiro comum às famílias contínuas. |
+| `app/ponto/motor_calculo_v2.py:2766` | Transporte dos pares atribuídos ao mesmo dia antes da valoração. |
+| `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:19` | Nova bateria com relógio congelado, motor mensal e projeção pelo escritor de DiaPago. |
+| `app/ponto/tests/test_intra_tolerancia.py:19` | Inversão do resultado de um minuto, conforme L-031 complemento. |
+| `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:201` | Selo do piso acompanha sua migração para o juiz. |
+| `app/ponto/tests/test_noturno_sitio_unico.py:155` | Selo exige o transporte dos segmentos e do abatimento financeiro. |
+
+As duas últimas alterações de selos acompanham a mudança de autoridade exigida pelo corte de 18/12. (`app/docs/CORTES.md:767`)
+
+## 2. Mapa antes e depois
+
+| Decisão | Antes, na base | Depois |
+|---|---|---|
+| Mínimo aplicável | motor:2058 | juiz_batida.py:233 |
+| Desconto e déficit 12x36 | motor:3068 | motor:3129 → consumidor comum:2093 |
+| Desconto e déficit Comercial | motor:3530 | motor:3552 → consumidor comum:2093 |
+| Abatimento noturno | motor:1089 | motor:1129, lendo o abatimento decidido |
+
+**Contagem estática do núcleo migrado: 4 → 0 derivações financeiras próprias.** A aritmética legada das classes de conservação está no juiz. Os chamadores avulsos e as demais famílias ainda utilizam a geometria legada do noturno. (`app/ponto/juiz_batida.py:733`; `app/ponto/motor_calculo_v2.py:1093,2093`)
+
+As três derivações reservadas continuam localizadas em:
+
+- Crédito aberto: `app/ponto/motor_calculo_v2.py:2909`.
+- Pausa interna do Partido: `app/ponto/motor_calculo_v2.py:3243`.
+- Déficit dos vãos do Partido: `app/ponto/motor_calculo_v2.py:3324`.
+
+## 3. Conservação e REDs
+
+A comparação construída cobre todos os campos financeiros do período e todas as rubricas diárias produzidas pelo escritor real de DiaPago. Os valores de referência foram obtidos por leitura das fórmulas da base e dos casos fornecidos. A execução e a identidade integral medida com a main estão **[nao verificado]**. (`app/ponto/tests/test_intervalo_nucleo_motor_f2.py:125,230`)
+
+| Casos | Teste, linha no novo arquivo | [nao verificado]
+|---|---:|
+| RED 1–4 | 160, 167, 171, 179 |
+| RED 5–6, geometria | 184 |
+| RED 7–14 | 192–226 |
+| L-084 e col1023, duas datas | 253, 259 |
+| Duração mista e cauda HE | 268, 280 |
+| Segundos reais | 273 |
+| B1a, releitura v3 | 289 |
+| B1b, Partido | 302 |
+| B1c, nominal legado | 315 |
+| B2, decisão financeira única | 323 |
+| B2, julgamento L-084 único, bloqueado | 330 |
+| 90 minutos de HE | 341 |
+| B3, herança | 352 |
+| B4, precedência da ata | 370 |
+| col349 e col749 | 386 |
+| Dois dias consecutivos | 404 |
+| Duas pausas e flag histórica | 420 |
+| Pausa fixa com cauda HE | 427 |
+
+Referência da bateria: `app/ponto/tests/test_intervalo_nucleo_motor_f2.py`.
+
+A bateria inicial dos 14 REDs foi escrita antes da cura. Os controles adicionais foram completados durante a integração. O cumprimento integral do RED-CERTO está [nao verificado].
+
+O antigo `test_intra_59min_nao_indeniza` passou a exigir um minuto indenizado. A asserção de 15 minutos do segundo caso foi preservada. (`app/ponto/tests/test_intra_tolerancia.py:19,24`; `app/docs/LEIS.md:80`)
+
+## 4. Quem mais lê
+
+| Função ou resposta | Leitores |
+|---|---|
+| `periodos_do_dia` | `app/ponto/motor_calculo_v2.py:667,2111`; `app/ponto/turnos.py:1645`; `app/chamados/juizes.py:1107`; `app/escala/services/cadastro_realidade.py:301`; `app/folha/export.py:1330` |
+| `minimo_intervalo_legado` | `app/ponto/motor_calculo_v2.py:2086` |
+| `_intra_minima` | `app/ponto/motor_calculo_v2.py:2110,3324` |
+| `_consumir_intervalo` | `app/ponto/motor_calculo_v2.py:3120,3129,3543,3552` |
+| `calcular_noturnas` | `app/ponto/motor_calculo_v2.py:1131` |
+| Campos financeiros do período | `app/ponto/services/dia_pago.py:198-210`; `app/ponto/calculador/alimentacao.py:42,416`; `app/ponto/calculador/periodo.py:537` |
+
+LEI-AKITA: origem = `app/ponto/juiz_batida.py:916`, testemunha = vínculo, DNA e geometria, novos juízes = 0, consumidor financeiro = `app/ponto/motor_calculo_v2.py:2093`.
+
+## 5. Mutantes para o Code
+
+Os 27 diffs abaixo passaram por `git apply --check`, individualmente sobre a árvore candidata. Nenhum mutante foi aplicado. A morte de cada mutante e o motivo efetivo da falha estão [nao verificado]. [nao verificado]
+
+Os testes indicados pertencem ao novo arquivo, salvo referência expressa ao selo anterior. [nao verificado]
+
+### M01 — B1 volta a indenizar integralmente
+
+Deve cair `test_red_01_b1_fixa_nas_duas_familias`, linha 160.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -453,8 +453,8 @@
+                 pausa['estado'] = 'DISPENSADA' if pausa['dispensas'] else 'SEM_INSTANTE'
+                 return _conservar_intervalo('LAMPADA_ACESA_SEM_INSTANTE', julgadas)
+             if not li and not lf:
+-                pausa['estado'] = 'B1'
+-                pecas = (janela,)
++                pausa['estado'] = 'UMA_PONTA'
++                pecas = ()
+             elif li != lf:
+                 pausa['estado'] = 'UMA_PONTA'
+                 validadas = contexto['pausas_validadas']
+```
+
+### M02 — Restabelece tolerância no déficit
+
+Deve cair `test_red_03_deficit_exato_nas_duas_familias`, linha 171, e `test_intra_59min_indeniza_o_minuto`, linha 19 do selo respectivo.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -303,6 +303,8 @@
+             return 'MINIMO_SUBLEGAL_AJUSTE_NAO_COMPROVADO'
+         pausa['devido'] = devido_total if quantidade == 1 else pausa['nominal']
+         deficit = max(0.0, pausa['devido'] - desconto_base)
++        if deficit <= 10:
++            deficit = 0.0
+         if deficit > 0 and base <= 240:
+             return 'DEFICIT_DIA_CURTO_SEM_REGRA_ESPECIFICA'
+     noturno = minutos_noturnos_dos_intervalos(
+```
+
+### M03 — Descarta gozo reconhecido pela geometria
+
+Deve cair `test_red_05_06_duracao_batida_pela_geometria`, linha 184.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -787,7 +787,7 @@
+             or localizar(turno.saida.timestamp) != saida):
+         return _conservar_intervalo('GEOMETRIA_DIVERGE_DO_PAR')
+     marcadas = tuple((localizar(a), localizar(z)) for a, z in _pares_marcados(turno))
+-    reconhecidas = tuple((localizar(a), localizar(z)) for a, z in intervalos_do_turno(turno))
++    reconhecidas = ()
+     testemunhas = [entrada, saida]
+     for a, z in marcadas:
+         testemunhas.extend((a, z))
+```
+
+### M04 — Reconhece dois minutos como gozo
+
+Deve cair `test_red_10_duas_marcas_abaixo_do_piso`, linha 209.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -478,7 +478,7 @@
+                 ini, fim = instantes[a], instantes[z]
+                 if ini > fim:
+                     return _conservar_intervalo('PONTAS_DA_PAUSA_INVERTIDAS', julgadas)
+-                if (fim - ini).total_seconds() < PISO_INTERVALO_SEGUNDOS:
++                if (fim - ini).total_seconds() < 0:
+                     pausa['estado'] = 'ABAIXO_PISO'
+                     pecas = ()
+                 else:
+```
+
+### M05 — Trata uma ponta como B1
+
+Deve cair `test_red_09_uma_ponta`, linha 202.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -456,7 +456,7 @@
+                 pausa['estado'] = 'B1'
+                 pecas = (janela,)
+             elif li != lf:
+-                pausa['estado'] = 'UMA_PONTA'
++                pausa['estado'] = 'B1'
+                 validadas = contexto['pausas_validadas']
+                 if validadas is None:
+                     from chamados.models import DecisaoPergunta, PerguntaDisputa
+@@ -473,7 +473,7 @@
+                         return _conservar_intervalo('VALIDADA_SEM_PAR_APURAVEL', julgadas)
+                 elif chaves in validadas:
+                     return _conservar_intervalo('VALIDADA_SEM_PAR_APURAVEL', julgadas)
+-                pecas = ()
++                pecas = (janela,)
+             else:
+                 ini, fim = instantes[a], instantes[z]
+                 if ini > fim:
+```
+
+### M06 — Desconta toda a pausa fixa
+
+Devem cair os REDs 7, 13, 14 e o caso de 90 minutos de HE, linhas 192, 226, 341.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -291,7 +291,7 @@
+     from ponto.motor_calculo_v2 import MotorBase, minutos_noturnos_dos_intervalos
+ 
+     e, s, s_he, bruto, base, _ = _medidas_intervalo(contexto)
+-    recorte = MotorBase._intervalos_na_janela(e, s, pecas)
++    recorte = pecas if pausa['estado'] == 'B1' else MotorBase._intervalos_na_janela(e, s, pecas)
+     recorte_base = MotorBase._intervalos_na_janela(e, s_he, recorte)
+     desconto = MotorBase._intra_real(recorte)
+     desconto_base = MotorBase._intra_real(recorte_base)
+```
+
+### M07 — Desconta duração até quatro horas
+
+Deve cair `test_red_12_duracao_ate_quatro_horas`, linha 222.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -261,7 +261,7 @@
+ 
+ def _valorar_duracao_b1(pausa, contexto):
+     _, s, s_he, bruto, _, n_bruto = _medidas_intervalo(contexto)
+-    if bruto <= 240:
++    if bruto <= 0:
+         return None
+     mista = 0 < n_bruto < bruto
+     if s_he != s:
+```
+
+### M08 — Perde abatimento escalar noturno
+
+Deve cair `test_red_11_duracao_toda_noturna`, linha 216.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -273,7 +273,7 @@
+     if nominal > bruto:
+         return _conservar_intervalo('DURACAO_MAIOR_QUE_PRESENCA', (pausa,))
+     pausa.update(desconto=float(nominal), desconto_base=float(nominal),
+-                 desconto_noturno=float(nominal) if n_bruto == bruto else 0.0)
++                 desconto_noturno=0.0)
+     return None
+ 
+ 
+```
+
+### M09 — Permite alteração financeira L-084
+
+Devem cair `test_l084_dia_inteiro` e `test_col1023_duas_datas`, linhas 253 e 259.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -856,8 +856,6 @@
+     ato = _atas_do_ato.get()
+     if ata_recusada or (ato is not None and id(celula) in ato.recusadas):
+         return _conservar_intervalo('ATA_SEM_RESPOSTA_FINANCEIRA_SEGURA')
+-    if contexto['l084_publicada']:
+-        return _conservar_intervalo('L084_COM_PAUSA')
+     if not contexto['destinatario_unico']:
+         return _conservar_intervalo('SEM_DESTINATARIO_UNICO_DA_PAUSA')
+     marcos = vinculo.marcos_do_dia(dia, celulas=contexto['celulas'])
+@@ -868,9 +866,6 @@
+     marco = marco_de_saida(saida, hi, hf, entrada, dia)
+     if marco is None:
+         return _conservar_intervalo('L084_SEM_MARCOS')
+-    if MotorBase._cadastro_nao_descreve(MotorBase, -minutos_ate_o_marco(entrada, hi, dia),
+-                                         (marco - saida).total_seconds() / 60):
+-        return _conservar_intervalo('L084_COM_PAUSA')
+     turnos = sorted(contexto['turnos'], key=lambda t: t.entrada.timestamp)
+     if turnos:
+         from ponto.turnos import _borda_posicional
+```
+
+### M10 — Escolhe distribuição nas lacunas
+
+Devem cair os controles de duração mista e cauda, linhas 268 e 280.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -264,11 +264,6 @@
+     if bruto <= 240:
+         return None
+     mista = 0 < n_bruto < bruto
+-    if s_he != s:
+-        outras = ('DURACAO_SEM_DISTRIBUICAO_NOTURNO',) if mista else ()
+-        return _conservar_intervalo('DURACAO_SEM_DISTRIBUICAO_BASE_HE', (pausa,), outras_classes=outras)
+-    if mista:
+-        return _conservar_intervalo('DURACAO_SEM_DISTRIBUICAO_NOTURNO', (pausa,))
+     nominal = pausa['nominal']
+     if nominal > bruto:
+         return _conservar_intervalo('DURACAO_MAIOR_QUE_PRESENCA', (pausa,))
+```
+
+### M11 — Trunca segundos reais
+
+Deve cair `test_segundos_reais_chegam_a_rubrica`, linha 273.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -483,7 +483,7 @@
+                     pecas = ()
+                 else:
+                     pausa['estado'] = 'BATIDA'
+-                    pecas = ((ini, fim),)
++                    pecas = ((ini.replace(second=0, microsecond=0), fim.replace(second=0, microsecond=0)),)
+                     pausa['gozo'] = pecas
+ 
+             motivo = _valorar_pausa(pausa, pecas, devido_total, len(pausas), contexto)
+```
+
+### M12 — Julga novamente a mesma pausa
+
+Deve cair `test_c71_b2_resposta_financeira_unica_inclusive_l084_negativa`, linha 323.
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2108,6 +2108,8 @@
+                         l084_publicada=dia in getattr(self, '_janela_fora_por_l084', ()),
+                         valoracao_main=dict(intervalos=intervalos, comercial=comercial,
+                                             minimo=self._intra_minima, tolerancia=TOLERANCIA_INTRA_MIN))
++        decisao = periodos_do_dia(celula, self.escala, contexto_intervalo=contexto,
++                                  ata_recusada=contexto.get('ata_recusada', False))['decisao_intervalo']
+         decisao = periodos_do_dia(celula, self.escala, contexto_intervalo=contexto,
+                                   ata_recusada=contexto.get('ata_recusada', False))['decisao_intervalo']
+         periodo.decisao_intervalo = decisao
+```
+
+### M13 — Aceita contexto de outra jornada
+
+Deve cair `test_c71_b3_heranca_nao_le_cadastro_de_outro_dia`, linha 352.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -841,8 +841,6 @@
+         return _conservar_intervalo('CREDITO_FATIA_4')
+     if dia is None:
+         return _conservar_intervalo('SEM_DIA_JULGADO')
+-    if dia != contexto['dia_pago']:
+-        return _conservar_intervalo('CONTEXTO_DE_OUTRA_JORNADA')
+     if contexto['familia'] not in ('comercial', '12x36'):
+         return _conservar_intervalo('FAMILIA_FORA_DA_FATIA_2')
+     if vinculo is None or vinculo.tipo_escala is None:
+```
+
+### M14 — Oculta a classe do crédito aberto
+
+Deve cair `test_col349_e_col749_jornada_aberta`, linha 386.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -838,7 +838,7 @@
+     dia = contexto.get('dia')
+     vinculo = contexto.get('vinculo')
+     if contexto['saida'] is None or contexto.get('jornada_aberta'):
+-        return _conservar_intervalo('CREDITO_FATIA_4')
++        return _conservar_intervalo('SEM_DIA_JULGADO')
+     if dia is None:
+         return _conservar_intervalo('SEM_DIA_JULGADO')
+     if dia != contexto['dia_pago']:
+```
+
+### M15 — Ignora override no nominal legado
+
+Deve cair `test_c71_b1c_nominal_main_com_override`, linha 315.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -167,6 +167,7 @@
+         _pausas_cad = tipo_escala.pausas_do_dia(dia if dia is not None else _dt_cad.date.today()) or ()
+     except Exception:                                   # noqa: BLE001 -- sem cadastro nao se inventa pausa
+         _pausas_cad = ()
++    _pausas_cad = tipo_escala.pausas_cadastradas()
+     if len(_pausas_cad) > 1:
+         _tot = 0
+         for _pi, _pf in _pausas_cad:
+```
+
+### M16 — Impõe mínimo sem prova do ajuste
+
+Deve cair `app/ponto/tests/test_intervalo_nucleo_f2.py:296`.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -284,7 +284,7 @@
+     violacao = te._validar_intervalo_piso_legal(bruto_cad, nominal)
+     if nominal < 30 and violacao == 60 and quantidade == 1:
+         return 60
+-    return None
++    return 60
+ 
+ 
+ def _valorar_pausa(pausa, pecas, devido_total, quantidade, contexto):
+```
+
+### M17 — Reconhece SDF por texto
+
+Deve cair `app/ponto/tests/test_intervalo_nucleo_f2.py:288`.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -489,6 +489,8 @@
+             motivo = _valorar_pausa(pausa, pecas, devido_total, len(pausas), contexto)
+             if motivo:
+                 return _conservar_intervalo(motivo, julgadas)
++            if 'SDF' in te.descricao:
++                pausa['deficit'] = 0.0
+ 
+     return _concluir_intervalo(julgadas, contexto)
+ 
+```
+
+### M18 — Retira a pausa da releitura conservada B1a
+
+Deve cair `test_c71_b1a_releitura_mantem_geometria_main`, linha 289.
+
+```diff
+--- a/app/ponto/calculador/periodo.py
++++ b/app/ponto/calculador/periodo.py
+@@ -752,6 +752,8 @@
+                 intervalos = getattr(p, 'intervalos_do_motor', ()) or ()
+                 if any(a == e for a, _ in intervalos) and not math.isclose(desconto, MotorBase._intra_real(intervalos)):
+                     intervalos = [(a, z) for a, z in intervalos if e < a]
++            if getattr(p, 'decisao_intervalo', None) and p.decisao_intervalo['conservar_main']:
++                intervalos = ()
+             d = periodo_do_dia(e, s_, intervalos, regua, dia)
+             # L-031, L-032 e L-097(b): o par integral mede trabalho e pausa descontada.
+             # O recorte ate o marco mede juntos a intra indenizada e a base da HE.
+```
+
+### M19 — Permite que a ata L-084 reivindique as marcas
+
+Deve cair `test_c71_b4_ata_l084_nao_reserva_a_batida_da_ata_descrita`, linha 370.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1712,7 +1712,7 @@
+             _dd = [abs((_p['instante_luz'] - _p['instante_marco']).total_seconds()) / 60
+                    for _p in (_hi, _hf)]
+             if all(_x > _MB.CADASTRO_NAO_DESCREVE_MIN for _x in _dd):
+-                continue
++                pass
+         # as luzes de INTERVALO viajam com o dia (R2). Elas nao podem ser lidas de `_acesos` no passo 2:
+         # ali essa variavel ja guarda o ULTIMO dia iterado, nao o dia corrente -- foi o bug de escopo que
+         # fez a cura da R2 nascer muda, e e o mesmo que o vao teve antes dela.
+```
+
+### M20 — Apaga pontualidade no Partido
+
+Deve cair `test_c71_b1b_pontualidade_do_partido`, linha 302.
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -2282,7 +2282,7 @@
+         # +531: as DUAS pontas) segue protegido.
+         # A LEITURA: uma ponta longe e' a pessoa chegando tarde ou saindo cedo; as DUAS longe e o TURNO
+         # INTEIRO em outro horario, e turno em outro horario nao se julga pelo marco deste.
+-        if self._cadastro_nao_descreve(_de, _ds):
++        if isinstance(self, MotorTurnoPartido) or self._cadastro_nao_descreve(_de, _ds):
+             _lst = getattr(self, '_cadastro_x_realidade', None)
+             if _lst is None:
+                 _lst = self._cadastro_x_realidade = []
+```
+
+### M21 — Escritor perde o abatimento decidido
+
+Deve cair `test_red_11_duracao_toda_noturna`, linha 216.
+
+```
+
+[truncado em 20000 de 25800 caracteres]
+
+## 18/12 23:10 · sessao 9712ebe63058 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: curar unicidade do titulo com formatacao Markdown e reconferir | onde: bin/tests/test_copias_por_obra.sh:38
+
+## 1. Fidelidade ao aval
+
+Skill = `.claude/skills/raias-e-pouso/SKILL.md`.
+
+| Exigência do aval (`x_2_aval.txt:1`) | Resultado |
+|---|---|
+| Criador limpa no mesmo ato | Preservada, Skill:75 |
+| Conserva as duas cópias mais novas | Preservada, Skill:75 |
+| Pouso remove todas as cópias da obra | Preservada, Skill:75 | [nao verificado]
+| Ref anterior em `refs/rescaldo` | Preservada, Skill:75 |
+| Remoção sem `--force` | Preservada, Skill:75 |
+| Sem script operacional novo | Preservada, `x_1_diff.patch:1-52` |
+| Proibição de remover cópia com processo vivo, suja, sem ref, branch, volume ou dado de prod | As seis preservadas, Skill:75 |
+
+A linha 76 explicita as ressalvas obrigatórias do CODEX item 1, sem ampliar o mérito da limpeza (`.claude/skills/codex-e-agentes/SKILL.md:44-47`).
+
+O diff também respeita a proibição de alterar `bin/retencao_disco.py` (`x_1_diff.patch:1-52`).
+
+## 2. Compatibilidade com regras vivas
+
+- O aval posterior estabelece o limite de duas cópias, diante do corte anterior de uma cópia por obra (`app/docs/CORTES.md:669`, `x_2_aval.txt:1`).
+- A limpeza no pouso respeita a sequência indivisível de merge, commit e deploy (Skill:46-48, `app/docs/LEIS.md:135`).
+- O ato sobre o estoque existente continua esperando o `!` (`app/docs/CORTES.md:768`, `app/docs/BACKLOG.md:2967`).
+- A mudança é mão única e exige opus final com `APROVA-DIFF` (`CLAUDE.md:301-305`).
+
+Nenhuma contradição identificada no texto da seção nova. A divergência de autoria permanece em F1, abaixo.
+
+## 3. Mordida do selo
+
+Executei em memória o juiz Python efetivo e os filtros `awk` e `sed` dos 20 MORDE (`bin/tests/test_copias_por_obra.sh:15-58,83-162`).
+
+| Estado | Resultado |
+|---|---|
+| Skill atual | rc 0 |
+| 20 MORDE | 20 rc 3 |
+| Cada cláusula da linha 75 apagada ou trocada | rc 3 |
+| Cada cláusula da linha 76 apagada ou trocada | rc 3 |
+| Título apagado ou trocado | rc 3 |
+
+A comparação literal protege todas as frases (`bin/tests/test_copias_por_obra.sh:22-25,50-58`).
+
+### B2 — BLOQUEIA — selo com unicidade incompleta
+
+Acrescentar ao final da skill este título, seguido do corpo integral e idêntico das linhas 75 e 76:
+
+```markdown
+## Copias **por obra** (LIMPEZA-3-ORIGEM-1212-**2010**)
+```
+
+O título tem o mesmo nome e identidade quando apresentado em Markdown. Os marcadores de ênfase interrompem as duas substrings procuradas pelo juiz (`bin/tests/test_copias_por_obra.sh:38-45`).
+
+Resultado reproduzido em memória:
+
+| Verificação | Resultado |
+|---|---|
+| Juiz sobre a skill com título duplicado | rc 0 |
+| 20 MORDE sobre essa mesma skill | 20 rc 3 |
+| Preservação dos hashes existentes | Zero faltantes |
+
+Fontes dos juízes executados: `bin/tests/test_copias_por_obra.sh:15-58,83-162`, `bin/tests/test_claude_md_regras_preservadas.sh:122-129`.
+
+**Bloqueia** por insuficiência do selo obrigatório dentro da garantia expressa de unicidade (`bin/tests/test_copias_por_obra.sh:4`, `CLAUDE.md:163-164`).
+
+O contraexemplo usa corpos idênticos, portanto independe de qualquer contradição semântica entre seções.
+
+## 4. Referências
+
+Hashes recalculados conforme `bin/tests/test_claude_md_regras_preservadas.sh:122-129`.
+
+| Skill | SHA-256 abreviado | `bin/tests/claude_md_linhas.ref` |
+|---|---|---|
+| 74 | `bf0e4b9640b08064…` | 643 |
+| 75 | `dbd184a88fe83d2e…` | 775 |
+| 76 | `578ad5e4d761d09d…` | 321 |
+
+- Três hashes acrescentados, zero removidos no diff fornecido (`x_1_diff.patch:16-47`).
+- Multiconjunto atual conferido em memória, 882 linhas, zero faltantes, zero excedentes (`bin/tests/test_claude_md_regras_preservadas.sh:93-96,122-129`).
+- Nome da obra presente e ordenado no `bin/tests/claude_md_regras.ref:122`.
+
+Comparação direta com a main [nao verificado].
+
+## 5. Leitores
+
+| Leitor | Arquivo:linha |
+|---|---|
+| Agentes pelo gatilho da skill | `CLAUDE.md:76-81` |
+| Selo novo | `bin/tests/test_copias_por_obra.sh:9-58` |
+| Instrumento com efeito | `bin/tests/test_instrumento_so_com_efeito.sh:11-31` |
+| Preservador | `bin/tests/test_claude_md_regras_preservadas.sh:93-96` |
+| Modelo de agente | `bin/tests/test_agente_no_modelo.sh:357-365,433-440` |
+| Segredo | `bin/tests/test_segredo_fora_do_argv.sh:34-40` |
+| Suite | `bin/tests/test_suite_sh.sh:20-24` |
+| Teto de construtores | `bin/tests/test_teto_construtores_fonte_unica.sh:15,47-50` |
+
+O preservador lê os dois `.ref` e mantém o escritor existente em `bin/tests/test_claude_md_regras_preservadas.sh:44,66-68,131-150`.
+
+Nenhuma quebra identificada nos leitores inspecionados. O selo novo entra pelos runners existentes (`bin/regua.sh:138-145`, `bin/suite_impacto_host.sh:18-48`).
+
+O diff cria um selo textual, preservando a autoridade da skill e o escritor do `.ref` (`bin/tests/test_copias_por_obra.sh:22-58`, `bin/tests/test_claude_md_regras_preservadas.sh:138`). Nenhum segundo juiz operacional, segundo escritor ou derivação paralela identificado.
+
+## 6. Reconferência de x_3, x_4 e x_5
+
+| Item | Resultado |
+|---|---|
+| B1 — LEASE_PERDIDA | Fechado. Skill:76 |
+| B2 — dois espaços, tab, sublinhado e limite 3 | Os quatro estados fechados. `bin/tests/test_copias_por_obra.sh:38-48` |
+| B2 — garantia integral de unicidade | Permanece aberto pelo contraexemplo desta volta. `bin/tests/test_copias_por_obra.sh:38-45` |
+| B3 — nome no `.ref` | Fechado. `bin/tests/claude_md_regras.ref:122` |
+| F1 — autoria | Permanece em fila. `app/docs/BACKLOG.md:2967` |
+
+Reproduzi também o RED dos quatro casos novos, restaurando em memória o reconhecedor anterior informado em x_3.
+
+| MORDE | Juiz anterior | Juiz atual |
+|---|---:|---:|
+| 17 | 0 | 3 |
+| 18 | 0 | 3 |
+| 19 | 0 | 3 |
+| 20 | 0 | 3 |
+
+O mutante reprovaria o selo pelo tratamento de rc 0 em `bin/tests/test_copias_por_obra.sh:77,164`.
+
+### B1 — proteção da lease
+
+| Caminho | Cobertura |
+|---|---|
+| Antes do GO (`bin/codex_pergunta.sh:1152`) | Skill:76 |
+| Inventário final (`bin/codex_pergunta.sh:1205-1207`) | Skill:76 |
+| Fechamento (`bin/codex_pergunta.sh:582-583`) | Skill:76 |
+| Recusa de inventário (`bin/codex_pergunta.sh:1208-1214`) | Descarte pelo comando da `.recusa`, Skill:76 |
+| Recusa anterior, rc 2 (`bin/codex_pergunta.sh:799-801,1114`) | Limpeza ordinária, Skill:75-76 |
+
+A perda de lease prevalece inclusive quando já existe uma `.recusa` de inventário. Com a lease preservada, permanece autorizado o descarte específico com `flock` e `--force` (`.claude/skills/codex-e-agentes/SKILL.md:44-47`).
+
+### F1 — FILA — autoria
+
+O BACKLOG atribui ao opus a construção desta linha e selo (`app/docs/BACKLOG.md:2967`). A pétrea vigente entrega `.claude/` ao Codex nas obras posteriores ao corte 0950 (`CLAUDE.md:297-300`).
+
+**Estado que falha** — novo despacho de opus construtor com os quatro arquivos do diff, recusável por `bin/disjuntor.py:4196-4223`.
+
+**Fila**, por divergência externa à fatia textual (`CLAUDE.md:168-170`). Autoria efetiva [nao verificado].
+
+## 7. Vedação de H1 e limite declarado
+
+A skill atual contém títulos H2 e separadores `---` (Skill:1-81). Conferência em memória pelo juiz de `bin/tests/test_copias_por_obra.sh:27-36`:
+
+| Texto acrescentado | Resultado |
+|---|---|
+| `# comentario` indentado com quatro espaços | rc 0 |
+| Separador `---` | rc 0 |
+| Separador isolado `====` | rc 3 |
+| Código cercado por crases triplas | rc 3 |
+| H1 | rc 3 |
+
+A guarda aceita o comentário indentado e os separadores presentes hoje. A limitação do julgamento semântico está corretamente declarada. A promessa de unicidade continua incompleta pelo B2 demonstrado (`bin/tests/test_copias_por_obra.sh:4,38-45`).
+
+## Próximo passo
+
+Curar B2, reconferir, cumprir suite verde e opus final com `APROVA-DIFF` (`CLAUDE.md:171-174,301-305`). [nao verificado]
+
+Execução integral dos scripts, oito MORDE do preservador, origem do `Broken pipe`, PROXIMO vivo, efeito em produção, GB liberados e teto efetivo de cópias [nao verificado].
 
 ## 18/12 23:10 · sessao b0859127cebe · PISTA-PESO · verificador · origem=Code
 
@@ -2892,28 +3545,4 @@ Identidade Git independente do hash [nao verificado].
 
 O log disponível registra rota, duração e usuário, sem identidade da abertura ou empresa exibida. A auditoria do job atribui o ator ao criador do lote. A publicação sobrescreve `empresa` e `detalhe` do lote, inclusive a empresa esperada. Assim, a sonda produz candidatos. Número de publicações efetivamente autorizadas sob empresa divergente [nao verificado]. `app/gunicorn.conf.py:48-49`, `app/holerite/views.py:1664-1668,1724-1729`, `app/holerite/motor.py:423-433`.
 
-## 18/12 22:29 · sessao 330cc153e9ff · - · - · origem=Ronald (tmux)
-
-**Há sequência de cliques capaz de publicar A sob título B:** abrir quadrinho A, fechar antes da resposta, abrir B e receber o GET de A por último. O código atual injeta A sem alterar o título B. Analisar o PDF A substitui o formulário interno pela prévia, que omite a razão social. O botão envia `lote_id` de A. `app/templates/holerite/_quadrinho_celula.html:17`, `app/templates/core/_drawer_generico.html:12-39,74-79`, `app/templates/holerite/_drawer_modo_lote.html:9-19`, `app/templates/holerite/_lote_progresso.html:35-49,119-127`
-
-A publicação verifica permissão, existência e estado já publicado. A conferência de CNPJ esperado ocorre na análise. O job publica o arquivo e competência de A, atribuindo os documentos conforme o CNPJ impresso. Reprodução executada [nao verificado]. `app/holerite/views.py:1672-1676,1700-1713`, `app/holerite/management/commands/processar_lote_holerite.py:86-94,108-122`, `app/holerite/motor.py:490-511`
-
-O histórico mantém escritor global concorrente. A porta de erro da matriz devolve esse formulário global. Seu alcance por clique comum [nao verificado], pois o arquivo é obrigatório e o teste existente realiza POST direto. `app/templates/holerite/historico_lotes.html:7`, `app/templates/holerite/_lote_drawer.html:19`, `app/holerite/views.py:1584-1593,1714-1716`, `app/templates/holerite/_drawer_modo_lote.html:30`, `app/holerite/tests/test_drawer_erro.py:24-28`
-
-**Cura:** x_3 mais vincular toda escrita, swap, polling e retorno de erro à identidade vigente. Preservar o recorte nos erros da matriz. A razão social na prévia permite perceber a divergência, mas o POST continua selecionando pelo ID. `app/templates/holerite/_lote_progresso.html:7-9,119-127`, `app/holerite/views.py:1700-1713`
-
-## 18/12 22:28 · sessao 7d2ee756ac8f · - · - · origem=Ronald (tmux)
-
-**A classe existe na cópia.** O corpo persistente recebe diretamente respostas antigas, inclusive erros, sem testemunha da abertura. Ambas as cascas incluem a autoridade comum. `app/templates/core/_drawer_generico.html:12-39,74-86`; `app/templates/base.html:403`; `app/templates/base_app.html:154`.
-
-- **Folha:** Raio-X captura o trio, mas os três seletores apenas atualizam a prévia. Fechar e invalidar a abertura ao mudar o trio. `app/templates/folha/index.html:25-33,84-117`.
-- **Postos:** linha B fica ativa, enquanto o POST anterior pode reinjetar o painel A. O POST realmente grava vínculo/desvínculo e retorna o painel daquele posto. `app/templates/colaboradores/postos.html:62-65,94-101,129-136`; `app/colaboradores/views.py:650-667,693-744`.
-- **Mapas:** três aberturas escrevem título e corpo diretamente. Também há callbacks que utilizam IDs ou instâncias globais. Migrar abertura e callbacks para a identidade comum. `app/templates/chamados/fio_colaborador.html:311-337`; `app/templates/chamados/painel_gestao.html:605-643`; `app/static/js/geo-colab-map.js:33-89`.
-- **Arquivados:** buscas reinjetam respostas no corpo global. A ativação dos scripts inline no fluxo inicial permanece [nao verificado]. `app/templates/chamados/partials/_busca_arquivados.html:22,64-72`; `app/templates/chamados/partials/_meus_arquivados.html:19,45-52`.
-- **Leitores:** restauração do calendário, eventos de conteúdo e posição, popover. Abas internas capturam contêiner próprio. `app/templates/core/_drawer_generico.html:98-120,129-184`; `app/templates/core/_posicao_volta.html:144-164`; `app/static/js/popover-acao.js:40,174`.
-
-**Menor cura proposta:** aplicar x₃, centralizar abertura e escrita protegida, prender alvos HTMX à abertura de origem e fechar na troca do trio. O padrão de alvo interno já existe. `app/templates/chamados/partials/_lote_preview.html:21`; `app/templates/holerite/_lote_progresso.html:120-121`.
-
-RED com respostas adversariais, POST efetivo no banco de teste em Postos, troca de recorte pendente e carregado, mapa entre duas aberturas, busca arquivada nas duas cascas. Execução dessas provas [nao verificado]. [nao verificado]
-
-_4599 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4601 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
