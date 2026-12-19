@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:17** · publicado em **19/12/2026 02:18** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:20** · publicado em **19/12/2026 02:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:20 · sessao 4ef9031d0684 · - · - · origem=Ronald (tmux)
+
+Sete dívidas examinadas. Seis têm causa ESTRUTURA, destino MEDIR. Uma tem causa BATIDA, destino LISTA AO DP.
+
+| BACKLOG | Causa | Já faz? | Destino | Obra dona |
+|---|---|---|---|---|
+| 2514 | ESTRUTURA | Rollout mede somente a corrente. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:77-91` | MEDIR | PORTA-DO-EXPORT-SEM-BECO |
+| 2523 | ESTRUTURA | Tratamento parcial de falhas. Parse e encerramento desprotegidos. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:196-211` | MEDIR | PORTA-ESTADO-NA-TELA |
+| 2524 | ESTRUTURA | Vigia sem isolamento por tentativa. `app/folha/porta_export.py:1341-1353` | MEDIR | PORTA-DO-EXPORT-SEM-BECO |
+| 2525 | ESTRUTURA | Dois criadores, com unicidade física garantida. `app/folha/porta_export.py:1109-1112,1164-1168`; `app/inteligencia/models.py:102-106` | MEDIR | PORTA-DO-EXPORT-SEM-BECO |
+| 2526 | ESTRUTURA | Relógio consultado em instantes distintos. `app/folha/porta_export.py:1067-1068,1103-1106` | MEDIR | PORTA-DO-EXPORT-SEM-BECO |
+| 2578 | BATIDA | Caso histórico confirmado por sonda de 11/11. Classe X4, 1 caso em 232 dias retidos. `app/docs/RELATO-ARQUIVO.md:46947-46953` | LISTA AO DP | Admin |
+| 2769 | ESTRUTURA | Escrita de privilégios e credencial na entrada da sonda. `bin/sonda_leitura.sh:140-143,157-164,191-193` | MEDIR | SONDA-SEM-GRANT |
+
+Colaboradores, minutos e exportações erradas atuais [nao verificado]. Sondas consolidadas, padrões de mercado, referências adicionais e restrições de execução enviados ao agente principal.
+
+## 19/12 02:19 · sessao 542aefedd1b5 · - · - · origem=Ronald (tmux)
+
+Conferidas as 10 dívidas atribuídas, todas de causa ESTRUTURA. Os números por competência permanecem [nao verificado]. Recomendo MEDIR as 10, conforme o critério de app/docs/CORTES.md:724.
+
+Enviei ao agente principal as referências, as quatro respostas por dívida, as obras donas e as sondas agrupadas. Nenhum arquivo foi alterado.
+
+## 19/12 02:19 · sessao 0a6739d50347 · - · - · origem=Ronald (tmux)
+
+As sete dívidas permanecem verificáveis na cópia e têm causa ESTRUTURA. Nenhuma tem medida completa de colaboradores, minutos e competências exportadas conforme FOLHA-ESTRATIFICA [nao verificado].
+
+- **2423** — RESTORE-CONFERE-RELOGIO. Guarda ausente em `scripts/restore_tenant.sh:2-9`. Laudo de 21/11 aponta um sítio, sem medida de colaboradores (`app/docs/RELATO.md:11810`). Dona Code. Sonda em sombra pela regra de compensação em `app/chamados/models.py:5229-5262`, confrontando relógios e atos futuros.
+- **2447** — CUSTO-DE-COORDENACAO. Pouso parcial (`app/docs/RELATO.md:8105`), F4 incompleta (`app/pautas/tests/test_contract_vocabulario.py:18-35`). Escada sujeita ao corte posterior (`app/docs/BACKLOG.md:3367`). Sonda pelo teste real, classificando ocorrências em produto e diários de máquina. Dona CUSTO-DE-COORDENACAO.
+- **2455** — VIGIA-LISTA-ESPACO. Retenção somente mede arquivos temporários do Code (`bin/retencao_disco.py:324-334,530-533`). Sonda em leitura das árvores completas, idade, dono vivo e ocupação por inode, pelas funções `medir_tmp_code` e `plano_codex_ws` (`:204`). Dona VIGIA-DISCO (`app/docs/BACKLOG.md:2318`).
+- **2474** — E4B-C12-BASE-ASSINATURA. Base incompatível com `hoje=` (`app/chamados/tests/e4b_c12_base.json:14`, `test_e4b_c12_orm.py:114`, `e4b_c12_verificar.py:178-199`). A função atual exige esse argumento (`app/colaboradores/services/desligamento.py:137`). Sonda na sombra pela execução da testemunha S20 em base e versão atual. Dona E4B-C12.
+- **2476** — CODEX-MODELO-NO-WRAPPER. Modelo ausente da invocação e da trilha (`bin/codex_pergunta.sh:1145-1159,856-859`). Sonda sobre chamadas completas e metadados disponíveis, contando divergência de modelo e informações ausentes. Dona registrada em `app/docs/BACKLOG.md:2476`.
+- **2477** — B3-NAO-CONTOU-A-REPROVACAO-DA-F5. Identidades distintas continuam literais (`bin/disjuntor.py:753-764`), contadas por ocorrência (`:1436-1473`). Causa histórica [nao verificado]. Sonda pelos transcritos com `_reprovacoes_finais` em leitura e `julga_b3` em sombra (`:2142`). Dona CUSTO-DE-COORDENACAO-B3-POR-EFEITO (`app/docs/BACKLOG.md:2451`).
+- **2485** — ESPURIA-TELA-C11-FILA. Card depende da folga da grade (`app/ponto/services/espelho.py:155,187,700,811` e `app/templates/ponto/espelho.html:181`). A classe já existe pela autoridade (`app/ponto/services/espelho.py:314-342`, `app/ponto/services/dia_decidido.py:206-215,358-406`). Sonda em sombra pelo `espelho_do_colab` (`:1258`) e `montar_semanas` (`:164`), cruzando todo colab-dia das duas competências, os predicados de card, os 13 leitores e o efeito nas rubricas exportadas. Dona CLASSE (`app/docs/BACKLOG.md:2485`).
+
+Peça de mercado para compensação temporal declarada como Clock Injection e relógio lógico híbrido (`app/chamados/models.py:5237-5241`). Para as demais [nao verificado].
+
+## 19/12 02:19 · sessao 1accb2d5c4b0 · - · - · origem=Ronald (tmux)
+
+Conferidas as dez dívidas. Todas têm causa **ESTRUTURA**, conforme os sítios de código indicados nas mensagens enviadas.
+
+- **2407, 2408, 2409:** mesma causa, emissão duplicada na origem. Dona E4C-F5-INSTANTE. `app/chamados/models.py:5265-5273,5353`.
+- **2417:** constante de módulo existente, consumidor ainda lê a classe. Dona E4D. `app/chamados/models.py:2992,3123`, `app/chamados/juizes.py:1628`.
+- **2462:** H4 implementada, falta percurso completo pelo POST após correção administrativa. `app/chamados/services/disputa_emissao.py:1658-1661,1771-1778`, `app/chamados/tests/test_e4c_f5_h4_resposta_apos_absorcao.py:564-588`.
+- **2466:** selo AST com limitações de seleção e profundidade. `app/chamados/tests/test_e4c_f5_selo_par_ato_coluna.py:302-332,381-407`.
+- **2469:** comentários transitórios permanecem. `app/chamados/juizes.py:1617,1791`.
+- **2470:** dois mutantes historicamente sobreviventes. `app/docs/RELATO.md:11877`.
+- **2471:** teste compara capturas sem aquecimento controlado. `app/chamados/tests/test_e2_tarefa_do_dia.py:921-946`.
+- **2473:** contagem procede pelo fato, mensagem de recusa ainda pode vir do sucesso. `app/chamados/services/validacao.py:1215-1224`.
+
+Colaboradores, minutos e competências exportadas erradas permanecem [nao verificado] para todas. Pelo critério literal de ausência de medida, destino MEDIR. Sondas, donos e evidências detalhadas já encaminhados à consolidação. Nenhum arquivo alterado.
+
+## 19/12 02:19 · sessao dfc900598f84 · - · - · origem=Ronald (tmux)
+
+Conferidas as nove dívidas atribuídas, sem escrita. Todas são ESTRUTURA, com causas instrumentais ou documentais. As provas, donos e sondas foram enviadas ao agente principal.
+
+O contrato v2 do CONTADOR-ELEGIVEIS-DA-11 determina a leitura por `classificar_export` e a classificação por dia-colaborador, sem agregação mensal exclusiva por dono (`app/docs/RELATO-ARQUIVO.md:45767`).
+
+A reprovação histórica da virada 6x1 registra perda de 240 minutos em um caso (`app/docs/RELATO-ARQUIVO.md:56935`). O impacto na frota permanece [nao verificado].
 
 ## 19/12 02:17 · sessao 2887266c0a90 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
 
@@ -1475,69 +1534,4 @@ Suíte Django, REDs com banco, morte comportamental dos mutantes e impacto finan
 
 Números de produção, minutos e exportações incorretas [nao verificado]. Sondas e referências detalhadas encaminhadas à consolidação.
 
-## 19/12 02:02 · sessao cb0dce89aee4 · - · - · origem=Ronald (tmux)
-
-- **1732 — AVISO / ESMERIL–O137.** ESTRUTURA, cadeia órfã permanece em `app/folha/export.py:165,193–205` e `app/ponto/catalogo/ausencias.py:290`. Referências externas restritas aos testes. L-111 exige exclusão (`LEIS.md:139`). Fonte única (`GLOSSARIO.md:11`). Sem incidência funcional direta na cópia. Produção [nao verificado].
-- **2634 — AVISO / R3–ESMERIL.** ESTRUTURA, contador órfão `app/folha/retrato_folha.py:1512–1519` lê `frescor_dos_retratos:1450`. Referências externas restritas aos testes (`test_frescor_do_retrato.py:122`, `test_e3_r3_c15_sem_banco.py:112,205`). Mesma causa e tratamento de 1732. Produção [nao verificado].
-- **2636 — MEDIR / POS-20.** ESTRUTURA, `app/folha/retrato_folha.py:1330` aceita relógio ausente, `app/folha/export.py:1432–1439` resolve internamente. Clock Injection declarado em `LEIS.md:152`. Sonda somente leitura compara os resultados de `_dias_sem_decisao` com instante único e relógio cruzando a meia-noite, no universo das competências 12 e 11, contando colaboradores, dias, minutos e divergências exportadas. Produção [nao verificado].
-- **1695 — AVISO / UI-FECHAMENTO.** ESTRUTURA de apresentação. Recorte já fornece hora da lavra e frescor (`app/folha/views_retrato.py:205–212`), PDF usa recorte (`:397–400`) e imprime hora da emissão (`app/relatorios/pdf_base.py:145,151`). Cabe aviso usando o carimbo existente. Fonte única `GLOSSARIO.md:11`. Se exigida medida, comparar `frescor_dos_retratos:1450` e `classificar_export:879` com linhas do retrato, competências 12 e 11, por causa do fechamento posterior à lavra. Produção [nao verificado].
-- **1834 — MEDIR / fila registrada em BACKLOG:1834.** ESTRUTURA, empacotador duplicado (`app/pautas/management/commands/pauta_dia_em_aberto.py:46–61`), existe `partir_em_pautas` (`app/pautas/services.py:126–169`), escritor corta em `:208`. Origem no chamador. Sonda somente leitura aplica `passivo_da_competencia` (`app/ponto/services/dias_em_aberto.py:77–134`) e compara textos produzidos, perdas por classe/colaborador e minutos, competências 12 e 11. A medida de 17/12 em `BACKLOG.md:1833` encontrou 1.581 pautas, nenhuma com ≥490 caracteres, mas não satisfaz o recorte causal requerido.
-- **2761 — MEDIR / registro congelado BACKLOG:2761.** ESTRUTURA, colisão de identidade por texto aceito em `app/pautas/views.py:72–82`, `app/pautas/services.py:176–208`, reconhecido por prefixo em `app/chamados/services/fabrica_da_celula.py:307–333`. Cabe reservar prefixo na porta humana, validação no escritor (`PLANO-PADROES.md:49`). Sonda somente leitura `_pautas_cadastro`, `pauta_cadastro_existente` e `contador_cadastro_sem_turno` (`:314,333,355`) por autoria humana/prefixo, todas pautas e colaboradores das competências 12 e 11. Dona ativa [nao verificado], pois a irmã está encerrada sem dona (`BACKLOG.md:2762`).
-- **1783 — MEDIR / O280.** ESTRUTURA de alimentação, parcialmente resolvida. `eh_feriado` responde pelo conjunto injetado (`app/ponto/motor_calculo_v2.py:1076–1087`); marcos usam Identity Map (`app/escala/alimentacao.py:24–53`, `app/escala/models.py:1245–1280`). `regua_do_dia` ainda consulta sem janela (`app/ponto/calculador/periodo.py:510–517`). Cabe passar insumos já carregados. Sombra com `recalcular_fechamento_mes` (`app/ponto/services/fechamento.py:648`), `apurar_por_fatia:167` e `reler` (`periodo.py:537`), universo das competências 12 e 11, comparar queries por pilha e diferenças por colaborador/rubrica/minutos, exportadas somente leitura. O laudo de 16/10 (`BACKLOG.md:1783`) mede queries e declara equivalência de resultado, insuficiente para quantificar afetação causal integral.
-- **1788 — AVISO / O280, docs-no-marco.** ESTRUTURA documental. Comentário em `app/ponto/calculador/periodo.py:663` cita offset obsoleto. Função atual `app/ponto/motor_calculo_v2.py:1950–1968`. Referência por símbolo declarada em `BACKLOG.md:1788`; L-106 em `LEIS.md:134`. Sem incidência de execução do comentário. Produção [nao verificado].
-
-## 19/12 02:02 · sessao 49f5e845303a · - · - · origem=Ronald (tmux)
-
-Todos os oito itens têm causa **ESTRUTURA** pelos sítios abaixo e pela classificação de `app/docs/LEIS.md:124`. Impacto em colaboradores, minutos por competência e exportações erradas permanece [nao verificado].
-
-| BACKLOG | Resultado | Prova e destino |
-|---|---|---|
-| 2217 | Parcialmente curada | Carga externa em lote existe, mas `app/chamados/services/fio.py:485-491,571-572` ainda permite recarga em `app/chamados/services/explicador.py:164-166`. MEDIR, dona EXPLICADOR-EM-LOTE. Peça batch loading. |
-| 1718 | Parcialmente curada | Escritor já consulta C6 em `app/ponto/services/veredito_celula.py:204-218`, cobrança em `app/chamados/services/cobranca.py:237-242`. Janela permanece generosa em `app/chamados/services/janela_colab.py:61-71`, raio-X possui confirmação opcional em `app/chamados/services/raiox.py:121-125`. MEDIR, dona VIVA-DELEGA-AO-JUIZ (`app/docs/BACKLOG.md:1715`). Peça SSOT. |
-| 1370 | Parcialmente curada | Recusa tratada em `app/chamados/services/materializacao.py:1216-1223`, restauração em `app/chamados/models.py:3928-3935`, catálogo único em `app/chamados/models.py:3119`. Restam relógio próprio (`app/chamados/models.py:3976,4119`) e C6 duplicado (`app/chamados/reconciliador.py:403`, `app/chamados/models.py:3903`). MEDIR, dona O261-E-F2. Peças Clock Injection e escritor único. |
-| 2590 | Escolha declarada | Pendência técnica pelo derivador (`app/chamados/services/materializacao.py:968-1009,2193-2211`). AVISO, exceção A17 expressamente vigente (`app/docs/PROMPTS.md:2034`). Dona FIO-E0-V4-E4-ESCRITORES, após E4d. Peça Expand-Contract. |
-| 2591 | Escolha declarada | Recusa técnica por motivo e nota (`app/chamados/services/materializacao.py:1907-1952`). AVISO, exceção A18 expressamente vigente (`app/docs/PROMPTS.md:2034`). Mesma dona e peça de 2590. |
-| 2572 | Critérios distintos | `app/chamados/services/fio.py:117` usa destino ou pai, `app/chamados/services/raiox.py:167-175` prefere destino vivo. MEDIR divergência efetiva de crédito, dona E4b-D2 conforme `app/docs/BACKLOG.md:2572`. Peça SSOT. |
-| 2218 | Pendente | `app/docs/CORTES.md:634` exige admin em competência aberta. `app/chamados/services/tarefa_do_dia.py:193-194,409-415` conserva silêncio sem ação. MEDIR, dona E4C-F5-SILENCIO-ADMIN (`app/docs/BACKLOG.md:2218`). Peças máquina de estados e log imutável. |
-| 2727 | Pendente | Prévia pela classe A e POST reclassificado não guardam exclusão da recusa anterior (`app/chamados/services/validacao.py:1144-1225,1382-1408`). MEDIR. Dona nominal LOTE-VALIDAR-VIRA-JOB encerrada em `app/docs/BACKLOG.md:2294`. Padrão específico [nao verificado]. |
-
-Validação cadastral não resolve essas divergências de implementação, conforme os sítios de cada linha. As contagens históricas de perguntas e referências em `app/docs/BACKLOG.md:1718,2218,2727` não satisfazem a estratificação exigida em `app/docs/CORTES.md:724`.
-
-Sondas e referências completas enviadas ao agente principal. Total sugerido de seis MEDIR e dois AVISO por exceção declarada (`app/docs/PROMPTS.md:2034`).
-
-## 19/12 02:02 · sessao bc770617e105 · - · - · origem=Ronald (tmux)
-
-9 dívidas examinadas, com provas e sondas encaminhadas ao agente principal.
-
-- **2259:** reabertura atômica e dois escritores expressamente declarados, compartilhando a persistência. `app/chamados/models.py:1466–1468,3658–3666`, `app/chamados/services/fio.py:1093–1124`.
-- **2587, 2589, 2677:** escolhas expressamente declaradas em `app/docs/PROMPTS.md:2034,2891`. Destino AVISO, sujeito à interpretação do requisito de medida.
-- **2276, 2566, 2737, 2763, 2216:** MEDIR. Evidência estrutural atual nos respectivos sítios do código, impacto financeiro [nao verificado].
-- **2737 e 2763:** consolidar a sonda de células passadas sem turno, distinguindo carimbo sem lastro e ausência de pauta. `app/chamados/services/fabrica_da_celula.py:203–211,333–367`, `app/chamados/services/relavra_via.py:171–188`.
-
-Nenhuma medida histórica fornecida para estes nove itens demonstra integralmente a estratificação exigida em `app/docs/CORTES.md:724`.
-
-## 19/12 02:02 · sessao 6ea1ee207caa · - · - · origem=Ronald (tmux)
-
-As nove dívidas são ESTRUTURA nos sítios examinados. A exceção é o passivo de origem das férias, cujo cadastro sem vínculo segue para o DP, conforme `app/ponto/services/ausencia.py:1699–1705`.
-
-- **2747 + 2754** — mesma causa na agregação de alarmes. Dona PLACAR-A5-RC2-SEM-ALARME. AVISO operacional.
-- **2774** — relógio da sombra duplicado. AVISO operacional. Dona RELOGIO-FORA-DA-BORDA.
-- **2210** — três entradas de quarentena persistem. AVISO operacional, dona própria.
-- **2679** — dois interpretadores de argumentos. AVISO operacional, dona própria.
-- **2283** — selo aceita congelamento por arquivo. AVISO operacional, dona ESMERIL-V2.
-- **1835** — exceção restrita ainda ausente do selo. AVISO operacional, dona própria.
-- **2478** — obrigação de medida por pouso permanece. AVISO operacional, dona própria. [nao verificado]
-- **2676** — inconsistência documental, sem mudança de execução. AVISO, dona PARCIAL-BORDA-SEMIABERTA.
-- **2811** — concorrência e tratamento de ValidationError já curados. Confirmação herdada e falta de trilha persistem. MEDIR, dona F-346. `app/ferias/services.py:636–658,711–748`, `app/ferias/views.py:741–757`.
-
-Colaboradores, minutos e competências exportadas erradas [nao verificado] para todas. As sondas e referências individuais foram transmitidas ao agente principal.
-
-## 19/12 02:02 · sessao 6c029ba74eb9 · - · - · origem=Ronald (tmux)
-
-Nove dívidas examinadas e encaminhadas ao agente principal com os sítios atuais, classificação causal, peças existentes, donas e sondas propostas. Nenhum arquivo alterado.
-
-Os números históricos de BACKLOG:1825 medem o ato completo. A atribuição causal da relavratura permanece [nao verificado], conforme o retorno condicionado ao plantio em `app/chamados/services/passivo_validado.py:521-556`.
-
-A unidade mista do placar já está declarada em `app/chamados/management/commands/disparar_perguntas_competencia.py:212-216`. O rótulo pode ser corrigido diretamente em `bin/placar_code.sh:382-384`.
-
-_4705 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4710 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
