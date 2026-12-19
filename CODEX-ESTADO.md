@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:39** · publicado em **19/12/2026 00:39** (UTC-3)
+> Ultima resposta processada: **19/12/2026 00:46** · publicado em **19/12/2026 00:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 00:46 · sessao c06959659c77 · B3-SOLTA-INSTAVEL · verificador · origem=Code
+
+RESUMO: vermelho | proximo: garantir PAREI no vencimento da criacao da copia p9 e fechar a saida rapida do laco | onde: x_7_construtor_p9.sh.txt:10, x_4_codex_prazo.sh.txt:15-22
+
+### A. Esperas
+
+- **x_4:** prazo conferido antes da tentativa, durante a fila e entre tentativas. Vencimento gera PAREI para Ronald e rc=75. Chamada acima de 3 h recebe TERM, KILL após 60 s e PAREI. A corrida anterior e o falso aviso de 3 h foram corrigidos nos ensaios. Resta a saída do filho entre sondagens, que pode escapar da conferência do prazo. **Bloqueia construir.** (x_4:8-24, x_9:7-25)
+- **x_5:** pouso e carga até 12:00, com PAREI e recibos. Verificador até 18:00 pelo x_4. Volta e inteira com teto de 6 h, PAREI e recibos. O `wait` herda esses limites. A recomposição Git continua sem teto global. (x_5:5-38) [nao verificado]
+- **x_7:** recibos até 01:30, com PAREI e rc=3. Ambos já chegaram verdes. A cópia tem 600 s, porém o vencimento grava apenas rc=2, sem PAREI nem escalada para KILL. **Bloqueia construir.** Codex até 06:00, herdando o x_4. (x_7:4-13, x_2:30)
+
+A sessão colhe os recibos pelo juiz existente. (CLAUDE.md:251-260)
+
+### B. ESMERIL
+
+O gatilho é o rc=0 do pouso, condicionado à integridade da cópia, recomposição e carga. O ensaio rejeitou recibo antigo, mas `-newer` compara mtime. Um recibo antigo regravado pode casar. Hoje existem zero recibos de pouso. (x_5:10-28, x_9:27-31, x_2:37) [nao verificado]
+
+Podem deixá-la muda:
+
+- Falha no `cd` inicial, escrita dos recibos ou do PAREI.
+- KILL, reboot ou preparação Git bloqueada.
+- Vencimento da criação da cópia sem PAREI.
+- Falhas de preparação sem rc conferido.
+
+TERM e saída normal sem veredito receberam a proteção rc=9. A detecção de interrupções pelo juiz depende da condição da obra. (x_5:4-9,17-38, bin/rc_sem_colher.py:87-114)
+
+Ocorrência em produção [nao verificado]. São pendências de entrega.
+
+### C. Aval e PRONTO
+
+A p9 cabe no aval. A cura proposta atua na fronteira do isolamento, com RED comportamental e sem afrouxar teto ou asserção. (x_1:2-5, x_8:18-26, bin/suite_impacto_host.sh:218-219, bin/tests/test_suite_impacto_host_mundo.sh:212)
+
+- **Cumprido:** largada às 23:35, rc=1 colhido às 00:21 e ambos os restos verdes. (x_2:29-30)
+- **Falta entregar:** p9 verde, verificador, três mutantes, inteira, APROVA-DIFF, pouso e relançamento efetivo da ESMERIL. (x_2:20,31) [nao verificado]
+
+Essas etapas pendentes permitem construir depois da cura dos dois bloqueios de A.
+
+### D. Lei viva
+
+- L-001, L-005 e L-008 autorizam a cura na origem e em cópia. L-004 exige cumprir literalmente o prazo. (app/docs/LEIS.md:59,62-63,66)
+- L-074 e L-078 regem vereditos e esperas. (app/docs/LEIS.md:103,107)
+- L-105, L-107, L-123 e L-126 são compatíveis com a p9 e seu rito de pouso. (app/docs/LEIS.md:133,135,146,149)
+- ESMERIL-ANDA, MUTANTE-SO-NO-FIM e SELOS-LENTOS-JA são compatíveis com a sequência do aval atual. (app/docs/CORTES.md:711,720,727, x_1:4)
+
+perguntas de lei: 0
 
 ## 19/12 00:39 · sessao 757bdc2dae92 · B3-SOLTA-INSTAVEL · verificador · origem=Code
 
@@ -2059,16 +2104,4 @@ As exposições das duas lacunas estão integralmente no estrato `(False, False)
 
 A lacuna c não foi medida em `x_1_custo.txt`. O zero consta da declaração de x₃, que referencia `x_4_censo.txt:1,38`. O censo original está [nao verificado].
 
-## 19/12 00:01 · sessao 7417491c0c62 · - · - · origem=Ronald (tmux)
-
-- **Lacuna A:** falta regra de composição financeira da pausa em jornada aberta. L-031 e L-032 determinam montante e dedução, L-007 e L-095 a escrita única, L-115 a saída posicional e L-131 o destinatário depois do último vão. R3 admite crédito de pares fechados sem presumir saída. Nenhuma dessas regras determina a composição entre parcela anteriormente paga e crédito admitido. (`app/docs/LEIS.md:65,79-82,115,154,158`, `app/docs/PROMPTS.md:1356-1358`, `app/docs/BACKLOG.md:1698`)
-
-- **Lacuna B:** L-032 determina a dedução, L-097 classifica a cauda, L-035/L-036 governam a régua noturna e o corte do turno curto define incidência acima de quatro horas. Falta a distribuição quantitativa da duração escalar mista. A remissão «noturno como na base» também carece de fórmula. (`app/docs/LEIS.md:82,85-86,117`, `app/docs/CORTES.md:719`, `app/docs/PROMPTS.md:3718`). **DECIDIDO PELA LEI L-032, L-035 e L-036:** toda a dedução é noturna quando a presença descontável é integralmente noturna, sem cauda. Para pausa localizada, desconta-se a interseção alcançada. (`app/docs/BACKLOG.md:1754`, `app/docs/PROMPTS.md:3990`)
-
-- **Lacuna C:** a L-131 resolve a atribuição entre períodos distintos, mas não explicita o destinatário dentro da fusão. L-031 define o montante e L-007 a escrita única. (`app/docs/LEIS.md:65,80,154`). **DECIDIDO PELA LEI MENOS-E-MAIS:** diante do zero informado em x_3, manter lacuna registrada, sem construção ou pergunta agora. (`CLAUDE.md:175-180,233-239`, `app/docs/CORTES.md:716`). O x_1 de custo não publica o censo C.
-
-- **Entregues:** os estratos `(False, False)` de x_1 demonstram zero protegidos no custo medido. A entrega utiliza K6, TXT vigente, e a condição paga tem autoridade distinta. (`app/ponto/services/fechamento.py:1867-1915,1932-1944`, `app/folha/export.py:668-707`). Há registros de pagamento da 10 pelas empresas 2/3/4, da 11 já paga e de comp. 11 exportada, mas a vinculação aos casos do custo está [nao verificado]. (`app/docs/CORTES.md:617,694,718`, `app/docs/PROMPTS.md:2967`)
-
-- **Escopo:** o aval de 10/12 torna o motor livre *no escopo de cada obra*, sob quatro invariantes. O corte de 18/12 restringe a refatoração a decisões da pausa não batida ou pré-assinalada, exigindo zero derivações próprias da pausa. O corte anterior de L-084 manda perguntar ao juiz único `_cadastro_nao_descreve` e conservar o resultado da main. (`app/docs/PROMPTS.md:3700,3996`, `app/docs/CORTES.md:767`). A extensão para os quatro sítios de julgamento da janela/pontualidade não resulta expressamente desses textos. Aplica-se a literalidade da LEI-AKITA 9. (`CLAUDE.md:31-32,189-192`)
-
-_4643 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4644 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
