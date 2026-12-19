@@ -1448,6 +1448,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 10:01 superado APP-MENSAGENS-MSG-0 volta_c18/r.rc (10:01 rc=71): c18 cancelada, segue a c19
 - 10:01 superado APP-MENSAGENS-MSG-0 verif_c18/r.rc (10:01 rc=3): c18 cancelada, segue a c19
 - 10:01 superado APP-MENSAGENS-MSG-0 inteira_c18/r.rc (10:01 rc=3): c18 cancelada, segue a c19
+- 10:04 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: f14 recomposta sobre a main 5140f952b (2eb196df1; catraca de leitores remedida 8/46, 43 testes verdes); construtor_f15 -> Codex construtor: tres regressoes contra a main (HE creditada, previsto da pausa por duracao, noturna do oraculo) e a pergunta da pausa nao batida; a F7c espera a medida da sombra (alcance_f7c) e entra depois se passar de 10 colabs
+- 10:06 colhido MOTOR-LE-O-TURNO volta_n1y/r.rc (10:04 rc=1): 9 vermelhos em 20910, todos de teste: 7 do duble sem ponto.janelas, 1 registro de composicao da catraca, 1 arquivo curado ainda na lista do selo de relogio; nenhum acusa o calculo
+- 10:06 DESPACHO MOTOR-LE-O-TURNO: n1y recomposta sobre a main 5140f952b (mesmo patch-id); construtor_n1z -> Codex construtor, so os tres arquivos de teste; o recorte e o verificador da n1y seguem, porque o produto e o mesmo
 - 09:41 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8: o passo de recomposicao quebraria (o repositorio recusa merge --squash com merge.ff=false); trocado por aplicar o diff em 3 vias e relancados, sem nada perdido. As duas juntam com a main sem conflito; o apply so roda na largada. Seguem esperando o pouso da B3-SOLTA-INSTAVEL.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
