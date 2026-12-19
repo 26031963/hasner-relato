@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 05:43** · publicado em **19/12/2026 05:43** (UTC-3)
+> Ultima resposta processada: **19/12/2026 05:45** · publicado em **19/12/2026 05:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 05:45 · sessao 4d47b519559e · - · - · origem=Ronald (tmux)
+
+**B3.** Contar períodos com decisão `DETERMINADO`, pausa `modo='duracao'`, `estado='B1'`, desconto positivo, segmentos vazios, `base_integral_noturna=True` e HE50+HE100 positiva. Medir HE total menos HE noturna pelos campos publicados, estratificando `saida_da_base_da_he` e `regua_noturna[0]`. (`app/ponto/juiz_batida.py:255-271`, `:326-357`, `:1133-1134`; `app/ponto/motor_calculo_v2.py:213-225`, `:235-263`, `:1147-1166`.)
+
+**B5.** Observar a chamada real de `_valorar_pausa` para pausa fixa `UMA_PONTA` comprova que passou pela verificação de validação. Observar o retorno real de `_valoracao_intervalo_main` permite comparar o déficit histórico com `minutos_intrajornada_indenizada`. Na composição aberta, o histórico pode estar ausente. Estratificar flag, base efetiva bruta até/acima de 360, déficit publicado e histórico conhecido. O DIFF externo responde pelo delta de HE. (`app/ponto/juiz_batida.py:244-252`, `:285-323`, `:465-516`, `:758-783`, `:1131-1135`; `app/ponto/motor_calculo_v2.py:2138-2153`, `:2977-2986`.)
+
+**Saldo do split misto.** Sem cauda, a base mista é aferível por `0 < minutos_noturnos_relogio < _trabalhado_da_base_da_he(p)`, juntamente com o predicado de duração B1, HE positiva e flag integral falsa. Com cauda, a decisão publica descontos de base e noturno total, permitindo limites mediante o medidor existente `minutos_noturnos_dos_intervalos`. Os casos cuja mistura não puder ser comprovada devem aparecer como desconhecidos. (`app/ponto/motor_calculo_v2.py:121-196`, `:235-243`, `:282-286`; `app/ponto/juiz_batida.py:343-357`.)
+
+Os testes escritos ilustram B3, saldo misto e B5. (`app/ponto/tests/test_intervalo_reducao_f9.py:55-80`, `:96-106`.) Execução dos testes, incidência na sombra e deltas contra a main [nao verificado].
+
+## 19/12 05:45 · sessao dd032ec26bb5 · - · - · origem=Ronald (tmux)
+
+- **B1:** observar a chamada real a `_jornada_do_dia` durante `MotorPlantao.calcular_periodo`, incluindo quando o excedente calculado termina em zero. O ponto é `app/ponto/motor_calculo_v2.py:3275`. O teste f9 afirma 120 minutos HE50 e 840 HE100 em seu caso nominal. `app/ponto/tests/test_intervalo_reducao_f9.py:20`. Execução histórica do teste e minutos da main [nao verificado].
+- **B2:** selecionar `Motor12x36`, excluindo `MotorIntermitente`, e ler `composicao_aberta` no portador. `app/ponto/motor_calculo_v2.py:2959`, `app/ponto/motor_calculo_v2.py:2986`, `app/ponto/juiz_batida.py:1098`.
+- A ausência de decisão vigente difere da ausência de registro. `app/ponto/models.py:1315`, `app/ponto/motor_calculo_v2.py:1588`. A dobra efetiva é publicada por `feriado_em_dobra` e `_feriado_dobra_no_dia`. `app/ponto/motor_calculo_v2.py:1045`, `app/ponto/motor_calculo_v2.py:4091`.
+- O DIFF interno confronta motor e calculador, excluindo rubricas recusadas. `app/ponto/management/commands/diff_calculador.py:589`. O delta entre árvores exige a coleta externa com insumos idênticos [nao verificado].
+
+## 19/12 05:45 · sessao 43e43092348d · - · - · origem=Ronald (tmux)
+
+B4 pode ser observado sem lavrar:
+
+- `pendencia_credito`, `parcelas_referencia` e `credito_com_autoridade` são publicados em `app/ponto/juiz_batida.py:1111-1131`. Referência vazia deixa o crédito desconhecido.
+- O crédito histórico é a soma de `parcela['referencia']['trabalhado']` das parcelas `creditada=True`. O motor gera essas parcelas em `app/ponto/motor_calculo_v2.py:2950-2984` e entrega o crédito final em `portador.minutos_trabalhados`, em `:3002-3017`. Compare os valores observados para distinguir perda integral e parcial.
+- O trabalho normal que chega à lavra é somado por jornada em `app/ponto/services/dia_pago.py:195-210`. Compare adicionalmente a soma de todas as parcelas de referência ao trabalho normal observado no mesmo dia.
+- `rubricas_por_dia` publica a recusa em `app/ponto/calculador/alimentacao.py:601-617`. O DIFF considera recusa a ausência da rubrica ou `bool(rubrica.nao_decide)` em `app/ponto/management/commands/diff_calculador.py:444-467`. A ausência exige registro separado de eventual perda financeira.
+- `InsumosDoDono` permite agrupar pelo dono usando a lista de cadastro × realidade já produzida pelo motor, conforme `app/ponto/management/commands/e6_oraculo.py:113-196` e `app/ponto/management/commands/diff_calculador.py:459-466`.
+- O DIFF local compara motor e calculador, exclui rubricas cegas e apresenta deltas em horas, conforme `app/ponto/management/commands/diff_calculador.py:568-623`. O contraste main × f11 exige coleta das duas árvores.
+
+Incidências reais e deltas da sombra [nao verificado].
 
 ## 19/12 05:43 · sessao b89f190a83fd · APP-MENSAGENS-MSG-0 · verificador · origem=Code
 
@@ -2172,382 +2202,4 @@ for mes, ids in sorted(reenvios_por_mes.items()):
 
 **Manter o 400**, com a mensagem “O DP já rejeitou a justificativa desta cobrança. Para complementar, envie uma mensagem no atendimento desse dia.” Menor diff: especializar a mensagem quando o ponteiro estiver rejeitado, preservando a recusa genérica nos demais casos. `app/ponto/services/justificativa.py:172-178` (x_2), `app/chamados/services/vinculos.py:81-90`.
 
-## 19/12 04:30 · sessao 61ab63526d11 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: verificação pelo Code e opus | onde: app/core/tests/test_medida_turno_do_par.py:518
-
-**D1 — Registro corrigido**
-
-Os quatro nomes de `x_1` foram acrescentados em ordem, com o comentário da causa. Todos integram o juiz do turno.
-
-- `_compor_fechos_adiados` — exige concordância dos dois donos. `app/ponto/turnos.py:1942`
-- `_compor_fechos_adiados.assinatura` — identifica as peças do fecho. `app/ponto/turnos.py:1947`
-- `_materializar_fecho_com_aviso` — efetiva o fecho autorizado. `app/ponto/turnos.py:1178`
-- `_pks_do_turno` — identifica as batidas para verificar exclusividade. `app/ponto/turnos.py:1958`
-
-**D2/D3 — Censo AST após a edição**
-
-| Registro | Registrado | Medido | Local |
-|---|---:|---:|---|
-| Pareadores | 9 | 9 | test_medida_turno_do_par.py:131 |
-| Derivações de dia | 54 | 54 | test_medida_turno_do_par.py:131 |
-| A1 | 6 | 6 | test_medida_turno_do_par.py:132 |
-| B1 | 51 | 51 | test_medida_turno_do_par.py:132 |
-| Composição | 60 | 60 | test_medida_turno_do_par.py:133 |
-| Identidades de REGISTRO | 63 | 63 | test_medida_turno_do_par.py:198 |
-| Contagens por ocorrência | 117 | 117 | test_medida_turno_do_par.py:263 |
-| CLASSIFICAR | 135 | 135 | test_medida_turno_do_par.py:327 |
-
-Igualdade integral dos registros, inclusive identidades e contagens individuais. O diff contém somente quatro entradas e um comentário. `app/core/tests/test_medida_turno_do_par.py:157`
-
-**RED-CERTO**
-
-- Antes da edição, 3 verdes e 1 RED por ausência dos quatro nomes.
-- Depois da edição, 4 verdes.
-- Mutante equivalente ao estado anterior — retirar as quatro entradas acrescentadas de `COMPOSICAO_REGISTRADA`. O RED reproduzido foi `composicao mudou: registrar no MESMO commit`. `app/core/tests/test_medida_turno_do_par.py:515`
-
-Execução em memória, sem Django e com bytecode desabilitado. `app/core/tests/test_medida_turno_do_par.py:44`
-
-Suite completa de 131 testes e certificação pelo Code e opus: [nao verificado]. [nao verificado]
-
-## 19/12 04:28 · sessao c5463220c830 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: achado 5 | proximo: corrigir os cinco casos pela regra, certificar os REDs e medir na sombra | onde: app/docs/LEIS.md:82
-
-# INTERVALO-PRE-ASSINALADO-CONTRATO
-
-**DECIDIDO PELA LEI:** as cinco asserções precisam de correção nos casos de teste. A duração de 60 minutos integra o cadastro vigente. No G03, a célula do dia assumido declara pausa, enquanto a célula de folga carece desse marco. A distinção tem fundamento em decisões anteriores à obra. `app/docs/LEIS.md:71,82,138`, `app/docs/BACKLOG.md:1270,1669`.
-
-A execução dos testes, a incidência atual em produção e a identidade Git do hash informado permanecem [nao verificado]. A cópia disponibilizada não oferece metadados Git. Nenhum arquivo foi criado, editado ou apagado. [nao verificado]
-
-## 1. As cinco asserções pela regra
-
-Para a conversão noturna, uma hora legal corresponde a 52,5 minutos de relógio, salvo afastamento pela CCT cadastrada. A distribuição da pausa por duração segue a resposta do Ronald na pergunta 2, com prioridade para a base e o trecho diurno. `app/docs/LEIS.md:85-86`; anexo `x_2_respostas_ronald.txt:3`.
-
-### 37 — API, fonte dos totais
-
-`app/api/tests/test_espelho_app_fonte_e_geometria.py:120`
-
-**Cadastro e batidas**
-
-- Ciclo 12x36, entrada prevista 19h, saída prevista 07h, `minutos_jornada=660`. `app/api/tests/test_espelho_app_fonte_e_geometria.py:56-65`.
-- Modo derivado `duracao`, duração 60, flag `False`, sem marcos internos de pausa. `app/escala/models.py:51-56,105-109,241-251,928-932`.
-- Entrada em 01/09 às 19h00 e saída em 02/09 às 07h01. A fotografia do fechamento declara 11 horas. `app/api/tests/test_espelho_app_fonte_e_geometria.py:96-99`.
-
-**Conta**
-
-| Parcela | Minutos |
-|---|---:|
-| 19h–00h | 300 |
-| 00h–07h01 | 421 |
-| Presença bruta | 721 |
-| Pausa cadastrada | −60 |
-| Trabalhado líquido | **661** |
-| Intrajornada indenizada | **0** |
-
-A L-032 determina a dedução do cadastro. O minuto posterior ao marco integra o trabalhado pela emenda da L-097. O corte do turno curto permite o desconto nessa jornada. `app/docs/LEIS.md:82,117`, `app/docs/CORTES.md:719`.
-
-661 ÷ 60 = 11,016666… horas. Na precisão de uma casa decimal do leitor, o resultado é **11,0 horas**. `app/api/views.py:1411`.
-
-**Veredito:** a fixture perdeu a capacidade de distinguir a fotografia da apuração online. A asserção de diferença ficou errada porque os dois valores passaram a coincidir. A lei exige a leitura online da célula. `app/api/tests/test_espelho_app_fonte_e_geometria.py:103-124`, `app/docs/CORTES.md:361,699`.
-
-**Correção do caso:** declarar `intervalo_duracao_min=60` e `intervalo_indenizavel=False` explicitamente. Gravar fotografia de 12,0 horas e exigir:
-
-- Rótulo `folha`.
-- Autoridade online igual a 11,0 na precisão do leitor.
-- Autoridade diferente da fotografia de 12,0.
-- Payload igual à autoridade.
-
-Isso conserva o teste contra a leitura da fotografia e a igualdade exata na precisão publicada. `app/api/tests/test_espelho_app_fonte_e_geometria.py:100-124`, `app/api/views.py:1411`.
-
-### 38 — G03, troca de plantão
-
-`app/ponto/tests/test_o10b_editar_dia_troca.py:187`
-
-**Cadastro e batidas**
-
-- Mesmo tipo 12x36 para substituto e controle, 19h–07h, pausa fixa 23h–00h, duração escalar padrão 60, flag `False`, jornada cadastrada de 660 minutos. `app/ponto/tests/test_o10b_editar_dia_troca.py:79-89`, `app/escala/models.py:105-109`.
-- Ambos batem entrada em 03/11 às 19h00 e saída em 04/11 às 07h00. `app/ponto/tests/test_o10b_editar_dia_troca.py:172-173`.
-- O substituto assume o plantão por ato de troca. O controle permanece em folga trabalhada. `app/ponto/tests/test_o10b_editar_dia_troca.py:175-185`.
-
-Considerando a régua noturna estrita de 22h–05h com hora reduzida:
-
-| Trecho | Dia assumido | Folga trabalhada |
-|---|---:|---:|
-| 19h–22h | 180 | 180 |
-| 22h–23h | 60 | 60 |
-| 23h–00h | 0 | 60 |
-| 00h–05h | 300 | 300 |
-| 05h–07h | 120 | 120 |
-| Trabalhado, minutos | **660** | **720** |
-| Noturno de relógio, minutos | **360** | **420** |
-| Noturno legal, horas | **6,857142857…** | **8,0** |
-
-A diferença vem da pausa declarada no dia assumido e da ausência de marco de pausa na célula de folga. `app/docs/LEIS.md:71,82,85`, `app/escala/models.py:1282-1305,1349-1355`.
-
-**Há também uma omissão na fixture:** a empresa nasce com regime trabalhista vazio. Para certificar literalmente os dois valores acima, o caso deve declarar CLT, conforme exige a L-035 para afastar a prorrogação no 12x36. `app/ponto/tests/test_o10b_editar_dia_troca.py:75-76`, `app/colaboradores/models.py:150-157`, `app/docs/LEIS.md:85`.
-
-**Veredito:** a igualdade antiga está errada. O fundamento e o destino preciso do caso estão na seção 3 deste relatório.
-
-### 39 — Régua por fatia
-
-`app/ponto/tests/test_regua_por_fatia_na_janela.py:198`
-
-**Cadastro**
-
-A empresa declara CLT. A primeira escala é 6x1 e a segunda 12x36, ambas com geometria 22h–07h, `tipo_base='12x36'`, modo duração derivado, duração 60, ausência de marcos internos e flag `False`. `app/ponto/tests/test_regua_por_fatia_na_janela.py:115-132`, `app/escala/models.py:105-109,241-251`.
-
-**Batidas**
-
-- Fatia A: E23/09 22h00, S24/09 07h00.
-- Fatia B: E10/10 22h00, S11/10 07h00.
-
-`app/ponto/tests/test_regua_por_fatia_na_janela.py:140-152`.
-
-**Conta pela regra**
-
-| Parcela, minutos | A — 6x1 | B — 12x36 CLT |
-|---|---:|---:|
-| 22h–05h | 420 | 420 |
-| 05h–07h | 120 | 120 |
-| Presença | 540 | 540 |
-| Noturno antes da pausa | 540 | 420 |
-| Diurno antes da pausa | 0 | 120 |
-| Pausa retirada do diurno | 0 | 60 |
-| Pausa retirada do noturno | 60 | 0 |
-| Trabalhado líquido | **480** | **480** |
-| Noturno líquido de relógio | **480** | **420** |
-| Intrajornada indenizada | **0** | **0** |
-| Noturno legal, horas | **9,142857…** | **8,0** |
-
-Fundamento: L-032, L-035, CLT art. 73, §§ 1º e 5º, art. 59-A, parágrafo único, e a resposta 2 do Ronald. `app/docs/LEIS.md:79-82,85`; `x_2_respostas_ronald.txt:3`.
-
-A soma devida é **17,142857… horas noturnas**, publicada como **17,14**. Os antigos 18,29 correspondem à ausência de dedução da pausa na fatia A. `app/ponto/tests/test_regua_por_fatia_na_janela.py:96-99`.
-
-**Veredito:** asserção errada.
-
-**Correção do caso:** explicitar duração 60 e flag `False` nos dois tipos. Alterar `NOT_FATIA_A` para `round(480 / 52.5, 2)`, conservar `NOT_FATIA_B=8` e atualizar os casos dependentes para 17,14. Manter a rejeição de 16,00, que continua sendo o resultado da aplicação da régua 12x36 às duas fatias. `app/ponto/tests/test_regua_por_fatia_na_janela.py:96-99,124-132,160-201`.
-
-### 40 — PDF
-
-`app/ponto/tests/test_regua_por_fatia_na_janela.py:214`
-
-Utiliza exatamente o cadastro, os dois turnos e a conta da asserção 39. O total devido é **17,14 horas noturnas**, resultante de 9,142857… + 8. `app/ponto/tests/test_regua_por_fatia_na_janela.py:115-152,204-216`.
-
-**Veredito:** asserção errada.
-
-**Correção do caso:** compartilhar o valor corrigido `NOT_PELA_REGRA`. Preservar a cobrança de que o PDF apresenta a mesma apuração da tela e a precisão de duas casas decimais. A pergunta continua sendo a da L-095, um dinheiro para todos os leitores. `app/docs/LEIS.md:115`, `app/ponto/tests/test_regua_por_fatia_na_janela.py:204-216`.
-
-### 42 — O317, alteração da CCT após a lavra coberta
-
-`app/chamados/tests/test_o317_b1_lavra_unica.py:671`
-
-**Cadastro e batidas**
-
-- CCT da fixture com prorrogação inicialmente ligada, escala 6x1 de base 12x36, 22h–07h, modo duração, 60 minutos por default, flag `False`, sem marcos internos. `app/chamados/tests/test_o317_b1_lavra_unica.py:615-633`, `app/escala/models.py:105-109,241-251`.
-- E02/07 às 22h00, S03/07 às 07h00. `app/chamados/tests/test_o317_b1_lavra_unica.py:634-638`.
-- O passivo adicional é diurno. `app/chamados/tests/test_o317_passivo_pela_porta.py:58-63,93-97,130-139`.
-
-| Parcela, minutos | Prorrogação ligada | Prorrogação desligada |
-|---|---:|---:|
-| Presença | 540 | 540 |
-| Noturno bruto | 540 | 420 |
-| Diurno bruto | 0 | 120 |
-| Desconto no diurno | 0 | 60 |
-| Desconto no noturno | 60 | 0 |
-| Trabalhado líquido | 480 | 480 |
-| Noturno líquido de relógio | 480 | 420 |
-| Noturno legal, horas | **9,142857…** | **8,0** |
-
-`app/docs/LEIS.md:82,85`, `x_2_respostas_ronald.txt:3`, `app/chamados/tests/test_o317_b1_lavra_unica.py:674-685`.
-
-**Veredito:** asserção errada.
-
-**Correção do caso:** cadastrar explicitamente duração 60 e flag `False` no tipo noturno. Trocar 10,29 por **9,14** na primeira lavra. Conservar as verificações de baixa do pedido coberto, ausência de nova apuração ao consumi-lo e o valor 8,00 quando ocorre o novo fato que exige apuração pela régua alterada. `app/chamados/tests/test_o317_b1_lavra_unica.py:627-630,656-712`.
-
-## 2. Os 60 minutos por default são cadastro?
-
-**SIM, para a aplicação da regra financeira vigente.** Há decisão anterior específica sobre o comportamento do campo vazio. `app/docs/PROMPTS.md:1123`, `app/docs/BACKLOG.md:1669`.
-
-### Origem e significado do valor
-
-| Evidência | Resultado da leitura |
-|---|---|
-| Modelo | O comentário define duração deduzida das batidas. O campo possui `default=60` e a flag possui `default=False`. `app/escala/models.py:93-109`. |
-| Derivação do modo | Sem par de marcos fixos escalares ou no horário por dia, o modo torna-se `duracao`. `app/escala/models.py:241-251,928-932`. |
-| Migration | A `0018` introduz duração 60, flag False e modo inicialmente fixo. O preenchimento automático alcança registros preexistentes. `app/escala/migrations/0018_escala_universal_intervalo.py:12-27`. |
-| Tela | A duração é campo opcional. A ajuda declara que vazio na criação grava 60, vazio na edição conserva a duração anterior e zero declara zero minutos, sujeito à validação. `app/templates/escala/wizard_tipo_escala.html:95-99`. |
-| Escritor | Atribui duração recebida quando o valor contém dígitos. A omissão conserva o valor anterior ou o default na criação. `app/escala/services/cadastro_tipo.py:240-248`. |
-| Validação | O cadastro verifica o piso legal aplicável à jornada. O teste O235 exige que vazio crie 60, edição vazia conserve 90 e zero seja recusado na jornada de nove horas. `app/escala/models.py:594-623`, `app/escala/tests/test_o235_ajuda_do_intervalo.py:29-55`. |
-
-### A decisão escrita que responde à dúvida
-
-O aval **BO-WIZARD-DIZ-O-QUE-GRAVA**, de 10/10, reconheceu precisamente o problema do campo vazio. A tela antiga prometia ausência de desconto, embora o vazio gravasse 60. Ronald determinou acertar a informação da tela. A O235 consta concluída em 13/12. `app/docs/PROMPTS.md:1123`, `app/docs/BACKLOG.md:1669`.
-
-Consequentemente, o valor armazenado representa a duração declarada pelo cadastro para o cálculo. A intenção individual de quem criou um cadastro sob o rótulo antigo permanece [nao verificado]. `app/docs/LEIS.md:82,124`.
-
-### O que a main já descontava
-
-É necessário distinguir as rubricas.
-
-- Na criação de escalas comerciais ou partidas, a derivação de `minutos_jornada` já retirava a duração quando o bruto ultrapassava seis horas e faltavam marcos de pausa. `app/escala/services/cadastro_tipo.py:271-301`.
-- O previsto diário pela geometria desconta as pausas com marcos. A duração escalar, isoladamente, fica fora desse desconto. `app/escala/utils.py:2358-2395,2466-2481`.
-- Desde E3-METADE, o motor já utilizava a duração cadastrada para o mínimo de indenização, substituindo o antigo 60 cravado. `app/docs/PROMPTS.md:38`, `app/ponto/motor_calculo_v2.py:922-956,2094-2118`.
-- No universo R2 do dado fornecido, a main conservava no trabalhado os 60 minutos agora deduzidos. A sonda informa reduções de 58.260, 61.560 e 51.360 minutos em 971, 1.026 e 856 dias, respectivamente. Anexo x_4, seção 2, que referencia `x_1_custo.txt:170,175-176,340,345-346,510,515-516`.
-
-A comparação independente com os bytes da main está [nao verificado]. Pelo dado fornecido, a mudança de trabalhado é precisamente a aplicação da nova política aos casos R2.
-
-### Invariante (b) do motor
-
-O 60 vindo de `intervalo_duracao_min` **satisfaz a invariante quanto à decisão da pausa**. O corte designa o leitor cadastral `intervalo_cadastrado`, e o juiz recebe o valor existente e determina o desconto. `app/docs/PROMPTS.md:3700`, `app/docs/CORTES.md:767`, `app/ponto/juiz_batida.py:136-157,262-272,797-830`.
-
-O aval E3-METADE distingue expressamente a duração cadastrada da ativação financeira da flag histórica. A flag aguarda cadastro com trilha. A substituição do 60 cravado pela duração cadastral foi autorizada. `app/docs/PROMPTS.md:38`, `app/docs/LEIS.md:79`.
-
-Existe uma ressalva registrada sobre converter o default em sentença de **indenização**, especialmente nas jornadas de quatro a seis horas. Separar 60 digitado de 60 automático foi identificado como predicado novo nessa discussão. `app/ponto/calculador/periodo.py:315-327`.
-
-### Leis candidatas e alcance
-
-| Lei | Resposta à dúvida |
-|---|---|
-| L-006 | Requer cadastro pela UI e leitor. A duração dispõe de ambos. `app/docs/LEIS.md:64`. |
-| L-020 | Estabelece a soberania dos marcos do dia, indispensável diante de pausa fixa ou célula de folga. `app/docs/LEIS.md:71`. |
-| L-031 | Decide indenização por intervalo não batido e registra a reserva da flag histórica. `app/docs/LEIS.md:79`. |
-| L-031 complemento | Define devido cadastral de 30 ou 60 e indenização exata do suprimido batido. `app/docs/LEIS.md:80`. |
-| L-031 SDF | Exceção de indenização mediante identificação cadastral própria do SDF. `app/docs/LEIS.md:81`. |
-| L-032 / CLT art. 74 §2 | **Responde diretamente:** o intervalo cadastrado sai da jornada. `app/docs/LEIS.md:82`. |
-| L-033 | Autoriza pagar dia com entrada e saída e furo de pausa. Seu objeto é a retenção da folha. `app/docs/LEIS.md:83`. |
-| CLT art. 71 | Determina o piso de zero, 15 ou 60 minutos conforme a jornada. O piso sozinho é insuficiente para demonstrar pré-assinalação ou gozo. `app/escala/models.py:6-20`. |
-| CCT PR000251/2026, cl. 35, 36 e 37 | Autoriza ajuste de 30 minutos, pré-anotação e disciplina tolerâncias de desconto e HE. A procedência individual dos 60 minutos continua indeterminada. `app/docs/LEIS.md:649-651`. |
-| CCT PR000573/2026 e PR000687/2026, cl. 35 | Condicionam a pré-assinalação a ACT. A existência desses acordos nos registros de produção está [nao verificado]. `app/docs/LEIS.md:697,759`. |
-| CORTE INTERVALO-TURNO-CURTO | Determina que duração cadastrada incida acima de quatro horas, preservando o dia interrompido até quatro horas. `app/docs/CORTES.md:719`. |
-| O235 | **Responde diretamente à omissão:** vazio na criação grava 60 e a tela deve informar esse comportamento. `app/docs/PROMPTS.md:1123`, `app/docs/BACKLOG.md:1669`. |
-| Resposta 2 do Ronald | Determina a distribuição do desconto cadastrado, primeiro da base e do diurno. Anexo `x_2_respostas_ronald.txt:3`. |
-| L-099 | Determina coerência com o cadastro existente e encaminhamento de dado incorreto ao administrador. `app/docs/LEIS.md:124`. |
-| L-110 | Determina a construção do esperado pela regra aplicada ao cadastro e às batidas. `app/docs/LEIS.md:138`. |
-
-A conferência dos instrumentos originais da CLT e das CCTs ficou limitada às disposições reproduzidas e citadas no repositório. A aplicabilidade convencional individual está [nao verificado].
-
-## 3. G03 — por que 6,857 e 8 horas?
-
-**DECIDIDO PELA L-020 E PELA R4.**
-
-O tipo de escala é comum aos dois colaboradores. O cadastro efetivo dos dias difere.
-
-- A troca escreve o dia assumido como trabalho e congela sua geometria, incluindo a pausa 23h–00h. `app/ponto/portas/celula.py:736,752-758,903-907`.
-- A célula de folga possui `marcos=None`. A geração distingue expressamente trabalho de folga. `app/ponto/management/commands/gerar_celulas.py:73-93,104-112`.
-- O leitor da pausa respeita a célula existente sem marcos e devolve ausência de pausa declarada. `app/escala/models.py:1282-1305,1349-1355`.
-
-### Sítio exato da diferença
-
-1. O motor alimenta o contexto com a condição de folga. `app/ponto/motor_calculo_v2.py:2841-2846`.
-2. O juiz devolve `FOLGA_SEM_MARCO`. `app/ponto/juiz_batida.py:892-893`.
-3. A decisão reservada recebe a valoração conservada. `app/ponto/juiz_batida.py:1128-1129`.
-4. A valoração desconta os segmentos de pausa reconhecidos. Na ausência deles, o desconto é zero. `app/ponto/juiz_batida.py:755-780`.
-5. O escritor noturno consome o abatimento decidido. `app/ponto/motor_calculo_v2.py:1110-1147`.
-
-### A decisão anterior
-
-A R4 corrigiu justamente a herança indevida da pausa do template em dia cuja célula existente carecia de marcos. O caso registrado passou de 661 para 721 minutos. `app/docs/PROMPTS.md:197`, `app/docs/BACKLOG.md:1270`.
-
-Além disso:
-
-- O contrato da troca estabelece dia assumido normal, com adicional noturno e intrajornada, sem HE100 pela troca. `app/docs/CORTES.md:374`.
-- A lei da folga trabalhada assegura adicional noturno sobre as horas trabalhadas e indenização do intervalo suprimido. `app/docs/PROMPTS.md:299`, `app/docs/CORTES.md:715`.
-- A reserva `FOLGA_SEM_MARCO` já possui caso específico de conservação na fatia 2. `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:178-186,217-227`.
-
-**Conclusão:** a folga trabalhada deve conservar os 60 minutos de trabalho correspondentes a 23h–00h diante daquela célula e daquelas batidas. A indenização da pausa suprimida é rubrica própria. A igualdade do adicional noturno exigida pelo G03 carece de fundamento nas leis acima. `app/docs/LEIS.md:71,82`, `app/docs/PROMPTS.md:299`.
-
-A reserva está decidida anteriormente. A diferença de adicional noturno respeita o contrato da pausa aplicado ao dia. `app/docs/BACKLOG.md:1270`.
-
-### Como conservar a pergunta do G03
-
-Manter todas as verificações da troca, do status e das HE, e substituir a igualdade da linha 187 por cobranças exatas dos dois valores. `app/ponto/tests/test_o10b_editar_dia_troca.py:175-187`.
-
-Com CLT explicitamente cadastrada:
-
-- Assumido: `360 * (60 / 52.5) / 60`.
-- Controle em folga: `420 * (60 / 52.5) / 60`.
-
-Essas expressões preservam a precisão integral do `DiaPago`, que guarda horas em campo float e recebe minutos legais divididos por 60. `app/ponto/models.py:332`, `app/ponto/services/dia_pago.py:203,239`.
-
-A comparação de adicional noturno com um dia normal sem troca pode ser conservada mediante um controle adicional que possua os mesmos marcos efetivos do dia assumido. `app/docs/CORTES.md:374`, `app/docs/LEIS.md:71,82`.
-
-## 4. Destino consolidado
-
-| Nº | Destino | Alteração |
-|---|---|---|
-| 37 | Corrigir caso | Duração explícita 60, fotografia 12,0, leitor 11,0. `app/api/tests/test_espelho_app_fonte_e_geometria.py:96-124`. |
-| 38 | Corrigir caso | Régua CLT explícita, cobrança da pausa efetiva do dia, AN 6,857142857… e 8,0. `app/ponto/tests/test_o10b_editar_dia_troca.py:75-89,187`. |
-| 39 | Corrigir caso | Duração explícita 60 nas duas fatias, AN total 17,14, preservando a rejeição de 16,00. `app/ponto/tests/test_regua_por_fatia_na_janela.py:96-99,198`. |
-| 40 | Corrigir caso | PDF exige os mesmos 17,14. `app/ponto/tests/test_regua_por_fatia_na_janela.py:214`. |
-| 42 | Corrigir caso | Duração explícita 60, primeira lavra 9,14, nova apuração 8,00, conservação do selo de lavra única. `app/chamados/tests/test_o317_b1_lavra_unica.py:627-630,671,706-712`. |
-
-Os cinco destinos conservam as perguntas originais e suas demais asserções. Nenhum exige ampliar a tolerância. Execução dos casos corrigidos [nao verificado].
-
-## 5. Consulta de contagem, somente leitura
-
-### A. Estoque cadastral
-
-Contar tipos distintos com `intervalo_duracao_min=60`, modo `duracao`, vinculados a `EscalaColaborador.ativa=True`. Contar colaboradores distintos desses vínculos e publicar também o recorte de situação ativa. `app/escala/models.py:93-109,1007-1013`, `app/colaboradores/models.py:295-300,321-325`.
-
-Essa população constitui o teto cadastral da exposição. A origem automática comprovada exige evidência adicional. `app/docs/BACKLOG.md:1669`.
-
-### B. Dias das competências 10, 11 e 12
-
-Para cada empresa e competência de 2026:
-
-1. Usar a janela de fechamento da empresa. `app/ponto/janelas.py:65-70`.
-2. Resolver o vínculo vigente no dia da jornada, incluindo os vínculos encerrados que
-
-[truncado em 20000 de 23515 caracteres]
-
-## 19/12 04:25 · sessao 788d1c2de1d3 · - · - · origem=Ronald (tmux)
-
-### Questão 2 — os 60 minutos são cadastro
-
-**DECIDIDO PELA LEI.** O valor armazenado de 60 minutos no modo duração integra o cadastro financeiro. O juiz aplica a L-032 à duração cadastral em jornadas acima de quatro horas. A existência desse valor não comprova que o administrador o digitou pessoalmente. `app/docs/LEIS.md:82`, `app/docs/CORTES.md:719`, `app/docs/BACKLOG.md:1669`.
-
-- O modelo define duração mínima de intervalo deduzido, com `default=60`, e flag `False`. A ausência de marcos escalares ou por dia determina o modo duração. `app/escala/models.py:93-109,241-250,914-935`.
-- A migration introduziu duração 60, flag False e modo fixo como defaults dos campos adicionados. `app/escala/migrations/0018_escala_universal_intervalo.py:12-27`.
-- A tela atual declara expressamente que vazio na criação grava 60, vazio na edição conserva o valor e zero declara ausência de pausa sujeita à validação. `app/templates/escala/wizard_tipo_escala.html:95-99`.
-- O POST encaminha o campo e o serviço só atribui um novo valor quando recebe dígitos. O comentário antigo promete `None`, mas a implementação mantém o default. `app/escala/views_wizard.py:30-34`, `app/escala/services/cadastro_tipo.py:177-180,240-248`.
-- A validação exige piso legal segundo a jornada. O teste existente exige que vazio na criação grave 60, que vazio na edição conserve 90, que zero em quatro horas seja aceito e zero em nove horas seja recusado. `app/escala/models.py:594-623`, `app/escala/tests/test_o235_ajuda_do_intervalo.py:29-55`.
-
-**Existe decisão anterior diretamente aplicável.** O235, `BO-WIZARD-DIZ-O-QUE-GRAVA`, reconheceu em outubro que a tela prometia ausência de desconto quando o vazio gravava 60. Ronald determinou corrigir a explicação da tela. A obra consta como concluída em 13/12. `app/docs/PROMPTS.md:1123`, `app/docs/BACKLOG.md:1669`.
-
-O que já havia na main tem três consequências distintas:
-
-- O cadastro de comercial/partido derivava `minutos_jornada` deduzindo a duração quando bruto >360. `app/escala/services/cadastro_tipo.py:271-301`.
-- O previsto diário desconta somente pausas com marcos, sem consultar `intervalo_duracao_min`. O auxiliar que informa quanto o previsto já descontou retorna zero na ausência de marcos. `app/escala/utils.py:2358-2388,2391-2395,2466-2481`.
-- O motor desde E3-METADE já lia a duração como mínimo de indenização. A política de desconto de duração sem batida ficou pendente. `app/docs/PROMPTS.md:38`, `app/ponto/motor_calculo_v2.py:922-956`, `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:1-23,63-66`.
-
-A sonda fornecida demonstra que a alteração do trabalhado em 2.853 dias R2 é exatamente −60 minutos por dia. Ronald autorizou na resposta 2 dedução primeiro da base e do diurno. `x_4_leitura_das_lacunas.md`, seção 2, e `x_2_respostas_ronald.txt`, pergunta 2, transcritos no enunciado.
-
-**A invariante (b) permanece satisfeita quanto ao campo.** O valor armazenado chega pelo leitor único designado e a decisão financeira é feita no juiz. O antigo número de 60 cravado no motor foi expressamente substituído pelo cadastro. `app/docs/PROMPTS.md:38,3700`, `app/docs/CORTES.md:767`, `app/ponto/juiz_batida.py:136-157,185-188,262-272`.
-
-Leis candidatas:
-
-| Lei | Resposta |
-|---|---|
-| L-032, CLT art. 74 §2 | Determina a dedução do cadastrado. `app/docs/LEIS.md:82`. |
-| L-031 | Governa indenização. A ativação da flag histórica foi adiada até existir declaração com trilha. A reserva expressa incide na flag. `app/docs/LEIS.md:79`, `app/docs/PROMPTS.md:38`. |
-| L-031 complemento, CLT art. 71 §4 | Define montante devido e déficit batido, independentemente da flag. `app/docs/LEIS.md:80`. |
-| Art. 71 | Piso zero até 240 minutos, 15 até 360 e 60 acima. O piso sozinho não prova pré-assinalação ou gozo. `app/escala/models.py:6-20`. |
-| CCT PR000251, cl. 35/36/37 | Autoriza ajuste de 30 minutos, pré-anotação e tolerância de marcações de desconto/HE. Não resolve a procedência de um valor omitido. `app/docs/LEIS.md:649-651`. |
-| CCT PR000573 cl. 35 e PR000687 cl. 35 | Exigem ACT para substituir marcação pela pré-assinalação. Existência do ACT aplicável [nao verificado]. `app/docs/LEIS.md:697,759`. |
-| Corte do turno curto | Autoriza a duração cadastrada acima de 240 minutos, preservando os dias interrompidos até quatro horas. `app/docs/CORTES.md:719`. |
-| L-099 | O sistema deve ser coerente com o cadastro que tem. Erro do dado vai ao administrador. `app/docs/LEIS.md:124`. |
-
-A distinção entre 60 digitado e automático foi reconhecida como predicado novo para indenização, com o risco de converter o default em sentença. `app/ponto/calculador/periodo.py:315-327`. A intenção individual dos administradores sob a tela antiga permanece [nao verificado]. A lei interna autoriza calcular pelo valor cadastral existente.
-
-### Questão 5 — consulta de exposição e procedência
-
-1. Contar IDs distintos de tipos com `intervalo_duracao_min=60`, `intervalo_modo='duracao'`, vinculados a `EscalaColaborador.ativa=True`. Contar colaboradores distintos desses vínculos, publicando também o recorte `situacao='ativo'`. `app/escala/models.py:93-109,1007-1013`, `app/colaboradores/models.py:295-300,321-325`.
-2. Para as competências 10/11/12, usar a janela de fechamento de cada empresa e o vínculo válido no dia da jornada, incluindo vínculos encerrados cuja vigência atravessa a competência. `app/folha/export.py:47-51`, `app/escala/alimentacao.py:240-298`.
-3. Em leitura, apurar por fatia com a classe efetiva do motor. Contar separadamente exposição cadastral e dias efetivos com pausa duração B1 determinada, sem pares internos reconhecidos e desconto positivo de 60. Dias de até quatro horas e respostas reservadas integram contadores próprios. Agrupar por empresa, competência, tipo distinto, colaborador distinto e dia-colaborador distinto. `app/core/regua_cct.py:428-479`, `app/ponto/services/fechamento.py:167-223`, `app/ponto/juiz_batida.py:255-272,783-830`.
-4. Consultar `LogAuditoria` por modelo/objeto e campos antes/depois, eventual registro de criação ou ato explícito relativo ao valor. `app/core/models.py:285-316`. O wizard salva e retorna sem registro específico de procedência do campo. `app/escala/views_wizard.py:101-126`. O histórico do vínculo registra escala, posto, âncora e folgas, sem campo de procedência da duração. `app/colaboradores/models.py:548-585`. O DNA congela modo livre e marcos, sem duração ou origem da atribuição dos minutos. `app/ponto/management/commands/gerar_celulas.py:104-132`.
-5. Publicar somente “explicitamente comprovado”, “automático comprovado” e “origem indeterminada”, utilizando eventual documentação positiva. A ausência de auditoria não prova omissão. A cópia de tipo também omite a atribuição explícita da duração. `app/escala/services/cadastro_tipo.py:391-412`.
-
-O registro histórico O235 já constatou que o valor não é nullable e que o tipo não tinha campo de criação nem trilha apta a separar vazio de 60 digitado. `app/docs/PROMPTS.md:1123`, `app/docs/BACKLOG.md:1669`. Contagem efetiva de dezembro e procedência individual [nao verificado]. Nenhum arquivo alterado.
-
-_4816 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4819 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
