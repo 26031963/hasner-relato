@@ -1,7 +1,154 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 20:29** · publicado em **19/12/2026 20:30** (UTC-3)
+> Ultima resposta processada: **19/12/2026 20:38** · publicado em **19/12/2026 20:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 20:38 · sessao 059089e6184d · PISTA-PESO · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar SEM-TRANSBORDO-VM-V4 e seguir o rito da petrea | onde: bin/suite.sh:496-654
+
+## DIVERGÊNCIA
+
+Nenhuma. A V4 resolve as cinco divergências da V2 e a divergência da V3, preservando expressamente as rotas protegidas. (x_1, x_2, x_4; `bin/suite.sh:496-654`).
+
+## NOTAS
+
+### 1. Conferência dos fatos
+
+| Afirmação | Resultado |
+|---|---|
+| Transbordo na linha 606 | Confere quando nenhuma pista passa pela elegibilidade atual. `bin/suite.sh:594-606`. |
+| Data inválida pode contar como vaga | Confere. `bin/suite.sh:508-516`. |
+| Data inválida pode contar como fila sem medida | Confere. `bin/suite.sh:539-541`. |
+| Cinco divergências da V2 e uma da V3 | Confere. x_2 e x_4. |
+| Pouso B de estimativa por peso | Confere. `app/docs/BACKLOG.md:2919`. |
+| Cancelamento de volta superada | Regra vigente, com aplicação registrada. `app/docs/PROMPTS.md:3906`; `app/docs/BACKLOG.md:3389`. |
+
+A medida das 20:12 confirma os seguintes números. (x_3).
+
+- 413 linhas ROTA, sendo 356 PISTA e 57 VM.
+- 52 processos esperadores da trava.
+- Trava detida por PUBLICADOR-NUMA-PASSADA/volta_p5 havia 49 minutos e 11 segundos. [nao verificado]
+- Dois jobs rodando e cinco na fila no estado apresentado.
+- Quatro worktrees da PISTA-PESO.
+
+A distribuição das 57 rotas VM por causa específica, a ocupação simultânea das duas pistas, o estado da admissão por peso em produção e a correspondência do HEAD com o hash informado estão [nao verificado].
+
+### 2. Leis e cortes vivos
+
+| Norma | Conferência |
+|---|---|
+| DESENHO-SEIS, item 2 | Compatível. A V4 escolhe a espera entre as alternativas autorizadas, mantém a prioridade da vaga e a tentativa na outra pista. `app/docs/PROMPTS.md:3426,3435`. |
+| ROTA-PISTA3 | A restrição original à estimativa pertencia à troca de host. A escolha dinâmica foi autorizada posteriormente. `app/docs/PROMPTS.md:3253,3425-3426`. |
+| TRES-B | Preservada a certificação pela própria cópia e a ausência de VM na inteira de pouso. `app/docs/PROMPTS.md:3453`; x_1. |
+| CINCO | Preservado o vermelho real, inclusive Chromium, sem repetição. `app/docs/PROMPTS.md:3462`; `bin/suite.sh:799-808`. |
+| PISTA-PESO | Preservadas a admissão por peso e a certificação. O pouso B continua previsto. `app/docs/CORTES.md:801`; `app/docs/BACKLOG.md:2919`. |
+| PECA-E-PISTA | Preservadas as retenções de pre-opus e obra nova, além do cancelamento de volta superada. `app/docs/PROMPTS.md:3906`; x_1. |
+| ORDEM-VIVA | A PISTA-PESO tem precedência quando houver passo andável. `app/docs/CORTES.md:829-830`. |
+| ENTRADA-DE-OBRA | A mudança pertence à obra dona já registrada. `CLAUDE.md:233-239`; `app/docs/CORTES.md:854-855`. |
+| CONTRATO-DE-INSTRUMENTO | Os cinco campos exigidos estão presentes. O limite da espera na pista foi expressamente decidido. `app/docs/PISTA.md:174-179`; x_1. |
+| L-117 | A decisão consta literalmente do aval Ronald. `app/docs/LEIS.md:140`; x_1. |
+
+O registro do contrato no RELATO está [nao verificado]. A alteração da skill exige mão única, opus final completo e APROVA-DIFF antes do merge. (`CLAUDE.md:293-305`).
+
+### 3. Viabilidade técnica e limites
+
+`_rp_estima` distingue as causas pelo diagnóstico, mas todas chegam ao chamador com rc 1.
+
+| Causa | Código |
+|---|---|
+| Ping inválido ou indisponível | `bin/suite.sh:501-504` |
+| Estado indisponível | `bin/suite.sh:505` |
+| Linha ilegível | `bin/suite.sh:511` |
+| Fila sem medida | `bin/suite.sh:539` |
+| Data ilegível, quando convertida | `bin/suite.sh:540-541` |
+| Estimativa acima do limite | `bin/suite.sh:547` |
+
+**O objetivo cabe no escopo autorizado.** A distinção das causas, a validação antecipada das datas e a nova escolha podem ficar no roteamento, incluindo a segunda tentativa. (`bin/suite.sh:496-547,589-606,637-654`; x_1).
+
+- **`--espera` nas rotas comuns:** passa a limitar a espera pela trava da VM quando esta for utilizada. O vencimento continua devolvendo rc 75. (`bin/suite.sh:888`; `bin/trava_teste.sh:35-38`; x_1).
+- **Job aceito:** a coleta já pode esperar indefinidamente. As três tentativas e os keepalives SSH limitam aspectos do transporte. O teto efetivo do servidor está [nao verificado]. (`bin/suite.sh:688-735`).
+- **Pouso e ACORDA:** preservam o teto de elegibilidade de 1800 s, reduzido quando `--espera` for menor, e rc 71 quando nenhuma pista for elegível. (`bin/suite.sh:399-410,589-593,813-832`; x_1).
+- **Pedido sem ID:** a variável `_RP_SEM_ID` é reiniciada a cada pedido. A nova linha ROTA VM exige conservar o motivo das duas pistas. (`bin/suite.sh:641-650,664-676`; x_1).
+- **Timeouts:** continuam em 30 s para ping e estado, 20 s por consulta histórica e 60 s para o pedido. (`bin/suite.sh:429,501-505,523`).
+
+A expressão “pouso sem VM” refere-se à inteira certificável. O recorte com motivo de pouso mantém seu encaminhamento atual à VM. (`bin/suite.sh:813-825`; `bin/tests/test_suite_rota_pista.sh:354-359`).
+
+### 4. Selos e chamadores
+
+**Selos que precisam acompanhar a mudança**
+
+| Arquivo:linha | Comportamento atual fixado |
+|---|---|
+| `bin/tests/test_suite_rota_pista.sh:368-369` | Fila cheia encaminha à VM. |
+| `bin/tests/test_suite_rota_pista.sh:654-657` | Duas pistas acima do limite encaminham à VM sem pedido. |
+| `bin/tests/test_suite_pista_c16.sh:210-217,303` | Fila sem medida encaminha à VM. |
+| `bin/tests/test_suite_pista_c16.sh:224-233,304,365-366` | Estimativa de 1800,5 s encaminha à VM. |
+| `bin/tests/test_suite_pista_c16.sh:351-354` | Mutante de histórico ambíguo ligado ao caso sem medida. |
+| `bin/tests/test_suite_rota_pista.sh:591-597` | Dupla recusa com uma ida à VM. A prova precisa contemplar os dois motivos. |
+| `bin/tests/test_suite_rota_pista.sh:824-839` | Âncoras dos mutantes de elegibilidade e segunda tentativa, caso os trechos correspondentes mudem. |
+
+**Selos de comportamento a preservar**
+
+- ACORDA com duas pistas acima do limite, rc 71 e zero VM. (`bin/tests/test_suite_rota_pista.sh:692-713`).
+- Pouso com fila sem medida ou acima do limite, rc 71. (`bin/tests/test_suite_pouso_na_pista.sh:615-630,680-695`).
+- Volta com SSH indisponível encaminhada à VM. (`bin/tests/test_suite_impacto.py:1072-1093`).
+- Tradução de rc 75 remoto para rc 1. (`bin/tests/test_suite_rota_pista.sh:805`).
+
+**Chamadores**
+
+- `bin/volta_intermediaria.sh:71-78` chama a suite para volta, pre-opus e pouso, repassando `VOLTA_ESPERA`, com default 3600. O chamador distingue `VOLTA_SEM_VEZ` de vermelho e infra. (`bin/volta_intermediaria.sh:89-103`).
+- A chamada canônica e a política de rota estão documentadas em `.claude/skills/suite-e-pistas/SKILL.md:12-24`.
+- Régua e pre-push chamam diretamente a trava. (`bin/regua.sh:165`; `bin/pre-push.sh:142`).
+
+Dependência obrigatória de algum lançador operacional do transbordo por saturação está [nao verificado].
+
+Os comentários de `bin/suite.sh:33,185-188,380-384` também precisam refletir a política aprovada.
+
+### 5. PRONTO
+
+**Mensurável**, após a mudança da linha ROTA VM prevista no aval. (x_1; `bin/suite.sh:606,649`).
+
+- A causa efetiva da ida à VM precisa ser distinguível da ocupação observada. Uma recusa de pedido continua legítima mesmo em pista cheia. (x_1, SEGUNDA TENTATIVA).
+- A contagem de aceites deve usar especificamente `ROTA PISTA: host=... job=... sha=...`. (`bin/suite.sh:678`). Outras linhas ROTA registram troca e término. (`bin/suite.sh:644,793,808`).
+- A base discriminada de duas horas antes e a espera média efetiva estão [nao verificado]. A medida x_3 cobre seis horas com motivo agregado.
+- Para fechar a fatia, é necessário comprovar efeito real em produção, conforme a regra vigente de instrumento. (`.claude/skills/raias-e-pouso/SKILL.md:67-72`).
+- As medidas da obra-mãe continuam devidas. (`app/docs/CORTES.md:801`).
+
+### 6. Tabela completa de decisão
+
+Rotas comuns, conforme x_1, ESCOLHA, itens 1–6. Ilegível inclui data de job rodando que não se converte.
+
+| Pista3 ↓ / Pista 2 → | Fora | Ilegível | Vaga | Cheia medida | Cheia sem medida |
+|---|---|---|---|---|---|
+| **Fora** | VM | VM | 2 | 2 | 2 |
+| **Ilegível** | VM | VM | 2 | 2 | 2 |
+| **Vaga** | 3 | 3 | 3 | 3 | 3 |
+| **Cheia medida** | 3 | 3 | 2 | Menor estimativa | Menor ocupação |
+| **Cheia sem medida** | 3 | 3 | 2 | Menor ocupação | Menor ocupação |
+
+Ocupação é a soma de rodando + fila. Todo empate favorece pista3. Estimativas acima do limite atual participam da escolha. (x_1, ESCOLHA).
+
+**Segunda tentativa**
+
+| Primeiro pedido | Estado da outra pista | Decisão |
+|---|---|---|
+| ID válido | Qualquer | Coleta no host do aceite |
+| Sem ID | Fora | VM, com motivo da recusa e indisponibilidade |
+| Sem ID | Ilegível | VM, com motivo da recusa e ilegibilidade |
+| Sem ID | Vaga | Pedir na outra pista |
+| Sem ID | Cheia medida | Pedir na outra pista |
+| Sem ID | Cheia sem medida | Pedir na outra pista |
+
+| Resultado do segundo pedido | Decisão |
+|---|---|
+| ID válido, inclusive com rc SSH diferente de zero | Coletar na segunda pista |
+| Sem ID | VM, registrando ambas as recusas |
+| Falha de transporte após aceite | ERRO-INFRA rc 71 |
+
+Fundamento: x_1, SEGUNDA TENTATIVA e CONTRATO; `bin/suite.sh:637-678,715-748`.
+
+**As 25 combinações iniciais e os resultados da segunda tentativa têm decisão única.** A V4 também delimita expressamente a validação antecipada da data às rotas comuns, encerrando a divergência da V3. (x_1; x_4; `bin/suite.sh:508-541`).
 
 ## 19/12 20:29 · sessao c2ac38aa3ed8 · PISTA-PESO · verificador · origem=Code
 
@@ -1503,72 +1650,4 @@ RESUMO: verde | proximo: registrar o V2, conferir os laudos e colher seus caminh
 
 O texto integral dos cortes posteriores ENTRADA-E-LACO-POR-CLASSE-1912-1600 e V2 da volta, mencionados no x_2, permanece [nao verificado]. A identidade do hash também está [nao verificado], pois a cópia não contém metadados Git.
 
-## 19/12 19:47 · sessao 4a20db2f485d · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar P1 e abrir P2 (ADR + matriz) | onde: app/docs/PROMPTS.md:3602
-
-## DIVERGENCIAS
-
-Nenhuma encontrada. O aval responde literalmente à opção B da pergunta viva e substitui expressamente a restrição de adjacência do aval anterior. (Anexo x_1; anexo x_3, RELATO topo; `app/docs/PROMPTS.md:3602`.)
-
-## NOTAS
-
-### 1. Conferência dos registros
-
-- **Obra e etapas conferem.** Programa aberto em 06/12 às 18:20, com sequência P0 → P1 → P2 → P3 → P4. A migração continua sendo uma pergunta por vez, da base para cima. (`app/docs/PROMPTS.md:3602`, `app/docs/BACKLOG.md:2402`.)
-- **Estado confere.** P0 fechado em 06/12. P1 rascunhada em 19/12 às 19:40, esperando corte literal. O aval das 19:45 responde a essa espera. (Anexo x_3, PROXIMO e BACKLOG; anexo x_1.)
-- **Contagens conferem.** 658 + 25 + 348 = 1.031 faces, diferença zero. São 623 fichas, das quais 124 financeiras, correspondentes a 216 faces. (Anexo x_2, §1; anexo x_3, RELATO topo e PROXIMO.)
-- **Referência móvel.** O endereço `RELATO:424` identifica a pergunta pelo conteúdo. O número exato da linha no vivo é [nao verificado]. A cópia contém o registro anterior em `app/docs/RELATO.md:417`.
-- **Horário de fechamento.** PROXIMO registra 23:31 e RELATO registra 23:32. Ambos registram P0 fechado. (Anexo x_3; `app/docs/RELATO.md:2158`.)
-
-### 2. Conferência das leis e cortes
-
-| Regra | Resultado |
-|---|---|
-| L-117 e PARADA 3 | Conforme. Pergunta com números, alternativas, custos e resposta por corte literal de Ronald. (`app/docs/LEIS.md:140`, `CLAUDE.md:193-209`, anexos x_1 e x_3.) |
-| PARADA 2 | Conforme. O aval autoriza registro e desenho. Atos que exigem `!` continuam sujeitos à autorização própria. (`CLAUDE.md:190-192`, anexo x_1.) |
-| PARADA 4 | Conforme. P2 é etapa de desenho já prevista no programa. Eventual liberação B3 permanece sujeita ao seu rito. (`app/docs/PROMPTS.md:3602`, `.claude/skills/paradas-e-avais/SKILL.md:20-39`.) |
-| PARADA 5 | Conforme. A definição da matriz recebeu corte literal. O encaixe técnico compete ao Code, dentro dessa resposta. (`CLAUDE.md:208-210`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.) |
-| ENTRADA-DE-OBRA | Conforme. Trata-se da continuação de programa aberto em 06/12. (`CLAUDE.md:233-239`, `app/docs/BACKLOG.md:2402`.) |
-| VAGA-NUNCA-OCIOSA | Conforme com a ordem de seguir a fila. (`.claude/skills/fila-e-dossie/SKILL.md:16-29`, anexo x_1.) |
-| DOSSIE-ANTES-DO-CONSTRUTOR | Conforme. A abertura de P2 precede a construção. A existência do dossiê completo de cada futura fatia é [nao verificado]. (`.claude/skills/fila-e-dossie/SKILL.md:32-34`, `app/docs/PROMPTS.md:3602`.) |
-| L-002 e L-111 | Conforme. A autoridade continua única, o recálculo está proibido e os respondedores redundantes devem desaparecer, inclusive aqueles com zero chamadores. (`app/docs/LEIS.md:60,139`, anexo x_1.) |
-
-**Cortes vivos compatíveis com B**
-
-- K9, de 24/10, compõe `competencia_entregue` com o holerite publicado. A implementação confirma as duas consultas. (`app/docs/CORTES.md:482`, `app/folha/export.py:709-741`.)
-- FIO-E0-V4 autoriza juiz composto puro, com zero escritores. (`app/docs/CORTES.md:569`.)
-- JUIZ-TEM-GPS-NASCE exige que todos os leitores consultem a mesma autoridade. (`app/docs/CORTES.md:572`.)
-- L-025 autoriza expressamente a leitura do fato cru na exibição de marcações. A matriz precisa preservar essa distinção de perguntas. (`app/docs/LEIS.md:76`.)
-
-O corte LACO-MEDE-IMPACTO também exige medida de impacto nas decisões de laço, inclusive para obras anteriores a 11/12 nas condições previstas. O impacto em colaboradores e minutos desta obra é [nao verificado]. (`app/docs/CORTES.md:736`.)
-
-### 3. Origem das 35 fatias
-
-**Conferem com o laudo.**
-
-| Componente | Fichas | Faces |
-|---|---:|---:|
-| Financeiras com pelo menos um leitor R | 34 | 57 |
-| HL31 | 1 | 1 |
-| Total do primeiro lote | **35** | **58** |
-
-Fonte: anexo x_2, §§1, 2 e 4, opção B.
-
-HL31 tem prova concreta de divergência, gaveta 1 e CSV 0. A cópia confirma que a gaveta utiliza o filtro universal, enquanto o CSV aplica predicado próprio. (`app/docs/RELATO.md:2139`, `app/holerite/views.py:397-434,1077-1079`, `app/holerite/matriz.py:379-380`.)
-
-As 35 fatias são o custo nominal de triagem e eventual migração. A lista nominal das 34 fichas, a recontagem independente delas e o custo efetivo são [nao verificado]. O anexo x_2 fornece a contagem consolidada, mas as tabelas nominais citadas pelo laudo não foram fornecidas.
-
-### 4. O que P2 precisa receber
-
-1. O corte literal B, com as quatro camadas e a substituição pontual da adjacência obrigatória. (Anexo x_1; `app/docs/PROMPTS.md:3602`.)
-2. O ADR com contexto, alternativa A descartada, consequências, padrão conhecido e armadilha de esconder um segundo juiz. (`app/docs/LEIS.md:145`, anexo x_2, §4.)
-3. A matriz de dependências por pergunta e autoridade, com critérios verificáveis de leitura integral, composição declarada, ausência de ciclos e ausência de recálculo. (Anexo x_1; anexo x_2, §§2-3.)
-4. A lista nominal do primeiro lote, identificando camada, autoridade, consumidores e dinheiro de cada ficha. (`app/docs/PROMPTS.md:3602`, anexo x_2, §4.)
-5. Os critérios dos selos P3, incluindo detecção de respondedores redundantes sem chamadores, arestas proibidas, ciclos e mutantes de recálculo. (`app/docs/LEIS.md:139`, anexo x_2, §2.)
-
-A guarda deverá distinguir dependências entre autoridades das dependências entre módulos. Os 81 vazamentos do mapa medem importações, conforme `app/core/mapa/contrato.py:15-30,91-113`. A quantidade de saltos ou ciclos proibidos entre juízes é [nao verificado].
-
-**Encaminhamento:** registrar o aval em PROMPTS e CORTES, marcar a pergunta P1 como RESPONDIDA, atualizar BACKLOG e PROXIMO e abrir P2 pela fila vigente. (`CLAUDE.md:271-273`, `.claude/skills/paradas-e-avais/SKILL.md:54`, anexo x_1.)
-
-_5241 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5242 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
