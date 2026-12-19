@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 20:19** · publicado em **19/12/2026 20:20** (UTC-3)
+> Ultima resposta processada: **19/12/2026 20:22** · publicado em **19/12/2026 20:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 20:22 · sessao 51d86821c23d · HAIKU-OPERADOR · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir a frase do item 2 e reconferir | onde: app/ponto/views.py:1585-1614
+
+## DIVERGÊNCIA (1)
+
+- O aval afirma que o ícone Justificar **só oferece dia com cobrança viva**. O formulário oferece também turnos abertos das últimas 48 horas, sem exigir cobrança viva para cada turno listado. A existência de uma justificativa pendente também permite acessar o formulário. `app/ponto/views.py:1585-1614`, `app/templates/ponto/justificativa_form.html:28-36`.
+
+## NOTAS
+
+- **HAIKU-OPERADOR:** obra, linha 2917, aval de 18/12, estado registrado e espera pelo 20/20 conferem. `app/docs/BACKLOG.md:2917`, `app/docs/CORTES.md:355`, `app/docs/PROMPTS.md:4019`.
+- **Insumo:** caminho, data de 19/12, 24 OPs, 9 casos, 30 perguntas e plano de homologação conferem pelas contagens do anexo x_2. Autoria e conteúdo integral [nao verificado].
+- **MSG-0:** pouso às 14:12, commit `e3b107e69`, 21 arquivos e deploy às 14:12:41 conferem. Anexo x_2, RELATO vivo:1658, `app/docs/RELATO.md:1649`. Confirmação efetiva no aplicativo [nao verificado].
+- **Ícone Justificar:** ambos os dashboards do colaborador apontam para `abrir_justificativa`. Sem cobrança viva nem justificativa pendente, encaminha para Abrir chamado. `app/templates/core/dashboard_colaborador.html:97-106`, `app/templates/core/dashboard_colaborador_v2.html:82-85`, `app/ponto/views.py:1585-1588`.
+- **Avisos/Chamados:** pertencem à MSG-2 (web-view) e MSG-3 (Android/iOS). O corte está registrado e a implantação permanece futura. `app/docs/BACKLOG.md:2708-2709`, `app/docs/CORTES.md:811-816`. O anexo x_2 confirma que OP07 e OP23 originalmente descrevem essa mudança como decidida e ainda não implantada.
+
+## Leis e cortes
+
+Nenhuma incompatibilidade adicional identificada no escopo do registro. O insumo candidato respeita o aval original da HAIKU-OPERADOR e a moratória de lei até 20/20. `app/docs/CORTES.md:797`, `app/docs/LEIS.md:140`, `CLAUDE.md:31`.
+
+## PRONTO × PROIBIDO
+
+**Cumprível**, após corrigir a divergência.
+
+- Acrescentar somente ponteiro e data à linha existente, preservando o estado registrado. `app/docs/BACKLOG.md:2917`, anexo x_1.
+- Criar o `PROXIMO.md` informativo. Sua ausência consta da listagem do anexo x_2. A linha proposta não arma execução automática. `bin/acorda.py:44-58`.
+- Registrar o aval no PROMPTS e o despacho no RELATO. `CLAUDE.md:271-275`.
+- O pacote já está em diretório ignorado pelo Git. Os registros documentais devem acompanhar o próximo marco, conforme L-106. Anexo x_2, `.gitignore:53`, `app/docs/LEIS.md:134`.
+
+Nenhum arquivo foi criado, editado ou apagado nesta conferência.
 
 ## 19/12 20:19 · sessao d2e98ae154aa · PISTA-PESO · verificador · origem=Code
 
@@ -1845,109 +1876,4 @@ Registros `app/ponto/tests/test_contract_no_batida_date.py:337-345`, `app/core/t
 
 Perguntas de lei destes quatro sítios: **0**, conforme L-020, L-025, L-085, L-095 e o corte do crédito do próprio dia. (`app/docs/LEIS.md:71,76,119,115`, `app/docs/TICKETS.md:1108`)
 
-## 19/12 19:37 · sessao 9db581855eb5 · - · - · origem=Ronald (tmux)
-
-## FOLHA-EXPORT — sítio 4
-
-**1. Fato.** `dias_ferias_com_batida` decide se existe marca física apurável dentro de férias agendadas naquela competência. A autoridade das férias é `ferias_na_janela`, e a do dia da jornada das marcas retidas é `dia_das_batidas`. Existem duas perguntas distintas, já previstas pela lei específica de retenção. (`app/folha/export.py:478-530`, `app/ferias/services.py:49-67`, `app/folha/tests/test_ferias_com_batida.py:1-21`)
-
-**2. Leitores e escritores.**
-
-| Papel | Endereço e significado |
-|---|---|
-| Escritor do agendamento | `app/ferias/services.py:273,588` — datas administrativas. |
-| Escritor da marca | `app/ponto/registro_batida.py:171-283` — instante. |
-| Cruzamento das marcas e férias | `app/folha/export.py:501-524` — datas civis. |
-| Dia das marcas retidas | `app/folha/export.py:526-530` — dia do turno por PK. |
-| Classificador do TXT | `app/folha/export.py:910-911,999-1010` — retenção civil e publicação do endereço do turno. |
-| Contagem dos dias retidos | `app/folha/fora_da_folha.py:181-188` — dias civis. |
-| Publicação da ação por turno | `app/folha/fora_da_folha.py:230-235,301-315` — dia do turno. |
-| Lavra do retrato | `app/folha/retrato_folha.py:1335-1369` — guarda os dois campos. |
-| Endereço no retrato | `app/folha/portas_retencao.py:170-198,269-279` — turnos publicados, sem fallback civil. |
-
-**3. Decisões.**
-
-1. Conservar a retenção pelo instante físico dentro do agendamento vigente. A regra específica está escrita em `app/folha/tests/test_ferias_com_batida.py:8-21`. O controle da virada estabelece expressamente data retida 07/11, com Calendário de 06/11. (`app/folha/tests/test_retrato_portas_ferias_com_batida.py:9-11,76-85`)
-2. A L-085 governa a atribuição da jornada, que chega separadamente por PK. O código já publica a resposta de T1 exclusivamente para as marcas retidas. Preservar o endereço julgado, inclusive quando anterior à janela civil. (`app/docs/LEIS.md:119`, `app/folha/export.py:526-530`)
-3. Conservar as exclusões de cancelamento, retratação e fatos de outras competências. (`app/docs/LEIS.md:76`, `app/folha/export.py:489-524`)
-4. Provar que a falta de PK no mapa conserva a retenção civil e deixa a ação diária desconhecida. `classificar_export` publica somente o campo vindo de T1, e `datas_da_fonte` utiliza conjunto vazio quando o turno das férias não foi publicado. O controle da ausência de turno já existe. (`app/folha/export.py:528-530,1009`, `app/folha/portas_retencao.py:170-198`, `app/folha/tests/test_retrato_portas_ferias_com_batida.py:102-115`)
-5. Após prova integrada das duas perguntas, reclassificar J→P pelo desenho x_3. A expressão civil responde à guarda física. Nenhuma fuga civil para o dia do turno foi encontrada nesse fluxo, portanto uma mudança funcional adicional depende de RED que a justifique. (`app/ponto/tests/test_contract_no_batida_date.py:244`, `app/folha/export.py:517-530`)
-
-**Perguntas de lei — 0.** O caso específico de cruzamento da meia-noite já tem gabarito escrito. (`app/folha/tests/test_retrato_portas_ferias_com_batida.py:76-85`)
-
-**4. Recorte.** `app/folha/export.py:478-531,870-911,990-1010`; `app/ferias/services.py:49-67`; `app/ponto/turnos.py:2992-3062`; `app/folha/fora_da_folha.py:181-188,228-236,301-315`; `app/folha/retrato_folha.py:1335-1369`; `app/folha/portas_retencao.py:170-198,269-279`. Testes e catracas abaixo.
-
-**5–6. Casos e mutantes.**
-
-| Caso sintético | Regra e mutante |
-|---|---|
-| Cadastro D 19h–D+1 07h, férias iniciadas D+1, E19h/S07h. | Retém por D+1 civil, registra D como endereço do turno. Matar troca da retenção pelo dia T1 e troca do endereço pela civil. A execução integrada atual [nao verificado]. O contrato já está selado em `app/folha/tests/test_retrato_portas_ferias_com_batida.py:76-85`. |
-| Mesmo plantão, férias canceladas. | Não retém por férias. Matar inclusão de cancelada. (`app/folha/tests/test_ferias_com_batida.py:94-100`) |
-| Férias D+1, saída retratada ou fora da competência. | Marca retratada fica fora do universo, e o fato fora da janela não retém. Matar ORM cru e alargamento da competência. (`app/folha/export.py:489-518`, `app/folha/tests/test_ferias_com_batida.py:102-108`) |
-| Duas marcas físicas em férias, um turno reclamante. | Duas datas físicas quando distintas, um endereço por turno. Matar duplicação de ações. (`app/folha/tests/test_os6_botao_do_dia_c3.py:249-265`) |
-| Marca retida sem PK respondida por T1. | Retenção permanece, seção de férias disponível, campo de turno vazio e sem endereço civil inventado. Matar fallback civil. (`app/folha/tests/test_retrato_portas_ferias_com_batida.py:102-115`) |
-
-O primeiro caso é uma prova discriminante de reclassificação. Defeito funcional atual nesse caso [nao verificado]. A falha comprovada é a classificação J existente de uma expressão cujo resultado alimenta o cruzamento físico, enquanto o turno sai por campo próprio. (`app/ponto/tests/test_contract_no_batida_date.py:244`, `app/folha/export.py:517-530`)
-
-Preservar `app/folha/tests/test_ferias_com_batida.py:74-108`, `app/folha/tests/test_retrato_portas_ferias_com_batida.py:76-115`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:357-401`, `app/folha/tests/test_os6_botao_do_dia_c3.py:249-265`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:218-219`, precedência do código Domínio em `app/folha/tests/test_codigo_dominio_invalido.py:152-156`.
-
-- **J:** −1 semântico por reclassificação da expressão em `app/ponto/tests/test_contract_no_batida_date.py:244`.
-- **Turno do par:** conservar uma ocorrência B1 bruta e vincular sua classificação P, conforme desenho x_3, nos registros `app/core/tests/test_medida_turno_do_par.py:211,269,518-550`. Mutantes de ocorrência nova, omitida, troca pela civil e classificação ampla da função.
-
-**7. Mão única.** A regra textual inclui qualquer alteração em `folha/` e `ponto/`. (`CLAUDE.md:159-160,173`) O censo x_1 informa ocupação por COMPETENCIA-PAGA e ABONO-LE-O-CATALOGO. Liberação atual [nao verificado]. Esperar ambos os selos e garantir preservação dos TXTs exportados no corte desta obra. (`app/docs/CORTES.md:829,834-835`)
-
-## CARTORIO — sítio 9
-
-**1. Fato.** `_julgar_colab_corpo` seleciona a primeira marca viva da vida e deriva seu dia pela localização civil. Deve ler o dia da primeira PK apurável, respondido por T1. (`app/ponto/services/cartorio.py:1419-1434`, `app/ponto/turnos.py:3027-3096`)
-
-Há precedente implementado com o mapa histórico completo em `app/ponto/management/commands/emitir_furo_retroativo.py:54-65` e `app/ponto/management/commands/supra_juiz.py:101-115`. O juiz de adesão já está documentado em `app/ponto/services/adesao.py:23-37`, com autorização para consumo pelo cartório em `app/docs/TICKETS.md:357`.
-
-**2. Leitores e escritores.**
-
-| Papel | Endereço |
-|---|---|
-| Escrita da batida | `app/ponto/registro_batida.py:171-283` — instante e PK. |
-| Universo apurável | `app/ponto/turnos.py:2992-3024` — marcas vivas. |
-| Escrita da resposta de dia | `app/ponto/turnos.py:3105-3114,3140-3174,3220-3235` — mapa jornada por PK. |
-| Coletor atual | `app/ponto/services/cartorio.py:1426-1428` — dia civil. |
-| Leitor adesão ausência de marca na vida | `app/ponto/services/cartorio.py:1434-1550`. |
-| Leitor normal do piso | `app/ponto/services/cartorio.py:1732-1740` — dia da jornada. |
-| Supra-juiz | `app/ponto/supra_juiz.py:314,365-385,505-508` — classificação pré-adoção. |
-| Emissão e lavra | `app/ponto/services/cartorio.py:2119-2163,2192-2227`, `app/ponto/portas/celula.py:1646,1817` — chamados, veredito, ata e carimbo. |
-
-**3. Decisões.**
-
-1. Obter o histórico julgado sem recorte, usando a primeira resposta correspondente à primeira PK em ordem `(timestamp, pk)`. A carga já preserva essa ordem. Utilizar a mesma estratégia aplicada aos dois comandos, evitando selecionar previamente uma PK sujeita a desaparecer entre duas leituras. (`app/ponto/turnos.py:3105-3114,3140-3174`, `app/ponto/management/commands/supra_juiz.py:114-115`)
-2. A L-025 elimina retratadas, e a L-085 atribui a jornada. Marca viva sem reclamante mantém o dia civil devolvido pelo próprio T1. (`app/docs/LEIS.md:76,119`, `app/ponto/turnos.py:3030-3034`)
-3. Preservar ramo `nunca_bateu`, cobertura de ausência, emissores, idempotência e guardas da competência. A ausência real de marcas vivas é distinta de falha técnica durante a carga. (`app/ponto/services/cartorio.py:1434-1550,1650-1675,2192-2227`)
-4. Verificar o efeito no carimbo em passagem normal, sem `forcar=True`. A impressão atual utiliza marcas da vizinhança e outros insumos, porém não codifica o piso normal de adesão. A necessidade de mudança do hash para esta cura [nao verificado]. (`app/ponto/services/cartorio.py:500-539,576-584,1597-1599,1640-1675`)
-
-Achado adjacente, fora dos 16. `data_de_adesao` ainda contém derivação civil em `app/ponto/services/adesao.py:39-45`, e os chamadores estáticos encontrados são testes em `app/chamados/tests/test_orfa_sem_candidato.py:27,49`, `app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:27,57`, `app/chamados/tests/test_emissao_reata_orfa.py:21,65` e `app/ponto/tests/test_cobparc_v4_procedentes.py:221,237`. Não foi localizado leitor produtivo estático, leitores dinâmicos [nao verificado]. Conferir a L-111 na abertura antes de incluir eventual retirada no recorte. (`app/docs/LEIS.md:139`)
-
-**Perguntas de lei — 0.** A pergunta de atribuição está resolvida pelas L-025/L-085 e pelos controles F5. (`app/docs/LEIS.md:76,119`, `app/ponto/tests/test_pisos_adesao_f5.py:123-174`)
-
-**4. Recorte.** `app/ponto/services/cartorio.py:500-539,576-584,1271-1388,1419-1550,1592-1694,1732-1768,2192-2227,2406-2437`; `app/ponto/supra_juiz.py:308-315,365-419,505-508`; `app/ponto/turnos.py:2992-3096,3105-3114,3140-3235`; `app/ponto/management/commands/emitir_furo_retroativo.py:54-65`; `app/ponto/management/commands/supra_juiz.py:101-115`.
-
-**5–6. Casos e mutantes.**
-
-| Caso sintético | Regra e mutante |
-|---|---|
-| Primeira jornada da vida D 23:50–D+1 07:50, E00:02/S07:50 em D+1. | T1 devolve D para ambas as PKs. Observar a chamada real ao supra-juiz pelo cartório e exigir `em_operacao_desde=D`, `batidas_no_dia=2`. Hoje o argumento é D+1. Matar retorno à data civil e omissão do piso. (`app/ponto/services/cartorio.py:1428,1735`, `app/ponto/tests/test_pisos_adesao_f5.py:79-84,98-115,123-140`) |
-| Primeira marca D−2 retratada, primeira viva D+2, célula de trabalho D encerrada e sem marca. | Piso D+2, protesto `FURO_PRE_ADOCAO`, sem `FURO_SEM_COBRANCA`. Matar universo cru. (`app/ponto/tests/test_pisos_adesao_f5.py:143-166`, `app/ponto/supra_juiz.py:365-385`) |
-| Primeira marca distante, diurna, ou nenhuma viva. | Ler a primeira da vida, preservando no segundo caso o ramo `nunca_bateu`. Matar recorte de adesão à janela e fabricação de piso. (`app/ponto/services/cartorio.py:1419-1434`, `app/ponto/tests/test_pisos_adesao_f5.py:169-193`) |
-| Primeira PK retratada ou substituída entre leituras. | Toda resposta usada para o piso deve corresponder à mesma carga histórica. Matar seleção de PK seguida de leitura incompatível. (`app/ponto/tests/test_pisos_adesao_f5.py:195-272`, `app/ponto/turnos.py:3140-3174`) |
-
-Criar o cadastro e as marcas do primeiro caso pelas portas reais, usando a geometria já demonstrada no F5 e observando o classificador sem substituir sua resposta. (`app/ponto/portas/celula.py:1415-1468`, `app/ponto/registro_batida.py:171`, `app/ponto/tests/test_pisos_adesao_f5.py:42-115`)
-
-**Precisão do RED.** No caso principal, a divergência do argumento é demonstrável estaticamente. Mudança de cobrança [nao verificado]. Com o dia corretamente casado e duas marcas, o bloco de `FURO_PRE_ADOCAO` exige ausência de fato e, portanto, não basta observar o par completo para afirmar alteração da cobrança. Uma célula que não integra `cels` nem chega à classificação. (`app/ponto/supra_juiz.py:365-385`, `app/ponto/services/cartorio.py:1593-1596,1675-1685`) Usar o RED de fronteira junto dos controles de veredito.
-
-Controles existentes: `app/ponto/tests/test_pisos_adesao_f5.py:123-193,195-272`, `app/ponto/tests/test_supra_juiz.py:92-116`, `app/ponto/tests/test_cartorio_nb_readesao.py:10-23`, `app/ponto/tests/test_x1_folga_sem_adesao.py:83-118,225-256`, `app/ponto/tests/test_selo_b5u_nunca_bateu_ve_ausencia.py:56-57,81-153`.
-
-- **J:** retirar apenas `_tz.localdate(_p.timestamp)` do registro `app/ponto/tests/test_contract_no_batida_date.py:320`. Conservar a projeção física `bj` de `app/ponto/services/cartorio.py:1599`, registrada P em `app/ponto/tests/test_contract_no_batida_date.py:321`.
-- **Turno do par:** contagem B1 `_julgar_colab_corpo` 2→1, mantendo a identidade da função e sua ocorrência P. (`app/core/tests/test_medida_turno_do_par.py:231,289,518-550`)
-
-**7. Mão única.** Inclui os arquivos de ponto e a lavra da célula, conforme `CLAUDE.md:159-160,173`. Ocupação de `cartorio.py` por COMPETENCIA-PAGA e ABONO-LE-O-CATALOGO informada pelo censo x_1. Liberação efetiva [nao verificado]. A abertura exige a base posterior ao pouso de dna1, a disponibilidade dos selos e a conferência do arquivo comum. (`app/docs/CORTES.md:834-835`, `app/ponto/tests/test_contract_no_batida_date.py:320-321`, `app/core/tests/test_medida_turno_do_par.py:231,289`)
-
-Execução dos casos, mutantes, consultas e efeito medido em produção [nao verificado]. Nenhum arquivo alterado.
-
-_5236 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5237 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
