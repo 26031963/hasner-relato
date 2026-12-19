@@ -1053,6 +1053,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:57 colhido LIBERA-B3-PETREA-E-ABONO-1812-2005 r.rc (02:57 rc=0): conferencia verde, recibo gravado; a fatia 2 da AVISO-ABONO-EM-DIA-TRABALHADO espera so o pouso da APP-MENSAGENS-MSG-0.
 - 02:58 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4n/r.rc (02:58 rc=0): f4n ed031b468, controle 67 testes ok, RED vermelho (3), 4 mutantes mortos; volta segue, verde abre verificador e inteira.
 - 03:01 colhido MOTOR-LE-O-TURNO recorte_n1m/r.rc (03:00 rc=0): n1m 8bb681392, controle verde, RED vermelho, 15 mutantes mortos; seguem verificador, inteira e o DIFF na sombra.
+- 03:02 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_f4n/r.rc (03:02 rc=0): f4n ed031b468, volta verde; seguem verificador e inteira.
+- 03:08 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_f4n/r.rc (03:07 rc=0): 0 bloqueio, 1 fila (ec_id sem leitor em _vinculos, cadastro_realidade.py:908-930); B1 curado; falta a inteira e o opus final.
+- 03:08 colhido MOTOR-LE-O-TURNO verif_n1m/r.rc (03:07 rc=0): 2 bloqueios, 7 filas. Os dois vem da segunda passada da virada de vinculo (turnos.py:2003-2025): saida em dois segmentos e fecho com a saida errada. Contagem caiu de 3 para 2, o LACO nao dispara pela letra; leitura pedida assim mesmo.
+- 03:08 DESPACHO MOTOR-LE-O-TURNO: casos da virada na frota -> sonda em prod, so leitura | retirar ou corrigir a segunda passada -> Codex leitura com o numero. Sem construtor ate a resposta.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
