@@ -881,6 +881,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:43 colhido B3-SOLTA-ESPERA-COM-PRAZO-1812-2335 r.rc (00:39 rc=0): conferencia v3 vermelha, vaga surgida logo apos o prazo passava calada; laco curado (antes 4 de 4 passavam, agora nenhuma), conferencia v4 no ar
 - 00:43 colhido B3-SOLTA-INSTAVEL construtor_p9/r.rc (00:39 rc=3): nao abriu, espera a conferencia v4
 - 00:43 volta_a10 da ESMERIL-DA-FABRICA trocada: so recibo de pouso novo, prazo na volta e na inteira, nenhuma saida sem rc
+- 00:45 COLHE-AUTO (aval Ronald): nenhum rc sem colher; vagas Codex 2 de 2 ocupadas (INTERVALO construtor_f4, PISTA-PESO construtor_c7); LIMPEZA-3 segue atras do pouso da B3-SOLTA-INSTAVEL
+- 00:45 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_f18/r.rc (00:37 rc=0): controle 100 OK, mutante f18_b3 morto por test_sabado_reduzido_completo_pela_fonte_unica; volta_f19 rodando desde 00:37
+- 00:47 colhido B3-SOLTA-ESPERA-COM-PRAZO-1812-2335 r.rc (00:46 rc=0): conferencia v4 vermelha em dois pontos (chamada vencida que acaba entre sondagens; copia da p9 vencida sem PAREI); curados com ensaio, v5 no ar
+- 00:47 colhido B3-SOLTA-INSTAVEL construtor_p9/r.rc (00:46 rc=3): nao abriu, espera a conferencia v5
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
