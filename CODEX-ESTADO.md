@@ -1,7 +1,457 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 05:11** · publicado em **19/12/2026 05:10** (UTC-3)
+> Ultima resposta processada: **19/12/2026 05:17** · publicado em **19/12/2026 05:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 05:17 · sessao 6faea2b6b846 · REGISTRO-LIMPO · leitura · origem=Code
+
+RESUMO: achado 9 | proximo: executar a sonda de leitura na sombra | onde: app/docs/BACKLOG.md:2079,2137,2139,2141,2170,2410,2475,2512,2536
+
+## Resultado da leitura
+
+| Obra | BACKLOG atual | Sonda | Estado na main |
+|---|---:|---|---|
+| V3-ALIMENTACAO-VAZIA | 2079 | SIM | CURADA no caso original |
+| NOTURNO-A-ACHADOS-OPUS-V10B | 2137 | SIM | Cura parcial |
+| PARTIDO-HE-NOTURNA-SAIDA-BRUTA | 2139 | SIM | Aberta |
+| INTERVALO-12X36-PAUSA-ENTRE-PARES | 2141 | SIM | Aberta |
+| PORTA-DO-RESOLVER-CONFERE-OFERTA | 2170 | NÃO | Aberta |
+| RELAVRA-11-DOS-50 | 2410 | NÃO | Reversão [nao verificado] |
+| INVALIDAR-PREVISTO-ALCANCA-EXPORTADA | 2475 | NÃO | Cura parcial |
+| PORTA-EXPORT-FOTO-NAO-INVALIDA | 2512 | NÃO | Aberta |
+| V2-I2-FILA | 2536 | SIM | Cura parcial |
+
+Referências das linhas na tabela em `app/docs/BACKLOG.md`. As provas de código e testes seguem abaixo.
+
+A cópia está identificada pelo hash informado. A confirmação independente do commit pelo Git ficou indisponível porque a cópia não contém os metadados do repositório. [nao verificado] [nao verificado]
+
+As contagens atuais de colaboradores e dias das três competências ainda são [nao verificado]. Foram inspecionados os testes existentes, cuja execução também permanece [nao verificado]. [nao verificado]
+
+## 1. V3-ALIMENTACAO-VAZIA
+
+**BACKLOG:** `app/docs/BACKLOG.md:2079`.
+
+**CURADA no caso original de ausência de pares.**
+
+A validação de procedência passou a distinguir os dias com contribuições financeiras efetivas dos dias sem rubricas. A recusa de rubrica sem dono continua existindo. `app/ponto/services/dia_pago.py:285-338`.
+
+O calculador também passou a visitar explicitamente os dias bloqueados pelo motor, incluindo-os no universo das rubricas. `app/ponto/calculador/alimentacao.py:533-544`.
+
+**Provas:**
+
+- O teste `test_c10_R5_sem_pares_grava_as_duas_linhas_de_ajuste` verifica rubricas vazias e a existência dos ajustes motor e oráculo, sem falha técnica. `app/ponto/tests/test_feriado_um_juiz.py:596-606`.
+- O teste de saída antecipada sem procedência mantém a recusa. `app/ponto/tests/test_feriado_um_juiz.py:531-540`.
+
+**Medir por competência:**
+
+- Colaboradores para os quais `rubricas_por_dia` devolve vazio.
+- Dias cobertos pela apuração desses colaboradores.
+- Quantos desses colaboradores continuam sem linha de ajuste do oráculo.
+
+**SIM.** As autoridades são `insumos_do_calculador` e `rubricas_por_dia`, alimentadas pelo resultado real do fechamento. `app/ponto/calculador/alimentacao.py:322,416`; `app/ponto/services/fechamento.py:1514-1524`.
+
+A causa histórica da ausência de uma linha lavrada permanece [nao verificado].
+
+## 2. NOTURNO-A-ACHADOS-OPUS-V10B
+
+**BACKLOG:** `app/docs/BACKLOG.md:2137`.
+
+**CURADA parcialmente.**
+
+A grade passou a ler as pontas efetivamente recortadas pelo motor. O teste da cauda noturna confirma essa leitura. `app/ponto/janela_he.py:203-310`; `app/colaboradores/tests/test_relogio_riscado_calendario.py:127-163`.
+
+A regra de feriado no cálculo mensal recebe o dia da jornada resolvido pelo motor. `app/ponto/motor_calculo_v2.py:1039-1054`; `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:305-315`.
+
+Continua sendo necessário conferir a divergência entre o dia lido pela janela e o dia publicado após a resolução de herança e virada. `app/ponto/motor_calculo_v2.py:2663-2695,2744-2748`.
+
+**Medir por competência:**
+
+- Dias cuja data da janela diverge do mapa `dia_da_jornada`.
+- Dias em que a janela recorreu à data civil por falta de resposta do juiz.
+- Dias em que essa diferença de data altera a resposta do predicado da dobra.
+- Dias com acusação L-084 e recorte efetivo simultâneos.
+
+**SIM.** As funções reais são `MotorBase._dia_do_turno_do_par`, `MotorBase._feriado_dobra_no_dia` e `recortes_da_janela_por_dia`. `app/ponto/motor_calculo_v2.py:1017,1039,1797-1809`; `app/ponto/janela_he.py:203`.
+
+O efeito financeiro de uma correção integral e a preservação do gravado durante REGEN permanecem [nao verificado].
+
+## 3. PARTIDO-HE-NOTURNA-SAIDA-BRUTA
+
+**BACKLOG:** `app/docs/BACKLOG.md:2139`.
+
+**Aberta.**
+
+O Partido calcula o trabalhado pelas pontas efetivas. O split da HE noturna utiliza a saída bruta quando não existe `saida_da_base_da_he`. `app/ponto/motor_calculo_v2.py:3198-3209,1138-1143`.
+
+**Medir por competência:**
+
+- Colaboradores e dias do Partido com cauda recortada e split de HE realizado.
+- Desses, quantos apresentam diferença de HE noturna quando o mesmo juiz recebe as pontas efetivas.
+
+**SIM.** Observar a chamada verdadeira de `_aplicar_he_noturna` e chamar `he_noturna` com os mesmos insumos, modificando somente as pontas da comparação. `app/ponto/motor_calculo_v2.py:430-471,1127-1147,3445`.
+
+O teste existente comprova a permanência do recorte da cauda no Partido. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:141-152`.
+
+A diferença medida nesse split isolado ainda precisa ser confrontada com a rubrica final da jornada para quantificar a correção financeira. [nao verificado]
+
+## 4. INTERVALO-12X36-PAUSA-ENTRE-PARES
+
+**BACKLOG:** `app/docs/BACKLOG.md:2141`.
+
+**Aberta.**
+
+O `Motor12x36.calcular_periodo` calcula a intrajornada suprimida por par, considerando a pausa interna. `app/ponto/motor_calculo_v2.py:3044,3072-3093`.
+
+O teste F10h caracteriza dois pares, 660 minutos trabalhados, 60 minutos suprimidos e 600 minutos de HE 100 de feriado. O teste que exige a correção para 660 minutos de HE continua marcado como `expectedFailure`. `app/ponto/tests/test_o280_bateria_da_lei.py:1625-1677`.
+
+**Medir por competência:**
+
+- Universo de dias 12x36 com par fechado.
+- Dias com dois ou mais pares fechados, pausa entre pares reconhecida pelo núcleo e intrajornada indenizada pelo motor.
+
+**SIM.** O motor fornece os períodos e a intrajornada. `minutos_do_oraculo` reconhece a pausa entre pares pertencentes ao mesmo dia da jornada. `app/ponto/calculador/nucleo.py:42,120-158`.
+
+Essa contagem identifica candidatos ao defeito. O direito à pausa e o valor integral da correção precisam ser confirmados para cada caso. [nao verificado]
+
+## 5. PORTA-DO-RESOLVER-CONFERE-OFERTA
+
+**BACKLOG:** `app/docs/BACKLOG.md:2170`.
+
+**Aberta. NÃO para reprodução integral.**
+
+O POST delega diretamente para `veredito_celula`, que verifica impedimentos e pode materializar batidas ou ausências. `app/ponto/views.py:3651-3665`; `app/ponto/services/veredito_celula.py:349-384,480-508`.
+
+O teste demonstra a ausência de oferta em dia sem pergunta e o sucesso do POST direto em dias sem pergunta. `app/ponto/tests/test_resolver_passa_na_frente.py:332-347,531-543`.
+
+**Medida de leitura mais próxima:**
+
+- Dias passados materializados, por colaborador.
+- Dias com oferta atual falsa, sem tranca.
+- Dias cuja oferta é desconhecida.
+
+A autoridade é `resolver_dia_oferecido_nas_datas`, combinada com `dias_trancados(..., acervo=True)`. `app/colaboradores/services/calendario.py:218-265`; `app/chamados/juizes.py:1126-1135`.
+
+A sonda reutiliza a apuração mensal quando o calendário solicita o motor. A reprodução exata da oferta histórica e a aceitação efetiva do POST continuam [nao verificado].
+
+## 6. RELAVRA-11-DOS-50
+
+**BACKLOG:** `app/docs/BACKLOG.md:2410`.
+
+**NÃO.** A prova exigida envolve fotografia anterior à relavratura, execução e reversão. O comando fotografa os campos do mensal e recalcula. A lavratura substitui linhas de `DiaPago`. `app/ponto/management/commands/recalcular_fechamento.py:54-71,121-146`; `app/ponto/services/dia_pago.py:394`.
+
+A lista completa dos 47 colaboradores e a conclusão da reversão estão [nao verificado].
+
+**Medida de leitura mais próxima, nas três competências:**
+
+- Colaboradores cujo fechamento recalculado diverge do mensal gravado.
+- Dias com divergência de abono, previsto ou realizado onde existe resposta da grade.
+- Dias cujo furo lavrado diverge do furo afirmável calculado.
+- Dias com furo afirmável sem a correspondente linha lavrada.
+
+As autoridades são `recalcular_fechamento_mes`, seu parâmetro `coletar_furos` e `por_dia_da_grade`. `app/ponto/services/fechamento.py:648-653,684-696,1140-1145`; `app/ponto/services/dia_pago.py:399-439`.
+
+A identidade do TXT 11, os hashes 09/10, o INSS da relavratura e a reversão dos 47 permanecem [nao verificado].
+
+## 7. INVALIDAR-PREVISTO-ALCANCA-EXPORTADA
+
+**BACKLOG:** `app/docs/BACKLOG.md:2475`.
+
+**CURADA parcialmente. NÃO para reprodução integral.**
+
+`invalidar_previsto` passou a excluir as competências guardadas. A guarda depende também da presença da competência em `GUARDA_COMPETENCIA`. `app/ponto/services/fechamento.py:39-53,1932-1944,2019-2031`.
+
+**Provas:**
+
+- A edição real preserva o mensal e o hash da competência guardada. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:99-120`.
+- O teste da competência de outubro exportada fora da guarda confirma a invalidação de `previsto_em` e `derivado_em`. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:145-156`.
+
+**Medida de leitura mais próxima:**
+
+- Colaboradores com mensal exportado fora da guarda.
+- Desses, quantos possuem carimbo preenchido e quantos já estão sem carimbo.
+- Dias da janela potencialmente alcançada pelo carimbo mensal.
+
+As autoridades são `empresas_exportadas_no_escopo` e `empresas_com_competencia_guardada`. `app/ponto/services/fechamento.py:1867-1889,1932-1944`.
+
+O número de dias cujo valor efetivamente mudou após a edição e a causa do carimbo ausente estão [nao verificado].
+
+## 8. PORTA-EXPORT-FOTO-NAO-INVALIDA
+
+**BACKLOG:** `app/docs/BACKLOG.md:2512`.
+
+**Aberta. NÃO para reprodução da mutação.**
+
+`estado_da_porta` verifica o dia, a tentativa e o carimbo correspondente. A resposta `PRONTA` deriva dessa fotografia. `app/folha/porta_export.py:1367-1407`.
+
+A medição real dos insumos está em `medir`. Ela executa testemunhas do espelho, PDF e TXT, incluindo uma conferência que percorre a frota. `app/folha/porta_export.py:374-378,532-554,690-701`; `app/relatorios/management/commands/cartao_x_txt_divergentes.py:51-78`.
+
+**Medida de leitura próxima incluída na sonda:**
+
+- Colaboradores em empresas cuja porta está `PRONTA`.
+- Colaboradores cujo mensal foi tocado depois do carimbo.
+- Colaboradores e dias cujo `DiaPago` foi lavrado depois do carimbo.
+
+A sonda usa `estado_da_porta` e os timestamps dos registros, evitando outra apuração completa da frota. `app/folha/porta_export.py:1367-1407`; `app/inteligencia/models.py:81-96`; `app/ponto/models.py:385,483-484`.
+
+Uma nova chamada de `medir` permitiria confrontar a fotografia com as falhas atuais. O toque posterior isoladamente não comprova alteração dos valores nem a permanência indevida do verde. [nao verificado] [nao verificado]
+
+## 9. V2-I2-FILA
+
+**BACKLOG:** `app/docs/BACKLOG.md:2536`.
+
+**CURADA parcialmente.**
+
+| Achado | Prova da cura na cópia |
+|---|---|
+| Esmeril contava períodos como dias | `app/ponto/services/esmeril_espelho.py:185-207`; `app/ponto/tests/test_esmeril_espelho.py:170-206` |
+| Duplicação da dobra | `app/ponto/motor_calculo_v2.py:1994-2017`; `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:385-395` |
+| Predicado de dobra na releitura V3 | `app/ponto/calculador/periodo.py:794-796`; `app/ponto/tests/test_o280_bateria_da_lei.py:4542-4558` |
+| Testemunha por data civil | `app/folha/porta_export.py:103-126`; `app/folha/tests/test_porta_do_export.py:362-423` |
+| Banco e DSR comerciais | `app/ponto/motor_calculo_v2.py:3735-3795`; `app/ponto/tests/test_ramo2_heranca_vao.py:532-557` |
+| Espelho e PDF por jornada | `app/ponto/services/espelho.py:54-88,360-366`; `app/relatorios/pdf_espelho.py:176-179`; `app/relatorios/tests/test_ramo2_c15_pdf.py:63-67` |
+
+**SIM para os seguintes pontos:**
+
+- Divergências do split entre as pontas brutas e as efetivas, usando `he_noturna`. `app/ponto/motor_calculo_v2.py:430,1127-1147`; `app/ponto/calculador/alimentacao.py:83-125`.
+- Exposição ao guarda das 26 horas, usando `minutos_noturnos` e `MAX_TURNO_MIN`. `app/ponto/motor_calculo_v2.py:82-95,204`.
+- Divergências entre o motor recalculado e o `DiaPago`, usando `dias_fora_do_dia_pago` e `he_acima_do_teto_por_dia`. `app/folha/porta_export.py:26-126,319-372`.
+- Assinaturas A1/A6 do esmeril, alimentadas com o resultado mensal já calculado. `app/ponto/services/esmeril_espelho.py:79,165-207`.
+- Ausência de dias do oráculo correspondentes aos do motor e diferenças em `horas_extras_100_noturna` nas datas comuns. `app/ponto/models.py:317-350`.
+
+O limite de 26 horas também atua antes do cálculo, rejeitando o fechamento de determinados pares. `app/ponto/turnos.py:1430-1463`; `app/ponto/tests/test_o280_bateria_da_lei.py:2349-2366`. O alcance dos pares descartados antes de chegar ao motor permanece [nao verificado].
+
+A causa das 184 falhas históricas de lavratura permanece [nao verificado].
+
+## Sonda única
+
+A sonda abaixo conserva a proteção transacional do anexo x_3. Calcula o fechamento uma vez por empresa e competência, reaproveitando resultados, fatias, splits e grade nas nove seções. A entrada utilizada admite explicitamente leitura sem lavratura. `app/ponto/services/fechamento.py:648-678,746,1383-1389`.
+
+As testemunhas do espelho, calendário e esmeril alimentadas pela apuração mensal são identificadas como aproximações quando a chamada original possui outra janela ou alimentação. `app/folha/porta_export.py:76`; `app/ponto/services/espelho.py:388-406`; `app/ponto/services/esmeril_espelho.py:165-183`.
+
+Execução e validação integral da sonda na sombra [nao verificado].
+
+```python
+import logging
+import math
+import traceback
+from collections import Counter, defaultdict
+from contextlib import ExitStack
+from datetime import date, datetime, timedelta
+from decimal import Decimal
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+from django_tenants.utils import schema_context
+
+from colaboradores.models import Empresa
+from colaboradores.services.calendario import (
+    resolver_dia_oferecido_nas_datas,
+)
+from chamados.juizes import dias_trancados
+from escala.models import CelulaDia
+from escala.utils import (
+    intervalo_declarado_do_dia,
+    minutos_previstos_do_dia,
+)
+from folha import export as folha_export
+from folha import porta_export
+from ponto import motor_calculo_v2 as mv
+from ponto.calculador.alimentacao import (
+    insumos_do_calculador,
+    rubricas_por_dia,
+)
+from ponto.calculador.nucleo import (
+    minutos_do_oraculo,
+    periodos_do_resultado,
+)
+from ponto.calculador.regras import particionar_ft
+from ponto.janela_he import recortes_da_janela_por_dia
+from ponto.janelas import janela_fechamento
+from ponto.models import DiaPago, FechamentoMensal
+from ponto.services import espelho, fechamento
+from ponto.services.dia_pago import por_dia_da_grade
+from ponto.services.esmeril_espelho import assinaturas_do_colab
+from ponto.management.commands.recalcular_fechamento import RUBRICAS
+
+ALVOS = ((2026, 10), (2026, 11), (2026, 12))
+AGORA = datetime.fromisoformat("2026-12-19T02:00:00-03:00")
+HOJE = AGORA.date()
+UM_DIA = timedelta(days=1)
+
+OBRAS = (
+    "V3-ALIMENTACAO-VAZIA",
+    "NOTURNO-A-ACHADOS-OPUS-V10B",
+    "PARTIDO-HE-NOTURNA-SAIDA-BRUTA",
+    "INTERVALO-12X36-PAUSA-ENTRE-PARES",
+    "PORTA-DO-RESOLVER-CONFERE-OFERTA",
+    "RELAVRA-11-DOS-50",
+    "INVALIDAR-PREVISTO-ALCANCA-EXPORTADA",
+    "PORTA-EXPORT-FOTO-NAO-INVALIDA",
+    "V2-I2-FILA",
+)
+
+logging.disable(logging.CRITICAL)
+
+
+def dia(valor):
+    return date.fromisoformat(valor) if isinstance(valor, str) else valor
+
+
+def janela(ini, fim):
+    return {
+        ini + timedelta(days=i)
+        for i in range(max(0, (fim - ini).days + 1))
+    }
+
+
+def numero(valor):
+    if valor is None:
+        return None
+    if isinstance(valor, bool):
+        raise TypeError("valor_numerico")
+    n = Decimal(str(valor))
+    if not n.is_finite():
+        raise ValueError("valor_finito")
+    return n
+
+
+def diferentes(a, b):
+    return numero(a) != numero(b)
+
+
+def ler(funcao):
+    try:
+        with transaction.atomic():
+            return funcao()
+    except Exception as erro:
+        return erro
+
+
+def exigir(valor):
+    if isinstance(valor, Exception):
+        raise valor
+    return valor
+
+
+class Medicao:
+    def __init__(self):
+        self.universo = set()
+        self.medidas = defaultdict(lambda: [set(), set()])
+        self.erros = Counter()
+
+    def contar(self, nome, cid, universo, casos):
+        universo = {(cid, d) for d in universo}
+        casos = {(cid, d) for d in casos}
+        if not casos <= universo:
+            raise ValueError("casos_fora_do_universo")
+        self.medidas[nome][0] |= universo
+        self.medidas[nome][1] |= casos
+
+    def mensal(self, nome, cid, caso):
+        self.contar(nome, cid, [None], [None] if caso else [])
+
+    def erro(self, nome, exc):
+        quadros = traceback.extract_tb(exc.__traceback__)
+        local = (
+            f"{quadros[-1].filename}:{quadros[-1].lineno}"
+            if quadros else "[nao verificado]"
+        )
+        self.erros[(nome, type(exc).__name__, local)] += 1
+
+    def executar(self, nome, funcao):
+        resultado = ler(funcao)
+        if isinstance(resultado, Exception):
+            self.erro(nome, resultado)
+
+    def imprimir(self, ano, mes):
+        print(f"COMPETENCIA {mes:02d}/{ano}")
+        print("UNIVERSO_OFICIAL_COLABS", len(self.universo))
+        if not self.universo:
+            print("UNIVERSO_OFICIAL", "nao sei")
+
+        amostra = set()
+
+        for nome, (u, a) in sorted(self.medidas.items()):
+            uc = {cid for cid, d in u}
+            ac = {cid for cid, d in a}
+            ud = {(cid, d) for cid, d in u if d is not None}
+            ad = {(cid, d) for cid, d in a if d is not None}
+            amostra |= ac
+
+            print(
+                nome,
+                "universo_colabs", len(uc),
+                "casos_colabs", len(ac) if uc else "nao sei",
+                "universo_dias", len(ud),
+                "casos_dias", len(ad) if ud else "nao sei",
+            )
+
+        if not self.medidas:
+            print("RESULTADO", "nao sei")
+
+        for (nome, tipo, local), quantidade in sorted(self.erros.items()):
+            print("ERRO", nome, tipo, local, "quantidade", quantidade)
+
+        if self.erros:
+            print("COBERTURA", "PARCIAL; resultados faltantes nao sei")
+
+        return amostra
+
+
+# app/ponto/services/fechamento.py:167,342,413,991,1389
+# app/ponto/motor_calculo_v2.py:1127-1147
+def calcular_frota_empresa(s, colaboradores):
+    aps = {}
+    grades = {}
+    furos = {}
+
+    apurar_real = fechamento.apurar_por_fatia
+    grade_real = folha_export.grade_do_fechamento
+    juiz_split = mv.he_noturna
+
+    def observar_grade(mensal):
+        grade = grade_real(mensal)
+        grades[mensal.colaborador_id] = grade
+        return grade
+
+    def observar(
+        colab, ini, fim, batidas, escalas, celulas, montar_motor, **kwargs
+    ):
+        fatias = []
+        splits = {}
+        defaults = montar_motor.__kwdefaults__ or {}
+
+        with ExitStack() as pilha:
+
+            def montar(esc, inicio_fatia, fim_fatia):
+                motor = montar_motor(esc, inicio_fatia, fim_fatia)
+                calcular_real = motor.calcular_mes
+                split_real = motor._aplicar_he_noturna
+
+                def calcular(*args, **kw):
+                    resultado = calcular_real(*args, **kw)
+                    fatias.append((motor, esc, resultado))
+                    return resultado
+
+                def observar_split(periodo):
+                    def julgar(**insumos):
+                        resposta = juiz_split(**insumos)
+                        splits[id(periodo)] = SimpleNamespace(
+                            motor=motor,
+                            entrada=periodo.efetivo_entrada,
+                            saida=periodo.efetivo_saida,
+                            saida_bruta=periodo.saida,
+                            fim_base=periodo.saida_da_base_da_he,
+                            insumos=dict(insumos),
+                            resposta=resposta,
+                        )
+                        return resposta
+
+                    with patch.object(mv, "he_noturna", n
+
+[truncado em 20000 de 43082 caracteres]
 
 ## 19/12 05:11 · sessao d5877b5064b1 · - · - · origem=Ronald (tmux)
 
@@ -2058,28 +2508,4 @@ O contrato da troca exige dia normal com AN/intra e sem HE100. O contrato da fol
 
 Execução e incidência em produção [nao verificado].
 
-## 19/12 04:23 · sessao fea81b8a27be · - · - · origem=Ronald (tmux)
-
-**39 e 40 — corrigir os casos.** As duas escalas são cadastradas em 22h–07h, sem horários de pausa, com duração padrão de 60 minutos e flag False. Os ciclos são 6x1 e 12x36, ambos com empresa CLT declarada. `app/ponto/tests/test_regua_por_fatia_na_janela.py:115-152`; `app/escala/models.py:105-109,241-251,928-932`.
-
-- **6x1, 23/09:** E22h, S07h do dia seguinte. 420 minutos de janela noturna + 120 de prorrogação − 60 de pausa = 480 minutos trabalhados, integralmente noturnos. 480 ÷ 52,5 = **9,14 h**. L-032, L-035, CLT art. 73 §§1º e 5º, `app/docs/LEIS.md:82,85`; `x_2_respostas_ronald.txt:3`.
-- **12x36, 10/10:** E22h, S07h do dia seguinte. 420 minutos noturnos e 120 diurnos. A pausa sai primeiro dos diurnos, restando 480 trabalhados e 420 noturnos. 420 ÷ 52,5 = **8 h**. L-035, CLT art. 59-A, parágrafo único, `app/docs/LEIS.md:85`; `x_2_respostas_ronald.txt:3`.
-
-**Total devido pela regra: 17,14 h noturnas**, com indenização zero pela flag False e pausa pre-assinalada. `app/docs/LEIS.md:79,82`; `app/docs/CORTES.md:719`.
-
-Declarar expressamente os 60 minutos e a flag False nas duas fixtures e mudar `NOT_FATIA_A` para `round(480 / 52.5, 2)`. A soma passa a 17,14. Conservar a rejeição de 16 h, que continuaria sendo o resultado de aplicar a régua 12x36 às duas fatias. O controle isolado, o espelho e o PDF devem cobrar os mesmos valores novos, sem mudar tolerâncias. `app/ponto/tests/test_regua_por_fatia_na_janela.py:96-99,124-132,160-216`; `app/docs/LEIS.md:115,138`.
-
-**42 — corrigir o caso.** A CCT fictícia está inicialmente cadastrada com prorrogação True, e a escala 6x1/base12x36 tem E22h de 02/07 e S07h de 03/07. Modo duração derivado, 60 minutos por default, sem marcos e flag False. `app/chamados/tests/test_o317_b1_lavra_unica.py:615-638`; `app/escala/models.py:105-109,241-251,928-932`.
-
-- Antes da edição, `(540 − 60) ÷ 52,5 = 9,14 h`.
-- Após a edição que desliga a prorrogação, os 60 minutos saem dos 120 diurnos, deixando `420 ÷ 52,5 = 8 h`.
-
-`app/docs/LEIS.md:82,85`; `x_2_respostas_ronald.txt:3`; `app/chamados/tests/test_o317_b1_lavra_unica.py:674-685,706-712`.
-
-O passivo adicional é diurno, com escala 08h–17h, saída 17h02 e entrada 08h03 validada. `app/chamados/tests/test_o317_passivo_pela_porta.py:43,58-63,93-97,130-139,157-168`.
-
-Declarar os 60 minutos e a flag False no tipo noturno, corrigir 10,29 para 9,14 na asserção da lavra e manter 8 h após a nova apuração. Conservar todas as verificações da baixa, da lavra única e da ausência de reapuração no consumo do pedido coberto. `app/chamados/tests/test_o317_b1_lavra_unica.py:627-630,656-712`.
-
-As conclusões financeiras pressupõem a validade cadastral dos 60 minutos. Execução dos testes [nao verificado]. Nenhuma escrita realizada. [nao verificado]
-
-_4813 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4814 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
