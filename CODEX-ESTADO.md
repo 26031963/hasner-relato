@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 05:55** · publicado em **19/12/2026 05:55** (UTC-3)
+> Ultima resposta processada: **19/12/2026 05:57** · publicado em **19/12/2026 05:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 05:57 · sessao 4444c839d7e0 · - · - · origem=Ronald (tmux)
+
+**Bloqueio 3: descumprimento literal anterior à obra, com efeito financeiro novo no B1.** A ativação da flag histórica foi expressamente adiada até existir cadastro declarado por escala, com trilha. A f11 preserva esse adiamento em `UMA_PONTA`, mas altera o B1 inclusive quando a flag é verdadeira. `app/docs/LEIS.md:79`, `app/docs/PROMPTS.md:38,1153,3717`, `app/docs/BACKLOG.md:444-448,1538,2903`, `app/core/juizes.py:1262-1266`, `app/ponto/motor_calculo_v2.py:933-938`.
+
+A reafirmação de L-031 em 03/12 e a invariante do aval x_5, reiterada por x_4, exigem observar a flag na pausa não batida. O contrato V2 manda descontar o cadastro e zerar a indenização de B1. Falta decisão explícita conciliando esse B1 com a flag verdadeira enquanto a condição cadastral permanece pendente. `app/docs/PROMPTS.md:2901,3419,3700,3703-3704`, `app/docs/BACKLOG.md:2903`.
+
+### Quadro em minutos
+
+Exemplo 12x36 diurno de 720 minutos, previsto líquido 660, pausa nominal 60, sem janela ou feriado. Triplas `(trabalhado, desconto, indenização)`. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:27-91,167-198`.
+
+| Caso | Flag | L-031 literal | f11 | Main |
+|---|---|---|---|---|
+| B1 fixa | F | 660/60/0 | 660/60/0 | 720/0/60 |
+| B1 fixa | T | 720/0/60* | 660/60/0 | 720/0/60 |
+| B1 duração | F | 660/60/0 | 660/60/0 | 720/0/60 |
+| B1 duração | T | 720/0/60* | 660/60/0 | 720/0/60 |
+| Batida 58, fixa ou duração | F/T | 662/58/2 | 662/58/2 | 662/58/0 |
+| Batida 20, fixa ou duração | F/T | 700/20/40 | 700/20/40 | 700/20/40 |
+| Uma ponta fixa, sem validação | F | 660/60/0* | 720/0/60 | 720/0/60 |
+| Uma ponta fixa, sem validação | T | 720/0/60* | 720/0/60 | 720/0/60 |
+| Uma ponta duração | F/T | Depende do par julgado | Não produz `UMA_PONTA` | Depende do par julgado |
+
+Fontes: `app/docs/LEIS.md:79-82`, `app/docs/BACKLOG.md:1507,1516`, `app/ponto/juiz_batida.py:255-322,479-518,758-784,803-856`, `app/ponto/motor_calculo_v2.py:69,744-777,2054-2084,3282-3296`, `x_2_producao.patch` hunks dos métodos históricos comercial e 12x36. Execução [nao verificado].
+
+\* A política histórica registrada preserva os 720 minutos trabalhados quando o intervalo foi suprimido e indeniza 60. A redação geral de L-032 permitiria deduzir 60 e indenizar 60 numa leitura cumulativa, mas a combinação nova exige conciliação com B1 do V2 e o adiamento cadastral. `app/ponto/motor_calculo_v2.py:2054-2084`, `app/docs/LEIS.md:79,82`, `app/docs/BACKLOG.md:1507,2903`.
+
+Para o cadastro ajustado de 30 minutos e gozo de 20, a lei exige 10 minutos. A f11 conserva a main em jornada cadastrada superior a 360 minutos por `MINIMO_SUBLEGAL_AJUSTE_NAO_COMPROVADO`. Sem perfil, o mínimo histórico pode ser 60 e indenizar 40. Com perfil de 30, a tolerância histórica zera os 10. `app/docs/LEIS.md:80`, `app/ponto/juiz_batida.py:235-240,275-283,303-310,771-782,1131-1132`, `app/ponto/tests/test_intervalo_nucleo_f2.py:295-299`.
+
+### Universo da sombra
+
+Usar os períodos reais agrupados em `periodos_com_decisao_intervalo` por dia julgado. Para cada decisão `d` e cada pausa `q`, contar colaboradores distintos e dias distintos por competência, empresa, estado, modo, flag e classe.
+
+- B1 True candidato a divergência: `not d['conservar_main'] and q['estado']=='B1' and q['flag_indenizavel'] is True and q['desconto']>0 and q['deficit']==0`.
+- UMA_PONTA False determinada com indenização: `not d['conservar_main'] and q['estado']=='UMA_PONTA' and q['flag_indenizavel'] is False and q['deficit']>0`.
+- UMA_PONTA conservada: `d['conservar_main'] and q['estado']=='UMA_PONTA' and p.minutos_intrajornada_indenizada>0`, discriminando ambas as flags.
+- BATIDA e ABAIXO_PISO: comparar ambas as flags, `devido`, `desconto`, `deficit` e a classe `MINIMO_SUBLEGAL_AJUSTE_NAO_COMPROVADO`.
+
+A publicação existente fornece o mapa e os períodos, mas o texto de `--intervalos-f5` não inclui toda B1 fixa nem flag nos escalares R2. O censo completo usa a resposta em memória da porta existente. `app/ponto/calculador/alimentacao.py:95-108,705-728`, `app/ponto/management/commands/diff_calculador.py:301-328,542-569`.
+
+O histórico informa 921, 977 e 818 dias R2 com flag verdadeira. Caso todos tenham nominal de 60, preservar a presença devolveria respectivamente 55.260, 58.620 e 49.080 minutos de trabalhado. A restituição exata de indenização por flag e a incidência na f11 estão [nao verificado]. `x_3_leitura_f3.md`, seção 2, referências `x_1_custo.txt:179,349,518`.
+
+### Contrato f12
+
+A cura determinada de B1 e UMA_PONTA depende da resolução da incompatibilidade registrada. Manter a regra inequívoca da pausa batida curta sem tolerância, testar ambas as flags e preservar o piso de duas marcas. Os testes existentes cobrem B1 com flag verdadeira, déficit exato, uma ponta de 355 minutos com indenização zero e dois minutos de pausa com indenização 60. `app/ponto/tests/test_intervalo_nucleo_f2.py:168-172`, `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:179-198,210-273,461-465`, `app/ponto/tests/test_intervalo_reducao_f9.py:96-107`.
+
+O caso L-131 exige trabalhado de 240/105/135 e indenização de 0/0/30, ou 480 trabalhados e 30 indenizados no dia. O juiz posiciona o déficit após o último vão reconhecido. `app/docs/LEIS.md:154`, `app/ponto/juiz_batida.py:1059-1085`.
+
+Os mutantes devem derrubar a dependência indevida da flag na pausa batida, a tolerância restaurada, a nova indenização em UMA_PONTA de 355 minutos e a duplicação do déficit L-131. A decisão financeira determinada chega ao motor por `_consumir_intervalo`, e os leitores consomem o déficit entregue. `app/ponto/motor_calculo_v2.py:2138-2166`, `app/ponto/calculador/regras.py:866-875`, `app/ponto/services/dia_pago.py:202-211`.
+
+Leitura estática, sem gravação. Contagens atuais, execução dos REDs e dos mutantes [nao verificado].
 
 ## 19/12 05:55 · sessao baee23938702 · - · - · origem=Ronald (tmux)
 
@@ -2862,32 +2913,4 @@ Anexo BACKLOG.md:2661; cópia `app/docs/BACKLOG.md:2652`.
 
 **Destino: ARQUIVA SUPERADA.** Cura na origem implementada. O estoque segue o corte posterior L-130. `app/docs/LEIS.md:153`, `app/docs/CORTES.md:649`.
 
-## 19/12 04:48 · sessao 91c211756336 · - · - · origem=Ronald (tmux)
-
-### E4C-F5-FILA-OPUS — ARQUIVA FEITA
-
-Todos os cinco itens têm implementação e testes na cópia. [nao verificado]
-
-- **FEITO:** três fontes unificadas por `DecisaoPergunta.composta`. `app/chamados/models.py:4450,5150`, `app/chamados/services/pergunta_no_app.py:106`, `app/chamados/services/fio.py:240`. Testes `app/chamados/tests/test_e4c_f5_voltaA_sitios.py:45,55,67` e `test_e4c_f5_opus_models.py:88`.
-- **FEITO:** iteração em lotes com prefetch. `app/chamados/services/vigia_texto_resposta.py:11`, teste `app/chamados/tests/test_e4c_f5_contador_texto.py:89`.
-- **FEITO:** campo sem leitor removido. `app/chamados/management/commands/vigiar_fio_morto.py:294`, teste de ausência `app/chamados/tests/test_e4c_f5_contador_texto.py:71`.
-- **FEITO:** selo identifica variáveis renomeadas. `app/chamados/tests/test_e4c_f5_volta1_leem_o_ato.py:155,222,232`.
-- **FEITO:** comparação literal de caixa e espaços. `app/chamados/services/vigia_texto_resposta.py:23`, testes `app/chamados/tests/test_e4c_f5_contador_texto.py:41,52`.
-
-Avais e decisões registrados em `app/docs/RELATO-ARQUIVO.md:44476,44490` e `app/docs/RELATO.md:11852,13205,13214`. Execução das suítes [nao verificado].
-
-### ORFAS-VOLTOU — ABERTA COM RESTO
-
-- **FEITO:** trilhas do nascimento e reate. `app/chamados/models.py:3690`, `app/chamados/services/disputa_emissao.py:492`, testes `app/chamados/tests/test_emissao_reata_orfa.py:57,137,151,230,257,294,303`.
-- **FEITO:** porta canônica de reate e contador. `app/chamados/reconciliador.py:1842,1890`, `app/chamados/management/commands/reconciliar_chamados.py:113,132`, testes `app/chamados/tests/test_reconciliar_pergunta_orfa.py:53,61,114` e `test_selo_universo_reconciliador.py:70`.
-- **ABERTO:** publicação do contador no estado e RELATO. `app/docs/BACKLOG.md:2192`.
-- **SUPERADO:** layout inválido pela CODIGO-DOMINIO-VALIDO. `app/docs/BACKLOG.md:2181`, `app/folha/export.py:993`, `app/folha/tests/test_codigo_dominio_invalido.py:90,96`. Correção cadastral individual [nao verificado].
-- **ABERTO:** estancar o nascimento sem destino. `app/chamados/services/disputa_emissao.py:490`, teste que conserva órfã `app/chamados/tests/test_emissao_reata_orfa.py:137`.
-- **FEITO:** validação pela porta existente, inclusive órfã no cartão do pai. `app/chamados/services/fio.py:845`, teste `app/chamados/tests/test_raiz_disputa_acervo.py:133`.
-- **ABERTO:** destino terminal de todo estoque residual. `app/chamados/tests/test_raiz_disputa_acervo.py:174`, `app/chamados/services/vigia_fio.py:210`.
-- **ABERTO:** alinhamento do acervo pai/disputa. `app/docs/BACKLOG.md:2348`. Guarda existente em `app/chamados/models.py:185`, teste `app/chamados/tests/test_disputa_s127.py:58`.
-- **ABERTO:** critérios do corte de reabertura, queda do contador, quatro perguntas 72012–72015 validáveis e DIFF de dinheiro [nao verificado]. Funções reais `app/chamados/reconciliador.py:1842`, `app/chamados/services/fio.py:380`, `app/folha/services/vigia_txt.py:120`.
-
-**Resto:** Estancar nascimento sem destino, dar destino terminal ao estoque, alinhar pai/disputa, publicar vigia e provar queda, quatro validações e DIFF. `app/docs/CORTES.md:745-750`.
-
-_4824 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4825 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
