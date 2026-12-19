@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:38** · publicado em **18/12/2026 21:38** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:39** · publicado em **18/12/2026 21:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:39 · sessao 8745206e5a2c · LIMPEZA-3-ORIGEM-1212-2010 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar suite e RED, opus final com APROVA-DIFF | onde: bin/tests/test_copias_por_obra.sh:140
+
+Relatório completo em [r.md](/tmp/tmp.WUhvXlMqDh/r.md).
+
+## Cura entregue
+
+- **B1:** ressalva literal conforme a decisão, distinguindo rc 2, rc 3 e LEASE_PERDIDA. Linha 75 preservada. `.claude/skills/raias-e-pouso/SKILL.md:74-76`.
+- **B2:** função `linhas_vigentes` removida, leitura crua da seção, proibição das marcações e cinco mordidas acrescentadas. `bin/tests/test_copias_por_obra.sh:15-49`, `:115-137`.
+- **Referência:** somente o hash da linha 76 foi substituído. O composto contém 882 linhas, zero faltantes e zero excedentes. `bin/tests/claude_md_linhas.ref:312`.
+
+## RED observado
+
+| Estado | Juiz | RC |
+|---|---|---:|
+| `<pre>` de x_1 | Base | 0 — defeito |
+| `<pre>` de x_1 | Novo | 3 |
+| Ressalva antiga de B1 | Novo | 3 |
+
+Evidência em [r.md](/tmp/tmp.WUhvXlMqDh/r.md:11).
+
+**Mutante do selo:** retirada integral da guarda de marcação em `bin/tests/test_copias_por_obra.sh:28-33`. As cinco mordidas novas acusaram `deu verde` e o selo mutante terminou com rc 1.
+
+## Execução dos selos
+
+| Selo | RC | Mordidas vermelhas |
+|---|---:|---:|
+| `test_copias_por_obra.sh` | 0 | 13/13 |
+| `test_claude_md_regras_preservadas.sh` | 0 | 8/8 |
+
+As saídas de cada mordida e o aviso `Broken pipe` do segundo selo estão registrados em [r.md](/tmp/tmp.WUhvXlMqDh/r.md:35).
+
+HEAD permanece na base solicitada, com apenas os três arquivos autorizados modificados. Conferência registrada em [r.md](/tmp/tmp.WUhvXlMqDh/r.md:68).
+
+**Pendentes:** suite integral, certificação pelo Code, opus final e efeitos em produção [nao verificado]. [nao verificado]
 
 ## 18/12 21:38 · sessao 04ee604074a9 · PREVISTO-ZERADO-SEM-GUARDA · leitura · origem=Code
 
@@ -1693,21 +1730,4 @@ LEI-AKITA: origem=.claude/skills/raias-e-pouso/SKILL.md:74-76, testemunha=a pró
 
 Identidade Git da cópia e execução na sombra [nao verificado].
 
-## 18/12 20:47 · sessao f0337a98ae8f · APP-MENSAGENS-MSG-0 · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code adequar o duble do teste de memoria e conferir RED-CERTO | onde: app/chamados/tests/test_e4b_c4v11_memoria.py:88
-
-**Cura construída nos três arquivos autorizados.**
-
-O [r.md completo](/tmp/tmp.KetQxGq2mR/r.md) contém o diagnóstico, os nove casos de teste, a análise individual dos testes existentes e os dois mutantes. [nao verificado]
-
-- **C2:** consulta as cobranças vivas do dia pelos juízes existentes antes de emitir ou renascer uma cobrança. [reconciliador.py:1101](/home/ronald/wt-codex-app-mensagens-msg-0-203400/app/chamados/reconciliador.py:1101)
-- **E6:** prepara a fixture pelo cartório e confere as duas cobranças vivas e a eleição pelo C8 antes da fotografia. [test_envio_justificativa_unico.py:208](/home/ronald/wt-codex-app-mensagens-msg-0-203400/app/ponto/tests/test_envio_justificativa_unico.py:208)
-- **M1:** [retira a consulta nova](/tmp/tmp.KetQxGq2mR/m_sem_consulta_c2.patch). Deve fazer cair o RED das duas cobranças vivas e E7.
-- **M2:** [ignora o motivo](/tmp/tmp.KetQxGq2mR/m_sem_motivo_c2.patch). Deve fazer cair o controle da cobrança de outro assunto. [test_emissao_reemite_c2.py:171](/home/ronald/wt-codex-app-mensagens-msg-0-203400/app/chamados/tests/test_emissao_reemite_c2.py:171)
-
-**Bloqueio confirmado:** o teste isolado de memória retornou `ImportError` porque seu dublê do catálogo não disponibiliza `MOTIVOS`. O arquivo está fora do aval desta volta. [test_e4b_c4v11_memoria.py:88](/home/ronald/wt-codex-app-mensagens-msg-0-203400/app/chamados/tests/test_e4b_c4v11_memoria.py:88) [nao verificado]
-
-Sintaxe Python, `git diff --check` e `git apply --check` dos dois mutantes passaram. Suite Django, mordidas dos mutantes e aplicabilidade dos 17 mutantes anteriores **[nao verificado]**. [nao verificado]
-
-_4543 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
