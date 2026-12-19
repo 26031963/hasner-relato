@@ -1,7 +1,227 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:47** · publicado em **19/12/2026 04:46** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:48** · publicado em **19/12/2026 04:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:48 · sessao 91c211756336 · - · - · origem=Ronald (tmux)
+
+### E4C-F5-FILA-OPUS — ARQUIVA FEITA
+
+Todos os cinco itens têm implementação e testes na cópia. [nao verificado]
+
+- **FEITO:** três fontes unificadas por `DecisaoPergunta.composta`. `app/chamados/models.py:4450,5150`, `app/chamados/services/pergunta_no_app.py:106`, `app/chamados/services/fio.py:240`. Testes `app/chamados/tests/test_e4c_f5_voltaA_sitios.py:45,55,67` e `test_e4c_f5_opus_models.py:88`.
+- **FEITO:** iteração em lotes com prefetch. `app/chamados/services/vigia_texto_resposta.py:11`, teste `app/chamados/tests/test_e4c_f5_contador_texto.py:89`.
+- **FEITO:** campo sem leitor removido. `app/chamados/management/commands/vigiar_fio_morto.py:294`, teste de ausência `app/chamados/tests/test_e4c_f5_contador_texto.py:71`.
+- **FEITO:** selo identifica variáveis renomeadas. `app/chamados/tests/test_e4c_f5_volta1_leem_o_ato.py:155,222,232`.
+- **FEITO:** comparação literal de caixa e espaços. `app/chamados/services/vigia_texto_resposta.py:23`, testes `app/chamados/tests/test_e4c_f5_contador_texto.py:41,52`.
+
+Avais e decisões registrados em `app/docs/RELATO-ARQUIVO.md:44476,44490` e `app/docs/RELATO.md:11852,13205,13214`. Execução das suítes [nao verificado].
+
+### ORFAS-VOLTOU — ABERTA COM RESTO
+
+- **FEITO:** trilhas do nascimento e reate. `app/chamados/models.py:3690`, `app/chamados/services/disputa_emissao.py:492`, testes `app/chamados/tests/test_emissao_reata_orfa.py:57,137,151,230,257,294,303`.
+- **FEITO:** porta canônica de reate e contador. `app/chamados/reconciliador.py:1842,1890`, `app/chamados/management/commands/reconciliar_chamados.py:113,132`, testes `app/chamados/tests/test_reconciliar_pergunta_orfa.py:53,61,114` e `test_selo_universo_reconciliador.py:70`.
+- **ABERTO:** publicação do contador no estado e RELATO. `app/docs/BACKLOG.md:2192`.
+- **SUPERADO:** layout inválido pela CODIGO-DOMINIO-VALIDO. `app/docs/BACKLOG.md:2181`, `app/folha/export.py:993`, `app/folha/tests/test_codigo_dominio_invalido.py:90,96`. Correção cadastral individual [nao verificado].
+- **ABERTO:** estancar o nascimento sem destino. `app/chamados/services/disputa_emissao.py:490`, teste que conserva órfã `app/chamados/tests/test_emissao_reata_orfa.py:137`.
+- **FEITO:** validação pela porta existente, inclusive órfã no cartão do pai. `app/chamados/services/fio.py:845`, teste `app/chamados/tests/test_raiz_disputa_acervo.py:133`.
+- **ABERTO:** destino terminal de todo estoque residual. `app/chamados/tests/test_raiz_disputa_acervo.py:174`, `app/chamados/services/vigia_fio.py:210`.
+- **ABERTO:** alinhamento do acervo pai/disputa. `app/docs/BACKLOG.md:2348`. Guarda existente em `app/chamados/models.py:185`, teste `app/chamados/tests/test_disputa_s127.py:58`.
+- **ABERTO:** critérios do corte de reabertura, queda do contador, quatro perguntas 72012–72015 validáveis e DIFF de dinheiro [nao verificado]. Funções reais `app/chamados/reconciliador.py:1842`, `app/chamados/services/fio.py:380`, `app/folha/services/vigia_txt.py:120`.
+
+**Resto:** Estancar nascimento sem destino, dar destino terminal ao estoque, alinhar pai/disputa, publicar vigia e provar queda, quatro validações e DIFF. `app/docs/CORTES.md:745-750`.
+
+## 19/12 04:48 · sessao 39dbc46812d9 · - · - · origem=Ronald (tmux)
+
+### FIO-E0-V4-E4B — ABERTA COM RESTO
+
+- **FEITO** — backfill pela porta canônica, com planejamento pelo C19, reabertura pelo S143, registro append-only e fábrica/materializador. Código `app/chamados/management/commands/backfill_fio_morto_e4b.py:79-121,202-238`. Testes `app/chamados/tests/test_e4_backfill.py:117-145,167-184` e `test_e4_passivo.py:57-97`. Aval `app/docs/PROMPTS.md:2042,2075`.
+- **FEITO** — DRY padrão por competência, rollback, DIFF, relação de exportadas, guarda e revalidação. Código `app/chamados/management/commands/backfill_fio_morto_e4b.py:358-405,435-446,509-510,594-613,646-656`. Testes `app/chamados/tests/test_e4b_classe_e_memoria.py:733-798` e `test_e4b_c4_orm.py:668-687`.
+- **SUPERADO** — divergência de 116+112 dias entre tarefa e vigia, pela E3-TROCA-PELO-DIFF (`app/docs/PROMPTS.md:2078`, `app/docs/BACKLOG.md:2570`). O vigia consulta a tarefa em `app/chamados/services/vigia_fio.py:644-654`, testado em `app/chamados/tests/test_e3_leitores_c17_chamadores.py:174-198`. Contagem atual [nao verificado].
+- **SUPERADO** — pergunta de lei dos 42+3 dias pelo aval E4B-CLASSE-E-ALCANCE (`app/docs/PROMPTS.md:2075`, `app/docs/RELATO-ARQUIVO.md:46969`). Implementação `app/chamados/services/disputa_emissao.py:2102-2150`, testes `app/chamados/tests/test_e4_passivo.py:74-97`.
+- **ABERTO** — itens 18–19 permanecem no fim do programa, expressamente em `app/docs/PROMPTS.md:2141,2320,2326` e `app/docs/GRADE-MESTRA.md:765`. O apply dos 24 depende da COMP-PAGA (`app/docs/BACKLOG.md:2411`). Execução produtiva, DIFF atual, push e números atuais [nao verificado]. Funções reais `app/chamados/services/vigia_fio.py:524`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:365`.
+
+**Resto** — Itens 18–19 no fim do programa: DIFF das exportadas, autorização ! e apply/recalculo. (`app/docs/GRADE-MESTRA.md:765`, `app/docs/PROMPTS.md:2320,2326`)
+
+### GRADE-MESTRA — ARQUIVA FEITA
+
+- **FEITO** — documento por obra, nove casas, estados, contagem por balde, complementos por mãe e obsoletas separadas. `app/docs/GRADE-MESTRA.md:1-30,574,1608`, `bin/placar_grade.py:32-45,72-85,415-511`. Testes `bin/tests/test_grade_fonte_em_dados.py:146-175,608-656`.
+- **SUPERADO** — Markdown como fonte, pelo aval GRADE-FONTE-EM-DADOS (`app/docs/PROMPTS.md:3495,3551`). JSON com um registro por linha (`app/docs/GRADE-MESTRA.json:3-8`), Markdown gerado (`bin/placar_grade.py:520-550`). MAPA-20-DERIVADO declarado obsoleto em `app/docs/GRADE-MESTRA.md:1674`.
+- **FEITO** — escritor único do cabeçalho e placar, selo e caminho de publicação. `bin/placar_grade.py:520-550,722-746`, `bin/relato.sh:114-127,224,246,260-262`, `bin/tests/test_placar_grade.sh:8-21`, `bin/tests/test_grade_fonte_em_dados.py:289-332`.
+- A segunda passada histórica está registrada em `app/docs/GRADE-MESTRA.md:7`. O instrumento prova a existência das categorias, a amostra histórica, os logs e a publicação externa permanecem [nao verificado]. A manutenção em cada commit é conduta pela L-106, `app/docs/LEIS.md:134`. Cumprimento em todos os commits [nao verificado].
+
+## 19/12 04:47 · sessao bbe992f5a8be · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, R1–R4, tetos e suite | onde: app/chamados/reconciliador.py:1141
+
+## 1. Cura entregue
+
+- **D1.** A posse da trava é consultada antes da primeira leitura de `_ex`. Quem chega a `abrir` sem essa posse adquire a trava e relê o chamado. A recusa barata antecede o atomic. `app/chamados/reconciliador.py:1111-1152`.
+- **D2.** A função local `_vetada` reúne os vetos existentes. Quando B perde a condição de vivo, eles voltam a valer sob a trava, seguidos da consulta de cobrança viva. `app/chamados/reconciliador.py:1042-1108,1144-1152`.
+- **D3.** A classificação é atualizada nos dois sentidos. Se B passou a vivo, a costura prossegue pelo destino vigente. `app/chamados/reconciliador.py:1145-1152`.
+- **D6.** R1–R3 foram preservados integralmente. Os testes novos foram acrescentados depois deles. `app/chamados/tests/test_emissao_reemite_c2.py:402-441,496-587`.
+
+A chamada da régua permanece na origem, avaliada sob demanda, para preservar o censo AST existente. A conferência isolada desse censo em memória encontrou a ocorrência esperada. `app/chamados/reconciliador.py:1039,1104`, `app/chamados/tests/test_o261_veto_na_porta.py:186,292`.
+
+`abrir` continua sendo a porta de nascimento e renascimento. O reaponte permanece posterior ao atomic da emissão. `app/chamados/models.py:998-1024`, `app/chamados/reconciliador.py:1171,1215`.
+
+## 2. D5 — lavra no mesmo ato
+
+**A lavra pode invalidar a classificação mesmo com o Colaborador travado.**
+
+`julgar_celula` admite julgamento síncrono sob essa trava e o cartório pode executar `reconciliar` por dedup. `app/ponto/services/cartorio.py:2426-2447,2482,1113,1966`.
+
+Por isso, `_ctx_c2` registra a tentativa de lavra. Depois dela, o C2 relê B e recompõe a autorização, inclusive quando a tentativa levantou uma exceção capturada pelo contexto. `app/chamados/reconciliador.py:865,895,1162-1170`.
+
+Acrescentei um RED específico que simula a chamada síncrona do cartório utilizando as portas reais de lavra e encerramento. `app/chamados/tests/test_emissao_reemite_c2.py:557-587`. Execução PostgreSQL [nao verificado].
+
+## 3. D4 — conta de consultas
+
+Convenções da conta estática:
+
+- **G** — consultas dos gates comuns.
+- **E** — consultas adicionais dos vetos de emissão.
+- **V** — custo de reaplicar `_vetada(False)`.
+- **Q** — consulta C8 e eventual busca das outras cobranças.
+- **A** — preparação do contexto, `abrir` e costura, quando autorizados.
+
+`app/chamados/reconciliador.py:1042-1137,1159-1215`.
+
+| Caminho | Base | Entrega | Delta |
+|---|---:|---:|---:|
+| Recusa barata de emissão | Mesmo prefixo de gates | Mesmo prefixo | 0 |
+| B vivo, C já travado | 1 + G + 1 + A | 1 + G + A | −1 |
+| B continua vivo, C ainda livre | 1 + G + 1 + A | 1 + G + 4 + A | +3 |
+| Emissão, C já travado | 1 + G + E + 3 + Q + A | 1 + G + E + 2 + Q + A | −1 |
+| Emissão, C ainda livre | 1 + G + E + 3 + Q + A | 1 + G + E + 4 + Q + A | +1 |
+
+A conta considera uma execução sem tentativa de lavra, com o custo transacional equivalente ao caminho medido no anexo x_3. A consulta de protestos anteriormente feita na costura viva foi dispensada. `app/chamados/reconciliador.py:1068-1075,1141-1152`.
+
+Nos caminhos de mudança de estado:
+
+- **Vivo → terminal:** a emissão passa a pagar V e, se autorizada, Q.
+- **Terminal → vivo:** a releitura acrescenta uma consulta e dispensa Q.
+- **Tentativa de lavra:** acrescenta uma releitura, com reposição dos vetos se B perdeu a condição de vivo.
+
+`app/chamados/reconciliador.py:1144-1170`.
+
+**Teto 224:** a fixture cria os chamados pela porta que registra C antes da medição. A costura ordinária reutiliza essa posse, com delta estático de −1 por costura. `app/ponto/tests/test_selo_chokepoint_escrita.py:512-534`, `app/chamados/models.py:1157-1165`, `app/chamados/services/trava_do_colaborador.py:55-84`.
+
+**Teto 32:** o veto barato permanece anterior à aquisição da trava, com delta estático zero. `app/ponto/tests/test_selo_chokepoint_escrita.py:404-414`, `app/chamados/reconciliador.py:1111-1118`.
+
+Os dois tetos permanecem intactos. Resultado medido [nao verificado].
+
+## 4. RED-CERTO
+
+| Teste | Resultado exigido | Mutante | [nao verificado]
+|---|---|---|
+| RED A — B fecha por dedup | False, B resolvido, T único vivo, zero renascimentos | M1 |
+| RED B — B renasce durante a espera | True, pergunta costurada em B | M3 |
+| Controle — B continua vivo | Costura mesmo abaixo do piso e com T vivo | Controle |
+| RED C — B fecha sem T | False, B terminal, zero renascimentos | M2 |
+| RED da lavra síncrona | B terminal, T único vivo, zero renascimentos | M4 |
+
+`app/chamados/tests/test_emissao_reemite_c2.py:496,515,534,547,557`.
+
+O intercalador existente confirma a espera pela trava através de `pg_blocking_pids`. O primeiro encerramento permanece sem commit enquanto a segunda conexão lê o estado anteriormente confirmado. A trilha de renascimento é conferida diretamente em `LogAuditoria`. `app/chamados/tests/test_emissao_reemite_c2.py:327-384,466-493`.
+
+Os REDs A e C também verificam que o próprio gate admitiria o renascimento pelo marco de saída, evitando um teste verde por recusa independente da cura. `app/chamados/tests/test_emissao_reemite_c2.py:466-475`.
+
+Execução dos REDs e morte dos mutantes [nao verificado].
+
+## 5. Mutantes sobre a entrega
+
+Os quatro textos mutantes foram compilados em memória. Execução ORM [nao verificado].
+
+### M1 — retira a releitura sob C
+
+RED esperado em `test_RED_A_b_fecha_por_dedup_entre_leitura_e_trava`, pela transição indevida de renascimento. `app/chamados/tests/test_emissao_reemite_c2.py:486,496`.
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1142,8 +1142,6 @@
+         if not _ja_travado:
+             PerguntaDisputa.trava_do_colaborador(colab)
+             _era_costura = _costura_no_vivo
+-            _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
+-            _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
+             # Se perdeu a dispensa de emissao, os vetos antes dispensados voltam sob C.
+             if _era_costura and not _costura_no_vivo and _vetada(False):
+                 return False
+```
+
+### M2 — relê sem repor os vetos de emissão
+
+RED esperado em `test_RED_C_b_fecha_sem_outra_cobranca_e_o_piso_veta_renascimento`. A consulta C8 encontra o dia sem cobrança viva e o piso deixa de impedir o renascimento. `app/chamados/tests/test_emissao_reemite_c2.py:547`.
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1144,9 +1144,6 @@
+             _era_costura = _costura_no_vivo
+             _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
+             _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
+-            # Se perdeu a dispensa de emissao, os vetos antes dispensados voltam sob C.
+-            if _era_costura and not _costura_no_vivo and _vetada(False):
+-                return False
+         if not _costura_no_vivo and _outra_cobranca_responde():
+             return False
+ 
+```
+
+### M3 — elimina o sentido inverso
+
+RED esperado em `test_RED_B_b_renasce_entre_leitura_e_trava`, porque C8 veta a costura no próprio B renascido. `app/chamados/tests/test_emissao_reemite_c2.py:515`.
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1143,7 +1143,7 @@
+             PerguntaDisputa.trava_do_colaborador(colab)
+             _era_costura = _costura_no_vivo
+             _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
+-            _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
++            _costura_no_vivo = _era_costura and _ex is not None and _ex.status_local in VIVOS
+             # Se perdeu a dispensa de emissao, os vetos antes dispensados voltam sob C.
+             if _era_costura and not _costura_no_vivo and _vetada(False):
+                 return False
+```
+
+### M4 — elimina a revalidação após a lavra
+
+RED esperado em `test_RED_lavra_do_contexto_fecha_b_sob_a_trava`, pela possibilidade de renascimento de B após o encerramento síncrono. `app/chamados/tests/test_emissao_reemite_c2.py:557`.
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1159,15 +1159,6 @@
+         contexto = _ctx_c2(colab, dia, data_ctx, ao_tentar_lavra=_avisar_lavra)
+         # A lavra pode emitir ou reconciliar chamados no proprio ato, mesmo sob C.
+         # Revalida apos a tentativa, inclusive se a nomeacao do marco falhou.
+-        if tentou_lavrar:
+-            _era_costura = _costura_no_vivo
+-            _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
+-            _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
+-            if not _costura_no_vivo:
+-                if _era_costura and _vetada(False):
+-                    return False
+-                if _outra_cobranca_responde():
+-                    return False
+         ch_novo, _cr = ChamadoColaborador.abrir(
+             colaborador=colab, **_chave_c2,
+             defaults={
+```
+
+## 6. Verificações realizadas
+
+- Compilação em memória dos três arquivos alterados: OK.
+- Selo de memória: 2 testes OK, com ajuste exclusivo dos dublês. `app/chamados/tests/test_e4b_c4v11_memoria.py:89,115`.
+- Censo AST isolado da régua: ocorrência esperada preservada. `app/chamados/tests/test_o261_veto_na_porta.py:186,292`.
+
+Django, PostgreSQL, R1–R4, REDs ORM, mutantes executados, tetos medidos, suite integral e causalidade em produção [nao verificado]. [nao verificado]
+
+**LEI-AKITA** — origem=`app/chamados/reconciliador.py:953`, testemunha=`_ex` lido sob a trava em `:1145`, RED=`app/chamados/tests/test_emissao_reemite_c2.py:496`, quem-mais-le=reates por batida, emissão e encerramento de filho (`app/ponto/signals.py:245`, `app/chamados/services/disputa_emissao.py:498`, `app/chamados/signals.py:383`), juízes novos=0, padrão=escritor único.
 
 ## 19/12 04:47 · sessao 1c0b80c038fe · - · - · origem=Ronald (tmux)
 
@@ -1889,40 +2109,4 @@ A correção cabe em `app/colaboradores/services/drawer.py` e `app/colaboradores
 
 Cumprimento efetivo dos tetos 224 e 32 e execução do RED [nao verificado].
 
-## 19/12 04:02 · sessao bdf3f41f2cb3 · - · - · origem=Ronald (tmux)
-
-O laudo x_1 confirma uma janela de corrida no código. A condição necessária é que o derivador não encontre destino único e que o C2 execute sem a trava do colaborador previamente retida. `app/chamados/services/disputa_emissao.py:230-248`, `app/chamados/signals.py:383-403`, `app/chamados/reconciliador.py:1031-1032`.
-
-A ressalva importante é que o alertador grava `entrada_timestamp`. Se T corresponder à única entrada aberta, o desempate escolhe T e impede a passagem pelo C2. T pode contudo permanecer vivo depois do encerramento físico do turno quando ainda falta um marco de intervalo, pois o fechamento consulta a premissa da célula e a sobrevivência pelo C8. `app/ponto/management/commands/processar_alertas_turno.py:335-354`, `app/chamados/services/disputa_emissao.py:138-167`, `app/chamados/models.py:831-854`.
-
-O cartório possui produtor efetivo de fechamento por dedup, e `abrir` permite o renascimento posterior quando o irmão não tem identidade de turno demonstrável. `app/ponto/services/cartorio.py:1957-1984`, `app/chamados/models.py:1001-1024,1452-1464`, `app/chamados/juizes.py:2550-2552`.
-
-A ocorrência integral desse intercalamento em produção permanece [nao verificado]. Nenhum arquivo foi alterado e nenhum teste foi executado. [nao verificado]
-
-## 19/12 04:02 · sessao 76d1646a7d9a · - · - · origem=Ronald (tmux)
-
-- **2091 MODO-COMUM-PASSE-LIVRE-PELO-DIA — ADMIN**, outubro 0/0, novembro 1/3, dezembro 1/10. O juiz consulta a flag atual (`app/core/constants.py:13-18`), e a dívida de vigência está no `BACKLOG.md:2091`. Indeterminados não demonstram dano adicional.
-- **2135 REG-EXTERNA-FATO-DE-CHAO — ADMIN**, agosto 2/2, demais competências de maio a dezembro zero. A chamada omite `fato_de_chao` e o default efetivamente pula a guarda (`app/chamados/services/regularizacao_ext.py:67-73`, `app/ponto/registro_batida.py:203-210`). A saída legal já registrada é Pauta DP, `app/docs/BACKLOG.md:2135`.
-- **2151 E1-PREVISAO-24H — ADMIN**, maio–julho zero, agosto 1/15, setembro 1/6, outubro 1/15, novembro 1/16, dezembro 1/15. Validação na origem do cadastro (`app/escala/models.py:356-361`, `app/docs/BACKLOG.md:2151`).
-- **2155 E1-INTERMITENTE-PAR-LONGO — FECHA POR ZERO**, outubro–dezembro zero. `app/docs/BACKLOG.md:2155`.
-- **2163 MESA-VALIDA-SEM-BATIDA — AVISO**, outubro 38/88, novembro 25/46, dezembro 5/5. O escritor atual exige prova de materialização, desfaz a tentativa recusada e preserva o motivo (`app/chamados/services/materializacao.py:2185-2206,2236-2248`, `app/chamados/services/validacao.py:831-850,881-913`). A etiqueta ainda confia no carimbo histórico (`materializacao.py:948-976`), e Corrigir usa mensagem genérica (`acoes_disputa.py:449-453`). O juiz existente distingue falta de prova no slot (`app/chamados/services/vigia_carimbo.py:65-79`). Dano do escritor atual não isolado na medida [nao verificado].
-- **2358 FDS-C6-ESC12-SAIDA-NA-PAUSA — ADMIN**, outubro e novembro zero, dezembro 1/1. Fallback da pausa do template persiste (`app/ponto/turnos.py:1217-1237`), arquivo ocupado por MOTOR.
-- **2405 INVENTARIO-CLASSES-SEM-OBRA-T2 — AVISO** para AUS03, outubro 13/30, novembro 12/32, dezembro 18/45 incluindo ESC12 1 dia. A classificação de atestado em folga é intencional, enquanto a apuração respeita dias previstos (`app/docs/LEIS.md:123,185`, `app/escala/utils.py:1324-1353`, `app/ponto/motor_calculo_v2.py:2888-2915`). ESC12 ADMIN, CMP14 FALTA MEDIR (`app/docs/BACKLOG.md:2405`).
-- **2416 E4D-CONTRATO-ATO-FUTURO — FECHA POR ZERO**, outubro–dezembro zero. Compensação usa o máximo conforme contrato (`app/chamados/models.py:5231-5264`).
-- **2596 E4B-FILA-OPUS-C14 — ADMIN**, maio–setembro zero, outubro 1/1, novembro e dezembro zero. Guarda examina a carga do credor (`app/chamados/services/disputa_emissao.py:2124-2174`). 
-
-Todos os números constam do anexo x_5. Minutos, erro exportado e estado efetivo das competências [nao verificado]. Nenhuma dívida d4 reúne as três condições para abrir obra nova imediatamente (`CLAUDE.md:233-238`).
-
-## 19/12 04:01 · sessao 3664f3c3ede9 · - · - · origem=Ronald (tmux)
-
-**Dano demonstrável:** uma transição extra de B para `em_analise`, acompanhada de uma nota de sistema e possível cobrança adicional no celular. O renascimento pode devolver perguntas elegíveis à fila, mas exclui duplicatas carimbadas. A costura relê o estado do destino e recusa vincular pergunta viva a chamado terminal em competência aberta. `app/chamados/models.py:1121-1126,1544-1558,1600-1608,2992`, `app/chamados/catalogo/motor.py:113`, `app/chamados/services/fio.py:1033-1069`, `app/api/views.py:986-1013`.
-
-A escrita direta altera estado, urgência, carimbos e trilha. O receiver pode provocar nova lavra e recálculo mensal. A retenção financeira consulta a célula, cujos vereditos `furo` e `cobrado` são ambos acusadores. Alteração efetiva de dinheiro, minutos ou TXT [nao verificado]. `app/chamados/models.py:261-286,330-337`, `app/chamados/signals.py:216-241`, `app/ponto/portas/celula.py:1557-1577`, `app/folha/export.py:1482-1486`, `app/escala/models.py:1927-1928`.
-
-A hipótese específica de intervalo exige competência aberta. A cerca impede seu alcance à entregue ou trancada. Os motivos C1 anteriores seguem sujeitos à regra geral que permite renascimento em exportada. `app/chamados/reconciliador.py:926-948,1003,1035-1042,1101-1102`, `app/chamados/models.py:1095-1112`, `app/docs/LEIS.md:160-161`.
-
-**Contagem somente leitura:** aproveitar `trocas_de_estado_em_loop`, restringindo os pares de transição a `batida_ausente` encerrado por dedup de `turno_aberto` e depois renascido, com T ainda vivo no instante, mesmo colab-dia e ausência de fato novo. Contar eventos distintos de renascimento, colab-dias distintos e colaboradores distintos. A trilha de dedup contém dia e PK sobrevivente. `app/chamados/services/vigia_loop.py:20-58`, `app/chamados/models.py:748-751,849-854,1319-1322`.
-
-Essa medida quantifica o sintoma registrado. A trilha não contém o valor anteriormente lido de `_costura_no_vivo`, e a nota de renascimento serve a todos os emissores. A trilha também é best-effort. Contagem causal exata desse intercalamento e ocorrência efetiva em produção [nao verificado]. `app/chamados/models.py:327-333,1123-1126`, `app/core/observ.py:94-110`, `app/chamados/reconciliador.py:1031-1032`.
-
-_4802 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4805 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
