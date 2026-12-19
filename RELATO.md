@@ -807,6 +807,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:33 aval B3-SOLTA-ESPERA-COM-PRAZO-1812-2335 recebido (PROMPTS, CORTES.json, BACKLOG). DESPACHO B3-SOLTA-ESPERA-COM-PRAZO-1812-2335: conferencia do aval -> Codex verificador | porta da volta e gatilho da ESMERIL -> sessao
 - 23:35 B3-SOLTA-INSTAVEL volta_p8b LARGOU 23:35:00, carga 4.79/12.83/13.26. A porta antiga exigia zero sombra, e havia sombra de 1 CPU viva; a nova exige nenhum teste local e carga abaixo de 8 por 30 s, prazo 00:25 com PAREI. Nenhum job morto, teto e assercao intactos; a espera antiga sai sozinha (volta_p8b/lanca_b.sh)
 - 23:36 ESMERIL-DA-FABRICA volta_a10 armada: larga pelo rc=0 de logs/B3-SOLTA-INSTAVEL/pouso_*/r.rc, junta a main, volta, verificador e inteira; prazo 19/12 12:00 com PAREI
+- 23:38 colhido PISTA-PESO construtor_c6/r.rc (23:38 rc=0): verde pelo construtor, 464 linhas de producao e selo de 762; c6 9aecba1f7 na copia; verif_c6 e prova_c6 (16 mutantes) armados atras da B3, que mede tempo de selo
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -13736,6 +13737,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 23:38:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a6b324d1e9 (1496 car., na trilha privada)
 
 **18/12 23:29:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bbb873e110 (327 car., na trilha privada)
 
