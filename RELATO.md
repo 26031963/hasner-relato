@@ -1615,6 +1615,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 13:48 colhido ABONO-LE-O-CATALOGO volta_a8c/r.rc (13:47 rc=1): 28 vermelhos em 20926 testes; 3 ja curados na a8e, 24 sao vizinhos sem a semente do catalogo na tabela e 1 e o parametro sem leitor checar_parcial
 - 13:48 DESPACHO ABONO-LE-O-CATALOGO: a8f (semente unica nos testes vizinhos e saida do parametro) -> Codex construtor, sobre a a8e
 - 13:49 colhido ABONO-LE-O-CATALOGO construtor_a8f/r.rc (13:48 rc=0): parou sem diff, o brief esqueceu o chamador test_o261_e1_ausencia_rejeitada_devolve.py:123; reaberto como a8f2 na mesma copia, com o arquivo na lista
+- 13:51 superado INTERVALO-PRE-ASSINALADO-CONTRATO verif_f18/r.rc (13:51 rc=3): nao abriu; a f19 ja substituiu a f18
+- 13:51 superado INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f18/r.rc (13:51 rc=0): vale a f19
+- 13:51 aval LIBERA-B3-APP-MSG0-1912-1350 registrado; o disjuntor recusou o rearme pela sessao, falta o comando no terminal do Ronald; pouso_c22b pronto
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
 - 11:54 colhido ABONO-LE-O-CATALOGO laco_a7/r.rc (rc=0): DECIDIDO redesenhar, trava na origem em ausencia.py::gravar_tipo_ausencia, recusa dentro do julgamento sai, zero provado por eh_dia_trabalho; 0 pergunta de lei. DESPACHO ABONO-LE-O-CATALOGO: contrato da a8 -> Codex leitura
 - 11:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: 1a fatia PROPOSITOR -> Codex construtor quando houver vaga; propositor.py esta livre, test_medida_turno_do_par.py e da INTERVALO e a baixa nele espera o pouso dela
