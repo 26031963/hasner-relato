@@ -1,7 +1,138 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:52** · publicado em **18/12/2026 21:52** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:54** · publicado em **18/12/2026 21:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:54 · sessao fd1a3f4a1039 · ESCADA-PELA-COTA-1312-1825 · leitura · origem=Code
+
+RESUMO: achado | proximo: redesenhar a prova do disparo e do rearme | onde: bin/disjuntor.py:2932
+
+O LAÇO disparou corretamente. As duas conferências apontam `bin/disjuntor.py`, com cinco bloqueios em cada volta. A próxima construção depende da decisão do LAÇO conferida pelo Code. `x_1_laudo_c3.md:1`, `x_2_laudo_c2.md:1`, `CLAUDE.md:212-218`.
+
+## 1. Julgamento dos cinco bloqueios
+
+| Bloqueio | Classificação | Destino |
+|---|---|---|
+| B5 | Persistência do mesmo defeito da c2 | Bloqueia |
+| B6 | Regressão nova da cura de B1 | Bloqueia |
+| B7 | Regressão nova das classes B1 e B2 | Bloqueia |
+| B8 | Deficiência nova do selo da cura de B1 | Bloqueia |
+| B9 | Deficiência da cura de B4, da c2 | Bloqueia |
+
+A classificação decorre da comparação dos laudos com as transições e testemunhas da candidata. `bin/disjuntor.py:2932-2941`, `bin/tests/test_disjuntor.sh:740-778`, `bin/tests/test_hook_stop_vivo.sh:47-70`, `.claude/skills/paradas-e-avais/SKILL.md:14-15`, `CLAUDE.md:163-168`.
+
+**B5 — Regra vigente.** A skill ainda determina que a escada arma exclusivamente pela palavra. A contradição documental está provada e integra a lei operacional. Uma sessão pode seguir orientação incompatível com o comportamento do hook. Ocorrência efetiva dessa consequência [nao verificado]. `.claude/skills/paradas-e-avais/SKILL.md:14-15`, `CLAUDE.md:312-315`, `app/docs/PROMPTS.md:3895`.
+
+**B6 — Concorrência.** O Agent pode observar 97%, esperar pela trava enquanto o Stop dispara a 98% e posteriormente apagar esse novo disparo. As duas portas existem, e o escritor admite ambas as medidas. O próximo Stop pode pedir outro handoff, perdendo a identidade do disparo e invalidando uma entrega já feita. A mesma inversão pode ocorrer entre dois Stops. Perda de conteúdo do HANDOFF ou ocorrência em sessão real [nao verificado]. `bin/disjuntor.py:384-401`, `:2932-2941`, `:2963-2983`, `bin/statusline_cota.py:45-54`.
+
+**B7 — Persistência e aviso.** A falha de gravação conserva o estado anterior, enquanto `_b4_desarma` descarta a confirmação disponível em `_com_estado`. A sessão pode admitir outro Agent e, quando a cota voltar a 98%, liberar pelo handoff antigo. A técnica de reprodução por diretório sem permissão de escrita já existe no selo. Há ainda perda do AVISO quando a aquisição da trava ou a leitura do estado levanta exceção antes dele. A autorização fica desatualizada e o diagnóstico se perde. Ocorrência efetiva [nao verificado]. `bin/disjuntor.py:389-419`, `:2932-2947`, `:2978`, `:4507`, `bin/tests/test_disjuntor.sh:1175-1192`.
+
+**B8 — Selo insuficiente.** O mutante que desarma somente quando `medida is not None` atravessa as testemunhas descritas porque os casos de ilegibilidade começam com `b4_para` já removido. A expiração natural constitui caminho real para a ilegibilidade. Consequência do mutante, conservar autorização anterior e aceitar handoff vencido. A segunda lacuna permite trocar a remoção seletiva por `est.clear()`, com potencial perda das demais chaves do estado. Sobrevivência dos mutantes por execução [nao verificado]. `bin/disjuntor.py:2827`, `:2932-2941`, `:2978`, `bin/tests/test_disjuntor.sh:707-728`, `:740-778`.
+
+**B9 — Certificação falsa.** O caminho do hook é conferido antes de mudar para a cópia temporária. Depois, stdout vazio é aceito mesmo quando a execução falha. Também falta comparar a raiz viva na segunda modalidade do selo. A consequência é certificação sem execução comprovada ou consumo indevido do disparo real pelo selo. Ocorrência efetiva [nao verificado]. `bin/tests/test_hook_stop_vivo.sh:26`, `:47-75`, `bin/tests/test_disjuntor.sh:823-843`, `bin/disjuntor.py:2974-2983`.
+
+Nenhum dos cinco exige ampliar o aval. B6 e B7 envolvem observações efetivamente realizadas pelas portas existentes. A queda completamente invisível continua como saldo, conforme o PRINCÍPIO 7b. `CLAUDE.md:163-168`, `bin/disjuntor.py:2937`, `:2963`, `bin/statusline_cota.py:54`.
+
+## 2. Desenhos possíveis
+
+### (a) Manter o desarme persistido
+
+Sítios envolvidos:
+
+- `bin/disjuntor.py:367-421` — confirmar persistência e ordenar as transições.
+- `bin/disjuntor.py:2913-2951` — decisão e aviso do Agent.
+- `bin/disjuntor.py:2961-2983` — disparo, desarme e liberação pelo Stop.
+
+A leitura que fundamenta a transição precisa ocorrer sob a mesma trava nas duas portas. Comparar apenas `b4_para.desde` com o `agora` da chamada é insuficiente, pois esse relógio antecede a leitura da cota. Essa ordenação cura B6, mantendo a medida única para decisão e aviso. `bin/disjuntor.py:384-401`, `:4473`, `bin/hook_stop_fila1.py:1698-1700`.
+
+Cumpre a matriz em condições normais. B7 permanece se a gravação falhar definitivamente. Conferir `gravou` permite reconhecer o erro, porém a autorização antiga continua no disco. Impedir o Agent abaixo de 98% por esse motivo ampliaria a restrição autorizada. `bin/disjuntor.py:415-419`, `:2940-2941`, `app/docs/BACKLOG.md:3367`.
+
+### (b) Stop como único responsável pelo disparo, usando `resets_at`
+
+Retirar a transição de estado do Agent. O Stop conservaria no `b4_para` a identidade da janela semanal que originou o disparo, além de `desde`, e removeria o marcador ao observar a escada desarmada. `bin/disjuntor.py:2820-2838`, `:2930-2941`, `:2961-2983`.
+
+**Esse desenho cumpre as sete linhas literais da matriz de x_4**, inclusive a sequência em que Agent e Stop observam 3%. Elimina a dependência do Agent da trava e da gravação do estado B4. Ainda precisa serializar Stops concorrentes. `bin/tests/test_disjuntor.sh:688-737`, `bin/disjuntor.py:2963-2983`.
+
+Entretanto, **a troca de login não garante mudança de `resets_at`**. O escritor copia o valor recebido no payload. `session_id` e `hora` são dados de forense pelo contrato vigente. O leitor verifica apenas a validade temporal do reset. O valor efetivamente enviado pelo harness após troca de login [nao verificado]. `bin/statusline_cota.py:11-13`, `:45-54`, `bin/disjuntor.py:2820-2838`.
+
+Contraexemplo alcançável pelo escritor:
+
+1. 98%, reset R, disparo atendido.
+2. 97%, mesmo reset R, Agent passa.
+3. 98%, mesmo reset R, Stop encontra a autorização antiga.
+
+Essa alternativa reproduz B1 da c2. A matriz literal é insuficiente para certificar o rearme completo. `bin/statusline_cota.py:45-54`, `bin/disjuntor.py:2974-2978`, `bin/tests/test_disjuntor.sh:740-753`.
+
+### (c) Usar outra evidência existente
+
+| Evidência | Limitação |
+|---|---|
+| `hora` ou mtime da cota | Muda inclusive em atualizações sucessivas de 98%. Pode exigir outro handoff durante a mesma escada. `bin/statusline_cota.py:51-54` |
+| AVISO do Agent | Abaixo de 75% inexiste aviso numérico. A própria gravação da trilha pode falhar. `bin/disjuntor.py:222-233`, `:2944-2951` |
+| Transcript | O leitor existente de Agents cobre lançamentos assíncronos sem entrega e admite cauda incompleta. O Stop também pode chegar sem transcript. `bin/disjuntor.py:499-532`, `bin/hook_stop_fila1.py:1845-1848` |
+| Consumir `b4_para` após a liberação | Resolve o reaproveitamento de uma autorização já consumida, mas pode repetir o primeiro `siga` em Stops concorrentes ou perder a continuidade de uma escada ainda armada. `bin/disjuntor.py:2974-2983` |
+
+**Conclusão técnica.** Existe desenho sem gravação de estado pelo Agent que satisfaz a matriz literal. A prova do rearme completo, incluindo a queda observada exclusivamente pelo Agent, continua faltando nesse desenho. Dois históricos podem terminar com exatamente a mesma medida atual, reset, `b4_para` e handoff, embora somente um tenha admitido trabalho intermediário. `bin/statusline_cota.py:45-54`, `bin/disjuntor.py:2971-2983`.
+
+O redesenho deve começar por essa distinção, com o Stop como candidato a dono exclusivo do disparo. Sua aceitação depende de passar também o RED de B1 da c2. A solução definitiva sem essa dependência de persistência ainda está [nao verificado].
+
+## 3. MENOS-E-MAIS e ENTRADA-DE-OBRA
+
+**MENOS-E-MAIS:** aplica-se expressamente ao LAÇO. Três bloqueios nasceram da tentativa de persistir o desarme nas duas portas. Há motivo técnico para reconsiderar essa responsabilidade antes de acrescentar novas transições. `CLAUDE.md:175-180`, `bin/disjuntor.py:2930-2941`.
+
+**ENTRADA-DE-OBRA:**
+
+- **Já faz?** A escada pela palavra já existia. O acionamento pela cota é a entrega nova autorizada. `app/docs/BACKLOG.md:3367`.
+- **Quanto afeta?** Sessões afetadas, frequência das intercalações e duração das falhas [nao verificado]. O limite em colaboradores e minutos por competência dos cortes posteriores não fornece medida de impacto deste instrumento. `app/docs/CORTES.md:717`, `:724`.
+- **Cabe na origem?** Sim. O predicado, o leitor e as portas B4 já existem. `bin/disjuntor.py:2820-2838`, `:2913-2983`.
+
+A obra tem corte expresso e permanece dentro do seu dono original. `app/docs/BACKLOG.md:3367`, `app/docs/LEIS.md:59`, `:62`, `:146`.
+
+## 4. B9 — menor cura do selo
+
+Em `_dec`, exigir sucesso da execução e uma decisão recém-gravada na **trilha da raiz temporária existente**. Para o cenário neutro preparado pelo selo, cobrar silêncio acompanhado de `ALLOW fila 1 vazia`. O RC sozinho deixaria passar um hook que simplesmente executasse `exit 0`. `bin/tests/test_hook_stop_vivo.sh:43-44`, `:59-70`, `bin/hook_stop_fila1.py:144-154`, `:1921-1922`.
+
+Na fase de base ausente, tirar nova fotografia dos logs após o controle que deliberadamente modifica a raiz de prova e comparar após o selo, mantendo também a cobrança da ausência da base. `bin/tests/test_disjuntor.sh:839-843`.
+
+## 5. B5 — colisão com LIMPEZA
+
+**Espera o pouso da LIMPEZA.** Ela está na primeira posição da raia INSTRUMENTO, e a lei veda construção concorrente de obras sobre o mesmo arquivo. `app/docs/BACKLOG.md:9`, `:2967`, `app/docs/CORTES.md:768`, `.claude/skills/raias-e-pouso/SKILL.md:36-38`.
+
+Após esse pouso, corrigir a skill sobre a base atualizada e regenerar `claude_md_linhas.ref` no mesmo commit. B5 continua bloqueando o pouso da ESCADA. `bin/tests/test_claude_md_regras_preservadas.sh:118-138`, `CLAUDE.md:312-315`.
+
+O pré-requisito PETREA-CODEX também continua registrado. Seu pouso na main [nao verificado]. `app/docs/BACKLOG.md:2966`, `:3367`.
+
+## DECISÃO
+
+**REDESENHAR**
+
+## Brief do próximo construtor — DECISÕES
+
+- **D1 — Provar a identidade do disparo.** Avaliar primeiro a responsabilidade exclusiva do Stop. Exigir equivalência com o rearme observado pelas duas portas antes de aceitar a retirada da persistência do Agent. **RED:** 98 → liberação → 97 vista somente pelo Agent → 98, com reset absoluto fixo, exige handoff novo. **Mutante:** considerar suficiente a igualdade de `resets_at`. `bin/disjuntor.py:2930-2983`, `bin/tests/test_disjuntor.sh:617-619`, `:740-753`.
+- **D2 — Eliminar inversão temporal.** **RED:** atrasar uma observação desarmada enquanto outro Stop registra disparo posterior; o disparo posterior sobrevive. **Mutante:** apagar indiscriminadamente `b4_para` sob a trava. `bin/disjuntor.py:399-401`, `:2932`, `:2963-2983`.
+- **D3 — Preservar decisão e diagnóstico quando falha o estado.** **RED:** estado com autorização anterior, falha real de persistência ou aquisição da trava, Agent desarmado com AVISO e retorno posterior a 98% sem reaproveitar autorização velha. **Mutante:** descartar confirmação da gravação ou executar operação falível antes do AVISO. `bin/disjuntor.py:389-419`, `:2940-2947`, `bin/tests/test_disjuntor.sh:1175-1192`.
+- **D4 — Selar ilegibilidade e preservação de estado.** **RED:** disparo atendido, cota torna-se ilegível, Agent passa com AVISO, cota volta a 98% e exige novo handoff. Cobrar preservação de chaves alheias com `b4_para` presente. **Mutantes:** desarmar somente com medida legível; `est.clear()`. `bin/tests/test_disjuntor.sh:707-728`, `:740-778`.
+- **D5 — Certificar execução e isolamento do Stop.** **RED:** ambas as modalidades devem produzir decisão na trilha temporária e preservar os logs da raiz julgada. **Mutantes:** caminho copiado inexistente, `exit 0` sem decisão, `HOOK_STOP_RAIZ="$R"` somente na fase de base ausente. `bin/tests/test_hook_stop_vivo.sh:47-75`, `bin/tests/test_disjuntor.sh:823-843`.
+- **D6 — Atualizar a lei vigente após LIMPEZA.** **RED:** selo de preservação das regras acusa alteração legítima antes de atualizar a referência. **Mutante:** restaurar o texto de escada exclusivamente pela palavra após regenerar a referência correta. Conferência semântica contra o aval. `.claude/skills/paradas-e-avais/SKILL.md:14-15`, `bin/tests/test_claude_md_regras_preservadas.sh:116-138`.
+- **D7 — Preservar a entrega original.** Matriz integral, limiar inclusivo, palavra prioritária, passagem do Codex e guarda DIFF/apply. **RED e mutantes:** conservar as cobranças existentes contra igualdade, limiar estrito, freio gradual religado e ilegibilidade que arma. Retirar auxiliares órfãos que resultarem do redesenho. Selo integral verde, opus final e APROVA-DIFF. `bin/tests/test_disjuntor.sh:2389-2408`, `app/docs/LEIS.md:139`, `CLAUDE.md:172-174`, `:301`.
+
+Execução dos REDs, mutantes e selos [nao verificado]. A escolha do desenho e do encaixe é decisão técnica coberta pela lei existente. `.claude/skills/paradas-e-avais/SKILL.md:40-46`, `CLAUDE.md:219-227`.
+
+perguntas de lei: 0
+
+## 18/12 21:53 · sessao 11da010255ff · - · - · origem=Ronald (tmux)
+
+- **Escopo:** o aval de 10/12 continua autorizando a migração no motor dentro das quatro invariantes. O corte de 18/12 restringe o desenho a uma decisão no juiz declarado e uma leitura no motor. Não existe revogação literal por número de linha. Os sítios financeiros da seção 5 de x₁ perdem autorização para decidir autonomamente, mas seguem autorizados para retirar derivações próprias e transportar a resposta. (`app/docs/PROMPTS.md:3700,4013`; `app/docs/CORTES.md:767`; `CLAUDE.md:189-192`)
+
+- **Base noturna:** o histórico emprega base como árvore de comparação, em oposição às candidatas ainda em construção, e também como base da HE. A frase do aval não identifica um commit ou fórmula quantitativa. (`app/docs/RELATO.md:325,2913`; `app/docs/BACKLOG.md:2903`; `app/docs/PROMPTS.md:3718`). O código presente desconta noturno exclusivamente pela geometria dos intervalos (`app/ponto/motor_calculo_v2.py:1089-1107,2167-2178`). O histórico rejeitou pagar pausa inteiramente noturna e produzir N420 com T375 (`app/docs/RELATO.md:2934,2913`). Logo, jornada inteiramente noturna com desconto escalar determinável de 60 exige N360 em 22–05, enquanto jornada parcialmente noturna conserva a lacuna quantitativa.
+
+- **Cauda:** o precedente RAMO2 determina o resultado para pausa localizada na cauda, mas não determina distribuição de duração sem localização. (`app/docs/PROMPTS.md:3071`; `app/docs/LEIS.md:79-82,117`).
+
+- **Crédito aberto:** L-115 resolve saída posicional após pausa fechada, L-095 resolve lavratura única e L-131 resolve atribuição depois de vão reconhecido. Nenhuma responde à composição financeira com períodos previamente pagos em jornada aberta. (`app/docs/LEIS.md:115,154,158`; `app/ponto/motor_calculo_v2.py:2795-2857`).
+
+- **Déficit fundido:** zero ocorrência em x₄ permite registrar sem obra ou sonda nova pelo MENOS-E-MAIS. (`CLAUDE.md:175-180,233-239`; `app/docs/LEIS.md:154`).
+
+- **Brief:** `padrao=juiz unico` existe em `app/docs/GLOSSARIO.md:12` e `app/docs/PLANO-PADROES.md:58`. O caso col1023 06/11 e 12/11 deve conservar main porque é L-084, conforme corte posterior (`app/docs/PROMPTS.md:3996`; `app/docs/RELATO.md:10218`). As sete provas do laço c71 são obrigatórias (`app/docs/CORTES.md:767`), mas o registro disponível enumera sete sítios sem descrição integral das fixtures (`app/docs/RELATO.md:10340`). Valores exatos da main e detalhes desses casos [nao verificado].
 
 ## 18/12 21:52 · sessao 7a76e6661017 · - · - · origem=Ronald (tmux)
 
@@ -1257,203 +1388,4 @@ Nenhuma escrita executada.
 
 Identidade do commit, execução de concorrência e mutantes [nao verificado]. A cópia não contém metadados `.git`. [nao verificado]
 
-## 18/12 21:34 · sessao 37878f1a4363 · - · - · origem=Ronald (tmux)
-
-**Censo de travas.** São 55 chamadas diretas de produção a `travar_colaboradores_do_evento`. O helper já adquire Empresa antes de Colaborador quando inicia sem trava anterior. Se encontra Colaborador registrado, exige Empresa previamente registrada e na ordem correta. `app/ponto/services/fechamento.py:2373-2418`
-
-- **A:** ampliar exigência às bordas mantém a ordem apenas se todos os atos compostos forem abrangidos. Há inversão demonstrável na validação da foto (`app/api/foto_recebida.py:92-96` → `app/chamados/services/validacao.py:761`) contra o TXT (`app/folha/views.py:135,222` → `app/ponto/services/fechamento.py:1644,2405-2412`). Há ainda Agendamento → Empresa no espelhamento sob atomic externo (`app/ferias/models.py:444-449`) contra Empresa → Colaborador → Agendamento (`app/ferias/services.py:675-677,650-655`).
-- **B:** suprimir a exigência do helper permite as inversões acima. O helper já implementa a aquisição canônica quando ainda não existem travas registradas. `app/ponto/services/fechamento.py:2397-2418`
-- **C:** conservar a proteção apenas no escritor de competência cadastrada na guarda, utilizando os protocolos existentes nas respectivas portas. Competência cadastrada ainda livre exige serialização quando puder tornar-se entregue durante a operação. `app/ponto/services/fechamento.py:39-55,1106-1138,1978-1990`
-
-A resposta do app e da web usa o núcleo comum, cujo atomic de resposta termina antes da materialização da ausência. A existência de atomic externo altera essa condição. `app/api/views.py:2634`, `app/chamados/views.py:1316`, `app/chamados/services/disputa_emissao.py:1635-1709,1750`, `app/chamados/services/materializacao.py:1146`
-
-A batida grava o fato primeiro e agenda o recálculo serializado pelo commit. Adquirir Empresa antes da batida levaria a contenção ao próprio registro do fato. O custo novo permanece [nao verificado]. `app/ponto/registro_batida.py:226-243,267-277`, `app/ponto/services/fechamento.py:2312,2341-2348,2432-2439`
-
-**DECIDIDO PELA LEI COMP11-SEM-TRAVA-1712-1845: C.** O corte preserva a guarda da 09 e expressamente determina recálculo das competências abertas sem nova trava. `app/docs/CORTES.md:725`. Preservar também as exigências anteriores do estoque e da REGEN. `app/chamados/models.py:5416-5434`, `app/ponto/portas/regen_exportada.py:148`
-
-## 18/12 21:29 · sessao 0e52996e0129 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e suite, seguido de verificacao Opus | onde: app/ponto/services/esmeril_espelho.py:187
-
-Construção entregue. Os seis arquivos alterados passaram pela análise sintática. Os testes Django e a morte efetiva dos mutantes estão [nao verificado]. [nao verificado]
-
-## 1. Cura por função
-
-- **B1 — `assinaturas_do_colab`:** A6 acumula conjuntos de dias distintos por faixa de HE. A cardinalidade e a lista publicada passam a representar dias de jornada. `app/ponto/services/esmeril_espelho.py:187-207`.
-- **B2 — `assinaturas_do_colab`:** período sem resposta do juiz é descartado e contado. A porta pública histórica relê as batidas. `app/ponto/turnos.py:3027-3054,3156-3165`. As funções `anomalias_do_colab` e `anomalias_da_frota` publicam `periodos_sem_dia`. `app/ponto/services/esmeril_espelho.py:190-202,219-226,249-276`.
-- **B3 — `_completude`:** usa `turnos_do_colab(colab_id, None, None)`. A janela cobre todo o histórico apurável, incluindo a próxima abertura, com DNA diário, papéis da ata e vínculos. A entrada e o dia fornecidos a `_eh_abertura` vêm do mesmo turno julgado. `app/ponto/management/commands/reconciliar_fantasmas.py:69-125`, `app/ponto/turnos.py:1864-1961`.
-- **B4 — `handle`:** mantém a geração pelo dia do turno e pergunta K6 somente pelos dias adicionais. Os dois limites civis são expressos pela comparação do instante da entrada com a meia-noite local correspondente. Competência entregue recusa o lançamento adicional e incrementa o contador. `app/ponto/management/commands/marcar_abandono_provisorio.py:23-32,51-121`.
-- **B4b — `handle`:** a primeira passagem identifica os candidatos. A segunda adquire as travas de todas as empresas candidatas, ordenadas por PK, antes da primeira chamada a `garantir_ausencia`. O `atomic` abrange ambas as passagens e o rollback do dry-run. `app/ponto/management/commands/marcar_abandono_provisorio.py:22-24,69-128`, `app/folha/export.py:599-619`, `app/ponto/services/ausencia.py:75-85`.
-
-## 2. RED-CERTO
-
-| Caso | Resultado cobrado | Motivo previsto do RED na BASE |
-|---|---|---|
-| B1 — dois dias, três períodos | A6 ausente | A6 publica `[D1,D1,D2]`. `app/ponto/tests/test_esmeril_espelho.py:184-195` |
-| B1 — três dias, três períodos | A6 publica três dias | Controle existente. `app/ponto/tests/test_esmeril_espelho.py:154-168` |
-| B1 — três dias, quatro períodos | A6 publica `[D1,D2,D3]` | A6 publica quatro ocorrências. `app/ponto/tests/test_esmeril_espelho.py:197-204` |
-| B2 — retratação intercalada | Retrato da frota publicado, um período descartado e três dias em A6 | `KeyError` pela PK da entrada retratada pela porta real. `app/ponto/tests/test_esmeril_espelho.py:206-245` |
-| B3 — segunda, terça e quarta com marcos divergentes | Diagnóstico `2026-10-19 [E23:00 S07:00](ok)` pelo comando real | Pareamento com marcos fixos absorve a saída de quarta. `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:119-157` |
-| B4 — competência 10 entregue | 71h59: nenhuma. 72h: 21 e 22/10. Dia 24: 21, 22 e 23/10 | A BASE cria também 20/10. `app/ponto/tests/test_abandono_nucleo.py:117-125` |
-| B4 — competências 10 e 11 entregues | 71h59 e 72h: nenhuma. Dia 24: 21, 22 e 23/10 | A BASE cria três faltas aos 72h. `app/ponto/tests/test_abandono_nucleo.py:128-153` |
-| B4 — competências abertas | 72h: 20, 21 e 22/10 | Controle existente. `app/ponto/tests/test_abandono_nucleo.py:86-97` |
-| B4b — todas as faltas recusadas | As consultas reais a K6 ocorrem sob a trava da entrega | A retirada da aquisição antecipada deixa K6 sem trava. `app/ponto/tests/test_abandono_nucleo.py:128-153` |
-
-Execução e confirmação dos motivos dos REDs [nao verificado].
-
-## 3. Mutantes
-
-Todos os blocos abaixo passaram por `git apply --check --no-index` na cópia corrigida. Cada bloco deve ser aplicado independentemente para a certificação. Morte dos mutantes [nao verificado]. [nao verificado]
-
-### B1 — restaurar a contagem de períodos
-
-Caem `test_RED_A6_dois_dias_distintos_nao_acendem` e `test_RED_A6_tres_dias_com_periodo_repetido_listam_tres_dias`. `app/ponto/tests/test_esmeril_espelho.py:184-204`.
-
-```diff
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -185,7 +185,7 @@
-             pk_por_instante = {b.timestamp: b.pk for b in bs}
-             dia_por_pk = dia_das_batidas(c, ini, fim)
-             grandes = set()
--            he = collections.defaultdict(set)
-+            he = collections.defaultdict(list)
-             sem_dia = 0
-             for p in r.periodos:
-                 dia = dia_por_pk.get(pk_por_instante.get(p.entrada))
-@@ -197,7 +197,7 @@
-                 if (p.minutos_saida_antecipada or 0) > 180 or (p.minutos_atraso or 0) > 180:
-                     grandes.add(dia)
-                 if (p.minutos_extra or 0) >= 10:
--                    he[round(p.minutos_extra / 10)].add(dia)
-+                    he[round(p.minutos_extra / 10)].append(dia)
-             if medida is not None:
-                 medida['periodos_sem_dia'] = sem_dia
-             if len(grandes) >= 3:
-```
-
-### B2 — restaurar o acesso obrigatório à PK
-
-Cai `test_RED_retrato_com_entrada_retratada_entre_motor_e_juiz`. `app/ponto/tests/test_esmeril_espelho.py:206`.
-
-```diff
---- a/app/ponto/services/esmeril_espelho.py
-+++ b/app/ponto/services/esmeril_espelho.py
-@@ -188,7 +188,7 @@
-             he = collections.defaultdict(set)
-             sem_dia = 0
-             for p in r.periodos:
--                dia = dia_por_pk.get(pk_por_instante.get(p.entrada))
-+                dia = dia_por_pk[pk_por_instante[p.entrada]]
-                 # O juiz rele o historico: uma entrada pode ter sido retratada
-                 # entre a carga do motor e esta consulta.
-                 if dia is None:
-```
-
-### B3 — restaurar o pareamento com marcos fixos
-
-Cai `test_RED_diagnostico_usa_marcos_historicos_de_cada_turno`. `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:119`.
-
-```diff
---- a/app/ponto/management/commands/reconciliar_fantasmas.py
-+++ b/app/ponto/management/commands/reconciliar_fantasmas.py
-@@ -72,14 +72,14 @@
-     Janela = da abertura ate a proxima abertura; intervalo-volta e orfas-S do
-     mesmo turno entram (preserva a contagem all-S do desenho inline anterior).
-     Retorna (completo, marcos_str, esperado_s, n_saidas, motivo)."""
--    from ponto.turnos import turnos_do_colab
-+    from ponto.turnos import batidas_apuraveis, parear_turnos
-     # CLASSE D (censo-autoridades 27/07): esperado do DIA vem da FONTE UNICA
-     # TipoEscala.marcos_do_dia (override sabado-reduzido etc.), nao do horario
-     # cru — o cru exigia 2 saidas e fim padrao num dia de override sem
-     # intervalo, e o fantasma nunca era reconhecido. \`tem_int\` do caller vira
-     # fallback ignorado (mantido na assinatura pelos 2 call-sites).
-     # F4-CELULA-3A: DNA congelado da celula; fallback template
--    _, _hf_d0, _, _ = ec.marcos_do_dia(d0)
-+    _hi_d0, _hf_d0, _hii_d0, _hfi_d0 = ec.marcos_do_dia(d0)
-     # F2-OPCAO-A (21/08): a autoridade agora consome o intervalo como batida
-     # INTERNA do turno (marcos do historico) — saida de TURNO esperada
-     # e' sempre 1; contar a S do intervalo como saida era morfologia do
-@@ -88,7 +88,10 @@
-     esp = 1
-     # O247 (L-025): o historico inteiro, inclusive a proxima abertura, pela
-     # porta que alimenta o juiz com DNA por dia, papel da ata e vinculos.
--    turnos = turnos_do_colab(colab_id, None, None)
-+    bats = batidas_apuraveis(colab_id)
-+    _mi_d0 = tuple(x for x in (_hii_d0, _hfi_d0) if x) or None
-+    _mb_d0 = tuple(x for x in (_hi_d0, _hf_d0) if x) or None
-+    turnos = parear_turnos(bats, marcos_intervalo=_mi_d0, marcos_borda=_mb_d0)
- 
-     def _abre(t):
-         if t.entrada is None:
-```
-
-### B4 — apagar a proteção do alcance adicional
-
-Caem os dois R5 com competências entregues. `app/ponto/tests/test_abandono_nucleo.py:117-153`.
-
-```diff
---- a/app/ponto/management/commands/marcar_abandono_provisorio.py
-+++ b/app/ponto/management/commands/marcar_abandono_provisorio.py
-@@ -94,11 +94,6 @@
-                 # So o alcance adicional precisa perguntar K6.
-                 alcancado_antes = (instante_e < limite_civil
-                                    and instante_e < timezone.make_aware(datetime.combine(dia, time.min)))
--                if not alcancado_antes:
--                    mes, ano = competencia_do_fato(colab, dia)
--                    if competencia_entregue(colab.empresa_id, mes, ano):
--                        ignorados_entregue += 1
--                        continue
-                 # B5-F1 (04/09): PORTA UNICA. O `bot` e' o usuario real
-                 # desta porta e vira ator na trilha P14.
-                 _, criada = _garantir_ausencia(
-```
-
-### B4b — retirar somente a aquisição antecipada
-
-Mutante complementar para isolar a ordem das travas. Cai a asserção de K6 sob trava em `test_RED_R5_competencias_10_e_11_entregues_sob_trava`. `app/ponto/tests/test_abandono_nucleo.py:128-153`.
-
-```diff
---- a/app/ponto/management/commands/marcar_abandono_provisorio.py
-+++ b/app/ponto/management/commands/marcar_abandono_provisorio.py
-@@ -73,8 +73,6 @@
-         # O atomic abrange todo o comando (inclusive o dry-run). Trava todas
-         # as empresas candidatas, em ordem, antes de a porta de ausencia
-         # adquirir a primeira trava de colaborador.
--        for empresa_id in sorted({colab.empresa_id for colab, _, _, _ in abandonos}):
--            travar_entrega(empresa_id)
- 
-         for colab, instante_e, data_e, dias_ausente in abandonos:
- 
-```
-
-## 4. Catracas e selos existentes
-
-Conferência estática, em memória, sem Django:
-
-- Primeira catraca: diferenças vazias nos dois sentidos. `app/ponto/tests/test_contract_no_batida_date.py:410-456`.
-- Segunda catraca: 9 pareadores, 51 derivações, A1=6, B1=48. Identidades, multiplicidades, composição e `CLASSIFICAR` coincidiram com os registros. `app/core/tests/test_medida_turno_do_par.py:526-558,624-630`.
-
-O teste existente de A6 que exigia duplicidade passou a exigir ausência da assinatura com somente dois dias distintos. `app/ponto/tests/test_esmeril_espelho.py:184-195`.
-
-Devem ser conferidos também os diagnósticos de completude e retratação, os testes de paridade e os selos de concorrência do abandono. `app/ponto/tests/test_completude_marcos_do_dia.py:50-99`, `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:119-137`, `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:71-117`, `app/ponto/tests/test_lost_update_ausencia_c5.py:136-183,379-411`, `app/ponto/tests/test_lost_update_ausencia_c7.py:72-93`. Resultados [nao verificado].
-
-## 5. Fila de x_1
-
-Os três itens seguem na fila, sem intervenção nesta volta.
-
-| Item | Sítio |
-|---|---|
-| Fila 1 — mapa parcialmente ausente | `app/ponto/management/commands/diff_calculador.py:215-229,278-299` |
-| Fila 2 — autópsia agrupa jornadas distintas | `app/ponto/management/commands/e6_piso_autopsia.py:84-106` |
-| Fila 3 — hora da tentativa offline | `app/api/views.py:751-756`, `app/api/views_core.py:739-744` |
-
-## 6. LEI-AKITA
-
-LEI-AKITA: origem=três sítios corrigidos acima, testemunha=turnos_do_colab e competencia_entregue, RED=casos da seção 2, quem-mais-le=censo fechado do brief, juizes novos=0, padrao=juiz unico.
-
-Autoridades utilizadas em `app/ponto/turnos.py:1864-1880,3027-3054` e `app/folha/export.py:668-707`. Escrita pela porta existente `app/ponto/services/ausencia.py:714-723`.
-
-**Entrega ao Code para certificar.** Suíte, RED-CERTO, impacto financeiro e verificação final Opus [nao verificado]. [nao verificado]
-
-_4558 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4560 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
