@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 08:49** · publicado em **19/12/2026 08:50** (UTC-3)
+> Ultima resposta processada: **19/12/2026 08:54** · publicado em **19/12/2026 08:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 08:54 · sessao 432728457493 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: verde | proximo: abrir construtor_c1b | onde: bin/tests/test_censo_antes_da_vaga.sh:696
+
+**A. Conferência do aval**
+
+- **BO:** C19 corresponde ao juiz `tarefa_do_dia`. O limiar de três voltas do Codex confere. O anexo x_2 registra aprovação às 03:22, zero bloqueios e B3 LIVRE. `app/core/juizes.py:313`, `bin/disjuntor.py:152`, `logs/BO-ROTULO-TERCEIRO-VOCABULARIO/PROXIMO.md:2-5`. A contagem exata de 20.748 testes, as três reprovações individuais e os quatro leitores na candidata são [nao verificado]. A liberação permanece válida, com a junção sujeita ao rito.
+- **SELOS:** 423,4 s excedem o teto em 3,4 s. Conferem os 168 mutantes, oito origens, oito controles, quatro lotes e teto de 420 s. A p9 espera o pouso. `bin/tests/test_censo_antes_da_vaga.sh:33-34`, `bin/suite_impacto_host.sh:25-26`, `logs/B3-SOLTA-INSTAVEL/PROXIMO.md:1-2`.
+- **REGISTRO:** confirmados 469 na GRADE, 278 na tabela histórica e 242 em PENDENTES. O risco de perda da cauda existe. **A opção A confere.** `app/docs/GRADE-MESTRA.md:23`, `app/docs/BACKLOG.md:2978`, `app/core/juizes.py:494,770,1073`, `bin/gerar_backlog.py:119-140`.
+
+A cópia documental antecede a coleta x_2. Identidade Git [nao verificado]. Os registros posteriores fornecidos sustentam a decisão. `app/docs/RELATO.md:1-5`, `app/docs/BACKLOG.md:1528,2715`.
+
+**B. Brief**
+
+Cabe integralmente no item 2, com uma correção de remissão: os barateamentos estão em **x_4, seção 3**.
+
+- D1 preserva os recibos vigentes. `bin/tests/test_censo_antes_da_vaga.sh:654-701`.
+- D2 exige isolar também o `HOME` consultado pelos leitores e transportá-lo pelo protocolo do forno. `bin/disjuntor.py:4494,4785`, `bin/tests/test_censo_antes_da_vaga.sh:439-447,493-496,534`.
+- D3 preserva caminhos, atributos e conferência. `bin/tests/test_censo_antes_da_vaga.sh:241-247,290-328`.
+
+Os três mutantes adicionais de prova do próprio selo cabem como ensaios separados, conservando o inventário de 168. `bin/tests/test_censo_antes_da_vaga.sh:34,157-158,2238-2251`.
+
+**C. Lei**
+
+Nenhuma oposição de mérito. O corte literal resolve a restrição anterior nos seus limites. Permanecem o rito da pétrea, a prova integral, o pouso próprio e uma bateria de host por vez. `CLAUDE.md:208-225,293-299`, `app/docs/CORTES.md:709,720,727`, `app/docs/BACKLOG.md:3328`, `app/docs/LEIS.md:133,149`.
+
+O item 3 autoriza construir o contrato da seção 5 de x_5. Preservam-se a fonte única, a ordem viva e as condições de baixa da L-118. `app/docs/LEIS.md:140-142,146`, `CLAUDE.md:11-32`.
+
+**D. Pronto verificável**
+
+- **BO:** junção, inteira verde, convergência dos leitores do C19 e pouso. `app/core/juizes.py:313`, `CLAUDE.md:146-169`.
+- **SELOS:** rc=0, 184 unidades completas, 168 mutantes mortos e tempo dentro de 420 s sob carga normal. Ganho da cura [nao verificado]. `bin/tests/test_censo_antes_da_vaga.sh:140-161`, `bin/suite_impacto_host.sh:25-60`.
+- **REGISTRO:** zero obras perdidas, zero vínculos órfãos, saldo idêntico ao PENDENTES e zero estados divergentes. Retenção e reversão da publicação também verificáveis. `bin/gerar_backlog.py:63-140`, `bin/placar_grade.py:542-549`, `bin/gerar_inventario.py:531-563,669-695`.
+
+perguntas de lei: 0
 
 ## 19/12 08:49 · sessao a799a76cce98 · - · - · origem=Ronald (tmux)
 
@@ -2482,55 +2518,4 @@ index 664394b16..e0253c353 100644
 
 LEI-AKITA: origem=app/ponto/turnos.py::parear_turnos, testemunha=escala/alimentacao.py::vinculo_do_dia, RED=app/ponto/tests/test_col129_teto_vira_lista.py, quem-mais-le=ninguem, juizes novos=0, padrao=juiz unico.
 
-## 19/12 07:52 · sessao 98e7829c9896 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde 1 | proximo: homologação pelo Code e opus | onde: app/ponto/motor_calculo_v2.py:2189.
-
-## Diff entregue
-
-```diff
-@@ -2185,10 +2185,11 @@ class MotorBase:
-         if not pagos:
-             return
-         pagos = sorted(pagos, key=lambda p: p.entrada)
--        dobra = self._feriado_dobra_no_dia(dia)
--        if dobra:
-+        dobra = False
-+        if self._feriado_dobra_no_dia(dia):
-             partes = sorted(pagos + creditos, key=lambda p: p.entrada)
-             self._escrever_dobra_do_dia(partes, reapuracao=True)
-+            dobra = True
-```
-
-A pergunta ao juiz ocorre uma única vez na função. O indicador da reapuração nasce no ramo positivo e alimenta o leitor em `app/ponto/motor_calculo_v2.py:2199`.
-
-## Evidência executada
-
-- **RED da base** — uma violação em `app/ponto/motor_calculo_v2.py:2191`.
-- **Entregue** — `violacoes_da_dobra` devolveu `[]` (`app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:180`).
-- **Mutante** — uma violação, com o motivo `chamada do escritor sem o juizo positivo do dia`, em `app/ponto/motor_calculo_v2.py:2191`.
-
-A função pura foi executada com Python 3, utilizando o universo de fontes do próprio selo (`app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:264`).
-
-## Mutante
-
-Restaura a pergunta indireta que o selo rejeita.
-
-```diff
--        dobra = False
--        if self._feriado_dobra_no_dia(dia):
-+        dobra = self._feriado_dobra_no_dia(dia)
-+        if dobra:
-             partes = sorted(pagos + creditos, key=lambda p: p.entrada)
-             self._escrever_dobra_do_dia(partes, reapuracao=True)
--            dobra = True
-```
-
-## Fechamento
-
-- Único arquivo alterado — `app/ponto/motor_calculo_v2.py:2188`.
-- Zero juízes novos. Zero testes novos. [nao verificado]
-- `git diff --check` limpo. Ausência de `__pycache__` conferida.
-- Suíte Django e homologação final [nao verificado]. [nao verificado]
-
-_4888 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4889 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
