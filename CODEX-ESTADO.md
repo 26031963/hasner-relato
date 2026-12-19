@@ -1,7 +1,88 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:21** · publicado em **19/12/2026 13:21** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:26** · publicado em **19/12/2026 13:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:26 · sessao 0e68889bda01 · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: fechar a ordem dos tipos no materializador de disputas | onde: app/chamados/management/commands/backfill_fio_morto_e4b.py:467
+
+## 1. Achado D2
+
+O backfill do fio morto também pode lançar ausências de vários colaboradores dentro da mesma transação.
+
+- O `atomic` abrange o lote inteiro e seu laço de execução. `app/chamados/management/commands/backfill_fio_morto_e4b.py:467,488,539`.
+- Os colaboradores já são travados antecipadamente, por coleção. `app/chamados/management/commands/backfill_fio_morto_e4b.py:322-327,475`.
+- O materializador percorre todas as perguntas prontas de cada disputa. Seus blocos atômicos ficam aninhados na transação do lote. `app/chamados/services/materializacao.py:2376-2385,2465-2491`.
+- O ramo `declara_falta` admite os códigos `falta` e `atestado`, determinados pela resposta. `app/chamados/services/materializacao.py:1071,1087,1881-1882`; `app/chamados/models.py:4676-4679`.
+
+Portanto, existe alcance transacional de vários colaboradores e dois códigos de tipo, sem ordenação dos códigos. A existência dessas perguntas no acervo atual está [nao verificado].
+
+A condição de parada de D2 impede concluir a construção nesta volta.
+
+## 2. Censo D2 até a parada
+
+| Escritor ou chamador | Colaboradores por transação | Códigos de tipo | Evidência |
+|---|---:|---:|---|
+| Abandono | N | 1, falta | `app/ponto/management/commands/marcar_abandono_provisorio.py:22,79,104` |
+| Regularização de turno | 1 | 1, falta | `app/ponto/services/regularizacao.py:87,109-117` |
+| Porta de ausência da IA | 1 | 1 | `app/core/views_ia.py:999-1002` |
+| Espelho de férias, por agendamento | 1 | 1, férias | `app/ponto/services/ausencia.py:1582,1632` |
+| Rederivação de minutos, por linha | 1 | 1 | `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:136,171` |
+| Cadastro de tipo, por chamada | 0 | 1 | `app/ponto/services/ausencia.py:2005-2030` |
+| **Backfill do fio morto** | **N** | **Até 2, em ordem variável** | `app/chamados/management/commands/backfill_fio_morto_e4b.py:467,488,539`; `app/chamados/services/materializacao.py:1087,1882` |
+| **Validação inline de disputa** | **1** | **Até 2, em ordem variável** | `app/chamados/views_cobrar.py:214-226`; `app/chamados/services/validacao.py:862` |
+
+O restante do censo, incluindo os chamadores indiretos de férias e as transações dos escritores de projeção, ficou [nao verificado] pela parada de D2.
+
+## 3. Contraexemplo adicional
+
+Dois lotes de empresas distintas podem percorrer perguntas em ordens diferentes.
+
+| Transação A | Transação B |
+|---|---|
+| Trava seus colaboradores | Trava seus colaboradores |
+| Trava o tipo `falta` | Trava o tipo `atestado` |
+| Espera pelo tipo `atestado` | Espera pelo tipo `falta` |
+
+O cadastro possui código globalmente único, e a admissão usa trava exclusiva da respectiva linha. `app/ponto/models.py:582`; `app/ponto/services/ausencia.py:94`.
+
+Esse ciclo sobreviveria à antecipação das travas de colaboradores prevista em D1. Reprodução e SQLSTATE `40P01` [nao verificado].
+
+## 4. D4 — Dublê sem banco
+
+Confirmada a incompatibilidade em `app/ponto/tests/test_cobparc_marco_no_periodo.py:49-64`.
+
+Outros dois sítios encontrados na busca simulam cobertura vazia:
+
+- `app/ponto/tests/test_feriado_um_juiz.py:382-383`.
+- `app/ponto/tests/test_razao_sobra_fechamento.py:121-126`.
+
+Não encontrei outra ocorrência direta com cobertura não vazia e `parciais_vigentes` simulado. Exercícios indiretos [nao verificado].
+
+## 5. Diff, RED e M10
+
+**Diff vazio.** A cópia permanece na base `e62b880fcd813250033f89bfc5f2124f93c47883`, com `git status --short` vazio.
+
+RED e M10 ficaram suspensos pela condição de parada de D2. Nenhum teste novo foi escrito ou executado. [nao verificado]
+
+Mutante M10 previsto pelo contrato, apresentado apenas como remoção conceitual da cura D1:
+
+```diff
+-        PerguntaDisputa.trava_na_ordem([colab.pk for colab, _, _, _ in abandonos])
+```
+
+O teste que deverá matá-lo é a corrida de dois colaboradores solicitada para `app/ponto/tests/test_abono_a4_portas.py`. Implementação, RED e morte do mutante [nao verificado].
+
+## 6. Contratos existentes
+
+- O rollback integral e o dry-run são exigidos em `app/ponto/tests/test_lost_update_ausencia_c5.py:379-410`.
+- A ordem crescente das travas é exigida em `app/ponto/tests/test_lost_update_ausencia_c7.py:72-93`.
+- Os recortes de abandono e a guarda de competências entregues são exigidos em `app/ponto/tests/test_abandono_nucleo.py:86-162`.
+
+Execução e compatibilidade dessas provas com a cura futura [nao verificado].
+
+**LEI-AKITA** — origem `app/ponto/management/commands/marcar_abandono_provisorio.py:23`, testemunha `app/chamados/models.py:3239-3287`, RED pendente, quem-mais-le censo D2 parcial, juízes novos 0, padrão juiz único.
 
 ## 19/12 13:21 · sessao a67e93a21998 · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -2041,71 +2122,4 @@ O cadastro pode ser alterado por superusuário ou por quem possui `editar_ausenc
 
 A regressão funcional sobre o DP é demonstrável condicionalmente. A tela oferece minutos para atraso e saída antecipada e a nova combinação seria recusada. `app/templates/ponto/lancar_ausencia.html:68`, x_3 §1. Frequência efetiva, distribuição por porta e confirmação atual dos dois tipos [nao verificado]. O x_5 termina antes do quadro D.
 
-## 19/12 12:22 · sessao 4a2ab95ff21f · ABONO-LE-O-CATALOGO · sonda · origem=Code
-
-RESUMO: bloqueia 1 | proximo: obter a saída compacta completa e a seção 6 de x_1 | onde: bin/codex_pergunta.sh:952.
-
-**A medida está incompleta.** O wrapper limita o dado raspado a 300.000 bytes e o trecho recebido termina no cabeçalho `competencia=0045-06`. (`bin/codex_pergunta.sh:952,979`, `saída:6261`).
-
-As referências `saída:N` numeram o dado fornecido a partir de `sonda_leitura`, inclusive linhas em branco.
-
-### 1. Competências sem TXT vigente
-
-Cada par representa ausências/colaboradores.
-
-| Competência | Universo | A | B | C | União | Saída |
-|---|---:|---:|---:|---:|---:|---|
-| 0026-03 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 24–49 |
-| 0026-04 a 0026-09 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 51–211 |
-| 0026-10 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 213–238 |
-| 0026-11 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 240–265 |
-| 0026-12 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 267–292 |
-| 0027-01 a 0045-05 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 294–6259 |
-
-Em cada uma das 231 competências com quadro completo, a distribuição é:
-
-| Estado | A | B | C | União |
-|---|---:|---:|---:|---:|
-| Aprovada | 0/0 | 0/0 | 0/0 | 0/0 |
-| Aguardando documento | 0/0 | 0/0 | 0/0 | 0/0 |
-| Aguardando decisão | 0/0 | 0/0 | 0/0 | 0/0 |
-| Rejeitada | 0/0 | 0/0 | 0/0 | 0/0 |
-| Outros | 0/0 | 0/0 | 0/0 | 0/0 |
-
-Fonte — `saída:24–6259`. Demais competências [nao verificado].
-
-### 2. Competências entregues alcançadas pela v6
-
-| Medida | Resultado |
-|---|---|
-| Janelas entregues no universo geral | 7 (`saída:12`) |
-| Competências alcançadas pela v6 | [nao verificado] |
-| Células alcançadas | [nao verificado] |
-| Colaboradores alcançados | [nao verificado] |
-| Acervo inválido nas entregues | [nao verificado] |
-
-### 3. Tipos ativos SUPRIME com flag parcial
-
-Códigos e respectivas contagens de ausências [nao verificado]. O cabeçalho informa 27 tipos, dos quais 26 ativos (`saída:7`).
-
-### 4. Condição de pouso [nao verificado]
-
-**Cumprimento [nao verificado].** A seção 6 de `x_1` não foi localizada na cópia.
-
-O código permite identificar as responsabilidades pelas correções:
-
-- **Cadastro do tipo:** administrador autorizado a editar ausências, responsável por código, efeito e flag parcial. `app/ponto/views_tipos_ausencia.py:19–20,64–94`.
-- **Ausência:** administrador responsável por corrigir tipo, período e minutos do lançamento. `app/ponto/services/ausencia.py:767–811`.
-
-Lista do DP por tipo e competência, com contagens de aprovadas e demais estados [nao verificado].
-
-### 5. Consistência da sonda
-
-- **Achado:** 48.078 janelas empresa-competência, abrangendo de `0026-03` a `2029-09`. `saída:11–13`.
-- Das 231 competências integralmente exibidas, 227 têm universo vazio. `saída:24–6259`.
-- A causa do ano `0026` e eventual defeito de seleção da sonda [nao verificado].
-- O defeito comprovado é o truncamento da entrega, que impede aferir a condição de pouso. `bin/codex_pergunta.sh:952`, `saída:6261`.
-
-Nenhuma contradição aritmética comprovada nos quadros completos. A consistência do restante da medida [nao verificado].
-
-_5021 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5022 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
