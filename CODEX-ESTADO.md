@@ -1,7 +1,112 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:22** · publicado em **19/12/2026 16:21** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:24** · publicado em **19/12/2026 16:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:24 · sessao 99d525e5590a · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/escala/tests/test_leituras_vinculo_do_dia.py:35
+
+[Diff completo dos seis arquivos](</tmp/tmp.JPr9KgUxJq/vinculo-de-hoje-fora-do-censo.diff>), incluindo o teste novo. [nao verificado]
+
+## Decisões implementadas
+
+- **D1.** Uma chamada a `vinculos_dos_dias` por janela em cada leitor. `app/colaboradores/views.py:2383`, `app/escala/services/impacto_troca.py:42`, `app/escala/management/commands/celulas_contra_o_template.py:37`.
+- **D2.** Trabalho, marcos e rótulo vêm do vínculo do dia. O vínculo ativo permanece no cabeçalho. Preservada a precedência de AgendaDia. `app/colaboradores/views.py:2386`, `app/templates/colaboradores/partials/agenda_modal.html:25`, `:106`, `:130`.
+- **D3.** Furos anteriores apurados pelo dono do dia, excluindo dias sem dono. Herança da âncora preservada e docstring atualizada. `app/escala/services/impacto_troca.py:8`, `:36`, `:42`.
+- **D4.** Universo de todas as células geradas de trabalho, com contador próprio `celulas_sem_dono`. Preservado o formato consumido pelo placar. `app/escala/management/commands/celulas_contra_o_template.py:33`, `:81`, `bin/placar_code.sh:262`.
+- **D5.** Modal e impacto movidos para `HOJE`, com motivos. Contador movido para `CURADOS`. Asserções preservadas. `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:44`, `:96`, `:124`, `:362`.
+- **D6.** Alterações restritas aos leitores e testes. Caminho de gravação do histórico preservado. `app/colaboradores/services/vinculo.py:376`.
+- **D7.** Sete testes novos, relógio congelado, vínculos reais e geração pela porta real. A fixture verifica também a ausência de células nos dias necessários ao RED. `app/escala/tests/test_leituras_vinculo_do_dia.py:35`, `:72`, `:74`.
+
+## Testes existentes [nao verificado]
+
+| Teste | Compatibilidade preservada | [nao verificado]
+|---|---|
+| `colaboradores/tests/test_agenda_modal.py:46` | Rota, sete dias, navegação e restrição de acesso. |
+| `colaboradores/tests/test_j2_politica_dp.py:61` | Gate de leitura do DP. |
+| `escala/tests/test_horarios_por_dia.py:282` | Horário específico de sábado. |
+| `colaboradores/tests/test_troca_escala_porta.py:50` | Contagem anterior e posterior, troca futura, aviso e histórico. |
+| `escala/tests/test_foto_nao_apaga_o_ciclo.py:83` | Contradição do ciclo e exclusão de células editadas. |
+| `escala/tests/test_foto_nao_apaga_o_ciclo.py:119` | Contador de folgas com marcos. |
+
+Compatibilidade avaliada por leitura estática. Execução pendente [nao verificado].
+
+## RED-CERTO
+
+Resultados esperados para certificação pelo Code [nao verificado].
+
+| Teste novo em `app/escala/tests/test_leituras_vinculo_do_dia.py` | Motivo do RED | Mutante |
+|---|---|---|
+| `:93` | Segunda perde o horário anterior. | M1 |
+| `:106` | Quarta sem dono recebe resposta do ativo. | M1 |
+| `:113` | A lista inclui dias sem dono e perde a segunda-feira. | M2 |
+| `:122` | Acusa células coerentes e perde a contradição do vínculo anterior. | M3 |
+| `:132` | A célula órfã deixa de entrar na sua conta própria. | M3 |
+| `:166` | Ausência da carga em lote no impacto. | M2 |
+| `:169` | Ausência da carga em lote no contador. | M3 |
+
+A medição de queries envolve a execução real do carregador em ambas as janelas. `app/escala/tests/test_leituras_vinculo_do_dia.py:140`.
+
+## Mutantes
+
+Os três blocos passaram em `git apply --check --recount --unidiff-zero`.
+
+**M1 — modal volta ao vínculo ativo.** Testes esperados em RED nas linhas 93 e 106 do arquivo novo. [nao verificado]
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -2354 +2353,0 @@
+-    from escala.alimentacao import vinculos_dos_dias
+@@ -2383 +2381,0 @@
+-    donos = vinculos_dos_dias((colab.pk, d) for d in datas)
+@@ -2386 +2384 @@
+-        dono = donos[(colab.pk, d)]
++        dono = escala_ativa
+```
+
+**M2 — impacto volta ao vínculo ativo.** Testes esperados em RED nas linhas 113 e 166. [nao verificado]
+
+```diff
+diff --git a/app/escala/services/impacto_troca.py b/app/escala/services/impacto_troca.py
+--- a/app/escala/services/impacto_troca.py
++++ b/app/escala/services/impacto_troca.py
+@@ -27 +26,0 @@
+-    from escala.alimentacao import vinculos_dos_dias
+@@ -42 +40,0 @@
+-    donos = vinculos_dos_dias((colaborador.pk, d) for d in dias)
+@@ -45 +43 @@
+-        dono = donos[(colaborador.pk, d)]
++        dono = ec
+```
+
+**M3 — contador volta ao template do vínculo ativo.** Testes esperados em RED nas linhas 122, 132 e 169. [nao verificado]
+
+```diff
+diff --git a/app/escala/management/commands/celulas_contra_o_template.py b/app/escala/management/commands/celulas_contra_o_template.py
+--- a/app/escala/management/commands/celulas_contra_o_template.py
++++ b/app/escala/management/commands/celulas_contra_o_template.py
+@@ -31,2 +31,2 @@
+-    from escala.alimentacao import vinculos_dos_dias
+-    from escala.models import CelulaDia
++    from escala.models import CelulaDia, EscalaColaborador
++    vs = {v.colaborador_id: v for v in EscalaColaborador.objects.filter(ativa=True).select_related('tipo_escala')}
+@@ -37 +36,0 @@
+-    donos = vinculos_dos_dias((cel.colaborador_id, cel.data) for cel in celulas)
+@@ -40 +39 @@
+-        dono = donos[(cel.colaborador_id, cel.data)]
++        dono = vs.get(cel.colaborador_id)
+```
+
+## Prova executada
+
+- `python3 -m py_compile` dos cinco arquivos Python alterados, rc 0.
+- `git diff --check`, rc 0.
+- Checagem reversa do diff completo, rc 0.
+
+Suíte, RED e morte dos mutantes aguardam certificação pelo Code [nao verificado]. [nao verificado]
 
 ## 19/12 16:22 · sessao bf72f82d3ec1 · - · - · origem=Ronald (tmux)
 
@@ -1962,147 +2067,4 @@ Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`. `py_c
 
 LEI-AKITA: origem=app/colaboradores/views.py:3168, testemunha=app/colaboradores/mixins.py:322, RED=app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:31, quem-mais-le=censo do brief, juizes novos=0, padrao=Policy Enforcement Point
 
-## 19/12 15:39 · sessao 70bf9f4d9013 · ABONO-LE-O-CATALOGO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e suite | onde: app/ponto/tests/test_abono_a4_portas.py:589
-
-**ABONO-LE-O-CATALOGO — a9**
-
-[Diff completo, incluindo a migration 0082](</tmp/tmp.Ay2RM8Agg0/abono-a9.diff>).
-
-`python3 -m py_compile` passou nos 16 arquivos indicados. `git diff --check` passou. A aplicabilidade dos dez mutantes foi conferida com `git apply --check --recount --unidiff-zero`. [nao verificado]
-
-Suite, RED em execução e resultado dos mutantes: [nao verificado]. [nao verificado]
-
-### Decisões
-
-| Decisão | Entrega |
-|---|---|
-| D1 | Trava comum nas três portas. `app/ponto/services/ausencia.py:1623`, `:1717`, `:1746`. |
-| D2 | Transação nas três portas e preservação da recusa por dia com Pauta. `app/ponto/services/ausencia.py:1586`, `:1648`, `:1705`, `:1741`. |
-| D3 | Conferência simples, retorno sem trava quando não há escrita e releitura após a trava. `app/ponto/services/ausencia.py:1620`, `:1714`, `:1743`. |
-| D4 | Migration 0082 com os três filtros, dependência da 0081 e reversão `noop`. Produção com zero linhas a alterar conforme o brief [nao verificado]. `app/ponto/migrations/0082_semente_desconta_parcial.py:1`. |
-| D5 | Ambos os tipos passam a DESCONTA. `app/ponto/catalogo/ausencias.py:90`. |
-| D6 | Conflito restante `suspensao` e lista exata dos três tipos que descontam. `app/ponto/tests/test_contract_rotulo_x_efeito.py:9`, `app/ponto/tests/test_rotulo_x_efeito.py:9`, `app/ponto/tests/test_catalogo_ausencias.py:36`. |
-| D7 | Semente deriva os códigos da 0082. Retirados os quatro ajustes artificiais dos testes. `app/ponto/tests/semente_tipos_ausencia.py:11`, `app/ponto/tests/test_lost_update_ausencia_c12.py:17`, `app/ponto/tests/test_lost_update_ausencia_c13.py:17`, `app/ponto/tests/test_ausencia_tipo_rejulga.py:19`, `app/ponto/tests/test_ausencia_doc_na_tela.py:15`. |
-| D8 | Corridas de remarcação, cancelamento admin e espelho pelo cancelamento DP, com duas conexões e cartório ativo. `app/ponto/tests/test_abono_a4_portas.py:532`, `:589`, `:604`, `:619`. |
-| D9 | Admissão dos dois tipos e prova dos filtros e da idempotência da migration. `app/ponto/tests/test_abono_le_catalogo.py:128`, `:139`. |
-| D10 | Fora do diff os leitores e as demais portas reservadas. `app/ponto/services/dia_decidido.py:512`, `app/folha/export.py:169`, `:1201`, `app/ponto/services/regularizacao.py:19`, `app/ponto/services/justificativa.py:159`. |
-| D11 | A busca estática não encontrou outra asserção explícita que fixe os dois efeitos antigos. Suite [nao verificado]. | [nao verificado]
-
-### RED-CERTO — mutantes
-
-Resultados esperados, pendentes de execução pelo Code.
-
-**1. Trava em apagar.** Deve falhar `test_remarcar_ferias_contra_lancamento_na_mesma_competencia`. A remarcação pode adquirir o fechamento antes da entrega. `app/ponto/tests/test_abono_a4_portas.py:589`.
-
-```diff
-diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -1717 +1716,0 @@
--    _travar_donos(colab.empresa_id, colab.pk)
-```
-
-**2. Trava em rejeitar.** Deve falhar `test_cancelamento_admin_contra_lancamento_na_mesma_competencia`. Para o cenário futuro escolhido, a base pode completar o cancelamento sem formar o ciclo. A prova exige a ordem das consultas capturadas, inclusive antes da primeira trava de Ausência. `app/ponto/services/cartorio.py:2438`, `app/ponto/tests/test_abono_a4_portas.py:584`, `:604`.
-
-```diff
-diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -1746 +1745,0 @@
--        _travar_donos(colab.empresa_id, colab.pk)
-```
-
-**3. Trava em espelhar.** Deve falhar `test_espelho_inativo_contra_lancamento_na_mesma_competencia`. O cancelamento DP alcança a exclusão pelo espelho. `app/ferias/services.py:674`, `app/ponto/tests/test_abono_a4_portas.py:619`.
-
-```diff
-diff --git a/app/ponto/services/ausencia.py b/app/ponto/services/ausencia.py
---- a/app/ponto/services/ausencia.py
-+++ b/app/ponto/services/ausencia.py
-@@ -1623 +1622,0 @@
--    _travar_donos(colab.empresa_id, colab.pk)
-```
-
-**4. Filtro por efeito.** Deve falhar `test_migration_corrige_so_suprime_parcial_dos_dois_codigos`, pois alteraria ABONA e contaria atualizações redundantes de DESCONTA. `app/ponto/tests/test_abono_le_catalogo.py:145`.
-
-```diff
-diff --git a/app/ponto/migrations/0082_semente_desconta_parcial.py b/app/ponto/migrations/0082_semente_desconta_parcial.py
---- a/app/ponto/migrations/0082_semente_desconta_parcial.py
-+++ b/app/ponto/migrations/0082_semente_desconta_parcial.py
-@@ -14 +14 @@
--        codigo__in=CODIGOS, efeito='suprime', parcial=True,
-+        codigo__in=CODIGOS, parcial=True,
-```
-
-**5. Filtro por parcial.** O mesmo teste deve falhar ao alterar o SUPRIME integral. `app/ponto/tests/test_abono_le_catalogo.py:147`.
-
-```diff
-diff --git a/app/ponto/migrations/0082_semente_desconta_parcial.py b/app/ponto/migrations/0082_semente_desconta_parcial.py
---- a/app/ponto/migrations/0082_semente_desconta_parcial.py
-+++ b/app/ponto/migrations/0082_semente_desconta_parcial.py
-@@ -14 +14 @@
--        codigo__in=CODIGOS, efeito='suprime', parcial=True,
-+        codigo__in=CODIGOS, efeito='suprime',
-```
-
-**6. Filtro por código.** O mesmo teste deve falhar ao alterar `declaracao`. `app/ponto/tests/test_abono_le_catalogo.py:142`.
-
-```diff
-diff --git a/app/ponto/migrations/0082_semente_desconta_parcial.py b/app/ponto/migrations/0082_semente_desconta_parcial.py
---- a/app/ponto/migrations/0082_semente_desconta_parcial.py
-+++ b/app/ponto/migrations/0082_semente_desconta_parcial.py
-@@ -14 +14 @@
--        codigo__in=CODIGOS, efeito='suprime', parcial=True,
-+        efeito='suprime', parcial=True,
-```
-
-**7. Catálogo de atraso.** Deve falhar `test_MORDE_nenhum_conflito_NOVO`. `app/ponto/tests/test_contract_rotulo_x_efeito.py:21`.
-
-```diff
-diff --git a/app/ponto/catalogo/ausencias.py b/app/ponto/catalogo/ausencias.py
---- a/app/ponto/catalogo/ausencias.py
-+++ b/app/ponto/catalogo/ausencias.py
-@@ -90 +90 @@
--    'atraso': (DESCONTA, 'Atraso - sem abono', False, False, True, DIA_UNICO, False),
-+    'atraso': (SUPRIME, 'Atraso - sem abono', False, False, True, DIA_UNICO, False),
-```
-
-**8. Catálogo de saída antecipada.** Deve falhar o mesmo teste. `app/ponto/tests/test_contract_rotulo_x_efeito.py:21`.
-
-```diff
-diff --git a/app/ponto/catalogo/ausencias.py b/app/ponto/catalogo/ausencias.py
---- a/app/ponto/catalogo/ausencias.py
-+++ b/app/ponto/catalogo/ausencias.py
-@@ -91 +91 @@
--    'saida_antecipada': (DESCONTA, 'Saida antecipada - sem abono', False, False, True, DIA_UNICO, False),
-+    'saida_antecipada': (SUPRIME, 'Saida antecipada - sem abono', False, False, True, DIA_UNICO, False),
-```
-
-**9. Escrita da migration.** Deve falhar `test_semente_migrada_admite_saida_antecipada_e_atraso_por_minutos` com cadastro recém-migrado sob o mutante, e também `test_migration_corrige_so_suprime_parcial_dos_dois_codigos`. `app/ponto/tests/test_abono_le_catalogo.py:128`, `:139`.
-
-```diff
-diff --git a/app/ponto/migrations/0082_semente_desconta_parcial.py b/app/ponto/migrations/0082_semente_desconta_parcial.py
---- a/app/ponto/migrations/0082_semente_desconta_parcial.py
-+++ b/app/ponto/migrations/0082_semente_desconta_parcial.py
-@@ -13,3 +13 @@
--    return TipoAusencia.objects.filter(
--        codigo__in=CODIGOS, efeito='suprime', parcial=True,
--    ).update(efeito='desconta')
-+    return 0
-```
-
-**10. Correção da semente dos testes.** Deve falhar `test_semente_recompoe_catalogo_apos_esvaziamento`. `app/ponto/tests/test_abono_a4_portas.py:364`.
-
-```diff
-diff --git a/app/ponto/tests/semente_tipos_ausencia.py b/app/ponto/tests/semente_tipos_ausencia.py
---- a/app/ponto/tests/semente_tipos_ausencia.py
-+++ b/app/ponto/tests/semente_tipos_ausencia.py
-@@ -16 +16 @@
--            efeito='desconta' if codigo in descontam and efeito == 'suprime' and parcial else efeito,
-+            efeito=efeito,
-```
-
-**Pendente:** certificação pelo Code e verificação pelo opus. [nao verificado]
-
-_5087 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5088 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
