@@ -1,7 +1,228 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 10:22** · publicado em **19/12/2026 10:22** (UTC-3)
+> Ultima resposta processada: **19/12/2026 10:25** · publicado em **19/12/2026 10:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 10:25 · sessao e1994adde775 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: achado | perguntas de lei: 0 | proximo: curar 5 e 11 depois do comboio e baixar 6 na APOSENTA-ORACULO | onde: app/ponto/management/commands/e6_oraculo.py:152-154
+
+## 1. Decisão dos três sítios
+
+| Sítio | Veredito | Destino |
+|---|---|---|
+| 5 — `app/ponto/calculador/nucleo.py:141` | Cura | Continua somando segmentos cujo dia foi julgado. Perde a compatibilidade com pares sem dia. |
+| 6 — `app/ponto/calculador/nucleo.py:241` | Retirada | Morre com o pareamento por sequência do E6, após a migração dos leitores sobreviventes. |
+| 11 — `app/ponto/services/dia_pago.py:132` | Cura | Continua lendo o mapa do resultado. A ausência de dia impede a lavratura incompleta e fica declarada nas testemunhas. |
+
+Os três sítios estão classificados como J pela catraca. Todos atribuem dias a elementos da jornada. (`app/ponto/tests/test_contract_no_batida_date.py:249-255,326-327`)
+
+**Achado que condiciona a ordem:** retirar apenas o comando `e6_oraculo` deixa vivo o sítio 6. O carregador `InsumosDoDono` chama o oráculo para alimentar decisões que continuam utilizadas pelas listas de Cadastro × Realidade, teto e fase. (`app/ponto/management/commands/e6_oraculo.py:128-154,182-195`, `app/escala/services/cadastro_realidade.py:240,592,1338`, `app/ponto/services/teto_na_lista.py:72`)
+
+---
+
+## 2. Sítio 5 — dia do segmento recebido pelo calculador
+
+### 2.1. Pergunta e autoridade
+
+A pergunta é a qual jornada pertencem os minutos trabalhados, a pausa, o envelope e a condição de aberto do segmento recebido. A terceira posição do par responde quando fornecida. Com dois elementos ou com o terceiro igual a `None`, `_e.date()` assume o julgamento. (`app/ponto/calculador/nucleo.py:119-159`)
+
+A autoridade existente é `ResultadoMes.dia_da_jornada[id(periodo)]`, publicada pelo motor. A alimentação já transporta essa resposta até os segmentos. (`app/ponto/motor_calculo_v2.py:313,3011`, `app/ponto/calculador/alimentacao.py:87-102,145-175`)
+
+### 2.2. Chamadores
+
+| Chamador direto | Informação em mãos |
+|---|---|
+| `rubricas_por_dia`, soma integral | Colaborador, resultado, mapa por identidade e segmentos já carimbados. (`app/ponto/calculador/alimentacao.py:87-102,145-168,518`) |
+| `rubricas_por_dia`, base da HE | Os mesmos dados, com segmentos recortados pela saída da base da HE. (`app/ponto/calculador/alimentacao.py:169-175,522-524`) |
+| `diff_calculador.Command.handle`, ramo `--pares-da-autoridade` | Colaborador, resultado, mapa, batidas com PK e segmentos provenientes da alimentação. (`app/ponto/management/commands/diff_calculador.py:216-299,321-351,448`) |
+| `periodo_do_dia` | Dia recebido, entrada, saída, intervalos e régua. Seu chamador `reler` dispõe do mapa do resultado. (`app/ponto/calculador/periodo.py:334-356,596-615,755-763`) |
+
+O fechamento alimenta a lavratura paralela de DiaPago, versão `oraculo`, por `rubricas_por_dia`. Essa escrita fica em savepoint próprio. (`app/ponto/services/fechamento.py:1505-1558`)
+
+O censo textual de `reler` encontrou chamadas de teste. Sua sobrevivência como parte do sucessor declarado precisa ser conferida antes da baixa L-111. Chamadores dinâmicos [nao verificado]. (`app/ponto/calculador/periodo.py:537,755,762`, `app/ponto/tests/test_o280_bateria_da_lei.py:3744-3780`)
+
+### 2.3. Desenho
+
+**Contrato final da função sobrevivente:** `minutos_do_oraculo(*, pares) → Veredito | None`. Cada par contém entrada, saída e dia julgado, admitindo a quarta posição que identifica a pausa de borda. Enquanto a APOSENTA estiver pendente, o ramo legado conserva sua entrada atual e o ramo de pares já exige o dia. (`app/ponto/calculador/nucleo.py:42,110-159`, `app/docs/PROMPTS.md:3766`)
+
+- O chamador passa o dia publicado pelo motor. O núcleo permanece puro e faz a aritmética dos segmentos. (`app/ponto/calculador/alimentacao.py:87-102,145-175`)
+- Par sem dia produz ausência de resposta para o cálculo que depender dele. Lista efetivamente vazia continua representando ausência conhecida de segmentos. (`app/docs/PROMPTS.md:3700`, `app/ponto/calculador/alimentacao.py:92-96,109-114`)
+- A alimentação já conta `sem_dia_da_jornada`, porém descarta o período. O desenho exige que esse contador impeça tratar as rubricas restantes como uma apuração completa da competência. A sombra deve declarar a recusa pela porta existente. (`app/ponto/calculador/alimentacao.py:92-96,518-545`, `app/ponto/services/fechamento.py:1545-1558`)
+- Se `periodo_do_dia` sobreviver, a ausência do dia deve ser tratada antes dos acessos com default zero aos mapas de minutos. (`app/ponto/calculador/periodo.py:347-356`)
+
+**Cuidado no DIFF:** hoje o mapa de identidades é reindexado pelo instante da entrada. Isso permite colisão entre períodos distintos. A leitura primária deve conservar `id(p)`. A recuperação diagnóstica existente por PK e concordância das marcas pode transportar uma resposta efetivamente dada por `dia_das_batidas`, mantendo a declaração de erro do mapa do motor. (`app/ponto/management/commands/diff_calculador.py:216-250,263-299`, `app/ponto/turnos.py:3043-3054`)
+
+**L-111:** morrem `_e.date()` e o contrato de pares de dois elementos. A aritmética permanece enquanto os leitores do calculador sobrevivente a utilizarem. (`app/ponto/calculador/nucleo.py:134-159`, `app/docs/LEIS.md:139`)
+
+### 2.4. Testes que exigem ou sustentam o contrato atual [nao verificado]
+
+| Teste | Decisão | [nao verificado]
+|---|---|
+| `app/ponto/tests/test_e6_oraculo_julga_impar.py:151-170` | Preservar 667 minutos trabalhados e 60 de pausa no dia 22/09. |
+| Mesmo arquivo, `:172-185` | Inverter a exigência de divisão pela data civil. Exigir desconhecimento quando faltar o dia. |
+| Mesmo arquivo, `:187-192` | Inverter a exigência de aceitar pares de dois elementos. |
+| Mesmo arquivo, `:195-202` | Preservar a condição de aberto atribuída à jornada anterior. |
+| `app/ponto/tests/test_calculador_regras.py:157-189` | Fornecer dia explícito aos pares fechado e aberto. Preservar a aritmética. Retirar a comparação com o ramo por sequência na APOSENTA. |
+| `app/ponto/tests/test_e6_turno_nao_cresce_sem_fim.py:157-170` | Preservar ordenação, 540 minutos trabalhados, 60 de pausa e 600 de envelope. |
+| `app/ponto/tests/test_s5b_porta_unica.py:108-135` | Adaptar o selo à assinatura estrita, conservando a proibição de pareamento próprio. |
+| `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-166` | Preservar a origem do dia, a recuperação pelo juiz e a declaração de ausência. |
+| `app/ponto/tests/test_ramo2b_c2t_escopo.py:40,75`, `app/ponto/tests/test_ramo2b_c2u_escopo.py:53`, `app/ponto/tests/test_ramo2b_c2h_saida.py:275-284`, `app/ponto/tests/test_ramo2b_c2_base_da_he.py:498-516` | Preservar os contratos de segmentos, pausa de borda e base da HE recebidos do comboio. |
+
+### 2.5. REDs pela regra
+
+| Cadastro e batidas | Resposta esperada | Mutante |
+|---|---|---|
+| Jornada noturna D 18:53–D+1 07:00, pausa 01:00–02:00. E18:53, S01:00, E02:00, S07:00. | D recebe 667 minutos trabalhados e 60 de pausa. | Usar o dia civil de cada segmento, produzindo 367 e 300 em dias diferentes. |
+| Cadastro D 23:50–D+1 07:50. E00:02/S07:50 em D+1. | D recebe 468 minutos. | Usar a data civil da entrada mesmo quando o juiz entregou D. |
+| Mesmo plantão, período sem mapa e sem recuperação de identidade pelo juiz. | Dia desconhecido, apuração incompleta declarada. | Chave civil, chave `"None"`, descarte silencioso ou zero afirmado. |
+| Pausa de borda reconhecida, transportada pela quarta posição do segmento. | Pausa e envelope recebem seus minutos conforme a resposta do motor. | Perder a quarta posição e somar a pausa como trabalho. |
+
+Fundamentos dos casos em `app/docs/LEIS.md:79-82,119`, `app/ponto/tests/test_e6_oraculo_julga_impar.py:151-202`, `app/ponto/tests/test_instrumentos_dia_do_turno.py:137-166`, `app/ponto/calculador/nucleo.py:141-159`, `app/ponto/tests/test_ramo2b_c2h_saida.py:275-284`. Execução dos REDs e mutantes [nao verificado].
+
+### 2.6. Dinheiro e sombra
+
+A atribuição civil pode deslocar trabalho para folga, perder a pausa entre segmentos e mudar a base diária de HE e demais rubricas. Há relatos históricos no próprio código de −952,38 h de trabalhadas por omissão do dia e de +1.035,67 h de folga trabalhada no padrão 12x36. A ocorrência atual desses números [nao verificado]. (`app/ponto/calculador/nucleo.py:78-82,123-132`)
+
+Medir na sombra, por competência, colaborador, dia e rubrica:
+
+- Pares sem dia, minutos sem atribuição e competências incompletas.
+- Rubricas da apuração integral e da base da HE.
+- Comparação com mapa completo antes/depois e identificação das divergências produzidas por falta de cobertura.
+
+Os instrumentos existentes já contam períodos e minutos sem dia e discriminam parcelas cegas na comparação com o gravado. (`app/ponto/management/commands/diff_calculador.py:265-299,553-578,614-633`)
+
+### 2.7. Arquivos e conflito
+
+Arquivos previstos:
+
+- `app/ponto/calculador/nucleo.py:110-159`
+- `app/ponto/calculador/alimentacao.py:87-175,518-545`
+- `app/ponto/management/commands/diff_calculador.py:216-299,321-351,448`
+- `app/ponto/services/fechamento.py:1509-1558`
+- `app/ponto/calculador/periodo.py:334-356`, condicionado à sobrevivência da releitura.
+- Testes enumerados e as duas catracas. [nao verificado]
+
+MOTOR-LE-O-TURNO fornece o dia publicado, e INTERVALO-PRE-ASSINALADO-CONTRATO altera a geometria de pausa que os segmentos transportam. A construção deve partir da árvore posterior ao comboio e conferir ambos os contratos. (`app/docs/BACKLOG.md:2552,2922`, `app/docs/CORTES.md:827-831`)
+
+---
+
+## 3. Sítio 6 — dia do agrupamento por sequência
+
+### 3.1. Pergunta e autoridade
+
+O ramo reconstrói grupos por gaps de 8/14 horas, teto de 14 horas e, quando fornecido, envelope. Depois escolhe o dia de cada grupo pela primeira marca civil. Também pareia por posição par/ímpar. (`app/ponto/calculador/nucleo.py:163-258`)
+
+A pergunta em `:241` é de jornada. O resultado alimenta minutos, horas, envelope e paridade daquele dia. A classificação J é correta. (`app/ponto/calculador/nucleo.py:241-258`, `app/ponto/tests/test_contract_no_batida_date.py:255`)
+
+A entrada desse ramo contém timestamps. A identidade das batidas foi descartada antes da chamada ao núcleo. O juiz disponível responde por PK, colaborador e histórico apurável. (`app/ponto/management/commands/e6_oraculo.py:149-154`, `app/ponto/turnos.py:3027-3061`)
+
+### 3.2. Chamadores e leitores sobreviventes
+
+Há dois chamadores diretos do ramo por sequência encontrados.
+
+| Chamador | Informação em mãos |
+|---|---|
+| `InsumosDoDono.__init__` | Colaborador, intervalo, histórico de batidas consultado e eventualmente espelho. A consulta conserva somente timestamps na chamada ao núcleo. (`app/ponto/management/commands/e6_oraculo.py:128-154`) |
+| `diff_calculador.Command.handle`, caminho sem `--pares-da-autoridade` | Colaborador, resultado, batidas identificadas e mapa disponíveis. Escolhe `_pares=None`. (`app/ponto/management/commands/diff_calculador.py:216-250,321-361,448`) |
+
+O primeiro continua sendo usado pelos seguintes leitores:
+
+| Leitor | Insumos disponíveis |
+|---|---|
+| Comando `e6_oraculo` | Colaborador e espelho da própria medição. (`app/ponto/management/commands/e6_oraculo.py:327-330`) |
+| Cadastro × Realidade, três construções | Colaborador, competência, cadastro carregado e, conforme o ramo, CXR lavrada. (`app/escala/services/cadastro_realidade.py:240,592,1338`) |
+| Teto na lista | Colaborador e competência. (`app/ponto/services/teto_na_lista.py:67-83`) |
+| CXR na lista | Colaborador e espelho já apurado. (`app/ponto/services/cxr_na_lista.py:99-102`) |
+| Censo de fase | Colaborador por PK e dias de fase já julgados. (`app/ponto/management/commands/censo_fase_12x36.py:281-300`) |
+| Férias com batida | Colaborador, competência e CXR lavrada, com `sem_motor=True`. (`app/ferias/management/commands/listar_ferias_com_batida.py:53`) |
+| Pautas discordantes | Colaborador, intervalo e horas fornecidas pelo carregador. (`app/ponto/management/commands/pautas_discordantes.py:70-102`) |
+
+Há ainda leitores diretos do juiz de propriedade da divergência, independente da reconstrução do E6, em `app/escala/services/previsto_cego.py:155` e `app/folha/portas_retencao.py:378`. Seu contrato pertence à L-099. (`app/docs/LEIS.md:124`)
+
+### 3.3. Desenho e ordem da retirada
+
+**O sítio 6 morre com a APOSENTA-ORACULO.** O aval retira o E6 completo como critério e autoriza sua liquidação em pouso próprio, com conferência de todos os leitores. (`app/docs/PROMPTS.md:3766`)
+
+A ordem executável é:
+
+1. Pousar MOTOR-LE-O-TURNO e INTERVALO-PRE-ASSINALADO-CONTRATO em comboio. (`app/docs/CORTES.md:827-831`)
+2. Cumprir a espera adicional da TOLERANCIA-SEM-LEITOR, expressamente registrada para a retirada do E6. A PAR encerrou sem pouso. (`app/docs/BACKLOG.md:2924`)
+3. Migrar `InsumosDoDono` para conservar as PKs das batidas apuráveis e carregar em lote o mapa do juiz. Aproveitar os turnos do mesmo carregamento quando necessários. (`app/ponto/turnos.py:3027-3061,3295-3383`)
+4. Alimentar `dono_da_divergencia` com as marcas do dia julgado, preservando seus critérios de precedência. Preservar os caminhos que leem CXR lavrada sem chamar o motor por request. (`app/ponto/management/commands/e6_oraculo.py:98-110,138-195`)
+5. Tornar obrigatório no DIFF o caminho dos segmentos da autoridade, retirando a escolha por sequência. (`app/ponto/management/commands/diff_calculador.py:321-361,448`)
+6. Apagar o ramo legado de `minutos_do_oraculo`, seus testes exclusivos e registros nas catracas, no mesmo pouso da retirada. (`app/ponto/calculador/nucleo.py:161-258`, `app/docs/LEIS.md:139`, `app/docs/PROMPTS.md:3766`)
+
+Se a TOLERANCIA ainda estiver pendente após o comboio, os sítios 5 e 11 podem avançar. O sítio 6 continua registrado como dívida até sua retirada efetiva. (`app/docs/CORTES.md:771-774,830`, `app/docs/BACKLOG.md:2924`)
+
+**Contrato sobrevivente:** manter a soma dos pares julgados descrita no sítio 5. Morrerão a entrada `ts` pelo caminho de sequência, `envelopes` como instrumento desse caminho e os componentes de `Veredito` que perderem seus leitores produtivos. Os leitores encontrados da soma usam minutos, pausas e envelope. (`app/ponto/calculador/nucleo.py:28-42`, `app/ponto/calculador/periodo.py:350-353`, `app/ponto/calculador/alimentacao.py:601-603`)
+
+Sem dia atribuído pelo juiz, o carregador declara falta de cobertura. A lista vazia de marcas tem significado próprio para `dono_da_divergencia`, portanto empregá-la para uma cobertura desconhecida poderia fabricar o dono ESTRUTURA. (`app/ponto/management/commands/e6_oraculo.py:72-75,98-110`)
+
+### 3.4. Testes antigos [nao verificado]
+
+| Teste | Decisão na APOSENTA | [nao verificado]
+|---|---|
+| `app/ponto/tests/test_e6_oraculo_julga_impar.py:44-107` | Retirar os testes exclusivos da sequência. Transportar os casos decididos para a bateria do motor real. |
+| `app/ponto/tests/test_e6_turno_nao_cresce_sem_fim.py:72-109,148,178` | Retirar os controles exclusivos dos cortes e da sequência. Preservar a aritmética dos pares julgados em `:157-170`. |
+| `app/ponto/tests/test_e6_oraculo_le_a_retratacao.py:34-46` | Retirar a testemunha E6 e preservar a exclusão de retratadas pelo juiz existente. |
+| `app/ponto/tests/test_calculador_regras.py:261-305` | Retirar os casos exclusivos do envelope e pareamento próprios. Conservar casos de cálculo com insumos julgados. |
+| `app/ponto/tests/test_e6_janela_declarada_nao_e_divergencia.py:90-115` | Retirar o comparador E6 sem leitor. Preservar seus testes da L-099 em `:126-177`. |
+| `app/ponto/tests/test_e6_nao_lavrado_nao_e_zero.py:35-65` | Retirar junto da função exclusiva do comando. Conservar o contrato de ausência versus zero nos leitores vivos. |
+| `app/ponto/tests/test_chamador_do_calculador_aplica_a_janela.py:169-175` | Inverter a aceitação de chamada sem pares da autoridade. |
+| `app/ponto/tests/test_instrumentos_dia_do_turno.py:87-100,114-183` | Adaptar o DIFF para conferir os valores e o dia mesmo quando a divergência desaparecer. |
+| `app/ponto/tests/test_o320_pauta_dos_discordantes.py:191-198,255-282`, `app/ponto/tests/test_cxr_tela_le_o_motor.py:239-320,411-431`, `app/ponto/tests/test_col129_teto_vira_lista.py:98-117`, `app/ponto/tests/test_dono_le_a_tela.py:26-59` | Preservar as decisões dos leitores sobreviventes, economia de chamadas e leitura da lavra. |
+
+Os casos do E6 só migram como gabarito quando decididos pela regra, conforme o aval da retirada. (`app/docs/PROMPTS.md:3766`)
+
+### 3.5. REDs pela regra
+
+| Cadastro e batidas | Resposta esperada | Mutante |
+|---|---|---|
+| Dois plantões cadastrados 23:50–07:50. E/S em D+1 00:02–07:50 e D+2 00:10–07:50. | D = 468 min, D+1 = 460 min, D+2 = 0 min trabalhados. | Chavear pela primeira marca civil de cada grupo. |
+| Plantão cadastrado até 21:00, marcas 12:38, 17:00 e 21:00, juiz entrega o par 12:38–21:00. | 502 minutos do par julgado. | Reintroduzir pareamento por sequência e afirmar 262 minutos. |
+| Plantão que cruza meia-noite, marca retratada e PK sem resposta. | Devem permanecer distintas a marca excluída, a marca atribuída e a ausência de julgamento. | Usar timestamp como identidade, incluir retratada ou inventar dia. |
+| Jornada com paridade conhecida e cadastro que descreve o dia, acompanhada de outro recorte sem cobertura. | A decisão conhecida segue pela L-099. O recorte que depende das marcas desconhecidas fica sem resposta. | Usar lista vazia para classificar automaticamente como ESTRUTURA. |
+
+Fundamentos em `app/ponto/tests/test_instrumentos_dia_do_turno.py:137-166`, `app/ponto/calculador/nucleo.py:64-76`, `app/docs/LEIS.md:76,119,124`, `app/ponto/management/commands/e6_oraculo.py:61-110`. Execução [nao verificado].
+
+### 3.6. Dinheiro e sombra
+
+O ramo de sequência alimenta diretamente diagnóstico e classificação. O efeito indireto alcança as listas de correção cadastral, teto, fase e pautas do DP. (`app/ponto/management/commands/e6_oraculo.py:150-154,182-195`, `app/ponto/services/cxr_na_lista.py:99-102,142`, `app/ponto/services/teto_na_lista.py:72-83`, `app/ponto/management/commands/pautas_discordantes.py:113-134`)
+
+A medida de impacto deve mostrar, nas competências 10, 11 e 12:
+
+- Valores por dia-colaborador e rubrica pelo caminho da autoridade.
+- Períodos e minutos sem atribuição.
+- Mudanças de dono da divergência e de composição das listas, com falta de cobertura discriminada.
+- Comparação dos valores do escritor real antes/depois da retirada.
+
+O DIFF existente dispõe dos contadores de cobertura e rubricas por dia. A certificação passa pela bateria da regra após a retirada do E6. (`app/ponto/management/commands/diff_calculador.py:263-299,563-633`, `app/docs/PROMPTS.md:3766`)
+
+### 3.7. Arquivos e conflito
+
+O recorte de código da retirada envolve:
+
+- `app/ponto/calculador/nucleo.py:161-258`
+- `app/ponto/management/commands/diff_calculador.py:321-361,448`
+- `app/ponto/management/commands/e6_oraculo.py:53-195,327-403`
+- Os chamadores sobreviventes enumerados em 3.2, para migração ou preservação do contrato.
+- Registros do E6 em `app/config/crons.py:1143-1163`, `app/core/placar_estrutural.py:121-136`, `app/core/espelho_verdade.py:181-191`, sujeitos ao censo integral da APOSENTA.
+- Testes enumerados e ambas as catracas. [nao verificado]
+
+A obrigação de conferir os leitores externos ao recorte está expressa no aval da APOSENTA. A extensão completa dessa retirada, incluindo consumidores externos do CSV, permanece [nao verificado]. (`app/docs/PROMPTS.md:3766`, `app/ponto/management/commands/e6_oraculo.py:447-450`)
+
+---
+
+## 4. Sítio 11 — dia do período recebido pela lavratura
+
+### 4.1. Pergunta e autoridade
+
+`_dia_de` responde a qual dia a lavratura deve apropriar o período. O mapa por identidade fornece a resposta. Na sua ausência, a função deriva uma nova chave pela entrada civil. (`app/ponto/services/dia_pago.py:109-132`)
+
+**Achado:** a justificativa histórica menciona `retratar_exportada`. A implementação atual dessa porta lê grade, linhas já lavradas e ajustes gravados. Ela dispensa `_dia_de`. (`app/ponto/services/dia_pago.py:123-125,440-464,49
+
+[truncado em 20000 de 35315 caracteres]
 
 ## 19/12 10:22 · sessao febf2911fc26 · - · - · origem=Ronald (tmux)
 
@@ -1198,57 +1419,4 @@ A sonda mede minutos trabalhados publicados pelo motor. O valor financeiro corre
 
 Resta decisão técnica condicionada à medida de F7c e à eliminação das três regressões. `CLAUDE.md:158-168`, `app/docs/CORTES.md:717`.
 
-## 19/12 09:43 · sessao 8fdfbc724880 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code executar suite e mutante | onde: app/ponto/tests/test_justificativa_sem_pk_c15.py:108
-
-## D1 — Correção
-
-O subteste `origem_elegivel=False` agora exige:
-
-| Asserção | Derivação pelo código | Linha do teste | [nao verificado]
-|---|---|---|
-| Envio aceito | A guarda exige origem viva. `app/ponto/services/justificativa.py:138-141` | 111 |
-| Tipo `outro`, texto `Texto novo`, status `pendente` e mesmo dia | Atualização da pendente existente. `app/ponto/services/justificativa.py:127-163` | 112-114 |
-| Origem permanece na segunda cobrança | O campo só é preenchido quando nulo. `app/ponto/services/justificativa.py:160-162` | 115 |
-| Segunda cobrança integralmente preservada | Comparação de todos os campos antes e depois do POST. | 109, 116 |
-| Primeira cobrança aberta aponta para a mesma justificativa | Apontamento da cobrança selecionada. `app/ponto/services/justificativa.py:175-180` | 117-119 |
-| Nenhuma justificativa ou chamado novo | Comparação exata dos PKs existentes. | 120-122 |
-
-Todas as linhas da última coluna pertencem a `app/ponto/tests/test_justificativa_sem_pk_c15.py`.
-
-Conferi também que o dia da célula prevalece sobre o contexto divergente (`app/chamados/juizes.py:102-103`) e que `fechado` está fora de `VIVOS` (`app/chamados/catalogo/motor.py:24`).
-
-## D2 — Preservação
-
-- Comentário corrigido em `app/ponto/tests/test_justificativa_sem_pk_c15.py:106`.
-- Subteste `origem_elegivel=True` e todos os demais métodos conferidos por comparação da AST com a base. Asserções preservadas.
-
-## D3 — Recusa com origem viva
-
-Já coberta pelo R8/E4, inclusive nas portas app, web e web com entrada selecionada. O teste exige a mensagem de recusa e preservação integral do estado (`app/ponto/tests/test_envio_justificativa_unico.py:333-347`).
-
-## D4 — Censo adicional
-
-Nenhum outro caso obsoleto localizado na busca em `app/*/tests`. Conferi os candidatos diretamente relacionados:
-
-- Reutilização sem duplicação, `app/ponto/tests/test_justificativa_dedup.py:56-83`.
-- Preservação e atualização da entrada, `app/ponto/tests/test_justificativa_entrada_c13.py:211-235` e `app/ponto/tests/test_justificativa_celula_c14.py:76-86`.
-- Recusas por cobrança ambígua ou vínculo ocupado, `app/ponto/tests/test_envio_justificativa_unico.py:186-207` e `:269-282`.
-- R13 de origem encerrada, com e sem outra cobrança viva, `app/ponto/tests/test_envio_justificativa_unico.py:386-474`.
-
-## RED-CERTO
-
-**Mutante proposto:** retirar a condição `and ChamadoColaborador.objects.filter(..., status_local__in=VIVOS).exists()` de `app/ponto/services/justificativa.py:138-139`, restaurando a recusa incondicional por origem divergente.
-
-**Falha esperada:** o mutante devolve `erro` e morre na asserção que exige `sucesso`, em `app/ponto/tests/test_justificativa_sem_pk_c15.py:111`. Execução do RED e do mutante [nao verificado].
-
-## D5 — Entrega
-
-- Único arquivo alterado: `app/ponto/tests/test_justificativa_sem_pk_c15.py:95-122`.
-- Sintaxe AST e `git diff --check` conferidos.
-- Suite Django, mutante e dados de produção [nao verificado]. [nao verificado]
-
-Certificação pendente do Code e do opus verificador.
-
-_4944 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4945 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
