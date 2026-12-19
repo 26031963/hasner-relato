@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 17:10:31.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (47.4 MB). Acoes na janela: **614**.
+**Medido em 19/12/2026 17:15:58.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (47.4 MB). Acoes na janela: **617**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 17:11:12 | Bash |  | `cd /home/ronald/saas-hasner; H=$(date +%H:%M); f=logs/SELOS-LENTOS-CENSO-300/PROXIMO.md; { echo "- 19/12 $H: segue no ar sem efeito; a volta_a11 ainda corre (largou 16:42, referencia 68 min) -- travada por: logs/ESMERIL-DA-FABRICA/volta_a11/r.rc"; cat $f; } > $f.novo && mv $f.novo $f M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { ...` |
+| 17:11:06 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; sed -n 765,835p bin/rc_sem_colher.py; echo "== topo"; head -30 app/docs/RELATO.md \| cut -c1-220; echo "== uso"; /usr/bin/grep -n 'ESPERANDO:' app/docs/RELATO.md \| head -5 \| cut -c1-300; echo "== a11"; ls -t logs/ESMERIL-DA-FABRICA/volta_a11/ \| head; ps -o pid,etime,args -p 1248580 \| cut -c1-150` |
+| 17:11:01 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; head -3 logs/SELOS-LENTOS-CENSO-300/PROXIMO.md \| cut -c1-500; echo "== juiz"; /usr/bin/grep -nE 'OCIOSA\|travada por\|idade' bin/rc_sem_colher.py \| head -40; echo "== outras"; for o in B3-SOLTA-INSTAVEL PISTA-PESO PUBLICADOR-NUMA-PASSADA; do echo "-- $o"; head -1 logs/$o/PROXIMO.md \| cut -c1-300; done` |
 | 17:08:38 | Bash |  | `cd /home/ronald/saas-hasner; export H=$(date +%H:%M); R=/home/ronald/saas-hasner; HEAD=90bcd7bdb85cdee424a6551a0170cd1636ad5d2d A=$R/logs/REABRIR-QUESTIONARIO-DESTRUTIVO/leitura_re1; B=$R/logs/VINCULO-DE-HOJE-FORA-DO-CENSO/leitura_ps1; mkdir -p $A $B python3 bin/mao_unica.py app/ponto/services/espelho.py >/dev/null 2>&1 sed -n 1,20p logs/FILA-LIVRE/le_1712n/r.md > $A/x_1_leitura_1712.md git diff 9 ...` |
 | 17:08:11 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/VINCULO-DE-HOJE-FORA-DO-CENSO; cat $O/leitura_rec2a/lanca.sh; head -c 2500 $O/leitura_rec2a/q.md; echo "== piso em rec2a"; /usr/bin/grep -nE '^#\|^##' $O/leitura_rec2a/r.md \| head -40; echo "== molde construtor"; cat $O/construtor_gv1/lanca.sh` |
 | 17:08:09 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; git log --oneline -400 \| /usr/bin/grep -iE 'DESLIGAD\|REABRIR\|QUESTIONARIO' \| head; echo "== linha"; sed -n 3331p app/docs/BACKLOG.md \| cut -c1-2500; echo "== leitura"; head -c 7000 logs/FILA-LIVRE/le_1712n/r.md; echo; echo "== dirs"; ls -dt logs/REABRIR* logs/*DESLIGAD* 2>/dev/null; /usr/bin/grep -n 'REABRIR-QUESTIONARIO' app/docs/RELATO.md app/docs/P ...` |
