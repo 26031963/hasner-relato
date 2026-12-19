@@ -1,9 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 20:47** · publicado em **19/12/2026 20:46** (UTC-3)
+> Ultima resposta processada: **19/12/2026 20:47** · publicado em **19/12/2026 20:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 19/12 20:47 · sessao 3dae9ee28297 · - · - · origem=Ronald (tmux)
+## 19/12 20:47 · sessao f56a95a7d182 · HAIKU-OPERADOR · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o aval V2 | onde: app/ponto/views.py:1585
+
+## DIVERGÊNCIA (0)
+
+A V2 corrige a divergência apontada na V1. As condições de acesso e a oferta de turnos das últimas 48 horas conferem com o código. Anexo x_3, `app/ponto/views.py:1585-1614`.
+
+## NOTAS
+
+- **HAIKU-OPERADOR:** nome, linha 2917, aval de 18/12, raia PRODUTO, estado registrado e espera pelo 20/20 conferem. `app/docs/BACKLOG.md:2917`, `app/docs/CORTES.md:355`, `app/docs/PROMPTS.md:4019`.
+- **Insumo:** caminho, data de 19/12, 24 OPs, 9 casos, 30 perguntas e plano de homologação conferem pelas contagens do anexo x_2. Autoria e conteúdo integral [nao verificado].
+- **MSG-0:** pouso em 19/12 às 14:12, commit `e3b107e69`, deploy às 14:12:41 e 21 arquivos conferem. `app/docs/RELATO.md:1649`, `app/docs/BACKLOG.md:2708`, anexo x_2. Confirmação efetiva no aplicativo [nao verificado].
+- **Justificar:** ambos os dashboards do colaborador apontam para `abrir_justificativa`. O V2 é o template padrão. `app/templates/core/dashboard_colaborador.html:97`, `app/templates/core/dashboard_colaborador_v2.html:82`, `app/core/views.py:269`.
+- **Precisão do formulário:** a justificativa pendente habilita o acesso à tela, mas seu dia não é incluído automaticamente na lista. Se não houver opções, aparece o aviso com link para Abrir chamado. Dias com turno aberto aparecem uma única vez. `app/ponto/views.py:1585-1614`, `app/templates/ponto/justificativa_form.html:17-36`, `app/ponto/tests/test_envio_justificativa_unico.py:648-663`.
+- **Avisos/Chamados:** o novo layout pertence à MSG-2 (web-view) e à MSG-3 (Android/iOS). A porta única pertence à MSG-1. O corte permanece registrado, com implantação futura. `app/docs/BACKLOG.md:2708-2709`, `app/docs/CORTES.md:811-816`.
+- **RELATO:4:** a linha correspondente na cópia trata da PIRÂMIDE-DOS-JUIZES. O anexo x_2 não apresenta o topo atualizado. A localização viva da pergunta sobre a V1 fica [nao verificado].
+
+## Leis e cortes
+
+Nenhuma incompatibilidade identificada no escopo do registro. O aval preserva o desenho original da HAIKU-OPERADOR, a ordem da fila e a moratória até 20/20. `app/docs/CORTES.md:797`, `app/docs/LEIS.md:140`, `CLAUDE.md:31`.
+
+## PRONTO × PROIBIDO
+
+**Cumprível integralmente.**
+
+- Acrescentar somente o ponteiro e a data à linha existente. `app/docs/BACKLOG.md:2917`, anexo x_1.
+- Criar o `PROXIMO.md` informativo. Sua ausência consta do anexo x_2, e a linha proposta não arma execução automática. `bin/acorda.py:44-58`.
+- Registrar no PROMPTS e no RELATO, marcando a pergunta anterior como respondida pela V2 quando localizada. `CLAUDE.md:271-275`, `.claude/skills/paradas-e-avais/SKILL.md:52-54`.
+- Manter o pacote no caminho já existente, ignorado pelo Git, e incluir os registros documentais no próximo marco. Anexo x_2, `.gitignore:53`, `app/docs/LEIS.md:134`.
+
+## 19/12 20:47 · sessao 3dae9ee28297 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
 RESUMO: bloqueia 1 | fila 4 | proximo: resolver o alcance da escrita em competencia entregue | onde: app/escala/services/furos_diarios.py:76
 
@@ -1695,59 +1726,4 @@ A conferência da cópia encontrou distinções relevantes para a triagem.
 
 A lista completa, os consumidores, as classificações e as coordenadas atualizadas foram encaminhados ao agente principal. Efeito monetário em produção permanece [nao verificado].
 
-## 19/12 19:52 · sessao 8b199c8142fa · - · - · origem=Ronald (tmux)
-
-Ordem de triagem P4, preservando uma pergunta por fatia. A ordenação decorre das dependências publicadas e precisa de confirmação no dossiê de cada mudança. `app/docs/PROMPTS.md:3602`
-
-| Ordem | Ficha | Motivo |
-|---:|---|---|
-| 1 | NE2 | Limite elementar da âncora. `app/escala/models.py:1113` |
-| 2 | H15 | Minutos de HE declarada antes de congelar DNA. `app/ponto/management/commands/gerar_celulas.py:128-131` |
-| 3 | NK25 | Associação de código e unidade antes dos leitores de rubrica. `app/folha/rubricas.py:11-17` |
-| 4 | NK31 | Vigência da aplicação da convenção antes da composição financeira. `app/core/regua_cct.py:261-274` |
-| 5 | IN06 | Janela do painel antes dos indicadores. `app/inteligencia/views.py:32` |
-| 6 | AP28 | Validade cadastral antes da conferência do TXT. `app/colaboradores/services/cadastro.py:53`, `app/folha/export.py:978-984` |
-| 7 | CO18 | Dias úteis antes da composição dos benefícios. `app/colaboradores/models.py:993` |
-| 8 | CO48 | Insumos de VT e VA. `app/colaboradores/views.py:2212,2244,2253` |
-| 9 | FE05 | Oferta de agendamento. `app/ferias/models.py:233` |
-| 10 | FE06 | Venda e quantidade. `app/ferias/models.py:241` |
-| 11 | FE07 | Exclusão de ciclo. `app/ferias/models.py:245` |
-| 12 | FE08 | Cancelamento comum. `app/ferias/models.py:340` |
-| 13 | FE09 | Correção administrativa. `app/ferias/models.py:344,351` |
-| 14 | NK30 | Composição do cálculo por vigência. `app/ponto/services/fechamento.py:167` |
-| 15 | NC4 | Elegibilidade antes do ato do lote. `app/chamados/services/validacao.py:1136,1300,1374` |
-| 16 | AP20 | Oferta das opções do ato. `app/api/views.py:2515` |
-| 17 | HL27 | Prova de entrega antes da ciência. `app/holerite/views.py:1470` |
-| 18 | HL26 | Unificação dos carimbos da entrega. `app/holerite/views.py:1274,1440` |
-| 19 | AP12 | Download e primeiro visto pela autoridade da entrega. `app/api/views.py:1214` |
-| 20 | HL28 | Ato único de assinatura. `app/holerite/views.py:1492` |
-| 21 | AP13 | Guarda da assinatura na API. `app/api/views.py:1257` |
-| 22 | HL23 | Substituição condicionada à ciência. `app/holerite/motor.py:439-448` |
-| 23 | HL07 | Composição da população de documentos e estados. `app/holerite/matriz.py:59,138` |
-| 24 | RL09 | Medição que alimenta o portão da exportação. `app/folha/porta_export.py:703-708` |
-| 25 | NK28 | Estado final da tentativa. `app/folha/porta_export.py:1271` |
-| 26 | PA03 | Comparação pago/devido após composição do fechamento. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126` |
-| 27 | PA10 | Cancelamento da conferência. `app/pautas/services.py:304` |
-| 28 | RL18 | Universo do PDF em lote. `app/relatorios/services.py:124` |
-| 29 | FE25 | Conferência por PDF depois das guardas de férias. `app/ferias/views.py:761` |
-| 30 | CO45 | Recortes de consulta de benefícios. `app/colaboradores/views.py:1754,1984,2015` |
-| 31 | IN07 | Total e detalhe após dias, valores e janela. `app/inteligencia/views.py:152,160,460,481` |
-| 32 | IN08 | Indicadores depois da janela e do fechamento. `app/inteligencia/views.py:116,388,402,538` |
-| 33 | AP24 | Prontidão depois dos classificadores da folha. `app/api/views_mensageria.py:272,283` |
-| 34 | HL31 | CSV depois da autoridade do universo/estado. `app/holerite/views.py:395-411,1079` |
-| 35 | CF02 | Orquestração dos leitores e dos selos. `app/config/crons.py:1867,1875,1998` |
-
-**Destinos de arquivo comum**
-
-- **INTERVALO e DIA:** H15 possui consumidores no motor. Alteração desse arquivo entra na dona e exige `!` de escopo próprio. A cura estrita em `gerar_celulas.py:128-131` ainda não demonstra arquivo comum com INTERVALO. `app/docs/BACKLOG.md:2923`, `app/docs/CORTES.md:834-841`.
-- **DIA, VINCULO, COMPETENCIA e ABONO:** NK30 compartilha `espelho.py` e `fechamento.py`. DIA recebeu expressamente a entrada única do juiz do espelho e fechamento. VINCULO lista espelho entre seus sítios. COMPETENCIA e ABONO registram alterações de fechamento. `app/docs/CORTES.md:834-838`, `app/docs/BACKLOG.md:1953,2546`, `app/docs/RELATO.md:1282`. O diff preciso das cópias vivas fica [nao verificado].
-- **DIA:** NC4 pode exigir mudança em `validacao.py`, arquivo registrado em diff da DIA. `app/docs/RELATO.md:2247`.
-- **DIA/COMPETENCIA:** AP12, AP13, AP20, HL26, HL28 têm autoridade ou R em `api/views.py`, comprovadamente comum às obras. CO45 e CO48 têm autoridade/R em `colaboradores/views.py`, também registrado como comum na mesma passagem. `app/docs/RELATO.md:1048`.
-- **VINCULO:** CO45/CO48 também cruzam `colaboradores/views.py` se esse entrar no diff. `app/docs/BACKLOG.md:1953`.
-- **COMPETENCIA:** AP28/AP24 entram na dona caso a migração toque `folha/export.py`. `app/docs/BACKLOG.md:2546`.
-
-A regra de destino da dona decorre da instrução do usuário e encontra precedente em `app/docs/CORTES.md:792`. A cópia de `CLAUDE.md:233-239` contém três perguntas, e o registro literal da quarta com a formulação pedida permanece [nao verificado]. Arquivo comum já exige serialização em `app/docs/PROMPTS.md:3573`.
-
-**Autorizações próprias:** NE2, H15, NK30 e PA03 merecem marcação preventiva de `!` se a migração envolver dado de escala/vínculo, motor de ponto ou gravado exportado. NC4 e NK28 merecem marcação quanto ao gravado exportado caso a migração passe a alterá-lo. A comparação PA03 já consulta devido com `somente_leitura=True` e `calcular_devido=True` em `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126-128`. O fluxo de folga também distingue leitura do devido da escrita `app/escala/folgas.py:834-853`. A necessidade efetiva de qualquer desses atos na futura construção permanece [nao verificado]. O aval para os 14 sítios do motor da DIA tem escopo literal. `CLAUDE.md:190-192`, `app/docs/CORTES.md:836-837`.
-
-_5245 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5246 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
