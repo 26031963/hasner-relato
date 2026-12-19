@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:29** · publicado em **19/12/2026 09:29** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:40** · publicado em **19/12/2026 09:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:40 · sessao ab1fc3e25c85 · - · - · origem=Ronald (tmux)
+
+**MARCA-SEM-TRILHA**
+
+- A f14 já guarda a marca, desconta a duração nominal acima de quatro horas, primeiro da base e do diurno, e deixa indenização zero nas decisões determinadas sem batidas internas. `app/ponto/juiz_batida.py:255-273,825-831`.
+- A marca é informativa na decisão financeira. Os testes confirmam essa postergação. `app/ponto/tests/test_intervalo_nucleo_f2.py:168-172`.
+- Falta emitir a pergunta. O juiz registra pergunta para pausas fixas incompletas, mas explicitamente dispensa perguntas no modo duração. `app/ponto/juiz_batida.py:707-725`.
+- A ponta isolada mantém a indenização histórica na pausa fixa. Duração sem evidência interna integral conserva a main. `app/ponto/juiz_batida.py:294-320,484-504,805-821`.
+
+**Porta existente**
+
+O cartório classifica `FURO_PARCIAL`, lê `_marcos_do_furo_parcial` e chama `emissor._abrir_chamado`. A fábrica de disputas abre a pergunta mediante `PerguntaDisputa.abrir`, com identidade por colaborador, motivo e dia julgado. `app/ponto/services/cartorio.py:2120-2156,2261-2324`, `app/ponto/management/commands/detectar_ausencias.py:808-830`, `app/chamados/services/disputa_emissao.py:901-972`, `app/chamados/models.py:3424-3440`.
+
+Os leitores atuais exigem marco com hora e lâmpada apagada. A duração não possui esse marco. A f15 precisa transportar a falta de batida declarada pelo juiz aos leitores do cartório e à fábrica, reutilizando os motivos `intervalo_saida` e `intervalo_volta`, cujos textos pedem o horário ao colaborador. `app/chamados/services/declaracao_texto.py:43-47,87-144`, `app/ponto/supra_juiz.py:468-479`, `app/chamados/models.py:4587-4601`. O detector antigo está aposentado. `app/ponto/management/commands/detectar_intervalo_ausente.py:156-163`.
+
+REDs propostos: duração60, cadastro 07–16, E07/S16 e marca verdadeira, T480/I0 e perguntas pelas pontas faltantes, sem horário fabricado. Pausa batida58, I2 nas duas flags. Uma ponta conserva os valores atuais. Mutantes retiram pergunta, fabricam horário, indenizam pela marca sem trilha, aplicam marca ou tolerância à pausa batida curta, mudam uma ponta ou duplicam pergunta. `app/docs/LEIS.md:79-82`, `app/docs/PROMPTS.md:38,3704-3706`, x5 [nao verificado quanto à execução].
+
+Pauta DP após pouso por escala, colaboradores, dias e horas por competência, com a pergunta sobre pagamento atual da indenização no Domínio. Os quantitativos próprios dessa classe estão [nao verificado]. [nao verificado]
+
+**perguntas de lei: 0**. L-031 e complemento disciplinam a indenização, L-032 o desconto, e o aval fornecido resolve a marca sem trilha. `app/docs/LEIS.md:79-82`, `app/docs/PROMPTS.md:38,3704-3706`.
+
+## 19/12 09:40 · sessao cebfba028943 · - · - · origem=Ronald (tmux)
+
+Todos os três casos bloqueiam a f14 por regressão, independentemente da incidência, conforme `CLAUDE.md:158-168`.
+
+| Caso | Main → F14 | Aplicação do LAÇO e cura mínima |
+|---|---|---|
+| B1 | HE100 300→255 | Incidência zero no recorte medido. Lista ao DP para o resíduo histórico. Publicar a contribuição creditada já calculada, resultando HE345, noturna90, indenização45. `app/ponto/motor_calculo_v2.py:2031-2055,2183-2199,3107-3124` |
+| B2 | HE50 60→0 | Incidência zero no contrafactual restrito. Corrigir o previsto por duração na autoridade existente e migrar o Comercial, ou reduzir a fatia à conservação integral da main onde o aval permitir. `app/escala/utils.py:2358-2395,2470-2480`, `app/ponto/motor_calculo_v2.py:3827-3845` |
+| B3 | Split oráculo 362→360 | Aviso na liquidação APOSENTA-ORACULO para resíduos. Antes do pouso, aproveitar o split final da dobra na projeção existente, conforme já ocorre na composição aberta. `app/ponto/calculador/alimentacao.py:729-741`, `app/ponto/calculador/regras.py:938-955`, `app/docs/PROMPTS.md:3766` |
+
+A medida B1 exige simultaneamente contribuição positiva e déficit no crédito, excluindo outros destinatários do déficit e o Comercial. B2 altera somente o limite em dias de par único determinado, sem medir demais leitores do previsto. B3 mede diferença positiva com HE100 feriado igual, déficit dentro da antiga tolerância, pausa batida, régua estrita e jornada fechada. A cobertura integral desses outros casos permanece [nao verificado].
+
+Os números de produção constam em `x_2_alcance.txt:4-27`. O dinheiro efetivamente exportado permanece [nao verificado]. O LAÇO manda reduzir resíduos abaixo de dez colaboradores por competência, conforme `app/docs/CORTES.md:717`, subordinado ao PRINCÍPIO.
+
+A conservação integral de B2 exige respeitar o desconto determinado expressamente pelo aval MARCA e pela L-032 (`app/docs/LEIS.md:82`). Analogamente, conservar B1 como main é redução de escopo, enquanto publicar a dobra calculada cumpre a recomposição aprovada.
+
+Arquivos alterados pela main desde a base da f14 [nao verificado]. A cópia não dispõe de repositório Git acessível.
 
 ## 19/12 09:29 · sessao 43b25f1151d5 · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -1437,32 +1476,4 @@ L-092 e L-094 disciplinam competência exportada e impacto monetário. L-110 det
 
 perguntas de lei: 0
 
-## 19/12 09:02 · sessao 56595fc8ce4d · - · - · origem=Ronald (tmux)
-
-**Cenário do teste**, sustentado pelo emissor real: [nao verificado]
-
-- A main gravava a justificativa com entrada e saída através de `j.save()`, exatamente o gatilho presente na obra. No app, gravava somente os dados textuais. O web sem entrada recusava a origem divergente antes do save. Referências da main no anexo x_2, `app/ponto/views.py:1625` e `app/api/views.py:1935`. Na obra, `app/ponto/services/justificativa.py:63-103,127-163`.
-- O cartório distingue cobrança viva de pergunta existente. A primeira impede outra emissão de cobrança (`app/ponto/services/cartorio.py:2055-2076`), enquanto a segunda dispensa a fábrica pelo domínio do fato (`app/chamados/services/fabrica_da_celula.py:139-157`, `app/chamados/models.py:3394-3403`).
-- O emissor real abre a cobrança com pergunta e disputa para a supervisão (`app/ponto/management/commands/detectar_ausencias.py:705-725,803-818`). A fixture usa `bulk_create` (`app/ponto/tests/test_envio_justificativa_unico.py:49-60`), omitindo esse fluxo.
-- O teste verifica antes do envio somente chamados vivos com célula (`app/ponto/tests/test_envio_justificativa_unico.py:393-399`). O chamado-pai sem célula poderia existir desde a lavra anterior ao POST. O instante exato do nascimento é [nao verificado].
-- A menor correção é obter a cobrança pela lavra real antes do envio, verificar a pergunta canônica e seu pai, e exigir após o POST a preservação do conjunto exato dos IDs preexistentes. O pai tem fundamento expresso no emissor, preservando a exigência de nenhum nascimento adicional.
-
-Ocorrência em produção [nao verificado]. A consulta solicitada para herança da main é inaplicável ao veredito de cenário.
-
-`perguntas de lei: 0`
-
-O contrato da obra (`app/docs/PROMPTS.md:2105`) e a identidade canônica da pergunta resolvem a questão. Os cortes `app/docs/CORTES.md:657,658,662` tratam encerramento e reabertura de discussão preexistente.
-
-## 19/12 09:01 · sessao 83eba6610eb9 · - · - · origem=Ronald (tmux)
-
-A cadeia observável é `abrir_justificativa` → `enviar_justificativa_colaborador` → `j.save()` → `post_save` de Justificativa → `julgar_celula` → `perguntar_pela_celula` → `perguntar` → `criar_ou_atualizar_disputa` → `_abrir_ou_agregar_disputa`. O último abre precisamente o módulo e contexto do diagnóstico. (app/ponto/views.py:1639, app/ponto/services/justificativa.py:163, app/ponto/signals.py:197, app/ponto/signals.py:114, app/ponto/services/cartorio.py:1171, app/chamados/services/fabrica_da_celula.py:221, app/chamados/services/fabrica_da_celula.py:174, app/chamados/services/disputa_emissao.py:622.)
-
-Há uma ressalva temporal decisiva. O próprio cenário chama `julgar_celula` antes do envio. A pré-asserção conta exclusivamente chamados vivos com célula ligada, portanto não detecta um pai de disputa já existente sem célula. O relógio congelado também impede distinguir os dois momentos pelas datas do diagnóstico. (app/ponto/tests/test_envio_justificativa_unico.py:37,394,396-399.) Nascimento exclusivamente durante o POST [nao verificado].
-
-O predicado dispensador é a existência da pergunta do fato `(colaborador, motivo, dia, instância do marco)`, fora de conversa e das vias `duplicata` e `motivo_retratado`. A fábrica remove tais motivos antes de chamar a emissão. (app/chamados/models.py:2992,3394-3403, app/chamados/services/fabrica_da_celula.py:145-157.)
-
-O emissor real estabelece o fio da cobrança, inclusive seu pai de disputa quando necessário. O cenário fabrica a cobrança via `bulk_create`. A correção é preparar a cobrança real pelo cartório/emissor e verificar a pergunta e o conjunto exato de chamados antes do POST, confrontando os mesmos IDs depois do envio. (app/ponto/tests/test_envio_justificativa_unico.py:54,392, app/ponto/services/cartorio.py:2159-2165, app/ponto/management/commands/detectar_ausencias.py:803-818, app/chamados/services/disputa_emissao.py:1253-1280,1314-1342.)
-
-A main já tinha o ramo web com PK real, gravação da entrada e saída, `j.save()` e cartório não silenciado, conforme x_2. O app e web sem entrada do cenário não plantam batida. O cartório entra no ramo sem adesão, que não produz `cods` para a fábrica. (app/ponto/tests/test_envio_justificativa_unico.py:358-366, app/ponto/services/cartorio.py:1426-1434,1221-1223.) A main rejeitava a divergência de origem no web sem entrada mesmo se terminal, conforme x_2, mas aceitava no app e no web com entrada.
-
-_4921 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4923 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
