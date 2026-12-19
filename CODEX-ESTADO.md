@@ -1,7 +1,135 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:24** · publicado em **19/12/2026 09:23** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:24** · publicado em **19/12/2026 09:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:24 · sessao c58c570c9c5e · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: corrigir os dois cenários e repetir o controle | onde: app/ponto/tests/test_o142_turno_invariante_na_janela.py:701 e app/ponto/tests/test_teto_vira_aviso.py:718.
+
+## 1. F1 — Por que desaparece a entrada de 20/10?
+
+O **espelho** devolve a lista vazia. A autoridade conserva `(20/10 23:00, None)`, conforme x_4_diagnostico.txt:1-2.
+
+A sequência causal é esta.
+
+- O teste congela o relógio em 25/11, mas passa `fim` como argumento `hoje` do espelho. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:675,701`.
+- O espelho, com `periodo_exato=True`, calcula `vis_fim = ate_ontem(apur_fim, hoje=hoje)`. `app/ponto/services/espelho.py:1298`.
+- `ate_ontem` devolve `min(data_fim, hoje - timedelta(days=1))`. A competência termina artificialmente em **19/10**. `app/relatorios/cartao_pela_celula.py:37-39`.
+- A autoridade recebe esse limite reduzido. O motor exclui o período cujo dia da jornada ultrapassa `data_fim`. `app/ponto/services/espelho.py:1302`, `app/ponto/motor_calculo_v2.py:2715-2716`.
+
+Em 13/10, a entrada permanece dentro do recorte artificial até 19/10. Por isso passa nas duas fontes. `x_4_diagnostico.txt:6-9`.
+
+## 2. O que a competência 10 deve mostrar?
+
+**Entrada aberta em períodos, acompanhada de alerta, com zero minutos trabalhados nesse período.**
+
+- L-025 preserva a exibição da marcação original. L-085 atribui a jornada ao dia de início. L-088 determina que o furo fica em aberto, sujeito a pergunta. `app/docs/LEIS.md:76,119,122`.
+- O corte R3 determina a indicação «Em aberto», com a soma dos pares fechados. `app/docs/PROMPTS.md:376-378`.
+- O contrato x_2, F1, exige expressamente a entrada aberta na competência 10.
+- O adaptador materializa `(entrada, None)` e registra a anomalia. O motor mantém o período aberto com o alerta de saída faltante. `app/ponto/adaptador_motor.py:61-81`, `app/ponto/motor_calculo_v2.py:3044-3049`.
+
+Na competência 11, a saída órfã gera anomalia sem gerar período trabalhado. O diagnóstico confirma a atribuição da órfã ao dia 21/10. `app/ponto/adaptador_motor.py:61-69`, `x_4_diagnostico.txt:4-5`.
+
+O aviso C9 do par separado aparece na consulta ampla. Seu leitor exige que sobrevivam a entrada aberta e a saída órfã, podendo excluir o par quando a competência contém somente uma das peças. `app/ponto/turnos.py:189-222`, contrato x_2.
+
+**Leitores afetados pelo recorte:**
+
+| Leitor | Constatação pelo código |
+|---|---|
+| Folha | Apura a competência integral e conta os períodos abertos. `app/ponto/services/fechamento.py:859-870,1272-1278`. |
+| Espelho | A chamada normal recebe o dia do relógio. `app/ponto/views.py:102,162`. |
+| Cartão | Usa o dia civil do instante e encaminha esse dia ao espelho. `app/relatorios/pdf_espelho.py:186-196,239-259`. |
+| Pergunta | O emissor retroativo lê os turnos históricos diretamente. `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:88-110,151-168`. |
+
+A perda demonstrada decorre da data fornecida pelo teste. Perda efetiva de batida, emissão de pergunta ou valor mensal em produção [nao verificado]. [nao verificado]
+
+## 3. Origem do comportamento
+
+O recorte em ontem **já existe na main**. O x_5, diff integral contra a main, não contém alterações nos três sítios responsáveis pelo recorte e pela exclusão do período.
+
+- `app/relatorios/cartao_pela_celula.py:37-39`.
+- `app/ponto/services/espelho.py:1295-1304`.
+- `app/ponto/motor_calculo_v2.py:2715-2716`.
+
+Isso alcança qualquer jornada atribuída ao último dia quando se fornece `hoje=fim`. Uma competência passada consultada com o relógio correto inclui o último dia.
+
+O x_5 também mostra que o helper `_confere_financeiro`, introduzido anteriormente na obra, já usava `hoje=fim`. Sua asserção examinava somente pares fechados, deixando escapar a perda da entrada aberta. A n1x tornou o defeito do cenário visível ao exigir a lista integral de períodos. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:383-387,701-705`.
+
+## 4. V3 — Quem reescreve a célula?
+
+O escritor é `regenerar_celulas_vinculo`, acionado sincronamente pelo `post_save` de `EscalaColaborador`. `app/escala/signals.py:18-76`.
+
+A ordem atual do V3 explica o diagnóstico.
+
+1. O helper cria A sem término e grava as células com DNA v1. `app/ponto/tests/test_teto_vira_aviso.py:602-621`.
+2. O teste encerra A com `a.save(update_fields=['data_fim'])`. `app/ponto/tests/test_teto_vira_aviso.py:715-718`.
+3. A regeneração recompõe D pelo template noturno, que contém intervalo 01:00–02:00. `app/ponto/portas/celula.py:341-357`, `app/ponto/tests/test_teto_vira_aviso.py:505-510`.
+4. D+1 fica sem cobertura, pois B ainda não existe. A regeneração grava `trabalha=False` e DNA sem marcos. `app/ponto/portas/celula.py:290-333`.
+5. O teste cria B e altera somente `escala_geradora` de D+1. `app/ponto/tests/test_teto_vira_aviso.py:719-721`.
+
+Isso explica precisamente o DNA v2 regenerado de D e os marcos ausentes de D+1 em x_4_diagnostico.txt:10-11. V4 conserva o vínculo contínuo e não executa essa alteração de vigência. `app/ponto/tests/test_teto_vira_aviso.py:712-721`.
+
+**O produto está correto na leitura observada.** A L-020 admite regeneração por correção cadastral. O leitor recolhe os quatro marcos efetivamente armazenados e o turno vivo seleciona a classe de cada dia. `app/docs/LEIS.md:71`, `app/escala/utils.py:173-182`, `app/ponto/turnos.py:2397-2405`.
+
+## 5. Classificação e curas propostas
+
+### F1 — CENÁRIO
+
+Corrigir a data do relógio nas duas chamadas do espelho, em `app/ponto/tests/test_o142_turno_invariante_na_janela.py:383,701`.
+
+```python
+agora = timezone.now()
+espelho = espelho_do_colab(
+    colab, timezone.localdate(agora), ini, fim,
+    agora=agora, periodo_exato=True,
+)
+```
+
+Preservar as asserções de pertencimento, carimbo, identidade e períodos. M1 e M2 continuam confrontados por F1 e F2. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:690-709`, contrato x_2.
+
+### V3 — CENÁRIO
+
+Preparar as vigências definitivas de A e B antes de gravar o DNA das células e as batidas.
+
+Em `_colab_sem_ata`, acrescentar o argumento opcional `troca=None` e ajustar a criação dos vínculos. `app/ponto/tests/test_teto_vira_aviso.py:602-616`.
+
+```python
+ec = EscalaColaborador.objects.create(
+    colaborador=colab, posto=posto, tipo_escala=tipo,
+    ativa=True, data_inicio=min(marcos_por_dia),
+    data_fim=troca[0] - UM_DIA if troca else None,
+)
+ec_b = ec
+if troca:
+    ec_b = EscalaColaborador.objects.create(
+        colaborador=colab, posto=posto,
+        tipo_escala=troca[1], ativa=True,
+        data_inicio=troca[0],
+    )
+```
+
+No laço existente de células, fornecer a geradora correspondente na data.
+
+```python
+dono = ec_b if troca and dia >= troca[0] else ec
+```
+
+Usar `dono` em `escala_geradora`. Na chamada do cenário, passar `troca=(amanha, tipo_dia) if troca else None` e retirar o bloco posterior de alteração da vigência. `app/ponto/tests/test_teto_vira_aviso.py:612-616,712-721`.
+
+Preservar integralmente as asserções de V3 e V4. Alterar somente o gabarito da pausa deixaria D+1 sem DNA diurno, descaracterizando o caso V3. `app/ponto/tests/test_teto_vira_aviso.py:723-730`.
+
+**Mutantes:** nenhuma das duas curas exige perder cobertura de M1–M9. V3 conserva a prova contra M7 e M8, com D noturno e D+1 realmente diurno. V4 conserva a prova contra M9. Contrato x_2 e `app/ponto/tests/test_teto_vira_aviso.py:723-730`. Execução dos mutantes após as curas [nao verificado].
+
+## 6. Há pergunta de lei?
+
+**Não há pergunta de lei necessária para resolver esses dois vermelhos.**
+
+F1 está determinado pelas L-025, L-085, L-088, R3 e pelo contrato F1. V3 está determinado pela L-020, L-132 e pelo contrato V3. `app/docs/LEIS.md:71,76,119,122,155`, `app/docs/PROMPTS.md:376-378`.
+
+O lastro local da CLT e da CCT consultado trata dos parâmetros financeiros, incluindo duração, tolerância e adicional noturno. `app/core/regua_cct.py:38-50,129-150`. Leitura integral dos diplomas externos [nao verificado].
+
+As duas curas propostas são de cenário. Seu resultado verde permanece [nao verificado]. [nao verificado]
 
 ## 19/12 09:24 · sessao a42cb4bfe7a3 · - · - · origem=Ronald (tmux)
 
@@ -1654,84 +1782,4 @@ Em particular, as seis linhas adicion
 
 [truncado em 20000 de 28047 caracteres]
 
-## 19/12 09:00 · sessao 11f67ee828e6 · - · - · origem=Ronald (tmux)
-
-RESUMO: achado 1 | proximo: encaminhar herança à INTERVALO-PRE-ASSINALADO-CONTRATO e isolar os testes de SUPRIME | onde: app/ponto/motor_calculo_v2.py:3068
-
-### 1. Origem da hora a mais
-
-O motor 12x36 condiciona o desconto da pausa à duração bruta superior a 360 minutos.
-
-| Operação | Resultado | Referência |
-|---|---:|---|
-| Duração entre 07:00 e 13:00 | 360 min | `app/ponto/motor_calculo_v2.py:3058` |
-| Condição `_liq > 360` | Falsa | `app/ponto/motor_calculo_v2.py:3068` |
-| Desconto da pausa de 60 min | Ramo ignorado | `app/ponto/motor_calculo_v2.py:3082` |
-| Minutos trabalhados | 360 min | `app/ponto/motor_calculo_v2.py:3093` |
-| Horas publicadas | 6,00 h | `app/ponto/services/fechamento.py:1250` |
-
-A hora adicional nasce da **pausa gozada sem desconto**. A indenização é zero, conforme a linha diária do anexo `x_1_diagnostico.txt:3`. A lavratura divide os minutos recebidos por 60 e publica a mesma rubrica (`app/ponto/services/dia_pago.py:202`, `:210`).
-
-### 2. Quanto vale o dia pela regra
-
-**5 horas.**
-
-- CLT art. 71, §2 e L-032 determinam a exclusão do intervalo gozado. A conta é 240 + 60 = 300 minutos (`app/ponto/tests/test_o280_bateria_da_lei.py:2061`, `app/docs/LEIS.md:82`).
-- L-031 e complemento determinam a indenização do suprimido. Cadastro de 60 minutos, gozo de 60 minutos, supressão de zero (`app/docs/LEIS.md:79`, `:80`).
-- L-092 e L-094 disciplinam o impacto sobre o gravado e a publicação do DIFF, com as alterações posteriores da L-113 (`app/docs/LEIS.md:127`, `:114`, `:160`).
-- L-110 determina que o gabarito deriva da regra aplicada ao cadastro e às batidas (`app/docs/LEIS.md:138`).
-
-As grandezas têm origens distintas:
-
-| Campo | Valor | Referência |
-|---|---:|---|
-| Realizado da ata | 300 min | `app/ponto/tests/test_abono_le_catalogo.py:224` |
-| Realizado exigível após SUPRIME | 0 min | `app/ponto/services/dia_pago.py:430–444` |
-| Horas trabalhadas financeiras devidas pela regra | 5 h | `app/docs/LEIS.md:82` |
-| Horas trabalhadas publicadas pelo motor | 6 h | `app/ponto/motor_calculo_v2.py:3068–3093` |
-
-### 3. Main ou obra?
-
-**HERANÇA da main**, por análise estática.
-
-Já existe o teste F7c, marcado `expectedFailure`, documentando precisamente o defeito do 12x36 que paga a pausa gozada quando a duração bruta fica abaixo de seis horas (`app/ponto/tests/test_o280_bateria_da_lei.py:2086–2110`).
-
-O diff fornecido altera a derivação dos campos da grade. O cálculo financeiro permanece nas operações de `app/ponto/services/fechamento.py:1247–1251` e `app/ponto/services/dia_pago.py:197–210`.
-
-Execução comparativa da main [nao verificado]. A cópia está sem metadados Git.
-
-### 4. Veredito e cura única
-
-**HERANÇA. Dono ESTRUTURA, obra INTERVALO-PRE-ASSINALADO-CONTRATO** (`app/docs/LEIS.md:124`, `app/docs/BACKLOG.md:2903`).
-
-Texto para a fila existente:
-
-> 12x36, cadastro 07–19, pausa 11–12. Batidas 07 E / 11 S / 12 E / 13 S. Pela CLT 71 §2 e L-032, 360 − 60 = 300 minutos trabalhados, intra indenizada zero. O portão de `motor_calculo_v2.py:3068` mantém indevidamente 360 minutos. Caso da família F7c.
-
-Na ABONO, a cura mínima é isolar SUPRIME com a mesma pausa cadastrada e saída às 14:00. A conta passa a ser 420 − 60 = 360 minutos, atravessando o portão existente (`app/ponto/motor_calculo_v2.py:3068–3083`).
-
-Substituir as batidas nos dois testes: [nao verificado]
-
-```python
-# CLT art. 71 §2 e L-032: 420 - 60 = 360 min trabalhados.
-self._bater(DIA, ((7, 0, 'E'), (11, 0, 'S'), (12, 0, 'E'), (14, 0, 'S')))
-```
-
-| Arquivo | Linha | Substituição |
-|---|---:|---|
-| `app/ponto/tests/test_abono_le_catalogo.py` | 220 | Batidas acima |
-| | 224 | `(660, 360)` |
-| | 229 | `self.assertEqual(fech.horas_trabalhadas, 6)` |
-| | 233 | `(0, 0, 0, 6)` |
-| `app/relatorios/tests/test_lavratura_parcial.py` | 143 | Batidas acima |
-| | 148 | `('suprime', 660, 360)` |
-| | 151 | `(0, 6)` |
-| | 160 | `(0, 6, 6)` |
-
-O gabarito original de 5 horas continua válido para as batidas originais pela L-032 (`app/docs/LEIS.md:82`). A execução dos testes com a nova fixture está [nao verificado].
-
-Nenhum arquivo alterado.
-
-**perguntas de lei: 0**
-
-_4918 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4919 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
