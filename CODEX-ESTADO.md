@@ -1,9 +1,244 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 22:20** · publicado em **18/12/2026 22:20** (UTC-3)
+> Ultima resposta processada: **18/12/2026 22:22** · publicado em **18/12/2026 22:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 18/12 22:20 · sessao 2ec1390bdcfb · - · - · origem=Ronald (tmux)
+## 18/12 22:22 · sessao 882126a0545a · UI-SETAS-CLASSE · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: REDUZIR ESCOPO e separar a concorrencia da gaveta generica | onde: app/templates/holerite/_lote_drawer.html:19
+
+## 1. Origem dos dois bloqueios
+
+Ambos são preexistentes, conforme a reconstrução da main pelo diff integral fornecido.
+
+| Achado | Main | s16 | Comparação |
+|---|---|---|---|
+| 1 — Trocar competência com gaveta aberta | `app/templates/folha/index.html:25-33,80-110` | `app/templates/folha/index.html:30-38,91-129` | Melhor. O cabeçalho identifica a empresa, mas a troca ainda deixa a abertura vigente. |
+| 2 — Postos reinjeta resposta antiga | `app/templates/colaboradores/postos.html:94-101,129-136` | Mesmas linhas, ausentes do diff x_3 | Igual no caminho do POST. |
+| 2 — Holerites escreve no corpo global | `app/templates/holerite/_lote_drawer.html:17-19` | Mesmas linhas, ausentes do diff x_3 | Igual no caminho do POST. |
+
+A cura de s15 melhorou a concorrência entre chamadas de `abrirDrawer` e o fechamento. A main escrevia incondicionalmente em `app/templates/core/_drawer_generico.html:26-39`. A s16 verifica a identidade da abertura em `app/templates/core/_drawer_generico.html:30-48,83-89`.
+
+Identidade Git independente da main e do HEAD [nao verificado]. A comparação utiliza x_3 e x_5.
+
+## 2. Aplicação do PRINCIPIO
+
+| Critério de bloqueio | Bloqueio 1 | Bloqueio 2 |
+|---|---|---|
+| Dinheiro errado gravado | [nao verificado] | [nao verificado] |
+| Competência exportada tocada | [nao verificado] | [nao verificado] |
+| Corrupção ou mistura silenciosa | Fragmento identifica o recorte consultado. `app/folha/views.py:674-678` | Há risco de associação silenciosa entre a prévia apresentada e a publicação autorizada. `app/templates/holerite/_lote_progresso.html:35-37,119-127` |
+| Ato sem volta | [nao verificado] | Publicação indevida consumada [nao verificado] |
+| Regressão criada pela volta | Ausente no diff x_5 | Escritores preexistentes, ausentes do diff x_5 |
+| Bug provado no caminho da fatia | Reprodução pelo teclado [nao verificado] | Reprodução concorrente [nao verificado] |
+| Entrega obrigatória descumprida | O clique do aval está atendido. `app/folha/views.py:95-105` | Fora do item do aval. `x_4_item_do_aval.txt:1` |
+
+**Julgo o primeiro como achado e mantenho o segundo como bloqueio por dúvida enquanto a gaveta compartilhada integrar o diff.** O PRINCIPIO determina expressamente esse tratamento. `CLAUDE.md:162-169`
+
+### Holerites — correção importante do laudo s16
+
+Existem dois caminhos diferentes.
+
+- **Quadrinho da matriz.** A view vigente renderiza `matriz_dp.html`, cujo quadrinho abre `_drawer_modo_lote.html`. O POST tem alvo interno `#drawer-modo`, substituído quando outra abertura ocupa o corpo. `app/holerite/views.py:95-101,355-360`, `app/templates/holerite/matriz_dp.html:67`, `app/templates/holerite/_drawer_modo_lote.html:9-19`
+- **+ Lote do histórico.** Este caminho realmente utiliza o corpo global como alvo. Fechar e iniciar outro lote na mesma página pode deixar uma resposta anterior atingir o novo formulário. `app/templates/holerite/historico_lotes.html:7`, `app/templates/holerite/_lote_drawer.html:17-19`
+
+A combinação específica entre o formulário global e o quadrinho de outra empresa, descrita em x_2, permanece [nao verificado]. Existe ainda uma porta de erro que devolve o formulário global, relevante para a prova na matriz. `app/holerite/views.py:1584-1593,1716-1718`
+
+**O que acontece se a prévia antiga de A ocupar a abertura de B?**
+
+- A prévia mostra competência, contagens e exceções. O botão mostra quantos holerites serão publicados. A razão social do lote não integra o cabeçalho da prévia. `app/templates/holerite/_lote_progresso.html:35-49,107-127`
+- O formulário envia `acao=publicar` e o `lote_id` de A. `app/templates/holerite/_lote_progresso.html:123-124`
+- O POST recupera A pelo ID e dispara o job de publicação daquele lote. `app/holerite/views.py:1700-1715`
+- O job utiliza o arquivo, formato e competência gravados em A. O motor grava os holerites dos colaboradores encontrados e identifica a empresa do documento pelo CNPJ impresso. `app/holerite/management/commands/processar_lote_holerite.py:86-94`, `app/holerite/motor.py:490-507`
+
+Portanto, quem publica pode estar vendo o título da empresa B enquanto autoriza o lote A. A ocorrência efetiva desse cenário e seu impacto permanecem [nao verificado].
+
+## 3. Bloqueio 1 — menor cura na origem
+
+O aval exige que o clique Fechamento → Folha conserve empresa e competência. Esse caminho está atendido pelo código e possui testes correspondentes. `x_4_item_do_aval.txt:1`, `app/templates/base.html:345-356`, `app/folha/views.py:95-105`, `app/folha/tests/test_fechamento_para_folha.py:333-347`
+
+A menor cura complementar cabe em **uma linha de alteração funcional**, no `hx-on:change` já existente, fechando a gaveta quando estiver aberta. O `fecharDrawer()` da s16 já invalida a resposta pendente. `app/templates/folha/index.html:92`, `app/templates/core/_drawer_generico.html:83-89`
+
+Essa cura depende da proteção de identidade introduzida em s15. Sua execução pelo teclado e seus efeitos em outras aberturas da Folha [nao verificado].
+
+## 4. Bloqueio 2 — classe própria
+
+Nome canônico proposto **UI-GAVETA-ESCRITOR-UNICO**, pelo padrão Single Writer Principle. `app/docs/GLOSSARIO.md:12`, `CLAUDE.md:26-28`
+
+O censo deve abranger:
+
+- Autoridade da abertura e fechamento. `app/templates/core/_drawer_generico.html:12-48,83-89`
+- Reinjeção de Postos. `app/templates/colaboradores/postos.html:94-101,129-136`
+- Análise, progresso e publicação de Holerites. `app/templates/holerite/_lote_drawer.html:19`, `app/templates/holerite/_drawer_modo_lote.html:13-19`, `app/templates/holerite/_lote_progresso.html:7-9,119-127`
+- Mapas e buscas de arquivados. `app/templates/chamados/fio_colaborador.html:313-318`, `app/templates/chamados/painel_gestao.html:607-612`, `app/static/js/geo-colab-map.js:33-44`, `app/templates/chamados/partials/_busca_arquivados.html:70`, `app/templates/chamados/partials/_meus_arquivados.html:50`
+- As duas cascas. `app/templates/base.html:416`, `app/templates/base_app.html:154`
+
+**Prova exigida:** duas aberturas distintas, respostas reais das views entregues em ordem adversarial, POST efetivo no banco de teste e conferência da identidade apresentada e gravada. A resposta superada deve perder o direito de modificar a abertura vigente. `CLAUDE.md:23-25,164-173` [nao verificado]
+
+Quantidade de colaboradores e lotes afetados em produção [nao verificado]. O registro da classe é cabível. Sua abertura como obra independente deve cumprir ENTRADA-DE-OBRA. `CLAUDE.md:233-238`
+
+## 5. Decisão pela lei viva
+
+**DECIDIDO PELA LEI PRINCIPIO 7b e PARADA 3(c): REDUZIR ESCOPO | contestavel.** `CLAUDE.md:162-179,212-224`
+
+- **Fica na UI-SETAS-CLASSE** a navegação do aval, a preservação do recorte na volta, os seletores e a proteção das prévias que alimentam o TXT. `app/templates/ponto/fechamento.html:88`, `app/templates/folha/index.html:18-57,85-129`, `app/templates/folha/exportar.html:23-56`
+- **Passa à classe própria** a alteração da gaveta genérica de x_5, seus testes de concorrência e a cura complementar do bloqueio 1. Preservar a cura já construída como ponto de partida dessa classe. `app/templates/core/_drawer_generico.html:12-48,83-89`, `app/folha/tests/test_fechamento_para_folha.py:567-652`
+
+O LACO foi corretamente disparado pela passagem de um para dois bloqueios no mesmo arquivo, mas os achados revelam uma classe de concorrência que ultrapassa o contrato de navegação. A redução segue MENOS-E-MAIS e o escopo literal da LEI-AKITA 9. `x_1_laudo_s14.md:1`, `x_2_laudo_s16.md:1`, `CLAUDE.md:175-179,212-218,30-31`
+
+A L-111 obriga eliminar órfãos deixados pela própria volta. Os escritores examinados são anteriores a ela. `app/docs/LEIS.md:139`
+
+### Validade das provas
+
+| Prova s16 | Destino após alteração |
+|---|---|
+| Volta de s15 | Evidência histórica da cura original. Preservar seus casos na classe nova. |
+| Recorte | Reexecutar RED/GREEN e testes do escopo resultante. | [nao verificado]
+| Inteira em curso | Aproveitar como diagnóstico da s16. O novo hash exige própria certificação. |
+
+Fundamento de certificação: `app/docs/LEIS.md:159`, `bin/pista_certifica.sh:54-58,74-75`, `CLAUDE.md:171-174`.
+
+Os 50 verdes, quatro RED e dez mutantes mortos constam de x_2. Logs originais e resultado final da inteira [nao verificado]. Os mutantes seguem exigidos no portão final, conforme o corte vigente. `app/docs/CORTES.md:709`
+
+## 6. Brief para construtor
+
+**Navegação:** preservar os testes de chegada, ida e volta, prévia e parâmetros do POST. Separar o delta compartilhado de x_5. `app/folha/tests/test_fechamento_para_folha.py:173-207,244-347,361-416`
+
+**Gaveta:** quando despachada, exigir estes RED pela regra:
+
+- Trocar o trio com Raio-X aberto, pendente e carregado. Mutante que retira o fechamento na troca. `app/templates/folha/index.html:92`
+- Posto A retorna após abertura de B. Mutante que permite reinjeção no corpo global. `app/templates/colaboradores/postos.html:96-101`
+- Histórico + Lote reaberto durante análise anterior, incluindo retorno de erro à matriz. Mutante que restaura o alvo global sem vínculo com a abertura. `app/templates/holerite/_lote_drawer.html:19`, `app/holerite/views.py:1584-1593`
+- Conferir empresa apresentada, ID submetido e holerites efetivamente gravados. `app/templates/holerite/_lote_progresso.html:119-127`, `app/holerite/motor.py:490-507`
+
+`LEI-AKITA: origem=app/templates/core/_drawer_generico.html:12-48 + app/templates/folha/index.html:92, testemunha=identidade da abertura vigente, RED=troca de recorte e respostas concorrentes de Postos/Holerites, quem-mais-le=censo da secao 4, juizes novos=0, padrao=Single Writer Principle`
+
+## 7. Pergunta de lei
+
+A decisão está coberta pelo PRINCIPIO, pela PARADA 3(c), por MENOS-E-MAIS e pela LEI-AKITA. As incertezas restantes são de reprodução e impacto. `CLAUDE.md:162-179,193-218`
+
+perguntas de lei: 0
+
+## 18/12 22:21 · sessao c47f0880cb73 · ESCADA-PELA-COTA-1312-1825 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 7 | proximo: curar persistencia e identidade temporal do disparo | onde: bin/disjuntor.py:2960
+
+## 1. Bloqueios da c3
+
+| Achado | Veredito c4 | Evidência |
+|---|---|---|
+| B5 | Fora desta volta e da contagem | Atualização após LIMPEZA-3-ORIGEM, antes do pouso da ESCADA. `.claude/skills/paradas-e-avais/SKILL.md:14` |
+| B6 | Curado | Observação e remoção seletiva ocorrem sob a mesma trava. `bin/disjuntor.py:399`, `:2946`, `:2955` |
+| B7 | Parcialmente curado. **Bloqueia** | AVISO recuperado e falha de persistência diagnosticada. Autorização antiga ainda pode valer. `bin/disjuntor.py:2960`, `:2967`, `:3007` |
+| B8 | Curado | Cinco formas de ilegibilidade, ambas as portas, disparo previamente atendido e preservação de chaves alheias. `bin/tests/test_disjuntor.sh:914`, `:947`, `:2671` |
+| B9 | Curado | Existência da cópia, RC, decisão na trilha temporária e preservação dos logs nas duas modalidades. `bin/tests/test_hook_stop_vivo.sh:51`, `:62`, `:76`, `bin/tests/test_disjuntor.sh:1036` |
+
+A mordida dessas testemunhas é demonstrável por inspeção. Resultados efetivos dos controles e mutantes relatados em x_4 [nao verificado].
+
+## 2. B7 — Limite da falha de persistência
+
+**Bloqueia pelo D3 literal.** A seção 4 de x_4 reconhece precisamente o estado incorreto que D3 exigia eliminar.
+
+- Disparo anterior atendido.
+- Agent observa 80%, tenta remover `b4_para` e a gravação falha.
+- Agent passa, com diagnóstico na trilha.
+- Cota retorna a 98%. Stop aceita o handoff anterior. `bin/disjuntor.py:409`, `:2955`, `:2967`, `:3007`.
+
+O mesmo saldo existe quando falha a aquisição da trava. A observação recuperada permite a passagem, mas nenhuma remoção ocorre. `bin/disjuntor.py:2963-2966`.
+
+A testemunha atual introduz obrigatoriamente outra observação desarmada bem-sucedida antes do retorno a 98%. Portanto, cobra a recuperação posterior, deixando escapar a sequência defeituosa. `bin/tests/test_disjuntor.sh:907-910`.
+
+O relato do construtor não comprova uma alteração do aval que dispense D3. Essa dispensa [nao verificado]. Pelo PRINCÍPIO 7b, a entrega obrigatória continua incompleta. `CLAUDE.md:163-167`.
+
+## 3. B10 — Identidade temporal do novo disparo
+
+**Bloqueia, inclusive quando todas as gravações funcionam.** O instante registrado em `desde` é obtido antes da aquisição da trava e da observação que arma a escada. `bin/hook_stop_fila1.py:1698`, `bin/disjuntor.py:2947`, `:3005`.
+
+Intercalação possível:
+
+1. Stop A começa em T0 e demora a adquirir a trava.
+2. Em T1, outro Stop aceita o handoff do disparo anterior.
+3. Agent observa 97% e remove `b4_para`.
+4. A cota retorna a 98%.
+5. Stop A retoma, observa 98% e grava `desde=T0`.
+6. O próximo Stop aceita o handoff de T1, pois T1 é posterior a T0, embora pertença ao disparo anterior.
+
+A comparação que permite isso está em `bin/disjuntor.py:3005-3008`. As portas compartilham o mesmo estado em `bin/disjuntor.py:141`, `:4451` e `bin/hook_stop_fila1.py:1700`.
+
+A testemunha concorrente fornece ao Stop posterior um `agora` artificialmente posterior, deixando essa inversão temporal sem cobrança. `bin/tests/test_disjuntor.sh:812`, `:827`.
+
+**Destino:** bloqueia por violar a identidade do disparo exigida em D1. `CLAUDE.md:163-167`. Reprodução executada e ocorrência real [nao verificado].
+
+## 4. Travas e latência
+
+- **Posse alongada:** sim. A seção crítica passa a incluir a leitura e análise de até aproximadamente 4 MiB do transcript, a leitura da cota e eventualmente a escrita do AVISO. `bin/disjuntor.py:2865-2903`, `:2937-2949`.
+- **Espera adicional:** mesmo um Agent com escada armada tenta adquirir a trava. São 20 tentativas não bloqueantes, com espera acumulada nominal de um segundo em caso de contenção. `bin/disjuntor.py:383-389`, `:2959`.
+- **Reentrada:** não encontrei. `_b4_so_aviso` chama `trilha`, que abre e escreve o arquivo diretamente. O caminho termina em I/O, sem chamada a `_com_estado`. `bin/disjuntor.py:216-233`, `:2980-2987`.
+- **Inversão de travas:** não encontrei caminho novo de estado para RELATO. O rearme B3 conserva RELATO → estado. A consulta a `sombra.lock` pelo Stop já existia e usa `LOCK_NB`. `bin/disjuntor.py:2258-2269`, `:440-459`, `:3001`.
+
+Impacto de latência e contenção sob carga real [nao verificado]. Destino na fila, F6.
+
+## 5. Exceções e estado indisponível
+
+| Situação | Resultado |
+|---|---|
+| Agent armado | Continua negado pela observação recuperada. `bin/disjuntor.py:2963`, `:2975` |
+| Agent desarmado | Passa com AVISO quando cabível. `bin/disjuntor.py:2938-2942`, `:2977` |
+| Stop armado | Devolve `None` ao hook, que segue seu caminho normal de recuperação. `bin/disjuntor.py:2965`, `:3012`, `bin/hook_stop_fila1.py:1875-1887` |
+| Erro após observação | Continua propagado ao tratador da porta. `bin/disjuntor.py:2961-2962` |
+
+As negativas anteriores do censo, do juiz do aval e do modelo continuam ocorrendo antes de B4. `bin/disjuntor.py:4443-4451`, `:4518-4527`.
+
+O Stop continua respondendo, mas pode deixar de exigir o handoff quando o estado está indisponível. Essa recuperação já existia na porta do Stop. `bin/hook_stop_fila1.py:1718-1725`. O reaproveitamento posterior da autorização integra B7.
+
+## 6. Selo do Stop
+
+- **Múltiplas linhas:** a busca aceita qualquer linha nova correspondente ao padrão, independentemente de avisos intermediários. `bin/tests/test_hook_stop_vivo.sh:76`.
+- **BLOCK:** as quatro saídas de bloqueio usam o mesmo escritor e formato, com motivos diferentes aceitos pelo padrão. `bin/hook_stop_fila1.py:48`, `:1858`, `:1881`, `:1890`, `:1896`.
+- **Raiz sem logs:** `_trilha` cria o diretório. A ausência da trilha original gera apenas alarme. `bin/hook_stop_fila1.py:46`, `bin/tests/test_hook_stop_vivo.sh:93-99`.
+- **Silêncio por falha aberta:** fica corretamente vermelho no cenário neutro, pois exige `ALLOW fila 1 vazia`. `bin/tests/test_hook_stop_vivo.sh:65`, `:76`, `bin/hook_stop_fila1.py:1973`.
+
+Os testes concorrentes usam eventos para ordenar a execução, mas dependem do prazo real de aquisição da trava e dos timeouts de 15 segundos. Sob atraso suficiente, podem falhar por carga. `bin/tests/test_disjuntor.sh:785`, `:803-826`, `bin/disjuntor.py:383-389`. Ocorrência [nao verificado]. F6.
+
+## 7. Censo de leitores e escritores
+
+| Objeto | Resultado |
+|---|---|
+| `escada` | Juiz único, palavra prioritária e limiar inclusivo. `bin/disjuntor.py:2913-2927` |
+| `b4_decide` e `b4_stop` | Usam a transição comum. `bin/disjuntor.py:2974`, `:3012` |
+| `ler_cota` | Delega ao leitor existente. `bin/disjuntor.py:2836-2839` |
+| `cota.json` | Escritor existente preserva publicação atômica. `bin/statusline_cota.py:45-54` |
+| Codex | Decisão continua pelo anexo, sem freio de cota. `bin/disjuntor.py:3140-3156` |
+| ESTADO | Continua consumindo a medida existente. `bin/disjuntor.py:4655`, `bin/gerar_estado.py:279` |
+| R15 | Leitor direto recebe raiz vazia explícita. `bin/tests/test_orcamento_contexto.sh:798` |
+
+Não encontrei segundo juiz, segundo escritor de cota ou derivação paralela no caminho examinado. `bin/disjuntor.py:2820`, `:2930`, `bin/statusline_cota.py:54`.
+
+## 8. Fila
+
+| Achado | Estado incorreto ou saldo | Destino |
+|---|---|---|
+| F1 | AST admite leitura indireta fora das funções enumeradas. `bin/tests/test_disjuntor.sh:1122` | Fila |
+| F2 | ESTADO e status line ainda arredondam 97,9% para 98%. `bin/disjuntor.py:4892`, `bin/statusline_cota.py:62` | Fila |
+| F3 | Leitor aceita booleano produzido externamente. O produtor normal o rejeita. `bin/disjuntor.py:2827`, `bin/statusline_cota.py:28` | Fila |
+| F4 | Queda e retorno sem observação pelas portas conservam o disparo. `bin/disjuntor.py:2947`, `bin/statusline_cota.py:54` | Fila |
+| F5 | Selo principal chamado diretamente pode gerar bytecode. `bin/tests/test_disjuntor.sh:124-127` | Fila |
+| F6 | Sensibilidade dos prazos concorrentes à carga e aumento da posse da trava. `bin/tests/test_disjuntor.sh:785-826`, `bin/disjuntor.py:383-389` | Fila |
+| F7 | Desaparecimento da base entre a escolha da raiz do selo e a execução do checador pode provocar escrita na raiz julgada. Produtor concorrente [nao verificado]. `bin/tests/test_hook_stop_vivo.sh:47`, `bin/relato_afirma_com_prova.py:101` | Fila |
+
+Classificação pelo `CLAUDE.md:166-168`.
+
+## 9. Portão do pouso [nao verificado]
+
+Permanecem B5 na ordem decidida em D6, a dependência registrada da PETREA-CODEX, selo integral verde, opus final e APROVA-DIFF. `app/docs/BACKLOG.md:3367`, `CLAUDE.md:172-174`, `:301`.
+
+Pouso dos pré-requisitos, resultados do selo integral e aprovações [nao verificado]. [nao verificado]
+
+**Veredito: devolver pelos dois bloqueios B7 e B10.** Ambos permitem reaproveitar autorização de disparo anterior após desarme efetivamente observado. `bin/disjuntor.py:2965-2968`, `:3005-3008`, `CLAUDE.md:163-167`.
+
+Inspeção exclusivamente estática, sem executar selos ou modificar arquivos.
+
+## 18/12 22:20 · sessao 2ec1390bdcfb · PISTA-PESO · construtor · origem=Code
 
 RESUMO: verde | proximo: Code conferir REDs, certificar pouso A e colher opus final/APROVA-DIFF | onde: bin/tests/test_pista_admissao.sh:944
 
@@ -2265,30 +2500,4 @@ perguntas de lei: 0
 
 - **Brief:** `padrao=juiz unico` existe em `app/docs/GLOSSARIO.md:12` e `app/docs/PLANO-PADROES.md:58`. O caso col1023 06/11 e 12/11 deve conservar main porque é L-084, conforme corte posterior (`app/docs/PROMPTS.md:3996`; `app/docs/RELATO.md:10218`). As sete provas do laço c71 são obrigatórias (`app/docs/CORTES.md:767`), mas o registro disponível enumera sete sítios sem descrição integral das fixtures (`app/docs/RELATO.md:10340`). Valores exatos da main e detalhes desses casos [nao verificado].
 
-## 18/12 21:52 · sessao 7a76e6661017 · - · - · origem=Ronald (tmux)
-
-**O desenho sem gravação de estado pelo Agent cumpre a matriz literal de x_4, mas deixa escapar o B1 de c2.** A diferença precisa ser decidida explicitamente pelo laço. `bin/disjuntor.py:2932-2941,2961-2983`.
-
-- **Manter desarme persistido.** Serializar leitura e transição B4 sob a mesma trava nas duas portas, preservar a medida usada no AVISO e observar `gravou`. Elimina inversão B6. A falha de persistência B7 continua exigindo uma decisão, pois liberar o Agent preserva o marcador antigo, enquanto negá-lo abaixo de 98% amplia o aval. Sítios `bin/disjuntor.py:367-423,2913-2951,2961-2983`.
-- **Stop como único responsável por `b4_para`, identificado pelo reset.** Remover `_b4_desarma` do Agent, guardar o reset no disparo do Stop e limpar quando o Stop observar escada desarmada. Cumpre as sete linhas literais de x_4, incluindo Agent seguido de Stop a 3%. Falha em 98→97→98 com reset idêntico e queda observada exclusivamente pelo Agent. A palavra continua prioritária e independe do reset. Serializar as observações no Stop resolve a corrida entre Stops, permanecendo a atualização independente da status line. Sítios `bin/disjuntor.py:2917-2941,2961-2983`.
-- **Prova pela hora da medida ou evidências existentes.** `hora` muda inclusive em sucessivas medidas de 98%, portanto rearmaria indevidamente e quebraria o único `siga`. A trilha do Agent não registra baixas inferiores a 75%, tem resolução de segundos e engole falhas. O transcript de agentes em voo cobre apenas os lançamentos async sem entrega e pode estar truncado. Esses dados não provam universalmente o fim do disparo anterior. `bin/statusline_cota.py:45-54`, `bin/disjuntor.py:222-233,499-530,2944-2951,2974-2983`.
-
-**Login não garante mudança de `resets_at`.** O escritor copia o reset recebido do harness, independentemente de `session_id`. O contrato registra hora e sessão apenas para forense, e o leitor valida pelo reset futuro. Medidas sucessivas com percentuais distintos e reset idêntico são aceitas pelo produtor. Qual valor o harness realmente envia em troca de login [nao verificado]. `bin/statusline_cota.py:4-13,45-54`, `bin/disjuntor.py:2820-2838`.
-
-RED necessário para qualquer desenho que invoque a janela semanal, usando reset absoluto fixo na sequência 98→97→98. O auxiliar atual calcula `date + segundos` a cada chamada, podendo mascarar um mutante que rearmaria somente quando o reset mudasse. `bin/tests/test_disjuntor.sh:617-619,740-760`.
-
-Minha recomendação é **REDESENHAR**, mantendo a responsabilidade de disparo no Stop e explicitando o limite da observação persistida pelo Agent. A escolha entre abandonar o rearme observado exclusivamente pelo Agent e manter sua garantia em falha de gravação não pode ser ocultada pela matriz literal. `CLAUDE.md:163-168,175-179,213-220`.
-
-## 18/12 21:51 · sessao 7d45e6ab4d3d · - · - · origem=Ronald (tmux)
-
-- **B8** introduz lacuna de selo na cura de B1 da c2. Os testes de ilegibilidade executam após a remoção de `b4_para`, e o teste de rearme só exercita cota legível baixa. `bin/tests/test_disjuntor.sh:707–729`, `:746–755`. O mutante que pula o desarme quando `medida is None` conserva a autorização antiga. A expiração natural constitui produtor real da ilegibilidade. `bin/disjuntor.py:2827`, `:2937–2941`, `:2978`. Exigir RED pelas duas portas, com disparo anterior atendido, queda ilegível, retorno a 98% e novo handoff. A preservação dos demais campos precisa ser cobrada com `b4_para` presente, matando `est.clear()`. `bin/tests/test_disjuntor.sh:768–778`. Sobrevivência integral dos mutantes [nao verificado].
-
-- **B9** continua a classe de isolamento de B4 da c2, acrescida de falso verde na modalidade de cópia. O caminho inicial é checado antes de `HOOK` mudar, e a execução sem stdout é aceita independentemente do RC. `bin/tests/test_hook_stop_vivo.sh:26`, `:47–49`, `:59–75`. A menor prova robusta exige RC zero e decisão correspondente recém-gravada na trilha temporária existente. Para o cenário neutro atual, cobrar silêncio e `ALLOW fila 1 vazia`. `bin/tests/test_hook_stop_vivo.sh:43–44`, `bin/hook_stop_fila1.py:40–56`, `:144–154`, `:1178–1183`, `:1921–1922`. RC sozinho permite mutante `exit 0`. Na segunda fase do isolamento, tirar nova fotografia de logs após o controle que os altera e comparar depois do selo, mantendo a base ausente. `bin/tests/test_disjuntor.sh:839–843`. Mutantes incluem caminho copiado inexistente, execução vazia com sucesso e redirecionamento explícito para `$R` somente com base ausente.
-
-- **B7** dispõe de reprodução por falha real de escrita já empregada no selo, com diretório sem permissão de gravação. `bin/tests/test_disjuntor.sh:586–590`, `:1172–1192`. Sem modificar B3, reutilizar a técnica para a anterior autorização B4 conservada após falha do desarme. `bin/disjuntor.py:404–419`, `:2932`, `:2978`. A trava também pode ser disputada por chamadas reais, incluindo Stop que executa B3. `bin/hook_stop_fila1.py:1704`, `bin/disjuntor.py:1892–1897`, `:2050`. Frequência real [nao verificado].
-
-- **B6** também admite inversão por Stop desarmado atrasado. `bin/disjuntor.py:2963–2967`. Comparar `desde` ao `agora` da chamada sozinho deixa inversão possível, pois o timestamp antecede a observação. `bin/disjuntor.py:4473`, `bin/hook_stop_fila1.py:1698–1700`.
-
-A inspeção foi estática. Execução dos REDs e mutantes [nao verificado].
-
-_4576 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4578 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
