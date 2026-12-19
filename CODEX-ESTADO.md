@@ -1,7 +1,218 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:16** · publicado em **19/12/2026 02:16** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:17** · publicado em **19/12/2026 02:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:17 · sessao 2887266c0a90 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 9 | proximo: serializar a consulta de C2 com o nascimento e selar a corrida | onde: app/chamados/reconciliador.py:1101
+
+## BLOQUEIA 1 — Corrida na reemissão C2
+
+A consulta nova acontece antes da aquisição da trava de nascimento. Existe um caminho de produção que chega ao C2 por callback `on_commit`, permitindo que outra cobrança nasça entre a consulta e a emissão. `app/chamados/signals.py:397-403`, `app/chamados/reconciliador.py:1779,1997,1101-1119`.
+
+**Contraexemplo concreto:**
+
+1. O C2 encontra uma pergunta órfã em dia cobravel, sem cobrança viva.
+2. O alertador abre `turno_aberto` daquele dia e confirma sua transação.
+3. O C2 entra em `ChamadoColaborador.abrir`, adquire a trava do colaborador e procura exclusivamente `batida_ausente`.
+4. Nasce outra cobrança, embora já exista uma que atende ao motivo.
+
+O alertador é produtor efetivo desse módulo. O gate de nascimento deduplica pela chave recebida, incluindo o módulo, e a célula ainda acusadora permite o nascimento. `app/ponto/management/commands/processar_alertas_turno.py:304-354`, `app/chamados/models.py:998-1005,1058-1070`, `app/chamados/reconciliador.py:1026,1119-1131,1239-1241`.
+
+A garantia da D1 de x_5 fica incompleta sob concorrência. A leitura da existência e a decisão de nascer precisam compartilhar a trava comum. Os controles acrescentados exercitam estados previamente gravados, sem intercalar outro nascimento. `app/chamados/tests/test_emissao_reemite_c2.py:143-205`.
+
+Ocorrência efetiva dessa corrida em produção [nao verificado].
+
+## 1. UM ESCRITOR
+
+**Cumprido nas duas portas autorizadas.** O POST do app e o POST web delegam para `enviar_justificativa_colaborador`. A função concentra criação, atualização, vínculo de origem, apontamento reverso e rollback. `app/api/views.py:1937-1945`, `app/ponto/views.py:1639-1648`, `app/ponto/services/justificativa.py:127-181`.
+
+### FILA 1 — Escritores laterais de regularização
+
+Continuam existindo portas do colaborador que gravam justificativas:
+
+- Regularização de retorno, chamada pela web e pelas APIs. `app/ponto/services/regularizacao.py:89-104`, `app/ponto/views.py:3389`, `app/api/views.py:2829`, `app/api/views_core.py:1164`.
+- Regularização de saída na tela de batida, por `update_or_create`, sem filtro de estado anterior. `app/ponto/views.py:351-354`, `app/ponto/services/triagem_batida.py:261-271`.
+
+Contraexemplo: uma justificativa rejeitada, com entrada vinculada e sem saída informada, volta a pendente pela regularização de retorno. A triagem também pode substituir o estado decidido pela pendência. São caminhos anteriores à obra, expressamente excluídos pelo contrato x_4. `app/ponto/services/regularizacao.py:100-104`, `app/ponto/services/triagem_batida.py:261-271`.
+
+### Recusas do app
+
+Comparação com a versão anterior apresentada em x_1.
+
+| Situação | Antes | Agora | Fonte |
+|---|---|---|---|
+| Colaborador inexistente | 404, “Colaborador não encontrado.” | Igual | `app/api/views.py:1919` |
+| Campos obrigatórios | 400, “tipo, data_turno e descricao obrigatorios.” | Igual | `app/api/views.py:1929-1930` |
+| Data inválida | 400, “data_turno inválida.” | Igual | `app/api/views.py:1932-1935` |
+| Vínculo encerrado | 409, “Não foi possível abrir o atendimento. O vínculo foi encerrado.” | Igual | `app/ponto/services/justificativa.py:72-73`, `app/chamados/services/trilha_reabertura.py:4`, `app/api/views.py:1943` |
+| Duas cobranças | 400, “Há mais de uma cobrança para esse dia.” | 200 quando C8 elege e as demais guardas passam. 400 com o mesmo texto quando C8 devolve `None`. | `app/ponto/services/justificativa.py:29-40` |
+| Envelope recusado | 409, “Não foi possível abrir o atendimento para esta justificativa.” | Igual | `app/ponto/services/justificativa.py:122-123` |
+| Pendente pertence a outra cobrança | Origem preservada, tentativa de apontamento e possível sucesso incoerente | 400, “A justificativa pendente já pertence a outra cobrança.” | `app/ponto/services/justificativa.py:137-139` |
+| Cobrança aponta outra J | 200, retorno do apontamento ignorado | 400, “Não foi possível vincular a cobrança a esta justificativa.” | `app/ponto/services/justificativa.py:173-178` |
+| Decisão intercalada | Sem recusa específica | 409, “Esta justificativa já foi decidida.” | `app/ponto/services/justificativa.py:131-136`, `app/api/views.py:1943` |
+| Erro de integridade | Exceção sem tradução local | 400, “Não foi possível vincular a entrada à justificativa. Verifique as solicitações do turno.” | `app/ponto/services/justificativa.py:179-180` |
+
+### Recusas da web
+
+O transporte permanece HTTP 204 com `HX-Trigger` para HTMX e HTTP 302 com mensagem para a navegação comum. `app/core/respostas.py:167-178`.
+
+| Situação | Antes → agora | Fonte |
+|---|---|---|
+| Entrada inválida | “A entrada selecionada não pertence a um turno aberto disponível. Escolha novamente.” permanece | `app/ponto/services/justificativa.py:83-84` |
+| Dia inválido | “Informe um dia válido.” permanece | `app/ponto/views.py:1632-1637` |
+| Saída inválida | “Informe uma data e hora de saída válidas.” permanece | `app/ponto/views.py:1627-1631` |
+| Ambiguidade | “Há mais de uma cobrança para esse dia. Selecione a entrada do turno no formulário.” passa a ocorrer somente quando C8 não elege | `app/ponto/services/justificativa.py:29-40`, `app/ponto/views.py:1643-1646` |
+| Sem cobrança com célula | “Não há uma cobrança de turno com célula vinculada para esse dia.” dá lugar ao envelope ou ao vínculo com cobrança sem célula | `app/ponto/services/justificativa.py:22-26,105-123` |
+| Entrada de saída indeterminada | “Não foi possível identificar a entrada dessa saída. Selecione a entrada do turno.” permanece | `app/ponto/services/justificativa.py:91-103` |
+| Origem divergente | Mesmo texto, agora também com entrada selecionada | `app/ponto/services/justificativa.py:137-139` |
+| Outra entrada vinculada | As duas mensagens de conflito de entrada permanecem | `app/ponto/services/justificativa.py:140-148` |
+| Apontamento recusado e integridade | Mesmos textos | `app/ponto/services/justificativa.py:173-180` |
+| Vínculo encerrado, envelope recusado e J decidida | Recusas explícitas acrescentadas ao fluxo comum | `app/ponto/services/justificativa.py:72-73,122-123,134-136` |
+
+A mudança da recusa por ausência de cobrança é autorizada pela D4 de x_4. A mudança da eleição decorre de x_7. Os testes correspondentes estão em `app/ponto/tests/test_justificativa_celula_c14.py:47-74` e `app/ponto/tests/test_justificativa_sem_pk_c15.py:83-109`.
+
+## 2. CORRIDA
+
+**A ordem do envio corresponde à das decisões normais do DP.** Colaborador, disputas, chamados e, depois, justificativa. A trava global permite perguntas por último e a aprovação/rejeição também trava a J após seus donos. `app/chamados/models.py:3239-3259,3301-3342`, `app/ponto/services/justificativa.py:70-71,131-133,283-303,314-318,495-506`.
+
+Se uma rejeição ocorrer entre a primeira leitura da pendente e a trava da J, a releitura encontra zero linhas e desfaz a tentativa. Se o envio adquirir a trava primeiro, a escrita restringe-se aos campos de resposta e vínculo. `app/ponto/services/justificativa.py:127-161`.
+
+O impasse lateral continua possível. Uma regularização pode adquirir a J primeiro e, pelo signal, solicitar as travas do atendimento enquanto o envio segura o colaborador e aguarda a J. Integra a FILA 1, por ser caminho preexistente excluído do escopo. `app/ponto/services/regularizacao.py:87-104`, `app/ponto/signals.py:197-204,97-114`, `app/ponto/services/cartorio.py:1091`, `app/ponto/services/justificativa.py:70-71,131-133`.
+
+A execução real desse impasse [nao verificado].
+
+## 3. DIA
+
+Com entrada selecionada, a data vem de `turno.data_turno`. Na saída informada sem PK, a entrada é encontrada pela reapresentação da saída em memória no juiz do turno. Nenhuma batida precisa ser criada para fazer essa consulta. `app/ponto/services/justificativa.py:75-103`, `app/ponto/turnos.py:3070-3096`.
+
+A cobrança vem de `dia_do_fato`, que prioriza a célula, depois a chave declarada pelo catálogo e `data_turno`. O envelope usa o mesmo dia recebido pelo escritor. `app/chamados/juizes.py:90-133`, `app/ponto/services/justificativa.py:22-40,105-119`.
+
+Um plantão iniciado em 30/11 às 19h e encerrado em 01/12 às 07h conserva 30/11 quando a entrada determina o turno. A saída permanece um instante do dia seguinte. Isso corresponde à L-085. `app/ponto/services/justificativa.py:85-86,165-168`, `app/ponto/models.py:149-157`, `app/docs/LEIS.md:119`.
+
+### FILA 2 — Data declarada sem identificação da jornada
+
+Contraexemplo: o colaborador informa 01/12 por data simples, sem saída ou entrada identificada, embora o turno tenha começado em 30/11. O serviço aceita o dia declarado e pode abrir envelope de 01/12. A API já permitia isso e a aceitação web foi ampliada pela D4. `app/api/views.py:1932-1941`, `app/ponto/views.py:1632-1642`, `app/ponto/services/justificativa.py:88-119`.
+
+Os degraus fracos também continuam aceitos para uma cobrança única, conforme x_7. Um carimbo histórico pode representar a ocorrência ou recepção, em vez do início da jornada. `app/chamados/juizes.py:146-174`, `app/ponto/tests/test_envio_justificativa_unico.py:283-303`.
+
+Existência desse erro nos envios reais e impacto financeiro [nao verificado].
+
+## 4. DUAS COBRANÇAS
+
+A eleição obedece ao C8, inclusive o desempate por maior PK quando `criado_em` é igual. A função de envio não replica a ordenação do juiz. `app/ponto/services/justificativa.py:29-40`, `app/chamados/juizes.py:2505-2521`, `app/docs/CORTES.md:528`.
+
+A pendente vinculada à perdedora conserva sua origem, texto e ponteiros mediante recusa e rollback. Cumpre a D4 de x_7. `app/ponto/services/justificativa.py:137-139`, `app/ponto/tests/test_envio_justificativa_unico.py:332-346`.
+
+### FILA 3 — Becos de vínculo e identidade do turno
+
+- A pendente da cobrança perdedora continua sem conseguir receber complemento pelas duas portas.
+- Uma pendente vinculada a envelope também pode encontrar posteriormente uma cobrança viva do dia e receber a mesma recusa.
+- No E7, a entrada das 06h fica vinculada à cobrança das 19h. A aprovação pode satisfazer a premissa do chamado pela J aprovada, independentemente do turno físico que ela identifica.
+
+São consequências da eleição e da preservação de origem autorizadas em x_7. `app/ponto/services/justificativa.py:85-90,137-139`, `app/ponto/tests/test_envio_justificativa_unico.py:227-245`, `app/chamados/models.py:1367-1368`.
+
+Dos 126 colab-dias ambíguos informados no anexo x_6, quantos possuem origem na perdedora, duas jornadas distintas ou envelope anterior [nao verificado].
+
+### FILA 4 — A perdedora pode receber escrita indireta
+
+A garantia de que todos os campos da perdedora permanecem idênticos depende também do cartório. O `save` da J acorda o julgamento, que pode atualizar os marcos de um `batida_ausente` vivo do dia. `app/ponto/services/justificativa.py:161-172`, `app/ponto/signals.py:197-204`, `app/ponto/services/cartorio.py:2157-2168`.
+
+Contraexemplo condicional: `batida_ausente` mais antigo com lista de marcos desatualizada e `turno_aberto` mais novo eleito. O envio provoca o espelhamento dos marcos da perdedora, com atualização de contexto e ocorrência. O E6 fotografa a perdedora depois de uma lavra prévia do cartório. `app/ponto/management/commands/detectar_ausencias.py:548-574`, `app/ponto/tests/test_envio_justificativa_unico.py:217-224`.
+
+A presença dessa condição nos pares medidos [nao verificado].
+
+## 5. ENVELOPE
+
+**A correção da identidade diária está presente.** O dia integra tanto a chave do lookup quanto o contexto gravado. O envelope de A deixa de satisfazer a busca pelo dia B. `app/ponto/services/justificativa.py:105-121`.
+
+Dois envios concorrentes pelo escritor comum são serializados pela linha do colaborador. A unicidade da pendente constitui proteção adicional. `app/ponto/services/justificativa.py:70-71`, `app/chamados/models.py:998-1005,3301-3306`, `app/ponto/models.py:192-198`.
+
+A aprovação encerra a origem pela porta de retratação, sujeita às guardas existentes. A rejeição grava a decisão e abre comunicação própria. O encerramento automático do envelope após rejeição [nao verificado]. `app/ponto/services/justificativa.py:201-215,379-391,608-636`.
+
+O DP lê a J e seu chamado de origem na central de justificativas e destaca o módulo `justificativa_colab` no painel de chamados. `app/ponto/views.py:1657-1680,1693-1703`, `app/chamados/services/painel.py:385-393`.
+
+## 6. REEMISSÃO C2
+
+Além do bloqueio de concorrência já registrado, a consulta preserva os vetos anteriores e a costura no `batida_ausente` vivo. Uma cobrança de outro dia, encerrada ou sem motivo correspondente não impede emissão. `app/chamados/reconciliador.py:1026-1100,1101-1119`.
+
+O C8 sozinho não alcança toda chave de data declarada pelo catálogo. A segunda busca continua necessária para encontrar, por exemplo, `ausencia_colab` sem célula, cuja chave é `data`. `app/chamados/juizes.py:2516-2521`, `app/chamados/catalogo/modulos.py:120-122`, `app/chamados/reconciliador.py:1110-1117`.
+
+### FILA 5 — Órfã persistente
+
+Quando já existe outra pergunta pendente do mesmo motivo, o derivador exclui aquele chamado. Antes, o C2 podia nascer e reapontar a pergunta em `batida_ausente`. Agora devolve `False` se encontra uma cobrança viva que atende ao motivo. `app/chamados/services/disputa_emissao.py:230-248`, `app/chamados/reconciliador.py:1115-1119,1163-1167`.
+
+O novo teste fixa deliberadamente a permanência da órfã, conforme x_5. `app/chamados/tests/test_emissao_reemite_c2.py:207-218`.
+
+Existe tentativa posterior pela batida e pelo evento de encerramento do filho. Se a ambiguidade ou a ocupação do chamado permanecer, a mesma tentativa pode continuar recusando indefinidamente. `app/ponto/signals.py:245-257`, `app/chamados/signals.py:385-403`, `app/chamados/reconciliador.py:1875-1906,1932-1934,1995-2000`.
+
+**A trilha da ORFAS-VOLTOU permanece integrada:**
+
+- `pergunta_emitida` registra o destino no nascimento. `app/chamados/models.py:3685-3699`.
+- `pergunta_reate_na_emissao` registra retorno, falha, destino e materialização após a tentativa. Com a nova recusa, registra retorno falso e destino nulo. `app/chamados/services/disputa_emissao.py:490-520`.
+
+Um caso adicional merece a mesma fila. O módulo `ausencia_colab` pertence ao DP e possui produtor real, mas sua categoria `ausencia` faz `motivos_atendidos` devolver todos os motivos de dia sem fechar. Assim pode cair no veto novo, mesmo quando o registro de ausência não explica o furo inteiro. `app/ponto/services/ausencia.py:929-971`, `app/chamados/models.py:4624-4661`, `app/chamados/juizes.py:2481-2492`, `app/chamados/services/materializacao.py:70-87`.
+
+A ocorrência conjunta das condições para essa supressão no caminho real de reate [nao verificado]. O teste existente prova o comportamento do C2 diretamente. `app/chamados/tests/test_emissao_reemite_c2.py:231-240`.
+
+## 7. DINHEIRO
+
+O escritor novo grava pendências e vínculos. O cálculo de dias justificados continua exigindo `status='aprovada'`. A aprovação do DP continua sendo o ato que materializa a saída, quando aplicável, e invalida o fechamento. `app/ponto/services/justificativa.py:149-180,361-391`, `app/ponto/services/fechamento.py:897-901`, `app/ponto/services/efeito_ausencia.py:40-45`.
+
+**Há efeitos indiretos a conferir.** O signal rejulga a célula e o exportador lê o veredito dela. Portanto, a igualdade de minutos e do TXT não fica demonstrada somente pela ausência de alteração no motor financeiro. `app/ponto/signals.py:197-204`, `app/folha/export.py:1096-1101,1473-1499`.
+
+Quanto à retenção pela pendência:
+
+- A aprovação de fechamento apresenta aviso sobre justificativas pendentes e prossegue. `app/ponto/views.py:1359-1385`.
+- O chamado com J pendente possui guarda de fechamento. `app/chamados/models.py:167-174`.
+- A retenção do TXT pelo espelho consulta a célula acusadora. A tupla compreende tanto `furo` quanto `cobrado`. `app/folha/export.py:1482-1486`, `app/escala/models.py:1924-1928`.
+
+Alteração efetiva de minutos, fechamento, TXT ou competência exportada [nao verificado]. O dado fornecido não contém comparação financeira antes/depois [nao verificado].
+
+## 8. TELAS
+
+Os dois ícones apontam para `ponto:abrir_justificativa`. `app/templates/core/dashboard_colaborador.html:97-104`, `app/templates/core/dashboard_colaborador_v2.html:82-84`.
+
+O formulário oferece entradas recentes e dias das cobranças vivas pelo mesmo leitor do POST, sem acrescentar outra opção de data para um dia já representado por entrada. O valor novo `esqueci` já era o default da view. `app/ponto/views.py:1600-1624`, `app/templates/ponto/justificativa_form.html:27-55`.
+
+### FILA 6 — Percursos ainda sem dia selecionável
+
+- Sem cobrança e sem pendente, o GET redireciona a `chamados:abrir`, inclusive se houver entrada aberta. É a condição autorizada pela D8. `app/ponto/views.py:1585-1588`.
+- Com pendente, mas sem entrada recente nem cobrança viva, mostra “Nenhum turno em aberto ou dia com cobrança encontrado.” e o link “Abrir chamado”. `app/templates/ponto/justificativa_form.html:17-22`.
+- A API nativa continua oferecendo somente dias com entradas abertas publicadas no espelho, na janela de 30 dias. Uma cobrança antiga sem entrada aberta pode ser acessível pelo formulário web e continuar ausente na lista nativa. `app/api/views.py:1947-1983`, `app/ponto/tests/test_envio_justificativa_unico.py:364-371`.
+
+O formato anterior da API, com `tipo`, `data_turno` e `descricao`, continua aceito. A web aceita PK de entrada e data simples, além do novo valor `dia:AAAA-MM-DD`. `app/api/views.py:1924-1945`, `app/ponto/views.py:1617-1642`.
+
+Funcionamento efetivo das versões nativas em cache [nao verificado].
+
+## 9. BATIDA
+
+O envio consulta o histórico e reapresenta a saída em memória. A materialização continua na aprovação do DP, pela porta `registrar_batida`. `app/ponto/services/justificativa.py:75-103,361-378`, `app/ponto/turnos.py:3078-3096`.
+
+O C2 acrescenta leitura de chamados ao caminho reativo da batida. O receiver registra e trata exceções do reconciliador. `app/ponto/signals.py:245-257`, `app/chamados/reconciliador.py:1101-1118`.
+
+Não identifiquei escrita nova de batida nos três arquivos de produção que implementam o envio e a reemissão. Efeito em latência ou falha transacional de batidas reais [nao verificado].
+
+## 10. SELO
+
+O anexo x_8 informa controle verde com **306 testes**, e vereditos posteriores para todos os casos inicialmente marcados `SEM VEREDITO`. Execução independente [nao verificado]. [nao verificado]
+
+Os selos efetivamente prendem condições relevantes:
+
+| Regra | Prova na fonte |
+|---|---|
+| Decisão entre leitura e trava | Comparação integral do estado decidido, recusa e contador de uma J. `app/ponto/tests/test_envio_justificativa_unico.py:432-458` |
+| Trava efetiva da J | Segunda conexão com `nowait`, SQLSTATE `55P03`, campos restritos. `app/ponto/tests/test_envio_justificativa_unico.py:460-483` |
+| Envelope por dia e reutilização | Contagem, identidade dos IDs e fotografia anterior. `app/ponto/tests/test_envio_justificativa_unico.py:247-266,305-323` |
+| Apontamento recusado | Rollback da J e do envelope nascente. `app/ponto/tests/test_envio_justificativa_unico.py:268-281` |
+| Eleição e preservação | Fotografia da perdedora, dois ponteiros e quantidade de chamados. `app/ponto/tests/test_envio_justificativa_unico.py:137-145,208-245` |
+| C2 | Casos de motivo, outro dia, encerrado, renascimento e costura. `app/chamados/tests/test_emissao_reemite_c2.py:158-240` |
+| Escritor único nas views | Inspeção AST. `app/ponto/tests/test_envio_justificativa_unico.py:400-415` |
+
+As alterações de expectativa nos testes C14, C15 e no teste sem banco da API correspondem às mudanças autorizadas de envelope e eleição. O ajuste do dublê de memória fornece `MOTIVOS` e os juízes exigidos pela consulta nova, sanando o `ImportError` relatado em x_9. `app/ponto/tests/test_justificativa_celula_c14.py:47-74`, `app/ponto/tests/test_justificativa_sem_pk_c15.py:83-109`, `a
+
+[truncado em 20000 de 24664 caracteres]
 
 ## 19/12 02:16 · sessao a269ac08670e · REGISTRO-LIMPO · leitura · origem=Code
 
@@ -1329,18 +1540,4 @@ Os números históricos de BACKLOG:1825 medem o ato completo. A atribuição cau
 
 A unidade mista do placar já está declarada em `app/chamados/management/commands/disparar_perguntas_competencia.py:212-216`. O rótulo pode ser corrigido diretamente em `bin/placar_code.sh:382-384`.
 
-## 19/12 02:00 · sessao cb2bf5f8cfbe · - · - · origem=Ronald (tmux)
-
-A sonda deve comparar **main c4a379f9b e candidata n1k**, usando a mesma fotografia da sombra e o universo integral de `universo_da_competencia`, por empresa e competência. A identidade das árvores permanece [nao verificado]. `app/ponto/services/fechamento.py:505-566`, `app/ponto/janelas.py:66-69`.
-
-- **A:** confrontar as entradas pelos PKs das batidas, associadas aos timestamps dos períodos, e ler `resultado.dia_da_jornada`. A main pode atribuir D ao período aberto das 09:01, mesmo sem pagar minutos. A candidata passa a pagar no mesmo D. Portanto é necessário informar também os fechamentos com aviso cujo dia financeiro diverge do dia declarado e os pares seguintes cujo dia financeiro mudou. `app/ponto/adaptador_motor.py:71-81`, `app/ponto/motor_calculo_v2.py:2663-2707,2742-2744`.
-- **B:** obter todos os turnos históricos por `turnos_do_colab(c,None,None)` e usar as assinaturas de `julgar_evento_da_batida`. Contar separadamente os turnos desaparecidos que perderam PKs e aqueles legitimamente consumidos pelo fechamento autorizado. A união histórica dos PKs evita que um deslocamento entre competências pareça perda. `app/ponto/turnos.py:1907-1922,3263-3275,3316-3320`.
-- **C:** calcular HE50 + HE100 − HE100_feriado por dia financeiro, somente entre períodos que integram as rubricas pagas, cruzando decisões vigentes. Somar os aumentos positivos diários sem compensação por reduções de outros dias. A dobra promovida de folga-feriado fica excluída por construção. `app/ponto/motor_calculo_v2.py:345-357`, `app/ponto/services/gestao_he.py:69-95`, `app/ponto/services/fechamento.py:1216-1238`.
-
-`autoridade_do_periodo(c,ini,fim,competencia=(2026,mes))` fornece os períodos e seus dias com a alimentação real da folha. Seu ramo sem escala exige identificação de lacunas de cobertura. `app/ponto/services/espelho.py:1029,1220-1255`.
-
-A forma de DIFF existente contém as três colunas GRAVADO, HOJE e NOVO, mas `medir` aceita mutações e restringe o universo aos fechamentos gravados. Reutilizar o cálculo somente leitura e a comparação das três colunas, com `propagar_falha=True` e `lavrar_dias_pagos=False`. `app/ponto/services/diff_frota.py:7-12,21-22,61-88`, `app/ponto/services/fechamento.py:648-676`.
-
-A execução futura pode usar duas cópias montadas para leitura conforme `bin/sonda_leitura.sh:229-240`, com usuário leitor previamente provisionado e transação `READ ONLY`, conforme `bin/sombra.sh:244-260`. A sonda e os números da candidata atual continuam [nao verificado]. Nenhuma execução Django ou alteração de arquivo foi realizada.
-
-_4704 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4705 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
