@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 01:46** · publicado em **19/12/2026 01:46** (UTC-3)
+> Ultima resposta processada: **19/12/2026 01:49** · publicado em **19/12/2026 01:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 01:49 · sessao fb4aaafed1b6 · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar os dois testes e verificar o mutante | onde: app/folha/tests/test_os6_fio_unico_sem_banco.py:480
+
+## Cura
+
+- `app/folha/tests/test_os6_fio_unico_sem_banco.py:480` — vínculo simulado recebeu `posto_id=17`.
+- `app/folha/tests/test_os6_fio_unico_sem_banco.py:546-550` — caso de 25/10 confere rota, empresa, mês, ano, EC e posto.
+- `app/folha/tests/test_retrato_destinos_no_core.py:234-248` — simula o carregador na origem e registra os pares solicitados.
+- `app/folha/tests/test_retrato_destinos_no_core.py:251-260` — preserva os oito hrefs gravados de `CASOS`, exige exatamente `(71, DATA)` para Plano de Folgas e nenhum par nos outros sete casos. O href vigente do Plano exige adicionalmente `ec=23&posto=31`.
+
+## D3 — Outros leitores
+
+- `app/folha/tests/test_os6_botao_do_dia.py:81` simula vínculos com valor `None`, mas seus casos exercitam validar e decidir (`:113-128`).
+- A fixture compartilhada dos módulos c2 a c6 não simula o carregador (`app/folha/tests/test_os6_botao_do_dia_c2.py:52-131`). O caso Plano de Folgas da c6 verifica permissões e presença do botão, sem conferir seu endereço (`app/folha/tests/test_os6_botao_do_dia_c6.py:131-144`).
+- `app/folha/tests/test_retrato_porta_pelo_motivo.py:141,211` simula vínculo sem `posto_id`. Seu leitor usa a publicação gravada (`:156-163`), conforme `app/folha/retrato_folha.py:1079-1083`. Portanto, esse caso não cobre o endereço vigente.
+
+## RED-CERTO
+
+O mutante substitui a consulta ao vínculo vigente pelos campos EC e posto do endereço gravado.
+
+```diff
+diff --git a/app/folha/portas_retencao.py b/app/folha/portas_retencao.py
+--- a/app/folha/portas_retencao.py
++++ b/app/folha/portas_retencao.py
+@@ -282,7 +282,6 @@
+     """Lê os endereços de HE lavrados e consulta o C19 para os demais verbos."""
+     from datetime import date
+     from chamados.services.tarefa_do_dia import carga_da_tarefa, destinos_das_datas, porta_da_tarefa
+-    from escala.alimentacao import vinculos_dos_dias
+
+     gravados = {}
+     for registro in linha.get('tarefas_retencao') or ():
+@@ -303,17 +302,13 @@
+                for campo in ('motivos_por_dia', 'tarefas_retencao') for r in linha.get(campo) or () if r.get('data')}
+     resultados = destinos_das_datas(colab, portas, datas, turnos_por_data=turnos, agora=agora, usuario=usuario,
+                                     pode_abrir=pode_abrir, retidos=retidos)
+-    # O endereço da oferta vigente segue o vínculo que responde pelo dia.
+-    vinculos = vinculos_dos_dias(
+-        (colab.pk, dia) for dia, (destinos, _, _) in resultados.items()
+-        if any(d['tela'] == 'plano_folgas' for d in destinos))
+     for dia, (destinos, _, _) in resultados.items():
+-        ec = vinculos.get((colab.pk, dia))
+-        if ec is None:
+-            continue
+         for destino in destinos:
+             if destino['tela'] == 'plano_folgas':
+-                destino['consulta'].update(ec=ec.pk, posto=ec.posto_id)
++                antigo = next((d for d in retidos.get(dia, {}).get('enderecos', ())
++                               if d['tela'] == 'plano_folgas'), {})
++                destino['consulta'].update({k: v for k, v in antigo.get('consulta', {}).items()
++                                            if k in ('ec', 'posto')})
+     return {**gravados, **{dia.isoformat(): resultado for dia, resultado in resultados.items()}}
+
+
+```
+
+**Falhas esperadas do mutante [não verificado]**
+
+- Fio único — ausência de `ec=1` e `posto=17` na consulta (`app/folha/tests/test_os6_fio_unico_sem_banco.py:548`).
+- Retrato — lista vazia de pares solicitados e href vigente sem EC e posto (`app/folha/tests/test_retrato_destinos_no_core.py:256-257`).
+
+## Entrega
+
+Sintaxe dos dois arquivos conferida, `git diff --check` limpo e mutante validado com `git apply --check` sem aplicá-lo. Diff restrito aos dois arquivos autorizados. Nenhum Django executado nem bytecode gerado. Resultado dos testes e morte do mutante aguardam certificação pelo Code [não verificado]. [nao verificado]
+
+LEI-AKITA — origem: fixtures acima | testemunha: `app/escala/alimentacao.py:346` | RED: volta_f4l, 1 erro e 1 falha conforme anexo | quem-mais-le: nenhum | juízes novos: 0 | padrão: juiz único.
 
 ## 19/12 01:46 · sessao 682fe3576e75 · REGISTRO-LIMPO-1812-1830 · verificador · origem=Code
 
@@ -2775,48 +2843,4 @@ RESUMO: vermelho | proximo: corrigir o vencimento do laco usado pela p9 | onde: 
 
 perguntas de lei: 0
 
-## 19/12 00:32 · sessao 775af37e89f5 · - · - · origem=Ronald (tmux)
-
-A resposta 2 cabe integralmente em `app/ponto/juiz_batida.py:262–277`, utilizando as medidas já fornecidas por `:244–252`.
-
-Para duração nominal \(P\), bruto \(R\), base bruta \(B\) e noturno bruto de relógio \(N\):
-
-- Desconto total = \(P\).
-- Desconto da base = \(\min(P,B)\).
-- Desconto da cauda = \(P-\min(P,B)\).
-- Desconto noturno = \(\max(0,P-(R-N))\).
-- Preservar segmentos vazios, desconto zero até 240 minutos e conservação quando \(P>R\). (`app/ponto/juiz_batida.py:255–277,318–334`; `app/docs/CORTES.md:719`)
-
-O motor já consome os três abatimentos em `app/ponto/motor_calculo_v2.py:2111–2128,1129–1134`. O caminho da ata e o da geometria compartilham essa valoração (`app/ponto/juiz_batida.py:422–427,798–805`). A resposta 2 mantém a valoração das pausas localizadas e batidas (`:290–311,822–829`), das guardas L-084, folga e ausência cadastral (`:838–873`).
-
-### REDs
-
-Minutos, com HE zero quando previsto correspondente, jornada ordinária e sem autorização excedente. N de relógio, conversão legal conforme regime declarado.
-
-| Caso | Cadastro e batidas | Resposta | Fundamento |
-|---|---|---|---|
-| 1 | 07:00–19:00, fixa 12:00–13:00; E07:00 S14:00 E15:00 | T360, I0, N0; aberto | L032, R3 |
-| 2 | 07:00–19:00, devido60; E07:00 S12:00 E12:20 S15:00 E16:00 | T460, I40, N0; aberto | L031 complemento, R3 |
-| 3 | 07:00–19:00; E07:00 | T0, I0, N0; aberto | R3 |
-| 4 | 19:00–07:00, duração60; E19:00 S07:00+1 | T660, B660, N420, I0 | L032, aval x3 |
-| 5 | Idem; E19:00 S08:00+1, cauda pendente | T720, B660, cauda60, N420, I0 | L032/L097, aval x3 |
-| 6 | 22:00–05:00, duração60; E22:00 S05:00+1 | T360, B360, N360, I0 | L032/L035 |
-| 7 | 21:30–05:00, duração60; E21:30 S05:00+1 | T390, B390, N390, I0 | Aval x3, diurno30 insuficiente |
-| 8 | Bruto300, base20, duração60, diurno integral | T240, B0, cauda240, I0, N0 | Aval x3, teste unitário do juiz | [nao verificado]
-| 9 | D 19:00–07:00, duração60; E19:00 D S07:00 D+1; D+1 folga | D T660 B660 N420 I0, D+1 zero | L085 |
-| 10 | 12x36 CLT 19:00–07:00, duração60 | T660 N relógio420 N legal480; CCT com afastamento N legal420 | L035/L036 |
-| 11 | col749, cadastro10:40–19:00, fixa14:00–15:00; E11:08 E15:32 S16:59 E20:02 | T351, crédito0, contador conflito1; demais rubricas conservar | R3 |
-| 12 | Folga comum, E07:00 S11:00, janela ligada, HE pendente | T0, folga trabalhada0, HE100 feriado0, N0; autorizado folga trabalhada240 | L097 |
-| 13 | Sem cadastro, E08:00 S12:00, parte fechada sem segmentos, dia ordinário julgado | T240 I0 N0, pontualidade0; conservar classe/valoração | L099, piso fático vigente |
-
-Fundamentos lidos `app/docs/LEIS.md:79–86,117–124,158`; `app/docs/PROMPTS.md:1356–1358`; `app/ponto/juiz_batida.py:733–758`; `app/ponto/tests/test_bob_dia_pago_se_contradiz.py:131–146,221–232`; `app/ponto/tests/test_feriado_um_juiz_porta.py:622–634`; `app/ponto/tests/test_bateria_lavratura.py:545–555`; `app/ponto/tests/test_o271_pontualidade_no_comercial.py:115–120`; `app/escala/models.py:6–20`.
-
-Os seis REDs mínimos conferem aritmeticamente, condicionados à geometria julgada. O segundo precisa de evidência de pausa marcada e jornada realmente aberta, porque L-115 fecha posicionalmente a última batida em sua classe específica (`app/ponto/turnos.py:621–687`). A regra L-115 rejeita a hipótese quando já há pausa marcada (`:662–663`).
-
-O conflito col749 é demonstrável: candidato L-115 de 447 minutos para par já pago de 351. Acrescentar 121 produziria 472, pagamento excessivo de 25 minutos (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:221–232`). Encaminhar lista admin com conservação.
-
-O split noturno da HE permanece regido pelo sítio existente e sua aproximação expressa sobre a ponta da base (`app/ponto/motor_calculo_v2.py:431–473,1147–1156`). Medir seus subconjuntos. O efeito de uma distribuição conjunta de minutos entre as duas dimensões em casos extremos permanece [nao verificado].
-
-Para mutantes, pedir ao construtor diffs individuais sobre a árvore candidata f5, com três linhas de contexto, teste que cai e `git apply --check`. O antigo M10 perde sua finalidade porque a retirada da conservação mista/cauda passa a ser a cura. Os REDs que hoje fixam conservação estão em `app/ponto/tests/test_intervalo_nucleo_f2.py:198–220,316–321`. A árvore f4 e a aplicabilidade dos futuros mutantes estão [nao verificado].
-
-_4658 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4659 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
