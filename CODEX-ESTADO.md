@@ -1,7 +1,98 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:53** · publicado em **19/12/2026 18:53** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:56** · publicado em **19/12/2026 18:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:56 · sessao dc00349f9f75 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED e M7 | onde: app/chamados/tests/e3_lu3_apoio.py:120
+
+### Decisões
+
+- **D1.** Os três dublês carregam `tipos_fora_da_ordem` pelo extrator da função real, antes da troca em `sys.modules` e sem ORM. `app/chamados/tests/e4_apoio.py:14`, `app/ponto/services/flip_batida.py:10`.
+- **D2.** Preservados os três valores de `flips_de`. Nenhum assert, teste ou código de produção alterado. `app/chamados/tests/e3_lu3_apoio.py:118`, `app/chamados/tests/test_e3_degrau_dono_e_porta.py:667`, `app/chamados/tests/test_e3_r3_c11_sem_banco.py:107`.
+- **D3.** Nenhum dublê adicional encontrado que alcance o calendário. O de C10 exercita `flip_automatico.handle`, com `flip_tipo` e `texto_desvio` dublados. `app/ponto/tests/test_dia_batida_leitores_c10.py:140`, `app/ponto/management/commands/flip_automatico.py:67`.
+- **D4.** Os 29 vermelhos têm explicação compatível com a ausência da função no dublê. Os cinco grupos abaixo totalizam 29 ocorrências. Confirmação por execução [nao verificado].
+
+| Grupo | Ocorrências | Caminho |
+|---|---:|---|
+| Razão sobra C11 | 8 | `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:62` |
+| Grade F1a | 6 | `app/ponto/tests/test_resolver_f1a_grade.py:174` |
+| LU3 | 8 | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:792` |
+| Matriz Resolver | 5 | `app/ponto/tests/test_resolver_passa_na_frente.py:382` |
+| Calendário direto | 2 | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:671`, `app/chamados/tests/test_e3_r3_c11_sem_banco.py:113` |
+
+### Prova
+
+- `python3 -m py_compile` retornou 0 nos três arquivos, com cache temporário removido.
+- `git diff --check` retornou 0.
+- Suite e execução do mutante reservadas ao Code [nao verificado]. [nao verificado]
+
+### M7
+
+Remove `tipos_fora_da_ordem` do dublê compartilhado. O teste esperado para matar M7 é `ResolverGradeTest.test_RED_resolver_dia_oculta_validar_com_pendencia_admin`, por `ImportError` em `app/colaboradores/services/calendario.py:301`. `app/ponto/tests/test_resolver_f1a_grade.py:221`.
+
+Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`.
+
+```diff
+diff --git a/app/chamados/tests/e3_lu3_apoio.py b/app/chamados/tests/e3_lu3_apoio.py
+--- a/app/chamados/tests/e3_lu3_apoio.py
++++ b/app/chamados/tests/e3_lu3_apoio.py
+@@ -118,3 +118,1 @@
+-        'ponto.services.flip_batida': dict(
+-            flips_de=lambda *a: {},
+-            tipos_fora_da_ordem=funcao('ponto/services/flip_batida.py', 'tipos_fora_da_ordem')),
++        'ponto.services.flip_batida': dict(flips_de=lambda *a: {}),
+```
+
+### Diff da cura
+
+```patch
+diff --git a/app/chamados/tests/e3_lu3_apoio.py b/app/chamados/tests/e3_lu3_apoio.py
+--- a/app/chamados/tests/e3_lu3_apoio.py
++++ b/app/chamados/tests/e3_lu3_apoio.py
+@@ -115,7 +115,9 @@
+     pontas_fora = Mock(return_value=[])
+     mods = {
+         'django.utils': dict(timezone=relogio),
+-        'ponto.services.flip_batida': dict(flips_de=lambda *a: {}),
++        'ponto.services.flip_batida': dict(
++            flips_de=lambda *a: {},
++            tipos_fora_da_ordem=funcao('ponto/services/flip_batida.py', 'tipos_fora_da_ordem')),
+         'ponto.janelas': dict(janela_fechamento=lambda *a: (dia, dia),
+                              janela_atual=lambda *a: (agora.date(), agora.date())),
+         'ponto.turnos': dict(CargaDaJanela=carregar,
+diff --git a/app/chamados/tests/test_e3_degrau_dono_e_porta.py b/app/chamados/tests/test_e3_degrau_dono_e_porta.py
+--- a/app/chamados/tests/test_e3_degrau_dono_e_porta.py
++++ b/app/chamados/tests/test_e3_degrau_dono_e_porta.py
+@@ -663,7 +663,11 @@
+         env = {'timezone': relogio}
+         exec(compile(ast.Module(body=[instante, ctx], type_ignores=[]), 'contexto_real', 'exec'), env)
+         contexto = env['contexto_calendario']
+-        with patch.dict(sys.modules, {'ponto.services.flip_batida': modulo('ponto.services.flip_batida', flips_de=None)}):
++        with patch.dict(sys.modules, {
++            'ponto.services.flip_batida': modulo(
++                'ponto.services.flip_batida', flips_de=None,
++                tipos_fora_da_ordem=funcao('ponto/services/flip_batida.py', 'tipos_fora_da_ordem')),
++        }):
+             hoje = contexto(None, {}, agora=AGORA)
+             relogio.now.assert_not_called()
+             relogio.localtime.assert_called_once_with(AGORA)
+diff --git a/app/chamados/tests/test_e3_r3_c11_sem_banco.py b/app/chamados/tests/test_e3_r3_c11_sem_banco.py
+--- a/app/chamados/tests/test_e3_r3_c11_sem_banco.py
++++ b/app/chamados/tests/test_e3_r3_c11_sem_banco.py
+@@ -104,7 +104,9 @@
+                    timezone=N(localtime=lambda x: x),
+                    mes_ou=lambda v, d: int(v or d), ano_ou=lambda v, d: int(v or d))
+         with patch.dict(sys.modules, {
+-            'ponto.services.flip_batida': modulo('ponto.services.flip_batida', flips_de=Mock()),
++            'ponto.services.flip_batida': modulo(
++                'ponto.services.flip_batida', flips_de=Mock(),
++                tipos_fora_da_ordem=funcao('ponto/services/flip_batida.py', 'tipos_fora_da_ordem')),
+             'ponto.janelas': modulo('ponto.janelas', janela_fechamento=lambda *a: (D1, D2)),
+         }):
+             exec(compile(ast.Module(body=[instante, no], type_ignores=[]), 'calendario.py', 'exec'), env)
+```
 
 ## 19/12 18:53 · sessao a4b22bc245c3 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1857,73 +1948,4 @@ Campos comprovados em `app/chamados/models.py:52,66,81`, `app/relatorios/models.
 
 Classe registrada e aberta em `app/docs/BACKLOG.md:2731`. Os casos de teste e mutantes, referências de entrada e demais detalhes foram enviados ao agente principal.
 
-## 19/12 18:31 · sessao 1f8f00d301e5 · - · - · origem=Ronald (tmux)
-
-**Confirmação herdada continua presente e protegida por teste.** [nao verificado]
-
-- A tela DP exibe a confirmação e permite edital de férias ainda não iniciadas. O botão Editar envia novas datas/dias para `editar_agendamento`, que chama `remarcar_agendamento` e `_trocar_janela`. A nova janela mantém `confirmacao` e `confirmado_em`. O badge continua Confirmado e o botão Enviar permanece indisponível. `app/templates/ferias/_secao_colab.html:117-136`, `app/ferias/urls.py:22`, `app/ferias/views.py:708-757`, `app/ferias/services.py:723-748,758-762`.
-- O teste R07 exige que a confirmação e o instante gravados depois da leitura inicial sobrevivam à remarcação. `app/ferias/test_remarcar_limpa_janela_f346.py:107-118`.
-- Enviar solicita confirmação e limpa o carimbo. O colaborador vê as datas no Meu Atendimento e confirma ou recusa. O formulário envia somente a ação e o identificador. A porta bloqueia cancelamento, mas não verifica se a janela apresentada ao colaborador continua sendo a mesma. `app/ferias/views.py:938-975,983-1019`, `app/ferias/services.py:897-931`, `app/chamados/views.py:661-664`, `app/templates/ferias/_meu_atendimento_ferias.html:4-14`, `app/ferias/models.py:302-329`.
-
-**Impacto.** Quantidade efetiva em produção [nao verificado]. Consulta somente leitura para o universo atual exposto, com `hoje` da borda:
-
-```python
-AgendamentoFerias.objects.filter(
-    status='agendado',
-    data_inicio__gt=hoje,
-    confirmacao__in=['aguardando', 'confirmado', 'recusado'],
-).values('confirmacao').annotate(n=Count('pk'))
-```
-
-Campos em `app/ferias/models.py:312-329`. O model não registra a janela confirmada. Para o subconjunto de correções administrativas auditadas, procurar `LogAuditoria` com `modelo='AgendamentoFerias'`, `objeto_id=ag.pk`, `criado_em__gt=ag.confirmado_em`, e diferenças de datas/dias entre `valor_antes` e `valor_depois`. `app/core/models.py:295-307`, `app/ferias/views.py:535-550`.
-
-**Lei pendente.** Decidir se mudança efetiva da janela exige nova confirmação, incluindo o alcance da correção administrativa. Resposta de lei específica [nao verificado]. O teste R07 protege a preservação atual. L-130 trata apenas de `PerguntaDisputa`. `app/docs/LEIS.md:153`.
-
-Se a lei exigir confirmação da nova janela, desenho proposto [nao verificado]:
-
-- Resetar somente quando datas/dias mudarem, no escritor único sob a trava, preservando `obs`.
-- Validar sob a mesma trava a janela/versão apresentada no formulário e o estado `aguardando`. Reset isolado permite que uma resposta velha seja aceita após reenvio.
-- Testar mudança de janela confirmada/aguardando/recusada, edição sem alteração, novo envio e confirmação, resposta antiga após reenvio e preservação de `obs`. Mutantes correspondentes são omissão de cada campo do reset, reset indevido no no-op, aceitação de POST antigo e `save()` completo.
-- Arquivos `app/ferias/services.py`, `app/ferias/views.py`, `app/templates/ferias/_secao_colab.html`, `app/templates/ferias/_meu_atendimento_ferias.html`, `app/ferias/test_remarcar_limpa_janela_f346.py` e `app/ferias/test_confirmacao_agendamento.py`. Model/migration se adotada versão durável.
-
-**Obras e leis relacionadas.** FERIAS-CANCELAR-2X está pousada, FERIAS-SALDO-SEM-TRAVA foi absorvida pela HJ-090, HJ-091-FILA-3 registra contadores existentes e FERIAS-2X-FILA mantém itens de concorrência, trilha e relógio. `app/docs/BACKLOG.md:2315-2317,762,2550`. Aplicam-se L-001 origem, L-002 leitores, L-003 medição, L-007 escritor e trilha, L-060 vigia, L-070 mutantes, L-099 dado/estrutura, L-110 regra, L-123 padrão e L-128 Clock Injection. `app/docs/LEIS.md:59-61,65,96,99,124,138,146,152`.
-
-**Trechos para começar**
-
-`app/ferias/services.py:733-746`
-
-```python
-vivo.data_inicio, vivo.data_fim, vivo.dias = nova_ini, nova_fim, novos_dias
-vivo.aviso_emitido = (nova_ini - hoje).days >= DIAS_AVISO_PREVIO
-# ...
-vivo.status = status_por_data(nova_ini, nova_fim, hoje)
-# ...
-vivo.save(update_fields=['data_inicio', 'data_fim', 'dias', 'aviso_emitido', 'status'])
-```
-
-`app/ferias/services.py:921-929`
-
-```python
-with _tx.atomic():
-    vivo, _periodo = _travar_agendamento(ag, AgendamentoFerias.RECUSA_ESCRITA, AgendamentoNaoConfirmavel)
-    if acao == 'recusar':
-        vivo.confirmacao = 'recusado'
-        vivo.save(update_fields=['confirmacao'])
-    else:
-        vivo.confirmacao = 'confirmado'
-        vivo.confirmado_em = timezone.now()
-        vivo.save(update_fields=['confirmacao', 'confirmado_em'])
-```
-
-`app/ferias/test_remarcar_limpa_janela_f346.py:113-118`
-
-```python
-AgendamentoFerias.objects.filter(pk=self.ag.pk).update(
-    confirmacao='confirmado', confirmado_em=quando, obs='carimbo F346')
-remarcar_agendamento(ag, self.ini + D(days=30), self.ini + D(days=39), 10, hoje=HOJE)
-self.ag.refresh_from_db()
-self.assertEqual((self.ag.confirmacao, self.ag.confirmado_em, self.ag.obs),
-                 ('confirmado', quando, 'carimbo F346'))
-```
-
-_5191 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5192 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
