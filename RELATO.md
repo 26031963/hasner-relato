@@ -909,6 +909,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:09 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_f20/r.rc (01:08 rc=0): so testes; f20 b85322ed8, juncao 5db2f1f28 sobre o comboio; volta_j1 e recorte_f20 juntos, depois verificador e inteira
 - 01:10 colhido B3-SOLTA-INSTAVEL volta_p9/r.rc (01:09 rc=71): sem veredito; o vermelho da p8b sumiu e test_b3_solta_sozinho.sh passou no teto de 300 s com carga de 6 a 19; parou no teto de 420 s do test_censo_antes_da_vaga.sh, que a p9 nao toca (igual ao da main)
 - 01:10 B3-SOLTA-INSTAVEL volta_p9b: nova tentativa da mesma arvore 382022dc4, causa = teto do selo do censo; teto e assercao intocados; verif_p9, mutantes_p9 e inteira_p9 nao abriram na p9 (rc arquivado em r_rc_da_volta_p9.txt) e abrem com a p9b verde
+- 01:15 colhido BO-ROTULO-TERCEIRO-VOCABULARIO inteira_f4k/r.rc (01:15 rc=0): 20741 testes OK, sem regressao na base da f4l; nao certifica a f4l, que tera a propria inteira
+- 01:17 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_f20/r.rc (01:17 rc=0): controle 125 OK; mutante da consulta crua no supra_juiz morto por test_RED_R4_supra_primeira_retratada; falta a volta_j1 para abrir verificador e inteira
+- 01:19 colhido BO-ROTULO-TERCEIRO-VOCABULARIO construtor_f4l/r.rc (01:17 rc=0): 80e7f8850, lista e gaveta pelo vinculo do dia; juncao na copia recusada pelo B3 (nao contornado), certifico a arvore propria: volta_f4l e recorte_f4l juntos, depois verificador e inteira
+- 01:19 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f5/r.rc (01:17 rc=0): 81d429730 com as duas respostas do aval; prova_f5 roda os modulos da obra
+- 01:19 INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f4 encerrado por mim: controle vermelho (5 falhas em 65, 4 de ponto flutuante e 1 de 0,0018 min em test_c71_b1b); os 6 mortos nao valem; o recorte refaz inteiro sobre a volta com controle verde
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -13838,6 +13843,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 01:20:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:74080809d7 (602 car., na trilha privada)
 
 **19/12 01:02:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e14dec9e3b (237 car., na trilha privada)
 
