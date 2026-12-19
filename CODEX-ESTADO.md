@@ -1,7 +1,194 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:54** · publicado em **19/12/2026 02:54** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:56** · publicado em **19/12/2026 02:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:56 · sessao c89bd55a213d · REGISTRO-LIMPO · leitura · origem=Code
+
+RESUMO: achado 4 | proximo: Ronald aprovar o BACKLOG como fonte das obras | onde: bin/gerar_backlog.py:119
+
+**Recomendo o BACKLOG como fonte única da identidade, do dono e do estado de cada obra.** A GRADE passa a derivar essa situação pelo ID da obra. PENDENTES conserva a declaração técnica de cada sítio, vinculada à obra responsável. Esse desenho aproveita a fila existente e o rito de baixa por impressão. `bin/hook_stop_fila1.py:242–310`, `bin/gerar_inventario.py:376–403`, `app/core/registro_baixa.py:44–104`.
+
+## 1. Quatro achados
+
+| Achado | Evidência |
+|---|---|
+| GRADE desatualizada | O BACKLOG registra a redução de 469 para 236 obras em 11/12. A GRADE desta cópia ainda conta 469. `app/docs/BACKLOG.md:2366`, `app/docs/GRADE-MESTRA.md:23`. |
+| BACKLOG desatualizado | A tabela publicada contém 278 sítios, contra 242 em PENDENTES. Diferença de 36, conforme o anexo x_1. `app/docs/BACKLOG.md:2970`, `app/core/juizes.py:387`. |
+| **Regeneração perigosa** | `gerar_backlog.py` preserva somente a janela até `OBRAS:FIM`. As 166 linhas posteriores à tabela de sítios seriam perdidas. Duas obras da raia vigente estão exclusivamente nessa região. `bin/gerar_backlog.py:102–140`, `app/docs/BACKLOG.md:3297–3462,3346,3355`. |
+| Contador paralelo incompleto | `sitios_por_pergunta.py` lê a declaração inicial de PENDENTES, mas ignora as atribuições posteriores por família. Pode apresentar zero com sítios registrados. `bin/sitios_por_pergunta.py:59–98`, `app/core/juizes.py:387–407,494,770,1073`. |
+
+O próprio BACKLOG já registrou uma ocorrência anterior de obras fora da janela preservada pelo gerador. `app/docs/BACKLOG.md:1255`.
+
+## 2. Censo de escritores e leitores
+
+Censo das referências executáveis encontradas na cópia, incluindo consumidores indiretos. Instalação efetiva de serviços, crontab e execução em produção [nao verificado].
+
+### GRADE-MESTRA
+
+| Papel | Sítio |
+|---|---|
+| Escritor da fonte JSON | Sessão, no commit do marco. `app/docs/GRADE-MESTRA.md:2–9`. |
+| Gerador de Markdown e placar | `bin/placar_grade.py:243–313,520–549,722–767`. |
+| Publicador | Leitura da emissão privada, raspagem e publicação. `bin/relato.sh:93–143,246,260–261`. |
+| INVENTARIO-GERADOR | Lê GRADE, BACKLOG, RELATO, bateria e FILA. Emite seis documentos e manifesto. `bin/gerar_inventario.py:71–79,376–403,433–491,698–732`. |
+| Publicação do inventário | `bin/relato.sh:169–209`. |
+| Agendamento | RELATO a cada cinco minutos pelo timer declarado. `bin/hasner-relato.timer:5–7`, `bin/hasner-relato.service:12–15`. |
+| Selos | `bin/tests/test_placar_grade.sh:6–21`, `bin/tests/test_grade_fonte_em_dados.py:88,732`, `bin/tests/test_inventario_gerador.sh:6–9`, `bin/tests/test_grade_publicada.py:454,646,853,923,932,1172`. |
+| Hook ou tela de produto diretamente consumidora | [nao verificado]. |
+
+### BACKLOG
+
+| Papel | Sítio |
+|---|---|
+| Escritor das obras e ordem viva | Sessão, a partir dos prompts e cortes. `CLAUDE.md:272`, `app/docs/BACKLOG.md:1360–1364`. |
+| Escritor da célula de estado | `bin/backlog_estado.py:25–70`. Pesquisa o ID e escreve a primeira linha encontrada. |
+| Escritor da tabela de sítios | `bin/gerar_backlog.py:63–140`. Lê PENDENTES e regenera o documento. |
+| Gerador do topo | `bin/gerar_backlog_topo.py:11–42`. Resume os IDs numéricos O seguida de número. |
+| Publicador e timer | `bin/relato.sh:39,239–261`, `bin/hasner-relato.service:15`, `bin/hasner-relato.timer:6`. |
+| Hook Stop | `.claude/settings.json:3–9`, `bin/hook_stop_fila1.py:203–235,247–310,381–435`. |
+| Hook de passagem de contexto | `.claude/settings.json:14–20`, `bin/handoff_sessao.sh:53–85,300–327`. |
+| Disjuntor, raias e colheita | `bin/disjuntor.py:3280–3291,3895,3954–3956,4035–4037`, `bin/rc_sem_colher.py:679–725,828–870,894`, `bin/rito.py:16,87`, `bin/colher_rc.py:16`. |
+| Obras interrompidas e ESTADO | `bin/interrompidas_estado.py:85–135`, `bin/gerar_estado.py:214–218`. |
+| Inventário | `bin/gerar_inventario.py:376–403,451–481`. |
+| Fabricante residual | `bin/fabricante_alvo.py:238–284,310–320`. Desligamento previsto em `app/docs/CORTES.md:707`. |
+| Raspagem/publicação | `bin/nome_no_texto.py:29–37`. |
+| Tela | Documentos publicados pelo RELATO. Tela Django consumidora direta [nao verificado]. | [nao verificado]
+
+Selos consumidores do BACKLOG, em `bin/tests/`:
+
+- `test_prompt_virou_item.sh:14–18`, `test_hook_le_o_marcador.sh:5,49`, `test_hook_nao_cobra_congelado.sh:117`, `test_hook_stop_borda.sh:13,19`, `test_hook_estado_e_a_coluna.sh:80–81`.
+- `test_handoff_sessao.sh:211–216`, `test_raias_viva.sh:2,15,63`, `test_interrompidas_estado.sh:14`.
+- `test_fabricante_backlog.sh:8–11,53–54`, `test_fabricante_le_a_ordem.sh:4–12`, `test_publicacao_sem_nome.sh:19`, `test_grade_fonte_em_dados.py:735`.
+
+A régua chama os selos de host. Há também leitura específica de obra pelo verificador E4B. `bin/regua.sh:138–145`, `app/chamados/tests/e4b_c4_verificar.py:208–215`.
+
+### PENDENTES
+
+| Papel | Sítio |
+|---|---|
+| Declaração dos sítios e contadores | `app/core/juizes.py:382–387,1396–1405,1511–1517`. |
+| Escritor de baixa diferida | `app/core/registro_baixa.py:10–19,44–104`. |
+| Integração da baixa antes da suíte e reversão | `app/core/integrador_lote.py:324–340,410–480`. |
+| Agendamento declarado do integrador | `bin/integrador.sh:3,24,52`, `bin/hasner-integrador.timer:1–7`. |
+| Geradores e censo | `bin/gerar_backlog.py:63–100`, `bin/censo_registro.py:34–71`, `bin/sitios_por_pergunta.py:42–98`. |
+| Fabricante residual | `bin/fabricante_alvo.py:287–322`, ainda utilizado parcialmente pelo `bin/censo_registro.py:27,43`. |
+| Mapa e arquitetura | `bin/gerar_mapa_juizes.py:15–24,54–69`, `app/core/management/commands/gerar_diagrama.py:341–347,627–650,751–775`. |
+| Placar | `bin/placar_code.sh:336,362–363,394,447,502–504`, `app/core/placar_registro.py:17`. |
+| Matriz estrutural | `app/core/contratos_estruturais.py:167,227,252,268,360,382,451`. |
+| Copiloto | `app/api/urls.py:32`, `app/api/views_mensageria.py:1451–1475`, `mensageria/nucleo/core_client.py:211–213`, `mensageria/nucleo/ferramentas.py:412,1695–1726`. |
+| Hook e suíte indiretos | `bin/regua.sh:134–138,168`, `app/core/hooks/pre-push.sh:80–87`, `bin/molde_autocura/cadeia.sh:40–42`, `bin/molde_fatia/cadeia.sh:41–42`. |
+| Tela administrativa direta | [nao verificado]. |
+
+**Selos que dependem do registro técnico:**
+
+- `app/core/tests/test_contract_juiz_tela.py:36–90`, `test_contract_portas.py:17–27`, `test_selo_contratos_estruturais.py:24–25,85–93`, `test_selo_estrutural.py:28–31`.
+- Em `app/ponto/tests/`, `test_contract_juiz_ausencia.py:106–128`, `test_contract_juiz_fechamento.py:142–166`, `test_contract_juiz_celula.py:97–110`, `test_contract_juiz_feriado.py:90–100`, `test_contract_juiz_batida.py:474–480`, `test_contract_juiz_turno.py:80–82`.
+- `app/chamados/tests/test_contract_juiz_chamado.py:79–94`, `app/escala/tests/test_contract_juiz_escala.py:321–331`.
+- `app/core/tests/test_placar_registro_ausencia.py:10–13`, `test_selo_diagrama_do_codigo.py:172–185`, `test_selo_baixa_diferida.py:100–129,202`, `bin/tests/test_baixa_diferida_host.sh:56–66`.
+- Há consumidores específicos de regressão, como `app/core/tests/test_badge_navbar_consome_particao.py:61`, `app/ponto/tests/test_realizado_do_dia_autoridade.py:154` e `app/escala/tests/test_dia_batida_c1.py:75`.
+- Os 24 selos de smoke consumidores das portas abrangem os cadastros, comunicados, feriados, pautas, regularização e escala. Exemplos de dependências diretas: `app/core/tests/test_smoke_clique_console_sininho.py:143`, `app/pautas/tests/test_smoke_clique_pauta_escrever.py:198`, `app/chamados/tests/test_smoke_clique_regularizacao_criar.py:137`, `app/escala/tests/test_smoke_clique_wizard_preview.py:236`, `app/ponto/tests/test_smoke_clique_tipo_ausencia.py:171`.
+
+O mapa de juízes e o fabricante estão abrangidos pelo corte de limpeza. Seus consumidores residuais precisam ser considerados antes da retirada. `app/docs/CORTES.md:707`, `app/docs/BACKLOG.md:3324`.
+
+## 3. O que cada registro responde
+
+| Registro | Informação própria | Chave proposta |
+|---|---|---|
+| BACKLOG | Qual obra existe, seu mandato, dono, andamento, ordem, dependência e prova de fechamento. `app/docs/BACKLOG.md:722,1364,1489`. | ID literal da obra. |
+| GRADE | Balde, nove etapas de execução, complementos, dependências, portão e quantidade de BOs que a obra resolve. `bin/placar_grade.py:31–51`, `app/docs/GRADE-MESTRA.md:9–10`. | Mesmo ID da obra e ID da obra-mãe. |
+| PENDENTES | Qual sítio ainda responde por conta própria, qual pergunta, impressão, zona e motivo. `app/core/juizes.py:382–383`. | Família + arquivo + impressão, com referência ao ID da obra dona. |
+
+A baixa atual recebe a família, mas a busca efetiva casa arquivo e impressão. A associação deve exigir unicidade da chave completa. `app/core/registro_baixa.py:44–104`.
+
+### Correspondência medida
+
+| Comparação literal | Resultado |
+|---|---:|
+| Registros na GRADE JSON | 1.164 |
+| Obras principais | 469 |
+| Complementos | 554 |
+| Obsoletas | 141 |
+| IDs da GRADE encontrados no bloco OBRAS | 1.152 |
+| IDs da GRADE sem correspondência literal | **12** |
+| Correspondências ambíguas | 3 |
+| IDs distintos do BACKLOG, contando a cauda | 2.373 |
+| IDs literais do BACKLOG ausentes da GRADE | **1.221** |
+
+Base da contagem por primeira célula literal e ID JSON, `app/docs/GRADE-MESTRA.json:3–1166`, `app/docs/BACKLOG.md:722–2968,3297–3462`. A equivalência semântica dos IDs sujeitos a raspagem, aliases, complementos e renomeações permanece [nao verificado]. Esses totais têm universo diferente dos 592 itens do laudo.
+
+**271 IDs ainda aparecem como obra na GRADE**, embora o BACKLOG tenha marca de saída para 83 e marca de morte para outros 188. `app/docs/BACKLOG.md:722–2968`, `app/docs/GRADE-MESTRA.json:3–1166`.
+
+Exemplo concreto: PERGUNTA-SEM-SELO está `REGISTRADA` na GRADE, mas recebeu a marca de saída em 11/12 no BACKLOG. `app/docs/GRADE-MESTRA.json:3`, `app/docs/BACKLOG.md:817`.
+
+### PENDENTES × obras
+
+- Dos 278 sítios históricos, 36 desapareceram do registro, permanecendo 242. O anexo x_1 estabelece a correspondência por arquivo e impressão. `app/docs/BACKLOG.md:2970–3296`, `app/core/juizes.py:494–515,770–1200`.
+- Os 231 sítios restantes de tela e portas têm origem histórica na O31. Os 11 de feriado/prazo têm origem histórica em S6. A titularidade atual dos 11 precisa de conferência. `app/docs/BACKLOG.md:1489`, `app/docs/TICKETS.md:970`.
+- Os **242 carecem de vínculo explícito com um ID de obra** no formato atual. `app/core/juizes.py:382–383`.
+
+O ID ordinal `TELA-01`, `PORT-01` etc. muda a cada baixa. O número de linha também envelhece. O INVENTARIO-GERADOR já procura a obra pelo ID literal quando a referência à linha deixa de servir. `bin/gerar_backlog.py:84–92`, `bin/gerar_inventario.py:376–403`.
+
+## 4. Opções
+
+### A — Recomendada. BACKLOG como fonte das obras
+
+- **Fonte.** O bloco OBRAS governa identidade, dono, estado, arquivamento e prova. A ordem viva conserva seu escritor atual. `app/docs/LEIS.md:142`, `.claude/skills/fila-e-dossie/SKILL.md:26–29`.
+- **Derivação.** GRADE JSON mantém seus campos próprios e recebe o estado e o destino da obra pelo ID do BACKLOG, reaproveitando a resolução de referências do INVENTARIO-GERADOR. O `placar_grade.py` continua gerando Markdown e placar. `bin/gerar_inventario.py:376–403`, `bin/placar_grade.py:520–549`.
+- **PENDENTES.** Acrescentar o ID da obra dona à declaração existente. O rito de baixa continua baixando o sítio pela impressão. `gerar_backlog.py` publica o saldo técnico junto à referência da dona. O fechamento da obra exige seu próprio critério de conclusão. `app/core/juizes.py:382–383`, `app/core/registro_baixa.py:84–104`, `bin/gerar_backlog.py:63–100`.
+- **O que se apaga.** A manutenção manual duplicada do estado na GRADE, a tabela antiga dos 278 quando regenerada e as entradas efetivamente baixadas pelo rito. As obras arquivadas conservam ID, destino e prova, conforme x_2. `bin/gerar_backlog.py:63–140`, `app/docs/LEIS.md:141`.
+- **O que se quebra se mal migrado.** A perda da cauda elimina 166 linhas, incluindo duas obras da raia vigente. IDs duplicados podem fazer o escritor escolher a obra errada. Estados incompatíveis podem alterar a decisão do Stop. `app/docs/BACKLOG.md:9,3297–3462`, `bin/backlog_estado.py:35–59`, `bin/hook_stop_fila1.py:157–188`.
+
+**Custo estimado de 10 a 12 arquivos existentes**, abrangendo:
+
+- BACKLOG, GRADE JSON e MD.
+- `bin/gerar_backlog.py`, `bin/gerar_inventario.py`, `bin/relato.sh`.
+- `app/core/juizes.py`, `app/core/registro_baixa.py`.
+- Dois selos existentes para a preservação das obras e a baixa.
+- Eventualmente `bin/placar_grade.py` e `bin/gerar_backlog_topo.py`, se o formato dos estados exigir adaptação.
+
+Estimativa fundada nos escritores e consumidores de `bin/gerar_backlog.py:102–140`, `bin/gerar_inventario.py:376–403`, `bin/relato.sh:169–261` e `app/core/registro_baixa.py:44–104`. O diff e o custo definitivo estão [nao verificado].
+
+### B — GRADE JSON como fonte integral das obras
+
+- **Fonte.** GRADE JSON recebe todas as obras do BACKLOG, seu estado, mandato, histórico e destino, usando o ID literal. `bin/placar_grade.py:31–51`.
+- **Derivação.** BACKLOG passa a apresentar essas obras e continua publicando os sítios de PENDENTES. PENDENTES aponta para o ID da GRADE. `bin/gerar_backlog.py:63–140`, `app/core/juizes.py:382–383`.
+- **O que se apaga.** A escrita direta nas células de estado do BACKLOG, substituída pela atualização da fonte JSON. `bin/backlog_estado.py:25–70`.
+- **O que se quebra se mal migrado.** A fila, o Stop, o handoff, o disjuntor e o retorno das interrompidas dependem do formato e da ordem do BACKLOG. Há ainda a L-119, que manda registrar a interrupção no BACKLOG. `bin/hook_stop_fila1.py:242–310`, `bin/rc_sem_colher.py:679–725`, `app/docs/LEIS.md:142`.
+- **Custo estimado de 12 a 16 arquivos**, somando ao perímetro da opção A a adaptação de `backlog_estado.py`, `hook_stop_fila1.py`, `rc_sem_colher.py` e consumidores da ordem viva conforme a compatibilidade da projeção. Diff definitivo [nao verificado].
+
+A opção A exige menor alteração do caminho que já governa a execução da fila. `.claude/skills/fila-e-dossie/SKILL.md:26–36`.
+
+## 5. CONTRATO — opção A
+
+1. **Quem chama** — A sessão, no marco de alteração de obra ou baixa, pelos geradores existentes. RELATO publica a emissão conferida. `bin/gerar_backlog.py:140–148`, `bin/relato.sh:169–209`.
+2. **Quem espera** — A publicação dos documentos administrativos espera a conciliação. A fila de produto segue seu rito vigente. `app/docs/LEIS.md:133`, `bin/relato.sh:169–209`.
+3. **Falha ou limite** — ID ambíguo, dona ausente, perda de linha ou divergência entre fonte e projeção retêm a publicação afetada. Preservar a emissão anterior. `bin/gerar_backlog.py:125–140`, `bin/gerar_inventario.py:531–563`.
+4. **Medida** — Zero obras perdidas, zero vínculos órfãos no universo conciliado, saldo de sítios idêntico ao PENDENTES e zero estados publicados divergentes da fonte. `bin/placar_grade.py:542–549`, `bin/gerar_backlog.py:63–100`.
+5. **Quem desliga** — A sessão, por determinação de Ronald, retém a geração pelo caminho existente e restaura a última emissão conferida. `bin/hasner-relato.service:7–15`, `bin/gerar_inventario.py:650–697`.
+
+## 6. Leis e cortes limitadores
+
+| Regra | Consequência |
+|---|---|
+| LEI-AKITA 1, 2, 7 e 8 | Cura na origem, leitores consultam a autoridade, escritor único e medida na fonte. `CLAUDE.md:11–29`. |
+| L-105 e L-106 | Alteração de instrumento em pouso próprio. Documentação no commit do marco. `app/docs/LEIS.md:133–134`. |
+| L-111 | Sítio órfão de produção sai com lápide, testes associados e baixa correspondente. `app/docs/LEIS.md:139`. |
+| L-117 e L-118 | Moratória de lei até 20/20. Baixa por condição escrita exige universo real, número literal, contador no mesmo commit e reversão no RELATO. `app/docs/LEIS.md:140–141`, `app/docs/CORTES.md:448`. |
+| L-119 | Preservar o registro das interrompidas e sua volta à ordem viva. `app/docs/LEIS.md:142`. |
+| L-120 | Confiabilidade cotidiana do admin continua critério de faturamento. Limpar registros, isoladamente, não satisfaz esse critério. `app/docs/LEIS.md:143`. |
+| L-123 | Padrões aplicáveis são escritor único e projeção reconstruível. `app/docs/LEIS.md:146`, `app/docs/CORTES.md:498`. |
+| CONCILIA-FECHA-1112-1700 | Pousadas, absorvidas e renomeadas saem da grade ativa com destino. Mortas envolvendo dinheiro ou segurança exigem comprovação adicional. `app/docs/PROMPTS.md:3768`. |
+| Moratória de instrumento | FIM-DAS-FERRAMENTAS mantém INVENTARIO-GERADOR como exceção nomeada. Instrumento novo somente por bug provado travando a fila. `app/docs/PROMPTS.md:3502`. |
+| ENTRADA-DE-OBRA e LACO-MEDE-IMPACTO | Medir impacto real. Menos de dez colaboradores e nenhuma exportada errada levam a lista ao DP ou aviso. `CLAUDE.md:233–239`, `app/docs/CORTES.md:717`. |
+
+As 111 pendências inconclusivas do aval x_2 continuam sujeitas à leitura prevista no pedaço 3. A fonte única é uma mudança de registro e publicação, independente da prova de cura desses sítios. `app/docs/LEIS.md:141,559`, anexo x_2.
+
+## 7. Decisão de Ronald
+
+**Aprova o BACKLOG como fonte única do estado das obras, com GRADE derivada pelo ID e PENDENTES apontando para a obra dona, conforme a opção A?**
+
+A proposta está entregue em leitura somente. Nenhum arquivo criado, editado ou apagado. Hash Git e situação efetiva em produção [nao verificado].
 
 ## 19/12 02:54 · sessao adc088037d66 · - · - · origem=Ronald (tmux)
 
@@ -2743,14 +2930,4 @@ O rito proposto em x_2 respeita os requisitos de mão única, opus final e prese
 
 Os ganhos dos três barateamentos e a identidade Git da cópia estão [nao verificado]. Essas lacunas não alteram a decisão de manter o construtor fechado.
 
-## 19/12 02:42 · sessao f7ebb528f408 · - · - · origem=Ronald (tmux)
-
-- A apuração real pode ser observada com `patch.object(fechamento, "apurar_por_fatia", new=observar)`. O observador chama a função original, captura `resultado` e `dias_cobertos`, e retorna a mesma apuração. `app/ponto/services/fechamento.py:85-99,167-169,991-998`.
-- O agrupamento diário usa `resultado.dia_da_jornada[id(p)]` e `p.minutos_trabalhados`, incluindo folgas trabalhadas e períodos abertos. Períodos abertos podem conter minutos creditados de pares fechados. `app/ponto/calculador/nucleo.py:367-372,395-405`, `app/ponto/motor_calculo_v2.py:213,313,2797-2857`.
-- Os períodos são recortados pela data da jornada antes de serem classificados como normais ou folga trabalhada. `app/ponto/motor_calculo_v2.py:2708-2716,2742-2745,2776-2778`.
-- O diário da apuração possui limites de cobertura. O fechamento recupera minutos órfãos posteriormente e classifica as folgas para compor as rubricas finais. `app/ponto/services/fechamento.py:1065-1084,1215-1255`.
-- `propagar_falha=True` relança erros do colaborador. A grade tem tratamento interno que pode produzir `None`, valor que precisa ser preservado. `app/ponto/services/fechamento.py:1354-1373,1573-1579`.
-- Os registros de sucesso examinados carregam identificadores, sem nomes. Exceções internas do motor podem registrar tracebacks, cujo conteúdo pessoal permanece [não verificado]. `app/ponto/services/fechamento.py:1083-1084,1254-1255`, `app/ponto/motor_calculo_v2.py:667-669,1428-1430,1502-1506,1537-1541`.
-- Compatibilidade da outra árvore e execução na sombra permanecem [não verificado].
-
-_4762 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4763 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
