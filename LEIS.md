@@ -566,6 +566,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `MOTOR-879-AO-DP-1812-2320` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `PREVISTO-DOIS-INVALIDADORES-1812-2316` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `UI-SETAS-SMOKE-OK-1812-2320` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `B3-SOLTA-PRAZO-CUMPRIDO-1912-0050` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 
 ## CORTES que viraram lei
 

@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:52** · publicado em **19/12/2026 00:52** (UTC-3)
+> Ultima resposta processada: **19/12/2026 00:53** · publicado em **19/12/2026 00:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 00:53 · sessao f96ba21ea6d1 · B3-SOLTA-INSTAVEL · construtor · origem=Code
+
+RESUMO: verde | proximo: certificacao pelo Code e verificacao pelo opus | onde: bin/suite_impacto_host.sh:220
+
+## Diff por função
+
+- `isolamento()` remove as duas variáveis herdadas na fronteira do bwrap, conforme D1. (`bin/suite_impacto_host.sh:218-220`)
+- O dublê do bwrap aplica `unset` efetivamente. (`bin/tests/test_suite_impacto_host_mundo.sh:212`)
+- O caso `ambiente_volta` exporta ambas as variáveis e exige que o selo fictício receba ambas ausentes. (`bin/tests/test_suite_impacto_host_mundo.sh:408-426`)
+
+## RED-CERTO
+
+Executei `bash -n` nos dois arquivos e `bash bin/tests/test_suite_impacto_host_mundo.sh` nos quatro cenários.
+
+| Cenário | RC | Resultado observado |
+|---|---:|---|
+| Antes da cura | 1 | `RED: selo herdou VOLTA_PORQUE` |
+| Com a cura | 0 | `test_suite_impacto_host_mundo: OK` |
+| Mutante VOLTA_PORQUE | 1 | `RED: selo herdou VOLTA_PORQUE` |
+| Mutante SUITE_IMPACTO_VOLTA | 1 | `RED: selo herdou SUITE_IMPACTO_VOLTA` |
+
+As falhas ocorreram na asserção nova, em `bin/tests/test_suite_impacto_host_mundo.sh:408-414`.
+
+A execução utilizou os dublês existentes e uma prova Git sintética entregue pelo modo de leitura de `SELOS_MUNDO_DIR` (`bin/tests/test_suite_impacto_host_mundo.sh:537-542`). Montagem real e suite inteira [nao verificado].
+
+## Quem mais lê
+
+- `VOLTA_PORQUE` — `bin/suite.sh:260,275,276`.
+- `SUITE_IMPACTO_VOLTA` — `bin/vizinhos_da_volta.py:27`.
+- Ambiente próprio do teste — `bin/tests/test_suite_impacto.py:91-93,698,1053`.
+- Escritores de origem — `bin/volta_intermediaria.sh:70` e `bin/suite.sh:272`.
+
+D3 atendida pelo dado fornecido. Os seis selos de x_2 e os onze de x_3 apresentaram rc=0 (`x_2_resto_suite.txt:1-8`, `x_3_resto_demais.txt:1-13`).
+
+## Mutantes
+
+Ambos conferidos com `git apply --check` em cópia descartável.
+
+**M1 — retirar a remoção de VOLTA_PORQUE.**
+
+```diff
+--- a/bin/suite_impacto_host.sh
++++ b/bin/suite_impacto_host.sh
+@@ -217,7 +217,7 @@
+   fi
+   "${limite_cmd[@]}" bwrap --die-with-parent --unshare-net --unshare-pid --ro-bind / / --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run \
+     "${montagem_worktrees[@]}" "${montagem[@]}" "${git_mount[@]}" --chdir "$copia" --setenv TMPDIR /tmp \
+-    --unsetenv VOLTA_PORQUE --unsetenv SUITE_IMPACTO_VOLTA "$@" </dev/null
++    --unsetenv SUITE_IMPACTO_VOLTA "$@" </dev/null
+ )
+ 
+ # A saída de --montagem é texto da candidata. Só a montagem estática RO é
+```
+
+**M2 — retirar a remoção de SUITE_IMPACTO_VOLTA.**
+
+```diff
+--- a/bin/suite_impacto_host.sh
++++ b/bin/suite_impacto_host.sh
+@@ -217,7 +217,7 @@
+   fi
+   "${limite_cmd[@]}" bwrap --die-with-parent --unshare-net --unshare-pid --ro-bind / / --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run \
+     "${montagem_worktrees[@]}" "${montagem[@]}" "${git_mount[@]}" --chdir "$copia" --setenv TMPDIR /tmp \
+-    --unsetenv VOLTA_PORQUE --unsetenv SUITE_IMPACTO_VOLTA "$@" </dev/null
++    --unsetenv VOLTA_PORQUE "$@" </dev/null
+ )
+ 
+ # A saída de --montagem é texto da candidata. Só a montagem estática RO é
+```
+
+LEI-AKITA: origem=bin/suite_impacto_host.sh::isolamento, testemunha=ambiente do selo, RED=bin/tests/test_suite_impacto_host_mundo.sh:408-426, quem-mais-le=censo acima, juizes novos=0, padrao=n/a (instrumento).
+
+Certificação pendente do Code e do opus.
 
 ## 19/12 00:52 · sessao f9d8570efd44 · B3-SOLTA-INSTAVEL · verificador · origem=Code
 
@@ -2084,387 +2158,4 @@ Execução e certificação final [nao verificado].
 
 perguntas de lei: 0
 
-## 19/12 00:03 · sessao 706cba5e19e4 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: reduzir o escopo da f18, medir a terceira classe e conferir os portões do pouso | onde: app/ponto/turnos.py:1218
-
-**DECIDIDO PELA LEI — PRINCÍPIO e PARADA 3: opção B como recorte de código da f18, com registro explícito do saldo B3.** A liberação do pouso depende da medida ainda faltante e da certificação do escopo reduzido. A eventual cura compartilhada do juiz pertence à MOTOR-LE-O-TURNO. `CLAUDE.md:162-178,214-238`, `app/docs/CORTES.md:706`, `app/docs/BACKLOG.md:2538`.
-
-## 1. Alcance da opção A sobre a folha
-
-| Caminho | Alimentação e consumo |
-|---|---|
-| Motor — `turnos_via_autoridade` | Consulta `marcos_dna_periodo`, chama `parear_turnos` e transforma a resposta em períodos calculáveis. `app/ponto/motor_calculo_v2.py:515-554,578-579` |
-| Motor — `_turnos_do_juiz` | Consulta `marcos_dna_periodo` e chama `turnos_de_batidas`, que chama `parear_turnos`. `app/ponto/motor_calculo_v2.py:970-998`, `app/ponto/turnos.py:1526-1544` |
-| Juiz histórico | `_carregar_dias_das_batidas` alimenta `_turnos_do_colab_puro`, que chama o mesmo pareador. `app/ponto/turnos.py:3222-3226,1950-1961` |
-| Fechamento | Calcula pelas fatias dos vínculos e consulta o juiz histórico. Grava horas, rubricas e turnos abertos. `app/ponto/services/fechamento.py:350-418,603-610,1215-1278,1417-1437` |
-| Export | Lê o fechamento gravado e considera turnos abertos nas retenções. `app/folha/export.py:830-849,945-951,1096-1101` |
-
-**Sim, A pode modificar dinheiro sem editar uma linha do motor.** A terceira classe demonstra precisamente esse alcance. `app/escala/utils.py:36-39,104-109`, `app/ponto/turnos.py:1217-1224`.
-
-Contraexemplo pela regra:
-
-- DNA congelado declara 08h–12h, sem pausa.
-- Template declara 09h–18h, com pausa 12h–13h.
-- Batidas E08h e S12h01, sem papel da ata que determine suas bordas.
-
-O mapa histórico já contém `(08h, 12h, None, None)`. `_ivm_de` recupera indevidamente a pausa do template. A S12h01 pode ser absorvida como interna pelo empate entre distâncias. A cura pode convertê-la em saída externa, produzindo um turno fechado onde antes havia um aberto. `app/escala/utils.py:104-109`, `app/ponto/turnos.py:1217-1224,1363-1383`.
-
-O adaptador entrega períodos diferentes ao motor, que retorna antecipadamente quando falta a saída. `app/ponto/adaptador_motor.py:61-81`, `app/ponto/motor_calculo_v2.py:3044-3094`.
-
-| Classe | Alcance potencial da cura |
-|---|---|
-| Sem célula | Alimentação pelos marcos do vínculo dono. |
-| Célula com marcos nulos | Distinção entre previsão do template e ausência de pausa declarada. |
-| Célula com marcos, sem pausa declarada | Mudança direta no consumo do mapa que o motor já recebe. |
-
-As três autoridades estão em `app/escala/alimentacao.py:240-259`, `app/escala/models.py:1245-1355` e `app/ponto/turnos.py:1217-1224`.
-
-Valor financeiro efetivamente afetado nas três competências [nao verificado].
-
-## 2. O que a opção B realmente devolve
-
-O mutante `f17_b3` do anexo x_4 restaura três elementos da alimentação anterior:
-
-- Importação de `batidas_apuraveis` e `parear_turnos`.
-- Leitura dos quatro marcos de `ec.marcos_do_dia(d0)`.
-- Pareamento do histórico inteiro com bordas e pausa fixas de `d0`.
-
-Sítio da reversão: `app/ponto/management/commands/reconciliar_fantasmas.py:69-91`.
-
-O resultado raspado já demonstra a consequência:
-
-| Recorte | Resultado |
-|---|---|
-| Controle f17 | 100/101 verdes. Falha o sábado reduzido. |
-| Mutante f17_b3 | 100/101 verdes. Sábado recuperado. Falha o RED do diagnóstico histórico. |
-
-`x_5_recorte_f17.txt:1,4` (anexo), `app/ponto/tests/test_completude_marcos_do_dia.py:50-57`, `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:119-159`.
-
-### Identidade com a main
-
-A reversão isolada de B3 recupera a alimentação da f16. **Identidade integral com a main [nao verificado].**
-
-Há uma alteração anterior, pertencente à F3, que sobrevive à reversão: `_abre` passa `t.data_turno` obrigatoriamente a `_eh_abertura`. Essa alteração é exercitada pelo R4 da madrugada. `app/ponto/management/commands/reconciliar_fantasmas.py:93-103`, `app/escala/utils.py:174-205`, `app/ponto/tests/test_completude_marcos_do_dia.py:70-99`.
-
-Para retirar também esse sítio da F3, seria necessário recuperar o texto anterior destes arquivos:
-
-- `app/escala/utils.py:174-205`.
-- `app/ponto/management/commands/reconciliar_fantasmas.py:93-103`.
-- `app/escala/tests/test_abertura_dna.py:48`.
-- `app/escala/tests/test_ancora_retroativa.py:128`.
-- `app/ponto/tests/test_completude_marcos_do_dia.py:70-99`.
-
-O texto exato anterior à F3 [nao verificado].
-
-### Catracas e baixas
-
-A reversão isolada da f17 preserva a interface de `_eh_abertura` da F3. A chamada restaurada ao pareador está fora dos arquivos enumerados pela segunda catraca. `app/core/medida_turno_do_par.py:68-76,403-413`, `app/ponto/tests/test_contract_no_batida_date.py:292-293,410-456`.
-
-| Medida | F17 | B isolada | Se retirar também o sítio 12 da F3 |
-|---|---:|---:|---:|
-| J | 39 | 39 | 40 |
-| P | 85 | 85 | 85 |
-| E | 55 | 55 | 55 |
-| Pareadores | 9 | 9 | 9 |
-| Derivações de dia | 51 | 51 | 51 |
-| B1 | 48 | 48 | 48 |
-| B2 menos B1 | 121 | 121 | 122 |
-
-A última coluna é a recomposição das baixas descritas no anexo x_3. A conferência executada dessa variante está [nao verificado]. `app/ponto/tests/test_contract_no_batida_date.py:410-456`, `app/core/tests/test_medida_turno_do_par.py:131-132,314-412,624-630`.
-
-B1, B2, B4 e B4b possuem suas autoridades e correções independentes da alimentação de `_completude`. `app/ponto/services/esmeril_espelho.py:185-207`, `app/ponto/management/commands/marcar_abandono_provisorio.py:69-121`.
-
-## 3. Destino do bloqueio B3
-
-**B3 permanece como divergência de autoridade.** A reversão elimina a regressão do sábado e recupera o contraexemplo histórico identificado na f16. `x_5_recorte_f17.txt:1,4`, `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:119-159`.
-
-Para pousar parcialmente, é preciso retirar expressamente B3 do PRONTO desta fatia e registrá-lo como saldo estrutural. A obra continua devedora do contrato de juiz único. `CLAUDE.md:162-170`, `app/docs/BACKLOG.md:1925`, `app/core/contratos_estruturais.py:225-231`.
-
-### A completude participa de escrita?
-
-Sim, **do conteúdo persistido do diagnóstico**.
-
-- O comando obtém a completude e monta o detalhe. `app/ponto/management/commands/reconciliar_fantasmas.py:187-188`.
-- A decisão de encerrar depende do núcleo e da premissa de nascimento. `app/ponto/management/commands/reconciliar_fantasmas.py:224-239`.
-- O detalhe compõe o motivo da retratação, a ocorrência e a descrição da auditoria. `app/ponto/management/commands/reconciliar_fantasmas.py:256-296`.
-- A ocorrência chega à gravação de `FollowupChamado`. `app/chamados/reconciliador.py:650-669`, `app/chamados/services/nota.py:75-108`.
-
-Portanto, a divergência pode alterar o texto gravado na trilha. A decisão de encerramento possui predicados próprios. `app/ponto/management/commands/reconciliar_fantasmas.py:224-296`.
-
-Quantidade de diagnósticos divergentes efetivamente persistidos em produção [nao verificado].
-
-## 4. ENTRADA-DE-OBRA e decisão de escopo
-
-**1. JÁ FAZ?** Parcialmente. Existem o vínculo dono, a autoridade dos marcos do dia e a resposta explícita das pausas declaradas. O juiz histórico perde parte dessas respostas na alimentação e no consumo. `app/escala/alimentacao.py:240-259`, `app/escala/models.py:1245-1355`, `app/ponto/turnos.py:1898,1217-1224`.
-
-**2. QUANTO AFETA?** O resultado fornecido é:
-
-| Competência | Sem célula | Marcos nulos | Mudam pela variante literal | Mudam pela variante soberana |
-|---|---:|---:|---:|---:|
-| 10/2026 | 0 | 2 | 1 | 1 |
-| 11/2026 | 0 | 5 | 2 | 1 |
-| 12/2026 | 0 | 1 | 0 | 0 |
-| Total de dias-colab | 0 | 8 | 3 | 2 |
-
-São seis colaboradores distintos na classe de marcos nulos. `x_1_alcance.txt:3-26` (anexo).
-
-Há uma limitação adicional: a sonda apresentada em x_2 filtra por `override_diferente` antes de classificar os dias. A identidade entre essa sonda e a execução de x_1 está [nao verificado]. O alcance sobre o universo inteiro, a terceira classe, os minutos e o dinheiro errado já exportado permanecem [nao verificado].
-
-A ENTRADA-DE-OBRA exige menos de dez colaboradores **e** ausência de dinheiro errado exportado para a saída simples. O corte LACO-MEDE-IMPACTO exige também a medida em colaboradores e minutos antes da decisão definitiva do laço. `CLAUDE.md:233-238`, `app/docs/CORTES.md:706`.
-
-**3. CABE NA ORIGEM?** Sim. A alimentação e o consumo devem ser corrigidos no juiz existente. A previsão conserva seu contrato com o template e a pausa declarada respeita a soberania da célula. `CLAUDE.md:11-16,126-132`, `app/docs/LEIS.md:59-60,71`, `app/escala/models.py:1282-1355`.
-
-### Despacho pela lei
-
-- **B é o recorte mínimo de código demonstrado para retirar a regressão criada pela f17.** O PRINCÍPIO obriga a resolver essa regressão e permite pouso parcial com saldo elegível registrado. `CLAUDE.md:163-170`. [nao verificado]
-- A cura A amplia o alcance para leitores financeiros compartilhados. Seu destino técnico é a MOTOR-LE-O-TURNO, que já possui a fatia do dia do par. `app/docs/BACKLOG.md:2132,2538`, `CLAUDE.md:24-32`.
-- A aprovação definitiva do pouso reduzido ainda depende da medição exigida pelo corte e da suíte verde. `app/docs/CORTES.md:706`, `CLAUDE.md:167-174`.
-- A referência dos casos futuros é L-020 e L-085, conforme a LEI-AKITA 13. `app/docs/LEIS.md:71,119,138`, `CLAUDE.md:39-42`.
-
-## 5. Fatos para o brief do construtor_f18
-
-### ARQUIVOS e escopo
-
-| Arquivo | Ato |
-|---|---|
-| `app/ponto/management/commands/reconciliar_fantasmas.py:69-91` | Restaurar o bloco de alimentação anterior, conforme mutante B3, incluindo a descrição correspondente. |
-| `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:119-159` | Retirar da entrega corrente o RED exclusivo de B3 e conservá-lo integralmente como caso de aceitação do saldo. |
-| `app/docs/BACKLOG.md:1925` | Registrar a entrega parcial e o contrato remanescente. |
-| `app/ponto/turnos.py:1217-1224,1950-1961` | Sítios da eventual cura pela obra dona. |
-
-O saldo deve ter identificação explícita, por exemplo **B3 — alimentação histórica de `_completude`, 1 sítio, 1 RED pendente**. Seu volume em produção [nao verificado]. Os números de x_1 medem classes do juiz. `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:119-159`, `CLAUDE.md:168-170`.
-
-**Leitores e escritores**
-
-O leitor direto de `_completude` é `Command.handle`. A autoridade de fechamento é o núcleo. A escrita passa pela retratação do chamado, ocorrência e auditoria. `app/ponto/management/commands/reconciliar_fantasmas.py:187-188,224-296`, `app/chamados/reconciliador.py:650-669`.
-
-### Testes e mutantes [nao verificado]
-
-Os caminhos abaixo são os controles da entrega reduzida. A execução final da f18 está [nao verificado].
-
-| Teste ou grupo | Mutante que deve cair | [nao verificado]
-|---|---|
-| `test_sabado_reduzido_completo_pela_fonte_unica` | Reaplicar a troca B3 da f17 com a alimentação histórica atual. `app/ponto/tests/test_completude_marcos_do_dia.py:50-57` |
-| `test_dia_normal_intervalo_ainda_exigido` | Aceitar a S do almoço como saída final. `app/ponto/tests/test_completude_marcos_do_dia.py:59-68` |
-| R4 da abertura na madrugada | Voltar a consultar os marcos da data civil em `_eh_abertura`. `app/ponto/tests/test_completude_marcos_do_dia.py:70-99` |
-| A6 com dois dias e três períodos, A6 com três dias e quatro períodos | Restaurar `defaultdict(list)` e `append`. `app/ponto/tests/test_esmeril_espelho.py:184-204` |
-| B2, retratação intercalada | Restaurar o acesso obrigatório `dia_por_pk[pk_por_instante[p.entrada]]`. `app/ponto/tests/test_esmeril_espelho.py:206-245` |
-| F2, saídas noturnas, diurnas, offline e retratada | Remover a atribuição final do dia pelo juiz ou a retirada do motivo sem resposta. `app/api/tests/test_dia_da_batida_f2.py:99-158` |
-| F3, desvio R1/R2 | Restaurar o agrupamento civil e os minutos restritos ao relógio do dia físico. `app/chamados/tests/test_desvio_escala.py:94-125` |
-| B4, competências entregues | Retirar a consulta K6 do alcance adicional. `app/ponto/tests/test_abandono_nucleo.py:117-153` |
-| B4b, consulta sob trava | Retirar a aquisição antecipada e ordenada das travas. `app/ponto/tests/test_abandono_nucleo.py:128-153` |
-| F4, R1–R5 | Recuperar data civil na lacuna, sobrescrever o dia publicado pelo motor, reagrupar a autópsia por data civil ou ocultar período sem dia. `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-179` |
-
-Conferir também paridade, universo das retratadas e concorrência do abandono. `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:71-117`, `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:119-137`, `app/ponto/tests/test_lost_update_ausencia_c5.py:136-183,379-411`, `app/ponto/tests/test_lost_update_ausencia_c7.py:72-93`.
-
-**RED que acompanha o saldo:** `test_RED_diagnostico_usa_marcos_historicos_de_cada_turno`. Seu mutante é o pareamento fixo de `d0`. O anexo x_5 comprova sua falha nessa variante. `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:119-159`, `x_5_recorte_f17.txt:4`.
-
-## 6. Sonda somente leitura da terceira classe
-
-O predicado usa a pausa crua do template que realmente alimenta o pareador, os marcos congelados da célula e a autoridade `pausas_do_dia`. Abrange também células cujos templates sofreram alterações após a geração. `app/ponto/turnos.py:1513-1523`, `app/escala/models.py:1336-1355`.
-
-A intervenção em memória mede a sensibilidade à resposta explícita de pausa vazia, observando a guarda atual do mapa. A comparação inclui composição, bordas, situação aberta, intervalos e atribuição das batidas. `app/ponto/turnos.py:1217-1224,1952-1961,43,485-529,3105-3114`.
-
-Executar em sessão Django com o envelope de leitura existente. Execução e resultados [nao verificado].
-
-```python
-import inspect
-from collections import Counter, defaultdict
-from datetime import timedelta
-from functools import lru_cache
-from unittest.mock import patch
-
-from django.db import connection, transaction
-
-from colaboradores.models import Colaborador
-from escala.alimentacao import (
-    celulas_do_periodo,
-    escalas_do_periodo_por_colab,
-    vinculo_do_dia,
-)
-from ponto import turnos as juiz
-from ponto.janelas import janela_fechamento
-
-ANO = 2026
-MESES = (10, 11, 12)
-
-# app/ponto/turnos.py:1217-1224
-# Variante exclusivamente em memoria.
-fonte = inspect.getsource(juiz.parear_turnos)
-alvo = "    def _ivm_de(b):\n"
-assert fonte.count(alvo) == 1
-
-codigo = compile(
-    fonte.replace(
-        alvo,
-        alvo
-        + "        dia = timezone.localdate(b.timestamp)\n"
-        + "        if marcos_por_dia and dia in marcos_por_dia"
-          " and dia in _sonda_dias:\n"
-        + "            return []\n",
-    ),
-    "<sonda-classe-c>",
-    "exec",
-)
-
-
-def variante(dias):
-    contexto = dict(vars(juiz))
-    contexto["_sonda_dias"] = frozenset(dias)
-    exec(codigo, contexto)
-    return contexto["parear_turnos"]
-
-
-def ler(cid):
-    # app/ponto/turnos.py:3140-3233
-    return juiz._carregar_dias_das_batidas(
-        [cid], None, None
-    ).get(cid, ([], {}))
-
-
-def assinatura(resposta):
-    turnos, mapa = resposta
-    por_dia = defaultdict(Counter)
-
-    for pk, dia in mapa.items():
-        por_dia[dia][("batida", pk)] += 1
-
-    for t in turnos:
-        por_dia[t.data_turno][(
-            "turno",
-            getattr(t.entrada, "pk", None),
-            getattr(t.saida, "pk", None),
-            tuple(
-                (b.pk, bool(getattr(b, "_intra_dur", False)))
-                for b in t.batidas
-            ),
-            t.aberto,
-            t.cross_meianoite,
-            tuple(juiz.intervalos_do_turno(t)),
-        )] += 1
-
-    return por_dia
-
-
-@lru_cache(maxsize=None)
-def janelas(empresa_id):
-    return {
-        mes: janela_fechamento(mes, ANO, empresa_id)
-        for mes in MESES
-    }
-
-
-contagem = defaultdict(set)
-
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute(
-            "SET TRANSACTION ISOLATION LEVEL "
-            "REPEATABLE READ, READ ONLY"
-        )
-
-    ids = (
-        juiz.batidas_apuraveis(None)
-        .order_by()
-        .values_list("colaborador_id", flat=True)
-        .distinct()
-    )
-
-    colaboradores = Colaborador.objects.filter(
-        pk__in=ids
-    ).values_list("pk", "empresa_id")
-
-    for cid, empresa_id in colaboradores.iterator(chunk_size=100):
-        base = ler(cid)
-
-        dias_com_batida = set(base[1].values())
-        alvos = {
-            dia: mes
-            for dia in dias_com_batida
-            for mes, (ini, fim) in janelas(empresa_id).items()
-            if ini <= dia <= fim
-        }
-
-        if not alvos:
-            continue
-
-        # Mesma extensao historica do carregador real.
-        # app/ponto/turnos.py:3187-3217
-        civis = [
-            juiz.data_local(ts)
-            for ts in juiz.batidas_apuraveis(cid)
-            .values_list("timestamp", flat=True)
-        ]
-
-        inicio = min(civis) - timedelta(days=1)
-        ultimo = max(civis)
-        carga_ini, carga_fim = juiz.janela_com_pad(inicio, ultimo)
-
-        celulas = celulas_do_periodo([cid], carga_ini, carga_fim)
-        escalas = escalas_do_periodo_por_colab(
-            [cid], carga_ini, ultimo,
-            mais=[
-                c.escala_geradora_id
-                for c in celulas.values()
-                if c.escala_geradora_id is not None
-            ],
-        ).get(cid, ())
-
-        candidatos = set()
-
-        for (_, dia), celula in celulas.items():
-            if not (celula.dna or {}).get("marcos"):
-                continue
-
-            ec = vinculo_do_dia(
-                cid, dia, escalas, celulas=celulas
-            )
-            if ec is None:
-                continue
-
-            mi, _ = juiz.marcos_do_template(ec.tipo_escala)
-
-            if mi and not ec.pausas_do_dia(dia, celulas=celulas):
-                candidatos.add(dia)
-
-        medidos = candidatos.intersection(alvos)
-
-        if not medidos:
-            continue
-
-        antes = assinatura(base)
-
-        with patch.object(
-            juiz, "parear_turnos", variante(candidatos)
-        ):
-            depois = assinatura(ler(cid))
-
-        for dia in medidos:
-            mes = alvos[dia]
-            contagem[mes, "total"].add((cid, dia))
-
-            if antes[dia] != depois[dia]:
-                contagem[mes, "mudam_turno"].add((cid, dia))
-
-for mes in MESES:
-    print(f"COMP={mes:02d}/{ANO}")
-
-    for medida in ("total", "mudam_turno"):
-        casos = contagem[mes, medida]
-        print(
-            f"  {medida}"
-            f" dias_colab={len(casos)}"
-            f" colabs={len({cid for cid, _ in casos})}"
-        )
-
-print("FIM")
-```
-
-A sonda mantém a ancoragem civil e a guarda de segundo intervalo atuais. Mede a retirada do fallback de pausa nos dias classificados pela autoridade histórica antes da intervenção. O efeito da cura completa, os minutos e o DIFF financeiro estão [nao verificado]. `app/ponto/turnos.py:1217-1229,1952-1961`, `app/docs/CORTES.md:706`.
-
-**Perguntas de lei novas: zero.** O encaminhamento é técnico, sob leis existentes. `CLAUDE.md:19-21,218-228`.
-
-Nenhum arquivo foi criado, editado ou apagado.
-
-_4648 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4649 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
