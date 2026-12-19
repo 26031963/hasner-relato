@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:31** · publicado em **19/12/2026 19:34** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:35** · publicado em **19/12/2026 19:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:35 · sessao 1ccf38488b4b · - · - · origem=Ronald (tmux)
+
+## Etapa 4 — isolamento da volta
+
+**Objetivo e medida.** Reduzir os 341 minutos de ambiente registrados em sete dias, correspondentes a 14 registros, um deles sem duração conhecida. Medir novamente em janela equivalente, por tentativa única, distinguindo espera, execução, causa, cobertura do registro e quantidade de testes executados. Os 211 minutos dos selos de host não devem ser somados automaticamente, pois a sobreposição permanece [nao verificado]. (`logs/ESMERIL-DA-FABRICA/mapa_runner/r.md:67`, x_1, x_2)
+
+**Contrato do instrumento.** O orquestrador despacha uma tentativa com árvore, base, mapa, recursos, versão dos instrumentos e saídas identificadas. A porta conserva Ruff, seleção de impacto, contratos estruturais e selos de host pelo escopo vigente. A seleção conservadora de inteira continua válida. São preservadas as precedências dos rc e os limites vigentes de espera e execução, inclusive 300 segundos por selo, 420 para o censo e desconto das leituras do MUNDO. O teto total da volta fica [nao verificado]. (`bin/volta_intermediaria.sh:38–109`, `bin/suite_impacto.py:34–71,181–233,289–325`, `bin/suite_impacto_host.sh:16–68`, `CLAUDE.md:142–150`)
+
+**Estados e morte.** A tentativa tem área descartável e manifesto próprios. O registro é escritor único dos estados reservado, rodando e terminado, o juiz mantém a decisão, o titular mantém os recursos até prova de encerramento. Morte sem veredito exige reconciliação do executor, grupo, contêiner e pedido remoto. Incerteza impede novo GO e promove divergência à sessão. Cancelamento de volta superada pertence ao orquestrador, com execução mecânica pelo supervisor. (`app/docs/CORTES.md:748,754–758`, `app/docs/PROMPTS.md:3906`, x_5, `registro_job.py::recupera`)
+
+**Peças.**
+
+- Absorver execução, montagem, jaula, coleta e publicação mecânica. (`bin/volta_intermediaria.sh:43–82`, `bin/suite_impacto_host.sh:147–220,282–435`, `bin/arvore_do_push.sh:35–83,94–104`)
+- Preservar seleção de escopo, consumidor do mapa, fonte única dos labels, prioridade dos vereditos, trava do banco e regras da pista. (`bin/suite_impacto.py:181–233,289–325`, `bin/suite.sh:255–347,366–410`, `bin/trava_teste.sh:21–42`)
+- Eliminar, nos jobs migrados, compensações por resíduos de montagem e reutilização da saída. Desligar leitores X na etapa 6, conforme o quadro. (`bin/suite.sh:43–103`, `bin/volta_intermediaria.sh:42,105–109`, x_2)
+
+**Pétrea.** Os executores comuns da volta não integram diretamente a lista fechada. Leis, configuração protegida e selos que nomeiem arquivos da lista na base ou candidata exigem mão única, Opus final e `APROVA-DIFF`. A cópia já incorpora a distinção entre a lista pétrea e os resíduos exclusivamente Opus. (`bin/codex_pergunta.sh:338–359`, `bin/mao_unica.py:155–169,254–268`, `CLAUDE.md:293–307`)
+
+**Fatias propostas.**
+
+1. Materialização e identidade. RED para duas tentativas concorrentes com alteração posterior de HEAD, mapa e montagem. Mutantes usando HEAD móvel, mapa corrente ou árvore viva. (`bin/tests/test_suite_impacto.py:837–858`)
+2. Jaula, Ruff e host. RED de escrita externa, alias Git errado, rename/ignorado no escopo, falha de montagem, timeout comprovado e rc124 sem disparo. Mutantes desligando jaula, montando RW, omitindo origem de rename ou classificando por rc isolado. (`bin/suite_impacto_host.sh:16–68,147–249`, `bin/tests/test_suite_impacto.py:774–819,957–1035`)
+3. Recursos, morte e veredito. RED de TERM/KILL antes/depois do GO, executor remoto ainda vivo e conclusão divergente. Mutantes liberando recurso cedo, aceitando zero do trap ou repetindo após aceite na pista. (`bin/suite.sh:659–789`, x_5, `registro_job.py::executa`, `::termina`, `::recupera`)
+4. Equivalência e efeito real. RED comparando saídas, seleção, argv, identidade e vereditos. Mutantes omitindo selos ou reutilizando recibo de outra tentativa. (`bin/volta_intermediaria.sh:38–109`, `bin/suite_impacto.py:289–325`)
+
+**Dependências a13.** Identidade, parentesco e estados via `reserva/rodando/anota`; fecho único e separação de `rc_executor`/`rc_job` via `termina` e `fecha --decidido`; medição via `medida`, `_cobertura` e `_perdas`. Faltam no diff garantias de associação da volta ao SHA, digest da evidência, identificação do contêiner e recuperação de execução externa. Abertura do registro é fail-open. As medições por duração e janela fechada exigem extensão explícita. (x_5, `bin/registro_job.py`, hunk `+1,742`; `bin/volta_intermediaria.sh`, hunk `+13,37`)
+
+**Pergunta de lei.** Se o isolamento exigir alterar a fonte das leituras confiáveis do MUNDO ou impor exclusividade permanente da VM, qual o alcance autorizado? As leis lidas preservam seleção, rota e trava por banco. O aval específico fornecido restringe a exclusividade da VM à bateria de host da ESMERIL. Eles não autorizam essa alteração geral. A materialização por tentativa preservando a porta confiável pode ser decidida desde já. (`CLAUDE.md:142–150`, `.claude/skills/suite-e-pistas/SKILL.md:13–26,47–54`, `bin/suite_impacto_host.sh:376–431`, x_6)
+
+Leitura concluída sem execução de instrumentos ou alteração de arquivos.
+
+## 19/12 19:35 · sessao 4ac1619099d1 · - · - · origem=Ronald (tmux)
+
+**Etapa 5 — isolamento da inteira. Contrato entregue ao consolidador.**
+
+Dependências da a13 identificadas em quatro grupos:
+
+1. Identidade, ciclo de vida, publicação exclusiva e recuperação conservadora.
+2. RC bruto, RC julgado, causa, evidência e declaração explícita de encerramento.
+3. Identidade dos pedidos remotos, recursos declarados e vínculo entre tentativas.
+4. Medida de cobertura, causas e tentativas sem conclusão.
+
+A admissão por peso e o servidor versionado das pistas constituem dependência distinta, autorizada pelo corte PISTA-PESO. (`app/docs/CORTES.md:793`)
+
+A referência é de 166 minutos desperdiçados por ambiente em sete dias. O isolamento precisa preservar a certificação pelas três provas vigentes e a execução na pista do aceite. (`logs/ESMERIL-DA-FABRICA/mapa_runner/r.md:68`, `bin/pista_certifica.sh:2–25`)
+
+A13 ainda não pousou e sua implementação remota, seu efeito real e a medida posterior permanecem [nao verificado]. [nao verificado]
+
+Nenhum arquivo foi alterado.
+
+## 19/12 19:35 · sessao 43a3a41df44e · - · - · origem=Ronald (tmux)
+
+**Etapa 3 — contrato definido, condicionado ao pouso da etapa 1.** [nao verificado]
+
+O corte vigente determina o orquestrador sobre o registro do job, proíbe construí-lo sobre o `--encadeia` antigo e exige zero passos elegíveis parados com vaga livre. (`app/docs/CORTES.md:754-758`)
+
+- **Medida:** 276 turnos e 1,208 ponto de cota em 99 minutos, equivalentes a 167,27 turnos/h e 0,732 ponto/h. Comparar as mesmas janelas COLHE-AUTO, carga, RETOMA-VAGA e uso total. Exigir também um LANCADO real e ausência de passos elegíveis ociosos. (`x_3`, `logs/ESMERIL-DA-FABRICA/fatia3b_contrato/r.md:51`, `app/docs/CORTES.md:756`)
+- **Estado:** declaração imutável, chave lógica do passo, identidade distinta por tentativa, aceite do juiz vinculado à identidade e evidência. O orquestrador é escritor do despacho e consumo. O registro da a13 é escritor da tentativa. A porta fornece o veredito. Juízes decidem política. (`app/docs/CORTES.md:748`, `754-758`)
+- **Morte e concorrência:** reserva recuperável somente com prova de ausência de execução. Depois de GO, conciliar executor, lease e recurso externo antes de repetir. Morte comprovada sem resultado devolve divergência. A janela de despacho começa no aceite elegível. (`bin/acorda.py:147-245`, `bin/rc_sem_colher.py:351-411`)
+- **Dependências a13:** cinco grupos, identificados em `x_5`, `bin/registro_job.py:1-742`. Identidade e publicação (`reserva`, `rodando`), terminal imutável (`termina`, `_resultado`, `--decidido`), vida e recuperação (`vida`, `_pode_recuperar`, `recupera`), abertura perdida e prazo (`abre_porta`, `executa`, `_abertura_perdida`, R4/R14/R15/R16), cobertura e medida (`medida`, `_cobertura`). A colisão explícita de ID ainda permite executar sem registro, demonstrada por R16. O registro requer um mecanismo de exclusão de despacho. (`x_5`, `bin/tests/test_registro_job.sh:1-621`)
+- **Fatias:** declaração e recibo; reserva, concorrência e recuperação; encadeamento autorizado e aceites; exceções, despertador e troca de autoridade. Casos RED e mutantes enviados ao agente principal.
+- **Pétrea:** aplicar a lista atual de `bin/codex_pergunta.sh:345-358` e o rito de `CLAUDE.md:293-307`. O pouso da mudança está registrado em `app/docs/BACKLOG.md:2986`. Cron antigo permanece até o pouso do orquestrador. (`app/docs/CORTES.md:787`)
+- **Correções no x_3:** preservar a matriz de eventos, provas, limites, LAÇO e medida. Substituir PROXIMO/r.rc/mtime como autoridade pelo registro e pela declaração de despacho. Respeitar mutantes uma vez antes do final. A cura do corte de anexos permanece registrada, sem construtor. (`app/docs/CORTES.md:739`, `754-758`, `app/docs/BACKLOG.md:3368`)
+
+**Pergunta de lei 1.** Qual autoridade pode substituir a conferência da sessão no RED-CERTO e na triagem de achados novos? As regras exigem a conferência do motivo e mutante, aprovação do RED e triagem de todo achado. O corte posterior modifica o momento dos mutantes e fixa o objetivo de reduzir acordadas, sem definir a delegação dessas decisões. (`.claude/skills/codex-e-agentes/SKILL.md:21-23`, `.claude/skills/cura-e-selos/SKILL.md:42-57`, `app/docs/CORTES.md:739`, `754-758`)
+
+Nenhuma execução ou alteração de arquivo efetuada.
 
 ## 19/12 19:31 · sessao c70d72ae2ba4 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1730,353 +1798,4 @@ Leitura concluída. Testes executados e valores de produção [nao verificado]. 
 
 O carimbo de escalonamento DP tem semântica de recibo, exigindo que o envio preceda a gravação. `app/chamados/models.py:649-653`; `app/ponto/management/commands/escalonar_chamados_supervisao.py:99-141`. O `push_dp` atualmente descarta os resultados individuais, `app/chamados/push_utils.py:64-86`. A mudança para envio assíncrono deve preservar essa relação.
 
-## 19/12 19:15 · sessao 224fa6d3d3a0 · BO-ROTULO-FILA-DO-VERIF-C6 · construtor · origem=Code
-
-RESUMO: achado 4 | proximo: Code executar RED-CERTO e homologar a suite | onde: app/chamados/tests/test_saida_noturna_c45_sem_banco.py:335
-
-## Entrega
-
-Diff entregue na cópia em dois arquivos.
-
-- [views.py](/home/ronald/wt-codex-bo-rotulo-fila-do-verif-c6-190800/app/chamados/views.py:1436) — cinco inserções e uma remoção.
-- [test_reabrir_recusado_nao_mostra_o_fio.py](/home/ronald/wt-codex-bo-rotulo-fila-do-verif-c6-190800/app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:1) — novo teste com 215 linhas. [nao verificado]
-
-## Decisões
-
-- **D1.** `_is_gestor` exigido antes da busca do chamado, com a recusa e o destino solicitados. `app/chamados/views.py:1436-1441`.
-- **D2.** Preservada a guarda contextual, usando `resposta_acao` na recusa de permissão. As recusas operacionais continuam por `_responder`. `app/chamados/views.py:1443-1466`.
-- **D3.** Reutilizados os juízes existentes. `app/chamados/utils.py:52-72`, `app/chamados/views.py:1436,1452-1456`.
-- **D4.** Os oito casos foram escritos para HX e nativo, incluindo formulário válido, fotografia dos registros, verificação dos textos sigilosos, reabertura autorizada e inexistência do chamado. `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:29-215`. Resultado funcional [nao verificado].
-
-## D5. Testes existentes afetados [nao verificado]
-
-Quatro falhas previstas por leitura:
-
-| Teste | Motivo | [nao verificado]
-|---|---|
-| `test_saida_noturna_c45_sem_banco.py:446` | Espera sucesso na linha 455. O ambiente sintético não fornece `_is_gestor` (linha 335). |
-| `test_saida_noturna_c45_sem_banco.py:498` | Espera sucesso na linha 508, com o mesmo ambiente sintético. |
-| `test_saida_noturna_c45_sem_banco.py:430` | Chama a porta na linha 438, com o mesmo ambiente sintético. |
-| `test_f5_v5_guarda_sob_trava.py:53` | A fixture cria usuário comum (`cortes_f2_f9_apoio.py:63`), eleva somente `is_superuser` (linha 56) e espera alcançar a trava (linha 69). |
-
-Todos os caminhos da tabela ficam sob `app/chamados/tests/`. Falhas em execução [nao verificado]. Os testes existentes permanecem intactos. [nao verificado]
-
-## Mutantes
-
-Os três passaram individualmente em `git apply --check --recount --unidiff-zero`. Sua morte em execução depende da homologação pelo Code.
-
-### M1 — remover a guarda `_is_gestor`
-
-RED esperado nos testes HX e nativo, pois o colaborador sem departamento passa pelo juiz contextual e apresenta formulário válido. `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:44-51,106-124,188-202`.
-
-```diff
-diff --git a/app/chamados/views.py b/app/chamados/views.py
---- a/app/chamados/views.py
-+++ b/app/chamados/views.py
-@@ -1436,3 +1435,0 @@
--    if not _is_gestor(request.user):
--        return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
--                             redirect_url=reverse('chamados:meu_atendimento'))
-```
-
-### M2 — voltar a entregar o fio na recusa contextual
-
-RED esperado no subcaso gestor de outra área sem `gerir_chamados`, em ambos os envelopes. `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:126-133,188-202`.
-
-```diff
-diff --git a/app/chamados/views.py b/app/chamados/views.py
---- a/app/chamados/views.py
-+++ b/app/chamados/views.py
-@@ -1455,2 +1455,1 @@
--            return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
--                                 redirect_url=reverse('chamados:meu_atendimento'))
-+            return _responder('erro', 'Sem permissao para reabrir.')
-```
-
-### M3 — buscar o chamado antes da guarda
-
-RED esperado em `test_chamado_inexistente_e_existente_tem_mesma_recusa`, pelo 404 antecipado. `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:204-215`.
-
-```diff
-diff --git a/app/chamados/views.py b/app/chamados/views.py
---- a/app/chamados/views.py
-+++ b/app/chamados/views.py
-@@ -1436,6 +1436,6 @@
--    if not _is_gestor(request.user):
--        return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
--                             redirect_url=reverse('chamados:meu_atendimento'))
-     if request.method != 'POST':
-         return redirect('chamados:detalhe_local', chamado_id=chamado_id)
-     chamado = get_object_or_404(ChamadoColaborador, pk=chamado_id)
-+    if not _is_gestor(request.user):
-+        return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
-+                             redirect_url=reverse('chamados:meu_atendimento'))
-```
-
-## Verificação
-
-- `python3 -m py_compile` dos dois arquivos retornou **0**, com cache temporário removido.
-- `git diff --check` sem apontamentos.
-- Suíte, RED e execução dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
-
-## 19/12 19:08 · sessao c95c4d7825ed · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: Code executar R18 e certificar RED/mutantes | onde: bin/tests/test_suite_impacto_host_mundo.sh:38
-
-Cura construída nos nove arquivos autorizados. O [r.md](/tmp/tmp.wYbvKGsP2S/r.md) contém o relato completo e os 13 mutantes.
-
-## Decisões
-
-- **D1** — Verde condicionado à declaração final da porta. R11 cobre TERM nas quatro portas e R12 cobre as saídas legítimas, inclusive a consulta `--quem` sob a subporta da suite. `bin/registro_job.py:728`, `bin/tests/test_registro_job.sh:420`, `bin/tests/test_registro_job.sh:432`.
-- **D2** — Falha de anotação conserva o bruto nulo. `bin/registro_job.py:351`, `bin/tests/test_registro_job.sh:479`.
-- **D3** — ACORDA verifica a importação e, diante da falha, executa diretamente o lançador. `bin/acorda.py:202`, `bin/tests/test_registro_job.sh:496`.
-- **D4** — Abertura perdida acrescenta uma linha e entra na medida de DESCOBERTO. `bin/registro_job.py:74`, `bin/registro_job.py:662`, `bin/tests/test_registro_job.sh:535`.
-- **D5** — Cobertura individual por tentativa e janela temporal da etapa. A última linha do lançador tem limite superior aberto. `bin/registro_job.py:536`, `bin/registro_job.py:587`, `bin/tests/test_registro_job.sh:552`.
-- **D6** — Obra do pai transmitida por `REGISTRO_JOB_OBRA`, preservando `CODEX_OBRA`. `bin/volta_intermediaria.sh:42`, `bin/suite_impacto_host.sh:26`, `bin/tests/test_registro_job.sh:587`.
-- **D7** — Prova de montagem condiciona as exigências do registro à presença do módulo. `bin/tests/test_suite_impacto_host_mundo.sh:113`, `bin/tests/test_registro_job.sh:606`.
-- **D8** — Cópia dos módulos por `BIN.glob('*.py')`. A expressão da JUIZ-FECHADA encontrou conjunto vazio nos três selos alterados. `bin/tests/test_suite_impacto.py:118`, `bin/codex_pergunta.sh:344`.
-- **D9** — Recuperação, prazo e campos de recursos preservados. `bin/registro_job.py:38`, `bin/registro_job.py:269`, `bin/registro_job.py:365`.
-- **D10** — R11–R18 acrescentados, preservando R1–R10. `bin/tests/test_registro_job.sh:617`.
-
-## Prova local
-
-- `bash -n`, `py_compile` e `git diff --check` concluídos com rc 0. [nao verificado pelo Code]
-- R1–R17 passaram no selo `test_registro_job.sh`. R16 passou também isoladamente após o ajuste da última linha. `bin/tests/test_registro_job.sh:552`.
-- R18 bloqueado pelo sistema de arquivos somente para leitura ao criar `/tmp/selos-worktree.XXXXXX`. A montagem permanece por verificar. `bin/tests/test_suite_impacto_host_mundo.sh:38`.
-
-## Mutantes
-
-Todos os blocos abaixo passaram por `git apply --check --recount --unidiff-zero`. A execução e certificação dos mutantes cabem ao Code. [nao verificado]
-
-**R11 — Suite.** Declaração incondicional permite o falso verde após TERM. `bin/suite.sh:45`.
-
-```diff
---- a/bin/suite.sh
-+++ b/bin/suite.sh
-@@ -45 +45 @@
--    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" "${_JOB_DECISAO[@]}" \
-+    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" --decidido \
-```
-
-**R11 — Volta.** Declaração incondicional. `bin/volta_intermediaria.sh:22`.
-
-```diff
---- a/bin/volta_intermediaria.sh
-+++ b/bin/volta_intermediaria.sh
-@@ -22 +22 @@
--    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" "${_JOB_DECISAO[@]}" \
-+    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" --decidido \
-```
-
-**R11 — Host.** Declaração incondicional. `bin/suite_impacto_host.sh:21`.
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -21 +21 @@
--    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" "${_JOB_DECISAO[@]}" \
-+    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" --decidido \
-```
-
-**R11 — Sombra.** Declaração incondicional. `bin/sombra.sh:71`.
-
-```diff
---- a/bin/sombra.sh
-+++ b/bin/sombra.sh
-@@ -71 +71 @@
--    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" "${_JOB_DECISAO[@]}" \
-+    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" --decidido \
-```
-
-**R12.** Retira a declaração do seco legítimo. `bin/suite.sh:396`.
-
-```diff
---- a/bin/suite.sh
-+++ b/bin/suite.sh
-@@ -396 +395,0 @@
--  _JOB_DECISAO=(--decidido)
-```
-
-**R13.** Restaura o preenchimento do bruto pelo rc traduzido. `bin/registro_job.py:351`.
-
-```diff
---- a/bin/registro_job.py
-+++ b/bin/registro_job.py
-@@ -351 +351 @@
--            rc_executor = dados.get('rc_executor')
-+            rc_executor = dados.get('rc_executor', rc_job)
-```
-
-**R14.** Seleciona o intermediário pela existência do arquivo. `bin/acorda.py:202`.
-
-```diff
---- a/bin/acorda.py
-+++ b/bin/acorda.py
-@@ -201,9 +201 @@
--    try:
--        spec = importlib.util.spec_from_file_location('registro_job', modulo)
--        registro = importlib.util.module_from_spec(spec)
--        spec.loader.exec_module(registro)
--        if not callable(registro.main):
--            raise ValueError('modulo sem porta')
--    except (Exception, SystemExit):
--        print('registro_job: modulo indisponivel', file=sys.stderr)
--    else:
-+    if modulo.is_file():
-@@ -213,0 +206,2 @@
-+    else:
-+        print('registro_job: modulo indisponivel', file=sys.stderr)
-```
-
-**R15 — Porta.** Elimina a linha de abertura perdida. `bin/registro_job.py:403`.
-
-```diff
---- a/bin/registro_job.py
-+++ b/bin/registro_job.py
-@@ -403 +403 @@
--        _abertura_perdida(raiz, obra, tipo, erro)
-+        avisa(erro)
-```
-
-**R15 — Executor.** Elimina a linha de reserva perdida. `bin/registro_job.py:436`.
-
-```diff
---- a/bin/registro_job.py
-+++ b/bin/registro_job.py
-@@ -436 +436 @@
--        _abertura_perdida(raiz, obra, tipo, erro)
-+        avisa(erro)
-```
-
-**R16 — Disparo.** Restaura a reutilização do registro anterior. `bin/registro_job.py:587`.
-
-```diff
---- a/bin/registro_job.py
-+++ b/bin/registro_job.py
-@@ -587,9 +587,3 @@
--            candidatos = sorted(j['reservado_em'] for j in registros if j.get('insumo') == lanca)
--            i = 0
--            for k, (instante, n) in enumerate(linhas):
--                limite = linhas[k + 1][0] + 1 if k + 1 < len(linhas) else float('inf')
--                while i < len(candidatos) and candidatos[i] < instante:
--                    i += 1
--                if i < len(candidatos) and candidatos[i] <= limite:
--                    i += 1
--                else:
-+            for instante, n in linhas:
-+                if not any(j.get('insumo') == lanca and j['reservado_em'] <= instante + 1
-+                           for j in registros):
-```
-
-**R16 — Etapa.** Elimina a janela temporal da cobertura. `bin/registro_job.py:537`.
-
-```diff
---- a/bin/registro_job.py
-+++ b/bin/registro_job.py
-@@ -537 +537 @@
--        return any(durante(j, instante) and any(
-+        return any(any(
-```
-
-**R17.** Restaura a obra do ambiente original no filho. `bin/suite_impacto_host.sh:26`.
-
-```diff
---- a/bin/suite_impacto_host.sh
-+++ b/bin/suite_impacto_host.sh
-@@ -26 +26 @@
--_JOB_OBRA="${REGISTRO_JOB_OBRA:-${CODEX_OBRA:-avulsa}}"
-+_JOB_OBRA="${CODEX_OBRA:-avulsa}"
-```
-
-**R18.** Torna obrigatória a cópia do módulo na candidata antiga. `bin/tests/test_suite_impacto_host_mundo.sh:113`.
-
-```diff
---- a/bin/tests/test_suite_impacto_host_mundo.sh
-+++ b/bin/tests/test_suite_impacto_host_mundo.sh
-@@ -113,4 +113,2 @@
--    if [[ -e $registro_job || -L $registro_job ]]; then
--        cp -- "$registro_job" "$dir/registro_job.py" || exit 1
--        tem_registro=1
--    fi
-+    cp -- "$registro_job" "$dir/registro_job.py" || exit 1
-+    tem_registro=1
-```
-
-**Pendente:** execução de R18, certificação RED-CERTO pelo Code e verificação pelo opus. [nao verificado]
-
-## 19/12 19:05 · sessao 300d7995536b · BO-ROTULO-FILA-DO-VERIF-C6 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, M1, M2 e suite | onde: app/chamados/views.py:1453
-
-Construção entregue, com sintaxe conferida. Execução dos testes e morte dos mutantes [nao verificado]. [nao verificado]
-
-[Diff completo da cura e dos testes](/tmp/tmp.p26vB4Ods3/cura.diff) [nao verificado]
-
-## Decisões
-
-- **D1.** A recusa utiliza `resposta_acao`, com a frase original, HTTP 204 e toast em HTMX. `app/chamados/views.py:1453`, `app/core/respostas.py:167`.
-- **D2.** O destino nativo é Meu Atendimento. O detalhe alheio devolveria 404. Meu Atendimento busca o colaborador da sessão e encaminha usuários sem vínculo ao dashboard. `app/chamados/views.py:397-400,594-603,1454`.
-- **D3.** A guarda antecede a busca da disputa. As demais recusas conservam `_responder`. `app/chamados/views.py:1441-1464`.
-- **D4.** Preservados `tem_acao` e `pode_agir_chamado`. Juízes novos = 0. `app/chamados/views.py:1450-1452`.
-- **D5.** Cobertos os cinco cenários pedidos, incluindo textos exclusivos, fotografia da disputa, perguntas e decisões, formulário completo e incompleto. `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:18-141`.
-
-## D6 — Censo de leitores
-
-Na leitura estática, não encontrei outra view com retorno de fio, pergunta ou resposta de terceiro sem guarda.
-
-| Leitor | Quem alcança |
-|---|---|
-| Fio e modal | Gestores. `app/chamados/views.py:697,907` |
-| Detalhe e cartões de perguntas | Titular ou gestor no detalhe, gestor nos atos sobre perguntas. `app/chamados/views.py:397,516,539,557` |
-| Mensagem rápida e arquivo geral | Quem tem `gerir_chamados`. `app/chamados/views.py:1002`, `app/chamados/views_arquivar.py:170` |
-| Disputas administrativas | Administrador. `app/chamados/views_disputa_admin.py:38,56,64` |
-| Prévia de validação em lote | Gestor autorizado na área. `app/chamados/views_cobrar.py:356-386` |
-
-**Limite preservado por D4.** O juiz existente permite agir a usuários sem departamento declarado. A fixture de recusa usa um colaborador vinculado ao Financeiro, sem permissões de ação, para exercitar a recusa efetiva. `app/chamados/utils.py:59-72`, `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:32-49`.
-
-## Mutantes
-
-### M1 — Restaurar o envelope que expõe o fio
-
-```diff
-diff --git a/app/chamados/views.py b/app/chamados/views.py
---- a/app/chamados/views.py
-+++ b/app/chamados/views.py
-@@ -1453,2 +1453,1 @@
--            return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
--                                 redirect_url=reverse('chamados:meu_atendimento'))
-+            return _responder('erro', 'Sem permissao para reabrir.')
-```
-
-RED esperado:
-
-- HTMX recebe 200 com o modal, em vez de 204.
-- POST nativo volta ao detalhe alheio, que responde 404.
-
-Testes correspondentes em `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:62,94`.
-
-### M2 — Remover integralmente a guarda
-
-```diff
-diff --git a/app/chamados/views.py b/app/chamados/views.py
---- a/app/chamados/views.py
-+++ b/app/chamados/views.py
-@@ -1450,5 +1449,0 @@
--    from colaboradores.mixins import tem_acao
--    if not tem_acao(request.user, 'gerir_chamados'):  # J3 classe-2 20/07
--        if not pode_agir_chamado(request.user, chamado):
--            return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
--                                 redirect_url=reverse('chamados:meu_atendimento'))
-```
-
-RED esperado nos mesmos dois testes. Com anúncio incompleto, a requisição alcança a recusa de formulário, que renderiza o fio em HTMX e redireciona ao detalhe no POST nativo. `app/chamados/views.py:1441-1448,1462-1464`.
-
-## Conferências executadas
-
-- `python3 -m py_compile` dos dois arquivos, rc 0.
-- `git apply --check --recount --unidiff-zero` para ambos os mutantes, rc 0.
-- Alterações restritas aos dois arquivos autorizados.
-
-Suite, RED efetivo e certificação dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
-
-_5212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5215 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
