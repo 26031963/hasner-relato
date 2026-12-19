@@ -1,7 +1,130 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:43** · publicado em **19/12/2026 17:43** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:47** · publicado em **19/12/2026 17:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:47 · sessao bb203f52405e · ROTULO-APLICADA-SEM-BATIDA · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code executar suite, RED e mutantes | onde: app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:87
+
+**Obra ROTULO-APLICADA-SEM-BATIDA construída.** [nao verificado]
+
+[Diff completo contra a base 90bcd7b](</tmp/tmp.d94r96Tq9s/ROTULO-APLICADA-SEM-BATIDA.diff>).
+
+`py_compile` passou nos dez arquivos indicados. `git diff --check` passou. Os quatro mutantes tiveram sua aplicabilidade conferida. Suite, RED e execução dos mutantes ficam pendentes da certificação pelo Code. [nao verificado]
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D1 | `RAMOS_COM_BATIDA` declara os três ramos do juiz existente. `app/chamados/juizes.py:752` |
+| D2 | Uma chamada ao juiz detalhado fornece `prova_batida` e o motivo da resolução. `app/chamados/services/explicador.py:122` |
+| D3 | Preservada a semântica de `gravou=False`. `app/chamados/services/explicador.py:136` |
+| D4 | Resumo distingue batida provada, outra via e recusa. Ausência da chave equivale a prova ausente. `app/chamados/services/desenlace.py:67` |
+| D5 | Testemunha retorna `carimbada`, com o mesmo custo de leitura. `app/chamados/services/materializacao.py:954,975` |
+| D6 | Censo não encontrou leitor do literal nos arquivos vedados. `app/chamados/services/fio.py:380,599`, `app/templates/chamados/partials/modal_fio.html:237` |
+| D7 | Oito cenários solicitados e um cenário adicional de validada sem gravar juntamente com outra via. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:87` |
+| D8 | Expectativas e dublê migrados conforme o censo abaixo. |
+
+## Censo D5
+
+**Expectativas migradas:**
+
+- `app/chamados/tests/test_estado_aplicacao.py:75`
+- `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:123`
+- `app/chamados/tests/test_bug_par_projetado.py:1168,1173,1213`
+
+**Leitores de produção inspecionados:**
+
+- Fio e guarda de validação. `app/chamados/services/fio.py:362,380,599`
+- Explicador, que consulta os estados de recusa. `app/chamados/services/explicador.py:134`
+- Calendário, que consulta `aplicavel` e `ja_satisfeita`. `app/colaboradores/services/calendario.py:126`
+- Tags e modal. `app/chamados/templatetags/chamados_tags.py:164`, `app/templates/chamados/partials/modal_fio.html:237`
+
+As referências históricas a `aplicada` em `app/chamados/tests/test_badge_via_paridade.py:2,32` são mensagens do teste cuja expectativa continua sendo `recusada_paridade`.
+
+Preservados os homônimos em `app/core/intake_conversa.py:18`, `app/core/views_ia.py:892` e `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:191,263,275`.
+
+## D8 — Dublês
+
+- Migrado o item resolvido sintético para `prova_batida=True`. `app/chamados/tests/test_bug_par_projetado.py:312`
+- Acrescentado teste de item legado sem a chave. `app/chamados/tests/test_desenlace.py:40`
+- Nenhum dublê da projeção booleana alcançando diretamente o explicador foi localizado no censo estático. `app/chamados/tests/test_explicador_disputa.py:46`, `app/chamados/tests/test_o261_paridade_respeita_a_lampada.py:202`. Alcance transitivo em execução [nao verificado].
+
+## RED-CERTO
+
+Razões esperadas de falha contra a base, pendentes de execução.
+
+| Cenário | RED esperado | Teste | [nao verificado]
+|---|---|---|
+| Slot vivo | Prova ausente no item | `test_resumo_so_diz_gravado_com_batida.py:87` |
+| Célula absolveu | Resumo afirma gravado | `test_resumo_so_diz_gravado_com_batida.py:97` |
+| Caso misto | Resumo omite outra via | `test_resumo_so_diz_gravado_com_batida.py:107` |
+| Vinculada retratada | Trilha sem batida vira afirmação de gravado | `test_resumo_so_diz_gravado_com_batida.py:116` |
+| Recusa mais outra via | Contagem incompleta | `test_resumo_so_diz_gravado_com_batida.py:138` |
+| Validada sem gravar mais outra via | Contagem incompleta | `test_resumo_so_diz_gravado_com_batida.py:151` |
+| Madrugada do mesmo turno | Prova ausente no item | `test_resumo_so_diz_gravado_com_batida.py:161` |
+| Consultas | Resumo sem distinção entre provas | `test_resumo_so_diz_gravado_com_batida.py:171` |
+| Carimbo sem batida | Estado incorreto | `test_resumo_so_diz_gravado_com_batida.py:187` |
+| Item legado | Afirmação de gravado sem prova | `test_desenlace.py:40` |
+
+A conta estática da base é de cinco consultas, discriminadas no teste. A medição em execução permanece [nao verificado]. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:175,180`.
+
+## Mutantes
+
+**M1 — Todo ramo aprovado conta como batida.**
+
+Deve falhar `test_RED_celula_absolveu_sem_batida_e_outra_via`, linha 97.
+
+```diff
+diff --git a/app/chamados/services/explicador.py b/app/chamados/services/explicador.py
+--- a/app/chamados/services/explicador.py
++++ b/app/chamados/services/explicador.py
+@@ -124,1 +124,1 @@
+-        prova_batida = ramo in RAMOS_COM_BATIDA
++        prova_batida = veredito
+```
+
+**M2 — Desenlace ignora `prova_batida`.**
+
+Deve falhar `test_RED_uma_batida_e_uma_outra_via`, linha 107.
+
+```diff
+diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
+--- a/app/chamados/services/desenlace.py
++++ b/app/chamados/services/desenlace.py
+@@ -70,1 +70,1 @@
+-            _outras = sum(1 for i in _itens if i.get('gravou') is not False and not i.get('prova_batida'))
++            _outras = 0
+```
+
+**M3 — Recusa conta também como outra via.**
+
+Deve falhar `test_RED_recusa_e_outra_via_contam_uma_vez_cada`, linha 138.
+
+```diff
+diff --git a/app/chamados/services/desenlace.py b/app/chamados/services/desenlace.py
+--- a/app/chamados/services/desenlace.py
++++ b/app/chamados/services/desenlace.py
+@@ -70,1 +70,1 @@
+-            _outras = sum(1 for i in _itens if i.get('gravou') is not False and not i.get('prova_batida'))
++            _outras = sum(1 for i in _itens if not i.get('prova_batida'))
+```
+
+**M4 — Testemunha volta a dizer `aplicada`.** [nao verificado]
+
+Deve falhar `test_RED_testemunha_diz_carimbada_mesmo_sem_batida`, linha 187.
+
+```diff
+diff --git a/app/chamados/services/materializacao.py b/app/chamados/services/materializacao.py
+--- a/app/chamados/services/materializacao.py
++++ b/app/chamados/services/materializacao.py
+@@ -975,1 +975,1 @@
+-        return {'estado': 'carimbada', 'detalhe': ''}
++        return {'estado': 'aplicada', 'detalhe': ''} [nao verificado]
+```
+
+**Certificação funcional pendente do Code e do opus verificador.** [nao verificado]
 
 ## 19/12 17:43 · sessao 7aa7068a3114 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -1414,276 +1537,4 @@ def ler_ficha(c, mes):
 
 [truncado em 20000 de 35969 caracteres]
 
-## 19/12 17:17 · sessao be8ec91e0077 · REABRIR-QUESTIONARIO-DESTRUTIVO · leitura · origem=Code
-
-RESUMO: achado | proximo: decidir recobrar ou reabrir sob a trava da disputa, com RED do POST misto | onde: app/chamados/views.py:1468
-
-## 1. ENTRADA-DE-OBRA
-
-| Pergunta | Resposta |
-|---|---|
-| O sistema já faz certo? | Parcialmente. Preserva a resposta anterior no histórico, mas retira a resposta vigente se existir qualquer resposta corrigível, mesmo havendo pendências vivas. `app/chamados/views.py:1476–1495`, `app/chamados/services/disputa_emissao.py:1871–1892` |
-| Quantas pessoas afeta? | A triagem de 17/12 registra **198 pessoas**. A contagem atual e o número de pessoas que efetivamente sofreram o problema estão [nao verificado]. `app/docs/BACKLOG.md:3331` |
-| Cabe na origem com validação ou aviso simples? | Sim. Os dois serviços necessários existem. O aviso também existe, mas o POST continua dando prioridade à reabertura. A decisão deve ocorrer sob a trava. `app/chamados/services/acoes_disputa.py:105–117`, `app/templates/chamados/partials/modal_fio.html:375–415`, `app/chamados/views.py:1468–1495` |
-| A classe já foi curada ou está em outra obra? | A preservação do histórico foi entregue por REABRIR-NAO-DESTROI. O206 entregou o botão Cobrar resposta. A prioridade da cobrança na disputa mista permanece como complemento da porta da família chamado, com aval de 20/10. `app/docs/BACKLOG.md:1256`, `:1661`, `:3331` |
-
-### O que acontece hoje, concretamente
-
-Numa disputa aberta com uma pergunta respondida corrigível e uma pergunta pendente viva, o gestor confirma a retirada de uma resposta, o POST arquiva essa resposta e limpa seu estado vigente. A pergunta que já estava pendente continua pendente. O colaborador recebe a solicitação de corrigir o questionário. `app/chamados/views.py:1473–1477`, `:1496–1519`, `app/chamados/services/disputa_emissao.py:1834–1892`
-
-**O RED da obra é inverter essa prioridade.** Havendo pendência viva, cobrar preservando a resposta vigente, seu instante, sua validação e sua trilha. Essa é a regra expressa no aval de 20/10. `app/docs/BACKLOG.md:3331`
-
-### Sonda pela função real — descrição, sem execução
-
-1. Percorrer as disputas abertas, considerando a eleição real do cartão por `disputas_do_chamado_em_lote`. Deduplicar por disputa e colaborador. `app/chamados/services/fio.py:121–182`
-2. Obter as corrigíveis mediante `perguntas_corrigiveis(d)`. Obter as pendências vivas mediante o mesmo pré-filtro `q_nao_respondida()` e `pergunta_viva()` usados pelo POST atual. `app/chamados/juizes.py:1962–1968`, `app/chamados/views.py:1480–1485`
-3. Contar disputas mistas, colaboradores distintos e respostas corrigíveis expostas à retirada. Estratificar os donos desligados pelo juiz `esta_desligado`, porque a execução atual os exclui. `app/colaboradores/services/desligamento.py:27–51`, `app/chamados/services/disputa_emissao.py:1846–1854`
-4. Conferir a diferença entre o pré-filtro SQL do POST e a leitura composta usada por `espera_o_texto_do_colaborador`, chamada pelo cartão. `app/chamados/services/fio.py:226–252`
-5. Medir o histórico de `DecisaoPergunta` com ato `REABERTURA`, por dia de `ato_em`, contando perguntas, disputas e colaboradores. Distinguir fotos com resposta anterior das que testemunham somente retirada de carimbo ou validação. `app/chamados/models.py:4816–4873`, `app/chamados/services/disputa_emissao.py:1871–1888`
-
-A linha histórica testemunha o que foi retirado. A intenção do clique, a coexistência de outra pendência naquele momento e a atribuição de todos os atos ao gestor permanecem [nao verificado]. O escritor também é chamado por outras portas. `app/chamados/views.py:1477`, `app/chamados/models.py:2811`, `app/chamados/services/validacao.py:1032`, `app/chamados/services/materializacao.py:1365`
-
-### Conferência do x_1 de 17/12
-
-| Afirmação de x_1 | Situação nesta cópia |
-|---|---|
-| Histórico preservado | Confirmada. A foto integra a sequência de `DecisaoPergunta` e aparece no modal. `app/chamados/services/disputa_emissao.py:1871–1892`, `app/templates/chamados/partials/modal_fio.html:208–218` |
-| Disputa mista ainda perde respostas vigentes | Confirmada. O ramo `if n` antecede a consulta às pendências vivas. `app/chamados/views.py:1476–1485` |
-| Existe Cobrar resposta | Confirmada. Tem limite diário por colaborador e registra o envio. `app/templates/chamados/partials/modal_fio.html:388–390`, `app/chamados/views_cobrar.py:24–57` |
-| POST sem corrigíveis recobra | Confirmada, desde que haja pergunta sem resposta viva. `app/chamados/views.py:1479–1495` |
-| Confirmação avisa sobre a retirada | Confirmada nos dois formulários. `app/templates/chamados/partials/_confirmacao_reabrir_disputa.html:1`, `app/templates/chamados/detalhe_local.html:324–335`, `app/templates/chamados/partials/modal_fio.html:405–414` |
-| Decisão sob trava | A leitura das corrigíveis já ocorre sob trava. Falta aplicar a prioridade da pendência. `app/chamados/services/acoes_disputa.py:105–117` |
-| Fila e lei existentes | Confirmadas. A linha atual registra também a triagem de 198 pessoas e a abertura depois do pouso da DESLIGADO. `app/docs/BACKLOG.md:3331` |
-
-**Mudança relevante após DESLIGADO-PORTA-DO-CHAMADO.** O juiz e o escritor passaram a excluir a via `desligamento`, o escritor consulta o desligamento do dono sob trava, e a porta física do lote preserva a via terminal. A prioridade entre corrigíveis e pendências permanece igual. `app/chamados/juizes.py:1962–1968`, `app/chamados/services/disputa_emissao.py:1846–1854`, `app/chamados/models.py:4098–4107`, `app/chamados/views.py:1476–1485`
-
-O pouso da fatia consta em `app/docs/BACKLOG.md:2366`. O diff histórico exato em relação à árvore de 17/12 está [nao verificado].
-
-## 2. TRECHOS DAS PORTAS
-
-### Mapa dos caminhos
-
-| Porta | Trecho integral para recorte | Chegada |
-|---|---|---|
-| Detalhe do gestor | `app/templates/chamados/detalhe_local.html:320–337` | POST nativo |
-| Modal do fio | `app/templates/chamados/partials/modal_fio.html:402–415` | POST HTMX na mesma rota |
-| Rota comum | `app/chamados/urls.py:21` | `views.reabrir_disputa_supervisao` |
-| Supervisão | `app/chamados/views.py:1415–1519` | Escritor ou recobrança |
-| Correção pelo colaborador web | `app/templates/chamados/partials/_card_atendimento.html:201–211`, `app/chamados/urls.py:20`, `app/chamados/views.py:1354–1412` | `DisputaSupervisao.reabrir_por_colab` |
-| Correção pelo colaborador API | `app/api/urls.py:94`, `app/api/views.py:2626–2664` | Mesma porta do modelo |
-| Recusa explícita | `app/chamados/views.py:537–552`, `app/chamados/services/fio.py:898–915`, `app/ponto/services/veredito_celula.py:295–309` | `validacao.recusar_pergunta` |
-| Lote de ausência rejeitada | `app/ponto/signals.py:300–301`, `app/chamados/services/materializacao.py:1307–1377` | Escritor de reabertura |
-| Comando de cura do limbo | `app/chamados/management/commands/curar_perguntas_em_limbo.py:19–72` | Escritor mediante `--apply` |
-
-Os cinco pontos de chamada de produção do escritor encontrados são `app/chamados/views.py:1477`, `app/chamados/models.py:2811`, `app/chamados/services/validacao.py:1032`, `app/chamados/services/materializacao.py:1365` e `app/chamados/management/commands/curar_perguntas_em_limbo.py:71`. O reexport está em `app/chamados/models.py:5595`.
-
-### Tela e fio
-
-Os dois formulários enviam `disputa_anunciada` e `corrigiveis_anunciadas`. O detalhe usa POST nativo e o modal usa `hx-post`. Ambos consultam `perguntas_corrigiveis` pela tag/filtro. `app/templates/chamados/detalhe_local.html:324–335`, `app/templates/chamados/partials/modal_fio.html:405–414`, `app/chamados/templatetags/chamados_tags.py:251–269`
-
-A confirmação compartilhada, completa, em `app/templates/chamados/partials/_confirmacao_reabrir_disputa.html:1`.
-
-```django
-{% if n %}data-confirmar="Isto devolve as perguntas ao colaborador: as {{ n }} resposta(s) de agora saem da pergunta e ficam guardadas em Respostas anteriores." data-confirmar-verbo="Reabrir (guarda as respostas)"{% endif %}
-```
-
-### POST comum do gestor
-
-Função completa em `app/chamados/views.py:1415–1519`. Imports de módulo relevantes em `:12–13`, `:22`. O trecho decisório completo está em `:1464–1495`, reproduzido abaixo.
-
-```python
-    from django.db import transaction
-    from chamados.models import reabrir_para_correcao as _reabrir2
-    from chamados.services.acoes_disputa import corrigiveis_sob_a_trava
-
-    with transaction.atomic():
-        qs, recusa = corrigiveis_sob_a_trava(chamado, d, disputa_anunciada=disputa_anunciada)
-        if recusa:
-            return _responder(*recusa)
-        n = qs.count()
-        if str(n) != corrigiveis_anunciadas:
-            return _responder('aviso', 'A quantidade de respostas corrigiveis mudou desde que a tela foi exibida. '
-                              'Recarregue a pagina.')
-        if n:
-            quantas = _reabrir2(qs)
-        else:
-            # REABRIR-PENDENTE-PELO-JUIZ: so recobra pergunta sem resposta E viva.
-            from chamados.models import pergunta_viva as _viva_pend
-            from chamados.juizes import q_nao_respondida
-            sem_resp = list(PerguntaDisputa.objects.filter(q_nao_respondida(), disputa=d).prefetch_related('decisoes'))
-            total_pend = sum(1 for p in sem_resp if _viva_pend(p))
-            if total_pend:
-                from chamados.services.disputa_emissao import recobrar_questionario
-                recobrar_questionario(chamado, d, request.user, request=request)
-                return _responder('sucesso',
-                                  'Cobrado de novo: %d pergunta(s) em aberto, aviso '
-                                  'reenviado ao colaborador e prazo renovado. Se a '
-                                  'resposta dele e que esta errada, use Rejeitar ou '
-                                  'Corrigir.' % total_pend)
-            if sem_resp:
-                return _responder('aviso', '%d pergunta(s) sem resposta, nenhuma viva na fila: '
-                                  'nada a cobrar do colaborador.' % len(sem_resp))
-            return _responder('aviso', 'Nenhuma pergunta cadastrada nesta disputa.')
-```
-
-Na saída de reabertura, a view anexa ocorrência, tenta enviar push, registra `reabrir_disputa` e informa a quantidade reaberta. `app/chamados/views.py:1496–1519`
-
-### Trava e releitura
-
-Corpo completo de `app/chamados/services/acoes_disputa.py:105–117`, com imports.
-
-```python
-def corrigiveis_sob_a_trava(ch, d, *, disputa_anunciada):
-    """F5 v5 achado 1 (CONTRATO-V2 (1)): o que AUTORIZA a supervisao a reabrir o questionario -- a disputa ABERTA do
-    chamado (`fio._disputa_do_chamado`, a mesma que a porta resolveu) e as perguntas que o juiz da por corrigiveis --
-    relido sob a trava do dono, na ordem C->D->Ch. Retorna (queryset, recusa). Chamar dentro de `atomic`."""
-    from chamados.models import PerguntaDisputa, perguntas_corrigiveis as _corrig
-    from chamados.services.fio import _disputa_do_chamado
-    PerguntaDisputa.trava_na_ordem(d.colaborador_id, disputas=[d.pk], chamados=[ch.pk, d.chamado_id])
-    fresca = _disputa_do_chamado(ch)
-    if fresca is not None and fresca.colaborador_id != ch.colaborador_id:
-        return None, ('erro', 'Nenhuma disputa aberta neste chamado.')
-    if fresca is None or fresca.pk != d.pk or str(fresca.pk) != disputa_anunciada:
-        return None, ('aviso', 'A disputa aberta mudou desde que a tela foi exibida. Recarregue a pagina.')
-    return _corrig(fresca), None
-```
-
-### Escritor da reabertura
-
-Fonte integral em `app/chamados/services/disputa_emissao.py:1801–1892`. Abaixo, corpo executável completo, com os imports. Docstring e comentários extensos foram omitidos do recorte.
-
-```python
-def reabrir_para_correcao(qs, *, por=None, motivo='', ato='reabertura'):
-    campos = dict(respondida_em=None, validada_em=None, validada_por=None, resposta_colab='')
-    from django.db import transaction
-    from django.utils import timezone
-    from chamados.models import DecisaoPergunta, PerguntaDisputa
-    from chamados.services.trava_do_colaborador import exigir_colaboradores_travados
-    if ato not in DecisaoPergunta.ATOS_COM_FOTO:
-        raise ValueError('reabrir_para_correcao: ato %r nao leva foto (%s)' % (ato, DecisaoPergunta.ATOS_COM_FOTO))
-    qs = qs.exclude(via_resolucao=PerguntaDisputa.VIA_DESLIGAMENTO)
-    with transaction.atomic():
-        _donos = set(qs.values_list('disputa__colaborador_id', flat=True))
-        PerguntaDisputa.trava_na_ordem(_donos)
-        exigir_colaboradores_travados(_donos, 'reabrir_para_correcao')
-        from colaboradores.services.desligamento import esta_desligado
-        qs = qs.exclude(esta_desligado(filtro=True, relacao='disputa__colaborador'))
-        _agora = timezone.now()
-        _linhas = PerguntaDisputa.linhas_do_evento(qs)
-        _vazias = [
-            _pk for _pk, _txt, _resp, _val, _mat, _via in qs.values_list(
-                'pk', 'resposta_colab', 'respondida_em', 'validada_em', 'materializada_em', 'via_resolucao')
-            if _via not in PerguntaDisputa.VIAS_FORA_DO_FATO
-            and not ((_txt or '').strip() or _resp is not None or _val is not None or _mat is not None)]
-        _so_no_ato = {
-            _q.pk: DecisaoPergunta.composta(_q).validada_em
-            for _q in (PerguntaDisputa.objects.filter(pk__in=_vazias).prefetch_related('decisoes')
-                       if _vazias else ())}
-        DecisaoPergunta.registrar([
-            dict(pergunta_id=_pk, ato=ato, ato_texto=_txt or '', respondida_original_em=_resp,
-                 validada_original_em=_val if _val is not None else _so_no_ato.get(_pk),
-                 validada_original_por_id=_vpor, ato_em=_agora,
-                 ato_por=por, ato_motivo=(motivo or '')[:240])
-            for _pk, _txt, _resp, _val, _vpor, _mat, _via in qs.values_list('pk', 'resposta_colab', 'respondida_em',
-                                                                            'validada_em', 'validada_por_id',
-                                                                            'materializada_em', 'via_resolucao')
-            if _via not in PerguntaDisputa.VIAS_FORA_DO_FATO
-            and ((_txt or '').strip() or _resp is not None or _val is not None or _mat is not None
-                 or _so_no_ato.get(_pk) is not None)])
-        n = PerguntaDisputa.descarimbar_em_lote(qs, **campos)
-        PerguntaDisputa.acordar_celulas(_linhas)
-        return n
-```
-
-A escrita física está em `app/chamados/models.py:4066–4107`, incluindo a guarda de integridade do par, a exigência de trava e a exclusão das vias preservadas. O trecho final é `:4098–4107`.
-
-### Serviço que recobra
-
-Fonte integral em `app/chamados/services/disputa_emissao.py:1987–2035`. Import de módulo em `:1`. Corpo executável completo, com os imports.
-
-```python
-from chamados.catalogo.motor import prazo_de_cobranca
-
-def recobrar_questionario(chamado, disputa, autor, request=None):
-    from django.utils import timezone as _tz
-    from chamados.models import PerguntaDisputa
-    from core.observ import engolir
-    from chamados.juizes import q_nao_respondida
-    pendentes = PerguntaDisputa.objects.filter(q_nao_respondida(), disputa=disputa).count()
-    nome = getattr(autor, 'get_full_name', lambda: '')() or getattr(
-        autor, 'username', 'sistema')
-    if chamado is not None:
-        chamado.definir_prazo_sla(prazo_de_cobranca(_tz.now()))
-        with engolir('chamados', 'followup_trilha_recobranca', chamado_id=chamado.pk):
-            from chamados.services import nota as _nota
-            _nota.anexar_ocorrencia(chamado, '[Re-cobranca do questionario - %s]\n'
-                          'Supervisao cobrou de novo as %d pergunta(s) que o '
-                          'colaborador ainda nao respondeu. Push reenviado e ' [nao verificado]
-                          'prazo renovado.' % (nome, pendentes), tipo='recobranca_questionario', autor_tipo='dp_rh', autor_user=autor if getattr(autor, 'pk', None) else None)
-    enviou = False
-    with engolir('chamados', 'push_recobranca', disputa_id=disputa.pk): [nao verificado]
-        from chamados.fcm_utils import push_fcm_colaborador [nao verificado]
-        push_fcm_colaborador( [nao verificado]
-            disputa.colaborador, 'Voce tem pergunta em aberto',
-            'A supervisao esta esperando sua resposta sobre o seu ponto.',
-            tipo='disputa')
-        enviou = True
-    from core.auditoria import registrar_log
-    registrar_log(request, 'recobrar_questionario', 'DisputaSupervisao',
-                  disputa.pk,
-                  'Re-cobranca por %s: %d pergunta(s) pendente(s), push ' [nao verificado]
-                  'reenviado, prazo renovado' % (nome, pendentes))
-    return {'pendentes': pendentes, 'push': enviou} [nao verificado]
-```
-
-Há uma divergência de universo dentro dessa porta. O POST conta pendências **vivas**, enquanto `recobrar_questionario` conta todas as perguntas selecionadas por `q_nao_respondida`. A quantidade na trilha pode divergir da quantidade apresentada ao gestor. `app/chamados/views.py:1482–1491`, `app/chamados/services/disputa_emissao.py:2010`, `:2017–2021`
-
-### Demais chegadas ao escritor
-
-- **Colaborador web e API.** A função compartilhada `DisputaSupervisao.reabrir_por_colab` limita as solicitações a duas, verifica disponibilidade da correção, trava o dono e relê a disputa. A chamada ao escritor passa autor e motivo. Recorte integral com imports em `app/chamados/models.py:2731–2823`, especialmente `:2769–2815`. A API traduz os estados em respostas HTTP em `app/api/views.py:2626–2664`.
-
-- **Recusa explícita do gestor.** As cascas usam `acao_recusar_pergunta`; a regra mora em `recusar_pergunta`. O escritor recebe `ato=recusa`, preservando uma foto por ato. Recortes integrais em `app/chamados/services/acoes_disputa.py:77–102`, `app/chamados/services/validacao.py:934–1061`. Import e chamada em `app/chamados/services/validacao.py:964`, `:1032–1033`.
-
-- **Lote de ausência rejeitada.** Revalida a rejeição e a ausência de outra cobertura sob trava. Devolve as perguntas que a ausência absorveu e reabre as disputas mediante a porta do sistema. Recorte integral com imports em `app/chamados/services/materializacao.py:1307–1377`, import `:1328`, chamada `:1365–1371`.
-
-- **Comando de cura.** Confere o conjunto medido, apresenta diagnóstico e chama o escritor somente com `--apply`. Recorte integral com imports em `app/chamados/management/commands/curar_perguntas_em_limbo.py:19–72`, import `:45`, guarda `:49–54`, chamada `:71`.
-
-- **Ressurreição e reabertura administrativa de disputa fechada.** São outras operações. A primeira alcança diretamente a porta de descarimbar em lote. A segunda pode abrir nova conversa/pergunta. `app/chamados/models.py:1655–1791`, `app/chamados/services/acoes_disputa.py:241–318`
-
-## 3. ESCRITORES E LEITORES DO ESTADO
-
-### Campos atingidos
-
-| Estado | Efeito da reabertura |
-|---|---|
-| `resposta_colab` | Esvaziado |
-| `respondida_em` | Anulado |
-| `validada_em`, `validada_por` | Anulados |
-| `materializada_em`, `materializada_por` | Anulados |
-| `via_resolucao` | Esvaziada, respeitando vias preservadas |
-
-`app/chamados/services/disputa_emissao.py:1834`, `app/chamados/models.py:4098–4107`
-
-O estado apresentado da pergunta é propriedade derivada. A reabertura muda os insumos do cálculo. `app/chamados/models.py:3703–3722`
-
-```python
-    @property
-    def estado(self):
-        """Estado da pergunta. LEITURA de `pergunta_viva` (HX-ESTADO-LE-A-ORDEM, 26/08).
-
-        Antes este corpo tinha lista propria de excecoes por via e discordava
-        do juiz, do queryset e da celula sobre a MESMA pergunta. Agora a ordem
-        de precedencia mora num lugar so; aqui e' so a traducao dela em rotulo.
-        """
-        from chamados.juizes import pergunta_respondida
-        _lido = DecisaoPergunta.composta(self)
-        if _lido.validada_em is not None:
-            return self.RESOLVIDA if self.materializada_em is not None else self.VALIDADA
-        if pergunta_viva(self):
-            return self.RESPONDIDA if pergunta_respondida(_lido) else self.PENDENTE
-        if self.materializada_em is not None:
-            return se
-
-[truncado em 20000 de 40847 caracteres]
-
-_5132 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5133 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
