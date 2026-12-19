@@ -1,7 +1,141 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:12** · publicado em **19/12/2026 17:12** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:13** · publicado em **19/12/2026 17:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:13 · sessao c2c636a0f7a1 · - · - · origem=Ronald (tmux)
+
+**Escritores fechados**
+
+- Par texto/instante, sete sítios protegidos por selo AST. `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:45-64,244-252`.
+  - `PerguntaDisputa._nascer`, `carimbar`, `descarimbar_em_lote`, `save`. `app/chamados/models.py:3476,3802,4067,4331`.
+  - `responder_pergunta_disputa_core`, `responder_automaticamente`, `carimbar_resposta_pela_trilha`. `app/chamados/services/disputa_emissao.py:1636,1896,1944`.
+  - Delegam ao lote `reabrir_para_correcao`, `ressuscitar_perguntas`, `devolver_instante_sem_texto_l130`. `app/chamados/services/disputa_emissao.py:1801`; `app/chamados/models.py:1790`; `app/chamados/services/validacao.py:483`.
+- Veredito da resposta (`validada_em`, `validada_por`) tem os escritores acima pertinentes e `_carimbar_validacao`, `devolver_validacao_recusada`, `devolver_paridade_bug_par_103`. `app/chamados/services/validacao.py:165,243,341`; selo `app/chamados/tests/test_e4c_f5_selo_par_ato_coluna.py:32-43,617,629`.
+- Carimbo de materialização tem dois escritores físicos na entidade PerguntaDisputa, `_escrever_carimbo` e `descarimbar_em_lote`. A via acrescenta `encerrar_por_fato_no_espelho` e `relavrar`. `app/chamados/models.py:3796,4067,4109`; `app/chamados/services/relavra_via.py:106`; selo `app/chamados/tests/test_o261e_f2_porta_carimbo.py:43-59,347-370`.
+- Lavra do veredito do fato tem escritura independente por `lavrar` e backfill declarado. A reabertura não zera os campos `veredito_lavrado`, `julgado_em`, `janela_expira_em`. `app/chamados/veredito_lavrado.py:263-288`; `app/chamados/management/commands/backfill_veredito_lavrado.py:138-140`; `app/chamados/services/disputa_emissao.py:1834`; `app/chamados/models.py:4107`.
+- Estado da pergunta é propriedade derivada, pela leitura composta, vitalidade e carimbo. `app/chamados/models.py:3703-3722`.
+- Trilha imutável tem escritor `DecisaoPergunta.registrar`, leitura `leitura`, `_reduzir`, `composta`. Recusa e reabertura compensam tanto resposta quanto validação. `app/chamados/models.py:4816-4834,5006-5007,5024-5077,5150-5165,5296`.
+
+**Leitores**
+
+- Juízes centrais de vitalidade, resposta, faces SQL, corrigibilidade e fila de validação. `app/chamados/juizes.py:1595,1694,1701,1745,1777,1791,1962,1971`.
+- Modelo, incluindo estado, validação, resposta atual e anteriores. `app/chamados/models.py:2102,3703,4232,4450,4458,4477`.
+- Apresentação e telas. `app/chamados/services/apresentacao_resposta.py:18`; `app/chamados/templatetags/chamados_tags.py:180,252`; `app/templates/chamados/partials/modal_fio.html:207-236`; `app/templates/chamados/partials/_pergunta_card.html:25-46`; `app/templates/chamados/partials/_card_atendimento.html:97-197`.
+- Fio, histórico, cobrança, tarefa e aplicativo. `app/chamados/services/fio.py:240,298,405,754,1023,1272,1560,1574,2651`; `app/chamados/services/historico.py:69,98`; `app/chamados/services/cobranca.py:221,242`; `app/chamados/services/tarefa_do_dia.py:387,450,539,680`; `app/chamados/services/pergunta_no_app.py:45,106,199`; `app/api/views.py:2442,2502,2532,2577`.
+- Validação, materialização e reconciliação. `app/chamados/services/acoes_disputa.py:124,321`; `app/chamados/services/validacao.py:183,243,415,657,705,980,1144,1308`; `app/chamados/services/materializacao.py:140,186,266,298,948,1140,1474,2274,2376,2430`; `app/chamados/reconciliador.py:343,609,829,951,1372,1999`.
+- Outras famílias. `app/colaboradores/services/ficha.py:173`; `app/colaboradores/services/desligamento.py:238,287`; `app/colaboradores/services/calendario.py:202,204,211,597,605`; `app/ponto/services/cartorio.py:1965`; `app/ponto/services/dia_do_colab.py:75`; `app/ponto/services/veredito_celula.py:275,278,286,376,377`; `app/folha/previa.py:152`.
+- Catraca de leitores de instante cru declara esperado 0, com quatro exceções para outras perguntas, identificadas nominalmente. `app/chamados/tests/test_e3_catraca_respondedores.py:53-87,491-559`. Execução do selo e completude incluindo todos os aliases [nao verificado].
+
+**Testes relevantes** [nao verificado]
+
+| Teste | Comportamento fixado | [nao verificado]
+|---|---|
+| `test_MORDE_recobrar_nao_apaga_resposta_de_ninguem` | Disputa mista, serviço direto conserva resposta. Docstring afirma que botão misto escolhe reabertura por desenho. `app/chamados/tests/test_recobrar_questionario.py:123-142` |
+| `test_RED_reabrir_renderizado_descreve_o_efeito_nos_dois_formularios` | Disputa mista anuncia retirada da resposta em detalhe/modal. Testa render, sem POST misto. `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:412-456` |
+| `test_RED_a_resposta_reaberta_fica_como_fato`, `test_MORDE_a_pergunta_volta_a_pendente_como_antes`, `test_MORDE_pergunta_pendente_nao_fabrica_versao`, `test_MORDE_reabrir_duas_vezes_e_UMA_versao` | Foto histórica, limpeza da projeção e idempotência da foto. `app/chamados/tests/test_reabrir_nao_destroi.py:44,54,60,66` |
+| `test_MORDE_a_mensagem_conta_so_a_viva`, `test_MORDE_so_a_morta_nao_cobra_ninguem` | Pendência viva distingue recobrança de recusa. `app/chamados/tests/test_reabrir_pendente_pelo_juiz.py:71,78` |
+| `test_RED_post_recusa_corrigivel_a_mais_na_releitura_sob_a_trava`, `test_RED_post_recusa_queda_a_zero_sem_recobrar` | Anúncio obsoleto recusa inclusive quando a contagem cai a zero. `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:191,205` |
+| `test_z6_reabrir_pergunta_materializada_bloqueada_BUG` | Pergunta validada e materializada conserva instante. `app/chamados/tests/test_chamados_views_s109.py:375` |
+| `test_sem_lastro_e_corrigivel_pelo_colab`, `test_validada_nao_e_corrigivel` | Carimbo sem lastro pode reabrir, com validação fica protegido. `app/chamados/tests/test_leitores_ouvem_a_lei.py:42,46` |
+| `test_RED_corrigiveis_nao_lista_instante_sem_texto` | Par ilegal não conta como resposta corrigível. `app/chamados/tests/test_f1nova_b2_leitores.py:123` |
+| `test_RED_A_reabertura_posterior_a_validacao_limpa_coluna_e_composta` | Escritor direto compensa validação chegada enquanto esperava a trava e conserva foto. `app/chamados/tests/test_e4c_f5_a1_leitura_sob_trava.py:38-60` |
+
+**Mudança após DESLIGADO**
+
+- A via terminal vence mesmo resposta existente. `app/chamados/models.py:3133`.
+- O juiz de corrigibilidade e o escritor excluem via desligamento. O escritor também exclui colaborador desligado sob trava. `app/chamados/juizes.py:1962-1968`; `app/chamados/services/disputa_emissao.py:1846-1854`.
+- O lote preserva a via. `app/chamados/models.py:4098-4107`.
+- A view continua priorizando o ramo corrigível. Se o escritor devolver zero após a exclusão por desligamento, a view ainda segue para nota, push, log e mensagem de sucesso com zero. `app/chamados/views.py:1476-1519`.
+
+**Achados adicionais**
+
+- O juiz de corrigibilidade aceita qualquer pergunta respondida sem carimbo de materialização, mesmo que o juiz de vitalidade responda falso, devido ao `or`. Isso merece consideração nos casos de competência exportada. `app/chamados/juizes.py:1694-1698,1962-1968`.
+- Recobrança conta todas as não respondidas, enquanto a mensagem do POST conta somente as vivas, podendo divergir da trilha. `app/chamados/services/disputa_emissao.py:2010-2035`; `app/chamados/views.py:1480-1495`.
+
+Resultados de execução dos testes e impacto real em produção [nao verificado]. [nao verificado]
+
+## 19/12 17:13 · sessao 517cb1086c54 · - · - · origem=Ronald (tmux)
+
+**Entrada de obra:** o defeito continua no POST misto. O código prioriza `n` corrigíveis e só consulta pendentes vivas no `else`. Hoje preserva histórico, mas retira respostas vigentes. `app/chamados/views.py:1468-1495`, `app/chamados/services/disputa_emissao.py:1834-1892`.
+
+O BACKLOG atualizado registra **198 pessoas** na triagem de 17/12, determina abrir depois da DESLIGADO e guarda o aval literal de preservar respostas e cobrar somente a pendente, com trilha. Contagem atual, execução da sonda e intenção dos cliques [nao verificado]. `app/docs/BACKLOG.md:3331`.
+
+### Lei candidata
+
+- L-007 exige escritor único, tripwire e trilha. Não define prioridade da disputa mista. `app/docs/LEIS.md:65`.
+- L-130 define resposta pelo par texto e instante e exige limpar ambos quando realmente se reabre. Não decide quando reabrir. `app/docs/LEIS.md:153`.
+- REABRIR-NAO-DESTROI preserva o fato e limita cobrança a pendentes. `app/docs/BACKLOG.md:1256`.
+- O206 já curou o aviso e ofereceu Cobrar resposta. `app/docs/BACKLOG.md:1661`. Sua porta envia push, controla uma cobrança por dia e registra o envio. `app/chamados/views_cobrar.py:24-57`.
+- O aval específico de 20/10 responde a prioridade da disputa mista. `app/docs/BACKLOG.md:3331`, `app/docs/PROMPTS.md:1296`.
+- CORTES documenta a prévia de cobrança e o smoke das ações. Não estabelece prioridade adicional. `app/docs/CORTES.md:463,543,550`.
+- O corte que preservava pergunta respondida no desligamento foi expressamente superado. Hoje a via própria encerra a respondida sem veredito, com informação ao DP. `app/docs/CORTES.md:548`, `app/docs/BACKLOG.md:744-745,1241,2366`.
+- Exportação não equivale à tranca. L-113 altera L-092 e restringe a proteção especial à `GUARDA_COMPETENCIA`. CORTES:533 determina somente Validar nas perguntas vivas de disputas fechadas. `app/docs/LEIS.md:127,160-161`, `app/docs/CORTES.md:533`.
+- A regra escrita da disputa mista está respondida. Idempotência de dois cliques destinados à recobrança e tratamento do clique que abrange competências diferentes [nao verificado].
+
+### Efeito da DESLIGADO
+
+A reabertura exclui perguntas com via desligamento e também donos desligados sob trava. `app/chamados/services/disputa_emissao.py:1846-1854`. O juiz de corrigibilidade exclui a via. `app/chamados/juizes.py:1962-1968`.
+
+O serviço de eleição da disputa e `corrigiveis_sob_a_trava` ainda podem selecionar disputa aberta residual sem consultar o dono desligado. A view anuncia sucesso mesmo se o escritor devolver zero. A hipótese de resíduo existente em produção [nao verificado]. `app/chamados/services/fio.py:161-182`, `app/chamados/services/acoes_disputa.py:105-117`, `app/chamados/views.py:1477,1496-1519`.
+
+### Sonda proposta
+
+Enumerar disputas eleitas abertas, contar corrigíveis pelo `perguntas_corrigiveis`, pendentes pelo `q_nao_respondida` mais `pergunta_viva`. Interseção positiva identifica mistura. Contar colaboradores distintos, disputas, dias e respostas vigentes atingidas. `app/chamados/juizes.py:936-977,1701-1704,1791-1794,1962-1968`.
+
+No histórico, contar fotos `DecisaoPergunta.REABERTURA` com resposta original agrupadas pelo dia de `ato_em`, distinguindo `da_ressuscitacao`. Outros chamadores também criam fotos, logo a intenção do clique permanece [nao verificado]. `app/chamados/models.py:4834-4859,4866-4873`.
+
+A função `recobrar_questionario` contabiliza todas não respondidas, apesar de a view exigir pelo menos uma viva. Precisa respeitar a mesma seleção para contar somente pendentes vivas. `app/chamados/services/disputa_emissao.py:2010-2035`, `app/chamados/views.py:1479-1494`.
+
+### X_2
+
+A cura restrita a `views.py`, `acoes_disputa.py`, templates e testes da reabertura não coincide nominalmente com os quatro caminhos do anexo x_2. `app/ponto/tests/test_resolver_f1a.py:436-445` dubla o escritor de reabertura para uma recusa explícita. Essa dependência reforça preservar a semântica do escritor genérico e colocar a decisão da cobrança na porta do questionário. `app/ponto/services/justificativa.py:72,215,262,316` usa a mesma trava. Conteúdo das alterações em voo [nao verificado].
+
+### Demais itens de x_1
+
+- Âncora mudou. A trava agora precede releitura do chamado, repetição do estado encerrado e guarda de duplicata, além de recusar desligado. Categoria ainda consta só antes da trava. `app/chamados/services/disputa_emissao.py:1486-1504`. O BACKLOG registra zero duplicatas e zero dias trocados em 17/12, obra não aberta. `app/docs/BACKLOG.md:3370`. A divergência de datas continua no código. `app/chamados/models.py:3443-3452,4434-4446`, `app/chamados/services/validacao.py:808-821`, `app/chamados/services/materializacao.py:623-643,1801-1821`, `app/ponto/registro_batida.py:192-201,221-229`.
+- HJ-071 curada na cópia. `app/docs/BACKLOG.md:3452` registra 14 pessoas e 19 dias. `app/ponto/services/dia_decidido.py:434-440` formata o período, `app/ponto/services/espelho.py:314-337` fornece os dois atributos, `app/templates/ponto/espelho.html:207` e `app/relatorios/pdf_espelho.py:683-686` exibem. O app nativo permanece em item próprio. `app/docs/BACKLOG.md:3453`.
+
+Nenhum arquivo foi alterado. Execução de sondas, testes e comprovação em produção [nao verificado]. [nao verificado]
+
+## 19/12 17:12 · sessao 89b064502249 · - · - · origem=Ronald (tmux)
+
+**Conclusão:** a disputa mista continua entrando primeiro na reabertura destrutiva das respostas vigentes, mesmo após DESLIGADO-PORTA-DO-CHAMADO. `app/chamados/views.py:1468–1495`
+
+### Portas conferidas
+
+| Porta | Encaminhamento |
+|---|---|
+| Detalhe e modal/fio | `app/templates/chamados/detalhe_local.html:320–337`; `app/templates/chamados/partials/modal_fio.html:402–415` → `app/chamados/urls.py:21` → `app/chamados/views.py:1415–1519` |
+| HTML do colaborador | `app/templates/chamados/partials/_card_atendimento.html:201–211` → `app/chamados/urls.py:20` → `app/chamados/views.py:1354–1412` → `app/chamados/models.py:2731–2823` |
+| API do colaborador | `app/api/urls.py:94` → `app/api/views.py:2626–2664` → mesma porta do modelo |
+| Recusa explícita | `app/chamados/views.py:537–552`, `app/chamados/services/fio.py:898–911`, `app/ponto/services/veredito_celula.py:295–302` → `app/chamados/services/validacao.py:934–1061` |
+| Lote de ausência rejeitada | `app/ponto/signals.py:300–301` → `app/chamados/services/materializacao.py:1307–1377` |
+| Comando de cura | `app/chamados/management/commands/curar_perguntas_em_limbo.py:19–72` |
+
+Os callsites executáveis de `reabrir_para_correcao` encontrados são `views.py:1477`, `models.py:2811`, `services/validacao.py:1032`, `services/materializacao.py:1365` e `management/commands/curar_perguntas_em_limbo.py:71`, todos sob `app/chamados/`. O reexport empregado pelo gestor está em `models.py:5595`.
+
+### Escrita e decisão
+
+- Escritor completo, incluindo imports internos: `app/chamados/services/disputa_emissao.py:1801–1892`.
+- Recobrança completa: `app/chamados/services/disputa_emissao.py:1987–2035`, import global `:1`.
+- Escritor físico em lote: `app/chamados/models.py:4066–4107`.
+- Trava e releitura da disputa: `app/chamados/services/acoes_disputa.py:105–117`.
+- Ordem real C→D→Ch→P: `app/chamados/models.py:3239–3342`.
+
+O predicado de pendência já compartilhado pelo cartão é `aguarda_o_colaborador`, apoiado em `espera_o_texto_do_colaborador` e na leitura composta, combinado com o juiz de vitalidade. `app/chamados/services/fio.py:226–252`; `app/chamados/juizes.py:1707–1720`
+
+A decisão da supervisão cabe nessa porta comum sob a trava, reusando os dois escritores conforme a intenção. A recobrança atualmente conta todas as perguntas sem resposta pelo pré-filtro SQL, embora o POST exija pelo menos uma viva. `app/chamados/views.py:1480–1495`; `app/chamados/services/disputa_emissao.py:2009–2010`
+
+### Mudanças pós-DESLIGADO
+
+- O juiz exclui `VIA_DESLIGAMENTO`. `app/chamados/juizes.py:1962–1968`
+- O escritor exclui essa via e relê a situação de desligamento sob trava. `app/chamados/services/disputa_emissao.py:1846–1854`
+- O lote preserva essa via. `app/chamados/models.py:4098–4107`
+- A correção pelo próprio colaborador recusa dono desligado sob trava. `app/chamados/models.py:2797–2799`
+- A recusa explícita protege pergunta encerrada no desligamento. `app/chamados/services/validacao.py:980–982`
+
+Os 198 afetados são registrados na triagem do backlog. A contagem efetiva e a execução da sonda permanecem [nao verificado]. `app/docs/BACKLOG.md:3331`
 
 ## 19/12 17:12 · sessao 96c01ebe411e · - · - · origem=Ronald (tmux)
 
@@ -2261,95 +2395,4 @@ O drawer consta em `HOJE`, com a descrição `"drawer do colaborador: rotulo da 
 
 
 
-## 19/12 16:39 · sessao 6a81365f7f0c · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e opus verificador | onde: bin/tests/test_suite_impacto.py:1002
-
-- **D1.** `setUp` copia de `BIN` o registro e seus seis vizinhos. A igualdade integral do stderr foi preservada. (`bin/tests/test_suite_impacto.py:120`, `:1040`)
-- **D2.** Registro isolado em `self.root/registro`, variáveis herdadas removidas e ambientes alternativos conferidos. (`:89`, `:704`, `:1072`, `:1237`)
-- **D3.** Novo teste exige exatamente um registro `selos_host`, terminado com RC 1, pelo leitor existente. (`:1002–1013`) [nao verificado]
-- **D4.** O diff contém exclusivamente `bin/tests/test_suite_impacto.py`.
-
-**Provas executadas**
-
-- `py_compile` passou. [nao verificado]
-- `-k test_host` passou, 17 testes. [nao verificado]
-- RED anterior à D1 e mutantes retirando, individualmente, `registro_job.py` e `colher_rc.py` falharam na asserção de ausência de `abertura indisponivel`. (`:1006`)
-
-Bateria inteira e certificação final [nao verificado].
-
-## 19/12 16:33 · sessao 8a25000c726a · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code julgar o selo e os mutantes | onde: bin/tests/test_suite_impacto.py:1021
-
-**Cura entregue.** O diff contém somente `bin/tests/test_suite_impacto_host_mundo.sh`.
-
-- D1 — Módulo e dependências da árvore de origem. Linhas 31, 113, 187, 197, 382 e 569.
-- D2 — Registro confinado às fixtures. Linhas 9 e 29.
-- D3 — Cobrança de abertura, fecho e rc registrado. Linhas 138–158.
-- D4 — Preservados os julgamentos do sha256, rc e eventos. Linhas 12–16, 176–179 e 384–396.
-
-**Achado do censo.** Sete outros selos apresentam a montagem incompleta. `bin/tests/test_suite_impacto.py:1021` compara o stderr integral, sujeito à advertência do módulo ausente.
-
-`bash -n` e `git diff --check` passaram. Execução dinâmica e morte dos mutantes [nao verificado].
-
-- [r.md — decisões, censo completo e mutantes descritos](/tmp/tmp.KErknexg9T/r.md)
-- [Diff da obra](/tmp/tmp.KErknexg9T/esmeril-da-fabrica.diff)
-
-## 19/12 16:31 · sessao dfdbd688a53a · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: conferir a git-montagem e garantir a exclusividade da VM na a11 | onde: app/docs/CORTES.md:822
-
-## DIVERGENCIA
-
-**Nenhuma comprovada.** A exclusividade temporária é compatível com a precedência vigente e com a autonomia técnica do Code. (app/docs/CORTES.md:822; .claude/skills/paradas-e-avais/SKILL.md:40-50)
-
-## NOTAS
-
-### 1. Obras citadas
-
-- **ESMERIL-DA-FABRICA** — a fatia de registro do job existe e está autorizada. O orquestrador espera seu pouso. (app/docs/BACKLOG.md:2985; app/docs/CORTES.md:748)
-- **SELOS-LENTOS-CENSO-300** — registrada como EM CURSO, com 168 mutantes e teto de 420 s preservados. O estado posterior «NO AR SEM EFEITO» está [nao verificado]. (app/docs/BACKLOG.md:1531; app/docs/CORTES.md:801)
-- **B3-SOLTA-INSTAVEL** — existe, e seu pouso verde é pré-requisito da ESMERIL. O pouso efetivo e os 68 minutos da j3b estão [nao verificado]. (app/docs/CORTES.md:800,826)
-- O anexo x_2 comprova o timeout de 420 s na a10 e na c8, coerente com o tratamento de infra rc 71. As ocorrências na a8 e a9, a evolução da carga e o PROXIMO das 16:12 estão [nao verificado]. (x_2_porque.txt:2-14; bin/suite_impacto_host.sh:25-26,47-53)
-
-### 2. Conferência das leis
-
-| Lei | Resultado |
-|---|---|
-| UM RUN POR BANCO | Compatível com a exclusividade solicitada. (CLAUDE.md:142-145) |
-| PRINCIPIO 7b | A cura do bug provado no caminho cabe na fatia. Os portões de pouso continuam exigíveis. (CLAUDE.md:162-173) | [nao verificado]
-| PARADA 2 | Nenhum ato que exija `!` foi solicitado. (CLAUDE.md:189-192) |
-| PARADA 3 | O aval de ordem e escopo passa pela conferência da lei viva. A precedência favorece a ESMERIL. (CLAUDE.md:204-212; app/docs/CORTES.md:822) |
-| PARADA 4 | Seguem exigíveis as condições de liberação do B3 quando aplicáveis. (.claude/skills/paradas-e-avais/SKILL.md:20-34) |
-| PARADA 5 e L-117 | Reservar a VM temporariamente é decisão técnica. Criar política ou mecanismo permanente excederia o escopo da fatia. (.claude/skills/paradas-e-avais/SKILL.md:40-50; app/docs/LEIS.md:140; app/docs/CORTES.md:748) |
-| LEI-AKITA | A investigação da montagem é correta. A cura exige confirmação da origem e RED evidenciado. (CLAUDE.md:11-24,29-34) |
-| INSTRUMENTO-SO-COM-EFEITO | Correto manter «NO AR SEM EFEITO» até a medição real, registrada com arquivo e hora. (.claude/skills/raias-e-pouso/SKILL.md:67-72) |
-
-**Ressalva de aceite:** uma a11 verde com a VM exclusiva pode demonstrar efeito real. O PRONTO da SELOS exige também medição dentro do teto com a carga normal da fábrica. (app/docs/CORTES.md:801)
-
-### 3. Segurar a trava durante toda a volta basta?
-
-**Não.** O dispositivo protege os chamadores que disputam `/tmp/juliani_db_test.lock`. (bin/trava_teste.sh:21-42)
-
-Escapam dele:
-
-- **Bateria de host da volta:** executada antes da aquisição da trava. (bin/suite.sh:255-277,887-889)
-- **Selos da régua:** executados antes da trava do Django. (bin/regua.sh:138-165)
-- **Sombra:** possui trava própria, `logs/sombra.lock`. (bin/sombra_trava.sh:15-28)
-- **Ruff e preparação da volta:** executados anteriormente. (bin/volta_intermediaria.sh:60-72)
-- **Testes avulsos e suítes com banco próprio:** há chamadas diretas em `bin/isolamento.sh:24-34`, `bin/placar_code.sh:137-142`, `bin/regua_calendario.sh:39-46` e `bin/molde_autocura/rodar.sh:18-25`.
-- **Comandos manuais:** o próprio selo admite exceções à cobertura da trava. (bin/tests/test_trava_teste.sh:40-64)
-
-Há ainda dois problemas operacionais:
-
-- **Autobloqueio:** envolver toda a a11 na trava faria a etapa Django local disputar novamente o mesmo flock. (bin/suite.sh:887-889; .claude/skills/suite-e-pistas/SKILL.md:23-26)
-- **Retomada:** o timeout padrão é de 3.600 s, com rc 75 ao vencer. A retomada automática após uma volta de 68 minutos está [nao verificado]. (bin/trava_teste.sh:22,35-39)
-
-### 4. Ausência do registro_job.py
-
-O erro de abertura está comprovado no recorte. A prova de git-montagem fabrica uma candidata sintética dentro de um diretório temporário, tornando pertinente investigar se a fixture acompanha os arquivos novos. A causa exata permanece [nao verificado]. (x_2_porque.txt:3-4; bin/tests/test_suite_impacto_host_mundo.sh:26-50,105-127)
-
-**Próximo passo:** confirmar a montagem, reservar a VM pela conduta operacional existente, registrar a pausa com condição de saída e executar a a11 preservando os portões. (.claude/skills/paradas-e-avais/SKILL.md:40-50; bin/pausar.sh:8-10)
-
-_5109 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5112 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
