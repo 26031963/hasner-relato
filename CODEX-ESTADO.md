@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:39** · publicado em **19/12/2026 14:39** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:53** · publicado em **19/12/2026 14:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:53 · sessao d65b0055ab36 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: autorizar app/chamados/juizes.py | onde: app/chamados/juizes.py:1545
+
+**PAREI pela D11.** A execução conjunta de D5 e D6 exige alterar um arquivo fora da lista ARQUIVOS.
+
+Mesmo após publicar a testemunha positiva na ata, a pergunta respondida permanece viva:
+
+- O intervalo escalar não possui horário nominal. `app/chamados/juizes.py:2103`
+- `fato_do_marco_no_espelho` devolve `None` quando faltam os marcos nominais. `app/chamados/juizes.py:1063`
+- A concordância da resposta depende desse fato e da luz correspondente. `app/chamados/juizes.py:1545-1552`
+- O reconciliador respeita o julgamento da pergunta viva. `app/chamados/reconciliador.py:849`
+
+O RED E07/S12/E13/S16 continuaria vermelho mesmo com a cura isolada de `lastro.marcos_acesos`.
+
+A autorização necessária abrange os leitores existentes em `app/chamados/juizes.py:1004` e `app/chamados/juizes.py:1513`, preservando a decisão unívoca e a régua de concordância.
+
+**Estado da entrega**
+
+- Cópia intacta, com `git status --short` vazio.
+- D1–D11 sem alterações.
+- REDs, suíte e mutantes [nao verificado]. [nao verificado]
+- Nenhuma execução Django.
 
 ## 19/12 14:39 · sessao 0c26b5b12503 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -2592,27 +2616,4 @@ Sete bloqueios conferidos na cópia:
 
 A lista de arquivos x4/x5 não consta dos anexos recebidos, de modo que a ausência de interseção permanece [nao verificado]. Uma fatia condicional somente de testes pode corrigir a fixture e o selo da lavra em `app/ponto/tests/test_contract_competencia_lavrada.py:26–133`, aproveitando a porta existente. `app/docs/LEIS.md:59–60`, `app/docs/PLANO-PADROES.md:56–58`.
 
-## 19/12 14:16 · sessao 2569aa171b43 · - · - · origem=Ronald (tmux)
-
-**F1 comporta construtor com zero perguntas de lei.** L-002 exige que contador e tela leiam a mesma autoridade e L-007 exige escritor canônico e trilha fiel (`app/docs/LEIS.md:60,65`). L-070 exige casos que mordam (`app/docs/LEIS.md:99`). Padrão existente `padrao=escritor unico` (`app/docs/GLOSSARIO.md:13`), conforme L-123 (`app/docs/LEIS.md:146`).
-
-**Origem encerrada — leis candidatas lidas:**
-
-- `JUSTIFICATIVA-ENCERRA-ORIGEM` define aprovação como fato que regulariza o chamado de origem, pela porta de retratação. O coletor já considera regularizada a cobrança que aponta para J aprovada. O alcance escrito é a origem (`app/docs/BACKLOG.md:1235`, `app/ponto/services/justificativa.py:190-201`, `app/chamados/models.py:1353-1368`, `app/ponto/tests/test_justificativa_encerra_origem.py:1-15`).
-- `CORTE-CADERNO-1330-1-CHAMADO-SEM-PERGUNTA` manda encerrar pelo evento que resolve o caso, com trilha. Responde para chamado sem pergunta cujo caso foi resolvido. Não determina quais novos chamados ligados a J de origem encerrada têm seu caso resolvido pela aprovação (`app/docs/CORTES.md:676`).
-- L-061 e LU-16 determinam leitura da lâmpada e do fato na célula, sem fechamento por silêncio. Não definem o alcance do ato de aprovação (`app/docs/LEIS.md:97`, `app/docs/CORTES.md:613`).
-- L-088 distingue falta e furo. L-125 rege fechamento por lastro de chamado de cluster. L-129 e L-130 regem dono e resposta de pergunta. Nenhuma determina o alcance da aprovação neste caso (`app/docs/LEIS.md:122,148,151,153`).
-- `SELO-FECHAR3-QUEM-SOBREVIVE` elege a cobrança mais nova para deduplicação da cobertura. Não determina fechamento pós-aprovação (`app/docs/CORTES.md:547`).
-- `JUSTIFICATIVA-PAGA-O-PERIODO-B` trata do efeito parcial de uma J aprovada, sem definir os chamados alcançados (`app/docs/CORTES.md:542`).
-- `DESLIGAMENTO-ENCERRA-PERGUNTA-RESPONDIDA` protege respostas pendentes no desligamento (`app/docs/CORTES.md:548`). `LEI-RESOLVER-COM-PERGUNTA-ABERTA-2311-1306` define outro ato, Resolver dia (`app/docs/CORTES.md:694`).
-- `ORFAS-VOLTOU-REABRE-1812-1410` determina destino das perguntas órfãs e fechamento das sem resposta quando o dia já se resolveu (`app/docs/CORTES.md:764-766`).
-- `APP-AVISOS-E-CHAMADOS-1912-0955` exige vinculação na entrada para MSG-2/3. Não define o encerramento depois da aprovação (`app/docs/CORTES.md:803-807`).
-- L-099 define coerência estrutural. L-110 e L-117 mandam explicitar a lacuna onde a regra não responde (`app/docs/LEIS.md:124,138,140`).
-
-A cobrança nova que aponta para J fica elegível pela premissa existente. O envelope é catalogado sem fato próprio do dia (`app/chamados/models.py:1367-1368`, `app/chamados/catalogo/modulos.py:190-191`). A elegibilidade da cobrança e o corte condicional de chamado sem pergunta ainda deixam indefinido o alcance integral do ato de aprovação.
-
-**LEI FALTA: quando J é aprovada com origem histórica em cobrança já encerrada, a aprovação deve alcançar também o envelope ou a nova cobrança viva que passou a apontar para essa mesma J, preservadas as guardas atuais da retratação?** (`app/ponto/services/justificativa.py:163-183,207-229`). Incidência pós-aprovação em produção [nao verificado]. O anexo x_2 informa exposição de 171 pendentes em 57 colaboradores, sem prova dos estados após aprovação [nao verificado].
-
-Duas fatias. F1 imediatamente construtível, segunda dependendo do alcance decidido.
-
-_5054 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5055 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
