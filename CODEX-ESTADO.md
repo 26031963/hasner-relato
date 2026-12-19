@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:54** · publicado em **19/12/2026 11:54** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:56** · publicado em **19/12/2026 11:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:56 · sessao 4ba9285d5104 · - · - · origem=Ronald (tmux)
+
+**Contrato do diff de produção contra a MAIN**
+
+- `app/ponto/services/cartorio.py::impressao_insumos`, `ata_do_dia`, `_julgar_colab_corpo` e `REGRA_VERSOES` conservam somente o transporte e a impressão do efeito a partir da v6, nos dois ramos. Restaurar laços, guardas, contadores e ordem da MAIN. `cartorio.py:165,592-593,770,814-815,1523,1534,1678,1744-1748`.
+- `app/ponto/services/fechamento.py::recalcular_fechamento_mes` materializa os três mapas, dias previstos e incertos pelo derivador comum. `fechamento.py:1323-1326,1342-1349,1463-1464,1523-1524`.
+- `app/folha/causas.py::_afastado`, `_classificar_legado`, `_classificar_com_parcial` classificam afastamento perante SUPRIME de jornada positiva com denominador zerado, preservando precedência de órfãs. `causas.py:28-38,81-91,163-165`.
+- `app/folha/export.py::prontidao` lê a foto gravada ou os mesmos mapas usados pelo mensal, com rescisão prioritária e afastamento de denominador zero. `export.py:1243-1254,1265-1284`.
+- `app/folha/retrato_folha.py:296` mapeia afastado para `TIPO_SEM_CAUSA` e `app/templates/ponto/_fech_linha.html:6,37` mostra afastado.
+- Restaurar `Command.handle` em `processar_cartorio.py:39,80-82`, `rodar` em `vigia_de_hora.py:142,185-195`, `cobrar` em `furos_sem_cobranca.py:123-136`, `cobrar_dia` em `chamados/services/cobrar_dia.py:42-46`, e `julgar_celula` em `cartorio.py:2596-2597`. Eliminar classe da recusa e todos os tratamentos especializados.
+
+**Censo do efeito lavrado e mapas**
+
+leitores:
+
+- app/ponto/services/cartorio.py:592 (efeito na impressão)
+- app/ponto/services/cartorio.py:814 (efeito da grade)
+- app/ponto/services/cartorio.py:1534 (ata no ramo NB)
+- app/ponto/services/cartorio.py:1678 (ata no ramo normal)
+- app/escala/services/leitor_celula.py:566 (ata na grade)
+- app/ponto/services/dia_pago.py:430 (efeito/legado)
+- app/folha/causas.py:33 (SUPRIME com previsto positivo)
+- app/folha/causas.py:37 (mapas para causa)
+- app/folha/export.py:1272 (mapas para prontidão)
+- app/folha/porta_export.py:145 (conferência)
+- app/ponto/services/fechamento.py:1323 (mapas do mensal)
+- app/ponto/services/dia_pago.py:477 (mapas para prova do zero)
+- app/ponto/services/dia_pago.py:553 (mapas para retrato)
+- app/relatorios/cartao_pela_celula.py:166 (prova do zero)
+
+escritores:
+
+- app/escala/utils.py:1335 (efeito na grade)
+- app/ponto/services/cartorio.py:815 (efeito na ata)
+- app/ponto/services/cartorio.py:593 (efeito na impressão)
+- app/ponto/services/cartorio.py:1587 (lavra NB)
+- app/ponto/services/cartorio.py:2276 (lavra normal)
+- app/ponto/portas/celula.py:1698 (ata com veredito humano)
+- app/ponto/portas/celula.py:1725 (ata com veredito ordinário)
+- app/ponto/portas/celula.py:1829 (grava impressão)
+- app/ponto/portas/celula.py:1835 (persiste lavra)
+- app/escala/services/leitor_celula.py:567 (transporte ata → grade)
+- app/ponto/services/fechamento.py:1324 (abono mensal)
+- app/ponto/services/fechamento.py:1326 (real mensal)
+- app/ponto/services/fechamento.py:1345 (previsto mensal)
+- app/ponto/services/fechamento.py:1387 (persiste mensal)
+- app/ponto/services/fechamento.py:1463 (entrega mapas ao DiaPago)
+- app/ponto/services/fechamento.py:1523 (entrega mapas ao DiaPago)
+
+**REDs**
+
+- POST de cadastro, lançamento e edição intercalados com lote `processar_cartorio --apply`. Com ABONA integral e 660 previstos sem batida, exigir 660 previstos e 660 abonados. Após edição válida para SUPRIME, exigir 0/0. Tentativa de tornar inválido devolve aviso de cadastro. `app/ponto/tests/test_abono_le_catalogo.py:58-83,133-168`, `app/config/crons.py:671`.
+- POST Plano de Folgas após tentativa recusada de inativação. Remover folga, exigir ato gravado, relavra, efeito válido e 660/660 para ABONA integral, ou 0/0 para SUPRIME. `app/escala/urls.py:9-10`, `app/escala/views_plano_folgas.py:245-254`, `app/escala/folgas.py:393-409`.
+- Lote v5 → unidade v6 → lote v6, 1320/1320 → 660/660 → 0/0, segunda passada `carimbadas=0`, igualdade das atas e linhas. Guarda integral da 09 e chamada sem fato novo sem reabertura. `app/ponto/tests/test_abono_a4_portas.py:52-129,185-212`.
+- Matriz da prontidão e igualdade com foto, abrangendo órfãs, folgas, falta literal, abono parcial, HE com cap diário e afastamento. `app/folha/tests/test_abono_le_catalogo.py:56-144`.
+
+**Testes a remover ou adaptar** [nao verificado]
+
+Remover provas exclusivas da recusa tardia. `app/chamados/tests/test_cobrar_dia.py:112`, `app/ponto/tests/test_vigia_de_hora.py:132`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1261-1266`, `app/ponto/tests/test_abono_a4_portas.py:149,275,310`.
+
+Migrar provas à origem em `app/ponto/tests/test_abono_le_catalogo.py:172-215`. Preservar as guardas de entregue sem par e completar status com cadastro válido em `app/ponto/tests/test_abono_a4_portas.py:215,250`. Preservar ajustes de C7, O219, OS6, B5u e folga sem adesão. `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:160-167`, `test_o219_versao_da_regra.py:79-82`, `test_os6_lastro_sem_banco.py:48`, `test_selo_b5u_nunca_bateu_ve_ausencia.py:177`, `test_x1_folga_sem_adesao.py:135,148`. Catraca com declaração e tetos 24/1 preservados. `app/core/tests/test_tripwire_contagem_de_pendencia.py:134,145-146`.
+
+Execução dos REDs e inteiras [nao verificado]. Nenhum arquivo escrito.
+
+## 19/12 11:56 · sessao 7513bc5335d3 · - · - · origem=Ronald (tmux)
+
+**D2 permanece vermelho com a trava exclusiva em `gravar_tipo_ausencia`.**
+
+- `None` chega à grade quando um processo conserva fotografia anterior ao cadastro de um código que possui faixa declarada, enquanto outro cadastra e lança a ausência. `app/ponto/catalogo/ausencias.py:257-295`, `app/ponto/precedencia.py:64`, `app/ponto/views.py:2637`, `app/escala/utils.py:1312`.
+- O lançamento pode aceitar um tipo inativado enquanto ainda não tinha referências, pelo cache ou pela concorrência entre validação e INSERT. `app/ponto/services/ausencia.py:419-436,475-485,706,1998`.
+- O fallback congelado admite SUPRIME parcial para atraso e saída antecipada, inclusive quando a consulta ao banco lança exceção. `app/ponto/catalogo/ausencias.py:90-91,240-281`.
+
+**Contrato da cura.** Serializar cadastro e admissão/edição de ausências com a trava ORM existente na linha de `TipoAusencia`, dentro da transação de persistência. Validar o cadastro e o uso pela leitura fresca sob essa trava. Na grade, selecionar primeiro a cobertura aprovada, depois consultar uma fotografia fresca do catálogo, sem fallback, e alimentar os dois juízes pela mesma fotografia. A seleção da cobertura ordena por data/pk e não depende de parcialidade. `app/ponto/services/ausencia.py:97-111,419-438,475-485,780-786,817,1987-2000`, `app/ponto/turnos.py:2887-2918`, `app/escala/utils.py:1309-1313`.
+
+O escritor do cadastro impede SUPRIME com `parcial=True`, inativação de tipo utilizado e desligamento da flag quando existir ausência efetivamente parcial. A classificação exige tipo parcial, ausência de um dia ou sem fim e `0 < minutos < 480`. `app/ponto/turnos.py:2670-2690`. Incluir os rejeitados reversíveis na verificação. `app/ponto/services/ausencia.py:1495-1554`.
+
+O cadastro legado ativo precisa ser saneado antes de liberar a relavra ou ter a entrada de novas ausências inválidas recusada até essa correção. A semente admite as duas configurações inválidas. `app/ponto/migrations/0052_seed_tipoausencia.py:12-13`. Situação atual em produção [nao verificado].
+
+Censo completo das chamadas consultadas e dos escritores operacionais encaminhado ao agente principal.
 
 ## 19/12 11:54 · sessao 899b4327ec82 · - · - · origem=Ronald (tmux)
 
@@ -1634,21 +1714,4 @@ Todos os onze mutantes anteriores também aparecem mortos. A asserção ou exce�
 
 Identidade Git da cópia, execução independente da suíte e reprodução em produção [nao verificado]. A verificação foi exclusivamente em leitura. [nao verificado]
 
-## 19/12 11:38 · sessao a36f24ad66d2 · - · - · origem=Ronald (tmux)
-
-- **Rubricas atuais por dia:** capturar os insumos finais do fechamento em `_forma_da_leitura` e a projeção em memória de `dia_pago.lavrar`, interrompendo-a antes da linha 391. As duas operações de persistência estão nas linhas 394–395. `app/ponto/services/fechamento.py:1389,1463–1498`, `app/ponto/services/dia_pago.py:377–395`.
-- **F7c:** capturar retornos reais de `Motor12x36.calcular_periodo`, medindo a pausa por `_intra_real` e confrontando `intra_descontada`. `app/ponto/motor_calculo_v2.py:2145,3044–3089`.
-- **B3 INTERVALO:** requer a candidata f14. O campo `decisao_intervalo` utilizado pelo anexo x_2 não existe no `PeriodoCalculo` da cópia. `app/ponto/motor_calculo_v2.py:208–264`, `app/docs/RELATO.md:1421,1432`.
-
-Assinaturas, pontos de captura e fragmentos foram enviados ao agente principal. Execução e resultados na sombra [nao verificado].
-
-## 19/12 11:38 · sessao 2e2439f0bfdb · - · - · origem=Ronald (tmux)
-
-- **J:** `dia_do_turno_da_batida` devolve a data julgada ou `None`; `espelho_do_colab` fornece as marcas e a autoridade empregada; `InsumosDoDono.dono` classifica em CADASTRO, BATIDA ou ESTRUTURA. `app/ponto/turnos.py:3070`, `app/ponto/services/espelho.py:1260,1392`, `app/ponto/management/commands/e6_oraculo.py:182`.
-- **F7c:** capturar os retornos reais de `Motor12x36.calcular_periodo` nos quatro colaboradores, com período fechado, pausa positiva medida por `_intra_real(p.intervalos_do_motor)` e `p.intra_descontada == 0`. O dia deve vir de `resultado.dia_da_jornada[id(p)]`. `app/ponto/motor_calculo_v2.py:251-261,2145,3044,3068-3083`.
-- **B3 INTERVALO:** exige a candidata f14. O seletor de x_2 depende de `decisao_intervalo`, ausente na árvore consultada. Identidades e diferenças individuais permanecem [nao verificado]. `app/docs/RELATO.md:1421,1432`.
-- **HE:** medir a pendência viva por `minutos_fora_do_dia`, o estado por `estado_por_dia` e `estado_do_dia`, e a fotografia da autorização por `DecisaoHE.objects.vigentes()`. `app/ponto/services/he_pendente_lavrado.py:60`, `app/ponto/services/gestao_he.py:69,98,110-128`, `app/ponto/models.py:1322-1372`.
-
-Nenhuma rotina do produto executada. Medidas na sombra [nao verificado].
-
-_4990 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4992 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
