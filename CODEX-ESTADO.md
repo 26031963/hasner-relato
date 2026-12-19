@@ -1,7 +1,142 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:27** · publicado em **18/12/2026 23:26** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:32** · publicado em **18/12/2026 23:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:32 · sessao 3b13e7c0e8a8 · MOTOR-LE-O-TURNO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir D1 e D5 do brief antes do construtor | onde: app/ponto/tests/test_teto_vira_aviso.py:796
+
+**A. Aval**
+
+- Conferem a pertença ao dia 16, o vão de 180 min, a regra de 6 h e o fechamento de 1.287 min dentro das 26 h. A autorização do dia 17 não alcança a jornada do dia 16, pelas L-085 e L-097. (`app/docs/LEIS.md:117-119`, `app/ponto/motor_calculo_v2.py:2663-2693`)
+- Os 747 min correspondem a 120 HE50 + 627 HE100 na candidata. A main medida tem HE zero nos dois dias. x_2 corrige o erro factual de x_1 sem alterar sua decisão. (`x_4_desenho.md:7-30`, `x_2_registros.md:4`)
+- Os seis sítios do motor existem e correspondem ao pedido de cura do laudo. A pendência efetiva precisa ser reapurada pela porta existente. (`app/ponto/motor_calculo_v2.py:1562,1743,1820,1928,2663,3044`, `app/ponto/portas/he.py:178-250`)
+- A unicidade na frota inteira, o hash implantado e o corte INTERVALO-REFATORA-NO-JUIZ-1812-1615 estão [nao verificado]. O laudo registra 10.019 dias sem leitura. Isso limita a certificação do alcance, mas não invalida o destino do caso medido.
+
+**B. Execução**
+
+- D1 reutiliza o envelope existente. Nos 19 pares fornecidos, somente col879 satisfaz o recorte. Os outros 18 ficam contemplados, incluindo os onze de origem. (`app/ponto/turnos.py:224-240`, `x_6_medida_19_pares.txt:5-106`)
+- D1 encolhe genericamente a classe autorizada. O envelope cadastrado e o vão de 6 h respondem perguntas diferentes. Uma entrada às 08h pode caber no envelope até 09h mesmo após uma saída às 01h, com vão de sete horas. A equivalência causal está [nao verificado]. (`app/ponto/turnos.py:73-87,224-240`, `app/ponto/motor_calculo_v2.py:2663-2693`)
+- D5(c) exige revisão. No `test_x2`, o primeiro par de 870 min permanece pendente até a materialização final. O segundo tem apenas 180 min. D1 não garante recuperar a pertença da main. (`app/ponto/tests/test_teto_vira_aviso.py:521-569`, `app/ponto/turnos.py:1450-1468,1515-1542`)
+- **Bloqueio principal:** x_7 sustenta a ausência atual das três configurações dos primeiros N9 entre os 248 colaboradores com escala cruzada. O quarto N9 usa janela ativa, véspera de folga e afastamento pela L-084. D1 não elimina sua causa. Retirar os quatro testes contraria a condição expressa de x_4. (`x_7_janela_por_empresa.txt:3-10`, `app/ponto/tests/test_teto_vira_aviso.py:395-399,762-826`)
+
+**C. Leis**
+
+O aval permite conservar o caso medido e manter o motor intocado. A retirada dos N9, sem prova de eliminação das regressões pelas portas reais, contraria o PRINCÍPIO 7b. O recorte também precisa respeitar a classe autorizada e a autoridade única. (`CLAUDE.md:162-174,189-192`, `app/docs/LEIS.md:146`, `app/docs/CORTES.md:710`, `app/docs/PROMPTS.md:3497`)
+
+**D. Pronto**
+
+Verificável pelo RED de conservação de col879, onze casos de origem, três domingos adicionais, N9, controles e mutantes K1–K4. DIFF integral das competências 10–12 por rubrica e dia, incluindo HE recusada e a exceção da dobra devida. (`x_5_brief_do_construtor.md:23-27`, `app/ponto/tests/test_teto_vira_aviso.py:495-499,688-714,762-826`)
+
+Execução, morte dos mutantes e DIFF final [nao verificado].
+
+**perguntas de lei: 0**
+
+## 18/12 23:32 · sessao dd54e2ef85fb · ESCADA-PELA-COTA-1312-1825 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 8 | proximo: conferir selo_c7 | onde: bin/tests/test_disjuntor.sh:2699
+
+**B5 — Fora do N.** Corrigir a regra da ESCADA exclusivamente pela palavra após o pouso da LIMPEZA-3-ORIGEM e antes do pouso desta obra, regenerando a referência das linhas de lei. `.claude/skills/paradas-e-avais/SKILL.md:14`, `app/docs/BACKLOG.md:2967`, `bin/tests/test_claude_md_regras_preservadas.sh:116-121`.
+
+## 1. B12 — Curado
+
+O mutante agora usa `ler_cota(time.time(), raiz)`. Os três nomes necessários estão definidos no respectivo escopo. `bin/tests/test_disjuntor.sh:2699`, `bin/disjuntor.py:135`, `:2836`, `:2974`.
+
+**Estado testemunha:** cota de 97%, reset vigente, última fala humana neutra.
+
+- O controle permite o Agent com AVISO. `bin/disjuntor.py:2977-2990`.
+- O mutante devolve `cota alta`, pois 97 ≥ 75. `bin/tests/test_disjuntor.sh:2699`, `bin/disjuntor.py:161`.
+- O PreToolUse converte esse retorno em negativa B4, levando `_passa` a reprovar o caso com rc 1. `bin/disjuntor.py:4455-4457`, `bin/tests/test_disjuntor.sh:139-142`, `:1167`.
+
+A cadeia estática prova que o mutante voltou a atingir a regra pretendida. O RED efetivamente executado e a ausência de `NameError` durante essa execução permanecem [nao verificado].
+
+### Censo dos demais mutantes pertinentes
+
+As referências introduzidas pelos mutantes abaixo têm escopo válido.
+
+| Corpo atingido | Mutantes conferidos | Referência em `bin/tests/test_disjuntor.sh` |
+|---|---|---|
+| `b4_decide` | freio-religado-agent | 2697-2699 |
+| `_codex_decide_um` | freio-religado-codex, anexo-cheio-passa | 2700-2702, 2809 |
+| `_b4_so_aviso` | b4-aviso-calado, escada-aviso-arredonda | 2704, 2787 |
+| `escada` | escada-cota-limiar-estrito, escada-cota-ilegivel-arma, escada-cota-sem-ramo, escada-cota-igual, escada-sem-palavra | 2730-2735, 2794 |
+| `_b4_transicao` | escada-desde-antes-da-trava, escada-le-b3, escada-muda-b3, escada-rearme-agent, escada-rearme-stop, escada-cota-rele-agent, escada-cota-rele-stop, escada-stop-aviso-calado, escada-observa-fora-trava, escada-stop-desarma-medida-velha, escada-aviso-apos-estado, escada-descarte-gravou, escada-so-desarma-legivel, escada-apaga-estado | 2737-2786 |
+| `b4_stop` | escada-stop-sem-guarda, escada-desde-entrada, escada-handoff-antigo | 2726-2728, 2736, 2740 |
+| `_com_estado` | escada-estado-regrava, B3-gravou-mente, B3-anuncia-hook-calado, P13-estado-vira-vazio, P13-gravacao-derruba | 2749, 2901, 2971, 3013-3016 |
+| `_pretool` | final-sem-obra-passa, b1-handback, P5-diff-cala-tudo, v2-verificador-nao-varre, v2-commit-nao-varre, v2-ff-passa | 2711, 2848, 2988, 3074-3079 | [nao verificado]
+| Leitor da cota e fala humana | P6-nan-na-cota, escada-le-harness, escada-le-tool-result | 2991, 2796-2798 |
+| Constantes e apresentação | freio-religado-estado, escada-cota-limiar-99, escada-qualquer-lugar | 2703, 2729, 2795 |
+| B3 | B3-topo-em-outra-trava | 2960-2964 |
+
+O mutante `escada-desde-entrada` ainda dispõe de `agora` no escopo externo de `b4_stop`. O mutante `freio-religado-codex` também conserva esse parâmetro. `bin/disjuntor.py:3000`, `:3153`.
+
+**D2 conforme no universo pertinente à obra.** A auditoria de nomes de todos os demais mutantes alheios aos corpos conferidos permanece [nao verificado].
+
+## 2. Delta c6 → c7
+
+Calculei os hashes dos cinco arquivos de x_1. Todos coincidem com os respectivos índices finais do diff.
+
+| Arquivo | Hash do blob |
+|---|---|
+| `bin/disjuntor.py:2974` | `53dcfa488` |
+| `bin/hook_stop_fila1.py:1871` | `67850013f` |
+| `bin/tests/test_disjuntor.sh:2699` | `aadef7ea9` |
+| `bin/tests/test_hook_stop_vivo.sh:62` | `b95102593` |
+| `bin/tests/test_orcamento_contexto.sh:798` | `d57eabfa01` |
+
+Invertendo exclusivamente a substituição de `time.time()` por `agora`, em fluxo de leitura, obtive o blob `cbd2bf471`, exatamente o índice anterior de x_5. **A alteração de uma linha está confirmada no arquivo.** `bin/tests/test_disjuntor.sh:2699`.
+
+A comparação independente das árvores completas c6 e c7 permanece [nao verificado], pois a cópia foi disponibilizada sem metadados Git.
+
+### Veredictos das seções 2 a 4 de x_6
+
+- **B11 continua curado.** Os sete chamadores de `b4_decide` respeitam a assinatura atual. `bin/disjuntor.py:4455`, `bin/tests/test_disjuntor.sh:791`, `:885`, `:955`, `:1000`, `:1035`, `:1057`.
+- **Instantes preservados.** Os argumentos temporais do Stop e a injeção de relógio dos casos continuam presentes. `bin/tests/test_disjuntor.sh:791-832`, `:869-897`, `:950-977`, `:996-1022`.
+- **Executor preservado.** A aplicação do mutante e a interpretação dos retornos continuam conforme c6. `bin/tests/test_disjuntor.sh:2668-2689`.
+
+## 3. Diff inteiro contra o aval
+
+| Exigência | Veredito estático |
+|---|---|
+| Limiar inclusivo de 98% e prioridade da palavra | Conforme. `bin/disjuntor.py:162`, `:2917-2927` |
+| Cota baixa ou ilegível desarma | Conforme nas duas portas. `bin/disjuntor.py:2947-2958` |
+| Leitor e escritor únicos da cota | Preservados. `bin/disjuntor.py:2820-2839`, `bin/statusline_cota.py:45-54` |
+| Decisão e AVISO pela mesma medida | Conforme. `bin/disjuntor.py:2938-2945`, `:2983-2990` |
+| Identidade do disparo e rearme | Observação sob trava e remoção seletiva de `b4_para`. `bin/disjuntor.py:2938-2961`, `:3004-3015` |
+| Codex livre de freio gradual | Conforme. `bin/disjuntor.py:3144-3160` |
+| Guarda DIFF/apply | Preservada. `bin/disjuntor.py:3005-3006` |
+| B1–B3 | Decisões preservadas. A transição adicional consulta somente o estado B4. `bin/disjuntor.py:2947-2958`, `:4409-4455` |
+| Trilha e ESTADO | Fontes e responsáveis preservados. `bin/disjuntor.py:222-237`, `:4659`, `bin/gerar_estado.py:279-280` |
+| Hook Stop | Mesmas interpretações de `libera`, `lembrete` e `siga`. `bin/hook_stop_fila1.py:1875-1883` |
+| Selo do Stop | Cobra RC e decisão recém-gravada na raiz temporária. `bin/tests/test_hook_stop_vivo.sh:41-81` |
+
+O uso de `ler_cota_e_reset` satisfaz o contrato do leitor, pois essa função é a implementação da qual `ler_cota` extrai o percentual. `bin/disjuntor.py:2820-2839`.
+
+No caminho conferido, permanecem preservadas as responsabilidades de decisão, leitura, escrita e significado do estado. `bin/disjuntor.py:2820-2839`, `:2913-3017`.
+
+**B7 permanece como limite aceito em c6.** Uma falha de persistência pode conservar o disparo atendido anteriormente, mesmo após uma observação desarmada. Há diagnóstico e nova tentativa na próxima observação desarmada. `bin/disjuntor.py:2933`, `:2962-2971`.
+
+## 4. Fila consolidada — 8
+
+Classificação mantida pelo PRINCÍPIO 7b. `CLAUDE.md:162-174`.
+
+| Achado | Estado que falha | Destino |
+|---|---|---|
+| F1 | AST admite leitor indireto. `bin/tests/test_disjuntor.sh:1192-1202` | Fila |
+| F2 | 97,9% aparece como 98% no ESTADO e status line. `bin/disjuntor.py:4896`, `bin/statusline_cota.py:62` | Fila |
+| F3 | Leitor admite booleano recusado pelo escritor. `bin/disjuntor.py:2827`, `bin/statusline_cota.py:28` | Fila |
+| F4 | Queda e retorno da cota entre observações conservam disparo antigo. `bin/disjuntor.py:2947-2958` | Fila |
+| F5 | Execução direta do selo pode produzir bytecode. `bin/tests/test_disjuntor.sh:124-127` | Fila |
+| F6 | Esperas concorrentes sensíveis à carga. `bin/disjuntor.py:382-389`, `bin/tests/test_disjuntor.sh:865-891` | Fila |
+| F7 | Base do checador pode desaparecer entre conferência e execução. `bin/tests/test_hook_stop_vivo.sh:47-62` | Fila |
+| F8 | Instrumentação do B3 admite acesso indireto ao estado subjacente. `bin/tests/test_disjuntor.sh:1546-1559` | Fila |
+
+Ocorrências efetivas desses saldos [nao verificado].
+
+**Veredito estático:** B12 curado, zero bloqueios novos, oito saldos mantidos na fila. O pouso depende de B5, dos pré-requisitos registrados, do selo integral verde, do opus final e do APROVA-DIFF. `bin/tests/test_disjuntor.sh:2699`, `app/docs/BACKLOG.md:3367`, `CLAUDE.md:172-174`, `:301`.
+
+Resultado dos 365 jobs, produção e certificação integral [nao verificado].
 
 ## 18/12 23:27 · sessao 5561144098cc · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
 
@@ -2171,210 +2306,4 @@ LEI-AKITA: origem=bin/tests/test_copias_por_obra.sh:38, testemunha=secao literal
 
 Suite integral, certificação pelo Code, opus verificador, APROVA-DIFF e efeito em produção [nao verificado]. [nao verificado]
 
-## 18/12 23:00 · sessao 18b177ad4268 · PISTA-PESO · construtor · origem=Code
-
-RESUMO: achado | proximo: certificacao Code dos REDs e mutantes, opus final APROVA-DIFF | onde: bin/pista.sh:339
-
-## Entrega c5
-
-Implementação concluída nos três arquivos autorizados.
-
-- [bin/pista.sh](../bin/pista.sh:339) — reconciliação pelo estado do Docker, cancelamento, admissão e retenção.
-- [bin/pista_roda.sh](../bin/pista_roda.sh:90) — criação e início separados, preparação com prazo e execução pela identidade imutável do container.
-- [bin/tests/test_pista_admissao.sh](../bin/tests/test_pista_admissao.sh:343) — **22 casos passaram na execução final**, rc 0.
-
-O diff contra `main` passou de **2.006 para 1.894 linhas**, redução de 112 linhas. Contagem por arquivo obtida com `git diff --numstat main`. [nao verificado]
-
-**[r.md completo — relatório, REDs, 16 mutantes em blocos diff aplicáveis e procedimento de instalação e volta](/tmp/tmp.O9H8FumRol/r.md)**
-
-## Ciclo de vida
-
-O arquivo adicional `rpc` registra uma requisição enviada ou em preparação cuja resposta ainda precisa ser confirmada. O subprocesso responsável pela requisição sobrevive à morte do dono entre a gravação dessa marca e o envio. A consulta inconclusiva conserva o peso. `bin/pista_roda.sh:90-121`, `bin/pista.sh:339-405`.
-
-O log completo e o recibo precedem a remoção do container. O rc terminal sucede a confirmação de saída e a limpeza. Uma suíte efetivamente terminada conserva seu resultado. `bin/pista.sh:288-405`.
-
-Há uma tensão entre preservar um rc natural 130 e reservar o número 130 ao cancelamento. Nesta implementação, o término natural 130 conserva seu recibo, enquanto o cancelamento concluído devolve `cancelado`, rc 130. `bin/pista.sh:312,437,544`, `bin/tests/test_pista_admissao.sh:659`.
-
-## RED e mutantes
-
-O RED direto sobre a c4 demonstrou a conversão indevida de um término verde em cancelamento. Os 16 mutantes foram aplicados e executados individualmente em cópias temporárias. Todos caíram por asserção. [nao verificado]
-
-| Mutante | Caso que caiu |
-|---|---|
-| M1 — admissão fora da exclusão | `capacidade`, bin/tests/test_pista_admissao.sh:343 |
-| M2 — ultrapassagem da FIFO | `fifo`, :369 |
-| M3 — perda do término real | `termino_real`, :659 |
-| M4 — recusa definitiva tratada como inconclusiva | `criacao`, :718 |
-| M5 — liberação de criação inconclusiva | `criacao`, :718 |
-| M6 — preparação sem prazo | `prazo_preparacao`, :748 |
-| M7 — start posterior ao aceite | `cancela_antes_start`, :777 |
-| M8 — limpeza SQL por prefixo | `cancelamento`, :463 |
-| M9 — falha de coleta ignorada | `coleta_falha`, :674 |
-| M10 — consulta ignora o arquivo | `espera_arquivada`, :556 |
-| M11 — pedido durante fechamento | `fechamento`, :912 |
-| M12 — Docker mudo interpretado como ausência | `morto`, :407 |
-| M13 — morte do dono suprime a requisição marcada | `morte_durante_create`, :796 |
-| M14 — retenção de 201 terminados | `historico`, :498 |
-| M15 — Docker sob a exclusão de admissão | `docker_lento`, :440 |
-| M16 — publicação do rc antes da limpeza | `recibo_antes_rm`, :697 |
-
-Os blocos `diff` de cada mutante, com três linhas de contexto, estão no [r.md](/tmp/tmp.O9H8FumRol/r.md).
-
-## Pendências de verificação
-
-- Certificação pelo Code, opus final e APROVA-DIFF [nao verificado].
-- Instalação, drenagem dos produtores legados, restauração do histórico e conferência dos hashes nas pistas reais [nao verificado].
-- Resposta perdida de `kill`, seguida de rc 137 sem OOM, pode exigir prova administrativa do sinal. A reserva permanece enquanto essa prova estiver inconclusiva. `bin/pista.sh:339-405`.
-- Medições operacionais das duas horas anteriores e posteriores [nao verificado].
-
-LEI-AKITA: origem=bin/pista.sh e bin/pista_roda.sh, testemunha=peso gravado pelo pede, RED=bin/tests/test_pista_admissao.sh, quem-mais-le=bin/suite.sh, juizes novos=0, padrao=n/a (instrumento).
-
-## 18/12 22:51 · sessao 754b705e6bb1 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: curar a unicidade do titulo no selo e reconferir | onde: bin/tests/test_copias_por_obra.sh:38
-
-## 1. Fidelidade ao aval
-
-| Exigência de `x_2_aval.txt:1` | Conferência |
-|---|---|
-| Criador limpa no mesmo ato | Preservada. Skill:75 |
-| Mantém as duas cópias mais novas | Preservada. Skill:75 |
-| Pouso remove todas as cópias da obra | Preservada. Skill:75 | [nao verificado]
-| Ref anterior em `refs/rescaldo` | Preservada. Skill:75 |
-| Remoção sem `--force` | Preservada. Skill:75 |
-| Sem script operacional novo | Preservada. `x_1_diff.patch:1-61` |
-| Seis proibições de remoção | Todas preservadas. Skill:75 |
-
-Skill = `.claude/skills/raias-e-pouso/SKILL.md`.
-
-A linha 76 incorpora as ressalvas exigidas pelo CODEX item 1, preservando sua autoridade sobre cópias recusadas (`.claude/skills/codex-e-agentes/SKILL.md:44-47`).
-
-## 2. Compatibilidade com as regras vivas
-
-- O limite de duas cópias tem aval posterior ao corte de uma cópia por obra (`app/docs/CORTES.md:669`, `x_2_aval.txt:1`).
-- A limpeza no pouso deve respeitar o ato indivisível de merge, commit e deploy (`app/docs/LEIS.md:135`, Skill:46-48).
-- O ato sobre o estoque existente continua esperando o `!` (`app/docs/CORTES.md:768`, `app/docs/BACKLOG.md:2967`).
-- O diff é mão única e exige opus final com `APROVA-DIFF` antes do merge (`CLAUDE.md:301-305`).
-
-### B1 anterior — FECHADO
-
-| Caminho do wrapper | Proteção |
-|---|---|
-| `LEASE_PERDIDA` antes do GO (`bin/codex_pergunta.sh:1152`) | Skill:76 |
-| `LEASE_PERDIDA` no inventário final (`bin/codex_pergunta.sh:1205-1207`) | Skill:76 |
-| `LEASE_PERDIDA` no fechamento (`bin/codex_pergunta.sh:582-583`) | Skill:76 |
-| Recusa por inventário proibido (`bin/codex_pergunta.sh:1208-1214`) | Descarte específico pelo comando da `.recusa`, Skill:76 |
-| Recusa anterior à execução, rc 2 (`bin/codex_pergunta.sh:799-801`, `:1114`) | Regra de limpeza ordinária, Skill:75-76 |
-
-A proteção alcança inclusive o caso em que a `.recusa` já contém ordem de descarte e o fechamento posteriormente determina `LEASE_PERDIDA`. O descarte ordinário por inventário continua autorizado pelo CODEX item 1, com seu `flock` e `--force` (`bin/codex_pergunta.sh:1214`, `.claude/skills/codex-e-agentes/SKILL.md:44-47`, Skill:76).
-
-## 3. Mordida do selo
-
-Executei o juiz Python efetivo e os filtros dos 16 MORDE em memória, sem criar arquivos (`bin/tests/test_copias_por_obra.sh:14-53`, `:77-149`).
-
-| Estado | Resultado |
-|---|---|
-| Skill atual | rc 0 |
-| Cada um dos 16 MORDE | rc 3 |
-| Título apagado ou trocado | rc 3 |
-| Criador, mesmo ato, limite, pouso, ref, remoção sem força, sem script | Cada cláusula apagada ou trocada: rc 3 | [nao verificado]
-| Cada uma das seis proibições | Apagada ou trocada: rc 3 |
-| `LEASE_PERDIDA`, alcance temporal, recusa rc 3, comando `.recusa`, recusa rc 2 | Cada cláusula apagada ou trocada: rc 3 |
-
-A conferência literal funciona pelo comparador de `bin/tests/test_copias_por_obra.sh:22-25,47-52`.
-
-**B2 — BLOQUEIA — unicidade incompleta do título.**
-
-O juiz reconhece somente um espaço entre `##` e `Copias`. Acrescentar ao fim da skill uma segunda seção com o mesmo título Markdown, usando dois espaços, mantém o selo verde (`bin/tests/test_copias_por_obra.sh:38-42`).
-
-Estado reproduzido, mantendo a seção original intacta:
-
-```markdown
-##  Copias por obra (LIMPEZA-3-ORIGEM-1212-2010)
-```
-
-Seguido das próprias linhas 75 e 76.
-
-Resultados em memória (`bin/tests/test_copias_por_obra.sh:14-53,77-149`):
-
-| Estado | Juiz | MORDE vermelhos |
-|---|---|---|
-| Segundo título com dois espaços, corpo idêntico | rc 0 | 16/16 |
-| Segundo título H2 sublinhado com `---`, corpo idêntico | rc 0 | 16/16 |
-| Segundo título com dois espaços, limite aumentado para três | rc 0 | 16/16 |
-
-Mesmo com os corpos idênticos, há duas seções com o mesmo título. Portanto, o defeito está dentro da garantia expressa de unicidade (`bin/tests/test_copias_por_obra.sh:4,38-42,108-116`).
-
-**Bloqueia** por selo insuficiente de entrega obrigatória (`x_2_aval.txt:1`, `CLAUDE.md:164`).
-
-## 4. Referências
-
-Hashes recalculados pela convenção de `bin/tests/test_claude_md_regras_preservadas.sh:122-129`.
-
-| Linha da skill | SHA-256 abreviado | Linha do `.ref` |
-|---|---|---|
-| 74 | `bf0e4b9640b08064…` | 643 |
-| 75 | `dbd184a88fe83d2e…` | 775 |
-| 76 | `578ad5e4d761d09d…` | 321 |
-
-- Contra a main informada no anexo, três hashes acrescentados e zero removidos (`x_1_diff.patch:17-47`).
-- O delta substitui corretamente o hash da ressalva anterior (`x_3_delta_s4.patch:14-35`).
-- Multiconjunto conferido em memória com 882 linhas, zero faltantes e zero excedentes (`bin/tests/test_claude_md_regras_preservadas.sh:93-96,122-129`).
-- Nome da regra presente em `bin/tests/claude_md_regras.ref:122`.
-
-Comparação direta com a main [nao verificado].
-
-## 5. Leitores
-
-| Leitor da skill | Local |
-|---|---|
-| Agentes pelo gatilho | `CLAUDE.md:76-81` |
-| Selo novo | `bin/tests/test_copias_por_obra.sh:9-53` |
-| Instrumento com efeito | `bin/tests/test_instrumento_so_com_efeito.sh:11-31` |
-| Preservador | `bin/tests/test_claude_md_regras_preservadas.sh:93-96` |
-| Modelo de agente | `bin/tests/test_agente_no_modelo.sh:357-365,433-440` |
-| Segredo | `bin/tests/test_segredo_fora_do_argv.sh:34-40` |
-| Suite | `bin/tests/test_suite_sh.sh:20-24` |
-| Teto de construtores | `bin/tests/test_teto_construtores_fonte_unica.sh:15,47-50` |
-
-O leitor dos `.ref` continua em `bin/tests/test_claude_md_regras_preservadas.sh:44,66,131-150`, com escritor das linhas em `:138`.
-
-Nenhuma quebra identificada nesses leitores. O selo entra pelos runners existentes (`bin/regua.sh:138-145`, `bin/suite_impacto_host.sh:18-48`). Execução integral [nao verificado].
-
-## 6. Reconferência do laudo anterior
-
-| Item | Resultado |
-|---|---|
-| B1 | Fechado. Proteção incondicional da lease, Skill:76. |
-| B2 | Os dois estados anteriores com H1 foram fechados. Permanece o defeito de unicidade demonstrado nesta volta (`bin/tests/test_copias_por_obra.sh:34-42`). |
-| B3 | Continua fechado (`bin/tests/claude_md_regras.ref:122`). |
-| F1 | Continua em fila (`app/docs/BACKLOG.md:2967`, `CLAUDE.md:297-300`). |
-
-**F1 — FILA.** O BACKLOG ainda atribui a construção ao opus. A cláusula pétrea vigente atribui `.claude/` ao Codex nas obras novas.
-
-**Estado que falha** — despacho de opus construtor com os quatro arquivos do diff, recusável pela porta de `bin/disjuntor.py:4219-4223`. Divergência externa à fatia textual, em fila pelo `CLAUDE.md:168-170`. Autoria efetiva [nao verificado].
-
-## 7. Vedação de títulos e limite do selo
-
-A guarda nova não barra texto legítimo presente na skill atual. Seus títulos são H2, e os separadores do frontmatter são `---` (Skill:1-4,11-81).
-
-Conferência em memória:
-
-| Texto acrescentado | Juiz |
-|---|---|
-| `# comentario` indentado com quatro espaços | rc 0 |
-| Separador `---` | rc 0 |
-| Separador isolado `====` | rc 3 |
-| Seção sob H1 revogado | rc 3 |
-
-Fonte: `bin/tests/test_copias_por_obra.sh:27-36`.
-
-O cabeçalho acerta ao limitar o julgamento semântico de prosa de outras seções. A promessa de unicidade, entretanto, permanece descumprida pelo estado estrutural demonstrado em B2 (`bin/tests/test_copias_por_obra.sh:4,38-42`).
-
-## Próximo passo
-
-Curar B2, reconferir e cumprir suite verde e opus final com `APROVA-DIFF` (`CLAUDE.md:171-174,301-305`). [nao verificado]
-
-PROXIMO vivo, suite inteira, efeito real, GB liberados e teto efetivo de cópias [nao verificado]. [nao verificado]
-
-_4615 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4617 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

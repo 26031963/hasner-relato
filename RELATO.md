@@ -793,6 +793,15 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:22 colhido ESCADA-PELA-COTA-1312-1825 selo_c6/r.rc (23:22 rc=0): tres selos verdes, mas com o mutante do B12 caindo por NameError; nao certifica, vale o selo da c7.
 - 23:24 colhido LIMPEZA-3-ORIGEM-1212-2010 verif_s6/r.rc (23:23 rc=0): delta e diff inteiro verdes; bloqueia 1 formal, a decisao do LACO nao trazia QUANTO AFETA (LACO-MEDE-IMPACTO-1712-1530).
 - 23:24 LACO LIMPEZA-3-ORIGEM-1212-2010, QUANTO AFETA: 0 colabs e 0 minutos por competencia; o diff 4ea9994d6..085cdd1ec tem 4 arquivos (skill, selo, dois .ref) e nenhum em app/. Abaixo do limite, a saida do corte e reduzir, que e a decisao aplicada na s6. B1 fechado | contestavel.
+- 23:28 colhido ESCADA-PELA-COTA-1312-1825 construtor_c7/r.rc (23:27 rc=0): mutante curado, cai pelo freio e sem NameError; commit aaebf2b62. DESPACHO ESCADA-PELA-COTA-1312-1825: verificacao -> Codex leitura; selo na maquina.
+- 23:28 colhido MOTOR-LE-O-TURNO desenho_1n_dp/r.rc (23:26 rc=0): bloqueia 2, faltava o recorte que deixa o col879 de fora sem perder os outros 18 pares. A medida da main em 16/10 e 480 trabalhados e HE zero; os 747 min sao so a decisao gravada no dia 17.
+- 23:28 MEDIDA MOTOR-LE-O-TURNO (sonda de leitura em prod, logs/MOTOR-LE-O-TURNO/recorte_cauda/): nos 19 pares so o col879 tem a entrada dentro do envelope da jornada da vespera ja fechada (08:00, envelope ate 09:00); nos outros 18 nao. Dos 248 colabs que cruzam a meia-noite, todos em empresa com janela de HE ligada, entrada e saida, desde 21/08: os contraexemplos N9 nao tem produtor.
+- 23:28 DECIDIDO PELA LEI PRINCIPIO 7b e MOTOR-879-AO-DP-1812-2320: MOTOR-LE-O-TURNO recorta pela cauda da vespera com _cabe_na_jornada_da_vespera; N9 e o gabarito do col879 vao a bateria da v3 | contestavel.
+- 23:28 DESPACHO MOTOR-LE-O-TURNO: recorte e testes (construtor_n1k) -> Codex construtor
+- 23:30 superado MOTOR-LE-O-TURNO construtor_n1k/r.rc (23:28 rc=2): Codex nao chamado, o censo exige o aval MOTOR-879-AO-DP-1812-2320 conferido.
+- 23:30 DESPACHO MOTOR-LE-O-TURNO: conferencia do aval MOTOR-879-AO-DP-1812-2320 -> Codex leitura; verde grava o recibo e abre o construtor_n1k
+- 23:32 colhido ESCADA-PELA-COTA-1312-1825 verif_c7/r.rc (23:32 rc=0): bloqueia 0, fila 8; B5 (palavra na skill paradas-e-avais) devido antes do pouso.
+- 23:32 colhido ESCADA-PELA-COTA-1312-1825 selo_c7/r.rc (23:32 rc=0): test_disjuntor, test_disjuntor_b3cx e test_hook_stop_vivo verdes em aaebf2b62.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -13722,6 +13731,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 23:29:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bbb873e110 (327 car., na trilha privada)
+
+**18/12 23:28:55 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:057145d3ea (42 car., na trilha privada)
 
 **18/12 22:30:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f378255b9 (701 car., na trilha privada)
 
