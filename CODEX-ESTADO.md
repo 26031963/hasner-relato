@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 22:43** · publicado em **18/12/2026 22:43** (UTC-3)
+> Ultima resposta processada: **18/12/2026 22:44** · publicado em **18/12/2026 22:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 22:44 · sessao 7b41b9484e6d · - · - · origem=Ronald (tmux)
+
+**Recomendo REDESENHAR**, limitando a cura aos escritores do mensal, aos dois produtores do TXT e à alteração canônica da FK de Empresa. O PRINCÍPIO bloqueia escrita em exportada e PRONTO incompleto, mesmo sem dinheiro alterado. `CLAUDE.md:162-174`, `app/docs/BACKLOG.md:1533`.
+
+- O predicado no UPDATE deixa uma corrida de snapshot durante a espera pela linha do mensal. A trava de linha, seguida de nova consulta K6, resolve esse trecho se POST e command também travarem os mensais antes de montar o TXT. `app/folha/views.py:224,282`, `app/folha/management/commands/regerar_txt_dominio.py:91,125`. Certificação concorrente [nao verificado].
+- A FK também precisa participar. O mensal identifica empresa pelo cadastro do colaborador. Transferência concorrente pode mudar a resposta da guarda sem modificar a linha mensal. `app/ponto/models.py:410,490`, `app/colaboradores/views.py:1533`.
+- O corte do calendário afeta a seleção da competência do fato. A guarda consulta mês e ano da linha existente. Esse problema de corte pode permanecer em saldo próprio, desde que o escritor nunca modifique a chave protegida. `app/ponto/services/fechamento.py:1992,2014-2040`.
+- A ordem precisa considerar sinal que invalida mensal e depois revalida disputa, tomando Colaborador. Portanto existe caminho M→C, enquanto o recálculo guardado toma E→C→M. `app/escala/signals.py:138-182`, `app/chamados/models.py:2508-2519`, `app/ponto/services/fechamento.py:1106-1140`. Uma retentativa integral da transferência após rollback das travas próprias é alternativa técnica a certificar [nao verificado].
+- Estimativa para a próxima volta entre 125 e 225 linhas de produção, concentradas nos escritores, tratamento das recusas administrativas, entrega e FK [nao verificado].
+- O corte dos dois invalidadores custaria aproximadamente 15–35 linhas. Preservaria o dinheiro e curaria o dano estável. Deixaria a corrida residual e os demais escritores administrativos fora do PRONTO. `app/ponto/services/fechamento.py:1668,1690,1692,1711,1728,1875,2085,2134`.
+
+Escolher esse último corte exigiria autorização expressa de Ronald para redefinir o PRONTO e aceitar a corrida residual capaz de tocar exportada. Uma linha no BACKLOG é insuficiente. `CLAUDE.md:162-174,190-192`.
 
 ## 18/12 22:43 · sessao ce650717d139 · - · - · origem=Ronald (tmux)
 
@@ -3068,16 +3081,4 @@ Diff literal dos dois mutantes e certificação da morte [nao verificado].
 - A recusa sistêmica de 5 min deve ser revista se a pendência viva ultrapassar o limite cadastrado, mantendo a trilha. Os 747 min pagos indevidamente não representam automaticamente o valor da pendência. O limite de decisão, a pendência rejulgada e o resultado financeiro executado estão [nao verificado]. (`app/docs/PROMPTS.md:1226,1228`; `app/ponto/portas/he.py:461-520`).
 - O corte da entrada antecipada em obra própria pode acrescentar 4,622 min trabalhados conforme a classe aplicável, totalizando 1.771,622 min; aplicação ao caso [nao verificado]. (`app/docs/CORTES.md:704,715`).
 
-## 18/12 22:17 · sessao c379b75ff3db · - · - · origem=Ronald (tmux)
-
-**16/10 é o dia da jornada.** O vão real de 180 minutos satisfaz a regra de continuidade de 6 h, vinculada à L-085. O corte de 11 h do V3 foi substituído pelo V6, reafirmado após encerramento da PAR. A regra posterior de evidência de fim da jornada usa o vão instantâneo e exige autoridade única. (`LEIS.md:119`, `PROMPTS.md:2829,2852,3494,3497`, `CORTES.md:710`).
-
-O juiz atual usa o dia civil quando a entrada ocorre depois do marco final da véspera. Aqui, 08:00 supera 05:00. O motor, corretamente quanto à pertença deste par, herda 16/10. A autorização de 17/10 não autoriza esse trabalho. (`turnos.py:293-317`, `motor_calculo_v2.py:2663-2693`).
-
-A solução estrutural deve corrigir a autoridade do dia, reaproveitando a autoridade de vão prevista no QUATRO-B, e impedir pagamento de HE recusada. O `!` antigo do vão exige valor igual e pertence à VAO-DA-JORNADA-JUIZ. O `!` condicionado das linhas 2663–2690 continua ineficaz. (`PROMPTS.md:3497,3609,3787`, `BACKLOG.md:2397,2538`).
-
-Limitar o fecho com aviso para esconder a herança contrariaria o alcance pela classe e o teto convertido em aviso. Reproduzir o predicado do motor em `turnos.py` criaria uma segunda autoridade. A lista ao DP é cabível para diferenças e dados, mas insuficiente para divergência estrutural. (`CORTES.md:710,714`, `LEIS.md:124,146,156`, `PROMPTS.md:3497`).
-
-Os outros 18 já apresentam concordância de dia e HE zero segundo o anexo x_1. O impacto de uma cura geral ou filtro por vão sobre seus predecessores e os 10.019 dias sem leitura do motor está [nao verificado].
-
-_4591 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4592 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
