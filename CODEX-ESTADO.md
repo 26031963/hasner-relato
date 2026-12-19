@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:00** · publicado em **18/12/2026 23:01** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:05** · publicado em **18/12/2026 23:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:05 · sessao 26ba7efbab36 · LIMPEZA-3-ORIGEM-1212-2010 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO e suite, opus verificador conferir o diff | onde: bin/tests/test_copias_por_obra.sh:38
+
+## Cura B2
+
+- Unicidade do nome e da identidade verificada em toda a skill, com espaços e tabs colapsados e caixa normalizada. Ocorrências adicionais retornam rc 3 com número da linha. (`bin/tests/test_copias_por_obra.sh:38-48`)
+- Comparação literal e vedações preservadas. Contagem atualizada para 20 MORDE. (`bin/tests/test_copias_por_obra.sh:27-58,165`)
+- Somente o selo foi alterado. Skill e `.ref` conferidos sem diff. (`.claude/skills/raias-e-pouso/SKILL.md:74-76`, `bin/tests/claude_md_regras.ref:122`)
+
+## RED e mutante
+
+| MORDE | Juiz da base | Juiz novo |
+|---|---:|---:|
+| 17 — Dois espaços | rc 0 | rc 3 |
+| 18 — Tab | rc 0 | rc 3 |
+| 19 — Sublinhado `---` | rc 0 | rc 3 |
+| 20 — Dois espaços e limite 3 | rc 0 | rc 3 |
+
+Cada caso novo produziu diagnóstico na linha 83 da skill mutada. (`bin/tests/test_copias_por_obra.sh:38-45,158-162`)
+
+**Mutante executado:** restauração exclusiva do reconhecedor de títulos da base, mantendo as 20 mordidas. As quatro novas voltaram a dar verde e o selo saiu com rc 1. (`bin/tests/test_copias_por_obra.sh:38-45,76-78`)
+
+## Testes executados [nao verificado]
+
+- `test_copias_por_obra.sh` — rc 0, 20 MORDE vermelhos. (`bin/tests/test_copias_por_obra.sh:165`)
+- `test_claude_md_regras_preservadas.sh` — rc 0, 882 linhas preservadas e 8 MORDE vermelhos. (`bin/tests/test_claude_md_regras_preservadas.sh:223-224`)
+
+O preservador emitiu também um aviso `Broken pipe`. Sua origem específica está [nao verificado].
+
+O [r.md](/tmp/tmp.49cL2or6Ze/r.md) contém a saída individual das 20 mordidas, o RED e a execução do mutante.
+
+LEI-AKITA: origem=bin/tests/test_copias_por_obra.sh:38, testemunha=secao literal da skill, RED=quatro titulos repetidos, quem-mais-le=runners de bin/tests, juizes novos=0, padrao=n/a (instrumento)
+
+## Pendente
+
+Suite integral, certificação pelo Code, opus verificador, APROVA-DIFF e efeito em produção [nao verificado]. [nao verificado]
 
 ## 18/12 23:00 · sessao 18b177ad4268 · PISTA-PESO · construtor · origem=Code
 
@@ -2857,120 +2895,4 @@ A configuração efetiva do comando forçado, a versão de Python, o HOME e o su
 
 **Veredito: pouso A bloqueado pelos cinco achados.** Execução dos REDs, mutantes, certificação e APROVA-DIFF [nao verificado]. Revisão realizada exclusivamente por leitura. [nao verificado]
 
-## 18/12 22:22 · sessao 882126a0545a · UI-SETAS-CLASSE · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: REDUZIR ESCOPO e separar a concorrencia da gaveta generica | onde: app/templates/holerite/_lote_drawer.html:19
-
-## 1. Origem dos dois bloqueios
-
-Ambos são preexistentes, conforme a reconstrução da main pelo diff integral fornecido.
-
-| Achado | Main | s16 | Comparação |
-|---|---|---|---|
-| 1 — Trocar competência com gaveta aberta | `app/templates/folha/index.html:25-33,80-110` | `app/templates/folha/index.html:30-38,91-129` | Melhor. O cabeçalho identifica a empresa, mas a troca ainda deixa a abertura vigente. |
-| 2 — Postos reinjeta resposta antiga | `app/templates/colaboradores/postos.html:94-101,129-136` | Mesmas linhas, ausentes do diff x_3 | Igual no caminho do POST. |
-| 2 — Holerites escreve no corpo global | `app/templates/holerite/_lote_drawer.html:17-19` | Mesmas linhas, ausentes do diff x_3 | Igual no caminho do POST. |
-
-A cura de s15 melhorou a concorrência entre chamadas de `abrirDrawer` e o fechamento. A main escrevia incondicionalmente em `app/templates/core/_drawer_generico.html:26-39`. A s16 verifica a identidade da abertura em `app/templates/core/_drawer_generico.html:30-48,83-89`.
-
-Identidade Git independente da main e do HEAD [nao verificado]. A comparação utiliza x_3 e x_5.
-
-## 2. Aplicação do PRINCIPIO
-
-| Critério de bloqueio | Bloqueio 1 | Bloqueio 2 |
-|---|---|---|
-| Dinheiro errado gravado | [nao verificado] | [nao verificado] |
-| Competência exportada tocada | [nao verificado] | [nao verificado] |
-| Corrupção ou mistura silenciosa | Fragmento identifica o recorte consultado. `app/folha/views.py:674-678` | Há risco de associação silenciosa entre a prévia apresentada e a publicação autorizada. `app/templates/holerite/_lote_progresso.html:35-37,119-127` |
-| Ato sem volta | [nao verificado] | Publicação indevida consumada [nao verificado] |
-| Regressão criada pela volta | Ausente no diff x_5 | Escritores preexistentes, ausentes do diff x_5 |
-| Bug provado no caminho da fatia | Reprodução pelo teclado [nao verificado] | Reprodução concorrente [nao verificado] |
-| Entrega obrigatória descumprida | O clique do aval está atendido. `app/folha/views.py:95-105` | Fora do item do aval. `x_4_item_do_aval.txt:1` |
-
-**Julgo o primeiro como achado e mantenho o segundo como bloqueio por dúvida enquanto a gaveta compartilhada integrar o diff.** O PRINCIPIO determina expressamente esse tratamento. `CLAUDE.md:162-169`
-
-### Holerites — correção importante do laudo s16
-
-Existem dois caminhos diferentes.
-
-- **Quadrinho da matriz.** A view vigente renderiza `matriz_dp.html`, cujo quadrinho abre `_drawer_modo_lote.html`. O POST tem alvo interno `#drawer-modo`, substituído quando outra abertura ocupa o corpo. `app/holerite/views.py:95-101,355-360`, `app/templates/holerite/matriz_dp.html:67`, `app/templates/holerite/_drawer_modo_lote.html:9-19`
-- **+ Lote do histórico.** Este caminho realmente utiliza o corpo global como alvo. Fechar e iniciar outro lote na mesma página pode deixar uma resposta anterior atingir o novo formulário. `app/templates/holerite/historico_lotes.html:7`, `app/templates/holerite/_lote_drawer.html:17-19`
-
-A combinação específica entre o formulário global e o quadrinho de outra empresa, descrita em x_2, permanece [nao verificado]. Existe ainda uma porta de erro que devolve o formulário global, relevante para a prova na matriz. `app/holerite/views.py:1584-1593,1716-1718`
-
-**O que acontece se a prévia antiga de A ocupar a abertura de B?**
-
-- A prévia mostra competência, contagens e exceções. O botão mostra quantos holerites serão publicados. A razão social do lote não integra o cabeçalho da prévia. `app/templates/holerite/_lote_progresso.html:35-49,107-127`
-- O formulário envia `acao=publicar` e o `lote_id` de A. `app/templates/holerite/_lote_progresso.html:123-124`
-- O POST recupera A pelo ID e dispara o job de publicação daquele lote. `app/holerite/views.py:1700-1715`
-- O job utiliza o arquivo, formato e competência gravados em A. O motor grava os holerites dos colaboradores encontrados e identifica a empresa do documento pelo CNPJ impresso. `app/holerite/management/commands/processar_lote_holerite.py:86-94`, `app/holerite/motor.py:490-507`
-
-Portanto, quem publica pode estar vendo o título da empresa B enquanto autoriza o lote A. A ocorrência efetiva desse cenário e seu impacto permanecem [nao verificado].
-
-## 3. Bloqueio 1 — menor cura na origem
-
-O aval exige que o clique Fechamento → Folha conserve empresa e competência. Esse caminho está atendido pelo código e possui testes correspondentes. `x_4_item_do_aval.txt:1`, `app/templates/base.html:345-356`, `app/folha/views.py:95-105`, `app/folha/tests/test_fechamento_para_folha.py:333-347`
-
-A menor cura complementar cabe em **uma linha de alteração funcional**, no `hx-on:change` já existente, fechando a gaveta quando estiver aberta. O `fecharDrawer()` da s16 já invalida a resposta pendente. `app/templates/folha/index.html:92`, `app/templates/core/_drawer_generico.html:83-89`
-
-Essa cura depende da proteção de identidade introduzida em s15. Sua execução pelo teclado e seus efeitos em outras aberturas da Folha [nao verificado].
-
-## 4. Bloqueio 2 — classe própria
-
-Nome canônico proposto **UI-GAVETA-ESCRITOR-UNICO**, pelo padrão Single Writer Principle. `app/docs/GLOSSARIO.md:12`, `CLAUDE.md:26-28`
-
-O censo deve abranger:
-
-- Autoridade da abertura e fechamento. `app/templates/core/_drawer_generico.html:12-48,83-89`
-- Reinjeção de Postos. `app/templates/colaboradores/postos.html:94-101,129-136`
-- Análise, progresso e publicação de Holerites. `app/templates/holerite/_lote_drawer.html:19`, `app/templates/holerite/_drawer_modo_lote.html:13-19`, `app/templates/holerite/_lote_progresso.html:7-9,119-127`
-- Mapas e buscas de arquivados. `app/templates/chamados/fio_colaborador.html:313-318`, `app/templates/chamados/painel_gestao.html:607-612`, `app/static/js/geo-colab-map.js:33-44`, `app/templates/chamados/partials/_busca_arquivados.html:70`, `app/templates/chamados/partials/_meus_arquivados.html:50`
-- As duas cascas. `app/templates/base.html:416`, `app/templates/base_app.html:154`
-
-**Prova exigida:** duas aberturas distintas, respostas reais das views entregues em ordem adversarial, POST efetivo no banco de teste e conferência da identidade apresentada e gravada. A resposta superada deve perder o direito de modificar a abertura vigente. `CLAUDE.md:23-25,164-173` [nao verificado]
-
-Quantidade de colaboradores e lotes afetados em produção [nao verificado]. O registro da classe é cabível. Sua abertura como obra independente deve cumprir ENTRADA-DE-OBRA. `CLAUDE.md:233-238`
-
-## 5. Decisão pela lei viva
-
-**DECIDIDO PELA LEI PRINCIPIO 7b e PARADA 3(c): REDUZIR ESCOPO | contestavel.** `CLAUDE.md:162-179,212-224`
-
-- **Fica na UI-SETAS-CLASSE** a navegação do aval, a preservação do recorte na volta, os seletores e a proteção das prévias que alimentam o TXT. `app/templates/ponto/fechamento.html:88`, `app/templates/folha/index.html:18-57,85-129`, `app/templates/folha/exportar.html:23-56`
-- **Passa à classe própria** a alteração da gaveta genérica de x_5, seus testes de concorrência e a cura complementar do bloqueio 1. Preservar a cura já construída como ponto de partida dessa classe. `app/templates/core/_drawer_generico.html:12-48,83-89`, `app/folha/tests/test_fechamento_para_folha.py:567-652`
-
-O LACO foi corretamente disparado pela passagem de um para dois bloqueios no mesmo arquivo, mas os achados revelam uma classe de concorrência que ultrapassa o contrato de navegação. A redução segue MENOS-E-MAIS e o escopo literal da LEI-AKITA 9. `x_1_laudo_s14.md:1`, `x_2_laudo_s16.md:1`, `CLAUDE.md:175-179,212-218,30-31`
-
-A L-111 obriga eliminar órfãos deixados pela própria volta. Os escritores examinados são anteriores a ela. `app/docs/LEIS.md:139`
-
-### Validade das provas
-
-| Prova s16 | Destino após alteração |
-|---|---|
-| Volta de s15 | Evidência histórica da cura original. Preservar seus casos na classe nova. |
-| Recorte | Reexecutar RED/GREEN e testes do escopo resultante. | [nao verificado]
-| Inteira em curso | Aproveitar como diagnóstico da s16. O novo hash exige própria certificação. |
-
-Fundamento de certificação: `app/docs/LEIS.md:159`, `bin/pista_certifica.sh:54-58,74-75`, `CLAUDE.md:171-174`.
-
-Os 50 verdes, quatro RED e dez mutantes mortos constam de x_2. Logs originais e resultado final da inteira [nao verificado]. Os mutantes seguem exigidos no portão final, conforme o corte vigente. `app/docs/CORTES.md:709`
-
-## 6. Brief para construtor
-
-**Navegação:** preservar os testes de chegada, ida e volta, prévia e parâmetros do POST. Separar o delta compartilhado de x_5. `app/folha/tests/test_fechamento_para_folha.py:173-207,244-347,361-416`
-
-**Gaveta:** quando despachada, exigir estes RED pela regra:
-
-- Trocar o trio com Raio-X aberto, pendente e carregado. Mutante que retira o fechamento na troca. `app/templates/folha/index.html:92`
-- Posto A retorna após abertura de B. Mutante que permite reinjeção no corpo global. `app/templates/colaboradores/postos.html:96-101`
-- Histórico + Lote reaberto durante análise anterior, incluindo retorno de erro à matriz. Mutante que restaura o alvo global sem vínculo com a abertura. `app/templates/holerite/_lote_drawer.html:19`, `app/holerite/views.py:1584-1593`
-- Conferir empresa apresentada, ID submetido e holerites efetivamente gravados. `app/templates/holerite/_lote_progresso.html:119-127`, `app/holerite/motor.py:490-507`
-
-`LEI-AKITA: origem=app/templates/core/_drawer_generico.html:12-48 + app/templates/folha/index.html:92, testemunha=identidade da abertura vigente, RED=troca de recorte e respostas concorrentes de Postos/Holerites, quem-mais-le=censo da secao 4, juizes novos=0, padrao=Single Writer Principle`
-
-## 7. Pergunta de lei
-
-A decisão está coberta pelo PRINCIPIO, pela PARADA 3(c), por MENOS-E-MAIS e pela LEI-AKITA. As incertezas restantes são de reprodução e impacto. `CLAUDE.md:162-179,193-218`
-
-perguntas de lei: 0
-
-_4597 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4598 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

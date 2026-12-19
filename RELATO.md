@@ -750,6 +750,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:02 colhido ESCADA-PELA-COTA-1312-1825 verif_c5/r.rc (22:46 rc=0): bloqueia 1, fila 8: parametro sem uso no b4_decide; o instante do disparo esta curado. Colhido 14 min depois porque o PROXIMO foi escrito antes da colheita.
 - 23:02 DESPACHO ESCADA-PELA-COTA-1312-1825: tirar o parametro orfao (construtor_c6) -> Codex construtor, na fila da vaga
 - 23:04 colhido PISTA-PESO prova_c5/r.rc (23:04 rc=0): controle verde, RED vermelho sobre a c4 e 16 de 16 mutantes mortos, rodados pela sessao sobre f3350bd0d (logs/PISTA-PESO/prova_c5/placar.txt).
+- 23:06 colhido LIMPEZA-3-ORIGEM-1212-2010 construtor_s5/r.rc (23:05 rc=0): o selo recusa nome ou identidade repetidos em qualquer forma, 20 mordidas pelo relato do construtor; commit 8ee507697 na copia.
+- 23:06 DESPACHO LIMPEZA-3-ORIGEM-1212-2010: verif_s5 -> Codex verificador | selos e mutante (selos_s5) -> shell destacado
+- 23:06 colhido LIMPEZA-3-ORIGEM-1212-2010 selos_s5/r.rc (23:06 rc=0): os dois selos verdes sobre 8ee507697; com o reconhecedor antigo, so as mordidas 17 a 20 falham (RED certo).
+- 23:06 PUXADA ESCADA-PELA-COTA-1312-1825 construtor_c6 -> vaga aberta pela LIMPEZA-3-ORIGEM-1212-2010
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.

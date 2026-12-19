@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 18/12/2026 23:04:32.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (7.5 MB). Acoes na janela: **108**.
+**Medido em 18/12/2026 23:06:21.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (7.5 MB). Acoes na janela: **110**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:06:02 | Bash |  | `cd /home/ronald/saas-hasner; L=logs/LIMPEZA-3-ORIGEM-1212-2010; W=/home/ronald/wt-codex-limpeza-3-origem-1212-2010-225201; date; cat $L/construtor_s5/r.md; echo "== diff"; git -C $W status --short; git -C $W log -1 --format=%H; git -C $W diff; echo "== brief"; cat $L/construtor_s5/brief.md; echo "== modelo verif_s4"; ls $L/verif_s4 $L/selos_s4; cat $L/verif_s4/lanca.sh $L/verif_s4/q.md; echo "== m ...` |
+| 23:05:59 | Bash |  | `cd /home/ronald/saas-hasner; date; grep -v '^find:' /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b97xpid1l.output \| cut -c1-600; echo "== resumos"; for f in $(find logs -mindepth 3 -name 'r.rc' -newermt '2026-12-18 23:04:10' 2>/dev/null); do d=$(dirname $f); echo "-- $d $(cat $f)"; head -1 $d/r.md 2>/dev/null \| cut -c1-500; head -3 $(dirname $d)/PROXIMO.md ...` |
 | 23:04:23 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 23:04:22 | Bash |  | `cd /home/ronald/saas-hasner; date; P=logs/PISTA-PESO/prova_c5; cut -c1-220 $P/placar.txt; grep -c 'OK ' $P/controle.log; git -C /home/ronald/wt-codex-pista-peso-223401 status --short python3 - <<'EOF' import time pl=open('logs/PISTA-PESO/prova_c5/placar.txt').read(); assert 'mutantes=16 VEREDITO OK' in pl h=time.strftime('%H:%M'); p='app/docs/RELATO.md'; t=open(p,encoding='utf-8').read() a='- 22:2 ...` |
 | 23:04:12 | Bash |  | `cd /home/ronald/saas-hasner; date; cat /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b3dj88kgr.output \| cut -c1-600; echo "== rcs novos"; find logs -mindepth 2 -name '*.rc' -newermt '2026-12-18 22:58' -printf '%TH:%TM %p ' -exec head -c 200 {} \; ; echo "== resumos"; for f in $(find logs -mindepth 3 -name 'r.rc' -newermt '2026-12-18 23:01'); do d=$(dirname $ ...` |
