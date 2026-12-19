@@ -1,7 +1,178 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:14** · publicado em **19/12/2026 18:14** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:16** · publicado em **19/12/2026 18:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:16 · sessao fb362a1871be · - · - · origem=Ronald (tmux)
+
+**Classe curada em `saas`, com registro de fila desatualizado.** A obra original permanece FILA em `app/docs/BACKLOG.md:3336`. A cura aparece como FECHADA em LOG-BEST-EFFORT-EM-DOBRO, `app/docs/BACKLOG.md:1250`, e está descrita com raiz WARNING, dois handlers e propagação desabilitada em `app/docs/RELATO-ARQUIVO.md:50506-50512`. Estado atual dos processos de produção [nao verificado].
+
+**Leitores e efeitos**
+
+- `bin/importerror_na_janela.sh:16,27-48`, chamado por `bin/deploy.sh:407`, lê `errors.log` ativo e conta ocorrências por timestamp, `Internal Server Error:` e traceback ImportError. Duplicação correspondente duplica contador.
+- `bin/selo_paginas_500.sh:15-19`, chamado pelo placar em `bin/placar_code.sh:174`, conta qualquer linha de docker logs contendo ` -> 50[0-9] `. Duplicação correspondente aumenta resultado.
+- `bin/vigia_logins.sh:45-54` e `bin/vigia_logins_conta.py:20-38` contam chamadas de login. Duplicação idêntica aumenta tentativas e 401, mas conserva conjuntos de status por IP e percentual de aparelhos. O modo automático pode reverter deploy, `bin/vigia_logins.sh:60-90`.
+- `bin/lavrar_abriu_nao_bateu.sh:20-24` e `app/ponto/services/abriu_nao_bateu.py:31-90` extraem eventos e usam conjuntos de colaboradores e pior status. Duplicata idêntica não modifica a conta.
+- `bin/placar_code.sh:428-442` lê p95 de acesso UI, sensível à alteração da distribuição de linhas. `app/core/portas_da_tela.py:109-125` conta POST em access-ui.log, sensível à duplicação. `bin/codex_pergunta.sh:787-790` lê latência access-core.log.
+- Gunicorn tem destinos próprios, propagação False e raiz deliberadamente vazia, `app/gunicorn.conf.py:103-115`, `app/gunicorn.core.conf.py:95-107`. O selo exige esse arranjo pela fusão de configuração, `app/core/tests/test_access_log_persistido.py:61-85`.
+- A recusa tem leitor único e parser dependente do formato completo, `app/core/recusa_critica.py:46-51,95-151`. ESTADO utiliza `bin/recusa_estado.py:35-68` e `bin/gerar_estado.py:247-256`. HAIKU utiliza `app/api/views_mensageria.py:1873-1888`. Duplicar linhas em ponto.log aumenta as contagens. O contrato prova escrita e leitura de uma recusa em `app/core/tests/test_contrato_recusa_critica.py:203-228`.
+- Crons capturam ambas as saídas em arquivo, `app/config/crons.py:2020-2034`. Vigia de cron utiliza exit code e duração, `bin/cron_run.sh:11-36`.
+- Sondas capturam stdout ou stdout+stderr, `bin/sonda_frota.sh:41-47`, `bin/sonda_leitura.sh:235-243`. `bin/sondas.sh:36-42` lê o último marcador `SONDA_ROLLBACK|`. O marcador é emitido por print, `bin/sondas_rollback.py:66-72`.
+- A mudança stderr→stdout pode afetar consumidores de saída de comandos. `bin/placar_code.sh:514-516` seleciona `tail -2` com stderr descartado. Ocorrência de novas linhas após as métricas [nao verificado]. O command escreve suas três linhas explicitamente em `app/core/management/commands/placar_haiku_acoes.py:16-21`.
+- Vigia árvore roda CI e captura os dois streams, `bin/vigia_arvore.sh:85-86,105,113,133-135,148`, e procura marcadores de unittest. Veredito lê `^OK`, `^FAILED`, `Ran 0 tests`, `bin/vigia_veredito.sh:11-15`.
+- Vigia esteira é programa stdlib executado no host, `bin/vigia_esteira.sh:11`, `app/core/esteira_vigia.py:19,39,936,1653-1698`. Seu stdout e stderr vão ao mesmo arquivo de serviço, `bin/hasner-esteira.service:15-17`. Settings Django não configuram esse processo.
+
+**Testes** [nao verificado]
+
+Os `assertLogs` e `assertNoLogs` encontrados usam nomes específicos, por exemplo `app/core/tests/test_engolir_loud.py:15-37`, `app/api/tests/test_ausencia_4xx_com_motivo.py:76-166` e `app/ponto/tests/test_juiz_unico_eventos.py:598-638`. Testam emissão de records e conteúdo, com destino de captura temporário. A configuração efetiva de produção fica fora dessa prova.
+
+Testes que leem stderr de commands capturam `self.stderr`, por exemplo `app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:386-396`, `app/escala/tests/test_desfazer_corroboracao_regua_sem_banco.py:24,66` e `app/chamados/tests/test_medir_passivo_slot_celula.py:130-140`. Os respectivos escritores usam streams de command, como `app/escala/management/commands/desfazer_corroboracao_regua.py:52` e `app/chamados/management/commands/medir_passivo_slot_celula.py:194`.
+
+**Selo da raiz existente e lacunas**
+
+`app/ponto/tests/test_logging_de_todo_app.py:26-50` enumera nomes literais de getLogger e engolir. `:53-65` reconstrói cadeia. `:74-101` verifica não vacuidade, presença de handler, ausência de repetição de nomes de handlers, nível e nome do formatter. O extrator lê exclusivamente `saas.py`, `app/ponto/tests/test_logger_ponto_vai_para_arquivo.py:34-45`.
+
+Lacunas concretas do selo são configuração de outros settings, logger `__name__` e constantes, formato real de `full`, nível de `errfile`, dois handlers diferentes para mesmo destino e emissão real da raiz. A constante `LOGGER` de recusa exemplifica chamada omitida pelo censo, `app/core/recusa_critica.py:30,85`.
+
+Nenhum teste executado. Nenhum arquivo criado, editado ou apagado. [nao verificado]
+
+## 19/12 18:15 · sessao 6559e7212483 · - · - · origem=Ronald (tmux)
+
+### Encerramento e caminho residual
+
+A gravação da saída, tanto pelo aplicativo offline quanto pelo lançamento administrativo, usa `registrar_batida`, que cria a batida e aciona os receivers de recomputação do núcleo, julgamento do cartório e reconciliação de chamados. [app/api/views.py:659](app/api/views.py:659), [app/ponto/services/veredito_celula.py:490](app/ponto/services/veredito_celula.py:490), [app/ponto/registro_batida.py:223](app/ponto/registro_batida.py:223), [app/ponto/signals.py:45](app/ponto/signals.py:45), [app/ponto/signals.py:167](app/ponto/signals.py:167), [app/ponto/signals.py:245](app/ponto/signals.py:245).
+
+A pergunta pode sobreviver ao fechamento do par porque:
+
+- O E2 seleciona células julgadas que não acusam, exigindo que o C6 considere a pergunta morta. `app/chamados/reconciliador.py:798-862`.
+- O S128, acionado pelo fechamento do chamado, pula perguntas ainda vivas pelo C6. `app/chamados/services/disputa_emissao.py:2337-2338`.
+- O consumidor do evento encerra a órfã somente se a lâmpada própria estiver acesa, a pergunta estiver viva, sem resposta e o dia estiver encerrado e anterior a hoje. `app/chamados/reconciliador.py:1396-1418`.
+- Com a célula acusando outro marco, o C6 dá a pergunta por viva antes de consultar a lei da jornada. `app/chamados/juizes.py:1646-1679`.
+
+No estoque, a porta existente `encerrar_orfas_pela_lampada` chama `encerrar_fantasma`, que grava os três campos do carimbo e produz trilha `pergunta_fantasma_pela_lampada`. Após corrigir a publicação do fato, a semeadura `consumir_eventos_celula --semear` e o consumo subsequente alcançam as perguntas elegíveis. `app/chamados/reconciliador.py:1477-1505,1617-1651`, `app/chamados/models.py:3796-3800,4120-4128`, `app/chamados/management/commands/consumir_eventos_celula.py:25-31`.
+
+Existe também a porta por ocorrência `DisputaSupervisao.remover_motivo(..., pergunta=p, agora=agora)`, que registra um ato de retratação e carimba `motivo_retratado`. Seu escopo atualmente autorizado é a lavra CSF. `app/chamados/models.py:2481-2508,2561-2564`, `app/chamados/reconciliador.py:609-644`.
+
+A pergunta nominal e a pergunta especial `origem_marco='batida_sem_par'` exigem contraprovas distintas. A primeira lê a lâmpada nominal `hf`. A segunda lê a ata especial e, quando o marco especial desaparece, exige a lâmpada nominal acesa. A possibilidade de encerrar a especial com par comprovado e `hf` nominal apagado precisa respeitar a lei da lâmpada já registrada. `app/chamados/juizes.py:996-1039`, `app/ponto/services/lastro.py:165-177`, `app/docs/BACKLOG.md:1874`.
+
+A ocorrência de cada um desses ramos nas 43 perguntas medidas permanece [nao verificado].
+
+## 19/12 18:15 · sessao 71801ac96ebe · - · - · origem=Ronald (tmux)
+
+**Q3 — obra aberta.** `BUG-ORFAO-COM-PAR` permanece registrada como ESTRUTURA, fila 1, com RED da emissão indevida. A PAR encerrou sem pouso e deixou de travar a obra. A fatia 1/2 da DESLIGADO pousou em 18/12, conforme `app/docs/RELATO.md:11155`. O registro da BUG ainda menciona essa dependência. `app/docs/BACKLOG.md:3448,3360,2366`, `app/docs/CORTES.md:731`.
+
+Curas relacionadas:
+
+- Fechamento por lâmpada já entregue, `app/docs/BACKLOG.md:1874`.
+- Célula que marcava saída pareada como órfã já corrigida, `app/docs/BACKLOG.md:1255`.
+- Semântica de `data_evento` no noturno corrigida na FIO-E0-V4-E1, com passivo no vigia, `app/docs/BACKLOG.md:2295,2740`.
+- Emissão de pergunta por ausência de gatilho fechada, `app/docs/BACKLOG.md:1105`.
+- A ATELA-PERGUNTA-PROPRIA-SEM-PAR pousou em 10/12, `app/docs/BACKLOG.md:2290`. Sua autoridade é a lâmpada lavrada e eventual desalinhamento deve ser corrigido no cartório, `app/docs/PROMPTS.md:3676`.
+
+**Q6 — perguntas de lei 0.** A condição de par reconhecido já possui resposta escrita:
+
+- L-001, cura na origem, `app/docs/LEIS.md:59`.
+- L-002 e L-003, consumidor lê autoridade e medida chama função real, `app/docs/LEIS.md:60-61`.
+- L-007, escritor único e trilha, `app/docs/LEIS.md:65`.
+- L-025, universo apurável exclui retratadas, `app/docs/LEIS.md:76`.
+- L-061, consumidor lê lâmpada, `app/docs/LEIS.md:97`.
+- L-073, teto por instante ou fato encerrado, `app/docs/LEIS.md:102`.
+- L-085, jornada pertence ao dia do início, `app/docs/LEIS.md:119`.
+- L-087, papel vem do juiz, `app/docs/LEIS.md:121`.
+- L-099, dono ESTRUTURA, `app/docs/LEIS.md:124`.
+- L-110, teste pela regra, `app/docs/LEIS.md:138`.
+- L-121, reconstrução pela porta das projeções abertas, DIFF e reversão, `app/docs/LEIS.md:144`.
+- L-124, passado fica foto até fato novo, `app/docs/LEIS.md:147`.
+- L-130, respondida exige texto e instante, `app/docs/LEIS.md:153`.
+- **L-133 resolve explicitamente a coexistência de par fechado e entrada efetivamente aberta.** Na amostra A9, a entrada 17h permanece aberta e gera pergunta enquanto o par 18h–00h é fechado, `app/docs/LEIS.md:156`.
+
+A origem nominal e `batida_sem_par` são discriminadas em `app/chamados/models.py:3022-3025`, escritas por `app/chamados/services/disputa_emissao.py:921-946,1321-1326` e lidas por `app/chamados/juizes.py:1004-1042,1535-1541`. A família MARCO identifica fato pelo marco do dia do turno e dispensa FK `batida_origem`, conforme `app/chamados/models.py:3041-3044`. Logo, presença de algum par fechado no dia misto não prova que a pergunta sobre a outra entrada seja indevida, conforme L-133.
+
+Testes existentes aproveitáveis: [nao verificado]
+
+- `app/escala/tests/test_selo_b5c_universo_da_jornada.py:80-104` — saída D+1 compõe turno, saída retratada não satisfaz.
+- `app/chamados/tests/test_guard_cross_meianoite.py:30-48` — par fechado impede regularização de órfão, entrada genuinamente aberta permite.
+- `app/chamados/tests/test_orfas_pelo_evento.py:96-174` — fechamento pelo marco próprio, idempotência, preservação da resposta e da pergunta de outra pessoa, fechamento da disputa esvaziada.
+- `app/ponto/tests/test_atela_pergunta_sem_par.py:77-134,484-523` — diferencia par faltante, repetição, marco nominal, morfologia e ausência de prova.
+
+## 19/12 18:15 · sessao 9a6764f03770 · - · - · origem=Ronald (tmux)
+
+### Achado — emissão
+
+O detector de 14h usa o pareador puro com alimentação incompleta. A leitura histórica `turnos_do_colab` alimenta o mesmo pareador com a ata, o DNA, os marcos e o vínculo histórico. Isso permite veredictos divergentes. `app/ponto/utils_turno_orfao.py:21-39`, `app/ponto/turnos.py:1177-1201`, `app/ponto/turnos.py:1864-1879`, `app/ponto/turnos.py:1903-1962`.
+
+A API calcula motivos antes de registrar a batida e gera perguntas depois, tanto em `views.py` quanto em `views_core.py`. A emissão inicial precede a consulta da lei feita pelo ramo das entradas pendentes. `app/api/views.py:440,659,733-758`, `app/api/views_core.py:424,648,725-747`, `app/chamados/services/disputa_emissao.py:769-775,292-303`.
+
+Há outras origens:
+
+- O repasse dos chamados abre perguntas diretamente pela porta `_criar_pergunta_se_couber`, que guarda ausência e identidade, usando `classificar_falta` ou os marcos apagados da ata. `app/chamados/services/disputa_emissao.py:921-951,979-989,1320-1326,1362-1410`.
+- A fábrica da célula lê a ata e os marcos vencidos, depois chama o gerador. `app/chamados/services/fabrica_da_celula.py:37-72,137-175,206-222`.
+- O cron retroativo já consulta `turnos_do_colab` e exige turno aberto. `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:68,86-100,149-160`.
+- O cron avançado recomputa o núcleo e lê `TurnoMaterializado` com `turno_aberto_ha`. `app/ponto/management/commands/processar_alertas_avancados.py:55-65`, `app/ponto/turnos.py:3518-3528`.
+- As declarações humanas também chegam diretamente à porta de pergunta. `app/chamados/services/declaracao_texto.py:403,709`.
+
+### Cura proposta
+
+Substituir a alimentação incompleta do detector por `turnos_do_colab(colaborador, None, None)` e revalidar a entrada/dia de turno no ato de emissão após a gravação, preservando a identidade do marco. Para origens pela ata, confrontar especificamente o fim do turno cobrado. O modelo identifica perguntas dessa família pelo colaborador, dia, motivo e instância de marco. Pode haver outro turno aberto no mesmo dia. `app/ponto/utils_turno_orfao.py:21-39`, `app/ponto/turnos.py:1864-1879`, `app/chamados/models.py:3030-3045,4434-4441`.
+
+Testes propostos, sem execução: [nao verificado]
+
+- E 19h do dia D e S 07h em D+1, zero pergunta. Mutante que ignora virada ou emite usando contexto anterior à saída.
+- E aberta com apenas ida e volta de intervalo, uma pergunta. Mutante que interpreta qualquer S como fim.
+- Um turno fechado e outro efetivamente aberto no mesmo dia, pergunta somente pelo marco efetivamente faltante. Mutante que absolve tudo por qualquer par.
+- Saída retratada, entrada segue órfã. Mutante que inclui marca retratada.
+- Mesmo fato emitido duas vezes, uma pergunta. Mutante de deduplicação.
+- Caso com DNA/ata que altera o resultado bruto do pareador, o emissor deve acompanhar `turnos_do_colab`. Mutante que restaura `parear_turnos(todas_batidas)`.
+
+Locais dos testes existentes para extensão: `app/ponto/tests/test_bloqueio_orfao_nucleo.py:23-37`, `app/chamados/tests/test_plantio_noturno_mais1.py:77-97`, `app/chamados/tests/test_hx_entradas_pendentes.py:32-71`.
+
+A trajetória específica que gerou a pergunta 52340 permanece [nao verificado]. O registro fornecido comprova a existência do par e da pergunta, sem identificar o emissor do ato. `app/docs/BACKLOG.md:3448`.
+
+## 19/12 18:15 · sessao 99c31374855b · - · - · origem=Ronald (tmux)
+
+### Volume e dados pessoais
+
+A busca estática encontrou 27 chamadas `INFO` e uma `DEBUG` nos apps, excluídos testes e migrações. [nao verificado]
+
+| Logger | Chamadas `INFO` atualmente suprimidas pela raiz `WARNING` |
+|---|---|
+| `chamados.signals` | Regularizações materializadas, disputa e contagem. `app/chamados/signals.py:17,151-152` |
+| `chamados.fcm_utils` | Envio FCM, identificador da mensagem e prefixo real de 12 caracteres do token. `app/chamados/fcm_utils.py:6,86` |
+| `chamados.services.disputa_emissao` | Pergunta sem dia e push suprimido, disputa e motivos. `app/chamados/services/disputa_emissao.py:25,456,2061-2062` |
+| `chamados.reconciliador` | Vetos, IDs, datas, status e motivos. `app/chamados/reconciliador.py:48,1110,1114,1128,1233,1236,1255,2114,2135` |
+| `api.views`, `api.views_core` | Registro e logout de FCM, ID colaborador e prefixo efetivo do token. `app/api/views.py:2379,2400,2409,2415`, `app/api/views_core.py:977,998` |
+| `escala.services.cadastro_tipo` | Reclassificação, motivo e ator. `app/escala/services/cadastro_tipo.py:28,137-138` |
+
+Total de 16 pontos de chamada `INFO` que passariam a emitir se raiz e handler de console fossem ambos alterados para `INFO`. `app/config/settings/saas.py:157-160,183`.
+
+As 11 chamadas `INFO` de `ponto` já escrevem no arquivo, pelo handler próprio. `app/config/settings/saas.py:161-167,181`.
+
+- Fechamento, ID, período, motivo, contagens e minutos. `app/ponto/services/fechamento.py:1083,1254,1616,1765,2084,2248,2282`.
+- Metadados de upload, ID, tipo, tamanho, content type, plataforma. `app/api/views.py:1686-1689,1751-1755`, `app/ponto/views.py:2650-2654`.
+- Ensaio desfeito, período, empresas e número de colaboradores. `app/ponto/services/diff_frota.py:95-97`.
+
+A única chamada `DEBUG` direta encontrada é falha no fechamento de anexo, com ID da ausência e `exc_info`. Continua suprimida pela configuração própria do `ponto`, mesmo com raiz `DEBUG`. `app/ponto/services/atestados_lote.py:170-172`, `app/config/settings/saas.py:161-167,181`.
+
+### Exposição atual
+
+- Nome explícito em erro de recálculo, enviado a `ponto.log` e ao console. `app/ponto/services/fechamento.py:1578-1580`.
+- CPF explícito no `WARNING` `hasner.diag.cam`. `app/api/views.py:2609-2621`.
+- Username em warnings de regeneração, recusa crítica e push. `app/ponto/portas/regen_exportada.py:329-331`, `app/core/recusa_critica.py:30,70-85`, `app/chamados/push_utils.py:54`. Username pode conter CPF, pois é criado e atualizado a partir dele. `app/colaboradores/views.py:1285-1296,1462-1464`.
+- Prefixo real do token FCM, inclusive em avisos e erros atualmente emitidos. `app/chamados/fcm_utils.py:44,86,91,97`.
+- Matrícula e detalhes fornecidos pelo cliente. `app/api/views.py:2431-2436`.
+- Texto de resposta inválida. `app/chamados/models.py:4481-4498`.
+- A allowlist de extras do log de recusa de atestado exclui descrição, CID, nome do médico, nome e conteúdo do arquivo. Aceita `erro` e registra a mensagem de erro da resposta. `app/api/views.py:1864-1868,1883-1887`.
+- Coordenadas do ping não são argumentos diretos das chamadas de logging. São registrados ID e contexto da assinatura, que contém motivo, prefixo de identificador do aparelho, IDs ou mensagem de erro. `app/api/views.py:138-204,2261-2276`, `app/api/views_core.py:56-120,869-874`.
+
+Ocorrência real de CPF, token, nome, texto de atestado ou coordenada em motivos livres, exceções e tracebacks, assim como frequência efetiva das emissões [nao verificado].
+
+### Arquivos
+
+`errors.log` e `ponto.log` têm rotação de 5 MiB com três backups, sem modo de permissão definido no handler. `app/config/settings/saas.py:118,137-143,161-167`, `app/config/settings/prod.py:54,63-69`. Permissões efetivas, proprietário e volume de produção [nao verificado].
+
+### Estado da obra
+
+O fechamento de `LOG-BEST-EFFORT-EM-DOBRO` registra raiz `WARNING` e correção da duplicação, em 25/10, hash a86d0e1d. `app/docs/BACKLOG.md:1250`. A fila original permanece em `app/docs/BACKLOG.md:3336`. A configuração implementada aparece em `saas.py`, embora o registro de fechamento mencione `base.py`. `app/config/settings/saas.py:151-184`.
 
 ## 19/12 18:14 · sessao c33aaa682f62 · - · - · origem=Ronald (tmux)
 
@@ -1989,133 +2160,4 @@ Arquivos propostos:
 
 [truncado em 20000 de 25159 caracteres]
 
-## 19/12 17:51 · sessao 66da964f6344 · - · - · origem=Ronald (tmux)
-
-**Estado da obra.** GRADE-FOLGA-GERADOR permanece viva e em fila. A consulta própria do gerador continua na ALLOWLIST, cuja retirada exige a cura simultânea. [app/docs/BACKLOG.md:1128; app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:160-181]
-
-GRADE-FOLGA-JUIZ pousou em `6f583cbc2`, centralizando carregamento e validade da folga, grade, precedência, declaração do dia e rejulgamento. O vigia de fase ficou fora; C5 foi fechado sem intervenção. [app/docs/BACKLOG.md:986-987,1127; app/docs/RELATO-ARQUIVO.md:55015-55017; app/escala/utils.py:1228-1250; app/ponto/services/declarar_dia.py:69-75; app/ponto/management/commands/rejulgar_ausencia_em_folga.py:51-65]
-
-**Matriz pela regra**
-
-| Caso | Esperado |
-|---|---|
-| Folga manual do vínculo antigo | Folga, pertence à pessoa. CORTES.md:567 |
-| Folga e contrafolga | Se contrafolga é decisão humana expressa de trabalho, vence o ato humano mais novo. CORTES.md:718. Se é mera retirada em outro vínculo, alcance da revogação [nao verificado]. |
-| Folga calendário × manual | Calendário somente do vínculo do dia; manual da pessoa. CORTES.md:567; LEIS.md:74 |
-| Exportada | Correção pela porta existente, respeitada guarda explícita, trilha e Pauta DP. CORTES.md:716,718; LEIS.md:127,160-161 |
-| Célula editada | Regeração automática preserva; decisão humana mais nova confirmada pode corrigir. LEIS.md:71; CORTES.md:718 |
-| Dois vínculos | Geradora vigente escolhe vínculo; juiz recebe todas as folgas da pessoa. CORTES.md:490,493,567 |
-
-`FolgaDia` é exclusivamente positiva, com unicidade vínculo/data. A retirada apaga a linha. O Plano pode registrar trabalho por edição humana ao desmentir calendário. [app/escala/models.py:1740-1763; app/escala/folgas.py:380-419,740-767] A precedência atual ainda inclui folga válida mesmo quando a célula editada diz trabalho. [app/ponto/precedencia.py:424-434,468-486]
-
-**Arquivos comuns.** INTERVALO-PRE-ASSINALADO-CONTRATO está em voo, com interseção histórica em `celula.py` e achado em `escala/models.py`. A lista de arquivos da volta f18 não está disponível [nao verificado]. [app/docs/BACKLOG.md:2923; app/docs/RELATO.md:3,10925,4012-4013] DIA-DA-BATIDA-JUIZ-UNICO recebeu MOTOR como fatia e deve construir fora dos arquivos de INTERVALO. [app/docs/BACKLOG.md:1929] O317 e FOLHA-ONLINE encerraram, LASTRO pousou, O10-D publicou porta/carta e tem tela aberta. [app/docs/BACKLOG.md:1813,2633,2269,2805] Interseção atual das cópias [nao verificado].
-
-**Perguntas de lei**
-
-1. Folga manual de vínculo antigo pode determinar a paridade dos outros dias do novo vínculo 12x36/24x48? L-022 trata paridade da foto, L-023 trata complementação do ciclo, ambas sem tratar proveniência entre vínculos. CORTES:567 decide o fato de um dia, :490/493 escolhem o vínculo, :660/716 corrigem o dia e :718 ordena atos humanos. Nenhuma explicita extrapolação de fase entre vínculos. [app/docs/LEIS.md:73-74; app/docs/CORTES.md:490,493,567,660,716,718]
-2. Caso contrafolga signifique retirar, no vínculo novo, a folga manual ainda gravada no antigo, a retirada revoga o fato pessoal? Os cortes :567, :716 e :718 definem validade, alcance e ordem de decisões humanas, sem definir o registro alvo dessa retirada. L-007 exige trilha e L-020 protege a célula. [app/docs/CORTES.md:567,716,718; app/docs/LEIS.md:65,71] Caso signifique decisão humana explícita de trabalho, :718 responde a pergunta.
-
-## 19/12 17:51 · sessao 62dbca43c2fa · - · - · origem=Ronald (tmux)
-
-**MESA-BOTOES-CEGOS-SEM-TRATADOR: achado confirmado.**
-
-1. Os botões **Aplicar correção sugerida** e **Apagar** continuam enviando as ações `confirmar_correcao_pergunta` e `apagar_pergunta_cega`, respectivamente, ao modal (`app/templates/chamados/partials/modal_fio.html:188-204`). A URL chama `modal_fio_colaborador` (`app/chamados/urls.py:42`), cuja view encaminha o POST para `processar_post_fio` (`app/chamados/views.py:986-989`). Nenhum verbo está na porteira da supervisão (`app/chamados/services/fio.py:818-819`). Ambos chegam ao retorno `"Nada a fazer."` (`app/chamados/services/fio.py:981-1019`). Os testes existentes simulam gravação/exclusão direta, sem exercitar o POST (`app/chamados/tests/test_corrigir_pergunta_cega.py:54-74`).
-
-2. O alcance atual inclui perguntas `saida_sem_entrada` ou `orfao_14h` sem data no texto e sem resposta vigente, listadas em cartão com disputa e permissão de atuação (`app/chamados/templatetags/chamados_extras.py:6-11`, `app/templates/chamados/partials/modal_fio.html:125,188`). O anexo cita o chamado 36687. Quantidade atual e cliques efetivos [nao verificado]. A consulta ORM reproduzindo carga, autorização e resposta vigente e contando pessoas e pessoas-dia foi encaminhada ao agente principal.
-
-3. O gerador atual já busca a data da grade e recusa criar pergunta quando não consegue produzir texto (`app/chamados/services/disputa_emissao.py:365-387`). O catálogo ainda admite literal de data inválido (`app/chamados/catalogo/query.py:62-66`). Aviso e retirada dos botões removem a promessa enganosa. Corrigir o estoque exige a porta de domínio (`app/docs/LEIS.md:59,65`).
-
-4. A linha segue registrada (`app/docs/BACKLOG.md:2176`). A medida foi arquivada (`app/docs/BACKLOG.md:2175`). Há classe relacionada em CHAMADO-PRESO-CLASSE-PORTAS-2611, fatia do ESCRITOR-UNICO-DE-CHAMADO E2 incompleto (`app/docs/BACKLOG.md:850-851`, `app/docs/RELATO.md:12696`). Absorção literal desta cura em CORTES [nao verificado]. O mesmo tipo de omissão já foi tratado para recusar e corrigir respostas (`app/chamados/services/fio.py:813-819,898-912`).
-
-5. Obra pequena a média. Reutilizar a porta do fio, autorização, vínculo pergunta/cartão e releitura sob a trava do colaborador (`app/chamados/services/fio.py:818-881`, `app/chamados/models.py:3239-3259`). Corrigir pela autoridade do dia e pela data civil da ponta (`app/chamados/services/fio.py:40-95`, `app/chamados/models.py:3676-3685`). Retração de ocorrência comprovadamente inválida conserva a pergunta e registra ator, instante e motivo (`app/chamados/models.py:2441-2486,2499-2508,2546-2564`). Usar trilha estrita no mesmo atomic (`app/core/observ.py:94-110,137-141`). RED via POST de cada formulário real, verificando efeito, trilha, recusa de data incerta, autorização, corrida de resposta e rollback quando falha a auditoria. A lei aplicável é L-007 e L-123 (`app/docs/LEIS.md:65,146`).
-
-Uma porta irmã merece o censo. `aplicar_declaracao_texto` posta no modal (`app/templates/chamados/partials/modal_fio.html:138-145`), mas seu tratador está na página de detalhe (`app/chamados/views.py:511-514`). Incidência [nao verificado].
-
-## 19/12 17:51 · sessao 2111a593cbcc · - · - · origem=Ronald (tmux)
-
-### [nome]-VIEW-EMPRESAS-VISIVEIS
-
-**1. Já faz? Parcialmente.** Feriado ainda carrega o colaborador por PK sem restrição de empresa ou usuário e chama o escritor da célula. O dia precisa ser feriado com célula de folga. `app/ponto/views.py:3624–3650`, `app/colaboradores/services/calendario.py:879–881`.
-
-`empresas_visiveis()` é um filtro global da interface: empresa ativa, excluindo CNPJ iniciado por `11222333`. O escopo por usuário é independente e existe em `get_colaboradores_visiveis(user)`: supervisão limitada às empresas dos setores ativos do usuário, supervisor de posto limitado aos postos vinculados, perfis administrativos amplos veem todos. `app/colaboradores/queries.py:78–87`, `app/colaboradores/mixins.py:200–265`.
-
-A permissão para editar escalas é atribuída por padrão à supervisão e TI. Superuser passa e outras permissões podem ser concedidas na gestão. A falha alcança empresas ocultas e colaboradores fora do escopo de supervisão. Permissões efetivas na produção [nao verificado]. `app/colaboradores/mixins.py:322–331,355–387`, `app/core/views_quadro.py:21–45`.
-
-Censo da família imediata:
-
-- Escritas sem ambos os recortes: Resolver dia, regularizar, flip, retratar e desfazer retratação. `app/ponto/views.py:3512–3566,3434–3468`, `app/colaboradores/views.py:3119–3156`.
-- Leituras sem ambos: calendário, detalhe, painel de vínculo, cadastro, fechamento e geolocalização. `app/colaboradores/views.py:2082–2117,512–522,269–275,1021–1045`, `app/ponto/views.py:987–1027,3420–3430`.
-- Drawer diagnóstico já aplica escopo do usuário, mas ainda falta filtro global de empresa. `app/colaboradores/views.py:3104–3114`.
-- Par Relâmpago já exige os dois filtros. `app/ponto/services/par_relampago_na_lista.py:407–409`.
-
-**2. Quanto afeta?** Pessoas e dias efetivamente atingidos [nao verificado]. Contagem ORM proposta do universo oculto e das edições de feriado sobre alvos atualmente ocultos:
-
-```python
-from colaboradores.models import Colaborador
-from colaboradores.queries import empresas_visiveis
-from escala.models import CelulaDia
-from core.models import LogAuditoria
-
-ocultos = Colaborador.objects.exclude(empresa__in=empresas_visiveis())
-dias = CelulaDia.objects.filter(colaborador__in=ocultos)
-ocultos.count(), dias.count()
-
-trilha = LogAuditoria.objects.filter(
-    acao='editar_dia',
-    modelo='CelulaDia',
-    valor_depois__motivo__startswith='feriado vira dia de trabalho: ',
-    valor_antes__trabalha=False,
-    valor_depois__trabalha=True,
-)
-alterados = dias.filter(pk__in=trilha.values('objeto_id'))
-alterados.values('colaborador_id').distinct().count()
-alterados.values('colaborador_id', 'data').distinct().count()
-```
-
-`app/colaboradores/models.py:321`, `app/escala/models.py:1839–1849,1994`, `app/core/models.py:295–307`, `app/ponto/views.py:3649`, `app/ponto/portas/celula.py:761–769`.
-
-**3. Origem.** Validação de cadastro ou aviso não impede carregar PK fora do alcance. A guarda cabe antes de carregar a pessoa na porta da interface. `app/ponto/views.py:3631`, `app/ponto/services/par_relampago_na_lista.py:407–409`.
-
-**4. Classe.** Continua registrada em `app/docs/BACKLOG.md:2209`. UI-EMPRESA-OCULTA-POR-PK é correlata e tem medida declarada para retrato/preferência, especificamente. `app/docs/BACKLOG.md:2654`, `app/docs/RELATO.md:9693`. ESCOPO-POR-BASE está em curso para recorte por postos, sem prova de absorção de [nome]. `app/docs/BACKLOG.md:2915`, `app/docs/RELATO.md:8783–8784,8877`. Leis pertinentes `app/docs/LEIS.md:60,65,69`. Corte específico em CORTES [nao verificado].
-
-**5. Desenho proposto.** Reaproveitar a interseção de `get_colaboradores_visiveis(user)` com `empresas_visiveis()` em `app/colaboradores/mixins.py`, consumir nas portas irmãs em `app/colaboradores/views.py` e `app/ponto/views.py`. `editar_dia` conserva a responsabilidade de escrever célula, trilha e efeitos posteriores. `app/ponto/portas/celula.py:749–788`.
-
-RED proposto: empresa de diagnóstico ativa, empresa inativa e empresa normal fora do setor do supervisor, cada uma aberta por PK em leitura e escrita. Exigir recusa e ausência de alterações na célula e na trilha. Controle positivo com empresa normal autorizada. `app/ponto/views.py:3631–3650`, `app/ponto/portas/celula.py:749–772`.
-
-## 19/12 17:51 · sessao 82bd2e77e805 · - · - · origem=Ronald (tmux)
-
-**ADMIN-FECHA-SEM-MOTIVO — achado confirmado.** A porta aceita resolução vazia, e o escritor registra estado, autor e via sem exigir motivo. A porta irmã `DisputaSupervisao.admin_encerra` já exige motivo escrito. A cura pode aproveitar esse padrão, o escritor existente e `LogAuditoria`, sem migration. (app/chamados/models.py:505–511,327–337,2410–2420; app/docs/LEIS.md:65)
-
-Dado fornecido registra 18 dias históricos. Alcance atual [nao verificado]. A consulta ORM e o desenho com RED foram encaminhados ao agente principal.
-
-**VETO-ATO-HUMANO-MOSTRA-E-TRILHA — achado confirmado.** A reabertura humana ignora a consulta do veto e a trilha específica da exceção. Desarquivamento, disputa administrativa e reabertura de competência possuem trilhas próprias que omitem o veto. A assinatura de reabertura implementada para desligados também não contém o veto da régua. (app/chamados/models.py:1442–1445,1492–1498,1544–1558; app/chamados/views_arquivar.py:79–101; app/chamados/services/acoes_disputa.py:275–293; app/chamados/services/competencia_trancada.py:288–301; app/chamados/services/trilha_reabertura.py:29–42)
-
-O vigia existente permite contar chamados, pessoas e dias atualmente vetados mediante o juiz canônico. Quantidade e origem humana efetiva [nao verificado]. A obra permanece registrada como complemento da O261. (app/ponto/services/furos_vetados.py:88–114; app/docs/BACKLOG.md:1174,1184; app/docs/CORTES.md:563)
-
-## 19/12 17:50 · sessao 0161de76ab4d · - · - · origem=Ronald (tmux)
-
-### Censo de FolgaDia
-
-Quatro funções gravam diretamente `FolgaDia`:
-
-- `_gerar_foto_folgas_no_ato` materializa o calendário no vínculo recebido, preservando registros manuais. `app/escala/folgas.py:179-235`.
-- `lancar_folga` cria folga manual no vínculo recebido, com veto de precedência. `app/escala/folgas.py:318-362`.
-- `_foto_do_dia` cria, altera, remove ou transforma foto de calendário em manual no vínculo recebido. Usada pelas portas de alteração e aplicação em lote. `app/escala/folgas.py:364-385,422-472`.
-- `reparentar_folga` muda a FK da folga manual para o vínculo escolhido pela juíza quando a origem deixou de cobrir o dia e o destino está desocupado. Sem destino ou com destino ocupado, conserva o registro e deixa trilha. `app/escala/folgas.py:520-576`.
-
-Entradas dessas portas incluem Plano de Folgas, declaração pelo chat e aceite de folga, atribuição individual ou coletiva de calendário, edição de calendário, materialização periódica e comando de reparentamento. `app/escala/views_plano_folgas.py:146-175,209-250`; `app/core/intake.py:78-79,92-93`; `app/ponto/services/declarar_dia.py:56-58,179-194`; `app/chamados/services/validacao.py:541-596`; `app/colaboradores/views.py:227-253`; `app/escala/views.py:620-647`; `app/escala/folgas.py:620-690`; `app/escala/management/commands/lavrar_foto_folgas.py:160-170`; `app/escala/management/commands/reparentar_folgas.py:19-37`.
-
-### Ciclo de vida
-
-- Troca, criação e correção de datas por `save()` acionam o signal que tenta migrar folgas manuais. O signal captura exceções e registra falhas. `app/colaboradores/services/vinculo.py:230-329,1002-1019`; `app/escala/signals.py:18-31,185-207`.
-- Encerramento individual usa `save()` e dispara a migração se mudar datas. Fechamento em lote e reabertura de vigência impossível utilizam `update()` e regeneram células futuras, sem chamar a migração. `app/colaboradores/services/vinculo.py:669-694,758-781,854-895`.
-- Reparentamento mantém folga de calendário no vínculo original. No passado anterior à competência corrente, o alcance da migração é o rejulgamento do mês que saiu do defeito. `app/escala/folgas.py:533-536,563-575`.
-- Exclusão de vínculo elimina suas folgas por CASCADE. Exclusão de calendário deixa `calendario_origem=None` por SET_NULL. Reversão de snapshot e desfazimento de ajuste podem excluir vínculos. `app/escala/models.py:1740-1764`; `app/colaboradores/services/vinculo.py:1033-1072,1157-1189`.
-
-### Leitores
-
-O censo das consultas diretas encontra cálculo e defeito mensal do vínculo, carga por período, Plano, prévia e reconciliação do calendário, vigia de fase, diagnóstico, relatório de limbo, auditor C5, precedência e reparentamento. `app/escala/models.py:1396,1436,1460,1506-1509`; `app/escala/alimentacao.py:83-107`; `app/escala/views_plano_folgas.py:76-99`; `app/escala/folgas.py:94-122,194-213,348-381,546-585,713-775`; `app/escala/services/fase_conflitante.py:65-86`; `app/ponto/services/diagnostico_escala.py:89-104`; `app/relatorios/furos.py:78-108`; `app/chamados/management/commands/auditar_invariantes_chamados.py:1547-1586`; `app/ponto/precedencia.py:226-271`; `app/escala/management/commands/reparentar_folgas.py:28-35`.
-
-A prévia do Plano requer preservação da simulação em memória, pois acrescenta e retira dias ainda não gravados antes de chamar o cálculo. `app/escala/folgas.py:725-742`. O C5 ainda aplica regra própria, excluindo exportadas, e pode contar foto de calendário do vínculo velho. `app/chamados/management/commands/auditar_invariantes_chamados.py:1564-1584`.
-
-_5154 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5159 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
