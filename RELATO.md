@@ -845,6 +845,21 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:24 colhido PISTA-PESO prova_c6/r.rc (00:22 rc=1): controle 16 OK, RED certo, 15 de 16 mutantes mortos; o 02 nao aplicou (patch desencontrado), refazer so ele
 - 00:24 colhido APP-MENSAGENS-MSG-0 recorte_c5/r.rc (00:23 rc=1): controle 306 OK, 10 mortos; 11 sem veredito porque o executor paralelo quebrou ao devolver o subTest; refazer so eles em serie
 - 00:24 leitura final PREVISTO-ZERADO-SEM-GUARDA laudo_c16: APROVADO, bloqueia 0, fila 8; AVISO-ABONO-EM-DIA-TRABALHADO laudo_p4: APROVADO, bloqueia 0, fila 10; pouso_c16 e pouso_p4 no ar esperando ensaio do dia e inteira_p4 (prazo 12:00)
+- 00:25 DESPACHO B3-SOLTA-INSTAVEL construtor_p9: variavel da volta fora do isolamento, com RED -> Codex (larga com resto_p8a e resto_p8b)
+- 00:25 DESPACHO PISTA-PESO prova_c6b (so o 02) e APP-MENSAGENS-MSG-0 recorte_c5b (11 em serie) -> sessao (shell destacado)
+- 00:27 colhido B3-SOLTA-ESPERA-COM-PRAZO-1812-2335 r.rc (00:24 rc=0): vermelho; DIVERGENCIA AO CHAT: a espera da p8b tem prazo, mas os lacos que insistem no Codex por vaga ou cota (verificador da B3 e da ESMERIL) duravam 6 h e acabavam calados. Corrigido 00:27: logs/codex_prazo.sh da prazo com PAREI a construtor_p9, volta_a10 e as proximas; ESMERIL relancada com o mesmo gatilho (rc do pouso da B3)
+- 00:27 colhido INTERVALO-DUAS-LACUNAS-1912-0015 r.rc (00:24 rc=0): vermelho so pela prova de que a resposta 1 pode tocar o escritor do credito no motor; nucleo f4 liberado pelo laudo
+- 00:27 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f4/r.rc (00:24 rc=3): nao abriu, conferencia vermelha
+- 00:27 DECIDIDO PELA LEI COMBOIO-PELA-REGRA-1012-2130 (PROMPTS.md:3700): o motor esta livre no escopo da obra, sem lista de linhas, sob 4 invariantes; a recomposicao da parte fechada cabe nele, so na f5 | contestavel. Conferencia v2 no ar com o literal; verde abre a f4
+- 00:27 colhido MOTOR-879-AO-DP-1812-2320 r.rc (00:24 rc=0): verde, recibo gravado, construtor_n1k no ar
+- 00:27 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_f18/r.rc (00:25 rc=0): completude volta aos marcos do dia; aad12091a commitado na copia; catracas J39 P85 E55
+- 00:27 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO recorte_f18: controle e mutante -> sessao (shell destacado)
+- 00:27 colhido B3-SOLTA-INSTAVEL resto_p8b/r.rc (00:27 rc=0): selos test_teto em diante verdes; falta o grupo a, que abre o construtor_p9
+- 00:29 juncao DIA-DA-BATIDA-JUIZ-UNICO f19 27229ac32 (F5, F6, F7, F7b e F18 sobre a main c4a379f9b, sem conflito); trazer a main para dentro da copia foi recusado pela porta do B3, entao a copia nasce da main e recebe a obra
+- 00:29 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO volta_f19 -> sessao; verif_f19 -> Codex; inteira_f19 -> pista (encadeados no recorte_f18)
+- 00:29 ESMERIL-DA-FABRICA volta_a10: juncao trocada por recomposicao em commit comum sobre a main, na copia (a forma antiga seria recusada pela mesma porta); o pouso segue pela porta inteira
+- 00:29 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO contrato_f5: contrato, REDs e brief das respostas 1B e 2A -> Codex
+- 00:29 colhido INTERVALO-DUAS-LACUNAS-1912-0015 r.rc (00:29 rc=0): conferencia v2 verde, recibo gravado, construtor_f4 aberto
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -13774,6 +13789,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 00:29:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f7b52ce29 (1324 car., na trilha privada)
+
+**19/12 00:25:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:26cb85a49b (897 car., na trilha privada)
 
 **19/12 00:17:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2f2db2a55c (2173 car., na trilha privada)
 

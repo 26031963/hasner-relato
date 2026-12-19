@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:25** · publicado em **19/12/2026 00:26** (UTC-3)
+> Ultima resposta processada: **19/12/2026 00:29** · publicado em **19/12/2026 00:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 00:29 · sessao 23108f572166 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: verde | proximo: liberar f4 e preparar contrato e REDs da f5 | onde: app/docs/PROMPTS.md:3700
+
+### A. Conferência
+
+- **365 dias:** 86+103+176, sendo 338 comparáveis e 27 pendentes. Confere. (`x_1_custo.txt:28-29,80-81,132-133`, conforme x_3).
+- **2.853 dias:** 971+1.026+856. Diferença entre distribuições de 103.041,6 minutos de adicional noturno exportável. Confere. (`x_1_custo.txt:241,411,572`, conforme x_3).
+- ESPELHO-ONLINE está na linha 699 da cópia e na 709 do vivo fornecido. O conteúdo coincide. A divergência de endereço é inócua. O corte autoriza o recálculo e seu encaminhamento ao DP. A escolha B está expressamente autorizada pelo novo aval. (`app/docs/CORTES.md:699`, `x_2_registros.md:2-3`, `x_1_aval.txt:2`).
+- As linhas 3–4 do RELATO da cópia divergem das citadas. RELATO vivo, laudo original, hash efetivo, dados brutos e exportada intocada [nao verificado]. Isso impede certificar a entrega, sem impedir a construção autorizada.
+
+### B. Execução
+
+Cabe concluir o oráculo na f4, conservar as classes pendentes e implementar ambas as respostas na f5, com REDs próprios. A ordem respeita a autonomia da esteira. (`CLAUDE.md:193-203`, `x_2_registros.md:6,14`, `x_4_brief_do_construtor.md:6-17`).
+
+Cabe retirar o contador adicional de execução da L-084, preservando a prova da decisão financeira única. (`app/ponto/tests/test_intervalo_nucleo_motor_f2.py:323-339`, `app/docs/CORTES.md:767`).
+
+### C. Lei e autorização
+
+**A correção de x_2 resolve o impedimento da v1.** O `!` integral de 10/12 autoriza o motor dentro do escopo da obra, sem lista de linhas. A resposta 1 inclui expressamente a recomposição do crédito. O escritor em `:2909-2929` pode transportar déficit e noturno da decisão do juiz na f5. (`x_5_comboio_literal.txt:1`, `x_1_aval.txt:2`, `x_2_registros.md:10-13`, `app/ponto/motor_calculo_v2.py:2909-2929`).
+
+As duas respostas são compatíveis com as leis lidas:
+
+- **R3:** crédito exclusivamente dos pares fechados, rotulado, sem saída presumida ou pagamento duplicado. (`app/docs/PROMPTS.md:1356-1358`).
+- **L-031/L-032:** desconto cadastral incidente. A expressão «só pela flag» aplica-se ao intervalo não batido. O complemento posterior exige indenizar o déficit batido a menor independentemente da flag. (`app/docs/LEIS.md:79-82`).
+- **L-097:** preservar trabalhado e noturno da cauda e classificar a HE conforme autorização. (`app/docs/LEIS.md:117`).
+- **L-099:** pendências sem composição segura vão ao admin, com dono e motivo. (`app/docs/LEIS.md:124`).
+
+A autorização técnica fecha. A execução continua condicionada a zero derivação própria da pausa no motor. (`app/docs/CORTES.md:767`).
+
+### D. REDs mínimos da f5
+
+Valores em minutos. Cadastro com B1 elegível quando indicado, sem prorrogação noturna. Nos casos abertos, a geometria deve estar confirmada pelo juiz.
+
+| Resposta | Cadastro e batidas | Esperado |
+|---|---|---|
+| 1 | 07–19, pausa 12–13, E07 S14 E15, B1 | T360, I0, aberto |
+| 1 | 07–19, devido 60, E07 S12 E12:20 S15 E16, gozo reconhecido de 20 | T460, I40 uma vez |
+| 1 | 07–19, somente E07 | T0, aberto |
+| 1 | 19–07, pausa 23–00, E19 S02 E03, B1 | T360, I0, noturno de relógio180, aberto |
+| 2 | 19–07, duração 60, E19 S07 | T660, base660, noturno420, I0 |
+| 2 | Mesmo cadastro, E19 S08, janela ligada, HE sem autorização | T720, base660, cauda60 pendente, noturno420, I0 |
+| 2 | 22–05, duração 60, E22 S05 | T360, noturno360, I0 |
+
+Fundamento dos valores (`app/docs/LEIS.md:79-86,117,154`, `app/docs/PROMPTS.md:1356-1358`, `x_1_aval.txt:2-3`).
+
+Guarda adicional obrigatória para col749, cadastro 10:40–19, pausa 14–15, E11:08 E15:32 S16:59 E20:02. Enquanto pendente, T351, crédito zero e conflito contado uma vez. (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:221-232`).
+
+**Pronto verificável** pela bateria L-114, sete casos c71, mapa com zero derivações próprias, identidade da decisão motor/oráculo, DIFF 10/11/12 por rubrica e dono, inteira e opus final. Execução dessas provas [nao verificado]. (`app/docs/LEIS.md:159`, `app/docs/CORTES.md:767`, `app/docs/PROMPTS.md:3700`).
+
+**perguntas de lei: 0** (`x_1_aval.txt:2-3`, `x_5_comboio_literal.txt:1`).
 
 ## 19/12 00:25 · sessao 6453215faff9 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1892,59 +1944,4 @@ Ocorrências efetivas desses saldos [nao verificado].
 
 Resultado dos 365 jobs, produção e certificação integral [nao verificado].
 
-## 18/12 23:27 · sessao 5561144098cc · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e verificação opus | onde: bin/tests/test_disjuntor.sh:2699
-
-**B12 — Cura aplicada.** O mutante `freio-religado-agent` passou a usar `ler_cota(time.time(), raiz)`, religando o freio gradual com um relógio válido. Alterei somente `bin/tests/test_disjuntor.sh:2699`.
-
-### RED observado
-
-Executei `b4_sem_freio` com a cota de 97%, sem ESCADA, numa cópia temporária (`bin/tests/test_disjuntor.sh:1163-1168`).
-
-```text
---- controle ---
-caso b4_sem_freio rc=0
-FALHA na trilha: 0
-
---- mutante ---
-caso b4_sem_freio rc=1
-FALHA na trilha: 0
-NEGOU DISJUNTOR B4: cota alta
-NameError ausente
-+ return 1
-```
-
-A resposta `deny` do PreToolUse derrubou a asserção `_passa` pelo freio religado (`bin/tests/test_disjuntor.sh:139-142`).
-
-### D2 — Mutantes conferidos
-
-Examinei as 242 declarações e compilei os 44 mutantes pertinentes em memória. A análise de escopo encontrou zero referências a nomes globais indefinidos (`bin/tests/test_disjuntor.sh:2697-3094`).
-
-| Corpo | Mutantes | Referência em `bin/tests/test_disjuntor.sh` |
-|---|---|---|
-| `b4_decide` | freio-religado-agent | 2697 |
-| `_codex_decide_um` | freio-religado-codex, anexo-cheio-passa | 2700, 2809 |
-| `_b4_so_aviso` | b4-aviso-calado, escada-aviso-arredonda | 2704, 2787 |
-| `escada` | escada-cota-limiar-estrito, escada-cota-ilegivel-arma, escada-cota-sem-ramo, escada-cota-igual, escada-sem-palavra | 2730-2735, 2794 |
-| `_b4_transicao` | escada-desde-antes-da-trava, escada-le-b3, escada-muda-b3, escada-rearme-agent, escada-rearme-stop, escada-cota-rele-agent, escada-cota-rele-stop, escada-stop-aviso-calado, escada-observa-fora-trava, escada-stop-desarma-medida-velha, escada-aviso-apos-estado, escada-descarte-gravou, escada-so-desarma-legivel, escada-apaga-estado | 2737-2786 |
-| `b4_stop` | escada-stop-sem-guarda, escada-desde-entrada, escada-handoff-antigo | 2726, 2736, 2740 |
-| `_com_estado` | escada-estado-regrava, B3-gravou-mente, B3-anuncia-hook-calado, P13-estado-vira-vazio, P13-gravacao-derruba | 2749, 2901, 2971, 3013-3016 |
-| `_pretool` | final-sem-obra-passa, b1-handback, P5-diff-cala-tudo, v2-verificador-nao-varre, v2-commit-nao-varre, v2-ff-passa | 2711, 2848, 2988, 3074-3079 | [nao verificado]
-| `ler_cota_e_reset` | P6-nan-na-cota | 2991 |
-| `_fala_humana` | escada-le-harness, escada-le-tool-result | 2796-2797 |
-| Demais afetos ao B4 | freio-religado-estado, escada-cota-limiar-99, escada-qualquer-lugar | 2703, 2729, 2795 |
-
-### Selo integral
-
-- Parte 1 — rc 0, 229 jobs, 141 s.
-- Parte 2 — rc 0, 136 jobs, 92 s.
-- **365 de 365 jobs**, com ambos os selos reportando OK (`bin/tests/test_disjuntor.sh:3168-3179`).
-
-D3 atendida pelo diff de uma única linha. F1–F8 seguem na fila (`bin/tests/test_disjuntor.sh:2699`).
-
-Removi o cache gerado durante a execução do selo apesar de `PYTHONDONTWRITEBYTECODE=1`. A busca final por `__pycache__` retornou vazia. Origem exata do cache [nao verificado].
-
-Certificação formal pelo Code e opus final [nao verificado].
-
-_4634 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4635 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
