@@ -1,7 +1,96 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:53** · publicado em **19/12/2026 04:53** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:57** · publicado em **19/12/2026 04:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:57 · sessao b9338f63e5bb · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: corrigir o escopo de acesso e repetir os REDs HTTP | onde: app/colaboradores/views.py:3107
+
+## 1. Autoridade — conforme
+
+- A entrega consulta `vinculos_dos_dias` uma única vez, incluindo ambas as extremidades da janela. A decisão de abertura do calendário usa exclusivamente os tipos dos vínculos devolvidos pela autoridade. `app/colaboradores/services/drawer.py:119-128`.
+- A vigência é inclusiva. Sem geradora, vence o vínculo ativo mais recente que cobre o dia. Com geradora válida, prevalece o vínculo que gerou a célula. `app/escala/alimentacao.py:213-225,281-298`.
+- A janela invertida conserva a condição da MAIN, conforme D4. Na implementação atual, o piso é limitado a hoje e a competência corrente contém hoje. `app/colaboradores/services/drawer.py:106-118`, `app/ponto/services/espelho.py:44-51`, `app/ponto/janelas.py:36-45`.
+
+**Ressalva sobre a troca normal:** o produtor encerra o vínculo anterior em D−1 e o novo começa em D. O piso visual pode excluir D−1. Portanto, uma troca normal para personalizado sem blocos pode continuar sem calendário. A MAIN já apresenta esse comportamento e D4 determina a conservação do piso. O teste E exercita especificamente a sobreposição inclusiva. `app/colaboradores/services/vinculo.py:241-247`, `app/ponto/services/espelho.py:44-51`, `app/colaboradores/tests/test_drawer_caracterizacao.py:155-192`.
+
+## 2. Leitores
+
+| Leitor | Resultado da conferência |
+|---|---|
+| View do diagnóstico | Consome diretamente `contexto_drawer`. `app/colaboradores/views.py:3105-3110` |
+| Casca da gaveta | Aceita `cal=None` e apresenta o rótulo independentemente da grade. `app/templates/colaboradores/partials/_drawer_diagnostico.html:3-7,32-39` |
+| Calendário do perfil | Consome `contexto_calendario` diretamente. `app/colaboradores/views.py:2081-2116` |
+| Ficha | Possui leitura própria do vínculo vigente. `app/colaboradores/services/ficha.py:121-129` |
+| Componente compartilhado | As cascas usam a mesma grade, nos layouts fita e mês. `app/templates/colaboradores/partials/_drawer_diagnostico.html:37`, `app/templates/colaboradores/calendario_partial.html:72` |
+
+A combinação de rótulo atual vazio com calendário histórico é compatível com D1 e D2. O envelope de retorno aceita filtros vazios quando `cal=None`. `app/core/templatetags/nav_extras.py:60-72`.
+
+### BLOQUEIA 1 — Ampliação da exposição de dados entre empresas
+
+A rota do diagnóstico exige autenticação e busca o colaborador por PK, sem aplicar o escopo de colaboradores visíveis. Esse escopo já existe e restringe a supervisão às suas empresas e o colaborador comum à própria pessoa. `app/colaboradores/views.py:3104-3110`, `app/colaboradores/mixins.py:238-267`.
+
+**Contraexemplo:** usuário comum da empresa A consulta o diagnóstico de um colaborador da empresa B cujo vínculo terminou há 14 dias, dentro da janela. Na MAIN, esse encerramento impedia a abertura da grade. Na entrega, a grade pode revelar marcações históricas anteriores aos sete dias já exibidos. `app/colaboradores/services/drawer.py:24-30,40-42,121-136`, `app/templates/colaboradores/partials/_calendario_grade.html:141`.
+
+**Produtor existente:** a porta de desvinculação grava o encerramento, assim como o fluxo de desligamento. `app/escala/views.py:490-505`, `app/colaboradores/services/desligamento.py:232`.
+
+A falha de autorização já existia na MAIN. O dado histórico adicional exposto é consequência da entrega. Ocorrência efetiva de acesso indevido em produção [nao verificado].
+
+### FILA 1 — Controle de retratação sem motivos
+
+A grade oferece retratação de marcações, mas o contexto da gaveta não fornece `motivos_retratacao`. O servidor exige um motivo válido. Um gestor pode abrir o formulário de uma batida histórica e encontrar o seletor vazio. A MAIN já apresentava essa deficiência nos calendários que abria. `app/templates/colaboradores/partials/_calendario_grade.html:141`, `app/colaboradores/services/drawer.py:153-174`, `app/ponto/services/retratar_humano.py:175-183`.
+
+## 3. Ativo fora da janela — conforme
+
+Com início em `_fim + 1 dia`, o vínculo ativo continua fornecendo o rótulo atual, mas nenhum dia da janela lhe pertence. `cal=None` e aviso falso cumprem D1–D3. A alteração em relação à MAIN é intencional e está coberta pelo RED. `app/colaboradores/services/drawer.py:28-38,119-128`, `app/colaboradores/tests/test_drawer_caracterizacao.py:203-214`.
+
+## 4. Custo
+
+| Caminho | Variação estrutural |
+|---|---|
+| Calendário presente antes e depois | +2 a +3 consultas |
+| Calendário ausente antes e depois | +3 a +4 consultas, mais uma se a empresa precisar ser carregada |
+| Calendário passa a aparecer | Custo anterior, acrescido da execução do calendário |
+| Calendário deixa de aparecer | +2 a +3 consultas, descontado o custo do calendário dispensado |
+
+A autoridade executa uma consulta às células, uma aos vínculos candidatos e, quando necessário, outra às geradoras faltantes. O piso custa uma consulta. `app/escala/alimentacao.py:76-79,149-162,364-370`, `app/ponto/services/espelho.py:44-51`, `app/colaboradores/services/drawer.py:107-124`.
+
+### FILA 2 — Consultas por dia preexistentes na grade
+
+A nova decisão de abertura possui custo constante em consultas. O calendário compartilhado consulta a trilha de inversões por dia com batida. Assim, abrir uma grade histórica de dez dias com marcações pode acrescentar dez consultas dessa espécie. A MAIN já tinha esse custo quando montava a grade. `app/colaboradores/services/calendario.py:722-731`, `app/ponto/services/flip_batida.py:77-89`.
+
+O teste F isola corretamente o custo da nova decisão, mantendo o calendário dispensado. O total efetivo de consultas HTTP com calendário aberto permanece [nao verificado]. [nao verificado]
+
+## 5. Testes [nao verificado]
+
+- A, B, C e D exercitam as expectativas do brief pela porta HTTP, incluindo a ausência de batidas e a falta de vigência declarada. `app/colaboradores/tests/test_drawer_caracterizacao.py:68-103,125-153`.
+- E distingue candidato, vínculo escolhido e geradora fora da vigência. `app/colaboradores/tests/test_drawer_caracterizacao.py:155-192`.
+- F verifica chamada única, conjunto completo de dias e igualdade das contagens. A captura de `perguntas` por argumento default mantém o registro da iteração correspondente. `app/colaboradores/tests/test_drawer_caracterizacao.py:233-250`.
+- As asserções antigas de caracterização foram conservadas no diff fornecido. `app/colaboradores/tests/test_drawer_caracterizacao.py:73-115`.
+
+### FILA 3 — Relógio solto nos testes [nao verificado]
+
+O serviço preserva um único instante para a janela e entrega esse mesmo instante ao calendário. `app/colaboradores/services/drawer.py:24-25,135-136`.
+
+Os testes capturam `cls.hoje` durante a preparação, enquanto a requisição consulta o relógio real. Contraexemplo: preparação no dia 20 e execução após a meia-noite do dia 21, quando muda a competência. As datas esperadas pelo teste F podem divergir da janela real. A MAIN já utilizava datas relativas ao relógio real. `app/colaboradores/tests/test_drawer_caracterizacao.py:40,56,225-250`, `app/ponto/janelas.py:36-45`.
+
+O placar fornecido registra 59 testes de controle aprovados, seis falhas no RED e a morte dos quatro mutantes. Execução independente, motivos exatos das falhas, comparação integral entre a1 e a2 e suíte inteira [nao verificado]. [nao verificado]
+
+## 6. Classes de reprovação
+
+| Classe | Parecer |
+|---|---|
+| Segundo juiz | Ausente na nova decisão. `app/colaboradores/services/drawer.py:121-127` |
+| Segundo escritor | Ausente no trecho alterado. `app/colaboradores/services/drawer.py:106-136` |
+| Derivação paralela de dinheiro | Nenhuma introduzida. As rubricas seguem a linha lavrada. `app/colaboradores/services/calendario.py:769-773` |
+| `except` que engole | Nenhum introduzido na nova decisão. `app/colaboradores/services/drawer.py:106-136` |
+| Vínculo de outro colaborador | A autoridade agrupa os vínculos pelo colaborador proprietário e consulta somente o balde correspondente. `app/escala/alimentacao.py:152-162,366-370` |
+| Dado de outra empresa | **Bloqueio 1**, pela ampliação da exposição na porta HTTP. `app/colaboradores/views.py:3107` |
+
+**Parecer:** a alteração da autoridade satisfaz D1–D4. O bloqueio está na exposição do calendário histórico pela rota sem controle de escopo. `app/colaboradores/services/drawer.py:106-136`, `app/colaboradores/views.py:3107`.
+
+A identidade Git da cópia e a confirmação independente do hash da MAIN permanecem [nao verificado]. A comparação utilizou o código disponível e o diff fornecido.
 
 ## 19/12 04:53 · sessao 2ba81e9407d5 · LASTRO-FAIXA-SEM-DEFAULT · construtor · origem=Code
 
@@ -2398,14 +2487,4 @@ A obra fica bloqueada para pouso até fechar a D1. O quantitativo de produção 
 
 **Registro:** leitura exclusiva, sem alteração de arquivos, execução de testes ou acesso a banco e logs. Hash Git independente [nao verificado]. [nao verificado]
 
-## 19/12 04:04 · sessao 6f2ff8d0fa98 · - · - · origem=Ronald (tmux)
-
-ABONO-LE-O-CATALOGO passa na ENTRADA-DE-OBRA. Soma 68 colaboradores por competência, 984 dias e 676.495 minutos medidos em x3. A derivação ainda abona qualquer ausência, em `app/ponto/services/dia_pago.py:430-431`, e a prontidão repete o defeito em `app/folha/export.py:1276-1277`.
-
-A cura deve transportar o efeito do catálogo pela cobertura da folha, grade, ata e leitura existente, em `app/escala/utils.py:1304-1345`, `app/ponto/services/cartorio.py:763-808` e `app/escala/services/leitor_celula.py:547-576`. Esses caminhos não estão entre os ocupados informados. A competência guardada conserva a foto pela lei L-092 e pelo contrato de `retratar_exportada`, em `app/ponto/services/dia_pago.py:440-495`.
-
-PAR-NAO-ADJACENTE também tem defeito demonstrável na transcrição em `app/escala/utils.py:476-485`. Compartilha o arquivo da cura do ABONO, portanto deve sucedê-la. ABSOLVIDA-PELA-FOLGA compartilha `app/chamados/reconciliador.py:829-858` com APP, mesmo com SAIDA-NOTURNA já pousada (`app/docs/RELATO.md:6034`).
-
-Classificações, censo e matriz enviados ao agente principal.
-
-_4807 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4808 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
