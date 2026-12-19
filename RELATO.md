@@ -732,6 +732,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:39 DESPACHO PREVISTO-ZERADO-SEM-GUARDA: decisao do LACO, com corte minimo entre as opcoes -> Codex leitura
 - 22:42 colhido ESCADA-PELA-COTA-1312-1825 construtor_c5/r.rc (22:41 rc=0): o disparo data da observacao sob a trava; 17 mutantes mortos pelo relato do construtor; commit 7dea1a88f na copia, selo integral no ar.
 - 22:42 DESPACHO ESCADA-PELA-COTA-1312-1825: verificacao da c5 -> Codex verificador
+- 22:45 colhido UI-SETAS-CLASSE inteira_s16/r.rc (22:44 rc=0): 20728 testes verdes em 0855ae502, so diagnostico; a cura da gaveta segue guardada, sem pouso. O pouso e o da s14p, atras da inteira_s14p.
+- 22:47 colhido LIMPEZA-3-ORIGEM-1212-2010 construtor_s4/r.rc (22:46 rc=0): B1 e B2 do laudo s3 curados pelo relato do construtor, 16 MORDE; commit na copia, selos de host atras do selo_c5 e da carga da VM (23 as 22:46).
+- 22:47 DESPACHO LIMPEZA-3-ORIGEM-1212-2010: verificacao da s4 -> Codex verificador
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
