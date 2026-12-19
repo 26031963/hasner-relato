@@ -1,7 +1,293 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 03:15** · publicado em **19/12/2026 03:15** (UTC-3)
+> Ultima resposta processada: **19/12/2026 03:16** · publicado em **19/12/2026 03:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 03:16 · sessao 5cdb43c2015d · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: retirar a segunda passada, preservar os pedacos na virada e selar pela porta ORM | onde: app/ponto/turnos.py:2003-2024
+
+**DECIDIDO PELA LEI — REDUZIR ESCOPO | contestavel.** Escolho a saída (i), com uma guarda na materialização do fecho com aviso. Retirar somente a segunda passada deixaria viva a regressão original de desaparecimento da saída. `CLAUDE.md:162-179`, `app/ponto/turnos.py:1527-1551,1984-2024`.
+
+## 1. A sonda x_6 conta para mais?
+
+**Não há garantia de que seis seja o limite superior.** A sonda contém filtros que superestimam a incidência e outros que podem subestimá-la. `x_6_sonda.py:27-39`, `app/ponto/turnos.py:2003-2024`.
+
+| Condição | Conferência |
+|---|---|
+| Existência de batida na faixa adicional | A sonda aceita qualquer batida. A candidata também aceita qualquer batida para disparar a segunda passada. |
+| Entrada aberta | A sonda consulta a MAIN. A candidata consulta o resultado do seu próprio primeiro pareamento. |
+| Dia do aberto | A sonda consulta somente D−1 e D. A candidata considera todos os abertos pertencentes ao segmento. |
+| Substituição efetiva | A sonda dispensa a comprovação do fecho pela mesma PK e da ausência de colisão. Ambas são exigidas pela candidata. |
+
+`x_6_sonda.py:27-39`, `app/ponto/turnos.py:2003-2024`.
+
+### Falsos negativos e limites da medida
+
+**A. Aberto exclusivo da candidata.** Se a primeira passada da candidata devolver um aberto ausente do resultado da MAIN, x_6 poderá deixar de contar o segmento. O materializador das linhas 1527-1547, isoladamente, apenas transforma aberto e órfã em fechado. Um aberto exclusivo dependeria de diferença anterior de geometria, alimentação ou atribuição de dia. A equivalência integral das duas árvores está [nao verificado]. `app/ponto/turnos.py:1244-1302,1441-1480,1527-1547`.
+
+**B. Aberto anterior ao fim do segmento.** D−1 está contemplado. D−2 e qualquer dia anterior do mesmo segmento ficam fora da consulta de x_6. Esses abertos podem disparar a segunda passada. Além disso, a candidata exige a mesma PK de entrada, mas permite que a saída do substituto já estivesse na primeira carga. A geometria anterior pode mudar por causa das batidas adicionais examinadas pelo pareador. `x_6_sonda.py:36-39`, `app/ponto/turnos.py:449-477,2003-2024`.
+
+**C. Borda das 02:00.** A sonda inclui 02:00:00 exatamente, como a candidata. Também inclui 02:00:00 com microssegundos positivos, que ultrapassam a borda da candidata. Esse último caso conta para mais. Sob o mesmo relógio e fuso, a condição das 02:00 não demonstra falso negativo. `x_6_sonda.py:27`, `app/ponto/turnos.py:2010-2013`.
+
+**D. Células de borda.** As cargas diferem.
+
+| Insumo | x_6 | Candidata |
+|---|---|---|
+| Células | `ini` até `fim+1` | `ini-2` até `fim+1` |
+| Vínculos | `ini` até `fim+1`, mais geradoras | `ini-2` até `fim`, mais geradoras |
+
+`x_6_sonda.py:22-25`, `app/ponto/turnos.py:1904,3244-3288`.
+
+Na consulta individual com as mesmas células gravadas, os dias D e D+1 já estão na carga da sonda. A simples ampliação pela esquerda não demonstra mudança de dono dentro do histórico. A geradora e a vigência continuam governando a resposta. Empates de precedência, células fornecidas pelo chamador, carga em lote e reapresentação exigem conferência própria. `app/escala/alimentacao.py:150-162,281-298`, `app/ponto/turnos.py:3232-3288`.
+
+A existência desses falsos negativos na frota está [nao verificado].
+
+### Quanto pode pesar
+
+| Medida | Número |
+|---|---:|
+| Colaboradores com batida | 727 |
+| Colaboradores com virada | 498 |
+| Viradas | 839 |
+| Viradas com batida na faixa | 66 |
+| Colaboradores distintos nessas 66 viradas | 48 |
+| Colaboradores com aberto encontrado pela sonda | 6 |
+| Abertos encontrados | 11 |
+
+`x_5_medida_da_virada.txt:3-73`.
+
+Portanto, sob equivalência da segmentação e da faixa, existem **42 colaboradores adicionais** nas linhas em que x_6 encontrou zero abertos. Confirmados os seis primeiros, bastariam outros quatro para atingir o limite de dez colaboradores. A quantidade efetiva de substituições pode inclusive ser zero. `x_5_medida_da_virada.txt:8-73`, `app/ponto/turnos.py:2017-2024`, `CLAUDE.md:233-238`.
+
+A medida que falta deve observar:
+
+- O primeiro pareamento real da candidata, com todos os abertos de cada segmento.
+- O número de segundas passadas efetivamente disparadas e de substituições efetivadas.
+- A diferença de multiplicidade das PKs em todo o histórico.
+- Colaboradores, dias e minutos afetados por competência, inclusive no caminho financeiro.
+
+`app/ponto/turnos.py:1970-2027,3284-3296`, `app/docs/CORTES.md:706`, `app/ponto/motor_calculo_v2.py:2665-2707`.
+
+## 2. QUANTO AFETA — obra ou saldo?
+
+**O número disponível favorece saldo para a cura ampliada da virada.** Os seis colaboradores representam 0,83% dos 727 colaboradores com batida. A classificação definitiva abaixo do limite de dez ainda depende da correção da medida. `x_5_medida_da_virada.txt:3-73`.
+
+A lei aplicável é literal:
+
+- ENTRADA-DE-OBRA — “abaixo de 10 colabs e sem dinheiro errado ja exportado, vira correcao de cadastro ou lista ao DP, nao obra”. `CLAUDE.md:233-238`.
+- LACO-MEDE-IMPACTO — “QUANTO AFETA, medido pela funcao real, em colabs e minutos por comp”. `app/docs/CORTES.md:706`.
+- MENOS-E-MAIS — “TRAVA NA ORIGEM [...] e aviso simples, nunca com mecanismo novo no motor”. `CLAUDE.md:175-179`.
+
+O corte de 17/12 declara que nenhuma folha do sistema das competências 10, 11 e 12 foi usada pelo DP. O histórico medido por x_5 alcança meses anteriores. Dinheiro efetivamente exportado errado nessa classe inteira e minutos afetados por competência estão [nao verificado]. `app/docs/CORTES.md:714`, `x_5_medida_da_virada.txt:8-73`.
+
+**Distinção necessária para a decisão:** a recuperação ampliada dos pares na virada fica como saldo a medir. A eliminação das regressões criadas pela obra permanece obrigatória nesta fatia, qualquer que seja sua incidência. `CLAUDE.md:162-170,233-238`.
+
+## 3. Escolha entre as duas saídas
+
+### (i) Retirar a segunda passada
+
+Retirar as linhas 2005-2023 elimina a origem direta dos dois bloqueios de x_1. Ainda resta uma regressão na primeira passada. `app/ponto/turnos.py:2003-2024`.
+
+**Reconferência do contraexemplo de x_2, seção 2.**
+
+Vínculo A até D, vínculo B a partir de D+1, marcos 21:30–05:42, E em D às 23:00 e S em D+2 às 00:30.
+
+| Julgamento | MAIN, conforme lado anterior fornecido | Candidata sem segunda passada |
+|---|---|---|
+| A | E aberta em D | E aberta em D |
+| B | E aberta em D, S órfã em D+1 | Fecho de 1.530 min atribuído a D |
+| Agregado | E e S aparecem | S desaparece |
+
+`app/ponto/turnos.py:300-319,1441-1478,1527-1551,1984-2004`. Identidade integral da MAIN [nao verificado].
+
+A primeira carga de A acaba exclusivamente à meia-noite de D+2. B recebe as duas batidas, materializa o fecho com aviso e descarta esse resultado porque D está fora do seu segmento. **O desaparecimento é uma regressão da obra mesmo sem a segunda passada.** `app/ponto/turnos.py:1543-1547,1984-2004`.
+
+### Forma menor de preservar a MAIN nesse ponto
+
+Fornecer ao pareador os limites do segmento existente. Na materialização do pendente, exigir que os três dias já julgados pertençam ao segmento:
+
+- Dia do aberto.
+- Dia da órfã.
+- Dia do fecho proposto.
+
+A guarda usa exclusivamente `data_turno` e os limites já produzidos por `_turnos_do_colab_puro`. Quando a condição falha, as duas peças permanecem e o carimbo de separado segue pelo ramo existente. `app/ponto/turnos.py:1536-1551,1970-2004`.
+
+Essa condição também protege a saída recebida pela carga original de A. Verificar somente se o dia do fecho pertence ao segmento permitiria fechar em A e conservar uma órfã em B, duplicando a saída. A condição sobre os três dias evita essa composição. `app/ponto/turnos.py:1539-1547,2003-2004`.
+
+A prova localizada é por construção. Quando o fecho entra no resultado, substitui dois turnos que já entrariam no mesmo segmento. A concatenação das batidas conserva a multiplicidade das PKs. Quando alguma peça pertence a outro segmento, conserva-se o resultado separado anterior à materialização. `app/ponto/turnos.py:1543-1547`.
+
+### (ii) Corrigir a segunda passada na origem
+
+Para conservar a busca ampliada seria necessário responder conjuntamente pela saída reivindicada em outro segmento e pela batida posterior que muda a interpretação de uma saída já encontrada. Uma guarda adicional de colisão resolveria somente a primeira dessas condições. `app/ponto/turnos.py:1994-2024,449-477`.
+
+O segundo contraexemplo de x_1 demonstra que a própria alimentação truncada pode produzir um fecho inadmissível quando o pareador recebe a sequência completa. `app/ponto/turnos.py:449-477,1443-1478,2010-2016`.
+
+### Decisão pela lei viva
+
+Escolho **(i), com a guarda na materialização**.
+
+- PRINCÍPIO — “Bloqueiam a regressao criada pela volta” e “Duvida bloqueia”. A perda original e os dois bloqueios atuais precisam desaparecer. `CLAUDE.md:162-167`.
+- LEI-AKITA 1 — “Cura vai no sitio que e' a FONTE.” O sítio é a união das duas peças em um turno, nas linhas 1539-1547. `CLAUDE.md:11-13`.
+- LEI-AKITA 6 — “Achou bug provado no meio da fatia: cura na hora”. A confirmação exigida é pela porta ORM. `CLAUDE.md:25-26,165`.
+- LEI-AKITA 9 — “ESCOPO DO AVAL E' LITERAL.” O corte de teto autoriza a classe do fecho com aviso e proíbe tocar o motor ou abrir porta nova. `CLAUDE.md:31-32`, `app/docs/CORTES.md:710`.
+- MENOS-E-MAIS, ENTRADA-DE-OBRA e LACO-MEDE-IMPACTO sustentam retirar a ampliação cuja necessidade na frota ainda não foi demonstrada. `CLAUDE.md:175-179,233-238`, `app/docs/CORTES.md:706`.
+
+O contrato x_4 deverá perder sua exigência de fechar o par de 1.530 minutos entre segmentos. Ela passa a ser saldo explícito da virada, conservando ambas as batidas e o aviso existente. `app/ponto/turnos.py:195-221,1539-1551`.
+
+## 4. Diff proposto
+
+O diff de produção abaixo restaura uma passada por segmento e contém uma única guarda adicional no escritor existente. A aplicação e execução estão [nao verificado].
+
+```diff
+diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1177,6 +1177,6 @@
+ def parear_turnos(batidas, marcos_intervalo=None, marcos_borda=None, marcos_por_dia=None,
+                   intra_max_s=TETO_PAUSA_SEGUNDOS, cont_max_s=14 * 3600, papel_por_minuto=None,
+-                  ultima_batida=None):
++                  ultima_batida=None, segmento=None):
+     """Pareia batidas cruas (objs com .timestamp aware e .tipo E/S) em turnos.
+     E abre turno; S fecha o aberto (cross-meia-noite OK). marcos_intervalo =
+     (hii, hfi) da escala: batida que casa esses marcos NAO forma borda de turno
+@@ -1536,10 +1536,14 @@
+         if len(usos_e) == 1 and len(usos_s) == 1:
+             i, j = usos_e[0], usos_s[0]
+             aberto, orfa = turnos[i], turnos[j]
++            # O fecho conserva as pontas que pertencem ao segmento.
+             if (aberto.aberto and aberto.entrada is not None and aberto.saida is None
+                     and _identidade_batida(aberto.entrada) == chave_e
+                     and orfa.entrada is None and orfa.saida is not None
+-                    and _identidade_batida(orfa.saida) == chave_s):
++                    and _identidade_batida(orfa.saida) == chave_s
++                    and (segmento is None or all(
++                        segmento[0] <= d <= segmento[1]
++                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
+                 turnos[i] = aberto._replace(data_turno=dia, saida=orfa.saida, aberto=False,
+                                            batidas=aberto.batidas + orfa.batidas,
+                                            cross_meianoite=data_local(orfa.saida.timestamp) != dia)
+@@ -1989,39 +1993,19 @@
+         # batida (aviso em turnos.py ~898-900), e a mesma instancia aparecia em mais de um segmento --
+         # o carimbo de um vazava para o julgamento do outro. Copia rasa: mesmo pk, mesmos campos,
+         # carimbo por segmento.
+-        seg_bs = [b for b in bs if b_lo_dt <= b.timestamp < b_hi_dt]
++        seg_bs = [_copy.copy(b) for b in bs if b_lo_dt <= b.timestamp < b_hi_dt]
+         mi, mb = _marcos_de(esc)
+         _te_s = getattr(esc, 'tipo_escala', None)
+         _mpd_seg = None
+         if _te_s is None or not (getattr(_te_s, 'hora_inicio_intervalo2', None)
+                                  and getattr(_te_s, 'hora_fim_intervalo2', None)):
+             _mpd_seg = mpd_do_periodo()
+         # o segmento recebe a mesma alimentacao do caminho de antes: papel meio-alimentado seria
+         # meia-correcao, e o colab com troca de escala no mes e' justamente quem mais tem dia torto.
+-        insumos = dict(papel_por_minuto=_papel, marcos_intervalo=mi, marcos_borda=mb,
+-                       marcos_por_dia=_mpd_seg, ultima_batida=ultima_bat)
+-        seg_turnos = [t for t in parear_turnos([_copy.copy(b) for b in seg_bs], **insumos)
+-                      if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
+-        abertos = [i for i, t in enumerate(seg_turnos)
+-                   if t.aberto and t.entrada is not None and t.entrada.pk is not None]
+-        if abertos:
+-            # Busca a saída faltante até o envelope contado da meia-noite seguinte ao segmento.
+-            # O novo julgamento usa cópias próprias: os turnos já fechados mantêm seus carimbos.
+-            b_hi_fecho = timezone.make_aware(datetime.datetime.combine(
+-                seg_fim + datetime.timedelta(days=1), datetime.time.min)) + datetime.timedelta(
+-                    seconds=ENVELOPE_FECHO_SEGUNDOS)
+-            extras = [b for b in bs if b_hi_dt <= b.timestamp <= b_hi_fecho]
+-            if extras:
+-                novos = [t for t in parear_turnos([_copy.copy(b) for b in seg_bs + extras], **insumos)
+-                         if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
+-                for i in abertos:
+-                    fechado = next((t for t in novos if not t.aberto and t.entrada is not None
+-                                    and t.saida is not None and t.entrada.pk == seg_turnos[i].entrada.pk), None)
+-                    if fechado is not None and not any(
+-                            _pks_do_turno(fechado) & _pks_do_turno(t)
+-                            for j, t in enumerate(seg_turnos) if j != i):
+-                        seg_turnos[i] = fechado
+-        out.extend(seg_turnos)
++        out.extend(t for t in parear_turnos(seg_bs, papel_por_minuto=_papel, marcos_intervalo=mi,
++                                            marcos_borda=mb, marcos_por_dia=_mpd_seg,
++                                            ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
++                   if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
+     out.sort(key=lambda t: t.data_turno)
+     return out
+```
+
+`_pks_do_turno` permanece necessário pelos demais consumidores das linhas 2237, 2259 e 3325. O argumento opcional preserva o comportamento dos chamadores que fornecem diretamente as batidas ao pareador. `app/ponto/turnos.py:1177-1179,1567-1587,2223-2259,3325`.
+
+### REDs pela porta ORM
+
+Usar os vínculos, células, DNA e batidas gravados pela fixture `_virada`, generalizando-a para permitir dois templates e a folga sem marcos do primeiro contraexemplo. Julgar por `turnos_do_colab`. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:253-279`, `app/ponto/turnos.py:1907-1922`.
+
+| Caso | Resultado exigido |
+|---|---|
+| **R1 — x_2 original.** E D 23:00, S D+2 00:30, template 21:30–05:42. | Aberto em D e órfã em D+1, cada PK exatamente uma vez. C9 separado de 1.530/732 min. |
+| **R2 — x_1 BLOQUEIA 1.** Template A livre 21:30–05:42, B 20:00–07:00 com pausa 00:30–01:30, D+2 folga. Mesmas duas batidas. | Aberto em D e órfã em D+1, uma ocorrência de cada PK. |
+| **R3 — x_1 BLOQUEIA 2.** E D 23:00, S1 D+2 00:30, S2 D+2 05:42. | E aberta em D, S2 órfã, nenhum fecho E–S1 de 1.530 minutos. A perda herdada de S1 permanece saldo. |
+| **R4 — Saída dentro da carga original.** E D 17:30, S D+1 06:30, template 21:30–05:42. | Aberto e órfã, C9 separado de 780/732 min, cada PK uma vez. Sela a restauração nas peças de segmentos diferentes mesmo quando A recebeu S. |
+| **R5 — Fecho autorizado dentro de A.** E D−2 17:30, S D−1 06:30, mesmo template. | Um fecho de 780 min em D−2, C9 `fechado_com_aviso`, cada PK uma vez. |
+| **R6 — Controle D2.** E D 23:00, S1 D+1 22:00, S2 D+2 00:30, template 01:00–00:00. | O fecho original permanece em S1, 1.380 min, com e sem aberto anterior. |
+
+`app/ponto/turnos.py:300-319,449-477,1441-1551,1984-2024`, `app/ponto/tests/test_o142_turno_invariante_na_janela.py:288-350`.
+
+Acrescentaria um adversarial ao R4. E às 05:00 de D+1 e S às 03:00 de D+2, com marcos 21:30–05:42. A classificação do aberto pode indicar D enquanto o fecho indica D+1, pois a saída extrapola o envelope da véspera. Esperado na saída escolhida é conservar E aberta em D e S órfã, ambas uma vez. O caso sela a necessidade de conferir também o dia original do aberto. `app/ponto/turnos.py:307-316,1244-1253,1453-1478,1543-1547`. Reprodução [nao verificado].
+
+Em todos os casos, comparar a fotografia de `[D,D]` com o recorte correspondente da consulta ampla. Contar PKs com `assertCountEqual`, inclusive as ocorrências repetidas, e conferir C9 pela consulta que contém ambas as pontas. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:155,292-318`, `app/ponto/turnos.py:195-221,3287-3296`.
+
+### Mutantes
+
+Aplicar independentemente sobre a saída proposta. A morte de cada um está [nao verificado].
+
+**M1 — Retirar a guarda.** R1 perde S mesmo depois de retirada a segunda passada.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1540,10 +1540,7 @@
+             if (aberto.aberto and aberto.entrada is not None and aberto.saida is None
+                     and _identidade_batida(aberto.entrada) == chave_e
+                     and orfa.entrada is None and orfa.saida is not None
+-                    and _identidade_batida(orfa.saida) == chave_s
+-                    and (segmento is None or all(
+-                        segmento[0] <= d <= segmento[1]
+-                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
++                    and _identidade_batida(orfa.saida) == chave_s):
+                 turnos[i] = aberto._replace(data_turno=dia, saida=orfa.saida, aberto=False,
+                                            batidas=aberto.batidas + orfa.batidas,
+                                            cross_meianoite=data_local(orfa.saida.timestamp) != dia)
+```
+
+**M2 — Conferir apenas o dia do fecho.** R4 expõe a composição indevida entre A e B.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1541,9 +1541,7 @@
+                     and _identidade_batida(aberto.entrada) == chave_e
+                     and orfa.entrada is None and orfa.saida is not None
+                     and _identidade_batida(orfa.saida) == chave_s
+-                    and (segmento is None or all(
+-                        segmento[0] <= d <= segmento[1]
+-                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
++                    and (segmento is None or segmento[0] <= dia <= segmento[1])):
+                 turnos[i] = aberto._replace(data_turno=dia, saida=orfa.saida, aberto=False,
+                                            batidas=aberto.batidas + orfa.batidas,
+                                            cross_meianoite=data_local(orfa.saida.timestamp) != dia)
+```
+
+**M3 — Desligar todos os fechos com aviso no caminho histórico.** R5 morre.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1541,9 +1541,7 @@
+                     and _identidade_batida(aberto.entrada) == chave_e
+                     and orfa.entrada is None and orfa.saida is not None
+                     and _identidade_batida(orfa.saida) == chave_s
+-                    and (segmento is None or all(
+-                        segmento[0] <= d <= segmento[1]
+-                        for d in (aberto.data_turno, orfa.data_turno, dia
+
+[truncado em 20000 de 25676 caracteres]
 
 ## 19/12 03:15 · sessao 54ae6f7ef882 · - · - · origem=Ronald (tmux)
 
@@ -1592,42 +1878,4 @@ Duas ressalvas de classificação:
 
 As provas individuais e os respectivos formulários foram encaminhados ao agente principal. Nenhuma baixa demonstrada nesta fatia.
 
-## 19/12 02:47 · sessao 85154cb14aaf · - · - · origem=Ronald (tmux)
-
-Portas atuais 01–31, conforme `app/core/juizes.py:1074–1104`.
-
-- 5 com conclusão anterior: 01 COBERTA, 02, 03, 26, 28 VALIDAS.
-- 26 inconclusivas reavaliadas: **25 VALIDAS, 1 PORTA COBERTA, 0 SUPERADAS**.
-
-| família | pergunta/sítio | arquivo:linha lido | conclusão | prova |
-|---|---|---|---|---|
-| Portas 04 | detalhe_chamado_local | app/chamados/views.py:389–404 | VALIDO | POST roteador, app/chamados/urls.py:15 |
-| Portas 05 | conferir_data_pergunta | app/chamados/views.py:1325–1351 | VALIDO | chama conferir_data_do_fato, app/chamados/urls.py:19 |
-| Portas 06 | adicionar_followup | app/chamados/views.py:304–335 | VALIDO | POST GLPI, app/chamados/urls.py:13 |
-| Portas 07 | abrir_chamado | app/chamados/views.py:147–172 | VALIDO | POST abertura, app/chamados/urls.py:11 |
-| Portas 08 | arquivar_chamado | app/chamados/views_arquivar.py:26–48 | VALIDO | POST silencia, app/chamados/urls.py:29 |
-| Portas 09 | arquivar_lote | app/chamados/views_arquivar.py:105–135 | VALIDO | POST corte de idade, app/chamados/urls.py:31 |
-| Portas 10 | cobrar_dia_view | app/chamados/views_cobrar.py:326–350 | VALIDO | POST cobrar_dia, app/chamados/urls.py:35 |
-| Portas 11 | cobrar_massa | app/chamados/views_cobrar.py:61–81 | VALIDO | POST seleção cobrança, app/chamados/urls.py:34 |
-| Portas 12 | abrir_chamado_rapido | app/chamados/views.py:996–1026 | VALIDO | Abre/anexa mensagem, app/chamados/urls.py:43 |
-| Portas 13 | fio_colaborador | app/chamados/views.py:694–709 | VALIDO | POST processar_post_fio, app/chamados/urls.py:22 |
-| Portas 14 | responder_pergunta_disputa | app/chamados/views.py:1266–1321 | VALIDO | POST resposta, app/chamados/urls.py:18 |
-| Portas 15 | atribuir_chamado | app/chamados/views.py:1046–1075 | VALIDO | Assume/libera responsável, app/chamados/urls.py:44 |
-| Portas 16 | marcar_lidos_colaborador | app/chamados/views.py:1177–1189 | VALIDO | POST na tela, app/templates/chamados/meu_atendimento.html:170 |
-| Portas 17 | regularizacao_colab_responder | app/chamados/views_regularizacao.py:192–230 | VALIDO | Recusa/confirma/materializa, app/chamados/urls.py:57 |
-| Portas 18 | regularizacao_enviar | app/chamados/views_regularizacao.py:158–188 | VALIDO | Envia lote, app/chamados/urls.py:56 |
-| Portas 19 | validar_inline | app/chamados/views_cobrar.py:145–174 | VALIDO | POST validação, app/chamados/urls.py:36 |
-| Portas 20 | flip_batida_view | app/ponto/views.py:3523–3531 | VALIDO | Teste verifica botão clicável e action, submissão [nao verificado]. app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:421–429,674 |
-| Portas 21 | aprovar_lote_justificativas | app/ponto/views.py:1841–1871 | VALIDO | POST ids/aprovação, app/ponto/urls.py:41 |
-| Portas 22 | aprovar_justificativa | app/ponto/views.py:1999–2007 | VALIDO | Aprovação individual, app/ponto/urls.py:40 |
-| Portas 23 | veredito_celula_view | app/ponto/views.py:3601–3638 | VALIDO | POST colab/datas e resolver_horario, app/ponto/urls.py:58 |
-| Portas 24 | materializar_saida_retroativa | app/ponto/views.py:3369–3403 | VALIDO | POST hora/motivo, app/ponto/urls.py:44 |
-| Portas 25 | rejeitar_lote_justificativas | app/ponto/views.py:1954–1979 | VALIDO | POST rejeição, app/ponto/urls.py:42 |
-| Portas 27 | editar_ausencia | app/ponto/views.py:3012–3040 | PORTA COBERTA | `test_salvar_atestado_como_falta_atualiza_efeito_chips_e_painel`: clique Chromium captura POST específico, client comprova persistência. app/core/tests/test_smoke_clique_ausencia_efeito.py:96–107,158–169,210–217 |
-| Portas 29 | cancelar_ausencia_lote | app/ponto/views.py:2524–2558 | VALIDO | Decisão rejeitada/cancelamento, app/ponto/urls.py:56 |
-| Portas 30 | rejeitar_ausencia | app/ponto/views.py:2927–2954 | VALIDO | POST rejeição, app/ponto/urls.py:76 |
-| Portas 31 | anexar_documento_ausencia | app/ponto/views.py:2233–2255 | VALIDO | POST arquivo, app/ponto/urls.py:73 |
-
-A pergunta comum consta em `app/core/juizes.py:1070–1072`. Nas portas válidas, o smoke de clique específico permanece [nao verificado] após busca pelas famílias enumeradas em `app/core/portas_da_tela.py:101–106`. Uso atual, execução atual dos testes e oferta humana atual das portas 08 e 09 estão [nao verificado]. A porta 27 possui histórico de flake documentado em `app/docs/RELATO.md:2960,3210`.
-
-_4769 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4770 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
