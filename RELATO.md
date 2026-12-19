@@ -867,6 +867,17 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:33 colhido B3-SOLTA-INSTAVEL resto_p8a/r.rc (00:32 rc=0): 6 selos, 0 vermelhos; com o resto_p8b, todos os selos que a volta nao rodou estao verdes
 - 00:33 colhido B3-SOLTA-INSTAVEL construtor_p9/r.rc (00:32 rc=2): recusado na entrada, aval com conferencia vermelha; nada construido
 - 00:33 DESPACHO B3-SOLTA-INSTAVEL conferencia v2 do aval B3-SOLTA-ESPERA-COM-PRAZO-1812-2335 -> Codex verificador; verde grava o recibo e abre o construtor_p9. DECIDIDO PELA LEI PARADA 3: a divergencia se corrige pelo texto do proprio aval (prazo vencido = PAREI) | contestavel
+- 00:36 colhido B3-SOLTA-ESPERA-COM-PRAZO-1812-2335 r.rc (00:35 rc=0): conferencia v2 vermelha; o laco do Codex so olhava o prazo depois da chamada e ainda podia vencer calado
+- 00:36 colhido B3-SOLTA-INSTAVEL construtor_p9/r.rc (00:35 rc=3): nao aberto, aval nao conferido
+- 00:36 cura em logs/codex_prazo.sh: prazo conferido antes da tentativa, na fila de vaga e entre tentativas; 6 caminhos provados com Codex falso (prova em logs/avais/B3-SOLTA-ESPERA-COM-PRAZO-1812-2335/x_9_prova_do_laco.txt)
+- 00:36 DESPACHO B3-SOLTA-INSTAVEL conferencia v3 do aval -> Codex verificador; verde grava o recibo e abre o construtor_p9
+- 00:37 colhido MOTOR-LE-O-TURNO construtor_n1k/r.rc (00:36 rc=0): 09a3073ae, so turnos.py e testes, motor intocado; a entrada que cabe na jornada fechada da vespera conserva a separacao (col879)
+- 00:37 DESPACHO MOTOR-LE-O-TURNO recorte_n1k: controle, RED e 27 mutantes em 3 copias -> sessao
+- 00:39 colhido ORFAS-VOLTOU inteira_f4/r.rc (00:36 rc=3): nao abriu, a volta ficou vermelha
+- 00:39 colhido ORFAS-VOLTOU volta_f4/r.rc (00:36 rc=1): 20.721 testes, 1 falha de ambiente (Chromium passou de 120 s em test_bo_rotulo_encerrado, fora do diff); junto com a main em b76ab1079, os 3 modulos isolados antes do verificador e da inteira
+- 00:39 colhido ORFAS-VOLTOU verif_f4/r.rc (00:36 rc=3): nao abriu; substituido pela verif_f5
+- 00:39 colhido INTERVALO-PRE-ASSINALADO-CONTRATO contrato_f5/r.rc (00:37 rc=0): 0 pergunta de lei, 17 mutantes, motor dentro do ! de 10/12; a f5 abre sobre o hash da f4
+- 00:39 colhido AVISO-ABONO-EM-DIA-TRABALHADO inteira_p4/r.rc (00:37 rc=0): 20.751 testes OK, copia igual; o pouso_p4 so espera o ensaio de 19/12
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.

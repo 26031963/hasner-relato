@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:37** · publicado em **19/12/2026 00:36** (UTC-3)
+> Ultima resposta processada: **19/12/2026 00:39** · publicado em **19/12/2026 00:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 00:39 · sessao 757bdc2dae92 · B3-SOLTA-INSTAVEL · verificador · origem=Code
+
+RESUMO: vermelho | proximo: fechar a corrida no vencimento da fila de vaga | onde: x_4_codex_prazo.sh.txt:14-17
+
+### A. Esperas
+
+- **x_4:** corrigiu as tentativas após vencimento, a pausa entre tentativas e o limite de 3 h, com TERM, KILL após 60 s e PAREI para Ronald. Os seis ensaios passaram. `x_4:8-21; x_9:1-7`
+- **Bloqueio de CONSTRUÇÃO:** se o `slot=` aparecer após o prazo, durante o sleep de 1 s, o laço termina sem conferir novamente o relógio. A chamada pode prosseguir vencida, sem PAREI. Essa fronteira não consta da prova. `x_4:14-17; x_9:1-7`
+- O rc 124 também pode vir do teto interno de 1.929 s do construtor, produzindo aviso incorreto de 3 h. `x_4:18; bin/codex_pergunta.sh:162,1145,1240-1243`
+- **x_5:** pouso e carga até 12:00, com PAREI e recibos no vencimento. Verificador até 18:00 pelo x_4. Volta, inteira e `wait` carecem de prazo global. As duas portas podem aceitar condição satisfeita após o prazo, pois conferem a condição primeiro. `x_5:5-9,22-32` [nao verificado]
+- **x_7:** recibos até 01:30, com PAREI e rc=3. Ambos já chegaram verdes. Criação da cópia sem prazo próprio, com rc=2 se falhar. Construtor até 06:00, herdando a corrida do x_4. `x_7:4-13; x_2:30`
+
+Ronald recebe o PAREI. A sessão colhe os recibos pelo juiz existente. `CLAUDE.md:187,251-260`
+
+### B. ESMERIL
+
+O gatilho é o rc=0 do pouso, seguido de integridade da cópia, recomposição e carga. O glob aceita recibo antigo e qualquer linha iniciada por `rc=0 `. Hoje há zero recibos de pouso. `x_5:8-24; x_2:37` [nao verificado]
+
+Pode ficar muda por falha no `cd`, escrita dos recibos, interrupção do lançador, Git/Docker/SSH bloqueados ou falha nas preparações sem rc conferido. Falhas normais de recomposição recebem rc=5. `x_5:4-7,11-32; bin/volta_intermediaria.sh:61-72; bin/suite.sh:712-716`
+
+Ocorrência dessas falhas em produção [nao verificado]. São pendências de entrega.
+
+### C. Aval e PRONTO
+
+- Cumpridos a largada às 23:35, a colheita do rc=1 às 00:21 e os dois restos verdes. `x_2:29-30`
+- A p9 cabe no aval. O brief cura o vazamento de ambiente na fronteira do isolamento e exige RED, sem afrouxar teto ou asserção. `x_1:2-4; x_8:18-21; bin/suite_impacto_host.sh:218-219`
+- Faltam volta verde, verificador, mutantes, inteira, aprovação final, pouso e relançamento efetivo da ESMERIL. Isso não impede construir. `x_2:20,31,37` [nao verificado]
+
+### D. Lei viva
+
+- L-001, L-004, L-005 e L-008 sustentam a cura na origem, em cópia, pelo aval vigente. `app/docs/LEIS.md:59,62-63,66`
+- L-074 e L-078 exigem rc verdadeiro e espera controlada. `app/docs/LEIS.md:103,107`
+- L-105, L-107, L-123 e L-126 regem certificação, padrão e pouso. `app/docs/LEIS.md:133,135,146,149`
+- ESMERIL-ANDA, MUTANTE-SO-NO-FIM e SELOS-LENTOS-JA são compatíveis com a cadeia autorizada. `app/docs/CORTES.md:711,720,727; x_1:3-4`
+
+**Impedimento para CONSTRUIR:** a corrida de vencimento do x_4, herdada pelo x_7. Sua ocorrência em produção [nao verificado], mas o caminho está demonstrado no código. `x_4:14-17; x_7:12`
+
+perguntas de lei: 0
 
 ## 19/12 00:37 · sessao 1cfdcf0031a1 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2032,21 +2071,4 @@ A lacuna c não foi medida em `x_1_custo.txt`. O zero consta da declaração de 
 
 - **Escopo:** o aval de 10/12 torna o motor livre *no escopo de cada obra*, sob quatro invariantes. O corte de 18/12 restringe a refatoração a decisões da pausa não batida ou pré-assinalada, exigindo zero derivações próprias da pausa. O corte anterior de L-084 manda perguntar ao juiz único `_cadastro_nao_descreve` e conservar o resultado da main. (`app/docs/PROMPTS.md:3700,3996`, `app/docs/CORTES.md:767`). A extensão para os quatro sítios de julgamento da janela/pontualidade não resulta expressamente desses textos. Aplica-se a literalidade da LEI-AKITA 9. (`CLAUDE.md:31-32,189-192`)
 
-## 19/12 00:00 · sessao c0db1f78b982 · - · - · origem=Ronald (tmux)
-
-**A opção A pode mexer na folha sem alteração de `motor_calculo_v2.py`.** O motor utiliza `parear_turnos` por duas portas:
-
-- `turnos_via_autoridade` fornece os marcos de `marcos_dna_periodo` e transforma os turnos em períodos calculáveis. `app/ponto/motor_calculo_v2.py:515–554,578–579`, `app/ponto/adaptador_motor.py:61–81`.
-- `_turnos_do_juiz` consulta o mesmo fornecedor e chama `turnos_de_batidas`, que chama o pareador. Sua resposta alimenta a atribuição diária e o cálculo de intrajornada. `app/ponto/motor_calculo_v2.py:970–998,2599–2609,3233–3279`, `app/ponto/turnos.py:1526–1544`.
-
-O fechamento utiliza ambos os caminhos, grava horas e rubricas e encaminha os valores ao export. Também consulta o juiz histórico para calcular sobras e turnos abertos que determinam retenções. `app/ponto/services/fechamento.py:350–418,603–610,1215–1278,1417–1437`, `app/folha/export.py:830–849,945–951,1096–1101`.
-
-A terceira classe apresenta risco direto. O fornecedor já retorna a 4-tupla do DNA sem pausa. `_ivm_de` descarta sua resposta vazia e recupera a pausa crua do template. Isso pode absorver uma saída verdadeira e produzir um período aberto, cujo cálculo retorna antecipadamente. `app/escala/utils.py:104–109`, `app/ponto/turnos.py:1217–1224,1363–1383`, `app/ponto/motor_calculo_v2.py:3044–3049`. O valor efetivamente afetado nas competências solicitadas permanece [nao verificado].
-
-Para a sonda, o predicado da terceira classe é célula com marcos preenchidos, `ec.pausas_do_dia(dia, celulas=celulas)` vazio e `marcos_do_template(ec.tipo_escala)[0]` presente. A última condição identifica precisamente o fallback do pareador. `app/escala/models.py:1336–1355`, `app/ponto/turnos.py:1513–1523`.
-
-A comparação deve consultar o histórico apurável inteiro sob transação somente leitura, atribuir competências pelas janelas das empresas e executar uma variante em memória de `_ivm_de` que retorna `[]` para os dias candidatos. A assinatura compara atribuição de PKs, entrada, saída, composição, abertura e intervalos julgados. `app/ponto/turnos.py:2992–3054,3140–3233,485–529`, `app/ponto/janelas.py:48–69`. Execução e contagens [nao verificado].
-
-Há uma restrição importante no anexo x_2. A sonda apresentada filtra previamente os dias por override diferente. O anexo x_1 não identifica a versão executada. A equivalência das contagens fornecidas com todo o universo apurável está [nao verificado].
-
-_4642 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4643 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
