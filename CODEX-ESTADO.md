@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:31** · publicado em **19/12/2026 16:30** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:33** · publicado em **19/12/2026 16:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:33 · sessao 8a25000c726a · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code julgar o selo e os mutantes | onde: bin/tests/test_suite_impacto.py:1021
+
+**Cura entregue.** O diff contém somente `bin/tests/test_suite_impacto_host_mundo.sh`.
+
+- D1 — Módulo e dependências da árvore de origem. Linhas 31, 113, 187, 197, 382 e 569.
+- D2 — Registro confinado às fixtures. Linhas 9 e 29.
+- D3 — Cobrança de abertura, fecho e rc registrado. Linhas 138–158.
+- D4 — Preservados os julgamentos do sha256, rc e eventos. Linhas 12–16, 176–179 e 384–396.
+
+**Achado do censo.** Sete outros selos apresentam a montagem incompleta. `bin/tests/test_suite_impacto.py:1021` compara o stderr integral, sujeito à advertência do módulo ausente.
+
+`bash -n` e `git diff --check` passaram. Execução dinâmica e morte dos mutantes [nao verificado].
+
+- [r.md — decisões, censo completo e mutantes descritos](/tmp/tmp.KErknexg9T/r.md)
+- [Diff da obra](/tmp/tmp.KErknexg9T/esmeril-da-fabrica.diff)
 
 ## 19/12 16:31 · sessao dfdbd688a53a · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -2060,15 +2078,4 @@ Para eventual ampliação ao item 6, a nova classe de pessoa com trabalho previs
 
 Os quatro sítios constam no censo aberto `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:216–230,246`. Classificações aplicam `CLAUDE.md:233–238`. Nenhum dos quatro é escritor monetário direto.
 
-## 19/12 15:52 · sessao 53d9da41895e · - · - · origem=Ronald (tmux)
-
-- **9 — OBRA pelo corte de 10 colaboradores vivos**, dos quais nove estão nas competências abertas. A divergência da tupla implica diagnóstico textual diferente. A decisão de reconciliar já consulta núcleo e catálogo. O texto pode ser gravado mediante `--apply`, mas o cron roda em alarme. Quantidade de gravações efetivamente alteradas [nao verificado]. `app/ponto/management/commands/reconciliar_fantasmas.py:179–194,229–249,262–300`, `app/config/crons.py:427`.
-- **10 — NADA.** Zero casos do gate que impede reconciliação de colaborador sem vínculo ativo hoje. A apuração efetiva lê a célula. A escrita depende de premissa morta e transição autorizada. `app/ponto/management/commands/detectar_intervalo_ausente.py:29–88,117–145`.
-- **11 — [nao verificado].** Quatro colaboradores únicos nas abertas com divergência de identidade de template. Sonda usa suspeita por competência, enquanto a métrica aplica janela móvel e gate por ciclo, expondo texto do template. Mudança da lista, contagem ou texto ainda não demonstrada. Persiste snapshot. `app/inteligencia/calculadores.py:319–345`, `app/inteligencia/metricas.py:36–57`, `app/api/views_mensageria.py:1190–1217`.
-- **12 — NADA.** Contribuição de `FuroDiario` potencialmente atribuída ao template errado ou multiplicada. O eixo template de `ranking()` carece de consumidor de produção encontrado. Telas atuais usam `ranking_colabs`; leitores externos [nao verificado]. `app/escala/services/furos_diarios.py:113,150–156`, `app/relatorios/views.py:1704–1705`, `app/relatorios/views_pend.py:23–26`.
-- **16 — [nao verificado] pela ENTRADA estrita.** Quatorze colaboradores únicos nas abertas têm contribuições candidatas divergentes. O serviço expõe totais agregados por posto/template para correção do cadastro, sem gravação. A sonda usa pareamento com autoridade do dia, enquanto o serviço usa pareamento direto e seleciona o último vínculo ativo elegível por ciclo. Diferença efetiva dos agregados [nao verificado]. `app/escala/services/meio_periodo.py:152–223`, `app/ponto/turnos.py:1864–1879,1926,1959–1964`, `app/api/views_mensageria.py:1390–1417`.
-- **17 — NADA.** Zero divergência no gate de override e jornada curta em chamados vivos de fim de semana. O comando efetivamente fecha chamados apenas com `--apply`, pela porta auditada. `app/ponto/management/commands/fechar_chamados_meio_periodo.py:60–115`.
-
-A cura comum consulta `vinculo_do_dia` por meio de `vinculos_dos_dias`, mantendo os consumidores nos respectivos arquivos. `app/escala/alimentacao.py:240–299,346–359`, `app/docs/GLOSSARIO.md:27`.
-
-_5090 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5091 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
