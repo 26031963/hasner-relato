@@ -1,7 +1,68 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:24** · publicado em **19/12/2026 16:25** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:27** · publicado em **19/12/2026 16:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:27 · sessao f51d9fc3fe4d · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code conferir suite e RED-CERTO | onde: app/ponto/tests/test_resolver_passa_na_frente.py:202
+
+### Decisões
+
+- **D1** — Módulo falso passou a oferecer a função real, extraída com `funcao(...)`. `app/ponto/tests/test_resolver_passa_na_frente.py:200-203`.
+- **D2** — Diff restrito ao arquivo autorizado, preservando todas as asserções existentes.
+- **D3** — Novo teste exercita o lote justificado com dois dias e exige um único aviso contendo ambas as datas. `app/ponto/tests/test_resolver_passa_na_frente.py:548-560`. O caso com banco também existe em `app/ponto/tests/test_aviso_abono_portas_f2.py:415`.
+
+### Censo dos outros módulos falsos
+
+| Arquivo | Caminho exercitado | Mesma falha |
+|---|---|---|
+| `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:41` | Espelho API, linha 53 | Não |
+| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:255` | Espelho e PDF, linhas 294-296 | Não |
+| `app/ponto/tests/test_dia_batida_leitores_c10.py:182` | Regularização, linha 187 | Não |
+| `app/ponto/tests/test_feriado_l097_c11.py:259` | Espelho, linha 273 | Não |
+
+Os quatro dublês também carecem da função de aviso, mas os caminhos identificados dispensam sua importação.
+
+### RED-CERTO
+
+- **RED observado no dado fornecido:** `ImportError` em `app/ponto/views.py:3639`.
+- **Mutante proposto:** eliminar o acréscimo do aviso à mensagem em `app/ponto/views.py:3641-3642`. A asserção da linha 558 deverá receber zero ocorrências em vez de uma. [nao verificado]
+
+`python3 -m py_compile` e `git diff --check` concluídos com código 0 para o arquivo alterado. Suíte e mutante [nao verificado]. [nao verificado]
+
+### Diff
+
+```diff
+@@ -197,7 +197,10 @@
+-            'ponto.services.ausencia': dict(criar_ausencia=self.agenda, AusenciaInvalida=ValueError),
++            'ponto.services.ausencia': dict(
++                criar_ausencia=self.agenda, AusenciaInvalida=ValueError,
++                texto_aviso_abono_com_batidas=funcao('ponto/services/ausencia.py', 'texto_aviso_abono_com_batidas'),
++            ),
+@@ -288,8 +291,8 @@
+-    def _post(self, *datas, motivo=MOTIVO, lote=False, veredito='faltou'):
+-        dados = Post(colab=self.colab.pk, veredito=veredito, motivo=motivo)
++    def _post(self, *datas, motivo=MOTIVO, lote=False, veredito='faltou', tipo_ausencia=None):
++        dados = Post(colab=self.colab.pk, veredito=veredito, motivo=motivo, tipo_ausencia=tipo_ausencia)
+@@ -542,6 +545,20 @@
++    def test_RED_lote_justificado_reune_datas_em_um_aviso(self):
++        inicio, fim = DIA - dt.timedelta(days=1), DIA
++        for dia in (inicio, fim):
++            self._dia(dia)
++        with patch.object(sys.modules['ponto.services.ausencia'], 'datas_de_abono_com_batidas',
++                          side_effect=[[inicio], [fim]], create=True):
++            resultado = self._post(fim, inicio, lote=True, veredito='justificado', tipo_ausencia='abono')
++        self.assertEqual(resultado['tipo'], 'sucesso')
++        self.assertEqual(resultado['recusas'], [])
++        self.assertIn('2 dia(s) resolvido(s)', resultado['msg'])
++        self.assertEqual(resultado['msg'].count('Atenção: há batidas de ponto apuráveis no período'), 1)
++        self.assertIn(f'Atenção: há batidas de ponto apuráveis no período ({inicio:%d/%m/%Y}, {fim:%d/%m/%Y}).',
++                      resultado['msg'])
++
+```
+
+LEI-AKITA: origem=app/ponto/tests/test_resolver_passa_na_frente.py:119, testemunha=app/ponto/services/ausencia.py:279, RED=app/ponto/tests/test_resolver_passa_na_frente.py:548, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico.
 
 ## 19/12 16:24 · sessao 99d525e5590a · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -2018,53 +2079,4 @@ Foram inventariadas 533 declarações, incluindo 28 inclusões de URLconf e trê
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 19/12 15:47 · sessao 029d50828b66 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: achado | bloqueia 0 | proximo: Code conferir RED, mutante e suite | onde: app/colaboradores/views.py:2918
-
-## Decisões
-
-- **D1.** Guarda `tem_acao(request.user, 'ver_painel_situacional')` antes de `coletar()`, com 403 vazio. `app/colaboradores/views.py:3170`.
-- **D2.** `coletar()` continua global, inclusive para o command. `app/chamados/relatorios_disputa.py:33`, `app/chamados/management/commands/relatorio_pendencias_disputa.py:15`.
-- **D3.** Teste pela rota de produção com Client, cobrindo os três cenários, relógio congelado e criação de disputa conforme o helper vizinho. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:10`, `app/chamados/tests/test_relatorio_pendencias.py:20`.
-- **D4.** Nenhum teste existente precisou de ajuste. O selo de desempenho autentica um superusuário. `app/core/tests/test_selo_performance.py:290`, `:337`, `:384`.
-
-**Achado no brief:** `painel_situacional_linhas` usa `is_superuser or is_staff` (`app/colaboradores/views.py:2918`). A ação adotada é a do painel principal (`app/colaboradores/views.py:2726`).
-
-## Diff da cura
-
-```patch
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -3167,6 +3167,8 @@
- @login_required
- def pendencias_disputa(request):
-     """S128 - Aba de pendencias de disputas por responsavel (lazy HTMX). Leitura pura."""
-+    if not tem_acao(request.user, 'ver_painel_situacional'):
-+        return HttpResponse(status=403)
-     from chamados.relatorios_disputa import coletar, ORDEM_HUMANA, TECNICAS
-     buckets = coletar()
-     titulos = {
-```
-
-Novo teste entregue em [test_pendencias_disputa_exige_acao.py](colaboradores/tests/test_pendencias_disputa_exige_acao.py).
-
-## RED-CERTO
-
-O mutante retira a guarda. O teste `PendenciasDisputaExigeAcaoTest.test_lista_exige_acao_do_painel_situacional` deve falhar no subcaso `colaborador sem acao`, pois receberá 200 em vez de 403 (`app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:38`). Execução [nao verificado].
-
-```diff
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -3170,2 +3169,0 @@
--    if not tem_acao(request.user, 'ver_painel_situacional'):
--        return HttpResponse(status=403)
-```
-
-Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`. `py_compile` passou nos dois arquivos entregues. Suíte, RED e execução do mutante ficam para certificação pelo Code [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/views.py:3168, testemunha=app/colaboradores/mixins.py:322, RED=app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:31, quem-mais-le=censo do brief, juizes novos=0, padrao=Policy Enforcement Point
-
-_5088 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5089 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
