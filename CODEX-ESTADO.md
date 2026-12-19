@@ -1,7 +1,216 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:49** · publicado em **19/12/2026 04:49** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:53** · publicado em **19/12/2026 04:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:53 · sessao 2ba81e9407d5 · LASTRO-FAIXA-SEM-DEFAULT · construtor · origem=Code
+
+RESUMO: achado 0 | proximo: Code certificar os RED, os mutantes e a volta inteira | onde: app/ponto/services/cartorio.py:2498
+
+## 1. Entrega
+
+Corrigi os dublês, as fixtures incompatíveis com o contrato A2 e a borda unitária do cartório. O mapa explícito e a recusa `TipoSemFaixa` continuam sendo a autoridade da precedência. `app/ponto/precedencia.py:50–109`
+
+Foram executados **57 testes em memória, todos passando**, com o `Q` de teste do próprio repositório. A certificação pelo Code, os três casos dependentes de banco e a volta inteira permanecem [nao verificado]. [nao verificado]
+
+A comparação por AST confirmou as asserções existentes idênticas nos oito arquivos de teste alterados. Os nove arquivos modificados passaram pela compilação sintática. [nao verificado]
+
+## 2. Pré-conferência do cartório — D2
+
+A pré-conferência precisa detectar qualquer ausência não rejeitada com tipo sem faixa, inclusive quando outra ausência vence a disputa. A grade recebe somente a cobertura aprovada vencedora. `ausencia_cobre` também devolve uma única linha. Esses insumos são insuficientes para responder à pergunta da A2. `app/escala/utils.py:1274–1310`, `app/ponto/turnos.py:2599–2608,2625–2644,2867–2920`
+
+**Conta de consultas:** uma consulta adicional de `Ausencia` por passada do corpo do cartório em relação à main, já introduzida pela h4. Até três passadas possíveis por ato. O catálogo pode exigir uma leitura adicional quando seu cache estiver frio. A contagem SQL efetiva permanece [nao verificado]. A entrega preserva a consulta da h4. `app/ponto/services/cartorio.py:1113,1148,1205,1286–1293`, `app/ponto/precedencia.py:291–331`, `app/ponto/catalogo/ausencias.py:257–281`
+
+## 3. Censo individual das falhas — D1
+
+### Cartório C13
+
+| Teste | Causa | Destino | Arquivo:linha | [nao verificado]
+|---|---|---|---|
+| `test_RED_ata_nominal_sem_carimbo_e_lavrada_com_dono_travado` | Importação antecipada de `registrar_engolido` | (a) Restaurar a borda `engolir` | `app/ponto/tests/test_cartorio_c13_sem_banco.py:88` |
+| `test_RED_lavra_ordinaria_acontece_no_ato_com_dono_travado` | Mesma importação | (a) Mesma cura | `app/ponto/tests/test_cartorio_c13_sem_banco.py:69` |
+
+A cura utiliza `engolir` para falhas ordinárias e propaga a recusa A2 após a saída do savepoint, permitindo o rollback do ato. `app/ponto/services/cartorio.py:2498–2513`
+
+### O66
+
+O dublê passa a fornecer as ausências descritas pelos próprios casos, inclusive declaração aprovada e férias integrais. `app/chamados/tests/test_o66_classe_c_memoria.py:162–174,271–275,315–319`
+
+| Teste | Causa | Destino | Arquivo:linha | [nao verificado]
+|---|---|---|---|
+| `test_RED_cura_pos_demissao_aberta` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:200` |
+| `test_RED_d5_em_entregue_encontra_status_completavel_nos_dois_ramos` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:415` |
+| `test_RED_demissao_sem_situacao_desligada_pergunta_ao_t42` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:258` |
+| `test_RED_ferias_integrais_dentro_do_vinculo_conservam_ausencia` | Dublê sem a ausência de férias | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:315` |
+| `test_RED_k9_congela_cura_dp_e_bordas` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:390` |
+| `test_RED_k9_nao_congela_reativacao_que_voltou_ao_vinculo` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:339` |
+| `test_RED_pos_demissao_aberta_com_batida_no_dia_e_dp` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:296` |
+| `test_RED_pos_demissao_com_batida_apuravel_em_outro_dia_pergunta_ao_t42` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:279` |
+| `test_RED_pos_demissao_sem_desligamento_efetivado_continua_exigivel` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:306` |
+| `test_RED_sem_adesao_com_veredito_canonico_recebe_primeiro_carimbo` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:360` |
+| `test_RED_t42_conta_lampada_dispensada_nos_limites_do_vinculo` | Dublê sem a declaração | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:271` |
+| `test_demissao_com_batida_preserva_o_fio` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:247` |
+| `test_demissao_sem_batida_apuravel` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:209` |
+| `test_dia_antes_da_admissao` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:228` |
+| `test_reativacao_relavra_na_competencia_aberta` | Falta de `Ausencia` | (b) | `app/chamados/tests/test_o66_classe_c_memoria.py:352` |
+
+Os erros de serialização dos subtestes aparecem subsequentemente ao `ImportError` nas pilhas de x_1. A correção da alimentação passou pelos subtestes na execução em memória. [nao verificado]
+
+### C7
+
+O modelo de ausência recebe a consulta vazia correspondente aos casos de sobra, com suporte ao conjunto de tipos em aberto. `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:115–116`
+
+| Teste | Causa | Destino | Arquivo:linha | [nao verificado]
+|---|---|---|---|
+| `test_RED_primeiro_supra_le_a_ata_em_curso_com_a_razao_da_sobra` | Dublê sem `TIPOS_EM_ABERTO` | (b) | `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:169` |
+| `test_fato_novo_rejulga_antes_do_horizonte_pela_v4` | Mesma falta | (b) | `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:176` |
+| `test_foto_antes_do_horizonte_com_impressao_vencida_sem_fato_novo` | Mesma falta | (b) | `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:150` |
+| `test_horizonte_invalida_a_impressao_v4_e_lavra_a_razao` | Mesma falta | (b) | `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:160` |
+
+### E4B
+
+A alimentação compartilhada passou a fornecer `Ausencia`. No caso de cobertura pendente, escolhi `atestado`, faixa declarada, conservando a pendência descrita pelo teste. `app/ponto/tests/test_e4b_c5_sem_banco.py:1200–1203,1238–1239,1553–1555`
+
+| Teste | Causa | Destino | Arquivo:linha | [nao verificado]
+|---|---|---|---|
+| `test_RED_c21_cartorio_respeita_as_guardas_do_classificador` | Falta de modelo e alimentação da cobertura pendente | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1553` |
+| `test_RED_c21_folga_editada_com_admin_trabalhou` | Falta de `Ausencia` | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1562` |
+| `test_RED_c21_folga_sem_admin_lavra_pelo_escritor_unico` | Falta de `Ausencia` | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1535` |
+| `test_RED_c32_carimbo_nao_decide_despacho_da_folga` | Falha da pré-conferência durante regeneração | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1515` |
+| `test_RED_c32_folga_com_decisao_humana_chega_ao_juiz` | Mesma falha | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1528` |
+| `test_RED_cartorio_conserva_conversa_com_e_sem_fio` | Falta de `Ausencia` | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1644` |
+| `test_RED_cartorio_lavra_e_baixa_cobranca_com_dia_so_na_fk` | Falta de `Ausencia` | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1571` |
+| `test_RED_cartorio_ordinario_le_lavra_gravada_antes_do_fecho` | Falta de `Ausencia` | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1592` |
+| `test_RED_cartorio_preserva_nota_do_marco_aceso_no_dia_da_fk` | Falta de `Ausencia` | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1580` |
+| `test_RED_cartorio_reclassifica_antes_de_tentar_fechar_lavra_existente` | Falta de `Ausencia` | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1653` |
+| `test_RED_com_recalculo_reescrita_lavra_antes_do_evento` | Falha da pré-conferência durante regeneração | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1508` |
+| `test_RED_csf_baixa_a_ancora_sem_resposta_antes_do_fecho` | Falta de `Ausencia` | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1601` |
+| `test_RED_folga_conta_apenas_cobrancas_legadas_da_fila` | Falta de `Ausencia` | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1542` |
+| `test_RED_folga_legada_lavra_antes_do_c6_e_fecha_antes_de_reler` | Falta de `Ausencia` | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1666` |
+| `test_RED_cadastro_da_frota_lavra_a_folga_antes_do_consumo` | ImportError capturado durante regeneração | (b) | `app/ponto/tests/test_e4b_c5_sem_banco.py:1490` |
+
+### A tela sem par
+
+Os seis testes compartilham a alimentação corrigida em E4B. `app/ponto/tests/test_e4b_c5_sem_banco.py:1238–1239`
+
+| Teste | Causa | Destino | Arquivo:linha | [nao verificado]
+|---|---|---|---|
+| `test_RED_c10_B5_o_cartorio_lavra_o_furo_classificado_fora_da_cobertura` | Falta de `Ausencia` em E4B | (b) | `app/ponto/tests/test_atela_pergunta_sem_par_lote.py:53` |
+| `test_RED_reserva_csf_le_a_lavra_deste_julgamento` | Mesma falta | (b) | `app/ponto/tests/test_atela_pergunta_sem_par_lote.py:29` |
+| `test_RED_B3_entrega_com_impressao_igual_preserva_a_ata_gravada` | Mesma falta | (b) | `app/ponto/tests/test_atela_pergunta_sem_par_lote.py:105` |
+| `test_RED_c10_B3_instancia_do_lote_anterior_a_lavra_e_entrega` | Mesma falta | (b) | `app/ponto/tests/test_atela_pergunta_sem_par_lote.py:82` |
+| `test_RED_c11_B3_unitaria_e_vinculo_releem_a_ata_sob_a_trava` | Mesma falta nas três portas | (b) | `app/ponto/tests/test_atela_pergunta_sem_par_lote.py:67` |
+| `test_RED_c9_B3_entrega_entre_leitura_e_lavra_preserva_a_fotografia` | Mesma falta | (b) | `app/ponto/tests/test_atela_pergunta_sem_par_lote.py:94` |
+
+### OS6 — exame específico de D4
+
+Reproduzi os oito RED da h4 em memória. Em todos, o receiver registrou o `ImportError` de `Ausencia`. A saída ficava registrada, porém o julgamento conservava o furo anterior. A seleção de perguntas absolvíveis exclui células que acusam. `app/ponto/signals.py:97–114`, `app/ponto/tests/test_os6_turno_aberto_saida.py:164–171`, `app/chamados/reconciliador.py:798–825`
+
+A alimentação foi completada com a coleção vazia de ausências que o caso já descrevia. Os oito testes passaram posteriormente em memória. `app/ponto/tests/test_os6_turno_aberto_saida.py:504–506,528`
+
+| Teste | Causa | Destino | Arquivo:linha | [nao verificado]
+|---|---|---|---|
+| `test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa` | Total 5 contra 4, uma falha adicional do receiver | (b) | `app/ponto/tests/test_os6_turno_aberto_saida.py:103,668` |
+| `test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada` | Total 12 contra 11, mesma operação adicional | (b) | `app/ponto/tests/test_os6_turno_aberto_saida.py:106,668` |
+| `test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha` | Outbox com zero falhas porque a pergunta ficou fora do caminho de C7 | (b) | `app/ponto/tests/test_os6_turno_aberto_saida.py:109,632` |
+| `test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir` | Mesmo impedimento anterior à falha preparada em C6 | (b) | `app/ponto/tests/test_os6_turno_aberto_saida.py:112,632` |
+| `test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele` | Carimbo preparado para falhar ficava fora da execução | (b) | `app/ponto/tests/test_os6_turno_aberto_saida.py:115,632` |
+| `test_RED_e2_retem_setembro_entregue_e_processa_novembro` | A cópia da célula de setembro herdava o veredito acusador | (b) | `app/ponto/tests/test_os6_turno_aberto_saida.py:118,581–591` |
+| `test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa` | A mesma exclusão impedia chegar à retenção K6 | (b) | `app/ponto/tests/test_os6_turno_aberto_saida.py:121,591` |
+| `test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho` | A fábrica falhava posteriormente, mas a materialização anterior continuava `None` | (b) | `app/ponto/tests/test_os6_turno_aberto_saida.py:124,622` |
+
+**Relógio 13:59 contra 14:00.** Reproduzi também os dois subcasos da frota na h4. A regeneração registrava 14:00, o rejulgamento encontrava o mesmo `ImportError` e a captura em `salvar_tipo` deixava persistir a lavra de 13:59. Com a alimentação corrigida, ambos passaram. `app/ponto/tests/test_e4b_c5_sem_banco.py:37,989,1366`, `app/escala/services/cadastro_tipo.py:328`
+
+### Calendário, R6, inventário e RC1
+
+| Teste | Causa | Destino | Arquivo:linha | [nao verificado]
+|---|---|---|---|
+| `test_pedido_da_competencia_corrente_le_c6_e_d4_em_um_lote_sem_calendario` | Dublê D4 sem `fonte`, exigida pelo leitor | (b) Completar com `lavrado` | `app/chamados/tests/test_e3_r3_c5_sem_banco.py:282,298–299` |
+| `test_MORDE_tipo_novo_que_desconta_e_falta_na_tela` | `desconto_teste` sem faixa | (c) `abono` com efeito `desconta` | `app/colaboradores/tests/test_calendario_ausencia_pela_autoridade.py:52–60` |
+| `test_AUS_10_licenca_casamento_tres_dias` | `licenca_casamento_inventario` sem faixa | (c) `abono`, efeito `abona`, documento e três dias preservados | `app/ponto/tests/test_inventario_ausencia.py:229–254` |
+| `test_recebimento_anexo_e_lancamentos_administrativos` | `comprovante_rc1` e `sem_exigencia_rc1` sem faixa | (c) `abono` e `treinamento`, ambos com efeito `desconta` e respectivas exigências documentais | `app/ponto/tests/test_rc1_1_ausencia_sem_comprovante.py:37–84` |
+
+A escolha de `abono` no calendário conserva a capacidade de detectar uma implementação que decide falta pelo código cru. O código continua diferente de `falta`, com efeito cadastrado `desconta`. `app/ponto/status_dia.py:323–325`
+
+Em RC1, `desconta` era o efeito padrão das fixtures inventadas. Os códigos substitutos têm faixa declarada e cadastro semeado. `app/ponto/models.py:586`, `app/ponto/precedencia.py:50–75`, `app/ponto/migrations/0052_seed_tipoausencia.py:24–25`
+
+Os três casos dependentes de banco permanecem [nao verificado].
+
+## 4. Mutantes para certificação
+
+### M1 — Reintroduzir a dependência antecipada de `registrar_engolido`
+
+Reproduz o defeito da h4. Na execução diagnóstica em memória, os dois testes C13 abaixo morreram por `ImportError`. [nao verificado]
+
+- `test_RED_lavra_ordinaria_acontece_no_ato_com_dono_travado`
+- `test_RED_ata_nominal_sem_carimbo_e_lavrada_com_dono_travado`
+
+`app/ponto/tests/test_cartorio_c13_sem_banco.py:37,69,88`
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -2495,22 +2495,19 @@
+             relida = selecao.celula
+             if (apply_ and not out.get('lavras_o66_bloqueadas_competencia_fechada')
+                     and relida is not None and getattr(relida, 'data', None) is not None):
+-                from core.observ import engolir
++                from core.observ import registrar_engolido
+                 from ponto.precedencia import TipoSemFaixa
+ 
+                 # Só abre savepoint se o julgamento iniciou a transação da lavra.
+                 savepoint = _tx_fecho.atomic() if selecao.em_transacao else nullcontext()
+-                # A recusa sai do savepoint com rollback e chega à transação
+-                # do ato após a borda best-effort dos demais erros.
+-                recusa = None
+-                with engolir('ponto.cartorio', 'aplicar_precedencia_na_celula', colab=colaborador.pk, data=data):
+-                    try:
+-                        with savepoint:
+-                            aplicar_precedencia_na_celula(relida)
+-                    except TipoSemFaixa as exc:
+-                        recusa = exc
+-                if recusa is not None:
+-                    raise recusa
++                try:
++                    with savepoint:
++                        aplicar_precedencia_na_celula(relida)
++                except TipoSemFaixa:
++                    raise
++                except Exception as exc:
++                    registrar_engolido('ponto.cartorio', 'aplicar_precedencia_na_celula', exc,
++                                       colab=colaborador.pk, data=data)
+     except LavraRequerTravaDaEntrega:
+         # O savepoint saiu com rollback. Só a unidade inteira volta após o commit. [nao verificado]
+         _linhas.clear()
+```
+
+### M2 — Suprimir a propagação da recusa
+
+Teste que deve morrer: `test_legado_recusa_no_carimbo_unitario_desfaz_o_ato`. A recusa deixaria de chegar à transação do ato. `app/ponto/tests/test_faixa_sem_default.py:325–342`
+
+Execução desse selo com o mutante [nao verificado].
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -2510,7 +2510,7 @@
+                     except TipoSemFaixa as exc:
+                         recusa = exc
+                 if recusa is not None:
+-                    raise recusa
++                    pass
+     except LavraRequerTravaDaEntrega:
+         # O savepoint saiu com rollback. Só a unidade inteira volta após o commit. [nao verificado]
+         _linhas.clear()
+```
+
+## 5. Fecho
+
+- A reprodução diagnóstica confirmou a causa dos oito RED de OS6 e dos dois subcasos do relógio da frota.
+- Os 57 testes em memória passaram após a correção. Durante a construção, identifiquei e corrigi uma colisão entre o nome do módulo de precedência e o mock local de E4B. `app/ponto/tests/test_e4b_c5_sem_banco.py:28,1239`
+- A entrega contém uma alteração de produção e oito arquivos de teste. As asserções preexistentes foram preservadas, conforme comparação por AST. [nao verificado]
+- Não identifiquei conflito entre as asserções de x_1 e o contrato de x_3 após a adequação das fixtures. A confirmação dos três casos com banco permanece [nao verificado].
+- Volta inteira, teto efetivo de consultas e homologação dos mutantes pelo Code e pelo opus verificador [nao verificado].
 
 ## 19/12 04:49 · sessao 505750383689 · REGISTRO-LIMPO · leitura · origem=Code
 
@@ -2199,10 +2408,4 @@ PAR-NAO-ADJACENTE também tem defeito demonstrável na transcrição em `app/esc
 
 Classificações, censo e matriz enviados ao agente principal.
 
-## 19/12 04:03 · sessao 8258ccce82c7 · - · - · origem=Ronald (tmux)
-
-**VINCULO-DE-HOJE-FORA-DO-CENSO** pode andar imediatamente na fatia medida do drawer, sem cruzar arquivos ocupados. A escala ativa de hoje impede a renderização de dias pertencentes a vínculos históricos válidos. O calendário já dispõe da autoridade necessária. `app/colaboradores/services/drawer.py:28-30`, `:100-127`, `app/escala/alimentacao.py:240-299`.
-
-A correção cabe em `app/colaboradores/services/drawer.py` e `app/colaboradores/tests/test_drawer_caracterizacao.py:63`, com zero perguntas de lei. O censo, matriz e demais classificações foram encaminhados ao agente principal.
-
-_4806 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4807 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
