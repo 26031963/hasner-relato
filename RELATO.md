@@ -10336,6 +10336,18 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 20:58 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4g/r.rc (20:57 rc=0): recorte verde; com a volta verde, a cadeia abre verificador e inteira
+- 20:57 colhido PREVISTO-ZERADO-SEM-GUARDA recorte_c14/r.rc (20:54 rc=0): controle verde (238 testes), RED e os 2 mutantes da c14 mortos. DESPACHO PREVISTO-ZERADO-SEM-GUARDA: volta -> pista | mutantes da tabela da c13 -> Codex leitura
+- 20:57 colhido LIMPEZA-3-ORIGEM-1212-2010 construtor_s2/r.rc (20:54 rc=0): 3 bloqueios curados, commit 84ff00185 na copia, selo da obra e regras preservadas verdes. DESPACHO LIMPEZA-3-ORIGEM-1212-2010: verificador -> Codex; bateria de selos de host so com a VM folgada
+- 20:53 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_f4g/r.rc (20:52 rc=0): volta verde; com o recorte verde abrem verificador e inteira
+- 20:53 superado UI-SETAS-CLASSE recorte_s15/r.rc (20:52 rc=3): s16 no lugar
+- 20:53 colhido UI-SETAS-CLASSE volta_s15/r.rc (20:51 rc=1): 1 falha em 20728, do proprio teste (a sonda devolvia a chave `erro`, reservada para falha da sonda); a cura da gaveta esta certa. s16 0855ae502 so renomeia a chave; recorte e volta de novo no ar
+- 20:53 superado UI-SETAS-CLASSE inteira_s15/r.rc (20:51 rc=3)
+- 20:53 superado UI-SETAS-CLASSE verif_s15/r.rc (20:51 rc=3)
+- 20:53 colhido AVISO-ABONO-EM-DIA-TRABALHADO recorte_f2/r.rc (20:49 rc=0): fatia 2 com controle verde (50 testes) e RED + 11 mutantes mortos; espera a fatia 1 pousar para juntar e curar os itens 1 a 5 da fila do laudo_c11
+- 20:51 colhido PISTA-PESO-1812-1905 r.rc (20:47 rc=0): verde; os dois avais conferidos, o construtor do pouso A entrou sozinho na fila de vaga
+- 20:51 colhido APP-MENSAGENS-MSG-0 construtor_c5/r.rc (20:48 rc=0): cura feita; o bloqueio era o duble do teste de memoria, completado na copia (9a818197e; 2 testes verdes, os 3 mutantes dele caem). DESPACHO: recorte com controle e 21 mutantes -> pista
+- 20:51 colhido INTERVALO-PRE-ASSINALADO-CONTRATO lei_f2/r.rc (20:47 rc=0): bloqueia 4. A fatia 2 segue na obra (troca certa na pausa cadastrada e na retirada da tolerancia; errada no noturno da pausa sem horario); fatia 3 suspensa ate completar a medida; motor so pelo contrato do juiz (CORTES:767). DESPACHO: so os 28 casos que falharam, com a pilha visivel -> sombra
 - 20:48 colhido PISTA-PESO-SCRIPTS-1812-1920 r.rc (20:46 rc=0): verde, construir o pouso A; falta a conferencia do PISTA-PESO-1812-1905
 - 20:48 DESPACHO B3-SOLTA-INSTAVEL: dividir test_b3_solta_sozinho.sh em ate 3 partes ao mesmo tempo, por caso, com o mesmo inventario (81 casos, 81 controles, 101 mutantes, 26 autoprovas) e o teto intocado -> Codex construtor, na fila de vaga (logs/B3-SOLTA-INSTAVEL/construtor_p8)
 - 20:48 DESPACHO MOTOR-LE-O-TURNO: script que conta na frota os bloqueios 2 e 3 -> Codex leitura (logs/MOTOR-LE-O-TURNO/conta_frota_n1h); com o numero se decide o pedido de aval do motor
@@ -13539,6 +13551,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 20:52:35 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a01619126b (4678 car., na trilha privada)
 
 **18/12 20:09:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d3bde8454c (842 car., na trilha privada)
 
