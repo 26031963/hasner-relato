@@ -1,7 +1,178 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:05** · publicado em **18/12/2026 21:05** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:09** · publicado em **18/12/2026 21:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:09 · sessao e7f618dccf09 · ESCADA-PELA-COTA-1312-1825 · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 3 | proximo: cura e RED dos bloqueios | onde: bin/disjuntor.py:2954
+
+## 1. Comparação frase a frase do aval
+
+| Aval | Veredito |
+|---|---|
+| Armar automaticamente em 98% | Cumpre. Limiar inclusivo, pela função existente `escada`. `bin/disjuntor.py:162`, `bin/disjuntor.py:2917` |
+| Desarmar abaixo de 98% | Cumpre a decisão instantânea. Há falha no rearme entre dois Stops, descrita em B1. `bin/disjuntor.py:2918`, `bin/disjuntor.py:2954` |
+| Fonte única por `ler_cota` | Cumpre. Mesmo leitor, mesma validação e mesmo escritor. `bin/disjuntor.py:2817`, `bin/disjuntor.py:2833`, `bin/statusline_cota.py:54` |
+| Nenhum freio gradual volta | Cumpre. Abaixo do limiar, o Agent passa. O Codex continua sujeito ao ANEXO-ENXUTO. `bin/disjuntor.py:2928`, `bin/disjuntor.py:3105` |
+| Nenhum Agent novo | Cumpre nas duas modalidades de escada. `bin/disjuntor.py:2925`, `bin/disjuntor.py:4407` |
+| Nenhuma obra nova | Preserva a ordem de conduta existente no recado do Stop. O código permite chamadas novas ao Codex, conforme a matriz. `bin/disjuntor.py:2967`, `bin/disjuntor.py:4377`, `x_3_dossie.md:15` |
+| Fecha o marco, handoff e PAREI | Reutiliza a porta existente, com a ressalva B1. `bin/disjuntor.py:2949` |
+| Jobs destacados e Codex em voo terminam | O diff preserva as portas existentes e a guarda DIFF/apply. Término efetivo dos jobs reais [nao verificado]. `bin/disjuntor.py:2958`, `bin/disjuntor.py:4364` |
+| Retomada pelo HANDOFF e colheita | Os instrumentos existentes permanecem. Retomada efetiva por login novo [nao verificado]. `bin/handoff_sessao.sh:4`, `bin/rc_sem_colher.py:874` |
+| Ilegível não arma, só AVISO | Parcial. Não arma pela cota, mas o Stop pode ler cota ilegível sem AVISO. B2. `bin/disjuntor.py:2829`, `bin/disjuntor.py:2935`, `bin/disjuntor.py:2955` |
+| Sem instrumento, arquivo, juiz ou escritor novo | Cumpre pelo diff fornecido. `x_1_diff.patch` |
+| Preservar B1–B3, timer, esteira e cron | Cumpre pelo recorte do diff fornecido. `x_1_diff.patch` |
+| RED 97, 98 e ilegível | Casos escritos, com lacuna acima de 98%. B3. `bin/tests/test_disjuntor.sh:687` |
+| Rito da pétrea | Obrigatório. Opus final completo e APROVA-DIFF antes do merge. `CLAUDE.md:301` |
+| Próxima vaga, conferência única e divergência ao chat | Cumprimento operacional [nao verificado]. |
+
+## 2. Achados que bloqueiam
+
+### B1. Rearme da escada aceita handoff de um marco anterior
+
+**Classe:** regressão de estado.
+
+Sequência alcançável pelas portas reais:
+
+1. Cota 98%. O Stop grava `b4_para.desde = T1`. `bin/disjuntor.py:2962`
+2. A sessão entrega handoff e escreve `PAREI: ! COTA`. O Stop libera. `bin/disjuntor.py:2964`
+3. A cota cai para 97%. O PreToolUse permite outro Agent, mas conserva `b4_para`. `bin/disjuntor.py:2923`
+4. A cota volta a 98% antes de ocorrer um Stop com a cota baixa. `bin/disjuntor.py:2918`
+5. O próximo Stop encontra o disparo antigo e pode liberar com o handoff de T1, embora outro marco tenha começado. `bin/disjuntor.py:2954`, `bin/disjuntor.py:2964`
+
+O escritor admite sucessivas medidas com percentuais diferentes. `bin/statusline_cota.py:45`, `bin/statusline_cota.py:54`
+
+**Destino: bloqueia.** O estado do disparo deixa de representar a parada corrente. O caso toca diretamente o fechamento do marco exigido pelo aval. `CLAUDE.md:163`
+
+### B2. O AVISO pode divergir da decisão da escada
+
+**Classe:** inconsistência entre leituras.
+
+Há dois estados errados:
+
+- O Stop lê cota ilegível, desarma e sai do B4 sem registrar o AVISO exigido pelo aval. `bin/disjuntor.py:2917`, `bin/disjuntor.py:2955`
+- O Agent lê 97% em `escada`, depois a status line grava 99%. `_b4_so_aviso` relê o arquivo e registra que o Agent passa com 99%. A decisão e seu diagnóstico usam medidas diferentes. `bin/disjuntor.py:2925`, `bin/disjuntor.py:2933`, `bin/statusline_cota.py:54`
+
+**Destino: bloqueia.** Perda de parte do aval e inconsistência introduzida no caminho da fatia. `CLAUDE.md:163`
+
+### B3. O selo deixa passar escada que arma exclusivamente em 98%
+
+**Classe:** selo sem mordida.
+
+Mutante sobrevivente por inspeção em `bin/disjuntor.py:2918`:
+
+```python
+if c is not None and c == COTA_ESCADA:
+```
+
+Ele satisfaz os casos de 97,9%, 98%, queda para 3%, ilegível e palavra. A medida de 99% em `b4_sem_freio` é usada para chamadas Codex e medição do ESTADO. Nenhuma das duas portas é cobrada em 99% sem a palavra. `bin/tests/test_disjuntor.sh:689`, `bin/tests/test_disjuntor.sh:707`, `bin/tests/test_disjuntor.sh:730`, `bin/tests/test_disjuntor.sh:761`
+
+**Destino: bloqueia.** O selo obrigatório admite implementação que deixa passar Agent novo a 99%. `CLAUDE.md:164`, `CLAUDE.md:173`
+
+### B4. Selo irmão pode consumir o disparo da sessão real
+
+**Classe:** regressão de isolamento.
+
+`test_hook_stop_vivo.sh` chama o hook da árvore viva, com payload `{}` e sem definir raiz de prova. `bin/tests/test_hook_stop_vivo.sh:21`, `bin/tests/test_hook_stop_vivo.sh:47`
+
+Com cota válida de 98%, mesmo sem transcript, essa chamada pode gravar `b4_para` e consumir o primeiro `siga`. O Stop seguinte da sessão real recebe apenas lembrete. `bin/disjuntor.py:2914`, `bin/disjuntor.py:2962`, `bin/disjuntor.py:2967`
+
+O próprio selo aceita tanto bloqueio quanto silêncio. `bin/tests/test_hook_stop_vivo.sh:56`
+
+**Destino: bloqueia.** Um selo passa a alterar o estado operacional da escada por causa da cota da máquina. `CLAUDE.md:163`
+
+### B5. A instrução vigente da casa contradiz o aval
+
+**Classe:** regressão de instrução operacional.
+
+A continuação do PRINCÍPIO 7b ainda declara cota sem freio e escada exclusivamente pela palavra. `.claude/skills/paradas-e-avais/SKILL.md:14`, `.claude/skills/paradas-e-avais/SKILL.md:15`
+
+**Destino: bloqueia.** É texto vigente que rege a sessão, e a casa exige atualização quando muda juiz. `CLAUDE.md:108`, `CLAUDE.md:309`
+
+## 3. Contraexemplos fora da matriz
+
+| Estado | Resultado |
+|---|---|
+| Oscila 97,9 → 98 → 97,9 | O limiar acompanha cada leitura. Se o Stop observar a queda, limpa o estado. Se somente o Agent observar, ocorre B1. `bin/disjuntor.py:2918`, `bin/disjuntor.py:2955` |
+| Reset semanal passado | Desarma pelo teste `reset <= agora`. `bin/disjuntor.py:2824` |
+| Status line parada com cota velha de 99% | Continua armada até a substituição da medida ou o reset. A validade deliberadamente depende do reset, independentemente da idade e da sessão. `bin/statusline_cota.py:8`, `bin/statusline_cota.py:11` |
+| Login novo, cota velha ainda presente | O arquivo anterior pode continuar armando até chegar uma medida nova ou expirar. Frequência real dessa situação [nao verificado]. `bin/disjuntor.py:2824`, `bin/statusline_cota.py:47` |
+| Agente em voo | B4 não interrompe suas demais ferramentas. B1 conserva sua autoridade anterior. A sobrevivência efetiva do agente à troca de sessão [nao verificado]. `bin/disjuntor.py:4364`, `bin/disjuntor.py:4382` |
+| Sessão do `clear_auto` | O `/clear` grava seu próprio marco e carrega o HANDOFF. A escada continua armada se a cota persistir alta. `.claude/settings.json:49`, `bin/marco_de_clear.py:20`, `bin/disjuntor.py:2917` |
+| Chamador sem raiz | Usa `HOOK_STOP_RAIZ` ou a raiz do próprio módulo. O PreToolUse usa essa resolução, enquanto o Stop passa `RAIZ` explicitamente. `bin/disjuntor.py:139`, `bin/disjuntor.py:212`, `bin/disjuntor.py:4407`, `bin/hook_stop_fila1.py:1700` |
+
+O `clear_auto` externo é citado como `~/clear_auto.py`. Seu comportamento efetivo diante de `PAREI: ! COTA` [nao verificado]. `app/docs/PROMPTS.md:3275`
+
+## 4. PAREI libera? A fila retorna?
+
+**Sim, pela mesma porta da palavra.** A linha precisa casar com `_COTA_RE` e o handoff deve ter mtime igual ou posterior ao disparo. O hook libera em silêncio. `bin/disjuntor.py:167`, `bin/disjuntor.py:2964`, `bin/hook_stop_fila1.py:1876`, `bin/hook_stop_fila1.py:144`
+
+Depois do primeiro `siga`, a ausência do par produz lembrete e deixa o Stop seguir pelas demais portas, comportamento herdado. `bin/disjuntor.py:2966`, `bin/hook_stop_fila1.py:1878`
+
+Quando somente a cota armava a escada e ela cai, o próximo Stop remove `b4_para`. O `PAREI: ! COTA` antigo fica excluído do estacionamento de obras. `bin/disjuntor.py:2955`, `bin/hook_stop_fila1.py:1765`
+
+A retomada automática ocorre no sentido de voltar a admitir Agents e passar à fila nos próximos eventos. Acordar uma sessão já encerrada em resposta à queda da cota [nao verificado].
+
+## 5. Censo de leitores e escritores
+
+| Objeto | Sítios encontrados |
+|---|---|
+| `escada` | `bin/disjuntor.py:2925`, `bin/disjuntor.py:2951`, `bin/tests/test_orcamento_contexto.sh:798` |
+| `b4_decide` | `bin/disjuntor.py:4407` |
+| `b4_stop` | `bin/hook_stop_fila1.py:1700` |
+| `ler_cota` | `bin/disjuntor.py:2917`, `bin/disjuntor.py:4611`, `bin/tests/test_disjuntor.sh:635` |
+| `ler_cota_e_reset` | `bin/disjuntor.py:2835`, `bin/disjuntor.py:2933` |
+| `cota.json` | Leitura em `bin/disjuntor.py:2821`. Escrita em `bin/statusline_cota.py:54`. Exclusão como prova de ESPERANDO em `bin/hook_stop_fila1.py:800` |
+| ESTADO | `bin/gerar_estado.py:279`, `bin/disjuntor.py:4848` |
+| `b4_para` | Leitura, remoção e gravação em `bin/disjuntor.py:2954`, `bin/disjuntor.py:2956`, `bin/disjuntor.py:2962` |
+
+O diff conserva juiz e escritor únicos. A segunda leitura identificada em B2 serve ao diagnóstico, com a inconsistência descrita. `bin/disjuntor.py:2925`, `bin/disjuntor.py:2933`
+
+O ESTADO conserva o tipo do campo `cota`, e o leitor de ESPERANDO continua excluindo o arquivo produzido pela status line. `bin/disjuntor.py:4611`, `bin/hook_stop_fila1.py:800`
+
+### Textos da casa
+
+| Sítio | Situação |
+|---|---|
+| `CLAUDE.md:187` | Compatível. Define a porta própria de PAREI COTA. |
+| `.claude/skills/paradas-e-avais/SKILL.md:14` | Regra vigente desatualizada. B5. |
+| `app/docs/PROMPTS.md:2926` | Registro histórico de novembro. |
+| `app/docs/PROMPTS.md:2933` | Registro histórico do B4-SEM-FREIO-V2. |
+| `app/docs/PROMPTS.md:3095` | Registro histórico da CUSTO-DE-COORDENACAO. |
+| `app/docs/BACKLOG.md:2447` | Registro da obra anterior sem a exceção posterior. |
+| `app/docs/RELATO-ARQUIVO.md:56005` | Relato histórico da regra anterior. |
+| `app/docs/PROMPTS.md:3895` | Registra corretamente o novo aval. |
+
+## 6. O selo e o AST
+
+Os quatro mutantes novos atacam limiar 99, comparação estrita, ilegível que arma e ausência do ramo. São mutações pertinentes. `bin/tests/test_disjuntor.sh:2281`, `bin/tests/test_disjuntor.sh:2286`
+
+O AST ainda detecta referências diretas a `ler_cota` nas outras cinco funções de decisão enumeradas. `bin/tests/test_disjuntor.sh:781`, `bin/tests/test_disjuntor.sh:789`
+
+O mutante de igualdade descrito em B3 atravessa essa fiscalização, pois continua lendo a função permitida dentro de `escada`. `bin/tests/test_disjuntor.sh:789`
+
+Os casos B4 do selo principal isolam a cota em raiz temporária. A segunda parte usa o mesmo executor. O caso R15 também recebeu raiz isolada. `bin/tests/test_disjuntor.sh:83`, `bin/tests/test_disjuntor.sh:124`, `bin/tests/test_disjuntor.sh:619`, `bin/tests/test_disjuntor_b3cx.sh:4`, `bin/tests/test_orcamento_contexto.sh:798`
+
+Há a exceção do selo irmão `test_hook_stop_vivo.sh`, descrita em B4.
+
+## 7. Achados para a fila
+
+| Achado e estado errado | Destino |
+|---|---|
+| **F1 — AST incompleto.** Um leitor novo em função auxiliar fora de `DECISAO` escapa da fiscalização, inclusive se uma função de decisão chamar essa auxiliar. Limitação estrutural anterior. `bin/tests/test_disjuntor.sh:782`, `bin/tests/test_disjuntor.sh:785` | Fila, pelo saldo estrutural preexistente. `CLAUDE.md:168` |
+| **F2 — Arredondamento enganoso.** 97,9% aparece como 98% no aviso, no ESTADO e na status line, embora o Agent possa passar legitimamente. `bin/disjuntor.py:2937`, `bin/disjuntor.py:4848`, `bin/statusline_cota.py:62` | Fila, precisão de apresentação da medida. `CLAUDE.md:168` |
+| **F3 — Tipo booleano.** JSON com `seven_day_pct: true` e reset futuro é aceito pelo leitor como 1%, sem aviso de ilegibilidade. O escritor real rejeita booleanos. `bin/disjuntor.py:2824`, `bin/disjuntor.py:2828`, `bin/statusline_cota.py:28` | Fila, produtor normal excluído e deficiência preexistente. `CLAUDE.md:166` |
+
+## 8. Portão do pouso [nao verificado]
+
+O BACKLOG ainda declara a dependência da PETREA-CODEX-1212-0945. A cópia contém o wrapper com a autorização técnica correspondente, mas isso não comprova o pouso na main. `app/docs/BACKLOG.md:3367`, `bin/codex_pergunta.sh:351`, `bin/codex_pergunta.sh:355`
+
+Pouso do pré-requisito, RED executado, selos verdes, opus final e APROVA-DIFF da candidata [nao verificado]. [nao verificado]
+
+**Veredito: devolver ao construtor pelos cinco bloqueios.** `CLAUDE.md:163`, `CLAUDE.md:167`
+
+Inspeção exclusivamente estática. Nenhum selo executado ou arquivo criado, editado ou apagado.
 
 ## 18/12 21:05 · sessao 9905ad0a9ac6 · BO-ROTULO-TERCEIRO-VOCABULARIO · verificador · origem=Code
 
@@ -1488,18 +1659,4 @@ Arquivos entregues: `app/ponto/turnos.py` e `app/ponto/tests/test_teto_vira_avis
 
 Identidade Git da BASE, REDs executados, mutantes executados, suíte inteira, DIFF financeiro de frota e certificação pelo Code e opus [nao verificado]. [nao verificado]
 
-## 18/12 20:44 · sessao d0a09ab0558e · - · - · origem=Ronald (tmux)
-
-**Perguntas de lei**
-
-1. **Fatia 4 — pendente.** L-031 e complemento determinam o déficit indenizável, L-032 determina o desconto, L-131 atribui o déficit após o último vão reconhecido, L-115 reconhece saída posicional, L-097 separa trabalhado e HE e L-095 determina lavratura única. Nenhuma determina como conciliar o déficit de um par creditado em jornada aberta com indenização anterior ou com uma pausa interna a um par anteriormente pago. O código reconhece expressamente esse conflito. (`app/docs/LEIS.md:79-82,115,117,154,158`; `app/ponto/motor_calculo_v2.py:2813-2825,2836-2857`)
-
-2. **Fatia 2 — pendente quanto à distribuição escalar.** L-032 e CORTES:719 respondem quanto descontar da duração integral, inclusive a exceção até quatro horas. L-097 determina a composição da base HE, mas nem ela nem a L-031 localizam uma pausa cadastrada exclusivamente por duração. L-035/L-036 determinam a régua noturna, sem localizar o intervalo. O valor da dedução pertencente à base HE permanece indeterminado quando há cauda. (`app/docs/LEIS.md:79-82,85-86,117`; `app/docs/CORTES.md:719`)
-
-3. **Fatia 3 — parcialmente respondida.** L-131 estabelece o destinatário após o último vão reconhecido, inclusive o caso de três períodos com indenização 0/0/30. A lacuna específica permanece quando o último gozo está **dentro** de um período fundido, pois inexiste período separado após o vão. L-031 define o montante e L-032 determina descontar a pausa, sem individualizar esse destinatário. (`app/docs/LEIS.md:80,82,154`; `app/docs/BACKLOG.md:2903`)
-
-**Autorização do motor.** CORTES:767 autoriza o desenho da refatoração da INTERVALO, com decisão no juiz existente, leitura pelo motor em um único sítio e ausência de derivação própria. Determina que c73 termine exclusivamente como medida. Seu escopo não cobre pousar as trocas do instrumento, resolver lacunas financeiras por escolha do construtor ou corrigir falha alheia à obra. Qualquer alteração adicional no motor exige aval explícito. (`CLAUDE.md:119,189-192`; `app/docs/CORTES.md:767`)
-
-**L-084.** O BACKLOG registra que nesses dias vale a main. A classe pausa × cadastro foi destinada à ATA-X-TURNO-PAUSA, somente registrada e sem construtor. (`app/docs/BACKLOG.md:1930,2903`)
-
-_4536 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4537 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
