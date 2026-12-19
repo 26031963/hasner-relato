@@ -1,7 +1,365 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:18** · publicado em **19/12/2026 18:18** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:19** · publicado em **19/12/2026 18:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:19 · sessao 77f76c42bf43 · BUG-ORFAO-COM-PAR · leitura · origem=Code
+
+RESUMO: achado | proximo: corrigir a alimentação do pareador no detector e revalidar a entrada na emissão | onde: app/ponto/utils_turno_orfao.py:20-42
+
+A BUG continua aberta. A medida disponível é a de 17/12, com **43 perguntas vivas e 26 pessoas**. A quantidade atual, a distribuição por competência e o emissor original da pergunta 52340 são [nao verificado]. `app/docs/BACKLOG.md:3448`
+
+## 1. Quem emite
+
+### A divergência principal
+
+`detectar_bloqueio_turno_orfao` chama o pareador com as batidas apuráveis, porém sem a alimentação histórica de marcos, DNA e papéis da ata. A autoridade `turnos_do_colab` fornece essa alimentação ao mesmo núcleo. O resultado da chamada simplificada pode divergir do julgamento completo. `app/ponto/utils_turno_orfao.py:20-42`, `app/ponto/turnos.py:1864-1879,1898-1962`
+
+O caminho até o nascimento é:
+
+1. `detectar_bloqueio_turno_orfao` devolve as entradas que considera abertas.
+2. `detectar_anomalias` acrescenta `orfao_14h` e prepara `entradas_pendentes`, `data` e `hora_abertura`.
+3. A API grava a batida e chama `criar_ou_atualizar_disputa`.
+4. `gerar_perguntas_disputa` abre a pergunta.
+5. Somente depois `perguntar_entradas_pendentes` consulta `classificar_falta`.
+
+`app/ponto/utils_turno_orfao.py:28-65`, `app/chamados/detector_anomalias.py:29-53`, `app/api/views.py:659,747-759`, `app/chamados/services/disputa_emissao.py:769-775,286-305`
+
+**O passo 5 pode calar e a pergunta do passo 4 já ter nascido.** A porta de nascimento verifica identidade e dia do fato, mas não verifica novamente se aquela entrada continua aberta. `app/chamados/services/disputa_emissao.py:470-479`, `app/chamados/models.py:3534-3537,3670-3684`
+
+Há também uma janela em que a própria saída que motivou a chamada da API fecha o turno entre a detecção e a emissão. `app/api/views.py:440,659,747-759`
+
+### Outros caminhos de emissão
+
+| Caminho | Leitura utilizada | Onde |
+|---|---|---|
+| Detector de 14h | Pareador puro com alimentação incompleta | `app/ponto/utils_turno_orfao.py:20-42` |
+| API, saída sem entrada e entrada sem saída | `turno_aberto_de` e `motivo_da_lei`, antes da gravação. Ambos podem acrescentar `orfao_14h` | `app/api/views.py:610-650`, `app/api/views_core.py:598-639` |
+| Repasse de chamados órfãos | Marcos da ata ou `classificar_falta`. Existe passagem direta para `PerguntaDisputa.abrir` | `app/chamados/services/disputa_emissao.py:817-884,921-951,1362-1410` |
+| Fábrica da célula | Marco faltante na ata. O fim faltante produz `orfao_14h` | `app/chamados/services/fabrica_da_celula.py:54-72,137-175,206-222` |
+| Cron retroativo de turno aberto | `turnos_do_colab`, exigindo turno aberto | `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:86-100,149-160` |
+| Alertas avançados | Núcleo recomputado e `TurnoMaterializado` | `app/ponto/management/commands/processar_alertas_avancados.py:55-65`, `app/ponto/turnos.py:3518-3528` |
+
+O cron `detectar_ausencias` também encaminha os chamados para o repasse e para o tratamento especial de batida sem par. `app/ponto/management/commands/detectar_ausencias.py:792-831`
+
+### Outra divergência encontrada na lei da jornada
+
+`classificar_falta` já consulta `turnos_do_colab`. Entretanto:
+
+- `_turno_noturno_completo` pode calar o dia pela existência de qualquer par noturno fechado no próprio dia ou na véspera, antes de verificar se existe outra entrada aberta.
+- No fallback sem escala, a função pode devolver `orfao_14h` mesmo havendo E e S.
+
+`app/escala/servico_jornada.py:249-260,364-366,401-405,478-492`
+
+Isso importa porque a L-133 estabelece expressamente que um par fechado e uma entrada genuinamente aberta podem coexistir. `app/docs/LEIS.md:156`
+
+## 2. Quem encerra quando o par aparece
+
+A batida tardia, a offline e o lançamento administrativo passam por `registrar_batida`. Sua gravação aciona a recomputação do núcleo, o julgamento da célula e a reconciliação dos chamados. `app/api/views.py:659`, `app/api/views_core.py:537-590,646-662`, `app/ponto/services/veredito_celula.py:488-498`, `app/ponto/registro_batida.py:223-225`, `app/ponto/signals.py:45-48,129-167,245-257`
+
+O núcleo emite `EventoCelula` quando desaparece a entrada anteriormente aberta. `app/ponto/nucleo.py:40-71,90-97`
+
+Existem três caminhos relevantes de encerramento:
+
+- **E2**, `retratar_perguntas_absolvidas_por_celula`, seleciona células julgadas que não acusam e exige que C6 considere a pergunta morta. `app/chamados/reconciliador.py:798-862`
+- **S128**, acionado pelo encerramento do chamado, pula a pergunta que C6 ainda considera viva. `app/chamados/signals.py:96-129`, `app/chamados/services/disputa_emissao.py:2337-2338`
+- **Evento da célula**, `encerrar_orfas_pela_lampada`, exige lâmpada do próprio marco acesa, pergunta sem resposta, dia anterior a hoje e encerramento do dia. `app/chamados/reconciliador.py:1396-1418,1426-1512,1772-1804`
+
+### Caminho em que fica viva
+
+Considere uma entrada já pareada pelo núcleo, mas cuja célula está sem ata adequada, com `hf` apagado ou acusando outro marco.
+
+1. O pareador reconhece o turno fechado.
+2. C6 encontra a célula acusadora e devolve `True`.
+3. E2 e S128 deixam a pergunta viva.
+4. O consumidor do evento recusa o encerramento porque falta a testemunha da lâmpada.
+5. O vigia das órfãs usa esse mesmo predicado e também não acusa o caso como encerrável.
+
+`app/chamados/juizes.py:996-1039,1646-1679`, `app/chamados/reconciliador.py:798-862,1396-1418,1515-1531`, `app/chamados/services/disputa_emissao.py:2337-2338`
+
+Esse caminho existe no código. Sua ocorrência individual nas 43 perguntas é [nao verificado].
+
+## 3. Situação da obra
+
+**BUG-ORFAO-COM-PAR permanece obra própria, ESTRUTURA, fila 1.** PAR-PELO-TURNO encerrou sem pouso e deixou de travá-la. O registro ainda aponta DESLIGADO-PORTA-DO-CHAMADO como dependência. `app/docs/BACKLOG.md:3448,3360`, `app/docs/CORTES.md:731`
+
+A fatia 1/2 de DESLIGADO consta como implantada em 18/12. A fatia 2/2 trata o passivo. A baixa definitiva da dependência da BUG é [nao verificado]. `app/docs/RELATO.md:11155`, `app/docs/PROMPTS.md:3994`
+
+| Obra relacionada | O que resolveu |
+|---|---|
+| CODS-ORFAO14H-SEM-GATILHO | Falta de nascimento da pergunta. `app/docs/BACKLOG.md:1105` |
+| ITEM-4-ORFA-PELAS-LAMPADAS | Encerramento pelo evento da lâmpada. `app/docs/BACKLOG.md:1874` |
+| SAIDA-VALIDA-VIRA-ORFA | Célula que tratava saída pareada como órfã. `app/docs/BACKLOG.md:1255` |
+| BUG-PLANTIO-NOTURNO-MAIS-1 | Identidade do dia do turno na emissão. `app/docs/BACKLOG.md:2295,2740` |
+| ATELA-PERGUNTA-PROPRIA-SEM-PAR | Pergunta própria pela ponta sem par lavrada na ata. `app/docs/BACKLOG.md:2290` |
+
+Falta fechar a divergência entre a autoridade do pareamento e os emissores, incluindo o contexto que pode envelhecer entre detecção e nascimento. `app/docs/BACKLOG.md:3448`, `app/ponto/utils_turno_orfao.py:20-42`, `app/chamados/services/disputa_emissao.py:769-775`
+
+## 4. Desenho da cura na origem
+
+### 4.1 Alterações propostas
+
+**A. Corrigir o detector.**
+
+Em `app/ponto/utils_turno_orfao.py:20-42`, substituir a chamada simplificada por:
+
+```python
+from ponto.turnos import turnos_do_colab
+
+for _t in turnos_do_colab(colaborador, None, None, ate=agora):
+    if not _t.aberto or _t.entrada is None:
+        continue
+```
+
+A função existente entrega o julgamento histórico completo e admite a consulta de todos os turnos até o instante informado. Aplicar sobre esse resultado os critérios atuais de bloqueio, idade e regularização. `app/ponto/turnos.py:1864-1879`, `app/ponto/utils_turno_orfao.py:34-65`
+
+**B. Revalidar antes de emitir.**
+
+Em `app/chamados/services/disputa_emissao.py:742-753`, sob a trava já tomada, conferir as entradas candidatas no resultado atual do pareador antes de agregar o motivo à disputa.
+
+- Para `entradas_pendentes`, conservar os PKs das entradas efetivamente abertas.
+- Para `entrada_sem_saida`, conferir `entrada_id`.
+- Para `saida_sem_entrada`, conferir a batida gravada e seu papel efetivo.
+- Derivar `data_evento` do turno reconhecido.
+
+As fontes desses identificadores já existem. `app/chamados/detector_anomalias.py:35-53`, `app/api/views.py:630-650,737-755`, `app/chamados/services/disputa_emissao.py:704-745`
+
+Em `perguntar_entradas_pendentes`, aplicar a mesma verificação antes de acrescentar o dia ao conjunto de dias pendentes. Atualmente basta encontrar a batida e obter seu dia. `app/chamados/services/disputa_emissao.py:278-303`
+
+**C. Corrigir os vetos da lei e do repasse.**
+
+Em `_turno_noturno_completo` e `classificar_falta`, considerar o turno efetivamente cobrado. A existência de outra entrada aberta no dia deve ser respeitada, inclusive quando houver um par noturno fechado. O fallback sem escala também precisa distinguir turno completo de turno aberto. `app/escala/servico_jornada.py:249-260,364-366,478-492`, `app/docs/LEIS.md:156`
+
+Em `_orfao_resolvido_cross_meianoite`, revisar o veto genérico por par e dia civil para consumir o turno correspondente. `app/chamados/services/disputa_emissao.py:786-814,878-884`
+
+**D. Corrigir a publicação da testemunha quando necessário.**
+
+Há dois tipos de pergunta no modelo:
+
+- `origem_marco='nominal'`, que cobra o marco previsto.
+- `origem_marco='batida_sem_par'`, que cobra a ponta faltante registrada pela ata.
+
+`app/chamados/models.py:3022-3025`, `app/chamados/juizes.py:1004-1042`
+
+A fabricação da segunda já recebe o resultado do pareador por `realizado_turno_aberto`. Se o julgamento atual reconhece o par e a ata ainda declara a ponta aberta, a correção pertence ao cartório. O ponto exato que produziu eventual ata incorreta nas 43 perguntas é [nao verificado]. `app/escala/utils.py:2202-2218`, `app/escala/orfa_classe.py:48-55`, `app/ponto/services/cartorio.py:1657-1667,1729-1747`
+
+### 4.2 Campos e autoridades
+
+| Campo | Escritor relevante | Leitor relevante |
+|---|---|---|
+| `DisputaSupervisao.contexto`, `motivos` | Agregação da disputa e repasse | Gerador e `perguntar_entradas_pendentes` |
+| `PerguntaDisputa.data_evento`, `colaborador`, `motivo`, `instancia_marco` | Porta `_nascer` | Identidade do fato, C6, materialização |
+| `PerguntaDisputa.origem_marco` | `_criar_pergunta_se_couber` | `fato_do_marco_no_espelho` |
+| `CelulaDia.ata`, `veredito` | Cartório por `lavrar_veredito` | Leitor da lâmpada, fábrica e C6 |
+| `materializada_em`, `materializada_por`, `via_resolucao` | `PerguntaDisputa.carimbar` | C6 e `q_vivas` |
+
+Referências por linha, na ordem da tabela:
+
+- `app/chamados/models.py:1975-1982`, `app/chamados/services/disputa_emissao.py:277-305,580-608,769-775`
+- `app/chamados/models.py:3030-3045,3476,3534-3537,3670-3684`, `app/chamados/juizes.py:346-350`
+- `app/chamados/services/disputa_emissao.py:921-946,1321-1326`, `app/chamados/juizes.py:1027-1039`
+- `app/escala/models.py:1930-1938,1979`, `app/ponto/services/cartorio.py:2192`, `app/chamados/juizes.py:1646-1665`
+- `app/chamados/models.py:3796-3816,4232-4293`, `app/chamados/juizes.py:1599-1648`
+
+O desenho usa os campos existentes. A pergunta da família MARCO pertence ao dia e à instância do marco. A FK `batida_origem` está reservada à identidade da família BATIDA. `app/chamados/models.py:3030-3044`
+
+### 4.3 Testes pela regra [nao verificado]
+
+Casos propostos, ainda sem execução [nao verificado].
+
+| Caso | Resposta esperada | Mutante atingido |
+|---|---|---|
+| E 31/10 19h, S 01/11 07h e detector consultado posteriormente | Zero perguntas pelo turno completo | Corte pelo dia civil |
+| DNA histórico que faz o julgamento completo divergir do pareador simplificado | Emissor acompanha o julgamento completo | Restauração do pareador sem alimentação |
+| Contexto capturado antes da S e emissão depois dela | Zero nova pergunta pela E já fechada | Emissão com contexto vencido |
+| E, S de intervalo e E de retorno, sem saída final | Uma pergunta legítima | Qualquer S fecha turno |
+| Par fechado e outra entrada efetivamente aberta | Continua a cobrança da entrada aberta | Qualquer par absolve o dia inteiro |
+| Saída retratada | Continua a cobrança da entrada aberta | Inclusão de batida retratada |
+| Pergunta viva, chegada posterior da S, lâmpada própria acesa e dia encerrado | Carimbo `fantasma`, trilha e encerramento idempotente | Evento ausente ou fechamento pelo marco errado |
+| Pergunta respondida com divergência | Preservar a resposta para decisão | Encerramento automático indiscriminado |
+| Saída sem entrada verdadeira | Preservar a cobrança correspondente | Remoção indiscriminada do motivo guarda-chuva |
+
+Arquivos para extensão dos testes: [nao verificado]
+
+- `app/ponto/tests/test_bloqueio_orfao_nucleo.py:23-37`
+- `app/chamados/tests/test_plantio_noturno_mais1.py:77-97,132-146`
+- `app/chamados/tests/test_hx_entradas_pendentes.py:32-71`
+- `app/escala/tests/test_selo_b5c_universo_da_jornada.py:80-104,130`
+- `app/chamados/tests/test_orfas_pelo_evento.py:96-174`
+- `app/ponto/tests/test_atela_pergunta_sem_par.py:77-134,484-523`
+
+O caso misto está decidido pela L-133. A entrada aberta das 17h permanece cobravel mesmo com o par 18h–00h fechado. `app/docs/LEIS.md:156`
+
+### 4.4 O que acontece com as vivas existentes
+
+Para as perguntas sem resposta cujo marco foi efetivamente cumprido, a porta existente é:
+
+```text
+cartorio.julgar_celula
+    → EventoCelula
+    → encerrar_orfas_pela_lampada
+    → PerguntaDisputa.encerrar_fantasma
+    → PerguntaDisputa.carimbar
+```
+
+`app/ponto/services/cartorio.py:2406`, `app/chamados/reconciliador.py:1772-1804,1477-1505`, `app/chamados/models.py:4120-4128`
+
+Após a reconstrução autorizada da ata, existe a semeadura do estoque por `consumir_eventos_celula --semear`, seguida do consumo normal. A trilha registra `pergunta_fantasma_pela_lampada`, o estado anterior, via, instante, autor e célula. `app/chamados/management/commands/consumir_eventos_celula.py:25-31`, `app/chamados/reconciliador.py:1480-1488,1617-1651`
+
+O vigia `reconciliar_perguntas_orfas --alarme` é somente leitura. `app/ponto/management/commands/reconciliar_perguntas_orfas.py:3-26`
+
+A competência aberta segue a reconstrução pela porta, com DIFF e reversão. A exportada segue L-092/L-113 e a decisão do DP aplicável. `app/docs/LEIS.md:144,147,161`, `app/ponto/services/cartorio.py:1659-1664`
+
+Há uma porta de retratação por ocorrência, `DisputaSupervisao.remover_motivo(..., pergunta=p, agora=agora)`, atualmente usada no escopo da lavra CSF. Ela produz `motivo_retratado` com ato de retratação. Seu uso nesta BUG exigiria respeitar aquele escopo. `app/chamados/models.py:2481-2508,2561-2564`, `app/chamados/reconciliador.py:609-644`
+
+Quantas das 43 sairão pela porta após a correção da origem é [nao verificado].
+
+## 5. Consulta somente leitura para produção
+
+A consulta abaixo usa:
+
+- A vitalidade exata por `pergunta_viva`. `app/chamados/juizes.py:936-977`
+- O pareador histórico `turnos_do_colab`. `app/ponto/turnos.py:1864-1879`
+- A competência do dia por `competencia_do_dia_entregue`, que respeita o corte da empresa e a vigência do TXT. `app/chamados/services/vigia_fio.py:839-861`
+
+Conta também os dias mistos. Como a família MARCO identifica a pergunta por dia e marco, encontrar um par nesse dia não prova que todas as entradas foram fechadas. `app/chamados/models.py:3030-3044`, `app/docs/LEIS.md:156`
+
+Para executar no shell Django conectado à produção, em transação somente leitura. Consulta preparada, execução [nao verificado].
+
+```python
+from collections import defaultdict
+from datetime import timedelta
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from chamados.models import PerguntaDisputa
+from chamados.juizes import pergunta_viva
+from chamados.services.vigia_fio import competencia_do_dia_entregue
+from ponto.turnos import turnos_do_colab, data_local
+
+agora = timezone.now()
+memo_comp = {}
+memo_turnos = {}
+
+def grupo():
+    return {
+        'perguntas': 0,
+        'pessoas': set(),
+        'dias': set(),
+        'pessoa_dia': set(),
+    }
+
+resultado = defaultdict(grupo)
+
+def contar(dono, classe, colab, dia):
+    r = resultado[dono, classe]
+    r['perguntas'] += 1
+    r['pessoas'].add(colab)
+    if dia is not None:
+        r['dias'].add(dia)
+        r['pessoa_dia'].add((colab, dia))
+
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute(
+            'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'
+        )
+
+    qs = (
+        PerguntaDisputa.objects
+        .filter(motivo='orfao_14h')
+        .select_related('disputa__colaborador__empresa', 'celula')
+        .prefetch_related('decisoes')
+        .order_by('pk')
+    )
+
+    for p in qs.iterator(chunk_size=500):
+        if not pergunta_viva(p, agora=agora):
+            continue
+
+        c = p.disputa.colaborador
+        dia = None if p.conversa else p.data_evento
+        entregue = competencia_do_dia_entregue(
+            dia, c.empresa, memo=memo_comp
+        )
+        dono = 'exportada' if entregue else 'aberta'
+
+        contar(dono, 'vivas', c.pk, dia)
+
+        if dia is None:
+            contar(dono, 'sem_dia', c.pk, dia)
+            continue
+
+        if c.pk not in memo_turnos:
+            por_dia = defaultdict(list)
+            for t in turnos_do_colab(c, None, None, ate=agora):
+                por_dia[t.data_turno].append(t)
+            memo_turnos[c.pk] = por_dia
+
+        turnos = memo_turnos[c.pk].get(dia, [])
+        pares = [
+            t for t in turnos
+            if not t.aberto
+            and t.entrada is not None
+            and t.saida is not None
+        ]
+        noturnos = [
+            t for t in pares
+            if t.cross_meianoite
+            and data_local(t.entrada.timestamp) == dia
+            and data_local(t.saida.timestamp) == dia + timedelta(days=1)
+        ]
+        tem_aberta = any(
+            t.aberto and t.entrada is not None for t in turnos
+        )
+
+        if pares:
+            contar(dono, 'com_par', c.pk, dia)
+
+        if noturnos:
+            contar(dono, 'com_par_noturno', c.pk, dia)
+            classe = 'misto' if tem_aberta else 'par_noturno_sem_aberta'
+            contar(dono, classe, c.pk, dia)
+
+for dono in ('aberta', 'exportada'):
+    for classe in (
+        'vivas', 'com_par', 'com_par_noturno',
+        'par_noturno_sem_aberta', 'misto', 'sem_dia',
+    ):
+        r = resultado[dono, classe]
+        print(
+            dono, classe,
+            'perguntas=', r['perguntas'],
+            'pessoas=', len(r['pessoas']),
+            'dias=', len(r['dias']),
+            'pessoa_dia=', len(r['pessoa_dia']),
+        )
+```
+
+Campos consultados em `app/chamados/models.py:3013-3044,4852`, `app/colaboradores/models.py:321`, `app/ponto/models.py:27-29`. Os atributos do resultado do pareador estão declarados em `app/ponto/turnos.py:43`.
+
+A linha `par_noturno_sem_aberta` é a candidata mais direta ao passivo desta obra. `misto` exige verificar a pergunta e o marco específico. `app/docs/LEIS.md:156`
+
+## 6. Leis que respondem
+
+| Lei | Aplicação |
+|---|---|
+| L-001, L-002, L-003 | Cura na origem, consumidor lê a autoridade e medida usa função real. `app/docs/LEIS.md:59-61` |
+| L-007 | Escritor e trilha. `app/docs/LEIS.md:65` |
+| L-025 | Universo apurável exclui retratadas. `app/docs/LEIS.md:76` |
+| L-061 | Consumidor lê a lâmpada lavrada. `app/docs/LEIS.md:97` |
+| L-073 | Teto por instante ou fato encerrado. `app/docs/LEIS.md:102` |
+| L-085 | Jornada pertence ao dia do início. `app/docs/LEIS.md:119` |
+| L-087 | Papel da batida decidido pelo juiz contra os marcos. `app/docs/LEIS.md:121` |
+| L-099, L-110 | ESTRUTURA e teste pela regra. `app/docs/LEIS.md:124,138` |
+| L-121, L-124 | Reconstrução pela porta e tratamento da competência entregue. `app/docs/LEIS.md:144,147` |
+| L-130 | Resposta exige texto e instante, com preservação da trilha. `app/docs/LEIS.md:153` |
+| L-133 | Outra entrada realmente aberta continua cobravel mesmo havendo par fechado. `app/docs/LEIS.md:156` |
+
+**Perguntas de lei sem resposta escrita para o escopo desta BUG: 0.** A emissão obedece ao pareador. O encerramento obedece à lâmpada lavrada. Eventual desalinhamento da lâmpada pertence à cura no cartório. `app/docs/BACKLOG.md:3448,1874`, `app/docs
+
+[truncado em 20000 de 23224 caracteres]
 
 ## 19/12 18:18 · sessao a650bf3a1088 · LOGGING-DO-PONTO-SAI-PELO-LASTRESORT-DO-PYTHON · leitura · origem=Code
 
@@ -1770,318 +2128,4 @@ Cortes posteriores:
 
 Casos com intocáveis incompatíveis com a alternância devem receber recusa integral, preservando `ORIGENS_INTOCAVEIS` e `aprovada_por_id` (`app/ponto/services/veredito_celula.py:20,420`, L-081). A implementação precisa evitar o sucesso parcial hoje admitido pelo fluxo de erros (`app/ponto/services/veredito_celula.py:479-486,512-514`).
 
-## 19/12 17:54 · sessao ef5cd65c11c4 · GRADE-FOLGA-GERADOR · leitura · origem=Code
-
-RESUMO: achado | proximo: medir divergencia e aprovar alcance da fase; construir cura no gerador | onde: app/escala/models.py:1436
-
-## 1. Como o gerador decide
-
-`EscalaColaborador.eh_dia_trabalho_calculado` devolve `True` (trabalho), `False` (folga) ou `None` (indeterminado). Seu universo de FolgaDia é o próprio vínculo. `app/escala/models.py:1399-1438`
-
-A decisão segue esta ordem:
-
-- Mês sem foto e com âncora válida: aplica o ciclo 12x36 ou 24x48. `app/escala/models.py:1439-1445`
-- Data presente na foto: folga. `app/escala/models.py:1459-1467`
-- Fora da foto: aplica o template. Quando este devolve `None`, usa a paridade da foto mais próxima. `app/escala/models.py:1468-1514`
-- Feriado aplicável pode transformar trabalho em folga. `app/escala/models.py:1515-1521`
-
-O juiz tem outro universo. `folgas_lancadas_do_periodo` carrega todas as candidatas da **pessoa**, ordenadas por PK, em uma consulta. `folga_lancada_do_dia` escolhe a primeira válida. A manual vale independentemente do vínculo de origem. A de calendário exige o vínculo do dia. `app/ponto/precedencia.py:226-271`
-
-### Divergência
-
-| Entrada | Gerador | Juiz da folga |
-|---|---|---|
-| Manual no próprio vínculo | Folga | Aceita |
-| Manual no vínculo velho, novo prevê trabalho | Trabalho | Aceita |
-| Manual no vínculo velho, novo sem fase | `None` | Aceita |
-| Manual no vínculo velho, novo já prevê folga | Folga pelo ciclo | Aceita a folga explícita |
-| Calendário do velho, novo prevê trabalho | Trabalho | Rejeita |
-
-Fundamento da tabela: `app/escala/models.py:1430-1521`; `app/ponto/precedencia.py:244-271`.
-
-A divergência também chega à precedência, que pode declarar a faixa `folga` enquanto `era_dia_previsto=True` pela célula gravada. `app/ponto/precedencia.py:424-436,468-496`
-
-### Todos os chamadores diretos de produção
-
-| Arquivo:linha | Finalidade |
-|---|---|
-| `app/escala/models.py:1243` | Leitor quando falta resposta da célula |
-| `app/ponto/portas/celula.py:341` | Regeneração formal |
-| `app/ponto/portas/celula.py:1465` | Geração periódica |
-| `app/ponto/precedencia.py:434` | Previsão sem resposta gravada |
-| `app/escala/folgas.py:741` | Prévia do Plano de Folgas |
-| `app/ponto/services/vigia_cadastro_futuro.py:85` | Vigia de divergência futura |
-| `app/ponto/management/commands/censo_col900.py:115` | Censo de DNA |
-| `app/ponto/management/commands/tripwire_celulas.py:27` | Comparação com cadastro |
-| `app/colaboradores/management/commands/corrigir_escala_retroativa.py:120` | Simulação retroativa |
-
-## 2. Estado da obra
-
-**GRADE-FOLGA-GERADOR continua viva.** A linha atual do BACKLOG corresponde ao anexo. A consulta própria permanece na ALLOWLIST e sua retirada exige a cura simultânea. `app/docs/BACKLOG.md:1128`; `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:160-162,177-181`
-
-GRADE-FOLGA-JUIZ consta como pousada em `6f583cbc2`. `app/docs/BACKLOG.md:986`; `app/docs/RELATO-ARQUIVO.md:55015-55017`
-
-O que pousou: [nao verificado]
-
-- Juiz, carregador, registro da autoridade e catraca. `app/ponto/precedencia.py:226-271`; `app/core/juizes.py:208-212`
-- Grade, precedência, declaração do dia e rejulgamento consultam a mesma autoridade. `app/escala/utils.py:1228-1250`; `app/ponto/precedencia.py:424,595`; `app/ponto/services/declarar_dia.py:69-75`; `app/ponto/management/commands/rejulgar_ausencia_em_folga.py:51-65`
-- Guarda de fechamento pela premissa regularizada. `app/chamados/models.py:810-858`
-- Vigia de fase destinado à obra FASE-CONFLITANTE-VINCULO-DO-DIA. Publicação de `eh_trabalho` destinada à E4-CALENDARIO. C5 fechada sem intervenção. `app/docs/BACKLOG.md:986-987,1011,1127`
-
-O corte vinculante é GRADE-FOLGA-JUIZ de 31/10, que atribui a folga manual à pessoa e a de calendário ao vínculo. `app/docs/CORTES.md:567`
-
-## 3. Censo fechado de FolgaDia
-
-### Escritores diretos
-
-| Escritor | Vínculo gravado |
-|---|---|
-| `_gerar_foto_folgas_no_ato` | EC recebido. Materializa calendário, preservando manuais. `app/escala/folgas.py:179-235` |
-| `lancar_folga` | EC recebido. Cria manual após veto de precedência. `app/escala/folgas.py:318-362` |
-| `_foto_do_dia` | EC recebido. Cria, altera, converte em manual ou exclui. Usado por `alterar_folga` e pelo lote. `app/escala/folgas.py:364-385,422-472` |
-| `reparentar_folga` | EC escolhido pelo juiz do vínculo, se a origem deixou de cobrir o dia e o destino está desocupado. `app/escala/folgas.py:520-576` |
-
-Entradas desses escritores:
-
-- Plano de Folgas: vínculo informado e cobertura da data. `app/escala/views_plano_folgas.py:146-175,209-250`
-- Declaração e aceite: vínculo do dia. `app/ponto/services/declarar_dia.py:56-58,179-194`; `app/chamados/services/validacao.py:541-596`
-- Cadastro, edição e materialização de calendário. `app/colaboradores/services/vinculo.py:180-195,313-329,478-499`; `app/escala/folgas.py:620-690`; `app/escala/management/commands/lavrar_foto_folgas.py:170`
-- Signal de vigência e comando de reparentamento. `app/escala/signals.py:185-207`; `app/escala/management/commands/reparentar_folgas.py:19-37`
-
-### Leitores diretos
-
-| Família | Sítios |
-|---|---|
-| Cálculo e defeito mensal | `app/escala/models.py:1396,1436,1460,1506-1511` |
-| Carga de foto | `app/escala/alimentacao.py:83-107` |
-| Plano e prévia | `app/escala/views_plano_folgas.py:76-99`; `app/escala/folgas.py:713-775` |
-| Reconciliação de calendário e insumos dos escritores | `app/escala/folgas.py:94-122,194-213,348-381,546-585` |
-| Vigia, diagnóstico e relatório de limbo | `app/escala/services/fase_conflitante.py:65-86`; `app/ponto/services/diagnostico_escala.py:89-104`; `app/relatorios/furos.py:78-108` |
-| Juiz | `app/ponto/precedencia.py:226-271` |
-| Auditor C5, ainda com regra própria | `app/chamados/management/commands/auditar_invariantes_chamados.py:1547-1586` |
-
-Os consumidores indiretos incluem grade, calendário, API, painel, espelho e leitores da célula. `app/escala/utils.py:1240-1249,1554-1565`; `app/colaboradores/services/calendario.py:633-652`; `app/api/views.py:1525`; `app/core/services/painel_op.py:118`; `app/ponto/services/espelho.py:1103`
-
-### Ciclo de vida do vínculo
-
-- **Troca e correção por `save()`:** o signal tenta reparentar a manual. A migração pode conservar a foto antiga se o destino estiver ocupado ou indefinido. `app/colaboradores/services/vinculo.py:230-329,1002-1019`; `app/escala/signals.py:185-207`; `app/escala/folgas.py:546-575`
-- **Encerramento individual:** alteração de datas por `save()` aciona o signal. `app/colaboradores/services/vinculo.py:854-881`
-- **Fechamento em lote e reabertura por `update()`:** regeneram futuras, sem acionar o signal de reparentamento. Reativação exclusiva de `ativa` também escapa dele. `app/colaboradores/services/vinculo.py:669-694,758-781`; `app/escala/signals.py:196-204`
-- **Exclusão:** CASCADE elimina as FolgaDia do vínculo. Exclusão do calendário usa SET_NULL, deixando a foto com a proveniência que o juiz interpreta como manual. `app/escala/models.py:1740-1763`; `app/ponto/precedencia.py:269-271`
-
-Logo, a migração física da foto é insuficiente como garantia de respeito à folga pessoal. `app/escala/folgas.py:546-560`; `app/escala/models.py:1436-1438`
-
-## 4. Matriz pela regra
-
-| Caso | Resposta esperada pela lei, anterior ao código | Código atual |
-|---|---|---|
-| Manual do velho em dia do novo | Folga. `app/docs/CORTES.md:567` | Gerador pode produzir trabalho ou `None`. `app/escala/models.py:1430-1521` |
-| Folga e contrafolga em vínculos diferentes | Decisão humana expressa mais recente prevalece. `app/docs/CORTES.md:718` | FolgaDia registra presença de folga. Retirada exclui a linha do EC informado. A precedência ainda aceita a manual sobrevivente. `app/escala/folgas.py:364-385`; `app/ponto/precedencia.py:424,468` |
-| Template × manual | Manual complementa o ciclo. Calendário pertence ao vínculo. `app/docs/LEIS.md:74`; `app/docs/CORTES.md:567` | Correto para a foto própria. Falha para manual de outro vínculo. `app/escala/models.py:1430-1471` |
-| Competência exportada | Correção deliberada pela porta, preservando TXT anterior, trilha e guardas explícitas. `app/docs/LEIS.md:127,160-161`; `app/docs/CORTES.md:716,718` | Regeneração ordinária tem guarda. O fato novo motivado segue a exceção formal. `app/ponto/portas/celula.py:243-251,336-340` |
-| Célula editada por humano | Preservar na geração automática. Novo ato humano confirmado pode corrigir. `app/docs/LEIS.md:71`; `app/docs/CORTES.md:718` | Gerador pula editada. `app/ponto/portas/celula.py:349,1474-1475` |
-| Dois vínculos no mesmo dia | Juiz escolhe o vínculo do dia. Folga manual da pessoa continua válida. `app/docs/CORTES.md:490,493,567` | Juíza usa carimbo dentro da vigência ou desempata pela vigência. A geração de célula ausente ainda itera ECs, podendo criar pelo primeiro ativo elegível. `app/escala/alimentacao.py:281-298`; `app/ponto/portas/celula.py:1460-1473` |
-
-## 5. Desenho mínimo
-
-**Proposta de desenho, sujeita à pergunta de fase do item 8.**
-
-O ponto da intervenção é `app/escala/models.py:1436-1438`:
-
-```python
-_tem_foto_mes = FolgaDia.objects.filter(
-    escala_colaborador=self,
-    data__year=data.year, data__month=data.month).exists()
-```
-
-E a segunda decisão própria em `app/escala/models.py:1459-1460`:
-
-```python
-_na_foto = (data in _datas_folga if _datas_folga is not None
-            else FolgaDia.objects.filter(
-                escala_colaborador=self, data=data).exists())
-```
-
-Introduzir alimentação `folgas_lancadas` por pessoa na assinatura de `app/escala/models.py:1399`, consultando antes da aritmética:
-
-```python
-from ponto.precedencia import (
-    folga_lancada_do_dia, folgas_lancadas_do_periodo,
-)
-
-if folgas_lancadas is None:
-    folgas_lancadas = folgas_lancadas_do_periodo(
-        self.colaborador_id, data, data,
-    )
-if folga_lancada_do_dia(folgas_lancadas.get(data), self):
-    return False
-```
-
-A autoridade reutilizada está em `app/ponto/precedencia.py:226-271`.
-
-Completar o desenho:
-
-- Transferir as consultas de foto própria e referência de fase para a alimentação existente, preservando suas janelas e a referência mais próxima, inclusive entre meses. `app/escala/alimentacao.py:83-107`; `app/escala/models.py:1501-1514`
-- Alimentar os laços do gerador, regenerador e vigia por pessoa e período. Reaproveitar a carga da precedência. `app/ponto/portas/celula.py:341,1465`; `app/ponto/services/vigia_cadastro_futuro.py:85`; `app/ponto/precedencia.py:353,434`
-- Projetar também as candidatas na prévia do Plano, incluindo acréscimos e retiradas simulados. Hoje `posteriores` representa uma hipótese ainda em memória. `app/escala/folgas.py:725-741`
-- Retirar a entrada do gerador na ALLOWLIST quando desaparecerem seus filtros diretos. `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:160-181`
-
-**Import circular.** O import local é viável pela estrutura atual. A precedência importa FolgaDia localmente e seu juiz é puro, sem chamada de volta ao gerador. `app/ponto/precedencia.py:41-43,236,244-271`. Import executado [nao verificado].
-
-**Custo.** Atualmente há uma consulta de existência mensal, outra de presença na data e até duas de referência de fase por dia. Com a alimentação proposta, uma consulta de candidatas por pessoa/período e uma carga de fase por lote, com zero consultas FolgaDia dentro do laço diário. `app/escala/models.py:1436-1438,1459-1460,1506-1511`; `app/ponto/precedencia.py:226-251`; `app/escala/alimentacao.py:83-107`
-
-**Passivo.** A mudança de cálculo atua nas próximas gerações ou regenerações. O cron pula células futuras existentes. Uma regeneração formal modifica `trabalha`, DNA e trilha. `app/ponto/portas/celula.py:349-365,1487-1491`. A medida do passivo futuro deve usar `alcance_celulas_geradas`, sem apply. `app/ponto/services/cadastro_futuro.py:8-34`; `app/docs/BACKLOG.md:1128`
-
-## 6. Arquivos comuns com obras em voo
-
-| Obra | Interseção documentada |
-|---|---|
-| INTERVALO-PRE-ASSINALADO-CONTRATO | `app/ponto/portas/celula.py` e `app/escala/models.py`. Interseção histórica registrada. F18 em curso. `app/docs/RELATO.md:10925,4012-4013`; `app/docs/BACKLOG.md:2923` |
-| DIA-DA-BATIDA-JUIZ-UNICO | Recebeu MOTOR-LE-O-TURNO como fatia. Deve respeitar a separação de arquivos da INTERVALO. `app/docs/BACKLOG.md:1929,2553` |
-| O10-D-PERMUTA-RECIPROCA | Porta de célula publicada, fatia de tela aberta. `app/docs/BACKLOG.md:2805` |
-
-O317, FOLHA-ONLINE, PREVISTO-ZERADO e LASTRO constam encerradas ou pousadas. `app/docs/BACKLOG.md:1813,2633,1536,2269`
-
-A lista exata dos arquivos modificados pelas cópias em voo, inclusive eventual interseção atual em `app/ponto/precedencia.py`, está [nao verificado].
-
-## 7. Consulta exata de contagem
-
-Usa a competência de cada empresa, pelo corte cadastrado, e o futuro estrito já gerado. `app/ponto/janelas.py:25-69`; `app/ponto/services/cadastro_futuro.py:8-34`
-
-Mede a divergência no mesmo vínculo escolhido pelo juiz, usando o gerador real e o juiz real. Conta separadamente a perda do fato explícito, a mudança de `trabalha` pela intervenção pontual e a célula gravada divergente. `app/escala/alimentacao.py:345-370`; `app/escala/models.py:1399-1521`; `app/ponto/precedencia.py:226-271`
-
-Código para Django shell, no contexto do banco/schema que se deseja medir. A transação somente leitura segue o padrão existente em `app/chamados/management/commands/medir_passivo_slot_celula.py:184`. Execução e resultados [nao verificado].
-
-```python
-from collections import defaultdict
-from datetime import date
-from django.db import connection, transaction
-from colaboradores.models import Empresa
-from escala.models import FolgaDia
-from escala.alimentacao import (
-    celulas_do_periodo, vinculos_dos_dias,
-    vinculo_cobre_a_data,
-)
-from ponto.janelas import janela_fechamento
-from ponto.precedencia import (
-    folgas_lancadas_do_periodo, folga_lancada_do_dia,
-)
-from ponto.services.cadastro_futuro import alcance_celulas_geradas
-
-HOJE = date(2026, 12, 19)
-
-def pares_folga(qs):
-    return set(qs.order_by().values_list(
-        "escala_colaborador__colaborador_id", "data"
-    ).distinct())
-
-def pares_competencia(mes, ano):
-    pares = set()
-    for empresa in Empresa.objects.all():
-        ini, fim = janela_fechamento(mes, ano, empresa)
-        pares.update(pares_folga(FolgaDia.objects.filter(
-            escala_colaborador__colaborador__empresa=empresa,
-            data__range=(ini, fim),
-        )))
-    return pares
-
-def medir(pares):
-    r = {k: set() for k in (
-        "fato_perdido",
-        "mudaria_trabalha",
-        "gravada_contra_folga",
-        "passivo_do_delta",
-        "editada_trabalho",
-        "sem_vinculo_comparavel",
-    )}
-    donos = vinculos_dos_dias(pares)
-    grupos = defaultdict(set)
-    for cid, d in pares:
-        grupos[cid].add(d)
-
-    for cid, dias in grupos.items():
-        ini, fim = min(dias), max(dias)
-        foto = folgas_lancadas_do_periodo(cid, ini, fim)
-        celulas = celulas_do_periodo([cid], ini, fim)
-
-        for d in dias:
-            par = (cid, d)
-            ec = donos[par]
-            candidatas = foto.get(d, [])
-            if folga_lancada_do_dia(candidatas, ec) is None:
-                continue
-
-            cel = celulas.get(par)
-            gravada = (
-                cel is not None and cel.origem == "gerada"
-                and cel.trabalha is not False
-            )
-            if gravada:
-                r["gravada_contra_folga"].add(par)
-            if (cel is not None and cel.origem == "editada"
-                    and cel.trabalha is True):
-                r["editada_trabalho"].add(par)
-
-            if ec is None or not vinculo_cobre_a_data(ec, d):
-                r["sem_vinculo_comparavel"].add(par)
-                continue
-
-            if not any(f.escala_colaborador_id == ec.pk
-                       for f in candidatas):
-                r["fato_perdido"].add(par)
-
-            if ec.eh_dia_trabalho_calculado(d) is not False:
-                r["mudaria_trabalha"].add(par)
-                if gravada:
-                    r["passivo_do_delta"].add(par)
-
-    return {
-        k: {"pessoas": len({cid for cid, d in v}), "dias": len(v)}
-        for k, v in r.items()
-    }
-
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute(
-            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-        )
-
-    for mes in (11, 12):
-        print(mes, 2026, medir(pares_competencia(mes, 2026)))
-
-    gravadas = set(
-        alcance_celulas_geradas(hoje=HOJE).order_by()
-        .values_list("colaborador_id", "data")
-    )
-    candidatas = pares_folga(FolgaDia.objects.filter(data__gt=HOJE))
-    print("futuro_gravado", medir(gravadas & candidatas))
-```
-
-O contador principal é `mudaria_trabalha`. `passivo_do_delta` mede as células geradas já gravadas atingidas pela mesma cura pontual. A extrapolação de fase exigiria outro contrafactual. `app/escala/models.py:1459-1514`; `app/ponto/precedencia.py:244-271`
-
-## 8. Perguntas de lei remanescentes
-
-**Duas perguntas, sendo a segunda condicional.**
-
-**1. A folga manual de outro vínculo vale também como referência de fase dos demais dias do novo 12x36/24x48?**
-
-| Candidata lida | Limite da resposta |
-|---|---|
-| L-022, `app/docs/LEIS.md:73` | Define paridade da foto, sem tratar sua transferência entre vínculos. |
-| L-023, `app/docs/LEIS.md:74` | Define complementação do ciclo, sem definir proveniência da referência de fase. |
-| `app/docs/CORTES.md:490,493,567` | Decide vínculo do dia e validade da folga naquela data. |
-| `app/docs/CORTES.md:660,716,718` | Decide correção pontual e precedência entre atos humanos. |
-
-A escolha entre correção pontual e transferência de fase pode alterar dias vizinhos. [nao verificado]
-
-**2. Retirar folga no vínculo novo revoga a folga manual que continua materializada no velho?**
-
-- `app/docs/CORTES.md:567` estabelece que a manual sobrevive à troca.
-- `app/docs/CORTES.md:716,718` responde a correção expressa do dia e à decisão humana mais recente, deixando aberta a semântica de uma mera retirada em outro vínculo.
-- L-007 e L-020 estabelecem trilha e soberania da célula, sem definir qual foto deve ser excluída. `app/docs/LEIS.md:65,71`
-
-Se contrafolga significa ato humano explícito de trabalho, o corte de dezembro já responde: prevalece a decisão humana mais recente. `app/docs/CORTES.md:718`
-
-**Produção:** o anexo confirma a origem da obra. Quantidade de pessoas, dias, valor financeiro e extensão do passivo atual [nao verificado].
-
-_5160 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5161 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
