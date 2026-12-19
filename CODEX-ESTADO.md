@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:16** · publicado em **19/12/2026 16:16** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:18** · publicado em **19/12/2026 16:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:18 · sessao 019523dccdf2 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar e aplicar a conduta no proximo brief | onde: app/docs/CORTES.md:787
+
+## DIVERGENCIA
+
+Nenhuma encontrada. O aval é compatível com as regras examinadas. (`CLAUDE.md:158-174`, `CLAUDE.md:189-232`, `app/docs/CORTES.md:787`)
+
+## NOTAS
+
+**1. Obras e itens conferem.**
+
+- A ESMERIL-DA-FABRICA recebeu o restante da CUSTO-DE-COORDENACAO-TURNOS na etapa 3. (`app/docs/CORTES.md:787`, `app/docs/BACKLOG.md:2985`)
+- O item 4 pede expressamente saída curta, grep e proibição de log grande. (`app/docs/BACKLOG.md:2977`)
+
+**2. Compatibilidade com as leis.**
+
+- PRINCIPIO 7b e LEI-AKITA — os testes, a revisão e os critérios de pouso permanecem exigíveis. (`CLAUDE.md:17-23`, `CLAUDE.md:171-174`) [nao verificado]
+- PARADA 2 a 5 — a conduta respeita os atos que exigem `!`, as perguntas de lei, o B3 e a autonomia técnica. (`CLAUDE.md:189-203`, `.claude/skills/paradas-e-avais/SKILL.md:20-46`)
+- L-117 — o próprio aval se apresenta como corte Ronald, forma autorizada pela lei. (`app/docs/LEIS.md:140`)
+- DOSSIE-ANTES-DO-CONSTRUTOR — os recortes complementam o dossiê obrigatório, incluindo censo, matriz e leis herdadas. (`.claude/skills/fila-e-dossie/SKILL.md:32-34`)
+- CODEX itens 1 a 5 — o despacho, a independência da verificação e a certificação continuam aplicáveis. (`CLAUDE.md:274-289`, `.claude/skills/codex-e-agentes/SKILL.md:16-24`, `.claude/skills/cura-e-selos/SKILL.md:32-57`)
+
+**3. Wrapper aceita anexos no construtor.**
+
+- `--anexo` é repetível e aceita arquivos regulares com caminho resolvido. (`bin/codex_pergunta.sh:115-125`, `bin/codex_pergunta.sh:167-170`)
+- Os anexos passam pela raspagem e devem conter texto UTF-8. (`bin/codex_pergunta.sh:948-952`, `bin/raspar_publico.py:28`)
+- **Teto conjunto de 300.000 bytes após a raspagem**, com truncamento silencioso. Já existe conduta para somar os anexos e dividir quando ultrapassarem esse limite. (`bin/codex_pergunta.sh:952`, `app/docs/BACKLOG.md:3368`)
+
+**4. Texto que ficará desencontrado.**
+
+A CODEX-CONTEXTO-DA-CASA prevê brief do wrapper somente com caminhos, hash e pergunta. Está interrompida, mas seu contrato precisa ser conciliado com este aval antes da retomada. (`app/docs/BACKLOG.md:1201`)
+
+As medidas dos logs fornecidas no anexo ficam [nao verificado], conforme o recorte solicitado.
 
 ## 19/12 16:16 · sessao 3b8d323460ea · ENTRADA-DE-OBRA-1112-1620 · construtor · origem=Code
 
@@ -2063,67 +2098,4 @@ A guarda contém somente 09/2026 e o modo `calcular_devido=True` deriva em memó
 
 **Sonda.** Instrumentar `folha.export.grade_do_fechamento` na própria coleta x_2, observando por empresa, colaborador, competência e data o tipo, a contribuição ao somatório, a existência de célula, a origem ata/juiz e o modo do DNA. Comparar os mapas produzidos pelas duas árvores, emitir somente dias com contribuição divergente e reconciliar seus deltas à diferença mensal. `app/ponto/services/fechamento.py:1285-1322`, `app/escala/services/leitor_celula.py:515-552`. Sonda proposta, execução [nao verificado].
 
-## 19/12 15:31 · sessao 0815fe6af562 · - · - · origem=Ronald (tmux)
-
-A sonda deve observar `folha.export.grade_do_fechamento` durante a própria coleta, pois o fechamento soma `minutos_previstos` das parcelas diárias classificadas como trabalho ou ausência. `app/ponto/services/fechamento.py:1286-1287,1319-1322`.
-
-Dentro da proteção transacional de x_2, acrescentar este observador no f19:
-
-```python
-from folha import export
-from ponto import juiz_batida as juiz
-
-grade_real = export.grade_do_fechamento
-desconto_real = juiz.duracao_descontada_do_dia
-grades = {}
-
-def observar_grade(fech):
-    parcelas = {}
-
-    def observar(te, dia, bruto, *, celula):
-        desconto = desconto_real(te, dia, bruto, celula=celula)
-        parcelas[dia] = {
-            "bruto": bruto,
-            "nominal": te.intervalo_duracao_min,
-            "desconto": desconto,
-            "tipo_escala": te.pk,
-            "celula": celula.pk if celula else None,
-            "geradora": celula.escala_geradora_id if celula else None,
-        }
-        return desconto
-
-    with patch.object(juiz, "duracao_descontada_do_dia", new=observar):
-        nova = grade_real(fech)
-    with patch.object(juiz, "duracao_descontada_do_dia", return_value=0):
-        base = grade_real(fech)
-
-    def por_dia(g):
-        return {
-            d["data"]: d["minutos_previstos"] or 0
-            if d["tipo_dia"] in ("trabalho", "ausencia") else 0
-            for d in g["dias"]
-        }
-
-    antes, depois = por_dia(base), por_dia(nova)
-    grades[fech.colaborador_id] = [
-        {
-            "dia": d.isoformat(),
-            "antes": antes[d],
-            "depois": depois[d],
-            "delta": depois[d] - antes[d],
-            **parcelas.get(d, {}),
-        }
-        for d in depois if antes[d] != depois[d]
-    ]
-    return nova
-```
-
-Adicionar `patch.object(export, "grade_do_fechamento", new=observar_grade)` ao `with` original de x_2. Emitir `grades[cid]` com competência, empresa e identificador do colaborador. O mutante isola o desconto escalar introduzido em `app/escala/utils.py:2497-2500`, cuja autoridade está em `app/ponto/juiz_batida.py:315-325`. A reprodução dos 160 fechamentos e dos 9.905 minutos permanece [nao verificado].
-
-O corte contratual é variável por empresa. Em 19/12/2026, dezembro é corrente para corte ≥20 e contém dias civis futuros para corte ≥21. Outubro e novembro estão integralmente passados para qualquer corte permitido. `app/ponto/janelas.py:22-45,48-69`.
-
-O leitor da grade percorre toda a janela sem condição relativa a hoje. A diferença depende de existir célula trabalhável cujo previsto não esteja lavrado na ata, situação em que chama a autoridade cadastral. `app/escala/services/leitor_celula.py:513-540,573-574`.
-
-A distribuição integral dos deltas permanece [nao verificado]. A soma fornecida de 9.905 minutos não é divisível por 20, embora os três deltas exibidos sejam. Isso exclui a hipótese de que as três magnitudes esgotem os 160 casos, caso o agregado esteja correto.
-
-_5083 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
