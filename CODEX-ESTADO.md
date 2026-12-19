@@ -1,7 +1,219 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:32** · publicado em **19/12/2026 17:33** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:36** · publicado em **19/12/2026 17:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:36 · sessao 14d3905dc62d · ROTULO-APLICADA-SEM-BATIDA · leitura · origem=Code
+
+RESUMO: achado | proximo: aviso na testemunha de aplicacao, pela prova existente | onde: app/chamados/services/materializacao.py:972
+
+## 1. ENTRADA-DE-OBRA
+
+**(a) O sistema já diz a verdade em outro lugar da mesma tela?** Sim, parcialmente.
+
+- O modal já informa que a pergunta está validada e a batida não está no espelho quando uma proposta de declaração encontra um marco faltante. É o tratamento O318. `app/templates/chamados/partials/modal_fio.html:131-149`
+- O explicador já distingue pergunta resolvida de pergunta validada sem gravar ponto. O desenlace apresenta essa distinção no resumo da disputa. `app/chamados/services/explicador.py:121-147`, `app/chamados/services/desenlace.py:63-81`
+- Entretanto, quando o juiz de fechamento absolve pela via administrativa, o explicador pode concluir que está resolvida e o desenlace dizer «Tudo validado e gravado». `app/chamados/services/explicador.py:121-132`, `app/chamados/services/desenlace.py:80`
+
+Há ainda uma diferença importante em relação ao relato de novembro. O valor interno `aplicada` existe, mas o modal atual não tem um ramo que desenhe literalmente esse rótulo. Desenha **Validada**, pendência administrativa e determinados estados da testemunha. `app/templates/chamados/partials/modal_fio.html:224-284`
+
+**(b) Medição.**
+
+| Registro | Perguntas | Colaboradores | Fonte |
+|---|---:|---:|---|
+| 13/12, 08:29 | 361 | 88 | `app/docs/BACKLOG.md:2520` |
+| 13/12, 14:09 | 373 | 88 | `app/docs/RELATO.md:5516` |
+
+A primeira medição pertence à rodada `logs/FILA-LIVRE/sondas_1312d`, executada na sombra, em transação READ ONLY. A segunda pertence à `entrada_1312_p5`. `app/docs/RELATO.md:5290`, `:5297`, `:5516`
+
+**Qual função produziu os 361/88?** [nao verificado]. Os scripts e resultados originais não estão disponíveis nesta cópia. O registro do censo de 16/11 confirma o defeito no código daquela data e declara o total da frota não verificado. `app/docs/RELATO-ARQUIVO.md:45538`
+
+**(c) Cabe em aviso simples na origem?** Sim. Essa conclusão já foi registrada em 13/12 à tarde. A testemunha deve informar o efeito comprovado da resolução. As cascas que hoje omitem esse estado precisam exibi-lo. `app/docs/RELATO.md:5516`, `app/chamados/services/materializacao.py:948-975`, `app/templates/chamados/partials/modal_fio.html:237-284`
+
+**(d) A classe já foi curada?**
+
+- ROTULO-APLICADA-SEM-BATIDA seguia viva em 17/12, aguardando DESLIGADO pelo compartilhamento de `materializacao.py`. `app/docs/RELATO.md:9312-9314`
+- MATERIALIZACAO-HORA-FALTOU-APLICADA é a mesma mentira diante do veredito `faltou`. Está registrada como obra separada. `app/docs/BACKLOG.md:2185`
+- BUG-PAR já corrigiu duas vias de recusa que recebiam indevidamente `aplicada`. `app/chamados/services/materializacao.py:935-966`
+- MESA-VALIDA-SEM-BATIDA recebeu em 19/12 a decisão de aviso simples, sem obra. `app/docs/BACKLOG.md:2177`
+- FIO-MORTO-E-ESTRUTURAL já estabeleceu a distinção entre carimbo de saída da fila e resolução do fato. `app/docs/CORTES.md:459`
+
+## 2. Juízes existentes
+
+| Autoridade | O que responde | Quando desconhece |
+|---|---|---|
+| `fato_do_marco_no_espelho` | Se o marco cobrado tem lâmpada acesa na ata da célula. | `None` por falta de motivo, célula, marco ou lâmpada identificável. `juizes.py:1004-1072` |
+| `_decisao_materializacao_de_fato` | Se a materialização tem testemunha externa. Entrega veredito, ramo e testemunha. | O retorno é booleano. Há ramos de aprovação que dispensam consulta à batida. `juizes.py:751-892` |
+| `_pergunta_materializada_de_fato` | Projeção booleana da decisão anterior. | Não entrega terceiro estado. `juizes.py:738-741` |
+| `vigia_carimbo.classificar_pergunta` | `com_registro`, `sem_plantio_nenhum`, `plantio_fora_do_slot`, `slot_nao_derivavel`. É o classificador usado por `passivo_validado`. | `slot_nao_derivavel` informa impossibilidade de derivar o slot. `services/vigia_carimbo.py:65-79`, `services/passivo_validado.py:45,359,499` |
+| `_slot_esperado` | Instante e tipo pelo mesmo derivador do plantio. | Sentinelas como `PLANTIO_SEM_TS`, `SEM_RESPOSTA_VIGENTE` e `VETO_TEMPORAL`. `juizes.py:367-435` |
+| `_batidas_na_janela_do_plantio` | Batida apurável já existente no slot derivado, inclusive de chão. Identifica também impedimento por retratação. | Depende de slot previamente derivado. `services/materializacao.py:1052-1062` |
+| `_resposta_concorda_com_a_luz` | Concordância entre resposta e batida que acendeu o marco, pela tolerância existente. | Lâmpada sem prova, pausa dupla ou hora incomparável devolvem `None`. `juizes.py:1510-1569` |
+| `marcos_acesos` | Se os marcos cobrados pelo chamado estão satisfeitos. | Marco ou ata insuficientes. `app/ponto/services/lastro.py:180-213` |
+| `batidas_apuraveis` | Universo de batidas que participa da apuração, excluindo retratadas e incluindo pendentes de DP. | É uma seleção de marcas, sem veredito sobre a pergunta. `app/ponto/turnos.py:2992-3025` |
+| `procedencia` | Origem, autor, data e vínculo das marcações apresentadas. | Ausência de origem ou autor registrado. Exclui as batidas de chão `app`. `app/ponto/services/procedencia_batida.py:34-89` |
+| `veredito_lavrado` | Cache do juiz de materialização. | `indeterminado` por erro, ou lavra inaproveitável por vencimento ou alteração de insumo. `app/chamados/veredito_lavrado.py:213-237,263-290` |
+
+Os caminhos abreviados da tabela estão sob `app/chamados/`.
+
+### Qual é a autoridade exata?
+
+**`_decisao_materializacao_de_fato` é a autoridade da materialização da pergunta.** É necessário ler o ramo e a testemunha que ela já entrega. Os ramos `slot`, `slot_vinculada` e `lampada_espelho` identificam a batida que sustenta a decisão. `app/chamados/juizes.py:812-838,883-887`
+
+O booleano isolado apresenta uma limitação para esta obra. Pode retornar verdadeiro por identidade, competência antiga, ausência de acusação da lei, destino encerrado ou retratação auditada. Nesses casos, a decisão pode ter dispensado a investigação da batida. `app/chamados/juizes.py:744-799,841-869`
+
+Consequentemente, `com_registro` do vigia também abrange encerramentos legítimos por outra testemunha. `app/chamados/services/vigia_carimbo.py:65-79`
+
+Para o aviso sobre o **marco cobrado**, a resposta de três estados já existe em `fato_do_marco_no_espelho`. Para provar a **aplicação da resposta**, a decisão detalhada de materialização é a fonte. Não encontrei uma função existente que responda simultaneamente pelos dois significados com um único triestado. [nao verificado]
+
+Há um cuidado adicional na leitura de intervalos. O juiz agrega as lâmpadas por `bool(estado_da_lampada(...))`, podendo converter uma lâmpada individual indeterminada em falso quando todas as entradas estão presentes na ata. `app/chamados/juizes.py:1061-1072`
+
+## 3. Vias que podem carimbar sem plantar batida
+
+O catálogo distingue vias sem testemunha derivada da resposta e vias sem lastro. `app/chamados/models.py:4692-4729`
+
+Para uma pergunta de hora respondida e carimbada, o retorno atual é `aplicada` em todas as linhas abaixo, salvo as três exceções indicadas. `app/chamados/services/materializacao.py:958-975`
+
+| Via | Rótulo verdadeiro disponível hoje | Origem |
+|---|---|---|
+| `admin_decidiu` | Admin decidiu o fato do dia | `models.py:3725-3742` |
+| `celula_absolveu` | Célula soberana absolveu o dia | `models.py:3093,3146`, `reconciliador.py:753` |
+| `cadastro_folga` | Folga não definida no cadastro | `juizes.py:2017-2042` |
+| `adesao` | Furo agrupado sob adesão | `juizes.py:2017-2042` |
+| `ausencia_dia` | Dia resolvido pela ausência declarada | `services/materializacao.py:1195-1222` |
+| `completude_turno` | Turno fechado por saída real | `juizes.py:2043-2059` |
+| `fantasma` | Pergunta fantasma | `models.py:4121-4128` |
+| `sem_turno_aberto` | Sem turno aberto no dia | `reconciliador.py:410` |
+| `juiz_aprovou` | Já aprovada pelo juiz no ato | `services/materializacao.py:2542-2559` |
+| `duplicata` | Duplicata de pergunta do mesmo fato | `services/fio.py:1855-1870` |
+| `motivo_retratado` | Motivo da pergunta removido | `models.py:2549-2561` |
+| `competencia_trancada` | Competência imutável | `models.py:3151,3757-3758` |
+| `chamado_encerrado` | Destino encerrado sem testemunha de turno | `juizes.py:2059`, `services/disputa_emissao.py:2420-2423` |
+| `legado_sem_lastro` | Legado carimbado sem testemunha | `models.py:3106,3149` |
+| `declaracao` | Colaborador declarou hora | `services/materializacao.py:1195-1222,1565-1581` |
+| `paridade_recusada` | `recusada_paridade` | `services/materializacao.py:935-947,1670` |
+| `fato_ocupado` | `recusada_fato_ocupado` | `services/materializacao.py:935-947,1922-1933` |
+| `desligamento` | `encerrada_desligamento` | `models.py:3744-3753`, `services/materializacao.py:958-959` |
+
+Os caminhos abreviados estão sob `app/chamados/`. Os textos de apresentação das vias estão em `app/chamados/models.py:3134-3153`.
+
+Duas particularidades relevantes:
+
+- `declaracao` pode resultar da absorção de uma irmã por ausência, ou do reuso de batida existente. O nome da via não garante criação de uma marca nova. `app/chamados/services/materializacao.py:1195-1222,1565-1581`
+- `fato_materializado` troca a via de uma pergunta que já chegou carimbada, após a confirmação da lâmpada pelo chamador. Não é um escritor de batida e não aparece entre os textos de `VIAS` consultados. `app/chamados/models.py:3097-3102,3134-3153,4109-4118`
+
+**O que a tela mostra hoje:** o modal apresenta o estado da validação e determinados detalhes de aplicação. O explicador, quando o juiz absolve, usa o texto de `via_resolucao`, mas só marca `gravou=False` automaticamente para os estados de recusa reconhecidos. Portanto, as demais vias podem contribuir para o resumo «Tudo validado e gravado». `app/templates/chamados/partials/modal_fio.html:224-284`, `app/chamados/services/explicador.py:121-132`, `app/chamados/services/desenlace.py:63-81`
+
+## 4. Censo de consumidores
+
+### Produção
+
+| Local | Consumo e efeito de um estado novo |
+|---|---|
+| `app/chamados/models.py:5590` | Reexporta a função. |
+| `app/chamados/services/fio.py:362-387` | Repassa o dicionário. A guarda de Validar usa uma lista de estados impeditivos. Um estado desconhecido não impede por si. |
+| `app/chamados/services/fio.py:405-444` | Consulta a testemunha para decidir disponibilidade do formulário. |
+| `app/chamados/services/fio.py:599` | Calcula e anexa o estado a cada pergunta do cartão. |
+| `app/chamados/services/tarefa_do_dia.py:1035-1057` | Consome a disponibilidade do formulário para decidir o destino da ação. |
+| `app/chamados/templatetags/chamados_tags.py:150-166,292-301` | Encaminha a leitura e a guarda compartilhada. |
+| `app/templates/chamados/partials/modal_fio.html:237-284` | Enumera estados explicitamente. Um estado novo fica invisível. |
+| `app/templates/chamados/partials/_pergunta_card.html:26-54` | Consulta aplicação no ramo ainda passível de validação. Um novo estado de pergunta já carimbada exige exposição no ramo correspondente. |
+| `app/templates/chamados/detalhe_local.html:290`, `app/chamados/views.py:439` | Página e fragmento HTMX usam o cartão anterior. |
+| `app/colaboradores/services/calendario.py:106-135` | Resolver oferece validação apenas para `aplicavel` e `ja_satisfeita`. Outro estado vira motivo informativo. |
+| `app/templates/colaboradores/partials/_calendario_grade.html:158`, `app/templates/ponto/partials/_veredito_dia.html:9-13` | Exibem o motivo produzido pelo Resolver. |
+| `app/chamados/services/explicador.py:121-146` | Reconhece `ESTADOS_DE_RECUSA`. Novo valor exige tratamento explícito para o resumo. |
+| `app/chamados/services/desenlace.py:63-81` | Interpreta `gravou=False`. Atualmente atribui a recusa da porta aos itens diferentes de `validada_sem_gravar`. |
+| `app/chamados/services/materializacao.py:313-384` | Contador U163 trata carimbadas separadamente. Estado novo em não carimbada entraria em `outras`. |
+| `app/chamados/management/commands/bug_par_103.py:81-92` | Consome o contador anterior. |
+| `app/chamados/services/materializacao.py:830-838`, `app/chamados/services/validacao.py:790` | Leitura exclusiva do estado `espera_declarado_x_gravado`. |
+| `app/chamados/services/materializacao.py:841-853` | A escrita consulta o derivador diretamente, inclusive no reparo de pergunta carimbada. |
+
+Há também a mensagem devolvida pelo POST de validação. Sem erros próprios, reuso ou par, termina afirmando que o ponto foi gravado. É uma saída da mesma classe que precisa consultar a testemunha corrigida. `app/chamados/services/validacao.py:881-913`
+
+### API e app
+
+- `chamados_v2` monta os cartões, mas serializa pergunta, motivo, dia, resposta e instante da resposta. `app/api/views.py:1004-1011,1118-1144`
+- `api_disputa_perguntas` serializa `p.estado` e a exigência da tarefa. `app/api/views.py:2442-2498`
+- O PWA Meu Atendimento calcula os dados do cartão, mas a apresentação da resposta usa campos próprios. `app/chamados/views.py:601-604`, `app/templates/chamados/partials/_card_atendimento.html:97-108,396-397`
+- Consumidores em código nativo Android/iOS [nao verificado].
+- O literal `aplicada` também existe para operações independentes da pergunta de disputa. `app/core/intake_conversa.py:18`, `app/core/views_ia.py:892`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:191,263,275`
+
+### Testes consumidores [nao verificado]
+
+Arquivos sob `app/chamados/tests/`, salvo indicação:
+
+| Teste | O que consome | [nao verificado]
+|---|---|
+| `test_estado_aplicacao.py:50-79` | Estados da testemunha, incluindo carimbo sem batida. |
+| `test_bug_par_projetado.py:167-1417` | Aplicabilidade, paridade, reuso, recusa, indisponibilidade e resultado do plantio. |
+| `test_bug_par_volta.py:60-575` | Estados da porta e da testemunha relativos a par e competência. |
+| `test_badge_via_paridade.py:12-32` | Estado de recusa de paridade. |
+| `test_bug_par_sem_banco.py:26-32`, `test_bug_par_c2_sem_banco.py:51` | Dublês e adaptadores da testemunha. |
+| `test_fio_k6_sem_banco.py:21-46` | Guarda de competência compartilhada. |
+| `test_e4c_f5_voltaC_sitios.py:117-123` | Aplicação de pergunta encerrada por identidade. |
+| `test_e4c_f5_volta1_leem_o_ato.py:145`, `test_e4c_f5_volta2_juizes.py:179` | Substituições da testemunha para testar leitores do ato. |
+| `test_e4c_f5_82c3c_cartao_misto.py:338-357` | Consulta pela disputa da própria pergunta. |
+| `test_contract_leitores_vitalidade.py:117` | Registro estrutural do leitor. |
+| `test_botao_do_dia_c17.py:29` | Dublê da disponibilidade do formulário. |
+| `bug_par_mutantes.py:94-96` | Mutação do encaminhamento da testemunha. |
+| `app/folha/tests/test_os6_botao_do_dia_c2.py:100-117,301-315` | Contrato do formulário e da testemunha. |
+| `app/ponto/tests/test_resolver_f1a.py:270-507` | Estados oferecidos pelo Resolver. |
+| `app/ponto/tests/test_resolver_f1a_grade.py:286` | Dublê do estado de aplicação. |
+
+Censo textual dos chamadores diretos fechado na árvore consultada. O impacto individual de todos os cenários dos testes e de consumidores dinâmicos permanece [nao verificado]. [nao verificado]
+
+## 5. Lei aplicável
+
+**Para a honestidade da testemunha**, há lei suficiente.
+
+| Lei | O que decide | Limite |
+|---|---|---|
+| L-001 | Cura na origem. | Não dá nome ao estado de aplicação. `app/docs/LEIS.md:59` |
+| L-002 | Testemunha lê a mesma autoridade. | Não define o vocabulário de falso e desconhecido. `app/docs/LEIS.md:60` |
+| L-025 | Retratadas ficam fora da apuração. | Trata o universo de batidas. `app/docs/LEIS.md:76` |
+| L-061 | Autoridade da lâmpada. | Trata a satisfação do marco. `app/docs/LEIS.md:97` |
+| L-085 e L-087 | Dia do turno e instante da batida. | Tratam identidade temporal do fato. `app/docs/LEIS.md:119,121` |
+| L-088 | Furo em aberto. | Trata o dia e a pergunta viva. `app/docs/LEIS.md:122` |
+| L-102 e L-103 | Dia sem turno pareado e seu tratamento no fechamento. | A unidade é o dia, inclusive a regra específica de zero. `app/docs/LEIS.md:130-131` |
+| L-120 | Pílula coerente com a célula. | Não define o estado da aplicação de uma resposta. `app/docs/LEIS.md:143` |
+| L-130 | Respondida exige instante e texto. | Responder é independente de provar a batida. `app/docs/LEIS.md:153` |
+| UI L2, L3 e L7 | Fonte única, fato mais adiantado e texto compartilhado. | Não fixam os nomes específicos desta conclusão. `app/docs/LEIS-UI.md:23-37,77-85` |
+
+Existe precedente direto no código para a distinção entre os dois resultados. A lavra declara `indeterminado` quando o juiz estoura. A tarefa exibe `veredito_sem_lavra_vigente` ou `validada_sem_efeito` conforme o que realmente conhece. `app/chamados/veredito_lavrado.py:263-290`, `app/chamados/services/tarefa_do_dia.py:180-191`
+
+**Resposta à pergunta de lei:**
+
+- **(a) Prova negativa.** A tela deve preservar o fato de que houve uma decisão e informar a ausência comprovada do registro pertinente. É a aplicação de L-002 e do corte que distingue saída da fila de resolução do fato. `app/docs/LEIS.md:60`, `app/docs/CORTES.md:459`
+- **(b) Prova indeterminada.** Deve informar que o registro não pôde ser confirmado. O precedente da lavra preserva expressamente essa distinção. `app/chamados/veredito_lavrado.py:263-282`
+
+Não encontrei corte que fixe literalmente os dois novos rótulos dessa testemunha. A lacuna a decidir é o vocabulário e sua apresentação, especialmente quando uma via administrativa encerra legitimamente a pergunta sem exigir batida. [nao verificado]
+
+## 6. Custo
+
+**Sim, a tela chama a testemunha por pergunta.** Inclusive no caminho compartilhado com o atendimento do colaborador. `app/chamados/services/fio.py:559-599`
+
+| Leitura adicionada | Custo observado no código |
+|---|---|
+| `fato_do_marco_no_espelho` | Zero consultas adicionais quando `celula` já está carregada. `app/chamados/services/fio.py:284-351`, `app/chamados/juizes.py:1004-1072` |
+| `_decisao_materializacao_de_fato` avulsa | Até três leituras diretas no caminho do slot, relativas a vínculo, janela e trilha, além do custo variável do derivador. `app/chamados/juizes.py:806-838,883-888` |
+| `_batidas_na_janela_do_plantio` | Uma consulta bruta e outra apurável quando existe marca bruta. `app/chamados/services/materializacao.py:1052-1062` |
+| `_fatos_das_perguntas` | Uma consulta de batidas apuráveis vinculadas para o lote. `app/chamados/services/tarefa_do_dia.py:489-495` |
+
+A carga apropriada para reaproveitar a prova de materialização é **`carga_da_vida(tarefa, perguntas)`**. Já reúne trilhas, slots, batidas vinculadas, testemunhas de janela, grades e turnos. Inclui os vínculos fora da janela civil do lote. `app/chamados/services/carga_pergunta_viva.py:67-139,164-174`
+
+A carga de efeitos da tarefa também serve para identificar plantio vinculado. Sozinha, não abrange a pergunta satisfeita por batida de chão. `app/chamados/services/tarefa_do_dia.py:489-502`
+
+O número final de consultas da tela depois da cura permanece [nao verificado]. Exige medir o render real.
+
+## 7. Desenho mínimo da cura
+
+**Proposta de aviso, sem construção nesta leitura.**
+
+1. Em `materializacao.py`, retirar a suficiência do carimbo para afirmar `aplicada`. Ler a testemunha da materialização e preservar os estados próprios de recusa e desligamento. `app/chamados/services/materializacao.py:958-975`
+2. Aproveitar os ramos probatórios de `_decisao_materializacao_de_fato`, inclusive vínculo no dia do turno ou na cauda D+1. Quando a via dispensa a prova física, expor essa condição e a resposta do juiz do marco. Qualquer complemento da prova estrita pertence à autoridade existente. `app/chamados/juizes.py:256-282,751-888,1004-1072`
+3. Alimentar as cascas com a mesma resposta em `fio.py`, `explicador.py`, `desenlace.py`, `modal_fio.html` e `_pergunta_card.html`. A mensagem de validação em `validacao.py` deve refletir o mesmo resultado. `app/chamados/services/fio.py:599`, `app/chamados/services/explicador.py:121-147`, `app/chamados/services/desenlace.py:63-81`, `app/templates/chamados/partials/modal_fio.html:237-284`, `app/templates/chamados/partials/_pergunta_card.html:26-54`, `app/chamados/services/validacao
+
+[truncado em 20000 de 27334 caracteres]
 
 ## 19/12 17:32 · sessao 1e9e243cf29b · - · - · origem=Ronald (tmux)
 
@@ -1301,47 +1513,4 @@ O estado apresentado da pergunta é propriedade derivada. A reabertura muda os i
 
 Resultados de execução dos testes e impacto real em produção [nao verificado]. [nao verificado]
 
-## 19/12 17:13 · sessao 517cb1086c54 · - · - · origem=Ronald (tmux)
-
-**Entrada de obra:** o defeito continua no POST misto. O código prioriza `n` corrigíveis e só consulta pendentes vivas no `else`. Hoje preserva histórico, mas retira respostas vigentes. `app/chamados/views.py:1468-1495`, `app/chamados/services/disputa_emissao.py:1834-1892`.
-
-O BACKLOG atualizado registra **198 pessoas** na triagem de 17/12, determina abrir depois da DESLIGADO e guarda o aval literal de preservar respostas e cobrar somente a pendente, com trilha. Contagem atual, execução da sonda e intenção dos cliques [nao verificado]. `app/docs/BACKLOG.md:3331`.
-
-### Lei candidata
-
-- L-007 exige escritor único, tripwire e trilha. Não define prioridade da disputa mista. `app/docs/LEIS.md:65`.
-- L-130 define resposta pelo par texto e instante e exige limpar ambos quando realmente se reabre. Não decide quando reabrir. `app/docs/LEIS.md:153`.
-- REABRIR-NAO-DESTROI preserva o fato e limita cobrança a pendentes. `app/docs/BACKLOG.md:1256`.
-- O206 já curou o aviso e ofereceu Cobrar resposta. `app/docs/BACKLOG.md:1661`. Sua porta envia push, controla uma cobrança por dia e registra o envio. `app/chamados/views_cobrar.py:24-57`.
-- O aval específico de 20/10 responde a prioridade da disputa mista. `app/docs/BACKLOG.md:3331`, `app/docs/PROMPTS.md:1296`.
-- CORTES documenta a prévia de cobrança e o smoke das ações. Não estabelece prioridade adicional. `app/docs/CORTES.md:463,543,550`.
-- O corte que preservava pergunta respondida no desligamento foi expressamente superado. Hoje a via própria encerra a respondida sem veredito, com informação ao DP. `app/docs/CORTES.md:548`, `app/docs/BACKLOG.md:744-745,1241,2366`.
-- Exportação não equivale à tranca. L-113 altera L-092 e restringe a proteção especial à `GUARDA_COMPETENCIA`. CORTES:533 determina somente Validar nas perguntas vivas de disputas fechadas. `app/docs/LEIS.md:127,160-161`, `app/docs/CORTES.md:533`.
-- A regra escrita da disputa mista está respondida. Idempotência de dois cliques destinados à recobrança e tratamento do clique que abrange competências diferentes [nao verificado].
-
-### Efeito da DESLIGADO
-
-A reabertura exclui perguntas com via desligamento e também donos desligados sob trava. `app/chamados/services/disputa_emissao.py:1846-1854`. O juiz de corrigibilidade exclui a via. `app/chamados/juizes.py:1962-1968`.
-
-O serviço de eleição da disputa e `corrigiveis_sob_a_trava` ainda podem selecionar disputa aberta residual sem consultar o dono desligado. A view anuncia sucesso mesmo se o escritor devolver zero. A hipótese de resíduo existente em produção [nao verificado]. `app/chamados/services/fio.py:161-182`, `app/chamados/services/acoes_disputa.py:105-117`, `app/chamados/views.py:1477,1496-1519`.
-
-### Sonda proposta
-
-Enumerar disputas eleitas abertas, contar corrigíveis pelo `perguntas_corrigiveis`, pendentes pelo `q_nao_respondida` mais `pergunta_viva`. Interseção positiva identifica mistura. Contar colaboradores distintos, disputas, dias e respostas vigentes atingidas. `app/chamados/juizes.py:936-977,1701-1704,1791-1794,1962-1968`.
-
-No histórico, contar fotos `DecisaoPergunta.REABERTURA` com resposta original agrupadas pelo dia de `ato_em`, distinguindo `da_ressuscitacao`. Outros chamadores também criam fotos, logo a intenção do clique permanece [nao verificado]. `app/chamados/models.py:4834-4859,4866-4873`.
-
-A função `recobrar_questionario` contabiliza todas não respondidas, apesar de a view exigir pelo menos uma viva. Precisa respeitar a mesma seleção para contar somente pendentes vivas. `app/chamados/services/disputa_emissao.py:2010-2035`, `app/chamados/views.py:1479-1494`.
-
-### X_2
-
-A cura restrita a `views.py`, `acoes_disputa.py`, templates e testes da reabertura não coincide nominalmente com os quatro caminhos do anexo x_2. `app/ponto/tests/test_resolver_f1a.py:436-445` dubla o escritor de reabertura para uma recusa explícita. Essa dependência reforça preservar a semântica do escritor genérico e colocar a decisão da cobrança na porta do questionário. `app/ponto/services/justificativa.py:72,215,262,316` usa a mesma trava. Conteúdo das alterações em voo [nao verificado].
-
-### Demais itens de x_1
-
-- Âncora mudou. A trava agora precede releitura do chamado, repetição do estado encerrado e guarda de duplicata, além de recusar desligado. Categoria ainda consta só antes da trava. `app/chamados/services/disputa_emissao.py:1486-1504`. O BACKLOG registra zero duplicatas e zero dias trocados em 17/12, obra não aberta. `app/docs/BACKLOG.md:3370`. A divergência de datas continua no código. `app/chamados/models.py:3443-3452,4434-4446`, `app/chamados/services/validacao.py:808-821`, `app/chamados/services/materializacao.py:623-643,1801-1821`, `app/ponto/registro_batida.py:192-201,221-229`.
-- HJ-071 curada na cópia. `app/docs/BACKLOG.md:3452` registra 14 pessoas e 19 dias. `app/ponto/services/dia_decidido.py:434-440` formata o período, `app/ponto/services/espelho.py:314-337` fornece os dois atributos, `app/templates/ponto/espelho.html:207` e `app/relatorios/pdf_espelho.py:683-686` exibem. O app nativo permanece em item próprio. `app/docs/BACKLOG.md:3453`.
-
-Nenhum arquivo foi alterado. Execução de sondas, testes e comprovação em produção [nao verificado]. [nao verificado]
-
-_5130 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5131 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
