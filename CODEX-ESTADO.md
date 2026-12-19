@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:55** · publicado em **18/12/2026 23:56** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:59** · publicado em **18/12/2026 23:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:59 · sessao d46296cc4897 · PREVISTO-ZERADO-SEM-GUARDA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: Code rodar suite inteira | onde: app/ponto/services/fechamento.py:2019
+
+## BLOQUEIO
+
+Nenhum identificado dentro do aval e do diff fornecido. A cópia está sem `.git`, portanto a identidade do hash e a integralidade do diff contra a base permanecem [nao verificado].
+
+## Verificação
+
+**1. Escopo.** O diff fornecido altera exclusivamente os dois invalidadores autorizados e acrescenta 13 testes. Nenhuma linha de produção fora do escopo no anexo. `app/ponto/services/fechamento.py:2019`, `:2034`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:31`.
+
+**2. Empresa, competência e juiz.**
+
+- `invalidar_previsto` pergunta pela competência de cada mensal com `previsto_em` preenchido. `app/ponto/services/fechamento.py:2027`.
+- `invalidar_fechamento` pergunta por cada competência atravessada pelo intervalo do fato. `app/ponto/services/fechamento.py:2070`.
+- Ambos resolvem a empresa pela FK atualmente gravada do colaborador e consultam a mesma cadeia existente, `empresas_com_competencia_guardada` → `empresas_exportadas_no_escopo` → `marcos_da_competencia` → K6. `app/ponto/services/fechamento.py:1932`, `:1886`, `:1910`, `app/folha/export.py:668`.
+
+| Caso | Resultado pela leitura |
+|---|---|
+| Transferência concluída | A empresa de destino decide. O mensal pertence ao colaborador. `app/ponto/models.py:410`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:212` |
+| TXT revogado | Libera ambos. O TXT anterior não ressuscita. `app/folha/export.py:699` |
+| Várias competências | Cada competência recebe sua própria decisão. `app/ponto/services/fechamento.py:2028`, `:2073` |
+| Sem mensal | Nenhum registro criado ou alterado. `app/ponto/services/fechamento.py:2027`, `:2075` |
+| Exportada fora da guarda | Continua invalidável, conforme L-113. `app/ponto/services/fechamento.py:1940`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:145` |
+
+Existe uma limitação anterior à obra: a janela do fato pode usar a empresa em cache na instância, enquanto a guarda consulta a FK gravada. O teste de transferência usa o dia 15, pertencente à mesma competência nos dois cortes. `app/ponto/services/fechamento.py:1982`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:23`, `:212`.
+
+Ocorrência adicional em produção [nao verificado].
+
+**3. Competência aberta.** Em execução serial e sem erro SQL, conserva-se a seleção da base para competências livres, inclusive aquelas com TXT revogado. A exclusão introduzida depende exclusivamente da guarda existente. `app/ponto/services/fechamento.py:2027–2031`, `:2073–2081`.
+
+**4. Erros SQL.** O previsto ganhou savepoint próprio e continua propagando a exceção ao signal, que registra WARNING. O derivado mantém os savepoints por competência, o WARNING e o retorno zero em caso de falha. `app/ponto/services/fechamento.py:2026`, `:2072`, `:2088`, `app/escala/signals.py:144–150`.
+
+**5. Consultas adicionais por gravação de escala.** Contagem estática em relação à base, considerando empresa existente e execução bem-sucedida.
+
+| Situação | Delta esperado de consultas de dados |
+|---|---:|
+| Nenhum mensal com previsto | 0 |
+| Mensais somente fora da chave da guarda | +1 |
+| Mensal na chave, empresa sem TXT | +6 |
+| Mensal guardado e outro livre | +7 |
+| Somente mensal guardado | +6 |
+
+Há ainda dois comandos de controle transacional por chamada dentro de um atomic. O custo se acumula por gravação no lote. `app/ponto/services/fechamento.py:2026–2031`, `:1886–1915`, `app/folha/export.py:699`, `app/folha/models.py:203`, `app/escala/views.py:642`, `app/colaboradores/services/vinculo.py:490`.
+
+Nenhuma quebra demonstrada de catraca. Contagem SQL efetiva e catracas fora do recorte [nao verificado].
+
+**6. Gravado da 09.** Os dois updates alcançam apenas carimbos das linhas livres. A linha guardada fica fora do update e nenhum motor é invocado pelos invalidadores. `app/ponto/services/fechamento.py:2031`, `:2073–2081`. O teste compara a linha inteira e seu hash. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:118–119`. Preservação efetiva em produção [nao verificado].
+
+**7. RED e mutantes.** O placar fornecido registra 380 testes verdes, 11 REDs na base e nove mutantes mortos. `x_3_provas.txt:1–11`. [nao verificado]
+
+| Linha do teste novo | Motivo esperado do RED | [nao verificado]
+|---|---|
+| 99, 122 | Alteração da linha protegida |
+| 128, 145 | Invalidação indevida da empresa ou competência guardada |
+| 158, 175 | Invalidação antes da revogação ou na chave deslocada |
+| 185 | Contagem indevida na sonda |
+| 212 | Desrespeito à guarda da empresa gravada |
+| 229, 246, 268 | Ausência das novas consultas onde se injeta o erro |
+| 287, 307 | Controles esperados verdes também na base |
+
+Referência: `app/ponto/tests/test_previsto_zerado_sem_guarda.py`, nas linhas indicadas. Os motivos correspondem às asserções por leitura. Tracebacks individuais [nao verificado].
+
+**8. Classes de reprovação.**
+
+- Juiz duplicado e derivação paralela: nenhuma introdução identificada. `app/ponto/services/fechamento.py:2029`, `:2073`.
+- Escritor fora da porta: ambos permanecem no dono declarado. `app/folha/tests/test_chokepoint_folha_gate.py:72`.
+- Relógio fora da borda: chamadas de `timezone.now()` mantidas nos updates. `app/ponto/services/fechamento.py:2031`, `:2081`.
+- Selo sem mordida: há REDs funcionais e controles de falha SQL. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:99`, `:229`.
+- Ordem de trava: nenhuma aquisição explícita de trava acrescentada. `app/ponto/services/fechamento.py:2026–2031`, `:2072–2081`.
+
+## FILA — 4
+
+1. **BACKLOG autorizado:** concorrência com primeira exportação ou transferência. `app/ponto/services/fechamento.py:2022`, `:2053`.
+2. **BACKLOG autorizado:** aprovar, reabrir e reabrir período em competência exportada. `app/ponto/services/fechamento.py:1633`, `:1681`, `:1803`.
+3. **Mutante faltante:** deslocar somente o UPDATE do previsto para fora do savepoint. M9 retira a proteção das consultas também, portanto sua morte não prova isoladamente a proteção do UPDATE. `app/ponto/services/fechamento.py:2031`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:229–287`.
+4. **Medir custo SQL em lote**, inclusive com mensal guardado persistentemente carimbado. `app/ponto/services/fechamento.py:2028`, `app/escala/views.py:642`.
+
+**Próximo passo:** suite inteira da cópia c16, conforme `bin/suite.sh:30`. Resultado [nao verificado].
+
+Nota de procedimento: uma janela de leitura de `app/escala/signals.py:1` excedeu o limite pedido. Nenhum arquivo foi criado, editado ou apagado.
 
 ## 18/12 23:55 · sessao 794488ff23e5 · BO-ROTULO-TERCEIRO-VOCABULARIO · verificador · origem=Code
 
@@ -2441,169 +2524,4 @@ Deve cair `test_red_11_duracao_toda_noturna`, linha 216.
 
 [truncado em 20000 de 25800 caracteres]
 
-## 18/12 23:10 · sessao 9712ebe63058 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: curar unicidade do titulo com formatacao Markdown e reconferir | onde: bin/tests/test_copias_por_obra.sh:38
-
-## 1. Fidelidade ao aval
-
-Skill = `.claude/skills/raias-e-pouso/SKILL.md`.
-
-| Exigência do aval (`x_2_aval.txt:1`) | Resultado |
-|---|---|
-| Criador limpa no mesmo ato | Preservada, Skill:75 |
-| Conserva as duas cópias mais novas | Preservada, Skill:75 |
-| Pouso remove todas as cópias da obra | Preservada, Skill:75 | [nao verificado]
-| Ref anterior em `refs/rescaldo` | Preservada, Skill:75 |
-| Remoção sem `--force` | Preservada, Skill:75 |
-| Sem script operacional novo | Preservada, `x_1_diff.patch:1-52` |
-| Proibição de remover cópia com processo vivo, suja, sem ref, branch, volume ou dado de prod | As seis preservadas, Skill:75 |
-
-A linha 76 explicita as ressalvas obrigatórias do CODEX item 1, sem ampliar o mérito da limpeza (`.claude/skills/codex-e-agentes/SKILL.md:44-47`).
-
-O diff também respeita a proibição de alterar `bin/retencao_disco.py` (`x_1_diff.patch:1-52`).
-
-## 2. Compatibilidade com regras vivas
-
-- O aval posterior estabelece o limite de duas cópias, diante do corte anterior de uma cópia por obra (`app/docs/CORTES.md:669`, `x_2_aval.txt:1`).
-- A limpeza no pouso respeita a sequência indivisível de merge, commit e deploy (Skill:46-48, `app/docs/LEIS.md:135`).
-- O ato sobre o estoque existente continua esperando o `!` (`app/docs/CORTES.md:768`, `app/docs/BACKLOG.md:2967`).
-- A mudança é mão única e exige opus final com `APROVA-DIFF` (`CLAUDE.md:301-305`).
-
-Nenhuma contradição identificada no texto da seção nova. A divergência de autoria permanece em F1, abaixo.
-
-## 3. Mordida do selo
-
-Executei em memória o juiz Python efetivo e os filtros `awk` e `sed` dos 20 MORDE (`bin/tests/test_copias_por_obra.sh:15-58,83-162`).
-
-| Estado | Resultado |
-|---|---|
-| Skill atual | rc 0 |
-| 20 MORDE | 20 rc 3 |
-| Cada cláusula da linha 75 apagada ou trocada | rc 3 |
-| Cada cláusula da linha 76 apagada ou trocada | rc 3 |
-| Título apagado ou trocado | rc 3 |
-
-A comparação literal protege todas as frases (`bin/tests/test_copias_por_obra.sh:22-25,50-58`).
-
-### B2 — BLOQUEIA — selo com unicidade incompleta
-
-Acrescentar ao final da skill este título, seguido do corpo integral e idêntico das linhas 75 e 76:
-
-```markdown
-## Copias **por obra** (LIMPEZA-3-ORIGEM-1212-**2010**)
-```
-
-O título tem o mesmo nome e identidade quando apresentado em Markdown. Os marcadores de ênfase interrompem as duas substrings procuradas pelo juiz (`bin/tests/test_copias_por_obra.sh:38-45`).
-
-Resultado reproduzido em memória:
-
-| Verificação | Resultado |
-|---|---|
-| Juiz sobre a skill com título duplicado | rc 0 |
-| 20 MORDE sobre essa mesma skill | 20 rc 3 |
-| Preservação dos hashes existentes | Zero faltantes |
-
-Fontes dos juízes executados: `bin/tests/test_copias_por_obra.sh:15-58,83-162`, `bin/tests/test_claude_md_regras_preservadas.sh:122-129`.
-
-**Bloqueia** por insuficiência do selo obrigatório dentro da garantia expressa de unicidade (`bin/tests/test_copias_por_obra.sh:4`, `CLAUDE.md:163-164`).
-
-O contraexemplo usa corpos idênticos, portanto independe de qualquer contradição semântica entre seções.
-
-## 4. Referências
-
-Hashes recalculados conforme `bin/tests/test_claude_md_regras_preservadas.sh:122-129`.
-
-| Skill | SHA-256 abreviado | `bin/tests/claude_md_linhas.ref` |
-|---|---|---|
-| 74 | `bf0e4b9640b08064…` | 643 |
-| 75 | `dbd184a88fe83d2e…` | 775 |
-| 76 | `578ad5e4d761d09d…` | 321 |
-
-- Três hashes acrescentados, zero removidos no diff fornecido (`x_1_diff.patch:16-47`).
-- Multiconjunto atual conferido em memória, 882 linhas, zero faltantes, zero excedentes (`bin/tests/test_claude_md_regras_preservadas.sh:93-96,122-129`).
-- Nome da obra presente e ordenado no `bin/tests/claude_md_regras.ref:122`.
-
-Comparação direta com a main [nao verificado].
-
-## 5. Leitores
-
-| Leitor | Arquivo:linha |
-|---|---|
-| Agentes pelo gatilho da skill | `CLAUDE.md:76-81` |
-| Selo novo | `bin/tests/test_copias_por_obra.sh:9-58` |
-| Instrumento com efeito | `bin/tests/test_instrumento_so_com_efeito.sh:11-31` |
-| Preservador | `bin/tests/test_claude_md_regras_preservadas.sh:93-96` |
-| Modelo de agente | `bin/tests/test_agente_no_modelo.sh:357-365,433-440` |
-| Segredo | `bin/tests/test_segredo_fora_do_argv.sh:34-40` |
-| Suite | `bin/tests/test_suite_sh.sh:20-24` |
-| Teto de construtores | `bin/tests/test_teto_construtores_fonte_unica.sh:15,47-50` |
-
-O preservador lê os dois `.ref` e mantém o escritor existente em `bin/tests/test_claude_md_regras_preservadas.sh:44,66-68,131-150`.
-
-Nenhuma quebra identificada nos leitores inspecionados. O selo novo entra pelos runners existentes (`bin/regua.sh:138-145`, `bin/suite_impacto_host.sh:18-48`).
-
-O diff cria um selo textual, preservando a autoridade da skill e o escritor do `.ref` (`bin/tests/test_copias_por_obra.sh:22-58`, `bin/tests/test_claude_md_regras_preservadas.sh:138`). Nenhum segundo juiz operacional, segundo escritor ou derivação paralela identificado.
-
-## 6. Reconferência de x_3, x_4 e x_5
-
-| Item | Resultado |
-|---|---|
-| B1 — LEASE_PERDIDA | Fechado. Skill:76 |
-| B2 — dois espaços, tab, sublinhado e limite 3 | Os quatro estados fechados. `bin/tests/test_copias_por_obra.sh:38-48` |
-| B2 — garantia integral de unicidade | Permanece aberto pelo contraexemplo desta volta. `bin/tests/test_copias_por_obra.sh:38-45` |
-| B3 — nome no `.ref` | Fechado. `bin/tests/claude_md_regras.ref:122` |
-| F1 — autoria | Permanece em fila. `app/docs/BACKLOG.md:2967` |
-
-Reproduzi também o RED dos quatro casos novos, restaurando em memória o reconhecedor anterior informado em x_3.
-
-| MORDE | Juiz anterior | Juiz atual |
-|---|---:|---:|
-| 17 | 0 | 3 |
-| 18 | 0 | 3 |
-| 19 | 0 | 3 |
-| 20 | 0 | 3 |
-
-O mutante reprovaria o selo pelo tratamento de rc 0 em `bin/tests/test_copias_por_obra.sh:77,164`.
-
-### B1 — proteção da lease
-
-| Caminho | Cobertura |
-|---|---|
-| Antes do GO (`bin/codex_pergunta.sh:1152`) | Skill:76 |
-| Inventário final (`bin/codex_pergunta.sh:1205-1207`) | Skill:76 |
-| Fechamento (`bin/codex_pergunta.sh:582-583`) | Skill:76 |
-| Recusa de inventário (`bin/codex_pergunta.sh:1208-1214`) | Descarte pelo comando da `.recusa`, Skill:76 |
-| Recusa anterior, rc 2 (`bin/codex_pergunta.sh:799-801,1114`) | Limpeza ordinária, Skill:75-76 |
-
-A perda de lease prevalece inclusive quando já existe uma `.recusa` de inventário. Com a lease preservada, permanece autorizado o descarte específico com `flock` e `--force` (`.claude/skills/codex-e-agentes/SKILL.md:44-47`).
-
-### F1 — FILA — autoria
-
-O BACKLOG atribui ao opus a construção desta linha e selo (`app/docs/BACKLOG.md:2967`). A pétrea vigente entrega `.claude/` ao Codex nas obras posteriores ao corte 0950 (`CLAUDE.md:297-300`).
-
-**Estado que falha** — novo despacho de opus construtor com os quatro arquivos do diff, recusável por `bin/disjuntor.py:4196-4223`.
-
-**Fila**, por divergência externa à fatia textual (`CLAUDE.md:168-170`). Autoria efetiva [nao verificado].
-
-## 7. Vedação de H1 e limite declarado
-
-A skill atual contém títulos H2 e separadores `---` (Skill:1-81). Conferência em memória pelo juiz de `bin/tests/test_copias_por_obra.sh:27-36`:
-
-| Texto acrescentado | Resultado |
-|---|---|
-| `# comentario` indentado com quatro espaços | rc 0 |
-| Separador `---` | rc 0 |
-| Separador isolado `====` | rc 3 |
-| Código cercado por crases triplas | rc 3 |
-| H1 | rc 3 |
-
-A guarda aceita o comentário indentado e os separadores presentes hoje. A limitação do julgamento semântico está corretamente declarada. A promessa de unicidade continua incompleta pelo B2 demonstrado (`bin/tests/test_copias_por_obra.sh:4,38-45`).
-
-## Próximo passo
-
-Curar B2, reconferir, cumprir suite verde e opus final com `APROVA-DIFF` (`CLAUDE.md:171-174,301-305`). [nao verificado]
-
-Execução integral dos scripts, oito MORDE do preservador, origem do `Broken pipe`, PROXIMO vivo, efeito em produção, GB liberados e teto efetivo de cópias [nao verificado].
-
-_4619 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4620 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
