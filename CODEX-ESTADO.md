@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:11** · publicado em **19/12/2026 14:11** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:13** · publicado em **19/12/2026 14:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:13 · sessao f9a63fd74b7d · - · - · origem=Ronald (tmux)
+
+B3, B4 e B5 **BLOQUEIAM**. Os três defeitos decorrem da introdução dos marcos escalares na obra, ausentes na main conforme o diff fornecido. Comparação independente pelo Git [nao verificado].
+
+- **B3 — REGRESSÃO.** O cartório publica duas faltas escalares, mas os leitores contam zero. O contexto do chamado recriado também perde as faltas. Origem da cura em `app/ponto/services/lastro.py:120-147`, com prova positiva publicada pelo juiz existente. A retenção financeira pela falta exclusiva de pausa já está isentada em `app/folha/export.py:1328-1335`.
+- **B4 — REGRESSÃO/ENTREGA.** A impressão atual provoca pulo antes da publicação escalar. A segunda guarda também compara exclusivamente `batida_sem_par`. Cura pelo mecanismo existente de versão da regra e pelas guardas de idempotência, respeitando o horizonte de `app/docs/LEIS.md:147`. Evidências em `app/ponto/services/cartorio.py:162-164,1640-1667,1690-1712,1775-1783`.
+- **B5 — REGRESSÃO/ENTREGA.** Retratar as únicas duas batidas pela porta humana alcança o ramo sem adesão, cuja guarda omite o escalar. O escritor substitui a ata anteriormente entregue. Produtor em `app/ponto/views.py:3537-3546`, `app/ponto/services/retratar_humano.py:159-199` e `app/ponto/registro_batida.py:392-401`. Perda em `app/ponto/services/cartorio.py:1490-1556`. Violação expressa de `app/docs/CORTES.md:767`, que exige exportada intocada.
+
+Enviei ao agente principal os chamadores, as propostas de RED e mutantes e o modo de sondar os estados usando as autoridades reais em leitura. O molde `x_4_coleta.py` está ausente da cópia examinada [nao verificado].
 
 ## 19/12 14:11 · sessao 22a69df1f5f6 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -3232,83 +3242,4 @@ Dois chamados do mesmo dia com entradas declaradas diferentes podem receber vere
 
 Arquivo adicional que requer autorização de escrita: `app/chamados/tests/test_c20_juiz3_outbox.py:322`.
 
-## 19/12 13:02 · sessao 034566ed0235 · ABONO-LE-O-CATALOGO · sonda · origem=Code
-
-RESUMO: achado | proximo: encerrar sonda | onde: app/ponto/migrations/0052_seed_tipoausencia.py:12-13
-
-As referências `sonda/anexos:N` correspondem às linhas do dado raspado fornecido, contando `sonda_leitura` como linha 1.
-
-### 1. Cadastro vivo
-
-Lista completa dos tipos com `parcial=True`.
-
-| Código | Efeito | Parcial | Ativo | Fonte |
-|---|---|---|---|---|
-| abon_hr | abona | True | True | sonda/anexos:4 |
-| atestado | abona | True | True | sonda/anexos:7 |
-| **atraso** | **desconta** | True | True | sonda/anexos:9 |
-| declaracao | abona | True | True | sonda/anexos:11 |
-| **saida_antecipada** | **desconta** | True | True | sonda/anexos:26 |
-
-Nenhum tipo do cadastro vivo combina `suprime` com `parcial=True`. (`sonda/anexos:4-30`)
-
-### 2. Comparação com a migration 0052
-
-O cadastro vivo tem 27 tipos, enquanto a migration semeia 17. (`sonda/anexos:31`, `app/ponto/migrations/0052_seed_tipoausencia.py:10-26`)
-
-| Código | Seed | Cadastro vivo |
-|---|---|---|
-| atraso | suprime | desconta |
-| saida_antecipada | suprime | desconta |
-| suspensao | suprime | desconta |
-| atestado | parcial=False | parcial=True |
-
-Fontes: `app/ponto/migrations/0052_seed_tipoausencia.py:11-17`, `sonda/anexos:7-9,26-27`.
-
-Existem ainda dez códigos adicionais no cadastro vivo.
-
-- `abon_hr`
-- `declaracao_acompanhante_sem_ab`
-- `declaracao_de_acompanhante`
-- `desligamento`
-- `folga`
-- `folga_abonada`
-- `reciclagem`
-- `reducao_de_7_dias_do_aviso`
-- `troca_de_plantao`
-- `troca_de_posto` (inativo)
-
-(`sonda/anexos:4-30`, `app/ponto/migrations/0052_seed_tipoausencia.py:10-26`)
-
-A migration utiliza `get_or_create`, com `ativo=True` nos defaults. Registros preexistentes conservam seus valores. (`app/ponto/migrations/0052_seed_tipoausencia.py:30-37`)
-
-Demais campos e histórico das alterações [nao verificado].
-
-### 3. A validação recusaria lançamentos atuais?
-
-**Não.** Ambos os tipos estão cadastrados como `desconta`, portanto nenhum satisfaz a condição hipotética `suprime AND parcial=True`. (`sonda/anexos:9,26`)
-
-### 4. Ausências aprovadas
-
-| Tipo | Competência entregue | Ausências | Soma de colaboradores por competência | Minutos informados | Sem minutos |
-|---|---|---:|---:|---:|---:|
-| atraso | Não | 0 | 0 | 0 | 0 |
-| atraso | Sim | 0 | 0 | 0 | 0 |
-| saida_antecipada | Não | 7 | 7 | 1.277 | 2 |
-| saida_antecipada | Sim | 15 | 12 | 3.753 | 0 |
-
-Fonte: `sonda/anexos:33-40`. As linhas somam as 22 ausências lidas.
-
-Colaboradores distintos entre competências [nao verificado], pois a saída fornece somente contagens por grupo.
-
-### 5. Efeito no previsto e nos minutos
-
-- **Catálogo vigente.** A propriedade `Ausencia.efeito` consulta o catálogo vivo. (`app/ponto/models.py:855-857`, `app/ponto/catalogo/ausencias.py:248-279,293-295`)
-- **Previsto.** Com `desconta`, ambos preservam a jornada prevista e a cobrança da falta. Seus minutos não geram crédito de abono parcial. (`app/ponto/services/efeito_ausencia.py:46-64`)
-- **Minutos de falta.** A exportação seleciona os tipos cujo efeito vigente é `desconta`, rateia os minutos declarados pelos dias da ausência e soma por dia. Minutos ausentes entram como zero nessa operação. (`app/ponto/catalogo/ausencias.py:331-333`, `app/folha/export.py:95-142`)
-- **Faltas em dias.** Ambos também entram na seleção de datas de falta. O bloco de exportação utiliza a quantidade de datas retornadas. (`app/folha/export.py:159-185,215-221,851-855`)
-- **Rubrica 8069.** A exportação soma as horas de atraso e saída antecipada apuradas no fechamento. (`app/folha/export.py:400-416,463-466`)
-
-Os valores efetivamente apurados, exportados ou descontados em folha para essas ausências estão [nao verificado].
-
-_5031 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5032 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
