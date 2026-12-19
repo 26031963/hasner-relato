@@ -1,7 +1,91 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:35** · publicado em **19/12/2026 19:35** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:36** · publicado em **19/12/2026 19:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:36 · sessao 849085a47340 · - · - · origem=Ronald (tmux)
+
+## DISPUTA-EMISSAO — sítios 1 e 2
+
+**Fato.** `_orfao_resolvido_cross_meianoite` responde se a jornada correspondente ao chamado foi fechada na virada. Hoje compara as datas civis da entrada e saída. O juiz já publica `Turno.data_turno`, `cross_meianoite`, bordas e estado. (`app/chamados/services/disputa_emissao.py:786-814`, `app/ponto/turnos.py:329-331`)
+
+**Leitores e escritores.**
+
+- `turnos_do_colab` fornece os turnos julgados, utilizando histórico apurável e cadastro. (`app/ponto/turnos.py:1864-1878,3140-3235`)
+- `dia_do_fato` fornece a data de referência do chamado. (`app/chamados/juizes.py:90`, `app/chamados/services/disputa_emissao.py:879-882`)
+- `motivo_fora_da_fabrica` transforma a resposta em causa de impedimento da regularização. (`app/chamados/services/disputa_emissao.py:845-894`)
+- O repasse utiliza essa decisão antes de criar ou complementar perguntas. (`app/chamados/services/disputa_emissao.py:921,1180-1237`)
+- Demais leitores em `app/chamados/services/acoes_disputa.py:226`, `app/ponto/management/commands/processar_alertas_turno.py:382`, `app/ponto/management/commands/detectar_ausencias.py:815`, `app/ponto/management/commands/processar_alertas_avancados.py:189`, `app/chamados/services/pergunta_no_app.py:38,176`.
+
+**Decisões propostas.**
+
+1. Reconhecer a virada exclusivamente quando o turno fechado tiver `data_turno` igual à referência e `cross_meianoite` verdadeiro. L-085, L-002. (`app/docs/LEIS.md:60,119`, `app/ponto/turnos.py:329-331`)
+2. Conservar as duas bordas, turno fechado, limite de 26 horas, data inválida retornando falso e a precedência das cobranças por marcos nomeados na ata. (`app/chamados/services/disputa_emissao.py:792-813,817-882`, `app/docs/LEIS.md:97`)
+3. Retirar a derivação civil e o import que perder finalidade. L-111. (`app/docs/LEIS.md:139`, `app/chamados/services/disputa_emissao.py:792-813`)
+
+**REDs.**
+
+| Cadastro/batidas | Resposta pela regra e falha atual |
+|---|---|
+| D 23:50–07:50, E00:02/S07:50 D+1 | Jornada D resolvida. Hoje as duas datas civis iguais produzem falso. |
+| D 19:00–07:00, E19:00 D/S07:00 D+1, referência D+1 | Falso. O par pertence a D. Hoje o predicado aceita D+1. |
+| D 22:00–06:00, pausa 00:30–01:30, sem saída final | Falso. Turno aberto e intervalo não resolvem o chamado. |
+
+Fundamentos `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-123,137-148`, `app/chamados/services/disputa_emissao.py:786-814`, `app/chamados/tests/test_cross_meianoite_nucleo.py:30-52`. Execução [nao verificado].
+
+**Mutantes e controles.** Reintroduzir discriminação civil, aceitar referência D+1, eliminar guarda de turno aberto, tratar turno diurno como virada, retirar precedência da ata. Controles `app/chamados/tests/test_cross_meianoite_nucleo.py:30-52`, `app/chamados/tests/test_c5_fabrica.py:33-41`, `app/chamados/tests/test_pergunta_no_app_causas.py:33-53`.
+
+**Recorte do brief.** `app/chamados/services/disputa_emissao.py:786-814,817-894,1180-1237`, `app/ponto/turnos.py:255-331,1864-1878`, testes e leitores acima. Baixar dois J em `app/ponto/tests/test_contract_no_batida_date.py:173-174`, retirar a identidade B1 e suas duas ocorrências em `app/core/tests/test_medida_turno_do_par.py:202,260`, conservando os controles de registro.
+
+**Mão única**, pela alteração simultânea da catraca em `ponto/tests` (`CLAUDE.md:159-174`). Conflito indicado no x_1 com COMPETENCIA-PAGA e possível ORFAS-VOLTOU. As obras constam de `app/docs/BACKLOG.md:2546,2261`. Arquivos candidatos efetivamente ocupados [nao verificado]. Aguardar dna1 e liberação dos selos.
+
+## ESCALA-UTILS — sítio 3
+
+**Fato.** O destino das marcas não consumidas pela montagem é decidido pela data civil de `locs[_k][0]`. A resposta de jornada por PK pertence ao juiz, incluindo a marca sem turno reclamante. (`app/escala/utils.py:1960-1983`, `app/ponto/turnos.py:3027-3054,3105-3114`)
+
+**Leitores e escritores.**
+
+- `locs_brutas` conserva timestamp, tipo, indicação de intervalo e objeto da batida. A grade controla consumo e sobras por linha. (`app/escala/utils.py:1452-1466,1536-1544,1569-1604,1894-1900,1962-1983`)
+- A sobra participa do preenchimento de `I`, lista de órfãs, overlays e razões por ocorrência. (`app/escala/utils.py:1969-2001,1028-1059,2229-2232`)
+- O cartório consome a grade apurável, escreve a ata e lavra o veredito da célula. (`app/ponto/services/cartorio.py:763-811,1361-1385,1616-1623,2192`)
+- Leitores de grade em `app/ponto/services/espelho.py:512`, `app/relatorios/pdf_espelho.py:280`, `app/colaboradores/services/calendario.py:437-449`, `app/ponto/services/fechamento.py:600`. Exportação lê o veredito em `app/folha/export.py:1482`.
+
+**Decisões propostas.**
+
+1. Transportar o mapa por PK produzido pela mesma chamada que fornece `_turnos_pre`. O carregador entrega `(turnos, dias)`, porém `turnos_do_colab` e `turnos_para_grade` descartam o mapa. Expor essa resposta conjunta, mantendo os contratos dos outros leitores. L-002/L-085. (`app/ponto/turnos.py:1864-1878,3140-3235,3363-3372`, `app/docs/LEIS.md:60,119`)
+2. Usar também esse destino julgado para a marca efetivamente sem reclamante. Preservar ordenação, consumo único, multiplicidade e identidade. (`app/ponto/turnos.py:3043-3054,3105-3114`, `app/escala/utils.py:1452-1466,1962-1983`)
+3. Conservar a ata da montagem corrente como insumo da passagem final e transportar junto o mapa dessa passagem. A grade, sua reconciliação, o realizado e as razões das sobras precisam concordar com a resposta do juiz usada para lavrar. Acordo entre mapas após troca da ata deve ser provado pelos REDs de convergência. (`app/escala/utils.py:2013-2049,2198-2232`, `app/docs/LEIS.md:71,124`)
+4. Remover a dependência da reconciliação de saída órfã em `data_turno + 1`. Consultar a ocorrência pela mesma identidade e linha decidida. Preservar as guardas de ponta fechada, marco apagado, cadastro L-084 e marco mais próximo. (`app/escala/utils.py:2070-2197`, `app/docs/LEIS.md:118,158`)
+5. Preservar o universo apurável e o cru da exibição. O cartório já filtra retratadas e documenta a diferença da exibição. A autoridade prevê projeção crua com reapresentação das retratadas. (`app/ponto/services/cartorio.py:1361-1379`, `app/ponto/turnos.py:3117-3139`, `app/docs/LEIS.md:76`)
+6. Atualizar o vigia da divergência ata × turno para reconhecer sobras nas linhas julgadas das atas novas, conservando a detecção nas atas históricas. Hoje o vigia procura a borda na ata do dia civil. (`app/ponto/services/vigia_pareador_celula.py:69-114`, `app/ponto/tests/test_vigia_pareador_celula.py:77-88`)
+
+A forma existente de declarar recusa da grade quando não há resposta para uma PK está [nao verificado]. L-002/L-085 impedem resolver tal ausência pela conversão civil local.
+
+**REDs.**
+
+| Cadastro/batidas | Resposta e falha atual |
+|---|---|
+| D 23:50–07:50 sem pausa fixa, E00:02/S08:00 D+1. Grade com dia único D, tolerância de 1 minuto e marcas do pad | Provar antes que o juiz atribuiu ambas a D. A S fica fora do envelope do alinhamento, e hoje é descartada por D+1 não estar em `_idx_por_data`. Deve aparecer uma vez em D, como ponta quando cabível ou sobra. |
+| Dois plantões, E/S D+1 00:02–07:50 e D+2 00:10–07:50 | Destinos D e D+1, respectivamente. Exercitar a passagem das marcas pelo ramo de sobra. |
+| Cadastro 21:00–06:00, S09:00 D+1 sem entrada | Marca residual pertence a D+1. Atribuir todas as madrugadas à véspera viola o controle existente. |
+| Duas ocorrências no mesmo minuto | Preservar as PKs e multiplicidade, inclusive no carimbo de razões. |
+| Duas lavras consecutivas com os mesmos fatos | Mesma ata, mesmos turnos e minutos, sem inversão do papel causada pela ata anterior. |
+
+Fundamentos `app/escala/utils.py:666-717,1849-1852,1962-1983,2070-2197`, `app/ponto/tests/test_instrumentos_dia_do_turno.py:137-148`, `app/escala/tests/test_razao_sobra_fonte.py:101-131`, `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:175-193,301-346`. Alcance e execução dos novos REDs [nao verificado].
+
+**Mutantes e controles.** Matar destino civil, destino por timestamp coincidente, descarte do pad que pertence à janela, leitura do mapa da ata antiga na passagem final, aritmética D+1 da reconciliação, alteração de cadastro incoerente, perda de ocorrência e perda do cru da exibição. Controles em `app/escala/tests/test_razao_sobra_fonte.py:87-131`, `app/escala/tests/test_saida_valida_vira_orfa.py:80-165`, `app/ponto/tests/test_bateria_lavratura.py:501-557,633-691`, `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:175-193,301-346`, `app/escala/tests/test_cobertura_parcial_periodo.py:342-350`, `app/escala/tests/test_grade_fuzz.py:75-110`, `app/ponto/tests/test_vigia_pareador_celula.py:77-88`.
+
+**Recorte do brief.**
+
+- `app/escala/utils.py:1028-1059,1405-1466,1536-1604,1733-1780,1849-1900,1950-2001,2013-2049,2070-2197,2198-2232,2484-2504`.
+- `app/ponto/turnos.py:1864-1878,3027-3054,3105-3139,3140-3235,3363-3372`.
+- `app/ponto/services/vigia_pareador_celula.py:69-114`.
+- Cartório, leitores e testes citados acima. [nao verificado]
+- Baixar um J, `app/ponto/tests/test_contract_no_batida_date.py:238`. B1 de `montar_grade_prevista_periodo_por_turno` passa de cinco para quatro ocorrências, preservando a identidade da função em `app/core/tests/test_medida_turno_do_par.py:210,268`.
+
+**Mão única.** A fatia alcança célula, catracas em `ponto/tests` e as interfaces de turno. (`CLAUDE.md:159-174`). Espera ABONO-LE-O-CATALOGO conforme x_1, obra registrada em `app/docs/BACKLOG.md:2326`, além da liberação dos selos e da autoridade entregue pela INTERVALO. Ocupações efetivas dos arquivos [nao verificado].
+
+**Perguntas de lei.** Zero nas duas fatias. A atribuição está determinada pela L-085, L-020 e L-002. (`app/docs/LEIS.md:60,71,119`) Coerência da passagem de mapas, existência de recusa da grade e cobertura dos REDs exigem conferência de construção [nao verificado]. Nenhum arquivo criado, editado ou apagado.
 
 ## 19/12 19:35 · sessao 1ccf38488b4b · - · - · origem=Ronald (tmux)
 
@@ -1768,34 +1852,4 @@ if motivo is None:
 
 Leitura concluída. Testes executados e valores de produção [nao verificado]. [nao verificado]
 
-## 19/12 19:16 · sessao 657b9160ec87 · - · - · origem=Ronald (tmux)
-
-### Leis que respondem
-
-- L-001: curar na origem. `app/docs/LEIS.md:59`.
-- L-002: consultar a autoridade existente. `app/docs/LEIS.md:60`.
-- L-051: nenhuma pergunta nova recebe via `competencia_trancada`. `app/docs/LEIS.md:94`.
-- L-099: defeito estrutural é do sistema. `app/docs/LEIS.md:124`.
-- L-110: escrever casos com resultados previstos pela regra. `app/docs/LEIS.md:138`.
-- L-123: curar a classe pelo padrão declarado. `app/docs/LEIS.md:146`.
-- L-130: resposta válida exige instante e texto. `app/docs/LEIS.md:153`.
-- C7: disputa fecha quando C6 está vazio e nenhuma resposta aguarda veredito. `app/chamados/models.py:2151-2152`.
-- E1-ORDEM-POR-TRANSACAO: trava do colaborador precede escrita de disputa, chamado e pergunta. `app/chamados/services/trava_do_colaborador.py:92-108`.
-
-**Perguntas de lei pendentes: 0** no recorte temporal e da recusa C3. O aval já determina C3 sem `except`. `app/docs/BACKLOG.md:2140`; `app/docs/PROMPTS.md:3062`.
-
-### Dependências
-
-- Push: corrigir a ordem do envio na origem independe de juiz novo. A4 muda a frase na origem, `app/docs/BACKLOG.md:3485`.
-- C3: reutilizar C7 e C20, sem mudar seu predicado. `app/chamados/models.py:2114-2146`; `app/chamados/juizes.py:1092-1112`.
-- COMPETENCIA-PAGA-UM-JUIZ trata outra pergunta. Trancada é `PeriodoFechado` sem reabertura, paga é outro marco. `app/ponto/services/fechamento.py:1835-1851`; `app/docs/BACKLOG.md:2546`.
-- A vitalidade consome a célula e o fato do marco. Mudanças a montante influenciam seus resultados, mas a cura C3 não demanda reimplementar essas autoridades. `app/chamados/juizes.py:1595-1675`.
-- ROTULO-APLICADA altera testemunha do carimbo de materialização. C3 consulta o carimbo existente pela leitura composta. `app/docs/BACKLOG.md:2520`; `app/chamados/services/materializacao.py:948-976`; `app/chamados/models.py:2127-2134`.
-
-### Ressalva de desenho
-
-`on_commit` elimina o envio associado a um rollback, conforme a semântica documentada em `app/chamados/services/trava_do_colaborador.py:33-39`. Entretanto, a fatia registrada expressamente pede migration, e o padrão Transactional Outbox prevê evento durável e consumidor idempotente. `app/docs/BACKLOG.md:2248`; `app/docs/PLANO-PADROES.md:10,15-21`; `app/docs/CORTES.md:557`.
-
-O carimbo de escalonamento DP tem semântica de recibo, exigindo que o envio preceda a gravação. `app/chamados/models.py:649-653`; `app/ponto/management/commands/escalonar_chamados_supervisao.py:99-141`. O `push_dp` atualmente descarta os resultados individuais, `app/chamados/push_utils.py:64-86`. A mudança para envio assíncrono deve preservar essa relação.
-
-_5215 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5216 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
