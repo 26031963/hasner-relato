@@ -1,7 +1,129 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:03** · publicado em **19/12/2026 04:03** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:04** · publicado em **19/12/2026 04:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:04 · sessao 3cdc8e8252ae · APP-MENSAGENS-MSG-0 · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: continuar, selar a decisão de costura sob a trava existente | onde: app/chamados/reconciliador.py:1031
+
+**DECIDIDO PELA LEI — PRINCIPIO e L-081: continuar | contestavel.** A brecha antecede a obra, mas está no caminho diretamente alterado pela D1. Existem produtores de produção para o renascimento indevido. `CLAUDE.md:158-170`, `app/docs/LEIS.md:110`, `app/chamados/reconciliador.py:1031-1033,1105-1137`.
+
+## 1. O bloqueio de x_1 se confirma?
+
+**Sim, por leitura estática, com uma ressalva importante no primeiro passo.**
+
+| Passo | Porta de produção |
+|---|---|
+| 1. B e T vivos, pergunta órfã de intervalo | C2 produz B. O alertador produz T pela sua chave própria. `gerar_perguntas_disputa` cria a pergunta sem destino quando o derivador não resolve a ambiguidade. `app/chamados/reconciliador.py:1125-1137`, `app/ponto/management/commands/processar_alertas_turno.py:335-354`, `app/chamados/services/disputa_emissao.py:230-248,426-479`. |
+| 2. C2 lê B vivo | O encerramento de outro filho pode disparar o reconciliador por `on_commit`, sem a trava anterior retida. O C2 fixa `_costura_no_vivo=True`. `app/chamados/signals.py:383-403`, `app/chamados/reconciliador.py:1031-1032,1784-1785,1903-1911,2001-2004`. |
+| 3. Outra transação encerra B | O cartório fecha pela porta `reconciliar`, inclusive quando todo o fio está carimbado como duplicata. C8 preserva T, o mais novo. `app/ponto/services/cartorio.py:1957-1984`, `app/chamados/models.py:841-854`, `app/docs/CORTES.md:528`. |
+| 4. C2 usa a decisão antiga | A c9 dispensa a consulta D1 para costura. `abrir` toma a trava, encontra B encerrado pela mesma chave e solicita seu renascimento. `app/chamados/reconciliador.py:1105-1137`, `app/chamados/models.py:998-1024`. |
+| 5. B renasce | B emitido pelo C2 pode ter marcos nomeados sem `entrada_timestamp`. O juiz de irmão vivo devolve `None`. Com os demais vetos satisfeitos, `reabrir` grava a transição para vivo. `app/chamados/reconciliador.py:880-898`, `app/chamados/juizes.py:2495-2502,2550-2552`, `app/chamados/models.py:1105-1126,1452-1464,1544-1547`. |
+
+### Guardas que restringem o contraexemplo
+
+- **Desempate pelo turno.** O alertador grava `entrada_timestamp`. Se T corresponde à única entrada efetivamente aberta, o derivador escolhe T e sequer chega ao C2. O contraexemplo exige ausência desse desempate. Um turno fisicamente encerrado, com intervalo faltante e T ainda vivo, é compatível com as portas existentes. `app/ponto/management/commands/processar_alertas_turno.py:335-354`, `app/chamados/services/disputa_emissao.py:138-167`, `app/chamados/models.py:831-854`.
+- **Trava anterior.** A emissão imediata da pergunta já possui a trava de Colaborador. O contraexemplo concorrente precisa de um chamador como o callback após commit. `app/chamados/services/disputa_emissao.py:490-504,704-720`, `app/chamados/signals.py:397-403`.
+- **Costura posterior.** A porta relê o estado do destino e recusa pendurar pergunta viva em chamado terminal de competência aberta. Essa guarda pode impedir a costura depois de um novo fechamento de B. `app/chamados/services/fio.py:1033-1069`.
+
+Execução integral do intercalamento em PostgreSQL e ocorrência real em produção [nao verificado].
+
+## 2. MAIN, regressão ou resíduo?
+
+**Brecha anterior, no caminho da fatia.** Pelo diff inteiro x_3, a MAIN já fazia a leitura de `_ex` antes da trava de `abrir`. Também permitia renascer B na presença de T, mesmo sequencialmente, pois ainda não existia o veto D1. `app/chamados/reconciliador.py:1028-1033,1105-1137`, `app/chamados/models.py:998-1024`.
+
+A c8 fechou a corrida do nascimento concorrente. A c9 recuperou o custo da costura, deixando a classificação antiga autorizar o renascimento. O defeito antecede ambas as voltas, mas demonstra cumprimento incompleto da entrega D1 da própria obra. `app/chamados/reconciliador.py:1031-1033,1105-1125`.
+
+O PRINCIPIO manda bloquear bug provado no caminho da fatia e entrega obrigatória incompleta. O destino de saldo exige demonstrar ausência de produtor pertinente. As portas acima existem. A dúvida restante também bloqueia. `CLAUDE.md:163-170`.
+
+A cura cabe na origem e no padrão já autorizado da obra, sem novo juiz. Redesenhar seria desproporcional. `app/docs/LEIS.md:59,110`, `app/docs/BACKLOG.md:2693`.
+
+## 3. QUANTO AFETA
+
+| Efeito | Limite demonstrável |
+|---|---|
+| Celular | B renascido representa até **uma cobrança adicional por execução**, reutilizando o mesmo PK. Pode aparecer novamente ao colaborador e receber a pergunta órfã. `app/chamados/models.py:1020-1024,1544-1558`, `app/api/views.py:986-1013`. |
+| Dinheiro | A transição grava estado, carimbos e trilha. O receiver pode provocar lavra e recálculo mensal. Alteração de minutos ou valores [nao verificado]. `app/chamados/models.py:261-286,330-337`, `app/chamados/signals.py:216-241`, `app/ponto/portas/celula.py:1557-1577`. |
+| Exportada | O contraexemplo de intervalo exige competência aberta pela cerca existente. Os motivos C1 anteriores têm alcance distinto. `app/chamados/reconciliador.py:926-948,1003,1035-1042,1101-1102`, `app/docs/LEIS.md:160-161`. |
+
+### Contagem necessária, somente leitura
+
+Aproveitar o leitor existente `trocas_de_estado_em_loop` e as trilhas já gravadas. `app/chamados/services/vigia_loop.py:20-58`.
+
+Contar os episódios que satisfaçam conjuntamente:
+
+1. B, `batida_ausente`, passou de vivo a encerrado por `fechamento_por_dedup`, identificando T como sobrevivente. `app/chamados/models.py:748-751,849-854`.
+2. A próxima transição de B foi de encerrado para vivo, enquanto T continuava vivo, pelo mesmo dia forte. `app/chamados/models.py:327-337`, `app/chamados/juizes.py:2505-2521`.
+3. Não houve fato novo entre os dois atos, consultando a mesma autoridade utilizada pelo vigia de loops. `app/chamados/services/vigia_loop.py:20-58`.
+
+Apurar, por competência, **eventos distintos de renascimento, colab-dias distintos e colaboradores distintos**. Essa contagem mede o sintoma registrado. A trilha não registra o valor antecipado de `_costura_no_vivo`, portanto a atribuição causal à corrida específica permanece [nao verificado].
+
+Os 126 colab-dias mencionados em x_1 e x_2 representam coexistência intermodular. O subconjunto efetivamente atingido pelo renascimento [nao verificado].
+
+O corte LACO-MEDE-IMPACTO exige a medida e prevê redução abaixo de dez colaboradores, sem dinheiro exportado errado. O próprio registro informa que a incorporação da frase aguarda pouso. Com os dados fornecidos, o requisito quantitativo para reduzir permanece [nao verificado]. `app/docs/CORTES.md:717`, `CLAUDE.md:233-238`.
+
+## 4. Cura mínima e custo
+
+**Escolha: releitura seletiva sob a trava existente, aproveitando a posse de Colaborador quando já registrada.**
+
+O registro `colaboradores_travados()` existe, custa zero consultas e acompanha a duração transacional da trava. `app/chamados/services/trava_do_colaborador.py:32-84`.
+
+| Alternativa | Consequência |
+|---|---|
+| Mover incondicionalmente `_ex` para um atomic antecipado | Fecha a corrida, porém pode acrescentar SAVEPOINT, trava e RELEASE inclusive em órfã vetada. Ameaça os tetos de 224 e 32. `app/chamados/reconciliador.py:1031-1033`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291-296`. |
+| Reler sempre dentro da trava | Acrescenta uma consulta redundante quando Colaborador já está travado. O teto de 224 tem folga zero. `app/ponto/tests/test_selo_chokepoint_escrita.py:291`. |
+| Releitura seletiva | Quando C já está retido, a leitura original vale. Sem C, a leitura antecipada serve às recusas sem escrita. Somente quem alcança a autorização de `abrir` toma C e relê `_ex`. `app/chamados/reconciliador.py:726-733,1031-1107`, `app/chamados/services/trava_do_colaborador.py:55-84`. |
+
+### Efeito por ramo
+
+- **B continua vivo:** costura pela porta existente, sem veto D1. Se Colaborador já estiver travado, conserva o custo da c9.
+- **B deixou de estar vivo:** aplica novamente os vetos de emissão anteriormente dispensados — piso, protesto, parcial e régua — e consulta D1 sob C. Se T responde ao motivo, retorna `False`.
+- **B inexistente ou encerrado:** mantém nascimento ou renascimento autorizado somente após os vetos e a consulta D1 sob C.
+- **Recusa barata:** conserva a possibilidade de sair antes da aquisição da trava, sem escrita.
+
+`app/chamados/reconciliador.py:1031-1099,1105-1137`.
+
+A batida real pode chegar sem Colaborador retido. O selo de 224 usa `TestCase` e cria chamados pela porta antes da medição. O selo de 32 prepara uma órfã sem essa mesma garantia. Por isso a antecipação universal do atomic merece descarte. `app/ponto/registro_batida.py:223-230`, `app/ponto/tests/test_selo_chokepoint_escrita.py:322,404-414,512-534`, `app/chamados/models.py:1157-1165`.
+
+Custo exato da solução proposta [nao verificado]. O teto permanece 224, e o selo de 32 também deve passar.
+
+### RED e mutante
+
+Reutilizar o intercalador PostgreSQL existente. `app/chamados/tests/test_emissao_reemite_c2.py:327-384`.
+
+- Primeira conexão encerra B pela porta real `reconciliar`, conservando T e retendo C antes do commit. [nao verificado]
+- Segunda conexão inicia o reate, aguarda C, comprovadamente pelo PostgreSQL.
+- Primeira confirma. O C2 deve devolver `False`, B permanece terminal, T é o único vivo e a pergunta conserva destino e materialização.
+- Exigir **zero transições de renascimento de B na trilha**, mesmo que um receiver pudesse fechá-lo novamente.
+
+`app/chamados/models.py:748-751,841-854,327-337`, `app/chamados/tests/test_emissao_reemite_c2.py:402-428`.
+
+**Mutante:** retirar somente a releitura sob C, tornando novamente decisiva a classificação antecipada. O novo RED precisa morrer, com R1 preservado. `app/chamados/reconciliador.py:1031-1032,1105-1125`.
+
+## 5. Contrato fechado da próxima volta
+
+- **Arquivos:** `app/chamados/reconciliador.py`, `app/chamados/tests/test_emissao_reemite_c2.py` e, se necessário, somente dublês em `app/chamados/tests/test_e4b_c4v11_memoria.py:69-121`.
+- **Regra:** a decisão que autoriza nascer ou renascer deve refletir o estado sob C. Reutilizar `abrir`, C8, `dia_do_fato`, `motivos_atendidos` e a catraca existente. `app/chamados/reconciliador.py:1105-1137`.
+- **Fronteira:** preservar o isolamento da emissão e manter `reapontar_resolvedora` posterior ao atomic. `app/chamados/reconciliador.py:1105-1137,1169`.
+- **Verificação adicional:** `_ctx_c2` pode provocar lavra antes de `abrir`. Conferir se essa lavra pode invalidar a própria classificação no mesmo ato. A conjunção concreta necessária [nao verificado]. `app/chamados/reconciliador.py:882-903`, `app/ponto/services/cartorio.py:2421-2447`.
+- **Pronto:** RED comprovado, mutante morto, R1–R3 verdes, asserções anteriores preservadas, tetos 224 e 32 verdes, suíte integral e verificação final. `app/chamados/tests/test_emissao_reemite_c2.py:402-440`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291-296`, `CLAUDE.md:171-175`.
+
+**LEI-AKITA:** origem=`reemitir_chamado_do_dia`, testemunha=`_ex` + C8 sob trava de Colaborador, RED=fechamento concorrente de B, quem-mais-le=reates por batida, emissão e encerramento de filho, juizes novos=0, padrao=Single Writer Principle. `CLAUDE.md:59`, `app/docs/BACKLOG.md:2693`.
+
+A obra fica bloqueada para pouso até fechar a D1. O quantitativo de produção deve orientar a aplicação do corte de impacto antes de nova construção. `CLAUDE.md:163-175,212-218`, `app/docs/CORTES.md:717`.
+
+**Registro:** leitura exclusiva, sem alteração de arquivos, execução de testes ou acesso a banco e logs. Hash Git independente [nao verificado]. [nao verificado]
+
+## 19/12 04:04 · sessao 6f2ff8d0fa98 · - · - · origem=Ronald (tmux)
+
+ABONO-LE-O-CATALOGO passa na ENTRADA-DE-OBRA. Soma 68 colaboradores por competência, 984 dias e 676.495 minutos medidos em x3. A derivação ainda abona qualquer ausência, em `app/ponto/services/dia_pago.py:430-431`, e a prontidão repete o defeito em `app/folha/export.py:1276-1277`.
+
+A cura deve transportar o efeito do catálogo pela cobertura da folha, grade, ata e leitura existente, em `app/escala/utils.py:1304-1345`, `app/ponto/services/cartorio.py:763-808` e `app/escala/services/leitor_celula.py:547-576`. Esses caminhos não estão entre os ocupados informados. A competência guardada conserva a foto pela lei L-092 e pelo contrato de `retratar_exportada`, em `app/ponto/services/dia_pago.py:440-495`.
+
+PAR-NAO-ADJACENTE também tem defeito demonstrável na transcrição em `app/escala/utils.py:476-485`. Compartilha o arquivo da cura do ABONO, portanto deve sucedê-la. ABSOLVIDA-PELA-FOLGA compartilha `app/chamados/reconciliador.py:829-858` com APP, mesmo com SAIDA-NOTURNA já pousada (`app/docs/RELATO.md:6034`).
+
+Classificações, censo e matriz enviados ao agente principal.
 
 ## 19/12 04:03 · sessao 8258ccce82c7 · - · - · origem=Ronald (tmux)
 
@@ -2014,73 +2136,4 @@ Aplicar independentemente sobre a saída proposta. A morte de cada um está [nao
 
 [truncado em 20000 de 25676 caracteres]
 
-## 19/12 03:15 · sessao 54ae6f7ef882 · - · - · origem=Ronald (tmux)
-
-**Escolho (i), com cura localizada na materialização do fecho com aviso.** Retirar apenas a segunda passada reproduz a perda de S demonstrada em x_2. A recebe E aberta, B recebe ambas as batidas, materializa o fecho em D e o descarta pelo filtro de pertença. `app/ponto/turnos.py:1441-1478,1527-1551,1984-2004`.
-
-A solução menor é materializar somente quando os dois pedaços originais e o resultado pertencem ao segmento que será devolvido:
-
-```diff
--                  ultima_batida=None):
-+                  ultima_batida=None, segmento=None):
-```
-
-```diff
--                    and _identidade_batida(orfa.saida) == chave_s):
-+                    and _identidade_batida(orfa.saida) == chave_s
-+                    and (segmento is None or all(
-+                        segmento[0] <= d <= segmento[1]
-+                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
-```
-
-`app/ponto/turnos.py:1179,1542`.
-
-Restaurar o pareamento único anterior a x_3 em `app/ponto/turnos.py:1992-2024`, acrescentando apenas `segmento=(seg_ini, seg_fim)` à chamada. A declaração da situação separada permanece no ramo existente das linhas 1550-1551.
-
-A guarda conserva a multiplicidade das PKs na composição: os dois pedaços substituídos seriam ambos devolvidos pelo filtro, e o resultado concatenado também será devolvido. Os fechos anteriores à materialização continuam iguais. `app/ponto/turnos.py:1524-1551,2003-2004`.
-
-A guarda somente sobre o dia materializado seria insuficiente, pois permitiria que A fundisse os pedaços enquanto B retivesse a órfã. O mesmo defeito pode ocorrer com S dentro da carga original. A restituição da separação precisa alcançar ambas as pontas. `app/ponto/turnos.py:1467-1478,1543-1547,2003-2004`.
-
-**REDs pela porta ORM:**
-
-- x_2, 1.530 e 1.560 min, espera E aberta e S órfã, C9 separado, cada PK uma vez. 1.561 min permanece sem aviso.
-- x_1 B1, com templates diferentes, espera E aberta e S órfã, cada PK uma vez.
-- x_1 B2, com S1 e S2, espera E aberta, S2 órfã e ausência do falso fecho de 1.530 min. A perda de S1 permanece saldo herdado.
-- E D 23:00, S D+1 23:59:59, virada após D, espera preservação dos pedaços mesmo com S dentro da carga.
-- E D+1 05:00, S D+2 03:00, virada após D, espera E aberta em D e S órfã em D+1. A materialização sem guarda pode duplicar E, pois o dia do fecho retorna ao dia civil da entrada.
-- Controle de 750 minutos em segmento único, marcos 21:30–05:42, espera fecho com aviso de 750/732 min.
-
-`app/ponto/turnos.py:300-316,449-477,1244-1253,1441-1478,1527-1551,1984-2004`. Fixtures e testes efetivamente executados [nao verificado].
-
-Mutantes: retirar a guarda, suprimir a conferência da entrada, suprimir a conferência da órfã, retirar o filtro de pertença, reintroduzir a segunda passada, impedir toda materialização. Os REDs acima distinguem esses comportamentos. A guarda do dia materializado, isoladamente, tende a ser redundante quando ambos os pedaços têm pertença conferida, pois o dia fechado está entre os dias dos pedaços. `app/ponto/turnos.py:300-316,1290-1294,1540-1547,2003-2024`.
-
-Nos testes n1m, reescrever 292-318 e 327-335 para os pedaços preservados, retirar 320-325 que certifica a faixa abolida, manter 337-350 como controle D2, retirar ou rebatizar 352-364 como caso de degeneração, sem proteção específica da segunda passada. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:292-364`.
-
-A medida x_5 não abrange os casos em que a materialização da carga original atravessaria segmentos. O alcance financeiro dessa redução e a quantidade real de colaboradores envolvidos estão [nao verificado]. A decisão do laço deve explicitar essa condição e preservar o aval da classe aplicável dentro do segmento. `app/docs/CORTES.md:706,710`, `CLAUDE.md:162-179,233-238`. Nenhum arquivo alterado.
-
-## 19/12 03:12 · sessao 1c417d650845 · - · - · origem=Ronald (tmux)
-
-### 1. A sonda não estabelece um teto seguro
-
-A candidata dispara a segunda passada quando existe qualquer entrada aberta pertencente ao segmento inteiro e qualquer batida na faixa adicional. A substituição exige também a mesma PK de entrada, turno fechado e ausência de colisão interna. `app/ponto/turnos.py:2003-2023`.
-
-A sonda x_6 apresenta estes desvios:
-
-- Conta abertos da MAIN, enquanto a candidata usa os seus próprios resultados. O materializador novo apenas fecha abertos existentes, portanto um aberto exclusivo da candidata dependeria de diferenças anteriores de geometria ou alimentação. A equivalência integral com a MAIN está [nao verificado]. `app/ponto/turnos.py:1527-1547`.
-- Consulta somente os dias D−1 e D. Um aberto de D−2 ou anterior, pertencente ao mesmo segmento, basta para disparar a segunda passada. O código permite inclusive selecionar uma saída já presente na primeira carga. `app/ponto/turnos.py:2004-2023`.
-- A sonda inclui exatamente 02:00:00 e também os microssegundos restantes desse segundo. A inclusão da borda está correta e o excedente constitui falso positivo. `app/ponto/turnos.py:2010-2013`.
-- Carrega células desde `ini`, enquanto a candidata carrega desde `ini−2`. Também usa limites diferentes para carregar vínculos. Sob os mesmos dados gravados, os vínculos adicionais da borda, por si sós, não demonstram uma virada adicional. A vigência e a geradora do dia governam a escolha. A equivalência precisa ser conferida nos caminhos de lote, células fornecidas e reapresentação. `app/ponto/turnos.py:1904,3232-3288`, `app/escala/alimentacao.py:150-162,281-298`.
-
-### 2. Quanto afeta
-
-O raspado x_5 contém 839 viradas em 498 colaboradores, entre 727 com batidas. São 66 viradas qualificadas pela faixa em 48 colaboradores distintos. Seis colaboradores têm 11 abertos somados. Incidência efetiva da substituição [nao verificado].
-
-Condicionada à equivalência dos limites e da segmentação, a contagem grosseira admite até 48 colaboradores elegíveis. Há 42 colaboradores adicionais às seis ocorrências observadas. Confirmadas as seis, bastariam quatro outros distintos para atingir o limiar da ENTRADA-DE-OBRA.
-
-A lei exige medir colaboradores e minutos por competência antes de escolher a saída. Abaixo de dez colaboradores e sem dinheiro errado exportado, manda reduzir a lista ao DP ou aviso. `app/docs/CORTES.md:706`, `CLAUDE.md:233-238`.
-
-Os seis observados favorecem reduzir o escopo da virada a saldo, mas ainda não certificam o limite. Faltam os gatilhos reais na primeira passada candidata em todo o segmento, a comparação de multiplicidade das PKs e o impacto financeiro por competência. [nao verificado].
-
-A remoção da segunda passada continua exigindo preservar os fragmentos que a MAIN mostrava. Uma guarda genérica contra materializações fora do segmento atual pode criar duplicação quando a saída está dentro da carga original do segmento dono. A restrição deve atingir o fecho novo cuja saída não está disponível naquela carga, preservando o separado originalmente produzido. `app/ponto/turnos.py:1527-1551,1981-2004`.
-
-_4787 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4789 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
