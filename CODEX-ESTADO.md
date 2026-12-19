@@ -1,7 +1,166 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:07** · publicado em **19/12/2026 04:07** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:16** · publicado em **19/12/2026 04:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:16 · sessao 0d5c8a062344 · ABONO-LE-O-CATALOGO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: decidir a prontidão da competência integralmente suprimida | onde: app/folha/export.py:1227-1247
+
+## 1. Prontidão
+
+**O achado que faltava no dossiê é a contradição entre o previsto da folha e o previsto da prontidão.**
+
+- Sim. Corrigir somente o abono transforma os 100% de um afastamento integral em 0%, quando existe previsto positivo e nenhuma batida. No caminho ao vivo, a derivação antiga continuaria respondendo 100%. `app/folha/export.py:1252-1256,1272-1289`
+- O catálogo determina expressamente que SUPRIME retira o dia do previsto. O serviço de efeito da ausência confirma essa interpretação. `app/ponto/catalogo/ausencias.py:9-12`, `app/ponto/services/efeito_ausencia.py:10-13`
+- O fechamento já aplica essa regra ao alimentar o motor. Exclui as datas suprimidas das previstas para trabalho. `app/ponto/services/fechamento.py:930-938,966-977`
+- A projeção mensal contradiz essa regra ao incluir indiscriminadamente `trabalho` e `ausencia`. Também calcula o previsto independentemente do mapa retornado pelo derivador. `app/ponto/services/fechamento.py:1319-1337,1356-1359`
+- B-B21 estabelece o teto diário da cobertura pelas batidas. Seu comando disciplina quanto abonar quando existe abono. `app/docs/CORTES.md:464`, `app/ponto/services/dia_pago.py:410-419`
+
+**Censo dos consumidores**
+
+| Consumidor | Consequência |
+|---|---|
+| Tela e tooltip de prontidão | Percentual, horas, barra e cores nas faixas 100/80/50. `app/templates/ponto/_fech_linha.html:5-11` |
+| Ordem padrão e paginação | Pior-primeiro, depois cegos e sem cálculo. `app/ponto/services/fechamento_lista.py:9-15,137-143` |
+| Ordenação manual | Valor numérico da coluna. `app/templates/ponto/fechamento.html:264`, `app/static/js/hasner-table.js:190-209` |
+| Contadores e filtros | Faixas `ok`, `p80`, `p50`, `p0`, `cego`. `app/ponto/services/fechamento_lista.py:124-129`, `app/ponto/views.py:1240-1244`, `app/templates/ponto/fechamento.html:196-200` |
+| Aprovação do fechamento | Travas próprias por conta vazia, turno aberto e ausência de âncora. `app/folha/export.py:945-965`, `app/ponto/views.py:1319-1321,1528-1531` |
+| Elegibilidade do TXT | Código, rescisão, férias com batida, cadastro, espelho, homologação e HE pendente. `app/folha/export.py:983-1151` |
+| Simulação | `apto_folha` dos retidos contém `pct`, `cego` e `motivo`. Uma mudança isolada pode aumentar `DIFF_FOLHA`. `app/folha/management/commands/simular_folha.py:64-90,208-225` |
+| Inteligência e mensageria | Prontidão por empresa mede elegíveis/total pelo `classificar_export`. `app/inteligencia/calculadores.py:208-234,269-294`, `app/api/views_mensageria.py:196,212,264` |
+| Alertas de ausência | Consultam cadastro e cobertura. `app/inteligencia/management/commands/gerar_alertas.py:53-69`, `app/ponto/services/alertas_ausencia.py:49-50` |
+| Cartão e espelho | Horas de abono do mensal ou da lavratura. `app/relatorios/cartao_pela_celula.py:111,133-143,176-177,424-425` |
+| PDF e posição rescisória | Dias e horas de abono. `app/relatorios/pdf_espelho.py:474-485`, `app/templates/folha/_rescisao_posicao.html:33-35` |
+| Contagem de dias abonados | DiaPago com `minutos_abonados > 0`. `app/ponto/services/dia_pago.py:726-738` |
+| Agregações e conferência | Soma diária/mensal, comparação do gravado com lavratura e grade. `app/ponto/services/dia_pago.py:34-47,583-602,834-836`, `app/folha/porta_export.py:514-530` |
+| Instrumentos de DIFF e reversão | Campo incluído nas fotos, idempotência e restauração. `app/ponto/management/commands/aplicar_09_corte_b.py:76`, `bin/r5_idempotencia_frota.py:75`, `bin/restore_relavratura_10_2026.py:29-34` |
+
+O tique de entrada na folha consulta o veredito do export. A divergência da soma de DiaPago tem publicação própria e está fora de `falhas` da porta. Portanto, a queda isolada do percentual afeta a apresentação, a ordem e a simulação dos retidos. `app/ponto/services/fechamento_lista.py:99-114`, `app/folha/porta_export.py:713-732`
+
+**Desenho proposto, sem migration**
+
+- Lavrar o efeito da ausência na ata, preservando os minutos originais da grade. A ata já é JSON. `app/escala/models.py:1934-1938`
+- Estender `por_dia_da_grade` para representar o previsto exigível pela folha. ABONA conserva o previsto e completa somente o descoberto. DESCONTA conserva o previsto e zera o abono. SUPRIME zera o previsto exigível e o abono. `app/ponto/services/efeito_ausencia.py:10-13`, `app/ponto/services/dia_pago.py:410-419`
+- Preservar o realizado pelas batidas, limitado ao previsto original do dia. Para a prontidão, considerar apenas o realizado que cobre previsto exigível daquele mesmo dia. `app/ponto/services/dia_pago.py:417-436`
+- Materializar mensal e DiaPago pelos mesmos mapas. Eliminar a soma independente do previsto mensal. `app/ponto/services/fechamento.py:1321-1337,1356,1473,1533`
+- O caminho gravado usa os mapas diários lavrados. O caminho ao vivo usa os mapas produzidos pelo mesmo derivador sobre a ata. Ambos reduzem `100 × Σ(min(realizado_dia, previsto_exigível_dia) + abono_dia) / Σ(previsto_exigível_dia)`, mantendo teto 100. Desenho sustentado pelos campos existentes em `app/ponto/models.py:354-356,437-451`.
+
+**Prova da insuficiência dos três totais mensais**, se o realizado do afastamento for preservado.
+
+| Caso sintético | Previsto exigível | Realizado | Abono | Prontidão |
+|---|---:|---:|---:|---:|
+| INSS com 300 min batidos + trabalho sem batida | 660 | 300 | 0 | 0% |
+| INSS sem batida + trabalho com 300 min batidos | 660 | 300 | 0 | 45% |
+
+Os totais são idênticos e as respostas diárias diferem. Há informação suficiente na ata e nas linhas de DiaPago para resolver os dois casos sem coluna nova. `app/ponto/models.py:354-356`, `app/ponto/services/dia_pago.py:417-437`
+
+A alteração do previsto também alcança horas previstas e saldo do cartão. Esses valores precisam entrar no DIFF. `app/relatorios/cartao_pela_celula.py:110-114,158-162`
+
+## 2. Ata e relavra
+
+**O efeito deve entrar pela grade e ser lavrado pelo cartório.**
+
+- `_marcar_ausencias` já possui a ausência aprovada vencedora e seu tipo. Acrescentar o efeito proveniente dessa mesma instância. `app/escala/utils.py:1309-1345`, `app/ponto/models.py:856-857`
+- `ata_do_dia` transporta a informação para a ata, seguindo o precedente de `cobertura_parcial`. Os dois ramos do cartório passam por essa função. `app/ponto/services/cartorio.py:763-806,1466,1606-1608`
+- `grade_da_celula` transporta a chave lavrada. L-061 exige que o consumidor leia a resposta, e L-020 protege o DNA histórico da célula. `app/escala/services/leitor_celula.py:547-565`, `app/docs/LEIS.md:71,97`
+- Consultar o catálogo vigente durante a leitura permitiria que uma edição de tipo mudasse retroativamente a interpretação da ata. A edição atualmente grava o tipo e invalida o cache do catálogo. `app/ponto/services/ausencia.py:1974-1987`, `app/ponto/models.py:1281-1284`
+
+**Portas existentes**
+
+- Julgamento da ata tem duas entradas, `julgar_celula` unitário e `julgar_colab` em lote. A entrada unitária delega à segunda. `app/ponto/services/cartorio.py:2397-2399,2482-2485`
+- A escrita converge na porta de lavra e carimbo da célula. `app/ponto/services/cartorio.py:1516,2183,2212`, `app/ponto/portas/celula.py:1817-1838`
+- Para DiaPago existem duas portas, `lavrar` e `retratar_exportada`. Nas abertas utiliza-se o recálculo normal, que alimenta a primeira. `app/ponto/services/dia_pago.py:160,440-458`, `app/ponto/services/fechamento.py:1473,1533`
+
+**Passivo das atas abertas**
+
+Usar a versão de regra do cartório dentro do horizonte de L-124. O lote já rejulga quando a impressão muda. `app/ponto/services/cartorio.py:284-303,500-529,1656-1659`, `app/docs/LEIS.md:147`
+
+O comando `processar_cartorio --forcar` também existe, porém seu universo atual abrange todas as células passadas da empresa. A relavra desta obra precisa respeitar o horizonte autorizado. `app/ponto/management/commands/processar_cartorio.py:25-29,50-70`, `app/docs/CORTES.md:549`
+
+Incluir o efeito entre os insumos da impressão, dentro da versão aplicável. Atualmente a assinatura recebe o status da ausência e a cobertura parcial. `app/ponto/services/cartorio.py:500-514,1631-1637`
+
+Para ata legada sem a chave, a resposta deve conservar a derivação histórica. Exemplo, ausência com previsto 660 e realizado 300 continua retornando abono 360 até sua relavra autorizada. `app/ponto/services/dia_pago.py:428-437`, `app/docs/LEIS.md:147`
+
+## 3. DESCONTA
+
+**Sim, um tipo DESCONTA criado pela tela abona hoje.**
+
+A tela permite efeito DESCONTA e código próprio. A grade identifica como falta somente o código literal `falta`. Qualquer outro código aprovado entra como `ausencia`. `app/ponto/views_tipos_ausencia.py:64-94`, `app/escala/utils.py:1332-1345`
+
+Consequentemente, os outros DESCONTA recebem o saldo descoberto como abono. Simultaneamente, o TXT consulta os tipos que descontam pelo catálogo. `app/ponto/services/dia_pago.py:430-431`, `app/folha/export.py:169-181`
+
+Há uma segunda assimetria, pois `falta` literal fica fora do universo atual de previsto da projeção, embora a regra determine que DESCONTA conserve o previsto. A bateria deve cobrir ambos os códigos. `app/ponto/services/dia_pago.py:422-423`, `app/ponto/services/efeito_ausencia.py:13`
+
+## 4. Exportada 09
+
+- `retratar_exportada` retorna `barrado_pela_guarda=True` antes de chamar o derivador, quando a empresa está protegida pela guarda vigente da 09. `app/ponto/services/dia_pago.py:481-497`, `app/ponto/services/fechamento.py:39-45,1932-1944`
+- `_gravado_x_grade` lê diretamente o derivador. Retorna verdadeiro quando a soma diária coincide com a grade e o escalar mensal diverge. Uma alteração retroativa da derivação pode trocar a classificação dessa divergência. `app/folha/porta_export.py:128-151,522-530`
+- É possível preservar a resposta histórica por construção. A chave ausente mantém a derivação legada e a nova chave nasce somente no horizonte aplicável. O recorte usa a versão existente do cartório. `app/ponto/services/cartorio.py:284-303`, `app/docs/CORTES.md:549`
+- L-113 protege a versão anterior do TXT, e L-124 preserva a foto até o ato correspondente. A guarda específica da 09 permanece declarada. `app/docs/LEIS.md:147,160`, `app/ponto/services/fechamento.py:39-45`
+
+Quantidade de atas, minutos e divergências efetivamente preservados na 09 **[nao verificado]**.
+
+## 5. Dinheiro no TXT
+
+**Zero rubricas consomem `minutos_abonados` diretamente.** Censo do emissor único:
+
+- HE50, HE100 normal, HE100 feriado e folga trabalhada. `app/folha/export.py:437-460`
+- Adicional noturno e intrajornada. `app/folha/export.py:461-462`
+- 8069, atraso mais saída antecipada. `app/folha/export.py:400-416,465-466`
+- Falta, datas de ausência aprovada cujo efeito é DESCONTA. `app/folha/export.py:179-181,851-855`
+- A autoridade auxiliar da 8932 consulta os tipos ABONA do catálogo. O montador atual emite os eventos-hora e o bloco de falta. `app/folha/export.py:193-206,843-857`
+
+O próprio DiaPago identifica os três campos como campos de grade. `app/ponto/services/dia_pago.py:46-47`
+
+A identidade efetiva do TXT antes/depois e o impacto indireto sobre elegibilidade **[nao verificado]**.
+
+## 6. Contrato para o construtor
+
+**Arquivos de construção propostos**
+
+- `app/escala/utils.py:1310` — transportar efeito.
+- `app/ponto/services/cartorio.py:500,763,1466,1606` — impressão, horizonte e ata.
+- `app/escala/services/leitor_celula.py:547` — leitura da chave.
+- `app/ponto/services/dia_pago.py:399` — derivação única.
+- `app/ponto/services/fechamento.py:1319` — materialização pelo mesmo mapa.
+- `app/folha/export.py:1201` — prontidão pelos mapas.
+- `app/templates/ponto/_fech_linha.html:5-11` — motivo correspondente à decisão de lei.
+
+**Casos RED propostos** — jornadas de 660 min, salvo indicação. Valores sintéticos pela regra do catálogo, B-B21 e teto diário. `app/ponto/catalogo/ausencias.py:9-12`, `app/ponto/services/dia_pago.py:410-419`
+
+| Caso | Previsto exigível | Realizado | Abono | Prontidão |
+|---|---:|---:|---:|---:|
+| ABONA, nenhuma batida | 660 | 0 | 660 | 100% |
+| ABONA, 300 min batidos | 660 | 300 | 360 | 100% |
+| ABONA, jornada cumprida | 660 | 660 | 0 | 100% |
+| DESCONTA cadastrado, nenhuma batida | 660 | 0 | 0 | 0% |
+| Falta literal, nenhuma batida | 660 | 0 | 0 | 0% |
+| INSS integral | 0 | 0 | 0 | A decidir |
+| INSS integral, 300 min batidos | 0 | 300 | 0 | A decidir |
+| INSS integral + trabalho cumprido | 660 | 660 | 0 | 100% |
+| INSS com 300 min batidos + trabalho sem batida | 660 | 300 | 0 | 0% |
+| Ausência pendente/rejeitada, nenhuma batida | 660 | 0 | 0 | 0% |
+| Folga, ABONA aprovado | 0 | 0 | 0 | Sem régua |
+| Ata legada de ausência, 300 min batidos | 660 | 300 | 360 | 100% |
+
+Acrescentar igualdade gravado/ao vivo, ausência de transferência de excedente entre dias, idempotência da relavra e preservação da ata legada e do TXT exportado. `app/docs/LEIS.md:138,147,160`
+
+**Pergunta de lei — 1**
+
+Quando todos os dias previstos são SUPRIME, a competência tem **0 minutos exigíveis e 0 abonados**. A prontidão deve mostrar percentual indefinido, com motivo próprio de afastamento integral, ou 100% por competência resolvida?
+
+Candidatas conferidas:
+
+- Catálogo e serviço de efeito determinam a supressão do previsto, deixando indefinida a apresentação do percentual. `app/ponto/catalogo/ausencias.py:9-12`, `app/ponto/services/efeito_ausencia.py:10-13`
+- L-024 determina a fonte única do previsto. `app/docs/LEIS.md:75`
+- L-089 restringe o efeito aos dias de trabalho. `app/docs/LEIS.md:123`
+- B-B21 determina a cobertura pelas batidas. `app/docs/CORTES.md:464`
+- A prontidão atual trata denominador zero como rescisão ou sem escala. O afastamento integral é uma terceira causa, com escala conhecida. `app/folha/export.py:1227-1247`
+
+Proposta para a resposta de lei: percentual indefinido com motivo de afastamento integral. O denominador é zero e existe resposta do cadastro.
+
+Nenhum arquivo alterado. Execução da bateria, hash Git e impacto em produção **[nao verificado]**.
 
 ## 19/12 04:07 · sessao efdf5734ad50 · REGISTRO-LIMPO · leitura · origem=Code
 
@@ -1845,183 +2004,4 @@ LEI-AKITA: origem=app/ponto/turnos.py:1543-1558, testemunha=data_turno e limites
 
 Perguntas de lei: 0.
 
-## 19/12 03:26 · sessao 7ce1ace56201 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, R1-R3, mutantes e suite | onde: app/chamados/reconciliador.py:1105
-
-## Diagnóstico
-
-O caminho medido passa por `abrir`, no ramo `_costura_no_vivo` (`app/chamados/reconciliador.py:1032,1106,1125`).
-
-O anexo x_4 demonstra as três operações acrescentadas pela c8:
-
-- Consulta 162 — SAVEPOINT externo.
-- Consulta 163 — aquisição redundante da trava do colaborador.
-- Consulta 169 — RELEASE SAVEPOINT externo.
-
-As consultas 165–168 correspondem ao atomic, à trava e ao dedup próprios de `ChamadoColaborador.abrir` (`app/chamados/models.py:998-1005`).
-
-## Cura entregue
-
-O atomic externo e a aquisição antecipada da trava passam a ocorrer somente no ramo de emissão. A costura no chamado vivo utiliza a proteção existente em `abrir` (`app/chamados/reconciliador.py:1103-1125`).
-
-A consulta de cobrança viva permanece sob a trava, abrangida pelo mesmo atomic que envolve o nascimento (`app/chamados/reconciliador.py:1105-1137`).
-
-### Conta esperada
-
-Considerando `Q` como o custo da consulta de cobrança viva e `A` como o custo de preparar o contexto e executar `abrir`:
-
-| Caminho | j2 | c8 | Cura |
-|---|---:|---:|---:|
-| Veto | Q | Q + 3 | Q + 3 |
-| Nascimento | Q + A | Q + A + 3 | Q + A + 3 |
-| Costura no vivo | A | A + 3 | A |
-| Batida do selo | 223 | 226 | **223** |
-
-Fonte: x_4, consultas 158–169, e `app/chamados/reconciliador.py:1105-1137`. Total após a cura [nao verificado].
-
-O teto continua em 224 (`app/ponto/tests/test_selo_chokepoint_escrita.py:291`).
-
-## RED e controles
-
-- R1–R3 preservados integralmente (`app/chamados/tests/test_emissao_reemite_c2.py:402-441`).
-- O RED de desempenho já existe em `app/ponto/tests/test_selo_chokepoint_escrita.py:531`.
-- R4 é dispensável nesta solução, pois o veto continua no ramo existente, sob a trava (`app/chamados/reconciliador.py:1106-1124`).
-- Selo de memória executado com dois testes OK. Os dublês existentes atendem à cura (`app/chamados/tests/test_e4b_c4v11_memoria.py:85-119`).
-
-Certificação ORM, RED dos mutantes e suite [nao verificado]. [nao verificado]
-
-## Mutantes
-
-Os quatro diffs foram conferidos com `git apply --check` e compilação em memória.
-
-### M1 — Remove a trava antecipada
-
-RED esperado em R1 pela duplicação da cobrança (`app/chamados/tests/test_emissao_reemite_c2.py:419`).
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1104,7 +1104,6 @@
-     # Na costura no vivo, abrir ja tem seu atomic e trava para o dedup.
-     with nullcontext() if _costura_no_vivo else transaction.atomic():
-         if not _costura_no_vivo:
--            PerguntaDisputa.trava_do_colaborador(colab)
-             from itertools import chain
- 
-             from chamados.catalogo.modulos import MOTIVOS
-```
-
-### M2 — Remove a consulta sob a trava
-
-O caminho escolhido possui uma única execução do predicado. Sua remoção permite o nascimento indevido, que R1 detecta (`app/chamados/tests/test_emissao_reemite_c2.py:419`).
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1105,23 +1105,6 @@
-     with nullcontext() if _costura_no_vivo else transaction.atomic():
-         if not _costura_no_vivo:
-             PerguntaDisputa.trava_do_colaborador(colab)
--            from itertools import chain
--
--            from chamados.catalogo.modulos import MOTIVOS
--            from chamados.juizes import cobranca_viva_do_dia, dia_do_fato, motivos_atendidos
--
--            _vivo = cobranca_viva_do_dia(colab, MOTIVOS, _d_hz)
--            # C8 elege a mais nova. Outra cobranca pode responder ao motivo, inclusive
--            # a do acervo sem FK e com a chave de dia declarada no catalogo.
--            _outros = ChamadoColaborador.objects.filter(
--                colaborador=colab, modulo_origem__in=MOTIVOS, status_local__in=VIVOS,
--            ).select_related('celula')
--            if _vivo is not None:
--                _outros = _outros.exclude(pk=_vivo.pk)
--            if any(p.motivo in motivos_atendidos(ch.categoria, ch.subcategoria)
--                   and dia_do_fato(ch, fortes=True) == _d_hz
--                   for ch in chain((_vivo,) if _vivo is not None else (), _outros)):
--                return False
-         ch_novo, _cr = ChamadoColaborador.abrir(
-             colaborador=colab, **_chave_c2,
-             defaults={
-```
-
-### M3 — Consulta fora do atomic
-
-RED esperado em R1 pela consulta anterior à confirmação concorrente (`app/chamados/tests/test_emissao_reemite_c2.py:419-428`).
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1102,26 +1102,27 @@
-         return False
-     # A consulta de cobranca e abrir ficam juntos sob a trava na emissao.
-     # Na costura no vivo, abrir ja tem seu atomic e trava para o dedup.
-+    if not _costura_no_vivo:
-+        from itertools import chain
-+
-+        from chamados.catalogo.modulos import MOTIVOS
-+        from chamados.juizes import cobranca_viva_do_dia, dia_do_fato, motivos_atendidos
-+
-+        _vivo = cobranca_viva_do_dia(colab, MOTIVOS, _d_hz)
-+        # C8 elege a mais nova. Outra cobranca pode responder ao motivo, inclusive
-+        # a do acervo sem FK e com a chave de dia declarada no catalogo.
-+        _outros = ChamadoColaborador.objects.filter(
-+            colaborador=colab, modulo_origem__in=MOTIVOS, status_local__in=VIVOS,
-+        ).select_related('celula')
-+        if _vivo is not None:
-+            _outros = _outros.exclude(pk=_vivo.pk)
-+        if any(p.motivo in motivos_atendidos(ch.categoria, ch.subcategoria)
-+               and dia_do_fato(ch, fortes=True) == _d_hz
-+               for ch in chain((_vivo,) if _vivo is not None else (), _outros)):
-+            return False
-     with nullcontext() if _costura_no_vivo else transaction.atomic():
-         if not _costura_no_vivo:
-             PerguntaDisputa.trava_do_colaborador(colab)
--            from itertools import chain
--
--            from chamados.catalogo.modulos import MOTIVOS
--            from chamados.juizes import cobranca_viva_do_dia, dia_do_fato, motivos_atendidos
--
--            _vivo = cobranca_viva_do_dia(colab, MOTIVOS, _d_hz)
--            # C8 elege a mais nova. Outra cobranca pode responder ao motivo, inclusive
--            # a do acervo sem FK e com a chave de dia declarada no catalogo.
--            _outros = ChamadoColaborador.objects.filter(
--                colaborador=colab, modulo_origem__in=MOTIVOS, status_local__in=VIVOS,
--            ).select_related('celula')
--            if _vivo is not None:
--                _outros = _outros.exclude(pk=_vivo.pk)
--            if any(p.motivo in motivos_atendidos(ch.categoria, ch.subcategoria)
--                   and dia_do_fato(ch, fortes=True) == _d_hz
--                   for ch in chain((_vivo,) if _vivo is not None else (), _outros)):
--                return False
-         ch_novo, _cr = ChamadoColaborador.abrir(
-             colaborador=colab, **_chave_c2,
-             defaults={
-```
-
-### M4 — Restaura o custo redundante da c8
-
-Adaptação do mutante de desempenho ao ramo efetivamente percorrido. Restaura o atomic e a trava externos incondicionais. RED esperado de 226 contra 224 (`app/ponto/tests/test_selo_chokepoint_escrita.py:291,531`, x_1).
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1102,9 +1102,9 @@
-         return False
-     # A consulta de cobranca e abrir ficam juntos sob a trava na emissao.
-     # Na costura no vivo, abrir ja tem seu atomic e trava para o dedup.
--    with nullcontext() if _costura_no_vivo else transaction.atomic():
-+    with transaction.atomic():
-+        PerguntaDisputa.trava_do_colaborador(colab)
-         if not _costura_no_vivo:
--            PerguntaDisputa.trava_do_colaborador(colab)
-             from itertools import chain
- 
-             from chamados.catalogo.modulos import MOTIVOS
-```
-
-## LEI-AKITA
-
-origem=app/chamados/reconciliador.py:951, testemunha=cobranca_viva_do_dia sob trava_do_colaborador (:1107-1124), RED=test_registrar_batida_com_3_furos_vivos_que_ficam, quem-mais-le=app/chamados/reconciliador.py:1908,2003; app/ponto/signals.py:245-257; app/chamados/juizes.py:90,2481,2505; app/chamados/services/disputa_emissao.py:498; escritor=app/chamados/models.py:929, juizes novos=0, padrao=Single Writer Principle.
-
-_4790 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4791 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
