@@ -1252,6 +1252,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 06:37 colhido MOTOR-LE-O-TURNO mutantes_n1p/r.rc (06:37 rc=0): controle verde, RED vermelho, 20 mutantes mortos; verif_n1r e inteira_n1r abriram sozinhos.
 - 06:38 DESPACHO MOTOR-LE-O-TURNO: texto da sonda de impacto na sombra (n1r x main 69f261a02) -> Codex leitura (prepara_medida_n1r), em paralelo ao verificador e a inteira; a medida so roda com o verificador verde.
 - 06:39 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f12/r.rc (06:39 rc=0): controle 57 verde, RED 5 falhas, 4 mutantes mortos; verif_f12 e inteira_f12 abriram.
+- 06:43 colhido LASTRO-FAIXA-SEM-DEFAULT vinte_de_vinte/r.rc (06:42 rc=0): a condicao LASTRO do 20/20 foi superada em 07/12 (PROMPTS.md:3628); falta so a celula turno/marcos, 30 sitios do dia da batida (14 no motor, 16 fora, 11 arquivos), da DIA-DA-BATIDA-JUIZ-UNICO pelo corte de 18/12 14:10. Em 20/20 o teste Haiku quebra (StopIteration), entra na fatia que virar a celula.
+- 06:43 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: dossie dos 16 sitios fora do motor e fatias sem arquivo em comum -> Codex censo (censo_16).
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
