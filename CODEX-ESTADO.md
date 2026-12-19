@@ -1,7 +1,279 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:13** · publicado em **19/12/2026 17:13** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:17** · publicado em **19/12/2026 17:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:17 · sessao be8ec91e0077 · REABRIR-QUESTIONARIO-DESTRUTIVO · leitura · origem=Code
+
+RESUMO: achado | proximo: decidir recobrar ou reabrir sob a trava da disputa, com RED do POST misto | onde: app/chamados/views.py:1468
+
+## 1. ENTRADA-DE-OBRA
+
+| Pergunta | Resposta |
+|---|---|
+| O sistema já faz certo? | Parcialmente. Preserva a resposta anterior no histórico, mas retira a resposta vigente se existir qualquer resposta corrigível, mesmo havendo pendências vivas. `app/chamados/views.py:1476–1495`, `app/chamados/services/disputa_emissao.py:1871–1892` |
+| Quantas pessoas afeta? | A triagem de 17/12 registra **198 pessoas**. A contagem atual e o número de pessoas que efetivamente sofreram o problema estão [nao verificado]. `app/docs/BACKLOG.md:3331` |
+| Cabe na origem com validação ou aviso simples? | Sim. Os dois serviços necessários existem. O aviso também existe, mas o POST continua dando prioridade à reabertura. A decisão deve ocorrer sob a trava. `app/chamados/services/acoes_disputa.py:105–117`, `app/templates/chamados/partials/modal_fio.html:375–415`, `app/chamados/views.py:1468–1495` |
+| A classe já foi curada ou está em outra obra? | A preservação do histórico foi entregue por REABRIR-NAO-DESTROI. O206 entregou o botão Cobrar resposta. A prioridade da cobrança na disputa mista permanece como complemento da porta da família chamado, com aval de 20/10. `app/docs/BACKLOG.md:1256`, `:1661`, `:3331` |
+
+### O que acontece hoje, concretamente
+
+Numa disputa aberta com uma pergunta respondida corrigível e uma pergunta pendente viva, o gestor confirma a retirada de uma resposta, o POST arquiva essa resposta e limpa seu estado vigente. A pergunta que já estava pendente continua pendente. O colaborador recebe a solicitação de corrigir o questionário. `app/chamados/views.py:1473–1477`, `:1496–1519`, `app/chamados/services/disputa_emissao.py:1834–1892`
+
+**O RED da obra é inverter essa prioridade.** Havendo pendência viva, cobrar preservando a resposta vigente, seu instante, sua validação e sua trilha. Essa é a regra expressa no aval de 20/10. `app/docs/BACKLOG.md:3331`
+
+### Sonda pela função real — descrição, sem execução
+
+1. Percorrer as disputas abertas, considerando a eleição real do cartão por `disputas_do_chamado_em_lote`. Deduplicar por disputa e colaborador. `app/chamados/services/fio.py:121–182`
+2. Obter as corrigíveis mediante `perguntas_corrigiveis(d)`. Obter as pendências vivas mediante o mesmo pré-filtro `q_nao_respondida()` e `pergunta_viva()` usados pelo POST atual. `app/chamados/juizes.py:1962–1968`, `app/chamados/views.py:1480–1485`
+3. Contar disputas mistas, colaboradores distintos e respostas corrigíveis expostas à retirada. Estratificar os donos desligados pelo juiz `esta_desligado`, porque a execução atual os exclui. `app/colaboradores/services/desligamento.py:27–51`, `app/chamados/services/disputa_emissao.py:1846–1854`
+4. Conferir a diferença entre o pré-filtro SQL do POST e a leitura composta usada por `espera_o_texto_do_colaborador`, chamada pelo cartão. `app/chamados/services/fio.py:226–252`
+5. Medir o histórico de `DecisaoPergunta` com ato `REABERTURA`, por dia de `ato_em`, contando perguntas, disputas e colaboradores. Distinguir fotos com resposta anterior das que testemunham somente retirada de carimbo ou validação. `app/chamados/models.py:4816–4873`, `app/chamados/services/disputa_emissao.py:1871–1888`
+
+A linha histórica testemunha o que foi retirado. A intenção do clique, a coexistência de outra pendência naquele momento e a atribuição de todos os atos ao gestor permanecem [nao verificado]. O escritor também é chamado por outras portas. `app/chamados/views.py:1477`, `app/chamados/models.py:2811`, `app/chamados/services/validacao.py:1032`, `app/chamados/services/materializacao.py:1365`
+
+### Conferência do x_1 de 17/12
+
+| Afirmação de x_1 | Situação nesta cópia |
+|---|---|
+| Histórico preservado | Confirmada. A foto integra a sequência de `DecisaoPergunta` e aparece no modal. `app/chamados/services/disputa_emissao.py:1871–1892`, `app/templates/chamados/partials/modal_fio.html:208–218` |
+| Disputa mista ainda perde respostas vigentes | Confirmada. O ramo `if n` antecede a consulta às pendências vivas. `app/chamados/views.py:1476–1485` |
+| Existe Cobrar resposta | Confirmada. Tem limite diário por colaborador e registra o envio. `app/templates/chamados/partials/modal_fio.html:388–390`, `app/chamados/views_cobrar.py:24–57` |
+| POST sem corrigíveis recobra | Confirmada, desde que haja pergunta sem resposta viva. `app/chamados/views.py:1479–1495` |
+| Confirmação avisa sobre a retirada | Confirmada nos dois formulários. `app/templates/chamados/partials/_confirmacao_reabrir_disputa.html:1`, `app/templates/chamados/detalhe_local.html:324–335`, `app/templates/chamados/partials/modal_fio.html:405–414` |
+| Decisão sob trava | A leitura das corrigíveis já ocorre sob trava. Falta aplicar a prioridade da pendência. `app/chamados/services/acoes_disputa.py:105–117` |
+| Fila e lei existentes | Confirmadas. A linha atual registra também a triagem de 198 pessoas e a abertura depois do pouso da DESLIGADO. `app/docs/BACKLOG.md:3331` |
+
+**Mudança relevante após DESLIGADO-PORTA-DO-CHAMADO.** O juiz e o escritor passaram a excluir a via `desligamento`, o escritor consulta o desligamento do dono sob trava, e a porta física do lote preserva a via terminal. A prioridade entre corrigíveis e pendências permanece igual. `app/chamados/juizes.py:1962–1968`, `app/chamados/services/disputa_emissao.py:1846–1854`, `app/chamados/models.py:4098–4107`, `app/chamados/views.py:1476–1485`
+
+O pouso da fatia consta em `app/docs/BACKLOG.md:2366`. O diff histórico exato em relação à árvore de 17/12 está [nao verificado].
+
+## 2. TRECHOS DAS PORTAS
+
+### Mapa dos caminhos
+
+| Porta | Trecho integral para recorte | Chegada |
+|---|---|---|
+| Detalhe do gestor | `app/templates/chamados/detalhe_local.html:320–337` | POST nativo |
+| Modal do fio | `app/templates/chamados/partials/modal_fio.html:402–415` | POST HTMX na mesma rota |
+| Rota comum | `app/chamados/urls.py:21` | `views.reabrir_disputa_supervisao` |
+| Supervisão | `app/chamados/views.py:1415–1519` | Escritor ou recobrança |
+| Correção pelo colaborador web | `app/templates/chamados/partials/_card_atendimento.html:201–211`, `app/chamados/urls.py:20`, `app/chamados/views.py:1354–1412` | `DisputaSupervisao.reabrir_por_colab` |
+| Correção pelo colaborador API | `app/api/urls.py:94`, `app/api/views.py:2626–2664` | Mesma porta do modelo |
+| Recusa explícita | `app/chamados/views.py:537–552`, `app/chamados/services/fio.py:898–915`, `app/ponto/services/veredito_celula.py:295–309` | `validacao.recusar_pergunta` |
+| Lote de ausência rejeitada | `app/ponto/signals.py:300–301`, `app/chamados/services/materializacao.py:1307–1377` | Escritor de reabertura |
+| Comando de cura do limbo | `app/chamados/management/commands/curar_perguntas_em_limbo.py:19–72` | Escritor mediante `--apply` |
+
+Os cinco pontos de chamada de produção do escritor encontrados são `app/chamados/views.py:1477`, `app/chamados/models.py:2811`, `app/chamados/services/validacao.py:1032`, `app/chamados/services/materializacao.py:1365` e `app/chamados/management/commands/curar_perguntas_em_limbo.py:71`. O reexport está em `app/chamados/models.py:5595`.
+
+### Tela e fio
+
+Os dois formulários enviam `disputa_anunciada` e `corrigiveis_anunciadas`. O detalhe usa POST nativo e o modal usa `hx-post`. Ambos consultam `perguntas_corrigiveis` pela tag/filtro. `app/templates/chamados/detalhe_local.html:324–335`, `app/templates/chamados/partials/modal_fio.html:405–414`, `app/chamados/templatetags/chamados_tags.py:251–269`
+
+A confirmação compartilhada, completa, em `app/templates/chamados/partials/_confirmacao_reabrir_disputa.html:1`.
+
+```django
+{% if n %}data-confirmar="Isto devolve as perguntas ao colaborador: as {{ n }} resposta(s) de agora saem da pergunta e ficam guardadas em Respostas anteriores." data-confirmar-verbo="Reabrir (guarda as respostas)"{% endif %}
+```
+
+### POST comum do gestor
+
+Função completa em `app/chamados/views.py:1415–1519`. Imports de módulo relevantes em `:12–13`, `:22`. O trecho decisório completo está em `:1464–1495`, reproduzido abaixo.
+
+```python
+    from django.db import transaction
+    from chamados.models import reabrir_para_correcao as _reabrir2
+    from chamados.services.acoes_disputa import corrigiveis_sob_a_trava
+
+    with transaction.atomic():
+        qs, recusa = corrigiveis_sob_a_trava(chamado, d, disputa_anunciada=disputa_anunciada)
+        if recusa:
+            return _responder(*recusa)
+        n = qs.count()
+        if str(n) != corrigiveis_anunciadas:
+            return _responder('aviso', 'A quantidade de respostas corrigiveis mudou desde que a tela foi exibida. '
+                              'Recarregue a pagina.')
+        if n:
+            quantas = _reabrir2(qs)
+        else:
+            # REABRIR-PENDENTE-PELO-JUIZ: so recobra pergunta sem resposta E viva.
+            from chamados.models import pergunta_viva as _viva_pend
+            from chamados.juizes import q_nao_respondida
+            sem_resp = list(PerguntaDisputa.objects.filter(q_nao_respondida(), disputa=d).prefetch_related('decisoes'))
+            total_pend = sum(1 for p in sem_resp if _viva_pend(p))
+            if total_pend:
+                from chamados.services.disputa_emissao import recobrar_questionario
+                recobrar_questionario(chamado, d, request.user, request=request)
+                return _responder('sucesso',
+                                  'Cobrado de novo: %d pergunta(s) em aberto, aviso '
+                                  'reenviado ao colaborador e prazo renovado. Se a '
+                                  'resposta dele e que esta errada, use Rejeitar ou '
+                                  'Corrigir.' % total_pend)
+            if sem_resp:
+                return _responder('aviso', '%d pergunta(s) sem resposta, nenhuma viva na fila: '
+                                  'nada a cobrar do colaborador.' % len(sem_resp))
+            return _responder('aviso', 'Nenhuma pergunta cadastrada nesta disputa.')
+```
+
+Na saída de reabertura, a view anexa ocorrência, tenta enviar push, registra `reabrir_disputa` e informa a quantidade reaberta. `app/chamados/views.py:1496–1519`
+
+### Trava e releitura
+
+Corpo completo de `app/chamados/services/acoes_disputa.py:105–117`, com imports.
+
+```python
+def corrigiveis_sob_a_trava(ch, d, *, disputa_anunciada):
+    """F5 v5 achado 1 (CONTRATO-V2 (1)): o que AUTORIZA a supervisao a reabrir o questionario -- a disputa ABERTA do
+    chamado (`fio._disputa_do_chamado`, a mesma que a porta resolveu) e as perguntas que o juiz da por corrigiveis --
+    relido sob a trava do dono, na ordem C->D->Ch. Retorna (queryset, recusa). Chamar dentro de `atomic`."""
+    from chamados.models import PerguntaDisputa, perguntas_corrigiveis as _corrig
+    from chamados.services.fio import _disputa_do_chamado
+    PerguntaDisputa.trava_na_ordem(d.colaborador_id, disputas=[d.pk], chamados=[ch.pk, d.chamado_id])
+    fresca = _disputa_do_chamado(ch)
+    if fresca is not None and fresca.colaborador_id != ch.colaborador_id:
+        return None, ('erro', 'Nenhuma disputa aberta neste chamado.')
+    if fresca is None or fresca.pk != d.pk or str(fresca.pk) != disputa_anunciada:
+        return None, ('aviso', 'A disputa aberta mudou desde que a tela foi exibida. Recarregue a pagina.')
+    return _corrig(fresca), None
+```
+
+### Escritor da reabertura
+
+Fonte integral em `app/chamados/services/disputa_emissao.py:1801–1892`. Abaixo, corpo executável completo, com os imports. Docstring e comentários extensos foram omitidos do recorte.
+
+```python
+def reabrir_para_correcao(qs, *, por=None, motivo='', ato='reabertura'):
+    campos = dict(respondida_em=None, validada_em=None, validada_por=None, resposta_colab='')
+    from django.db import transaction
+    from django.utils import timezone
+    from chamados.models import DecisaoPergunta, PerguntaDisputa
+    from chamados.services.trava_do_colaborador import exigir_colaboradores_travados
+    if ato not in DecisaoPergunta.ATOS_COM_FOTO:
+        raise ValueError('reabrir_para_correcao: ato %r nao leva foto (%s)' % (ato, DecisaoPergunta.ATOS_COM_FOTO))
+    qs = qs.exclude(via_resolucao=PerguntaDisputa.VIA_DESLIGAMENTO)
+    with transaction.atomic():
+        _donos = set(qs.values_list('disputa__colaborador_id', flat=True))
+        PerguntaDisputa.trava_na_ordem(_donos)
+        exigir_colaboradores_travados(_donos, 'reabrir_para_correcao')
+        from colaboradores.services.desligamento import esta_desligado
+        qs = qs.exclude(esta_desligado(filtro=True, relacao='disputa__colaborador'))
+        _agora = timezone.now()
+        _linhas = PerguntaDisputa.linhas_do_evento(qs)
+        _vazias = [
+            _pk for _pk, _txt, _resp, _val, _mat, _via in qs.values_list(
+                'pk', 'resposta_colab', 'respondida_em', 'validada_em', 'materializada_em', 'via_resolucao')
+            if _via not in PerguntaDisputa.VIAS_FORA_DO_FATO
+            and not ((_txt or '').strip() or _resp is not None or _val is not None or _mat is not None)]
+        _so_no_ato = {
+            _q.pk: DecisaoPergunta.composta(_q).validada_em
+            for _q in (PerguntaDisputa.objects.filter(pk__in=_vazias).prefetch_related('decisoes')
+                       if _vazias else ())}
+        DecisaoPergunta.registrar([
+            dict(pergunta_id=_pk, ato=ato, ato_texto=_txt or '', respondida_original_em=_resp,
+                 validada_original_em=_val if _val is not None else _so_no_ato.get(_pk),
+                 validada_original_por_id=_vpor, ato_em=_agora,
+                 ato_por=por, ato_motivo=(motivo or '')[:240])
+            for _pk, _txt, _resp, _val, _vpor, _mat, _via in qs.values_list('pk', 'resposta_colab', 'respondida_em',
+                                                                            'validada_em', 'validada_por_id',
+                                                                            'materializada_em', 'via_resolucao')
+            if _via not in PerguntaDisputa.VIAS_FORA_DO_FATO
+            and ((_txt or '').strip() or _resp is not None or _val is not None or _mat is not None
+                 or _so_no_ato.get(_pk) is not None)])
+        n = PerguntaDisputa.descarimbar_em_lote(qs, **campos)
+        PerguntaDisputa.acordar_celulas(_linhas)
+        return n
+```
+
+A escrita física está em `app/chamados/models.py:4066–4107`, incluindo a guarda de integridade do par, a exigência de trava e a exclusão das vias preservadas. O trecho final é `:4098–4107`.
+
+### Serviço que recobra
+
+Fonte integral em `app/chamados/services/disputa_emissao.py:1987–2035`. Import de módulo em `:1`. Corpo executável completo, com os imports.
+
+```python
+from chamados.catalogo.motor import prazo_de_cobranca
+
+def recobrar_questionario(chamado, disputa, autor, request=None):
+    from django.utils import timezone as _tz
+    from chamados.models import PerguntaDisputa
+    from core.observ import engolir
+    from chamados.juizes import q_nao_respondida
+    pendentes = PerguntaDisputa.objects.filter(q_nao_respondida(), disputa=disputa).count()
+    nome = getattr(autor, 'get_full_name', lambda: '')() or getattr(
+        autor, 'username', 'sistema')
+    if chamado is not None:
+        chamado.definir_prazo_sla(prazo_de_cobranca(_tz.now()))
+        with engolir('chamados', 'followup_trilha_recobranca', chamado_id=chamado.pk):
+            from chamados.services import nota as _nota
+            _nota.anexar_ocorrencia(chamado, '[Re-cobranca do questionario - %s]\n'
+                          'Supervisao cobrou de novo as %d pergunta(s) que o '
+                          'colaborador ainda nao respondeu. Push reenviado e ' [nao verificado]
+                          'prazo renovado.' % (nome, pendentes), tipo='recobranca_questionario', autor_tipo='dp_rh', autor_user=autor if getattr(autor, 'pk', None) else None)
+    enviou = False
+    with engolir('chamados', 'push_recobranca', disputa_id=disputa.pk): [nao verificado]
+        from chamados.fcm_utils import push_fcm_colaborador [nao verificado]
+        push_fcm_colaborador( [nao verificado]
+            disputa.colaborador, 'Voce tem pergunta em aberto',
+            'A supervisao esta esperando sua resposta sobre o seu ponto.',
+            tipo='disputa')
+        enviou = True
+    from core.auditoria import registrar_log
+    registrar_log(request, 'recobrar_questionario', 'DisputaSupervisao',
+                  disputa.pk,
+                  'Re-cobranca por %s: %d pergunta(s) pendente(s), push ' [nao verificado]
+                  'reenviado, prazo renovado' % (nome, pendentes))
+    return {'pendentes': pendentes, 'push': enviou} [nao verificado]
+```
+
+Há uma divergência de universo dentro dessa porta. O POST conta pendências **vivas**, enquanto `recobrar_questionario` conta todas as perguntas selecionadas por `q_nao_respondida`. A quantidade na trilha pode divergir da quantidade apresentada ao gestor. `app/chamados/views.py:1482–1491`, `app/chamados/services/disputa_emissao.py:2010`, `:2017–2021`
+
+### Demais chegadas ao escritor
+
+- **Colaborador web e API.** A função compartilhada `DisputaSupervisao.reabrir_por_colab` limita as solicitações a duas, verifica disponibilidade da correção, trava o dono e relê a disputa. A chamada ao escritor passa autor e motivo. Recorte integral com imports em `app/chamados/models.py:2731–2823`, especialmente `:2769–2815`. A API traduz os estados em respostas HTTP em `app/api/views.py:2626–2664`.
+
+- **Recusa explícita do gestor.** As cascas usam `acao_recusar_pergunta`; a regra mora em `recusar_pergunta`. O escritor recebe `ato=recusa`, preservando uma foto por ato. Recortes integrais em `app/chamados/services/acoes_disputa.py:77–102`, `app/chamados/services/validacao.py:934–1061`. Import e chamada em `app/chamados/services/validacao.py:964`, `:1032–1033`.
+
+- **Lote de ausência rejeitada.** Revalida a rejeição e a ausência de outra cobertura sob trava. Devolve as perguntas que a ausência absorveu e reabre as disputas mediante a porta do sistema. Recorte integral com imports em `app/chamados/services/materializacao.py:1307–1377`, import `:1328`, chamada `:1365–1371`.
+
+- **Comando de cura.** Confere o conjunto medido, apresenta diagnóstico e chama o escritor somente com `--apply`. Recorte integral com imports em `app/chamados/management/commands/curar_perguntas_em_limbo.py:19–72`, import `:45`, guarda `:49–54`, chamada `:71`.
+
+- **Ressurreição e reabertura administrativa de disputa fechada.** São outras operações. A primeira alcança diretamente a porta de descarimbar em lote. A segunda pode abrir nova conversa/pergunta. `app/chamados/models.py:1655–1791`, `app/chamados/services/acoes_disputa.py:241–318`
+
+## 3. ESCRITORES E LEITORES DO ESTADO
+
+### Campos atingidos
+
+| Estado | Efeito da reabertura |
+|---|---|
+| `resposta_colab` | Esvaziado |
+| `respondida_em` | Anulado |
+| `validada_em`, `validada_por` | Anulados |
+| `materializada_em`, `materializada_por` | Anulados |
+| `via_resolucao` | Esvaziada, respeitando vias preservadas |
+
+`app/chamados/services/disputa_emissao.py:1834`, `app/chamados/models.py:4098–4107`
+
+O estado apresentado da pergunta é propriedade derivada. A reabertura muda os insumos do cálculo. `app/chamados/models.py:3703–3722`
+
+```python
+    @property
+    def estado(self):
+        """Estado da pergunta. LEITURA de `pergunta_viva` (HX-ESTADO-LE-A-ORDEM, 26/08).
+
+        Antes este corpo tinha lista propria de excecoes por via e discordava
+        do juiz, do queryset e da celula sobre a MESMA pergunta. Agora a ordem
+        de precedencia mora num lugar so; aqui e' so a traducao dela em rotulo.
+        """
+        from chamados.juizes import pergunta_respondida
+        _lido = DecisaoPergunta.composta(self)
+        if _lido.validada_em is not None:
+            return self.RESOLVIDA if self.materializada_em is not None else self.VALIDADA
+        if pergunta_viva(self):
+            return self.RESPONDIDA if pergunta_respondida(_lido) else self.PENDENTE
+        if self.materializada_em is not None:
+            return se
+
+[truncado em 20000 de 40847 caracteres]
 
 ## 19/12 17:13 · sessao c2c636a0f7a1 · - · - · origem=Ronald (tmux)
 
@@ -2146,253 +2418,4 @@ Busca literal de `fechamento_lista` e `montar_resumos` em `app/docs/LEIS.md` e `
 
 Leitura em modo somente leitura. Uma janela de `app/ponto/views.py:1117-1248` teve 132 linhas, sem justificativa prévia.
 
-## 19/12 16:41 · sessao b00f15448e1f · - · - · origem=Ronald (tmux)
-
-### (1) Drawer — `app/colaboradores/services/drawer.py`
-
-A consulta diária da grade **já foi corrigida** em `contexto_drawer:120–124`. O registro da entrega informa pouso de `c9cb5068b` em 19/12 às 06:47 (app/docs/RELATO.md:1150,1279). O resíduo demonstrável é o piso obtido da escala ativa, aplicado antes da consulta em lote (app/colaboradores/services/drawer.py:110–113).
-
-#### a. Trecho completo
-
-`app/colaboradores/services/drawer.py`
-
-```python
-  6 from datetime import timedelta
-  7
-  8 from django.utils import timezone
-  9
- 10 from ponto.models import Batida
- 11 from escala.models import EscalaColaborador
- 12 from chamados.models import DisputaSupervisao
- 13 from chamados.catalogo.query import label_motivo
- 14 from chamados.catalogo.motor import VIVOS
- 15
- 16
- 17 def contexto_drawer(colab, user):
- 18     """Escala, presenca 7d, ultimas batidas, falha em destaque, grade S130."""
- 19     from colaboradores.mixins import tem_acao as _ta
- 20
- 21     _pode_reg = _ta(user, 'regularizar_batida')
- 22     # UM relogio por borda (c16): o dia local do drawer (presenca 7d, janela do calendario, piso, `hoje` do template)
- 23     # sai do MESMO instante que vai ao calendario -- perto da meia-noite, grade e janela nao caem em dias diferentes.
- 24     agora = timezone.now()
- 25     _hoje_da_borda = timezone.localtime(agora).date()
- 26     corte = agora - timedelta(days=7)
- 27
- 28     esc = EscalaColaborador.objects.filter(
- 29         colaborador=colab, ativa=True
- 30     ).select_related('tipo_escala', 'posto').order_by('-data_inicio').first()
- 31     escala_label = None
- 32     if esc and esc.tipo_escala:
- 33         te = esc.tipo_escala
- 34         if te.tipo_ciclo == 'personalizado':
- 35             escala_label = te.template_nome or te.descricao
- 36         else:
- 37             escala_label = f"{te.descricao} ({te.hora_inicio:%H:%M}-{te.hora_fim:%H:%M})"
- 38     posto_nome = (esc.posto.nome if esc and esc.posto else (colab.posto.nome if colab.posto else None))
- 39
- 40     bs = list(Batida.objects.filter(
- 41         colaborador=colab, timestamp__gte=corte
- 42     ).select_related('ordem_substituicao__posto').order_by('-timestamp'))
- 43
- 44     # F8.5: presenca 7d pela AUTORIDADE de geometria (turnos_do_colab) —
- 45     # loop manual perdia par na borda do corte e errava cross-midnight.
- 46     # Soma pares E->S DENTRO de cada turno (intervalo segue descontado).
- 47     from ponto.turnos import turnos_do_colab as _tdc
- 48     _hoje = _hoje_da_borda
- 49     total = timedelta()
- 50     for _t in _tdc(colab, _hoje - timedelta(days=7), _hoje):
- 51         _ab = None
- 52         for _b in _t.batidas:
- 53             if _b.tipo == 'E':
- 54                 _ab = _b.timestamp
- 55             elif _b.tipo == 'S' and _ab is not None:
- 56                 total += _b.timestamp - _ab
- 57                 _ab = None
- 58     horas = int(total.total_seconds() // 3600)
- 59     mins = int((total.total_seconds() % 3600) // 60)
- 60     presenca_7d = f"{horas}h{mins:02d}"
- 61
- 62     batidas = []
- 63     for b in bs[:8]:
- 64         posto_b = b.ordem_substituicao.posto.nome if (b.ordem_substituicao_id and b.ordem_substituicao.posto) else (posto_nome or '-')
- 65         batidas.append({
- 66             'quando': timezone.localtime(b.timestamp).strftime('%d/%m %H:%M'),
- 67             'tipo': b.tipo,
- 68             'tem_gps': bool(b.latitude and b.longitude),
- 69             'tem_selfie': bool(b.foto),
- 70             'posto': posto_b,
- 71         })
- 72
- 73     # falha em destaque: motivo da disputa aberta (traduzido), nao a disputa em si
- 74     disp = DisputaSupervisao.objects.filter(
- 75         colaborador=colab, fechada_em__isnull=True
- 76     ).order_by('-aberta_em').first()
- 77     falha_texto = None
- 78     falha_bg, falha_fg = '#fef2f2', '#b91c1c'
- 79     if disp:
- 80         # S142: banner reflete perguntas PENDENTES, nao o agregado disp.motivos (que nao poda)
- 81         _pend = []
- 82         from chamados.models import perguntas_vivas_de as _vivas_de  # HX-LEITORES-OUVEM-A-LEI
- 83         for _m in [_p.motivo for _p in _vivas_de(disp)]:
- 84             if _m not in _pend:
- 85                 _pend.append(_m)
- 86         if _pend:
- 87             falha_texto = ' · '.join(label_motivo(m) for m in _pend)
- 88     # COERENCIA (Ronald 16/08): "Sem disputa em aberto" era verde mesmo com chamados [nao verificado]
- 89     # de furo VIVOS na fita — o banner passa a contar o fio inteiro do colab.
- 90     # BO-[nome] D: fica em VIVOS de proposito -- so conta modulos de furo, que nao nascem `registrado`
- 91     # (MODULOS_AUDITORIA nao os contem, `catalogo/natureza.py`), e o aviso e do fio inteiro do colab, nao da fila.
- 92     from chamados.models import ChamadoColaborador as _ChC
- 93     chamados_furo_vivos = _ChC.objects.filter(
- 94         colaborador=colab, status_local__in=VIVOS,
- 95         modulo_origem__in=('batida_ausente', 'furo_grade', 'intervalo_ausente', 'orfao_14h')).count()
- 96     if not falha_texto and chamados_furo_vivos:
- 97         falha_texto = 'Sem disputa · %d chamado(s) de furo aguardando o colaborador' % chamados_furo_vivos
- 98         falha_bg, falha_fg = '#fffbeb', '#b45309'
- 99
-100     # S130 - matriz escala x batidas (planilha) + link da falha
-101     from django.urls import reverse
-102     from ponto.janelas import janela_atual as _ja
-103     from ponto.services.espelho import piso_visual as _pv
-104     from escala.alimentacao import vinculos_dos_dias
-105
-106     _hoje = _hoje_da_borda
-107     _emp_dw = colab.empresa if colab.empresa_id else None
-108     _atual_ini, _fim = _ja(_hoje, _emp_dw)
-109     _ant_ini, _ant_fim = _ja(_atual_ini - timedelta(days=1), _emp_dw)
-110     _ini = _ant_ini
-111     _floor = _pv(colab, _hoje)
-112     if _ini < _floor:
-113         _ini = _floor
-114
-115     if _ini > _fim:
-116         # D4: conserva a condicao original para a janela invertida, que o
-117         # contexto_calendario ja interpreta como mes civil.
-118         tipos = [esc.tipo_escala] if esc and esc.tipo_escala else []
-119     else:
-120         # O dono de cada dia da janela vem da autoridade da escala, em lote.
-121         vinculos = vinculos_dos_dias(
-122             (colab.pk, _ini + timedelta(days=i)) for i in range((_fim - _ini).days + 1)
-123         )
-124         tipos = [v.tipo_escala for v in vinculos.values() if v is not None]
-125
-126     _posicionavel = any(te.tipo_ciclo != 'personalizado' or te.horarios_por_dia for te in tipos)
-127     escala_sem_previsao = bool(tipos) and not _posicionavel
-128     cal = None
-129     if _posicionavel:
-130         # UNIFICACAO (mandato Ronald 15/08 "mesmo registro em qualquer lugar"): o
-131         # drawer consome o MESMO componente do calendario do perfil (grid que quebra
-132         # linha, badge, espuria, ausencia, porta de ultimo recurso). Fim da tabela
-133         # horizontal propria (30 colunas, rolagem) — mesma janela de sempre.
-134         from colaboradores.services.calendario import contexto_calendario
-135         cal = contexto_calendario(colab, {'modo': 'custom', 'data_ini': _ini.isoformat(), 'data_fim': _fim.isoformat()},
-136                                   agora=agora, com_resolver_f1a=_pode_reg)
-137     falha_url = None
-138     if disp and disp.chamado_id:
-139         try:
-140             falha_url = reverse('chamados:detalhe_local', kwargs={'chamado_id': disp.chamado_id})
-141         except Exception:
-142             falha_url = None
-143     from chamados.models import RegularizacaoExterna as _RegExt
-144     _tipos_aus = []
-145     if _pode_reg:
-146         # O137 (03/10): o menu saia do CATALOGO CONGELADO -- tipo cadastrado pela
-147         # UI nao aparecia, e cadastro que a tela nao alcanca nao e cadastro
-148         # (LEI-AKITA 12). `choices_vigentes` le o cadastro. 'falta' segue fora:
-149         # nao e ausencia que se escolha, e o veredito do dia.
-150         from ponto.catalogo.ausencias import choices_vigentes as _choices
-151         _tipos_aus = [(k, r) for k, r in _choices() if k != 'falta']
-152     return {
-153         'colab': colab,
-154         'categorias': _RegExt.MOTIVO_CATEGORIA_CHOICES,
-155         'perfil_pode_regularizar': _pode_reg,
-156         'posto_nome': posto_nome,
-157         'escala_label': escala_label,
-158         'presenca_7d': presenca_7d,
-159         'n_batidas_7d': len(bs),
-160         'batidas': batidas,
-161         'falha_texto': falha_texto,
-162         'falha_bg': falha_bg,
-163         'falha_fg': falha_fg,
-164         'falha_url': falha_url,
-165         'chamados_furo_vivos': chamados_furo_vivos,
-166         'cal': cal,
-167         'pode_veredito': _pode_reg,
-168         # [nome]-FERIADO-PELA-TELA: o botao "Tornar dia de trabalho" segue o juiz da acao da view (`editar_escalas`)
-169         'pode_editar_dia': _ta(user, 'editar_escalas'),
-170         'tipos_ausencia': _tipos_aus,
-171         'hoje': _hoje_da_borda,
-172         'volta_url': reverse('colaboradores:detalhe', args=[colab.pk]),
-173         'escala_sem_previsao': escala_sem_previsao,
-174     }
-```
-
-Chamador `app/colaboradores/views.py`
-
-```python
-3105 @login_required
-3106 def colab_diagnostico_drawer(request, cid):
-3107     """Diagnostico seco para o drawer (casca F2.3/F5)."""
-3108     if not tem_acao(request.user, ACAO_ABRIR_CALENDARIO):
-3109         return HttpResponse(status=403)
-3110     from colaboradores.mixins import get_colaboradores_visiveis
-3111     colab = get_object_or_404(get_colaboradores_visiveis(request.user), pk=cid)
-3112     from colaboradores.services.drawer import contexto_drawer
-3113     return render(request, 'colaboradores/partials/_drawer_diagnostico.html',
-3114                   contexto_drawer(colab, request.user))
-```
-
-Leitor `app/templates/colaboradores/partials/_drawer_diagnostico.html`
-
-```html
-32   {% if escala_sem_previsao %}
-33   <div style="font-size:11px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:7px 10px;margin:12px 0 4px;">Escala personalizada sem blocos definidos -- sem previsao por dia. Conferir pelas batidas abaixo.</div>
-34   {% endif %}
-35   {% if cal %}{# UNIFICACAO 16/08: mesmo componente do calendario do perfil #}
-36   <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#475569;margin:12px 0 4px;">Escala x batidas · {{ cal.data_ini|date:"d/m" }}–{{ cal.data_fim|date:"d/m" }}</div>
-37   {% include 'colaboradores/partials/_calendario_grade.html' with dias=cal.dias resumo=cal.resumo colaborador=colab layout='fita' %}
-38   {% if pode_veredito %}{% include 'ponto/partials/_veredito_lote_barra.html' with colab_pk=colab.pk volta=volta_url %}{% endif %}
-39   {% include 'colaboradores/partials/_geo_modal.html' %}
-40   {% endif %}
-```
-
-#### b–d. Leitores, escritores, período e destino
-
-- A rota está em `app/colaboradores/urls.py:86`. Os botões de abertura estão em `app/templates/colaboradores/partials/_ps_linha.html:4` e `pendencias_disputa.html:10`. A view renderiza o dicionário do serviço diretamente (app/colaboradores/views.py:3112–3114).
-- `contexto_drawer` constrói o dicionário em memória; o piso controla `_ini`, os tipos determinam se exibe calendário ou aviso, e os campos chegam ao template (app/colaboradores/services/drawer.py:110–136,166,173). O leitor final dos dias é `_calendario_grade.html:63–69` e o dos contadores é o mesmo template nas linhas 179–218. O calendário declara expressamente que lê e nunca escreve (app/colaboradores/services/calendario.py:11). Comandos ou cron que chamem diretamente o serviço [nao verificado]; a busca estática encontrou somente a view como chamadora de produção.
-- O cabeçalho representa o cadastro atual, portanto `escala_label` e `posto_nome` permanecem como estão (app/colaboradores/services/drawer.py:28–38,156–157; app/templates/colaboradores/partials/_drawer_diagnostico.html:6–7). Há uma segunda leitura de `posto_nome` como fallback do posto das batidas passadas em `drawer.py:64`, exibida pelo template nas linhas 47–53, fora do trecho do piso.
-- A pergunta da grade representa a competência anterior mais a atual, incluindo dias passados (app/colaboradores/services/drawer.py:106–124). O piso atual sobe ao início do ativo, podendo retirar os dias de vínculos antigos antes mesmo da pergunta ao dono do dia (app/ponto/services/espelho.py:42–51). `vinculos_dos_dias` já consulta os donos dos dias restantes (app/escala/alimentacao.py:346–370).
-- A janela invertida usa `esc` em `drawer.py:115–118`. Com o piso real ela é inalcançável, pois o piso é limitado a `hoje` (app/ponto/services/espelho.py:49–51) e a janela atual contém `hoje` (app/ponto/janelas.py:72–75). O teste existente força a inversão por mock, preservando a queda para mês civil (app/colaboradores/tests/test_drawer_caracterizacao.py:97–103; app/colaboradores/services/calendario.py:334–345).
-
-O destino demonstrado é a exibição do calendário, os contadores e o aviso visual, via `app/templates/colaboradores/partials/_drawer_diagnostico.html:32–40`. Cabe na fatia visual do piso.
-
-#### e. Testes existentes [nao verificado]
-
-Arquivo `app/colaboradores/tests/test_drawer_caracterizacao.py`:
-
-| Teste e linha | O que fixa | [nao verificado]
-|---|---|
-| `test_envelope_e_valores`:73 | Rótulo atual, presença, batidas, dia na grade; **fixa fallback atual** para mês civil se o piso é artificialmente maior que o fim (98–103). |
-| `test_RED_encerrado_com_batidas_mostra_dia_historico`:125 | Com vínculo encerrado, cabeçalho sem escala atual e calendário histórico presente (126–135). |
-| `test_RED_encerrado_sem_batidas_mostra_dia_historico`:137 | Vínculo desativado sem fim declarado nem geradora não mostra calendário; declarando fim, exibe dia histórico sem batida (138–153). |
-| `test_RED_troca_escala_ouve_a_geradora_do_dia`:155 | Sem geradora ganha vínculo ativo que cobre D; geradora histórica dentro da vigência permite calendário; geradora fora da vigência deixa de valer. **Fixa piso atual** na asserção `cal.data_ini == self.dia` (185). |
-| `test_RED_encerrado_personalizado_sem_blocos_avisa`:194 | Encerrado personalizado sem horários gera aviso, sem calendário (195–201). |
-| `test_RED_ativo_fora_da_janela_nao_mostra_calendario`:203 | Ativo cuja vigência começa depois da janela mantém rótulo atual, mas sem calendário (206–214). |
-| `test_RED_consulta_em_lote_uma_vez_para_a_janela_inteira`:216 | Uma consulta em lote, quantidade de queries constante. **Fixa o recorte atual**: pares esperados iniciam no `data_inicio` alterado do vínculo ativo (230–250). |
-
-O teste `test_RED_drawer_le_o_relogio_uma_vez` (app/chamados/tests/test_e3_r3_c16_sem_banco.py:150–153) fixa a leitura única do relógio.
-
-#### f. Censo
-
-O drawer consta em `HOJE`, com a descrição `"drawer do colaborador: rotulo da escala atual"` (app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:73–74). O resíduo do recorte está coberto pela declaração `ABERTO` de `piso_visual`, `"piso visual do espelho (data_inicio do vinculo ativo) para qualquer periodo pedido"` (mesmo arquivo:242–243).
-
-#### g. Lei
-
-- L-037 — `LEIS.md:87` declara o período pedido e a célula de qualquer vínculo; cita `espelho_do_colab`.
-- `CORTES.md:490` declara `vinculo_do_dia` como autoridade da pergunta sobre qual vínculo vale no dia.
-- Lei que cite diretamente `drawer.py::contexto_drawer` [nao verificado].
-
-
-
-_5112 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5113 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
