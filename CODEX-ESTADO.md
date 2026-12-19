@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:18** · publicado em **19/12/2026 17:19** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:23** · publicado em **19/12/2026 17:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:23 · sessao 266f6a7a554e · - · - · origem=Ronald (tmux)
+
+Candidatos confirmados, em ordem de prioridade:
+
+- **2738 — ADMIN-FECHA-SEM-MOTIVO.** Encerramento de chamado permite resolução vazia, com trilha sem motivo. A regra L-007 exige motivo, já obrigatório no encerramento administrativo de disputas. Medidos 18 dias, segundo `app/docs/BACKLOG.md:2738`. Evidências `app/chamados/models.py:505-511`, `:327-333`, `:2410-2420`, `app/chamados/services/fecho_runtime.py:181-188`, `app/docs/LEIS.md:65`.
+- **3485 — A4-PUSH-E-BOTAO-DA-ESPERA.** Push fixo comunica decisão do DP mesmo quando falta documento. O histórico do drawer oferece PDF e abre HTML. Medidas de 25 chamados em 90 dias, 12 pessoas, segundo `app/docs/BACKLOG.md:3485`. Cura anterior pousada em `app/docs/BACKLOG.md:2159`. Evidências `app/ponto/services/ausencia.py:986`, `app/templates/ponto/partials/painel_ausencia.html:258`, `app/ponto/views.py:2035`, `:3055`.
+- **2731 — BO-ROTULO-FILA-DO-VERIF-C6.** PDF imprime código cru de status, enquanto a tela dispõe do catálogo de rótulos. Filtro pode aceitar estado que não aparece no seletor. Medida específica [nao verificado]. Evidências `app/relatorios/pdf_chamados.py:116-123`, `app/chamados/services/verbos.py:170-176`, `app/chamados/templatetags/chamados_tags.py:89-94`, `app/relatorios/views.py:800`. Obra-mãe no ar conforme `app/docs/BACKLOG.md:2730`.
+- **3486 — A4-HISTORICO-FILA-DO-OPUS.** Mensagem ao reverter rejeição afirma existência de anexo inclusive para tipos que dispensam documento. Medida específica [nao verificado]. Evidências `app/ponto/views.py:2739-2742`, `app/ponto/services/ausencia.py:1086-1103`.
+
+Todos admitem correção localizada. Demais decisões e evidências já encaminhadas ao agente principal.
+
+## 19/12 17:23 · sessao 35b683c9acb7 · - · - · origem=Ronald (tmux)
+
+**2736 — BO-0611-05-TEM-GPS-LEITORES** é o candidato mais forte deste recorte. O juiz considera zero como ausência de GPS, mas a contagem de vínculo e a reavaliação de ocorrências ainda consideram coordenadas não nulas, inclusive zero. A obra anterior pousou e a regra está decidida. Impacto humano [nao verificado]. `app/docs/BACKLOG.md:2613`, `app/docs/BACKLOG.md:2736`, `app/ponto/services/geofence.py:51`, `:145`, `:436`, `app/docs/CORTES.md:572`.
+
+**2734 — TRIAGEM-OFFLINE-FILA** contém defeito de transporte isolável. O sincronizador salva a precisão do GPS no IndexedDB, porém omite o campo ao enviar a batida. A API aceita esse campo e o juiz classifica posição exterior sem precisão como incerta. Cabe correção simples no sincronizador. Impacto humano [nao verificado]. `app/static/pwa.js:117`, `:143`, `app/api/views.py:429`, `app/ponto/services/geofence.py:117`.
+
+**2897 — RETRATO-HE-DIZ-A-IDADE** está parcialmente resolvida. A tela informa os horários de lavra, mas ainda carece do aviso de alteração posterior. Há precedente de aviso de frescor no retrato da folha. Impacto humano [nao verificado]. `app/templates/ponto/gestao_he.html:53`, `app/ponto/views.py:973`, `app/templates/folha/_retrato_barra.html:23`, `app/docs/BACKLOG.md:2897`.
 
 ## 19/12 17:18 · sessao a686c9b71d7b · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
 
@@ -2357,169 +2376,4 @@ O teste cobre a recusa HTTP, mas falta provar a ausência de chamada ao coletor 
 
 O delta restringe a leitura da lista sem introduzir escrita de negócio. `x_7_delta.patch:57-69`. Nenhuma regressão bloqueante demonstrada no material fornecido.
 
-## 19/12 16:44 · sessao 76937104207b · - · - · origem=Ronald (tmux)
-
-**Sítio (1) — `piso_visual`**
-
-O caminho permanece correto. A função seleciona o vínculo ativo com início mais recente e devolve uma data entre `DATA_INICIO_OPERACAO` e `hoje` (`app/ponto/services/espelho.py:17-51`).
-
-### Trecho do chamador direto
-
-`app/ponto/services/espelho.py`
-
-```text
-1260 def espelho_do_colab(colaborador, hoje: 'datetime.date', apur_ini, apur_fim, *, ano=None,
-1261                      modo_gestor=False, agora, periodo_exato=False, lavratura_parcial: bool = False):
-1295     if periodo_exato:
-1296         from relatorios.cartao_pela_celula import ate_ontem
-1297
-1298         vis_ini, vis_fim = apur_ini, ate_ontem(apur_fim, hoje=hoje)
-1299     else:
-1300         vis_ini, vis_fim = min(piso_visual(colaborador, hoje), apur_ini), hoje
-1301     # A AUTORIDADE E UMA SO (E4-CALENDARIO): esta tela nao monta mais o motor, ela o pede.
-1302     _aut = autoridade_do_periodo(colaborador, vis_ini, vis_fim)
-1303     batidas, feriados, esc = _aut.batidas, _aut.feriados, _aut.esc
-1304     tipo_escala, resultado = _aut.tipo_escala, _aut.resultado
-1323     dias = montar_dias(colaborador, esc, resultado, batidas, vis_ini, vis_fim,
-1324                        hoje=hoje, apur_ini=apur_ini, apur_fim=min(apur_fim, vis_fim),
-1325                        resumo_mes=resumo, modo_gestor=modo_gestor,
-1326                        # CARTAO=ESPELHO: o dia leva o feriado consigo, para o desenho nao
-1327                        # ter de perguntar a ninguem.
-1328                        feriados=feriados, agora=agora)
-1365     from relatorios.cartao_pela_celula import folha_manda as _folha_manda
-1366
-1367     totais_da_folha: dict[str, float | int | str | list[datetime.date] | None] = {}
-1368     # Nos cartões, hoje é o dia civil do pedido. Na tela, pode ser um teto visual.
-1369     _folha_manda(colaborador, apur_ini, apur_fim, resumo, agora=agora,
-1370                  hoje=hoje if periodo_exato or lavratura_parcial else None,
-1371                  lavratura_parcial=lavratura_parcial,
-1372                  totais_aplicados=totais_da_folha)
-1391     return {'esc': esc, 'tipo_escala': tipo_escala, 'batidas': batidas, 'data_ini': vis_ini,
-1392             'data_fim': vis_fim, 'resultado': resultado, 'dias': dias, 'resumo': resumo, 'autoridade': _aut,
-1393             'totais_da_folha': totais_da_folha,
-1394             'carimbo_convencao': carimbo_da_convencao(_aut.regua_por_fatia, apur_ini, apur_fim)}
-```
-
-### Dia representado
-
-A pergunta original é onde começa o histórico visual. `hoje` também pode ser o teto de uma janela histórica, como em `he_pendente_lavrado.py:86` e `relatorios/views.py:568`. A competência pedida ganha do piso pela operação `min`, mas mudar o piso modifica a janela usada para alimentar o motor. A escolha do vínculo de cada dia já tem autoridade em `escala/alimentacao.py:240-298,346-370`. A escolha de qual data deve determinar o novo início visual exige critério explícito, pois a função atual calcula um limite de janela (`app/ponto/services/espelho.py:1295-1328,1080-1130,1222-1243`).
-
-### Leitores e escritores
-
-- Tela admin/perfil, `app/ponto/views.py:158-164,203,212-222` → `app/templates/ponto/espelho.html:40,60-68,149-163`.
-- App, `app/api/views.py:1295-1304,1336-1341,1364-1379,1619-1652`. A mesma casca alimenta opções de justificativas de turnos abertos em `:1946-1964,1979-1980`.
-- Ficha/copiloto, `app/colaboradores/services/ficha.py:198-211,235-245,275-283` → `app/api/views_mensageria.py:1149-1150`. Cabeçalho de ficha tem `com_horas=False` em `ficha.py:267-272`.
-- Extrato, `app/relatorios/views.py:551-569,587,606-622,636-639` → coluna de turnos abertos de CSV e `app/templates/relatorios/extrato_parcial.html:79-80`. As horas do extrato são lidas de `DiaPago` em `views.py:551-558`.
-- **PDF não passa pelo piso**, inclusive rescisão, pois `app/relatorios/pdf_espelho.py:239-243` usa `periodo_exato=True`.
-- Verificadores por comando, `app/relatorios/management/commands/vinculo_do_dia_divergentes.py:68-75`, `pdf_x_espelho_divergentes.py:92-114`, `diff_pdf_x_espelho.py:74-111`, `app/ponto/management/commands/e6_piso_autopsia.py:66-67,107-108` e `e6_oraculo.py:316-379`. Executados por ato conforme `app/config/crons.py:1023-1031,1143-1167,1204-1212,1225-1230`.
-- CXR, `app/ponto/services/cxr_na_lista.py:78-103,125-149` mede e grava `MetricaSnapshot`; `:152-160` lê carimbo → `app/escala/services/cadastro_realidade.py:447-466,1110` → tela/PDF `app/escala/views.py:756-767`, `app/templates/escala/cadastro_x_realidade.html:31`. Cron `lavrar_cxr_do_motor --apply`, `app/config/crons.py:1923-1925`.
-- `InsumosDoDono.cxr`, `app/ponto/management/commands/e6_oraculo.py:162-172,182-195`, consulta espelho sob demanda. Alimenta `app/ponto/services/teto_na_lista.py:67-86`, lavra `MetricaSnapshot` em `:110-117`, lido em `app/escala/services/cadastro_realidade.py:433-435`. Cron `lavrar_teto_do_dia --apply`, `app/config/crons.py:561-562`.
-- Também alimenta `app/ponto/management/commands/pautas_discordantes.py:86,101-119,133-134` → `app/ponto/services/pautas_dos_discordantes.py:168-220`, que abre/fecha pauta de DP com `--apply`. Comando por ato, `app/config/crons.py:1577-1593`.
-- Chamadas de dono com `sem_motor=True` consultam lavra e evitam espelho em `app/escala/services/cadastro_realidade.py:240-241,592-593,1338-1339`. A rotina de fase também evita esse ramo porque consulta precisamente os dias de fase já conhecidos (`app/ponto/management/commands/censo_fase_12x36.py:288-290`, `e6_oraculo.py:98-110,189-195`).
-
-**Export e fechamento**.
-
-- O portão `app/folha/porta_export.py:540-564,585-591` lê dias, resumo e resultado, compara PDF/tela e topo/coluna, mede HE. Em `:713-719,784-820` forma e grava o carimbo; `:824-870` recusa TXT divergente, lido por `app/folha/views.py:155-162`. Comando `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:254-257`, cron `app/config/crons.py:1933-1935`.
-- `app/ponto/services/he_pendente_lavrado.py:85-95` recorta os dias da competência, `:165-183,186-235` pode provocar revogação de recusa, `:238-258` grava retrato de HE. Comando `app/ponto/management/commands/lavrar_he_pendente.py:29-42`, cron `app/config/crons.py:1696-1698`.
-- A revogação chama `recalcular_por_evento` na mesma transação (`app/ponto/portas/he.py:536-550`), que chama o escritor de fechamento (`app/ponto/services/fechamento.py:2238-2247`). O retrato de HE também pode reter o colaborador no TXT (`app/folha/export.py:1109-1151`).
-- Ponta pequena por evento lê os minutos em `app/ponto/services/ponta_pequena.py:65-106`, chamada de `app/chamados/reconciliador.py:1677,1718`. Sua recusa grava `DecisaoHE` em `app/ponto/portas/he.py:409-412`. O cron `recusar_ponta_pequena --alarme` apenas vigia (`app/config/crons.py:1706-1711`).
-- Os totais da folha seguem a competência pedida independentemente de `vis_ini`, via `app/relatorios/cartao_pela_celula.py:322-325,349-351,368-384,55-70`, com `fechamento_lido` explicitamente `somente_leitura=True` em `app/ponto/services/fechamento.py:2178-2186`. Entretanto, o resultado do motor e dias usados para decisões de HE dependem da janela visual.
-
-### Testes [nao verificado]
-
-- `app/ponto/tests/test_caracterizacao_espelho_unit.py:164` fixa DIO sem vínculo; `:170` fixa início da escala e independência de batida; `:193` fixa clamp em hoje.
-- `app/ponto/tests/test_piso_nao_sobe_por_batida.py:71,79,86` fixa independência da primeira batida; `:91` DIO e início da escala; `:104` clamp no caso de início futuro; `:119` exibição dos dias previstos anteriores à primeira batida.
-- **Caracterização explícita da seleção atual do ativo**, `app/relatorios/tests/test_cartao_cobre_o_periodo.py:98`, asserção `:118-119` exige 12/09, início do vínculo novo, e `:121-130` garante os dias do antigo no espelho. Os testes `:66,79,88` guardam período exato do PDF.
-- `app/ponto/tests/test_caracterizacao_espelho.py:53,75-79` exige início ≤ período pedido/primeira batida e fim hoje.
-- `app/api/tests/test_bug139_espelho_app_mesma_fonte.py:68,73-107` exige igualdade app/admin e inclusão do vínculo anterior.
-- `app/ponto/tests/test_espelho_piso_adocao.py:36,60-82` controla inconsistências publicadas.
-- `app/ponto/tests/test_espelho_tela_le_o_juiz_do_dia.py:235-246` proíbe AST de `dia_das_batidas` em `piso_visual`.
-- Testes com piso simulado, `app/ponto/tests/test_ramo2_heranca_vao.py:611-678,680-727`, guardam igualdade tela/PDF na borda da competência, mas não exercitam a consulta real do ativo.
-
-### Censo e lei
-
-- `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:242-243`: `'ponto/services/espelho.py::piso_visual': 'piso visual do espelho (data_inicio do vinculo ativo) para qualquer periodo pedido'`.
-- `app/docs/LEIS.md:87`, L-037, período pedido e célula do dia. `:88`, L-038, PDF lê juiz do espelho.
-- `app/docs/CORTES.md:406`, PISO-NAO-SOBE-POR-BATIDA, fixa `max(DIO, inicio da escala vigente)` e independência da primeira batida.
-- `app/docs/CORTES.md:490`, JUIZ-VINCULO-DO-DIA-NASCE, declara a pergunta sobre qual vínculo vale em cada dia.
-
-**Conclusão:** separar o piso da fatia declarada sem dinheiro até provar a preservação dos resultados de HE, export e fechamento, pois os respectivos leitores podem chegar a uma revogação que dispara o escritor de `FechamentoMensal` (`app/ponto/portas/he.py:536-550`, `app/ponto/services/fechamento.py:2238-2247`). Mudança efetiva de minutos em frota [nao verificado].
-
-Leitura estática, sem testes executados. Uma janela da juíza em `escala/alimentacao.py:240-380` excedeu inadvertidamente o limite aproximado de 120 linhas. Nenhum arquivo foi alterado.
-
-## 19/12 16:43 · sessao ae91ff6b1ef0 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code rodar RED-CERTO, mutantes e suite inteira | onde: app/ponto/calculador/periodo.py:887
-
-## Entrega
-
-- **D1.** A referência financeira somente ajusta o limite quando existe previsto na régua do dia. Os dois leitores foram corrigidos. `app/ponto/calculador/periodo.py:884` e `app/ponto/calculador/regras.py:905`.
-- **D2.** Novo RED com trabalhado 720, referência 480 e os dois previstos exigidos, 0 e 480. Extras esperadas de 0 e 240, respectivamente. `app/ponto/tests/test_intervalo_regressoes_f20.py:34`.
-- **D3.** Completada a interface `marcos_do_dia` das fixtures c4, c5 e c7, preservando horários e asserções. `app/ponto/tests/test_feriado_um_juiz.py:1086`, `:1132` e `:1142`. Resultados numéricos dos quatro casos [nao verificado].
-- **D4.** `reler` recebe `parciais_com_ponta_por_dia` do colaborador e do dia apurado. `app/ponto/tests/test_intervalo_regressoes_f20.py:222`.
-- **D5.** Registradas as quatro entradas e uma saída da composição, com histórico e ordenação alfabética. `app/core/tests/test_medida_turno_do_par.py:31`, `:155`, `:164` e `:177`.
-
-## RED e mutantes
-
-| Ensaio isolado | Resultado | Evidência |
-|---|---|---|
-| D2 antes da cura | FAIL, 240 ≠ 0 | `test_intervalo_regressoes_f20.py:46` |
-| D2 com a cura | OK, ambos os subcasos | `test_intervalo_regressoes_f20.py:34` |
-| Mutante de regras | FAIL, 240 ≠ 0 | `regras.py:906` |
-| Mutante de releitura | 240 extras, censo 0 | `periodo.py:887` |
-
-Mutantes propostos ao Code:
-
-- **Regras.** Retirar o ramo `if not previsto_min` e restaurar `if base_comercial is not None`. O RED novo cobra zero e recebe 240. `app/ponto/calculador/regras.py:906`.
-- **Releitura.** Retirar `regua.previsto_min and` da condição que aplica a referência. O A10 deve voltar a receber 240 extras e censo zero. `app/ponto/calculador/periodo.py:887`, `app/ponto/tests/test_o280_bateria_da_lei.py:3970`.
-
-O A10 integral permanece [nao verificado]. Os ensaios de construção executaram os leitores reais em memória, com dependências de importação do Django substituídas.
-
-## Contraexemplos da D1
-
-Sondas em memória, com previsto e classificação fornecidos aos leitores.
-
-| Caso | Trabalhado | Extra | Censo sem previsto |
-|---|---:|---:|---:|
-| Vínculo fora da vigência, previsto 0 | 720 | 0 | 1 |
-| Folga trabalhada, partição FT | 720 | 0 | 0 |
-| Feriado sem previsto, dobra fornecida | 720 | 720 de dobra | 1 |
-| Dois períodos, referência somente no segundo, previsto 0 | 720 | 0 | 1 |
-| Dois períodos, referência somente no segundo, previsto 480 | 720 | 240 | 0 |
-
-Evidência em `app/ponto/calculador/periodo.py:874`, `:882` e `:896`.
-
-Em `do_dia`, também foram conferidos 720 minutos de folga trabalhada, 720 minutos de dobra em feriado sem previsto e 240 minutos extras com previsto 660 e referência 480. `app/ponto/calculador/regras.py:814`, `:905` e `:928`.
-
-A vigência e a partição obtidas pelo ORM estão [nao verificado].
-
-## Prova da D5
-
-Saída da execução em memória conforme o docstring de `app/core/tests/test_medida_turno_do_par.py:49`.
-
-```text
-Ran 43 tests in 56.816s
-
-OK
-```
-
-Conferência específica das três catracas:
-
-```text
-test_CATRACA_composicao_congelada_exige_registro_no_mesmo_commit ... ok
-test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit ... ok
-test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit ... ok
-
-Ran 3 tests in 10.574s
-
-OK
-pareadores = 8
-derivacoes_de_dia = 46
-composicao = registro: True
-```
-
-`py_compile` passou nos cinco arquivos editados, com a gravação de bytecode interceptada. `git diff --check` passou. [nao verificado]
-
-**Certificação pendente.** Suite Django, A10 integral e números dos casos c4/c5/c7 [nao verificado]. A homologação RED-CERTO cabe ao Code e ao opus verificador. [nao verificado]
-
-_5114 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5116 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
