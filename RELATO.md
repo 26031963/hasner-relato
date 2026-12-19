@@ -1,4 +1,4 @@
-PAREI: ! APP-MENSAGENS-MSG-0 B3 | espera Ronald -- (19/12 13:46) c22 pronta: inteira verde com 20944 testes, opus final APROVADO com 0 bloqueios (logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md); aval LIBERA-B3-APP-MSG0-1912-1350 recebido 13:50 (logs/AVAIS-1912/libera_b3_app_msg0_1912_1350.txt); o disjuntor so aceita o rearme feito no terminal dele, falta esse comando
+RESPONDIDA por REARMA B3 APP-MENSAGENS-MSG-0 (19/12 13:55:04 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! APP-MENSAGENS-MSG-0 B3 | espera Ronald -- (19/12 13:46) c22 pronta: inteira verde com 20944 testes, opus final APROVADO com 0 bloqueios (logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md); aval LIBERA-B3-APP-MSG0-1912-1350 recebido 13:50 (logs/AVAIS-1912/libera_b3_app_msg0_1912_1350.txt); o disjuntor so aceita o rearme feito no terminal dele, falta esse comando
 PAREI: censo-DIA-DA-BATIDA-JUIZ-UNICO | RESPONDIDA por censo e construtor_prop1 (12:04 rc=0)
 AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
 
@@ -1618,6 +1618,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 13:51 superado INTERVALO-PRE-ASSINALADO-CONTRATO verif_f18/r.rc (13:51 rc=3): nao abriu; a f19 ja substituiu a f18
 - 13:51 superado INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f18/r.rc (13:51 rc=0): vale a f19
 - 13:51 aval LIBERA-B3-APP-MSG0-1912-1350 registrado; o disjuntor recusou o rearme pela sessao, falta o comando no terminal do Ronald; pouso_c22b pronto
+- 13:54 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_prop4/r.rc (13:54 rc=0): controle verde, RED vermelho nos casos pedidos e 8 mutantes mortos 13:54:43; o verificador abre pela propria cadeia
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
 - 11:54 colhido ABONO-LE-O-CATALOGO laco_a7/r.rc (rc=0): DECIDIDO redesenhar, trava na origem em ausencia.py::gravar_tipo_ausencia, recusa dentro do julgamento sai, zero provado por eh_dia_trabalho; 0 pergunta de lei. DESPACHO ABONO-LE-O-CATALOGO: contrato da a8 -> Codex leitura
 - 11:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: 1a fatia PROPOSITOR -> Codex construtor quando houver vaga; propositor.py esta livre, test_medida_turno_do_par.py e da INTERVALO e a baixa nele espera o pouso dela

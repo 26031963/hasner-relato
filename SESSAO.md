@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 13:53:01.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (16.8 MB). Acoes na janela: **259**.
+**Medido em 19/12/2026 13:57:45.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (16.8 MB). Acoes na janela: **260**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:54:54 | Bash | Registra o recorte da DIA e espera o próximo resultado | `cd /home/ronald/saas-hasner; D=logs/DIA-DA-BATIDA-JUIZ-UNICO; cat $D/recorte_prop4/r.rc; cat $D/recorte_prop4/placar.txt 2>/dev/null; ls $D/verif_prop4; tail -2 $D/verif_prop4/codex.out 2>/dev/null \| cut -c1-200 python3 -I - "$(date +%H:%M)" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; t=open(p).read() a='falta o comando no terminal do Ronald; pouso_c22b pronto\n'; assert t.count(a)= ...` |
 | 13:52:59 | Bash | Atualiza o próximo passo das duas obras e espera | `cd /home/ronald/saas-hasner; h=$(date +%H:%M); for o in SELOS-LENTOS-CENSO-300 B3-SOLTA-INSTAVEL; do f=logs/$o/PROXIMO.md; { echo "- 19/12 $h: volta_j3b da juncao j3 espera o fim da limpeza das copias (ato6) e roda sozinha; depois os dois opus finais -- travada por: logs/B3-SOLTA-INSTAVEL/volta_j3b/r.rc"; cat $f; } > $f.n && mv $f.n $f; done M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; pyth ...` |
 | 13:51:43 | Bash | Registra a colheita e espera o próximo resultado | `cd /home/ronald/saas-hasner; I=logs/INTERVALO-PRE-ASSINALADO-CONTRATO; cat $I/verif_f18/r.rc $I/recorte_f18/r.rc 2>/dev/null python3 -I - "$(date +%H:%M)" "$(cat $I/recorte_f18/r.rc 2>/dev/null \| cut -d' ' -f1)" "$(date -r $I/recorte_f18/r.rc +%H:%M 2>/dev/null)" <<'EOF' import sys h,rc,hr=sys.argv[1:] p='app/docs/RELATO.md'; t=open(p).read() a='reaberto como a8f2 na mesma copia, com o arquivo na ...` |
 | 13:51:01 | Bash |  | `cd /home/ronald/saas-hasner; tail --pid=3461780 -f /dev/null; date +%H:%M; python3 bin/rc_sem_colher.py; L=logs/LIMPEZA-3-ORIGEM-1212-2010; echo "== ato"; cat $L/ato6/aplica_1912/r.rc $L/audita6/r.rc 2>/dev/null; grep -c 'RES saiu' $L/ato6/aplica_1912/aplica.txt; tail -1 $L/ato6/aplica_1912/aplica.txt \| cut -c1-160; cat $L/audita6/audita.txt 2>/dev/null \| cut -c1-700; D=logs/ABONO-LE-O-CATALOGO/ ...` |
