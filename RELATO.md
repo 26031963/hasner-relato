@@ -835,6 +835,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:07 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO, DIA-DA-BATIDA-JUIZ-UNICO, MOTOR-LE-O-TURNO: construtor_f4, construtor_f18, conferencia v3 -> Codex, depois da medida p8b da B3
 - 00:12 aval INTERVALO-DUAS-LACUNAS-1912-0015 registrado; divergencia sem efeito: o corte ESPELHO-ONLINE esta em CORTES.md:709, o aval cita 699. DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: conferencia e construtor_f4 -> Codex
 - 00:12 colhido AVISO-ABONO-EM-DIA-TRABALHADO inteira_p3/r.rc (00:11 rc=0): 20.738 testes verdes na juncao 87de3f068 sobre a main c4a379f9b; leitura final do opus depois da medida p8b da B3
+- 00:15 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f2/r.rc (00:14 rc=0): parte 1 (juiz) com 27 de 27 mutantes mortos; segue a conferencia do aval e o construtor_f4
+- 00:17 colhido MOTOR-LE-O-TURNO recorte_n1h/r.rc (00:17 rc=1): 19 de 22 mortos, RED e controle certos; sem_excesso ja caiu na n1i, sem_l084 da vespera e borda_teto entram no brief da n1k (D7)
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -13764,6 +13766,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 00:17:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2f2db2a55c (2173 car., na trilha privada)
 
 **18/12 23:38:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a6b324d1e9 (1496 car., na trilha privada)
 
