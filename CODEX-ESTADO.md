@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 08:22** · publicado em **19/12/2026 08:23** (UTC-3)
+> Ultima resposta processada: **19/12/2026 08:26** · publicado em **19/12/2026 08:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 08:26 · sessao 894cddac3d86 · - · - · origem=Ronald (tmux)
+
+### B3 — Horizonte
+
+A main já recalculava competências exportadas fora da guarda temporária. A a3 acrescenta um gatilho de relavra pela v6, mantendo a permissão anterior. Main reconstruída pelo lado removido de x_3, pois a cópia não contém `.git` e a identidade Git permanece [nao verificado]. `app/ponto/services/fechamento.py:699-717,754-792,1404-1437`, `app/ponto/services/cartorio.py:159-164`.
+
+A L-124 determina horizonte literal, estável e declarado junto à versão. Derivar a versão da entrega faria a v6 retroceder à v5 após o TXT, provocando outra relavra. `app/docs/LEIS.md:147,161`, `app/docs/CORTES.md:549`, `app/ponto/services/cartorio.py:191-198,288-307`.
+
+**Destino:** não é defeito atual demonstrado. A x_5 mede sete empresas, todas com corte 21, e nenhuma entregue nas competências 10, 11, 12 e 01/2027. A 09 é guardada pela lei, mas sua entrega atual não foi medida. Conservar a declaração estável e as guardas existentes. `app/ponto/services/cartorio.py:1305-1324,1502-1504,1674-1678`, `app/ponto/services/fechamento.py:39-55`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:24-44`.
+
+RED de proteção: versões 09=1, 10=4, 11 em diante=6. Entregar a competência mantém a versão 6. Dentro da guarda, conservar o mensal e o DiaPago. `app/ponto/services/cartorio.py:159-164,288-307`, `app/ponto/services/fechamento.py:773-792`.
+
+### B4 — Transição
+
+O comando seleciona as células passadas do colaborador e chama `julgar_colab` com `reler_lote=True`. O cartório adquire as travas, relê as células sob a transação e encerra essa transação no `finally`. A porta agenda recálculo por evento em `on_commit`. Assim, os callbacks do lote normal leem as atas do colaborador após a conclusão. `app/ponto/management/commands/processar_cartorio.py:45-79`, `app/ponto/services/cartorio.py:1080-1107,1264-1277`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/fechamento.py:2210-2287`.
+
+O signal unitário pode produzir foto intermediária. A próxima lavra bem-sucedida recompõe o mensal por toda a grade da competência. `app/ponto/signals.py:97-114,179-184`, `app/folha/export.py:329-339`, `app/ponto/services/fechamento.py:1324-1350`.
+
+Guardas:
+
+- Batida sem par em competência entregue. Zero pelas entregas medidas entre 10 e 01. `app/ponto/services/cartorio.py:1502-1504,1674-1678`.
+- Fora do vínculo em competência fechada por TXT ou holerite. O próprio leitor exclui a linha fora do vínculo. Quantidade de holerites publicados [nao verificado]. `app/ponto/services/cartorio.py:1305-1324`, `app/folha/export.py:707-738`, `app/escala/services/leitor_celula.py:519-523`.
+- Tipo sem faixa recusa a passada inteira. Todos os tipos das tabelas de ausências aprovadas da x_5 e os três códigos históricos sem efeito estão mapeados. Falta medir não rejeitadas fora dessas tabelas e períodos anteriores. `app/ponto/precedencia.py:50-81,291-331`, `app/ponto/services/cartorio.py:1294-1301`.
+- Falha do callback pode preservar o mensal anterior, caminho herdado e registrado em log. Ocorrências [nao verificado]. `app/ponto/services/fechamento.py:2275-2289`.
+
+**Destino:** transição normal não é defeito. A permanência de mistura errada no final do lote está [nao verificado]. Exigir RED da porta real, sem estado de transição novo: dois dias INSS de 660 minutos, antes 1320 previstos e 1320 abonados, lavra unitária 660/660, lote completo 0/0 com zero dias previstos, motivo afastado e DiaPago coerente. Segunda passada idempotente. `app/ponto/services/dia_pago.py:425-440`, `app/ponto/services/fechamento.py:1324-1350`.
+
+### F5 — Emissão
+
+A v6 invalida também a impressão de dias sem ausência. O portão aceita furo com cobrança morta. A proteção contra falta de fato novo cobre especificamente as parciais e os encerramentos administrativos. `app/ponto/services/cartorio.py:535-536,592-594,2077-2118,428-459`, `app/chamados/models.py:1437-1451`.
+
+**Destino:** fila de estrutura e RED de efeito lateral. A x_5 não mede impressões, cobranças mortas, reaberturas, perguntas ou fatos novos. Ocorrências em produção [nao verificado]. Há precedente de marcador específico por dia sem bump global no `app/docs/BACKLOG.md:2911`, porém D5 exige o mecanismo existente de versões. Qualquer redução desse contrato precisa ser deliberada, preservando o horizonte estável.
 
 ## 19/12 08:22 · sessao 312c4a20e4af · ABONO-LE-O-CATALOGO · verificador · origem=Code
 
@@ -2403,16 +2436,4 @@ O teste de compatibilidade ainda exige que pares de dois elementos funcionem. A 
 
 [truncado em 20000 de 31477 caracteres]
 
-## 19/12 06:49 · sessao eac493d68975 · - · - · origem=Ronald (tmux)
-
-**Bloqueio financeiro real, por leitura estática.** As fatias recebem batidas de D±1, e a consulta conjunta na virada exige quatro marcações. O contraexemplo de duas passa diretamente ao pareador sem segmento. O fechamento materializado alimenta o mapa financeiro e os períodos calculados. `app/ponto/services/fechamento.py:310-335,349-359,395-413`, `app/ponto/motor_calculo_v2.py:515-554,970-985,2599-2606,2713-2744`.
-
-**A guarda exige informação do vínculo.** Dois vínculos consecutivos com template e DNA idênticos são indistinguíveis, pelo insumo atual, de um vínculo contínuo. `app/escala/utils.py:85-106`. O juiz existente `vinculo_do_dia` resolve também dias sem célula pela vigência e precedência. `app/escala/alimentacao.py:240-298`.
-
-Para reduzir preservando o pareamento puro, é necessário enriquecer a alimentação com os donos dos dias, conservando a geometria original. O custo inclui a cobertura das bordas e do motor partido, que recompõe o dicionário de DNA e descartaria seus metadados. Seu mapa de papéis só é fornecido quando há células e pode estar vazio. `app/ponto/motor_calculo_v2.py:518-550`, `app/ponto/turnos.py:1613-1616,1642-1647,1902`.
-
-Uma carga centralizada dos donos na porta de `parear_turnos`, delegando uma única vez ao corpo puro, evita a dependência de cada chamador, porém aumenta queries e altera o contrato público de pureza. `app/ponto/turnos.py:1214-1217`, `app/escala/alimentacao.py:107-163,240-298`. Viabilidade de desempenho e REDs [nao verificado].
-
-A sonda deve usar `autoridade_do_periodo`, observar os fechos declarados pela função real `turnos_via_autoridade`, cruzá-los com os períodos efetivamente calculados e com o histórico correspondente. `app/ponto/services/espelho.py:1029,1222-1229`, `app/ponto/motor_calculo_v2.py:578-579,3011,3045-3051`. A ocorrência em TXT exige conferir o registro vigente e sua matrícula internamente, publicando apenas IDs e contagens. `app/folha/export.py:668-704,1120-1125`. Impacto real [nao verificado].
-
-_4874 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4875 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

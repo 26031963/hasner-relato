@@ -1305,6 +1305,14 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 08:19 APP-MENSAGENS-MSG-0 c14 be39b9978 = diff da c13 recomposto sobre a main c9cb5068b, arvore a7dea9a61; inteira_c14 e leitura final no ar.
 - 08:19 PRE-APROVADO cancelar job superado: 1219080757_9814b1a7 (inteira_c13, arvore que nao pousa), obra APP-MENSAGENS-MSG-0, log logs/APP-MENSAGENS-MSG-0/inteira_c13/suite.log.
 - 08:19 superado APP-MENSAGENS-MSG-0 inteira_c13/r.rc (08:19 rc=71): cancelada pela sessao, vale a inteira_c14.
+- 08:23 colhido ABONO-LE-O-CATALOGO verif_a3/r.rc (08:22 rc=0): bloqueia 7, fila 6 (efeitos do cadastro contra cortes; efeito vazio; v6 em exportada; mensal misto; zero no cartao; faixa artificial no teste; folga com ausencia virando afastado).
+- 08:23 DESPACHO ABONO-LE-O-CATALOGO: mede_a3 -> sonda de leitura em prod; decisao dos 7 bloqueios pela lei viva -> Codex leitura.
+- 08:23 PRE-APROVADO cancelar job superado: 1219081549_ba70a841 (inteira_a3), obra ABONO-LE-O-CATALOGO, log logs/ABONO-LE-O-CATALOGO/inteira_a3/suite.log.
+- 08:23 superado ABONO-LE-O-CATALOGO inteira_a3/r.rc (08:23 rc=71): cancelada pela sessao, a a3 tem 7 bloqueios.
+- 08:26 colhido ABONO-LE-O-CATALOGO mede_a3/r.rc (08:23 rc=0): cadastro vivo ja diz DESCONTA para saida_antecipada, suspensao e atraso (so o dicionario congelado difere); 0 empresas entregues em 10, 11, 12 e 01; decisao do Codex andando.
+- 08:26 APP-MENSAGENS-MSG-0: leitura final da c14 APROVOU com a fila 5 sem numero; medi (logs/APP-MENSAGENS-MSG-0/sonda_fila5/): 192 pendentes com origem encerrada receberiam recusa no app, 137 dos ultimos 30 dias; na main o texto e gravado. Regressao com dado real = bloqueia; pouso_c14 NAO larga; abre c15.
+- 08:26 PRE-APROVADO cancelar job superado: 1219081919_be39b997 (inteira_c14), obra APP-MENSAGENS-MSG-0, log logs/APP-MENSAGENS-MSG-0/inteira_c14/suite.log.
+- 08:26 DESPACHO APP-MENSAGENS-MSG-0: c15 (pendente de origem encerrada volta a receber o texto) -> Codex construtor.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
