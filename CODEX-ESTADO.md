@@ -1,7 +1,278 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 15:58** · publicado em **19/12/2026 15:58** (UTC-3)
+> Ultima resposta processada: **19/12/2026 15:59** · publicado em **19/12/2026 16:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 15:59 · sessao 7a75f46a292f · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutantes e suite | onde: app/core/live_cell.py:23
+
+## Entrega
+
+- **D1.** Registro exige ação RBAC. O despachante consulta `tem_acao` antes do renderizador e devolve 403 vazio na recusa. `app/core/live_cell.py:14-30`
+- **D2.** `colab-status` declara `ver_painel_situacional`, conforme a tela hospedeira. `app/colaboradores/painel_cell.py:74`, `app/colaboradores/views.py:2726`
+- **D3.** Removidos o renderizador órfão `ultimas-batidas` e seu import. O template `_d2_feed.html` permanece por ter leitor em `app/core/views.py:1158`. Censo no hash confirma o único `data-cell` em `app/templates/colaboradores/partials/_ps_linha.html:1`.
+- **D4.** Preservada `montar_linha_colab`. Os testes existentes consultam diretamente a função, conforme `app/colaboradores/tests/test_led_pelo_juiz.py:67`, `app/colaboradores/tests/test_o200c_raio_de_um_sitio.py:148` e `app/colaboradores/tests/test_o200_pino_geo_le_o_juiz.py:115`.
+- **D5.** Seis testes novos, com relógio congelado, cobrindo os casos solicitados. `app/core/tests/test_live_cell_exige_acao.py:14-77`
+
+A catraca L-085 também dependia do módulo excluído. Retirei seus dois registros obsoletos e transferi os testes de sensibilidade para o leitor vivo `dashboard_dados`. `app/ponto/tests/test_contract_no_batida_date.py:427-453`
+
+**Prova executada.** `python3 -m py_compile` retornou rc 0 nos cinco arquivos Python alterados ou criados. Ambos os mutantes passaram em `git apply --check --recount --unidiff-zero`. Suite, RED e morte efetiva dos mutantes [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/core/live_cell.py::register, testemunha=colaboradores/mixins.py::tem_acao, RED=app/core/tests/test_live_cell_exige_acao.py, quem-mais-le=censo D3/D4, juizes novos=0, padrao=Policy Enforcement Point
+
+## Mutantes
+
+**M1 — Retirar a cobrança do despachante.** Deve produzir 200 onde os testes exigem 403, em `app/core/tests/test_live_cell_exige_acao.py:33`, `:40` e `:46`. [nao verificado]
+
+```diff
+diff --git a/app/core/live_cell.py b/app/core/live_cell.py
+--- a/app/core/live_cell.py
++++ b/app/core/live_cell.py
+@@ -7 +7 @@
+-from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseForbidden
++from django.http import HttpResponse, HttpResponseBadRequest
+@@ -10,2 +9,0 @@
+-from colaboradores.mixins import tem_acao
+-
+@@ -27,3 +25 @@
+-    acao, fn = registro
+-    if not tem_acao(request.user, acao):
+-        return HttpResponseForbidden()
++    _, fn = registro
+```
+
+**M2 — Trocar a ação pela de outra tela.** `test_so_a_acao_do_painel_libera_a_linha` deve falhar na primeira requisição, recebendo 403 em vez de 200. `app/core/tests/test_live_cell_exige_acao.py:46-48` [nao verificado]
+
+```diff
+diff --git a/app/colaboradores/painel_cell.py b/app/colaboradores/painel_cell.py
+--- a/app/colaboradores/painel_cell.py
++++ b/app/colaboradores/painel_cell.py
+@@ -74 +74 @@
+-@register('colab-status', 'ver_painel_situacional')
++@register('colab-status', 'ver_dashboard_gestao')
+```
+
+Demais motivos esperados do RED, pendentes de execução pelo Code.
+
+| Teste | Mutação que deve fazê-lo falhar | [nao verificado]
+|---|---|
+| `:56` | Restaurar o registro de `ultimas-batidas`, contrariando o 400 esperado. |
+| `:62` | Introduzir ação válida como argumento padrão ou aceitar ação vazia. |
+| `:69` | Registrar somente a função ou declarar ação inexistente no RBAC. |
+
+## Diff da cura
+
+```patch
+diff --git a/app/colaboradores/painel_cell.py b/app/colaboradores/painel_cell.py
+--- a/app/colaboradores/painel_cell.py
++++ b/app/colaboradores/painel_cell.py
+@@ -74 +74 @@
+-@register('colab-status')
++@register('colab-status', 'ver_painel_situacional')
+diff --git a/app/core/apps.py b/app/core/apps.py
+--- a/app/core/apps.py
++++ b/app/core/apps.py
+@@ -10 +9,0 @@
+-        from core import cell  # noqa: F401
+diff --git a/app/core/cell.py b/app/core/cell.py
+deleted file mode 100644
+--- a/app/core/cell.py
++++ /dev/null
+@@ -1,20 +0,0 @@
+-import datetime
+-from core.live_cell import register, render_cell
+-from ponto.models import Batida, AlertaGeofence
+-
+-
+-@register('ultimas-batidas')
+-def cell_ultimas_batidas(request, ident):
+-    hoje = datetime.date.today()
+-    ultimas_batidas = list(
+-        Batida.objects.filter(timestamp__date=hoje)
+-        .select_related('colaborador', 'colaborador__posto')
+-        .order_by('-timestamp')[:30]
+-    )
+-    geofence_hoje = set(
+-        AlertaGeofence.objects.filter(batida__timestamp__date=hoje, obsoleto_em__isnull=True)
+-        .values_list('batida_id', flat=True)
+-    )
+-    for b in ultimas_batidas:
+-        b.tem_geofence = b.pk in geofence_hoje
+-    return render_cell('core/_d2_feed.html', {'ultimas_batidas': ultimas_batidas})
+diff --git a/app/core/live_cell.py b/app/core/live_cell.py
+--- a/app/core/live_cell.py
++++ b/app/core/live_cell.py
+@@ -1,24 +1,32 @@
+ """
+ live-cell — resolvedor universal de celulas vivas.
+ Cada celula tem um endereco "tipo:id". Um renderizador por tipo devolve o HTML
+-do fragmento daquela celula. Registrar tipo novo = registrar um renderizador.
++do fragmento daquela celula. Registrar tipo novo exige declarar a acao RBAC.
+ Transporte (polling escalonado) e do lado do cliente; aqui so resolve o fragmento.
+ """
+-from django.http import HttpResponse, HttpResponseBadRequest
++from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseForbidden
+ from django.template.loader import render_to_string
+ 
++from colaboradores.mixins import tem_acao
++
+ _RENDERERS: dict = {}
+ 
+-def register(tipo):
++def register(tipo, acao):
++    if not isinstance(acao, str) or not acao.strip():
++        raise TypeError('a celula viva exige uma acao RBAC')
++
+     def deco(fn):
+-        _RENDERERS[tipo] = fn
++        _RENDERERS[tipo] = (acao, fn)
+         return fn
+     return deco
+ 
+ def live_cell(request, tipo, ident):
+-    fn = _RENDERERS.get(tipo)
+-    if fn is None:
++    registro = _RENDERERS.get(tipo)
++    if registro is None:
+         return HttpResponseBadRequest(f"celula desconhecida: {tipo}")
++    acao, fn = registro
++    if not tem_acao(request.user, acao):
++        return HttpResponseForbidden()
+     html = fn(request, ident)
+     if html is None:
+         return HttpResponse(status=204)  # nada a mostrar
+diff --git a/app/ponto/tests/test_contract_no_batida_date.py b/app/ponto/tests/test_contract_no_batida_date.py
+--- a/app/ponto/tests/test_contract_no_batida_date.py
++++ b/app/ponto/tests/test_contract_no_batida_date.py
+@@ -199,10 +199,6 @@
+ E | contexto_detalhe | 1,2 | timestamp__date__gte=geo_de | Janela civil da evidência de GPS no detalhe.
+ E | contexto_detalhe | 1,2 | timestamp__date__lte=geo_ate | Janela civil da evidência de GPS no detalhe.
+ 
+-@ core/cell.py | core
+-E | cell_ultimas_batidas | 1 | timestamp__date=hoje | Contador civil de marcações e alertas da tela de hoje.
+-E | cell_ultimas_batidas | 1 | batida__timestamp__date=hoje | Contador civil de marcações e alertas da tela de hoje.
+-
+ @ core/esteira_vigia.py | core
+ P | instante_de_ontem | 1 | quando.date() | Escolhe o relógio fixo da suíte pelo dia anterior. [nao verificado]
+ 
+@@ -437,22 +433,24 @@
+                          f'Sítios sem registro: {novos}\nRegistros obsoletos: {obsoletos}')
+ 
+     def test_mutante_novo_em_funcao_registrada(self):
+-        arquivo = 'core/cell.py'
++        arquivo = 'core/views.py'
+         fonte = _fonte(arquivo).replace(
+-            '    hoje = datetime.date.today()',
+-            '    hoje = datetime.date.today()\n    Batida.objects.filter(timestamp__date=hoje)')
++            '    ultimas = list(',
++            '    Batida.objects.filter(timestamp__date=hoje)\n    ultimas = list(')
+         registrados = {chave: dados for chave, dados in ALLOWLIST.items() if chave[0] == arquivo}
+         novos, obsoletos = _diferencas(_sitios(arquivo, fonte), registrados)
+         self.assertEqual((len(novos), obsoletos), (1, []))
+-        self.assertIn('cell_ultimas_batidas [2] timestamp__date=hoje', novos[0])
++        self.assertIn('dashboard_dados [2] timestamp__date=hoje', novos[0])
+ 
+     def test_mutante_registro_obsoleto_na_mesma_funcao(self):
+-        arquivo = 'core/cell.py'
+-        fonte = _fonte(arquivo).replace('batida__timestamp__date=hoje, ', '')
++        arquivo = 'core/views.py'
++        fonte = _fonte(arquivo).replace(
++            'geo = set(AlertaGeofence.objects.filter(batida__timestamp__date=hoje, ',
++            'geo = set(AlertaGeofence.objects.filter(')
+         registrados = {chave: dados for chave, dados in ALLOWLIST.items() if chave[0] == arquivo}
+         novos, obsoletos = _diferencas(_sitios(arquivo, fonte), registrados)
+         self.assertEqual((novos, len(obsoletos)), ([], 1))
+-        self.assertIn('cell_ultimas_batidas [1] batida__timestamp__date=hoje', obsoletos[0])
++        self.assertIn('dashboard_dados [1] batida__timestamp__date=hoje', obsoletos[0])
+ 
+     def test_mutante_localdate_terminal_com_apelido_de_modulo(self):
+         fonte = """
+diff --git a/app/core/tests/test_live_cell_exige_acao.py b/app/core/tests/test_live_cell_exige_acao.py
+new file mode 100644
+--- /dev/null
++++ b/app/core/tests/test_live_cell_exige_acao.py
+@@ -0,0 +1,77 @@
++"""A celula viva cobra a acao da tela que entrega a mesma linha."""
++from unittest.mock import patch
++
++from django.contrib.auth.models import Permission, User
++from django.test import TestCase
++from django.urls import reverse
++from freezegun import freeze_time
++
++from colaboradores import painel_cell
++from colaboradores.models import Colaborador, Empresa
++from core.live_cell import _RENDERERS, register
++
++
++@freeze_time('2026-12-19 15:00:00')
++class LiveCellExigeAcaoTest(TestCase):
++    @classmethod
++    def setUpTestData(cls):
++        empresa = Empresa.objects.create(razao_social='EMPRESA CELULA VIVA', cnpj='45723174000114')
++        cls.alvo = Colaborador.objects.create(
++            cpf='[cpf]', nome='COLABORADOR ALVO', empresa=empresa, situacao='ativo')
++        cls.comum = User.objects.create_user(username='[cpf]')
++        Colaborador.objects.create(cpf='[cpf]', nome='COLABORADOR LEITOR',
++                                   empresa=empresa, usuario=cls.comum, perfil='colaborador',
++                                   deve_trocar_senha=False)
++        cls.leitor = User.objects.create_user(username='leitor-situacional')
++        cls.acao_painel = Permission.objects.get(
++            content_type__app_label='colaboradores', codename='rbac_ver_painel_situacional')
++        cls.acao_dashboard = Permission.objects.get(
++            content_type__app_label='colaboradores', codename='rbac_ver_dashboard_gestao')
++        cls.leitor.user_permissions.add(cls.acao_painel)
++        cls.url = reverse('core:live_cell', args=['colab-status', cls.alvo.pk])
++
++    def test_anonimo_recebe_403_vazio_antes_de_renderizar(self):
++        with patch.object(painel_cell, 'montar_linha_colab', wraps=painel_cell.montar_linha_colab) as montar:
++            resposta = self.client.get(self.url)
++        self.assertEqual(resposta.status_code, 403)
++        self.assertEqual(resposta.content, b'')
++        montar.assert_not_called()
++
++    def test_colaborador_sem_acao_recebe_403_vazio(self):
++        self.client.force_login(self.comum)
++        resposta = self.client.get(self.url)
++        self.assertEqual(resposta.status_code, 403)
++        self.assertEqual(resposta.content, b'')
++
++    def test_so_a_acao_do_painel_libera_a_linha(self):
++        self.client.force_login(self.leitor)
++        self.assertContains(self.client.get(self.url), self.alvo.nome, status_code=200)
++
++        # Uma acao real de outra tela nao autoriza esta celula.
++        self.leitor.user_permissions.set([self.acao_dashboard])
++        resposta = self.client.get(self.url)
++        self.assertEqual(resposta.status_code, 403)
++        self.assertEqual(resposta.content, b'')
++
++    def test_tipo_desconhecido_e_celula_orfa_recebem_400(self):
++        for tipo in ('desconhecido', 'ultimas-batidas'):
++            with self.subTest(tipo=tipo):
++                resposta = self.client.get(reverse('core:live_cell', args=[tipo, self.alvo.pk]))
++                self.assertContains(resposta, f'celula desconhecida: {tipo}', status_code=400)
++
++    def test_registro_sem_acao_levanta_type_error(self):
++        with self.assertRaises(TypeError):
++            register('sem-acao')
++        for acao in (None, '', ' '):
++            with self.subTest(acao=acao), self.assertRaises(TypeError):
++                register('sem-acao', acao)
++
++    def test_todo_tipo_registrado_tem_acao_no_catalogo_rbac(self):
++        self.assertTrue(_RENDERERS)
++        for tipo, registro in _RENDERERS.items():
++            with self.subTest(tipo=tipo):
++                self.assertIsInstance(registro, tuple, f'{tipo} deve declarar sua acao')
++                acao, _ = registro
++                self.assertTrue(Permission.objects.filter(
++                    content_type__app_label='colaboradores', codename='rbac_' + acao).exists(),
++                    f'{tipo} declara acao ausente do RBAC: {acao}')
+```
+
+Base conferida em `90bcd7bdb85cdee424a6551a0170cd1636ad5d2d`. Entrega escrita na cópia autorizada.
 
 ## 19/12 15:58 · sessao 8316fb3ad3c1 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -1678,89 +1949,4 @@ Há também uma incompatibilidade a resolver na D1. O F17 exige chamada a `Regua
 
 Parei antes de qualquer edição. Cura, REDs, mutantes e suite [nao verificado]. [nao verificado]
 
-## 19/12 14:55 · sessao 9404a76309b1 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o DESENHO, reconferir o aval e seguir a fatia | onde: app/ponto/services/justificativa.py:222
-
-## DIVERGENCIA — 1 ponto
-
-**A expressão “deixando intacta a origem [...] de outro modulo” contraria o código vivo e o aval anterior.**
-
-- **Código vivo.** A linha 222 chama `retratar` para qualquer origem viva, independentemente do módulo. A restrição da linha 223 governa exclusivamente a busca das cobranças adicionais. (`app/ponto/services/justificativa.py:222-229`).
-- **Lei JUSTIFICATIVA-ENCERRA-ORIGEM.** A aprovação é o fato que encerra o chamado de origem pela porta canônica, dentro do mesmo atomic. (`app/docs/BACKLOG.md:1235`).
-- **Aval RESPOSTAS-2910-1230, item 2.** A decisão registrada confirma expressamente o encerramento do chamado de origem pela sua porta. (`app/docs/RELATO-ARQUIVO.md:49131`; `app/docs/PROMPTS.md:1616`; `app/ponto/services/justificativa.py:190-200`).
-
-Há inclusive um teste que exige o encerramento do envelope vivo, cujo módulo é `justificativa_colab`, juntamente com a cobrança ligada. (`app/ponto/tests/test_envio_justificativa_unico.py:607-613`).
-
-**DECIDIDO PELA LEI** JUSTIFICATIVA-ENCERRA-ORIGEM e RESPOSTAS-2910-1230 item 2. Preservar a retratação da própria origem viva, sujeita às guardas existentes, independentemente do módulo.
-
-**Correção proposta do DESENHO:**
-
-> As duas portas de envio escrevem pelo mesmo serviço. A aprovação submete a origem viva à retratação e, na fatia seguinte, passa a alcançar também as cobranças vivas do turno, do mesmo colaborador e dia canônico, vinculadas à justificativa, independentemente do módulo ou estado da origem, respeitando as retenções existentes e preservando a origem histórica já encerrada no encerramento direto.
-
-Fundamento da correção em `app/ponto/services/justificativa.py:16-26,189-229` e `app/docs/BACKLOG.md:1235`.
-
-## NOTA
-
-### 1. Conferência dos fundamentos do aval
-
-| Referência | Conferência |
-|---|---|
-| V1 `LIBERA-B3-APP-MSG0-1912-1350` | Confere com o identificador do rearme. `logs/sessao/disjuntor.log:20813`. |
-| V1 vermelho em um ponto | Confere com o laudo fornecido. `x_2_conferencia_do_v1.md:1-5`. |
-| Rearme às 13:55 | Confere, registrado às 13:55:04. `logs/sessao/disjuntor.log:20813`. |
-| Pouso `e3b107e69`, 14:12 | Confere com o registro do deploy. `logs/APP-MENSAGENS-MSG-0/PROXIMO.md:2`. |
-| Commit da c22 `322468100` | Confere com `app/docs/RELATO.md:1563` e `logs/APP-MENSAGENS-MSG-0/inteira_c22/r.rc:1`. |
-| Árvore `0a9fab79beef16ac929359534f32ba719674860f` | Confere com a declaração do opus. `logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:1-4`. |
-| Inteira verde, 20.944 testes | Confere. `logs/APP-MENSAGENS-MSG-0/inteira_c22/r.rc:1`; `logs/APP-MENSAGENS-MSG-0/inteira_c22/suite.log:9675-9677`. |
-| Verificador sem bloqueios, uma fila | Confere. `logs/APP-MENSAGENS-MSG-0/verif_c22/r.md:1`. |
-| Opus APROVADO, zero bloqueios | Confere. `logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:1-6`. |
-| `justificativa.py:222` | Referência correta à retratação da origem viva. `app/ponto/services/justificativa.py:222`. |
-| Lei escritor único | Existe e é reconhecida pelo B3. `CLAUDE.md:26-28`; `bin/disjuntor.py:155`. |
-| PAREI só em lei ou `!` | Confere. `CLAUDE.md:189-203,232`. |
-
-A identidade criptográfica entre o commit da c22, sua árvore e o HEAD completo da cópia permanece [nao verificado]. O registro externo do V2 às 14:30 também permanece [nao verificado], pois os recibos foram coletados às 14:20. [nao verificado]
-
-### 2. DESENHO frente ao código vivo
-
-**Escritor único do envio — já cumprido.**
-
-- App chama `enviar_justificativa_colaborador`. (`app/api/views.py:1936-1940`).
-- Web por dia e por entrada chama o mesmo serviço. (`app/ponto/views.py:1589,1618-1642`).
-- O serviço grava a justificativa e delega o vínculo à porta `apontar_justificativa`. (`app/ponto/services/justificativa.py:154-183`; `app/chamados/services/vinculos.py:81-90`).
-
-**Encerramento — situação por origem.**
-
-| Situação | Hoje | Fatia seguinte |
-|---|---|---|
-| Origem viva é a própria cobrança | Tenta retratá-la diretamente. | Preservar. |
-| Origem viva é o envelope | Tenta retratar o envelope e as cobranças elegíveis ligadas. | Preservar. |
-| Origem viva é outra cobrança de turno | O envio recusa a origem divergente. | Preservar a recusa contratada. |
-| Origem encerrada é envelope | Pula a retratação direta, mas examina as cobranças ligadas. | Preservar. |
-| Origem encerrada é cobrança ou outro módulo | Pula a origem e também o laço das cobranças ligadas. | Estender o alcance às cobranças elegíveis. |
-| Origem viva é de outro módulo, distinto do envelope | Tenta retratar a própria origem, mas não percorre as cobranças ligadas. | Preservar a tentativa sobre a origem e estender o alcance às cobranças elegíveis. |
-
-Fontes da matriz: `app/ponto/services/justificativa.py:139-144,163-183,215-229`.
-
-As cobranças adicionais devem conservar os filtros existentes de colaborador, dia canônico, ponteiro para a mesma justificativa, `VIVOS` e `COBRANCAS_DO_TURNO`, cujo catálogo contém `turno_aberto` e `batida_ausente`. (`app/ponto/services/justificativa.py:16-26,225-227`; `app/chamados/catalogo/modulos.py:83`; `app/chamados/catalogo/motor.py:24`).
-
-A retratação pode ser recusada pelas guardas da premissa, das perguntas, da justificativa alheia e da competência entregue. (`app/chamados/models.py:737-745`; `app/chamados/reconciliador.py:442-468,591-606`).
-
-A preservação da origem encerrada deve ser entendida no encerramento direto. A materialização retroativa possui cascata própria, que pode promover um chamado `resolvido` para `fechado`. (`app/ponto/services/justificativa.py:232-244,737-751`; `app/chamados/models.py:1830-1846`).
-
-### 3. Fatia seguinte — cabe na obra
-
-**DECIDIDO PELA LEI** do escritor único e do saldo de ESTRUTURA. A fatia pode seguir após corrigir o DESENHO. (`CLAUDE.md:26-30,168-170`).
-
-- Estender o laço de cobranças ligadas aos casos residuais autorizados, pela mesma unidade `retratar`.
-- Devolver a quantidade efetiva de encerramentos e somá-la ao contador da materialização. Hoje, dois encerramentos podem produzir um único `True` e incrementar apenas uma unidade. (`app/ponto/services/justificativa.py:222-229,752-762`).
-- Corrigir a docstring, pois uma origem encerrada pode coexistir com cobranças que ainda serão encerradas. (`app/ponto/services/justificativa.py:190-206,222-229`).
-- Preservar as travas, retenções e provas pelas portas reais. (`app/ponto/services/justificativa.py:215,328-329,405`; `app/chamados/models.py:3301-3333`; `CLAUDE.md:22-23,165`).
-
-O opus também registra o caso de um **envelope novo** ligado a uma justificativa cuja origem histórica está encerrada. Uma extensão restrita a `COBRANCAS_DO_TURNO` ainda deixaria esse envelope fora do laço. Deve constar expressamente na delimitação da fatia. (`logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:56-57`; `app/ponto/tests/test_envio_justificativa_unico.py:434-475`).
-
-A medida de 171 pendentes expostas em 57 colaboradores consta dos anexos. A incidência efetiva do defeito de contagem e a quantidade de origens vivas de outros módulos permanecem [nao verificado]. (`logs/APP-MENSAGENS-MSG-0/PROXIMO.md:17`; `logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:56-57`).
-
-**Conclusão:** corrigir a única divergência do DESENHO pela lei escrita, reconferir o aval e continuar a obra. A correção dispensa nova pergunta de lei, conforme `CLAUDE.md:196-203,221-225`.
-
-_5075 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5076 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
