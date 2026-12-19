@@ -1,7 +1,244 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 08:09** · publicado em **19/12/2026 08:10** (UTC-3)
+> Ultima resposta processada: **19/12/2026 08:17** · publicado em **19/12/2026 08:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 08:17 · sessao b2fda29eeade · APP-MENSAGENS-MSG-0 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: fechar o instante da lavra aninhada e certificar REDs, mutantes e tetos | onde: app/chamados/reconciliador.py:1105
+
+**Resultado da verificação estática da c12 e da c13.** Os dois bloqueios descritos no contrato da c11 têm cura no caminho examinado. A certificação executável permanece [nao verificado]. `app/chamados/reconciliador.py:1177-1208`.
+
+O material recebido termina durante x_2. A íntegra de x_5, x_6, x_7, x_8 e x_9 está indisponível. A comparação individual com as filas anteriores e a confirmação independente do hash Git ficam [nao verificado].
+
+## 1. Corridas da c10 contra a c12
+
+Reprodução por leitura do código e dos intercaladores existentes, com B representando `batida_ausente`.
+
+| Corrida | Caminho na c12 | Resultado estático |
+|---|---|---|
+| B encerrado nas duas leituras, Empresa muda corte de 21 para 28 | Adquire C, relê B, carrega Empresa atualizada e pergunta novamente pelo piso. | Recusa antes de `abrir`. `app/chamados/reconciliador.py:1055-1057,1178-1184`. |
+| B encerrado nas duas, nasce ausência integral pendente | Relê B sob C e consulta novamente a ausência para cobrança. | Recusa. `app/chamados/reconciliador.py:1071-1072,1180-1184`. |
+| B encerrado, veto muda durante lavra concluída | Callback registra tentativa, B é reclassificado e os vetos são consultados novamente. | Recusa. `app/chamados/reconciliador.py:1190-1208`. |
+| B encerrado, veto muda durante lavra que levanta exceção | Callback antecede a chamada ao cartório. A exceção é capturada e a tentativa permanece registrada. | Recusa pelo mesmo caminho posterior. `app/chamados/reconciliador.py:897-912,1197-1208`. |
+| Controle sem mudança de veto | Revalidação permite prosseguir até a porta de renascimento. | Renascimento permitido. `app/chamados/reconciliador.py:1182-1221`. |
+
+Os quatro REDs observam os fatos correspondentes, inclusive renascimento intermediário que tenha sido fechado novamente. `app/chamados/tests/test_emissao_reemite_c2.py:526-545,635-735`.
+
+**Resta autorização anterior à trava?** Entre os sete vetos da função `_vetada`, a passagem ordinária de emissão recebe nova autorização. Existem duas guardas anteriores à aquisição de C fora dessa função, a situação ativa e a cerca dos intervalos. A cerca também possui memo na pergunta. Essa disposição já existia na main fornecida. `app/chamados/reconciliador.py:937-957,1023-1024,1151-1154`.
+
+O contraexemplo dessa classe é uma mudança da situação de ativo para afastado entre a primeira leitura e a aquisição de C. A porta de nascimento recusa desligado e o renascimento exige ativo. A guarda inicial de ativo continua fora da revalidação local. `app/chamados/models.py:1001-1004,1105-1107` e `app/chamados/services/trilha_reabertura.py:8-15`. Mudança de classe em relação a x_6 [nao verificado].
+
+## 2. Troca da instância de colaborador
+
+A substituição por `nonlocal colab` funciona para os consumidores locais.
+
+| Consumidor | Instância lida |
+|---|---|
+| `_reguas` | A instância vigente quando `next()` executa o corpo do gerador. `app/chamados/reconciliador.py:1044,1048-1055,1126`. |
+| `_outra_cobranca_responde` | A instância vigente na chamada. `app/chamados/reconciliador.py:1156-1172`. |
+| `_ctx_c2` | A instância passada explicitamente no momento da chamada. `app/chamados/reconciliador.py:1194`. |
+| `_chave_c2` | Módulo e data em texto, independentes da identidade do objeto. `app/chamados/reconciliador.py:1038`. |
+
+O leitor da régua carrega o vínculo por PK e data. O veto de escore lê o vínculo carregado. A ausência também pesquisa pelo colaborador no banco. `app/escala/servico_jornada.py:40-66`, `app/escala/regua_defesa.py:552-560`, `app/ponto/turnos.py:2642-2647`.
+
+Há memo associado à identidade do colaborador em outros consumidores. A nova instância pode chegar fria ao cartório, enquanto `p.disputa.colaborador` conserva a instância do mapa original. O custo dessa separação precisa entrar na medição. `app/chamados/juizes.py:1269-1292,1349-1370`, `app/chamados/reconciliador.py:1987-1992`.
+
+**FILA 1 — colaborador ausente na releitura.**
+
+O registro de C admite registrar um PK sem linha correspondente. Se o dono desaparecer, `.get()` levanta `DoesNotExist`. Na main, a consulta de B seguida da ausência de protestos podia devolver `False`. O laço de reate e a emissão imediata capturam a exceção. A incidência desse desaparecimento nas portas de produção permanece [nao verificado]. `app/chamados/services/trava_do_colaborador.py:39-41,135-143`, `app/chamados/reconciliador.py:1055,1083-1087,1142,1990-1995`, `app/chamados/services/disputa_emissao.py:496-511`.
+
+## 3. Parcial antes e depois da trava
+
+A dispensa antes da trava tem alcance preciso.
+
+- Fora de julgamento em curso, a parcial continua sendo perguntada na recusa inicial.
+- Dentro de julgamento em curso, com C ainda ausente, a consulta é adiada.
+- Se B permanece encerrado ou ausente, `_vetada(False, reler_dono=True)` consulta a parcial sob C.
+- Se B estava vivo e a tentativa de lavra o encerra, a segunda classificação também conduz à consulta da parcial.
+
+`app/chamados/reconciliador.py:1092-1111,1178-1186,1194-1208`.
+
+Com B inequivocamente identificado e seus escritores respeitando C, o caminho ordinário de costura que vira emissão passa pela pergunta da parcial. A ressalva de identificação de B está no item seguinte.
+
+## 4. Subquery e definição de `_ex`
+
+O modelo tem ordenação padrão `-criado_em`. Tanto `.first()` quanto a Subquery limitada a uma linha conservam essa ordenação. Sem B, a Subquery entrega `NULL`, fora de `VIVOS`. `app/chamados/models.py:120`, `app/chamados/reconciliador.py:1141-1148`, `app/chamados/catalogo/motor.py:24`.
+
+`_ex` está definido em todos os ramos que o leem. O ramo pretravado inicial usa `_dono.status_c2`. As duas releituras que usam `_ex` atribuem a variável imediatamente antes. `app/chamados/reconciliador.py:1141-1148,1180-1181,1202-1203`.
+
+**FILA 2 — empate de B com estados diferentes.**
+
+Contraexemplo concreto:
+
+- Dois chamados com a mesma chave e o mesmo `criado_em`.
+- Um vivo e outro encerrado.
+- A Subquery escolhe o vivo e dispensa os vetos de emissão.
+- O `.first()` de `abrir` pode escolher o encerrado e tentar renascê-lo.
+
+O empate carece de desempate por PK. A main já tinha ordenação ambígua, mas a c12 introduz outra forma de consulta, cujo plano pode resolver o empate diferentemente. A existência desse empate exato produzido no acervo está [nao verificado]. `app/chamados/models.py:81,120,1005-1024`, `app/chamados/reconciliador.py:1141-1143`.
+
+## 5. Savepoint e integridade da batida
+
+### SQL na releitura posterior
+
+O bloqueio específico da c10 fecha estruturalmente.
+
+No ramo pretravado de costura, o `atomic()` envolve a classificação, a nova autorização e D1 posteriores à lavra. Uma exceção SQL que sai desse bloco desfaz seu savepoint antes de chegar ao tratador do reate. Nos demais ramos, o `atomic()` exterior contém esse SQL. `app/chamados/reconciliador.py:1177,1201-1208`.
+
+O RED injeta `SELECT 1/0`, exige receber a exceção com a transação em `INTRANS` e verifica aprovação e batida persistidas. `app/chamados/tests/test_emissao_reemite_c2.py:736-817`.
+
+### SQL anterior à releitura
+
+A classe transacional anterior permanece.
+
+Contraexemplo: na costura pretravada, o SELECT inicial de `_ctx_c2` falha, a exceção é capturada dentro da função e o SQL seguinte encontra uma transação abortada. O savepoint posterior ainda não existia. A mesma deficiência alcançava a main pelas consultas do contexto. `app/chamados/reconciliador.py:883-912,1176-1177,1194-1201`.
+
+Uma falha desse tipo durante aprovação pode impedir as consultas posteriores e provocar rollback da batida e da aprovação. O `except` do signal, sozinho, não recupera uma transação PostgreSQL abortada. `app/ponto/signals.py:246-257`, `app/ponto/services/justificativa.py:362-397`.
+
+O novo SQL posterior está isolado. Uma regressão transacional efetivamente produzida pela c11 ou c12 antes dele permanece [nao verificado]. O saldo anterior registrado em x_10 conserva sua classe.
+
+## 6. Custo
+
+Os tetos continuam **224 e 32** na fonte. `app/ponto/tests/test_selo_chokepoint_escrita.py:291,296`.
+
+Conta estática por passagem do C2, em relação à main fornecida:
+
+| Caminho | Delta |
+|---|---:|
+| Batida sem passagem pelo C2 | 0 |
+| Recusa barata pelo protesto | 0 |
+| Costura estável com C preexistente | −1 SELECT de protestos |
+| Costura estável sem C preexistente, dentro de transação | +3 comandos SQL líquidos |
+| Emissão sem C preexistente | Trava +1, B +1, dono +1, atomic +2, D1 +1 ou +2, além dos vetos repetidos |
+| Tentativa de lavra na costura pretravada | Releitura +1, savepoint/release +2, autorização adicional se B deixou de estar vivo |
+
+`app/chamados/reconciliador.py:1055,1083-1087,1141-1149,1162-1208`.
+
+A Subquery substitui a consulta inicial de B por uma consulta que também entrega o dono. O caminho estável dispensa o savepoint adicional.
+
+Os totais efetivos da batida comum, a eventual perda de aproveitamento de memo, os 224, os 32 e o contador de `on_commit` permanecem [nao verificado]. Os selos relevantes estão em `app/ponto/tests/test_selo_chokepoint_escrita.py:343-354,404-414,501-534`.
+
+## 7. Qualidade dos testes da c11 e c12 [nao verificado]
+
+Os REDs prendem a regra com testemunhas específicas.
+
+- Piso e ausência alterados enquanto outra conexão aguarda C. `app/chamados/tests/test_emissao_reemite_c2.py:376-424,635-676`.
+- Mudança do veto durante lavra, inclusive falha, com memo antigo de Empresa efetivamente instalado. `app/chamados/tests/test_emissao_reemite_c2.py:686-735`.
+- Erro SQL real e persistência da aprovação. `app/chamados/tests/test_emissao_reemite_c2.py:736-817`.
+- Parcial com primeiro julgamento, fato novo, falha depois de carimbar, lista sem fato novo e sem período. `app/ponto/tests/test_cobparc7_instante_do_ato.py:94-204`.
+
+No diff das voltas, o MORDE original do piso conserva a exigência de destino e ganha a exigência de estado vivo. A fixture recebeu adesão anterior. `app/chamados/tests/test_emissao_reemite_c2.py:63-85`.
+
+Esse MORDE isoladamente pode satisfazer sua asserção pela emissão interna do cartório seguida da costura. A c13 acrescenta outro MORDE que exige origem C2. `app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:90-104`.
+
+### Dublê de memória
+
+O novo `.get()` devolve deliberadamente o mesmo objeto antigo. O teste também simula ausência de outras cobranças, trava e contexto sem tentativa de lavra. Portanto, ele continua exercitando a fixture vizinha e a chegada à costura. Sua capacidade de detectar releitura vencida ou falha concorrente é limitada. As quatro asserções finais permanecem efetivas. `app/chamados/tests/test_e4b_c4v11_memoria.py:69-100,112-124`.
+
+Já os testes originais da obra sobre justificativa tiveram asserções alteradas em razão da mudança expressa de regra para eleição e envelope. `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:113`, `app/ponto/tests/test_justificativa_celula_c14.py:47`, `app/ponto/tests/test_justificativa_sem_pk_c15.py:83`.
+
+Execução dos REDs e morte dos mutantes [nao verificado].
+
+## 8. Janela de Empresa e régua
+
+Empresa e régua continuam tendo escritores independentes de C. `app/colaboradores/services/estrutura.py:18-22`, `app/colaboradores/services/vinculo.py:1086-1108`.
+
+A c12 melhora a atualidade da autorização pelo retrato sob C e pela repetição após a lavra. Permanece uma janela depois da última consulta até `abrir`, inclusive durante D1. A própria porta de nascimento também consulta novamente a régua. `app/chamados/reconciliador.py:1182-1209`, `app/chamados/models.py:1065-1069,1117-1120,1237-1246`.
+
+A ausência de estabilidade conjunta continua sendo da mesma classe prevista no contrato da c11. A duração efetiva dessa janela em relação à main está [nao verificado]. Nenhuma mudança de classe demonstrada.
+
+## 9. Instante da tentativa de lavra na c12
+
+### Fora de outro julgamento
+
+O transporte funciona no caminho ordinário. `_ctx_c2` captura o carimbo anterior e o relógio antes da chamada. `julgar_celula` recebe esse relógio, e a releitura posterior utiliza a ata atual com o par capturado. `app/chamados/reconciliador.py:894-899,1103-1109,1190-1194`.
+
+Se a lavra falha antes de gravar, a ata ainda disponível e o par anterior permanecem consultáveis, desde que a transação esteja utilizável. `app/chamados/reconciliador.py:908-912,1201-1205`.
+
+Se a célula inexistia, o callback registra `None` como anterior. O cartório retorna sem julgamento ao constatar ausência da célula. Uma emissão já classificada como tal encontra antes o veto da falta de protestos. `app/chamados/reconciliador.py:898,1083-1087`, `app/ponto/services/cartorio.py:2418-2420`.
+
+### FILA 3 — tentativa durante outro ato do cartório
+
+O par transportado é descartado sempre que existe algum `_tl.agora`, independentemente de o julgamento exterior conter o par colaborador-dia da tentativa. `app/chamados/reconciliador.py:1099-1109`.
+
+Contraexemplo concreto no ramo:
+
+1. O ato exterior julga A às 10h.
+2. C2 tenta julgar B às 10h05, com julgamento anterior às 8h e fato novo às 9h.
+3. A lavra de B grava 10h05 e restaura o contexto exterior.
+4. A releitura despreza `(8h, 10h05)`.
+5. `_ja_c2` procura B no mapa do ato de A e, ausente essa chave, devolve o carimbo novo de B.
+6. A parcial pergunta por fato novo no intervalo posterior a 10h05 até 10h. O resultado é lista, mesmo com fato novo às 9h.
+
+`app/ponto/services/cartorio.py:90-108,399-421,450-455,1108-1113,1263-1266`.
+
+A emissão real da fábrica alcança C2 dentro do cartório. Contudo, o caminho nominal da fábrica pergunta pela ata do mesmo dia já lavrada. A produção efetiva do cenário de lavra aninhada de outro dia ainda está [nao verificado]. `app/chamados/services/fabrica_da_celula.py:139-157,160-177`, `app/ponto/services/cartorio.py:1169-1174`.
+
+O contraexemplo é temporalmente incompatível com a contratação de transportar o par da tentativa pertinente. Classifico em fila pela falta de demonstração do produtor específico.
+
+### Dia de hoje e teto
+
+Para o mesmo instante, passar `agora` explicitamente conserva o cálculo de hoje, a conversão local e o teto do turno. O carimbo utiliza esse mesmo instante. `app/ponto/services/cartorio.py:2405-2417,2451-2456,2482-2485`, `app/ponto/portas/celula.py:1830-1837`.
+
+A captura passou para a borda imediatamente anterior à chamada. Uma virada de dia entre essa captura e o ponto onde a main obtinha o relógio pode produzir diferença de instante. Sua ocorrência e consequência concreta estão [nao verificado]. [nao verificado]
+
+Os casos de pré-adoção, nunca bateu e concordância descobertos pela lavra são recusas previstas pela autoridade vigente. `app/ponto/supra_juiz.py:385-388`, `app/ponto/services/cartorio.py:1513-1522`, `app/chamados/reconciliador.py:1083-1087`.
+
+Cobrança comprovadamente devida que a main emite e a c12 cala em produção [nao verificado].
+
+## 10. Classes
+
+| Classe | Resultado |
+|---|---|
+| Segundo juiz | Os sete vetos reutilizam seus predicados. D1 reutiliza C8, `motivos_atendidos` e `dia_do_fato`. `app/chamados/reconciliador.py:1047-1130,1156-1172`. |
+| Segundo escritor | A emissão segue por `abrir`, a costura por `reapontar_resolvedora` e a lavra pelo cartório. `app/chamados/reconciliador.py:899,1209-1221,1253`. |
+| Relógio fora da borda | A tentativa captura seu relógio na entrada. A seleção indevida do relógio exterior está na fila 3. `app/chamados/reconciliador.py:897-899,1105-1108`. |
+| Derivação paralela de dia | O novo leitor D1 utiliza o juiz de dia forte existente. A normalização anterior do dia continua presente. `app/chamados/reconciliador.py:1034,1171,1250`. |
+| Órfão deixado pela volta | Nenhum órfão de código novo demonstrado. O callback, o gerador e a variável de classificação têm consumidores. `app/chamados/reconciliador.py:1044,1126,1188-1208`. |
+
+**FILA 4 — comentário que ficou falso.**
+
+A mensagem de `_ctx_c2` promete que a falha na nomeação nunca impede o nascimento. Na c12, uma tentativa que falhou pode revelar alteração do veto e levar legitimamente à recusa. O próprio RED desse caso exige a recusa. A mensagem deve refletir essa possibilidade. `app/chamados/reconciliador.py:908-911,1197-1208`, `app/chamados/tests/test_emissao_reemite_c2.py:733-734`.
+
+## 11. c13
+
+### Asserções e premissas
+
+O diff x_13 conserva as asserções antigas dos quatro arquivos. A leitura dos cenários modificados confirma estes reforços.
+
+| Arquivo | Verificação |
+|---|---|
+| `test_c2_le_o_protesto_que_cobra.py` | Conserva contagem unitária e destino, acrescenta origem C2, estado vivo e ata lavrada. `app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:90-104`. |
+| `test_emissao_reata_orfa.py` | Conserva cardinalidade, trilha, dedup e rollback. O teste do cron agora exige sucesso da emissão inicial. `app/chamados/tests/test_emissao_reata_orfa.py:111-143,165-181,276-364`. |
+| `test_orfa_sem_candidato.py` | Conserva premissa morta e viva, alinhando a batida ao dia e verificando o universo de turnos abertos. `app/chamados/tests/test_orfa_sem_candidato.py:89-109,116-140`. |
+| `test_cobparc_v4_procedentes.py` | O caso positivo passa pela ata real e introduz fato novo reconhecido pelo juiz. Conserva as três respostas esperadas. `app/ponto/tests/test_cobparc_v4_procedentes.py:230-290`. |
+
+A contagem AST de exatamente 114 asserções originais, informada em x_15, está [nao verificado].
+
+### Isolamento da emissão lateral
+
+O isolamento permite testar a autorização do C2 depois da lavra real. Em produção, quando o cartório emite B primeiro, a chave do chamado coincide com a do C2. A releitura encontra B vivo e a porta `abrir` devolve o existente. `app/ponto/management/commands/detectar_ausencias.py:705-725`, `app/chamados/reconciliador.py:1038,1202-1221`, `app/chamados/models.py:1005-1024`.
+
+Não encontrei nesse cenário uma cobrança dupla ou calada causada pela c13. A interação integral dos dois escritores com dedup, estados legados e efeitos síncronos permanece [nao verificado].
+
+### RED da pré-adoção descoberta durante a lavra
+
+**Morde estruturalmente.** A fixture exige protesto inicialmente cobrável, ausência de veto CVC, primeira batida posterior ao dia e inexistência de B. Após a lavra, exige `FURO_PRE_ADOCAO`, interseção vazia e CVC ainda sem veto. O espião exige que o C2 nem tente abrir a cobrança. `app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:106-133`.
+
+O mutante que dispensa o protesto posterior pode chegar a `abrir`, mesmo que uma defesa posterior impeça a persistência. A asserção da chamada detecta esse desvio. `app/chamados/reconciliador.py:1083-1087,1204-1221`.
+
+Morte efetiva do mutante M2 [nao verificado].
+
+---
+
+**Encaminhamento de pouso** [nao verificado]
+
+Os dois bloqueios específicos da c10 fecham pela leitura dos novos caminhos. Há quatro achados em fila, conforme discriminados acima.
+
+A aprovação do PRONTO permanece pendente de certificação executável. Para mão única, a regra exige suíte verde, mutantes e opus final. `CLAUDE.md:162-174`. [nao verificado]
+
+Resultado de produção, incidência dos contraexemplos, minutos, tetos medidos e suíte integral [nao verificado]. Nenhum arquivo foi criado, editado ou apagado. [nao verificado]
 
 ## 19/12 08:09 · sessao 6e29eab5f4af · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -2006,54 +2243,4 @@ A alimentação financeira precisa carregar identidade dos segmentos. O mapa de 
 
 Perguntas de lei: **0**. A lacuna é de impacto e certificação. `CLAUDE.md:193-203`. Nenhum arquivo foi alterado.
 
-## 19/12 06:46 · sessao 6ddf1183bc01 · ABONO-LE-O-CATALOGO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: decidir como a foto mensal registra o afastamento integral | onde: app/folha/export.py:1221-1247
-
-## Bloqueio D4
-
-**A foto mensal perde a informação necessária para distinguir afastamento integral de ausência de escala.**
-
-O contrato D4 determina a interrupção da construção nessa condição.
-
-### Prova por inspeção do código
-
-Aplicando D2 e D3, dois casos sintéticos produzem os seguintes valores:
-
-| Campo | INSS integral sem batidas | Sem escala |
-|---|---:|---:|
-| Minutos previstos | 0 | 0 |
-| Minutos realizados | 0 | 0 |
-| Minutos abonados | 0 | 0 |
-| Dias previstos | 0 | 0 |
-| Horas trabalhadas | 0 | 0 |
-| Motivo exigido por D4 | `afastado` | `sem_escala` |
-
-Fundamento dos valores projetados: `app/ponto/catalogo/ausencias.py:9-12`, `app/ponto/services/dia_pago.py:399-437`, `app/ponto/models.py:437-451`.
-
-Conferi também os outros campos disponíveis:
-
-- `causa_espelho` pode devolver exatamente `sem_escala` nos dois casos. Seu classificador considera como previstos apenas os dias `trabalho`, na ausência de cobertura parcial. `app/folha/causas.py:39-74`.
-- `motivos_espelho` pode ser uma lista vazia nos dois casos, pois registra motivos de retenção. `app/folha/export.py:1473-1490`.
-- `previsto_em` registra o frescor da foto. `app/ponto/models.py:458-459`.
-- `afastado_hoje` consulta afastamentos por colaborador e data. `app/ponto/turnos.py:2857-2864`.
-- A simulação chama `prontidao(f)` diretamente, sem alimentação adicional. `app/folha/management/commands/simular_folha.py:87`.
-
-Portanto, a foto precisa carregar uma informação adicional sobre a causa do previsto zero. A representação dessa informação fica pendente de decisão.
-
-## Entrega interrompida
-
-| Decisão | Situação |
-|---|---|
-| D1 | Transporte do efeito pendente. `app/escala/utils.py:1304-1345` |
-| D2 | Derivação pendente. `app/ponto/services/dia_pago.py:399-437` |
-| D3 | Unificação do previsto pendente. `app/ponto/services/fechamento.py:1319-1359` |
-| D4 | **Bloqueia a obra.** `app/folha/export.py:1221-1247` |
-| D5 | Versionamento pendente. `app/ponto/services/cartorio.py:284-303` |
-| D6 | A falta literal já fica fora do universo do derivador. O saldo do cartão depende do previsto gravado. `app/ponto/services/dia_pago.py:422-423`, `app/relatorios/cartao_pela_celula.py:110-114` |
-
-Nenhum arquivo editado nesta sessão. Nenhum juiz criado. Nenhum comando Django ou de aplicação executado.
-
-**REDs, mutantes, idempotência, identidade do TXT exportado e impacto nas competências abertas:** [nao verificado]. A construção foi interrompida conforme D4, antes da implementação da bateria.
-
-_4872 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
