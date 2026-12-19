@@ -1,7 +1,321 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:20** · publicado em **18/12/2026 23:19** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:21** · publicado em **18/12/2026 23:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:21 · sessao 39c08ff4d8a2 · UI-SETAS-CLASSE · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: aviso ao DP e medir alcance | onde: app/folha/views.py:101
+
+## 1. JÁ FAZ?
+
+**Defeito confirmado na cópia.** A competência se perde na chegada à Folha. `app/folha/views.py:88-113`.
+
+| Etapa | Comportamento | Prova |
+|---|---|---|
+| Fechamento | Conserva 11/2026 com empresa vazia | `app/ponto/views.py:1122-1129` |
+| Menu | Produz `?empresa=&mes=11&ano=2026` | `app/templates/ponto/fechamento.html:3-4` |
+| JavaScript | Conserva os três parâmetros, pois o valor de Todas no Fechamento é vazio | `app/templates/ponto/fechamento.html:54`, `app/templates/base.html:345-356` |
+| Folha | Inicializa mês e ano civis. Só lê a competência recebida se houver empresa selecionada | `app/folha/views.py:100-105` |
+| Exportar | Sofre do mesmo defeito pelo mesmo seletor | `app/folha/views.py:122` |
+
+O comportamento está inclusive cristalizado em testes que esperam o mês civil quando a URL contém competência sem empresa. `app/folha/tests/test_fechamento_para_folha.py:178`, `app/folha/tests/test_volta_do_fechamento.py:138`.
+
+A correspondência independente da cópia com o hash informado está [nao verificado]. O aval fornecido confirma o pouso (`x_1_aval.txt:1`). [nao verificado]
+
+## 2. QUANTO AFETA?
+
+- **Quem:** usuários com `ver_folha` que saem do Fechamento pelo menu. O atalho Exportar exige `editar_folha`. `app/ponto/views.py:1118`, `app/folha/views.py:481`, `app/folha/views.py:120`.
+- **Prévia sem empresa:** nenhuma. A carga automática exige empresa selecionada e a view devolve resposta vazia quando falta empresa. `app/templates/folha/index.html:97`, `app/folha/views.py:348-357`.
+- **TXT sem empresa:** barrado pelo campo obrigatório e pela validação do POST. `app/templates/folha/index.html:95`, `app/folha/views.py:134-145`.
+- **Escrita:** possível posteriormente, se o operador escolher uma empresa e gerar o TXT mantendo a competência indevidamente substituída. O servidor poderá aprovar fechamentos e registrar a exportação daquele recorte. `app/folha/views.py:237-247`, `app/folha/views.py:299-303`.
+
+**Medida que falta em produção:**
+
+- Quantidade de travessias Fechamento → Folha/Exportar sem empresa e com competência diferente da civil. [nao verificado]
+- Quantidade de colaboradores distintos e dias atingidos por prévias ou exportações da competência trocada. [nao verificado]
+- Quantidade de TXT efetivamente gerados nessa condição. [nao verificado]
+
+## 3. CABE NA ORIGEM?
+
+Sim. A menor cura consiste em `_seletores_folha` respeitar mês e ano válidos recebidos quando a empresa estiver ausente, utilizando os sanitizadores existentes e mantendo a inclusão do ano escolhido na lista. `app/folha/views.py:88-113`, `app/core/sanitiza.py:30-35`.
+
+**Juízes novos = 0.** A correção do percurso específico cabe na view compartilhada, sem alteração de `base.html` ou `static/js`. `app/folha/views.py:122`, `app/folha/views.py:491`.
+
+Há uma distinção no Retrato. Nele, Todas vale literalmente `todas`, e o JavaScript compartilhado elimina os três parâmetros. Uma eventual ampliação para esse percurso tocaria `base.html` e exigiria smoke do Ronald nas duas cascas. `app/templates/folha/retrato_folha.html:45`, `app/templates/base.html:352`, `.claude/skills/front-ui/SKILL.md:15`.
+
+### Qual corte vale sem empresa?
+
+| Situação | Regra existente | Prova |
+|---|---|---|
+| Competência explicitamente escolhida | O mês e ano recebidos definem o recorte | `app/ponto/views.py:1128-1129` |
+| Fechamento sem empresa e sem competência | Corte padrão 21 | `app/ponto/janelas.py:48-75` |
+| Retrato em Todas | Corte da primeira empresa visível | `app/folha/views_retrato.py:181-184` |
+| Apuração de várias empresas | Janela individual de cada empresa | `app/ponto/services/fechamento.py:558-566` |
+| Folha sem empresa | Mês civil, pendência declarada | `app/core/juizes.py:837-838` |
+
+### Leis candidatas lidas
+
+- **L-002** responde pela autoridade única, mas não determina o corte de um seletor sem empresa. `app/docs/LEIS.md:60`.
+- **L-026 e L-090** determinam a competência pelo corte da empresa, mas não elegem uma empresa de referência quando os cortes divergem. `app/docs/LEIS.md:77`, `app/docs/LEIS.md:125`.
+- **L-104** autoriza mês civil para holerite e vigência de ausências. Seu escopo não resolve o seletor da Folha. `app/docs/LEIS.md:132`.
+- **K8-COMPETENCIA-NAO-E-MES-CIVIL** trata da competência da data do fato para a tranca. `app/docs/CORTES.md:403`.
+- **O253** determina a competência corrente da empresa escolhida para o Retrato. Não resolve a ausência de empresa. `app/docs/PROMPTS.md:1170`.
+
+**Contagem de perguntas de lei:** zero para conservar a competência explícita. Uma lacuna para definir o padrão sem empresa quando os cortes divergem. `CLAUDE.md:193-203`.
+
+`lei: Qual referência deve definir a competência inicial da Folha sem empresa e sem competência explícita?` Exemplo reproduzível de duas respostas possíveis com cortes 21 e 26 em 25/09. `app/ponto/tests/test_k8_tela_abre_na_competencia.py:11-14`.
+
+## 4. DECISÃO
+
+**AVISO.** Defeito comprovado, alcance ainda sem medida. A abertura de obra dependerá da contagem exigida pela ENTRADA-DE-OBRA. `CLAUDE.md:233-238`.
+
+Aviso operacional ao DP: ao sair de Todas as empresas para Folha/Exportar, conferir mês e ano após escolher a empresa, antes de gerar o TXT. `app/folha/views.py:100-105`, `app/templates/folha/index.html:95-135`.
+
+## 18/12 23:21 · sessao 47bee7b5a3bb · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code executar RED-CERTO, inteira e nove mutantes | onde: app/ponto/services/fechamento.py:2019
+
+## Entrega
+
+- `app/ponto/services/fechamento.py:2019` — `invalidar_previsto` seleciona os mensais livres pela guarda existente e executa dentro de savepoint próprio.
+- `app/ponto/services/fechamento.py:2073` — `invalidar_fechamento` consulta a mesma guarda dentro do savepoint de cada competência, inclusive em `somente_leitura`.
+- `app/ponto/services/fechamento.py:1867` — a consulta por `colaborador_ids` resolve a Empresa gravada e alcança o K6.
+- `app/ponto/services/fechamento.py:2022` e `:2053` — documentado o limite de atomicidade com a primeira entrega do TXT.
+- `app/ponto/tests/test_previsto_zerado_sem_guarda.py:31` — 13 testes novos com relógio fixo.
+
+Diff restrito aos dois arquivos autorizados. Sintaxe conferida e nove patches de mutação conferidos com `git apply --check`.
+
+## REDs esperados na base
+
+Classificação por leitura do código. Execução dos testes [nao verificado]. [nao verificado]
+
+| Caso | Resultado esperado na base e motivo | Teste | [nao verificado]
+|---|---|---|
+| Edição real de vínculo | Vermelho. Altera linha e hash da 09 guardada. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:99` |
+| Derivado guardado | Vermelho. Invalida a linha protegida. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:122` |
+| Outra Empresa sem TXT | Vermelho no controle da Empresa guardada. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:128` |
+| Exportada fora da chave | Vermelho. Alcança também setembro guardado. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:145` |
+| Revogação | Vermelho antes da revogação. Após revogar, ambos devem escrever. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:158` |
+| Chave movida | Vermelho. Outubro é invalidado indevidamente. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:175` |
+| Sonda READ ONLY | Vermelho. Conta duas competências em vez de uma. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:185` |
+| Transferência | Vermelho. Escreve na Empresa de destino guardada. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:212` |
+| SQL na seleção do previsto | Vermelho. A seleção ainda inexiste na base. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:229` |
+| SQL no K6 do previsto | Vermelho. O K6 ainda não é consultado. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:246` |
+| SQL no K6 do derivado | Vermelho. O K6 ainda não é consultado. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:268` |
+| SQL na segunda competência | Controle esperado verde. Exercita o savepoint preexistente. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:287` |
+| Resposta do app livre | Controle esperado verde. Mede a invalidação antes do commit e confere o derivado caso relavrado. | `app/ponto/tests/test_previsto_zerado_sem_guarda.py:307` |
+
+## Mutantes
+
+Cada bloco é um patch independente contra a entrega. Aplicabilidade conferida. Morte efetiva dos mutantes [nao verificado].
+
+### M1 — Retirar o veto do previsto
+
+Deve morrer em `test_edicao_real_de_vinculo_preserva_linha_e_hash_09_guardada`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:99`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2026,6 +2026,5 @@
+     with transaction.atomic():
+         linhas = FechamentoMensal.objects.filter(colaborador_id=colaborador_id, previsto_em__isnull=False)
+-        livres = [pk for pk, mes, ano in linhas.values_list('pk', 'mes', 'ano')
+-                  if not empresas_com_competencia_guardada(mes, ano, colaborador_ids=[colaborador_id])]
++        livres = [pk for pk, mes, ano in linhas.values_list('pk', 'mes', 'ano')]
+         # `auto_now` nao dispara em `update()`; invalidar previsto MUDA o registro.
+         return linhas.filter(pk__in=livres).update(previsto_em=None, atualizado_em=timezone.now())
+```
+
+### M2 — Retirar o veto do derivado
+
+Deve morrer em `test_derivado_guardado_preserva_toda_a_linha`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:122`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2071,6 +2071,4 @@
+         for _m, _a in comps:
+             with _tx_inv.atomic():
+-                if empresas_com_competencia_guardada(_m, _a, colaborador_ids=[colaborador.pk]):
+-                    continue
+                 linhas = FechamentoMensal.objects.filter(
+                     colaborador_id=colaborador.pk, mes=_m, ano=_a, derivado_em__isnull=False)
+```
+
+### M3 — Proteger toda chave independentemente do K6
+
+Deve morrer em `test_outra_empresa_sem_txt_na_mesma_chave_invalida_ambos`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:128`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2027,5 +2027,5 @@
+         linhas = FechamentoMensal.objects.filter(colaborador_id=colaborador_id, previsto_em__isnull=False)
+         livres = [pk for pk, mes, ano in linhas.values_list('pk', 'mes', 'ano')
+-                  if not empresas_com_competencia_guardada(mes, ano, colaborador_ids=[colaborador_id])]
++                  if (mes, ano) not in GUARDA_COMPETENCIA]
+         # `auto_now` nao dispara em `update()`; invalidar previsto MUDA o registro.
+         return linhas.filter(pk__in=livres).update(previsto_em=None, atualizado_em=timezone.now())
+@@ -2071,5 +2071,5 @@
+         for _m, _a in comps:
+             with _tx_inv.atomic():
+-                if empresas_com_competencia_guardada(_m, _a, colaborador_ids=[colaborador.pk]):
++                if (_m, _a) in GUARDA_COMPETENCIA:
+                     continue
+                 linhas = FechamentoMensal.objects.filter(
+```
+
+### M4 — Proteger toda exportada independentemente da chave
+
+Deve morrer em `test_exportada_fora_da_chave_invalida_ambos`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:145`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2027,5 +2027,5 @@
+         linhas = FechamentoMensal.objects.filter(colaborador_id=colaborador_id, previsto_em__isnull=False)
+         livres = [pk for pk, mes, ano in linhas.values_list('pk', 'mes', 'ano')
+-                  if not empresas_com_competencia_guardada(mes, ano, colaborador_ids=[colaborador_id])]
++                  if not empresas_exportadas_no_escopo(mes, ano, colaborador_ids=[colaborador_id])]
+         # `auto_now` nao dispara em `update()`; invalidar previsto MUDA o registro.
+         return linhas.filter(pk__in=livres).update(previsto_em=None, atualizado_em=timezone.now())
+@@ -2071,5 +2071,5 @@
+         for _m, _a in comps:
+             with _tx_inv.atomic():
+-                if empresas_com_competencia_guardada(_m, _a, colaborador_ids=[colaborador.pk]):
++                if empresas_exportadas_no_escopo(_m, _a, colaborador_ids=[colaborador.pk]):
+                     continue
+                 linhas = FechamentoMensal.objects.filter(
+```
+
+### M5 — Considerar TXT revogado vigente
+
+Deve morrer em `test_revogado_sem_substituto_libera_ambos_sem_ressuscitar_antigo`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:158`.
+
+```diff
+--- a/app/folha/export.py
++++ b/app/folha/export.py
+@@ -701,5 +701,5 @@
+         empresa_id=tripla[0], mes=tripla[1], ano=tripla[2])))
+         if exportacoes is None else list(exportacoes))
+-    vig = _vig[0] if _vig and _vig[0].invalidada_em is None else None
++    vig = _vig[0] if _vig else None
+     if registro:
+         return vig
+```
+
+### M6 — Usar a Empresa antiga da instância
+
+Deve morrer em `test_empresa_gravada_apos_transferencia_decide_a_guarda`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:212`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2071,5 +2071,5 @@
+         for _m, _a in comps:
+             with _tx_inv.atomic():
+-                if empresas_com_competencia_guardada(_m, _a, colaborador_ids=[colaborador.pk]):
++                if empresas_com_competencia_guardada(_m, _a, empresa_id=colaborador.empresa_id):
+                     continue
+                 linhas = FechamentoMensal.objects.filter(
+```
+
+### M7 — Suprimir a invalidação livre
+
+Deve morrer nos testes de Empresa livre e resposta do app, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:128` e `:307`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2029,5 +2029,5 @@
+                   if not empresas_com_competencia_guardada(mes, ano, colaborador_ids=[colaborador_id])]
+         # `auto_now` nao dispara em `update()`; invalidar previsto MUDA o registro.
+-        return linhas.filter(pk__in=livres).update(previsto_em=None, atualizado_em=timezone.now())
++        return linhas.filter(pk__in=livres).count()
+ 
+ 
+@@ -2079,5 +2079,5 @@
+                 else:
+                     # `auto_now` não dispara em update. Invalidar também atualiza o carimbo de toque.
+-                    n += linhas.update(derivado_em=None, atualizado_em=timezone.now())
++                    n += linhas.count()
+         if somente_leitura:
+             return n
+```
+
+### M8 — Alterar o toque da linha protegida
+
+Deve morrer nas comparações da linha inteira, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:99` e `:122`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2029,4 +2029,5 @@
+                   if not empresas_com_competencia_guardada(mes, ano, colaborador_ids=[colaborador_id])]
+         # `auto_now` nao dispara em `update()`; invalidar previsto MUDA o registro.
++        linhas.exclude(pk__in=livres).update(atualizado_em=timezone.now())
+         return linhas.filter(pk__in=livres).update(previsto_em=None, atualizado_em=timezone.now())
+ 
+@@ -2072,4 +2073,8 @@
+             with _tx_inv.atomic():
+                 if empresas_com_competencia_guardada(_m, _a, colaborador_ids=[colaborador.pk]):
++                    if not somente_leitura:
++                        FechamentoMensal.objects.filter(
++                            colaborador_id=colaborador.pk, mes=_m, ano=_a, derivado_em__isnull=False
++                        ).update(atualizado_em=timezone.now())
+                     continue
+                 linhas = FechamentoMensal.objects.filter(
+```
+
+### M9 — Retirar os savepoints que protegem o ato do chamador
+
+Deve morrer nos testes de falha SQL, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:229`, `:246`, `:268` e `:287`.
+
+```diff
+--- a/app/ponto/services/fechamento.py
++++ b/app/ponto/services/fechamento.py
+@@ -2024,5 +2024,5 @@
+     from django.db import transaction
+     from ponto.models import FechamentoMensal
+-    with transaction.atomic():
++    with transaction.atomic(savepoint=False):
+         linhas = FechamentoMensal.objects.filter(colaborador_id=colaborador_id, previsto_em__isnull=False)
+         livres = [pk for pk, mes, ano in linhas.values_list('pk', 'mes', 'ano')
+@@ -2070,5 +2070,5 @@
+             comps = competencias_do_fato(colaborador, quando, ate)   # le a empresa do banco: dentro do savepoint
+         for _m, _a in comps:
+-            with _tx_inv.atomic():
++            with _tx_inv.atomic(savepoint=False):
+                 if empresas_com_competencia_guardada(_m, _a, colaborador_ids=[colaborador.pk]):
+                     continue
+```
+
+## Pendências de verificação
+
+- RED efetivo na base, testes da entrega, inteira e morte dos nove mutantes [nao verificado]. [nao verificado]
+- A execução com PostgreSQL cabe ao Code, conforme a restrição de acesso a banco do brief.
+- Condição de pouso concorrente pendente da decisão do Ronald. `app/ponto/services/fechamento.py:2022`.
+- Nenhum commit realizado. Nenhum bytecode encontrado na conferência final. [nao verificado]
+
+**LEI-AKITA** — origem `app/ponto/services/fechamento.py:2019` e `:2034`, testemunha K6 + GUARDA_COMPETENCIA, RED em `app/ponto/tests/test_previsto_zerado_sem_guarda.py:99`, censo fechado conforme brief, juízes novos = 0, padrão escritor único.
+
+Perguntas de lei = 0.
+
+## 18/12 23:20 · sessao 033faa93b1fb · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar o RED, mutante e suite | onde: app/folha/tests/test_dono_cadastral_do_dia.py:283
+
+```diff
+-                    def pode_abrir(tela):
++                    def pode_abrir(tela, usuario=usuario, abre=abre):
+```
+
+Conferido por leitura. Os cinco casos, seus valores esperados e todas as asserções permanecem idênticos (app/folha/tests/test_dono_cadastral_do_dia.py:276-300). Somente esse arquivo foi alterado.
+
+**RED e mutante:** remover os dois argumentos padrão deve restaurar os três B023 detectados pelo contrato existente (app/core/tests/test_contract_esmeril.py:22-24). Execução do Ruff e da suite [nao verificado]. Nenhum teste Django executado.
+
+LEI-AKITA: origem=app/folha/tests/test_dono_cadastral_do_dia.py:283, testemunha=ruff.toml:5, RED=core.tests.test_contract_esmeril, quem-mais-le=nenhum, juizes novos=0, padrao=juiz unico
 
 ## 18/12 23:20 · sessao 66d30709915d · ESCADA-PELA-COTA-1312-1825 · verificador · origem=Code
 
@@ -2033,1088 +2347,4 @@ Duas classes aparentemente diferentes em x_1 são efeitos da mesma exceção:
 
 A leitura respeitou o caráter somente leitura. Nenhum teste foi executado. [nao verificado]
 
-## 18/12 22:41 · sessao d78aeabf0ee7 · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO e sessao rodar selo integral | onde: bin/disjuntor.py:2938
-
-# r.md — ESCADA-PELA-COTA-1312-1825 c5
-
-## 1. Diff por função
-
-- `_b4_transicao` — obtém o instante da observação sob a trava e usa a mesma leitura de relógio para a validade da cota, o AVISO e o disparo. `bin/disjuntor.py:2937`
-- `b4_stop` — grava em `desde` o instante recebido da observação. Preserva a comparação inclusiva com o mtime do handoff. `bin/disjuntor.py:3009`
-- `b4_decide` — utiliza a transição com o relógio da observação. `bin/disjuntor.py:2974`
-- `b3_atomico` — **escolha D2(b)**. A leitura do transcript e da cota alongaria a posse do B3 se fosse incorporada à sua transição. O selo exige uma posse para o B3 e comprova, mediante instrumentação dos acessos ao estado, que a posse do B4 consulta e modifica exclusivamente `b4_para`. `bin/disjuntor.py:2050`, `bin/disjuntor.py:2937`, `bin/tests/test_disjuntor.sh:1528`
-- B7 — limite declarado na docstring conforme D3. `bin/disjuntor.py:2933`
-- D4 — limiar inclusivo de 98%, palavra prioritária e tratamento de ilegibilidade preservados. `bin/disjuntor.py:2913`
-
-## 2. RED na base
-
-**D1 — `escada_instante_disparo`**, `bin/tests/test_disjuntor.sh:837`.
-
-```text
-escada_instante_disparo: desde-T0=0 handoff anterior=libera handoff novo=libera
-AssertionError
-escada_instante_disparo: rc=1
-```
-
-A ordenação é feita por `flock` real e eventos. O teste controla o relógio com `patch.object(D.time, 'time', ...)`, avançando de T0 até T4. O instante T0 continua sendo passado pela borda. `bin/tests/test_disjuntor.sh:850`, `bin/tests/test_disjuntor.sh:864`, `bin/tests/test_disjuntor.sh:869`
-
-**D2 — `b3_atomico` original**, executado antes da alteração do selo. `bin/tests/test_disjuntor.sh:1499`
-
-```text
-b3_atomico stop: recado=[] travas=1 leituras_dentro=[True, True]
-b3_atomico pretool: neg=None travas=2 leituras_dentro=[True, True]
-b3_atomico restat: aberturas=6 paradas=['OBRA-C', 'OBRA-F', 'OBRA-G']
-b3_atomico falhas: [2]
-b3_atomico: rc=2
-```
-
-## 3. Cura
-
-```text
-escada_instante_disparo: desde-T0=3 handoff anterior=lembrete handoff novo=libera
-escada_instante_disparo: rc=0
-
-b3_atomico stop: recado=[] travas=1 leituras_dentro=[True, True]
-b3_atomico pretool: neg=None travas_b3=1 leituras_dentro=[True, True] travas_b4=1 chaves_b4=['b4_para'] liberou=True
-b3_atomico restat: aberturas=6 paradas=['OBRA-C', 'OBRA-F', 'OBRA-G']
-b3_atomico falhas: []
-b3_atomico: rc=0
-```
-
-Resultados dos casos selecionados, executados com Python `-B` e `PYTHONDONTWRITEBYTECODE=1`.
-
-| Caso | Base | Cura | Testemunha |
-|---|---:|---:|---|
-| `escada_instante_disparo` | 1 | 0 | `bin/tests/test_disjuntor.sh:837` |
-| `b3_atomico` original | 2 | — | `bin/tests/test_disjuntor.sh:1499` |
-| `b3_atomico` ajustado | 0 | 0 | `bin/tests/test_disjuntor.sh:1581` |
-| `escada_rearme_concorrente` | 0 | 0 | `bin/tests/test_disjuntor.sh:767` |
-| `escada_estado_indisponivel` | 0 | 0 | `bin/tests/test_disjuntor.sh:900` |
-| `escada_desarme_sem_gravar` | 0 | 0 | `bin/tests/test_disjuntor.sh:930` |
-| `escada_rearme_ilegivel` | 0 | 0 | `bin/tests/test_disjuntor.sh:981` |
-
-O verde do `b3_atomico` ajustado na base decorre da escolha D2(b). A mordida contra a divisão do B3 foi conferida pelos mutantes abaixo. `bin/tests/test_disjuntor.sh:2956`
-
-## 4. Mutantes da volta
-
-**`escada-desde-entrada`** — `escada_instante_disparo`, rc=1. Gravou T0 e liberou o handoff anterior. `bin/tests/test_disjuntor.sh:2736`
-
-```diff
-- b4p = est['b4_para'] = {'desde': instante}
-+ b4p = est['b4_para'] = {'desde': agora}
-```
-
-**`escada-desde-antes-da-trava`** — `escada_instante_disparo`, rc=1. Gravou T0 e liberou o handoff anterior. `bin/tests/test_disjuntor.sh:2737`
-
-```diff
-+ agora = time.time()
-  def observar():
--     agora = time.time()
-```
-
-**`escada-handoff-antigo`** — `escada_instante_disparo`, rc=1. Gravou T3 corretamente, porém liberou o handoff de T1. `bin/tests/test_disjuntor.sh:2740`
-
-```diff
-- and handoff_mtime >= b4p['desde']:
-+ and True:
-```
-
-**`B3-topo-em-outra-trava`** — `b3_atomico`, rc=1, casos 1 e 2 vermelhos. Duas posses do B3, ambas com leituras internas. `bin/tests/test_disjuntor.sh:2960`
-
-```diff
-@@ _fn(est)
-- topo, mt = _topo_consistente()
-  _le_transcripts()
-
-@@ decide_b3
-  gravou = []
-+ topo, mt = _com_estado(lambda est: _topo_consistente(), raiz)
-  out = _com_estado(_fn, raiz, gravou, _anuncia)
-```
-
-**`B3-topo-fora-da-trava`** — `b3_atomico`, rc=1, casos 1 e 2 vermelhos. `leituras_dentro=[False, True]`. `bin/tests/test_disjuntor.sh:2930`
-
-```diff
-+ topo, mt = _topo_consistente()
-  def _fn(est):
-      ...
--     topo, mt = _topo_consistente()
-```
-
-**`escada-le-b3`** — `b3_atomico`, rc=2. A instrumentação registrou `['b3', 'b4_para']`. `bin/tests/test_disjuntor.sh:2741`
-
-```diff
-  e, _, _ = observacao
-+ est.get('b3')
-  return stop is not None if e else 'b4_para' in est
-```
-
-**`escada-muda-b3`** — `b3_atomico`, rc=2. A instrumentação registrou `['b3_limiar', 'b4_para']`. `bin/tests/test_disjuntor.sh:2745`
-
-```diff
-+ est['b3_limiar'] = 99
-  est.pop('b4_para', None)
-```
-
-## 5. Mutantes anteriores reconferidos
-
-**`B3-duas-travas`** — `b3_atomico`, rc=1, casos 1 e 2. `bin/tests/test_disjuntor.sh:2956`
-
-```diff
-  gravou = []
-+ _com_estado(lambda e: None, raiz)
-  out = _com_estado(_fn, raiz, gravou, _anuncia)
-```
-
-**`B3-sem-mtime`** — `b3_atomico`, rc=5. `bin/tests/test_disjuntor.sh:2898`
-
-```diff
-- if mt < float(r.get('disparado_em') or 0):
-+ if False:
-```
-
-**`B3-mtime-estrito`** — `b3_atomico`, rc=4. `bin/tests/test_disjuntor.sh:2899`
-
-```diff
-- if mt < float(r.get('disparado_em') or 0):
-+ if mt <= float(r.get('disparado_em') or 0):
-```
-
-**`B3-observacao-sem-restat`** — `b3_atomico`, rc=6. `bin/tests/test_disjuntor.sh:2928`
-
-```diff
-- if chave(s1) != chave(s2) or d1 != d2:
-+ if d1 != d2:
-```
-
-**`escada-observa-fora-trava`** — `escada_rearme_concorrente`, rc=1. `bin/tests/test_disjuntor.sh:2757`
-
-```diff
-  nonlocal observacao
-- observacao = observar()
-+ if observacao is None:
-+     observacao = observar()
-
-@@
-+ observacao = observar()
-  try:
-      resultado = _com_estado(transita, raiz, gravou=gravou, se=se)
-```
-
-**`escada-stop-desarma-medida-velha`** — `escada_rearme_concorrente`, rc=1. `bin/tests/test_disjuntor.sh:2764`
-
-```diff
-+ if stop is not None:
-+     observacao = observar()
-+     if not observacao[0]:
-+         _com_estado(lambda est: est.pop('b4_para', None), raiz,
-+                     se=lambda est: 'b4_para' in est)
-+         return None, None
-  try:
-      resultado = _com_estado(transita, raiz, gravou=gravou, se=se)
-```
-
-**`escada-aviso-apos-estado`** — `escada_estado_indisponivel`, rc=1. Âncora atualizada para a observação com três valores. `bin/tests/test_disjuntor.sh:2772`
-
-```diff
-@@ observar()
-- if not e:
--     if stop is None:
--         _b4_so_aviso(agora, medida, raiz)
--     elif medida is None:
--         _b4_so_aviso(agora, medida, raiz, porta='Stop')
-  return e, medida, agora
-
-@@ transicao normal
-  resultado = _com_estado(transita, raiz, gravou=gravou, se=se)
-+ e, medida, agora = observacao
-+ if not e:
-+     if stop is None:
-+         _b4_so_aviso(agora, medida, raiz)
-+     elif medida is None:
-+         _b4_so_aviso(agora, medida, raiz, porta='Stop')
-```
-
-**`escada-descarte-gravou`** — `escada_desarme_sem_gravar`, rc=1. `bin/tests/test_disjuntor.sh:2784`
-
-```diff
-- if not e and gravou == [False]:
-+ if False:
-```
-
-**`escada-so-desarma-legivel`** — `escada_rearme_ilegivel`, rc=1. `bin/tests/test_disjuntor.sh:2785`
-
-```diff
-- return stop is not None if e else 'b4_para' in est
-+ return stop is not None if e else observacao[1] is not None and 'b4_para' in est
-```
-
-**`escada-apaga-estado`** — `escada_rearme_ilegivel`, rc=1. `bin/tests/test_disjuntor.sh:2786`
-
-```diff
-- est.pop('b4_para', None)
-+ est.clear()
-```
-
-## 6. Fecho
-
-- **17 mutantes executados.** Todos produziram RC vermelho pelo caso correspondente. Declarações em `bin/tests/test_disjuntor.sh:2736` e `bin/tests/test_disjuntor.sh:2898`.
-- Inventário conferido estaticamente. 370 nomes, sendo 63 casos, 60 controles, 242 mutantes e 5 preparos. `bin/tests/test_disjuntor.sh:3098`
-- `bash -n` e `git diff --check` passaram. O `find ../bin ../app -type d -name __pycache__` retornou vazio.
-- Alterações limitadas a `bin/disjuntor.py:2930` e `bin/tests/test_disjuntor.sh:767`. Sem commit.
-
-**LEI-AKITA** — origem `_b4_transicao`, testemunha `ler_cota_e_reset`, leitores `b4_decide` e `b4_stop`, juízes novos=0. `bin/disjuntor.py:2820`, `bin/disjuntor.py:2930`, `bin/disjuntor.py:2974`, `bin/disjuntor.py:3000`
-
-**Pendente:** execução do restante do selo, certificação pelo Code, opus verificador e APROVA-DIFF. [nao verificado]
-
-perguntas de lei: 0
-
-## 18/12 22:37 · sessao 3cd5a4d6601c · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suite, seguido do opus verificador | onde: app/folha/portas_retencao.py:357
-
-## 1. Construção
-
-| Arquivo | Alteração |
-|---|---|
-| `app/escala/services/cadastro_realidade.py:1125-1135` | D1. Retira a derivação pelo carimbo e o `except-pass`. Campo `medido_ate` ausente ou `None` conserva ambas as A11. Texto malformado propaga o erro. |
-| `app/folha/portas_retencao.py:352-360` | D2. Publica `sem_acesso` a partir dos estados já devolvidos pelo C19 durante a filtragem. |
-| `app/folha/fora_da_folha.py:353-365` | D2. A retenção individual lê o campo publicado e conserva o aviso cadastral. Retira os dois imports que violavam a L-129. |
-| `app/folha/fora_da_folha.py:269,313` | Descarta o campo de permissão individual nas duas entradas da fotografia. |
-| `app/folha/tests/test_dono_cadastral_do_dia.py:261,485,501` | Dois casos novos e atualização da fixture histórica de B2. |
-
-### D1 — Testemunha da medição
-
-O Esmeril inicializa `medido_ate` com `None`, recebe o fim efetivamente medido e publica a identidade do vínculo em `ecs_a11`. O leitor passa a exigir o fim medido para comparar as pendências. `app/ponto/services/esmeril_espelho.py:250-279`, `app/escala/services/cadastro_realidade.py:1125-1135,1217-1222`
-
-A fixture `test_a11_datada_representa_agregada_do_mes_e_vinculo_medidos` conserva agora `medido_ate` no segundo controle, que retira apenas `ecs_a11`. Preserva as três asserções existentes, inclusive a conservação das duas assinaturas diante da ausência de data. `app/folha/tests/test_dono_cadastral_do_dia.py:485-498`
-
-### D2 — Permissão na publicação
-
-`destinos_das_datas` já devolve endereços permitidos, estado da oferta e indicação de destino indisponível. `publicacoes_dos_dias` usa essa resposta para publicar `sem_acesso`, com valor falso para o app, para a lavra e para consultas sem usuário. A consulta de ofertas continua única. `app/chamados/services/tarefa_do_dia.py:1005-1058`, `app/folha/portas_retencao.py:337-360`
-
-A apresentação individual conserva o alcance de B1, incluindo a indicação de indisponibilidade junto ao aviso cadastral. `app/folha/fora_da_folha.py:353-365`
-
-B2 conserva a comparação de vínculo e mês medidos. B3 conserva a caminhada pelas competências abertas. B4 conserva a retirada da A11 obsoleta após a resposta do juiz atual. `app/escala/services/cadastro_realidade.py:663,1217-1222,1340-1341`
-
-## 2. Quem mais lê e acervo
-
-| Consumidor | Resultado por leitura |
-|---|---|
-| Retenção individual | Consome `sem_acesso` para apresentar o texto correspondente. `app/folha/fora_da_folha.py:353-365` |
-| Retenção agregada | Continua agregando os fios e as ações publicados. `app/folha/fora_da_folha.py:257-291` |
-| Retrato — dias retidos | O campo transitório é retirado antes de alimentar `tarefas_retencao`. `app/folha/fora_da_folha.py:269-270`, `app/folha/retrato_folha.py:1333,1355` |
-| Retrato — turnos de férias | O campo também é retirado dessa entrada da fotografia. `app/folha/fora_da_folha.py:309-313`, `app/folha/retrato_folha.py:1336` |
-| Lista do admin | Continua consumindo os avisos cadastrais datados do Retrato. `app/escala/services/cadastro_realidade.py:663-680` |
-
-**A fotografia mantém seu formato.** O teste novo exige explicitamente a ausência de `sem_acesso` nas tarefas gravadas. `app/folha/tests/test_dono_cadastral_do_dia.py:297-300`
-
-Chamadores adicionais encontrados são os testes `app/folha/tests/test_os6_botao_do_dia_c3.py:243`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:583` e `app/escala/tests/test_o143_batida_sem_vinculo.py:505`.
-
-## 3. Conferência dos 13 vermelhos de x_4
-
-Executei os corpos originais dos selos por AST, usando `unittest.TestCase` como base, fora do Django, pelo mecanismo de `app/chamados/tests/e3_pos_suite_sem_banco.py:69-81`.
-
-| Selo | Resultado AST | Local |
-|---|---|---|
-| `test_a_classificar_publicado_sem_entrar_como_criterio_amplo` | OK | `app/core/tests/test_medida_turno_do_par.py:635` |
-| `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` | OK | `app/core/tests/test_medida_turno_do_par.py:567` |
-| `test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` | OK | `app/core/tests/test_medida_turno_do_par.py:537` |
-| `test_lista_e_detalhe_de_he_respeitam_a_fronteira_da_tarefa` | OK | `app/folha/tests/test_he_retem_so_o_colab.py:58` |
-| `test_MORDE` | OK | `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:90` |
-| `test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca` | OK | `app/core/tests/test_medida_turno_do_par.py:787` |
-| `test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao` | OK | `app/core/tests/test_medida_turno_do_par.py:644` |
-| `test_MORDE_numero_curado_pede_registro_no_mesmo_commit` | OK | `app/core/tests/test_medida_turno_do_par.py:926` |
-| `test_o_leitor_so_le_a_tarefa` | OK | `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:79` |
-| `test_registro_por_sitio` | OK | `app/ponto/tests/test_contract_no_batida_date.py:466` |
-| `test_selo_L129_mantem_a_tarefa_como_origem` | OK | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:375` |
-| `test_selo_turno_sem_derivacao_nova` | OK | `app/chamados/tests/test_e3_c8c_sem_banco.py:153` |
-| `test_sem_except_pass_novo` | OK | `app/ponto/tests/test_contract_no_except_pass.py:73` |
-
-Também passou `test_o_leitor_le_de_fato_a_porta_da_tarefa`, em `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:83`.
-
-Recibo da execução local por AST:
-
-```text
-Ran 14 tests in 45.857s
-OK
-```
-
-Os testes funcionais de B1–B4 e a suíte Django permanecem [nao verificado]. [nao verificado]
-
-## 4. RED dos casos novos
-
-Os motivos abaixo foram conferidos por leitura. A execução contra a BASE cabe ao Code [nao verificado].
-
-| Decisão | Teste | RED esperado na BASE | [nao verificado]
-|---|---|---|
-| D1 | `test_a11_sem_fim_medido_conserva_agregada_mesmo_com_carimbo` | A derivação pelo carimbo suprime a agregada. Os controles adicionais exigem conservar ambas perante `None` e propagar `ValueError` perante texto inválido. `app/folha/tests/test_dono_cadastral_do_dia.py:501-518` |
-| D2 | `test_publicacao_distingue_falta_de_acesso_do_dia_no_app_e_da_lavra` | A publicação da BASE carece do campo `sem_acesso`. O teste cobre DP, editor, app, lavra, ausência de usuário e cardinalidade das consultas de oferta. `app/folha/tests/test_dono_cadastral_do_dia.py:261-300` |
-
-As asserções originais de B1a e B1b foram preservadas. `app/folha/tests/test_dono_cadastral_do_dia.py:216-259`
-
-## 5. Mutantes
-
-Os seis blocos abaixo foram conferidos individualmente com `git apply --check --no-index`, todos com rc 0. A morte pela execução dos respectivos testes permanece [nao verificado]. [nao verificado]
-
-### M-D1
-
-Restaura a derivação pelo carimbo e o tratamento silencioso de erro. Deve derrubar `test_a11_sem_fim_medido_conserva_agregada_mesmo_com_carimbo`. `app/folha/tests/test_dono_cadastral_do_dia.py:501`
-
-```diff
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1122,9 +1122,18 @@
-     ids = {int(k) for k in por_colab} | set(cad)
-     vinc = _vinculos(sorted(ids), hoje)
-     # Só a mesma pendência (EC e mês civil do fim da janela medida) pode
--    # ser representada pela A11 datada. Sem fim medido, conservam-se ambas.
--    medido_ate = d.get('medido_ate')
--    dia_da_lavra = datetime.date.fromisoformat(medido_ate) if medido_ate is not None else None
-+    # ser representada pela A11 datada. Lavras antigas só trazem o carimbo.
-+    dia_da_lavra = None
-+    try:
-+        if 'medido_ate' in d:
-+            dia_da_lavra = datetime.date.fromisoformat(d['medido_ate'])
-+        else:
-+            instante = datetime.datetime.fromisoformat(d.get('lavrado_em') or '')
-+            if timezone.is_aware(instante):
-+                instante = timezone.localtime(instante)
-+            dia_da_lavra = instante.date() - datetime.timedelta(days=1)
-+    except (TypeError, ValueError, OverflowError):
-+        pass
-     mes_da_lavra = dia_da_lavra.isoformat()[:7] if dia_da_lavra is not None else None
-     ecs_da_lavra = {}
-     if dia_da_lavra is not None:
-```
-
-### M-D2
-
-Apaga a distinção de permissão da publicação. Deve derrubar o caso novo D2 e B1b. `app/folha/tests/test_dono_cadastral_do_dia.py:261,238`
-
-```diff
---- a/app/folha/portas_retencao.py
-+++ b/app/folha/portas_retencao.py
-@@ -354,8 +354,7 @@
-         registro = publicacao_da_retencao(
-             colab, d, portas[data], enderecos=enderecos, vinculo=vinculo, defeito_folga=defeito)
-         # O C19 já distinguiu a oferta sem permissão da ação sem destino disponível.
--        registro['sem_acesso'] = (usuario is not None and not para_lavra
--                                  and estado in ('sem_portao', 'sem_acao') and not sem_destino)
-+        registro['sem_acesso'] = False
-         publicacoes.append(registro)
-     return publicacoes
- 
-```
-
-### M-B1
-
-Restaura a associação entre aviso sem link e falta de acesso, retirando também o aviso individual. RED esperado em B1a e B1b. `app/folha/tests/test_dono_cadastral_do_dia.py:216,238`
-
-```diff
---- a/app/folha/fora_da_folha.py
-+++ b/app/folha/fora_da_folha.py
-@@ -356,13 +356,11 @@
-         _f = _publicacao['fio']
-         _links = [link_da_publicacao(_publicacao, destino) for destino in _publicacao['enderecos']]
-         _dest = texto_das_portas(_links) if _publicacao['causal'] else DESTRAVA[_f]
--        if _publicacao.get('aviso_cadastral') and _publicacao['sem_acesso']:
-+        if _publicacao.get('aviso_cadastral') and not _links:
-             _dest = 'Sem acesso à tela da ação'
-         _out.append({'data': str(d['data']), 'veredito': d['veredito'], 'motivo': d['motivo'],
-                      'fio': _f, 'destrava': _dest, 'chamado': _publicacao['fila'],
-                      **_publicacao['acao'], 'portas': _links, 'nao_sei': _publicacao['nao_sei']})
--        if 'aviso_cadastral' in _publicacao:
--            _out[-1]['aviso_cadastral'] = _publicacao['aviso_cadastral']
-     # DESLIGADO NAO RETEM (LEI-DESLIGADO-NAO-TRAVA, corte Ronald 13/11 11:22): os dias sem decisao dele saem aqui como
-     # INFORMATIVO para o DP (rescisao), nunca em `dias` (trava) -- pela porta `folha/export.py::informativo_rescisao`,
-     # que pergunta ao MESMO laco do retentor. Nao desligado = lista vazia.
-```
-
-### M-B2
-
-Restaura a supressão pelo vínculo de hoje. RED esperado nos controles de identidade de mês, vínculo e fim medidos. `app/folha/tests/test_dono_cadastral_do_dia.py:466,476,485,521,531`
-
-```diff
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1214,11 +1214,7 @@
-                 continue
-             if cod == 'A11':
-                 da_lavra.add(cid)
--                ec_da_lavra = getattr(ecs_da_lavra.get(cid), 'pk', None)
--                ec_medido = (d['ecs_a11'] or {}).get(str(cid)) if 'ecs_a11' in d else ec_da_lavra
--                if ec_da_lavra is not None and ec_medido == ec_da_lavra and any(
--                        a['codigo'] == 'A11' and a['ec_do_dia'] == ec_da_lavra
--                        and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
-+                if any(a['codigo'] == 'A11' and a['ec_do_dia'] == v.get('ec_id') for a in cad.get(cid, ())):
-                     continue
-                 _e = por_cod.setdefault(cod, {'colabs': set(), 'ocorrencias': 0})
-                 _e['colabs'].add(cid)
-```
-
-### M-B3
-
-Restaura o universo de duas competências. RED esperado em `test_a11_visita_retrato_da_terceira_competencia_aberta` e no controle inicial de `test_a11_para_na_competencia_entregue_sem_pular_para_a_anterior`. `app/folha/tests/test_dono_cadastral_do_dia.py:552,559`
-
-```diff
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -648,20 +648,19 @@
-     from colaboradores.models import Empresa
-     from escala.alimentacao import vinculos_dos_dias
-     from folha.models import RetratoFolha
-+    from folha.export import competencia_entregue
-     from folha.portas_retencao import avisos_cadastrais_da_linha
--    from ponto.services.esmeril_espelho import janelas_da_lista
-+    from ponto.services.he_pendente_lavrado import competencias_a_lavrar
- 
-     emps = Empresa.objects.filter(ativa=True)
-     if empresas is not None:
-         emps = emps.filter(pk__in=empresas)
-     por_dia = {}
-     for emp in emps.order_by('pk'):
--        fotos = RetratoFolha.objects.filter(empresa=emp)
--        mais_antiga = fotos.order_by('ano', 'mes').values_list('ano', 'mes').first()
--        if mais_antiga is None:
--            continue
--        for _, fim in janelas_da_lista(emp, hoje, competencia_minima=mais_antiga):
--            foto = fotos.filter(ano=fim.year, mes=fim.month).first()
-+        for mes, ano in competencias_a_lavrar(emp, hoje):
-+            if competencia_entregue(emp.pk, mes, ano):
-+                continue
-+            foto = RetratoFolha.objects.filter(empresa=emp, mes=mes, ano=ano).first()
-             if foto is None:
-                 continue
-             for linha in foto.linhas or ():
-```
-
-### M-B4
-
-Retira a remoção da A11 obsoleta. RED esperado em `test_a11_lavrada_e_c9_divergentes_leem_o_juiz_atual`. `app/folha/tests/test_dono_cadastral_do_dia.py:573`
-
-```diff
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1337,8 +1337,6 @@
-         for a in assinaturas:
-             if a['codigo'] == 'C14' and not cadastro_do_dia(cid, dia)['sem_vinculo_no_dia']:
-                 cad[cid].remove(a)
--            elif a['codigo'] == 'A11' and dono is not None and dono != 'CADASTRO':
--                cad[cid].remove(a)
-             else:
-                 a['dono_do_dia'] = dono
-         if not cad[cid]:
-```
-
-## 6. Entrega para certificação
-
-A construção está nos quatro arquivos autorizados. A sintaxe dos quatro foi conferida por AST. Os 13 vermelhos de x_4 passaram na conferência local fora do Django, conforme seção 3.
-
-RED funcional, morte dos mutantes funcionais, suíte integral e resultado em produção [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=publicacoes_dos_dias e medido_ate da lavra, testemunha=publicacao do dia e lavra do esmeril, RED=13 vermelhos de x_4 mais os dois casos novos, quem-mais-le=retenção individual, lista do admin e Retrato, juizes novos=0, padrao=juiz unico. `app/folha/portas_retencao.py:322-360`, `app/escala/services/cadastro_realidade.py:1125-1135`, `app/ponto/services/esmeril_espelho.py:250-279`.
-
-## 18/12 22:37 · sessao 87b1e27b240e · UI-GAVETA-ESCRITOR-UNICO · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar a sonda por --sonda e conferir os candidatos | onde: app/holerite/views.py:1664-1668
-
-## Alcance da medida
-
-| Medida | Trilha disponível |
-|---|---|
-| Lotes publicados | `LoteHolerite.publicado_em` e auditoria de conclusão. `app/holerite/models.py:25-30`, `app/holerite/management/commands/processar_lote_holerite.py:131-155` |
-| Pares entre empresas | Disparos de prévia e publicação. A autoria registrada corresponde ao autor do upload. `app/holerite/views.py:1664-1668,1723-1725` |
-| Republicações | Sobreposição de colaboradores na mesma competência. O motor pula recibos anteriormente publicados. `app/holerite/motor.py:339-376` |
-| Substituições | Carimbo de substituição e auditoria avulsa. Esta última perde a referência ao lote quando apaga o documento anterior. `app/holerite/models.py:154-159`, `app/holerite/views.py:1184-1191` |
-| Postos | Histórico com colaborador, posto, motivo, autor e instante da operação. `app/colaboradores/models.py:565-589` |
-
-A abertura da gaveta e a empresa efetivamente exibida no momento do clique não ficam registradas pelas portas examinadas. A causalidade da falha em produção permanece [nao verificado]. `app/holerite/views.py:354-360,1700-1713`, `app/templates/core/_drawer_generico.html:12-39`
-
-## Gravidade dos holerites
-
-**Sim, com ressalva quanto ao formato.** Publicar o lote A enquanto a gaveta apresenta B continua usando o arquivo e a competência de A. O motor identifica o destinatário pelo conteúdo do documento. No formato Domínio, usa nome completo e CNPJ quando presente. No configurável, pode usar CPF e CNPJ. `app/holerite/views.py:1700-1713`, `app/holerite/management/commands/processar_lote_holerite.py:86-94`, `app/holerite/motor.py:163-170,215-259`
-
-O documento é gravado para o colaborador encontrado pelo motor, e a consulta do titular utiliza esse vínculo. Isso reduz a gravidade específica da troca de empresa na gaveta. Correção do conteúdo, competência e intenção da publicação em produção [nao verificado]. `app/holerite/motor.py:490-511`, `app/holerite/views.py:1218-1250`
-
-## Sonda
-
-Janela móvel de 90 dias, pares distintos com intervalo estritamente inferior ao solicitado e dias de operação no calendário local. O wrapper já seleciona o tenant `juliani`. `bin/sonda_leitura.sh:235-240`, `app/config/settings/base.py:94-96`
-
-O script abaixo segue o envelope de leitura de `x_2`. Sua execução em produção permanece [nao verificado].
-
-```python
-import io
-import logging
-import re
-import signal
-from collections import Counter, defaultdict, deque
-from contextlib import redirect_stdout, redirect_stderr
-from datetime import timedelta
-
-from django.db import connection, transaction
-from django.utils import timezone
-
-
-AGORA = timezone.now()
-INICIO = AGORA - timedelta(days=90)
-
-
-class LimiteTempo(BaseException):
-    pass
-
-
-class LimiteConsultas(BaseException):
-    pass
-
-
-class SQLProibido(BaseException):
-    pass
-
-
-class PortaIncorreta(Exception):
-    pass
-
-
-class TrilhaInsuficiente(Exception):
-    pass
-
-
-class TrilhaInvalida(Exception):
-    pass
-
-
-class SaidaReservada(io.TextIOBase):
-    def write(self, texto):
-        return len(texto)
-
-
-def erro(nome, exc):
-    print(f"{nome} ERRO {type(exc).__name__}")
-
-
-def executar(nome, funcao):
-    consultas = 0
-    falha_sql = None
-    anterior = signal.getsignal(signal.SIGALRM)
-    nivel_log = logging.root.manager.disable
-
-    def expirar(signum, frame):
-        raise LimiteTempo()
-
-    def limitar(execute, sql, params, many, context):
-        nonlocal consultas, falha_sql
-        consultas += 1
-        try:
-            if consultas > 500:
-                raise LimiteConsultas()
-            if re.search(
-                r"\bFOR\s+(?:UPDATE|NO\s+KEY\s+UPDATE|SHARE|KEY\s+SHARE)\b"
-                r"|\bPG_(?:TRY_)?ADVISORY_\w+\b",
-                str(sql), re.IGNORECASE,
-            ):
-                raise SQLProibido()
-
-            # app/chamados/management/commands/diff_e3_sombra.py:30-38
-            return somente_leitura(execute, sql, params, many, context)
-        except BaseException as exc:
-            falha_sql = exc
-            raise
-
-    try:
-        signal.signal(signal.SIGALRM, expirar)
-        signal.setitimer(signal.ITIMER_REAL, 20)
-        logging.disable(logging.CRITICAL)
-
-        with redirect_stdout(SaidaReservada()), \
-             redirect_stderr(SaidaReservada()):
-            from chamados.management.commands.diff_e3_sombra import (
-                somente_leitura,
-            )
-            from core.observ import engolidos
-
-            antes = engolidos()["total"]
-
-            # bin/sonda_leitura.sh:235-240
-            schema = connection.schema_name
-            if not schema or schema == "public" or connection.in_atomic_block:
-                raise PortaIncorreta()
-
-            with transaction.atomic():
-                with connection.cursor() as cursor:
-                    cursor.execute(
-                        "SET TRANSACTION ISOLATION LEVEL "
-                        "REPEATABLE READ, READ ONLY"
-                    )
-                    cursor.execute("SET LOCAL statement_timeout = '5s'")
-                    cursor.execute("SET LOCAL lock_timeout = '1s'")
-                    cursor.execute(
-                        "SELECT current_user, "
-                        "current_setting('transaction_read_only'), "
-                        "current_schema()"
-                    )
-                    if cursor.fetchone() != ("leitor", "on", schema):
-                        raise PortaIncorreta()
-
-                with connection.execute_wrapper(limitar):
-                    linhas, pessoas, dias = funcao()
-
-                if falha_sql is not None:
-                    raise falha_sql
-                if engolidos()["total"] != antes:
-                    raise TrilhaInsuficiente()
-
-                transaction.set_rollback(True)
-
-        for rotulo, valores in linhas.items():
-            texto = " ".join(f"{k}={v}" for k, v in valores.items())
-            print(f"{rotulo} {texto}")
-        return pessoas, dias
-
-    except (Exception, LimiteTempo, LimiteConsultas, SQLProibido) as exc:
-        erro(nome, exc)
-        return None
-
-    finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
-        signal.signal(signal.SIGALRM, anterior)
-        logging.disable(nivel_log)
-
-
-def dia(instante):
-    return timezone.localdate(instante)
-
-
-def resumo(pessoas, dias, **contagens):
-    return dict(
-        contagens,
-        colaboradores=len(pessoas),
-        dias=len(dias),
-    )
-
-
-def itens_do_lote(lote, estados=None):
-    # app/holerite/models.py:23-24
-    # app/holerite/motor.py:374-376,391-394
-    detalhe = lote["detalhe"]
-    itens = detalhe.get("itens") if isinstance(detalhe, dict) else None
-    if not isinstance(itens, list):
-        return Counter(), False
-
-    pessoas = Counter()
-    for item in itens:
-        if not isinstance(item, dict):
-            raise TrilhaInvalida()
-        if estados is not None and item.get("status") not in estados:
-            continue
-        pessoa = item.get("colaborador_id")
-        if pessoa is not None:
-            if not isinstance(pessoa, int):
-                raise TrilhaInvalida()
-            pessoas[pessoa] += 1
-    return pessoas, True
-
-
-def publicados(): [nao verificado]
-    from holerite.models import LoteHolerite, Holerite
-    from core.models import LogAuditoria
-
-    # app/holerite/models.py:13-30
-    datas = dict(
-        LoteHolerite.objects.filter(
-            publicado_em__range=(INICIO, AGORA) [nao verificado]
-        ).values_list("pk", "publicado_em") [nao verificado]
-    )
-
-    # app/core/models.py:295-307
-    # app/holerite/management/commands/processar_lote_holerite.py:149-155
-    auditoria = LogAuditoria.objects.filter(
-        modelo="LoteHolerite",
-        acao="lote_holerite_publicado",
-        criado_em__range=(INICIO, AGORA),
-        objeto_id__isnull=False,
-    ).order_by("criado_em").values_list("objeto_id", "criado_em")
-
-    for lote, instante in auditoria:
-        datas.setdefault(lote, instante)
-
-    # app/holerite/models.py:13-30,53
-    lotes = {
-        l["pk"]: l
-        for l in LoteHolerite.objects.filter(pk__in=datas).values(
-            "pk", "empresa_id", "competencia_mes", "competencia_ano",
-            "publicado_por_id", "publicado_em", "estado", [nao verificado]
-            "total_publicados", "detalhe",
-        )
-    }
-
-    # app/holerite/models.py:104-114,154-159,173-176
-    documentos = list(
-        Holerite.objects.filter(lote_id__in=lotes).values_list(
-            "pk", "lote_id", "colaborador_id",
-            "publicado_em", "substituido_em", [nao verificado]
-        )
-    )
-
-    existentes = defaultdict(Counter)
-    for _, lote, pessoa, _, _ in documentos:
-        existentes[lote][pessoa] += 1
-
-    originais = {}
-    completos = set()
-    for pk, lote in lotes.items():
-        esperados, completo = itens_do_lote(lote, {"ok"})
-        originais[pk] = esperados | existentes[pk]
-        if completo:
-            completos.add(pk)
-
-    return datas, lotes, documentos, existentes, originais, completos
-
-
-def medir_publicados():
-    datas, lotes, docs, _, originais, completos = publicados() [nao verificado]
-    pessoas = set().union(*(set(c) for c in originais.values()))
-    dias = {dia(t) for t in datas.values()}
-
-    return {
-        "A_PUBLICADOS": resumo(
-            pessoas, dias,
-            lotes=len(datas),
-            documentos_remanescentes=len(docs),
-            lotes_sem_registro=len(datas.keys() - lotes.keys()),
-            lotes_sem_placar=len(lotes.keys() - completos),
-        )
-    }, set(), set()
-
-
-def pares_temporais(eventos, minutos):
-    # Cada evento: (registro, autor, alvo, instante).
-    filas = defaultdict(deque)
-    pares = set()
-    envolvidos = set()
-    dias = set()
-    limite = timedelta(minutes=minutos)
-
-    for registro, autor, alvo, instante in sorted(
-        eventos, key=lambda e: (e[3], e[0])
-    ):
-        if autor is None or alvo is None:
-            continue
-
-        fila = filas[autor]
-        while fila and instante - fila[0][2] >= limite:
-            fila.popleft()
-
-        for anterior, outro_alvo, outro_instante in fila:
-            if anterior != registro and outro_alvo != alvo:
-                pares.add(tuple(sorted((anterior, registro))))
-                envolvidos.update((anterior, registro))
-                dias.update((dia(outro_instante), dia(instante)))
-
-        fila.append((registro, alvo, instante))
-
-    return pares, envolvidos, dias
-
-
-def medir_pares_lotes():
-    from holerite.models import LoteHolerite, Holerite
-    from core.models import LogAuditoria
-    from django.db.models import Q
-
-    # app/core/models.py:295-307
-    # app/holerite/views.py:1664-1668
-    jobs = list(
-        LogAuditoria.objects.filter(
-            modelo="LoteHolerite",
-            acao="lote_holerite_job",
-            criado_em__range=(INICIO, AGORA),
-        ).filter(
-            Q(descricao__startswith="Job disparado (previa)")
-            | Q(descricao__startswith="Job disparado (publicar)")
-        ).values_list("objeto_id", "usuario_id", "criado_em", "descricao")
-    )
-
-    # app/holerite/models.py:13-30
-    lotes = {
-        l["pk"]: l
-        for l in LoteHolerite.objects.filter(
-            pk__in={j[0] for j in jobs if j[0] is not None}
-        ).values("pk", "empresa_id", "detalhe", "publicado_em") [nao verificado]
-    }
-
-    eventos = [
-        (pk, autor, lotes[pk]["empresa_id"], instante)
-        for pk, autor, instante, _ in jobs if pk in lotes
-    ]
-
-    pares, envolvidos, dias = pares_temporais(eventos, 10)
-
-    pessoas = set()
-    sem_placar = 0
-    for pk in envolvidos:
-        contagem, completo = itens_do_lote(lotes[pk])
-        pessoas.update(contagem)
-        sem_placar += int(not completo)
-
-    # app/holerite/models.py:104-107,173-176
-    pessoas.update(
-        Holerite.objects.filter(lote_id__in=envolvidos)
-        .values_list("colaborador_id", flat=True)
-        .distinct()
-    )
-
-    return {
-        "A_PARES_JOBS_EMPRESAS_10MIN": resumo(
-            pessoas, dias,
-            jobs=len(jobs),
-            jobs_previa=sum(
-                j[3].startswith("Job disparado (previa)") for j in jobs
-            ),
-            jobs_publicacao=sum(
-                j[3].startswith("Job disparado (publicar)") for j in jobs
-            ),
-            pares=len(pares),
-            lotes_envolvidos=len(envolvidos),
-            jobs_sem_lote=sum(pk not in lotes for pk, _, _, _ in jobs),
-            jobs_sem_autor=sum(autor is None for _, autor, _, _ in jobs),
-            jobs_sem_empresa=sum(alvo is None for _, _, alvo, _ in eventos),
-            lotes_envolvidos_sem_placar=sem_placar,
-        )
-    }, pessoas, dias
-
-
-def medir_reprocessamentos():
-    datas, lotes, _, _, originais, completos = publicados() [nao verificado]
-
-    anteriores = defaultdict(set)
-    pares = set()
-    pessoas = set()
-    dias = set()
-    lotes_anteriores = set()
-
-    for pk in sorted(lotes, key=lambda k: (datas[k], k)):
-        lote = lotes[pk]
-        competencia = (lote["competencia_ano"], lote["competencia_mes"])
-
-        # app/holerite/motor.py:339-376
-        repetidos, _ = itens_do_lote(lote, {"ok", "ja_publicado"})
-
-        for pessoa in repetidos:
-            for anterior in anteriores[(*competencia, pessoa)]:
-                if datas[anterior] < datas[pk]:
-                    pares.add((anterior, pk))
-                    lotes_anteriores.add(anterior)
-                    pessoas.add(pessoa)
-                    dias.update((dia(datas[anterior]), dia(datas[pk])))
-
-        for pessoa in originais[pk]:
-            anteriores[(*competencia, pessoa)].add(pk)
-
-    return {
-        "B_REPROCESSAMENTO_CANDIDATO": resumo(
-            pessoas, dias,
-            lotes_anteriores=len(lotes_anteriores),
-            pares=len(pares),
-            lotes_sem_placar=len(lotes.keys() - completos),
-            lotes_sem_registro=len(datas.keys() - lotes.keys()),
-        )
-    }, pessoas, dias
-
-
-def medir_substituicoes():
-    datas, lotes, docs, existentes, originais, completos = publicados() [nao verificado]
-
-    substituidos = set()
-    pessoas_substituidas = set()
-    dias_substituidos = set()
-    documentos_substituidos = 0
-
-    # app/holerite/models.py:154-159
-    for _, lote, pessoa, _, substituido_em in docs:
-        if substituido_em and datas[lote] < substituido_em <= AGORA:
-            substituidos.add(lote)
-            pessoas_substituidas.add(pessoa)
-            dias_substituidos.update(
-                (dia(datas[lote]), dia(substituido_em))
-            )
-            documentos_substituidos += 1
-
-    # app/holerite/models.py:21-24,173-176
-    # app/holerite/motor.py:490-511
-    faltantes = set()
-    pessoas_faltantes = set()
-    dias_faltantes = set()
-    documentos_faltantes = 0
-
-    for pk, lote in lotes.items():
-        falta = originais[pk] - existentes[pk]
-        diferenca = max(
-            sum(falta.values()),
-            lote["total_publicados"] - sum(existentes[pk].values()),
-            0,
-        )
-        if diferenca:
-            faltantes.add(pk)
-            pessoas_faltantes.update(falta)
-            dias_faltantes.add(dia(datas[pk]))
-            documentos_faltantes += diferenca
-
-    from holerite.models import LoteHolerite
-
-    # app/holerite/models.py:45-53
-    divergentes = {
-        pk for pk, lote in lotes.items()
-        if lote["publicado_em"] is not None [nao verificado]
-        and lote["estado"] != LoteHolerite.PUBLICADO [nao verificado]
-    }
-    pessoas_divergentes = set().union(
-        *(set(originais[pk]) for pk in divergentes)
-    )
-    dias_divergentes = {dia(datas[pk]) for pk in divergentes}
-
-    linhas = {
-        "B_SUBSTITUIDOS_CARIMBO": resumo(
-            pessoas_substituidas, dias_substituidos,
-            lotes=len(substituidos),
-            documentos=documentos_substituidos,
-        ),
-        "B_DOCUMENTOS_FALTANTES_CANDIDATO": resumo(
-            pessoas_faltantes, dias_faltantes,
-            lotes=len(faltantes),
-            documentos=documentos_faltantes,
-            lotes_sem_placar=len(lotes.keys() - completos),
-        ),
-        "B_ESTADO_DIVERGENTE_CANDIDATO": resumo(
-            pessoas_divergentes, dias_divergentes,
-            lotes=len(divergentes),
-        ),
-        "B_UNIAO_SINAIS": resumo(
-            pessoas_substituidas | pessoas_faltantes | pessoas_divergentes,
-            dias_substituidos | dias_faltantes | dias_divergentes,
-            lotes=len(substituidos | faltantes | divergentes),
-        ),
-    }
-
-    return (
-        linhas,
-        pessoas_substituidas | pessoas_faltantes | pessoas_divergentes,
-        dias_substituidos | dias_faltantes | dias_divergentes,
-    )
-
-
-def medir_auditoria_avulsa():
-    from core.models import LogAuditoria
-    from holerite.models import Holerite
-
-    # app/core/models.py:295-307
-    # app/holerite/views.py:1184-1191
-    # app/holerite/servicos.py:62-71
-    trilha = list(
-        LogAuditoria.objects.filter(
-            modelo="Holerite",
-            acao__in=("holerite_substituido_avulso", "holerite_nova_versao"),
-            criado_em__range=(INICIO, AGORA),
-        ).values_list("objeto_id", "acao", "criado_em")
-    )
-
-    # app/holerite/models.py:104-107,173-176
-    recuperados = {
-        pk: (lote, pessoa)
-        for pk, lote, pessoa in Holerite.objects.filter(
-            pk__in={r[0] for r in trilha if r[0] is not None}
-        ).values_list("pk", "lote_id", "colaborador_id")
-    }
-
-    pessoas = {p for _, p in recuperados.values()}
-    dias = {dia(t) for _, _, t in trilha}
-
-    return {
-        "B_TRILHA_AVULSA_90D": resumo(
-            pessoas, dias,
-            substituicoes_avulsas=sum(
-                acao == "holerite_substituido_avulso"
-                for _, acao, _ in trilha
-            ),
-            eventos_nova_versao=sum(
-                acao == "holerite_nova_versao"
-                for _, acao, _ in trilha
-            ),
-            eventos_sem_documento=sum(
-                pk not in recuperados for pk, _, _ in trilha
-            ),
-            documentos_com_lote=len({
-                pk for pk, (lote, _) in recuperados.items()
-                if lote is not None
-            }),
-        )
-    }, set(), set()
-
-
-def medir_postos():
-    from colaboradores.models import HistoricoVinculo
-
-    # app/colaboradores/models.py:565-589
-    campos = (
-        "pk", "colaborador_id", "posto_id", "registrado_por_id",
-        "motivo", "de", "para", "criado_em",
-    )
-    historico = list(
-        HistoricoVinculo.objects.filter(
-            tipo="posto",
-            criado_em__range=(INICIO, AGORA),
-        ).order_by("criado_em", "pk").values(*campos)
-    )
-
-    # app/colaboradores/views.py:693-746,378-379,1523-1528
-    motivos = {"vinculo", "desvinculo", "transferencia"}
-    gaveta = {"vinculo", "desvinculo"}
-
-    atos = {
-        h["pk"]: h for h in historico
-        if h["motivo"] in motivos
-    }
-
-    def evento(h):
-        return (
-            h["pk"], h["registrado_por_id"],
-            h["posto_id"], h["criado_em"],
-        )
-
-    pares, envolvidos, dias_pares = pares_temporais(
-        [evento(h) for h in atos.values()], 2
-    )
-
-    pares_gaveta, envolvidos_gaveta, dias_gaveta = pares_temporais(
-        [evento(h) for h in atos.values() if h["motivo"] in gaveta], 2
-    )
-
-    def pessoas_de(registros):
-        return {atos[pk]["colaborador_id"] for pk in registros}
-
-    # Uma linha anterior por colaborador para detectar retorno.
-    # PostgreSQL: DISTINCT ON no tenant corrente.
-    anteriores = list(
-        HistoricoVinculo.objects.filter(
-            tipo="posto",
-            colaborador_id__in=pessoas_de(atos),
-            criado_em__lt=INICIO,
-        ).order_by(
-            "colaborador_id", "-criado_em", "-pk"
-        ).distinct("colaborador_id").values(*campos)
-    )
-
-    sequencias = defaultdict(list)
-    for h in anteriores + historico:
-        sequencias[h["colaborador_id"]].append(h)
-
-    desconhecido = object()
-
-    def estado(h):
-        if h is None:
-            return de
-
-[truncado em 20000 de 25775 caracteres]
-
-_4606 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4609 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
