@@ -1,7 +1,377 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 03:55** · publicado em **19/12/2026 03:56** (UTC-3)
+> Ultima resposta processada: **19/12/2026 03:57** · publicado em **19/12/2026 03:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 03:57 · sessao cb8bdfb6d924 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar REDs ORM, mutantes M1–M13, suíte e DIFF das competências 10–12 | onde: app/ponto/turnos.py:1942
+
+## 1. Construção entregue
+
+- A guarda após O68b e O95 publica os fechos certificados que atravessam segmentos. O fecho local e a composição usam o mesmo escritor. `app/ponto/turnos.py:1178-1182,1537-1568`.
+- Cada segmento executa uma chamada ao pareador. A composição exige concordância dos proprietários, identidade das peças, dias julgados, fatos do aviso e multiplicidade unitária das PKs envolvidas. `app/ponto/turnos.py:1942-1990,2067-2075`.
+- R4 literal passa ao gabarito fechado em D, 780/732. O adversarial conserva a separação. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:386-393,478-495`.
+- As consultas estreitas conferem também os dias esvaziados, as PKs e o C9. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:318-330`.
+
+## 2. RED-CERTO
+
+Conferi as funções da BASE e da saída em memória, executando as asserções dos 18 métodos de virada com alimentação substituída por objetos em memória. Col129 e misto foram reproduzidos com as marcas e vigências das fixtures, sem ata.
+
+Os vermelhos ORM fornecidos constam do anexo x_2, recibo `2d5fb1d2`, nas linhas 557 e 801 de `test_teto_vira_aviso.py`. A execução ORM da BASE `0e04c567`, a suíte da saída e a lavra efetiva estão [nao verificado].
+
+Referências da tabela:
+
+- T = `app/ponto/turnos.py`
+- O = `app/ponto/tests/test_o142_turno_invariante_na_janela.py`
+- C = `app/ponto/tests/test_teto_vira_aviso.py`
+
+| RED ou controle | BASE | Saída observada em memória |
+|---|---|---|
+| Col129 25/10 (`C:557`) | Separado 780/732. `BASE T:1547-1558` | Fechado em D, PKs únicas. `T:1972-1990` |
+| Misto (`C:794-820`) | Dois separados. `BASE T:1547-1558` | 23/10 separado, 25/10 fechado, quatro PKs presentes. `T:1980-1990` |
+| R4 literal (`O:386`) | Vermelho, 2 != 1. `BASE T:1547-1558` | Fechado 780/732. `T:1972-1990` |
+| Templates diferentes (`O:395`) | Vermelho, 2 != 1. `BASE T:1547-1558` | Fechado 780/732. `T:1965-1989` |
+| Três vínculos sem concorrência (`O:469`) | Vermelho, 2 != 1. `BASE T:1547-1558` | Fechado 780/732. `T:1973-1989` |
+| Duas órfãs (`O:438`) | Vermelho, 3 != 2. `BASE T:1547-1558` | E–S1 fechado, S2 órfã. PKs únicas. `T:1965-1989` |
+| Dissenso com peças vivas (`O:404`) | Aberto e órfã, sem C9. `BASE T:1368-1374,1547-1558` | Mesmo resultado. Só A certifica. `T:1973-1981` |
+| Dissenso de PK interna (`O:423`) | Separado 870/732. `BASE T:1375-1393,1514-1517` | Separado. A certifica `[E]`, B certifica `[E,S1]`. `T:1947-1949,1965-1976` |
+| Dia sem dono (`O:415`) | Separado 780/732. `BASE T:1967-1982` | Separado 780/732. `T:2070-2073` |
+| Três vínculos com concorrência (`O:452`) | E reivindicada duas vezes. `BASE T:1297-1300,2001-2013` | Fecho recusado, multiconjunto herdado conservado. `T:1951-1970` |
+| R1 (`O:352`) | Separado 1530/1560, 1561 sem C9. `BASE T:1991-1994,1547-1558` | Mesmo resultado. `T:2050-2054,1973-1981` |
+| R2 (`O:367`) | Aberto e órfã, PKs únicas, sem C9. `BASE T:1368-1374` | Mesmo resultado. `T:1378-1384,2070-2073` |
+| R3 (`O:377`) | E aberta, S2 órfã, saldo herdado de S1. `BASE T:459-477,2008-2013` | Mesmo resultado. `T:460-477,2070-2073` |
+| R4 adversarial (`O:478`) | Separado 1320/732. `BASE T:1547-1558` | Separado. `T:1962-1964,2050-2054` |
+| Dia divergente com dois pendentes (`O:487`) | Separado 1050/732. `BASE T:1547-1558` | Separado, ambos propõem fecho D+1. `T:1962-1964` |
+| R5 (`O:497`) | Fecho local 780/732. `BASE T:1547-1554` | Mesmo fecho. `T:1557-1561,1178-1182` |
+| R6 (`O:540`) | Fecho 1380, saldo herdado de S2. `BASE T:1444-1485,2008-2013` | Mesmo resultado. `T:1453-1494,2070-2073` |
+| Foto diária (`O:318-330`) | D+1 contém S no R4 literal. `BASE T:2008-2013` | D+1 vazio, D fechado nas duas consultas. `T:2073,3336-3344` |
+
+Os controles de duração, fecho anterior e par degenerado passaram pelas asserções executadas em memória na BASE e na saída. `O:507-538,558-570`.
+
+## 3. D4
+
+**A main 1cce2d11c também perde S** no dissenso sem peça proprietária da seção 2 de x_1.
+
+A separa E/S pelo teto. B absorve S pela pausa. O95 conserva o aberto. O filtro descarta a órfã de A e o aberto de B que contém S. A leitura da main e a execução isolada confirmam a perda herdada. `1cce2d11c:app/ponto/turnos.py:1365-1383,1453-1463,1949-1963`.
+
+A saída conserva esse resultado. A ocorrência na frota está [nao verificado]. `app/ponto/turnos.py:1965-1970,2070-2073`.
+
+O controle de três vínculos com reivindicação concorrente conserva o multiconjunto já duplicado para provar que a guarda impede materializar aquele fecho. `O:452-467`.
+
+## 4. Mutantes
+
+Os 13 diffs passaram `git apply --check` e produziram falha de asserção com a alimentação em memória. Aplicar cada bloco independentemente sobre a saída. Certificação ORM das mortes [nao verificado].
+
+### M1 — Manter somente a guarda local
+
+Matam R4 literal, col129 e misto. `O:386-393`, `C:557,807`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -2070,7 +2070,6 @@
+         out.extend(t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
+         if esc is not None:
+             adiados.extend(julgados.fechos_adiados)
+-    out = _compor_fechos_adiados(out, adiados)
+     out.sort(key=lambda t: t.data_turno)
+     return out
+ 
+```
+
+### M2 — Exigir igualdade do template
+
+Mata `test_MORDE_templates_diferentes_com_mesmo_fecho_certificado`, pela permanência das duas peças. `O:395-402,310`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -2044,6 +2044,7 @@
+     # por segmento (DNA v1 em 4-tupla perderia o 2o intervalo), e quem tem intervalo2 passa `None`.
+     out = []
+     adiados = []
++    primeiro_template = None
+     for seg_ini, seg_fim, _dono_id, esc in segmentos:
+         # filtro GROSSO por datetime aware (contract no_batida_date: date-keying
+         # fino e' do parear_turnos; aqui so recorte de segmento com pad)
+@@ -2068,8 +2069,11 @@
+                                 marcos_borda=mb, marcos_por_dia=_mpd_seg,
+                                 ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
+         out.extend(t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
+-        if esc is not None:
+-            adiados.extend(julgados.fechos_adiados)
++        if esc is not None and julgados.fechos_adiados:
++            if primeiro_template is None:
++                primeiro_template = esc.tipo_escala
++            if esc.tipo_escala == primeiro_template:
++                adiados.extend(julgados.fechos_adiados)
+     out = _compor_fechos_adiados(out, adiados)
+     out.sort(key=lambda t: t.data_turno)
+     return out
+```
+
+### M3 — Aceitar somente o certificado de A (condição 2)
+
+Mata `test_controle_dissenso_com_as_duas_pecas_proprietarias`, pelo fecho indevido. `O:404-413,333`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1977,7 +1977,7 @@
+ 
+     retirados = set()
+     for (i, j, dia, _bordas, teto_s, vao_s), lados in votos.items():
+-        if len(lados) != 2:
++        if 'aberto' not in lados:
+             continue
+         # O primeiro carimbo C9 foi o da separação. A saída do novo turno recebe
+         # o carimbo do fecho concordante em cópia própria.
+```
+
+### M4 — Aceitar somente o certificado de B
+
+Mata R1, pelo fecho indevido com S em D+2. `O:352-365,333`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1977,7 +1977,7 @@
+ 
+     retirados = set()
+     for (i, j, dia, _bordas, teto_s, vao_s), lados in votos.items():
+-        if len(lados) != 2:
++        if 'orfa' not in lados:
+             continue
+         # O primeiro carimbo C9 foi o da separação. A saída do novo turno recebe
+         # o carimbo do fecho concordante em cópia própria.
+@@ -1985,7 +1985,7 @@
+         saida = _copy.copy(orfa.saida)
+         saida.__dict__.pop('_excesso_do_teto', None)
+         orfa = orfa._replace(saida=saida, batidas=tuple(saida if b.pk == saida.pk else b for b in orfa.batidas))
+-        turnos[i] = _materializar_fecho_com_aviso(turnos[i], orfa, dia, lados['aberto'], teto_s, vao_s)
++        turnos[i] = _materializar_fecho_com_aviso(turnos[i], orfa, dia, lados['orfa'], teto_s, vao_s)
+         retirados.add(j)
+     return [t for j, t in enumerate(turnos) if j not in retirados]
+ 
+```
+
+### M5 — Retirar a igualdade do dia do aberto e do fecho (condição 1)
+
+Mata `test_controle_dia_do_fecho_diverge_nos_dois_pendentes`. O novo controle garante ambas as testemunhas do fecho indevido em D+1. `O:487-495,333`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1959,8 +1959,7 @@
+ 
+     votos = {}
+     for aberto, orfa, dia, marcos, teto_s, vao_s in adiados:
+-        if (dia != aberto.data_turno
+-                or orfa.data_turno != aberto.data_turno + datetime.timedelta(days=1)):
++        if orfa.data_turno != aberto.data_turno + datetime.timedelta(days=1):
+             continue
+         chave_aberto, chave_orfa = assinatura(aberto), assinatura(orfa)
+         i, j = pecas.get(chave_aberto), pecas.get(chave_orfa)
+```
+
+### M6 — Retirar multiplicidade global (condição 3)
+
+Mata `test_controle_tres_vinculos_com_reivindicacao_concorrente`, pelo fecho apesar da reivindicação concorrente. `O:452-467,333`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1966,7 +1966,7 @@
+         i, j = pecas.get(chave_aberto), pecas.get(chave_orfa)
+         pe, ps = chave_aberto[-1], chave_orfa[-1]
+         if (i is None or j is None or aberto.entrada.pk not in pe or orfa.saida.pk not in ps
+-                or any(pk is None or usos[pk] != 1 for pk in pe + ps)):
++                or any(pk is None for pk in pe + ps)):
+             continue
+         # Os índices identificam as peças completas (dias, pontas e PKs ordenadas).
+         chave = (i, j, dia, tuple(marcos[:2]), teto_s, vao_s)
+```
+
+### M7 — Admitir segmento sem dono
+
+Mata `test_controle_dia_sem_dono_nao_certifica_fecho_entre_vinculos`, pelo fecho indevido. `O:415-421,333`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -2068,8 +2068,7 @@
+                                 marcos_borda=mb, marcos_por_dia=_mpd_seg,
+                                 ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
+         out.extend(t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
+-        if esc is not None:
+-            adiados.extend(julgados.fechos_adiados)
++        adiados.extend(julgados.fechos_adiados)
+     out = _compor_fechos_adiados(out, adiados)
+     out.sort(key=lambda t: t.data_turno)
+     return out
+```
+
+### M8 — Escolher órfã por ordem
+
+Mata `test_MORDE_duas_orfas_fecha_apenas_a_ponta_certificada`, pela escolha de S2. `O:438-450,314`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1981,6 +1981,8 @@
+             continue
+         # O primeiro carimbo C9 foi o da separação. A saída do novo turno recebe
+         # o carimbo do fecho concordante em cópia própria.
++        j = max(k for k, t in enumerate(turnos)
++                if t.entrada is None and t.data_turno == turnos[j].data_turno)
+         orfa = turnos[j]
+         saida = _copy.copy(orfa.saida)
+         saida.__dict__.pop('_excesso_do_teto', None)
+```
+
+### M9 — Reutilizar carimbo C9 separado
+
+Mata R4 literal, pela ausência do aviso no turno fechado. `O:386-393,346`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1983,7 +1983,6 @@
+         # o carimbo do fecho concordante em cópia própria.
+         orfa = turnos[j]
+         saida = _copy.copy(orfa.saida)
+-        saida.__dict__.pop('_excesso_do_teto', None)
+         orfa = orfa._replace(saida=saida, batidas=tuple(saida if b.pk == saida.pk else b for b in orfa.batidas))
+         turnos[i] = _materializar_fecho_com_aviso(turnos[i], orfa, dia, lados['aberto'], teto_s, vao_s)
+         retirados.add(j)
+```
+
+### M10 — Compor depois do recorte
+
+Mata R4 literal pela diferença entre a foto estrita e a ampla. `O:318-330,386-393`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -2070,9 +2070,8 @@
+         out.extend(t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
+         if esc is not None:
+             adiados.extend(julgados.fechos_adiados)
+-    out = _compor_fechos_adiados(out, adiados)
+     out.sort(key=lambda t: t.data_turno)
+-    return out
++    return _TurnosComAta(out, (), bs, adiados)
+ 
+ 
+ def turno_aberto_vivo(turnos, agora, tipo_escala=None, margem_horas=4):
+@@ -3335,12 +3334,14 @@
+         dna = marcos_dna_periodo(cid, min_cel, max_cel, celulas={(cid, d): c for d, c in cels.items()})
+         turnos = _turnos_do_colab_puro(cid, inicio, ultimo, batidas, cels, escalas_ata.get(cid, ()),
+                                       escalas_ata, batidas[-1].timestamp, lambda dna=dna: dna or None)
++        adiados = turnos.fechos_adiados
+         dias = _dia_das_batidas_puro(turnos, dias_civis)
+         if pad is not None:
+             turnos = [t for t in turnos if ini <= t.data_turno <= fim]
+             apresentadas = {pk for pk, d in dias_civis.items() if pad[0] <= d <= pad[1]}
+             apresentadas.update(b.pk for t in turnos for b in t.batidas)
+             dias = {pk: d for pk, d in dias.items() if pk in apresentadas}
++        turnos = _compor_fechos_adiados(turnos, adiados)
+         out[(cid, anterior) if evento is not None else cid] = (turnos, dias)
+     return out
+ 
+```
+
+### M11 — Ignorar PKs ordenadas da peça
+
+Mata `test_controle_pendentes_com_pk_interna_divergente`, pelo fecho com certificados divergentes sobre a composição do aberto. `O:423-436,333`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1952,7 +1952,7 @@
+     usos = Counter()
+     for i, t in enumerate(turnos):
+         chave = assinatura(t)
+-        pecas[chave] = i
++        pecas[chave[:-1]] = i
+         pks = chave[-1]
+         usos.update(pks)
+         usos.update(_pks_do_turno(t) - set(pks))
+@@ -1963,7 +1963,7 @@
+                 or orfa.data_turno != aberto.data_turno + datetime.timedelta(days=1)):
+             continue
+         chave_aberto, chave_orfa = assinatura(aberto), assinatura(orfa)
+-        i, j = pecas.get(chave_aberto), pecas.get(chave_orfa)
++        i, j = pecas.get(chave_aberto[:-1]), pecas.get(chave_orfa[:-1])
+         pe, ps = chave_aberto[-1], chave_orfa[-1]
+         if (i is None or j is None or aberto.entrada.pk not in pe or orfa.saida.pk not in ps
+                 or any(pk is None or usos[pk] != 1 for pk in pe + ps)):
+```
+
+### M12 — Materializar e conservar a órfã (condição 4)
+
+Mata R4 literal, pelo `assertCountEqual` da saída duplicada. `O:318-320,386-393`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1986,7 +1986,6 @@
+         saida.__dict__.pop('_excesso_do_teto', None)
+         orfa = orfa._replace(saida=saida, batidas=tuple(saida if b.pk == saida.pk else b for b in orfa.batidas))
+         turnos[i] = _materializar_fecho_com_aviso(turnos[i], orfa, dia, lados['aberto'], teto_s, vao_s)
+-        retirados.add(j)
+     return [t for j, t in enumerate(turnos) if j not in retirados]
+ 
+ 
+```
+
+### M13 — Reintroduzir a segunda passada
+
+Matam R1 e R3, pela duplicação de S e pela reivindicação indevida de S1, respectivamente. `O:352-365,377-384,320`.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -2067,7 +2067,26 @@
+         julgados = parear_turnos(seg_bs, papel_por_minuto=_papel, marcos_intervalo=mi,
+                                 marcos_borda=mb, marcos_por_dia=_mpd_seg,
+                                 ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
+-        out.extend(t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
++        seg_turnos = [t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
++        abertos = [i for i, t in enumerate(seg_turnos) if t.aberto and t.entrada is not None]
++        if abertos:
++            b_hi_fecho = timezone.make_aware(datetime.datetime.combine(
++                seg_fim + datetime.timedelta(days=1), datetime.time.min)) + datetime.timedelta(
++                    seconds=ENVELOPE_FECHO_SEGUNDOS)
++            extras = [b for b in bs if b_hi_dt <= b.timestamp <= b_hi_fecho]
++            if extras:
++                novos = parear_turnos([_copy.copy(b) for b in bs if b_lo_dt <= b.timestamp <= b_hi_fecho],
++                                       papel_por_minuto=_papel, marcos_intervalo=mi, marcos_borda=mb,
++                                       marcos_por_dia=_mpd_seg, ultima_batida=ultima_bat)
++                for i in abertos:
++                    fechado = next((t for t in novos if not t.aberto and t.entrada is not None
++                                    and t.saida is not None and t.entrada.pk == seg_turnos[i].entrada.pk
++                                    and seg_ini <= t.data_turno <= seg_fim), None)
++                    if fechado is not None and not any(
++                            _pks_do_turno(fechado) & _pks_do_turno(t)
++                            for j, t in enumerate(seg_turnos) if j != i):
++                        seg_turnos[i] = fechado
++        out.extend(seg_turnos)
+         if esc is not None:
+             adiados.extend(julgados.fechos_adiados)
+     out = _compor_fechos_adiados(out, adiados)
+```
+
+## 5. Fechamento
+
+Conferência AST e `git diff --check` passaram nos três arquivos autorizados. Relato completo disponível em [r.md](/tmp/tmp.9qWgFAgKQF/r.md).
+
+**Certificação ORM, suíte integral, DIFF financeiro e APROVA-DIFF** [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/turnos.py:1553-1562, testemunha=fechos certificados e peças dos segmentos donos, RED=col129 25/10 e misto pela porta turnos_do_colab, quem-mais-le=censo do brief, juizes novos=0, padrao=juiz unico
+
+Perguntas de lei: 0.
 
 ## 19/12 03:55 · sessao 9849f09880f2 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
 
@@ -2667,27 +3037,4 @@ A entrega web em lote precisa de atenção específica. O JavaScript dispara o t
 
 [truncado em 20000 de 33341 caracteres]
 
-## 19/12 02:53 · sessao 5fd4c492c1d8 · - · - · origem=Ronald (tmux)
-
-### PENDENTES de `app/core/juizes.py`
-
-- Fonte atual dos sítios com derivação própria, com família, pergunta, arquivo, impressão, zona e motivo. A chave da baixa é família + arquivo + impressão. Os contadores derivam do tamanho da lista e os dez aliases mantêm compatibilidade. `app/core/juizes.py:10–14,382–387,1396–1405,1511–1517`; `app/core/registro_baixa.py:17–19`.
-- Escritor automático identificado é o integrador, que aplica `registro.baixa` antes da suíte, registra baixas não encontradas e restaura o registro se desfizer a cópia. O casamento efetivo usa arquivo e impressão, sem restringir a busca à família. `app/core/registro_baixa.py:44–104`; `app/core/integrador_lote.py:324–340,410–480`. Agendamento declarado a cada cinco minutos. Estado efetivo do timer [nao verificado]. `bin/hasner-integrador.timer:1–7`; `bin/integrador.sh:3,24,52`.
-
-**Leitores identificados**
-
-- `bin/censo_registro.py:34–71`, `bin/fabricante_alvo.py:287–322`, `bin/gerar_backlog.py:63–100`, `bin/gerar_mapa_juizes.py:15–24,54–67`, `bin/sitios_por_pergunta.py:42–98`, `app/core/management/commands/gerar_diagrama.py:341–347,627–650,751–775`.
-- Placar e publicação indireta em `bin/placar_code.sh:336,362–363,394,447,502–504`, `app/core/placar_registro.py:17`, `bin/relato.sh:233–237,246,261`.
-- Copiloto em `app/api/urls.py:32`, `app/api/views_mensageria.py:1451–1475`, `mensageria/nucleo/core_client.py:211–213`, `mensageria/nucleo/ferramentas.py:412,1695–1726`. Tela administrativa direta [nao verificado].
-- Matriz e selos em `app/core/contratos_estruturais.py:167,227,252,268,360,382,451`, `app/core/tests/test_selo_contratos_estruturais.py:24–25,85–93`, `app/core/tests/test_selo_estrutural.py:28–31`, além dos nove arquivos `test_contract_juiz_*` e `test_contract_portas.py`, 24 selos de smoke e selos específicos enumerados nas mensagens ao consolidante.
-- Suíte e ganchos indiretos em `bin/regua.sh:134–138,168`, `app/core/hooks/pre-push.sh:80–87`, `bin/molde_autocura/cadeia.sh:40–42`, `bin/molde_fatia/cadeia.sh:41–42`, `app/core/integrador_lote.py:636,824`.
-
-**Achados**
-
-- O ranking `sitios_por_pergunta.py` só lê a atribuição inicial em formato dict e ignora atribuições por subskripto como `PENDENTES['tela']`. Com a família inicial vazia, o leitor pode anunciar zero apesar dos 242 sítios. `bin/sitios_por_pergunta.py:59–98`; `app/core/juizes.py:387–407,494,770,1073`.
-- A GRADE guarda O31 com referência antiga e escopo de fabricante, enquanto a linha atual do BACKLOG traz agrupamento por pergunta. A associação deve usar o ID O31. `app/docs/GRADE-MESTRA.json:310`; `app/docs/BACKLOG.md:1489`. O registro dos sítios não guarda ID de obra. `app/core/juizes.py:382–383`.
-- `gerar_mapa_juizes.py` e a fabricação automática estão autorizados para remoção em LIMPEZA-1. O censo ainda importa funções de `fabricante_alvo.py`, portanto permanece um leitor a considerar. `app/docs/CORTES.md:707`; `app/docs/BACKLOG.md:3324`; `bin/censo_registro.py:27,43`.
-
-Preservar a interface `PENDENTES` permite manter os consumidores existentes. A baixa semântica continua sujeita à L-118 e à prova de saída. `app/docs/LEIS.md:141`. Nenhum arquivo alterado.
-
-_4777 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4778 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
