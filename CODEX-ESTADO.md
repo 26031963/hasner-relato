@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:44** · publicado em **19/12/2026 09:46** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:49** · publicado em **19/12/2026 09:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:49 · sessao be2cd17538ac · - · - · origem=Ronald (tmux)
+
+**Conferência do aval x₁**
+
+| Item | Veredito | Amparo |
+|---|---|---|
+| Sonda antes da c18, com definição original | Verde na autorização, vermelho na comprovação da equivalência | CLAUDE.md:29-32; app/docs/LEIS.md:61-62 |
+| CASO-DE-ORIGEM como portão | Verde | app/docs/CORTES.md:728; app/docs/PROMPTS.md:3988; app/docs/LEIS.md:547; CLAUDE.md:162-165 |
+| Medição semanal após pouso | Verde, como acompanhamento do resultado | app/docs/LEIS.md:159 |
+| Retorno ao chat caso demonstrada queda | Verde | CLAUDE.md:31-32,225-226 | [nao verificado]
+| Preservar c17, sem script ou juiz novo | Verde | CLAUDE.md:33-34,70-72,216-218; app/docs/CORTES.md:728 |
+| Respeitar contrato MSG-0 | Verde | app/docs/PROMPTS.md:2105; app/docs/BACKLOG.md:2693-2694 |
+| Corrigir ponteiro | Verde na autorização, vermelho no registro atual | app/docs/BACKLOG.md:2693; app/docs/PROMPTS.md:2105 |
+| Seguir fila, PAREI só em lei ou ! | Verde | CLAUDE.md:193-203,231-232 | [nao verificado]
+
+O corte CASO-DE-ORIGEM consta como obra em construção, embora sua regra já esteja registrada. A frase específica ainda está ausente da LEI-AKITA 13 nesta cópia. app/docs/CORTES.md:343,728; CLAUDE.md:39-45.
+
+**Linha de base**, conforme x₂ [nao verificado fora do anexo]:
+
+| Universo | Até 11/11 | Hoje | ULT4, da mais antiga à recente |
+|---|---:|---:|---|
+| Portal, turno vivo, sem filtro de ponto | 343/579 | 405/664 | 5/8, 10/14, 13/20, 17/20 |
+| Portal, turno vivo, fala de ponto | 306/514 | 368/592 | 5/7, 10/13, 13/18, 17/19 |
+
+O histórico registrado é 339/579 (app/docs/BACKLOG.md:2693). Nenhuma variante reproduz esse valor. Ambas apresentam crescimento dos casos acumulados e da proporção. A identidade do predicado original, a janela de 30 dias, a execução antes da c18 e o corpo da sonda permanecem [nao verificado]. A comprovação da condição exige equivalência literal, conforme CLAUDE.md:29-32.
+
+O ponteiro atual aparece em ambos os documentos. `app/docs/PROMPTS.md:2105` contém o registro resumido do aval de novembro e pode ser referenciado pelo BACKLOG. O literal integral e a existência do log em produção permanecem [nao verificado].
+
+## 19/12 09:49 · sessao d1ae430c8124 · - · - · origem=Ronald (tmux)
+
+## Caso literal
+
+| Porta | Arquivo:linha | Ligação | Prova gravada |
+|---|---|---|---|
+| App | `app/api/urls.py:84`, `app/api/views.py:1938` | Dia informado | `app/ponto/tests/test_envio_justificativa_unico.py:284-304`, `:386-431` |
+| Web por dia | `app/ponto/views.py:1620-1642`, `app/templates/ponto/justificativa_form.html:34-36` | Dia selecionado | `app/ponto/tests/test_envio_justificativa_unico.py:386-431`, `:492-499` |
+| Web por entrada | `app/ponto/views.py:1639-1642`, `app/templates/ponto/justificativa_form.html:31-32` | Dia canônico da entrada | `app/ponto/tests/test_envio_justificativa_unico.py:209-226`, `:386-431` |
+
+As três variantes estão presentes no R13, que confere texto persistido, origem encerrada conservada, cobrança viva apontando para a J, uma única J e igualdade dos IDs de todos os chamados antes e depois do envio (`app/ponto/tests/test_envio_justificativa_unico.py:368-431`). Execução [nao verificado].
+
+O serviço seleciona cobranças vivas do mesmo colaborador pelo dia do fato, cria envelope somente na ausência de cobrança e desfaz o ato se o apontamento falhar (`app/ponto/services/justificativa.py:16-40`, `:75-123`, `:137-183`).
+
+Os dois ícones Justificar também são cobertos (`app/templates/core/dashboard_colaborador.html:97`, `app/templates/core/dashboard_colaborador_v2.html:82`). R11 verifica os links renderizados e R10 verifica o formulário e o envio (`app/ponto/tests/test_envio_justificativa_unico.py:492-526`).
+
+**Lacuna de percurso integral dos ícones:** renderizar cada dashboard com cobrança viva, seguir o link Justificar, selecionar opção oferecida, enviar e conferir texto, ligação persistida e igualdade do conjunto de IDs dos chamados. O R11 atual termina na conferência do link (`app/ponto/tests/test_envio_justificativa_unico.py:518-526`).
+
+O GET da API oferece turnos abertos dos últimos 30 dias (`app/api/views.py:1946-1965`, `:1979-1982`). O contrato x3 cobre a gravação pelo POST. A disponibilidade das opções no cliente nativo em produção permanece [nao verificado].
 
 ## 19/12 09:44 · sessao 148fc6d1dc6a · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1566,138 +1614,4 @@ A cura mínima dos dois testes de SUPRIME é usar `((15, 0, 'E'), (19, 0, 'S'))`
 
 A comparação executada contra a main está [nao verificado], pois a cópia carece dos metadados Git. O diff fornecido e o teste F7c sustentam a origem herdada. [nao verificado]
 
-## 19/12 09:03 · sessao 30adf1fed74c · APP-MENSAGENS-MSG-0 · leitura · origem=Code
-
-RESUMO: achado 1 | proximo: corrigir a montagem do R13 pelo emissor real | onde: app/ponto/tests/test_envio_justificativa_unico.py:392
-
-**Veredito: CENÁRIO DO TESTE.** A cobrança sintética foi criada sem o fio de perguntas que acompanha a emissão real. O terceiro chamado identificado é o pai da disputa que conduz esse questionário. (`app/ponto/tests/test_envio_justificativa_unico.py:54`, `app/ponto/management/commands/detectar_ausencias.py:803-818`).
-
-### 1. Cadeia de nascimento
-
-| Sítio | Ato |
-|---|---|
-| `app/ponto/views.py:1639-1642` | Envia a PK da entrada e a saída informada ao serviço. |
-| `app/ponto/services/justificativa.py:63-90` | Identifica o turno aberto e elege a cobrança viva. |
-| `app/ponto/services/justificativa.py:127-163` | Reutiliza a justificativa pendente, preserva a origem terminal e executa `j.save(update_fields=campos)`. |
-| `app/ponto/signals.py:197-204` | O `post_save` da justificativa chama `_julgar_dias`, mesmo estando pendente. |
-| `app/ponto/signals.py:97-114` | Chama `cartorio.julgar_celula`. |
-| `app/ponto/services/cartorio.py:1155-1173` | A célula julgada aciona `perguntar_pela_celula`. |
-| `app/chamados/services/fabrica_da_celula.py:52-74,139-157` | Identifica o marco vencido e apagado que ainda precisa de pergunta. |
-| `app/chamados/services/fabrica_da_celula.py:174,209-222` | Chama `criar_ou_atualizar_disputa` com `{'orfao_14h': {'data': DIA}}`. |
-| `app/chamados/services/disputa_emissao.py:742-753,580-582,622-637` | Na ausência de disputa aberta, `ChamadoColaborador.abrir` cria o pai `disputa_supervisao`, sem passar célula. |
-
-**Ressalva sobre o instante do nascimento.** O R13 já chama `julgar_celula` antes do POST. A checagem anterior ao envio conta exclusivamente chamados vivos com célula vinculada. O pai sem célula escapa dessa checagem, e o relógio congelado torna iguais os carimbos de criação. (`app/ponto/tests/test_envio_justificativa_unico.py:30-37,393-399`). Se o terceiro nasceu na montagem ou durante o POST, [nao verificado].
-
-### 2. Comparação com a main
-
-Comparação pelos trechos anteriores fornecidos em `x_2`.
-
-| Ramo | Main | Obra |
-|---|---|---|
-| Web com entrada | Salva a entrada e a saída na pendente, preservando sua origem não nula. Cartório ativo. | Mesmo comportamento relevante ao nascimento. |
-| App | Reutiliza a pendente, preserva origem e salva sem entrada ou saída. | Mesmo comportamento neste cenário. |
-| Web sem entrada | Recusa a origem divergente, inclusive terminal. O formato `dia:...` também era desconhecido. | Aceita a origem terminal e salva a pendente. |
-
-Fontes: `app/ponto/views.py:1625-1741` (main, x_2), `app/api/views.py:1935-1996` (main, x_2), `app/ponto/services/justificativa.py:63-103,127-163` (obra).
-
-No R13, somente o ramo com entrada prepara escala e batida. Os demais entram no julgamento sem adesão. O silêncio explícito do cartório se aplica quando há saída informada sem PK de entrada. (`app/ponto/tests/test_envio_justificativa_unico.py:358-366`, `app/ponto/services/cartorio.py:1426-1434`, `app/ponto/services/justificativa.py:63-68`).
-
-A alteração do C2 trata a emissão de `batida_ausente`. A criação do pai da disputa ocorre antes de eventual reate pelo C2. (`app/chamados/reconciliador.py:1038,1156-1210`, `app/chamados/services/disputa_emissao.py:622-637,483-515`).
-
-### 3. Predicado que dispensa a disputa
-
-A fábrica calcula os motivos já representados por uma pergunta e retorna:
-
-```python
-return [m for m in pela_ata if m not in ja]
-```
-
-`app/chamados/services/fabrica_da_celula.py:145-157`.
-
-O predicado `PerguntaDisputa.q_dos_fatos` exige identidade de colaborador, motivo, data e instância do marco, excluindo conversas e as vias `duplicata` e `motivo_retratado`. (`app/chamados/models.py:2992,3394-3403`).
-
-Portanto, uma cobrança viva acompanhada da pergunta canônica `orfao_14h` dispensa nova emissão desse motivo. A existência isolada de um `batida_ausente` não satisfaz esse predicado.
-
-O emissor real tenta estabelecer esse fio ao abrir a cobrança. O julgamento completa a pergunta após lavrar a ata. O `bulk_create` usado pelo R13 pula a primeira dessas etapas. (`app/ponto/management/commands/detectar_ausencias.py:803-818`, `app/ponto/services/cartorio.py:1155-1173`, `app/ponto/tests/test_envio_justificativa_unico.py:49-60`).
-
-A ocorrência em produção, inclusive sua frequência, está **[nao verificado]**.
-
-### 4. Cura única
-
-Montar a cobrança pelo cartório real no ramo com entrada e exigir a identidade exata de todos os chamados antes e depois do envio. O pai preexistente tem fundamento no emissor (`app/chamados/services/disputa_emissao.py:1253-1281,1314-1342`).
-
-Em `app/ponto/tests/test_envio_justificativa_unico.py:384`, acrescentar a importação local:
-
-```python
-from chamados.models import PerguntaDisputa
-```
-
-Substituir as linhas 392-395 por:
-
-```python
-esperados = {origem['id']}
-if com_entrada:
-    julgar_celula(self.colab, DIA)
-    chamado = ChamadoColaborador.objects.get(
-        colaborador=self.colab,
-        modulo_origem='batida_ausente',
-        celula__data=DIA,
-        status_local__in=VIVOS,
-    )
-    p = PerguntaDisputa.do_fato(
-        self.colab.pk, 'orfao_14h', DIA,
-    ).get(chamado_destino=chamado)
-    self.assertIsNone(p.materializada_em)
-    self.assertIsNone(p.disputa.fechada_em)
-    self.assertIn(p.disputa.chamado.modulo_origem, (
-        'disputa_supervisao', 'disputa_supervisao_manual',
-    ))
-    esperados.add(p.disputa.chamado_id)
-else:
-    chamado = self.cobranca(
-        contexto_json={'data_turno': DIA.isoformat()},
-    )
-esperados.add(chamado.pk)
-self.assertCountEqual(
-    ChamadoColaborador.objects.filter(
-        colaborador=self.colab,
-    ).values_list('pk', flat=True),
-    esperados,
-)
-```
-
-No helper da linha 368, acrescentar `esperados=None` após `descricao`. Substituir a asserção da linha 382 por:
-
-```python
-js, chamados = self.estado()
-if esperados is None:
-    esperados = {origem['id'], chamado.pk}
-self.assertEqual(len(js), 1)
-self.assertCountEqual([c['id'] for c in chamados], esperados)
-```
-
-Na chamada ao helper, linha 400, acrescentar `esperados=esperados`.
-
-Isso exige os dois chamados nos ramos sem entrada e, no ramo real, os dois chamados mais o pai **comprovadamente existente antes do POST**. Qualquer nascimento adicional reprova o teste. A execução da proposta permanece [nao verificado]. [nao verificado]
-
-### 5. Consulta de produção
-
-Inaplicável à classificação de cenário do teste. A ocorrência histórica em produção permanece [nao verificado]. [nao verificado]
-
-**perguntas de lei: 0**
-
-O contrato MSG-0 define a gravação única e a ligação à cobrança (`app/docs/PROMPTS.md:2105`). O C8 elege a cobrança sobrevivente (`app/docs/CORTES.md:528`) e a regra do fio estabelece a relação entre cobrança e pergunta (`app/docs/CORTES.md:440`). O emissor e o predicado de identidade já resolvem o caso.
-
-## 19/12 09:02 · sessao 85be11038ac7 · - · - · origem=Ronald (tmux)
-
-O motor 12x36 conserva 360 minutos porque a condição `_liq > 360` é falsa para 07–13. O desconto de 60 minutos e a indenização ficam dentro dessa condição (`app/ponto/motor_calculo_v2.py:3057-3093`). A pausa supera o piso de 15 minutos (`app/ponto/turnos.py:482,525-529`). A soma mensal apenas converte minutos em horas (`app/ponto/motor_calculo_v2.py:316-317`).
-
-Para isolar SUPRIME preservando as expectativas de 300 minutos e 5 horas, proponho em ambos os testes: [nao verificado]
-
-```python
-self._bater(DIA, ((14, 0, 'E'), (19, 0, 'S')))
-```
-
-As batidas estão fora do raio de absorção dos marcos de intervalo, fecham um período de 300 minutos e não sobrepõem a janela declarada de pausa. (`app/ponto/turnos.py:1366-1375,1499-1504,608-619,743-753`). Execução dos testes [nao verificado].
-
-_4926 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4928 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
