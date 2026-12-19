@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:33** · publicado em **19/12/2026 16:33** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:39** · publicado em **19/12/2026 16:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:39 · sessao 6a81365f7f0c · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e opus verificador | onde: bin/tests/test_suite_impacto.py:1002
+
+- **D1.** `setUp` copia de `BIN` o registro e seus seis vizinhos. A igualdade integral do stderr foi preservada. (`bin/tests/test_suite_impacto.py:120`, `:1040`)
+- **D2.** Registro isolado em `self.root/registro`, variáveis herdadas removidas e ambientes alternativos conferidos. (`:89`, `:704`, `:1072`, `:1237`)
+- **D3.** Novo teste exige exatamente um registro `selos_host`, terminado com RC 1, pelo leitor existente. (`:1002–1013`) [nao verificado]
+- **D4.** O diff contém exclusivamente `bin/tests/test_suite_impacto.py`.
+
+**Provas executadas**
+
+- `py_compile` passou. [nao verificado]
+- `-k test_host` passou, 17 testes. [nao verificado]
+- RED anterior à D1 e mutantes retirando, individualmente, `registro_job.py` e `colher_rc.py` falharam na asserção de ausência de `abertura indisponivel`. (`:1006`)
+
+Bateria inteira e certificação final [nao verificado].
 
 ## 19/12 16:33 · sessao 8a25000c726a · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -2066,16 +2083,4 @@ O item 5 merece prioridade pela repercussão na cobrança. O item 6 pertence ao 
 
 Para eventual ampliação ao item 6, a nova classe de pessoa com trabalho previsto e sem apuração permanece expressamente sem corte em `app/docs/PENDENTES_RONALD.json:1224-1232`. A mudança de vigência pode preservar as classes atuais. Criar outra classe exige decisão específica.
 
-## 19/12 15:52 · sessao 2f5688ee98ce · - · - · origem=Ronald (tmux)
-
-**13 — OBRA (tela).** A lista do fechamento escolhe um vínculo ativo por sobrescrita de dicionário. A sonda conta todos os dias cobertos do colaborador quando o PK escolhido diverge da referência da competência, respectivamente 187/4567, 111/2390 e 30/520. Embora compare objetos, há consequência direta na apresentação, pois a coluna imprime a data de início, única por colaborador, além do template. Sem gravação. Fonte `app/ponto/services/fechamento_lista.py:70–76`, `app/templates/ponto/_fech_linha.html:38–44`, `app/escala/models.py:1150–1151`. Cura na origem, lendo `app/ponto/services/fechamento.py:133–150`. Leitores página e lote em `app/ponto/views.py:1106,1174`; possível alteração do contador sem escala em `:1201`, quantidade [nao verificado].
-
-**14 — OBRA (contador).** A sonda conta células geradas de trabalho cuja inclusão no conjunto de contradições muda ao comparar o template corrente com o vínculo do dia. São 12/36, 9/28 e 6/11, com 11 colaboradores distintos nas abertas. A mudança líquida do contador [nao verificado]. O comando real percorre o acervo, opcionalmente desde uma data, enquanto a sonda delimita competências e exige dono. A sonda também capta omissões do universo que exige vínculo ativo. Sem escrita. Fonte `app/escala/management/commands/celulas_contra_o_template.py:25–41,64–69`. Consumidor `bin/placar_code.sh:261–263`. Cura na origem lendo `app/escala/alimentacao.py:346–369`.
-
-**15 — [nao verificado].** Sonda conta dias cuja jornada declarada ou dicionário retornado por `periodos_do_dia` diverge, 47/682, 31/411 e 13/104. A saída C2 real exige pelo menos oito dias completos e média discrepante acima de 45 minutos, na competência corrente. O número de alertas efetivamente alterados e impactos financeiros [nao verificado]. A saída é aviso e botão de revisão do template para o admin, em tela e PDF. Sem escrita automática. Fonte `app/escala/services/cadastro_realidade.py:270–325,805–808,1040,1204–1207`, `app/escala/views.py:760–762`. C2 tampouco constitui dia de cobrança em `app/escala/services/cadastro_realidade.py:1365–1386`. Medir a saída real e, se passar a porta, corrigir na origem a alimentação por vínculo do dia e o template associado ao botão.
-
-**18 — OBRA (consulta histórica de HE).** A sonda conta dias cobertos de pessoas com HE gravada cujo ciclo difere da referência da competência, 14/416, 9/207 e 1/25. São 18 pessoas distintas nas três competências, nove nas duas abertas. Com o filtro opcional por ciclo, a consulta inclui/exclui indevidamente essas pessoas e seu HE dos totais. O caminho histórico permanece selecionável. Sem modificar valores de HE gravados ou TXT. Fonte `app/folha/services/ranking_he.py:130–159`, `app/api/views_mensageria.py:1645–1662`. Cura lendo a referência existente em `app/ponto/services/fechamento.py:133–150`. O export já separa o vínculo histórico da classificação mensal vigente em `app/folha/export.py:357–398`.
-
-Os quatro sítios constam no censo aberto `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:216–230,246`. Classificações aplicam `CLAUDE.md:233–238`. Nenhum dos quatro é escritor monetário direto.
-
-_5091 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5092 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
