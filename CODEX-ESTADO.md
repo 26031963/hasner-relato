@@ -1,7 +1,415 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:00** · publicado em **19/12/2026 13:01** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:03** · publicado em **19/12/2026 13:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:03 · sessao 20ebb9318141 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: autorizar ajuste do selo C20 | onde: app/chamados/tests/test_c20_juiz3_outbox.py:322
+
+**Parada por D8.** A passagem explícita do cache local por `_veredito_premissa` exige ajustar um teste fora dos cinco arquivos autorizados. [nao verificado]
+
+O teste C20 substitui `_veredito_premissa` por `_quebra_no_pai(x)`, que aceita exclusivamente um argumento. O teste exige que somente o chamado-pai falhe. Acrescentar o argumento do cache provocaria `TypeError` também nos demais chamados. (`app/chamados/tests/test_c20_juiz3_outbox.py:322–332`)
+
+## Achados da leitura
+
+**D3 — invalidação necessária.** A retratação pode alterar a célula indiretamente pelo signal de chamado, que invoca `cartorio.julgar_celula`. O cartório lavra a célula e sua ata. O cache deverá ser invalidado antes de cada tentativa de `_retratar`, nos dois ramos do laço. (`app/chamados/signals.py:241`, `app/ponto/services/cartorio.py:2192`, `app/chamados/reconciliador.py:1802,1808`)
+
+**D4 — consulta redundante localizada.** O juiz carrega as batidas apuráveis e o coletor volta ao ORM para buscar as PKs selecionadas. Há uma consulta eliminável por chamada que chega a essa segunda carga. (`app/ponto/turnos.py:3158–3162`, `app/ponto/propositor.py:361–368`)
+
+**Tetos — divergência no caminho indicado.** Os chamados FICA do selo são `batida_ausente`, cujo fato catalogado é `FATO_FALTA_DESCOBERTA`. O cache proposto incide sobre `FATO_TURNO_ABERTO`. Portanto, a atribuição dos quinze SELECTs excedentes ao laço precisa de confirmação pelo Code. (`app/ponto/tests/test_selo_chokepoint_escrita.py:513`, `app/chamados/catalogo/premissa.py:59`, `app/chamados/reconciliador.py:263–292`)
+
+| Cenário | Anexo x_2 | Teto | Previsão |
+|---|---:|---:|---|
+| 1 chamado | 149 | 148 | 148, eliminando uma releitura [nao verificado] |
+| 3 chamados | 239 | 224 | 224, condicionada à eliminação de duas cargas completas de sete consultas e uma releitura [nao verificado] |
+
+## Contra-exemplo adicional
+
+Dois chamados do mesmo dia com entradas declaradas diferentes podem receber vereditos diferentes. O cache deve guardar a resposta de turnos abertos do dia, preservando o recorte individual pela chave da entrada. (`app/chamados/reconciliador.py:144–156`)
+
+## Entrega
+
+- Diff vazio, confirmado por `git diff --stat`.
+- REDs e mutantes M1–M4 pendentes devido à parada D8 [nao verificado].
+- Django, contagem de consultas e certificação [nao verificado].
+
+Arquivo adicional que requer autorização de escrita: `app/chamados/tests/test_c20_juiz3_outbox.py:322`.
+
+## 19/12 13:02 · sessao 034566ed0235 · ABONO-LE-O-CATALOGO · sonda · origem=Code
+
+RESUMO: achado | proximo: encerrar sonda | onde: app/ponto/migrations/0052_seed_tipoausencia.py:12-13
+
+As referências `sonda/anexos:N` correspondem às linhas do dado raspado fornecido, contando `sonda_leitura` como linha 1.
+
+### 1. Cadastro vivo
+
+Lista completa dos tipos com `parcial=True`.
+
+| Código | Efeito | Parcial | Ativo | Fonte |
+|---|---|---|---|---|
+| abon_hr | abona | True | True | sonda/anexos:4 |
+| atestado | abona | True | True | sonda/anexos:7 |
+| **atraso** | **desconta** | True | True | sonda/anexos:9 |
+| declaracao | abona | True | True | sonda/anexos:11 |
+| **saida_antecipada** | **desconta** | True | True | sonda/anexos:26 |
+
+Nenhum tipo do cadastro vivo combina `suprime` com `parcial=True`. (`sonda/anexos:4-30`)
+
+### 2. Comparação com a migration 0052
+
+O cadastro vivo tem 27 tipos, enquanto a migration semeia 17. (`sonda/anexos:31`, `app/ponto/migrations/0052_seed_tipoausencia.py:10-26`)
+
+| Código | Seed | Cadastro vivo |
+|---|---|---|
+| atraso | suprime | desconta |
+| saida_antecipada | suprime | desconta |
+| suspensao | suprime | desconta |
+| atestado | parcial=False | parcial=True |
+
+Fontes: `app/ponto/migrations/0052_seed_tipoausencia.py:11-17`, `sonda/anexos:7-9,26-27`.
+
+Existem ainda dez códigos adicionais no cadastro vivo.
+
+- `abon_hr`
+- `declaracao_acompanhante_sem_ab`
+- `declaracao_de_acompanhante`
+- `desligamento`
+- `folga`
+- `folga_abonada`
+- `reciclagem`
+- `reducao_de_7_dias_do_aviso`
+- `troca_de_plantao`
+- `troca_de_posto` (inativo)
+
+(`sonda/anexos:4-30`, `app/ponto/migrations/0052_seed_tipoausencia.py:10-26`)
+
+A migration utiliza `get_or_create`, com `ativo=True` nos defaults. Registros preexistentes conservam seus valores. (`app/ponto/migrations/0052_seed_tipoausencia.py:30-37`)
+
+Demais campos e histórico das alterações [nao verificado].
+
+### 3. A validação recusaria lançamentos atuais?
+
+**Não.** Ambos os tipos estão cadastrados como `desconta`, portanto nenhum satisfaz a condição hipotética `suprime AND parcial=True`. (`sonda/anexos:9,26`)
+
+### 4. Ausências aprovadas
+
+| Tipo | Competência entregue | Ausências | Soma de colaboradores por competência | Minutos informados | Sem minutos |
+|---|---|---:|---:|---:|---:|
+| atraso | Não | 0 | 0 | 0 | 0 |
+| atraso | Sim | 0 | 0 | 0 | 0 |
+| saida_antecipada | Não | 7 | 7 | 1.277 | 2 |
+| saida_antecipada | Sim | 15 | 12 | 3.753 | 0 |
+
+Fonte: `sonda/anexos:33-40`. As linhas somam as 22 ausências lidas.
+
+Colaboradores distintos entre competências [nao verificado], pois a saída fornece somente contagens por grupo.
+
+### 5. Efeito no previsto e nos minutos
+
+- **Catálogo vigente.** A propriedade `Ausencia.efeito` consulta o catálogo vivo. (`app/ponto/models.py:855-857`, `app/ponto/catalogo/ausencias.py:248-279,293-295`)
+- **Previsto.** Com `desconta`, ambos preservam a jornada prevista e a cobrança da falta. Seus minutos não geram crédito de abono parcial. (`app/ponto/services/efeito_ausencia.py:46-64`)
+- **Minutos de falta.** A exportação seleciona os tipos cujo efeito vigente é `desconta`, rateia os minutos declarados pelos dias da ausência e soma por dia. Minutos ausentes entram como zero nessa operação. (`app/ponto/catalogo/ausencias.py:331-333`, `app/folha/export.py:95-142`)
+- **Faltas em dias.** Ambos também entram na seleção de datas de falta. O bloco de exportação utiliza a quantidade de datas retornadas. (`app/folha/export.py:159-185,215-221,851-855`)
+- **Rubrica 8069.** A exportação soma as horas de atraso e saída antecipada apuradas no fechamento. (`app/folha/export.py:400-416,463-466`)
+
+Os valores efetivamente apurados, exportados ou descontados em folha para essas ausências estão [nao verificado].
+
+## 19/12 13:01 · sessao 147a92220f15 · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: achado | proximo: fechar a lista nominal do DP antes do export da comp 12 e incorporar os RED na DIA-DA-BATIDA-JUIZ-UNICO | onde: CORTES.md:834-839, x_1_destinos.txt:20-107
+
+## 1. Apuração por caso
+
+A sonda mediu 68 dias-colaborador, distribuídos em 88 registros de grupos, com zero erros. As referências abaixo usam a numeração física de `x_1_destinos.txt`, incluindo o cabeçalho e a linha vazia inicial. (x_1_destinos.txt:20-109)
+
+Na tabela, a coluna **main** contém seis valores em minutos, na ordem **trabalhado / noturno / dobra de feriado / falta / previsto / realizado**. A dobra corresponde a `horas_extras_100_feriado`, rubrica própria da lavratura. (app/ponto/services/dia_pago.py:202-208)
+
+Na última coluna:
+
+- **O** indica minutos do oráculo.
+- **E** indica minutos do espelho.
+- **T** indica tempo demonstrável pelas batidas.
+- Para todas as rubricas devidas que não puderem ser determinadas pelos campos apresentados, vale **[nao verificado]**.
+
+O oráculo mede os pares fechados e desconhece o cadastro. Portanto, seu resultado por si só não determina todos os valores financeiros devidos. (app/ponto/calculador/nucleo.py:42-65, app/ponto/management/commands/e6_oraculo.py:215-241)
+
+### HJ-026
+
+| Colab | Dia | Comp | Grupo | Main | Evidência do dia | x_1 |
+|---|---|---:|---|---|---|---|
+| col129 | 11/10 | 10 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 780,06 | 25-26 |
+| col129 | 25/10 | 11 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 780,29 | 27-28 |
+| col129 | 01/11 | 11 | H_C9 | 0/0/0/0/492/0 | O 780,01 | 29 |
+| col129 | 02/11 | 11 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 779,01 | 30-31 |
+| col129 | 08/11 | 11 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 780,29 | 32-33 |
+| col129 | 15/11 | 11 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 779,99 | 34-35 |
+| col129 | 29/11 | 12 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 780,01 | 36-37 |
+| col155 | 04/10 | 10 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 782,25 | 38-39 |
+| col155 | 18/10 | 10 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 783,99 | 40-41 |
+| col155 | 25/10 | 11 | H_C9 | 0/0/0/0/492/0 | O 781,02 | 42 |
+| col155 | 01/11 | 11 | H_C9 | 0/0/0/0/492/0 | O 781,71 | 43 |
+| col155 | 15/11 | 11 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 782,82 | 44-45 |
+| col155 | 22/11 | 12 | H_C9 | 0/0/0/0/492/0 | O 778,76 | 46 |
+| col155 | 29/11 | 12 | H_ORIGEM, H_C9 | 0/0/0/0/492/0 | O 780,07 | 47-48 |
+
+Nos 14 dias existem entrada e saída na evidência C9, com marco 21h30–05h42, intervalo de duração declarada de 60 minutos e teto de 732 minutos. A main deixa a entrada aberta e grava zero de trabalho. O valor financeiro após o julgamento da HE e do intervalo é [nao verificado]. (x_1_destinos.txt:25-48)
+
+### J e J_CAUDA
+
+| Colab | Dia | Comp | Grupo | Main | Evidência do dia | x_1 |
+|---|---|---:|---|---|---|---|
+| col37 | 14/11 | 11 | J | 0/0/0/0/660/241 | E 241, par fechado parcial T 240,73 | 20 |
+| col110 | 12/11 | 11 | J | 0/0/0/0/720/0 | Saída isolada, dia [nao verificado] | 22 |
+| col113 | 30/10 | 11 | J | 242/137,14/0/0/660/242 | T parcial 242 | 23 |
+| col113 | 01/11 | 11 | J | 241/137,14/0/0/660/241 | T parcial 241 | 24 |
+| col174 | 26/10 | 11 | J | 0/0/0/0/420/142 | E 142, sequência E/S/S | 49 |
+| col174 | 14/11 | 11 | J | 512,93/446/0/0/420/420 | O 661,31, E 539 | 50 |
+| col200 | 29/10 | 11 | J | 0/0/0/0/420/180 | E 180, par fechado parcial T 179,28 | 51 |
+| col200 | 02/11 | 11 | J | 239,70/205,07/239,44/0/420/180 | E 180, sequência S/E/S/S | 52 |
+| col218 | 14/11 | 11 | J | 420,02/411,37/0/0/420/420 | O = T 420,02 | 53 |
+| col218 | 21/11 | 12 | J | 98,22/111,93/0/0/420/98 | T parcial 98,22 | 54 |
+| col218 | 30/11 | 12 | J | 91,01/103,86/0/0/420/91 | T parcial 91,01 | 55 |
+| col272 | 03/12 | 12 | J | 0/0/0/0/660/252 | E 252, par fechado parcial T 256,96 | 56 |
+| col296 | 02/11 | 11 | J | 405,36/284,68/0/0/660/345 | E 345, sequência E/E/S | 57 |
+| col302 | 06/12 | 12 | J | 0/0/0/0/660/0 | Entrada isolada | 58 |
+| col382 | 10/11 | 11 | J | 417,73/283,23/0/0/420/418 | T 417,73, intervalo 50,93 | 60 |
+| col516 | 23/10 | 11 | J | 0/0/0/0/0/0 | E 361, par E/S de 361,15 | 64 |
+| col516 | 24/10 | 11 | J_CAUDA | 650,10/346,84/0/0/660/651 | O = T 650,10 | 65 |
+| col601 | 22/11 | 12 | J | 575,27/214,95/0/0/660/576 | T 575,27, pausa batida 59,63 | 66 |
+| col727 | 10/11 | 11 | J | 0/0/0/0/660/307 | E 307, par fechado parcial T 306,76 | 68 |
+| col727 | 11/11 | 11 | J | 0/0/0/0/0/0 | O 60,05, espelho sem lavratura | 69 |
+| col727 | 12/11 | 11 | J_CAUDA | 660,15/359,94/0/0/660/660 | O = T 660,15 | 70 |
+| col841 | 16/11 | 11 | J | 0/0/0/0/0/0 | E 178, sequência S/E | 86 |
+| col857 | 28/11 | 12 | J | 363,28/277,13/0/0/540/303 | E 303, par bruto 363,28 | 87 |
+| col865 | 08/11 | 11 | J | 500,80/411,98/0/0/480/480 | O 500,80, E 500, última marca E | 89 |
+| col911 | 06/10 | 10 | J | 58,39/0/0/0/660/58 | O = T 58,39 | 94 |
+| col922 | 29/10 | 11 | J | 402,05/322,24/0/0/480/480 | O 402,05, E 577 | 95 |
+| col992 | 01/12 | 12 | J | 391,16/309,08/0/0/420/420 | O 426,10, E 426 | 104 |
+| col1010 | 04/11 | 11 | J | 0/0/0/0/0/0 | O 428,59 | 106 |
+| col1010 | 05/11 | 11 | J | 980,86/595,07/0/0/720/720 | O 687,20, E 982 | 107 |
+
+### F, F7c, B, H_CENSO, I e V
+
+Nas linhas com mais de um grupo, as rubricas repetidas correspondem ao mesmo dia-colaborador.
+
+| Colab | Dia | Comp | Grupo | Main | Evidência do dia | x_1 |
+|---|---|---:|---|---|---|---|
+| col81 | 25/09 | 10 | F7c | 320,10/133,55/0/0/480/260 | T 260,27, pausa 59,84 sem desconto | 21 |
+| col369 | 13/12 | 12 | F7c | 353,60/0/0/0/420/409 | T 409,72, pausa 60,86 | 59 |
+| col451 | 05/10 | 10 | H_CENSO_C9 | 0/0/0/0/720/0 | Vão 1443, teto 960, dia [nao verificado] | 61 |
+| col451 | 23/10 | 11 | H_CENSO, H_CENSO_C9 | 0/0/0/0/720/0 | Vão 1447, teto 960, dia [nao verificado] | 62-63 |
+| col638 | 19/10 | 10 | B | 0/0/0/0/450/0 | Vão 917, teto 780 | 67 |
+| col784 | 23/11 | 12 | B | 120,93/0/0/0/240/188 | O 481,82, jornada diurna | 71 |
+| col784 | 30/11 | 12 | B | 115,53/0/0/0/240/181 | O 476,23, jornada diurna | 72 |
+| col788 | 24/09 | 10 | H_CENSO_C9, B | 537,86/57,86/0/0/420/420 | O 54,89, E 1089 | 73-74 |
+| col788 | 30/09 | 10 | H_CENSO, H_CENSO_C9, B | 53,57/0/0/0/420/54 | O 423,64 | 75-77 |
+| col788 | 02/10 | 10 | H_CENSO, H_CENSO_C9, B | 56,51/0/0/0/420/420 | O 125,63, E 1010 | 78-80 |
+| col788 | 10/10 | 10 | F7c | 272,39/155,30/0/0/420/215 | T 214,88, pausa 57,50 sem desconto | 81 |
+| col788 | 12/10 | 10 | H_CENSO_C9, B, F7c | 274,16/0/0/0/420/420 | O 281,37, E 740, gozo observado 45,65 | 82-84 |
+| col789 | 18/12 | 12 | B | 239,04/0/0/0/440/359 | O 679,88, jornada diurna | 85 |
+| col865 | 12/10 | 10 | F | 434,05/354,15/309,88/0/540/434 | O = T 434,05 | 88 |
+| col866 | 29/09 | 10 | B | 0/0/0/0/720/0 | Vão 963, teto 960 | 90 |
+| col868 | 16/11 | 11 | I_CONTRAPROVA | 693,35/480/0/0/660/577 | T 636,75, intervalo efetivo 56,60 | 91 |
+| col879 | 16/10 | 10 | F | 480/411,43/0/0/480/480 | O 484,62, E 485, HE recusada 5 | 92 |
+| col882 | 19/10 | 10 | V | 651,05/50,66/0/0/660/655 | O 65,05, E 655, sequência de tipos irregular | 93 |
+| col924 | 21/09 | 10 | F, B | 96,14/0/0/0/440/196 | T fechado 195,62, outra entrada aberta | 96-97 |
+| col934 | 16/10 | 10 | F | 420,34/0/0/0/720/421 | T fechado 420,43, outra entrada aberta | 98 |
+| col936 | 04/11 | 11 | F7c | 260,93/0/0/0/720/244 | T fechado 243,47, pausa 17,46, abono 476 | 99 |
+| col988 | 16/10 | 10 | F | [nao verificado]/0/0/0/420/420 | O 275,31, E 729, HE50 120 e HE100 188,49 | 100 |
+| col988 | 17/10 | 10 | B | 988,02/0/0/0/420/420 | O 276,70, E 988, HE50 120 e HE100 448,02 | 101 |
+| col988 | 29/10 | 11 | F, B | 516,49/0/0/0/420/420 | O 516,49, HE50 96,49 | 102-103 |
+| col996 | 30/10 | 11 | B | 387,07/0/0/0/440/390 | O 959,85, E 390 | 105 |
+
+**Divergência entre projeção da main e gravado:** col865, 12/10, tem 434,05 trabalhados na projeção e 309,88 gravados. A HE100 noturna também diverge, 309,88 contra 185,71. Ambas as diferenças são de 124,17 minutos. (x_1_destinos.txt:88)
+
+## 2. Competência 12
+
+A janela é 21/11 a 20/12. São **14 dias de 11 colaboradores**, contando cada dia uma vez. (x_1_destinos.txt:5,36-37,46-48,54-59,66,71-72,85,87,104)
+
+| Grupo | Casos | Trabalhado | Noturno | Dobra | Falta | Previsto | Realizado |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| HJ-026 | 3 | 0 | 0 | 0 | 0 | 1476 | 0 |
+| J | 7 | 1518,95 | 1016,95 | 0 | 0 | 3780 | 1740 |
+| B | 3 | 475,50 | 0 | 0 | 0 | 920 | 728 |
+| F7c | 1 | 353,60 | 0 | 0 | 0 | 420 | 409 |
+| **Total** | **14** | **2348,05** | **1016,95** | **0** | **0** | **6596** | **2877** |
+
+Fonte da soma: x_1_destinos.txt:36-37,46-48,54-59,66,71-72,85,87,104. Há ainda 60 minutos de intrajornada indenizada em col857, e as demais rubricas financeiras registradas nesses casos estão zeradas. (x_1_destinos.txt:87)
+
+### 22/11 e 29/11
+
+| Colab | Dia | Trabalho na main | Evidência | x_1 |
+|---|---|---:|---|---|
+| col155 | 22/11 | 0 | Oráculo 778,76 | 46 |
+| col601 | 22/11 | 575,27 | Batidas líquidas 575,27 | 66 |
+| col129 | 29/11 | 0 | Oráculo 780,01 | 36-37 |
+| col155 | 29/11 | 0 | Oráculo 780,07 | 47-48 |
+
+Os três pares HJ-026 da comp 12 somam **2338,83 minutos brutos** pelo oráculo, diante de zero trabalhado na main. As respectivas antecipações ao marco de 21h30 somam 720 minutos, arredondando para cima cada ocorrência. O valor líquido por rubrica após a cura é [nao verificado]. (x_1_destinos.txt:37,46,48)
+
+## 3. Conferência do item (4) do aval
+
+### Números do impacto
+
+| Número do aval | Conferência | Resultado |
+|---|---|---|
+| 2 colaboradores | col129 e col155 | **Bate**. x_1:25-48 |
+| 1626,6 trabalhados na comp 10 | Main = 0. Oráculo bruto = 2346,30. Vãos após 21h30 = 1626,38 | Aproxima o cenário do aval. Valor da candidata [nao verificado]. x_1:26,39,41 |
+| 1755,6 noturnos na comp 10 | Main = 0. Estimativa condicional com prorrogação e redutor = 1755,86 | Valor da candidata [nao verificado]. x_1:26,39,41; app/ponto/motor_calculo_v2.py:82-118,1089-1112 |
+| 1728 de dobra na comp 11 | Quatro dias de 432 minutos, segundo a regra descrita no RELATO. Main = 0 | Aritmética compatível. Valor da rubrica após a cura [nao verificado]. RELATO.md:51; x_1:31,33,35,45 |
+| col988, 472 minutos | HE sem decisão na main dos dias 16 e 29/10 = 308,49 + 96,49 = **404,98** | **Não bate como medida da main**. x_1:100,102 |
+| 2404 minutos | Dez domingos, antecipações arredondadas por dia = 2404 | **Bate** pelo cálculo indicado abaixo. x_1:28-48 |
+
+Os 472 minutos de col988 eram o resíduo medido na candidata t10, composto por 196 e 276 minutos. (RELATO.md:60,10925)
+
+O registro adicional de col988 em 17/10 apresenta 568,02 minutos de HE sem decisão. (x_1_destinos.txt:101)
+
+### Os 11 pares do HJ-026
+
+| Colab | Dia | Comp | Vão bruto, min | Antecipação arredondada, min | x_1 |
+|---|---|---:|---:|---:|---|
+| col129 | 25/10 | 11 | 780,29 | 240 | 28 |
+| col129 | 01/11 | 11 | 780,01 | 240 | 29 |
+| col129 | 02/11 | 11 | 779,01 | 239 | 31 |
+| col129 | 08/11 | 11 | 780,29 | 240 | 33 |
+| col129 | 15/11 | 11 | 779,99 | 240 | 35 |
+| col155 | 25/10 | 11 | 781,02 | 242 | 42 |
+| col155 | 01/11 | 11 | 781,71 | 241 | 43 |
+| col155 | 15/11 | 11 | 782,82 | 241 | 45 |
+| col155 | 22/11 | 12 | 778,76 | 240 | 46 |
+| col129 | 29/11 | 12 | 780,01 | 238 | 37 |
+| col155 | 29/11 | 12 | 780,07 | 242 | 48 |
+
+Dos 11 pares, oito são da comp 11 e três da comp 12. Os dez domingos somam 1684 + 720 = **2404 minutos**, utilizando arredondamento individual para cima. A antecipação da segunda-feira, 02/11, acrescenta 239 minutos. O método de arredondamento utilizado na sonda anterior é [nao verificado]. (x_1_destinos.txt:28-48)
+
+Os três domingos adicionais da comp 10 elevam o inventário a 14 pares, exatamente a contagem da sonda. (CORTES.md:749-752; x_1_destinos.txt:108)
+
+A referência aos 2404 minutos no aval está deslocada em uma linha. O dado dos domingos consta em **CORTES.md:737**. A linha 736 contém o corte LACO-MEDE-IMPACTO.
+
+## 4. Lista do DP
+
+### Casos já nominalmente documentados
+
+| Colab | Dia | Destino documentado | Fonte |
+|---|---|---|---|
+| col879 | 16/10 | 747 minutos para redecisão pelo DP | CORTES.md:796; BACKLOG.md:2553; RELATO.md:809 |
+| col1010 | 04 e 05/11 | Pendência de 120 minutos HE50 e 114,6 HE100 | RELATO.md:12294,12360; BACKLOG.md:2332,2553 |
+| col788 | 30/09 | Aviso anterior de 57,4 minutos de HE | RELATO.md:5826 |
+
+A obrigação de enviar os três domingos da comp 10 ao DP está documentada, com impacto agregado. A entrega nominal dessa lista é [nao verificado]. (RELATO.md:51; CORTES.md:750)
+
+Col451 em 23/10, col302 em 06/12 e col992 em 01/12 têm destino para a lista do admin. Os F7c pertencem à INTERVALO-PRE-ASSINALADO-CONTRATO. (CORTES.md:737; BACKLOG.md:2553)
+
+Col516 em 24/10 e col727 em 12/11 são controles com trabalho igual ao oráculo. Col922 em 29/10 aparece como liberado. (x_1_destinos.txt:65,70,95; BACKLOG.md:2332; RELATO.md:12294)
+
+### Lista nominal que precisa ser conferida com o DP
+
+A ausência de uma entrada nominal nos três documentos permite identificar a pendência documental. A eventual entrega por outro meio é [nao verificado]. Os minutos abaixo são as diferenças ou evidências identificáveis, conforme o motivo de cada linha.
+
+- col129 — 11/10 — 780,06 min brutos — Jornada cortada pelo teto. x_1:26
+- col129 — 25/10 — 780,29 min brutos — Jornada cortada pelo teto. x_1:28
+- col129 — 01/11 — 780,01 min brutos — Jornada cortada pelo teto. x_1:29
+- col129 — 02/11 — 779,01 min brutos — Jornada cortada pelo teto. x_1:31
+- col129 — 08/11 — 780,29 min brutos — Jornada cortada pelo teto. x_1:33
+- col129 — 15/11 — 779,99 min brutos — Jornada cortada pelo teto. x_1:35
+- col129 — 29/11 — 780,01 min brutos — Jornada cortada pelo teto. x_1:37
+- col155 — 04/10 — 782,25 min brutos — Jornada cortada pelo teto. x_1:39
+- col155 — 18/10 — 783,99 min brutos — Jornada cortada pelo teto. x_1:41
+- col155 — 25/10 — 781,02 min brutos — Jornada cortada pelo teto. x_1:42
+- col155 — 01/11 — 781,71 min brutos — Jornada cortada pelo teto. x_1:43
+- col155 — 15/11 — 782,82 min brutos — Jornada cortada pelo teto. x_1:45
+- col155 — 22/11 — 778,76 min brutos — Jornada cortada pelo teto. x_1:46
+- col155 — 29/11 — 780,07 min brutos — Jornada cortada pelo teto. x_1:48
+- col865 — 12/10 — 124,17 min — Trabalhado e HE100 noturna divergem entre projeção e gravado. x_1:88
+- col924 — 21/09 — 99,48 min — Parte fechada da jornada perdeu minutos. x_1:96-97
+- col988 — 16/10 — 308,49 min — HE registrada sem decisão. x_1:100
+- col988 — 17/10 — 568,02 min — HE registrada sem decisão. x_1:101
+- col988 — 29/10 — 96,49 min — HE registrada sem decisão. x_1:102-103
+- col516 — 23/10 — 361 min de espelho — Jornada com trabalho e adicional noturno zerados. x_1:64; RELATO.md:11047
+- col727 — 10/11 — 307 min de espelho — Jornada com trabalho zerado. x_1:68
+- col727 — 11/11 — 60,05 min de oráculo — Dia sem lavratura relacionado à cauda da jornada anterior. x_1:69; RELATO.md:11047
+- col37 — 14/11 — 241 min de espelho — Trecho realizado sem trabalho gravado. x_1:20
+- col174 — 26/10 — 142 min de espelho — Trecho realizado sem trabalho gravado. x_1:49
+- col200 — 29/10 — 180 min de espelho — Trecho realizado sem trabalho gravado. x_1:51
+- col272 — 03/12 — 252 min de espelho — Trecho realizado sem trabalho gravado. x_1:56
+- col784 — 23/11 — 360,89 min de diferença para o oráculo — Jornada diurna cortada. x_1:71
+- col784 — 30/11 — 360,70 min de diferença para o oráculo — Jornada diurna cortada. x_1:72
+- col789 — 18/12 — 440,84 min de diferença para o oráculo — Jornada diurna incompleta no motor. x_1:85
+- col868 — 16/11 — 56,60 min — Pausa efetiva sem desconto pelo motor. x_1:91
+
+Para os demais casos da tabela, a diferença financeira líquida que necessita de correção pelo DP é [nao verificado]. A classificação de cadastro e de batidas precisa respeitar os respectivos destinos. (app/ponto/management/commands/e6_oraculo.py:53-110)
+
+## 5. RED da DIA-DA-BATIDA-JUIZ-UNICO
+
+### Portão obrigatório
+
+O aval exige os 14 pares HJ-026, col879 e col988 como casos de origem, além das duas classes de contraexemplos dos verificadores. (CORTES.md:834-835)
+
+**HJ-026:** usar o cadastro com jornada atravessando meia-noite, marco 21h30–05h42, previsto 492, duração de intervalo declarada de 60 minutos e teto atual 732.
+
+| Colab | Dia | Entrada | Saída no dia seguinte | x_1 |
+|---|---|---|---|---|
+| col129 | 11/10 | 17:31:27 | 06:31:31 | 26 |
+| col129 | 25/10 | 17:30:12 | 06:30:29 | 28 |
+| col129 | 01/11 | 17:30:07 | 06:30:08 | 29 |
+| col129 | 02/11 | 17:31:11 | 06:30:12 | 31 |
+| col129 | 08/11 | 17:30:08 | 06:30:26 | 33 |
+| col129 | 15/11 | 17:30:15 | 06:30:14 | 35 |
+| col129 | 29/11 | 17:32:25 | 06:32:26 | 37 |
+| col155 | 04/10 | 17:29:10 | 06:31:26 | 39 |
+| col155 | 18/10 | 17:29:26 | 06:33:25 | 41 |
+| col155 | 25/10 | 17:28:22 | 06:29:24 | 42 |
+| col155 | 01/11 | 17:29:30 | 06:31:13 | 43 |
+| col155 | 15/11 | 17:29:21 | 06:32:10 | 45 |
+| col155 | 22/11 | 17:30:10 | 06:28:55 | 46 |
+| col155 | 29/11 | 17:28:59 | 06:29:03 | 48 |
+
+O RED de 02/11 deve incluir também a saída de 06:30:08, pertencente ao turno iniciado em 01/11. O julgamento deve conservar a jornada anterior e atribuir corretamente as duas sequências. (x_1_destinos.txt:29-31)
+
+A dobra devida pelo ciclo deve ser coberta nos quatro dias de col129, 02, 08 e 15/11, e col155, 15/11. (RELATO.md:51; CORTES.md:750-752)
+
+**col879, 16/10**
+
+- Batidas E19:55:22, S00:00, E01:00, S05:00 e entrada seguinte às 08:00.
+- Cadastro 12x36, previsto 480, pausa batida de 60 minutos.
+- RED de atribuição ao dia 16 e de respeito à decisão HE. A HE devida em 16/10 deve permanecer zero. (x_1_destinos.txt:92; RELATO.md:10921; CORTES.md:796)
+
+**col988, Comercial**
+
+| Dia | Batidas principais | Cadastro observável | x_1 |
+|---|---|---|---|
+| 16/10 | S12:00 E15:38 E19:06 E20:03 E23:51 S12:00 do dia seguinte | Previsto 420, pausa declarada 60 | 100 |
+| 17/10 | E15:39 S18:55 E19:52 E22:48 S12:00 do dia seguinte | Marco 07–15, previsto 420, pausa 60, teto 720 | 101 |
+| 29/10 | E13:25 S18:01 E18:45 E22:46, evidência de S14:31 no dia seguinte | Marco 07–15, previsto 420, pausa 60, teto 720 | 102-103 |
+
+O RED deve verificar a atribuição dos turnos ao dia, os períodos abertos e a soma da jornada que gerou HE sem decisão. (RELATO.md:10921,10925; app/ponto/motor_calculo_v2.py:3625,3701)
+
+### RED das duas classes dos verif_n1v e verif_n1y
+
+- **Borda da competência:** o espelho precisa fornecer ao juiz a célula da véspera usada pelas outras portas. (app/ponto/services/espelho.py:1107-1114; app/ponto/services/fechamento.py:840-843; app/ponto/services/teto_na_lista.py:69-75)
+- **Turno vivo:** validar, pelo mesmo julgamento, dia da jornada, presença individual, presença em lote, sequência e próximo tipo. (RELATO.md:1357,1502; CORTES.md:834)
+
+Exemplos concretos disponíveis para a segunda classe:
+
+| Colab | Dia | Marcos | Batidas de borda | x_1 |
+|---|---|---|---|---|
+| col638 | 19/10 | 11–20 | 06:56–22:14 | 67 |
+| col784 | 23/11 | 10–14 | 08:52–17:49 | 71 |
+| col784 | 30/11 | 10–14 | 08:54–17:49 | 72 |
+| col789 | 18/12 | 10–18:20 | 08:00–20:20 | 85 |
+| col866 | 29/09 | 06–18 | 05:54–21:58 | 90 |
+| col996 | 30/10 | 07–15:50 | 06:57–21:28 | 105 |
+
+A identidade dos contraexemplos B-vivo originais e os insumos exatos dos laudos n1v/n1y são [nao verificado]. A própria sonda marca `identidade_B_vivo_original` dessa forma. (x_1_destinos.txt:67,71-72,85,90,105,108)
+
+## 6. Competência exportada
+
+**Nenhum dos 68 dias medidos consta em competência entregue.** Todos apresentam `txt.competencia_entregue: false`. Os 12 resumos por empresa e competência também apresentam `entregue: false`. (x_1_destinos.txt:7-18,20-107)
+
+Existe divergência documental com a referência à comp 11 exportada em CORTES.md:737. A condição observada pela sonda fornecida é `false`. O histórico de eventual entrega anterior é [nao verificado].
+
+**Conclusão:** o inventário de 14 pares HJ-026 está confirmado, os 2404 minutos são reproduzíveis e os 472 minutos de col988 pertencem à medição anterior da candidata. A rubrica devida após a cura e a entrega efetiva da lista nominal ao DP são [nao verificado]. (x_1_destinos.txt:25-48,100-103,108; RELATO.md:51,60; CORTES.md:835-839)
 
 ## 19/12 13:00 · sessao 29f4c573ed3e · ABONO-LE-O-CATALOGO · sonda · origem=Code
 
@@ -1466,339 +1874,4 @@ HEAD, suite Django, RED ORM e execução dos mutantes [nao verificado]. A certif
 - O conjunto de tipos com fim indeterminado utiliza catálogo vivo com cache de 60 segundos, inclusive durante as chamadas de `dias_da_ausencia`. `app/ponto/models.py:694`, `app/ponto/catalogo/ausencias.py:267-281,393-433,464`.
 - Os resultados de produção permanecem [nao verificado].
 
-## 19/12 12:01 · sessao 463e5d165865 · ABONO-LE-O-CATALOGO · leitura · origem=Code
-
-RESUMO: vermelho | leis 0 | proximo: sondar acervo e construir a8 a partir da MAIN | onde: app/escala/utils.py:1309
-
-## 1. D2 — A trava exclusiva no cadastro é insuficiente
-
-Há três caminhos para uma lavra inválida.
-
-| Caminho | Consequência |
-|---|---|
-| Cadastro recém-criado em outro processo, enquanto o cron conserva o catálogo anterior por 60 segundos | `ausencia_efeito=None`, mesmo com cadastro e ausência válidos. `app/ponto/catalogo/ausencias.py:257-295`, `app/escala/utils.py:1312` |
-| Inativação de tipo ainda sem referências, concorrente com o lançamento de ausência | A validação do lançamento pode passar antes da inativação, e o INSERT ocorrer depois. `app/ponto/services/ausencia.py:417-485,706,1998` |
-| Falha de consulta ao catálogo vivo | O catálogo congelado pode voltar a fornecer SUPRIME parcial para `atraso` e `saida_antecipada`. `app/ponto/catalogo/ausencias.py:90-91,240-281` |
-
-**O primeiro contraexemplo tem produtor de produção demonstrado.** O código `declaracao_acompanhante_sem_ab` já tem faixa declarada. O DP pode cadastrá-lo, lançar a ausência e outro processo julgá-la pelo cron `--apply`, ainda com a fotografia anterior do catálogo. A atribuição de `None` à grade chega à ata v6. `app/ponto/precedencia.py:64`, `app/ponto/views_tipos_ausencia.py:94`, `app/ponto/views.py:2637`, `app/config/crons.py:671`, `app/ponto/services/cartorio.py:814-815`.
-
-Sua ocorrência efetiva em produção é [nao verificado].
-
-### Contrato fechado da origem
-
-1. **Cadastro.** `gravar_tipo_ausencia` valida o estado resultante, dentro da transação e sob `select_for_update` da linha existente de `TipoAusencia`. Recusa efeito fora das três escolhas, SUPRIME com `parcial=True`, inativação de tipo referenciado e retirada da flag parcial quando houver uso efetivamente parcial. A consulta de referências inclui todos os estados, inclusive rejeitados reversíveis. A resposta usa `AusenciaInvalida` e o aviso existente da tela. `app/ponto/services/ausencia.py:97-111,1495-1554,1987-2000`, `app/ponto/views_tipos_ausencia.py:63-66`.
-
-2. **Admissão da ausência.** `criar_ausencia` e `editar_ausencia_registro` validam o tipo ativo pela mesma linha bloqueada, dentro da transação que persiste o registro. Aplicam a mesma validação da combinação efeito/parcial e a aceitação de minutos. A guarda antecipada baseada em cache deixa de ser a validação definitiva. Isso fecha a corrida entre a contagem de referências e o INSERT sem adquirir trava do julgamento. `app/ponto/services/ausencia.py:417-485,706,775-817`.
-
-3. **Fotografia da grade.** `_marcar_ausencias` seleciona primeiro a cobertura aprovada e depois consulta uma única fotografia fresca do cadastro. Dessa fotografia saem efeito, rótulo e conjunto de parciais entregue a `cobre_parte_do_dia`. A seleção da cobertura já é independente da flag parcial. `app/ponto/turnos.py:2887-2918`, `app/escala/utils.py:1309-1335`.
-
-4. **Catálogo.** Reutilizar `_do_banco` e `vigente` com modo de leitura fresca, sem cache nem substituição pelo catálogo congelado, para a fotografia da grade. Consulta vazia responde vazia. Erro de banco conserva seu tratamento como erro de infraestrutura. Os consumidores herdados conservam o modo atual de leitura. `app/ponto/catalogo/ausencias.py:240-295`.
-
-A definição de uso efetivamente parcial já existe. É a combinação de tipo habilitado, ausência de um dia ou sem fim e `0 < minutos < 480`. É essa autoridade que protege a retirada da flag, inclusive quando a edição tenta desligá-la e selecionar SUPRIME no mesmo POST. `app/ponto/turnos.py:2656-2690`.
-
-**Prova da suficiência:** com cadastro e admissão serializados pela mesma linha, a inativação precede o lançamento e este é recusado, ou o lançamento precede a inativação e esta encontra a referência. A fotografia posterior à seleção da cobertura resolve o código recém-cadastrado e evita combinar duas versões das flags. São extensões das autoridades existentes. `app/ponto/services/ausencia.py:97-111,706,817,1987-2000`, `app/ponto/turnos.py:2887-2918`.
-
-Resta a condição de acervo descrita na seção 6.
-
-## 2. Diff definitivo da a8 contra a MAIN
-
-### Produção
-
-| Arquivo::função | Contrato |
-|---|---|
-| `app/ponto/services/ausencia.py::gravar_tipo_ausencia` | Trava e valida o cadastro resultante antes de persistir. `:1987-2000` |
-| `app/ponto/services/ausencia.py::criar_ausencia` | Valida o tipo ativo sob a trava da linha de cadastro antes de inserir. `:357,475-485,706` |
-| `app/ponto/services/ausencia.py::editar_ausencia_registro` | Aplica a mesma validação antes de trocar tipo ou minutos do registro. `:767-817` |
-| `app/ponto/views_tipos_ausencia.py::salvar_tipo_ausencia` | Converte a recusa do escritor em aviso simples pela resposta existente. `:57-96` |
-| `app/ponto/catalogo/ausencias.py::_do_banco` | Permite leitura direta que propaga a falha de consulta. `:240-254` |
-| `app/ponto/catalogo/ausencias.py::vigente` | Oferece fotografia fresca sem substituição pelo catálogo congelado para a grade. `:267-281` |
-| `app/escala/utils.py::_marcar_ausencias` | Alimenta efeito e parcialidade pela mesma fotografia viva após selecionar a cobertura. `:1274,1309-1353` |
-| `app/ponto/services/cartorio.py::REGRA_VERSOES` | Declara v6 com horizonte 2026-11. `:161-165` |
-| `app/ponto/services/cartorio.py::impressao_insumos` | Inclui o efeito no hash a partir da v6. `:504-506,592-593` |
-| `app/ponto/services/cartorio.py::ata_do_dia` | Transporta o efeito para a ata quando a versão habilita esse insumo. `:770,814-815` |
-| `app/ponto/services/cartorio.py::_julgar_colab_corpo` | Conserva o percurso da MAIN e acrescenta somente o efeito à ata e à impressão nos dois ramos. `:1523,1534,1678,1744-1748` |
-| `app/escala/services/leitor_celula.py::grade_da_celula` | Transporta o efeito lavrado para os leitores. `:566-567` |
-| `app/ponto/services/dia_pago.py::por_dia_da_grade` | Deriva os três mapas pela ata, preservando a interpretação legada sem chave de efeito. `:399-444` |
-| `app/ponto/services/dia_pago.py::previsto_zero_lavrado` | Exige prova positiva de zero em todo o recorte pela autoridade triestado. `:447-493` |
-| `app/ponto/services/fechamento.py::recalcular_fechamento_mes` | Materializa os três mapas, dias previstos e incertos no mensal e no DiaPago. `:1323-1349,1463-1464,1523-1524` |
-| `app/folha/causas.py::_afastado` | Reconhece jornada positiva suprimida e denominador exigível zerado na grade. `:28-38` |
-| `app/folha/causas.py::_classificar_legado` e `_classificar_com_parcial` | Incorporam a causa afastado, preservando a precedência das órfãs. `:81-91,163-165` |
-| `app/folha/export.py::prontidao` | Lê a fotografia ou os três mapas comuns, com precedência da rescisão. `:1241-1254,1265-1284` |
-| `app/folha/retrato_folha.py::TIPO_POR_CAUSA` | Associa afastado à categoria existente. `:296` |
-| `app/relatorios/cartao_pela_celula.py::_totais_da_lavratura`, `_rubricas_da_lavratura`, `folha_manda` | Entregam competência e recorte à prova do zero antes de publicar previsto zerado. `:143-167,338-342` |
-| `app/templates/ponto/_fech_linha.html` | Exibe afastado na prontidão e na causa. `:6,37` |
-
-A validação comum da combinação efeito/parcial deve permanecer no serviço de ausência e ser compartilhada pelos três escritores. `CLAUDE.md:11-27`.
-
-### O que sai da a7
-
-- `_erro_de_efeito`, `_recusar_efeito`, `_celulas_a_conferir`, `chain`, `_pulo_nb`, `_pulo_normal`, `_contar_pulo` e a publicação temporária exclusiva da conferência. Restaurar as guardas e contadores da MAIN. `app/ponto/services/cartorio.py:1323-1333,1429-1463,1481-1549,1653-1755,1830-1847`.
-- `EfeitoAusenciaRecusado` e o tratamento em `julgar_celula`. `app/ponto/services/cartorio.py:1280,2593-2599`.
-- Os acréscimos em `processar_cartorio::Command.handle`, `vigia_de_hora::rodar`, `furos_sem_cobranca::cobrar` e `chamados/services/cobrar_dia::cobrar_dia`. Esses arquivos voltam integralmente à MAIN. `app/ponto/management/commands/processar_cartorio.py:39,80-85`, `app/ponto/services/vigia_de_hora.py:142,185-195`, `app/ponto/services/furos_sem_cobranca.py:123-136`, `app/chamados/services/cobrar_dia.py:42-46`.
-
-### Testes no diff contra a MAIN [nao verificado]
-
-| Arquivo | Contrato |
-|---|---|
-| `app/ponto/tests/test_abono_le_catalogo.py` | Preservar relavra, idempotência, horizonte, aprovação, mensal e SUPRIME batido. Substituir `_provar_inativacao_recusa` e a prova de SUPRIME parcial pela recusa no POST de cadastro. `:102-168,172-215,217-311` |
-| `app/ponto/tests/test_abono_a4_portas.py` | Preservar transição, entrega, 09 guardada e ausência de reabertura de cobrança. Reescrever provas de entregue sem par e completar status com cadastro válido. Acrescentar concorrência e POST Plano de Folgas. `:52-129,131,185-274` |
-| `app/folha/tests/test_abono_le_catalogo.py` | Preservar a matriz D7, igualdade foto/vivo, causa e rótulos. `:56-144` |
-| `app/relatorios/tests/test_lavratura_parcial.py` | Preservar as provas da lavratura e substituir o mock de desconhecido por escala e célula reais. `:140-237` |
-| `app/ponto/tests/test_c7_razao_sobra_sem_banco.py` | Conservar o ajuste para v6. `:160-167` |
-| `app/ponto/tests/test_o219_versao_da_regra.py` | Conservar a declaração v6. `:79-82` |
-| `app/ponto/tests/test_os6_lastro_sem_banco.py` | Conservar o insumo `incluir_efeito` da função extraída. `:48` |
-| `app/ponto/tests/test_selo_b5u_nunca_bateu_ve_ausencia.py` | Conservar o mutante que cega os dois insumos da cobertura. `:177` |
-| `app/ponto/tests/test_x1_folga_sem_adesao.py` | Conservar o efeito como insumo da impressão. `:135,148` |
-
-Apagar as provas exclusivas da recusa tardia em `test_abono_a4_portas.py:149,275,310`, `app/chamados/tests/test_cobrar_dia.py:112-138`, `app/ponto/tests/test_vigia_de_hora.py:132-179` e o stub correspondente em `app/ponto/tests/test_e4b_c5_sem_banco.py:1261-1266`. Destino pela L-111. `app/docs/LEIS.md:139`.
-
-## 3. CENSO FECHADO
-
-Escopo do censo estático: consumidores diretos do efeito, da parcialidade, do catálogo vivo, dos três mapas e da autoridade numérica que a a8 deixará de usar na prova do zero. Os sítios de produção, projeção e persistência estão referenciados pelas linhas da cópia fornecida.
-
-leitores:
-
-- app/ponto/catalogo/ausencias.py:250 (cadastro → catálogo vivo)
-- app/ponto/catalogo/ausencias.py:285 (códigos válidos)
-- app/ponto/catalogo/ausencias.py:294 (efeito)
-- app/ponto/catalogo/ausencias.py:299 (rótulo)
-- app/ponto/catalogo/ausencias.py:304 (choices)
-- app/ponto/catalogo/ausencias.py:309 (tipos que abonam)
-- app/ponto/catalogo/ausencias.py:315 (choices agrupadas)
-- app/ponto/catalogo/ausencias.py:327 (tipos que bloqueiam)
-- app/ponto/catalogo/ausencias.py:332 (tipos que descontam)
-- app/ponto/catalogo/ausencias.py:357 (tipos parciais)
-- app/ponto/catalogo/ausencias.py:385 (tipos médicos)
-- app/ponto/catalogo/ausencias.py:426 (flag viva)
-- app/ponto/catalogo/ausencias.py:433 (tipos em aberto)
-- app/ponto/catalogo/ausencias.py:457 (conjunto vivo)
-- app/ponto/catalogo/ausencias.py:192 (fim do tipo)
-- app/chamados/services/declaracao_texto.py:180 (catálogo)
-- app/ponto/services/atestados_lote.py:28 (catálogo)
-- app/ponto/models.py:626 (efeito do tipo)
-- app/ponto/models.py:630 (efeito do tipo)
-- app/ponto/models.py:857 (efeito da ausência)
-- app/ponto/status_dia.py:325 (efeito para o status)
-- app/ponto/services/ausencia.py:270 (efeito na validação)
-- app/ponto/services/ausencia.py:436 (parcialidade no lançamento)
-- app/ponto/services/ausencia.py:786 (parcialidade na edição)
-- app/ponto/services/ausencia.py:916 (efeito)
-- app/ponto/services/dia_decidido.py:527 (efeito)
-- app/ponto/services/efeito_ausencia.py:38 (parcialidade)
-- app/ponto/services/efeito_ausencia.py:58 (efeito)
-- app/ponto/services/credito_parcial.py:27 (parcialidade)
-- app/ponto/services/vigia_ausencia_veredito.py:49 (parcialidade)
-- app/ponto/services/vigia_ausencia.py:132 (tipos reconhecidos)
-- app/ponto/services/vigia_ausencia.py:181 (divergência do catálogo)
-- app/ponto/services/fechamento.py:934 (efeito da ausência)
-- app/colaboradores/services/calendario.py:792 (efeito no calendário)
-- app/ponto/turnos.py:2687 (juiz da parcialidade)
-- app/ponto/turnos.py:2819 (alimentação da parcialidade)
-- app/ponto/turnos.py:2824 (efeito da ausência)
-- app/chamados/services/materializacao.py:86 (cobertura integral)
-- app/api/views.py:1855 (parcialidade na API)
-- app/ponto/views.py:2182 (parcialidade na tela)
-- app/ponto/views.py:2409 (parcialidade na tela)
-- app/ponto/views.py:2609 (parcialidade na resposta)
-- app/ponto/views.py:2668 (parcialidade na resposta)
-- app/ponto/views.py:2670 (parcialidade na resposta)
-- app/ponto/views.py:2695 (parcialidade na resposta)
-- app/ponto/views.py:2699 (parcialidade na tela)
-- app/ponto/views.py:2795 (parcialidade na resposta)
-- app/ponto/views.py:2799 (parcialidade na tela)
-- app/ponto/views_tipos_ausencia.py:34 (efeito no cadastro)
-- app/escala/utils.py:1309 (parcialidade candidata)
-- app/escala/utils.py:1312 (efeito candidato)
-- app/ponto/management/commands/ausencias_sem_efeito_na_celula.py:39 (diagnóstico de parcialidade)
-- app/ponto/management/commands/ausencias_sem_efeito_na_celula.py:51 (diagnóstico de efeito)
-- app/ponto/services/cartorio.py:592 (efeito na impressão)
-- app/ponto/services/cartorio.py:814 (efeito na ata)
-- app/ponto/services/cartorio.py:1433 (recusa que sai)
-- app/ponto/services/cartorio.py:1534 (impressão NB)
-- app/ponto/services/cartorio.py:1678 (impressão normal)
-- app/escala/services/leitor_celula.py:566 (ata lavrada)
-- app/ponto/services/dia_pago.py:430 (efeito lavrado)
-- app/ponto/services/dia_pago.py:477 (mapas para prova do zero)
-- app/ponto/services/dia_pago.py:553 (mapas para retrato)
-- app/folha/causas.py:33 (SUPRIME com jornada positiva)
-- app/folha/causas.py:37 (mapas para causa)
-- app/folha/export.py:1272 (mapas para prontidão)
-- app/folha/porta_export.py:145 (mapas para conferência)
-- app/ponto/services/fechamento.py:1323 (mapas do mensal)
-- app/relatorios/cartao_pela_celula.py:166 (prova do zero)
-- app/ponto/services/espelho.py:1367 (projeção da lavratura)
-- app/relatorios/pdf_espelho.py:240 (cartão parcial)
-- app/escala/regua_defesa.py:357 (previsto numérico)
-- app/escala/services/previsto_cego.py:111 (previsto numérico)
-- app/escala/services/leitor_celula.py:539 (previsto numérico)
-- app/escala/folgas.py:744 (previsto numérico)
-- app/ponto/calculador/periodo.py:515 (previsto numérico)
-- app/ponto/calculador/alimentacao.py:604 (previsto numérico)
-- app/ponto/models.py:900 (previsto numérico)
-- app/ponto/services/espelho.py:1214 (previsto numérico)
-- app/ponto/services/espelho.py:1341 (previsto numérico)
-- app/ponto/motor_calculo_v2.py:1425 (previsto numérico)
-- app/folha/export.py:1070 (previsto numérico)
-- app/folha/porta_export.py:589 (previsto numérico)
-- app/ponto/management/commands/diff_calculador.py:515 (diagnóstico numérico)
-- app/ponto/management/commands/e6_piso_autopsia.py:124 (diagnóstico numérico)
-- app/ponto/services/dia_pago.py:492 (prova numérica da a7 que sai)
-
-escritores:
-
-- app/ponto/services/ausencia.py:1998 (edição operacional do tipo)
-- app/ponto/services/ausencia.py:2000 (criação operacional do tipo)
-- app/ponto/services/ausencia.py:706 (inserção da ausência)
-- app/ponto/services/ausencia.py:817 (edição da ausência)
-- app/ponto/models.py:1281 (invalidação local do cache)
-- app/ponto/migrations/0052_seed_tipoausencia.py:33 (semeadura histórica)
-- app/ponto/migrations/0052_seed_tipoausencia.py:42 (reversão histórica)
-- app/ponto/migrations/0062_fim_dos_17_tipos.py:51 (alteração histórica)
-- app/ponto/migrations/0062_fim_dos_17_tipos.py:54 (alteração histórica)
-- app/ponto/migrations/0062_fim_dos_17_tipos.py:62 (alteração histórica)
-- app/ponto/migrations/0063_atestado_aceita_horas.py:20 (flag histórica)
-- app/ponto/migrations/0063_atestado_aceita_horas.py:24 (reversão histórica)
-- app/escala/utils.py:1335 (efeito na grade candidata)
-- app/escala/utils.py:1353 (cobertura parcial candidata)
-- app/ponto/services/cartorio.py:815 (efeito na ata)
-- app/ponto/services/cartorio.py:593 (efeito na impressão)
-- app/ponto/services/cartorio.py:1587 (lavra NB)
-- app/ponto/services/cartorio.py:2276 (lavra normal)
-- app/ponto/portas/celula.py:1698 (ata com veredito humano)
-- app/ponto/portas/celula.py:1725 (ata com veredito ordinário)
-- app/ponto/portas/celula.py:1829 (impressão persistida)
-- app/ponto/portas/celula.py:1835 (persistência da lavra)
-- app/escala/services/leitor_celula.py:567 (projeção da ata)
-- app/ponto/services/fechamento.py:1324 (abono mensal)
-- app/ponto/services/fechamento.py:1326 (realizado mensal)
-- app/ponto/services/fechamento.py:1342 (causa mensal)
-- app/ponto/services/fechamento.py:1345 (previsto mensal)
-- app/ponto/services/fechamento.py:1387 (persistência mensal)
-- app/ponto/services/fechamento.py:1463 (alimentação do DiaPago)
-- app/ponto/services/fechamento.py:1523 (alimentação do DiaPago)
-- app/ponto/services/dia_pago.py:319 (lavratura diária)
-- app/ponto/services/dia_pago.py:394 (lavratura)
-- app/ponto/services/dia_pago.py:565 (retrato diário)
-- app/ponto/services/dia_pago.py:627 (retrato mensal)
-
-A porta operacional do cadastro continua sendo uma, com dois sítios de persistência. `app/core/portas.py:492`, `app/ponto/services/ausencia.py:1998-2000`.
-
-### Alcance das portas de ausência
-
-A admissão pelo DP, pelo colaborador web, pela API, por férias e pelos produtores internos converge no escritor canônico. A edição de registro converge no segundo sítio da mesma família. Isso justifica fechar a concorrência nesses serviços. `app/ponto/views.py:2637,2772,3053`, `app/api/views.py:1792`, `app/ponto/services/ausencia.py:762,1615-1620`, `app/ponto/services/veredito_celula.py:505`, `app/ponto/services/checar_ausencia.py:46`.
-
-## 4. REDs pelas portas de produção
-
-**R1 — POST criar/editar tipo.**
-
-- Criar SUPRIME parcial → aviso, zero tipos criados.
-- Inativar tipo utilizado, inclusive pendente ou rejeitado reversível → aviso, tipo conservado.
-- Trocar DESCONTA parcial para SUPRIME desligando `parcial` no mesmo POST, com uso de 60 minutos → aviso, ata e ausência conservadas.
-- Controle positivo, alteração válida DESCONTA integral → SUPRIME integral → gravação permitida e relavra pela impressão.
-
-`app/ponto/views_tipos_ausencia.py:57-96`, `app/ponto/services/ausencia.py:1495-1554,1987-2000`, `app/ponto/tests/test_abono_le_catalogo.py:133-215`.
-
-**R2 — POST de ausência concorrente com edição do tipo, seguido do lote real.**
-
-Em duas transações, testar as duas ordens de aquisição da linha do cadastro. Se a ausência ganha primeiro, a inativação é recusada. Se a inativação ganha primeiro, o lançamento é recusado. Repetir com edição de ausência existente. `app/ponto/services/ausencia.py:475-485,706,812-817,1998`.
-
-Aquecer o catálogo do processo julgador antes de um código novo nascer no outro processo. Cadastrar ABONA, lançar ausência integral aprovada e rodar `processar_cartorio --apply`. Para plantão de 660 minutos sem batida, exigir ata ABONA e previsto/abono 660/660. Após edição válida para SUPRIME, exigir 0/0. `app/ponto/services/dia_pago.py:427-443`, `app/ponto/management/commands/processar_cartorio.py:70`, `app/config/crons.py:671`.
-
-**R3 — POST Plano de Folgas.**
-
-Após a tentativa recusada de inativação, retirar pela tela uma folga sobre ausência ABONA integral. Exigir sucesso da operação, folga retirada, relavra válida e previsto/abono 660/660. Exercitar as duas entradas da tela. `app/escala/urls.py:9-10`, `app/escala/views_plano_folgas.py:135,182,245-254`, `app/escala/folgas.py:393-409`, `app/ponto/portas/celula.py:547-563`.
-
-**R4 — Cartão parcial pela porta real.**
-
-| Caso | Resposta exigida |
-|---|---|
-| SUPRIME lavrado, 240 minutos trabalhados | Previsto 0 h, trabalhadas 4 h, saldo +4 h |
-| SUPRIME e plantão de 660 minutos sem DiaPago | Projeção `None`, resumo conserva 11 h |
-| SUPRIME e folga conhecida sem DiaPago | Projeção `0.0` |
-| SUPRIME e 12x36 sem âncora nem foto | Projeção `None` |
-| SUPRIME e `CelulaDia.trabalha=None` | Projeção `None` |
-| Linha diária sem ata ou ata legada | Projeção `None` |
-
-[truncado em 20000 de 26896 caracteres]
-
-## 19/12 11:56 · sessao 4ba9285d5104 · - · - · origem=Ronald (tmux)
-
-**Contrato do diff de produção contra a MAIN**
-
-- `app/ponto/services/cartorio.py::impressao_insumos`, `ata_do_dia`, `_julgar_colab_corpo` e `REGRA_VERSOES` conservam somente o transporte e a impressão do efeito a partir da v6, nos dois ramos. Restaurar laços, guardas, contadores e ordem da MAIN. `cartorio.py:165,592-593,770,814-815,1523,1534,1678,1744-1748`.
-- `app/ponto/services/fechamento.py::recalcular_fechamento_mes` materializa os três mapas, dias previstos e incertos pelo derivador comum. `fechamento.py:1323-1326,1342-1349,1463-1464,1523-1524`.
-- `app/folha/causas.py::_afastado`, `_classificar_legado`, `_classificar_com_parcial` classificam afastamento perante SUPRIME de jornada positiva com denominador zerado, preservando precedência de órfãs. `causas.py:28-38,81-91,163-165`.
-- `app/folha/export.py::prontidao` lê a foto gravada ou os mesmos mapas usados pelo mensal, com rescisão prioritária e afastamento de denominador zero. `export.py:1243-1254,1265-1284`.
-- `app/folha/retrato_folha.py:296` mapeia afastado para `TIPO_SEM_CAUSA` e `app/templates/ponto/_fech_linha.html:6,37` mostra afastado.
-- Restaurar `Command.handle` em `processar_cartorio.py:39,80-82`, `rodar` em `vigia_de_hora.py:142,185-195`, `cobrar` em `furos_sem_cobranca.py:123-136`, `cobrar_dia` em `chamados/services/cobrar_dia.py:42-46`, e `julgar_celula` em `cartorio.py:2596-2597`. Eliminar classe da recusa e todos os tratamentos especializados.
-
-**Censo do efeito lavrado e mapas**
-
-leitores:
-
-- app/ponto/services/cartorio.py:592 (efeito na impressão)
-- app/ponto/services/cartorio.py:814 (efeito da grade)
-- app/ponto/services/cartorio.py:1534 (ata no ramo NB)
-- app/ponto/services/cartorio.py:1678 (ata no ramo normal)
-- app/escala/services/leitor_celula.py:566 (ata na grade)
-- app/ponto/services/dia_pago.py:430 (efeito/legado)
-- app/folha/causas.py:33 (SUPRIME com previsto positivo)
-- app/folha/causas.py:37 (mapas para causa)
-- app/folha/export.py:1272 (mapas para prontidão)
-- app/folha/porta_export.py:145 (conferência)
-- app/ponto/services/fechamento.py:1323 (mapas do mensal)
-- app/ponto/services/dia_pago.py:477 (mapas para prova do zero)
-- app/ponto/services/dia_pago.py:553 (mapas para retrato)
-- app/relatorios/cartao_pela_celula.py:166 (prova do zero)
-
-escritores:
-
-- app/escala/utils.py:1335 (efeito na grade)
-- app/ponto/services/cartorio.py:815 (efeito na ata)
-- app/ponto/services/cartorio.py:593 (efeito na impressão)
-- app/ponto/services/cartorio.py:1587 (lavra NB)
-- app/ponto/services/cartorio.py:2276 (lavra normal)
-- app/ponto/portas/celula.py:1698 (ata com veredito humano)
-- app/ponto/portas/celula.py:1725 (ata com veredito ordinário)
-- app/ponto/portas/celula.py:1829 (grava impressão)
-- app/ponto/portas/celula.py:1835 (persiste lavra)
-- app/escala/services/leitor_celula.py:567 (transporte ata → grade)
-- app/ponto/services/fechamento.py:1324 (abono mensal)
-- app/ponto/services/fechamento.py:1326 (real mensal)
-- app/ponto/services/fechamento.py:1345 (previsto mensal)
-- app/ponto/services/fechamento.py:1387 (persiste mensal)
-- app/ponto/services/fechamento.py:1463 (entrega mapas ao DiaPago)
-- app/ponto/services/fechamento.py:1523 (entrega mapas ao DiaPago)
-
-**REDs**
-
-- POST de cadastro, lançamento e edição intercalados com lote `processar_cartorio --apply`. Com ABONA integral e 660 previstos sem batida, exigir 660 previstos e 660 abonados. Após edição válida para SUPRIME, exigir 0/0. Tentativa de tornar inválido devolve aviso de cadastro. `app/ponto/tests/test_abono_le_catalogo.py:58-83,133-168`, `app/config/crons.py:671`.
-- POST Plano de Folgas após tentativa recusada de inativação. Remover folga, exigir ato gravado, relavra, efeito válido e 660/660 para ABONA integral, ou 0/0 para SUPRIME. `app/escala/urls.py:9-10`, `app/escala/views_plano_folgas.py:245-254`, `app/escala/folgas.py:393-409`.
-- Lote v5 → unidade v6 → lote v6, 1320/1320 → 660/660 → 0/0, segunda passada `carimbadas=0`, igualdade das atas e linhas. Guarda integral da 09 e chamada sem fato novo sem reabertura. `app/ponto/tests/test_abono_a4_portas.py:52-129,185-212`.
-- Matriz da prontidão e igualdade com foto, abrangendo órfãs, folgas, falta literal, abono parcial, HE com cap diário e afastamento. `app/folha/tests/test_abono_le_catalogo.py:56-144`.
-
-**Testes a remover ou adaptar** [nao verificado]
-
-Remover provas exclusivas da recusa tardia. `app/chamados/tests/test_cobrar_dia.py:112`, `app/ponto/tests/test_vigia_de_hora.py:132`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1261-1266`, `app/ponto/tests/test_abono_a4_portas.py:149,275,310`.
-
-Migrar provas à origem em `app/ponto/tests/test_abono_le_catalogo.py:172-215`. Preservar as guardas de entregue sem par e completar status com cadastro válido em `app/ponto/tests/test_abono_a4_portas.py:215,250`. Preservar ajustes de C7, O219, OS6, B5u e folga sem adesão. `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:160-167`, `test_o219_versao_da_regra.py:79-82`, `test_os6_lastro_sem_banco.py:48`, `test_selo_b5u_nunca_bateu_ve_ausencia.py:177`, `test_x1_folga_sem_adesao.py:135,148`. Catraca com declaração e tetos 24/1 preservados. `app/core/tests/test_tripwire_contagem_de_pendencia.py:134,145-146`.
-
-Execução dos REDs e inteiras [nao verificado]. Nenhum arquivo escrito.
-
-## 19/12 11:56 · sessao 7513bc5335d3 · - · - · origem=Ronald (tmux)
-
-**D2 permanece vermelho com a trava exclusiva em `gravar_tipo_ausencia`.**
-
-- `None` chega à grade quando um processo conserva fotografia anterior ao cadastro de um código que possui faixa declarada, enquanto outro cadastra e lança a ausência. `app/ponto/catalogo/ausencias.py:257-295`, `app/ponto/precedencia.py:64`, `app/ponto/views.py:2637`, `app/escala/utils.py:1312`.
-- O lançamento pode aceitar um tipo inativado enquanto ainda não tinha referências, pelo cache ou pela concorrência entre validação e INSERT. `app/ponto/services/ausencia.py:419-436,475-485,706,1998`.
-- O fallback congelado admite SUPRIME parcial para atraso e saída antecipada, inclusive quando a consulta ao banco lança exceção. `app/ponto/catalogo/ausencias.py:90-91,240-281`.
-
-**Contrato da cura.** Serializar cadastro e admissão/edição de ausências com a trava ORM existente na linha de `TipoAusencia`, dentro da transação de persistência. Validar o cadastro e o uso pela leitura fresca sob essa trava. Na grade, selecionar primeiro a cobertura aprovada, depois consultar uma fotografia fresca do catálogo, sem fallback, e alimentar os dois juízes pela mesma fotografia. A seleção da cobertura ordena por data/pk e não depende de parcialidade. `app/ponto/services/ausencia.py:97-111,419-438,475-485,780-786,817,1987-2000`, `app/ponto/turnos.py:2887-2918`, `app/escala/utils.py:1309-1313`.
-
-O escritor do cadastro impede SUPRIME com `parcial=True`, inativação de tipo utilizado e desligamento da flag quando existir ausência efetivamente parcial. A classificação exige tipo parcial, ausência de um dia ou sem fim e `0 < minutos < 480`. `app/ponto/turnos.py:2670-2690`. Incluir os rejeitados reversíveis na verificação. `app/ponto/services/ausencia.py:1495-1554`.
-
-O cadastro legado ativo precisa ser saneado antes de liberar a relavra ou ter a entrada de novas ausências inválidas recusada até essa correção. A semente admite as duas configurações inválidas. `app/ponto/migrations/0052_seed_tipoausencia.py:12-13`. Situação atual em produção [nao verificado].
-
-Censo completo das chamadas consultadas e dos escritores operacionais encaminhado ao agente principal.
-
-_5010 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5013 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

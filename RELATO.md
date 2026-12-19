@@ -1579,6 +1579,15 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 12:55 colhido MOTOR-LE-O-TURNO sonda_destinos_roda/r.rc (12:54 rc=0): 109 registros, 0 erros, contagens iguais as de referencia (H_C9 14, B 13, F7c 5 dias e 4 colabs)
 - 12:55 DESPACHO MOTOR-LE-O-TURNO: lista do DP antes do export da comp 12 e casos RED da DIA -> Codex leitura (lista_dp, larga depois da volta_j2)
 - 12:57 colhido B3-SOLTA-INSTAVEL volta_j2/r.rc (12:56 rc=1): so test_leis_indice vermelho, o corte MOTOR-VIRA-FATIA-V4-1912-1150 entrou no CORTES sem linha no LEIS.md (falha de registro da sessao, curada agora); os selos da B3 e do censo passaram dentro do teto com carga de 6 a 17; a bateria para no 1o vermelho, entao os selos depois dele ainda nao rodaram; segue na juncao j3
+- 12:59 B3-SOLTA-INSTAVEL + SELOS-LENTOS-CENSO-300: juncao j3 0b3a9e3f2 = j2 + indice de leis da main (300da8438), nada muda fora de app/docs; inteira e volta largadas juntas (logs/B3-SOLTA-INSTAVEL/juncao_j3/lanca.sh)
+- 12:59 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: volta prop2 (o dia perguntado uma vez por execucao, sem subir teto de consulta da batida) -> Codex construtor
+- 12:59 DESPACHO ABONO-LE-O-CATALOGO: volta a8c (trava na origem, parte que nao depende do efeito de atraso nem da O28) -> Codex construtor
+- 12:59 PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> vaga construtor; PUXADA ABONO-LE-O-CATALOGO -> vaga construtor; vagas de construtor: 0 livres
+- 13:00 colhido ABONO-LE-O-CATALOGO sonda_acervo2/r.rc (13:00 rc=0): em producao 0 tipos ativos SUPRIME com parcial (27 lidos, 26 ativos), o contrario da semente 0052; 0 competencias entregues alcancadas pela v6 (v5 tem o mesmo horizonte 2026-11, a sonda aborta se divergir); acervo invalido = 1 ausencia de tipo obito em 2026-06 aguardando decisao, vai a lista do DP; 4 ausencias com ano 0026 ou 0206, tambem DP
+- 13:00 DESPACHO ABONO-LE-O-CATALOGO: cadastro vivo de atraso e saida_antecipada, para saber se a trava recusa algo em producao -> Codex sonda
+- 13:02 colhido MOTOR-LE-O-TURNO lista_dp/r.rc (13:01 rc=0): 68 dias medidos, 0 em competencia entregue; lista do DP em logs/MOTOR-LE-O-TURNO/lista_dp.md, 30 dias de 14 colabs, 7 deles na comp 12; os 14 pares do HJ-026 e os 2404 min batem; os 472 min do col988 sao da candidata t10, na main sao 404,98; a secao 5 do r.md traz as batidas dos RED da DIA
+- 13:02 colhido APP-MENSAGENS-MSG-0 recorte_c22/r.rc (13:00 rc=0) e volta_c22/r.rc (12:48 rc=0): controle verde, 15 mutantes mortos, volta com 20944 testes; verificador e inteira em curso
+- 13:02 colhido ABONO-LE-O-CATALOGO sonda_tipos/r.rc (13:02 rc=0): em producao atraso e saida_antecipada sao DESCONTA com parcial; nenhum tipo SUPRIME tem parcial, entao a trava nova nao recusa lancamento de hoje; a semente 0052 diverge do vivo em 4 tipos (atraso, saida_antecipada, suspensao, atestado); ausencias aprovadas: atraso 0, saida_antecipada 22 (15 em competencia entregue, que nao se toca)
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
 - 11:54 colhido ABONO-LE-O-CATALOGO laco_a7/r.rc (rc=0): DECIDIDO redesenhar, trava na origem em ausencia.py::gravar_tipo_ausencia, recusa dentro do julgamento sai, zero provado por eh_dia_trabalho; 0 pergunta de lei. DESPACHO ABONO-LE-O-CATALOGO: contrato da a8 -> Codex leitura
 - 11:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: 1a fatia PROPOSITOR -> Codex construtor quando houver vaga; propositor.py esta livre, test_medida_turno_do_par.py e da INTERVALO e a baixa nele espera o pouso dela
@@ -14516,6 +14525,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 13:02:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4c54d159d7 (198 car., na trilha privada)
+
+**19/12 13:02:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:93c821de97 (785 car., na trilha privada)
 
 **19/12 12:06:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3dd38aa3a3 (765 car., na trilha privada)
 
