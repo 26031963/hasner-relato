@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:42** · publicado em **19/12/2026 02:42** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:43** · publicado em **19/12/2026 02:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:43 · sessao 9504d6467f33 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: resolver o alcance da reabertura por lei | onde: app/docs/PROMPTS.md:3998
+
+**A. Conferência do aval**
+
+- Confirmados 86 de 86, com um vermelho herdado, e pouso em `8338ce24e`, às 12:44:43 (x_3, PROXIMO de 12:17 e registro do pouso). A íntegra dos respectivos recibos está [nao verificado].
+- Mapa entregue às 12:50, rc=0, bloqueia 0. Congelamento registrado. A fatia seguinte recebeu corte próprio. `app/docs/BACKLOG.md:2965`, `app/docs/CORTES.md:729`.
+- Os seis componentes citados existem. `bin/disjuntor.py:2`, `bin/hook_stop_fila1.py:2`, `bin/codex_pergunta.sh:2`, `bin/rc_sem_colher.py:2`, `bin/suite.sh:2`, `bin/acorda.py:2`.
+- Cobertura integral dos oito tipos de job, sete dias, seis conceitos e classificação das peças [nao verificado]. O corpo do mapa não foi fornecido.
+
+**B. Alcance do PROIBIDO**
+
+**A sessao nao abre o construtor.** O item 1 de x_1 autorizou seguir o pouso em curso, já consumado. O PROIBIDO está redigido sem ressalva que autorize nova construção da SELOS. Estender essa autorização à volta posterior exige resolver seu alcance literal. `x_1_aval.txt:2–7`, `CLAUDE.md:31`, `app/docs/LEIS.md:62`.
+
+Há uma lacuna sobre reabertura autônoma. A obra está **NO AR**, estado terminal pelo juiz existente. `app/docs/BACKLOG.md:1528` (recorte x_3), `bin/hook_stop_fila1.py:66`, `:157–178`.
+
+**perguntas de lei: 1**
+
+1. Pode reabrir essa obra de instrumento já pousada para os três barateamentos?
+
+   - SELOS-LENTOS-JA e CURAS-PELO-OPUS autorizam expressamente o barateamento Git, já aplicado. Não explicitam a volta posterior. `app/docs/CORTES.md:727`, `app/docs/PROMPTS.md:3983`, `bin/disjuntor.py:1498–1523`.
+   - TRES-LEIS altera a ordem e as tentativas da n9. `app/docs/PROMPTS.md:3982`.
+   - B3-SOLTA-PRAZO-CUMPRIDO delimita a p9 à cura do vermelho da p8b. A autorização adicional para SELOS permanece [nao verificado].
+   - A moratória preserva obras em comboio e admite exceção por bug provado que trave pouso de produto. Seu encerramento e essa condição no caso atual estão [nao verificado]. `app/docs/BACKLOG.md:3326–3328`, `app/docs/PROMPTS.md:3870`.
+   - A autonomia geral autoriza curas, mas a reabertura após pouso sob este corte continua sem resposta expressa. `app/docs/LEIS.md:66`, `CLAUDE.md:25–31`.
+
+**C. Leis vivas**
+
+O congelamento original da 3b foi parcialmente corrigido pelo RUNNER-ORQUESTRADOR, agora condicionado ao pouso do registro do job. `app/docs/CORTES.md:735–739`.
+
+O rito proposto em x_2 respeita os requisitos de mão única, opus final e preservação dos mutantes. Isso não resolve a autorização de escopo. `CLAUDE.md:301`, `app/docs/CORTES.md:720`.
+
+**D. PRONTO**
+
+- Mapa entregue. Completude das partes (a), (b) e (c) [nao verificado].
+- SELOS ainda fora da meta. O dado fornecido registra 423,4 s, excedendo em 3,4 s o teto vigente de 420 s. `logs/B3-SOLTA-INSTAVEL/mede_censo_p9/r.rc:1` (x_3), `bin/suite_impacto_host.sh:25–26`.
+- PRONTO original verificável por oito origens, oito controles e 168 mutantes mortos em até 300 s, com folga medida na VM, seguido da n9 verde. `bin/tests/test_censo_antes_da_vaga.sh:34`, `:157–161`, `app/docs/BACKLOG.md:1528`, `app/docs/CORTES.md:727`.
+
+Os ganhos dos três barateamentos e a identidade Git da cópia estão [nao verificado]. Essas lacunas não alteram a decisão de manter o construtor fechado.
+
+## 19/12 02:42 · sessao f7ebb528f408 · - · - · origem=Ronald (tmux)
+
+- A apuração real pode ser observada com `patch.object(fechamento, "apurar_por_fatia", new=observar)`. O observador chama a função original, captura `resultado` e `dias_cobertos`, e retorna a mesma apuração. `app/ponto/services/fechamento.py:85-99,167-169,991-998`.
+- O agrupamento diário usa `resultado.dia_da_jornada[id(p)]` e `p.minutos_trabalhados`, incluindo folgas trabalhadas e períodos abertos. Períodos abertos podem conter minutos creditados de pares fechados. `app/ponto/calculador/nucleo.py:367-372,395-405`, `app/ponto/motor_calculo_v2.py:213,313,2797-2857`.
+- Os períodos são recortados pela data da jornada antes de serem classificados como normais ou folga trabalhada. `app/ponto/motor_calculo_v2.py:2708-2716,2742-2745,2776-2778`.
+- O diário da apuração possui limites de cobertura. O fechamento recupera minutos órfãos posteriormente e classifica as folgas para compor as rubricas finais. `app/ponto/services/fechamento.py:1065-1084,1215-1255`.
+- `propagar_falha=True` relança erros do colaborador. A grade tem tratamento interno que pode produzir `None`, valor que precisa ser preservado. `app/ponto/services/fechamento.py:1354-1373,1573-1579`.
+- Os registros de sucesso examinados carregam identificadores, sem nomes. Exceções internas do motor podem registrar tracebacks, cujo conteúdo pessoal permanece [não verificado]. `app/ponto/services/fechamento.py:1083-1084,1254-1255`, `app/ponto/motor_calculo_v2.py:667-669,1428-1430,1502-1506,1537-1541`.
+- Compatibilidade da outra árvore e execução na sombra permanecem [não verificado].
+
+## 19/12 02:42 · sessao 0eceb590e2b7 · - · - · origem=Ronald (tmux)
+
+- `recalcular_fechamento_mes` aceita todos os parâmetros do modelo, com `somente_leitura=True`, `lavrar_dias_pagos=False`, `calcular_devido=True`, `propagar_falha=True` e `agora` fixo. `app/ponto/services/fechamento.py:648–653,746,792,1389,1573–1579`.
+- O retorno padrão contém exatamente 26 chaves numéricas, incluindo mês e ano. `app/ponto/management/commands/aplicar_09_corte_b.py:71–78`, `app/ponto/services/fechamento.py:2171–2175`.
+- Cinco campos podem retornar `None` quando a grade não responde. Preserve esse estado e contabilize a indisponibilidade. `app/ponto/services/fechamento.py:1360–1371`.
+- `inconsistencias` contém uma contagem inteira. `app/ponto/services/fechamento.py:1373,1379`.
+- A guarda vigente no código da cópia inclui somente setembro de 2026. Exportação efetiva das empresas nas três competências solicitadas [nao verificado]. `app/ponto/services/fechamento.py:39–53,1867–1889,1932–1944`.
+- O fechamento retorna horas, minutos e contagens. O TXT encaminha quantidades ao Domínio, que calcula reflexos de DSR. O impacto monetário em reais permanece [nao verificado]. `app/ponto/models.py:417–474`, `app/folha/export.py:34–43,419–476,843–853`.
+
+Todos os arquivos permaneceram intactos. Uma janela de leitura teve 129 linhas, excedendo ligeiramente a meta de aproximadamente 120.
 
 ## 19/12 02:42 · sessao 364ced0766f3 · - · - · origem=Ronald (tmux)
 
@@ -1775,158 +1837,4 @@ Ganho temporal individual de todas as propostas [nao verificado].
 
 Contrato do construtor. Começar pelo próprio selo. RED para unidade omitida, duplicada, recibo absent​e ou trocado, falsa morte por `PREPARO`/`EXECUTOR`, âncora ausente, compilação falha, cópia contaminada, senha incorreta ou forno morto. Preservar todos os 168 mutantes, as oito origens reais, os oito controles e as seis negativas simultâneas do topo. Medir A/B integral pelo rito existente, com quatro lotes e mesmo teto. `bin/tests/test_censo_antes_da_vaga.sh:146–159,205–218,277–341,419–548,1848–1854,2199–2251`.
 
-## 19/12 02:30 · sessao 073c7bbd5274 · - · - · origem=Ronald (tmux)
-
-- **2693** — medir divergência atual entre as duas chamadas reais de `cobranca_da_justificativa`, usando `dias_do_fato` em lote. `app/ponto/services/justificativa.py:16`, `app/api/views.py:1948`, `app/ponto/views.py:1657`, `app/chamados/juizes.py:179`.
-- **2725** — medir estoque remanescente reconhecível pelo turno real e pelo dia da saída prevista, importando `_fonte_viva` e `CargaDaJanela`. Acervo recomposto posteriormente [nao verificado]. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:95`, `app/ponto/turnos.py:3295`.
-- **2606** — medir itens confirmados barrados pela guarda atual, sem pergunta viva naquele dia. `app/chamados/services/regularizacao_ext.py:118`, `app/chamados/juizes.py:974`, `app/chamados/services/carga_pergunta_viva.py:67`.
-- **2708** — medir conversas cuja validação foi registrada na auditoria e cuja data crua diverge do juiz. `app/chamados/services/validacao.py:819`, `app/chamados/services/validacao.py:872`, `app/chamados/juizes.py:351`.
-- **2562, 2565** — reprodução de concorrência e relógio na sombra. `app/chamados/juizes.py:654`, `app/chamados/services/disputa_emissao.py:1030`.
-- **2780** — incidência histórica depende da trilha do descarte, registrada apenas pelo logger. `app/chamados/services/disputa_emissao.py:453`.
-- **2695** — reprodução da porta de aceite, pois mensagem livre não comprova intenção de aceitar. `app/chamados/services/acoes_chamado.py:84`, `app/chamados/models.py:1887`.
-
-Minutos e divergência efetiva de TXT permanecem [nao verificado].
-
-## 19/12 02:30 · sessao 4d01fd6573d2 · BO-ROTULO-TERCEIRO-VOCABULARIO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: medir B1 e corrigir a identidade da supressao | onde: app/escala/services/cadastro_realidade.py:1230
-
-## 1. O B1 procede pelas portas de produção
-
-| Passo | Veredicto |
-|---|---|
-| 1. Esmeril mede A em 18/12 | **Confirmado.** A janela termina ontem, em 17/12. O produtor real reconhece LIMBO e grava o EC medido em `ecs_a11`. `app/ponto/services/esmeril_espelho.py:75-78,112-119,250-260` |
-| 2. Retrato publica aviso de 16/12 para A | **Confirmado.** Há produtor real do protesto de previsto indefinido, do veredito correspondente e da retenção que alimenta o aviso cadastral. `app/ponto/supra_juiz.py:261-262,408-411`, `app/escala/models.py:1773`, `app/folha/export.py:1482-1486`, `app/folha/portas_retencao.py:346-385` |
-| 3. Admin cria B retroativo a 17/12 | **Confirmado.** A porta admite a data dentro do piso, encerra A em 16/12, cria B e regenera as células geradas do trecho aberto. `app/colaboradores/services/vinculo.py:64-87,245-252,316-330,350-361`, `app/ponto/portas/celula.py:336-356` |
-| 4. Lista resolve A em 16/12 e B em 17/12 | **Confirmado.** A geradora dentro da vigência decide. A permanece com defeito mensal. A datada sobrevive e a condição `ec_medido == ec_da_lavra` falha. `app/escala/alimentacao.py:286-299,363-370`, `app/escala/models.py:1388-1397`, `app/escala/services/cadastro_realidade.py:675-693,1228-1233` |
-| 5. Aparecem duas A11 da mesma pendência | **Confirmado.** A datada oferece o Plano de A, enquanto a agregada usa o posto vigente de hoje, potencialmente o de B. `app/escala/services/cadastro_realidade.py:872-885,925-930,1234-1240` |
-
-O contraexemplo é alcançável pelas portas reais, considerando a competência aberta e células geradas. Sua execução integral e ocorrência efetiva na frota estão [nao verificado].
-
-**Quanto dura?** Até a próxima lavra bem-sucedida que medir B. No exemplo, a rodada prevista é 19/12 às 08:52, medindo até 18/12. Se B estiver fora de LIMBO, a agregada desaparece. Se B estiver em LIMBO, as duas assinaturas passam a representar identidades distintas. A duração esperada é inferior a um ciclo diário, acrescido do tempo de execução. Duração efetiva [nao verificado]. `app/config/crons.py:694`, `app/ponto/services/esmeril_espelho.py:78,115-119,348-382`
-
-## 2. Enquadramento pelo PRINCÍPIO
-
-| Critério da EMENDA-V3 | B1 |
-|---|---|
-| Grava dinheiro errado | Não. A falha está na composição da lista. O caminho monetário consulta as assinaturas diretamente. `app/escala/services/cadastro_realidade.py:1225-1240`, `app/escala/services/escala_certa.py:26-47` |
-| Mexe em competência exportada | Não. A lista exclui os avisos das competências entregues. `app/escala/services/cadastro_realidade.py:665-671` |
-| Corrompe ou mistura dado gravado | Não. Produz uma apresentação redundante, com acréscimo indevido no contador de ocorrências. `app/escala/services/cadastro_realidade.py:1227-1240,1258-1263` |
-| Regressão criada pela f4m | A condição já estava descrita no laudo f4k. A atribuição exclusiva à última volta está [nao verificado]. |
-| Entrega obrigatória de x_3 descumprida | O item 4 exige cobertura datada com vínculo, posto e mês corretos. No B1, a datada cumpre essa entrega. A unicidade da pendência agregada e datada não está expressa no contrato. `x_3_contrato.md:20-24`, `app/escala/services/cadastro_realidade.py:675-693` |
-| Bug provado no caminho da fatia | **Sim.** A supressão declara representar a mesma pendência e conserva uma ocorrência redundante apesar de possuir sua identidade medida. `app/escala/services/cadastro_realidade.py:1135-1144,1225-1239` |
-
-O fundamento correto para bloquear é **bug no caminho da própria fatia**, previsto expressamente pelo PRINCÍPIO. A classificação do x_1 como descumprimento contratual é mais ampla que o texto literal de x_3. `CLAUDE.md:163-170`
-
-A L-129 e a L-099 continuam respondidas pelos respectivos juízes. A cura anterior da autoridade cadastral deve ser preservada. `app/docs/LEIS.md:124,151`, `app/escala/services/cadastro_realidade.py:675-693`, `app/folha/portas_retencao.py:301-317`
-
-## 3. QUANTO AFETA
-
-| Competência | Dias com aviso | Dias de pessoas já com A11 | Dias sem essa cobertura |
-|---|---:|---:|---:|
-| 12 | 290 | 251 | 39 |
-| 11 | 210 | 150 | 60 |
-| Total | 500 | 401 | 99 |
-
-Fonte e diferenças aritméticas de `x_4_medida.txt:1-3`.
-
-Os 401 são **dias**, com coincidência por pessoa. Não demonstram 401 colaboradores, coincidência por EC/mês ou ocorrência de troca retroativa. O número efetivo de colaboradores atingidos por B1 e os minutos por competência estão [nao verificado].
-
-**Sonda de leitura:** executar `lista()` e `ler_lavra()` sobre a mesma lavra, contar CIDs distintos por competência com A11 sem data e A11 datada cujo `ec_do_dia == ecs_a11[str(cid)]` e mês civil igual ao de `medido_ate`, verificando pelo `vinculos_do_dia_carregado` que o EC atualmente responsável pelo fim medido diverge do gravado; discriminar EC ausente. `app/escala/services/cadastro_realidade.py:1009,1127-1144,1225-1240`, `app/escala/alimentacao.py:332-343`, `app/ponto/services/esmeril_espelho.py:386-407`
-
-Essa divergência identifica o efeito cadastral posterior à medição. A confirmação da origem administrativa de cada troca permanece [nao verificado].
-
-O limite de dez colaboradores do LACO-MEDE-IMPACTO ainda precisa dessa medida. `app/docs/CORTES.md:706`
-
-## 4. Menor cura correta
-
-**Basta comparar a identidade efetivamente medida com a identidade vigente da datada**, exigindo EC conhecido e mês conhecido. A consulta ao vínculo atual do fim medido é dispensável para essa comparação. `app/escala/services/cadastro_realidade.py:1137-1144,1228-1233`
-
-A condição proposta é:
-
-```python
-ec_medido = (d.get('ecs_a11') or {}).get(str(cid))
-if ec_medido is not None and mes_da_lavra is not None and any(
-        a['codigo'] == 'A11'
-        and a['ec_do_dia'] == ec_medido
-        and a['data'][:7] == mes_da_lavra
-        for a in cad.get(cid, ())):
-    continue
-```
-
-Sítio da cura em `app/escala/services/cadastro_realidade.py:1228-1233`.
-
-### Todas as linhas da tabela 11(c)
-
-Considerando o mesmo mês civil e a identidade medida conhecida.
-
-| EC medido | EC atual no fim | EC datado | Hoje | Após a cura |
-|---|---|---|---|---|
-| A | A | A | Só datada | Só datada |
-| A | B | B | Ambas | Ambas |
-| A | B | A | Ambas | **Só datada** |
-| A | Ausente | A | Ambas | **Só datada** |
-| A | A | Ausente | Ambas | Ambas |
-
-Resultados derivados de `app/escala/services/cadastro_realidade.py:1225-1240`.
-
-### Efeito nos selos existentes
-
-| Teste | Resultado esperado | [nao verificado]
-|---|---|
-| Mesmo vínculo, mês anterior | Conserva duas. `app/folha/tests/test_dono_cadastral_do_dia.py:501-508` |
-| Agregada do vínculo de ontem, datada do novo | Conserva duas. `app/folha/tests/test_dono_cadastral_do_dia.py:511-517` |
-| Mesmo EC e mês medidos | Conserva apenas a datada. `app/folha/tests/test_dono_cadastral_do_dia.py:520-526` |
-| Mesmo caso, retirando `ecs_a11` | **Inverter para duas.** A identidade da medição tornou-se desconhecida. `app/folha/tests/test_dono_cadastral_do_dia.py:527-534` |
-| Sem fim medido, mesmo com carimbo | Conserva duas. `app/folha/tests/test_dono_cadastral_do_dia.py:536-552` |
-| Carimbo em mês diferente do fim medido | Conserva duas. `app/folha/tests/test_dono_cadastral_do_dia.py:556-563` |
-| Vínculo histórico alterado após a lavra, datada pertencente a B | Conserva duas. `app/folha/tests/test_dono_cadastral_do_dia.py:566-576` |
-
-O escritor grava conjuntamente `medido_ate` e `ecs_a11`. A fixture com apenas o primeiro campo deve adotar o comportamento conservador das lavras incompletas. `app/ponto/services/esmeril_espelho.py:278-283`
-
-**Órfãos da cura.** Saem `ecs_da_lavra`, `ec_da_lavra` e o import local de `vinculos_do_dia_carregado`. Economiza-se a consulta em lote de duas a três queries quando existem candidatos à supressão. L-111 e MENOS-E-MAIS. `app/escala/services/cadastro_realidade.py:1027,1140-1144,1228-1229`, `app/escala/alimentacao.py:332-343`, `app/docs/LEIS.md:139`
-
-### Retirar toda a supressão?
-
-É uma redução possível, com custo superior de apresentação. No recorte medido existem até 401 dias candidatos à sobreposição. O número de linhas agregadas redundantes seria de até uma por colaborador coincidente, portanto o custo efetivo está [nao verificado]. `x_4_medida.txt:1-3`, `app/escala/services/cadastro_realidade.py:1222-1240`
-
-Manter sempre ambas exigiria inverter também o selo da mesma identidade medida e conservar ocorrências redundantes no placar. A comparação direta elimina o B1 com menos consultas e mantém os casos legítimos de duas assinaturas. `app/folha/tests/test_dono_cadastral_do_dia.py:520-534`, `app/escala/services/cadastro_realidade.py:1234-1239,1258-1263`
-
-## 5. Contrato da volta
-
-**Arquivos da cura**
-
-- `app/escala/services/cadastro_realidade.py:1027,1135-1144,1225-1239`
-- `app/folha/tests/test_dono_cadastral_do_dia.py:501-576,614-658`
-
-**Casos RED**
-
-- Lavra real para A, aviso datado anterior à troca, criação retroativa de B com folga definida pela porta de vínculo. Exigir exclusivamente a datada de A, com seu endereço correto e uma ocorrência. `app/colaboradores/services/vinculo.py:245-252,316-361`, `app/folha/tests/test_dono_cadastral_do_dia.py:614-658`
-- Fim medido atualmente sem vínculo, datada ainda pertencente a A. Exigir exclusivamente a datada. `app/escala/services/cadastro_realidade.py:1228-1233`
-- EC da medição desconhecido, EC da datada desconhecido, mês distinto ou EC distinto. Conservar as respectivas assinaturas. `app/folha/tests/test_dono_cadastral_do_dia.py:501-576`
-
-**Mutantes**
-
-| Mutante | Caso que deve matar |
-|---|---|
-| Restaurar a exigência do vínculo atual no fim medido | A/B/A e A/ausente/A |
-| Ignorar identidade do EC | Agregada de A, datada de B |
-| Ignorar mês medido ou usar mês do carimbo | Mês anterior e virada do mês |
-| Inferir EC medido ausente pelo cadastro atual | Novo RED da lavra sem `ecs_a11` |
-
-Sítio dos mutantes em `app/escala/services/cadastro_realidade.py:1228-1233`. RED e execução dos mutantes [nao verificado].
-
-O desenho cabe na regra existente, com uma condição simplificada e a retirada de uma consulta. O despacho da próxima volta depende da medida exigida pelo corte de 17/12, que manda reduzir a aviso ou lista ao DP caso se confirmem menos de dez colaboradores e nenhum exportado errado. `CLAUDE.md:175-180`, `app/docs/CORTES.md:706`
-
-**DECIDIDO PELA LEI PRINCÍPIO (EMENDA-V3) + MENOS-E-MAIS + L-099: CONTINUAR**, com cura local da supressão e despacho condicionado à medida do B1. `CLAUDE.md:163-180`, `app/docs/CORTES.md:706`.
-
-## 19/12 02:29 · sessao 470b9aaa2ae4 · - · - · origem=Ronald (tmux)
-
-- **1369** — medida parcial em leitura. Usar `CargaDaJanela(colaboradores, ini, fim)` e `turnos(cid)` (app/ponto/turnos.py:3304,3358). Confrontar os pares emitidos por `_papeis_do_turno` com `intervalos_do_turno` e `pausas_abaixo_do_piso` (app/escala/utils.py:450-485, app/ponto/turnos.py:485-550). Contar pares externos omitidos pela não adjacência, separando conflitos conforme app/docs/PROMPTS.md:2003. Minutos de folha e erro exportado dependem de sombra.
-- **2702** — medida parcial em leitura. `DecisaoHE.objects.vigentes()` (app/ponto/models.py:1315-1319) confrontada com recusas revogadas de origem sistema que o motor reincorpora (app/ponto/motor_calculo_v2.py:1585-1590). Medir colaboradores e dias expostos. Dinheiro depende do julgamento efetivo e da sombra (app/ponto/motor_calculo_v2.py:1620-1652).
-- **1550** — sombra. Instrumento existente `plano_b_no_dinheiro` usa o motor com rollback (app/ponto/management/commands/plano_b_no_dinheiro.py:62-115).
-- **1787** — sombra. A duplicação surge nos períodos do resultado do motor (app/ponto/calculador/alimentacao.py:241-318, app/ponto/calculador/periodo.py:736-746).
-- **2328**, **2350** — sombra. A seleção real instancia o motor (app/core/regua_cct.py:428-482, app/ponto/motor_calculo_v2.py:3928-4007).
-- **2330** — reprodução em sombra. O sinal histórico identifica uma batida e a trilha correspondente (app/ponto/services/par_relampago_na_lista.py:258-279). Identidade histórica das duas batidas do par embutido [nao verificado].
-
-_4741 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4744 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
