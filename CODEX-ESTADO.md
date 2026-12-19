@@ -1,7 +1,720 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 06:09** · publicado em **19/12/2026 06:09** (UTC-3)
+> Ultima resposta processada: **19/12/2026 06:10** · publicado em **19/12/2026 06:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 06:10 · sessao 768de75e3235 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado 2 | proximo: executar a medida na sessão sombra/leitor | onde: app/ponto/juiz_batida.py:255-322,337-356
+
+```python
+import sys
+
+sys.dont_write_bytecode = True
+
+import logging
+import traceback
+
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import datetime
+from decimal import Decimal
+from types import SimpleNamespace
+from unittest.mock import patch
+
+logging.disable(logging.CRITICAL)
+
+ALVOS = ((2026, 10), (2026, 11), (2026, 12))
+AGORA = datetime.fromisoformat("2026-12-19T02:00:00-03:00")
+
+ZERO = Decimal(0)
+EPS = Decimal("0.0000001")
+
+GRUPOS_M2 = (
+    "M2A/fixo",
+    "M2A/duracao",
+    "M2B",
+    "M2C/False",
+    "M2C/True",
+)
+
+
+class Silencio:
+    def write(self, texto):
+        return len(texto)
+
+    def flush(self):
+        pass
+
+
+def numero(v):
+    if isinstance(v, bool):
+        raise TypeError()
+    n = Decimal(str(v))
+    if not n.is_finite():
+        raise ValueError()
+    return n
+
+
+def minutos(v):
+    return format(round(v, 6), "f")
+
+
+def iguais(a, b):
+    return all(abs(x - y) <= EPS for x, y in zip(a, b))
+
+
+def colabs(chaves):
+    return len({k[1] for k in chaves})
+
+
+def erros_limpos(erro):
+    vistos = set()
+    while erro is not None and id(erro) not in vistos:
+        vistos.add(id(erro))
+        quadros = traceback.extract_tb(erro.__traceback__)
+        local = (
+            f"{quadros[-1].filename}:{quadros[-1].lineno}"
+            if quadros else "[nao verificado]"
+        )
+        yield type(erro).__name__, local
+        erro = erro.__cause__
+
+
+class Relatorio:
+    def __init__(self):
+        self.c = Counter()
+        self.erros = Counter()
+        self.oficiais = set()
+        self.apurados = set()
+        self.dias = {}
+        self.trilha = None
+
+    def erro(self, exc):
+        self.erros.update(erros_limpos(exc))
+
+    def casos_m2(self, nomes):
+        return {
+            k: [g for nome, g in d.m2.items() if nome in nomes]
+            for k, d in self.dias.items()
+            if any(nome in nomes for nome in d.m2)
+        }
+
+    def tipos_m2(self, nomes):
+        casos = self.casos_m2(nomes)
+        return {
+            tid
+            for grupos in casos.values()
+            for grupo in grupos
+            for tid in grupo.tipos
+        }
+
+    def imprimir_m1(self):
+        universo = {
+            k: d for k, d in self.dias.items() if d.m1
+        }
+
+        print(
+            "M1_UNIVERSO",
+            "dias", len(universo),
+            "colabs", colabs(universo),
+            "envelopes", sum(len(d.m1) for d in universo.values()),
+        )
+
+        for nome, predicado in (
+            (
+                "M1_INCOMPATIVEL",
+                lambda d: any(x.impossivel for x in d.m1),
+            ),
+            (
+                "M1_AB_DIFERE",
+                lambda d: any(x.difere is True for x in d.m1),
+            ),
+        ):
+            casos = {
+                k: d for k, d in universo.items() if predicado(d)
+            }
+
+            deltas = [
+                x.delta
+                for d in casos.values()
+                for x in d.m1
+                if x.delta is not None
+            ]
+
+            totais = [
+                sum((v[i] for v in deltas), ZERO)
+                for i in range(3)
+            ]
+
+            print(
+                nome,
+                "dias", len(casos),
+                "colabs", colabs(casos),
+                "B-A_base", minutos(totais[0]),
+                "B-A_cauda", minutos(totais[1]),
+                "B-A_noturno_relogio", minutos(totais[2]),
+                "dias_HE_paga_positiva",
+                sum(d.he is True for d in casos.values()),
+                "dias_HE_indeterminada",
+                sum(d.he is None for d in casos.values()),
+                "dias_delta_parcial",
+                sum(
+                    any(x.delta is None for x in d.m1)
+                    for d in casos.values()
+                ),
+            )
+
+        # Uma identidade de dia, ainda que existam vários envelopes.
+        # Exige concordância com a leitura em TODOS os envelopes do dia.
+        classificadas = defaultdict(lambda: defaultdict(list))
+
+        for (emp, cid, dia), d in universo.items():
+            if any(x.delta is None for x in d.m1):
+                classe = "indeterminada"
+            else:
+                a = all(x.a for x in d.m1)
+                b = all(x.b for x in d.m1)
+
+                classe = {
+                    (True, False): "A",
+                    (False, True): "B",
+                    (True, True): "ambas",
+                    (False, False): "nenhuma",
+                }[(a, b)]
+
+            impossivel = int(any(x.impossivel for x in d.m1))
+
+            if any(x.difere is True for x in d.m1):
+                difere = 1
+            elif any(x.difere is None for x in d.m1):
+                difere = -1
+            else:
+                difere = 0
+
+            chave = (classe, impossivel, difere, d.dono)
+
+            classificadas[chave][emp, cid].append(
+                int(dia.strftime("%Y%m%d"))
+            )
+
+        for (classe, imp, dif, dono), grupos in sorted(
+            classificadas.items()
+        ):
+            ids = [
+                (emp, cid, sorted(dias))
+                for (emp, cid), dias in sorted(grupos.items())
+            ]
+
+            print(
+                "M1_F11", classe,
+                "incompativel", imp,
+                "AB_difere", dif,
+                "dono", dono,
+                "dias", sum(len(x[2]) for x in ids),
+                "ids", ids,
+            )
+
+    def imprimir_m2(self):
+        for nome in GRUPOS_M2:
+            casos = {
+                k: d.m2[nome]
+                for k, d in self.dias.items()
+                if nome in d.m2
+            }
+
+            m = sum((g.m for g in casos.values()), ZERO)
+            n = sum((g.n for g in casos.values()), ZERO)
+
+            linha = [
+                nome,
+                "dias", len(casos),
+                "colabs", colabs(casos),
+            ]
+
+            if nome.startswith("M2A/"):
+                linha += [
+                    "delta_trabalhado_literal", minutos(m),
+                    "delta_indenizacao_literal", minutos(n),
+                ]
+
+            elif nome == "M2B":
+                linha += [
+                    "deficit_f11", minutos(m),
+                ]
+
+            else:
+                positivos = {
+                    k for k, g in casos.items() if g.m > ZERO
+                }
+
+                linha += [
+                    "intra_historica", minutos(m),
+                    "dias_intra_positiva", len(positivos),
+                    "colabs_intra_positiva", colabs(positivos),
+                    "dias_com_multiplas_pausas",
+                    sum(g.multipla for g in casos.values()),
+                ]
+
+            print(*linha)
+
+        for nome, grupos, flag in (
+            ("M2_TIPO_A", ("M2A/fixo", "M2A/duracao"), True),
+            ("M2_TIPO_B", ("M2B",), False),
+        ):
+            tipos = self.tipos_m2(grupos)
+            casos = self.casos_m2(grupos)
+
+            linha = [
+                nome,
+                "tipos", len(tipos),
+                "ids", sorted(tipos),
+                "dias_sem_tipo",
+                sum(
+                    any(g.sem_tipo for g in gs)
+                    for gs in casos.values()
+                ),
+            ]
+
+            if self.trilha is None:
+                linha += [
+                    "trilha_indeterminada", len(tipos),
+                ]
+            else:
+                com = {
+                    tid for tid in tipos
+                    if self.trilha.get(tid) is flag
+                }
+
+                sem = tipos - com
+
+                linha += [
+                    "com_trilha_explicita", len(com),
+                    "ids", sorted(com),
+                    "sem trilha", len(sem),
+                    "ids", sorted(sem),
+                ]
+
+            print(*linha)
+
+    def falha(self):
+        return bool(
+            self.erros
+            or self.oficiais - self.apurados
+            or any(
+                self.c[k]
+                for k in (
+                    "periodos_sem_dia",
+                    "dias_sem_dono",
+                    "dias_sem_tipo",
+                    "envelopes_regua_nao_aditiva",
+                    "envelopes_sem_delta",
+                )
+            )
+        )
+
+    def imprimir(self, ano, mes):
+        print("COMPETENCIA", f"{mes:02d}/{ano}")
+
+        print(
+            "ESCOPO",
+            *(
+                item
+                for k in (
+                    "empresas",
+                    "exportadas",
+                    "guardadas",
+                    "exportadas_e_guardadas",
+                    "excluidas",
+                    "empresas_medidas",
+                    "empresas_com_falha",
+                )
+                for item in (k, self.c[k])
+            ),
+        )
+
+        print(
+            "APURACAO",
+            "oficiais", len(self.oficiais),
+            "colabs_apurados", len(self.apurados),
+            "oficiais_sem_apuracao",
+            len(self.oficiais - self.apurados),
+            "periodos_sem_dia", self.c["periodos_sem_dia"],
+            "dias_sem_dono", self.c["dias_sem_dono"],
+            "dias_sem_tipo", self.c["dias_sem_tipo"],
+            "dias_conservados", self.c["dias_conservados"],
+            "dias_pendencia_credito",
+            self.c["dias_pendencia_credito"],
+            "envelopes_regua_nao_aditiva",
+            self.c["envelopes_regua_nao_aditiva"],
+            "envelopes_sem_delta",
+            self.c["envelopes_sem_delta"],
+        )
+
+        self.imprimir_m1()
+        self.imprimir_m2()
+
+        parcial = (
+            self.falha()
+            or self.c["excluidas"]
+            or self.c["dias_conservados"]
+        )
+
+        print(
+            "COBERTURA",
+            "PARCIAL" if parcial else "COMPLETA_NO_ESCOPO",
+        )
+
+        for (tipo, local), quantidade in sorted(self.erros.items()):
+            print("ERRO", tipo, local, quantidade)
+
+
+def medir_envelope(p, d, mv):
+    # Decisão composta: juiz_batida.py:1097-1099.
+    # Decisão simples: motor_calculo_v2.py:242-255,2023-2028.
+    if d.get("composicao_aberta"):
+        bordas = (
+            d["efetivo_entrada"],
+            d["efetivo_saida"],
+            d["saida_base_he"],
+        )
+    else:
+        bordas = (
+            p.efetivo_entrada,
+            p.efetivo_saida,
+            p.saida_da_base_da_he or p.efetivo_saida,
+        )
+
+    if any(v is None for v in bordas):
+        raise ValueError()
+
+    # juiz_batida.py:244-252.
+    # motor_calculo_v2.py:73-82.
+    e, s, z = map(mv.localizar, bordas)
+
+    if not e <= z <= s:
+        raise ValueError()
+
+    B = numero((z - e).total_seconds()) / 60
+    C = numero((s - z).total_seconds()) / 60
+
+    # Régua publicada pelo juiz. [nao verificado]
+    # juiz_batida.py:1085,1113-1114,1134.
+    pr, _hora_reduzida_afastada = d["regua_noturna"]
+
+    # Autoridades existentes, em minutos de relógio.
+    # motor_calculo_v2.py:82-121,162-196.
+    NB = numero(mv.minutos_noturnos_dos_intervalos(
+        e, s, ((e, z),), prorrogacao=pr
+    ))
+
+    NC = numero(mv.minutos_noturnos_dos_intervalos(
+        e, s, ((z, s),), prorrogacao=pr
+    ))
+
+    N = numero(mv.minutos_noturnos(e, s, prorrogacao=pr))
+
+    DB = B - NB
+    DC = C - NC
+
+    # Escalares publicados: juiz_batida.py:262-272,335-357. [nao verificado]
+    D = numero(d["desconto"])
+    X = numero(d["desconto_base"])
+    Y = numero(d["desconto_noturno"])
+
+    # Predicado de x_1, seção 4, bloqueio 2.
+    inferior = max(ZERO, X - DB) + max(ZERO, D - X - DC)
+    superior = min(X, NB) + min(D - X, NC)
+
+    impossivel = Y < inferior - EPS or Y > superior + EPS
+
+    # Ressalva de aditividade do medidor existente.
+    # motor_calculo_v2.py:150-161.
+    nao_aditiva = abs(N - NB - NC) > EPS
+
+    resposta = SimpleNamespace(
+        impossivel=impossivel,
+        nao_aditiva=nao_aditiva,
+        difere=None,
+        delta=None,
+        a=None,
+        b=None,
+    )
+
+    capacidade = (DB, NB, DC, NC)
+
+    if (
+        min(capacidade) < -EPS
+        or D < -EPS
+        or D > B + C + EPS
+    ):
+        return resposta
+
+    capacidade = tuple(max(ZERO, v) for v in capacidade)
+
+    def distribuir(ordem):
+        abatido = [ZERO] * 4
+        restante = D
+
+        for i in ordem:
+            abatido[i] = min(restante, capacidade[i])
+            restante -= abatido[i]
+
+        if restante > EPS:
+            raise ValueError()
+
+        db, nb, dc, nc = abatido
+
+        return (
+            B - db - nb,
+            C - dc - nc,
+            NB + NC - nb - nc,
+        )
+
+    # A: base antes da cauda, diurno dentro de cada região.
+    A = distribuir((0, 1, 2, 3))
+
+    # B: diurno antes do noturno, base dentro de cada região.
+    alternativa_B = distribuir((0, 2, 1, 3))
+
+    # Vetor líquido f11.
+    # juiz_batida.py:335-357,1068-1095.
+    # motor_calculo_v2.py:1111-1116,1142-1145.
+    f11 = (
+        B - X,
+        C - (D - X),
+        N - Y,
+    )
+
+    resposta.delta = tuple(
+        b - a for a, b in zip(A, alternativa_B)
+    )
+
+    resposta.difere = not iguais(A, alternativa_B)
+    resposta.a = iguais(f11, A)
+    resposta.b = iguais(f11, alternativa_B)
+
+    return resposta
+
+
+def coletar():
+    from django.db import connection, transaction
+    from django.utils import timezone
+    from django_tenants.utils import schema_context
+
+    # app/colaboradores/models.py:40.
+    from colaboradores.models import Empresa
+
+    # app/core/models.py:285-315.
+    from core.models import LogAuditoria
+
+    from ponto import juiz_batida as jb
+    from ponto import motor_calculo_v2 as mv
+    from ponto.calculador import regras
+
+    # app/ponto/calculador/alimentacao.py:355-368.
+    from ponto.calculador.alimentacao import insumos_do_calculador
+
+    # app/ponto/calculador/nucleo.py:367-398.
+    from ponto.calculador.nucleo import periodos_do_resultado
+
+    # app/ponto/management/commands/e6_oraculo.py:113-195.
+    from ponto.management.commands.e6_oraculo import InsumosDoDono
+
+    # app/ponto/janelas.py:66.
+    from ponto.janelas import janela_fechamento
+
+    from ponto.services import dia_pago, fechamento
+
+    def tentar(rel, funcao):
+        try:
+            with transaction.atomic():
+                return True, funcao()
+        except Exception as exc:
+            rel.erro(exc)
+            return False, None
+
+    def calcular_empresa(emp, ano, mes, universo):
+        observadas = {}
+        particoes = {}
+
+        apurar_real = fechamento.apurar_por_fatia
+        particionar_real = regras.particionar_ft
+        juiz_real = jb.periodos_do_dia
+
+        # fechamento.py:1222-1239.
+        # calculador/regras.py:404-460.
+        def particionar(colab, resultado, contexto, cache, **kw):
+            particao = particionar_real(
+                colab, resultado, contexto, cache, **kw
+            )
+
+            a = observadas.get(colab.pk)
+
+            if a is not None and resultado is a.ap.resultado:
+                particoes[colab.pk] = particao
+
+            return particao
+
+        # fechamento.py:167-169,413-443.
+        def observar(colab, ini, fim, batidas, escalas,
+                     celulas, montar_motor, **kw):
+            tipos = {}
+
+            # Captura a autoridade efetiva da pausa.
+            # motor_calculo_v2.py:2122-2144,2841-2849,2977-2986.
+            # juiz_batida.py:376-403,889-899,974-979,1102-1134.
+            # escala/models.py:1010.
+            def observar_juiz(*args, **kwargs):
+                resposta = juiz_real(*args, **kwargs)
+                contexto = kwargs.get("contexto_intervalo")
+
+                if contexto is not None:
+                    decisao = resposta["decisao_intervalo"]
+                    vinculo = contexto.get("vinculo")
+
+                    tid = (
+                        vinculo.tipo_escala_id
+                        if vinculo is not None else None
+                    )
+
+                    # Referência forte: impede reutilização do id.
+                    tipos[id(decisao)] = (decisao, tid)
+
+                return resposta
+
+            with patch.object(jb, "periodos_do_dia", new=observar_juiz):
+                ap = apurar_real(
+                    colab, ini, fim, batidas, escalas,
+                    celulas, montar_motor, **kw
+                )
+
+            if colab.pk in observadas:
+                raise RuntimeError()
+
+            observadas[colab.pk] = SimpleNamespace(
+                colab=colab,
+                ap=ap,
+                celulas=celulas,
+                tipos=tipos,
+            )
+
+            return ap
+
+        # Apuração real. fechamento.py:648-678,1383-1390,1574-1577.
+        with (
+            patch.object(fechamento, "apurar_por_fatia", new=observar),
+            patch.object(regras, "particionar_ft", new=particionar),
+        ):
+            calculado = fechamento.recalcular_fechamento_mes(
+                mes,
+                ano,
+                empresa_id=emp.pk,
+                colaborador_ids=sorted(universo),
+                somente_leitura=True,
+                lavrar_dias_pagos=False,
+                calcular_devido=True,
+                propagar_falha=True,
+                agora=AGORA,
+            )
+
+        if (
+            set(calculado) - universo
+            or set(observadas) - universo
+            or set(particoes) - universo
+        ):
+            raise ValueError()
+
+        return calculado, observadas, particoes
+
+    def medir_colab(rel, emp, ini, fim, a, particao):
+        c = a.colab
+        r = a.ap.resultado
+        cont = Counter()
+        linhas = {}
+
+        # Dia do juiz e objetos publicados. [nao verificado]
+        # alimentacao.py:95-108,355-368.
+        # motor_calculo_v2.py:295-296,314.
+        insumos = insumos_do_calculador(
+            c, r, ini, fim, celulas=a.celulas
+        )
+
+        por_dia = insumos["periodos_com_decisao_intervalo"]
+
+        todos = periodos_do_resultado(r)
+
+        sem_mapa = {
+            id(p) for p in todos
+            if id(p) not in r.dia_da_jornada
+        }
+
+        cont["periodos_sem_dia"] = max(
+            len(sem_mapa),
+            insumos["contadores"].get("sem_dia_da_jornada", 0),
+        )
+
+        # HE paga do dia, incluindo FT promovida a folga-feriado.
+        # motor_calculo_v2.py:217-218,295-296,314.
+        # fechamento.py:1217-1239.
+        # dia_pago.py:139-158,195-210,253-267.
+        # calculador/regras.py:385-390,404-460.
+        he_por_dia = defaultdict(lambda: ZERO)
+        he_sem_mapa = False
+
+        def creditar_he(p, valor):
+            nonlocal he_sem_mapa
+
+            dia = r.dia_da_jornada.get(id(p))
+
+            if dia is None:
+                if valor > ZERO:
+                    he_sem_mapa = True
+            else:
+                he_por_dia[dia] += valor
+
+        for p in r.periodos:
+            creditar_he(
+                p,
+                numero(p.minutos_extra_50)
+                + numero(p.minutos_extra_100),
+            )
+
+        for f, he, _noturna in dia_pago.dobra_da_folga_feriado(
+            particao[1], r.dia_da_jornada
+        ):
+            creditar_he(f.periodo, numero(he))
+
+        # Não duplicar decisões de parcelas reescritas.
+        # juiz_batida.py:1083-1099.
+        # motor_calculo_v2.py:2986-2998.
+        filhas = {
+            id(parte["decisao"])
+            for ps in por_dia.values()
+            for p in ps
+            if p.decisao_intervalo
+            and p.decisao_intervalo.get("composicao_aberta")
+            for parte in p.decisao_intervalo["parcelas"]
+        }
+
+        # Dono pela autoridade existente.
+        # motor_calculo_v2.py:310.
+        # e6_oraculo.py:113-195.
+        ok, juiz_dono = tentar(
+            rel,
+            lambda: InsumosDoDono(
+                c, ini, fim, AGORA.date(), agora=AGORA,
+                cxr=[x["dia"] for x in r.dias_cadastro_x_realidade],
+            ),
+        )
+
+        if not ok:
+            juiz_dono = None
+
+        for dia, ps in sorted(por_dia.items()):
+     
+
+[truncado em 20000 de 36322 caracteres]
 
 ## 19/12 06:09 · sessao ceb2466bfd10 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
@@ -2379,17 +3092,4 @@ Os testes escritos ilustram B3, saldo misto e B5. (`app/ponto/tests/test_interva
 - A ausência de decisão vigente difere da ausência de registro. `app/ponto/models.py:1315`, `app/ponto/motor_calculo_v2.py:1588`. A dobra efetiva é publicada por `feriado_em_dobra` e `_feriado_dobra_no_dia`. `app/ponto/motor_calculo_v2.py:1045`, `app/ponto/motor_calculo_v2.py:4091`.
 - O DIFF interno confronta motor e calculador, excluindo rubricas recusadas. `app/ponto/management/commands/diff_calculador.py:589`. O delta entre árvores exige a coleta externa com insumos idênticos [nao verificado].
 
-## 19/12 05:45 · sessao 43e43092348d · - · - · origem=Ronald (tmux)
-
-B4 pode ser observado sem lavrar:
-
-- `pendencia_credito`, `parcelas_referencia` e `credito_com_autoridade` são publicados em `app/ponto/juiz_batida.py:1111-1131`. Referência vazia deixa o crédito desconhecido.
-- O crédito histórico é a soma de `parcela['referencia']['trabalhado']` das parcelas `creditada=True`. O motor gera essas parcelas em `app/ponto/motor_calculo_v2.py:2950-2984` e entrega o crédito final em `portador.minutos_trabalhados`, em `:3002-3017`. Compare os valores observados para distinguir perda integral e parcial.
-- O trabalho normal que chega à lavra é somado por jornada em `app/ponto/services/dia_pago.py:195-210`. Compare adicionalmente a soma de todas as parcelas de referência ao trabalho normal observado no mesmo dia.
-- `rubricas_por_dia` publica a recusa em `app/ponto/calculador/alimentacao.py:601-617`. O DIFF considera recusa a ausência da rubrica ou `bool(rubrica.nao_decide)` em `app/ponto/management/commands/diff_calculador.py:444-467`. A ausência exige registro separado de eventual perda financeira.
-- `InsumosDoDono` permite agrupar pelo dono usando a lista de cadastro × realidade já produzida pelo motor, conforme `app/ponto/management/commands/e6_oraculo.py:113-196` e `app/ponto/management/commands/diff_calculador.py:459-466`.
-- O DIFF local compara motor e calculador, exclui rubricas cegas e apresenta deltas em horas, conforme `app/ponto/management/commands/diff_calculador.py:568-623`. O contraste main × f11 exige coleta das duas árvores.
-
-Incidências reais e deltas da sombra [nao verificado].
-
-_4836 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4837 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
