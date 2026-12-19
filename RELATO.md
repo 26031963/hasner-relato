@@ -808,6 +808,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:35 B3-SOLTA-INSTAVEL volta_p8b LARGOU 23:35:00, carga 4.79/12.83/13.26. A porta antiga exigia zero sombra, e havia sombra de 1 CPU viva; a nova exige nenhum teste local e carga abaixo de 8 por 30 s, prazo 00:25 com PAREI. Nenhum job morto, teto e assercao intactos; a espera antiga sai sozinha (volta_p8b/lanca_b.sh)
 - 23:36 ESMERIL-DA-FABRICA volta_a10 armada: larga pelo rc=0 de logs/B3-SOLTA-INSTAVEL/pouso_*/r.rc, junta a main, volta, verificador e inteira; prazo 19/12 12:00 com PAREI
 - 23:38 colhido PISTA-PESO construtor_c6/r.rc (23:38 rc=0): verde pelo construtor, 464 linhas de producao e selo de 762; c6 9aecba1f7 na copia; verif_c6 e prova_c6 (16 mutantes) armados atras da B3, que mede tempo de selo
+- 23:48 colhido INTERVALO-PRE-ASSINALADO-CONTRATO custo_f2/r.rc (23:48 rc=0): sonda de custo na sombra inteira, controle integral, falhas 0; numeros em logs/intervalo_custo_f2.out, a leitura das lacunas vem depois da volta_p8b
+- 23:49 colhido DIA-DA-BATIDA-JUIZ-UNICO override_f17/r.rc (23:49 rc=0): alcance medido na sombra, numeros em logs/override_sem_celula_f17.out; entra no brief do construtor_f18
+- 23:49 colhido AVISO-ABONO-EM-DIA-TRABALHADO inteira_p2/r.rc (23:49 rc=1): 221 falhas em 20725, todas de ambiente (Chromium sem carregar, conexao do banco vencida); srv-glpi levou 12458 s contra 1316 s na pista3. Nenhuma assercao da obra. Junta a main c4a379f9b = 87de3f068, inteira_p3 no ar
+- 23:51 PISTA srv-glpi doente: os 6 jobs terminados que ela lista deram rc=1 e um roda desde 20:49; rc=1 vindo dela se separa por motivo antes de virar defeito de obra. Vai como medida de antes da PISTA-PESO
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
