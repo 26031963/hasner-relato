@@ -1766,6 +1766,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: classe_s1 -> Codex leitura
 - 16:46 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1: construtor_pd2, o lote do painel situacional passa a cobrar a mesma acao do painel
 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_pd2 -> Codex construtor
+- 16:49 colhido COMPETENCIA-PAGA-UM-JUIZ classe_s1/r.rc (16:48 rc=0): mesma classe, nao (f20 era corrida entre consulta e escrita; s1 e texto em branco aceito como motivo); o laco nao dispara
+- 16:49 PUXADA COMPETENCIA-PAGA-UM-JUIZ -> vaga 2: construtor_s2, motivo em branco nao abre a guarda da lavra, nas tres portas e nos dois comandos
+DESPACHO COMPETENCIA-PAGA-UM-JUIZ: construtor_s2 -> Codex construtor
+- 16:50 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pd2/r.rc (16:49 rc=0): o lote pergunta ao mesmo juiz de permissao do painel; teste ganha o staff sem a acao e a prova de que a recusa nao coleta. Recorte com 3 mutantes e volta na pista, verificador depois
+- 16:51 colhido VINCULO-DE-HOJE-FORA-DO-CENSO leitura_rec2b/r.rc (16:50 rc=0): o diagnostico dos fantasmas cabe em fatia sem dinheiro; o ranking de HE muda totais por ciclo e vai separado
+- 16:51 colhido VINCULO-DE-HOJE-FORA-DO-CENSO leitura_rec2a/r.rc (16:51 rc=0): piso do espelho e lista do fechamento, em leitura
+DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_rf1 -> Codex construtor
 - 15:13 colhido ABONO-LE-O-CATALOGO verif_a8g_c/r.rc (15:11 rc=0): bloqueia 1, o mesmo da parte b (a semente cria atraso e saida antecipada numa combinacao que a admissao nova recusa). Triagem procedente
 - 15:13 ABONO-LE-O-CATALOGO a9 num brief so: trava dos donos nas tres portas de ferias e semente compativel. DECIDIDO PELA LEI PRINCIPIO 7b e contrato da a8 secao 1 item 4 ("os consumidores herdados conservam o modo atual de leitura"): palavra do dia e lista de faltas que leem o efeito vigente em dia ja lavrado vao a fila, porque a main ja faz igual e a troca mexe no 8792 do TXT | contestavel. PUXADA ABONO-LE-O-CATALOGO -> vaga 1, parte assim que a medicao de tempo da volta_j3b acabar, para nao disputar CPU com ela
 - 15:11 colhido APP-MENSAGENS-MSG-0 construtor_d2/r.rc (15:10 rc=0): 4 arquivos, diff lido e conforme o brief; testes ainda nao rodados. Cadeia recorte_d2 (controle, RED e 8 mutantes), volta_d2 e verif_d2 parte depois da volta_j3b. Saldo registrado pela D6: envelope novo de justificativa cuja origem historica ja encerrou segue vivo
