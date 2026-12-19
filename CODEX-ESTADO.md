@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 08:26** · publicado em **19/12/2026 08:26** (UTC-3)
+> Ultima resposta processada: **19/12/2026 08:28** · publicado em **19/12/2026 08:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 08:28 · sessao 993904561985 · - · - · origem=Ronald (tmux)
+
+**B5 — Herdado, com ampliação do universo de zero; bloqueia enquanto não houver prova pelo caminho real.**
+
+A main já tinha a conversão deliberada de zero em `None`, preservando a distinção de lavraturas anteriores à migration 0068. O diff x3 mantém o leitor, mas passa a excluir SUPRIME dos três mapas. A ausência de `.git` impede verificar diretamente a identidade da main. Prova pelo diff fornecido e pela cópia. `app/relatorios/cartao_pela_celula.py:158-162,189-199`, `app/ponto/migrations/0068_diapago_minutos_abonados_diapago_minutos_previstos_and_more.py:14-24`, `app/ponto/services/dia_pago.py:425-440`.
+
+- x5 mede 273 dias INSS com previsto positivo na 10, 253 na 11, 257 na 12, zero na 01. Respectivamente 18, 16, 16 e 15 referências de colabs por tipo, sem deduplicação. Todas abertas. Os 299 minutos de realizado do INSS na 12 provam ocorrência batida. Quantidade de recortes com previsto integralmente zero e divergência do cartão [nao verificado].
+- A porta real de recorte lavrado é o PDF de rescisão. A outra entrada é competência inteira sem mensal disponível. O recorte comum segue o espelho. x5 não mede rescisões, ausência de fechamento nem tempo entre alteração do cadastro e relavra. `app/relatorios/pdf_espelho.py:188-192,239-243`, `app/ponto/services/espelho.py:1369-1372`, `app/relatorios/cartao_pela_celula.py:27-34,55-71,337-377`.
+- Cura mínima precisa reconhecer zero testemunhado pela ata e pelo derivador existente, preservando `None` de origem desconhecida. Simples troca de truthiness por `is not None` seria falha, pois as somas já normalizam zeros. `app/ponto/services/dia_pago.py:587-607,802-850`, `CLAUDE.md:11-16,162-166`.
+- RED pela porta de rescisão, SUPRIME lavrado de 660 minutos, 300 trabalhados, mudança posterior do cadastro para ABONA. Previsto 0h e saldo +5h, em vez de 11h/−6h. Acrescentar caso SUPRIME sem batida, distinguindo dia apurado zero de dia sem ata e da lavratura legada. A eliminação da chave de previsto também pode eliminar a própria linha diária, pois a lavra só cria linhas dos mapas ou dos demais produtores. `app/ponto/services/dia_pago.py:318-323,365-390`, `app/relatorios/cartao_pela_celula.py:382-392`.
+
+**B6 — Recusa decidida na main; bloqueia a prova D7, não exige cura de produção.**
+
+`LASTRO-FAIXA-SEM-DEFAULT` exige faixa explicitamente nomeada. O teste injeta uma faixa e cria diretamente uma ausência, contornando a porta normal. `app/docs/BACKLOG.md:2254`, `app/ponto/precedencia.py:55-90,104-109`, `app/ponto/services/ausencia.py:75-82,418-420`, `app/ponto/tests/test_abono_le_catalogo.py:59-67`.
+
+- x5 tem 26 tipos ativos e todos estão na tabela de faixas. Zero ativos sem faixa. `troca_de_posto` está inativo. Os três códigos usados sem efeito vigente possuem faixa histórica. `app/ponto/precedencia.py:55-90`.
+- Cumprir D7 criando `declaracao_acompanhante_sem_ab` pela tela de teste. O código possui faixa declarada e está ausente da semente. Lançar pela porta real e provar v5 660/660 previsto/abono, v6 DESCONTA 660/0, edição SUPRIME 0/0, batidas conservadas na ata e segunda passada idempotente. `app/ponto/precedencia.py:69-74`, `app/ponto/migrations/0052_seed_tipoausencia.py:10-26`, `app/ponto/views_tipos_ausencia.py:83-94`.
+- A lacuna de cadastrar um tipo ativo sem faixa já está na fila `LASTRO-GUARDA-NO-CADASTRO`. `app/docs/BACKLOG.md:3439`. Não ampliar a obra para resolvê-la.
+
+**B7 — Regressão, bloqueia.**
+
+O predicado a3 aceita qualquer ausência SUPRIME com mapa de previsto zero. A grade já transformava folga coberta em ausência, logo existe caminho de produção. A main não tinha causa `afastado`, conforme x3. `app/folha/causas.py:28-37,80-89,162-164`, `app/escala/utils.py:1332-1345`.
+
+- x5 mede zero ocorrência de `feriado_folga` nas quatro competências. INSS possui 184 dias com DiaPago e previsto zero na 11, 166 na 12, mas esses zeros não identificam folga original nem o restante da janela. Número de causas indevidas [nao verificado].
+- Cura em `_afastado`, exigir ao menos uma ausência SUPRIME com `minutos_previstos` original positivo, mantendo a exigência do mapa zerado e a precedência da órfã. RED folga coberta 0 → `sem_escala`; com órfã → `sem_previsao_escala`; SUPRIME 660 → `afastado`. Cobrir legado e parcial, fotografia e ao vivo. `app/folha/causas.py:28-37,80-89,162-164`.
+
+**Filas**
+
+- F2: duplicação e falta de data sem produtor na grade normal, que percorre uma data por vez e cujo modelo impõe unicidade. Fila de estrutura ou improcedente como defeito de produção. `app/escala/services/leitor_celula.py:487-576`, `app/escala/models.py:1994`.
+- F3: estrutura herdada, autoridades paralelas ainda usam o efeito vigente. Fila, sem segunda derivação na a4. `app/ponto/services/fechamento.py:917-938`, `app/ponto/services/dia_decidido.py:522-527`, `app/ponto/services/espelho.py:1128-1130,1338-1349`.
+- F4: imprecisão visual, fila. O mapa do retrato já agrupava `indeterminado` e `sem_furo` na categoria de legenda imprecisa, e D4 exige esse mesmo destino para `afastado`. `app/folha/retrato_folha.py:292-295,384`, `app/ponto/services/fechamento_lista.py:125-134`, `app/templates/ponto/fechamento.html:200`.
+- F1 adicional: `ABONO-PARCIAL-TETO` está expressamente fechada sem obra, com medida histórica de 8 colabs, 7 dias e 1942 minutos destinados ao DP. `app/docs/BACKLOG.md:2312`.
+
+Referências de decisão: `CLAUDE.md:158-179`, `app/docs/LEIS.md:75,124,159`. Perguntas de lei relativas a B5–B7: 0.
+
+## 19/12 08:27 · sessao 84e2991fee62 · - · - · origem=Ronald (tmux)
+
+**B1 — parcialmente procedente.** A semente histórica contém SUPRIME nos três tipos, mas a autoridade vigente consulta o cadastro. A sonda x5 confirma saída antecipada, suspensão e atraso como DESCONTA. O ajuste cadastral já está realizado em produção. A divergência da semente e seu fallback pertencem à fila existente. `app/ponto/catalogo/ausencias.py:89-91,240-296`, `app/docs/BACKLOG.md:1486,2831`.
+
+- Atraso está decidido pela L-084 e O288, que expressamente determinam desconto em minutos nas duas pontas. `app/docs/LEIS.md:118`, `app/docs/BACKLOG.md:1771`.
+- SUPRIME parcial elimina toda a jornada na a3, regressão do derivador perante a main reproduzida pelo x3. A porta aceita a combinação atualmente, embora x5 mostre zero ocorrências. Recusar a combinação na origem até correção do cadastro. A lei define SUPRIME para o dia, com cobertura parcial preservada pelo D6. `app/ponto/services/dia_pago.py:429-440`, `app/ponto/turnos.py:2673-2690`, `app/ponto/views_tipos_ausencia.py:64-83`, `CLAUDE.md:174-177`.
+- RED de saída antecipada DESCONTA, previsto 660, realizado 600, abono zero, prontidão 91%. Main, 660/600/60/100%. A combinação SUPRIME parcial deve receber recusa explícita. `app/ponto/services/dia_pago.py:429-440`, x3.
+- 8069 soma atraso e saída antecipada. A 8792 inclui datas dos tipos DESCONTA inclusive parciais. DSR depende dos previstos e faltas do motor, sem evento próprio no TXT. O cadastro vigente já produz essas consequências. Valores efetivos [nao verificado]. `app/folha/export.py:169-185,215-221,400-416,463-474,851-855`, `app/ponto/services/fechamento.py:915-938,964-970`, `app/ponto/motor_calculo_v2.py:2886-2913`.
+
+**B2 — procedente.** A main abonava ausência sem chave. A a3 transforma efeito nulo em abono zero. A recusa da lavra, explícita e transacional, deve preservar a ata anterior. `app/ponto/services/dia_pago.py:429-435`, `app/ponto/services/cartorio.py:814-815`, x3, `CLAUDE.md:21-27,162-177`.
+
+X5 registra seis ocorrências históricas sem catálogo, quatro `atestado_medico`, uma `obito`, uma `outros`. Os três códigos têm faixa histórica, portanto passam pela guarda de faixa. Zero linhas None nas competências 10, 11, 12 e 01 da sonda. Status, colabs, dias e entrega das seis ocorrências [nao verificado]. A fila anterior já destinava a divergência herdada ao DP. `app/ponto/precedencia.py:73-75,312-329`, `app/docs/BACKLOG.md:2093`, x5.
+
+RED de inativação pela tela após ata ABONA de 660 minutos. A relavra deve recusar com motivo e conservar ata, impressão e abono de 660. Não aproveitar `TipoSemFaixa` para um código que tem faixa. O lote dispõe de tratamento explícito de recusas por colaborador. `app/ponto/views_tipos_ausencia.py:57-86`, `app/ponto/models.py:612-613`, `app/ponto/services/cartorio.py:1295-1301,1388-1402`, `app/ponto/management/commands/processar_cartorio.py:68-79`.
+
+**F1 — saldo herdado.** A ausência parcial ABONA continua abonando todo o descoberto. A falta literal segue fora do universo pela decisão D6. A obra ABONO-PARCIAL-TETO já foi encerrada com lista ao DP em 13/12, medindo 8 colabs, 7 dias, 1942 minutos. Qualquer reabertura requer medida da função real. `app/ponto/services/dia_pago.py:425-440`, `app/ponto/services/efeito_ausencia.py:19-23,46-61`, `app/docs/BACKLOG.md:2312`.
+
+**perguntas de lei: 0.**
+
+Identidade Git [nao verificado], pois a cópia disponibilizada não contém repositório Git. Comparação da main efetuada pelo trecho removido no x3 e pelo código aberto da cópia.
 
 ## 19/12 08:26 · sessao 894cddac3d86 · - · - · origem=Ronald (tmux)
 
@@ -2264,176 +2320,4 @@ with transaction.atomic():
 
 [truncado em 20000 de 33593 caracteres]
 
-## 19/12 06:51 · sessao 4592ff615124 · - · - · origem=Ronald (tmux)
-
-A sonda deve executar a candidata sobre uma conexão de produção somente leitura, utilizando:
-
-- `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True, retornar_objeto=True)` para a apuração financeira real. `app/ponto/services/fechamento.py:648-672,991-994,1383-1389`.
-- Observação do escritor `_materializar_fecho_com_aviso` e da composição histórica, comparando certificados pelas PKs ordenadas, dias, marcos, teto e vão. `app/ponto/turnos.py:1178-1182,1942-1990`.
-- Reapresentação da tentativa após retirar sua PK original da carga em memória. `app/ponto/turnos.py:3182-3208,3268-3295`.
-- Competências delimitadas pelo corte de cada empresa e universo financeiro definido pelo escritor. `app/ponto/janelas.py:66-69`, `app/ponto/services/fechamento.py:505-566`.
-- Conferência dos registros históricos e vigentes de exportação. `app/folha/models.py:75-102`, `app/folha/export.py:310-321,668-706`.
-
-O script completo foi encaminhado ao agente principal. Execução, incidência em produção e diferenças efetivamente exportadas [nao verificado]. Nenhum arquivo foi criado, editado ou apagado.
-
-## 19/12 06:50 · sessao 8b98effaab3e · DIA-DA-BATIDA-JUIZ-UNICO · censo · origem=Code
-
-RESUMO: achado | fatia livre ja: nenhuma | perguntas de lei: 0 | proximo: preparar PROPOSITOR e liberar os dois selos compartilhados | onde: app/core/tests/test_medida_turno_do_par.py:229,287,543-550
-
-## 1. Resultado do censo
-
-Os 16 sítios fora do motor estão distribuídos em dez arquivos. O corte de 18/12 às 14:10 continua vigente e exige a baixa efetiva da dívida. (`app/ponto/tests/test_contract_no_batida_date.py:172-345`, `app/docs/CORTES.md:751-757`)
-
-**Achado de concorrência:** além da catraca J, existe uma segunda catraca que registra as ocorrências de derivação do dia e exige a atualização do registro no mesmo commit da cura. Os dois arquivos de teste estão em voo na MOTOR-LE-O-TURNO. O segundo também está na INTERVALO. Isso impede uma fatia integralmente independente neste momento. (`app/core/tests/test_medida_turno_do_par.py:200-237,258-295,518-550`, anexo x_3)
-
-O hash foi recebido como premissa. A cópia está sem metadados Git acessíveis. HEAD, execução dos testes e impacto atual em produção [nao verificado]. [nao verificado]
-
-### Autoridades disponíveis
-
-| Pergunta | Autoridade existente |
-|---|---|
-| A que dia pertence cada PK? | `dia_das_batidas` (`app/ponto/turnos.py:3027-3054`). |
-| A que dia pertence esta batida ou tentativa? | `dia_do_turno_da_batida` (`app/ponto/turnos.py:3070-3096`). |
-| A que dias pertencem estas PKs de vários colaboradores? | `dias_das_batidas_identificadas` (`app/ponto/turnos.py:3057-3062`). |
-| Quais batidas compõem os turnos deste dia? | `batidas_do_dia_turno` (`app/ponto/turnos.py:3416-3444`). |
-| Qual o dia, estado e composição de cada turno? | `turnos_do_colab` e `Turno.data_turno` (`app/ponto/turnos.py:43,1864`). |
-| Quais dias um salvamento afetou? | `julgamento_do_salvamento`, `dias_do_salvamento` (`app/ponto/turnos.py:3246-3292`). |
-| Qual dia o motor atribuiu ao período já apurado? | `ResultadoMes.dia_da_jornada[id(periodo)]` (`app/ponto/motor_calculo_v2.py:313,3011`). |
-
-A carga de `dia_das_batidas` considera o histórico apurável, células, vínculos e DNA. Chamar uma vez por batida repetiria esse trabalho. Existe carga em lote com compartilhamento do julgamento. (`app/ponto/turnos.py:3140-3235,3295-3385`)
-
-## 2. Os 16 sítios
-
-Os REDs abaixo são especificações de casos sintéticos pela regra. Quando há teste já escrito, indico sua localização. A ocorrência desses casos na frota atual permanece [nao verificado]. [nao verificado]
-
-### Fatia A — `disputa_emissao.py` (2)
-
-**1. `app/chamados/services/disputa_emissao.py:810` — dia da entrada**
-
-- **Pergunta.** A entrada pertence ao par que resolve o chamado? Lê o dia civil mediante `localtime(...).date()`. O núcleo já entregou o turno, seu `data_turno` e seu `cross_meianoite`. (`app/chamados/services/disputa_emissao.py:786-813`, `app/ponto/turnos.py:319-331`)
-- **Destino.** Cobrança. Alimenta `motivo_fora_da_fabrica` e os emissores de regularização. (`app/chamados/services/disputa_emissao.py:881-894,1192,1219`)
-- **RED.** Escala noturna D 23:50–D+1 07:50, E D+1 00:02, S D+1 07:50. O turno pertence a D, embora ambas as batidas tenham data civil D+1. O teste atual da função deixa de reconhecer a virada. (`app/ponto/turnos.py:255-331`, `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-123`)
-- **Custo e ciclo.** Zero consultas adicionais para ler o turno existente. A função já importa localmente `turnos_do_colab`. (`app/chamados/services/disputa_emissao.py:802-813`)
-
-**2. `app/chamados/services/disputa_emissao.py:811` — dia da saída**
-
-- **Pergunta.** A saída fecha o turno denunciado na data de referência? Lê o dia civil localizado da saída. A autoridade sobre o dia da jornada é `t.data_turno`. (`app/chamados/services/disputa_emissao.py:811-813`, `app/ponto/turnos.py:319-331`)
-- **Destino.** A mesma decisão de cobrança do sítio 1, inclusive a causa `turno_fechado_na_virada` apresentada pelo leitor do painel. (`app/chamados/services/disputa_emissao.py:881-894`, `app/chamados/services/pergunta_no_app.py:176`)
-- **RED.** Noturno D 19:00–D+1 07:00, par completo nessas horas. O predicado civil também absolve a referência D+1. O par pertence a D. O chamado de D+1 precisa ser julgado pelo seu próprio fato. Controle de par completo e de intervalo que cruza meia-noite já existe. (`app/chamados/tests/test_cross_meianoite_nucleo.py:30-52`, `app/ponto/turnos.py:319-331`)
-- **Custo e ciclo.** Os dois sítios devem aproveitar a mesma leitura do turno. O predicado envolve também a duração máxima de 26 horas. (`app/chamados/services/disputa_emissao.py:803-813`)
-
-**Cuidado da fatia.** `cross_meianoite` no juiz compara o dia da saída com o `data_turno`. Por isso, sua semântica abrange inclusive o RED da entrada atrasada depois de meia-noite. (`app/ponto/turnos.py:329-331`)
-
-### Fatia B — `escala/utils.py` (1)
-
-**3. `app/escala/utils.py:1965` — destino da sobra**
-
-- **Pergunta.** Em qual linha da grade deve cair uma marca ainda não consumida? `locs[_k][0]` já foi localizado, e `.date()` obtém a data civil. (`app/escala/utils.py:1452,1960-1983`)
-- **Autoridade.** `dia_das_batidas` responde quem reclama a PK, inclusive quando nenhum turno a reclama. A grade já dispõe de turnos julgados na pré-passagem e posteriormente com sua própria ata. (`app/ponto/turnos.py:3027-3054`, `app/escala/utils.py:1584-1604,2029-2049`)
-- **Destino.** Tela, cobrança e indiretamente dinheiro. A sobra ocupa `I` ou entra em `orfas`, participa dos overlays, da ata e do veredito consumido pelo cartório. (`app/escala/utils.py:1970-2001,2033-2049,2061-2067`)
-- **RED.** Cadastro D 23:50–D+1 07:50, marcas 00:02 e 07:50 de D+1 ainda sobrando na montagem. Se reclamadas pelo turno D, seu destino é D. Uma marca realmente sem reclamante segue no dia em que ocorreu. Cobrir também a segunda madrugada, D+2, do exemplo já selado. (`app/ponto/tests/test_instrumentos_dia_do_turno.py:137-148`, `app/ponto/turnos.py:3030-3034`)
-- **Custo e ciclo.** Aproveitar o julgamento da pré-passagem e compatibilizá-lo com a ata desta montagem. A carga histórica importa `escala.utils.marcos_dna_periodo`. Há risco de dependência circular e de ler a ata anterior se simplesmente for feita nova consulta. (`app/ponto/turnos.py:3148-3149,3220-3225`, `app/escala/utils.py:2013-2049`)
-
-### Fatia C — `folha/export.py` (1)
-
-**4. `app/folha/export.py:518` — férias com batida**
-
-- **Pergunta.** Qual dia entra no cruzamento férias × batida que retém o colaborador? Usa data civil localizada. (`app/folha/export.py:478-530`)
-- **Autoridade.** A função já consulta `dia_das_batidas` para publicar separadamente o dia do turno das marcas retidas. O juiz do dia responde a esse segundo campo. O cruzamento físico entre instante trabalhado e período de férias possui semântica própria descrita na função. (`app/folha/export.py:478-494,517-530`)
-- **Destino.** Retenção do TXT, tela administrativa e retrato da folha. (`app/folha/export.py:910-911,999-1009`, `app/folha/retrato_folha.py:1286,1314-1315`)
-- **Caso discriminante.** Férias começam D+1. Plantão D 19:00–D+1 07:00, E19:00/S07:00. A saída ocorreu fisicamente nas férias, mas pertence ao turno D. A L-085 atribui a jornada a D. O comportamento da retenção diante dessa distinção precisa ser preservado ou demonstrado pelo teste da regra específica de férias. Os testes existentes cobrem presença, ausência, cancelamento e competência, mas a prova de equivalência na virada está [nao verificado]. (`app/docs/LEIS.md:119`, `app/folha/tests/test_ferias_com_batida.py:74-102`)
-- **Custo e ciclo.** Hoje há carga de batidas por colaborador e consulta do juiz quando existem marcas retidas. A carga em lote por PK está disponível. O import do juiz já está dentro da função. (`app/folha/export.py:501,516-528`, `app/ponto/turnos.py:3057-3062`)
-
-### Fatia D — `ponto/calculador/nucleo.py` (2)
-
-**5. `app/ponto/calculador/nucleo.py:141` — `_e.date()`**
-
-- **Pergunta.** Qual a chave diária do segmento de trabalho quando o terceiro elemento do par está ausente? Lê `.date()` diretamente do instante recebido. (`app/ponto/calculador/nucleo.py:110-159`)
-- **Autoridade.** O terceiro elemento já transporta o dia da jornada, proveniente do mapa do resultado. Com apenas dois datetimes, o núcleo puro não possui identidade da batida nem cadastro suficiente para consultar o juiz. (`app/ponto/calculador/nucleo.py:135-141`, `app/ponto/calculador/alimentacao.py:87-102,129-168`)
-- **Destino.** Rubricas por dia do calculador, releitura do período e DIFF. (`app/ponto/calculador/alimentacao.py:518-524`, `app/ponto/calculador/periodo.py:350`, `app/ponto/management/commands/diff_calculador.py:448`)
-- **RED existente.** Plantão 22/09 18:53–23/09 07:00, intervalo 01:00–02:00. Os 667 minutos trabalhados e 60 de pausa pertencem a 22/09. Sem o dia fornecido, o núcleo divide a jornada em 367 e 300 minutos, em dias diferentes. (`app/ponto/tests/test_e6_oraculo_julga_impar.py:151-185`)
-- **Custo e ciclo.** Zero consultas se o leitor receber o dia já julgado. Introduzir ORM dentro do núcleo puro criaria dependência nova da alimentação. (`app/ponto/calculador/nucleo.py:22-25,42`, `app/ponto/calculador/alimentacao.py:518-524`)
-
-**6. `app/ponto/calculador/nucleo.py:241` — `tu[0].date()`**
-
-- **Pergunta.** Qual dia recebe o grupo que o oráculo reconstruiu a partir de timestamps? Lê o atributo `.date()` do primeiro instante. (`app/ponto/calculador/nucleo.py:224-258`)
-- **Autoridade.** Nenhuma resposta exata para a entrada dessa função quando ela recebe somente timestamps. `dia_das_batidas` responde mediante identidade, colaborador e cadastro, dados que precisam chegar pela alimentação. (`app/ponto/calculador/nucleo.py:42,109-110,241`, `app/ponto/turnos.py:3027-3054`)
-- **Destino.** Diagnóstico E6 e caminho alternativo do DIFF. O E6 completo já tem retirada autorizada depois do comboio INTERVALO/TOLERANCIA. (`app/ponto/management/commands/e6_oraculo.py:153`, `app/ponto/management/commands/diff_calculador.py:361,448`, `app/docs/BACKLOG.md:2904-2905`)
-- **RED.** Dois dias de cadastro noturno 23:50–07:50. E/S na madrugada D+1 00:02–07:50 e D+2 00:10–07:50. A resposta do juiz é D=468, D+1=460, D+2=0. O agrupamento pela primeira marca civil desloca as duas jornadas. (`app/ponto/tests/test_instrumentos_dia_do_turno.py:137-148`)
-- **Custo e ciclo.** O caminho puro pode receber a resposta sem consulta própria. A migração ou retirada dos chamadores que usam entrada sem dia merece censo conjunto com APOSENTA-ORACULO. (`app/ponto/calculador/nucleo.py:109-159,224-258`, `app/docs/PROMPTS.md:3766`)
-
-O teste de compatibilidade ainda exige que pares de dois elementos funcionem. A eliminação do fallback precisa considerar esse contrato. (`app/ponto/tests/test_e6_oraculo_julga_impar.py:185-192`)
-
-### Fatia E — `ponto/janelas.py` (1)
-
-**7. `app/ponto/janelas.py:96` — competência fechada**
-
-- **Pergunta.** Quais competências precisam estar abertas para permitir a escrita? Lê `localtime(timestamp).date()` e consulta também `data_turno` quando diferente. (`app/ponto/janelas.py:87-104`)
-- **Autoridade.** `dia_do_turno_da_batida` já chega pelo flip e o dia declarado da pergunta chega pela materialização. Nenhuma função de dia responde sozinha à guarda das duas competências. (`app/ponto/services/flip_batida.py:38-45`, `app/chamados/services/materializacao.py:925-931`)
-- **Destino.** Bloqueio de escrita, materialização de resposta, flip e tela de recusa. Também é chamada pela lavra da foto de folgas. (`app/ponto/registro_batida.py:205-210`, `app/chamados/services/materializacao.py:928-930`, `app/escala/management/commands/lavrar_foto_folgas.py:95`)
-- **Caso discriminante já selado.** Corte 21, turno do dia 20, saída às 02:00 do dia 21. O escritor deve recusar quando qualquer uma das duas competências estiver fechada. Existe teste explícito para os dois meses. (`app/ponto/tests/test_dia_batida_leitores_c4.py:19-39`)
-- **Custo e ciclo.** Atualmente, até duas consultas de fechamento, mais eventual leitura do corte da empresa. O módulo declara finalidade de baixo acoplamento. Inserir nele a carga histórica do juiz sem necessidade seria uma regressão de custo e dependência. (`app/ponto/janelas.py:1-7,48-64,94-104`)
-
-**Decisão da fatia:** substituir a consulta dupla por somente `data_turno` viola um teste existente. Não há prova de que o sítio inteiro seja apenas baixa de registro. (`app/ponto/tests/test_dia_batida_leitores_c4.py:19-39`)
-
-### Fatia F — `ponto/propositor.py` (1)
-
-**8. `app/ponto/propositor.py:364` — completude posicional**
-
-- **Pergunta.** Quais marcas alimentam o teste da completude deste dia? Carrega D−1/D/D+1 e conserva pela data civil localizada. (`app/ponto/propositor.py:341-368`)
-- **Autoridade.** `dia_das_batidas`, para recortar as marcas pela jornada atribuída. `primeiro_furo_posicional` continua responsável pela completude. (`app/ponto/turnos.py:3027-3054`, `app/ponto/propositor.py:277-338`)
-- **Destino.** Cobrança. O reconciliador usa o booleano para vetar uma representação de turno aberto quando todos os dias correspondentes estão completos. (`app/chamados/reconciliador.py:84-117`)
-- **RED proposto.** Cadastro D−1 18:00–D 02:00, cadastro D 09:00–13:00. Batidas nas quatro pontas. A saída 02:00 pertence a D−1. Para D, a posição recebe 09:00 e 13:00 e declara completo. O filtro civil recebe três marcas e o teste posicional de jornada curta recusa a completude. A execução do caso integral com o juiz real está [nao verificado]. (`app/ponto/propositor.py:307-309,357-368`, `app/ponto/turnos.py:3105-3114`)
-- **Custo e ciclo.** A consulta atual de marcas é uma seleção ORM da vizinhança. O juiz exige carga histórica, que deve ocorrer uma vez por julgamento. Import local de `ponto.turnos` mantém a dependência no coletor. Ciclo efetivo [nao verificado]. (`app/ponto/propositor.py:346-364`, `app/ponto/turnos.py:3140-3235`)
-
-### Fatia G — `ponto/services/cartorio.py` (1)
-
-**9. `app/ponto/services/cartorio.py:1428` — início de adesão**
-
-- **Pergunta.** Desde qual dia o colaborador está em operação? Lê a data civil da primeira batida viva da vida. (`app/ponto/services/cartorio.py:1419-1434`)
-- **Autoridade.** `dia_do_turno_da_batida(c, _p)` responde o dia atribuído àquela mesma primeira marca. (`app/ponto/turnos.py:3070-3096`)
-- **Destino.** Cobrança e lavratura da célula. O valor entra como `em_operacao_desde` no supra-juiz, que decide `pre_adocao`. (`app/ponto/services/cartorio.py:1735`, `app/ponto/supra_juiz.py:314,385,505`)
-- **RED.** Primeiro plantão cadastrado em D 23:50–D+1 07:50, primeiras marcas da vida E00:02/S07:50 em D+1. O juiz atribui D. A adesão civil deixa D anterior à adoção e pode impedir a cobrança de seus marcos faltantes. (`app/ponto/turnos.py:255-331`, `app/ponto/supra_juiz.py:314,385`)
-- **Custo e ciclo.** Hoje uma consulta `.first()`. O juiz acrescenta a carga histórica. A rodada deve compartilhar essa resposta quando já tiver a geometria disponível. O cartório já depende das autoridades de `turnos` em import local. (`app/ponto/services/cartorio.py:1426-1428,1458-1459`, `app/ponto/turnos.py:3140-3235`)
-
-### Fatia H — `ponto/services/credito_parcial.py` (1)
-
-**10. `app/ponto/services/credito_parcial.py:77` — dia do período para crédito**
-
-- **Pergunta.** A qual dia pertence o atraso deste período? Usa `localtime(p.entrada).date()`. (`app/ponto/services/credito_parcial.py:73-88`)
-- **Autoridade.** `resultado.dia_da_jornada[id(p)]`, já disponível no único chamador produtivo encontrado de `atraso_por_dia`. O período isolado recebido pela função não transporta o mapa. (`app/ponto/services/fechamento.py:1261-1268,1478`)
-- **Destino.** Dinheiro direto. O crédito usado reduz `FechamentoMensal.horas_atraso` e os mapas chegam à lavratura do DiaPago. (`app/ponto/services/fechamento.py:1265-1268,1465-1466`, `app/ponto/services/dia_pago.py:293-298`)
-- **RED.** Cadastro D noturno, segmento que retorna do intervalo em D+1 pertencente a D, 30 minutos de atraso apurados nesse período e crédito sem ponta de 30 minutos em D. Pela regra do próprio dia, sobram zero minutos de atraso. A chave civil D+1 impede o abatimento. (`app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:86-89`, `app/ponto/services/credito_parcial.py:35-51,80-102`)
-- **Custo e ciclo.** Zero consultas adicionais mediante passagem do mapa já apurado. Evitar dependência de `credito_parcial` para `fechamento`, que já o importa. (`app/ponto/services/fechamento.py:1261-1265`)
-
-### Fatia I — `ponto/services/dia_pago.py` (1)
-
-**11. `app/ponto/services/dia_pago.py:132` — fallback do dia do período**
-
-- **Pergunta.** A qual dia vai o período quando o mapa inexiste ou não contém sua identidade? Lê data civil localizada da entrada. (`app/ponto/services/dia_pago.py:109-132`)
-- **Autoridade.** Mapa `dia_da_jornada`, quando disponível. Para o período isolado sem mapa, nenhuma função existente recebe informação suficiente para determinar sua jornada com segurança. (`app/ponto/services/dia_pago.py:127-132`, `app/ponto/turnos.py:3070-3096`)
-- **Destino.** Dinheiro por dia, dobra de feriado, calendário e testemunha da exportação. Também é lido pela alimentação do calculador. (`app/ponto/services/dia_pago.py:139-155,198,250,262,276`, `app/folha/porta_export.py:108,346`, `app/ponto/calculador/alimentacao.py:379-404`)
-- **Caso discriminante escrito.** O teste de `_dia_de` fornece entrada 29/09 19:13 e mapa indicando 28/09. Com mapa exige 28/09, sem mapa exige 29/09. O fallback também é exigido quando a identidade do período falta no mapa. (`app/ponto/tests/test_o116_lavratura_le_o_dia_do_motor.py:53-76`)
-- **Achado.** A docstring atribui a ausência de mapa ao `retratar_exportada`. O corpo atual dessa porta lê grade e linhas existentes sem chamar `_dia_de` no caminho examinado. O alcance produtivo atual do fallback continua [nao verificado]. (`app/ponto/services/dia_pago.py:123-125,440-511`)
-- **Custo e ciclo.** Zero consultas pelo mapa. A recuperação mediante histórico exigiria identidade e colaborador no chamador. DiaPago já importa localmente fechamento e motor em outros caminhos, portanto não convém criar dependência de módulo adicional. (`app/ponto/services/dia_pago.py:147,127-132,478-484`)
-
-### Fatia J — `ponto/services/fechamento.py` (5)
-
-**12. `app/ponto/services/fechamento.py:253` — seleção da fatia**
-
-- **Pergunta.** Quais batidas entram na fatia de vigência e em sua borda? Usa `_data_local(b.timestamp)`. (`app/ponto/services/fechamento.py:253,384-396`)
-- **Autoridade.** `dia_das_batidas` determina o dia da jornada. A geometria física de carga já utiliza `data_local`. O sítio mistura a chave da fatia com a carga necessária para o pareamento. (`app/ponto/services/fechamento.py:253-264,384-415`)
-- **Destino.** Dinheiro do mensal e testemunha do espelho. (`app/ponto/services/fechamento.py:991,410-438`, `app/ponto/services/espelho.py:1224`)
-- **RED.** Vínculo A em D, vínculo B em D+1; plantão de A com duas marcas em D+1 00:02–07:50 reclamadas por D. Os minutos são da jornada de A. A chave civil aponta para B. Os testes existentes exigem simultaneamente conservar os limites físicos do pad e a localização UTC−3. (`app/ponto/tests/test_instrumentos_dia_do_turno.py:114-123`, `app/ponto/tests/test_composicao_de_fatias_e_total.py:291-329`)
-- **Custo e ciclo.** Aproveitar a geometria existente e julgar uma vez por lote. A chamada já usa autoridades de `turnos`, `juiz_batida` e motor. (`app/ponto/services/fechamento.py:225-227,398-415`)
-
-**13. `app/ponto/services/fechamento.py:1031` — descoberta de dia órfão**
-
-- **Pergunta.** Em quais dias há batida que nenhuma fatia visitou? Lê `localtime(...).date()`. (`app/ponto/services/fechamento.py:1030-1034`)
-- **Autoridade.** Mapa diário por PK comparado com `_dias_cobertos`. (`app/ponto/turnos.py:3027-3054`, `app/ponto/services/fechamento.py:998,1034`)
-- **Destino.** Dinheiro. Determina se haverá a passada adicional para trabalho em dia sem cobertura de vínculo. (`app/ponto/services/fechamento.py:1035-1081`)
-- **RED.** Último dia do vínculo D, E19:00/S07:00 em D+1. Jornada D já coberta, D+1 sem vínculo. A saída civil pode introduzir uma falsa candidatura a dia ór
-
-[truncado em 20000 de 31477 caracteres]
-
-_4875 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4877 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
