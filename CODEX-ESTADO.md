@@ -1,7 +1,264 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:38** · publicado em **19/12/2026 19:38** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:38** · publicado em **19/12/2026 19:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:38 · sessao d680e25726dc · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: achado | contratos 3 de 3 | dependem da a13: 7 itens | proximo: colher a13 e conferir as garantias do registro antes de abrir a etapa 3 | onde: app/docs/CORTES.md:754
+
+## 0. O corte que governa os três contratos
+
+O aval RUNNER-ORQUESTRADOR-1812-1345 recupera o objetivo da antiga fatia 3b sobre o **registro do job**, com prioridade sobre o isolamento. A construção espera o pouso do registro. A política permanece nos juízes. (`app/docs/CORTES.md:754–758`)
+
+O quadro fornecido registra 13 defeitos plantados e pegos na a13, com a volta ainda aguardando a VM. Pouso e efeito real da etapa 1 [nao verificado]. (`x_2_RUNNER.md:4–8`) [nao verificado]
+
+A divisão proposta é:
+
+| Etapa | Responsabilidade | Fundamento |
+|---|---|---|
+| 3 | Despachar, esperar, reconciliar e consumir jobs autorizados. | `app/docs/CORTES.md:754–758` |
+| 4 | Prover ambiente próprio por tentativa da volta. | `app/docs/CORTES.md:778` |
+| 5 | Prover ambiente próprio por tentativa da inteira. | `app/docs/CORTES.md:778` |
+| 6 | Desligar os leitores substituídos. | `app/docs/CORTES.md:778` |
+| 7 | Concentrar a política nos juízes. | `app/docs/CORTES.md:778` |
+
+Os contratos abaixo especificam o comportamento pretendido. Sua implementação e seus resultados permanecem [nao verificado].
+
+## 1. Etapa 3 — Orquestrador
+
+### 1.1 Objetivo e medida
+
+A sessão acorda por lei, laço, divergência ou pouso. Toda obra com passo autorizado e recurso disponível deve avançar. (`app/docs/CORTES.md:754–758`)
+
+| Indicador | Antes | Pronto proposto |
+|---|---:|---|
+| Turnos COLHE-AUTO em 99 min | 276 | Redução em janela comparável |
+| Pontos de cota em 99 min | 1,208 | Redução em janela comparável |
+| Turnos por hora | 167,27 | Abaixo da referência |
+| Pontos de cota por hora | 0,7321 | Abaixo da referência |
+| Passos elegíveis parados com vaga livre | [nao verificado] | 0 |
+| Despacho real pelo orquestrador | [nao verificado] | Pelo menos uma volta completa comprovada |
+
+Fonte dos valores e da conversão por hora: `logs/ESMERIL-DA-FABRICA/fatia3b_contrato/r.md:51`, reproduzido em x_3, e `app/docs/CORTES.md:756`.
+
+A comparação conserva fuso, régua de cota, duração, universo de sessões e carga de trabalho comparável. Registra também RETOMA-VAGA, turnos totais e acordadas. A janela original contém trabalho intercalado e 18 turnos SUB. A parcela de cota atribuída exclusivamente à colheita [nao verificado]. (`x_3_contrato_3b.md`, seção 5)
+
+### 1.2 Contrato de instrumento
+
+| Item | Contrato proposto |
+|---|---|
+| Quem chama | A sessão entrega o plano autorizado. O orquestrador consulta a ORDEM VIVA e as portas de admissão. (`bin/acorda.py:85–105,147–245`) |
+| Quem espera | O supervisor acompanha os jobs pelo registro e coleta seus resultados em segundo plano. A sessão conserva sua porta única de espera pelas decisões que exigem sua participação. (`CLAUDE.md:249–265`) |
+| Falha e limite | Preservar prazos de admissão, execução e coleta de cada instrumento. Reserva incerta, perda de identidade ou resultado contraditório impedem novo GO e devolvem divergência. (`bin/codex_admissao.py:224–295`; `bin/rc_sem_colher.py:351–411`) |
+| Medida | Veraval antes/depois, passos elegíveis parados, tempo entre elegibilidade e GO, disparos duplicados e acordadas por motivo. (`app/docs/CORTES.md:756–758`) |
+| Quem desliga | Operador autorizado pela porta de pausa. Após pouso e substituição comprovada, desligar o cron antigo da ACORDA mediante o corte vigente. (`bin/pausar.sh:48–92`; `app/docs/CORTES.md:787`) |
+
+O contrato de cinco linhas deve integrar o RELATO e passar pela conferência única prevista na PISTA antes da construção. (`app/docs/PISTA.md:175–180`)
+
+### 1.3 Entradas, saídas e estados
+
+**Entrada proposta:** obra, volta, SHA, etapa, tipo de job, identidade de seus insumos, dependências, aceites exigidos, recurso pedido, limite de espera, limite de execução e retomadas autorizadas. A política fornece a autorização e sua referência. (`app/docs/CORTES.md:748,754–758`; `bin/acorda.py:44–105`)
+
+**Saída proposta:** identidade da tentativa, resultado terminal com evidência, consumo do resultado e próximo passo autorizado, ou evento de decisão destinado à sessão. (`bin/acorda.py:109–115,215–245`; x_5, `bin/registro_job.py:1`, funções `reserva` e `termina`)
+
+| Estado | Escritor único proposto |
+|---|---|
+| Plano autorizado | Porta que autoriza a cadeia |
+| Passo aguardando, elegível, reservado, em voo, consumido ou devolvido | Orquestrador |
+| Tentativa `reservado → rodando → terminado` | `registro_job.py` |
+| Veredito e evidência | Porta competente, com publicação pelo registro |
+| Aceite RED, laudo, triagem, B3 e autorização final | Juízes e sessão conforme o rito |
+| Ocupação do recurso | Titular da reserva efetiva, incluindo os locks do recurso |
+
+Fundamento: `CLAUDE.md:26–28,212–218`; `bin/codex_admissao.py:224–295`; `bin/disjuntor.py:1678–1733,2587–2688`; x_5, `bin/registro_job.py:1`, funções `rodando`, `termina` e `_trava`.
+
+A chave lógica do despacho deve vincular obra, volta, SHA, etapa, gatilho autorizado e geração. Cada execução tem seu próprio ID de tentativa. Isso permite consumir um resultado uma vez, mesmo após reinício do supervisor. (`bin/acorda.py:215–245`; `bin/rc_sem_colher.py:351–404`)
+
+#### Morte e recuperação
+
+| Momento da morte | Ação proposta |
+|---|---|
+| Antes de GO, com prova de que o executor ficou sem nascer | Encerrar a tentativa e liberar a reserva |
+| Entre reserva e confirmação de GO | Reconciliar titular, executor e recurso antes de qualquer repetição |
+| Durante execução | Preservar a reserva enquanto houver executor, descendente ou job remoto vivo ou incerto |
+| Depois da execução, antes do resultado terminal | Recuperar o resultado da autoridade competente ou devolver divergência |
+| Depois do resultado terminal, antes do próximo despacho | Consumir o mesmo resultado de forma idempotente |
+| Depois do despacho seguinte, antes da confirmação | Reconciliar pela chave lógica e pela identidade da tentativa |
+
+Fundamento: `bin/acorda.py:147–245`; `bin/rc_sem_colher.py:735–763`; x_5, `bin/registro_job.py:1`, funções `vida`, `_pode_recuperar`, `recupera` e `executa`.
+
+#### Tratamento dos resultados
+
+- **Verde:** avançar somente após o aceite exigido pelo passo seguinte. [nao verificado]
+- **Código:** abrir cura previamente autorizada. Aplicar LAÇO antes de construtor novo quando couber.
+- **Sem vaga:** preservar a posição e reconsiderar quando houver recurso.
+- **LIMITE:** usar o motivo confirmado e somente a alternativa autorizada para o papel.
+- **Ambiente:** retomar dentro das condições autorizadas, preservando a identidade da tentativa anterior.
+- **Superado:** cancelar a cadeia correspondente, preservar a trilha e confirmar liberação dos recursos.
+- **Sem causa ou evidência contraditória:** devolver divergência.
+
+Fundamento: `CLAUDE.md:212–218,284–287`; `bin/volta_intermediaria.sh:85–109`; `bin/codex_pergunta.sh:529–535`; `app/docs/PROMPTS.md:3906–3907`; x_5, `bin/registro_job.py:1`, constante `CAUSAS`.
+
+### 1.4 Peças atuais
+
+| Destino | Peça |
+|---|---|
+| Absorve | Reserva e lançamento da ACORDA, `_registra`, `_admissao`, `_executa`, `_passagem`. `bin/acorda.py:109–245` |
+| Absorve | Publicação atômica de estado. `bin/colher_rc.py:66–85` |
+| Reutiliza | Titular, lease, confirmação de vaga, pausa e geração. `bin/codex_admissao.py:224–295`; `bin/pausar.sh:48–92` |
+| Fica | Censo, classificação mão única, triagem, LAÇO, B3 e aceites finais. `bin/mao_unica.py:254`; `bin/disjuntor.py:1678–1733,2587–2688`; `CLAUDE.md:212–218` |
+| Fica | Portas de construção, volta, verificação e inteira, durante a transição. `bin/acorda.py:85–105`; `bin/volta_intermediaria.sh:34–109` |
+| Morre após substituição | Plano textual e gatilho por zero de `r.rc`, `_plano`, `_zero`. `bin/acorda.py:44–84` |
+| Morre após substituição | Prazo contado pelo mtime do plano, reconstrução de consumo e vida por logs e `ps`. `bin/rc_sem_colher.py:351–411,465–484,576–603` |
+| Morre após substituição | Marcas manuais de colheita dos jobs absorvidos. `bin/colher_rc.py:126–168` |
+
+A etapa recebe o saldo da ACORDA-FATIA2 e da CUSTO-DE-COORDENACAO-TURNOS, conforme o corte de estoque. O cron vigente permanece até o orquestrador pousar. (`app/docs/CORTES.md:787`; `app/docs/BACKLOG.md:2409,2977`)
+
+A adaptação do despertador externo requer conferir seu consumo da decisão única. Sua implementação [nao verificado]. (`app/config/crons.py:345–347`)
+
+### 1.5 Pétrea
+
+Os pontos de contato previsíveis são:
+
+- `bin/disjuntor.py::triagem`, `b1_do_agente`, `espera_nega` e `aprovacao_do_guardado`. (`bin/disjuntor.py:699,1678,2654,4268`)
+- `bin/hook_stop_fila1.py::_prova_pid`, `_prova_arquivo`, `_prova_censo` e `_esperando_com_prova`. (`bin/hook_stop_fila1.py:715,765,867,974`)
+- `bin/codex_admissao.py::titular` e as interfaces de reserva do wrapper. (`bin/codex_admissao.py:224–295`; `bin/codex_pergunta.sh:683–793`)
+- Selos que nomeiam itens da lista fechada na base ou na candidata. (`bin/codex_pergunta.sh:338–359`)
+
+Aplica-se o rito pétreo detalhado na seção 4. A mudança de cron também toca a competência de construção da sessão Opus. (`CLAUDE.md:279–283,293–307`)
+
+### 1.6 Fatias de construção
+
+| Ordem | RED que deve existir | Mutantes que devem morrer |
+|---|---|---|
+| 3.1 Declaração e consumo do registro | Resultado de outro SHA, tentativa ou etapa é recusado. Zero sem decisão final impede avanço. | Aceitar pelo zero, pelo nome do arquivo ou pelo mtime |
+| 3.2 Reserva e recuperação | Duas passagens concorrentes produzem um GO. Queda em cada fronteira da seção 1.3. Job que dura mais de 180 s ainda abre o próximo passo. | Expirar reserva por idade, omitir gatilho da chave, ignorar lease ou geração |
+| 3.3 Cadeia autorizada | RED incorreto, laudo alheio, bloqueio, LAÇO e aceite ausente seguram o próximo elo. Mutantes executados no ponto final exigido. | Promover pelo rc, pular aceite, repetir mutantes toda volta, disparar Opus final ou pouso | [nao verificado]
+| 3.4 Acordadas e substituição | Fluxo normal segue em segundo plano. Cada exceção acorda uma vez. Falha do registro e morte sem resultado ficam visíveis. | Dois despachantes, polling pela sessão, ocultar divergência, ignorar filho vivo |
+
+Fundamento dos RED propostos: `bin/acorda.py:85–105,215–245`; `bin/rc_sem_colher.py:351–411`; `CLAUDE.md:212–218`; `.claude/skills/cura-e-selos/SKILL.md:42–57`; `app/docs/CORTES.md:739,754–758`.
+
+**Depende da a13:** D1 a D6 da seção 5. A regra de ordem, a chave lógica de despacho, os portões, os casos RED e o procedimento de transição já podem ser definidos. (`app/docs/CORTES.md:754–758`)
+
+---
+
+## 2. Etapa 4 — Isolamento da volta
+
+### 2.1 Objetivo e medida
+
+Cada tentativa deve executar contra uma fotografia identificável da candidata, com área descartável e recursos próprios ou devidamente reservados. A montagem, os caches, os insumos e a vida de uma tentativa ficam vinculados à sua identidade. (`bin/volta_intermediaria.sh:43–84`; `bin/suite.sh:104–184`; `bin/arvore_do_push.sh:35–104`)
+
+**Antes medido:** 341 minutos de ambiente em sete dias, relativos a 14 registros de volta, um deles sem duração informada. Desses minutos, 129 foram atribuídos à jaula sem Docker. (`logs/ESMERIL-DA-FABRICA/mapa_runner/r.md:67`, x_1 e x_2)
+
+A medida posterior deve abranger sete dias comparáveis:
+
+- Minutos e tentativas de ambiente, por causa.
+- Minutos de fila, execução e recuperação.
+- Quantidade de voltas, selos e testes realmente executados. [nao verificado]
+- Tentativas sem final, sem causa ou descobertas pelo registro.
+- Ocorrências comprovadas de interferência entre tentativas.
+
+O pronto proposto é reduzir a referência de 341 minutos e zerar a interferência demonstrável entre áreas de execução. O resultado posterior e o percentual de redução alcançável [nao verificado]. (`app/docs/CORTES.md:778`; x_5, `bin/registro_job.py:1`, função `medida`)
+
+Os 211 minutos atribuídos à bateria de host em x_1 devem ser apresentados separadamente até haver identificação dos jobs pais e filhos. A sobreposição com os 341 minutos [nao verificado]. (`x_1_mapa_runner.md`, tabela de classificação)
+
+### 2.2 Contrato de instrumento
+
+| Item | Contrato proposto |
+|---|---|
+| Quem chama | Orquestrador, pelo passo autorizado de volta, usando a interface da porta atual. (`bin/volta_intermediaria.sh:34–40`) |
+| Quem espera | Supervisor da tentativa, que acompanha Ruff, seleção de impacto, host e suite. (`bin/volta_intermediaria.sh:43–84`) |
+| Falha e limite | Preservar precedência dos resultados, prazo de fila e limites dos selos. Teto total da volta [nao verificado]. (`bin/volta_intermediaria.sh:85–103`; `bin/suite_impacto_host.sh:16–68`) |
+| Medida | Minutos de ambiente por tentativa em sete dias e contraprovas de isolamento. (`app/docs/CORTES.md:778`) |
+| Quem desliga | Supervisor cancela a tentativa autorizadamente superada. Operador desliga a rota mediante corte e após equivalência medida. (`app/docs/PROMPTS.md:3906`; `.claude/skills/raias-e-pouso/SKILL.md:67–72`) |
+
+### 2.3 Entradas, saídas e estados
+
+**Entradas propostas:**
+
+- SHA da candidata, base da obra e identidade do mapa de impacto.
+- Lista de arquivos examinados, configuração da régua e decisão de executar ou dispensar host.
+- Imagem identificada, montagem de staticfiles, ambiente, recursos de teste e prazos. [nao verificado]
+- Dados do MUNDO necessários aos selos de host, obtidos pela porta competente e vinculados à tentativa.
+
+Fundamento: `bin/volta_intermediaria.sh:43–84`; `bin/suite_impacto.py:181–233,240–325`; `bin/suite_impacto_host.sh:376–431`; `bin/arvore_do_push.sh:35–83`.
+
+O montador cria uma área exclusiva com Git, temporários e saídas próprios. Cada filho recebe os insumos fixados para sua execução. O supervisor agrega os resultados. O juiz vigente determina a composição final. (`bin/suite_impacto_host.sh:147–249`; `bin/volta_intermediaria.sh:85–109`)
+
+| Resultado | Regra preservada |
+|---|---|
+| `0` | Provas exigidas verdes |
+| `1` | Vermelho da volta tem precedência sobre a ausência de veredito de outra perna |
+| `75` | Vez indisponível |
+| `3` | Run ficou sem nascer |
+| `2` | Uso recusado |
+| `71` | Infraestrutura |
+
+Fonte: `bin/volta_intermediaria.sh:85–103`. A causa precisa da falha exige evidência própria. Em particular, o rc 1 da bateria também pode decorrer de ausência de selos ou recusa de montagem. (`bin/volta_intermediaria.sh:16–28`)
+
+**Escritores e morte:** o montador escreve o manifesto da área, cada executor escreve sua evidência, o titular mantém a reserva do recurso e o registro publica o estado da tentativa. Se o supervisor morrer, a área permanece reservada até prova de término dos filhos, containers e eventual job remoto. Uma retomada usa nova identidade e área própria. (`CLAUDE.md:26–28`; `bin/trava_teste.sh:21–42`; x_5, `bin/registro_job.py:1`, funções `rodando`, `vida`, `recupera`)
+
+### 2.4 Peças atuais
+
+| Destino | Peça |
+|---|---|
+| Absorve | Execução e composição da volta. `bin/volta_intermediaria.sh:43–82` |
+| Absorve | Jaula, montagem somente leitura e namespace. `bin/suite_impacto_host.sh:147–249,282–435` |
+| Reutiliza | Coleta confiável dos insumos para os selos MUNDO. `bin/suite_impacto_host.sh:376–431` |
+| Reutiliza | Montagem, archive e revalidação da árvore. `bin/arvore_do_push.sh:35–104`; `bin/suite.sh:104–184` |
+| Fica | Seleção de impacto, decisão de host e ampliação conservadora da seleção. `bin/suite_impacto.py:181–233,240–325` |
+| Fica | Precedência de rc, política de rota e trava do banco compartilhado. `bin/volta_intermediaria.sh:85–103`; `bin/suite.sh:366–410`; `bin/trava_teste.sh:21–42` |
+| Morre após equivalência | Limpeza compensatória da candidata e reutilização das mesmas saídas das tentativas absorvidas. `bin/suite.sh:43–103`; `bin/volta_intermediaria.sh:42–109` |
+
+**Correção do mapa x_1:** a cópia atual exige `bwrap` e possui execução isolada com verificação da montagem. O fallback direto descrito no mapa está defasado. O isolamento da etapa 4 deve aproveitar essa implementação e tratar as dependências externas que ainda restam. (`bin/suite_impacto_host.sh:294,433`)
+
+O aval fornecido das 18:08 permite VM exclusiva durante a bateria de host da volta da a13. A autorização para exclusividade permanente de toda volta [nao verificado]. (`x_6_backlog.txt:1`)
+
+### 2.5 Pétrea
+
+As portas `volta_intermediaria.sh`, `suite_impacto_host.sh`, `suite_impacto.py`, `suite.sh` e `arvore_do_push.sh` são comuns segundo a lista fechada atual. Atingir `pista_certifica.sh`, leis em `CLAUDE.md` e `.claude/`, ou selos que nomeiem itens fechados, exige o rito pétreo. (`bin/codex_pergunta.sh:338–359`)
+
+Pontos de contato específicos:
+
+- `bin/pista_certifica.sh::unica`, quando uma mudança afetar a certificação. (`bin/pista_certifica.sh:42–84`)
+- `bin/codex_pergunta.sh::fechada` e `petrea`, ao julgar os selos modificados. (`bin/codex_pergunta.sh:348–358`)
+- A definição da volta em `CLAUDE.md:146–150`, caso seja necessário alterar seu comportamento obrigatório.
+
+### 2.6 Fatias de construção
+
+| Ordem | RED que deve existir | Mutantes que devem morrer |
+|---|---|---|
+| 4.1 Fotografia | Duas tentativas do mesmo SHA, alteração posterior da WT, mapa ou staticfiles. Cada resultado corresponde aos insumos originalmente declarados. Mapa indisponível conserva seleção conservadora. | Montar árvore viva, usar HEAD móvel, consultar mapa posterior |
+| 4.2 Ruff e host | Montagem recusada ou ausência de bwrap gera infra. Escopo considera renomeação e os caminhos exigidos. Ruff 125 gera infra. Ruff vermelho vence ausência de veredito de outra perna. | Bind gravável, retirar jaula, suprimir seleção de host, considerar Ruff 125 verde | [nao verificado]
+| 4.3 Recursos e recuperação | Duas voltas concorrentes, disputa de banco, TERM/KILL antes e depois de GO, descendente ainda vivo, saída incompleta. | Soltar recurso pela morte do PID pai, compartilhar diretório, converter trap interrompido em verde | [nao verificado]
+| 4.4 Equivalência e efeito | Mesma candidata e política produzem seleção, argv, rc e evidência equivalentes. Nova rota executa volta real e mede seu resultado. | Zero selos como verde, sobrescrever prova anterior, desligar rota antiga antes da equivalência | [nao verificado]
+
+Fundamento: `bin/tests/test_suite_impacto.py:700–858,957–1035`; `bin/tests/test_volta_intermediaria_rc.sh`; `bin/suite_impacto_host.sh:16–68,147–249`; `.claude/skills/raias-e-pouso/SKILL.md:67–72`.
+
+**Depende da a13:** D1 a D6 da seção 5. Fotografia, montagem, jaula, seleção, precedência e provas adversariais podem ser definidos independentemente do pouso. (`bin/volta_intermediaria.sh:43–109`; `bin/suite_impacto_host.sh:147–249`)
+
+---
+
+## 3. Etapa 5 — Isolamento da inteira
+
+### 3.1 Objetivo e medida
+
+Executar a inteira em ambiente exclusivo por tentativa, preservando a identidade da árvore, a fonte única de LABELS e a certificação vigente do pouso. (`.claude/skills/suite-e-pistas/SKILL.md:13–25,46`)
+
+**Antes medido:** 166 minutos de ambiente em sete dias, distribuídos em 12 registros demonstrados. O conjunto inclui 29 minutos de fila excessiva e 14 minutos de poluição entre testes. (`logs/ESMERIL-DA-FABRICA/mapa_runner/r.md:68`, x_1 e x_2)
+
+O pronto proposto é reduzir os 166 minutos em janela comparável, com zero interferência comprovada entre tentativas e zero certificações de árvore alheia. Medir também esperas, execução, tentativas sem causa, volume, carga e resultados de cada rota. Resultado posterior [nao verificado]. (`app/docs/CORTES.md:778`; `.claude/skills/suite-e-pistas/SKILL.md:46`)
+
+Há uma dependência complementar já decidida pela PISTA-PESO. Em 18/12, a pista3 de dez núcleos recebeu simultaneamente duas inteiras com `parallel 8`. O corte estabeleceu admissão pela soma dos trabalhadores em voo, mantendo o paralelo da certificação, e mandou versionar o servidor da pista no repositório. Essa medida tem janela própria de duas horas antes e depois. (`app/docs/CORTES.md:793`)
+
+### 3.2 Contrato de instrumento
+
+| Item | Contrato proposto |
+|---|---|
+| Quem chama | Orquestrador para inteira pré-Opus após aceite
+
+[truncado em 20000 de 36238 caracteres]
 
 ## 19/12 19:38 · sessao 492052e1fef9 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -2007,22 +2264,4 @@ Há ainda uma violação da tolerância decidida em 24/11. `supra_juiz.py:343` t
 
 Perguntas de lei substantiva confirmadas sem resposta escrita: **0**. Permanece uma pergunta sem juiz declarado, classificação de batida espúria/cluster (`core/juizes.py:1236-1241`; `RELATO.md:12735`). A tolerância decidida autoriza considerar o dia cheio. Como classificar automaticamente toda sobra desse dia como espúria [nao verificado].
 
-## 19/12 19:18 · sessao 6ec9e920744c · - · - · origem=Ronald (tmux)
-
-**ACHADO confirmado.**
-
-Há seis chamadas diretas de rede em cinco módulos:
-
-- `app/chamados/push_utils.py:40`
-- `app/chamados/fcm_utils.py:85`
-- `app/ponto/webpush.py:50`
-- `app/ponto/management/commands/processar_alertas_turno.py:288`
-- `app/ponto/management/commands/processar_alertas_avancados.py:225,260`
-
-Todos os três fluxos registrados permanecem vulneráveis. Também encontrei emissão sob atomic em `ponto/utils.py:9,70,81,149`, holerite `holerite/servicos.py:144-157` e nos caminhos de recusa/aprovação acionados por `ponto/services/veredito_celula.py:259,300,333`.
-
-A porta pós-commit pode eliminar notificações de atos desfeitos, sem migration, para chamadores que dispensam recibo. Há consumidores síncronos do resultado, incluindo `chamados/services/cobranca.py:98-119`, `chamados/views_cobrar.py:44-57,123-141`, `api/views_mensageria.py:508-533` e `holerite/servicos.py:109-133`.
-
-O censo integral de chamadores, classificações, desenho e referências dos testes foi entregue ao agente principal. Incidência em produção [nao verificado]. Nenhum arquivo alterado. [nao verificado]
-
-_5219 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5220 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
