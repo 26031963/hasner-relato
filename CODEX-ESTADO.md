@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:07** · publicado em **19/12/2026 02:07** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:08** · publicado em **19/12/2026 02:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:08 · sessao d57e7bb20d31 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code validar RED-CERTO, DIFF na sombra e opus final | onde: app/ponto/motor_calculo_v2.py:1803
+
+## Entrega
+
+- Os dois ramos da L-084 compartilham o publicador, com o dia do juiz e a causa `l084_do_dia`. `app/ponto/motor_calculo_v2.py:1803`, `:1843`, `:1871`.
+- A publicação aguarda a pontualidade, inclusive a Zona 5 do turno partido. A posição original é preservada e cada dia recebe, no máximo, uma linha da janela. `app/ponto/motor_calculo_v2.py:1887`, `:3210`, `:3652`.
+- Sem dia do juiz, o cálculo avulso conserva a recusa da janela e seu contador, sem publicar uma data civil em CADASTRO x REALIDADE. `app/ponto/motor_calculo_v2.py:1873`.
+- A asserção do col1023 exige exatamente `[(dia, -280.0, 280.0)]`. `conferir_main` permanece intacto. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:231`, `:260`.
+
+A sintaxe dos três arquivos, o `git diff --check` e a aplicabilidade dos cinco mutantes foram conferidos. A certificação da suíte, dos REDs e do DIFF na sombra permanece pendente do Code [nao verificado]. [nao verificado]
+
+**LEI-AKITA: origem=app/ponto/motor_calculo_v2.py::_janela_do_dia (primeiro ramo L-084), testemunha=_cadastro_nao_descreve ja julgado, RED=test_col1023_duas_datas, quem-mais-le=cxr_na_lista, espelho, janela_he, e6_oraculo, juizes novos=0, padrao=juiz unico**
+
+## REDs esperados na base
+
+| Teste | Motivo esperado do RED | [nao verificado]
+|---|---|
+| `test_col1023_duas_datas` | Lista vazia nas duas datas. `test_intervalo_nucleo_motor_f2.py:260` |
+| `test_precedencia_da_pontualidade_e_janela_desligada` | Falta a publicação da janela quando a pontualidade suprime o marco de saída. `test_l084_acusa_com_dia.py:65` |
+| `test_dois_pares_recusados_publicam_uma_vez_no_dia` | Os dois pares recusados pelo primeiro ramo deixam a lista vazia. `test_l084_acusa_com_dia.py:85` |
+| `test_dia_do_juiz_na_madrugada_e_chamador_sem_mapa` | Falta a linha correspondente à jornada da véspera. `test_l084_acusa_com_dia.py:112` |
+| `test_uma_ponta_so_longe_e_relato_sem_pendencia_de_he` | Falta a linha nova que será entregue ao leitor `pontas_do_relato`. `test_l084_acusa_com_dia.py:137` |
+
+Os controles de pontualidade, janela desligada, ponta única e cálculo avulso estão incluídos nesses testes. Resultados de execução [nao verificado]. [nao verificado]
+
+## Mutantes RED-CERTO
+
+Cada bloco aplica independentemente sobre a entrega.
+
+**M1 — Sem publicação do primeiro ramo.** Deve morrer `test_col1023_duas_datas` (`app/ponto/tests/test_intervalo_nucleo_motor_f2.py:260`).
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -1800,8 +1800,6 @@
+                         self._janela_fora_por_l084.append(dia)
+                 except AttributeError:
+                     self._janela_fora_por_l084 = [dia]
+-                self._registrar_l084_da_janela(_dia_t, entrada, saida, _marco(entrada, hi, _dia_t),
+-                                              m_saida, _dist_e, _dist_s)
+                 return None
+         # BO-B causa (b) -- A L-084 E DO DIA, NAO DO PAR (`!` Ronald 23/10 13:0x, LITERAL: "corte na janela
+         # da escala em dia L-084"). O teste de cima julga as pontas DESTE par, e no dia de pares partidos o [nao verificado]
+```
+
+**M2 — Sem guarda da pontualidade.** Deve morrer `test_precedencia_da_pontualidade_e_janela_desligada` pela publicação excedente (`app/ponto/tests/test_l084_acusa_com_dia.py:65`).
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -1892,8 +1892,6 @@
+                              if 'causa' not in linha and 'delta_entrada_min' in linha}
+         inseridos = 0
+         for posicao, linha in self._l084_do_dia_pendentes:
+-            if linha['dia'] in dias_pontualidade:
+-                continue
+             self._cadastro_x_realidade.insert(posicao + inseridos, linha)
+             inseridos += 1
+         self._l084_do_dia_pendentes.clear()
+```
+
+**M3 — Sem unicidade por dia.** Deve morrer `test_dois_pares_recusados_publicam_uma_vez_no_dia` pela duplicação (`app/ponto/tests/test_l084_acusa_com_dia.py:85`).
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -1875,8 +1875,6 @@
+         pendentes = getattr(self, '_l084_do_dia_pendentes', None)
+         if pendentes is None:
+             pendentes = self._l084_do_dia_pendentes = []
+-        if any(linha['dia'] == dia for _, linha in pendentes):
+-            return
+         pendentes.append((len(getattr(self, '_cadastro_x_realidade', None) or ()), {
+             'dia': dia, 'causa': 'l084_do_dia',
+             'entrada_real': entrada.isoformat(), 'entrada_cadastrada': marco_entrada.isoformat(),
+```
+
+**M4 — Dia civil no lugar do dia do juiz.** Deve morrer `test_dia_do_juiz_na_madrugada_e_chamador_sem_mapa` pela atribuição a D+1 (`app/ponto/tests/test_l084_acusa_com_dia.py:112`).
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -1878,7 +1878,7 @@
+         if any(linha['dia'] == dia for _, linha in pendentes):
+             return
+         pendentes.append((len(getattr(self, '_cadastro_x_realidade', None) or ()), {
+-            'dia': dia, 'causa': 'l084_do_dia',
++            'dia': entrada.date(), 'causa': 'l084_do_dia',
+             'entrada_real': entrada.isoformat(), 'entrada_cadastrada': marco_entrada.isoformat(),
+             'saida_real': saida.isoformat(), 'saida_cadastrada': marco_saida.isoformat(),
+             'delta_entrada_min': round(de, 1), 'delta_saida_min': round(ds, 1),
+```
+
+**M5 — Causa contendo `janela de HE`.** Deve morrer `test_uma_ponta_so_longe_e_relato_sem_pendencia_de_he` pela asserção da causa (`app/ponto/tests/test_l084_acusa_com_dia.py:137`).
+
+```diff
+--- a/app/ponto/motor_calculo_v2.py
++++ b/app/ponto/motor_calculo_v2.py
+@@ -1878,7 +1878,7 @@
+         if any(linha['dia'] == dia for _, linha in pendentes):
+             return
+         pendentes.append((len(getattr(self, '_cadastro_x_realidade', None) or ()), {
+-            'dia': dia, 'causa': 'l084_do_dia',
++            'dia': dia, 'causa': 'l084_do_dia janela de HE',
+             'entrada_real': entrada.isoformat(), 'entrada_cadastrada': marco_entrada.isoformat(),
+             'saida_real': saida.isoformat(), 'saida_cadastrada': marco_saida.isoformat(),
+             'delta_entrada_min': round(de, 1), 'delta_saida_min': round(ds, 1),
+```
+
+## Vizinhanca e sonda
+
+A asserção de `app/ponto/tests/test_noturno_v4_janela_dia_do_turno.py:431` continua coerente com a regra. Nos casos da fixture, a saída fica a menos de 180 minutos do marco. A condição das duas pontas permanece intacta em `app/ponto/motor_calculo_v2.py:2293`. Execução [nao verificado].
+
+Podem ganhar uma linha os colaboradores com janela vigente, dia identificado pelo juiz e recusa pela L-084 cujos dias ainda não tenham a publicação correspondente pela pontualidade ou pelo segundo ramo existente. `app/ponto/motor_calculo_v2.py:1764`, `:1794`, `:1887`.
+
+A sonda na sombra deve conferir
+
+- Col1023 em 06/11 e 12/11, incluindo igualdade financeira com a main. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:260`.
+- Contagem por colaborador e dia das linhas novas, dos dias já publicados pela pontualidade e das duplicações. `app/ponto/motor_calculo_v2.py:1871`, `:1887`.
+- Alterações de dono, repetições e linhas fora da competência. `app/ponto/management/commands/e6_oraculo.py:110`, `app/ponto/services/cxr_na_lista.py:127`.
+- Ausência de novas pendências de HE decorrentes da linha L-084. `app/ponto/janela_he.py:347`.
+- Os 15 dias e 814 minutos mencionados no aval, com DIFF das competências 10, 11 e 12. `app/docs/PROMPTS.md:3996`.
+
+Resultados da sombra [nao verificado].
 
 ## 19/12 02:07 · sessao adc045a243a5 · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -1408,29 +1535,4 @@ Seis dívidas verificadas no código, todas com destino **MEDIR**. Os quantitati
 
 Provas, sondas agrupáveis e padrões de mercado foram encaminhados ao agente principal.
 
-## 19/12 01:56 · sessao 2d9fc9e009db · - · - · origem=Ronald (tmux)
-
-As seis entradas são de causa ESTRUTURA, com destino MEDIR pela exigência de estratificação causal e repetição na competência anterior (`app/docs/LEIS.md:124`, `app/docs/CORTES.md:724`). A parcela de cadastro de V2-I2-FILA permanece na lista do admin.
-
-| BACKLOG linha | obra | já faz | colabs | minutos | exportada errada | cabe na origem | destino | obra dona | prova |
-|---|---|---|---|---|---|---|---|---|---|
-| 2410 | RELAVRA-11-DOS-50 | Parcial. Foto apenas do mensal | 47 autorizados, impacto atual [nao verificado] | [nao verificado] | [nao verificado] | Na foto da porta existente. Padrão snapshot e reversão | MEDIR | O196 | `app/ponto/management/commands/recalcular_fechamento.py:57-72,130-151`, `app/ponto/services/dia_pago.py:394`, `app/docs/BACKLOG.md:1647,2410`, `app/docs/RELATO-ARQUIVO.md:45766,45777` |
-| 2416 | E4D-CONTRATO-ATO-FUTURO | Compensação declarada; leitura admite horizontes diferentes; save sem PK permitido | [nao verificado], zero atos futuros na sombra 22/11 | [nao verificado] | [nao verificado] | Porta `registrar`, após decisão sobre ato futuro. Clock Injection e relógio lógico híbrido já declarados | MEDIR | E4D-PROJECAO-UM-ESCRITOR | `app/chamados/models.py:4954-4957,5023-5051,5227-5258,5295`, `app/chamados/services/tarefa_do_dia.py:415`, `app/docs/BACKLOG.md:2414,2416` |
-| 2475 | INVALIDAR-PREVISTO-ALCANCA-EXPORTADA | Invalida todos os FM sem recorte de competência; prontidão volta à grade viva | [nao verificado], 6 FM atingidos na 10/2026, sombra 21/11 | [nao verificado] | [nao verificado] | Guarda no invalidar_previsto. Invalidação de snapshot | MEDIR | COMPETENCIA-PAGA-UM-JUIZ | `app/escala/signals.py:137-146`, `app/ponto/services/fechamento.py:2019-2025`, `app/folha/export.py:1218-1224,1266-1284`, `app/docs/BACKLOG.md:2475` |
-| 2512 | PORTA-EXPORT-FOTO-NAO-INVALIDA | PRONTA pelo carimbo do dia e tentativa concluída; sem versão dos insumos | [nao verificado] | [nao verificado] | [nao verificado] | Frescor na porta existente. Invalidação por versão dos insumos, adoção [nao verificado] | MEDIR | PORTA-MEDE-A-QUE-VAI-SAIR, fatia da PORTA-DO-EXPORT-SEM-BECO | `app/folha/porta_export.py:784-822,1367-1407,1448-1463`, `app/docs/BACKLOG.md:2512-2514` |
-| 2536 | V2-I2-FILA | Split com entrada crua versus ponta efetiva, esmeril por entrada civil | [nao verificado], 92 colabs/184 falhas históricas de lavratura | [nao verificado] | [nao verificado] | Leitores dos juízes existentes. Juiz único, declarado no BACKLOG | MEDIR | MOTOR-LE-O-TURNO, ESMERIL-ORACULO-NOTURNA; feriado_em_dobra 12x36 ao admin | `app/ponto/motor_calculo_v2.py:1127-1144`, `app/ponto/calculador/alimentacao.py:97,118-125`, `app/ponto/services/esmeril_espelho.py:181-188`, `app/docs/BACKLOG.md:2536,2538` |
-| 2596 | E4B-FILA-OPUS-C14 | Recusa pela carga que toca exportada ou limbo, pauta pela competência da pergunta, backfill pelo civil, selo não vincula ato ao chamado | [nao verificado] | [nao verificado] | [nao verificado] | Juiz do dia e porta da transição existentes. Escritor único, transação atômica | MEDIR | E4B | `app/chamados/services/disputa_emissao.py:2111-2143,2299-2304`, `app/chamados/services/fecho_runtime.py:118-138,146`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:266-283`, `app/chamados/juizes.py:351-355`, `app/chamados/tests/e4b_c12_ast.py:255` |
-
-**Mesmas causas:** 2410 = O196 (`BACKLOG.md:1647`). 2475 = ENCERRAR-VINCULO-INVALIDA-PREVISTO-SEM-FILTRO e FERIADO-PREVISTO-EM-SEM-RECORTE (`BACKLOG.md:1511,2236`). 2536 compartilha split com 2139 e dia civil com 2137 (`BACKLOG.md:2137,2139,2536,2538`).
-
-Sondas consolidadas:
-
-- **2410 e 2536** — sombra, `universo_da_competencia:505`, `recalcular_fechamento_mes:648` em `app/ponto/services/fechamento.py`. Comparar foto mensal e ambas versões DiaPago antes/depois da lavra, rubricas e minutos por colaborador, pontas brutas/efetivas e dia do turno. Competências 12/11 e históricos 11/10, 10/09. Comparar ao TXT gravado.
-- **2475 e 2512** — universo integral da competência e FM gravados, incluindo fora do universo atual. `prontidao` (`app/folha/export.py:1202`), `invalidar_previsto` (`app/ponto/services/fechamento.py:2019`), `estado_da_porta` e `medir` (`app/folha/porta_export.py:1367,374`). Alteração causal após snapshot/carimbo, divergência de valor, colabs, minutos, TXT. Competências 12/11 e 10/09. Consulta de trilhas em leitura; invalidação e recálculo na sombra.
-- **2416 e 2596** — universo integral de perguntas e atos por competência, inclusive conversas como controle. `DecisaoPergunta.leitura` (`app/chamados/models.py:5023`) com/sem agora, `tarefa_do_dia` (`app/chamados/services/tarefa_do_dia.py:1264`), `reabrir_credor_de_pergunta_viva(executar=False)` (`app/chamados/services/disputa_emissao.py:2082`). Contar atos futuros com divergência, recusas por carga exportada/limbo, divergência de dia e pautas indevidas, colabs/dias/minutos. Competências 12/11 e 11/10, entregues 09/08. Consulta em leitura, efeitos de escrita na sombra.
-
-Todas as sondas exigem FP/FN zero e repetição do mesmo filtro causal na anterior (`app/docs/CORTES.md:724`).
-
-Subtotal das seis: MEDIR 6.
-
-_4695 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4696 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
