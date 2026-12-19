@@ -1,7 +1,150 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:02** · publicado em **19/12/2026 18:03** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:04** · publicado em **19/12/2026 18:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:04 · sessao fd20ea239951 · - · - · origem=Ronald (tmux)
+
+## CDV-D3-SAVE-INTEGRAL
+
+**1. Já faz? Parcialmente.**
+
+- Defeito aberto em `vincular_posto` e `transferir_posto`, que carregam a instância antes da trava e executam `salvar_inteiro`. `editar_colaborador` e `salvar_reativacao` também fazem gravação integral. A guarda verifica apenas a situação gravada, antes de `colab.save()` (app/colaboradores/views.py:350, :377, :1356, :1461, :1496, :1517; app/colaboradores/services/colaborador.py:84-91, :152-161, :184-201).
+- Desligar já foi curado. Relê o colaborador sob trava e grava somente os campos pertinentes, inclusive no agendamento (app/colaboradores/services/desligamento.py:157-185, :201, :230; app/colaboradores/services/colaborador.py:126-137).
+
+**2. Quanto afeta?** Perdas efetivas [nao verificado]. O código Domínio atual pode ser observado, mas os carimbos são da linha inteira. A trilha dos atos de posto registra posto, motivo e datas. O editor de cadastro omite a trilha do código antigo/novo (app/colaboradores/models.py:311-314, :380-381, :565-584; app/colaboradores/views.py:1451-1464; app/colaboradores/services/historico_vinculo.py:7-27).
+
+Consulta somente de contagem dos atos rastreados, expostos à classe de defeito:
+
+```python
+from datetime import date, timedelta
+from django.db.models import Count, Q
+from django.utils import timezone
+from colaboradores.models import HistoricoVinculo
+
+hoje = timezone.localdate()
+
+for inicio, fim in [
+    (hoje - timedelta(days=89), hoje + timedelta(days=1)),
+    (date(2026, 12, 1), date(2027, 1, 1)),
+]:
+    q = HistoricoVinculo.objects.filter(
+        criado_em__date__gte=inicio,
+        criado_em__date__lt=fim,
+    ).filter(
+        Q(tipo='posto', motivo='transferencia') |
+        Q(motivo='reativacao')
+    )
+    print(q.aggregate(
+        registros=Count('colaborador'),
+        pessoas=Count('colaborador', distinct=True),
+    ))
+```
+
+Campos existentes em `app/colaboradores/models.py:565` (`tipo`), `:570-572` (`colaborador`), `:578` (`motivo`) e `:584` (`criado_em`). Os dois escritores de transferência usam esse motivo, e `tipo` tem valor padrão `posto`. A reativação também grava sua trilha (app/colaboradores/views.py:378-379, :1522-1529; app/colaboradores/services/desligamento.py:332-339). A consulta conta oportunidades rastreadas, pois vínculos sem alteração podem omitir a trilha e a própria trilha não prova a corrida (app/colaboradores/services/historico_vinculo.py:7-27).
+
+**3. Origem.** Defeito estrutural, requer restringir a gravação aos campos da operação e renovar a instância sob trava. A validação numérica já existe, mas `salvar_inteiro` pode repor inclusive um código numérico antigo (app/colaboradores/views.py:1382-1384; app/colaboradores/services/colaborador.py:152-161).
+
+**4. Classe.** LOST-UPDATE-AUSENCIA já tratou essa mesma classe em outra entidade, com releitura sob trava e `update_fields` (app/docs/BACKLOG.md:2688; app/docs/RELATO.md:6850-6853; app/ponto/services/ausencia.py:775, :807-813, :1149-1175, :1974-1980). Há também teste de proteção contra reposição de desligamento agendado por instância antiga (app/colaboradores/tests/test_porta_colaborador.py:126-151).
+
+**5. Desenho curto proposto.**
+
+- Restringir `salvar_inteiro` aos campos explicitamente autorizados, preservando a guarda anterior ao ato. Vincular escreve `posto`, transferir escreve `posto, empresa`, editar escreve os campos intencionalmente submetidos, reativar escreve `situacao, data_demissao, motivo_desligamento` (app/colaboradores/views.py:370-379, :1426-1464, :1515-1529; app/colaboradores/services/colaborador.py:36-48, :94-102, :152-161, :184-201).
+- Reler a instância sob a trava canônica, inclusive o posto anterior usado para trilha, e preservar `atualizado_em` e a derivação de onboarding do `save` (app/chamados/services/trava_do_colaborador.py:103-138; app/colaboradores/models.py:381, :415-425).
+- Leitores principais do código Domínio são o TXT e a classificação do export (app/folha/export.py:841, :957, :989-995).
+- REDs pela regra: duas instâncias, cadastro muda código entre carga e gravação, vincular/transferir conserva código novo; reativação conserva código novo; edição preserva campo alheio; desligamento concorrente continua recusado integralmente; falha de trilha desfaz a operação (bases em app/colaboradores/tests/test_lote3_c5_recusa_e_trava.py:56-106; app/colaboradores/tests/test_porta_colaborador.py:126-151).
+- Leis L-007 e L-099 (app/docs/LEIS.md:65, :124). Perguntas novas para proteger campos alheios: **0**.
+
+**6. Arquivos da proposta.** `app/colaboradores/views.py`, `app/colaboradores/services/colaborador.py`, eventualmente `app/colaboradores/services/desligamento.py` para releitura da reativação e `app/colaboradores/models.py` para controlar a derivação de onboarding. Testes em `test_porta_colaborador.py`, `test_lote3_c5_recusa_e_trava.py` e `test_lote3_desligado_sem_porta.py`. Referências dos pontos de mudança acima.
+
+## 19/12 18:04 · sessao 03f6490737ba · - · - · origem=Ronald (tmux)
+
+## LOTE-MOTIVO-DO-SUCESSO — achado
+
+1. **Ainda existe.** `validar_lote_classe_a` executa a validação sob trava, relê a pergunta depois do `atomic` e conta pelo fato `DecisaoPergunta.composta(perg).validada_em`. Porém, ao encontrar a validação desfeita, copia a mensagem anterior de sucesso para `recusados`. A tela apresenta essa mensagem sob “Ficaram de fora”. `app/chamados/services/validacao.py:1196–1226`, `app/chamados/services/validacao.py:909–913`, `app/chamados/services/acoes_disputa.py:62–74`, `app/templates/chamados/partials/_lote_preview.html:6–8`.
+
+2. **Impacto histórico exato [nao verificado].** O resultado individual e o instante da releitura são transitórios. As trilhas da tela e da IA registram somente quantidades agregadas do lote, com `objeto_id=0`. `app/chamados/services/validacao.py:1187–1191,1225–1226`, `app/chamados/views_cobrar.py:407–410`, `app/core/views_ia.py:180–188`.
+
+Consulta possível para medir **transições observáveis de validação desfeita por resposta**, universo de candidatos à corrida, usando a autoridade real.
+
+```python
+from datetime import date, timedelta
+from django.utils import timezone
+from chamados.models import DecisaoPergunta as D
+
+h = timezone.localdate()
+for inicio, fim in (
+    (h - timedelta(days=89), h + timedelta(days=1)),
+    (date(2026, 12, 1), date(2027, 1, 1)),
+):
+    qs = D.objects.filter(
+        ato=D.RESPOSTA,
+        ato_em__date__gte=inicio,
+        ato_em__date__lt=fim,
+    ).select_related('pergunta').prefetch_related('pergunta__decisoes')
+
+    cortes, perguntas, pessoas, dias = set(), set(), set(), set()
+    for a in qs:
+        p = a.pergunta
+        antes = D.composta(p, agora=a.ato_em - timedelta(microseconds=1))
+        depois = D.composta(p, agora=a.ato_em)
+
+        if antes.validada_em is not None and depois.validada_em is None:
+            cortes.add((p.pk, a.ato_em))
+            perguntas.add(p.pk)
+            pessoas.add(p.colaborador_id)
+            if p.data_evento is not None:
+                dias.add((p.colaborador_id, p.data_evento))
+
+    print(len(cortes), len(perguntas), len(pessoas), len(dias))
+```
+
+Campos `DecisaoPergunta.ato`, `ato_em`, `pergunta` e relação `decisoes` em `app/chamados/models.py:4834,4852–4854`. Campos `PerguntaDisputa.colaborador` e `data_evento` em `app/chamados/models.py:3036,3026–3029`. Autoridade temporal em `app/chamados/models.py:5024–5055,5150–5162`. Empates de instante são reduzidos conjuntamente, e o resultado do lote não é persistido. A quantidade afetada pelo defeito continua [nao verificado].
+
+3. **Cabe na origem.** Mudança de código na composição do resultado do lote. Cadastro ou aviso separado não resolve a corrida. Preservar a releitura factual pós-trava. Registrar em variável local a validação vigente sob trava, após `acao_validar_pergunta`, mediante refresh e `D.composta`. No ramo `recusados`, usar motivo factual de validação desfeita quando a validação existia ao sair da trava. Preservar motivos de recusas reais. `app/chamados/services/validacao.py:1196–1224`.
+
+O tratamento exclusivo de `tipo == 'sucesso'` seria incompleto, pois `aviso` também pode acompanhar validação bem-sucedida com irmãs travadas ou validação registrada sem materialização. `app/chamados/services/acoes_disputa.py:42–51,67–74`.
+
+4. **Classe parcialmente curada.** P14 corrigiu o contador que acreditava cegamente no sucesso, e O199 corrigiu o retorno de sucesso quando a porta devolvia `ok=False`. `app/chamados/services/validacao.py:1209–1218`, `app/chamados/services/acoes_disputa.py:52–61`, `app/docs/BACKLOG.md:1654`. A F5 deliberadamente deixou o motivo para esta obra, conforme `app/docs/RELATO.md:13133–13134`, `app/docs/BACKLOG.md:2488`.
+
+5. **Desenho e certificação.**
+
+- Escritor da validação existente, `_carimbar_validacao`, em `app/chamados/services/validacao.py:165–180`. Escritor da resposta que desfaz validação e registra a trilha em `app/chamados/services/disputa_emissao.py:1749–1753`.
+- Escritor da mensagem do lote em `app/chamados/services/validacao.py:1222–1224`. Leitores em `app/chamados/views_cobrar.py:279–285,405–410`, `app/core/views_ia.py:181–207`, `app/templates/chamados/partials/_lote_preview.html:6–8`, `app/templates/core/_copiloto.html:255–256`.
+- RED proposto com classe A real, fixture `_p('15:08')` em `app/chamados/tests/test_fila_validar_lote.py:38–50`. Interpor resposta pela porta real `app/chamados/views.py:1266,1316` depois da saída do `atomic`, antes da releitura. Resultado esperado: zero validadas, uma recusada, validação vigente nula e motivo coerente com validação desfeita.
+- Adversariais propostos: aviso de validação com irmã travada seguido de desfazimento, sucesso que permanece vigente, mudança de classe antes da trava e recusa real de materialização. Casos existentes de referência em `app/chamados/tests/test_e4c_f5_voltaD_portas.py:351–375` e `app/chamados/tests/test_f5_v5_guarda_sob_trava.py:752–766`. Execução [nao verificado].
+- Leis aplicáveis L-001, L-002, L-003, L-004, L-007, L-110 e L-123. `app/docs/LEIS.md:59–65,138,146`. Padrão Single Source of Truth, `app/docs/GLOSSARIO.md:11`. Perguntas de lei pendentes para esta cura: **0**.
+
+6. **Arquivos a tocar.** `app/chamados/services/validacao.py` e o teste de lote. O leitor da IA em `app/core/views_ia.py:198–200` também possui uma explicação genérica que atribui todas as recusas à mudança da classe ou à validação prévia, embora exista a corrida posterior. Pode ser adequada para descrever as recusas fornecidas pela autoridade do lote.
+
+## 19/12 18:04 · sessao 342361fa9889 · - · - · origem=Ronald (tmux)
+
+**[nome]-HE-NAO-POR-MINUTO — achado, segue aberto para decisões humanas.**
+
+- Corte literal, `app/docs/CORTES.md:480`: “'Nao' cobre os minutos da trilha (antes/depois), nao o dia inteiro; dia que ganhou minutos novos acima do limite_decisao volta a chamar o DP na Gestao de HE. Lei nova: precisa de corte, so de tela, dinheiro igual (zero).”
+- A ciência guarda o total `minutos_na_decisao`, com uma linha por colaborador/dia. A trilha registra os totais anterior e posterior, sem discriminar pontas. `app/ponto/models.py:1352-1369,1409`, `app/ponto/portas/he.py:61-99`.
+- Mesmo estado é tratado como operação idempotente independentemente dos minutos novos. A Gestão lê a decisão vigente e não compara o total da ciência com o atual. `app/ponto/portas/he.py:215-228`, `app/ponto/services/gestao_he.py:93-108,302-311`.
+- A classe equivalente da recusa automática foi curada pela O273. A porta protege explicitamente a ciência humana dessa revogação. `app/docs/BACKLOG.md:1759`, `app/docs/RELATO.md:5672`, `app/ponto/portas/he.py:520-541`.
+
+**Medição proposta**
+
+Usar `DecisaoHE.objects.vigentes().filter(colaborador__empresa=e, data__range=(ini,fim), estado=DecisaoHE.NAO, origem=DecisaoHE.ORIGEM_ADMIN).values_list('colaborador_id','data','minutos_na_decisao')`. Cruzar por colaborador/dia com `L.ler(e,mes,ano)` e chamar `acima_do_limite(minutos_da_foto-minutos_na_decisao,e.limite_decisao_he_min)`. Contar dias e colaboradores distintos, além de competências sem retrato. Campos em `app/ponto/models.py:1352-1367`, `app/colaboradores/models.py:82,321`. Fonte dos minutos e filtro de retrato em `app/ponto/services/he_pendente_lavrado.py:60-73,98-118,261-265,313-320`. Usar a janela real da competência, `app/ponto/janelas.py:66-75`. A medida exata dos sentidos antigos, das substituições de minutos sem aumento líquido e os números de produção ficam [nao verificado].
+
+**Cura mínima**
+
+Alterar a projeção de ciência da Gestão, preservando a decisão registrada e o predicado financeiro. Fazer a mesma leitura dos minutos novos na Gestão, Central e crachá do espelho. Permitir que o novo “Não” atualize a foto e a trilha uma única vez. Os pontos são `app/ponto/services/gestao_he.py:69-130,302-311,426-435,492-494`, `app/ponto/services/espelho.py:958-968`, `app/ponto/services/he_pendente_lavrado.py:98-118,230-233`, `app/ponto/portas/he.py:61-99,215-228,285`, `app/ponto/views.py:538-542,599-620`. Testes da classe em `app/ponto/tests/test_tela_gestao_he_forma_b.py:179`, `app/ponto/tests/test_he_revogada_na_porta.py:106`.
+
+Uma migração seria necessária se a lei exigir guardar a cobertura discriminada por ponta ou intervalo no histórico, cuja estrutura atual contém apenas o total (`app/ponto/models.py:1356-1358`).
+
+Casos pela regra proposta, limite 15: ciência 20→20 ou 20→35 permanece, 20→36 reabre, duas pontas novas de 8 passam juntas, limite zero reabre com um minuto. Segunda ciência atualiza a foto e gera uma trilha, repetição idêntica gera zero. Provar dinheiro zero em todas as rubricas inclusive feriado, pela relevância financeira de `estado='nao'` em `app/ponto/motor_calculo_v2.py:1585-1590,1651-1654`. Instrumento de DIFF `app/ponto/services/diff_frota.py:45`.
+
+**Perguntas de lei pendentes de confirmação**
+
+1. Substituir minutos recusados de uma ponta por outra, sem aumento líquido, configura minutos novos? Qual tratamento honesto para histórico sem fotografia discriminada?
+2. O novo pedido de decisão também retém o colaborador pelo corte de 17/12? A ordem original é só tela, enquanto a emenda à L-097 retém HE pendente no TXT. `app/docs/CORTES.md:480,733`, `app/docs/LEIS.md:117`, `app/folha/export.py:1135-1150`.
+3. Se o DP optar por autorizar apenas os minutos novos, é necessária regra de dinheiro. Hoje a autorização cobre o dia integral, e o lote recusa sobrescrever o “Não” administrativo. `app/ponto/motor_calculo_v2.py:1930-1935`, `app/ponto/portas/he.py:637-642`.
+
+Leis aplicáveis L-001, L-002, L-003, L-006, L-007, L-095, L-097, L-099, L-110 e L-123 (`app/docs/LEIS.md:59-65,115,117,124,138,146`). Padrões existentes escritor/juiz único e projeção reconstruível (`app/docs/GLOSSARIO.md:12,24`).
 
 ## 19/12 18:02 · sessao 547d24becdd3 · A4-PUSH-E-BOTAO-DA-ESPERA · construtor · origem=Code
 
@@ -1815,165 +1958,4 @@ Impacto individual de todos os cenários restantes [nao verificado]. Fixtures hi
 
 Nenhum arquivo alterado.
 
-## 19/12 17:32 · sessao aae5f5a21357 · - · - · origem=Ronald (tmux)
-
-- **Entrada de obra:** a decisão da tarde de 13/12 já responde à questão (3), aviso na testemunha, 373 perguntas/88 colaboradores, aguardando `materializacao.py` e `validacao.py` (`app/docs/RELATO.md:5516`). Os 361/88 são o registro anterior das 08:29 (`app/docs/BACKLOG.md:2520`). Ainda constava viva em 17/12, aguardando DESLIGADO pelo arquivo compartilhado (`app/docs/RELATO.md:9312-9314`).
-- **Medição:** `RELATO.md:5290,5297` identifica a sonda em `logs/FILA-LIVRE/sondas_1312d`, executada na sombra, em transação de leitura e com contagens. A função específica usada para os 361/88 permanece [nao verificado]. O censo antigo confirma o defeito, com total da frota explicitamente não verificado (`app/docs/RELATO-ARQUIVO.md:45538`).
-- **Obras próximas:** `MATERIALIZACAO-HORA-FALTOU-APLICADA` registrada separadamente (`BACKLOG.md:2185`, `PROMPTS.md:2868`). `MESA-VALIDA-SEM-BATIDA` recebeu decisão de aviso sem obra em 19/12 (`BACKLOG.md:2177`). `REG-EXTERNA-CARIMBO-SEM-PLANTIO` foi encerrada pela régua dos três colaboradores/oito dias (`BACKLOG.md:2150`). O BUG-117-COMPLEMENTO foi absorvido pela vitalidade da pergunta cujo marco está aceso (`BACKLOG.md:1734,1880`). `CORTES.md:459` já distingue saída da fila de resolução do fato. [nao verificado]
-- **Leis:** L-001, L-002, L-025, L-061, L-085 e L-087 asseguram origem, autoridade única, universo apurável, dia do turno e papel da batida (`LEIS.md:59-60,76,97,119,121`). L-120 veda pílula dissonante da célula (`LEIS.md:143`). As leis de UI L2/L3/L7 determinam fonte única e vocabulário coerente (`LEIS-UI.md:23-37,77-85`). Nenhuma das candidatas lidas define a palavra específica para conclusão carimbada com prova falsa ou indeterminada. L-088 rege furos, L-102/103 regem dia sem turno e fechamento, L-130 rege resposta humana (`LEIS.md:122,130-131,153`). `CORTES.md:540,654` respeitam a incerteza em outros domínios; `:694` define o rótulo do ato específico do supervisor. Falta decidir o vocabulário de aplicação para os dois resultados pela L-110 (`LEIS.md:138`).
-- **Precedente no código:** `app/chamados/services/desenlace.py:63-81` já mostra conclusão sem gravar ponto conforme `gravou=False` do explicador. `explicador.py:125-132` só marca esse valor quando o estado integra `ESTADOS_DE_RECUSA`. `validacao.py:881-913` ainda pode culminar na frase de sucesso por carimbo e ausência de erro. 
-- **Teste explicitamente afetado:** `app/chamados/tests/test_bug_par_projetado.py:1195-1221` cria carimbo legado sem lastro, e a linha 1213 exige `aplicada`. A cura deve alterar essa expectativa de leitura e preservar a recusa de plantar hora diferente da declarada. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:255-292` já protege a tela contra promessa de plantio em uma recusa sem vínculo. `app/chamados/tests/test_validar_diz_o_seu.py:51-103` protege a distinção entre erro da própria pergunta e erro da irmã.
-- **Autoria e satisfação:** `RELATO-ARQUIVO.md:52563` registra a autoridade S128 de plantio pela batida vinculada à pergunta. O `BACKLOG.md:3334` veda fazer da FK um segundo juiz dentro do classificador de passivo. `CORTES.md:475` determina o dia correto da absolvição, e `BACKLOG.md:2624` registra a obra do marco noturno sob `fato_do_marco_no_espelho`.
-
-Entreguei essas referências ao agente principal. Nenhum arquivo foi modificado.
-
-## 19/12 17:31 · sessao d7d4cf562641 · - · - · origem=Ronald (tmux)
-
-### Juízes e âmbito da prova
-
-- **`fato_do_marco_no_espelho`** responde se a lâmpada do marco cobrado está acesa. Retorna `None` por falta de motivo, célula, ata ou marco identificável. Para intervalos, exige todas as pausas correspondentes. (`app/chamados/juizes.py:1004-1072`)
-- **`_decisao_materializacao_de_fato`** é a autoridade do fechamento. Retorna `(veredito, ramo, testemunha)`. O booleano isolado pode aprovar por identidade, ausência, destino encerrado ou retratação auditada. Os ramos `slot`, `slot_vinculada` e `lampada_espelho` trazem testemunha de batida. (`app/chamados/juizes.py:738-892`)
-- **`vigia_carimbo.classificar_pergunta`**, utilizado pelo passivo validado, lê esse juiz e o slot. Classifica `com_registro`, `sem_plantio_nenhum`, `plantio_fora_do_slot` e `slot_nao_derivavel`. A primeira classe inclui resoluções aprovadas sem batida. (`app/chamados/services/vigia_carimbo.py:65-79`, `app/chamados/services/passivo_validado.py:11-14,45,359,499`)
-- **`_batidas_na_janela_do_plantio`** é a leitura existente que prova a batida apurável no slot. Reutiliza `_batida_existente_na_janela` e `batidas_apuraveis`. (`app/chamados/services/materializacao.py:1052-1062`)
-- **`procedencia`** descreve origem, autor e carimbo das batidas já fornecidas. Exclui a origem `app`, portanto seu resultado vazio tampouco prova ausência de batida. (`app/ponto/services/procedencia_batida.py:34-89`)
-
-A decisão detalhada de materialização identifica o ramo probatório. Para uma via que absolve sem consultar batida, a presença de marca continua indeterminada. A cura pode reaproveitar os termos da prova desse próprio juiz, juntamente com o universo apurável, preservando a decisão de fechamento. (`app/chamados/juizes.py:763-888`; `app/ponto/turnos.py:2992-3025`)
-
-### Vias e rótulos
-
-As vias sem testemunha derivada da resposta estão enumeradas em `app/chamados/models.py:4692-4729`. Seus nomes de apresentação estão em `app/chamados/models.py:3134-3153`.
-
-- Identidade ou encerramento administrativo: `admin_decidiu`, `duplicata`, `motivo_retratado`, `competencia_trancada`, `desligamento`.
-- Resolução por testemunha distinta da declaração: `completude_turno`, `fantasma`, `sem_turno_aberto`, `juiz_aprovou`, `adesao`, `cadastro_folga`, `celula_absolveu`, `ausencia_dia`.
-- Sem lastro reconhecido: `chamado_encerrado`, `legado_sem_lastro`.
-- Recusas: `paridade_recusada`, `fato_ocupado`. A testemunha já devolve estados próprios para ambas e para desligamento. (`app/chamados/services/materializacao.py:935-974`)
-
-`declaracao` também pode carimbar sem plantio, quando a irmã respondida é absorvida por ausência ou quando há reuso de uma batida já apurável. (`app/chamados/services/materializacao.py:1195-1222,1565-1581`)
-
-### Desenho e testes [nao verificado]
-
-O juiz atual contempla a marca vinculada no dia declarado **e na cauda D+1**, pela tolerância de vinte minutos. A prova por janela simples perderia uma dessas marcas. (`app/chamados/juizes.py:256-282`)
-
-- Carimbo sem nenhuma prova — `test_aplicada_e_fora_de_escopo` atualmente prepara precisamente esse cenário e espera `aplicada`. (`app/chamados/tests/test_estado_aplicacao.py:72-79`)
-- Batida de chão reaproveitada — preservar `ja_satisfeita`, com batida sem vínculo direto. (`app/chamados/tests/test_estado_aplicacao.py:50-55`)
-- Batida retratada — já existe cura para impedir que a retratada prove materialização. (`app/chamados/juizes.py:874-887`)
-- Overnight — R8 e R9 comprovam D/D+1, excluem D+2 e retratadas. (`app/chamados/tests/test_dia_do_fato_f7.py:190-235`)
-
-A carga existente em lote é `carga_da_vida`, que consulta testemunhas de todas as perguntas juntas e inclui as vinculadas fora do período. (`app/chamados/services/carga_pergunta_viva.py:67-139,164-174`)
-
-### Registros anteriores
-
-O segundo censo de 13/12 registrou 373 perguntas de 88 colaboradores e concluiu que cabia aviso na testemunha. (`app/docs/RELATO.md:5516`) Em 17/12 a obra aguardava DESLIGADO por compartilhamento de `materializacao.py`. (`app/docs/RELATO.md:9314`)
-
-A função utilizada para obter os 361/88 permanece [nao verificado]. Os logs citados não estão disponíveis no diretório deste checkout.
-
-## 19/12 17:30 · sessao cc63da246822 · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:129
-
-Construção concluída. Sintaxe conferida com `python3 -m py_compile` nos nove arquivos Python alterados. Suite e resultados dos REDs [nao verificado]. [nao verificado]
-
-[Diff completo — 11 arquivos](</tmp/tmp.nL2rwT4net/reabrir-questionario-destrutivo.diff:1>). O `git diff --check` e a conferência de aplicabilidade dos quatro mutantes passaram.
-
-## Entrega D1–D10
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Composição das duas autoridades em `app/chamados/services/acoes_disputa.py:105`. |
-| D2 | Retirada zero com pendente viva, relida sob a trava em `app/chamados/services/acoes_disputa.py:114` e `:135`. |
-| D3 | Anúncio pela mesma composição, com cache por disputa em `app/chamados/templatetags/chamados_tags.py:251`. |
-| D4 | Conferência do anúncio, retirada, cobrança e aviso quando o escritor retorna zero em `app/chamados/views.py:1474`. |
-| D5 | Autor e motivo enviados ao escritor da foto em `app/chamados/views.py:1478`. |
-| D6 | Contagem da recobrança em `app/chamados/services/disputa_emissao.py:2009`. |
-| D7 | Texto de cobrança e confirmação condicionada à retirada em `app/templates/chamados/detalhe_local.html:324` e `app/templates/chamados/partials/modal_fio.html:405`. |
-| D8 | Reutilização das portas existentes em `app/chamados/views.py:1478` e `:1486`, com a trava existente em `app/chamados/services/acoes_disputa.py:135`. |
-| D9 | Oito casos HTTP, com relógio congelado e push dublado, em `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:129`. |
-| D10 | Ajustes dos testes e censo abaixo. | [nao verificado]
-
-O anúncio reutiliza a lista de pendentes durante o render, permitindo uma consulta da composição por disputa. `app/chamados/templatetags/chamados_tags.py:267`.
-
-## D10 — Censo dos testes existentes [nao verificado]
-
-| Teste | Expectativa e tratamento | [nao verificado]
-|---|---|
-| `test_ui_resposta_diz_o_que_e.py:412` | Contradição corrigida. Disputa somente respondida anuncia 1. Disputa mista anuncia 0. Preservadas as verificações de confirmação. |
-| `test_recobrar_questionario.py:123` | Disputa mista pelo serviço já esperava preservação da resposta e uma pendente. Docstring corrigida. |
-| `test_saida_noturna_c45_sem_banco.py:450` | A primeira reabertura deixava uma pendente na fixture usada pela segunda porta. Separadas as duas execuções para preservar o teste de resposta corrigível em competência entregue. Adaptados também os módulos dublados em `:344`. | [nao verificado]
-| `test_e4c_f5_voltaC3_reabrir.py:104` | Após reabrir, o novo render deve exibir cobrança. Atualizado o texto esperado e conferida uma chamada da composição por disputa. Âncora do mutante de contagem atualizada em `:28`. |
-| `test_reabrir_pendente_pelo_juiz.py:71` | Uma pendente viva e uma morta devem anunciar cobrança de uma. Compatível. |
-| `test_e4d_contrato_rota_b_reabrir.py:205` | Queda da contagem de 1 para 0 entre GET e POST exige recusa. Compatível. |
-| `test_saida_noturna_c56_ancora.py:149` | Respostas da âncora e da irmã, com retirada somente da irmã corrigível. Compatível. |
-
-Compatibilidade avaliada por leitura. Execução [nao verificado].
-
-## RED-CERTO
-
-Todos os testes abaixo pertencem a `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py`. Estas são falhas esperadas pela leitura do código, cuja certificação fica com o Code.
-
-| Linha | Falha esperada na base | Mutante |
-|---|---|---|
-| 129 | Anúncio zero recusado em disputa mista. | M1 |
-| 143 | Anúncio antigo permite retirada. | M1 |
-| 157 | Foto sem autor e motivo. | Remover os argumentos `por` e `motivo` da chamada em `views.py:1478`. |
-| 161 | Foto sem autoria. | M2 impede a retirada ao contar a morta. |
-| 167 | Trilha e log contam duas pendentes. | M3 |
-| 179 | Sucesso falso após escritor retornar zero. | M4 |
-| 191 | Formulários anunciam uma retirada. | M1 |
-| 210 | Primeira cobrança recusada. | M1 |
-
-## Mutantes
-
-Os quatro patches foram conferidos individualmente com `git apply --check --recount --unidiff-zero`. Resultados dos testes contra os mutantes [nao verificado]. [nao verificado]
-
-**M1 — A retirada ignora a pendente viva.** Deve falhar `test_RED_mista_anuncio_zero_preserva_resposta_validacao_e_decisoes`, linha 129.
-
-```diff
-diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
---- a/app/chamados/services/acoes_disputa.py
-+++ b/app/chamados/services/acoes_disputa.py
-@@ -124,2 +123,0 @@
--    if pendentes:
--        return PerguntaDisputa.objects.none()
-```
-
-**M2 — A pendente é contada sem consultar sua vitalidade.** Deve falhar `test_RED_pendente_morta_nao_impede_retirar_resposta`, linha 161.
-
-```diff
-diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
---- a/app/chamados/services/acoes_disputa.py
-+++ b/app/chamados/services/acoes_disputa.py
-@@ -111 +111 @@
--    return [p for p in sem_resp if pergunta_viva(p)]
-+    return list(sem_resp)
-```
-
-**M3 — A recobrança volta a contar toda pergunta sem resposta.** Deve falhar `test_RED_viva_e_morta_mensagem_trilha_e_log_contam_uma`, linha 167.
-
-```diff
-diff --git a/app/chamados/services/disputa_emissao.py b/app/chamados/services/disputa_emissao.py
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -2007 +2007 @@
--    from chamados.services.acoes_disputa import pendentes_a_cobrar
-+    from chamados.models import PerguntaDisputa
-@@ -2009 +2009,2 @@
--    pendentes = len(pendentes_a_cobrar(disputa))
-+    from chamados.juizes import q_nao_respondida
-+    pendentes = PerguntaDisputa.objects.filter(q_nao_respondida(), disputa=disputa).count()
-```
-
-**M4 — A porta registra reabertura mesmo quando o escritor retorna zero.** Deve falhar `test_RED_dono_desligado_escritor_zero_recusa_sem_reabertura_falsa`, linha 179.
-
-```diff
-diff --git a/app/chamados/views.py b/app/chamados/views.py
---- a/app/chamados/views.py
-+++ b/app/chamados/views.py
-@@ -1479,3 +1478,0 @@
--            if not quantas:
--                return _responder('aviso', 'Nenhuma resposta voltou para correcao. '
--                                  'Confira a situacao do colaborador e recarregue a pagina.')
-```
-
-LEI-AKITA: origem=app/chamados/services/acoes_disputa.py::corrigiveis_sob_a_trava, testemunha=chamados/juizes.py::pergunta_viva e perguntas_corrigiveis, RED=app/chamados/tests/test_reabrir_cobra_so_a_pendente.py, quem-mais-le=censo D10 e consumidores D1–D7, juizes novos=0, padrao=juiz unico
-
-_5146 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5149 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
