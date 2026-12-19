@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:56** · publicado em **19/12/2026 14:55** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:58** · publicado em **19/12/2026 14:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:58 · sessao d2d61a36d9f0 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar a reconferencia e abrir a fatia da contagem e do alcance | onde: app/ponto/services/justificativa.py:222-229
+
+## DIVERGENCIA
+
+**Nenhuma divergência remanescente após aplicar x_6.** A correção é fiel à lei escrita e ao comportamento atual do encerramento direto da origem. (`app/docs/BACKLOG.md:1235`; `app/docs/RELATO-ARQUIVO.md:49131`; `app/ponto/services/justificativa.py:222`).
+
+## NOTA
+
+### 1. Conferência dos fundamentos do aval
+
+| Afirmação | Conferência |
+|---|---|
+| Aval anterior das 13:50 | Confere com o identificador registrado em `logs/sessao/disjuntor.log:20809`. |
+| Reprovação anterior | Confere com `x_2_conferencia_do_v1.md:1`. |
+| Rearme às 13:55 | Confere, precisamente às 13:55:04. `logs/sessao/disjuntor.log:20813`. |
+| Pouso `e3b107e69` às 14:12 | Confere com `logs/APP-MENSAGENS-MSG-0/PROXIMO.md:2`. |
+| Inteira verde | 20.944 testes, rc=0, commit `3224681004ab93a37febd31ca337c57fca838702`. `logs/APP-MENSAGENS-MSG-0/inteira_c22/r.rc:1`; `logs/APP-MENSAGENS-MSG-0/inteira_c22/suite.log:9675-9677`. |
+| Opus final aprovado | Zero bloqueios, árvore `0a9fab79beef16ac929359534f32ba719674860f`. `logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:1-6`. |
+| Fila da contagem e docstring | Confere. `logs/APP-MENSAGENS-MSG-0/verif_c22/r.md:103-111`. |
+| `justificativa.py:222` | Confere com a submissão da origem viva à retratação. |
+| Lei do escritor único | Confere. `CLAUDE.md:26-28`; `bin/disjuntor.py:155`. |
+
+A identidade criptográfica do HEAD e sua correspondência com a árvore certificada estão [nao verificado], pois a cópia carece de metadados Git. O horário de registro da V2 às 14:30 está [nao verificado].
+
+### 2. DESENHO corrigido frente ao código vivo
+
+**As duas portas de envio já utilizam o mesmo serviço.** App, web por dia e web por entrada delegam a `enviar_justificativa_colaborador`. (`app/api/views.py:1938-1940`; `app/ponto/views.py:1639-1642`; `app/ponto/services/justificativa.py:47`).
+
+| Situação | Hoje | Fatia seguinte |
+|---|---|---|
+| Cobrança ligada com origem viva do turno | A própria origem é submetida à retratação. Uma cobrança viva diferente provoca recusa no reenvio. | Alcançar também eventuais cobranças elegíveis adicionais já vinculadas à mesma justificativa. |
+| Cobrança ligada com origem viva `justificativa_colab` | Origem e cobrança já são submetidas à retratação. | Conservar o comportamento e acertar a contagem. |
+| Cobrança ligada com origem encerrada | A origem fica intacta no encerramento direto. A cobrança ligada já é alcançada se a origem histórica for `justificativa_colab`. Nos demais módulos, o laço atual não a alcança. | Estender o alcance aos demais módulos de origem encerrada. |
+| Cobrança ligada com origem de outro módulo vivo, diferente do envelope | A própria origem é submetida à retratação, mas o laço não alcança a cobrança ligada. | Submeter também a cobrança ligada à retratação. |
+
+Fontes da matriz (`app/ponto/services/justificativa.py:139-144,163-183,207-229`).
+
+**A própria origem viva de outro módulo já vai à retratação qualquer que seja seu módulo.** O fechamento efetivo depende das guardas existentes. (`app/ponto/services/justificativa.py:222`; `app/chamados/reconciliador.py:591-606`; `app/chamados/models.py:737-747`).
+
+O universo da extensão já possui seus critérios canônicos:
+
+- Módulos `turno_aberto` e `batida_ausente`. (`app/chamados/catalogo/modulos.py:83`).
+- Estados `VIVOS`. (`app/chamados/catalogo/motor.py:24`).
+- Mesmo colaborador, dia canônico e ponteiro para a mesma justificativa. (`app/ponto/services/justificativa.py:16-26,225-227`).
+
+### 3. Compatibilidade com os avais anteriores
+
+**DECIDIDO PELA LEI**, conforme `CLAUDE.md:196-198,221-225`.
+
+- **JUSTIFICATIVA-ENCERRA-ORIGEM** determina que a aprovação é o fato que encerra a origem pela porta do chamado, dentro do mesmo atomic. (`app/docs/BACKLOG.md:1235`).
+- **RESPOSTAS-2910-1230, item 2** confirma expressamente esse desenho. (`app/docs/RELATO-ARQUIVO.md:49131`; `app/docs/PROMPTS.md:1616`).
+
+A divergência da frase original, que preservava indiscriminadamente a origem de outro módulo, está sanada em x_6. A frase corrigida conserva a submissão da origem viva à retratação e respeita ambas as decisões. (`app/ponto/services/justificativa.py:222`).
+
+### 4. A fatia seguinte cabe na mesma obra
+
+**Sim.** O saldo foi classificado como ESTRUTURA, categoria admitida como nova fatia da mesma obra. (`logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:42,54-59`; `CLAUDE.md:168-170`).
+
+O escopo autorizado compreende:
+
+- Ampliar o alcance do laço existente, conservando a unidade `retratar` e suas retenções. (`app/ponto/services/justificativa.py:223-229`; `app/chamados/reconciliador.py:442-468,591-606`).
+- Contar cada encerramento efetivo e acertar o consumidor da contagem retroativa. Hoje dois encerramentos podem produzir um único `True`. (`app/ponto/services/justificativa.py:222-229,752-762`).
+- Corrigir a docstring sobre origem encerrada. (`app/ponto/services/justificativa.py:204-206`).
+- Registrar como saldo o envelope novo com origem histórica encerrada, conforme x_6. O envelope fica fora do conjunto `COBRANCAS_DO_TURNO`. (`app/ponto/services/justificativa.py:106-122,163-179`; `app/chamados/catalogo/modulos.py:83`).
+
+A incidência efetiva dos casos residuais em produção permanece [nao verificado].
+
+A abertura do construtor segue o rito do AVAL-CONFERIDO, incluindo o recibo válido da reconferência. (`CLAUDE.md:223-225`).
 
 ## 19/12 14:56 · sessao 2f90c47720c7 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2675,17 +2746,4 @@ Aplicam-se L-001, L-002, L-003 e L-007. A quantidade nasce junto aos atos existe
 
 Nenhuma execução de testes ou mutantes foi realizada [nao verificado]. [nao verificado]
 
-## 19/12 14:17 · sessao 679e72f0d607 · - · - · origem=Ronald (tmux)
-
-A leitura dos 27 arquivos de API, Chamados e Colaboradores indica que a f23 precisa de rebase seletivo.
-
-- **Hunks ainda aplicáveis:** entradas HTML e API, FCM, cobrança por competência, filtros de notas, partição do app, vigia e respectivos testes. [nao verificado]
-- **Hunks que precisam ser refeitos:** ordem de trava e releitura dos donos nas portas de emissão, declaração e relavra. A main acrescentou verificações de desligamento e pertencimento. `app/chamados/models.py:3497`, `app/chamados/services/disputa_emissao.py:575`, `app/chamados/services/declaracao_texto.py:294`, `app/chamados/services/relavra_via.py:210`.
-- **Hunk absorvido funcionalmente:** suporte ao fragmento do endereço. A publicação agora preserva o endereço estruturado, e o URL é composto na leitura. `app/chamados/services/tarefa_do_dia.py:908`, `app/chamados/services/tarefa_do_dia.py:1164`.
-- **Pendência adicional:** a f23 exclui destinos do contador de vencidos, mas conserva o contador de pessoas caladas sem canal. A Pauta ainda pode encaminhar essas pessoas ao painel. `app/chamados/services/cobranca.py:247`, `app/chamados/services/cobranca.py:276`.
-
-A regra aplicável distingue ressuscitada paga (lista DP), silêncio decidido em aberta (admin) e ressuscitada sem ato (colaborador). `app/docs/CORTES.md:653`, `app/docs/PROMPTS.md:2472`.
-
-Mapa individual com os 27 arquivos e respectivas referências encaminhado ao coordenador. Interseções com x_4 e x_5 [nao verificado].
-
-_5057 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5058 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
