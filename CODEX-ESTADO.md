@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:50** · publicado em **19/12/2026 11:49** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:52** · publicado em **19/12/2026 11:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:52 · sessao 3f6750de47bf · MOTOR-VIRA-FATIA-V4-1912-1150 · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o aval V4 e atualizar os contratos | onde: app/docs/RELATO.md:2, app/docs/CORTES.md:746,749-751
+
+## DIVERGÊNCIAS
+
+Nenhuma encontrada nos trechos alterados. A V4 corrige integralmente o alcance do portão exigido pelas três conferências. (`x_1_aval.txt:1-2`, `app/docs/RELATO.md:2-6`)
+
+## 1. As cinco correções
+
+| Correção pedida | Resultado | Prova |
+|---|---|---|
+| Dois pares de 29/11 | Entrou | `x_1_aval.txt:2`, `app/docs/CORTES.md:751` |
+| Precisão de 1626,6 e 1755,6 min | Entrou | `x_1_aval.txt:5`, `app/docs/RELATO.md:49` |
+| Construção em arquivos livres | Entrou | `x_1_aval.txt:4`, `.claude/skills/raias-e-pouso/SKILL.md:36-40` |
+| Inclusão de 22/11 | Entrou | `x_1_aval.txt:2`, `app/docs/CORTES.md:736` |
+| Col129 em 02/11 | Entrou | `x_1_aval.txt:2`, `app/docs/RELATO.md:2,10278` |
+
+**5/5 correções atendidas.**
+
+## 2. Alcance literal do portão
+
+| Caso | Cobertura pela V4 | Fundamento |
+|---|---|---|
+| Dez pares dos domingos das comps 11 e 12, incluindo 22/11 e ambos de 29/11 | Integral | `CORTES.md:736,751` |
+| Col129 em 02/11, segunda-feira | Expressamente abrangido por «qualquer dia da semana» | `RELATO.md:2,10278` |
+| Col129 em 11/10 | Integral | `CORTES.md:749` |
+| Col155 em 04/10 e 18/10 | Integral | `CORTES.md:749` |
+| Col879 em 16/10 | Expresso | `CORTES.md:795` |
+| Col988 em 16/10 e 29/10 | Ambos abrangidos pela referência ao colaborador sem restrição de data | `RELATO.md:58` |
+
+Todos estão cobertos por `x_1_aval.txt:2`. As referências abreviadas pertencem a `app/docs/`.
+
+**Nenhum dos 14 pares exigidos pelo corte fica de fora pela letra.** A referência ao conjunto inteiro também abrange os pares cujas chaves nominais ainda estão [nao verificado]. (`app/docs/CORTES.md:749`, `app/docs/RELATO.md:10278`)
+
+Quanto ao inventário mais amplo de x_5, col924, col934 e os demais complementos precisam ter seus destinos individualizados no contrato. O aval proíbe expressamente o desaparecimento de qualquer caso e exige seu destino no BACKLOG. (`x_1_aval.txt:5,7`, `app/docs/RELATO.md:58`, `app/docs/BACKLOG.md:2552`)
+
+## 3. Veracidade dos trechos alterados
+
+- **RELATO:2 correto.** É precisamente a lei das 11:45 que devolveu a V3 pela ausência de col129 em 02/11. (`app/docs/RELATO.md:2`)
+- **Cinco correções de três conferências correto.** Três às 11:20, uma às 11:39 e uma às 11:45. (`app/docs/RELATO.md:2,3,6`)
+- **Fonte do portão correta.** O corte MOTOR-1N-ALCANCE-E-DOBRA estabelece os onze pares como casos de origem e PRONTO, acrescentando os três domingos da competência 10. (`app/docs/CORTES.md:749`)
+
+## NOTAS para o contrato
+
+- Completar as chaves nominais e os resultados pela regra de todos os casos de origem, conforme CASO-DE-ORIGEM-1812-0825. (`app/docs/CORTES.md:746`)
+- Preservar col924, col934, os complementos estruturais, os REDs dos verificadores e os inventários adicionais do x_5. (`app/docs/RELATO.md:58`, `app/docs/BACKLOG.md:1928,2552`, `x_1_aval.txt:2,5,7`)
+- Manter os destinos próprios de col451, col302 e col992 na lista do admin, F7c e B3 na INTERVALO e A9 na matriz da DIA. (`app/docs/CORTES.md:736`, `app/docs/RELATO.md:1429,1486`, `app/docs/LEIS.md:156`)
+- Registrar os 180 min de intrajornada da comp 10 e qualificar os 472 min de col988 como resíduo de HE sem decisão da candidata t10. (`app/docs/RELATO.md:49,58`)
+- Preservar o DIFF 10–12, a exceção da dobra devida pelo ciclo e a proteção da competência 09. (`app/docs/CORTES.md:743,749-751`)
+- Reapontar as dependências do comboio encerrado. (`app/docs/BACKLOG.md:1928,2552`, `x_1_aval.txt:4,6`)
+- Impacto individual da comp 12, impacto integral do encerramento e entrega efetiva da lista ao DP [nao verificado]. O próprio aval exige a medição e o encaminhamento. (`x_1_aval.txt:5`)
+
+**Veredito:** V4 verde para registro, com as notas acima incorporadas ao contrato. (`app/docs/RELATO.md:2`, `app/docs/CORTES.md:746,749-751`)
+
+Identidade Git da cópia [nao verificado]. A conferência foi realizada exclusivamente por leitura.
 
 ## 19/12 11:50 · sessao 0c094b20c365 · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -1593,223 +1650,4 @@ As consultas retrospectivas de presença exigem cuidado com marcas posteriores a
 
 As assinaturas e limitações foram encaminhadas ao agente principal. Nenhuma rotina do produto foi executada.
 
-## 19/12 11:36 · sessao ca5ce97a8c11 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: certificar os REDs e fechar B-I28 pela regra | onde: app/ponto/tests/test_o280_bateria_da_lei.py:5259
-
-## 1. Diff por decisão
-
-| Decisão | Alteração realizada | Onde |
-|---|---|---|
-| D1 | Predicado cadastral compartilhado entre o previsto e o juiz financeiro. Plantão conserva o previsto bruto. | `app/ponto/juiz_batida.py:298,315,1009` |
-| D2 | Juiz entrega `base_financeira_main` quando a duração saiu do previsto e a valoração permanece conservada. | `app/ponto/juiz_batida.py:847,1270` |
-| D2 | Leitura da base financeira no teto L-093, limite do 12x36 e limite do Comercial. O suprimido continua respeitando o desconto histórico do cadastro. | `app/ponto/motor_calculo_v2.py:1338,2114,2179,3870` |
-| D3 | Juiz entrega as faltas escalares lavradas. Export consome a resposta e conserva as recusas existentes. | `app/ponto/juiz_batida.py:759`, `app/folha/export.py:1327-1335` |
-| D4 | Esmeril alimenta células e utiliza a apuração por fatia de vínculo. | `app/ponto/services/esmeril_espelho.py:193-210` |
-| D5 | Fixtures e gabaritos tratados conforme a tabela abaixo. B-I28 permanece com pendência numérica. | `app/ponto/tests/test_o280_bateria_da_lei.py:5141,5259` |
-| D6 | Composição atualizada, censo da geradora corrigido e controle temporal acrescentado. | `app/core/tests/test_medida_turno_do_par.py:136`, `app/escala/tests/test_contract_juiz_escala.py:126`, `app/ponto/tests/test_intervalo_regressoes_f17.py:175` |
-| D7 | Retirado o retorno sem leitor de `_reapurar_he_das_parcelas`. | `app/ponto/motor_calculo_v2.py:2206` |
-| D8 | F7c conserva a valoração histórica e recebe a base financeira entregue pelo juiz. | `app/ponto/juiz_batida.py:373,1270` |
-
-**Juízes novos = 0.** A decisão continua publicada por `app/ponto/juiz_batida.py:1235`.
-
-## 2. REDs da f17
-
-Todos escritos com relógio fixado e gabaritos definidos pelas contas abaixo.
-
-| Caso | Conta exigida | RED |
-|---|---|---|
-| I26-A1 | P720−60=660, T680−60=620, A40, HE0 | `app/ponto/tests/test_intervalo_regressoes_f17.py:82` |
-| Plantão 24h | P1440, T1410, A30 | `app/ponto/tests/test_intervalo_regressoes_f17.py:103` |
-| F7c 21–03 | P publicado300, base financeira360, T histórico360, HE0 | `app/ponto/tests/test_intervalo_regressoes_f17.py:108` |
-| Multipar 12x36 | T600+50=650, base financeira720, teto70, A30, HE0 | `app/ponto/tests/test_intervalo_regressoes_f17.py:118` |
-| Multipar Comercial | T330+230=560, base financeira540, HE20 | `app/ponto/tests/test_intervalo_regressoes_f17.py:128` |
-| L-084 | P publicado300, base financeira360, T360, A0, HE0 | `app/ponto/tests/test_intervalo_regressoes_f17.py:138` |
-| L-033, flag falsa | P480, T480, I0, duas perguntas vivas, pagável | `app/ponto/tests/test_intervalo_regressoes_f17.py:166` |
-| L-033, flag verdadeira | Mesma conta e mesmas perguntas | `app/ponto/tests/test_intervalo_regressoes_f17.py:169` |
-| Ponta externa | Retenção com saída aberta, inclusive diante de falta escalar previamente lavrada | `app/ponto/tests/test_intervalo_regressoes_f17.py:172`, `app/folha/tests/test_furo_so_intervalo_nao_retem.py:151` |
-| Teto temporal | 19–07, sem pergunta às 06:57, duas perguntas às 07:05 e controle com turno aberto | `app/ponto/tests/test_intervalo_regressoes_f17.py:175,187` |
-| Esmeril | Testemunha financeira com célula e vínculo alimentados | `app/ponto/tests/test_intervalo_regressoes_f17.py:82` |
-
-Execução dos REDs e morte dos mutantes [nao verificado].
-
-## 3. Relação dos 56 vermelhos
-
-### F2 — 26 testes abastecidos pela mesma fixture [nao verificado]
-
-A fixture compartilhada de `c_mat` recebe S00:00/E01:00. O destino passa a representar a jornada completa de 19–07, com P=T=720−60=660. As assertivas originais dos 26 testes foram preservadas. `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:53-58`.
-
-| Nº | Teste | Alteração e conta | [nao verificado]
-|---:|---|---|
-| 1 | `test_RED_json_legado_sem_prova_de_escrita_recusa_mesmo_com_dia_igual` — `app/chamados/tests/test_e1_v15f.py:263` | F2, destino 660 min |
-| 2 | `test_RED_reversao_da_ida_mista_preserva_correcao_posterior_da_recusada` — `app/chamados/tests/test_e1_v15f.py:222` | F2, destino 660 min |
-| 3 | `test_RED_reversao_recusa_dia_que_mudou_apos_a_ida` — `app/chamados/tests/test_e1_v15f.py:250` | F2, destino 660 min |
-| 4 | `test_RED_grupo_de_DUAS_linhas_do_arquivo_fica_inteiro` — `app/chamados/tests/test_e1_c2_reversao_por_grupo.py:69` | F2, destino 660 min |
-| 5 | `test_RED_grupo_vetado_fica_intacto_e_contado_e_os_outros_revertem` — `app/chamados/tests/test_e1_c2_reversao_por_grupo.py:29` | F2, destino 660 min |
-| 6 | `test_controle_pk_sumido_desfaz_todas` — `app/chamados/tests/test_e1_c2_reversao_por_grupo.py:45` | F2, destino 660 min |
-| 7 | `test_controle_sem_veto_reverte_todas` — `app/chamados/tests/test_e1_c2_reversao_por_grupo.py:59` | F2, destino 660 min |
-| 8 | `test_RED_reversao_passa_pelo_mesmo_veto` — `app/chamados/tests/test_e1_v13d_exportada_fora.py:400` | F2, destino 660 min |
-| 9 | `test_RED_a_linha_da_exportada_fica_fora_contada_e_as_outras_migram` — `app/chamados/tests/test_e1_v13d_exportada_fora.py:222` | F2, destino 660 min |
-| 10 | `test_RED_o_GRUPO_sai_inteiro_a_linha_aberta_do_fato_da_exportada_nao_migra` — `app/chamados/tests/test_e1_v13d_exportada_fora.py:268` | F2, destino 660 min |
-| 11 | `test_RED_o_apply_nao_move_a_conversa` — `app/chamados/tests/test_e1_v15f.py:84` | F2, destino 660 min |
-| 12 | `test_G7_colisao_no_apply_a_segunda_recusa` — `app/chamados/tests/test_e1_v15f.py:373` | F2, destino 660 min |
-| 13 | `test_G8_escrita_parcial_no_grupo_desfaz_o_grupo_inteiro` — `app/chamados/tests/test_e1_v15f.py:396` | F2, destino 660 min |
-| 14 | `test_MORDE_o_reverter_sem_o_atomic_proprio` — `app/chamados/tests/test_e1_v15g.py:147` | F2, destino 660 min |
-| 15 | `test_RED_pk_de_conversa_no_arquivo_e_falha_e_nada_volta` — `app/chamados/tests/test_e1_v15g.py:108` | F2, destino 660 min |
-| 16 | `test_a_reversao_escreve_dentro_do_atomic_proprio` — `app/chamados/tests/test_e1_v15g.py:136` | F2, destino 660 min |
-| 17 | `test_o_fonte_real_recompilado_e_fiel` — `app/chamados/tests/test_e1_v15g.py:141` | F2, destino 660 min |
-| 18 | `test_RED_a_reversao_trava_na_ordem` — `app/chamados/tests/test_e1_v15f.py:151` | F2, destino 660 min |
-| 19 | `test_RED_ida_e_volta_de_pergunta_com_batida_origem` — `app/chamados/tests/test_e1_v15f.py:171` | F2, destino 660 min |
-| 20 | `test_RED_ida_recusa_turno_de_outra_batida` — `app/chamados/tests/test_e1_v15f.py:211` | F2, destino 660 min |
-| 21 | `test_MORDE_as_vivas_vao_ao_dia_do_turno_e_o_diurno_fica` — `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:129` | F2, destino 660 min |
-| 22 | `test_MORDE_migrada_o_plantio_e_reconhecido_e_o_descarimbo_nao_dispara` — `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:112` | F2, destino 660 min, `descarimbaria=0` |
-| 23 | `test_MORDE_aplicar_duas_vezes_mesmo_estado_e_uma_linha_de_trilha` — `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:166` | F2, destino 660 min |
-| 24 | `test_MORDE_colisao_com_o_fato_ja_aberto_no_dia_do_turno_fica_FORA` — `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:198` | F2, destino 660 min |
-| 25 | `test_MORDE_dry_nao_escreve` — `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:151` | F2, 3 candidatas, `descarimbaria=0` |
-| 26 | `test_MORDE_reversao_devolve_o_gravado` — `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:177` | F2, destino 660 min, um arquivo de reversão |
-
-O controle complementar retira as duas batidas internas e exige veto, rollback e ausência do arquivo de reversão. `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:139`.
-
-### Demais 30 testes [nao verificado]
-
-| Nº | Teste e origem | Grupo | Alteração e conta | [nao verificado]
-|---:|---|---|---|
-| 27 | `test_MORDE_os_dias_batidos_sao_ponto_fixo_na_PRIMEIRA_passada` — `app/ponto/tests/test_bateria_lavratura.py:1281` | G1 | Janela12–13 e pausa batida. P=T=240+240=480 |
-| 28 | `test_O222_o_furo_ja_sai_cobrado_na_PRIMEIRA_passada` — `app/ponto/tests/test_bateria_lavratura.py:1182` | G1 | Dias completos480, uma releitura do dia23 |
-| 29 | `test_DRY_K3_le_a_coluna_vigente_e_nao_grava` — `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:209` | G1 | Jornada480, classificação vazia, contador1 |
-| 30 | `test_K1_cartorio_furo_que_vira_cobrado_na_releitura_nao_conta` — `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:112` | G1 | Três jornadas completas480, contador0 |
-| 31 | `test_P1_segundo_ato_sem_forcar_nao_conta_dia_pulado` — `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:125` | G1 | Jornadas completas480, contadores1 e 0 |
-| 32 | `test_RED1_K2_com_releitura` — `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:103` | G1 | Controles480, coluna administrativa vazia, protestos0 |
-| 33 | `test_RED1_K2_primeira_passada` — `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:100` | G1 | Controles480, releituras0 |
-| 34 | `test_RED1_K3_com_releitura` — `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:109` | G1 | Jornada480, classificação vazia, protestos1 |
-| 35 | `test_RED1_K3_primeira_passada` — `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:106` | G1 | Jornada480, releituras0 |
-| 36 | `test_MORDE_o_credito_nao_fabrica_minuto_que_ninguem_bateu` — `app/ponto/tests/test_bateria_lavratura.py:811` | G2 | P540−60=480, realizado0 |
-| 37 | `test_MORDE_as_duas_pontas_sao_orfas_e_nada_some` — `app/ponto/tests/test_bateria_lavratura.py:633` | G2 | P480, realizado22:50−03:10=1180 |
-| 38 | `test_DISCRIMINA_declarado_zero_a_dobra_tira_o_suprimido_inteiro` — `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:323` | F3 | DNA histórico montado antes da asserção. Declarado0, HE100=540−60=480 |
-| 39 | `test_MORDE_a_pontualidade_do_dia_sobrevive_ao_lote_da_frota` — `app/ponto/tests/test_lote_de_celulas_nao_troca_de_colaborador.py:160` | F1 | Período apurado. P480, T420, A60 isolado e em lote |
-| 40 | `test_sitio_c_atraso_pelo_dna_congelado` — `app/ponto/tests/test_motor_dna.py:41` | F1 | Células alimentadas. P660, T540, A120 |
-| 41 | `test_v3_B_I27f_o_plantao_de_24h_MORDE_a_comparacao_que_nao_e_juiz` — `app/ponto/tests/test_o280_bateria_da_lei.py:4327` | R1 | Alimentação completa e D1. P1440, T1410, A30 |
-| 42 | `test_F11r_referencia_o_12x36_ja_passa_a_dobra_pelo_split` — `app/ponto/tests/test_o280_bateria_da_lei.py:1758` | G2 | P=T=360−60=300, HE100300, noturna300 |
-| 43 | `test_F2_borda_utc_turno_21_03` — `app/ponto/tests/test_o280_bateria_da_lei.py:1384` | G2 | P=T=300, I0, HE0, noturna legal342,86 |
-| 44 | `test_i26_A1_cabeca_longe_conta_a_TOTALIDADE` — `app/ponto/tests/test_o280_bateria_da_lei.py:5698` | F1 | P660−T620=A40 |
-| 45 | `test_i26_A4_cauda_antes_do_marco_conta_a_TOTALIDADE` — `app/ponto/tests/test_o280_bateria_da_lei.py:5735` | F1 | P660−T540=SA120 |
-| 46 | `test_i26_F1_cabeca_longe_no_noturno` — `app/ponto/tests/test_o280_bateria_da_lei.py:5929` | F1 | P660−T645=A15 |
-| 47 | `test_i26_F2_cauda_antes_do_marco_no_noturno` — `app/ponto/tests/test_o280_bateria_da_lei.py:5937` | F1 | P660−T630=SA30 |
-| 48 | `test_i26_F3_as_DUAS_pontas_no_noturno_e_o_PAR_que_se_afirma` — `app/ponto/tests/test_o280_bateria_da_lei.py:5945` | F1 | P660−T636=24, A12+SA12 |
-| 49 | `test_i26_o_previsto_dos_cadastros_novos_e_o_MEDIDO` — `app/ponto/tests/test_o280_bateria_da_lei.py:5679` | G2 | D12F/N12S=720−60=660, COM7=600−75=525 |
-| 50 | `test_v3_B_I28_o_par_da_CAUDA_nao_tem_janela_e_o_dia_paga_HE` — `app/ponto/tests/test_o280_bateria_da_lei.py:5165` | G2 | P660 e P0 na folga. Gabarito financeiro pendente |
-| 51 | `test_o_primeiro_bloco_ainda_responde_pelo_marco_de_entrada` — `app/ponto/tests/test_o73_volta_do_intervalo.py:104` | F1 | Células alimentadas. P420, T385, A30 |
-| 52 | `test_MORDE_previsto_vem_dos_marcos_nao_do_minutos_jornada` — `app/relatorios/tests/test_pdf_previsto_pelo_juiz.py:51` | G2 | 5×660/60=55h |
-| 53 | `test_o_censo_que_IMPEDE_a_declaracao_e_MEDIDO_a_cada_run` — `app/escala/tests/test_contract_juiz_escala.py:246` | C2 | TOMADORES vazio, instrumento reconhece transporte |
-| 54 | `test_CATRACA_composicao_congelada_exige_registro_no_mesmo_commit` — `app/core/tests/test_medida_turno_do_par.py:530` | C1 | 82+12=94 funções |
-| 55 | `test_nenhum_emissor_novo_sem_teto` — `app/ponto/tests/test_contract_teto_temporal.py:111` | C3 | Registra teto existente e RED antes/depois do encerramento |
-| 56 | `test_d_credito_com_pausa_integral_conserva_he_por_par` — `app/ponto/tests/test_intervalo_he_parcela_f13.py:109` | G3 | Feriado HE100=600+10=610. Dia comum HE50=600−480=120 |
-
-**Total da triagem fornecida:** 35 F, 17 G, 3 C e 1 R. Resultado dos 56 após as alterações [nao verificado].
-
-### B-I28 — pendência D5
-
-A asserção cadastral passa a exigir P660 e P0 na folga. `app/ponto/tests/test_o280_bateria_da_lei.py:5141`.
-
-A conta é:
-
-- Primeiro par, pela janela da HE e duração: 720−60=660.
-- Segundo par: 07:43−07:32=11 minutos.
-- Pela L-097, os 11 minutos fora do marco geram HE0. `app/docs/LEIS.md:117`.
-- A conservação financeira multipar precisa respeitar a main. O gêmeo histórico ainda afirma T735 e HE11. `app/ponto/tests/test_o280_bateria_da_lei.py:5259-5262`.
-
-O valor definitivo de trabalhado desse caso permanece [nao verificado]. Mantive as assertivas financeiras existentes para aplicação do comando **PARE nesse teste**. [nao verificado]
-
-## 4. Classes de `conservar_main`
-
-Para a comparação abaixo, **B** representa a base histórica do cadastro e **D** a duração que a f15 retirou do previsto. A base financeira atual recebe B−D+D=B somente quando a fonte cadastral confirma a retirada. **J** representa o previsto histórico de janela fixa.
-
-A publicação cadastral permanece independente do realizado. `app/escala/utils.py:2394-2399,2498-2499`, `app/ponto/juiz_batida.py:847-883`.
-
-| Classe | Main | f16 | Agora, base financeira | Origem |
-|---|---:|---:|---:|---|
-| `FAMILIA_FORA_DA_FATIA_2` | B | B−D | B, por D1 | `app/ponto/juiz_batida.py:1011` |
-| `DNA_SEM_MODO_DE_INTERVALO` | B | B | B | `app/ponto/juiz_batida.py:1018` |
-| `SEM_DESTINATARIO_UNICO_DA_PAUSA` | B | B−D | B | `app/ponto/juiz_batida.py:1036` |
-| `EFEITO_RESERVADO_FATIA_1` | B | B−D | B | `app/ponto/juiz_batida.py:373` |
-| `L084_COM_PAUSA` | B | B−D | B | `app/ponto/juiz_batida.py:1034` |
-| `L084_SEM_MARCOS` | Conforme cadastro | Conforme cadastro | Conforme cadastro | `app/ponto/juiz_batida.py:1040` |
-| `PERFIL_DIVERGE_DO_NOMINAL` | B | B−D | B | `app/ponto/juiz_batida.py:937` |
-| `ATA_SEM_RESPOSTA_FINANCEIRA_SEGURA` | B | B−D | B | `app/ponto/juiz_batida.py:1032` |
-| `CELULAS_SEM_ALIMENTACAO` | B | B−D | B, se comprovado | `app/ponto/juiz_batida.py:1015` |
-| `SEM_VINCULO` | Conforme autoridade disponível | Conforme autoridade disponível | Base histórica quando comprovada | `app/ponto/juiz_batida.py:1013` |
-| `VINCULO_DA_GEOMETRIA_DIVERGENTE` | B | B−D | B, se comprovado | `app/ponto/juiz_batida.py:1027` |
-| `SEM_DIA_JULGADO` | Conforme autoridade disponível | Conforme autoridade disponível | Base do dia pago quando comprovada | `app/ponto/juiz_batida.py:1004` |
-| `CONTEXTO_DE_OUTRA_JORNADA` | Conforme autoridade disponível | Conforme autoridade disponível | Base do dia pago quando comprovada | `app/ponto/juiz_batida.py:1006` |
-| `CONTEXTO_INTERVALO_INCOMPLETO` | B | B−D | B | `app/ponto/juiz_batida.py:451` |
-| `FOLGA_SEM_MARCO` | 0 | 0 | 0 | `app/ponto/juiz_batida.py:1029` |
-| `MODO_DURACAO_COM_MARCOS_FIXOS` | J | J | J | `app/ponto/juiz_batida.py:932` |
-| `SEM_PAUSA_POSITIVA_DECLARADA` | B | B | B | `app/ponto/juiz_batida.py:935` |
-| `SEM_TURNO_UNICO_PARA_EVIDENCIA` | B | B−D | B | `app/ponto/juiz_batida.py:942` |
-| `GEOMETRIA_DIVERGE_DO_PAR` | B | B−D | B | `app/ponto/juiz_batida.py:947` |
-| `EVIDENCIA_INTERNA_SEM_PAPEL_RESOLVIDO` | B | B−D | B | `app/ponto/juiz_batida.py:954` |
-| `DURACAO_MAIOR_QUE_PRESENCA` | B | B−D | B | `app/ponto/juiz_batida.py:334` |
-| `PAUSA_SEM_GOZO_APURAVEL` | B | B−D | B | `app/ponto/juiz_batida.py:365` |
-| `MINIMO_SUBLEGAL_AJUSTE_NAO_COMPROVADO` | B | B−D | B | `app/ponto/juiz_batida.py:367` |
-| `DEFICIT_DIA_CURTO_SEM_REGRA_ESPECIFICA` | B | B−D | B | `app/ponto/juiz_batida.py:379` |
-| `JANELA_SEM_PRESENCA` | B | B−D | B | `app/ponto/juiz_batida.py:1064` |
-| `NOTURNO_BRUTO_INCONSISTENTE` | B | B−D | B | `app/ponto/juiz_batida.py:1066` |
-| `NOTURNO_LIQUIDO_INCONSISTENTE` | B | B−D | B | `app/ponto/juiz_batida.py:409` |
-| `DESCONTO_EXCEDE_PRESENCA` | B | B−D | B | `app/ponto/juiz_batida.py:407` |
-| `PAUSAS_JULGADAS_SOBREPOSTAS` | B | B−D | B | `app/ponto/juiz_batida.py:401` |
-| `LUZ_SEM_BATIDA_UNIVOCA` | J | J | J | `app/ponto/juiz_batida.py:497` |
-| `BATIDAS_NAO_EXPLICADAS_PELA_ATA` | J | J | J | `app/ponto/juiz_batida.py:505` |
-| `DNA_PAUSA_INCOMPLETA` | J | J | J | `app/ponto/juiz_batida.py:528` |
-| `LAMPADA_ACESA_SEM_INSTANTE` | B | B−D | B | `app/ponto/juiz_batida.py:1072` |
-| `LAMPADA_SEM_ESTADO_LAVRADO` | J | J | J | `app/ponto/juiz_batida.py:548` |
-| `PONTAS_DA_PAUSA_CADASTRADA_INVERTIDAS` | J | J | J | `app/ponto/juiz_batida.py:545` |
-| `PONTAS_DA_PAUSA_INVERTIDAS` | J | J | J | `app/ponto/juiz_batida.py:578` |
-| `VALIDACAO_INTERVALO_INDISPONIVEL` | J | J | J | `app/ponto/juiz_batida.py:569` |
-| `VALIDADA_SEM_PAR_APURAVEL` | J | J | J | `app/ponto/juiz_batida.py:571` |
-| `MULTIPLAS_PAUSAS_SEM_IDENTIDADE_GEOMETRICA` | J | J | J | `app/ponto/juiz_batida.py:970` |
-| `CREDITO_FATIA_4` | Base histórica da parte fechada | B−D | B após decisão da composição conservada | `app/ponto/juiz_batida.py:1008,1251` |
-| `CREDITO_CONFLITO_PAR_PAGO` | B | B−D | B | `app/ponto/juiz_batida.py:1122` |
-| `CREDITO_COMPOSICAO_INSEGURA` | B | B−D | B | `app/ponto/juiz_batida.py:1132` |
-| `DESTINO_DEFICIT_PAUSA_INTERNA` | B | B−D | B | `app/ponto/juiz_batida.py:1199` |
-| `JORNADA_ABERTA_SEM_PAR_FECHADO` | Sem pagamento do par | Sem pagamento do par | Sem pagamento do par | `app/ponto/juiz_batida.py:1133` |
-
-A tabela descreve a base financeira do motor quando a classe chega à decisão financeira publicada. Incidência por classe, comparação executável com a main e valores efetivamente gravados [nao verificado]. [nao verificado]
-
-## 5. Catracas
-
-**C1:** medição estática efetuada pelo próprio `censo`. Registro final igual à composição medida, com 94 funções. As 12 inclusões foram:
-
-```text
-escala/servico_jornada.py::_minuto_do_dia
-escala/servico_jornada.py::eh_turno_partido
-escala/servico_jornada.py::eh_turno_partido_do_tipo
-escala/utils.py::_celula_do_dia
-escala/utils.py::_esc_vigente_do_dia
-escala/utils.py::intervalo_declarado_do_dia
-ponto/juiz_batida.py::_base_financeira_main
-ponto/juiz_batida.py::_desconto_da_duracao
-ponto/juiz_batida.py::_familia_da_pausa_continua
-ponto/juiz_batida.py::_marcos_da_duracao_sem_batidas
-ponto/juiz_batida.py::_presenca_sem_batida_interna
-ponto/juiz_batida.py::duracao_descontada_do_dia
-```
-
-`app/core/tests/test_medida_turno_do_par.py:136`, `app/core/medida_turno_do_par.py:335-389`.
-
-**C2:** medição estática final retornou `{'escala/alimentacao.py': 1}`. A contraprova retornou `{'escolha.py': 1}`. O transporte da identidade exclusivamente a `periodos_do_dia` foi reconhecido. `TOMADORES` continua vazio. `app/escala/tests/test_contract_juiz_escala.py:70,126,293`.
-
-**C3:** exemption com o mecanismo nomeado e REDs do cartório antes e depois do fim do turno e com jornada aberta. A remoção de `_turno_encerrado(data)` deve ser exercitada como mutante. `app/ponto/tests/test_contract_teto_temporal.py:27`, `app/ponto/tests/test_intervalo_regressoes_f17.py:175,187`.
-
-## 6. Quem mais lê
-
-| Leitor | Efeito |
-|---|---|
-| Grade | Consome o desconto cadastral pelo predicado compartilhado. `app/escala/utils.py:1788` |
-| Intervalo declarado | Identifica o desconto escalar efetivamente retirado do previsto. `app/escala/utils.py:2394` |
-| Previsto do dia | Consome a duração decidida na origem. `app/escala/utils.py:2499` |
-| Cartório | Usa a declaração escalar e grava os marcos faltantes. `app/ponto/services/cartorio.py:1701-1713` |
-| Motor, pontualidade | Lê a base financeira histórica. `app/ponto
-
-[truncado em 20000 de 24522 caracteres]
-
-_4988 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4989 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
