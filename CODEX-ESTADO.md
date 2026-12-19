@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:21** · publicado em **18/12/2026 23:21** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:22** · publicado em **18/12/2026 23:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:22 · sessao 1c4d9ba8b767 · - · - · origem=Ronald (tmux)
+
+**DP e porta da HE**
+
+- A lista **Cadastro x Realidade, assinatura C9**, recebe o retrato dos pares acima do teto. `medir` lê o carimbo do pareador, `lavrar` escreve o `MetricaSnapshot`, e `_teto_do_dia` formata a linha (`app/ponto/services/teto_na_lista.py:61-80,101-108`, `app/escala/services/cadastro_realidade.py:427-442`). O cron chama a lavratura diariamente (`app/config/crons.py:561-562`).
+- O C9 conserva o dia do pareador, 17/10, vão de 1.287 min e teto de 780. O gabarito financeiro de 16/10 deve ser comunicado pela **Pauta DP**, cujo escritor único é `app/pautas/services.py:176-213`. A emissão manual existente passa por `app/pautas/views.py:72-90`. A emissão automática por autorização em período exige competência exportada e autorização efetiva (`app/ponto/services/autorizacao_he_periodo.py:291-304`).
+- A Gestão de HE soma as pontas efetivamente publicadas pelo espelho e consulta as decisões vigentes pelo dia (`app/ponto/services/he_pendente_lavrado.py:60-74,98-119`, `app/ponto/services/gestao_he.py:69-108`). A sonda mostra 5 min recusados no dia 16 e 27 min com autorização no dia 17. Os 747 min são a foto da decisão do dia 17. Portanto, a pendência de 747 min precisa de encaminhamento humano e reapuração (`x_3_2_diff_n1g_879.json`, `/dias_que_mudam`, `app/ponto/services/gestao_he.py:110-129`).
+- O cron revisa recusas automáticas quando a pendência medida supera o limite cadastrado. A autorização humana não sofre revogação por essa porta (`app/ponto/portas/he.py:461-469,511-553`, `app/ponto/services/he_pendente_lavrado.py:186-215`). A competência 10 pode precisar de relavração dirigida, pois o escopo regular inclui a atual e a imediatamente anterior se ainda não entregue (`app/ponto/services/he_pendente_lavrado.py:330-347`). Limite cadastrado e valor da pendência reapurada [nao verificado].
+- A redecisão cabe à porta existente `app/ponto/portas/he.py:178-250`, chamada pelo POST de `app/ponto/views.py:506-550`. `_gravar` escreve a decisão e sua trilha (`app/ponto/portas/he.py:44-105`).
+
+**Linha proposta para Pauta DP** (`x_1_aval.txt:1`, `x_2_laudo_879.md`, `x_3_2_diff_n1g_879.json`, `/dias_que_mudam`)
+
+> col879 | 16/10/2026 comp 10. Jornada 19:55–05:00, cauda 17/10 08:00–18/10 05:27 (vão 180 min). Recusa 5 min no 16, autorização 747 no 17. Main medida 480 trabalhados, HE 0. Candidata 1767 trabalhados, HE50 120/HE100 627 indevidos. Gabarito L-085/L-097: 1767 trabalhados, 891,428571 noturnos, 480 previstos, HE50/100/noturnas/dobra e intra zero. Reapurar pontas e limite, redecidir no 16 pela Gestão HE e revisar autorização do 17.
+
+A linha é um encaminhamento manual. O montante efetivamente exportado e pago [nao verificado]. Nenhuma escrita efetuada.
 
 ## 18/12 23:21 · sessao 39c08ff4d8a2 · UI-SETAS-CLASSE · leitura · origem=Code
 
@@ -2305,46 +2321,4 @@ Preservar e adaptar os REDs de `app/ponto/tests/test_previsto_zerado_sem_guarda.
 
 Voltar a infraestrutura anterior elimina estaticamente as causas introduzidas pelas novas assinaturas, precedências e aquisições de Colaborador. A confirmação de quais testes efetivamente voltam ao verde exige execução do recorte na base e depois no desenho mínimo [nao verificado]. [nao verificado]
 
-## 18/12 22:43 · sessao 426675e254bf · - · - · origem=Ronald (tmux)
-
-## Causa
-
-O registro da trava de Colaborador vive na fila de `on_commit` da conexão. O helper exige Empresa antes do primeiro Colaborador registrado na transação inteira, ainda que seja de outro ato. `app/chamados/services/trava_do_colaborador.py:32-80`, `app/ponto/services/fechamento.py:2409-2420`, `app/folha/export.py:624-665`
-
-A criação da fixture de `EscalaColaborador` dispara o sinal que chama `invalidar_previsto`. Na c15, essa função trava o Colaborador mesmo quando não existe mensal para invalidar. O `TestCase` conserva esse registro em sua transação exterior. Isso explica as duas mensagens de `EntregaNaoTravada` apresentadas. `app/escala/signals.py:136-151`, `app/ponto/services/fechamento.py:2072-2086`
-
-| Porta | Colaborador previamente travado em produção |
-|---|---|
-| `executar_vinculo` | Nenhum chamador identificado. O executor abre seu atomic. Tela, Haiku, lista, chamado e cura de fase chegam por consultas. `app/colaboradores/services/vinculo.py:196-208`, `app/colaboradores/views.py:427-478`, `app/colaboradores/services/troca_pelo_chat.py:64-75`, `app/escala/regua_defesa.py:283-314`, `app/chamados/views.py:482-487`, `app/ponto/management/commands/censo_fase_12x36.py:403-433` |
-| `aplicar_marca` | CLI sem atomic exterior. Cada segmento tem sua própria transação. `app/colaboradores/management/commands/marcar_feriado_do_posto.py:41-77,103-124`, `app/colaboradores/services/feriado_do_posto.py:324-378` |
-| `previa_da_marca` | Executa somente na SOMBRA, em atomic exterior que engloba todos os segmentos. Pode exigir nova Empresa depois do primeiro dono, independentemente de `TestCase`, caso o universo atravesse empresas. A seleção usa o posto do vínculo, e a transferência altera a empresa do cadastro. `app/colaboradores/services/feriado_do_posto.py:209-225,394-430`, `app/colaboradores/views.py:1531-1545` |
-| Plano de folgas | Nenhum anterior identificado. O POST confirmado começa a aquisição em `_travar_correcao`. `app/escala/views_plano_folgas.py:115-125,135-157,183-217` |
-| `marcar_trabalha_em_feriado` | Sim, quando chamado pela marca, mas Empresa já antecede Colaborador. O comando administrativo chama diretamente, sem dono anterior. `app/colaboradores/services/feriado_do_posto.py:369-375`, `app/colaboradores/management/commands/sincronizar_feriado_admin.py:69-73`, `app/colaboradores/services/vinculo.py:916-947` |
-| Posto | Nenhum anterior identificado. Tela e backfill chegam aos serviços com atomic próprio. `app/colaboradores/views.py:929`, `app/colaboradores/management/commands/backfill_municipio_posto.py:93`, `app/colaboradores/services/estrutura.py:65,87-100,120-129` |
-| Transferência | O decorator apenas consulta disputa. A view inicia a aquisição de origem e destino. `salvar_inteiro` recebe dono já travado pela view, com Empresas em precedência. `app/colaboradores/mixins.py:292-313`, `app/chamados/services/disputa_emissao.py:39-47`, `app/colaboradores/views.py:1511-1535`, `app/colaboradores/services/colaborador.py:162` |
-| `aplicar_folga_calendario` | Nenhum anterior identificado. O decorator confere permissão, e o atomic começa nas linhas 642–644. `app/colaboradores/mixins.py:329-346`, `app/escala/views.py:609-644` |
-
-As fixtures confirmam o mecanismo em `app/colaboradores/tests/test_escala_aceite.py:26,28,50`, `app/chamados/tests/test_jv1_feriado_vira_vigia.py:39,56`, `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:45,77`, `app/colaboradores/tests/test_feriado_por_posto.py:52,100`, `app/escala/tests/test_bug136_plano_em_lote_relavra.py:29,47`, `app/escala/tests/test_folga_alcanca_o_dia.py:37,53`, `app/escala/tests/test_folga_aplicar.py:12,32`, `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:27,49` e `app/ponto/tests/test_materializar_turnos.py:50,91,122`.
-
-Ocorrência efetiva em produção [nao verificado].
-
-## Fidelidade
-
-A opção C foi cumprida parcialmente. Os invalidadores usam Colaborador, e a entrega toma Empresa e os donos dos mensais existentes da chave cadastrada. `app/ponto/services/fechamento.py:2077,2117,2446-2457`, `app/folha/views.py:135-138`, `app/folha/management/commands/regerar_txt_dominio.py:67-69`
-
-Restam:
-
-- `com_empresa=True` em vínculo, flag de feriado, dois segmentos da marca, posto, calendário e Plano. `app/colaboradores/services/vinculo.py:208,947`, `app/colaboradores/services/feriado_do_posto.py:349,369`, `app/colaboradores/services/estrutura.py:65`, `app/escala/views.py:644`, `app/escala/views_plano_folgas.py:120-122`.
-- `empresa_ids` na transferência, no save inteiro com intenção de transferir e na reabertura de período com chave cadastrada. `app/colaboradores/views.py:1518-1519`, `app/colaboradores/services/colaborador.py:162`, `app/ponto/services/fechamento.py:1854-1857`.
-- `para_lavra=True` na edição de template e no callback de célula. O helper considera qualquer cobrança viva do dono, enquanto o protocolo já existente da célula restringe a aquisição às cobranças relevantes ao intervalo regenerado. `app/escala/services/cadastro_tipo.py:158`, `app/ponto/portas/celula.py:128,270-285,620-631`, `app/ponto/services/fechamento.py:2401-2412,2434-2442`.
-
-O Plano já adquiria Empresa antes de Colaborador na main, conforme o diff x_6. Esse protocolo deve ser recuperado. As novas exigências de Empresa nas demais portas constituem escolhas técnicas da c15. O PRONTO exige proteger o mensal guardado, permitir REGEN nominal e preservar o hash após edição do vínculo. `app/docs/BACKLOG.md:1533`, `app/docs/LEIS.md:161`, `app/docs/CORTES.md:725`
-
-Duas classes aparentemente diferentes em x_1 são efeitos da mesma exceção:
-
-- O teste da falha na segunda propagação captura `RuntimeError`. `EntregaNaoTravada` herda dessa classe, permitindo que a exceção prematura passe despercebida até a asserção `[False, False]`. `app/colaboradores/tests/test_feriado_por_posto.py:504-524`, `app/folha/export.py:645`.
-- As seis falhas de cura de fase recebem `RECUSADO` porque o comando captura toda exceção do executor e a imprime. `app/ponto/management/commands/censo_fase_12x36.py:426-433`.
-
-A leitura respeitou o caráter somente leitura. Nenhum teste foi executado. [nao verificado]
-
-_4609 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4610 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
