@@ -1,7 +1,303 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:48** · publicado em **19/12/2026 13:50** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:59** · publicado em **19/12/2026 13:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:59 · sessao 9531752bd851 · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: achado 3 | proximo: Code certificar os 25 REDs e M13 | onde: app/ponto/tests/semente_tipos_ausencia.py:8.
+
+## Entrega
+
+Cura construída sobre a base `8d69cac61edc3b53260017361591c33188a91268`, em 14 arquivos autorizados.
+
+- Semente única baseada nos dados das migrations 0052, 0062 e 0063, com restauração idempotente e invalidação do cache. `app/ponto/tests/semente_tipos_ausencia.py:8`.
+- Admissão preservada pela leitura da linha viva sob `FOR SHARE`. `app/ponto/services/ausencia.py:91`.
+- Corrigidas as fixtures de concorrência e retirada de folga. `app/ponto/tests/test_abono_a4_portas.py:267` e `:375`.
+- Removido o parâmetro morto `checar_parcial` e seus quatro argumentos. `app/ponto/services/ausencia.py:388`.
+- Um teste novo de recomposição após esvaziamento, invalidação do cache e idempotência. `app/ponto/tests/test_abono_a4_portas.py:360`.
+
+**Certificação da suíte, RED e mutante pelo Code e opus [nao verificado].** Executei análise sintática por AST, comparação das asserções anteriores e `git diff --check`, com sucesso. [nao verificado]
+
+## Os 25 vermelhos de x_1
+
+As referências abaixo correspondem à cópia editada. As causas são conclusões por leitura do x_1 e do código. O resultado após a cura está [nao verificado] para todos os casos.
+
+| Nº | Teste | Causa e cura | [nao verificado]
+|---:|---|---|
+| 1 | `test_plano_aplicar_retirada_de_folga` | O lançamento encontrava a folga previamente gravada e era vetado pela precedência. Invertida a preparação dos fatos. `app/ponto/tests/test_abono_a4_portas.py:267`, `app/ponto/precedencia.py:599`. |
+| 2 | `test_plano_toggle_retirada_de_folga` | Mesmo cenário do apply, corrigido pela fixture comum. `app/ponto/tests/test_abono_a4_portas.py:300`. |
+| 3 | `test_espelho_de_ferias_desfaz_insert_ao_falhar_no_select_do_insumo` | Férias ausente do cadastro vivo impedia o INSERT. Semente no `setUp`. `app/ponto/tests/test_lost_update_ausencia_c10.py:29`. |
+| 4 | `test_falha_no_teto_preserva_anexo_homonimo_de_outra_ausencia` | Atestado ausente impedia alcançar a falha no teto. Mesma semente. `app/ponto/tests/test_lost_update_ausencia_c10.py:96`. |
+| 5 | `test_porta_generica_desfaz_insert_e_upload_ao_falhar_no_teto` | Atestado ausente impedia o INSERT e upload. Mesma semente. `app/ponto/tests/test_lost_update_ausencia_c10.py:74`. |
+| 6 | `test_abandono_trava_colaboradores_em_pk_com_todos_os_dias_vivos` | O abandono exigia `falta` viva no cadastro. Semente no `setUp`. `app/ponto/tests/test_lost_update_ausencia_c7.py:29`, `app/ponto/management/commands/marcar_abandono_provisorio.py:104`. |
+| 7 | `test_commit_recusado_na_reabertura_preserva_so_anexo_antigo` | Atestado ausente impedia a reabertura. Semente c7. `app/ponto/tests/test_lost_update_ausencia_c7.py:99`. |
+| 8 | `test_commit_recusado_no_reenvio_preserva_anexo_da_viva` | Atestado ausente impedia a admissão do reenvio. Semente c7. `app/ponto/tests/test_lost_update_ausencia_c7.py:128`. |
+| 9 | `test_erro_no_select_do_insumo_desfaz_insert_e_arquivo` | Atestado ausente impedia chegar ao SELECT injetado. Semente c7. `app/ponto/tests/test_lost_update_ausencia_c7.py:148`. |
+| 10 | `test_app_responde_falta_livre_invalida_derivado_no_ato` | `FALTA_DIA` materializa `falta`, recusada sem cadastro. Semente no `setUp`. `app/chamados/services/materializacao.py:1265`, `app/ponto/tests/test_previsto_zerado_sem_guarda.py:35`. |
+| 11 | `test_abandono_dry_e_falha_no_segundo_colaborador_desfazem_o_comando` | Dry passa pela mesma porta de criação de falta. Semente c5. `app/ponto/tests/test_lost_update_ausencia_c5.py:383`. |
+| 12 | `test_abandono_reabre_d1_enquanto_lancamento_disputa_d2` | Os dois produtores dependem de `falta` cadastrada. Semente c5. `app/ponto/tests/test_lost_update_ausencia_c5.py:140`. |
+| 13 | `test_nascimento_trava_donos_antes_do_conflito_e_da_escrita` — ERROR | A admissão recusava `falta` antes da consulta de conflito. Semente c5. `app/ponto/services/ausencia.py:563`, `app/ponto/tests/test_lost_update_ausencia_c5.py:120`. |
+| 14 | `test_vulture_zero` | Variável `checar_parcial` sem leitor. Removida da assinatura, docstring e chamadores. `app/ponto/services/ausencia.py:392`. |
+| 15 | `test_edicao_ganha` | Segundo login do mesmo staff derrubava a primeira sessão. Segundo DP independente. `app/ponto/tests/test_abono_a4_portas.py:380`, `app/core/signals.py:46`. |
+| 16 | `test_inativacao_ganha_da_edicao` | Mesma invalidação de sessão, corrigida em `_corrida`. `app/ponto/tests/test_abono_a4_portas.py:461`. |
+| 17 | `test_inativacao_ganha_do_lancamento` | Mesma invalidação de sessão, corrigida em `_corrida`. `app/ponto/tests/test_abono_a4_portas.py:455`. |
+| 18 | `test_lancamento_ganha` | Mesma invalidação de sessão, corrigida em `_corrida`. `app/ponto/tests/test_abono_a4_portas.py:452`. |
+| 19 | `test_apply_falta_pela_grade_e_atestado_sem_numero` | Escritor recusava os dois tipos ausentes. Semente antes de `_cadastro`. `app/ponto/tests/test_atomicidade_rederivar_minutos.py:20`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:171`. |
+| 20 | `test_apply_trava_agendamento_e_ausencias_antes_de_vincular` | Espelho recusava os cinco dias de férias e registrava as recusas. Semente antes da fixture. `app/ponto/services/ausencia.py:1636`, `app/ponto/tests/test_hj091_ferias_derivadas.py:87`. |
+| 21 | `test_view_inss_desfaz_insert_e_upload_ao_falhar_no_teto` | `afastamento_inss` ausente provocava recusa anterior ao SQL injetado. Semente c10. `app/ponto/tests/test_lost_update_ausencia_c10.py:80`. |
+| 22 | `test_decisao_segura_edicao_espera_e_preserva_decisao` | A edição exigia `falta` cadastrada. Semente no `setUp`. `app/ponto/tests/test_lost_update_ausencia_trava.py:22`. |
+| 23 | `test_edicao_segura_decisao_espera_e_aprova_range_editado` | Mesma recusa na admissão da edição. Mesma semente. `app/ponto/tests/test_lost_update_ausencia_trava.py:102`. |
+| 24 | `test_nascimento_trava_donos_antes_do_conflito_e_da_escrita` — FAIL | A recusa interrompia o SQL após as travas dos donos. Semente c5 restaura a premissa. `app/ponto/tests/test_lost_update_ausencia_c5.py:135`. |
+| 25 | `test_primeiro_envio_concorrente_responde_com_o_mesmo_id_e_so_um_upload` | Atestado ausente impedia o primeiro INSERT de sinalizar o evento da corrida. Semente c5. `app/ponto/tests/test_lost_update_ausencia_c5.py:206`, `app/api/views.py:1800`. |
+
+O x_1 contém 25 ocorrências referentes a 24 métodos, pois o teste de nascimento c5 aparece como ERROR e FAIL. [nao verificado]
+
+## Provas por leitura — D3 e D4
+
+- **302:** `_corrida` autenticava duas vezes o mesmo superusuário. O receiver `sessao_unica_staff` chama `invalidar_sessoes_anteriores`, que apaga a sessão anterior. `app/core/signals.py:46`, `app/core/views.py:26`. O destino efetivo dos redirects do x_1 está [nao verificado].
+- **DoesNotExist:** o tipo personalizado pertence à faixa de atestado. A precedência recusa lançamento sobre uma `FolgaDia` preexistente e a view traduz a recusa. A fixture então buscava uma ausência que não havia nascido. `app/ponto/precedencia.py:64`, `:581`, `:599`, `app/ponto/views.py:2667`, `app/ponto/tests/test_abono_le_catalogo.py:97`.
+- **HJ091:** `espelhar_ferias` captura `AusenciaInvalida` por dia. Assim se explica o `0 != 5` na contagem das ausências vinculadas. `app/ponto/services/ausencia.py:1636`, `:1643`.
+- **Atomicidade:** o comando converte `AusenciaInvalida` do escritor em `recusada`. A divergência fornecida mostra exatamente duas recusadas. `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:171`.
+- **C10:** o SQL injetado observa a consulta posterior ao INSERT. A recusa do tipo vinha antes desse INSERT, deixando a lista de erros SQL vazia. `app/ponto/tests/test_lost_update_ausencia_c10.py:39`, `:59`, `app/ponto/services/ausencia.py:563`.
+- **C5:** o nascimento consulta o cadastro antes do conflito e da escrita. A concorrência do primeiro envio depende de um evento emitido ao alcançar o INSERT. As duas falhas decorrem da interrupção por tipo ausente. `app/ponto/services/ausencia.py:563`, `app/ponto/tests/test_lost_update_ausencia_c5.py:120`, `:206`.
+
+Nenhuma contagem de consultas precisou ser alterada. A nova leitura é `FOR SHARE`, enquanto a observação c5 de travas dos donos seleciona `FOR UPDATE` e `FOR NO KEY UPDATE`. `app/ponto/services/ausencia.py:97`, `app/ponto/tests/test_lost_update_ausencia_c5.py:36`.
+
+## Origem da semente e M13
+
+A função lê `TIPOS` diretamente da migration 0052, complementa o campo `fim` com `FIM` da 0062 e incorpora o ajuste de parcialidade do atestado da 0063. `app/ponto/migrations/0052_seed_tipoausencia.py:9`, `app/ponto/migrations/0062_fim_dos_17_tipos.py:25`, `app/ponto/migrations/0063_atestado_aceita_horas.py:19`.
+
+O selo do catálogo congelado exclui o diretório `tests` de sua varredura. A origem escolhida satisfaz o READ da semente histórica. `app/ponto/tests/test_contract_catalogo_congelado.py:72`, `:140`.
+
+**M13 — remover a invalidação do cache após semear**
+
+```diff
+--- a/app/ponto/tests/semente_tipos_ausencia.py
++++ b/app/ponto/tests/semente_tipos_ausencia.py
+@@
+-from ponto.catalogo.ausencias import invalidar_cache
+ from ponto.models import TipoAusencia
+@@
+     ], ignore_conflicts=True)
+-    # bulk_create não emite post_save.
+-    invalidar_cache()
+```
+
+Teste que deve matar M13: [nao verificado]
+
+`AbonoAdmissaoConcorrenteTest.test_semente_recompoe_catalogo_apos_esvaziamento` — `app/ponto/tests/test_abono_a4_portas.py:360`.
+
+O teste esvazia o cadastro, aquece o cache com a tabela vazia, recompõe os tipos e compara a leitura cacheada com a fotografia viva. Sem a invalidação, permanece a fotografia anterior. O catálogo congelado tem `atestado.parcial=False`, enquanto a semente atual tem `True`. `app/ponto/catalogo/ausencias.py:95`, `:263`, `:269`, `app/ponto/migrations/0063_atestado_aceita_horas.py:20`.
+
+Resultado do RED e morte do mutante [nao verificado].
+
+## Censo adicional de TransactionTestCase
+
+A busca estática localizou 58 classes transacionais, considerando também herança de classes de teste. Entre as que alcançam as portas e ficaram fora dos vermelhos de x_1, identifiquei: [nao verificado]
+
+| Classe ou caso | Motivo pelo qual ficou fora dos vermelhos |
+|---|---|
+| `LostUpdateAusenciaC4PostgresTest` — `app/ponto/tests/test_lost_update_ausencia_c4.py:17` | A edição de férias é recusada antes da admissão, pela guarda da origem. `app/ponto/services/ausencia.py:170`. |
+| `test_lotes_admitem_tipos_em_ordem_oposta` — `app/ponto/tests/test_abono_a4_portas.py:511` | Já possuía semente local de falta e atestado, agora centralizada no `setUp`. |
+| `test_abandono_nao_retem_admissao_do_outro_colaborador` — `app/ponto/tests/test_abono_a4_portas.py:537` | Utilizava a mesma semente local. |
+| `test_segunda_admissao_passa_com_cadastro_esperando` — `app/ponto/tests/test_abono_a4_portas.py:558` | Cadastra explicitamente seu tipo personalizado. |
+| `AtomicidadePortasC3Test` — `app/chamados/tests/test_atomicidade_portas_c3.py:102` | Cria agendamento com espelho, mas a asserção verifica a trava e recusa do agendamento. |
+| `FeriasForaDeTransacaoTest` — `app/ferias/tests/test_atomicidade_da_porta.py:21` | Os testes conferem agendamento, saldo, snapshot e reversão. |
+| `PortasForaDeTransacao` — `app/ferias/tests/test_atomicidade_porta.py:16` | Os testes conferem aprovação, agendamento e saldo de dias concedidos. |
+
+**Três achados fora de ARQUIVOS:** os últimos três cenários alcançam `espelhar_ferias`, que captura a recusa dos dias de ausência. Podem satisfazer suas asserções mesmo com o espelho incompleto. `app/ferias/models.py:444`, `app/ponto/services/ausencia.py:1643`.
+
+Falta incluir a semente nesses três arquivos para que seus cenários também sejam independentes da ordem transacional. Permanecem fora desta entrega por D7. Execução desses casos [nao verificado].
+
+## Diff integral
+
+```diff
+--- a/app/chamados/tests/test_o261_e1_ausencia_rejeitada_devolve.py
++++ b/app/chamados/tests/test_o261_e1_ausencia_rejeitada_devolve.py
+@@ -123 +123 @@
+-                       registrado_por=self.dp, se_existir='retornar_mesmo_tipo', checar_parcial=False)
++                       registrado_por=self.dp, se_existir='retornar_mesmo_tipo')
+--- a/app/ponto/services/ausencia.py
++++ b/app/ponto/services/ausencia.py
+@@ -392 +392 @@
+-                   ip=None, se_existir='veto', checar_parcial=True, agendamento_ferias=None):
++                   ip=None, se_existir='veto', agendamento_ferias=None):
+@@ -446,2 +445,0 @@
+-    \`checar_parcial\` permanece na assinatura para os chamadores legados
+-    (todos enviam zero minutos). A admissao valida sempre o cadastro e os minutos.
+@@ -1643 +1641 @@
+-                checar_parcial=False, agendamento_ferias=agendamento)
++                agendamento_ferias=agendamento)
+--- /dev/null
++++ b/app/ponto/tests/semente_tipos_ausencia.py
+@@ -0,0 +1,22 @@
++"""Restaura o cadastro semeado depois do flush dos TransactionTestCase."""
++from importlib import import_module
++
++from ponto.catalogo.ausencias import invalidar_cache
++from ponto.models import TipoAusencia
++
++
++def semear_tipos_ausencia():
++    tipos = import_module('ponto.migrations.0052_seed_tipoausencia').TIPOS
++    fins = import_module('ponto.migrations.0062_fim_dos_17_tipos').FIM
++    # A migration 0063 tornou atestado parcial.
++    TipoAusencia.objects.bulk_create([
++        TipoAusencia(
++            codigo=codigo, nome=nome, efeito=efeito, exige_documento=doc,
++            bloqueia_ponto=bloqueia, parcial=parcial or codigo == 'atestado',
++            medico=medico, gerado_por_modulo=modulo, ordem=ordem,
++            fim=fins[codigo], ativo=True,
++        )
++        for codigo, nome, efeito, doc, bloqueia, parcial, medico, modulo, ordem in tipos
++    ], ignore_conflicts=True)
++    # bulk_create não emite post_save.
++    invalidar_cache()
+--- a/app/ponto/tests/test_abono_a4_portas.py
++++ b/app/ponto/tests/test_abono_a4_portas.py
+@@ -11,0 +12 @@
++from django.contrib.auth import get_user_model
+@@ -33,0 +35 @@
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -267 +268,0 @@
+-        FolgaDia.objects.create(escala_colaborador=self.ec, data=DIA, tipo='FD')
+@@ -270,0 +272,2 @@
++        # A ausencia ja existia quando a folga foi gravada. A porta veta o inverso.
++        FolgaDia.objects.create(escala_colaborador=self.ec, data=DIA, tipo='FD')
+@@ -350,0 +354,2 @@
++        semear_tipos_ausencia()
++        self.addCleanup(CAT.invalidar_cache)
+@@ -354,3 +359,15 @@
+-        CAT.invalidar_cache()
+-        self.addCleanup(CAT.invalidar_cache)
+-        TipoAusencia.objects.get_or_create(codigo='abono', defaults={'nome': 'Abono', 'efeito': 'abona'})
++
++    def test_semente_recompoe_catalogo_apos_esvaziamento(self):
++        # O setUp de cada caso repõe a semente que o flush anterior removeu.
++        antes = CAT.vigente(fresco=True)
++        self.assertTrue(TipoAusencia.objects.get(codigo='atestado').parcial)
++        TipoAusencia.objects.all().delete()
++        self.assertEqual(CAT.vigente(fresco=True), {})
++        # Aquecer o cache com a tabela vazia reproduz a leitura entre o flush e o proximo setUp.
++        self.assertNotEqual(CAT.vigente(), antes)
++        semear_tipos_ausencia()
++        self.assertEqual(CAT.vigente(fresco=True), antes)
++        self.assertEqual(CAT.vigente(), antes)
++        pks = set(TipoAusencia.objects.values_list('pk', flat=True))
++        semear_tipos_ausencia()
++        self.assertEqual(set(TipoAusencia.objects.values_list('pk', flat=True)), pks)
+@@ -362 +379,3 @@
+-        client2.force_login(self.dp)
++        # Um segundo login do mesmo staff encerra a primeira sessão.
++        outro_dp = get_user_model().objects.create_superuser('abono_catalogo_2', 'teste2@example.com', 'x')
++        client2.force_login(outro_dp)
+@@ -452,7 +470,0 @@
+-    def _tipos_do_lote(self):
+-        # TransactionTestCase pode ter esvaziado o cadastro no flush anterior.
+-        TipoAusencia.objects.get_or_create(codigo='falta', defaults={'nome': 'Falta', 'efeito': 'desconta'})
+-        TipoAusencia.objects.get_or_create(codigo='atestado', defaults={
+-            'nome': 'Atestado', 'efeito': 'abona', 'exige_documento': True, 'parcial': True})
+-        CAT.invalidar_cache()
+-
+@@ -500 +511,0 @@
+-        self._tipos_do_lote()
+@@ -527 +537,0 @@
+-        self._tipos_do_lote()
+--- a/app/ponto/tests/test_atomicidade_rederivar_minutos.py
++++ b/app/ponto/tests/test_atomicidade_rederivar_minutos.py
+@@ -10,0 +11 @@
++from ponto.catalogo.ausencias import invalidar_cache
+@@ -12,0 +14 @@
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -17,0 +20,2 @@
++        semear_tipos_ausencia()
++        self.addCleanup(invalidar_cache)
+--- a/app/ponto/tests/test_hj091_ferias_derivadas.py
++++ b/app/ponto/tests/test_hj091_ferias_derivadas.py
+@@ -23,0 +24 @@
++from ponto.catalogo.ausencias import invalidar_cache
+@@ -24,0 +26 @@
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -83,0 +86,5 @@
++    def setUp(self):
++        semear_tipos_ausencia()
++        self.addCleanup(invalidar_cache)
++        super().setUp()
++
+--- a/app/ponto/tests/test_lost_update_ausencia_c10.py
++++ b/app/ponto/tests/test_lost_update_ausencia_c10.py
+@@ -14,0 +15 @@
++from ponto.catalogo.ausencias import invalidar_cache
+@@ -16,0 +18 @@
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -26,0 +29,2 @@
++        semear_tipos_ausencia()
++        self.addCleanup(invalidar_cache)
+@@ -137 +141 @@
+-                                 status='aprovada', registrado_por=self.dp, checar_parcial=False,
++                                 status='aprovada', registrado_por=self.dp,
+--- a/app/ponto/tests/test_lost_update_ausencia_c16.py
++++ b/app/ponto/tests/test_lost_update_ausencia_c16.py
+@@ -14,0 +15 @@
++from ponto.catalogo.ausencias import invalidar_cache
+@@ -15,0 +17 @@
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -20,0 +23,2 @@
++        semear_tipos_ausencia()
++        self.addCleanup(invalidar_cache)
+--- a/app/ponto/tests/test_lost_update_ausencia_c4.py
++++ b/app/ponto/tests/test_lost_update_ausencia_c4.py
+@@ -9,0 +10 @@
++from ponto.catalogo.ausencias import invalidar_cache
+@@ -11,0 +13 @@
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -16,0 +19,2 @@
++        semear_tipos_ausencia()
++        self.addCleanup(invalidar_cache)
+--- a/app/ponto/tests/test_lost_update_ausencia_c5.py
++++ b/app/ponto/tests/test_lost_update_ausencia_c5.py
+@@ -22,0 +23 @@
++from ponto.catalogo.ausencias import invalidar_cache
+@@ -24,0 +26 @@
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -62,0 +65,2 @@
++        semear_tipos_ausencia()
++        self.addCleanup(invalidar_cache)
+--- a/app/ponto/tests/test_lost_update_ausencia_c7.py
++++ b/app/ponto/tests/test_lost_update_ausencia_c7.py
+@@ -13,0 +14 @@
++from ponto.catalogo.ausencias import invalidar_cache
+@@ -15,0 +17 @@
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -26,0 +29,2 @@
++        semear_tipos_ausencia()
++        self.addCleanup(invalidar_cache)
+--- a/app/ponto/tests/test_lost_update_ausencia_trava.py
++++ b/app/ponto/tests/test_lost_update_ausencia_trava.py
+@@ -10,0 +11 @@
++from ponto.catalogo.ausencias import invalidar_cache
+@@ -12,0 +14 @@
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -19,0 +22,2 @@
++        semear_tipos_ausencia()
++        self.addCleanup(invalidar_cache)
+--- a/app/ponto/tests/test_previsto_zerado_sem_guarda.py
++++ b/app/ponto/tests/test_previsto_zerado_sem_guarda.py
+@@ -16,0 +17 @@
++from ponto.catalogo.ausencias import invalidar_cache
+@@ -19,0 +21 @@
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -32,0 +35,2 @@
++        semear_tipos_ausencia()
++        self.addCleanup(invalidar_cache)
+--- a/app/ponto/tests/test_varredura_classe_b_ausencia.py
++++ b/app/ponto/tests/test_varredura_classe_b_ausencia.py
+@@ -104,2 +104 @@
+-            criar_ausencia(colaborador=c, tipo='atestado', data=dia, status='aprovada', registrado_por=self.sis,
+-                           che
+
+[truncado em 20000 de 20615 caracteres]
 
 ## 19/12 13:48 · sessao 8bc54c656d0c · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -2483,23 +2779,4 @@ Os dez domingos somam 2.404 min, dos quais 720 na comp 12. Incluindo 02/11, são
 
 `x_1:37,46,48,54–56,58–59,66,71–72,85,87,104`.
 
-## 19/12 12:59 · sessao 4ca5c27da37b · - · - · origem=Ronald (tmux)
-
-**DP documentado**
-
-- col879 16/10, 747 min de HE para redecisão. CORTES.md:796, BACKLOG.md:2553, RELATO.md:824.
-- col1010 04–05/11, HE50 de 120 min e HE100 de 114,6 min em disputa. Pendente nominal escrito. RELATO.md:12294, BACKLOG.md:2332.
-- col788 30/09, aviso de 57,4 min de HE relativo à PAR. RELATO.md:5826. A inclusão da divergência atual de pareamento está [nao verificado].
-- col129 11/10 e col155 04/10 e 18/10, obrigação de encaminhamento ao DP já registrada. CORTES.md:750.
-- Os cinco F7c já têm destinação para lista DP. RELATO.md:1488.
-
-**Faltantes confirmados**
-
-- col516 23/10, cerca de 240 min de noturno, cauda de turno.
-- col727 11/11, cerca de 240 min de noturno, cauda de turno.
-
-Ambos expressamente excluídos da lista anterior. RELATO.md:11047.
-
-Os demais casos sem registro nominal identificável devem ser conferidos pela lista do item 1. A presença em listas externas citadas pelos documentos e sua entrega ao DP estão [nao verificado]. A lista do admin de col451, col302 e col992 está registrada no BACKLOG.md:2553 e CORTES.md:737.
-
-_5026 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5027 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
