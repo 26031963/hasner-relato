@@ -1,7 +1,323 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:22** · publicado em **19/12/2026 19:22** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:24** · publicado em **19/12/2026 19:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:24 · sessao ed61e54cd3ea · A4-FILA-DO-OPUS · leitura · origem=Code
+
+RESUMO: achado | proximo: fechar tripwire, corrigir comentario e unificar oferta de anexo | onde: app/ponto/services/dia_decidido.py:144,479; app/api/views.py:1033
+
+## 1. JA FAZ? QUANTO AFETA? CABE NA ORIGEM? DEPENDE DE JUIZ?
+
+| Ponto do BACKLOG:2158 | Situação no hash | Quanto afeta | Cabe na origem? | Dependência |
+|---|---|---|---|---|
+| 1. Estado aberto novo derruba leitores | **Defeito latente.** As duas chaves atuais coincidem, mas o acesso direto continua vulnerável. | Zero estados abertos atuais sem palavra. | Sim, tripwire de igualdade dos conjuntos. | Nenhuma para essa correção. `app/ponto/services/ausencia.py:1071`, `app/ponto/services/dia_decidido.py:146-149,479` |
+| 2. Comentário desatualizado | **Sim.** A descrição diverge da implementação. | Zero efeito funcional direto. | Sim, corrigir duas linhas de comentário. | Nenhuma. `app/ponto/services/dia_decidido.py:144-145,479,674` |
+| 3. Histórico com prefixo contraditório | **Curado.** O Histórico já usa o compositor da palavra. | Registro anterior de 21 lançamentos, 12 pessoas. Volume atual [nao verificado]. | Já resolvido pela A4-HISTORICO-UMA-ESPERA. | Nenhuma nova intervenção. `app/docs/BACKLOG.md:2159`, `app/ponto/services/dia_decidido.py:668-674` |
+| 4. API oferece anexo para férias abertas | **Sim.** A oferta existe e a porta recusa a ação. | Estoque em produção [nao verificado]. | Sim, compartilhar a guarda de férias entre oferta e execução. | HJ-091 já protege a escrita. Falta o leitor. `app/api/views.py:1033-1039,3073-3081`, `app/ponto/services/ausencia.py:139-145` |
+
+A obra pode ser reduzida aos pontos 1, 2 e 4. O ponto 3 tem código e teste específicos da cura já presentes. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:110-166`
+
+## 2. Caminho concreto dos quatro pontos
+
+### 2.1 Estado aberto novo sem palavra
+
+A autoridade dos estados abertos é `ABERTAS`, registrada como juiz em `app/core/juizes.py:267`. Atualmente contém `aguardando_documento` e `aguardando_decisao`, ambos presentes em `ESPERA`. `app/ponto/services/ausencia.py:1071`, `app/ponto/services/dia_decidido.py:146-149`
+
+**Entrada que demonstra o defeito latente:** uma declaração em dia passado da janela, sem ausência aprovada concorrente, com um hipotético estado `aguardando_revisao` acrescentado a `ABERTAS` e `STATUS_CHOICES`, sem acrescentar sua palavra a `ESPERA`. O estado é hipotético, mas o caminho da exceção está demonstrado. `app/ponto/models.py:706-710`, `app/ponto/services/dia_decidido.py:475-480`
+
+1. `cobertura_ausencia_periodo` para cobrança admite a ausência não rejeitada. A cobertura de folha admite somente aprovadas. `app/ponto/turnos.py:2604-2608,2867-2918`
+2. O espelho transporta o lançamento em `_pendente_do_dia` porque seu estado pertence a `ABERTAS`. `app/ponto/services/espelho.py:601-611,915-917`
+3. `aplicar_palavra_do_dia` entrega a ausência pendente a `do_dia`. `app/ponto/services/espelho.py:314-334`
+4. `ESPERA[status]` levanta `KeyError` antes de montar a palavra. `app/ponto/services/dia_decidido.py:475-480`
+
+Os três caminhos atingidos são:
+
+| Leitor | Caminho |
+|---|---|
+| Espelho web | Chama o serviço e posteriormente renderiza o crachá de ausência. `app/ponto/views.py:161-163,211-218`, `app/templates/ponto/espelho.html:206-208` |
+| PDF | Consome o mesmo espelho e imprime `palavra_dia` na observação. `app/relatorios/pdf_espelho.py:239-243,641-643,681-692` |
+| API v2 | Consome o mesmo espelho e publica `palavra_dia` no JSON. `app/api/views.py:1335-1340,1373,1499,1567` |
+
+A exceção antecede a apresentação nos três leitores. A reprodução HTTP efetiva e a renderização no aplicativo nativo estão [nao verificado].
+
+Não localizei o tripwire de igualdade pedido pelo BACKLOG [nao verificado]. O selo existente verifica o acesso ao mapa e a recusa de estados inválidos, usando exemplos fixos. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:35-65`
+
+### 2.2 Comentário de `dia_decidido.py`
+
+O comentário afirma que a palavra sai de `get_status_display` quando existe. O caminho do dia consulta diretamente `ESPERA`. O Histórico prefere o mapa e usa o texto do cadastro quando falta uma chave. `app/ponto/services/dia_decidido.py:144-149,479,674`
+
+**Entrada concreta:** `status='aguardando_documento'`. O modelo oferece `Aguardando documento do colaborador`, enquanto o mapa oferece `aguardando documento`. `do_dia` usa a segunda expressão. `app/ponto/models.py:706`, `app/ponto/services/dia_decidido.py:147,479`
+
+A correção é documental e pode declarar o contrato entre `ESPERA` e `ABERTAS`. `app/docs/BACKLOG.md:2158`
+
+### 2.3 Histórico
+
+**Curado no hash.** A obra A4-HISTORICO-UMA-ESPERA consta como fechada em 17/12, commit `763d2aefc`. `app/docs/BACKLOG.md:2159`
+
+Entrada concreta:
+
+| Lançamento | Texto produzido atualmente |
+|---|---|
+| Atestado sem anexo, `aguardando_documento` | `Atestado aguardando documento` |
+| Atestado com anexo, `aguardando_decisao` | `Atestado aguardando decisao do DP` |
+
+Os dois resultados estão explicitamente cobertos pelo teste. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:151-166`
+
+A sequência é `Ausencia.status` → `veredito_do_lancamento` → `linha_do_tempo` → `palavra_do_dia` → `h.rotulo` no template. `app/ponto/services/dia_decidido.py:498-509,646-674,259-267`, `app/templates/ponto/partials/painel_ausencia.html:198`
+
+O lote também consome essas linhas, inclusive para o CSV. `app/ponto/services/atestados_lote.py:46-65,128`
+
+### 2.4 Oferta de anexo para férias
+
+**Entrada concreta reproduzível em fixture:**
+
+- Colaborador C.
+- Ausência `pk=7`, `tipo='ferias'`, `status='aguardando_decisao'`, documento vazio.
+- Chamado visível de C com `modulo_origem='ausencia_colab'` e `contexto_json={'ausencia_id': 7}`.
+
+Os campos existem em `app/ponto/models.py:748-755,782-785,814-815` e `app/chamados/models.py:52,60-61`.
+
+O GET `/api/chamados/v2/` encontra a ausência e oferece o bloco:
+
+```json
+{
+  "ausencia_id": 7,
+  "url": "/api/ausencias/7/documento/",
+  "rotulo": "Anexar comprovante",
+  "ajuda": "Anexe a foto do atestado ou declaracao."
+}
+```
+
+`app/api/urls.py:73,83`, `app/api/views.py:1023-1039,1123`
+
+O POST do mesmo colaborador com arquivo válido passa pela condição de estado aberto, chega a `anexar_documento` e recebe **409, `ferias_derivada`**, com orientação para corrigir férias na Gestão de Férias. `app/api/views.py:3042-3047,3073-3081`, `app/ponto/services/ausencia.py:117,126-145,1200-1207`
+
+O defeito está provado no contrato HTTP. O botão no cliente nativo está [nao verificado].
+
+O caso é de passivo potencial. A criação avulsa de férias é vetada e o espelho regular do agendamento nasce aprovado. A guarda protege férias com ou sem FK de origem. `app/ponto/services/ausencia.py:139-145,421-426,1615-1620`
+
+Existe ainda um leitor irmão da mesma ação no card web, que oferece anexo pelo valor histórico `contexto_json.tem_documento`. Ele também precisa consumir a ausência atual para garantir a classe inteira. `app/templates/chamados/partials/_card_atendimento.html:67-73`
+
+## 3. Consultas somente leitura em produção
+
+Resultados atuais de produção [nao verificado]. As seguintes consultas usam campos confirmados nos models.
+
+### Pontos 1 e 2
+
+```python
+from django.db.models import Count
+from ponto.models import Ausencia
+from ponto.services.ausencia import ABERTAS
+from ponto.services.dia_decidido import ESPERA
+
+abertas = Ausencia.objects.filter(status__in=ABERTAS)
+
+sem_palavra = abertas.exclude(status__in=tuple(ESPERA))
+
+list(sem_palavra.values('status', 'tipo').annotate(
+    lancamentos=Count('pk'),
+    pessoas=Count('colaborador_id', distinct=True),
+))
+
+list(abertas.values('status', 'tipo').annotate(
+    lancamentos=Count('pk'),
+    pessoas=Count('colaborador_id', distinct=True),
+))
+```
+
+Campos em `app/ponto/models.py:748-755,814-815`. A primeira consulta é necessariamente vazia pelos conjuntos atuais. A segunda mede a população que depende da existência da palavra. `app/ponto/services/ausencia.py:1071`, `app/ponto/services/dia_decidido.py:146-149`
+
+Para medir dias efetivamente expostos numa janela, ler `cobertura_ausencia_periodo` nos dois efeitos, contar as chaves `(colaborador, dia)` cuja cobertura de cobrança tem estado aberto sem palavra e cuja cobertura de folha está ausente. Isso respeita o desempate e o alcance dos intervalos originais. `app/ponto/turnos.py:2867-2918`, `app/ponto/services/espelho.py:601-611`
+
+O comentário do ponto 2 não possui população própria de registros afetados. `app/ponto/services/dia_decidido.py:144-149`
+
+### Ponto 3
+
+```python
+list(Ausencia.objects.filter(
+    documento_referencia__isnull=True,
+    status__in=ABERTAS,
+).values('status').annotate(
+    lancamentos=Count('pk'),
+    pessoas=Count('colaborador_id', distinct=True),
+))
+```
+
+Mede as linhas pertencentes à classe anteriormente afetada, respeitando o filtro de raízes do Histórico. `app/ponto/models.py:806-815`, `app/ponto/services/dia_decidido.py:646-654`
+
+### Ponto 4
+
+```python
+from django.db.models import Q
+from chamados.services.janela_colab import chamados_visiveis_colab
+
+candidatas = Ausencia.objects.filter(
+    tipo='ferias',
+    status__in=ABERTAS,
+).filter(
+    Q(documento__isnull=True) | Q(documento='')
+).select_related('colaborador')
+
+ofertas = set()
+
+for a in candidatas:
+    chamados = chamados_visiveis_colab(a.colaborador).filter(
+        modulo_origem='ausencia_colab',
+        contexto_json__ausencia_id=a.pk,
+    )
+    for chamado_id in chamados.values_list('pk', flat=True):
+        ofertas.add((chamado_id, a.pk, a.colaborador_id, a.data))
+
+len(ofertas)
+len({x[1] for x in ofertas})       # ausências
+len({x[2] for x in ofertas})       # pessoas
+len({(x[2], x[3]) for x in ofertas})  # pessoas-data de início
+```
+
+A consulta reproduz o cruzamento da oferta da API e usa a autoridade da janela visível. Campos em `app/ponto/models.py:748-755,782-785,814-815`, `app/chamados/models.py:52,60-61`, `app/chamados/services/janela_colab.py:49-74`.
+
+Para dias cobertos dentro de uma janela explícita, expandir cada ausência com `dias_da_ausencia`. `app/ponto/turnos.py:2922-2938`
+
+A medição deve consultar o banco diretamente, pois o GET da API também marca mensagens como lidas. `app/api/views.py:1015`
+
+## 4. Cruzamento com obras vivas
+
+A intervenção mínima proposta preserva o julgamento do dia, da cobertura, do pareamento e do pagamento. O corte da A4 autoriza expressamente a distinção textual das esperas. `app/docs/PROMPTS.md:2954`
+
+| Obra viva | Relação com esta fatia |
+|---|---|
+| INTERVALO-PRE-ASSINALADO-CONTRATO e DIA-DA-BATIDA-JUIZ-UNICO | Tratam de períodos e geometria. O tripwire é independente desses cálculos. `app/docs/BACKLOG.md:2923,1929` |
+| ABONO-LE-O-CATALOGO | Trata do efeito financeiro do tipo. A oferta de documento consulta tipo e estado. `app/docs/BACKLOG.md:2326`, `app/api/views.py:1033` |
+| COMPETENCIA-PAGA-UM-JUIZ | Trata da autoridade de competência paga. `app/docs/BACKLOG.md:2546` |
+| AVISO-ABONO-EM-DIA-TRABALHADO | Possível concorrência de edição nas portas de ausência e API. O aviso depende de trabalho apurável, pergunta distinta da oferta de anexo. `app/docs/BACKLOG.md:2920` |
+| VINCULO-DE-HOJE-FORA-DO-CENSO | Possível cruzamento no espelho, cuja seleção de vínculo é objeto dessa obra. `app/docs/BACKLOG.md:1953` |
+| ROTULO-APLICADA-SEM-BATIDA e BUG-ORFAO-COM-PAR | Tratam da materialização de perguntas e da existência de par. `app/docs/BACKLOG.md:2520,3448` |
+| O50-CELULA-APOS-DESLIGAMENTO e FOLGA-TRABALHADA-RESOLVE | Tratam da geração da célula e do Resolver dia. `app/docs/BACKLOG.md:1513,1159` |
+
+**Conclusão sobre dependência:** nenhuma alteração proposta exige aguardar a unificação desses juízes. A interseção efetiva com os diffs em construção está [nao verificado].
+
+### A4-PUSH-E-BOTAO-DA-ESPERA [nao verificado]
+
+Existe coincidência direta na **palavra da espera**, sobretudo com os pontos 2 e 3.
+
+- O push ao DP ainda diz `Aguarda validacao do DP.` quando a ausência recém-lançada tem `aguardando_documento`. O título inclusive contém `SEM DOCUMENTO`. O registro da obra informa 25 chamados em 90 dias, 12 pessoas, medidos na sombra. `app/ponto/services/ausencia.py:954-987`, `app/docs/BACKLOG.md:3485`
+- O lote de atestados já oferece somente CSV e ZIP no template do hash. Sua view exporta esses dois formatos. `app/templates/relatorios/atestados_lote.html:43-48`, `app/relatorios/views.py:385-398`
+- O botão PDF do drawer Histórico continua apontando para uma view que renderiza HTML. `app/templates/ponto/partials/painel_ausencia.html:258`, `app/ponto/views.py:2035,3055`
+- A reversão de rejeição ainda afirma `o DP (o anexo ja esta la)` até para tipos que podem aguardar decisão sem documento. O painel ainda contém texto de espera escrito diretamente no template. Ambos constam na fila associada à obra viva. `app/ponto/views.py:2739-2742`, `app/ponto/services/ausencia.py:1097-1103`, `app/templates/ponto/partials/painel_ausencia.html:341`, `app/docs/BACKLOG.md:3486`
+- A A4-FILA-TEXTO também pede a apresentação da fonte `ESPERA` e a acentuação de `decisão` na origem. `app/docs/BACKLOG.md:2160`
+
+O cruzamento com o ponto 4 é de coerência do botão com a porta. O BACKLOG da obra viva descreve outro botão, o de PDF. Alteração do bloco `anexo_pendente` na obra em prova [nao verificado]. `app/docs/BACKLOG.md:3485`
+
+## 5. Desenho mais curto
+
+Padrão **Single Source of Truth**, conforme o vocabulário da obra. `app/docs/GLOSSARIO.md:11`
+
+1. Em `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:28`, acrescentar selo que compare `set(ESPERA)` com `set(ABERTAS)` e exija todas as palavras preenchidas.
+2. Em `app/ponto/services/dia_decidido.py:144-145`, documentar a autoridade da espera curta e o contrato de cobertura de estados abertos.
+3. Em `app/ponto/services/ausencia.py:139-145`, permitir que o leitor consulte a mesma condição de veto que a porta de férias já usa.
+4. Em `app/api/views.py:1033`, incluir essa guarda compartilhada na oferta de anexo. Preservar a revalidação sob trava na escrita. `app/ponto/services/ausencia.py:1200-1213`
+5. Preservar a cura do Histórico e seus selos. `app/ponto/services/dia_decidido.py:668-674`, `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:110-166`
+
+O card web pode consumir a mesma projeção de oferta para encerrar a classe dos leitores dessa porta. `app/templates/chamados/partials/_card_atendimento.html:67-73`
+
+### Escritores e leitores dos campos envolvidos
+
+| Campo | Escritores canônicos no caminho | Leitores envolvidos |
+|---|---|---|
+| `Ausencia.status` | Criação por `estado_inicial`, transição por `mudar_estado`, materialização e rejeição específicas de férias. `app/ponto/services/ausencia.py:618-637,1085-1103,1132-1174,1615-1620,1715-1722` | `esta_aberta`, espelho, Histórico, API. `app/ponto/models.py:716-725`, `app/ponto/services/espelho.py:915-917`, `app/ponto/services/dia_decidido.py:506-508,674`, `app/api/views.py:1033` |
+| `Ausencia.tipo` | Criação e edição, com veto de/para férias. `app/ponto/services/ausencia.py:616-640,776-778,801-813` | Catálogo, guarda de férias, palavra do dia. `app/ponto/services/ausencia.py:139-145,1099-1103`, `app/ponto/services/dia_decidido.py:247-267` |
+| `Ausencia.documento` | Criação e `anexar_documento`. `app/ponto/services/ausencia.py:616-640,1200-1213` | Histórico e oferta da API. `app/ponto/services/dia_decidido.py:682`, `app/api/views.py:1033` |
+| `ChamadoColaborador.contexto_json` e `modulo_origem` | `abrir_chamado_ausencia_colab`, atualização do contexto após entrega. `app/ponto/services/ausencia.py:964-983`, `app/api/views.py:3084-3097` | Oferta da API e card web. `app/api/views.py:1023-1039`, `app/templates/chamados/partials/_card_atendimento.html:67-73` |
+
+## 6. Casos de teste e mutantes [nao verificado]
+
+Casos propostos, execução [nao verificado].
+
+| Caso | Resposta exigida | Mutante que mata |
+|---|---|---|
+| Estado aberto novo sem entrada em `ESPERA` | Selo vermelho | Acrescentar estado e esquecer palavra |
+| Chave em `ESPERA` fora de `ABERTAS` ou palavra vazia | Selo vermelho | Chave órfã ou esvaziamento de palavra |
+| Atestado aguardando documento e esperando DP | Cada um produz sua própria espera | Fusão das duas frases, inversão dos donos |
+| Férias sem documento nos dois estados abertos, com e sem origem vinculada | GET sem oferta, POST 409 `ferias_derivada` | Retirar veto ou baseá-lo somente na FK |
+| Atestado aberto sem documento | GET com oferta, POST aceita documento, estado passa a decisão quando necessário | Suprimir toda oferta ou excluir `aguardando_decisao` |
+| Falta aguardando decisão sem documento | Oferta disponível pela regra existente | Substituir a condição por `exige_documento` |
+| Ausência com documento ou decidida | Oferta ausente | Retirar as guardas de documento e estado |
+| Chamado aponta ausência de outro colaborador | Oferta ausente | Retirar o filtro de propriedade |
+
+Arquivos de teste para aproveitar: [nao verificado]
+
+- `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:28-65,110-166`
+- `app/api/tests/test_a4_ausencia_aberta_api.py:42-91`
+- `app/ponto/tests/test_hj091_ferias_derivadas.py:506-523`
+- `app/relatorios/tests/test_a4_pdf_espera_da_ausencia.py:36-47`
+- `app/ponto/tests/test_a4_espelho_ausencia_aberta.py:97-119`
+
+Os selos de espera já existentes também verificam os estados finais e a composição pelo mapa compartilhado. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:125-166`
+
+## 7. Leis que respondem
+
+- **L-001** — cura na origem. `app/docs/LEIS.md:59`
+- **L-002** — todos os leitores consultam a mesma autoridade. `app/docs/LEIS.md:60`
+- **L-003** — medida pela função real. `app/docs/LEIS.md:61`
+- **L-007** — estado com escritor canônico e tripwire. `app/docs/LEIS.md:65`
+- **L-037 e L-038** — espelho e cartão compartilham a regra do dia. `app/docs/LEIS.md:87-88`
+- **L-070** — selo com caso que morde. `app/docs/LEIS.md:99`
+- **L-110 e L-123** — prova pela regra e cura da classe. `app/docs/LEIS.md:138,146`
+- **UI L2 e L4** — tela e ação consultam a mesma função, botão só existe se age. `app/docs/LEIS-UI.md:23-55`
+- **Corte A4-ESPELHO-ESCOPO-2511** — distinguir as esperas pela autoridade. `app/docs/PROMPTS.md:2954`
+- **HJ-091** — férias são derivadas do agendamento e as portas genéricas recusam sua alteração. `app/ponto/services/ausencia.py:114-145`, `app/docs/PROMPTS.md:2231`
+
+**Perguntas de lei sem resposta escrita: 0**, para os quatro pontos registrados, conforme os cortes e guardas acima.
+
+Leitura efetuada na árvore fornecida, sem criação ou alteração de arquivos. A confirmação independente do SHA por Git e a execução dos testes estão [nao verificado]. Uma janela de leitura do teste excedeu as 120 linhas prescritas (`app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:1-166`).
+
+## 8. Trechos existentes para o construtor
+
+**`app/ponto/services/ausencia.py:1071`**
+
+```python
+ABERTAS = ('aguardando_documento', 'aguardando_decisao')
+```
+
+**`app/ponto/services/dia_decidido.py:144-149`**
+
+```python
+# O que o STATUS do lancamento diz, em lingua de admin. Sai do `get_status_display` quando existe;
+# este mapa e so o encurtamento para caber na linha do tempo.
+ESPERA = {
+    'aguardando_documento': 'aguardando documento',
+    'aguardando_decisao': 'aguardando decisao do DP',
+}
+```
+
+**`app/ponto/services/espelho.py:915-917`**
+
+```python
+'_pendente_do_dia': (
+    _aus_por_data.get(data)
+    if getattr(_aus_por_data.get(data), 'status', None) in _ABERTAS_AUS else None),
+```
+
+**`app/ponto/services/dia_decidido.py:474-480`**
+
+```python
+if cobertura is None and pendente is not None:
+    return {'veredito': v,
+            'palavra': palavra_do_dia(PENDENTE, tipo=getattr(pendente, 'tipo', None),
+                                      minutos=getattr(pendente, 'minutos', 0) or 0,
+                                      sem_anexo=not getattr(pendente, 'documento', None),
+                                      espera=ESPERA[getattr(pendente, 'status', None)]),
+            'cor': CORES[PENDENTE], **_ninguem}
+```
+
+**`app/ponto/services/dia_decidido.py:669-674` — Histórico já curado**
+
+```python
+v = veredito_do_lancamento(a)
+if v != c
+
+[truncado em 20000 de 22129 caracteres]
 
 ## 19/12 19:22 · sessao 0ff95fca3227 · - · - · origem=Ronald (tmux)
 
@@ -1643,52 +1959,4 @@ Nenhuma comprovada. A liberação da trava após a bateria de host é compatíve
 - A conferência do aval anterior ocorreu depois da abertura do construtor a11, desvio já registrado no próprio relato. `x_2_registros.txt`, RELATO:1753. O recibo formal da conferência do V2 está [nao verificado].
 - O custo incremental zero está [nao verificado]. O ganho operacional de liberar a fila enquanto a a11 continuava na pista foi registrado. `x_2_registros.txt`, RELATO:1829,1850.
 
-## 19/12 18:51 · sessao 5774b6b39edf · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/colaboradores/views.py:2918
-
-### Decisões
-
-- **D1.** O lote passou a exigir `tem_acao(request.user, 'ver_painel_situacional')`, com a mesma recusa 403 da tela mãe. (app/colaboradores/views.py:2918)
-- **D2.** O diff altera exclusivamente a guarda de acesso e sua mensagem. (app/colaboradores/views.py:2918)
-- **D3.** O teste novo cobre os quatro casos exigidos pelas rotas reais, com uma linha de colaborador em operação. (app/colaboradores/tests/test_lote_situacional_exige_acao.py:46)
-- Os dois selos existentes já utilizam superusuários, autorizados pelo juiz. Suas fixtures e asserts foram preservados. (app/colaboradores/tests/test_selo_lotes_x_paginador.py:38, app/core/tests/test_selo_placar_situacional.py:159, app/colaboradores/mixins.py:328)
-
-### Mutantes
-
-**M1 — Restaurar a guarda antiga.** RED esperado nos dois testes novos: staff sem ação recebe 200 e leitor autorizado sem staff recebe 403 no lote. (app/colaboradores/tests/test_lote_situacional_exige_acao.py:55,66) [nao verificado]
-
-```diff
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -2918,3 +2918,3 @@
--    if not tem_acao(request.user, 'ver_painel_situacional'):
-+    if not (request.user.is_superuser or request.user.is_staff):
-         from django.http import HttpResponseForbidden
--        return HttpResponseForbidden('Acesso restrito a TI / Supervisao / Superuser.')
-+        return HttpResponseForbidden('Acesso restrito.')
-```
-
-**M2 — Suprimir a guarda RBAC.** O teste `test_lote_recusa_staff_sem_acao_e_redireciona_anonimo` deve matar o mutante ao exigir 403 do staff. (app/colaboradores/tests/test_lote_situacional_exige_acao.py:55) [nao verificado]
-
-```diff
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -2918,4 +2917,0 @@
--    if not tem_acao(request.user, 'ver_painel_situacional'):
--        from django.http import HttpResponseForbidden
--        return HttpResponseForbidden('Acesso restrito a TI / Supervisao / Superuser.')
--
-```
-
-### Prova
-
-- `py_compile` aprovado nos quatro arquivos indicados, com a gravação de bytecode interceptada.
-- `git diff --check` sem apontamentos.
-- Ambos os mutantes aprovados em `git apply --check --recount --unidiff-zero`, a partir da raiz.
-
-RED, execução dos mutantes, suite e certificação pendentes do Code e do opus verificador. [nao verificado] [nao verificado]
-
-_5209 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5210 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
