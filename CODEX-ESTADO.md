@@ -1,7 +1,218 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:54** · publicado em **18/12/2026 21:54** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:54** · publicado em **18/12/2026 21:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:54 · sessao f9ffffefcadb · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suite, seguido do opus verificador | onde: app/folha/fora_da_folha.py:353
+
+## 1. Construção
+
+| Arquivo | Bloqueio | Alteração |
+|---|---|---|
+| `app/folha/fora_da_folha.py:353` | B1 | Preserva o texto do fio do colaborador, consulta as permissões das ofertas administrativas e devolve `aviso_cadastral` em campo próprio. |
+| `app/escala/services/cadastro_realidade.py:1126` | B2 | Compara vínculo histórico e mês civil da medição antes de suprimir a A11 agregada. |
+| `app/ponto/services/esmeril_espelho.py:278` | B2 | A lavra passa a conservar `medido_ate` e `ecs_a11`, testemunhas da medição existente. |
+| `app/ponto/services/esmeril_espelho.py:38` | B3 | Extrai a caminhada por competência, compartilhada pela janela do Esmeril e pelo leitor dos Retratos. |
+| `app/escala/services/cadastro_realidade.py:660` | B3 | Percorre as competências abertas até a primeira entregue ou o Retrato mais antigo. |
+| `app/escala/services/cadastro_realidade.py:1349` | B4 | Retira a A11 datada quando o desempate obtém resposta diferente de CADASTRO. Conserva-a perante `None`. |
+| `app/folha/fora_da_folha.py:22` e `app/escala/services/cadastro_realidade.py:1429` | F7 | Corrige a descrição do aviso cadastral e a legenda do PDF. |
+| `app/folha/tests/test_dono_cadastral_do_dia.py:216` | B1–B4 | Acrescenta e reforça os casos de regressão, com relógio congelado. |
+
+Em B2, acrescentei as duas testemunhas à lavra porque a data da publicação pode diferir do fim da janela medida e o vínculo histórico pode ser corrigido posteriormente. Ambas vêm da medição existente. Lavras anteriores usam o carimbo e o carregador histórico como evidência disponível. Sem data ou vínculo recuperável, conserva-se a agregada. `app/ponto/services/esmeril_espelho.py:115-119,250-279`, `app/escala/services/cadastro_realidade.py:1126-1142,1226-1230`
+
+## 2. Provas pedidas
+
+### B1 — Oferta e permissão
+
+`enderecos` já chega filtrado à retenção individual.
+
+- `publicacoes_dos_dias` chama `destinos_das_datas` e entrega ao serializador somente os destinos resultantes. `app/folha/portas_retencao.py:340-355`
+- O C19 aplica `pode_abrir` às telas administrativas e verifica as permissões da Central e do chamado. `app/chamados/services/tarefa_do_dia.py:1015-1058`
+- O fio do colaborador publica `porta_app`. A projeção dos endereços administrativos mora em `_ofertas_da_retencao`. `app/chamados/services/tarefa_do_dia.py:847,923-980`
+- A retenção individual usa essa oferta e o portão existente `enderecos_autorizados_na_foto` para distinguir a ausência de endereço administrativo da falta de permissão. `app/chamados/services/tarefa_do_dia.py:1150-1161`, `app/folha/fora_da_folha.py:353-376`
+
+O caso do dia 16/12 informado no laudo fica coberto pelo selo do fio colab. O resultado efetivo em produção permanece [nao verificado]. `app/folha/tests/test_dono_cadastral_do_dia.py:216-236`
+
+### B2 — Identidade da pendência
+
+A medição da A11 consulta `vinculo_do_dia_carregado` para o fim da janela. A lista consulta sua versão plural, que usa a mesma autoridade, e exige coincidência do vínculo e do mês civil. `app/ponto/services/esmeril_espelho.py:113-119`, `app/escala/alimentacao.py:329-346`, `app/escala/services/cadastro_realidade.py:1139-1142,1226-1230`
+
+### B3 — Universo
+
+`janelas_da_lista` consulta K6 durante a caminhada. `janela` conserva a competência inicial e a parada por célula, terminando ontem. O leitor do Retrato acrescenta o limite do acervo existente. `app/ponto/services/esmeril_espelho.py:38-78`, `app/escala/services/cadastro_realidade.py:660-669`
+
+`competencias_a_lavrar` permanece com seu contrato anterior, incluindo o uso pelo C11. `app/ponto/services/he_pendente_lavrado.py:330-346`, `app/escala/services/cadastro_realidade.py:612-640`
+
+### B4 — Precedência confirmada
+
+O juiz retorna CADASTRO diante de folga indefinida na linha 98, antes dos ramos BATIDA nas linhas 104 e 106. A condição exigida pelo brief está garantida. `app/ponto/management/commands/e6_oraculo.py:98-110`
+
+## 3. Quem mais lê
+
+- **`o_que_segura`** — consumidores encontrados nos selos de retenção, fio, portas, HE, alimentação e desligamento. `app/folha/tests/test_haiku_fora_da_folha.py:91`, `app/folha/tests/test_os6_botao_do_dia_c3.py:151`, `app/folha/tests/test_os6_botao_do_dia_c6.py:63`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:131`, `app/folha/tests/test_he_retem_so_o_colab.py:589`, `app/folha/tests/test_lei_desligado_nao_trava.py:102`, `app/chamados/tests/test_e3_portas_tarefa.py:269`, `app/chamados/tests/test_e3_leitores_c17_chamadores.py:122`, `app/chamados/tests/test_n1_alimentacao_unica.py:161`, `app/chamados/tests/e3_v8_apoio.py:110`, `app/chamados/tests/test_e3_r3_c15_sem_banco.py:282`. Outros consumidores externos à cópia [nao verificado].
+- **`janela` e `assinaturas_do_colab`** — anomalias individuais, frota, API da mensageria e escala certa. `app/ponto/services/esmeril_espelho.py:222-260`, `app/api/views_mensageria.py:1824`, `app/escala/services/escala_certa.py:42`.
+- **Lavra do Esmeril** — Cadastro x Realidade, aplicação de proposta, escala automática, validação dos chamados, pautas e comando do Esmeril. `app/escala/services/cadastro_realidade.py:1017`, `app/escala/views.py:723`, `app/escala/services/escala_auto.py:168`, `app/chamados/services/validacao.py:1358`, `app/ponto/services/pautas_do_esmeril.py:57`, `app/ponto/management/commands/esmeril_espelho.py:16`.
+- **`_folgas_retidas_publicadas` e `um_dono_por_dia`** — chamadas por `lista`. Seus resultados alimentam HTML, PDF, vigia do fio e os comandos consumidores de C7 e C8. `app/escala/services/cadastro_realidade.py:1096,1116`, `app/escala/views.py:760-766`, `app/chamados/services/vigia_fio.py:192-197`, `app/escala/management/commands/fechar_avisos_regua_na_lista.py:28-34`, `app/ponto/management/commands/fechar_chamados_vinculo_na_lista.py:36-42`.
+
+## 4. RED esperado
+
+Todos os selos abaixo pertencem a `app/folha/tests/test_dono_cadastral_do_dia.py`. O motivo do RED indicado é por leitura estática. A execução contra a BASE permanece [nao verificado].
+
+| Caso | Teste | Motivo esperado do RED | [nao verificado]
+|---|---|---|
+| B1a | `test_pendente_no_app_tem_dono_unico_e_dia_na_lista` — linha 216 | Texto de destravamento do app substituído pela falta de acesso. |
+| B1b | `test_retencao_individual_endereco_administrativo_sem_permissao` — linha 238 | Ausência do campo próprio do aviso. Confere também o usuário autorizado. |
+| B2a | `test_a11_agregada_e_datada_do_mes_anterior_do_mesmo_vinculo` — linha 425 | Supressão indevida entre meses distintos. |
+| B2b | `test_a11_agregada_do_vinculo_de_ontem_e_datada_do_novo` — linha 435 | Supressão pelo vínculo de hoje. |
+| B2c | `test_a11_datada_representa_agregada_do_mes_e_vinculo_medidos` — linha 444 | A agregada sobra apesar da identidade histórica. Inclui controles da lavra antiga e da falta de data. |
+| B2 adicional | `test_a11_usa_fim_medido_quando_carimbo_da_lavra_e_de_outro_mes_da_janela` — linha 460 | Supressão usando o mês incorreto da medição. |
+| B2 adicional | `test_a11_preserva_agregada_quando_vinculo_historico_muda_apos_lavra` — linha 470 | Perda da pendência do vínculo originalmente medido. |
+| B3a | `test_a11_visita_retrato_da_terceira_competencia_aberta` — linha 491 | Aviso da terceira competência ausente. |
+| B3b | `test_a11_para_na_competencia_entregue_sem_pular_para_a_anterior` — linha 498 | Falha no controle anterior à entrega. Depois da entrega, exige a exclusão das duas competências anteriores. |
+| B4 | `test_a11_lavrada_e_c9_divergentes_leem_o_juiz_atual` — linha 512 | A11 antiga permanece após resposta BATIDA. |
+
+**Inversão solicitada em B4:** o teste passa a exigir somente C9 no dia, com dono BATIDA e ação de regularização. Confere a ausência da ordem cadastral falsa no HTML e PDF e a conservação da A11 quando o juiz responde `None`. `app/folha/tests/test_dono_cadastral_do_dia.py:512`
+
+## 5. Mutantes
+
+Os quatro blocos foram conferidos individualmente com `git apply --check --no-index`, com rc 0. A morte dos mutantes pela execução dos selos permanece [nao verificado].
+
+### M-B1
+
+Restaura a associação entre aviso cadastral sem link e falta de acesso, retirando o campo próprio do aviso. RED esperado em B1a e B1b.
+
+```diff
+--- a/app/folha/fora_da_folha.py
++++ b/app/folha/fora_da_folha.py
+@@ -348,32 +348,15 @@
+     portas = {d['data']: _porta(colab, d['data'], _cg, turnos_por_data=turnos) for d in _dias}
+     publicacoes = publicacoes_dos_dias(colab, _dias, portas, agora, para_lavra=False, usuario=usuario,
+                                       pode_abrir=pode_abrir, turnos_por_data=turnos)
+-    # A publicação individual recebe endereços já filtrados. Quando faltam,
+-    # leia a oferta do C19 e o portão de permissão, inclusive o da Central.
+-    sem_links = [(d, p) for d, p in zip(_dias, publicacoes)
+-                 if p.get('aviso_cadastral') and not p['enderecos'] and p['acao']['acao']]
+-    sem_acesso = set()
+-    if sem_links:
+-        from chamados.services.tarefa_do_dia import _ofertas_da_retencao, enderecos_autorizados_na_foto
+-
+-        ofertas = [(d['data'], destino) for d, p in sem_links
+-                   for destino in _ofertas_da_retencao(
+-                       portas[d['data']] or {}, colab, d['data'], {p['acao']['acao']}, d)]
+-        autorizados = {dia for dia, destino in enderecos_autorizados_na_foto(ofertas, usuario)
+-                       if destino['tela'] in ('central_chamados', 'chamado')
+-                       or pode_abrir is None or pode_abrir(destino['tela'])}
+-        sem_acesso = {dia for dia, _ in ofertas} - autorizados
+     for d, _publicacao in zip(_dias, publicacoes):
+         _f = _publicacao['fio']
+         _links = [link_da_publicacao(_publicacao, destino) for destino in _publicacao['enderecos']]
+         _dest = texto_das_portas(_links) if _publicacao['causal'] else DESTRAVA[_f]
+-        if d['data'] in sem_acesso:
++        if _publicacao.get('aviso_cadastral') and not _links:
+             _dest = 'Sem acesso à tela da ação'
+         _out.append({'data': str(d['data']), 'veredito': d['veredito'], 'motivo': d['motivo'],
+                      'fio': _f, 'destrava': _dest, 'chamado': _publicacao['fila'],
+                      **_publicacao['acao'], 'portas': _links, 'nao_sei': _publicacao['nao_sei']})
+-        if 'aviso_cadastral' in _publicacao:
+-            _out[-1]['aviso_cadastral'] = _publicacao['aviso_cadastral']
+     # DESLIGADO NAO RETEM (LEI-DESLIGADO-NAO-TRAVA, corte Ronald 13/11 11:22): os dias sem decisao dele saem aqui como
+     # INFORMATIVO para o DP (rescisao), nunca em `dias` (trava) -- pela porta `folha/export.py::informativo_rescisao`,
+     # que pergunta ao MESMO laco do retentor. Nao desligado = lista vazia.
+```
+
+### M-B2
+
+Restaura a supressão pelo vínculo de hoje, retirando a comparação com a medição e o mês. RED esperado nos cinco testes B2. [nao verificado]
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1223,11 +1223,7 @@
+                 continue
+             if cod == 'A11':
+                 da_lavra.add(cid)
+-                ec_da_lavra = getattr(ecs_da_lavra.get(cid), 'pk', None)
+-                ec_medido = (d['ecs_a11'] or {}).get(str(cid)) if 'ecs_a11' in d else ec_da_lavra
+-                if ec_da_lavra is not None and ec_medido == ec_da_lavra and any(
+-                        a['codigo'] == 'A11' and a['ec_do_dia'] == ec_da_lavra
+-                        and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
++                if any(a['codigo'] == 'A11' and a['ec_do_dia'] == v.get('ec_id') for a in cad.get(cid, ())):
+                     continue
+                 _e = por_cod.setdefault(cod, {'colabs': set(), 'ocorrencias': 0})
+                 _e['colabs'].add(cid)
+```
+
+### M-B3
+
+Restaura o universo de duas competências do leitor de Retratos. RED esperado em B3a e no controle inicial de B3b.
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -648,20 +648,19 @@
+     from colaboradores.models import Empresa
+     from escala.alimentacao import vinculos_dos_dias
+     from folha.models import RetratoFolha
++    from folha.export import competencia_entregue
+     from folha.portas_retencao import avisos_cadastrais_da_linha
+-    from ponto.services.esmeril_espelho import janelas_da_lista
++    from ponto.services.he_pendente_lavrado import competencias_a_lavrar
+ 
+     emps = Empresa.objects.filter(ativa=True)
+     if empresas is not None:
+         emps = emps.filter(pk__in=empresas)
+     por_dia = {}
+     for emp in emps.order_by('pk'):
+-        fotos = RetratoFolha.objects.filter(empresa=emp)
+-        mais_antiga = fotos.order_by('ano', 'mes').values_list('ano', 'mes').first()
+-        if mais_antiga is None:
+-            continue
+-        for _, fim in janelas_da_lista(emp, hoje, competencia_minima=mais_antiga):
+-            foto = fotos.filter(ano=fim.year, mes=fim.month).first()
++        for mes, ano in competencias_a_lavrar(emp, hoje):
++            if competencia_entregue(emp.pk, mes, ano):
++                continue
++            foto = RetratoFolha.objects.filter(empresa=emp, mes=mes, ano=ano).first()
+             if foto is None:
+                 continue
+             for linha in foto.linhas or ():
+```
+
+### M-B4
+
+Retira a remoção da A11 obsoleta após a resposta do juiz. RED esperado em `test_a11_lavrada_e_c9_divergentes_leem_o_juiz_atual`.
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1346,8 +1346,6 @@
+         for a in assinaturas:
+             if a['codigo'] == 'C14' and not cadastro_do_dia(cid, dia)['sem_vinculo_no_dia']:
+                 cad[cid].remove(a)
+-            elif a['codigo'] == 'A11' and dono is not None and dono != 'CADASTRO':
+-                cad[cid].remove(a)
+             else:
+                 a['dono_do_dia'] = dono
+         if not cad[cid]:
+```
+
+## 6. Entrega para certificação
+
+Verificação estática de sintaxe concluída nos quatro arquivos alterados. Execução Django, RED, morte dos mutantes, suíte integral e resultado em produção [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=leitores da publicação do C19 e da A11 datada, testemunha=`RetratoFolha.linhas`, K6, fim e vínculo da lavra, RED=casos da seção 4, quem-mais-le=seção 3, juízes novos=0, padrão=juiz único. `app/folha/fora_da_folha.py:353-376`, `app/escala/services/cadastro_realidade.py:644-683,1126-1142,1349`, `app/ponto/services/esmeril_espelho.py:38-78,115-119`.
+
+## 18/12 21:54 · sessao 7c309a3df4c3 · - · - · origem=Ronald (tmux)
+
+A sonda da lacuna b foi encaminhada ao agente principal com as duas alternativas, controle inativo, critérios de elegibilidade da x₂ e hipóteses explícitas sobre a distribuição da duração.
+
+O rateio da HE noturna depende da localização hipotética da pausa dentro da base. O escritor vigente calcula essa parcela recuando pelo tempo trabalhado a partir do fim do período. `app/ponto/motor_calculo_v2.py:430-472,1127-1145`
+
+O histórico registra a pergunta quantitativa como respondida, mas a resposta localizada permanece “noturno como na base”, sem estabelecer a distribuição escalar. `app/docs/RELATO.md:11149`, `app/docs/PROMPTS.md:3026,3718`
+
+Execução da sonda e resultados financeiros [nao verificado]. Nenhum arquivo alterado.
 
 ## 18/12 21:54 · sessao fd1a3f4a1039 · ESCADA-PELA-COTA-1312-1825 · leitura · origem=Code
 
@@ -1337,55 +1548,4 @@ O cabeçalho agrupado de x_1 discrimina 67 ocorrências fora de `EntregaNaoTrava
 
 [truncado em 20000 de 28166 caracteres]
 
-## 18/12 21:35 · sessao c8b15bd95ffd · - · - · origem=Ronald (tmux)
-
-Triagem entregue ao agente principal.
-
-- **Regressões diretamente atribuíveis à obra:** transferência de posto de desligado e aprovação de mensal cuja competência mudou durante a espera. `app/colaboradores/views.py:1518`, `app/colaboradores/services/colaborador.py:62`, `app/ponto/views.py:1527`.
-- **Dublês e fixtures envelhecidos:** 30 ImportError, dois NameError, três testes de transferência, quatro ocorrências de ordem de travamento no feriado e testes concorrentes que interceptam a eleição da irmã. As referências individuais foram encaminhadas. [nao verificado]
-- **Vermelhos de origem ainda indeterminada:** cobrança `resolvido`, justificativa `pendente`, PID `gerando`, relógio congelado e demais relatórios. A confirmação de que já existiam em `5f5967071` está [nao verificado], pois a cópia não contém histórico Git.
-- Os totais dos anexos apresentam inconsistência na discriminação, especialmente nas duas ocorrências de pendências cadastrais e no segundo erro do diagrama. A repartição exata das 68 está [nao verificado].
-
-Nenhuma escrita executada.
-
-## 18/12 21:35 · sessao d753323db915 · - · - · origem=Ronald (tmux)
-
-**Q1 — dano e ponto único.** O PRONTO exige preservar integralmente `FechamentoMensal` guardado, exceto pela REGEN nominal, e comprovar hash estável após edição de vínculo. A fonte existente é `app/ponto/services/fechamento.py:1626` e a exclusividade está selada em `app/folha/tests/test_chokepoint_folha_gate.py:72`. O predicado existente conjuga chave cadastrada e K6 vigente. A expansão da trava para todas as bordas excede esse predicado. `app/docs/BACKLOG.md:1533`, `app/ponto/services/fechamento.py:1978-1991`, `app/folha/export.py:700-705`.
-
-**DECIDIDO PELA LEI L-007 + MENOS-E-MAIS: C.** A guarda fica no escritor, respeitando a atualização de exportadas livres da L-113 e a proteção da batida da L-030. `app/docs/LEIS.md:65,78,160`, `CLAUDE.md:175`.
-
-**CENSO FECHADO**
-
-`leitores:`
-
-- Prontidão e seus consumidores. `app/folha/export.py:1221`, `app/ponto/services/fechamento_lista.py:97`, `app/folha/management/commands/simular_folha.py:87`.
-- Vencimento do derivado e teto da ausência aberta. `app/ponto/services/fechamento.py:2120,2173,2199`, `app/ponto/management/commands/projecoes_vencidas.py:64`, `app/ponto/services/ausencia.py:177`.
-- Retrato, foto E4B, hash da frota e conferência REGEN. `app/folha/retrato_folha.py:1480`, `app/chamados/services/foto_e4b.py:301`, `app/ponto/management/commands/lavrar_dias_pagos.py:68-79`, `app/ponto/portas/regen_exportada.py:158-184`.
-
-`escritores:`
-
-- Recálculo, nascimento e atualização. `app/ponto/services/fechamento.py:1192,1198,1397,1417`.
-- Aprovação em lote e individual. `app/ponto/services/fechamento.py:1657,1670`.
-- Reabertura em lote, individual e de período. `app/ponto/services/fechamento.py:1702,1712,1841`.
-- REGEN nominal e restauração genérica. `app/ponto/services/fechamento.py:1726,1734,1746`.
-- Invalidadores de previsto e derivado. `app/ponto/services/fechamento.py:2065,2082`.
-- Exclusão restrita ao ensaio. `app/ponto/services/fechamento.py:2240`, `app/ponto/management/commands/zerar_dados_operacionais.py:92-94`.
-- Escritores de vigência consumida pelo K6. `app/folha/views.py:280`, `app/folha/management/commands/regerar_txt_dominio.py:123-127`, `app/folha/models.py:143,174`.
-
-`DECISOES:`
-
-- Preservar a corrida entre a primeira entrega e a escrita de uma chave cadastrada. Uma simples consulta ao K6 seguida de atualização permite que a entrega vença entre as duas operações. Ambas as portas de TXT adquirem Empresa. `app/folha/views.py:135`, `app/folha/management/commands/regerar_txt_dominio.py:67`.
-- Concentrar a sincronização nas chaves cadastradas. Em contexto que já adquiriu dono sem Empresa, reusar o adiamento pós-commit da lavra quando necessário para evitar inversão. Relê-se FK, corte e K6 no novo ato. O adiamento tem uma janela entre commits que deve ser coberta por RED. `app/ponto/services/cartorio.py:2421-2435,2494-2499`.
-- Preservar as travas independentes exigidas pela regeneração com cobrança viva. `app/ponto/portas/celula.py:273-283`.
-- Preservar a REGEN nominal, cujo universo e identidade de chamador já são conferidos. `app/ponto/services/fechamento.py:1726-1743`.
-- Conferir linha completa e hash da frota. O hash de `lavrar_dias_pagos` inclui previsto e derivado, mas exclui atualizado. `app/ponto/management/commands/lavrar_dias_pagos.py:68-79`.
-
-**REDs:** resposta real pelo app em competência livre e guardada, disputa com primeira entrega pelo POST e pelo comando, ambas as precedências, FK e corte alterados durante a aquisição, aprovação/reabertura, revogação, chave alternativa cadastrada, nascimento do mensal e REGEN nominal. Prova de ordem com duas conexões: C já adquirido e a outra conexão com E esperando C; ambas devem terminar, com preservação da guarda e do ato. `app/api/views.py:2634`, `app/ponto/services/ausencia.py:433`, `app/folha/views.py:135`, `app/ponto/services/fechamento.py:2393-2420`, `app/ponto/portas/regen_exportada.py:148-157`.
-
-**Mutantes:** remover individualmente cada veto, antecipar K6 à espera, inverter E/C, suprimir a invalidação livre, usar a FK antiga, fixar 09, tratar todo exportado como guardado, retirar o snapshot/trilha nominal e executar callback antes do commit. `app/ponto/services/fechamento.py:1986,2073,2121,2405`, `app/ponto/portas/regen_exportada.py:173-182`.
-
-`perguntas de lei: 0` — `app/docs/BACKLOG.md:1533`, `app/docs/LEIS.md:65,78,160`, `CLAUDE.md:175`.
-
-Identidade do commit, execução de concorrência e mutantes [nao verificado]. A cópia não contém metadados `.git`. [nao verificado]
-
-_4560 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4562 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
