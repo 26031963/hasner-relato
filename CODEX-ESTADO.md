@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:08** · publicado em **19/12/2026 19:09** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:16** · publicado em **19/12/2026 19:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:16 · sessao 657b9160ec87 · - · - · origem=Ronald (tmux)
+
+### Leis que respondem
+
+- L-001: curar na origem. `app/docs/LEIS.md:59`.
+- L-002: consultar a autoridade existente. `app/docs/LEIS.md:60`.
+- L-051: nenhuma pergunta nova recebe via `competencia_trancada`. `app/docs/LEIS.md:94`.
+- L-099: defeito estrutural é do sistema. `app/docs/LEIS.md:124`.
+- L-110: escrever casos com resultados previstos pela regra. `app/docs/LEIS.md:138`.
+- L-123: curar a classe pelo padrão declarado. `app/docs/LEIS.md:146`.
+- L-130: resposta válida exige instante e texto. `app/docs/LEIS.md:153`.
+- C7: disputa fecha quando C6 está vazio e nenhuma resposta aguarda veredito. `app/chamados/models.py:2151-2152`.
+- E1-ORDEM-POR-TRANSACAO: trava do colaborador precede escrita de disputa, chamado e pergunta. `app/chamados/services/trava_do_colaborador.py:92-108`.
+
+**Perguntas de lei pendentes: 0** no recorte temporal e da recusa C3. O aval já determina C3 sem `except`. `app/docs/BACKLOG.md:2140`; `app/docs/PROMPTS.md:3062`.
+
+### Dependências
+
+- Push: corrigir a ordem do envio na origem independe de juiz novo. A4 muda a frase na origem, `app/docs/BACKLOG.md:3485`.
+- C3: reutilizar C7 e C20, sem mudar seu predicado. `app/chamados/models.py:2114-2146`; `app/chamados/juizes.py:1092-1112`.
+- COMPETENCIA-PAGA-UM-JUIZ trata outra pergunta. Trancada é `PeriodoFechado` sem reabertura, paga é outro marco. `app/ponto/services/fechamento.py:1835-1851`; `app/docs/BACKLOG.md:2546`.
+- A vitalidade consome a célula e o fato do marco. Mudanças a montante influenciam seus resultados, mas a cura C3 não demanda reimplementar essas autoridades. `app/chamados/juizes.py:1595-1675`.
+- ROTULO-APLICADA altera testemunha do carimbo de materialização. C3 consulta o carimbo existente pela leitura composta. `app/docs/BACKLOG.md:2520`; `app/chamados/services/materializacao.py:948-976`; `app/chamados/models.py:2127-2134`.
+
+### Ressalva de desenho
+
+`on_commit` elimina o envio associado a um rollback, conforme a semântica documentada em `app/chamados/services/trava_do_colaborador.py:33-39`. Entretanto, a fatia registrada expressamente pede migration, e o padrão Transactional Outbox prevê evento durável e consumidor idempotente. `app/docs/BACKLOG.md:2248`; `app/docs/PLANO-PADROES.md:10,15-21`; `app/docs/CORTES.md:557`.
+
+O carimbo de escalonamento DP tem semântica de recibo, exigindo que o envio preceda a gravação. `app/chamados/models.py:649-653`; `app/ponto/management/commands/escalonar_chamados_supervisao.py:99-141`. O `push_dp` atualmente descarta os resultados individuais, `app/chamados/push_utils.py:64-86`. A mudança para envio assíncrono deve preservar essa relação.
+
+## 19/12 19:15 · sessao 224fa6d3d3a0 · BO-ROTULO-FILA-DO-VERIF-C6 · construtor · origem=Code
+
+RESUMO: achado 4 | proximo: Code executar RED-CERTO e homologar a suite | onde: app/chamados/tests/test_saida_noturna_c45_sem_banco.py:335
+
+## Entrega
+
+Diff entregue na cópia em dois arquivos.
+
+- [views.py](/home/ronald/wt-codex-bo-rotulo-fila-do-verif-c6-190800/app/chamados/views.py:1436) — cinco inserções e uma remoção.
+- [test_reabrir_recusado_nao_mostra_o_fio.py](/home/ronald/wt-codex-bo-rotulo-fila-do-verif-c6-190800/app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:1) — novo teste com 215 linhas. [nao verificado]
+
+## Decisões
+
+- **D1.** `_is_gestor` exigido antes da busca do chamado, com a recusa e o destino solicitados. `app/chamados/views.py:1436-1441`.
+- **D2.** Preservada a guarda contextual, usando `resposta_acao` na recusa de permissão. As recusas operacionais continuam por `_responder`. `app/chamados/views.py:1443-1466`.
+- **D3.** Reutilizados os juízes existentes. `app/chamados/utils.py:52-72`, `app/chamados/views.py:1436,1452-1456`.
+- **D4.** Os oito casos foram escritos para HX e nativo, incluindo formulário válido, fotografia dos registros, verificação dos textos sigilosos, reabertura autorizada e inexistência do chamado. `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:29-215`. Resultado funcional [nao verificado].
+
+## D5. Testes existentes afetados [nao verificado]
+
+Quatro falhas previstas por leitura:
+
+| Teste | Motivo | [nao verificado]
+|---|---|
+| `test_saida_noturna_c45_sem_banco.py:446` | Espera sucesso na linha 455. O ambiente sintético não fornece `_is_gestor` (linha 335). |
+| `test_saida_noturna_c45_sem_banco.py:498` | Espera sucesso na linha 508, com o mesmo ambiente sintético. |
+| `test_saida_noturna_c45_sem_banco.py:430` | Chama a porta na linha 438, com o mesmo ambiente sintético. |
+| `test_f5_v5_guarda_sob_trava.py:53` | A fixture cria usuário comum (`cortes_f2_f9_apoio.py:63`), eleva somente `is_superuser` (linha 56) e espera alcançar a trava (linha 69). |
+
+Todos os caminhos da tabela ficam sob `app/chamados/tests/`. Falhas em execução [nao verificado]. Os testes existentes permanecem intactos. [nao verificado]
+
+## Mutantes
+
+Os três passaram individualmente em `git apply --check --recount --unidiff-zero`. Sua morte em execução depende da homologação pelo Code.
+
+### M1 — remover a guarda `_is_gestor`
+
+RED esperado nos testes HX e nativo, pois o colaborador sem departamento passa pelo juiz contextual e apresenta formulário válido. `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:44-51,106-124,188-202`.
+
+```diff
+diff --git a/app/chamados/views.py b/app/chamados/views.py
+--- a/app/chamados/views.py
++++ b/app/chamados/views.py
+@@ -1436,3 +1435,0 @@
+-    if not _is_gestor(request.user):
+-        return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
+-                             redirect_url=reverse('chamados:meu_atendimento'))
+```
+
+### M2 — voltar a entregar o fio na recusa contextual
+
+RED esperado no subcaso gestor de outra área sem `gerir_chamados`, em ambos os envelopes. `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:126-133,188-202`.
+
+```diff
+diff --git a/app/chamados/views.py b/app/chamados/views.py
+--- a/app/chamados/views.py
++++ b/app/chamados/views.py
+@@ -1455,2 +1455,1 @@
+-            return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
+-                                 redirect_url=reverse('chamados:meu_atendimento'))
++            return _responder('erro', 'Sem permissao para reabrir.')
+```
+
+### M3 — buscar o chamado antes da guarda
+
+RED esperado em `test_chamado_inexistente_e_existente_tem_mesma_recusa`, pelo 404 antecipado. `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:204-215`.
+
+```diff
+diff --git a/app/chamados/views.py b/app/chamados/views.py
+--- a/app/chamados/views.py
++++ b/app/chamados/views.py
+@@ -1436,6 +1436,6 @@
+-    if not _is_gestor(request.user):
+-        return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
+-                             redirect_url=reverse('chamados:meu_atendimento'))
+     if request.method != 'POST':
+         return redirect('chamados:detalhe_local', chamado_id=chamado_id)
+     chamado = get_object_or_404(ChamadoColaborador, pk=chamado_id)
++    if not _is_gestor(request.user):
++        return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
++                             redirect_url=reverse('chamados:meu_atendimento'))
+```
+
+## Verificação
+
+- `python3 -m py_compile` dos dois arquivos retornou **0**, com cache temporário removido.
+- `git diff --check` sem apontamentos.
+- Suíte, RED e execução dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
 
 ## 19/12 19:08 · sessao c95c4d7825ed · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -2018,146 +2137,4 @@ Os últimos dois passam ao contexto da IA (`mensageria/nucleo/ferramentas.py:698
 
 Leis aplicáveis L-002 (`app/docs/LEIS.md:60`), L-007 (`:65`) e L7 (`app/docs/LEIS-UI.md:78`). Quantidade afetada em produção [nao verificado].
 
-## 19/12 18:32 · sessao ea0773e7404b · - · - · origem=Ronald (tmux)
-
-### Acervo órfão sem contador — curado por HJ-091
-
-- Existe `ferias_espelho_x_agendamento()`, que identifica ausência de férias viva sem origem válida e dia de agendamento vivo sem ausência própria aprovada. `app/ferias/services.py:131-165`.
-- O comando `python manage.py tripwire_status_ferias` imprime os dois números, deixa de apresentar OK quando existe passivo e encaminha o problema ao DP. `app/ferias/management/commands/tripwire_status_ferias.py:41-67`. O `vigiar_fio_morto` também registra ambos, com esperado zero. `app/chamados/management/commands/vigiar_fio_morto.py:107-115,281-305`.
-- A origem é identificada pela FK, usada tanto na materialização quanto na limpeza. `app/ponto/models.py:799-805`, `app/ponto/services/ausencia.py:1585-1629,1677-1691`.
-- A classe consta como fechada sem obra em `app/docs/BACKLOG.md:762`. O passivo atual é [nao verificado].
-- Consulta de leitura para medir o passivo, pela função real:
-
-```python
-from ferias.services import ferias_espelho_x_agendamento
-print({k: len(v) for k, v in ferias_espelho_x_agendamento().items()})
-```
-
-- A ausência órfã aprovada pode continuar produzindo cobertura pela folha. O juiz lê colaborador, status e datas, independentemente da FK de origem. `app/ponto/turnos.py:2599-2608,2626-2647`.
-- Há uma lacuna adicional no contador. A linha com colaborador incorreto é acusada no primeiro sentido, mas pode mascarar o dia faltante no segundo, pois `cobertos` usa apenas o par FK e data. `app/ferias/services.py:150-163`. Se tratada, incluir `colaborador_id` nessa chave e testar os dois sentidos com uma linha de origem errada.
-- Os testes existentes cobrem acervo limpo, origem nula, fora da janela, cancelamento e publicação do contador. `app/ponto/tests/test_hj091_ferias_derivadas.py:309-342`. Lei aplicável L-099, `app/docs/LEIS.md:124`.
-
-### Buracos do selo AST — ainda existem
-
-`app/ferias/test_remarcar_limpa_janela_f346.py:135-139,163-193,203-224` verifica exclusivamente `ferias/services.py`. Também há fugas sintáticas reproduzíveis pela leitura:
-
-- Escritor adicional em `views.py` ou outro módulo.
-- `AgendamentoFerias.objects.update_or_create(..., defaults={'data_inicio': i})`.
-- Atribuição a objeto de agendamento nomeado `periodo` ou `self`.
-- Função assíncrona e escrita no nível de módulo.
-- `chamadas()` aceita referência ao escritor ou à limpeza mesmo num ramo que nunca executa.
-
-O selo HJ-091 percorre a árvore de produção, mas protege `Ausencia`, seu tipo e sua FK. `app/ponto/tests/selo_hj091.py:1-34,109-125`. A classe de datas de `AgendamentoFerias` permanece descoberta [nao verificado quanto a outros selos].
-
-Proposta de fatia técnica no próprio `app/ferias/test_remarcar_limpa_janela_f346.py`. Ampliar o universo à árvore de produção, identificar o objeto pela origem e incluir as formas ORM ausentes. Permitir `_trocar_janela`, distinguir criação e período aquisitivo, testar os mutantes acima. Os mutantes atuais já cobrem `setattr`, `update`, `bulk_update` e anotação. `app/ferias/test_remarcar_limpa_janela_f346.py:226-242`. Padrões Single Writer Principle e Fitness Function em `app/docs/GLOSSARIO.md:12,14`. Nenhuma consulta de produção mede a eficácia do AST.
-
-### Complemento sobre concorrência
-
-A mesma linha de agendamento e o mesmo período têm trava `select_for_update`. `app/ferias/services.py:636-658`. Porém, agendamentos distintos do mesmo colaborador em períodos distintos podem adquirir travas independentes. A trava advisory do colaborador existe para edição/criação dos ciclos, `app/ferias/services.py:471-487`, e `_trocar_janela` não a toma, `app/ferias/services.py:723-748`.
-
-A constraint protege as ausências não rejeitadas por colaborador, tipo e dia. `app/ponto/models.py:842-846`. Sua colisão é convertida em `AusenciaInvalida`, `app/ponto/services/ausencia.py:704-724`, capturada durante a materialização, que cria Pauta por recusa e conserva a gravação do agendamento. `app/ponto/services/ausencia.py:1614-1632`. Consequentemente, dois agendamentos de períodos distintos podem ter janelas sobrepostas e apenas um espelho vivo por dia, por inferência de código. Ocorrência real [nao verificado].
-
-A obra `FERIAS-SALDO-SEM-TRAVA` foi absorvida pela HJ-090, `app/docs/BACKLOG.md:2315-2317`. A concorrência do espelho com permuta aparece em outra obra aberta, `O10-D-FERIAS-NO-MEIO-DA-PERMUTA`, `app/docs/BACKLOG.md:2806`.
-
-## 19/12 18:32 · sessao edb593f2e7d2 · - · - · origem=Ronald (tmux)
-
-### Itens 2, 4, 5 e 6
-
-| Item | Situação na cópia | Evidência |
-|---|---|---|
-| 2 | Existe. Uma decisão, relavra ou entrega ocorrida entre os dois GETs pode invalidar o número apresentado. O destino relê os dados atuais sem comparar com o número anunciado. | `app/ponto/services/gestao_he.py:475-497`, `app/templates/chamados/painel_gestao.html:108-112`, `app/ponto/views.py:942,961-976` |
-| 4 | Existe. A Central ainda reconstrói manualmente a chave do mapa da decisão viva. A função canônica já existe. | `app/ponto/services/gestao_he.py:92-107,492-494` |
-| 5 | Parcialmente curado. Testes verificam travessão renderizado e href, mas não seguem esse href. A invalidação de TXT é testada quanto ao número de consultas, sem testar o percurso de reemissão pela Central. | `app/chamados/tests/test_atalho_he_na_central.py:298-305,329-351,372-399` |
-| 6 | Existe. Quando todas as empresas de uma competência têm zero, somente a primeira empresa aparece no link. Os testes exigem esse zero único. | `app/ponto/services/gestao_he.py:502-521`, `app/templates/chamados/painel_gestao.html:109-112`, `app/chamados/tests/test_atalho_he_na_central.py:204-215,397-399` |
-
-O item 6 tem uma complicação adicional. A corrente é registrada num conjunto global de competências. Com A na competência 12 e B na 11, ambas zeradas, a competência 11 pode aparecer como zero da empresa A, embora tenha sido a corrente de B que justificou sua publicação. O href corresponde à empresa e competência escritas. `app/ponto/services/gestao_he.py:470-497,502-512`.
-
-### Censo
-
-**Mapa de decisão viva**
-
-- Escritor único do mapa em memória: `estado_por_dia`, consultando `DecisaoHE.objects.vigentes()`. `app/ponto/services/gestao_he.py:87-95`.
-- Acessor canônico: `estado_do_dia`. `app/ponto/services/gestao_he.py:98-107`.
-- Leitores: enriquecimento da Gestão (`gestao_he.py:272,302`), contador da Central (`gestao_he.py:492-494`), espelho (`app/ponto/services/espelho.py:961-966`), porta de exportação (`app/folha/porta_export.py:205-242,708-712`), retenção individual na exportação (`app/folha/export.py:1113-1137`).
-
-**Mapa de saída das pílulas**
-
-- Escritor único de `por_competencia`, `correntes`, `atalhos`, `recortes`, `pendentes`, `sem_retrato`, `tem_retrato`, `todas_entregues`, `mostrar_empresa`: `pendentes_na_central`. `app/ponto/services/gestao_he.py:470-522`.
-- Chamadores de produção: `app/chamados/views.py:796-801`, `app/relatorios/views.py:43-49`.
-- Central lê os campos individuais do atalho e `mostrar_empresa`. `app/templates/chamados/painel_gestao.html:108-117`.
-- Relatórios lê agregados, recortes e estados de ausência/entrega. `app/templates/relatorios/index.html:117-132`.
-- Testes consumidores: `app/chamados/tests/test_atalho_he_na_central.py:66-215,263-420`, `app/relatorios/tests/test_index_enxuto.py:97-118`.
-
-**Total da tela de Gestão**
-
-- Escritores `app/ponto/services/gestao_he.py:263-266,305,369,389`.
-- Leitores HTML `app/templates/ponto/gestao_he.html:57,61,83,347`. PDF `app/ponto/views.py:854,858`. Contraprovas da Central `app/chamados/tests/test_atalho_he_na_central.py:326,389,419`.
-
-### Desenho proposto
-
-- Item 4: usar `estado_do_dia(vivo, c['colab'], dia.get('data')) == 'sem_decisao'` na contagem. Alterar `gestao_he.py:493-494`. Testar ausência, autorização, recusa e revogação com igualdade entre pílula e destino. Mutantes: chave invertida, leitura do estado lavrado, ignorar vigência.
-- Itens 2 e 5: levar no href o triestado anunciado e validar no GET de destino. Avisar mudança de contagem, ausência/chegada de foto ou entrega interveniente. Alterar `painel_gestao.html:109`, `ponto/views.py:942-976`, `gestao_he.html:42-59`. Testar decisão posterior ao GET da Central, relavra individual, seguimento do travessão e TXT vigente → invalidado → reemitido. Mutantes: omitir comparação, tratar ausente como zero, reler somente o carimbo do lote, ignorar K6. A relavra individual atualiza `relavrado_em`, conservando `calculado_em`. `app/ponto/services/he_pendente_lavrado.py:238-258,287-310`.
-- Item 6: decidir o universo que o zero representa. Links individualizados preservam igualdade com o destino. Manter um zero agregado exige explicitar sua abrangência e seu destino. Testar dois zeros de empresas com cortes distintos. Mutante: `itens[:1]`. Alterações em `gestao_he.py:502-522`, `painel_gestao.html:108-112` e testes que hoje exigem zero único. [nao verificado]
-
-Quantidade de ocorrências em produção e de páginas antigas ainda abertas [nao verificado].
-
-### Trechos iniciais
-
-`app/ponto/services/gestao_he.py:92-107`
-
-```python
-return {(r['colaborador_id'], str(r['data'])): r['estado']
-        for r in DecisaoHE.objects.vigentes()
-        .filter(colaborador_id__in=list(ids), data__gte=ini, data__lte=fim)
-        .values('colaborador_id', 'data', 'estado')}
-
-# estado_do_dia:
-return vivo.get((colab_id, str(data)), 'sem_decisao')
-```
-
-`app/ponto/services/gestao_he.py:492-497`
-
-```python
-vivo = estado_por_dia([c['colab'] for c in colabs], ini, fim)
-pendentes = sum(1 for c in colabs for dia in (c.get('dias') or [])
-                if vivo.get((c['colab'], str(dia.get('data')))) is None)
-por_competencia.setdefault(chave, []).append({
-    'empresa': empresa.pk, 'nome': nome, 'pendentes': pendentes,
-})
-```
-
-`app/ponto/services/gestao_he.py:504-512`
-
-```python
-destaques = [item for item in itens if item['pendentes'] != 0]
-if not destaques and (ano, mes) not in correntes:
-    continue
-rotulo = f'{mes:02d}/{ano:04d}'
-pendentes = sum(item['pendentes'] or 0 for item in destaques)
-recortes.append({'rotulo': rotulo, 'pendentes': pendentes})
-sem_retrato.extend(item['nome'] for item in destaques if item['pendentes'] is None)
-atalhos.extend(dict(item, mes=mes, ano=ano, rotulo=rotulo)
-               for item in destaques or itens[:1])
-```
-
-`app/templates/chamados/painel_gestao.html:109`
-
-```django
-<a href="{% url 'ponto:gestao_he' %}?empresa={{ atalho.empresa }}&amp;mes={{ atalho.mes }}&amp;ano={{ atalho.ano }}" class="card-filtro hx-stat hx-stat-fx"
-```
-
-`app/ponto/services/he_pendente_lavrado.py:313-319`
-
-```python
-def ler(empresa, mes, ano):
-    """Retorna (detalhe, hora da gravação do lote completo) ou (None, None)."""
-    from ponto import janelas
-
-    ini, fim = janelas.janela_fechamento(mes, ano, empresa)
-    x = _snapshots_da_janela(empresa, ini, fim).order_by('-calculado_em').first()
-    return (x.detalhe, x.calculado_em) if x else (None, None)
-```
-
-Nenhum arquivo alterado e testes não executados. Análise restrita à leitura da cópia. [nao verificado]
-
-_5194 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
