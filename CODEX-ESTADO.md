@@ -1,7 +1,231 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:57** · publicado em **19/12/2026 17:57** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:00** · publicado em **19/12/2026 18:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:00 · sessao 34ba68e7ed2d · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
+
+RESUMO: achado | proximo: medir a classe e preparar RED da porta humana | onde: app/ponto/services/veredito_celula.py:400
+
+## 1. JÁ FAZ?
+
+**Não.** A cura aprovada em 30/10 continua faltando em dois pontos.
+
+- **Oferta:** `resolver_dia_oferecido` aceita os status `falta`, `irregular`, `aberto` e `sem_certidao`. `folga_trabalhada` está ausente. Uma folga sem lavra ou com turno aberto pode oferecer o botão pelas condições atuais. `app/colaboradores/services/calendario.py:93-104` · `app/ponto/status_dia.py:157-163,290-305`.
+- **Botão:** quando aparece, oferece «Trabalhou no horário da escala». `app/templates/ponto/partials/_veredito_dia.html:34-36,50`.
+- **Recusa:** o tratador rejeita expressamente qualquer dia cuja grade seja diferente de `trabalho`:
+
+  ```python
+  if dd0.get('tipo_dia') != 'trabalho':
+      return {'ok': False, ...}
+  ```
+
+  A mensagem é «a escala nao preve trabalho nesse dia (...) -- nada a materializar». `app/ponto/services/veredito_celula.py:399-401`.
+
+| Outra porta | O que entrega hoje |
+|---|---|
+| Pauta DP | Encaminhamento humano. Marcar feita grava a conclusão da pauta. `app/templates/colaboradores/partials/_calendario_grade.html:160` · `app/pautas/services.py:256-275` |
+| Gestão de HE | Decisão de autorização ou recusa de HE e recálculo. `app/ponto/portas/he.py:194-250` |
+| Inverter tipo | Corrige uma batida por clique pelo escritor autorizado. É solução parcial disponível hoje. `app/ponto/views.py:3433-3442` |
+| Declarar folga | Declara a folga e fecha o fio. `app/ponto/services/declarar_dia.py:179-210` |
+
+A cura integral em um clique permanece ausente. `app/ponto/services/veredito_celula.py:400-401`.
+
+## 2. Estado da classe e validade do aval
+
+**O aval continua de pé, sujeito às guardas posteriores.**
+
+- A obra permanece registrada na fila 2. `app/docs/BACKLOG.md:1159`.
+- R1-FLIP-NAO-VIROU encerrou a medida dos casos de trabalho. A folga sem marco permaneceu com dono BATIDA. `app/docs/BACKLOG.md:1961`.
+- RESOLVER-PASSA-NA-FRENTE pousou com a solução do fio e das perguntas abertas. A recusa de folga sobreviveu. `app/docs/BACKLOG.md:2183` · `app/ponto/services/veredito_celula.py:400`.
+- Os cortes posteriores exigem motivo quando há pergunta aberta, encerramento sob trava e recusa de dia trancado. Permitem nova decisão humana após correção. `app/docs/CORTES.md:694,708,717`.
+- O corte de 06/12 exige presença apurável e atribuição pelo dia do turno. `app/docs/CORTES.md:720`.
+- Há registro de sondagem em 18/12. O resultado numérico está [nao verificado]. `app/docs/RELATO.md:11707,11710`.
+
+A entrada em construção depende da medida e da ordem vigente da fila. `app/docs/CORTES.md:792`.
+
+## 3. Censo das portas
+
+| Elemento | Escritores e leitores |
+|---|---|
+| `flip_tipo` | Chamadores de produção: inversão manual, veredito do dia e comando automático existente. `app/ponto/views.py:3440` · `app/ponto/services/veredito_celula.py:484` · `app/ponto/management/commands/flip_automatico.py:55-85` |
+| Tipo gravado e trilha | `flip_tipo` delega a escrita física a `anotar`. `flips_de` lê a auditoria e alimenta o calendário. `app/ponto/services/flip_batida.py:49-60,64-103` · `app/colaboradores/services/calendario.py:728,760-764` |
+| `veredito_celula` | POST avulso e lote chegam ao mesmo despachante. `declarar_dia` também o chama para falta. `app/ponto/views.py:3512-3566` · `app/ponto/services/declarar_dia.py:213-219` |
+| Veredito persistido | `fechar_o_fio_do_dia` encerra perguntas, chama `lavrar_veredito` e reconcilia chamados. Calendário e app leem a decisão. `app/ponto/services/veredito_celula.py:208-245` · `app/ponto/portas/celula.py:1705-1739` · `app/colaboradores/services/calendario.py:528-531` · `app/api/views.py:1397-1402` |
+| `resolver_dia_oferecido` | Juiz TT11. Alimenta o campo do calendário, a consulta plural e a tarefa do dia, da qual o vigia lê a oferta. `app/core/juizes.py:762` · `app/colaboradores/services/calendario.py:186-218,221-267,897-904` · `app/chamados/services/tarefa_do_dia.py:758-774` |
+
+**Travas, guardas e efeitos**
+
+| Porta | Contrato atual |
+|---|---|
+| Flip | Atomic, trava colaborador → batida, relê a linha, recusa retratada e competência aprovada/exportada. Recomputação de turnos ±2 dias, com recálculo por evento. `app/ponto/services/flip_batida.py:10-61` · `app/ponto/janelas.py:87-104` · `app/ponto/registro_batida.py:267-277` |
+| Veredito | Atomic, trava colaborador, consulta C20, exige motivo quando há pergunta aberta. Flips consultam também as demais datas atingidas. Recomputação ±1 dia, lavra e fechamento do fio. `app/ponto/services/veredito_celula.py:365-384,472-498,523-534` |
+| Pós-veredito | Rejulga o trecho, reapura furos e adesão, preservando as decisões humanas. `app/ponto/views.py:3572-3576` · `app/colaboradores/services/pos_vinculo.py:56-103` |
+| Oferta | Leitura pura. Passado, pergunta aberta ou último recurso, status D4 e ausência de recusa de precedência. A apresentação consulta a tranca do acervo. `app/colaboradores/services/calendario.py:96-104,142-165,178-183` |
+
+**Achado de desenho:** competência entregue pelo K6, competência aprovada/exportada do fechamento individual e tranca C20 são guardas distintas. O ramo novo precisa verificá-las inclusive quando houver zero flips. A serialização da entrega exige trava da empresa antes da trava do colaborador. `app/ponto/services/veredito_celula.py:259-267,372-374` · `app/ponto/janelas.py:87-104` · `app/folha/export.py:599-618,668-706`.
+
+## 4. Matriz pela regra, antes do código
+
+| Caso | Resposta esperada | Fundamento |
+|---|---|---|
+| E,S,S,E | Dois flips, resulta E,S,E,S. Lavra `trabalhou`. | `app/docs/BACKLOG.md:1159` |
+| E,S,E,S | Zero flips. Lavra e fecha o fio. | `app/docs/PROMPTS.md:1666` |
+| Ímpar | Recusa explicada, zero alteração. | `app/docs/PROMPTS.md:1666` |
+| Dia de trabalho | Comportamento atual. | `app/docs/BACKLOG.md:1159` |
+| Competência exportada | Recusa integral, inclusive se os tipos estiverem certos. | `app/ponto/janelas.py:87-104` · `app/docs/CORTES.md:717` |
+| Retratada no meio | Excluir da apuração antes de contar e ordenar. Preservar o registro retratado. | `app/docs/LEIS.md:76` |
+| Virada da meia-noite | Considerar as batidas atribuídas à mesma jornada pelo T1. | `app/ponto/turnos.py:3027-3054` · `app/docs/LEIS.md:119` |
+| Seis ou mais batidas | Número par admite alternância E,S repetida. | `app/docs/PROMPTS.md:1666` |
+| Batidas intocáveis | Recusa se a correção exigir retipá-las. Grupo misto fica fora do alcance literal do aval. | `app/ponto/services/veredito_celula.py:20,420-421` · `app/docs/LEIS.md:110` |
+| Dia já com veredito | Respeitar a decisão existente. Repetição idempotente e nova decisão mediante ato humano autorizado. | `app/ponto/portas/celula.py:1694-1717` · `app/docs/CORTES.md:694` |
+
+## 5. Desenho mínimo
+
+**Juízes novos = 0.** `app/docs/BACKLOG.md:1159`.
+
+| Sítio | Mudança proposta |
+|---|---|
+| `app/colaboradores/services/calendario.py:93-104` | Ampliar o TT11 para folga efetiva com batidas. Consumir a faixa da precedência A2 já existente. |
+| `app/colaboradores/services/calendario.py:214-217,848-862,897-904` | Alimentar a mesma oferta na tela e na consulta plural. Preservar a guarda de competência corrente sem pergunta. |
+| `app/templates/ponto/partials/_veredito_dia.html:34-36,50` | Exibir «Trabalhou — as batidas valem na ordem em que foram feitas» para a folga. |
+| `app/ponto/services/veredito_celula.py:365-384` | Para o ato novo, compor a trava de entrega, C20 e as guardas existentes antes das escritas. |
+| `app/ponto/services/veredito_celula.py:399-402` | Inserir o tratamento de folga junto à recusa atual, reconhecendo folga efetiva pela A2 e pela grade. |
+| `app/ponto/services/veredito_celula.py:480-498,514-534` | Reutilizar o escritor do flip, recomputação e fechamento do fio. Garantir célula para lavrar a decisão pela porta existente. |
+
+O núcleo da mudança é ordenar as batidas apuráveis atribuídas pelo T1 por `(timestamp, pk)`, verificar paridade e intocáveis, e inverter exclusivamente os tipos divergentes, com esta chamada:
+
+```python
+flip_tipo(
+    b,
+    request=request,
+    autor=autor,
+    motivo='folga trabalhada: tipos pela ordem, decisao do admin',
+    acao_log='veredito_flip',
+)
+```
+
+`app/ponto/turnos.py:2992-3054,3158-3163` · `app/ponto/services/veredito_celula.py:480-484` · `app/docs/BACKLOG.md:1159`.
+
+**Ponto obrigatório do RED:** qualquer flip recusado deve reverter o ato inteiro da folga. Hoje o laço admite erro parcial e o rollback só ocorre quando há erros sem ações. A repetição também deve provar ausência de novos flips e de duplicação da decisão. `app/ponto/services/veredito_celula.py:485-487,511-534` · `app/ponto/portas/celula.py:1710-1717`.
+
+Ficam fora cron, motor, autorização de HE, retipagem por outro escritor, fallback de data e cura geral do POST sem oferta, que possui dívida própria. `app/docs/BACKLOG.md:1159,2184`.
+
+## 6. Arquivos em comum
+
+| Obra | Interseção |
+|---|---|
+| REABRIR-QUESTIONARIO-DESTRUTIVO | **0 arquivos** no desenho acima. Os sítios da outra obra estão em `app/chamados/services/acoes_disputa.py:106-121,241`, `app/chamados/views.py:1416`, `app/templates/chamados/partials/modal_fio.html:407`, `app/templates/chamados/detalhe_local.html:325`. |
+| AVISO-ABONO-EM-DIA-TRABALHADO | **1 arquivo**, `app/ponto/services/veredito_celula.py:535-541`. Fatia 1 consta no ar, fatia 2 aberta. `app/docs/BACKLOG.md:2920-2921`. |
+
+## 7. Consulta ORM — somente leitura e contagem
+
+Universo: pessoas distintas e pares pessoa-dia com folga efetiva, número positivo e par de batidas apuráveis e tipos divergentes de E/S. Competências pelo corte de cada empresa. Os últimos 90 dias incluem hoje. A contagem inclui exportadas e intocáveis para medir a classe bruta.
+
+Fontes da consulta: `app/ponto/janelas.py:22-69` · `app/ponto/turnos.py:2992-3054,3380-3383` · `app/ponto/precedencia.py:466-489` · `app/ponto/services/simular_dia.py:5-8`.
+
+```python
+from collections import defaultdict
+from datetime import datetime, time, timedelta
+
+from django.utils import timezone
+from colaboradores.models import Colaborador
+from ponto.janelas import janela_fechamento
+from ponto.turnos import CargaDaJanela, batidas_apuraveis
+from ponto.precedencia import fatos_do_periodo
+from ponto.services.simular_dia import grade_dia
+
+agora = timezone.now()
+hoje = timezone.localdate(agora)
+periodos = ('11/2026', '12/2026', '90d')
+
+colabs = list(Colaborador.objects.filter(
+    pk__in=batidas_apuraveis(None)
+        .filter(timestamp__lte=agora).values('colaborador_id')
+).select_related('empresa'))
+
+janelas = {
+    c.pk: dict(zip(periodos, (
+        janela_fechamento(11, 2026, c.empresa),
+        janela_fechamento(12, 2026, c.empresa),
+        (hoje - timedelta(days=89), hoje),
+    )))
+    for c in colabs
+}
+
+pessoas = {p: set() for p in periodos}
+dias = dict.fromkeys(periodos, 0)
+
+if colabs:
+    ini = min(a for j in janelas.values() for a, z in j.values())
+    carga = CargaDaJanela(colabs, ini, hoje)
+
+    for c in colabs:
+        mapa = carga.dia_das_batidas(c, ate=agora)
+        tipos = defaultdict(list)
+
+        for b in batidas_apuraveis(c).filter(
+            pk__in=mapa, timestamp__lte=agora
+        ).order_by('timestamp', 'pk'):
+            d = mapa[b.pk]
+            if d is not None and ini <= d <= hoje:
+                tipos[d].append(b.tipo)
+
+        fatos = fatos_do_periodo(
+            c, ini, hoje,
+            celulas_geradoras=carga.celulas_de(c.pk, ini, hoje),
+            diagnosticar=True,
+        )
+
+        for d, ts in tipos.items():
+            if len(ts) % 2 or ts == ['E', 'S'] * (len(ts) // 2):
+                continue
+            if fatos[d].get('faixa') != 'folga':
+                continue
+
+            j0 = timezone.make_aware(datetime.combine(d, time.min))
+            bs = list(batidas_apuraveis(c).filter(
+                timestamp__gte=j0,
+                timestamp__lt=j0 + timedelta(days=2),
+                timestamp__lte=agora,
+            ).order_by('timestamp', 'pk'))
+
+            _, dd = grade_dia(c, bs, d, agora=agora)
+            if dd.get('tipo_dia') != 'folga':
+                continue
+
+            for p, (a, z) in janelas[c.pk].items():
+                if a <= d <= z:
+                    pessoas[p].add(c.pk)
+                    dias[p] += 1
+
+for p in periodos:
+    print(p, len(pessoas[p]), dias[p])
+```
+
+| Período | Pessoas | Dias |
+|---|---:|---:|
+| 11/2026 | [nao verificado] | [nao verificado] |
+| 12/2026 | [nao verificado] | [nao verificado] |
+| Últimos 90 dias | [nao verificado] | [nao verificado] |
+
+## 8. Perguntas de lei
+
+**0 no escopo literal aprovado.** Candidatas conferidas:
+
+| Lei | Resposta aplicável |
+|---|---|
+| L-007, L-025 | Escritor único, trilha e exclusão das retratadas. `app/docs/LEIS.md:65,76` |
+| L-073, L-085, L-132 | Bordas temporais, dia da jornada e troca de vínculo. `app/docs/LEIS.md:102,119,155` |
+| L-081 | Cura mais restritiva diante das alternativas. `app/docs/LEIS.md:110` |
+| L-087, L-115 | Desempate por marcos e alcance da regra posicional. O ato humano sem marco está expresso no aval de 30/10. `app/docs/LEIS.md:121,158` · `app/docs/PROMPTS.md:1483,1666` |
+| L-090, L-092, L-113 | Competência e tratamento da exportada. Permanecem as guardas específicas das portas. `app/docs/LEIS.md:125,127,160-161` |
+| L-097, L-099 | HE tem decisão própria. A correção da batida pertence ao admin. `app/docs/LEIS.md:117,124` |
+| L-114 | Matriz pela regra e prova de idempotência. `app/docs/LEIS.md:159` |
+
+**PRONTO ainda pendente:** col502, 10/10, chamado #35892, resolvido em um clique na sombra. `app/docs/BACKLOG.md:1159`. Resultado [nao verificado].
+
+Leitura somente, nenhum arquivo criado ou alterado. A cópia não contém metadados Git acessíveis para confirmar o hash. Algumas janelas de leitura excederam as aproximadamente 120 linhas solicitadas. [nao verificado] quanto ao hash e à execução dos testes. [nao verificado]
 
 ## 19/12 17:57 · sessao f15461f8e7db · - · - · origem=Ronald (tmux)
 
@@ -1821,101 +2045,4 @@ Classificação exclusiva das linhas fornecidas de `app/docs/BACKLOG.md:742` a `
 
 **Limite da leitura.** Os descartes foram classificados pelos registros do BACKLOG. A verificação integral dos fluxos de produção das 24 linhas residuais permanece [nao verificado]. As medidas de produção são as registradas no material fornecido e na documentação da cópia. Nenhum arquivo foi alterado.
 
-## 19/12 17:28 · sessao bf20beaaf59a · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: RED do ROTULO-APICADA-SEM-BATIDA | onde: app/docs/BACKLOG.md:2520
-
-Das **321 linhas do anexo**, selecionei oito candidatas, priorizando alcance medido, consequência para o usuário e possibilidade de cura na origem.
-
-## Candidatas a obra
-
-### 1. Linha 2520 — ROTULO-APLICADA-SEM-BATIDA [nao verificado]
-
-- **Defeito:** `materializada_em` basta para o leitor declarar a pergunta aplicada, mesmo sem prova apurável da batida (`app/chamados/services/materializacao.py:958-974`).
-- **Alcance:** **88 colaboradores, 361 perguntas** (`app/docs/BACKLOG.md:2520`).
-- **Saída simples:** sim. Aviso na origem do rótulo, consultando o juiz da prova.
-- **Mesma classe:** a linha 2185 descreve essa classe. A fatia da DESLIGADO que bloqueava o arquivo pousou em 18/12 (`app/docs/RELATO.md:11155`).
-- **Lei:** o juiz existente distingue prova positiva, negativa e indeterminada (`app/chamados/juizes.py:1004-1029`).
-- **Arquivos da cura:** `app/chamados/services/materializacao.py`, `app/chamados/services/fio.py` e `app/chamados/services/explicador.py`.
-
-### 2. Linha 2527 — PORTA-EXPORT-FOTO-NAO-INVALIDA
-
-- **Defeito:** o carimbo verde da manhã continua liberando a exportação após mudanças nos dados durante o mesmo dia (`app/folha/porta_export.py:1381-1406,1448-1462`).
-- **Alcance:** **8 de 609 colaboradores**, 185 dias tocados depois da foto na competência 12. Divergência financeira [nao verificado] (`app/docs/BACKLOG.md:2527`).
-- **Saída simples:** exige invalidação da prova quando seus insumos mudam.
-- **Mesma classe:** PORTA-DO-EXPORT-SEM-BECO pousou em 18/12 (`app/docs/BACKLOG.md:2528`).
-- **Lei:** a O1, item 4, exige recusa do TXT quando os leitores discordam (`app/folha/views.py:146-158`). Resta definir como invalidar a prova atomicamente.
-- **Arquivos da cura:** `app/folha/porta_export.py` e os escritores dos insumos da conferência, cujo censo completo está [nao verificado].
-
-### 3. Linha 2405 — UI-RESCISAO-UNIVERSO-FM
-
-- **Defeito:** a aprovação selecionada grava fechamentos sem consultar o universo da competência, e a rescisão lê o último fechamento aprovado pelo mesmo caminho incompleto (`app/ponto/views.py:1293-1299,1385`; `app/ponto/services/fechamento.py:1633-1642`; `app/folha/services/rescisao.py:71-85`).
-- **Alcance:** **8 de 475 fechamentos**. Pessoas distintas [nao verificado]. Contar `colaborador_id` distinto dos fechamentos aprovados fora do universo (`app/docs/BACKLOG.md:2405`).
-- **Saída simples:** validação no escritor e filtro no leitor pelo juiz existente.
-- **Mesma classe:** a autoridade do universo já existe (`app/ponto/services/fechamento.py:505-557`).
-- **Lei:** resta confirmar o tratamento do estoque histórico já aprovado fora do universo [nao verificado].
-- **Arquivos da cura:** `app/ponto/views.py`, `app/ponto/services/fechamento.py`, `app/folha/services/rescisao.py`.
-
-### 4. Linha 2209 — [nome]-VIEW-EMPRESAS-VISIVEIS
-
-- **Defeito:** a porta busca o colaborador por PK sem conferir seu escopo e permite editar a célula (`app/ponto/views.py:3625-3632,3645-3652`).
-- **Alcance:** [nao verificado]. Cruzar os atos registrados da porta com os colaboradores visíveis ao autor.
-- **Saída simples:** sim. Consultar o juiz de escopo antes da edição (`app/colaboradores/mixins.py:238-259`).
-- **Mesma classe:** a gaveta irmã recebeu essa proteção (`app/colaboradores/views.py:3106-3112`). A porta do feriado consta como saldo remanescente da obra da linha 1953, podendo entrar como fatia dela (`app/docs/BACKLOG.md:1953`).
-- **Lei:** existem autoridade de visibilidade e escopo (`app/colaboradores/queries.py:78-86`; `app/colaboradores/mixins.py:238-259`).
-- **Arquivos da cura:** `app/ponto/views.py` e os leitores de escopo existentes.
-
-### 5. Linha 1705 — [nome]-HE-NAO-POR-MINUTO
-
-- **Defeito:** a Gestão de HE lê a decisão por colaborador e dia, descartando os minutos abrangidos pela decisão anterior (`app/ponto/services/gestao_he.py:92-108,302-310`; `app/ponto/models.py:1356-1358`).
-- **Alcance:** um colaborador documentado. Frota [nao verificado]. Cruzar decisões vigentes do admin com minutos novos acima do limite (`app/docs/BACKLOG.md:1705`).
-- **Saída simples:** sim, reavaliar a necessidade de decisão na origem da Gestão de HE.
-- **Mesma classe:** a recusa do sistema já recebeu tratamento equivalente (`app/docs/RELATO.md:5672`).
-- **Lei:** respondida. Minutos novos acima do limite voltam ao DP, com dinheiro igual (`app/docs/CORTES.md:480`).
-- **Arquivos da cura:** `app/ponto/services/gestao_he.py` e seus leitores de tela.
-
-### 6. Linha 2176 — MESA-BOTOES-CEGOS-SEM-TRATADOR
-
-- **Defeito:** dois botões enviam ações que o tratador do POST desconhece, resultando em “Nada a fazer” (`app/templates/chamados/partials/modal_fio.html:188-204`; `app/chamados/services/fio.py:818,1019`).
-- **Alcance:** um chamado documentado. Frota [nao verificado]. Contar colaboradores com perguntas não respondidas pelo predicado `pergunta_cega` (`app/docs/BACKLOG.md:2176`; `app/chamados/templatetags/chamados_extras.py:6-11`).
-- **Saída simples:** sim, retirar os botões sem ação.
-- **Mesma classe:** formulário oferecido sem porta efetiva também aparece na linha 2230 (`app/docs/BACKLOG.md:2230`).
-- **Lei:** sem ação, sem botão (`app/docs/LEIS-UI.md:40-41`). Para restaurar a ação de apagar, falta conferir sua compatibilidade com a preservação dos fatos (`app/docs/BACKLOG.md:1256`).
-- **Arquivos da cura:** `app/templates/chamados/partials/modal_fio.html`, `app/chamados/services/fio.py`.
-
-### 7. Linha 2521 — LOGIN-PUBLICO-HERDA-SESSAO
-
-- **Defeito:** os dois endpoints públicos de login herdam `SessionAuthentication`, possibilitando recusa CSRF quando há cookie de sessão (`app/api/views.py:208-210`; `app/api/views_core.py:192-194`; `app/config/settings/base.py:34-40`).
-- **Alcance:** [nao verificado]. Contar usuários distintos com tentativas de login recusadas por CSRF, caso essas recusas estejam persistidas em auditoria. Registro dessas recusas no banco [nao verificado].
-- **Saída simples:** sim, definir a autenticação dos endpoints públicos de acordo com sua finalidade.
-- **Mesma classe:** correção equivalente [nao verificado]. O bug está registrado e permanece nas duas portas (`app/docs/BACKLOG.md:2521`).
-- **Lei:** registro do defeito em `app/docs/PROMPTS.md:2399`. Corte específico de autenticação [nao verificado].
-- **Arquivos da cura:** `app/api/views.py`, `app/api/views_core.py`.
-
-### 8. Linha 1699 — RETRATO-PDF-HORA-DA-GERACAO
-
-- **Defeito:** o leitor conhece a hora da lavra, mas o PDF omite esse instante e imprime a hora da geração do documento (`app/folha/views_retrato.py:194-205,243,431-439,477-483`; `app/relatorios/pdf_base.py:70-74,145-151`).
-- **Alcance:** um colaborador documentado. Frota [nao verificado]. Comparar retratos com fechamentos alterados posteriormente à lavra (`app/docs/BACKLOG.md:1699`).
-- **Saída simples:** sim, imprimir a hora da foto no PDF.
-- **Mesma classe:** o frescor já é tratado na tela (`app/folha/views_retrato.py:205-212`).
-- **Lei:** a testemunha lê a autoridade e informa o instante dela (`app/docs/BACKLOG.md:1698-1699`).
-- **Arquivo da cura:** `app/folha/views_retrato.py`.
-
-## Contagem dos demais
-
-Os números abaixo são referências às linhas de `app/docs/BACKLOG.md`, sem repetição.
-
-| Grupo descartado | Linhas |
-|---|---:|
-| Instrumento, selo, pista, cron, hook, medida, limpeza técnica, conduta ou registro de aval | 141 |
-| Pousados, absorvidos ou mesma classe de candidata selecionada (`1712, 1730, 1735, 1872, 2093, 2120, 2127, 2185, 2231, 2250, 2563, 2585, 2623, 2664, 2682`) | 15 |
-| Dependência, espera de corte, `!`, app nativo ou condição prévia obrigatória | 84 |
-| Cadastro, evolução, lista do admin, aviso ou alcance zero (`app/docs/RELATO.md:1153-1155`, entre outros) | 26 |
-| Código ou nexo do defeito ainda [nao verificado] | 42 |
-| Candidatas confirmadas fora do limite de oito (`1854, 1966, 2198, 2293, 2488`) | 5 |
-| **Selecionadas** | **8** |
-| **Total do anexo** | **321** |
-
-**Limite da leitura:** a classificação do BACKLOG abrangeu as 321 linhas. O trecho intermediário da linha 2624 ficou truncado. O código dos descartados não recebeu verificação individual exaustiva. O hash fornecido pelo usuário ficou [nao verificado] por ausência de metadados Git na cópia.
-
-_5144 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5145 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
