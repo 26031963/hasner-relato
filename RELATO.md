@@ -1325,6 +1325,16 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 08:36 superado MOTOR-LE-O-TURNO inteira_n1v/r.rc (08:35 rc=3): nao aberta; a inteira roda na n1w.
 - 08:36 DESPACHO MOTOR-LE-O-TURNO: verificador da n1v e construtor n1w (so o teste da sequencia, LEI-AKITA 6) -> Codex. PUXADA MOTOR-LE-O-TURNO -> vaga Codex quando abrir.
 - 08:36 colhido APP-MENSAGENS-MSG-0 construtor_c15/r.rc (08:35 rc=0): a recusa por origem so vale com a origem viva; gravada como b55139fbf, recorte e volta no ar, verdes abrem verificador e inteira.
+- 08:38 DESPACHO MOTOR-LE-O-TURNO: medida da folha na sombra, main contra a n1v (diff_n1v: ensaio de 1/40, depois 4 fatias), na fila da trava da sombra atras do DIFF da ABONO. Decisao tecnica: mede a n1v porque a n1w so muda teste; se o verificador pedir mudanca de produto, a medida se refaz.
+- 08:39 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_f14/r.rc (08:39 rc=0): 20824 testes verdes; verif_f14 e inteira_f14 abertos.
+- 08:39 APP-MENSAGENS-MSG-0: o recorte da c15 falha no proprio controle (teste novo R13: cobranca do dia `resolvido` apos o envio web com entrada e saida); repro_c15 em um processo para ver o traceback.
+- 08:40 colhido APP-MENSAGENS-MSG-0 recorte_c15/r.rc (08:39 rc=1): controle sem veredito em 3 tentativas; o paralelo nao transmite a falha do R13 (cobranca `resolvido`); diagnostico no repro_c15.
+- 08:41 colhido MOTOR-LE-O-TURNO construtor_n1w/r.rc (08:40 rc=0): so o teste da sequencia; gravado 5afe6847c, recorte e volta no ar, verdes abrem a inteira.
+- 08:41 colhido APP-MENSAGENS-MSG-0 repro_c15/r.rc (08:40 rc=1): 25 testes, 1 caso vermelho; o teste nao cria escala e a cobranca fecha com razao. Produto da c15 fica.
+- 08:41 PUXADA APP-MENSAGENS-MSG-0 -> vaga 2: construtor c16, so o teste; volta da c15 cancelada (PRE-APROVADO volta superada: pista3 1219083658, log volta_c15).
+- 08:41 superado APP-MENSAGENS-MSG-0 volta_c15/r.rc (08:40 rc=71): cancelada por mim, a c16 substitui.
+- 08:41 superado APP-MENSAGENS-MSG-0 verif_c15/r.rc (08:40 rc=3): nao aberto.
+- 08:41 superado APP-MENSAGENS-MSG-0 inteira_c15/r.rc (08:40 rc=3): nao aberta.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -14254,6 +14264,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 08:40:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bc0b22b75c (690 car., na trilha privada)
+
+**19/12 08:39:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:616fbe2d94 (465 car., na trilha privada)
 
 **19/12 08:35:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e8c14beb58 (350 car., na trilha privada)
 
