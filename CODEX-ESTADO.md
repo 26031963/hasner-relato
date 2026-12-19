@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:53** · publicado em **19/12/2026 14:53** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:56** · publicado em **19/12/2026 14:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:56 · sessao 2f90c47720c7 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: autorizar adequação do selo de versão à D7 | onde: app/ponto/tests/test_o219_versao_da_regra.py:79
+
+**PAREI pela D11.** A D7 exige uma versão própria, mas o selo existente exige igualdade literal com as cinco versões atuais.
+
+- Esperado pelo selo: `(1, 2, 3, 4, 5)`. `app/ponto/tests/test_o219_versao_da_regra.py:79`
+- Com a D7: `(1, 2, 3, 4, 5, 6)`. A nova entrada altera necessariamente a igualdade. `app/ponto/services/cartorio.py:162`
+
+O arquivo que precisa entrar na lista ARQUIVOS é **`app/ponto/tests/test_o219_versao_da_regra.py`**.
+
+Há também uma incompatibilidade a resolver na D1. O F17 exige chamada a `Regua.minimo_de_intervalo` durante a releitura, justamente a derivação que a valoração publicada pelo juiz deve substituir. `app/ponto/tests/test_intervalo_regressoes_f17.py:173,196`, `app/ponto/calculador/periodo.py:331`.
+
+Parei antes de qualquer edição. Cura, REDs, mutantes e suite [nao verificado]. [nao verificado]
+
+## 19/12 14:55 · sessao 9404a76309b1 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o DESENHO, reconferir o aval e seguir a fatia | onde: app/ponto/services/justificativa.py:222
+
+## DIVERGENCIA — 1 ponto
+
+**A expressão “deixando intacta a origem [...] de outro modulo” contraria o código vivo e o aval anterior.**
+
+- **Código vivo.** A linha 222 chama `retratar` para qualquer origem viva, independentemente do módulo. A restrição da linha 223 governa exclusivamente a busca das cobranças adicionais. (`app/ponto/services/justificativa.py:222-229`).
+- **Lei JUSTIFICATIVA-ENCERRA-ORIGEM.** A aprovação é o fato que encerra o chamado de origem pela porta canônica, dentro do mesmo atomic. (`app/docs/BACKLOG.md:1235`).
+- **Aval RESPOSTAS-2910-1230, item 2.** A decisão registrada confirma expressamente o encerramento do chamado de origem pela sua porta. (`app/docs/RELATO-ARQUIVO.md:49131`; `app/docs/PROMPTS.md:1616`; `app/ponto/services/justificativa.py:190-200`).
+
+Há inclusive um teste que exige o encerramento do envelope vivo, cujo módulo é `justificativa_colab`, juntamente com a cobrança ligada. (`app/ponto/tests/test_envio_justificativa_unico.py:607-613`).
+
+**DECIDIDO PELA LEI** JUSTIFICATIVA-ENCERRA-ORIGEM e RESPOSTAS-2910-1230 item 2. Preservar a retratação da própria origem viva, sujeita às guardas existentes, independentemente do módulo.
+
+**Correção proposta do DESENHO:**
+
+> As duas portas de envio escrevem pelo mesmo serviço. A aprovação submete a origem viva à retratação e, na fatia seguinte, passa a alcançar também as cobranças vivas do turno, do mesmo colaborador e dia canônico, vinculadas à justificativa, independentemente do módulo ou estado da origem, respeitando as retenções existentes e preservando a origem histórica já encerrada no encerramento direto.
+
+Fundamento da correção em `app/ponto/services/justificativa.py:16-26,189-229` e `app/docs/BACKLOG.md:1235`.
+
+## NOTA
+
+### 1. Conferência dos fundamentos do aval
+
+| Referência | Conferência |
+|---|---|
+| V1 `LIBERA-B3-APP-MSG0-1912-1350` | Confere com o identificador do rearme. `logs/sessao/disjuntor.log:20813`. |
+| V1 vermelho em um ponto | Confere com o laudo fornecido. `x_2_conferencia_do_v1.md:1-5`. |
+| Rearme às 13:55 | Confere, registrado às 13:55:04. `logs/sessao/disjuntor.log:20813`. |
+| Pouso `e3b107e69`, 14:12 | Confere com o registro do deploy. `logs/APP-MENSAGENS-MSG-0/PROXIMO.md:2`. |
+| Commit da c22 `322468100` | Confere com `app/docs/RELATO.md:1563` e `logs/APP-MENSAGENS-MSG-0/inteira_c22/r.rc:1`. |
+| Árvore `0a9fab79beef16ac929359534f32ba719674860f` | Confere com a declaração do opus. `logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:1-4`. |
+| Inteira verde, 20.944 testes | Confere. `logs/APP-MENSAGENS-MSG-0/inteira_c22/r.rc:1`; `logs/APP-MENSAGENS-MSG-0/inteira_c22/suite.log:9675-9677`. |
+| Verificador sem bloqueios, uma fila | Confere. `logs/APP-MENSAGENS-MSG-0/verif_c22/r.md:1`. |
+| Opus APROVADO, zero bloqueios | Confere. `logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:1-6`. |
+| `justificativa.py:222` | Referência correta à retratação da origem viva. `app/ponto/services/justificativa.py:222`. |
+| Lei escritor único | Existe e é reconhecida pelo B3. `CLAUDE.md:26-28`; `bin/disjuntor.py:155`. |
+| PAREI só em lei ou `!` | Confere. `CLAUDE.md:189-203,232`. |
+
+A identidade criptográfica entre o commit da c22, sua árvore e o HEAD completo da cópia permanece [nao verificado]. O registro externo do V2 às 14:30 também permanece [nao verificado], pois os recibos foram coletados às 14:20. [nao verificado]
+
+### 2. DESENHO frente ao código vivo
+
+**Escritor único do envio — já cumprido.**
+
+- App chama `enviar_justificativa_colaborador`. (`app/api/views.py:1936-1940`).
+- Web por dia e por entrada chama o mesmo serviço. (`app/ponto/views.py:1589,1618-1642`).
+- O serviço grava a justificativa e delega o vínculo à porta `apontar_justificativa`. (`app/ponto/services/justificativa.py:154-183`; `app/chamados/services/vinculos.py:81-90`).
+
+**Encerramento — situação por origem.**
+
+| Situação | Hoje | Fatia seguinte |
+|---|---|---|
+| Origem viva é a própria cobrança | Tenta retratá-la diretamente. | Preservar. |
+| Origem viva é o envelope | Tenta retratar o envelope e as cobranças elegíveis ligadas. | Preservar. |
+| Origem viva é outra cobrança de turno | O envio recusa a origem divergente. | Preservar a recusa contratada. |
+| Origem encerrada é envelope | Pula a retratação direta, mas examina as cobranças ligadas. | Preservar. |
+| Origem encerrada é cobrança ou outro módulo | Pula a origem e também o laço das cobranças ligadas. | Estender o alcance às cobranças elegíveis. |
+| Origem viva é de outro módulo, distinto do envelope | Tenta retratar a própria origem, mas não percorre as cobranças ligadas. | Preservar a tentativa sobre a origem e estender o alcance às cobranças elegíveis. |
+
+Fontes da matriz: `app/ponto/services/justificativa.py:139-144,163-183,215-229`.
+
+As cobranças adicionais devem conservar os filtros existentes de colaborador, dia canônico, ponteiro para a mesma justificativa, `VIVOS` e `COBRANCAS_DO_TURNO`, cujo catálogo contém `turno_aberto` e `batida_ausente`. (`app/ponto/services/justificativa.py:16-26,225-227`; `app/chamados/catalogo/modulos.py:83`; `app/chamados/catalogo/motor.py:24`).
+
+A retratação pode ser recusada pelas guardas da premissa, das perguntas, da justificativa alheia e da competência entregue. (`app/chamados/models.py:737-745`; `app/chamados/reconciliador.py:442-468,591-606`).
+
+A preservação da origem encerrada deve ser entendida no encerramento direto. A materialização retroativa possui cascata própria, que pode promover um chamado `resolvido` para `fechado`. (`app/ponto/services/justificativa.py:232-244,737-751`; `app/chamados/models.py:1830-1846`).
+
+### 3. Fatia seguinte — cabe na obra
+
+**DECIDIDO PELA LEI** do escritor único e do saldo de ESTRUTURA. A fatia pode seguir após corrigir o DESENHO. (`CLAUDE.md:26-30,168-170`).
+
+- Estender o laço de cobranças ligadas aos casos residuais autorizados, pela mesma unidade `retratar`.
+- Devolver a quantidade efetiva de encerramentos e somá-la ao contador da materialização. Hoje, dois encerramentos podem produzir um único `True` e incrementar apenas uma unidade. (`app/ponto/services/justificativa.py:222-229,752-762`).
+- Corrigir a docstring, pois uma origem encerrada pode coexistir com cobranças que ainda serão encerradas. (`app/ponto/services/justificativa.py:190-206,222-229`).
+- Preservar as travas, retenções e provas pelas portas reais. (`app/ponto/services/justificativa.py:215,328-329,405`; `app/chamados/models.py:3301-3333`; `CLAUDE.md:22-23,165`).
+
+O opus também registra o caso de um **envelope novo** ligado a uma justificativa cuja origem histórica está encerrada. Uma extensão restrita a `COBRANCAS_DO_TURNO` ainda deixaria esse envelope fora do laço. Deve constar expressamente na delimitação da fatia. (`logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:56-57`; `app/ponto/tests/test_envio_justificativa_unico.py:434-475`).
+
+A medida de 171 pendentes expostas em 57 colaboradores consta dos anexos. A incidência efetiva do defeito de contagem e a quantidade de origens vivas de outros módulos permanecem [nao verificado]. (`logs/APP-MENSAGENS-MSG-0/PROXIMO.md:17`; `logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md:56-57`).
+
+**Conclusão:** corrigir a única divergência do DESENHO pela lei escrita, reconferir o aval e continuar a obra. A correção dispensa nova pergunta de lei, conforme `CLAUDE.md:196-203,221-225`.
 
 ## 19/12 14:53 · sessao d65b0055ab36 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2588,32 +2688,4 @@ A regra aplicável distingue ressuscitada paga (lista DP), silêncio decidido em
 
 Mapa individual com os 27 arquivos e respectivas referências encaminhado ao coordenador. Interseções com x_4 e x_5 [nao verificado].
 
-## 19/12 14:16 · sessao 28a12bb41c84 · - · - · origem=Ronald (tmux)
-
-**Origem em cobrança encerrada.** O reenvio conserva `chamado_origem` histórico, atualiza a mesma justificativa pendente e vincula o chamado escolhido pelo ponteiro `justificativa_relacionada`. Se não há cobrança viva do dia, abre ou reutiliza envelope `justificativa_colab`. Isso ocorre pelo app, web por dia e web por entrada. `app/ponto/services/justificativa.py:89-124,139-144,154-183`, `app/api/views.py:1938-1944`, `app/ponto/views.py:1617-1648`.
-
-- O R13 comprova essas duas alternativas nas três portas e nos quatro estados terminais, com identidade da justificativa, origem preservada, novo ponteiro e chamado vivo. Seus testes terminam antes da aprovação. `app/ponto/tests/test_envio_justificativa_unico.py:350-475`, `app/chamados/catalogo/motor.py:24-32`.
-- Na aprovação sem saída, a origem terminal passa pela condição falsa de `ch.status_local in VIVOS`. Sendo cobrança, também fica fora do laço reservado às origens `justificativa_colab`. O novo envelope ou cobrança ligada permanece vivo, na ausência de outro ato de encerramento. Sem célula, o signal da justificativa tampouco produz encerramento pelo cartório. `app/ponto/services/justificativa.py:222-229,393-406`, `app/ponto/signals.py:197-204`, `app/ponto/services/cartorio.py:2427-2429`.
-- Com saída, o signal da batida pode retratar a cobrança mediante a premissa e as guardas existentes. A materialização também pode encerrar a cobrança pelo contexto do dia em sua cascata. O envelope está fora do catálogo de premissas do reconciliador e dos módulos da cascata. `app/ponto/signals.py:245-254`, `app/chamados/reconciliador.py:255-258,1900-1918`, `app/chamados/catalogo/premissa.py:46-68`, `app/ponto/services/justificativa.py:232-244,737-753`.
-- A cobrança nova pode nascer pelo alertador `turno_aberto`, emissor C2 ou detector de ausências acionado pelo cartório. O reenvio a seleciona e a vincula. `app/ponto/management/commands/processar_alertas_turno.py:324-354`, `app/chamados/reconciliador.py:1038,1209-1221`, `app/ponto/services/cartorio.py:2119,2163,2227`, `app/ponto/management/commands/detectar_ausencias.py:29,705-725`, `app/ponto/services/justificativa.py:29-40,178-183`.
-- A nota da aprovação individual vai para a origem histórica. O fechamento legado do bloqueio de entrada limita-se a `entrada_bloqueada_turno_aberto`. `app/ponto/services/justificativa.py:421-422,258-270`, `app/chamados/utils.py:7-21`.
-
-Os 171 casos pendentes em 57 colaboradores correspondem à exposição informada no anexo x_2. A quantidade de aprovações que efetivamente deixaram um chamado vivo está [nao verificado].
-
-## 19/12 14:16 · sessao b5a7e577cded · - · - · origem=Ronald (tmux)
-
-Sete bloqueios conferidos na cópia:
-
-| Bloqueio | Situação atual |
-|---|---|
-| Invalidação da 09 | Respondido na origem. A guarda precede o `UPDATE`. `app/ponto/services/fechamento.py:2073–2081` |
-| Fixture de travas | Aberto. Matrícula continua automática e adquire trava de Colaborador. `app/ponto/tests/test_contract_competencia_lavrada.py:31–37`, `app/colaboradores/models.py:427–439` |
-| Mutantes 01–03 | Aberto o selo comportamental. A guarda e a trilha existem, mas o teste usa inspeção de fonte. `app/ponto/portas/celula.py:248–251`, `app/ponto/portas/celula.py:444–457`, `app/ponto/tests/test_contract_competencia_lavrada.py:118–133` |
-| FURO4 | Aberto. Montagem e homologação consultam faltas atuais, leitor do TXT fixa 8792, e criação/aprovação carecem do aviso cortado. `app/folha/export.py:851`, `app/folha/export.py:1181`, `app/folha/services/vigia_txt.py:91`, `app/ponto/services/ausencia.py:744`, `app/ponto/services/ausencia.py:1326`, `app/docs/PROMPTS.md:3341` |
-| Callback robusto | Aberto tecnicamente, encaminhado ao Cartório. BACKLOG declara fechado, mas código mantém `robust=True`. `app/docs/BACKLOG.md:2547`, `app/ponto/services/cartorio.py:2444` |
-| Mutante 06 | Respondido em código e teste existente. `app/ponto/services/cartorio.py:2496–2509`, `app/ponto/tests/test_cartorio_c13_sem_banco.py:76–85` |
-| Certificação integral | [nao verificado] |
-
-A lista de arquivos x4/x5 não consta dos anexos recebidos, de modo que a ausência de interseção permanece [nao verificado]. Uma fatia condicional somente de testes pode corrigir a fixture e o selo da lavra em `app/ponto/tests/test_contract_competencia_lavrada.py:26–133`, aproveitando a porta existente. `app/docs/LEIS.md:59–60`, `app/docs/PLANO-PADROES.md:56–58`.
-
-_5055 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5057 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
