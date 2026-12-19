@@ -1295,6 +1295,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 07:55 colhido MOTOR-LE-O-TURNO construtor_n1t/r.rc (07:54 rc=0): lista do teto cobra par separado sem vinculo e fecho com vinculo continuo; gravada. n1u cura a assercao de test_teto_vira_aviso.py:871.
 - 07:56 colhido MOTOR-LE-O-TURNO construtor_n1u/r.rc (07:56 rc=0): assercao do misto cobra o mesmo vinculo em D e D+1; commit 668c246af; recorte com RED e 9 mutantes no ar.
 - 07:59 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f14/r.rc (07:59 rc=0): controle verde com 85 testes, inclusive o selo da dobra; RED vermelho e 6 mutantes mortos.
+- 08:07 colhido MOTOR-LE-O-TURNO volta_n1s/r.rc (08:06 rc=1): 20903 testes, 4 vermelhos: 2 ja curados na n1t e na n1u; 2 em chamados/tests/test_os6_relogio_memoria.py, duble de escala.utils sem donos_da_janela (linha 696); n1v aberta, so teste.
+- 08:08 colhido APP-MENSAGENS-MSG-0 volta_c13/r.rc (08:07 rc=0): 20876 testes verdes; verificador e inteira da c13 abertos.
+- 08:08 colhido MOTOR-LE-O-TURNO recorte_n1u/r.rc (08:07 rc=0): controle verde, RED vermelho e 9 mutantes mortos.
+- 08:10 colhido MOTOR-LE-O-TURNO construtor_n1v/r.rc (08:09 rc=0): duble de escala.utils com donos_da_janela; commit 3727392b8; recorte e volta no ar, verdes abrem verificador e inteira.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
