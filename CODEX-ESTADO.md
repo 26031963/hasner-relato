@@ -1,7 +1,194 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:53** · publicado em **19/12/2026 00:53** (UTC-3)
+> Ultima resposta processada: **19/12/2026 00:57** · publicado em **19/12/2026 00:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 00:57 · sessao 5992728da6f1 · ORFAS-VOLTOU · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: suite inteira da fatia 2 | onde: app/chamados/services/disputa_emissao.py:499
+
+## 0. Delta sobre x_6
+
+**O bloqueio anterior fechou.** A releitura voltou a ocorrer exclusivamente no retorno verdadeiro, como na base. A escrita da trilha complementar ocorre depois da saída do atomic do reate. (`app/chamados/services/disputa_emissao.py:496-520`, `x_7_delta_f3_f4.patch`)
+
+O contraexemplo de x_6 agora está selado. O reconciliador real sofre o veto da competência entregue, preserva a retenção e retorna `False`. O teste arma uma falha na releitura posterior, exige que ela jamais seja chamada e confere a retenção persistida. (`app/chamados/reconciliador.py:2010-2017`, `app/chamados/tests/test_emissao_reata_orfa.py:172-228`)
+
+### Os três itens de fila anteriores
+
+| Classificação | Contraexemplo e fundamento |
+|---|---|
+| **FILA 1** — Seletor de auditoria | O operador abre a auditoria e encontra a ação nova na listagem, mas precisa usar o GET explícito para filtrá-la. O seletor possui um conjunto fechado de ações. (`app/core/models.py:285-293`, `app/core/views.py:705-706`, `app/templates/core/log_auditoria.html:23-27`) |
+| **FILA 2** — Autoria antes do savepoint | A resolução preguiçosa de `request.user` pode falhar no banco antes da proteção transacional da auditoria. A exposição já existia no escritor comum. A ocorrência especificamente na ação nova em produtor real está [nao verificado]. (`app/core/observ.py:110-139`) |
+| **FILA 3** — Concorrência sem atomic externo | Uma segunda transação pode costurar a pergunta entre o nascimento confirmado e a tentativa de reate. A foto de exceção fixa o destino em `None`, ainda que a segunda escrita tenha sobrevivido. Os principais produtores identificados seguram a transação do colaborador. Um produtor real que alcance essa janela está [nao verificado]. (`app/chamados/models.py:3468`, `app/chamados/services/disputa_emissao.py:490-510`, `:720-736`, `app/chamados/reconciliador.py:1604-1609`) |
+
+Nenhum dos três satisfaz, pela evidência disponível, a condição de bloqueio estabelecida nesta verificação. Ocorrências em produção [nao verificado].
+
+## 1. Contrato
+
+As portas `abrir` e `abrir_conversa` convergem em `_sob_contrato` e `_nascer`. O INSERT precede a trilha de nascimento. O reapontamento e o reuso retornam antes dela. (`app/chamados/models.py:3438-3469`, `:3666-3700`)
+
+Os produtores diretos de declaração, despacho administrativo e emissão também passam por essas portas. (`app/chamados/services/declaracao_texto.py:403`, `:709`, `app/chamados/services/acoes_disputa.py:278`, `app/chamados/services/disputa_emissao.py:466`, `:471`, `:938`, `:1547`)
+
+A matriz da trilha fica assim.
+
+| Caso | Nascimento | Retorno | Falhou | Destino após reate | Carimbo após reate |
+|---|---|---|---|---|---|
+| Destino derivado | ID | — | — | — | — |
+| Porta direta órfã | null | — | — | — | — |
+| C2 costura | null | true | false | ID | false |
+| C1 encerra | null | true | false | null | true |
+| Histórico carimba | null | true | false | ID | true |
+| Veto | null | false | false | null | false |
+| Exceção com rollback | null | null | true | null | false |
+
+Fundamento da matriz: `app/chamados/models.py:3693-3696`, `app/chamados/services/disputa_emissao.py:490-520`, `app/chamados/tests/test_emissao_reata_orfa.py:79-90`, `:123-169`, `:213-254`, `:310-340`, `app/chamados/tests/test_porta_pergunta_identidade.py:178-197`.
+
+A releitura no verdadeiro é necessária porque o S128 carrega outra instância da pergunta e nela grava o carimbo. O falso com veto histórico já relê a pergunta dentro do reconciliador, depois do rollback da cerca. (`app/chamados/services/disputa_emissao.py:2213-2219`, `:2279-2280`, `:2358-2361`, `app/chamados/reconciliador.py:2002-2017`)
+
+O nascimento e o reate imediato têm cobertura nas portas identificadas, ressalvadas as falhas best-effort e a fila 3. (`app/chamados/models.py:3685-3700`, `app/chamados/services/disputa_emissao.py:490-520`, `app/core/observ.py:110-153`)
+
+O contrato geral da obra de estancar as órfãs permanece pendente. O teste da pré-adoção exige expressamente a sobrevivência da pergunta sem destino. A presente fatia instrumenta esse nascimento. (`x_3_aval.txt:3`, `app/chamados/tests/test_emissao_reata_orfa.py:137-148`)
+
+O texto integral dos requisitos específicos D1–D6 da fatia está [nao verificado].
+
+## 2. Quem escreve e quem lê
+
+### Escritores e leitores específicos
+
+| Campo ou ação | Escritor | Leitor específico |
+|---|---|---|
+| `destino_no_nascimento` | `models.py:3696` | `test_emissao_reata_orfa.py:62-63`, `test_porta_pergunta_identidade.py:191-192` |
+| `retorno` | `disputa_emissao.py:509`, `:517` | `test_emissao_reata_orfa.py:72` |
+| `falhou` | `disputa_emissao.py:509`, `:517` | `test_emissao_reata_orfa.py:72` |
+| `destino_apos_reate` | `disputa_emissao.py:509`, `:518` | `test_emissao_reata_orfa.py:73` |
+| `materializada_apos_reate` | `disputa_emissao.py:510`, `:519` | `test_emissao_reata_orfa.py:74` |
+| `pergunta_reate_na_emissao` | `disputa_emissao.py:507`, `:515` | `test_emissao_reata_orfa.py:55`, `:69`, `test_porta_pergunta_identidade.py:188` |
+
+Arquivos da tabela situados em `app/chamados/`, `app/chamados/services/` e `app/chamados/tests/`, respectivamente.
+
+A escrita física converge no escritor comum `core.observ.evento`, inclusive pelo adaptador `registrar_log`. O selo existente cobra a exclusividade desse INSERT. (`app/core/auditoria.py:17`, `app/core/observ.py:152`, `app/core/tests/test_contract_trilha.py:57-59`)
+
+### Leitores abrangentes com efeito
+
+| Consumidor | Efeito |
+|---|---|
+| Tela de auditoria | Uma linha adicional no total e na janela limitada a 500 registros. A ação recebe o estilo genérico da tabela. (`app/core/views.py:701-734`, `app/templates/core/log_auditoria.html:54-74`) |
+| Contador `escritas_por_cron` | Soma uma linha por tentativa auditada quando o ator integra os crons consultados. A lista de juízes por varredura está vazia na cópia. (`app/chamados/services/vigia_loop.py:71-95`, `app/config/crons.py:2174-2239`, `:2501-2510`) |
+| Foto E4B | Inclui a linha nova e o JSON acrescido na comparação de campos. A cerca verifica o alcance associado à pergunta. (`app/chamados/services/foto_e4b.py:124-166`, `:258`, `:322-334`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:551-565`) |
+| Raspagem da sombra | Percorre o JSON recursivamente. Conserva os IDs destas chaves, booleanos e nulos. (`bin/sombra_regras_pessoais.py:36-45`, `:148`) |
+
+No E4B, a pergunta recém-criada já participa da mesma foto e da mesma verificação de alcance. Uma nova recusa provocada exclusivamente pela linha complementar está [nao verificado]. (`app/chamados/services/foto_e4b.py:258`, `:322-334`)
+
+### Leitores cujos filtros excluem a ação nova
+
+- Vitalidade, retratação e tranca do dia. `app/chamados/juizes.py:308`, `:1491`, `:1513`, `:1532`, `app/chamados/services/carga_pergunta_viva.py:106`.
+- Recusas e retenções. `app/chamados/models.py:455`, `:1273`, `:1300`, `:3648`, `app/chamados/reconciliador.py:509`, `:529`, `app/chamados/services/materializacao.py:2573`.
+- Histórico, canal, abertura do atendimento, transições e reabertura. `app/chamados/services/historico.py:86`, `app/chamados/canal.py:19-35`, `app/chamados/views.py:619-624`, `app/chamados/services/verbos.py:304`, `app/chamados/services/vigia_loop.py:28`, `:114`, `app/chamados/services/trilha_reabertura.py:57-67`.
+- Cadastro, vínculos, regeneração, folgas e férias. `app/colaboradores/views.py:320`, `app/escala/services/vigencia_sem_trilha.py:57`, `app/escala/services/regeneracao.py:58`, `app/escala/folgas.py:550`, `app/ferias/services.py:215`.
+- Batidas, veredito e competência. `app/ponto/services/retratar_humano.py:34`, `:59`, `:234`, `app/ponto/services/flip_batida.py:87`, `app/ponto/services/par_relampago_na_lista.py:30`, `:42`, `:55`, `app/ponto/services/veredito_celula.py:116`, `app/ponto/services/fechamento.py:73`, `app/ponto/portas/celula.py:1198`, `:1215`.
+- Comandos e notificações. `app/chamados/management/commands/medir_ramo_slot_celula.py:172`, `:207`, `app/chamados/management/commands/auditar_invariantes_chamados.py:125`, `app/ponto/management/commands/alertar_disputas_pendentes.py:94`, `app/ponto/management/commands/batidas_retratadas_por_humano.py:40`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:159`, `app/api/views.py:1902`, `app/core/intake_conversa.py:116`.
+- O censo das portas de tela restringe suas ações às assinaturas `registrar_log(request, ...)` extraídas das views. (`app/core/portas_da_tela.py:150`, `:179`)
+
+### Selos que contam trilhas
+
+O selo de identidade continua contando especificamente `pergunta_emitida`. Os selos C7 que esperam uma única linha por pergunta sem filtro de ação inserem o estoque diretamente na fixture. (`app/chamados/tests/test_porta_pergunta_identidade.py:164`, `app/chamados/tests/test_c7_red_minimos.py:110-118`, `:231`, `:276`)
+
+Os contadores abrangentes de idempotência e vigia comparam a quantidade anterior com a posterior ao ato examinado. (`app/chamados/tests/test_jv3_reconciliar_vira_vigia.py:117-120`, `:196-204`, `app/chamados/tests/test_o261_julgamento_desfaz_carimbo.py:130-137`, `app/chamados/tests/test_o261_c_viva_sem_chamado_do_dia.py:349-354`)
+
+Resultado dos demais selos na suíte inteira e leitores externos à cópia [nao verificado]. [nao verificado]
+
+## 3. Transação
+
+| Ocorrência | Efeito persistido |
+|---|---|
+| Nascimento bem-sucedido | Pergunta e trilha pertencem ao atomic da porta. |
+| INSERT da trilha de nascimento falha | O savepoint da auditoria desfaz seu INSERT. O nascimento pode prosseguir. |
+| Reate verdadeiro e releitura bem-sucedida | Conserva os efeitos do reate e tenta gravar a trilha complementar. |
+| Retorno falso com retenção | Conserva a retenção. A emissão dispensa releitura adicional. |
+| Exceção dentro do reate | Desfaz seus efeitos e tenta registrar a falha após o rollback. |
+| Falha na releitura do retorno verdadeiro | Desfaz o reate, conforme a conduta anterior da base. |
+| INSERT da trilha complementar falha | Desfaz a escrita de auditoria em seu próprio savepoint. |
+| Atomic externo posteriormente desfeito | Desfaz todas as gravações subordinadas a ele. |
+
+Fundamento: `app/chamados/models.py:3468-3473`, `:3685-3700`, `app/chamados/services/disputa_emissao.py:496-520`, `app/core/observ.py:128-153`, `x_1_diff.patch`.
+
+Dentro de atomic externo, a falha do INSERT de auditoria fica isolada pelo savepoint. Fora dele, o escritor abre sua própria transação. Em ambos os casos permanece a ressalva da preparação da autoria antes do savepoint, fila 2. (`app/core/observ.py:110-152`)
+
+Os testes provocam violação real da coluna `acao` obrigatória e verificam a sobrevivência do destino e do chamado. (`app/core/models.py:294`, `app/chamados/tests/test_emissao_reata_orfa.py:272-308`)
+
+## 4. Regra
+
+O encadeamento de negócio continua pelas portas existentes.
+
+- Emissão e derivação de destino — `criar_ou_atualizar_disputa` → `gerar_perguntas_disputa` → `PerguntaDisputa.abrir`. (`app/chamados/services/disputa_emissao.py:769`, `:433`, `:471`)
+- Costura e encerramento — `reatar_pergunta_orfa` utiliza as portas de derivação, histórico, C1 e C2, com a cerca e os juízes existentes. (`app/chamados/reconciliador.py:1913-2018`, `app/chamados/services/fio.py:1224-1262`)
+- Fechamento da disputa pelo C7 — permanece na efetiva resolução da pergunta. (`app/chamados/reconciliador.py:415-421`)
+- Envio — permanece condicionado à disputa nascida ou aos motivos novos, com o silenciamento da fábrica. (`app/chamados/services/disputa_emissao.py:778-782`, `:2054-2064`, `app/chamados/services/fabrica_da_celula.py:220-221`)
+
+O diff fornecido acrescenta a instrumentação a essas chamadas e conserva a condição de releitura da base. Mudança de decisão de negócio demonstrada nesta volta: nenhuma. (`x_1_diff.patch`, `app/chamados/services/disputa_emissao.py:490-520`)
+
+O I8 continua contando perguntas vivas de motivos atendíveis com destino nulo. A instrumentação, por si, conserva esse universo. (`app/chamados/management/commands/auditar_invariantes_chamados.py:833-870`)
+
+## 5. Custo
+
+Delta estático perante a main, com auditoria bem-sucedida.
+
+| Caminho | Queries adicionais de dados | SQL incluindo bordas transacionais |
+|---|---:|---:|
+| Nascimento com destino ou porta direta | 0 | 0 |
+| Reate verdadeiro | 1 INSERT | 3 |
+| Reate falso | 1 INSERT | 3 |
+| Reate com exceção | 1 INSERT | 3 |
+| Reuso | 0 | 0 |
+
+O SELECT do retorno verdadeiro já existia na base. A releitura adicional no falso, introduzida na f2, foi retirada. A linha complementar paga seu INSERT e a borda transacional própria. (`x_1_diff.patch`, `x_7_delta_f3_f4.patch`, `app/core/observ.py:139-152`)
+
+Há lote no `processar_cartorio`, que percorre colaboradores e células julgadas, e no consumidor de eventos de célula. O custo adicional é proporcional às perguntas recém-emitidas que tentam o reate. (`app/ponto/management/commands/processar_cartorio.py:60-70`, `app/ponto/services/cartorio.py:1159-1174`, `app/chamados/reconciliador.py:1604-1609`, `app/chamados/services/fabrica_da_celula.py:301-304`)
+
+Tempo real, volume adicional de auditoria e resultado do selo de teto de queries [nao verificado]. O teto é cobrado em `app/ponto/tests/test_selo_chokepoint_escrita.py:343-354`.
+
+## 6. Dinheiro e dado pessoal
+
+- O diff fornecido contém somente instrumentação do nascimento e do resultado do reate. A validação e o plantio permanecem nas portas existentes. (`x_1_diff.patch`, `app/chamados/services/validacao.py:705`, `:841`, `:862`)
+- Alteração efetiva de minutos pagos, células, competência entregue ou TXT em produção [nao verificado].
+- A trilha acrescenta uma relação identificável entre pergunta e chamado por meio dos IDs de destino. A linha complementar também registra a autoria e o IP pelo mecanismo comum. (`app/chamados/models.py:3696`, `app/chamados/services/disputa_emissao.py:507-519`, `app/core/observ.py:112-152`)
+- O JSON novo contém exclusivamente IDs, booleanos e nulos. A descrição é fixa. (`app/chamados/services/disputa_emissao.py:507-519`)
+
+## 7. Selo
+
+Os testes mordem principalmente pelo estado persistido e pela fidelidade do JSON. Também verificam quantidade, ordem das linhas e descrição literal. (`app/chamados/tests/test_emissao_reata_orfa.py:57-77`, `app/chamados/tests/test_porta_pergunta_identidade.py:188-197`)
+
+A mordida da f3 exige a sobrevivência da retenção real e impede a releitura adicional. Uma alteração textual seria insuficiente para satisfazer a asserção. (`app/chamados/tests/test_emissao_reata_orfa.py:212-228`)
+
+A mordida da f4 é consistente com o código. A costura escreve na instância original, o S128 carimba outra instância e o teste compara a trilha com a pergunta relida do banco. Sem a releitura do retorno verdadeiro, o carimbo registrado pela trilha diverge. (`app/chamados/services/fio.py:1257-1261`, `app/chamados/services/disputa_emissao.py:2280`, `:2358-2361`, `:498-500`, `app/chamados/tests/test_emissao_reata_orfa.py:326-340`)
+
+O anexo x_4 informa:
+
+- Controle, 27 testes, OK. [nao verificado]
+- `f3_nunca_rele`, 27 testes, uma falha no caso histórico. [nao verificado]
+
+Referência: `x_4_red_mutantes.txt:1-2`. Execução independente e resultado dos demais mutantes nesta volta [nao verificado].
+
+As fixtures representam estados admitidos pelo código. A fábrica admite pergunta de dia trabalhado em competência entregue. O reconciliador possui expressamente o ramo de estoque histórico encerrado. (`app/chamados/services/fabrica_da_celula.py:214-234`, `app/chamados/reconciliador.py:1938-1967`)
+
+Para o caso histórico de célula concorde, existe possibilidade estrutural pelo emissor da API, que calcula motivos, registra a batida e depois entrega os motivos à emissão. A ocorrência exata dessa combinação em produção, inclusive o estoque semeado por `bulk_create`, está [nao verificado]. (`app/api/views.py:645-661`, `:759`, `app/chamados/tests/test_emissao_reata_orfa.py:310-324`)
+
+## 8. Classes de reprovação
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz | A emissão lê o resultado da autoridade existente. (`app/chamados/services/disputa_emissao.py:498`) |
+| Segundo escritor | A trilha converge em `evento`. (`app/core/observ.py:152`) |
+| Relógio fora da borda | A linha recebe o carimbo automático normal da auditoria. (`app/core/models.py:307`) |
+| Derivação paralela | A foto lê o destino e o carimbo da pergunta. (`app/chamados/services/disputa_emissao.py:518-519`) |
+| Selo sem mordida | O mutante da ausência de releitura foi morto segundo x_4. (`x_4_red_mutantes.txt:2`) |
+| Ordem de trava | A nova ação acrescenta o atomic de auditoria. A ressalva concorrente permanece na fila 3. (`app/chamados/services/disputa_emissao.py:497-520`, `app/core/observ.py:139`) |
+| Campo com dois significados | `materializada_apos_reate` expressa presença do carimbo. `retorno=None` expressa a tentativa desfeita por exceção, inclusive na releitura já existente. (`app/chamados/services/disputa_emissao.py:498-519`) |
+| Comentário falso | O comentário do retorno falso corresponde ao ramo de retenção real. A ressalva da foto de rollback sem atomic externo permanece na fila 3. (`app/chamados/services/disputa_emissao.py:505-515`, `app/chamados/reconciliador.py:2014-2017`) |
+
+**Limites do laudo.** A base Git e o hash da cópia estão [nao verificado], pois o diretório disponibilizado carece de metadados Git acessíveis. A suíte inteira, o efeito financeiro e o comportamento em produção estão [nao verificado]. [nao verificado]
+
+A conferência foi somente leitura, sem subagentes e sem alteração de arquivos. Houve sobreposição parcial de algumas janelas de leitura, em desacordo com a dieta solicitada.
 
 ## 19/12 00:53 · sessao f96ba21ea6d1 · B3-SOLTA-INSTAVEL · construtor · origem=Code
 
@@ -2127,35 +2314,4 @@ RESUMO: vermelho | proximo: devolver divergencias ao chat | onde: x_4_porta_nova
 
 perguntas de lei: 0
 
-## 19/12 00:05 · sessao 368020ce5fba · MOTOR-LE-O-TURNO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir D5(c) e completar a prova dos N9 | onde: app/ponto/turnos.py:1289
-
-**A. Aval**
-
-- Conferem o dia 16/10, o vão de 180 min, a herança de 6 h, as L-085 e L-097 e os seis trechos do motor citados no laudo. (`app/docs/LEIS.md:117-119`, `app/ponto/motor_calculo_v2.py:1562,1743,1820,1928,2663,3044`)
-- x_2 corrige a divergência factual. A main medida tem HE zero nos dois dias. A candidata acrescenta 120 + 627 = 747 min indevidos. A correção sustenta a decisão do aval. (`x_4_desenho.md:7-30`)
-- Os 747 min são a quantidade gravada na decisão. A nova pendência efetiva depende da reapuração administrativa e está [nao verificado]. A porta existente comporta a redecisão. (`app/ponto/portas/he.py:178-250`)
-- O hash implantado e o corte INTERVALO-REFATORA-NO-JUIZ-1812-1615 estão [nao verificado]. Isso impede certificar a versão implantada, sem alterar o destino do caso medido.
-
-**B. Respostas aos três pontos de x_9**
-
-1. **N9 — parcialmente respondido.** x_7 demonstra ausência das três configurações de janela entre os 248 colaboradores que cruzam. x_8 demonstra zero dos 19 pares com ambas as pontas afastadas pela L-084. Entretanto, o motor também julga as pontas extremas do **dia inteiro**, e o censo pertence à n1h. A ausência desse produtor na n1i permanece [nao verificado]. Os testes usam banco de teste e portas reais. Sua retirada ainda exige essa prova. (`x_7_janela_por_empresa.txt:3-10`, `x_8_prova_sem_produtor.md:2-8`, `app/ponto/motor_calculo_v2.py:1743-1795`, `app/ponto/tests/test_teto_vira_aviso.py:762-826`)
-
-2. **Largura de D1 — respondida.** D3b declara a redução restritiva, inclusive no vão de sete horas. Somente col879 é alcançado nos 19 pares medidos. Cabe na PARADA 5 como redução da fatia, preservada a obrigação de registrar o saldo. D1 deve respeitar as precondições do envelope da véspera. (`x_5_brief_do_construtor.md:19-24`, `x_8_prova_sem_produtor.md:7-8`, `app/ponto/turnos.py:224-240`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`)
-
-3. **test_x2 — não respondido.** O primeiro par de 870 min excede 732 e permanece aberto até a materialização final. `_vespera` encontra esse aberto e devolve `None`. O segundo par de 180 min recebe D+1. D1 conserva precisamente esse caminho, enquanto o teste exige D/D e 1.050 min em D. D5(c) mantém a divergência. É necessário aplicar a decomposição prevista em x_4, preservando o caso normativo na V3. (`app/ponto/turnos.py:1289-1294,1450-1469,1518-1542`, `app/ponto/tests/test_teto_vira_aviso.py:539-569`)
-
-**C. Leis**
-
-O motor intocado e a lista ao DP cabem no aval. O PRINCÍPIO 7b bloqueia regressões comprovadas, exige demonstrar ausência de produtor e cumprir o PRONTO. A retirada dos N9 permanece condicionada a essa demonstração. A lei escrita resolve a questão. (`CLAUDE.md:162-174,189-192`, `app/docs/LEIS.md:124,146`)
-
-**D. Pronto**
-
-Verificável pelo RED de conservação de col879, onze casos de origem, três domingos adicionais, `test_x2`, controles, mutantes K1–K4, suíte inteira e DIFF das competências 10–12, incluindo HE recusada e dobra devida. O DIFF mede impacto. A bateria certifica pela regra. (`x_5_brief_do_construtor.md:24-29`, `app/ponto/tests/test_teto_vira_aviso.py:495-499,688-714`, `app/docs/LEIS.md:159`)
-
-Execução e certificação final [nao verificado].
-
-perguntas de lei: 0
-
-_4649 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4650 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
