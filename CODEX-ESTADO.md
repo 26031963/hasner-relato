@@ -1,7 +1,309 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:21** · publicado em **19/12/2026 11:22** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:22** · publicado em **19/12/2026 11:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:22 · sessao 49989e589e2f · B3-SOLTA-INSTAVEL · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 7 | proximo: fechar o inventario das autoprovas e comprovar a medida p9 sob carga normal | onde: bin/tests/test_b3_solta_sozinho.sh:2178
+
+## BLOQUEIO
+
+**1. O inventário permite omitir as autoprovas da própria cura de `_norm`.**
+
+As seis verificações de normalização executadas na parte 0 não incrementam `_N_AUTOS`. Trocar a condição de entrada desse bloco por `if false` preservaria o inventário exigido pelo pai. Assim, a prova determinística da instabilidade que motivou a obra poderia desaparecer sem derrubar o selo. `bin/tests/test_b3_solta_sozinho.sh:2178-2194`, `:1925`, `:2678`.
+
+O juntador também confere o total agregado. Uma unidade faltante numa parte, compensada por uma excedente noutra, satisfaz a comparação de inventário. `bin/tests/test_b3_solta_sozinho.sh:166-185`.
+
+**2. Falta a evidência exigida pelo aval vigente para o pouso.** [nao verificado]
+
+O dado recebido termina durante x_6. Os anexos x_7, x_8, x_9 e x_14 estão ausentes. A duração da p9 sob carga normal da fábrica, a certificação dos mutantes externos e a paridade independente com a base ficam [nao verificado]. O requisito de medição sob carga normal consta de `x_11_aval_vigente.txt:5`.
+
+## FILA
+
+1. **Executor pode aceitar falha auxiliar como morte.** `_compara` é chamado por substituição de comando e seu código de saída é descartado. Uma exceção do comparador sem stdout deixa `porta` vazia. Além disso, `_auto` aceita qualquer incremento unitário de `falhas`, inclusive falha de aplicação da âncora. São fraquezas preservadas pelo diff. `bin/tests/test_b3_solta_sozinho.sh:2219-2229`, `:2243-2266`, `:2507-2513`.
+
+2. **A guarda contra SIGPIPE tem alcance incompleto.** Existem pipelines equivalentes com `cut` e `awk` intermediários, em scripts com `pipefail`, que escapam à expressão. `bin/tests/test_grep_q_sem_sigpipe.sh:16`, `bin/tests/test_codex_pergunta.sh:1708`, `bin/tests/test_codex_n_vagas.sh:1373`, `bin/tests/test_dinheiro_nao_le_jornada_lixo.sh:47`.
+
+3. **Ambiente de recursos herdado.** `TESTE_CPUSET`, `TESTE_CONTAINERS` e `TESTE_ENVFILE` podem influenciar o julgamento de outros selos. Detalhamento em J3. `bin/recursos.sh:41`, `:82`, `:99-100`.
+
+4. **HOME vazio**, conforme triagem de x_16. Permanece a diferença entre ambiente vazio e ausente no forno. `bin/tests/test_censo_antes_da_vaga.sh:497-500`, `:538`.
+
+5. **Asserção `linha-abertos`**, conforme triagem de x_16. O rótulo pode ser encontrado com contagem diferente de zero. `bin/tests/test_censo_antes_da_vaga.sh:1907`.
+
+6. **M3 pelo forno**, conforme triagem de x_16. A prova via `SO_CASOS` encerra antes de acender o forno. `bin/tests/test_censo_antes_da_vaga.sh:2214-2228`.
+
+7. **Fixtures de falha ainda amplas.** A injeção de ENOMEM continua atingindo qualquer argv contendo Git. A retirada e restauração de permissões continuam sem conferência explícita do rc de cada `chmod`. `bin/tests/test_b3_solta_sozinho.sh:717-725`, `:956-963`.
+
+## 1. Instabilidades e suas curas
+
+| Instabilidade | Julgamento |
+|---|---|
+| Sufixo aleatório de `mkstemp` parcialmente mascarado por `0x` ou `mut_` | Cura na origem da divergência de representação. A ordem nova normaliza primeiro o sufixo inteiro. `bin/tests/test_b3_solta_sozinho.sh:2012-2017` |
+| `printf \| grep -q` sob `pipefail` | Cura na origem. A here-string elimina o produtor sujeito a SIGPIPE. `bin/tests/test_achado_por.sh:38`, `:49` |
+| Custo de recompilação e montagem das cópias | Redução de custo mediante cache por conteúdo, molde e publicação por rename. `bin/tests/test_b3_solta_sozinho.sh:1898-1911`, `:2199-2229` |
+| Custo dos coletores auxiliares | Substituição de subprocessos por operações do Bash, preservando stderr, rc e rastro. `bin/tests/test_b3_solta_sozinho.sh:2050-2075` |
+| Variáveis da volta herdadas pelos selos | Cura na fronteira de isolamento. `bin/suite_impacto_host.sh:218-220` |
+
+A contraprova de normalização conserva a distinção entre outro arquivo e outro conjunto de escritas `#W`. A comparação de classe, mensagem e cadeia de funções permanece. `bin/tests/test_b3_solta_sozinho.sh:2092-2144`, `:2161-2191`.
+
+A atribuição da falha original ao sufixo específico sorteado naquela rodada permanece [nao verificado].
+
+## 2. Paridade dos casos
+
+Conferi estaticamente **81 casos distintos, 81 controles e 101 declarações distintas de mutantes ordinários** na candidata. A relação seguinte também é a relação da base inferida pelo diff integral de x_1, que preserva as declarações de casos e mutantes. A conferência byte a byte contra x_6 integral permanece [nao verificado].
+
+### Lista completa antes e depois, agrupada pela parte nova
+
+**Parte 0 — 27 casos.** `bin/tests/test_b3_solta_sozinho.sh:1854-1860`.
+
+```text
+c_git_oserror_nao_perde_outra
+c_merge_arvore_aprovada
+c_so_o_opus_final_solta
+c_merge_completa_so_no_merge
+c_indice_e_a_arvore
+c_meta_ilegivel_conta_contra
+c_inc_inode_novo
+c_reprovacao_pela_metade_legado
+c_merge_x_dispara_no_git_de_z
+c_chave_sem_selo_incompleta
+c_arvore_inteira
+c_clear_adia_como_stop
+c_merge_reprova_envelhecida
+c_merge_historico_ilegivel
+c_escrita_falha_mantem_amarra
+c_desenho_nao_solta
+c_git_falha_nao_perde_outra
+c_t2_le_transcript_fresco
+c_merge_alcance_da_decisao
+c_desenho_depois_da_resposta
+c_resp_item_e_parentese
+c_reprovacao_continuada
+c_resp_id_colado
+c_inc_append_lido
+c_historico_invalido_recusa
+c_pretool_sh_corrida_alheia
+c_pretool_sh_liberado_coincide
+```
+
+**Parte 1 — 27 casos.** `bin/tests/test_b3_solta_sozinho.sh:1861-1867`.
+
+```text
+c_clear_sem_stop
+c_achado_solta
+c_independente
+c_merge_multi_sem_amarra
+c_reprovada_de_outro_transcript
+c_reprovacao_pela_metade_nova
+c_merge_multi_amarrada
+c_arquivada_nao_trava
+c_merge_w_rearmada_no_git_de_x
+c_oid_inexistente_nao_veta
+c_git_exec_levanta
+c_sem_arvore_nao_incompleta
+c_merge_rearme_no_meio
+c_merge_disparo_no_meio
+c_docs_nao_readmite
+c_aval_antigo_nao_solta
+c_lei_aberta_segura
+c_vinculo_dono_unico
+c_pergunta_dois_pontos
+c_historico_ilegivel_nao_solta
+c_aprova_antes_do_aval
+c_topo_erro_bobo_nao_solta
+c_resp_item_hora
+c_inc_posicao_corrompida
+c_desenho_respondida_solta
+c_sem_obra_obs_forma
+c_estado_ilegivel_recusa
+```
+
+**Parte 2 — 27 casos.** `bin/tests/test_b3_solta_sozinho.sh:1868-1874`.
+
+```text
+c_arvore_de_outra_obra
+c_recado_desenho_e_do_ronald
+c_pretool_sh_efeito_da_chamada
+c_declaracao_de_duas_obras
+c_rearma_parcial
+c_meta_ilegivel_guarda_arvore
+c_reprovacoes_acumulam
+c_meta_sem_papel_conta_contra
+c_rearma_responde
+c_legado_vazio_rearme_sem_marca
+c_inc_meta_muda
+c_merge_w_nasce_no_git_de_x
+c_rearme_intercalado_nao_readmite
+c_merge_le_o_historico
+c_inc_le_so_o_novo
+c_desenho_respondida_sem_aprova
+c_sem_classe_nao_solta
+c_inc_handback_dividido
+c_respondida_ver2_segura
+c_leitor_recusa_prefixo
+c_aprovador_aberto_antes
+c_f40_persistido_nao_veta
+c_revparse_128_nao_solta
+c_reprovador_nao_opus_nao_solta
+c_inc_agente_novo
+c_sem_obra_ilegivel_recusa
+c_sem_obra_id_vazio_recusa
+```
+
+Os quatro casos artificiais continuam reservados às autoprovas. `c_auto_ag_falha` pertence à parte 1. `c_auto_passa`, `c_auto_nove` e `c_auto_passo5` pertencem à parte 2. `bin/tests/test_b3_solta_sozinho.sh:1867`, `:1874`, `:2521-2525`, `:2592-2595`.
+
+### Mutantes obrigatórios de x_2
+
+| Mutante | Passo preservado | Local |
+|---|---:|---|
+| `arquivada-pede-gravar` | 3 | `bin/tests/test_b3_solta_sozinho.sh:2395` |
+| `nova-nao-pede-gravar` | 7 | `bin/tests/test_b3_solta_sozinho.sh:2396` |
+| `foto-perdida` | 3 | `bin/tests/test_b3_solta_sozinho.sh:2349` |
+| `retorno-descartado` | 5 | `bin/tests/test_b3_solta_sozinho.sh:2362` |
+| `rearma-sem-ok` | 3 | `bin/tests/test_b3_solta_sozinho.sh:2441-2443` |
+
+Nenhuma remoção dessas asserções aparece no diff fornecido. O modo antigo de executar somente os casos com uma `bin/` indicada por argumento foi retirado. A entrada pública agora exige a execução completa, e `--parte` serve à divisão interna. `bin/tests/test_b3_solta_sozinho.sh:20`, `:249-253`, `:1849`, `:1926-1935`.
+
+## 3 e 4. Reaproveitamento, isolamento e mutantes
+
+- O cache contém código compilado por SHA-256 do texto. Cada invocação carrega código e o executa num processo próprio. O caminho do código é corrigido antes da execução. `bin/tests/test_b3_solta_sozinho.sh:1898-1921`.
+- Os hardlinks ligam o molde às cópias da mesma parte. A mutação exige uma única ocorrência da âncora e publica um inode novo por `os.replace`. A falha de aplicação incrementa `falhas`. `bin/tests/test_b3_solta_sozinho.sh:2219-2229`.
+- A morte ordinária exige aplicação, preparo válido, ausência de falha divergente no rastro e rc igual ao passo nomeado. Sobrevivência, passo incorreto e ausência de passo reprovam. `bin/tests/test_b3_solta_sozinho.sh:2248-2266`.
+- A árvore julgada é reconstruída por `_arv`. Os arquivos de controle são preservados por caso, e `portas.log` é reiniciado antes de cada execução. `bin/tests/test_b3_solta_sozinho.sh:288-291`, `:2233-2239`.
+- Os arquivos `er.$$` e `rs.$$` são exclusivos por PID vivo e truncados antes de uso. As partes possuem diretórios distintos. `bin/tests/test_b3_solta_sozinho.sh:2053-2054`, `:232-253`.
+
+A execução efetiva de todos os mutantes na árvore da junção permanece [nao verificado]. A falha de subprocessos auxiliares indicada na FILA 1 também permanece possível.
+
+## 5 e 11. Teto, bateria e tempos
+
+O executor mantém 300 s por selo e 420 s para o censo. A seleção continua percorrendo `test_*.sh`. A p9 modifica somente a fronteira do ambiente e a prova correspondente. `bin/suite_impacto_host.sh:17-48`, `:218-220`, `bin/tests/test_suite_impacto_host_mundo.sh:408-426`.
+
+| Medição fornecida | Tempo | Folga perante 300 s |
+|---|---:|---:|
+| B3 rodada 1 | 186 s | 114 s |
+| B3 rodada 2 | 170 s | 130 s |
+| P8 final | 235 s | 65 s |
+
+Fonte das duas primeiras medições e do registro da terceira: `x_4_tempos.txt:1-5`. A evidência bruta da terceira está [nao verificado].
+
+A primeira divisão relatada em x_10 consumiu 292 s, com apenas 8 s de margem. A medição final relatada ficou em 235 s. `b3-primeira-tempo.txt:1`, `b3-candidata-tempo.txt:1` [nao verificado].
+
+Pelo diff fornecido, os três proibidos foram preservados nas declarações, no teto e na inclusão da bateria. O cumprimento do requisito adicional da p9 sob carga normal depende de x_14. [nao verificado].
+
+## 6. Escritores e leitores do estado
+
+| Arquivo ou conjunto | Escritor | Leitor |
+|---|---|---|
+| `disjuntor_estado.json`, `.lock` e temporário | Transação do disjuntor e adulterações deliberadas das fixtures | `_com_estado`, `ler_estado` e verificações das fixtures. `bin/disjuntor.py:365-431`, `bin/tests/test_b3_solta_sozinho.sh:978-988`, `:1663-1697` |
+| `disjuntor.log` | `trilha()` e PreToolUse falsos | Asserções dos casos e coletor de rastro. `bin/disjuntor.py:220-234`, `bin/tests/test_b3_solta_sozinho.sh:1508-1511`, `:2058-2068` |
+| `RELATO.md` e trava do diretório | `_topo`, fixtures e rearme real | Disjuntor e Stop. `bin/tests/test_b3_solta_sozinho.sh:292`, `:755-795`, `bin/disjuntor.py:2237-2264`, `app/core/esteira_vigia.py:850-865`, `:919-939` |
+| `orcamento_estado.json`, `.lock`, `orcamento.log` | Hook de orçamento | O mesmo hook e as asserções CLEAR. `bin/hook_stop_fila1.py:1202-1243`, `:1287-1334`, `:1365`, `bin/tests/test_b3_solta_sozinho.sh:815-850` |
+| `pisos.log`, `ultimo_clear.json` | `_orc0` | Orçamento de contexto. `bin/tests/test_b3_solta_sozinho.sh:804-808`, `bin/orcamento_contexto.py:57-60`, `:272` |
+| JSONL e `meta.json` | `_ag`, `_pad`, `_ap` e fixtures de adulteração | Leitores do disjuntor e espia incremental. `bin/tests/test_b3_solta_sozinho.sh:313-326`, `:1575-1610`, `:1760-1835` |
+| `shim.*`, `pre.n`, pedidos e `efeito.py` | Shims e construtores da fixture | Git intercalado e prova de autoria. `bin/tests/test_b3_solta_sozinho.sh:1077-1139` |
+| `portas.log`, `ctl_portas_*`, `er.*`, `rs.*` | Instrumentador e `_mutante` | Comparador e autoprovas. `bin/tests/test_b3_solta_sozinho.sh:2031-2075`, `:2110-2144`, `:2233-2243` |
+| `saida`, `resumo` | Cada processo de parte | Juntador do pai. `bin/tests/test_b3_solta_sozinho.sh:67-69`, `:140-185`, `:2678` |
+
+Os caminhos de escrita examinados pertencem ao temporário da respectiva parte. A árvore real fornece código e fixtures. O Git ainda pode consultar configuração do usuário, pois HOME não é isolado pelo B3. Há também um `git init` SHA-256 sem `--template=`. `bin/tests/test_b3_solta_sozinho.sh:24-28`, `:253-283`, `:569`.
+
+## 7. Equivalência das here-strings
+
+Conferência das 19 substituições visíveis em x_1.
+
+| Arquivo | Pergunta preservada |
+|---|---|
+| `bin/regua_tickets.sh:96` | ID literal, linha inteira |
+| `bin/tests/test_achado_por.sh:38`, `:49` | Padrões do diagnóstico e termômetro |
+| `bin/tests/test_cpuset_de_teste.sh:83-84` | Presença de errado e ausência de certo |
+| `bin/tests/test_fabricante_le_a_ordem.sh:76-77` | Linhas exatas de espera e livre |
+| `bin/tests/test_montagem_vem_do_arvore_do_push.sh:61-63` | Três predicados de montagem |
+| `bin/tests/test_rm_com_guarda.sh:96` | Acusação do mutante |
+| `bin/tests/test_segredo_fora_do_argv.sh:60-61` | Código acusado e comentário aceito |
+| `bin/tests/test_selo_espera_processo_morde.sh:36-39` | Presença e ausência, preservando `!` |
+| `bin/tests/test_vigia_arvore_delega_no_relato.sh:41-45` | Âncora, escrita e delegação |
+
+Nos casos anteriormente alimentados por `printf '%s\n'`, os bytes de entrada são equivalentes. Nos de `printf '%s'`, a here-string acrescenta uma quebra de linha. Os padrões apresentados exigem conteúdo, inclusive quando há âncoras de linha, de modo que uma linha vazia adicional não muda essas perguntas. As expansões permanecem entre aspas e as negações conservam sua posição. Locais da tabela.
+
+A guarda nova reconhece as cinco formas de sua fixture. Ainda escapa de pipelines com produtores intermediários, flags separadas e expansões fora do formato simples previsto pela expressão. Não encontrei ocorrência indevidamente acusada pela expressão nova na cópia lida. `bin/tests/test_grep_q_sem_sigpipe.sh:16-35`.
+
+## 8. Divisão p8
+
+A contagem estática dos casos e das chamadas ordinárias de `_mutante` confirma:
+
+| Parte | Casos | Controles | Mutantes | Autoprovas contabilizadas |
+|---|---:|---:|---:|---:|
+| 0 | 27 | 27 | 35 | 7 |
+| 1 | 27 | 27 | 30 | 11 |
+| 2 | 27 | 27 | 36 | 8 |
+| Total | 81 | 81 | 101 | 26 |
+
+`bin/tests/test_b3_solta_sozinho.sh:1853-1887`, `:1926-1935`, `:2208-2278`, `:2279-2506`, `:2507-2674`.
+
+- `_DONO` recusa atribuição duplicada e caso sem parte. O laço principal, controles, mutantes e autoprovas usam essa atribuição. `bin/tests/test_b3_solta_sozinho.sh:1876-1887`, `:1927`, `:2214`, `:2509`, `:2655`.
+- O controle é exigido na mesma parte do mutante. Um controle encontrado fora da parte também reprova. `bin/tests/test_b3_solta_sozinho.sh:2215-2218`, `:2270-2277`.
+- Parte morta, rc diferente de zero, resumo ausente ou ilegível e total inferior ao inventário reprovam. `bin/tests/test_b3_solta_sozinho.sh:153-190`.
+- TERM e INT fazem o pai fechar a ponta de escrita do pipe. KILL também provoca EOF pelo fechamento dos descritores. Cada vigia espera EOF ou saída da parte e envia SIGKILL ao respectivo grupo. `bin/tests/test_b3_solta_sozinho.sh:48-83`, `:125-133`.
+- Cada parte recebe diretório e TMPDIR próprios. `bin/tests/test_b3_solta_sozinho.sh:232-253`.
+
+A lógica de encerramento cobre os processos pertencentes aos grupos criados. A observação de zero processos vivos após os três sinais está [nao verificado]. A insuficiência do inventário das novas autoprovas consta do BLOQUEIO 1.
+
+## 9. Mutantes da divisão
+
+| Mutante de x_10 | Julgamento pela leitura |
+|---|---|
+| A — ignorar rc | Exerce a guarda declarada. A autoprova fornece rc 2 com inventário completo e exige a mensagem específica. `bin/tests/test_b3_solta_sozinho.sh:153-154`, `:196-222` |
+| B — pular `nova-incompleta` | Exerce a conferência de inventário. A declaração pertence à parte 1 e sua omissão deixa 100 mutantes ordinários. `bin/tests/test_b3_solta_sozinho.sh:2412`, `:2265`, `:184-185` |
+| C — deslocar controle | Exerce a guarda de copartição. `c_achado_solta` pertence à parte 1, cujo controle faltará, enquanto a parte 2 detectará o controle indevido. `bin/tests/test_b3_solta_sozinho.sh:1861`, `:2215-2218`, `:2270-2277` |
+
+Os três patches apresentados em x_10 atingem as guardas que nomeiam. Seus resultados integrais na junção estão [nao verificado].
+
+## 10. Cura p9
+
+**A cura está na origem.** A volta exporta as duas variáveis, o seletor herda esse ambiente, e a execução dos selos passa pela mesma função `isolamento`. A remoção ocorre na fronteira do bwrap. `bin/volta_intermediaria.sh:70-71`, `bin/suite.sh:260-276`, `bin/vizinhos_da_volta.py:27-31`, `bin/suite_impacto.py:303`, `bin/suite_impacto_host.sh:218-220`.
+
+O caso `ambiente_volta` efetivamente entrega ambas as variáveis ao executor e exige sua ausência, inclusive se estivessem definidas com valor vazio. O dublê executa `unset` quando recebe a opção correspondente. Retirar qualquer uma das remoções mantém a variável presente no selo fictício, que sai com rc 1. `bin/tests/test_suite_impacto_host_mundo.sh:212`, `:355`, `:408-426`.
+
+O RED/GREEN relatado em x_13 é coerente com esse fluxo. A execução observada real permanece [nao verificado].
+
+## JUNÇÃO j1
+
+### J1. Identidade e interferência
+
+Os hashes Git, calculados em leitura dos 14 arquivos modificados, coincidem com todos os hashes de destino declarados em x_1. Destaco os quatro arquivos centrais.
+
+| Arquivo | Hash de destino |
+|---|---|
+| `bin/tests/test_b3_solta_sozinho.sh:1` | `ea6ec61c1` |
+| `bin/tests/test_censo_antes_da_vaga.sh:1` | `0805ce2fd` |
+| `bin/suite_impacto_host.sh:1` | `9bdda9abd` |
+| `bin/tests/test_suite_impacto_host_mundo.sh:1` | `35b385cdb` |
+
+Os hunks de x_17 coincidem com a seção do censo em x_1. Os de x_12 coincidem com as duas seções da p9. A identidade com a soma integral da p9 sobre a main atual permanece [nao verificado], pois a cópia carece de metadados Git e x_7 chegou ausente.
+
+Ambiente, HOME e TMPDIR das partes B3 e dos lotes do censo são manipulados pelos respectivos processos filhos. O executor chama os selos sequencialmente e conserva os tetos individuais. `bin/tests/test_b3_solta_sozinho.sh:232-253`, `bin/tests/test_censo_antes_da_vaga.sh:61`, `:135`, `:1900-1906`, `bin/suite_impacto_host.sh:17-48`.
+
+Há uma interação de custo potencial. O censo copia toda a pasta `bin/`, incluindo os scripts maiores modificados pela B3. Isso pode alterar seu custo de montagem e conferência do molde. `bin/tests/test_censo_antes_da_vaga.sh:2231-2234`. O impacto temporal conjunto está [nao verificado].
+
+### J2. Triagem de x_16
+
+Os três itens podem permanecer em fila, conforme a triagem, pelas evidências disponíveis.
+
+Para o item HOME vazio, encontrei somente atribuições de HOME próprio em outros selos e as três novas atribuições do censo a `$_tmp/linha_home`. `bin/tests/test_suite_motivo.sh:46`, `bin/tests/test_disjuntor.sh:55`, `bin/tests/test_codex_pergunta.sh:93`, `bin/tests/test_censo_antes_da_vaga.sh:1900-1906`.
+
+Nenhum produtor adicional de HOME exportado vazio foi identificado na cópia pesquisada. A procedência externa desse ambiente continua [nao verificado].
+
+### J3. Outros vazamentos de ambiente
+
+Encontrei um contraexemplo relevante além das duas variáveis curadas.
+
+- **`TESTE_CONTAINERS`** é exportado por `recursos.sh` e preservado pela fronteira atual. O selo `test_recursos_sourced` usa o valor herdado ao conferir a presença de `sombra_db`. Uma candidata que retire `sombra_db` do valor padrão pode permanecer verde pelo valor exportado da origem. `bin/volta_intermediaria.sh:41`, `bin/suite.sh:41`, `bin/recursos.sh:60-82`, `bin/suite_impacto_host.sh:218-220`, `bin/tests/test_recursos_sourced.sh:99`.
+
+- **`TESTE_CPUSET`** também é exportado. O selo de cpuset compara a fotografia dos containers com o valor herdado ou com o padrão da candidata. A herança pode encobrir uma mudança do padrão julgado. `bin/recursos.sh:41`, `:82`, `bin/tests/test_cpuset_de_teste.sh:38-45`.
+
+- **`TESTE_ENVFILE`** é exportado com caminho absoluto. O selo de segredo usa esse caminho, cu
+
+[truncado em 20000 de 20618 caracteres]
 
 ## 19/12 11:21 · sessao 4556e294a279 · - · - · origem=Ronald (tmux)
 
@@ -2586,68 +2888,4 @@ A obrigação de conferir os leitores externos ao recorte está expressa no aval
 
 [truncado em 20000 de 35315 caracteres]
 
-## 19/12 10:22 · sessao febf2911fc26 · - · - · origem=Ronald (tmux)
-
-**Sítio 6 — morre na APOSENTA-ORACULO, condicionada à retirada de todos os leitores da sequência.** `app/docs/PROMPTS.md:3766`, `app/ponto/calculador/nucleo.py:241`.
-
-### Pergunta e leitores
-
-O núcleo agrupa timestamps por cortes de gap, paridade e envelope. Atribui cada grupo ao dia civil da primeira marca, alimentando minutos, pausa, teto e paridade. A entrada perdeu as PKs e o colaborador, portanto não permite determinar a jornada pelo juiz existente. `app/ponto/calculador/nucleo.py:163-258`.
-
-Há dois chamadores diretos do ramo sem pares:
-
-- `InsumosDoDono` dispõe de colaborador e janela, mas extrai apenas timestamps. O comando E6 lê seu veredito, enquanto o carregador usa `horas` para o juiz de dono L-099. `app/ponto/management/commands/e6_oraculo.py:129-154,183-195,328-330`.
-- DIFF, sem `--pares-da-autoridade`, passa `_pares=None`, embora já disponha do colaborador, PKs em `aut.batidas` e mapa publicado pelo resultado. `app/ponto/management/commands/diff_calculador.py:58-59,213-252,304-321,361,448`.
-
-**O carregador do dono permanece necessário.** Seus chamadores indiretos encontrados são:
-
-| Leitor de `InsumosDoDono` | Dados disponíveis |
-|---|---|
-| `app/escala/services/cadastro_realidade.py:240,592,1338` | Colaborador, cadastro, competência e CxR lavrada. |
-| `app/ponto/services/teto_na_lista.py:66-83` | Colaborador, `data_turno`, marcas identificadas do par. |
-| `app/ponto/services/cxr_na_lista.py:99-102` | Colaborador, dia e espelho. |
-| `app/ferias/management/commands/listar_ferias_com_batida.py:45-58` | Colaborador, PKs das batidas e CxR lavrada. |
-| `app/ponto/management/commands/censo_fase_12x36.py:288-300` | Colaborador, janela e dias de fase julgados. |
-| `app/ponto/management/commands/pautas_discordantes.py:85-117` | Colaborador, janela, dias e insumos do dono. |
-
-### Desenho e ordem
-
-1. Aguardar o comboio MOTOR/INTERVALO e a TOLERANCIA, conforme o requisito próprio da APOSENTA. `app/docs/PROMPTS.md:4049`, `app/docs/BACKLOG.md:2924`.
-2. Alimentar `InsumosDoDono` com marcas apuráveis identificadas, agrupadas pela resposta por PK da `CargaDaJanela.dia_das_batidas`. Compartilhar a carga com `turnos()`, sem chamar motor por request. Preservar as precedências do juiz L-099 existente. Ausência de cobertura vira `None` antes de chamar o juiz, distinguindo-a de dia conhecido sem marcas. `app/ponto/turnos.py:3027-3054,3295-3364,3380-3383`, `app/ponto/management/commands/e6_oraculo.py:96-110,143-195`, `app/docs/LEIS.md:124`.
-3. Retirar o modo sequência do DIFF, tornando obrigatória sua alimentação pela autoridade existente. Adequar os leitores da opção de CLI. `app/ponto/management/commands/diff_calculador.py:58-59,321-371,448-460`, `app/ponto/tests/test_feriado_um_juiz_porta.py:350-351`.
-4. Aposentar o E6 como critério em pouso próprio e apagar o ramo `160-258`, seu envelope auxiliar e seus testes sustentadores, pela L-111. A assinatura final, coordenada com a cura do sítio 5, recebe `pares` obrigatórios com dia julgado. Minutos, pausas e envelope aritmético ainda têm leitores. Horas, paridade, brutas e cortes perdem seus leitores produtivos após a migração do dono e retirada do E6. `app/docs/PROMPTS.md:3766`, `app/docs/LEIS.md:139`, `app/ponto/calculador/nucleo.py:28-42,160-258`, `app/ponto/calculador/periodo.py:350-353`, `app/ponto/calculador/alimentacao.py:518-522,541,601-603`, `app/ponto/management/commands/e6_oraculo.py:153-154,330,403`.
-5. Se a TOLERANCIA ainda bloquear a APOSENTA, o sítio 6 permanece pendente mesmo com as demais fatias da DIA construídas. `app/docs/BACKLOG.md:2924`, `app/docs/LEIS.md:139`.
-
-### Testes e mutantes [nao verificado]
-
-- Retirar testes de paridade, piso, teto e corte do oráculo sequencial. Os casos de domínio decididos migram para a bateria do motor real. `app/ponto/tests/test_e6_oraculo_julga_impar.py:42-130`, `app/ponto/tests/test_e6_turno_nao_cresce_sem_fim.py:61-119`, `app/docs/PROMPTS.md:3766`.
-- Conservar o invariante de ordem e pausa do ramo com pares. Migrar os casos de dedup e universo para a autoridade apurável. `app/ponto/tests/test_e6_turno_nao_cresce_sem_fim.py:142-180`, `app/ponto/tests/test_e6_oraculo_le_a_retratacao.py:33-64`, `app/docs/LEIS.md:76`.
-- Retirar asserções que exigem pareamento cego e envelopes opcionais, preservar a soma dos pares oferecidos pelo juiz e a pausa. `app/ponto/tests/test_calculador_regras.py:142-191,236-310`.
-- Inverter a aceitação de chamada sem pares. Preservar as guardas de janela nos chamadores reais. `app/ponto/tests/test_chamador_do_calculador_aplica_a_janela.py:124-175`.
-- Retirar comparadores exclusivos do E6. Preservar os testes L-099, inclusive a precedência de cadastro e batida fora de turno, a economia de motor e a ausência de lavra. `app/ponto/tests/test_e6_janela_declarada_nao_e_divergencia.py:90-177`, `app/ponto/tests/test_e6_nao_lavrado_nao_e_zero.py:35-65`, `app/ponto/tests/test_dono_le_a_tela.py:26-63`, `app/ponto/tests/test_o320_pauta_dos_discordantes.py:255-282`, `app/ponto/tests/test_cxr_tela_le_o_motor.py:239-320,411-431`.
-- Ajustar a extração de resultados do teste DIFF que hoje depende de linhas divergentes. Quando os lados concordarem, a ausência dessas linhas é legítima. `app/ponto/tests/test_instrumentos_dia_do_turno.py:87-183`, `app/ponto/management/commands/diff_calculador.py:563-586`.
-
-| RED pela regra | Mutante |
-|---|---|
-| Cadastro noturno 23:50–07:50, E/S 00:02–07:50 em D+1 e 00:10–07:50 em D+2. Minutos D=468, D+1=460, D+2=0. | Reintroduzir `tu[0].date()` ou chave civil das marcas. `app/ponto/tests/test_instrumentos_dia_do_turno.py:137-148`, `app/docs/LEIS.md:119`. |
-| Cadastro diurno 08–17, pausa 12–13, marcas 08/12/13/17. 480 minutos em D. | Deslocar marca ou voltar a parear independentemente. `app/ponto/tests/test_instrumentos_dia_do_turno.py:169-183`. |
-| Período de entrada retratada sem dia publicado. Nenhum dia recebe seus minutos, contador explicita minutos omitidos. | Introduzir default civil ou transformar ausência em zero conhecido. `app/ponto/tests/test_instrumentos_dia_do_turno.py:150-167`. |
-| Cadastro que sustenta o dia, contagem ímpar e CxR publicada. Dono BATIDA, sem chamada de motor. | Voltar a agrupar pela sequência civil, perder paridade ou chamar motor por request. `app/ponto/tests/test_o320_pauta_dos_discordantes.py:255-267`, `app/ponto/management/commands/e6_oraculo.py:96-110`. |
-
-Execução de REDs e mutantes [nao verificado].
-
-### Catracas
-
-A baixa de `tu[0].date()` é real, mas **não equivale a menos uma B1**. A marca lexical de `_e` e `ts` propagada para `t` explica as três ocorrências B1 de `nucleo.py:117,141,239`. As listas `cur`/`turnos` alimentadas por `append` não propagam suas marcas ao detector para `cur[0].date()` e `tu[0].date()`. Estas são cobertas pelas formas legadas da catraca J. `app/core/medida_turno_do_par.py:27-30,131-184,198-227`, `app/core/tests/test_medida_turno_do_par.py:212,270`, `app/ponto/tests/test_contract_no_batida_date.py:135-137,250-255`.
-
-No mesmo commit, retirar J de `tu[0].date`, E de `cur[0].date` e do contador morto, P das duas consultas do envelope retirado, respectivas formas legadas e a ocorrência A1 do pareamento por passo 2. Atualizar B1/B2 pela AST resultante, mantendo a ocorrência do sítio 5 enquanto existir. `app/ponto/calculador/nucleo.py:184,227,239,241,249`, `app/core/tests/test_medida_turno_do_par.py:193,251,270,391`, `app/ponto/tests/test_contract_no_batida_date.py:135-137,250-255`.
-
-### Dinheiro e sombra
-
-O ramo sequência alimenta instrumentos e classificação de divergência, sem escritor direto de folha demonstrado. O efeito indireto alcança listas e pautas de administração. `app/ponto/management/commands/diff_calculador.py:27,130-144,563-592`, `app/ponto/services/cxr_na_lista.py:99-102,142`, `app/ponto/services/teto_na_lista.py:72-83,110`, `app/ponto/management/commands/pautas_discordantes.py:113-134`, `app/ponto/services/pautas_dos_discordantes.py:168-173`.
-
-Medir em sombra competências 10/11/12, por rubrica, colaborador e jornada, distinguindo os minutos sem mapa e cobertura incompleta. Comparar distribuição do dono, listas e pautas em dry-run. Conferir os valores gravados e manter exportadas intactas. Competências guardadas já estão excluídas do DIFF diário. `app/ponto/management/commands/diff_calculador.py:100-116,258-274,563-608`, `app/docs/LEIS.md:138`. Magnitude em produção [nao verificado].
-
-**Perguntas de lei: 0.** L-085 decide a jornada, L-025 o universo, L-099 o dono, L-110 o gabarito e L-111 a retirada. APOSENTA estabelece o ato e sua ordem. `app/docs/LEIS.md:76,119,124,138-139`, `app/docs/PROMPTS.md:3766`. Nenhum arquivo alterado.
-
-_4963 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4964 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
