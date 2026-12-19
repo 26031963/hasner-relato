@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:47** · publicado em **19/12/2026 02:47** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:49** · publicado em **19/12/2026 02:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:49 · sessao 6a7f44c3e19c · - · - · origem=Ronald (tmux)
+
+**Obras e cruzamentos**
+
+| Obra | Cruzamento comprovado |
+|---|---|
+| DIA-DA-BATIDA-JUIZ-UNICO | Reaberta para zerar 48 sítios de dívida. `api/views.py` consta na catraca pelo `api_bater_ponto`. Os sítios de `turnos.py` estão classificados P/E. `app/docs/BACKLOG.md:1925`, `app/ponto/tests/test_contract_no_batida_date.py:151-159`, `:389-405`, `:445` |
+| APP-MENSAGENS-MSG-0 | Compartilha `api/views.py` e `ponto/views.py`, embora trabalhe nas portas de justificativa. Há instrução explícita de espera por arquivo comum. `app/docs/BACKLOG.md:2693`, `app/docs/RELATO.md:10399` |
+| BO-ROTULO-TERCEIRO-VOCABULARIO | Fatia anterior tocou `templates/ponto/partials/painel_justificativa.html` e pousou. Fatia atual trata resumo/detalhe/lista e aponta `folha/retrato_folha.py`. Arquivo compartilhado obrigatório com esta fatia [nao verificado]. `app/docs/RELATO.md:9725`, `:9807`, `:10442`, `:10484` |
+| INTERVALO-PRE-ASSINALADO-CONTRATO | Refatoração no juiz `periodos_do_dia`, compartilhando `turnos.py` com MOTOR. `app/docs/BACKLOG.md:2903`, `app/docs/PROMPTS.md:4013`, `app/docs/RELATO.md:10338` |
+| MOTOR-LE-O-TURNO | `turnos.py`, particularmente a atribuição da jornada que cruza meia-noite. `app/docs/BACKLOG.md:2538`, `app/docs/RELATO.md:10338` |
+| COMPETENCIA-PAGA-UM-JUIZ | Já registra alteração de `ausencia.py` e selo zero SQL na competência 09. Sua fila inclui aviso ao DP com dois números para ausência criada/aprovada em competência entregue. `app/docs/RELATO.md:2638`, `:2642`, `app/docs/BACKLOG.md:2531` |
+
+**Fila x_3**
+
+- Entram 1–4, com reuso/custo da leitura comum, duração de travas, entrega real do aviso no lote e teste do fim indeterminado. Anexo x_3:2907. [nao verificado]
+- O item 5 pede o recorte temporal explícito do mesmo juiz. O vigia atualmente mede segunda a domingo da semana anterior. Mudança da janela semanal requer medida e justificativa própria. `app/ponto/services/vigia_ausencia.py:54-75`, `CLAUDE.md:233-238`.
+- Ficam no esmeril 6–8. A falha de uma ausência interrompe o contador `vigia_ausencia.py:61-63`, a revisão geral captura falhas por família `app/api/views_mensageria.py:2235-2240`. Comparação semanal exclusivamente por números `app/pautas/semanal.py:245-253`. APIs perdem `ocorrencias` em `app/api/views_mensageria.py:1441-1443`, `:2245-2246`. Rótulos obsoletos em `:1424`, `:1445`, `mensageria/nucleo/ferramentas.py:916-917`, `:1680`, `:1685`, `mensageria/nucleo/core_client.py:207`. Cron atual documentado em `app/config/crons.py:789`.
+- Item 9: quatro leitores indiretos encontrados em `mensageria/nucleo/core_client.py:206-208`, `:287-289`, `mensageria/nucleo/ferramentas.py:929-937`, `:1675-1692`. Correspondência literal com os quatro omitidos do laudo [nao verificado].
+- Item 10: usar referência ao aval raspado em `app/docs/PROMPTS.md:3418`, sem reproduzir o literal pessoal.
+
+**Leis:** L-001 origem, L-002 testemunha lê, L-004 escopo, L-007 escritor único, L-025 universo, L-085 jornada pertence ao início, L-099 dados para lista do admin, L-110 casos pela regra, L-113 ausência de trava financeira (`app/docs/LEIS.md:59`, `:60`, `:62`, `:65`, `:76`, `:119`, `:124`, `:138`, `:160`). B-B21 determina abono apenas do previsto descoberto (`app/docs/PROMPTS.md:1370`). O aval do aviso informativo consta em `:3418`, `:3927`.
+
+**Zero perguntas de lei.** A falha técnica da consulta é tratada no mesmo atomic da fatia 1, decisão documentada em `app/docs/RELATO.md:6032`, `:6037` e selada em `app/ponto/tests/test_veredito_view.py:164`, `:194`, `app/core/tests/test_haiku_cirurgico.py:176`. A existência de marcas nunca recusa a operação.
+
+O critério abaixo de dez colaboradores e sem dinheiro errado exportado está em `CLAUDE.md:233-238`. A classificação mão única está em `:159-174`. Template base, service worker ou `static/js/` exigem smoke de clique nas duas cascas pela L-072, `app/docs/LEIS.md:101`. Nenhum desses arquivos é necessário pelo desenho com os retornos já existentes.
+
+## 19/12 02:48 · sessao 1f68ab01300f · - · - · origem=Ronald (tmux)
+
+Portas 83–102: **20 VÁLIDOS, 0 SUPERADOS, 0 PORTAS COBERTAS**, sendo 19 novas conclusões e uma já confirmada pelo laudo. `app/core/juizes.py:1156–1175`.
+
+| Atual | Sítio lido | Prova |
+|---:|---|---|
+| 83 | `app/colaboradores/views.py:3115` | Cria regularização, linha 3150. |
+| 84 | `app/colaboradores/views.py:1566` | Executa desligamento, linha 1573. |
+| 85 | `app/colaboradores/views.py:1545` | Executa reativação, linha 1556. |
+| 86 | `app/core/views.py:272` | Troca senha, linha 292. |
+| 87 | `app/colaboradores/views.py:1747` | Salva conta, linha 1774. |
+| 88 | `app/colaboradores/views.py:1702` | Define senha temporária, linha 1722. |
+| 89 | `app/colaboradores/views.py:1660` | Dispara onboarding, linha 1669. |
+| 90 | `app/colaboradores/views.py:2268` | Cria linha de transporte, linha 2281. |
+| 91 | `app/colaboradores/views.py:1603` | Altera perfil, linha 1613. |
+| 92 | `app/colaboradores/views.py:1637` | Reseta onboarding, linha 1649. |
+| 93 | `app/colaboradores/views.py:1729` | Alterna acesso, linha 1737. |
+| 94 | `app/colaboradores/views.py:1490` | Salva posto, linha 1516. |
+| 95 | `app/colaboradores/views.py:2021` | Cancela benefício, linha 2028. |
+| 96 | `app/colaboradores/views.py:1964` | Cria benefícios em lote, linha 1993. |
+| 97 | `app/colaboradores/views.py:1913` | Cria benefício, linha 1940. |
+| 98 | `app/colaboradores/views.py:2205` | Conclui solicitação, linha 2246. |
+| 99 | `app/colaboradores/views.py:2119` | Registra solicitação, linha 2148. |
+| 100 | `app/colaboradores/views.py:2309` | Salva configuração VA, linha 2325. |
+| 101 | `app/colaboradores/views.py:1680` | Grava onboarding em massa, linha 1691. |
+| 102 | `app/colaboradores/views.py:540` | Atualiza e cadastra empresa, linhas 576 e 587. Já confirmado pelo laudo. |
+
+Todas mantêm rotas de escrita (`app/colaboradores/urls.py:28–29,51–80,87`; `app/core/urls.py:25`). Chamadores de tela de 95 e 101 [nao verificado]. Smoke específico e execução atual [nao verificado], após busca dos testes segundo `app/core/portas_da_tela.py:101–106`. O reconhecimento de prefixos pelo censo (`app/core/portas_da_tela.py:151`) pode atribuir cobertura sem clique específico.
+
+## 19/12 02:48 · sessao 2e5196a158a8 · - · - · origem=Ronald (tmux)
+
+Portas atuais 62–82, em `app/core/juizes.py:1135–1155`: **21 válidas no critério estático do censo, incluindo as três já decididas pelo laudo (70, 75, 78)**.
+
+Os 18 casos sem conclusão foram verificados. Nenhum smoke de clique específico foi demonstrado. A execução dos testes e o uso humano atual permanecem [nao verificado]. [nao verificado]
+
+Duas ressalvas de classificação:
+
+- 63, `ver_holerite_erro`, recebe beacon automático e grava auditoria. `app/holerite/views.py:1361–1385`, `app/templates/holerite/ver.html:86–108`.
+- 64, `drawer_celula`, lê o parâmetro POST `modo` exclusivamente para renderização. `app/holerite/views.py:414–432,457–458,501–545`. Ambos permanecem reconhecidos pelo critério estático do censo, que considera a presença de `request.POST`. `app/core/portas_da_tela.py:55–62`; `app/docs/CENSO_PORTAS.md:87–88`.
+
+As provas individuais e os respectivos formulários foram encaminhados ao agente principal. Nenhuma baixa demonstrada nesta fatia.
 
 ## 19/12 02:47 · sessao 85154cb14aaf · - · - · origem=Ronald (tmux)
 
@@ -2172,40 +2241,4 @@ Assinaturas, filtros, cargas e limitações foram encaminhados ao agente princip
 - **2475:** a invalidação escreve diretamente, sem trilha temporal específica. O carimbo nulo sozinho não comprova que a invalidação ocorreu após entrega (`app/escala/signals.py:138-146`, `app/ponto/services/fechamento.py:2019-2025`, `app/ponto/models.py:461-466`).
 - **2512:** requer reprodução da porta, com nova medição em sombra. O medidor chama espelho e PDF com motor (`app/folha/porta_export.py:540-547`, `app/ponto/services/espelho.py:1222-1240`). O carimbo não preserva identidade dos insumos (`app/folha/porta_export.py:784-822`).
 
-## 19/12 02:39 · sessao 6215b3f24c12 · - · - · origem=Ronald (tmux)
-
-- **2155:** mede exposição de turnos intermitentes fechados acima de 24 h pela `CargaDaJanela.turnos`. A faixa até 26 h está autorizada e os pares recusados pelo envelope não recebem carimbo próprio. `app/ponto/turnos.py:390`, `:1440`, `:190`, `:3354`.
-- **2358:** mede parcialmente a absorção da saída em folga com DNA sem pausa, pelo carimbo efetivo `_intra_dur` do turno aberto. Impacto financeiro requer sombra. `app/ponto/turnos.py:1217`, `:1363`, `:3354`.
-- **2405:** reutiliza a medida ESC-12 e mede AUS-03 pela transformação da folga cadastrada em ausência, chamando `_marcar_ausencias` sobre a lista mensal em memória. CMP-14 requer motor. `app/escala/utils.py:1274`, `app/folha/tests/_inventario_c3_mutantes.py:455`, `app/ponto/motor_calculo_v2.py:3756`.
-- **2137, 2139, 2141 e 2536:** requerem resultado do motor para demonstrar o efeito causal. O juiz puro `he_noturna` exige HE por período, pontas efetivas e intervalos que o agregado diário persistido não fornece. `app/ponto/motor_calculo_v2.py:430`, `:1127`, `:1950`, `:3072`, `app/ponto/models.py:322`.
-
-Código sugerido e assinaturas foram encaminhados ao agente principal. Nenhuma execução sobre dados de produção [nao verificado].
-
-## 19/12 02:38 · sessao 63af9398f4eb · - · - · origem=Ronald (tmux)
-
-As seis dívidas investigadas ficam fora da medição causal completa em produção.
-
-| Linha | Onde medir |
-|---|---|
-| 2700 | Reprodução dos escritores na sombra. A apuração histórica de furo possui exceção autorizada. `app/ponto/services/dia_pago.py:631–719` |
-| 1522 | Reprodução das portas autônomas na sombra. A trilha existente cobre atos específicos, sem comprovar toda a classe. `app/chamados/services/materializacao.py:1375–1397`, `app/docs/BACKLOG.md:1522` |
-| 2195 | Reprodução das views na sombra. A visibilidade histórica da empresa não consta na trilha de edição. `app/colaboradores/queries.py:78–87`, `app/ponto/portas/celula.py:758–776` |
-| 2782 | Trilha inexistente dos descartes offline. `app/static/pwa.js:166–175`, `app/templates/ponto/bater_ponto_v2.html:366–381` |
-| 2692 | Reprodução do clique offline, cuja falha precede o enfileiramento. `app/templates/ponto/triagem/apto.html:242–282` |
-| 2718 | Reprodução da sincronização. Os valores originalmente capturados e omitidos ficam indisponíveis ao servidor. `app/static/pwa.js:107–158`, `app/api/views.py:661–674` |
-
-Para identificar entregas vigentes em lote, usar `anotar_vigencia(regs)` e `competencia_entregue(empresa_id, mes, ano, registro=True, exportacoes=grupo)`. `app/folha/models.py:203`, `app/folha/export.py:668`.
-
-Atribuição monetária à causa permanece [nao verificado]. O confronto TXT–gravado responde pela divergência, exigindo investigação causal adicional. `app/folha/services/vigia_txt.py:120–152`.
-
-## 19/12 02:38 · sessao 4cbf3d8ae4c5 · - · - · origem=Ronald (tmux)
-
-- 2193 — medida causal de dias cuja célula editada declara trabalho, mas `fatos_do_periodo` devolve feriado e suprime trabalho, com vínculo válido. `app/ponto/precedencia.py:259,358-418`.
-- 2254 e 2830 — incidência dos tipos ativos ausentes do mapa, confirmada por `faixa_de` e `fatos_do_periodo`. `app/ponto/precedencia.py:52-79,408`, `app/ponto/models.py:583-615`.
-- 2844 — medida parcial das lâmpadas de batidas reais com hora sem instante com fuso. `app/ponto/marcos.py:20-29`, `app/ponto/services/cartorio.py:744-756`.
-- 1706 — excluir. A trilha histórica tem lacunas e ambiguidade de identidade. `app/escala/services/vigencia_sem_trilha.py:1-30`.
-- 2699 — excluir. O backfill conserva apenas a FK atual, sem testemunha da substituição anterior. `app/ponto/portas/celula.py:1856-1876`.
-
-Minutos e efeito sobre TXT dessas classes dependem de sombra com motor, [nao verificado]. Código de integração e assinaturas encaminhados ao agente principal.
-
-_4750 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4753 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
