@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 10:11** · publicado em **19/12/2026 10:11** (UTC-3)
+> Ultima resposta processada: **19/12/2026 10:15** · publicado em **19/12/2026 10:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 10:15 · sessao a63d1a21af39 · ORDEM-VIVA-1912-1012 · verificador · origem=Code
+
+RESUMO: verde | proximo: volta_c1b da SELOS-LENTOS-CENSO-300 | onde: BACKLOG.md:2023 [nao verificado]
+
+**A. Registro fiel.** Marcador, IDs, ordem das raias e PAREI conferem. A ordem anterior consta substituída. A realização no mesmo commit fica [nao verificado]. (BACKLOG.md:8-11,2022-2023; CORTES.md:816-825) [nao verificado]
+
+**B. Fatos conferidos.**
+
+- RECALCULO pousada, O317 encerrada e PETREA pousada. A PETREA ainda tem uma fatia aberta, sem alterar sua retirada da ordem prioritária. (BACKLOG.md:3365,1812,2985)
+- As cinco dependências da B3-SOLTA-INSTAVEL conferem nos PROXIMOs fornecidos. (RELATO.md:1462,11520,11510,891)
+- **20/20:** última célula vermelha, 30 sítios (14 no motor e 16 fora), estes últimos distribuídos em dez fatias que esperam MOTOR e INTERVALO. (RELATO.md:1258,1269; app/core/contratos_estruturais.py:225-231)
+- As referências à espera da REGISTRO-LIMPO e ao pouso_p8 estão superadas pelos registros das 10:09. A decisão permanece válida. (RELATO.md:1454-1456; BACKLOG.md:2984)
+- Dial preservado em duas vagas na cópia. (bin/codex_vagas.conf:1)
+
+**C. Lei viva.** Nenhum impedimento identificado. O corte literal autoriza a precedência e a janela de pouso nos limites escritos. (CLAUDE.md:209-212; LEIS.md:133,140; CORTES.md:820-821; .claude/skills/fila-e-dossie/SKILL.md:25-29)
+
+EC141 e PIRAMIDE continuam com suas perguntas abertas. (RELATO.md:371,407)
+
+**perguntas de lei: 0**
 
 ## 19/12 10:11 · sessao 275db9383de7 · ORDEM-VIVA-1912-1005 · leitura · origem=Code
 
@@ -1247,16 +1267,4 @@ Preserva as asserções e elimina a comparação de períodos distintos. Nenhum 
 
 O F1 não exige pergunta de lei. O contrato determina a resposta e as leis citadas sustentam o recorte, a atribuição ao dia inicial, a exibição da marca e o furo. L-025 e L-037/038 (`app/docs/LEIS.md:76,87-88`) reforçam a exibição pelo período pedido. A correção trata exclusivamente da data fornecida ao leitor.
 
-## 19/12 09:22 · sessao 35d92210c241 · - · - · origem=Ronald (tmux)
-
-**V3 — CENÁRIO.** O `a.save(update_fields=['data_fim'])` dispara a regeneração síncrona das células apenas na troca V3. V4 mantém o vínculo contínuo. `app/ponto/tests/test_teto_vira_aviso.py:712-721`, `app/escala/signals.py:18-32,34-76`.
-
-A regeneração reescreve D pelo template noturno com intervalo 01:00–02:00 e transforma D+1 em dia sem marcos, pois B ainda não existe. Criar B e atualizar apenas `escala_geradora` deixa o DNA de D+1 incorreto. Isso corresponde ao diagnóstico x_4. `app/ponto/portas/celula.py:290-357`, `app/ponto/management/commands/gerar_celulas.py:73-113`, `app/ponto/tests/test_teto_vira_aviso.py:505-510`.
-
-O leitor está correto ao transmitir os quatro marcos existentes no DNA e selecionar a classe pela jornada de cada dia. A regeneração por correção cadastral é prevista pela L-020. `app/escala/utils.py:173-182`, `app/ponto/turnos.py:2397-2405`, `app/escala/servico_jornada.py:104-112`, `app/docs/LEIS.md:71`.
-
-**Cura proposta:** ajustar `_colab_sem_ata` para receber a troca opcional `(data, tipo)`, criando A com sua vigência final e B antes de montar as células e inserir as batidas. Cada célula recebe sua geradora e seus marcos respectivos. Remover a alteração posterior de vigência no caso V3. Preservar todas as asserções. `app/ponto/tests/test_teto_vira_aviso.py:603-621,712-730`.
-
-M7 e M8 continuam confrontados pelo DNA noturno de D com o vínculo vigente diurno. M6 também é confrontado pelo DNA verdadeiramente diurno de D+1. M9 permanece coberto por V4. Nenhum mutante precisa perder cobertura com a cura proposta. Execução dos mutantes [nao verificado].
-
-_4935 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4936 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
