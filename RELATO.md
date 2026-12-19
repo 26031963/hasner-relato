@@ -1442,6 +1442,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:57 colhido APP-AVISOS-E-CHAMADOS-1912-0955 logs/avais/APP-AVISOS-E-CHAMADOS-1912-0955/r.rc (09:56 rc=0): verde, recibo gravado; o aval nao impede a c19, que so acrescenta testes; construtor_c19 da APP-MENSAGENS-MSG-0 aberto as 09:57
 - 09:58 colhido ABONO-LE-O-CATALOGO logs/ABONO-LE-O-CATALOGO/construtor_a6/r.rc (09:58 rc=0): 5 linhas no duble do cartorio, nenhuma assercao mudada; commit 4c1fb1f26 na copia
 - 09:58 DESPACHO ABONO-LE-O-CATALOGO: recorte_a6 e volta_a6 -> pista; verdes abrem verif_a6 -> Codex verificador e inteira_a6 -> pista
+- 10:00 colhido APP-MENSAGENS-MSG-0 logs/APP-MENSAGENS-MSG-0/construtor_c19/r.rc (10:00 rc=0): so teste, 86 linhas; as tres portas sem justificativa previa e o percurso dos dois icones, com a identidade de todos os chamados; commit 6e89789b9 na copia
+- 10:00 DESPACHO APP-MENSAGENS-MSG-0: recorte_c19 (RED e 8 mutantes, 3 novos) e volta_c19 -> pista; verdes abrem verif_c19 -> Codex verificador e inteira_c19 -> pista
+- 10:01 APP-MENSAGENS-MSG-0: volta da c18 cancelada na pista3 (job 1219094828_a17a4f53), superada pela c19, que tem o mesmo produto e mais os dois testes; cancelada nao e veredito
+- 10:01 superado APP-MENSAGENS-MSG-0 volta_c18/r.rc (10:01 rc=71): c18 cancelada, segue a c19
+- 10:01 superado APP-MENSAGENS-MSG-0 verif_c18/r.rc (10:01 rc=3): c18 cancelada, segue a c19
+- 10:01 superado APP-MENSAGENS-MSG-0 inteira_c18/r.rc (10:01 rc=3): c18 cancelada, segue a c19
 - 09:41 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8: o passo de recomposicao quebraria (o repositorio recusa merge --squash com merge.ff=false); trocado por aplicar o diff em 3 vias e relancados, sem nada perdido. As duas juntam com a main sem conflito; o apply so roda na largada. Seguem esperando o pouso da B3-SOLTA-INSTAVEL.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
@@ -14372,6 +14378,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 10:00:59 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:9b769321dd (641 car., na trilha privada)
 
 **19/12 09:53:43 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:5751e457fd (45 car., na trilha privada)
 
