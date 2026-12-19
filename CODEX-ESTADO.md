@@ -1,7 +1,124 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 15:56** · publicado em **19/12/2026 15:56** (UTC-3)
+> Ultima resposta processada: **19/12/2026 15:58** · publicado em **19/12/2026 15:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 15:58 · sessao 8316fb3ad3c1 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/ponto/views.py:553
+
+Cura entregue na cópia de construção. `python3 -m py_compile` retornou 0 nos cinco arquivos alterados. RED e suite [nao verificado], conforme solicitado. [nao verificado]
+
+## Decisões
+
+| Decisão | Entrega |
+|---|---|
+| D1 | `@acao_required('autorizar_he')` nas três entradas, preservando `@login_required`. `app/ponto/views.py:553,681,733` |
+| D2 | Guarda da porta preservada. `app/ponto/portas/he.py:197` |
+| D3 | A listagem admite quem tem `ver_folha` ou `autorizar_he`. Os formulários de ciência e prévia já exigem `pode_autorizar`. `app/ponto/views.py:925,986` e `app/templates/ponto/gestao_he.html:61,135,171` |
+| D4 | Três REDs com POST real, relógio congelado, cinco dias pendentes de 20 minutos, recusa genérica, ausência de gravação e controle positivo com a ação. `app/ponto/tests/test_atos_he_exigem_acao_na_entrada.py:18,27,42,72,83,97` |
+| D5 | Expectativas dos testes existentes ajustadas para a recusa na entrada. `app/ponto/tests/test_tela_gestao_he_filtros.py:251` e `app/ponto/tests/test_o214_item2_autorizar_periodo.py:652` |
+| D6 | Corpos das três views preservados. `app/ponto/views.py:554,682,734` |
+
+O teste direto da porta permanece em `app/ponto/tests/test_tela_gestao_he.py:503`. O ensaio existente do contexto de volta passou a fornecer um usuário autorizado para atravessar o decorator adicional (`app/core/tests/test_volta_ao_contexto.py:132,148`).
+
+## Mutantes RED-CERTO
+
+Cada bloco foi conferido individualmente com `git apply --check --recount --unidiff-zero`. A falha efetiva dos testes ainda depende da execução pelo Code. [nao verificado]
+
+**Mutante 1 — recusa em lote**
+
+```diff
+diff --git a/app/ponto/views.py b/app/ponto/views.py
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -552,3 +552,2 @@
+ @login_required
+-@acao_required('autorizar_he')
+ def recusar_he_em_lote(request):
+```
+
+Teste: `test_RED_recusa_em_lote_exige_acao_antes_de_ler_pendencias`, `app/ponto/tests/test_atos_he_exigem_acao_na_entrada.py:72`.
+
+Falha esperada na mensagem genérica, pois o lote volta a devolver identificadores e datas dos dias recusados (`app/ponto/views.py:628-629`). [nao verificado]
+
+**Mutante 2 — prévia**
+
+```diff
+diff --git a/app/ponto/views.py b/app/ponto/views.py
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -680,3 +680,2 @@
+ @login_required
+-@acao_required('autorizar_he')
+ def previa_he_periodo(request):
+```
+
+Teste: `test_RED_previa_exige_acao_antes_de_ler_e_ensaiar`, `app/ponto/tests/test_atos_he_exigem_acao_na_entrada.py:83`.
+
+Falha esperada na asserção de corpo vazio, pois o serviço volta a executar o ensaio e renderizar o formulário com os dados do colaborador (`app/ponto/views.py:716-728`). [nao verificado]
+
+**Mutante 3 — confirmação**
+
+```diff
+diff --git a/app/ponto/views.py b/app/ponto/views.py
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -732,3 +732,2 @@
+ @login_required
+-@acao_required('autorizar_he')
+ def autorizar_he_periodo(request):
+```
+
+Teste: `test_RED_confirmacao_exige_acao_antes_de_ler_e_confirmar`, `app/ponto/tests/test_atos_he_exigem_acao_na_entrada.py:97`.
+
+Falha esperada na mensagem genérica, pois a confirmação volta a executar o serviço e pode devolver os valores por rubrica na mensagem de divergência (`app/ponto/services/autorizacao_he_periodo.py:351-355`). [nao verificado]
+
+## Diff entregue
+
+Arquivos na cópia de construção:
+
+- [views.py](ponto/views.py)
+- [test_atos_he_exigem_acao_na_entrada.py](ponto/tests/test_atos_he_exigem_acao_na_entrada.py)
+- [test_tela_gestao_he_filtros.py](ponto/tests/test_tela_gestao_he_filtros.py)
+- [test_o214_item2_autorizar_periodo.py](ponto/tests/test_o214_item2_autorizar_periodo.py)
+- [test_volta_ao_contexto.py](core/tests/test_volta_ao_contexto.py)
+
+Diff de produção:
+
+```patch
+diff --git a/app/ponto/views.py b/app/ponto/views.py
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -1,4 +1,4 @@
+-from colaboradores.mixins import tem_acao  # J3 classe-2
++from colaboradores.mixins import acao_required, tem_acao  # J3 classe-2
+ from django.shortcuts import render, redirect, get_object_or_404
+ from django.http import JsonResponse
+ from django.views.decorators.csrf import csrf_exempt
+@@ -550,6 +550,7 @@ def decidir_he(request):
+ 
+ 
+ @login_required
++@acao_required('autorizar_he')
+ def recusar_he_em_lote(request):
+@@ -677,6 +678,7 @@ def _pedido_de_periodo(request):
+ 
+ 
+ @login_required
++@acao_required('autorizar_he')
+ def previa_he_periodo(request):
+@@ -728,6 +730,7 @@ def previa_he_periodo(request):
+ 
+ 
+ @login_required
++@acao_required('autorizar_he')
+ def autorizar_he_periodo(request):
+```
+
+Diff completo de código e testes disponível na worktree, incluindo o novo arquivo ainda não rastreado. [nao verificado]
+
+**LEI-AKITA** — origem `app/ponto/views.py:553,681,733`, testemunha `app/colaboradores/mixins.py:323,334`, RED `app/ponto/tests/test_atos_he_exigem_acao_na_entrada.py:72,83,97`. Juízes novos: 0.
 
 ## 19/12 15:56 · sessao 9a630e77749a · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
 
@@ -1646,28 +1763,4 @@ A medida de 171 pendentes expostas em 57 colaboradores consta dos anexos. A inci
 
 **Conclusão:** corrigir a única divergência do DESENHO pela lei escrita, reconferir o aval e continuar a obra. A correção dispensa nova pergunta de lei, conforme `CLAUDE.md:196-203,221-225`.
 
-## 19/12 14:53 · sessao d65b0055ab36 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: autorizar app/chamados/juizes.py | onde: app/chamados/juizes.py:1545
-
-**PAREI pela D11.** A execução conjunta de D5 e D6 exige alterar um arquivo fora da lista ARQUIVOS.
-
-Mesmo após publicar a testemunha positiva na ata, a pergunta respondida permanece viva:
-
-- O intervalo escalar não possui horário nominal. `app/chamados/juizes.py:2103`
-- `fato_do_marco_no_espelho` devolve `None` quando faltam os marcos nominais. `app/chamados/juizes.py:1063`
-- A concordância da resposta depende desse fato e da luz correspondente. `app/chamados/juizes.py:1545-1552`
-- O reconciliador respeita o julgamento da pergunta viva. `app/chamados/reconciliador.py:849`
-
-O RED E07/S12/E13/S16 continuaria vermelho mesmo com a cura isolada de `lastro.marcos_acesos`.
-
-A autorização necessária abrange os leitores existentes em `app/chamados/juizes.py:1004` e `app/chamados/juizes.py:1513`, preservando a decisão unívoca e a régua de concordância.
-
-**Estado da entrega**
-
-- Cópia intacta, com `git status --short` vazio.
-- D1–D11 sem alterações.
-- REDs, suíte e mutantes [nao verificado]. [nao verificado]
-- Nenhuma execução Django.
-
-_5074 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5075 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
