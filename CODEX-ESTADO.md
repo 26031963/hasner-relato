@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:55** · publicado em **19/12/2026 17:55** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:55** · publicado em **19/12/2026 17:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:55 · sessao a0fed11ec7ce · - · - · origem=Ronald (tmux)
+
+Censo concluído e repassado ao agente principal.
+
+- Três chamadores de `flip_tipo`: porta manual, `veredito_celula` e comando automático. Escritor, trava, guardas e rejulgamentos identificados. (`app/ponto/views.py:3434-3442`; `app/ponto/services/veredito_celula.py:480-498`; `app/ponto/management/commands/flip_automatico.py:52-85`)
+- TT11 hoje exclui `folga_trabalhada`. O status de uma folga com batidas é determinado pela lavra, antes de verificar irregularidade. (`app/colaboradores/services/calendario.py:93-104`; `app/ponto/status_dia.py:157-163`)
+- A cura exige verificar K6 mesmo quando todas as batidas já estão nos tipos certos. A trava da entrega precede a do colaborador. (`app/folha/export.py:599-618,668-706`)
+- Deve aproveitar o mapa T1 e o universo apurável para selecionar as batidas, inclusive na virada da meia-noite. (`app/ponto/turnos.py:2992-3054`)
+- A recusa de qualquer flip na folga deve impedir o fechamento parcial do ato. O ramo atual admite parcialidade quando existem ações bem-sucedidas. (`app/ponto/services/veredito_celula.py:485-487,511-528`)
+
+Nenhum arquivo alterado.
 
 ## 19/12 17:55 · sessao 32a29894602e · - · - · origem=Ronald (tmux)
 
@@ -1846,83 +1858,4 @@ Os números abaixo são referências às linhas de `app/docs/BACKLOG.md`, sem re
 
 **Total: 136.** Os residuais são `BACKLOG.md:1001,1002,1004,1008,1039,1077,1080,1082,1085,1086,1096,1102,1132,1140,1144`. Não concluí a verificação integral de seus fluxos de produção.
 
-## 19/12 17:26 · sessao ea42827f4179 · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: exigir motivo na porta de encerramento administrativo | onde: app/chamados/models.py:505
-
-## Oito candidatas, por prioridade
-
-**1. BACKLOG:2738 — ADMIN-FECHA-SEM-MOTIVO**
-
-- **Defeito:** `ChamadoColaborador.fechar` aceita resolução vazia. A transição grava o encerramento sem exigir motivo. A trilha registra estado e ator, mas omite o motivo. `app/chamados/models.py:327`, `:505`; `app/chamados/services/fecho_runtime.py:181`.
-- **Impacto:** 18 dias encerrados sem motivo. Pessoas distintas [nao verificado]. Contar colaboradores dos chamados encerrados via admin sem resolução ou motivo na trilha. `app/docs/BACKLOG.md:2738`.
-- **Cura:** validação obrigatória na origem, com campo de motivo na tela. A mesma classe já foi curada no encerramento administrativo de disputas. Lei respondida pela L-007. `app/chamados/models.py:2410`; `app/docs/LEIS.md:65`.
-- **Arquivos da cura:** `app/chamados/models.py:505`, `app/chamados/services/fecho_runtime.py:181`, `app/chamados/services/acoes_chamado.py:294`.
-
-**2. BACKLOG:3485 — A4-PUSH-E-BOTAO-DA-ESPERA** [nao verificado]
-
-- **Defeito:** push comunica espera de validação do DP mesmo quando falta documento. O botão PDF do histórico no painel de ausência aponta para uma página HTML. `app/ponto/services/ausencia.py:986`; `app/templates/ponto/partials/painel_ausencia.html:258`; `app/ponto/views.py:2035`, `:3055`.
-- **Impacto:** 12 pessoas, 25 chamados em 90 dias, um chamado em 30 dias. Uso do botão PDF [nao verificado]. `app/docs/BACKLOG.md:3485`.
-- **Cura:** saída simples, usando a espera correspondente ao estado e identificando corretamente o formato oferecido. A obra-mãe pousou em 17/12. Lei de UI respondida em L4 e L9. `app/docs/BACKLOG.md:2159`; `app/docs/LEIS-UI.md:39`, `:95`.
-- **Arquivos da cura:** `app/ponto/services/ausencia.py:986`, `app/templates/ponto/partials/painel_ausencia.html:258`, `app/ponto/views.py:2035`.
-
-**3. BACKLOG:3460 — LASTRO-GUARDA-NO-CADASTRO**
-
-- **Defeito:** o cadastro permite ativar tipo de ausência sem faixa de precedência. A prévia do chat também pode aprová-lo. O juiz posteriormente recusa o mesmo tipo. `app/ponto/services/ausencia.py:1987`; `app/ponto/services/checar_ausencia.py:23`; `app/ponto/precedencia.py:104`.
-- **Impacto:** [nao verificado]. Cruzar tipos ativos ausentes do mapa de precedência com colaboradores que possuem ausências desses tipos. A população da LASTRO foi de 124 pessoas em novembro e 93 em dezembro, conforme `app/docs/BACKLOG.md:2846`.
-- **Cura:** guarda simples no cadastro, reutilizando a validação existente. Lei respondida pela LASTRO-FAIXA-SEM-DEFAULT, pousada em 19/12. `app/docs/BACKLOG.md:2269`; `app/ponto/services/ausencia.py:75`.
-- **Arquivos da cura:** `app/ponto/services/ausencia.py:1987`, `app/ponto/views_tipos_ausencia.py:79`, `app/ponto/services/checar_ausencia.py:23`.
-
-**4. BACKLOG:3351 — DP-LOTE-ACHADOS-FILA**
-
-- **Defeito:** regularizar retorno pode devolver ao estado pendente uma justificativa já decidida, quando esta permanece sem saída informada. A consulta ao turno aberto ocorre antes da transação. `app/ponto/services/regularizacao.py:51`, `:87`.
-- **Impacto:** [nao verificado]. Contar colaboradores com justificativa decidida, entrada ainda órfã e saída informada nula. Conferir mudanças posteriores na trilha de regularização.
-- **Cura:** validação sob trava na origem. A classe já foi curada na porta de justificativa do aplicativo. LOST-UPDATE-AUSENCIA e DP-LOTE-SEM-TRAVA pousaram. `app/ponto/services/justificativa.py:126`; `app/docs/BACKLOG.md:2510`, `:2688`.
-- **Lei:** L-007 exige trilha. A regra específica para eventual reabertura da justificativa nessa operação permanece [nao verificado]. `app/docs/LEIS.md:65`.
-- **Arquivos da cura:** `app/ponto/services/regularizacao.py:87`, `app/ponto/services/justificativa.py:126`.
-
-**5. BACKLOG:2736 — BO-0611-05-TEM-GPS-LEITORES**
-
-- **Defeito:** o juiz considera coordenada zero como ausência de GPS. A contagem de vínculo e a reavaliação de ocorrências continuam aceitando pares apenas por serem não nulos. `app/ponto/services/geofence.py:51`, `:145`, `:436`.
-- **Impacto:** o censo registrou 35 leitores divergentes entre 41 sítios. Pessoas afetadas [nao verificado]. Contar colaboradores com batidas de coordenada zero e comparar as decisões desses leitores com o juiz. `app/docs/BACKLOG.md:2736`.
-- **Cura:** corrigir os leitores para consultar o juiz antes de limitar as batidas examinadas. A obra-mãe já pousou. A autoridade está decidida. `app/docs/BACKLOG.md:2613`; `app/docs/CORTES.md:572`.
-- **Arquivos da cura:** `app/ponto/services/geofence.py:51`, `app/chamados/views.py:727` e demais leitores divergentes do censo.
-
-**6. BACKLOG:2734 — TRIAGEM-OFFLINE-FILA**
-
-- **Defeito:** a PWA guarda a precisão do GPS no IndexedDB e omite o campo durante a sincronização. A API aceita esse campo e o juiz usa sua ausência para classificar posição exterior como GPS incerto. `app/static/pwa.js:107`, `:143`; `app/api/views.py:426`; `app/ponto/services/geofence.py:111`.
-- **Impacto:** [nao verificado]. Contar colaboradores com batidas sincronizadas, coordenadas válidas e `gps_accuracy` nula. A existência da precisão no dispositivo antes do envio exigiria evidência adicional.
-- **Cura:** saída simples, transmitir o campo de precisão já coletado. A triagem de câmera offline permanece em obra parada. Esta fatia é de transporte do GPS. O contrato do campo já existe na API. `app/docs/BACKLOG.md:2707`; `app/api/views.py:659`.
-- **Arquivos da cura:** `app/static/pwa.js:143`, com validação do recebimento em `app/api/views.py:426`.
-
-**7. BACKLOG:2731 — BO-ROTULO-FILA-DO-VERIF-C6**
-
-- **Defeito:** o PDF do histórico imprime diretamente `status_local`, embora a tela disponha do catálogo de rótulos. O filtro também aceita estados ausentes do seletor. `app/relatorios/pdf_chamados.py:116`; `app/chamados/templatetags/chamados_tags.py:84`; `app/relatorios/views.py:800`.
-- **Impacto:** [nao verificado]. Cruzar registros de emissão de PDF do histórico com os chamados e estados apresentados.
-- **Cura:** reutilizar o catálogo e validar o filtro na origem. O terceiro vocabulário já pousou. Lei de UI respondida por L1 e L6. `app/docs/BACKLOG.md:2730`; `app/docs/LEIS-UI.md:23`, `:77`.
-- **Arquivos da cura:** `app/relatorios/pdf_chamados.py:116`, `app/relatorios/views.py:800`, `app/chamados/services/verbos.py:170`.
-
-**8. BACKLOG:2827 — F-346-FILA-OPUS**
-
-- **Defeito:** a remarcação de férias conserva a confirmação anterior após alterar as datas, oculta o reenvio na tela e carece de trilha própria da remarcação. `app/ferias/services.py:729`; `app/templates/ferias/_secao_colab.html:118`; `app/ferias/views.py:741`.
-- **Impacto:** [nao verificado]. Cruzar agendamentos confirmados com alterações posteriores de datas e mensagens de confirmação. 
-- **Cura:** cabe aviso na origem e trilha da remarcação pela L-007. Invalidar a confirmação exige resposta específica de lei, pois o teste atual exige sua conservação. A F-346 já pousou. `app/docs/LEIS.md:65`; `app/ferias/test_remarcar_limpa_janela_f346.py:107`; `app/docs/BACKLOG.md:2118`.
-- **Arquivos da cura:** `app/ferias/services.py:729`, `app/ferias/views.py:741`, `app/templates/ferias/_secao_colab.html:118`.
-
-## Descartes
-
-As referências numéricas abaixo correspondem às linhas de `app/docs/BACKLOG.md` presentes no anexo.
-
-- **Inventário de leitores, portas e juízes, sem defeito individual demonstrado — 278.** `app/docs/BACKLOG.md:2990` a `:3316`.
-- **Instrumentos, selos, crons, hooks, medidas, registros de aval e resíduos técnicos — 111.** Linhas 2726, 2733, 2747–2749, 2754, 2760–2765, 2768, 2770–2771, 2773–2774, 2779, 2785, 2787, 2790, 2792, 2821, 2824, 2831, 2836, 2843, 2863, 2866, 2869–2870, 2900, 2910, 2913, 2918–2919, 2945–2946, 2951, 2957, 2959–2960, 2963–2967, 2974, 2977–2979, 2982–2984, 2987, 3317–3320, 3322, 3324–3325, 3329, 3333, 3336, 3339, 3342, 3346, 3348, 3356, 3368, 3373, 3375, 3384, 3386–3390, 3395–3396, 3402–3403, 3405–3410, 3416, 3418, 3420, 3424–3425, 3428, 3436, 3441–3445, 3464, 3468, 3476–3482, 3484.
-- **Pousados, absorvidos ou superados — 17.** Linhas 2739, 2793, 2850, 2855, 2896, 2898, 2909, 2962, 2975–2976, 3347, 3380–3381, 3398, 3432, 3471–3472.
-- **Espera de corte, `!`, decisão, medida ou lista ao DP — 49.** Linhas 2724, 2728–2729, 2753, 2777, 2815, 2834, 2837, 2845–2846, 2849, 2853, 2856–2858, 2860–2861, 2864, 2867, 2897, 2899, 2916–2917, 2944, 2948–2950, 3332, 3337, 3341, 3353–3355, 3399, 3401, 3421, 3426–3427, 3430, 3434, 3438–3440, 3454, 3461–3463, 3469–3470.
-- **Dependência ou fatia com obra proprietária — 31.** Linhas 2723, 2737, 2781, 2796, 2804, 2806–2807, 2829, 2905, 2912, 2915, 2921, 2923, 2925–2926, 2928, 2947, 2969–2970, 3327–3328, 3350, 3367, 3393, 3431, 3446–3447, 3449, 3455, 3487, 3489.
-- **Espera do aplicativo nativo — 3.** Linhas 3453, 3456, 3458.
-- **Menor prioridade, ocorrência não demonstrada ou complemento de fatia — 4.** Linhas 2732, 3374, 3451, 3486.
-
-**Total do anexo — 501 linhas = 493 descartadas + 8 selecionadas.**
-
-**Limite da leitura:** conferi os pontos de código citados nas candidatas e alguns descartes. A classificação das demais linhas utiliza o texto do anexo. Não conferi individualmente o código dos 278 sítios do inventário nem todos os resíduos agrupados. Seus efeitos atuais ficam [nao verificado]. Nenhum arquivo foi alterado.
-
-_5142 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5143 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
