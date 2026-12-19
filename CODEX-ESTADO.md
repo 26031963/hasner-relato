@@ -1,7 +1,377 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:16** · publicado em **19/12/2026 13:16** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:18** · publicado em **19/12/2026 13:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:18 · sessao b34abc003e97 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code certificar RED, mutantes e tratar a CATRACA preexistente | onde: app/core/tests/test_medida_turno_do_par.py:287
+
+## 1. Cura construída
+
+A carga de `dia_das_batidas` passou a entregar, mediante `com_carga=True`, o mapa por PK, as batidas apuráveis ordenadas, as células e os vínculos candidatos. O coletor utiliza essa alimentação e consulta `vinculo_do_dia` diretamente. [app/ponto/turnos.py:3027,3050-3058,3240; app/ponto/propositor.py:348-355]
+
+- Cinco RED novos escritos antes da cura.
+- Juízes novos: zero.
+- Arquivos alterados: três.
+- `test_contract_no_batida_date.py` dispensou alteração. A projeção existente permaneceu no próprio juiz. [app/ponto/tests/test_contract_no_batida_date.py:365]
+- Sintaxe dos três arquivos conferida por AST. `git diff --check` passou. [nao verificado]
+- Django, ORM, suíte e mutantes [nao verificado]. [nao verificado]
+
+### Bloqueio preexistente
+
+O anexo x_2 registra a falha da CATRACA. Conferi estaticamente, usando o detector existente, que `dia_posicional_completo` apresenta zero ocorrências B1 tanto na base quanto na cópia. O registro congelado ainda exige uma ocorrência. [app/core/medida_turno_do_par.py:197-229; app/core/tests/test_medida_turno_do_par.py:287,544-550]
+
+O arquivo necessário para tratar essa pendência está expressamente fora do escopo pelo D8. A construção está entregue, com esse bloqueio de certificação identificado.
+
+## 2. Conta das consultas
+
+| Consulta | Origem na base | Destino |
+|---|---|---|
+| Célula independente | app/escala/servico_jornada.py:46-48 | Eliminada |
+| Vínculo independente, quando necessário | app/escala/servico_jornada.py:64-66 | Eliminada |
+| Segunda leitura das batidas | app/ponto/propositor.py:368, na base | Eliminada |
+| Batidas apuráveis | app/ponto/turnos.py:3163-3168 | Aproveitada |
+| Células | app/ponto/turnos.py:3207 | Aproveitada |
+| Vínculos | app/ponto/turnos.py:3220-3222 | Aproveitada |
+
+A consulta independente de célula já traz a geradora por JOIN. Por isso, a economia esperada depende do cadastro. [app/escala/servico_jornada.py:46-66]
+
+| Cenário | Base esperada | Cura esperada |
+|---|---:|---:|
+| Com geradora dentro dos candidatos | 5 | 3 |
+| Célula sem geradora | 6 | 3 |
+| Sem célula | 6 | 3 |
+| Geradora de D+1 fora dos candidatos | 6 | 4 |
+
+Contagens ORM dessa tabela [nao verificado]. A quarta consulta decorre exclusivamente do `mais` existente. [app/escala/alimentacao.py:157-161]
+
+Aplicando a economia esperada de três consultas às chamadas efetivamente medidas em x_3:
+
+- Um chamado: `149 − 3 = 146`, teto 148.
+- Três chamados: `239 − 5 × 3 = 224`, teto 224.
+
+Resultado após a cura [nao verificado]. Tetos definidos em app/ponto/tests/test_selo_chokepoint_escrita.py:277,291.
+
+## 3. Janela e equivalência — D5
+
+Conforme a prova aceita de x_4:
+
+- A marca sem reclamante recebe seu dia civil. [app/ponto/turnos.py:3109-3118]
+- O turno recebe o dia civil da referência ou sua véspera. [app/ponto/turnos.py:292-325]
+- A carga histórica começa na primeira marca civil menos um dia e termina na última. As células recebem ainda o pad existente. [app/ponto/turnos.py:3192-3207; app/ponto/turnos.py:1860]
+
+Assim, quando existe marca atribuída a D, a alimentação contém a janela necessária para selecionar o vínculo de D.
+
+| Entrada | Resposta por leitura |
+|---|---|
+| Geradora própria vigente | Ambas escolhem a geradora por PK. |
+| Geradora fora da vigência | Ambas devolvem `None`. |
+| Célula sem geradora | Ambas aplicam a precedência de vigência. |
+| Dia sem célula, com marca atribuída | Mesma precedência de vigência. |
+| Geradora de outro colaborador | A carga recusa o vínculo alheio. Divergência aceita em D5. |
+| Última marca em D−1, vínculo começando em D, sem marca atribuída a D | A alimentação pode divergir. O coletor devolve `False` em ambos os caminhos. |
+
+Fundamentos: app/escala/servico_jornada.py:46-66; app/escala/alimentacao.py:130-161,181-189,213-224,281-298; app/ponto/propositor.py:353-355.
+
+A geradora alheia é tratada pelo balde do proprietário, conforme a carga existente. O comentário registra zero casos em produção na medição histórica. [app/escala/alimentacao.py:130-136] Medição atual [nao verificado].
+
+Empates exatos em `ativa` e `data_inicio` permanecem sujeitos à ordenação da consulta e ao desempate existente da juíza. Uma divergência efetiva entre as duas janelas nessa condição [nao verificado]. [app/escala/alimentacao.py:150-156,297-298]
+
+### Universo e posição
+
+O coletor percorre as marcas da carga, ordenadas por timestamp e PK, selecionando somente as PKs atribuídas a D. Marcas simultâneas produzem o mesmo minuto posicional. A conversão para o eixo de minutos e os marcos do template permanecem os mesmos. [app/ponto/turnos.py:3163-3168; app/ponto/propositor.py:357-382]
+
+### Contraexemplo adicional
+
+Célula de D nomeia um vínculo encerrado em D−1. Outro vínculo cobre D e possui marcos coincidentes com as batidas 09:00–13:00.
+
+A resposta esperada permanece `False`, pois a geradora nomeada está fora da vigência e a juíza devolve `None`. Escolher o outro candidato violaria a decisão da célula. [app/escala/alimentacao.py:281-298; app/ponto/propositor.py:355-357]
+
+Execução desse contraexemplo [nao verificado].
+
+## 4. RED-CERTO
+
+Cada expectativa abaixo é deduzida pela leitura da base. Execução do RED e morte dos mutantes [nao verificado].
+
+| Teste | Motivo esperado do RED na base | Mutante | [nao verificado]
+|---|---|---|
+| Carga com geradora, linha 94 | Duas leituras de batidas e duas de células | M1, M2 |
+| Célula sem geradora, linha 101 | Duas leituras de cada tabela | M1, M2 |
+| Dia sem célula, linha 109 | Duas leituras de cada tabela | M1, M2 |
+| Geradora mais antiga, linha 117 | O resultado já é `True`, mas excede o teto | M1, M2, M3 |
+| Geradora de amanhã, linha 129 | Excede o teto antes e depois da célula adicional | M1, M2, M4 |
+| `test_RED_a`, linha 141 | A chamada da base omite `com_carga=True` | Segunda chamada ao juiz |
+| `test_RED_d`, linha 167 | Duas leituras de `ponto_batida` | M1, M5 |
+
+Todas as linhas acima pertencem a app/ponto/tests/test_propositor_dia_do_juiz.py.
+
+O caso da geradora antiga usa marcas 09:00–13:00 e o vínculo concorrente 18:00–22:00. O desvio de nove horas excede a tolerância de 240 minutos do juiz posicional. [app/ponto/tests/test_propositor_dia_do_juiz.py:117-127; app/ponto/propositor.py:78,152]
+
+Os controles exigidos em (d) preservam suas asserções:
+
+- Saída 00:10 reclamada pelo dia anterior, `True`. [app/ponto/tests/test_propositor_dia_do_juiz.py:191-196]
+- Noturno previsto 18:00–02:00, `False`. [app/ponto/tests/test_propositor_dia_do_juiz.py:218-222]
+
+### D6(a)
+
+A asserção exige exatamente uma chamada com os três argumentos posicionais e `com_carga=True`. Este mutante adicional deve morrer especificamente na contagem de chamadas. [app/ponto/tests/test_propositor_dia_do_juiz.py:147-150]
+
+```diff
+--- a/app/ponto/propositor.py
++++ b/app/ponto/propositor.py
+@@ -352,0 +353 @@
++    dia_das_batidas(colab, dia - um_dia, dia + um_dia)
+```
+
+### D6(d)
+
+O teste verifica primeiro a quantidade de leituras e a cláusula SQL `retratada_em IS NULL`. Depois confere `False` e o mapa `{e.pk: D}`. M5 deve morrer na asserção SQL mesmo que o resultado posicional coincida. [app/ponto/tests/test_propositor_dia_do_juiz.py:172-179] [nao verificado]
+
+## 5. Mutantes solicitados
+
+Aplicação individual sobre a cura.
+
+**M1 — Segunda leitura das batidas.** Mortes esperadas nos RED de carga única e D6(d).
+
+```diff
+--- a/app/ponto/propositor.py
++++ b/app/ponto/propositor.py
+@@ -370 +370,3 @@
+-    for b in batidas:
++    from ponto.turnos import batidas_apuraveis
++    pks = [pk for pk, d in dias.items() if d == dia]
++    for b in batidas_apuraveis(colab).filter(pk__in=pks):
+```
+
+**M2 — Retorno de `escala_vigente`.** Mortes esperadas nos RED de contagem de células e vínculos.
+
+```diff
+--- a/app/ponto/propositor.py
++++ b/app/ponto/propositor.py
+@@ -355 +355,2 @@
+-    ec = vinculo_do_dia(getattr(colab, 'pk', colab), dia, escalas, celulas=celulas)
++    from escala.servico_jornada import escala_vigente
++    ec = escala_vigente(colab, dia)
+```
+
+**M3 — Escolha sem célula.** O caso da geradora antiga deve devolver `False`.
+
+```diff
+--- a/app/ponto/propositor.py
++++ b/app/ponto/propositor.py
+@@ -355 +355 @@
+-    ec = vinculo_do_dia(getattr(colab, 'pk', colab), dia, escalas, celulas=celulas)
++    ec = vinculo_do_dia(getattr(colab, 'pk', colab), dia, escalas)
+```
+
+**M4 — Célula de amanhã entregue como célula de D.** O RED da geradora de amanhã deve devolver `False` depois da criação dessa célula.
+
+```diff
+--- a/app/ponto/propositor.py
++++ b/app/ponto/propositor.py
+@@ -355 +355,3 @@
+-    ec = vinculo_do_dia(getattr(colab, 'pk', colab), dia, escalas, celulas=celulas)
++    cid = getattr(colab, 'pk', colab)
++    ec = vinculo_do_dia(cid, dia, escalas,
++                        celulas={(cid, dia): celulas.get((cid, dia + um_dia))})
+```
+
+**M5 — Universo cru entregue pela carga.** O RED D6(d) deve reprovar a ausência do filtro SQL.
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -3163 +3163,2 @@
+-            apuraveis = batidas_apuraveis(None).filter(colaborador_id__in=ids)
++            from ponto.models import Batida
++            apuraveis = Batida.objects.filter(colaborador_id__in=ids)
+```
+
+Todos os mutantes estão descritos para execução pelo Code [nao verificado].
+
+## 6. Quem mais lê
+
+Censo do coletor:
+
+- Reconciliador, pelo veto posicional — app/chamados/reconciliador.py:113-116.
+- Emissor de disputa — app/chamados/services/disputa_emissao.py:140.
+- Alertas de turno — app/ponto/management/commands/processar_alertas_turno.py:204.
+
+A porta pública também atende leitores de espelho, fechamento, exportação, API, escala e apresentação de marcações. Exemplos conferidos em app/ponto/services/espelho.py:485; app/ponto/services/fechamento.py:603; app/folha/export.py:527; app/api/views.py:1418; app/escala/regua_defesa.py:514; app/ponto/turnos.py:3127.
+
+Esses chamadores recebem o mapa por PK pelo caminho padrão de `dia_das_batidas`. [app/ponto/turnos.py:3055-3058]
+
+## 7. Diff integral
+
+Diff com contexto zero, contra a base solicitada.
+
+```diff
+diff --git a/app/ponto/propositor.py b/app/ponto/propositor.py
+index 987317806..576afbd93 100644
+--- a/app/ponto/propositor.py
++++ b/app/ponto/propositor.py
+@@ -348,3 +348,8 @@ def dia_posicional_completo(colab, dia):
+-    from ponto.turnos import batidas_apuraveis, dia_das_batidas
+-    from escala.servico_jornada import escala_vigente
+-    ec = escala_vigente(colab, dia)
++    from ponto.turnos import dia_das_batidas
++    from escala.alimentacao import vinculo_do_dia
++    um_dia = _dtp.timedelta(days=1)
++    dias, batidas, celulas, escalas = dia_das_batidas(
++        colab, dia - um_dia, dia + um_dia, com_carga=True)
++    if dia not in dias.values():
++        return False
++    ec = vinculo_do_dia(getattr(colab, 'pk', colab), dia, escalas, celulas=celulas)
+@@ -360,2 +364,0 @@ def dia_posicional_completo(colab, dia):
+-    um_dia = _dtp.timedelta(days=1)
+-    dias = dia_das_batidas(colab, dia - um_dia, dia + um_dia)
+@@ -364 +366,0 @@ def dia_posicional_completo(colab, dia):
+-    pks = [pk for pk, dia_da_batida in dias.items() if dia_da_batida == dia]
+@@ -367,2 +369,4 @@ def dia_posicional_completo(colab, dia):
+-    # L-025: universo apuravel, ja ordenado por timestamp.
+-    for b in batidas_apuraveis(colab).filter(pk__in=pks):
++    # L-025: universo apuravel da mesma carga, ja ordenado por timestamp.
++    for b in batidas:
++        if dias.get(b.pk) != dia:
++            continue
+diff --git a/app/ponto/tests/test_propositor_dia_do_juiz.py b/app/ponto/tests/test_propositor_dia_do_juiz.py
+index 91bbfb350..6d8c69421 100644
+--- a/app/ponto/tests/test_propositor_dia_do_juiz.py
++++ b/app/ponto/tests/test_propositor_dia_do_juiz.py
+@@ -15,0 +16 @@ from unittest.mock import patch
++from django.db import connection
+@@ -16,0 +18 @@ from django.test import TestCase, override_settings
++from django.test.utils import CaptureQueriesContext
+@@ -24 +26 @@ from ponto.propositor import dia_posicional_completo
+-from ponto.turnos import batidas_apuraveis, batidas_do_dia_turno, dia_das_batidas
++from ponto.turnos import batidas_do_dia_turno, dia_das_batidas
+@@ -45 +47 @@ class PropositorDiaDoJuizTest(TestCase):
+-    def _cadastro(self, dia, hi='09:00', hf='13:00'):
++    def _cadastro(self, dia, hi='09:00', hf='13:00', *, fim_vigencia=None):
+@@ -58 +60 @@ class PropositorDiaDoJuizTest(TestCase):
+-            ativa=False, data_inicio=dia, data_fim=dia, data_ancora_colaborador=dia,
++            ativa=False, data_inicio=dia, data_fim=fim_vigencia or dia, data_ancora_colaborador=dia,
+@@ -64,0 +67 @@ class PropositorDiaDoJuizTest(TestCase):
++        return vinculo
+@@ -79,0 +83,58 @@ class PropositorDiaDoJuizTest(TestCase):
++    @staticmethod
++    def _leituras_de(consultas, tabela):
++        return [q['sql'] for q in consultas if f'FROM "{tabela}"' in q['sql']]
++
++    def _assert_carga_unica(self, consultas, *, vinculos=1):
++        for tabela, quantidade in (
++            ('ponto_batida', 1), ('escala_celuladia', 1), ('escala_escalacolaborador', vinculos),
++        ):
++            self.assertEqual(len(self._leituras_de(consultas, tabela)), quantidade, tabela)
++        self.assertEqual(len(consultas), 2 + vinculos)
++
++    def test_RED_carga_unica_com_geradora(self):
++        self._cadastro(D)
++        self._salvar(self._marca(D, '09:00', 'E'), self._marca(D, '13:00', 'S'))
++        with CaptureQueriesContext(connection) as consultas:
++            self.assertTrue(dia_posicional_completo(self.colab, D))
++        self._assert_carga_unica(consultas)
++
++    def test_RED_carga_unica_celula_sem_geradora(self):
++        self._cadastro(D)
++        CelulaDia.objects.filter(colaborador=self.colab, data=D).update(escala_geradora=None)
++        self._salvar(self._marca(D, '09:00', 'E'), self._marca(D, '13:00', 'S'))
++        with CaptureQueriesContext(connection) as consultas:
++            self.assertTrue(dia_posicional_completo(self.colab, D))
++        self._assert_carga_unica(consultas)
++
++    def test_RED_carga_unica_dia_sem_celula(self):
++        self._cadastro(D)
++        CelulaDia.objects.filter(colaborador=self.colab, data=D).delete()
++        self._salvar(self._marca(D, '09:00', 'E'), self._marca(D, '13:00', 'S'))
++        with CaptureQueriesContext(connection) as consultas:
++            self.assertTrue(dia_posicional_completo(self.colab, D))
++        self._assert_carga_unica(consultas)
++
++    def test_RED_carga_unica_marcos_da_geradora_mais_antiga(self):
++        antiga = self._cadastro(VESPERA, fim_vigencia=D)
++        self._cadastro(D, '18:00', '22:00')
++        dna = CelulaDia.objects.get(colaborador=self.colab, data=VESPERA).dna
++        CelulaDia.objects.filter(colaborador=self.colab, data=D).update(
++            escala_geradora=antiga, dna=dna)
++        self._salvar(self._marca(D, '09:00', 'E'), self._marca(D, '13:00', 'S'))
++        # A vigencia mais recente tem marcos a 9h das marcas (fora da regua).
++        with CaptureQueriesContext(connection) as consultas:
++            self.assertTrue(dia_posicional_completo(self.colab, D))
++        self._assert_carga_unica(consultas)
++
++    def test_RED_carga_unica_geradora_de_amanha_fora_dos_candidatos(self):
++        self._cadastro(D)
++        self._salvar(self._marca(D, '09:00', 'E'), self._marca(D, '13:00', 'S'))
++        with CaptureQueriesContext(connection) as antes:
++            self.assertTrue(dia_posicional_completo(self.colab, D))
++        self._cadastro(AMANHA, '18:00', '22:00')
++        with CaptureQueriesContext(connection) as depois:
++            self.assertTrue(dia_posicional_completo(self.colab, D))
++        # A celula seguinte entra no pad, sua geradora vem pela leitura de mais=.
++        self._assert_carga_unica(antes)
++        self._assert_carga_unica(depois, vinculos=2)
++
+@@ -89 +150 @@ class PropositorDiaDoJuizTest(TestCase):
+-        juiz.assert_called_once_with(self.colab, VESPERA, AMANHA)
++        juiz.assert_called_once_with(self.colab, VESPERA, AMANHA, com_carga=True)
+@@ -110,0 +172,7 @@ class PropositorDiaDoJuizTest(TestCase):
++        # Uma leitura apuravel, mesmo se o mapa sozinho ja excluir a retratada.
++        with CaptureQueriesContext(connection) as consultas:
++            completo = dia_posicional_completo(self.colab, D)
++        leituras = self._leituras_de(consultas, 'ponto_batida')
++        self.assertEqual(len(leituras), 1)
++        self.assertIn('"ponto_batida"."retratada_em" IS NULL', leituras[0])
++        self.assertFalse(completo)
+@@ -112,5 +179,0 @@ class PropositorDiaDoJuizTest(TestCase):
+-        # O mapa tambem exclui a retratada. Espiar a porta real do universo
+-        # prende D2 mesmo se o mutante cru preservar o recorte pelo mapa (D1).
+-        with patch('ponto.turnos.batidas_apuraveis', wraps=batidas_apuraveis) as universo:
+-            self.assertFalse(dia_posicional_completo(self.colab, D))
+-        universo.assert_any_call(self.colab)
+diff --git a/app/ponto/turnos.py b/app/ponto/turnos.py
+index 367a9b3d1..589ce8e4f 100644
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -3027 +3027 @@ def batidas_apuraveis(colab, ini=None, fim=None, *, batidas=None):
+-def dia_das_batidas(colab, ini, fim, *, batida_reapresentada=None):
++def dia_das_batidas(colab, ini, fim, *, batida_reapresentada=None, com_carga=False):
+@@ -3048,0 +3049,4 @@ def dia_das_batidas(colab, ini, fim, *, batida_reapresentada=None):
++
++    `com_carga=True` devolve (dias, batidas, celulas, escalas) da mesma carga:
++    o mapa de PKs, o historico em ordem de timestamp, as celulas da janela
++    historica por (colaborador_id, data) e os candidatos do colaborador.
+@@ -3051,4 +3055,4 @@ def dia_das_batidas(colab, ini, fim, *, batida_reapresentada=None):
+-    _, dias = _carregar_dias_das_batidas(
+-        [cid], ini, fim, batida_reapresentada=batida_reapresentada,
+-    ).get(cid, ([], {}))
+-    return dias
++    resultado = _carregar_dias_das_batidas(
++        [cid], ini, fim, batida_reapresentada=batida_reapresentada, com_carga=com_carga,
++    ).get(cid, ([], {}, (), {}, ()))
++    return resultado[1:] if com_carga else resultado[1]
+@@ -3142 +3146 @@ def _carregar_dias_das_batidas(ids, ini=None, fim=None, escalas_ata=None, *,
+-                              batidas_lidas=None, celulas_lidas=None, batidas_exibicao=None):
++                              batidas_lidas=None, celulas_lidas=None, batidas_exibicao=None, com_carga=False):
+@@ -3146,0 +3151 @@ def _carregar_dias_das_batidas(ids, ini=None, fim=None, escalas_ata=None, *,
++    Com com_carga, inclui a alimentação de cada julgamento na resposta.
+@@ -3223,2 +3228,4 @@ def _carregar_dias_das_batidas(ids, ini=None, fim=None, escalas_ata=None, *,
+-        dna = marcos_dna_periodo(cid, min_cel, max_cel, celulas={(cid, d): c for d, c in cels.items()})
+-        turnos = _turnos_do_colab_puro(cid, inicio, ultimo, batidas, cels, escalas_ata.get(cid, ()),
++        celulas_por_chave = {(cid, d): c for d, c in cels.items()}
++        dna = marcos_dna_periodo(cid, min_cel, max_cel, celulas=celulas_por_chave)
++        escalas = escalas_ata.get(cid, ())
++        turnos = _turnos_do_colab_puro(cid, inicio, ultimo, batidas, cels, escalas,
+@@ -3232 +3239,4 @@ def _carregar_dias_das_batidas(ids, ini=None, fim=None, escalas_ata=None, *,
+-        out[(cid, anterior) if evento is not None else cid] = (turnos, dias)
++        resultado = (turnos, dias)
++        if com_carga:
++            resultado += (batidas, celulas_por_chave, escalas)
++        out[(cid, anterior) if evento is not None else cid] = resultado
+```
+
+LEI-AKITA: origem=app/ponto/propositor.py::dia_posicional_completo e app/ponto/turnos.py::dia_das_batidas, testemunha=app/ponto/turnos.py::dia_das_batidas, RED=app/ponto/tests/test_selo_chokepoint_escrita.py e test_propositor_dia_do_juiz.py, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico.
 
 ## 19/12 13:16 · sessao 13e23cc9473a · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1612,212 +1982,4 @@ Ordem definitiva com a nova trava [nao verificado].
 
 Perguntas de lei: 0. O bloqueio é de compatibilidade das fixtures dentro do escopo autorizado.
 
-## 19/12 12:08 · sessao a85e42dd8c87 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado | bloqueia 1 | proximo: Code certificar REDs, mutantes e recortes | onde: app/ponto/motor_calculo_v2.py:1354,4010
-
-Cura construída nos oito arquivos autorizados. O bloqueio conhecido remanescente é o do plantão, excluído desta volta pela D6. A certificação da cura permanece [nao verificado].
-
-## 1. Diff por decisão
-
-| Decisão | Alteração | Onde |
-|---|---|---|
-| D1 | O teto chama diretamente `MotorBase._base_financeira_main(ps)`. | `app/ponto/motor_calculo_v2.py:1354` |
-| D2 | A projeção transporta a decisão inteira como sétimo elemento. As duas remontagens preservam esse elemento. | `app/ponto/calculador/alimentacao.py:350,688`, `app/ponto/calculador/periodo.py:475` |
-| D2 | O período mínimo recebe explicitamente `decisao_intervalo`. | `app/ponto/calculador/regras.py:166–182,290–292` |
-| D2 | O oráculo utiliza o previsto histórico e o intervalo descontado histórico publicados pelo juiz. | `app/ponto/calculador/alimentacao.py:620`, `app/ponto/calculador/regras.py:868–898` |
-| D2 | A releitura utiliza a referência histórica no piso da intra e no limite de HE, preservando a régua cadastral. | `app/ponto/calculador/periodo.py:637–641,781–789,882–885` |
-| D3 | A catraca percorre transitivamente as chamadas internas do motor e cobra a identidade da decisão projetada. | `app/ponto/tests/test_fronteira_pontualidade_completa.py:64–153` |
-| D4 | F7c recebe a geometria E21/S22:31/E23:31/S03 e exige primeiro o par externo, a pausa reconhecida e a classe reservada. | `app/ponto/tests/test_intervalo_regressoes_f17.py:119–132` |
-| D5 | As fixtures nascem às 06:57. O relógio avança para 07:05, preservando as cobranças 0/2/0. | `app/ponto/tests/test_intervalo_regressoes_f17.py:248–271` |
-| D6 | O plantão conserva as cobranças P1440/T1410/HE0/I60. A cobrança de atraso30 permanece no B-I27f. | `app/ponto/tests/test_intervalo_regressoes_f17.py:108–117`, `app/ponto/tests/test_o280_bateria_da_lei.py:4327–4344` |
-| D7 | Fundamentação RAMO2 atualizada para T735. Gêmeo com HE11 e pinado com HE0 preservados. | `app/ponto/tests/test_o280_bateria_da_lei.py:5171,5181,5258,5279,5286` |
-
-### Achado adicional durante a construção
-
-A geometria original do multipar 12x36 exige também o escritor existente do O73. Antes do teto, o oráculo teria atraso30 e antecipada90 pela saída interna das 17:30. Mesmo com o teto70 correto, o rateio produziria atraso17,50 e antecipada52,50. (`app/ponto/calculador/regras.py:231–298`, `app/ponto/motor_calculo_v2.py:1354–1381`.)
-
-Extraí o escritor O73 de sua localização original e reutilizei-o no calculador. Ele elimina a cobrança das pontas internas mantendo a tolerância e o teto existentes. Essa foi uma alteração complementar necessária ao RED solicitado de atraso30 integral. (`app/ponto/motor_calculo_v2.py:1170–1183,3308`, `app/ponto/calculador/regras.py:294–298`.)
-
-## 2. REDs pela regra
-
-| Caso | Conta exigida | Testemunha |
-|---|---|---|
-| B-O271a | T = 540 − 60 − 17 = 463. Teto = 480 − 463 = 17. A17/HE0. | `app/ponto/tests/test_intervalo_regressoes_f17.py:178–183` |
-| Multipar 12x36 | T = 600 + 50 = 650. P publicado660. Base720. Teto70, atraso30 integral. | `app/ponto/tests/test_intervalo_regressoes_f17.py:185–196` |
-| Multipar comercial | T = 330 + 230 = 560. P publicado480. Base540. HE20. | `app/ponto/tests/test_intervalo_regressoes_f17.py:198–209` |
-| Conservação L-084 | P300/T360/base360/HE0. A perda da referência financeira produziria HE60. | `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:209–235` |
-| Transporte | A mesma decisão deve chegar por identidade ao período mínimo, pelo oráculo e pela releitura. | `app/ponto/tests/test_intervalo_regressoes_f17.py:134–176` |
-| Catraca | Sete elementos na projeção, com os seis anteriores preservados e a decisão inteira no sétimo. | `app/ponto/tests/test_fronteira_pontualidade_completa.py:135–153` |
-
-O caso L-084 também distingue o mutante do limite de HE quando a indenização da intra poderia mascarar a perda da referência financeira em outros casos.
-
-### F7c
-
-Executei isoladamente as funções geométricas extraídas por AST, sem importar Django. [nao verificado]
-
-- Saída22:31 a 91 minutos da borda.
-- Retorno23:31 a 151 minutos da borda mais próxima.
-- Pausa reconhecida de 60 minutos.
-- Presença de 360 minutos.
-
-As condições de reconhecimento foram satisfeitas em `app/ponto/turnos.py:393–436,485–529`. A condição de reserva corresponde a `app/ponto/juiz_batida.py:372–373`.
-
-O julgamento integrado pela porta de apuração e as asserções P300/T360/base360/HE0 permanecem [nao verificado].
-
-## 3. Os 75 vermelhos
-
-| Grupo | Ocorrências | Tratamento nesta volta |
-|---|---:|---|
-| A | 72 | D1 elimina a chamada incompatível. D2 completa o transporte financeiro. `app/ponto/motor_calculo_v2.py:1354` |
-| B | 1 | D4 corrige a montagem F7c e exige a classe reservada. `app/ponto/tests/test_intervalo_regressoes_f17.py:119–132` |
-| C | 1 | D6 exclui a cura do plantão. `app/ponto/motor_calculo_v2.py:4010–4013` |
-| D | 1 | D5 corrige o instante de criação das fixtures. `app/ponto/tests/test_intervalo_regressoes_f17.py:248–271` |
-| **Total** | **75** | **74 tratados no escopo, com certificação pendente. Um fora da volta.** |
-
-O grupo A compreende as 18 ocorrências do controle e as 54 da bateria, conforme o anexo `x_1_triagem_f17.md` e as pilhas do `x_2_controle.txt:26–721`. A distribuição fornecida é de 19 pelo oráculo, 47 pela releitura e seis pela unidade de pontualidade.
-
-O resultado dos recortes após a cura permanece [nao verificado].
-
-## 4. Quem mais lê
-
-- **Lavratura de produção:** `app/ponto/services/fechamento.py:1508–1558`.
-- **DIFF do calculador:** `app/ponto/management/commands/diff_calculador.py:466`. A remontagem em `:513–536` serve à impressão diagnóstica das seis grandezas. As rubricas vêm da porta em `:549`.
-- **Consumidores financeiros do motor:** `app/ponto/motor_calculo_v2.py:2130,2195,3874`.
-- **Dublê do teto L-093:** `app/ponto/tests/test_l093_trabalhado_real.py:27–47`.
-- **Chamadas avulsas de pontualidade com seis elementos:** `app/ponto/tests/test_s5b_regra_pontualidade.py:157–164` e `app/ponto/tests/test_o280_bateria_da_lei.py:5978`. Essa entrada histórica continua aceita em `app/ponto/calculador/regras.py:232–233`.
-
-## 5. Mutantes para o Code
-
-Todos os mutantes abaixo estão descritos para aplicação individual. Execução e morte dos mutantes [nao verificado].
-
-**D1 — restaurar a chamada pelo contexto mínimo.**
-
-RED esperado em B-O271a pela ausência do método no contexto. `app/ponto/tests/test_intervalo_regressoes_f17.py:178`.
-
-```diff
---- app/ponto/motor_calculo_v2.py:1354
-- base_main = MotorBase._base_financeira_main(ps)
-+ base_main = self._base_financeira_main(ps)
-```
-
-**D2 — projeção descarta a decisão.**
-
-A catraca deve acusar os seis elementos recebidos em lugar de sete. `app/ponto/tests/test_fronteira_pontualidade_completa.py:135–153`.
-
-```diff
---- app/ponto/calculador/alimentacao.py:350
-- out.setdefault(_dia, []).append((_ce, _cs, _me, _ms, 0.0, 0.0,
--                                  getattr(p, 'decisao_intervalo', None)))
-+ out.setdefault(_dia, []).append((_ce, _cs, _me, _ms, 0.0, 0.0))
-```
-
-**D2 — período mínimo perde a decisão.**
-
-As cobranças de identidade devem falhar nos dois leitores. `app/ponto/tests/test_intervalo_regressoes_f17.py:145–165`.
-
-```diff
---- app/ponto/calculador/regras.py:182
-- self.decisao_intervalo = decisao_intervalo
-```
-
-**D2 — remontagem da tupla do oráculo.**
-
-A primeira parcela chega ao teto sem sua testemunha. `app/ponto/tests/test_intervalo_regressoes_f17.py:145–148`.
-
-```diff
---- app/ponto/calculador/alimentacao.py:688
-- float(mins or 0), float(_fora_por_dia.get(k, 0.0)), *_p0[6:])
-+ float(mins or 0), float(_fora_por_dia.get(k, 0.0)))
-```
-
-**D2 — remontagem da tupla da releitura.**
-
-A cobrança de identidade da primeira parcela deve falhar. `app/ponto/tests/test_intervalo_regressoes_f17.py:163–165`.
-
-```diff
---- app/ponto/calculador/periodo.py:475
-- _t[0] = (_p0[0], _p0[1], _p0[2], _p0[3], float(trab_dia_min or 0), float(fora_dia_min or 0), *_p0[6:])
-+ _t[0] = (_p0[0], _p0[1], _p0[2], _p0[3], float(trab_dia_min or 0), float(fora_dia_min or 0))
-```
-
-**D2 — piso da intra.**
-
-Cada hunk é um mutante independente. O oráculo deve acusar o piso cadastral, e a releitura deve acusar a régua recebida pelo mínimo. `app/ponto/tests/test_intervalo_regressoes_f17.py:154–175`.
-
-```diff
---- app/ponto/calculador/regras.py:872
-- _base_piso = float(previsto_financeiro or 0) or (_trab_he + _pausa_he)
-+ _base_piso = float(previsto_min or 0) or (_trab_he + _pausa_he)
-
---- app/ponto/calculador/periodo.py:640
-- regua_intra = (dataclasses.replace(regua, previsto_min=base_main['previsto'])
--                if base_main is not None else regua)
-+ regua_intra = regua
-```
-
-**D2 — limite de HE.**
-
-Cada hunk é um mutante independente. No caso conservado L-084, T360 contra P300 produziria HE60. `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:209–235`.
-
-```diff
---- app/ponto/calculador/regras.py:896
-- _limite = float(previsto_financeiro or 0) + min(suprimido, float(descontado_financeiro or 0))
-+ _limite = float(previsto_min or 0) + min(suprimido, float(intervalo_declarado_min or 0))
-
---- app/ponto/calculador/periodo.py:882
-- regua_he = (dataclasses.replace(regua, previsto_min=base_main['previsto'],
--                                 intervalo_declarado_min=base_main['intervalo_descontado'])
--             if base_main is not None else regua)
-+ regua_he = regua
-```
-
-**D3 — apagar a travessia transitiva.**
-
-A catraca deve perder `decisao_intervalo`, e o caso sintético de duas chamadas deve falhar. `app/ponto/tests/test_fronteira_pontualidade_completa.py:109–131`.
-
-```diff
---- app/ponto/tests/test_fronteira_pontualidade_completa.py:76
-  lidos.update(_campos_do_periodo(fn))
-- for no in ast.walk(fn):
--     if (isinstance(no, ast.Call) and isinstance(no.func, ast.Attribute)
--             and isinstance(no.func.value, ast.Name)
--             and no.func.value.id in ('self', 'MotorBase') and no.func.attr in metodos):
--         pendentes.append(no.func.attr)
-```
-
-### Mutantes complementares
-
-**Perda da decisão conservada antes das rubricas.** O caso L-084 deve acusar a referência perdida. `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:209–235`.
-
-```diff
---- app/ponto/calculador/alimentacao.py:620
-- decisao = next((p.decisao_intervalo for p in periodos_intervalo
--                if 'base_financeira_main' in p.decisao_intervalo), None)
-+ decisao = None
-```
-
-**Remoção da chamada compartilhada do O73.** O multipar 12x36 volta a apresentar antecipada interna e perde o atraso integral. `app/ponto/tests/test_intervalo_regressoes_f17.py:185–196`.
-
-```diff
---- app/ponto/calculador/regras.py:294
-- if len(_marcos_das_pontas) == 1:
--     MotorBase._corrigir_pontas_sem_marcos_intervalo(_ps, next(iter(_marcos_das_pontas)))
-```
-
-## 6. LEI-AKITA e entrega
-
-- **Origem:** `app/ponto/calculador/alimentacao.py:350–352`.
-- **Testemunha:** decisão publicada por `app/ponto/juiz_batida.py:847–883,1270–1273`.
-- **RED principal:** `app/ponto/tests/test_intervalo_regressoes_f17.py:178–209`.
-- **Juízes novos:** zero. O escritor O73 foi extraído e compartilhado. `app/ponto/motor_calculo_v2.py:1170,3308`.
-
-**Verificações locais realizadas**
-
-- Compilação em memória dos oito arquivos concluída.
-- Catraca por AST antes da cura apontou a falta de `decisao_intervalo`. Depois da cura, encontrou dez campos, sem faltas ou sobras. `app/ponto/tests/test_fronteira_pontualidade_completa.py:64–107`.
-- Geometria pura de F7c reconheceu a pausa60. `app/ponto/turnos.py:393–436`.
-
-**Pendentes de certificação:** RED-CERTO, morte dos mutantes, recortes de 90 e 180 testes da base, suíte inteira, DIFF sombra e APROVA-DIFF do opus [nao verificado]. [nao verificado]
-
-_5019 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5020 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
