@@ -1,7 +1,454 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 12:06** · publicado em **19/12/2026 12:07** (UTC-3)
+> Ultima resposta processada: **19/12/2026 12:08** · publicado em **19/12/2026 12:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 12:08 · sessao 9f03b5ef2261 · ABONO-LE-O-CATALOGO · leitura · origem=Code
+
+RESUMO: verde | proximo: executar a sonda em role de leitura e conferir o acervo | onde: app/ponto/turnos.py:2922
+
+```python
+# ABONO-LE-O-CATALOGO — sonda da seção 6 do x_1.
+# Executar via manage.py shell no tenant do acervo, com role de leitura.
+# Seleção do tenant de referência: bin/sonda_frota.sh:45.
+# Consultas ORM e agregação em memória.
+
+from collections import Counter, defaultdict
+from datetime import timedelta
+from functools import lru_cache
+from types import SimpleNamespace
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from colaboradores.models import Empresa
+from escala.models import CelulaDia
+from folha.export import competencia_entregue
+from folha.models import ExportacaoDominio, anotar_vigencia
+from ponto.catalogo.ausencias import ABONA, DESCONTA, SUPRIME
+from ponto.janelas import janela_atual, janela_fechamento
+from ponto.models import Ausencia, FechamentoMensal, TipoAusencia
+from ponto.services.cartorio import REGRA_VERSOES, versao_para
+from ponto.turnos import cobre_parte_do_dia, dias_da_ausencia
+
+
+# Horizonte da v6 previsto no anexo x_1, seção 2.
+# Nesta cópia, a v5 tem exatamente esse horizonte.
+# app/ponto/services/cartorio.py:161-164,284-303
+HORIZONTE_V6 = "2026-11"
+
+EFEITOS_VALIDOS = {ABONA, DESCONTA, SUPRIME}
+ESTADOS = tuple(dict(Ausencia.STATUS_CHOICES)) + ("outros",)
+UM_DIA = timedelta(days=1)
+
+
+def medidas(linhas):
+    return (
+        f"ausencias={len({r[0] for r in linhas})} "
+        f"colaboradores={len({r[1] for r in linhas})}"
+    )
+
+
+def detalhar(linhas):
+    por_estado = defaultdict(list)
+    por_tipo = defaultdict(list)
+    por_tipo_estado = defaultdict(list)
+
+    for linha in linhas:
+        _, _, tipo, estado, _ = linha
+        por_estado[estado].append(linha)
+        por_tipo[tipo].append(linha)
+        por_tipo_estado[tipo, estado].append(linha)
+
+    for estado in ESTADOS:
+        print(f"  estado={estado} {medidas(por_estado[estado])}")
+
+    for tipo in sorted(por_tipo):
+        print(f"  tipo={tipo!r} {medidas(por_tipo[tipo])}")
+        for estado in ESTADOS:
+            print(
+                f"    estado={estado} "
+                f"{medidas(por_tipo_estado[tipo, estado])}"
+            )
+
+
+def imprimir_quadros(escopo, competencias, empresas_por_comp):
+    print(f"\nQUADROS A/B/C/UNIAO — {escopo}")
+    print("Universo: ausencias de todos os estados com dia ocupado na janela.")
+    print("A: codigo ausente do cadastro ativo.")
+    print("B: SUPRIME ativo e cobertura efetivamente parcial.")
+    print("C: efeito fora das tres escolhas, incluindo efeito ausente.")
+    print("UNIAO: ausencia distinta que pertence a A, B ou C.")
+
+    for comp in sorted(competencias):
+        universo = competencias[comp]
+
+        print(
+            f"\ncompetencia={comp} "
+            f"empresas={empresas_por_comp[comp]} "
+            f"total_lido_na_competencia={len(universo)} "
+            f"{medidas(universo)}"
+        )
+
+        for quadro in ("A", "B", "C", "UNIAO"):
+            if quadro == "UNIAO":
+                selecionadas = [r for r in universo if r[4]]
+            else:
+                selecionadas = [r for r in universo if quadro in r[4]]
+
+            print(f"quadro={quadro} {medidas(selecionadas)}")
+            detalhar(selecionadas)
+
+            if quadro == "C":
+                com_cadastro = [
+                    r for r in selecionadas if "A" not in r[4]
+                ]
+                print(f"  C_com_cadastro_ativo {medidas(com_cadastro)}")
+
+
+def sondar():
+    declaracoes = dict(REGRA_VERSOES)
+
+    if declaracoes.get(6) == HORIZONTE_V6:
+        limiar_versao = 6
+    elif (
+        declaracoes.get(5) == HORIZONTE_V6
+        and max(declaracoes, default=0) == 5
+    ):
+        # A autoridade real da v5 identifica o mesmo alcance temporal
+        # da v6 proposta, pela igualdade dos horizontes.
+        limiar_versao = 5
+    else:
+        raise RuntimeError("Declaracao de horizontes diferente da conferida.")
+
+    # app/colaboradores/models.py:40-46
+    empresas = {
+        e.pk: e
+        for e in Empresa.objects.order_by().only(
+            "pk", "dia_inicio_competencia"
+        )
+    }
+
+    # app/ponto/models.py:576-613
+    tipos = list(
+        TipoAusencia.objects.order_by().values_list(
+            "codigo", "efeito", "parcial", "ativo"
+        )
+    )
+
+    ativos = {
+        codigo: (efeito, parcial)
+        for codigo, efeito, parcial, ativo in tipos
+        if ativo
+    }
+
+    parciais = {
+        codigo
+        for codigo, (_, parcial) in ativos.items()
+        if parcial
+    }
+
+    # app/ponto/models.py:748-760,814
+    ausencias = list(
+        Ausencia.objects.order_by().values_list(
+            "pk",
+            "colaborador_id",
+            "colaborador__empresa_id",
+            "tipo",
+            "data",
+            "data_fim",
+            "minutos",
+            "status",
+        )
+    )
+
+    # app/escala/models.py:1839-1843
+    # app/colaboradores/models.py:321
+    celulas = list(
+        CelulaDia.objects.order_by().values_list(
+            "colaborador_id", "colaborador__empresa_id", "data"
+        )
+    )
+
+    # app/folha/models.py:120-137,192-226
+    exportacoes = list(
+        ExportacaoDominio.objects.order_by().only(
+            "pk", "empresa_id", "mes", "ano", "invalidada_em"
+        )
+    )
+
+    exportacoes_por_tripla = defaultdict(list)
+    for registro in anotar_vigencia(exportacoes):
+        chave = (registro.empresa_id, registro.mes, registro.ano)
+        exportacoes_por_tripla[chave].append(registro)
+
+    # Fechamentos existentes também delimitam o acervo observado.
+    # O status do fechamento não participa do juiz de entrega.
+    # app/ponto/models.py:403-415; app/folha/export.py:668-706
+    fechamentos = set(
+        FechamentoMensal.objects.order_by().values_list(
+            "colaborador__empresa_id", "mes", "ano"
+        ).distinct()
+    )
+
+    # Recorte finito por empresa, incluindo a competência corrente,
+    # datas de ausências, células, exportações e fechamentos existentes.
+    # Necessário porque dias_da_ausencia aceita fim indeterminado.
+    # app/ponto/turnos.py:2922-2936
+    hoje = timezone.localdate()
+    limites = {eid: [hoje, hoje] for eid in empresas}
+
+    def incluir_data(eid, data):
+        if data is not None:
+            limites[eid][0] = min(limites[eid][0], data)
+            limites[eid][1] = max(limites[eid][1], data)
+
+    for _, _, eid, _, data, data_fim, _, _ in ausencias:
+        incluir_data(eid, data)
+        incluir_data(eid, data_fim)
+
+    for _, eid, data in celulas:
+        incluir_data(eid, data)
+
+    for eid, mes, ano in set(exportacoes_por_tripla) | fechamentos:
+        ini, fim = janela_fechamento(mes, ano, empresas[eid])
+        incluir_data(eid, ini)
+        incluir_data(eid, fim)
+
+    # Índices exclusivamente internos.
+    @lru_cache(maxsize=None)
+    def tripla_do_dia(eid, data):
+        _, fim = janela_atual(data, empresas[eid])
+        return eid, fim.month, fim.year
+
+    def competencia(chave):
+        _, mes, ano = chave
+        return f"{ano:04d}-{mes:02d}"
+
+    quadros = {
+        "SEM_TXT_VIGENTE": defaultdict(list),
+        "ENTREGUE_ALCANCADA_V6": defaultdict(list),
+    }
+    empresas_por_comp = {
+        escopo: Counter() for escopo in quadros
+    }
+    janelas_por_empresa = defaultdict(list)
+    entregues_v6 = set()
+    total_janelas = 0
+    total_entregues = 0
+
+    # app/ponto/janelas.py:66-76
+    # app/folha/export.py:668-706
+    # app/ponto/services/cartorio.py:284-303
+    for eid, empresa in empresas.items():
+        primeira_data, ultima_data = limites[eid]
+        inicio, _ = janela_atual(primeira_data, empresa)
+
+        while inicio <= ultima_data:
+            chave = tripla_do_dia(eid, inicio)
+            _, mes, ano = chave
+            ini, fim = janela_fechamento(mes, ano, empresa)
+            comp = competencia(chave)
+            total_janelas += 1
+
+            entregue = competencia_entregue(
+                eid,
+                mes,
+                ano,
+                exportacoes=exportacoes_por_tripla.get(chave, ()),
+            )
+
+            escopo = None
+
+            if entregue:
+                total_entregues += 1
+                versao = versao_para(fim, empresa)
+                if versao is not None and versao >= limiar_versao:
+                    entregues_v6.add(chave)
+                    escopo = "ENTREGUE_ALCANCADA_V6"
+            else:
+                escopo = "SEM_TXT_VIGENTE"
+
+            if escopo is not None:
+                # Materializa também competências com zero ocorrências.
+                quadros[escopo][comp]
+                empresas_por_comp[escopo][comp] += 1
+                janelas_por_empresa[eid].append(
+                    (escopo, comp, ini, fim)
+                )
+
+            if fim >= ultima_data:
+                break
+
+            inicio = fim + UM_DIA
+
+    tipos_utilizados = Counter()
+
+    for pk, colab, eid, tipo, data, data_fim, minutos, status in ausencias:
+        tipos_utilizados[tipo] += 1
+
+        efeito, _ = ativos.get(tipo, (None, False))
+        marcas = set()
+
+        if tipo not in ativos:
+            marcas.add("A")
+
+        ausencia = SimpleNamespace(
+            tipo=tipo,
+            data=data,
+            data_fim=data_fim,
+            minutos=minutos,
+        )
+
+        # app/ponto/turnos.py:2673-2690
+        if efeito == SUPRIME and cobre_parte_do_dia(
+            ausencia, parciais=parciais
+        ):
+            marcas.add("B")
+
+        if efeito not in EFEITOS_VALIDOS:
+            marcas.add("C")
+
+        estado = status if status in ESTADOS else "outros"
+
+        for escopo, comp, ini, fim in janelas_por_empresa[eid]:
+            # Poda de candidatos por limites explícitos.
+            if data > fim:
+                continue
+            if data_fim is not None and data_fim < ini:
+                continue
+
+            # Autoridade da ocupação, inclusive ranges anteriores
+            # à competência e os legitimamente indeterminados.
+            # app/ponto/turnos.py:2922-2936
+            if dias_da_ausencia(tipo, data, data_fim, ini, fim):
+                quadros[escopo][comp].append(
+                    (pk, colab, tipo, estado, frozenset(marcas))
+                )
+
+    print("UNIVERSO GERAL — ACERVO LIDO")
+    print(f"empresas_lidas={len(empresas)}")
+    print(f"ausencias_lidas={len(ausencias)}")
+    print(f"colaboradores_com_ausencia={len({r[1] for r in ausencias})}")
+    print(f"tipos_lidos={len(tipos)} tipos_ativos={len(ativos)}")
+    print(f"celulas_lidas={len(celulas)}")
+    print(f"exportacoes_lidas={len(exportacoes)}")
+    print(f"triplas_de_fechamento_lidas={len(fechamentos)}")
+    print(f"janelas_empresa_competencia={total_janelas}")
+    print(f"janelas_entregues={total_entregues}")
+
+    todas_janelas = sorted(
+        competencia(tripla_do_dia(eid, data))
+        for eid, datas in limites.items()
+        for data in datas
+    )
+    if todas_janelas:
+        print(
+            f"primeira_competencia={todas_janelas[0]} "
+            f"ultima_competencia={todas_janelas[-1]}"
+        )
+
+    print("Recorte: acervo representado e competencia corrente.")
+    print("Ausencias sem fim: medidas ate o limite do acervo da empresa.")
+
+    imprimir_quadros(
+        "SEM_TXT_VIGENTE",
+        quadros["SEM_TXT_VIGENTE"],
+        empresas_por_comp["SEM_TXT_VIGENTE"],
+    )
+
+    # Quadro adicional de tipos, independentemente de referências.
+    # app/ponto/models.py:576-613
+    suprime_parcial = sorted(
+        codigo
+        for codigo, (efeito, parcial) in ativos.items()
+        if efeito == SUPRIME and parcial
+    )
+
+    print("\nQUADRO D — TIPOS ATIVOS SUPRIME COM FLAG PARCIAL")
+    print(
+        f"universo_tipos_lidos={len(tipos)} "
+        f"universo_tipos_ativos={len(ativos)} "
+        f"tipos_encontrados={len(suprime_parcial)}"
+    )
+
+    for codigo in suprime_parcial:
+        print(
+            f"tipo={codigo!r} "
+            f"ausencias_vinculadas_no_acervo={tipos_utilizados[codigo]}"
+        )
+
+    # Quadro E: todas as células das janelas entregues alcançadas.
+    celulas_por_comp = Counter()
+    colabs_por_comp = defaultdict(set)
+    empresas_entregues_por_comp = Counter(
+        competencia(chave) for chave in entregues_v6
+    )
+
+    for colab, eid, data in celulas:
+        chave = tripla_do_dia(eid, data)
+        if chave in entregues_v6:
+            comp = competencia(chave)
+            celulas_por_comp[comp] += 1
+            colabs_por_comp[comp].add(colab)
+
+    print("\nQUADRO E — COMPETENCIAS ENTREGUES ALCANCADAS PELA V6")
+    print(
+        f"horizonte={HORIZONTE_V6} "
+        f"versao_consultada={limiar_versao} "
+        f"universo_celulas_lidas={len(celulas)} "
+        f"universo_janelas_entregues={total_entregues} "
+        f"janelas_entregues_alcancadas={len(entregues_v6)} "
+        f"competencias_alcancadas={len(empresas_entregues_por_comp)}"
+    )
+
+    for comp in sorted(empresas_entregues_por_comp):
+        print(
+            f"competencia={comp} "
+            f"empresas_entregues={empresas_entregues_por_comp[comp]} "
+            f"celulas={celulas_por_comp[comp]} "
+            f"colaboradores={len(colabs_por_comp[comp])}"
+        )
+
+    # Acervo inválido nas entregues alcançadas, necessário para
+    # avaliar a condição de liberação da seção 6.
+    imprimir_quadros(
+        "ENTREGUE_ALCANCADA_V6",
+        quadros["ENTREGUE_ALCANCADA_V6"],
+        empresas_por_comp["ENTREGUE_ALCANCADA_V6"],
+    )
+
+
+# Transação PostgreSQL somente leitura, com fotografia consistente.
+# A role de leitura deve estar configurada na conexão do shell.
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+        )
+    sondar()
+```
+
+### Assinaturas conferidas
+
+| Autoridade | Assinatura | Onde |
+|---|---|---|
+| Ocupação | `dias_da_ausencia(tipo, data, data_fim, ini, fim)` | `app/ponto/turnos.py:2922-2936` |
+| Parcialidade efetiva | `cobre_parte_do_dia(a, parciais=None)` | `app/ponto/turnos.py:2673-2690` |
+| Janela | `janela_fechamento(mes, ano, empresa=None)` | `app/ponto/janelas.py:66-69` |
+| Entrega | `competencia_entregue(empresa_id, mes, ano, registro=False, *, exportacoes=None)` | `app/folha/export.py:668-706` |
+| Versão | `versao_para(data, empresa=None)` | `app/ponto/services/cartorio.py:284-303` |
+| Janela da data | `janela_atual(data, empresa=None)` | `app/ponto/janelas.py:72-75` |
+| Vigência em lote | `anotar_vigencia(regs)` | `app/folha/models.py:203-226` |
+
+**Decisões de recorte**
+
+- A v6 projetada tem o mesmo horizonte da v5 existente. A sonda verifica essa igualdade antes de consultar a autoridade real. `app/ponto/services/cartorio.py:161-164,284-303`.
+- C inclui efeito ausente. O subtotal `C_com_cadastro_ativo` permite identificar separadamente os efeitos inválidos efetivamente cadastrados. `app/ponto/catalogo/ausencias.py:294-295`.
+- Os quatro estados cadastrados aparecem separadamente, inclusive `aguardando_documento`. `app/ponto/models.py:706-709`.
+- Ausências indeterminadas são medidas até o limite finito do acervo observado. A autoridade conserva sua consulta ao catálogo vivo com cache. `app/ponto/turnos.py:2922-2936`, `app/ponto/catalogo/ausencias.py:257-281`.
+
+**[nao verificado]** Execução da sonda, role efetiva, resultados de produção, competências futuras além do recorte e quantidade efetivamente relavrada. A identidade Git independente também não pôde ser conferida na cópia fornecida.
 
 ## 19/12 12:06 · sessao bc606ba5f8eb · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -1240,16 +1687,4 @@ Recomendo decisão C, com validação no cadastro segundo MENOS-E-MAIS. A simple
 
 Nenhum teste executado ou arquivo alterado. [nao verificado]
 
-## 19/12 11:47 · sessao f43155102b0b · - · - · origem=Ronald (tmux)
-
-**Três falhas do x1**
-
-- **F7c — montagem.** A saída às 22h está a 60 minutos da borda das 21h. O modo duração exige distância superior a 90 minutos para reconhecer a pausa interna. Resultado: dois pares, 60+240=300 minutos. Para exercer a reserva F7c, montar E21/S22:31/E23:31/S03 e afirmar primeiro a geometria e a classe `EFEITO_RESERVADO_FATIA_1`. O legado reservado conserva T360, base financeira360 e HE0. A resposta legal do art. 71 §2 é T300, permanecendo pinada sua correção ampla. `app/ponto/tests/test_intervalo_regressoes_f17.py:108-116`, `app/ponto/turnos.py:393-436`, `app/ponto/juiz_batida.py:372-373,899-913`, `app/ponto/tests/test_o280_bateria_da_lei.py:2102-2126`. A execução da geometria corrigida está [nao verificado].
-
-- **Plantão — defeito de produção herdado, bloqueante pelo escopo D1.** P1440 e T1410 passaram. Atraso deveria ser 30 pela L-093. `MotorPlantao` chama `Motor12x36.calcular_periodo`, que termina sem chamar o escritor de pontualidade. Reutilizar `_julgar_pontualidade`, que já contempla bordas coincidentes mediante `turno_cruza_meia_noite`. HE0 decorre de 1410−1440, com mínimo indenizado histórico de 60. `app/ponto/motor_calculo_v2.py:3340-3370,4006-4009,2655-2669,2176-2187`, `app/escala/servico_jornada.py:104-111`, `app/docs/LEIS.md:113`, `CLAUDE.md:162-167`. O restante das assertivas e a execução independente na main estão [nao verificado].
-
-- **Teto temporal — montagem do relógio.** A fixture grava as batidas com relógio de 19/12 às 10h, antes de congelar 17/12 às 06:57. Cada gravação aciona o cartório pelo `post_save`, usando o instante corrente. Assim, a montagem já atravessou o encerramento que pretende testar. Construir a fixture sob o relógio correto, verificar zero perguntas às 06:57 e duas às 07:05, mantendo o controle do turno aberto. `app/ponto/tests/test_intervalo_regressoes_f17.py:22,48-50,175-193`, `app/ponto/signals.py:167-171,97-114`, `app/ponto/services/cartorio.py:2439-2448,1690-1701,1335-1342`, `app/ponto/turnos.py:2074-2091`.
-
-Arquivos da cura desses três grupos: `app/ponto/motor_calculo_v2.py:4006` e `app/ponto/tests/test_intervalo_regressoes_f17.py:108,175`. Nenhuma alteração realizada.
-
-_4998 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4999 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
