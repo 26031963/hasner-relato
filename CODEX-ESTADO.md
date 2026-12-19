@@ -1,7 +1,132 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 15:53** · publicado em **19/12/2026 15:54** (UTC-3)
+> Ultima resposta processada: **19/12/2026 15:56** · publicado em **19/12/2026 15:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 15:56 · sessao 9a630e77749a · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 10 | proximo: medir classes e recusas do item 2, corrigir o marco na origem | onde: app/chamados/juizes.py:2090
+
+## 1. Censo dos 21 itens
+
+A quarta coluna da sonda conta **pares distintos de colaborador e dia**, inclusive nos itens que percorrem perguntas, chamados e turnos. Os números abaixo são colaboradores/dias, respectivamente nas competências 10, 11 e 12. Fonte: `x_1_sonda.py`, função `marca` e impressão final.
+
+Apliquei o corte de dez colaboradores também às consultas históricas que continuam disponíveis. Para a competência fechada, dinheiro efetivamente errado permanece [nao verificado]. `CLAUDE.md:233–239`, `app/docs/LEIS.md:127`.
+
+| Item | 10 · 11 · 12 | O que foi medido, consequência e classificação |
+|---|---|---|
+| **1** | 0/0 · 89/1626 · 33/426 | **OBRA.** Dias com dono válido excluídos pelo piso visual da gaveta. A migração anterior consulta o dono diário somente depois de elevar o início da janela. O colaborador perde dias no calendário. Leitura pura. `app/ponto/services/espelho.py:43–49`, `app/colaboradores/services/drawer.py:110–124`. |
+| **2** | 151/992 · 115/678 · 45/181 | **OBRA.** Dias com pergunta de hora ou data/hora, sem marco explícito no chamado, cujo HH:MM esperado diverge. Inclui diferença entre template vivo e DNA congelado da célula. A referência alimenta classificação, aviso de implausibilidade e aceitação da resposta. Quantidade de respostas, recusas, batidas e valores financeiros alterados [nao verificado]. `app/chamados/juizes.py:2090–2118`, `app/escala/models.py:1245–1280`, `app/chamados/services/validacao.py:794–810`. |
+| **3** | 110/2361 · 84/1512 · 29/475 | **OBRA.** Dias sem `AgendaDia` superior em que muda trabalho/folga/indefinido ou horário inicial/final. A agenda semanal exibe essas respostas ao usuário. Sem escrita. `app/colaboradores/views.py:2354–2403`, `app/templates/colaboradores/partials/agenda_modal.html:118–135`. |
+| **4** | 0/0 · 0/0 · 0/0 | **NADA.** Comparação do resultado completo de `fatos_do_periodo`, restrita aos casos em que o vínculo ativo cobre as duas extremidades da janela. Nenhuma divergência nesse recorte. Equivalência geral [nao verificado]. `app/colaboradores/services/calendario.py:632–652`. |
+| **5** | 56/799 · 33/461 · 13/107 | **OBRA.** Dias com previsão positiva em que muda a presença da linha produzida por `apurar_colab`, devido ao veto da régua. A diferença chega à projeção `FuroDiario`, aos relatórios e à seleção de pessoas para cobrança. A porta grava ou apaga linhas. Quantidade de marcos e cobranças alterados [nao verificado]. `app/escala/services/furos_diarios.py:18–51`, `app/ponto/portas/celula.py:1877–1905`. |
+| **6** | 16/304 · 13/199 · 3/33 | **[nao verificado].** Compara existência do vínculo, rótulo da régua e previsão de trabalho em ativos sem apuração. São entradas da classificação mensal. Combinações divergentes podem terminar na mesma classe `sem_dia`. Quantidade de classes efetivamente erradas [nao verificado]. `app/escala/services/furos_diarios.py:240–340`. |
+| **7** | 168/1761 · 135/1338 · 106/566 | **[nao verificado].** Dias com batida e marcos diferentes da referência única do diagnóstico, ou diagnóstico inexistente. A sonda também alcança insuficiência de amostra e variação natural de horários. Mudança de mediana, deslocamento ou texto [nao verificado]. O diagnóstico pode alimentar uma causa e nota gravadas pelo flip automático. `app/chamados/services/desvio_escala.py:45–97`, `app/chamados/services/explicador.py:200–204`, `app/ponto/management/commands/flip_automatico.py:70–83`. |
+| **8** | 19/19 · 70/461 · 29/170 | **OBRA.** Dias sem turno fechado cuja pertinência à lista `dias_furo_antes` diverge. A lista de referência da troca está errada para os dias medidos. Sua contagem alimenta a frase apresentada e registrada no histórico quando ocorre a troca. As diferenças podem se compensar na contagem. Frases e atos efetivamente alterados [nao verificado]. `app/escala/services/impacto_troca.py:22–48`, `app/colaboradores/services/vinculo.py:168–176`, `app/colaboradores/services/vinculo.py:377–386`. |
+| **9** | 2/2 · 8/12 · 2/4 | **OBRA.** Dias de chamados vivos em que o PK do vínculo e o diagnóstico completo de `_completude` divergem. O detalhe exibido pode ficar errado. A decisão de reconciliar consulta núcleo e catálogo. `--apply` pode persistir o diagnóstico; o cron roda em alarme. Dez colaboradores distintos nas três competências, nove nas abertas. `app/ponto/management/commands/reconciliar_fantasmas.py:179–194`, `app/ponto/management/commands/reconciliar_fantasmas.py:229–300`, `app/config/crons.py:427`. |
+| **10** | 0/0 · 0/0 · 0/0 | **NADA.** Mede chamados vivos de intervalo cujo colaborador está em operação, sem ativo hoje, com dono no fato, premissa morta e condições de reconciliação satisfeitas. Zero casos. A apuração efetiva já lê a célula. `app/ponto/management/commands/detectar_intervalo_ausente.py:29–88`, `app/ponto/management/commands/detectar_intervalo_ausente.py:117–145`. |
+| **11** | 0/0 · 2/6 · 3/22 | **[nao verificado].** Divergência de PK do template em pessoas com suspeita na grade da competência. É comparação de objeto. A métrica real usa uma janela móvel de 31 dias e outros filtros. Quatro colaboradores distintos nas abertas. Mudança do resultado ou do snapshot [nao verificado]. `app/inteligencia/calculadores.py:319–345`, `app/inteligencia/metricas.py:36–57`. |
+| **12** | 130/1769 · 103/1129 · 38/309 | **NADA.** Dias com `FuroDiario` cujo multiconjunto de templates ativos difere do singleton do dono. Mede atribuição potencialmente errada ou multiplicada. O eixo template de `ranking()` carece de leitor de produção encontrado. As telas atuais usam `ranking_colabs`. Consumidores externos [nao verificado]. `app/escala/services/furos_diarios.py:116–158`, `app/relatorios/views.py:1704–1705`, `app/relatorios/views_pend.py:23–26`. |
+| **13** | 187/4567 · 111/2390 · 30/520 | **OBRA.** Replica em cada dia coberto a divergência de PK entre o vínculo da lista e a referência da competência. É comparação de objeto, mas a coluna exibe também a data de início, única por colaborador. Portanto pode apresentar início e escala incorretos. Sem escrita. `app/ponto/services/fechamento_lista.py:70–76`, `app/templates/ponto/_fech_linha.html:38–44`, `app/escala/models.py:1150–1151`. |
+| **14** | 12/36 · 9/28 · 6/11 | **OBRA.** Células geradas de trabalho cuja pertinência à lista de contradições com o template muda. Onze colaboradores distintos nas abertas. O comando publica contador e lista detalhada. Variação líquida do contador [nao verificado]. Sem escrita. `app/escala/management/commands/celulas_contra_o_template.py:25–41`, `app/escala/management/commands/celulas_contra_o_template.py:64–69`, `bin/placar_code.sh:261–263`. |
+| **15** | 47/682 · 31/411 · 13/104 | **[nao verificado].** Divergência na jornada declarada ou nos períodos calculados por célula. O alerta C2 exige pelo menos oito dias completos e média discrepante acima de 45 minutos. A sonda mede entradas, sem calcular novamente o alerta. Mudança de tela/PDF [nao verificado]. `app/escala/services/cadastro_realidade.py:270–325`, `app/escala/views.py:760–762`. |
+| **16** | 0/0 · 13/25 · 2/3 | **[nao verificado].** Observações de turnos curtos de fim de semana atribuíveis a outro template/posto ou sem contribuição. Quatorze colaboradores distintos nas abertas. O pareamento e a seleção dos vínculos elegíveis da função real diferem dos usados pela sonda. Mudança dos agregados publicados [nao verificado]. `app/escala/services/meio_periodo.py:152–223`, `app/api/views_mensageria.py:1390–1417`. |
+| **17** | 0/0 · 0/0 · 0/0 | **NADA.** Divergência booleana sobre override de fim de semana com jornada de até seis horas, em chamados vivos. Zero casos. O comando possui escrita auditada de fechamento quando executado com `--apply`. `app/ponto/management/commands/fechar_chamados_meio_periodo.py:60–115`. |
+| **18** | 14/416 · 9/207 · 1/25 | **OBRA.** Em pessoas com HE gravada, conta dias cobertos cujo ciclo difere da referência da competência. Quando a consulta filtra por ciclo, inclui ou exclui pessoas e suas horas dos totais apresentados. Dezoito colaboradores distintos nas três competências, nove nas abertas. Sem alteração das HE gravadas ou do TXT. `app/folha/services/ranking_he.py:130–159`, `app/api/views_mensageria.py:1645–1662`. |
+| **19** | 120/1573 · 88/988 · 35/316 | **[nao verificado].** Compara modalidade livre/fixa e intervalo declarado usados para alimentar o juiz de realizado. O contador real percorre todos os vínculos ativos. A sonda considera apenas o primeiro. A diferença efetiva em minutos, bordas e residual ata × juiz permanece [nao verificado]. Contador de leitura. `app/ponto/services/bordas_realizado.py:54–89`, `app/ponto/turnos.py:690–778`. |
+| **20** | 53/511 · 39/400 · 17/124 | **[nao verificado].** Dias com batidas em que quantidade/identidade dos templates ativos de duração diverge do dono do dia. Mede seleção de objetos e modalidade; a sonda sequer compara numericamente as bordas. Mudança da quantidade de pausas abaixo do piso [nao verificado]. Diagnóstico informativo na API de prontidão. `app/ponto/services/piso_intervalo.py:18–62`, `app/api/views_mensageria.py:286`. |
+| **90** | 290/2706 · 385/3694 · 455/4525 | **OBRA, pd1 em andamento.** Dias de perguntas em disputas abertas cujo colaborador está fora da visibilidade de pelo menos um usuário ativo. A rota entrega nome e link da gaveta a partir do coletor global. Exposição potencial comprovada pelo código; acessos efetivos [nao verificado]. Sem escrita. `app/colaboradores/views.py:3168–3183`, `app/chamados/relatorios_disputa.py:33–55`, `app/templates/colaboradores/partials/pendencias_disputa.html:9–11`. |
+
+Fonte numérica da tabela: `x_2_saida.txt:3–65`, conforme os respectivos blocos em `x_1_sonda.py`.
+
+## 2. Resultado da ENTRADA-DE-OBRA
+
+Pela regra de `CLAUDE.md:233–239`:
+
+- **OBRA — 10 itens:** 1, 2, 3, 5, 8, 9, 13, 14, 18 e 90.
+- **CORREÇÃO PEQUENA — 0 itens.**
+- **NADA — 4 itens:** 4, 10, 12 e 17.
+- **[nao verificado] — 7 itens:** 6, 7, 11, 15, 16, 19 e 20.
+
+Os itens 9 e 18 contam para o corte porque os chamados continuam vivos e a consulta histórica de HE continua disponível. Se o recorte fosse exclusivamente das competências abertas, ambos teriam nove colaboradores. `app/ponto/management/commands/reconciliar_fantasmas.py:140–194`, `app/api/views_mensageria.py:1645–1662`.
+
+Nos itens 2 e 8, a promoção deve-se à divergência medida no marco de referência e na pertinência à lista de furos, respectivamente. A repercussão nos resultados finais ainda precisa ser medida antes da construção. `app/chamados/juizes.py:2090–2118`, `app/escala/services/impacto_troca.py:37–48`, `CLAUDE.md:35–36`.
+
+**Dinheiro:** nenhum item da sonda demonstrou diferença em rubrica, valor gravado ou TXT. O item 2 tem caminho até a materialização de batida e recálculo do fechamento. O item 18 altera a consulta filtrada de HE. `app/chamados/services/validacao.py:794–825`, `app/folha/services/ranking_he.py:130–159`.
+
+## 3. Fatias por ordem de risco
+
+A autoridade comum é `vinculo_do_dia`, incluindo seu carregador em lote `vinculos_dos_dias`. O padrão existente é **Bitemporal data — vínculo do dia × vínculo de hoje**. `app/escala/alimentacao.py:240–299`, `app/escala/alimentacao.py:346–369`, `app/docs/GLOSSARIO.md:27`.
+
+| Ordem | Itens | Cura na origem e juiz existente |
+|---|---|---|
+| 1 — risco monetário indireto | **2** | `app/chamados/juizes.py:2090`. Consultar vínculo do dia do fato e seus marcos, preservando a precedência do marco explícito. Juíza `vinculo_do_dia` e leitor `EscalaColaborador.marcos_do_dia`. |
+| 2 — cobrança | **5** | `app/escala/services/furos_diarios.py:18`. Régua do dono de cada dia. Escrita pela porta existente `app/ponto/portas/celula.py:1877`. |
+| 3 — cobrança e troca | **8** | `app/escala/services/impacto_troca.py:35–48`. Lista de furos anteriores à troca pela vigência de cada dia. |
+| 4 — diagnóstico de cobrança | **9** | `app/ponto/management/commands/reconciliar_fantasmas.py:179`. Diagnóstico pelo vínculo do dia do fato. |
+| 5 — escopo de acesso | **90** | `app/colaboradores/views.py:3168`, `app/chamados/relatorios_disputa.py:33`. Juiz `get_colaboradores_visiveis`, `app/colaboradores/mixins.py:238`. Fatia pd1 já em recorte/verificação segundo `x_3_proximo.md:1–2`. |
+| 6 — consulta de HE | **18** | `app/folha/services/ranking_he.py:130`. Ler `vinculo_de_referencia` da competência, `app/ponto/services/fechamento.py:133`. |
+| 7 — tela do fechamento | **13** | `app/ponto/services/fechamento_lista.py:70`. Mesmo juiz da competência do item 18. |
+| 8 — calendário da gaveta | **1** | `app/ponto/services/espelho.py:17`, `app/colaboradores/services/drawer.py:110`. Corrigir o piso em função da cobertura de vigência da janela. |
+| 9 — agenda | **3** | `app/colaboradores/views.py:2354`. Escolher o vínculo por data, preservando a precedência de `AgendaDia`. |
+| 10 — contador | **14** | `app/escala/management/commands/celulas_contra_o_template.py:25`. Ler o vínculo do dia da célula. |
+
+O item 6 pertence à mesma origem do item 5 e pode integrar sua fatia mediante medição da classe real. O item 12 está no mesmo arquivo, com ausência de consumidor vivo identificado. `app/escala/services/furos_diarios.py:116–158`, `app/escala/services/furos_diarios.py:240–340`.
+
+## 4. Primeira fatia — marco esperado da resposta
+
+**Origem:** `app/chamados/juizes.py:2090`.
+
+**Testemunha:** `app/escala/alimentacao.py:240` e `app/escala/models.py:1245`.
+
+### Censo de leitores
+
+Os seguintes são os consumidores estáticos encontrados do marco, diretamente ou através de sua classificação.
+
+| Leitor | Consequência |
+|---|---|
+| `app/chamados/juizes.py:2138` | Delta, hora esperada, sinal e direção da resposta. |
+| `app/chamados/juizes.py:2244` | Classe da resposta para validação. |
+| `app/chamados/juizes.py:2265` | Implausibilidade. |
+| `app/chamados/templatetags/chamados_tags.py:35`, `app/chamados/templatetags/chamados_tags.py:194`, `app/chamados/templatetags/chamados_tags.py:226` | Aviso e frase apresentados nos cartões. |
+| `app/colaboradores/services/calendario.py:131` | Aviso na ação de validar horário. |
+| `app/api/views_mensageria.py:559` | Respostas na fila de validação da mensageria. |
+| `app/chamados/services/validacao.py:1328`, `app/chamados/services/validacao.py:1393` | Classificação e composição da fila de validação em lote. |
+| `app/chamados/services/validacao.py:1184`, `app/chamados/services/validacao.py:1205` | Seleção da classe A e releitura sob a trava. |
+| `app/chamados/management/commands/validar_classe_a.py:41` | Seleção do lote assinado por comando. |
+| `app/chamados/services/validacao.py:794` | Guarda de implausibilidade anterior à gravação. |
+| `app/chamados/services/materializacao.py:219` | Guarda da outra metade do intervalo. |
+
+A composição dos lotes também é consumida por `app/core/views_ia.py:140`, `app/core/views_ia.py:181`, `app/chamados/views_cobrar.py:279`, `app/chamados/views_cobrar.py:306` e `app/chamados/views_cobrar.py:371`.
+
+### Censo de escritores alcançados
+
+- A validação e seu carimbo passam por `app/chamados/services/validacao.py:705` e `app/chamados/services/validacao.py:165`, com registro da decisão em `app/chamados/models.py:5296`.
+- As entradas dessa porta incluem `app/chamados/services/acoes_disputa.py:21`, `app/chamados/services/acoes_disputa.py:440`, `app/api/foto_recebida.py:96`, `app/chamados/services/declaracao_texto.py:747`, `app/ponto/services/veredito_celula.py:310` e `app/chamados/management/commands/validar_classe_a.py:132`.
+- O materializador planta as batidas pela porta de registro. `app/chamados/services/materializacao.py:1685`, `app/chamados/services/materializacao.py:1809`, `app/ponto/registro_batida.py:171`.
+- A validação agenda recálculo pela data do fato. O escritor do fechamento é o serviço existente. `app/chamados/services/validacao.py:809–825`, `app/ponto/services/fechamento.py:2219`, `app/core/portas.py:505`.
+
+O censo acima está fechado para as referências estáticas encontradas na cópia. Chamadores externos ou indiretos por configuração dinâmica [nao verificado].
+
+### Casos RED pela regra
+
+Casos propostos, execução RED [nao verificado]. Regra de construção em `CLAUDE.md:11–25`, `CLAUDE.md:39–46`.
+
+1. **Troca de vínculo:** vínculo antigo com entrada às 07:00, novo com entrada às 13:00. Pergunta sobre dia válido do antigo deve receber 07:00. `app/escala/alimentacao.py:277–299`.
+2. **DNA congelado:** template editado após a geração da célula. O marco esperado deve vir do DNA daquele dia. `app/escala/models.py:1245–1280`.
+3. **Marco explícito:** chamado com marco próprio deve preservar essa referência, mesmo diante de vínculo e template divergentes. `app/chamados/juizes.py:2152–2156`.
+4. **Intervalos:** saída e volta devem consultar seus marcos respectivos. Exercitar inclusive a outra metade e a guarda de materialização. `app/chamados/juizes.py:2106–2116`, `app/chamados/services/materializacao.py:219–223`.
+5. **Vigência:** vínculo encerrado ainda válido no fato, vínculo futuro, sobreposição e geradora fora da vigência. Ausência de referência deve continuar produzindo `None`. `app/escala/alimentacao.py:277–299`, `app/chamados/juizes.py:2117–2118`.
+6. **Concordância dos leitores:** verificar esperado, delta, classe, frase, lote e recusa da porta, inclusive sob a trava. `app/chamados/juizes.py:2138–2185`, `app/chamados/services/validacao.py:1184–1208`.
+7. **Dinheiro e escrita:** medir repercussão real nas competências abertas, incluindo plantio, recusa e recálculo. Aplicar a proteção da competência exportada. `app/chamados/services/validacao.py:794–825`, `app/docs/LEIS.md:127`.
+
+### Perguntas de lei: 0
+
+A L-002 determina a leitura da autoridade única. A juíza existente resolve a vigência e a célula fornece os marcos congelados. A precedência do marco explícito e as regras de classificação já existem. `app/docs/LEIS.md:60`, `app/escala/alimentacao.py:240–299`, `app/escala/models.py:1245–1280`, `app/chamados/juizes.py:2138–2156`.
+
+**Próximo passo da fatia:** medir nas perguntas efetivamente respondidas a mudança de classe, implausibilidade, elegibilidade de lote e possibilidade de materialização. Os 115/678 e 45/181 das abertas medem a referência divergente. O impacto desses consumidores permanece [nao verificado].
+
+Nenhum arquivo foi criado, editado ou apagado. Leitura realizada na cópia indicada; confirmação independente do hash por metadados Git [nao verificado].
 
 ## 19/12 15:53 · sessao 8d116265da95 · - · - · origem=Ronald (tmux)
 
@@ -1545,442 +1670,4 @@ A autorização necessária abrange os leitores existentes em `app/chamados/juiz
 - REDs, suíte e mutantes [nao verificado]. [nao verificado]
 - Nenhuma execução Django.
 
-## 19/12 14:39 · sessao 0c26b5b12503 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar suite, RED-CERTO e mutantes | onde: app/folha/tests/test_competencia_ja_paga.py:55
-
-### Entrega
-
-- Cadastro com unicidade da marca ativa e preservação do histórico. `app/folha/models.py:77`
-- K10 individual e em lote, composto com K6. `app/folha/services/competencia_paga.py:12`
-- Marcação e desfazimento pelo admin, com responsável, motivo, trava da Empresa e trilha. `app/folha/admin.py:49`, `app/folha/services/competencia_paga.py:83`
-- Carga histórica até 08/2026, planejamento, aplicação e reversão por lote. `app/folha/management/commands/carregar_competencias_pagas.py:19`
-- Migração reversível preservando o cadastro físico. `app/folha/migrations/0014_competenciapagaforadosistema.py:7`
-- Entidade registrada no censo, com reconhecimento de escrita direta pelo admin. `app/core/portas.py:512`, `app/core/censo_escritas.py:609`
-
-**LEI-AKITA:** origem=`app/folha/services/competencia_paga.py:25`, testemunha=K6 + marca ativa, RED=`app/folha/tests/test_competencia_ja_paga.py:55`, quem-mais-le=`app/core/portas.py:78`, juízes novos=K10 autorizado em `app/docs/PROMPTS.md:2328`, padrão=juiz único.
-
-### RED-CERTO
-
-| Prova | Teste | [nao verificado]
-|---|---|
-| Admin, K10 e trilha | `app/folha/tests/test_competencia_ja_paga.py:55` |
-| TXT vigente, revogado e marca desfeita | `app/folha/tests/test_competencia_ja_paga.py:99` |
-| Lote e custo de consultas | `app/folha/tests/test_competencia_ja_paga.py:123` |
-| Janela da Empresa | `app/folha/tests/test_competencia_ja_paga.py:158` |
-| Holerite individual | `app/folha/tests/test_competencia_ja_paga.py:165` |
-| Unicidade e idempotência | `app/folha/tests/test_competencia_ja_paga.py:177` |
-| Motivo e responsável | `app/folha/tests/test_competencia_ja_paga.py:195` |
-| Trava, trilha e rollback | `app/folha/tests/test_competencia_ja_paga.py:212`, `:244` |
-| Carga, reversão e setembro integral | `app/folha/tests/test_competencia_ja_paga.py:257`, `:338` |
-| Migração 0014 | `app/folha/tests/test_competencia_ja_paga.py:375` |
-| Escrita direta pelo admin e carga | `app/folha/tests/test_chokepoint_folha_gate.py:89`, `:99`, `:122` |
-
-A tentativa de duplicata física exige escrita direta na fixture porque `marcar` devolve a marca ativa existente. `app/folha/services/competencia_paga.py:93`, `app/folha/tests/test_competencia_ja_paga.py:177`
-
-Conferência estática realizada nos nove arquivos. O censo identificou os dois sítios de escrita da entidade no serviço. `app/folha/services/competencia_paga.py:96`, `:122`
-
-**Suite, motivo do RED em execução, morte dos mutantes e preservação física na migração** [nao verificado]. Certificação reservada ao Code e ao opus verificador. [nao verificado]
-
-### Mutantes
-
-Blocos independentes, com aplicabilidade conferida na cópia. As mortes indicadas são esperadas [nao verificado].
-
-**M1 — Ignorar marca externa.** RED em `app/folha/tests/test_competencia_ja_paga.py:55`, `:99`, `:123`, `:165`.
-
-```diff
---- a/app/folha/services/competencia_paga.py
-+++ b/app/folha/services/competencia_paga.py
-@@ -47,6 +47,4 @@
-         if competencia_entregue(*tripla, exportacoes=exportacoes[tripla]):
-             fonte = 'exportacao'
--        elif tripla in marcas:
--            fonte = 'paga_fora_do_sistema'
-         resultado[tripla] = fonte if fontes else fonte is not None
-     return resultado
-```
-
-**M2 — Aceitar TXT revogado.** RED em `app/folha/tests/test_competencia_ja_paga.py:99`.
-
-```diff
---- a/app/folha/services/competencia_paga.py
-+++ b/app/folha/services/competencia_paga.py
-@@ -45,5 +45,5 @@
-     for tripla in chaves:
-         fonte = None
--        if competencia_entregue(*tripla, exportacoes=exportacoes[tripla]):
-+        if exportacoes[tripla]:
-             fonte = 'exportacao'
-         elif tripla in marcas:
-```
-
-**M3 — Aceitar marca desfeita.** RED em `app/folha/tests/test_competencia_ja_paga.py:99`, `:123`.
-
-```diff
---- a/app/folha/services/competencia_paga.py
-+++ b/app/folha/services/competencia_paga.py
-@@ -33,5 +33,5 @@
-         'ano__in': {ano for _, _, ano in chaves},
-     }
--    marcas = set(CompetenciaPagaForaDoSistema.objects.filter(**filtro, ativo=True)
-+    marcas = set(CompetenciaPagaForaDoSistema.objects.filter(**filtro)
-                  .values_list('empresa_id', 'mes', 'ano'))
-     exportacoes = defaultdict(list)
-```
-
-**M4 — Consultar K6 por tripla sem reaproveitar o lote.** RED em `app/folha/tests/test_competencia_ja_paga.py:123`.
-
-```diff
---- a/app/folha/services/competencia_paga.py
-+++ b/app/folha/services/competencia_paga.py
-@@ -45,5 +45,5 @@
-     for tripla in chaves:
-         fonte = None
--        if competencia_entregue(*tripla, exportacoes=exportacoes[tripla]):
-+        if competencia_entregue(*tripla):
-             fonte = 'exportacao'
-         elif tripla in marcas:
-```
-
-**M5 — Usar mês civil.** RED em `app/folha/tests/test_competencia_ja_paga.py:158`.
-
-```diff
---- a/app/folha/services/competencia_paga.py
-+++ b/app/folha/services/competencia_paga.py
-@@ -20,5 +20,5 @@
- 
-     _, fim = janela_atual(dia, empresa)
--    return _tripla(empresa, fim.month, fim.year)
-+    return _tripla(empresa, dia.month, dia.year)
- 
- 
-```
-
-**M6 — Gravar diretamente pelo admin.** RED em `app/folha/tests/test_chokepoint_folha_gate.py:60`.
-
-```diff
---- a/app/folha/admin.py
-+++ b/app/folha/admin.py
-@@ -55,2 +55,3 @@
-             obj.pk = registro.pk
-         obj.refresh_from_db()
-+        super().save_model(request, obj, form, change)
-```
-
-**M7 — Gravar diretamente pela carga.** RED em `app/folha/tests/test_chokepoint_folha_gate.py:60` e `app/folha/tests/test_competencia_ja_paga.py:257`.
-
-```diff
---- a/app/folha/management/commands/carregar_competencias_pagas.py
-+++ b/app/folha/management/commands/carregar_competencias_pagas.py
-@@ -95,5 +95,6 @@
-         self.stdout.write(f'Reversão: {arquivo}')
-         for empresa_id, mes, ano in triplas:
--            marcar(empresa_id, mes, ano, ator=ator, motivo=MOTIVO, carga_id=carga_id)
-+            CompetenciaPagaForaDoSistema.objects.create(empresa_id=empresa_id, mes=mes, ano=ano,
-+                                                          marcado_por=ator, motivo_marcacao=MOTIVO, carga_id=carga_id)
- 
-     def _reverter(self, pasta, arquivo, ator):
-@@ -124,3 +125,3 @@
-         if ator is not None:
-             for pk in registros:
--                desfazer(pk, ator=ator, motivo=f'Reversão da carga histórica ({arquivo.name}).')
-+                CompetenciaPagaForaDoSistema.objects.filter(pk=pk).update(ativo=False)
-```
-
-**M8 — Cegar o censo para o admin.** RED em `app/folha/tests/test_chokepoint_folha_gate.py:99`, `:122`.
-
-```diff
---- a/app/core/censo_escritas.py
-+++ b/app/core/censo_escritas.py
-@@ -590,7 +590,6 @@
-                 else:
-                     self._anotar(no, None, op, '%s.%s()' % (_texto(f.value), op))
--            elif op in ('save', 'save_model'):
--                if not self._escrita_do_admin(no, f, op) and op == 'save':
--                    self._variavel(no, f, op)
-+            elif op == 'save':
-+                self._variavel(no, f, op)
-             # a porta da projecao pode morar ABAIXO do chamador no mesmo models.py (a classe ainda nao foi visitada)
-             dono = self._modelo_de(f.value) or (f.value.id if isinstance(f.value, ast.Name)
-```
-
-**M9 — Retirar entidade da família.** RED em `app/folha/tests/test_chokepoint_folha_gate.py:68`, `:89`.
-
-```diff
---- a/app/core/portas.py
-+++ b/app/core/portas.py
-@@ -76,5 +76,4 @@
-     'EmpresaIntegracao': 'folha/export', 'CatalogoDominio': 'folha/export',
-     'RubricaCatalogo': 'folha/export', 'PerfilApuracao': 'folha/export',
--    'CompetenciaPagaForaDoSistema': 'folha/export',
-     # pauta
-     'Pauta': 'pauta', 'ContadorPauta': 'pauta',
-```
-
-**M10 — Dispensar motivo.** RED em `app/folha/tests/test_competencia_ja_paga.py:195`.
-
-```diff
---- a/app/folha/services/competencia_paga.py
-+++ b/app/folha/services/competencia_paga.py
-@@ -60,6 +60,4 @@
- def _motivo_obrigatorio(motivo):
-     motivo = (motivo or '').strip()
--    if not motivo:
--        raise ValueError('Informe o motivo da alteração.')
-     return motivo
- 
-```
-
-**M11 — Dispensar responsável.** RED em `app/folha/tests/test_competencia_ja_paga.py:195`.
-
-```diff
---- a/app/folha/services/competencia_paga.py
-+++ b/app/folha/services/competencia_paga.py
-@@ -87,6 +87,4 @@
-     date(ano, mes, 1)
-     motivo = _motivo_obrigatorio(motivo)
--    if getattr(ator, 'pk', None) is None:
--        raise ValueError('Informe o responsável pela marcação.')
-     travar_entrega(empresa_id)
-     chave = {'empresa_id': empresa_id, 'mes': mes, 'ano': ano}
-@@ -108,6 +106,4 @@
-     """Inativa a marca indicada, preservando atos posteriores da mesma tripla."""
-     motivo = _motivo_obrigatorio(motivo)
--    if getattr(ator, 'pk', None) is None:
--        raise ValueError('Informe o responsável pelo desfazimento.')
-     empresa_id = CompetenciaPagaForaDoSistema.objects.values_list('empresa_id', flat=True).get(pk=registro_id)
-     travar_entrega(empresa_id)
-```
-
-**M12 — Dispensar propagação da falha na trilha.** RED em `app/folha/tests/test_competencia_ja_paga.py:244`.
-
-```diff
---- a/app/folha/services/competencia_paga.py
-+++ b/app/folha/services/competencia_paga.py
-@@ -99,5 +99,5 @@
-     observ.evento(
-         'marcar_competencia_paga', type(registro).__name__, registro.pk, descricao=motivo,
--        antes={**chave, 'ativo': False}, depois=_foto(registro), ator=ator, estrito=True,
-+        antes={**chave, 'ativo': False}, depois=_foto(registro), ator=ator, estrito=False,
-     )
-     return registro
-@@ -123,5 +123,5 @@
-     observ.evento(
-         'desfazer_competencia_paga', type(registro).__name__, registro.pk, descricao=motivo,
--        antes=antes, depois=_foto(registro), ator=ator, estrito=True,
-+        antes=antes, depois=_foto(registro), ator=ator, estrito=False,
-     )
-     return registro
-```
-
-**M13 — Retirar trava da Empresa.** RED em `app/folha/tests/test_competencia_ja_paga.py:212`.
-
-```diff
---- a/app/folha/services/competencia_paga.py
-+++ b/app/folha/services/competencia_paga.py
-@@ -89,5 +89,4 @@
-     if getattr(ator, 'pk', None) is None:
-         raise ValueError('Informe o responsável pela marcação.')
--    travar_entrega(empresa_id)
-     chave = {'empresa_id': empresa_id, 'mes': mes, 'ano': ano}
-     registro = CompetenciaPagaForaDoSistema.objects.filter(**chave, ativo=True).first()
-@@ -111,5 +110,4 @@
-         raise ValueError('Informe o responsável pelo desfazimento.')
-     empresa_id = CompetenciaPagaForaDoSistema.objects.values_list('empresa_id', flat=True).get(pk=registro_id)
--    travar_entrega(empresa_id)
-     registro = CompetenciaPagaForaDoSistema.objects.get(pk=registro_id)
-     if not registro.ativo:
-```
-
-**M14 — Suprimir idempotência.** RED em `app/folha/tests/test_competencia_ja_paga.py:177`.
-
-```diff
---- a/app/folha/services/competencia_paga.py
-+++ b/app/folha/services/competencia_paga.py
-@@ -92,6 +92,4 @@
-     chave = {'empresa_id': empresa_id, 'mes': mes, 'ano': ano}
-     registro = CompetenciaPagaForaDoSistema.objects.filter(**chave, ativo=True).first()
--    if registro is not None:
--        return registro
-     registro = CompetenciaPagaForaDoSistema.objects.create(
-         **chave, marcado_por=ator, motivo_marcacao=motivo, carga_id=carga_id,
-@@ -113,6 +111,4 @@
-     travar_entrega(empresa_id)
-     registro = CompetenciaPagaForaDoSistema.objects.get(pk=registro_id)
--    if not registro.ativo:
--        return registro
-     antes = _foto(registro)
-     registro.ativo = False
-```
-
-**M15 — Permitir duplicata ativa física.** RED em `app/folha/tests/test_competencia_ja_paga.py:177`.
-
-```diff
---- a/app/folha/models.py
-+++ b/app/folha/models.py
-@@ -95,5 +95,5 @@
-         constraints = [
-             models.UniqueConstraint(
--                fields=('empresa', 'mes', 'ano'), condition=models.Q(ativo=True),
-+                fields=('empresa', 'mes', 'ano', 'id'), condition=models.Q(ativo=True),
-                 name='folha_competencia_paga_ativa_unica',
-             ),
---- a/app/folha/migrations/0014_competenciapagaforadosistema.py
-+++ b/app/folha/migrations/0014_competenciapagaforadosistema.py
-@@ -57,5 +57,5 @@
-                 'constraints': [
-                     models.UniqueConstraint(
--                        fields=('empresa', 'mes', 'ano'), condition=models.Q(ativo=True),
-+                        fields=('empresa', 'mes', 'ano', 'id'), condition=models.Q(ativo=True),
-                         name='folha_competencia_paga_ativa_unica',
-                     ),
-```
-
-**M16 — Incluir setembro na carga histórica.** RED em `app/folha/tests/test_competencia_ja_paga.py:257`, `:338`.
-
-```diff
---- a/app/folha/management/commands/carregar_competencias_pagas.py
-+++ b/app/folha/management/commands/carregar_competencias_pagas.py
-@@ -17,5 +17,5 @@
- 
- 
--LIMITE = date(2026, 9, 1)
-+LIMITE = date(2026, 10, 1)
- MOTIVO = 'Carga histórica de pagamento externo (complemento R4-E1PORTA de 16/11).'
- 
-```
-
-**M17 — Reverter marcas alheias ao lote.** RED em `app/folha/tests/test_competencia_ja_paga.py:257`.
-
-```diff
---- a/app/folha/management/commands/carregar_competencias_pagas.py
-+++ b/app/folha/management/commands/carregar_competencias_pagas.py
-@@ -110,5 +110,5 @@
-         if any(competencia >= LIMITE for competencia in competencias):
-             raise CommandError('A reversão histórica aceita competências anteriores a 09/2026.')
--        ativas = CompetenciaPagaForaDoSistema.objects.filter(carga_id=carga_id, ativo=True)
-+        ativas = CompetenciaPagaForaDoSistema.objects.filter(ativo=True)
-         if ator is not None:
-             empresas = ativas.order_by('empresa_id').values_list('empresa_id', flat=True).distinct()
-```
-
-**M18 — Reverter triplas ausentes do manifesto.** RED em `app/folha/tests/test_competencia_ja_paga.py:257`.
-
-```diff
---- a/app/folha/management/commands/carregar_competencias_pagas.py
-+++ b/app/folha/management/commands/carregar_competencias_pagas.py
-@@ -118,5 +118,4 @@
-             pk for pk, empresa_id, mes, ano in
-             ativas.order_by('empresa_id', 'ano', 'mes').values_list('pk', 'empresa_id', 'mes', 'ano')
--            if (empresa_id, mes, ano) in triplas
-         ]
-         modo = 'APPLY' if ator is not None else 'DRY'
-```
-
-**M19 — Permitir carga parcial na falha.** RED em `app/folha/tests/test_competencia_ja_paga.py:338`.
-
-```diff
---- a/app/folha/management/commands/carregar_competencias_pagas.py
-+++ b/app/folha/management/commands/carregar_competencias_pagas.py
-@@ -59,5 +59,4 @@
-         parser.add_argument('--reverter', metavar='JSON', help='Arquivo da carga em logs/ para planejar a reversão.')
- 
--    @transaction.atomic
-     def handle(self, *args, desde, apply, ator_id, reverter, **options):
-         if bool(desde) == bool(reverter):
-```
-
-**M20 — Destruir histórico na volta da migração.** RED em `app/folha/tests/test_competencia_ja_paga.py:375`.
-
-```diff
---- a/app/folha/migrations/0014_competenciapagaforadosistema.py
-+++ b/app/folha/migrations/0014_competenciapagaforadosistema.py
-@@ -15,5 +15,5 @@
-     def database_backwards(self, app_label, schema_editor, from_state, to_state):
-         # A volta retira o modelo do estado. Marcas e inativações continuam na tabela.
--        pass
-+        super().database_backwards(app_label, schema_editor, from_state, to_state)
- 
- 
-```
-
-**M21 — Recriar tabela preservada na reaplicação.** RED em `app/folha/tests/test_competencia_ja_paga.py:375`.
-
-```diff
---- a/app/folha/migrations/0014_competenciapagaforadosistema.py
-+++ b/app/folha/migrations/0014_competenciapagaforadosistema.py
-@@ -10,6 +10,5 @@
-     def database_forwards(self, app_label, schema_editor, from_state, to_state):
-         modelo = to_state.apps.get_model(app_label, self.name)
--        if modelo._meta.db_table not in schema_editor.connection.introspection.table_names():
--            super().database_forwards(app_label, schema_editor, from_state, to_state)
-+        super().database_forwards(app_label, schema_editor, from_state, to_state)
- 
-     def database_backwards(self, app_label, schema_editor, from_state, to_state):
-```
-
-**M22 — Permitir exclusão física pelo admin.** RED em `app/folha/tests/test_competencia_ja_paga.py:55`.
-
-```diff
---- a/app/folha/admin.py
-+++ b/app/folha/admin.py
-@@ -36,5 +36,5 @@
- 
-     def has_delete_permission(self, request, obj=None):
--        return False
-+        return super().has_delete_permission(request, obj)
- 
-     def render_change_form(self, request, context, add=False, change=False, form_url='', obj=None):
-```
-
-**M23 — Suprimir trilha.** RED em `app/folha/tests/test_competencia_ja_paga.py:55`, `:212`, `:244`.
-
-```diff
---- a/app/folha/services/competencia_paga.py
-+++ b/app/folha/services/competencia_paga.py
-@@ -97,8 +97,4 @@
-         **chave, marcado_por=ator, motivo_marcacao=motivo, carga_id=carga_id,
-     )
--    observ.evento(
--        'marcar_competencia_paga', type(registro).__name__, registro.pk, descricao=motivo,
--        antes={**chave, 'ativo': False}, depois=_foto(registro), ator=ator, estrito=True,
--    )
-     return registro
- 
-@@ -121,7 +117,3 @@
-     registro.motivo_desfazimento = motivo
-     registro.save(update_fields=['ativo', 'desfeito_por', 'desfeito_em', 'motivo_desfazimento'])
--    observ.evento(
--        'desfazer_competencia_paga', type(registro).__name__, registro.pk, descricao=motivo,
--        antes=antes, depois=_foto(registro), ator=ator, estrito=True,
--    )
-     return registro
-```
-
-**M24 — Retirar serialização prévia do lote.** RED em `app/folha/tests/test_competencia_ja_paga.py:257`.
-
-```diff
---- a/app/folha/management/commands/carregar_competencias_pagas.py
-+++ b/app/folha/management/commands/carregar_competencias_pagas.py
-@@ -84,7 +84,4 @@
-             raise CommandError('A primeira competência precisa ser anterior a 09/2026.')
-         empresas = list(Empresa.objects.order_by('pk').values_list('pk', flat=True))
--        if apply:
--            for empresa_id in empresas:
--                travar_entrega(empresa_id)
-         triplas = _planejar(empresas, inicio)
-         self.stdout.write(f'{"APPLY" if apply else "DRY"}: {len(triplas)} marcas de {desde} a 2026-08.')
-@@ -111,8 +108,4 @@
-             raise CommandError('A reversão histórica aceita competências anteriores a 09/2026.')
-         ativas = CompetenciaPagaForaDoSistema.objects.filter(carga_id=carga_id, ativo=True)
--        if ator is not None:
--            empresas = ativas.order_by('empresa_id').values_list('empresa_id', flat=True).distinct()
--            for empresa_id in list(empresas):
--                travar_entrega(empresa_id)
-         registros = [
-             pk for pk, empresa_id, mes, ano in
-```
-
-O pouso continua condicionado à migração integral dos consumidores determinada pelo corte. `app/docs/PROMPTS.md:2328`
-
-_5073 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5074 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
