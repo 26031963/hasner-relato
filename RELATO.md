@@ -901,6 +901,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:59 colhido B3-SOLTA-INSTAVEL recorte_p9/r.rc (00:55 rc=0): controle OK, RED e 2 mutantes mortos pela assercao nova; volta_p9 rodando
 - 00:58 colhido ORFAS-VOLTOU verif_f5/r.rc (00:57 rc=0): 0 bloqueios, 3 itens de fila (filtro da auditoria sem a acao nova, autoria lida antes do savepoint, janela sem atomic externo); juncao a53b892e4 sobre a AVISO em inteira_j1, pouso_j1 armado
 - 00:58 superado ORFAS-VOLTOU inteira_f5/r.rc (00:58 rc=71): cancelada por mim (PRE-APROVADO-AMPLIA a), a arvore que pousa e a da juncao
+- 01:01 colhido PISTA-PESO volta_c7/r.rc (01:00 rc=71): VOLTA_INFRA, o selo test_b3_solta_sozinho.sh da main bateu no teto de 300 s com a carga da fabrica; nao e achado da c7
+- 01:01 colhido PISTA-PESO verif_c7/r.rc (01:00 rc=3): nao aberto, pela volta
+- 01:01 PUXA PISTA-PESO -> B3-SOLTA-INSTAVEL: a volta de toda obra que toca bin/ depende desse selo dentro do teto; volta_c8 armada, larga depois do pouso da B3 e da volta_a10 da ESMERIL
+- 01:03 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_f4k/r.rc (01:02 rc=0): 1 bloqueio (eram 3), a lista julga pelo vinculo gravado na foto e nao pelo que responde pelo dia; construtor_f4l cura os dois leitores da classe pelo vinculo_do_dia
+- 01:06 colhido APP-MENSAGENS-MSG-0 recorte_c5b/r.rc (01:05 rc=0): 11/11 mortos; com a c5, controle 306 OK e nenhum vivo; juncao 985ebbf36 sobre o comboio em volta_j1, que abre verificador e inteira juntos
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -13830,6 +13835,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 01:02:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e14dec9e3b (237 car., na trilha privada)
 
 **19/12 00:53:30 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:fb15bec5cd (59 car., na trilha privada)
 
