@@ -1,7 +1,116 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:48** · publicado em **19/12/2026 04:48** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:49** · publicado em **19/12/2026 04:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:49 · sessao 505750383689 · REGISTRO-LIMPO · leitura · origem=Code
+
+RESUMO: achado 5 arquivaveis | proximo: arquivar 5 e manter os restos de ORFAS e E4B | onde: app/docs/CORTES.md:745, app/docs/GRADE-MESTRA.md:765.
+
+Leitura da cópia indicada. Execução dos testes, logs externos, produção e confirmação independente do hash [nao verificado]. As provas abaixo são do código e das asserções existentes nos testes. [nao verificado]
+
+## 1. QUEIMA-ATE-1800
+
+Anexo BACKLOG.md:2168; cópia `app/docs/BACKLOG.md:2160`.
+
+| Item pedido | Estado | Prova |
+|---|---|---|
+| FERIADO-SEM-LIMITE | **FEITO** | Motor corrige a dobra e o vigia consulta o cálculo corrigido. `app/ponto/motor_calculo_v2.py:774`, `app/folha/porta_export.py:341`. Testes `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:172`, `:367`. |
+| E4d matriz e respostas de lei | **SUPERADO** | Aval E4D-MATRIZ-RESPOSTAS-2511 encaminhou à E4D-CONTRATO-ROTA-B. `app/docs/PROMPTS.md:2950`, `app/docs/BACKLOG.md:841`. Implementação e teste da reabertura em `app/chamados/views.py:1459`, `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:121`. |
+| DXG apply33 e col516 | **SUPERADO** | O despacho v11g passou à DXG-R1-RODA-2511, v11k. `app/docs/PROMPTS.md:2961`, `app/docs/BACKLOG.md:2153`. Cura efetiva, rollback e apply [nao verificado]. |
+
+**Destino: ARQUIVA SUPERADA.** A ordem de abertura paralela foi absorvida pelas linhas das três obras. A pendência DXG permanece na sua linha própria. `app/docs/PROMPTS.md:2946`, `app/docs/BACKLOG.md:2142`, `:841`, `:2153`.
+
+## 2. GUARDA-LE-O-JUIZ
+
+Anexo BACKLOG.md:2175; cópia `app/docs/BACKLOG.md:2167`.
+
+- **SUPERADO — substituir cadastro manual pelo juiz das exportadas.** LEI-EXPORTADA-B-2511 e DINHEIRO-2-x-L113-2511 mantiveram a guarda nas competências cadastradas. Código `app/ponto/services/fechamento.py:39`, `:1867`, `:1932`. Aval `app/docs/PROMPTS.md:2957`, `:2958`. Lei `app/docs/LEIS.md:161`.
+- **SUPERADO — incluir 06/07/08.** O aval determina expressamente que essas competências não pousam na guarda. Outubro também saiu pelo GUARDA-10-B. O teste demonstra recálculo de outubro exportada sem chave de guarda. `app/docs/PROMPTS.md:2957`, `:2967`, `app/ponto/tests/test_guarda_10_b.py:152`.
+
+**Destino: ARQUIVA SUPERADA.** `app/docs/PROMPTS.md:2957`.
+
+## 3. ORFAS-VOLTOU
+
+Anexo BACKLOG.md:2255; cópia `app/docs/BACKLOG.md:2247`. O prefixo FATIA 2 NO AR e a fila ORFAS-FILA-DO-VERIFICADOR constam do anexo. Deploy informado [nao verificado].
+
+| Item pedido | Estado | Prova |
+|---|---|---|
+| Reatar pela porta existente | **FEITO** | `app/chamados/reconciliador.py:1890`, `app/chamados/services/disputa_emissao.py:490`. Teste `app/chamados/tests/test_reconciliar_pergunta_orfa.py:53`, `:114`. |
+| Trilha de nascimento e tentativa de reate | **FEITO** | `app/chamados/models.py:3690`, `app/chamados/services/disputa_emissao.py:492`. Teste `app/chamados/tests/test_emissao_reata_orfa.py:57`, `:123`, `:294`. Registro `app/docs/RELATO.md:10386`. |
+| Vigia da frota | **FEITO** | `app/chamados/reconciliador.py:1842`, `app/chamados/management/commands/reconciliar_chamados.py:113`. Teste `app/chamados/tests/test_selo_universo_reconciliador.py:70`. |
+| Publicação do contador | **ABERTO** | Fila VIGIA-ORFAS-NO-ESTADO, `app/docs/BACKLOG.md:2192`. |
+| Estancar a causa na emissão | **ABERTO** | Continua possível nascer com destino nulo. O teste admite permanência da órfã após tentativa. `app/chamados/models.py:3679`, `app/chamados/tests/test_emissao_reata_orfa.py:137`. |
+| Destino terminal e coerência pai/disputa | **ABERTO** | Existe tratamento da premissa morta, mas o teste preserva pergunta viva sem destino. `app/chamados/reconciliador.py:1968`, `app/chamados/tests/test_raiz_disputa_acervo.py:174`. Acervo pai/disputa em `app/docs/BACKLOG.md:2348`. |
+| Retenção do colaborador | **FEITO** | Regra de retenção implementada e testada. `app/folha/export.py:1096`, `app/folha/tests/test_classificar_export.py:55`. Aval `app/docs/PROMPTS.md:3197`. |
+| Layout TXT e casos sem porta | **SUPERADO** | CODIGO-DOMINIO-VALIDO, OS6 e RAIZ-DA-DISPUTA-17-SEM-PORTA. `app/docs/BACKLOG.md:2179`, `:2181`, `:2187`. |
+
+**Aceite ainda pendente:**
+
+- Queda dos 4.758 registros do anexo [nao verificado]. Função `app/chamados/reconciliador.py:1842`, `perguntas_orfas_reatavies`.
+- Validação das perguntas 72012 a 72015 na tela [nao verificado]. Função `app/chamados/services/fio.py:380`, `pode_validar_pergunta_no_fio`. Caminho testado em `app/chamados/tests/test_raiz_disputa_acervo.py:133`.
+- DIFF de dinheiro [nao verificado]. Funções `app/folha/services/vigia_txt.py:120`, `diff_de_linhas`, e `app/folha/export.py:802`, `montar_linhas_export`.
+
+**Destino: ABERTA COM RESTO.**
+
+Estancar nascimento sem destino, destinar estoque, alinhar pai/disputa, publicar vigia e provar queda, validação dos quatro casos e DIFF.
+
+`app/docs/CORTES.md:745`, `app/docs/BACKLOG.md:2192`.
+
+## 4. E4C-F5-FILA-OPUS
+
+Anexo BACKLOG.md:2474; cópia `app/docs/BACKLOG.md:2465`.
+
+| Item pedido | Estado | Código e teste | [nao verificado]
+|---|---|---|
+| Unificar três fontes de respondida | **FEITO** | `app/chamados/models.py:5150`, `:4450`, `app/chamados/services/pergunta_no_app.py:106`, `app/chamados/services/fio.py:240`. Testes `app/chamados/tests/test_e4c_f5_voltaA_sitios.py:45`, `test_e4c_f5_opus_models.py:88`. |
+| Iterator no vigia | **FEITO** | `app/chamados/services/vigia_texto_resposta.py:11`. Teste `app/chamados/tests/test_e4c_f5_contador_texto.py:89`. |
+| Contador sem leitor | **FEITO** | Retirado de `app/chamados/management/commands/vigiar_fio_morto.py:294`. Teste `app/chamados/tests/test_e4c_f5_contador_texto.py:55`. |
+| Selo dependente do nome `p` | **FEITO** | Selo deriva parâmetro e alvo. Mutantes de renomeação em `app/chamados/tests/test_e4c_f5_volta1_leem_o_ato.py:155`, `:222`, `:232`. |
+| Casefold | **FEITO** | Comparação literal em `app/chamados/services/vigia_texto_resposta.py:21`. Teste `app/chamados/tests/test_e4c_f5_contador_texto.py:52`. |
+
+Registros complementares em `app/docs/RELATO.md:11852`, `:11982`, `:13205`, `app/docs/RELATO-ARQUIVO.md:44490`.
+
+**Destino: ARQUIVA FEITA.**
+
+## 5. FIO-E0-V4-E4B
+
+Anexo BACKLOG.md:2603; cópia `app/docs/BACKLOG.md:2594`.
+
+- **FEITO — backfill pela porta canônica e append-only.** Código `app/chamados/management/commands/backfill_fio_morto_e4b.py:79`, `:202`, `:241`. Testes `app/chamados/tests/test_e4_backfill.py:117`, `:167`, `app/chamados/tests/test_e4_passivo.py:57`.
+- **FEITO — DRY padrão, competência, DIFF e lista de exportadas.** Código `app/chamados/management/commands/backfill_fio_morto_e4b.py:358`, `:435`, `:594`, `:646`. Teste `app/chamados/tests/test_e4b_classe_e_memoria.py:733`. Ordem executada em produção [nao verificado].
+- **SUPERADO — divergência tarefa/vigia de 116+112.** E3-TROCA-PELO-DIFF. Vigia consulta a tarefa em `app/chamados/services/vigia_fio.py:644`. Teste `app/chamados/tests/test_e3_leitores_c17_chamadores.py:174`. Aval `app/docs/PROMPTS.md:2078`.
+- **SUPERADO — lei dos 42+3 sem porta.** E4B-CLASSE-E-ALCANCE. `app/docs/PROMPTS.md:2075`, `app/chamados/services/disputa_emissao.py:2102`, `app/chamados/tests/test_e4_passivo.py:74`.
+- **ABERTO — itens 18–19.** Permanecem expressamente no fim do programa. `app/docs/PROMPTS.md:2141`, `:2320`, `:2326`, `app/docs/GRADE-MESTRA.md:765`. Apply dos 24 condicionado à COMP-PAGA, `app/docs/BACKLOG.md:2411`. Execução, push e números atuais [nao verificado].
+
+**Destino: ABERTA COM RESTO.**
+
+Itens 18–19: DIFF das exportadas, autorização ! e apply/recálculo.
+
+`app/docs/GRADE-MESTRA.md:765`, `app/docs/PROMPTS.md:2320`.
+
+## 6. GRADE-MESTRA
+
+Anexo BACKLOG.md:2659; cópia `app/docs/BACKLOG.md:2650`.
+
+- **FEITO — grade por obra, nove casas, contagem, complementos e obsoletas.** `app/docs/GRADE-MESTRA.md:1`, `:574`, `:1608`. Gerador `bin/placar_grade.py:32`, `:415`, `:443`. Teste `bin/tests/test_grade_fonte_em_dados.py:146`.
+- **SUPERADO — Markdown como fonte e ausência de montador.** Aval GRADE-FONTE-EM-DADOS tornou o JSON a fonte e o Markdown uma projeção. `app/docs/PROMPTS.md:3495`, `:3551`, `app/docs/GRADE-MESTRA.json:3`, `bin/placar_grade.py:520`.
+- **FEITO — escritor único do PLACAR e cabeçalho, selo e publicação.** `bin/placar_grade.py:520`, `:722`, `bin/relato.sh:114`, `:224`. Testes `bin/tests/test_placar_grade.sh:8`, `bin/tests/test_grade_fonte_em_dados.py:289`.
+- **FEITO — estrutura da segunda passada e manutenção prevista pela L-106.** `app/docs/GRADE-MESTRA.md:7`, `app/docs/LEIS.md:134`. Amostras históricas, publicação externa e cumprimento em cada commit [nao verificado].
+
+**Destino: ARQUIVA FEITA.** A entrega material existe na forma aprovada pela GRADE-FONTE-EM-DADOS. `bin/placar_grade.py:520`, `bin/tests/test_grade_fonte_em_dados.py:146`.
+
+## 7. E3-10-CURA-NO-ESCRITOR
+
+Anexo BACKLOG.md:2661; cópia `app/docs/BACKLOG.md:2652`.
+
+- **SUPERADO — censo do escritor pela trilha.** O registro da apuração encaminhou a cura às duas portas candidatas, `_nascer` e `responder_automaticamente`. `app/docs/RELATO-ARQUIVO.md:46486`. Atribuição individual das 143 perguntas [nao verificado].
+- **FEITO — cura nas portas.** Ambas recusam o par ilegal através de `recusa_par_ilegal`. `app/chamados/models.py:3492`, `app/chamados/services/disputa_emissao.py:1910`, `app/chamados/services/fio.py:2075`. REDs em `app/chamados/tests/test_e3_10_cura_no_escritor.py:55`, `:96`, `:162`. Selo de escritores com mutantes em `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:261`. Resultado histórico dos mutantes M1–M3 [nao verificado].
+- **FEITO — respostas_sem_veredito consulta o predicado vigente.** Delega a `pergunta_respondida` da L-130. `app/chamados/models.py:2103`, `app/chamados/juizes.py:1745`. Teste `app/chamados/tests/test_e3_10_cura_no_escritor.py:127`.
+- **SUPERADO — 142 passivas na lista do admin sem zerar carimbo.** L-130 e F5-L1-VALE-L130-1811 determinam pendência no app para instante sem texto em disputa aberta. `app/docs/LEIS.md:153`, `app/docs/CORTES.md:649`. Código `app/chamados/services/pergunta_no_app.py:106`. Teste `app/chamados/tests/test_o261e_f5_alcance.py:184`.
+- **SUPERADO — tratamento do estoque pelo critério anterior.** L-130 define devolução com trilha das abertas e autorização própria para entregues. Porta `app/chamados/services/validacao.py:442`, comando `app/chamados/management/commands/estoque_l130_instante_sem_texto.py:31`, teste `app/chamados/tests/test_f1nova_b2_leitores.py:258`. Apply efetivo e situação atual de #22394 [nao verificado].
+
+**Destino: ARQUIVA SUPERADA.** Cura na origem implementada. O estoque segue o corte posterior L-130. `app/docs/LEIS.md:153`, `app/docs/CORTES.md:649`.
 
 ## 19/12 04:48 · sessao 91c211756336 · - · - · origem=Ronald (tmux)
 
@@ -2096,17 +2205,4 @@ Classificações, censo e matriz enviados ao agente principal.
 
 A correção cabe em `app/colaboradores/services/drawer.py` e `app/colaboradores/tests/test_drawer_caracterizacao.py:63`, com zero perguntas de lei. O censo, matriz e demais classificações foram encaminhados ao agente principal.
 
-## 19/12 04:03 · sessao 8f639251f88a · - · - · origem=Ronald (tmux)
-
-**Cura indicada, se continuar:** conciliar as duas exigências usando o registro de trava existente, com recusa barata prévia quando necessário.
-
-- Se C já está travado, classificar `_ex` diretamente sob essa trava. Preservar o atomic de `abrir` na costura, e o savepoint da c8 na emissão. O registro existente custa zero SQL. `app/chamados/services/trava_do_colaborador.py:32-62`, `app/chamados/models.py:998-1024`.
-- Se C está livre, conservar a leitura preliminar exclusivamente para recusas baratas. Quando o caminho prosseguir, tomar C em atomic e reler `_ex` antes de aplicar os vetos dependentes de `_costura_no_vivo`. A mesma forma de recusa prévia já existe. `app/chamados/reconciliador.py:726-733,1031-1033,1062-1068,1093-1124`.
-- Mover toda leitura para um atomic universal arrisca reprovar o teto 32 da órfã vetada. O teto 224 mede chamados criados antes da captura, por porta que já toma C. A batida real não garante uma transação compartilhada pelos receivers. `app/ponto/tests/test_selo_chokepoint_escrita.py:296,322,404-414,512-534`, `app/chamados/models.py:1157-1165`, `app/ponto/registro_batida.py:30-38,223-230`.
-- `_ctx_c2` pode provocar lavra com escrita, inclusive alcançar dedup no cartório. A possibilidade concreta da combinação específica com ata sem lâmpadas [nao verificado]. `app/chamados/reconciliador.py:880-903`, `app/ponto/services/cartorio.py:1893-1898,1957-1984,2426-2447`.
-
-**RED:** fechar B pela porta real de reconciliação em uma transação que retém C; iniciar C2 em segunda conexão; confirmar somente após observar a espera pelo SQL de trava. Exigir B terminal, T único vivo, pergunta intacta, zero transição de renascimento e zero ocorrência `renascido`. O mutante antecipa a classificação autorizadora para antes da trava, preservando o R1 anterior. `app/chamados/tests/test_emissao_reemite_c2.py:327-384,402-440`, `app/ponto/services/cartorio.py:1957-1984`, `app/chamados/models.py:1123-1126,1544-1547`.
-
-Cumprimento efetivo dos tetos 224 e 32 e execução do RED [nao verificado].
-
-_4805 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4806 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
