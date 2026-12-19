@@ -1,3 +1,5 @@
+PAREI: censo-PREVISTO-ZERADO-SEM-GUARDA | RESPONDIDA por brief corrigido (18/12 21:41, rotulos do censo no formato do juiz)
+
 RESPONDIDA por REARMA B3 PETREA-CODEX-1212-0945 (18/12 20:06:46 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! PETREA-CODEX-1212-0945 B3 | espera Ronald -- (18/12 20:04) autorizada pelo aval LIBERA-B3-PETREA-E-ABONO-1812-2005; falta so o rearme no terminal dele, porque o portao nao le a soltura pelo topo do RELATO nesta forma. Commit 416c4bc7e; o pouso sai sozinho assim que o rearme entrar.
 RESPONDIDA por REARMA B3 AVISO-ABONO-EM-DIA-TRABALHADO (18/12 20:06:46 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! AVISO-ABONO-EM-DIA-TRABALHADO B3 | espera Ronald -- (18/12 20:04) autorizada pelo aval LIBERA-B3-PETREA-E-ABONO-1812-2005; falta so o rearme no terminal dele, porque o portao nao le a soltura pelo topo do RELATO nesta forma. Commit 4ec74be05; a main ja andou depois da base dela, entao pede juncao refeita com inteira e leitura final novas.
 PAREI: censo-PISTA-PESO | RESPONDIDA por brief corrigido (18/12 19:39, escritores com arquivo:linha)
@@ -694,6 +696,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 20:56 colhido BECO-FIO-FECHADO-CELULA-ABERTA c69_ler/r.rc (20:53) rc=0: achado 2 -- origem _julgar_colab_corpo (cartorio.py:1506; supra_juiz.py:326: FURO_SEM_COBRANCA nasce sem consultar esta_desligado quando ha geradora vigente); cura pela porta esta_desligado no portao de furo sem batida de classificar_dia (dia > demissao e 0 batidas_apuraveis), RED celula 147016 (col970); sem canal comp 11 = 52/5/21 (78), comp 12 = 9/0/10 (19). DESPACHO O66 c70_sonda: censo A/B/C + col510 TXT -> Codex sonda na SOMBRA (envelope --sombra, chama o motor; logs/BECO-FIO-FECHADO-CELULA-ABERTA/c70_sonda).
 - 20:56 colhido UI-RESCISAO c1z3_red/r.rc (20:34) rc=0 sha 23d0223aa (recorte verde depois da cura do duble).
 - 20:59 UI-RESCISAO laudo_c1z3 gravado (opus final NOVO: REPROVA ACHADO arvore=40e0785de, LEI-AKITA 5): (1) app/r.md (artefato de volta) na arvore; (2) curas c1z/c1z2 de ponto/turnos.py sem RED Django vermelho pelo motivo certo (c1z_red nunca rodou; c1z2_red caiu por duble). B3 armado ate opus final NOVO com ERRO-BOBO. DESPACHO UI-RESCISAO c1z4: remover app/r.md -> Codex construtor (vaga, logs/UI-RESCISAO/c1z4) | c1z4_red: recorte na copia wt-red-c1z4-uirescisao = 23d0223aa com turnos.py de 0b876ba36 (base sem a cura) -> sessao (pista de teste, logs/UI-RESCISAO/c1z4_red); verde = c1z3_red. Depois: inteira_c1z4 -> opus final NOVO.
+- 21:40 colhido LIMPEZA-3-ORIGEM-1212-2010 construtor_s3/r.rc (21:39 rc=0): 3 arquivos, diff lido, 13 mordidas; commit a97ac294a na copia.
+- 21:40 DESPACHO LIMPEZA-3-ORIGEM-1212-2010: verif_s3 -> Codex
+- 21:40 colhido MOTOR-LE-O-TURNO diff_n1g/r.rc (21:37 rc=1): DIFF da volta n1g x main na sombra de hoje: 6 colabs, 40 dias, nenhum par nem composicao fora; rc=1 por 1 residuo, o colab 879: turno de 17/10 pago no dia 16/10 (decisao "nao"), 747 min de HE; a decisao autorizada esta no 17/10. Arvore ja superada pela n1h; mesmo defeito do bloqueio 2 do verif_n1g.
+- 21:40 colhido MOTOR-LE-O-TURNO censo_n1h/r.rc (21:38 rc=4): nenhum numero de frota; dois defeitos da sonda (memo do motor nao nascido; conversor de HH:MM contado como falha). Corrigida, controles B2 e B3 ok, relancada.
+- 21:40 colhido INTERVALO-PRE-ASSINALADO-CONTRATO pilha_28/r.rc (21:37 rc=0): as 28 falhas do controle sao da sonda: lampada acesa sem instante lida sem a guarda do juiz (juiz_batida.py:389). Corrigida e relancada (pilha_28b).
+- 21:40 colhido PREVISTO-ZERADO-SEM-GUARDA desenho_c14/r.rc (21:38 rc=0): DECIDIDO PELA LEI COMP11-SEM-TRAVA-1712-1845 + L-007 + LEI-AKITA 9: opcao C, guarda no escritor do mensal, sem trava de Empresa nas portas genericas | contestavel. 2 das 68 restantes sao defeito de producao (transferencia de desligado; recalculo, que e o B8 com dono proprio).
+- 21:40 DESPACHO PREVISTO-ZERADO-SEM-GUARDA: construtor_c15 -> Codex (fila de vaga)
 - 21:36 colhido PISTA-PESO prova_c3/r.rc (21:36 rc=0): selo 13/13 no controle e 6/6 mutantes (D1, D2, D3, D4, D5, D12) caindo no caso da regra; volta_c3 na fila atras da volta_p8b da B3 (mesmos nucleos).
 - 21:36 colhido PISTA-PESO construtor_c3/r.rc (21:34 rc=124): tempo esgotado ao gravar o laudo; inventario aceitou os 3 arquivos, laudo recuperado do registro da chamada; commit 19c71b7c7 na copia, prova propria (controle + 6 mutantes) em prova_c3.
 - 21:36 DESPACHO PISTA-PESO: verificador do pouso A -> Codex | prova do selo -> shell da sessao | PUXADA LIMPEZA-3-ORIGEM-1212-2010 -> vaga 2 (a BO-ROTULO segue na fila)
@@ -13573,6 +13582,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 21:40:53 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:721e7c858d (52 car., na trilha privada)
+
+**18/12 21:40:23 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:721e7c858d (52 car., na trilha privada)
 
 **18/12 20:52:35 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a01619126b (4678 car., na trilha privada)
 
