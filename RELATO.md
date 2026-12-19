@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald -- (19/12 11:03) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: MOTOR recorte_n2b, volta_n2b, verif_n2b e inteira_n2b, INTERVALO construtor_f16 e triagem_f15, ABONO recorte_a7, volta_a7, verif_a7 e inteira_a7, APP inteira_c19, OS6 alcance_q1, SELOS-LENTOS c1b2, ESMERIL a10 e PISTA-PESO c8
+PAREI: ! CLEAR | RESPONDIDA por Ronald (11:11, aval COLHE-AUTO) -- (19/12 11:03) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: MOTOR recorte_n2b, volta_n2b, verif_n2b e inteira_n2b, INTERVALO construtor_f16 e triagem_f15, ABONO recorte_a7, volta_a7, verif_a7 e inteira_a7, APP inteira_c19, OS6 alcance_q1, SELOS-LENTOS c1b2, ESMERIL a10 e PISTA-PESO c8
 PAREI: ! CLEAR | RESPONDIDA por Ronald (10:24, segue) -- (19/12 10:20) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: conferencia CAMINHO-DO-20-1912-1020, DIA desenho_a e desenho_b, OS6 q1, SELOS-LENTOS c1b2, MOTOR n1z, INTERVALO f15, ABONO a6, APP c19, ESMERIL a10 e PISTA-PESO c8
 PAREI: ! CLEAR | RESPONDIDA por MSG0-CASO-DE-ORIGEM-1912-0945 (o aval manda seguir a fila) -- (19/12 09:41) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: APP construtor_c18, INTERVALO contrato_f15, ABONO a5, MOTOR n1y, REGISTRO g1b, SELOS-LENTOS c1b, ESMERIL a10 e PISTA-PESO c8
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (09:37) -- (19/12 09:36) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: MOTOR n1y, ABONO a5, APP c17, REGISTRO g1b, SELOS-LENTOS c1b
@@ -1506,6 +1506,20 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 11:01 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: triagem_f15 (56 vermelhos por causa: regressao, gabarito, fixture ou catraca) -> Codex leitura
 - 11:03 colhido ABONO-LE-O-CATALOGO construtor_a7b/r.rc (11:02 rc=0): os 3 bloqueios da a6 curados, 10 arquivos, 7 casos RED; diff lido inteiro e commitado so na copia, 0d51db2b4
 - 11:03 DESPACHO ABONO-LE-O-CATALOGO: recorte_a7 (RED e 18 mutantes) e volta_a7 nas pistas -> sessao; verif_a7 -> Codex verificador com o recorte verde; a inteira_a7 abre com tudo verde; o pouso espera o comboio
+- 11:11 colhido APP-MENSAGENS-MSG-0 inteira_c19/r.rc (11:04 rc=0): suite inteira verde na 6e89789b9, 20942 testes
+- 11:11 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f16/r.rc (11:05 rc=0): diff lido inteiro, 2 arquivos, publicacao dos creditos dentro do escritor da dobra; commitado so na copia, f58d140c3; o retorno de _reapurar_he_das_parcelas ficou sem leitor e sai na f17 (L-111)
+- 11:11 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: recorte_f16 (controle, RED e 4 mutantes) nas pistas -> sessao; a f17 espera a triagem_f15
+- 11:11 DESPACHO APP-MENSAGENS-MSG-0: medida_c19 na sombra, dos 2 itens de fila do verif_c19 -> sessao, larga depois da volta_c1b2 da SELOS-LENTOS
+- 11:11 vagas de construtor: 2 livres, sem obra com construtor andavel: INTERVALO espera a triagem_f15; B3, ESMERIL, PISTA-PESO, PUBLICADOR, LIMPEZA-3 e EC141 esperam a SELOS-LENTOS; DIA e COMPETENCIA esperam o comboio
+- 11:13 colhido SELOS-LENTOS-CENSO-300 inteira_c1b2/r.rc (11:11 rc=3): nao abriu, a volta_c1b2 caiu so no test_suite_motivo (43 de 44 itens); causa = VOLTA_PORQUE vaza para o isolamento do selo, a mesma da volta_p8b, curada so na p9 da B3
+- 11:13 DECIDIDO (PARADA 5, RAIAS item 4) | contestavel: uma obra travava a outra (a c1b precisa da cura da p9, a p9 precisa do selo do censo da c1b); juncao j1 45593073e, as duas sobre a main, so bin/, sem arquivo em comum
+- 11:13 DESPACHO B3-SOLTA-INSTAVEL: verif_j1 -> Codex verificador; inteira_j1 na pista, volta_j1 na VM e mutantes_j1 -> sessao; verdes = opus final com APROVA-DIFF das duas obras e pouso unico
+- 11:13 colhido APP-MENSAGENS-MSG-0 medida_c19/r.rc (11:11 rc=0): item 1 alcanca 0 (nenhum envelope existe na base); item 2 expoe 171 justificativas pendentes de 57 colabs, sem dinheiro = saldo no BACKLOG com o pouso; segue o opus final
+- 11:14 DESPACHO APP-MENSAGENS-MSG-0: leitura final da c19 -> opus verificador
+- 11:14 aval MOTOR-VIRA-FATIA-DA-DIA-1912-1115 recebido; pelo texto dele, BACKLOG, ORDEM VIVA e CORTES so mudam depois da conferencia do Codex
+- 11:14 DESPACHO MOTOR-VIRA-FATIA-DA-DIA-1912-1115: conferencia do aval (fato de origem, destino dos casos, numeros, ordem) -> Codex verificador
+- 11:15 colhido B3-SOLTA-INSTAVEL inteira_j1/r.rc (11:13 rc=71): erro da sessao, app/staticfiles nasceu vazio na copia e a porta de montagem recusou; pasta tirada, so a inteira relancada
+- 11:15 colhido INTERVALO-PRE-ASSINALADO-CONTRATO triagem_f15/r.rc (11:10 rc=0): dos 56 vermelhos, 35 sao fixture, 17 gabarito pela regra, 3 catraca e 1 regressao; mais 1 regressao achada na leitura. R1: a f15 tira a pausa do previsto em classes que conservam o trabalhado (plantao 24 h: atraso de 30 min some). R2: dia cujo unico furo e a pausa por duracao fica retido no export, contra a L-033. As duas viram RED da f17
 - 09:41 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8: o passo de recomposicao quebraria (o repositorio recusa merge --squash com merge.ff=false); trocado por aplicar o diff em 3 vias e relancados, sem nada perdido. As duas juntam com a main sem conflito; o apply so roda na largada. Seguem esperando o pouso da B3-SOLTA-INSTAVEL.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
@@ -14436,6 +14450,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 11:14:59 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:a7ddf1b75c (1116 car., na trilha privada)
 
 **19/12 10:33:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8e5ca8310c (303 car., na trilha privada)
 
