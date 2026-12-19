@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:09** · publicado em **19/12/2026 13:09** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:13** · publicado em **19/12/2026 13:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:13 · sessao de0fa6e1d126 · - · - · origem=Ronald (tmux)
+
+**Migração — defeito de montagem do teste, com confirmação em execução pendente.** [nao verificado]
+
+- A fixture cadastra turno 19–07 com intervalo por duração de 60 minutos, sem horário nominal. A exclusão de S00/E01 deixa presença de 720 minutos, portanto desconto devido de 60, jornada líquida de 660 e duas perguntas escalares sem hora nominal. A regra L-032 e o corte INTERVALO-TURNO-CURTO preservam essa cobrança. `app/chamados/tests/test_plantio_noturno_mais1.py:48-56`, `app/escala/models.py:109,913-930`, `app/docs/LEIS.md:82`, `app/docs/CORTES.json:2675`, `app/ponto/juiz_batida.py:262-293,805-816`.
+- O novo sítio `app/ponto/services/cartorio.py:1704` exige a trava da entrega antes de publicar a ausência escalar. A fixture já travou o colaborador em `PerguntaDisputa.abrir`, dentro de `TestCase`, sem adquirir previamente a empresa. O registro permanece até o commit. A ordem invertida provoca adiamento da lavra e o callback somente julga fora do atomic. `app/chamados/tests/test_plantio_noturno_mais1.py:39,62-68`, `app/chamados/models.py:3501`, `app/chamados/services/trava_do_colaborador.py:32-84`, `app/ponto/services/cartorio.py:1055-1068,1409-1414,2463-2477,2518-2519,2549-2554`.
+- Assim, a hipótese causal é que o destino conserva a ata completa anterior, a resposta 19:00 concorda com a luz e C6 retorna morto. A contagem de carimbos fica zero e o comando aplica. O anexo prova o resultado do comando, mas a ata e o callback efetivos permanecem [nao verificado]. `app/chamados/juizes.py:1513-1579,1620-1630`, `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:477-501,250-275`.
+- O veto continua devido quando o destino acusa a pausa. A lei PERGUNTA-RESPONDIDA-E-MARCO-ACESO exige concordância da resposta com a luz e coerência do dia. `app/docs/PROMPTS.md:1442,1445`.
+- **F19:** editar `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:137-150`. Adquirir a trava da empresa pela porta existente antes de `super().setUp()`, exigir ata escalar e `FURO_PARCIAL` antes de migrar, preservar as assertivas de rollback. Mutante independente retira a aquisição antecipada da trava e deve falhar na precondição do RED. A ordem Empresa → Colaborador está escrita em `app/folha/export.py:583-603`. O selo de adiamento já existe em `app/ponto/tests/test_cartorio_adiamento.py:47-71`.
+
+O comando de produção e o juiz da vitalidade dispensam alterações para essa hipótese causal. O verde independente da main, a reprodução após a correção da montagem e a incidência em produção permanecem [nao verificado]. [nao verificado]
+
+## 19/12 13:11 · sessao 7ed23bb6adeb · - · - · origem=Ronald (tmux)
+
+**Dois vermelhos A6, uma regressão de produção.** O terceiro vermelho é uma lacuna no censo de chamadas do motor. `app/ponto/services/esmeril_espelho.py:197-212`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:146,274`.
+
+### A6
+
+- O primeiro controle diurno tem T300 − P240 = HE60 em cada um dos três dias. O controle noturno tem a mesma conta para E00:30/S05:30, pertencentes aos turnos de 03, 05 e 07/08. `app/ponto/tests/test_esmeril_espelho.py:89-90,154-168`.
+- O segundo teste tem quatro períodos, com HE60 em cada um, distribuídos em três dias. No primeiro dia, 420−360=60 e 180−120=60. Nos seguintes, 180−120=60. O duplicado não aumenta a quantidade de dias. `app/ponto/tests/test_esmeril_espelho.py:184-204`.
+- A célula de 08/08 está gravada pela fixture, mas fica fora do mapa de 03–07/08 entregue ao motor. As batidas de 08/08 entram. `app/ponto/tests/test_esmeril_espelho.py:104-114`, `app/ponto/services/esmeril_espelho.py:122,188-206`.
+- O contrato exige células completas. Chave ausente significa célula inexistente. Sem a célula de 08/08, a consulta do previsto pode responder zero, produzindo HE0 pelo limite financeiro igual à duração do trabalho. `app/escala/models.py:1226-1229,1252-1257`, `app/ponto/motor_calculo_v2.py:1436,1460-1462,2192-2204`.
+- A mesma carga incompleta afeta o pareamento e a leitura das atas. O resultado efetivo intermediário da fatia, inclusive eventual exceção absorvida em `:211`, permanece [nao verificado]. `app/ponto/motor_calculo_v2.py:666-676,979-994`, `app/ponto/services/fechamento.py:399-418`.
+
+O A6 continua agrupando HE em classes de dez minutos e exige três dias distintos. A assinatura desaparece quando a carga perde a terceira ocorrência. O teste continua válido. `app/ponto/services/esmeril_espelho.py:20,215-237`.
+
+### Produção e censo
+
+A apuração passou à porta `apurar_por_fatia`, que chama o motor real e compõe seus períodos. `app/ponto/services/esmeril_espelho.py:210`, `app/ponto/services/fechamento.py:413-430`.
+
+A migração da escolha da régua por janela para fatias tem autorização escrita em `app/docs/PROMPTS.md:30`. A definição de A6 permanece publicada em `app/ponto/services/esmeril_espelho.py:20`.
+
+O censo busca somente quatro nomes de chamadas. A nova porta fica invisível ao detector AST. A linha `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:113` precisa documentar a chamada transitiva, ampliando o reconhecimento em `:146`. Excluir a entrada esconderia a utilização do motor, cujo caminho continua ativo. `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:175-182,270-277`.
+
+A regressão chega à produção pelo cron e pela API individual, persistindo o falso negativo no retrato da frota. Bloqueia pelo PRINCÍPIO. A rubrica financeira gravada pertence a outra porta. `app/config/crons.py:694`, `app/api/views_mensageria.py:1825`, `app/ponto/services/esmeril_espelho.py:386-413,434-435`, `CLAUDE.md:162-167`.
+
+### F19, arquivos fechados deste grupo
+
+| Arquivo | Cura e prova |
+|---|---|
+| `app/ponto/services/esmeril_espelho.py:122,197-210` | Carregar pelo `celulas_do_periodo`, com `janela_com_pad`, a geometria completa. Derivar as células interiores para contar assinaturas. Alimentar a fatia e o motor com o mapa completo e as vigências correspondentes. `app/escala/alimentacao.py:54-78,165-188`, `app/ponto/turnos.py:1848-1861`. |
+| `app/ponto/tests/test_esmeril_espelho.py:119-168,184-204` | RED com testemunha do resultado real da fatia capturada antes de testar A6. Manter diurno, três dias noturnos e controle de dois dias. Mutante que restaura o mapa truncado e mutante que inclui células do pad na contagem do relatório. |
+| `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:113,146,246-274` | Atualizar a prova da chamada transitiva e reconhecer `apurar_por_fatia` inclusive por apelido. Mutante que retira esse nome das chamadas reconhecidas. |
+
+Os REDs e mutantes propostos ainda precisam de execução [nao verificado].
 
 ## 19/12 13:09 · sessao 425a7eb5881e · - · - · origem=Ronald (tmux)
 
@@ -1982,46 +2028,4 @@ with transaction.atomic():
 
 **[nao verificado]** Execução da sonda, role efetiva, resultados de produção, competências futuras além do recorte e quantidade efetivamente relavrada. A identidade Git independente também não pôde ser conferida na cópia fornecida.
 
-## 19/12 12:06 · sessao bc606ba5f8eb · APP-MENSAGENS-MSG-0 · construtor · origem=Code
-
-RESUMO: achado 1 | proximo: Code certificar R14 e mutante | onde: app/ponto/tests/test_envio_justificativa_unico.py:555.
-
-- O R14 exige exatamente uma disputa `disputa_supervisao`, com contexto `orfao_14h` de `DIA` e sem justificativa relacionada. `app/ponto/tests/test_envio_justificativa_unico.py:555-560`
-- O segundo envio fixa o PK da disputa. O terceiro exige igualdade da coleção completa de PKs. `app/ponto/tests/test_envio_justificativa_unico.py:561-564`
-- As demais asserções foram preservadas. Somente o arquivo de teste foi alterado. `app/ponto/tests/test_envio_justificativa_unico.py:531-564`
-
-**Mutante proposto [nao verificado]**
-
-Reemitir o chamado da disputa já existente a cada novo envio.
-
-```diff
---- a/app/ponto/signals.py
-+++ b/app/ponto/signals.py
-@@ -203,2 +203,10 @@
-+    from chamados.models import ChamadoColaborador
-+    disputa = ChamadoColaborador.objects.filter(
-+        colaborador=instance.colaborador,
-+        modulo_origem='disputa_supervisao',
-+        contexto_json__orfao_14h__data=instance.data_turno.isoformat(),
-+    ).first()
-     _julgar_dias(instance.colaborador, lambda: [instance.data_turno],
-                  usando_savepoint=using if rejeicao_dp else None, justificativa_id=instance.pk)
-+    if disputa is not None:
-+        disputa.pk = None
-+        ChamadoColaborador.objects.bulk_create([disputa])
-```
-
-Falha esperada no terceiro envio por duplicidade da disputa em `app/ponto/tests/test_envio_justificativa_unico.py:557` [nao verificado].
-
-**Verificação:** sintaxe Python e `git diff --check` passaram. R14, RED, mutante e suíte Django [nao verificado]. [nao verificado]
-
-## 19/12 12:05 · sessao 66c045f5574c · - · - · origem=Ronald (tmux)
-
-- `janela_fechamento(mes, ano, empresa=None)` e `janela_atual(data, empresa=None)` resolvem as competências usando a empresa carregada em lote. `app/ponto/janelas.py:48-76`.
-- `competencia_entregue(empresa_id, mes, ano, registro=False, *, exportacoes=None)` aceita exportações previamente anotadas e agrupadas por tripla. `app/folha/export.py:668-706`.
-- `anotar_vigencia(regs)` faz uma consulta em lote. Basta carregar `pk`, `empresa_id`, `mes`, `ano` e `invalidada_em`. `app/folha/models.py:120-137,192-226`.
-- `versao_para(data, empresa=None)` existe. A declaração termina na v5, com horizonte 2026-11. A v6 precisa da constante proposta no anexo. `app/ponto/services/cartorio.py:161-164,284-303`.
-- O universo finito recomendado abrange competências históricas e futuras representadas no acervo, incluindo a corrente. Ausências indefinidas são avaliadas até esse limite explícito, pois a autoridade aceita qualquer fim de janela. `app/ponto/turnos.py:2922-2938`. Competências futuras além do recorte [nao verificado].
-- A contagem de células por competência entregue usa `CelulaDia.colaborador_id`, `data` e a empresa do colaborador, carregados em lote. `app/escala/models.py:1839-1847`, `app/colaboradores/models.py:321`.
-
-_5016 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5018 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
