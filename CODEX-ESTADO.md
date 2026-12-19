@@ -1,7 +1,154 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 22:13** · publicado em **18/12/2026 22:13** (UTC-3)
+> Ultima resposta processada: **18/12/2026 22:14** · publicado em **18/12/2026 22:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 22:14 · sessao c1f151c4036d · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO e sessao rodar selo integral | onde: bin/disjuntor.py:2930
+
+## 1. Diff por função
+
+| Local | Alteração |
+|---|---|
+| `bin/disjuntor.py:2930` | `_b4_transicao` concentra a observação e a transição de estado sob a mesma trava nas duas portas. Remove somente `b4_para` quando desarmada. |
+| `bin/disjuntor.py:2958` | Recupera a observação e o AVISO quando o estado está indisponível. Confere `gravou` e registra a falha de desarme. |
+| `bin/disjuntor.py:2972` | `b4_decide` utiliza a transição comum e preserva a negativa do Agent com escada armada. |
+| `bin/disjuntor.py:2997` | `b4_stop` utiliza a mesma transição, com a guarda DIFF/apply e a autorização por handoff. |
+| `bin/tests/test_hook_stop_vivo.sh:51` | Confere a existência do hook após a escolha da cópia. |
+| `bin/tests/test_hook_stop_vivo.sh:59` | Exige RC 0 e decisão recém-gravada na trilha temporária. O silêncio exige `ALLOW fila 1 vazia`. |
+| `bin/tests/test_disjuntor.sh:747` | Rearme serial com reset absoluto fixo. |
+| `bin/tests/test_disjuntor.sh:767` | Testemunhas novas de concorrência, indisponibilidade, persistência e ilegibilidade. |
+| `bin/tests/test_disjuntor.sh:1017` | Fotografia adicional dos logs após o controle e testes de execução defeituosa do hook copiado. |
+| `bin/tests/test_disjuntor.sh:2623` | Mutantes adaptados ao redesenho e novas cobranças registradas no inventário. |
+
+O auxiliar `_b4_desarma` foi retirado. A transição usa o escritor existente `_com_estado`. `bin/disjuntor.py:367`, `:2930`.
+
+## 2. RED e cura
+
+Os casos foram executados com `python -B` e `PYTHONDONTWRITEBYTECODE=1`, extraindo as funções do selo candidato e utilizando cópias temporárias dos instrumentos.
+
+**Base:** 11 passaram e quatro falharam.
+
+**Cura:** 15 passaram.
+
+| Caso | RC base | RC cura | Referência |
+|---|---:|---:|---|
+| `escada_rearme_concorrente` | 1 | 0 | `bin/tests/test_disjuntor.sh:767` |
+| `escada_estado_indisponivel` | 1 | 0 | `bin/tests/test_disjuntor.sh:836` |
+| `escada_desarme_sem_gravar` | 1 | 0 | `bin/tests/test_disjuntor.sh:866` |
+| `escada_rearme_ilegivel` | 0 | 0 | `bin/tests/test_disjuntor.sh:914` |
+| `hook_stop_vivo_execucao` | 1 | 0 | `bin/tests/test_disjuntor.sh:1041` |
+| `hook_stop_vivo_isolado` | 0 | 0 | `bin/tests/test_disjuntor.sh:1017` |
+| `escada_rearme` | 0 | 0 | `bin/tests/test_disjuntor.sh:747` |
+| `escada_cota` | 0 | 0 | `bin/tests/test_disjuntor.sh:687` |
+| `escada_estado_sem_disparo` | 0 | 0 | `bin/tests/test_disjuntor.sh:954` |
+| `escada_leitura` | 0 | 0 | `bin/tests/test_disjuntor.sh:975` |
+| `escada_aviso_stop` | 0 | 0 | `bin/tests/test_disjuntor.sh:1003` |
+| `escada_aviso_precisao` | 0 | 0 | `bin/tests/test_disjuntor.sh:1011` |
+| `b4` | 0 | 0 | `bin/tests/test_disjuntor.sh:623` |
+| `b4_sem_freio` | 0 | 0 | `bin/tests/test_disjuntor.sh:1092` |
+| `escada_palavra` | 0 | 0 | `bin/tests/test_disjuntor.sh:673` |
+
+Saídas completas em [base.log](/tmp/tmp.tIZwwEjLUA/c4-prova/base.log) e [cura.log](/tmp/tmp.tIZwwEjLUA/c4-prova/cura.log).
+
+### Diagnósticos do RED
+
+**D2 — concorrência.** A base apresentou:
+
+```text
+Agent: disparo posterior apagado: {'sentinela': 42}
+Stop: disparo posterior apagado: {'sentinela': 42}
+```
+
+A sincronização utiliza eventos de leitura, contenção da trava e conclusão do Stop concorrente. `bin/tests/test_disjuntor.sh:767`.
+
+**D3 — estado indisponível e persistência.** A base apresentou:
+
+```text
+trava/80: Agent nao passou com AVISO novo [nao verificado]
+trava/ilegivel: Agent nao passou com AVISO novo [nao verificado]
+ilegivel/80: Agent nao passou com AVISO novo [nao verificado]
+ilegivel/ilegivel: Agent nao passou com AVISO novo [nao verificado]
+Agent: confirmacao da falha de desarme ausente
+Stop: confirmacao da falha de desarme ausente
+```
+
+A falha de persistência foi reproduzida por `PermissionError` injetado no `os.replace` do estado. A testemunha verifica os bytes conservados no disco, a linha de diagnóstico, a tentativa seguinte e a exigência de novo handoff. `bin/tests/test_disjuntor.sh:836`, `:866`.
+
+**D4 — RED já verde na base.** As cinco formas de ilegibilidade, partindo de disparo atendido, passaram também na base. A testemunha foi mantida e derruba os mutantes que condicionam o desarme à medida legível ou apagam as demais chaves. `bin/tests/test_disjuntor.sh:914`.
+
+**D5 — execução do selo.** A base aceitou os quatro hooks defeituosos com RC 0. Saída na cura:
+
+```text
+ausente: selo vermelho (rc=1)
+rc: selo vermelho (rc=1)
+sem_decisao: selo vermelho (rc=1)
+raiz_errada: selo vermelho (rc=1)
+CASO hook_stop_vivo_execucao rc=0
+```
+
+O controle com hook que efetivamente decide também passou. A testemunha de isolamento passou na base e na cura. `bin/tests/test_disjuntor.sh:1017`, `:1041`.
+
+## 3. Mutantes executados
+
+**37 mutantes, 37 casos vermelhos**, com âncoras encontradas e código mutado sintaticamente válido. [mutantes.log](/tmp/tmp.tIZwwEjLUA/c4-prova/mutantes.log).
+
+| Mutante e regra retirada | Caso que falhou | RC | Declaração |
+|---|---|---:|---|
+| `escada-observa-fora-trava` — observa antes da trava | `escada_rearme_concorrente` | 1 | `bin/tests/test_disjuntor.sh:2643` |
+| `escada-stop-desarma-medida-velha` — remove pela observação anterior | `escada_rearme_concorrente` | 1 | `bin/tests/test_disjuntor.sh:2650` |
+| `escada-aviso-apos-estado` — posterga AVISO para após operação falível | `escada_estado_indisponivel` | 1 | `bin/tests/test_disjuntor.sh:2658` |
+| `escada-descarte-gravou` — descarta confirmação da gravação | `escada_desarme_sem_gravar` | 1 | `bin/tests/test_disjuntor.sh:2670` |
+| `escada-so-desarma-legivel` — conserva disparo com cota ilegível | `escada_rearme_ilegivel` | 1 | `bin/tests/test_disjuntor.sh:2671` |
+| `escada-apaga-estado` — substitui `pop` por `clear` | `escada_rearme_ilegivel` | 1 | `bin/tests/test_disjuntor.sh:2672` |
+| `escada-cota-limiar-estrito` — troca `>=` por `>` | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2627` |
+| `escada-cota-igual` — troca `>=` por `==` | `escada_cota` | 20 | `bin/tests/test_disjuntor.sh:2632` |
+| `hook-stop-vivo-sem-rc` — descarta RC do hook | `hook_stop_vivo_execucao` | 1 | `bin/tests/test_disjuntor.sh:2677` |
+| `hook-stop-vivo-sem-trilha` — dispensa decisão na trilha | `hook_stop_vivo_execucao` | 1 | `bin/tests/test_disjuntor.sh:2678` |
+| `hook-stop-vivo-raiz-sem-base` — usa raiz julgada na fase sem base | `hook_stop_vivo_isolado` | 5 | `bin/tests/test_disjuntor.sh:2679` |
+| `hook-stop-vivo-copia-inexistente` — aponta para hook ausente | `hook_stop_vivo_isolado` | 5 | `bin/tests/test_disjuntor.sh:2676` |
+| `escada-stop-sem-guarda` — retira proteção DIFF/apply | `escada_cota` | 22 | `bin/tests/test_disjuntor.sh:2623` |
+| `escada-cota-limiar-99` — sobe limiar para 99 | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2626` |
+| `escada-cota-ilegivel-arma` — arma com medida ilegível | `escada_cota` | 14 | `bin/tests/test_disjuntor.sh:2628` |
+| `escada-cota-sem-ramo` — retira acionamento por cota | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2631` |
+| `escada-rearme-agent` — retira desarme do Agent | `escada_rearme` | 4 | `bin/tests/test_disjuntor.sh:2633` |
+| `escada-rearme-stop` — retira desarme do Stop | `escada_rearme` | 8 | `bin/tests/test_disjuntor.sh:2634` |
+| `escada-estado-regrava` — força gravação desnecessária | `escada_estado_sem_disparo` | 1 | `bin/tests/test_disjuntor.sh:2635` |
+| `escada-cota-rele-agent` — relê medida no Agent | `escada_leitura` | 1 | `bin/tests/test_disjuntor.sh:2636` |
+| `escada-cota-rele-stop` — relê medida no Stop | `escada_leitura` | 1 | `bin/tests/test_disjuntor.sh:2637` |
+| `escada-stop-aviso-calado` — retira AVISO do Stop | `escada_aviso_stop` | 2 | `bin/tests/test_disjuntor.sh:2642` |
+| `escada-aviso-arredonda` — arredonda a medida | `escada_aviso_precisao` | 2 | `bin/tests/test_disjuntor.sh:2673` |
+| `hook-stop-vivo-sem-raiz` — retira raiz temporária | `hook_stop_vivo_isolado` | 1 | `bin/tests/test_disjuntor.sh:2674` |
+| `hook-stop-vivo-base-escapa` — dispensa cópia na ausência da base | `hook_stop_vivo_isolado` | 6 | `bin/tests/test_disjuntor.sh:2675` |
+| `escada-sem-palavra` — retira gatilho pela palavra | `escada_palavra` | 2 | `bin/tests/test_disjuntor.sh:2680` |
+| `escada-qualquer-lugar` — aceita palavra em qualquer posição | `escada_palavra` | 5 | `bin/tests/test_disjuntor.sh:2681` |
+| `escada-le-harness` — aceita mensagem do harness | `escada_palavra` | 3 | `bin/tests/test_disjuntor.sh:2682` |
+| `escada-le-tool-result` — aceita resultado de ferramenta | `escada_palavra` | 3 | `bin/tests/test_disjuntor.sh:2683` |
+| `freio-religado-agent` — volta freio gradual do Agent | `b4_sem_freio` | 1 | `bin/tests/test_disjuntor.sh:2594` |
+| `freio-religado-codex` — volta freio do Codex | `b4_sem_freio` | 5 | `bin/tests/test_disjuntor.sh:2597` |
+| `freio-religado-estado` — volta indicação de freio | `b4_sem_freio` | 11 | `bin/tests/test_disjuntor.sh:2600` |
+| `b4-aviso-calado` — suprime AVISO numérico | `b4_sem_freio` | 2 | `bin/tests/test_disjuntor.sh:2601` |
+| `P5-diff-cala-tudo` — suspende também negativa B4 | `b4` | 23 | `bin/tests/test_disjuntor.sh:2869` |
+| `P6-nan-na-cota` — aceita NaN no leitor | `b4` | 5 | `bin/tests/test_disjuntor.sh:2872` |
+| `P6-nan-na-statusline` — aceita NaN no produtor | `b4` | 16 | `bin/tests/test_disjuntor.sh:2873` |
+| `P7-tipo-solto` — dispensa validação do payload | `b4` | 18 | `bin/tests/test_disjuntor.sh:2874` |
+
+## 4. Limite aceito em D3
+
+**Se a gravação falhar e nenhuma nova observação desarmada ocorrer antes do retorno a 98%, a autorização antiga ainda vale.** A falha fica registrada na trilha e a próxima observação desarmada tenta remover novamente o disparo. `bin/disjuntor.py:2959`, `:2967`, `:3006`.
+
+## 5. Conferência final
+
+- LEI-AKITA: origem `escada`, testemunha `ler_cota_e_reset`, portas `b4_decide` e `b4_stop`. Juízes novos: 0. `bin/disjuntor.py:2820`, `:2913`, `:2972`, `:2997`.
+- Inventário de casos, controles e mutantes conferido, sem nomes ausentes ou duplicados. `bin/tests/test_disjuntor.sh:2982`.
+- `bash -n` e `git diff --check` passaram. O diff contém os três arquivos autorizados.
+- `find` em `bin/` e `app/` retornou vazio para `__pycache__`.
+- Cópia sem commit. [nao verificado]
+
+**Pendências:** selo integral, execução da fila integral de controles e mutantes, certificação pelo Code, opus final e APROVA-DIFF [nao verificado]. B5 permanece para após o pouso da LIMPEZA-3-ORIGEM, conforme D6 do brief. [nao verificado]
+
+A ocorrência dos cenários em produção permanece [nao verificado].
 
 ## 18/12 22:13 · sessao efbae5ae4609 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1971,15 +2118,4 @@ Curar B1 e B2, reconferir e cumprir opus final com `APROVA-DIFF` antes do merge 
 
 PROXIMO vigente, inteira verde, efeito real, GB liberados e teto efetivo de cópias [nao verificado]. [nao verificado]
 
-## 18/12 21:45 · sessao c9858f4adf16 · - · - · origem=Ronald (tmux)
-
-- **Origem:** `periodos_do_dia` decide o intervalo do dia. `intervalo_cadastrado` é o leitor do cadastro. O motor continua responsável pelas rubricas financeiras. `app/core/juizes.py:1214-1221`; `app/ponto/juiz_batida.py:9-18,136-188`; `app/ponto/tests/test_juiz_batida.py:222-250`.
-- **Lâmpada sem instante:** existe produtor explícito para ausência integral ou justificativa aprovada e para marco dentro de ausência parcial. A lâmpada fica acesa, sem luz, com marcador `dispensada`. O motivo individual dos 48 dias apresentados está [nao verificado]. `app/ponto/services/cartorio.py:623-627,713-746,852-883`; `app/escala/utils.py:1352-1378`.
-- **Main:** `elif ii or fi` usa `cad_min,cad_fonte`, acrescenta pergunta de intervalo incompleto, publica `intervalo.minutos`, fonte, nominal, flag indenizável e instantes eventualmente nulos. Mistura B1, uma ponta e dispensa. O contrato precisa distinguir a evidência de cada pausa. `app/ponto/juiz_batida.py:375-406,430-439`.
-- **Cadastro:** seleção soberana pelo DNA do dia, template na ausência da célula, leitor existente com `cadastro=True`, todas as pausas, validação de piso existente. `app/escala/models.py:594-623,1313-1355`; `app/ponto/juiz_batida.py:150-161`.
-- **Leitores:** motor `app/ponto/motor_calculo_v2.py:664`; papéis `app/ponto/turnos.py:1645-1669`, `app/chamados/juizes.py:1105-1107`; diagnóstico cadastral `app/escala/services/cadastro_realidade.py:301-305`; retentor TXT `app/folha/export.py:1325-1353`; espelho `app/ponto/services/espelho.py:122-140,839-858`; tela `app/ponto/views.py:162`, app `app/api/views.py:1306`, PDF `app/relatorios/pdf_espelho.py:240-249,540-541,615`; eventos TXT `app/folha/export.py:388-395,419-475,843-846`.
-- **Escritores:** mensal e DiaPago do mesmo resultado `app/ponto/services/fechamento.py:1271,1397,1463-1491`; lavratura `app/ponto/services/dia_pago.py:198-210,369-396`; TXT `app/folha/views.py:105`. A natureza informacional do realizado deve ser preservada. Pausa apenas por duração sem batida continua sem localização no realizado, enquanto o pago recebe a decisão financeira. `app/ponto/turnos.py:691-702,728-754`; `app/ponto/services/espelho.py:827-858`.
-
-Nenhum arquivo alterado.
-
-_4569 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4570 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
