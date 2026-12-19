@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 18:33:22.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (62.2 MB). Acoes na janela: **800**.
+**Medido em 19/12/2026 18:35:59.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (62.2 MB). Acoes na janela: **801**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 18:34:13 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M; for h in pista3 pista; do echo "== $h"; timeout 20 ssh $h estado 2>&1 \| tail -n 14 \| cut -c1-170; done echo "== trava"; P=$(bash bin/trava_teste.sh --quem \| /usr/bin/grep -oE 'suite:[0-9]+' \| cut -d: -f2); tr '\0' ' ' < /proc/$P/cmdline 2>/dev/null \| cut -c1-260; echo; echo "na fila da trava: $(pgrep -fc 'trava_teste.sh')" M=$(mktemp); touch -d @$(( $ ...` |
 | 18:29:03 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/122912467093/scratchpad; T=logs/PERGUNTA-DUPLA/leitura_pd1 REG=$(sed -n '/^Regras de resposta/,$p' $T/q.md) mk(){ OB=$1; N=$2; D=$PWD/logs/$OB/$N; [ -e $D ] && { echo "ja existe $D"; return; }; mkdir -p $D; [ -e logs/$OB/PROXIMO.md ] \|\| echo "# PROXIMO $OB" > logs/$OB/PROXIMO.md { /usr/bin/grep -E "^\\| $OB \\|" app/docs/BACKLOG.md; [ -n "$3" ] & ...` |
 | 18:28:47 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/122912467093/scratchpad python3 -I $S/reg.py PERGUNTA-DUPLA "colhido PERGUNTA-DUPLA leitura_pd1/r.rc (18:26 rc=0): NAO ABRE (ENTRADA-DE-OBRA 2). Medida em prod com o classificador real (medida_pd1/saida.txt, 120 dias, 13.431 perguntas de saida faltante): 18 perguntas vivas no dia errado com outra ja no dia certo, 9 pessoas, 6 delas nos ultimos 35 d ...` |
 | 18:26:59 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/PERGUNTA-DUPLA/medida_pd1; mkdir -p $D; sed -n 90,180p app/chamados/management/commands/migrar_data_evento_dia_do_turno.py cat > $D/mede.py <<'EOF' from collections import Counter, defaultdict from datetime import timedelta from django.db import connection, transaction from django.utils import timezone from chamados.models import PerguntaDisputa as P from chamad ...` |
