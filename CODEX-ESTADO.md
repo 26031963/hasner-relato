@@ -1,7 +1,331 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:23** · publicado em **19/12/2026 18:24** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:24** · publicado em **19/12/2026 18:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:24 · sessao 0b411792ce8b · PRE-VETO-DA-TELA-DO-COLAB-NAO-LE-A-ABSOLVICAO-DO-BUG-107 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir os POSTs web e as recusas do pre-veto, depois RED pela porta web | onde: app/ponto/views.py:2672
+
+## 1. Onde está o defeito
+
+O achado de 20/10 continua presente na cópia.
+
+- **View:** `submeter_ausencia`, em `app/ponto/views.py:2614`.
+- **Pré-veto:** chamada de `ausencia_sobrepoe`, em `app/ponto/views.py:2672`.
+- **Rota:** `/ponto/ausencias/submeter/`, registrada em `app/ponto/urls.py:66` e `app/config/urls.py:29`.
+- **Autorização:** usuário autenticado com colaborador vinculado. A view obtém o colaborador da sessão e recusa usuário sem vínculo. `app/ponto/views.py:2613-2619`.
+- O middleware também aplica o portão de plataforma, incluindo restrições ao navegador Android e exceções para sessões do aplicativo. `app/core/middleware.py:240-295`.
+
+**Existe caminho pela interface.** O dashboard do colaborador renderiza `dashboard_colaborador_v2.html`, que oferece o botão **Ausência**, na seção Solicitações. O formulário possui POST próprio, com CSRF e upload. `app/core/views.py:269-270`, `app/templates/core/dashboard_colaborador_v2.html:75-91`, `app/templates/ponto/submeter_ausencia.html:16-17`.
+
+O endpoint do aplicativo é `/api/ausencias/`, e chama diretamente `criar_ausencia`. `app/api/urls.py:82`, `app/api/views.py:1791-1800`.
+
+## 2. As duas decisões
+
+### Pré-veto web
+
+`ausencia_sobrepoe` devolve a última ausência não rejeitada que intersecta o intervalo solicitado, ordenada por data e PK. Considera intervalos fechados, dias únicos e ausências existentes em aberto. `app/ponto/turnos.py:2941-2988`.
+
+A view recusa se houver qualquer resultado, independentemente do tipo solicitado. `app/ponto/views.py:2671-2675`.
+
+### Porta de gravação
+
+`criar_ausencia` valida o cadastro, deriva o intervalo e abre a transação com trava do colaborador. `app/ponto/services/ausencia.py:418-486`.
+
+A decisão sobre sobreposição é feita por `linha_que_veta`, que consulta todas as linhas do intervalo. A absolvição do BUG 107 permite um tipo que abona sobre uma `falta`. Basta uma linha não absolvida para recusar o lançamento. `app/ponto/precedencia.py:136-180`, `app/ponto/services/ausencia.py:590-615`.
+
+| Caso | Pré-veto web | Porta de gravação |
+|---|---|---|
+| Atestado abonável sobre falta aprovada | Recusa | Aceita |
+| Atestado sobre várias faltas | Recusa | Aceita |
+| Atestado sobre falta e outro atestado | Recusa, podendo nomear a falta | Recusa, nomeando a linha que efetivamente veta |
+| Falta sobre falta | Recusa | Recusa |
+| Somente ausência rejeitada | Passa | Pode reabrir a rejeitada do mesmo fato |
+| Folga lançada, sem ausência sobreposta | Passa | Recusa |
+| Falta em dia declarado sem jornada | Passa | Recusa |
+
+Fundamentos da tabela em `app/ponto/precedencia.py:158-180`, `app/ponto/precedencia.py:546-629`, `app/ponto/services/ausencia.py:518-577`.
+
+O pedido aceito nasce em `aguardando_documento` quando falta documento exigido, ou `aguardando_decisao` nos demais casos. A aprovação continua sendo decisão do DP. `app/ponto/services/ausencia.py:1085-1103`.
+
+## 3. Pode retirar o pré-veto?
+
+**Sim para a sobreposição comum de intervalo fechado. A cobertura integral exige dois casos adicionais de RED.**
+
+A porta já possui:
+
+- Veto sobre todas as ausências sobrepostas não absolvidas. `app/ponto/services/ausencia.py:595-615`.
+- Veto de precedência sobre folga lançada e falta em dia sem jornada. `app/ponto/precedencia.py:591-629`.
+- Validação de modelo e tradução da violação da constraint de unicidade em `AusenciaInvalida`. `app/ponto/services/ausencia.py:674-726`.
+- Tratamento de `AusenciaInvalida` pela própria view, com `str(e)` enviado à tela. `app/ponto/views.py:2690-2692`.
+
+A mensagem chega ao formulário por Django messages ou pelo envelope HTMX. `app/core/respostas.py:168-178`, `app/templates/ponto/submeter_ausencia.html:12-14`.
+
+**Duas diferenças de cobertura que precisam de teste antes da retirada:** [nao verificado]
+
+1. Tipo em aberto com data final informada. O pré-veto consulta o intervalo do formulário, enquanto a porta pode derivar `data_fim=None` e consultar somente a data inicial. `app/ponto/views.py:2660-2672`, `app/ponto/services/ausencia.py:245-258`, `app/ponto/services/ausencia.py:502`.
+2. Reabertura de rejeitada. Esse ramo consulta sobreposições e retorna por `_reabrir` antes do veto completo de lançamento. A reabertura conserva o intervalo antigo da linha. `app/ponto/services/ausencia.py:540-577`, `app/ponto/services/ausencia.py:664-672`, `app/ponto/services/ausencia.py:1525-1556`.
+
+Ocorrência desses dois casos em produção: [nao verificado].
+
+## 4. Medida em produção, somente leitura
+
+### Trilha e origem
+
+| Fonte | O que permite medir |
+|---|---|
+| `LogAuditoria` | Criações, autoria, tipo, intervalo e estado. `app/core/models.py:285-307`, `app/ponto/services/ausencia.py:732-740` |
+| `Ausencia.registrado_por` | Registro cujo autor é o próprio colaborador. `app/ponto/models.py:819-833`, `app/colaboradores/models.py:351` |
+| `Ausencia.chamado_origem` | Chamado que gerou a ausência, quando existente. `app/ponto/models.py:791-795` |
+| `ChamadoColaborador.modulo_origem='ausencia_colab'` | Aviso persistente emitido pelos caminhos web e API. `app/ponto/services/ausencia.py:942-989`, `app/ponto/views.py:2693-2694`, `app/api/views.py:1825-1827` |
+
+O model `Ausencia` não possui campo de canal web/app. Ambos os caminhos passam `registrado_por=request.user`, e a trilha de criação não grava a rota. `app/ponto/models.py:752-833`, `app/ponto/views.py:2683-2689`, `app/api/views.py:1791-1800`, `app/ponto/services/ausencia.py:732-740`.
+
+### Log de acesso persistido
+
+O arquivo pertinente é `/app/logs/access-ui.log` e seus rotados `access-ui.log.AAAA-MM-DD`. A retenção configurada é de sete dias. `Caddyfile:8-10`, `app/gunicorn.conf.py:98`, `app/core/management/commands/rotacionar_access_log.py:31-32`, `app/core/management/commands/rotacionar_access_log.py:47-82`.
+
+Padrão para contar acessos e tentativas:
+
+```regex
+colab=(u?[0-9]+) cli=\S+ (GET|POST) /ponto/ausencias/submeter/ -> ([0-9]+)
+```
+
+Formato definido em `app/gunicorn.conf.py:48-49`. O identificador pode ser o PK do colaborador ou `u<id>` do usuário, conforme `app/core/middleware.py:132-162`.
+
+**Atenção ao censo existente.** O documento registra uso zero em 18/09, porém seu leitor atual filtra `colab=u(\d+)`, enquanto colaboradores também recebem identificador numérico sem `u`. Esse zero não prova ausência de uso por colaboradores. `app/docs/CENSO_PORTAS.md:4-5`, `app/docs/CENSO_PORTAS.md:47`, `app/core/portas_da_tela.py:109-125`, `app/core/middleware.py:157-162`.
+
+### Log que identifica a recusa específica
+
+Há uma fonte mais precisa para esta obra. `/app/logs/ponto.log` e os rotados `.1`, `.2`, `.3` recebem dois eventos pertinentes:
+
+```text
+ponto.ausencia_upload upload_ausencia origem=pwa user=...
+```
+
+`app/ponto/views.py:2650-2654`.
+
+```text
+ponto.recusa_critica RECUSA-ACAO-CRITICA porta=ponto:submeter_ausencia usuario=... colab=- dia=- objeto=- tipo=erro motivo=Voce ja tem ...
+```
+
+`app/ponto/views.py:2675`, `app/core/respostas.py:158-161`, `app/core/recusa_critica.py:58-85`.
+
+Persistência configurada em `app/config/settings/saas.py:160-181`.
+
+A sonda deve contar:
+
+1. POSTs web e colaboradores distintos pelo access log.
+2. Recusas com o texto específico do pré-veto.
+3. Recusas que nomeiam falta, correlacionadas com o tipo enviado pelo evento de upload.
+4. Pedidos cujo intervalo e demais condições possam ser reconstruídos com evidência suficiente para consultar `linha_que_veta` e `veto_de_lancamento`.
+
+As linhas de upload não levam o intervalo solicitado, e a recusa atual não preenche `dia` nem `colab`. Portanto, a correlação pode produzir candidatos sem comprovar o defeito individual ou todos os dias afetados. `app/ponto/views.py:2651-2654`, `app/core/recusa_critica.py:70-85`.
+
+### Consulta ORM proposta
+
+Leitura do universo registrado pelo próprio colaborador, usando somente campos existentes.
+
+```python
+from django.db.models import Count, F
+from ponto.models import Ausencia
+from core.models import LogAuditoria
+
+q = Ausencia.objects.filter(
+    criado_em__gte=inicio,
+    criado_em__lt=fim,
+    registrado_por_id=F("colaborador__usuario_id"),
+)
+
+q.aggregate(
+    registros=Count("pk"),
+    colabs=Count("colaborador_id", distinct=True),
+)
+
+q.values(
+    "pk", "colaborador_id", "tipo",
+    "data", "data_fim", "status", "criado_em",
+)
+
+LogAuditoria.objects.filter(
+    modelo="Ausencia",
+    acao="criar",
+    objeto_id__in=q.values("pk"),
+).values(
+    "objeto_id", "usuario_id",
+    "criado_em", "valor_depois",
+)
+```
+
+Campos em `app/ponto/models.py:752-833`, `app/colaboradores/models.py:351`, `app/core/models.py:294-307`.
+
+Para medir exposição potencial dos colaboradores encontrados nos POSTs web:
+
+```python
+from ponto.turnos import dias_da_ausencia
+
+faltas = Ausencia.objects.filter(
+    colaborador_id__in=colabs_web,
+    tipo="falta",
+).exclude(status="rejeitada")
+
+dias = {
+    (a.colaborador_id, dia)
+    for a in faltas
+    for dia in dias_da_ausencia(
+        a.tipo, a.data, a.data_fim, dia_ini, dia_fim
+    )
+}
+```
+
+Autoridade da expansão do intervalo em `app/ponto/turnos.py:2922-2938`.
+
+Essa consulta mede exposição potencial. A quantidade de pedidos indevidamente recusados exige os eventos da porta e a reconstrução do pedido.
+
+**Resultado de produção:** colaboradores afetados, dias afetados, POSTs e dinheiro errado exportado [nao verificado]. O registro fornecido confirma que a triagem de 17/12 ainda precisava distinguir universo de defeito. `app/docs/BACKLOG.md:3335`.
+
+## 5. As quatro perguntas de entrada
+
+| Pergunta | Resposta |
+|---|---|
+| Já faz? | A porta de gravação e a API já aplicam o BUG 107. A entrada web ainda o impede. `app/ponto/services/ausencia.py:608`, `app/api/views.py:1791`, `app/ponto/views.py:2672` |
+| Quanto afeta? | [nao verificado]. Medir pela sonda acima, antes de abrir construção. `app/docs/BACKLOG.md:3335` |
+| Cabe na origem? | Sim. Retirada de decisão redundante da view, com validação na porta existente e mensagem já disponível. `app/ponto/views.py:2671-2692` |
+| A classe já foi curada ou está em outra obra? | A absolvição excessiva do range e o problema de reenvio da API já receberam cura. O pré-veto web permanece registrado nesta obra; há também o censo PORT-34. `app/docs/BACKLOG.md:1253`, `app/docs/BACKLOG.md:1701`, `app/docs/BACKLOG.md:3159`, `app/docs/BACKLOG.md:3335` |
+
+A edição administrativa ainda possui consulta singular de sobreposição, em `app/ponto/services/ausencia.py:793`. Aplicabilidade da absolvição à edição administrativa e eventual obra que cubra esse ramo [nao verificado].
+
+## 6. Desenho mínimo para o construtor
+
+Após a medida e o RED:
+
+1. Retirar o bloco `ausencia_sobrepoe` da view. `app/ponto/views.py:2670-2675`.
+2. Preservar o encaminhamento a `criar_ausencia` e o tratamento da exceção. `app/ponto/views.py:2680-2692`.
+3. Se os REDs de intervalo aberto ou reabertura demonstrarem perda de veto legítimo, completar a validação na origem usando `veto_de_lancamento` e o intervalo efetivamente julgado, nos ramos pertinentes de `app/ponto/services/ausencia.py:502-577`, `app/ponto/services/ausencia.py:664-672`.
+
+**Campos novos ou migrações necessárias: zero.** O desenho reutiliza os campos e a autoridade já existentes em `app/ponto/services/ausencia.py:625-642`.
+
+| Campos relevantes | Escritor | Leitor |
+|---|---|---|
+| `tipo`, `data`, `data_fim`, `dias_corridos` | `criar_ausencia`, edição e derivação do model | `ausencias_sobrepostas`, `linha_que_veta` |
+| `status`, `prazo_documento` | Nascimento e `mudar_estado` | Sobreposição, feedback web |
+| `registrado_por` | Porta de criação | Trilha, identificação do autor |
+| `documento` | Criação, reabertura, anexação | `estado_inicial`, chamado do DP |
+
+Referências dos escritores e leitores em `app/ponto/services/ausencia.py:625-642`, `app/ponto/services/ausencia.py:767-825`, `app/ponto/services/ausencia.py:1132-1190`, `app/ponto/services/ausencia.py:1525-1556`, `app/ponto/models.py:884-920`, `app/ponto/turnos.py:2963-2973`, `app/ponto/views.py:2703-2705`.
+
+### Casos RED e mutantes
+
+Proposta de bateria pela regra, sem execução nesta leitura.
+
+| Caso | Resposta esperada | Mutante que pega |
+|---|---|---|
+| Atestado sobre falta aprovada, sem anexo | Cria `aguardando_documento`, com prazo | Pré-veto cru preservado |
+| Mesmo caso, com anexo | Cria `aguardando_decisao` | Aprovação automática ou recusa indevida |
+| Range com duas faltas | Cria uma ausência | Exceção restrita a um dia |
+| Atestado existente na primeira ponta, falta na última | Recusa, nomeia atestado | Absolvição da última linha aplicada ao range | [nao verificado]
+| Falta sobre falta | Recusa, sem duplicação | Remoção indiscriminada da proteção |
+| Rejeitada do mesmo fato, sem outro impedimento | Reabre a linha | Rejeitada ocupando o dia ou segunda linha |
+| Folga lançada | Recusa com mensagem | Retirada do veto de precedência |
+| Falta em dia sem jornada declarada | Recusa com explicação | Retirada do veto O198 |
+| Intervalo informado maior que um dia, tipo em aberto e colisão posterior | Testar preservação do veto legítimo no intervalo informado | Perda da consulta da parte final |
+| Reabertura sobre intervalo com folga lançada | Testar aplicação da precedência à reabertura | Retorno antecipado sem veto completo |
+
+Regra dos casos em `app/ponto/precedencia.py:149-180`, `app/ponto/precedencia.py:546-629`, `app/ponto/services/ausencia.py:540-577`, `app/ponto/services/ausencia.py:1085-1103`.
+
+Arquivos de teste a utilizar: [nao verificado]
+
+- `app/ponto/tests/test_submeter_casca.py:34` — RED pelo POST web real.
+- `app/ponto/tests/test_p2_sobreposicao_colab.py:33` — proteção contra sobreposição.
+- `app/ponto/tests/test_bug107_justificar_falta.py:64` — regra de absolvição.
+- `app/ponto/tests/test_bo_atestado_range_absolve_tudo.py:106` — range misto, constraint e reabertura.
+- `app/ponto/tests/test_aus_f1_documento_na_porta.py:30` — estado com documento faltante.
+- `app/ponto/tests/test_porta_web_corpo_cortado.py:73` — preservação da guarda de upload.
+
+## 7. Leis
+
+- **L-001 e L-002:** cura na fonte e testemunha lendo a mesma autoridade. `app/docs/LEIS.md:59-60`.
+- **L-007:** escritor único e trilha. `app/docs/LEIS.md:65`.
+- **L-070:** teste que distingue resultados pela regra. `app/docs/LEIS.md:99`.
+- **L-077:** nenhuma tentativa de POST em produção como teste. `app/docs/LEIS.md:106`.
+- **L-089:** efeito da ausência em dia previsto. `app/docs/LEIS.md:123`.
+- **L-110:** referência pela regra. `app/docs/LEIS.md:138`.
+- **L-111:** retirada de decisão redundante. `app/docs/LEIS.md:139`.
+- **LEI-AKITA 5 e 8:** RED primeiro e medida na autoridade real. `CLAUDE.md:20-29`.
+- **ENTRADA-DE-OBRA:** medida de colaboradores e dias, avaliação de solução simples. `CLAUDE.md:233-238`.
+
+**Perguntas de lei sem resposta escrita para o BUG 107: 0.** A absolvição está expressamente definida em `app/ponto/precedencia.py:149-156`.
+
+Para eventual extensão ao horizonte futuro de uma ausência nova em aberto, o horizonte de validação a adotar além do intervalo informado [nao verificado].
+
+## 8. Trechos para o construtor
+
+**`app/ponto/views.py:2671-2675` — origem do defeito**
+
+```python
+from ponto.turnos import ausencia_sobrepoe
+_conflito = ausencia_sobrepoe(colab, data_inicio, data_fim)
+if _conflito:
+    from django.urls import reverse
+    return resposta_acao(request, ok=False, msg=f'Voce ja tem {_conflito.get_tipo_display()} registrado em {_conflito.data.strftime("%d/%m/%Y")}. Procure o DP para ajustes.', redirect_url=reverse('ponto:submeter_ausencia'))
+```
+
+**`app/ponto/views.py:2680-2692` — encaminhamento existente**
+
+```python
+from ponto.services.ausencia import criar_ausencia, AusenciaInvalida
+_dias = (data_fim - data_inicio).days + 1
+try:
+    _aus = criar_ausencia(
+        colaborador=colab, tipo=tipo, data=data_inicio,
+        dias_corridos=_dias, descricao=descricao, documento=documento,
+        minutos=_min,  # HX-MINUTOS-COLAB
+        # A4 (09/09): status sai de `estado_inicial`, nao do sitio.
+        registrado_por=request.user,
+    )
+except AusenciaInvalida as e:
+    from django.urls import reverse
+    return resposta_acao(request, ok=False, msg=str(e), redirect_url=reverse('ponto:submeter_ausencia'))
+```
+
+**`app/ponto/precedencia.py:158-164` — absolvição existente**
+
+```python
+if getattr(ausencia_existente, 'tipo', None) != 'falta':
+    return False
+try:
+    from ponto.catalogo import ausencias as _cat
+    return tipo_novo in _cat.abonam_vigentes()
+except Exception:
+    return False
+```
+
+**`app/ponto/precedencia.py:176-180` — decisão por linha**
+
+```python
+for a in sobrepostas or ():
+    if not abona_sobre_falta(tipo_novo, a):
+        return a
+return None
+```
+
+**`app/ponto/services/ausencia.py:607-615` — recusa da porta**
+
+```python
+from ponto.precedencia import linha_que_veta
+_veta = linha_que_veta(tipo, _sobrepostas)
+if _veta is not None:
+    _ate = (' ate ' + _veta.data_fim.strftime('%d/%m/%Y')) if _veta.data_fim else ''
+    raise AusenciaInvalida(
+        f'Ja existe {_veta.get_tipo_display()} em '
+        f'{_veta.data.strftime("%d/%m/%Y")}{_ate}. '
+        f'Procure o DP para corrigir.', codigo='sobreposicao')
+```
+
+**Conclusão:** manter em FALTA MEDIR. O defeito está provado por leitura, e a medida de produção permanece pendente. `app/ponto/views.py:2672`, `app/docs/BACKLOG.md:3335`.
+
+Leitura concluída sem criar, editar ou apagar arquivos. Testes, banco e logs de produção não executados. Confirmação independente do hash por Git [nao verificado], pois a cópia não contém metadados Git acessíveis. [nao verificado]
 
 ## 19/12 18:23 · sessao e79df8c56d2f · - · - · origem=Ronald (tmux)
 
@@ -1908,64 +2232,4 @@ Campos existentes em `app/colaboradores/models.py:565` (`tipo`), `:570-572` (`co
 
 **6. Arquivos da proposta.** `app/colaboradores/views.py`, `app/colaboradores/services/colaborador.py`, eventualmente `app/colaboradores/services/desligamento.py` para releitura da reativação e `app/colaboradores/models.py` para controlar a derivação de onboarding. Testes em `test_porta_colaborador.py`, `test_lote3_c5_recusa_e_trava.py` e `test_lote3_desligado_sem_porta.py`. Referências dos pontos de mudança acima.
 
-## 19/12 18:04 · sessao 03f6490737ba · - · - · origem=Ronald (tmux)
-
-## LOTE-MOTIVO-DO-SUCESSO — achado
-
-1. **Ainda existe.** `validar_lote_classe_a` executa a validação sob trava, relê a pergunta depois do `atomic` e conta pelo fato `DecisaoPergunta.composta(perg).validada_em`. Porém, ao encontrar a validação desfeita, copia a mensagem anterior de sucesso para `recusados`. A tela apresenta essa mensagem sob “Ficaram de fora”. `app/chamados/services/validacao.py:1196–1226`, `app/chamados/services/validacao.py:909–913`, `app/chamados/services/acoes_disputa.py:62–74`, `app/templates/chamados/partials/_lote_preview.html:6–8`.
-
-2. **Impacto histórico exato [nao verificado].** O resultado individual e o instante da releitura são transitórios. As trilhas da tela e da IA registram somente quantidades agregadas do lote, com `objeto_id=0`. `app/chamados/services/validacao.py:1187–1191,1225–1226`, `app/chamados/views_cobrar.py:407–410`, `app/core/views_ia.py:180–188`.
-
-Consulta possível para medir **transições observáveis de validação desfeita por resposta**, universo de candidatos à corrida, usando a autoridade real.
-
-```python
-from datetime import date, timedelta
-from django.utils import timezone
-from chamados.models import DecisaoPergunta as D
-
-h = timezone.localdate()
-for inicio, fim in (
-    (h - timedelta(days=89), h + timedelta(days=1)),
-    (date(2026, 12, 1), date(2027, 1, 1)),
-):
-    qs = D.objects.filter(
-        ato=D.RESPOSTA,
-        ato_em__date__gte=inicio,
-        ato_em__date__lt=fim,
-    ).select_related('pergunta').prefetch_related('pergunta__decisoes')
-
-    cortes, perguntas, pessoas, dias = set(), set(), set(), set()
-    for a in qs:
-        p = a.pergunta
-        antes = D.composta(p, agora=a.ato_em - timedelta(microseconds=1))
-        depois = D.composta(p, agora=a.ato_em)
-
-        if antes.validada_em is not None and depois.validada_em is None:
-            cortes.add((p.pk, a.ato_em))
-            perguntas.add(p.pk)
-            pessoas.add(p.colaborador_id)
-            if p.data_evento is not None:
-                dias.add((p.colaborador_id, p.data_evento))
-
-    print(len(cortes), len(perguntas), len(pessoas), len(dias))
-```
-
-Campos `DecisaoPergunta.ato`, `ato_em`, `pergunta` e relação `decisoes` em `app/chamados/models.py:4834,4852–4854`. Campos `PerguntaDisputa.colaborador` e `data_evento` em `app/chamados/models.py:3036,3026–3029`. Autoridade temporal em `app/chamados/models.py:5024–5055,5150–5162`. Empates de instante são reduzidos conjuntamente, e o resultado do lote não é persistido. A quantidade afetada pelo defeito continua [nao verificado].
-
-3. **Cabe na origem.** Mudança de código na composição do resultado do lote. Cadastro ou aviso separado não resolve a corrida. Preservar a releitura factual pós-trava. Registrar em variável local a validação vigente sob trava, após `acao_validar_pergunta`, mediante refresh e `D.composta`. No ramo `recusados`, usar motivo factual de validação desfeita quando a validação existia ao sair da trava. Preservar motivos de recusas reais. `app/chamados/services/validacao.py:1196–1224`.
-
-O tratamento exclusivo de `tipo == 'sucesso'` seria incompleto, pois `aviso` também pode acompanhar validação bem-sucedida com irmãs travadas ou validação registrada sem materialização. `app/chamados/services/acoes_disputa.py:42–51,67–74`.
-
-4. **Classe parcialmente curada.** P14 corrigiu o contador que acreditava cegamente no sucesso, e O199 corrigiu o retorno de sucesso quando a porta devolvia `ok=False`. `app/chamados/services/validacao.py:1209–1218`, `app/chamados/services/acoes_disputa.py:52–61`, `app/docs/BACKLOG.md:1654`. A F5 deliberadamente deixou o motivo para esta obra, conforme `app/docs/RELATO.md:13133–13134`, `app/docs/BACKLOG.md:2488`.
-
-5. **Desenho e certificação.**
-
-- Escritor da validação existente, `_carimbar_validacao`, em `app/chamados/services/validacao.py:165–180`. Escritor da resposta que desfaz validação e registra a trilha em `app/chamados/services/disputa_emissao.py:1749–1753`.
-- Escritor da mensagem do lote em `app/chamados/services/validacao.py:1222–1224`. Leitores em `app/chamados/views_cobrar.py:279–285,405–410`, `app/core/views_ia.py:181–207`, `app/templates/chamados/partials/_lote_preview.html:6–8`, `app/templates/core/_copiloto.html:255–256`.
-- RED proposto com classe A real, fixture `_p('15:08')` em `app/chamados/tests/test_fila_validar_lote.py:38–50`. Interpor resposta pela porta real `app/chamados/views.py:1266,1316` depois da saída do `atomic`, antes da releitura. Resultado esperado: zero validadas, uma recusada, validação vigente nula e motivo coerente com validação desfeita.
-- Adversariais propostos: aviso de validação com irmã travada seguido de desfazimento, sucesso que permanece vigente, mudança de classe antes da trava e recusa real de materialização. Casos existentes de referência em `app/chamados/tests/test_e4c_f5_voltaD_portas.py:351–375` e `app/chamados/tests/test_f5_v5_guarda_sob_trava.py:752–766`. Execução [nao verificado].
-- Leis aplicáveis L-001, L-002, L-003, L-004, L-007, L-110 e L-123. `app/docs/LEIS.md:59–65,138,146`. Padrão Single Source of Truth, `app/docs/GLOSSARIO.md:11`. Perguntas de lei pendentes para esta cura: **0**.
-
-6. **Arquivos a tocar.** `app/chamados/services/validacao.py` e o teste de lote. O leitor da IA em `app/core/views_ia.py:198–200` também possui uma explicação genérica que atribui todas as recusas à mudança da classe ou à validação prévia, embora exista a corrida posterior. Pode ser adequada para descrever as recusas fornecidas pela autoridade do lote.
-
-_5167 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5168 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
