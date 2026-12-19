@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:52** · publicado em **19/12/2026 09:53** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:56** · publicado em **19/12/2026 09:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:56 · sessao 1cd10bab5667 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
+
+RESUMO: verde | proximo: seguir c19 so com testes | onde: app/docs/RELATO.md:1436
+
+**A.** Os quatro itens foram registrados sem mudança de sentido, inclusive o contador e a restrição às fases MSG-2 e MSG-3 (`BACKLOG.md:2703`, recorte x_2).
+
+- Justificar, Chamados e Férias existem nos dois painéis (`dashboard_colaborador.html:81,97,154`; `dashboard_colaborador_v2.html:78,82,110`).
+- As fases MSG-1 a MSG-3 conferem com o desenho anterior (`BACKLOG.md:2694`, cópia).
+- Veto do DP, botão Atestado no desenho original e funcionamento do contador [nao verificado]. Não mudam a decisão de registro.
+- A cópia local ainda apresenta a linha sem o novo corte (`BACKLOG.md:2693`). A atualização consta do recorte fornecido (`BACKLOG.md:2703`).
+
+**B.** x_1 limita seu próprio aval ao registro. É compatível com x_3, autorizado independentemente pelo CASO-DE-ORIGEM (`PROMPTS.md:4045`; `RELATO.md:1432,1436`). Justificar desaparece nas fases MSG-2 e MSG-3. Provar seu percurso na MSG-0 continua necessário pelo aval original (`PROMPTS.md:2105`). Os dois ícones ainda apontam para `chamados:abrir` na cópia examinada. A correção na c18 e a execução dos testes estão [nao verificado]. Isso não muda a decisão de escopo. [nao verificado]
+
+**C.** Nenhuma oposição encontrada nas leis examinadas.
+
+- L-004 preserva o escopo literal dos dois avais (`LEIS.md:62`; `CLAUDE.md:208-211`).
+- L-002, L-007 e L-061 sustentam autoridade e escritor únicos (`LEIS.md:60,65,97`).
+- CASO-DE-ORIGEM exige prova até o pouso (`CORTES.md:728`; `CLAUDE.md:162-165`). [nao verificado]
+
+**perguntas de lei: 0**
 
 ## 19/12 09:52 · sessao 331098acd173 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
 
@@ -1489,184 +1510,4 @@ index 12f7ae203..86c844f7a 100644
 
 [truncado em 20000 de 40990 caracteres]
 
-## 19/12 09:10 · sessao cc07312fc665 · REGISTRO-LIMPO · construtor · origem=Code
-
-RESUMO: verde | proximo: certificacao pelo Code e verificacao opus | onde: bin/gerar_backlog.py:69
-
-## Cura entregue
-
-- `bin/gerar_backlog.py:75–88` — reconhecimento dos marcadores pela linha inteira.
-- `bin/gerar_backlog.py:90–138` — delimitação das tabelas anteriores pelos cabeçalhos, saldos, famílias e IDs dos sítios.
-- `bin/gerar_backlog.py:192–204` — substituição atômica exclusiva do trecho técnico, com preservação integral do prefixo e da cauda. Fronteira inconclusiva provoca recusa.
-- `bin/tests/test_prompt_virou_item.sh:133–259` — cinco casos RED e execução dos mutantes em fixtures temporárias. Casos preexistentes preservados nas linhas 15–47.
-
-## RED contra c9cb5068
-
-`bin/tests/test_prompt_virou_item.sh:133–212`
-
-```text
-prompts_prometidos_sem_item=0 (esperado 0; dono=Code)
-test_cauda ... FAIL
-test_duas_geracoes ... FAIL
-test_fronteira_ambigua ... FAIL (4 subcasos)
-test_marcadores_em_celula ... FAIL
-test_saldo_alterado ... FAIL
-
-Ran 5 tests in 0.012s
-FAILED (failures=8)
-rc RED: 1
-```
-
-Motivos observados:
-
-| Caso | RED | Onde |
-|---|---|---|
-| Cauda | Perda de obra, prosa ou formato antigo | `bin/tests/test_prompt_virou_item.sh:137` |
-| Duas gerações | Perda de linhas manuais | `bin/tests/test_prompt_virou_item.sh:165` |
-| Fronteira ambígua | `SystemExit not raised` | `bin/tests/test_prompt_virou_item.sh:177` |
-| Marcadores citados | Janela estrutural recortada | `bin/tests/test_prompt_virou_item.sh:154` |
-| Saldo alterado | Documento esperado difere do publicado | `bin/tests/test_prompt_virou_item.sh:207` |
-
-## Verde com a cura [nao verificado]
-
-`bin/tests/test_prompt_virou_item.sh:214–259`
-
-```text
-prompts_prometidos_sem_item=0 (esperado 0; dono=Code)
-test_cauda ... ok
-test_duas_geracoes ... ok
-test_fronteira_ambigua ... ok
-test_marcadores_em_celula ... ok
-test_saldo_alterado ... ok
-
-Ran 5 tests in 0.007s
-
-OK
-mutante sem-cauda: morto por test_cauda
-mutante sem-cauda: morto por test_duas_geracoes
-mutante primeiro-marcador-substring: morto por test_marcadores_em_celula
-mutante so-linhas-de-obra: morto por test_cauda
-mutante ignora-tabela-extra: morto por test_fronteira_ambigua
-mutante saldo-antigo: morto por test_saldo_alterado
-test_prompt_virou_item: OK -- toda ordem citada tem item
-```
-
-**RC 0.**
-
-## Prova adicional sobre fixture do BACKLOG da base
-
-`app/docs/BACKLOG.md:2970–3296`, `bin/gerar_backlog.py:192–204`
-
-```text
-fronteira encontrada: 2970..3296; esperada: 2970..3296
-prefixo=2969 linhas; cauda=166 linhas; saldo=242
-portoes={'livre': 202, 'smoke': 36, 'dinheiro-ate-export': 4}
-marcador/veredito anterior e posterior: ('ok', 'ORDEM-VIVA-1712-1320')
-segunda geracao identica em bytes
-```
-
-- Zero linhas manuais perdidas ou duplicadas na fixture. `bin/gerar_backlog.py:198–201`
-- Saldo técnico atualizado de 278 para 242. `app/docs/BACKLOG.md:2978`, `bin/gerar_backlog.py:151–179`
-- Criação inicial, saldo zero e retorno a um sítio também exercitados com cauda intacta. `bin/gerar_backlog.py:180–204`
-
-## Mutantes obrigatórios
-
-Cada diff abaixo passou individualmente por `git apply --check` com RC 0. A execução dos mutantes consta em `bin/tests/test_prompt_virou_item.sh:222–259`.
-
-### 1. Eliminar a reposição da cauda
-
-Mortos por `test_cauda` e `test_duas_geracoes`. `bin/tests/test_prompt_virou_item.sh:133–139`, `:158–165`.
-
-```diff
---- a/bin/gerar_backlog.py
-+++ b/bin/gerar_backlog.py
-@@ -198,7 +198,7 @@
-         prefixo = ''.join(velhas[:inicio])
-         cauda = ''.join(velhas[fim:])
-         trecho = '\n'.join(linhas[inicio_tecnico:]) + '\n'
--        novo = prefixo + trecho + cauda
-+        novo = prefixo + trecho
-     with open(destino + '.novo', 'w', encoding='utf-8', newline='') as fh:
-         fh.write(novo)
-     os.replace(destino + '.novo', destino)   # arquivo novo + os.replace
-```
-
-### 2. Reconhecer o primeiro marcador por substring
-
-Morto por `test_marcadores_em_celula`, que recebe recusa indevida de uma fixture válida. `bin/tests/test_prompt_virou_item.sh:140–156`.
-
-```diff
---- a/bin/gerar_backlog.py
-+++ b/bin/gerar_backlog.py
-@@ -73,7 +73,7 @@
-     Cada familia declara quantas linhas tem, com ids numerados pelo gerador.
-     """
-     def posicoes(marca):
--        return [i for i, linha in enumerate(linhas) if linha == marca]
-+        return [i for i, linha in enumerate(linhas) if marca in linha][:1]
- 
-     inicios = posicoes('<!-- OBRAS:INICIO -->')
-     fins = posicoes('<!-- OBRAS:FIM -->')
-```
-
-### 3. Repor somente linhas reconhecidas como obras
-
-Morto por `test_cauda`, pela perda da prosa. `bin/tests/test_prompt_virou_item.sh:133–139`.
-
-```diff
---- a/bin/gerar_backlog.py
-+++ b/bin/gerar_backlog.py
-@@ -198,7 +198,7 @@
-         prefixo = ''.join(velhas[:inicio])
-         cauda = ''.join(velhas[fim:])
-         trecho = '\n'.join(linhas[inicio_tecnico:]) + '\n'
--        novo = prefixo + trecho + cauda
-+        novo = prefixo + trecho + ''.join(l for l in cauda.splitlines(keepends=True) if re.match(r'^\| [A-Z0-9][A-Za-z0-9 ()._-]* \|', l))
-     with open(destino + '.novo', 'w', encoding='utf-8', newline='') as fh:
-         fh.write(novo)
-     os.replace(destino + '.novo', destino)   # arquivo novo + os.replace
-```
-
-## Dois mutantes complementares
-
-Incluídos para provar especificamente as regras de recusa e atualização do saldo. `bin/tests/test_prompt_virou_item.sh:234–240`.
-
-**Retirar a guarda contra tabela extra.** Morto por `test_fronteira_ambigua`.
-
-```diff
---- a/bin/gerar_backlog.py
-+++ b/bin/gerar_backlog.py
-@@ -133,8 +133,6 @@
-     if observado != declarado:
-         return None
-     # Outro cabecalho ou sitio tecnico apos o saldo declarado torna o fim duvidoso.
--    if any(l == CABECALHO_SITIOS or sitio.fullmatch(l) for l in linhas[fim:]):
--        return None
-     return inicio, fim
- 
- 
-```
-
-**Manter o saldo técnico anterior.** Morto por `test_saldo_alterado`.
-
-```diff
---- a/bin/gerar_backlog.py
-+++ b/bin/gerar_backlog.py
-@@ -197,7 +197,7 @@
-         inicio, fim = fronteira
-         prefixo = ''.join(velhas[:inicio])
-         cauda = ''.join(velhas[fim:])
--        trecho = '\n'.join(linhas[inicio_tecnico:]) + '\n'
-+        trecho = ''.join(velhas[inicio:fim])
-         novo = prefixo + trecho + cauda
-     with open(destino + '.novo', 'w', encoding='utf-8', newline='') as fh:
-         fh.write(novo)
-```
-
-## Entrega
-
-Diff restrito aos dois arquivos autorizados. `git diff --check` e `bash -n` passaram. HEAD permanece em `c9cb5068b1b59cdfe5e8c4dbe3c646aaf85d3dd8`.
-
-Suite integral, BACKLOG vivo e certificações pelo Code e opus: [nao verificado]. [nao verificado]
-
-_4930 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4931 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
