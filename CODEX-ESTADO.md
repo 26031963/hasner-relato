@@ -1,7 +1,222 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:46** · publicado em **19/12/2026 18:46** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:48** · publicado em **19/12/2026 18:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:48 · sessao f24e0f402cca · UI-PILULA-HE-CENTRAL-SALDO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutantes e suite | onde: app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:90
+
+## Entrega por decisão
+
+- **D1:** contador consulta `estado_do_dia` para identificar dias sem decisão. `app/ponto/services/gestao_he.py:493`
+- **D2:** endereço produzido pelo serviço e consumido pelos dois templates. `app/ponto/services/gestao_he.py:516`, `app/templates/chamados/painel_gestao.html:109`, `app/templates/relatorios/index.html:130`
+- **D3:** título e recortes possuem links independentes. Frases e selo vermelho preservados. `app/templates/relatorios/index.html:115`
+- **D4:** ambas as views verificam as ações da porta de destino. Relatórios distingue ausência de permissão de falha do contador. `app/relatorios/views.py:41`, `app/chamados/views.py:796`
+- **D5:** zero seleciona a primeira empresa cuja competência é corrente. `app/ponto/services/gestao_he.py:500`, `app/ponto/services/gestao_he.py:515`
+- **D6:** inventário de escrita restrito aos oito arquivos da obra. Porta de destino preservada em `app/ponto/views.py:922`.
+- **D7:** sete testes novos com relógio congelado. `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:21`
+
+Ajustei também o usuário do teste existente de falha do contador, concedendo-lhe `ver_folha` para que o cenário continue exercitando o contador após D4. `app/chamados/tests/test_atalho_he_na_central.py:263`
+
+## Prova
+
+- `py_compile` aprovado nos seis arquivos Python alterados.
+- `git diff --check` aprovado.
+- Aplicabilidade dos seis mutantes conferida com `git apply --check --recount --unidiff-zero`.
+- Execução dos testes, motivo efetivo do RED e morte dos mutantes aguardam certificação pelo Code [nao verificado]. [nao verificado]
+
+## Mutantes
+
+### M1 — Voltar à leitura manual do mapa
+
+Morte esperada em `test_RED_revogada_volta_a_contar_pelo_mesmo_acessor_da_tela`, que exige a consulta ao acessor real após revogação. `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:194` [nao verificado]
+
+```diff
+--- a/app/ponto/services/gestao_he.py
++++ b/app/ponto/services/gestao_he.py
+@@ -493 +493 @@
+-                                    if estado_do_dia(vivo, c['colab'], dia.get('data')) == 'sem_decisao')
++                                    if vivo.get((c['colab'], str(dia.get('data')))) is None)
+```
+
+### M2 — Reconstruir o endereço na Central
+
+Morte esperada em `test_RED_duas_empresas_tem_links_proprios_inclusive_sem_retrato`, pela perda da marca inserida no endereço produzido pelo serviço. `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:142` [nao verificado]
+
+```diff
+--- a/app/templates/chamados/painel_gestao.html
++++ b/app/templates/chamados/painel_gestao.html
+@@ -109 +109 @@
+-      <a href="{{ atalho.url }}" class="card-filtro hx-stat hx-stat-fx"
++      <a href="{% url 'ponto:gestao_he' %}?empresa={{ atalho.empresa }}&amp;mes={{ atalho.mes }}&amp;ano={{ atalho.ano }}" class="card-filtro hx-stat hx-stat-fx"
+```
+
+### M3 — Restaurar o destino genérico em Relatórios
+
+Morte esperada nos testes de uma e duas empresas. O clique em novembro volta a abrir dezembro. `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:90`, `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:106` [nao verificado]
+
+```diff
+--- a/app/templates/relatorios/index.html
++++ b/app/templates/relatorios/index.html
+@@ -115 +115 @@
+-        <a href="{% if he.atalhos %}{{ he.atalhos.0.url }}{% else %}{% url 'ponto:gestao_he' %}{% endif %}" style="text-decoration:none;display:block;">
++        <a href="{% url 'ponto:gestao_he' %}" style="text-decoration:none;display:block;">
+@@ -130,2 +130,2 @@
+-             {% if atalho.pendentes is None %}<br><a href="{{ atalho.url }}" style="color:#92400e;">Não lavrado ainda: {{ atalho.nome }} em {{ atalho.rotulo }}</a> — isto não é zero pendência.
+-             {% elif atalho.pendentes %}<br><a href="{{ atalho.url }}" style="color:#64748b;"><b style="color:#b91c1c;">{{ atalho.pendentes }} dia(s) sem decisão</b> em {{ atalho.rotulo }}{% if he.mostrar_empresa %} · {{ atalho.nome }}{% endif %}</a>{% endif %}
++             {% if atalho.pendentes is None %}<br><a href="{% url 'ponto:gestao_he' %}" style="color:#92400e;">Não lavrado ainda: {{ atalho.nome }} em {{ atalho.rotulo }}</a> — isto não é zero pendência.
++             {% elif atalho.pendentes %}<br><a href="{% url 'ponto:gestao_he' %}" style="color:#64748b;"><b style="color:#b91c1c;">{{ atalho.pendentes }} dia(s) sem decisão</b> em {{ atalho.rotulo }}{% if he.mostrar_empresa %} · {{ atalho.nome }}{% endif %}</a>{% endif %}
+```
+
+### M4 — Remover as guardas de permissão
+
+Morte esperada nos dois testes de usuários sem ações de HE, pela chamada indevida ao contador. `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:146`, `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:155` [nao verificado]
+
+```diff
+diff --git a/app/relatorios/views.py b/app/relatorios/views.py
+--- a/app/relatorios/views.py
++++ b/app/relatorios/views.py
+@@ -41 +41 @@
+-    if not tem_acao(request.user, 'ver_folha', 'autorizar_he'):
++    if False:
+diff --git a/app/chamados/views.py b/app/chamados/views.py
+--- a/app/chamados/views.py
++++ b/app/chamados/views.py
+@@ -796 +796 @@
+-    if tem_acao(request.user, 'ver_folha', 'autorizar_he'):
++    if True:
+```
+
+### M5 — Ocultar o card na falha do contador
+
+Morte esperada em `test_RED_falha_do_contador_e_distinta_da_falta_de_permissao`, pelo desaparecimento da mensagem de indisponibilidade. `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:163` [nao verificado]
+
+```diff
+--- a/app/relatorios/views.py
++++ b/app/relatorios/views.py
+@@ -59 +59 @@
+-    return render(request, 'relatorios/index.html', {'pode_ver_he': True, 'he': _he})
++    return render(request, 'relatorios/index.html', {'pode_ver_he': _he is not None, 'he': _he})
+```
+
+### M6 — Escolher o zero pela primeira empresa do recorte
+
+Morte esperada em `test_RED_zero_de_novembro_nomeia_a_empresa_com_novembro_corrente`, pois novembro passa a nomear A. `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:178` [nao verificado]
+
+```diff
+--- a/app/ponto/services/gestao_he.py
++++ b/app/ponto/services/gestao_he.py
+@@ -515 +515 @@
+-        for item in destaques or [correntes[(ano, mes)]]:
++        for item in destaques or itens[:1]:
+```
+
+## 19/12 18:48 · sessao 03335058427e · BO-ROTULO-FILA-DO-VERIF-C6 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes e suíte | onde: app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:72
+
+## Decisões
+
+- **D1.** `status_display` agora lê `rotulo_para_pessoa`. O predicado de pendência do detalhe exige consultas à tranca e ao dia da pergunta. Adotei a alternativa autorizada de passar somente o estado, sem acrescentar consultas. `app/api/views.py:1113`, `app/chamados/juizes.py:1595`, `app/chamados/views.py:223`.
+- **D2.** O PDF lê `rotulo_de_registro` na listagem e no filtro visível. Preservados os códigos dos filtros, os IDs do snapshot e o cálculo do hash canônico. `app/relatorios/pdf_chamados.py:88`, `:117`, `:166`, `app/relatorios/pdf_base.py:161`.
+- **D3.** A nota diz “SLA estourado — sem resposta há Xh”, usando a referência temporal existente. `app/chamados/management/commands/alertar_chamados_sla.py:40`, `:44`.
+- **D4.** Corrigidos o carimbo e o rodapé do detalhe. `app/templates/chamados/detalhe.html:61`, `:153`.
+- **D5.** O manual usa `espera` e `estado_no_registro`. Os movimentos escritos em prosa são confrontados com `MOVER_PARA` pelo teste. `app/templates/core/manual.html:199`, `:209`, `:248`, `:286`, `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:155`.
+- **D6.** Ficaram fora do diff `verbos.py`, `templatetags/`, `chamados/views.py`, `detalhe_local.html`, `colaboradores/`, `views_mensageria.py` e `glpi_client.py`, conforme o recorte das alterações de D1–D5.
+- **D7.** Seis testes pelas portas reais foram escritos em `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:72`.
+
+## Prova estática
+
+`py_compile` passou nos quatro arquivos Python alterados. `git diff --check` passou. Os seis mutantes abaixo passaram em `git apply --check --recount --unidiff-zero`. [nao verificado]
+
+Execução do RED, morte dos mutantes e suíte **[nao verificado]**, conforme o rito solicitado. [nao verificado]
+
+## Mutantes
+
+### M1 — Restaurar o mapa próprio da API
+
+RED esperado nos testes dos sete estados e da troca de palavra na fonte. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:72`, `:83`.
+
+```diff
+--- a/app/api/views.py
++++ b/app/api/views.py
+@@ -1116 +1116,4 @@
+-            'status_display': rotulo_para_pessoa(c.status_local)[0],
++            'status_display': dict([
++                ('aberto','Aberto'),('em_atendimento','Em atendimento'),
++                ('resolvido','Resolvido'),('fechado','Fechado'),
++            ]).get(c.status_local, c.status_local),
+```
+
+### M2 — Restaurar o código cru na linha do PDF
+
+RED esperado na leitura da palavra alterada e dos sete estados. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:83`, `:97`.
+
+```diff
+--- a/app/relatorios/pdf_chamados.py
++++ b/app/relatorios/pdf_chamados.py
+@@ -117 +117 @@
+-            status = verbos.rotulo_de_registro(ch.status_local)[0]
++            status = ch.status_local or '-'
+```
+
+### M3 — Restaurar o código cru no filtro visível
+
+RED esperado na comparação do filtro impresso com a palavra da fonte. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:83`, `:97`.
+
+```diff
+--- a/app/relatorios/pdf_chamados.py
++++ b/app/relatorios/pdf_chamados.py
+@@ -88 +88 @@
+-            filtros_legivel.append([k, verbos.rotulo_de_registro(v)[0] if k == 'status' else str(v)])
++            filtros_legivel.append([k, str(v)])
+```
+
+### M4 — Restaurar a frase antiga do SLA
+
+RED esperado na nota que deve indicar 26 horas desde a resposta do DP. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:118`.
+
+```diff
+--- a/app/chamados/management/commands/alertar_chamados_sla.py
++++ b/app/chamados/management/commands/alertar_chamados_sla.py
+@@ -44 +44 @@
+-            _nota.anexar_ocorrencia(c, f'⚠️ SLA estourado — sem resposta há {round(horas, 1)}h '
++            _nota.anexar_ocorrencia(c, f'⚠️ SLA estourado — chamado aberto há {round(horas, 1)}h '
+```
+
+### M5 — Restaurar os textos antigos do detalhe
+
+RED esperado nas afirmações sobre o carimbo e o rodapé. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:143`.
+
+```diff
+--- a/app/templates/chamados/detalhe.html
++++ b/app/templates/chamados/detalhe.html
+@@ -61 +61 @@
+-    {% if chamado.resolvido_em %}<span>· Encerrado em {{ chamado.resolvido_em|date:"d/m/Y H:i" }}</span>{% endif %}
++    {% if chamado.resolvido_em %}<span>· Resolvido em {{ chamado.resolvido_em|date:"d/m/Y H:i" }}</span>{% endif %}
+@@ -153 +153 @@
+-  Este chamado está encerrado.
++  Este chamado está fechado.
+```
+
+### M6 — Restaurar o vocabulário antigo do manual
+
+RED esperado na comparação dos movimentos e das duas tabelas com `verbos.py`. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:155`.
+
+```diff
+--- a/app/templates/core/manual.html
++++ b/app/templates/core/manual.html
+@@ -209 +209 @@
+-      <li>No menu suspenso <strong>status</strong> ao lado do botão, escolha <em>Assumir a apuração</em> (ainda apurando), <em>Encerrar</em> (concluído), <em>Encerrar e arquivar</em> ou <em>Reabrir</em> (retomar a apuração).</li>
++      <li>No menu suspenso <strong>status</strong> ao lado do botão, escolha: <em>Em análise</em> (ainda apurando), <em>Resolvido</em> (concluído) ou <em>Fechado</em>.</li>
+@@ -253 +253 @@
+-      <tr><td><strong>{{ apuracao.0 }}</strong></td><td>Já está em tratamento. Em geral significa uma de duas coisas: (a) o chamado virou uma <strong>disputa com pergunta</strong> e <strong>aguarda o colaborador responder</strong> (que horas entrou/saiu); ou (b) o colaborador já regularizou e o chamado <strong>aguarda a supervisão materializar/fechar</strong>.</td><td>Se há pergunta pendente → esperar a resposta do colaborador e depois <em>✓ Validar resposta</em>. Se já respondida → concluir a regularização.</td></tr>
++      <tr><td><strong>Em análise</strong></td><td>Já está em tratamento. Em geral significa uma de duas coisas: (a) o chamado virou uma <strong>disputa com pergunta</strong> e <strong>aguarda o colaborador responder</strong> (que horas entrou/saiu); ou (b) o colaborador já regularizou e o chamado <strong>aguarda a supervisão materializar/fechar</strong>.</td><td>Se há pergunta pendente → esperar a resposta do colaborador e depois <em>✓ Validar resposta</em>. Se já respondida → concluir a regularização.</td></tr>
+@@ -289 +289 @@
+-      <tr><td><span style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fef9c3;color:#854d0e;font-weight:600;">{{ apuracao.0 }}</span></td><td><strong>Já está sendo tratado</strong> — mas ainda não terminou. Quase sempre é uma de duas coisas: <strong>(a)</strong> virou uma pergunta e está <u>esperando o colaborador responder</u> (que horas entrou/saiu); ou <strong>(b)</strong> ele já respondeu/regularizou e está <u>esperando você fechar</u>.</td><td>Se há pergunta pendente → aguarde a resposta dele e depois clique <em>✓ Validar resposta</em>. Se já respondida → conclua a regularização. <em>ex. "Confirme o horário da saída no dia 12/06" enviada e aguardando o colaborador.</em></td></tr>
++      <tr><td><span style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#fef9c3;color:#854d0e;font-weight:600;">Em análise</span></td><td><strong>Já está sendo tratado</strong> — mas ainda não terminou. Quase sempre é uma de duas coisas: <strong>(a)</strong> virou uma pergunta e está <u>esperando o colaborador responder</u> (que horas entrou/saiu); ou <strong>(b)</strong> ele já respondeu/regularizou e está <u>esperando você fechar</u>.</td><td>Se há pergunta pendente → aguarde a resposta dele e depois clique <em>✓ Validar resposta</em>. Se já respondida → conclua a regularização. <em>ex. "Confirme o horário da saída no dia 12/06" enviada e aguardando o colaborador.</em></td></tr>
+```
 
 ## 19/12 18:46 · sessao fa6bb2a55569 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -2451,52 +2666,4 @@ if _veta is not None:
 
 Leitura concluída sem criar, editar ou apagar arquivos. Testes, banco e logs de produção não executados. Confirmação independente do hash por Git [nao verificado], pois a cópia não contém metadados Git acessíveis. [nao verificado]
 
-## 19/12 18:23 · sessao e79df8c56d2f · - · - · origem=Ronald (tmux)
-
-### Encerramento e passivo
-
-**O passivo em D/D+1 continua sendo um achado no código.** A migração detecta uma pergunta já aberta no dia correto e conserva a pergunta antiga, registrando `FORA colisao`. Há teste que exige precisamente esse comportamento. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:168-176`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:183-198`.
-
-O encerramento de duplicatas da mesma identidade já existe:
-
-- `canonica_do_grupo` prioriza resposta válida e, no empate, o menor PK. `app/chamados/services/fio.py:1560-1571`.
-- `plano_de_retratacao` protege decisões de mérito e episódios diferentes. `app/chamados/services/fio.py:1574-1637`.
-- `retratar_para_canonica` executa sob transação e trava ordenada. `app/chamados/services/fio.py:1828-1851`.
-- `retratar_duplicata` carimba `duplicata`, preserva carimbo original quando existente e aponta a canônica em `recusa_motivo`. `app/chamados/services/fio.py:1854-1872`.
-- O executor do passivo registra auditoria individual e do grupo. `app/chamados/management/commands/backfill_decisoes_pergunta.py:363-379`.
-
-Essa porta atualmente recebe grupos de mesma chave e o fecho recusa outro dia do turno. `app/chamados/services/fio.py:1881-1884`, `2285-2307`, `2475-2481`.
-
-### Efeito da resposta
-
-Responder uma pergunta registra a resposta e o ato naquela pergunta. A resposta de horário depende de validação e materialização. `app/chamados/services/disputa_emissao.py:1700-1740`, `app/chamados/services/validacao.py:835-848`.
-
-Uma irmã muda pode ser encerrada pelo evento quando a luz do próprio marco acender e o dia estiver encerrado. Uma respondida fica protegida dessa passagem. `app/chamados/reconciliador.py:1396-1418`, `1477-1505`. Uma irmã ligada à célula errada D+1 não tem automaticamente o lastro do turno D, pois o juiz lê sua própria célula. `app/chamados/juizes.py:996-1039`.
-
-Depois de carimbada como duplicata, fica terminal inclusive se já respondida. `app/chamados/models.py:3950-3984`, `app/chamados/juizes.py:1612-1613`.
-
-### Medida em produção
-
-Consultar `PerguntaDisputa` com `motivo='orfao_14h'`, `tipo_resposta='hora'`, `conversa=False`, `data_evento__isnull=False`, excluindo `VIAS_FORA_DO_FATO`. Contar colisões do `classificar` da migração e pares adjacentes candidatos do mesmo colaborador, motivo e instância de marco. A classificação examina fonte inequívoca do turno, mas exclui `orfao_14h` materializada antes do teste de colisão. `app/chamados/models.py:3012-3052`, `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:95-177`.
-
-`classificar` faz leitura e julgamento em memória. `app/ponto/turnos.py:1864-1879`, `3070-3096`, `3140-3233`. O próprio comando de migração, mesmo em dry, executa escritas com rollback. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:5-6`. O volume atual é [nao verificado].
-
-A batida 147824 pertence ao passivo registrado. Seu estado atual é [nao verificado]. A lei L-099 atribui o dado de batida à intervenção administrativa. `app/docs/LEIS.md:124`.
-
-### Desenho proposto
-
-Aproveitar a classificação existente para colocar colisões comprovadas em uma porta de reconciliação, preservando o veto de exportada, horizonte e mérito. Eleger a canônica sob trava. Se estiver no dia errado, retratar a outra e rechavear a canônica no mesmo ato, revertendo tudo se houver recusa. `app/chamados/services/fio.py:1313-1384`, `1560-1655`, `1828-1872`.
-
-Os testes devem cobrir D/D+1 mudas, resposta em D, resposta em D+1, dois plantões efetivamente distintos, competência exportada, mérito perdedor, corrida de resposta e rollback após falha de rechaveamento. Mutantes correspondentes incluem agrupar pela data gravada, sempre escolher menor PK, aceitar dia civil, ignorar os vetos, ler antes da trava ou remover atomicidade. Proposta apoiada nas leis L-085, L-092, L-124 e L-130. `app/docs/LEIS.md:119`, `127`, `147`, `153`.
-
-O arquivo histórico `app/docs/RELATO-ARQUIVO.md:46688` cita ensaio verde e mutante vermelho para pergunta dupla, porém o arquivo de teste nominal não aparece na cópia. O teste disponível de plantio cobre a data do turno, plantio em D+1 e dois turnos separados. `app/chamados/tests/test_plantio_noturno_mais1.py:78-144`.
-
-Leitura exclusivamente de arquivos. Uma janela desse último teste foi indevidamente estendida até 149 linhas. Nenhum arquivo alterado. [nao verificado]
-
-## 19/12 18:22 · sessao 79bc6eb4c2d0 · - · - · origem=Ronald (tmux)
-
-A emissão foi centralizada e corrigida nas origens conhecidas. Ainda existe uma lacuna estrutural para perguntas MARCO com dois dias pedidos incorretamente. `dia_do_turno_da_linha` aceita o dia informado e o índice inclui esse dia, permitindo duas identidades distintas. Ocorrência atual em produção [nao verificado]. `app/chamados/services/fio.py:2160-2170`, `app/chamados/models.py:4435-4446`.
-
-A reprodução pelo fluxo completo, a inspeção dos fallbacks de contexto e uma validação da origem do dia são os próximos passos. Os detalhes, emissores e trechos literais foram enviados ao agente principal.
-
-_5185 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5187 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
