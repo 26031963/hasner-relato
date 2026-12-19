@@ -1,7 +1,155 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 22:47** · publicado em **18/12/2026 22:46** (UTC-3)
+> Ultima resposta processada: **18/12/2026 22:51** · publicado em **18/12/2026 22:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 22:51 · sessao 754b705e6bb1 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: curar a unicidade do titulo no selo e reconferir | onde: bin/tests/test_copias_por_obra.sh:38
+
+## 1. Fidelidade ao aval
+
+| Exigência de `x_2_aval.txt:1` | Conferência |
+|---|---|
+| Criador limpa no mesmo ato | Preservada. Skill:75 |
+| Mantém as duas cópias mais novas | Preservada. Skill:75 |
+| Pouso remove todas as cópias da obra | Preservada. Skill:75 | [nao verificado]
+| Ref anterior em `refs/rescaldo` | Preservada. Skill:75 |
+| Remoção sem `--force` | Preservada. Skill:75 |
+| Sem script operacional novo | Preservada. `x_1_diff.patch:1-61` |
+| Seis proibições de remoção | Todas preservadas. Skill:75 |
+
+Skill = `.claude/skills/raias-e-pouso/SKILL.md`.
+
+A linha 76 incorpora as ressalvas exigidas pelo CODEX item 1, preservando sua autoridade sobre cópias recusadas (`.claude/skills/codex-e-agentes/SKILL.md:44-47`).
+
+## 2. Compatibilidade com as regras vivas
+
+- O limite de duas cópias tem aval posterior ao corte de uma cópia por obra (`app/docs/CORTES.md:669`, `x_2_aval.txt:1`).
+- A limpeza no pouso deve respeitar o ato indivisível de merge, commit e deploy (`app/docs/LEIS.md:135`, Skill:46-48).
+- O ato sobre o estoque existente continua esperando o `!` (`app/docs/CORTES.md:768`, `app/docs/BACKLOG.md:2967`).
+- O diff é mão única e exige opus final com `APROVA-DIFF` antes do merge (`CLAUDE.md:301-305`).
+
+### B1 anterior — FECHADO
+
+| Caminho do wrapper | Proteção |
+|---|---|
+| `LEASE_PERDIDA` antes do GO (`bin/codex_pergunta.sh:1152`) | Skill:76 |
+| `LEASE_PERDIDA` no inventário final (`bin/codex_pergunta.sh:1205-1207`) | Skill:76 |
+| `LEASE_PERDIDA` no fechamento (`bin/codex_pergunta.sh:582-583`) | Skill:76 |
+| Recusa por inventário proibido (`bin/codex_pergunta.sh:1208-1214`) | Descarte específico pelo comando da `.recusa`, Skill:76 |
+| Recusa anterior à execução, rc 2 (`bin/codex_pergunta.sh:799-801`, `:1114`) | Regra de limpeza ordinária, Skill:75-76 |
+
+A proteção alcança inclusive o caso em que a `.recusa` já contém ordem de descarte e o fechamento posteriormente determina `LEASE_PERDIDA`. O descarte ordinário por inventário continua autorizado pelo CODEX item 1, com seu `flock` e `--force` (`bin/codex_pergunta.sh:1214`, `.claude/skills/codex-e-agentes/SKILL.md:44-47`, Skill:76).
+
+## 3. Mordida do selo
+
+Executei o juiz Python efetivo e os filtros dos 16 MORDE em memória, sem criar arquivos (`bin/tests/test_copias_por_obra.sh:14-53`, `:77-149`).
+
+| Estado | Resultado |
+|---|---|
+| Skill atual | rc 0 |
+| Cada um dos 16 MORDE | rc 3 |
+| Título apagado ou trocado | rc 3 |
+| Criador, mesmo ato, limite, pouso, ref, remoção sem força, sem script | Cada cláusula apagada ou trocada: rc 3 | [nao verificado]
+| Cada uma das seis proibições | Apagada ou trocada: rc 3 |
+| `LEASE_PERDIDA`, alcance temporal, recusa rc 3, comando `.recusa`, recusa rc 2 | Cada cláusula apagada ou trocada: rc 3 |
+
+A conferência literal funciona pelo comparador de `bin/tests/test_copias_por_obra.sh:22-25,47-52`.
+
+**B2 — BLOQUEIA — unicidade incompleta do título.**
+
+O juiz reconhece somente um espaço entre `##` e `Copias`. Acrescentar ao fim da skill uma segunda seção com o mesmo título Markdown, usando dois espaços, mantém o selo verde (`bin/tests/test_copias_por_obra.sh:38-42`).
+
+Estado reproduzido, mantendo a seção original intacta:
+
+```markdown
+##  Copias por obra (LIMPEZA-3-ORIGEM-1212-2010)
+```
+
+Seguido das próprias linhas 75 e 76.
+
+Resultados em memória (`bin/tests/test_copias_por_obra.sh:14-53,77-149`):
+
+| Estado | Juiz | MORDE vermelhos |
+|---|---|---|
+| Segundo título com dois espaços, corpo idêntico | rc 0 | 16/16 |
+| Segundo título H2 sublinhado com `---`, corpo idêntico | rc 0 | 16/16 |
+| Segundo título com dois espaços, limite aumentado para três | rc 0 | 16/16 |
+
+Mesmo com os corpos idênticos, há duas seções com o mesmo título. Portanto, o defeito está dentro da garantia expressa de unicidade (`bin/tests/test_copias_por_obra.sh:4,38-42,108-116`).
+
+**Bloqueia** por selo insuficiente de entrega obrigatória (`x_2_aval.txt:1`, `CLAUDE.md:164`).
+
+## 4. Referências
+
+Hashes recalculados pela convenção de `bin/tests/test_claude_md_regras_preservadas.sh:122-129`.
+
+| Linha da skill | SHA-256 abreviado | Linha do `.ref` |
+|---|---|---|
+| 74 | `bf0e4b9640b08064…` | 643 |
+| 75 | `dbd184a88fe83d2e…` | 775 |
+| 76 | `578ad5e4d761d09d…` | 321 |
+
+- Contra a main informada no anexo, três hashes acrescentados e zero removidos (`x_1_diff.patch:17-47`).
+- O delta substitui corretamente o hash da ressalva anterior (`x_3_delta_s4.patch:14-35`).
+- Multiconjunto conferido em memória com 882 linhas, zero faltantes e zero excedentes (`bin/tests/test_claude_md_regras_preservadas.sh:93-96,122-129`).
+- Nome da regra presente em `bin/tests/claude_md_regras.ref:122`.
+
+Comparação direta com a main [nao verificado].
+
+## 5. Leitores
+
+| Leitor da skill | Local |
+|---|---|
+| Agentes pelo gatilho | `CLAUDE.md:76-81` |
+| Selo novo | `bin/tests/test_copias_por_obra.sh:9-53` |
+| Instrumento com efeito | `bin/tests/test_instrumento_so_com_efeito.sh:11-31` |
+| Preservador | `bin/tests/test_claude_md_regras_preservadas.sh:93-96` |
+| Modelo de agente | `bin/tests/test_agente_no_modelo.sh:357-365,433-440` |
+| Segredo | `bin/tests/test_segredo_fora_do_argv.sh:34-40` |
+| Suite | `bin/tests/test_suite_sh.sh:20-24` |
+| Teto de construtores | `bin/tests/test_teto_construtores_fonte_unica.sh:15,47-50` |
+
+O leitor dos `.ref` continua em `bin/tests/test_claude_md_regras_preservadas.sh:44,66,131-150`, com escritor das linhas em `:138`.
+
+Nenhuma quebra identificada nesses leitores. O selo entra pelos runners existentes (`bin/regua.sh:138-145`, `bin/suite_impacto_host.sh:18-48`). Execução integral [nao verificado].
+
+## 6. Reconferência do laudo anterior
+
+| Item | Resultado |
+|---|---|
+| B1 | Fechado. Proteção incondicional da lease, Skill:76. |
+| B2 | Os dois estados anteriores com H1 foram fechados. Permanece o defeito de unicidade demonstrado nesta volta (`bin/tests/test_copias_por_obra.sh:34-42`). |
+| B3 | Continua fechado (`bin/tests/claude_md_regras.ref:122`). |
+| F1 | Continua em fila (`app/docs/BACKLOG.md:2967`, `CLAUDE.md:297-300`). |
+
+**F1 — FILA.** O BACKLOG ainda atribui a construção ao opus. A cláusula pétrea vigente atribui `.claude/` ao Codex nas obras novas.
+
+**Estado que falha** — despacho de opus construtor com os quatro arquivos do diff, recusável pela porta de `bin/disjuntor.py:4219-4223`. Divergência externa à fatia textual, em fila pelo `CLAUDE.md:168-170`. Autoria efetiva [nao verificado].
+
+## 7. Vedação de títulos e limite do selo
+
+A guarda nova não barra texto legítimo presente na skill atual. Seus títulos são H2, e os separadores do frontmatter são `---` (Skill:1-4,11-81).
+
+Conferência em memória:
+
+| Texto acrescentado | Juiz |
+|---|---|
+| `# comentario` indentado com quatro espaços | rc 0 |
+| Separador `---` | rc 0 |
+| Separador isolado `====` | rc 3 |
+| Seção sob H1 revogado | rc 3 |
+
+Fonte: `bin/tests/test_copias_por_obra.sh:27-36`.
+
+O cabeçalho acerta ao limitar o julgamento semântico de prosa de outras seções. A promessa de unicidade, entretanto, permanece descumprida pelo estado estrutural demonstrado em B2 (`bin/tests/test_copias_por_obra.sh:4,38-42`).
+
+## Próximo passo
+
+Curar B2, reconferir e cumprir suite verde e opus final com `APROVA-DIFF` (`CLAUDE.md:171-174,301-305`). [nao verificado]
+
+PROXIMO vivo, suite inteira, efeito real, GB liberados e teto efetivo de cópias [nao verificado]. [nao verificado]
 
 ## 18/12 22:47 · sessao e4237ef47e96 · PREVISTO-ZERADO-SEM-GUARDA · leitura · origem=Code
 
@@ -2886,397 +3034,4 @@ Pouso dos pré-requisitos, resultados do selo integral e aprovações [nao verif
 
 Inspeção exclusivamente estática, sem executar selos ou modificar arquivos.
 
-## 18/12 22:20 · sessao 2ec1390bdcfb · PISTA-PESO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir REDs, certificar pouso A e colher opus final/APROVA-DIFF | onde: bin/tests/test_pista_admissao.sh:944
-
-OBRA PISTA-PESO, volta C4, base `19c71b7c79381c48c30fdc643b1a99eec66f11f0`.
-
-## Entrega
-
-- **B1.** O rc real da suíte é persistido em `resultado` antes de inspect, remoção e limpeza. O recibo pode ser publicado com a reserva ainda mantida. A recuperação conserva o resultado conhecido. Uma suíte que retorna 130 conserva esse valor em `resultado` e publica rc 1 no protocolo. `bin/pista.sh:119,199,277,290,318`.
-- **B2.** A exclusão `.admissao` protege as transições de estado. A operação demorada usa `.operacao` por job. Ping, estado e espera podem disparar recuperação em segundo plano. `bin/pista.sh:41,404,427,437,541,562,612`, `bin/pista_roda.sh:126`.
-- **B3.** A drenagem comprova primeiro a saída dos produtores legados, recupera os abandonados e aguarda os leitores antes de trocar o executor. `bin/pista.sh:696,751,785`.
-- **B4.** Cancelamento antes ou depois do lançamento remove a cópia pelo host. A limpeza contempla também uma remoção parcial que deixou o diretório sem `.git`. A falha conserva a possibilidade de repetição. `bin/pista.sh:245,318,369`.
-- **F1.** Lançamento comprometido sem resposta, com `ps` vazio, conserva a reserva. A presença posterior do container permite resolver a limpeza. `bin/pista_roda.sh:136,149`, `bin/pista.sh:329-337`.
-- **F3.** Recuperações disparadas por ping ou espera acionam a retenção. A varredura e ordenação do histórico ocorrem fora da exclusão de admissão. `bin/pista.sh:404,427,457`.
-- **F6.** O Docker falso passou a produzir resultados vermelhos, atrasos parametrizados por etapa e eventos de intercalamento. A identificação e espera pela morte dos processos do selo usam pidfd. `bin/tests/test_pista_admissao.sh:26,203,213,241,556,597`.
-- **F7.** A trilha registra o pedido antes da operação e a conclusão antes da publicação terminal do cancelamento. `bin/pista.sh:362,369,652`.
-
-O diff ficou restrito a `bin/pista.sh`, `bin/pista_roda.sh` e `bin/tests/test_pista_admissao.sh`, com o cliente do pouso B preservado. `bin/suite.sh:496-547`, `bin/tests/test_pista_admissao.sh:729`.
-
-## Execução local
-
-**19 casos verdes. 14 mutantes mortos, todos com rc 1.** Os diffs foram aplicados individualmente em cópias temporárias por `git apply`. O selo final retornou rc 0. `bin/tests/test_pista_admissao.sh:944`.
-
-Comando executado:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp/tmp.R4gtoYQhEi \
-  bash bin/tests/test_pista_admissao.sh
-```
-
-A certificação oficial pelo Code, a suíte contra as pistas atuais e o opus final permanecem [nao verificado]. [nao verificado]
-
-## REDs
-
-| Regra | Falha observada sem a cura | Selo |
-|---|---|---|
-| B1 | Rc real ausente quando a limpeza falha | `bin/tests/test_pista_admissao.sh:556` |
-| B2 | Consulta expira após 30 s | `bin/tests/test_pista_admissao.sh:597` |
-| B3 | Espera legada expira aguardando o executor morto | `bin/tests/test_pista_admissao.sh:904` |
-| B4 | Cópia criada antes do lançamento permanece | `bin/tests/test_pista_admissao.sh:657` |
-| F1 | Lançamento inconclusivo termina indevidamente em 130 | `bin/tests/test_pista_admissao.sh:634` |
-| F3 | Ping recupera o job, mas deixa o recibo fora da retenção | `bin/tests/test_pista_admissao.sh:690` |
-| F7 | Rc terminal publicado antes da trilha | `bin/tests/test_pista_admissao.sh:711` |
-| B4 parcial | Remoção inconclusiva da cópia cujo `.git` desapareceu | `bin/tests/test_pista_admissao.sh:657` |
-
-Durante a execução, a fixture de retenção revelou uma corrida entre o nascimento do container e a confirmação do lançamento. Corrigi o teste para aguardar `lancado` antes de matar o dono e simular a saída do container. O caso final passou e o mutante F3 continuou vermelho. `bin/tests/test_pista_admissao.sh:690`.
-
-## Mutantes aplicáveis
-
-Cada bloco deve ser aplicado isoladamente sobre a entrega C4, seguido do caso indicado. [nao verificado]
-
-### D1 — admissão por peso
-
-`capacidade` falhou em `8+8 em 10`. `bin/tests/test_pista_admissao.sh:263`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -441,7 +441,7 @@
-     fila = [o for o in ds if not (o / "rc").exists() and not (o / "inicio").exists()]
-     if not fila or min(fila, key=ordem) != d:
-         return False
--    if medida(ds)["voo"] + peso(d) > capacidade:
-+    if False:
-         return False
-     grava(d / "limpeza", agora())
-     grava(d / "inicio", agora())
-```
-
-### D2 — FIFO
-
-`fifo` falhou em `ultrapassou dezembro`. `bin/tests/test_pista_admissao.sh:288`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -439,7 +439,7 @@
-     if not d.is_dir() or (d / "rc").exists() or (d / "cancelando").exists():
-         return False
-     fila = [o for o in ds if not (o / "rc").exists() and not (o / "inicio").exists()]
--    if not fila or min(fila, key=ordem) != d:
-+    if not fila:
-         return False
-     if medida(ds)["voo"] + peso(d) > capacidade:
-         return False
-```
-
-### D3 — conservação da reserva
-
-`morto` falhou na conservação do peso do container vivo. `bin/tests/test_pista_admissao.sh:327,344`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -333,7 +333,7 @@
-                 # ps vazio nao prova que o daemon terminou um run sem resposta.
-                 raise Recusa(f"pista: {d.name}: lancamento inconclusivo")
-             grava(d / "lancado", agora())
--        if (automatico and not normal and not legado_terminal and
-+        if (False and automatico and not normal and not legado_terminal and
-                 not (d / "cancelando").exists() and estado and
-                 estado not in ("exited", "dead", "created")):
-             return False
-```
-
-### D4 — fechamento
-
-`instala_volta` falhou na recusa de pedido pela porta fechada. `bin/tests/test_pista_admissao.sh:846`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -501,7 +501,7 @@
-     capacidade = nucleos()
-     segundo = subprocess.check_output(["date", "+%m%d%H%M%S"], text=True).strip()
-     with trava():
--        if FECHADA.exists():
-+        if False:
-             raise Recusa("pista: fechada")
-         if par > capacidade:
-             raise Recusa(f"pista: peso {par} excede os nucleos")
-```
-
-### D5 — retenção
-
-`historico` falhou na contagem de 200 terminados. `bin/tests/test_pista_admissao.sh:435`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -468,7 +468,7 @@
-             if rc:
-                 (visiveis if fim_visivel(d, rc) else ocultos).append(d)
-         visiveis.sort(key=ordem)
--        antigos = visiveis[:-200] + ocultos
-+        antigos = ocultos
-         ARQUIVO.mkdir(exist_ok=True)
-         for inicio in range(0, len(antigos), 32):
-             with trava():
-```
-
-### D12 — cancelamento impede lançamento
-
-`copia_cancelada` falhou em `lancou apos cancelar`. `bin/tests/test_pista_admissao.sh:657`.
-
-```diff
-diff --git a/bin/pista_roda.sh b/bin/pista_roda.sh
---- a/bin/pista_roda.sh
-+++ b/bin/pista_roda.sh
-@@ -130,8 +130,6 @@
-                 return
-             il, img_id, pg, labels = preparado
-             with trava():
--                if not autorizado():
--                    return
-                 grava(R / "dados_suite", json.dumps({"sha": sha, "il": il, "img_id": img_id, "pg": pg}))
-                 grava(R / "lancamento", pista["agora"]())
-             r = docker("run", "-d", "--name", "pista_" + id, "--cpus", par,
-```
-
-### B1 — persistência do resultado real
-
-`remocao_falha` falhou em `rc real nao foi gravado antes da limpeza`. `bin/tests/test_pista_admissao.sh:556`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -280,7 +280,7 @@
-         raise Recusa(f"pista: {d.name}: docker wait ilegivel")
-     # Testemunha do rc real, anterior a inspect, rm, ps e remocao da copia.
-     with trava():
--        grava(d / "resultado", saida)
-+        pass
- 
- 
- def resultado_conhecido(d):
-```
-
-### B2 — exclusão durante consulta Docker
-
-`docker_lento` expirou após 30 segundos. `bin/tests/test_pista_admissao.sh:597`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -229,7 +229,8 @@
- 
- 
- def container(id, fd):
--    return containers(fd).get("pista_" + id, "")
-+    with trava():
-+        return containers(fd).get("pista_" + id, "")
- 
- 
- def passo(d, nome, operacao):
-```
-
-### B3 — drenagem dos leitores
-
-`instala_abandonado` expirou esperando o recibo legado. `bin/tests/test_pista_admissao.sh:904`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -740,7 +740,7 @@
-             pedido = next((v.split(b"=", 1)[1] for v in env if v.startswith(b"SSH_ORIGINAL_COMMAND=")), b"")
-             verbo = pedido.split()[:1]
-             if verbo in ([b"espera"], [b"log"], [b"ping"], [b"estado"]):
--                if leitores:
-+                if True:
-                     encontrados.append(proc.name)
-                 continue
-         if filho_roda or filho_porta or roda in nomes or porta_antiga:
-```
-
-### B4 — remoção da cópia
-
-`copia_cancelada` falhou em `copia anterior ao run sobrou`. `bin/tests/test_pista_admissao.sh:657`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -355,7 +355,6 @@
-             passo(d, "limpar bancos", lambda: docker("exec", "-i", "pista_db", "sh", "-c",
-                   'exec psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d postgres',
-                   fd=fd, entrada=sql))
--    limpa_copia(d, fd, normal)
-     return True
- 
- 
-```
-
-### F1 — lançamento sem resposta
-
-`lancamento_incerto` recebeu indevidamente resposta de cancelamento concluído. `bin/tests/test_pista_admissao.sh:634`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -329,9 +329,6 @@
-     if em_voo:
-         estado = container(d.name, fd)
-         if (d / "lancamento").exists() and not (d / "lancado").exists():
--            if not estado:
--                # ps vazio nao prova que o daemon terminou um run sem resposta.
--                raise Recusa(f"pista: {d.name}: lancamento inconclusivo")
-             grava(d / "lancado", agora())
-         if (automatico and not normal and not legado_terminal and
-                 not (d / "cancelando").exists() and estado and
-```
-
-### F3 — retenção após recuperação
-
-`retencao_recuperada` falhou em `ping nao arquivou a recuperacao`. `bin/tests/test_pista_admissao.sh:690`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -431,7 +431,6 @@
-             cancela_job(d, fd, "dono morto", automatico=True)
-         except Recusa:
-             return  # Falha conserva o estado e a reserva, para nova tentativa.
--    arquiva()
- 
- 
- def admite(d, capacidade):
-```
-
-### F7 — auditoria anterior ao rc
-
-`auditoria_previa` falhou em `rc saiu antes da trilha`. `bin/tests/test_pista_admissao.sh:711`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -371,15 +371,15 @@
-         # A trilha precede a publicacao terminal. A medida posterior projeta
-         # a retirada deste job, ainda sob a mesma exclusao.
-         depois = medida([o for o in pendentes() if o != d])
--        if not resultado_conhecido(d):
--            trilha(d.name, quem, antes, depois, "limpeza concluida" if legado_terminal else "cancelado")
--        elif quem != "termino" and quem != "dono morto":
-+        if resultado_conhecido(d) and quem != "termino" and quem != "dono morto":
-             trilha(d.name, quem, antes, depois, f"ja terminou rc={le(d / 'rc')}")
-         (d / "limpeza").unlink(missing_ok=True)
-         if not (d / "rc").exists():
-             terminal(d, 130)
-         else:
-             (ATIVOS / d.name).unlink(missing_ok=True)
-+        if not resultado_conhecido(d):
-+            trilha(d.name, quem, antes, depois, "limpeza concluida" if legado_terminal else "cancelado")
- 
- 
- def cancela_job(d, fd, quem, automatico=False, legado_terminal=False):
-```
-
-### B4 adicional — retomada de remoção parcial
-
-`copia_cancelada` falhou em `remover copia inconclusiva`. `bin/tests/test_pista_admissao.sh:657`.
-
-```diff
-diff --git a/bin/pista.sh b/bin/pista.sh
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -253,14 +253,6 @@
-                                    capture_output=True, pass_fds=(fd, preparo_fd), timeout=DOCKER_TIMEOUT)
-             except (OSError, subprocess.TimeoutExpired) as e:
-                 raise Recusa(f"pista: {d.name}: remover copia: {e}") from None
--            if r.returncode and w.exists() and not (w / ".git").exists():
--                # O git pode ter removido o registro antes de falhar. A
--                # pasta restante continua exclusiva do ID e pode ser podada.
--                try:
--                    shutil.rmtree(w)
--                except OSError as e:
--                    if not normal:
--                        raise Recusa(f"pista: {d.name}: remover copia: {e}") from None
-             if r.returncode and w.exists() and normal and (d / "dados_suite").exists():
-                 # A suite roda como root na imagem. O helper original e apenas [nao verificado]
-                 # para a limpeza normal, nunca para um cancelamento.
-```
-
-## Censo dos 24 casos de x_5
-
-| Caso | Destino |
-|---|---|
-| 1, 2, 3, 8 | Publicação atômica, dono identificado, executor suspenso e staging incompleto em `bin/tests/test_pista_admissao.sh:478`. O abandono depende da identidade do dono. `bin/pista.sh:398`. |
-| 4, 5 | Falhas de remoção e Docker inconclusivo em `bin/tests/test_pista_admissao.sh:327,556,634`. |
-| 6 | Publicação, retenção, cancelamento e auditoria em `bin/tests/test_pista_admissao.sh:360,453,556,711`. |
-| 7 | Colisão em `runs` e arquivo, concorrência e virada anual em `bin/tests/test_pista_admissao.sh:288,307`. |
-| 9 | ID exato, prefixos inválidos e recibos legados de sete hexadecimais em `bin/tests/test_pista_admissao.sh:360,395`. |
-| 10, 11 | Cancelamentos concorrentes, SQL delimitado, falhas e retomada em `bin/tests/test_pista_admissao.sh:360,657`. |
-| 12 | Arquivo concorrente com espera, log e cancela em `bin/tests/test_pista_admissao.sh:395,453`. |
-| 13 | Pede durante exclusão do arquivo e histórico de 5.566 entradas em `bin/tests/test_pista_admissao.sh:395`. A varredura ocorre fora da admissão em `bin/pista.sh:457`. |
-| 14 | Restauração do histórico e colisão na volta em `bin/tests/test_pista_admissao.sh:825`. |
-| 15 | Reconhecimento de cancelamento pelo cliente pertence ao pouso B. `bin/suite.sh:685-754`. |
-| 16 | Recusa de peso impossível no servidor em `bin/tests/test_pista_admissao.sh:263`. Elegibilidade antecipada pertence ao B. `bin/suite.sh:589-606`. |
-| 17 | Falha de nproc e compatibilidade do ping em `bin/tests/test_pista_admissao.sh:263,729`. Validação dos campos novos pelo cliente pertence ao B. `bin/suite.sh:501-516`. |
-| 18 | Conciliação entre ping e estado pertence à fórmula do pouso B. `bin/suite.sh:501-547`. |
-| 19 | Fronteira fracionária e mutante C16 pertencem ao B. `bin/tests/test_suite_pista_c16.sh:225-233,365`. |
-| 20 | Default remoto 8 em `bin/tests/test_pista_admissao.sh:263`. Default local preservado em `bin/suite.sh:191,665-668`. |
-| 21 | Troca concorrente da tag em `bin/tests/test_pista_admissao.sh:519`. |
-| 22 | Barreira de instalação, hashes, abandono legado e falhas em `bin/tests/test_pista_admissao.sh:825,904,919`. |
-| 23, 24 | Fixtures do ping antigo e âncoras dos mutantes pertencem ao B. `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_rota_pista.sh:59,477,721-746,830-839`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_acorda.sh:386`. |
-
-## Decisões técnicas a conferir
-
-- Um lançamento já comprometido pela marca `lancamento` pode ter sido recebido pelo daemon. O cancela registra o pedido imediatamente e coordena sua resolução pela exclusão do job. O peso permanece retido perante incerteza, com o ID identificável no estado. `bin/pista_roda.sh:132-149`, `bin/pista.sh:329-337,652-673`.
-- Falha de inspect conserva o rc real e registra `oom=1` conservadoramente quando falta a prova de `OOMKilled=false`. A certificação continua exigindo `oom=0`. `bin/pista.sh:290`, `bin/pista_certifica.sh:70-79`.
-- A limpeza cancelada utiliza a remoção pelo host. Se permissões do diretório a impedirem, o passo falha e a reserva permanece pendente para repetição. O helper Docker original está reservado à limpeza normal. As permissões efetivas das cópias nas pistas estão [nao verificado]. `bin/pista.sh:245-275`.
-- A identificação dos processos legados depende de `/proc`, argumentos, descritores e ambiente. Sua correspondência com os processos reais das duas pistas permanece [nao verificado]. `bin/pista.sh:696`.
-
-## Instalação e volta pela sessão
-
-1. Code conclui a revisão dos REDs, certifica o pouso A com `bin/suite.sh` atual contra as pistas atuais e colhe opus final/APROVA-DIFF. `bin/tests/test_pista_admissao.sh:729,944`. Certificação efetiva [nao verificado].
-
-2. Instalar primeiro `pista` e depois `pista3`, uma por vez. Medir a janela anterior e preparar o par executável em staging, conferindo os SHA256. `bin/pista.sh:681,785`. Operação real [nao verificado].
-
-3. Em cada pista, por acesso administrativo autorizado, executar:
-
-   ```bash
-   env -u SSH_ORIGINAL_COMMAND \
-     "$staging/pista.sh" --instala "$staging/pista_roda.sh" "$backup"
-   ```
-
-   O backup exclusivo conserva o par e os hashes. A porta nova fecha a entrada, drena produtores, abandonados e leitores, troca o executor, confere o par e reabre. `bin/pista.sh:751,785`.
-
-4. Conferir os hashes instalados, ping com `fechada=0`, recibos antigos e um pedido completo com parallel 8. Concluir a primeira pista antes de iniciar a segunda. `bin/pista.sh:486,562,591,785`. Operação real [nao verificado].
-
-5. Medir duas horas antes e duas horas depois por pista, considerando suítes/hora, duração média, tempo do estado e carga. A sessão registra os números no RELATO. O instrumento usa o pedido SSH do `bin/suite.sh`, quem pediu espera o job, o limite é a capacidade da pista e Docker inconclusivo conserva peso. Desligamento por decisão expressa de Ronald. `bin/suite.sh:496-547,665-712`, `bin/pista.sh:437,486,562`. Medições completas [nao verificado].
-
-6. Para desligar, a sessão primeiro reverte, certifica e publica o cliente com ambas as pistas novas abertas. Depois, em cada pista separadamente:
-
-   ```bash
-   env -u SSH_ORIGINAL_COMMAND \
-     "$staging/pista.sh" --volta "$backup"
-   ```
-
-   A volta fecha a entrada, drena, verifica colisões, restaura o histórico, restaura o executor e por último a porta anterior. Conferir hashes, recibos antigos e pedido completo. `bin/pista.sh:816`, `bin/tests/test_pista_admissao.sh:825`. Operação real [nao verificado].
-
-LEI-AKITA — origem `bin/pista.sh` e `bin/pista_roda.sh`, testemunhas `peso`, `inicio` e `resultado`, RED `bin/tests/test_pista_admissao.sh`, consumidor `bin/suite.sh`, juízes novos 0. `bin/pista.sh:277,437,486`, `bin/tests/test_pista_admissao.sh:944`.
-
-_4595 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4596 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
