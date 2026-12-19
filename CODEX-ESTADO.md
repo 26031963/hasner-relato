@@ -1,7 +1,258 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:16** · publicado em **18/12/2026 23:17** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:18** · publicado em **18/12/2026 23:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:18 · sessao 1ed59820cc03 · LIMPEZA-3-ORIGEM-1212-2010 · construtor · origem=Code
+
+RESUMO: verde 1 | proximo: Code conferir diff, RED e suite | onde: bin/tests/test_copias_por_obra.sh:4
+
+Relatório gravado em [r.md](/tmp/tmp.Se5G3qYxfE/r.md).
+
+## Diff
+
+```diff
+--- a/bin/tests/test_copias_por_obra.sh
++++ b/bin/tests/test_copias_por_obra.sh
+@@ -4 +4,4 @@
+-# Garante a secao literal, visivel e sem titulo acima, com nome e identidade unicos na skill. Nao julga o sentido de outra prosa.
++# Garante o titulo literal unico e as duas linhas normativas da secao recortada pelo juiz.
++# A unicidade textual usa as substrings de nome e identidade, normalizando espacos, tabs e caixa.
++# Aplica as vedacoes lexicais de marcacao e H1 do juiz.
++# Fora da garantia: equivalencia visual ou semantica de titulos Markdown, sentido da prosa de outras secoes e execucao da limpeza.
+```
+
+## Conferência das quatro frases
+
+Referências às linhas após a edição.
+
+| Frase | Conferência no juiz |
+|---|---|
+| 4 | Título literal único, recorte e comparação das duas linhas normativas. `bin/tests/test_copias_por_obra.sh:25-29,41-61` |
+| 5 | Normalização de espaços, tabs e caixa, seguida da busca das duas substrings. `bin/tests/test_copias_por_obra.sh:41-51` |
+| 6 | Vedações lexicais de marcação e H1. `bin/tests/test_copias_por_obra.sh:31-39` |
+| 7 | Os limites declarados correspondem ao alcance das operações textuais do juiz e dos mutantes. `bin/tests/test_copias_por_obra.sh:30-61,65-168` |
+
+D1 cumprida integralmente. D2 conferida byte a byte contra a base, preservando juiz, 20 MORDE, skill e ambos os `.ref`. `bin/tests/test_copias_por_obra.sh:4-168`, `.claude/skills/raias-e-pouso/SKILL.md:74-76`, `bin/tests/claude_md_regras.ref:1`, `bin/tests/claude_md_linhas.ref:1`.
+
+## RED
+
+Execução isolada do selo retornou **rc 0, com 20 MORDE vermelhos**. `bin/tests/test_copias_por_obra.sh:70-84,167-168`.
+
+| MORDE | Mutantes executados |
+|---|---|
+| 1–3 | Seção apagada, limite 3, pouso apagado. `bin/tests/test_copias_por_obra.sh:86-94` |
+| 4–7 | Comentário HTML, frase contrária, ref apagada, proibição de cópia suja apagada. `bin/tests/test_copias_por_obra.sh:95-116` |
+| 8 | Duplicata literal. `bin/tests/test_copias_por_obra.sh:117-129` |
+| 9–15 | Pre, details, cercas de crases e tis, comentário HTML, H1 ATX e H1 sublinhado. `bin/tests/test_copias_por_obra.sh:131-155` |
+| 16 | Proibição com LEASE_PERDIDA apagada. `bin/tests/test_copias_por_obra.sh:157-159` |
+| 17–20 | Duplicatas com dois espaços, tab, sublinhado e limite divergente. `bin/tests/test_copias_por_obra.sh:161-165` |
+
+Leitores conferidos em `bin/regua.sh:138-145` e `bin/suite_impacto_host.sh:18-48`.
+
+Suite integral, certificação do Code, APROVA-DIFF do opus e efeito em produção [nao verificado]. [nao verificado]
+
+## 18/12 23:18 · sessao b5982bbc54e2 · PISTA-PESO · leitura · origem=Code
+
+RESUMO: bloqueia 7 | proximo: reduzir o escopo do pouso A e reconstruir sobre x_6/x_7 | onde: bin/pista_roda.sh:147
+
+## 1. Julgamento dos sete bloqueios da c5
+
+Conferi os caminhos na cópia. Os três arquivos têm 1.894 linhas. A identidade Git da cópia e a execução independente dos selos e dos mutantes estão [nao verificado].
+
+| Bloqueio | Julgamento | Classificação |
+|---|---|---|
+| B1 — ordenação concorrente com arquivamento | **Real.** A lista de candidatos sai da exclusão e posteriormente é ordenada. Se uma pasta desapareceu, `ordem()` pode chegar ao `stat()` inexistente. | Regressão da c5. `bin/pista_roda.sh:139-153`, `bin/pista.sh:143-160,443-469`. |
+| B2 — criação definitivamente recusada | **Real.** Uma falha anterior ao envio pode deixar `rpc=create`. A recuperação exige evidência do nascimento de um container que jamais nascerá. | Regressão. O executor atual recolhe o retorno do `docker run` e prossegue para o recibo. `bin/pista_roda.sh:90-110`, `bin/pista.sh:350-353`, `x_7_roda_atual.sh:58-73`. |
+| B3 — infraestrutura convertida em cancelamento | **Real.** A segunda consulta a `nproc` pode matar o executor antes da admissão. A recuperação publica 130 pela ausência de `inicio`. | Regressão introduzida pela admissão nova. `bin/pista_roda.sh:136-137,197-205`, `bin/pista.sh:179-186,382-384`. |
+| B4 — perda do log cancelado | **Real.** O caminho de interrupção confirmada pula `coleta()` e remove o container. | Regressão. O executor atual captura stdout e stderr diretamente no arquivo. `bin/pista.sh:361-390,578-599`, `x_7_roda_atual.sh:58-64`. |
+| B5 — prune omitido na retomada | **Real.** Diretório ausente encerra `limpa_copia()` antes do prune. | A falha de prune já podia passar despercebida no predecessor. A promessa de limpeza recuperável da c5 introduziu uma garantia descumprida. `bin/pista.sh:254-274,393-399`, `x_7_roda_atual.sh:71-73`. |
+| B6 — barreira de instalação | **Procedente.** O predecessor pode estar suspenso antes de publicar a pasta e lançar o executor depois da troca. | Obrigação operacional de qualquer instalação segura. `x_6_servidor_atual.sh:24-27`, `bin/pista.sh:692-705`. A barreira efetiva nas pistas está [nao verificado]. |
+| B7 — cobertura perdida | **Procedente como lacuna de prova.** `docker_lento` cobre criação lenta com executor vivo. Os testes de criação tardia e suspensão anterior ao start cobrem intercalamentos diferentes do start inconclusivo. | Garantia do desenho c5 insuficientemente provada. `bin/tests/test_pista_admissao.sh:440-460,718-745,777-814`. O efeito tardio do daemon real está [nao verificado]. |
+
+**Conclusão:** quatro bloqueios são regressões diretamente introduzidas pelo desenho novo. Os outros três envolvem limpeza, instalação e suficiência do selo. O PRINCIPIO obriga a resolver essas pendências antes de pousar a c5 com seu contrato atual. `CLAUDE.md:163-174`.
+
+## 2. O menor escopo que cumpre o aval literal
+
+O corte é identificado em `app/docs/LEIS.md:557`. Seu conteúdo literal foi fornecido em `x_5_avais.txt:1-2` e `x_10_backlog.txt:1`.
+
+| Decisão de x_4 | O que o aval exige | Escolha técnica |
+|---|---|---|
+| 1 | Admissão pela soma dos pesos e certificação em 8. | Persistência do peso. |
+| 2 | Admissão correta. | FIFO, preservando a disciplina de fila existente em `x_7_roda_atual.sh:10-24`. |
+| 3 | Impedir excesso de peso. | Exclusão indivisível e tratamento de reservas inconclusivas. |
+| 4 | Duas pistas funcionando com a versão do repositório. | Procedimento de troca, fechamento e volta. |
+| 5 | Retenção do histórico que prejudica o estado. | Limite de 200, arquivamento e consulta histórica. |
+| 6 | Solucionar o custo das consultas. | Eliminar subprocessos por entrada histórica. |
+| 7–10 | Preservar o instrumento e suas portas. | Gramática, campos adicionais, identidade exclusiva e manutenção da credencial no host. |
+| 11 | Medição de duas horas antes e depois, por pista. | Procedimento de verificação e desligamento. |
+| 12 | Versionar o servidor que possui o verbo `cancela`. | Redesenho completo do cancelamento, recuperação, SQL e auditoria. |
+
+Fontes das decisões `x_4_pedido.md:20-31`. Fontes das obrigações `x_5_avais.txt:1-2`, `x_10_backlog.txt:1`.
+
+### O contrato do cancela
+
+**É de pouso próprio.** O contrato original assim determina expressamente, inclusive atribuindo a construção ao Ronald no srv-glpi. `app/docs/RELATO-ARQUIVO.md:45752`, `x_11_contrato_cancela.txt:1`.
+
+A decisão 12 de x_4 incorporou esse trabalho e ainda acrescentou garantias de coordenação entre lançamento, cancelamento e recuperação. `x_4_pedido.md:31`.
+
+Neste pouso, a interação do `cancela` com a reserva precisa ser correta, porque o servidor atual grava rc 130 antes de confirmar a saída do container. Usar esse rc como sinal de liberação de peso introduziria excesso de admissão. `x_6_servidor_atual.sh:47-54`, `CLAUDE.md:24-29`. [nao verificado]
+
+A entrega integral do PISTA-PESO continua incluindo NOC, vercodex e as medidas operacionais. A adaptação da estimativa do cliente é necessária para que ele aproveite a capacidade ponderada, pois atualmente calcula duas vagas e divide a espera por dois. `x_5_avais.txt:1`, `bin/suite.sh:501-547`.
+
+## 3. Comparação dos desenhos
+
+| Critério | Remendo sobre x_6/x_7 | Prosseguir na c5 |
+|---|---|---|
+| Código de produção | Base de 129 linhas fornecida. Meta estimada de 230–350 linhas [nao verificado]. | 929 linhas, distribuídas em `bin/pista.sh:1-720` e `bin/pista_roda.sh:1-209`. |
+| Selo | Meta estimada de 200–350 linhas [nao verificado]. | 965 linhas em `bin/tests/test_pista_admissao.sh:1-965`. |
+| Admissão | Uma exclusão, peso, ordem e reserva persistidos. | Exclusão e índice de ativos já implementados. `bin/pista.sh:103-140,424-435`. |
+| Execução | `docker run` anexado, log direto e preparação atual. | `create`, `start`, chamadas auxiliares, reconciliação e coleta posterior. `bin/pista_roda.sh:90-125,154-173`. |
+| Histórico | `runs` limitado a ativos e terminados recentes. Migração inicial durante manutenção. | `runs`, `runs_antigos`, índice e arquivamento em lotes. `bin/pista.sh:103-140,443-469`. |
+| Falha inconclusiva | Reserva conservada, diagnóstico explícito e reconciliação administrativa. | Recuperação automática parcial, com estados que podem conservar a reserva indefinidamente. `bin/pista.sh:350-353,372-374,408-421`. |
+
+### Estados novos necessários no remendo
+
+Proponho quatro informações persistidas ou reaproveitadas:
+
+1. `peso`, gravado pelo `pede`.
+2. `ordem`, estabelecida na publicação sob exclusão.
+3. `dono`, com identidade estável do executor.
+4. `inicio` como reserva existente até o término confirmado, com um marcador simples de pedido de cancelamento quando necessário.
+
+Os mecanismos correspondentes já podem ser extraídos de `bin/pista.sh:82-91,143-160,424-435,489-524`. A suficiência da implementação menor ainda está [nao verificado].
+
+A c5 acrescenta também `.ativos`, `.ordem`, `.pedido`, `rpc`, `cancelando` com fases distintas e `.fechada`, além de exclusões por operação, autorização, índice e arquivo. `bin/pista.sh:25-33,103-140,350-377,489-524,644-705`, `bin/pista_roda.sh:90-121`.
+
+### Quais bloqueios desaparecem com o recorte?
+
+| Bloqueio | Efeito esperado |
+|---|---|
+| B1 | Desaparece o intercalamento específico se a decisão FIFO inteira permanecer sob a exclusão curta. `bin/pista_roda.sh:139-153`. |
+| B2 | Desaparece a dependência da marca `rpc=create`. A incerteza de um `docker run` continua exigindo reserva conservada. `bin/pista_roda.sh:90-110`, `x_7_roda_atual.sh:58-64`. |
+| B3 | Exige tratamento explícito de falha de capacidade após aceite. `bin/pista_roda.sh:136-137`. |
+| B4 | Desaparece a perda introduzida pela coleta posterior, preservando a captura direta. `x_7_roda_atual.sh:58-64`. |
+| B5 | Desaparece a retomada automática que pula o prune. O retorno da limpeza precisa ser conferido e eventual falha informada. `bin/pista.sh:254-274`, `x_7_roda_atual.sh:71-73`. |
+| B6 | Continua obrigatório. `x_6_servidor_atual.sh:24-27`. |
+| B7 | Permanece a prova de consultas rápidas diante de abandonados. O intercalamento específico de `create/start` sai com esse mecanismo. `bin/tests/test_pista_admissao.sh:440-460,777-814`. |
+
+### Limite decisivo do remendo
+
+Simplesmente trocar as duas travas antigas por uma soma de pesos seria insuficiente. O `cancela` atual publica rc antes do encerramento, e a morte de um processo pode liberar sua trava enquanto o Docker continua executando. `x_6_servidor_atual.sh:51-54`, `x_7_roda_atual.sh:25-35,58-73`.
+
+A solução menor precisa conservar a reserva quando houver possibilidade de execução. A garantia de liberação automática para toda falha de daemon fica como trabalho adicional, desde que a pista permaneça segura, o impedimento seja visível e haja procedimento administrativo comprovado. `CLAUDE.md:24-29,163-180`.
+
+## 4. Instalação e volta
+
+**Parar os pedidos da sessão e esperar `estado` mostrar a pista vazia é insuficiente.** Um `pede` antigo suspenso antes do `mkdir` ainda pode publicar um job. `x_6_servidor_atual.sh:24-27`.
+
+### Quem mais produz pedidos
+
+| Produtor | Evidência |
+|---|---|
+| Sessão e raias, inclusive chamada SSH direta | `app/docs/BACKLOG.md:2662-2663`. |
+| `suite.sh`, incluindo tentativa na segunda pista | `bin/suite.sh:636-669`. |
+| Voltas intermediárias, inteiras de pre-opus e pouso | `bin/volta_intermediaria.sh:71-78`. |
+| **ACORDA**, independentemente de despacho novo da sessão | `bin/acorda.py:57-78,85-105,195-245`. |
+| Cliente lançado pelo ACORDA | `bin/suite.sh:417-429`, `bin/tests/test_acorda.sh:409-424`. |
+
+A inteira noturna do mapa também executa `manage.py test` diretamente. Seu agendamento e sua concorrência efetiva com os jobs da pista estão [nao verificado]. `bin/suite_impacto_mapa.py:2,476-481`.
+
+### Procedimento proposto
+
+Uma pista por vez, com janela administrativa de indisponibilidade e troca do par completo:
+
+1. Guardar as versões anteriores, seus hashes e a medida de base. `x_5_avais.txt:1-2`, `x_4_pedido.md:23`.
+2. Pausar o ACORDA pela porta existente, que usa `lanca.lock` e geração, além de suspender os despachos manuais. `bin/pausar.sh:34-42,74-91`, `bin/suite.sh:417-429`.
+3. Impedir novas entradas no servidor, abrangendo sessões SSH existentes capazes de abrir novos canais e eventuais produtores locais. Deixar concluir os produtores já admitidos. A configuração administrativa disponível está [nao verificado].
+4. Comprovar que a população de produtores antigos e seus descendentes chegou a zero sob essa barreira. Conferir também containers e pedidos sem rc. Um processo destacado por `setsid` merece atenção expressa. `x_6_servidor_atual.sh:25-27`, `x_7_roda_atual.sh:38-73`.
+5. Com a entrada ainda fechada, migrar o histórico, instalar os dois arquivos, conferir os hashes e testar a porta. Reabrir somente depois da conferência do par. `x_4_pedido.md:23`, `CLAUDE.md:163-174`.
+
+A barreira pode aproveitar uma unidade administrativa que contenha integralmente os produtores e descendentes. Sua existência nas pistas está [nao verificado]. Sem essa contenção, uma manutenção com reinicialização controlada e entrada desabilitada até a conferência do par oferece uma fronteira entre gerações de processos. Disponibilidade e adequação desse procedimento aos hosts estão [nao verificado].
+
+**Volta:** fechar pela mesma barreira, drenar, devolver o histórico arquivado com verificação prévia de colisões, restaurar ambos os arquivos, conferir hashes e recibos e reabrir. Se o cliente ponderado já estiver publicado, voltar e certificar primeiro o cliente. `x_4_pedido.md:23,30`. [nao verificado]
+
+## 5. Decisão pela lei viva
+
+**DECIDIDO PELA LEI — PRINCIPIO, LEI-AKITA 1, 7 e 9, MENOS-E-MAIS: opção 2, reduzir o escopo técnico do pouso A | contestável.** `CLAUDE.md:10-11,26-32,163-180`. [nao verificado]
+
+Razões:
+
+- A origem do problema comprovado é a admissão por duas vagas fixas, agravada pela varredura do histórico. O dado recebido informa 16 trabalhadores em dez núcleos e consultas de estado de 32 e 13 segundos. `x_7_roda_atual.sh:10-35`, `x_6_servidor_atual.sh:34-40`, `x_5_avais.txt:1-2`.
+- A sucessão de 4, 5 e 7 bloqueios, conforme os laudos fornecidos, decorre em parte das novas responsabilidades sobre o ciclo de vida do Docker. A c5 introduziu chamadas e fases adicionais que abriram os caminhos B1–B4. `bin/pista_roda.sh:90-153`, `bin/pista.sh:339-399`.
+- O contrato do `cancela` possui fronteira própria. A extensão da decisão 12 é uma decisão técnica revisável pela PARADA 5. `app/docs/RELATO-ARQUIVO.md:45752`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
+
+O gatilho literal do LAÇO por arquivo repetido entre c4 e c5 não ocorreu, conforme os laudos fornecidos. A outra condição, repetição de testes vermelhos na inteira, está [nao verificado]. `CLAUDE.md:212-219`. [nao verificado]
+
+A medida adicional exigida pelo corte LACO-MEDE-IMPACTO deve ser considerada. Impacto em colaboradores e minutos por competência, frequência dos bloqueios e produtividade das pistas estão [nao verificado]. A medida pertinente ao instrumento foi determinada diretamente pelo Ronald. `app/docs/CORTES.md:717`, `x_5_avais.txt:1`.
+
+### Saldo para o BACKLOG
+
+| Saldo | Dono proposto |
+|---|---|
+| Contrato integral do `cancela`: bancos exclusivos, término confirmado, auditoria e prevenção de nascimento posterior. | Ronald, conforme `app/docs/RELATO-ARQUIVO.md:45752`. |
+| Recuperação automática de operações Docker inconclusivas, incluindo término real após morte do executor. | Sessão, construção Codex, se a medida justificar mecanismo adicional. `bin/pista.sh:350-407`, `CLAUDE.md:175-180`. |
+| Limpeza recuperável de worktrees e helpers abandonados, além da limpeza normal necessária em A. | Sessão/Codex. `bin/pista.sh:254-274`, `x_7_roda_atual.sh:71-73`. |
+| Pouso B: estimativa ponderada e compatibilidade dos consumidores. | Sessão/Codex. `bin/suite.sh:501-547,688-748`. |
+| NOC e vercodex, consultas paralelas e indicação de ausência de resposta. | Sessão e mantenedor dos painéis. `x_5_avais.txt:1`. Código dos painéis [nao verificado]. |
+
+A barreira de instalação, a segurança da reserva e a preservação dos recibos permanecem condições de A. O registro dos saldos segue o ESMERIL DO MARCO. `CLAUDE.md:163-170`, `.claude/skills/cura-e-selos/SKILL.md:23-27`.
+
+## 6. Brief do construtor
+
+### Decisões numeradas
+
+1. Partir do par x_6/x_7 e preservar preparação, argumentos Django, imagem, credenciais, montagens e captura direta do log. `x_7_roda_atual.sh:37-73`.
+2. Publicar pedido, peso, ordem e identidade do dono indivisivelmente. Garantir ID exclusivo também frente ao arquivo histórico. Reutilizar as propriedades da publicação da c5. `bin/pista.sh:489-524`.
+3. Substituir vagas fixas por reserva ponderada e FIFO sob uma exclusão curta. Peso padrão oito. Peso impossível recusado sem ID. `bin/pista.sh:424-435`, `x_5_avais.txt:1`.
+4. Manter cada operação Docker, Git e limpeza fora da exclusão global. Consultas devem responder independentemente da demora dessas operações. `x_7_roda_atual.sh:37-73`, `bin/suite.sh:501-505`.
+5. Liberar reserva somente quando o encerramento estiver comprovado e o executor não puder lançar o job posteriormente. Uma falha comprovadamente anterior ao lançamento permite concluir infraestrutura. Resposta inconclusiva mantém reserva e exige diagnóstico. `bin/pista.sh:350-353,382-399`.
+6. Coordenar o cancelamento com a admissão. Um pedido na fila pode ser retirado sob a mesma exclusão. Em voo, preservar a reserva até a confirmação do encerramento. O contrato completo segue seu pouso próprio. `x_6_servidor_atual.sh:47-54`, `app/docs/RELATO-ARQUIVO.md:45752`.
+7. Arquivar os terminados antigos durante a migração inicial e incrementalmente depois. Manter os 200 recentes como escolha técnica, os oito exibidos e as consultas por ID. Nenhuma consulta percorre `runs_antigos`. `x_4_pedido.md:24-25`, `x_6_servidor_atual.sh:34-46`.
+8. Preservar a gramática consumida pelo cliente. Expor no ping núcleos, peso reservado e peso na fila, conservando a data final. `bin/suite.sh:501-512`, `bin/pista.sh:621-628`.
+9. Tratar variação de capacidade e falha de `nproc` explicitamente. Impedir nova admissão se a capacidade consultada for insuficiente. Mudança de núcleos durante execução nas pistas está [nao verificado]. `bin/pista_roda.sh:136-143`.
+10. Entregar procedimento administrativo de instalação e volta, com prova usando o predecessor real e conferência do par. `x_6_servidor_atual.sh:24-27`, `x_7_roda_atual.sh:38-73`.
+
+### Censo
+
+| Papel | Sítio |
+|---|---|
+| Entrada, validação, publicação e cancelamento | `x_6_servidor_atual.sh:5-27,47-54`. |
+| Escritor de início, pid, rc, fim, resumo e log | `x_7_roda_atual.sh:8-73`. |
+| Leitores de recibos e estado | `x_6_servidor_atual.sh:28-46`. |
+| Cliente, seleção de pista, pedido e coleta | `bin/suite.sh:501-547,589-606,636-809`. |
+| Certificação | `bin/pista_certifica.sh:48-119`. |
+| Leitura dos recibos de impacto | `bin/suite_impacto_estado.py:26-60`. |
+| ACORDA e pausa | `bin/acorda.py:195-245`, `bin/pausar.sh:34-42,74-91`. |
+| Selos consumidores do protocolo | `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`. |
+| NOC, vercodex, crons externos e configuração SSH | [nao verificado]. |
+
+### RED e mutantes
+
+Casos a entregar pela porta real dos scripts, com dublês de infraestrutura e intercalamentos controlados.
+
+| RED | Mutante que deve morrer |
+|---|---|
+| 1. Dez núcleos: 8+8 espera, 8+2 entra. Dezesseis: dois de 8 entram. | Restaurar as duas vagas fixas. `x_7_roda_atual.sh:25-35`. |
+| 2. Dois pedidos disputam a última folga simultaneamente. | Separar conferência e reserva. `bin/pista.sh:424-435`. |
+| 3. Primeiro da fila pesa 8, segundo pesa 2. Virada de ano. | Admitir qualquer pedido que caiba ou ordenar pelo ID textual. `x_7_roda_atual.sh:10-24`. |
+| 4. Peso ausente vale 8. Peso impossível sai sem ID. | Aceitar peso acima da capacidade. `bin/pista.sh:477-493`. |
+| 5. Falha de `nproc` após aceite. | Classificar infraestrutura como cancelamento. `bin/pista_roda.sh:136-137`. |
+| 6. Pedidos simultâneos do mesmo SHA e colisão com histórico. | Restaurar `mkdir -p` sem exclusividade. `x_6_servidor_atual.sh:24-27`. |
+| 7. Executor suspenso antes da publicação e PID reciclado. | Considerar ausência de `pid` como abandono. `x_7_roda_atual.sh:18-20`. |
+| 8. Dono morto com container vivo. | Liberar reserva pela morte do dono. `bin/pista.sh:339-353`. |
+| 9. Cancelamento durante preparação ou execução. | Liberar reserva pela publicação antecipada de rc 130. `x_6_servidor_atual.sh:51-54`. |
+| 10. Falha definitiva anterior ao lançamento e lançamento inconclusivo. | Tratar ambos como ausência comprovada ou conservar indefinidamente a falha comprovada. `bin/pista_roda.sh:90-110`. |
+| 11. Verde, vermelho e log parcial de execução interrompida. | Suprimir o log até a coleta terminal. `x_7_roda_atual.sh:58-64`. | [nao verificado]
+| 12. Remoção da cópia seguida de falha no prune. | Considerar desaparecimento da pasta como conclusão do Git. `bin/pista.sh:254-274`. |
+| 13. Vários abandonados e Docker lento, com `ping`, `estado` e `pede` concorrentes. | Executar recuperação Docker sob exclusão global. `bin/pista.sh:339-399`, `bin/tests/test_pista_admissao.sh:440-460`. |
+| 14. Histórico de 5.566 entradas, nove pedidos, retenção e oito recibos visíveis. | Reintroduzir a varredura histórica com subprocesso por entrada. `x_6_servidor_atual.sh:34-40`. |
+| 15. Arquivamento concorrente com `espera`, `log` e consulta a ID legado. | Procurar somente em `runs`. `bin/pista.sh:93-100`. |
+| 16. Instalação com predecessor suspenso antes do `mkdir`, durante `setsid` e na coleta Docker. Volta com colisão. | Trocar o executor antes da barreira ou sobrescrever recibos. `x_6_servidor_atual.sh:24-27`, `x_7_roda_atual.sh:58-73`. |
+
+Os 16 mutantes informados da c5 devem ser censados pela sessão e confrontados com o novo desenho. Os diffs individuais e sua execução estão [nao verificado]. Cada propried
+
+[truncado em 20000 de 21178 caracteres]
 
 ## 18/12 23:16 · sessao 83de59fc9883 · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
 
@@ -2942,650 +3193,4 @@ Impacto em colaboradores e minutos por competência, frequência dos cinco defei
 
 Nenhum arquivo foi criado, editado ou apagado.
 
-## 18/12 22:30 · sessao 799b15e79b22 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: vermelho | proximo: integrar a resposta do juiz ao motor e ao oráculo, completar os REDs e certificar | onde: app/ponto/juiz_batida.py:233
-
-## 1. Entrega parcial
-
-Construí a primeira parte da fatia 2, correspondente à decisão financeira do intervalo pela ata, quando acompanhada da testemunha temporal necessária. A decisão está dentro do juiz existente, acessível por `periodos_do_dia`. Nenhuma alteração financeira foi ativada nos consumidores. (`app/ponto/juiz_batida.py:233,426,658`)
-
-A obra permanece aberta. O requisito de eliminar as derivações próprias do motor ainda não foi cumprido. (`app/ponto/motor_calculo_v2.py:3068,3530`)
-
-### Arquivos alterados
-
-| Arquivo | Alteração |
-|---|---|
-| `app/ponto/juiz_batida.py:225` | Resposta explícita de conservação da main, com classe e quantidades financeiras indeterminadas. |
-| `app/ponto/juiz_batida.py:233` | Decisão por pausa, cadastro do dia, testemunhas reais, desconto incidente, déficit, abatimento noturno e atribuição. |
-| `app/ponto/juiz_batida.py:426` | Extensão compatível da assinatura de `periodos_do_dia` por `contexto_intervalo`. |
-| `app/ponto/tests/test_intervalo_nucleo_f2.py:35` | 30 métodos de teste, com relógio congelado. |
-
-A bateria inicial foi escrita antes da implementação da decisão. Acrescentei guardas durante o refinamento, incluindo a compatibilidade da leitura nominal legada. (`app/ponto/tests/test_intervalo_nucleo_f2.py:185,277`)
-
-## 2. Cobertura construída
-
-| Regra | Teste | [nao verificado]
-|---|---|
-| RED 1 e 2, B1 fixo diurno e noturno | `test_intervalo_nucleo_f2.py:92,100` |
-| RED 3 e 4, déficit exato de dois minutos | `test_intervalo_nucleo_f2.py:105,111` |
-| RED 7, 8, 13 e 14, interseção da pausa fixa | `test_intervalo_nucleo_f2.py:116,124,154` |
-| RED 9, uma ponta sem validação | `test_intervalo_nucleo_f2.py:129` |
-| RED 10, duas marcas abaixo do piso | `test_intervalo_nucleo_f2.py:136` |
-| RED 11 e 12, duração escalar noturna e jornada curta | `test_intervalo_nucleo_f2.py:144,150` |
-| Duas pausas e segundos reais | `test_intervalo_nucleo_f2.py:160` |
-| Flag histórica adiada | `test_intervalo_nucleo_f2.py:168` |
-| Cadastros diferentes em dias consecutivos | `test_intervalo_nucleo_f2.py:174` |
-| Lacunas da distribuição escalar | `test_intervalo_nucleo_f2.py:198,316` |
-| Conservação L-084, crédito aberto e destinatário | `test_intervalo_nucleo_f2.py:209` |
-| Dispensa, validação e insuficiência da testemunha | `test_intervalo_nucleo_f2.py:222,231,244` |
-| SDF exclusivamente por nome, sem reconhecimento cadastral | `test_intervalo_nucleo_f2.py:288` |
-
-Os testes acima exercitam a resposta do juiz. Seus efeitos nas rubricas pagas pelo motor e pelo oráculo permanecem [nao verificado]. [nao verificado]
-
-### Sete casos do laço c71
-
-| Caso | Situação |
-|---|---|
-| B1a | Releitura v3 integral [nao verificado]. |
-| B1b | Pontualidade legada [nao verificado]. |
-| B1c | Leitura nominal legada e conservação L-084, `test_intervalo_nucleo_f2.py:277`. Valoração integral pendente. |
-| B2 | Contagem de julgamentos produtivos [nao verificado]. |
-| B3 | Guarda contra contexto de outro dia, `test_intervalo_nucleo_f2.py:261`. Herança pelo motor pendente. |
-| B4 | Respeito à recusa já publicada, `test_intervalo_nucleo_f2.py:253`. Precedência entre duas atas pela porta real pendente. | [nao verificado]
-| 90 minutos de HE | Insumos da decisão, `test_intervalo_nucleo_f2.py:269`. HE pelo escritor real pendente. |
-
-## 3. Mapa do motor antes e depois
-
-Os quatro sítios abaixo continuam pendentes de migração.
-
-| Sítio | Antes | Depois |
-|---|---|---|
-| `motor_calculo_v2.py:2058` | Mínimo aplicável | Idêntico |
-| `motor_calculo_v2.py:3068` | Desconto e déficit 12x36 | Idêntico |
-| `motor_calculo_v2.py:3530` | Desconto e déficit Comercial | Idêntico |
-| `motor_calculo_v2.py:1089` | Abatimento noturno por segmentos | Idêntico |
-
-**Contagem do núcleo no motor: 4 → 4.** O destino exigido pelo corte continua sendo zero derivações próprias da pausa. (`app/docs/CORTES.md:767`)
-
-Outras três derivações identificadas pertencem às demais fatias.
-
-- Crédito aberto, `app/ponto/motor_calculo_v2.py:2838`.
-- Pausa interna no Partido, `app/ponto/motor_calculo_v2.py:3205`.
-- Déficit dos vãos no Partido, `app/ponto/motor_calculo_v2.py:3286`.
-
-O transporte pelo motor continua pendente em `app/ponto/motor_calculo_v2.py:664,2741`. Os escritores existentes de segmentos, base HE e noturno continuam nas linhas `2087,1987,1114`.
-
-## 4. Quem mais lê
-
-| Função | Leitores identificados |
-|---|---|
-| `periodos_do_dia` | Motor, `app/ponto/motor_calculo_v2.py:664` |
-| | Pareamento, `app/ponto/turnos.py:1645` |
-| | Chamados, `app/chamados/juizes.py:1107` |
-| | Cadastro × Realidade, `app/escala/services/cadastro_realidade.py:301` |
-| | Exportação, `app/folha/export.py:1330` |
-| `_decisao_intervalo_da_ata` | `app/ponto/juiz_batida.py:658` |
-| `_conservar_intervalo` | `app/ponto/juiz_batida.py:233,460` |
-
-A leitura financeira adicional exige contexto explícito. O retorno legado e `com_intervalo=False` têm guarda de compatibilidade em `app/ponto/tests/test_intervalo_nucleo_f2.py:185`.
-
-LEI-AKITA: origem=ponto/juiz_batida.py::periodos_do_dia, testemunha=DNA do vínculo e batidas apuráveis, RED=ponto/tests/test_intervalo_nucleo_f2.py, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico.
-
-## 5. Mutantes para certificação pelo Code
-
-Os diffs seguintes foram conferidos com `git apply --check` sobre a candidata. A coluna de testes indica a falha esperada por inspeção do código. A morte efetiva dos mutantes permanece [nao verificado]. [nao verificado]
-
-Cada bloco deve ser aplicado individualmente. [nao verificado]
-
-### M01 — B1 retorna desconto zero e déficit nominal
-
-Teste `test_red_01_b1_fixa`, linha 92. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -369,8 +369,8 @@
-                 pausa['estado'] = 'DISPENSADA' if pausa['dispensas'] else 'SEM_INSTANTE'
-                 return _conservar_intervalo('LAMPADA_ACESA_SEM_INSTANTE', julgadas)
-             if not li and not lf:
--                pausa['estado'] = 'B1'
--                pecas = (janela,)
-+                pausa['estado'] = 'UMA_PONTA'
-+                pecas = ()
-             elif li != lf:
-                 pausa['estado'] = 'UMA_PONTA'
-                 if chaves in contexto['pausas_validadas']:
-```
-
-### M02 — Zera déficit até dez minutos
-
-Testes `test_red_03_batida_58_sem_tolerancia` e `test_red_04_batida_58_noturna`, linhas 105 e 111. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -400,6 +400,8 @@
-                     return _conservar_intervalo('MINIMO_SUBLEGAL_AJUSTE_NAO_COMPROVADO', julgadas)
-                 pausa['devido'] = devido_total if len(pausas) == 1 else n
-                 deficit = max(0.0, pausa['devido'] - desconto_base)
-+                if deficit <= 10:
-+                    deficit = 0.0
-                 if deficit > 0 and base <= 240:
-                     return _conservar_intervalo('DEFICIT_DIA_CURTO_SEM_REGRA_ESPECIFICA', julgadas)
-             noturno = minutos_noturnos_dos_intervalos(e, s, recorte, prorrogacao=prorrogacao)
-```
-
-### M03 — Reconhece par abaixo do piso
-
-Teste `test_red_10_piso_do_par_de_dois_minutos`, linha 136. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -380,7 +380,7 @@
-                 ini, fim = instantes[a], instantes[z]
-                 if ini > fim:
-                     return _conservar_intervalo('PONTAS_DA_PAUSA_INVERTIDAS', julgadas)
--                if (fim - ini).total_seconds() < PISO_INTERVALO_SEGUNDOS:
-+                if (fim - ini).total_seconds() < 0:
-                     pausa['estado'] = 'ABAIXO_PISO'
-                     pecas = ()
-                 else:
-```
-
-### M04 — Uma ponta recebe valoração B1
-
-Teste `test_red_09_uma_ponta_pergunta`, linha 129. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -372,10 +372,10 @@
-                 pausa['estado'] = 'B1'
-                 pecas = (janela,)
-             elif li != lf:
--                pausa['estado'] = 'UMA_PONTA'
-+                pausa['estado'] = 'B1'
-                 if chaves in contexto['pausas_validadas']:
-                     return _conservar_intervalo('VALIDADA_SEM_PAR_APURAVEL', julgadas)
--                pecas = ()
-+                pecas = (janela,)
-             else:
-                 ini, fim = instantes[a], instantes[z]
-                 if ini > fim:
-```
-
-### M05 — Deduz janela fixa inteira
-
-Testes das linhas 116, 124, 154 e 269. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -388,7 +388,7 @@
-                     pecas = ((ini, fim),)
-                     pausa['gozo'] = pecas
- 
--            recorte = MotorBase._intervalos_na_janela(e, s, pecas)
-+            recorte = pecas if pausa['estado'] == 'B1' else MotorBase._intervalos_na_janela(e, s, pecas)
-             recorte_base = MotorBase._intervalos_na_janela(e, s_he, recorte)
-             desconto = MotorBase._intra_real(recorte)
-             desconto_base = MotorBase._intra_real(recorte_base)
-```
-
-### M06 — Deduz duração até quatro horas
-
-Teste `test_red_12_duracao_ate_quatro_horas`, linha 150. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -323,7 +323,7 @@
-                              devido=nominal, estado='B1', gozo=(), batidas=(), dispensas=(), janela=None,
-                              flag_indenizavel=te.intervalo_indenizavel, segmentos=(),
-                              desconto=0.0, desconto_base=0.0, deficit=0.0, desconto_noturno=0.0))
--        if bruto > 240:
-+        if bruto > 0:
-             mista = 0 < n_bruto < bruto
-             if s_he != s:
-                 outras = ('DURACAO_SEM_DISTRIBUICAO_NOTURNO',) if mista else ()
-```
-
-### M07 — Conserva noturno bruto após desconto escalar integralmente noturno
-
-Teste `test_red_11_duracao_inteiramente_noturna_sem_segmento_fabricado`, linha 144. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -333,7 +333,7 @@
-             if nominal > bruto:
-                 return _conservar_intervalo('DURACAO_MAIOR_QUE_PRESENCA', julgadas)
-             julgadas[0].update(desconto=float(nominal), desconto_base=float(nominal),
--                               desconto_noturno=float(nominal) if n_bruto == bruto else 0.0)
-+                               desconto_noturno=0.0)
-     else:
-         marcos = celula.dna['marcos']
-         if any(bool(marcos.get(a)) != bool(marcos.get(z)) for a, z in CelulaDia.PARES_PAUSA_DNA):
-```
-
-### M08 — Permite nova valoração de L-084
-
-Testes das linhas 209 e 277. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -264,9 +264,7 @@
-         return _conservar_intervalo('CONTEXTO_INTERVALO_INCOMPLETO')
-     if contexto['familia'] not in ('comercial', '12x36'):
-         return _conservar_intervalo('FAMILIA_FORA_DA_FATIA_2')
--    if contexto['cadastro_descreve'] is False:
--        return _conservar_intervalo('L084_COM_PAUSA')
--    if contexto['cadastro_descreve'] is not True:
-+    if contexto['cadastro_descreve'] is None:
-         return _conservar_intervalo('L084_SEM_MARCOS')
-     if contexto['destinatario_unico'] is not True:
-         return _conservar_intervalo('SEM_DESTINATARIO_UNICO_DA_PAUSA')
-```
-
-### M09 — Ativa a flag histórica sem fundamento cadastral
-
-Teste `test_flag_historica_adiada`, linha 168. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -369,8 +369,8 @@
-                 pausa['estado'] = 'DISPENSADA' if pausa['dispensas'] else 'SEM_INSTANTE'
-                 return _conservar_intervalo('LAMPADA_ACESA_SEM_INSTANTE', julgadas)
-             if not li and not lf:
--                pausa['estado'] = 'B1'
--                pecas = (janela,)
-+                pausa['estado'] = 'UMA_PONTA' if te.intervalo_indenizavel else 'B1'
-+                pecas = () if te.intervalo_indenizavel else (janela,)
-             elif li != lf:
-                 pausa['estado'] = 'UMA_PONTA'
-                 if chaves in contexto['pausas_validadas']:
-```
-
-### M10 — Reconhece SDF pelo nome
-
-Teste `test_nome_sdf_sem_cadastro_nao_dispensa_deficit`, linha 288. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -399,7 +399,7 @@
-                 if devido_total is None:
-                     return _conservar_intervalo('MINIMO_SUBLEGAL_AJUSTE_NAO_COMPROVADO', julgadas)
-                 pausa['devido'] = devido_total if len(pausas) == 1 else n
--                deficit = max(0.0, pausa['devido'] - desconto_base)
-+                deficit = 0.0 if 'SDF' in te.descricao else max(0.0, pausa['devido'] - desconto_base)
-                 if deficit > 0 and base <= 240:
-                     return _conservar_intervalo('DEFICIT_DIA_CURTO_SEM_REGRA_ESPECIFICA', julgadas)
-             noturno = minutos_noturnos_dos_intervalos(e, s, recorte, prorrogacao=prorrogacao)
-```
-
-### M11 — Trunca segundos reais
-
-Teste `test_duas_pausas_e_segundos_reais`, linha 160. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -385,7 +385,7 @@
-                     pecas = ()
-                 else:
-                     pausa['estado'] = 'BATIDA'
--                    pecas = ((ini, fim),)
-+                    pecas = ((ini.replace(second=0, microsecond=0), fim.replace(second=0, microsecond=0)),)
-                     pausa['gozo'] = pecas
- 
-             recorte = MotorBase._intervalos_na_janela(e, s, pecas)
-```
-
-### M12 — Ignora a segunda pausa
-
-Testes das linhas 160 e 185. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -349,7 +349,7 @@
-             else:
-                 devido_total = None
- 
--        for chaves, par in zip(CelulaDia.PARES_PAUSA_DNA, pausas):
-+        for chaves, par in zip(CelulaDia.PARES_PAUSA_DNA, pausas[:1]):
-             a, z = chaves
-             pi, pf = por_chave[a], por_chave[z]
-             n, _ = intervalo_cadastrado(te, dia=celula.data, cadastro=True, pausas=(par,))
-```
-
-### M13 — Substitui o DNA do dia pelos horários escalares
-
-Teste `test_dias_consecutivos_cadastro_do_dna`, linha 174. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -353,7 +353,8 @@
-             a, z = chaves
-             pi, pf = por_chave[a], por_chave[z]
-             n, _ = intervalo_cadastrado(te, dia=celula.data, cadastro=True, pausas=(par,))
--            janela = (localizar(pi['instante_marco']), localizar(pf['instante_marco']))
-+            janela = (localizar(pi['instante_marco']).replace(hour=te.hora_inicio_intervalo.hour, minute=te.hora_inicio_intervalo.minute),
-+                      localizar(pf['instante_marco']).replace(hour=te.hora_fim_intervalo.hour, minute=te.hora_fim_intervalo.minute))
-             pausa = dict(chaves=chaves, modo='fixo', fonte=fonte, nominal=n, devido=n,
-                          flag_indenizavel=te.intervalo_indenizavel, janela=janela,
-                          batidas=tuple((k, instantes[k]) for k in chaves if k in instantes),
-```
-
-### M14 — Escolhe distribuição da duração mista
-
-Testes das linhas 198 e 316. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -325,11 +325,6 @@
-                              desconto=0.0, desconto_base=0.0, deficit=0.0, desconto_noturno=0.0))
-         if bruto > 240:
-             mista = 0 < n_bruto < bruto
--            if s_he != s:
--                outras = ('DURACAO_SEM_DISTRIBUICAO_NOTURNO',) if mista else ()
--                return _conservar_intervalo('DURACAO_SEM_DISTRIBUICAO_BASE_HE', julgadas, outras_classes=outras)
--            if mista:
--                return _conservar_intervalo('DURACAO_SEM_DISTRIBUICAO_NOTURNO', julgadas)
-             if nominal > bruto:
-                 return _conservar_intervalo('DURACAO_MAIOR_QUE_PRESENCA', julgadas)
-             julgadas[0].update(desconto=float(nominal), desconto_base=float(nominal),
-```
-
-### M15 — Oculta crédito aberto e destinatário indeterminado
-
-Teste `test_guardas_l084_aberto_e_destinatario`, linha 209. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -255,9 +255,7 @@
-     if (contexto['dia'], contexto['colaborador_id'], contexto['vinculo_id']) != (
-             celula.data, celula.colaborador_id, vinculo.pk):
-         return _conservar_intervalo('CONTEXTO_DE_OUTRA_JORNADA')
--    if contexto['jornada_aberta'] is True:
--        return _conservar_intervalo('CREDITO_FATIA_4')
--    if (contexto['jornada_aberta'] is not False
-+    if (contexto['jornada_aberta'] not in (True, False)
-             or contexto['batidas'] is None
-             or contexto['pausas_validadas'] is None
-             or contexto['prorrogacao_pos5h'] not in (True, False)):
-@@ -268,8 +266,6 @@
-         return _conservar_intervalo('L084_COM_PAUSA')
-     if contexto['cadastro_descreve'] is not True:
-         return _conservar_intervalo('L084_SEM_MARCOS')
--    if contexto['destinatario_unico'] is not True:
--        return _conservar_intervalo('SEM_DESTINATARIO_UNICO_DA_PAUSA')
-     if fora['em_aberto'] or fora['desalinhado'] or fora['orfas']:
-         return _conservar_intervalo('ATA_SEM_RESPOSTA_FINANCEIRA_SEGURA')
- 
-```
-
-### M16 — Converte dispensa em lâmpada apagada
-
-Teste `test_dispensa_sem_instante`, linha 222. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -362,7 +362,7 @@
-             julgadas.append(pausa)
-             if janela[0] >= janela[1]:
-                 return _conservar_intervalo('PONTAS_DA_PAUSA_CADASTRADA_INVERTIDAS', julgadas)
--            li, lf = pi['acesa'], pf['acesa']
-+            li, lf = bool(pi['acesa'] and a in instantes), bool(pf['acesa'] and z in instantes)
-             if li not in (True, False) or lf not in (True, False):
-                 return _conservar_intervalo('LAMPADA_SEM_ESTADO_LAVRADO', julgadas)
-             if (li and a not in instantes) or (lf and z not in instantes):
-```
-
-### M17 — Ignora validação sem par apurável
-
-Teste `test_uma_ponta_validada_sem_par`, linha 231. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -373,8 +373,6 @@
-                 pecas = (janela,)
-             elif li != lf:
-                 pausa['estado'] = 'UMA_PONTA'
--                if chaves in contexto['pausas_validadas']:
--                    return _conservar_intervalo('VALIDADA_SEM_PAR_APURAVEL', julgadas)
-                 pecas = ()
-             else:
-                 ini, fim = instantes[a], instantes[z]
-```
-
-### M18 — Substitui ausência de modo e pausa positiva por uma resposta presumida
-
-Teste `test_dna_sem_modo_ou_sem_pausa_positiva`, linha 237. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -276,13 +276,11 @@
-     te = vinculo.tipo_escala
-     livre = celula.dna.get('intervalo_livre')
-     if livre is not True and livre is not False:
--        return _conservar_intervalo('DNA_SEM_MODO_DE_INTERVALO')
-+        livre = te._intervalo_livre()
-     if livre and pausas:
-         return _conservar_intervalo('MODO_DURACAO_COM_MARCOS_FIXOS')
-     nominal, fonte = intervalo_cadastrado(te, dia=celula.data, cadastro=True,
-                                          pausas=None if livre else pausas)
--    if nominal <= 0:
--        return _conservar_intervalo('SEM_PAUSA_POSITIVA_DECLARADA')
- 
-     # As luzes identificam os papéis. A batida apurável fornece o timestamp,
-     # inclusive segundos. Mais de uma batida no minuto impede a atribuição.
-```
-
-### M19 — Admite testemunha ambígua ou incompleta
-
-Teste `test_ata_exige_testemunha_univoca_e_integral`, linha 244. [nao verificado]
-
-```diff
---- a/app/ponto/juiz_batida.py
-+++ b/app/ponto/juiz_batida.py
-@@ -293,7 +293,7 @@
-             continue
-         minuto = localizar(papel['instante_luz'])
-         candidatos = [t for t in raw if t.replace(second=0, microsecond
-
-[truncado em 20000 de 28282 caracteres]
-
-## 18/12 22:30 · sessao 60f58b70ff55 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: Code certificar REDs e mutantes e obter ! de Ronald | onde: app/ponto/motor_calculo_v2.py:2663
-
-## 1. Construção
-
-Alterado [test_teto_vira_aviso.py](/home/ronald/wt-codex-motor-le-o-turno-222045/app/ponto/tests/test_teto_vira_aviso.py:131).
-
-- BASE conferida pelo HEAD informado.
-- Análise sintática e `git diff --check` passaram.
-- Ambos os mutantes passaram em `git apply --check`.
-- Execução dos testes e morte dos mutantes [nao verificado]. [nao verificado]
-
-Relato completo salvo em [r.md](/tmp/tmp.YLlqNGLbEo/r.md).
-
-## 2. Gabaritos pela regra
-
-### Col879
-
-A fixture usa horários representativos, pois os horários completos e o cadastro original estão [nao verificado].
-
-- Primeiro turno de 19:55 a 05:00, com 545 − 5 recusados − 60 gozados = 480 min trabalhados.
-- Segundo turno de 08:00 a 05:27 do dia seguinte, com 1.287 min trabalhados.
-- Vão de 180 min. Ambos pertencem ao dia 16.
-- Recusa de 5 min no dia 16 e autorização de 747 min no dia 17, gravadas pelas portas reais.
-
-Referências `app/ponto/tests/test_teto_vira_aviso.py:571-633`, `app/docs/LEIS.md:117-119`.
-
-| Rubrica em minutos | Devido em 16/10 |
-|---|---:|
-| Trabalhadas | 1.767 |
-| Noturnas legais | 891,428571 |
-| HE50 | 0 |
-| HE100 | 0 |
-| HE50 noturna | 0 |
-| HE100 noturna | 0 |
-| HE100 feriado/dobra | 0 |
-| Intrajornada indenizada | 0 |
-| Previsto | 480 |
-
-Noturnas pela conta `(360 + 420) × 60 / 52,5`. A base de HE do segundo par é zero. Todas as rubricas são cobradas em `app/ponto/tests/test_teto_vira_aviso.py:622-633`.
-
-O valor da pendência reapurada e a incidência dos 4,622 min citados em x_1 continuam [nao verificado]. Ficaram fora das asserções.
-
-### Pertença dos pares seguintes
-
-| Caso | Vão | Dia dos pares | Realizado |
-|---|---:|---|---|
-| Diurno | 30 min | D / D | 1.050 em D |
-| Sem marcos | 30 min | D / D | 1.050 em D |
-| Marcos iguais | 30 min | D / D | 1.050 em D |
-| D+2 | 1.470 min | D / D+2 | 870 em D e 180 em D+2 |
-
-Identidades, durações individuais de 870 e 180 min e dia financeiro conferidos pelo teste. (`app/ponto/tests/test_teto_vira_aviso.py:521-569`)
-
-### N9 e dobra
-
-As expectativas existentes estão de acordo com o gabarito pedido. (`app/ponto/tests/test_teto_vira_aviso.py:707-714,762-826`)
-
-| Caso | Trabalhadas | Intra | HE devida |
-|---|---:|---:|---:|
-| Janela desligada | 780 | 60 | 0 |
-| Vigência None | 780 | 60 | 0 |
-| Vigência futura | 780 | 60 | 0 |
-| Saída desligada | 540 | 60 | 0 |
-| L-084 integral | 1.320 | 60 | 0 |
-| Dobra pelo ciclo | — | 60 | 432 HE100 feriado |
-
-A dobra conserva a conta 492 − 60 = 432.
-
-## 3. Vermelhos previstos na BASE
-
-Previsões por leitura. Execução [nao verificado].
-
-| Caso | Asserção no teste | Causa na BASE | [nao verificado]
-|---|---|---|
-| Col879, pertença | `:610` | `turnos.py:293-317` |
-| Col879, HE total, HE50/100 e noturnas | `:632` | `motor_calculo_v2.py:1719,1837,2663-2693,3147-3162` |
-| Col879, intra e base da cauda | `:632-633` | `motor_calculo_v2.py:1928-1948,3054-3099` |
-| x2 diurno | `:548` | `turnos.py:293-317` |
-| x2 sem marcos | `:548` | `turnos.py:293-317` |
-| x2 marcos iguais | `:548` | `turnos.py:293-317` |
-| N9 janela desligada | `:773` | `motor_calculo_v2.py:1562,3147-3162` |
-| N9 vigência None | `:785` | `motor_calculo_v2.py:1565-1567,3147-3162` |
-| N9 vigência futura | `:785` | `motor_calculo_v2.py:1565-1567,3147-3162` |
-| N9 saída desligada | `:794` | `motor_calculo_v2.py:1928-1929,3147-3162` |
-| N9 L-084 integral | `:826` | `motor_calculo_v2.py:1743-1758,3147-3162` |
-
-As linhas da segunda coluna pertencem a `app/ponto/tests/test_teto_vira_aviso.py`.
-
-As contas dos contraexemplos financeiros são:
-
-- Col879: 1287 − (480 + 60) = 747, repartidos em 120 HE50 e 627 HE100.
-- Janela desligada e ambos os casos sem vigência: 780 − 492 = 288, repartidos em 120/168.
-- Saída desligada: 780 − 240 − 492 = 48 HE50.
-- L-084 integral: 1320 − 492 = 828, repartidos em 120/708.
-
-Referências `app/ponto/motor_calculo_v2.py:3054-3099,3147-3162`.
-
-## 4. Mutantes sobreviventes
-
-### `r_sem_l084`
-
-Novo teste em `app/ponto/tests/test_teto_vira_aviso.py:131-154`.
-
-- 13:00–10:00 = 1.260 min. Distâncias de 510 e 258 min. A L-084 permite o fechamento ordinário, C9 vazio e nenhuma declaração.
-- Controle 18:30–10:00 = 930 min. Distâncias de 180 e 258 min. O teto de 732 produz aviso de 198 min.
-
-O mutante faz surgir C9 no primeiro subcaso. Morte prevista na asserção de C9 vazio.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1243,12 +1243,6 @@
-     def _teto_do_fecho(marcos, entrada, saida):
-         # O teto do dia cede ao envelope de 26 h quando a L-084 se aplica.
-         teto, do_dia = _teto_da_jornada(marcos, ENVELOPE_FECHO_SEGUNDOS)
--        if marcos and marcos[0] and marcos[1]:
--            from ponto.motor_calculo_v2 import MotorBase as _MB
--            de = _dist_marco(entrada.timestamp, [marcos[0]])
--            ds = _dist_marco(saida.timestamp, [marcos[1]])
--            if de > _MB.CADASTRO_NAO_DESCREVE_MIN and ds > _MB.CADASTRO_NAO_DESCREVE_MIN:
--                return ENVELOPE_FECHO_SEGUNDOS, False
-         return teto, do_dia
- 
-     def _vespera(c, saida=None):
-```
-
-### `sem_excesso`
-
-Novo teste em `app/ponto/tests/test_teto_vira_aviso.py:156-179`.
-
-O vão de 390 min supera o teto civil de 360 e cabe no teto da véspera de 960. O teste cobra o carimbo de separado **antes** da chamada real a O68b. Depois da recuperação, exige o par fechado na véspera, 390 min realizados e C9 vazio. [nao verificado]
-
-O mutante suprime esse carimbo, fazendo falhar a asserção em `:168`, mesmo com a recuperação final preservada.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1461,9 +1461,6 @@
-                         separado = (_m_fecho, _teto_fecho) if _excesso_do_dia else None
-                         pendentes.append((cur["entrada"], b, _dia_fecho, _m_jornada,
-                                           _teto_jornada, _vao_fecho, separado))
--                    elif _excesso_do_dia:
--                        _declara_excesso_do_teto(cur["entrada"], b, _m_fecho, _teto_fecho,
--                                                _vao_fecho, PAR_SEPARADO_PELO_TETO)
-                     turnos.append(_mk(cur, None, _vespera(cur), cont_max_s))
-                     turnos.append(_mk({"entrada": None, "batidas": [b]}, b, _vespera(None, b), cont_max_s))
-                     cur = None
-```
-
-Aplicabilidade dos dois diffs conferida. Execução na BASE e morte dos mutantes [nao verificado].
-
-## 5. Menor cura, somente em leitura
-
-1. **Juiz.** Resolver a pertença pelo predecessor fechado após O68b, O95 e efetivação dos pendentes, aproveitando a autoridade única de vão estabelecida pelo QUATRO-B. (`app/ponto/turnos.py:1515-1545`, `app/docs/PROMPTS.md:3497`)
-2. **Motor.** Consumir a pertença final do juiz no mapa usado pela janela, decisão de HE, previsto e publicação financeira. (`app/ponto/motor_calculo_v2.py:1039-1054,2657-2693,2744`)
-3. **L-084.** Aplicar a autoridade às pontas cruas do dia inteiro quando disponíveis. O retorno antecipado pela L-084 individual impede essa resposta no segundo par. (`app/ponto/motor_calculo_v2.py:1743-1809`)
-4. **N9.** Consultar a decisão do dia antes de escrever HE extraordinária originada pelo fecho com aviso, preservando trabalhadas, intra devida e dobra pelo ciclo. (`app/ponto/motor_calculo_v2.py:1562-1592,1820-1837,3108-3162`)
-
-### Achado na revisão dos controles vizinhos
-
-A aplicação da herança única também exige alinhar expectativas antigas, preservando os pares físicos.
-
-| Controle | Resposta pela regra | Asserção antiga |
-|---|---|---|
-| N8 pausa deslocada | 930 em D | `:293-296` |
-| Pausa deslocada pela porta | 1.560 em D | `:650-653` |
-| Pendentes por identidade | 1.050 no dia do predecessor | `:376-379` |
-| Véspera, vão de 210 min | 420 em D | `:198-209` |
-| V1/V2 com predecessor recuperado | 540 em D | `:219-239` |
-| Teto civil com O68b | 600 na véspera | `:670-679` |
-
-Referências em `app/ponto/tests/test_teto_vira_aviso.py` e `app/docs/PROMPTS.md:3497`.
-
-Essas expectativas estão fora das janelas de escrita dos testes existentes do censo fechado. Foram preservadas nesta volta. Para todos os controles ficarem verdes, a cura precisará alinhar essas asserções pela mesma lei. [nao verificado]
-
-LEI-AKITA: origem=ponto/turnos.py (dia do par) e motor_calculo_v2.py (decisao pelo dia), testemunha=turnos_do_colab, RED=test_teto_vira_aviso, quem-mais-le=censo do brief, juizes novos=0, padrao=juiz unico.
-
-**Pendente:** certificação pelo Code e opus, cura autorizada do motor e do juiz e DIFF financeiro das competências 10, 11 e 12 [nao verificado].
-
-_4603 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4605 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
