@@ -1,7 +1,82 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:56** · publicado em **19/12/2026 18:56** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:05** · publicado em **19/12/2026 19:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:05 · sessao 300d7995536b · BO-ROTULO-FILA-DO-VERIF-C6 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, M1, M2 e suite | onde: app/chamados/views.py:1453
+
+Construção entregue, com sintaxe conferida. Execução dos testes e morte dos mutantes [nao verificado]. [nao verificado]
+
+[Diff completo da cura e dos testes](/tmp/tmp.p26vB4Ods3/cura.diff) [nao verificado]
+
+## Decisões
+
+- **D1.** A recusa utiliza `resposta_acao`, com a frase original, HTTP 204 e toast em HTMX. `app/chamados/views.py:1453`, `app/core/respostas.py:167`.
+- **D2.** O destino nativo é Meu Atendimento. O detalhe alheio devolveria 404. Meu Atendimento busca o colaborador da sessão e encaminha usuários sem vínculo ao dashboard. `app/chamados/views.py:397-400,594-603,1454`.
+- **D3.** A guarda antecede a busca da disputa. As demais recusas conservam `_responder`. `app/chamados/views.py:1441-1464`.
+- **D4.** Preservados `tem_acao` e `pode_agir_chamado`. Juízes novos = 0. `app/chamados/views.py:1450-1452`.
+- **D5.** Cobertos os cinco cenários pedidos, incluindo textos exclusivos, fotografia da disputa, perguntas e decisões, formulário completo e incompleto. `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:18-141`.
+
+## D6 — Censo de leitores
+
+Na leitura estática, não encontrei outra view com retorno de fio, pergunta ou resposta de terceiro sem guarda.
+
+| Leitor | Quem alcança |
+|---|---|
+| Fio e modal | Gestores. `app/chamados/views.py:697,907` |
+| Detalhe e cartões de perguntas | Titular ou gestor no detalhe, gestor nos atos sobre perguntas. `app/chamados/views.py:397,516,539,557` |
+| Mensagem rápida e arquivo geral | Quem tem `gerir_chamados`. `app/chamados/views.py:1002`, `app/chamados/views_arquivar.py:170` |
+| Disputas administrativas | Administrador. `app/chamados/views_disputa_admin.py:38,56,64` |
+| Prévia de validação em lote | Gestor autorizado na área. `app/chamados/views_cobrar.py:356-386` |
+
+**Limite preservado por D4.** O juiz existente permite agir a usuários sem departamento declarado. A fixture de recusa usa um colaborador vinculado ao Financeiro, sem permissões de ação, para exercitar a recusa efetiva. `app/chamados/utils.py:59-72`, `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:32-49`.
+
+## Mutantes
+
+### M1 — Restaurar o envelope que expõe o fio
+
+```diff
+diff --git a/app/chamados/views.py b/app/chamados/views.py
+--- a/app/chamados/views.py
++++ b/app/chamados/views.py
+@@ -1453,2 +1453,1 @@
+-            return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
+-                                 redirect_url=reverse('chamados:meu_atendimento'))
++            return _responder('erro', 'Sem permissao para reabrir.')
+```
+
+RED esperado:
+
+- HTMX recebe 200 com o modal, em vez de 204.
+- POST nativo volta ao detalhe alheio, que responde 404.
+
+Testes correspondentes em `app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:62,94`.
+
+### M2 — Remover integralmente a guarda
+
+```diff
+diff --git a/app/chamados/views.py b/app/chamados/views.py
+--- a/app/chamados/views.py
++++ b/app/chamados/views.py
+@@ -1450,5 +1449,0 @@
+-    from colaboradores.mixins import tem_acao
+-    if not tem_acao(request.user, 'gerir_chamados'):  # J3 classe-2 20/07
+-        if not pode_agir_chamado(request.user, chamado):
+-            return resposta_acao(request, tipo='erro', msg='Sem permissao para reabrir.',
+-                                 redirect_url=reverse('chamados:meu_atendimento'))
+```
+
+RED esperado nos mesmos dois testes. Com anúncio incompleto, a requisição alcança a recusa de formulário, que renderiza o fio em HTMX e redireciona ao detalhe no POST nativo. `app/chamados/views.py:1441-1448,1462-1464`.
+
+## Conferências executadas
+
+- `python3 -m py_compile` dos dois arquivos, rc 0.
+- `git apply --check --recount --unidiff-zero` para ambos os mutantes, rc 0.
+- Alterações restritas aos dois arquivos autorizados.
+
+Suite, RED efetivo e certificação dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
 
 ## 19/12 18:56 · sessao dc00349f9f75 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
 
@@ -1910,42 +1985,4 @@ Nenhum arquivo alterado e testes não executados. Análise restrita à leitura d
 
 Propostas, casos, mutantes, referências de testes e trechos literais foram encaminhados ao agente principal. Incidências em produção [nao verificado]. [nao verificado]
 
-## 19/12 18:31 · sessao cd03c6e029d8 · - · - · origem=Ronald (tmux)
-
-**Itens 2 e 3 continuam presentes.**
-
-- PDF imprime o código cru em dois lugares, nos filtros aplicados e na linha do chamado. O HTML já consome o rótulo canônico. `app/relatorios/pdf_chamados.py:82-90,113-125`, `app/templates/relatorios/historico_chamados.html:122-130`.
-- HTML e PDF duplicam os filtros cumulativos. Aceitam qualquer `status` por igualdade, embora o seletor ofereça somente `aberto`, `em_analise`, `resolvido`, `fechado`. `app/relatorios/views.py:790-818,967-991`, `app/chamados/templatetags/chamados_tags.py:89-94`, `app/chamados/catalogo/motor.py:29-31`.
-- Gestão possui contrato distinto, com `historico`, `cancelados` e igualdade para outros valores. O chip genérico exibe «Encerrados» para qualquer outro valor. `app/chamados/services/painel.py:300-324`, `app/templates/chamados/painel_gestao.html:156-163`.
-- A verificação pública ainda apresenta `filtros_json` integralmente, inclusive seu eventual código de status, como metadado auditável. `app/chamados/views.py:1223-1228,1247-1260`, `app/templates/chamados/verificar_pdf.html:35,50,59-60`.
-
-**Desenho proposto:** unir consulta e leitura dos filtros dos dois endpoints, preservar a representação selecionada de qualquer estado válido e recusar valor desconhecido explicitamente, inclusive no PDF. Consumir `rotulo_de_registro` nas duas apresentações do PDF, mantendo o snapshot e os IDs auditáveis. Gestão preserva seus recortes específicos. `app/relatorios/views.py:758-815,938-1003`, `app/relatorios/pdf_chamados.py:165-177`, `app/chamados/services/verbos.py:170-176`, `app/docs/LEIS-UI.md:68-85`, `app/docs/LEIS.md:60`.
-
-A ampliação permanente das quatro opções do seletor é decisão de desenho. O teste existente fixa explicitamente quatro opções, podendo ser preservado com opção adicional apenas para recorte válido recebido pela URL. `app/chamados/tests/test_rotulo_do_estado_um_nome.py:196-228`.
-
-**Impacto:** [nao verificado]. Consultas somente leitura propostas:
-
-```python
-ChamadoColaborador.objects.values(
-    'status_local', 'criado_em__date'
-).annotate(
-    n=Count('id'),
-    pessoas=Count('colaborador_id', distinct=True),
-)
-
-RegistroPDFAuditavel.objects.filter(
-    tipo='historico_chamados', filtros_json__has_key='status'
-).values(
-    'gerado_em__date', 'filtros_json__status'
-).annotate(
-    n=Count('id'),
-    pessoas=Count('colaborador_id', distinct=True),
-    linhas=Sum('total_registros'),
-)
-```
-
-Campos comprovados em `app/chamados/models.py:52,66,81`, `app/relatorios/models.py:40,48-63`. O segundo levantamento mede emissões auditáveis, enquanto a incidência em visitas HTML permanece [nao verificado].
-
-Classe registrada e aberta em `app/docs/BACKLOG.md:2731`. Os casos de teste e mutantes, referências de entrada e demais detalhes foram enviados ao agente principal.
-
-_5192 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5193 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
