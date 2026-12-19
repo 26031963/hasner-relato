@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:21** · publicado em **19/12/2026 19:21** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:22** · publicado em **19/12/2026 19:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:22 · sessao 0ff95fca3227 · - · - · origem=Ronald (tmux)
+
+**Achado O38** — o erro de sucesso falso permanece no retorno `validada` para resposta `escolha`, que materializa sem criar Batida por lei. A correção da competência trancada já existe parcialmente. [app/chamados/services/validacao.py:912-913; app/chamados/services/materializacao.py:1865-1885; app/chamados/services/acoes_disputa.py:53-64]
+
+- **Web** — detalhe local exige disputa aberta e pergunta listada pelo chamado. A casca HTMX re-renderiza o cartão e envia `HX-Trigger`. Formulário comum usa `resposta_acao`. [app/chamados/views.py:407-452,516-535]
+- **Modal e fio** — compartilham `processar_post_fio`, cuja validação usa `_resp_parcial`, re-renderizando o modal. Uma pergunta viva em disputa fechada é admitida com `sem_reabrir`; pergunta fechada sem vida ou alteração concorrente recebe “Pergunta invalida.” [app/chamados/views.py:694-709,904-989; app/chamados/services/fio.py:754-759,845-889]
+- **Aviso** — `acao_validar_pergunta` lê `ok/msg`, traduz a recusa, informa se a validação foi devolvida e acrescenta aviso de irmãs. Porém o catálogo de competência aprovada ainda diz “a validacao existe” mesmo quando o prefixo informa que ela foi desfeita. [app/chamados/services/acoes_disputa.py:13-75; app/chamados/catalogo/recusa.py:50-58]
+- **Correção da resposta** — também chama `validar_pergunta`, porém substitui a mensagem de sucesso por “Horario corrigido para ... e gravado no espelho”, perdendo reuso e mensagem de par. [app/chamados/services/acoes_disputa.py:439-455]
+- **Marco faltante** — o fio mostra pergunta e data, e a gaveta explica “Resposta aguardando decisão”, sem exibir o PK ao leitor. A identidade `instancia_marco` já existe, e o C7 possui `respostas_sem_veredito`, fonte apta a identificar os marcos que impedem fechar. [app/templates/chamados/partials/modal_fio.html:159-187,473-489; app/chamados/services/explicador.py:96-109,177-212; app/chamados/models.py:3029-3037,2082-2146]
+- **Empilhamento** — cada toast cria e acrescenta um elemento ao contêiner em coluna, removido após dez segundos mais 300 ms. Não há agrupamento ou contagem. Ambas as cascas incluem o componente. [app/templates/core/_dialogo.html:24-53,78-86; app/templates/base.html:405; app/templates/base_app.html:145]
+
+**Desenho proposto** — adequar resultado do serviço ao desfecho efetivo, deixar tradutor de recusa independente do estado da validação, consumir o resultado pelas cascas e exibir os marcos pendentes com PK usando o C7. Agrupar notificações no componente único preservando motivos distintos e total. [app/docs/BACKLOG.md:1499; app/docs/LEIS.md:59-65; app/templates/core/_dialogo.html:24-53]
+
+**Medida somente leitura** — utilizar `vigia_carimbo.classificar` para contar perguntas de hora sem registro pelo juiz canônico, agregando por colaborador/dia e classe. Para respostas não-hora, cruzar `tipo_resposta`, `motivo`, `materializada_em`, `via_resolucao` e logs `val_perg_disp`/`val_perg_nao_gravou`. A reprodução de toasts efetivamente vistos em produção fica [nao verificado]. [app/chamados/services/vigia_carimbo.py:62-146; app/chamados/models.py:3012-3051,3170-3174; app/core/models.py:285-307]
+
+**Casos RED propostos** — resposta escolha sem Batida não anuncia gravação; competência aprovada recusada com devolução não diz validação existente; reuso mantém mensagem específica; pergunta viva em disputa fechada não reabre em lote; duas perguntas, uma sem resposta e outra aguardando validação, exibem apenas a segunda como falta validar com seu PK; nove avisos preservam motivos em uma apresentação com contagem. [app/docs/BACKLOG.md:1499; app/chamados/services/materializacao.py:1865-1885; app/chamados/services/validacao.py:243-329,904-932; app/chamados/services/fio.py:845-889; app/chamados/models.py:2082-2146; app/templates/core/_dialogo.html:24-53]
+
+Nenhuma alteração de arquivo executada.
 
 ## 19/12 19:21 · sessao 8beb1c149f0b · - · - · origem=Ronald (tmux)
 
@@ -1672,32 +1691,4 @@ diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
 
 RED, execução dos mutantes, suite e certificação pendentes do Code e do opus verificador. [nao verificado] [nao verificado]
 
-## 19/12 18:50 · sessao 89638efd32b2 · A4-PUSH-E-BOTAO-DA-ESPERA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir suite, RED e mutante | onde: app/templates/ponto/partials/painel_ausencia.html:258
-
-- **D1.** Classe `hx-btn` e estilo inline exatamente como solicitado. Href, title e rótulo preservados. `app/templates/ponto/partials/painel_ausencia.html:258`
-- **D2.** Assert atualizado e selo original intacto. `app/ponto/tests/test_drawer_ausencia_no_molde.py:142` e `:184`
-- **D3.** Diff restrito aos dois arquivos autorizados.
-
-Provas executadas:
-
-- `py_compile` passou, com gravação de bytecode suprimida. [nao verificado]
-- `git diff --check` passou. [nao verificado]
-- Aplicabilidade do mutante conferida com `git apply --check --recount --unidiff-zero`.
-
-**Mutante**
-
-```diff
---- a/app/templates/ponto/partials/painel_ausencia.html
-+++ b/app/templates/ponto/partials/painel_ausencia.html
-@@ -258 +258 @@
--      <a href="{{ historico_url }}" class="hx-btn" title="Atestados deste colaborador no ano, em pagina" style="font-size:11px;padding:3px 10px;flex-shrink:0;text-decoration:none;">Historico</a>
-+      <a href="{{ historico_url }}" class="hx-btn hx-btn-sm" title="Atestados deste colaborador no ano, em pagina" style="flex-shrink:0;">Historico</a>
-```
-
-Teste que deve matar o mutante: `app/ponto/tests/test_drawer_ausencia_no_molde.py:184`, pela reintrodução de `hx-btn-sm` fora da allowlist.
-
-Suíte e morte do mutante [nao verificado], conforme instrução do brief. [nao verificado]
-
-_5208 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5209 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
