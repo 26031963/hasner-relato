@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:47** · publicado em **19/12/2026 17:47** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:50** · publicado em **19/12/2026 17:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:50 · sessao 0161de76ab4d · - · - · origem=Ronald (tmux)
+
+### Censo de FolgaDia
+
+Quatro funções gravam diretamente `FolgaDia`:
+
+- `_gerar_foto_folgas_no_ato` materializa o calendário no vínculo recebido, preservando registros manuais. `app/escala/folgas.py:179-235`.
+- `lancar_folga` cria folga manual no vínculo recebido, com veto de precedência. `app/escala/folgas.py:318-362`.
+- `_foto_do_dia` cria, altera, remove ou transforma foto de calendário em manual no vínculo recebido. Usada pelas portas de alteração e aplicação em lote. `app/escala/folgas.py:364-385,422-472`.
+- `reparentar_folga` muda a FK da folga manual para o vínculo escolhido pela juíza quando a origem deixou de cobrir o dia e o destino está desocupado. Sem destino ou com destino ocupado, conserva o registro e deixa trilha. `app/escala/folgas.py:520-576`.
+
+Entradas dessas portas incluem Plano de Folgas, declaração pelo chat e aceite de folga, atribuição individual ou coletiva de calendário, edição de calendário, materialização periódica e comando de reparentamento. `app/escala/views_plano_folgas.py:146-175,209-250`; `app/core/intake.py:78-79,92-93`; `app/ponto/services/declarar_dia.py:56-58,179-194`; `app/chamados/services/validacao.py:541-596`; `app/colaboradores/views.py:227-253`; `app/escala/views.py:620-647`; `app/escala/folgas.py:620-690`; `app/escala/management/commands/lavrar_foto_folgas.py:160-170`; `app/escala/management/commands/reparentar_folgas.py:19-37`.
+
+### Ciclo de vida
+
+- Troca, criação e correção de datas por `save()` acionam o signal que tenta migrar folgas manuais. O signal captura exceções e registra falhas. `app/colaboradores/services/vinculo.py:230-329,1002-1019`; `app/escala/signals.py:18-31,185-207`.
+- Encerramento individual usa `save()` e dispara a migração se mudar datas. Fechamento em lote e reabertura de vigência impossível utilizam `update()` e regeneram células futuras, sem chamar a migração. `app/colaboradores/services/vinculo.py:669-694,758-781,854-895`.
+- Reparentamento mantém folga de calendário no vínculo original. No passado anterior à competência corrente, o alcance da migração é o rejulgamento do mês que saiu do defeito. `app/escala/folgas.py:533-536,563-575`.
+- Exclusão de vínculo elimina suas folgas por CASCADE. Exclusão de calendário deixa `calendario_origem=None` por SET_NULL. Reversão de snapshot e desfazimento de ajuste podem excluir vínculos. `app/escala/models.py:1740-1764`; `app/colaboradores/services/vinculo.py:1033-1072,1157-1189`.
+
+### Leitores
+
+O censo das consultas diretas encontra cálculo e defeito mensal do vínculo, carga por período, Plano, prévia e reconciliação do calendário, vigia de fase, diagnóstico, relatório de limbo, auditor C5, precedência e reparentamento. `app/escala/models.py:1396,1436,1460,1506-1509`; `app/escala/alimentacao.py:83-107`; `app/escala/views_plano_folgas.py:76-99`; `app/escala/folgas.py:94-122,194-213,348-381,546-585,713-775`; `app/escala/services/fase_conflitante.py:65-86`; `app/ponto/services/diagnostico_escala.py:89-104`; `app/relatorios/furos.py:78-108`; `app/chamados/management/commands/auditar_invariantes_chamados.py:1547-1586`; `app/ponto/precedencia.py:226-271`; `app/escala/management/commands/reparentar_folgas.py:28-35`.
+
+A prévia do Plano requer preservação da simulação em memória, pois acrescenta e retira dias ainda não gravados antes de chamar o cálculo. `app/escala/folgas.py:725-742`. O C5 ainda aplica regra própria, excluindo exportadas, e pode contar foto de calendário do vínculo velho. `app/chamados/management/commands/auditar_invariantes_chamados.py:1564-1584`.
+
+## 19/12 17:50 · sessao a22007e0c10a · - · - · origem=Ronald (tmux)
+
+**Achado confirmado.** O gerador ainda filtra exclusivamente o próprio vínculo, embora o juiz reconheça a folga manual pertencente à pessoa. `app/escala/models.py:1430-1438,1459-1467`; `app/ponto/precedencia.py:226-271`.
+
+Chamadores diretos de produção:
+
+- Leitor com fallback — `app/escala/models.py:1243`.
+- Regeneração e geração periódica — `app/ponto/portas/celula.py:341,1465`.
+- Precedência — `app/ponto/precedencia.py:434`.
+- Projeção do Plano de Folgas — `app/escala/folgas.py:741`.
+- Vigia — `app/ponto/services/vigia_cadastro_futuro.py:85`.
+- Censo e tripwire — `app/ponto/management/commands/censo_col900.py:115`, `app/ponto/management/commands/tripwire_celulas.py:27`.
+- Correção retroativa — `app/colaboradores/management/commands/corrigir_escala_retroativa.py:120`.
+
+Desenho proposto: perguntar ao juiz antes da aritmética, transportar suas candidatas em lote por pessoa, preservar o contrato separado da foto de fase e remover os filtros diretos do gerador junto com a entrada da ALLOWLIST. `app/escala/models.py:1399-1521`; `app/escala/alimentacao.py:83-104`; `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:160-181`.
+
+A consulta do juiz é pura depois da carga. O cálculo atual pode executar até quatro consultas FolgaDia por dia. A carga por pessoa e período custa uma consulta e permite eliminar as consultas diárias. `app/ponto/precedencia.py:226-251`; `app/escala/models.py:1436-1438,1459-1460,1506-1511`.
+
+A alteração de código deixa intacto o passivo já gravado até um ato de regeneração. O cron pula células existentes futuras, e a regeneração formal protege células humanas e competências exportadas na operação ordinária. `app/ponto/portas/celula.py:336-365,1474-1491`. Contagens efetivas de produção [nao verificado].
 
 ## 19/12 17:47 · sessao bb203f52405e · ROTULO-APLICADA-SEM-BATIDA · construtor · origem=Code
 
@@ -1190,351 +1236,4 @@ Candidatos confirmados, em ordem de prioridade:
 
 Todos admitem correção localizada. Demais decisões e evidências já encaminhadas ao agente principal.
 
-## 19/12 17:23 · sessao 35b683c9acb7 · - · - · origem=Ronald (tmux)
-
-**2736 — BO-0611-05-TEM-GPS-LEITORES** é o candidato mais forte deste recorte. O juiz considera zero como ausência de GPS, mas a contagem de vínculo e a reavaliação de ocorrências ainda consideram coordenadas não nulas, inclusive zero. A obra anterior pousou e a regra está decidida. Impacto humano [nao verificado]. `app/docs/BACKLOG.md:2613`, `app/docs/BACKLOG.md:2736`, `app/ponto/services/geofence.py:51`, `:145`, `:436`, `app/docs/CORTES.md:572`.
-
-**2734 — TRIAGEM-OFFLINE-FILA** contém defeito de transporte isolável. O sincronizador salva a precisão do GPS no IndexedDB, porém omite o campo ao enviar a batida. A API aceita esse campo e o juiz classifica posição exterior sem precisão como incerta. Cabe correção simples no sincronizador. Impacto humano [nao verificado]. `app/static/pwa.js:117`, `:143`, `app/api/views.py:429`, `app/ponto/services/geofence.py:117`.
-
-**2897 — RETRATO-HE-DIZ-A-IDADE** está parcialmente resolvida. A tela informa os horários de lavra, mas ainda carece do aviso de alteração posterior. Há precedente de aviso de frescor no retrato da folha. Impacto humano [nao verificado]. `app/templates/ponto/gestao_he.html:53`, `app/ponto/views.py:973`, `app/templates/folha/_retrato_barra.html:23`, `app/docs/BACKLOG.md:2897`.
-
-## 19/12 17:18 · sessao a686c9b71d7b · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
-
-RESUMO: achado | proximo: medir a retirada do piso nas competencias 11 e 12 | onde: app/ponto/services/espelho.py:1300
-
-## 1. Censo dos chamadores
-
-O piso é `max(DATA_INICIO_OPERACAO, início do vínculo ativo mais recente)`, limitado ao `hoje` recebido. A escolha do vínculo ativo independe desse `hoje`. (`app/ponto/services/espelho.py:42-51`)
-
-Chamando de P o piso, I o início da apuração e F seu fim:
-
-- Caminho comum: `[min(P,I), hoje]`.
-- Caminho `periodo_exato=True`: `[I, min(F, hoje-1)]`.
-- No caminho comum, **o piso somente altera o começo quando P < I**. Ele acrescenta passado à janela solicitada. (`app/ponto/services/espelho.py:1295-1302`)
-
-| Chamador | Janela efetivamente solicitada | Piso interfere? |
-|---|---|---|
-| Tela administrativa | Competência navegada até hoje | Sim, se P < I. `app/ponto/views.py:158-164` |
-| App `/api/espelho/v2/` | Competência corrente ou navegada até hoje | Sim, se P < I. `app/api/views.py:1295-1304` |
-| App, justificativas GET | Espelhos mensais necessários aos últimos 30 dias | Sim, se P < I em cada chamada. `app/api/views.py:1946-1965` |
-| Ficha/copiloto | Competência corrente até hoje | Sim, se P < I. `app/colaboradores/services/ficha.py:117-119,198-211` |
-| Extrato parcial | Mês civil até `min(último dia, hoje)` | Sim, se P < I. `app/relatorios/views.py:532-569` |
-| Cartão de ponto | Competência da empresa até ontem | **Não.** `app/relatorios/pdf_espelho.py:239-243,314-323` |
-| PDF livre e rescisão | Período solicitado até ontem | **Não.** Inclusive `lavratura_parcial=True`. `app/relatorios/pdf_espelho.py:239-243` |
-| `e6_oraculo` | Competência até hoje, ou referência informada | Sim, se P < I. `app/ponto/management/commands/e6_oraculo.py:296-316` |
-| `e6_piso_autopsia` | Competência até F+1 | Sim, se P < I. `app/ponto/management/commands/e6_piso_autopsia.py:65-67` |
-| `vinculo_do_dia_divergentes --topo-x-coluna` | Competência até F+1 | Sim, se P < I. `app/relatorios/management/commands/vinculo_do_dia_divergentes.py:67-75` |
-| `pdf_x_espelho_divergentes` | Competência até F+1 | Sim no lado espelho. `app/relatorios/management/commands/pdf_x_espelho_divergentes.py:92-108` |
-| `diff_pdf_x_espelho` | Competência até ontem | Sim no lado espelho. `app/relatorios/management/commands/diff_pdf_x_espelho.py:74-76` |
-| Lavrador de HE | Competência até F | Sim, se P < I. `app/ponto/services/he_pendente_lavrado.py:76-87` |
-| Lavrador de Cadastro x Realidade | Competências corrente e anteriores até hoje | Sim, se P < I. `app/ponto/services/cxr_na_lista.py:34-40,78` |
-| Juiz do dono, chamado por teto e pautas | Competência do dia julgado até hoje de referência | Sim, quando precisa consultar o motor. `app/ponto/management/commands/e6_oraculo.py:162-195` |
-| Portão do TXT | Competência até hoje | Sim, se P < I. `app/folha/porta_export.py:399-400,540` |
-
-Os crons efetivamente ligados a esses caminhos são HE, teto, CxR e medição do portão. Pautas discordantes e os comandos de confronto são atos sob ordem. (`app/config/crons.py:561-562,1143-1154,1577-1593,1696-1711,1923-1935`)
-
-Quantidade de pessoas nas quais P < I nas competências 11 e 12 [nao verificado].
-
-## 2. O que muda até o consumidor final
-
-### Tela, cartão e app
-
-| Leitor | Consequência de começar em I |
-|---|---|
-| Tela administrativa | Retira dias da faixa semanal e respectivos cards anteriores a I. A montagem percorre todos os dias recebidos e o template os desenha. `app/ponto/services/espelho.py:173-201`; `app/templates/ponto/espelho.html:149-185` |
-| Cartão/PDF | O piso é inerte. O coletor já usa o período exato, e o desenho lê seus dias e resumo. `app/relatorios/pdf_espelho.py:239-259,440,572` |
-| App | Mantém as datas do mês civil, pois completa os dias sem card. Podem mudar as batidas, palavras e horas dos dias sem lavratura que ficaram fora do espelho. `app/api/views.py:1427-1458,1488-1515,1543-1601` |
-| Justificativas do app | Pode perder uma opção de turno sem saída quando sua data pertence à janela móvel, mas foi retirada do espelho mensal consultado. `app/api/views.py:1946-1965` |
-| Extrato parcial | O único valor recebido do espelho é `turnos_abertos`. As horas vêm de DiaPago. A saída chega à tela e ao CSV. `app/relatorios/views.py:557-588,615-639` |
-| Ficha/copiloto | Recebe trabalhadas, extras, turnos, abertos e fonte do resumo. O cabeçalho usa `com_horas=False`. `app/colaboradores/services/ficha.py:198-211,267-283`; `app/api/views_mensageria.py:1149-1150` |
-
-**Onde a competência neutraliza o passado adicional.** A soma das rubricas e dos turnos, as inconsistências, as datas de furos e os minutos de relógio são recortados pela competência. (`app/ponto/services/espelho.py:473-480,371-387,694-695,949-951`)
-
-Além disso, `folha_manda` recebe I e F independentemente do piso, lê o fechamento ou a lavratura da competência e aplica os valores disponíveis. (`app/ponto/services/espelho.py:1369-1372`; `app/relatorios/cartao_pela_celula.py:318-325,349-384`)
-
-Há exceções no resumo bruto. `dias_abono` e `dias_acima_do_teto_da_janela` nascem do resultado da janela integral. Também é possível que a mudança dos insumos do motor altere um resultado dentro da competência. Portanto, a igualdade de todo o resumo ainda depende de medida. (`app/ponto/services/espelho.py:1313-1324`; efeito efetivo [nao verificado]).
-
-### Comandos
-
-| Comando | O que chega à saída |
-|---|---|
-| `e6_oraculo` | Comparação de minutos e dono da divergência, somente nos dias I..F. `app/ponto/management/commands/e6_oraculo.py:320-381,401-452` |
-| `e6_piso_autopsia` | Soma, excesso sobre previsto e detalhe diário, limitados a I..F. `app/ponto/management/commands/e6_piso_autopsia.py:118-155` |
-| `vinculo_do_dia_divergentes --topo-x-coluna` | Topo, soma da coluna recortada e gravado. `app/relatorios/management/commands/vinculo_do_dia_divergentes.py:67-75` |
-| `pdf_x_espelho_divergentes` | Divergências apenas nos dias presentes no PDF. `app/relatorios/management/commands/pdf_x_espelho_divergentes.py:78-108` |
-| `diff_pdf_x_espelho` | Divergências de chaves comuns do resumo, inclusive tamanho das listas. `app/relatorios/management/commands/diff_pdf_x_espelho.py:89-113` |
-
-Os dias anteriores a I ficam fora dos confrontos diários. Mudanças indiretas nos valores dos dias dentro da competência [nao verificado].
-
-### HE lavrada e escritor monetário
-
-O caminho é:
-
-1. `dias_na_janela` recorta o espelho em I..F antes de devolver os dias. (`app/ponto/services/he_pendente_lavrado.py:76-87`)
-2. A foto de HE soma pontas, minutos, decisões e dias trabalhados desses dias. (`app/ponto/services/he_pendente_lavrado.py:98-117`)
-3. O lavrador pode revogar recusas do sistema e medir novamente. Grava a foto em `MetricaSnapshot`. (`app/ponto/services/he_pendente_lavrado.py:186-258`)
-4. A foto chega à Gestão de HE, ao PDF de HE e à central. (`app/ponto/views.py:809-812,942-970`; `app/ponto/services/gestao_he.py:459-483`)
-
-Se a retirada do passado alterar minutos **dentro da competência**, uma recusa do sistema poderá passar pelo juiz de revogação e provocar recálculo de `FechamentoMensal` e `DiaPago`. (`app/ponto/portas/he.py:536-550`; `app/ponto/services/fechamento.py:1417-1478,2238-2247`)
-
-O escritor mensal tem sua própria janela e seu próprio laço de apuração. O piso chega indiretamente, pela decisão de HE que disparou a escrita. (`app/ponto/services/fechamento.py:648-676`; `app/ponto/portas/he.py:549-550`)
-
-A ponta pequena também utiliza essa apuração, inclusive no consumidor dos eventos, e consulta a competência inteira do dia. (`app/ponto/services/ponta_pequena.py:65-118`)
-
-Movimento de HE, revogação ou dinheiro nas competências 11 e 12 [nao verificado].
-
-### Portão do TXT
-
-Há dois efeitos distintos no código atual.
-
-- **Recusa estrutural do TXT:** mede tela versus PDF, topo versus coluna, builder e rubricas. A soma da coluna e os minutos por rubrica são recortados pela competência. O resultado chega ao carimbo e a `conferir`, que é consultado pela view de exportação. (`app/folha/porta_export.py:540-591,713-780,795-870`; `app/folha/views.py:155-162`)
-- **Retenção individual por HE:** a medição preserva as pendências como informação. A elegibilidade individual usa a foto lavrada e o estado vigente da decisão. Pode devolver `status='fora'`, motivo `he_sem_decisao`. (`app/folha/porta_export.py:765-780`; `app/folha/export.py:1109-1150`)
-
-O próprio job do portão pode atualizar a foto HE antes de concluir o carimbo, quando a competência permite. Portanto, há caminho da medição para a retenção individual. (`app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:29-60,254-257`)
-
-A mudança efetiva da recusa do TXT ou da retenção individual [nao verificado].
-
-### Cadastro x Realidade, teto e pautas
-
-- **CxR:** descarta publicações do motor fora da competência antes de formar a lista. Conserva a contagem `fora_da_competencia`. Esse diagnóstico pode diminuir mesmo que os itens lavrados sejam iguais. (`app/ponto/services/cxr_na_lista.py:78-137`)
-- **C9/C12:** a foto lavrada chega aos leitores de cadastro e realidade, com dia, causa e dono. (`app/ponto/services/cxr_na_lista.py:142-185`; `app/escala/services/cadastro_realidade.py:431-466,1087-1111`)
-- **Teto:** os pares candidatos vêm da autoridade de turnos. A lista do motor pode alterar o dono do dia julgado. (`app/ponto/services/teto_na_lista.py:67-87,110-117`)
-- **Pautas:** os candidatos vêm das células discordantes da competência. O dono pode mudar de ESTRUTURA para CADASTRO. Isso altera o alvo de abertura e fechamento de pauta. (`app/ponto/management/commands/e6_oraculo.py:104-110,182-195`; `app/ponto/management/commands/pautas_discordantes.py:86-134`; `app/ponto/services/pautas_dos_discordantes.py:147-220`)
-
-Existe ainda um caminho indireto da lista CxR lavrada para a classificação das sobras da grade e para a ata gravada pelo cartório. (`app/escala/utils.py:1034-1058`; `app/escala/orfa_classe.py:105-108`; `app/ponto/services/cartorio.py:1614-1618,2192-2224`)
-
-Movimento efetivo de dono, pauta e ata [nao verificado].
-
-## 3. Quem precisa do passado anterior à apuração?
-
-| Leitor | Necessidade |
-|---|---|
-| Tela administrativa | Histórico visual, faixa semanal e cards. `app/ponto/services/espelho.py:173-201` |
-| App | Dias do mês civil anteriores à competência corrente, quando já passou o corte da empresa. `app/ponto/janelas.py:36-45`; `app/api/views.py:1299-1304,1543-1601` |
-| Justificativas | Dias da janela móvel de 30 dias em que há turno aberto. `app/api/views.py:1946-1965` |
-| Gaveta | As duas competências que sua pergunta representa. Usa diretamente o piso e pode perder o vínculo anterior. `app/colaboradores/services/drawer.py:103-135` |
-
-O motor precisa também da **borda da jornada**. Essa necessidade já tem porta própria, que busca um dia antes e um dia depois, incluindo a geometria das células. (`app/ponto/janelas.py:9-19`; `app/ponto/services/espelho.py:1080-1089,1107-1109,1222-1229`)
-
-Uma dependência adicional do motor em meses anteriores a essa borda [nao verificado].
-
-## 4. A regra escrita e as três alternativas
-
-- **L-037:** o período pedido manda, qualquer que seja o vínculo. A lei cita expressamente o `min(piso, apur_ini)`. (`app/docs/LEIS.md:87`)
-- **L-038:** o PDF lê a mesma autoridade do espelho. (`app/docs/LEIS.md:88`)
-- **PISO-NAO-SOBE-POR-BATIDA:** o corte ainda declara DIO e início da escala vigente como piso e impede a primeira batida de elevá-lo. (`app/docs/CORTES.md:406`)
-- **JUIZ-VINCULO-DO-DIA-NASCE:** a pergunta sobre vínculo deve ser respondida para o dia. (`app/docs/CORTES.md:490`)
-- **RESUMO-UMA-FONTE:** os totais da competência têm autoridade única. (`app/docs/CORTES.md:394`)
-
-| Alternativa | Consequência |
-|---|---|
-| Manter | Preserva o histórico adicional atual. Seu começo continua dependendo da data de início do vínculo ativo, podendo deslocar-se após uma troca. `app/ponto/services/espelho.py:43-51,1300` |
-| Perguntar ao dono dos dias | Permite reconhecer os vínculos históricos e suas geradoras. Exige definir previamente o horizonte da pergunta e o tratamento de dias sem vínculo. A autoridade em lote já existe. `app/escala/alimentacao.py:240-298,346-370` |
-| Usar somente a janela pedida | Garante sua cobertura, elimina a expansão pelo piso e aproxima os leitores de competência do caminho exato já usado pelo cartão. Retira histórico hoje consumido pela tela e potencialmente pelo app. `app/docs/LEIS.md:87`; `app/ponto/services/espelho.py:1295-1302,173-201`; `app/api/views.py:1543-1601` |
-
-**O piso precisa continuar existindo?** Para garantir a cobertura da competência, a necessidade já desapareceu com L-037. Para decidir o histórico visual, permanece uma escolha de produto documentada no corte O25 e materializada nos leitores. A eliminação integral do helper exige resolver também a gaveta. (`app/docs/LEIS.md:87`; `app/docs/CORTES.md:406`; `app/colaboradores/services/drawer.py:110-124`)
-
-Meu parecer é medir primeiro a troca exclusivamente do começo para I, preservando o fim de cada chamador. A escolha posterior do horizonte visual poderá reutilizar o juiz do vínculo do dia. (`app/ponto/services/espelho.py:1295-1302`; `app/escala/alimentacao.py:346-370`)
-
-## 5. Sonda de leitura
-
-```python
-# Executar em processo Django já inicializado, no tenant da cópia de ensaio,
-# com filesystem somente leitura e Python -B.
-# A sonda compara o começo atual com apur_ini, mantendo o teto de cada leitor.
-# Nenhum --apply, CSV, PDF auditável, lavrar, relavrar ou exportar.
-# Execução e compatibilidade operacional: [nao verificado].
-
-import sys
-import logging
-from collections import defaultdict
-from contextlib import nullcontext
-from datetime import date, datetime, time, timedelta
-from decimal import Decimal
-from io import StringIO
-from types import SimpleNamespace
-from unittest.mock import patch
-
-sys.dont_write_bytecode = True
-logging.disable(logging.CRITICAL)
-
-from django.db import connection, transaction
-from django.db.models import Model
-from django.utils import timezone
-from django.test import RequestFactory
-from django.core.management import call_command
-from rest_framework.test import APIRequestFactory, force_authenticate
-
-from colaboradores.models import Colaborador, Empresa
-from colaboradores.services import ficha, drawer
-from ponto.services import espelho as E
-from ponto.services import he_pendente_lavrado as HE
-from ponto.services import cxr_na_lista, teto_na_lista, ponta_pequena
-from ponto.services import pautas_dos_discordantes as pautas
-from ponto.services.fechamento import recalcular_fechamento_mes
-from ponto.janelas import janela_fechamento, janela_atual, janela_anterior
-from ponto.models import projetar_revogacoes_he
-from ponto.portas import he as porta_he
-from folha import porta_export, export
-from relatorios.pdf_espelho import _coletar_dados_espelho_mes
-from relatorios import views as rv
-from ponto import views as pv
-from api.views import api_espelho_v2, api_justificativas
-
-from ponto.management.commands import e6_oraculo, e6_piso_autopsia
-from ponto.management.commands.pautas_discordantes import Command as Pautas
-from relatorios.management.commands import (
-    diff_pdf_x_espelho, pdf_x_espelho_divergentes,
-    vinculo_do_dia_divergentes,
-)
-
-ANO = 2026
-MESES = (11, 12)
-AGORA = timezone.localtime(timezone.now())
-HOJE = AGORA.date()
-UM = timedelta(days=1)
-GESTOR = SimpleNamespace(
-    is_authenticated=True, is_superuser=True, is_staff=True,
-)
-stats = defaultdict(lambda: {
-    'escopos_ok': 0, 'erros': 0, 'pessoas': set(),
-    'pessoa_dias': set(), 'agregados': 0, 'tem_dias': False,
-})
-
-
-def canon(x):
-    if isinstance(x, Model):
-        return (x._meta.label, x.pk, getattr(x, 'orfa', None))
-    if isinstance(x, (date, datetime, time, Decimal)):
-        return str(x)
-    if isinstance(x, dict):
-        return sorted((str(k), canon(v)) for k, v in x.items())
-    if isinstance(x, (list, tuple)):
-        return [canon(v) for v in x]
-    if isinstance(x, (set, frozenset)):
-        return sorted((canon(v) for v in x), key=repr)
-    if x is None or isinstance(x, (str, int, float, bool)):
-        return x
-    raise TypeError(type(x).__name__)
-
-
-# Linhas comparáveis: (colab, data ou None, campo, valor).
-# None na data significa resumo ou decisão sem localização diária.
-def mapa(linhas):
-    out = defaultdict(list)
-    for cid, dia, campo, valor in linhas:
-        chave = (cid, str(dia)[:10] if dia else None, campo)
-        out[chave].append(repr(canon(valor)))
-    return {k: sorted(v) for k, v in out.items()}
-
-
-def par(leitor, mes, escopo, ler, piso_novo=date.max):
-    s = stats[leitor, mes]
-    try:
-        with transaction.atomic():
-            a = mapa(ler())
-        # espelho.py:1300: min(date.max, apur_ini) == apur_ini.
-        with transaction.atomic(), patch.object(
-            E, 'piso_visual', return_value=piso_novo,
-        ):
-            b = mapa(ler())
-    except Exception as exc:
-        s['erros'] += 1
-        print(leitor, mes, escopo, type(exc).__name__, '[nao verificado]')
-        return
-
-    s['escopos_ok'] += 1
-    chaves = a.keys() | b.keys()
-    s['tem_dias'] |= any(d is not None for _, d, _ in chaves)
-    dif = {k for k in chaves if a.get(k) != b.get(k)}
-
-    s['pessoas'].update(c for c, _, _ in dif if c is not None)
-    s['pessoa_dias'].update(
-        (c, d) for c, d, _ in dif if c is not None and d is not None
-    )
-    s['agregados'] += sum(c is None for c, _, _ in dif)
-
-
-CAMPOS_DIA = (
-    'status', 'status_rotulo', 'tem_card', 'batidas', 'retratadas',
-    'veredito_dia', 'palavra_dia', 'cor_dia', 'minutos_realizados',
-    'realizado_aberto', 'n_turnos_abertos', 'entradas_turno_aberto',
-    'realizado_grade', 'pago_h', 'rubricas', 'falta_frase',
-    'he_fora_da_janela', 'he_estado', 'ausencia', 'isencao',
-    'folga', 'feriado', 'inconsistente',
-)
-
-
-def dias(c, linhas):
-    return [
-        (c.pk, d['data'], 'dia', {k: d.get(k) for k in CAMPOS_DIA})
-        for d in linhas
-    ]
-
-
-def tela(c, mes):
-    # ponto/views.py:158-222: captura o contexto realmente publicado.
-    req = RequestFactory().get('/ponto/espelho/', {
-        'mes': mes, 'ano': ANO, 'colab': c.pk,
-    })
-    req.user = GESTOR
-    with patch.object(pv, 'render', lambda req, tpl, ctx: ctx):
-        r = pv.espelho_ponto(req)
-    linhas = dias(c, r['dias'])
-    linhas.append((c.pk, None, 'resumo', r['resumo_mes']))
-    linhas.append((c.pk, None, 'inicio',
-                   min((d['data'] for d in r['dias']), default=None)))
-    return linhas
-
-
-def pdf(c, mes):
-    # relatorios/pdf_espelho.py:239-243,314-323.
-    r = _coletar_dados_espelho_mes(c, mes, ANO, agora=AGORA)
-    return dias(c, r['dias']) + [(c.pk, None, 'resumo', r['resumo'])]
-
-
-def app(c, mes, justificativas=False):
-    # api/tests/test_espelho_app_fonte_e_geometria.py:72-75.
-    view = api_justificativas if justificativas else api_espelho_v2
-    req = APIRequestFactory().get('/api/', {'mes': mes, 'ano': ANO})
-    force_authenticate(req, user=c.usuario)
-    resposta = view(req)
-    assert resposta.status_code == 200
-    r = resposta.data
-    if justificativas:
-        return [
-            (c.pk, d['data'], 'turno_aberto', d)
-            for d in r['turnos_abertos']
-            if janela_atual(date.fromisoformat(d['data']), c.empresa)[1].month == mes
-        ]
-    return [(c.pk, d['data'], 'dia', d) for d in r['dias']] + [
-        (c.pk, None, 'resumo', r['resumo'])
-    ]
-
-
-def extrato(mes):
-    # relatorios/views.py:505-639.
-    req = RequestFactory().get('/relatorios/extrato/', {
-        'mes': mes, 'ano': ANO,
-    })
-    req.user = GESTOR
-    with patch.object(rv, 'render', lambda req, tpl, ctx: ctx):
-        r = rv.extrato_parcial(req)
-    return [
-        (l['colaborador'].pk, None, 'turnos_abertos', l['turnos_abertos'])
-        for l in r['linhas']
-    ]
-
-
-def ler_ficha(c, mes):
-    # ficha.py:117-119,198-211.
-    # Competência histórica: referência hipotética em seu último dia.
-    _, fim = janela_fechamento(mes, ANO, c.empresa)
-    r = ficha.ficha_do_colab(
-        c, hoje=min(fim, HOJE), com_proposta=False, com_pendencias=False,
-    )
-    return [(c.pk, No
-
-[truncado em 20000 de 35969 caracteres]
-
-_5133 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
