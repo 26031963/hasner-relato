@@ -1,7 +1,373 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:57** · publicado em **19/12/2026 19:57** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:59** · publicado em **19/12/2026 19:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:59 · sessao b77829930aeb · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code executar RED-CERTO e conferir rebase | onde: app/core/tests/test_medida_turno_do_par.py:518
+
+Cura entregue na cópia de trabalho. `py_compile` passou nos 13 arquivos Python alterados. Os seis mutantes passaram em `git apply --check --recount --unidiff-zero`. [nao verificado]
+
+[Diff completo da cura](/tmp/tmp.hIMUyT1888/cura.diff), incluindo o teste novo. [nao verificado]
+
+## D1–D10
+
+- **D1.** F6 recebe o dia julgado e o instante físico no modo marca, ou somente o dia administrativo. Ausência do dia julgado produz recusa explícita. `app/ponto/janelas.py:87-116`.
+- **D2.** T1 é consultado depois da deduplicação, exclusivamente para a guarda quando falta o dia forte. Os argumentos do fechamento permanecem como antes. `app/ponto/registro_batida.py:192-233`.
+- **D3.** Texto da competência fechada preservado. O catálogo genérico devolvia `OUTRO` para motivos desconhecidos. A nova categoria `DIA_DO_TURNO_DESCONHECIDO` traduz a recusa específica, inclusive no transporte da recusa após rollback do par. `app/ponto/janelas.py:115`, `app/chamados/catalogo/recusa.py:50-59,99-110`, `app/chamados/services/materializacao.py:1709-1713`.
+- **D4.** Testemunha recebe o tipo efetivo de cada slot e consulta T1 quando falta o dia forte. K6 conserva precedência sobre F6. `app/chamados/services/materializacao.py:913-935,1021,1046,1684-1694`.
+- **D5.** Flip já entrega o dia julgado à F6 e agora recebe recusa quando ele é `None`. Comando de folgas entrega `dia_administrativo=d`. `_meio_dia` removida. `app/ponto/services/flip_batida.py:38-45`, `app/escala/management/commands/lavrar_foto_folgas.py:85-93`.
+- **D6.** Recusa encerra a aprovação antes das anotações, foto, ocorrência e transição. A casca entrega o erro pelo `resp`, que encaminha a mensagem para toast HTMX ou mensagem Django. `app/chamados/services/acoes_chamado.py:52-83`, `app/chamados/views.py:449-462`, `app/core/respostas.py:167-174`.
+- **D7.** Classificação da projeção física alterada de J para P. Contagem estática da dívida passou de **29 para 28**. `app/ponto/tests/test_contract_no_batida_date.py:258,406`.
+- **D8.** Migrações discriminadas abaixo, com asserções existentes preservadas. [Diff da cura](/tmp/tmp.hIMUyT1888/cura.diff).
+- **D9.** Oito testes novos com banco e portas reais. `app/ponto/tests/test_guarda_f6_dia_julgado.py:36-214`.
+- **D10.** Zero juízes novos, modelos ou migrations. A autoridade permanece em `app/ponto/turnos.py:3074-3100` e a guarda em `app/ponto/janelas.py:87-116`.
+
+## D8 — testes existentes [nao verificado]
+
+| Arquivo e linha | Tratamento |
+|---|---|
+| `app/ponto/tests/test_f4e_ordem_batida.py:241-243` | Dia forte explícito |
+| `app/ponto/tests/test_dia_batida_c1.py:41-55` | Dia forte fornecido à fixture de colisão |
+| `app/ponto/tests/test_ajuste_retroativo_folha_fechada.py:28-70` | Chamada pública permanece válida |
+| `app/ponto/tests/test_registrar_batida.py:32-78` | Chamada pública permanece válida |
+| `app/chamados/tests/test_bug_par_projetado.py:684-727,817-822,987-998` | Três consultas diretas e dublê migrados. Teste do chokepoint preservado |
+| `app/chamados/tests/test_bug_par_sem_banco.py:152-178` | Mock genérico já aceita a assinatura |
+| `app/chamados/tests/test_dia_batida_c1.py:407-425` | Assinatura do dublê migrada |
+| `app/ponto/tests/test_dedup_retratada_c2.py:110` | Dublê genérico já compatível |
+| `app/escala/tests/test_foto_folga_continua.py:199-206` | Exercita o comando pela porta existente |
+| `app/ponto/tests/test_dia_batida_leitores_c4.py:19-39` | Intocado |
+
+Também atualizei o localizador textual do mutante existente de precedência F6/163, necessário pela mudança da tupla do slot. `app/chamados/tests/bug_par_mutantes.py:159`.
+
+## D7 — achado preexistente para o rebase
+
+O instrumento estático encontrou, tanto na base quanto na cura, A1=6, B1=43, pareadores=9 e derivações de dia=46. O registro congelado espera B1=44 e 47 derivações. A diferença é a ocorrência ausente de `dia_posicional_completo`, cuja leitura já usa `dia_das_batidas`. `app/core/tests/test_medida_turno_do_par.py:131-132,229,287`, `app/ponto/propositor.py:341-352`.
+
+Vermelhos previstos por inspeção estática:
+
+- `test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit`, linha 518.
+- `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit`, linha 548.
+- `test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao`, linha 625.
+- `test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca`, linha 768.
+- `test_MORDE_dia_novo_sobe_contador_2_e_catraca_fica_RED`, linha 899.
+
+Todos em `app/core/tests/test_medida_turno_do_par.py`. Resultado efetivo da execução [nao verificado].
+
+## RED-CERTO — provas propostas
+
+Seletor dos testes: `ponto.tests.test_guarda_f6_dia_julgado.GuardaF6DiaJulgadoTest`. [nao verificado]
+
+| Teste | Motivo esperado do RED | [nao verificado]
+|---|---|
+| `test_novembro_fechado_dezembro_aberto_recusa` | M3 permite o ajuste |
+| `test_novembro_aberto_dezembro_fechado_recusa` | M2 permite o ajuste |
+| `test_abertas_grava_e_dedup_antecede_o_julgamento` | M4 impede a gravação |
+| `test_dia_desconhecido_recusa_sem_consultar_so_o_civil` | M1 consulta a competência física e perde a recusa |
+| `test_chao_entra_com_as_duas_fechadas_sem_novo_julgamento` | M5 barra a marca de chão |
+| `test_folga_administrativa_consulta_as_duas_pontas_do_mes` | Reintroduzir o meio-dia artificial altera a chamada exigida da F6 |
+| `test_excecao_recusada_nao_anota_anexa_ou_resolve` | M6 devolve erro de acesso à batida ausente em lugar da recusa |
+| `test_conversa_na_virada_testemunha_e_escritor_concordam` | M3 perde novembro na testemunha, M4 perde o dia julgado no escritor |
+
+Provas em `app/ponto/tests/test_guarda_f6_dia_julgado.py:69-214`. Execução dos testes e morte dos mutantes [nao verificado].
+
+### M1 — marca sem dia volta a consultar somente o civil
+
+```diff
+diff --git a/app/ponto/janelas.py b/app/ponto/janelas.py
+--- a/app/ponto/janelas.py
++++ b/app/ponto/janelas.py
+@@ -104,2 +103,0 @@
+-        if data_turno is None:
+-            return 'juiz nao respondeu o dia do turno -- ajuste nao gravado'
+@@ -108 +106 @@
+-        dias = (data_turno, _dloc)
++        dias = (_dloc,) if data_turno is None else (data_turno, _dloc)
+```
+
+### M2 — perde a competência física
+
+```diff
+diff --git a/app/ponto/janelas.py b/app/ponto/janelas.py
+--- a/app/ponto/janelas.py
++++ b/app/ponto/janelas.py
+@@ -108 +108 @@
+-        dias = (data_turno, _dloc)
++        dias = (data_turno,)
+```
+
+### M3 — perde a competência julgada
+
+```diff
+diff --git a/app/ponto/janelas.py b/app/ponto/janelas.py
+--- a/app/ponto/janelas.py
++++ b/app/ponto/janelas.py
+@@ -108 +108 @@
+-        dias = (data_turno, _dloc)
++        dias = (_dloc,)
+```
+
+### M4 — escritor deixa de consultar T1
+
+```diff
+diff --git a/app/ponto/registro_batida.py b/app/ponto/registro_batida.py
+--- a/app/ponto/registro_batida.py
++++ b/app/ponto/registro_batida.py
+@@ -209,3 +208,0 @@
+-        if dia_da_guarda is None:
+-            from ponto.turnos import dia_do_turno_da_batida
+-            dia_da_guarda = dia_do_turno_da_batida(colaborador, tentativa=(timestamp, tipo))
+```
+
+### M5 — batida de chão passa pela F6
+
+```diff
+diff --git a/app/ponto/registro_batida.py b/app/ponto/registro_batida.py
+--- a/app/ponto/registro_batida.py
++++ b/app/ponto/registro_batida.py
+@@ -205 +205 @@
+-    if not fato_de_chao:
++    if True:
+```
+
+### M6 — casca da exceção segue após a recusa
+
+```diff
+diff --git a/app/chamados/services/acoes_chamado.py b/app/chamados/services/acoes_chamado.py
+--- a/app/chamados/services/acoes_chamado.py
++++ b/app/chamados/services/acoes_chamado.py
+@@ -52,2 +51,0 @@
+-        if _batida is None:
+-            return resp('erro', f'Erro ao aprovar excecao: {_conflito}')
+```
+
+**Entrega para certificação pelo Code e pelo opus verificador.** Sintaxe e aplicabilidade dos patches conferidas. Suíte e RED-CERTO [nao verificado]. [nao verificado]
+
+## 19/12 19:58 · sessao 19d4727849e7 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: achado | fichas do lote 35 | perguntas de lei 0 | proximo: registrar P2 e abrir P3 | onde: app/docs/RELATO.md:2139
+
+## 1. Texto do ADR 0004
+
+```markdown
+# ADR 0004 — Pirâmide dos juízes com camada aberta
+
+Estado: decidido pelo corte PIRAMIDE-P1-OPCAO-B-1912-1945.
+
+## Por que
+
+O programa PIRAMIDE-DOS-JUIZES organiza as perguntas em quatro camadas:
+0 — fatos crus; 1 — juízes de fato; 2 — juízes compostos; 3 — consumidores.
+(app/docs/PROMPTS.md:3602)
+
+O P0 fechou 4.344 candidatos: 1.258 a, 1.031 b e 2.055 c.
+As 1.031 faces b correspondem a 623 fichas. Das 124 fichas financeiras,
+216 faces foram classificadas.
+(app/docs/RELATO.md:2130,2158; p0_c15.md:28-205)
+
+O censo parcial encontrou 1.311 pares ficha × sítio, 51 sítios R,
+distribuídos por 34 fichas financeiras, com 57 faces.
+A ficha HL31 acrescenta uma divergência fora do subtotal financeiro.
+(app/docs/RELATO.md:2139; p0_c15.md:28-205)
+
+## Decisão
+
+Corte literal de Ronald:
+
+> um leitor pode ler direto a autoridade do fato quando ela responde a
+> pergunta inteira, com composicao declarada, sem ciclo e sem recalcular
+> (camada aberta).
+
+Fonte: x_1_corte_b.txt:1.
+
+Este corte substitui, exclusivamente neste ponto, o "ninguém pula camada"
+do aval PIRAMIDE-DOS-JUIZES-0612-1820.
+(app/docs/PROMPTS.md:3602; x_1_corte_b.txt:1)
+
+A autoridade é identificada pela pergunta e pela função que responde.
+Uma composição reúne respostas das autoridades de suas perguntas componentes.
+A dependência deve ser declarada e acíclica. O consumidor lê a resposta
+publicada; atos de escrita passam pela porta responsável. [nao verificado]
+(app/core/juizes.py:3-16; app/docs/LEIS.md:60,65)
+
+O K9 exemplifica a decisão: competência entregue OU holerite publicado. [nao verificado]
+A segunda metade consulta diretamente o fato publicado. [nao verificado]
+(app/folha/export.py:709-741; app/docs/CORTES.md:482)
+
+A exibição de marcações continua lendo o fato cru pela L-025.
+(app/docs/LEIS.md:76)
+
+## Alternativa descartada
+
+Adjacência estrita 3→2→1→0, com exceções individualizadas.
+Ela obrigaria a criar intermediários inclusive para composições já autorizadas,
+como K9, aumentando a superfície de manutenção.
+(app/folha/export.py:730-741; app/docs/CORTES.md:482)
+
+## Consequências
+
+O primeiro lote contém 34 fichas financeiras e HL31.
+A migração ocorre uma pergunta por vez, da base para cima.
+(x_1_corte_b.txt:2; app/docs/PROMPTS.md:3602)
+
+A matriz P2 identifica as dependências permitidas. A P3 verifica arestas,
+ciclos, recálculos e respondedores redundantes, inclusive sem chamador.
+(app/docs/LEIS.md:60,139; app/core/juizes.py:3-16)
+
+A contagem exaustiva das violações por camada e o impacto em produção
+permanecem [nao verificado].
+
+## Padrão realizado
+
+Single Source of Truth e Aggregate Root, com Single Writer Principle
+para os atos persistentes e Architecture Conformance Test para a guarda.
+(app/docs/GLOSSARIO.md:11-15; app/docs/PLANO-PADROES.md:49-59)
+
+## Armadilha
+
+Um consumidor pode consultar diretamente dois fatos e, com eles, reproduzir
+uma pergunta que já possui juiz composto. Isso continua sendo segundo juiz.
+
+Exemplo: o template de férias combina estado adquirido e saldo positivo,
+repetindo a resposta de pode_agendar.
+(app/templates/ferias/saldo.html:46; app/ferias/models.py:233-234)
+
+## Selo futuro
+
+A guarda consulta as autoridades por pergunta, verifica suas dependências
+e exige mutantes que reproduzam os quatro defeitos.
+A conferência dos imports entre módulos mantém seu contrato próprio.
+(app/core/mapa/contrato.py:15-30,91-113; app/docs/LEIS.md:139)
+```
+
+## 2. Matriz de dependências
+
+A unidade da matriz é a **pergunta respondida**, com sua autoridade e camada. Um módulo pode abrigar funções de papéis diferentes. `app/core/juizes.py:3-16`, `app/docs/PROMPTS.md:3602`
+
+**P** = permitido. **C** = permitido com condição. **X** = proibido. Toda dependência entre autoridades está sujeita à composição declarada, à ausência de ciclos e à vedação do recálculo do corte B. `x_1_corte_b.txt:1-3`
+
+| Quem lê ↓ / Quem é lido → | C0 — Fato cru | C1 — Juiz de fato | C2 — Juiz composto | C3 — Consumidor |
+|---|---|---|---|---|
+| **C0 — Fato cru** | C | X | X | X |
+| **C1 — Juiz de fato** | P | C | X | X |
+| **C2 — Juiz composto** | C | P | C | X |
+| **C3 — Consumidor** | C | C | P | C |
+
+### Condições e exemplos dos 16 pares
+
+| Aresta | Condição verificável | Exemplo na cópia |
+|---|---|---|
+| 0→0 | Identidade, relacionamento ou leitura necessária à porta canônica e à idempotência. | Reuso e criação de batida em `app/ponto/registro_batida.py:186-225`. |
+| 0→1 | Um fato de chão conserva sua existência independentemente do veredito posterior. Guardas de atos pertencem ao papel da porta. | Registro da batida em `app/ponto/registro_batida.py:171-212`. Ocorrência proibida concreta [nao verificado]. |
+| 0→2 | A constituição do fato cru independe do julgamento composto. | A porta recebe `data_turno` para o recálculo em `app/ponto/registro_batida.py:171-181`. Ocorrência proibida [nao verificado]. |
+| 0→3 | A apresentação por um consumidor jamais constitui a autoridade do fato. | Entidade e porta de batida em `app/ponto/models.py:26-57`, `app/ponto/registro_batida.py:171`. Ocorrência proibida [nao verificado]. |
+| 1→0 | Consultar os insumos elementares da própria pergunta. | `batidas_apuraveis` consulta as batidas e sua retratação em `app/ponto/turnos.py:2992-3024`. |
+| 1→1 | Perguntas elementares distintas, resposta integral da autoridade consultada e dependência acíclica. | `app/escala/alimentacao.py:213-224` consulta `tem_vigencia_declarada`, definida em `:197-204`. |
+| 1→2 | Se a resposta exige composição de vereditos, a pergunta pertence à C2. | Fronteira demonstrada por `par_completo` em `app/ponto/turnos.py:2182-2202`. Ocorrência ascendente proibida [nao verificado]. |
+| 1→3 | O veredito elementar independe da apresentação ou do contador. | `tem_gps`, `app/ponto/services/geofence.py:126-145`. Ocorrência proibida [nao verificado]. |
+| 2→0 | A leitura direta do fato responde integralmente a uma pergunta componente. | K9 consulta a publicação do lote em `app/folha/export.py:733-738`. |
+| 2→1 | Composição dos vereditos das autoridades elementares. | Exportação consulta `codigo_dominio_e_numerico` em `app/folha/export.py:982-993`, autoridade em `app/colaboradores/services/cadastro.py:53`. |
+| 2→2 | Composição de perguntas distintas, declarada e acíclica. | `par_completo` consulta autoridades de turno em `app/ponto/turnos.py:1864,2094,2182-2202`. |
+| 2→3 | Uma tela, relatório ou contador não ganha papel de autoridade do veredito. | A fronteira é expressa na L-002, `app/docs/LEIS.md:60`. Ocorrência proibida concreta [nao verificado]. |
+| 3→0 | A pergunta de apresentação é integralmente respondida pelo fato cru. | Exibição das marcações em `app/api/views.py:302-304`. |
+| 3→1 | Consumir integralmente o predicado publicado. | Contagem de GPS em `app/ponto/views.py:495`, autoridade em `app/ponto/services/geofence.py:126`. |
+| 3→2 | Consumir a resposta composta, preservando seu universo. | Template consulta `pode_agendar` em `app/templates/ferias/_secao_colab.html:57`, autoridade em `app/ferias/models.py:233`. |
+| 3→3 | Transporte, navegação ou formatação de uma resposta publicada, sem derivação de regra de negócio. | `app/holerite/views.py:80-96` fornece a apresentação consumida por `app/templates/holerite/_quadrinho_celula.html:11-20`. |
+
+### A leitura do fato cru em tela de marcações
+
+**C3→C0, expressamente permitida pela L-025.** A pergunta é quais marcações ocorreram. Para apuração, a pergunta é quais batidas são apuráveis, cuja autoridade é C1. A API exemplifica os dois papéis ao listar marcações e consultar separadamente o juiz do turno. `app/docs/LEIS.md:76`, `app/api/views.py:302-314`, `app/ponto/turnos.py:2992-3024`
+
+A persistência de um veredito pela porta responsável e sua leitura posterior precisam conservar a identidade da pergunta e da versão do fato. Isso permite representar as três naturezas da célula previstas no ADR 0003. `app/docs/ADR/0003-celula-tres-naturezas.md:93-102,117-125`
+
+## 3. Lista nominal do primeiro lote
+
+### Conferência da contagem
+
+Recontagem da coluna R do x_4, cruzada com as faces financeiras do x_3. `p0_c15.md:28-205`, `app/docs/RELATO.md:2139`
+
+| Grupo | Fichas com R próprio | Faces | Sítios R |
+|---|---:|---:|---:|
+| Colaboradores | 3 | 7 | 7 |
+| API | 5 | 5 | 6 |
+| Relatórios | 2 | 2 | 2 |
+| Holerite | 5 | 7 | 7 |
+| Férias | 6 | 10 | 6 |
+| Pautas | 2 | 5 | 3 |
+| Config e inteligência | 4 | 7 | 10 |
+| Fichas c5 | 7 | 14 | 10 |
+| **Subtotal financeiro** | **34** | **57** | **51** |
+| HL31 | 1 | 1 | 1 |
+| **Primeiro lote** | **35** | **58** | **52** |
+
+**Fecha em 35.** Há uma particularidade na contagem literal de células preenchidas da coluna R. A linha HL19 remete à HL31 e contém texto, mas nenhum sítio R próprio. Contando a remissão como ficha adicional, apareceriam 36 IDs, sendo **HL19 a diferença única**. `app/holerite/views.py:550,1079`, anexo x_4, linha HL19.
+
+Nas tabelas seguintes, os caminhos partem de `app/`, com exceção de `bin/` e `mensageria/`. Os sítios e consumidores são os nominais do P0 fornecidos nos anexos x_3 a x_5. As coordenadas atualizadas na cópia são indicadas quando conferidas. Nas faces atualmente classificadas como C3 ou com vários respondedores, a autoridade definitiva da migração permanece [nao verificado]. `app/core/juizes.py:3-16`
+
+### Colaboradores
+
+| ID e pergunta | Autoridade atual e camada | Sítios R | Outros consumidores | Dinheiro |
+|---|---|---|---|---|
+| **CO18** — Quantos dias úteis multiplicam VT e VA? | `colaboradores/models.py:993`, C2 | `inteligencia/views.py:152,460` | `colaboradores/models.py:825`, `colaboradores/views.py:2235`, `inteligencia/views.py:148,452`, `templates/colaboradores/linhas_transporte.html:59` | Estimativa de custo. |
+| **CO45** — Que lançamentos entram na conferência, CSV e consulta pessoal? | `colaboradores/views.py:1754,1984,2015`, C3 | Mesmo arquivo `:1992,2020`. Na cópia, `:2044-2046,2072`. | `colaboradores/urls.py:68,72,73`, `views.py:1773,1839,1856,1857,2001,2021`, `templates/colaboradores/beneficios_lista.html:24,59,63`, `_tabela_beneficios.html:23,36`, `beneficios_colaborador.html:26` | Conferência dos valores dos benefícios. |
+| **CO48** — Que linha de VT e valor de VA entram na configuração? | `colaboradores/views.py:2212,2244,2253`, C3 | `colaboradores/models.py:826`, `inteligencia/views.py:152,460` | `colaboradores/urls.py:78,79,80`, `views.py:2234,2235,2248,2269`, `inteligencia/views.py:160,481`, `models.py:825`, `templates/colaboradores/linhas_transporte.html:59,61`, `templates/core/config/hub.html:52` | Insumos do custo de VT e VA. |
+
+### API
+
+| ID e pergunta | Autoridade atual e camada | Sítios R | Outros consumidores | Dinheiro |
+|---|---|---|---|---|
+| **AP12** — De quem é o PDF e quando download sela o visto? | `api/views.py:1196`, C3, P0 `:1214` | `holerite/views.py:1289` no P0. Escritores atuais `holerite/views.py:1296` e `api/views.py:1229`. | `api/urls.py:77`, `api/views.py:1206,1288`, `holerite/matriz.py:474`, `holerite/views.py:1091,1487`, `holerite/servicos.py:103` | Visto, ciência e guarda de substituição do holerite. |
+| **AP13** — Quando o titular pode assinar ciência? | `api/views.py:1239`, C3, P0 `:1257` | `holerite/views.py:1508`, P0 `:1492`. Escritas `:1533` e `api/views.py:1277`. | `api/urls.py:79`, `api/views.py:1197`, `holerite/comprovante.py:26,35`, `matriz.py:160`, `motor.py:442`, `views.py:1019,1092,1173`, `management/commands/lembrar_holerites.py:50,79`, `servicos.py:70` | Ciência protege a substituição. |
+| **AP20** — Que opção de hora é ofertável? | `api/views.py:2515`, C3 | `api/views.py:2519-2522` | `api/views.py:2535,2629`, `api/urls.py:92,93`, `chamados/services/disputa_emissao.py:1439,1471` | Valores ofertados no ato de resposta. Consumo nativo [nao verificado]. |
+| **AP24** — Quando prontidão vem de snapshot, empresa ao vivo ou frota? | `api/views_mensageria.py:166`, C3 | Mesmo arquivo `:272,283` | `api/urls.py:21`, `api/views_mensageria.py:285`, `mensageria/nucleo/core_client.py:131,142`, `mensageria/nucleo/ferramentas.py:1239` | Conferência de prontidão da folha. |
+| **AP28** — Quem aparece sem plano, adesão ou código cadastral? | `api/views_mensageria.py:1208`, C3. Autoridade do código `colaboradores/services/cadastro.py:53`, C1 | `api/views_mensageria.py:1284-1288` | `api/urls.py:20`, `api/views_mensageria.py:1271`, `mensageria/nucleo/core_client.py:421`, `mensageria/nucleo/ferramentas.py:1366,1371,1372`, `folha/export.py:946,978,982` | Guarda do código no TXT. Código `ABC` distingue os predicados. |
+
+### Relatórios e holerite
+
+| ID e pergunta | Autoridade atual e camada | Sítios R | Outros consumidores | Dinheiro |
+|---|---|---|---|---|
+| **RL09** — Em qual universo medir e publicar divergência? | `relatorios/management/commands/cartao_x_txt_divergentes.py:26`, C3 | `bin/gate_cobranca.sh:63` | `folha/porta_export.py:703`, `bin/gate_cobranca.sh:40`, `bin/placar_code.sh:330` | Guarda do TXT. Ausência de medição convertida em zero. |
+| **RL18** — Que pessoas compõem o lote conforme situação? | `relatorios/services.py:124`, C2 | `relatorios/views.py:1266` | `relatorios/services.py:247` | Universo de conferência coletiva. |
+| **HL07** — Quem conta como publicado, ausente ou transferido? | `holerite/matriz.py:59,138`, C3 | `holerite/views.py:259-304`, `holerite/matriz.py:262-265` | `matriz.py:207,286`, `views.py:72,182,798`, `templates/holerite/_quadrinho_celula.html:13`, `templates/core/_barra_gestao.html:67` | Presença do comprovante e ciência. |
+| **HL23** — Quando avulso publica ou substitui? | `holerite/views.py:1144`, C3, P0 `:1142` | `holerite/motor.py:439-448` | `holerite/urls.py:8`, `templates/holerite/_drawer_modo_avulso.html:11`, `holerite/matriz.py:154`, `views.py:262`, `api/views.py:1189` | Publicação e preservação do comprovante assinado. |
+| **HL26** — Que entrega carimba sessão ou visto? | `holerite/views.py:1276,1456`, C3, P0 `:1274,1440` | P0 `holerite/views.py:1454`, `api/views.py:1247`. Escritores atuais `holerite/views.py:1296`, `api/views.py:1229`. | `holerite/views.py:1091,1337,1485`, `urls.py:46`, `templates/holerite/ver.html:169`, `_celula_lista.html:136`, `matriz.py:474`, `servicos.py:103` | Pré-condição da ciência. |
+| **HL27** — Que fato satisfaz a prova de entrega? | `holerite/views.py:1486`, C2, P0 `:1470` | `templates/holerite/meus.html:52-54` | `holerite/views.py:1526`, `api/views.py:1270` | Guarda da assinatura. |
+| **HL28** — Quando o titular assina e qual ato único fica? | `holerite/views.py:1508`, C3, P0 `:1492` | `api/views.py:1282-1298` no P0. Porta atual `:1239`, escrita `:1277`. | `holerite/urls.py:53`, `templates/holerite/meus.html:15`, `holerite/views.py:850,900,1019,1086,1173`, `motor.py:439`, `matriz.py:160,497`, `api/views.py:1196`, `holerite/servicos.py:70`, `management/commands/lembrar_holerites.py:50,79` | Assinatura protege linha anterior contra substituição. |
+
+### Férias
+
+| ID e pergunta | Autoridade atual e camada | Sítios R | Outros consumidores | Dinheiro |
+|---|---|---|---|---|
+| **FE05** — Qual ciclo permite oferecer agendamento? | `ferias/models.py:233`, `pode_agendar`, C2 | `templates/ferias/saldo.html:46` | `ferias/views.py:224`, `management/commands/listar_ferias_dp.py:103`, `templates/ferias/_secao_colab.html:57` | Oferta de reserva. |
+| **FE06** — Quando oferecer venda e qual quantidade gravar? | `ferias/models.py:241`, `ferias/services.py:917`, C2/C3 | `core/views_ia.py:544` | `ferias/urls.py:17`, `views.py:1036`, `templates/ferias/_secao_colab.html:81`, `ferias/services.py:301,349,538`, `core/views_ia.py:550` | Abono e redução de saldo. |
+| **FE07** — Que ciclo pode ser excluído e o que ocorre com filhos cancelados? | `ferias/models.py:245`, `ferias/services.py:864`, C2/C3 | `ferias/services.py:872` | `ferias/urls.py:24`, `views.py:924`, `templates/ferias/_secao_colab.html:100` | Estoque e espelho por origem. |
+| **FE08** — Qual agendamento oferece cancelamento comum? | `ferias/models.py:340`, C2 | `ferias/services.py:652` | `ferias/urls.py:18`, `views.py:846`, `templates/ferias/_secao_colab.html:159` | Devolução de reserva e retirada de cobertura. |
+| **FE09** — Que estado admite correção administrativa comum ou de concluída? | `ferias/models.py:344,351`, `ferias/views.py:421`, C2/C3 | `ferias/services.py:678-679` | `ferias/urls.py:19,20`, `views.py:391,439,614`, `templates/ferias/_secao_colab.html:141,161,163` | Reserva e validade da ausência. |
+| **FE25** — Que empresa e situação selecionam o PDF? | `ferias/views.py:761`, C3 | `ferias/views.py:65-75` | `ferias/urls.py:8`, `views.py:776`, `templates/ferias/lista.html:69`, `relatorios/services.py:312,339` | Conferência de direito e saldo. |
+
+### Pautas, configuração e inteligência
+
+| ID e pergunta | Autoridade atual e camada | Sítios R | Outros consumidores | Dinheiro |
+|---|---|---|---|---|
+| **PA03** — Que universo compara pago e devido e em qual grupo cai a pessoa? | `pautas/management/commands/pauta_pago_x_devido_exportada.py:74,98`, C2/C3 | Mesmo comando `:126`, `escala/folgas.py:840-853` | Comando `:93,154,160,166,223` | Conferência do pago e devido. |
+| **PA10** — Quando gravar leitura, conclusão automática ou cancelamento? | `pautas/services.py:227,279,304`, C3 | `pautas/views.py:58` | `pautas/management/commands/pauta_folga_nao_definida_exportada.py:62`, `pauta_pago_x_devido_exportada.py:273`, `pautas/views.py:123`, `templates/core/_copiloto.html:432` | Cancelamento da conferência. |
+| **CF02** — Que elos rodam depois da raiz, com qual ordem e empresas? | `config/crons.py:1867,1875`, C2/C3 | `config/crons.py:1998` | `config/crons.py:1912,1955`, `core/management/commands/crons.py:40`, `bin/encadeado.sh:64` | Sequência de retrato e selo financeiro. |
+| **IN06** — Que datas e empresa o painel aceita ou assume? | `inteligencia/views.py:32`, C1/C2 | `templates/inteligencia/index.html:253` | `inteligencia/views.py:61,208,449,511`, `templates/inteligencia/index.html:254,270,358` | Escopo da conferência. |
+| **IN07** — Quais valores de VA e VT compõem total e detalhe? | Faces `inteligencia/views.py:55,445`, C3. Autoridade de custo `colaboradores/models.py:821`, C2 | `inteligencia/views.py:152,160,460,481` | `inteligencia/urls.py:7,9`, `templates/inteligencia/index.html:206,210,214,364` | Total e detalhe de custo. |
+| **IN08** — Que indicadores e limites de jornada entram no detalhe e PDF? | `inteligencia/views.py:202,496`, C3 | Mesmo arquivo `:116,388,402,538` | `inteligencia/urls.py:8,10`, `views.py:591`, `templates/inteligencia/index.html:187,191,195,254,276` | Conferência de jornada, HE e DSR. |
+
+### Fichas c5
+
+As camadas abaixo foram classificadas pelo papel das funções examinadas na cópia, pois o x_5 contém as fichas da c14. As coordenadas históricas continuam identificando as faces do lote. `p0_c15.md:170-190`
+
+| ID e pergunta | Autoridade atual e camada | Sítios R | Outros consumidores | Dinheiro |
+|---|---|---|---|---|
+| **H15** — Quantos minutos fixos de HE a escala declara antes e depois? | `escala/models.py:319`, template C1, `:1357`, vínculo/célula C2. P0 `:310,1221` | `ponto/management/commands/gerar_celulas.py:128,129` | `escala/models.py:1250`, `colaboradores/services/calendario.py:522`, `ponto/services/espelho.py:732`, `ponto/motor_calculo_v2.py:1533,1830,1890,1938,2549,2550`, `templates/escala/wizard_tipo_escala.html:189,194`, `_wizard_preview.html:9` | HE declarada e DNA da célula. |
+| **NE2** — Qual é a data-limite da âncora do vínculo? | `escala/models.py:1085,1113`, C1. P0 `:949,977` | `escala/services/fase_na_tela.py:25`, C3 | `colaboradores/services/vinculo.py:134`, `management/commands/corrigir_escala_retroativa.py:185`, `escala/services/fase_na_tela.py:31,72,86`, `colaboradores/views_fase.py:58`, `templates/colaboradores/partials/_fase_12x36.html:8,11,12,15,23,27,32,36`, `painel_vinculo.html:176` | Previsto e falta decorrentes da fase. |
+| **NC4** — Qual resposta entra no lote e segue elegível sob trava? | `chamados/services/validacao.py
+
+[truncado em 20000 de 38413 caracteres]
 
 ## 19/12 19:57 · sessao 2599286299ee · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -1559,339 +1925,4 @@ Casos propostos, execução [nao verificado].
 
 [truncado em 20000 de 25225 caracteres]
 
-## 19/12 19:24 · sessao ed61e54cd3ea · A4-FILA-DO-OPUS · leitura · origem=Code
-
-RESUMO: achado | proximo: fechar tripwire, corrigir comentario e unificar oferta de anexo | onde: app/ponto/services/dia_decidido.py:144,479; app/api/views.py:1033
-
-## 1. JA FAZ? QUANTO AFETA? CABE NA ORIGEM? DEPENDE DE JUIZ?
-
-| Ponto do BACKLOG:2158 | Situação no hash | Quanto afeta | Cabe na origem? | Dependência |
-|---|---|---|---|---|
-| 1. Estado aberto novo derruba leitores | **Defeito latente.** As duas chaves atuais coincidem, mas o acesso direto continua vulnerável. | Zero estados abertos atuais sem palavra. | Sim, tripwire de igualdade dos conjuntos. | Nenhuma para essa correção. `app/ponto/services/ausencia.py:1071`, `app/ponto/services/dia_decidido.py:146-149,479` |
-| 2. Comentário desatualizado | **Sim.** A descrição diverge da implementação. | Zero efeito funcional direto. | Sim, corrigir duas linhas de comentário. | Nenhuma. `app/ponto/services/dia_decidido.py:144-145,479,674` |
-| 3. Histórico com prefixo contraditório | **Curado.** O Histórico já usa o compositor da palavra. | Registro anterior de 21 lançamentos, 12 pessoas. Volume atual [nao verificado]. | Já resolvido pela A4-HISTORICO-UMA-ESPERA. | Nenhuma nova intervenção. `app/docs/BACKLOG.md:2159`, `app/ponto/services/dia_decidido.py:668-674` |
-| 4. API oferece anexo para férias abertas | **Sim.** A oferta existe e a porta recusa a ação. | Estoque em produção [nao verificado]. | Sim, compartilhar a guarda de férias entre oferta e execução. | HJ-091 já protege a escrita. Falta o leitor. `app/api/views.py:1033-1039,3073-3081`, `app/ponto/services/ausencia.py:139-145` |
-
-A obra pode ser reduzida aos pontos 1, 2 e 4. O ponto 3 tem código e teste específicos da cura já presentes. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:110-166`
-
-## 2. Caminho concreto dos quatro pontos
-
-### 2.1 Estado aberto novo sem palavra
-
-A autoridade dos estados abertos é `ABERTAS`, registrada como juiz em `app/core/juizes.py:267`. Atualmente contém `aguardando_documento` e `aguardando_decisao`, ambos presentes em `ESPERA`. `app/ponto/services/ausencia.py:1071`, `app/ponto/services/dia_decidido.py:146-149`
-
-**Entrada que demonstra o defeito latente:** uma declaração em dia passado da janela, sem ausência aprovada concorrente, com um hipotético estado `aguardando_revisao` acrescentado a `ABERTAS` e `STATUS_CHOICES`, sem acrescentar sua palavra a `ESPERA`. O estado é hipotético, mas o caminho da exceção está demonstrado. `app/ponto/models.py:706-710`, `app/ponto/services/dia_decidido.py:475-480`
-
-1. `cobertura_ausencia_periodo` para cobrança admite a ausência não rejeitada. A cobertura de folha admite somente aprovadas. `app/ponto/turnos.py:2604-2608,2867-2918`
-2. O espelho transporta o lançamento em `_pendente_do_dia` porque seu estado pertence a `ABERTAS`. `app/ponto/services/espelho.py:601-611,915-917`
-3. `aplicar_palavra_do_dia` entrega a ausência pendente a `do_dia`. `app/ponto/services/espelho.py:314-334`
-4. `ESPERA[status]` levanta `KeyError` antes de montar a palavra. `app/ponto/services/dia_decidido.py:475-480`
-
-Os três caminhos atingidos são:
-
-| Leitor | Caminho |
-|---|---|
-| Espelho web | Chama o serviço e posteriormente renderiza o crachá de ausência. `app/ponto/views.py:161-163,211-218`, `app/templates/ponto/espelho.html:206-208` |
-| PDF | Consome o mesmo espelho e imprime `palavra_dia` na observação. `app/relatorios/pdf_espelho.py:239-243,641-643,681-692` |
-| API v2 | Consome o mesmo espelho e publica `palavra_dia` no JSON. `app/api/views.py:1335-1340,1373,1499,1567` |
-
-A exceção antecede a apresentação nos três leitores. A reprodução HTTP efetiva e a renderização no aplicativo nativo estão [nao verificado].
-
-Não localizei o tripwire de igualdade pedido pelo BACKLOG [nao verificado]. O selo existente verifica o acesso ao mapa e a recusa de estados inválidos, usando exemplos fixos. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:35-65`
-
-### 2.2 Comentário de `dia_decidido.py`
-
-O comentário afirma que a palavra sai de `get_status_display` quando existe. O caminho do dia consulta diretamente `ESPERA`. O Histórico prefere o mapa e usa o texto do cadastro quando falta uma chave. `app/ponto/services/dia_decidido.py:144-149,479,674`
-
-**Entrada concreta:** `status='aguardando_documento'`. O modelo oferece `Aguardando documento do colaborador`, enquanto o mapa oferece `aguardando documento`. `do_dia` usa a segunda expressão. `app/ponto/models.py:706`, `app/ponto/services/dia_decidido.py:147,479`
-
-A correção é documental e pode declarar o contrato entre `ESPERA` e `ABERTAS`. `app/docs/BACKLOG.md:2158`
-
-### 2.3 Histórico
-
-**Curado no hash.** A obra A4-HISTORICO-UMA-ESPERA consta como fechada em 17/12, commit `763d2aefc`. `app/docs/BACKLOG.md:2159`
-
-Entrada concreta:
-
-| Lançamento | Texto produzido atualmente |
-|---|---|
-| Atestado sem anexo, `aguardando_documento` | `Atestado aguardando documento` |
-| Atestado com anexo, `aguardando_decisao` | `Atestado aguardando decisao do DP` |
-
-Os dois resultados estão explicitamente cobertos pelo teste. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:151-166`
-
-A sequência é `Ausencia.status` → `veredito_do_lancamento` → `linha_do_tempo` → `palavra_do_dia` → `h.rotulo` no template. `app/ponto/services/dia_decidido.py:498-509,646-674,259-267`, `app/templates/ponto/partials/painel_ausencia.html:198`
-
-O lote também consome essas linhas, inclusive para o CSV. `app/ponto/services/atestados_lote.py:46-65,128`
-
-### 2.4 Oferta de anexo para férias
-
-**Entrada concreta reproduzível em fixture:**
-
-- Colaborador C.
-- Ausência `pk=7`, `tipo='ferias'`, `status='aguardando_decisao'`, documento vazio.
-- Chamado visível de C com `modulo_origem='ausencia_colab'` e `contexto_json={'ausencia_id': 7}`.
-
-Os campos existem em `app/ponto/models.py:748-755,782-785,814-815` e `app/chamados/models.py:52,60-61`.
-
-O GET `/api/chamados/v2/` encontra a ausência e oferece o bloco:
-
-```json
-{
-  "ausencia_id": 7,
-  "url": "/api/ausencias/7/documento/",
-  "rotulo": "Anexar comprovante",
-  "ajuda": "Anexe a foto do atestado ou declaracao."
-}
-```
-
-`app/api/urls.py:73,83`, `app/api/views.py:1023-1039,1123`
-
-O POST do mesmo colaborador com arquivo válido passa pela condição de estado aberto, chega a `anexar_documento` e recebe **409, `ferias_derivada`**, com orientação para corrigir férias na Gestão de Férias. `app/api/views.py:3042-3047,3073-3081`, `app/ponto/services/ausencia.py:117,126-145,1200-1207`
-
-O defeito está provado no contrato HTTP. O botão no cliente nativo está [nao verificado].
-
-O caso é de passivo potencial. A criação avulsa de férias é vetada e o espelho regular do agendamento nasce aprovado. A guarda protege férias com ou sem FK de origem. `app/ponto/services/ausencia.py:139-145,421-426,1615-1620`
-
-Existe ainda um leitor irmão da mesma ação no card web, que oferece anexo pelo valor histórico `contexto_json.tem_documento`. Ele também precisa consumir a ausência atual para garantir a classe inteira. `app/templates/chamados/partials/_card_atendimento.html:67-73`
-
-## 3. Consultas somente leitura em produção
-
-Resultados atuais de produção [nao verificado]. As seguintes consultas usam campos confirmados nos models.
-
-### Pontos 1 e 2
-
-```python
-from django.db.models import Count
-from ponto.models import Ausencia
-from ponto.services.ausencia import ABERTAS
-from ponto.services.dia_decidido import ESPERA
-
-abertas = Ausencia.objects.filter(status__in=ABERTAS)
-
-sem_palavra = abertas.exclude(status__in=tuple(ESPERA))
-
-list(sem_palavra.values('status', 'tipo').annotate(
-    lancamentos=Count('pk'),
-    pessoas=Count('colaborador_id', distinct=True),
-))
-
-list(abertas.values('status', 'tipo').annotate(
-    lancamentos=Count('pk'),
-    pessoas=Count('colaborador_id', distinct=True),
-))
-```
-
-Campos em `app/ponto/models.py:748-755,814-815`. A primeira consulta é necessariamente vazia pelos conjuntos atuais. A segunda mede a população que depende da existência da palavra. `app/ponto/services/ausencia.py:1071`, `app/ponto/services/dia_decidido.py:146-149`
-
-Para medir dias efetivamente expostos numa janela, ler `cobertura_ausencia_periodo` nos dois efeitos, contar as chaves `(colaborador, dia)` cuja cobertura de cobrança tem estado aberto sem palavra e cuja cobertura de folha está ausente. Isso respeita o desempate e o alcance dos intervalos originais. `app/ponto/turnos.py:2867-2918`, `app/ponto/services/espelho.py:601-611`
-
-O comentário do ponto 2 não possui população própria de registros afetados. `app/ponto/services/dia_decidido.py:144-149`
-
-### Ponto 3
-
-```python
-list(Ausencia.objects.filter(
-    documento_referencia__isnull=True,
-    status__in=ABERTAS,
-).values('status').annotate(
-    lancamentos=Count('pk'),
-    pessoas=Count('colaborador_id', distinct=True),
-))
-```
-
-Mede as linhas pertencentes à classe anteriormente afetada, respeitando o filtro de raízes do Histórico. `app/ponto/models.py:806-815`, `app/ponto/services/dia_decidido.py:646-654`
-
-### Ponto 4
-
-```python
-from django.db.models import Q
-from chamados.services.janela_colab import chamados_visiveis_colab
-
-candidatas = Ausencia.objects.filter(
-    tipo='ferias',
-    status__in=ABERTAS,
-).filter(
-    Q(documento__isnull=True) | Q(documento='')
-).select_related('colaborador')
-
-ofertas = set()
-
-for a in candidatas:
-    chamados = chamados_visiveis_colab(a.colaborador).filter(
-        modulo_origem='ausencia_colab',
-        contexto_json__ausencia_id=a.pk,
-    )
-    for chamado_id in chamados.values_list('pk', flat=True):
-        ofertas.add((chamado_id, a.pk, a.colaborador_id, a.data))
-
-len(ofertas)
-len({x[1] for x in ofertas})       # ausências
-len({x[2] for x in ofertas})       # pessoas
-len({(x[2], x[3]) for x in ofertas})  # pessoas-data de início
-```
-
-A consulta reproduz o cruzamento da oferta da API e usa a autoridade da janela visível. Campos em `app/ponto/models.py:748-755,782-785,814-815`, `app/chamados/models.py:52,60-61`, `app/chamados/services/janela_colab.py:49-74`.
-
-Para dias cobertos dentro de uma janela explícita, expandir cada ausência com `dias_da_ausencia`. `app/ponto/turnos.py:2922-2938`
-
-A medição deve consultar o banco diretamente, pois o GET da API também marca mensagens como lidas. `app/api/views.py:1015`
-
-## 4. Cruzamento com obras vivas
-
-A intervenção mínima proposta preserva o julgamento do dia, da cobertura, do pareamento e do pagamento. O corte da A4 autoriza expressamente a distinção textual das esperas. `app/docs/PROMPTS.md:2954`
-
-| Obra viva | Relação com esta fatia |
-|---|---|
-| INTERVALO-PRE-ASSINALADO-CONTRATO e DIA-DA-BATIDA-JUIZ-UNICO | Tratam de períodos e geometria. O tripwire é independente desses cálculos. `app/docs/BACKLOG.md:2923,1929` |
-| ABONO-LE-O-CATALOGO | Trata do efeito financeiro do tipo. A oferta de documento consulta tipo e estado. `app/docs/BACKLOG.md:2326`, `app/api/views.py:1033` |
-| COMPETENCIA-PAGA-UM-JUIZ | Trata da autoridade de competência paga. `app/docs/BACKLOG.md:2546` |
-| AVISO-ABONO-EM-DIA-TRABALHADO | Possível concorrência de edição nas portas de ausência e API. O aviso depende de trabalho apurável, pergunta distinta da oferta de anexo. `app/docs/BACKLOG.md:2920` |
-| VINCULO-DE-HOJE-FORA-DO-CENSO | Possível cruzamento no espelho, cuja seleção de vínculo é objeto dessa obra. `app/docs/BACKLOG.md:1953` |
-| ROTULO-APLICADA-SEM-BATIDA e BUG-ORFAO-COM-PAR | Tratam da materialização de perguntas e da existência de par. `app/docs/BACKLOG.md:2520,3448` |
-| O50-CELULA-APOS-DESLIGAMENTO e FOLGA-TRABALHADA-RESOLVE | Tratam da geração da célula e do Resolver dia. `app/docs/BACKLOG.md:1513,1159` |
-
-**Conclusão sobre dependência:** nenhuma alteração proposta exige aguardar a unificação desses juízes. A interseção efetiva com os diffs em construção está [nao verificado].
-
-### A4-PUSH-E-BOTAO-DA-ESPERA [nao verificado]
-
-Existe coincidência direta na **palavra da espera**, sobretudo com os pontos 2 e 3.
-
-- O push ao DP ainda diz `Aguarda validacao do DP.` quando a ausência recém-lançada tem `aguardando_documento`. O título inclusive contém `SEM DOCUMENTO`. O registro da obra informa 25 chamados em 90 dias, 12 pessoas, medidos na sombra. `app/ponto/services/ausencia.py:954-987`, `app/docs/BACKLOG.md:3485`
-- O lote de atestados já oferece somente CSV e ZIP no template do hash. Sua view exporta esses dois formatos. `app/templates/relatorios/atestados_lote.html:43-48`, `app/relatorios/views.py:385-398`
-- O botão PDF do drawer Histórico continua apontando para uma view que renderiza HTML. `app/templates/ponto/partials/painel_ausencia.html:258`, `app/ponto/views.py:2035,3055`
-- A reversão de rejeição ainda afirma `o DP (o anexo ja esta la)` até para tipos que podem aguardar decisão sem documento. O painel ainda contém texto de espera escrito diretamente no template. Ambos constam na fila associada à obra viva. `app/ponto/views.py:2739-2742`, `app/ponto/services/ausencia.py:1097-1103`, `app/templates/ponto/partials/painel_ausencia.html:341`, `app/docs/BACKLOG.md:3486`
-- A A4-FILA-TEXTO também pede a apresentação da fonte `ESPERA` e a acentuação de `decisão` na origem. `app/docs/BACKLOG.md:2160`
-
-O cruzamento com o ponto 4 é de coerência do botão com a porta. O BACKLOG da obra viva descreve outro botão, o de PDF. Alteração do bloco `anexo_pendente` na obra em prova [nao verificado]. `app/docs/BACKLOG.md:3485`
-
-## 5. Desenho mais curto
-
-Padrão **Single Source of Truth**, conforme o vocabulário da obra. `app/docs/GLOSSARIO.md:11`
-
-1. Em `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:28`, acrescentar selo que compare `set(ESPERA)` com `set(ABERTAS)` e exija todas as palavras preenchidas.
-2. Em `app/ponto/services/dia_decidido.py:144-145`, documentar a autoridade da espera curta e o contrato de cobertura de estados abertos.
-3. Em `app/ponto/services/ausencia.py:139-145`, permitir que o leitor consulte a mesma condição de veto que a porta de férias já usa.
-4. Em `app/api/views.py:1033`, incluir essa guarda compartilhada na oferta de anexo. Preservar a revalidação sob trava na escrita. `app/ponto/services/ausencia.py:1200-1213`
-5. Preservar a cura do Histórico e seus selos. `app/ponto/services/dia_decidido.py:668-674`, `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:110-166`
-
-O card web pode consumir a mesma projeção de oferta para encerrar a classe dos leitores dessa porta. `app/templates/chamados/partials/_card_atendimento.html:67-73`
-
-### Escritores e leitores dos campos envolvidos
-
-| Campo | Escritores canônicos no caminho | Leitores envolvidos |
-|---|---|---|
-| `Ausencia.status` | Criação por `estado_inicial`, transição por `mudar_estado`, materialização e rejeição específicas de férias. `app/ponto/services/ausencia.py:618-637,1085-1103,1132-1174,1615-1620,1715-1722` | `esta_aberta`, espelho, Histórico, API. `app/ponto/models.py:716-725`, `app/ponto/services/espelho.py:915-917`, `app/ponto/services/dia_decidido.py:506-508,674`, `app/api/views.py:1033` |
-| `Ausencia.tipo` | Criação e edição, com veto de/para férias. `app/ponto/services/ausencia.py:616-640,776-778,801-813` | Catálogo, guarda de férias, palavra do dia. `app/ponto/services/ausencia.py:139-145,1099-1103`, `app/ponto/services/dia_decidido.py:247-267` |
-| `Ausencia.documento` | Criação e `anexar_documento`. `app/ponto/services/ausencia.py:616-640,1200-1213` | Histórico e oferta da API. `app/ponto/services/dia_decidido.py:682`, `app/api/views.py:1033` |
-| `ChamadoColaborador.contexto_json` e `modulo_origem` | `abrir_chamado_ausencia_colab`, atualização do contexto após entrega. `app/ponto/services/ausencia.py:964-983`, `app/api/views.py:3084-3097` | Oferta da API e card web. `app/api/views.py:1023-1039`, `app/templates/chamados/partials/_card_atendimento.html:67-73` |
-
-## 6. Casos de teste e mutantes [nao verificado]
-
-Casos propostos, execução [nao verificado].
-
-| Caso | Resposta exigida | Mutante que mata |
-|---|---|---|
-| Estado aberto novo sem entrada em `ESPERA` | Selo vermelho | Acrescentar estado e esquecer palavra |
-| Chave em `ESPERA` fora de `ABERTAS` ou palavra vazia | Selo vermelho | Chave órfã ou esvaziamento de palavra |
-| Atestado aguardando documento e esperando DP | Cada um produz sua própria espera | Fusão das duas frases, inversão dos donos |
-| Férias sem documento nos dois estados abertos, com e sem origem vinculada | GET sem oferta, POST 409 `ferias_derivada` | Retirar veto ou baseá-lo somente na FK |
-| Atestado aberto sem documento | GET com oferta, POST aceita documento, estado passa a decisão quando necessário | Suprimir toda oferta ou excluir `aguardando_decisao` |
-| Falta aguardando decisão sem documento | Oferta disponível pela regra existente | Substituir a condição por `exige_documento` |
-| Ausência com documento ou decidida | Oferta ausente | Retirar as guardas de documento e estado |
-| Chamado aponta ausência de outro colaborador | Oferta ausente | Retirar o filtro de propriedade |
-
-Arquivos de teste para aproveitar: [nao verificado]
-
-- `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:28-65,110-166`
-- `app/api/tests/test_a4_ausencia_aberta_api.py:42-91`
-- `app/ponto/tests/test_hj091_ferias_derivadas.py:506-523`
-- `app/relatorios/tests/test_a4_pdf_espera_da_ausencia.py:36-47`
-- `app/ponto/tests/test_a4_espelho_ausencia_aberta.py:97-119`
-
-Os selos de espera já existentes também verificam os estados finais e a composição pelo mapa compartilhado. `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:125-166`
-
-## 7. Leis que respondem
-
-- **L-001** — cura na origem. `app/docs/LEIS.md:59`
-- **L-002** — todos os leitores consultam a mesma autoridade. `app/docs/LEIS.md:60`
-- **L-003** — medida pela função real. `app/docs/LEIS.md:61`
-- **L-007** — estado com escritor canônico e tripwire. `app/docs/LEIS.md:65`
-- **L-037 e L-038** — espelho e cartão compartilham a regra do dia. `app/docs/LEIS.md:87-88`
-- **L-070** — selo com caso que morde. `app/docs/LEIS.md:99`
-- **L-110 e L-123** — prova pela regra e cura da classe. `app/docs/LEIS.md:138,146`
-- **UI L2 e L4** — tela e ação consultam a mesma função, botão só existe se age. `app/docs/LEIS-UI.md:23-55`
-- **Corte A4-ESPELHO-ESCOPO-2511** — distinguir as esperas pela autoridade. `app/docs/PROMPTS.md:2954`
-- **HJ-091** — férias são derivadas do agendamento e as portas genéricas recusam sua alteração. `app/ponto/services/ausencia.py:114-145`, `app/docs/PROMPTS.md:2231`
-
-**Perguntas de lei sem resposta escrita: 0**, para os quatro pontos registrados, conforme os cortes e guardas acima.
-
-Leitura efetuada na árvore fornecida, sem criação ou alteração de arquivos. A confirmação independente do SHA por Git e a execução dos testes estão [nao verificado]. Uma janela de leitura do teste excedeu as 120 linhas prescritas (`app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:1-166`).
-
-## 8. Trechos existentes para o construtor
-
-**`app/ponto/services/ausencia.py:1071`**
-
-```python
-ABERTAS = ('aguardando_documento', 'aguardando_decisao')
-```
-
-**`app/ponto/services/dia_decidido.py:144-149`**
-
-```python
-# O que o STATUS do lancamento diz, em lingua de admin. Sai do `get_status_display` quando existe;
-# este mapa e so o encurtamento para caber na linha do tempo.
-ESPERA = {
-    'aguardando_documento': 'aguardando documento',
-    'aguardando_decisao': 'aguardando decisao do DP',
-}
-```
-
-**`app/ponto/services/espelho.py:915-917`**
-
-```python
-'_pendente_do_dia': (
-    _aus_por_data.get(data)
-    if getattr(_aus_por_data.get(data), 'status', None) in _ABERTAS_AUS else None),
-```
-
-**`app/ponto/services/dia_decidido.py:474-480`**
-
-```python
-if cobertura is None and pendente is not None:
-    return {'veredito': v,
-            'palavra': palavra_do_dia(PENDENTE, tipo=getattr(pendente, 'tipo', None),
-                                      minutos=getattr(pendente, 'minutos', 0) or 0,
-                                      sem_anexo=not getattr(pendente, 'documento', None),
-                                      espera=ESPERA[getattr(pendente, 'status', None)]),
-            'cor': CORES[PENDENTE], **_ninguem}
-```
-
-**`app/ponto/services/dia_decidido.py:669-674` — Histórico já curado**
-
-```python
-v = veredito_do_lancamento(a)
-if v != c
-
-[truncado em 20000 de 22129 caracteres]
-
-## 19/12 19:22 · sessao 0ff95fca3227 · - · - · origem=Ronald (tmux)
-
-**Achado O38** — o erro de sucesso falso permanece no retorno `validada` para resposta `escolha`, que materializa sem criar Batida por lei. A correção da competência trancada já existe parcialmente. [app/chamados/services/validacao.py:912-913; app/chamados/services/materializacao.py:1865-1885; app/chamados/services/acoes_disputa.py:53-64]
-
-- **Web** — detalhe local exige disputa aberta e pergunta listada pelo chamado. A casca HTMX re-renderiza o cartão e envia `HX-Trigger`. Formulário comum usa `resposta_acao`. [app/chamados/views.py:407-452,516-535]
-- **Modal e fio** — compartilham `processar_post_fio`, cuja validação usa `_resp_parcial`, re-renderizando o modal. Uma pergunta viva em disputa fechada é admitida com `sem_reabrir`; pergunta fechada sem vida ou alteração concorrente recebe “Pergunta invalida.” [app/chamados/views.py:694-709,904-989; app/chamados/services/fio.py:754-759,845-889]
-- **Aviso** — `acao_validar_pergunta` lê `ok/msg`, traduz a recusa, informa se a validação foi devolvida e acrescenta aviso de irmãs. Porém o catálogo de competência aprovada ainda diz “a validacao existe” mesmo quando o prefixo informa que ela foi desfeita. [app/chamados/services/acoes_disputa.py:13-75; app/chamados/catalogo/recusa.py:50-58]
-- **Correção da resposta** — também chama `validar_pergunta`, porém substitui a mensagem de sucesso por “Horario corrigido para ... e gravado no espelho”, perdendo reuso e mensagem de par. [app/chamados/services/acoes_disputa.py:439-455]
-- **Marco faltante** — o fio mostra pergunta e data, e a gaveta explica “Resposta aguardando decisão”, sem exibir o PK ao leitor. A identidade `instancia_marco` já existe, e o C7 possui `respostas_sem_veredito`, fonte apta a identificar os marcos que impedem fechar. [app/templates/chamados/partials/modal_fio.html:159-187,473-489; app/chamados/services/explicador.py:96-109,177-212; app/chamados/models.py:3029-3037,2082-2146]
-- **Empilhamento** — cada toast cria e acrescenta um elemento ao contêiner em coluna, removido após dez segundos mais 300 ms. Não há agrupamento ou contagem. Ambas as cascas incluem o componente. [app/templates/core/_dialogo.html:24-53,78-86; app/templates/base.html:405; app/templates/base_app.html:145]
-
-**Desenho proposto** — adequar resultado do serviço ao desfecho efetivo, deixar tradutor de recusa independente do estado da validação, consumir o resultado pelas cascas e exibir os marcos pendentes com PK usando o C7. Agrupar notificações no componente único preservando motivos distintos e total. [app/docs/BACKLOG.md:1499; app/docs/LEIS.md:59-65; app/templates/core/_dialogo.html:24-53]
-
-**Medida somente leitura** — utilizar `vigia_carimbo.classificar` para contar perguntas de hora sem registro pelo juiz canônico, agregando por colaborador/dia e classe. Para respostas não-hora, cruzar `tipo_resposta`, `motivo`, `materializada_em`, `via_resolucao` e logs `val_perg_disp`/`val_perg_nao_gravou`. A reprodução de toasts efetivamente vistos em produção fica [nao verificado]. [app/chamados/services/vigia_carimbo.py:62-146; app/chamados/models.py:3012-3051,3170-3174; app/core/models.py:285-307]
-
-**Casos RED propostos** — resposta escolha sem Batida não anuncia gravação; competência aprovada recusada com devolução não diz validação existente; reuso mantém mensagem específica; pergunta viva em disputa fechada não reabre em lote; duas perguntas, uma sem resposta e outra aguardando validação, exibem apenas a segunda como falta validar com seu PK; nove avisos preservam motivos em uma apresentação com contagem. [app/docs/BACKLOG.md:1499; app/chamados/services/materializacao.py:1865-1885; app/chamados/services/validacao.py:243-329,904-932; app/chamados/services/fio.py:845-889; app/chamados/models.py:2082-2146; app/templates/core/_dialogo.html:24-53]
-
-Nenhuma alteração de arquivo executada.
-
-_5228 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5230 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
