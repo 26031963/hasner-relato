@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:51** · publicado em **18/12/2026 21:51** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:52** · publicado em **18/12/2026 21:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:52 · sessao 7a76e6661017 · - · - · origem=Ronald (tmux)
+
+**O desenho sem gravação de estado pelo Agent cumpre a matriz literal de x_4, mas deixa escapar o B1 de c2.** A diferença precisa ser decidida explicitamente pelo laço. `bin/disjuntor.py:2932-2941,2961-2983`.
+
+- **Manter desarme persistido.** Serializar leitura e transição B4 sob a mesma trava nas duas portas, preservar a medida usada no AVISO e observar `gravou`. Elimina inversão B6. A falha de persistência B7 continua exigindo uma decisão, pois liberar o Agent preserva o marcador antigo, enquanto negá-lo abaixo de 98% amplia o aval. Sítios `bin/disjuntor.py:367-423,2913-2951,2961-2983`.
+- **Stop como único responsável por `b4_para`, identificado pelo reset.** Remover `_b4_desarma` do Agent, guardar o reset no disparo do Stop e limpar quando o Stop observar escada desarmada. Cumpre as sete linhas literais de x_4, incluindo Agent seguido de Stop a 3%. Falha em 98→97→98 com reset idêntico e queda observada exclusivamente pelo Agent. A palavra continua prioritária e independe do reset. Serializar as observações no Stop resolve a corrida entre Stops, permanecendo a atualização independente da status line. Sítios `bin/disjuntor.py:2917-2941,2961-2983`.
+- **Prova pela hora da medida ou evidências existentes.** `hora` muda inclusive em sucessivas medidas de 98%, portanto rearmaria indevidamente e quebraria o único `siga`. A trilha do Agent não registra baixas inferiores a 75%, tem resolução de segundos e engole falhas. O transcript de agentes em voo cobre apenas os lançamentos async sem entrega e pode estar truncado. Esses dados não provam universalmente o fim do disparo anterior. `bin/statusline_cota.py:45-54`, `bin/disjuntor.py:222-233,499-530,2944-2951,2974-2983`.
+
+**Login não garante mudança de `resets_at`.** O escritor copia o reset recebido do harness, independentemente de `session_id`. O contrato registra hora e sessão apenas para forense, e o leitor valida pelo reset futuro. Medidas sucessivas com percentuais distintos e reset idêntico são aceitas pelo produtor. Qual valor o harness realmente envia em troca de login [nao verificado]. `bin/statusline_cota.py:4-13,45-54`, `bin/disjuntor.py:2820-2838`.
+
+RED necessário para qualquer desenho que invoque a janela semanal, usando reset absoluto fixo na sequência 98→97→98. O auxiliar atual calcula `date + segundos` a cada chamada, podendo mascarar um mutante que rearmaria somente quando o reset mudasse. `bin/tests/test_disjuntor.sh:617-619,740-760`.
+
+Minha recomendação é **REDESENHAR**, mantendo a responsabilidade de disparo no Stop e explicitando o limite da observação persistida pelo Agent. A escolha entre abandonar o rearme observado exclusivamente pelo Agent e manter sua garantia em falha de gravação não pode ser ocultada pela matriz literal. `CLAUDE.md:163-168,175-179,213-220`.
 
 ## 18/12 21:51 · sessao 7d45e6ab4d3d · - · - · origem=Ronald (tmux)
 
@@ -1442,109 +1456,4 @@ Autoridades utilizadas em `app/ponto/turnos.py:1864-1880,3027-3054` e `app/folha
 
 **Entrega ao Code para certificar.** Suíte, RED-CERTO, impacto financeiro e verificação final Opus [nao verificado]. [nao verificado]
 
-## 18/12 21:16 · sessao e6bdeb85fe94 · B3-SOLTA-INSTAVEL · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code certificar suite/RED/mutantes e opus conferir APROVA-DIFF | onde: bin/tests/test_b3_solta_sozinho.sh:185
-
-## Cura
-
-A candidata final passou em **235 s, rc 0**, com as 289 unidades do inventário. (`b3-candidata-tempo.txt:1`, `b3-candidata.txt:144`) [nao verificado]
-
-- Três partes simultâneas, com pastas e sessões próprias. O pai reúne as saídas em ordem e exige os resumos, os rc e o inventário completo. (`bin/tests/test_b3_solta_sozinho.sh:43`, `:57`, `:140`)
-- Cada caso, controle, mutante e autoprova correspondente usa a mesma atribuição. (`:1853`, `:1927`, `:2214`, `:2509`, `:2655`)
-- `_norm` roda na parte 0. Cada parte confere seu próprio molde. O comparador conserva o texto da base. (`:2086`, `:2177`, `:2675`)
-- O vigia detecta a morte do pai pelo fechamento do pipe e encerra o grupo inteiro. (`:70`, `:125`)
-
-## Medições
-
-Arquivos de evidência em `/tmp/tmp.nLULY7qpMv/`.
-
-| Execução | Tempo | Carga inicial → final | rc | Evidência |
-|---|---:|---|---:|---|
-| Primeira divisão | 292 s | 21,66 → 14,00 | 0 | `b3-primeira-tempo.txt:1` |
-| Reequilibrada | 229 s | 8,63 → 13,36 | 0 | `b3-final-tempo.txt:1` |
-| Candidata final | 235 s | 9,25 → 13,07 | 0 | `b3-candidata-tempo.txt:1` |
-
-Comparação de velocidade com a base sob carga idêntica: [nao verificado].
-
-## Equilíbrio
-
-A primeira medição permitiu estimar o custo dos 81 controles, ponderado pelo número de execuções do caso. Três trocas entre partes aproximaram os pesos estimados de 216/283/315 para 271/272/271. (`bin/tests/test_b3_solta_sozinho.sh:1850`)
-
-| Parte | Casos | Controles | Mutantes | Autoprovas |
-|---|---:|---:|---:|---:|
-| 0 | 27 | 27 | 35 | 7 |
-| 1 | 27 | 27 | 30 | 11 |
-| 2 | 27 | 27 | 36 | 8 |
-| **Total** | **81** | **81** | **101** | **26** |
-
-Resultado observado em `b3-candidata.txt:54`, `:97`, `:143`, `:144`.
-
-Um caso novo exige sua inclusão em `CASOS`, atribuição a exatamente uma parte, atualização do inventário e dos resumos sintéticos das provas do juntador. (`bin/tests/test_b3_solta_sozinho.sh:1566`, `:1853`, `:44`, `:202`)
-
-## Provas da divisão
-
-| Prova | Resultado observado |
-|---|---|
-| Parte sem resumo, mesmo com soma completa | rc 2 |
-| Uma unidade a menos | rc 2 |
-| Parte com rc 2 e inventário completo | rc 2 |
-| TERM e INT | rc 2, zero processos vivos, zero pastas |
-| KILL | zero processos vivos, uma pasta-raiz restante |
-
-Evidências em `b3-provas-candidata.txt:4`, `:44`, `:45`, `:46`.
-
-A remoção da guarda do resumo ausente e a desativação da comparação do inventário produziram RED nas respectivas autoprovas. (`b3-provas-candidata.txt:17`, `:29`)
-
-## Mutantes da divisão
-
-Os três diffs passaram em `git apply --check` sobre a candidata final. Aplicar individualmente. (`b3-provas-candidata.txt:1`)
-
-**A — ignorar o rc de uma parte.** Morre em `auto-divisao-rc`, que detecta o falso verde. (`b3-provas-candidata.txt:42`) [nao verificado]
-
-```diff
---- a/bin/tests/test_b3_solta_sozinho.sh
-+++ b/bin/tests/test_b3_solta_sozinho.sh
-@@ -153,5 +153,5 @@
-         except OSError as erro:
-             falha(nome, 'saida indisponivel: %s' % erro)
--        if rc != 0:
-+        if False:
-             falha(nome, 'rc %d' % rc)
-         resumo = pasta / 'resumo'
-```
-
-**B — pular `nova-incompleta`.** Morre na conferência do inventário, com 100 mutantes. A sonda focada exercitou `_mutante` e o juntador reais. (`b3-provas-focadas.txt:24`, `:26`)
-
-```diff
---- a/bin/tests/test_b3_solta_sozinho.sh
-+++ b/bin/tests/test_b3_solta_sozinho.sh
-@@ -2213,4 +2213,5 @@
-   [ -n "${_DONO[$5]:-}" ] || { _falha "mutante-$1" "o caso $5 nao tem parte"; return; }
-   _da_parte "$5" || return 0
-+  [ "$1" = nova-incompleta ] && return 0
-   if [ -n "$2" ] && [[ " $_CASOS_REAIS " == *" $5 "* ]] && [ ! -f "$_tmp/ctl_portas_$5" ]; then
-     _falha "mutante-$1" "controle de $5 ausente na parte $_PARTE"
-```
-
-**C — deslocar o controle de `c_achado_solta` para a parte 2.** Morre nas provas de controle ausente e controle gravado fora da parte, além da guarda do mutante. (`b3-provas-focadas.txt:27`, `:28`, `:29`)
-
-```diff
---- a/bin/tests/test_b3_solta_sozinho.sh
-+++ b/bin/tests/test_b3_solta_sozinho.sh
-@@ -2212,5 +2212,9 @@
-     || { _falha "mutante-$1" "o caso $5 nao existe ou nao esta em CASOS"; return; }
-   [ -n "${_DONO[$5]:-}" ] || { _falha "mutante-$1" "o caso $5 nao tem parte"; return; }
--  _da_parte "$5" || return 0
-+  if [ -z "$2" ] && [ "$5" = c_achado_solta ]; then
-+    [ "$_PARTE" = 2 ] || return 0
-+  else
-+    _da_parte "$5" || return 0
-+  fi
-   if [ -n "$2" ] && [[ " $_CASOS_REAIS " == *" $5 "* ]] && [ ! -f "$_tmp/ctl_portas_$5" ]; then
-     _falha "mutante-$1" "controle de $5 ausente na parte $_PARTE"
-```
-
-Execuções integrais com os três patches e certificação pelo Code e opus final: [nao verificado].
-
-_4557 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4558 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
