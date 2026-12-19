@@ -1,7 +1,312 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:39** · publicado em **18/12/2026 21:39** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:42** · publicado em **18/12/2026 21:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:42 · sessao 65cefe9aa230 · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | proximo: certificacao pelo Code e APROVA-DIFF pelo opus | onde: bin/tests/test_disjuntor.sh:2253
+
+## 1. Diff da cura
+
+| Achado | Alteração | Sítio |
+|---|---|---|
+| B1 | `_com_estado` verifica a condição de gravação sob a trava existente. `_b4_desarma` é chamado pelas duas portas. | `bin/disjuntor.py:367`, `:399`, `:2930` |
+| B2 | `escada` entrega a medida usada na decisão ao AVISO. Stop registra cota ilegível. | `bin/disjuntor.py:2913`, `:2944`, `:2961` |
+| B3 | `escada_cota` cobra 99% nas duas portas, sem a palavra. | `bin/tests/test_disjuntor.sh:735` |
+| B4 | O selo executa o hook com `HOOK_STOP_RAIZ` temporária e consulta a trilha original para o alarme. | `bin/tests/test_hook_stop_vivo.sh:41`, `:59`, `:78` |
+| F2 | O AVISO usa `%g`, preservando 97.9%. | `bin/disjuntor.py:2949` |
+
+O AST permite exclusivamente `ler_cota_e_reset` em `escada`, preservando as demais restrições. `bin/tests/test_disjuntor.sh:897`
+
+### Isolamento do Stop
+
+Os caminhos de escrita foram conferidos:
+
+- Trilha, memória de ESPERANDO e borda usam `RAIZ`. `bin/hook_stop_fila1.py:34`, `:645`, `:1070`
+- Estado do orçamento e registro de piso também usam a raiz de prova. `bin/hook_stop_fila1.py:1048`, `:1424`
+- O disjuntor recebe essa raiz explicitamente. `bin/hook_stop_fila1.py:1700`
+
+**Havia uma exceção.** O checador do RELATO pode criar sua base junto ao próprio código quando ela falta. Nessa situação, o selo executa uma cópia temporária dos fontes, isolando também essa escrita. `bin/relato_afirma_com_prova.py:93`, `:101`, `bin/tests/test_hook_stop_vivo.sh:47`
+
+## 2. RED e cura executados
+
+Casos selecionados, com Python `-B` e `PYTHONDONTWRITEBYTECODE=1`.
+
+| Caso | RC base | RC cura | Sítio |
+|---|---:|---:|---|
+| `escada_rearme` | 4 | 0 | `bin/tests/test_disjuntor.sh:740` |
+| `escada_estado_sem_disparo` | 1 | 0 | `bin/tests/test_disjuntor.sh:760` |
+| `escada_leitura` | 1 | 0 | `bin/tests/test_disjuntor.sh:781` |
+| `escada_aviso_stop` | 2 | 0 | `bin/tests/test_disjuntor.sh:809` |
+| `escada_aviso_precisao` | 2 | 0 | `bin/tests/test_disjuntor.sh:817` |
+| `hook_stop_vivo_isolado` | 2 | 0 | `bin/tests/test_disjuntor.sh:823` |
+| `escada_cota` | 0 | 0 | `bin/tests/test_disjuntor.sh:687` |
+| `b4` | 0 | 0 | `bin/tests/test_disjuntor.sh:623` |
+| `b4_sem_freio` | 13 | 0 | `bin/tests/test_disjuntor.sh:861` |
+| `escada_palavra` | 0 | 0 | `bin/tests/test_disjuntor.sh:673` |
+
+Motivos observados na base:
+
+- B1 liberou o último Stop com o handoff antigo. `bin/tests/test_disjuntor.sh:751`
+- B2 abriu a cota duas vezes e registrou 99% após decidir com 97%. `bin/tests/test_disjuntor.sh:781`
+- B4 alterou o estado e as trilhas na raiz que simulava a viva. Para executar esse RED, adaptei exclusivamente `R` numa cópia temporária do selo da base. `bin/tests/test_hook_stop_vivo.sh:21`
+- F2 registrou 98% para a medida de 97.9%. `bin/tests/test_disjuntor.sh:817`
+- `b4_sem_freio` falhou pelo ajuste da exceção AST. `bin/tests/test_disjuntor.sh:897`
+
+**B3:** a base já possui o limiar inclusivo. Com o mutante `>=` trocado por `==`, o caso antigo retornou 0 e o caso ampliado retornou 20. `bin/tests/test_disjuntor.sh:735`, `:2396`
+
+A chamada de compatibilidade `_r15` também retornou 0 na base e na cura. `bin/tests/test_orcamento_contexto.sh:798`
+
+## 3. Mutantes novos executados
+
+| Mutante e alteração | Caso que falhou | RC | Sítio |
+|---|---|---:|---|
+| `escada-rearme-agent` — remove o desarme pelo Agent | `escada_rearme` | 4 | `bin/tests/test_disjuntor.sh:2397` |
+| `escada-rearme-stop` — remove o desarme pelo Stop | `escada_rearme` | 8 | `bin/tests/test_disjuntor.sh:2399` |
+| `escada-estado-regrava` — elimina a condição de gravação | `escada_estado_sem_disparo` | 1 | `bin/tests/test_disjuntor.sh:2401` |
+| `escada-cota-rele-agent` — relê a cota para o AVISO | `escada_leitura` | 1 | `bin/tests/test_disjuntor.sh:2402` |
+| `escada-cota-rele-stop` — relê a cota no Stop | `escada_leitura` | 1 | `bin/tests/test_disjuntor.sh:2403` |
+| `escada-stop-aviso-calado` — elimina o AVISO de ilegibilidade | `escada_aviso_stop` | 2 | `bin/tests/test_disjuntor.sh:2407` |
+| `escada-cota-igual` — troca `>=` por `==` | `escada_cota` | 20 | `bin/tests/test_disjuntor.sh:2396` |
+| `escada-aviso-arredonda` — restaura `%.0f` | `escada_aviso_precisao` | 2 | `bin/tests/test_disjuntor.sh:2408` |
+| `hook-stop-vivo-sem-raiz` — retira `HOOK_STOP_RAIZ` | `hook_stop_vivo_isolado` | 2 | `bin/tests/test_disjuntor.sh:2409` |
+| `hook-stop-vivo-base-escapa` — elimina o isolamento da criação da base | `hook_stop_vivo_isolado` | 6 | `bin/tests/test_disjuntor.sh:2410` |
+
+### Mutantes existentes reexecutados
+
+| Mutante | Caso | RC | Sítio |
+|---|---|---:|---|
+| `freio-religado-agent` | `b4_sem_freio` | 1 | `bin/tests/test_disjuntor.sh:2363` |
+| `freio-religado-codex` | `b4_sem_freio` | 5 | `bin/tests/test_disjuntor.sh:2364` |
+| `freio-religado-estado` | `b4_sem_freio` | 11 | `bin/tests/test_disjuntor.sh:2367` |
+| `b4-aviso-calado` | `b4_sem_freio` | 2 | `bin/tests/test_disjuntor.sh:2368` |
+| `escada-cota-limiar-99` | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2390` |
+| `escada-cota-limiar-estrito` | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2391` |
+| `escada-cota-ilegivel-arma` | `escada_cota` | 14 | `bin/tests/test_disjuntor.sh:2392` |
+| `escada-cota-sem-ramo` | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2395` |
+| `escada-sem-palavra` | `escada_palavra` | 2 | `bin/tests/test_disjuntor.sh:2411` |
+| `escada-qualquer-lugar` | `escada_palavra` | 5 | `bin/tests/test_disjuntor.sh:2412` |
+| `escada-le-harness` | `escada_palavra` | 3 | `bin/tests/test_disjuntor.sh:2413` |
+| `escada-le-tool-result` | `escada_palavra` | 3 | `bin/tests/test_disjuntor.sh:2414` |
+| `P5-diff-cala-tudo` | `b4` | 23 | `bin/tests/test_disjuntor.sh:2600` |
+| `P6-nan-na-cota` | `b4` | 5 | `bin/tests/test_disjuntor.sh:2603` |
+| `P6-nan-na-statusline` | `b4` | 16 | `bin/tests/test_disjuntor.sh:2604` |
+| `P7-tipo-solto` | `b4` | 18 | `bin/tests/test_disjuntor.sh:2605` |
+| `P13-estado-vira-vazio` | `b4` | 21 | `bin/tests/test_disjuntor.sh:2625` |
+
+Resultado local de **27 mutantes com RC diferente de zero**. A certificação dos motivos do RED e dos mutantes cabe ao Code.
+
+## 4. Conferência final e saldo
+
+- Inventário conferido sem divergências, com 57 casos, 54 controles, 225 mutantes e os cinco preparos iniciais. `bin/tests/test_disjuntor.sh:2253`, `:2710`
+- `bash -n`, compilação em memória do Python e `git diff --check` passaram.
+- `find ../bin ../app -type d -name __pycache__ -print` retornou saída vazia.
+- Alterações restritas aos três arquivos autorizados. Nenhum commit realizado. [nao verificado]
+
+**Saldo declarado:** uma queda e retorno da cota dentro do mesmo turno, sem Agent nem Stop intermediário, pode conservar o disparo antigo. `bin/disjuntor.py:2935`, `:2961`
+
+O selo integral, suas duas partes, os controles restantes e o comportamento na sessão real ficam pendentes de certificação. B5, F1 e F3 seguem fora desta volta. [nao verificado]
+
+## 18/12 21:41 · sessao 218c5222b284 · PISTA-PESO · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 7 | proximo: corrigir termino, exclusao, drenagem e limpeza | onde: bin/pista_roda.sh:172
+
+## BLOQUEIOS
+
+### B1. Uma suíte verde ou vermelha pode virar cancelada por falha de infraestrutura [nao verificado]
+
+**Confirmado pelo código.** O caminho exato é:
+
+1. `docker wait` devolve o rc real da suíte. `bin/pista_roda.sh:142-150`.
+2. O executor inspeciona e remove o container, confirma sua ausência e grava o resumo com aquele rc. `bin/pista_roda.sh:154-163`.
+3. O container auxiliar de remoção do worktree excede o timeout. `bin/pista_roda.sh:165-166`.
+4. `docker()` levanta `Recusa`, o executor retorna e deixa o job sem rc terminal. `bin/pista.sh:197-203`, `bin/pista_roda.sh:172-179`.
+5. A próxima recuperação encontra o dono morto, confirma a ausência do container, limpa os bancos e publica 130. `bin/pista.sh:295-306,235-271`.
+6. `espera` responde exclusivamente `cancelado`, descartando o resumo verdadeiro para esse consumidor. `bin/pista.sh:444-451`.
+
+O mesmo defeito alcança falhas de `inspect`, `rm`, confirmação de ausência e `docker wait`. O selo `remocao_falha` exige precisamente que uma suíte verde termine como cancelada. `bin/tests/test_pista_admissao.sh:102-110,477-491`.
+
+Há ainda colisão semântica quando o próprio processo da suíte devolve 130, pois `espera` interpreta qualquer rc 130 como cancelamento. `bin/pista_roda.sh:145-150`, `bin/pista.sh:444-447`.
+
+**Correção mínima.** Persistir o resultado conhecido da suíte antes das operações recuperáveis de limpeza. Conservar esse resultado durante a recuperação e distinguir cancelamento efetivo de falha de infraestrutura. Preservar 130 para o cancelamento previsto no contrato. [nao verificado]
+
+### B2. Docker lento prende a admissão de toda a pista
+
+O timeout padrão é de 20 segundos **por chamada**, com estas durações acumuladas na seção crítica:
+
+| Operação | Tempo nominal sob `.admissao` | Referência |
+|---|---:|---|
+| `run -d` | Até 20 s | `bin/pista_roda.sh:124-139` |
+| `inspect` final | Até 20 s | `bin/pista_roda.sh:151-155` |
+| `rm` final | Até 40 s, incluindo inspect | `bin/pista_roda.sh:154-157` |
+| Confirmação por `ps` | Até 60 s acumulados | `bin/pista_roda.sh:157`, `bin/pista.sh:206-220` |
+| Helper `run --rm` | Até 80 s acumulados | `bin/pista_roda.sh:154-166` |
+| Cancela em voo | Até 80 s, quatro chamadas | `bin/pista.sh:235-266` |
+
+Esses valores excluem leitura do log, escrita de recibos, escalonamento e demais operações. A recuperação também pode multiplicar o prazo pelo número de jobs mortos encontrados sob a mesma exclusão. `bin/pista.sh:295-322`, `bin/pista_roda.sh:159-163`.
+
+O cliente atual dá 30 segundos a `ping` e 30 segundos a `estado`. Duas chamadas Docker que respondam em 19 segundos cada já podem tornar uma pista saudável inelegível para a rota. `bin/suite.sh:501-505`.
+
+O executor antigo mantinha sua vaga durante a limpeza, sem uma exclusão global que impedisse consultas e novos pedidos. `x_7_roda_atual.sh:25-35,65-73`.
+
+**Correção mínima.** Manter a reserva persistida e proteger somente as transições de estado sob `.admissao`. Coordenar operações demoradas por job, incluindo lançamento e cancelamento.
+
+### B3. A drenagem pode esperar eternamente por uma espera legada
+
+Intercalamento pela porta atual:
+
+- Um executor legado morre antes de produzir rc.
+- Um cliente legado permanece dentro de `espera`, aguardando aquele rc. `x_6_servidor_atual.sh:28-33`.
+- O instalador reconhece o processo de espera e continua aguardando sua saída. `bin/pista.sh:575-591`.
+- A recuperação que poderia produzir o rc só acontece depois que todos esses processos desaparecerem. `bin/pista.sh:592-594`.
+
+Forma-se uma dependência circular. O selo de instalação sempre libera os jobs antigos para terminarem normalmente, portanto esse cenário fica descoberto. `bin/tests/test_pista_admissao.sh:608-624`.
+
+**Correção mínima.** Distinguir produtores legados de leitores. Depois de comprovar a saída dos produtores, recuperar jobs abandonados, permitir que as esperas legadas terminem e só então trocar o executor.
+
+### B4. Cancelamento deixa worktrees abandonados
+
+O executor pode concluir a criação do worktree, sofrer cancelamento antes do lançamento e retornar imediatamente na próxima verificação de autorização. Não alcança a limpeza nem o `git worktree prune`. `bin/pista_roda.sh:87-101,121-126,165-168`.
+
+O cancelamento em voo também pode provocar retorno por `docker wait` inconclusivo, com o mesmo abandono. `bin/pista_roda.sh:142-146,172-176`.
+
+O executor antigo removia o worktree explicitamente quando encontrava o cancelamento antes do lançamento. `x_7_roda_atual.sh:54`.
+
+**Correção mínima.** Garantir limpeza recuperável dos worktrees cancelados, respeitando a proibição de lançar outro container do job depois do cancelamento.
+
+## As 12 decisões
+
+| Decisão | Julgamento | Evidência |
+|---|---|---|
+| 1. Admissão por peso | Cumprida | Default 8, peso persistido antes do aceite e usado na admissão. `bin/pista.sh:311-322,358-412`. |
+| 2. FIFO | Parcial | Ordem persistida e recuperação de abandonados funcionam, mas há condições de espera indefinida. `bin/pista.sh:295-322,389-412`. |
+| 3. Reserva indivisível | Parcial | A verificação e a reserva estão sob a mesma trava. O lançamento inconclusivo ainda precisa de tratamento. `bin/pista_roda.sh:112-139`. |
+| 4. Instalação e volta | Parcial | Fechamento, hashes e restauração implementados. B3 impede garantir drenagem. `bin/pista.sh:583-666`. |
+| 5. Retenção | Parcial | Implementa 200 visíveis e consultas aos dois diretórios. A recuperação automática pode deixar cancelados em `runs` até outra operação arquivar. `bin/pista.sh:331-355,435-453,483-490`. |
+| 6. Custo | Cumprida quanto a processos por entrada | A fila usa `.ativos` e as operações do histórico são feitas em Python. A latência continua comprometida por B2. `bin/pista.sh:114-125,311-322,331-355`. |
+| 7. Protocolo | Parcial | Ping e estado preservam a gramática, mas B1 compromete o significado do recibo. `bin/pista.sh:414-453,483-490`. |
+| 8. Cliente fora do pouso A | Cumprida | O selo chama `_rp_estima` real com as respostas novas. `bin/tests/test_pista_admissao.sh:494-521`. |
+| 9. Porta e credenciais | Cumprida | Mesma lista de caracteres e verbos. `env_pista` permanece referenciado pelo caminho no host. `bin/pista.sh:477-523`, `bin/pista_roda.sh:129-136`. |
+| 10. ID exclusivo | Cumprida | Busca sob exclusão em ambos os diretórios, com resolução de colisões. `bin/pista.sh:373-412`. |
+| 11. Contrato no RELATO | Parcial | Registro efetivo, medição e certificação operacional [nao verificado]. |
+| 12. Cancela | Parcial | Validação exata, SQL delimitado, marca pendente e repetição implementados. Restam B1, B4 e a incerteza de lançamento. `bin/pista.sh:223-306,498-521`. |
+
+### Concorrência da reserva e da fila
+
+Com `nproc` constante, pedidos pelo par novo e `.ativos` íntegro, não encontrei intercalamento que faça a soma dos **pesos reservados** ultrapassar a capacidade. A inclusão no índice, o cálculo da soma e a gravação de `inicio` estão serializados. `bin/pista.sh:114-125,311-322,373-412`, `bin/pista_roda.sh:112-116`.
+
+A FIFO também impede ultrapassagem depois da publicação do pedido, inclusive na virada do ano. A prioridade usa `ordem`, independente da data sintética do ID. `bin/pista.sh:132-137,316-322,389-412`.
+
+## FILA
+
+### F1. Lançamento inconclusivo e cancelamento
+
+O código grava `lancamento`, mas a recuperação jamais consulta essa marca. Depois de um timeout de `run -d`, duas consultas `ps` vazias bastam para publicar 130 e devolver a reserva. `bin/pista_roda.sh:127-139`, `bin/pista.sh:235-271`.
+
+Se uma operação já recebida pelo daemon puder concluir posteriormente à morte do cliente Docker, existe uma janela para nascimento tardio do container. Esse comportamento do daemon instalado [nao verificado].
+
+Correção mínima: comprovar a resolução definitiva do lançamento antes de confirmar cancelamento e devolver a reserva.
+
+### F2. Progresso indefinido da fila
+
+Um dono suspenso continua vivo e conserva sua posição. Docker inconclusivo conserva a reserva, conforme pedido. Um peso aceito quando havia mais núcleos também pode ficar indefinidamente na cabeça se `nproc` diminuir. `bin/pista.sh:72-85,295-322,375-376`.
+
+Além disso, `nproc` não possui timeout e a preparação possui comandos sem prazo. `bin/pista.sh:168-175`, `bin/pista_roda.sh:37-91`.
+
+Correção mínima: explicitar o tratamento de redução de capacidade e tornar identificáveis as operações que impedem progresso. Alteração real da capacidade nas pistas [nao verificado].
+
+### F3. Retenção e consultas
+
+A recuperação chamada por `ping` ou `espera` pode publicar 130 sem executar `arquiva`. Assim, o limite de retenção depende de uma operação posterior. `bin/pista.sh:295-308,435-453,483-490`.
+
+A primeira varredura e ordenação do histórico também ocorrem integralmente sob `.admissao`. Os lotes de 32 limitam os renames, mas o selo não mede a duração da varredura. `bin/pista.sh:334-355`, `bin/tests/test_pista_admissao.sh:350-365`.
+
+Correção mínima: garantir a retenção após recuperação e medir o tempo de exclusão durante a varredura inicial.
+
+### F4. Consumidores atuais, responsabilidade do pouso B [nao verificado]
+
+| Saída | Comportamento atual |
+|---|---|
+| Ping ampliado | Aceito pela expressão que extrai a data final. `bin/suite.sh:501-504`. |
+| Estado novo | Aceita IDs de oito hexadecimais. Legado de sete ainda em voo torna a resposta ilegível. `bin/suite.sh:505-512`, `bin/pista.sh:98-99,423-430`. |
+| `cancelado`, rc 130 | Faz três esperas, não encontra cabeçalho e sai como infra 71. `bin/suite.sh:688-744,410`. |
+| Recibo verde válido | Passa pela coleta e pelas provas exigidas. `bin/suite.sh:779-797`, `bin/pista_certifica.sh:48-111`. |
+| Vermelho real com provas | Retorna 1. `bin/suite.sh:799-802`. |
+| Rc 71 com recibo | O pouso trata como infraestrutura. `bin/suite.sh:733-754,799-805`. |
+
+O estado registra 130 como cancelado e omite esse job; o certificador exige identidade, rc 0 e OOM 0. Um cancelamento publicado pelo servidor novo não fornece prova verde ao cliente. `bin/pista.sh:325-328,444-447`, `bin/pista_certifica.sh:70-79`.
+
+O leitor de impacto aceita somente 0 ou 1 no TSV. A adaptação do escritor desse registro [nao verificado]. `bin/suite_impacto_estado.py:43-56`.
+
+Pelo censo fornecido, o disjuntor reconhece os comandos e os painéis interpretam o estado. O comportamento operacional desses consumidores [nao verificado].
+
+Correção mínima no B: reconhecer explicitamente o cancelamento, consumir os pesos e o fechamento e preservar a validação do recibo.
+
+### F5. Drenagem, identificação de processos e compatibilidade operacional
+
+A busca reconhece:
+
+- Bash antigo pelo argumento do script ou pelo descritor do inode substituído.
+- `setsid` e `nohup` quando o caminho do executor aparece nos argumentos.
+- `docker logs` pelo argumento `pista_<id>`.
+- Filhos do executor pelo descritor de `roda.out` ou `.prepara`.
+
+`bin/pista.sh:540-580`.
+
+São duas observações seguidas e uma verificação final de `/proc`. Isso não constitui uma barreira atômica contra fork/exec. A possibilidade de algum produtor real escapar dessa identificação nas pistas [nao verificado]. `bin/pista.sh:583-610`.
+
+Um container legado com rc já publicado que permaneça executando impede a conclusão da drenagem. A limpeza automática se recusa a removê-lo enquanto estiver vivo. `bin/pista.sh:239-240,595-610`.
+
+Na volta, todas as colisões são verificadas antes dos primeiros renames. A movimentação ocorre sob a trava e o servidor antigo entra por último. **A restauração em si preserva o histórico.** `bin/pista.sh:656-666`. Pedidos posteriores pelo servidor antigo voltam a usar seu `mkdir -p`, com o risco de colisão original. `x_6_servidor_atual.sh:24-27`.
+
+Correção mínima: validar a barreira com os produtores reais do par legado e tratar explicitamente containers terminais remanescentes.
+
+### F6. Fragilidades do selo
+
+| Fragilidade | Referência |
+|---|---|
+| Asserções negativas podem passar porque o executor concorrente ainda não tentou admitir | `bin/tests/test_pista_admissao.sh:209-211,235-237,252-254,415-416` |
+| `wchan` contendo `sleep` pode indicar espera pela própria trava, antes de resolver o caminho do recibo | `bin/tests/test_pista_admissao.sh:392-399`, `bin/pista.sh:41-51,435-438` |
+| Timeout de Docker de 2 s, prazo de `ate` de 8 s e comunicações de 5 s podem oscilar sob carga | `bin/tests/test_pista_admissao.sh:139-140,195-201,398` |
+| O Docker falso sempre devolve suíte verde e o helper de remoção é vazio | `bin/tests/test_pista_admissao.sh:98-110` |
+| O predecessor falso não reproduz `nohup`, as travas nem a limpeza Docker do predecessor real | `bin/tests/test_pista_admissao.sh:525-565`, `x_6_servidor_atual.sh:26`, `x_7_roda_atual.sh:25-35,65-73` |
+| A limpeza do selo usa PID numérico após ler `HOME`; há janela de reciclagem de PID e falta comprovação de propriedade do processo | `bin/tests/test_pista_admissao.sh:177-191` |
+
+Correção mínima: eventos determinísticos para as intercaladas, casos de vermelho e timeout por etapa, predecessor fiel nos pontos críticos e encerramento por identidade estável do processo.
+
+Execução efetiva dos REDs e mutantes [nao verificado].
+
+### F7. Auditoria e entrega documental
+
+A maior parte das chamadas a `cancela` registra usuário, origem, horário, ID e medidas. Entretanto, a publicação terminal precede o registro de auditoria. Uma morte entre essas operações pode deixar apenas o cancelamento registrado no recibo. `bin/pista.sh:270-292`.
+
+O usuário registrado vem de `getpass.getuser()`. A identificação individual do solicitante SSH [nao verificado]. `bin/pista.sh:501-517`.
+
+No x_8 fornecido, os blocos diff dos mutantes não aparecem após o título correspondente. Sua presença no `r.md` efetivo, o RELATO, as medições completas e a certificação [nao verificado].
+
+Correção mínima: fechar a evidência de auditoria e entregar os seis mutantes aplicáveis, com os resultados exigidos pelo pedido.
+
+## Comparação com o par atual
+
+| Aspecto | Resultado |
+|---|---|
+| Variáveis do container, CPU, memória de 6 GB, rede, montagens e argumentos Django | Preservados. `x_7_roda_atual.sh:58-63`, `bin/pista_roda.sh:128-137`. |
+| Shm e ulimits | Ambos usam os padrões do Docker. `x_7_roda_atual.sh:58-63`, `bin/pista_roda.sh:128-137`. |
+| Imagem | Melhora de identidade, executando por ID capturado sob `.prepara`. `x_7_roda_atual.sh:57-62`, `bin/pista_roda.sh:81-85,136`. |
+| Log | Passa de stdout/stderr anexados ao `docker run` para `docker logs -f`. Driver e eventual truncamento nas pistas [nao verificado]. `x_7_roda_atual.sh:58-64`, `bin/pista_roda.sh:128-145`. |
+| Diagnóstico de lançamento | O erro detalhado do `docker run` deixa de aparecer no log; fica a mensagem genérica de lançamento inconclusivo. `bin/pista_roda.sh:137-140,172-176`. |
+| SHA de sete caracteres | O predecessor aceitava novos pedidos de sete; o novo exige oito, atendendo ao formato sha8. Consultas a IDs antigos de sete permanecem válidas. `x_6_servidor_atual.sh:13-14`, `bin/pista.sh:31,88-95,358-361`. |
+
+## Bancos e compatibilidade do arquivo duplo
+
+O SQL delimita o nome principal e os clones numéricos por igualdade ou expressão ancorada. Um ID de sete caracteres também não alcança o ID de oito que tenha aquele prefixo. O código usa `POSTGRES_USER` dentro de `pista_db`, sem senha no texto. Autenticação efetiva e suporte PostgreSQL a `DROP DATABASE ... WITH (FORCE)` [nao verificado]. `bin/pista.sh:31,88-95,253-266`, `app/config/settings/ci.py:17`.
+
+A forma shell/Python é compatível por inspeção com execução direta, chamada pelo Bash e carregamento por `runpy`. A seleção do HOME e de `SSH_ORIGINAL_COMMAND` segue o contrato do predecessor. Os recursos de linguagem e biblioteca empregados são compatíveis com Python 3.9. `bin/pista.sh:1-7,24-31,566-574,668-688`, `bin/pista_roda.sh:1-7,20-30`.
+
+A configuração efetiva do comando forçado SSH, o HOME e a versão instalada de Python nas duas pistas [nao verificado].
+
+**Veredito do pouso A: bloqueado pelos quatro achados acima.** Revisão exclusivamente por leitura. Execução dos selos, Docker e consultas às pistas [nao verificado]. [nao verificado]
 
 ## 18/12 21:39 · sessao 8745206e5a2c · LIMPEZA-3-ORIGEM-1212-2010 · construtor · origem=Code
 
@@ -1711,23 +2016,4 @@ LEI-AKITA: origem=.claude/skills/raias-e-pouso/SKILL.md:74-76, testemunha=a pró
 - **Origem alternativa:** a parametrização da empresa pode explicar janela desligada, sem vigência ou saída desativada. (`app/colaboradores/models.py:54-61,101-121`, `app/ponto/management/commands/aplicar_janela_he_total.py:93-120`). A L-084, contudo, afasta a janela mesmo quando ativa, antes da leitura das decisões, e o excedente continua sendo calculado. (`app/ponto/motor_calculo_v2.py:1743-1758,1792-1837,3150-3169`). A cura universal precisa alcançar o cálculo financeiro preservando a L-084 e as dobras. A configuração efetiva da frota está [nao verificado].
 - **Autorização adicional:** a extra declarada pela escala também autoriza minutos sem uma `DecisaoHE`, devendo ser identificada no censo. (`app/escala/models.py:1357-1385`, `app/ponto/services/espelho.py:729-746`)
 
-## 18/12 20:52 · sessao e49fdf4640b1 · - · - · origem=Ronald (tmux)
-
-- A herança pode ser observada diretamente por `sys.settrace`, limitado a `MotorBase.calcular_mes.__code__`, na execução da linha `2691`. Os locais `_prev_par`, `_par`, `data_jornada` e `_prev_dj` identificam o predecessor, o sucessor e a mudança efetivamente decidida. `app/ponto/motor_calculo_v2.py:2661-2694`
-- O resultado fornece a data em `resultado.dia_da_jornada[id(p)]` e os minutos em `p.minutos_trabalhados`. Devem ser lidos `periodos` e `periodos_ft`. As pontas `entrada` e `saida` preservam os instantes crus. `app/ponto/motor_calculo_v2.py:208-255,2744,2776-2778,3011`
-- O controle B2 deve recuperar 180 minutos transferidos para D. O controle B3 deve recuperar HE50 de 120 minutos e HE100 de 168 minutos, com janela desligada e ausência de decisão. Os insumos das fixtures e a montagem em memória foram encaminhados ao agente principal. `app/ponto/tests/test_teto_vira_aviso.py:471-514,643-654` e `app/ponto/tests/test_ramo2b_c2l_red_motor.py:14-46`
-- Execução dos controles e quantidade na frota [nao verificado]. Nenhum arquivo foi alterado.
-
-## 18/12 20:51 · sessao e0585a53d44a · - · - · origem=Ronald (tmux)
-
-- A separação aberta/exportada deve usar `empresas_exportadas_no_escopo`, que consulta o TXT vigente por empresa e competência. (`app/ponto/services/fechamento.py:1867-1911`, `app/folha/export.py:668-708`)
-- A chamada `recalcular_fechamento_mes(somente_leitura=True, calcular_devido=True, propagar_falha=True, retornar_objeto=True)` permite calcular inclusive as competências exportadas guardadas. (`app/ponto/services/fechamento.py:746-811`, `1166-1184`, `1383-1389`)
-- Interceptar o retorno real de `apurar_por_fatia` preserva os períodos, o mapa dos dias financeiros e a cobertura das fatias. (`app/ponto/services/fechamento.py:85-98`, `330-333`, `419-443`, `997-1003`)
-- Interceptar também o retorno real de `particionar_ft` permite obter os mesmos quatro grupos empregados pela lavratura financeira. (`app/ponto/services/fechamento.py:1221-1246`, `1464-1479`, `app/ponto/calculador/regras.py:379-456`)
-- A classificação dos dias pode usar diretamente `dia_pago._dia_de`, exigindo identidade presente no mapa. As HE50/100 ordinárias vêm dos períodos normais. (`app/ponto/services/dia_pago.py:109-130`, `197-210`)
-- As exceções das duas guardas internas da grade exigem observação adicional, pois são absorvidas mesmo com `propagar_falha=True`. (`app/ponto/services/fechamento.py:1354-1368`, `1571-1580`)
-- A vigência de decisões HE pertence à consulta `DecisaoHE.objects.vigentes()`. (`app/ponto/models.py:1301-1320`)
-
-Identidade Git da cópia e execução na sombra [nao verificado].
-
-_4544 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4546 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
