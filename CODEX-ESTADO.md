@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 10:33** · publicado em **19/12/2026 10:33** (UTC-3)
+> Ultima resposta processada: **19/12/2026 10:34** · publicado em **19/12/2026 10:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 10:34 · sessao 4cef1641fcb4 · MOTOR-LE-O-TURNO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | proximo: corrigir a alimentação da véspera e selar a tipagem sem candidato a fecho | onde: app/ponto/turnos.py:1468,1305
+
+## 1. BLOQUEIA — Divergência financeira na borda inicial da competência
+
+A guarda nova resolve o contraexemplo de D+2, mas a autorização do aviso ainda depende da disponibilidade do DNA da véspera. Histórico, espelho e fechamento recebem alimentações diferentes. `app/ponto/turnos.py:1468-1478`, `app/ponto/services/espelho.py:1107-1109`, `app/ponto/services/fechamento.py:819-841`.
+
+**Contraexemplo:** reproduzir a geometria do teste de cauda de sete horas, deslocando-a para a abertura da competência 11. Vínculo contínuo, cadastro 20:00–05:00, células de trabalho e nenhuma ata interveniente. `app/ponto/tests/test_teto_vira_aviso.py:182-195`.
+
+| Batida | Instante |
+|---|---|
+| E1 | 20/10 20:00 |
+| S1 | 21/10 01:00 |
+| E2 | 21/10 08:00 |
+| S2 | 22/10 05:27 |
+
+O segundo par tem 1.287 minutos, contra teto de 780. A entrada E2 ainda cabe no envelope da véspera, que termina às 09:00. `app/ponto/turnos.py:74-89,225-243`.
+
+| Porta | Resultado deduzido |
+|---|---|
+| Histórico | Segundo par separado pela guarda `_cauda`. `app/ponto/turnos.py:1468-1478` |
+| Espelho da competência 11 | Segundo par fechado com aviso. O DNA de 20/10 é excluído de `_celulas`, tornando `_cauda` falsa. `app/ponto/services/espelho.py:1107-1109,1191` |
+| Fechamento da competência 11 | Segundo par separado. O envelope mensal de células inclui 20/10. `app/ponto/services/fechamento.py:819,840,987` |
+
+Com vínculo contínuo, a carga especial da virada de vínculo também não restitui esses marcos ao espelho. `app/ponto/services/fechamento.py:357-381`.
+
+A diferença alcança os períodos financeiros. O intervalo de sete horas entre S1 e E2 supera a guarda de herança de seis horas do motor. `app/ponto/motor_calculo_v2.py:557-580,2665-2691`.
+
+Na main, o teto civil separava o segundo par nas três portas, conforme lado removido de x_2. Incidência real e valor das rubricas **[nao verificado]**.
+
+## 2. BLOQUEIA — Turno vivo muda a tipagem mesmo sem candidato a fecho
+
+O filtro de DNA resolveu o diurno de V1. Entretanto, um mapa noturno não vazio muda também a atribuição do dia pela `_vespera`. `app/ponto/turnos.py:1305-1307,2403-2409`.
+
+**Contraexemplo:** escala contínua 12x36, 21:30–05:42, D−1 de folga, D de trabalho, somente E às 04:00 de D. Consulta às 20:30 de D, sem ata interveniente. Esse desenho de células pode ser produzido pelo gerador regular. `app/ponto/portas/celula.py:341-346`, `app/ponto/management/commands/gerar_celulas.py:73-112`.
+
+| Resposta | Main | n1y |
+|---|---|---|
+| Dia atribuído à entrada | D−1 | D |
+| Expiração | D 09:42 | D+1 09:42 |
+| Presença às 20:30 | Falsa | Verdadeira |
+| Próximo tipo | E | S |
+| Próxima sequência | 1 | 2 |
+
+Na main, `_vespera` recebia os marcos fixos do dia corrente. Na n1y, D−1 está ausente do mapa filtrado e `_vespera` devolve `None`. A diferença de dia altera diretamente a expiração. `app/ponto/turnos.py:297-331,1305-1307,2052-2085,2403-2409,2549-2558,2651-2656`.
+
+As duas APIs consomem essa sugestão para gravar o tipo. A triagem e o painel também consomem a presença alterada. `app/api/views.py:560-584,660-665`, `app/api/views_core.py:543-567,648-653`, `app/ponto/services/triagem_batida.py:197-202`, `app/core/services/painel_op.py:80-83`.
+
+O caso possui uma única entrada, portanto está fora da autorização de fecho com aviso. O teste V5 de folga cobre um par completo e deixa essa regressão escapar. `app/ponto/tests/test_teto_vira_aviso.py:743-755`.
+
+Execução integrada e incidência na frota **[nao verificado]**.
+
+## 3. Respostas aos seis quesitos
+
+### 3.1. Fecho financeiro
+
+A cura de D+2 está correta para a **autorização nova**. O limite é D+1 às 23:59:59, inclusive. A saída um microssegundo posterior recusa a materialização. `app/ponto/janelas.py:12-20`, `app/ponto/turnos.py:1568-1577`.
+
+F1/F2 exigem separação tanto dentro da competência quanto na borda, incluindo ausência de horas trabalhadas nos fechamentos consultados. F3/F4 preservam o fecho legítimo de 26 horas terminado em D+1. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:677-712`, `app/ponto/tests/test_teto_vira_aviso.py:131-146`.
+
+A igualdade geral entre as portas permanece reprovada pelo bloqueio 1. Duplicação financeira na frota **[nao verificado]**.
+
+### 3.2. Turno vivo
+
+- V1 diurno recupera o envelope utilizado pela main e cobra tipo e sequência efetivamente gravados nos dois kernels. `app/api/tests/test_l030_batida_pela_porta.py:69-97`.
+- V2/V3/V4 exercitam janela mista, troca e continuidade. `app/ponto/tests/test_teto_vira_aviso.py:690-741`.
+- V5 mantém marcos iguais na classe cruzada e conserva as duas pausas quando `_tem_i2` está ativo. `app/ponto/turnos.py:2376-2388,2403-2406`, `app/ponto/tests/test_teto_vira_aviso.py:743-775`.
+
+A invariância com a main falha no bloqueio 2. O comportamento com todas as variantes de ata acesa está **[nao verificado]**.
+
+### 3.3. Importação
+
+Nenhum ciclo novo identificado por leitura estática. `ponto.janelas` importa somente `datetime` no topo. As dependências de Django e dos demais apps estão dentro das funções. `app/ponto/janelas.py:1-20,48-64,87-104`, `app/ponto/turnos.py:42`.
+
+Inicialização efetiva do app, cron e migrations **[nao verificado]**.
+
+### 3.4. Asserções e mutantes
+
+Na comparação da volta com n1w, a única alteração de resultado exigido anteriormente é o caso de 1.560 minutos terminado em D+2. Na n1y, os dois cenários corrigidos conservam as asserções anteriores e V3 acrescenta duas verificações de persistência. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:652-674`, `app/ponto/tests/test_teto_vira_aviso.py:717-741`, anexos x_1 e x_8.
+
+Contra a main, existem também as mudanças de gabarito previstas pela obra em COL129, na lista C9 e no teste puro de col879. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:55-69,104-114`, `app/ponto/tests/test_col129_teto_vira_lista.py:74-108`, `app/ponto/tests/test_h_portao_teto_do_dia.py:33-42`.
+
+O placar fornecido registra 82 testes verdes no controle, nove falhas no RED e nove mutantes mortos. `x_7_placar.txt:1-11`. [nao verificado]
+
+| Mutante | Mordida compatível com a regra |
+|---|---|
+| M1/M2 | F1/F2 e duração em D+2. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:652-712` |
+| M3/M4 | Limite por instante e fecho legítimo de 26 h. `app/ponto/tests/test_teto_vira_aviso.py:131-146` |
+| M5 | Preservação dos fechos ordinários. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:669-674,725-745` |
+| M6 | Presença, sugestão e gravação diurna. `app/api/tests/test_l030_batida_pela_porta.py:69-97` |
+| M7/M8 | Seleção do DNA por dia. `app/ponto/tests/test_teto_vira_aviso.py:690-741` |
+| M9 | Continuidade do dono, inclusive no mapa vazio. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:426-455` |
+
+Os nomes das falhas são coerentes com os mutantes. M7 também apresenta um erro, cuja causa exata, assim como o traceback dos demais e o hash da execução, está **[nao verificado]**.
+
+### 3.5. Consultas e exportadas
+
+O lote de presença fornece os vínculos e células previamente carregados. O teste compara o custo de uma entrada aberta, um candidato ao fecho e dois candidatos em lote. `app/ponto/turnos.py:2519-2546`, `app/ponto/tests/test_colabs_em_turno_stored.py:63-97`.
+
+Existe custo adicional condicionado à carga dos donos nas bordas financeiras, conforme fila 3.
+
+A sonda de 625 colaboradores declara zero exposição TXT e zero casos A de borda nas competências 10–12. Ela identifica 13 pares B em oito colaboradores, dos quais nove pares B_vivo em cinco colaboradores. `x_6_alcance.txt:4,19-50`.
+
+A sonda identifica a árvore n1v. O impacto integral da n1y contra a main, minuto por minuto e rubrica por rubrica nas exportadas, permanece **[nao verificado]**. O corte autoriza o recálculo específico da competência 10 com publicação da diferença ao DP. `app/docs/CORTES.md:730-733`.
+
+### 3.6. Cenários corrigidos na n1y
+
+**Relógio do espelho — aprovado por leitura.** A data civil agora deriva do mesmo `agora` congelado. As competências terminadas em 20/10 e 20/11 cabem no limite de 24/11. As exigências sobre os períodos e fechamento permanecem. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:383-387,676-712`, `app/relatorios/cartao_pela_celula.py:37-39`.
+
+**Vínculos antes das células — aprovado quanto à vigência e à propriedade.** A e B nascem antes das respectivas células. V3 verifica os donos persistidos, e continua exigindo separação, aviso e conservação das duas PKs. `app/ponto/tests/test_teto_vira_aviso.py:602-625,717-741`.
+
+A fidelidade integral do DNA ao produtor ainda apresenta a ressalva da fila 4.
+
+## 4. FILA
+
+| # | Contraexemplo |
+|---|---|
+| 1 | O fecho ordinário de 1.620 minutos terminado em D+2 continua podendo ultrapassar a carga financeira quando colocado no último dia da competência. Saldo herdado expressamente preservado por x_4. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:669-674`, `app/ponto/janelas.py:12-20`. |
+| 2 | E14:00/S04:30 seguida de E05:00/S08:00. O histórico conserva o segundo par em D+1, enquanto a herança financeira de seis horas pode atribuí-lo a D após a nova autorização do primeiro fecho. Resíduo já identificado em x_5. Impacto em rubricas **[nao verificado]**. `app/ponto/tests/test_teto_vira_aviso.py:777-822`, `app/ponto/motor_calculo_v2.py:2665-2707`. |
+| 3 | E17:30 no último dia da competência, S06:30 no seguinte. O candidato pode disparar `vinculos_dos_dias` adicional por colaborador/fatia. A carga é memorizada por janela. `app/escala/utils.py:111-141`, `app/escala/alimentacao.py:346-371`. |
+| 4 | V3 utiliza um template noturno com pausa fixa 01:00–02:00, mas grava DNA sem essa pausa e exige igualdade com o dicionário reduzido. A geradora de produção publicaria os marcos de pausa e o DNA completo. O cenário conserva a regra de continuidade, porém reproduz apenas parcialmente o insumo do produtor. `app/ponto/tests/test_teto_vira_aviso.py:500-505,695-700,729-741`, `app/escala/models.py:243-259,335-353,928-930`, `app/ponto/management/commands/gerar_celulas.py:73-112`. |
+
+**Veredito:** os dois contraexemplos originais de x_5 foram tratados. A volta continua bloqueada pelos dois caminhos demonstrados acima, ambos alcançáveis por produtores do sistema. `app/ponto/turnos.py:1305-1307,1468-1478,1568-1577`.
+
+Verificação exclusivamente estática. Execução Django, identidade Git da cópia e incidência dos novos contraexemplos em produção **[nao verificado]**.
 
 ## 19/12 10:33 · sessao 4d1a52c42c82 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -1659,31 +1786,4 @@ CASO-DE-ORIGEM: colab com cobrança viva de turno no dia do fato envia justifica
 
 Leitura somente. Nenhum arquivo alterado, nenhum teste executado. Identidade Git do hash e resultados de produção [nao verificado]. [nao verificado]
 
-## 19/12 09:51 · sessao 5c231a56edc3 · - · - · origem=Ronald (tmux)
-
-### Entradas remanescentes
-
-| Entrada | Público e situação |
-|---|---|
-| Meu Atendimento, nova solicitação (`app/templates/chamados/meu_atendimento.html:48`) | Colaborador, com flag da empresa ligada. Ativa. |
-| Meu Atendimento, aba Pendências vazia (`app/templates/chamados/meu_atendimento.html:122`) | Colaborador, com flag ligada e nenhuma pendência visível. Ativa. |
-| Meu Atendimento, aba Solicitações vazia (`app/templates/chamados/meu_atendimento.html:139`) | Colaborador, com flag ligada e nenhuma solicitação. Ativa. |
-| Lista parcial sem tickets (`app/templates/chamados/partials/tabela_chamados.html:64`) | Qualquer usuário autenticado. Endpoint ativo (`app/chamados/urls.py:14`, `app/chamados/views.py:345–373`). Chamador habitual [nao verificado]. |
-| Central de Atendimento (`app/templates/chamados/painel_gestao.html:17`) | Gestão, conforme `app/chamados/views.py:38–41,756–760`. |
-| Dashboard2, Justificar Ausência (`app/templates/core/dashboard2.html:137`) | Ramo não staff do dashboard de gestão. Colaborador comum recebe dashboard v2 (`app/core/views.py:224–227,269–270`). |
-| Painel de justificativa sem chamado vinculado (`app/templates/ponto/partials/painel_justificativa.html:104`) | Usuário com `ver_justificativas`, tela de gestão (`app/ponto/views.py:1650–1656,1684–1687`). |
-| Bater Ponto, justificar saída esquecida (`app/templates/ponto/bater_ponto.html:167,197`) | Template legado. A view atual seleciona triagem ou v2 (`app/ponto/views.py:244–253,348–376`). |
-| Formulário de justificativa vazio (`app/templates/ponto/justificativa_form.html:21`) | Colaborador, sem turno oferecido nem dia de cobrança. Ativo e previsto no teste `app/ponto/tests/test_envio_justificativa_unico.py:501–505`. |
-| Redirecionamento de Justificar (`app/ponto/views.py:1587`) | Colaborador sem dia de cobrança elegível e sem justificativa pendente. Ativo pelos ícones dos dashboards (`app/templates/core/dashboard_colaborador.html:97`, `dashboard_colaborador_v2.html:82`). |
-
-As três entradas do Meu Atendimento dependem da flag por empresa, desligada por padrão (`app/chamados/views.py:650–677`, `app/chamados/services/solicitacoes_no_app.py:1–19`). Configuração efetiva [nao verificado]. O recorte das pendências admite chamados vivos fora da lista (`app/chamados/services/janela_colab.py:49–74`).
-
-Os dois fallbacks de Justificar admitem cobrança viva fora dos módulos cobertos ou sem dia canônico (`app/chamados/catalogo/modulos.py:83`, `app/ponto/services/justificativa.py:16–44`). Uma cobrança coberta com dia válido conduz ao formulário próprio.
-
-O formulário livre continua acessível diretamente a usuários autenticados, exigindo vínculo com colaborador no POST (`app/config/urls.py:28`, `app/chamados/urls.py:11`, `app/chamados/views.py:146–219`).
-
-**Persistência.** A entrada de navegação não é gravada. O POST transmite módulo, assunto, descrição e classificação, e cria um chamado novo (`app/templates/chamados/form_abertura.html:19–23,76,83,114`, `app/chamados/views.py:168–207`, `app/chamados/services/abertura.py:47–65`). A trilha registra nascimento, módulo e via `criar` (`app/chamados/models.py:1197,1319–1322`). A atribuição dos 579/405 casos a entradas específicas permanece [nao verificado].
-
-Qualquer entrada acessível que termine em POST próprio válido de módulo `chamados` pode continuar produzindo chamado solto com cobrança viva (`app/chamados/services/abertura.py:47–65`, `app/chamados/models.py:1156–1196`, `app/chamados/catalogo/modulos.py:149–150`). A MSG-0 cobre a justificativa formal. A porta única do servidor pertence à MSG-1 (`app/docs/BACKLOG.md:2693–2694`). A meta agregada de novos casos perto de zero depende dessa etapa, e a taxa pós-pouso permanece [nao verificado].
-
-_4948 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4949 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

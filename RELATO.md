@@ -1482,6 +1482,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 10:27 colhido DIA-DA-BATIDA-JUIZ-UNICO desenho_b/r.rc (10:27 rc=0): 0 pergunta de lei; sitios 7, 15 e 16 passam de J para P se a data civil deixar de substituir o dia julgado; a guarda segue consultando as duas competencias, a do turno e a do instante. Falta medir na sombra colabs, eventos e dinheiro. Com o desenho_a, os 6 sitios estao desenhados; construtor so depois do comboio
 - 10:28 colhido MOTOR-LE-O-TURNO recorte_n1y/r.rc (10:28 rc=0): controle de 82 testes verde, RED vermelho e os 9 mutantes mortos
 - 10:28 colhido MOTOR-LE-O-TURNO inteira_n1y/r.rc (10:28 rc=3): nao aberta por causa da volta_n1y vermelha, ja tratada; segue a n1z, que tem o mesmo produto e espera a volta_n1z e o verif_n1y
+- 10:33 colhido APP-MENSAGENS-MSG-0 verif_c19/r.rc (10:32 rc=0): 0 bloqueio, 2 itens de fila, os dois a medir antes de decidir: (1) envelope vivo seguido de cobranca nova do mesmo dia faz o reenvio ser recusado, como o contrato D1 pede (justificativa.py:137-141); (2) envelope aberto pela web sobre origem encerrada pode ficar aberto depois de o DP aprovar (justificativa.py:214-217). Falta a inteira_c19
+- 10:34 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f15/r.rc (10:33 rc=0): cura de B1, B2, B3 e a pergunta da pausa por duracao, 9 arquivos de producao e 2 testes novos; o construtor nao executou nada. Diff lido inteiro pela sessao; falta RED, mutantes, volta e os gabaritos antigos que o previsto liquido move
 - 09:41 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8: o passo de recomposicao quebraria (o repositorio recusa merge --squash com merge.ff=false); trocado por aplicar o diff em 3 vias e relancados, sem nada perdido. As duas juntam com a main sem conflito; o apply so roda na largada. Seguem esperando o pouso da B3-SOLTA-INSTAVEL.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
@@ -14412,6 +14414,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 10:33:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8e5ca8310c (303 car., na trilha privada)
 
 **19/12 10:17:38 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:448e7aee2f (6553 car., na trilha privada)
 
