@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 07:41:50.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (93.6 MB). Acoes na janela: **1540**.
+**Medido em 19/12/2026 07:45:07.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (93.6 MB). Acoes na janela: **1543**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:42:58 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 07:42:56 | Bash |  | `cd /home/ronald/saas-hasner; git merge-base --is-ancestor 382022dc4 HEAD; a=$?; [ -e logs/B3-SOLTA-INSTAVEL/pouso_p9/r.rc ]; b=$?; echo "na_main=$a pouso=$b (1 1 = segue travada)" [ $a = 1 ] && [ $b = 1 ] && python3 - <<'E' import datetime n=datetime.datetime.now(); p='logs/LIMPEZA-3-ORIGEM-1212-2010/PROXIMO.md'; x=open(p).read() open(p,'w').write(n.strftime('- %d/%m %H:%M')+': conferido: 382022dc ...` |
+| 07:42:50 | Bash |  | `cd /home/ronald/saas-hasner; /bin/grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bco46pyyj.output \| cut -c1-250; bash /tmp/claude-1001/s/863293328147/scratchpad/colhe.sh 2>/dev/null \| cut -c1-2500 \| head -45; date` |
 | 07:39:22 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' p='app/docs/RELATO.md'; l=open(p).read().split('\n'); assert l[1].startswith('AVISO: CLEAR devido desde'); l[1]='AVISO: CLEAR devido desde 07:39'; open(p,'w').write('\n'.join(l)) E head -2 app/docs/RELATO.md \| cut -c1-80; bash bin/handoff_sessao.sh 2>&1 \| tail -2 \| cut -c1-200; date` |
 | 07:39:10 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 07:39:08 | Bash |  | `cd /home/ronald/saas-hasner; O=$PWD/logs/ABONO-LE-O-CATALOGO; setsid bash $O/volta_a3/lanca.sh > $O/volta_a3/setsid.out 2>&1 < /dev/null & disown cd /home/ronald/saas-hasner; python3 - <<'E' import datetime n=datetime.datetime.now(); hm=n.strftime('%H:%M') p='app/docs/RELATO.md'; x=open(p).read(); a='- 22:28 colhido PISTA-PESO construtor_c4/r.rc'; assert x.count(a)==1 open(p,'w').write(x.replace(a ...` |
