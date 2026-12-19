@@ -1,7 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 12:22** · publicado em **19/12/2026 12:22** (UTC-3)
+> Ultima resposta processada: **19/12/2026 12:25** · publicado em **19/12/2026 12:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 12:25 · sessao 1b6199ec8e58 · - · - · origem=Ronald (tmux)
+
+**Leis e decisões conferidas**
+
+- **Saída antecipada** — DESCONTA em minutos. O corte de 24/09 manda trocar seu efeito e revisar os demais SUPRIME. A O28 exige DIFF na competência aberta seguido do `!` de Ronald. Competências pagas vão ao DP. `app/docs/CORTES.md:408,410`, `app/docs/BACKLOG.md:1489`.
+- **Atraso** — DESCONTA é a opção coerente com o rótulo e a pontualidade. A L-084 e a L-093 regulam descontos por atraso real e seu teto, mas não fixam expressamente o efeito do tipo cadastrado. O corte original diz revisar os outros SUPRIME. `app/docs/LEIS.md:113,118`, `app/docs/PROMPTS.md:51,119`.
+- **Demais candidatas** — L-039 define falta decidida, L-089 limita efeitos a dias previstos, L-095 regula a lavratura, L-006 determina cadastro pela UI e L-099 atribui o cadastro incorreto ao DP. Nenhuma delas define individualmente o efeito cadastral de `atraso`. `app/docs/LEIS.md:64,89,115,123,124`.
+- **Autorização** — superusuário ou usuário com `editar_ausencias` pode alterar o cadastro pela UI. O escritor é `gravar_tipo_ausencia`. O `!` exigido pela O28 é autorização do ato da obra. `app/ponto/views_tipos_ausencia.py:19-20,55-96`, `app/ponto/services/ausencia.py:1987-2000`, `app/docs/BACKLOG.md:1489`.
+- **Pouso** — MENOS-E-MAIS exige trava na origem. O princípio de pouso bloqueia regressão e dúvida demonstrada. O contrato integral precisa de cadastro compatível e sonda completa antes do pouso. `CLAUDE.md:162-180`. [nao verificado]
+- **Dinheiro** — a troca para DESCONTA preserva previsto e inclui minutos aprovados na apuração de faltas. Isso pode alterar `horas_falta` antes mesmo da a8. `app/ponto/services/fechamento.py:903-938,1163-1165,1270`, `app/folha/export.py:125-143`. Impacto líquido [nao verificado].
+
+**Pergunta de lei restante — 1**
+
+Qual efeito deve ser definido para `atraso`?
+
+- DESCONTA parcial — conserva lançamento por minutos e passa a computar a ausência aprovada como falta.
+- SUPRIME integral — conserva a semântica de retirar previsto, perde a admissão em minutos e exige regularização dos registros efetivamente parciais antes de retirar a flag.
+
+`app/ponto/models.py:576-594`, `app/ponto/services/efeito_ausencia.py:10-13`, `app/folha/export.py:125-143`, contrato x_3 seção 1.
+
+Universo e impacto de ambas as opções [nao verificado]. O x_5 fornecido foi truncado antes do quadro D. Seu relatório informa 27 tipos e 26 ativos, sem identificar quais possuem a combinação inválida. O `!` da saída já está exigido pela lei escrita. Sonda, alteração de fixtures e ordem das travas são condicionantes técnicos. `app/docs/BACKLOG.md:1489`, `CLAUDE.md:199-203`.
+
+## 19/12 12:25 · sessao 7ac12d1a6a2a · - · - · origem=Ronald (tmux)
+
+**Censo estático: 8 arquivos, 21 métodos, 44 casos de teste que alcançam os dois tipos**, contabilizando subtestes e fixtures compartilhadas. [nao verificado]
+
+| Arquivo e linhas | Métodos / casos | Ajuste |
+|---|---:|---|
+| `app/ponto/tests/test_lost_update_ausencia_c12.py:45,55,98,102` | 3 / 4 | Saída DESCONTA parcial em fixture. Preserva edição de 45 minutos e trilha. |
+| `app/ponto/tests/test_lost_update_ausencia_c13.py:27-30,48,66,79,83` | 2 / 8 | Ambos DESCONTA parcial em fixture. Atraso por ORM, saída pela edição canônica. |
+| `app/ponto/tests/test_ausencia_tipo_rejulga.py:33,44,53,61,83,87,94` | 6 / 6 | Saída DESCONTA parcial para quatro provas canônicas. Os dois testes do passivo criam por ORM e exercitam correção de status. |
+| `app/ponto/tests/test_ausencia_doc_na_tela.py:21,31,36` | 2 / 2 | Saída DESCONTA parcial na fixture compartilhada. |
+| `app/ponto/tests/test_lost_update_ausencia.py:97-107,239-246,340-348` | 2 / 2 | ORM. Edição resultante para atestado passa pela guarda do tipo resultante. |
+| `app/ponto/tests/test_lost_update_ausencia_c15.py:25-33,89-93,109-121` | 2 / 18 | ORM, atraso de 30 minutos. Fixture DESCONTA parcial se exigida coerência do cadastro. |
+| `app/ponto/tests/test_abono_dia_inteiro_zera_pontualidade.py:53-60,123-138` | 1 / 1 | ORM. Saída DESCONTA conserva a exigência `efeito != ABONA`. |
+| `app/chamados/tests/test_cobparc5_parcial_sem_periodo_so_lista.py:55,107,147,157,160,176-177` | 3 / 3 | ORM. Saída DESCONTA parcial conserva 195 minutos, parcial sem período e as três provas herdadas. |
+
+Quatro arquivos admitem o tipo pelas portas canônicas. Os outros criam diretamente por ORM. A execução das provas com fixtures corrigidas está [nao verificado].
+
+Alterar também o catálogo congelado exige ajustar os valores esperados em três selos preexistentes.
+
+- `app/ponto/tests/test_catalogo_ausencias.py:36-37` exige que apenas falta desconte.
+- `app/ponto/tests/test_rotulo_x_efeito.py:30,48-63` exige a lista atual de conflitos.
+- `app/ponto/tests/test_contract_rotulo_x_efeito.py:30,45-53` obriga reduzir explicitamente essa lista ao curá-la.
+
+Desligar a flag parcial também contradiz `app/ponto/tests/test_camada2_parcial.py:37-47`, que exige saída antecipada no catálogo parcial.
+
+Não há execução de testes nem alteração de arquivos. [nao verificado]
+
+## 19/12 12:25 · sessao a658075b82e3 · - · - · origem=Ronald (tmux)
+
+A trava tem alcance sobre seis entradas genéricas, condicionado à confirmação do cadastro vivo como SUPRIME parcial.
+
+- DP, lançamento de ausência aprovado. `app/ponto/views.py:2566,2637,2667`.
+- Colaborador pelo PWA. `app/ponto/views.py:2703,2772,2779`.
+- Colaborador pelo aplicativo. `app/api/views.py:1658,1792,1800`.
+- DP, edição de registro existente. `app/ponto/views.py:3012,3053`.
+- Resolver dia, individual ou lote, com veredito justificado. `app/ponto/views.py:3651`, `app/ponto/services/veredito_celula.py:500-513`.
+- Copiloto, confirmação do lançamento. `app/core/views_ia.py:983-1005`, `app/ponto/services/checar_ausencia.py:43-48`.
+
+A validação contratada alcança inclusive lançamentos sem minutos e edições que conservam o tipo, pois verifica sua combinação de cadastro. `app/ponto/services/ausencia.py:776-787`, x_3 §1.
+
+As materializações de disputas produzem falta e atestado. A regularização de retorno e abandono produzem falta. O espelho de férias produz férias. Nenhum desses produtores tem os dois tipos como destino fixo. `app/chamados/models.py:4676-4679`, `app/chamados/services/materializacao.py:1265-1268`, `app/ponto/services/regularizacao.py:116`, `app/ponto/management/commands/marcar_abandono_provisorio.py:104`, `app/ponto/services/ausencia.py:1615`.
+
+Atestados em lote apenas consulta e exporta. As declarações textuais gravam contexto e ocorrências, com menu fixo. `app/ponto/services/atestados_lote.py:46-66`, `app/chamados/services/declaracao_texto.py:163-215`.
+
+O cadastro pode ser alterado por superusuário ou por quem possui `editar_ausencias`, pela porta existente. `app/ponto/views_tipos_ausencia.py:19-20,57-96`, `app/ponto/services/ausencia.py:1987-2000`. O aval financeiro permanece exigido pela O28 do x_4.
+
+A regressão funcional sobre o DP é demonstrável condicionalmente. A tela oferece minutos para atraso e saída antecipada e a nova combinação seria recusada. `app/templates/ponto/lancar_ausencia.html:68`, x_3 §1. Frequência efetiva, distribuição por porta e confirmação atual dos dois tipos [nao verificado]. O x_5 termina antes do quadro D.
 
 ## 19/12 12:22 · sessao 4a2ab95ff21f · ABONO-LE-O-CATALOGO · sonda · origem=Code
 
@@ -1879,58 +1949,4 @@ Juízes novos previstos = 0. A autoridade permanece em `app/ponto/juiz_batida.py
 
 Nenhum arquivo criado, editado ou apagado. Execução da f18, mutantes, DIFF da frota e certificação do pouso [nao verificado]. [nao verificado]
 
-## 19/12 11:48 · sessao 817dab5ae1ee · - · - · origem=Ronald (tmux)
-
-DIVERGÊNCIAS
-
-- Cabeçalho: trocar “aceitas as 4 correcoes das duas conferencias” por **“incorporadas as cinco correcoes das tres conferencias”**. Foram três, uma e uma correções. `app/docs/RELATO.md:1-5,1534,1542,1550`.
-- Impacto: a decisão de reduzir ou redesenhar exige medida prévia por competência, em colaboradores e minutos, pela função real. A sonda nominal ainda estava por rodar. Acrescentar **“Antes de decidir o encerramento, medir o impacto integral nas comps 10, 11 e 12 pela funcao real, em colabs e minutos.”** `app/docs/CORTES.md:735`, `app/docs/RELATO.md:1549`.
-- Rotular os 472 minutos de col988 como HE residual sem decisão na candidata t10, conforme exigência de rotulagem da LEI-AKITA 8. `CLAUDE.md:29-30`; `app/docs/LEIS.md:61`.
-
-NOTAS
-
-- O aval de escopo e ordem é hipótese até decisão pelo rito de lei viva. Para constituir ordem literal de Ronald, após sua aprovação, usar “corte Ronald de escopo e ordem”. `CLAUDE.md:210-213`.
-- Os 14 sítios, quatro invariantes, seis desenhos e prazo condicionado à cota conferem. `app/docs/PROMPTS.md:3700,4049`; `app/docs/RELATO.md:1489,1491`; `app/docs/CORTES.md:827-831`.
-- Manter a catraca zero, 20/20 e DIFF das competências 10–12 antes de cada pouso que toque o motor. A nova fatia de alimentação precede as trocas dos 14 sítios. `app/docs/CORTES.md:769-775,828`.
-- Reapontar as dependências no mesmo registro, preservando a DIA uma única vez na raia e os destinos específicos do admin e do DP. `app/docs/BACKLOG.md:8-9,1928,2023,2922`; `.claude/skills/fila-e-dossie/SKILL.md:35`; `app/docs/LEIS.md:124`.
-- “Degrau 2 da escada” e data efetiva do export da competência 12 [nao verificado].
-
-## 19/12 11:48 · sessao d46f73ed0d03 · - · - · origem=Ronald (tmux)
-
-**DIVERGÊNCIAS**
-
-- Cabeçalho desatualizado. Foram cinco correções em três conferências. Trocar por “aceitas as 5 correcoes das tres conferencias”. (`app/docs/RELATO.md:1,2,5,1536,1542,1550`)
-- Ponteiro do C9 deslocado. Trocar `app/ponto/services/teto_na_lista.py:69` por `app/ponto/services/teto_na_lista.py:68-69`. A chamada ao histórico está em 68. A linha 69 extrai o dia julgado.
-- Se o texto pretende ser corte direto depois do aval do Ronald, explicitar “corte Ronald”. A redação atual “Corte de codigo” não contém a expressão literal exigida para alteração direta de ordem e escopo. (`CLAUDE.md:208-212`)
-
-**CONFERIDO**
-
-- Classes dos bloqueios: borda da competência e turno vivo. (`app/docs/RELATO.md:1354,1499`)
-- Espelho recorta células pela competência, fechamento entrega o envelope mensal, C9 consulta o histórico e turno vivo monta marcos e papéis próprios. (`app/ponto/services/espelho.py:1107-1109,1191`; `app/ponto/services/fechamento.py:819,840-841,987`; `app/ponto/services/teto_na_lista.py:68-69`; `app/ponto/turnos.py:1958-1959,2280-2312`)
-- Nome canônico, célula vermelha, 14 sítios do motor, quatro invariantes e seis desenhos conferem. (`app/core/contratos_estruturais.py:225-231`; `app/docs/CORTES.md:769-775,827-831`; `app/docs/PROMPTS.md:3700,4049`; `app/docs/RELATO.md:1491,1493`)
-
-**NOTAS**
-
-- A classificação como “degrau 2 da escada” está [nao verificado]. O LACO automático não disparou, segundo `app/docs/RELATO.md:1499`.
-- A entrada única deve contemplar também as duas montagens internas do motor. Toque além dos 14 sítios exige novo `!`. (`app/ponto/motor_calculo_v2.py:501-554,970-985`; `app/docs/CORTES.md:772,828,831`)
-- O novo texto permanece pendente de aprovação, conferência verde e recibo. (`app/docs/RELATO.md:1,1550`; `CLAUDE.md:220-225`)
-
-Conferência por leitura. Nenhum arquivo alterado.
-
-## 19/12 11:48 · sessao 8784d2653045 · - · - · origem=Ronald (tmux)
-
-**Portão corrigido.** Os onze pares do HJ-026 e os três domingos da competência 10 estão abrangidos. `CORTES.md:736,746,749-751`, `RELATO.md:10275`.
-
-**Divergências:**
-
-- «aceitas as 4 correcoes das duas conferencias» deve dizer «aceitas as 5 correcoes das tres conferencias». `RELATO.md:1,2,5`.
-- O ponteiro «linha com 'dez pares de domingo'» deve ser substituído por `app/docs/RELATO.md:10275`. O registro literal é «os 10 domingos batem (5 por colab) e ha um 11o, col129 02/11».
-- Rotular o impacto conforme LEI-AKITA 8: «col988, 472 min de HE sem decisao residuais na candidata t10 (196 em 16/10 e 276 em 29/10)». `CLAUDE.md:29-30`, `RELATO.md:57`.
-
-**Identidades comprovadas:** col129 em 25/10, 08/11, 15/11 e 02/11. Col155 em 25/10, 01/11, 08/11 e 15/11, dedutíveis dos cinco domingos consecutivos registrados de 18/10 a 15/11. Restam 22/11 e os dois pares de 29/11, cuja distribuição nominal está [nao verificado]. Todos estão cobertos pelo texto. `BACKLOG.md:757`, `RELATO.md:48,1115,10275,11182`, `CORTES.md:736,751`.
-
-**Notas:** preservar os 180 min de intrajornada da comp 10, os 747 min de col879 para redecisão, a exceção da dobra pelo ciclo e o DIFF 10–12. `RELATO.md:48`, `CORTES.md:749-751,795`. Os 2404 min são antecipação coletiva dos dez domingos. `RELATO.md:100`.
-
-O impacto integral atual do encerramento está [nao verificado]. Caso a decisão seja tomada pelo rito do LACO(c), a medida integral pela função real deve preceder a escolha de redução ou redesenho. A lista deve atender tanto ao prazo do pouso quanto ao novo prazo do export. `CORTES.md:735,739`. [nao verificado]
-
-_5002 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5005 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
