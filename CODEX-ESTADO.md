@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 20:38** · publicado em **19/12/2026 20:39** (UTC-3)
+> Ultima resposta processada: **19/12/2026 20:43** · publicado em **19/12/2026 20:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 20:43 · sessao b5e419109b90 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: conferir tracebacks do RED e mutantes, registrar filas | onde: app/colaboradores/views.py:2918
+
+## 1. Portas de acesso — confirmadas
+
+- **Lote:** exige `ver_painel_situacional` e devolve 403 antes da consulta de colaboradores e da montagem das linhas. `app/colaboradores/views.py:2918-2943,2965-2969`.
+- **Lista:** exige a mesma ação antes de importar e executar `coletar()`. `app/colaboradores/views.py:3170-3173`.
+- Ambas obedecem ao juiz oficial, que autoriza superusuário ou usuário com a permissão correspondente. `app/docs/JUIZES.md:56`, `app/colaboradores/mixins.py:322-331`.
+
+## 2. Consumidores — acesso preservado
+
+O painel já exige a mesma ação. Ele gera a primeira sentinela HTMX e cada lote autorizado gera a seguinte. A lista também nasce desse painel. `app/colaboradores/views.py:2726,2860,2973`, `app/templates/colaboradores/partials/painel_situacional.html:306,323`, `app/templates/colaboradores/partials/_ps_lote.html:12`.
+
+Todos os consumidores de interface encontrados na cópia seguem esse caminho. Consumidores externos e acessos efetivos em produção [nao verificado].
+
+## 3. Testes existentes [nao verificado]
+
+| Teste | Verificação | [nao verificado]
+|---|---|
+| Lotes × paginador | Superusuário, com exigência efetiva dos atributos das linhas. `app/colaboradores/tests/test_selo_lotes_x_paginador.py:38,60,86-98`. |
+| Placar situacional | Superusuário, com fragilidade preexistente descrita na F1. `app/core/tests/test_selo_placar_situacional.py:159,251-260`. |
+| Performance da lista | Superusuário, exige 200 nos dois GETs. `app/core/tests/test_selo_performance.py:290,337,347,352,384-387`. |
+| Autorização da lista | Preserva os casos anteriores e acrescenta staff, ausência de coleta na recusa e coleta efetiva na autorização. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:47-72`. |
+
+## 4. RED e mutantes
+
+| Prova | Placar informado | Motivo esperado pelo código |
+|---|---|---|
+| RED | 2 falhas no lote (`x_4_placar.txt:2`) | Staff indevidamente admitido e autorizado sem staff recusado. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:81,87`. |
+| M1 | 2 falhas no lote (`x_4_placar.txt:3`) | Mesma inversão de autorização do RED. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:81,87`. |
+| M2 | 2 falhas na lista (`x_4_placar.txt:4`) | Colaborador e staff sem ação deixam de receber 403. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:50-57`. |
+| M3 | 2 falhas na lista (`x_4_placar.txt:5`) | A coleta antecipada viola `assert_not_called()`. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:55-59`. |
+
+Os resultados são coerentes com os mutantes entregues. As linhas exatas das falhas em execução estão [nao verificado], pois o placar contém apenas nomes e quantidades de falhas.
+
+## 5. Achados
+
+**F1 — FILA — Selo sem mordida preexistente.** O teste `test_lote_progressivo_nao_repete_nem_pula` ignora a asserção quando qualquer conjunto está vazio. Contraexemplo: lote devolve 403 ou nenhuma linha, `ids2` fica vazio e o teste passa. Também aceita a perda de linhas intermediárias. `app/core/tests/test_selo_placar_situacional.py:246-260`.
+
+**F2 — FILA — Derivação paralela preexistente.** O painel pesquisa nome, CPF e matrícula, enquanto o lote pesquisa apenas nome e CPF. Contraexemplo: 31 colaboradores em operação com matrículas contendo `12`, sem correspondência desse termo nos nomes ou CPFs. O painel apresenta 30 e solicita o restante, mas o lote retorna vazio. `app/colaboradores/views.py:2784-2788,2823,2843-2844,2864,2948-2951`. Ocorrência em produção [nao verificado].
+
+**F3 — FILA — Lacuna de cobertura da ordem da guarda do lote.** O teste comprova autorização e conteúdo. Contraexemplo: executar `list(colaboradores_em_operacao())` antes da guarda manteria as respostas esperadas pelo teste, violando D1. A implementação atual possui a ordem correta. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:74-87`, `app/colaboradores/views.py:2918-2943`.
+
+## 6. Demais classes
+
+- **Segundo juiz:** eliminado nas duas portas pela adoção de `tem_acao`. `app/colaboradores/views.py:2726,2918,3170`.
+- **Órfão:** rotas, templates e importação do juiz possuem consumidores identificados. `app/colaboradores/urls.py:82-85`, `app/colaboradores/views.py:10,2918,3170`.
+- **Regressão da volta:** o anexo registra 20.946 testes, zero vermelhos e Ruff zero. `x_5_volta.txt:1`. Execução independente [nao verificado]. [nao verificado]
+- **Hash:** conferência independente [nao verificado], pois a cópia não contém metadados Git.
 
 ## 19/12 20:38 · sessao 059089e6184d · PISTA-PESO · verificador · origem=Code
 
@@ -1611,43 +1662,4 @@ diff --git a/app/chamados/services/declaracao_texto.py b/app/chamados/services/d
 
 LEI-AKITA: origem=app/chamados/services/validacao.py::validar_pergunta, testemunha=app/chamados/juizes.py::motivo_implausivel_validacao, RED=app/chamados/tests/test_implausivel_exige_motivo.py, quem-mais-le=acoes_disputa.py:21, veredito_celula.py:310, declaracao_texto.py:747, chamados/views.py:513, juizes novos=0, padrao=juiz unico.
 
-## 19/12 19:47 · sessao 4b16ae98e7dd · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o V2, conferir os laudos e colher seus caminhos no RELATO | onde: app/docs/CORTES.md:822
-
-## DIVERGENCIA
-
-**Nenhuma comprovada.** As duas divergências do aval anterior foram corrigidas pelo item 2 do V2. (x_1, x_2, app/docs/CORTES.md:822, app/docs/RELATO.md:6456-6457)
-
-## NOTA — conferência dos fatos
-
-| Item | Conferência |
-|---|---|
-| Substituição do aval 1930 | Confere com as duas divergências registradas no x_2 e no topo do RELATO vivo, reproduzido no x_3. |
-| DIA-DA-BATIDA | Censo de 16 sítios em 10 fatias. Os seis desenhos foram entregues às 10:25 e 10:27 e preservados expressamente pelo V4 das 11:50. (app/docs/RELATO.md:1284,1494-1496, app/docs/CORTES.md:834-839) |
-| ESMERIL | Etapas 3, 4 e 5 correspondem ao orquestrador, isolamento da volta e isolamento da inteira. A etapa 3 espera o pouso do registro do job. (x_3, RUNNER, app/docs/CORTES.md:754-757) |
-| PIRAMIDE | A leitura P1 foi entregue às 19:38:02, com um enunciado rascunhado e três respondidos pela lei escrita. O corte literal da matriz permanece pendente. (x_3, `leis_p1_1`, app/docs/RELATO.md:417) |
-| Dial | Continua em 2. O V2 respeita o corte de 18/12 às 18:05. (bin/codex_vagas.conf:1, app/docs/CORTES.md:790) |
-
-## NOTA — conformidade com as leis
-
-- **ORDEM VIVA e VAGA-NUNCA-OCIOSA:** preservadas. SELOS → B3 → ESMERIL e PISTA-PESO mantêm a precedência quando houver passo andável. As demais vagas seguem a ordem existente. (app/docs/CORTES.md:822, .claude/skills/fila-e-dossie/SKILL.md:16-29, x_1 item 2)
-- **ENTRADA-DE-OBRA:** preservada. O bloqueio por pista cheia alcança a obra nova da fila livre, com ocupação confirmada nas duas pistas. Permanecem as quatro perguntas de entrada. (CLAUDE.md:233-238, app/docs/PROMPTS.md:3906, app/docs/RELATO.md:6456-6457)
-- **L-117 e PARADA 3:** respeitadas. A leitura da PIRAMIDE aguarda corte literal para a lei de camada. (app/docs/LEIS.md:140, CLAUDE.md:193-203, x_3, `leis_p1_1`)
-- **PARADAS 2, 4 e 5:** o aval autoriza leitura e contratos, preservando os ritos de `!`, desenho, B3 e encaixe técnico. (x_1, CLAUDE.md:189-192, .claude/skills/paradas-e-avais/SKILL.md:20-46)
-- **DOSSIE-ANTES-DO-CONSTRUTOR:** compatível. A abertura de cada construtor continua condicionada ao dossiê conferido e aos pré-requisitos pousados. (.claude/skills/fila-e-dossie/SKILL.md:32-36)
-- **L-002 e L-111:** nenhuma violação no texto do aval. A conformidade das soluções descritas nos laudos integrais está [nao verificado]. (app/docs/LEIS.md:60,139, x_1)
-
-## NOTA — cumprimento do PRONTO
-
-| Entrega | Estado comprovado |
-|---|---|
-| DIA — `leitura_fatias_1` | rc=0 às 19:42:42, declara 6/6 fatias prontas e zero perguntas de lei. Cobertura integral do censo e conteúdo dos dossiês [nao verificado]. (x_3) |
-| ESMERIL — `contratos_345_1` | rc=0 às 19:38:41, declara 3/3 contratos, com sete itens dependentes da a13. Conteúdo integral dos contratos [nao verificado]. (x_3) |
-| PIRAMIDE — `leis_p1_1` | Leitura entregue. Corte literal da P1 pendente. (x_3) |
-
-**PRONTO parcialmente comprovado.** Os dois laudos exigidos pelo V2 aparecem nos anexos. Falta comprovar a conferência integral e o registro dos respectivos caminhos no RELATO vivo. (x_1, PRONTO, x_3)
-
-O texto integral dos cortes posteriores ENTRADA-E-LACO-POR-CLASSE-1912-1600 e V2 da volta, mencionados no x_2, permanece [nao verificado]. A identidade do hash também está [nao verificado], pois a cópia não contém metadados Git.
-
-_5242 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5243 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
