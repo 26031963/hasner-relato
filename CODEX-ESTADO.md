@@ -1,7 +1,298 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:25** · publicado em **19/12/2026 04:25** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:28** · publicado em **19/12/2026 04:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:28 · sessao c5463220c830 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado 5 | proximo: corrigir os cinco casos pela regra, certificar os REDs e medir na sombra | onde: app/docs/LEIS.md:82
+
+# INTERVALO-PRE-ASSINALADO-CONTRATO
+
+**DECIDIDO PELA LEI:** as cinco asserções precisam de correção nos casos de teste. A duração de 60 minutos integra o cadastro vigente. No G03, a célula do dia assumido declara pausa, enquanto a célula de folga carece desse marco. A distinção tem fundamento em decisões anteriores à obra. `app/docs/LEIS.md:71,82,138`, `app/docs/BACKLOG.md:1270,1669`.
+
+A execução dos testes, a incidência atual em produção e a identidade Git do hash informado permanecem [nao verificado]. A cópia disponibilizada não oferece metadados Git. Nenhum arquivo foi criado, editado ou apagado. [nao verificado]
+
+## 1. As cinco asserções pela regra
+
+Para a conversão noturna, uma hora legal corresponde a 52,5 minutos de relógio, salvo afastamento pela CCT cadastrada. A distribuição da pausa por duração segue a resposta do Ronald na pergunta 2, com prioridade para a base e o trecho diurno. `app/docs/LEIS.md:85-86`; anexo `x_2_respostas_ronald.txt:3`.
+
+### 37 — API, fonte dos totais
+
+`app/api/tests/test_espelho_app_fonte_e_geometria.py:120`
+
+**Cadastro e batidas**
+
+- Ciclo 12x36, entrada prevista 19h, saída prevista 07h, `minutos_jornada=660`. `app/api/tests/test_espelho_app_fonte_e_geometria.py:56-65`.
+- Modo derivado `duracao`, duração 60, flag `False`, sem marcos internos de pausa. `app/escala/models.py:51-56,105-109,241-251,928-932`.
+- Entrada em 01/09 às 19h00 e saída em 02/09 às 07h01. A fotografia do fechamento declara 11 horas. `app/api/tests/test_espelho_app_fonte_e_geometria.py:96-99`.
+
+**Conta**
+
+| Parcela | Minutos |
+|---|---:|
+| 19h–00h | 300 |
+| 00h–07h01 | 421 |
+| Presença bruta | 721 |
+| Pausa cadastrada | −60 |
+| Trabalhado líquido | **661** |
+| Intrajornada indenizada | **0** |
+
+A L-032 determina a dedução do cadastro. O minuto posterior ao marco integra o trabalhado pela emenda da L-097. O corte do turno curto permite o desconto nessa jornada. `app/docs/LEIS.md:82,117`, `app/docs/CORTES.md:719`.
+
+661 ÷ 60 = 11,016666… horas. Na precisão de uma casa decimal do leitor, o resultado é **11,0 horas**. `app/api/views.py:1411`.
+
+**Veredito:** a fixture perdeu a capacidade de distinguir a fotografia da apuração online. A asserção de diferença ficou errada porque os dois valores passaram a coincidir. A lei exige a leitura online da célula. `app/api/tests/test_espelho_app_fonte_e_geometria.py:103-124`, `app/docs/CORTES.md:361,699`.
+
+**Correção do caso:** declarar `intervalo_duracao_min=60` e `intervalo_indenizavel=False` explicitamente. Gravar fotografia de 12,0 horas e exigir:
+
+- Rótulo `folha`.
+- Autoridade online igual a 11,0 na precisão do leitor.
+- Autoridade diferente da fotografia de 12,0.
+- Payload igual à autoridade.
+
+Isso conserva o teste contra a leitura da fotografia e a igualdade exata na precisão publicada. `app/api/tests/test_espelho_app_fonte_e_geometria.py:100-124`, `app/api/views.py:1411`.
+
+### 38 — G03, troca de plantão
+
+`app/ponto/tests/test_o10b_editar_dia_troca.py:187`
+
+**Cadastro e batidas**
+
+- Mesmo tipo 12x36 para substituto e controle, 19h–07h, pausa fixa 23h–00h, duração escalar padrão 60, flag `False`, jornada cadastrada de 660 minutos. `app/ponto/tests/test_o10b_editar_dia_troca.py:79-89`, `app/escala/models.py:105-109`.
+- Ambos batem entrada em 03/11 às 19h00 e saída em 04/11 às 07h00. `app/ponto/tests/test_o10b_editar_dia_troca.py:172-173`.
+- O substituto assume o plantão por ato de troca. O controle permanece em folga trabalhada. `app/ponto/tests/test_o10b_editar_dia_troca.py:175-185`.
+
+Considerando a régua noturna estrita de 22h–05h com hora reduzida:
+
+| Trecho | Dia assumido | Folga trabalhada |
+|---|---:|---:|
+| 19h–22h | 180 | 180 |
+| 22h–23h | 60 | 60 |
+| 23h–00h | 0 | 60 |
+| 00h–05h | 300 | 300 |
+| 05h–07h | 120 | 120 |
+| Trabalhado, minutos | **660** | **720** |
+| Noturno de relógio, minutos | **360** | **420** |
+| Noturno legal, horas | **6,857142857…** | **8,0** |
+
+A diferença vem da pausa declarada no dia assumido e da ausência de marco de pausa na célula de folga. `app/docs/LEIS.md:71,82,85`, `app/escala/models.py:1282-1305,1349-1355`.
+
+**Há também uma omissão na fixture:** a empresa nasce com regime trabalhista vazio. Para certificar literalmente os dois valores acima, o caso deve declarar CLT, conforme exige a L-035 para afastar a prorrogação no 12x36. `app/ponto/tests/test_o10b_editar_dia_troca.py:75-76`, `app/colaboradores/models.py:150-157`, `app/docs/LEIS.md:85`.
+
+**Veredito:** a igualdade antiga está errada. O fundamento e o destino preciso do caso estão na seção 3 deste relatório.
+
+### 39 — Régua por fatia
+
+`app/ponto/tests/test_regua_por_fatia_na_janela.py:198`
+
+**Cadastro**
+
+A empresa declara CLT. A primeira escala é 6x1 e a segunda 12x36, ambas com geometria 22h–07h, `tipo_base='12x36'`, modo duração derivado, duração 60, ausência de marcos internos e flag `False`. `app/ponto/tests/test_regua_por_fatia_na_janela.py:115-132`, `app/escala/models.py:105-109,241-251`.
+
+**Batidas**
+
+- Fatia A: E23/09 22h00, S24/09 07h00.
+- Fatia B: E10/10 22h00, S11/10 07h00.
+
+`app/ponto/tests/test_regua_por_fatia_na_janela.py:140-152`.
+
+**Conta pela regra**
+
+| Parcela, minutos | A — 6x1 | B — 12x36 CLT |
+|---|---:|---:|
+| 22h–05h | 420 | 420 |
+| 05h–07h | 120 | 120 |
+| Presença | 540 | 540 |
+| Noturno antes da pausa | 540 | 420 |
+| Diurno antes da pausa | 0 | 120 |
+| Pausa retirada do diurno | 0 | 60 |
+| Pausa retirada do noturno | 60 | 0 |
+| Trabalhado líquido | **480** | **480** |
+| Noturno líquido de relógio | **480** | **420** |
+| Intrajornada indenizada | **0** | **0** |
+| Noturno legal, horas | **9,142857…** | **8,0** |
+
+Fundamento: L-032, L-035, CLT art. 73, §§ 1º e 5º, art. 59-A, parágrafo único, e a resposta 2 do Ronald. `app/docs/LEIS.md:79-82,85`; `x_2_respostas_ronald.txt:3`.
+
+A soma devida é **17,142857… horas noturnas**, publicada como **17,14**. Os antigos 18,29 correspondem à ausência de dedução da pausa na fatia A. `app/ponto/tests/test_regua_por_fatia_na_janela.py:96-99`.
+
+**Veredito:** asserção errada.
+
+**Correção do caso:** explicitar duração 60 e flag `False` nos dois tipos. Alterar `NOT_FATIA_A` para `round(480 / 52.5, 2)`, conservar `NOT_FATIA_B=8` e atualizar os casos dependentes para 17,14. Manter a rejeição de 16,00, que continua sendo o resultado da aplicação da régua 12x36 às duas fatias. `app/ponto/tests/test_regua_por_fatia_na_janela.py:96-99,124-132,160-201`.
+
+### 40 — PDF
+
+`app/ponto/tests/test_regua_por_fatia_na_janela.py:214`
+
+Utiliza exatamente o cadastro, os dois turnos e a conta da asserção 39. O total devido é **17,14 horas noturnas**, resultante de 9,142857… + 8. `app/ponto/tests/test_regua_por_fatia_na_janela.py:115-152,204-216`.
+
+**Veredito:** asserção errada.
+
+**Correção do caso:** compartilhar o valor corrigido `NOT_PELA_REGRA`. Preservar a cobrança de que o PDF apresenta a mesma apuração da tela e a precisão de duas casas decimais. A pergunta continua sendo a da L-095, um dinheiro para todos os leitores. `app/docs/LEIS.md:115`, `app/ponto/tests/test_regua_por_fatia_na_janela.py:204-216`.
+
+### 42 — O317, alteração da CCT após a lavra coberta
+
+`app/chamados/tests/test_o317_b1_lavra_unica.py:671`
+
+**Cadastro e batidas**
+
+- CCT da fixture com prorrogação inicialmente ligada, escala 6x1 de base 12x36, 22h–07h, modo duração, 60 minutos por default, flag `False`, sem marcos internos. `app/chamados/tests/test_o317_b1_lavra_unica.py:615-633`, `app/escala/models.py:105-109,241-251`.
+- E02/07 às 22h00, S03/07 às 07h00. `app/chamados/tests/test_o317_b1_lavra_unica.py:634-638`.
+- O passivo adicional é diurno. `app/chamados/tests/test_o317_passivo_pela_porta.py:58-63,93-97,130-139`.
+
+| Parcela, minutos | Prorrogação ligada | Prorrogação desligada |
+|---|---:|---:|
+| Presença | 540 | 540 |
+| Noturno bruto | 540 | 420 |
+| Diurno bruto | 0 | 120 |
+| Desconto no diurno | 0 | 60 |
+| Desconto no noturno | 60 | 0 |
+| Trabalhado líquido | 480 | 480 |
+| Noturno líquido de relógio | 480 | 420 |
+| Noturno legal, horas | **9,142857…** | **8,0** |
+
+`app/docs/LEIS.md:82,85`, `x_2_respostas_ronald.txt:3`, `app/chamados/tests/test_o317_b1_lavra_unica.py:674-685`.
+
+**Veredito:** asserção errada.
+
+**Correção do caso:** cadastrar explicitamente duração 60 e flag `False` no tipo noturno. Trocar 10,29 por **9,14** na primeira lavra. Conservar as verificações de baixa do pedido coberto, ausência de nova apuração ao consumi-lo e o valor 8,00 quando ocorre o novo fato que exige apuração pela régua alterada. `app/chamados/tests/test_o317_b1_lavra_unica.py:627-630,656-712`.
+
+## 2. Os 60 minutos por default são cadastro?
+
+**SIM, para a aplicação da regra financeira vigente.** Há decisão anterior específica sobre o comportamento do campo vazio. `app/docs/PROMPTS.md:1123`, `app/docs/BACKLOG.md:1669`.
+
+### Origem e significado do valor
+
+| Evidência | Resultado da leitura |
+|---|---|
+| Modelo | O comentário define duração deduzida das batidas. O campo possui `default=60` e a flag possui `default=False`. `app/escala/models.py:93-109`. |
+| Derivação do modo | Sem par de marcos fixos escalares ou no horário por dia, o modo torna-se `duracao`. `app/escala/models.py:241-251,928-932`. |
+| Migration | A `0018` introduz duração 60, flag False e modo inicialmente fixo. O preenchimento automático alcança registros preexistentes. `app/escala/migrations/0018_escala_universal_intervalo.py:12-27`. |
+| Tela | A duração é campo opcional. A ajuda declara que vazio na criação grava 60, vazio na edição conserva a duração anterior e zero declara zero minutos, sujeito à validação. `app/templates/escala/wizard_tipo_escala.html:95-99`. |
+| Escritor | Atribui duração recebida quando o valor contém dígitos. A omissão conserva o valor anterior ou o default na criação. `app/escala/services/cadastro_tipo.py:240-248`. |
+| Validação | O cadastro verifica o piso legal aplicável à jornada. O teste O235 exige que vazio crie 60, edição vazia conserve 90 e zero seja recusado na jornada de nove horas. `app/escala/models.py:594-623`, `app/escala/tests/test_o235_ajuda_do_intervalo.py:29-55`. |
+
+### A decisão escrita que responde à dúvida
+
+O aval **BO-WIZARD-DIZ-O-QUE-GRAVA**, de 10/10, reconheceu precisamente o problema do campo vazio. A tela antiga prometia ausência de desconto, embora o vazio gravasse 60. Ronald determinou acertar a informação da tela. A O235 consta concluída em 13/12. `app/docs/PROMPTS.md:1123`, `app/docs/BACKLOG.md:1669`.
+
+Consequentemente, o valor armazenado representa a duração declarada pelo cadastro para o cálculo. A intenção individual de quem criou um cadastro sob o rótulo antigo permanece [nao verificado]. `app/docs/LEIS.md:82,124`.
+
+### O que a main já descontava
+
+É necessário distinguir as rubricas.
+
+- Na criação de escalas comerciais ou partidas, a derivação de `minutos_jornada` já retirava a duração quando o bruto ultrapassava seis horas e faltavam marcos de pausa. `app/escala/services/cadastro_tipo.py:271-301`.
+- O previsto diário pela geometria desconta as pausas com marcos. A duração escalar, isoladamente, fica fora desse desconto. `app/escala/utils.py:2358-2395,2466-2481`.
+- Desde E3-METADE, o motor já utilizava a duração cadastrada para o mínimo de indenização, substituindo o antigo 60 cravado. `app/docs/PROMPTS.md:38`, `app/ponto/motor_calculo_v2.py:922-956,2094-2118`.
+- No universo R2 do dado fornecido, a main conservava no trabalhado os 60 minutos agora deduzidos. A sonda informa reduções de 58.260, 61.560 e 51.360 minutos em 971, 1.026 e 856 dias, respectivamente. Anexo x_4, seção 2, que referencia `x_1_custo.txt:170,175-176,340,345-346,510,515-516`.
+
+A comparação independente com os bytes da main está [nao verificado]. Pelo dado fornecido, a mudança de trabalhado é precisamente a aplicação da nova política aos casos R2.
+
+### Invariante (b) do motor
+
+O 60 vindo de `intervalo_duracao_min` **satisfaz a invariante quanto à decisão da pausa**. O corte designa o leitor cadastral `intervalo_cadastrado`, e o juiz recebe o valor existente e determina o desconto. `app/docs/PROMPTS.md:3700`, `app/docs/CORTES.md:767`, `app/ponto/juiz_batida.py:136-157,262-272,797-830`.
+
+O aval E3-METADE distingue expressamente a duração cadastrada da ativação financeira da flag histórica. A flag aguarda cadastro com trilha. A substituição do 60 cravado pela duração cadastral foi autorizada. `app/docs/PROMPTS.md:38`, `app/docs/LEIS.md:79`.
+
+Existe uma ressalva registrada sobre converter o default em sentença de **indenização**, especialmente nas jornadas de quatro a seis horas. Separar 60 digitado de 60 automático foi identificado como predicado novo nessa discussão. `app/ponto/calculador/periodo.py:315-327`.
+
+### Leis candidatas e alcance
+
+| Lei | Resposta à dúvida |
+|---|---|
+| L-006 | Requer cadastro pela UI e leitor. A duração dispõe de ambos. `app/docs/LEIS.md:64`. |
+| L-020 | Estabelece a soberania dos marcos do dia, indispensável diante de pausa fixa ou célula de folga. `app/docs/LEIS.md:71`. |
+| L-031 | Decide indenização por intervalo não batido e registra a reserva da flag histórica. `app/docs/LEIS.md:79`. |
+| L-031 complemento | Define devido cadastral de 30 ou 60 e indenização exata do suprimido batido. `app/docs/LEIS.md:80`. |
+| L-031 SDF | Exceção de indenização mediante identificação cadastral própria do SDF. `app/docs/LEIS.md:81`. |
+| L-032 / CLT art. 74 §2 | **Responde diretamente:** o intervalo cadastrado sai da jornada. `app/docs/LEIS.md:82`. |
+| L-033 | Autoriza pagar dia com entrada e saída e furo de pausa. Seu objeto é a retenção da folha. `app/docs/LEIS.md:83`. |
+| CLT art. 71 | Determina o piso de zero, 15 ou 60 minutos conforme a jornada. O piso sozinho é insuficiente para demonstrar pré-assinalação ou gozo. `app/escala/models.py:6-20`. |
+| CCT PR000251/2026, cl. 35, 36 e 37 | Autoriza ajuste de 30 minutos, pré-anotação e disciplina tolerâncias de desconto e HE. A procedência individual dos 60 minutos continua indeterminada. `app/docs/LEIS.md:649-651`. |
+| CCT PR000573/2026 e PR000687/2026, cl. 35 | Condicionam a pré-assinalação a ACT. A existência desses acordos nos registros de produção está [nao verificado]. `app/docs/LEIS.md:697,759`. |
+| CORTE INTERVALO-TURNO-CURTO | Determina que duração cadastrada incida acima de quatro horas, preservando o dia interrompido até quatro horas. `app/docs/CORTES.md:719`. |
+| O235 | **Responde diretamente à omissão:** vazio na criação grava 60 e a tela deve informar esse comportamento. `app/docs/PROMPTS.md:1123`, `app/docs/BACKLOG.md:1669`. |
+| Resposta 2 do Ronald | Determina a distribuição do desconto cadastrado, primeiro da base e do diurno. Anexo `x_2_respostas_ronald.txt:3`. |
+| L-099 | Determina coerência com o cadastro existente e encaminhamento de dado incorreto ao administrador. `app/docs/LEIS.md:124`. |
+| L-110 | Determina a construção do esperado pela regra aplicada ao cadastro e às batidas. `app/docs/LEIS.md:138`. |
+
+A conferência dos instrumentos originais da CLT e das CCTs ficou limitada às disposições reproduzidas e citadas no repositório. A aplicabilidade convencional individual está [nao verificado].
+
+## 3. G03 — por que 6,857 e 8 horas?
+
+**DECIDIDO PELA L-020 E PELA R4.**
+
+O tipo de escala é comum aos dois colaboradores. O cadastro efetivo dos dias difere.
+
+- A troca escreve o dia assumido como trabalho e congela sua geometria, incluindo a pausa 23h–00h. `app/ponto/portas/celula.py:736,752-758,903-907`.
+- A célula de folga possui `marcos=None`. A geração distingue expressamente trabalho de folga. `app/ponto/management/commands/gerar_celulas.py:73-93,104-112`.
+- O leitor da pausa respeita a célula existente sem marcos e devolve ausência de pausa declarada. `app/escala/models.py:1282-1305,1349-1355`.
+
+### Sítio exato da diferença
+
+1. O motor alimenta o contexto com a condição de folga. `app/ponto/motor_calculo_v2.py:2841-2846`.
+2. O juiz devolve `FOLGA_SEM_MARCO`. `app/ponto/juiz_batida.py:892-893`.
+3. A decisão reservada recebe a valoração conservada. `app/ponto/juiz_batida.py:1128-1129`.
+4. A valoração desconta os segmentos de pausa reconhecidos. Na ausência deles, o desconto é zero. `app/ponto/juiz_batida.py:755-780`.
+5. O escritor noturno consome o abatimento decidido. `app/ponto/motor_calculo_v2.py:1110-1147`.
+
+### A decisão anterior
+
+A R4 corrigiu justamente a herança indevida da pausa do template em dia cuja célula existente carecia de marcos. O caso registrado passou de 661 para 721 minutos. `app/docs/PROMPTS.md:197`, `app/docs/BACKLOG.md:1270`.
+
+Além disso:
+
+- O contrato da troca estabelece dia assumido normal, com adicional noturno e intrajornada, sem HE100 pela troca. `app/docs/CORTES.md:374`.
+- A lei da folga trabalhada assegura adicional noturno sobre as horas trabalhadas e indenização do intervalo suprimido. `app/docs/PROMPTS.md:299`, `app/docs/CORTES.md:715`.
+- A reserva `FOLGA_SEM_MARCO` já possui caso específico de conservação na fatia 2. `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:178-186,217-227`.
+
+**Conclusão:** a folga trabalhada deve conservar os 60 minutos de trabalho correspondentes a 23h–00h diante daquela célula e daquelas batidas. A indenização da pausa suprimida é rubrica própria. A igualdade do adicional noturno exigida pelo G03 carece de fundamento nas leis acima. `app/docs/LEIS.md:71,82`, `app/docs/PROMPTS.md:299`.
+
+A reserva está decidida anteriormente. A diferença de adicional noturno respeita o contrato da pausa aplicado ao dia. `app/docs/BACKLOG.md:1270`.
+
+### Como conservar a pergunta do G03
+
+Manter todas as verificações da troca, do status e das HE, e substituir a igualdade da linha 187 por cobranças exatas dos dois valores. `app/ponto/tests/test_o10b_editar_dia_troca.py:175-187`.
+
+Com CLT explicitamente cadastrada:
+
+- Assumido: `360 * (60 / 52.5) / 60`.
+- Controle em folga: `420 * (60 / 52.5) / 60`.
+
+Essas expressões preservam a precisão integral do `DiaPago`, que guarda horas em campo float e recebe minutos legais divididos por 60. `app/ponto/models.py:332`, `app/ponto/services/dia_pago.py:203,239`.
+
+A comparação de adicional noturno com um dia normal sem troca pode ser conservada mediante um controle adicional que possua os mesmos marcos efetivos do dia assumido. `app/docs/CORTES.md:374`, `app/docs/LEIS.md:71,82`.
+
+## 4. Destino consolidado
+
+| Nº | Destino | Alteração |
+|---|---|---|
+| 37 | Corrigir caso | Duração explícita 60, fotografia 12,0, leitor 11,0. `app/api/tests/test_espelho_app_fonte_e_geometria.py:96-124`. |
+| 38 | Corrigir caso | Régua CLT explícita, cobrança da pausa efetiva do dia, AN 6,857142857… e 8,0. `app/ponto/tests/test_o10b_editar_dia_troca.py:75-89,187`. |
+| 39 | Corrigir caso | Duração explícita 60 nas duas fatias, AN total 17,14, preservando a rejeição de 16,00. `app/ponto/tests/test_regua_por_fatia_na_janela.py:96-99,198`. |
+| 40 | Corrigir caso | PDF exige os mesmos 17,14. `app/ponto/tests/test_regua_por_fatia_na_janela.py:214`. |
+| 42 | Corrigir caso | Duração explícita 60, primeira lavra 9,14, nova apuração 8,00, conservação do selo de lavra única. `app/chamados/tests/test_o317_b1_lavra_unica.py:627-630,671,706-712`. |
+
+Os cinco destinos conservam as perguntas originais e suas demais asserções. Nenhum exige ampliar a tolerância. Execução dos casos corrigidos [nao verificado].
+
+## 5. Consulta de contagem, somente leitura
+
+### A. Estoque cadastral
+
+Contar tipos distintos com `intervalo_duracao_min=60`, modo `duracao`, vinculados a `EscalaColaborador.ativa=True`. Contar colaboradores distintos desses vínculos e publicar também o recorte de situação ativa. `app/escala/models.py:93-109,1007-1013`, `app/colaboradores/models.py:295-300,321-325`.
+
+Essa população constitui o teto cadastral da exposição. A origem automática comprovada exige evidência adicional. `app/docs/BACKLOG.md:1669`.
+
+### B. Dias das competências 10, 11 e 12
+
+Para cada empresa e competência de 2026:
+
+1. Usar a janela de fechamento da empresa. `app/ponto/janelas.py:65-70`.
+2. Resolver o vínculo vigente no dia da jornada, incluindo os vínculos encerrados que
+
+[truncado em 20000 de 23515 caracteres]
 
 ## 19/12 04:25 · sessao 788d1c2de1d3 · - · - · origem=Ronald (tmux)
 
@@ -1355,374 +1646,4 @@ A causa compartilhada é a ampliação da valoração financeira da pausa para e
 
 B2, B3 e B5 compartilham a ampliação do julgamento financeiro para além da pausa autorizada, mas têm sítios distintos. A volta da classificação HE à main resolve a recomposição de B2. B3 ainda exige ler o abatimento escalar determinado por R2. B5 exige restringir o déficit no juiz à regra autorizada. `app/ponto/motor_calculo_v2.py:1184-1194,3019-3048`, `app/ponto/juiz_batida.py:262-272,294-306`, `app/docs/CORTES.md:713,767`.
 
-## 19/12 03:57 · sessao cb8bdfb6d924 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar REDs ORM, mutantes M1–M13, suíte e DIFF das competências 10–12 | onde: app/ponto/turnos.py:1942
-
-## 1. Construção entregue
-
-- A guarda após O68b e O95 publica os fechos certificados que atravessam segmentos. O fecho local e a composição usam o mesmo escritor. `app/ponto/turnos.py:1178-1182,1537-1568`.
-- Cada segmento executa uma chamada ao pareador. A composição exige concordância dos proprietários, identidade das peças, dias julgados, fatos do aviso e multiplicidade unitária das PKs envolvidas. `app/ponto/turnos.py:1942-1990,2067-2075`.
-- R4 literal passa ao gabarito fechado em D, 780/732. O adversarial conserva a separação. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:386-393,478-495`.
-- As consultas estreitas conferem também os dias esvaziados, as PKs e o C9. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:318-330`.
-
-## 2. RED-CERTO
-
-Conferi as funções da BASE e da saída em memória, executando as asserções dos 18 métodos de virada com alimentação substituída por objetos em memória. Col129 e misto foram reproduzidos com as marcas e vigências das fixtures, sem ata.
-
-Os vermelhos ORM fornecidos constam do anexo x_2, recibo `2d5fb1d2`, nas linhas 557 e 801 de `test_teto_vira_aviso.py`. A execução ORM da BASE `0e04c567`, a suíte da saída e a lavra efetiva estão [nao verificado].
-
-Referências da tabela:
-
-- T = `app/ponto/turnos.py`
-- O = `app/ponto/tests/test_o142_turno_invariante_na_janela.py`
-- C = `app/ponto/tests/test_teto_vira_aviso.py`
-
-| RED ou controle | BASE | Saída observada em memória |
-|---|---|---|
-| Col129 25/10 (`C:557`) | Separado 780/732. `BASE T:1547-1558` | Fechado em D, PKs únicas. `T:1972-1990` |
-| Misto (`C:794-820`) | Dois separados. `BASE T:1547-1558` | 23/10 separado, 25/10 fechado, quatro PKs presentes. `T:1980-1990` |
-| R4 literal (`O:386`) | Vermelho, 2 != 1. `BASE T:1547-1558` | Fechado 780/732. `T:1972-1990` |
-| Templates diferentes (`O:395`) | Vermelho, 2 != 1. `BASE T:1547-1558` | Fechado 780/732. `T:1965-1989` |
-| Três vínculos sem concorrência (`O:469`) | Vermelho, 2 != 1. `BASE T:1547-1558` | Fechado 780/732. `T:1973-1989` |
-| Duas órfãs (`O:438`) | Vermelho, 3 != 2. `BASE T:1547-1558` | E–S1 fechado, S2 órfã. PKs únicas. `T:1965-1989` |
-| Dissenso com peças vivas (`O:404`) | Aberto e órfã, sem C9. `BASE T:1368-1374,1547-1558` | Mesmo resultado. Só A certifica. `T:1973-1981` |
-| Dissenso de PK interna (`O:423`) | Separado 870/732. `BASE T:1375-1393,1514-1517` | Separado. A certifica `[E]`, B certifica `[E,S1]`. `T:1947-1949,1965-1976` |
-| Dia sem dono (`O:415`) | Separado 780/732. `BASE T:1967-1982` | Separado 780/732. `T:2070-2073` |
-| Três vínculos com concorrência (`O:452`) | E reivindicada duas vezes. `BASE T:1297-1300,2001-2013` | Fecho recusado, multiconjunto herdado conservado. `T:1951-1970` |
-| R1 (`O:352`) | Separado 1530/1560, 1561 sem C9. `BASE T:1991-1994,1547-1558` | Mesmo resultado. `T:2050-2054,1973-1981` |
-| R2 (`O:367`) | Aberto e órfã, PKs únicas, sem C9. `BASE T:1368-1374` | Mesmo resultado. `T:1378-1384,2070-2073` |
-| R3 (`O:377`) | E aberta, S2 órfã, saldo herdado de S1. `BASE T:459-477,2008-2013` | Mesmo resultado. `T:460-477,2070-2073` |
-| R4 adversarial (`O:478`) | Separado 1320/732. `BASE T:1547-1558` | Separado. `T:1962-1964,2050-2054` |
-| Dia divergente com dois pendentes (`O:487`) | Separado 1050/732. `BASE T:1547-1558` | Separado, ambos propõem fecho D+1. `T:1962-1964` |
-| R5 (`O:497`) | Fecho local 780/732. `BASE T:1547-1554` | Mesmo fecho. `T:1557-1561,1178-1182` |
-| R6 (`O:540`) | Fecho 1380, saldo herdado de S2. `BASE T:1444-1485,2008-2013` | Mesmo resultado. `T:1453-1494,2070-2073` |
-| Foto diária (`O:318-330`) | D+1 contém S no R4 literal. `BASE T:2008-2013` | D+1 vazio, D fechado nas duas consultas. `T:2073,3336-3344` |
-
-Os controles de duração, fecho anterior e par degenerado passaram pelas asserções executadas em memória na BASE e na saída. `O:507-538,558-570`.
-
-## 3. D4
-
-**A main 1cce2d11c também perde S** no dissenso sem peça proprietária da seção 2 de x_1.
-
-A separa E/S pelo teto. B absorve S pela pausa. O95 conserva o aberto. O filtro descarta a órfã de A e o aberto de B que contém S. A leitura da main e a execução isolada confirmam a perda herdada. `1cce2d11c:app/ponto/turnos.py:1365-1383,1453-1463,1949-1963`.
-
-A saída conserva esse resultado. A ocorrência na frota está [nao verificado]. `app/ponto/turnos.py:1965-1970,2070-2073`.
-
-O controle de três vínculos com reivindicação concorrente conserva o multiconjunto já duplicado para provar que a guarda impede materializar aquele fecho. `O:452-467`.
-
-## 4. Mutantes
-
-Os 13 diffs passaram `git apply --check` e produziram falha de asserção com a alimentação em memória. Aplicar cada bloco independentemente sobre a saída. Certificação ORM das mortes [nao verificado].
-
-### M1 — Manter somente a guarda local
-
-Matam R4 literal, col129 e misto. `O:386-393`, `C:557,807`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -2070,7 +2070,6 @@
-         out.extend(t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
-         if esc is not None:
-             adiados.extend(julgados.fechos_adiados)
--    out = _compor_fechos_adiados(out, adiados)
-     out.sort(key=lambda t: t.data_turno)
-     return out
- 
-```
-
-### M2 — Exigir igualdade do template
-
-Mata `test_MORDE_templates_diferentes_com_mesmo_fecho_certificado`, pela permanência das duas peças. `O:395-402,310`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -2044,6 +2044,7 @@
-     # por segmento (DNA v1 em 4-tupla perderia o 2o intervalo), e quem tem intervalo2 passa `None`.
-     out = []
-     adiados = []
-+    primeiro_template = None
-     for seg_ini, seg_fim, _dono_id, esc in segmentos:
-         # filtro GROSSO por datetime aware (contract no_batida_date: date-keying
-         # fino e' do parear_turnos; aqui so recorte de segmento com pad)
-@@ -2068,8 +2069,11 @@
-                                 marcos_borda=mb, marcos_por_dia=_mpd_seg,
-                                 ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
-         out.extend(t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
--        if esc is not None:
--            adiados.extend(julgados.fechos_adiados)
-+        if esc is not None and julgados.fechos_adiados:
-+            if primeiro_template is None:
-+                primeiro_template = esc.tipo_escala
-+            if esc.tipo_escala == primeiro_template:
-+                adiados.extend(julgados.fechos_adiados)
-     out = _compor_fechos_adiados(out, adiados)
-     out.sort(key=lambda t: t.data_turno)
-     return out
-```
-
-### M3 — Aceitar somente o certificado de A (condição 2)
-
-Mata `test_controle_dissenso_com_as_duas_pecas_proprietarias`, pelo fecho indevido. `O:404-413,333`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1977,7 +1977,7 @@
- 
-     retirados = set()
-     for (i, j, dia, _bordas, teto_s, vao_s), lados in votos.items():
--        if len(lados) != 2:
-+        if 'aberto' not in lados:
-             continue
-         # O primeiro carimbo C9 foi o da separação. A saída do novo turno recebe
-         # o carimbo do fecho concordante em cópia própria.
-```
-
-### M4 — Aceitar somente o certificado de B
-
-Mata R1, pelo fecho indevido com S em D+2. `O:352-365,333`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1977,7 +1977,7 @@
- 
-     retirados = set()
-     for (i, j, dia, _bordas, teto_s, vao_s), lados in votos.items():
--        if len(lados) != 2:
-+        if 'orfa' not in lados:
-             continue
-         # O primeiro carimbo C9 foi o da separação. A saída do novo turno recebe
-         # o carimbo do fecho concordante em cópia própria.
-@@ -1985,7 +1985,7 @@
-         saida = _copy.copy(orfa.saida)
-         saida.__dict__.pop('_excesso_do_teto', None)
-         orfa = orfa._replace(saida=saida, batidas=tuple(saida if b.pk == saida.pk else b for b in orfa.batidas))
--        turnos[i] = _materializar_fecho_com_aviso(turnos[i], orfa, dia, lados['aberto'], teto_s, vao_s)
-+        turnos[i] = _materializar_fecho_com_aviso(turnos[i], orfa, dia, lados['orfa'], teto_s, vao_s)
-         retirados.add(j)
-     return [t for j, t in enumerate(turnos) if j not in retirados]
- 
-```
-
-### M5 — Retirar a igualdade do dia do aberto e do fecho (condição 1)
-
-Mata `test_controle_dia_do_fecho_diverge_nos_dois_pendentes`. O novo controle garante ambas as testemunhas do fecho indevido em D+1. `O:487-495,333`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1959,8 +1959,7 @@
- 
-     votos = {}
-     for aberto, orfa, dia, marcos, teto_s, vao_s in adiados:
--        if (dia != aberto.data_turno
--                or orfa.data_turno != aberto.data_turno + datetime.timedelta(days=1)):
-+        if orfa.data_turno != aberto.data_turno + datetime.timedelta(days=1):
-             continue
-         chave_aberto, chave_orfa = assinatura(aberto), assinatura(orfa)
-         i, j = pecas.get(chave_aberto), pecas.get(chave_orfa)
-```
-
-### M6 — Retirar multiplicidade global (condição 3)
-
-Mata `test_controle_tres_vinculos_com_reivindicacao_concorrente`, pelo fecho apesar da reivindicação concorrente. `O:452-467,333`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1966,7 +1966,7 @@
-         i, j = pecas.get(chave_aberto), pecas.get(chave_orfa)
-         pe, ps = chave_aberto[-1], chave_orfa[-1]
-         if (i is None or j is None or aberto.entrada.pk not in pe or orfa.saida.pk not in ps
--                or any(pk is None or usos[pk] != 1 for pk in pe + ps)):
-+                or any(pk is None for pk in pe + ps)):
-             continue
-         # Os índices identificam as peças completas (dias, pontas e PKs ordenadas).
-         chave = (i, j, dia, tuple(marcos[:2]), teto_s, vao_s)
-```
-
-### M7 — Admitir segmento sem dono
-
-Mata `test_controle_dia_sem_dono_nao_certifica_fecho_entre_vinculos`, pelo fecho indevido. `O:415-421,333`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -2068,8 +2068,7 @@
-                                 marcos_borda=mb, marcos_por_dia=_mpd_seg,
-                                 ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
-         out.extend(t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
--        if esc is not None:
--            adiados.extend(julgados.fechos_adiados)
-+        adiados.extend(julgados.fechos_adiados)
-     out = _compor_fechos_adiados(out, adiados)
-     out.sort(key=lambda t: t.data_turno)
-     return out
-```
-
-### M8 — Escolher órfã por ordem
-
-Mata `test_MORDE_duas_orfas_fecha_apenas_a_ponta_certificada`, pela escolha de S2. `O:438-450,314`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1981,6 +1981,8 @@
-             continue
-         # O primeiro carimbo C9 foi o da separação. A saída do novo turno recebe
-         # o carimbo do fecho concordante em cópia própria.
-+        j = max(k for k, t in enumerate(turnos)
-+                if t.entrada is None and t.data_turno == turnos[j].data_turno)
-         orfa = turnos[j]
-         saida = _copy.copy(orfa.saida)
-         saida.__dict__.pop('_excesso_do_teto', None)
-```
-
-### M9 — Reutilizar carimbo C9 separado
-
-Mata R4 literal, pela ausência do aviso no turno fechado. `O:386-393,346`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1983,7 +1983,6 @@
-         # o carimbo do fecho concordante em cópia própria.
-         orfa = turnos[j]
-         saida = _copy.copy(orfa.saida)
--        saida.__dict__.pop('_excesso_do_teto', None)
-         orfa = orfa._replace(saida=saida, batidas=tuple(saida if b.pk == saida.pk else b for b in orfa.batidas))
-         turnos[i] = _materializar_fecho_com_aviso(turnos[i], orfa, dia, lados['aberto'], teto_s, vao_s)
-         retirados.add(j)
-```
-
-### M10 — Compor depois do recorte
-
-Mata R4 literal pela diferença entre a foto estrita e a ampla. `O:318-330,386-393`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -2070,9 +2070,8 @@
-         out.extend(t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
-         if esc is not None:
-             adiados.extend(julgados.fechos_adiados)
--    out = _compor_fechos_adiados(out, adiados)
-     out.sort(key=lambda t: t.data_turno)
--    return out
-+    return _TurnosComAta(out, (), bs, adiados)
- 
- 
- def turno_aberto_vivo(turnos, agora, tipo_escala=None, margem_horas=4):
-@@ -3335,12 +3334,14 @@
-         dna = marcos_dna_periodo(cid, min_cel, max_cel, celulas={(cid, d): c for d, c in cels.items()})
-         turnos = _turnos_do_colab_puro(cid, inicio, ultimo, batidas, cels, escalas_ata.get(cid, ()),
-                                       escalas_ata, batidas[-1].timestamp, lambda dna=dna: dna or None)
-+        adiados = turnos.fechos_adiados
-         dias = _dia_das_batidas_puro(turnos, dias_civis)
-         if pad is not None:
-             turnos = [t for t in turnos if ini <= t.data_turno <= fim]
-             apresentadas = {pk for pk, d in dias_civis.items() if pad[0] <= d <= pad[1]}
-             apresentadas.update(b.pk for t in turnos for b in t.batidas)
-             dias = {pk: d for pk, d in dias.items() if pk in apresentadas}
-+        turnos = _compor_fechos_adiados(turnos, adiados)
-         out[(cid, anterior) if evento is not None else cid] = (turnos, dias)
-     return out
- 
-```
-
-### M11 — Ignorar PKs ordenadas da peça
-
-Mata `test_controle_pendentes_com_pk_interna_divergente`, pelo fecho com certificados divergentes sobre a composição do aberto. `O:423-436,333`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1952,7 +1952,7 @@
-     usos = Counter()
-     for i, t in enumerate(turnos):
-         chave = assinatura(t)
--        pecas[chave] = i
-+        pecas[chave[:-1]] = i
-         pks = chave[-1]
-         usos.update(pks)
-         usos.update(_pks_do_turno(t) - set(pks))
-@@ -1963,7 +1963,7 @@
-                 or orfa.data_turno != aberto.data_turno + datetime.timedelta(days=1)):
-             continue
-         chave_aberto, chave_orfa = assinatura(aberto), assinatura(orfa)
--        i, j = pecas.get(chave_aberto), pecas.get(chave_orfa)
-+        i, j = pecas.get(chave_aberto[:-1]), pecas.get(chave_orfa[:-1])
-         pe, ps = chave_aberto[-1], chave_orfa[-1]
-         if (i is None or j is None or aberto.entrada.pk not in pe or orfa.saida.pk not in ps
-                 or any(pk is None or usos[pk] != 1 for pk in pe + ps)):
-```
-
-### M12 — Materializar e conservar a órfã (condição 4)
-
-Mata R4 literal, pelo `assertCountEqual` da saída duplicada. `O:318-320,386-393`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1986,7 +1986,6 @@
-         saida.__dict__.pop('_excesso_do_teto', None)
-         orfa = orfa._replace(saida=saida, batidas=tuple(saida if b.pk == saida.pk else b for b in orfa.batidas))
-         turnos[i] = _materializar_fecho_com_aviso(turnos[i], orfa, dia, lados['aberto'], teto_s, vao_s)
--        retirados.add(j)
-     return [t for j, t in enumerate(turnos) if j not in retirados]
- 
- 
-```
-
-### M13 — Reintroduzir a segunda passada
-
-Matam R1 e R3, pela duplicação de S e pela reivindicação indevida de S1, respectivamente. `O:352-365,377-384,320`.
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -2067,7 +2067,26 @@
-         julgados = parear_turnos(seg_bs, papel_por_minuto=_papel, marcos_intervalo=mi,
-                                 marcos_borda=mb, marcos_por_dia=_mpd_seg,
-                                 ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
--        out.extend(t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
-+        seg_turnos = [t for t in julgados if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
-+        abertos = [i for i, t in enumerate(seg_turnos) if t.aberto and t.entrada is not None]
-+        if abertos:
-+            b_hi_fecho = timezone.make_aware(datetime.datetime.combine(
-+                seg_fim + datetime.timedelta(days=1), datetime.time.min)) + datetime.timedelta(
-+                    seconds=ENVELOPE_FECHO_SEGUNDOS)
-+            extras = [b for b in bs if b_hi_dt <= b.timestamp <= b_hi_fecho]
-+            if extras:
-+                novos = parear_turnos([_copy.copy(b) for b in bs if b_lo_dt <= b.timestamp <= b_hi_fecho],
-+                                       papel_por_minuto=_papel, marcos_intervalo=mi, marcos_borda=mb,
-+                                       marcos_por_dia=_mpd_seg, ultima_batida=ultima_bat)
-+                for i in abertos:
-+                    fechado = next((t for t in novos if not t.aberto and t.entrada is not None
-+                                    and t.saida is not None and t.entrada.pk == seg_turnos[i].entrada.pk
-+                                    and seg_ini <= t.data_turno <= seg_fim), None)
-+                    if fechado is not None and not any(
-+                            _pks_do_turno(fechado) & _pks_do_turno(t)
-+                            for j, t in enumerate(seg_turnos) if j != i):
-+                        seg_turnos[i] = fechado
-+        out.extend(seg_turnos)
-         if esc is not None:
-             adiados.extend(julgados.fechos_adiados)
-     out = _compor_fechos_adiados(out, adiados)
-```
-
-## 5. Fechamento
-
-Conferência AST e `git diff --check` passaram nos três arquivos autorizados. Relato completo disponível em [r.md](/tmp/tmp.9qWgFAgKQF/r.md).
-
-**Certificação ORM, suíte integral, DIFF financeiro e APROVA-DIFF** [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/turnos.py:1553-1562, testemunha=fechos certificados e peças dos segmentos donos, RED=col129 25/10 e misto pela porta turnos_do_colab, quem-mais-le=censo do brief, juizes novos=0, padrao=juiz unico
-
-Perguntas de lei: 0.
-
-_4797 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4798 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
