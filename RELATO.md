@@ -922,6 +922,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:26 DESPACHO APP-MENSAGENS-MSG-0: construtor_c6 (so o lint) -> Codex
 - 01:26 PUXADA APP-MENSAGENS-MSG-0 -> vaga Codex livre
 - 01:30 colhido APP-MENSAGENS-MSG-0 construtor_c6/r.rc (01:29 rc=0): commit 994e707ba, ruff limpo na arvore inteira; volta_j2 no ar, depois verificador e inteira juntos
+- 01:33 PRE-APROVADO cancela job superado: 1219011907_025674a4 na pista, INTERVALO-PRE-ASSINALADO-CONTRATO, mutante M16 do recorte da f4 ja encerrado (controle vermelho); libera a fila para a prova da f5; log logs/INTERVALO-PRE-ASSINALADO-CONTRATO/recorte_f4/M16.log
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
