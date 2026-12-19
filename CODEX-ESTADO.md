@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:01** · publicado em **19/12/2026 04:01** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:02** · publicado em **19/12/2026 04:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:02 · sessao 76d1646a7d9a · - · - · origem=Ronald (tmux)
+
+- **2091 MODO-COMUM-PASSE-LIVRE-PELO-DIA — ADMIN**, outubro 0/0, novembro 1/3, dezembro 1/10. O juiz consulta a flag atual (`app/core/constants.py:13-18`), e a dívida de vigência está no `BACKLOG.md:2091`. Indeterminados não demonstram dano adicional.
+- **2135 REG-EXTERNA-FATO-DE-CHAO — ADMIN**, agosto 2/2, demais competências de maio a dezembro zero. A chamada omite `fato_de_chao` e o default efetivamente pula a guarda (`app/chamados/services/regularizacao_ext.py:67-73`, `app/ponto/registro_batida.py:203-210`). A saída legal já registrada é Pauta DP, `app/docs/BACKLOG.md:2135`.
+- **2151 E1-PREVISAO-24H — ADMIN**, maio–julho zero, agosto 1/15, setembro 1/6, outubro 1/15, novembro 1/16, dezembro 1/15. Validação na origem do cadastro (`app/escala/models.py:356-361`, `app/docs/BACKLOG.md:2151`).
+- **2155 E1-INTERMITENTE-PAR-LONGO — FECHA POR ZERO**, outubro–dezembro zero. `app/docs/BACKLOG.md:2155`.
+- **2163 MESA-VALIDA-SEM-BATIDA — AVISO**, outubro 38/88, novembro 25/46, dezembro 5/5. O escritor atual exige prova de materialização, desfaz a tentativa recusada e preserva o motivo (`app/chamados/services/materializacao.py:2185-2206,2236-2248`, `app/chamados/services/validacao.py:831-850,881-913`). A etiqueta ainda confia no carimbo histórico (`materializacao.py:948-976`), e Corrigir usa mensagem genérica (`acoes_disputa.py:449-453`). O juiz existente distingue falta de prova no slot (`app/chamados/services/vigia_carimbo.py:65-79`). Dano do escritor atual não isolado na medida [nao verificado].
+- **2358 FDS-C6-ESC12-SAIDA-NA-PAUSA — ADMIN**, outubro e novembro zero, dezembro 1/1. Fallback da pausa do template persiste (`app/ponto/turnos.py:1217-1237`), arquivo ocupado por MOTOR.
+- **2405 INVENTARIO-CLASSES-SEM-OBRA-T2 — AVISO** para AUS03, outubro 13/30, novembro 12/32, dezembro 18/45 incluindo ESC12 1 dia. A classificação de atestado em folga é intencional, enquanto a apuração respeita dias previstos (`app/docs/LEIS.md:123,185`, `app/escala/utils.py:1324-1353`, `app/ponto/motor_calculo_v2.py:2888-2915`). ESC12 ADMIN, CMP14 FALTA MEDIR (`app/docs/BACKLOG.md:2405`).
+- **2416 E4D-CONTRATO-ATO-FUTURO — FECHA POR ZERO**, outubro–dezembro zero. Compensação usa o máximo conforme contrato (`app/chamados/models.py:5231-5264`).
+- **2596 E4B-FILA-OPUS-C14 — ADMIN**, maio–setembro zero, outubro 1/1, novembro e dezembro zero. Guarda examina a carga do credor (`app/chamados/services/disputa_emissao.py:2124-2174`). 
+
+Todos os números constam do anexo x_5. Minutos, erro exportado e estado efetivo das competências [nao verificado]. Nenhuma dívida d4 reúne as três condições para abrir obra nova imediatamente (`CLAUDE.md:233-238`).
 
 ## 19/12 04:01 · sessao 3664f3c3ede9 · - · - · origem=Ronald (tmux)
 
@@ -2509,29 +2523,4 @@ B1 e B3 conservam os destinos determinados por x_6, incluindo a bateria v3 e VAO
 
 A conferência foi somente por leitura. Execução adicional dos testes, suíte integral e medida financeira na sombra [nao verificado]. Nenhum arquivo criado, editado ou apagado. [nao verificado]
 
-## 19/12 02:57 · sessao 5a58308d8021 · AVISO-ABONO-EM-DIA-TRABALHADO · verificador · origem=Code
-
-RESUMO: verde | proximo: abrir REDs e construtor da fatia 2 em copia | onde: app/docs/RELATO.md:1048
-
-**A. Aval confere com o recorte vivo fornecido.**
-
-- PETREA: `416c4bc7e`, árvore `11116fb482adfb5b9cb2ef6e12255d45f7b3fe71`, ACHADO na p1, cura na p6 e w14 APROVADO. Pousou em `4ea9994d6`. `x_2_recorte_vivo.md:14`, `logs/PETREA-CODEX-1212-0945/final/laudo_w14.md:2`
-- ABONO: `4ec74be05`, árvore `bc4daef0bc939d4aa9ac1b6e1c40693c84320ab4`, ACHADO na j10, cura e aprovação na c11. Junção refeita, p4 APROVADO e pouso `f66bbb392`. `x_2_recorte_vivo.md:23`, `logs/AVISO-ABONO-EM-DIA-TRABALHADO/final/laudo_p4.md:1`
-- Ambos os B3 rearmados às 20:06:46. `app/docs/RELATO.md:14-15`
-
-PROMPTS resume fielmente a autorização e sua condição, omitindo detalhes dos achados. O estado de espera pelo rearme foi superado. `app/docs/PROMPTS.md:4027`, `app/docs/RELATO.md:14-15`
-
-**B. Indiferente à abertura da fatia 2.** x_1 limita a soltura do B3 às árvores identificadas e às junções condicionadas. A autorização de origem cobre a ampliação informativa pretendida. `x_1_aval.txt:1`, `app/docs/PROMPTS.md:3418,3927`, `app/docs/BACKLOG.md:2906`
-
-- Juiz e texto existentes confirmados. O lote efetivamente descarta os avisos dos sucessos. `app/ponto/services/ausencia.py:251-276`, `app/ponto/views.py:3657-3686`
-- Aprovação atingiu 23/9 colaboradores e edição 19/8 nas competências 11/12. Commands atingiram 2/0. Nenhuma empresa atingida com TXT entregue. A atribuição isolada a Lançar ausência ou API permanece [nao verificado]. Cabe o aviso simples autorizado, conforme a ENTRADA-DE-OBRA. `app/docs/RELATO.md:1048`, `CLAUDE.md:233-238`
-
-**C. Nenhuma oposição encontrada.** A lei permite a liberação do B3 nos limites autorizados, mantém o juiz único, exige aviso informativo conforme B-B21 e preserva o rito de mão única. `CLAUDE.md:159-178,189-192`, `.claude/skills/paradas-e-avais/SKILL.md:20-31`, `app/docs/LEIS.md:59-60,160`, `app/docs/CORTES.md:464`
-
-**D. PRONTO verificável pelas árvores, rearme, inteira, laudo final e pouso.** Abono cumpriu a condição com 20.751 testes verdes, p4 APROVADO e pouso rc=0. `app/docs/RELATO.md:881,1020`
-
-Inteira final da PETREA sobre a w14, horário exato da reprovação j10 e conferência Git independente [nao verificado]. Essas lacunas limitam a certificação retrospectiva dos pousos, sem alterar a autorização da fatia 2. `CLAUDE.md:189-192`, `app/docs/BACKLOG.md:2906`
-
-perguntas de lei: 0
-
-_4783 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4784 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
