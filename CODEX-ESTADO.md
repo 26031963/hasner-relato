@@ -1,7 +1,125 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:26** · publicado em **19/12/2026 17:26** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:28** · publicado em **19/12/2026 17:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:28 · sessao bf20beaaf59a · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | proximo: RED do ROTULO-APICADA-SEM-BATIDA | onde: app/docs/BACKLOG.md:2520
+
+Das **321 linhas do anexo**, selecionei oito candidatas, priorizando alcance medido, consequência para o usuário e possibilidade de cura na origem.
+
+## Candidatas a obra
+
+### 1. Linha 2520 — ROTULO-APLICADA-SEM-BATIDA [nao verificado]
+
+- **Defeito:** `materializada_em` basta para o leitor declarar a pergunta aplicada, mesmo sem prova apurável da batida (`app/chamados/services/materializacao.py:958-974`).
+- **Alcance:** **88 colaboradores, 361 perguntas** (`app/docs/BACKLOG.md:2520`).
+- **Saída simples:** sim. Aviso na origem do rótulo, consultando o juiz da prova.
+- **Mesma classe:** a linha 2185 descreve essa classe. A fatia da DESLIGADO que bloqueava o arquivo pousou em 18/12 (`app/docs/RELATO.md:11155`).
+- **Lei:** o juiz existente distingue prova positiva, negativa e indeterminada (`app/chamados/juizes.py:1004-1029`).
+- **Arquivos da cura:** `app/chamados/services/materializacao.py`, `app/chamados/services/fio.py` e `app/chamados/services/explicador.py`.
+
+### 2. Linha 2527 — PORTA-EXPORT-FOTO-NAO-INVALIDA
+
+- **Defeito:** o carimbo verde da manhã continua liberando a exportação após mudanças nos dados durante o mesmo dia (`app/folha/porta_export.py:1381-1406,1448-1462`).
+- **Alcance:** **8 de 609 colaboradores**, 185 dias tocados depois da foto na competência 12. Divergência financeira [nao verificado] (`app/docs/BACKLOG.md:2527`).
+- **Saída simples:** exige invalidação da prova quando seus insumos mudam.
+- **Mesma classe:** PORTA-DO-EXPORT-SEM-BECO pousou em 18/12 (`app/docs/BACKLOG.md:2528`).
+- **Lei:** a O1, item 4, exige recusa do TXT quando os leitores discordam (`app/folha/views.py:146-158`). Resta definir como invalidar a prova atomicamente.
+- **Arquivos da cura:** `app/folha/porta_export.py` e os escritores dos insumos da conferência, cujo censo completo está [nao verificado].
+
+### 3. Linha 2405 — UI-RESCISAO-UNIVERSO-FM
+
+- **Defeito:** a aprovação selecionada grava fechamentos sem consultar o universo da competência, e a rescisão lê o último fechamento aprovado pelo mesmo caminho incompleto (`app/ponto/views.py:1293-1299,1385`; `app/ponto/services/fechamento.py:1633-1642`; `app/folha/services/rescisao.py:71-85`).
+- **Alcance:** **8 de 475 fechamentos**. Pessoas distintas [nao verificado]. Contar `colaborador_id` distinto dos fechamentos aprovados fora do universo (`app/docs/BACKLOG.md:2405`).
+- **Saída simples:** validação no escritor e filtro no leitor pelo juiz existente.
+- **Mesma classe:** a autoridade do universo já existe (`app/ponto/services/fechamento.py:505-557`).
+- **Lei:** resta confirmar o tratamento do estoque histórico já aprovado fora do universo [nao verificado].
+- **Arquivos da cura:** `app/ponto/views.py`, `app/ponto/services/fechamento.py`, `app/folha/services/rescisao.py`.
+
+### 4. Linha 2209 — [nome]-VIEW-EMPRESAS-VISIVEIS
+
+- **Defeito:** a porta busca o colaborador por PK sem conferir seu escopo e permite editar a célula (`app/ponto/views.py:3625-3632,3645-3652`).
+- **Alcance:** [nao verificado]. Cruzar os atos registrados da porta com os colaboradores visíveis ao autor.
+- **Saída simples:** sim. Consultar o juiz de escopo antes da edição (`app/colaboradores/mixins.py:238-259`).
+- **Mesma classe:** a gaveta irmã recebeu essa proteção (`app/colaboradores/views.py:3106-3112`). A porta do feriado consta como saldo remanescente da obra da linha 1953, podendo entrar como fatia dela (`app/docs/BACKLOG.md:1953`).
+- **Lei:** existem autoridade de visibilidade e escopo (`app/colaboradores/queries.py:78-86`; `app/colaboradores/mixins.py:238-259`).
+- **Arquivos da cura:** `app/ponto/views.py` e os leitores de escopo existentes.
+
+### 5. Linha 1705 — [nome]-HE-NAO-POR-MINUTO
+
+- **Defeito:** a Gestão de HE lê a decisão por colaborador e dia, descartando os minutos abrangidos pela decisão anterior (`app/ponto/services/gestao_he.py:92-108,302-310`; `app/ponto/models.py:1356-1358`).
+- **Alcance:** um colaborador documentado. Frota [nao verificado]. Cruzar decisões vigentes do admin com minutos novos acima do limite (`app/docs/BACKLOG.md:1705`).
+- **Saída simples:** sim, reavaliar a necessidade de decisão na origem da Gestão de HE.
+- **Mesma classe:** a recusa do sistema já recebeu tratamento equivalente (`app/docs/RELATO.md:5672`).
+- **Lei:** respondida. Minutos novos acima do limite voltam ao DP, com dinheiro igual (`app/docs/CORTES.md:480`).
+- **Arquivos da cura:** `app/ponto/services/gestao_he.py` e seus leitores de tela.
+
+### 6. Linha 2176 — MESA-BOTOES-CEGOS-SEM-TRATADOR
+
+- **Defeito:** dois botões enviam ações que o tratador do POST desconhece, resultando em “Nada a fazer” (`app/templates/chamados/partials/modal_fio.html:188-204`; `app/chamados/services/fio.py:818,1019`).
+- **Alcance:** um chamado documentado. Frota [nao verificado]. Contar colaboradores com perguntas não respondidas pelo predicado `pergunta_cega` (`app/docs/BACKLOG.md:2176`; `app/chamados/templatetags/chamados_extras.py:6-11`).
+- **Saída simples:** sim, retirar os botões sem ação.
+- **Mesma classe:** formulário oferecido sem porta efetiva também aparece na linha 2230 (`app/docs/BACKLOG.md:2230`).
+- **Lei:** sem ação, sem botão (`app/docs/LEIS-UI.md:40-41`). Para restaurar a ação de apagar, falta conferir sua compatibilidade com a preservação dos fatos (`app/docs/BACKLOG.md:1256`).
+- **Arquivos da cura:** `app/templates/chamados/partials/modal_fio.html`, `app/chamados/services/fio.py`.
+
+### 7. Linha 2521 — LOGIN-PUBLICO-HERDA-SESSAO
+
+- **Defeito:** os dois endpoints públicos de login herdam `SessionAuthentication`, possibilitando recusa CSRF quando há cookie de sessão (`app/api/views.py:208-210`; `app/api/views_core.py:192-194`; `app/config/settings/base.py:34-40`).
+- **Alcance:** [nao verificado]. Contar usuários distintos com tentativas de login recusadas por CSRF, caso essas recusas estejam persistidas em auditoria. Registro dessas recusas no banco [nao verificado].
+- **Saída simples:** sim, definir a autenticação dos endpoints públicos de acordo com sua finalidade.
+- **Mesma classe:** correção equivalente [nao verificado]. O bug está registrado e permanece nas duas portas (`app/docs/BACKLOG.md:2521`).
+- **Lei:** registro do defeito em `app/docs/PROMPTS.md:2399`. Corte específico de autenticação [nao verificado].
+- **Arquivos da cura:** `app/api/views.py`, `app/api/views_core.py`.
+
+### 8. Linha 1699 — RETRATO-PDF-HORA-DA-GERACAO
+
+- **Defeito:** o leitor conhece a hora da lavra, mas o PDF omite esse instante e imprime a hora da geração do documento (`app/folha/views_retrato.py:194-205,243,431-439,477-483`; `app/relatorios/pdf_base.py:70-74,145-151`).
+- **Alcance:** um colaborador documentado. Frota [nao verificado]. Comparar retratos com fechamentos alterados posteriormente à lavra (`app/docs/BACKLOG.md:1699`).
+- **Saída simples:** sim, imprimir a hora da foto no PDF.
+- **Mesma classe:** o frescor já é tratado na tela (`app/folha/views_retrato.py:205-212`).
+- **Lei:** a testemunha lê a autoridade e informa o instante dela (`app/docs/BACKLOG.md:1698-1699`).
+- **Arquivo da cura:** `app/folha/views_retrato.py`.
+
+## Contagem dos demais
+
+Os números abaixo são referências às linhas de `app/docs/BACKLOG.md`, sem repetição.
+
+| Grupo descartado | Linhas |
+|---|---:|
+| Instrumento, selo, pista, cron, hook, medida, limpeza técnica, conduta ou registro de aval | 141 |
+| Pousados, absorvidos ou mesma classe de candidata selecionada (`1712, 1730, 1735, 1872, 2093, 2120, 2127, 2185, 2231, 2250, 2563, 2585, 2623, 2664, 2682`) | 15 |
+| Dependência, espera de corte, `!`, app nativo ou condição prévia obrigatória | 84 |
+| Cadastro, evolução, lista do admin, aviso ou alcance zero (`app/docs/RELATO.md:1153-1155`, entre outros) | 26 |
+| Código ou nexo do defeito ainda [nao verificado] | 42 |
+| Candidatas confirmadas fora do limite de oito (`1854, 1966, 2198, 2293, 2488`) | 5 |
+| **Selecionadas** | **8** |
+| **Total do anexo** | **321** |
+
+**Limite da leitura:** a classificação do BACKLOG abrangeu as 321 linhas. O trecho intermediário da linha 2624 ficou truncado. O código dos descartados não recebeu verificação individual exaustiva. O hash fornecido pelo usuário ficou [nao verificado] por ausência de metadados Git na cópia.
+
+## 19/12 17:27 · sessao dd3d07ecf2b1 · - · - · origem=Ronald (tmux)
+
+**3 candidatos confirmados em 136 linhas.**
+
+- **1142 — P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO.** Confirmação sem justificativa humana permanece possível (`app/chamados/services/validacao.py:705`, `:795`, `:809`, `:872`). Correção simples na origem, amparada pela L-007 e pelo aval de 30/10 (`app/docs/LEIS.md:65`, `app/docs/PROMPTS.md:1692`). Número afetado [não verificado]. A trilha impede reconstruir as confirmações históricas (`app/docs/RELATO.md:11707`). O317, antiga dependência, encerrou sua segunda fatia (`app/docs/RELATO.md:11683`).
+- **1128 — GRADE-FOLGA-GERADOR.** O gerador consulta folgas exclusivamente do vínculo (`app/escala/models.py:1431`, `:1436`, `:1460`), gravando o resultado (`app/ponto/portas/celula.py:341`, `:1465`). O juiz existente estabelece que folga manual pertence à pessoa (`app/ponto/precedencia.py:226`, `:244`, `:255`; `app/docs/CORTES.md:567`). Cura na origem para futuras, passado exige `!` (`app/docs/BACKLOG.md:1128`). Impacto [não verificado].
+- **1159 — FOLGA-TRABALHADA-RESOLVE.** O botão exclui `folga_trabalhada` e o serviço recusa o veredito em dia que não seja trabalho (`app/colaboradores/services/calendario.py:93`, `:96`; `app/ponto/services/veredito_celula.py:400`). O aval já determina a correção humana por `flip_tipo` (`app/docs/PROMPTS.md:1666`). Caso nominal col502 em `app/docs/BACKLOG.md:1159`, total [não verificado].
+
+**Contagem consolidada do trecho 954–1160 do anexo**
+
+- Instrumento, selo, cron, pista, registro técnico: 53.
+- Medida, caso sem dano demonstrado ou ato futuro: 16.
+- Pousado, absorvido ou já feito: 21.
+- Espera de lei, aval ou `!`: 7.
+- Dependência de obra aberta: 20.
+- App: 1.
+- Candidatos selecionados: 3.
+- Residual sem confirmação individual: 15.
+
+**Total: 136.** Os residuais são `BACKLOG.md:1001,1002,1004,1008,1039,1077,1080,1082,1085,1086,1096,1102,1132,1140,1144`. Não concluí a verificação integral de seus fluxos de produção.
 
 ## 19/12 17:26 · sessao ea42827f4179 · FILA-LIVRE · leitura · origem=Code
 
@@ -1199,194 +1317,4 @@ LEI-AKITA: origem=app/ponto/services/fechamento_lista.py::montar_resumos e app/f
 
 **Validação pendente do Code e do opus verificador.** Suíte, RED e morte comportamental dos mutantes [nao verificado]. [nao verificado]
 
-## 19/12 17:04 · sessao cca23e99b44a · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code verifica RED, mutantes e suite; opus verifica diff | onde: app/colaboradores/services/drawer.py:73
-
-**Entrega:** [diff integral](/tmp/tmp.TeSUe10DpG/vinculo-de-hoje-fora-do-censo.diff) e [r.md](/tmp/tmp.TeSUe10DpG/r.md).
-
-Sintaxe conferida com `py_compile`, `git diff --check` aprovado e três patches mutantes aplicáveis pelo `git apply --check`. Execução da suíte, REDs e morte dos mutantes [nao verificado]. [nao verificado]
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Janela inteira consultada em lote e grade iniciada pelo primeiro dia com dono. `app/colaboradores/services/drawer.py:64-75,130` |
-| D2 | Janela sem dono fica sem calendário e sem aviso. `app/colaboradores/services/drawer.py:124-128` |
-| D3 | Removidos o ramo invertido e seu mock. `app/colaboradores/services/drawer.py:124-137`, `app/colaboradores/tests/test_drawer_caracterizacao.py:74-97` |
-| D4 | Posto da batida pelo dia do turno, com precedência da substituição. `app/colaboradores/services/drawer.py:50-92` |
-| D5 | Carga única de vínculos reutilizada. Teste fixa a janela completa. `app/colaboradores/tests/test_drawer_caracterizacao.py:301-336` |
-| D6 | Quatro testes novos pela porta HTTP. `app/colaboradores/tests/test_drawer_caracterizacao.py:136-200` |
-
-## Testes existentes [nao verificado]
-
-- `test_envelope_e_valores` perde somente o mock da janela invertida. `app/colaboradores/tests/test_drawer_caracterizacao.py:74-97`
-- `test_RED_troca_escala_ouve_a_geradora_do_dia` passa a esperar o calendário histórico. Asserções do posto preservam a verificação da precedência da geradora. `app/colaboradores/tests/test_drawer_caracterizacao.py:232-277`
-- O teste de lote passa a exigir a janela inteira independentemente da vigência ativa. `app/colaboradores/tests/test_drawer_caracterizacao.py:301-336`
-
-## Mutantes
-
-Aplicar separadamente sobre a cura. Todos passaram pela conferência de aplicabilidade. Morte dos mutantes [nao verificado].
-
-**M1 — restaurar o começo pelo vínculo ativo.** Deve falhar `test_RED_troca_escala_grade_comeca_no_vinculo_anterior`, em `data_ini`. `app/colaboradores/tests/test_drawer_caracterizacao.py:145`
-
-```diff
-diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
---- a/app/colaboradores/services/drawer.py
-+++ b/app/colaboradores/services/drawer.py
-@@ -130 +130,2 @@
--        _ini = min(_hoje, min(dia for (_, dia), v in vinculos.items() if v is not None))
-+        from ponto.services.espelho import piso_visual
-+        _ini = max(_ini, piso_visual(colab, _hoje))
-```
-
-**M2 — restaurar o posto de hoje nas batidas.** Devem falhar `test_RED_batidas_antes_e_depois_da_troca_mostram_seus_postos` e `test_RED_janela_sem_dono_sem_calendario_e_batidas_sem_posto`. `app/colaboradores/tests/test_drawer_caracterizacao.py:164-170,197-200`
-
-```diff
-diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
---- a/app/colaboradores/services/drawer.py
-+++ b/app/colaboradores/services/drawer.py
-@@ -85 +85 @@
--            posto_b = vinculo.posto.nome if vinculo else '-'
-+            posto_b = posto_nome or '-'
-```
-
-**M3 — usar o dia civil da batida.** Deve falhar `test_RED_batida_da_madrugada_da_troca_mostra_posto_do_turno`, pois a saída da madrugada receberia o posto novo. `app/colaboradores/tests/test_drawer_caracterizacao.py:172-190`
-
-```diff
-diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
---- a/app/colaboradores/services/drawer.py
-+++ b/app/colaboradores/services/drawer.py
-@@ -80 +80 @@
--        dia = dias_turno.get(b.pk, local.date())
-+        dia = local.date()
-```
-
-LEI-AKITA: origem=app/colaboradores/services/drawer.py::contexto_drawer, testemunha=app/escala/alimentacao.py::vinculos_dos_dias, RED=app/colaboradores/tests/test_drawer_caracterizacao.py, quem-mais-le=app/colaboradores/views.py:3112-3114 e app/templates/colaboradores/partials/_drawer_diagnostico.html:32-54, juizes novos=0, padrao=juiz unico
-
-## 19/12 16:58 · sessao 177eb9f95e0e · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_contract_competencia_lavrada.py:192
-
-**Diff entregue:** [competencia-paga-um-juiz.diff](/tmp/tmp.EVAQZaGFel/competencia-paga-um-juiz.diff).
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Normalizador único, utilizado pelas três guardas e respectivas trilhas. `app/ponto/portas/celula.py:140,175,707,1346,1396` |
-| D2 | Normalização antes da projeção retroativa e da preparação da reversão. Mínimo de dez caracteres preservado na porta exportada. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:64`, `app/ponto/management/commands/aplicar_col900.py:150`, `app/ponto/portas/regen_exportada.py:102` |
-| D3 | Autoridade da lavra, assinaturas, defaults e mensagens preservados. `app/ponto/portas/celula.py:145,254,669,717,1311,1353` |
-| D4 | Selos das três guardas, dos comandos e do motivo normalizado na trilha. `app/ponto/tests/test_contract_competencia_lavrada.py:192,201,216,228,263,282,296,337` |
-| D5 | Bordas de 21/07 e 20/08 cobertas. O colaborador sem holerite precede o regenerado tanto por nome quanto por PK. `app/ponto/tests/test_contract_competencia_lavrada.py:38,174,195,198` |
-| D6 | Asserções existentes preservadas. A montagem do selo sem banco da reversão passou a carregar o normalizador real, ajuste adicional aos cinco arquivos inicialmente enumerados. `app/ponto/tests/test_reverter_exportada_sem_banco.py:31,167,511,537` |
-
-## Censo
-
-**Zero leitores testando `apesar_da_lavra` cru antes da guarda.**
-
-- Regeneração, edição e reversão normalizam na entrada. `app/ponto/portas/celula.py:175,707,1346`.
-- Os comandos normalizam antes de decidir a projeção ou preparar a trilha. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:64,83,86`, `app/ponto/management/commands/aplicar_col900.py:150,170`.
-- A trilha composta da troca também recebe o texto normalizado. `app/ponto/portas/celula.py:907,933`.
-- Os demais escritores repassam o motivo à porta responsável. `app/escala/folgas.py:395,401`, `app/escala/services/propositor.py:769`, `app/ponto/services/cadastro_futuro.py:65`, `app/ponto/management/commands/diff_col900.py:76`.
-
-## Mutantes
-
-Os sete blocos foram conferidos individualmente com `git apply --check --recount --unidiff-zero`. As falhas abaixo são os REDs esperados **[nao verificado]**.
-
-### M1 — regeneração sem normalização
-
-Deve falhar `test_MORDE_regeneracao_motivo_em_branco_barra`, pela regeneração indevida do dia. `app/ponto/tests/test_contract_competencia_lavrada.py:192`.
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -175 +174,0 @@
--    apesar_da_lavra = normalizar_motivo_lavra(apesar_da_lavra)
-```
-
-### M2 — edição sem normalização
-
-Deve falhar `test_MORDE_edicao_motivo_em_branco_barra`, pelo retorno de edição em lugar de `barrada`. `app/ponto/tests/test_contract_competencia_lavrada.py:201`.
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -707 +706,0 @@
--    apesar_da_lavra = normalizar_motivo_lavra(apesar_da_lavra)
-```
-
-### M3 — reversão sem normalização
-
-Deve falhar `test_MORDE_reversao_motivo_em_branco_barra`, pela reposição indevida do DNA anterior. `app/ponto/tests/test_contract_competencia_lavrada.py:216`.
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1346 +1345,0 @@
--    apesar_da_lavra = normalizar_motivo_lavra(apesar_da_lavra)
-```
-
-### M4 — corretor retroativo sem normalização
-
-Deve falhar `test_MORDE_comando_retroativo_motivo_em_branco_barra`, pelo anúncio indevido de abertura. A proteção da célula pela porta continua efetiva, mas a projeção mente. Portanto, o mutante tem efeito observável. `app/ponto/tests/test_contract_competencia_lavrada.py:228,246`.
-
-```diff
-diff --git a/app/colaboradores/management/commands/corrigir_escala_retroativa.py b/app/colaboradores/management/commands/corrigir_escala_retroativa.py
---- a/app/colaboradores/management/commands/corrigir_escala_retroativa.py
-+++ b/app/colaboradores/management/commands/corrigir_escala_retroativa.py
-@@ -64 +63,0 @@
--        o['apesar_da_lavra'] = normalizar_motivo_lavra(o.get('apesar_da_lavra'))
-```
-
-### M5 — comando de reversão sem normalização
-
-Deve falhar `test_MORDE_comando_reversao_motivo_em_branco_barra_sem_preparar_trilha`, pela chamada indevida a `_preparar_reversao`. A porta ainda barra a escrita, mas a preparação de abertura foi acionada. O mutante tem efeito observável. `app/ponto/tests/test_contract_competencia_lavrada.py:263,278`.
-
-```diff
-diff --git a/app/ponto/management/commands/aplicar_col900.py b/app/ponto/management/commands/aplicar_col900.py
---- a/app/ponto/management/commands/aplicar_col900.py
-+++ b/app/ponto/management/commands/aplicar_col900.py
-@@ -150 +149,0 @@
--            o['apesar_da_lavra'] = normalizar_motivo_lavra(o['apesar_da_lavra'])
-```
-
-### M6 — fronteiras estritas
-
-Devem falhar `test_MORDE_regeneracao_barra_primeiro_dia_da_competencia` e `test_MORDE_regeneracao_barra_ultimo_dia_da_competencia`, pela passagem indevida nas duas bordas. `app/ponto/tests/test_contract_competencia_lavrada.py:195,198`.
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -342 +342 @@
--            if any(a <= d <= z for a, z, _m, _a in _exp):
-+            if any(a < d < z for a, z, _m, _a in _exp):
-```
-
-### M7 — consulta ao colaborador errado
-
-Deve falhar `test_MORDE_sem_motivo_a_guarda_NAO_cede`, pois o primeiro colaborador da empresa está sem holerite publicado. `app/ponto/tests/test_contract_competencia_lavrada.py:38,313`.
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -257 +257,2 @@
--        _exp = _competencias_exportadas(_empresa_do_colab(ec.colaborador_id), colaborador_id=ec.colaborador_id)
-+        _exp = _competencias_exportadas(_empresa_do_colab(ec.colaborador_id),
-+                                          colaborador_id=ec.colaborador.empresa.colaboradores.order_by('pk').first().pk)
-```
-
-## Prova executada
-
-- `python3 -m py_compile` — rc 0 nos seis arquivos alterados.
-- `git diff --check` — rc 0.
-- Aplicabilidade dos sete mutantes — conferida por `git apply --check`.
-
-Suite, RED e morte dos mutantes reservados à certificação pelo Code **[nao verificado]**. [nao verificado]
-
-_5123 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5125 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
