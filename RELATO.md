@@ -906,6 +906,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:01 PUXA PISTA-PESO -> B3-SOLTA-INSTAVEL: a volta de toda obra que toca bin/ depende desse selo dentro do teto; volta_c8 armada, larga depois do pouso da B3 e da volta_a10 da ESMERIL
 - 01:03 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_f4k/r.rc (01:02 rc=0): 1 bloqueio (eram 3), a lista julga pelo vinculo gravado na foto e nao pelo que responde pelo dia; construtor_f4l cura os dois leitores da classe pelo vinculo_do_dia
 - 01:06 colhido APP-MENSAGENS-MSG-0 recorte_c5b/r.rc (01:05 rc=0): 11/11 mortos; com a c5, controle 306 OK e nenhum vivo; juncao 985ebbf36 sobre o comboio em volta_j1, que abre verificador e inteira juntos
+- 01:09 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_f20/r.rc (01:08 rc=0): so testes; f20 b85322ed8, juncao 5db2f1f28 sobre o comboio; volta_j1 e recorte_f20 juntos, depois verificador e inteira
+- 01:10 colhido B3-SOLTA-INSTAVEL volta_p9/r.rc (01:09 rc=71): sem veredito; o vermelho da p8b sumiu e test_b3_solta_sozinho.sh passou no teto de 300 s com carga de 6 a 19; parou no teto de 420 s do test_censo_antes_da_vaga.sh, que a p9 nao toca (igual ao da main)
+- 01:10 B3-SOLTA-INSTAVEL volta_p9b: nova tentativa da mesma arvore 382022dc4, causa = teto do selo do censo; teto e assercao intocados; verif_p9, mutantes_p9 e inteira_p9 nao abriram na p9 (rc arquivado em r_rc_da_volta_p9.txt) e abrem com a p9b verde
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
