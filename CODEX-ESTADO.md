@@ -1,7 +1,685 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:51** · publicado em **19/12/2026 17:52** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:54** · publicado em **19/12/2026 17:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:54 · sessao ef5cd65c11c4 · GRADE-FOLGA-GERADOR · leitura · origem=Code
+
+RESUMO: achado | proximo: medir divergencia e aprovar alcance da fase; construir cura no gerador | onde: app/escala/models.py:1436
+
+## 1. Como o gerador decide
+
+`EscalaColaborador.eh_dia_trabalho_calculado` devolve `True` (trabalho), `False` (folga) ou `None` (indeterminado). Seu universo de FolgaDia é o próprio vínculo. `app/escala/models.py:1399-1438`
+
+A decisão segue esta ordem:
+
+- Mês sem foto e com âncora válida: aplica o ciclo 12x36 ou 24x48. `app/escala/models.py:1439-1445`
+- Data presente na foto: folga. `app/escala/models.py:1459-1467`
+- Fora da foto: aplica o template. Quando este devolve `None`, usa a paridade da foto mais próxima. `app/escala/models.py:1468-1514`
+- Feriado aplicável pode transformar trabalho em folga. `app/escala/models.py:1515-1521`
+
+O juiz tem outro universo. `folgas_lancadas_do_periodo` carrega todas as candidatas da **pessoa**, ordenadas por PK, em uma consulta. `folga_lancada_do_dia` escolhe a primeira válida. A manual vale independentemente do vínculo de origem. A de calendário exige o vínculo do dia. `app/ponto/precedencia.py:226-271`
+
+### Divergência
+
+| Entrada | Gerador | Juiz da folga |
+|---|---|---|
+| Manual no próprio vínculo | Folga | Aceita |
+| Manual no vínculo velho, novo prevê trabalho | Trabalho | Aceita |
+| Manual no vínculo velho, novo sem fase | `None` | Aceita |
+| Manual no vínculo velho, novo já prevê folga | Folga pelo ciclo | Aceita a folga explícita |
+| Calendário do velho, novo prevê trabalho | Trabalho | Rejeita |
+
+Fundamento da tabela: `app/escala/models.py:1430-1521`; `app/ponto/precedencia.py:244-271`.
+
+A divergência também chega à precedência, que pode declarar a faixa `folga` enquanto `era_dia_previsto=True` pela célula gravada. `app/ponto/precedencia.py:424-436,468-496`
+
+### Todos os chamadores diretos de produção
+
+| Arquivo:linha | Finalidade |
+|---|---|
+| `app/escala/models.py:1243` | Leitor quando falta resposta da célula |
+| `app/ponto/portas/celula.py:341` | Regeneração formal |
+| `app/ponto/portas/celula.py:1465` | Geração periódica |
+| `app/ponto/precedencia.py:434` | Previsão sem resposta gravada |
+| `app/escala/folgas.py:741` | Prévia do Plano de Folgas |
+| `app/ponto/services/vigia_cadastro_futuro.py:85` | Vigia de divergência futura |
+| `app/ponto/management/commands/censo_col900.py:115` | Censo de DNA |
+| `app/ponto/management/commands/tripwire_celulas.py:27` | Comparação com cadastro |
+| `app/colaboradores/management/commands/corrigir_escala_retroativa.py:120` | Simulação retroativa |
+
+## 2. Estado da obra
+
+**GRADE-FOLGA-GERADOR continua viva.** A linha atual do BACKLOG corresponde ao anexo. A consulta própria permanece na ALLOWLIST e sua retirada exige a cura simultânea. `app/docs/BACKLOG.md:1128`; `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:160-162,177-181`
+
+GRADE-FOLGA-JUIZ consta como pousada em `6f583cbc2`. `app/docs/BACKLOG.md:986`; `app/docs/RELATO-ARQUIVO.md:55015-55017`
+
+O que pousou: [nao verificado]
+
+- Juiz, carregador, registro da autoridade e catraca. `app/ponto/precedencia.py:226-271`; `app/core/juizes.py:208-212`
+- Grade, precedência, declaração do dia e rejulgamento consultam a mesma autoridade. `app/escala/utils.py:1228-1250`; `app/ponto/precedencia.py:424,595`; `app/ponto/services/declarar_dia.py:69-75`; `app/ponto/management/commands/rejulgar_ausencia_em_folga.py:51-65`
+- Guarda de fechamento pela premissa regularizada. `app/chamados/models.py:810-858`
+- Vigia de fase destinado à obra FASE-CONFLITANTE-VINCULO-DO-DIA. Publicação de `eh_trabalho` destinada à E4-CALENDARIO. C5 fechada sem intervenção. `app/docs/BACKLOG.md:986-987,1011,1127`
+
+O corte vinculante é GRADE-FOLGA-JUIZ de 31/10, que atribui a folga manual à pessoa e a de calendário ao vínculo. `app/docs/CORTES.md:567`
+
+## 3. Censo fechado de FolgaDia
+
+### Escritores diretos
+
+| Escritor | Vínculo gravado |
+|---|---|
+| `_gerar_foto_folgas_no_ato` | EC recebido. Materializa calendário, preservando manuais. `app/escala/folgas.py:179-235` |
+| `lancar_folga` | EC recebido. Cria manual após veto de precedência. `app/escala/folgas.py:318-362` |
+| `_foto_do_dia` | EC recebido. Cria, altera, converte em manual ou exclui. Usado por `alterar_folga` e pelo lote. `app/escala/folgas.py:364-385,422-472` |
+| `reparentar_folga` | EC escolhido pelo juiz do vínculo, se a origem deixou de cobrir o dia e o destino está desocupado. `app/escala/folgas.py:520-576` |
+
+Entradas desses escritores:
+
+- Plano de Folgas: vínculo informado e cobertura da data. `app/escala/views_plano_folgas.py:146-175,209-250`
+- Declaração e aceite: vínculo do dia. `app/ponto/services/declarar_dia.py:56-58,179-194`; `app/chamados/services/validacao.py:541-596`
+- Cadastro, edição e materialização de calendário. `app/colaboradores/services/vinculo.py:180-195,313-329,478-499`; `app/escala/folgas.py:620-690`; `app/escala/management/commands/lavrar_foto_folgas.py:170`
+- Signal de vigência e comando de reparentamento. `app/escala/signals.py:185-207`; `app/escala/management/commands/reparentar_folgas.py:19-37`
+
+### Leitores diretos
+
+| Família | Sítios |
+|---|---|
+| Cálculo e defeito mensal | `app/escala/models.py:1396,1436,1460,1506-1511` |
+| Carga de foto | `app/escala/alimentacao.py:83-107` |
+| Plano e prévia | `app/escala/views_plano_folgas.py:76-99`; `app/escala/folgas.py:713-775` |
+| Reconciliação de calendário e insumos dos escritores | `app/escala/folgas.py:94-122,194-213,348-381,546-585` |
+| Vigia, diagnóstico e relatório de limbo | `app/escala/services/fase_conflitante.py:65-86`; `app/ponto/services/diagnostico_escala.py:89-104`; `app/relatorios/furos.py:78-108` |
+| Juiz | `app/ponto/precedencia.py:226-271` |
+| Auditor C5, ainda com regra própria | `app/chamados/management/commands/auditar_invariantes_chamados.py:1547-1586` |
+
+Os consumidores indiretos incluem grade, calendário, API, painel, espelho e leitores da célula. `app/escala/utils.py:1240-1249,1554-1565`; `app/colaboradores/services/calendario.py:633-652`; `app/api/views.py:1525`; `app/core/services/painel_op.py:118`; `app/ponto/services/espelho.py:1103`
+
+### Ciclo de vida do vínculo
+
+- **Troca e correção por `save()`:** o signal tenta reparentar a manual. A migração pode conservar a foto antiga se o destino estiver ocupado ou indefinido. `app/colaboradores/services/vinculo.py:230-329,1002-1019`; `app/escala/signals.py:185-207`; `app/escala/folgas.py:546-575`
+- **Encerramento individual:** alteração de datas por `save()` aciona o signal. `app/colaboradores/services/vinculo.py:854-881`
+- **Fechamento em lote e reabertura por `update()`:** regeneram futuras, sem acionar o signal de reparentamento. Reativação exclusiva de `ativa` também escapa dele. `app/colaboradores/services/vinculo.py:669-694,758-781`; `app/escala/signals.py:196-204`
+- **Exclusão:** CASCADE elimina as FolgaDia do vínculo. Exclusão do calendário usa SET_NULL, deixando a foto com a proveniência que o juiz interpreta como manual. `app/escala/models.py:1740-1763`; `app/ponto/precedencia.py:269-271`
+
+Logo, a migração física da foto é insuficiente como garantia de respeito à folga pessoal. `app/escala/folgas.py:546-560`; `app/escala/models.py:1436-1438`
+
+## 4. Matriz pela regra
+
+| Caso | Resposta esperada pela lei, anterior ao código | Código atual |
+|---|---|---|
+| Manual do velho em dia do novo | Folga. `app/docs/CORTES.md:567` | Gerador pode produzir trabalho ou `None`. `app/escala/models.py:1430-1521` |
+| Folga e contrafolga em vínculos diferentes | Decisão humana expressa mais recente prevalece. `app/docs/CORTES.md:718` | FolgaDia registra presença de folga. Retirada exclui a linha do EC informado. A precedência ainda aceita a manual sobrevivente. `app/escala/folgas.py:364-385`; `app/ponto/precedencia.py:424,468` |
+| Template × manual | Manual complementa o ciclo. Calendário pertence ao vínculo. `app/docs/LEIS.md:74`; `app/docs/CORTES.md:567` | Correto para a foto própria. Falha para manual de outro vínculo. `app/escala/models.py:1430-1471` |
+| Competência exportada | Correção deliberada pela porta, preservando TXT anterior, trilha e guardas explícitas. `app/docs/LEIS.md:127,160-161`; `app/docs/CORTES.md:716,718` | Regeneração ordinária tem guarda. O fato novo motivado segue a exceção formal. `app/ponto/portas/celula.py:243-251,336-340` |
+| Célula editada por humano | Preservar na geração automática. Novo ato humano confirmado pode corrigir. `app/docs/LEIS.md:71`; `app/docs/CORTES.md:718` | Gerador pula editada. `app/ponto/portas/celula.py:349,1474-1475` |
+| Dois vínculos no mesmo dia | Juiz escolhe o vínculo do dia. Folga manual da pessoa continua válida. `app/docs/CORTES.md:490,493,567` | Juíza usa carimbo dentro da vigência ou desempata pela vigência. A geração de célula ausente ainda itera ECs, podendo criar pelo primeiro ativo elegível. `app/escala/alimentacao.py:281-298`; `app/ponto/portas/celula.py:1460-1473` |
+
+## 5. Desenho mínimo
+
+**Proposta de desenho, sujeita à pergunta de fase do item 8.**
+
+O ponto da intervenção é `app/escala/models.py:1436-1438`:
+
+```python
+_tem_foto_mes = FolgaDia.objects.filter(
+    escala_colaborador=self,
+    data__year=data.year, data__month=data.month).exists()
+```
+
+E a segunda decisão própria em `app/escala/models.py:1459-1460`:
+
+```python
+_na_foto = (data in _datas_folga if _datas_folga is not None
+            else FolgaDia.objects.filter(
+                escala_colaborador=self, data=data).exists())
+```
+
+Introduzir alimentação `folgas_lancadas` por pessoa na assinatura de `app/escala/models.py:1399`, consultando antes da aritmética:
+
+```python
+from ponto.precedencia import (
+    folga_lancada_do_dia, folgas_lancadas_do_periodo,
+)
+
+if folgas_lancadas is None:
+    folgas_lancadas = folgas_lancadas_do_periodo(
+        self.colaborador_id, data, data,
+    )
+if folga_lancada_do_dia(folgas_lancadas.get(data), self):
+    return False
+```
+
+A autoridade reutilizada está em `app/ponto/precedencia.py:226-271`.
+
+Completar o desenho:
+
+- Transferir as consultas de foto própria e referência de fase para a alimentação existente, preservando suas janelas e a referência mais próxima, inclusive entre meses. `app/escala/alimentacao.py:83-107`; `app/escala/models.py:1501-1514`
+- Alimentar os laços do gerador, regenerador e vigia por pessoa e período. Reaproveitar a carga da precedência. `app/ponto/portas/celula.py:341,1465`; `app/ponto/services/vigia_cadastro_futuro.py:85`; `app/ponto/precedencia.py:353,434`
+- Projetar também as candidatas na prévia do Plano, incluindo acréscimos e retiradas simulados. Hoje `posteriores` representa uma hipótese ainda em memória. `app/escala/folgas.py:725-741`
+- Retirar a entrada do gerador na ALLOWLIST quando desaparecerem seus filtros diretos. `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:160-181`
+
+**Import circular.** O import local é viável pela estrutura atual. A precedência importa FolgaDia localmente e seu juiz é puro, sem chamada de volta ao gerador. `app/ponto/precedencia.py:41-43,236,244-271`. Import executado [nao verificado].
+
+**Custo.** Atualmente há uma consulta de existência mensal, outra de presença na data e até duas de referência de fase por dia. Com a alimentação proposta, uma consulta de candidatas por pessoa/período e uma carga de fase por lote, com zero consultas FolgaDia dentro do laço diário. `app/escala/models.py:1436-1438,1459-1460,1506-1511`; `app/ponto/precedencia.py:226-251`; `app/escala/alimentacao.py:83-107`
+
+**Passivo.** A mudança de cálculo atua nas próximas gerações ou regenerações. O cron pula células futuras existentes. Uma regeneração formal modifica `trabalha`, DNA e trilha. `app/ponto/portas/celula.py:349-365,1487-1491`. A medida do passivo futuro deve usar `alcance_celulas_geradas`, sem apply. `app/ponto/services/cadastro_futuro.py:8-34`; `app/docs/BACKLOG.md:1128`
+
+## 6. Arquivos comuns com obras em voo
+
+| Obra | Interseção documentada |
+|---|---|
+| INTERVALO-PRE-ASSINALADO-CONTRATO | `app/ponto/portas/celula.py` e `app/escala/models.py`. Interseção histórica registrada. F18 em curso. `app/docs/RELATO.md:10925,4012-4013`; `app/docs/BACKLOG.md:2923` |
+| DIA-DA-BATIDA-JUIZ-UNICO | Recebeu MOTOR-LE-O-TURNO como fatia. Deve respeitar a separação de arquivos da INTERVALO. `app/docs/BACKLOG.md:1929,2553` |
+| O10-D-PERMUTA-RECIPROCA | Porta de célula publicada, fatia de tela aberta. `app/docs/BACKLOG.md:2805` |
+
+O317, FOLHA-ONLINE, PREVISTO-ZERADO e LASTRO constam encerradas ou pousadas. `app/docs/BACKLOG.md:1813,2633,1536,2269`
+
+A lista exata dos arquivos modificados pelas cópias em voo, inclusive eventual interseção atual em `app/ponto/precedencia.py`, está [nao verificado].
+
+## 7. Consulta exata de contagem
+
+Usa a competência de cada empresa, pelo corte cadastrado, e o futuro estrito já gerado. `app/ponto/janelas.py:25-69`; `app/ponto/services/cadastro_futuro.py:8-34`
+
+Mede a divergência no mesmo vínculo escolhido pelo juiz, usando o gerador real e o juiz real. Conta separadamente a perda do fato explícito, a mudança de `trabalha` pela intervenção pontual e a célula gravada divergente. `app/escala/alimentacao.py:345-370`; `app/escala/models.py:1399-1521`; `app/ponto/precedencia.py:226-271`
+
+Código para Django shell, no contexto do banco/schema que se deseja medir. A transação somente leitura segue o padrão existente em `app/chamados/management/commands/medir_passivo_slot_celula.py:184`. Execução e resultados [nao verificado].
+
+```python
+from collections import defaultdict
+from datetime import date
+from django.db import connection, transaction
+from colaboradores.models import Empresa
+from escala.models import FolgaDia
+from escala.alimentacao import (
+    celulas_do_periodo, vinculos_dos_dias,
+    vinculo_cobre_a_data,
+)
+from ponto.janelas import janela_fechamento
+from ponto.precedencia import (
+    folgas_lancadas_do_periodo, folga_lancada_do_dia,
+)
+from ponto.services.cadastro_futuro import alcance_celulas_geradas
+
+HOJE = date(2026, 12, 19)
+
+def pares_folga(qs):
+    return set(qs.order_by().values_list(
+        "escala_colaborador__colaborador_id", "data"
+    ).distinct())
+
+def pares_competencia(mes, ano):
+    pares = set()
+    for empresa in Empresa.objects.all():
+        ini, fim = janela_fechamento(mes, ano, empresa)
+        pares.update(pares_folga(FolgaDia.objects.filter(
+            escala_colaborador__colaborador__empresa=empresa,
+            data__range=(ini, fim),
+        )))
+    return pares
+
+def medir(pares):
+    r = {k: set() for k in (
+        "fato_perdido",
+        "mudaria_trabalha",
+        "gravada_contra_folga",
+        "passivo_do_delta",
+        "editada_trabalho",
+        "sem_vinculo_comparavel",
+    )}
+    donos = vinculos_dos_dias(pares)
+    grupos = defaultdict(set)
+    for cid, d in pares:
+        grupos[cid].add(d)
+
+    for cid, dias in grupos.items():
+        ini, fim = min(dias), max(dias)
+        foto = folgas_lancadas_do_periodo(cid, ini, fim)
+        celulas = celulas_do_periodo([cid], ini, fim)
+
+        for d in dias:
+            par = (cid, d)
+            ec = donos[par]
+            candidatas = foto.get(d, [])
+            if folga_lancada_do_dia(candidatas, ec) is None:
+                continue
+
+            cel = celulas.get(par)
+            gravada = (
+                cel is not None and cel.origem == "gerada"
+                and cel.trabalha is not False
+            )
+            if gravada:
+                r["gravada_contra_folga"].add(par)
+            if (cel is not None and cel.origem == "editada"
+                    and cel.trabalha is True):
+                r["editada_trabalho"].add(par)
+
+            if ec is None or not vinculo_cobre_a_data(ec, d):
+                r["sem_vinculo_comparavel"].add(par)
+                continue
+
+            if not any(f.escala_colaborador_id == ec.pk
+                       for f in candidatas):
+                r["fato_perdido"].add(par)
+
+            if ec.eh_dia_trabalho_calculado(d) is not False:
+                r["mudaria_trabalha"].add(par)
+                if gravada:
+                    r["passivo_do_delta"].add(par)
+
+    return {
+        k: {"pessoas": len({cid for cid, d in v}), "dias": len(v)}
+        for k, v in r.items()
+    }
+
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+        )
+
+    for mes in (11, 12):
+        print(mes, 2026, medir(pares_competencia(mes, 2026)))
+
+    gravadas = set(
+        alcance_celulas_geradas(hoje=HOJE).order_by()
+        .values_list("colaborador_id", "data")
+    )
+    candidatas = pares_folga(FolgaDia.objects.filter(data__gt=HOJE))
+    print("futuro_gravado", medir(gravadas & candidatas))
+```
+
+O contador principal é `mudaria_trabalha`. `passivo_do_delta` mede as células geradas já gravadas atingidas pela mesma cura pontual. A extrapolação de fase exigiria outro contrafactual. `app/escala/models.py:1459-1514`; `app/ponto/precedencia.py:244-271`
+
+## 8. Perguntas de lei remanescentes
+
+**Duas perguntas, sendo a segunda condicional.**
+
+**1. A folga manual de outro vínculo vale também como referência de fase dos demais dias do novo 12x36/24x48?**
+
+| Candidata lida | Limite da resposta |
+|---|---|
+| L-022, `app/docs/LEIS.md:73` | Define paridade da foto, sem tratar sua transferência entre vínculos. |
+| L-023, `app/docs/LEIS.md:74` | Define complementação do ciclo, sem definir proveniência da referência de fase. |
+| `app/docs/CORTES.md:490,493,567` | Decide vínculo do dia e validade da folga naquela data. |
+| `app/docs/CORTES.md:660,716,718` | Decide correção pontual e precedência entre atos humanos. |
+
+A escolha entre correção pontual e transferência de fase pode alterar dias vizinhos. [nao verificado]
+
+**2. Retirar folga no vínculo novo revoga a folga manual que continua materializada no velho?**
+
+- `app/docs/CORTES.md:567` estabelece que a manual sobrevive à troca.
+- `app/docs/CORTES.md:716,718` responde a correção expressa do dia e à decisão humana mais recente, deixando aberta a semântica de uma mera retirada em outro vínculo.
+- L-007 e L-020 estabelecem trilha e soberania da célula, sem definir qual foto deve ser excluída. `app/docs/LEIS.md:65,71`
+
+Se contrafolga significa ato humano explícito de trabalho, o corte de dezembro já responde: prevalece a decisão humana mais recente. `app/docs/CORTES.md:718`
+
+**Produção:** o anexo confirma a origem da obra. Quantidade de pessoas, dias, valor financeiro e extensão do passivo atual [nao verificado].
+
+## 19/12 17:53 · sessao 36ce93497e1e · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | proximo: medir alcance das cinco classes e corrigir as portas de escrita primeiro | onde: app/ponto/views.py:3631
+
+As cinco linhas ainda têm fundamento no código da cópia. O alcance atual em produção está [nao verificado]. As consultas abaixo são propostas de leitura, sem execução.
+
+## 1. [nome] — VIEW-EMPRESAS-VISIVEIS
+
+**1. Já faz? Defeito confirmado, com alcance maior que o registro original.**
+
+`feriado_vira_trabalho_view` verifica a permissão `editar_escalas`, mas carrega diretamente o colaborador pelo identificador recebido.
+
+```python
+colab = get_object_or_404(Colaborador, pk=form.cleaned_data['colab'])
+```
+
+Confere a oferta do calendário e chama `editar_dia`, que efetivamente altera a célula. Falta conferir o alcance do usuário e a visibilidade da empresa. (`app/ponto/views.py:3624-3650`, `app/ponto/portas/celula.py:701-788`)
+
+Há duas restrições distintas.
+
+- `empresas_visiveis()` seleciona empresas ativas e exclui o prefixo de CNPJ `11222333`, usado para diagnóstico. A função é global. (`app/colaboradores/queries.py:78-87`)
+- Existe restrição por usuário em `get_colaboradores_visiveis(user)`. Supervisores têm alcance pelas empresas dos setores associados aos seus grupos. Outros perfis têm alcance por posto, pelo próprio colaborador ou acesso amplo. (`app/colaboradores/mixins.py:200-265`, `app/colaboradores/models.py:595-624`)
+
+`tem_acao` verifica a permissão funcional. A supervisão recebe `editar_escalas` na configuração padrão. Portanto, um supervisor pode alcançar pela porta direta um colaborador fora de seu setor. As permissões efetivamente concedidas em produção estão [nao verificado]. (`app/colaboradores/mixins.py:322-362`)
+
+**Censo das portas irmãs encontradas**
+
+| Porta | Situação | Prova |
+|---|---|---|
+| Feriado vira trabalho | Escrita, colaborador por PK direto | `app/ponto/views.py:3624-3650` |
+| Resolver dia | Escrita, colaborador por PK direto | `app/ponto/views.py:3512-3566` |
+| Regularizar | Formulário e escrita, colaborador por PK direto | `app/colaboradores/views.py:3119-3156` |
+| Calendário | Leitura direta | `app/colaboradores/views.py:2082-2117` |
+| Drawer diagnóstico | Já restringe por usuário, falta empresa visível | `app/colaboradores/views.py:3104-3114` |
+| Painéis de fechamento e vínculo | Leitura direta | `app/ponto/views.py:987-1027`, `app/colaboradores/views.py:269-275` |
+| Detalhe geográfico e atos sobre batida | Leitura e escrita por PK direto | `app/ponto/views.py:3420-3468` |
+| Par Relâmpago | Já exige os dois recortes | `app/ponto/services/par_relampago_na_lista.py:382-409` |
+
+O retrato da folha apresenta também seleção explícita de empresa por PK fora de `empresas_visiveis()`. (`app/folha/views_retrato.py:149-166`)
+
+Censo integral de todas as portas do sistema [nao verificado].
+
+**2. Quanto afeta?**
+
+Consulta para contar pessoas e células potencialmente acessíveis fora do alcance de um usuário `u` com `editar_escalas`.
+
+```python
+from colaboradores.models import Colaborador
+from colaboradores.queries import empresas_visiveis
+from colaboradores.mixins import get_colaboradores_visiveis
+from escala.models import CelulaDia
+
+permitidos = get_colaboradores_visiveis(u).filter(
+    empresa__in=empresas_visiveis()
+)
+fora = Colaborador.objects.exclude(pk__in=permitidos.values("pk"))
+dias = CelulaDia.objects.filter(colaborador__in=fora, trabalha=False)
+
+print(fora.count(),
+      dias.values("colaborador_id").distinct().count(),
+      dias.count())
+```
+
+Esse é um teto de exposição para a porta de feriado. A elegibilidade efetiva ainda depende da oferta do calendário e das guardas do escritor. (`app/ponto/views.py:3640-3650`, `app/escala/models.py:1839-1849`)
+
+Para contar alterações registradas nessa porta sobre colaboradores atualmente fora do alcance de `u`
+
+```python
+from core.models import LogAuditoria
+
+atos = LogAuditoria.objects.filter(
+    usuario=u,
+    acao="editar_dia",
+    modelo="CelulaDia",
+    valor_depois__motivo__startswith="feriado vira dia de trabalho: ",
+    valor_antes__trabalha=False,
+    valor_depois__trabalha=True,
+)
+afetados = CelulaDia.objects.filter(
+    colaborador__in=fora, pk__in=atos.values("objeto_id")
+)
+
+print(afetados.values("colaborador_id").distinct().count(),
+      afetados.values("colaborador_id", "data").distinct().count())
+```
+
+Fontes do registro e seus campos. (`app/ponto/portas/celula.py:761-769`, `app/core/models.py:295-307`)
+
+Alcance histórico do usuário no instante da edição e acessos de leitura já realizados [nao verificado].
+
+**3. Cabe na origem?** Sim, pela validação do alvo na entrada de cada porta. A correção pode reaproveitar os dois querysets existentes. (`app/colaboradores/mixins.py:200-265`, `app/colaboradores/queries.py:78-87`)
+
+**4. Classe já curada ou em outra obra?**
+
+- [nome] permanece registrada. `app/docs/BACKLOG.md:2209`.
+- `UI-EMPRESA-OCULTA-POR-PK` e `ESCOPO-POR-BASE` são trabalhos relacionados. `app/docs/BACKLOG.md:2654,2915`, `app/docs/RELATO.md:9693,8783-8784`.
+- Há molde funcional na porta Par Relâmpago. `app/ponto/services/par_relampago_na_lista.py:382-409`.
+- Leis pertinentes em `app/docs/LEIS.md:60,65,69`. Absorção integral da [nome] em `CORTES.md` [nao verificado].
+
+**5. Desenho mínimo de obra**
+
+Centralizar a seleção do colaborador autorizado em `colaboradores/mixins.py` e aplicá-la nas portas identificadas de `ponto/views.py` e `colaboradores/views.py`. As views leem o queryset autorizado. O escritor `editar_dia` continua responsável pela célula e sua auditoria. (`app/colaboradores/mixins.py:200-265`, `app/ponto/portas/celula.py:701-788`)
+
+**RED proposto:** supervisor da empresa A forja o PK de colaborador da empresa B. Repetir com empresa de diagnóstico e empresa inativa. A porta deve recusar antes de carregar ou alterar o dia. O colaborador autorizado continua passando.
+
+## 2. MESA-BOTOES-CEGOS-SEM-TRATADOR
+
+**1. Já faz? Defeito confirmado nos dois botões.**
+
+| Botão | POST emitido | Destino e resultado |
+|---|---|---|
+| Aplicar correção sugerida | `acao=confirmar_correcao_pergunta`, `chamado_id`, `pergunta_id` | `modal_fio.html:191-197` |
+| Apagar | `acao=apagar_pergunta_cega`, `chamado_id`, `pergunta_id` | `modal_fio.html:198-204` |
+
+Caminho comum, seguindo o POST efetivamente emitido pelos formulários.
+
+1. `app/chamados/urls.py:42` encaminha à view `modal_fio_colaborador`.
+2. `app/chamados/views.py:903-915` valida gestor, carrega colaborador e marca followups lidos.
+3. `app/chamados/views.py:986-989` encaminha para `processar_post_fio`.
+4. `app/chamados/services/fio.py:760-763` recebe os campos. Os tratadores das linhas 769-819 não reconhecem as duas ações.
+5. O ramo de resposta rápida exige `conteudo`, ausente nos formulários. `app/chamados/services/fio.py:981-982`.
+6. Ambos chegam ao retorno **“Nada a fazer.”** `app/chamados/services/fio.py:1019`.
+
+O teste de correção manipula diretamente o modelo. O contrato da rota B verifica a presença dos botões no HTML. Essas provas deixam o POST descoberto. (`app/chamados/tests/test_corrigir_pergunta_cega.py:54-74`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:194-214`)
+
+**2. Quanto afeta?**
+
+O anexo registra o chamado 36687. Quantidade atual de perguntas, pessoas, dias e cliques frustrados [nao verificado].
+
+Consulta usando os leitores da própria mesa, para um gestor `u`.
+
+```python
+from django.db.models import Q
+from chamados.models import ChamadoColaborador as C
+from chamados.models import PerguntaDisputa as P, DecisaoPergunta as D
+from chamados.services.fio import (
+    carga_dos_cartoes_do_fio,
+    disputa_do_cabecalho_no_fio,
+    disputa_fechada_da_reabertura_admin,
+)
+from chamados.juizes import pergunta_respondida
+from chamados.templatetags.chamados_extras import pergunta_cega
+from chamados.utils import pode_agir_chamado
+from chamados.views import _is_gestor
+
+ids = set()
+if _is_gestor(u):
+    pessoas = P.objects.filter(
+        motivo__in=("saida_sem_entrada", "orfao_14h")
+    ).order_by().values_list("disputa__colaborador_id", flat=True).distinct()
+
+    for cid in pessoas:
+        cs = list(C.objects.filter(colaborador_id=cid))
+        eleitas, por_ch, proprias, disputas, _ = carga_dos_cartoes_do_fio(
+            cid, [c.pk for c in cs], com_fechadas=True
+        )
+        for c in cs:
+            ps = por_ch.get(c.pk, ())
+            d = disputa_do_cabecalho_no_fio(
+                c.pk, ps, eleitas, disputas,
+                disputa_fechada_da_reabertura_admin(proprias.get(c.pk, ()))
+            )
+            if d and pode_agir_chamado(u, c):
+                ids.update(p.pk for p in ps
+                           if pergunta_cega(p)
+                           and not pergunta_respondida(D.composta(p)))
+
+q = P.objects.filter(pk__in=ids)
+print(q.count(),
+      q.order_by().values("disputa__colaborador_id").distinct().count(),
+      q.filter(conversa=False, data_evento__isnull=False).order_by()
+       .values("disputa__colaborador_id", "data_evento").distinct().count(),
+      q.filter(Q(conversa=True) | Q(data_evento__isnull=True)).count())
+```
+
+Retorna perguntas expostas, pessoas, pessoa-dia e perguntas sem dia factual identificável. (`app/chamados/services/fio.py:298-359,448-473`, `app/chamados/models.py:3015-3038,5150-5163`, `app/chamados/juizes.py:346-350,1745-1754`, `app/templates/chamados/partials/modal_fio.html:188-204`)
+
+**3. Cabe na origem?** Parcialmente. A emissão atual procura derivar a data e recusa nascimento quando o texto continua ausente. As perguntas legadas continuam podendo chegar à mesa. Desabilitar a oferta cega elimina a promessa frustrada. Executar a correção exige tratador. (`app/chamados/services/disputa_emissao.py:365-387`, `app/chamados/services/fio.py:1019`)
+
+**4. Classe já curada ou em outra obra?**
+
+- A medida foi arquivada, mas o achado dos botões segue registrado. `app/docs/BACKLOG.md:2175-2176`.
+- A família de portas que enganam integra `CHAMADO-PRESO-CLASSE-PORTAS-2611`, na E2 de ESCRITOR-UNICO-DE-CHAMADO. `app/docs/BACKLOG.md:850-851`, `app/docs/RELATO.md:12563,12696`.
+- Existem atos irmãos tratados na mesma porta. `app/chamados/services/fio.py:786-819,898-912`.
+- Leis pertinentes em `app/docs/LEIS.md:65,146,153`. Absorção literal da cura em `CORTES.md` [nao verificado].
+
+**5. Desenho mínimo de obra**
+
+Acrescentar os atos ao tratador `chamados/services/fio.py`, com releitura da pergunta sob `PerguntaDisputa.trava_na_ordem`, confirmação de vínculo ao chamado, autorização e estado vigente. (`app/chamados/models.py:3239-3259`, `app/chamados/services/fio.py:818-881`)
+
+A correção deve usar o catálogo e a autoridade da data factual, inclusive quando uma jornada cruza a meia-noite. O leitor permanece a apresentação da pergunta. (`app/chamados/catalogo/query.py:45-66`, `app/chamados/models.py:3676-3685`, `app/chamados/juizes.py:1075-1089`)
+
+Para Apagar, existe a porta de retratação por fato extinto, que preserva identidade e decisões. A ausência de data exige confirmação do fato antes de oferecer esse ato. (`app/chamados/models.py:2441-2508,2546-2564`)
+
+Arquivos propostos para alteração:
+
+- `chamados/services/fio.py`
+- `chamados/models.py`, se necessária uma operação de correção auditada
+- `templates/chamados/partials/modal_fio.html`
+- `chamados/tests/test_corrigir_pergunta_cega.py`
+
+**RED proposto:** realizar os dois POSTs reais. Correção válida atualiza a apresentação e grava trilha. Pergunta respondida, de outro colaborador ou sem data factual segura é recusada. Retratação válida preserva o histórico. Falha na auditoria desfaz o ato. (`app/core/observ.py:94-152`, `app/chamados/models.py:5296-5355`)
+
+## 3. RETRATO-PDF-HORA-DA-GERACAO
+
+**1. Já faz? A tela já avisa. O PDF continua com o defeito.**
+
+O recorte comum lê a foto gravada e calcula a hora da lavra mais antiga do conjunto.
+
+```python
+_atualizado = min([r.lavrado_em for r in _retratos], default=None)
+```
+
+Também consulta `frescor_dos_retratos` e entrega `frescor_aviso`. (`app/folha/views_retrato.py:194-214,240-244`)
+
+A tela exibe esse aviso ou a hora da atualização. (`app/templates/folha/_retrato_barra.html:20-23`)
+
+O PDF recebe o mesmo `_rec`, mas seu cabeçalho usa apenas título, pessoas e contadores. O rodapé recebe `timezone.now()` do gerador auditável e imprime “Gerado em”. A hora da lavra e o aviso ficam fora do papel. (`app/folha/views_retrato.py:397-399,429-439,477-483`, `app/relatorios/pdf_base.py:70-79,145-151`)
+
+O dado do anexo registra col967, foto de 06:49 e situação viva de rescisão. Estado atual desse caso [nao verificado].
+
+**2. Quanto afeta?**
+
+Toda foto emitida por essa rota está sujeita à omissão do carimbo da fonte. A comparação de frescor já possui autoridade no código. (`app/folha/retrato_folha.py:1504-1546`)
+
+Consulta para contar o universo gravado e a parcela cujo fechamento mudou depois da lavra.
+
+```python
+from django.db.models import Exists, OuterRef
+from colaboradores.queries import empresas_visiveis
+from folha.models import RetratoFolha
+from ponto.models import FechamentoMensal
+
+mudou = FechamentoMensal.objects.filter(
+    colaborador__empresa_id=OuterRef("empresa_id"),
+    mes=OuterRef("mes"),
+    ano=OuterRef("ano"),
+    atualizado_em__gt=OuterRef("lavrado_em"),
+)
+q = RetratoFolha.objects.filter(
+    empresa__in=empresas_visiveis()
+).annotate(desatualizado=Exists(mudou))
+
+def contar(qs):
+    pessoas, dias = set(), set()
+    sem_datas = 0
+    for linhas in qs.values_list("linhas", flat=True).iterator():
+        for l in linhas:
+            pessoas.add(l["colab"])
+            dias.update((l["colab"], d) for d in l.get("datas") or [])
+            sem_datas += l.get("status") == "fora" and l.get("datas") is None
+    return len(pessoas), len(dias), sem_datas
+
+print(contar(q), contar(q.filter(desatualizado=True)))
+```
+
+A consulta lê os JSONs pelo ORM e conta internamente pessoas e dias gravados, incluindo a quantidade de linhas retidas sem datas conhecidas. (`app/folha/models.py:298-341,343-367`, `app/ponto/models.py:484`)
+
+Mudança de carimbo comprova desatualização pelo critério existente. Divergência efetiva de cada pessoa e dia [nao verificado]. A foto anterior é substituída na próxima lavra. (`app/folha/management/commands/lavrar_retrato_folha.py:77-79`)
+
+**3. Cabe na origem?** Sim. Para o defeito do PDF basta exibir a hora da fonte e o aviso já calculado. A invalidação da própria foto é uma questão adicional da O48, passo 6. (`app/folha/views_retrato.py:205-214`, `app/docs/BACKLOG.md:1698-1699`)
+
+**4. Classe já curada ou em outra obra?**
+
+- Aviso da tela já implementado e coberto por teste. `app/folha/tests/test_retrato_aviso_de_frescor.py:52-66`.
+- Complemento do PDF permanece registrado. `app/docs/BACKLOG.md:1699`.
+- `RETRATO-PDF-CORTA-POR-QUE` está arquivada como feita, com outro alcance. `app/docs/BACKLOG.md:2194`, `app/docs/RELATO.md:5972,12102`.
+- O PDF como leitor do retrato integra o caminho da O48. `app/docs/CORTES.md:78`.
+- L-002 exige que as testemunhas leiam a mesma autoridade. `app/docs/LEIS.md:60`.
+
+**5. Desenho mínimo de obra**
+
+Em `folha/views_retrato.py::retrato_pdf`, apresentar no cabeçalho `Retrato lavrado em DD/MM HH:MM`, usando `_rec['atualizado']`, e os avisos de `_rec['frescor_aviso']`. A geração do documento mantém seu próprio carimbo auditável. O lavrador continua como escritor da foto. (`app/folha/views_retrato.py:243-244,429-439`, `app/folha/management/commands/lavrar_retrato_folha.py:77-79`)
+
+Arquivos propostos: `folha/views_retrato.py` e `folha/tests/test_retrato_pdf.py`.
+
+**RED proposto:** foto de 06:49, fechamento alterado às 15:00, PDF emitido às 16:00. O papel deve mostrar 06:49 como lavra, a desatualização às 15:00 e 16:00 como emissão. Com duas empresas, mostrar a lavra mais antiga. O teste existente que exige zero chamadas à classificação viva continua valendo. (`app/folha/tests/test_retrato_pdf.py:138-150`)
+
+## 4. ADMIN-FECHA-SEM-MOTIVO
+
+**1. Já faz? Defeito confirmado.**
+
+```python
+def fechar(..., resolucao=''):
+```
+
+A API aceita resolução vazia. O ato de fechamento chega ao escritor de estado, que registra autor, via e estado antes/depois sem exigir motivo. (`app/chamados/models.py:505-511,261-279,327-337`)
+
+A porta `transicionar_com_pauta` descarta o motivo no ramo de estados encerrados. A ação de detalhe aceita POST com o novo status sem conteúdo. O fio exige conteúdo para a resposta rápida, mas o registra como mensagem separada. (`app/chamados/services/fecho_runtime.py:174-188`, `app/chamados/services/acoes_chamado.py:292-338`, `app/chamados/services/fio.py:981-1019`)
+
+**2. Quanto afeta?**
+
+O dado fornecido mede historicamente 18 dias, sendo 17 no identificador #846 e um no #845. Natureza desses identificadores e quantidade atual de pessoas [nao verificado].
+
+Consulta para contar chamados atualmente encerrados via admin com registro de transição sem motivo estruturado.
+
+```python
+from django.db.models import Q
+from chamados.catalogo.motor import VIVOS, ENCERRADOS
+from chamados.models import ChamadoColaborador
+from chamados.juizes import dia_do_fato
+from core.models import LogAuditoria
+
+l = LogAuditoria.objects.filter(
+    modelo="ChamadoColaborador",
+    acao="estado_chamado",
+    valor_antes__status_local__in=VIVOS,
+    valor_depois__status_local__in=ENCERRADOS,
+    valor_depois__via="admin",
+).filter(
+    Q(valor_depois__motivo__isnull=True)
+    | Q(valor_depois__motivo="")
+    | Q(valor_depois__motivo=None)
+)
+q = ChamadoColaborador.objects.filter(
+    via_encerramento="admin", status_local__in=ENCERRADOS,
+    pk__in=l.values("objeto_id"),
+).select_related("celula")
+
+pares = set()
+sem_dia = 0
+for c in q:
+    d = dia_do_fato(c, fortes=True)
+    if d is None:
+        sem_dia += 1
+    else:
+        pares.add((c.colaborador_id, d))
+
+print(q.count(),
+      q.order_by().values("colaborador_id").distinct().count(),
+      len(pares), sem_dia)
+```
+
+Fontes da consulta. (`app/chamados/models.py:52-74,327-337`, `app/chamados/juizes.py:90-132`, `app/core/models.py:285-307`)
+
+Para restringir à classe E de pergunta viva presa em chamado encerrado, usar a interseção com `chamado_que_lista(p)` e `reabrir_credor_de_pergunta_viva(p, executar=False)`, modo de leitura já empregado pelo backfill. (`app/chamados/services/disputa_emissao.py:2102-2129,2162-2164`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:265-285`)
+
+A consulta mede ausência de motivo estruturado nos atos registrados. Existência de justificativa em mensagens antigas sem vínculo formal ao ato [nao verificado].
+
+**3. Cabe na origem?** Sim. Validar o motivo obrigatório na porta humana de encerramento e gravá-lo junto com a transição. A disputa já possui esse modelo de validação. (`app/chamados/models.py:2399-2420`)
+
+**4. Classe já curada ou em outra obra?**
+
+- `ADMIN-FECHA-SEM-MOTIVO` segue registrada como saída simples. `app/docs/BACKLOG.md:2738`.
+- Na disputa administrativa, a classe irmã já exige motivo. `app/chamados/models.py:2410-2420`, `app/docs/BACKLOG.md:1696`, `app/docs/CORTES.md:478`, `app/docs/RELATO.md:13813-13816`.
+- E4B trata pergunta viva e âncora encerrada. `app/docs/BACKLOG.md:2609`.
+- A exigência de usuário, antes/depois e motivo está na L-007. `app/docs/LEIS.md:65`.
+
+**5. Desenho mínimo de obra**
+
+O escritor central exige motivo no encerramento humano, recebe o autor e grava a auditoria estrita na mesma transação. Os leitores das telas exibem o motivo do ato. As portas devem propagar o campo até o escritor existente. (`app/chamados/models.py:143-231,327-337`, `app/core/observ.py:94-152`)
+
+Arquivos propostos:
+
+- `chamados/models.py`
+- `chamados/services/fecho_runtime.py`
+- `chamados/services/acoes_chamado.py`
+- `chamados/services/fio.py`
+- Templates de detalhe, fio, modal e painel de chamado. (`app/templates/chamados/detalhe_local.html:384-401`, `app/templates/chamados/fio_colaborador.html:261-278`, `app/templates/chamados/partials/modal_fio.html:696-716`, `app/templates/chamados/partials/painel_chamado_turno.html:69-83`)
+
+**RED proposto:** POST de encerramento humano com status e motivo vazio deve falhar. Com motivo válido, deve gravar uma única transição com autor, antes/depois e motivo. Falha na auditoria 
+
+[truncado em 20000 de 25159 caracteres]
 
 ## 19/12 17:51 · sessao 66da964f6344 · - · - · origem=Ronald (tmux)
 
@@ -1238,43 +1916,4 @@ As referências numéricas abaixo correspondem às linhas de `app/docs/BACKLOG.m
 
 Total 76. Classificação por linhas encaminhada ao agente principal. Código dos descartados sem leitura integral [nao verificado].
 
-## 19/12 17:26 · sessao 3b3eb9f57720 · - · - · origem=Ronald (tmux)
-
-Recorte de 1972 a 2289, total de **95 linhas do anexo**.
-
-**Candidatos confirmados**
-
-- **2176 MESA-BOTOES-CEGOS-SEM-TRATADOR.** O template envia duas ações sem tratadores, e o POST devolve “Nada a fazer” (app/templates/chamados/partials/modal_fio.html:190-204, app/chamados/services/fio.py:818,1019). Um chamado medido, número de pessoas [não verificado]. Contar colaboradores distintos com perguntas cegas não respondidas pelo predicado de app/chamados/templatetags/chamados_extras.py:6-11. Saída simples autorizada pela LEIS-UI.md:40-41, retirar botões sem ação. Implementar exclusão requer conferir a lei de preservação dos fatos (BACKLOG.md:1256). Cura em modal_fio.html e fio.py.
-- **2198 CDV-D3-SAVE-INTEGRAL.** Instâncias carregadas antes da trava são salvas integralmente na vinculação e transferência de posto (app/colaboradores/views.py:350,377,1496,1517). A guarda confere situação e depois salva todos os campos (app/colaboradores/services/colaborador.py:84-92,152-160). Pode perder edição concorrente do código Domínio (views.py:1331). Pessoas afetadas [não verificado], correlacionar trilhas de cadastro e transferência, além de reproduzir concorrência. Cura na origem por `gravar` com os campos declarados da operação (colaborador.py:45,126-136). Desligamento já relê sob trava e grava campos determinados (desligamento.py:153-156,230). Precedente LOTE3 pousado (BACKLOG.md:2519).
-- **2209 [nome]-VIEW-EMPRESAS-VISIVEIS.** POST busca colaborador por PK sem conferir escopo e pode editar sua célula (app/ponto/views.py:3625-3632,3645-3652). Pessoas [não verificado], contar colaboradores fora do escopo e atos registrados da porta. Cabe validação pelo juiz de escopo existente (app/colaboradores/mixins.py:238-259) e pelo filtro de empresas visíveis (app/colaboradores/queries.py:78-86). A gaveta irmã já recebeu a guarda (colaboradores/views.py:3106-3112). A classe remanescente está registrada em BACKLOG.md:1953, item 5.
-
-**Classificação exclusiva**
-
-- Instrumento/medida, 29 — 1972,1974,2026,2028,2029,2046,2048,2049,2060,2064,2069,2073,2088,2089,2092,2095,2101,2152,2154,2187,2203,2215,2216,2222,2224,2235,2240,2266,2268.
-- Aval/ordem, 11 — 2018,2019,2020,2024,2037,2039,2040,2041,2042,2045,2243.
-- Pousado/absorvido/mesma classe, 6 — 2093,2120,2127,2185,2231,2250.
-- Dependência/lei/sem vez, 22 — 2025,2047,2143,2146,2148,2151,2153,2155,2180,2184,2202,2211,2212,2214,2230,2232,2264,2271,2284,2286,2289,2282.
-- Lista do admin/zero/aviso, 8 — 2105,2149,2165,2169,2177,2207,2249,2253. Confirmado em RELATO.md:1153-1155.
-- Mecanismo atual e alcance ainda [não verificado], 16 — 1987,2116,2124,2140,2142,2158,2160,2182,2208,2210,2254,2255,2262,2274,2275,2281.
-- Candidatos, 3 — 2176,2198,2209.
-
-Total 95. Se a linha 2209 for tratada como saldo da obra já registrada em BACKLOG.md:1953, são 2 candidatos e 7 no grupo da mesma classe.
-
-## 19/12 17:25 · sessao feb5181a9680 · - · - · origem=Ronald (tmux)
-
-Recorte 2291–2718 do anexo, 161 linhas.
-
-**Candidatos confirmados:** 2293, 2405, 2488, 2520, 2521, 2527. Evidências de código, medidas e dependências enviadas ao agente principal. A dependência da 2520 foi resolvida pelo pouso de DESLIGADO em 18/12 (`app/docs/RELATO.md:11155`).
-
-**Contagem dos grupos:**
-
-- Instrumento, selo, cron, medida, aval ou conduta — 78.
-- Pousado ou absorvido — 5.
-- Dependência de obra aberta, corte ou `!` — 38.
-- Alcance zero medido, lista administrativa, aviso ou código órfão — 15.
-- Demais riscos de produto sem confirmação suficiente — 19.
-- Candidatos confirmados — 6.
-
-Total: **161**. Os números exclusivos das linhas foram enviados ao agente principal. A linha 2624 teve o trecho intermediário truncado, mas seu estado de andamento foi identificado. O código dos demais descartados não recebeu verificação individual.
-
-_5139 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5141 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
