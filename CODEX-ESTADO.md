@@ -1,7 +1,232 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:36** · publicado em **19/12/2026 17:37** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:43** · publicado em **19/12/2026 17:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:43 · sessao 7aa7068a3114 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code executar RED-CERTO e conferir os seis mutantes | onde: app/ponto/tests/test_o50_celula_apos_desligamento.py:75
+
+## Construção — O50
+
+Cura aplicada nas duas portas automáticas. O dia da demissão permanece incluído e os dias posteriores ao desligamento efetivado são vetados antes da escrita. (app/ponto/portas/celula.py:140,353,1482)
+
+### Decisões
+
+| Decisão | Entrega e localização |
+|---|---|
+| D1 | Auxiliar compartilhada que compõe `esta_desligado` com a data civil. Juízes novos = 0. `app/ponto/portas/celula.py:140` |
+| D2 | Data ausente libera a avaliação pela vigência. Aviso agendado consulta a autoridade de desligamento. `app/ponto/portas/celula.py:142` |
+| D3 | Readmissão pela porta própria e afastamento contemplados nos testes. `app/ponto/tests/test_o50_celula_apos_desligamento.py:118` |
+| D4 | Veto anterior à criação, reescrita e enriquecimento de DNA. Comparação integral dos campos da célula existente. `app/ponto/portas/celula.py:353,1482` e `app/ponto/tests/test_o50_celula_apos_desligamento.py:90` |
+| D5 | Guarda de exportação anterior ao veto. Ramo fora da vigência e laço `rejulgar` preservados. `app/ponto/portas/celula.py:295,346,353,403` |
+| D6 | Colaborador carregado em lote pelo `select_related`. Teste compara as consultas de 2 e 20 colaboradores. `app/ponto/portas/celula.py:1450,1470` e `app/ponto/tests/test_o50_celula_apos_desligamento.py:166` |
+| D7 | Alterações restritas aos dois arquivos indicados. `app/ponto/portas/celula.py:140,353,1441,1470,1482` |
+| D8 | Casos a–j implementados, incluindo teste adicional da precedência da guarda exportada. `app/ponto/tests/test_o50_celula_apos_desligamento.py:75,90,118,154,166,181` |
+| D9 | Censo abaixo. |
+
+D6 inclui uma verificação da presença de data por vínculo antes do laço de dias. Isso também preserva a execução dos selos que extraem isoladamente o gerador com colaboradores simplificados e sem data de demissão. (`app/ponto/portas/celula.py:1471`, `app/ponto/tests/test_cadastro_futuro_c5b.py:253`, `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:269`). Execução desses selos [nao verificado].
+
+### D6 — Ordem das gravações
+
+- **Desligamento:** `_efetivar` grava situação e data de demissão em `app/colaboradores/services/desligamento.py:230`. A gravação atribui os campos ao objeto e salva em `app/colaboradores/services/colaborador.py:134`. Depois ocorre o fechamento dos vínculos em `app/colaboradores/services/desligamento.py:232`.
+- O fechamento atualiza a vigência, relê os vínculos e chama o suplemento futuro em `app/colaboradores/services/vinculo.py:669,687,690`. Este chega à regeneração em `app/ponto/services/cadastro_futuro.py:65`. Portanto, nesse percurso, o vínculo relido acessa o cadastro já atualizado.
+- **Reativação:** situação ativa e data limpa são atribuídas em `app/colaboradores/services/desligamento.py:322-324` e persistidas pela porta própria em `app/colaboradores/services/colaborador.py:184-200`. A revinculação posterior carrega o colaborador em `app/colaboradores/views.py:441` e cria o vínculo em `app/colaboradores/services/vinculo.py:317`.
+
+### Quem mais lê
+
+- Classificação pós-demissão e grade da célula — `app/escala/services/leitor_celula.py:30,45,487`.
+- Entidade que guarda trabalho, geradora e DNA — `app/escala/models.py:1844,1850,1855`.
+- Vigência e desligamento — `app/escala/alimentacao.py:213` e `app/colaboradores/services/desligamento.py:27`.
+- Cartório e folha — `app/ponto/services/cartorio.py:1616` e `app/folha/export.py:335`.
+
+### D9 — Selos existentes
+
+| Arquivo | Expectativa encontrada |
+|---|---|
+| `app/escala/tests/test_selo_celula_alem_do_vinculo.py:70` | Reescrita da célula fora da vigência. |
+| `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:753` | Célula posterior preexistente, gerada antes da demissão. |
+| `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:766,773` | Ausência de célula após o encerramento do vínculo. |
+| `app/ponto/tests/test_sem_celula_11_afastado_tem_celula.py:66` | Última célula na data da demissão. |
+| `app/folha/tests/test_causas.py:441,474` | Geração com colaborador ativo. |
+| `app/escala/tests/test_bug135_furo_sem_premissa.py:45,60,67` | Células e furos anteriores ao ato de desligamento. |
+| `app/chamados/tests/test_hx_ata_nao_sabe.py:45,71` | Projeção de fora do vínculo após alteração da situação. |
+| `app/folha/tests/test_lei_desligado_nao_trava.py:73` | Célula pós-demissão semeada diretamente para testar retenção. |
+| `app/chamados/tests/test_o66_classe_c_memoria.py:200` | Passivo pós-demissão em memória para testar julgamento. |
+
+Esses selos permanecem fora do diff. Compatibilidade em execução [nao verificado].
+
+## Prova
+
+- `python3 -m py_compile` com `PYTHONDONTWRITEBYTECODE=1` retornou rc 0 para os dois arquivos entregues.
+- O diff da entrega e os seis mutantes passaram em `git apply --check --recount --unidiff-zero`, sobre cópias temporárias.
+- Suite, RED executado, morte dos mutantes e número efetivo de consultas [nao verificado], conforme o rito reservado ao Code. [nao verificado]
+
+**Motivo esperado do RED:** a, b e c falham na base porque a cobertura do vínculo permite nascerem células posteriores ao dia 10. A asserção compara o conjunto de datas efetivamente persistidas, em ambas as portas. (`app/ponto/tests/test_o50_celula_apos_desligamento.py:75`)
+
+## Mutantes
+
+### M1 — Veto somente no gerador
+
+O regenerador volta a criar dias posteriores à saída. O caso a/b/c deve matar o mutante. (`app/ponto/tests/test_o50_celula_apos_desligamento.py:75`)
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -353,3 +352,0 @@
+-            if _dia_apos_desligamento(ec.colaborador, d):
+-                d += datetime.timedelta(days=1)
+-                continue
+```
+
+### M2 — Veto somente na regeneração
+
+O gerador volta a criar dias posteriores à saída. Os casos a/b/c e j devem matar o mutante. (`app/ponto/tests/test_o50_celula_apos_desligamento.py:75,166`)
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1482,2 +1481,0 @@
+-            if tem_data_demissao and _dia_apos_desligamento(colaborador, d):
+-                continue
+```
+
+### M3 — Dia da demissão excluído
+
+Os casos a/b e i exigem a célula do dia 10. (`app/ponto/tests/test_o50_celula_apos_desligamento.py:75,154`)
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -143 +143 @@
+-    if demissao is None or data <= demissao:
++    if demissao is None or data < demissao:
+```
+
+### M4 — Desligado sem data vetado
+
+O caso f exige todos os dias cobertos pela vigência nas duas portas. (`app/ponto/tests/test_o50_celula_apos_desligamento.py:127`)
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -143 +143 @@
+-    if demissao is None or data <= demissao:
++    if demissao is not None and data <= demissao:
+@@ -1482 +1482 @@
+-            if tem_data_demissao and _dia_apos_desligamento(colaborador, d):
++            if _dia_apos_desligamento(colaborador, d):
+```
+
+### M5 — Aviso agendado vetado
+
+O caso e inclui o dia 31 com aviso agendado para o dia 30 e situação ativa. (`app/ponto/tests/test_o50_celula_apos_desligamento.py:121`)
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -147 +147 @@
+-    return esta_desligado(colaborador)
++    return True
+```
+
+### M6 — Célula existente alterada
+
+O caso d compara integralmente a célula anterior e posterior ao ato, inclusive com DNA nulo. (`app/ponto/tests/test_o50_celula_apos_desligamento.py:90`)
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -353 +353 @@
+-            if _dia_apos_desligamento(ec.colaborador, d):
++            if _dia_apos_desligamento(ec.colaborador, d) and d not in existentes:
+@@ -1482 +1482 @@
+-            if tem_data_demissao and _dia_apos_desligamento(colaborador, d):
++            if tem_data_demissao and _dia_apos_desligamento(colaborador, d) and d not in existentes:
+```
+
+## Diff da entrega
+
+[Diff completo](</tmp/tmp.8NRdWla1oh/O50.diff>), contendo os dois arquivos:
+
+- [app/ponto/portas/celula.py](/home/ronald/wt-codex-o50-celula-apos-desligamento-173300/app/ponto/portas/celula.py:140)
+- [app/ponto/tests/test_o50_celula_apos_desligamento.py](/home/ronald/wt-codex-o50-celula-apos-desligamento-173300/app/ponto/tests/test_o50_celula_apos_desligamento.py:1)
+
+Diff de produção:
+
+```patch
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -136,6 +136,16 @@
+ 
+ # ---------------------------------------------------------------- gerar ---
+ # (corpos movidos byte a byte de ponto/management/commands/gerar_celulas.py)
++
++def _dia_apos_desligamento(colaborador, data):
++    """Composição da autoridade de desligamento com a data do dia, sem juiz novo."""
++    demissao = getattr(colaborador, 'data_demissao', None)
++    if demissao is None or data <= demissao:
++        return False
++    from colaboradores.services.desligamento import esta_desligado
++
++    return esta_desligado(colaborador)
++
+ 
+ def regenerar_celulas_vinculo(ec, desde, ate, autor=None, motivo='', barrados=None, *,
+                               hoje, apesar_da_lavra='', estender_horizonte=True,
+@@ -338,6 +348,11 @@
+                 _barr_ini = d if _barr_ini is None else min(_barr_ini, d)
+                 _barr_fim = d if _barr_fim is None else max(_barr_fim, d)
+                 d += datetime.timedelta(days=1); continue
++            # O50: dia coberto pelo vínculo, mas posterior ao desligamento efetivado.
++            # Deixa também o passivo existente para o ato próprio de cura.
++            if _dia_apos_desligamento(ec.colaborador, d):
++                d += datetime.timedelta(days=1)
++                continue
+             valor = ec.eh_dia_trabalho_calculado(d)
+             dna = montar_dna(ec, d, valor)
+             cel = existentes.get(d)
+@@ -1423,9 +1438,9 @@
+     # vigente tem celula, e afastamento e ausencia que COBRE a celula, nunca falta de celula. O filtro
+     # `colaborador__situacao='ativo'` que morava aqui deixava 11 afastados com EC ativa sem um dia sequer
+     # (330 dias na 10, `sem_celula` RETENDO), enquanto `regenerar_celulas_vinculo` -- o outro escritor do
+-    # dna -- nunca filtrou. O universo agora e o MESMO nos dois: EC ativa e a vigencia pela copia UNICA de "o
+-    # vinculo cobre a data?", `escala/alimentacao.py::vinculo_cobre_a_data` (ESCALA E2 22/10, E4 25/10) -- nenhum predicado novo. Situacao
+-    # nao entra; o desligado sai pelo `data_fim` que a porta de desligamento escreve (BUG 95).
++    # dna -- nunca filtrou. Os dois escritores perguntam à autoridade de vigência
++    # `escala/alimentacao.py::vinculo_cobre_a_data` (ESCALA E2 22/10, E4 25/10).
++    # O50: compõem essa resposta com o desligamento efetivado, inclusive quando o vínculo ainda cobre o dia.
+     # D7 (matriz BUG-CADASTRO-NAO-ALCANCA-O-FUTURO): o universo e a VIGENCIA DECLARADA -- a candidatura da juiza
+     # (`escala/alimentacao.py::q_sem_vigencia_declarada`, o contrario de `tem_vigencia_declarada`) --, nao
+     # `ativa=True`: o vinculo inativo com `data_fim` futuro cobre os dias ate o fim e a celula AUSENTE dele nascia
+@@ -1452,6 +1467,8 @@
+             _por_colab.setdefault(_cel.colaborador_id, {})[_cel.data] = _cel
+     for ec in ecs:
+         existentes = _por_colab.setdefault(ec.colaborador_id, {})
++        colaborador = ec.colaborador
++        tem_data_demissao = getattr(colaborador, 'data_demissao', None) is not None
+         for d in dias:
+             # HX-GERADOR-VIGENCIA: cada dia so pela EC VIGENTE nele. Sem
+             # este recorte, 2 ECs ativas fazem a ultima do queryset vencer
+@@ -1461,6 +1478,8 @@
+                 continue
+             if not ec.ativa and (d <= hoje
+                                  or vinculo_do_dia(ec.colaborador_id, d, _candidatos[ec.colaborador_id]) is not ec):
++                continue
++            if tem_data_demissao and _dia_apos_desligamento(colaborador, d):
+                 continue
+             valor = ec.eh_dia_trabalho_calculado(d)
+             cel = existentes.get(d)
+```
+
+**Entregue para certificação pelo Code.** A validação comportamental permanece [nao verificado].
 
 ## 19/12 17:36 · sessao 14d3905dc62d · ROTULO-APLICADA-SEM-BATIDA · leitura · origem=Code
 
@@ -1461,56 +1686,4 @@ O estado apresentado da pergunta é propriedade derivada. A reabertura muda os i
 
 [truncado em 20000 de 40847 caracteres]
 
-## 19/12 17:13 · sessao c2c636a0f7a1 · - · - · origem=Ronald (tmux)
-
-**Escritores fechados**
-
-- Par texto/instante, sete sítios protegidos por selo AST. `app/chamados/tests/test_e3_porta_A_escritor_do_par.py:45-64,244-252`.
-  - `PerguntaDisputa._nascer`, `carimbar`, `descarimbar_em_lote`, `save`. `app/chamados/models.py:3476,3802,4067,4331`.
-  - `responder_pergunta_disputa_core`, `responder_automaticamente`, `carimbar_resposta_pela_trilha`. `app/chamados/services/disputa_emissao.py:1636,1896,1944`.
-  - Delegam ao lote `reabrir_para_correcao`, `ressuscitar_perguntas`, `devolver_instante_sem_texto_l130`. `app/chamados/services/disputa_emissao.py:1801`; `app/chamados/models.py:1790`; `app/chamados/services/validacao.py:483`.
-- Veredito da resposta (`validada_em`, `validada_por`) tem os escritores acima pertinentes e `_carimbar_validacao`, `devolver_validacao_recusada`, `devolver_paridade_bug_par_103`. `app/chamados/services/validacao.py:165,243,341`; selo `app/chamados/tests/test_e4c_f5_selo_par_ato_coluna.py:32-43,617,629`.
-- Carimbo de materialização tem dois escritores físicos na entidade PerguntaDisputa, `_escrever_carimbo` e `descarimbar_em_lote`. A via acrescenta `encerrar_por_fato_no_espelho` e `relavrar`. `app/chamados/models.py:3796,4067,4109`; `app/chamados/services/relavra_via.py:106`; selo `app/chamados/tests/test_o261e_f2_porta_carimbo.py:43-59,347-370`.
-- Lavra do veredito do fato tem escritura independente por `lavrar` e backfill declarado. A reabertura não zera os campos `veredito_lavrado`, `julgado_em`, `janela_expira_em`. `app/chamados/veredito_lavrado.py:263-288`; `app/chamados/management/commands/backfill_veredito_lavrado.py:138-140`; `app/chamados/services/disputa_emissao.py:1834`; `app/chamados/models.py:4107`.
-- Estado da pergunta é propriedade derivada, pela leitura composta, vitalidade e carimbo. `app/chamados/models.py:3703-3722`.
-- Trilha imutável tem escritor `DecisaoPergunta.registrar`, leitura `leitura`, `_reduzir`, `composta`. Recusa e reabertura compensam tanto resposta quanto validação. `app/chamados/models.py:4816-4834,5006-5007,5024-5077,5150-5165,5296`.
-
-**Leitores**
-
-- Juízes centrais de vitalidade, resposta, faces SQL, corrigibilidade e fila de validação. `app/chamados/juizes.py:1595,1694,1701,1745,1777,1791,1962,1971`.
-- Modelo, incluindo estado, validação, resposta atual e anteriores. `app/chamados/models.py:2102,3703,4232,4450,4458,4477`.
-- Apresentação e telas. `app/chamados/services/apresentacao_resposta.py:18`; `app/chamados/templatetags/chamados_tags.py:180,252`; `app/templates/chamados/partials/modal_fio.html:207-236`; `app/templates/chamados/partials/_pergunta_card.html:25-46`; `app/templates/chamados/partials/_card_atendimento.html:97-197`.
-- Fio, histórico, cobrança, tarefa e aplicativo. `app/chamados/services/fio.py:240,298,405,754,1023,1272,1560,1574,2651`; `app/chamados/services/historico.py:69,98`; `app/chamados/services/cobranca.py:221,242`; `app/chamados/services/tarefa_do_dia.py:387,450,539,680`; `app/chamados/services/pergunta_no_app.py:45,106,199`; `app/api/views.py:2442,2502,2532,2577`.
-- Validação, materialização e reconciliação. `app/chamados/services/acoes_disputa.py:124,321`; `app/chamados/services/validacao.py:183,243,415,657,705,980,1144,1308`; `app/chamados/services/materializacao.py:140,186,266,298,948,1140,1474,2274,2376,2430`; `app/chamados/reconciliador.py:343,609,829,951,1372,1999`.
-- Outras famílias. `app/colaboradores/services/ficha.py:173`; `app/colaboradores/services/desligamento.py:238,287`; `app/colaboradores/services/calendario.py:202,204,211,597,605`; `app/ponto/services/cartorio.py:1965`; `app/ponto/services/dia_do_colab.py:75`; `app/ponto/services/veredito_celula.py:275,278,286,376,377`; `app/folha/previa.py:152`.
-- Catraca de leitores de instante cru declara esperado 0, com quatro exceções para outras perguntas, identificadas nominalmente. `app/chamados/tests/test_e3_catraca_respondedores.py:53-87,491-559`. Execução do selo e completude incluindo todos os aliases [nao verificado].
-
-**Testes relevantes** [nao verificado]
-
-| Teste | Comportamento fixado | [nao verificado]
-|---|---|
-| `test_MORDE_recobrar_nao_apaga_resposta_de_ninguem` | Disputa mista, serviço direto conserva resposta. Docstring afirma que botão misto escolhe reabertura por desenho. `app/chamados/tests/test_recobrar_questionario.py:123-142` |
-| `test_RED_reabrir_renderizado_descreve_o_efeito_nos_dois_formularios` | Disputa mista anuncia retirada da resposta em detalhe/modal. Testa render, sem POST misto. `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:412-456` |
-| `test_RED_a_resposta_reaberta_fica_como_fato`, `test_MORDE_a_pergunta_volta_a_pendente_como_antes`, `test_MORDE_pergunta_pendente_nao_fabrica_versao`, `test_MORDE_reabrir_duas_vezes_e_UMA_versao` | Foto histórica, limpeza da projeção e idempotência da foto. `app/chamados/tests/test_reabrir_nao_destroi.py:44,54,60,66` |
-| `test_MORDE_a_mensagem_conta_so_a_viva`, `test_MORDE_so_a_morta_nao_cobra_ninguem` | Pendência viva distingue recobrança de recusa. `app/chamados/tests/test_reabrir_pendente_pelo_juiz.py:71,78` |
-| `test_RED_post_recusa_corrigivel_a_mais_na_releitura_sob_a_trava`, `test_RED_post_recusa_queda_a_zero_sem_recobrar` | Anúncio obsoleto recusa inclusive quando a contagem cai a zero. `app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:191,205` |
-| `test_z6_reabrir_pergunta_materializada_bloqueada_BUG` | Pergunta validada e materializada conserva instante. `app/chamados/tests/test_chamados_views_s109.py:375` |
-| `test_sem_lastro_e_corrigivel_pelo_colab`, `test_validada_nao_e_corrigivel` | Carimbo sem lastro pode reabrir, com validação fica protegido. `app/chamados/tests/test_leitores_ouvem_a_lei.py:42,46` |
-| `test_RED_corrigiveis_nao_lista_instante_sem_texto` | Par ilegal não conta como resposta corrigível. `app/chamados/tests/test_f1nova_b2_leitores.py:123` |
-| `test_RED_A_reabertura_posterior_a_validacao_limpa_coluna_e_composta` | Escritor direto compensa validação chegada enquanto esperava a trava e conserva foto. `app/chamados/tests/test_e4c_f5_a1_leitura_sob_trava.py:38-60` |
-
-**Mudança após DESLIGADO**
-
-- A via terminal vence mesmo resposta existente. `app/chamados/models.py:3133`.
-- O juiz de corrigibilidade e o escritor excluem via desligamento. O escritor também exclui colaborador desligado sob trava. `app/chamados/juizes.py:1962-1968`; `app/chamados/services/disputa_emissao.py:1846-1854`.
-- O lote preserva a via. `app/chamados/models.py:4098-4107`.
-- A view continua priorizando o ramo corrigível. Se o escritor devolver zero após a exclusão por desligamento, a view ainda segue para nota, push, log e mensagem de sucesso com zero. `app/chamados/views.py:1476-1519`.
-
-**Achados adicionais**
-
-- O juiz de corrigibilidade aceita qualquer pergunta respondida sem carimbo de materialização, mesmo que o juiz de vitalidade responda falso, devido ao `or`. Isso merece consideração nos casos de competência exportada. `app/chamados/juizes.py:1694-1698,1962-1968`.
-- Recobrança conta todas as não respondidas, enquanto a mensagem do POST conta somente as vivas, podendo divergir da trilha. `app/chamados/services/disputa_emissao.py:2010-2035`; `app/chamados/views.py:1480-1495`.
-
-Resultados de execução dos testes e impacto real em produção [nao verificado]. [nao verificado]
-
-_5131 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5132 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
