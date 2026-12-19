@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 07:48** · publicado em **19/12/2026 07:49** (UTC-3)
+> Ultima resposta processada: **19/12/2026 07:52** · publicado em **19/12/2026 07:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 07:52 · sessao 98e7829c9896 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: verde 1 | proximo: homologação pelo Code e opus | onde: app/ponto/motor_calculo_v2.py:2189.
+
+## Diff entregue
+
+```diff
+@@ -2185,10 +2185,11 @@ class MotorBase:
+         if not pagos:
+             return
+         pagos = sorted(pagos, key=lambda p: p.entrada)
+-        dobra = self._feriado_dobra_no_dia(dia)
+-        if dobra:
++        dobra = False
++        if self._feriado_dobra_no_dia(dia):
+             partes = sorted(pagos + creditos, key=lambda p: p.entrada)
+             self._escrever_dobra_do_dia(partes, reapuracao=True)
++            dobra = True
+```
+
+A pergunta ao juiz ocorre uma única vez na função. O indicador da reapuração nasce no ramo positivo e alimenta o leitor em `app/ponto/motor_calculo_v2.py:2199`.
+
+## Evidência executada
+
+- **RED da base** — uma violação em `app/ponto/motor_calculo_v2.py:2191`.
+- **Entregue** — `violacoes_da_dobra` devolveu `[]` (`app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:180`).
+- **Mutante** — uma violação, com o motivo `chamada do escritor sem o juizo positivo do dia`, em `app/ponto/motor_calculo_v2.py:2191`.
+
+A função pura foi executada com Python 3, utilizando o universo de fontes do próprio selo (`app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:264`).
+
+## Mutante
+
+Restaura a pergunta indireta que o selo rejeita.
+
+```diff
+-        dobra = False
+-        if self._feriado_dobra_no_dia(dia):
++        dobra = self._feriado_dobra_no_dia(dia)
++        if dobra:
+             partes = sorted(pagos + creditos, key=lambda p: p.entrada)
+             self._escrever_dobra_do_dia(partes, reapuracao=True)
+-            dobra = True
+```
+
+## Fechamento
+
+- Único arquivo alterado — `app/ponto/motor_calculo_v2.py:2188`.
+- Zero juízes novos. Zero testes novos. [nao verificado]
+- `git diff --check` limpo. Ausência de `__pycache__` conferida.
+- Suíte Django e homologação final [nao verificado]. [nao verificado]
 
 ## 19/12 07:48 · sessao fa167b688b7f · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -2837,126 +2888,4 @@ O placar fornecido registra 80 testes verdes no controle e falhas no RED e nos m
 
 Conferência realizada somente por leitura. Nenhum arquivo criado, editado ou apagado.
 
-## 19/12 06:44 · sessao 745d37c92075 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar REDs, mutantes e suite | onde: app/chamados/reconciliador.py:1105
-
-**Cura entregue nos três arquivos autorizados.** Sintaxe Python validada e asserções existentes preservadas por comparação de AST. Execução Django [nao verificado].
-
-## 1. Decisões implementadas
-
-- D1 — Revalidação pós-lavra integral, incluindo protestos e CVC. `app/chamados/reconciliador.py:1083-1115,1197-1208`.
-- D2 — `_ctx_c2` transporta o par `(julgada_antes, agora)` obtido antes da tentativa. A releitura usa a ata atual, distingue primeiro julgamento de ausência de tentativa e conserva a precedência do contexto temporal do cartório. `app/chamados/reconciliador.py:894-902,1099-1111,1188-1206`.
-- D4 — O MORDE recebeu duas batidas aprovadas em 21/10. A asserção original permanece, acrescida da testemunha de destino vivo. `app/chamados/tests/test_emissao_reemite_c2.py:63-85`.
-
-O predicado continua sendo `parcial_so_lista`. Juízes novos = 0. `app/chamados/reconciliador.py:1093-1111`.
-
-## 2. REDs e controles
-
-| Teste | Resultado exigido | [nao verificado]
-|---|---|
-| `test_RED_foto_cobravel_lavra_concorde_veta_c2` | Lavra real concorde, CVC ausente, zero nascimento. `app/chamados/tests/test_emissao_reemite_c2.py:87` |
-| `test_RED_c2_lavra_primeiro_julgamento_da_parcial_e_emite` | Destino vivo. `app/ponto/tests/test_cobparc7_instante_do_ato.py:191` |
-| `test_RED_c2_lavra_parcial_com_fato_novo_e_emite` | Destino vivo. `app/ponto/tests/test_cobparc7_instante_do_ato.py:194` |
-| `test_RED_c2_falha_apos_lavrar_parcial_com_fato_novo_e_emite` | Destino vivo após exceção na tentativa. `app/ponto/tests/test_cobparc7_instante_do_ato.py:197` |
-| `test_controle_c2_lavra_parcial_sem_fato_novo_e_recusa` | Recusa pós-lavra. `app/ponto/tests/test_cobparc7_instante_do_ato.py:200` |
-| `test_controle_c2_parcial_sem_periodo_recusa` | Recusa barata. `app/ponto/tests/test_cobparc7_instante_do_ato.py:203` |
-
-Todos os resultados de execução [nao verificado].
-
-### Motivo esperado do RED na base
-
-A fixture da parcial exige lavra real, carimbo gravado, E13:00 apagada e protesto cobrável. Controla a emissão interna do cartório e verifica diretamente o destino produzido pelo C2. `app/ponto/tests/test_cobparc7_instante_do_ato.py:149-189`.
-
-Na base, o carimbo recém-gravado passa a ser lido como julgamento anterior. O predicado manda a parcial para a lista, fazendo falhar `self.assertIs(retorno, cobrar)` nos três REDs positivos. `app/ponto/services/cartorio.py:90-108,450-455,1263-1266` e `app/ponto/tests/test_cobparc7_instante_do_ato.py:178`. RED efetivo [nao verificado].
-
-## 3. Conta de consultas
-
-| Teto | Delta SELECT | Delta SAVEPOINT/RELEASE | Conta estática |
-|---|---:|---:|---:|
-| Costura estável — 224 | 0 | 0 | 224 + 0 = 224 |
-| Recusa barata — 32 | 0 | 0 | 32 + 0 = 32 |
-
-O transporte temporal aproveita a leitura existente de `CelulaDia`. O ramo de recusa barata antecede `_ctx_c2`. `app/chamados/reconciliador.py:884-902,1149,1176-1208`.
-
-Tetos declarados em `app/ponto/tests/test_selo_chokepoint_escrita.py:291,296`. Totais efetivos [nao verificado].
-
-## 4. Mutantes sobre a entrega
-
-Os quatro mutantes abaixo passaram pela validação sintática em memória. A morte de cada mutante em execução permanece [nao verificado].
-
-**M1 — Dispensar exclusivamente o protesto pós-lavra.**
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1084,5 +1084,5 @@
-             _prot_c2 = _Cel_c2.objects.filter(colaborador_id=colab.pk, data=data_ctx).values_list(
-                 'protestos', flat=True).first()
--            if not (set(_prot_c2 or []) & set(_PQC_c2)):
-+            if instante_lavra is None and not (set(_prot_c2 or []) & set(_PQC_c2)):
-                 return True
-         # LISTA-SEM-PUSH VALE AQUI (COBPARC v4; corte JUIZ-PERIODO-DA-PARCIAL (i)). Com a ausencia parcial deixando de calar [nao verificado]
-```
-
-Deve morrer em `test_RED_foto_cobravel_lavra_concorde_veta_c2`, na testemunha `abrir.assert_not_called()`. A porta comum também protege o nascimento contra célula absolvida. `app/chamados/tests/test_emissao_reemite_c2.py:116` e `app/chamados/models.py:1204-1216`.
-
-**M2 — Ler o carimbo recém-gravado como anterior.**
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1104,5 +1104,6 @@
-                 if _cel_psl:
-                     if instante_lavra is not None and agora_do_ato is None:
--                        julgada_antes, agora_do_ato = instante_lavra
-+                        _, agora_do_ato = instante_lavra
-+                        julgada_antes = _cel_psl['julgada_em']
-                     else:
-                         julgada_antes = _ja_c2(colab.pk, _d_hz, _cel_psl['julgada_em'])
-```
-
-Deve morrer nos três REDs positivos da parcial, pela cobrança calada. `app/ponto/tests/test_cobparc7_instante_do_ato.py:178,191-198`.
-
-**M3 — Suprimir a revalidação pós-lavra.**
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1195,5 +1195,5 @@
-         # A lavra pode emitir ou reconciliar chamados no proprio ato, mesmo sob C.
-         # Revalida apos a tentativa, inclusive se a nomeacao do marco falhou.
--        if instante_lavra is not None:
-+        if False:
-             # No ramo pretravado da costura, o reate pode capturar um erro SQL
-             # aqui. Desfaz o savepoint antes de devolver o erro a transacao da
-```
-
-Deve morrer no RED da foto concorde, no controle sem fato novo e nos REDs existentes de alteração do veto durante a lavra. `app/chamados/tests/test_emissao_reemite_c2.py:87,730,733` e `app/ponto/tests/test_cobparc7_instante_do_ato.py:200`.
-
-**M4 — Suprimir a recusa pela ausência.**
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1069,6 +1069,4 @@
-         # que vence o dia o explica (a composicao unica `_coberto_por_ausencia`); era `ausencia_cobre(...) is not None`, e a
-         # parcial COM periodo calava a re-emissao do RESTO que a grade deixou cobrado.
--        if dia and _aus_c2(colab, dia):
--            return True
-         # O c2 SO COBRA O QUE A EMISSAO COBRA (23/10, VARREDURA 1b-iii-b). Ele e um SEGUNDO emissor do chamado do
-         # dia e julgava so pelos vetos de `celula_veta_cobranca` -- predicado mais fraco que o do cartorio. Medido
-```
-
-Deve morrer no controle sem período, pela tentativa indevida de lavra. `app/ponto/tests/test_cobparc7_instante_do_ato.py:160,203`.
-
-## 5. Entrega e verificação
-
-- Origem e escritor único — `app/chamados/reconciliador.py:960,1209`.
-- Consumidores — batida em `app/ponto/signals.py:254`, emissão em `app/chamados/services/disputa_emissao.py:498` e encerramento de filho em `app/chamados/signals.py:402`.
-- `git diff --check` e compilação sintática em memória concluídos. Diff restrito aos três arquivos autorizados.
-- REDs na base, GREEN, mutantes executados, tetos medidos e suíte integral [nao verificado]. [nao verificado]
-
-A certificação permanece com o Code e o opus verificador.
-
-_4868 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4869 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
