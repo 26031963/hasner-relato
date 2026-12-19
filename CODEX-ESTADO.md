@@ -1,7 +1,218 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 10:51** · publicado em **19/12/2026 10:51** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:02** · publicado em **19/12/2026 11:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:02 · sessao c190c3c60ef8 · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suite, seguido do opus verificador | onde: app/ponto/services/cartorio.py:1446.
+
+## 1. Cura entregue
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Conferência antecipada restrita às células com efeito inválido que passariam pelas guardas da lavra. Ambos os ramos reutilizam a decisão de pular. `app/ponto/services/cartorio.py:1446,1483,1547,1653,1716` |
+| D1b | `completar_status` dispensa a conferência de efeito. `app/ponto/services/cartorio.py:1449` |
+| D2 | O mesmo predicado de recusa é aplicado novamente antes dos efeitos de cada célula. `app/ponto/services/cartorio.py:1556,1844` |
+| D3 | Vigia e passivo registram a recusa, incrementam `efeitos_ausencia_recusados` e prosseguem. A vigia retira a célula recusada dos fechados. `app/ponto/services/vigia_de_hora.py:187`, `app/ponto/services/furos_sem_cobranca.py:132` |
+| D4 | A cobrança manual devolve `ok=False`, identifica o tipo, pede a correção do cadastro e conserva a trilha do toque. `app/chamados/services/cobrar_dia.py:39-46` |
+| D5 | A prova do zero exige resposta zero do juiz para cada data sem linha. A alimentação de células, escalas e folgas é feita em lote. `app/ponto/services/dia_pago.py:447-493` |
+
+A guarda adicional após a classificação, que compara a ponta sem par com a ata anterior, também participa da conferência. `app/ponto/services/cartorio.py:1830-1844`.
+
+## 2. REDs escritos
+
+Os sete testes entram pelas portas solicitadas. Os resultados abaixo descrevem a falha esperada sob cada mutante. A execução permanece [nao verificado]. [nao verificado]
+
+| Caso | Teste e motivo esperado do RED | [nao verificado]
+|---|---|
+| a | `test_recorte_entregue_sem_par_invalido_conserva_ata_e_lavra_outro_dia` — a validação integral recusa o colaborador e impede a relavra válida. `app/ponto/tests/test_abono_a4_portas.py:215` |
+| b | `test_completar_status_independe_de_efeito_invalido_em_outra_celula` — a exceção interrompe o preenchimento do status. `app/ponto/tests/test_abono_a4_portas.py:250` |
+| c | `test_recusa_antes_de_emitir_cobranca_da_primeira_celula` — retirar a conferência antecipada permite emitir, carimbar ou chamar o push antes da recusa. Inclui controle positivo da cobrança da primeira célula. `app/ponto/tests/test_abono_a4_portas.py:275` |
+| d | `test_recusa_efeito_na_vigia_preserva_o_lote_e_exclui_do_prazo` — a exceção interrompe a vigia antes do segundo colaborador e da emissão de prazo. `app/ponto/tests/test_vigia_de_hora.py:132` |
+| e | `test_passivo_continua_depois_de_recusar_efeito` — a exceção impede o processamento do segundo item. `app/ponto/tests/test_abono_a4_portas.py:310` |
+| f | `test_post_responde_recusa_de_efeito_e_grava_toque` — a exceção escapa pelo POST e impede a resposta de recusa. `app/chamados/tests/test_cobrar_dia.py:113` |
+| g | `test_cartao_folga_suprimida_e_plantao_abonado_sem_linha_conserva_previsto` — a supressão da única linha diária apaga indevidamente as 11 horas previstas. Inclui o par com folga sem linha e resposta desconhecida do juiz. `app/relatorios/tests/test_lavratura_parcial.py:193` |
+
+O caso a instala a fotografia histórica da ponta sem par na ata da fixture e exercita a guarda pelo comando real. A produção dessa fotografia pelas batidas permanece [nao verificado]. `app/ponto/tests/test_abono_a4_portas.py:215`.
+
+## 3. Mutantes para certificação
+
+Cada diff abaixo é independente e relativo à cura entregue. Os sete foram conferidos sintaticamente em memória. A morte de cada mutante pelo respectivo teste permanece [nao verificado]. [nao verificado]
+
+### M1 — D1, volta a validar a seleção inteira
+
+Teste que deve matar — caso a, `app/ponto/tests/test_abono_a4_portas.py:215`.
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -1450,3 +1450,5 @@
+             return []
+-        return [cel for cel in cels if _erro_de_efeito(cel) is not None]
++        for cel in cels:
++            _recusar_efeito(cel)
++        return []
+ 
+```
+
+### M2 — D1/D2, retira a conferência anterior aos efeitos
+
+Teste que deve matar — caso c, `app/ponto/tests/test_abono_a4_portas.py:275`. A recusa dentro do laço permanece ativa, permitindo provar a necessidade da conferência antecipada.
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -1450,3 +1450,3 @@
+             return []
+-        return [cel for cel in cels if _erro_de_efeito(cel) is not None]
++        return []
+ 
+```
+
+### M3 — D1b, volta a conferir efeito em `completar_status`
+
+Teste que deve matar — caso b, `app/ponto/tests/test_abono_a4_portas.py:250`.
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -1449,2 +1449,4 @@
+         if completar_status:
++            for cel in cels:
++                _recusar_efeito(cel)
+             return []
+```
+
+### M4 — D3, retira o tratamento da vigia
+
+Teste que deve matar — caso d, `app/ponto/tests/test_vigia_de_hora.py:132`.
+
+```diff
+--- a/app/ponto/services/vigia_de_hora.py
++++ b/app/ponto/services/vigia_de_hora.py
+@@ -20,3 +20,2 @@
+ import datetime
+-import logging
+ 
+@@ -141,6 +140,5 @@
+     from core.constants import isento_ponto
+-    from ponto.services.cartorio import EfeitoAusenciaRecusado, julgar_celula, marcos_vencidos
++    from ponto.services.cartorio import julgar_celula, marcos_vencidos
+ 
+     _w = write or (lambda _s: None)
+-    registrar_recusa = write or logging.getLogger(__name__).warning
+     hoje = timezone.localtime(agora).date()
+@@ -184,10 +182,3 @@
+                 tot['candidatas'] += 1
+-                try:
+-                    r = julgar_celula(c, cel.data, agora=agora, apply_=apply_, teto_de_hoje=True, write=_w) or {}
+-                except EfeitoAusenciaRecusado as exc:
+-                    if apply_ and not _pend:
+-                        fechados.pop()
+-                    tot['efeitos_ausencia_recusados'] += 1
+-                    registrar_recusa(f'[EFEITO-AUSENCIA-RECUSADO] colab={c.pk} dia={cel.data}: {exc}')
+-                    continue
++                r = julgar_celula(c, cel.data, agora=agora, apply_=apply_, teto_de_hoje=True, write=_w) or {}
+                 for k in ('julgadas', 'pulados', 'emitidos', 'protestos', 'reconciliados'):
+```
+
+### M5 — D3, retira o tratamento do passivo
+
+Teste que deve matar — caso e, `app/ponto/tests/test_abono_a4_portas.py:310`.
+
+```diff
+--- a/app/ponto/services/furos_sem_cobranca.py
++++ b/app/ponto/services/furos_sem_cobranca.py
+@@ -33,3 +33,2 @@
+ import datetime
+-import logging
+ 
+@@ -122,5 +121,4 @@
+     from chamados.models import ChamadoColaborador
+-    from ponto.services.cartorio import EfeitoAusenciaRecusado, julgar_celula
++    from ponto.services.cartorio import julgar_celula
+     out = collections.Counter()
+-    registrar_recusa = write or logging.getLogger(__name__).warning
+     for _emp, cid, data, porta in itens:
+@@ -129,8 +127,3 @@
+         colab = Colaborador.objects.get(pk=cid)
+-        try:
+-            julgar_celula(colab, data, forcar=True, write=write)
+-        except EfeitoAusenciaRecusado as exc:
+-            out['efeitos_ausencia_recusados'] += 1
+-            registrar_recusa(f'[EFEITO-AUSENCIA-RECUSADO] colab={cid} dia={data}: {exc}')
+-            continue
++        julgar_celula(colab, data, forcar=True, write=write)
+         viva = ChamadoColaborador.objects.filter(colaborador=colab, status_local__in=VIVOS,
+```
+
+### M6 — D4, retira a resposta da cobrança manual
+
+Teste que deve matar — caso f, `app/chamados/tests/test_cobrar_dia.py:113`.
+
+```diff
+--- a/app/chamados/services/cobrar_dia.py
++++ b/app/chamados/services/cobrar_dia.py
+@@ -40,8 +40,3 @@
+                   'COBRAR-DIA manual por %s: dia=%s' % (getattr(autor, 'username', autor), data))
+-    try:
+-        out = cartorio.julgar_celula(colaborador, data, forcar=True, toque=True)
+-    except cartorio.EfeitoAusenciaRecusado as exc:
+-        return {'ok': False, 'msg': ('Cobrança do dia %s recusada (%s). '
+-                                    'O cadastro do tipo de ausência precisa ser corrigido.' % (dd, exc)),
+-                'chamados': [], 'perguntas': []}
++    out = cartorio.julgar_celula(colaborador, data, forcar=True, toque=True)
+     if out is None:
+```
+
+### M7 — D5, retira a pergunta ao juiz dos dias sem linha
+
+Teste que deve matar — caso g, `app/relatorios/tests/test_lavratura_parcial.py:193`.
+
+```diff
+--- a/app/ponto/services/dia_pago.py
++++ b/app/ponto/services/dia_pago.py
+@@ -454,4 +454,2 @@
+     """
+-    from datetime import timedelta
+-
+     from escala.models import CelulaDia
+@@ -480,15 +478,3 @@
+ 
+-    ini, fim = recorte
+-    sem_linha = {ini + timedelta(days=i) for i in range((fim - ini).days + 1)} - datas
+-    if not sem_linha:
+-        return True
+-    from escala.alimentacao import celulas_do_periodo, folgas_do_periodo
+-    from escala.models import EscalaColaborador
+-    from escala.utils import minutos_previstos_do_dia
+-
+-    celulas = celulas_do_periodo([colab.pk], ini, fim)
+-    escalas = list(EscalaColaborador.objects.filter(colaborador=colab).select_related('tipo_escala'))
+-    folgas = folgas_do_periodo([esc.pk for esc in escalas], ini, fim)
+-    return all(minutos_previstos_do_dia(colab, data, celulas=celulas, folgas=folgas, escalas=escalas) == 0
+-               for data in sorted(sem_linha))
++    return True
+ 
+ 
+```
+
+## 4. Integridade da entrega
+
+Conferências estáticas realizadas na cópia:
+
+- HEAD confirmado em `4c1fb1f269faf998cf57e08732ba06a1aae8ab67`.
+- Dez arquivos alterados dentro do escopo autorizado.
+- Sete testes acrescentados. A comparação da AST com a base confirmou que todos os métodos de teste preexistentes permanecem idênticos. [nao verificado]
+- Análise sintática dos dez arquivos e dos sete mutantes concluída. `git diff --check` sem ocorrências.
+- Nenhum arquivo novo, commit ou execução Django. Nenhum bytecode criado. [nao verificado]
+
+**Certificação pendente** — suite, REDs executados, morte dos mutantes, rollback efetivo e comportamento em produção [nao verificado]. Ruff indisponível no ambiente. [nao verificado]
+
+**LEI-AKITA:** origem=app/ponto/services/cartorio.py:1420 e app/ponto/services/dia_pago.py:447, testemunha=ata lavrada e minutos_previstos_do_dia, RED=sete casos acima, quem-mais-le=censo fechado, juizes novos=0, padrao=juiz unico.
+
+**Perguntas de lei: 0.**
 
 ## 19/12 10:51 · sessao 9d9b6017d848 · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -2125,137 +2336,4 @@ As divergências documentais acima não alteram a decisão de fila. `CORTES.md:8
 
 perguntas de lei: 0
 
-## 19/12 10:11 · sessao 1a7e310747f5 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-RESUMO: verde 48 | proximo: Code e opus certificarem a volta inteira | onde: app/ponto/tests/dia_batida_c1_apoio.py:145
-
-## Cura entregue
-
-- D1. Carregada a fonte real de `ponto.janelas` antes de executar `turnos.py`, preservando o timezone do dublê e a precedência dos atributos de `extras`. `app/ponto/tests/dia_batida_c1_apoio.py:133-149`
-- D2. Registrada a composição. Contadores medidos: pareadores=9, derivações=47, A1=6, B1=44. `app/core/tests/test_medida_turno_do_par.py:131-145`
-- D3. Retirada exclusivamente a linha correspondente ao teste curado. `app/core/tests/testes_sem_relogio.txt:341`
-
-O diff contém somente os três arquivos autorizados.
-
-## RED-CERTO
-
-Execução local por `unittest`, sem Django, com bytecode desabilitado.
-
-| Execução | Resultado |
-|---|---|
-| Antes da cura | 45 testes, 7 erros e 2 falhas | [nao verificado]
-| Após a cura | 48 testes passaram | [nao verificado]
-| Mutante D1 | 43 testes, os mesmos 7 erros | [nao verificado]
-| Mutante D2 | Falha da composição |
-| Mutante D3 | Falha da lista de dívida |
-
-Os sete erros reproduzidos na base e no mutante são `ImportError` em `app/ponto/turnos.py:42`.
-
-| Teste | Local | [nao verificado]
-|---|---|
-| Lote publica veto K6 | `app/chamados/tests/test_dia_batida_c1.py:219` |
-| Lote reapresenta saída overnight | `app/chamados/tests/test_dia_batida_c1.py:237` |
-| Presença na borda inicial | `app/escala/tests/test_dia_batida_c1.py:55` |
-| Presença na borda final | `app/escala/tests/test_dia_batida_c1.py:62` |
-| Retratada única | `app/escala/tests/test_dia_batida_c1.py:68` |
-| Parou conta cinco dias | `app/ponto/tests/test_dia_batida_c1.py:241` |
-| Preserva volume da pauta | `app/ponto/tests/test_dia_batida_c1.py:249` |
-
-As duas falhas restantes foram reproduzidas em `app/core/tests/test_medida_turno_do_par.py:497` e `app/core/tests/test_selo_teste_sem_relogio.py:74`.
-
-Volta inteira de 20.910 testes após a cura e certificação pelo Code e opus [nao verificado]. [nao verificado]
-
-## Censo dos demais dublês
-
-A busca estática encontrou os seguintes casos relevantes.
-
-- `app/ponto/tests/test_feriado_l097_c11.py:399` e `:455` montam o pacote `ponto` falso com o atributo `janelas`. Exercitam `apurar_lote`, que consome esse atributo em `app/ponto/services/he_pendente_lavrado.py:188`.
-- `app/ponto/tests/test_dedup_retratada_c1.py:127-129` extrai exclusivamente `batidas_apuraveis`.
-- `app/chamados/tests/e3_c8b_apoio.py:134-167` extrai funções selecionadas e fornece seus próprios módulos.
-- `app/chamados/tests/test_os6_relogio_memoria.py:700` e `app/ponto/tests/test_juiz_unico_eventos.py:162` usam a importação normal de `ponto.turnos`.
-
-Nenhum caso adicional exigindo a mesma cura foi identificado nesses leitores. Execução dos demais dublês [nao verificado].
-
-## Diff
-
-```diff
-diff --git a/app/core/tests/test_medida_turno_do_par.py b/app/core/tests/test_medida_turno_do_par.py
-@@ -140,6 +140,7 @@ COMPOSICAO_REGISTRADA = [
-     'escala/servico_jornada.py::turno_cruza_meia_noite',
-     'escala/utils.py::donos_da_janela',
-     'escala/utils.py::marcos_dna_periodo',
-+    'ponto/janelas.py::limites_das_batidas_da_apuracao',
-     # DIA-DA-BATIDA-JUIZ-UNICO f22: periodos_do_dia carrega a candidata da ata.
-     'ponto/juiz_batida.py::_carregar_candidata_da_ata',
-     'ponto/juiz_batida.py::_hhmm',
-diff --git a/app/core/tests/testes_sem_relogio.txt b/app/core/tests/testes_sem_relogio.txt
-@@ -338,7 +338,6 @@ ponto/tests/test_coberto_range_aberto.py
- ponto/tests/test_cobertura_caracterizacao.py
- ponto/tests/test_cobertura_followup.py
- ponto/tests/test_cobranca_suspensa_por_ausencia_aberta.py
--ponto/tests/test_colabs_em_turno_stored.py
- ponto/tests/test_contract_competencia_lavrada.py
- ponto/tests/test_credito_no_proprio_dia.py
- ponto/tests/test_declarar_dia.py
-diff --git a/app/ponto/tests/dia_batida_c1_apoio.py b/app/ponto/tests/dia_batida_c1_apoio.py
-@@ -130,8 +130,10 @@ def alimentacao(batidas=(), vinculo=None, dna=None, **extras):
-     escala.update(extras.pop('escala.alimentacao', {}))
-     servico = {'turno_cruza_meia_noite': funcao('escala/servico_jornada.py', 'turno_cruza_meia_noite')}
-     servico.update(extras.pop('escala.servico_jornada', {}))
-+    janelas_extras = extras.pop('ponto.janelas', {})
-     with modulos(**{
-         'django.utils': {'timezone': timezone},
-+        'ponto.janelas': {},
-         'ponto.models': modelos,
-         'ponto.management.commands.detectar_par_relampago': {'DURACAO_ECO_SEG': 60},
-         'ponto.motor_calculo_v2': {'MotorBase': SimpleNamespace(CADASTRO_NAO_DESCREVE_MIN=180)},
-@@ -140,6 +142,10 @@ def alimentacao(batidas=(), vinculo=None, dna=None, **extras):
-         'escala.utils': {'marcos_dna_periodo': lambda *_a, **_kw: dna or {}},
-         **extras,
-     }):
-+        arquivo_janelas = 'ponto/janelas.py'
-+        janelas = vars(sys.modules['ponto.janelas'])
-+        exec(compile(fonte_real(arquivo_janelas), arquivo_janelas, 'exec'), janelas)
-+        janelas.update(janelas_extras)
-         exec(compile(fonte_real(arquivo), arquivo, 'exec'), jd)
-         # O lote não tem atas. O dublê entrega somente essa alimentação.
-         jd['papel_por_minuto_da_ata'] = lambda *_a, **_kw: {}
-```
-
-## Mutante D1
-
-Executado em memória. Remove a alimentação da fonte real de `ponto.janelas` e restaura o comportamento da base.
-
-```diff
---- a/app/ponto/tests/dia_batida_c1_apoio.py
-+++ b/app/ponto/tests/dia_batida_c1_apoio.py
-@@ -133,5 +133,3 @@
--    janelas_extras = extras.pop('ponto.janelas', {})
-     with modulos(**{
-         'django.utils': {'timezone': timezone},
--        'ponto.janelas': {},
-         'ponto.models': modelos,
-@@ -145,5 +143,1 @@
--        arquivo_janelas = 'ponto/janelas.py'
--        janelas = vars(sys.modules['ponto.janelas'])
--        exec(compile(fonte_real(arquivo_janelas), arquivo_janelas, 'exec'), janelas)
--        janelas.update(janelas_extras)
-         exec(compile(fonte_real(arquivo), arquivo, 'exec'), jd)
-```
-
-Resultado observado: os sete erros retornaram por ausência de `limites_das_batidas_da_apuracao` em `app/ponto/turnos.py:42`.
-
-Também foram exercitados em memória os mutantes de D2, retirando o registro da composição, e D3, reinserindo a linha de dívida. Ambos reproduziram suas respectivas falhas.
-
-## LEI-AKITA
-
-- Origem: `app/ponto/tests/dia_batida_c1_apoio.py:115`
-- Testemunha: `app/ponto/janelas.py:12`
-- RED: nove vermelhos reproduzidos localmente.
-- Quem mais lê: os três `test_dia_batida_c1.py` enumerados acima.
-- Juízes novos: 0.
-- Padrão: juiz único.
-
-`git diff --check` passou. Nenhum commit realizado ou `__pycache__` encontrado na conferência final. [nao verificado]
-
-_4953 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4954 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
