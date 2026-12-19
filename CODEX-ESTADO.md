@@ -1,7 +1,297 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:02** · publicado em **19/12/2026 02:02** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:03** · publicado em **19/12/2026 02:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:03 · sessao 07bb767a4cd5 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir REDs, mutantes e suite | onde: app/ponto/tests/test_pisos_adesao_f5.py:196
+
+## 1. Cura e diff por arquivo
+
+| Arquivo | Diff | Alteração |
+|---|---:|---|
+| `emitir_furo_retroativo.py:60-65` | +2/-2 | Piso extraído do próprio mapa histórico. |
+| `supra_juiz.py:110-115` | +2/-4 | Piso e contagem extraídos do mesmo mapa. |
+| `reconciliar_grade.py:104-107` | +4/-5 | Uma carga histórica em lote para todos os colaboradores selecionados. |
+| `test_pisos_adesao_f5.py:89-339` | +126/-10 | Sete casos de corrida, dois de universo F20 e um controle da primeira PK. |
+
+As asserções existentes foram preservadas. O observador do lote passou a acompanhar o retorno da autoridade utilizada pela produção. `app/ponto/tests/test_pisos_adesao_f5.py:307-339`.
+
+### D1 — Contraexemplo confirmado
+
+Uma S de intervalo às 00h01, seguida de E às 00h02 e S às 07h50, produz este mapa histórico, reproduzido em memória pelo juiz real.
+
+| PK | Dia julgado |
+|---|---|
+| 3 | 21/11 |
+| 1 | 20/11 |
+| 2 | 20/11 |
+
+A primeira PK apurável tem dia **21/11**, enquanto o menor dia é **20/11**. A marca de intervalo sem turno conserva o dia civil. O par posterior pertence à véspera. `app/ponto/turnos.py:319-331,1333-1383,3105-3114`.
+
+Por isso, os três comandos utilizam a primeira resposta do mapa, cuja ordem é estabelecida pela carga `(timestamp, pk)` e preservada pela projeção. `app/ponto/turnos.py:3162-3163,3187,3105-3114`.
+
+### D2 — Lote
+
+`reconciliar_grade` entrega todos os colaboradores selecionados à carga histórica. Quem possui marca viva recebe o piso daquela carga. A ausência de histórico mantém o piso ausente. `app/ponto/management/commands/reconciliar_grade.py:104-115`.
+
+## 2. RED-CERTO
+
+A interposição utiliza `patch.object(..., wraps=interpor)`.
+
+- Nos classificadores, a alteração ocorre depois da resposta histórica e antes da seleção da primeira PK existente na base. `app/ponto/tests/test_pisos_adesao_f5.py:196-237`.
+- Na grade, ocorre imediatamente antes da carga histórica, quando a base já selecionou as primeiras PKs. `app/ponto/tests/test_pisos_adesao_f5.py:239-276`.
+- F20 inclui retratada dentro do pad e primeira viva fora dele. `app/ponto/tests/test_pisos_adesao_f5.py:278-290`.
+
+Execução dos REDs com banco e morte efetiva dos mutantes [nao verificado].
+
+## 3. Mutantes de produção
+
+Os oito blocos abaixo passaram individualmente por `git apply --check` contra a cópia construída. A certificação comportamental cabe ao Code.
+
+### M1 — Reintroduzir a segunda consulta no emissor
+
+Testes que devem matar o mutante: [nao verificado]
+
+- `test_RED_B1_furo_gravada_entre_leituras`
+- `test_RED_B1_furo_retratada_entre_leituras`
+
+A primeira PK recém-gravada fica ausente do mapa, ou a primeira marca retratada desaparece da consulta posterior. O piso esperado D+2 perde-se. `app/ponto/tests/test_pisos_adesao_f5.py:196-231`.
+
+```diff
+--- a/app/ponto/management/commands/emitir_furo_retroativo.py
++++ b/app/ponto/management/commands/emitir_furo_retroativo.py
+@@ -62,7 +62,8 @@
+             if not contagem_por_dia:
+                 continue
+             # O mapa histórico preserva a ordem (timestamp, pk) das marcas apuráveis.
+-            adesao = next(iter(dias_por_batida.values()))
++            _p = batidas_apuraveis(c).order_by('timestamp', 'pk').first()
++            adesao = dias_por_batida.get(_p.pk) if _p else None
+             # T4.2-LEITOR (01/09): pergunta a CELULA. Enquanto montasse a grade,
+             # este passe perguntava com uma fonte e o cartorio respondia com
+             # outra — a mesma discordancia que o T6.1 curou no supra_juiz.
+```
+
+### M2 — Reintroduzir a segunda consulta no supra-juiz
+
+Testes que devem matar o mutante: [nao verificado]
+
+- `test_RED_B1_supra_gravada_entre_leituras`
+- `test_RED_B1_supra_retratada_entre_leituras`
+
+O teste exige o piso D+2 e a classificação real `FURO_PRE_ADOCAO`. `app/ponto/tests/test_pisos_adesao_f5.py:196-237`.
+
+```diff
+--- a/app/ponto/management/commands/supra_juiz.py
++++ b/app/ponto/management/commands/supra_juiz.py
+@@ -112,7 +112,8 @@
+             if not contagem_por_dia:
+                 continue
+             # A primeira marca apurável vem do mesmo histórico da contagem, em ordem (timestamp, pk).
+-            adesao = next(iter(dias_por_batida.values()))
++            _p = batidas_apuraveis(c).order_by('timestamp', 'pk').first()
++            adesao = dias_por_batida.get(_p.pk) if _p else None
+             # CASA-CHAMADO-C1 (lei 25/10 15:1x (a)): "o dia acabou?" e a juiza do dia encerrado, pela janela.
+             from ponto.turnos import dias_encerrados
+             _enc = dias_encerrados(c, ini, fim, agora=agora, motivos=True)
+```
+
+### M3 — Separar novamente identidade e julgamento na grade
+
+| Teste | Motivo esperado do RED | [nao verificado]
+|---|---|
+| `test_RED_B1_grade_gravada_entre_leituras` | Piso antigo D+2 produz duas pré-adesões. Esperada uma. |
+| `test_RED_B1_grade_primeira_viva_gravada_entre_leituras` | Seleção inicial vazia perde a primeira viva de D+1. |
+| `test_RED_B1_grade_retratada_entre_leituras` | PK retratada perde a resposta, apesar da S viva em D+2. Esperadas duas pré-adesões. |
+
+`app/ponto/tests/test_pisos_adesao_f5.py:255-276`.
+
+```diff
+--- a/app/ponto/management/commands/reconciliar_grade.py
++++ b/app/ponto/management/commands/reconciliar_grade.py
+@@ -101,10 +101,11 @@
+         if o['limit']:
+             colabs = colabs[:o['limit']]
+         colabs = list(colabs)
+-        from ponto.turnos import _carregar_dias_das_batidas
+-        historicos = _carregar_dias_das_batidas([c.pk for c in colabs])
+-        # Cada mapa histórico preserva a ordem (timestamp, pk) da mesma carga apurável.
+-        piso = {cid: next(iter(dias.values())) for cid, (_, dias) in historicos.items() if dias}
++        from ponto.turnos import batidas_apuraveis, dias_das_batidas_identificadas
++        primeiras = list(batidas_apuraveis(None).filter(colaborador_id__in=[c.pk for c in colabs])
++                         .order_by('colaborador_id', 'timestamp', 'pk').distinct('colaborador_id'))
++        dias_por_batida = dias_das_batidas_identificadas(primeiras)
++        piso = {b.colaborador_id: dias_por_batida.get(b.pk) for b in primeiras}
+ 
+         self.stdout.write('[%s] reconciliar_grade  empresa=%s  janela %s..%s  universo=%d'
+                           % ('APPLY' if apply else 'SHADOW', emps, win0, ref, len(batted)))
+```
+
+### M4 — F20 no supra-juiz
+
+Teste `test_RED_F20_supra_retratada_no_pad_primeira_viva_fora`. A consulta crua admite o colaborador indevidamente. `app/ponto/tests/test_pisos_adesao_f5.py:278-283`.
+
+```diff
+--- a/app/ponto/management/commands/supra_juiz.py
++++ b/app/ponto/management/commands/supra_juiz.py
+@@ -104,7 +104,8 @@
+         fim_pad = _tz.make_aware(dt.datetime.combine(pad_fim + dt.timedelta(days=1), dt.time.min))
+         # A janela do mapa anterior exigia ao menos uma marca física no pad.
+         # Conserva esse universo antes de pedir o mapa histórico completo.
+-        marcas_na_janela = batidas_apuraveis(None).filter(
++        from ponto.models import Batida
++        marcas_na_janela = Batida.objects.filter(
+             colaborador_id=OuterRef('pk'), timestamp__gte=inicio_pad, timestamp__lt=fim_pad)
+         for c in Colaborador.objects.filter(empresa_id=o['empresa'], situacao='ativo').filter(Exists(marcas_na_janela)):
+             dias_por_batida = dia_das_batidas(c, None, None)
+```
+
+### M5 — F20 no emissor
+
+Teste adicional `test_RED_F20_furo_retratada_no_pad_primeira_viva_fora`, pela mesma regra do universo. `app/ponto/tests/test_pisos_adesao_f5.py:285-290`.
+
+```diff
+--- a/app/ponto/management/commands/emitir_furo_retroativo.py
++++ b/app/ponto/management/commands/emitir_furo_retroativo.py
+@@ -54,7 +54,8 @@
+         fim_pad = _tz.make_aware(dt.datetime.combine(pad_fim + dt.timedelta(days=1), dt.time.min))
+         # A janela do mapa anterior exigia ao menos uma marca física no pad.
+         # Conserva esse universo antes de pedir o mapa histórico completo.
+-        marcas_na_janela = batidas_apuraveis(None).filter(
++        from ponto.models import Batida
++        marcas_na_janela = Batida.objects.filter(
+             colaborador_id=OuterRef('pk'), timestamp__gte=inicio_pad, timestamp__lt=fim_pad)
+         for c in Colaborador.objects.filter(empresa_id=o['empresa'], situacao='ativo').filter(Exists(marcas_na_janela)):
+             dias_por_batida = dia_das_batidas(c, None, None)
+```
+
+### M6 — Menor dia no emissor
+
+Teste `test_controle_piso_primeira_pk_com_dia_maior_que_o_minimo`. O piso esperado D+1 vira D. `app/ponto/tests/test_pisos_adesao_f5.py:292-304`.
+
+```diff
+--- a/app/ponto/management/commands/emitir_furo_retroativo.py
++++ b/app/ponto/management/commands/emitir_furo_retroativo.py
+@@ -62,7 +62,7 @@
+             if not contagem_por_dia:
+                 continue
+             # O mapa histórico preserva a ordem (timestamp, pk) das marcas apuráveis.
+-            adesao = next(iter(dias_por_batida.values()))
++            adesao = min(dias_por_batida.values())
+             # T4.2-LEITOR (01/09): pergunta a CELULA. Enquanto montasse a grade,
+             # este passe perguntava com uma fonte e o cartorio respondia com
+             # outra — a mesma discordancia que o T6.1 curou no supra_juiz.
+```
+
+### M7 — Menor dia no supra-juiz
+
+Mesmo controle, no subteste do supra-juiz. `app/ponto/tests/test_pisos_adesao_f5.py:301-304`.
+
+```diff
+--- a/app/ponto/management/commands/supra_juiz.py
++++ b/app/ponto/management/commands/supra_juiz.py
+@@ -112,7 +112,7 @@
+             if not contagem_por_dia:
+                 continue
+             # A primeira marca apurável vem do mesmo histórico da contagem, em ordem (timestamp, pk).
+-            adesao = next(iter(dias_por_batida.values()))
++            adesao = min(dias_por_batida.values())
+             # CASA-CHAMADO-C1 (lei 25/10 15:1x (a)): "o dia acabou?" e a juiza do dia encerrado, pela janela.
+             from ponto.turnos import dias_encerrados
+             _enc = dias_encerrados(c, ini, fim, agora=agora, motivos=True)
+```
+
+### M8 — Menor dia na grade
+
+Mesmo controle. A pré-adesão de D desaparece. `app/ponto/tests/test_pisos_adesao_f5.py:305`.
+
+```diff
+--- a/app/ponto/management/commands/reconciliar_grade.py
++++ b/app/ponto/management/commands/reconciliar_grade.py
+@@ -104,7 +104,7 @@
+         from ponto.turnos import _carregar_dias_das_batidas
+         historicos = _carregar_dias_das_batidas([c.pk for c in colabs])
+         # Cada mapa histórico preserva a ordem (timestamp, pk) da mesma carga apurável.
+-        piso = {cid: next(iter(dias.values())) for cid, (_, dias) in historicos.items() if dias}
++        piso = {cid: min(dias.values()) for cid, (_, dias) in historicos.items() if dias}
+ 
+         self.stdout.write('[%s] reconciliar_grade  empresa=%s  janela %s..%s  universo=%d'
+                           % ('APPLY' if apply else 'SHADOW', emps, win0, ref, len(batted)))
+```
+
+Os controles F20 e de primeira PK protegem regras existentes na base. Seu RED é esperado sob os respectivos mutantes. `app/ponto/tests/test_pisos_adesao_f5.py:278-305`.
+
+## 4. Catracas
+
+Medição pelas funções reais, antes e depois da alteração.
+
+| Medida | Antes | Depois |
+|---|---:|---:|
+| J | 30 | 30 |
+| P | 83 | 83 |
+| E | 55 | 55 |
+| Pareadores | 9 | 9 |
+| Derivações de dia | 47 | 47 |
+| A1 | 6 | 6 |
+| A2 | 15 | 15 |
+| B1 | 44 | 44 |
+| B2 | 165 | 165 |
+| Composição | 54 | 54 |
+
+Identidades, multiplicidades, composição e `CLASSIFICAR` iguais. Diferenças de sítios vazias. `app/ponto/tests/test_contract_no_batida_date.py:430-437`, `app/core/medida_turno_do_par.py:335-453`.
+
+## 5. Verificação
+
+**129 testes sem banco passaram**, distribuídos pelos seguintes selos. [nao verificado]
+
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:153`
+- `app/ponto/tests/test_cadastro_futuro_sem_banco.py:318`
+- `app/ponto/tests/test_os6_lastro_sem_banco.py:24`
+- `app/ponto/tests/test_dia_batida_leitores_c10.py:16`
+- `app/ponto/tests/test_dia_batida_reconciliacao_c4.py:19`
+
+Os três arquivos de dublês previstos no brief dispensaram alterações.
+
+Suíte Django, REDs com banco, morte comportamental dos mutantes e impacto financeiro [nao verificado]. [nao verificado]
+
+## 6. LEI-AKITA
+
+- Origem: os três comandos de piso.
+- Testemunha: `app/ponto/turnos.py:3027-3061`.
+- Consumidor: `app/ponto/supra_juiz.py:314,385-420`.
+- Juízes novos: **0**.
+- Padrão: Single Source of Truth.
+
+**Perguntas de lei: 0.**
+
+## 19/12 02:03 · sessao 6627bb0dfa46 · - · - · origem=Ronald (tmux)
+
+| BACKLOG | Causa | Resultado | Obra dona | Prova |
+|---|---|---|---|---|
+| 2293 | ESTRUTURA | MEDIR. Prazo vencido retorna à fila, mas permanece oculto pela partição. Fonte única e Clock Injection. | ESMERIL-V2 | verbos.py:48-51; painel.py:190,324-331; tarefa_do_dia.py:833; PROMPTS.md:1918 |
+| 1371 | ESTRUTURA | AVISO. Selos, recuperação em memória e autor cobertos. Resta rótulo impreciso. | O261-E | test_o261e_f2_ramo_e_i20.py:12,197-198,266; test_o261e_f2_fila.py:184-234; models.py:3861-3864,3932-3945 |
+| 2758 | ESTRUTURA | AVISO. Substring no teste. Contador real deduplica os alvos. Fitness function. | FIO-E0-V4-E4A-2 | test_selo_emissor_fio_mudo.py:272; disparar_perguntas_competencia.py:77-126,200-201 | [nao verificado]
+| 2201 | ESTRUTURA | MEDIR. Ordem inversa das travas permanece. | MAPA-TRAVAS | vinculo.py:1053-1073; cadastro_futuro.py:52-66; celula.py:267-279,726-737; BACKLOG.md:2829 |
+| 2701 | ESTRUTURA | AVISO. Permissão curada, compatibilidade histórica intencional, repetição da leitura de protestos permanece. Projeção reconstruível. | FDS-FERIAS-COM-BATIDA-PORTA | views.py:994-1002; portas_retencao.py:14-21,123-126,397-403; test_os6_fio_unico_sem_banco.py:587-597; test_retrato_porta_pelo_motivo.py:491-524 |
+| 2964 | ESTRUTURA | MEDIR. Falha de carimbo admite retorno zero, janela fixa e margem estreita. Shadow mode. | CRON-NAO-CABE-SOMBRA-87-MIN | sombra.sh:526,529-542; trava.sh:25-37; crons.py:241,385-387,801-803; pipeline_placar.py:19-37 |
+| 2292 | ESTRUTURA | AVISO. Papel de medida explicitamente declarado. Projeção reconstruível. | ESMERIL-V2 | espelho_verdade.py:24-33,61,94,181,200-219 |
+| 2703 | ESTRUTURA | AVISO. Guarda textual parcial; extensão e agente misto são escolhas expressas. Instrumento. | ESMERIL-DA-FABRICA | codex_pergunta.sh:329,345-356,414-416; CLAUDE.md:245-248; BACKLOG.md:2703,2965-2966 |
+| 2754 | ESTRUTURA | MEDIR. Alarme de negócio visível individualmente e omitido na agregação. | CRON-NAO-CABE-SOMBRA-87-MIN | pipeline_placar.py:63-84,132-150,171-176; crons_quebrados.py:1-7,46 |
+
+Números de produção, minutos e exportações incorretas [nao verificado]. Sondas e referências detalhadas encaminhadas à consolidação.
+
+## 19/12 02:02 · sessao cb0dce89aee4 · - · - · origem=Ronald (tmux)
+
+- **1732 — AVISO / ESMERIL–O137.** ESTRUTURA, cadeia órfã permanece em `app/folha/export.py:165,193–205` e `app/ponto/catalogo/ausencias.py:290`. Referências externas restritas aos testes. L-111 exige exclusão (`LEIS.md:139`). Fonte única (`GLOSSARIO.md:11`). Sem incidência funcional direta na cópia. Produção [nao verificado].
+- **2634 — AVISO / R3–ESMERIL.** ESTRUTURA, contador órfão `app/folha/retrato_folha.py:1512–1519` lê `frescor_dos_retratos:1450`. Referências externas restritas aos testes (`test_frescor_do_retrato.py:122`, `test_e3_r3_c15_sem_banco.py:112,205`). Mesma causa e tratamento de 1732. Produção [nao verificado].
+- **2636 — MEDIR / POS-20.** ESTRUTURA, `app/folha/retrato_folha.py:1330` aceita relógio ausente, `app/folha/export.py:1432–1439` resolve internamente. Clock Injection declarado em `LEIS.md:152`. Sonda somente leitura compara os resultados de `_dias_sem_decisao` com instante único e relógio cruzando a meia-noite, no universo das competências 12 e 11, contando colaboradores, dias, minutos e divergências exportadas. Produção [nao verificado].
+- **1695 — AVISO / UI-FECHAMENTO.** ESTRUTURA de apresentação. Recorte já fornece hora da lavra e frescor (`app/folha/views_retrato.py:205–212`), PDF usa recorte (`:397–400`) e imprime hora da emissão (`app/relatorios/pdf_base.py:145,151`). Cabe aviso usando o carimbo existente. Fonte única `GLOSSARIO.md:11`. Se exigida medida, comparar `frescor_dos_retratos:1450` e `classificar_export:879` com linhas do retrato, competências 12 e 11, por causa do fechamento posterior à lavra. Produção [nao verificado].
+- **1834 — MEDIR / fila registrada em BACKLOG:1834.** ESTRUTURA, empacotador duplicado (`app/pautas/management/commands/pauta_dia_em_aberto.py:46–61`), existe `partir_em_pautas` (`app/pautas/services.py:126–169`), escritor corta em `:208`. Origem no chamador. Sonda somente leitura aplica `passivo_da_competencia` (`app/ponto/services/dias_em_aberto.py:77–134`) e compara textos produzidos, perdas por classe/colaborador e minutos, competências 12 e 11. A medida de 17/12 em `BACKLOG.md:1833` encontrou 1.581 pautas, nenhuma com ≥490 caracteres, mas não satisfaz o recorte causal requerido.
+- **2761 — MEDIR / registro congelado BACKLOG:2761.** ESTRUTURA, colisão de identidade por texto aceito em `app/pautas/views.py:72–82`, `app/pautas/services.py:176–208`, reconhecido por prefixo em `app/chamados/services/fabrica_da_celula.py:307–333`. Cabe reservar prefixo na porta humana, validação no escritor (`PLANO-PADROES.md:49`). Sonda somente leitura `_pautas_cadastro`, `pauta_cadastro_existente` e `contador_cadastro_sem_turno` (`:314,333,355`) por autoria humana/prefixo, todas pautas e colaboradores das competências 12 e 11. Dona ativa [nao verificado], pois a irmã está encerrada sem dona (`BACKLOG.md:2762`).
+- **1783 — MEDIR / O280.** ESTRUTURA de alimentação, parcialmente resolvida. `eh_feriado` responde pelo conjunto injetado (`app/ponto/motor_calculo_v2.py:1076–1087`); marcos usam Identity Map (`app/escala/alimentacao.py:24–53`, `app/escala/models.py:1245–1280`). `regua_do_dia` ainda consulta sem janela (`app/ponto/calculador/periodo.py:510–517`). Cabe passar insumos já carregados. Sombra com `recalcular_fechamento_mes` (`app/ponto/services/fechamento.py:648`), `apurar_por_fatia:167` e `reler` (`periodo.py:537`), universo das competências 12 e 11, comparar queries por pilha e diferenças por colaborador/rubrica/minutos, exportadas somente leitura. O laudo de 16/10 (`BACKLOG.md:1783`) mede queries e declara equivalência de resultado, insuficiente para quantificar afetação causal integral.
+- **1788 — AVISO / O280, docs-no-marco.** ESTRUTURA documental. Comentário em `app/ponto/calculador/periodo.py:663` cita offset obsoleto. Função atual `app/ponto/motor_calculo_v2.py:1950–1968`. Referência por símbolo declarada em `BACKLOG.md:1788`; L-106 em `LEIS.md:134`. Sem incidência de execução do comentário. Produção [nao verificado].
 
 ## 19/12 02:02 · sessao 49f5e845303a · - · - · origem=Ronald (tmux)
 
@@ -814,60 +1104,4 @@ O dono usa os insumos indexados pela competência do dia e o vínculo daquele di
 
 [truncado em 20000 de 20349 caracteres]
 
-## 19/12 01:54 · sessao 511854347b9f · - · - · origem=Ronald (tmux)
-
-A omissão está na C12. A lavra lê exclusivamente `resultado.dias_cadastro_x_realidade`, e a tela formata os itens lavrados. [app/ponto/services/cxr_na_lista.py:78-99] [app/escala/services/cadastro_realidade.py:447-469]
-
-As assinaturas A são agregadas por colaborador, sem chave `data`; portanto não substituem a C12 na identificação do dia. As demais classes C têm condições próprias, cuja ocorrência no caso apresentado permanece [nao verificado]. [app/escala/services/cadastro_realidade.py:1141-1148,1278-1301]
-
-O eventual efeito na classificação do dono também merece registro. Na ausência dos demais predicados prioritários, a omissão faz o oráculo devolver ESTRUTURA em lugar de CADASTRO. [app/ponto/management/commands/e6_oraculo.py:99-111]
-
-Enviei ao agente principal a sonda completa, que captura todas as instâncias reais do motor durante `espelho_do_colab`, une os dias recusados pela L-084 e subtrai as datas publicadas. A contagem cobre todas as fatias, pois `Autoridade.motor` guarda somente o último motor. [app/ponto/services/espelho.py:1051,1169,1221-1256,1300] [nao verificado]
-
-Nenhum arquivo foi escrito e a sonda permanece sem execução.
-
-## 19/12 01:54 · sessao 5d298ff1964d · - · - · origem=Ronald (tmux)
-
-Hipótese confirmada por leitura estática nas duas árvores. O caso é 12x36 com dois desvios de 280 minutos. A janela recusa o par pela L-084 e retorna antes da publicação. O julgamento de pontualidade elimina o marco de saída pela proximidade do início da pausa. A tolerância recebe `_ds=None`, devolve `(0,0)` e não publica. (`app/ponto/motor_calculo_v2.py:1791-1803,2289-2292,2515-2520,2560,2313-2353`; main `app/ponto/motor_calculo_v2.py:1746-1758,2184-2202,2425-2430,2470,2223-2263`).
-
-A decisão escrita de 18/12 manda conservar os valores da main e publicar o dia em Cadastro x Realidade, nomeando as duas datas do col1023. (`app/docs/PROMPTS.md:3996`).
-
-**Decisão (b).** Publicar no primeiro ramo da recusa, reaproveitando os marcos já julgados e o mecanismo de deduplicação do segundo ramo. Usar `_dia_t`, preservar a geometria e o retorno da tolerância. (`app/ponto/motor_calculo_v2.py:1764,1791-1803,1841-1858,2750`).
-
-Asserção proposta em `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:267`:
-
-```python
-self.assertEqual(
-    [(x['dia'], x['delta_entrada_min'], x['delta_saida_min'])
-     for x in r.dias_cadastro_x_realidade],
-    [(dia, -280.0, 280.0)],
-)
-```
-
-Mutante que deve derrubá-la: retirar somente a publicação da primeira recusa, conservando o contador e `return None`. Produz a lista vazia observada em x_1 e mantém o contrato financeiro. (`app/ponto/motor_calculo_v2.py:1791-1803,2146`; execução do mutante [nao verificado]).
-
-## 19/12 01:54 · sessao 1a2caadd5492 · - · - · origem=Ronald (tmux)
-
-**Decisão (b), publicação restrita ao caso L-084.**
-
-- A L-084 exige literalmente que “o dia vai para **CADASTRO x REALIDADE** com o horario real ao lado do cadastrado”. A L-040 exige lista única, e a L-097 também prevê encaminhamento à lista quando ultrapassado o teto aplicável. `app/docs/LEIS.md:90,117-118`.
-- O corte INTERVALO-PERGUNTA-A-L084-1812-1145 determina expressamente que “vale o resultado da main e o dia vai a CADASTRO x REALIDADE”, nomeando as duas datas de col1023. `app/docs/PROMPTS.md:3996`.
-- O corte posterior determina refatorar a decisão da pausa no juiz e preserva expressamente os casos L-084 e col1023. Nenhuma revogação da publicação foi encontrada. `app/docs/CORTES.md:767`, `app/docs/PROMPTS.md:4013`, `app/docs/LEIS.md:554`.
-- A classe encaminhada à ATA-X-TURNO-PAUSA é a divergência **pausa x cadastro em dia L-084**. `app/docs/BACKLOG.md:1930`.
-- O trecho inicial da janela registra a recusa e retorna sem publicar. O ramo seguinte já possui publicação com os horários e deduplicação por dia. A cura deve reutilizar essa autoridade e preservar a deduplicação diante da publicação pela pontualidade. `app/ponto/motor_calculo_v2.py:1794-1803,1835-1857,2331-2346`.
-- O escopo literal autoriza cumprir essa publicação expressamente exigida, preservando as quatro invariantes do aval x_3, a classificação financeira vigente e a exclusão de HE por jornada. `CLAUDE.md:31-32,189-192`, `app/docs/CORTES.md:712-713,767`.
-
-Asserção proposta em `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:267`:
-
-```python
-self.assertEqual(
-    [item['dia'] for item in r.dias_cadastro_x_realidade],
-    [dia],
-)
-```
-
-Mutante que preserva o marcador `_janela_fora_por_l084`, mas retorna antes da publicação. A lista vazia derruba a asserção sem precisar alterar as rubricas cobradas por `conferir_main`. `app/ponto/motor_calculo_v2.py:1794-1803`, `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:231-267`.
-
-A população afetada permanece [nao verificado]. A sonda real na sombra é necessária pela ENTRADA-DE-OBRA, `CLAUDE.md:233-237`, e pela LEI-AKITA 8, `CLAUDE.md:29-30`. Nenhuma pergunta de lei necessária.
-
-_4689 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4692 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
