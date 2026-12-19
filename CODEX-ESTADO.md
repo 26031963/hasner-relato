@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:54** · publicado em **19/12/2026 17:53** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:55** · publicado em **19/12/2026 17:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:55 · sessao 32a29894602e · - · - · origem=Ronald (tmux)
+
+**Obra ainda aberta.** `app/docs/BACKLOG.md:1159` conserva o aval de 30/10. `app/docs/RELATO.md:11707,11710` registra a sondagem sem resultado numérico fornecido. A recusa continua em `app/ponto/services/veredito_celula.py:398-399`.
+
+O aval continua aplicável à correção humana. O corte de 26/10 preserva o tipo gravado quando inexistem marcos, enquanto o de 30/10 autoriza expressamente a correção pelo admin (`app/docs/PROMPTS.md:1483,1666`). A R1-FLIP-NAO-VIROU foi encerrada como medida dos dias de trabalho (`app/docs/BACKLOG.md:1961`).
+
+Cortes posteriores:
+
+- Pergunta aberta exige motivo, trilha e encerramento pela porta existente. O supervisor pode corrigir e decidir novamente (`app/docs/CORTES.md:694,708,717`).
+- Presença apurável e atribuição pelo dia do turno (`app/docs/CORTES.md:720`).
+- A entrada efetiva na fila depende da medição de impacto, pelo corte REGISTRO-LIMPO (`app/docs/CORTES.md:792`).
+- Exportada tem duas guardas distintas. O recálculo segue L-113 (`app/docs/LEIS.md:160-161`). O flip exige reabertura de competência aprovada/exportada (`app/ponto/janelas.py:87-104`) e o Resolver recusa dia trancado pelo C20 (`app/ponto/services/veredito_celula.py:374-375`).
+
+**Perguntas de lei = 0**, dentro do escopo literal aprovado. Candidatas lidas em `app/docs/LEIS.md`:
+
+- L-007:65, escritor e trilha.
+- L-025:76, exclusão de retratadas.
+- L-073:102, teto temporal.
+- L-081:110, cura mais restritiva.
+- L-097:117, decisão de HE própria.
+- L-085:119, dia de início.
+- L-087:121, marcos determinam papel quando existem.
+- L-099:124, dado BATIDA tratado pelo admin.
+- L-090:125, janela de competência.
+- L-092:127 e L-113:160-161, efeito da exportação.
+- L-132:155, jornada não atravessa troca de vínculo.
+- L-115:158, saída posicional limitada ao caso de pausa fechada.
+- L-114:159, matriz pela regra e idempotência.
+
+Casos com intocáveis incompatíveis com a alternância devem receber recusa integral, preservando `ORIGENS_INTOCAVEIS` e `aprovada_por_id` (`app/ponto/services/veredito_celula.py:20,420`, L-081). A implementação precisa evitar o sucesso parcial hoje admitido pelo fluxo de erros (`app/ponto/services/veredito_celula.py:479-486,512-514`).
 
 ## 19/12 17:54 · sessao ef5cd65c11c4 · GRADE-FOLGA-GERADOR · leitura · origem=Code
 
@@ -1894,26 +1925,4 @@ As referências numéricas abaixo correspondem às linhas de `app/docs/BACKLOG.m
 
 **Limite da leitura:** conferi os pontos de código citados nas candidatas e alguns descartes. A classificação das demais linhas utiliza o texto do anexo. Não conferi individualmente o código dos 278 sítios do inventário nem todos os resíduos agrupados. Seus efeitos atuais ficam [nao verificado]. Nenhum arquivo foi alterado.
 
-## 19/12 17:26 · sessao 3d5bab8dfe96 · - · - · origem=Ronald (tmux)
-
-**Candidatas do trecho (76 linhas)**
-
-1. **1513 — O50-CELULA-APOS-DESLIGAMENTO.** A porta de desligamento chama `fechar_vinculos_ativos`, que deixa vigências futuras abertas. O gerador respeita a vigência declarada e continua podendo gerar trabalho após demissão. `app/colaboradores/services/desligamento.py:230-232`, `app/colaboradores/services/vinculo.py:650-669`, `:883-892`, `app/ponto/portas/celula.py:1423-1465`. Medidos 108 colaboradores, 2.546 células na produção em 11/11 (`BACKLOG.md:1513`), 2.580 dias na sombra em 17/12 (`RELATO.md:9863`). Cura na porta, com regeneração futura. Lei decidida na origem (`RELATO.md:9851,9863`); passivo espera `!`. DESLIGADO fatia 1/2 já pousou (`RELATO.md:11155`). Arquivos de cura citados acima e `app/ponto/services/cadastro_futuro.py`.
-
-2. **1204 — O121-A1-VINCULO-CORRIGE-O-PASSADO.** O piso e a guarda de regeneração persistem em `app/colaboradores/services/vinculo.py:64-102` e `app/ponto/portas/celula.py:248-251`. Medida histórica de 31 dias barrados em um colaborador, corrigido posteriormente (`BACKLOG.md:1408`). Atual [nao verificado]; contar colaboradores distintos nos registros de auditoria «NAO regenerados: competencia LAVRADA», conforme `PROMPTS.md:1674`. A L-113, cláusula 2, permanece pela metade (`LEIS.md:209`). Cláusulas 1 e 3 já curadas. O65 fechou (`BACKLOG.md:1547`). O aval libera a A1 após VETO A (`PROMPTS.md:1674`); guarda 09 permanece segundo `PROMPTS.md:3714`. Cura nas guardas da porta, com trilha e tratamento da competência guardada.
-
-3. **1174 — VETO-ATO-HUMANO-MOSTRA-E-TRILHA.** `app/chamados/models.py:1442-1445` pula a consulta de veto quando humano, e `:1492-1499` só registra a recusa. O vigia explicita a falta de trilha humana em `app/ponto/services/furos_vetados.py:88-116`. Pessoas afetadas [nao verificado]; contar colaboradores distintos nos achados do vigia e cruzar com ações humanas da auditoria. Cabe em aviso e trilha na origem. Lei explícita `PROMPTS.md:1659`; pouso A já baixado em `BACKLOG.md:1184`, B/C residuais. Cura em `chamados/models.py`, `chamados/services/trilha_reabertura.py`, `chamados/views_arquivar.py`, `chamados/views.py` e `chamados/services/competencia_trancada.py`.
-
-**Contagem exclusiva**
-
-- Instrumento, selo, cron, placar ou registro — 17.
-- Já pousado, absorvido ou lista — 7.
-- Espera corte, `!` ou congelamento — 14.
-- Dependência, complemento ou motor — 28.
-- Medida anterior à cura — 3.
-- Menor prioridade ou defeito de produto não comprovado — 4.
-- Candidatas — 3.
-
-Total 76. Classificação por linhas encaminhada ao agente principal. Código dos descartados sem leitura integral [nao verificado].
-
-_5141 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5142 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
