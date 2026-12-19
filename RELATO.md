@@ -1403,6 +1403,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:25 DESPACHO MOTOR-LE-O-TURNO: construtor_n1y (dois arquivos de teste) -> Codex construtor.
 - 09:26 colhido SELOS-LENTOS-CENSO-300 mede_c1b/r.rc (09:25 rc=0): candidata verde em 277,2 s contra teto de 420 s, com 168 mutantes internos vermelhos como antes; m1, m2 e m3 mortos pelo motivo certo, nenhum por tempo, controle do m3 verde. A base (290,5 s) teve carga alheia: a diferenca nao se cita.
 - 09:26 DESPACHO SELOS-LENTOS-CENSO-300: verif_c1b -> Codex verificador | volta_c1b -> VM, atras da volta_g1b | inteira_c1b -> pista.
+- 09:29 colhido SELOS-LENTOS-CENSO-300 verif_c1b/r.rc (09:29 rc=0): o laudo disse bloqueia 1, fila 2; na triagem fica bloqueia 0, fila 3. O bloqueio e HOME exportado vazio virar ausente no forno do selo: nenhum chamador em bin, .claude, hooks ou crontab faz isso, e as tres medidas passam HOME proprio. Vai ao saldo da obra; o opus final recebe laudo e triagem.
+- 09:30 colhido MOTOR-LE-O-TURNO construtor_n1y/r.rc (09:29 rc=0): dois arquivos de teste, nenhuma assercao antiga mudou, o cenario V3 confere a celula de cada dia; diff lido pela sessao; commit b2c9d9490 na copia.
+- 09:30 DESPACHO MOTOR-LE-O-TURNO: recorte_n1y (controle, RED, M1 a M9) e volta_n1y -> pistas | verif_n1y -> Codex verificador, com o recorte verde | inteira_n1y -> pista, com os dois verdes.
+- 09:32 colhido BO-ROTULO-TERCEIRO-VOCABULARIO inteira_j1/r.rc (09:31 rc=0): inteira verde na pista3, 20884 testes, sha 8f10d6cbe, copia igual; a base da j1 e a main atual c9cb5068b.
+- 09:32 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: leitura final da j1 (laudo_j1.md) -> opus verificador.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
