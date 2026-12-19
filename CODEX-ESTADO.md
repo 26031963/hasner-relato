@@ -1,7 +1,209 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 07:38** · publicado em **19/12/2026 07:38** (UTC-3)
+> Ultima resposta processada: **19/12/2026 07:48** · publicado em **19/12/2026 07:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 07:48 · sessao fa167b688b7f · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code conferir REDs, mutantes e fixture externa ao brief | onde: app/ponto/tests/test_col129_teto_vira_lista.py:82
+
+## 1. Construção
+
+**Seis arquivos alterados. 340 linhas inseridas, 102 removidas.** Diff conferido.
+
+| Arquivo | Diff | Alteração |
+|---|---:|---|
+| `app/ponto/turnos.py:1553` | +55 / −78 | Guarda de continuidade e retirada da composição. |
+| `app/escala/utils.py:85` | +75 / −2 | Alimentação dos donos pela juíza existente, sob demanda. |
+| `app/core/tests/test_medida_turno_do_par.py:141` | +1 / −4 | Atualização da composição registrada. |
+| `app/ponto/tests/test_contract_no_batida_date.py:367` | +1 / −0 | Registro da projeção civil usada pela guarda. |
+| `app/ponto/tests/test_o142_turno_invariante_na_janela.py:389` | +155 / −11 | REDs e gabaritos da virada. |
+| `app/ponto/tests/test_teto_vira_aviso.py:500` | +53 / −7 | Fixture contínua de col129 e RED da troca artificial. |
+
+`motor_calculo_v2.py` permanece fora do diff.
+
+### Continuidade
+
+A guarda exige um dono presente e idêntico em cada dia entre o menor e o maior dos dias das peças, do fecho proposto e das marcas, inclusive entrada e saída. O segmento histórico também delimita a autorização. `app/ponto/turnos.py:1553-1572`.
+
+A composição, os adiamentos e o `Counter` correspondente foram retirados. `_pks_do_turno` permanece disponível aos demais consumidores. `app/ponto/turnos.py:38,46,1575,1967-2044,2242`.
+
+### Alimentação
+
+O DNA e os papéis transportam uma consulta aos proprietários dos dias. A alimentação usa exclusivamente `vinculo_do_dia` e seus carregadores. `app/escala/utils.py:85-169`, `app/escala/alimentacao.py:240-298,346-371`.
+
+O mapa de papéis vazio conserva valor lógico verdadeiro enquanto carrega essa alimentação, permitindo sobreviver ao `or None` do motor partido. Suas chaves e valores continuam representando os papéis da ata. `app/ponto/turnos.py:1620-1627,1823`, `app/ponto/motor_calculo_v2.py:523-551`.
+
+O turno vivo passou a receber também o DNA da janela, usando a carga de células compartilhada com a ata. Essa alteração permite alcançar o julgamento do teto civil pela mesma geometria. O impacto sobre os demais casos de presença está [nao verificado]. `app/ponto/turnos.py:2340-2399`.
+
+### Portas
+
+| Porta | Alimentação |
+|---|---|
+| Histórico | `app/ponto/turnos.py:2040` |
+| Financeira por fatia | `app/ponto/services/fechamento.py:404-417` |
+| Espelho | `app/ponto/services/espelho.py:1191,1225` |
+| Dia do motor | `app/ponto/motor_calculo_v2.py:983-985` |
+| Turno vivo | `app/ponto/turnos.py:2398-2399` |
+| Tentativa da API | `app/api/views.py:591`, `app/api/views_core.py:574`, `app/ponto/turnos.py:3159` |
+
+Chamadas geométricas avulsas conservam o gabarito puro quando todas as marcas carecem do atributo `colaborador_id` e a alimentação de vínculo está ausente. As fixtures puras de C9 usam essa representação. `app/ponto/turnos.py:1558-1559`, `app/ponto/tests/test_teto_vira_aviso.py:47-74`.
+
+**Limite da alimentação:** o partido chamado sem células alimentadas ainda pode perder o dono ao projetar o DNA. Nesse caso, a guarda conserva a separação das marcas reais, conforme D5. `app/ponto/motor_calculo_v2.py:523-551`, `app/ponto/turnos.py:1556-1566`. Execução [nao verificado].
+
+## 2. Asserções antigas alteradas
+
+| Caso | Gabarito anterior → atual | Motivo |
+|---|---|---|
+| R4 | Um fechado → aberto e órfã. C9 fechado → separado. | Troca de dono. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:515-522` |
+| Templates diferentes | Um fechado → duas peças e C9 separado. | Continuidade depende do vínculo. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:524-531` |
+| Duas órfãs | Duas peças → três peças. E–S1 fechado → E aberta e S1 órfã. C9 fechado → separado. | Preservação das três marcas e do carimbo de E–S1. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:570-582` |
+| Três vínculos sem reivindicação concorrente | Um fechado → duas peças. C9 fechado → separado. | A concordância geométrica perdeu a autorização de compor vínculos. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:601-608` |
+
+A fixture de col129 passou a ter vínculo contínuo. No misto, permanece a troca diurno–noturno em D. As asserções dos onze mais três pares foram preservadas. `app/ponto/tests/test_teto_vira_aviso.py:500-523,540-582`.
+
+## 3. REDs pelas portas reais
+
+Todos escritos com relógio fixo. Execução e motivo efetivo de falha [nao verificado].
+
+| RED | Teste | [nao verificado]
+|---|---|
+| B1 — 1.050/732 min | `app/ponto/tests/test_o142_turno_invariante_na_janela.py:619` |
+| B1 — dissenso de 870 min | `app/ponto/tests/test_o142_turno_invariante_na_janela.py:533` |
+| B2 — tentativa R4 | `app/ponto/tests/test_o142_turno_invariante_na_janela.py:389` |
+| B2 — vínculo contínuo | Controle chamado pelo RED R4. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:408-423` |
+| R5 — 780/732 min dentro de A | `app/ponto/tests/test_o142_turno_invariante_na_janela.py:631` |
+| Motor partido, papéis vazios | `app/ponto/tests/test_o142_turno_invariante_na_janela.py:425` |
+| A→B→A | `app/ponto/tests/test_o142_turno_invariante_na_janela.py:457` |
+| Dia sem dono | `app/ponto/tests/test_o142_turno_invariante_na_janela.py:470,546` |
+
+O RED próprio da troca artificial de col129 inclui histórico, tentativa, marca gravada, motor, dia do motor, turno vivo, espelho e C9. `app/ponto/tests/test_teto_vira_aviso.py:604`.
+
+## 4. Sete mutantes para o rito RED-CERTO
+
+Cada bloco representa uma mutação independente. A morte indicada é a esperada por leitura estática [nao verificado].
+
+**M1 — Autorizar incondicionalmente quando faltar segmento.**
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1566 +1566 @@
+-                if continuo and (segmento is None or segmento[0] <= inicio <= fim <= segmento[1]):
++                if segmento is None or (continuo and segmento[0] <= inicio <= fim <= segmento[1]):
+```
+
+RED esperado: dissenso financeiro de 1.050 min. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:619`.
+
+**M2 — Retirar a guarda do histórico.**
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1566 +1566 @@
+-                if continuo and (segmento is None or segmento[0] <= inicio <= fim <= segmento[1]):
++                if segmento is not None or continuo:
+```
+
+RED esperado: R4, duas peças após a gravação. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:389,515`.
+
+**M3 — Conferir exclusivamente o dia do fecho.**
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1555 +1555 @@
+-                inicio, fim = min(dias), max(dias)
++                inicio = fim = dia
+```
+
+RED esperado: adversarial de 1.050 min. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:619`.
+
+**M4 — Usar marcos como identidade do vínculo.**
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1561 +1561 @@
+-                    donos = carregar_donos(inicio, fim)
++                    donos = marcos_por_dia
+```
+
+RED esperado: R4 com templates idênticos pela porta do motor. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:389`.
+
+**M5 — Comparar somente os extremos.**
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1563,3 +1563 @@
+-                    continuo = dono is not None and all(
+-                        donos.get(inicio + datetime.timedelta(days=k)) == dono
+-                        for k in range((fim - inicio).days + 1))
++                    continuo = dono is not None and donos.get(fim) == dono
+```
+
+RED esperado: A→B→A. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:457`.
+
+**M6 — Desligar o aviso para qualquer colaborador com vários donos na janela.**
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1563 +1563,2 @@
+-                    continuo = dono is not None and all(
++                    continuo = dono is not None and len({
++                        v for v in donos.values() if v is not None}) == 1 and all(
+```
+
+RED esperado: R5, fecho legítimo dentro de A, com B presente na janela financeira. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:631`.
+
+**M7 — Deixar o mapa de papéis vazio desaparecer no motor partido.**
+
+```diff
+--- a/app/ponto/turnos.py
++++ b/app/ponto/turnos.py
+@@ -1627 +1627 @@
+-        return bool(len(self)) or hasattr(self, 'donos_da_janela')
++        return bool(len(self))
+```
+
+RED esperado: controle interno do partido, que deve fechar mesmo com zero papéis publicados. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:425-455`.
+
+## 5. Consultas
+
+A alimentação reaproveita candidatos fornecidos e geradoras carregadas. Dias que exigem uma carga adicional são resolvidos em lote, com resultado armazenado para o julgamento. `app/escala/utils.py:85-144`.
+
+Selos de custo identificados para a certificação:
+
+- Partido alimentado e carga direta de vínculos: `app/ponto/tests/test_o142_turno_invariante_na_janela.py:447-448,649`.
+- Turno vivo singular e em lote: `app/ponto/tests/test_colabs_em_turno_stored.py:46,164`.
+- Página situacional: `app/colaboradores/tests/test_situacional_pergunta_em_lote.py:94`.
+- Painel operacional: `app/core/tests/test_e4_7iii_lote_d4.py:47`.
+- Presença operacional: `app/core/tests/test_e4_7iii_painel_e_presenca.py:305`.
+- Grade alimentada: `app/escala/tests/test_grade_alimentada.py:45`.
+- Chokepoint da batida: `app/ponto/tests/test_selo_chokepoint_escrita.py:380,394,404`.
+- Teto de consultas da API: `app/api/tests/test_f2_teto_consultas_app.py:54`.
+
+Contagens executadas [nao verificado].
+
+## 6. Achado fora do brief
+
+A fixture de `app/ponto/tests/test_col129_teto_vira_lista.py:44-61` cria colaboradores e batidas sem vínculo, fornece DNA por mock e exige a legenda de jornada fechada com aviso em `:82`.
+
+Essa expectativa conflita com D1. O resultado esperado pela nova guarda é **par separado**. A fixture externa aos seis arquivos permanece pendente de adequação. Falha efetiva [nao verificado].
+
+## 7. Conferência estática
+
+- Sintaxe AST dos seis arquivos conferida.
+- Censo estático com 9 pareadores e 47 derivações, mantendo os contadores registrados em `app/core/tests/test_medida_turno_do_par.py:131`.
+- A composição registrada perdeu também a referência a `_pks_do_turno`, cuja função continua existente. Sua única ligação ao fechamento estático anterior vinha da composição retirada. `app/core/tests/test_medida_turno_do_par.py:133`, `app/ponto/turnos.py:2242`.
+- Registro civil conferido nos dois arquivos de produção. `app/ponto/tests/test_contract_no_batida_date.py:367`.
+- `git diff --check` verde. HEAD conferido em `656459b2053292e7965a841fcfe538a5c170da07`.
+
+**Suíte Django, REDs, mutantes e selos de consultas [nao verificado].** A certificação cabe ao Code e ao opus verificador. [nao verificado]
+
+**LEI-AKITA** — origem `app/ponto/turnos.py:1566`, testemunha `app/escala/alimentacao.py:240-298`, REDs B1/B2/R5 acima, leitores motor, fatia, espelho, API, turno vivo e histórico, juízes novos 0, padrão juiz único.
 
 ## 19/12 07:38 · sessao 3b930890ae4d · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -2757,111 +2959,4 @@ Deve morrer no controle sem período, pela tentativa indevida de lavra. `app/pon
 
 A certificação permanece com o Code e o opus verificador.
 
-## 19/12 06:42 · sessao 8d8673e64fb3 · LASTRO-FAIXA-SEM-DEFAULT · leitura · origem=Code
-
-RESUMO: vermelho | falta: 30 sítios J em 11 arquivos | proximo: zerar a dívida pela DIA-DA-BATIDA-JUIZ-UNICO | onde: app/core/contratos_estruturais.py:225-231
-
-## 1. O placar real
-
-**A célula faltante hoje é `turno/marcos × um juiz por pergunta`.** Chamado já está declarado verde. (`app/core/contratos_estruturais.py:229,269`)
-
-- **Denominador:** 7 famílias × 3 contratos + 1 global − 2 famílias sem cadastro editável (chamado e escala) = 20. (`app/core/contratos_estruturais.py:1043-1051`)
-- **Numerador:** contagem das células declaradas com `verde=True`, incluindo a global. (`app/core/contratos_estruturais.py:1058-1060`)
-- **Autoridade:** a própria matriz declara o verde. O selo exige classe de teste existente, todas as exceções vazias e, para contratos de escritor único, classe de idempotência existente. (`app/core/tests/test_selo_contratos_estruturais.py:71-96,121-137`)
-
-A célula faltante declara duas exceções:
-
-| Exceção | Estado |
-|---|---|
-| `PENDENTES_TURNO` | Vazia. `app/core/juizes.py:417-442,1397` |
-| `DIVIDA_DIA_DA_BATIDA` | 30 sítios J. `app/ponto/tests/test_contract_no_batida_date.py:391-410` |
-
-Classes de teste exigidas: [nao verificado]
-
-- `JuizTurnoContratoTest`. (`app/core/contratos_estruturais.py:226`)
-- `ContractNoBatidaDateTest`, que confere o registro contra os achados AST e impede verde enquanto houver dívida. (`app/ponto/tests/test_contract_no_batida_date.py:430-437,600-606`)
-- `MatrizDoEstruturalTest` e `R6FraseDoJuizTest`, que conferem a declaração e a frase publicada. (`app/core/tests/test_selo_contratos_estruturais.py:71-96`, `app/core/tests/test_selo_r6_frase_do_juiz.py:20-25`)
-
-## 2. Condições escritas e vigência
-
-| Condição | Resultado |
-|---|---|
-| O168 e O169 | **Cumprida.** A nota da célula registra ambas pousadas. `app/core/contratos_estruturais.py:270` |
-| LASTRO como condição única, aval de 24/11 | **Superada.** O aval de 07/12 levantou essa condição após medir as duas listas vazias. `app/docs/PROMPTS.md:2872,3628`; `app/core/contratos_estruturais.py:270-275` |
-| Pouso da E4B, exigido pelo REMEDE | **Cumprida.** Original pousada em 12/11. Complemento SCA-25 pousado em `dd003c450`, 06/12 15:50, deploy OK. `app/docs/BACKLOG.md:2594`; `app/docs/RELATO.md:896-901` |
-| Passo 4 da CADEIA-DO-CONTRATO-20 | **Cumprida.** Registro de 12 testes OK com chamado verde. Cadeia registrada como pousada em `a0311aab1`. `app/core/contratos_estruturais.py:273-275`; `app/docs/BACKLOG.md:2115` |
-| LASTRO-FAIXA-SEM-DEFAULT | **Implementação presente.** Mapa explícito, recusa `TipoSemFaixa`, testes e vigia dos tipos ativos. `app/ponto/precedencia.py:48-109`; `app/ponto/tests/test_faixa_sem_default.py:24-45,150-200`; `app/ponto/services/vigia_ausencia.py:217-220` |
-| Dia da batida | **Não cumprida.** O registro efetivo ainda contém sítios J e a matriz mantém turno/marcos vermelho. `app/ponto/tests/test_contract_no_batida_date.py:391-410`; `app/core/contratos_estruturais.py:225-231` |
-
-O pouso da LASTRO às 06:36 de 19/12 é a premissa fornecida. A confirmação independente do hash, do deploy, da suite e do contador de tipos ativos em produção fica [nao verificado]. [nao verificado]
-
-### Qual corte vale
-
-1. **24/11 09:15:** LASTRO era condição única para fechar chamado. (`app/docs/PROMPTS.md:2872`)
-2. **04/12 21:50:** REMEDE exige pouso da E4B e PAREI antes da ESMERIL. (`app/docs/PROMPTS.md:3507-3508`)
-3. **07/12 10:41:** autoriza declarar chamado verde, comprová-lo pelos selos e pousar em 19/20. Revoga a dependência anterior da LASTRO nessa célula. (`app/docs/PROMPTS.md:3628`; `app/core/contratos_estruturais.py:270-275`)
-4. **18/12 14:05:** encerrava DIA-DA-BATIDA com lista e remetia os 14 sítios do motor ao v3. (`app/docs/CORTES.md:740-744`)
-5. **18/12 14:10 — vigente:** substitui integralmente o anterior. Mantém a obra viva até zerar a catraca, virar turno/marcos verde e alcançar a frase 20/20. (`app/docs/CORTES.md:751-757`)
-
-### CONGELA-O-20 e série E
-
-O corte de 11/11 também incluiu E3-LEITORES, E4B, E4C e E4D até zerar `fio_morto_alcance`. É a condição de conclusão da série E e da organização da fila. (`app/docs/CORTES.md:557`)
-
-- E3-LEITORES consta absorvida. (`app/docs/BACKLOG.md:2570`)
-- E4C tem pousos registrados, inclusive F8 e sua fila pós-pouso. (`app/docs/BACKLOG.md:2480-2481`)
-- E4D rota B tem pouso registrado, com complementos pendentes. (`app/docs/BACKLOG.md:841`)
-- A conclusão integral de ORDEM-ATE-O-ZERO e as três rodadas exigidas continuam [nao verificado]. (`app/docs/BACKLOG.md:2581`)
-
-## 3. Lista fechada do que falta
-
-São **30 sítios registrados, 16 fora do motor e 14 no motor**. A contagem usa os ordinais classificados como `J` pelo registro atual. (`app/ponto/tests/test_contract_no_batida_date.py:391-410`)
-
-| Arquivo sob `app/` | Sítios | Prova no registro |
-|---|---:|---|
-| `chamados/services/disputa_emissao.py` | 2 | `test_contract_no_batida_date.py:172-174` |
-| `escala/utils.py` | 1 | `test_contract_no_batida_date.py:232-238` |
-| `folha/export.py` | 1 | `test_contract_no_batida_date.py:243-244` |
-| `ponto/calculador/nucleo.py` | 2 | `test_contract_no_batida_date.py:249-255` |
-| `ponto/janelas.py` | 1 | `test_contract_no_batida_date.py:257-258` |
-| `ponto/motor_calculo_v2.py` | 14 | `test_contract_no_batida_date.py:295-310` |
-| `ponto/propositor.py` | 1 | `test_contract_no_batida_date.py:312-314` |
-| `ponto/services/cartorio.py` | 1 | `test_contract_no_batida_date.py:319-320` |
-| `ponto/services/credito_parcial.py` | 1 | `test_contract_no_batida_date.py:323-324` |
-| `ponto/services/dia_pago.py` | 1 | `test_contract_no_batida_date.py:326-327` |
-| `ponto/services/fechamento.py` | 5 | `test_contract_no_batida_date.py:337-345` |
-
-**Dona dos 11 arquivos nesta dívida:** DIA-DA-BATIDA-JUIZ-UNICO, pelo corte vigente. Os 49 do corte e os 48 do BACKLOG são contagens anteriores. Há baixas posteriores registradas no RELATO. (`app/docs/CORTES.md:751-757`; `app/docs/BACKLOG.md:1925`; `app/docs/RELATO.md:10359,10444,10507`)
-
-MOTOR-LE-O-TURNO também possui escopo registrado sobre motor, calculador e DiaPago. (`app/docs/BACKLOG.md:2538`)
-
-### Ato exato da futura virada
-
-A célula ainda não pode virar. Quando a dívida estiver efetivamente zerada:
-
-1. Baixar os sítios curados do registro, com o selo AST conferindo a correspondência exata. (`app/ponto/tests/test_contract_no_batida_date.py:431-437`)
-2. Comprovar DIFF das competências 10, 11 e 12 antes de cada pouso que toque o motor, conforme o `!` já concedido para os 14 sítios. (`app/docs/CORTES.md:753-756`)
-3. Trocar `verde=False` por `verde=True`. (`app/core/contratos_estruturais.py:229`)
-4. Remedir a frase do R6 no mesmo ato para `contratos_estruturais: 20/20 verdes`. (`app/core/placar_estrutural.py:443`; `app/core/tests/test_selo_r6_frase_do_juiz.py:21-25`)
-
-**Achado adicional da leitura:** o teste Haiku usa `next(...)` sobre as células vermelhas. Em 20/20, esse iterador fica vazio e lança `StopIteration`. O selo existente precisa de uma fixture adequada para testar a transição. Seu dono histórico é O135. (`app/core/tests/test_haiku_contratos_estruturais.py:64-74`; `app/docs/BACKLOG.md:1584`)
-
-## 4. O que acontece em 20/20
-
-### Consequências do placar
-
-- Violações dos contratos passam a constituir **vermelho no commit**, conforme o corte original. (`app/core/placar_tickets.py:322-325`)
-- A moratória de lei L-117 extingue-se automaticamente. (`app/docs/LEIS.md:140`)
-- Obras com gatilho expresso pós-20/20 tornam-se elegíveis, como IA-DOMINIO-POR-FERRAMENTA. (`app/docs/BACKLOG.md:825`)
-
-### O que depende do Ronald ou de outras condições
-
-- **ESMERIL-V2/O243:** escrever no topo do RELATO o `PAREI ! ESMERIL-V2` e O243 prontas para disparo, esperando Ronald. O disparo é manual. (`app/docs/PROMPTS.md:3508`; `app/docs/BACKLOG.md:843,1932`)
-- A fila congelada de 10/09 possui condição própria, `toques_pendentes_semana < 100`. (`app/docs/TICKETS.md:836-845`)
-- O encerramento integral do estrutural possui quatro parâmetros, 20/20, ESPELHO-VERDADE, FOLHA-ONLINE e BATERIA verde nas quatro famílias de dinheiro. Portanto, a restrição da L-096 durante a obra estrutural ainda depende desse encerramento. (`app/docs/CORTES.md:693`; `app/docs/LEIS.md:116`)
-- Faturamento possui portão próprio, incluindo os 15 invariantes zerados em sequência de rodadas. (`app/docs/LEIS.md:143`)
-
-**Próximo passo autorizado:** continuar DIA-DA-BATIDA-JUIZ-UNICO pelo corte de 18/12 14:10, usando o juiz existente `dia_das_batidas`, até a catraca zero. (`app/docs/CORTES.md:751-757`)
-
-A auditoria foi feita por leitura estática. Execução atual dos testes e confirmação independente do HEAD [nao verificado]. [nao verificado]
-
-_4867 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4868 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
