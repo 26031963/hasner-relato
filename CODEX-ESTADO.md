@@ -1,7 +1,853 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 22:33** · publicado em **18/12/2026 22:33** (UTC-3)
+> Ultima resposta processada: **18/12/2026 22:37** · publicado em **18/12/2026 22:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 22:37 · sessao 3cd5a4d6601c · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suite, seguido do opus verificador | onde: app/folha/portas_retencao.py:357
+
+## 1. Construção
+
+| Arquivo | Alteração |
+|---|---|
+| `app/escala/services/cadastro_realidade.py:1125-1135` | D1. Retira a derivação pelo carimbo e o `except-pass`. Campo `medido_ate` ausente ou `None` conserva ambas as A11. Texto malformado propaga o erro. |
+| `app/folha/portas_retencao.py:352-360` | D2. Publica `sem_acesso` a partir dos estados já devolvidos pelo C19 durante a filtragem. |
+| `app/folha/fora_da_folha.py:353-365` | D2. A retenção individual lê o campo publicado e conserva o aviso cadastral. Retira os dois imports que violavam a L-129. |
+| `app/folha/fora_da_folha.py:269,313` | Descarta o campo de permissão individual nas duas entradas da fotografia. |
+| `app/folha/tests/test_dono_cadastral_do_dia.py:261,485,501` | Dois casos novos e atualização da fixture histórica de B2. |
+
+### D1 — Testemunha da medição
+
+O Esmeril inicializa `medido_ate` com `None`, recebe o fim efetivamente medido e publica a identidade do vínculo em `ecs_a11`. O leitor passa a exigir o fim medido para comparar as pendências. `app/ponto/services/esmeril_espelho.py:250-279`, `app/escala/services/cadastro_realidade.py:1125-1135,1217-1222`
+
+A fixture `test_a11_datada_representa_agregada_do_mes_e_vinculo_medidos` conserva agora `medido_ate` no segundo controle, que retira apenas `ecs_a11`. Preserva as três asserções existentes, inclusive a conservação das duas assinaturas diante da ausência de data. `app/folha/tests/test_dono_cadastral_do_dia.py:485-498`
+
+### D2 — Permissão na publicação
+
+`destinos_das_datas` já devolve endereços permitidos, estado da oferta e indicação de destino indisponível. `publicacoes_dos_dias` usa essa resposta para publicar `sem_acesso`, com valor falso para o app, para a lavra e para consultas sem usuário. A consulta de ofertas continua única. `app/chamados/services/tarefa_do_dia.py:1005-1058`, `app/folha/portas_retencao.py:337-360`
+
+A apresentação individual conserva o alcance de B1, incluindo a indicação de indisponibilidade junto ao aviso cadastral. `app/folha/fora_da_folha.py:353-365`
+
+B2 conserva a comparação de vínculo e mês medidos. B3 conserva a caminhada pelas competências abertas. B4 conserva a retirada da A11 obsoleta após a resposta do juiz atual. `app/escala/services/cadastro_realidade.py:663,1217-1222,1340-1341`
+
+## 2. Quem mais lê e acervo
+
+| Consumidor | Resultado por leitura |
+|---|---|
+| Retenção individual | Consome `sem_acesso` para apresentar o texto correspondente. `app/folha/fora_da_folha.py:353-365` |
+| Retenção agregada | Continua agregando os fios e as ações publicados. `app/folha/fora_da_folha.py:257-291` |
+| Retrato — dias retidos | O campo transitório é retirado antes de alimentar `tarefas_retencao`. `app/folha/fora_da_folha.py:269-270`, `app/folha/retrato_folha.py:1333,1355` |
+| Retrato — turnos de férias | O campo também é retirado dessa entrada da fotografia. `app/folha/fora_da_folha.py:309-313`, `app/folha/retrato_folha.py:1336` |
+| Lista do admin | Continua consumindo os avisos cadastrais datados do Retrato. `app/escala/services/cadastro_realidade.py:663-680` |
+
+**A fotografia mantém seu formato.** O teste novo exige explicitamente a ausência de `sem_acesso` nas tarefas gravadas. `app/folha/tests/test_dono_cadastral_do_dia.py:297-300`
+
+Chamadores adicionais encontrados são os testes `app/folha/tests/test_os6_botao_do_dia_c3.py:243`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:583` e `app/escala/tests/test_o143_batida_sem_vinculo.py:505`.
+
+## 3. Conferência dos 13 vermelhos de x_4
+
+Executei os corpos originais dos selos por AST, usando `unittest.TestCase` como base, fora do Django, pelo mecanismo de `app/chamados/tests/e3_pos_suite_sem_banco.py:69-81`.
+
+| Selo | Resultado AST | Local |
+|---|---|---|
+| `test_a_classificar_publicado_sem_entrar_como_criterio_amplo` | OK | `app/core/tests/test_medida_turno_do_par.py:635` |
+| `test_CATRACA_linhas_reais_congeladas_exigem_registro_no_mesmo_commit` | OK | `app/core/tests/test_medida_turno_do_par.py:567` |
+| `test_CATRACA_numeros_exatos_e_registro_no_mesmo_commit` | OK | `app/core/tests/test_medida_turno_do_par.py:537` |
+| `test_lista_e_detalhe_de_he_respeitam_a_fronteira_da_tarefa` | OK | `app/folha/tests/test_he_retem_so_o_colab.py:58` |
+| `test_MORDE` | OK | `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:90` |
+| `test_MORDE_candidato_amplo_novo_e_publicado_sem_travar_a_catraca` | OK | `app/core/tests/test_medida_turno_do_par.py:787` |
+| `test_MORDE_chamada_morta_no_juiz_exige_registro_da_composicao` | OK | `app/core/tests/test_medida_turno_do_par.py:644` |
+| `test_MORDE_numero_curado_pede_registro_no_mesmo_commit` | OK | `app/core/tests/test_medida_turno_do_par.py:926` |
+| `test_o_leitor_so_le_a_tarefa` | OK | `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:79` |
+| `test_registro_por_sitio` | OK | `app/ponto/tests/test_contract_no_batida_date.py:466` |
+| `test_selo_L129_mantem_a_tarefa_como_origem` | OK | `app/chamados/tests/test_e3_degrau_dono_e_porta.py:375` |
+| `test_selo_turno_sem_derivacao_nova` | OK | `app/chamados/tests/test_e3_c8c_sem_banco.py:153` |
+| `test_sem_except_pass_novo` | OK | `app/ponto/tests/test_contract_no_except_pass.py:73` |
+
+Também passou `test_o_leitor_le_de_fato_a_porta_da_tarefa`, em `app/folha/tests/test_l129_fora_da_folha_so_le_a_tarefa.py:83`.
+
+Recibo da execução local por AST:
+
+```text
+Ran 14 tests in 45.857s
+OK
+```
+
+Os testes funcionais de B1–B4 e a suíte Django permanecem [nao verificado]. [nao verificado]
+
+## 4. RED dos casos novos
+
+Os motivos abaixo foram conferidos por leitura. A execução contra a BASE cabe ao Code [nao verificado].
+
+| Decisão | Teste | RED esperado na BASE | [nao verificado]
+|---|---|---|
+| D1 | `test_a11_sem_fim_medido_conserva_agregada_mesmo_com_carimbo` | A derivação pelo carimbo suprime a agregada. Os controles adicionais exigem conservar ambas perante `None` e propagar `ValueError` perante texto inválido. `app/folha/tests/test_dono_cadastral_do_dia.py:501-518` |
+| D2 | `test_publicacao_distingue_falta_de_acesso_do_dia_no_app_e_da_lavra` | A publicação da BASE carece do campo `sem_acesso`. O teste cobre DP, editor, app, lavra, ausência de usuário e cardinalidade das consultas de oferta. `app/folha/tests/test_dono_cadastral_do_dia.py:261-300` |
+
+As asserções originais de B1a e B1b foram preservadas. `app/folha/tests/test_dono_cadastral_do_dia.py:216-259`
+
+## 5. Mutantes
+
+Os seis blocos abaixo foram conferidos individualmente com `git apply --check --no-index`, todos com rc 0. A morte pela execução dos respectivos testes permanece [nao verificado]. [nao verificado]
+
+### M-D1
+
+Restaura a derivação pelo carimbo e o tratamento silencioso de erro. Deve derrubar `test_a11_sem_fim_medido_conserva_agregada_mesmo_com_carimbo`. `app/folha/tests/test_dono_cadastral_do_dia.py:501`
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1122,9 +1122,18 @@
+     ids = {int(k) for k in por_colab} | set(cad)
+     vinc = _vinculos(sorted(ids), hoje)
+     # Só a mesma pendência (EC e mês civil do fim da janela medida) pode
+-    # ser representada pela A11 datada. Sem fim medido, conservam-se ambas.
+-    medido_ate = d.get('medido_ate')
+-    dia_da_lavra = datetime.date.fromisoformat(medido_ate) if medido_ate is not None else None
++    # ser representada pela A11 datada. Lavras antigas só trazem o carimbo.
++    dia_da_lavra = None
++    try:
++        if 'medido_ate' in d:
++            dia_da_lavra = datetime.date.fromisoformat(d['medido_ate'])
++        else:
++            instante = datetime.datetime.fromisoformat(d.get('lavrado_em') or '')
++            if timezone.is_aware(instante):
++                instante = timezone.localtime(instante)
++            dia_da_lavra = instante.date() - datetime.timedelta(days=1)
++    except (TypeError, ValueError, OverflowError):
++        pass
+     mes_da_lavra = dia_da_lavra.isoformat()[:7] if dia_da_lavra is not None else None
+     ecs_da_lavra = {}
+     if dia_da_lavra is not None:
+```
+
+### M-D2
+
+Apaga a distinção de permissão da publicação. Deve derrubar o caso novo D2 e B1b. `app/folha/tests/test_dono_cadastral_do_dia.py:261,238`
+
+```diff
+--- a/app/folha/portas_retencao.py
++++ b/app/folha/portas_retencao.py
+@@ -354,8 +354,7 @@
+         registro = publicacao_da_retencao(
+             colab, d, portas[data], enderecos=enderecos, vinculo=vinculo, defeito_folga=defeito)
+         # O C19 já distinguiu a oferta sem permissão da ação sem destino disponível.
+-        registro['sem_acesso'] = (usuario is not None and not para_lavra
+-                                  and estado in ('sem_portao', 'sem_acao') and not sem_destino)
++        registro['sem_acesso'] = False
+         publicacoes.append(registro)
+     return publicacoes
+ 
+```
+
+### M-B1
+
+Restaura a associação entre aviso sem link e falta de acesso, retirando também o aviso individual. RED esperado em B1a e B1b. `app/folha/tests/test_dono_cadastral_do_dia.py:216,238`
+
+```diff
+--- a/app/folha/fora_da_folha.py
++++ b/app/folha/fora_da_folha.py
+@@ -356,13 +356,11 @@
+         _f = _publicacao['fio']
+         _links = [link_da_publicacao(_publicacao, destino) for destino in _publicacao['enderecos']]
+         _dest = texto_das_portas(_links) if _publicacao['causal'] else DESTRAVA[_f]
+-        if _publicacao.get('aviso_cadastral') and _publicacao['sem_acesso']:
++        if _publicacao.get('aviso_cadastral') and not _links:
+             _dest = 'Sem acesso à tela da ação'
+         _out.append({'data': str(d['data']), 'veredito': d['veredito'], 'motivo': d['motivo'],
+                      'fio': _f, 'destrava': _dest, 'chamado': _publicacao['fila'],
+                      **_publicacao['acao'], 'portas': _links, 'nao_sei': _publicacao['nao_sei']})
+-        if 'aviso_cadastral' in _publicacao:
+-            _out[-1]['aviso_cadastral'] = _publicacao['aviso_cadastral']
+     # DESLIGADO NAO RETEM (LEI-DESLIGADO-NAO-TRAVA, corte Ronald 13/11 11:22): os dias sem decisao dele saem aqui como
+     # INFORMATIVO para o DP (rescisao), nunca em `dias` (trava) -- pela porta `folha/export.py::informativo_rescisao`,
+     # que pergunta ao MESMO laco do retentor. Nao desligado = lista vazia.
+```
+
+### M-B2
+
+Restaura a supressão pelo vínculo de hoje. RED esperado nos controles de identidade de mês, vínculo e fim medidos. `app/folha/tests/test_dono_cadastral_do_dia.py:466,476,485,521,531`
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1214,11 +1214,7 @@
+                 continue
+             if cod == 'A11':
+                 da_lavra.add(cid)
+-                ec_da_lavra = getattr(ecs_da_lavra.get(cid), 'pk', None)
+-                ec_medido = (d['ecs_a11'] or {}).get(str(cid)) if 'ecs_a11' in d else ec_da_lavra
+-                if ec_da_lavra is not None and ec_medido == ec_da_lavra and any(
+-                        a['codigo'] == 'A11' and a['ec_do_dia'] == ec_da_lavra
+-                        and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
++                if any(a['codigo'] == 'A11' and a['ec_do_dia'] == v.get('ec_id') for a in cad.get(cid, ())):
+                     continue
+                 _e = por_cod.setdefault(cod, {'colabs': set(), 'ocorrencias': 0})
+                 _e['colabs'].add(cid)
+```
+
+### M-B3
+
+Restaura o universo de duas competências. RED esperado em `test_a11_visita_retrato_da_terceira_competencia_aberta` e no controle inicial de `test_a11_para_na_competencia_entregue_sem_pular_para_a_anterior`. `app/folha/tests/test_dono_cadastral_do_dia.py:552,559`
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -648,20 +648,19 @@
+     from colaboradores.models import Empresa
+     from escala.alimentacao import vinculos_dos_dias
+     from folha.models import RetratoFolha
++    from folha.export import competencia_entregue
+     from folha.portas_retencao import avisos_cadastrais_da_linha
+-    from ponto.services.esmeril_espelho import janelas_da_lista
++    from ponto.services.he_pendente_lavrado import competencias_a_lavrar
+ 
+     emps = Empresa.objects.filter(ativa=True)
+     if empresas is not None:
+         emps = emps.filter(pk__in=empresas)
+     por_dia = {}
+     for emp in emps.order_by('pk'):
+-        fotos = RetratoFolha.objects.filter(empresa=emp)
+-        mais_antiga = fotos.order_by('ano', 'mes').values_list('ano', 'mes').first()
+-        if mais_antiga is None:
+-            continue
+-        for _, fim in janelas_da_lista(emp, hoje, competencia_minima=mais_antiga):
+-            foto = fotos.filter(ano=fim.year, mes=fim.month).first()
++        for mes, ano in competencias_a_lavrar(emp, hoje):
++            if competencia_entregue(emp.pk, mes, ano):
++                continue
++            foto = RetratoFolha.objects.filter(empresa=emp, mes=mes, ano=ano).first()
+             if foto is None:
+                 continue
+             for linha in foto.linhas or ():
+```
+
+### M-B4
+
+Retira a remoção da A11 obsoleta. RED esperado em `test_a11_lavrada_e_c9_divergentes_leem_o_juiz_atual`. `app/folha/tests/test_dono_cadastral_do_dia.py:573`
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1337,8 +1337,6 @@
+         for a in assinaturas:
+             if a['codigo'] == 'C14' and not cadastro_do_dia(cid, dia)['sem_vinculo_no_dia']:
+                 cad[cid].remove(a)
+-            elif a['codigo'] == 'A11' and dono is not None and dono != 'CADASTRO':
+-                cad[cid].remove(a)
+             else:
+                 a['dono_do_dia'] = dono
+         if not cad[cid]:
+```
+
+## 6. Entrega para certificação
+
+A construção está nos quatro arquivos autorizados. A sintaxe dos quatro foi conferida por AST. Os 13 vermelhos de x_4 passaram na conferência local fora do Django, conforme seção 3.
+
+RED funcional, morte dos mutantes funcionais, suíte integral e resultado em produção [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=publicacoes_dos_dias e medido_ate da lavra, testemunha=publicacao do dia e lavra do esmeril, RED=13 vermelhos de x_4 mais os dois casos novos, quem-mais-le=retenção individual, lista do admin e Retrato, juizes novos=0, padrao=juiz unico. `app/folha/portas_retencao.py:322-360`, `app/escala/services/cadastro_realidade.py:1125-1135`, `app/ponto/services/esmeril_espelho.py:250-279`.
+
+## 18/12 22:37 · sessao 87b1e27b240e · UI-GAVETA-ESCRITOR-UNICO · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda por --sonda e conferir os candidatos | onde: app/holerite/views.py:1664-1668
+
+## Alcance da medida
+
+| Medida | Trilha disponível |
+|---|---|
+| Lotes publicados | `LoteHolerite.publicado_em` e auditoria de conclusão. `app/holerite/models.py:25-30`, `app/holerite/management/commands/processar_lote_holerite.py:131-155` |
+| Pares entre empresas | Disparos de prévia e publicação. A autoria registrada corresponde ao autor do upload. `app/holerite/views.py:1664-1668,1723-1725` |
+| Republicações | Sobreposição de colaboradores na mesma competência. O motor pula recibos anteriormente publicados. `app/holerite/motor.py:339-376` |
+| Substituições | Carimbo de substituição e auditoria avulsa. Esta última perde a referência ao lote quando apaga o documento anterior. `app/holerite/models.py:154-159`, `app/holerite/views.py:1184-1191` |
+| Postos | Histórico com colaborador, posto, motivo, autor e instante da operação. `app/colaboradores/models.py:565-589` |
+
+A abertura da gaveta e a empresa efetivamente exibida no momento do clique não ficam registradas pelas portas examinadas. A causalidade da falha em produção permanece [nao verificado]. `app/holerite/views.py:354-360,1700-1713`, `app/templates/core/_drawer_generico.html:12-39`
+
+## Gravidade dos holerites
+
+**Sim, com ressalva quanto ao formato.** Publicar o lote A enquanto a gaveta apresenta B continua usando o arquivo e a competência de A. O motor identifica o destinatário pelo conteúdo do documento. No formato Domínio, usa nome completo e CNPJ quando presente. No configurável, pode usar CPF e CNPJ. `app/holerite/views.py:1700-1713`, `app/holerite/management/commands/processar_lote_holerite.py:86-94`, `app/holerite/motor.py:163-170,215-259`
+
+O documento é gravado para o colaborador encontrado pelo motor, e a consulta do titular utiliza esse vínculo. Isso reduz a gravidade específica da troca de empresa na gaveta. Correção do conteúdo, competência e intenção da publicação em produção [nao verificado]. `app/holerite/motor.py:490-511`, `app/holerite/views.py:1218-1250`
+
+## Sonda
+
+Janela móvel de 90 dias, pares distintos com intervalo estritamente inferior ao solicitado e dias de operação no calendário local. O wrapper já seleciona o tenant `juliani`. `bin/sonda_leitura.sh:235-240`, `app/config/settings/base.py:94-96`
+
+O script abaixo segue o envelope de leitura de `x_2`. Sua execução em produção permanece [nao verificado].
+
+```python
+import io
+import logging
+import re
+import signal
+from collections import Counter, defaultdict, deque
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import timedelta
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+
+AGORA = timezone.now()
+INICIO = AGORA - timedelta(days=90)
+
+
+class LimiteTempo(BaseException):
+    pass
+
+
+class LimiteConsultas(BaseException):
+    pass
+
+
+class SQLProibido(BaseException):
+    pass
+
+
+class PortaIncorreta(Exception):
+    pass
+
+
+class TrilhaInsuficiente(Exception):
+    pass
+
+
+class TrilhaInvalida(Exception):
+    pass
+
+
+class SaidaReservada(io.TextIOBase):
+    def write(self, texto):
+        return len(texto)
+
+
+def erro(nome, exc):
+    print(f"{nome} ERRO {type(exc).__name__}")
+
+
+def executar(nome, funcao):
+    consultas = 0
+    falha_sql = None
+    anterior = signal.getsignal(signal.SIGALRM)
+    nivel_log = logging.root.manager.disable
+
+    def expirar(signum, frame):
+        raise LimiteTempo()
+
+    def limitar(execute, sql, params, many, context):
+        nonlocal consultas, falha_sql
+        consultas += 1
+        try:
+            if consultas > 500:
+                raise LimiteConsultas()
+            if re.search(
+                r"\bFOR\s+(?:UPDATE|NO\s+KEY\s+UPDATE|SHARE|KEY\s+SHARE)\b"
+                r"|\bPG_(?:TRY_)?ADVISORY_\w+\b",
+                str(sql), re.IGNORECASE,
+            ):
+                raise SQLProibido()
+
+            # app/chamados/management/commands/diff_e3_sombra.py:30-38
+            return somente_leitura(execute, sql, params, many, context)
+        except BaseException as exc:
+            falha_sql = exc
+            raise
+
+    try:
+        signal.signal(signal.SIGALRM, expirar)
+        signal.setitimer(signal.ITIMER_REAL, 20)
+        logging.disable(logging.CRITICAL)
+
+        with redirect_stdout(SaidaReservada()), \
+             redirect_stderr(SaidaReservada()):
+            from chamados.management.commands.diff_e3_sombra import (
+                somente_leitura,
+            )
+            from core.observ import engolidos
+
+            antes = engolidos()["total"]
+
+            # bin/sonda_leitura.sh:235-240
+            schema = connection.schema_name
+            if not schema or schema == "public" or connection.in_atomic_block:
+                raise PortaIncorreta()
+
+            with transaction.atomic():
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        "SET TRANSACTION ISOLATION LEVEL "
+                        "REPEATABLE READ, READ ONLY"
+                    )
+                    cursor.execute("SET LOCAL statement_timeout = '5s'")
+                    cursor.execute("SET LOCAL lock_timeout = '1s'")
+                    cursor.execute(
+                        "SELECT current_user, "
+                        "current_setting('transaction_read_only'), "
+                        "current_schema()"
+                    )
+                    if cursor.fetchone() != ("leitor", "on", schema):
+                        raise PortaIncorreta()
+
+                with connection.execute_wrapper(limitar):
+                    linhas, pessoas, dias = funcao()
+
+                if falha_sql is not None:
+                    raise falha_sql
+                if engolidos()["total"] != antes:
+                    raise TrilhaInsuficiente()
+
+                transaction.set_rollback(True)
+
+        for rotulo, valores in linhas.items():
+            texto = " ".join(f"{k}={v}" for k, v in valores.items())
+            print(f"{rotulo} {texto}")
+        return pessoas, dias
+
+    except (Exception, LimiteTempo, LimiteConsultas, SQLProibido) as exc:
+        erro(nome, exc)
+        return None
+
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, anterior)
+        logging.disable(nivel_log)
+
+
+def dia(instante):
+    return timezone.localdate(instante)
+
+
+def resumo(pessoas, dias, **contagens):
+    return dict(
+        contagens,
+        colaboradores=len(pessoas),
+        dias=len(dias),
+    )
+
+
+def itens_do_lote(lote, estados=None):
+    # app/holerite/models.py:23-24
+    # app/holerite/motor.py:374-376,391-394
+    detalhe = lote["detalhe"]
+    itens = detalhe.get("itens") if isinstance(detalhe, dict) else None
+    if not isinstance(itens, list):
+        return Counter(), False
+
+    pessoas = Counter()
+    for item in itens:
+        if not isinstance(item, dict):
+            raise TrilhaInvalida()
+        if estados is not None and item.get("status") not in estados:
+            continue
+        pessoa = item.get("colaborador_id")
+        if pessoa is not None:
+            if not isinstance(pessoa, int):
+                raise TrilhaInvalida()
+            pessoas[pessoa] += 1
+    return pessoas, True
+
+
+def publicados(): [nao verificado]
+    from holerite.models import LoteHolerite, Holerite
+    from core.models import LogAuditoria
+
+    # app/holerite/models.py:13-30
+    datas = dict(
+        LoteHolerite.objects.filter(
+            publicado_em__range=(INICIO, AGORA) [nao verificado]
+        ).values_list("pk", "publicado_em") [nao verificado]
+    )
+
+    # app/core/models.py:295-307
+    # app/holerite/management/commands/processar_lote_holerite.py:149-155
+    auditoria = LogAuditoria.objects.filter(
+        modelo="LoteHolerite",
+        acao="lote_holerite_publicado",
+        criado_em__range=(INICIO, AGORA),
+        objeto_id__isnull=False,
+    ).order_by("criado_em").values_list("objeto_id", "criado_em")
+
+    for lote, instante in auditoria:
+        datas.setdefault(lote, instante)
+
+    # app/holerite/models.py:13-30,53
+    lotes = {
+        l["pk"]: l
+        for l in LoteHolerite.objects.filter(pk__in=datas).values(
+            "pk", "empresa_id", "competencia_mes", "competencia_ano",
+            "publicado_por_id", "publicado_em", "estado", [nao verificado]
+            "total_publicados", "detalhe",
+        )
+    }
+
+    # app/holerite/models.py:104-114,154-159,173-176
+    documentos = list(
+        Holerite.objects.filter(lote_id__in=lotes).values_list(
+            "pk", "lote_id", "colaborador_id",
+            "publicado_em", "substituido_em", [nao verificado]
+        )
+    )
+
+    existentes = defaultdict(Counter)
+    for _, lote, pessoa, _, _ in documentos:
+        existentes[lote][pessoa] += 1
+
+    originais = {}
+    completos = set()
+    for pk, lote in lotes.items():
+        esperados, completo = itens_do_lote(lote, {"ok"})
+        originais[pk] = esperados | existentes[pk]
+        if completo:
+            completos.add(pk)
+
+    return datas, lotes, documentos, existentes, originais, completos
+
+
+def medir_publicados():
+    datas, lotes, docs, _, originais, completos = publicados() [nao verificado]
+    pessoas = set().union(*(set(c) for c in originais.values()))
+    dias = {dia(t) for t in datas.values()}
+
+    return {
+        "A_PUBLICADOS": resumo(
+            pessoas, dias,
+            lotes=len(datas),
+            documentos_remanescentes=len(docs),
+            lotes_sem_registro=len(datas.keys() - lotes.keys()),
+            lotes_sem_placar=len(lotes.keys() - completos),
+        )
+    }, set(), set()
+
+
+def pares_temporais(eventos, minutos):
+    # Cada evento: (registro, autor, alvo, instante).
+    filas = defaultdict(deque)
+    pares = set()
+    envolvidos = set()
+    dias = set()
+    limite = timedelta(minutes=minutos)
+
+    for registro, autor, alvo, instante in sorted(
+        eventos, key=lambda e: (e[3], e[0])
+    ):
+        if autor is None or alvo is None:
+            continue
+
+        fila = filas[autor]
+        while fila and instante - fila[0][2] >= limite:
+            fila.popleft()
+
+        for anterior, outro_alvo, outro_instante in fila:
+            if anterior != registro and outro_alvo != alvo:
+                pares.add(tuple(sorted((anterior, registro))))
+                envolvidos.update((anterior, registro))
+                dias.update((dia(outro_instante), dia(instante)))
+
+        fila.append((registro, alvo, instante))
+
+    return pares, envolvidos, dias
+
+
+def medir_pares_lotes():
+    from holerite.models import LoteHolerite, Holerite
+    from core.models import LogAuditoria
+    from django.db.models import Q
+
+    # app/core/models.py:295-307
+    # app/holerite/views.py:1664-1668
+    jobs = list(
+        LogAuditoria.objects.filter(
+            modelo="LoteHolerite",
+            acao="lote_holerite_job",
+            criado_em__range=(INICIO, AGORA),
+        ).filter(
+            Q(descricao__startswith="Job disparado (previa)")
+            | Q(descricao__startswith="Job disparado (publicar)")
+        ).values_list("objeto_id", "usuario_id", "criado_em", "descricao")
+    )
+
+    # app/holerite/models.py:13-30
+    lotes = {
+        l["pk"]: l
+        for l in LoteHolerite.objects.filter(
+            pk__in={j[0] for j in jobs if j[0] is not None}
+        ).values("pk", "empresa_id", "detalhe", "publicado_em") [nao verificado]
+    }
+
+    eventos = [
+        (pk, autor, lotes[pk]["empresa_id"], instante)
+        for pk, autor, instante, _ in jobs if pk in lotes
+    ]
+
+    pares, envolvidos, dias = pares_temporais(eventos, 10)
+
+    pessoas = set()
+    sem_placar = 0
+    for pk in envolvidos:
+        contagem, completo = itens_do_lote(lotes[pk])
+        pessoas.update(contagem)
+        sem_placar += int(not completo)
+
+    # app/holerite/models.py:104-107,173-176
+    pessoas.update(
+        Holerite.objects.filter(lote_id__in=envolvidos)
+        .values_list("colaborador_id", flat=True)
+        .distinct()
+    )
+
+    return {
+        "A_PARES_JOBS_EMPRESAS_10MIN": resumo(
+            pessoas, dias,
+            jobs=len(jobs),
+            jobs_previa=sum(
+                j[3].startswith("Job disparado (previa)") for j in jobs
+            ),
+            jobs_publicacao=sum(
+                j[3].startswith("Job disparado (publicar)") for j in jobs
+            ),
+            pares=len(pares),
+            lotes_envolvidos=len(envolvidos),
+            jobs_sem_lote=sum(pk not in lotes for pk, _, _, _ in jobs),
+            jobs_sem_autor=sum(autor is None for _, autor, _, _ in jobs),
+            jobs_sem_empresa=sum(alvo is None for _, _, alvo, _ in eventos),
+            lotes_envolvidos_sem_placar=sem_placar,
+        )
+    }, pessoas, dias
+
+
+def medir_reprocessamentos():
+    datas, lotes, _, _, originais, completos = publicados() [nao verificado]
+
+    anteriores = defaultdict(set)
+    pares = set()
+    pessoas = set()
+    dias = set()
+    lotes_anteriores = set()
+
+    for pk in sorted(lotes, key=lambda k: (datas[k], k)):
+        lote = lotes[pk]
+        competencia = (lote["competencia_ano"], lote["competencia_mes"])
+
+        # app/holerite/motor.py:339-376
+        repetidos, _ = itens_do_lote(lote, {"ok", "ja_publicado"})
+
+        for pessoa in repetidos:
+            for anterior in anteriores[(*competencia, pessoa)]:
+                if datas[anterior] < datas[pk]:
+                    pares.add((anterior, pk))
+                    lotes_anteriores.add(anterior)
+                    pessoas.add(pessoa)
+                    dias.update((dia(datas[anterior]), dia(datas[pk])))
+
+        for pessoa in originais[pk]:
+            anteriores[(*competencia, pessoa)].add(pk)
+
+    return {
+        "B_REPROCESSAMENTO_CANDIDATO": resumo(
+            pessoas, dias,
+            lotes_anteriores=len(lotes_anteriores),
+            pares=len(pares),
+            lotes_sem_placar=len(lotes.keys() - completos),
+            lotes_sem_registro=len(datas.keys() - lotes.keys()),
+        )
+    }, pessoas, dias
+
+
+def medir_substituicoes():
+    datas, lotes, docs, existentes, originais, completos = publicados() [nao verificado]
+
+    substituidos = set()
+    pessoas_substituidas = set()
+    dias_substituidos = set()
+    documentos_substituidos = 0
+
+    # app/holerite/models.py:154-159
+    for _, lote, pessoa, _, substituido_em in docs:
+        if substituido_em and datas[lote] < substituido_em <= AGORA:
+            substituidos.add(lote)
+            pessoas_substituidas.add(pessoa)
+            dias_substituidos.update(
+                (dia(datas[lote]), dia(substituido_em))
+            )
+            documentos_substituidos += 1
+
+    # app/holerite/models.py:21-24,173-176
+    # app/holerite/motor.py:490-511
+    faltantes = set()
+    pessoas_faltantes = set()
+    dias_faltantes = set()
+    documentos_faltantes = 0
+
+    for pk, lote in lotes.items():
+        falta = originais[pk] - existentes[pk]
+        diferenca = max(
+            sum(falta.values()),
+            lote["total_publicados"] - sum(existentes[pk].values()),
+            0,
+        )
+        if diferenca:
+            faltantes.add(pk)
+            pessoas_faltantes.update(falta)
+            dias_faltantes.add(dia(datas[pk]))
+            documentos_faltantes += diferenca
+
+    from holerite.models import LoteHolerite
+
+    # app/holerite/models.py:45-53
+    divergentes = {
+        pk for pk, lote in lotes.items()
+        if lote["publicado_em"] is not None [nao verificado]
+        and lote["estado"] != LoteHolerite.PUBLICADO [nao verificado]
+    }
+    pessoas_divergentes = set().union(
+        *(set(originais[pk]) for pk in divergentes)
+    )
+    dias_divergentes = {dia(datas[pk]) for pk in divergentes}
+
+    linhas = {
+        "B_SUBSTITUIDOS_CARIMBO": resumo(
+            pessoas_substituidas, dias_substituidos,
+            lotes=len(substituidos),
+            documentos=documentos_substituidos,
+        ),
+        "B_DOCUMENTOS_FALTANTES_CANDIDATO": resumo(
+            pessoas_faltantes, dias_faltantes,
+            lotes=len(faltantes),
+            documentos=documentos_faltantes,
+            lotes_sem_placar=len(lotes.keys() - completos),
+        ),
+        "B_ESTADO_DIVERGENTE_CANDIDATO": resumo(
+            pessoas_divergentes, dias_divergentes,
+            lotes=len(divergentes),
+        ),
+        "B_UNIAO_SINAIS": resumo(
+            pessoas_substituidas | pessoas_faltantes | pessoas_divergentes,
+            dias_substituidos | dias_faltantes | dias_divergentes,
+            lotes=len(substituidos | faltantes | divergentes),
+        ),
+    }
+
+    return (
+        linhas,
+        pessoas_substituidas | pessoas_faltantes | pessoas_divergentes,
+        dias_substituidos | dias_faltantes | dias_divergentes,
+    )
+
+
+def medir_auditoria_avulsa():
+    from core.models import LogAuditoria
+    from holerite.models import Holerite
+
+    # app/core/models.py:295-307
+    # app/holerite/views.py:1184-1191
+    # app/holerite/servicos.py:62-71
+    trilha = list(
+        LogAuditoria.objects.filter(
+            modelo="Holerite",
+            acao__in=("holerite_substituido_avulso", "holerite_nova_versao"),
+            criado_em__range=(INICIO, AGORA),
+        ).values_list("objeto_id", "acao", "criado_em")
+    )
+
+    # app/holerite/models.py:104-107,173-176
+    recuperados = {
+        pk: (lote, pessoa)
+        for pk, lote, pessoa in Holerite.objects.filter(
+            pk__in={r[0] for r in trilha if r[0] is not None}
+        ).values_list("pk", "lote_id", "colaborador_id")
+    }
+
+    pessoas = {p for _, p in recuperados.values()}
+    dias = {dia(t) for _, _, t in trilha}
+
+    return {
+        "B_TRILHA_AVULSA_90D": resumo(
+            pessoas, dias,
+            substituicoes_avulsas=sum(
+                acao == "holerite_substituido_avulso"
+                for _, acao, _ in trilha
+            ),
+            eventos_nova_versao=sum(
+                acao == "holerite_nova_versao"
+                for _, acao, _ in trilha
+            ),
+            eventos_sem_documento=sum(
+                pk not in recuperados for pk, _, _ in trilha
+            ),
+            documentos_com_lote=len({
+                pk for pk, (lote, _) in recuperados.items()
+                if lote is not None
+            }),
+        )
+    }, set(), set()
+
+
+def medir_postos():
+    from colaboradores.models import HistoricoVinculo
+
+    # app/colaboradores/models.py:565-589
+    campos = (
+        "pk", "colaborador_id", "posto_id", "registrado_por_id",
+        "motivo", "de", "para", "criado_em",
+    )
+    historico = list(
+        HistoricoVinculo.objects.filter(
+            tipo="posto",
+            criado_em__range=(INICIO, AGORA),
+        ).order_by("criado_em", "pk").values(*campos)
+    )
+
+    # app/colaboradores/views.py:693-746,378-379,1523-1528
+    motivos = {"vinculo", "desvinculo", "transferencia"}
+    gaveta = {"vinculo", "desvinculo"}
+
+    atos = {
+        h["pk"]: h for h in historico
+        if h["motivo"] in motivos
+    }
+
+    def evento(h):
+        return (
+            h["pk"], h["registrado_por_id"],
+            h["posto_id"], h["criado_em"],
+        )
+
+    pares, envolvidos, dias_pares = pares_temporais(
+        [evento(h) for h in atos.values()], 2
+    )
+
+    pares_gaveta, envolvidos_gaveta, dias_gaveta = pares_temporais(
+        [evento(h) for h in atos.values() if h["motivo"] in gaveta], 2
+    )
+
+    def pessoas_de(registros):
+        return {atos[pk]["colaborador_id"] for pk in registros}
+
+    # Uma linha anterior por colaborador para detectar retorno.
+    # PostgreSQL: DISTINCT ON no tenant corrente.
+    anteriores = list(
+        HistoricoVinculo.objects.filter(
+            tipo="posto",
+            colaborador_id__in=pessoas_de(atos),
+            criado_em__lt=INICIO,
+        ).order_by(
+            "colaborador_id", "-criado_em", "-pk"
+        ).distinct("colaborador_id").values(*campos)
+    )
+
+    sequencias = defaultdict(list)
+    for h in anteriores + historico:
+        sequencias[h["colaborador_id"]].append(h)
+
+    desconhecido = object()
+
+    def estado(h):
+        if h is None:
+            return de
+
+[truncado em 20000 de 25775 caracteres]
 
 ## 18/12 22:33 · sessao 63b1576d6818 · PISTA-PESO · leitura · origem=Code
 
@@ -2689,40 +3535,4 @@ A medida de mudança considera dia atribuído, composição das batidas, entrada
 
 Resta uma decisão técnica condicionada à medida de impacto. A regra de negócio está escrita. `CLAUDE.md:193–203`, `CLAUDE.md:233–238`.
 
-## 18/12 22:09 · sessao 627593ddca7e · - · - · origem=Ronald (tmux)
-
-**Item 2 — defeito do juiz.** A lei prevê a célula soberana e admite expressamente a consulta ao vínculo quando ela falta. `CLAUDE.md:120-132`, `app/docs/LEIS.md:71`, `app/escala/alimentacao.py:240-259`.
-
-- **Sem célula:** o vínculo vigente continua respondendo pelo dia, pela autoridade `vinculo_do_dia`. `app/escala/alimentacao.py:281-298`. Seus marcos devem incorporar o override daquele dia. `app/escala/models.py:335-354,1245-1280`, `app/docs/CORTES.md:377`.
-- **Célula com marcos nulos:** o previsto pode consultar o template, inclusive sua pausa, conforme `app/docs/CORTES.md:555`. Para julgar pausa efetivamente declarada, a célula existente com marcos nulos informa ausência de pausa. `app/escala/models.py:1282-1311,1336-1355`. Preservar os contratos distintos.
-
-**Portas de produção:**
-
-- API, inclusive retroativa, consulta o vínculo e grava pela porta comum. `app/api/views_core.py:575-590,648-662`. PWA também grava pela porta. `app/ponto/services/triagem_batida.py:713-727`. Regularização externa confirmada materializa batidas oficiais. `app/chamados/services/regularizacao_ext.py:37-72`.
-- A porta comum cria a batida sem exigir célula. O universo apurável independe da sua existência. `app/ponto/registro_batida.py:171-230`, `app/ponto/turnos.py:2992-3024`.
-- O signal de batida aciona o cartório, que retorna quando inexiste célula. O núcleo materializa o turno independentemente dela, sem fabricá-la para emitir eventos. `app/ponto/signals.py:97-114,167-171`, `app/ponto/services/cartorio.py:2415-2420`, `app/ponto/nucleo.py:40-71,90-97`.
-- Embora todo dia com vínculo vigente deva ter célula, o gerador opera numa janela limitada e pula vínculos inativos no presente/passado. A regeneração pode barrar a criação em competência lavrada. `app/ponto/portas/celula.py:1422-1434,1460-1471,336-346`, `app/ponto/management/commands/gerar_celulas.py:290-300`.
-- A geração e a edição humana produzem legitimamente DNA sem marcos em folga ou dia indefinido. `app/ponto/management/commands/gerar_celulas.py:73-109`, `app/ponto/portas/celula.py:729-759,1465-1471`, `app/escala/models.py:1399-1402`. A lei contempla folga trabalhada. `app/docs/LEIS.md:120`.
-
-A ocorrência e frequência desses casos nas competências solicitadas permanecem **[nao verificado]**. Nenhuma pergunta de lei adicional necessária, conforme `CLAUDE.md:11-21`.
-
-## 18/12 22:09 · sessao 458a5e4ac1de · - · - · origem=Ronald (tmux)
-
-### Consumidores e impacto da cura
-
-A correção em `_turnos_do_colab_puro` alcança tanto `turnos_do_colab` quanto `dia_das_batidas`, a consulta de uma batida reapresentada e o julgamento em lote. Todos convergem para `_carregar_dias_das_batidas`. `app/ponto/turnos.py:1876,3051,3091,3223,3358`.
-
-Consumidores potencialmente afetados:
-
-- Materialização dos turnos e alertas. `app/ponto/nucleo.py:40`, `app/ponto/signals.py:19`, `app/ponto/management/commands/processar_alertas_avancados.py:57`.
-- Classificação de faltas, disputas e abandono. `app/escala/servico_jornada.py:249,403`, `app/chamados/juizes.py:464,2458`, `app/chamados/services/disputa_emissao.py:783`, `app/ponto/management/commands/marcar_abandono_provisorio.py:54,104`.
-- Espelho, API, PDF e calendário. `app/ponto/services/espelho.py:483,632`, `app/api/views.py:1418`, `app/relatorios/pdf_espelho.py:252`, `app/colaboradores/services/calendario.py:355`.
-- Esmeril, proposta, defesa da escala e realizado. `app/ponto/services/esmeril_espelho.py:107,186`, `app/escala/detector_proposta.py:65`, `app/escala/regua_defesa.py:353,514`, `app/escala/utils.py:1141,1587`.
-
-**Motor:** usa o mesmo fornecedor `marcos_dna_periodo`, tanto para a geometria de `turnos_via_autoridade` quanto para a atribuição do dia em `_turnos_do_juiz`. Uma correção circunscrita ao corpo histórico não alcança diretamente essas duas chamadas. Alterar o fornecedor comum pode modificar períodos e valores. `app/ponto/motor_calculo_v2.py:515,521,551,578,975,983,985,2599`. A própria implementação registra que modificar essa alimentação pode afetar o dinheiro. `app/escala/utils.py:36-39`.
-
-**Fechamento e exportação:** o fechamento usa o juiz histórico para descontar sobras de turnos abertos e limitar a afirmação de furos. Esses dados integram as retenções e lavraturas. `app/ponto/services/fechamento.py:603,500,1273,1487`, `app/folha/export.py:945,1096`. O TXT utiliza fechamentos gravados e existe guarda da competência entregue. `app/folha/export.py:830-849`, `app/ponto/services/fechamento.py:1106-1132`. O efeito efetivo sobre dinheiro, colaboradores e competências entregues nas três competências é [nao verificado].
-
-O arquivo do motor exige aval explícito. A cura de seu fornecedor exige medir o alcance antes de abrir obra. `CLAUDE.md:119,233-238`.
-
-_4586 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4588 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
