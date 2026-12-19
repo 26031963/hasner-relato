@@ -1157,6 +1157,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 04:32 colhido MOTOR-LE-O-TURNO construtor_n1q/r.rc (04:30 rc=0): quatro nomes registrados, numeros iguais; commit c79b24b2f; volta_n1q no ar.
 - 04:32 colhido LASTRO-FAIXA-SEM-DEFAULT volta_h4/r.rc (04:30 rc=1): testes de dez modulos vizinhos caem, a maioria por duble que nao conhece o nome novo e por tipo de ausencia inventado na fixture.
 - 04:32 DESPACHO LASTRO-FAIXA-SEM-DEFAULT: h5 (falhas uma a uma, sem tocar assercao) -> Codex.
+- 04:33 DESPACHO APP-MENSAGENS-MSG-0: leitura_f11 (reenvio depois da rejeicao, lei e sonda) -> Codex.
+- 04:38 colhido APP-MENSAGENS-MSG-0 leitura_f11/r.rc (04:37 rc=0): confirmado, o reenvio pelo aplicativo depois da rejeicao passa a ser recusado; a web ja recusa hoje; nenhuma lei escrita decide o reenvio; sonda_f11 mede quantos reenviam.
+- 04:38 colhido APP-MENSAGENS-MSG-0 sonda_f11/r.rc (04:38 rc=0): 231 justificativas com rejeicao datada desde 01/10, todas em 11/2026; 110 com cobranca viva na hora da rejeicao, 86 com cobranca viva hoje; ZERO nova justificativa do mesmo colaborador no mesmo dia depois da rejeicao. Limite: rejeicao sem data nao entra.
+- 04:38 DECISAO TECNICA APP-MENSAGENS-MSG-0 FILA 11: a recusa do reenvio fica, igual a web; a mensagem propria para o caso rejeitado vai ao BACKLOG no pouso (ENTRADA-DE-OBRA: 0 colabs) | contestavel.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.

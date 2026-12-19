@@ -1,7 +1,389 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:30** · publicado em **19/12/2026 04:30** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:38** · publicado em **19/12/2026 04:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:38 · sessao 4980c40b9d9b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado 7 | proximo: Code certificar os REDs, mutantes e inteira | onde: app/ponto/juiz_batida.py:285
+
+## D1 a D3 — Valoração da pausa
+
+O juiz existente passa a distinguir `ABAIXO_PISO` de `UMA_PONTA`. A reserva do dia curto incide sobre o déficit antes da valoração histórica da ponta única. `app/ponto/juiz_batida.py:285-324`.
+
+| Caso | Trabalhado (min) | Desconto (min) | Indenização (min) |
+|---|---:|---:|---:|
+| D1 — 07h–19h, pausa batida de 2 min | 720 | 0 | 60 |
+| D2 — 07h–11h, uma ponta | 240 | 0 | 0 |
+| D3 — B5, 07h–12h55, uma ponta | 355 | 0 | 0 |
+| D3 — 07h–19h, uma ponta | 720 | 0 | 60 |
+
+- **D1.** Os 2 minutos ficam abaixo do piso de reconhecimento de 15 minutos. Gozo zero, déficit de 60. Acrescentei a cobrança explícita do desconto zero ao RED existente. `app/ponto/turnos.py:482`, `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:217-223`.
+- **D2.** Base de 240 minutos com déficit potencial de 60 publica `DEFICIT_DIA_CURTO_SEM_REGRA_ESPECIFICA`. Reforcei o teste com o estado `UMA_PONTA` e os minutos conservados. `app/ponto/juiz_batida.py:311-312`, `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:258-261`.
+- **D3.** Os contratos B5 são compatíveis com D1 e D2 pela leitura da regra. A jornada de 355 minutos conserva indenização zero e a de 720 conserva os 60 minutos históricos. `app/ponto/juiz_batida.py:313-318`, `app/ponto/tests/test_intervalo_reducao_f9.py:96`, `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:210`. Execução [nao verificado].
+
+## D4 — Os cinco casos corrigidos
+
+| Caso | Conta pela regra | Esperado | Onde |
+|---|---|---|---|
+| 37 — API | 721 − 60 = 661 min | 11,0 h online, fotografia 12,0 h | `app/api/tests/test_espelho_app_fonte_e_geometria.py:92-125` |
+| 38 — G03 | Assumido: 420 − 60 = 360 min noturnos. Folga: 420 min noturnos | 6,857142… h e 8,00 h legais | `app/ponto/tests/test_o10b_editar_dia_troca.py:171-198` |
+| 39 — Régua por fatia | A: 540 − 60 = 480 min noturnos. B: 420 min noturnos, pausa no diurno | 9,14 + 8,00 = 17,14 h | `app/ponto/tests/test_regua_por_fatia_na_janela.py:96-100` |
+| 40 — PDF | Mesmos 480 + 420 min noturnos de relógio | 17,14 h legais | `app/ponto/tests/test_regua_por_fatia_na_janela.py:212-224` |
+| 42 — O317 | Prorrogação ligada: 480 min noturnos. Desligada: 420 min | 9,14 h e depois 8,00 h | `app/chamados/tests/test_o317_b1_lavra_unica.py:627-709` |
+
+A duração de 60 minutos e a flag `False` estão explícitas nos cadastros corrigidos. A régua CLT está explícita no G03, que ganhou também o controle do plantão normal de 05/11 com os mesmos marcos. `app/api/tests/test_espelho_app_fonte_e_geometria.py:59`, `app/ponto/tests/test_o10b_editar_dia_troca.py:76-82,191-198`, `app/ponto/tests/test_regua_por_fatia_na_janela.py:129-133`, `app/chamados/tests/test_o317_b1_lavra_unica.py:629`.
+
+Ajustei ainda a alimentação do controle **isolado** das duas réguas, pois o juiz exige o vínculo e as células da fatia para decidir a pausa. A chamada continua pelo motor real e conserva sua asserção. `app/ponto/juiz_batida.py:879-882`, `app/ponto/tests/test_regua_por_fatia_na_janela.py:170-191`.
+
+A rejeição dos 16,00 h, as tolerâncias originais e as cobranças da lavra única foram preservadas. `app/ponto/tests/test_regua_por_fatia_na_janela.py:203-224`, `app/chamados/tests/test_o317_b1_lavra_unica.py:698-712`.
+
+## RED-CERTO — Mutantes sobre a entrega
+
+Os três patches abaixo foram gerados sobre o arquivo entregue e conferidos sintaticamente em memória. Aplicação e morte dos mutantes [nao verificado].
+
+### 1. ABAIXO_PISO volta à conservação histórica
+
+Deve morrer `test_red_10_duas_marcas_abaixo_do_piso`, pelo retorno aos 718 minutos trabalhados e 58 indenizados informados no brief. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:217`.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -293,5 +293,5 @@
+     deficit = 0.0
+     legado = contexto.get('valoracao_main')
+-    if pausa['estado'] == 'UMA_PONTA':
++    if pausa['estado'] in ('UMA_PONTA', 'ABAIXO_PISO'):
+         # Uma pausa sem par não permite recompor o déficit de várias pausas.
+         if quantidade != 1 or (legado is not None and legado['intervalos']):
+@@ -301,5 +301,5 @@
+         pausa['devido'] = devido_total
+         deficit = max(0.0, devido_total - desconto_base)
+-    elif pausa['estado'] in ('BATIDA', 'ABAIXO_PISO'):
++    elif pausa['estado'] == 'BATIDA':
+         # L-031: duas marcas abaixo do piso comprovam supressão integral do gozo.
+         if contexto['familia'] == '12x36' and bruto <= 360 and desconto > 0:
+@@ -311,5 +311,5 @@
+     if deficit > 0 and base <= 240:
+         return 'DEFICIT_DIA_CURTO_SEM_REGRA_ESPECIFICA'
+-    if pausa['estado'] == 'UMA_PONTA':
++    if pausa['estado'] in ('UMA_PONTA', 'ABAIXO_PISO'):
+         # B5: a indenização da pausa sem par conserva a valoração histórica.
+         if legado is not None:
+```
+
+### 2. UMA_PONTA cria déficit indevido
+
+Deve morrer `test_B5_uma_ponta_curta_preserva_valor_historico`, pela criação de 60 minutos de indenização no dia de 355 minutos. `app/ponto/tests/test_intervalo_reducao_f9.py:96`.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -311,10 +311,4 @@
+     if deficit > 0 and base <= 240:
+         return 'DEFICIT_DIA_CURTO_SEM_REGRA_ESPECIFICA'
+-    if pausa['estado'] == 'UMA_PONTA':
+-        # B5: a indenização da pausa sem par conserva a valoração histórica.
+-        if legado is not None:
+-            deficit = _valoracao_intervalo_main(contexto)['deficit']
+-        else:
+-            deficit = devido_total if base > 360 and devido_total > TOLERANCIA_INTRA_MIN else 0.0
+     noturno = minutos_noturnos_dos_intervalos(
+         e, s, recorte, prorrogacao=contexto['prorrogacao_pos5h'])
+```
+
+### 3. Dia curto perde a classe reservada
+
+Deve morrer `test_conservacao_sem_pausa_dia_curto_e_ajuste_nao_comprovado`, pela publicação de `DETERMINADO` no lugar da classe exigida. `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:229,256`.
+
+```diff
+--- a/app/ponto/juiz_batida.py
++++ b/app/ponto/juiz_batida.py
+@@ -309,6 +309,4 @@
+         pausa['devido'] = devido_total if quantidade == 1 else pausa['nominal']
+         deficit = max(0.0, pausa['devido'] - desconto_base)
+-    if deficit > 0 and base <= 240:
+-        return 'DEFICIT_DIA_CURTO_SEM_REGRA_ESPECIFICA'
+     if pausa['estado'] == 'UMA_PONTA':
+         # B5: a indenização da pausa sem par conserva a valoração histórica.
+```
+
+## D5 — Conferências
+
+- Parse AST concluído nos sete arquivos entregues.
+- Censo AST antes e depois com composição idêntica de **82 funções**, oito pareadores e 53 derivações de dia. A condição para registrar alteração da composição no `r.md` ficou ausente. `app/core/medida_turno_do_par.py:447`, `app/core/tests/test_medida_turno_do_par.py:134-136`.
+
+**LEI-AKITA** — origem `app/ponto/juiz_batida.py:285`. Testemunha da decisão da pausa consumida pelo motor e pelo calculador. Juízes novos = 0. `app/ponto/motor_calculo_v2.py:2120`, `app/ponto/calculador/regras.py:866`.
+
+REDs, controles, mutantes executados, mypy, inteira, DIFF sombra e opus final **[nao verificado]**. A certificação cabe ao Code e ao verificador.
+
+## 19/12 04:37 · sessao 74d619c3a4f6 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir os reenvios antes do pouso | onde: app/api/views.py:1992-1993.
+
+## 1. As duas portas
+
+**FILA 11 confirmada por leitura.**
+
+| Porta | Main | Versão nova (x_2) |
+|---|---|---|
+| Aplicativo | Cria outra justificativa pendente, ignora a recusa do vínculo e retorna sucesso. `app/api/views.py:1972-1993` | Desfaz a gravação quando o vínculo falha. O 400 é informado pelo x_1, que cita `app/ponto/services/justificativa.py:172-178`. |
+| Web | Desfaz a gravação e informa que não conseguiu vincular. `app/ponto/views.py:1714-1735` | A mesma recusa passa pelo serviço compartilhado, conforme x_1, `app/ponto/views.py:1639-1648`. |
+
+A causa é a regra **PRIMEIRO VALE**. O escritor do vínculo recusa qualquer substituição de justificativa já apontada, inclusive quando rejeitada. `app/chamados/services/vinculos.py:81-90`.
+
+O teste existente confirma que a rejeição pelo DP conserva o chamado vivo. `app/ponto/tests/test_justificativa_encerra_origem.py:131-139`.
+
+Há outros caminhos de contato:
+
+- Aplicativo permite enviar mensagem no chamado pelo POST de `chamados/v2/`. `app/api/views.py:955-985`.
+- Web permite declarar horário ou motivo de não trabalho nas cobranças de furo e enviar mensagens nos demais chamados. `app/chamados/views.py:1079-1143`.
+- Ambas as portas permitem responder perguntas de disputa que continuem vivas. `app/api/views.py:2616-2638`, `app/chamados/views.py:1278-1320`.
+
+Portanto, perde-se o caminho de reenvio formal da justificativa pelo aplicativo. A disponibilidade efetiva desses outros caminhos para cada colaborador rejeitado permanece [nao verificado].
+
+A cópia fornecida não contém metadados Git para conferir o hash, nem as views novas completas. A tradução HTTP da recusa nova foi informada pelo x_1. [nao verificado]
+
+## 2. Lei e contrato escrito
+
+- `app/docs/PROMPTS.md:2105` determina serviço único, vínculo pelo dia do fato e abertura de envelope quando não houver cobrança.
+- `app/docs/PROMPTS.md:1616`, combinado com `app/ponto/services/justificativa.py:37-55`, registra a obra que atribui à **aprovação** o efeito de encerrar o chamado.
+- `app/docs/LEIS.md:153` (L-130) disciplina a resposta e a reabertura de **PerguntaDisputa**.
+- `app/docs/LEIS.md:143` (L-120) exige ausência de travas sem saída decorrentes de defeito do sistema.
+
+Não encontrei nos três documentos decisão explícita sobre o direito de reenviar uma justificativa rejeitada. O contrato D5/R4 mencionado pelo x_1 não está disponível para conferência. [nao verificado]
+
+## 3. Sonda somente leitura
+
+A unidade é a rejeição datada desde 01/10/2026. O mesmo dia de trabalho significa igualdade de `data_turno`, independentemente da data civil do reenvio. `app/ponto/models.py:149,169`.
+
+Campos e autoridades utilizados:
+
+| Campo ou regra | Fonte |
+|---|---|
+| Justificativa: colaborador, entrada, dia, saída | `app/ponto/models.py:141-157` |
+| Status, autor e instante da decisão | `app/ponto/models.py:164-170` |
+| Chamado de origem e criação | `app/ponto/models.py:178-185` |
+| Chamado: colaborador, módulo, célula, estado e ponteiro | `app/chamados/models.py:52-87` |
+| Módulos de cobrança e estados vivos | `app/chamados/catalogo/modulos.py:83`, `app/chamados/catalogo/motor.py:24` |
+| Dia canônico | `app/chamados/juizes.py:90-141` |
+| Trilha histórica de estado | `app/core/models.py:296-307`, `app/chamados/models.py:330-333,1319-1322` |
+
+A sonda imprime totais, contagens mensais e IDs internos. Reconstrói o estado histórico pela trilha e apresenta os casos indeterminados. Execução prevista por `bin/sonda_leitura.sh <arquivo.py>`, conforme `bin/sonda_leitura.sh:3-5,239-240`.
+
+```python
+import logging
+from collections import defaultdict
+from datetime import datetime
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from chamados.catalogo.modulos import COBRANCAS_DO_TURNO
+from chamados.catalogo.motor import VIVOS
+from chamados.juizes import dia_do_fato
+from chamados.models import ChamadoColaborador
+from core.models import LogAuditoria
+from ponto.models import Justificativa
+
+inicio = timezone.make_aware(datetime(2026, 10, 1))
+agora = timezone.now()
+
+medidas = defaultdict(lambda: defaultdict(set))
+reenvios_por_mes = defaultdict(set)
+
+def registrar(mes, campo, identificador):
+    medidas["TOTAL"][campo].add(identificador)
+    medidas[mes][campo].add(identificador)
+
+def mes_de(instante):
+    return timezone.localtime(instante).strftime("%Y-%m")
+
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+        )
+
+    rejeitadas = list(
+        Justificativa.objects.filter(
+            status="rejeitada",
+            aprovada_em__gte=inicio,
+            aprovada_em__lte=agora,
+        ).values_list(
+            "pk", "colaborador_id", "data_turno",
+            "aprovada_em", "aprovada_por_id",
+        )
+    )
+
+    chaves = {(r[1], r[2]) for r in rejeitadas}
+    colabs = {r[1] for r in rejeitadas}
+    dias = {r[2] for r in rejeitadas}
+
+    cobrancas = ChamadoColaborador.objects.filter(
+        colaborador_id__in=colabs,
+        modulo_origem__in=COBRANCAS_DO_TURNO,
+    ).select_related("celula")
+
+    por_dia = defaultdict(list)
+
+    nivel_log = logging.root.manager.disable
+    logging.disable(logging.CRITICAL)
+    try:
+        for ch in cobrancas.iterator(chunk_size=500):
+            chave = (ch.colaborador_id, dia_do_fato(ch))
+            if chave in chaves:
+                por_dia[chave].append(ch)
+    finally:
+        logging.disable(nivel_log)
+
+    ids_ch = {ch.pk for cs in por_dia.values() for ch in cs}
+    trilhas = defaultdict(list)
+
+    for cid, instante, antes, depois in (
+        LogAuditoria.objects.filter(
+            modelo="ChamadoColaborador",
+            objeto_id__in=ids_ch,
+            acao__in=("estado_chamado", "nascimento_chamado"),
+        ).order_by("criado_em", "pk").values_list(
+            "objeto_id", "criado_em",
+            "valor_antes__status_local",
+            "valor_depois__status_local",
+        ).iterator(chunk_size=2000)
+    ):
+        trilhas[cid].append((instante, antes, depois))
+
+    estados = set(dict(ChamadoColaborador.STATUS_CHOICES))
+
+    def viva_em(ch, instante):
+        if ch.criado_em > instante:
+            return False
+
+        anterior = None
+        posterior = ch.status_local
+
+        for em, antes, depois in trilhas[ch.pk]:
+            if em <= instante:
+                anterior = depois
+            else:
+                posterior = antes
+                break
+
+        if anterior is None:
+            if trilhas[ch.pk] and posterior in estados:
+                return posterior in VIVOS
+            return None
+
+        if anterior not in estados or anterior != posterior:
+            return None
+
+        return anterior in VIVOS
+
+    posteriores = defaultdict(list)
+
+    for linha in Justificativa.objects.filter(
+        colaborador_id__in=colabs,
+        data_turno__in=dias,
+        criado_em__gt=inicio,
+        criado_em__lte=agora,
+    ).values_list(
+        "pk", "colaborador_id", "data_turno", "criado_em",
+        "chamado_origem_id", "batida_entrada_id",
+        "saida_informada",
+    ).iterator(chunk_size=1000):
+        posteriores[(linha[1], linha[2])].append(linha)
+
+    for jid, colab, dia, rejeicao, autor in rejeitadas:
+        mes = mes_de(rejeicao)
+        registrar(mes, "rejeitadas_datadas", jid)
+
+        if autor is None:
+            registrar(mes, "rejeitadas_sem_autor", jid)
+
+        cs = por_dia[(colab, dia)]
+        estados_rejeicao = {ch.pk: viva_em(ch, rejeicao) for ch in cs}
+
+        if any(v is True for v in estados_rejeicao.values()):
+            registrar(mes, "rejeitadas_com_viva_pela_trilha", jid)
+        elif not cs or any(v is None for v in estados_rejeicao.values()):
+            registrar(mes, "rejeitadas_estado_indeterminado", jid)
+        else:
+            registrar(mes, "rejeitadas_sem_viva_pela_trilha", jid)
+
+        if any(ch.status_local in VIVOS for ch in cs):
+            registrar(mes, "rejeitadas_com_viva_hoje", jid)
+
+        por_id = {ch.pk: ch for ch in cs}
+
+        for novo, _, _, criado, origem, entrada, saida in (
+            posteriores[(colab, dia)]
+        ):
+            if novo == jid or criado <= rejeicao:
+                continue
+
+            registrar(mes, "colabs_com_nova_justificativa", colab)
+
+            ch = por_id.get(origem)
+            if ch is None:
+                continue
+
+            if ch.justificativa_relacionada_id != jid:
+                continue
+
+            if entrada is not None or saida is not None:
+                continue
+
+            registrar(mes, "colabs_compativeis_app", colab)
+            registrar(mes, "pares_compativeis_app",
+                      (jid, novo, ch.pk))
+
+            if (
+                estados_rejeicao[ch.pk] is True
+                and viva_em(ch, criado) is True
+            ):
+                registrar(mes, "colabs_compativeis_app_viva", colab)
+                registrar(mes, "pares_compativeis_app_viva",
+                          (jid, novo, ch.pk))
+
+            reenvios_por_mes[mes_de(criado)].add(colab)
+
+campos = (
+    "rejeitadas_datadas",
+    "rejeitadas_sem_autor",
+    "rejeitadas_com_viva_pela_trilha",
+    "rejeitadas_estado_indeterminado",
+    "rejeitadas_sem_viva_pela_trilha",
+    "rejeitadas_com_viva_hoje",
+    "colabs_com_nova_justificativa",
+    "colabs_compativeis_app",
+    "pares_compativeis_app",
+    "colabs_compativeis_app_viva",
+    "pares_compativeis_app_viva",
+)
+
+medidas["TOTAL"]
+
+for periodo, grupos in sorted(medidas.items()):
+    print(periodo)
+    for campo in campos:
+        ids = sorted(grupos[campo])
+        print(campo, len(ids), ids)
+
+for mes, ids in sorted(reenvios_por_mes.items()):
+    print("mes_do_reenvio", mes, len(ids), sorted(ids))
+```
+
+**Limites da medida:**
+
+- O modelo não grava a porta de envio. Outra justificativa posterior, sem entrada e saída informadas, vinculada à cobrança que conserva o ponteiro rejeitado é compatível com o comportamento da API. Sua origem efetiva permanece [nao verificado]. `app/ponto/models.py:141-185`, `app/api/views.py:1982-1993`.
+- Reenvios que apenas atualizaram uma pendente existente não são individualizáveis pelo registro atual. `app/api/views.py:1975-1980`.
+- Rejeições automáticas não necessariamente gravam instante de decisão. `app/ponto/services/justificativa.py:329-340`.
+- A trilha de estado é best effort e teve um defeito de ordenação identificado antes da correção de 26/10. `app/core/observ.py:94-110`, `app/chamados/models.py:313-333`. A situação histórica exata de todos os chamados permanece [nao verificado].
+- A sonda não foi executada em produção. Frequência e quantidade real de colaboradores [nao verificado].
+
+## 4. Recomendação
+
+**Manter o 400**, com a mensagem “O DP já rejeitou a justificativa desta cobrança. Para complementar, envie uma mensagem no atendimento desse dia.” Menor diff: especializar a mensagem quando o ponteiro estiver rejeitado, preservando a recusa genérica nos demais casos. `app/ponto/services/justificativa.py:172-178` (x_2), `app/chamados/services/vinculos.py:81-90`.
 
 ## 19/12 04:30 · sessao 61ab63526d11 · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -1644,30 +2026,4 @@ A eventual lacuna do split misto seria a posição da pausa escalar entre dois t
 
 Leitura somente. Nenhum arquivo criado, editado ou apagado.
 
-## 19/12 04:00 · sessao 88e507a51ec4 · - · - · origem=Ronald (tmux)
-
-- **B1 confirmado.** A fábrica seleciona `MotorPlantao`, que herda de `MotorBase` e chama o cálculo da classe irmã. A chamada de `_escrever_excedente_12x36` produz exceção mesmo quando o excedente seria zero. Intermitente herda efetivamente de `Motor12x36`, portanto possui o método. Restaurar a conta da main dentro de `calcular_periodo`. `app/ponto/motor_calculo_v2.py:3311-3338,3943-3972,4006-4021,4086-4132`.
-
-- **B2 confirmado quanto ao mecanismo.** A testemunha específica de x1 usa pareador substituído por mock. Com pareador real, a S20:30 pode fechar o primeiro par que já produzia 90 minutos de HE na main. RED adicional proposto com geometria real, janela desligada, escala 07–19, pausa fixa 10–11, previsto 660, batidas E07/S13/E14/E22:30. A borda posicional pode creditar 510 minutos além dos 360 fechados, resultando em 870 trabalhados e HE zero histórica contra 210 de HE pela recomposição nova. Execução [nao verificado]. `app/ponto/tests/test_intervalo_duas_lacunas_f5.py:40-57`, `app/ponto/turnos.py:621-688,1391-1505`, `app/ponto/motor_calculo_v2.py:2949-3048`.
-
-- **B3 confirmado como inconsistência entre os novos escalares e o split histórico.** No exemplo de x1, a main tinha 450 trabalhados, 60 indenizados e 30 HE50, com HE50 noturna zero. A candidata tem 390 trabalhados, zero indenizado e os mesmos 30 HE50, ainda com HE50 noturna zero. O split fechado já era assim. Restaurar o split aberto da main não resolve essa inconsistência. `app/ponto/motor_calculo_v2.py:432-477,1184-1194,2080-2118`, `app/ponto/juiz_batida.py:262-272`.
-
-- **B4 possui testemunha histórica pela porta real.** Caso C6, escala 07–19, pausa 12–13, E07/S12/E13/E19, dois períodos abertos. A referência credita 300 minutos; o juiz novo pode declarar composição insegura pelo par marcado que ultrapassa a parte fechada. Seu RED deve cobrar 300 no motor e ausência de afirmação de zero pelo oráculo. A lavratura oráculo tem versão própria e a exportação lê a versão motor. `app/ponto/tests/test_o280_bateria_da_lei.py:3255-3281`, `app/ponto/juiz_batida.py:964-971,1072-1075`, `app/ponto/calculador/alimentacao.py:581-625`, `app/ponto/services/fechamento.py:1504-1543`.
-
-- **B5 possui produtor real.** Ata fechada pelas bordas hi/hf com uma ponta interna permite julgamento `UMA_PONTA`. A regra nova calcula déficit sem peça apurável. O caso longo histórico de uma ponta já indeniza 60; a correção deve preservar esse resultado e impedir a ampliação para jornadas curtas. `app/ponto/juiz_batida.py:455-473,634-649,683-719,930-940`, `app/ponto/motor_calculo_v2.py:681-741`, `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:203-210`.
-
-A medida necessária é por competência, classe efetiva do motor por fatia, regime de pausa e flag. Contar colaboradores distintos, dias e minutos divergentes contra a main. B1 inclui todo par fechado que alcança o excedente, B2 composições determinadas com delta HE, B3 decisões escalares com HE noturna inferior ao mínimo implicado pelo trabalho noturno líquido, B4 somente pendências com crédito positivo que o oráculo perde e B5 déficit novo sem par reconhecido. O anexo x5 não traz as contagens, portanto o critério inferior a dez colaboradores permanece [nao verificado]. `app/docs/CORTES.md:717`, `CLAUDE.md:233-238`, `app/ponto/services/fechamento.py:413,961-991`, `app/ponto/management/commands/diff_calculador.py:110-120,516-532`.
-
-Exportada é competência com TXT vigente pelo juiz existente; o DIFF não certifica sozinho as competências guardadas que exclui. A identidade do gravado e do TXT precisa de prova própria contra os mesmos insumos. `app/folha/export.py:668-705`, `app/ponto/services/fechamento.py:39-49`, `app/ponto/management/commands/diff_calculador.py:115-120`.
-
-## 19/12 03:59 · sessao c15d5c61272b · - · - · origem=Ronald (tmux)
-
-**B1 confirmado.** Plantão herda `MotorBase`, reutiliza método de `Motor12x36` e não herda `_escrever_excedente_12x36`. Intermitente herda `Motor12x36`, portanto não tem essa quebra. A regressão alcança qualquer par fechado que passe pelo ramo ordinário de excedente, inclusive HE zero. Restaurar o corpo inline da main. (`app/ponto/motor_calculo_v2.py:3299-3338,3943,3969-3972,4006-4021`)
-
-**B2 confirmado, com produtor real alternativo.** O exemplo de três batidas do verificador usa pareador substituído. A porta posicional real permite cadastro 07–19, pausa 08–09, previsto 660, janela desligada, E07/S12/E12:30/E20:30. O primeiro par é pago e o segundo recebe crédito pela L-115. Trabalhado 780, déficit 30, HE50 indevida 90. A main transportava o crédito sem sua HE. Retirar zeragem e recomputação de HE por jornada, mantendo a recomposição da pausa. (`app/ponto/turnos.py:658-687,1424-1427,1472-1487`, `app/ponto/motor_calculo_v2.py:2950-2961,3019-3048`, `app/ponto/juiz_batida.py:974-989,1017-1024`). Execução [nao verificado].
-
-**B3 confirmado com cadastro real alternativo.** Cadastro 22–04, duração 60, previsto bruto 360 pelo leitor atual do previsto, E22/S05:30, saída autorizada, prorrogação afastada. A candidata produz trabalhado/noturno líquido 390, HE50 30 e HE50 noturna zero, embora todo o trabalhado líquido seja noturno. O resultado devido pelo abatimento decidido é HE50 noturna 30. A main produz trabalhado 450, noturno 420, HE50 90 e HE50 noturna 60. (`app/escala/utils.py:2379-2388,2426-2435,2452-2481`, `app/ponto/juiz_batida.py:255-272`, `app/ponto/motor_calculo_v2.py:432-474,1184-1192,2118`). Execução [nao verificado].
-
-A causa compartilhada é a ampliação da valoração financeira da pausa para efeitos de HE e indenização fora da resposta autorizada. Não existe uma única reversão textual que resolva B2, B3 e B5. B2 exige retirar recomputação por jornada, B3 exige que os leitores existentes consumam o abatimento julgado, e B5 exige restringir o déficit ao estado autorizado pela lei. (`app/ponto/motor_calculo_v2.py:3019-3048`, `app/ponto/juiz_batida.py:262-272,294-302`, `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:732,767`).
-
-_4799 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4801 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
