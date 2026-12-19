@@ -1238,6 +1238,7 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 06:24 colhido VINCULO-DE-HOJE-FORA-DO-CENSO inteira_a3b/r.rc (06:24 rc=0): suite completa da a3 verde, 20830 testes; falta a suite da juncao com a LASTRO.
 - 06:25 colhido APP-MENSAGENS-MSG-0 construtor_c11/r.rc (06:25 rc=0): c11 43df9a95e, 1 arquivo de producao e 2 de teste, ruff limpo; controle, RED, 3 mutantes e volta no ar, depois verificador e inteira.
 - 06:28 colhido APP-MENSAGENS-MSG-0 recorte_c11/r.rc (06:27 rc=1): controle vermelho, 1 de 66: test_MORDE_dentro_do_piso_o_c2_emite. A conferencia nova cala um chamado que a c10 emitia; RED e mutantes nao rodaram. DESPACHO APP-MENSAGENS-MSG-0: medida do veto e leitura da causa -> Codex (leitura_c11); c12 so depois dela.
+- 06:33 APP-MENSAGENS-MSG-0: medida da falha da c11 (leitura_c11/x_11_medida.txt): a lavra rejulga o dia como nunca_bateu, sem protesto, e o veto NUNCA_BATEU atua. A pessoa da fixture nunca bateu; piso, ausencia e regua nao vetam. Falta a leitura dizer se algum furo devido seria calado.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
