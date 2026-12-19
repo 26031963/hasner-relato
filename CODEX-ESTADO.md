@@ -1,7 +1,104 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:29** · publicado em **19/12/2026 00:30** (UTC-3)
+> Ultima resposta processada: **19/12/2026 00:32** · publicado em **19/12/2026 00:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 00:32 · sessao 775af37e89f5 · - · - · origem=Ronald (tmux)
+
+A resposta 2 cabe integralmente em `app/ponto/juiz_batida.py:262–277`, utilizando as medidas já fornecidas por `:244–252`.
+
+Para duração nominal \(P\), bruto \(R\), base bruta \(B\) e noturno bruto de relógio \(N\):
+
+- Desconto total = \(P\).
+- Desconto da base = \(\min(P,B)\).
+- Desconto da cauda = \(P-\min(P,B)\).
+- Desconto noturno = \(\max(0,P-(R-N))\).
+- Preservar segmentos vazios, desconto zero até 240 minutos e conservação quando \(P>R\). (`app/ponto/juiz_batida.py:255–277,318–334`; `app/docs/CORTES.md:719`)
+
+O motor já consome os três abatimentos em `app/ponto/motor_calculo_v2.py:2111–2128,1129–1134`. O caminho da ata e o da geometria compartilham essa valoração (`app/ponto/juiz_batida.py:422–427,798–805`). A resposta 2 mantém a valoração das pausas localizadas e batidas (`:290–311,822–829`), das guardas L-084, folga e ausência cadastral (`:838–873`).
+
+### REDs
+
+Minutos, com HE zero quando previsto correspondente, jornada ordinária e sem autorização excedente. N de relógio, conversão legal conforme regime declarado.
+
+| Caso | Cadastro e batidas | Resposta | Fundamento |
+|---|---|---|---|
+| 1 | 07:00–19:00, fixa 12:00–13:00; E07:00 S14:00 E15:00 | T360, I0, N0; aberto | L032, R3 |
+| 2 | 07:00–19:00, devido60; E07:00 S12:00 E12:20 S15:00 E16:00 | T460, I40, N0; aberto | L031 complemento, R3 |
+| 3 | 07:00–19:00; E07:00 | T0, I0, N0; aberto | R3 |
+| 4 | 19:00–07:00, duração60; E19:00 S07:00+1 | T660, B660, N420, I0 | L032, aval x3 |
+| 5 | Idem; E19:00 S08:00+1, cauda pendente | T720, B660, cauda60, N420, I0 | L032/L097, aval x3 |
+| 6 | 22:00–05:00, duração60; E22:00 S05:00+1 | T360, B360, N360, I0 | L032/L035 |
+| 7 | 21:30–05:00, duração60; E21:30 S05:00+1 | T390, B390, N390, I0 | Aval x3, diurno30 insuficiente |
+| 8 | Bruto300, base20, duração60, diurno integral | T240, B0, cauda240, I0, N0 | Aval x3, teste unitário do juiz | [nao verificado]
+| 9 | D 19:00–07:00, duração60; E19:00 D S07:00 D+1; D+1 folga | D T660 B660 N420 I0, D+1 zero | L085 |
+| 10 | 12x36 CLT 19:00–07:00, duração60 | T660 N relógio420 N legal480; CCT com afastamento N legal420 | L035/L036 |
+| 11 | col749, cadastro10:40–19:00, fixa14:00–15:00; E11:08 E15:32 S16:59 E20:02 | T351, crédito0, contador conflito1; demais rubricas conservar | R3 |
+| 12 | Folga comum, E07:00 S11:00, janela ligada, HE pendente | T0, folga trabalhada0, HE100 feriado0, N0; autorizado folga trabalhada240 | L097 |
+| 13 | Sem cadastro, E08:00 S12:00, parte fechada sem segmentos, dia ordinário julgado | T240 I0 N0, pontualidade0; conservar classe/valoração | L099, piso fático vigente |
+
+Fundamentos lidos `app/docs/LEIS.md:79–86,117–124,158`; `app/docs/PROMPTS.md:1356–1358`; `app/ponto/juiz_batida.py:733–758`; `app/ponto/tests/test_bob_dia_pago_se_contradiz.py:131–146,221–232`; `app/ponto/tests/test_feriado_um_juiz_porta.py:622–634`; `app/ponto/tests/test_bateria_lavratura.py:545–555`; `app/ponto/tests/test_o271_pontualidade_no_comercial.py:115–120`; `app/escala/models.py:6–20`.
+
+Os seis REDs mínimos conferem aritmeticamente, condicionados à geometria julgada. O segundo precisa de evidência de pausa marcada e jornada realmente aberta, porque L-115 fecha posicionalmente a última batida em sua classe específica (`app/ponto/turnos.py:621–687`). A regra L-115 rejeita a hipótese quando já há pausa marcada (`:662–663`).
+
+O conflito col749 é demonstrável: candidato L-115 de 447 minutos para par já pago de 351. Acrescentar 121 produziria 472, pagamento excessivo de 25 minutos (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:221–232`). Encaminhar lista admin com conservação.
+
+O split noturno da HE permanece regido pelo sítio existente e sua aproximação expressa sobre a ponta da base (`app/ponto/motor_calculo_v2.py:431–473,1147–1156`). Medir seus subconjuntos. O efeito de uma distribuição conjunta de minutos entre as duas dimensões em casos extremos permanece [nao verificado].
+
+Para mutantes, pedir ao construtor diffs individuais sobre a árvore candidata f5, com três linhas de contexto, teste que cai e `git apply --check`. O antigo M10 perde sua finalidade porque a retirada da conservação mista/cauda passa a ser a cura. Os REDs que hoje fixam conservação estão em `app/ponto/tests/test_intervalo_nucleo_f2.py:198–220,316–321`. A árvore f4 e a aplicabilidade dos futuros mutantes estão [nao verificado].
+
+## 19/12 00:32 · sessao f0890355650f · - · - · origem=Ronald (tmux)
+
+## Crédito aberto
+
+- `app/ponto/motor_calculo_v2.py:2800-2814` entrega contexto de dia, vínculo, batidas, folga, ata e turnos ao consumidor, depois o limpa. `:2909` recalcula o candidato a crédito sem esse contexto.
+- `app/ponto/juiz_batida.py:360-362,840-841,916-929` conserva `CREDITO_FATIA_4` e entrega valoração legada quando existe saída.
+- `app/ponto/motor_calculo_v2.py:2866-2907` identifica as parcelas fechadas pelas autoridades existentes e exclui conflitos e entradas já pagas. Em `:2909-2929`, transporta somente trabalhado, fora da janela e base HE. Descarta déficit, noturno, carimbo e demais rubricas do candidato.
+- Recompor a parte fechada exige uma resposta única do juiz, com parcelas identificadas, inclusão/exclusão, abatimentos, déficit e atribuição. Substituir a contribuição anteriormente publicada de cada parcela alcançada, evitando somá-la novamente ao crédito. [nao verificado]
+- Preservar `saida=None`, `turno_aberto=True` e pontualidade zerada (`motor_calculo_v2.py:1267-1279`). Transportar a geometria das parcelas fechadas sem atribuir uma saída fictícia ao período aberto.
+- Reutilizar os escritores de base HE (`:1985-2001`), intervalo (`:2093-2127`), carimbo (`:2131-2139`) e noturno (`:1120-1134`). A classificação noturna da HE retorna antecipadamente em período aberto (`:1136-1155`), logo precisa consumir as geometrias fechadas testemunhadas.
+- Comercial recalcula HE e banco sobre a base diária (`:3623-3640,3705-3753`) e depois DSR (`:3755-3800`). O 12x36 calcula o excedente por período (`:3180-3206`), e o DSR lê extras publicadas (`:2930-3021`). DiaPago lê as rubricas em `app/ponto/services/dia_pago.py:198-210`.
+- Caso col749 de 06/10 permanece pendente. T351 previamente pago, T447 factual no juiz, crédito zero, conflito contado uma vez (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:221-232`).
+- Caso col349 tem cadastro 07:00–15:20, pausa 13:00–14:00, batidas E07:02 S12:59 E13:53, T357 e um período aberto. A pausa fixa está fora da parcela fechada (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:60-66,131-146`). Indenização após recomposição [nao verificado].
+
+## Escopo
+
+O aval por obra de `app/docs/PROMPTS.md:3700`, combinado com a resposta expressa de x₃, abrange o transporte e aplicação da decisão recomposta. O corte `app/docs/CORTES.md:767` mantém o julgamento no juiz existente.
+
+O fallback civil legado de `motor_calculo_v2.py:1043-1058,2711` não pode fundamentar a nova decisão. Usar o dia testemunhado por `:2798-2801`, preservando a pendência quando ausente.
+
+Se a composição exigir novo julgamento de janela, pontualidade, folga ou classificação de HE, conservar a projeção anterior e encaminhar a pendência. Esses julgamentos estão fora da alteração financeira autorizada.
+
+A existência de `PeriodoCalculo.c9` nesta cópia [nao verificado]. O requisito de um escritor permanece no aval (`app/docs/PROMPTS.md:3700`).
+
+## 19/12 00:31 · sessao bc5845c7d579 · - · - · origem=Ronald (tmux)
+
+**Censo do oráculo e escritores financeiros**
+
+- `app/ponto/calculador/alimentacao.py:87-131` perde o crédito aberto ao emitir somente uma ponta com saída `None`. `app/ponto/calculador/nucleo.py:134-138` marca o dia ímpar e não soma minutos dessa ponta.
+- `app/ponto/calculador/alimentacao.py:143-177,518-545,600-608` recompõe trabalhado, pausa e base HE mediante segmentos. O transporte precisa incluir a resposta escalar e os pares fechados admitidos, inclusive quando o dia não aparece em `v.minutos`.
+- `app/ponto/calculador/regras.py:66-89,680-722,818-829,849-871,925-953` contém as derivações de noturno e indenização que a decisão deve alimentar. `:378-452` contém o split da dobra de folga-feriado, que também precisa respeitar a resposta escalar.
+- `app/ponto/calculador/periodo.py:647-649,747-780,812-818,847-856` a releitura de ensaio ignora o crédito aberto na base, déficit e HE, e remede as pausas dos fechados. A natureza experimental está documentada em `:537-544`.
+- `app/ponto/calculador/alimentacao.py:240-320` preserva a saída ausente na pontualidade. O crédito deve permanecer como parcela financeira fechada identificada, preservando a condição de aberto.
+- `app/ponto/management/commands/diff_calculador.py:309-324,413-429,470-502` usa a mesma porta da produção, mas itera o universo de `v.minutos`. Incluir a união de dias da resposta financeira para evitar exclusão silenciosa de dias creditados.
+
+**Leitores e escritores seguintes**
+
+- `app/ponto/motor_calculo_v2.py:282-286,317-358,385-392` lê base, trabalhado, noturno, HE e indenização. Banco usa a base HE e desconta extras pagos em `:3629-3637,3734-3753`. DSR soma HE excluindo dobra-feriado em `:2994-3019,3784-3801`.
+- `app/ponto/services/dia_pago.py:198-210,238-281,344-365,369-396` soma períodos, substitui rubricas declaradas pelo oráculo e escreve atomicamente dia e ajuste mensal. `:50-75` estabelece procedência por rubrica.
+- `app/ponto/services/fechamento.py:1215-1251,1271,1373-1377,1417-1437` escreve mensal. `:1462-1497,1514-1546` lavra ambas versões, com os mesmos banco e DSR.
+- `app/folha/export.py:388-396,419-475` lê mensal para eventos do TXT. Os subconjuntos noturnos de HE não são eventos adicionais. DSR permanece ajuste mensal.
+- `app/ponto/services/dia_pago.py:949-983`, `app/ponto/services/espelho.py:134-139,463-466,827-858`, `app/ponto/views.py:162-164`, `app/api/views.py:1422-1427,1489-1514`, `app/relatorios/pdf_espelho.py:540-550`, `app/relatorios/cartao_pela_celula.py:347-371` são leitores de valores já apurados.
+
+O crédito de ausências parciais é outro mecanismo, com abatimento próprio em `app/ponto/services/fechamento.py:1261-1270` e `app/ponto/services/dia_pago.py:291-298`.
+
+**Destino administrativo e financeiro**
+
+`app/ponto/management/commands/e6_oraculo.py:53-111` já atribui o dono L-099. Os 27 dias pendentes devem conservar integralmente a referência f4 e aparecer com competência, colNN, dia, classe, causa e dono. Identificação individual dos 27 [nao verificado].
+
+`app/docs/CORTES.md:699` determina lista de alterações ao DP sem TXT substituto. `app/pautas/services.py:113-125` formata o antes/depois. A porta `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:108-140` atende especificamente competência entregue. Emissão específica da lista de alterações desta obra [nao verificado].
+
+Nenhum arquivo criado, editado ou apagado.
 
 ## 19/12 00:29 · sessao 5795be962327 · PISTA-PESO · verificador · origem=Code
 
@@ -1465,597 +1562,4 @@ Referência: `app/ponto/tests/test_previsto_zerado_sem_guarda.py`, nas linhas in
 
 Nota de procedimento: uma janela de leitura de `app/escala/signals.py:1` excedeu o limite pedido. Nenhum arquivo foi criado, editado ou apagado.
 
-## 18/12 23:55 · sessao 794488ff23e5 · BO-ROTULO-TERCEIRO-VOCABULARIO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 9 | proximo: devolver ao construtor na mesma obra | onde: app/folha/retrato_folha.py:1201
-
-A volta cura os quatro contraexemplos específicos de x_10, mas ainda apresenta três falhas de contrato nos leitores. Os produtores dos estados descritos abaixo existem no código. A ocorrência nominal desses novos contraexemplos em produção está [nao verificado].
-
-## BLOQUEIA
-
-### B1 — O resumo ainda confunde indisponibilidade da ação com falta de permissão
-
-A cura de `sem_acesso` chegou à retenção individual. O resumo da gaveta continua usando outro critério.
-
-**Contraexemplo:** um editor autorizado consulta o Retrato que publicou Plano de Folgas. Depois da correção cadastral, o C19 deixa de oferecer aquela ação. A consulta dos destinos vigentes devolve uma lista vazia. O resumo acrescenta «Sem acesso à tela da ação», apesar de o editor possuir a permissão devida.
-
-A porta normal de correção cadastral permite produzir essa sequência. `app/escala/views_plano_folgas.py:162-176`, `app/folha/portas_retencao.py:297-304`, `app/folha/retrato_folha.py:1196-1202`
-
-O detalhe distingue a ausência de destino pelo estado devolvido pelo C19. O resumo decide pela ausência do botão. `app/folha/retrato_folha.py:1103-1110`
-
-**BLOQUEIA pelo contrato de apresentação e autorização.** O selo novo verifica `sem_acesso` na publicação individual e sua ausência na fotografia, deixando esse caminho do resumo escapar. `app/folha/tests/test_dono_cadastral_do_dia.py:261-300`
-
-### B2 — A terceira competência aberta pode conservar uma A11 falsa indefinidamente
-
-**Contraexemplo:** em dezembro, a competência 10 permanece aberta e contém aviso cadastral publicado em outubro. O administrador cadastra a folga daquele vínculo e mês. O defeito deixa de existir pela autoridade vigente. A lista continua lendo o aviso gravado. [nao verificado]
-
-- A correção normal grava a folga e promove o rejulgamento cadastral. `app/escala/views_plano_folgas.py:162-176`, `app/escala/folgas.py:344-349,369-375,387-396`
-- A relavra automática do Retrato visita somente a competência anterior e a atual. `app/folha/retrato_folha.py:1487-1502`, `app/folha/management/commands/lavrar_retrato_folha.py:60-79`
-- O leitor novo alcança fotografias mais antigas e aceita o aviso gravado sem conferir seu defeito atual. `app/escala/services/cadastro_realidade.py:659-683`
-- Se a A11 estiver isolada, o desempate encerra a iteração antes de consultar o juiz atual. `app/escala/services/cadastro_realidade.py:1309-1318`
-
-Assim, mesmo após sucessivas relavras automáticas, a lista pode continuar mandando cadastrar uma folga cadastrada. A assinatura também alimenta `dias_na_lista` como CADASTRO. `app/escala/services/cadastro_realidade.py:678-681,1376-1383`
-
-**BLOQUEIA pela L-099 e pelo caso obrigatório de encerramento do aviso após a correção do defeito.** O aumento do universo de leitura introduziu um consumo permanente de fotografias fora do universo de atualização automática. `app/docs/LEIS.md:124`, `app/escala/models.py:1388-1397`
-
-### B3 — Competência atual entregue esconde a anterior aberta
-
-**Contraexemplo:** competência 12 entregue por K6, competência 11 ainda aberta, com aviso publicado no Retrato. [nao verificado]
-
-O Esmeril começa na atual inclusive quando entregue e retrocede à anterior aberta. Já o leitor das A11 datadas interrompe a caminhada antes de entregar qualquer janela. Portanto, a A11 da competência 11 desaparece. `app/ponto/services/esmeril_espelho.py:47-54,70-78`, `app/escala/services/cadastro_realidade.py:663-669`
-
-A porta de exportação recebe empresa, mês e ano escolhidos e registra o TXT daquela competência. A entrega é julgada por tripla, sem depender da entrega das competências anteriores. `app/folha/views.py:112-136,277-281`, `app/folha/export.py:693-706`
-
-**BLOQUEIA pela cobertura obrigatória das competências abertas.** O selo de três competências cobre a entrega intermediária, deixando escapar a entrega da atual. `app/folha/tests/test_dono_cadastral_do_dia.py:552-571`
-
-A existência dessa configuração de entregas na frota fornecida está [nao verificado].
-
-## FILA
-
-| Achado | Contraexemplo e fundamento |
-|---|---|
-| F1 — Fotografia ausente | Sem fotografia ou sem aviso conhecido, a lista fica calada quanto à A11 datada. Uma exceção no novo leitor pode derrubar a lista inteira. `app/escala/services/cadastro_realidade.py:659-669,1093-1097` |
-| F2 — C11 e A11 simultâneas | Um dia do beco pode apresentar as duas assinaturas. O consumidor deduplica o par, mas a tela conserva ambas. A combinação sem mocks está [nao verificado]. `app/escala/services/cadastro_realidade.py:598-608,1376-1383` |
-| F3 — União de linhas | A união concatena datas e tarefas, conservando `dias` e `saldo` de uma das partes. `app/folha/retrato_folha.py:1040-1048` |
-| F4 — Permissão da lista admin | O leitor autorizado a consultar Cadastro x Realidade pode receber oferta do Plano sem permissão para editá-lo. A guarda do POST permanece válida. Saldo já destinado ao Esmeril em x_2. `app/escala/views.py:758-766`, `app/escala/views_plano_folgas.py:25-32,132-135` |
-| F5 — Entrega parcial | Havendo TXT vigente com colaborador retido fora dele, K6 exclui a competência inteira. Saldo reconhecido em x_2. `app/folha/views.py:228-238`, `app/folha/export.py:700-706`, `app/ponto/services/esmeril_espelho.py:50-51` |
-| F6 — Destino da A11 agregada | A lavra mede o EC de ontem. Se hoje começa outro vínculo, a agregada preservada continua oferecendo o posto e mês de hoje. O selo verifica a existência das duas assinaturas, sem verificar o destino da agregada. Deficiência da oferta preexistente. `app/escala/services/cadastro_realidade.py:873-874,1215-1228`, `app/folha/tests/test_dono_cadastral_do_dia.py:476-482` |
-| F7 — Legenda HTML desatualizada | O PDF foi corrigido, mas o HTML continua descrevendo as assinaturas A como retrato da vigia. A A11 datada agora nasce também do Retrato da Folha. `app/templates/escala/cadastro_x_realidade.html:18`, `app/escala/services/cadastro_realidade.py:677-681,1420-1421` |
-| F8 — Leitor da validação | O bloco «assinaturas no cadastro x realidade» continua lendo apenas o `por_colab` da lavra. Pode omitir uma A11 existente somente na nova lista datada. `app/chamados/services/validacao.py:1364-1375` |
-| F9 — Custo da retenção agregada | A consulta do defeito mensal passou a ocorrer também quando `com_motivos_por_dia=False`. Há cache por vínculo/mês, mas cada chave consulta `FolgaDia`. Custo efetivo de frota [nao verificado]. `app/folha/fora_da_folha.py:221-227,257-258`, `app/folha/portas_retencao.py:348-352`, `app/escala/models.py:1393-1397` |
-
-## X_10 — bloqueios anteriores, um a um
-
-| Bloqueio | Veredicto nesta volta |
-|---|---|
-| B1 — Retenção individual comunica ação errada | **Curado.** Distingue ausência de destino e falta de permissão, conserva o fio e devolve o aviso. `app/folha/portas_retencao.py:353-358`, `app/folha/fora_da_folha.py:355-365` |
-| B2 — Supressão indevida da agregada | **Curado quanto à supressão.** Exige identidade do vínculo e mês medidos. Permanece F6 quanto ao destino da agregada. `app/escala/services/cadastro_realidade.py:1126-1133,1215-1228` |
-| B3 — Universo de apenas duas competências | **Curado para a terceira competência aberta consecutiva.** A ampliação apresenta os novos bloqueios B2 e B3 deste laudo. `app/escala/services/cadastro_realidade.py:659-669` |
-| B4 — Ordem cadastral falsa após desempate | **Curado no contraexemplo original.** Resposta BATIDA ou ESTRUTURA elimina a A11 datada. Resposta `None` conserva o aviso. `app/escala/services/cadastro_realidade.py:1336-1345` |
-
-Os sete bloqueios históricos reproduzidos dentro de x_10 ficam assim.
-
-| Bloqueio histórico | Resultado |
-|---|---|
-| Segundo juiz do fio | Curado no escritor. `app/folha/portas_retencao.py:383-407` |
-| Data escondida | Curado no HTML e PDF da lista. `app/templates/escala/cadastro_x_realidade.html:31`, `app/escala/services/cadastro_realidade.py:1436-1444` |
-| C14 consulta dia errado | Curado. A presença da C14 obriga o ramo que deriva `dia` da chave da iteração. `app/escala/services/cadastro_realidade.py:1311-1339` |
-| Fotografia vence juiz atual | Curado na discordância da F6. A fotografia isolada apresenta B2 deste laudo. `app/escala/services/cadastro_realidade.py:1312-1343` |
-| Relavra de entregue | Descartado como bloqueio pela decisão x_2, conforme a natureza da projeção. `app/folha/models.py:284-305` |
-| Substituição da ação de outra causa | Curado. A prioridade da ausência parcial permanece. `app/folha/portas_retencao.py:14-17,383-403` |
-| Ausência de publicação | Curado para avisos plurais existentes no universo percorrido. Permanece B3 deste laudo. `app/folha/portas_retencao.py:411-417`, `app/escala/services/cadastro_realidade.py:663-681` |
-
-## 1. UM DONO
-
-O resultado esperado para os dois dias da medida fornecida é:
-
-| Dia | Resumo e detalhe da Folha | Lista admin |
-|---|---|---|
-| 13/12 | Admin · Validar no fio · aviso cadastral | A11 · CADASTRO · 13/12 |
-| 16/12 | Colab · Responder no app · aviso cadastral | A11 · CADASTRO · 16/12 |
-
-Fundamento em `x_4_medida.txt:4`, `app/folha/retrato_folha.py:580-600,1121-1127,1192-1206`. Resultado efetivo após o pouso [nao verificado].
-
-- **Escritor:** preserva fio e verbo recebidos do C19. O aviso cadastral é publicado separadamente. `app/folha/portas_retencao.py:369-407`
-- **Resumo e detalhe:** compartilham os rótulos da publicação, com o defeito de autorização B1. `app/folha/retrato_folha.py:1121-1127,1192-1206`
-- **PDF e Raio-X da Folha:** exibem o LED com os donos agregados e suas contagens. A ação operacional individual de cada data não integra essas apresentações. `app/folha/views_retrato.py:440-459,535-542`
-- **Retenção individual:** o fio colab sem endereço administrativo conserva a indicação de responder à pergunta. `app/folha/fora_da_folha.py:47-57,355-365`
-
-O Vigia continua dando precedência à porta do C19. A classificação cadastral da lista atua nos dias sem porta. `app/chamados/services/vigia_fio.py:644-667`
-
-## 2. SEMÂNTICA
-
-| Campo | Escritor, significado e leitores |
-|---|---|
-| `dono` da linha | Fio agregado da pessoa, escrito em `montar_linhas`. Consumido por `fio_da_linha`, baldes e LED. `app/folha/retrato_folha.py:478-491,1331-1353` |
-| `fio`, `dono` da tarefa | Saída operacional C19 e balde correspondente. Consumidos pela agregação, apresentação diária e retenção individual. `app/folha/portas_retencao.py:383-403`, `app/folha/fora_da_folha.py:263-289` |
-| `acao` | Verbo, rota, ausência e, quando aplicável, turno e alvo. Consumido pela gaveta para consultar o destino vigente. `app/folha/portas_retencao.py:149-153,247-267,397-403` |
-| `enderecos` | Ofertas estruturadas, enriquecidas com EC/posto quando há Plano de Folgas. `app/chamados/services/tarefa_do_dia.py:925-950`, `app/folha/portas_retencao.py:390-403` |
-| `destinos` | Referências resumidas tela/id, mantidas para o acervo. `app/folha/portas_retencao.py:394-403` |
-| `aviso_cadastral` | Classificação L-099, data, vínculo, posto e texto. Consumido pela Folha e pela A11 datada. `app/folha/portas_retencao.py:369-381,411-417`, `app/escala/services/cadastro_realidade.py:668-681` |
-| `avisos_cadastrais` | Projeção plural do aviso diário, também aceita no formato legado. `app/folha/retrato_folha.py:1272-1276,1365-1366` |
-| `tarefas_retencao` | Acervo das publicações diárias e bloqueios do export. `app/folha/retrato_folha.py:1332-1355` |
-
-A data do aviso é a da célula retida. O Plano usa o mês civil dessa data. `dia_do_turno` é transportado separadamente para localizar a operação quando necessário. `app/folha/export.py:1373-1374`, `app/folha/portas_retencao.py:149-153,369-378`, `app/escala/services/cadastro_realidade.py:865-869`
-
-Os dois vocabulários de dono mantêm significado próprio. `app/folha/portas_retencao.py:374-384`
-
-## 3. FOTO
-
-| Caso | Comportamento |
-|---|---|
-| Fotografia antiga com aviso plural | Recupera o aviso. Na ausência do EC gravado, consulta o vínculo histórico em lote. `app/folha/portas_retencao.py:411-417`, `app/escala/services/cadastro_realidade.py:671-681` |
-| Fotografia anterior aos avisos e tarefas | Conserva o fio agregado e os mecanismos legados. `app/folha/retrato_folha.py:478-491,1096-1099,1141-1143` |
-| Linha mista | Exibe a distribuição de datas por dono. Cor e filtro continuam pertencendo ao balde agregado da pessoa. `app/folha/retrato_folha.py:603-629,660-664` |
-| União | Concatena publicações e agrega o fio das partes. Permanece F3. `app/folha/retrato_folha.py:1037-1048` |
-| DP sem edição de escala | Retira o link do Plano. `app/colaboradores/views.py:1003-1006`, `app/folha/retrato_folha.py:1133-1137` |
-| Usuário sem permissão de Retrato | A consulta retorna um queryset vazio. `app/colaboradores/views.py:981-991` |
-| Colaborador sem vínculo | Não publica o aviso de folga indefinida. O C19 pode publicar a ação de vínculo. `app/folha/portas_retencao.py:18-20,346-352`, `app/chamados/services/tarefa_do_dia.py:778-784` |
-
-A lista A11 independe dos `enderecos` operacionais. Se faltar o vínculo recuperável, apresenta «Sem vínculo publicado para o dia». `app/escala/services/cadastro_realidade.py:673-681,865-872`
-
-## 4. LISTA
-
-**C15 saiu inteira desta funcionalidade.** A assinatura nova utiliza A11 no produtor, no registro do juiz e na apresentação. A ocorrência `MatrizC15Test` pertence a outro selo. `app/escala/services/cadastro_realidade.py:677-681,1279`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:200`
-
-A medida fornecida contém 500 dias com aviso, dos quais 401 pertencem a pessoas já presentes pela A11 agregada. Isso não demonstra identidade de vínculo e mês entre as assinaturas. Cobertura efetiva dos 500 dias após o pouso [nao verificado]. `x_4_medida.txt:1-3`, `app/escala/services/cadastro_realidade.py:1217-1222`
-
-O desempate F6 volta ao juiz atual ou reaproveita a resposta atual da C11. A C14 usa a data da própria iteração. `app/escala/services/cadastro_realidade.py:1319-1343`
-
-**Consumidores de `dias_na_lista`:**
-
-- **Reatamento:** conserva seu universo próprio, consultando diretamente o produtor C11 e exigindo pai LIMBO na fila. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:51-72`
-- **Alarme:** uma A11 datada pode retirar um dia sem porta do fio morto e encaminhá-lo para `fio_do_admin`. A A11 obsoleta do bloqueio B2 também pode provocar essa retirada indevida. `app/chamados/services/vigia_fio.py:196-208,268-279`
-- **Disputa/backfill:** o comando seleciona dias classificados como `sem_porta`. A inclusão na lista pode retirar candidatos. A execução do comando é sob ordem. `app/chamados/management/commands/backfill_fio_morto_e4b.py:79-82,539`, `app/config/crons.py:888-889`
-
-A exclusão usa corretamente K6 por empresa e competência. O defeito está na caminhada quando a atual já foi entregue, conforme B3. `app/folha/export.py:693-706`, `app/ponto/services/esmeril_espelho.py:47-54`
-
-## 5. DINHEIRO
-
-**Nenhuma mudança direta de minuto, fechamento ou conteúdo do TXT foi identificada.**
-
-1. A geração do TXT obtém a apuração em somente leitura e chama `classificar_export`. `app/folha/views.py:182-188`
-2. A classificação consulta o retentor vigente, que lê as células julgadas. `app/folha/export.py:1096-1101,1356-1392`
-3. A publicação cadastral é posterior à classificação e à obtenção dos dias retidos. `app/folha/fora_da_folha.py:150-169,218-258`
-4. As rubricas do TXT continuam saindo dos fechamentos e da seleção de entrada. `app/folha/export.py:826-850`
-5. O cron do Retrato chama o lavrador, cujo escritor atualiza `RetratoFolha.linhas` e `lavrado_em`. `app/config/crons.py:1774-1776`, `app/folha/management/commands/lavrar_retrato_folha.py:65-79`
-
-A medição monetária de escala certa consulta `assinaturas_do_colab` diretamente. A nova identidade da A11 somente é registrada quando o chamador fornece o dicionário `medida`. `app/escala/services/escala_certa.py:42`, `app/ponto/services/esmeril_espelho.py:115-119`
-
-Igualdade de minutos e hashes da frota em produção [nao verificado].
-
-## 6. LEIS
-
-A **L-129 permanece vigente**. A precedência do colaborador com pergunta exigível continua dentro do C19. `app/docs/LEIS.md:151`, `app/chamados/services/tarefa_do_dia.py:814-847`
-
-A **L-099** continua atribuindo ao CADASTRO o defeito de folga, inclusive antes da paridade das batidas. A inconsistência remanescente está no consumo da fotografia descrito em B2. `app/docs/LEIS.md:124`, `app/ponto/management/commands/e6_oraculo.py:98-110`
-
-O predicado da **C11** mantém célula indefinida, pergunta viva sem porta, defeito mensal e condições de âncora terminal ou M1. `app/escala/services/cadastro_realidade.py:538-609`
-
-A F6 conserva sua autoridade. O caso de A11 isolada fica fora da consulta de desempate. `app/docs/PROMPTS.md:1858`, `app/escala/services/cadastro_realidade.py:1312-1336`
-
-## 7. SELO
-
-O recibo fornecido em `x_9_red_mutantes.txt:1-8` registra controle de 263 testes verdes e morte dos seis mutantes B1–B4, D1 e D2. [nao verificado]
-
-Os testes mordem comportamento e dados, incluindo preservação do fio, autorização, vínculo histórico, cardinalidade e consulta ao juiz. Também conferem texto e links no HTML e PDF. `app/folha/tests/test_dono_cadastral_do_dia.py:216-300,422-464,573-614`
-
-**Limites da certificação:**
-
-- A fixture da disputa respondida inclui o chamado-container, produzido normalmente pela emissão de disputa. Porém, força veredito, DNA, ata e protestos mediante atualização direta. Reprodução integral pelos escritores naturais [nao verificado]. `app/chamados/services/disputa_emissao.py:602-628`, `app/folha/tests/test_dono_cadastral_do_dia.py:87-116`
-- O selo B2 verifica cardinalidade das assinaturas, deixando escapar o destino da agregada em F6. `app/folha/tests/test_dono_cadastral_do_dia.py:476-482`
-- O selo B3 cria fotografias diretamente e não cobre a correção cadastral seguida das relavras automáticas. `app/folha/tests/test_dono_cadastral_do_dia.py:552-571`
-- A combinação C11 usa oferta DP artificialmente suprimida. Reprodução equivalente sem mock [nao verificado]. `app/folha/tests/test_dono_cadastral_do_dia.py:679-702`
-
-**Os 13 vermelhos da volta h:** os três motivos de reprovação estão removidos na fonte atual. Desapareceram a derivação pelo carimbo, o `except-pass` e os imports diretos das ofertas pela retenção individual. `app/escala/services/cadastro_realidade.py:1126-1133`, `app/folha/fora_da_folha.py:352-365`
-
-A execução integral dos selos sobre f4j está [nao verificado]. A captura das variáveis do laço está presente na cópia. `app/folha/tests/test_dono_cadastral_do_dia.py:283-284`
-
-## 9. LAVRA DO ESMERIL
-
-Os dois campos são justificáveis como testemunhas necessárias para a supressão segura da A11 agregada.
-
-- `medido_ate` identifica o fim efetivamente medido, independente do instante de gravação.
-- `ecs_a11` identifica o vínculo que efetivamente produziu a assinatura, inclusive sem células.
-
-Ambos provêm da medição existente. `app/ponto/services/esmeril_espelho.py:115-119,250-283`
-
-O escritor continua sendo `lavrar` → `gravar_lavra`, com o snapshot como autoridade. `app/ponto/services/esmeril_espelho.py:348-382`
-
-### Censo dos leitores de `ler_lavra`
-
-| Leitor | Lavra antiga sem os campos novos |
-|---|---|
-| Cadastro x Realidade | Conserva as duas A11 quando houver agregada e datada. `app/escala/services/cadastro_realidade.py:1126-1133,1215-1228` |
-| Aplicação da proposta | Lê `proposta` e `por_colab`. `app/escala/views.py:728-741` |
-| Escala automática | Lê `por_colab`. `app/escala/services/escala_auto.py:168-185` |
-| Validação de chamados | Lê `por_colab` e o vínculo atual. Permanece F8. `app/chamados/services/validacao.py:1364-1375` |
-| Pautas do Esmeril | Consomem as assinaturas anteriores normalmente. `app/ponto/services/pautas_do_esmeril.py:57-61` |
-| Pauta semanal | Lê `por_assinatura`. `app/ponto/services/esmeril_espelho.py:410-419` |
-| Comando Esmeril | Imprime assinaturas, universo e carimbo. `app/ponto/management/commands/esmeril_espelho.py:17-24` |
-| API da mensageria | Seleciona explicitam
-
-[truncado em 20000 de 23700 caracteres]
-
-## 18/12 23:38 · sessao c0f5100098d2 · PISTA-PESO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO e volta intermediaria | onde: bin/tests/test_pista_admissao.sh:752
-
-## Entrega
-
-| Arquivo | Linhas |
-|---|---:|
-| `bin/pista.sh` | 312 |
-| `bin/pista_roda.sh` | 152 |
-| **Produção** | **464** |
-| `bin/tests/test_pista_admissao.sh` | 762 |
-
-A meta D13 foi excedida. A produção inclui publicação indivisível, retenção, leitura concorrente de recibos e diagnóstico administrativo, além da preparação e execução preservadas do predecessor. O selo incorpora integralmente as 129 linhas dos predecessores, os dublês e os 16 casos. `bin/pista.sh:112-201`, `bin/pista_roda.sh:34-145`, `bin/tests/test_pista_admissao.sh:553-683`.
-
-**Execução local:** 16 casos passaram. Os 16 mutantes abaixo foram exercitados individualmente e todos devolveram rc 1 por `AssertionError`. Certificação independente pelo Code, inteira de pouso e APROVA-DIFF [nao verificado]. `bin/tests/test_pista_admissao.sh:280-762`.
-
-### Decisões da implementação
-
-- Peso padrão oito, FIFO por ordem de publicação e reserva ponderada sob a mesma exclusão. `bin/pista.sh:130-182`.
-- `docker run` anexado, imagem conferida por ID, credenciais e montagens preservadas, captura direta do log. `bin/pista_roda.sh:34-112`.
-- Reserva conservada diante de morte do dono, término inconclusivo ou falha de limpeza. `bin/pista.sh:98,185-201`, `bin/pista_roda.sh:136-145`.
-- Ping conserva as posições antigas, acrescenta os pesos e repete a data no final para atender à expressão regular do cliente. `bin/pista.sh:279-291`, `bin/suite.sh:501-512`.
-- SHA novo exige oito caracteres ou mais para atender ao formato do cliente. IDs históricos de sete continuam consultáveis. `bin/pista.sh:22,76-82,130-133`.
-- A migração inicial mantém 200 terminados em `runs`. As consultas resolvem IDs exatos nas duas pastas. `bin/pista.sh:68-82,112-127,185-238`.
-
-O estado persistido acrescenta `peso`, `ordem`, `dono` e `cancelando`. `.ordem` guarda o contador de publicação. O diagnóstico reutiliza `resumo`, e a reserva reutiliza `inicio`. `.pedido-*` constitui armazenamento temporário da publicação. `bin/pista.sh:50,56,157-170,185-201`, `bin/pista_roda.sh:136-145`.
-
-**LEI-AKITA** — origem `bin/pista.sh` e `bin/pista_roda.sh`, testemunha `peso` e `inicio`, RED `bin/tests/test_pista_admissao.sh`, demais leitores conforme censo, juízes novos 0.
-
-## Instalação e volta
-
-1. **Medir e guardar.** Medir duas horas por pista antes da troca, com suites/hora, duração média, latência de estado e carga. Guardar cópias, modos e hashes do par instalado e inventário dos recibos. A migração com 5.566 entradas está exercitada em `bin/tests/test_pista_admissao.sh:490-516`. Medidas reais [nao verificado].
-
-2. **Fechar os produtores.** Uma pista por vez. Pausar ACORDA pela porta `bin/pausar.sh`, suspender despachos manuais e fechar novas entradas, inclusive canais de sessões SSH existentes e produtores locais. Conferir a pausa e a geração. `bin/pausar.sh:34-42,74-91`, `bin/acorda.py:217-243`. Configuração administrativa efetiva [nao verificado].
-
-3. **Drenar a geração antiga.** Com a entrada fechada, comprovar que a unidade administrativa contendo todos os produtores e descendentes está vazia. Conferir pedidos sem rc e containers de jobs e auxiliares. Quando essa contenção for desconhecida, usar reinicialização controlada com entradas persistentemente desabilitadas, conferência do novo boot e do daemon reiniciado. O selo usa os predecessores fornecidos, com trava herdável representando a contenção. Exercita suspensão antes de `mkdir`, durante `setsid` e na coleta Docker. `bin/tests/test_pista_admissao.sh:553-683,686-722`. Barreira real [nao verificado].
-
-4. **Trocar o par e migrar.** Instalar `bin/pista.sh` como `$HOME/pista/pista.sh` e `bin/pista_roda.sh` como `$HOME/pista/roda.sh`, ambos executáveis. Sob a barreira, executar:
-
-   ```bash
-   env -u SSH_ORIGINAL_COMMAND "$HOME/pista/pista.sh" --arquiva
-   ```
-
-   Conferir rc, hashes, inventário dos recibos e limite de 200 terminados. O selo compara o par byte a byte, migra e consulta recibos antigos e novos. `bin/pista.sh:259-278`, `bin/tests/test_pista_admissao.sh:723-734`.
-
-5. **Conferir e reabrir.** Testar ping, estado e um pedido de certificação em oito, conferindo espera, log e certificador antes da reabertura. Repetir na segunda pista. Soltar a pausa do ACORDA e realizar a medição posterior de duas horas. `bin/tests/test_pista_admissao.sh:280-304,437-451`, `bin/pista_certifica.sh:48-119`. Certificação real, reabertura, medidas e RELATO [nao verificado].
-
-6. **Volta.** Caso B já tenha sido publicado, voltar e certificar seu cliente primeiro. Fechar pela mesma barreira, drenar e executar: [nao verificado]
-
-   ```bash
-   env -u SSH_ORIGINAL_COMMAND "$HOME/pista/pista.sh" --volta
-   ```
-
-   A conferência das colisões precede os movimentos. Em erro, preservar ambos os lados. Conferir inventário, restaurar o par anterior com seus modos e hashes, testar recibos pelo predecessor e reabrir. A prova local inclui colisão e leitura dos recibos após restauração. `bin/pista.sh:259-278`, `bin/tests/test_pista_admissao.sh:735-750`. Volta real [nao verificado].
-
-### Reserva inconclusiva
-
-Fechar a entrada e estabelecer a barreira do passo 3. Identificar o ID exato e comprovar que executor, descendentes e eventual operação pendente do daemon perderam a possibilidade de lançar o job. Preservar os logs e o resultado comprovado. Conferir remoção da cópia e sucesso do `git worktree prune`.
-
-Sob `.admissao`, publicar `resumo`, `fim` e, por último, `rc` por arquivos temporários seguidos de rename. Preservar um rc existente. Sem prova do resultado real, registrar infraestrutura 71. Usar 130 para cancelamento confirmado. Executar `--arquiva` após resolver os pendentes e conferir novamente estado, espera, log e peso. `bin/pista.sh:33,50,112-127,203-238,259-278`, `bin/pista_roda.sh:62-112`.
-
-Reconciliação real [nao verificado]. A causalidade do rc 137 concorrente com cancelamento e a eficácia de um kill anterior ao nascimento tardio do container permanecem no saldo do contrato integral do `cancela`. A reserva continua conservada. `bin/pista.sh:240-257`, `bin/pista_roda.sh:75-112`.
-
-## Mutantes
-
-Cada bloco é aplicável isoladamente sobre a entrega. Os casos indicados falharam por asserção na execução local.
-
-### 01. Restaurar duas vagas fixas — caso01
-
-```diff
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -176,7 +176,7 @@
-     fila = [o for o in ds if not (o / "inicio").exists()]
-     if not fila or min(fila, key=ordem) != d:
-         return False
--    if medida(ds)[0] + peso(d) > capacidade:
-+    if sum((o / "inicio").exists() for o in ds) >= 2:
-         return False
-     grava(d / "inicio", agora())
-     return True
-```
-
-### 02. Separar conferência e reserva — caso02
-
-```diff
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -178,7 +178,6 @@
-         return False
-     if medida(ds)[0] + peso(d) > capacidade:
-         return False
--    grava(d / "inicio", agora())
-     return True
- 
- 
---- a/bin/pista_roda.sh
-+++ b/bin/pista_roda.sh
-@@ -132,6 +132,7 @@
-             if admite(R, capacidade):
-                 break
-         time.sleep(INTERVALO)
-+    grava(R / "inicio", agora())
-     try:
-         rc, resumo = suite() [nao verificado]
-         grava(R / "resumo", resumo)
-```
-
-### 03. Ordenar pelo ID textual — caso03
-
-```diff
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -174,7 +174,7 @@
- def admite(d, capacidade):
-     ds = ativos()
-     fila = [o for o in ds if not (o / "inicio").exists()]
--    if not fila or min(fila, key=ordem) != d:
-+    if not fila or min(fila, key=lambda o: o.name) != d:
-         return False
-     if medida(ds)[0] + peso(d) > capacidade:
-         return False
-```
-
-### 04. Aceitar peso impossível — caso04
-
-```diff
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -143,8 +143,6 @@
-         else:
-             raise Recusa(f"pista: opcao desconhecida: {op}", 64)
-     with trava():
--        if par > nucleos():
--            raise Recusa("pista: peso excede os nucleos")
-         segundo = subprocess.check_output(["date", "+%m%d%H%M%S"], text=True).strip()
-         t = datetime.strptime("2000" + segundo, "%Y%m%d%H%M%S")
-         while True:
-```
-
-### 05. Converter falha de nproc em cancelamento — caso05
-
-```diff
---- a/bin/pista_roda.sh
-+++ b/bin/pista_roda.sh
-@@ -127,7 +127,7 @@
-                 if peso(R) > capacidade:
-                     raise Recusa("peso excede capacidade atual")
-             except Recusa as e:
--                terminal(R, 71, str(e))
-+                terminal(R, 130, str(e))
-                 return
-             if admite(R, capacidade):
-                 break
-```
-
-### 06. Retirar exclusividade do ID — caso06
-
-```diff
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -149,7 +149,7 @@
-         t = datetime.strptime("2000" + segundo, "%Y%m%d%H%M%S")
-         while True:
-             id = t.strftime("%m%d%H%M%S") + "_" + sha[:8]
--            if not any(os.path.lexists(raiz / id) for raiz in (RUNS, ARQUIVO)):
-+            if True:
-                 break
-             t += timedelta(seconds=1)
-             if t.year > 2000:
-```
-
-### 07. Aceitar PID reciclado — caso07
-
-```diff
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -62,7 +62,7 @@
- 
- def dono_vivo(d):
-     dono = le(d / "dono")
--    return bool(dono and dono == identidade(dono.split()[0]))
-+    return bool(dono and identidade(dono.split()[0]))
- 
- 
- def jobs():
-```
-
-### 08. Liberar peso pela morte do dono — caso08
-
-```diff
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -96,7 +96,7 @@
- 
- 
- def medida(ds):
--    voo = sum(peso(d) for d in ds if (d / "inicio").exists())
-+    voo = sum(peso(d) for d in ds if (d / "inicio").exists() and dono_vivo(d))
-     return voo, sum(peso(d) for d in ds) - voo
- 
- 
-```
-
-### 09. Publicar rc 130 antecipadamente — caso09
-
-```diff
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -245,7 +245,7 @@
-             print(f"pista: {id} ja terminou rc={rc}")
-             return
-         grava(d / "cancelando", agora())
--        if not (d / "inicio").exists():
-+        if True:
-             terminal(d, 130, "cancelado")
-             print(f"pista: {id} cancelado")
-             return
-```
-
-### 10. Interpretar inspect recusado como ausência comprovada — caso10
-
-```diff
---- a/bin/pista_roda.sh
-+++ b/bin/pista_roda.sh
-@@ -93,8 +93,11 @@
-             return 71, "pista: infraestrutura: " + str(e)
-         rc_run = filho.wait()
-     # Um retorno de run sozinho (inclusive 125) nao prova que o daemon terminou.
--    status = comando("docker", "inspect", "-f", "{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}",
--                     "pista_" + id).split()
-+    try:
-+        status = comando("docker", "inspect", "-f", "{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}",
-+                         "pista_" + id).split()
-+    except subprocess.CalledProcessError:
-+        return 71, "pista: infraestrutura"
-     if len(status) != 3 or status[:2] != ["exited", str(rc_run)] or status[2] not in ("true", "false"):
-         raise Recusa("docker run/inspect inconclusivo")
-     rc, oom = rc_run, int(status[2] == "true")
-```
-
-### 11. Suprimir log até o término — caso11
-
-```diff
---- a/bin/pista_roda.sh
-+++ b/bin/pista_roda.sh
-@@ -79,7 +79,7 @@
-             return 130, "cancelado"
-     except (OSError, Recusa, subprocess.CalledProcessError, TypeError) as e:
-         return 71, "pista: infraestrutura: " + str(e)
--    with (R / "log").open("wb") as log:
-+    with (R / ".log.novo").open("wb") as log:
-         try:
-             filho = subprocess.Popen(["docker", "run", "--name", "pista_" + id, "--cpus", par,
-                 "--memory", "6g", "--network", "pista_net", "--env-file", P / "env_pista",
-@@ -92,6 +92,7 @@
-         except OSError as e:
-             return 71, "pista: infraestrutura: " + str(e)
-         rc_run = filho.wait()
-+    (R / ".log.novo").rename(R / "log")
-     # Um retorno de run sozinho (inclusive 125) nao prova que o daemon terminou.
-     status = comando("docker", "inspect", "-f", "{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}",
-                      "pista_" + id).split()
-```
-
-### 12. Omitir prune depois da remoção — caso12
-
-```diff
---- a/bin/pista_roda.sh
-+++ b/bin/pista_roda.sh
-@@ -65,6 +65,8 @@
-                 "saas-hasner-core:latest", "rm", "-rf", "/w/" + id)
-     if W.exists():
-         raise Recusa("remocao da copia inconclusiva")
-+    if not W.exists():
-+        return
-     with trava(".prepara") as fd:
-         comando("git", "-C", P / "repo", "worktree", "prune", fd=fd)
- 
-```
-
-### 13. Consultar Docker sob exclusão global — caso13
-
-```diff
---- a/bin/pista_roda.sh
-+++ b/bin/pista_roda.sh
-@@ -93,8 +93,9 @@
-             return 71, "pista: infraestrutura: " + str(e)
-         rc_run = filho.wait()
-     # Um retorno de run sozinho (inclusive 125) nao prova que o daemon terminou.
--    status = comando("docker", "inspect", "-f", "{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}",
--                     "pista_" + id).split()
-+    with trava():
-+        status = comando("docker", "inspect", "-f", "{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}",
-+                         "pista_" + id).split()
-     if len(status) != 3 or status[:2] != ["exited", str(rc_run)] or status[2] not in ("true", "false"):
-         raise Recusa("docker run/inspect inconclusivo")
-     rc, oom = rc_run, int(status[2] == "true")
-```
-
-### 14. Varredura histórica com subprocesso por entrada — caso14
-
-```diff
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -184,6 +184,8 @@
- 
- def estado():
-     with trava():
-+        for antigo in ARQUIVO.iterdir():
-+            subprocess.check_output(["cat", antigo / "rc"])
-         ds = jobs()
-         abertos = sorted((d for d in ds if not (d / "rc").exists()), key=ordem)
-         fins = sorted((d for d in ds if (d / "rc").exists() and len(d.name) == 19), key=fim_ordem)
-```
-
-### 15. Consultar somente runs — caso15
-
-```diff
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -75,7 +75,7 @@
- 
- def acha(id):
-     if ID.fullmatch(id):
--        for raiz in (RUNS, ARQUIVO):
-+        for raiz in (RUNS,):
-             if (raiz / id).is_dir():
-                 return raiz / id
-     raise Recusa("pista: id desconhecido", 64)
-```
-
-### 16. Mover recibos antes da conferência de colisões — caso16
-
-```diff
---- a/bin/pista.sh
-+++ b/bin/pista.sh
-@@ -265,8 +265,6 @@
-                 raise Recusa("pista: ha pedidos pendentes")
-             ARQUIVO.mkdir(exist_ok=True)
-             antigos = sorted(ARQUIVO.iterdir())
--            if any(os.path.lexists(RUNS / d.name) for d in antigos):
--                raise Recusa("pista: colisao historica")
-             if sys.argv[1:] == ["--arquiva"]:
-                 arquiva()
-             elif sys.argv[1:] == ["--volta"]:
-```
-
-**Pendente de certificação:** conferência independente dos REDs e mutantes, volta intermediária, inteira, APROVA-DIFF, instalação nas pistas e medidas operacionais [nao verificado].
-
-## 18/12 23:32 · sessao 3b13e7c0e8a8 · MOTOR-LE-O-TURNO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir D1 e D5 do brief antes do construtor | onde: app/ponto/tests/test_teto_vira_aviso.py:796
-
-**A. Aval**
-
-- Conferem a pertença ao dia 16, o vão de 180 min, a regra de 6 h e o fechamento de 1.287 min dentro das 26 h. A autorização do dia 17 não alcança a jornada do dia 16, pelas L-085 e L-097. (`app/docs/LEIS.md:117-119`, `app/ponto/motor_calculo_v2.py:2663-2693`)
-- Os 747 min correspondem a 120 HE50 + 627 HE100 na candidata. A main medida tem HE zero nos dois dias. x_2 corrige o erro factual de x_1 sem alterar sua decisão. (`x_4_desenho.md:7-30`, `x_2_registros.md:4`)
-- Os seis sítios do motor existem e correspondem ao pedido de cura do laudo. A pendência efetiva precisa ser reapurada pela porta existente. (`app/ponto/motor_calculo_v2.py:1562,1743,1820,1928,2663,3044`, `app/ponto/portas/he.py:178-250`)
-- A unicidade na frota inteira, o hash implantado e o corte INTERVALO-REFATORA-NO-JUIZ-1812-1615 estão [nao verificado]. O laudo registra 10.019 dias sem leitura. Isso limita a certificação do alcance, mas não invalida o destino do caso medido.
-
-**B. Execução**
-
-- D1 reutiliza o envelope existente. Nos 19 pares fornecidos, somente col879 satisfaz o recorte. Os outros 18 ficam contemplados, incluindo os onze de origem. (`app/ponto/turnos.py:224-240`, `x_6_medida_19_pares.txt:5-106`)
-- D1 encolhe genericamente a classe autorizada. O envelope cadastrado e o vão de 6 h respondem perguntas diferentes. Uma entrada às 08h pode caber no envelope até 09h mesmo após uma saída às 01h, com vão de sete horas. A equivalência causal está [nao verificado]. (`app/ponto/turnos.py:73-87,224-240`, `app/ponto/motor_calculo_v2.py:2663-2693`)
-- D5(c) exige revisão. No `test_x2`, o primeiro par de 870 min permanece pendente até a materialização final. O segundo tem apenas 180 min. D1 não garante recuperar a pertença da main. (`app/ponto/tests/test_teto_vira_aviso.py:521-569`, `app/ponto/turnos.py:1450-1468,1515-1542`)
-- **Bloqueio principal:** x_7 sustenta a ausência atual das três configurações dos primeiros N9 entre os 248 colaboradores com escala cruzada. O quarto N9 usa janela ativa, véspera de folga e afastamento pela L-084. D1 não elimina sua causa. Retirar os quatro testes contraria a condição expressa de x_4. (`x_7_janela_por_empresa.txt:3-10`, `app/ponto/tests/test_teto_vira_aviso.py:395-399,762-826`)
-
-**C. Leis**
-
-O aval permite conservar o caso medido e manter o motor intocado. A retirada dos N9, sem prova de eliminação das regressões pelas portas reais, contraria o PRINCÍPIO 7b. O recorte também precisa respeitar a classe autorizada e a autoridade única. (`CLAUDE.md:162-174,189-192`, `app/docs/LEIS.md:146`, `app/docs/CORTES.md:710`, `app/docs/PROMPTS.md:3497`)
-
-**D. Pronto**
-
-Verificável pelo RED de conservação de col879, onze casos de origem, três domingos adicionais, N9, controles e mutantes K1–K4. DIFF integral das competências 10–12 por rubrica e dia, incluindo HE recusada e a exceção da dobra devida. (`x_5_brief_do_construtor.md:23-27`, `app/ponto/tests/test_teto_vira_aviso.py:495-499,688-714,762-826`)
-
-Execução, morte dos mutantes e DIFF final [nao verificado].
-
-**perguntas de lei: 0**
-
-_4636 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4639 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
