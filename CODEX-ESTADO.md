@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:47** · publicado em **19/12/2026 11:47** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:48** · publicado em **19/12/2026 11:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:48 · sessao 817dab5ae1ee · - · - · origem=Ronald (tmux)
+
+DIVERGÊNCIAS
+
+- Cabeçalho: trocar “aceitas as 4 correcoes das duas conferencias” por **“incorporadas as cinco correcoes das tres conferencias”**. Foram três, uma e uma correções. `app/docs/RELATO.md:1-5,1534,1542,1550`.
+- Impacto: a decisão de reduzir ou redesenhar exige medida prévia por competência, em colaboradores e minutos, pela função real. A sonda nominal ainda estava por rodar. Acrescentar **“Antes de decidir o encerramento, medir o impacto integral nas comps 10, 11 e 12 pela funcao real, em colabs e minutos.”** `app/docs/CORTES.md:735`, `app/docs/RELATO.md:1549`.
+- Rotular os 472 minutos de col988 como HE residual sem decisão na candidata t10, conforme exigência de rotulagem da LEI-AKITA 8. `CLAUDE.md:29-30`; `app/docs/LEIS.md:61`.
+
+NOTAS
+
+- O aval de escopo e ordem é hipótese até decisão pelo rito de lei viva. Para constituir ordem literal de Ronald, após sua aprovação, usar “corte Ronald de escopo e ordem”. `CLAUDE.md:210-213`.
+- Os 14 sítios, quatro invariantes, seis desenhos e prazo condicionado à cota conferem. `app/docs/PROMPTS.md:3700,4049`; `app/docs/RELATO.md:1489,1491`; `app/docs/CORTES.md:827-831`.
+- Manter a catraca zero, 20/20 e DIFF das competências 10–12 antes de cada pouso que toque o motor. A nova fatia de alimentação precede as trocas dos 14 sítios. `app/docs/CORTES.md:769-775,828`.
+- Reapontar as dependências no mesmo registro, preservando a DIA uma única vez na raia e os destinos específicos do admin e do DP. `app/docs/BACKLOG.md:8-9,1928,2023,2922`; `.claude/skills/fila-e-dossie/SKILL.md:35`; `app/docs/LEIS.md:124`.
+- “Degrau 2 da escada” e data efetiva do export da competência 12 [nao verificado].
+
+## 19/12 11:48 · sessao d46f73ed0d03 · - · - · origem=Ronald (tmux)
+
+**DIVERGÊNCIAS**
+
+- Cabeçalho desatualizado. Foram cinco correções em três conferências. Trocar por “aceitas as 5 correcoes das tres conferencias”. (`app/docs/RELATO.md:1,2,5,1536,1542,1550`)
+- Ponteiro do C9 deslocado. Trocar `app/ponto/services/teto_na_lista.py:69` por `app/ponto/services/teto_na_lista.py:68-69`. A chamada ao histórico está em 68. A linha 69 extrai o dia julgado.
+- Se o texto pretende ser corte direto depois do aval do Ronald, explicitar “corte Ronald”. A redação atual “Corte de codigo” não contém a expressão literal exigida para alteração direta de ordem e escopo. (`CLAUDE.md:208-212`)
+
+**CONFERIDO**
+
+- Classes dos bloqueios: borda da competência e turno vivo. (`app/docs/RELATO.md:1354,1499`)
+- Espelho recorta células pela competência, fechamento entrega o envelope mensal, C9 consulta o histórico e turno vivo monta marcos e papéis próprios. (`app/ponto/services/espelho.py:1107-1109,1191`; `app/ponto/services/fechamento.py:819,840-841,987`; `app/ponto/services/teto_na_lista.py:68-69`; `app/ponto/turnos.py:1958-1959,2280-2312`)
+- Nome canônico, célula vermelha, 14 sítios do motor, quatro invariantes e seis desenhos conferem. (`app/core/contratos_estruturais.py:225-231`; `app/docs/CORTES.md:769-775,827-831`; `app/docs/PROMPTS.md:3700,4049`; `app/docs/RELATO.md:1491,1493`)
+
+**NOTAS**
+
+- A classificação como “degrau 2 da escada” está [nao verificado]. O LACO automático não disparou, segundo `app/docs/RELATO.md:1499`.
+- A entrada única deve contemplar também as duas montagens internas do motor. Toque além dos 14 sítios exige novo `!`. (`app/ponto/motor_calculo_v2.py:501-554,970-985`; `app/docs/CORTES.md:772,828,831`)
+- O novo texto permanece pendente de aprovação, conferência verde e recibo. (`app/docs/RELATO.md:1,1550`; `CLAUDE.md:220-225`)
+
+Conferência por leitura. Nenhum arquivo alterado.
+
+## 19/12 11:48 · sessao 8784d2653045 · - · - · origem=Ronald (tmux)
+
+**Portão corrigido.** Os onze pares do HJ-026 e os três domingos da competência 10 estão abrangidos. `CORTES.md:736,746,749-751`, `RELATO.md:10275`.
+
+**Divergências:**
+
+- «aceitas as 4 correcoes das duas conferencias» deve dizer «aceitas as 5 correcoes das tres conferencias». `RELATO.md:1,2,5`.
+- O ponteiro «linha com 'dez pares de domingo'» deve ser substituído por `app/docs/RELATO.md:10275`. O registro literal é «os 10 domingos batem (5 por colab) e ha um 11o, col129 02/11».
+- Rotular o impacto conforme LEI-AKITA 8: «col988, 472 min de HE sem decisao residuais na candidata t10 (196 em 16/10 e 276 em 29/10)». `CLAUDE.md:29-30`, `RELATO.md:57`.
+
+**Identidades comprovadas:** col129 em 25/10, 08/11, 15/11 e 02/11. Col155 em 25/10, 01/11, 08/11 e 15/11, dedutíveis dos cinco domingos consecutivos registrados de 18/10 a 15/11. Restam 22/11 e os dois pares de 29/11, cuja distribuição nominal está [nao verificado]. Todos estão cobertos pelo texto. `BACKLOG.md:757`, `RELATO.md:48,1115,10275,11182`, `CORTES.md:736,751`.
+
+**Notas:** preservar os 180 min de intrajornada da comp 10, os 747 min de col879 para redecisão, a exceção da dobra pelo ciclo e o DIFF 10–12. `RELATO.md:48`, `CORTES.md:749-751,795`. Os 2404 min são antecipação coletiva dos dez domingos. `RELATO.md:100`.
+
+O impacto integral atual do encerramento está [nao verificado]. Caso a decisão seja tomada pelo rito do LACO(c), a medida integral pela função real deve preceder a escolha de redução ou redesenho. A lista deve atender tanto ao prazo do pouso quanto ao novo prazo do export. `CORTES.md:735,739`. [nao verificado]
+
+## 19/12 11:48 · sessao 2578f9a1fff0 · - · - · origem=Ronald (tmux)
+
+**Origem recomendada:** `gravar_tipo_ausencia`, escritor operacional único do cadastro, com validação e aviso pela tela. As duas rotas convergem nesse serviço. `app/ponto/services/ausencia.py:1987-2000`, `app/ponto/views_tipos_ausencia.py:57-96`, `app/ponto/urls.py:85-86`.
+
+- A inativação de tipo utilizado pode comprometer inclusive ausências rejeitadas reversíveis. `app/ponto/models.py:612-613`, `app/ponto/services/ausencia.py:1495-1554`.
+- A flag `parcial` autoriza lançamento por minutos. Alterá-la pode mudar a classificação das ausências existentes. A autoridade da cobertura é `cobre_parte_do_dia`. `app/ponto/turnos.py:2656-2689`.
+- A trava de cadastro não elimina o cache obsoleto entre processos nem o fallback congelado. `_do_banco()` devolve `None` em falha ou vazio, `vigente()` usa fallback e `efeito_vigente()` sempre consulta `vigente()`. `app/ponto/catalogo/ausencias.py:240-295`.
+- O push anterior ao commit é defeito herdado, já destinado à O-OUTBOX. A nova intercalação tem produtores identificados no código, mas ocorrência efetiva [nao verificado]. `app/docs/BACKLOG.md:2234`, `app/ponto/services/cartorio.py:1195-1214`, `app/config/crons.py:671`.
+- O acervo sem catálogo já tem destino de lista ao DP. `app/docs/BACKLOG.md:2093`.
+
+Nenhuma API estrita ou histórica de efeito foi identificada no catálogo. A preservação do histórico está declarada, mas o efeito retroativo de tipos inativos carece de decisão específica de lei. `app/ponto/models.py:612-613`, `app/ponto/catalogo/ausencias.py:240-359`.
 
 ## 19/12 11:47 · sessao d3740143de8f · - · - · origem=Ronald (tmux)
 
@@ -1668,567 +1734,4 @@ Morte esperada na asserção `('resolvido', 'sistema')` do envelope. (`app/ponto
 
 A certificação fica pendente do Code e do opus verificador.
 
-## 19/12 11:25 · sessao b61231cb93bc · MOTOR-LE-O-TURNO · leitura · origem=Code
-
-RESUMO: vermelho | proximo: registrar os destinos e fechar as lacunas nominais na sombra antes do export 12 | onde: app/docs/BACKLOG.md:2552
-
-O encerramento sem pouso está autorizado pelo aval MOTOR-VIRA-FATIA-DA-DIA-1912-1115. A DIA assume os casos de origem, a entrada única do juiz e os REDs dos verificadores. A enumeração disponível ainda tem lacunas nominais e financeiras. `x_2_aval.txt:1-8`, `app/docs/BACKLOG.md:1928,2552`.
-
-## 1. Inventário nominal e destino
-
-Competências de 2026 pelo corte 21, conforme `app/ponto/janelas.py:22-34`.
-
-As seguintes abreviações valem para toda a tabela.
-
-| Abreviação | Significado e fundamento |
-|---|---|
-| Portão | Portão da DIA-DA-BATIDA-JUIZ-UNICO. `app/docs/CORTES.md:746`, `app/docs/BACKLOG.md:1928`, `x_2_aval.txt:2` |
-| RED | RED da matriz da DIA. `app/docs/BACKLOG.md:1928`, `x_2_aval.txt:2` |
-| DP | Inclusão ou conferência na lista antes do export 12. Entrega efetiva [nao verificado]. `x_2_aval.txt:5` |
-| Fechar com aviso | Pela classe que cruza a meia-noite, conservar o limite de 26 h, encaminhar o excesso para conferência e pagar a dobra devida pelo ciclo. `app/docs/CORTES.md:739,749-751` |
-| NV | [nao verificado] |
-
-A última coluna contém a pergunta de sombra de cada linha. As funções correspondentes estão identificadas na seção 3.
-
-| Colab | Dia | Comp. | Resultado pela regra e minutos comprovados | Origem | Destino | Pergunta na sombra |
-|---:|---|---:|---|---|---|---|
-| 129 | 11/10 | 10 | Fechar com aviso. Parcela individual NV. `RELATO.md:43` | Aval alcance | Portão + DP | H — quanto recupera? |
-| 155 | 04/10 | 10 | Fechar com aviso. Parcela individual NV. `RELATO.md:43` | Aval alcance | Portão + DP | H — quanto recupera? |
-| 155 | 18/10 | 10 | Fechar com aviso. Parcela individual NV. `RELATO.md:43` | Aval alcance | Portão + DP | H — quanto recupera? |
-| 129 | 25/10 | 11 | Fechar com aviso se vínculo e cauda permitirem. Vão de referência 780, teto 732. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:55-71`, `x_3_relato_motor.txt:1100,1105` | HJ-026 | Portão + DP | H — qual o valor financeiro e a continuidade real? |
-| NV | 01/11 | 11 | Fechar com aviso. Identidade e minutos NV. `CORTES.md:736` | HJ-026 | Portão + DP | H — qual colaborador e quais minutos? |
-| 129 | 08/11 | 11 | Fechar com aviso, dobra 432. `x_3_relato_motor.txt:43,422,2148` | HJ-026 | Portão + DP | H — demais rubricas e diferença individual? |
-| 129 | 15/11 | 11 | Fechar com aviso, dobra 432. `x_3_relato_motor.txt:43,422` | HJ-026 | Portão + DP | H — demais rubricas? |
-| 155 | 15/11 | 11 | Fechar com aviso, dobra 432. `x_3_relato_motor.txt:43,422` | HJ-026 | Portão + DP | H — demais rubricas? |
-| NV | 22/11 | 12 | Fechar com aviso. Identidade e minutos NV. `CORTES.md:736` | HJ-026 | Portão + DP | H — qual colaborador e quais minutos? |
-| NV | 29/11 | 12 | Fechar com aviso. Minutos NV. `RELATO.md:43,11140` | HJ-026, primeiro par | Portão + DP | H — identificar o par e medir suas rubricas. |
-| NV | 29/11 | 12 | Fechar com aviso. Minutos NV. `RELATO.md:43,11140` | HJ-026, segundo par | Portão + DP | H — identificar o outro par e medir suas rubricas. |
-| NV | NV | 11 ou 12 | Fechar com aviso. Dia e minutos NV. `CORTES.md:736` | HJ-026, nono par | Portão + DP | H — recuperar a chave nominal faltante. |
-| NV | NV | 11 ou 12 | Fechar com aviso. Dia e minutos NV. `CORTES.md:736` | HJ-026, décimo par | Portão + DP | H — recuperar a outra chave nominal faltante. |
-| 129 | 02/11 | 11 | Fechar com aviso, dobra 432. `RELATO.md:43,10233` | 11º par HJ-026 | Portão + DP | H — demais rubricas? |
-| 879 | 16/10 | 10 | HE devida zero, 747 a redecidir. Main medida com 480 trabalhados e HE zero. `CORTES.md:795`, `x_3_relato_motor.txt:811` | Aval, t10 | Portão + DP já determinado + O280, `BACKLOG.md:1766` | F — conferir dia remunerado e redecisão dos 747. |
-| 988 | 16/10 | 10 | HE sem decisão deve ficar pendente. t10: 445 → 196. `RELATO.md:52` | Aval, t10 | Portão + DP | F — quanto deve ficar pendente hoje? |
-| 988 | 29/10 | 11 | Mesma regra. t10: 741 → 276. `RELATO.md:52` | Aval, t10 | Portão + DP | F — quanto deve ficar pendente hoje? |
-| 924 | 21/09 | 10 | HE sem decisão deve ficar pendente. t10: 786 → 0. `RELATO.md:52` | t10 | Portão + DP | F — reproduzir o RAMO2(b) e medir devido. |
-| 934 | 16/10 | 10 | HE sem decisão deve ficar pendente. t10: 658 → 0. `RELATO.md:52,67` | t10 | Portão + DP | F — conferir a atribuição da saída e o devido. |
-| NV | NV | NV | Preservar tipagem do turno vivo. Minutos NV. `x_4_verif_n1y.md`, §3.5; `RELATO.md:1386` | B_vivo 1/9 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Idem | B_vivo 2/9 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Idem | B_vivo 3/9 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Idem | B_vivo 4/9 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Idem | B_vivo 5/9 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Idem | B_vivo 6/9 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Idem | B_vivo 7/9 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Idem | B_vivo 8/9 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Idem | B_vivo 9/9 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Conservar regra diurna. Minutos NV. `RELATO.md:1386`, anexo x_4 §3.5 | B 10/13 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Idem | B 11/13 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Idem | B 12/13 | RED + DP | V — identificar e medir. |
-| NV | NV | NV | Idem | B 13/13 | RED + DP | V — identificar e medir. |
-| 81 | NV | NV | Descontar pausa gozada. Minutos NV. `RELATO.md:1475` | F7c | DP, dona INTERVALO-PRE-ASSINALADO-CONTRATO, `BACKLOG.md:2922` | I — dia e diferença? |
-| 788 | NV | NV | Idem | F7c | DP, INTERVALO | I — dia e diferença? |
-| 936 | NV | NV | Idem | F7c | DP, INTERVALO | I — dia e diferença? |
-| 369 | NV | NV | Idem | F7c | DP, INTERVALO | I — dia e diferença? |
-| NV | NV | NV | Quinto dia da F7c, identidade e minutos NV. `RELATO.md:1475` | F7c | DP, INTERVALO | I — a qual dos quatro pertence? |
-| NV | NV | NV | Comercial deve conservar a mesma regra de pareamento. Minutos NV. `x_3_relato_motor.txt:10531,10536` | B3 Comercial t3 | RED | H — incidência nominal e financeira? |
-| NV | NV | 11 | Corrigir regressão da INTERVALO. 7 colaboradores, 15,3 min conjuntos. `RELATO.md:1418,1430` | B3 INTERVALO | INTERVALO-PRE-ASSINALADO-CONTRATO, f15, `BACKLOG.md:2922` | I — identificar dias e parcelas. |
-| NV | NV | 12 | Mesma regressão. 1 colaborador, 0,1 min. `RELATO.md:1418,1430` | B3 INTERVALO | INTERVALO-PRE-ASSINALADO-CONTRATO, f15 | I — identificar dia e colaborador. |
-| 174 | 26/10 | 11 | Mesmo julgamento em fatia diária e cron. Minutos NV. `BACKLOG.md:2552` | Complemento | RED + DP | J — qual divergência nominal? |
-| 865 | 08/11 | 11 | Idem. `BACKLOG.md:2552` | Complemento | RED + DP | J — qual divergência nominal? |
-| 865 | 12/10 | 10 | HE noturna pelo mesmo juiz. Minutos NV. `BACKLOG.md:2552` | Complemento | Portão + DP | F — qual valor devido para certificar com DP? |
-| 174 | 14/11 | 11 | Pausa 60; coerência juiz × motor com o mesmo cadastro. Due financeiro NV. `BACKLOG.md:2552` | Complemento | RED + DP; cadastro via admin | J — qual dia e valor julgados pelas portas? |
-| 200 | 29/10 | 11 | Espelho e E6 devem responder pelos mesmos turnos. Minutos individuais NV. `BACKLOG.md:2552` | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
-| 200 | 02/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
-| 218 | 14/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
-| 296 | 02/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
-| 382 | 10/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
-| 516 | 23/10 | 11 | Julgar cauda no dia devido. Cerca de 4 h na medida D+1. `BACKLOG.md:2552`, `RELATO.md:10987` | Complemento E6 e NOTURNO | Portão + DP | J — quanto vale exatamente a cauda? |
-| 727 | 10/11 | 11 | Espelho e E6 coerentes. Minutos NV. `BACKLOG.md:2552` | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
-| 727 | 11/11 | 11 | Julgar cauda no dia devido. Cerca de 4 h. `RELATO.md:10987` | Complemento NOTURNO | Portão + DP | J — quanto vale exatamente a cauda? |
-| 110 | 12/11 | 11 | Espelho e E6 coerentes. Minutos NV. `BACKLOG.md:2552` | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
-| 113 | 30/10 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
-| 113 | 01/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
-| 37 | 14/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
-| 841 | 16/11 | 11 | Dia do turno e dono coerentes. Minutos NV. `BACKLOG.md:2552` | Complemento | RED + DP | J — qual dia e dono devidos? |
-| 218 | 21/11 | 12 | E6 e espelho coerentes quanto à véspera. Minutos NV. `x_3_relato_motor.txt:1902` | REMEDE-R1 | RED + DP | J — qual chave e minutos? |
-| 218 | 30/11 | 12 | Idem | REMEDE-R1 | RED + DP | J — qual chave e minutos? |
-| 272 | 03/12 | 12 | Idem | REMEDE-R1 | RED + DP | J — qual chave e minutos? |
-| 601 | 22/11 | 12 | Idem | REMEDE-R1 | RED + DP | J — qual chave e minutos? |
-| 857 | 28/11 | 12 | Idem | REMEDE-R1 | RED + DP | J — qual chave e minutos? |
-| 334 | NV | NV | Divergência estrutural. Minutos NV. `x_3_relato_motor.txt:1973` | ORACULO | RED + DP | J — recuperar caso nominal completo. |
-| 922 | NV | NV | Idem | ORACULO | RED + DP | J — recuperar caso nominal completo. |
-| 935 | NV | NV | Idem | ORACULO | RED + DP | J — recuperar caso nominal completo. |
-| 868 | 16/11 | 11 | Descontar pausa gozada. Pausa 56min36s, diferença +1,0781 h na rubrica 25. `x_3_relato_motor.txt:2583` | Contraprova | RED + DP; reconferir INTERVALO | I — quanto devido e qual sítio causa a diferença? |
-| 788 | 30/09 | 10 | Julgar alcance pela classe. Minutos MOTOR NV. `RELATO.md:11097` | Censo alcance | RED + DP | H — entra na classe autorizada? |
-| 788 | 02/10 | 10 | Idem | Censo alcance | RED + DP | H — entra na classe autorizada? |
-| 911 | 06/10 | 10 | Distinguir volta de intervalo de jornada L-084. Minutos NV. `BACKLOG.md:953,2552` | Complemento volta | RED + DP | J — qual papel e valor do par? |
-| 882 | NV | NV | Turno aberto não presume jornada completa. Minutos NV. `BACKLOG.md:2552` | Complemento turno aberto | RED + DP | V — recuperar caso nominal completo. |
-| 922 | 29/10 | 11 | Regra = oráculo = DiaPago, 402,1 min. `RELATO.md:12234` | DIA-DO-PAR | RED de controle DIA | J — conservar o gabarito. |
-| 1010 | 04/11 | 11 | Trilha de retratação não sustenta continuidade. Minutos individuais NV. `RELATO.md:12234` | DIA-DO-PAR | DP nominal + RED | J — parcela deste dia? |
-| 1010 | 05/11 | 11 | Idem | DIA-DO-PAR | DP nominal + RED | J — parcela deste dia? |
-| 451 | 23/10 | 11 | Conferir cadastro/batida. Minutos NV. `CORTES.md:736`, `RELATO.md:10234` | Censo HJ-026 | Lista do admin, L-099 | H — confirmar dono. |
-| 451 | NV | NV | Segundo candidato do censo, dia e minutos NV. `RELATO.md:11097` | Censo alcance | Conferência de dono + RED se estrutural | H — identificar dia e motivo da exclusão. |
-| 302 | 06/12 | 12 | Conferir entrada sem saída e marcas seguintes. Minutos NV. `RELATO.md:10234` | Censo HJ-026 | Lista do admin, L-099 | J — confirmar dono. |
-| 992 | 01/12 | 12 | Conferir cadastro do par 22:55–07:00. Minutos NV. `RELATO.md:10234` | Censo HJ-026 | Lista do admin, L-099 | J — confirmar dono. |
-
-Os caminhos abreviados `BACKLOG.md`, `CORTES.md` e `RELATO.md` da tabela correspondem aos arquivos em `app/docs/`.
-
-### Fechamento das contagens
-
-- **HJ-026:** dez pares, cinco por colaborador, mais 129 em 02/11. Os 2.404 minutos de antecipação são coletivos. O registro antigo de 155 enumera cinco domingos no intervalo 18/10–15/11, com vãos de 781–783 min. A correspondência nominal completa com a sonda de 17/12 permanece [nao verificado]. `app/docs/BACKLOG.md:757`, `app/docs/CORTES.md:736`, `app/docs/RELATO.md:95,10233`.
-- **29/11:** dois pares efetivamente previstos no DIFF da competência 12. A distribuição individual entre 129 e 155 e os minutos permanecem [nao verificado]. `app/docs/RELATO.md:43,11140`.
-- **Pares B:** 13 pares em oito colaboradores, dos quais nove B_vivo em cinco. A divisão por competência registra 5, 2 e 2 colaboradores, respectivamente. Zero exposição TXT na sonda n1v. A numeração da tabela conserva a quantidade, com as chaves nominais pendentes. `app/docs/RELATO.md:1386`, anexo `x_4_verif_n1y.md`, §3.5.
-- **F7c:** cinco dias em quatro colaboradores, competências 10–12, zero em competência entregue. A decisão de encaminhamento ao DP está expressamente escrita no RELATO. `app/docs/RELATO.md:1475`.
-- **B3 INTERVALO:** zero na competência 10. Os números da 11 e da 12 representam medidas coletivas da regressão, com quantidade de dias [nao verificado]. `app/docs/RELATO.md:1418,1430`.
-
-Ainda devem ser conservados no portão da DIA os cinco casos R10-11/R29-30/R66 e o conjunto de 62 dias em 23 colaboradores, com soma registrada de 18.032 min. A sobreposição com as linhas nominais acima está [nao verificado]. `app/docs/BACKLOG.md:2552`, `x_3_relato_motor.txt:6300`.
-
-### Impacto correto do aval
-
-| Competência | Impacto comprovado | Fonte |
-|---|---|---|
-| 10 | +1.626,6 min trabalhados | `app/docs/RELATO.md:43` |
-| 10 | +1.755,6 min noturnos | `app/docs/RELATO.md:43` |
-| 10 | +180 min de intrajornada | `app/docs/RELATO.md:43` |
-| 11 | +1.728 min de dobra, quatro dias de 432 | `app/docs/RELATO.md:43` |
-| 10 e 11 | 472 min residuais de HE sem decisão na candidata t10, de 988 | `app/docs/RELATO.md:52` |
-| 12 | Impacto dos dois pares de 29/11 [nao verificado] | `app/docs/RELATO.md:43` |
-
-O impacto integral do encerramento permanece aberto. A sonda anterior registrou 19 pares em seis colaboradores e o DIFF t9 registrou 14 colaboradores e 31 dias alterados. `x_3_relato_motor.txt:1533,10804`.
-
-## 2. Prova da lista do DP
-
-| Caso | Evidência documental | Situação |
-|---|---|---|
-| 879, 16/10 | `app/docs/CORTES.md:795`, `app/docs/BACKLOG.md:2552` | Encaminhamento nominal registrado. Entrega [nao verificado]. |
-| 1010, 04–05/11 | `app/docs/RELATO.md:12234` | Pendente nominal em `logs/COMP11-LISTA-DP/pendente_col1010_r1.md`, HE50 2,00 h e HE100 1,91 h em disputa. Entrega [nao verificado]. |
-| 788, 30/09 | `app/docs/RELATO.md:5766` | Aviso ao DP da PAR, 57,4 min daquela regra. Inclusão específica pela MOTOR [nao verificado]. |
-| F7c | `app/docs/RELATO.md:1475` | Destino DP determinado para quatro colaboradores e cinco dias. Conteúdo nominal da lista entregue [nao verificado]. |
-| 516, 23/10 e 727, 11/11 | `app/docs/RELATO.md:10987` | Expressamente fora da lista pronta da NOTURNO por pertencerem à MOTOR. Inclusão pendente. |
-| 129 e 155, competência 10 | `app/docs/CORTES.md:749` | Lista determinada. Inclusão efetiva [nao verificado]. |
-
-A lista pronta da NOTURNO contém 111 dias em 26 pessoas. O registro comprova sua preparação e a exclusão dos dois casos D+1 mencionados. `app/docs/RELATO.md:10987`.
-
-**Resultado da auditoria:** para os casos exigidos no aval x_2, a prova de entrega efetiva ao DP permanece [nao verificado].
-
-## 3. Medidas pela função real
-
-As perguntas H, F, V, I e J de cada linha devem ser respondidas pelas seguintes portas existentes.
-
-| Medida | Funções reais a chamar na sombra |
-|---|---|
-| H — pareamento e valor do HJ/C9 | `turnos_do_colab`, `app/ponto/turnos.py:1864`; `pares_separados_pelo_teto`, `:190`; `medir`, `app/ponto/services/teto_na_lista.py:39`; `autoridade_do_periodo`, `app/ponto/services/espelho.py:1031` |
-| F — dinheiro | `recalcular_fechamento_mes(..., somente_leitura=True, lavrar_dias_pagos=False, calcular_devido=True)`, `app/ponto/services/fechamento.py:648-674` |
-| V — turno vivo | `turno_aberto_de`, `app/ponto/turnos.py:2327`; `turnos_abertos_de`, `:2354`; `sequencia_na_jornada`, `:2454`; `proximo_tipo_de`, `:2538` |
-| I — pausa e rubricas | `periodos_do_dia`, `app/ponto/juiz_batida.py:225`; `recalcular_fechamento_mes`, `app/ponto/services/fechamento.py:648`; `calcular_periodo`, `app/ponto/motor_calculo_v2.py:3045` |
-| J — dia, geometria e dono | `dia_do_turno_da_batida`, `app/ponto/turnos.py:3070`; `turnos_do_colab`, `:1864`; `espelho_do_colab`, `app/ponto/services/espelho.py:1260`; `InsumosDoDono.dono`, `app/ponto/management/commands/e6_oraculo.py:182` |
-
-Para fechar a lista, o DIFF precisa devolver identidade, dia julgado, competência, marcas, rubricas antes/devido, HE autorizada/pendente e dono. A exposição TXT deve ser conferida pela função `medir`, `app/folha/porta_export.py:374`. A obrigação de medir pela função real e publicar o impacto decorre de `app/docs/CORTES.md:735,746,751` e `app/docs/LEIS.md:160-161`.
-
-## 4. Matriz RED da DIA
-
-### Quatro bloqueios dos verificadores
-
-| RED | Entrada | Resultado devido | Porta e situação na main |
-|---|---|---|---|
-| n1v — borda | Escala 21:30–05:42, E20/10 23:00, S22/10 01:00, 1.560 min | Recusar a nova autorização de fecho além da carga D+1 | Espelho e fechamento terminam a carga em D+1. A main separa pelo teto de 732; a divergência de fecho foi introduzida pela candidata. `app/ponto/janelas.py:12-20`, `app/ponto/turnos.py:1453-1458`, `app/ponto/services/espelho.py:1080-1081`, `app/ponto/services/fechamento.py:869-870` |
-| n1v — diurno | Escala 08–17, E04:00/S17:01, 781 min, consulta 20:30 | Conservar presença falsa e próxima E. Excesso fora da classe autorizada | Histórico recebe DNA diário, turno vivo recebe marcos fixos. A candidata alterou presença para verdadeira e próximo tipo S. `app/ponto/turnos.py:1958-1960,2309-2312,2538-2565` |
-| n1y — véspera | E20/10 20:00/S21/10 01:00; E21/10 08:00/S22/10 05:27; segundo vão 1.287 min, teto 780 | Conservar segundo par separado. E2 cabe no envelope da véspera até 09:00 | Espelho exclui DNA de 20/10, fechamento o carrega. Main separa; candidata fechava apenas no espelho. `app/ponto/services/espelho.py:1107-1109,1191`, `app/ponto/services/fechamento.py:819-841,987` |
-| n1y — entrada isolada | 12x36 21:30–05:42; D−1 folga, D trabalho; única E04:00 de D; consulta D20:30 | Preservar gabarito do turno vivo: D−1, expira D09:42, ausência, próxima E, sequência 1 | A candidata respondeu D, expiração D+1 09:42, presença e S/2. A entrada do turno vivo na main difere da histórica. `app/ponto/turnos.py:1241,1982,2258,2310,2454,2538` |
-
-Os resultados acima são contraexemplos estáticos dos anexos `x_4_verif_n1y.md`, §§1–2, e `x_5_verif_n1v.md`, BLOQUEIA 1–2. Execução integrada e incidência dos novos bloqueios na frota [nao verificado].
-
-A falha estrutural já existente na main é a multiplicidade de montagens da entrada. Os quatro bloqueios são REDs de regressão que a DIA precisa conservar durante a unificação. `app/ponto/turnos.py:1958-1959,2309-2312`, `app/ponto/motor_calculo_v2.py:505-554,970-985`.
-
-### Contraexemplos e controles adicionais
-
-| Caso | Resultado pela regra | Porta a selar |
-|---|---|---|
-| Dissenso entre vínculos, 870 e 1.050 min | Conservar separação | Histórico e fatia financeira. `app/ponto/turnos.py:1864,1895-1959`, `app/ponto/services/fechamento.py:167` |
-| Troca A→B→A ou dia intermediário sem dono | Recusar composição | Julgamento segmentado e dono do dia. `app/escala/utils.py:85-143` |
-| Vínculo contínuo, fecho legítimo de 26 h em D+1 | Preservar fecho | Histórico, espelho e fechamento. `app/ponto/janelas.py:12-20`, `app/ponto/turnos.py:1177` |
-| Tentativa sem PK e posterior marca gravada | Mesmo julgamento | `app/ponto/turnos.py:3070,3169-3173` |
-| Partido, mapa vazio de papéis | Preservar significado do mapa e continuidade do dono | `app/ponto/motor_calculo_v2.py:523-554` |
-| Consulta `[D,D]`, competência e mês civil | Julgar antes do recorte | `app/ponto/turnos.py:1864-1881` |
-| E14:00/S04:30 e E05:00/S08:00 | Conservar atribuição devida do segundo par em D+1 | Herança financeira de seis horas. `app/ponto/motor_calculo_v2.py:2663-2707` |
-| Fecho ordinário de 1.620 min
-
-[truncado em 20000 de 24507 caracteres]
-
-## 19/12 11:22 · sessao 49989e589e2f · B3-SOLTA-INSTAVEL · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 7 | proximo: fechar o inventario das autoprovas e comprovar a medida p9 sob carga normal | onde: bin/tests/test_b3_solta_sozinho.sh:2178
-
-## BLOQUEIO
-
-**1. O inventário permite omitir as autoprovas da própria cura de `_norm`.**
-
-As seis verificações de normalização executadas na parte 0 não incrementam `_N_AUTOS`. Trocar a condição de entrada desse bloco por `if false` preservaria o inventário exigido pelo pai. Assim, a prova determinística da instabilidade que motivou a obra poderia desaparecer sem derrubar o selo. `bin/tests/test_b3_solta_sozinho.sh:2178-2194`, `:1925`, `:2678`.
-
-O juntador também confere o total agregado. Uma unidade faltante numa parte, compensada por uma excedente noutra, satisfaz a comparação de inventário. `bin/tests/test_b3_solta_sozinho.sh:166-185`.
-
-**2. Falta a evidência exigida pelo aval vigente para o pouso.** [nao verificado]
-
-O dado recebido termina durante x_6. Os anexos x_7, x_8, x_9 e x_14 estão ausentes. A duração da p9 sob carga normal da fábrica, a certificação dos mutantes externos e a paridade independente com a base ficam [nao verificado]. O requisito de medição sob carga normal consta de `x_11_aval_vigente.txt:5`.
-
-## FILA
-
-1. **Executor pode aceitar falha auxiliar como morte.** `_compara` é chamado por substituição de comando e seu código de saída é descartado. Uma exceção do comparador sem stdout deixa `porta` vazia. Além disso, `_auto` aceita qualquer incremento unitário de `falhas`, inclusive falha de aplicação da âncora. São fraquezas preservadas pelo diff. `bin/tests/test_b3_solta_sozinho.sh:2219-2229`, `:2243-2266`, `:2507-2513`.
-
-2. **A guarda contra SIGPIPE tem alcance incompleto.** Existem pipelines equivalentes com `cut` e `awk` intermediários, em scripts com `pipefail`, que escapam à expressão. `bin/tests/test_grep_q_sem_sigpipe.sh:16`, `bin/tests/test_codex_pergunta.sh:1708`, `bin/tests/test_codex_n_vagas.sh:1373`, `bin/tests/test_dinheiro_nao_le_jornada_lixo.sh:47`.
-
-3. **Ambiente de recursos herdado.** `TESTE_CPUSET`, `TESTE_CONTAINERS` e `TESTE_ENVFILE` podem influenciar o julgamento de outros selos. Detalhamento em J3. `bin/recursos.sh:41`, `:82`, `:99-100`.
-
-4. **HOME vazio**, conforme triagem de x_16. Permanece a diferença entre ambiente vazio e ausente no forno. `bin/tests/test_censo_antes_da_vaga.sh:497-500`, `:538`.
-
-5. **Asserção `linha-abertos`**, conforme triagem de x_16. O rótulo pode ser encontrado com contagem diferente de zero. `bin/tests/test_censo_antes_da_vaga.sh:1907`.
-
-6. **M3 pelo forno**, conforme triagem de x_16. A prova via `SO_CASOS` encerra antes de acender o forno. `bin/tests/test_censo_antes_da_vaga.sh:2214-2228`.
-
-7. **Fixtures de falha ainda amplas.** A injeção de ENOMEM continua atingindo qualquer argv contendo Git. A retirada e restauração de permissões continuam sem conferência explícita do rc de cada `chmod`. `bin/tests/test_b3_solta_sozinho.sh:717-725`, `:956-963`.
-
-## 1. Instabilidades e suas curas
-
-| Instabilidade | Julgamento |
-|---|---|
-| Sufixo aleatório de `mkstemp` parcialmente mascarado por `0x` ou `mut_` | Cura na origem da divergência de representação. A ordem nova normaliza primeiro o sufixo inteiro. `bin/tests/test_b3_solta_sozinho.sh:2012-2017` |
-| `printf \| grep -q` sob `pipefail` | Cura na origem. A here-string elimina o produtor sujeito a SIGPIPE. `bin/tests/test_achado_por.sh:38`, `:49` |
-| Custo de recompilação e montagem das cópias | Redução de custo mediante cache por conteúdo, molde e publicação por rename. `bin/tests/test_b3_solta_sozinho.sh:1898-1911`, `:2199-2229` |
-| Custo dos coletores auxiliares | Substituição de subprocessos por operações do Bash, preservando stderr, rc e rastro. `bin/tests/test_b3_solta_sozinho.sh:2050-2075` |
-| Variáveis da volta herdadas pelos selos | Cura na fronteira de isolamento. `bin/suite_impacto_host.sh:218-220` |
-
-A contraprova de normalização conserva a distinção entre outro arquivo e outro conjunto de escritas `#W`. A comparação de classe, mensagem e cadeia de funções permanece. `bin/tests/test_b3_solta_sozinho.sh:2092-2144`, `:2161-2191`.
-
-A atribuição da falha original ao sufixo específico sorteado naquela rodada permanece [nao verificado].
-
-## 2. Paridade dos casos
-
-Conferi estaticamente **81 casos distintos, 81 controles e 101 declarações distintas de mutantes ordinários** na candidata. A relação seguinte também é a relação da base inferida pelo diff integral de x_1, que preserva as declarações de casos e mutantes. A conferência byte a byte contra x_6 integral permanece [nao verificado].
-
-### Lista completa antes e depois, agrupada pela parte nova
-
-**Parte 0 — 27 casos.** `bin/tests/test_b3_solta_sozinho.sh:1854-1860`.
-
-```text
-c_git_oserror_nao_perde_outra
-c_merge_arvore_aprovada
-c_so_o_opus_final_solta
-c_merge_completa_so_no_merge
-c_indice_e_a_arvore
-c_meta_ilegivel_conta_contra
-c_inc_inode_novo
-c_reprovacao_pela_metade_legado
-c_merge_x_dispara_no_git_de_z
-c_chave_sem_selo_incompleta
-c_arvore_inteira
-c_clear_adia_como_stop
-c_merge_reprova_envelhecida
-c_merge_historico_ilegivel
-c_escrita_falha_mantem_amarra
-c_desenho_nao_solta
-c_git_falha_nao_perde_outra
-c_t2_le_transcript_fresco
-c_merge_alcance_da_decisao
-c_desenho_depois_da_resposta
-c_resp_item_e_parentese
-c_reprovacao_continuada
-c_resp_id_colado
-c_inc_append_lido
-c_historico_invalido_recusa
-c_pretool_sh_corrida_alheia
-c_pretool_sh_liberado_coincide
-```
-
-**Parte 1 — 27 casos.** `bin/tests/test_b3_solta_sozinho.sh:1861-1867`.
-
-```text
-c_clear_sem_stop
-c_achado_solta
-c_independente
-c_merge_multi_sem_amarra
-c_reprovada_de_outro_transcript
-c_reprovacao_pela_metade_nova
-c_merge_multi_amarrada
-c_arquivada_nao_trava
-c_merge_w_rearmada_no_git_de_x
-c_oid_inexistente_nao_veta
-c_git_exec_levanta
-c_sem_arvore_nao_incompleta
-c_merge_rearme_no_meio
-c_merge_disparo_no_meio
-c_docs_nao_readmite
-c_aval_antigo_nao_solta
-c_lei_aberta_segura
-c_vinculo_dono_unico
-c_pergunta_dois_pontos
-c_historico_ilegivel_nao_solta
-c_aprova_antes_do_aval
-c_topo_erro_bobo_nao_solta
-c_resp_item_hora
-c_inc_posicao_corrompida
-c_desenho_respondida_solta
-c_sem_obra_obs_forma
-c_estado_ilegivel_recusa
-```
-
-**Parte 2 — 27 casos.** `bin/tests/test_b3_solta_sozinho.sh:1868-1874`.
-
-```text
-c_arvore_de_outra_obra
-c_recado_desenho_e_do_ronald
-c_pretool_sh_efeito_da_chamada
-c_declaracao_de_duas_obras
-c_rearma_parcial
-c_meta_ilegivel_guarda_arvore
-c_reprovacoes_acumulam
-c_meta_sem_papel_conta_contra
-c_rearma_responde
-c_legado_vazio_rearme_sem_marca
-c_inc_meta_muda
-c_merge_w_nasce_no_git_de_x
-c_rearme_intercalado_nao_readmite
-c_merge_le_o_historico
-c_inc_le_so_o_novo
-c_desenho_respondida_sem_aprova
-c_sem_classe_nao_solta
-c_inc_handback_dividido
-c_respondida_ver2_segura
-c_leitor_recusa_prefixo
-c_aprovador_aberto_antes
-c_f40_persistido_nao_veta
-c_revparse_128_nao_solta
-c_reprovador_nao_opus_nao_solta
-c_inc_agente_novo
-c_sem_obra_ilegivel_recusa
-c_sem_obra_id_vazio_recusa
-```
-
-Os quatro casos artificiais continuam reservados às autoprovas. `c_auto_ag_falha` pertence à parte 1. `c_auto_passa`, `c_auto_nove` e `c_auto_passo5` pertencem à parte 2. `bin/tests/test_b3_solta_sozinho.sh:1867`, `:1874`, `:2521-2525`, `:2592-2595`.
-
-### Mutantes obrigatórios de x_2
-
-| Mutante | Passo preservado | Local |
-|---|---:|---|
-| `arquivada-pede-gravar` | 3 | `bin/tests/test_b3_solta_sozinho.sh:2395` |
-| `nova-nao-pede-gravar` | 7 | `bin/tests/test_b3_solta_sozinho.sh:2396` |
-| `foto-perdida` | 3 | `bin/tests/test_b3_solta_sozinho.sh:2349` |
-| `retorno-descartado` | 5 | `bin/tests/test_b3_solta_sozinho.sh:2362` |
-| `rearma-sem-ok` | 3 | `bin/tests/test_b3_solta_sozinho.sh:2441-2443` |
-
-Nenhuma remoção dessas asserções aparece no diff fornecido. O modo antigo de executar somente os casos com uma `bin/` indicada por argumento foi retirado. A entrada pública agora exige a execução completa, e `--parte` serve à divisão interna. `bin/tests/test_b3_solta_sozinho.sh:20`, `:249-253`, `:1849`, `:1926-1935`.
-
-## 3 e 4. Reaproveitamento, isolamento e mutantes
-
-- O cache contém código compilado por SHA-256 do texto. Cada invocação carrega código e o executa num processo próprio. O caminho do código é corrigido antes da execução. `bin/tests/test_b3_solta_sozinho.sh:1898-1921`.
-- Os hardlinks ligam o molde às cópias da mesma parte. A mutação exige uma única ocorrência da âncora e publica um inode novo por `os.replace`. A falha de aplicação incrementa `falhas`. `bin/tests/test_b3_solta_sozinho.sh:2219-2229`.
-- A morte ordinária exige aplicação, preparo válido, ausência de falha divergente no rastro e rc igual ao passo nomeado. Sobrevivência, passo incorreto e ausência de passo reprovam. `bin/tests/test_b3_solta_sozinho.sh:2248-2266`.
-- A árvore julgada é reconstruída por `_arv`. Os arquivos de controle são preservados por caso, e `portas.log` é reiniciado antes de cada execução. `bin/tests/test_b3_solta_sozinho.sh:288-291`, `:2233-2239`.
-- Os arquivos `er.$$` e `rs.$$` são exclusivos por PID vivo e truncados antes de uso. As partes possuem diretórios distintos. `bin/tests/test_b3_solta_sozinho.sh:2053-2054`, `:232-253`.
-
-A execução efetiva de todos os mutantes na árvore da junção permanece [nao verificado]. A falha de subprocessos auxiliares indicada na FILA 1 também permanece possível.
-
-## 5 e 11. Teto, bateria e tempos
-
-O executor mantém 300 s por selo e 420 s para o censo. A seleção continua percorrendo `test_*.sh`. A p9 modifica somente a fronteira do ambiente e a prova correspondente. `bin/suite_impacto_host.sh:17-48`, `:218-220`, `bin/tests/test_suite_impacto_host_mundo.sh:408-426`.
-
-| Medição fornecida | Tempo | Folga perante 300 s |
-|---|---:|---:|
-| B3 rodada 1 | 186 s | 114 s |
-| B3 rodada 2 | 170 s | 130 s |
-| P8 final | 235 s | 65 s |
-
-Fonte das duas primeiras medições e do registro da terceira: `x_4_tempos.txt:1-5`. A evidência bruta da terceira está [nao verificado].
-
-A primeira divisão relatada em x_10 consumiu 292 s, com apenas 8 s de margem. A medição final relatada ficou em 235 s. `b3-primeira-tempo.txt:1`, `b3-candidata-tempo.txt:1` [nao verificado].
-
-Pelo diff fornecido, os três proibidos foram preservados nas declarações, no teto e na inclusão da bateria. O cumprimento do requisito adicional da p9 sob carga normal depende de x_14. [nao verificado].
-
-## 6. Escritores e leitores do estado
-
-| Arquivo ou conjunto | Escritor | Leitor |
-|---|---|---|
-| `disjuntor_estado.json`, `.lock` e temporário | Transação do disjuntor e adulterações deliberadas das fixtures | `_com_estado`, `ler_estado` e verificações das fixtures. `bin/disjuntor.py:365-431`, `bin/tests/test_b3_solta_sozinho.sh:978-988`, `:1663-1697` |
-| `disjuntor.log` | `trilha()` e PreToolUse falsos | Asserções dos casos e coletor de rastro. `bin/disjuntor.py:220-234`, `bin/tests/test_b3_solta_sozinho.sh:1508-1511`, `:2058-2068` |
-| `RELATO.md` e trava do diretório | `_topo`, fixtures e rearme real | Disjuntor e Stop. `bin/tests/test_b3_solta_sozinho.sh:292`, `:755-795`, `bin/disjuntor.py:2237-2264`, `app/core/esteira_vigia.py:850-865`, `:919-939` |
-| `orcamento_estado.json`, `.lock`, `orcamento.log` | Hook de orçamento | O mesmo hook e as asserções CLEAR. `bin/hook_stop_fila1.py:1202-1243`, `:1287-1334`, `:1365`, `bin/tests/test_b3_solta_sozinho.sh:815-850` |
-| `pisos.log`, `ultimo_clear.json` | `_orc0` | Orçamento de contexto. `bin/tests/test_b3_solta_sozinho.sh:804-808`, `bin/orcamento_contexto.py:57-60`, `:272` |
-| JSONL e `meta.json` | `_ag`, `_pad`, `_ap` e fixtures de adulteração | Leitores do disjuntor e espia incremental. `bin/tests/test_b3_solta_sozinho.sh:313-326`, `:1575-1610`, `:1760-1835` |
-| `shim.*`, `pre.n`, pedidos e `efeito.py` | Shims e construtores da fixture | Git intercalado e prova de autoria. `bin/tests/test_b3_solta_sozinho.sh:1077-1139` |
-| `portas.log`, `ctl_portas_*`, `er.*`, `rs.*` | Instrumentador e `_mutante` | Comparador e autoprovas. `bin/tests/test_b3_solta_sozinho.sh:2031-2075`, `:2110-2144`, `:2233-2243` |
-| `saida`, `resumo` | Cada processo de parte | Juntador do pai. `bin/tests/test_b3_solta_sozinho.sh:67-69`, `:140-185`, `:2678` |
-
-Os caminhos de escrita examinados pertencem ao temporário da respectiva parte. A árvore real fornece código e fixtures. O Git ainda pode consultar configuração do usuário, pois HOME não é isolado pelo B3. Há também um `git init` SHA-256 sem `--template=`. `bin/tests/test_b3_solta_sozinho.sh:24-28`, `:253-283`, `:569`.
-
-## 7. Equivalência das here-strings
-
-Conferência das 19 substituições visíveis em x_1.
-
-| Arquivo | Pergunta preservada |
-|---|---|
-| `bin/regua_tickets.sh:96` | ID literal, linha inteira |
-| `bin/tests/test_achado_por.sh:38`, `:49` | Padrões do diagnóstico e termômetro |
-| `bin/tests/test_cpuset_de_teste.sh:83-84` | Presença de errado e ausência de certo |
-| `bin/tests/test_fabricante_le_a_ordem.sh:76-77` | Linhas exatas de espera e livre |
-| `bin/tests/test_montagem_vem_do_arvore_do_push.sh:61-63` | Três predicados de montagem |
-| `bin/tests/test_rm_com_guarda.sh:96` | Acusação do mutante |
-| `bin/tests/test_segredo_fora_do_argv.sh:60-61` | Código acusado e comentário aceito |
-| `bin/tests/test_selo_espera_processo_morde.sh:36-39` | Presença e ausência, preservando `!` |
-| `bin/tests/test_vigia_arvore_delega_no_relato.sh:41-45` | Âncora, escrita e delegação |
-
-Nos casos anteriormente alimentados por `printf '%s\n'`, os bytes de entrada são equivalentes. Nos de `printf '%s'`, a here-string acrescenta uma quebra de linha. Os padrões apresentados exigem conteúdo, inclusive quando há âncoras de linha, de modo que uma linha vazia adicional não muda essas perguntas. As expansões permanecem entre aspas e as negações conservam sua posição. Locais da tabela.
-
-A guarda nova reconhece as cinco formas de sua fixture. Ainda escapa de pipelines com produtores intermediários, flags separadas e expansões fora do formato simples previsto pela expressão. Não encontrei ocorrência indevidamente acusada pela expressão nova na cópia lida. `bin/tests/test_grep_q_sem_sigpipe.sh:16-35`.
-
-## 8. Divisão p8
-
-A contagem estática dos casos e das chamadas ordinárias de `_mutante` confirma:
-
-| Parte | Casos | Controles | Mutantes | Autoprovas contabilizadas |
-|---|---:|---:|---:|---:|
-| 0 | 27 | 27 | 35 | 7 |
-| 1 | 27 | 27 | 30 | 11 |
-| 2 | 27 | 27 | 36 | 8 |
-| Total | 81 | 81 | 101 | 26 |
-
-`bin/tests/test_b3_solta_sozinho.sh:1853-1887`, `:1926-1935`, `:2208-2278`, `:2279-2506`, `:2507-2674`.
-
-- `_DONO` recusa atribuição duplicada e caso sem parte. O laço principal, controles, mutantes e autoprovas usam essa atribuição. `bin/tests/test_b3_solta_sozinho.sh:1876-1887`, `:1927`, `:2214`, `:2509`, `:2655`.
-- O controle é exigido na mesma parte do mutante. Um controle encontrado fora da parte também reprova. `bin/tests/test_b3_solta_sozinho.sh:2215-2218`, `:2270-2277`.
-- Parte morta, rc diferente de zero, resumo ausente ou ilegível e total inferior ao inventário reprovam. `bin/tests/test_b3_solta_sozinho.sh:153-190`.
-- TERM e INT fazem o pai fechar a ponta de escrita do pipe. KILL também provoca EOF pelo fechamento dos descritores. Cada vigia espera EOF ou saída da parte e envia SIGKILL ao respectivo grupo. `bin/tests/test_b3_solta_sozinho.sh:48-83`, `:125-133`.
-- Cada parte recebe diretório e TMPDIR próprios. `bin/tests/test_b3_solta_sozinho.sh:232-253`.
-
-A lógica de encerramento cobre os processos pertencentes aos grupos criados. A observação de zero processos vivos após os três sinais está [nao verificado]. A insuficiência do inventário das novas autoprovas consta do BLOQUEIO 1.
-
-## 9. Mutantes da divisão
-
-| Mutante de x_10 | Julgamento pela leitura |
-|---|---|
-| A — ignorar rc | Exerce a guarda declarada. A autoprova fornece rc 2 com inventário completo e exige a mensagem específica. `bin/tests/test_b3_solta_sozinho.sh:153-154`, `:196-222` |
-| B — pular `nova-incompleta` | Exerce a conferência de inventário. A declaração pertence à parte 1 e sua omissão deixa 100 mutantes ordinários. `bin/tests/test_b3_solta_sozinho.sh:2412`, `:2265`, `:184-185` |
-| C — deslocar controle | Exerce a guarda de copartição. `c_achado_solta` pertence à parte 1, cujo controle faltará, enquanto a parte 2 detectará o controle indevido. `bin/tests/test_b3_solta_sozinho.sh:1861`, `:2215-2218`, `:2270-2277` |
-
-Os três patches apresentados em x_10 atingem as guardas que nomeiam. Seus resultados integrais na junção estão [nao verificado].
-
-## 10. Cura p9
-
-**A cura está na origem.** A volta exporta as duas variáveis, o seletor herda esse ambiente, e a execução dos selos passa pela mesma função `isolamento`. A remoção ocorre na fronteira do bwrap. `bin/volta_intermediaria.sh:70-71`, `bin/suite.sh:260-276`, `bin/vizinhos_da_volta.py:27-31`, `bin/suite_impacto.py:303`, `bin/suite_impacto_host.sh:218-220`.
-
-O caso `ambiente_volta` efetivamente entrega ambas as variáveis ao executor e exige sua ausência, inclusive se estivessem definidas com valor vazio. O dublê executa `unset` quando recebe a opção correspondente. Retirar qualquer uma das remoções mantém a variável presente no selo fictício, que sai com rc 1. `bin/tests/test_suite_impacto_host_mundo.sh:212`, `:355`, `:408-426`.
-
-O RED/GREEN relatado em x_13 é coerente com esse fluxo. A execução observada real permanece [nao verificado].
-
-## JUNÇÃO j1
-
-### J1. Identidade e interferência
-
-Os hashes Git, calculados em leitura dos 14 arquivos modificados, coincidem com todos os hashes de destino declarados em x_1. Destaco os quatro arquivos centrais.
-
-| Arquivo | Hash de destino |
-|---|---|
-| `bin/tests/test_b3_solta_sozinho.sh:1` | `ea6ec61c1` |
-| `bin/tests/test_censo_antes_da_vaga.sh:1` | `0805ce2fd` |
-| `bin/suite_impacto_host.sh:1` | `9bdda9abd` |
-| `bin/tests/test_suite_impacto_host_mundo.sh:1` | `35b385cdb` |
-
-Os hunks de x_17 coincidem com a seção do censo em x_1. Os de x_12 coincidem com as duas seções da p9. A identidade com a soma integral da p9 sobre a main atual permanece [nao verificado], pois a cópia carece de metadados Git e x_7 chegou ausente.
-
-Ambiente, HOME e TMPDIR das partes B3 e dos lotes do censo são manipulados pelos respectivos processos filhos. O executor chama os selos sequencialmente e conserva os tetos individuais. `bin/tests/test_b3_solta_sozinho.sh:232-253`, `bin/tests/test_censo_antes_da_vaga.sh:61`, `:135`, `:1900-1906`, `bin/suite_impacto_host.sh:17-48`.
-
-Há uma interação de custo potencial. O censo copia toda a pasta `bin/`, incluindo os scripts maiores modificados pela B3. Isso pode alterar seu custo de montagem e conferência do molde. `bin/tests/test_censo_antes_da_vaga.sh:2231-2234`. O impacto temporal conjunto está [nao verificado].
-
-### J2. Triagem de x_16
-
-Os três itens podem permanecer em fila, conforme a triagem, pelas evidências disponíveis.
-
-Para o item HOME vazio, encontrei somente atribuições de HOME próprio em outros selos e as três novas atribuições do censo a `$_tmp/linha_home`. `bin/tests/test_suite_motivo.sh:46`, `bin/tests/test_disjuntor.sh:55`, `bin/tests/test_codex_pergunta.sh:93`, `bin/tests/test_censo_antes_da_vaga.sh:1900-1906`.
-
-Nenhum produtor adicional de HOME exportado vazio foi identificado na cópia pesquisada. A procedência externa desse ambiente continua [nao verificado].
-
-### J3. Outros vazamentos de ambiente
-
-Encontrei um contraexemplo relevante além das duas variáveis curadas.
-
-- **`TESTE_CONTAINERS`** é exportado por `recursos.sh` e preservado pela fronteira atual. O selo `test_recursos_sourced` usa o valor herdado ao conferir a presença de `sombra_db`. Uma candidata que retire `sombra_db` do valor padrão pode permanecer verde pelo valor exportado da origem. `bin/volta_intermediaria.sh:41`, `bin/suite.sh:41`, `bin/recursos.sh:60-82`, `bin/suite_impacto_host.sh:218-220`, `bin/tests/test_recursos_sourced.sh:99`.
-
-- **`TESTE_CPUSET`** também é exportado. O selo de cpuset compara a fotografia dos containers com o valor herdado ou com o padrão da candidata. A herança pode encobrir uma mudança do padrão julgado. `bin/recursos.sh:41`, `:82`, `bin/tests/test_cpuset_de_teste.sh:38-45`.
-
-- **`TESTE_ENVFILE`** é exportado com caminho absoluto. O selo de segredo usa esse caminho, cu
-
-[truncado em 20000 de 20618 caracteres]
-
-## 19/12 11:21 · sessao 4556e294a279 · - · - · origem=Ronald (tmux)
-
-- **F7c:** quatro colaboradores identificados, 81, 788, 936 e 369, cinco dias nas competências 10–12, destinados à lista do DP. Data de cada caso, distribuição do quinto dia, minutos individuais e entrega efetiva [nao verificado]. `app/docs/RELATO.md:1475`. Caso de bateria: 330 trabalhados contra 270 devidos, pausa 60, HE zero. `app/ponto/tests/test_o280_bateria_da_lei.py:2087-2110`. Origem atual em `app/ponto/motor_calculo_v2.py:3045,3070-3092`.
-- **B3 INTERVALO:** competência 10 zero, 11 sete colaboradores e 15,3 minutos, 12 um colaborador e 0,1 minuto. Destino `INTERVALO-PRE-ASSINALADO-CONTRATO`, f15. `app/docs/RELATO.md:1418,1430,1453,1487`; `app/docs/BACKLOG.md:2922`. Datas e identidades [nao verificado].
-- **B3 Comercial:** apontado pelo verificador t3; transferir como RED da DIA. `app/docs/RELATO.md:10522`; anexo x_2, item 1. Incidência nominal [nao verificado].
-- **Lista DP:** 879/16-10 tem encaminhamento registrado no BACKLOG:2552, com 747 minutos a redecidir e bateria O280, `CORTES.md:795`, `BACKLOG.md:1766`. Inclusão entregue [nao verificado].
-- **516/23-10 e 727/11-11:** expressamente excluídos da lista pronta da NOTURNO, cerca de quatro horas cada, destinados à MOTOR. `RELATO.md:10987`. Transferir ao portão da DIA e à lista DP até o export da 12. O 727/11-11 é distinto do 727/10-11 registrado no BACKLOG:2552.
-- **200/30-10:** RED da `NOTURNO-NAO-APURADO`; cálculo duplicado, hoje zero, risco de 205 minutos em dobro na cura. `RELATO.md:10988`; `BACKLOG.md:2142`.
-- **451/23-10, 302/06-12 e 992/01-12:** lista do admin pela L-099, conforme `CORTES.md:736`.
-- **Sonda futura:** `recalcular_fechamento_mes` com `somente_leitura=True, calcular_devido=True` (`app/ponto/services/fechamento.py:648`), `medir` do C9 (`app/ponto/services/teto_na_lista.py:39`), `turnos_do_colab` (`app/ponto/turnos.py:1864`), `espelho_do_colab` (`app/ponto/services/espelho.py:1260`) e `periodos_do_dia` (`app/ponto/juiz_batida.py:225`).
-- **Reaponte:** atualizar marcador RAIAS e linha da ORDEM-VIVA, `BACKLOG.md:9,2023`, DIA `:1928`, INTERVALO `:2922`, EC141 `:2024`, ABONO `:2325`, APP `:2707`. Competência 09 permanece guardada, competências abertas sob L-113. `CORTES.md:743`; `LEIS.md:160-161`.
-
-Nenhuma execução do sistema ou alteração de arquivo.
-
-## 19/12 11:21 · sessao 0e0dd9349f3f · - · - · origem=Ronald (tmux)
-
-**Inventário e destinos encontrados na cópia**
-
-- HJ-026: 10 pares, cinco por colaborador, mais 129 em 02/11. As datas coletivas são 25/10, 01/11, 08/11, 15/11, 22/11 e 29/11. O total de antecipação é 2.404 min, com teto de 732 min e jornadas reais de 778–782 min. Distribuição nominal completa e minutos individuais [nao verificado]. `CORTES.md:736,739`, `RELATO.md:10233`.
-- O registro anterior comprova cinco domingos de 155 entre 18/10 e 15/11, com vãos de 781–783 min. A correspondência integral com a sonda posterior permanece [nao verificado]. `BACKLOG.md:757`.
-- Os dois pares de 29/11 pertencem à competência 12 e são portão da DIA. Minutos e associação nominal individual [nao verificado]. `CORTES.md:751`, `RELATO.md:11140`.
-
-**Complementos nominais a preservar**
-
-| Colab | Dia | Comp. | Fonte e destino |
-|---|---|---|---|
-| 174 | 26/10 | 11 | Divergência fatia diária × cron. RED DIA. `BACKLOG.md:2552` |
-| 865 | 08/11 | 11 | Mesma classe. RED DIA. `BACKLOG.md:2552` |
-| 865 | 12/10 | 10 | Juiz de HE noturna, certificação junto ao DP. `BACKLOG.md:2552` |
-| 174 | 14/11 | 11 | Pausa de 60 min, divergência juiz × motor. Cadastro à lista do admin e RED estrutural da DIA. `BACKLOG.md:2552` |
-| 200 | 29/10 | 11 | E6 e pareador vazios × espelho positivo. RED DIA. `BACKLOG.md:2552` |
-| 200 | 02/11 | 11 | Idem. `BACKLOG.md:2552` |
-| 218 | 14/11 | 11 | Idem. `BACKLOG.md:2552` |
-| 296 | 02/11 | 11 | Idem. `BACKLOG.md:2552` |
-| 382 | 10/11 | 11 | Idem. `BACKLOG.md:2552` |
-| 516 | 23/10 | 11 | Idem, aproximadamente 4 h no caso D+1 excluído da lista noturna. Portão DIA e lista DP pendente. `BACKLOG.md:2552`, `RELATO.md:10987` |
-| 727 | 10/11 | 11 | E6 e pareador vazios × espelho positivo. RED DIA. `BACKLOG.md:2552` |
-| 727 | 11/11 | 11 | D+1, aproximadamente 4 h, excluído da lista noturna por pertencer à MOTOR. Portão DIA e lista DP pendente. `RELATO.md:10987` |
-| 110 | 12/11 | 11 | E6 e pareador vazios × espelho positivo. RED DIA. `BACKLOG.md:2552` |
-| 113 | 30/10 | 11 | Idem. `BACKLOG.md:2552` |
-| 113 | 01/11 | 11 | Idem. `BACKLOG.md:2552` |
-| 37 | 14/11 | 11 | Idem. `BACKLOG.md:2552` |
-| 841 | 16/11 | 11 | Dia julgado muda dono. RED DIA. `BACKLOG.md:2552` |
-| 218 | 21/11 | 12 | E6 zero × espelho com turno da véspera. RED DIA. `x_3_relato_motor.txt:1902` |
-| 218 | 30/11 | 12 | Idem. `x_3_relato_motor.txt:1902` |
-| 272 | 03/12 | 12 | Idem. `x_3_relato_motor.txt:1902` |
-| 601 | 22/11 | 12 | Idem. `x_3_relato_motor.txt:1902` |
-| 857 | 28/11 | 12 | Idem. `x_3_relato_motor.txt:1902` |
-| 334 | [nao verificado] | [nao verificado] | Estrutura, dona MOTOR transferida à DIA. `x_3_relato_motor.txt:1973` |
-| 922 | [nao verificado] | [nao verificado] | Idem. `x_3_relato_motor.txt:1973` |
-| 935 | [nao verificado] | [nao verificado] | Idem. `x_3_relato_motor.txt:1973` |
-| 868 | 16/11 | 11 | Pausa de 56min36s sem desconto, delta +1,0781 h. DIA/INTERVALO deve reconferir dono. `x_3_relato_motor.txt:2583` |
-| 788 | 30/09 | 10 | Candidato fora dos 11 de origem. `RELATO.md:11097` |
-| 788 | 02/10 | 10 | Idem. `RELATO.md:11097` |
-
-Minutos dos onze casos E6/espelho são conhecidos apenas como intervalo coletivo de 103–418 min. Os demais minutos sem identificação acima permanecem [nao verificado]. `BACKLOG.md:2552`.
-
-**F7c e B3**
-
-- F7c afeta 81, 788, 936 e 369, cinco dias nas competências 10–12 e zero em competência entregue. Datas, distribuição e minutos individuais [nao verificado]. O destino foi expressamente decidido como lista DP, fora da f15, com dona `INTERVALO-PRE-ASSINALADO-CONTRATO`. `RELATO.md:1385,1475`, `BACKLOG.md:2922`.
-- A bateria prova 330 min contra 270 devidos, pausa de 60 min. `app/ponto/tests/test_o280_bateria_da_lei.py:2087-2110`.
-- B3 INTERVALO é regressão da candidata, sete colaboradores e 15,3 min na 11, um e 0,1 min na 12, zero na 10. Sua cura pertence à f15 da INTERVALO. `RELATO.md:1418,1430`.
-- B3 Comercial foi curado na candidata t4. Incidência real, valores e cura na main [nao verificado]. RED DIA. `x_3_relato_motor.txt:10531,10536`.
-
-**Prova documental de lista DP**
-
-- 879, 16/10, encaminhamento registrado em `BACKLOG.md:2552` e `CORTES.md:795`, entrega [nao verificado].
-- 1010, 04–05/11, pendente nominal em `logs/COMP11-LISTA-DP/pendente_col1010_r1.md`, com HE50 2,00 h e HE100 1,91 h em disputa. `RELATO.md:12234`, `BACKLOG.md:2145`. Valores por dia e entrega [nao verificado]. É contraprova da fatia MOTOR-DIA-DO-PAR.
-- 788, 30/09, aparece no aviso ao DP da PAR com 57,4 min. A medida pertence àquela regra, e a entrega ficou com Ronald. `RELATO.md:5766,5913`.
-- 516, 23/10, e 727, 11/11, constam expressamente fora da lista DP da NOTURNO, por serem da MOTOR. `RELATO.md:10987`.
-
-**Portas para completar as medidas**
-
-`turnos_do_colab`, `app/ponto/turnos.py:1864`; `pares_separados_pelo_teto`, `app/ponto/turnos.py:190`; `espelho_do_colab`, `app/ponto/services/espelho.py:1260`; `fechamento_em_memoria`, `app/ponto/services/fechamento.py:2151`; `periodos_do_dia`, `app/ponto/juiz_batida.py:225`. Medidas efetivas na sombra [nao verificado]. Nenhuma execução de produto ou alteração de arquivo.
-
-_4981 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4985 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
