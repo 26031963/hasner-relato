@@ -1,7 +1,193 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:22** · publicado em **19/12/2026 11:23** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:25** · publicado em **19/12/2026 11:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:25 · sessao b61231cb93bc · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: vermelho | proximo: registrar os destinos e fechar as lacunas nominais na sombra antes do export 12 | onde: app/docs/BACKLOG.md:2552
+
+O encerramento sem pouso está autorizado pelo aval MOTOR-VIRA-FATIA-DA-DIA-1912-1115. A DIA assume os casos de origem, a entrada única do juiz e os REDs dos verificadores. A enumeração disponível ainda tem lacunas nominais e financeiras. `x_2_aval.txt:1-8`, `app/docs/BACKLOG.md:1928,2552`.
+
+## 1. Inventário nominal e destino
+
+Competências de 2026 pelo corte 21, conforme `app/ponto/janelas.py:22-34`.
+
+As seguintes abreviações valem para toda a tabela.
+
+| Abreviação | Significado e fundamento |
+|---|---|
+| Portão | Portão da DIA-DA-BATIDA-JUIZ-UNICO. `app/docs/CORTES.md:746`, `app/docs/BACKLOG.md:1928`, `x_2_aval.txt:2` |
+| RED | RED da matriz da DIA. `app/docs/BACKLOG.md:1928`, `x_2_aval.txt:2` |
+| DP | Inclusão ou conferência na lista antes do export 12. Entrega efetiva [nao verificado]. `x_2_aval.txt:5` |
+| Fechar com aviso | Pela classe que cruza a meia-noite, conservar o limite de 26 h, encaminhar o excesso para conferência e pagar a dobra devida pelo ciclo. `app/docs/CORTES.md:739,749-751` |
+| NV | [nao verificado] |
+
+A última coluna contém a pergunta de sombra de cada linha. As funções correspondentes estão identificadas na seção 3.
+
+| Colab | Dia | Comp. | Resultado pela regra e minutos comprovados | Origem | Destino | Pergunta na sombra |
+|---:|---|---:|---|---|---|---|
+| 129 | 11/10 | 10 | Fechar com aviso. Parcela individual NV. `RELATO.md:43` | Aval alcance | Portão + DP | H — quanto recupera? |
+| 155 | 04/10 | 10 | Fechar com aviso. Parcela individual NV. `RELATO.md:43` | Aval alcance | Portão + DP | H — quanto recupera? |
+| 155 | 18/10 | 10 | Fechar com aviso. Parcela individual NV. `RELATO.md:43` | Aval alcance | Portão + DP | H — quanto recupera? |
+| 129 | 25/10 | 11 | Fechar com aviso se vínculo e cauda permitirem. Vão de referência 780, teto 732. `app/ponto/tests/test_col129_par_separado_pelo_teto.py:55-71`, `x_3_relato_motor.txt:1100,1105` | HJ-026 | Portão + DP | H — qual o valor financeiro e a continuidade real? |
+| NV | 01/11 | 11 | Fechar com aviso. Identidade e minutos NV. `CORTES.md:736` | HJ-026 | Portão + DP | H — qual colaborador e quais minutos? |
+| 129 | 08/11 | 11 | Fechar com aviso, dobra 432. `x_3_relato_motor.txt:43,422,2148` | HJ-026 | Portão + DP | H — demais rubricas e diferença individual? |
+| 129 | 15/11 | 11 | Fechar com aviso, dobra 432. `x_3_relato_motor.txt:43,422` | HJ-026 | Portão + DP | H — demais rubricas? |
+| 155 | 15/11 | 11 | Fechar com aviso, dobra 432. `x_3_relato_motor.txt:43,422` | HJ-026 | Portão + DP | H — demais rubricas? |
+| NV | 22/11 | 12 | Fechar com aviso. Identidade e minutos NV. `CORTES.md:736` | HJ-026 | Portão + DP | H — qual colaborador e quais minutos? |
+| NV | 29/11 | 12 | Fechar com aviso. Minutos NV. `RELATO.md:43,11140` | HJ-026, primeiro par | Portão + DP | H — identificar o par e medir suas rubricas. |
+| NV | 29/11 | 12 | Fechar com aviso. Minutos NV. `RELATO.md:43,11140` | HJ-026, segundo par | Portão + DP | H — identificar o outro par e medir suas rubricas. |
+| NV | NV | 11 ou 12 | Fechar com aviso. Dia e minutos NV. `CORTES.md:736` | HJ-026, nono par | Portão + DP | H — recuperar a chave nominal faltante. |
+| NV | NV | 11 ou 12 | Fechar com aviso. Dia e minutos NV. `CORTES.md:736` | HJ-026, décimo par | Portão + DP | H — recuperar a outra chave nominal faltante. |
+| 129 | 02/11 | 11 | Fechar com aviso, dobra 432. `RELATO.md:43,10233` | 11º par HJ-026 | Portão + DP | H — demais rubricas? |
+| 879 | 16/10 | 10 | HE devida zero, 747 a redecidir. Main medida com 480 trabalhados e HE zero. `CORTES.md:795`, `x_3_relato_motor.txt:811` | Aval, t10 | Portão + DP já determinado + O280, `BACKLOG.md:1766` | F — conferir dia remunerado e redecisão dos 747. |
+| 988 | 16/10 | 10 | HE sem decisão deve ficar pendente. t10: 445 → 196. `RELATO.md:52` | Aval, t10 | Portão + DP | F — quanto deve ficar pendente hoje? |
+| 988 | 29/10 | 11 | Mesma regra. t10: 741 → 276. `RELATO.md:52` | Aval, t10 | Portão + DP | F — quanto deve ficar pendente hoje? |
+| 924 | 21/09 | 10 | HE sem decisão deve ficar pendente. t10: 786 → 0. `RELATO.md:52` | t10 | Portão + DP | F — reproduzir o RAMO2(b) e medir devido. |
+| 934 | 16/10 | 10 | HE sem decisão deve ficar pendente. t10: 658 → 0. `RELATO.md:52,67` | t10 | Portão + DP | F — conferir a atribuição da saída e o devido. |
+| NV | NV | NV | Preservar tipagem do turno vivo. Minutos NV. `x_4_verif_n1y.md`, §3.5; `RELATO.md:1386` | B_vivo 1/9 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Idem | B_vivo 2/9 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Idem | B_vivo 3/9 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Idem | B_vivo 4/9 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Idem | B_vivo 5/9 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Idem | B_vivo 6/9 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Idem | B_vivo 7/9 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Idem | B_vivo 8/9 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Idem | B_vivo 9/9 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Conservar regra diurna. Minutos NV. `RELATO.md:1386`, anexo x_4 §3.5 | B 10/13 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Idem | B 11/13 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Idem | B 12/13 | RED + DP | V — identificar e medir. |
+| NV | NV | NV | Idem | B 13/13 | RED + DP | V — identificar e medir. |
+| 81 | NV | NV | Descontar pausa gozada. Minutos NV. `RELATO.md:1475` | F7c | DP, dona INTERVALO-PRE-ASSINALADO-CONTRATO, `BACKLOG.md:2922` | I — dia e diferença? |
+| 788 | NV | NV | Idem | F7c | DP, INTERVALO | I — dia e diferença? |
+| 936 | NV | NV | Idem | F7c | DP, INTERVALO | I — dia e diferença? |
+| 369 | NV | NV | Idem | F7c | DP, INTERVALO | I — dia e diferença? |
+| NV | NV | NV | Quinto dia da F7c, identidade e minutos NV. `RELATO.md:1475` | F7c | DP, INTERVALO | I — a qual dos quatro pertence? |
+| NV | NV | NV | Comercial deve conservar a mesma regra de pareamento. Minutos NV. `x_3_relato_motor.txt:10531,10536` | B3 Comercial t3 | RED | H — incidência nominal e financeira? |
+| NV | NV | 11 | Corrigir regressão da INTERVALO. 7 colaboradores, 15,3 min conjuntos. `RELATO.md:1418,1430` | B3 INTERVALO | INTERVALO-PRE-ASSINALADO-CONTRATO, f15, `BACKLOG.md:2922` | I — identificar dias e parcelas. |
+| NV | NV | 12 | Mesma regressão. 1 colaborador, 0,1 min. `RELATO.md:1418,1430` | B3 INTERVALO | INTERVALO-PRE-ASSINALADO-CONTRATO, f15 | I — identificar dia e colaborador. |
+| 174 | 26/10 | 11 | Mesmo julgamento em fatia diária e cron. Minutos NV. `BACKLOG.md:2552` | Complemento | RED + DP | J — qual divergência nominal? |
+| 865 | 08/11 | 11 | Idem. `BACKLOG.md:2552` | Complemento | RED + DP | J — qual divergência nominal? |
+| 865 | 12/10 | 10 | HE noturna pelo mesmo juiz. Minutos NV. `BACKLOG.md:2552` | Complemento | Portão + DP | F — qual valor devido para certificar com DP? |
+| 174 | 14/11 | 11 | Pausa 60; coerência juiz × motor com o mesmo cadastro. Due financeiro NV. `BACKLOG.md:2552` | Complemento | RED + DP; cadastro via admin | J — qual dia e valor julgados pelas portas? |
+| 200 | 29/10 | 11 | Espelho e E6 devem responder pelos mesmos turnos. Minutos individuais NV. `BACKLOG.md:2552` | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
+| 200 | 02/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
+| 218 | 14/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
+| 296 | 02/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
+| 382 | 10/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
+| 516 | 23/10 | 11 | Julgar cauda no dia devido. Cerca de 4 h na medida D+1. `BACKLOG.md:2552`, `RELATO.md:10987` | Complemento E6 e NOTURNO | Portão + DP | J — quanto vale exatamente a cauda? |
+| 727 | 10/11 | 11 | Espelho e E6 coerentes. Minutos NV. `BACKLOG.md:2552` | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
+| 727 | 11/11 | 11 | Julgar cauda no dia devido. Cerca de 4 h. `RELATO.md:10987` | Complemento NOTURNO | Portão + DP | J — quanto vale exatamente a cauda? |
+| 110 | 12/11 | 11 | Espelho e E6 coerentes. Minutos NV. `BACKLOG.md:2552` | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
+| 113 | 30/10 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
+| 113 | 01/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
+| 37 | 14/11 | 11 | Idem | Complemento E6 | RED + DP | J — qual origem dos minutos positivos? |
+| 841 | 16/11 | 11 | Dia do turno e dono coerentes. Minutos NV. `BACKLOG.md:2552` | Complemento | RED + DP | J — qual dia e dono devidos? |
+| 218 | 21/11 | 12 | E6 e espelho coerentes quanto à véspera. Minutos NV. `x_3_relato_motor.txt:1902` | REMEDE-R1 | RED + DP | J — qual chave e minutos? |
+| 218 | 30/11 | 12 | Idem | REMEDE-R1 | RED + DP | J — qual chave e minutos? |
+| 272 | 03/12 | 12 | Idem | REMEDE-R1 | RED + DP | J — qual chave e minutos? |
+| 601 | 22/11 | 12 | Idem | REMEDE-R1 | RED + DP | J — qual chave e minutos? |
+| 857 | 28/11 | 12 | Idem | REMEDE-R1 | RED + DP | J — qual chave e minutos? |
+| 334 | NV | NV | Divergência estrutural. Minutos NV. `x_3_relato_motor.txt:1973` | ORACULO | RED + DP | J — recuperar caso nominal completo. |
+| 922 | NV | NV | Idem | ORACULO | RED + DP | J — recuperar caso nominal completo. |
+| 935 | NV | NV | Idem | ORACULO | RED + DP | J — recuperar caso nominal completo. |
+| 868 | 16/11 | 11 | Descontar pausa gozada. Pausa 56min36s, diferença +1,0781 h na rubrica 25. `x_3_relato_motor.txt:2583` | Contraprova | RED + DP; reconferir INTERVALO | I — quanto devido e qual sítio causa a diferença? |
+| 788 | 30/09 | 10 | Julgar alcance pela classe. Minutos MOTOR NV. `RELATO.md:11097` | Censo alcance | RED + DP | H — entra na classe autorizada? |
+| 788 | 02/10 | 10 | Idem | Censo alcance | RED + DP | H — entra na classe autorizada? |
+| 911 | 06/10 | 10 | Distinguir volta de intervalo de jornada L-084. Minutos NV. `BACKLOG.md:953,2552` | Complemento volta | RED + DP | J — qual papel e valor do par? |
+| 882 | NV | NV | Turno aberto não presume jornada completa. Minutos NV. `BACKLOG.md:2552` | Complemento turno aberto | RED + DP | V — recuperar caso nominal completo. |
+| 922 | 29/10 | 11 | Regra = oráculo = DiaPago, 402,1 min. `RELATO.md:12234` | DIA-DO-PAR | RED de controle DIA | J — conservar o gabarito. |
+| 1010 | 04/11 | 11 | Trilha de retratação não sustenta continuidade. Minutos individuais NV. `RELATO.md:12234` | DIA-DO-PAR | DP nominal + RED | J — parcela deste dia? |
+| 1010 | 05/11 | 11 | Idem | DIA-DO-PAR | DP nominal + RED | J — parcela deste dia? |
+| 451 | 23/10 | 11 | Conferir cadastro/batida. Minutos NV. `CORTES.md:736`, `RELATO.md:10234` | Censo HJ-026 | Lista do admin, L-099 | H — confirmar dono. |
+| 451 | NV | NV | Segundo candidato do censo, dia e minutos NV. `RELATO.md:11097` | Censo alcance | Conferência de dono + RED se estrutural | H — identificar dia e motivo da exclusão. |
+| 302 | 06/12 | 12 | Conferir entrada sem saída e marcas seguintes. Minutos NV. `RELATO.md:10234` | Censo HJ-026 | Lista do admin, L-099 | J — confirmar dono. |
+| 992 | 01/12 | 12 | Conferir cadastro do par 22:55–07:00. Minutos NV. `RELATO.md:10234` | Censo HJ-026 | Lista do admin, L-099 | J — confirmar dono. |
+
+Os caminhos abreviados `BACKLOG.md`, `CORTES.md` e `RELATO.md` da tabela correspondem aos arquivos em `app/docs/`.
+
+### Fechamento das contagens
+
+- **HJ-026:** dez pares, cinco por colaborador, mais 129 em 02/11. Os 2.404 minutos de antecipação são coletivos. O registro antigo de 155 enumera cinco domingos no intervalo 18/10–15/11, com vãos de 781–783 min. A correspondência nominal completa com a sonda de 17/12 permanece [nao verificado]. `app/docs/BACKLOG.md:757`, `app/docs/CORTES.md:736`, `app/docs/RELATO.md:95,10233`.
+- **29/11:** dois pares efetivamente previstos no DIFF da competência 12. A distribuição individual entre 129 e 155 e os minutos permanecem [nao verificado]. `app/docs/RELATO.md:43,11140`.
+- **Pares B:** 13 pares em oito colaboradores, dos quais nove B_vivo em cinco. A divisão por competência registra 5, 2 e 2 colaboradores, respectivamente. Zero exposição TXT na sonda n1v. A numeração da tabela conserva a quantidade, com as chaves nominais pendentes. `app/docs/RELATO.md:1386`, anexo `x_4_verif_n1y.md`, §3.5.
+- **F7c:** cinco dias em quatro colaboradores, competências 10–12, zero em competência entregue. A decisão de encaminhamento ao DP está expressamente escrita no RELATO. `app/docs/RELATO.md:1475`.
+- **B3 INTERVALO:** zero na competência 10. Os números da 11 e da 12 representam medidas coletivas da regressão, com quantidade de dias [nao verificado]. `app/docs/RELATO.md:1418,1430`.
+
+Ainda devem ser conservados no portão da DIA os cinco casos R10-11/R29-30/R66 e o conjunto de 62 dias em 23 colaboradores, com soma registrada de 18.032 min. A sobreposição com as linhas nominais acima está [nao verificado]. `app/docs/BACKLOG.md:2552`, `x_3_relato_motor.txt:6300`.
+
+### Impacto correto do aval
+
+| Competência | Impacto comprovado | Fonte |
+|---|---|---|
+| 10 | +1.626,6 min trabalhados | `app/docs/RELATO.md:43` |
+| 10 | +1.755,6 min noturnos | `app/docs/RELATO.md:43` |
+| 10 | +180 min de intrajornada | `app/docs/RELATO.md:43` |
+| 11 | +1.728 min de dobra, quatro dias de 432 | `app/docs/RELATO.md:43` |
+| 10 e 11 | 472 min residuais de HE sem decisão na candidata t10, de 988 | `app/docs/RELATO.md:52` |
+| 12 | Impacto dos dois pares de 29/11 [nao verificado] | `app/docs/RELATO.md:43` |
+
+O impacto integral do encerramento permanece aberto. A sonda anterior registrou 19 pares em seis colaboradores e o DIFF t9 registrou 14 colaboradores e 31 dias alterados. `x_3_relato_motor.txt:1533,10804`.
+
+## 2. Prova da lista do DP
+
+| Caso | Evidência documental | Situação |
+|---|---|---|
+| 879, 16/10 | `app/docs/CORTES.md:795`, `app/docs/BACKLOG.md:2552` | Encaminhamento nominal registrado. Entrega [nao verificado]. |
+| 1010, 04–05/11 | `app/docs/RELATO.md:12234` | Pendente nominal em `logs/COMP11-LISTA-DP/pendente_col1010_r1.md`, HE50 2,00 h e HE100 1,91 h em disputa. Entrega [nao verificado]. |
+| 788, 30/09 | `app/docs/RELATO.md:5766` | Aviso ao DP da PAR, 57,4 min daquela regra. Inclusão específica pela MOTOR [nao verificado]. |
+| F7c | `app/docs/RELATO.md:1475` | Destino DP determinado para quatro colaboradores e cinco dias. Conteúdo nominal da lista entregue [nao verificado]. |
+| 516, 23/10 e 727, 11/11 | `app/docs/RELATO.md:10987` | Expressamente fora da lista pronta da NOTURNO por pertencerem à MOTOR. Inclusão pendente. |
+| 129 e 155, competência 10 | `app/docs/CORTES.md:749` | Lista determinada. Inclusão efetiva [nao verificado]. |
+
+A lista pronta da NOTURNO contém 111 dias em 26 pessoas. O registro comprova sua preparação e a exclusão dos dois casos D+1 mencionados. `app/docs/RELATO.md:10987`.
+
+**Resultado da auditoria:** para os casos exigidos no aval x_2, a prova de entrega efetiva ao DP permanece [nao verificado].
+
+## 3. Medidas pela função real
+
+As perguntas H, F, V, I e J de cada linha devem ser respondidas pelas seguintes portas existentes.
+
+| Medida | Funções reais a chamar na sombra |
+|---|---|
+| H — pareamento e valor do HJ/C9 | `turnos_do_colab`, `app/ponto/turnos.py:1864`; `pares_separados_pelo_teto`, `:190`; `medir`, `app/ponto/services/teto_na_lista.py:39`; `autoridade_do_periodo`, `app/ponto/services/espelho.py:1031` |
+| F — dinheiro | `recalcular_fechamento_mes(..., somente_leitura=True, lavrar_dias_pagos=False, calcular_devido=True)`, `app/ponto/services/fechamento.py:648-674` |
+| V — turno vivo | `turno_aberto_de`, `app/ponto/turnos.py:2327`; `turnos_abertos_de`, `:2354`; `sequencia_na_jornada`, `:2454`; `proximo_tipo_de`, `:2538` |
+| I — pausa e rubricas | `periodos_do_dia`, `app/ponto/juiz_batida.py:225`; `recalcular_fechamento_mes`, `app/ponto/services/fechamento.py:648`; `calcular_periodo`, `app/ponto/motor_calculo_v2.py:3045` |
+| J — dia, geometria e dono | `dia_do_turno_da_batida`, `app/ponto/turnos.py:3070`; `turnos_do_colab`, `:1864`; `espelho_do_colab`, `app/ponto/services/espelho.py:1260`; `InsumosDoDono.dono`, `app/ponto/management/commands/e6_oraculo.py:182` |
+
+Para fechar a lista, o DIFF precisa devolver identidade, dia julgado, competência, marcas, rubricas antes/devido, HE autorizada/pendente e dono. A exposição TXT deve ser conferida pela função `medir`, `app/folha/porta_export.py:374`. A obrigação de medir pela função real e publicar o impacto decorre de `app/docs/CORTES.md:735,746,751` e `app/docs/LEIS.md:160-161`.
+
+## 4. Matriz RED da DIA
+
+### Quatro bloqueios dos verificadores
+
+| RED | Entrada | Resultado devido | Porta e situação na main |
+|---|---|---|---|
+| n1v — borda | Escala 21:30–05:42, E20/10 23:00, S22/10 01:00, 1.560 min | Recusar a nova autorização de fecho além da carga D+1 | Espelho e fechamento terminam a carga em D+1. A main separa pelo teto de 732; a divergência de fecho foi introduzida pela candidata. `app/ponto/janelas.py:12-20`, `app/ponto/turnos.py:1453-1458`, `app/ponto/services/espelho.py:1080-1081`, `app/ponto/services/fechamento.py:869-870` |
+| n1v — diurno | Escala 08–17, E04:00/S17:01, 781 min, consulta 20:30 | Conservar presença falsa e próxima E. Excesso fora da classe autorizada | Histórico recebe DNA diário, turno vivo recebe marcos fixos. A candidata alterou presença para verdadeira e próximo tipo S. `app/ponto/turnos.py:1958-1960,2309-2312,2538-2565` |
+| n1y — véspera | E20/10 20:00/S21/10 01:00; E21/10 08:00/S22/10 05:27; segundo vão 1.287 min, teto 780 | Conservar segundo par separado. E2 cabe no envelope da véspera até 09:00 | Espelho exclui DNA de 20/10, fechamento o carrega. Main separa; candidata fechava apenas no espelho. `app/ponto/services/espelho.py:1107-1109,1191`, `app/ponto/services/fechamento.py:819-841,987` |
+| n1y — entrada isolada | 12x36 21:30–05:42; D−1 folga, D trabalho; única E04:00 de D; consulta D20:30 | Preservar gabarito do turno vivo: D−1, expira D09:42, ausência, próxima E, sequência 1 | A candidata respondeu D, expiração D+1 09:42, presença e S/2. A entrada do turno vivo na main difere da histórica. `app/ponto/turnos.py:1241,1982,2258,2310,2454,2538` |
+
+Os resultados acima são contraexemplos estáticos dos anexos `x_4_verif_n1y.md`, §§1–2, e `x_5_verif_n1v.md`, BLOQUEIA 1–2. Execução integrada e incidência dos novos bloqueios na frota [nao verificado].
+
+A falha estrutural já existente na main é a multiplicidade de montagens da entrada. Os quatro bloqueios são REDs de regressão que a DIA precisa conservar durante a unificação. `app/ponto/turnos.py:1958-1959,2309-2312`, `app/ponto/motor_calculo_v2.py:505-554,970-985`.
+
+### Contraexemplos e controles adicionais
+
+| Caso | Resultado pela regra | Porta a selar |
+|---|---|---|
+| Dissenso entre vínculos, 870 e 1.050 min | Conservar separação | Histórico e fatia financeira. `app/ponto/turnos.py:1864,1895-1959`, `app/ponto/services/fechamento.py:167` |
+| Troca A→B→A ou dia intermediário sem dono | Recusar composição | Julgamento segmentado e dono do dia. `app/escala/utils.py:85-143` |
+| Vínculo contínuo, fecho legítimo de 26 h em D+1 | Preservar fecho | Histórico, espelho e fechamento. `app/ponto/janelas.py:12-20`, `app/ponto/turnos.py:1177` |
+| Tentativa sem PK e posterior marca gravada | Mesmo julgamento | `app/ponto/turnos.py:3070,3169-3173` |
+| Partido, mapa vazio de papéis | Preservar significado do mapa e continuidade do dono | `app/ponto/motor_calculo_v2.py:523-554` |
+| Consulta `[D,D]`, competência e mês civil | Julgar antes do recorte | `app/ponto/turnos.py:1864-1881` |
+| E14:00/S04:30 e E05:00/S08:00 | Conservar atribuição devida do segundo par em D+1 | Herança financeira de seis horas. `app/ponto/motor_calculo_v2.py:2663-2707` |
+| Fecho ordinário de 1.620 min
+
+[truncado em 20000 de 24507 caracteres]
 
 ## 19/12 11:22 · sessao 49989e589e2f · B3-SOLTA-INSTAVEL · verificador · origem=Code
 
@@ -2667,225 +2853,4 @@ Conservar o ramo naive na assinatura civil explícita `_data_civil`. Um datetime
 
 [truncado em 20000 de 33279 caracteres]
 
-## 19/12 10:25 · sessao e1994adde775 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | perguntas de lei: 0 | proximo: curar 5 e 11 depois do comboio e baixar 6 na APOSENTA-ORACULO | onde: app/ponto/management/commands/e6_oraculo.py:152-154
-
-## 1. Decisão dos três sítios
-
-| Sítio | Veredito | Destino |
-|---|---|---|
-| 5 — `app/ponto/calculador/nucleo.py:141` | Cura | Continua somando segmentos cujo dia foi julgado. Perde a compatibilidade com pares sem dia. |
-| 6 — `app/ponto/calculador/nucleo.py:241` | Retirada | Morre com o pareamento por sequência do E6, após a migração dos leitores sobreviventes. |
-| 11 — `app/ponto/services/dia_pago.py:132` | Cura | Continua lendo o mapa do resultado. A ausência de dia impede a lavratura incompleta e fica declarada nas testemunhas. |
-
-Os três sítios estão classificados como J pela catraca. Todos atribuem dias a elementos da jornada. (`app/ponto/tests/test_contract_no_batida_date.py:249-255,326-327`)
-
-**Achado que condiciona a ordem:** retirar apenas o comando `e6_oraculo` deixa vivo o sítio 6. O carregador `InsumosDoDono` chama o oráculo para alimentar decisões que continuam utilizadas pelas listas de Cadastro × Realidade, teto e fase. (`app/ponto/management/commands/e6_oraculo.py:128-154,182-195`, `app/escala/services/cadastro_realidade.py:240,592,1338`, `app/ponto/services/teto_na_lista.py:72`)
-
----
-
-## 2. Sítio 5 — dia do segmento recebido pelo calculador
-
-### 2.1. Pergunta e autoridade
-
-A pergunta é a qual jornada pertencem os minutos trabalhados, a pausa, o envelope e a condição de aberto do segmento recebido. A terceira posição do par responde quando fornecida. Com dois elementos ou com o terceiro igual a `None`, `_e.date()` assume o julgamento. (`app/ponto/calculador/nucleo.py:119-159`)
-
-A autoridade existente é `ResultadoMes.dia_da_jornada[id(periodo)]`, publicada pelo motor. A alimentação já transporta essa resposta até os segmentos. (`app/ponto/motor_calculo_v2.py:313,3011`, `app/ponto/calculador/alimentacao.py:87-102,145-175`)
-
-### 2.2. Chamadores
-
-| Chamador direto | Informação em mãos |
-|---|---|
-| `rubricas_por_dia`, soma integral | Colaborador, resultado, mapa por identidade e segmentos já carimbados. (`app/ponto/calculador/alimentacao.py:87-102,145-168,518`) |
-| `rubricas_por_dia`, base da HE | Os mesmos dados, com segmentos recortados pela saída da base da HE. (`app/ponto/calculador/alimentacao.py:169-175,522-524`) |
-| `diff_calculador.Command.handle`, ramo `--pares-da-autoridade` | Colaborador, resultado, mapa, batidas com PK e segmentos provenientes da alimentação. (`app/ponto/management/commands/diff_calculador.py:216-299,321-351,448`) |
-| `periodo_do_dia` | Dia recebido, entrada, saída, intervalos e régua. Seu chamador `reler` dispõe do mapa do resultado. (`app/ponto/calculador/periodo.py:334-356,596-615,755-763`) |
-
-O fechamento alimenta a lavratura paralela de DiaPago, versão `oraculo`, por `rubricas_por_dia`. Essa escrita fica em savepoint próprio. (`app/ponto/services/fechamento.py:1505-1558`)
-
-O censo textual de `reler` encontrou chamadas de teste. Sua sobrevivência como parte do sucessor declarado precisa ser conferida antes da baixa L-111. Chamadores dinâmicos [nao verificado]. (`app/ponto/calculador/periodo.py:537,755,762`, `app/ponto/tests/test_o280_bateria_da_lei.py:3744-3780`)
-
-### 2.3. Desenho
-
-**Contrato final da função sobrevivente:** `minutos_do_oraculo(*, pares) → Veredito | None`. Cada par contém entrada, saída e dia julgado, admitindo a quarta posição que identifica a pausa de borda. Enquanto a APOSENTA estiver pendente, o ramo legado conserva sua entrada atual e o ramo de pares já exige o dia. (`app/ponto/calculador/nucleo.py:42,110-159`, `app/docs/PROMPTS.md:3766`)
-
-- O chamador passa o dia publicado pelo motor. O núcleo permanece puro e faz a aritmética dos segmentos. (`app/ponto/calculador/alimentacao.py:87-102,145-175`)
-- Par sem dia produz ausência de resposta para o cálculo que depender dele. Lista efetivamente vazia continua representando ausência conhecida de segmentos. (`app/docs/PROMPTS.md:3700`, `app/ponto/calculador/alimentacao.py:92-96,109-114`)
-- A alimentação já conta `sem_dia_da_jornada`, porém descarta o período. O desenho exige que esse contador impeça tratar as rubricas restantes como uma apuração completa da competência. A sombra deve declarar a recusa pela porta existente. (`app/ponto/calculador/alimentacao.py:92-96,518-545`, `app/ponto/services/fechamento.py:1545-1558`)
-- Se `periodo_do_dia` sobreviver, a ausência do dia deve ser tratada antes dos acessos com default zero aos mapas de minutos. (`app/ponto/calculador/periodo.py:347-356`)
-
-**Cuidado no DIFF:** hoje o mapa de identidades é reindexado pelo instante da entrada. Isso permite colisão entre períodos distintos. A leitura primária deve conservar `id(p)`. A recuperação diagnóstica existente por PK e concordância das marcas pode transportar uma resposta efetivamente dada por `dia_das_batidas`, mantendo a declaração de erro do mapa do motor. (`app/ponto/management/commands/diff_calculador.py:216-250,263-299`, `app/ponto/turnos.py:3043-3054`)
-
-**L-111:** morrem `_e.date()` e o contrato de pares de dois elementos. A aritmética permanece enquanto os leitores do calculador sobrevivente a utilizarem. (`app/ponto/calculador/nucleo.py:134-159`, `app/docs/LEIS.md:139`)
-
-### 2.4. Testes que exigem ou sustentam o contrato atual [nao verificado]
-
-| Teste | Decisão | [nao verificado]
-|---|---|
-| `app/ponto/tests/test_e6_oraculo_julga_impar.py:151-170` | Preservar 667 minutos trabalhados e 60 de pausa no dia 22/09. |
-| Mesmo arquivo, `:172-185` | Inverter a exigência de divisão pela data civil. Exigir desconhecimento quando faltar o dia. |
-| Mesmo arquivo, `:187-192` | Inverter a exigência de aceitar pares de dois elementos. |
-| Mesmo arquivo, `:195-202` | Preservar a condição de aberto atribuída à jornada anterior. |
-| `app/ponto/tests/test_calculador_regras.py:157-189` | Fornecer dia explícito aos pares fechado e aberto. Preservar a aritmética. Retirar a comparação com o ramo por sequência na APOSENTA. |
-| `app/ponto/tests/test_e6_turno_nao_cresce_sem_fim.py:157-170` | Preservar ordenação, 540 minutos trabalhados, 60 de pausa e 600 de envelope. |
-| `app/ponto/tests/test_s5b_porta_unica.py:108-135` | Adaptar o selo à assinatura estrita, conservando a proibição de pareamento próprio. |
-| `app/ponto/tests/test_instrumentos_dia_do_turno.py:114-166` | Preservar a origem do dia, a recuperação pelo juiz e a declaração de ausência. |
-| `app/ponto/tests/test_ramo2b_c2t_escopo.py:40,75`, `app/ponto/tests/test_ramo2b_c2u_escopo.py:53`, `app/ponto/tests/test_ramo2b_c2h_saida.py:275-284`, `app/ponto/tests/test_ramo2b_c2_base_da_he.py:498-516` | Preservar os contratos de segmentos, pausa de borda e base da HE recebidos do comboio. |
-
-### 2.5. REDs pela regra
-
-| Cadastro e batidas | Resposta esperada | Mutante |
-|---|---|---|
-| Jornada noturna D 18:53–D+1 07:00, pausa 01:00–02:00. E18:53, S01:00, E02:00, S07:00. | D recebe 667 minutos trabalhados e 60 de pausa. | Usar o dia civil de cada segmento, produzindo 367 e 300 em dias diferentes. |
-| Cadastro D 23:50–D+1 07:50. E00:02/S07:50 em D+1. | D recebe 468 minutos. | Usar a data civil da entrada mesmo quando o juiz entregou D. |
-| Mesmo plantão, período sem mapa e sem recuperação de identidade pelo juiz. | Dia desconhecido, apuração incompleta declarada. | Chave civil, chave `"None"`, descarte silencioso ou zero afirmado. |
-| Pausa de borda reconhecida, transportada pela quarta posição do segmento. | Pausa e envelope recebem seus minutos conforme a resposta do motor. | Perder a quarta posição e somar a pausa como trabalho. |
-
-Fundamentos dos casos em `app/docs/LEIS.md:79-82,119`, `app/ponto/tests/test_e6_oraculo_julga_impar.py:151-202`, `app/ponto/tests/test_instrumentos_dia_do_turno.py:137-166`, `app/ponto/calculador/nucleo.py:141-159`, `app/ponto/tests/test_ramo2b_c2h_saida.py:275-284`. Execução dos REDs e mutantes [nao verificado].
-
-### 2.6. Dinheiro e sombra
-
-A atribuição civil pode deslocar trabalho para folga, perder a pausa entre segmentos e mudar a base diária de HE e demais rubricas. Há relatos históricos no próprio código de −952,38 h de trabalhadas por omissão do dia e de +1.035,67 h de folga trabalhada no padrão 12x36. A ocorrência atual desses números [nao verificado]. (`app/ponto/calculador/nucleo.py:78-82,123-132`)
-
-Medir na sombra, por competência, colaborador, dia e rubrica:
-
-- Pares sem dia, minutos sem atribuição e competências incompletas.
-- Rubricas da apuração integral e da base da HE.
-- Comparação com mapa completo antes/depois e identificação das divergências produzidas por falta de cobertura.
-
-Os instrumentos existentes já contam períodos e minutos sem dia e discriminam parcelas cegas na comparação com o gravado. (`app/ponto/management/commands/diff_calculador.py:265-299,553-578,614-633`)
-
-### 2.7. Arquivos e conflito
-
-Arquivos previstos:
-
-- `app/ponto/calculador/nucleo.py:110-159`
-- `app/ponto/calculador/alimentacao.py:87-175,518-545`
-- `app/ponto/management/commands/diff_calculador.py:216-299,321-351,448`
-- `app/ponto/services/fechamento.py:1509-1558`
-- `app/ponto/calculador/periodo.py:334-356`, condicionado à sobrevivência da releitura.
-- Testes enumerados e as duas catracas. [nao verificado]
-
-MOTOR-LE-O-TURNO fornece o dia publicado, e INTERVALO-PRE-ASSINALADO-CONTRATO altera a geometria de pausa que os segmentos transportam. A construção deve partir da árvore posterior ao comboio e conferir ambos os contratos. (`app/docs/BACKLOG.md:2552,2922`, `app/docs/CORTES.md:827-831`)
-
----
-
-## 3. Sítio 6 — dia do agrupamento por sequência
-
-### 3.1. Pergunta e autoridade
-
-O ramo reconstrói grupos por gaps de 8/14 horas, teto de 14 horas e, quando fornecido, envelope. Depois escolhe o dia de cada grupo pela primeira marca civil. Também pareia por posição par/ímpar. (`app/ponto/calculador/nucleo.py:163-258`)
-
-A pergunta em `:241` é de jornada. O resultado alimenta minutos, horas, envelope e paridade daquele dia. A classificação J é correta. (`app/ponto/calculador/nucleo.py:241-258`, `app/ponto/tests/test_contract_no_batida_date.py:255`)
-
-A entrada desse ramo contém timestamps. A identidade das batidas foi descartada antes da chamada ao núcleo. O juiz disponível responde por PK, colaborador e histórico apurável. (`app/ponto/management/commands/e6_oraculo.py:149-154`, `app/ponto/turnos.py:3027-3061`)
-
-### 3.2. Chamadores e leitores sobreviventes
-
-Há dois chamadores diretos do ramo por sequência encontrados.
-
-| Chamador | Informação em mãos |
-|---|---|
-| `InsumosDoDono.__init__` | Colaborador, intervalo, histórico de batidas consultado e eventualmente espelho. A consulta conserva somente timestamps na chamada ao núcleo. (`app/ponto/management/commands/e6_oraculo.py:128-154`) |
-| `diff_calculador.Command.handle`, caminho sem `--pares-da-autoridade` | Colaborador, resultado, batidas identificadas e mapa disponíveis. Escolhe `_pares=None`. (`app/ponto/management/commands/diff_calculador.py:216-250,321-361,448`) |
-
-O primeiro continua sendo usado pelos seguintes leitores:
-
-| Leitor | Insumos disponíveis |
-|---|---|
-| Comando `e6_oraculo` | Colaborador e espelho da própria medição. (`app/ponto/management/commands/e6_oraculo.py:327-330`) |
-| Cadastro × Realidade, três construções | Colaborador, competência, cadastro carregado e, conforme o ramo, CXR lavrada. (`app/escala/services/cadastro_realidade.py:240,592,1338`) |
-| Teto na lista | Colaborador e competência. (`app/ponto/services/teto_na_lista.py:67-83`) |
-| CXR na lista | Colaborador e espelho já apurado. (`app/ponto/services/cxr_na_lista.py:99-102`) |
-| Censo de fase | Colaborador por PK e dias de fase já julgados. (`app/ponto/management/commands/censo_fase_12x36.py:281-300`) |
-| Férias com batida | Colaborador, competência e CXR lavrada, com `sem_motor=True`. (`app/ferias/management/commands/listar_ferias_com_batida.py:53`) |
-| Pautas discordantes | Colaborador, intervalo e horas fornecidas pelo carregador. (`app/ponto/management/commands/pautas_discordantes.py:70-102`) |
-
-Há ainda leitores diretos do juiz de propriedade da divergência, independente da reconstrução do E6, em `app/escala/services/previsto_cego.py:155` e `app/folha/portas_retencao.py:378`. Seu contrato pertence à L-099. (`app/docs/LEIS.md:124`)
-
-### 3.3. Desenho e ordem da retirada
-
-**O sítio 6 morre com a APOSENTA-ORACULO.** O aval retira o E6 completo como critério e autoriza sua liquidação em pouso próprio, com conferência de todos os leitores. (`app/docs/PROMPTS.md:3766`)
-
-A ordem executável é:
-
-1. Pousar MOTOR-LE-O-TURNO e INTERVALO-PRE-ASSINALADO-CONTRATO em comboio. (`app/docs/CORTES.md:827-831`)
-2. Cumprir a espera adicional da TOLERANCIA-SEM-LEITOR, expressamente registrada para a retirada do E6. A PAR encerrou sem pouso. (`app/docs/BACKLOG.md:2924`)
-3. Migrar `InsumosDoDono` para conservar as PKs das batidas apuráveis e carregar em lote o mapa do juiz. Aproveitar os turnos do mesmo carregamento quando necessários. (`app/ponto/turnos.py:3027-3061,3295-3383`)
-4. Alimentar `dono_da_divergencia` com as marcas do dia julgado, preservando seus critérios de precedência. Preservar os caminhos que leem CXR lavrada sem chamar o motor por request. (`app/ponto/management/commands/e6_oraculo.py:98-110,138-195`)
-5. Tornar obrigatório no DIFF o caminho dos segmentos da autoridade, retirando a escolha por sequência. (`app/ponto/management/commands/diff_calculador.py:321-361,448`)
-6. Apagar o ramo legado de `minutos_do_oraculo`, seus testes exclusivos e registros nas catracas, no mesmo pouso da retirada. (`app/ponto/calculador/nucleo.py:161-258`, `app/docs/LEIS.md:139`, `app/docs/PROMPTS.md:3766`)
-
-Se a TOLERANCIA ainda estiver pendente após o comboio, os sítios 5 e 11 podem avançar. O sítio 6 continua registrado como dívida até sua retirada efetiva. (`app/docs/CORTES.md:771-774,830`, `app/docs/BACKLOG.md:2924`)
-
-**Contrato sobrevivente:** manter a soma dos pares julgados descrita no sítio 5. Morrerão a entrada `ts` pelo caminho de sequência, `envelopes` como instrumento desse caminho e os componentes de `Veredito` que perderem seus leitores produtivos. Os leitores encontrados da soma usam minutos, pausas e envelope. (`app/ponto/calculador/nucleo.py:28-42`, `app/ponto/calculador/periodo.py:350-353`, `app/ponto/calculador/alimentacao.py:601-603`)
-
-Sem dia atribuído pelo juiz, o carregador declara falta de cobertura. A lista vazia de marcas tem significado próprio para `dono_da_divergencia`, portanto empregá-la para uma cobertura desconhecida poderia fabricar o dono ESTRUTURA. (`app/ponto/management/commands/e6_oraculo.py:72-75,98-110`)
-
-### 3.4. Testes antigos [nao verificado]
-
-| Teste | Decisão na APOSENTA | [nao verificado]
-|---|---|
-| `app/ponto/tests/test_e6_oraculo_julga_impar.py:44-107` | Retirar os testes exclusivos da sequência. Transportar os casos decididos para a bateria do motor real. |
-| `app/ponto/tests/test_e6_turno_nao_cresce_sem_fim.py:72-109,148,178` | Retirar os controles exclusivos dos cortes e da sequência. Preservar a aritmética dos pares julgados em `:157-170`. |
-| `app/ponto/tests/test_e6_oraculo_le_a_retratacao.py:34-46` | Retirar a testemunha E6 e preservar a exclusão de retratadas pelo juiz existente. |
-| `app/ponto/tests/test_calculador_regras.py:261-305` | Retirar os casos exclusivos do envelope e pareamento próprios. Conservar casos de cálculo com insumos julgados. |
-| `app/ponto/tests/test_e6_janela_declarada_nao_e_divergencia.py:90-115` | Retirar o comparador E6 sem leitor. Preservar seus testes da L-099 em `:126-177`. |
-| `app/ponto/tests/test_e6_nao_lavrado_nao_e_zero.py:35-65` | Retirar junto da função exclusiva do comando. Conservar o contrato de ausência versus zero nos leitores vivos. |
-| `app/ponto/tests/test_chamador_do_calculador_aplica_a_janela.py:169-175` | Inverter a aceitação de chamada sem pares da autoridade. |
-| `app/ponto/tests/test_instrumentos_dia_do_turno.py:87-100,114-183` | Adaptar o DIFF para conferir os valores e o dia mesmo quando a divergência desaparecer. |
-| `app/ponto/tests/test_o320_pauta_dos_discordantes.py:191-198,255-282`, `app/ponto/tests/test_cxr_tela_le_o_motor.py:239-320,411-431`, `app/ponto/tests/test_col129_teto_vira_lista.py:98-117`, `app/ponto/tests/test_dono_le_a_tela.py:26-59` | Preservar as decisões dos leitores sobreviventes, economia de chamadas e leitura da lavra. |
-
-Os casos do E6 só migram como gabarito quando decididos pela regra, conforme o aval da retirada. (`app/docs/PROMPTS.md:3766`)
-
-### 3.5. REDs pela regra
-
-| Cadastro e batidas | Resposta esperada | Mutante |
-|---|---|---|
-| Dois plantões cadastrados 23:50–07:50. E/S em D+1 00:02–07:50 e D+2 00:10–07:50. | D = 468 min, D+1 = 460 min, D+2 = 0 min trabalhados. | Chavear pela primeira marca civil de cada grupo. |
-| Plantão cadastrado até 21:00, marcas 12:38, 17:00 e 21:00, juiz entrega o par 12:38–21:00. | 502 minutos do par julgado. | Reintroduzir pareamento por sequência e afirmar 262 minutos. |
-| Plantão que cruza meia-noite, marca retratada e PK sem resposta. | Devem permanecer distintas a marca excluída, a marca atribuída e a ausência de julgamento. | Usar timestamp como identidade, incluir retratada ou inventar dia. |
-| Jornada com paridade conhecida e cadastro que descreve o dia, acompanhada de outro recorte sem cobertura. | A decisão conhecida segue pela L-099. O recorte que depende das marcas desconhecidas fica sem resposta. | Usar lista vazia para classificar automaticamente como ESTRUTURA. |
-
-Fundamentos em `app/ponto/tests/test_instrumentos_dia_do_turno.py:137-166`, `app/ponto/calculador/nucleo.py:64-76`, `app/docs/LEIS.md:76,119,124`, `app/ponto/management/commands/e6_oraculo.py:61-110`. Execução [nao verificado].
-
-### 3.6. Dinheiro e sombra
-
-O ramo de sequência alimenta diretamente diagnóstico e classificação. O efeito indireto alcança as listas de correção cadastral, teto, fase e pautas do DP. (`app/ponto/management/commands/e6_oraculo.py:150-154,182-195`, `app/ponto/services/cxr_na_lista.py:99-102,142`, `app/ponto/services/teto_na_lista.py:72-83`, `app/ponto/management/commands/pautas_discordantes.py:113-134`)
-
-A medida de impacto deve mostrar, nas competências 10, 11 e 12:
-
-- Valores por dia-colaborador e rubrica pelo caminho da autoridade.
-- Períodos e minutos sem atribuição.
-- Mudanças de dono da divergência e de composição das listas, com falta de cobertura discriminada.
-- Comparação dos valores do escritor real antes/depois da retirada.
-
-O DIFF existente dispõe dos contadores de cobertura e rubricas por dia. A certificação passa pela bateria da regra após a retirada do E6. (`app/ponto/management/commands/diff_calculador.py:263-299,563-633`, `app/docs/PROMPTS.md:3766`)
-
-### 3.7. Arquivos e conflito
-
-O recorte de código da retirada envolve:
-
-- `app/ponto/calculador/nucleo.py:161-258`
-- `app/ponto/management/commands/diff_calculador.py:321-361,448`
-- `app/ponto/management/commands/e6_oraculo.py:53-195,327-403`
-- Os chamadores sobreviventes enumerados em 3.2, para migração ou preservação do contrato.
-- Registros do E6 em `app/config/crons.py:1143-1163`, `app/core/placar_estrutural.py:121-136`, `app/core/espelho_verdade.py:181-191`, sujeitos ao censo integral da APOSENTA.
-- Testes enumerados e ambas as catracas. [nao verificado]
-
-A obrigação de conferir os leitores externos ao recorte está expressa no aval da APOSENTA. A extensão completa dessa retirada, incluindo consumidores externos do CSV, permanece [nao verificado]. (`app/docs/PROMPTS.md:3766`, `app/ponto/management/commands/e6_oraculo.py:447-450`)
-
----
-
-## 4. Sítio 11 — dia do período recebido pela lavratura
-
-### 4.1. Pergunta e autoridade
-
-`_dia_de` responde a qual dia a lavratura deve apropriar o período. O mapa por identidade fornece a resposta. Na sua ausência, a função deriva uma nova chave pela entrada civil. (`app/ponto/services/dia_pago.py:109-132`)
-
-**Achado:** a justificativa histórica menciona `retratar_exportada`. A implementação atual dessa porta lê grade, linhas já lavradas e ajustes gravados. Ela dispensa `_dia_de`. (`app/ponto/services/dia_pago.py:123-125,440-464,49
-
-[truncado em 20000 de 35315 caracteres]
-
-_4964 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4965 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
