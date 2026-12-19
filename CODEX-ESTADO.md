@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:11** · publicado em **19/12/2026 02:12** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:13** · publicado em **19/12/2026 02:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:13 · sessao fb55cec87e05 · REGISTRO-LIMPO · leitura · origem=Code
+
+RESUMO: achado 26 | proximo: MEDIR por causa | onde: app/docs/CORTES.md:724
+
+**Critério aplicado.** As 26 dívidas têm causa ESTRUTURA nos sítios examinados. Nenhuma dispõe de medida causal completa nos termos da FOLHA-ESTRATIFICA. A distinção entre causa de cadastro, batida e estrutura segue `app/docs/LEIS.md:124` e `app/docs/CORTES.md:724`.
+
+A quarta pergunta está respondida na coluna **cabe na origem**, utilizando os padrões documentados em `app/docs/PLANO-PADROES.md:49-60` e `app/docs/GLOSSARIO.md:11-20`. Disponibilidade de peças comerciais prontas [nao verificado].
+
+### Peneira
+
+| BACKLOG linha | obra | ja faz | colabs | minutos | exportada errada | cabe na origem | destino | obra dona | prova |
+|---|---|---|---|---|---|---|---|---|---|
+| 1917 | ESMERIL-7-ACHADOS | ESTRUTURA. Sete funções permanecem sem chamador de produção. L-111 mantém a dívida viva. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, aposentadoria no marco das famílias. Peça: análise estática de referências. | MEDIR | ESMERIL de ausência e folha | `app/ponto/services/vigia_ausencia.py:246`, `app/ponto/services/ausencia.py:1290`, `app/ponto/catalogo/ausencias.py:208`, `app/folha/export.py:201`, `app/folha/porta_export.py:873`, `app/ponto/services/fechamento.py:1927`, `app/folha/retrato_folha.py:1512`, `app/docs/LEIS.md:139` |
+| 1939 | DESCARTADAS-SEM-LEITOR | ESTRUTURA. Juízo da hora existe. Contador permanece sem leitor. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, contador existente no placar ou aposentadoria pela L-111. Peça: contador de observabilidade. | MEDIR | ESMERIL-PENDENTE, batida | `app/api/hora_do_aparelho.py:124-184`, `bin/esmeril_batida_censo_de_hoje.txt:15` |
+| 1954 | FICHA-LE-O-CARIMBO | ESTRUTURA. Juíza existe, ficha omite a célula. Teto atual do teste é 92. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, alimentar a juíza no leitor. Peça: fonte única. | MEDIR | CASA-ESCALA-E4 | `app/colaboradores/services/ficha.py:125-129`, `app/escala/alimentacao.py:240-298`, `app/core/tests/test_selo_performance.py:146-153` |
+| 1957 | DOIS-DESTINOS-NA-LINHA | ESTRUTURA. Dois propositores ainda independentes. | 2 no smoke de 25/10, BACKLOG:1957. Frota [nao verificado] | [nao verificado] | [nao verificado] | Sim, fonte única do destino na lista existente. | MEDIR | TERMOMETRO-VIRA-LISTA | `app/escala/services/regua_na_lista.py:38`, `app/ponto/services/esmeril_espelho.py:243`, `app/escala/services/cadastro_realidade.py:1061-1088` |
+| 1962 | GERAR-DIAGRAMA-ESCREVE-NA-ARVORE-VIVA | ESTRUTURA de instrumento. Atalho fixa o container vivo e selo recomenda o atalho. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, contexto de execução da cópia. Peça: execução isolada. | MEDIR | ESMERIL-DO-MARCO | `bin/gerar_diagrama.py:15-16`, `app/core/tests/test_selo_diagrama_do_codigo.py:44-47`, `app/core/management/commands/gerar_diagrama.py:911-941` |
+| 1975 | V-FASE-FILA-MIUDOS | ESTRUTURA. Fio mostra primeira proposta. Flag C10 pode envelhecer, mas a porta atualmente oferece Plano de Folgas. Substring, C9 e pré-filtro incompleto persistem. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, leitores da lavra e insumos completos do juiz existente. Peça: CQRS e fonte única. | MEDIR | V-FASE-DONO-AS-OF | `app/chamados/services/proposta_no_fio.py:59-70`, `app/escala/services/cadastro_realidade.py:431-443,480-489,1098-1105`, `app/escala/tests/test_o261_v_fase_na_lista.py:205-208`, `app/ponto/management/commands/pautas_discordantes.py:86-104`. Declaração do censo em JUIZES.md [nao verificado] |
+| 2055 | TRAVAS-SEM-MEMORIA | ESTRUTURA de instrumento. T1 confere formato do motivo, sem conferir PRONTO. T2 continua registrado. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, guarda existente e identidade da cópia publicada. Peça: controle de entrada de CI. | MEDIR | TRAVAS-SEM-MEMORIA | `bin/suite.sh:331-345`, `bin/tests/test_suite_motivo.sh:104`, `bin/relato.sh:232-245`, `app/docs/BACKLOG.md:2060` |
+| 2074 | R1-E6PLACAR-2O-NUMERO | ESTRUTURA de publicação. Ainda publica segundo número abaixo do R1. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, publicador lê fonte única. | MEDIR | R1-REMEDE | `bin/gerar_estado.py:146,166-175`, `app/core/espelho_verdade.py:181-185` |
+| 2075 | R1-ROTULOS-FILA | ESTRUTURA. Rótulo dos excluídos corrigido. Máximo da glob, PRODUCAO/SOMBRA e selo sem confronto de valores persistem. Cabeçalho VERBATIM [nao verificado]. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, procedência e rótulo na fonte. Peça: fonte única e selo. | MEDIR | R1-REMEDE | `app/core/espelho_verdade.py:189`, `bin/gerar_estado.py:48-57`, `app/core/placar_estrutural.py:120-133`, `app/core/tests/test_r1_termometro_uma_medicao.py:48-71` |
+| 2087 | BATERIA-DINHEIRO | ESTRUTURA de certificação. Bateria parcial declarada, uma família coberta. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, casos já existentes nas matrizes das famílias. Peça: testes por cenários. | MEDIR | BATERIA-DINHEIRO | `app/core/placar_estrutural.py:74-114`, `app/docs/LEIS.md:159` |
+| 2100 | O169-ATA-VAZIA-FOLGA | ESTRUTURA de teste. **Já faz a regra**. Falta a combinação folga e ata vazia no teste. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, caso combinado no teste existente. Peça: teste de regressão. | MEDIR | O169 | `app/ponto/services/cluster_espurio.py:27-32`, `app/chamados/juizes.py:507-522`, `app/ponto/tests/test_o169_cluster_nao_fecha_por_idade.py:86-111` |
+| 2102 | O169-LIMIAR-15-DUPLO | ESTRUTURA. Mesmo limiar, duas representações temporais e dois caminhos. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, fonte existente da razão da sobra. Peça: fonte única. | MEDIR | O169 / RAZAO-DA-SOBRA | `app/escala/orfa_classe.py:16-24,78-89`, `app/ponto/services/cluster_espurio.py:33-39` |
+| 2110 | PAUTA-08-FILA-OPUS | ESTRUTURA. Reversão pula pauta feita individualmente. Autor criado fora do atomic. Janela pk-morto declarada. Docstring atual distingue PAGO e DEVIDO. Conflito entre as duas linhas de LEIS [nao verificado]. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, reversão do agregado na porta existente. Peça: atomicidade transacional. | MEDIR | H12H06-B-PAUTA-08 | `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:6-12,197-198,225-228,283-293`, `app/pautas/services.py:304-319`, `app/docs/LEIS.md:125,177` |
+| 2126 | PORTA-CONFERE-TRAVA-C3 | ESTRUTURA. Recusa da resposta sem veredito já existe. Pode interromper o lote antes da pauta. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, na porta sob a própria trava. Peça: revalidação transacional. | MEDIR | PORTA-CONFERE-TRAVA | `app/chamados/models.py:2274-2293`, `app/chamados/services/competencia_trancada.py:221-237` |
+| 2128 | A-TELA-V18-FILA | ESTRUTURA. Protestos contados em memória, semântica DRY e unidade dia-colab declaradas. `finally` pode mascarar exceção. Dedupe/K6 e mutantes faltantes [nao verificado]. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, no cartório e testes existentes. Peça: consistência transacional e selo. | MEDIR | A-TELA-DO-DIA-LE-UM-JUIZ | `app/ponto/services/cartorio.py:1199-1224,2458-2503`, `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:342-372` |
+| 2133 | RAIZ-DA-DISPUTA-REAGE-A-REGEN | ESTRUTURA. Reconciliador seleciona célula sem acusação. Juiz considera acusação do dia inteiro. | 66 perguntas, 26 na comp. 11, medida de 03/12. Colabs [nao verificado] | [nao verificado] | [nao verificado] | Sim, reavaliar fundamento do episódio pela autoridade existente após regen. Peça: reconciliação level-triggered. | MEDIR | RAIZ-DA-DISPUTA-REAGE-A-REGEN | `app/chamados/reconciliador.py:798-829`, `app/chamados/juizes.py:1684-1691`, `app/docs/BACKLOG.md:2896` |
+| 2134 | FIO-E0-V4-CARTAO-DIZ-O-FATO | ESTRUTURA. Guarda identidade e motivo, porém recalcula marco esperado. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, acervo no nascimento da pergunta. Peça: snapshot imutável. | MEDIR | FIO-E0-V4 | `app/chamados/models.py:3020-3049,3674-3687`, `app/chamados/juizes.py:2128-2150,2317-2323` |
+| 2138 | SEGREDO-ARGV-VIGIA | ESTRUTURA de instrumento. Reteste ainda passa senha pelo argv. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, peça já existente `teste_envfile`. | MEDIR | SEGREDO-ARGV-VIGIA | `app/core/esteira_vigia.py:750-756`, `bin/recursos.sh:105-117` |
+| 2140 | VIGIA-IDS-EM-SH | ESTRUTURA de instrumento. IDs lidos do log entram em comando de shell. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, argumentos separados na chamada existente. | MEDIR | SEGREDO-ARGV-VIGIA / VIGIA-IDS-EM-SH | `app/core/esteira_vigia.py:740,750-764` |
+| 2144 | A4-FILA-DO-OPUS | ESTRUTURA. ESPERA cobre estados atuais. Falta guarda contra estado novo. Histórico corrigido. API oferece anexo que a porta de férias recusa. | 12 pessoas em 21 lançamentos na medida do histórico, 17/12. Alcance restante [nao verificado] | [nao verificado] | [nao verificado] | Sim, mapa de estados e capacidade da porta na origem. Peça: máquina de estados e fonte única. | MEDIR | A4-ESPELHO-AUSENCIA-ABERTA | `app/ponto/services/dia_decidido.py:144-149,476-479,668-674`, `app/ponto/services/ausencia.py:1030,1149-1164`, `app/api/views.py:1021-1041`, `app/docs/BACKLOG.md:2145` |
+| 2146 | A4-FILA-TEXTO | ESTRUTURA. Crachá usa `get_status_display`, enquanto palavra do dia lê ESPERA. Grafia permanece nas fontes. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, apresentação lê uma fonte e corrige a grafia nela. | MEDIR | A4-ESPELHO-AUSENCIA-ABERTA | `app/templates/ponto/espelho.html:206`, `app/ponto/models.py:707`, `app/ponto/services/dia_decidido.py:148,476-479` |
+| 2162 | MESA-BOTOES-CEGOS-SEM-TRATADOR | ESTRUTURA. Dois botões sem despacho correspondente. Teste altera e apaga diretamente. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, despacho existente da ação. Peça: teste de integração da porta. | MEDIR | MESA-BOTOES-CEGOS-SEM-TRATADOR | `app/templates/chamados/partials/modal_fio.html:188-205`, `app/chamados/services/fio.py:818-825,1019`, `app/chamados/tests/test_corrigir_pergunta_cega.py:61,67` |
+| 2171 | MATERIALIZACAO-HORA-FALTOU-APLICADA | ESTRUTURA. Testemunha da tela retorna aplicada pelo carimbo. Juiz real exige testemunha externa. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, estado de aplicação lê veredito real. Peça: fonte única. | MEDIR | MATERIALIZACAO-HORA-FALTOU-APLICADA | `app/chamados/services/materializacao.py:968-994`, `app/chamados/juizes.py:743-765`, `app/chamados/models.py:3187-3204` |
+| 2173 | VIGIA-DO-TMUX | ESTRUTURA de instrumento. Empurrão fixo permanece. **Congelamento declarado**, com instalação revogada. | [nao verificado] | [nao verificado] | [nao verificado] | Conduta já declarada no corte. Peça: supervisão de processo e deduplicação. | MEDIR | VIGIA-DO-TMUX | `bin/keepalive.sh:4-8`, `app/docs/CORTES.md:676,684` |
+| 2202 | WATCHDOG-NOS-LANCADORES | ESTRUTURA de instrumento. Régua e pre-push ainda lançam por caminhos próprios. Cobertura efetiva por watchdog [nao verificado]. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, nos lançadores existentes. Peça: watchdog de processo. | MEDIR | SUITE-OOM-FAIL-FAST-V2 | `bin/regua.sh:165-169`, `bin/pre-push.sh:142-146`, `bin/suite.sh:886-920` |
+| 2208 | SIMPLIFICA-FILA-OPUS | ESTRUTURA de instrumento. Certificação depende do job; lançador externo [nao verificado]. Imagem e árvore já são passadas, árvore medida duas vezes antes do run, resíduos filtrados. B3 declara escopo no merge. Certificador lê LABELS e recibo. Reprodução do rc 3 e primeira suite pós-pouso [nao verificado]. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, fronteiras existentes da suite, certificador e B3. Peça: proveniência do artefato de CI. | MEDIR | SIMPLIFICA-V3 | `bin/suite.sh:119-179,775-792,876-892`, `app/core/tests/test_ambiente_do_run.py:44-55`, `bin/disjuntor.py:2472-2485,2573-2577`, `bin/pista_certifica.sh:73-111`, `bin/hook_stop_fila1.py:6-12` |
+
+### Dívidas com causa comum
+
+- **1917 e 1939** — sítios sem consumidor de produção. Dona ESMERIL, no marco da família correspondente, pela L-111. `app/docs/BACKLOG.md:1917,1939`, `app/docs/LEIS.md:139`.
+- **2074 e 2075** — publicação e procedência da medida R1. Dona **R1-REMEDE**. `bin/gerar_estado.py:48-57,166-175`.
+- **2138 e 2140** — mesma função de lançamento do reteste. Dona **SEGREDO-ARGV-VIGIA**, agrupando o ajuste de argumentos registrado em VIGIA-IDS-EM-SH. `app/core/esteira_vigia.py:750-764`.
+- **2144 e 2146** — apresentação da ausência aberta por fontes distintas. Dona **A4-ESPELHO-AUSENCIA-ABERTA**. `app/ponto/services/dia_decidido.py:148,479`, `app/templates/ponto/espelho.html:206`.
+
+### Sondas necessárias
+
+Universo comum de produto — todos os colaboradores e dias das competências 12/2026 e 11/2026, pela janela da empresa e incluindo competências exportadas atingidas pelos laudos, sempre com repetição na anterior. Confrontar o filtro causal com a resposta real no universo inteiro, exigindo falso positivo e falso negativo zero. `app/folha/export.py:47,668`, `app/docs/CORTES.md:724`.
+
+Para minutos e exportações, utilizar `recalcular_fechamento_mes(somente_leitura=True, retornar_objeto=True, calcular_devido=True)` na sombra e confrontar com `valores_do_gravado`, `classificar_export` e `montar_linhas_export`, por competência, colaborador e rubrica. `app/ponto/services/fechamento.py:648-675`, `app/ponto/portas/regen_exportada.py:77`, `app/folha/export.py:802,879`.
+
+| Dívidas | Sonda |
+|---|---|
+| 1917, 1962, 2055, 2138, 2140, 2173, 2202, 2208 | **Instrumentos, sombra.** Censo dos sete sítios e das entradas reais de execução. Exercitar contexto da cópia, PRONTO, identidade do aval, argumentos, estados do vigia, watchdog e certificação. Contar chamadores, execuções indevidas, recusas, interrupções e divergências de identidade por período. Efeito indireto em colabs, minutos e competências [nao verificado]. `bin/gerar_diagrama.py:15`, `bin/suite.sh:331-345,886-920`, `app/core/esteira_vigia.py:750`, `bin/pista_certifica.sh:73-111`. |
+| 1939 | **Batidas, leitura de produção.** Universo integral de batidas por competência, `descartadas(qs)` por colaborador, separar timestamp ausente e descarte real, contar colabs e batidas descartadas. Consequência financeira pelo motor na sombra. `app/api/hora_do_aparelho.py:124-184`. |
+| 1954, 1957, 1975 | **Cadastro, vínculos e realidade, leitura de produção.** Comparar `vinculo_do_dia` com e sem célula, `sugerir_destino` com propositor da lista, propostas disponíveis com exibidas no fio, aplicabilidade lavrada com piso vigente, corte de C9 e pré-filtro de pautas com insumos completos do juiz. Contar cada divergência causal, colabs únicos e dias. Dinheiro na sombra. `app/escala/alimentacao.py:240`, `app/escala/regua_defesa.py:238`, `app/escala/services/propositor.py:382`, `app/chamados/services/proposta_no_fio.py:59`, `app/ponto/management/commands/e6_oraculo.py:53`. |
+| 2074, 2075, 2087 | **R1 e bateria, sombra.** Comparar publicação com a fonte efetivamente citada, número, data, origem e classificações; rodar os cenários existentes das quatro famílias e identificar cobertura faltante. Cruzar classes estruturais descobertas com o oráculo real e medir rubricas. `bin/gerar_estado.py:32,128`, `app/core/placar_estrutural.py:74-133`, `app/ponto/management/commands/e6_oraculo.py:53`. |
+| 2100, 2102 | **Clusters, leitura de produção e teste na sombra.** Aplicar `_leitura_da_celula` e `razao_da_sobra` às mesmas ocorrências de toda a competência. Filtrar folga sem ata e discrepâncias da assinatura atribuíveis ao limiar, incluindo virada e segundos. Contar chamados, dias e colabs, e apurar dinheiro caso haja alteração. `app/ponto/services/cluster_espurio.py:15-39`, `app/escala/orfa_classe.py:78-89`. |
+| 2110, 2126, 2128, 2133, 2134, 2162, 2171 | **Células, perguntas, disputas e pautas, universo compartilhado.** Ler todo o acervo das competências. Filtrar filhas de cabeça feita, respostas reaparecidas sob trava, protestos/releituras inconsistentes, pergunta sobrevivente sem fundamento do episódio, marco alterado após nascimento, pergunta cega com ação sem despacho e aplicada sem testemunha. Contar colabs, perguntas, dias, pautas e indeterminados. Reversão, concorrência, regen, POST e motor exclusivamente na sombra. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-144,283-293`, `app/chamados/services/competencia_trancada.py:221-237`, `app/ponto/services/cartorio.py:1006,2397`, `app/chamados/juizes.py:756,974,1042,2176`, `app/chamados/services/materializacao.py:968`. |
+| 2144, 2146 | **Ausências, leitura de produção.** Universo inteiro de colab-dia e ausências, incluindo férias e histórico. Comparar estados de ABERTAS, ESPERA, palavra do dia, crachá e capacidade de anexar. Contar falta de chave, divergência textual, duplicidade histórica e ofertas recusadas pela porta. Replay de API na sombra. `app/ponto/services/dia_decidido.py:443-479,625-687`, `app/ponto/services/ausencia.py:1149-1164`, `app/api/views.py:1017-1041`. |
+
+### Medidas anteriores aproveitáveis
+
+- **1957** — dois casos no smoke de 25/10. `app/docs/BACKLOG.md:1957`.
+- **2133** — 66 perguntas abertas, 26 na competência 11, em 03/12 às 10h25. Fonte registrada `logs/INTERVALO-SEM-PREVISTO/fern2_sonda`. `app/docs/BACKLOG.md:2896`.
+- **2144** — 21 lançamentos de 12 pessoas no item histórico, em 17/12 às 17h15. Fonte registrada `logs/FILA-LIVRE/sonda_1712s`. `app/docs/BACKLOG.md:2145`.
+
+Para essas medidas, repetição na competência anterior, minutos, exportação errada e falsos positivos/negativos zerados permanecem [nao verificado].
+
+### Total por destino
+
+| Destino | Total |
+|---|---:|
+| CURADA | 0 |
+| AVISO | 0 |
+| LISTA AO DP | 0 |
+| FATIA DA OBRA DONA | 0 |
+| MEDIR | 26 |
+| **TOTAL** | **26** |
+
+Apliquei literalmente a regra **sem número causal admissível = MEDIR**, inclusive às dívidas de instrumentos, apresentação e cobertura de testes. As curas parciais estão identificadas na tabela. Nenhuma fatia recebe autorização por estimativa. `CLAUDE.md:233-238`, `app/docs/CORTES.md:724`.
+
+Hash Git efetivo da cópia [nao verificado].
 
 ## 19/12 02:11 · sessao f8f3f5203af4 · MOTOR-LE-O-TURNO · construtor · origem=Code
 
@@ -1210,18 +1295,4 @@ A execução futura pode usar duas cópias montadas para leitura conforme `bin/s
 
 Nenhum arquivo foi alterado e nenhuma sonda foi executada.
 
-## 19/12 02:00 · sessao 68b08f86b82f · - · - · origem=Ronald (tmux)
-
-**B1.** A herança de 241 minutos do caso 09:01 já ocorre na main perante a entrada aberta. A candidata fecha o período e passa a calcular minutos no dia financeiro anteriormente herdado. A decisão continua indexada pelo dia D+1 do pareador. `app/ponto/adaptador_motor.py:71-81`, `app/ponto/motor_calculo_v2.py:1039-1054,1719,1837,2663-2693,3044-3049`.
-
-A variante do predecessor pendente cria uma regressão de pertença: a main tem `_prev_fim=None`; a candidata materializa a saída anterior e habilita a herança de 180 minutos. Há caminho de produção sem ata. `app/ponto/turnos.py:1458-1480,1527-1547`, `app/ponto/motor_calculo_v2.py:551-579,619-624,659-686,2707`.
-
-Nenhum dos 18 pares modificados apresenta vão comprovado de até seis horas no raspado. O único caso mostrado é 879, com 180 minutos, preservado pelo D1. `x_8_medida_19_pares.txt`, `app/ponto/turnos.py:1458-1466`. A ausência de outras ocorrências na candidata atual está [nao verificado].
-
-**B2.** A perda é regressão criada pela obra. A cura mínima consiste em ampliar a carga superior do segmento em `_turnos_do_colab_puro` para cobrir o envelope existente de 26 horas após a última meia-noite do segmento, conservando o filtro por `data_turno`. O histórico já carrega todas as batidas. `app/ponto/turnos.py:390,1984-2006,3201-3268`.
-
-RED ORM com vínculo A terminando em D, B começando em D+1, E D 23:00 e S D+2 00:30, DNA 21:30–05:42, sem ata. Exigir um turno D com ambas as PKs, uma C9 de 1.530/732 minutos, nenhuma ponta perdida ou duplicada. Mutante restaura o limite D+2 00:00. O teste F atual exercita somente cópias de instâncias. `app/ponto/turnos.py:73-89,292-316,1984-2006`, `app/ponto/tests/test_col129_par_separado_pelo_teto.py:104-114`.
-
-A perda silenciosa bloqueia independentemente da contagem da frota. `CLAUDE.md:162-167`. A ocorrência na frota e execução dos REDs estão [nao verificado].
-
-_4702 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4703 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
