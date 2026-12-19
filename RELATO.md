@@ -946,6 +946,14 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:50 colhido BO-ROTULO-TERCEIRO-VOCABULARIO construtor_f4m/r.rc (01:49 rc=0): as duas fixtures curadas, mas o ruff recusa 3 vezes (B023); sem commit
 - 01:50 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: construtor_f4n (f4m + ruff) -> Codex
 - 01:50 colhido MOTOR-LE-O-TURNO volta_n1k/r.rc (01:49 rc=0): n1k 09a3073ae verde; o verificador abre pelo lancador
+- 01:51 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f6/r.rc (01:51 rc=1): controle 92 testes, 1 teste vermelho (test_col1023_duas_datas, 2 datas): o dia recusado pela L-084 nao entra na lista Cadastro x Realidade; a assercao e da f3 e estava escondida pelo arredondamento curado na f6. Recorte parado, mutantes dele nao valem
+- 01:51 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: leitura_f8 (a main ja e assim? a lei manda publicar? cabe no aval do motor?) -> Codex
+- 01:52 colhido BO-ROTULO-TERCEIRO-VOCABULARIO construtor_f4n/r.rc (01:52 rc=0): duas fixtures curadas, ruff limpo na arvore inteira, commit a45c340df; recorte e volta no ar, depois verificador e inteira
+- 01:52 colhido REGISTRO-LIMPO peneira/d1/r.rc (01:52 rc=0): lote 1 de dinheiro, 19 achados (16 dividas a medir, 3 ao DP); entra no relato da peneira com os 10 lotes
+- 01:53 colhido REGISTRO-LIMPO peneira/d2/r.rc (01:53 rc=0): lote 2 de dinheiro, 18 achados estruturais a medir e O10-C a lista do admin; entra no relato da peneira
+- 01:54 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_j1/r.rc (01:53 rc=0): bloqueia 1, fila 8; antes eram 4 bloqueios, todos curados ou saldo. O novo: o piso de adesao sai de duas leituras e uma batida gravada entre elas deixa o piso vazio (emitir_furo_retroativo.py:59-80, supra_juiz.py:110-128, reconciliar_grade.py:104-108)
+- 01:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: construtor_f21 (piso e universo do mesmo retrato + mordida do item 8) -> Codex; PUXADA -> vaga 1; inteira_j1 segue so para achar outros vermelhos
+- 01:55 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4m/r.rc (01:55 rc=0): controle 65 testes verdes, mutante morto por 7 falhas; volta_f4m segue rodando e abre verificador e inteira
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
