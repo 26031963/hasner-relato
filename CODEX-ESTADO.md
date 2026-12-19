@@ -1,7 +1,187 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:24** · publicado em **19/12/2026 00:25** (UTC-3)
+> Ultima resposta processada: **19/12/2026 00:25** · publicado em **19/12/2026 00:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 00:25 · sessao 6453215faff9 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar suite reduzida e mutante, seguido da verificacao Opus | onde: app/ponto/management/commands/reconciliar_fantasmas.py:69
+
+## 1. Diff por função
+
+| Sítio | Alteração |
+|---|---|
+| `_completude` | Restaurada exatamente a alimentação executável de x_2, com os quatro marcos de `ec.marcos_do_dia(d0)` e o pareamento do histórico apurável. Descrição atualizada e saldo B3 declarado. `app/ponto/management/commands/reconciliar_fantasmas.py:69-95` |
+| `_completude._abre` | F3 preservada, passando `t.data_turno` a `_eh_abertura`. `app/ponto/management/commands/reconciliar_fantasmas.py:97-107` |
+| `Command.handle` | Corpo preservado, incluindo os predicados de encerramento e as escritas. `app/ponto/management/commands/reconciliar_fantasmas.py:191-300` |
+| `ParidadeMorfologiaTest.test_RED_diagnostico_usa_marcos_historicos_de_cada_turno` | Retirado para integrar o saldo B3 deste relatório. `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:118-159` da base. |
+
+**Imports órfãos deixados pela volta: zero.** Removidos `StringIO`, `freeze_time` e o import local substituído de `turnos_do_colab`. A conferência AST encontrou zero imports sem uso nos dois arquivos alterados. `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:1-9`, `app/ponto/management/commands/reconciliar_fantasmas.py:76`.
+
+B1 e B2 conservam a deduplicação por conjunto e o tratamento da entrada retratada. B4 e B4b conservam a consulta de competência entregue e a aquisição antecipada e ordenada das travas. `app/ponto/services/esmeril_espelho.py:185-207`, `app/ponto/management/commands/marcar_abandono_provisorio.py:73-101`.
+
+`git diff --check` passou. Somente os dois arquivos solicitados apresentam alterações. [nao verificado]
+
+## 2. Quem mais lê
+
+| Leitor | Consumo |
+|---|---|
+| `Command.handle` | Transforma a resposta de `_completude` em detalhe legível. `app/ponto/management/commands/reconciliar_fantasmas.py:191-192` |
+| `chamados/reconciliador.py` | Encaminha o conteúdo da ocorrência de retratação. `app/chamados/reconciliador.py:666-669` |
+| `chamados/services/nota.py` | Persiste o conteúdo em `FollowupChamado`. `app/chamados/services/nota.py:75-108` |
+
+O detalhe também integra o motivo, a ocorrência alternativa e a auditoria. A decisão de encerramento continua subordinada ao núcleo e à premissa do catálogo. `app/ponto/management/commands/reconciliar_fantasmas.py:229-244,260-300`.
+
+Os leitores diretos em testes permanecem em `app/ponto/tests/test_completude_marcos_do_dia.py:50-99` e `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:123-136`.
+
+## 3. Catracas — B isolada
+
+Conferência executada pelos detectores AST existentes, sem importar Django, sobre 804 arquivos do universo de produção.
+
+| Medida | Esperado em x_1 | Medido |
+|---|---:|---:|
+| J | 39 | 39 |
+| P | 85 | 85 |
+| E | 55 | 55 |
+| Pareadores | 9 | 9 |
+| Derivações de dia | 51 | 51 |
+| B1 | 48 | 48 |
+| B2 menos B1 | 121 | 121 |
+
+Referências: `app/ponto/tests/test_contract_no_batida_date.py:410-456`, `app/core/medida_turno_do_par.py:335-453`, `app/core/tests/test_medida_turno_do_par.py:131-132,481-558,624-630`.
+
+Zero sítios novos, zero registros obsoletos. Identidades, composição, critérios, ocorrências e `CLASSIFICAR` conferem com os registros existentes. `app/core/tests/test_medida_turno_do_par.py:133-412`.
+
+## 4. LEI-AKITA e RED-CERTO
+
+- Origem: `app/ponto/management/commands/reconciliar_fantasmas.py:69`.
+- Testemunha: `ec.marcos_do_dia(d0)`, com autoridade em `app/escala/models.py:1245-1280`.
+- RED: `test_sabado_reduzido_completo_pela_fonte_unica`. `app/ponto/tests/test_completude_marcos_do_dia.py:50-57`.
+- Quem mais lê: censo da seção 2.
+- Juízes novos: **0**. Reutilizado `parear_turnos`. `app/ponto/management/commands/reconciliar_fantasmas.py:76-95`.
+- Padrão: juiz único, com saldo de alimentação histórica B3 registrado. `app/ponto/management/commands/reconciliar_fantasmas.py:74`.
+
+O sábado do teste declara 08h–12h sem intervalo. A alimentação histórica recupera os marcos crus do template na ausência do mapa daquele dia, reintroduzindo a pausa de 12h–13h. `app/ponto/tests/test_completude_marcos_do_dia.py:25-42,50-57`, `app/ponto/turnos.py:1217-1224,1513-1523,1898-1899,1950-1961`.
+
+O dado fornecido registra a falha desse RED no controle f17 e sua recuperação com `f17_b3`, cuja única falha passa a ser o caso histórico destinado ao saldo. `x_3_recorte_f17.txt:1,4`.
+
+Execução da suíte final da f18 e certificação do mutante pelo Code [nao verificado]. [nao verificado]
+
+### Mutante — reaplicar B3 da f17
+
+O mutante elimina a alimentação pelos quatro marcos de `d0` e restaura a chamada histórica. Aplicabilidade conferida com `git apply --check` na raiz da cópia.
+
+```diff
+diff --git b/app/ponto/management/commands/reconciliar_fantasmas.py a/app/ponto/management/commands/reconciliar_fantasmas.py
+index c2c83084d..829367799 100644
+--- b/app/ponto/management/commands/reconciliar_fantasmas.py
++++ a/app/ponto/management/commands/reconciliar_fantasmas.py
+@@ -67,32 +67,28 @@ def _parse_pendentes(s):
+ 
+ 
+ def _completude(colab_id, ec, te, tem_int, d0):
+-    """Recompute turno-aware via parear_turnos com marcos fixos de d0
+-    (L1, ancorado na ENTRADA real) + guarda de morfologia (L2, escala).
++    """Recompute turno-aware via turnos_do_colab (L1, ancorado na ENTRADA real;
++    imune a chave-por-calendario) + guarda de morfologia (L2, escala).
+     Janela = da abertura ate a proxima abertura; intervalo-volta e orfas-S do
+     mesmo turno entram (preserva a contagem all-S do desenho inline anterior).
+-    Saldo da obra (B3): historico por marcos de cada dia, dono MOTOR-LE-O-TURNO.
+     Retorna (completo, marcos_str, esperado_s, n_saidas, motivo)."""
+-    from ponto.turnos import batidas_apuraveis, parear_turnos
++    from ponto.turnos import turnos_do_colab
+     # CLASSE D (censo-autoridades 27/07): esperado do DIA vem da FONTE UNICA
+     # TipoEscala.marcos_do_dia (override sabado-reduzido etc.), nao do horario
+     # cru — o cru exigia 2 saidas e fim padrao num dia de override sem
+     # intervalo, e o fantasma nunca era reconhecido. `tem_int` do caller vira
+     # fallback ignorado (mantido na assinatura pelos 2 call-sites).
+     # F4-CELULA-3A: DNA congelado da celula; fallback template
+-    _hi_d0, _hf_d0, _hii_d0, _hfi_d0 = ec.marcos_do_dia(d0)
++    _, _hf_d0, _, _ = ec.marcos_do_dia(d0)
+     # F2-OPCAO-A (21/08): a autoridade agora consome o intervalo como batida
+-    # INTERNA do turno (marcos de d0) — saida de TURNO esperada
++    # INTERNA do turno (marcos do historico) — saida de TURNO esperada
+     # e' sempre 1; contar a S do intervalo como saida era morfologia do
+     # pareamento cego. Falta da volta/saida final segue deixando o turno
+     # ABERTO (0 saidas) = incompleto, nao toca.
+     esp = 1
+-    # O247 (L-025): o historico apuravel inteiro, inclusive a proxima abertura,
+-    # pareado com os marcos fixos de d0.
+-    bats = batidas_apuraveis(colab_id)
+-    _mi_d0 = tuple(x for x in (_hii_d0, _hfi_d0) if x) or None
+-    _mb_d0 = tuple(x for x in (_hi_d0, _hf_d0) if x) or None
+-    turnos = parear_turnos(bats, marcos_intervalo=_mi_d0, marcos_borda=_mb_d0)
++    # O247 (L-025): o historico inteiro, inclusive a proxima abertura, pela
++    # porta que alimenta o juiz com DNA por dia, papel da ata e vinculos.
++    turnos = turnos_do_colab(colab_id, None, None)
+ 
+     def _abre(t):
+         if t.entrada is None:
+```
+
+## 5. Saldo B3 — caso de aceitação integral
+
+**Dono:** MOTOR-LE-O-TURNO. Um sítio de alimentação e um RED pendente, retirados do escopo de aceitação desta fatia. `app/ponto/management/commands/reconciliar_fantasmas.py:69-95`, `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:118-159` da base.
+
+Para reintegrar o caso, os imports exclusivos do teste são: [nao verificado]
+
+```python
+from io import StringIO
+from freezegun import freeze_time
+```
+
+Método integral de `ParidadeMorfologiaTest`, incluindo o decorador, conforme `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:118-159` da base.
+
+```python
+    @freeze_time('2026-10-22 15:00:00')
+    def test_RED_diagnostico_usa_marcos_historicos_de_cada_turno(self):
+        from escala.models import CelulaDia
+        from ponto.turnos import turnos_do_colab
+
+        seg = datetime.date(2026, 10, 19)
+        ter = seg + datetime.timedelta(days=1)
+        qua = ter + datetime.timedelta(days=1)
+        te = TipoEscala.objects.create(
+            codigo='FANT_MARCOS_DIA', descricao='Marcos variaveis no historico',
+            tipo_ciclo='6x1', hora_inicio=datetime.time(23), hora_fim=datetime.time(7),
+            hora_inicio_intervalo=datetime.time(3), hora_fim_intervalo=datetime.time(4),
+            minutos_jornada=420, folga_dia_semana='6',
+        )
+        c = self._colab('[cpf]', te, seg)
+        ec = EscalaColaborador.objects.get(colaborador=c)
+        for dia, hi, hf, hii, hfi in (
+            (seg, '23:00', '07:00', '03:00', '04:00'),
+            (ter, '13:00', '22:00', '17:00', '18:00'),
+            (qua, '04:00', '10:30', '07:00', '08:00'),
+        ):
+            CelulaDia.objects.create(
+                colaborador=c, data=dia, trabalha=True, origem='gerada', escala_geradora=ec,
+                dna={'dna_versao': 1, 'marcos': {'hi': hi, 'hf': hf, 'hii': hii, 'hfi': hfi}},
+            )
+        e_seg, s_ter, e_qua, s_qua = Batida.objects.bulk_create([
+            Batida(colaborador=c, tipo=tipo,
+                   timestamp=timezone.make_aware(datetime.datetime.combine(dia, hora)))
+            for dia, hora, tipo in (
+                (seg, datetime.time(23), 'E'), (ter, datetime.time(7), 'S'),
+                (qua, datetime.time(0, 50), 'E'), (qua, datetime.time(10, 30), 'S'),
+            )
+        ])
+        # A entrada de quarta e de uma nova jornada: a terca nao cruza a
+        # meia-noite. O pareamento com os marcos fixos de segunda a atribuia a terca.
+        turnos = turnos_do_colab(c, seg, qua)
+        self.assertEqual([(t.data_turno, t.entrada.pk, t.saida.pk) for t in turnos],
+                         [(seg, e_seg.pk, s_ter.pk), (qua, e_qua.pk, s_qua.pk)])
+        self._chamado(c, seg)
+        out = StringIO()
+        call_command('reconciliar_fantasmas', '--colab', c.pk, stdout=out)
+        self.assertIn('2026-10-19 [E23:00 S07:00](ok)', out.getvalue())
+```
+
+O mutante de aceitação futura desse saldo é precisamente a restauração do pareamento por marcos fixos de `d0`, cuja falha está registrada em `x_3_recorte_f17.txt:4`.
+
+Medição da terceira classe, minutos e impacto financeiro em produção [nao verificado].
+
+Nenhum commit ou execução Django foi realizado. Perguntas de lei novas: zero. [nao verificado]
 
 ## 19/12 00:24 · sessao 90de17e8d866 · MOTOR-LE-O-TURNO · verificador · origem=Code
 
@@ -1767,260 +1947,4 @@ Removi o cache gerado durante a execução do selo apesar de `PYTHONDONTWRITEBYT
 
 Certificação formal pelo Code e opus final [nao verificado].
 
-## 18/12 23:26 · sessao 2efdd4d4ae2f · MOTOR-LE-O-TURNO · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: provar recorte da materialização do par sem regressão financeira | onde: app/ponto/turnos.py:1455
-
-## 1. Fatos — o que a medida demonstra
-
-**A medida sustenta o x_2.** Há dados financeiros dos dois dias, inclusive do dia 17.
-
-| Rubrica em minutos | 16/10 main | 16/10 candidata | 17/10 main | 17/10 candidata |
-|---|---:|---:|---:|---:|
-| Trabalhadas | 480 | 1.767 | 0 | 0 |
-| Noturnas | 411,428571 | 891,428571 | 0 | 0 |
-| HE50 | 0 | 120 | 0 | 0 |
-| HE100 | 0 | 627 | 0 | 0 |
-| HE50 noturna | 0 | 67,469880 | 0 | 0 |
-| HE100 noturna | 0 | 352,530120 | 0 | 0 |
-| Intrajornada indenizada | 0 | 60 | 0 | 0 |
-| Previsto | 480 | 480 | 480 | 480 |
-
-Fonte: `x_3_2_diff_n1g_879.json`, `/dias_que_mudam`, campos `motivos_observados[].antes.pago.rubricas` e `motivos_observados[].depois.pago.rubricas`.
-
-No dia 17, `decisao.minutos_na_decisao=747`, mas `pago.rubricas.horas_extras_50` e `horas_extras_100` são zero. A autorização administrativa existe desde 23/10 e refere-se ao dia 17. O campo que demonstra a regressão financeira é `pago.rubricas` do dia 16. (`x_3_2_diff_n1g_879.json`, `/dias_que_mudam`).
-
-A causa está demonstrada no código:
-
-- O pareador atribui o segundo par ao dia 17. (`app/ponto/turnos.py:293-317`)
-- O motor herda o dia 16 pelo predecessor encerrado três horas antes. (`app/ponto/motor_calculo_v2.py:2663-2693`)
-- A janela consulta a decisão pelo dia original do pareador, 17. (`app/ponto/motor_calculo_v2.py:1039-1054`, `1719`, `1830-1837`)
-
-O pagamento de 747 min pela versão efetivamente implantada está [nao verificado]. A medida fornecida identifica uma comparação n1g. Para certificar n1i e a versão implantada, falta repetir a sonda `pago.rubricas`, `periodos_motor`, `janela_julgada` e decisões nos dois dias, identificando os respectivos hashes.
-
-**Conservar o resultado, conforme x_1, significa conservar 480 trabalhados e HE zero no dia 16, zero trabalhado e HE zero no dia 17, além da separação do segundo par.** O acréscimo de 1.287 trabalhados, 747 HE e 60 de intrajornada fica fora deste pouso. (`x_1_aval.txt:1`; `x_3_2_diff_n1g_879.json`, `/dias_que_mudam`). [nao verificado]
-
-## 2. Desenho da redução
-
-### Comparação das alternativas
-
-| Alternativa | Sítio | Segundo juiz de 6 h? | HE decidida pelo pareador? | Resultado |
-|---|---|---|---|---|
-| Recortar pela escala que cruza meia-noite | `app/ponto/turnos.py:1455-1457`, `app/escala/servico_jornada.py:104-111` | Não | Não | O filtro já existe e inclui col879, cujo cadastro é 20h–05h. |
-| Vetar fechamento quando a decisão pertence a outro dia | `app/ponto/turnos.py:1458`, `1518-1542` | Sim, caso reproduza a herança internamente | O veto isolado não grava HE, mas subordina o pareamento a uma decisão financeira | Distinguiria col879 na amostra se dispusesse do dia financeiro correto. |
-| Retirar a materialização dos pares pendentes | `app/ponto/turnos.py:1518-1542` | Não | Não | Conserva a separação da main e retira também os fechamentos autorizados dos demais casos. |
-
-O problema da segunda alternativa é a dependência circular. O próprio motor utiliza o pareador para montar seus períodos e somente depois determina o dia financeiro pela herança. Consultá-lo para autorizar o fechamento que alimentará esse cálculo não constitui uma leitura independente disponível hoje. (`app/ponto/motor_calculo_v2.py:501-578`, `970-998`, `2663-2693`).
-
-Também seria insuficiente vetar qualquer par com autorização no dia do pareador. Isso alcançaria autorizações legítimas do mesmo dia, cujo universo está [nao verificado]. A classe autorizada continua expressa em `x_3_3_aval_1320.txt:2`.
-
-### Alcance e custo em trabalhadas
-
-Somando o campo `trabalho` do raspado:
-
-| Grupo | Pares | Trabalhadas na candidata |
-|---|---:|---:|
-| Col879 | 1 | 1.287 |
-| Demais pares | 18 | 10.275,252630 |
-| Onze pares de origem, dentro dos 18 | 11 | 5.944,738634 |
-| Total | 19 | 11.562,252630 |
-
-Fonte: `x_3_1_avisos_19.jsonl:1-19` e identificação dos onze casos em `app/ponto/tests/test_teto_vira_aviso.py:22-38`.
-
-- **Recorte atual:** conserva os 19, inclusive a regressão de col879.
-- **Veto que identificasse exatamente a divergência:** conservaria os outros 18 e os onze de origem. Col879 deixaria de ganhar 1.287 min frente à candidata, com perda zero frente à main.
-- **Retirada integral do ramo:** suprime os fechamentos recuperados dos 19 pares e compromete o PRONTO dos onze casos. O delta líquido de trabalhadas dos outros 18 frente à main está [nao verificado].
-
-Fontes: `app/ponto/turnos.py:1450-1471`, `1518-1542`; `x_3_1_avisos_19.jsonl:1-19`; `x_3_2_diff_n1g_879.json`, `/dias_que_mudam`.
-
-Os 2.404 min da HJ026 correspondem ao impacto anteriormente apontado para dez domingos. O agregado de 5.944,738634 min acima representa as trabalhadas dos onze pares recuperados, incluindo os casos de 29/11. (`app/docs/CORTES.md:707,710`; `app/ponto/tests/test_teto_vira_aviso.py:22-38`).
-
-### Decisão
-
-**DECIDIDO PELA LEI L-123, pelo PRINCÍPIO 7b e pelo aval MOTOR-879-AO-DP: reduzir o alcance da materialização, preservando o resultado medido de col879 | contestavel.**
-
-O menor sítio de alteração possível é a fronteira de materialização dos pendentes, após O68b e O95. Ali já existem a verificação de sobrevivência das pontas e o caminho de declaração como separado. (`app/ponto/turnos.py:1515-1542`).
-
-O predicado capaz de retirar somente a classe causal problemática, conservando os outros 18 e os onze de origem, está **[nao verificado]**.
-
-O x_1 modifica o destino anteriormente decidido em x_2. Ronald aceita conservar a separação existente neste caso e destina sua resolução financeira ao DP. O limite dessa mudança é o caso medido. A autorização pela classe, o PRONTO dos onze pares e a autoridade única do vão continuam estabelecidos. (`x_1_aval.txt:1`; `x_2_laudo_879.md`, seção 4; `x_3_3_aval_1320.txt:2-4`; `app/docs/PROMPTS.md:3497`).
-
-A retirada integral do ramo é tecnicamente suficiente para conservar a main, mas insuficiente para entregar a fatia autorizada. (`app/ponto/tests/test_teto_vira_aviso.py:70-75,495-499`).
-
-## 3. Destino dos vermelhos de x_5
-
-São seis métodos, com dez registros de falha contando os subcasos. (`x_5_vermelhos_do_controle.txt:1-10`).
-
-| Teste | Decisão | [nao verificado]
-|---|---|
-| `test_col879_decisao_de_he_pertence_ao_dia_da_jornada` | Transferir o caso normativo integral para a bateria V3. Substituir sua cobrança nesta fatia por RED de conservação do resultado da main. |
-| `test_x2_pertenca_dos_pares_seguintes_pela_porta` | Decompor as expectativas de pareamento e pertença financeira. Preservar identidades, fechamentos, durações 870/180 e controle D+2. A unificação dos dias pertence à cura da autoridade. |
-| `test_n9_janela_desligada_contraexemplo_do_diff` | Preservar o RED financeiro de HE zero. Contraexemplo 120/168. |
-| `test_n9_janela_sem_vigencia_contraexemplo_do_diff` | Preservar os dois subcasos. Contraexemplo 120/168. |
-| `test_n9_saida_desligada_contraexemplo_do_diff` | Preservar HE zero. Contraexemplo 48/0. |
-| `test_n9_janela_integral_afastada_pela_l084` | Preservar HE zero. Contraexemplo 120/708. |
-
-Referências: `app/ponto/tests/test_teto_vira_aviso.py:521-569,571-633,762-826`. Os valores dos contraexemplos constam das fixtures e do laudo. Os valores efetivamente produzidos na execução de x_5 estão [nao verificado].
-
-### O que muda de expectativa
-
-No `test_x2`, a cobrança transitória do pareador deve acompanhar o dia que ele efetivamente julga. A cobrança normativa dos três casos com vão de 30 min continua sendo D/D, com 1.050 min em D. D+2 continua separado. O destino da unificação é DIA-DA-BATIDA-JUIZ-UNICO/VAO-DA-JORNADA-JUIZ e a bateria V3. (`app/ponto/tests/test_teto_vira_aviso.py:521-569`; `app/docs/BACKLOG.md:2397`; `app/docs/PROMPTS.md:3497`).
-
-### O que sai do escopo financeiro da 1/N
-
-As exigências de alteração do motor presentes nos quatro N9 e no caso normativo col879 vão para a bateria pela regra da V3, conservando suas asserções financeiras e de trabalhadas. (`app/docs/BACKLOG.md:1763`; `app/docs/LEIS.md:138`).
-
-**Os N9 continuam bloqueando enquanto o fecho introduzido pela fatia produzir esses contraexemplos pela porta real.** Transferir o teste exige retirar a causa da regressão do alcance desta fatia. O aval x_1 resolve especificamente col879, e o PRINCÍPIO 7b mantém a condição financeira dos demais casos. (`CLAUDE.md:162-170`; `x_1_aval.txt:1`). [nao verificado]
-
-Sem `skip`, `expectedFailure` ou transformação de HE indevida em gabarito. (`CLAUDE.md:18-19,189-192`).
-
-### O que fica
-
-- Onze casos de origem e três domingos da comp 10. (`app/ponto/tests/test_teto_vira_aviso.py:70-75,495-499`)
-- N3, pendência de 288 min e HE zero. (`app/ponto/tests/test_teto_vira_aviso.py:688-705`)
-- N4, dobra devida de 432 min. (`app/ponto/tests/test_teto_vira_aviso.py:707-714`)
-- N8, identidade, C9 misto e lavra idempotente. (`app/ponto/tests/test_teto_vira_aviso.py:249-301,716-760`)
-
-O teste `test_col879_par_de_21h27_fecha_com_aviso` exige revisão conforme o recorte escolhido. Sua geometria contém E/E/S, sem o predecessor fechado nem as duas decisões de HE do caso real. (`app/ponto/tests/test_h_portao_teto_do_dia.py:33-44`).
-
-## 4. DP
-
-Existem duas superfícies pertinentes:
-
-- **Cadastro x Realidade, C9.** Recebe o par separado, com dia do pareador, real, cadastrado, situação e dono. O escritor da lavra é `app/ponto/services/teto_na_lista.py:101-108`. O cron a alimenta em `app/config/crons.py:561-562` e a lista lê em `app/escala/services/cadastro_realidade.py:427-442`.
-- **Pauta DP.** É a lista adequada para comunicar o gabarito financeiro e solicitar a ação administrativa. Seu escritor é `app/pautas/services.py:176-213`, com porta de emissão manual em `app/pautas/views.py:72-90`.
-
-### A pendência aparece automaticamente?
-
-**Não.** A sonda mostra `he_fora_min=5`, estado `nao` no dia 16, e `he_fora_min=27`, estado `autorizado` no dia 17. Os 747 min são a quantidade registrada na decisão administrativa. (`x_3_2_diff_n1g_879.json`, `/dias_que_mudam`).
-
-A Gestão de HE apura as pontas do espelho e consulta a decisão vigente por dia. A recusa automática pode ser revista quando surgem minutos acima do limite cadastrado. Essa revisão não revoga automaticamente uma autorização administrativa de outro dia. (`app/ponto/services/he_pendente_lavrado.py:60-74,98-119,186-215`; `app/ponto/portas/he.py:461-553`).
-
-O DP precisa agir pela Gestão de HE, reapurar as pontas e redecidir pela porta existente. O limite cadastrado e a quantidade efetiva da nova pendência estão [nao verificado]. (`app/ponto/views.py:506-550`; `app/ponto/portas/he.py:178-250`).
-
-### Linha para a Pauta DP
-
-> col879 | 16/10/2026, comp 10. Jornada 19:55–05:00, cauda 17/10 08:00–18/10 05:27. Recusa de 5 min no dia 16 e autorização de 747 no dia 17. Main medida: 480 trabalhados, HE 0. Gabarito do laudo: 1767 trabalhados, 891,428571 noturnos, 480 previstos, HE50/100/noturnas/dobra e intra zero. Reapurar pontas e limite, redecidir no dia 16 pela Gestão HE e revisar a autorização do dia 17.
-
-Fonte: `x_1_aval.txt:1`; `x_2_laudo_879.md`, seção 2; `x_3_2_diff_n1g_879.json`, `/dias_que_mudam`.
-
-## 5. Caso para a V3-BATERIA-DE-CASOS-PELA-REGRA
-
-**Padrão:** jornada iniciada em D, período seguinte iniciado dentro do vão de seis horas e autorização de HE registrada para D+1. A decisão de D+1 não autoriza HE da jornada de D. (`app/docs/LEIS.md:117-119`; `app/docs/PROMPTS.md:3497`).
-
-Cadastro representativo já existente na fixture n1i:
-
-- CLT, ciclo/base 12x36, escala 20h–05h, pausa 01h–02h e previsto de 480 min.
-- Janela HE ativa, piso zero, tetos de 60 min, extras declarados zero.
-- D = 16/10. Recusa de 5 min em D e autorização de 747 min para D+1.
-
-Referência: `app/ponto/tests/test_teto_vira_aviso.py:584-604`.
-
-| Data | Batida |
-|---|---|
-| 16/10 | E 19:55 |
-| 17/10 | S 01:00 |
-| 17/10 | E 02:00 |
-| 17/10 | S 05:00 |
-| 17/10 | E 08:00 |
-| 18/10 | S 05:27 |
-
-Fonte: `app/ponto/tests/test_teto_vira_aviso.py:595-598`. Os horários das duas batidas internas reais e a CCT efetivamente aplicável estão [nao verificado].
-
-### Gabarito pela regra
-
-| Rubrica | Dia 16 | Dia 17 | Fundamento |
-|---|---:|---:|---|
-| Trabalhadas, gabarito encaminhado ao DP | 1.767 | 0 | L-085/L-097 |
-| Trabalhadas, fixture V3 com emenda da entrada antecipada | 1.772 | 0 | ENTRADA-IGUAL-SAIDA-V2 |
-| Noturnas reduzidas | 891,428571 | 0 | L-035/L-097 |
-| HE50 | 0 | 0 | L-097 |
-| HE100 | 0 | 0 | L-097 |
-| HE50 e HE100 noturnas | 0 | 0 | L-097 |
-| Dobra | 0 | 0 | L-086/L-097, dia comum |
-| Intrajornada indenizada | 0 | 0 | L-031/L-032, base da HE |
-| Previsto | 480 | 480, se mantida a célula medida | Cadastro do dia |
-
-Referências: `app/docs/LEIS.md:79-85,117-120,138`; `app/docs/CORTES.md:715`; `app/ponto/motor_calculo_v2.py:3054-3099`.
-
-A conta do gabarito do laudo é 540 − 60 + 1.287 = 1.767 min. Com a emenda da entrada antecipada aplicável à fixture V3, são 545 − 60 + 1.287 = 1.772 min. A primeira noite contribui com `(420 − 60) × 8/7`, e a segunda com `420 × 8/7`. Os dois pares pertencem a D pelo vão de 180 min. (`app/docs/CORTES.md:715`; `app/docs/LEIS.md:85,119`; `app/ponto/motor_calculo_v2.py:1099-1112,2663-2693`).
-
-No dado real, a entrada contém segundos. A emenda acrescentaria 4,622266 min, levando a 1.771,622266 min trabalhados, se o cadastro confirmar seu alcance. Essa incidência está [nao verificado]. (`x_3_2_diff_n1g_879.json`, `/dias_que_mudam`, `periodos_motor`; `app/docs/CORTES.md:715`).
-
-Faltas, DSR e reflexos de toda a competência exigem os demais fatos e cadastros [nao verificado].
-
-## 6. Brief do construtor
-
-### Decisões
-
-1. Preservar o resultado medido de col879 e encaminhar o gabarito ao DP. (`x_1_aval.txt:1`)
-2. Procurar o menor recorte causal na elegibilidade/materialização existente, conservando a identidade das pontas e as recuperações O68b/O95. (`app/ponto/turnos.py:1450-1471,1515-1542`)
-3. Conservar a classe autorizada, os onze casos de origem, os três domingos adicionais e a dobra devida. (`x_3_3_aval_1320.txt:2-4`)
-4. Concentrar a decisão financeira na porta existente e manter a L-085 sob autoridade única. (`app/ponto/portas/he.py:178-250`; `app/docs/PROMPTS.md:3497`)
-5. Exigir sonda de predecessor, sucessor, identidade dos pares, dia financeiro, decisões vigentes e rubricas por dia nas três competências. O universo e os resultados integrais de n1i estão [nao verificado]. (`app/ponto/services/fechamento.py:648-670`; `app/docs/CORTES.md:710,714`)
-
-### Censo
-
-leitores:
-
-- app/ponto/turnos.py:1289 (ocupação da véspera).
-- app/ponto/turnos.py:691 (realizado por dia e turnos fechados).
-- app/ponto/turnos.py:188 (sobrevivência dos pares C9).
-- app/ponto/turnos.py:1983 (alimentação do pareador por vínculo e DNA).
-- app/ponto/adaptador_motor.py:71 (períodos provenientes dos turnos).
-- app/ponto/motor_calculo_v2.py:501 (pareamento consumido pelo motor).
-- app/ponto/motor_calculo_v2.py:987 (mapa do dia original).
-- app/ponto/motor_calculo_v2.py:1719 (janela e decisão de HE).
-- app/ponto/services/espelho.py:365 (agrupamento pelo dia financeiro).
-- app/ponto/services/dia_pago.py:198 (rubricas por dia).
-- app/ponto/services/teto_na_lista.py:61 (medida C9).
-- app/escala/services/cadastro_realidade.py:427 (apresentação C9).
-- app/ponto/services/he_pendente_lavrado.py:98 (pendências da HE).
-- app/ponto/services/gestao_he.py:69 (decisões vigentes).
-
-escritores:
-
-- app/ponto/turnos.py:1534 (materialização do par).
-- app/ponto/turnos.py:176 (carimbo de situação C9).
-- app/ponto/motor_calculo_v2.py:2691 (herança do dia financeiro).
-- app/ponto/motor_calculo_v2.py:2744 (publicação do dia do período).
-- app/ponto/motor_calculo_v2.py:3092 (intrajornada) e :3093 (trabalhadas).
-- app/ponto/motor_calculo_v2.py:3156 (HE).
-- app/ponto/services/dia_pago.py:160 (lavra financeira diária).
-- app/ponto/services/teto_na_lista.py:101 (snapshot C9).
-- app/ponto/portas/he.py:44 (escritor da decisão HE).
-- app/pautas/services.py:176 (escritor da Pauta DP).
-
-### REDs e mutantes
-
-| RED | Mutante que precisa morrer |
-|---|---|
-| Col879 pela porta, 480/0 trabalhados em D/D+1 e HE zero | Supressão do recorte que preserva a separação existente |
-| Onze pares e três domingos adicionais | Recorte que exclui antecipações legítimas |
-| Autorização do próprio dia | Veto indiscriminado por presença de autorização |
-| Pausa deslocada 840/90 e 840/720 | M1, retorno da absorção indevida |
-| O68b, O95 e PK repetido | M2, materialização com ponta consumida |
-| Carimbo único | M3, declaração dupla |
-| L-084, 1.260 min sem C9 e controle de 930 min com C9 | `r_sem_l084` |
-| Separação civil 390 > 360, recuperação na véspera | `sem_excesso` |
-
-Referências: `app/ponto/tests/test_teto_vira_aviso.py:70-75,131-179,280-350,495-499,635-679`. Execução e morte dos mutantes [nao verificado].
-
-### Pergunta de lei
-
-A pertença, os valores devidos, o destino ao DP e a proibição de segundo juiz estão respondidos pelas L-085, L-097, L-099, QUATRO-B e x_1. (`app/docs/LEIS.md:117-124`; `app/docs/PROMPTS.md:3497`; `x_1_aval.txt:1`).
-
-A lacuna atual é de desenho e medida. Se a sonda demonstrar que inexiste recorte causal admissível, a única decisão adicional será sobre o alcance do pouso: retirar integralmente a materialização e adiar os onze REDs, ou autorizar outra delimitação da classe. [nao verificado]
-
-As candidatas escritas a essa decisão são:
-
-- TETO-VIRA-AVISO, que exige recuperar os pares da classe. (`app/docs/CORTES.md:710`)
-- Aval 1320, que estabelece os onze pares como PRONTO e veda casuísmo. (`x_3_3_aval_1320.txt:2`)
-- Aval 2320, que manda preservar especificamente o resultado de col879. (`x_1_aval.txt:1`)
-- L-123 e PRINCÍPIO 7b, que exigem cura pela classe e ausência de regressão introduzida. (`app/docs/LEIS.md:146`; `CLAUDE.md:162-179`)
-
-Essas regras não fornecem o predicado do novo recorte. Sua existência permanece [nao verificado].
-
-**Entrega em leitura.** Nenhum arquivo criado, editado ou apagado. Nenhuma escrita em produção. DIFF integral de n1i, suíte e certificação do pouso [nao verificado]. [nao verificado]
-
-_4633 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4634 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
