@@ -741,6 +741,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:48 DESPACHO PREVISTO-ZERADO-SEM-GUARDA: construtor_c16 (a cura que serve as duas respostas) -> Codex construtor, na fila da vaga (2 de 2 ocupadas)
 - 22:48 colhido ESCADA-PELA-COTA-1312-1825 selo_c5/r.rc (22:47 rc=0): test_disjuntor, test_disjuntor_b3cx e test_hook_stop_vivo verdes na c5; espera verif_c5.
 - 22:49 colhido LIMPEZA-3-ORIGEM-1212-2010 selos_s4/r.rc (22:48 rc=0): test_copias_por_obra e test_claude_md_regras_preservadas verdes na 4d1b149ec; espera verif_s4.
+- 22:52 colhido LIMPEZA-3-ORIGEM-1212-2010 verif_s4/r.rc (22:51 rc=0): bloqueia 1 (eram 2), fila 1: o selo aceita titulo repetido com dois espacos ou sublinhado; a regra e a ressalva conferem com o aval.
+- 22:52 DESPACHO LIMPEZA-3-ORIGEM-1212-2010: unicidade do titulo pela classe (construtor_s5) -> Codex construtor, na fila da vaga
+- 22:52 superado PREVISTO-ZERADO-SEM-GUARDA recorte_c15/r.rc (22:52 rc=4): cancelado pela sessao; media uma volta abandonada pelo LACO, sem certificar nada.
+- 22:52 superado PREVISTO-ZERADO-SEM-GUARDA recorte_c14m/r.rc (22:52 rc=4): cancelado pela sessao; media uma volta abandonada pelo LACO, sem certificar nada.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
