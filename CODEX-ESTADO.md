@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 22:28** · publicado em **18/12/2026 22:28** (UTC-3)
+> Ultima resposta processada: **18/12/2026 22:29** · publicado em **18/12/2026 22:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 22:29 · sessao f75c70b08277 · UI-GAVETA-ESCRITOR-UNICO · leitura · origem=Code
+
+RESUMO: achado | proximo: medir impacto antes de abrir a obra | onde: app/templates/core/_drawer_generico.html:12-39
+
+**1. JÁ FAZ? Não.** A cópia ainda permite que respostas superadas escrevam na gaveta vigente. A cura x_3 continua necessária. `app/templates/core/_drawer_generico.html:12-39,74-79`
+
+**Holerites — existe sequência de cliques pelo código:**
+
+1. Abrir o quadrinho A, fechar antes da resposta e abrir B. Receber B primeiro e A depois. O título permanece B enquanto o formulário passa a ser A. `app/templates/holerite/_quadrinho_celula.html:17` `app/templates/core/_drawer_generico.html:12-39`
+2. Analisar o PDF de A. O formulário interno é substituído pela prévia, cujo cabeçalho omite a empresa. `app/templates/holerite/_drawer_modo_lote.html:9-19` `app/templates/holerite/_lote_progresso.html:35-49`
+3. Publicar envia `lote_id` de A. A porta verifica permissão, existência e publicação anterior. O job processa o arquivo e a competência de A, identificando a empresa pelo CNPJ impresso. Nenhuma dessas conferências compara a empresa exibida na gaveta. `app/templates/holerite/_lote_progresso.html:119-127` `app/holerite/views.py:1672-1676,1700-1713` `app/holerite/management/commands/processar_lote_holerite.py:86-94` `app/holerite/motor.py:490-511`
+
+Outras portas:
+
+- **Histórico +Lote:** análise atrasada escreve no corpo global após fechar e reabrir. O título é genérico. `app/templates/holerite/historico_lotes.html:7` `app/templates/holerite/_lote_drawer.html:19`
+- **Erro da matriz:** devolve o formulário com alvo global. Alcance desse retorno por clique normal [nao verificado]. `app/holerite/views.py:1584-1593,1716-1718`
+- **Postos:** o POST grava a operação em A e pode reinjetar seu painel enquanto B está selecionado. `app/colaboradores/views.py:693-746` `app/templates/colaboradores/postos.html:62-65,94-101`
+- **Folha:** trocar o trio mantém o Raio-X anterior aberto. `app/templates/folha/index.html:25-33,84-117`
+
+Reprodução executada e ocorrência em produção [nao verificado].
+
+**2. QUANTO AFETA?** Universo de usuários autorizados, lotes, titulares dos holerites e vínculos alcançados pelas portas. Quantidade afetada [nao verificado]. `app/holerite/views.py:1671-1676,1724-1735` `app/colaboradores/views.py:693-746`
+
+**Sonda somente leitura proposta:** por tenant e competência, cruzar requisições temporalmente sobrepostas do mesmo usuário com auditoria de publicação e históricos de vínculo. Emitir exclusivamente contagens de candidatos, lotes, colaboradores distintos, dias, documentos publicados e vistos, com cobertura temporal. `app/gunicorn.conf.py:48-49,83` `app/holerite/management/commands/processar_lote_holerite.py:149-155` `app/colaboradores/models.py:548-589`
+
+A trilha disponível no código carece da identidade da abertura e empresa exibida. Confirmação causal dos candidatos [nao verificado]. `app/gunicorn.conf.py:48-49` `app/holerite/views.py:1664-1668`
+
+**3. CABE NA ORIGEM? Sim.** Aplicar x_3, fechar na troca do recorte e fazer todo escritor respeitar a mesma identidade de abertura, inclusive alvos HTMX, retornos de erro e callbacks. Razão social na prévia ajuda a detectar a divergência, mas o botão continuaria publicando pelo ID antigo. `app/templates/core/_drawer_generico.html:12-39` `app/templates/folha/index.html:84-117` `app/templates/holerite/_lote_progresso.html:119-127`
+
+### Mapa da candidata a obra
+
+As duas cascas compartilham `_drawer_generico.html`. `app/templates/base.html:403` `app/templates/base_app.html:154`
+
+| Escritores e arquivos a tocar | Sítio |
+|---|---|
+| Autoridade comum, abertura e fechamento | `app/templates/core/_drawer_generico.html:12-39,74-79` |
+| Folha, troca do recorte | `app/templates/folha/index.html:84-117` |
+| Postos, reinjeção | `app/templates/colaboradores/postos.html:94-101` |
+| Holerites, formulários, progresso e erro | `app/templates/holerite/_lote_drawer.html:19`, `_drawer_modo_lote.html:13-19`, `_lote_progresso.html:7-9,119-127`, `app/holerite/views.py:1584-1593` |
+| Mapas, abertura e callbacks | `app/static/js/geo-colab-map.js:33-89`, `app/templates/chamados/fio_colaborador.html:311-337`, `app/templates/chamados/painel_gestao.html:605-643` |
+| Arquivados, reinjeção | `app/templates/chamados/partials/_busca_arquivados.html:64-72`, `_meus_arquivados.html:45-52` — ativação normal [nao verificado] |
+
+Leitores da autoridade incluem calendário, restauração de posição, eventos de conteúdo e popover. `app/templates/core/_drawer_generico.html:98-184` `app/templates/core/_posicao_volta.html:144-164` `app/static/js/popover-acao.js:40,174`
+
+**RED:** preservar os casos de x_3 e acrescentar troca de trio pendente/carregado, POST A após abertura B em Postos, quadrinhos A/B e publicação efetiva em banco de teste, histórico reaberto, mapas e arquivados nas duas cascas. `app/templates/folha/index.html:84-117` `app/templates/colaboradores/postos.html:94-101` `app/templates/holerite/_lote_drawer.html:19` `app/static/js/geo-colab-map.js:33-89`
+
+**Obra viva cruzando sítio:** UI-SETAS-CLASSE, fatia aberta de Fechamento → Folha. Há também o achado TELA-PREFIXO-SEM-GUARDA na gaveta genérica. `app/docs/BACKLOG.md:3380,1106`
+
+**Mão única:** juiz executado sobre os caminhos propostos, rc 1 por `app/templates/folha/index.html`. `bin/mao_unica.py:240-292,343-350`
+
+**Leis suficientes:** L-001, L-002, L-003 e L-007, origem, autoridade, medida e escritor único. O corte de impacto exige medir antes de decidir. `app/docs/LEIS.md:59-65` `app/docs/CORTES.md:717`
+
+**Veredito:** candidata estrutural com risco grave. A entrada como obra ainda depende da resposta 2, conforme o corte Ronald. `CLAUDE.md:233-238`
+
+**Perguntas de lei: 0.** Juízes novos: 0. Padrão Single Writer Principle. `CLAUDE.md:26-28,193-202` `app/docs/GLOSSARIO.md:512`
+
+Identidade Git independente do hash [nao verificado].
+
+## 18/12 22:29 · sessao b0e45e9111fa · - · - · origem=Ronald (tmux)
+
+**Universo e medida faltante:** usuários autorizados às gavetas de Folha, Postos e Holerites, incluindo lotes, colaboradores e vínculos alcançados. Ocorrência e dimensão em produção [nao verificado]. `app/holerite/views.py:1671-1676,1724-1735`, `app/colaboradores/views.py:693-746`.
+
+**Sonda somente leitura:** por schema e período disponível, exclusivamente por agregação:
+
+- Ler `access-ui.log*`, contar usuários e requisições por porta, identificar intervalos HTTP sobrepostos entre duas aberturas distintas do mesmo usuário.
+- Cruzar candidatos com eventos `lote_holerite_job`, `lote_holerite_publicado` e históricos de vínculo/desvínculo. Contar lotes, holerites, colaboradores distintos, avisados, vistos e assinados.
+- Emitir somente contagens por competência, estado e porta, incluindo cobertura temporal. `app/gunicorn.conf.py:48-49,83`, `app/core/portas_da_tela.py:109-125`, `app/holerite/management/commands/processar_lote_holerite.py:149-155`, `app/holerite/models.py:103-176`, `app/colaboradores/models.py:548-589`.
+
+O log disponível registra rota, duração e usuário, sem identidade da abertura ou empresa exibida. A auditoria do job atribui o ator ao criador do lote. A publicação sobrescreve `empresa` e `detalhe` do lote, inclusive a empresa esperada. Assim, a sonda produz candidatos. Número de publicações efetivamente autorizadas sob empresa divergente [nao verificado]. `app/gunicorn.conf.py:48-49`, `app/holerite/views.py:1664-1668,1724-1729`, `app/holerite/motor.py:423-433`.
+
+## 18/12 22:29 · sessao 330cc153e9ff · - · - · origem=Ronald (tmux)
+
+**Há sequência de cliques capaz de publicar A sob título B:** abrir quadrinho A, fechar antes da resposta, abrir B e receber o GET de A por último. O código atual injeta A sem alterar o título B. Analisar o PDF A substitui o formulário interno pela prévia, que omite a razão social. O botão envia `lote_id` de A. `app/templates/holerite/_quadrinho_celula.html:17`, `app/templates/core/_drawer_generico.html:12-39,74-79`, `app/templates/holerite/_drawer_modo_lote.html:9-19`, `app/templates/holerite/_lote_progresso.html:35-49,119-127`
+
+A publicação verifica permissão, existência e estado já publicado. A conferência de CNPJ esperado ocorre na análise. O job publica o arquivo e competência de A, atribuindo os documentos conforme o CNPJ impresso. Reprodução executada [nao verificado]. `app/holerite/views.py:1672-1676,1700-1713`, `app/holerite/management/commands/processar_lote_holerite.py:86-94,108-122`, `app/holerite/motor.py:490-511`
+
+O histórico mantém escritor global concorrente. A porta de erro da matriz devolve esse formulário global. Seu alcance por clique comum [nao verificado], pois o arquivo é obrigatório e o teste existente realiza POST direto. `app/templates/holerite/historico_lotes.html:7`, `app/templates/holerite/_lote_drawer.html:19`, `app/holerite/views.py:1584-1593,1714-1716`, `app/templates/holerite/_drawer_modo_lote.html:30`, `app/holerite/tests/test_drawer_erro.py:24-28`
+
+**Cura:** x_3 mais vincular toda escrita, swap, polling e retorno de erro à identidade vigente. Preservar o recorte nos erros da matriz. A razão social na prévia permite perceber a divergência, mas o POST continua selecionando pelo ID. `app/templates/holerite/_lote_progresso.html:7-9,119-127`, `app/holerite/views.py:1700-1713`
 
 ## 18/12 22:28 · sessao 7d2ee756ac8f · - · - · origem=Ronald (tmux)
 
@@ -2368,223 +2448,4 @@ def make_b(modo):
 
 [truncado em 20000 de 48535 caracteres]
 
-## 18/12 21:56 · sessao 89bb4bb83c96 · - · - · origem=Ronald (tmux)
-
-- Lacuna (a) permanece real. R3 determina o crédito dos pares fechados, L-031/L-032 determinam a pausa, L-115 determina a saída posicional e L-131 determina o destinatário após um vão reconhecido. A composição com períodos anteriormente pagos permanece sem julgamento localizado. (`app/docs/PROMPTS.md:1356-1358`; `app/docs/LEIS.md:79-82,154,158`)
-- A opção A está concretamente selada para conflitos entre a pausa posicional e o par pago. No exemplo col749, o juiz responde 447 minutos, o motor conserva 351 minutos e registra o conflito. (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:221-232`)
-- Cobertura integral da lacuna: 349 dias de crédito admitido, 236 pares colaborador–competência e 2.950 minutos de déficit candidato. O efeito financeiro independente permanece bloqueado. (`x_4_censo.txt:42,48,51,57,60,66`)
-- Enviei ao agente principal a implementação proposta de `make_a(mode)`, preservando as âncoras do controle zero de x₂ e contando separadamente as composições cuja autoridade permanece insuficiente. A execução está [nao verificado].
-- Nenhum arquivo foi criado, editado ou apagado.
-
-## 18/12 21:54 · sessao f9ffffefcadb · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suite, seguido do opus verificador | onde: app/folha/fora_da_folha.py:353
-
-## 1. Construção
-
-| Arquivo | Bloqueio | Alteração |
-|---|---|---|
-| `app/folha/fora_da_folha.py:353` | B1 | Preserva o texto do fio do colaborador, consulta as permissões das ofertas administrativas e devolve `aviso_cadastral` em campo próprio. |
-| `app/escala/services/cadastro_realidade.py:1126` | B2 | Compara vínculo histórico e mês civil da medição antes de suprimir a A11 agregada. |
-| `app/ponto/services/esmeril_espelho.py:278` | B2 | A lavra passa a conservar `medido_ate` e `ecs_a11`, testemunhas da medição existente. |
-| `app/ponto/services/esmeril_espelho.py:38` | B3 | Extrai a caminhada por competência, compartilhada pela janela do Esmeril e pelo leitor dos Retratos. |
-| `app/escala/services/cadastro_realidade.py:660` | B3 | Percorre as competências abertas até a primeira entregue ou o Retrato mais antigo. |
-| `app/escala/services/cadastro_realidade.py:1349` | B4 | Retira a A11 datada quando o desempate obtém resposta diferente de CADASTRO. Conserva-a perante `None`. |
-| `app/folha/fora_da_folha.py:22` e `app/escala/services/cadastro_realidade.py:1429` | F7 | Corrige a descrição do aviso cadastral e a legenda do PDF. |
-| `app/folha/tests/test_dono_cadastral_do_dia.py:216` | B1–B4 | Acrescenta e reforça os casos de regressão, com relógio congelado. |
-
-Em B2, acrescentei as duas testemunhas à lavra porque a data da publicação pode diferir do fim da janela medida e o vínculo histórico pode ser corrigido posteriormente. Ambas vêm da medição existente. Lavras anteriores usam o carimbo e o carregador histórico como evidência disponível. Sem data ou vínculo recuperável, conserva-se a agregada. `app/ponto/services/esmeril_espelho.py:115-119,250-279`, `app/escala/services/cadastro_realidade.py:1126-1142,1226-1230`
-
-## 2. Provas pedidas
-
-### B1 — Oferta e permissão
-
-`enderecos` já chega filtrado à retenção individual.
-
-- `publicacoes_dos_dias` chama `destinos_das_datas` e entrega ao serializador somente os destinos resultantes. `app/folha/portas_retencao.py:340-355`
-- O C19 aplica `pode_abrir` às telas administrativas e verifica as permissões da Central e do chamado. `app/chamados/services/tarefa_do_dia.py:1015-1058`
-- O fio do colaborador publica `porta_app`. A projeção dos endereços administrativos mora em `_ofertas_da_retencao`. `app/chamados/services/tarefa_do_dia.py:847,923-980`
-- A retenção individual usa essa oferta e o portão existente `enderecos_autorizados_na_foto` para distinguir a ausência de endereço administrativo da falta de permissão. `app/chamados/services/tarefa_do_dia.py:1150-1161`, `app/folha/fora_da_folha.py:353-376`
-
-O caso do dia 16/12 informado no laudo fica coberto pelo selo do fio colab. O resultado efetivo em produção permanece [nao verificado]. `app/folha/tests/test_dono_cadastral_do_dia.py:216-236`
-
-### B2 — Identidade da pendência
-
-A medição da A11 consulta `vinculo_do_dia_carregado` para o fim da janela. A lista consulta sua versão plural, que usa a mesma autoridade, e exige coincidência do vínculo e do mês civil. `app/ponto/services/esmeril_espelho.py:113-119`, `app/escala/alimentacao.py:329-346`, `app/escala/services/cadastro_realidade.py:1139-1142,1226-1230`
-
-### B3 — Universo
-
-`janelas_da_lista` consulta K6 durante a caminhada. `janela` conserva a competência inicial e a parada por célula, terminando ontem. O leitor do Retrato acrescenta o limite do acervo existente. `app/ponto/services/esmeril_espelho.py:38-78`, `app/escala/services/cadastro_realidade.py:660-669`
-
-`competencias_a_lavrar` permanece com seu contrato anterior, incluindo o uso pelo C11. `app/ponto/services/he_pendente_lavrado.py:330-346`, `app/escala/services/cadastro_realidade.py:612-640`
-
-### B4 — Precedência confirmada
-
-O juiz retorna CADASTRO diante de folga indefinida na linha 98, antes dos ramos BATIDA nas linhas 104 e 106. A condição exigida pelo brief está garantida. `app/ponto/management/commands/e6_oraculo.py:98-110`
-
-## 3. Quem mais lê
-
-- **`o_que_segura`** — consumidores encontrados nos selos de retenção, fio, portas, HE, alimentação e desligamento. `app/folha/tests/test_haiku_fora_da_folha.py:91`, `app/folha/tests/test_os6_botao_do_dia_c3.py:151`, `app/folha/tests/test_os6_botao_do_dia_c6.py:63`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:131`, `app/folha/tests/test_he_retem_so_o_colab.py:589`, `app/folha/tests/test_lei_desligado_nao_trava.py:102`, `app/chamados/tests/test_e3_portas_tarefa.py:269`, `app/chamados/tests/test_e3_leitores_c17_chamadores.py:122`, `app/chamados/tests/test_n1_alimentacao_unica.py:161`, `app/chamados/tests/e3_v8_apoio.py:110`, `app/chamados/tests/test_e3_r3_c15_sem_banco.py:282`. Outros consumidores externos à cópia [nao verificado].
-- **`janela` e `assinaturas_do_colab`** — anomalias individuais, frota, API da mensageria e escala certa. `app/ponto/services/esmeril_espelho.py:222-260`, `app/api/views_mensageria.py:1824`, `app/escala/services/escala_certa.py:42`.
-- **Lavra do Esmeril** — Cadastro x Realidade, aplicação de proposta, escala automática, validação dos chamados, pautas e comando do Esmeril. `app/escala/services/cadastro_realidade.py:1017`, `app/escala/views.py:723`, `app/escala/services/escala_auto.py:168`, `app/chamados/services/validacao.py:1358`, `app/ponto/services/pautas_do_esmeril.py:57`, `app/ponto/management/commands/esmeril_espelho.py:16`.
-- **`_folgas_retidas_publicadas` e `um_dono_por_dia`** — chamadas por `lista`. Seus resultados alimentam HTML, PDF, vigia do fio e os comandos consumidores de C7 e C8. `app/escala/services/cadastro_realidade.py:1096,1116`, `app/escala/views.py:760-766`, `app/chamados/services/vigia_fio.py:192-197`, `app/escala/management/commands/fechar_avisos_regua_na_lista.py:28-34`, `app/ponto/management/commands/fechar_chamados_vinculo_na_lista.py:36-42`.
-
-## 4. RED esperado
-
-Todos os selos abaixo pertencem a `app/folha/tests/test_dono_cadastral_do_dia.py`. O motivo do RED indicado é por leitura estática. A execução contra a BASE permanece [nao verificado].
-
-| Caso | Teste | Motivo esperado do RED | [nao verificado]
-|---|---|---|
-| B1a | `test_pendente_no_app_tem_dono_unico_e_dia_na_lista` — linha 216 | Texto de destravamento do app substituído pela falta de acesso. |
-| B1b | `test_retencao_individual_endereco_administrativo_sem_permissao` — linha 238 | Ausência do campo próprio do aviso. Confere também o usuário autorizado. |
-| B2a | `test_a11_agregada_e_datada_do_mes_anterior_do_mesmo_vinculo` — linha 425 | Supressão indevida entre meses distintos. |
-| B2b | `test_a11_agregada_do_vinculo_de_ontem_e_datada_do_novo` — linha 435 | Supressão pelo vínculo de hoje. |
-| B2c | `test_a11_datada_representa_agregada_do_mes_e_vinculo_medidos` — linha 444 | A agregada sobra apesar da identidade histórica. Inclui controles da lavra antiga e da falta de data. |
-| B2 adicional | `test_a11_usa_fim_medido_quando_carimbo_da_lavra_e_de_outro_mes_da_janela` — linha 460 | Supressão usando o mês incorreto da medição. |
-| B2 adicional | `test_a11_preserva_agregada_quando_vinculo_historico_muda_apos_lavra` — linha 470 | Perda da pendência do vínculo originalmente medido. |
-| B3a | `test_a11_visita_retrato_da_terceira_competencia_aberta` — linha 491 | Aviso da terceira competência ausente. |
-| B3b | `test_a11_para_na_competencia_entregue_sem_pular_para_a_anterior` — linha 498 | Falha no controle anterior à entrega. Depois da entrega, exige a exclusão das duas competências anteriores. |
-| B4 | `test_a11_lavrada_e_c9_divergentes_leem_o_juiz_atual` — linha 512 | A11 antiga permanece após resposta BATIDA. |
-
-**Inversão solicitada em B4:** o teste passa a exigir somente C9 no dia, com dono BATIDA e ação de regularização. Confere a ausência da ordem cadastral falsa no HTML e PDF e a conservação da A11 quando o juiz responde `None`. `app/folha/tests/test_dono_cadastral_do_dia.py:512`
-
-## 5. Mutantes
-
-Os quatro blocos foram conferidos individualmente com `git apply --check --no-index`, com rc 0. A morte dos mutantes pela execução dos selos permanece [nao verificado].
-
-### M-B1
-
-Restaura a associação entre aviso cadastral sem link e falta de acesso, retirando o campo próprio do aviso. RED esperado em B1a e B1b.
-
-```diff
---- a/app/folha/fora_da_folha.py
-+++ b/app/folha/fora_da_folha.py
-@@ -348,32 +348,15 @@
-     portas = {d['data']: _porta(colab, d['data'], _cg, turnos_por_data=turnos) for d in _dias}
-     publicacoes = publicacoes_dos_dias(colab, _dias, portas, agora, para_lavra=False, usuario=usuario,
-                                       pode_abrir=pode_abrir, turnos_por_data=turnos)
--    # A publicação individual recebe endereços já filtrados. Quando faltam,
--    # leia a oferta do C19 e o portão de permissão, inclusive o da Central.
--    sem_links = [(d, p) for d, p in zip(_dias, publicacoes)
--                 if p.get('aviso_cadastral') and not p['enderecos'] and p['acao']['acao']]
--    sem_acesso = set()
--    if sem_links:
--        from chamados.services.tarefa_do_dia import _ofertas_da_retencao, enderecos_autorizados_na_foto
--
--        ofertas = [(d['data'], destino) for d, p in sem_links
--                   for destino in _ofertas_da_retencao(
--                       portas[d['data']] or {}, colab, d['data'], {p['acao']['acao']}, d)]
--        autorizados = {dia for dia, destino in enderecos_autorizados_na_foto(ofertas, usuario)
--                       if destino['tela'] in ('central_chamados', 'chamado')
--                       or pode_abrir is None or pode_abrir(destino['tela'])}
--        sem_acesso = {dia for dia, _ in ofertas} - autorizados
-     for d, _publicacao in zip(_dias, publicacoes):
-         _f = _publicacao['fio']
-         _links = [link_da_publicacao(_publicacao, destino) for destino in _publicacao['enderecos']]
-         _dest = texto_das_portas(_links) if _publicacao['causal'] else DESTRAVA[_f]
--        if d['data'] in sem_acesso:
-+        if _publicacao.get('aviso_cadastral') and not _links:
-             _dest = 'Sem acesso à tela da ação'
-         _out.append({'data': str(d['data']), 'veredito': d['veredito'], 'motivo': d['motivo'],
-                      'fio': _f, 'destrava': _dest, 'chamado': _publicacao['fila'],
-                      **_publicacao['acao'], 'portas': _links, 'nao_sei': _publicacao['nao_sei']})
--        if 'aviso_cadastral' in _publicacao:
--            _out[-1]['aviso_cadastral'] = _publicacao['aviso_cadastral']
-     # DESLIGADO NAO RETEM (LEI-DESLIGADO-NAO-TRAVA, corte Ronald 13/11 11:22): os dias sem decisao dele saem aqui como
-     # INFORMATIVO para o DP (rescisao), nunca em `dias` (trava) -- pela porta `folha/export.py::informativo_rescisao`,
-     # que pergunta ao MESMO laco do retentor. Nao desligado = lista vazia.
-```
-
-### M-B2
-
-Restaura a supressão pelo vínculo de hoje, retirando a comparação com a medição e o mês. RED esperado nos cinco testes B2. [nao verificado]
-
-```diff
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1223,11 +1223,7 @@
-                 continue
-             if cod == 'A11':
-                 da_lavra.add(cid)
--                ec_da_lavra = getattr(ecs_da_lavra.get(cid), 'pk', None)
--                ec_medido = (d['ecs_a11'] or {}).get(str(cid)) if 'ecs_a11' in d else ec_da_lavra
--                if ec_da_lavra is not None and ec_medido == ec_da_lavra and any(
--                        a['codigo'] == 'A11' and a['ec_do_dia'] == ec_da_lavra
--                        and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
-+                if any(a['codigo'] == 'A11' and a['ec_do_dia'] == v.get('ec_id') for a in cad.get(cid, ())):
-                     continue
-                 _e = por_cod.setdefault(cod, {'colabs': set(), 'ocorrencias': 0})
-                 _e['colabs'].add(cid)
-```
-
-### M-B3
-
-Restaura o universo de duas competências do leitor de Retratos. RED esperado em B3a e no controle inicial de B3b.
-
-```diff
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -648,20 +648,19 @@
-     from colaboradores.models import Empresa
-     from escala.alimentacao import vinculos_dos_dias
-     from folha.models import RetratoFolha
-+    from folha.export import competencia_entregue
-     from folha.portas_retencao import avisos_cadastrais_da_linha
--    from ponto.services.esmeril_espelho import janelas_da_lista
-+    from ponto.services.he_pendente_lavrado import competencias_a_lavrar
- 
-     emps = Empresa.objects.filter(ativa=True)
-     if empresas is not None:
-         emps = emps.filter(pk__in=empresas)
-     por_dia = {}
-     for emp in emps.order_by('pk'):
--        fotos = RetratoFolha.objects.filter(empresa=emp)
--        mais_antiga = fotos.order_by('ano', 'mes').values_list('ano', 'mes').first()
--        if mais_antiga is None:
--            continue
--        for _, fim in janelas_da_lista(emp, hoje, competencia_minima=mais_antiga):
--            foto = fotos.filter(ano=fim.year, mes=fim.month).first()
-+        for mes, ano in competencias_a_lavrar(emp, hoje):
-+            if competencia_entregue(emp.pk, mes, ano):
-+                continue
-+            foto = RetratoFolha.objects.filter(empresa=emp, mes=mes, ano=ano).first()
-             if foto is None:
-                 continue
-             for linha in foto.linhas or ():
-```
-
-### M-B4
-
-Retira a remoção da A11 obsoleta após a resposta do juiz. RED esperado em `test_a11_lavrada_e_c9_divergentes_leem_o_juiz_atual`.
-
-```diff
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1346,8 +1346,6 @@
-         for a in assinaturas:
-             if a['codigo'] == 'C14' and not cadastro_do_dia(cid, dia)['sem_vinculo_no_dia']:
-                 cad[cid].remove(a)
--            elif a['codigo'] == 'A11' and dono is not None and dono != 'CADASTRO':
--                cad[cid].remove(a)
-             else:
-                 a['dono_do_dia'] = dono
-         if not cad[cid]:
-```
-
-## 6. Entrega para certificação
-
-Verificação estática de sintaxe concluída nos quatro arquivos alterados. Execução Django, RED, morte dos mutantes, suíte integral e resultado em produção [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=leitores da publicação do C19 e da A11 datada, testemunha=`RetratoFolha.linhas`, K6, fim e vínculo da lavra, RED=casos da seção 4, quem-mais-le=seção 3, juízes novos=0, padrão=juiz único. `app/folha/fora_da_folha.py:353-376`, `app/escala/services/cadastro_realidade.py:644-683,1126-1142,1349`, `app/ponto/services/esmeril_espelho.py:38-78,115-119`.
-
-## 18/12 21:54 · sessao 7c309a3df4c3 · - · - · origem=Ronald (tmux)
-
-A sonda da lacuna b foi encaminhada ao agente principal com as duas alternativas, controle inativo, critérios de elegibilidade da x₂ e hipóteses explícitas sobre a distribuição da duração.
-
-O rateio da HE noturna depende da localização hipotética da pausa dentro da base. O escritor vigente calcula essa parcela recuando pelo tempo trabalhado a partir do fim do período. `app/ponto/motor_calculo_v2.py:430-472,1127-1145`
-
-O histórico registra a pergunta quantitativa como respondida, mas a resposta localizada permanece “noturno como na base”, sem estabelecer a distribuição escalar. `app/docs/RELATO.md:11149`, `app/docs/PROMPTS.md:3026,3718`
-
-Execução da sonda e resultados financeiros [nao verificado]. Nenhum arquivo alterado.
-
-_4580 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4583 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
