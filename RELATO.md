@@ -1269,6 +1269,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 06:59 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f13/r.rc (06:59 rc=0): os dois erros do verif_f12 curados no motor, 9 testes; ruff acusa B023 no teste novo (linha 190), volta ao construtor junto com o que o recorte achar.
 - 07:02 colhido MOTOR-LE-O-TURNO inteira_n1r/r.rc (07:01 rc=0): suite completa 20.871 testes OK; a versao nao pousa, o laco_n1r mandou reduzir na virada de vinculo e a medida da frota na sombra segue rodando.
 - 07:05 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f13/r.rc (07:04 rc=0): controle 66 verde, RED da f12 vermelho, 5 mutantes mortos. Volta f13b so para o ruff B023 no teste.
+- 07:08 colhido APP-MENSAGENS-MSG-0 volta_c12/r.rc (07:07 rc=1): 20.875 testes, 9 vermelhos em 3 arquivos, todos com a pergunta orfa sem chamado depois da lavra; suspeita de fixture sem adesao, em medida no laco_c12.
+- 07:08 colhido APP-MENSAGENS-MSG-0 verif_c12/r.rc (07:07 rc=3): nao aberto, volta vermelha.
+- 07:08 colhido APP-MENSAGENS-MSG-0 inteira_c12/r.rc (07:07 rc=3): nao aberta, volta vermelha.
+- 07:08 colhido MOTOR-LE-O-TURNO sonda_virada_n1r/r.rc (07:07 rc=0): comps 10/11/12 com 517/525/531 colabs com batida, zero casos nos 2 bloqueios e zero fechos perdidos pela reducao, zero erros. Zero sem controle positivo nao decide: repetida com contadores do que a sonda enxerga.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
