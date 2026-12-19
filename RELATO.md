@@ -1096,6 +1096,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 03:33 BO-ROTULO-TERCEIRO-VOCABULARIO: com a DIA no ar, a juncao passou a ter conflito em esmeril_espelho.py (4 trechos, chaves novas dos dois lados, uniao das duas); resolve-se na copia depois da liberacao do B3, com verificador e inteira da juncao.
 - 03:34 INTERVALO-PRE-ASSINALADO-CONTRATO: medida na sombra no ar (diff_f8): dias omitidos pela L-084 e DIFF 10, 11 e 12, base 4ea9994d6 contra a f8; em paralelo ao recorte.
 - 03:36 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f8/r.rc (03:35 rc=0): controle verde, RED vermelho, 61 mutantes mortos; abre verif_f8 e inteira_f8.
+- 03:42 colhido MOTOR-LE-O-TURNO decide_n1o/r.rc (03:41 rc=0): DECIDIDO PELA LEI corte TETO-VIRA-AVISO (CORTES.md:707 e 710): o par do col129 25/10 fecha com aviso quando os dois vinculos certificam o mesmo fecho; composicao troca as duas pecas pelo fecho, cada PK uma vez, sem segunda passada | contestavel.
+- 03:42 MOTOR-LE-O-TURNO: dissenso entre vinculos em que a peca dona da batida some do filtro = fora da n1p; QUANTO AFETA se mede na sombra junto da multiplicidade de PK, antes de virar pergunta de lei. PUXADA construtor_n1p.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
