@@ -1,7 +1,114 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 06:41** · publicado em **19/12/2026 06:41** (UTC-3)
+> Ultima resposta processada: **19/12/2026 06:42** · publicado em **19/12/2026 06:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 06:42 · sessao 8d8673e64fb3 · LASTRO-FAIXA-SEM-DEFAULT · leitura · origem=Code
+
+RESUMO: vermelho | falta: 30 sítios J em 11 arquivos | proximo: zerar a dívida pela DIA-DA-BATIDA-JUIZ-UNICO | onde: app/core/contratos_estruturais.py:225-231
+
+## 1. O placar real
+
+**A célula faltante hoje é `turno/marcos × um juiz por pergunta`.** Chamado já está declarado verde. (`app/core/contratos_estruturais.py:229,269`)
+
+- **Denominador:** 7 famílias × 3 contratos + 1 global − 2 famílias sem cadastro editável (chamado e escala) = 20. (`app/core/contratos_estruturais.py:1043-1051`)
+- **Numerador:** contagem das células declaradas com `verde=True`, incluindo a global. (`app/core/contratos_estruturais.py:1058-1060`)
+- **Autoridade:** a própria matriz declara o verde. O selo exige classe de teste existente, todas as exceções vazias e, para contratos de escritor único, classe de idempotência existente. (`app/core/tests/test_selo_contratos_estruturais.py:71-96,121-137`)
+
+A célula faltante declara duas exceções:
+
+| Exceção | Estado |
+|---|---|
+| `PENDENTES_TURNO` | Vazia. `app/core/juizes.py:417-442,1397` |
+| `DIVIDA_DIA_DA_BATIDA` | 30 sítios J. `app/ponto/tests/test_contract_no_batida_date.py:391-410` |
+
+Classes de teste exigidas: [nao verificado]
+
+- `JuizTurnoContratoTest`. (`app/core/contratos_estruturais.py:226`)
+- `ContractNoBatidaDateTest`, que confere o registro contra os achados AST e impede verde enquanto houver dívida. (`app/ponto/tests/test_contract_no_batida_date.py:430-437,600-606`)
+- `MatrizDoEstruturalTest` e `R6FraseDoJuizTest`, que conferem a declaração e a frase publicada. (`app/core/tests/test_selo_contratos_estruturais.py:71-96`, `app/core/tests/test_selo_r6_frase_do_juiz.py:20-25`)
+
+## 2. Condições escritas e vigência
+
+| Condição | Resultado |
+|---|---|
+| O168 e O169 | **Cumprida.** A nota da célula registra ambas pousadas. `app/core/contratos_estruturais.py:270` |
+| LASTRO como condição única, aval de 24/11 | **Superada.** O aval de 07/12 levantou essa condição após medir as duas listas vazias. `app/docs/PROMPTS.md:2872,3628`; `app/core/contratos_estruturais.py:270-275` |
+| Pouso da E4B, exigido pelo REMEDE | **Cumprida.** Original pousada em 12/11. Complemento SCA-25 pousado em `dd003c450`, 06/12 15:50, deploy OK. `app/docs/BACKLOG.md:2594`; `app/docs/RELATO.md:896-901` |
+| Passo 4 da CADEIA-DO-CONTRATO-20 | **Cumprida.** Registro de 12 testes OK com chamado verde. Cadeia registrada como pousada em `a0311aab1`. `app/core/contratos_estruturais.py:273-275`; `app/docs/BACKLOG.md:2115` |
+| LASTRO-FAIXA-SEM-DEFAULT | **Implementação presente.** Mapa explícito, recusa `TipoSemFaixa`, testes e vigia dos tipos ativos. `app/ponto/precedencia.py:48-109`; `app/ponto/tests/test_faixa_sem_default.py:24-45,150-200`; `app/ponto/services/vigia_ausencia.py:217-220` |
+| Dia da batida | **Não cumprida.** O registro efetivo ainda contém sítios J e a matriz mantém turno/marcos vermelho. `app/ponto/tests/test_contract_no_batida_date.py:391-410`; `app/core/contratos_estruturais.py:225-231` |
+
+O pouso da LASTRO às 06:36 de 19/12 é a premissa fornecida. A confirmação independente do hash, do deploy, da suite e do contador de tipos ativos em produção fica [nao verificado]. [nao verificado]
+
+### Qual corte vale
+
+1. **24/11 09:15:** LASTRO era condição única para fechar chamado. (`app/docs/PROMPTS.md:2872`)
+2. **04/12 21:50:** REMEDE exige pouso da E4B e PAREI antes da ESMERIL. (`app/docs/PROMPTS.md:3507-3508`)
+3. **07/12 10:41:** autoriza declarar chamado verde, comprová-lo pelos selos e pousar em 19/20. Revoga a dependência anterior da LASTRO nessa célula. (`app/docs/PROMPTS.md:3628`; `app/core/contratos_estruturais.py:270-275`)
+4. **18/12 14:05:** encerrava DIA-DA-BATIDA com lista e remetia os 14 sítios do motor ao v3. (`app/docs/CORTES.md:740-744`)
+5. **18/12 14:10 — vigente:** substitui integralmente o anterior. Mantém a obra viva até zerar a catraca, virar turno/marcos verde e alcançar a frase 20/20. (`app/docs/CORTES.md:751-757`)
+
+### CONGELA-O-20 e série E
+
+O corte de 11/11 também incluiu E3-LEITORES, E4B, E4C e E4D até zerar `fio_morto_alcance`. É a condição de conclusão da série E e da organização da fila. (`app/docs/CORTES.md:557`)
+
+- E3-LEITORES consta absorvida. (`app/docs/BACKLOG.md:2570`)
+- E4C tem pousos registrados, inclusive F8 e sua fila pós-pouso. (`app/docs/BACKLOG.md:2480-2481`)
+- E4D rota B tem pouso registrado, com complementos pendentes. (`app/docs/BACKLOG.md:841`)
+- A conclusão integral de ORDEM-ATE-O-ZERO e as três rodadas exigidas continuam [nao verificado]. (`app/docs/BACKLOG.md:2581`)
+
+## 3. Lista fechada do que falta
+
+São **30 sítios registrados, 16 fora do motor e 14 no motor**. A contagem usa os ordinais classificados como `J` pelo registro atual. (`app/ponto/tests/test_contract_no_batida_date.py:391-410`)
+
+| Arquivo sob `app/` | Sítios | Prova no registro |
+|---|---:|---|
+| `chamados/services/disputa_emissao.py` | 2 | `test_contract_no_batida_date.py:172-174` |
+| `escala/utils.py` | 1 | `test_contract_no_batida_date.py:232-238` |
+| `folha/export.py` | 1 | `test_contract_no_batida_date.py:243-244` |
+| `ponto/calculador/nucleo.py` | 2 | `test_contract_no_batida_date.py:249-255` |
+| `ponto/janelas.py` | 1 | `test_contract_no_batida_date.py:257-258` |
+| `ponto/motor_calculo_v2.py` | 14 | `test_contract_no_batida_date.py:295-310` |
+| `ponto/propositor.py` | 1 | `test_contract_no_batida_date.py:312-314` |
+| `ponto/services/cartorio.py` | 1 | `test_contract_no_batida_date.py:319-320` |
+| `ponto/services/credito_parcial.py` | 1 | `test_contract_no_batida_date.py:323-324` |
+| `ponto/services/dia_pago.py` | 1 | `test_contract_no_batida_date.py:326-327` |
+| `ponto/services/fechamento.py` | 5 | `test_contract_no_batida_date.py:337-345` |
+
+**Dona dos 11 arquivos nesta dívida:** DIA-DA-BATIDA-JUIZ-UNICO, pelo corte vigente. Os 49 do corte e os 48 do BACKLOG são contagens anteriores. Há baixas posteriores registradas no RELATO. (`app/docs/CORTES.md:751-757`; `app/docs/BACKLOG.md:1925`; `app/docs/RELATO.md:10359,10444,10507`)
+
+MOTOR-LE-O-TURNO também possui escopo registrado sobre motor, calculador e DiaPago. (`app/docs/BACKLOG.md:2538`)
+
+### Ato exato da futura virada
+
+A célula ainda não pode virar. Quando a dívida estiver efetivamente zerada:
+
+1. Baixar os sítios curados do registro, com o selo AST conferindo a correspondência exata. (`app/ponto/tests/test_contract_no_batida_date.py:431-437`)
+2. Comprovar DIFF das competências 10, 11 e 12 antes de cada pouso que toque o motor, conforme o `!` já concedido para os 14 sítios. (`app/docs/CORTES.md:753-756`)
+3. Trocar `verde=False` por `verde=True`. (`app/core/contratos_estruturais.py:229`)
+4. Remedir a frase do R6 no mesmo ato para `contratos_estruturais: 20/20 verdes`. (`app/core/placar_estrutural.py:443`; `app/core/tests/test_selo_r6_frase_do_juiz.py:21-25`)
+
+**Achado adicional da leitura:** o teste Haiku usa `next(...)` sobre as células vermelhas. Em 20/20, esse iterador fica vazio e lança `StopIteration`. O selo existente precisa de uma fixture adequada para testar a transição. Seu dono histórico é O135. (`app/core/tests/test_haiku_contratos_estruturais.py:64-74`; `app/docs/BACKLOG.md:1584`)
+
+## 4. O que acontece em 20/20
+
+### Consequências do placar
+
+- Violações dos contratos passam a constituir **vermelho no commit**, conforme o corte original. (`app/core/placar_tickets.py:322-325`)
+- A moratória de lei L-117 extingue-se automaticamente. (`app/docs/LEIS.md:140`)
+- Obras com gatilho expresso pós-20/20 tornam-se elegíveis, como IA-DOMINIO-POR-FERRAMENTA. (`app/docs/BACKLOG.md:825`)
+
+### O que depende do Ronald ou de outras condições
+
+- **ESMERIL-V2/O243:** escrever no topo do RELATO o `PAREI ! ESMERIL-V2` e O243 prontas para disparo, esperando Ronald. O disparo é manual. (`app/docs/PROMPTS.md:3508`; `app/docs/BACKLOG.md:843,1932`)
+- A fila congelada de 10/09 possui condição própria, `toques_pendentes_semana < 100`. (`app/docs/TICKETS.md:836-845`)
+- O encerramento integral do estrutural possui quatro parâmetros, 20/20, ESPELHO-VERDADE, FOLHA-ONLINE e BATERIA verde nas quatro famílias de dinheiro. Portanto, a restrição da L-096 durante a obra estrutural ainda depende desse encerramento. (`app/docs/CORTES.md:693`; `app/docs/LEIS.md:116`)
+- Faturamento possui portão próprio, incluindo os 15 invariantes zerados em sequência de rodadas. (`app/docs/LEIS.md:143`)
+
+**Próximo passo autorizado:** continuar DIA-DA-BATIDA-JUIZ-UNICO pelo corte de 18/12 14:10, usando o juiz existente `dia_das_batidas`, até a catraca zero. (`app/docs/CORTES.md:751-757`)
+
+A auditoria foi feita por leitura estática. Execução atual dos testes e confirmação independente do HEAD [nao verificado]. [nao verificado]
 
 ## 19/12 06:41 · sessao a529d9fd2767 · - · - · origem=Ronald (tmux)
 
@@ -1918,21 +2025,4 @@ Em x_3, após 29/10 há **54 eventos INDET**, em 30 datas, com soma diária de 4
 
 Desvio da dieta informado ao agente principal: janela `app/ponto/juiz_batida.py:225-358`, de 134 linhas. Nenhuma execução da medida ou escrita de arquivo.
 
-## 19/12 06:01 · sessao 496d45250cbd · - · - · origem=Ronald (tmux)
-
-**Item 2 — A queda tem mecanismos documentados, mas sua causa específica permanece [nao verificado].**
-
-- 25–26/10, a reabertura passou a consultar a premissa e exigir fato novo após fechamento administrativo. `app/docs/BACKLOG.md:1884`, `app/chamados/models.py:1442-1464,1479-1493`.
-- 27/10, o fechamento sistêmico passou a consultar a mesma premissa, interrompendo ciclos por julgamentos divergentes. `app/docs/BACKLOG.md:1896`, `app/chamados/models.py:810-832`.
-- 28/10, o dedup ganhou identificação e trilha do sobrevivente. A revisão de 31/10 concentrou no próprio gate a escolha determinística pelo C8. `app/docs/BACKLOG.md:933`, `app/chamados/models.py:834-854`.
-- 29/10, O-OUTBOX e ORFAS passaram ao julgamento por evento, com vigia registrado de 332 para zero. `app/docs/BACKLOG.md:26-28,818-820`, `app/chamados/tests/test_orfas_pelo_evento.py:1-16`.
-- 30/10, a régua passou a vetar diretamente na porta de renascimento. `app/docs/BACKLOG.md:1181`, `app/chamados/models.py:1113-1122`.
-- 05/11, `reconciliar_chamados` deixou de reatar órfãs a cada quinze minutos. Emissão e batida continuam chamando a porta. `app/chamados/management/commands/reconciliar_chamados.py:1-15,29`, `app/chamados/reconciliador.py:1961-1968`.
-
-**A main ainda admite o caso sequencial (i).** O lookup de `abrir` identifica o módulo e dia, conforme x_5 e `app/chamados/reconciliador.py:1033`. O dedup renasce encerrado com premissa viva em `app/chamados/models.py:998-1024`. A guarda posterior de irmão exige o mesmo `entrada_timestamp` e devolve `None` sem ele. `app/chamados/juizes.py:2457-2464,2492-2526`. O contexto C2 não fornece esse timestamp. `app/chamados/reconciliador.py:882,898-907`.
-
-O teste sequencial acrescentado instancia precisamente B resolvido e T vivo, ambos sem `entrada_timestamp`, exigindo recusa antes de `abrir`. `app/chamados/tests/test_emissao_reemite_c2.py:126-134,148-161,194-199`. O lado main de x_5 não contém o predicado D1 que atende essa asserção. Resultado executado do RED [nao verificado].
-
-A redução temporal dos eventos é compatível com as curas documentadas, mas o material não atribui cada evento a um escritor, nem prova a supressão da classe sequencial em produção. [nao verificado]
-
-_4847 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4848 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
