@@ -10336,6 +10336,10 @@ DESPACHO UI-SETAS-CLASSE: leitura final -> opus
   falha/limite = registro que falha nao muda rc nem derruba o job; prazo de 2 s por operacao; a tentativa conta como DESCOBERTA
   medida = parte dos vermelhos com causa acima de 42% em 3 dias, e DESCOBERTOS em zero
   quem desliga = a sessao, por git revert e bin/deploy.sh, se mudar rc, atrasar job ou seguir sem efeito real por 3 dias
+- 21:05 colhido PREVISTO-ZERADO-SEM-GUARDA mutantes_c14/r.rc (21:04 rc=0): 23 mutantes com troca unica; recorte_c14m rodando em duas copias. Lacunas a decidir: trava redundante do plantio (materializacao.py:2373) e ordem da propagacao de feriado sem RED (feriado_do_posto.py:369).
+- 21:04 colhido ESCADA-PELA-COTA-1312-1825 construtor_c2/r.rc (21:01 rc=0): verde, commit aab5a86f6 na copia; verificador aberto (verif_c2).
+- 21:04 colhido LIMPEZA-3-ORIGEM-1212-2010 verif_s2/r.rc (21:01 rc=0): bloqueia 2 (eram 3): alcance da ressalva e texto escondido em <pre>; construtor_s3 na fila de vaga.
+- 21:04 DESPACHO ESCADA-PELA-COTA-1312-1825: verificador -> Codex | LIMPEZA-3-ORIGEM-1212-2010: cura s3 -> Codex
 - 21:01 colhido MOTOR-LE-O-TURNO conta_frota_n1h/r.rc (20:59 rc=0): script do censo dos bloqueios 2 e 3 pronto, so leitura; ensaio de ate 13 colaboradores e depois a frota, na fila da sombra (censo_n1h).
 - 20:58 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4g/r.rc (20:57 rc=0): recorte verde; com a volta verde, a cadeia abre verificador e inteira
 - 20:57 colhido PREVISTO-ZERADO-SEM-GUARDA recorte_c14/r.rc (20:54 rc=0): controle verde (238 testes), RED e os 2 mutantes da c14 mortos. DESPACHO PREVISTO-ZERADO-SEM-GUARDA: volta -> pista | mutantes da tabela da c13 -> Codex leitura
