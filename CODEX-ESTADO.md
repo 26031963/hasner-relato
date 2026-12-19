@@ -1,7 +1,241 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:26** · publicado em **19/12/2026 13:26** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:30** · publicado em **19/12/2026 13:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:30 · sessao 95ec631ab46b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | bloqueia 2 | proximo: Code confirmar HE60 e ata escalar, certificar REDs e mutantes | onde: app/ponto/services/esmeril_espelho.py:214, app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:150.
+
+Cura construída nos seis arquivos autorizados. Os dois pontos de parada, D2 e D5, aguardam execução integrada [nao verificado].
+
+## 1. Diff por decisão
+
+| Decisão | Alteração | Onde |
+|---|---|---|
+| D1 | Células carregadas com `janela_com_pad` pelo carregador existente. Vínculos incluem as geradoras nomeadas pelas células carregadas. | `app/ponto/services/esmeril_espelho.py:122–126,201–214` |
+| D2 | Captura do resultado real de `apurar_por_fatia`, com cobrança dos períodos e da HE por dia do turno. Asserções anteriores preservadas. | `app/ponto/tests/test_esmeril_espelho.py:119–229` |
+| D3 | Reconhecimento de `apurar_por_fatia`, inclusive por apelido. Descrição do esmeril atualizada para A1/A6. | `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:114,147,268` |
+| D4 | Identidade, DNA, vínculo e alimentação em memória na montagem comercial. | `app/ponto/tests/test_ramo2b_motor_reds.py:82–113` |
+| D5 | Trava Empresa antes de criar as perguntas. Cobrança da ata escalar e da vitalidade da pergunta no destino antes da migração. | `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:50–55,144–164` |
+| D6 | Controle da geometria original pela O73. Novas geometrias para 8, −8, 360 e 361 segundos. | `app/ponto/tests/test_par_relampago_nao_se_julga.py:47–119` |
+| D7 | Única alteração de produção no esmeril. Cinco arquivos de testes completam a entrega. | Seis arquivos acima. | [nao verificado]
+| D8 | Plantão fora do escopo. | `app/ponto/motor_calculo_v2.py:4010` |
+
+### D1 — molde das autoridades existentes
+
+O fechamento alimenta o motor e a porta por fatia com o mapa de células do envelope. `app/ponto/services/fechamento.py:840,987–993`.
+
+O espelho carrega a geometria da janela ampliada e entrega explicitamente essa geometria à porta por fatia. `app/ponto/services/espelho.py:1107–1116,1223–1226`.
+
+O esmeril passa a carregar a janela completa de −2/+1 dias, utilizando `celulas_do_periodo`. O recorte interior `cels` conserva a finalidade das contagens. `app/ponto/turnos.py:1848–1861`, `app/escala/alimentacao.py:54–78`, `app/ponto/services/esmeril_espelho.py:122–126`.
+
+Acrescentei um RED para esse recorte. Uma órfã interior e duas no pad devem produzir medida 1 e ausência de A5. Com as três órfãs na contagem, A5 acenderia indevidamente. `app/ponto/tests/test_esmeril_espelho.py:231–244`.
+
+## 2. Conta dos seis vermelhos
+
+### 1. Comercial mensal
+
+- E19:50–S00:00 = 250 min.
+- E01:00–S07:00 = 360 min.
+- Trabalhado = 610 min.
+- HE = 610 − 480 = 130 min.
+- Banco = (610 − 130 − 2640) / 60 = **−36 h**.
+
+A montagem segue o modelo em memória do c2l. As cobranças T610, HE130 e banco−36 permanecem. `app/ponto/tests/test_ramo2b_c2l_red_motor.py:17–46`, `app/ponto/tests/test_ramo2b_motor_reds.py:82–113`.
+
+Execução integrada [nao verificado].
+
+### 2. Migração com falta da pausa
+
+Presença de 720 minutos, desconto cadastral de 60, P660/T660/I0. Permanecem duas faltas escalares, ambas sem hora nominal.
+
+O teste exige `intervalo_saida`, `intervalo_volta`, veredito `furo`, protesto `FURO_PARCIAL` e pergunta viva no destino. Depois exige `PAREI`, rollback, foto intacta e nenhum arquivo de reversão. `app/ponto/juiz_batida.py:267–273,315–338`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:144–164`.
+
+Publicação efetiva da ata e veto da migração [nao verificado].
+
+### 3. A6 noturno e controle diurno
+
+| Dia do turno | Diurno | Noturno |
+|---|---:|---:|
+| 03/08 | 300 − 240 = HE60 | 300 − 240 = HE60 |
+| 05/08 | 300 − 240 = HE60 | 300 − 240 = HE60 |
+| 07/08 | 300 − 240 = HE60 | 300 − 240 = HE60 |
+
+A última madrugada noturna depende da célula de 08/08. A cobrança agora alcança o resultado real da porta por fatia antes da assinatura A6. `app/ponto/tests/test_esmeril_espelho.py:104–114,143–152,179–194`.
+
+HE60 efetivamente retornada pela fatia [nao verificado].
+
+### 4. A6 com período repetido
+
+| Dia do turno | Períodos |
+|---|---|
+| 03/08 | 420 − 360 = HE60 e 180 − 120 = HE60 |
+| 05/08 | 180 − 120 = HE60 |
+| 07/08 | 180 − 120 = HE60 |
+
+Quatro períodos, três dias distintos. O controle de dois dias exige três períodos com HE60 e ausência de A6. `app/ponto/tests/test_esmeril_espelho.py:209–229`, `app/ponto/services/esmeril_espelho.py:219–241`.
+
+Execução integrada [nao verificado].
+
+### 5. Par relâmpago
+
+Pela O73, a saída das 13:01:28 é interna na geometria original. A última saída ocorre depois das 22h, logo a antecipada é zero. `app/ponto/motor_calculo_v2.py:1170–1183`, `app/ponto/calculador/regras.py:294–297`.
+
+Executei isoladamente as funções reais extraídas por AST, com instantes no fuso de São Paulo e sem Django. [nao verificado]
+
+| Geometria | Antecipada obtida |
+|---|---:|
+| Fragmento sozinho | 518,68 min |
+| Geometria original, 361 s | 0 |
+| Segundo par externo de 8 s | 0 |
+| Segundo par externo invertido, −8 s | 0 |
+| 21:34:00–21:40:00, 360 s | 0 |
+| 21:33:59–21:40:00, 361 s | **20 min** |
+
+`app/ponto/tests/test_par_relampago_nao_se_julga.py:47–119`.
+
+A conta do último caso é `720 − (181,61 + 19,71 + 361/60) = 512,66`. Os 20 minutos de antecipada externa cabem integralmente no teto. `app/ponto/motor_calculo_v2.py:1354–1378`.
+
+### 6. Censo S3
+
+A varredura AST da implementação atual encontrou:
+
+- 11 sítios censados.
+- Zero sítio novo.
+- Zero sítio mudo.
+- Reconhecimento da chamada direta e por apelido.
+
+`app/ponto/tests/test_s3_leitor_nao_chama_motor.py:147–184,216–245`.
+
+As outras chamadas de produção a `apurar_por_fatia` pertencem aos donos declarados, fechamento e espelho. `app/ponto/services/fechamento.py:991`, `app/ponto/services/espelho.py:1224`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:31–38`.
+
+## 3. D5 — alcance da ordem das travas
+
+Existe caminho de produção alcançável com a trava do colaborador já tomada.
+
+1. A rejeição de batida offline chama `apagar`. `app/ponto/views.py:489`.
+2. A porta trava o colaborador antes do DELETE. `app/ponto/registro_batida.py:434–442`.
+3. O signal do DELETE chama o cartório dentro do ato. `app/ponto/signals.py:114,175–176`.
+4. Caso a publicação escalar exija a trava da empresa ainda ausente, o cartório desfaz o savepoint e agenda nova lavra após o commit. `app/ponto/services/cartorio.py:1409–1414,1704,2468–2477,2549–2554`.
+
+Nesse intervalo, a ata anterior pode continuar disponível. Ocorrência efetiva em produção e conclusão do callback [nao verificado].
+
+## 4. Contraexemplo adicional para D1
+
+Considere uma troca de vínculo em 08/08, imediatamente após o fim da janela em 07/08.
+
+A célula de 08/08 pode nomear um vínculo cujo início esteja fora da janela interior. A alimentação truncada perde tanto a célula quanto o candidato necessário ao julgamento da virada. Com o pad e as geradoras carregados, `carregar_dono` recebe os insumos para identificar o vínculo de cada lado da transição. `app/escala/alimentacao.py:165–188`, `app/ponto/services/fechamento.py:264–276,339–381`.
+
+A geometria integrada desse contraexemplo permanece [nao verificado].
+
+## 5. Quem mais lê
+
+| Consumidor | Leitura |
+|---|---|
+| Retrato individual e API | `app/ponto/services/esmeril_espelho.py:253–257`, `app/api/views_mensageria.py:1825` |
+| Retrato da frota | `app/ponto/services/esmeril_espelho.py:269–292,390` |
+| Pautas administrativas | `app/ponto/services/pautas_do_esmeril.py:57` |
+| Escala certa, A2/A8 | `app/escala/services/escala_certa.py:42`, retorno antecipado em `app/ponto/services/esmeril_espelho.py:132–136` |
+| Fechamento e espelho | `app/ponto/services/fechamento.py:991`, `app/ponto/services/espelho.py:1224` |
+| Falta escalar e competência entregue | `app/ponto/services/cartorio.py:1704–1712,2167,2347`, `app/folha/export.py:1335–1353` |
+
+## 6. Mutantes para o Code
+
+Os blocos descrevem mutantes independentes. Execução e morte de todos os mutantes [nao verificado].
+
+**M1 — restaurar a alimentação interior para o motor e as fatias.**
+
+Os REDs A6 devem acusar a perda da testemunha financeira na última madrugada. `app/ponto/tests/test_esmeril_espelho.py:151,191,227`.
+
+```diff
+--- app/ponto/services/esmeril_espelho.py:203
++ _celulas = {(c.pk, d): cel for d, cel in cels.items()}
+```
+
+**M2 — contar também as células do pad.**
+
+A medida passaria de 1 para 3 e A5 acenderia. `app/ponto/tests/test_esmeril_espelho.py:231–244`.
+
+```diff
+--- app/ponto/services/esmeril_espelho.py:126
+- cels = {d: cel for (_, d), cel in _celulas.items() if ini <= d <= fim}
++ cels = {d: cel for (_, d), cel in _celulas.items()}
+```
+
+**M3 — retirar a porta por fatia do censo.**
+
+O selo da chamada transitiva e o selo da lista devem acusar a omissão. `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:268–285`.
+
+```diff
+--- app/ponto/tests/test_s3_leitor_nao_chama_motor.py:147
+- CHAMADAS = ('autoridade_do_periodo', 'espelho_do_colab', 'calcular_mes', 'resumo_abertos_do_periodo',
+-             'apurar_por_fatia')
++ CHAMADAS = ('autoridade_do_periodo', 'espelho_do_colab', 'calcular_mes', 'resumo_abertos_do_periodo')
+```
+
+**M4 — retirar a trava antecipada da empresa.**
+
+A precondição dos dois marcos escalares deve falhar antes da migração. `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:150–158`.
+
+```diff
+--- app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:55
+- travar_entrega(self.emp.pk)
+```
+
+**M5 — ampliar o teto temporal em um segundo no motor.**
+
+O caso de 361 segundos passaria a produzir antecipada zero. `app/ponto/tests/test_par_relampago_nao_se_julga.py:104–110`.
+
+```diff
+--- app/ponto/motor_calculo_v2.py:1291
+- if _dur_s <= 0 or _dur_s <= _TETO_REL:
++ if _dur_s <= 0 or _dur_s <= _TETO_REL + 1:
+```
+
+**M6 — retirar o veto do par ínfimo ou invertido.**
+
+Os casos de 8, −8 e 360 segundos passariam a permitir a antecipada externa de 20 minutos. `app/ponto/tests/test_par_relampago_nao_se_julga.py:61,96,112`.
+
+```diff
+--- app/ponto/motor_calculo_v2.py:1294
+- if _aberto or _nulo:
++ if _aberto:
+```
+
+**M7 — retirar O73 do calculador.**
+
+O controle da geometria original voltaria a cobrar 518,68 minutos pela saída interna. `app/ponto/tests/test_par_relampago_nao_se_julga.py:85–94`.
+
+```diff
+--- app/ponto/calculador/regras.py:296
+- if len(_marcos_das_pontas) == 1:
+-     MotorBase._corrigir_pontas_sem_marcos_intervalo(_ps, next(iter(_marcos_das_pontas)))
+```
+
+**Complementar D4 — retirar a identidade do colaborador.**
+
+A pilha fornecida em x_2 registra a falha por ausência de `colab.pk`. A restauração da montagem insuficiente deve voltar a acusar essa ausência. `app/ponto/juiz_batida.py:864–880`.
+
+```diff
+--- app/ponto/tests/test_ramo2b_motor_reds.py:107
+  with patch('ponto.turnos._escalas_da_ata', return_value={colab.pk: vinculo}):
++     del colab.pk
+      resultado = _mensal(motor, vinculo, ('19:50', '00:00', '01:00', '07:00'))
+```
+
+## 7. Entrega e LEI-AKITA
+
+- **Origem:** `app/ponto/services/esmeril_espelho.py:125,210–214`.
+- **Testemunha:** célula pelo carregador único. `app/escala/alimentacao.py:54–78`.
+- **RED:** `app/ponto/tests/test_esmeril_espelho.py:143–152,179–229`.
+- **Juízes novos:** zero. `app/ponto/services/esmeril_espelho.py:201–214`.
+
+Verificações locais concluídas: compilação em memória dos seis arquivos, censo AST, execução isolada da aritmética D6 e `git diff --check`. O diff contém exatamente os seis arquivos autorizados.
+
+Django, banco, Docker, rede, commit e bytecode ficaram fora da execução. [nao verificado]
+
+**Pendências de certificação:** HE60 pela fatia real, ata escalar sob a ordem correta de travas, RED-CERTO, morte dos mutantes, suíte integral e APROVA-DIFF do opus [nao verificado]. [nao verificado]
 
 ## 19/12 13:26 · sessao 0e68889bda01 · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -2101,25 +2335,4 @@ Desligar a flag parcial também contradiz `app/ponto/tests/test_camada2_parcial.
 
 Não há execução de testes nem alteração de arquivos. [nao verificado]
 
-## 19/12 12:25 · sessao a658075b82e3 · - · - · origem=Ronald (tmux)
-
-A trava tem alcance sobre seis entradas genéricas, condicionado à confirmação do cadastro vivo como SUPRIME parcial.
-
-- DP, lançamento de ausência aprovado. `app/ponto/views.py:2566,2637,2667`.
-- Colaborador pelo PWA. `app/ponto/views.py:2703,2772,2779`.
-- Colaborador pelo aplicativo. `app/api/views.py:1658,1792,1800`.
-- DP, edição de registro existente. `app/ponto/views.py:3012,3053`.
-- Resolver dia, individual ou lote, com veredito justificado. `app/ponto/views.py:3651`, `app/ponto/services/veredito_celula.py:500-513`.
-- Copiloto, confirmação do lançamento. `app/core/views_ia.py:983-1005`, `app/ponto/services/checar_ausencia.py:43-48`.
-
-A validação contratada alcança inclusive lançamentos sem minutos e edições que conservam o tipo, pois verifica sua combinação de cadastro. `app/ponto/services/ausencia.py:776-787`, x_3 §1.
-
-As materializações de disputas produzem falta e atestado. A regularização de retorno e abandono produzem falta. O espelho de férias produz férias. Nenhum desses produtores tem os dois tipos como destino fixo. `app/chamados/models.py:4676-4679`, `app/chamados/services/materializacao.py:1265-1268`, `app/ponto/services/regularizacao.py:116`, `app/ponto/management/commands/marcar_abandono_provisorio.py:104`, `app/ponto/services/ausencia.py:1615`.
-
-Atestados em lote apenas consulta e exporta. As declarações textuais gravam contexto e ocorrências, com menu fixo. `app/ponto/services/atestados_lote.py:46-66`, `app/chamados/services/declaracao_texto.py:163-215`.
-
-O cadastro pode ser alterado por superusuário ou por quem possui `editar_ausencias`, pela porta existente. `app/ponto/views_tipos_ausencia.py:19-20,57-96`, `app/ponto/services/ausencia.py:1987-2000`. O aval financeiro permanece exigido pela O28 do x_4.
-
-A regressão funcional sobre o DP é demonstrável condicionalmente. A tela oferece minutos para atraso e saída antecipada e a nova combinação seria recusada. `app/templates/ponto/lancar_ausencia.html:68`, x_3 §1. Frequência efetiva, distribuição por porta e confirmação atual dos dois tipos [nao verificado]. O x_5 termina antes do quadro D.
-
-_5022 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5023 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
