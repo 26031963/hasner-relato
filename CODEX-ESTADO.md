@@ -1,7 +1,147 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:24** · publicado em **19/12/2026 17:25** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:26** · publicado em **19/12/2026 17:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:26 · sessao ea42827f4179 · FILA-LIVRE · leitura · origem=Code
+
+RESUMO: achado | proximo: exigir motivo na porta de encerramento administrativo | onde: app/chamados/models.py:505
+
+## Oito candidatas, por prioridade
+
+**1. BACKLOG:2738 — ADMIN-FECHA-SEM-MOTIVO**
+
+- **Defeito:** `ChamadoColaborador.fechar` aceita resolução vazia. A transição grava o encerramento sem exigir motivo. A trilha registra estado e ator, mas omite o motivo. `app/chamados/models.py:327`, `:505`; `app/chamados/services/fecho_runtime.py:181`.
+- **Impacto:** 18 dias encerrados sem motivo. Pessoas distintas [nao verificado]. Contar colaboradores dos chamados encerrados via admin sem resolução ou motivo na trilha. `app/docs/BACKLOG.md:2738`.
+- **Cura:** validação obrigatória na origem, com campo de motivo na tela. A mesma classe já foi curada no encerramento administrativo de disputas. Lei respondida pela L-007. `app/chamados/models.py:2410`; `app/docs/LEIS.md:65`.
+- **Arquivos da cura:** `app/chamados/models.py:505`, `app/chamados/services/fecho_runtime.py:181`, `app/chamados/services/acoes_chamado.py:294`.
+
+**2. BACKLOG:3485 — A4-PUSH-E-BOTAO-DA-ESPERA** [nao verificado]
+
+- **Defeito:** push comunica espera de validação do DP mesmo quando falta documento. O botão PDF do histórico no painel de ausência aponta para uma página HTML. `app/ponto/services/ausencia.py:986`; `app/templates/ponto/partials/painel_ausencia.html:258`; `app/ponto/views.py:2035`, `:3055`.
+- **Impacto:** 12 pessoas, 25 chamados em 90 dias, um chamado em 30 dias. Uso do botão PDF [nao verificado]. `app/docs/BACKLOG.md:3485`.
+- **Cura:** saída simples, usando a espera correspondente ao estado e identificando corretamente o formato oferecido. A obra-mãe pousou em 17/12. Lei de UI respondida em L4 e L9. `app/docs/BACKLOG.md:2159`; `app/docs/LEIS-UI.md:39`, `:95`.
+- **Arquivos da cura:** `app/ponto/services/ausencia.py:986`, `app/templates/ponto/partials/painel_ausencia.html:258`, `app/ponto/views.py:2035`.
+
+**3. BACKLOG:3460 — LASTRO-GUARDA-NO-CADASTRO**
+
+- **Defeito:** o cadastro permite ativar tipo de ausência sem faixa de precedência. A prévia do chat também pode aprová-lo. O juiz posteriormente recusa o mesmo tipo. `app/ponto/services/ausencia.py:1987`; `app/ponto/services/checar_ausencia.py:23`; `app/ponto/precedencia.py:104`.
+- **Impacto:** [nao verificado]. Cruzar tipos ativos ausentes do mapa de precedência com colaboradores que possuem ausências desses tipos. A população da LASTRO foi de 124 pessoas em novembro e 93 em dezembro, conforme `app/docs/BACKLOG.md:2846`.
+- **Cura:** guarda simples no cadastro, reutilizando a validação existente. Lei respondida pela LASTRO-FAIXA-SEM-DEFAULT, pousada em 19/12. `app/docs/BACKLOG.md:2269`; `app/ponto/services/ausencia.py:75`.
+- **Arquivos da cura:** `app/ponto/services/ausencia.py:1987`, `app/ponto/views_tipos_ausencia.py:79`, `app/ponto/services/checar_ausencia.py:23`.
+
+**4. BACKLOG:3351 — DP-LOTE-ACHADOS-FILA**
+
+- **Defeito:** regularizar retorno pode devolver ao estado pendente uma justificativa já decidida, quando esta permanece sem saída informada. A consulta ao turno aberto ocorre antes da transação. `app/ponto/services/regularizacao.py:51`, `:87`.
+- **Impacto:** [nao verificado]. Contar colaboradores com justificativa decidida, entrada ainda órfã e saída informada nula. Conferir mudanças posteriores na trilha de regularização.
+- **Cura:** validação sob trava na origem. A classe já foi curada na porta de justificativa do aplicativo. LOST-UPDATE-AUSENCIA e DP-LOTE-SEM-TRAVA pousaram. `app/ponto/services/justificativa.py:126`; `app/docs/BACKLOG.md:2510`, `:2688`.
+- **Lei:** L-007 exige trilha. A regra específica para eventual reabertura da justificativa nessa operação permanece [nao verificado]. `app/docs/LEIS.md:65`.
+- **Arquivos da cura:** `app/ponto/services/regularizacao.py:87`, `app/ponto/services/justificativa.py:126`.
+
+**5. BACKLOG:2736 — BO-0611-05-TEM-GPS-LEITORES**
+
+- **Defeito:** o juiz considera coordenada zero como ausência de GPS. A contagem de vínculo e a reavaliação de ocorrências continuam aceitando pares apenas por serem não nulos. `app/ponto/services/geofence.py:51`, `:145`, `:436`.
+- **Impacto:** o censo registrou 35 leitores divergentes entre 41 sítios. Pessoas afetadas [nao verificado]. Contar colaboradores com batidas de coordenada zero e comparar as decisões desses leitores com o juiz. `app/docs/BACKLOG.md:2736`.
+- **Cura:** corrigir os leitores para consultar o juiz antes de limitar as batidas examinadas. A obra-mãe já pousou. A autoridade está decidida. `app/docs/BACKLOG.md:2613`; `app/docs/CORTES.md:572`.
+- **Arquivos da cura:** `app/ponto/services/geofence.py:51`, `app/chamados/views.py:727` e demais leitores divergentes do censo.
+
+**6. BACKLOG:2734 — TRIAGEM-OFFLINE-FILA**
+
+- **Defeito:** a PWA guarda a precisão do GPS no IndexedDB e omite o campo durante a sincronização. A API aceita esse campo e o juiz usa sua ausência para classificar posição exterior como GPS incerto. `app/static/pwa.js:107`, `:143`; `app/api/views.py:426`; `app/ponto/services/geofence.py:111`.
+- **Impacto:** [nao verificado]. Contar colaboradores com batidas sincronizadas, coordenadas válidas e `gps_accuracy` nula. A existência da precisão no dispositivo antes do envio exigiria evidência adicional.
+- **Cura:** saída simples, transmitir o campo de precisão já coletado. A triagem de câmera offline permanece em obra parada. Esta fatia é de transporte do GPS. O contrato do campo já existe na API. `app/docs/BACKLOG.md:2707`; `app/api/views.py:659`.
+- **Arquivos da cura:** `app/static/pwa.js:143`, com validação do recebimento em `app/api/views.py:426`.
+
+**7. BACKLOG:2731 — BO-ROTULO-FILA-DO-VERIF-C6**
+
+- **Defeito:** o PDF do histórico imprime diretamente `status_local`, embora a tela disponha do catálogo de rótulos. O filtro também aceita estados ausentes do seletor. `app/relatorios/pdf_chamados.py:116`; `app/chamados/templatetags/chamados_tags.py:84`; `app/relatorios/views.py:800`.
+- **Impacto:** [nao verificado]. Cruzar registros de emissão de PDF do histórico com os chamados e estados apresentados.
+- **Cura:** reutilizar o catálogo e validar o filtro na origem. O terceiro vocabulário já pousou. Lei de UI respondida por L1 e L6. `app/docs/BACKLOG.md:2730`; `app/docs/LEIS-UI.md:23`, `:77`.
+- **Arquivos da cura:** `app/relatorios/pdf_chamados.py:116`, `app/relatorios/views.py:800`, `app/chamados/services/verbos.py:170`.
+
+**8. BACKLOG:2827 — F-346-FILA-OPUS**
+
+- **Defeito:** a remarcação de férias conserva a confirmação anterior após alterar as datas, oculta o reenvio na tela e carece de trilha própria da remarcação. `app/ferias/services.py:729`; `app/templates/ferias/_secao_colab.html:118`; `app/ferias/views.py:741`.
+- **Impacto:** [nao verificado]. Cruzar agendamentos confirmados com alterações posteriores de datas e mensagens de confirmação. 
+- **Cura:** cabe aviso na origem e trilha da remarcação pela L-007. Invalidar a confirmação exige resposta específica de lei, pois o teste atual exige sua conservação. A F-346 já pousou. `app/docs/LEIS.md:65`; `app/ferias/test_remarcar_limpa_janela_f346.py:107`; `app/docs/BACKLOG.md:2118`.
+- **Arquivos da cura:** `app/ferias/services.py:729`, `app/ferias/views.py:741`, `app/templates/ferias/_secao_colab.html:118`.
+
+## Descartes
+
+As referências numéricas abaixo correspondem às linhas de `app/docs/BACKLOG.md` presentes no anexo.
+
+- **Inventário de leitores, portas e juízes, sem defeito individual demonstrado — 278.** `app/docs/BACKLOG.md:2990` a `:3316`.
+- **Instrumentos, selos, crons, hooks, medidas, registros de aval e resíduos técnicos — 111.** Linhas 2726, 2733, 2747–2749, 2754, 2760–2765, 2768, 2770–2771, 2773–2774, 2779, 2785, 2787, 2790, 2792, 2821, 2824, 2831, 2836, 2843, 2863, 2866, 2869–2870, 2900, 2910, 2913, 2918–2919, 2945–2946, 2951, 2957, 2959–2960, 2963–2967, 2974, 2977–2979, 2982–2984, 2987, 3317–3320, 3322, 3324–3325, 3329, 3333, 3336, 3339, 3342, 3346, 3348, 3356, 3368, 3373, 3375, 3384, 3386–3390, 3395–3396, 3402–3403, 3405–3410, 3416, 3418, 3420, 3424–3425, 3428, 3436, 3441–3445, 3464, 3468, 3476–3482, 3484.
+- **Pousados, absorvidos ou superados — 17.** Linhas 2739, 2793, 2850, 2855, 2896, 2898, 2909, 2962, 2975–2976, 3347, 3380–3381, 3398, 3432, 3471–3472.
+- **Espera de corte, `!`, decisão, medida ou lista ao DP — 49.** Linhas 2724, 2728–2729, 2753, 2777, 2815, 2834, 2837, 2845–2846, 2849, 2853, 2856–2858, 2860–2861, 2864, 2867, 2897, 2899, 2916–2917, 2944, 2948–2950, 3332, 3337, 3341, 3353–3355, 3399, 3401, 3421, 3426–3427, 3430, 3434, 3438–3440, 3454, 3461–3463, 3469–3470.
+- **Dependência ou fatia com obra proprietária — 31.** Linhas 2723, 2737, 2781, 2796, 2804, 2806–2807, 2829, 2905, 2912, 2915, 2921, 2923, 2925–2926, 2928, 2947, 2969–2970, 3327–3328, 3350, 3367, 3393, 3431, 3446–3447, 3449, 3455, 3487, 3489.
+- **Espera do aplicativo nativo — 3.** Linhas 3453, 3456, 3458.
+- **Menor prioridade, ocorrência não demonstrada ou complemento de fatia — 4.** Linhas 2732, 3374, 3451, 3486.
+
+**Total do anexo — 501 linhas = 493 descartadas + 8 selecionadas.**
+
+**Limite da leitura:** conferi os pontos de código citados nas candidatas e alguns descartes. A classificação das demais linhas utiliza o texto do anexo. Não conferi individualmente o código dos 278 sítios do inventário nem todos os resíduos agrupados. Seus efeitos atuais ficam [nao verificado]. Nenhum arquivo foi alterado.
+
+## 19/12 17:26 · sessao 3d5bab8dfe96 · - · - · origem=Ronald (tmux)
+
+**Candidatas do trecho (76 linhas)**
+
+1. **1513 — O50-CELULA-APOS-DESLIGAMENTO.** A porta de desligamento chama `fechar_vinculos_ativos`, que deixa vigências futuras abertas. O gerador respeita a vigência declarada e continua podendo gerar trabalho após demissão. `app/colaboradores/services/desligamento.py:230-232`, `app/colaboradores/services/vinculo.py:650-669`, `:883-892`, `app/ponto/portas/celula.py:1423-1465`. Medidos 108 colaboradores, 2.546 células na produção em 11/11 (`BACKLOG.md:1513`), 2.580 dias na sombra em 17/12 (`RELATO.md:9863`). Cura na porta, com regeneração futura. Lei decidida na origem (`RELATO.md:9851,9863`); passivo espera `!`. DESLIGADO fatia 1/2 já pousou (`RELATO.md:11155`). Arquivos de cura citados acima e `app/ponto/services/cadastro_futuro.py`.
+
+2. **1204 — O121-A1-VINCULO-CORRIGE-O-PASSADO.** O piso e a guarda de regeneração persistem em `app/colaboradores/services/vinculo.py:64-102` e `app/ponto/portas/celula.py:248-251`. Medida histórica de 31 dias barrados em um colaborador, corrigido posteriormente (`BACKLOG.md:1408`). Atual [nao verificado]; contar colaboradores distintos nos registros de auditoria «NAO regenerados: competencia LAVRADA», conforme `PROMPTS.md:1674`. A L-113, cláusula 2, permanece pela metade (`LEIS.md:209`). Cláusulas 1 e 3 já curadas. O65 fechou (`BACKLOG.md:1547`). O aval libera a A1 após VETO A (`PROMPTS.md:1674`); guarda 09 permanece segundo `PROMPTS.md:3714`. Cura nas guardas da porta, com trilha e tratamento da competência guardada.
+
+3. **1174 — VETO-ATO-HUMANO-MOSTRA-E-TRILHA.** `app/chamados/models.py:1442-1445` pula a consulta de veto quando humano, e `:1492-1499` só registra a recusa. O vigia explicita a falta de trilha humana em `app/ponto/services/furos_vetados.py:88-116`. Pessoas afetadas [nao verificado]; contar colaboradores distintos nos achados do vigia e cruzar com ações humanas da auditoria. Cabe em aviso e trilha na origem. Lei explícita `PROMPTS.md:1659`; pouso A já baixado em `BACKLOG.md:1184`, B/C residuais. Cura em `chamados/models.py`, `chamados/services/trilha_reabertura.py`, `chamados/views_arquivar.py`, `chamados/views.py` e `chamados/services/competencia_trancada.py`.
+
+**Contagem exclusiva**
+
+- Instrumento, selo, cron, placar ou registro — 17.
+- Já pousado, absorvido ou lista — 7.
+- Espera corte, `!` ou congelamento — 14.
+- Dependência, complemento ou motor — 28.
+- Medida anterior à cura — 3.
+- Menor prioridade ou defeito de produto não comprovado — 4.
+- Candidatas — 3.
+
+Total 76. Classificação por linhas encaminhada ao agente principal. Código dos descartados sem leitura integral [nao verificado].
+
+## 19/12 17:26 · sessao 3b3eb9f57720 · - · - · origem=Ronald (tmux)
+
+Recorte de 1972 a 2289, total de **95 linhas do anexo**.
+
+**Candidatos confirmados**
+
+- **2176 MESA-BOTOES-CEGOS-SEM-TRATADOR.** O template envia duas ações sem tratadores, e o POST devolve “Nada a fazer” (app/templates/chamados/partials/modal_fio.html:190-204, app/chamados/services/fio.py:818,1019). Um chamado medido, número de pessoas [não verificado]. Contar colaboradores distintos com perguntas cegas não respondidas pelo predicado de app/chamados/templatetags/chamados_extras.py:6-11. Saída simples autorizada pela LEIS-UI.md:40-41, retirar botões sem ação. Implementar exclusão requer conferir a lei de preservação dos fatos (BACKLOG.md:1256). Cura em modal_fio.html e fio.py.
+- **2198 CDV-D3-SAVE-INTEGRAL.** Instâncias carregadas antes da trava são salvas integralmente na vinculação e transferência de posto (app/colaboradores/views.py:350,377,1496,1517). A guarda confere situação e depois salva todos os campos (app/colaboradores/services/colaborador.py:84-92,152-160). Pode perder edição concorrente do código Domínio (views.py:1331). Pessoas afetadas [não verificado], correlacionar trilhas de cadastro e transferência, além de reproduzir concorrência. Cura na origem por `gravar` com os campos declarados da operação (colaborador.py:45,126-136). Desligamento já relê sob trava e grava campos determinados (desligamento.py:153-156,230). Precedente LOTE3 pousado (BACKLOG.md:2519).
+- **2209 [nome]-VIEW-EMPRESAS-VISIVEIS.** POST busca colaborador por PK sem conferir escopo e pode editar sua célula (app/ponto/views.py:3625-3632,3645-3652). Pessoas [não verificado], contar colaboradores fora do escopo e atos registrados da porta. Cabe validação pelo juiz de escopo existente (app/colaboradores/mixins.py:238-259) e pelo filtro de empresas visíveis (app/colaboradores/queries.py:78-86). A gaveta irmã já recebeu a guarda (colaboradores/views.py:3106-3112). A classe remanescente está registrada em BACKLOG.md:1953, item 5.
+
+**Classificação exclusiva**
+
+- Instrumento/medida, 29 — 1972,1974,2026,2028,2029,2046,2048,2049,2060,2064,2069,2073,2088,2089,2092,2095,2101,2152,2154,2187,2203,2215,2216,2222,2224,2235,2240,2266,2268.
+- Aval/ordem, 11 — 2018,2019,2020,2024,2037,2039,2040,2041,2042,2045,2243.
+- Pousado/absorvido/mesma classe, 6 — 2093,2120,2127,2185,2231,2250.
+- Dependência/lei/sem vez, 22 — 2025,2047,2143,2146,2148,2151,2153,2155,2180,2184,2202,2211,2212,2214,2230,2232,2264,2271,2284,2286,2289,2282.
+- Lista do admin/zero/aviso, 8 — 2105,2149,2165,2169,2177,2207,2249,2253. Confirmado em RELATO.md:1153-1155.
+- Mecanismo atual e alcance ainda [não verificado], 16 — 1987,2116,2124,2140,2142,2158,2160,2182,2208,2210,2254,2255,2262,2274,2275,2281.
+- Candidatos, 3 — 2176,2198,2209.
+
+Total 95. Se a linha 2209 for tratada como saldo da obra já registrada em BACKLOG.md:1953, são 2 candidatos e 7 no grupo da mesma classe.
+
+## 19/12 17:25 · sessao feb5181a9680 · - · - · origem=Ronald (tmux)
+
+Recorte 2291–2718 do anexo, 161 linhas.
+
+**Candidatos confirmados:** 2293, 2405, 2488, 2520, 2521, 2527. Evidências de código, medidas e dependências enviadas ao agente principal. A dependência da 2520 foi resolvida pelo pouso de DESLIGADO em 18/12 (`app/docs/RELATO.md:11155`).
+
+**Contagem dos grupos:**
+
+- Instrumento, selo, cron, medida, aval ou conduta — 78.
+- Pousado ou absorvido — 5.
+- Dependência de obra aberta, corte ou `!` — 38.
+- Alcance zero medido, lista administrativa, aviso ou código órfão — 15.
+- Demais riscos de produto sem confirmação suficiente — 19.
+- Candidatos confirmados — 6.
+
+Total: **161**. Os números exclusivos das linhas foram enviados ao agente principal. A linha 2624 teve o trecho intermediário truncado, mas seu estado de andamento foi identificado. O código dos demais descartados não recebeu verificação individual.
 
 ## 19/12 17:24 · sessao 66d5b631a295 · - · - · origem=Ronald (tmux)
 
@@ -1249,974 +1389,4 @@ diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
 
 Suite, RED e morte dos mutantes reservados à certificação pelo Code **[nao verificado]**. [nao verificado]
 
-## 19/12 16:58 · sessao d276535a425a · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code executar RED-CERTO e suite | onde: app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:72
-
-## Entrega
-
-Diff construído na cópia indicada, com sintaxe aprovada por `python3 -m py_compile` nos sete arquivos alterados. Os três mutantes passaram na conferência de aplicabilidade com `git apply --check --recount --unidiff-zero`.
-
-Resultado comportamental e morte dos mutantes [nao verificado].
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Autoridade `vinculos_dos_dias`. `app/ponto/management/commands/reconciliar_fantasmas.py:33` |
-| D2 | Nova assinatura, consulta de d0 e consulta em lote após pareamento. Mesmo arquivo, linhas 69, 77 e 99. |
-| D3 | `_abre` consulta o vínculo de `t.data_turno`. Ausência de dono permite abertura. Mesmo arquivo, linhas 103–113. |
-| D4 | Tupla de ausência de escala e caminho único de formatação. Mesmo arquivo, linhas 79 e 190. |
-| D5 | Preservadas as decisões do núcleo, premissa, retratação, recusas, contadores e alarme. Mesmo arquivo, linhas 226–313. |
-| D6 | Censo atualizado em `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:44` e `app/ponto/tests/test_c3_crons_perguntam_a_juiza.py:36`. |
-| D7 | Chamadas adaptadas em `app/ponto/tests/test_completude_marcos_do_dia.py:53` e `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:132`, com asserções preservadas. |
-| D8 | Quatro casos escritos em `app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:72`. |
-
-As células de folga são produzidas pela porta real. Seu DNA possui `marcos=None`, permitindo que a escolha do template errado seja observável. A fixture verifica a geradora e a ausência de marcos congelados (`app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:45–64`, `app/ponto/management/commands/gerar_celulas.py:73`).
-
-## Testes existentes [nao verificado]
-
-Validade por inspeção:
-
-- `app/ponto/tests/test_reconciliar_fantasmas.py:63` e `:111` continuam verificando preservação do turno aberto e encerramento pelo núcleo.
-- `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:69` continua protegendo as decisões nos cenários de intervalo e virada de dia.
-- `app/ponto/tests/test_selo_s141_pergunta_ao_nucleo.py:97` preserva a autoridade do núcleo.
-- `app/ponto/tests/test_fantasmas_catalogo_premissa.py:57` preserva a premissa viva do catálogo.
-- `app/ponto/tests/test_jz1_autoridade_unica.py:145` protege a retratação pela unidade.
-- `app/ponto/tests/test_varredura_fantasmas_evento.py:38` protege alarme, código de saída e ausência de escrita.
-- `app/chamados/tests/test_e4c_b2_cerca_retratar.py:397` e `:408` protegem as recusas por competência entregue.
-- `app/ponto/tests/test_dia_batida_c1.py:113` continua exercitando a saída antecipada por falta de âncora.
-- **Arquivo adicional necessário:** `app/ponto/tests/test_dia_batida_reconciliacao_c4.py:116` executa `handle` isolado pela AST. Substituí o dublê da antiga consulta pelo dublê de `_completude`, preservando as asserções.
-
-Execução desses testes [nao verificado]. [nao verificado]
-
-## Mutantes
-
-### M1 — Dono de d0 passa a ser o vínculo de hoje
-
-```diff
-diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
---- a/app/ponto/management/commands/reconciliar_fantasmas.py
-+++ b/app/ponto/management/commands/reconciliar_fantasmas.py
-@@ -77 +77,2 @@
--    vinculos = vinculos_dos_dias([(colab_id, d0)])
-+    hoje = timezone.localdate()
-+    vinculos = {(colab_id, d0): vinculos_dos_dias([(colab_id, hoje)])[(colab_id, hoje)]}
-```
-
-Devem falhar `test_RED_fim_do_vinculo_encerrado_no_dia_do_fato` e `test_RED_dry_run_exibe_diagnostico_antigo_sem_escrever`. Saída às 16h passa a ficar 360 minutos distante do fim previsto às 22h. (`app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:72` e `:96`).
-
-### M2 — `_abre` usa o dono de d0 em todo o histórico
-
-```diff
-diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
---- a/app/ponto/management/commands/reconciliar_fantasmas.py
-+++ b/app/ponto/management/commands/reconciliar_fantasmas.py
-@@ -107 +107 @@
--        ec_t = vinculos.get((colab_id, t.data_turno))
-+        ec_t = ec
-```
-
-Deve falhar `test_RED_proxima_abertura_le_o_vinculo_do_seu_dia`. A entrada das 13h do novo vínculo passa a parecer volta do intervalo antigo, acrescentando `S22:00` ao diagnóstico (`app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:78`).
-
-### M3 — Dia sem dono cai no vínculo mais recente
-
-```diff
-diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
---- a/app/ponto/management/commands/reconciliar_fantasmas.py
-+++ b/app/ponto/management/commands/reconciliar_fantasmas.py
-@@ -80 +80,5 @@
--        return (False, 'sem escala no dia', 0, 0, 'sem diagnostico')
-+        from escala.models import EscalaColaborador
-+        ec = EscalaColaborador.objects.filter(colaborador_id=colab_id).order_by('-data_inicio', '-pk').first()
-+        if ec is None:
-+            return (False, 'sem escala no dia', 0, 0, 'sem diagnostico')
-+        vinculos[(colab_id, d0)] = ec
-```
-
-Deve falhar `test_RED_dia_sem_dono_com_vinculo_ativo_hoje`. O diagnóstico passa a apresentar `E13:00 S22:00` com motivo `ok` (`app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:87`).
-
-A certificação dos REDs, dos mutantes e da suite fica pendente para o Code e o opus verificador [nao verificado]. [nao verificado]
-
-## 19/12 16:51 · sessao 37e4a9314645 · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
-
-RESUMO: achado | proximo: corrigir o recorte da gaveta e o rotulo da competencia; medir separadamente o piso compartilhado | onde: app/colaboradores/services/drawer.py:110-124, app/ponto/services/fechamento_lista.py:70-76, app/ponto/services/espelho.py:1300-1302
-
-# (1) Piso visual do espelho e da gaveta
-
-Os caminhos fornecidos estão corretos. A gaveta já consulta o dono de cada dia, mas o piso corta a janela **antes** dessa consulta. A entrega anterior da gaveta está registrada como pousada em `c9cb5068b`. (app/ponto/services/espelho.py:17–51; app/colaboradores/services/drawer.py:110–124; app/docs/RELATO.md:1279)
-
-## a. Trechos
-
-### app/ponto/services/espelho.py:17–51
-
-Função inteira, incluindo os imports locais.
-
-```python
-17 def piso_visual(colaborador, hoje):
-18     """Piso real do espelho: DIO / inicio-escala(ativa mais recente). -> date
-19     FONTE UNICA — antes do F2.3 esse par era computado 2x na view (vis_ini e
-20     data_ini), anatomia K1 de divergencia futura.
-21
-22     A 1a BATIDA NAO ELEVA O PISO (O25, corte Ronald 24/09 14:xx). Ela elevava, e o efeito era que o
-23     dia previsto entre o inicio do vinculo e a primeira batida **nao existia** -- nem na tela, nem no
-24     calendario do drawer. O chao do espelho e CADASTRO (desde quando esta pessoa devia estar
-25     trabalhando aqui?), e batida e FATO: um fato que falta nao pode apagar o dia em que ele faltou,
-26     porque e justamente esse dia que alguem precisa decidir.
-27
-28     MEDIDO em prod 02/10, so leitura, funcoes reais: a 1a batida elevava o piso em **163 de 532**
-29     colaboradores, e o calendario do drawer (`colaboradores/services/drawer.py:114`, que usa este
-30     piso CRU) perdia **293 dias** na janela de duas competencias -- col921 11 dias, col963 8, col909
-31     7, col917 5. O caso que o corte nomeia (col905: escala e admissao 19/08, 1a batida 21/08, abono
-32     aprovado no 19/08) **ja aparecia no espelho**, e isso refinou a premissa: a cura CARTAO-CORTADO
-33     (`:925`) poe `vis_ini = min(piso, apur_ini)` e o periodo PEDIDO manda, entao o piso so cortava
-34     quem o le CRU. A cura aqui e na origem, e serve aos dois leitores.
-35
-36     O dia previsto nessa faixa aparece com o veredito que tiver -- "Em aberto", abono, falta -- pela
-37     mesma porta de sempre (`aplicar_palavra_do_dia`). Nenhum numero de folha muda: o resumo da tela
-38     recorta pela competencia desde a O9, e isso foi medido na frota antes de subir.
-39
-40     Uma query a menos por chamada, de tabela quente (`Batida`), em caminho de tela.
-41     """
-42     from core.constants import DATA_INICIO_OPERACAO
-43     from escala.models import EscalaColaborador
-44     piso = DATA_INICIO_OPERACAO
-45     esc = EscalaColaborador.objects.filter(
-46         colaborador=colaborador, ativa=True).order_by('-data_inicio').first()
-47     if esc and esc.data_inicio and esc.data_inicio > piso:
-48         piso = esc.data_inicio
-49     if piso > hoje:
-50         piso = hoje
-51     return piso
-```
-
-### Chamador 1 — app/ponto/services/espelho.py
-
-```python
-1260 def espelho_do_colab(colaborador, hoje: 'datetime.date', apur_ini, apur_fim, *, ano=None,
-1261                      modo_gestor=False, agora, periodo_exato=False, lavratura_parcial: bool = False):
-
-1295     if periodo_exato:
-1296         from relatorios.cartao_pela_celula import ate_ontem
-1297
-1298         vis_ini, vis_fim = apur_ini, ate_ontem(apur_fim, hoje=hoje)
-1299     else:
-1300         vis_ini, vis_fim = min(piso_visual(colaborador, hoje), apur_ini), hoje
-1301     # A AUTORIDADE E UMA SO (E4-CALENDARIO): esta tela nao monta mais o motor, ela o pede.
-1302     _aut = autoridade_do_periodo(colaborador, vis_ini, vis_fim)
-1303     batidas, feriados, esc = _aut.batidas, _aut.feriados, _aut.esc
-1304     tipo_escala, resultado = _aut.tipo_escala, _aut.resultado
-
-1323     dias = montar_dias(colaborador, esc, resultado, batidas, vis_ini, vis_fim,
-1324                        hoje=hoje, apur_ini=apur_ini, apur_fim=min(apur_fim, vis_fim),
-1325                        resumo_mes=resumo, modo_gestor=modo_gestor,
-1326                        # CARTAO=ESPELHO: o dia leva o feriado consigo, para o desenho nao
-1327                        # ter de perguntar a ninguem.
-1328                        feriados=feriados, agora=agora)
-
-1365     from relatorios.cartao_pela_celula import folha_manda as _folha_manda
-1366
-1367     totais_da_folha: dict[str, float | int | str | list[datetime.date] | None] = {}
-1368     # Nos cartões, hoje é o dia civil do pedido. Na tela, pode ser um teto visual.
-1369     _folha_manda(colaborador, apur_ini, apur_fim, resumo, agora=agora,
-1370                  hoje=hoje if periodo_exato or lavratura_parcial else None,
-1371                  lavratura_parcial=lavratura_parcial,
-1372                  totais_aplicados=totais_da_folha)
-
-1391     return {'esc': esc, 'tipo_escala': tipo_escala, 'batidas': batidas, 'data_ini': vis_ini,
-1392             'data_fim': vis_fim, 'resultado': resultado, 'dias': dias, 'resumo': resumo, 'autoridade': _aut,
-1393             'totais_da_folha': totais_da_folha,
-1394             'carimbo_convencao': carimbo_da_convencao(_aut.regua_por_fatia, apur_ini, apur_fim)}
-```
-
-### Chamador 2 — app/colaboradores/services/drawer.py:6–174
-
-Imports e função inteira.
-
-```python
-  6 from datetime import timedelta
-  7
-  8 from django.utils import timezone
-  9
- 10 from ponto.models import Batida
- 11 from escala.models import EscalaColaborador
- 12 from chamados.models import DisputaSupervisao
- 13 from chamados.catalogo.query import label_motivo
- 14 from chamados.catalogo.motor import VIVOS
- 15
- 16
- 17 def contexto_drawer(colab, user):
- 18     """Escala, presenca 7d, ultimas batidas, falha em destaque, grade S130."""
- 19     from colaboradores.mixins import tem_acao as _ta
- 20
- 21     _pode_reg = _ta(user, 'regularizar_batida')
- 22     # UM relogio por borda (c16): o dia local do drawer (presenca 7d, janela do calendario, piso, `hoje` do template)
- 23     # sai do MESMO instante que vai ao calendario -- perto da meia-noite, grade e janela nao caem em dias diferentes.
- 24     agora = timezone.now()
- 25     _hoje_da_borda = timezone.localtime(agora).date()
- 26     corte = agora - timedelta(days=7)
- 27
- 28     esc = EscalaColaborador.objects.filter(
- 29         colaborador=colab, ativa=True
- 30     ).select_related('tipo_escala', 'posto').order_by('-data_inicio').first()
- 31     escala_label = None
- 32     if esc and esc.tipo_escala:
- 33         te = esc.tipo_escala
- 34         if te.tipo_ciclo == 'personalizado':
- 35             escala_label = te.template_nome or te.descricao
- 36         else:
- 37             escala_label = f"{te.descricao} ({te.hora_inicio:%H:%M}-{te.hora_fim:%H:%M})"
- 38     posto_nome = (esc.posto.nome if esc and esc.posto else (colab.posto.nome if colab.posto else None))
- 39
- 40     bs = list(Batida.objects.filter(
- 41         colaborador=colab, timestamp__gte=corte
- 42     ).select_related('ordem_substituicao__posto').order_by('-timestamp'))
- 43
- 44     # F8.5: presenca 7d pela AUTORIDADE de geometria (turnos_do_colab) —
- 45     # loop manual perdia par na borda do corte e errava cross-midnight.
- 46     # Soma pares E->S DENTRO de cada turno (intervalo segue descontado).
- 47     from ponto.turnos import turnos_do_colab as _tdc
- 48     _hoje = _hoje_da_borda
- 49     total = timedelta()
- 50     for _t in _tdc(colab, _hoje - timedelta(days=7), _hoje):
- 51         _ab = None
- 52         for _b in _t.batidas:
- 53             if _b.tipo == 'E':
- 54                 _ab = _b.timestamp
- 55             elif _b.tipo == 'S' and _ab is not None:
- 56                 total += _b.timestamp - _ab
- 57                 _ab = None
- 58     horas = int(total.total_seconds() // 3600)
- 59     mins = int((total.total_seconds() % 3600) // 60)
- 60     presenca_7d = f"{horas}h{mins:02d}"
- 61
- 62     batidas = []
- 63     for b in bs[:8]:
- 64         posto_b = b.ordem_substituicao.posto.nome if (b.ordem_substituicao_id and b.ordem_substituicao.posto) else (posto_nome or '-')
- 65         batidas.append({
- 66             'quando': timezone.localtime(b.timestamp).strftime('%d/%m %H:%M'),
- 67             'tipo': b.tipo,
- 68             'tem_gps': bool(b.latitude and b.longitude),
- 69             'tem_selfie': bool(b.foto),
- 70             'posto': posto_b,
- 71         })
- 72
- 73     # falha em destaque: motivo da disputa aberta (traduzido), nao a disputa em si
- 74     disp = DisputaSupervisao.objects.filter(
- 75         colaborador=colab, fechada_em__isnull=True
- 76     ).order_by('-aberta_em').first()
- 77     falha_texto = None
- 78     falha_bg, falha_fg = '#fef2f2', '#b91c1c'
- 79     if disp:
- 80         # S142: banner reflete perguntas PENDENTES, nao o agregado disp.motivos (que nao poda)
- 81         _pend = []
- 82         from chamados.models import perguntas_vivas_de as _vivas_de  # HX-LEITORES-OUVEM-A-LEI
- 83         for _m in [_p.motivo for _p in _vivas_de(disp)]:
- 84             if _m not in _pend:
- 85                 _pend.append(_m)
- 86         if _pend:
- 87             falha_texto = ' · '.join(label_motivo(m) for m in _pend)
- 88     # COERENCIA (Ronald 16/08): "Sem disputa em aberto" era verde mesmo com chamados [nao verificado]
- 89     # de furo VIVOS na fita — o banner passa a contar o fio inteiro do colab.
- 90     # BO-[nome] D: fica em VIVOS de proposito -- so conta modulos de furo, que nao nascem `registrado`
- 91     # (MODULOS_AUDITORIA nao os contem, `catalogo/natureza.py`), e o aviso e do fio inteiro do colab, nao da fila.
- 92     from chamados.models import ChamadoColaborador as _ChC
- 93     chamados_furo_vivos = _ChC.objects.filter(
- 94         colaborador=colab, status_local__in=VIVOS,
- 95         modulo_origem__in=('batida_ausente', 'furo_grade', 'intervalo_ausente', 'orfao_14h')).count()
- 96     if not falha_texto and chamados_furo_vivos:
- 97         falha_texto = 'Sem disputa · %d chamado(s) de furo aguardando o colaborador' % chamados_furo_vivos
- 98         falha_bg, falha_fg = '#fffbeb', '#b45309'
- 99
-100     # S130 - matriz escala x batidas (planilha) + link da falha
-101     from django.urls import reverse
-102     from ponto.janelas import janela_atual as _ja
-103     from ponto.services.espelho import piso_visual as _pv
-104     from escala.alimentacao import vinculos_dos_dias
-105
-106     _hoje = _hoje_da_borda
-107     _emp_dw = colab.empresa if colab.empresa_id else None
-108     _atual_ini, _fim = _ja(_hoje, _emp_dw)
-109     _ant_ini, _ant_fim = _ja(_atual_ini - timedelta(days=1), _emp_dw)
-110     _ini = _ant_ini
-111     _floor = _pv(colab, _hoje)
-112     if _ini < _floor:
-113         _ini = _floor
-114
-115     if _ini > _fim:
-116         # D4: conserva a condicao original para a janela invertida, que o
-117         # contexto_calendario ja interpreta como mes civil.
-118         tipos = [esc.tipo_escala] if esc and esc.tipo_escala else []
-119     else:
-120         # O dono de cada dia da janela vem da autoridade da escala, em lote.
-121         vinculos = vinculos_dos_dias(
-122             (colab.pk, _ini + timedelta(days=i)) for i in range((_fim - _ini).days + 1)
-123         )
-124         tipos = [v.tipo_escala for v in vinculos.values() if v is not None]
-125
-126     _posicionavel = any(te.tipo_ciclo != 'personalizado' or te.horarios_por_dia for te in tipos)
-127     escala_sem_previsao = bool(tipos) and not _posicionavel
-128     cal = None
-129     if _posicionavel:
-130         # UNIFICACAO (mandato Ronald 15/08 "mesmo registro em qualquer lugar"): o
-131         # drawer consome o MESMO componente do calendario do perfil (grid que quebra
-132         # linha, badge, espuria, ausencia, porta de ultimo recurso). Fim da tabela
-133         # horizontal propria (30 colunas, rolagem) — mesma janela de sempre.
-134         from colaboradores.services.calendario import contexto_calendario
-135         cal = contexto_calendario(colab, {'modo': 'custom', 'data_ini': _ini.isoformat(), 'data_fim': _fim.isoformat()},
-136                                   agora=agora, com_resolver_f1a=_pode_reg)
-137     falha_url = None
-138     if disp and disp.chamado_id:
-139         try:
-140             falha_url = reverse('chamados:detalhe_local', kwargs={'chamado_id': disp.chamado_id})
-141         except Exception:
-142             falha_url = None
-143     from chamados.models import RegularizacaoExterna as _RegExt
-144     _tipos_aus = []
-145     if _pode_reg:
-146         # O137 (03/10): o menu saia do CATALOGO CONGELADO -- tipo cadastrado pela
-147         # UI nao aparecia, e cadastro que a tela nao alcanca nao e cadastro
-148         # (LEI-AKITA 12). `choices_vigentes` le o cadastro. 'falta' segue fora:
-149         # nao e ausencia que se escolha, e o veredito do dia.
-150         from ponto.catalogo.ausencias import choices_vigentes as _choices
-151         _tipos_aus = [(k, r) for k, r in _choices() if k != 'falta']
-152     return {
-153         'colab': colab,
-154         'categorias': _RegExt.MOTIVO_CATEGORIA_CHOICES,
-155         'perfil_pode_regularizar': _pode_reg,
-156         'posto_nome': posto_nome,
-157         'escala_label': escala_label,
-158         'presenca_7d': presenca_7d,
-159         'n_batidas_7d': len(bs),
-160         'batidas': batidas,
-161         'falha_texto': falha_texto,
-162         'falha_bg': falha_bg,
-163         'falha_fg': falha_fg,
-164         'falha_url': falha_url,
-165         'chamados_furo_vivos': chamados_furo_vivos,
-166         'cal': cal,
-167         'pode_veredito': _pode_reg,
-168         # [nome]-FERIADO-PELA-TELA: o botao "Tornar dia de trabalho" segue o juiz da acao da view (`editar_escalas`)
-169         'pode_editar_dia': _ta(user, 'editar_escalas'),
-170         'tipos_ausencia': _tipos_aus,
-171         'hoje': _hoje_da_borda,
-172         'volta_url': reverse('colaboradores:detalhe', args=[colab.pk]),
-173         'escala_sem_previsao': escala_sem_previsao,
-174     }
-```
-
-### Chamador da gaveta — app/colaboradores/views.py:3105–3114
-
-```python
-3105 @login_required
-3106 def colab_diagnostico_drawer(request, cid):
-3107     """Diagnostico seco para o drawer (casca F2.3/F5)."""
-3108     if not tem_acao(request.user, ACAO_ABRIR_CALENDARIO):
-3109         return HttpResponse(status=403)
-3110     from colaboradores.mixins import get_colaboradores_visiveis
-3111     colab = get_object_or_404(get_colaboradores_visiveis(request.user), pk=cid)
-3112     from colaboradores.services.drawer import contexto_drawer
-3113     return render(request, 'colaboradores/partials/_drawer_diagnostico.html',
-3114                   contexto_drawer(colab, request.user))
-```
-
-### Leitor — app/templates/colaboradores/partials/_drawer_diagnostico.html:32–40
-
-```html
-32   {% if escala_sem_previsao %}
-33   <div style="font-size:11px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:7px 10px;margin:12px 0 4px;">Escala personalizada sem blocos definidos -- sem previsao por dia. Conferir pelas batidas abaixo.</div>
-34   {% endif %}
-35   {% if cal %}{# UNIFICACAO 16/08: mesmo componente do calendario do perfil #}
-36   <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#475569;margin:12px 0 4px;">Escala x batidas · {{ cal.data_ini|date:"d/m" }}–{{ cal.data_fim|date:"d/m" }}</div>
-37   {% include 'colaboradores/partials/_calendario_grade.html' with dias=cal.dias resumo=cal.resumo colaborador=colab layout='fita' %}
-38   {% if pode_veredito %}{% include 'ponto/partials/_veredito_lote_barra.html' with colab_pk=colab.pk volta=volta_url %}{% endif %}
-39   {% include 'colaboradores/partials/_geo_modal.html' %}
-40   {% endif %}
-```
-
-## b. Leitores e escritores
-
-### Leitores finais de `piso_visual`, pelo espelho
-
-O piso é uma data produzida em memória. Tem dois chamadores diretos, `espelho_do_colab` e `contexto_drawer`. A cadeia do primeiro alcança os seguintes consumidores. (app/ponto/services/espelho.py:17–51,1300; app/colaboradores/services/drawer.py:111)
-
-| Leitor | Caminho e destino |
-|---|---|
-| Espelho web | `app/ponto/views.py:158–164,203,212–222` → `app/templates/ponto/espelho.html:40,60–68,149–163` |
-| Espelho app | `app/api/views.py:1295–1304,1336–1341,1364–1379,1619–1632` |
-| Opções de justificativa | `app/api/views.py:1946–1964,1979–1980`, lista de turnos abertos |
-| Ficha e copiloto | `app/colaboradores/services/ficha.py:198–211,235–245,275–277` → `app/api/views_mensageria.py:1149–1150` |
-| Extrato parcial | `app/relatorios/views.py:551–569,587,606–622,636–639` → `app/templates/relatorios/extrato_parcial.html:79–80` e CSV |
-| Cartão PDF, inclusive rescisão | `app/relatorios/pdf_espelho.py:239–243` passa `periodo_exato=True`, contornando o piso por `app/ponto/services/espelho.py:1295–1300` |
-
-### Comandos e crons do caminho compartilhado
-
-| Comando ou serviço | Leitor ou escritor final |
-|---|---|
-| `vinculo_do_dia_divergentes` | Compara topo, coluna e gravado. `app/relatorios/management/commands/vinculo_do_dia_divergentes.py:68–75` |
-| `pdf_x_espelho_divergentes` | Compara horas e realizado em aberto. `app/relatorios/management/commands/pdf_x_espelho_divergentes.py:92–114` |
-| `diff_pdf_x_espelho` | Compara resumo. `app/relatorios/management/commands/diff_pdf_x_espelho.py:74–111` |
-| `e6_piso_autopsia` | Diagnóstico. `app/ponto/management/commands/e6_piso_autopsia.py:66–67,107–108` |
-| `e6_oraculo` | Compara dias, dono da divergência e placar. `app/ponto/management/commands/e6_oraculo.py:162–172,316–379` |
-| `lavrar_he_pendente` | Escreve retrato em `MetricaSnapshot`. `app/ponto/services/he_pendente_lavrado.py:85–95,186–258`. Cron `app/config/crons.py:1696–1698` |
-| `recusar_ponta_pequena` | Mede pendência e decide recusa. `app/ponto/services/ponta_pequena.py:65–106`. Cron com `--alarme` em `app/config/crons.py:1706–1711` |
-| `lavrar_cxr_do_motor` | Escreve `MetricaSnapshot` de cadastro x realidade. `app/ponto/services/cxr_na_lista.py:78–103,125–160`. Cron com `--apply` em `app/config/crons.py:1923–1925` |
-| `lavrar_teto_do_dia` | Consulta `InsumosDoDono` e escreve snapshot. `app/ponto/services/teto_na_lista.py:67–86,110–117`. Cron `app/config/crons.py:561–562` |
-| `pautas_discordantes` | Usa os insumos do E6. Pode abrir/fechar Pauta pelo caminho de aplicação. `app/ponto/management/commands/pautas_discordantes.py:86,101–119,133–134`; `app/ponto/services/pautas_dos_discordantes.py:168–220` |
-| `selo_leitores_no_mesmo_numero` | Chama a medição do portão de exportação. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:107,254–257`. Cron `app/config/crons.py:1933–1935` |
-
-Os comandos de comparação e autópsia constam no catálogo de atos em `app/config/crons.py:1023–1031,1143–1167,1204–1212,1225–1230`.
-
-A lavra CXR e a lavra de teto chegam à lista de cadastro x realidade, inclusive PDF. (app/escala/services/cadastro_realidade.py:433–435,447–466,1110; app/escala/views.py:756–767; app/templates/escala/cadastro_x_realidade.html:31)
-
-### Leitores e escritores da gaveta
-
-- O serviço monta o contexto em memória. A rota `app/colaboradores/urls.py:86` leva à view e ao template citados. Os dias e contadores terminam em `app/templates/colaboradores/partials/_calendario_grade.html:63–69,179–218`. (app/colaboradores/services/drawer.py:126–136,152–174)
-- O serviço compartilhado do calendário declara leitura sem escrita. (app/colaboradores/services/calendario.py:11)
-- Comando ou cron que invoque diretamente `contexto_drawer` [nao verificado]. A busca estática encontrou a view em `app/colaboradores/views.py:3112–3114`.
-
-## c. Dia ou período da pergunta
-
-**Espelho.** O piso estabelece o começo visual. O parâmetro `hoje` limita a data devolvida, mas o filtro de vínculo ignora esse parâmetro. Há chamador que passa literalmente o fim da janela histórica como `hoje`. (app/ponto/services/espelho.py:45–51; app/ponto/services/he_pendente_lavrado.py:85–86)
-
-A tela tem a proteção `min(piso, apur_ini)`. Assim, a troca de vínculo durante uma competência não elimina dias do período solicitado. (app/ponto/services/espelho.py:1283–1300)
-
-**Gaveta.** A pergunta representa duas competências
-
-[truncado em 20000 de 44127 caracteres]
-
-## 19/12 16:50 · sessao 69f8da58b1d2 · VINCULO-DE-HOJE-FORA-DO-CENSO · leitura · origem=Code
-
-RESUMO: achado | proximo: separar o diagnostico de fantasmas do recorte historico de HE | onde: app/ponto/management/commands/reconciliar_fantasmas.py:179 e app/folha/services/ranking_he.py:130
-
-# (9) Reconciliar fantasmas
-
-O caminho correto é `app/ponto/management/commands/reconciliar_fantasmas.py`. O próprio censo ABERTO o identifica nesse endereço (`app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:238`).
-
-## a. Trechos
-
-**Imports e constante — `app/ponto/management/commands/reconciliar_fantasmas.py:28-44`**
-
-```python
-28 import datetime
-29
-30 from django.core.management.base import BaseCommand
-31 from django.utils import timezone
-32
-33 from escala.models import EscalaColaborador
-34 from escala.utils import _eh_abertura
-35 from chamados.models import (
-36     ChamadoColaborador,
-37     PerguntaDisputa,
-38     resolver_perguntas_por_chamado_resolvido,
-39 )
-40 from chamados.catalogo.premissa import avaliar as premissa_avaliar, FATO_TURNO_ABERTO
-41 from chamados.catalogo.motor import VIVOS
-42
-43 from chamados.catalogo.premissa import MODULOS_FANTASMAS as MODULOS_ALVO
-44 TOL_FIM_MIN = 180  # ultima saida tem que cair a <=3h do fim previsto (pega turno quebrado)
-```
-
-**Comando e função inteira — `app/ponto/management/commands/reconciliar_fantasmas.py:134-316`**
-
-```python
-134 class Command(BaseCommand):
-135     help = (
-136         "Varre e reconcilia chamados turno_aberto/entrada_bloqueada fantasmas (turno "
-137         "completo, morfologia OK). Dry-run por padrao; --apply escreve (auditado, idempotente)."
-138     )
-139
-140     def add_arguments(self, parser):
-141         parser.add_argument('--colab', type=int, default=None)
-142         parser.add_argument('--inicio', type=str, default=None, help='data >= AAAA-MM-DD')
-143         parser.add_argument('--fim', type=str, default=None, help='data <= AAAA-MM-DD')
-144         parser.add_argument('--apply', action='store_true', help='Sem isto = dry-run (nao escreve).')
-145         parser.add_argument('--alarme', action='store_true',
-146                             help='VIGIA: nao escreve; SystemExit(2) se houver fantasma vivo (esperado 0).')
-147
-148     def handle(self, *a, **o):
-149         aplicar = o['apply'] and not o['alarme']
-150         ini = datetime.date.fromisoformat(o['inicio']) if o['inicio'] else None
-151         fim = datetime.date.fromisoformat(o['fim']) if o['fim'] else None
-152
-153         qs = ChamadoColaborador.objects.filter(
-154             modulo_origem__in=MODULOS_ALVO,
-155             status_local__in=VIVOS,
-156         ).select_related('colaborador').order_by('colaborador_id', 'pk')
-157         if o['colab']:
-158             qs = qs.filter(colaborador_id=o['colab'])
-159
-160         user = None
-161         if aplicar:
-162             from core.utils import get_user_sistema
-163             user = get_user_sistema()
-164
-165         fant = legit = skip = recusa_entregue = 0
-166         from chamados.juizes import dia_do_fato
-167         for c in qs:
-168             _dia = dia_do_fato(c, estruturado=True)
-169             if _dia is None:
-170                 self.stdout.write(
-171                     f'SKIP #{c.pk} col{c.colaborador_id} {c.colaborador.nome} sem âncora estruturada. Revisar no admin.'
-172                 )
-173                 skip += 1
-174                 continue
-175             if (ini and _dia < ini) or (fim and _dia > fim):
-176                 continue
-177             datas = [_dia]
-178             origem = 'turno'
-179             ec = EscalaColaborador.objects.filter(
-180                 colaborador_id=c.colaborador_id, ativa=True
-181             ).select_related('tipo_escala').first()
-182             te = ec.tipo_escala if ec else None
-183             tem_int = bool(te and te.hora_inicio_intervalo and te.hora_fim_intervalo)
-184
-185             # TURNO-ABERTO-UM-EMISSOR item 3 (aval 25/10 00:1x): `_completude` e DIAGNOSTICO -- escreve o `detalhe`
-186             # legivel, e nao decide nada. Ate aqui o pareamento proprio dele (com a guarda de morfologia e o vinculo
-187             # por `ativa=True`) era um TERCEIRO juiz de "o turno fechou?": dizia `legitimo` onde o nucleo dizia
-188             # fechado, e `SKIP sem escala vigente` onde o nucleo nem era perguntado. Quem decide e o nucleo (abaixo)
-189             # e a premissa do catalogo.
-190             if te:
-191                 resultados = [(d, _completude(c.colaborador_id, ec, te, tem_int, d)) for d in datas]
-192                 detalhe = '; '.join('%s [%s](%s)' % (d, r[1], r[4]) for d, r in resultados)
-193             else:
-194                 detalhe = '%s [sem escala ativa: sem diagnostico]' % ', '.join(str(d) for d in datas)
-195
-196             perg = list(
-197                 PerguntaDisputa.objects.filter(
-198                     chamado_destino=c,
-199                     materializada_em__isnull=True,
-200                     disputa__fechada_em__isnull=True,
-201                 ).values_list('pk', 'disputa_id')
-202             )
-203             lig = ' '.join(f'perg#{pk}->disp{dn}' for pk, dn in perg) or 'sem pergunta'
-204
-205             # BUG-TRES-PAREADORES (05/09, corte Ronald). Ate aqui o fato
-206             # `turno_aberto=False` vinha do pareamento que ESTE comando faz por
-207             # conta propria (`_completude`), e ele discordava das outras duas
-208             # leituras da casa. Medido no acervo do A4:
-209             #
-210             #   col127 11/08  batidas E 18:55 · S 02:04 · E 03:05
-211             #     NUCLEO ABERTO · PAREADOR ABERTO · S141 "[E18:55 S06:55](ok)"
-212             #   col904 22/08  batidas E 18:50 · E 06:57 · S 07:00
-213             #     NUCLEO ABERTO · PAREADOR ABERTO · S141 "[E18:50 S07:00](ok)"
-214             #
-215             # O mecanismo esta no laco de `saidas` (:97): ele anda pelos turnos
-216             # a partir da abertura e so PARA na proxima abertura reconhecida
-217             # pelo MARCO -- turno que abre fora do marco (a E das 06:57) nao
-218             # para o laco, e a saida dele e' absorvida como saida do turno de
-219             # ontem. Sem teto de dias: o juiz recebe TODAS as batidas do colab, e a
-220             # janela atravessa dias (foi de onde saiu o "S06:55" do col127, que
-221             # nao existe no dia nem no seguinte).
-222             #
-223             # Resultado pratico, medido hoje: reabri 49 chamados pelo A4 as
-224             # 17:58 e este comando re-fechou tres deles as 18:00 chamando de
-225             # fantasma turno que o nucleo diz ABERTO.
-226             #
-227             # Uma janela com turno aberto preserva o chamado. A completude
-228             # fornece o diagnóstico exibido no comando.
-229             from chamados.reconciliador import _tem_turno_aberto as _tta_s141
-230             _aberto_nucleo = any(_tta_s141(c.colaborador, dia=d) for d in datas)
-231             if _aberto_nucleo:
-232                 legit += 1
-233                 self.stdout.write(
-234                     f'legitimo  #{c.pk} col{c.colaborador_id} {c.colaborador.nome} '
-235                     f'[{origem}] {detalhe} -> NUCLEO diz turno ABERTO, NAO TOCA'
-236                 )
-237                 continue
-238             _v = premissa_avaliar(c.modulo_origem, c.subcategoria,
-239                                   fatos={FATO_TURNO_ABERTO: False})
-240             if not _v.escopo or _v.viva:
-241                 skip += 1
-242                 self.stdout.write(
-243                     f'SKIP #{c.pk} col{c.colaborador_id} catalogo: {_v.motivo}')
-244                 continue
-245
-246             fant += 1
-247             self.stdout.write(
-248                 f'FANTASMA  #{c.pk} col{c.colaborador_id} {c.colaborador.nome} '
-249                 f'[{origem}] {detalhe} | {lig}'
-250             )
-251             if not aplicar:
-252                 continue
-253
-254             # JZ1: retrato pela unidade atomica S128; fallback = destravar
-255             # perguntas de chamado JA resolvido (caminho vivo do vao A/B).
-256             from chamados.reconciliador import RECUSA_COMPETENCIA_ENTREGUE
-257             from chamados import reconciliador as _rec
-258             from ponto.supra_juiz import perguntas_que_seguram_csf
-259
-260             # O MOTIVO E O DE HOJE, nao a etiologia de 2025: o texto vai para a trilha e a ocorrencia do chamado, e o
-261             # que encerra e o nucleo dizendo turno FECHADO nas datas (TURNO-ABERTO-UM-EMISSOR item 3).
-262             _motivo = (f'Reconciliacao S141 ({origem}): o nucleo diz turno FECHADO em '
-263                        f'{", ".join(d.strftime("%d/%m/%Y") for d in datas)} -- {detalhe}. '
-264                        f'Chamado de turno aberto sem lastro encerrado pelo sistema.')
-265             rec, _por_que = False, None
-266             if not perguntas_que_seguram_csf(c):
-267                 rec, _por_que = _rec.retratar_com_motivo(c, conteudo=_motivo)
-268             # E4C-F1-B2 volta 2 item 3: a recusa da CERCA (competencia ENTREGUE alcancada) nao cai no resolver direto --
-269             # ele carimbaria exatamente o que a cerca protegeu. A recusa ja esta na trilha (`registrar_retencao`).
-270             if _por_que == RECUSA_COMPETENCIA_ENTREGUE:
-271                 recusa_entregue += 1
-272                 self.stdout.write(f'  RECUSADO #{c.pk}: a retratacao alcanca competencia ENTREGUE, nada escrito')
-273                 continue
-274             res = {} if rec else resolver_perguntas_por_chamado_resolvido(c, user)
-275             # E4C-F1-B2 volta 3 (verificador pv1, achado 1): o fallback (recusa por 'retencao' ou 'transicao') passa pela
-276             # PORTA cercada do resolver -- a recusa dela tambem se conta, e nada foi escrito.
-277             if res.get(RECUSA_COMPETENCIA_ENTREGUE):
-278                 recusa_entregue += 1
-279                 self.stdout.write(f'  RECUSADO #{c.pk}: o resolver gravaria pergunta de competencia ENTREGUE, nada escrito')
-280                 continue
-281             mudou = bool(rec or res.get('perguntas_resolvidas') or res.get('disputas_fechadas'))
-282             if mudou:
-283                 if not rec:
-284                     from chamados.services import nota as _nota
-285                     _nota.anexar_ocorrencia(c, _motivo, tipo='fantasma_reconciliado')
-286                 from core.observ import evento_kw  # B7.2b: escritor unico da trilha
-287                 evento_kw(
-288                     usuario=user,
-289                     acao='reconciliar_fantasma',
-290                     modelo='ChamadoColaborador',
-291                     objeto_id=c.pk,
-292                     descricao=_motivo,
-293                     valor_depois={
-294                         'chamado_pk': c.pk,
-295                         'colaborador_id': c.colaborador_id,
-296                         'origem': origem,
-297                         'datas': [str(d) for d in datas],
-298                         'detalhe': detalhe,
-299                         'reconciliado': rec,
-300                         'perguntas_resolvidas': res.get('perguntas_resolvidas'),
-301                         'disputas_fechadas': res.get('disputas_fechadas'),
-302                         'perguntas_ligadas': [pk for pk, _ in perg],
-303                     },
-304                 )
-305             self.stdout.write(
-306                 f'   APPLIED reconciliar={rec} '
-307                 f'perguntas_resolvidas={res.get("perguntas_resolvidas")} '
-308                 f'disputas_fechadas={res.get("disputas_fechadas")} mudou={mudou}'
-309             )
-310
-311         modo = 'APPLY' if aplicar else 'DRY-RUN'
-312         self.stdout.write(f'[{modo}] fantasmas={fant} legitimos={legit} skip={skip} '
-313                           f'recusados_competencia_entregue={recusa_entregue}')
-314         if o['alarme'] and fant:
-315             self.stderr.write('VIGIA reconciliar_fantasmas: %d fantasma(s) vivo(s) que o evento nao fechou (esperado 0)' % fant)
-316             raise SystemExit(2)
-```
-
-**Consumidor do vínculo — `app/ponto/management/commands/reconciliar_fantasmas.py:69-131`**
-
-```python
-69 def _completude(colab_id, ec, te, tem_int, d0):
-70     """Recompute turno-aware via parear_turnos com marcos fixos de d0
-71     (L1, ancorado na ENTRADA real) + guarda de morfologia (L2, escala).
-72     Janela = da abertura ate a proxima abertura; intervalo-volta e orfas-S do
-73     mesmo turno entram (preserva a contagem all-S do desenho inline anterior).
-74     Saldo da obra (B3): historico por marcos de cada dia, dono MOTOR-LE-O-TURNO.
-75     Retorna (completo, marcos_str, esperado_s, n_saidas, motivo)."""
-76     from ponto.turnos import batidas_apuraveis, parear_turnos
-77     # CLASSE D (censo-autoridades 27/07): esperado do DIA vem da FONTE UNICA
-78     # TipoEscala.marcos_do_dia (override sabado-reduzido etc.), nao do horario
-79     # cru — o cru exigia 2 saidas e fim padrao num dia de override sem
-80     # intervalo, e o fantasma nunca era reconhecido. `tem_int` do caller vira
-81     # fallback ignorado (mantido na assinatura pelos 2 call-sites).
-82     # F4-CELULA-3A: DNA congelado da celula; fallback template
-83     _hi_d0, _hf_d0, _hii_d0, _hfi_d0 = ec.marcos_do_dia(d0)
-84     # F2-OPCAO-A (21/08): a autoridade agora consome o intervalo como batida
-85     # INTERNA do turno (marcos de d0) — saida de TURNO esperada
-86     # e' sempre 1; contar a S do intervalo como saida era morfologia do
-87     # pareamento cego. Falta da volta/saida final segue deixando o turno
-88     # ABERTO (0 saidas) = incompleto, nao toca.
-89     esp = 1
-90     # O247 (L-025): o historico apuravel inteiro, inclusive a proxima abertura,
-91     # pareado com os marcos fixos de d0.
-92     bats = batidas_apuraveis(colab_id)
-93     _mi_d0 = tuple(x for x in (_hii_d0, _hfi_d0) if x) or None
-94     _mb_d0 = tuple(x for x in (_hi_d0, _hf_d0) if x) or None
-95     turnos = parear_turnos(bats, marcos_intervalo=_mi_d0, marcos_borda=_mb_d0)
-96
-97     def _abre(t):
-98         if t.entrada is None:
-99             return False
-100         # data do NUCLEO (t.data_turno, ancorada), nao .date() da batida
-101         _x, _y, _hii_t, _hfi_t = ec.marcos_do_dia(t.data_turno)
-102         if not (_hii_t and _hfi_t):
-103             return True
-104         return _eh_abertura(ec, timezone.localtime(t.entrada.timestamp), t.data_turno)
-105
-106     idx0 = next((i for i, t in enumerate(turnos)
-107                  if t.data_turno == d0 and _abre(t)), None)
-108     if idx0 is None:
-109         return (False, 'sem abertura no dia', esp, 0, 'sem abertura')
-110     ent = turnos[idx0].entrada
-111     saidas = []
-112     for j, t in enumerate(turnos[idx0:]):
-113         if j > 0 and _abre(t):
-114             break  # proxima abertura = novo turno, fecha a janela
-115         if t.saida is not None:
-116             saidas.append(t.saida)
-117     marcos = 'E' + timezone.localtime(ent.timestamp).strftime('%H:%M')
-118     for s in saidas:
-119         marcos += ' S' + timezone.localtime(s.timestamp).strftime('%H:%M')
-120     n = len(saidas)
-121     if n < esp:
-122         return (False, marcos, esp, n, 'incompleto %d<%d' % (n, esp))
-123     if not _hf_d0:
-124         return (False, marcos, esp, n, 'sem hora_fim')
-125     ult = timezone.localtime(saidas[-1].timestamp).time()
-126     dist = _dist_circular_min(ult, _hf_d0)
-127     if dist > TOL_FIM_MIN:
-128         return (False, marcos, esp, n,
-129                 'morfologia: ult saida %s a %dmin do fim %s'
-130                 % (ult.strftime('%H:%M'), dist, _hf_d0.strftime('%H:%M')))
-131     return (True, marcos, esp, n, 'ok')
-```
-
-**Chamador agendado — `app/config/crons.py:427`**
-
-```python
-427     C('*/15 * * * *', 'reconciliar_fantasmas', '--alarme', estagio='continuo', depende=()),
-```
-
-**Porta que recebe o diagnóstico em `--apply` — `app/chamados/reconciliador.py:647-670`**
-
-```python
-647 def _ato_da_retratacao(ch, conteudo, *, celula_csf=None, **corte):
-648     """O corpo do ATO de retratar (`retratar_com_motivo`, sob a cerca). -> bool (False = o gate `reconciliar` recusou)"""
-649     from chamados.models import resolver_perguntas_por_chamado_resolvido
-650     from core.utils import get_user_sistema
-651     if celula_csf is not None:
-652         fechou = _fechar_pela_lavra_csf(ch, celula_csf, **corte)
-653     else:
-654         fechou = transicionar_com_pauta(ch, 'resolvido', None, ato=ch.reconciliar, **corte)
-655     if not fechou:
-656         return False
-657     # Fix A 10/07 (colateral latente sat.1): a justificativa automatica vinculada morre JUNTO com o chamado -- parte da
-658     # unidade atomica. DST-L2-JZ1 (D1, L-111): o in-line (so o ponteiro, save sem atualizado_em) morreu; o escritor e UM,
-659     # `ponto/services/justificativa.py::rejeitar_justificativas_dos_chamados` (ponteiro + chamado_origem). Sem o portao
-660     # da retencao: `_retratar` ja perguntou `retencao_da_retratacao` (a MESMA regra) antes de chegar aqui -- reler seria
-661     # a 2a consulta da mesma pergunta (c3). A ocorrencia deste ato e a 'retratado' abaixo, nenhuma outra.
-662     from ponto.services.justificativa import rejeitar_justificativas_dos_chamados
-663     rejeitar_justificativas_dos_chamados([ch], 'premissa do chamado retratada pelo reconciliador.',
-664                                          portao_de_retencao=False)
-665     resolver_perguntas_por_chamado_resolvido(ch, get_user_sistema(), **corte)
-666     from chamados.services import nota as _nota
-667     _nota.anexar_ocorrencia(ch, conteudo or (
-668             'Premissa re-testada contra o nucleo: turno encerrado. '
-669             'Chamado retratado automaticamente pelo reconciliador.'), tipo='retratado')
-670     return True
-```
-
-## b. Leitores e escritores
-
-`handle` termina sem retorno explícito. O dado afetado pelo vínculo é `detalhe`, composto exclusivamente de `r[1]` e `r[4]` de `_completude` (`app/ponto/management/commands/reconciliar_fantasmas.py:190-194,311-316`).
-
-| Caminho | Destino comprovado |
-|---|---|
-| Cron | A cada 15 minutos, `--alarme`. `app/config/crons.py:427` |
-| Saída do comando | `legitimo`, `FANTASMA`, contadores e alarme. `app/ponto/management/commands/reconciliar_fantasmas.py:233-250,311-316` |
-| Log do cron | `reconciliar_fantasmas.log`, pela composição do nome e redirecionamento. `app/config/crons.py:37,2029-2033` |
-| Ocorrência no chamado | `_motivo` → `retratar_com_motivo` → `_ato_da_retratacao` → `nota.anexar_ocorrencia` → `FollowupChamado.conteudo`. `app/ponto/management/commands/reconciliar_fantasmas.py:262-267`; `app/chamados/reconciliador.py:599,667-670`; `app/chamados/services/nota.py:88-103` |
-| Ocorrência no fallback | `nota.anexar_ocorrencia`, tipo `fantasma_reconciliado`. `app/ponto/management/commands/reconciliar_fantasmas.py:281-285` |
-| Auditoria | `descricao=_motivo` e `valor_depois['detalhe']`. `app/ponto/management/commands/reconciliar_fantasmas.py:286-304`; `app/core/observ.py:140-162` |
-
-Leitores finais do texto persistido:
-
-- Auditoria — `app/core/views.py:701,729` → `app/templates/core/log_auditoria.html:73`.
-- Fio — `app/templates/chamados/fio_colaborador.html:239,251`; `app/templates/chamados/partials/modal_fio.html:503,515`; `app/templates/chamados/detalhe.html:108`; `app/templates/chamados/detalhe_local.html:115`; `app/templates/chamados/partials/painel_chamado_turno.html:57`.
-- Listagens — `app/templates/chamados/partials/_card_atendimento.html:45-55`; `app/templates/chamados/partials/_lista_chamados.html:60`; `app/templates/colaboradores/partials/msgs_lista.html:7-10`.
-- Histórico HTML e PDF — `app/templates/relatorios/historico_chamados.html:139-144`; `app/relatorios/pdf_chamados.py:135-149`; inclusive busca textual em `app/relatorios/views.py:814,987`.
-- API de chamados filtra notas de sistema pela presença de `justificativa` no conteúdo. O diagnóstico S141 comum fica fora desse recorte (`app/api/views.py:65-68,1095-1107`).
-
-A `worklist` importa `_parse_pendentes` e `MODULOS_ALVO`, com sua própria consulta ao vínculo (`app/ponto/worklist.py:43-63`).
-
-## c. Dia da pergunta
-
-**Dia passado 
-
-[truncado em 20000 de 41919 caracteres]
-
-## 19/12 16:49 · sessao 27531d77b8eb · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO e matar M1–M3 | onde: app/colaboradores/views.py:2918
-
-## Decisões
-
-- **D1.** O lote usa a mesma ação e o mesmo `tem_acao` do painel, antes da consulta de colaboradores. `app/colaboradores/views.py:2726`, `2918`, `2943`.
-- **D2.** Teste pela rota real com `Client`, cobrindo staff sem ação (403, sem nome) e usuário autorizado (200, com nome). `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:74`.
-- **D3.** A lista testa a recusa do staff, `assert_not_called()` e a chamada efetiva de `coletar()` no caso autorizado, com `wraps`. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:47`.
-- **D4.** Nenhum ajuste necessário nos testes existentes. Ambos usam superusuário. `app/colaboradores/tests/test_selo_lotes_x_paginador.py:38`, `app/core/tests/test_selo_placar_situacional.py:159`.
-
-`python3 -m py_compile` passou nos dois arquivos alterados. `git diff --check` passou. [nao verificado]
-
-Suite e execução dos REDs pendentes do Code. [nao verificado] [nao verificado]
-
-## Mutantes
-
-Os três patches passaram em `git apply --check --recount --unidiff-zero`.
-
-### M1 — Restaurar a guarda por staff
-
-Deve falhar `test_lote_exige_acao_do_painel_situacional`, nos dois subtestes. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:81`, `87`. [nao verificado]
-
-```diff
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -2918 +2918 @@
--    if not tem_acao(request.user, 'ver_painel_situacional'):
-+    if not (request.user.is_superuser or request.user.is_staff):
-```
-
-### M2 — Remover a guarda da lista
-
-Deve falhar `test_lista_exige_acao_do_painel_situacional` na exigência de 403 dos usuários sem ação. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:57`. [nao verificado]
-
-```diff
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -3170,2 +3169,0 @@
--    if not tem_acao(request.user, 'ver_painel_situacional'):
--        return HttpResponse(status=403)
-```
-
-### M3 — Executar `coletar()` antes da autorização
-
-Deve falhar `test_lista_exige_acao_do_painel_situacional` em `coleta.assert_not_called()`. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:59`. [nao verificado]
-
-```diff
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -3170,4 +3170,4 @@
-+    from chamados.relatorios_disputa import coletar, ORDEM_HUMANA, TECNICAS
-+    buckets = coletar()
-     if not tem_acao(request.user, 'ver_painel_situacional'):
-         return HttpResponse(status=403)
--    from chamados.relatorios_disputa import coletar, ORDEM_HUMANA, TECNICAS
--    buckets = coletar()
-```
-
-## Diff entregue
-
-```diff
-diff --git a/app/colaboradores/tests/test_pendencias_disputa_exige_acao.py b/app/colaboradores/tests/test_pendencias_disputa_exige_acao.py
-index 389f77cee..02722678b 100644
---- a/app/colaboradores/tests/test_pendencias_disputa_exige_acao.py
-+++ b/app/colaboradores/tests/test_pendencias_disputa_exige_acao.py
-@@ -1,21 +1,36 @@
-+from datetime import date, time
-+from unittest.mock import patch
-+
- from django.contrib.auth.models import Permission, User
- from django.test import Client, TestCase
- from django.urls import reverse
- from freezegun import freeze_time
- 
- from chamados.models import DisputaSupervisao
-+from chamados.relatorios_disputa import coletar
- from colaboradores.models import Colaborador, Empresa, Posto, Praca
-+from escala.models import EscalaColaborador, TipoEscala
- 
- 
- @freeze_time('2026-12-19 15:00:00')
- class PendenciasDisputaExigeAcaoTest(TestCase):
-     @classmethod
-     def setUpTestData(cls):
--        empresa = Empresa.objects.create(razao_social='Pendencias', cnpj='11222333000181')
-+        empresa = Empresa.objects.create(
-+            razao_social='Pendencias', cnpj='11222333000181', ativa=True, em_rollout=True)
-         praca = Praca.objects.create(nome='Pendencias', cidade='Londrina', estado='PR')
-         posto = Posto.objects.create(nome='Pendencias', empresa=empresa, praca=praca, ativo=True)
-+        usuario_colab = User.objects.create_user(username='[cpf]')
-         cls.colab = Colaborador.objects.create(
--            cpf='[cpf]', nome='Colab em Disputa', empresa=empresa, posto=posto)
-+            cpf='[cpf]', nome='Colab em Disputa', empresa=empresa, posto=posto,
-+            usuario=usuario_colab, onboarding_completo=True, situacao='ativo')
-+        tipo = TipoEscala.objects.create(
-+            codigo='PEND_12X36', descricao='Pendencias', tipo_ciclo='12x36',
-+            hora_inicio=time(7, 0), hora_fim=time(19, 0), minutos_jornada=720)
-+        EscalaColaborador.objects.create(
-+            colaborador=cls.colab, posto=posto, tipo_escala=tipo,
-+            data_inicio=date(2026, 12, 1), data_ancora_colaborador=date(2026, 12, 1),
-+            ativa=True)
-         DisputaSupervisao.objects.create(
-             colaborador=cls.colab, motivos=['orfao_14h'], contexto={})
- 
-@@ -24,6 +39,7 @@ class PendenciasDisputaExigeAcaoTest(TestCase):
-             cpf='[cpf]', nome='Colab Leitor', empresa=empresa, posto=posto,
-             usuario=cls.leitor, perfil='colaborador', onboarding_completo=True)
- 
-+        cls.staff = User.objects.create_user(username='pendencias_staff', is_staff=True)
-         cls.autorizado = User.objects.create_user(username='pendencias_autorizado')
-         cls.autorizado.user_permissions.add(Permission.objects.get(
-             codename='rbac_ver_painel_situacional', content_type__app_label='colaboradores'))
-@@ -31,20 +47,41 @@ class PendenciasDisputaExigeAcaoTest(TestCase):
-     def test_lista_exige_acao_do_painel_situacional(self):
-         url = reverse('colaboradores:pendencias_disputa')
- 
--        with self.subTest('colaborador sem acao'):
--            client = Client()
--            client.force_login(self.leitor)
--            resposta = client.get(url)
--            self.assertNotContains(resposta, self.colab.nome, status_code=403)
--            self.assertEqual(resposta.content, b'')
-+        for descricao, usuario in (('colaborador sem acao', self.leitor),
-+                                   ('staff sem acao', self.staff)):
-+            with self.subTest(descricao):
-+                client = Client()
-+                client.force_login(usuario)
-+                with patch('chamados.relatorios_disputa.coletar', wraps=coletar) as coleta:
-+                    resposta = client.get(url)
-+                self.assertNotContains(resposta, self.colab.nome, status_code=403)
-+                self.assertEqual(resposta.content, b'')
-+                coleta.assert_not_called()
- 
-         with self.subTest('usuario com acao'):
-             client = Client()
-             client.force_login(self.autorizado)
--            resposta = client.get(url)
-+            with patch('chamados.relatorios_disputa.coletar', wraps=coletar) as coleta:
-+                resposta = client.get(url)
-             self.assertContains(resposta, self.colab.nome, status_code=200)
-+            coleta.assert_called_once_with()
- 
-         with self.subTest('anonimo'):
-             self.assertRedirects(
-                 Client().get(url), f"{reverse('core:login')}?next={url}",
-                 fetch_redirect_response=False)
-+
-+    def test_lote_exige_acao_do_painel_situacional(self):
-+        url = reverse('colaboradores:painel_situacional_linhas')
-+
-+        with self.subTest('staff sem acao'):
-+            client = Client()
-+            client.force_login(self.staff)
-+            resposta = client.get(url)
-+            self.assertNotContains(resposta, self.colab.nome, status_code=403)
-+
-+        with self.subTest('usuario com acao'):
-+            client = Client()
-+            client.force_login(self.autorizado)
-+            resposta = client.get(url)
-+            self.assertContains(resposta, self.colab.nome, status_code=200)
-diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
-index d7575aa29..9a7f4a6ba 100644
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -2915,7 +2915,7 @@ def painel_situacional_linhas(request):
-     from colaboradores.queries import colaboradores_em_operacao
-     from colaboradores.services.situacional import ids_do_recorte, montar_situacional
- 
--    if not (request.user.is_superuser or request.user.is_staff):
-+    if not tem_acao(request.user, 'ver_painel_situacional'):
-         from django.http import HttpResponseForbidden
-         return HttpResponseForbidden('Acesso restrito.')
- 
-```
-
-
-
-_5119 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5123 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
