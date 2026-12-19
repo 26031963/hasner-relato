@@ -1,7 +1,138 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:26** · publicado em **19/12/2026 11:26** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:28** · publicado em **19/12/2026 11:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:28 · sessao 786dadb770f2 · MOTOR-LE-O-TURNO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 1 | proximo: corrigir a janela financeira e certificar o turno vivo nos casos recusados pelo aviso | onde: app/ponto/services/fechamento.py:840, app/ponto/turnos.py:1469,1545
+
+## 1. BLOQUEIA — A alimentação financeira ainda diverge pela classe
+
+O RED da borda inicial foi atendido, mas os dois alimentadores continuam com alcances diferentes. O espelho carrega `ini−1..fim+1`. O fechamento carrega o envelope dos cortes 2 a 28, sem acrescentar margem às células. `app/ponto/services/espelho.py:1107,1191`, `app/ponto/services/fechamento.py:819,840–841,987`.
+
+**Contraexemplo A — corte 21, competência 11**
+
+Vínculo contínuo 6x1, cadastro 20:00–05:00, folga domingo, células geradas regularmente, sem ata interveniente. `app/ponto/portas/celula.py:341–346`.
+
+| Batida | Instante |
+|---|---|
+| E1 | 20/10 04:00 |
+| S1 | 20/10 06:00 |
+| E2 | 21/10 08:00 |
+| S2 | 22/10 05:27 |
+
+O motor procura DNA desde a véspera da primeira batida. Nesse caso, procura 19/10. `app/ponto/motor_calculo_v2.py:520–522,983–984`.
+
+| Julgamento | Espelho | Fechamento |
+|---|---|---|
+| DNA de 19/10 | Ausente | Presente |
+| Dia do primeiro par | 20/10 | 19/10 |
+| `_cauda` para E2 | Verdadeira | Falsa |
+| Segundo par | Separado | Fechado com aviso |
+
+A atribuição do primeiro par decorre da consulta à véspera. A autorização do segundo depende dessa atribuição. `app/ponto/turnos.py:297–318,1305–1307,1474–1484`.
+
+O intervalo entre S1 e E2 é de 26 horas, portanto supera a herança financeira de seis horas. O segundo período fechado permanece dentro da competência no fechamento. `app/ponto/motor_calculo_v2.py:2665–2716`.
+
+**Contraexemplo B — corte 2, competência 11**
+
+Deslocar o RED 1 para E1 em 01/10 às 20:00, S1 em 02/10 às 01:00, E2 em 02/10 às 08:00 e S2 em 03/10 às 05:27. O corte 2 é aceito pelo cadastro de empresa. `app/colaboradores/views.py:551–554`.
+
+O fechamento começa sua carga de células em 02/10. A célula de 01/10 pode ser recuperada para a geometria especial da troca de vínculo, mas essa recuperação fica no `ChainMap` auxiliar. Com vínculo contínuo, o motor continua recebendo `_cels_lote`, sem o DNA necessário à guarda `_cauda`. O espelho recebe 01/10. `app/ponto/services/fechamento.py:262–275,357–381,819,840–841,987`.
+
+Nos dois contraexemplos, o fechamento pode apurar um período fechado de 1.287 minutos brutos onde a main separava o par pelo teto de 780 minutos. O resultado monetário exato e a incidência na frota estão **[nao verificado]**. `app/ponto/turnos.py:1458–1497,1581–1585`, `app/ponto/motor_calculo_v2.py:3045–3059`.
+
+## 2. BLOQUEIA — Turno vivo muda presença e tipagem sem candidato pendente
+
+O próprio RED 1 fornece o contraexemplo. Cadastro contínuo 20:00–05:00, E1 em 20/10 às 20:00, S1 em 21/10 às 01:00, E2 às 08:00 e S2 em 22/10 às 05:27. Consultar o turno vivo em 22/10 às 06:30. `app/ponto/tests/test_teto_vira_aviso.py:786–814`.
+
+A main fechava E2–S2 pelo envelope de 26 horas no vivo. A n2b aplica o teto de 780 minutos, reconhece `_cauda` e separa o par. Nenhum pendente de fecho com aviso é criado. O O68b recusa recuperar os 1.287 minutos pelo teto ordinário de 840 minutos. `x_2_diff_obra.patch` (hunk do fecho E→S), `app/ponto/turnos.py:1074–1086,1458–1497,2420–2424`.
+
+| Resposta às 06:30 | Main | n2b |
+|---|---|---|
+| Segundo turno | Fechado | Aberto |
+| Presença | Falsa | Verdadeira |
+| Próximo tipo | E | S |
+| Próxima sequência | 1 | 2 |
+
+A aberta da n2b expira somente às 09:00. `app/ponto/turnos.py:2067–2102,2564–2574,2675–2679`.
+
+A regressão chega à triagem, ao painel e à tipagem efetivamente consumida pelos dois kernels. `app/ponto/services/triagem_batida.py:196–202`, `app/core/services/painel_op.py:80–83`, `app/api/views.py:560–584,660–675`, `app/api/views_core.py:543–567,648–662`.
+
+A separação do argumento resolveu a entrada isolada do bloqueio anterior. A propriedade geral de invariância continua falsa. `app/ponto/tests/test_teto_vira_aviso.py:836–893`. Execução integrada **[nao verificado]**.
+
+## 3. BLOQUEIA — A guarda do O68b pode fabricar uma descontinuidade
+
+**Contraexemplo:** primeiro dia D de um vínculo 12x36, cadastro 21:30–05:42, sem vínculo na véspera, célula de trabalho em D, E às 00:00 e S às 13:00 de D. Vão de 780 minutos e teto de 732. O produtor admite vínculo iniciado em D e célula com esses marcos. `app/escala/alimentacao.py:263–282`, `app/ponto/management/commands/gerar_celulas.py:73–112`.
+
+- **Histórico:** o DNA de D existe e o da véspera está ausente. As duas peças pertencem a D. O vínculo contínuo durante o dia permite fechar com aviso. `app/ponto/turnos.py:1305–1307,1568–1585,2037–2063`.
+- **Vivo:** os marcos fixos atribuem a entrada aberta a D−1. Para o fecho proposto, a saída das 13:00 ultrapassa o envelope da véspera e determina D. `app/ponto/turnos.py:309–318,1310,1472–1489`.
+- O O68b teria recuperado os 780 minutos, pois cabem em 840. A guarda nova impede a recuperação. Depois, a certificação exige dono também em D−1 e recusa a materialização. `app/ponto/turnos.py:1071–1086,1545–1550,1568–1585`.
+
+A main fechava o par no vivo em D. A n2b conserva uma aberta e uma órfã, embora ambas as marcas tenham ocorrido dentro do mesmo vínculo. `x_2_diff_obra.patch` (hunk do fecho E→S), `app/ponto/turnos.py:297–318,1488–1497`.
+
+Resultado de presença nesse exemplo após a expiração e execução integrada **[nao verificado]**.
+
+## 4. FILA — Comandos ainda alimentam o motor pelo recorte
+
+O contraexemplo do RED 1 também alcança `_tem_saida_real_em_turno_aberto`, que busca batidas com margem e células em `[ini,fim]`. A guarda pode receber um par fechado quando o fechamento o considera aberto. O comando usa essa resposta para proteger reduções de horas totais. `app/ponto/management/commands/aplicar_09_corte_b.py:129–153,274–288`.
+
+O comando de diagnóstico `diff_espelho_alimentacao` também mantém a alimentação recortada e uma janela própria de batidas. `app/ponto/management/commands/diff_espelho_alimentacao.py:54–59,88–110`.
+
+Execução contemporânea desses comandos e efeito concreto sobre gravação **[nao verificado]**.
+
+## 5. Demais alimentadores e efeitos da carga
+
+| Caminho | Verificação |
+|---|---|
+| Cartão/PDF | Delega ao espelho corrigido. `app/relatorios/pdf_espelho.py:240–243,314–323` |
+| Testemunha da exportação | Usa `autoridade_do_periodo`, inclusive com ampliação própria de `fim`. `app/folha/porta_export.py:71–77` |
+| Fatias | Recebem a alimentação dos respectivos chamadores. A troca de vínculo consulta uma geometria auxiliar. `app/ponto/services/fechamento.py:357–418` |
+| Motor das órfãs | Continua recebendo `_cels_lote`. `app/ponto/services/fechamento.py:1063–1068` |
+| Banco comercial | A folga editada na véspera passa a integrar o denominador semanal do espelho. `app/ponto/motor_calculo_v2.py:3727–3749` |
+
+A alimentação ampliada também alcança as atas vizinhas. O mapa de papéis reúne as luzes de todas as células recebidas antes de classificar as marcas internas. Portanto, existe um caminho de influência sobre dias interiores além do teto e do banco semanal. Contraprova concreta envolvendo ata acesa, troca de vínculo, folga ou feriado **[nao verificado]**. `app/ponto/services/fechamento.py:399–409`, `app/ponto/turnos.py:1733–1760,1847–1864`.
+
+Na volta n2b, a alteração direta da alimentação financeira está no espelho. O fechamento continua recebendo o mapa anterior. Contra a main, os contraexemplos do bloqueio 1 atingem o resultado que alimenta a gravação de horas trabalhadas. `x_1_diff_volta.patch` (hunk `espelho.py:1188`), `app/ponto/services/fechamento.py:987,1247–1251,1383–1397`.
+
+## 6. REDs, mutantes e asserções
+
+**Os três REDs novos usam insumos compatíveis com os produtores.**
+
+- **RED 1:** DNA de geradora completo e batidas alternadas. `app/ponto/tests/test_teto_vira_aviso.py:602–629,795–803`.
+- **RED 2:** folga e trabalho consecutivos, com âncora 12x36 ajustada e registro efetivo pelas duas APIs. `app/ponto/tests/test_teto_vira_aviso.py:853–891`.
+- **RED 3:** edição real pela porta de célula, conferência da folga persistida e saldo esperado de −203,20 h. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:723–769`.
+
+O ajuste de V3 passa a exigir o DNA completo com pausa. As demais asserções anteriores da volta conservam seus resultados esperados, com a troca da chave de alimentação conferida. `app/ponto/tests/test_teto_vira_aviso.py:717–783`.
+
+O placar informa 85 testes verdes no controle e falha nos 12 mutantes. `x_7_placar.txt:1–14`. [nao verificado]
+
+| Mutante | Conferência da mordida registrada |
+|---|---|
+| M1/M2 | Compatível com a recusa financeira de D+2. `x_7_placar.txt:3–4` |
+| M3/M4 | Compatível com os limites por instante e os fechos legítimos. `x_7_placar.txt:5–6` |
+| M5 | Compatível com a preservação dos fechos ordinários. `x_7_placar.txt:7` |
+| M6/M8 | Falham em V2–V5. Asserção discriminante **[nao verificado]**. `x_7_placar.txt:8,10` |
+| M7 | Falhas de continuidade e um erro. Causa exata **[nao verificado]**. `x_7_placar.txt:9` |
+| M9 | Falha no teste de continuidade com mapa vazio e no lote. `x_7_placar.txt:11` | [nao verificado]
+| M10 | Mordida nos dois REDs financeiros esperados. `x_7_placar.txt:12` |
+| M11 | Duas falhas no RED de tipagem e cinco erros em V2–V5. O teste também exige a presença da chave renomeada. `x_7_placar.txt:13`, `app/ponto/tests/test_teto_vira_aviso.py:718,748,763,781,892–893` |
+| M12 | Falhas compatíveis com a guarda de continuidade. Diff do mutante e causa do erro **[nao verificado]**. `x_7_placar.txt:14` |
+
+Certificação de que todos morreram pelo motivo correto, tracebacks e identidade da árvore executada **[nao verificado]**.
+
+## 7. Consultas e exportadas
+
+O lote vivo possui uma lacuna de custo ligada ao bloqueio 3. Consultar aquele mesmo exemplo em D+2 coloca D no primeiro dia da janela viva. A atribuição artificial a D−1 dispara `carregar_bordas`, que pode consultar células e vínculos separadamente para cada colaborador candidato. O teste de custo constante cobre candidatos recentes. `app/ponto/turnos.py:2305–2313,1570–1577,1838–1843`, `app/escala/utils.py:111–141`, `app/escala/alimentacao.py:346–371`, `app/ponto/tests/test_colabs_em_turno_stored.py:63–97`.
+
+A troca do mapa no espelho reaproveita a consulta existente. Contagem completa de consultas da n2b **[nao verificado]**. `app/ponto/services/espelho.py:1107,1191`.
+
+A sonda registra zero exposição TXT, 13 pares B em oito colaboradores e nove pares B_vivo em cinco colaboradores. A árvore indicada é n1v. `x_6_alcance.txt:2–4,39–50`.
+
+O DIFF financeiro da n2b contra a main, minuto por minuto nas competências exportadas, permanece **[nao verificado]**.
+
+Verificação exclusivamente estática, em leitura. Identidade Git da cópia **[nao verificado]**. Nenhum arquivo foi criado, editado ou apagado.
 
 ## 19/12 11:26 · sessao ffa6ef486347 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
 
@@ -2593,197 +2724,4 @@ F7c segue reservada pelo recorte D5. `app/ponto/juiz_batida.py:355`.
 
 Certificação Code, DIFF sombra 10–12, lista DP, inteira e aprovação Opus permanecem [nao verificado]. Nenhuma execução Django, commit, deploy ou consulta à produção foi realizada. A análise dos diretórios de trabalho encontrou zero arquivos de bytecode. [nao verificado]
 
-## 19/12 10:32 · sessao 8381cac6da48 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: certificar suite integral e medir encerramento dos envelopes | onde: app/ponto/services/justificativa.py:214
-
-A cópia contém a guarda da c15, a correção do subteste da c18 e os testes da c19. A identidade Git da cópia e da main indicada está [nao verificado], pois o diretório não contém o repositório Git. A comparação com a main utiliza os trechos anteriores à alteração fornecidos em x_1. [nao verificado]
-
-## 1. Matriz de comportamento
-
-O catálogo contém sete estados. As equivalências abaixo abrangem todos eles.
-
-| Estado da origem | Grupo |
-|---|---|
-| `aberto` | V |
-| `em_analise` | V |
-| `registrado` | V |
-| `resolvido` | T |
-| `fechado` | T |
-| `cancelado` | T |
-| `superado` | T |
-| Origem nula | N |
-
-Fonte: `app/chamados/catalogo/motor.py:19-32`.
-
-Na matriz, cada resultado representa **main → c15**, considerando uma J pendente, entrada válida quando selecionada e ponteiro disponível.
-
-| Origem | Cobrança do dia | App | Web por dia | Web por entrada |
-|---|---|---|---|---|
-| V | Mesma | Aceita → aceita | Aceita → aceita | Aceita → aceita |
-| V | Outra viva | Aceita → recusa | Recusa → recusa | Aceita → recusa |
-| V | Nenhuma | Envelope → envelope ou recusa¹ | Recusa → envelope ou recusa¹ | Aceita sem envelope → envelope ou recusa¹ |
-| V | Várias, origem eleita pelo C8 | Recusa → aceita | Recusa² → aceita | Aceita → aceita |
-| V | Várias, origem diferente da eleita | Recusa → recusa | Recusa² → recusa | Aceita → recusa |
-| T | Mesma viva | Impossível | Impossível | Impossível |
-| T | Outra viva | Aceita → aceita | Recusa → aceita | Aceita → aceita |
-| T | Nenhuma | Envelope → envelope | Recusa → envelope | Aceita sem envelope → envelope |
-| T | Várias | Recusa → eleição C8 | Recusa → eleição C8 | Aceita → eleição C8 |
-| N | Mesma | Impossível | Impossível | Impossível |
-| N | Outra viva | Aceita → aceita | Aceita → aceita | Aceita → aceita |
-| N | Nenhuma | Envelope → envelope | Recusa → envelope | Aceita sem envelope → envelope |
-| N | Várias | Recusa → eleição C8 | Recusa² → eleição C8 | Aceita → eleição C8 |
-
-Fundamentação da main, conforme x_1: `app/ponto/services/justificativa.py:16-34`, `app/api/views.py:1947-1997`, `app/ponto/views.py:1657-1730`. Na cópia: `app/ponto/services/justificativa.py:16-44,88-183`.
-
-¹ Uma origem viva pode ser o próprio envelope do dia. Nesse caso, o reuso passa pela guarda. Se a origem viva for diferente do envelope encontrado, a c15 recusa e desfaz o nascimento. `app/ponto/services/justificativa.py:106-141`.
-
-² A main web por dia contava somente cobranças com célula vinculada. Com várias cobranças, mas apenas uma com célula, podia aceitar. A main web por entrada escolhia por PK crescente. A c15 delega ao C8, que ordena por nascimento decrescente e PK decrescente, exigindo dia forte. Sem eleição, recusa ambiguidade. `app/chamados/juizes.py:2467-2484`, `app/ponto/services/justificativa.py:29-41`; main conforme x_1, `app/ponto/services/justificativa.py:16-34`.
-
-As recusas por entrada divergente, decisão concorrente e ponteiro ocupado continuam aplicáveis. Particularmente, o app da main podia devolver sucesso mesmo quando o apontamento falhava. A c15 desfaz a gravação. `app/ponto/services/justificativa.py:131-150,177-183`; main conforme x_1, `app/api/views.py:1982-1997`.
-
-### FILA 1 — origem viva divergente
-
-Resta um envio aceito pela main e recusado pela c15.
-
-Contraexemplo concreto:
-
-- O colaborador envia uma J quando ainda não existe cobrança e recebe um envelope vivo.
-- Depois, o alertador do turno abre `turno_aberto`. Seu `get_or_create` encontra a J existente e conserva a origem anterior.
-- No reenvio, a cobrança eleita é diferente do envelope vivo. A main app atualiza a J. A c15 exige a recusa prevista em D1.
-
-O produtor está no caminho operacional de `processar_alertas_turno`, agendado a cada cinco minutos. `app/ponto/management/commands/processar_alertas_turno.py:304-347,392-414`, `app/config/crons.py:397`, `app/ponto/services/justificativa.py:137-141`.
-
-A incidência desse encadeamento em produção permanece [nao verificado]. A sonda fornecida registra 274 origens vivas coincidentes e nenhuma divergente. Classifico em fila porque a recusa é expressamente contratada em D1. Falta medir envelope vivo seguido pelo nascimento de cobrança do mesmo dia. `x_5_medida_por_origem.txt:4-13`, `x_4_contrato_c15.md`, `app/ponto/services/justificativa.py:137-141`.
-
-A antiga fila 5 de x_3, referente à **origem encerrada**, está curada. Os 192 casos motivadores deixam de sofrer aquela recusa específica, sendo 13 com outra cobrança viva e 179 sem cobrança viva. `x_5_medida_por_origem.txt:5-8`, `app/ponto/services/justificativa.py:137-141`.
-
-## 2. Trava e atualidade da origem
-
-**Conforme, para origem pertencente ao colaborador da J.**
-
-- A transação adquire C, disputas abertas e chamados vivos antes da seleção da cobrança. `app/ponto/services/justificativa.py:70-88`, `app/chamados/models.py:3300-3336`.
-- A pendente é relida com `select_for_update`. A existência da origem viva é consultada diretamente no banco depois dessa releitura. `app/ponto/services/justificativa.py:127-141`.
-- O escritor de estado do chamado adquire a mesma trava do colaborador antes do `save`. Se outro ato encerrar a origem primeiro, o envio lê o estado encerrado. Se o envio adquirir C primeiro, o encerramento concorrente espera sua conclusão. `app/chamados/models.py:325-337`.
-- A consulta acrescentada pela c15 é um `exists()`, sem aquisição de nova trava de linha. A ordem de aquisição da c14 permanece. `app/ponto/services/justificativa.py:138-139`.
-
-A existência de origem pertencente a outro colaborador está [nao verificado]. Falta medir a identidade dos donos nos vínculos históricos. A FK admite referência a um chamado por PK. `app/ponto/models.py:178-182`.
-
-## 3. Decisões posteriores sobre a J
-
-| Ato | Resultado |
-|---|---|
-| Aprovação | O fechamento direto procura a origem histórica e retorna `False` se encerrada. `app/ponto/services/justificativa.py:203-217,393`. |
-| Aprovação com saída | A batida produzida pode regularizar a premissa e acordar os fechadores existentes. `app/ponto/services/justificativa.py:365-380`. |
-| Aprovação sem saída | O signal acorda o cartório. A justificativa aprovada pode dispensar os marcos. `app/ponto/signals.py:197-204`, `app/ponto/services/cartorio.py:874-886`. |
-| Rejeição pelo DP | Grava a decisão e, na porta individual, cria o chamado informativo B5. `app/ponto/services/justificativa.py:492-509,610-638`. |
-| Cobrança retratada pelo sistema | A rejeição alcança a J pelo ponteiro, mesmo com origem diferente e encerrada. `app/ponto/services/justificativa.py:454-468,558-573`. |
-| Vencimento do SLA | O comando alerta o DP. Os estados da J são pendente, aprovada e rejeitada. `app/ponto/management/commands/alertar_justificativas_sla.py:19-39`, `app/ponto/models.py:135-139`. |
-
-A aprovação também torna verdadeira a consulta `premissa_regularizada` da cobrança que aponta para a J. O fechamento continua sujeito aos demais gates. `app/chamados/models.py:1367-1368,810-870`.
-
-A rejeição pelo ponteiro possui selo específico, `test_R5_ponteiro_com_origem_ALHEIA_rejeita_pelo_ponteiro`. `app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:157-167`.
-
-**Contraexemplo de permanência:** uma cobrança `turno_aberto` sem célula, com turno ainda aberto, cuja J de tipo `outro` é aprovada sem saída. O fechamento direto retorna pela origem encerrada, o cartório retorna pela falta de célula e o reconciliador continua encontrando o turno aberto. `app/ponto/services/justificativa.py:214-217,327,393`, `app/ponto/services/cartorio.py:2420-2422`, `app/chamados/reconciliador.py:282-292`.
-
-Essa limitação já alcançava a main app quando ela apontava a J de origem encerrada para outra cobrança. A frequência efetiva de permanência após aprovação está [nao verificado].
-
-## 4. Envelope sem cobrança
-
-A c15 abre ou recupera o envelope vivo pela chave do colaborador, módulo, categoria e dia. A aquisição de C serializa consultas e nascimentos concorrentes. `app/ponto/services/justificativa.py:106-121`, `app/chamados/models.py:996-1024`.
-
-O R13 verifica segundo envio pela mesma porta, conservando J, envelope e origem. R3 e R6 verificam reuso entre app e web pelo escritor compartilhado. `app/ponto/tests/test_envio_justificativa_unico.py:434-474,259-268,307-316`.
-
-### FILA 2 — encerramento do atendimento que recebe a J
-
-Contraexemplo concreto: origem `fechado`, nenhuma cobrança viva, envio pela web com entrada. Nasce envelope ligado à J. O DP aprova a J e o fechamento direto retorna pela origem histórica encerrada. O envelope fica fora do universo automático de furos e do catálogo de premissas do reconciliador. `app/ponto/services/justificativa.py:106-121,160-180,214-217`, `app/chamados/catalogo/furo_modulos.py:15-16`, `app/chamados/catalogo/premissa.py:46-75,116-128`.
-
-O gestor pode encerrá-lo pela mudança de estado do atendimento, após a decisão da J. `app/chamados/models.py:167-174`, `app/chamados/services/acoes_chamado.py:322-330`.
-
-A main app já apresentava essa limitação. A main web por entrada aceitava a resposta sem criar envelope, enquanto a c15 passa a criá-lo por determinação de D2. O saldo operacional merece fila. Falta medir quantos envelopes de J decidida permanecem vivos e por quanto tempo. `x_1_c14_contra_main.patch`, `app/ponto/services/justificativa.py:106-121,214-217`.
-
-## 5. Pendente automática e texto lido pelo DP
-
-O produtor automático é `processar_alertas_turno`. Ele cria a J com tipo `esqueci_saida`, descrição automática, entrada e origem. `app/ponto/management/commands/processar_alertas_turno.py:392-414`.
-
-A resposta da c15 modifica tipo, descrição, atualização e os campos de entrada e saída quando apresentados. Conserva o PK, a origem existente e os demais campos da J. `app/ponto/services/justificativa.py:151-165`.
-
-O texto anterior da J é substituído, inclusive se o DP já o leu. O painel apresenta diretamente `j.descricao`. A main app e a main web já faziam essa substituição. `app/templates/ponto/partials/painel_justificativa.html:33-37`; main conforme x_1, `app/api/views.py:1982-1988`, `app/ponto/views.py:1699-1709`.
-
-A conservação de uma versão histórica de cada texto lido pelo DP está [nao verificado]. A medida faltante é a trilha de alterações de descrição.
-
-Disponibilidade efetiva da resposta pela tela:
-
-- Web oferece entradas dentro de 48 horas e dias com cobrança viva. `app/ponto/views.py:1599-1613`.
-- App GET oferece turnos abertos nos últimos 30 dias. `app/api/views.py:1946-1967`.
-- Das 179 pendentes sem cobrança viva do dado fornecido, 114 estão sem turno aberto, 63 com turno aberto fora das 48 horas e duas com turno oferecido pela tela. `x_6_medida_por_turno.txt:7-9`.
-
-A proporção efetivamente respondida pelo cliente nativo está [nao verificado].
-
-## 6. Testes e mutantes [nao verificado]
-
-Os testes R13 mordem a regra. São quatro estados terminais × três portas × dois cenários, totalizando 24 subtestes. A verificação exige a mesma J, texto novo, origem integralmente preservada, ponteiro da cobrança e conjunto esperado dos chamados. `app/ponto/tests/test_envio_justificativa_unico.py:369-474`.
-
-| Mutante | Asserção atingida | Placar fornecido |
-|---|---|---|
-| M1 — restaurar recusa incondicional | Sucesso dos R13, linha 370 | 25 falhas |
-| M2 — permitir origem viva divergente | Recusa e estado intacto no R8/E4, linhas 344-347 | 3 falhas |
-| M3 — substituir origem | Conservação do PK, linha 376 | 25 falhas |
-| M4 — suprimir ponteiro | Igualdade do ponteiro, linha 377 | 60 falhas, 1 erro |
-
-Fonte das asserções: `app/ponto/tests/test_envio_justificativa_unico.py:334-384`. Placares: `x_8_placares.txt:2-5`.
-
-O R8/E4 conserva o corpo fornecido em x_1, incluindo as três portas e a igualdade integral do estado. `app/ponto/tests/test_envio_justificativa_unico.py:334-348`.
-
-**Asserção antiga alterada:** sim. Na c18, `origem_elegivel=False` passou de recusa para sucesso, com conservação da origem, ponteiro novo e identidade de todos os registros. É a correção expressamente autorizada em x_12 e corresponde à regra c15. `app/ponto/tests/test_justificativa_sem_pk_c15.py:94-122`.
-
-O controle fornecido registra 39 testes verdes. O RED registra 25 falhas nos R13 e no subteste corrigido. M5–M8 também apresentam falhas nos testes pertinentes. O vínculo criptográfico desses placares com a cópia e a execução da suíte integral estão [nao verificado]. `x_8_placares.txt:1-10`. [nao verificado]
-
-## 7. Classes
-
-| Classe | Verificação |
-|---|---|
-| Segundo juiz vivo/encerrado | A guarda lê `VIVOS` do catálogo. `app/ponto/services/justificativa.py:137-139`. |
-| Segundo escritor de envio | App e web delegam ao mesmo serviço. `app/api/views.py:1938`, `app/ponto/views.py:1639`. |
-| Derivação paralela | Seleção usa `dia_do_fato`, eleição usa C8. `app/ponto/services/justificativa.py:16-44`. |
-| Órfão | O envelope recebe ponteiro para J. Seu ciclo posterior está na fila 2. `app/ponto/services/justificativa.py:177-180`. |
-| Comentário falso | O comentário novo sobre serialização corresponde à ordem dos escritores examinados, para origem do mesmo colaborador. `app/ponto/services/justificativa.py:137`, `app/chamados/models.py:325`. |
-| Tetos | Os valores presentes continuam **224 e 32**. `app/ponto/tests/test_selo_chokepoint_escrita.py:291,296`. |
-
-Medição executada dos tetos [nao verificado].
-
-Nenhuma mudança de classe das demais filas de x_3 e x_7 demonstrada [nao verificado quanto à comparação integral das árvores].
-
-## 8. CASO-DE-ORIGEM — portão de pouso [nao verificado]
-
-**Cumprido pela leitura da c19 e pelo controle fornecido.**
-
-Todos os cenários abaixo usam o helper que exige uma única cobrança viva antes do envio, nenhuma J prévia, texto persistido, vínculo recíproco, cobrança viva e igualdade dos conjuntos de IDs de chamados depois do envio. `app/ponto/tests/test_envio_justificativa_unico.py:90-109,529-546`.
-
-| Porta | Prova pelo estado gravado |
-|---|---|
-| App | `test_caso_de_origem_tres_portas_sem_justificativa_previa`, linha 551. |
-| Web por dia | Mesmo teste, linha 551, com `dia:` produzido na linha 361. | [nao verificado]
-| Web por entrada | Mesmo teste, linhas 554-566, com cobrança emitida pelo cartório. | [nao verificado]
-| Ícone Justificar antigo | `test_caso_de_origem_percurso_dos_dois_icones`, linhas 571-612. |
-| Ícone Justificar v2 | Mesmo teste, segundo template, linhas 571-612. | [nao verificado]
-
-Arquivo dos testes: `app/ponto/tests/test_envio_justificativa_unico.py`.
-
-Os dois ícones são renderizados, o endereço efetivo é seguido por GET, a opção de cobrança é extraída do formulário entregue e o POST termina na mesma conferência de banco. `app/ponto/tests/test_envio_justificativa_unico.py:568-612`.
-
-Nenhuma das cinco portas ficou sem asserção de persistência. Os placares M4, M5, M6, M7 e M8 registram falhas nos testes novos pertinentes. `x_8_placares.txt:5-9`. [nao verificado]
-
-Entradas fora da obra, apenas nomeadas:
-
-- Meu Atendimento, `app/templates/chamados/meu_atendimento.html:48,122,139`.
-- Abertura livre e fallback do formulário, `app/chamados/views.py:146-219`, `app/templates/ponto/justificativa_form.html:21`.
-- Bater Ponto legado, `app/templates/ponto/bater_ponto.html:167,197`.
-- Regularização de retorno, `app/api/urls.py:106`, `app/ponto/views.py:3329`.
-- Entradas de gestão, `app/templates/chamados/painel_gestao.html:17`, `app/templates/ponto/partials/painel_justificativa.html:104`.
-
-A equivalência da linha de base com a sonda original de 11/11 e a redução semanal após pouso permanecem [nao verificado]. Falta a mesma consulta, com os mesmos predicados e recortes temporais. [nao verificado]
-
-**Conclusão:** nenhum bloqueio novo demonstrado no contrato da c15 ou no CASO-DE-ORIGEM da c19. As duas filas dizem respeito à divergência viva residual e ao ciclo posterior dos atendimentos ligados à J. `app/ponto/services/justificativa.py:137-141,186-218`. A certificação integral da suíte permanece [nao verificado].
-
-_4966 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4967 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
