@@ -1,7 +1,232 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:05** · publicado em **18/12/2026 23:06** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:10** · publicado em **18/12/2026 23:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:10 · sessao b0859127cebe · PISTA-PESO · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 9 | proximo: corrigir os sete bloqueios e repetir RED e mutantes | onde: bin/pista_roda.sh:147
+
+O redesenho melhorou a autoridade sobre o término, a exclusão da admissão e a preservação dos recibos. Ainda existem regressões e garantias obrigatórias incompletas. `bin/pista.sh:288-435`; `bin/pista_roda.sh:90-153`.
+
+## BLOQUEIO
+
+### B1. Cancelar um pedido pode matar outro executor na fila
+
+Intercalamento pela porta real, em dez núcleos:
+
+1. A ocupa oito núcleos, B espera com peso oito e C espera com peso dois.
+2. C recolhe a lista de candidatos sob `.admissao` e solta a trava.
+3. `cancela B` publica o rc e arquiva B.
+4. C executa `sorted(fila, key=ordem)`. A pasta de B desapareceu e `ordem()` chega a `d.stat()`, que levanta `FileNotFoundError`.
+5. C morre. Sua recuperação pode publicar 130, embora ninguém tenha cancelado C.
+
+`bin/pista_roda.sh:139-153`; `bin/pista.sh:143-153,382,443-469,688-689`.
+
+**Correção mínima:** concluir a leitura da ordem e a identificação do primeiro candidato dentro da exclusão da admissão. Acrescentar RED intercalando cancelamento, arquivamento e ordenação da fila.
+
+### B2. Uma recusa definitiva de criação ainda pode prender a reserva
+
+`requisicao()` distingue recusa definitiva exclusivamente pelo prefixo `Error response from daemon:`. Qualquer outro erro deixa `rpc=create`. Uma falha local anterior ao envio, inclusive falha ao executar o programa, percorre esse caminho. A ausência posteriormente confirmada do container continua insuficiente para `resolve()`. `bin/pista_roda.sh:90-110`; `bin/pista.sh:208-220,346-353`.
+
+O próprio dublê permite reproduzir a condição por `falha_create`, retornando erro antes de criar o container. O selo de recusa definitiva exercita somente a variante com o prefixo esperado. `bin/tests/test_pista_admissao.sh:85-89,138-140,718-726`.
+
+**Correção mínima:** distinguir falha comprovadamente anterior ao envio, rejeição definitiva e resposta inconclusiva. Exercitar as três pela porta `pede`.
+
+### B3. Falha de infraestrutura depois do aceite pode sair como cancelamento
+
+O `pede` consulta `nproc`, aceita e publica o job. Se a consulta seguinte, feita pelo executor ainda na fila, falhar, a exceção encerra o executor. A recuperação encontra um dono morto sem `inicio` e publica 130, com `cancelado`. `bin/pista.sh:179-186,382-384,487-524`; `bin/pista_roda.sh:136-137,197-205`.
+
+A falha conhecida de infraestrutura deveria produzir 71, conforme x_12.
+
+**Correção mínima:** tratar a falha de capacidade no executor e preservar sua classificação de infraestrutura. O selo atual testa falha de `nproc` em `ping`. `bin/tests/test_pista_admissao.sh:362-366`.
+
+### B4. Cancelamento destrói o log produzido até a interrupção
+
+Quando `docker kill` tem sucesso e o container termina com 137 sem OOM, `resolve()` pula `coleta()`, publica o resumo `cancelado` e remove o container. O log do job nunca é gravado. A consulta posterior retorna `pista: sem log`, rc 64. `bin/pista.sh:361-390,578-599`.
+
+O predecessor gravava stdout e stderr diretamente em `log`, inclusive durante uma execução interrompida. `x_7_roda_atual.sh:58-64`.
+
+**Correção mínima:** recolher e conferir o log do container interrompido antes de removê-lo, preservando o recibo de cancelamento. Acrescentar RED de falha de coleta durante cancelamento.
+
+### B5. A repetição da limpeza pode publicar rc sem concluir o Git
+
+`limpa_copia()` retorna imediatamente quando o diretório do worktree inexiste. Se o helper remover a cópia e o `git worktree prune` falhar em seguida, a próxima tentativa encontra o diretório ausente, pula o prune e permite publicar o rc terminal. `bin/pista.sh:254-274,393-399`.
+
+Isso deixa sem confirmação uma etapa de limpeza anteriormente recusada.
+
+**Correção mínima:** executar e conferir o prune também na retomada em que a cópia já desapareceu. Exercitar especificamente falha do prune depois da remoção.
+
+### B6. A instalação ainda carece de uma barreira comprovável
+
+A c5 retirou corretamente a descoberta automática por `/proc`. O fechamento e a reconstrução do índice existem. `bin/pista.sh:138-140,490-491,644-676,692-705`.
+
+O procedimento entregue em x_8 substitui a heurística automática por inventários administrativos de processos, sessões, descritores e containers. Esses inventários não estabelecem por si uma barreira que impeça a passagem de trabalho de um produtor antigo para um descendente entre observações. A prova integral exigida por x_10 está [nao verificado].
+
+**Correção mínima:** estabelecer uma barreira administrativa com identificação e drenagem comprováveis de todos os produtores anteriores à troca. Exercitar o predecessor real suspenso antes do `mkdir`, durante `setsid` e durante coleta Docker. `x_6_servidor_atual.sh:24-27`; `x_7_roda_atual.sh:38-73`.
+
+### B7. Uma garantia obrigatória desapareceu do selo
+
+O caso atual `docker_lento` exercita um `create` lento de um executor vivo. Ele testa corretamente `ping`, `estado` e `pede` concorrentes, mas deixou de exercitar vários donos mortos com Docker lento, garantia identificada no laudo c4. `bin/tests/test_pista_admissao.sh:440-460`.
+
+O caso também não cobre um `start` já enviado cuja resposta se perde e cujo efeito chega posteriormente. `bin/tests/test_pista_admissao.sh:718-745,777-814`.
+
+**Correção mínima:** recuperar o caso dos vários abandonados e acrescentar o intercalamento determinístico de `start` inconclusivo, cancelamento e resposta tardia.
+
+## 0. Reavaliação dos cinco bloqueios da c4
+
+| Bloqueio de x_9 | Situação | Evidência |
+|---|---|---|
+| B1 — término convertido em cancelamento | **Parcial** | O término comprovado antes do cancelamento preserva seu rc. Ainda existe ambiguidade na interrupção com 137 e perda de confirmação do sinal. `bin/pista.sh:361-384` |
+| B2 — lançamento inconclusivo | **Parcial** | A recusa reconhecida do daemon termina em 71. Restam as recusas definitivas descritas no B2 deste laudo. `bin/pista_roda.sh:90-110` |
+| B3 — preparação bloqueada | **Parcial** | Operações externas têm prazo e o descritor do job deixa de chegar aos subprocessos. A aquisição de `.prepara` continua sem prazo, assim como a espera de `.operacao` pelo cancelamento. `bin/pista.sh:43-56,208-220,256,678`; `bin/pista_roda.sh:48-82,154` |
+| B4 — lançamento após cancelamento | **Parcial** | `create`, `start` e publicação do cancelamento compartilham `.autoriza`. Uma operação já enviada e inconclusiva conserva a possibilidade de efeito tardio. `bin/pista_roda.sh:90-125`; `bin/pista.sh:350-353,663-678` |
+| B5 — perda de log | **Parcial** | Término normal recolhe log conferido antes do `rm`. Cancelamento ainda perde sua fonte de log, conforme B4 deste laudo. `bin/pista.sh:288-310,373-390` |
+
+### Cumprimento do redesenho
+
+- O Docker passou a determinar existência, identidade, execução, ExitCode e OOM. A criação está separada do início e o início usa o ID imutável retornado pelo Docker. `bin/pista.sh:236-251,288-310`; `bin/pista_roda.sh:113-125,159-173`.
+- As sete marcas antigas desapareceram. `rpc` registra a intenção de uma operação ainda sem confirmação, informação que uma consulta instantânea ao Docker não fornece. Essa marca também pode existir antes do envio efetivo. `bin/pista_roda.sh:90-100`.
+- **`rpc` não constitui uma segunda autoridade sobre o estado do container.** Constitui uma condição adicional para liberar a reserva. Sua resolução continua dependente de prova sobre a operação pendente. `bin/pista.sh:346-353`.
+- `cancelando` guarda também as fases `interrompendo` e `interrompido`. A distinção entre término por sinal e término espontâneo depende dessa informação adicional e do resultado Docker. `bin/pista.sh:361-377`.
+- Os recuperadores destacados saíram. A recuperação ocorre pela cabeça viva da fila ou pela espera do próprio job. `bin/pista_roda.sh:147-152`; `bin/pista.sh:408-421,551-562,621-628`.
+- Os três arquivos têm 720, 209 e 965 linhas, totalizando 1.894. São 112 linhas a menos que as 2.006 informadas para a c4. A comparação Git contra main e a identidade do hash estão [nao verificado].
+- O anexo x_11 demonstra criação sem início, leitura depois do término e recusa de início depois do `rm`. A concorrência efetiva entre `start`, `kill` e `rm` permanece [nao verificado].
+
+**Julgamento de x_10 e x_12: parcial.** O desenho principal entrou. Os bloqueios acima impedem declarar cumpridas todas as garantias.
+
+## 1. Docker lento e exclusão global
+
+Não encontrei chamada de Docker, Git ou remoção de worktree executada com `.admissao` tomada pelo código novo. As operações demoradas estão sob exclusões por job ou `.prepara`. `bin/pista.sh:254-286,339-399`; `bin/pista_roda.sh:48-82,139-173`.
+
+`ping`, `estado` e `pede` também deixaram de disparar recuperação Docker. Vários donos mortos não acrescentam diretamente vários timeouts Docker a essas consultas. `bin/pista.sh:472-542,615-628`.
+
+Ainda existem esperas relevantes:
+
+- `estado` aguarda `.arquivo` e percorre o histórico. `bin/pista.sh:443-469,526-542`.
+- A auditoria de conclusão pode percorrer todo `cancela.log` sob `.admissao`. `bin/pista.sh:322-337,395-399`.
+- Enquanto fechada, a medição percorre os jobs legados. `bin/pista.sh:138-140,164-199`.
+
+**Resposta em até 30 segundos com vários abandonados:** [nao verificado]. O caso atual mede a concorrência com uma criação lenta. `bin/tests/test_pista_admissao.sh:440-460`.
+
+## 2. As 12 decisões de x_2
+
+| Decisão | Julgamento | Evidência |
+|---|---|---|
+| 1. Admissão por peso | Cumprida | Peso persistido antes do ID, padrão oito, soma conferida. `bin/pista.sh:424-435,472-524` |
+| 2. FIFO | Parcial | Ordem monotônica persistida, mas a corrida do B1 pode destruir um pedido legítimo. `bin/pista.sh:143-160,503-510`; `bin/pista_roda.sh:139-153` |
+| 3. Reserva | Parcial | Exclusão correta com capacidade constante. Reservas definitivamente irresolvidas pelo B2. `bin/pista.sh:350-353,424-435` |
+| 4. Instalação e volta | Parcial | Fechamento implementado. Barreira administrativa pendente conforme B6. `bin/pista.sh:692-705` |
+| 5. Retenção | Parcial | 200 visíveis, oito no estado e consulta nos dois diretórios. Retomada após morte do arquivador ainda depende de outra operação. `bin/pista.sh:93-100,443-469,526-542` |
+| 6. Custo | Cumprida | Índice de ativos e varredura Python, sem subprocesso por entrada histórica. `bin/pista.sh:103-140,424-435,526-542` |
+| 7. Protocolo | Parcial | Ping ampliado e gramática principal preservada. Regressão do log cancelado e diferenças em IDs legados. `bin/pista.sh:437-440,574-628` |
+| 8. Cliente | Cumprida por leitura | Parser aceita os campos adicionais do ping. A gramática ordinária do estado permanece compatível. `bin/suite.sh:501-516` |
+| 9. Porta e credenciais | Cumprida | Caracteres e verbos delimitados, arquivo de ambiente mantido no host. `bin/pista.sh:615-641`; `bin/pista_roda.sh:164-165` |
+| 10. Identidade | Cumprida | Colisões verificadas em ambos os diretórios sob exclusão. `bin/pista.sh:489-524` |
+| 11. Contrato do instrumento | Parcial | Limite de peso implementado. Medições anteriores e posteriores, instalação e certificação efetiva [nao verificado]. `bin/pista.sh:424-435,487-493` |
+| 12. Cancela | Parcial | ID exato, SQL delimitado e rc posterior à limpeza implementados. Restam B4 e B5 e operações inconclusivas. `bin/pista.sh:277-286,339-399,644-689` |
+
+### Pode exceder os núcleos?
+
+Com capacidade constante, índice íntegro e somente o par novo admitindo, não encontrei intercalamento de excesso de reserva. A conferência da soma e a gravação do `inicio` acontecem na mesma exclusão. `bin/pista_roda.sh:137-143`; `bin/pista.sh:424-435`.
+
+Com capacidade variável, pode. O `nproc` é consultado antes da aquisição da trava. Uma redução nesse intervalo permite admitir com capacidade desatualizada. `bin/pista_roda.sh:137-142`.
+
+A FIFO é respeitada entre pedidos publicados. A ordem é definida na publicação, de modo que pedidos ainda anteriores à aquisição da trava podem inverter sua chegada externa. `bin/pista.sh:487-510`.
+
+### Pode travar para sempre? Quem avisa?
+
+Sim, nestes estados:
+
+| Estado | Consequência |
+|---|---|
+| `rpc=create`, ausência continuadamente confirmada | Reserva permanece. `bin/pista.sh:350-353` |
+| `rpc=start`, container permanece `created` | Reserva permanece. `bin/pista.sh:350-353` |
+| Container exited 137 sem OOM e marca `interrompendo` | Reserva permanece, inclusive com daemon novamente acessível. `bin/pista.sh:372-374` |
+| Limpeza permanentemente recusada | Rc terminal não publicado. `bin/pista.sh:390-407` |
+
+O `cancela` explícito informa a falha e registra trilha. O executor vivo pode imprimir o problema em `roda.out`. A recuperação automática suprime `Recusa` e continua tentando. `espera` pode permanecer bloqueada sem informar a causa. **Não existe aviso ativo ao operador nessa recuperação.** `bin/pista.sh:401-421,544-571`; `bin/pista_roda.sh:192-194`.
+
+A intervenção administrativa mencionada em x_8 é necessária nesses estados. Sua execução real está [nao verificado].
+
+## 3. Resultado real e consumidores
+
+| Saída | Leitor atual |
+|---|---|
+| Verde real, rc 0 e provas completas | Certifica. `bin/suite.sh:792-797`; `bin/pista_certifica.sh:48-119` |
+| Vermelho real, rc 1 e provas completas | Retorna 1. `bin/suite.sh:799-802` |
+| `cancelado`, rc 130 | Três tentativas de leitura e infraestrutura 71 por ausência de recibo. `bin/suite.sh:688-748` |
+| Abandono na fila, rc 130 | Mesmo tratamento do cancelamento explícito. `bin/pista.sh:382-384,550-565` |
+| Infraestrutura, rc 71 | Interrompe a coleta e informa infraestrutura. `bin/suite.sh:732-748` |
+| Rc natural 130 com recibo | Passa pela leitura de recibo. Com prova de vermelho, retorna 1. Sem essa prova, no pouso retorna 71 e no recorte pode devolver 130. `bin/suite.sh:741-754,799-809` |
+
+**O número 130 isolado permanece ambíguo.** O servidor distingue o término natural pelo cabeçalho `id=` e o cancelamento pelo texto `cancelado`. O cliente atual conhece somente a gramática do recibo. `bin/pista.sh:437-440,550-568`; `bin/suite.sh:725-748`.
+
+Há uma divergência literal em x_12 entre reservar 130 exclusivamente ao cancelamento e preservar integralmente o rc natural. A implementação escolheu preservar o rc natural. A interpretação explícita pelo cliente pertence ao pouso B. [nao verificado]
+
+Uma suíte verde ou vermelha comprovadamente `exited` antes da consulta de cancelamento é recolhida com seu resultado real. A causalidade em um término espontâneo 137 concorrente com `docker kill` permanece [nao verificado]. `bin/pista.sh:361-377`.
+
+Não encontrei caminho que converta um cancelamento concluído em verde certificável. O certificador exige rc 0, identidade, camadas, ausência de OOM e provas de inteira. `bin/pista_roda.sh:36-38`; `bin/pista_certifica.sh:48-111`.
+
+O leitor de impacto continua exigindo rc 0 ou 1 em seu TSV. A adaptação do escritor e o comportamento dos painéis estão [nao verificado]. `bin/suite_impacto_estado.py:45-56`.
+
+## 4. Cancela e bancos
+
+A seleção SQL está corretamente delimitada. Usa igualdade para `test_<id>` e expressão ancorada para `test_<id>_[0-9]+`. Um ID de oito caracteres hexadecimais não é alcançado pelo prefixo de um ID legado de sete. `bin/pista.sh:33,93-100,277-286`.
+
+O Django recebe o nome do banco pelo `REGUA_DB`. `bin/pista_roda.sh:165`; `app/config/settings/ci.py:17`.
+
+O comando usa `"$POSTGRES_USER"` dentro de `pista_db`, sem senha no texto. A autenticação efetiva e as permissões para executar `DROP DATABASE ... WITH (FORCE)` nas pistas estão [nao verificado]. `bin/pista.sh:285-286`.
+
+Quanto ao nascimento posterior:
+
+- Depois da marca `cancelando`, uma nova autorização de `create` ou `start` é recusada. `bin/pista_roda.sh:36-38,113-121`.
+- Uma chamada previamente enviada cujo retorno foi perdido pode continuar inconclusiva quando a marca é publicada. O `cancela` então falha e conserva o peso. `bin/pista.sh:350-353,673-684`.
+- O efeito tardio dessa chamada no daemon real está [nao verificado].
+
+A garantia de ausência de novo início depois de cancelamento **concluído** permanece sustentada pela remoção confirmada do container e pela verificação da autorização. `bin/pista.sh:385-399`; `bin/pista_roda.sh:113-121`.
+
+## 5. Instalação e volta
+
+| Situação | Julgamento |
+|---|---|
+| Novos pedidos e cancelamentos durante fechamento | Recusados sob exclusão. `bin/pista.sh:490-491,648-676` |
+| Bash antigo suspenso antes do pedido | A porta antiga pode prosseguir depois da troca. `x_6_servidor_atual.sh:24-27` |
+| `setsid`, executor e descendentes antigos | A drenagem integral depende do inventário administrativo. [nao verificado] |
+| Drenagem terminar cedo | Não demonstrada a barreira que exclua essa possibilidade. B6. |
+| Drenagem nunca terminar | Possível diante dos estados inconclusivos ou de processos suspensos. `bin/pista.sh:350-353,373-374,678` |
+| Pede novo suspenso durante volta | Conservando `.fechada`, a retomada recusa esse pedido. `bin/pista.sh:490-491`; `bin/tests/test_pista_admissao.sh:937-949` |
+
+O procedimento de volta fornecido em x_8 possui preflight de colisões e `mv -nT`, com verificação da origem depois de cada movimento. Pela leitura do procedimento, preserva os recibos e para diante de colisão. Sua execução com o predecessor real está [nao verificado].
+
+O selo `fechamento` substitui o servidor antigo por um script que imprime `legado`. Ele não prova drenagem, retorno de recibos pelo predecessor nem conferência do par instalado. `bin/tests/test_pista_admissao.sh:912-949`.
+
+## 6. Comparação com o par atual x_6/x_7
+
+| Aspecto | Comparação |
+|---|---|
+| CPU e memória | Mantidos `--cpus` pelo parallel e `--memory 6g`. `x_7_roda_atual.sh:58`; `bin/pista_roda.sh:159-164` |
+| Rede e credenciais | `pista_net` e `env_pista` preservados. `x_7_roda_atual.sh:58-59`; `bin/pista_roda.sh:164-165` |
+| Variáveis | Preservadas `REGUA_DB`, `PYTHONDONTWRITEBYTECODE` e as seis informações HASNER. `x_7_roda_atual.sh:59-60`; `bin/pista_roda.sh:165-168` |
+| Montagens e argumentos | Preservados app, staticfiles somente leitura, settings CI, noinput e parallel. `x_7_roda_atual.sh:61-63`; `bin/pista_roda.sh:169-172` |
+| Shm e ulimits | Ambos usam os padrões do Docker. Mesmas referências acima. |
+| Imagem | Melhora. O executor utiliza o ID da imagem cujas camadas conferiu. `bin/pista_roda.sh:57-73,171` |
+| Log | Antes era captura contínua. Agora, consulta Docker durante o voo e coleta terminal. O log da execução interrompida é perdido, conforme B4. `x_7_roda_atual.sh:58-64`; `bin/pista.sh:288-310,574-599` |
+| Limpeza | Antes usava helper Docker e prune. Agora tenta Git, remoção local e helper. `x_7_roda_atual.sh:71-73`; `bin/pista.sh:254-274` |
+| Diagnóstico | Desaparece a mensagem `imagem camadas local=... vm=...`. Falhas de preparação passam ao diagnóstico de infraestrutura. `x_7_roda_atual.sh:38-52`; `bin/pista_roda.sh:48-78,174-179` |
+| SHA de sete caracteres | Antes aceito em novos pedidos, agora recusado. Consultas históricas de sete permanecem. `x_6_servidor_atual.sh:13-14`; `bin/pista.sh:33,93-100,472-475` |
+
+## 7. Selo
+
+Além do caso obrigatório faltante, encontrei as seguintes fragilidades:
+
+- `morto` usa eventos globais `evento_ps` e `ps_mudo`. Uma consulta do executor vivo pode satisfazer o evento esperado do recuperador. O teste pode avançar antes de exercitar a recuperação pretendida. `bin/tests/test_pista_admissao.sh:101-106,416-434`.
+- `criacao` chama `cancela` imediatamente depois da rejeição definitiva. Isso enfraquece a prova de que a rejeição, sozinha, libera a reserva e permite prosseguir a FIFO. `bin/tests/test_pista_admissao.sh:718-726`.
+- `cancelamento_sem_lancar` confere ausência de início, mas não exige ausência de chamada `create`. Um container criado e depois removido pode escapar dessa asserção. `bin/tests/test_pista_admissao.sh:622-645`.
+- O caso da rejeição tardia introduz manualmente um container no dublê. Trata-se de uma prova da reconciliação após seu aparecimento. O comportamento concorrente efetivo do daemon permanece [nao verificado]. `bin/tests/test_pista_admissao.sh:729-745`.
+- D
+
+[truncado em 20000 de 24303 caracteres]
 
 ## 18/12 23:05 · sessao 26ba7efbab36 · LIMPEZA-3-ORIGEM-1212-2010 · construtor · origem=Code
 
@@ -2691,208 +2916,4 @@ O histórico mantém escritor global concorrente. A porta de erro da matriz devo
 
 RED com respostas adversariais, POST efetivo no banco de teste em Postos, troca de recorte pendente e carregado, mapa entre duas aberturas, busca arquivada nas duas cascas. Execução dessas provas [nao verificado]. [nao verificado]
 
-## 18/12 22:28 · sessao da473958f000 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 7 | proximo: corrigir termino, lancamento e recuperacao | onde: bin/pista.sh:318
-
-## BLOQUEIO
-
-### B1. Uma suíte concluída ainda pode virar cancelada [nao verificado]
-
-**Parcialmente corrigido.** A persistência de `resultado` protege o rc contra falhas posteriores de inspect, remoção e limpeza. Resta um intercalamento anterior à coleta. `bin/pista.sh:277-316`
-
-1. A suíte termina e o container fica em estado `exited`. [nao verificado]
-2. O executor morre antes de gravar `coleta`.
-3. A recuperação encontra o container terminado, mas não consulta seu resultado porque falta a marca `coleta`.
-4. Remove o container, limpa os bancos e publica 130.
-   
-Esse caminho decorre de `bin/pista_roda.sh:151-160` e `bin/pista.sh:318-358,369-383`.
-
-O cancelamento explícito também pode destruir o resultado de um container já terminado, pois grava `cancelando` antes de consultar seu estado. `bin/pista.sh:670-672`
-
-**Correção mínima:** recuperar o resultado de todo container comprovadamente terminado antes de decidir seu cancelamento. Acrescentar RED com morte entre o término da suíte e a gravação de `coleta`. [nao verificado]
-
-### B2. Uma falha definitiva de lançamento pode prender a pista indefinidamente
-
-A cura de F1 introduziu uma condição sem saída.
-
-O executor grava `lancamento`, mas qualquer retorno não zero de `docker run` vira lançamento inconclusivo. Mesmo quando o Docker rejeita definitivamente o comando e nenhuma criação acontece, a recuperação exige que apareça um container para prosseguir. `bin/pista_roda.sh:136-149`, `bin/pista.sh:331-335`
-
-O peso permanece reservado, o cancela sempre falha e a FIFO pode ficar permanentemente parada. O selo atual só exercita a variante em que o container aparece posteriormente. `bin/tests/test_pista_admissao.sh:634-655`
-
-Inclusive uma interrupção do executor entre a gravação de `lancamento` e a chamada ao Docker produz essa condição.
-
-**Correção mínima:** distinguir rejeição definitiva, lançamento ainda em processamento e lançamento comprovadamente concluído. Garantir resolução recuperável de cada estado.
-
-### B3. Uma operação por job pode nunca liberar suas travas
-
-A preparação executa SSH, inspeção de imagem, carga, consulta ao PostgreSQL e Git sem timeout, transmitindo aos subprocessos os descritores de `.operacao` e `.prepara`. `bin/pista_roda.sh:38-44,53-95`
-
-Se um desses subprocessos permanecer bloqueado:
-
-- A morte do executor pode deixar ambas as travas ocupadas.
-- A recuperação automática pula o job.
-- O cancelamento explícito espera indefinidamente.
-- Outros executores podem reservar peso e ficar esperando `.prepara`.
-
-`bin/pista.sh:404-425,660-661`, `bin/pista_roda.sh:116-128`
-
-**Correção mínima:** estabelecer prazo e encerramento verificável para as operações de preparação, inclusive seus descendentes. Cobrir morte do executor durante `git worktree add` e durante a transferência da imagem.
-
-### B4. O cancelamento ainda permite lançamento posterior ao pedido
-
-Intercalamento diretamente reproduzível pela porta:
-
-1. O executor grava `lancamento` e é suspenso antes de chamar Docker.
-2. `cancela` registra o pedido, mas deixa de gravar `cancelando` justamente porque existe `lancamento`.
-3. O executor volta a executar e cria o container.
-4. Somente depois o cancela adquire `.operacao`.
-
-`bin/pista_roda.sh:132-149`, `bin/pista.sh:652-672`
-
-Isso contraria a decisão 12. O selo de cancelamento anterior ao lançamento suspende a preparação em um ponto anterior a essa janela. `bin/tests/test_pista_admissao.sh:519-554,657-668`
-
-**Correção mínima:** coordenar a autorização efetiva de lançamento com a publicação do cancelamento e resolver separadamente operações já recebidas pelo daemon.
-
-### B5. A coleta do log perdeu tratamento de falhas
-
-O predecessor capturava diretamente stdout e stderr do `docker run`. O novo executor chama `docker logs -f`, ignora seu retorno e prossegue para publicar o resultado. `x_7_roda_atual.sh:58-64`, `bin/pista_roda.sh:151-160`
-
-Uma falha de coleta pode produzir rc 0 com log incompleto, impedindo a certificação de uma suíte realmente verde. `bin/pista.sh:308-316`, `bin/pista_certifica.sh:48-111`
-
-**Correção mínima:** comprovar a coleta íntegra antes de remover a fonte do log, permitindo nova coleta quando houver falha.
-
-## FILA
-
-1. **Retenção e resposta do cancela.** Entre `conclui_limpeza` e a impressão da resposta, outro arquivador pode mover a pasta. O cancela lê o caminho antigo e imprime `ja terminou rc=` vazio. Uma morte depois de publicar rc e antes de arquivar também deixa recibo terminal fora da retenção até outro `estado`. Capturar o rc sob exclusão e assegurar retomada da retenção. `bin/pista.sh:369-383,457-483,672-675`
-
-2. **Permissões da cópia e helper órfão.** O cancelamento depende de remoção pelo usuário do host. O predecessor usava o container auxiliar para remover arquivos produzidos pela suíte. Se a remoção pelo host for permanentemente recusada, repetir cancela conserva a reserva. O helper normal também pode exceder o timeout sem comprovação de sua saída no daemon. Permissões e comportamento efetivos nas pistas [nao verificado]. `x_7_roda_atual.sh:71-73`, `bin/pista.sh:245-275`
-
-3. **Capacidade variável e recuperação repetida.** Uma capacidade reduzida depois do `nproc` pode invalidar a admissão. Um peso já aceito pode tornar-se impossível e segurar a fila. Recuperadores também são relançados a cada consulta elegível, sem intervalo próprio de repetição. Tratar mudanças de capacidade e limitar novas tentativas por job. `bin/pista.sh:177-184,404-448`, `bin/pista_roda.sh:115-123`
-
-4. **Consumidores do pouso B.** O cliente atual aceita a gramática ampliada, mas continua decidindo por duas vagas e desconhece o cancelamento. A adaptação pertence ao pouso B. `bin/suite.sh:501-547,685-748`
-
-5. **Drenagem.** A identificação por `/proc` continua sujeita a mudanças entre observações e considera somente processos do UID do instalador. Executar a instalação com outro UID e o HOME da pista pode deixar produtores legados invisíveis. A configuração administrativa real [nao verificado]. Exigir a identidade correta e comprovar a barreira com o predecessor real. `bin/pista.sh:696-781`
-
-6. **Selo.** Ainda há lacunas de intercalamento, prazos curtos e identificação inicial por PID, detalhadas abaixo. `bin/tests/test_pista_admissao.sh:203-239,597-655`
-
-7. **Auditoria.** Uma morte depois da trilha de conclusão e antes da publicação do rc permite repetir o registro de conclusão. Tornar a conclusão auditável idempotente. A identidade individual do solicitante SSH [nao verificado]. `bin/pista.sh:362-383,633`
-
-## 0. Reavaliação do laudo anterior
-
-| Achado de x_9 | Situação | Evidência |
-|---|---|---|
-| B1 — resultado convertido em cancelamento | Parcial | Resultado persistido, mas resta a janela anterior à coleta. `bin/pista.sh:277-344` |
-| B2 — Docker sob admissão | Fechou | Operações demoradas passaram à exclusão por job. `bin/pista_roda.sh:126-160` |
-| B3 — espera legada impede recuperação | Fechou | Produtores são drenados antes de aguardar os leitores. `bin/pista.sh:735-781` |
-| B4 — cópias abandonadas | Parcial | Remoção e retomada implementadas. Garantia dependente das permissões do host. `bin/pista.sh:245-275` |
-| F1 — lançamento inconclusivo | Parcial | Conserva a reserva, mas pode conservá-la para sempre. `bin/pista.sh:331-335` |
-| F2 — progresso da fila | Parcial | `nproc` ganhou timeout. Preparação continua sem prazo. `bin/pista.sh:177-184`, `bin/pista_roda.sh:38-95` |
-| F3 — retenção na recuperação | Parcial | Recuperação chama arquivamento. Persistem as janelas descritas na fila 1. `bin/pista.sh:427-434,672-675` |
-| F4 — consumidores | Parcial | Compatibilidade sintática comprovada por leitura. Semântica pendente do B. `bin/suite.sh:501-547,685-748` |
-| F5 — drenagem | Parcial | Containers terminais são tratados. Barreira de processos permanece incompleta. `bin/pista.sh:696-781` |
-| F6 — selo | Parcial | Eventos, resultados vermelhos e pidfd acrescentados. Restam fragilidades. `bin/tests/test_pista_admissao.sh:203-259,556-655` |
-| F7 — auditoria e entrega | Parcial | Trilha anterior ao rc implementada. Mutantes apresentados em x_8. Execução efetiva [nao verificado]. `bin/pista.sh:369-383` |
-
-## 1. Docker lento e recuperação em segundo plano
-
-Não encontrei chamada de Docker, Git ou limpeza de worktree executada com `.admissao` tomada. `bin/pista.sh:245-358,404-425`, `bin/pista_roda.sh:53-95,126-160`
-
-A recuperação passa o descritor de `.operacao` ao filho, impedindo duas recuperações simultâneas do mesmo job enquanto a exclusão permanecer válida. Os recuperadores são destacados, sem supervisor ou limite global de quantidade. `bin/pista.sh:404-434`
-
-O selo exercita ping e estado diante de três donos mortos e Docker lento, mas deixa de exercitar `pede` durante a demora. `bin/tests/test_pista_admissao.sh:597-631`
-
-**Prazo de 30 segundos nas pistas:** [nao verificado]. O estado ainda aguarda `.arquivo` e pode percorrer o histórico inteiro durante o fechamento. `bin/pista.sh:457-483,541-559`
-
-## 2. As 12 decisões
-
-| Decisão | Julgamento | Evidência |
-|---|---|---|
-| 1. Admissão por peso | Cumprida | Peso persistido, default 8, admissão por soma. `bin/pista.sh:437-448,486-539` |
-| 2. FIFO | Parcial | Ordem persistida, mas existem condições de bloqueio permanente. `bin/pista.sh:141-160,437-448` |
-| 3. Reserva | Parcial | Exclusão correta para capacidade constante. Lançamento incerto pode prender a reserva. `bin/pista.sh:331-335,437-448` |
-| 4. Instalação e volta | Parcial | Fechamento, hashes e restauração implementados. Drenagem ainda incompleta. `bin/pista.sh:696-838` |
-| 5. Retenção | Parcial | 200 visíveis, consultas aos dois diretórios. Restam janelas de recuperação. `bin/pista.sh:91-98,427-483` |
-| 6. Custo por entrada | Cumprida | Índice de ativos e leitura em Python. `bin/pista.sh:105-160,541-559` |
-| 7. Protocolo | Parcial | Gramática preservada em geral. Perda de resultado e de log comprometem o recibo. `bin/pista.sh:290-358`, `bin/pista_roda.sh:153` |
-| 8. Cliente fora do A | Cumprida por leitura | O selo utiliza `_rp_estima` atual. `bin/tests/test_pista_admissao.sh:729-757` |
-| 9. Porta e credenciais | Cumprida | Caracteres e verbos delimitados. Credenciais permanecem no host. `bin/pista.sh:612-678`, `bin/pista_roda.sh:137-147` |
-| 10. ID exclusivo | Cumprida | Colisões verificadas nos dois diretórios sob exclusão. `bin/pista.sh:503-539` |
-| 11. Contrato operacional | Parcial | Instrumento e limite implementados. RELATO, medições e certificação efetiva [nao verificado]. `bin/pista.sh:437-448,612-627` |
-| 12. Cancela | Parcial | SQL delimitado e retomada implementados. Permanecem B1, B3 e B4 deste laudo. `bin/pista.sh:318-395,632-675` |
-
-Com `nproc` constante, pelo par novo e índice íntegro, não encontrei intercalamento que produza reserva acima da capacidade ou ultrapassagem da FIFO após a publicação do pedido. A ordem, a conferência da soma e a gravação de `inicio` estão serializadas. `bin/pista.sh:437-448,503-539`, `bin/pista_roda.sh:115-123`
-
-A fila pode travar permanentemente nas condições dos bloqueios B2 e B3.
-
-## 3. Resultado e leitores
-
-| Saída do servidor | Comportamento do consumidor atual |
-|---|---|
-| Verde com provas completas | Certifica pelas verificações existentes. `bin/pista_certifica.sh:48-119` |
-| Vermelho com provas completas | Retorna 1. `bin/suite.sh:799-802` |
-| Cancelado, rc 130 | Tenta recolher recibo até três vezes e termina como infraestrutura 71. `bin/suite.sh:688-748` |
-| Abandono por infraestrutura, rc 130 | Recebe o mesmo tratamento do cancelamento explícito. `bin/pista.sh:379-380,578-580`, `bin/suite.sh:741-748` |
-| Suíte que retorna 130 | Grava `resultado=130`, publica rc 1. Sem prova de vermelho, o pouso trata como infraestrutura. O recorte pode devolver 1 mesmo sem essa prova. `bin/pista.sh:293-296`, `bin/suite.sh:799-809` |
-| Falha de inspect | Conserva o rc e publica `oom=1`. Certificador recusa a prova. `bin/pista.sh:301-316`, `bin/pista_certifica.sh:70-79` |
-
-A divergência entre `resultado=130` e `rc=1` é deliberada no código. Sua semântica precisa ser considerada pelo consumidor.
-
-Não encontrei caminho que publique cancelamento concluído em 130 e posteriormente o converta em verde. A autorização do executor verifica `rc` e `cancelando`. `bin/pista_roda.sh:33-36,133-136,155-159`
-
-O leitor de impacto aceita somente 0 ou 1 no TSV. A adaptação do escritor desse registro [nao verificado]. `bin/suite_impacto_estado.py:48-56`
-
-## 4. Cancela e bancos
-
-**Delimitação correta.** O SQL usa igualdade para `test_<id>` e expressão ancorada para `test_<id>_[0-9]+`. Nem um ID legado de sete caracteres alcança outro de oito pelo prefixo. `bin/pista.sh:31,91-98,350-357`
-
-O `psql` recebe `"$POSTGRES_USER"` dentro de `pista_db`, sem senha no texto. Autenticação efetiva [nao verificado]. `bin/pista.sh:355-357`
-
-O impedimento de nascimento posterior ao pedido de cancelamento permanece bloqueado conforme B4 deste laudo.
-
-## 5. Instalação e volta
-
-A drenagem reconhece Bash suspenso por argumento ou descritor do script antigo, `setsid` e `nohup` pelo caminho do executor, além de `docker logs` pelo argumento `pista_<id>`. `bin/pista.sh:696-747`
-
-A dependência circular da espera legada foi corrigida. Containers terminais remanescentes também passaram a receber tratamento. `bin/pista.sh:751-781`
-
-Ainda pode esperar indefinidamente por uma preparação bloqueada, um produtor suspenso ou um `docker logs` que nunca encerre. `bin/pista.sh:756-781`, `bin/pista_roda.sh:38-95,153`
-
-A volta verifica colisões antes dos renames, devolve o histórico e restaura o executor antes da porta antiga. Dentro da exclusão prevista, preserva o histórico sem sobrescrever. `bin/pista.sh:816-838`
-
-A cobertura integral dos produtores reais permanece [nao verificado].
-
-## 6. Comparação com x_6/x_7
-
-| Aspecto | Resultado |
-|---|---|
-| Variáveis, CPU, memória 6 GB, rede, montagens, argumentos Django | Preservados. `x_7_roda_atual.sh:58-63`, `bin/pista_roda.sh:137-147` |
-| Shm e ulimits | Ambos usam os padrões do Docker. Mesmas referências acima. |
-| Imagem | Melhora ao capturar e executar pelo ID sob `.prepara`. `bin/pista_roda.sh:84-87,146` |
-| Limpeza normal | Passa a tentar Git antes do helper Docker. `x_7_roda_atual.sh:71-72`, `bin/pista.sh:245-275` |
-| Log | Captura destacada por `docker logs -f`, com regressão B5. `bin/pista_roda.sh:151-153` |
-| Diagnóstico de lançamento | Preserva stderr do erro, mas pode deixar o job indefinidamente sem recibo. `bin/pista_roda.sh:148-149,170-173` |
-| SHA de sete caracteres | Novo pedido recusado. Consulta histórica preservada. `x_6_servidor_atual.sh:13-14`, `bin/pista.sh:31,486-489` |
-
-## 7. Selo
-
-Fragilidades restantes:
-
-- `lancamento_incerto` sempre faz aparecer posteriormente o container. Falta exercitar rejeição definitiva e morte antes de entregar o comando ao Docker. `bin/tests/test_pista_admissao.sh:634-655`
-- `docker_lento` verifica ping e estado, mas deixa de testar `pede` concorrente. `bin/tests/test_pista_admissao.sh:597-631`
-- `remocao_falha` cobre falhas posteriores à coleta. Falta morte com container genuinamente terminado antes de `coleta`. `bin/tests/test_pista_admissao.sh:556-595`
-- `morto` observa o nascimento do container sem exigir a gravação de `lancado` antes de matar o executor. A corrida corrigida em `retencao_recuperada` permanece possível nesse caso. `bin/tests/test_pista_admissao.sh:327-358,690-708`
-- `mata` usa pidfd, mas abre o descritor pelo PID gravado sem conferir a identidade inicial. Se o PID já tiver sido reutilizado, pode atingir outro processo. `bin/tests/test_pista_admissao.sh:203-211`
-- `encerra` melhorou a identificação pelo HOME, mas faz uma única varredura sem comprovar a saída de todos os descendentes. `bin/tests/test_pista_admissao.sh:213-230`
-- Timeout de Docker de 2 s, `ate` de 8 s e comunicações de 5 s continuam sensíveis à carga. Frequência efetiva de oscilação [nao verificado]. `bin/tests/test_pista_admissao.sh:166-168,232-238,474`
-- O predecessor simulado cobre suspensão e travas, mas ainda não reproduz o lançamento e a limpeza Docker do predecessor real. `bin/tests/test_pista_admissao.sh:760-809`, `x_7_roda_atual.sh:58-73`
-
-## 8. Shell/Python, SSH e HOME
-
-A estrutura dupla é compatível por inspeção com execução direta pelo shell e carregamento por `runpy`. O HOME é resolvido por `Path.home()`, e `SSH_ORIGINAL_COMMAND` continua selecionando o verbo remoto. As APIs utilizadas são compatíveis com Python 3.9. `bin/pista.sh:1-31,840-868`, `bin/pista_roda.sh:1-31`
-
-A configuração efetiva do comando forçado, a versão de Python, o HOME e o suporte do kernel a pidfd nas pistas permanecem [nao verificado].
-
-**Veredito: pouso A bloqueado pelos cinco achados.** Execução dos REDs, mutantes, certificação e APROVA-DIFF [nao verificado]. Revisão realizada exclusivamente por leitura. [nao verificado]
-
-_4598 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4599 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
