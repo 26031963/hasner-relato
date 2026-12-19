@@ -1,7 +1,331 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:36** · publicado em **19/12/2026 18:36** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:37** · publicado em **19/12/2026 18:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:37 · sessao 0d3f521fd414 · F-346-FILA-OPUS · leitura · origem=Code
+
+RESUMO: achado | proximo: medir o residual de concorrencia, trilha e relogio; decidir a regra da confirmacao | onde: app/ferias/services.py:711
+
+## 1. Veredito dos sete itens da fila
+
+O registro original continua aberto em `app/docs/BACKLOG.md:2827`, mas parte dos achados foi absorvida por obras posteriores.
+
+O anexo não contém contagens de produção. Impacto atual, ocorrência efetiva das corridas e dinheiro exportado afetado [nao verificado]. A cópia fornecida não contém metadados Git que permitam autenticar independentemente o hash [nao verificado].
+
+| Item | Existe na cópia? | Classe e destino |
+|---|---|---|
+| Corrida na remarcação | **Parcialmente curada.** Mesmo agendamento ou mesmo período têm trava. Períodos distintos do mesmo colaborador ainda permitem uma corrida. | HJ-090 absorveu a classe de saldo sem trava. `app/ferias/services.py:636-658,723-748`; `app/docs/BACKLOG.md:2316` |
+| Acervo órfão sem contador | **Curado.** Existem contadores nos dois sentidos. | HJ-091. `app/ferias/services.py:135-165`; `app/docs/BACKLOG.md:762` |
+| ValidationError vira 500 na remarcação | **Curado.** A view traduz expressamente a exceção. | HJ-091. `app/ferias/views.py:741-752` |
+| Remarcação sem trilha | **Existe.** | Single Writer Principle. `app/ferias/views.py:744-757`; `app/ferias/services.py:723-762` |
+| Relógio misto | **Existe parcialmente.** A troca recebe `hoje`, mas as bordas ainda divergem. | Clock Injection. `app/ferias/views.py:16-20,814`; `app/ferias/services.py:381,671,703,951` |
+| Confirmação herdada | **Existe e está protegida por teste.** | Depende de decidir o significado da confirmação. `app/ferias/services.py:743-746`; `app/ferias/test_remarcar_limpa_janela_f346.py:107-118` |
+| Buracos do selo AST | **Existem.** | Architectural Invariants + Fitness Functions. `app/ferias/test_remarcar_limpa_janela_f346.py:163-224` |
+
+## 2. Corrida concorrente
+
+### Caminho real
+
+Menu Férias → tabela → colaborador → seção de férias → Editar → Salvar. `app/templates/base.html:254`; `app/templates/ferias/_tabela_ferias.html:24,36`; `app/ferias/views.py:852-862`; `app/templates/ferias/_secao_colab.html:127-137`.
+
+O POST chega a `editar_agendamento`, passa por `remarcar_agendamento` e entra no escritor `_trocar_janela`. `app/ferias/urls.py:22`; `app/ferias/views.py:708-757`; `app/ferias/services.py:758-762`.
+
+### Duas remarcações do mesmo agendamento
+
+Existe `transaction.atomic()` com releitura e `select_for_update` do agendamento e depois do período aquisitivo. O saldo é calculado sobre a linha travada. `app/ferias/services.py:636-658,723-732`.
+
+Exemplo deduzido desse escritor, supondo saldo suficiente e datas futuras válidas.
+
+| Estado | Dias do agendamento | Dias concedidos no PA |
+|---|---:|---:|
+| Inicial | 10 | 10 |
+| Primeira remarcação | 14 | 14 |
+| Segunda remarcação | 20 | 20 |
+
+A segunda transação utiliza os 14 dias encontrados no banco. O resultado final corresponde à última remarcação aceita, com o espelho da respectiva janela. Se a primeira tornar o agendamento iniciado ou a segunda exceder o saldo, a segunda será recusada. `app/ferias/services.py:725-748`; `app/ferias/models.py:222-225,334-341`.
+
+O formulário envia data e dias, sem versão da edição. A trava assegura a serialização, permitindo que uma edição posterior válida substitua a anterior. `app/templates/ferias/_secao_colab.html:130-137`.
+
+### Duas remarcações de agendamentos distintos
+
+- **Mesmo PA.** A trava comum do período serializa as escritas. `app/ferias/services.py:646-650`.
+- **PAs distintos, mesmo colaborador.** As duas operações podem adquirir travas independentes. A trava advisory existente por colaborador é usada pela criação e edição dos ciclos, mas `_trocar_janela` não a adquire. `app/ferias/services.py:471-487,723-748,859-860`.
+
+O modelo `AgendamentoFerias` não declara constraint de exclusão de intervalos. Existe uma guarda de sobreposição Python, consultada no `save()`. `app/ferias/models.py:396-449,456-459`.
+
+A constraint existente protege **Ausencia**, pela unicidade de `(colaborador, tipo, data)` entre linhas não rejeitadas. `app/ponto/models.py:831-846`.
+
+Interleaving residual possível, deduzido do código:
+
+1. A e B, de PAs diferentes, tentam ocupar a mesma janela futura. Ambas passam pelo veto inicial antes de enxergar o novo espelho da outra. `app/ferias/models.py:428-437`.
+2. Ambas gravam suas datas. A constraint das ausências protege a duplicidade de cada dia. `app/ferias/models.py:444-449`; `app/ponto/models.py:842-846`.
+3. A colisão no espelho é convertida em `AusenciaInvalida`. O materializador captura essa exceção e encaminha a recusa à Pauta do DP. `app/ponto/services/ausencia.py:705-724,1614-1632`.
+
+**Estado possível:** dois agendamentos sobrepostos, ambos contabilizados nos respectivos PAs, com dia de um deles sem ausência própria aprovada. A reprodução concorrente efetiva desse cenário nesta cópia [nao verificado].
+
+A corrida do espelho de férias com outro escritor também está registrada na O10-D-FERIAS-NO-MEIO-DA-PERMUTA. `app/docs/BACKLOG.md:2806`.
+
+## 3. Acervo órfão e ValidationError
+
+### Acervo órfão
+
+HJ-091 introduziu a FK `Ausencia.agendamento_ferias`, usada para identificar a origem da ausência. `app/ponto/models.py:799-805`.
+
+A remarcação apaga pela origem as linhas que saíram da janela e materializa as faltantes da nova janela. `app/ferias/services.py:742-746`; `app/ponto/services/ausencia.py:1585-1629,1677-1691`.
+
+O comando de conferência é:
+
+```text
+python manage.py tripwire_status_ferias
+```
+
+Ele chama `ferias_espelho_x_agendamento()` e publica:
+
+- `ferias_ausencia_sem_agendamento`
+- `ferias_dia_sem_ausencia`
+
+O passivo retira o OK e é indicado para a lista do DP. `app/ferias/management/commands/tripwire_status_ferias.py:41-67`. O vigia também publica os dois contadores. `app/chamados/management/commands/vigiar_fio_morto.py:111-114,281-305`.
+
+**Residual distinto do achado original.** O contador reverso usa apenas `(agendamento_ferias_id, data)`. Uma ausência vinculada ao agendamento de outro colaborador é denunciada no primeiro sentido, mas pode mascarar o dia faltante no segundo. `app/ferias/services.py:150-163`.
+
+A correção desse residual cabe dentro do próprio contador, incluindo `colaborador_id` na identidade da cobertura.
+
+### ValidationError
+
+Na remarcação, a guarda de sobreposição levanta `ValidationError`. O `atomic` desfaz a limpeza e a view devolve a mensagem de recusa. `app/ferias/models.py:432-437`; `app/ferias/services.py:723-748`; `app/ferias/views.py:741-752`.
+
+Já há teste específico para a classe de 500 da fila. `app/ponto/tests/test_hj091_ferias_derivadas.py:598-613`.
+
+**Residual da mesma classe em portas vizinhas.** O agendamento individual e o lote capturam apenas `RecusaNaPorta`. Entre a validação da janela e o `objects.create()`, uma recusa tardia do `save()` ainda poderia subir como `ValidationError`. `app/ferias/services.py:584-594`; `app/ferias/views.py:314-317,688-693`.
+
+O caminho do lote é Férias → Férias em lote → Agendar em lote → Confirmar. `app/templates/ferias/lista.html:8`; `app/templates/ferias/cancelar_admin_massa.html:10`; `app/templates/ferias/agendar_lote.html:37-50`.
+
+A saída simples é traduzir a recusa tardia na porta `executar_agendamento`, deixando o `atomic` desfazer a tentativa e os chamadores consumirem `RecusaNaPorta`. Ocorrência em produção [nao verificado].
+
+## 4. Remarcação sem trilha
+
+A gravação efetiva acontece em `_trocar_janela`. Nem essa função nem a view da remarcação registram o ato de edição do agendamento. `app/ferias/services.py:711-762`; `app/ferias/views.py:741-757`.
+
+**Autor correto:** o usuário que executou a remarcação, disponível em `request.user`. `app/ferias/views.py:711`.
+
+Atualmente, a criação de novas ausências do espelho recebe `agendamento.agendado_por`, ou seja, o autor original do agendamento. O evento dessas ausências também recebe esse autor. `app/ferias/models.py:320-322`; `app/ponto/services/ausencia.py:1615-1620,732-740`.
+
+As portas vizinhas existentes são:
+
+- Cancelamento admin e correção de concluídas, que usam `registrar_log`. `app/ferias/views.py:410-417,459-465`.
+- Correção administrativa de datas, que utiliza `_trilha` com foto anterior, foto posterior, justificativa e `request.user`, dentro da mesma transação. `app/ferias/views.py:534-550`.
+
+`_trilha` utiliza o escritor canônico `core.observ.evento` e exige que a trilha tenha sido gravada. O retorno `None` provoca exceção e rollback. `app/ferias/services.py:460-468`; `app/core/observ.py:94-153`.
+
+A tela de auditoria consome `LogAuditoria`. `app/core/views.py:682-724`.
+
+**Desenho:** levar a trilha da correção administrativa e da remarcação para o escritor comum, com ator e motivo recebidos da borda. Capturar antes/depois sob a trava e exigir gravação antes do commit. A L-007 exige usuário, motivo e fotos do ato. `app/docs/LEIS.md:65`.
+
+## 5. Relógio misto
+
+A troca de janela já recebe `hoje` e o reutiliza para aviso, status do agendamento e status do PA. Essa parte foi curada. `app/ferias/services.py:718,734-748`.
+
+A divergência permanece nas bordas:
+
+| Caminho | Dia utilizado |
+|---|---|
+| Lista, seção e remarcação | `date.today()` — `app/ferias/views.py:16-20,30,118,716` |
+| Aprovar solicitação | `timezone.localtime(agora).date()` — `app/ferias/views.py:812-819` |
+| Cron de agendamentos | `timezone.localdate()` — `app/ferias/management/commands/sincronizar_status_ferias.py:27-38` |
+| Bloqueio de batida em férias | `timezone.localdate()` — `app/ponto/utils.py:96-100` |
+| Mensageria | `timezone.localdate()` — `app/api/views_mensageria.py:887,919-921` |
+| Cancelamento e venda | Status calculado sem passar `hoje` — `app/ferias/services.py:671,698,951` |
+| Realinhamento | `datetime.now().date()` — `app/ferias/management/commands/realinhar_concedidos_ferias.py:114-115` |
+
+O fuso configurado é `America/Sao_Paulo`, com `USE_TZ=True`. `app/config/settings/base.py:94-96`.
+
+Se o relógio de `date.today()` estiver em UTC, a divergência ocorre entre **21h e 00h de São Paulo**, quando UTC já está no dia seguinte. O próprio teste de aprovação exemplifica 02h UTC correspondendo às 23h locais da véspera. `app/ferias/test_hj090_volta7.py:323-339`. O fuso efetivo do processo em produção [nao verificado]. Quando os dois relógios observam o mesmo dia civil, essa diferença não ocorre.
+
+Quem pode mudar de resultado:
+
+| Situação | Resultado divergente |
+|---|---|
+| Férias começam amanhã | A tela pode retirar Editar/Cancelar enquanto o dia local ainda permite essas ações. `app/ferias/models.py:334-341` |
+| Férias terminam hoje | Um leitor pode dizer concluído enquanto o outro ainda considera em gozo. `app/ferias/models.py:276-288` |
+| Ciclo termina hoje ou limite vence hoje, com saldo positivo | O PA pode passar antecipadamente de em curso para adquirido ou de adquirido para vencido. `app/ferias/models.py:94-105` |
+| Início daqui a exatamente 30 dias | `aviso_emitido` pode mudar de verdadeiro para falso. `app/ferias/services.py:734`; `app/ferias/situacao.py:56` |
+
+Existe ainda a passagem da meia-noite dentro de uma mesma operação quando o escritor e a resposta tornam a consultar o relógio. A seção HTMX já dispõe de um caminho que reutiliza o dia recebido. `app/ferias/views.py:865-879`.
+
+**Cura:** Clock Injection da L-128, usando o dia local lido uma vez na borda, propagado pelas portas e respostas. `app/docs/GLOSSARIO.md:20`; `app/docs/LEIS.md:152`.
+
+## 6. Confirmação herdada
+
+### Caminho real e efeito
+
+DP envia o agendamento → colaborador visualiza as datas no Meu Atendimento → confirma ou recusa → DP remarca a janela. `app/ferias/views.py:938-1019`; `app/chamados/views.py:661-664`; `app/templates/ferias/_meu_atendimento_ferias.html:4-14`.
+
+O escritor de remarcação preserva `confirmacao`, `confirmado_em` e `obs`. O badge Confirmado acompanha as novas datas e o botão Enviar fica oculto. `app/ferias/services.py:743-746`; `app/templates/ferias/_secao_colab.html:117-125`.
+
+O teste R07 exige expressamente essa preservação, inclusive quando a confirmação foi gravada depois da leitura inicial da request. `app/ferias/test_remarcar_limpa_janela_f346.py:107-118`.
+
+Existe uma segunda consequência. O formulário do colaborador contém apenas agendamento e ação. A porta de resposta trava o agendamento, mas não confere a identidade da janela apresentada nem exige `aguardando` na linha travada. Uma resposta de tela antiga pode ser aplicada à janela nova. `app/templates/ferias/_meu_atendimento_ferias.html:8-14`; `app/ferias/services.py:912-931`.
+
+### Pergunta de lei
+
+A confirmação pertence ao agendamento ou às datas apresentadas ao colaborador? Uma mudança efetiva exige nova confirmação? Isso também vale na correção administrativa de um lançamento errado?
+
+Resposta escrita específica localizada [nao verificado].
+
+Se a resposta exigir confirmação da nova janela, a cura precisará resetar confirmação e carimbo na troca efetiva e verificar a identidade da janela sob trava quando chegar uma resposta. Um reset isolado ainda permite aceitar um POST antigo depois de um novo envio. `app/ferias/services.py:733-746,897-931`; `app/templates/ferias/_meu_atendimento_ferias.html:8-14`.
+
+## 7. Buracos do selo AST
+
+O selo atual lê exclusivamente `ferias/services.py`. `app/ferias/test_remarcar_limpa_janela_f346.py:135,203-205`.
+
+Fugas identificadas pela leitura:
+
+| Mutante | Motivo da fuga |
+|---|---|
+| `ag.data_inicio = inicio; ag.save()` em outra view | Arquivo fora do universo do selo. `app/ferias/test_remarcar_limpa_janela_f346.py:205` |
+| `AgendamentoFerias.objects.update_or_create(..., defaults={'data_inicio': inicio})` | O detector contempla `update` e `bulk_update`. `app/ferias/test_remarcar_limpa_janela_f346.py:189-192` |
+| `periodo.data_inicio = inicio`, sendo `periodo` um agendamento | Exclusão pelo nome da variável. `app/ferias/test_remarcar_limpa_janela_f346.py:170-178` |
+| Escrita em `async def` ou no nível do módulo | A seleção exige `ast.FunctionDef`. `app/ferias/test_remarcar_limpa_janela_f346.py:167-169` |
+| Chamada à limpeza dentro de `if False` | O selo verifica a presença sintática da chamada. `app/ferias/test_remarcar_limpa_janela_f346.py:196-224` |
+
+Os mutantes existentes já cobrem `setattr`, `update`, `bulk_update`, argumentos variáveis e atribuição anotada. `app/ferias/test_remarcar_limpa_janela_f346.py:226-242`.
+
+O selo HJ-091 percorre a árvore, mas protege as escritas da entidade Ausencia. Sua varredura é reaproveitável. `app/ponto/tests/selo_hj091.py:1-34,109-125`.
+
+## 8. As quatro perguntas da entrada
+
+O corte de entrada exige verificar comportamento existente, impacto medido e possibilidade de saída simples. `CLAUDE.md:233-238`. A existência de obra anterior consta dos registros de HJ-090, HJ-091 e FERIAS-2X-FILA. `app/docs/BACKLOG.md:762,2315-2317,2550`.
+
+| Item | Já faz? | Quanto afeta | Cabe na origem? | Classe já curada/outra obra |
+|---|---|---|---|---|
+| Corrida | Serializa mesmo AG/PA | Consulta A | Trava comum no escritor | Saldo curado HJ-090; testes concorrentes FERIAS-2X-FILA | [nao verificado]
+| Órfãos | Contador vigente | Consulta B | Lista DP; ajustar identidade do contador se demonstrado | HJ-091 |
+| 500 | Remarcação traduz veto | Consulta B e reprodução do POST | Sim, tradução na porta | HJ-091 |
+| Trilha | Correção admin tem; remarcação carece | Consulta C | Sim, `_trilha` no escritor | FERIAS-2X-FILA tem dívida vizinha de fotos |
+| Relógio | Troca recebe dia; bordas divergem | Consulta D | Sim, Clock Injection | HJ-090 e FERIAS-2X-FILA |
+| Confirmação | Preserva deliberadamente | Consulta E | Depende da resposta de lei | R07 F-346 protege o comportamento atual |
+| AST | Protege somente parte do universo | Mutantes em código | Sim, ampliar o selo | Selo F-346 |
+
+Fontes da tabela: `app/ferias/services.py:135-165,460-468,636-762`; `app/ferias/views.py:16-20,534-550,741-752`; `app/ferias/test_remarcar_limpa_janela_f346.py:107-118,163-242`. Todas as quantidades de produção [nao verificado].
+
+### Consultas somente leitura propostas
+
+Não necessitam de campos hipotéticos de versão ou data de alteração do agendamento. Os modelos expõem os campos utilizados abaixo. `app/ferias/models.py:119-132,309-329`; `app/core/models.py:295-307`.
+
+**A — Sobreposição entre PAs e alcance editável.** Conta os pares e os dias-colaborador atualmente sobrepostos.
+
+```python
+from datetime import timedelta
+from ferias.models import AgendamentoFerias
+from ferias.services import STATUS_QUE_ESPELHAM
+from django.utils import timezone
+
+hoje = timezone.localdate()
+vivos = AgendamentoFerias.objects.filter(status__in=STATUS_QUE_ESPELHAM)
+pares = []
+dias = set()
+
+for a in vivos.select_related("periodo_aquisitivo"):
+    cid = a.periodo_aquisitivo.colaborador_id
+    outros = vivos.filter(
+        pk__gt=a.pk,
+        periodo_aquisitivo__colaborador_id=cid,
+        data_inicio__lte=a.data_fim,
+        data_fim__gte=a.data_inicio,
+    ).exclude(periodo_aquisitivo_id=a.periodo_aquisitivo_id)
+    for b in outros:
+        pares.append((a.pk, b.pk))
+        d = max(a.data_inicio, b.data_inicio)
+        while d <= min(a.data_fim, b.data_fim):
+            dias.add((cid, d))
+            d += timedelta(days=1)
+
+print(len(pares), len({c for c, d in dias}), len(dias))
+print(vivos.filter(status="agendado", data_inicio__gt=hoje)
+      .values("periodo_aquisitivo__colaborador_id").distinct().count())
+```
+
+Mede anomalias presentes e população editável. A origem histórica concorrente de cada anomalia [nao verificado]. `app/ferias/models.py:309-329,334-338`.
+
+**B — Acervo, saldo e cobertura.** Usa os próprios contadores existentes. `app/ferias/services.py:116-165`.
+
+```python
+from ferias.services import (
+    ferias_concedidos_x_soma,
+    ferias_espelho_x_agendamento,
+)
+
+print({k: len(v) for k, v in ferias_concedidos_x_soma().items()})
+print({k: len(v) for k, v in ferias_espelho_x_agendamento().items()})
+```
+
+A quantidade histórica de HTTP 500 não pode ser obtida desses modelos [nao verificado].
+
+**C — Trilha existente e universo sujeito a remarcação.** `app/core/models.py:295-307`; `app/ferias/models.py:309-329`.
+
+```python
+from core.models import LogAuditoria
+
+LogAuditoria.objects.filter(
+    modelo="AgendamentoFerias", acao="editar"
+).values(
+    "objeto_id", "usuario_id", "descricao",
+    "valor_antes", "valor_depois", "criado_em"
+)
+```
+
+A consulta A fornece o universo editável atual. O agendamento possui `criado_em`, sem timestamp próprio de remarcação. O número exato de remarcações sem trilha [nao verificado].
+
+**D — Impacto de um dia de diferença no relógio.** Compara os juízes reais para o dia civil `d` e o seguinte. `app/ferias/models.py:65-105,255-288,334-341`; `app/ferias/services.py:59-70`.
+
+```python
+from datetime import timedelta
+from ferias.models import (
+    PeriodoAquisitivo, status_de_periodo, status_por_data, vencendo,
+)
+from ferias.services import em_gozo_hoje
+
+d = hoje
+amanha = d + timedelta(days=1)
+
+mudam_gozo = (
+    set(em_gozo_hoje(d).values_list("pk", flat=True))
+    ^ set(em_gozo_hoje(amanha).values_list("pk", flat=True))
+)
+mudam_status_ag = [
+    a.pk for a in vivos
+    if status_por_data(a.data_inicio, a.data_fim, d)
+    != status_por_data(a.data_inicio, a.data_fim, amanha)
+]
+mudam_pa = [
+    p.pk for p in PeriodoAquisitivo.objects.all()
+    if (status_de_periodo(p, d), vencendo(p, hoje=d))
+    != (status_de_periodo(p, amanha), vencendo(p, hoje=amanha))
+]
+mudam_aviso = vivos.filter(data_inicio=d + timedelta(days=30))
+```
+
+O último filtro mede a fronteira da regra de aviso de 30 dias. `app/ferias/services.py:734`; `app/ferias/situacao.py:56`.
+
+**E — Confirmação exposta à remarcação.** `app/ferias/models.py:324-329`.
+
+```python
+from django.db.models import Count
+
+vivos.filter(
+    status="agendado",
+    data_inicio__gt=hoje,
+    confirmacao__in=["aguardando", "confirmado", "recusado"],
+).values("confirmacao").annotate(
+    agendamentos=Count("pk"),
+    colabs=Count("periodo_aquisitivo__colaborador_id", distinct=True),
+)
+```
+
+Para o subconjunto de correções administrativas auditadas, comparar as fotos de `LogAuditoria.
+
+[truncado em 20000 de 32201 caracteres]
 
 ## 19/12 18:36 · sessao a532c1ff9465 · UI-PILULA-HE-CENTRAL-SALDO · leitura · origem=Code
 
@@ -1977,88 +2301,4 @@ A reprodução pelo fluxo completo, a inspeção dos fallbacks de contexto e uma
 
 A quantidade de colaboradores e dias atingidos em produção é [não verificado]. As 35 divergências entre 41 leitores são censo histórico de código (`app/docs/BACKLOG.md:2736`).
 
-## 19/12 18:22 · sessao 233a84e66535 · - · - · origem=Ronald (tmux)
-
-## Frontend da batida
-
-**O código mantém os três fatos registrados.** `app/templates/ponto/bater_ponto_v2.html:197-220`, `:315-342`; `app/static/pwa.js:107-119`, `:143-157`.
-
-### Telas e uso
-
-- O dashboard selecionado por padrão envia o colaborador para `/ponto/bater-v2/`. `app/core/views.py:269-270`; `app/templates/core/dashboard_colaborador_v2.html:31`; `app/ponto/urls.py:12`.
-- A v2 encaminha pendências para `/ponto/bater/`, que renderiza a triagem apropriada, incluindo `triagem/apto.html`. `app/templates/ponto/bater_ponto_v2.html:64-74`; `app/ponto/views.py:244-254,374-376`.
-- `bater_ponto.html` ainda existe, porém não foi localizado render explícito desse template. Uso em produção [não verificado].
-- V2 e triagem herdam literalmente `base.html`. Ambas as bases carregam `pwa.js`. `app/templates/ponto/bater_ponto_v2.html:1`; `app/templates/ponto/triagem/base_triagem.html:1`; `app/templates/base.html:20`; `app/templates/base_app.html:20`.
-- O selo de ambas as cascas substitui deliberadamente `base.html` pelo loader de teste. `app/ponto/tests/test_l030_templates_renderizados.py:15-37`. Uso real da casca `base_app.html` nessa rota [não verificado].
-- A existência de uma tela nativa Android está registrada historicamente em `app/docs/BACKLOG.md:2646`, com arquivamento posterior por falta de prova. Uso atual [não verificado].
-
-### Estados atuais
-
-| Estado | V2 | Triagem apta |
-|---|---|---|
-| Obtendo | “aguardando GPS” (`v2:95`) | Captura silenciosa; durante clique online “Obtendo localizacao...” (`base_triagem:53-73`, `apto:213-219`) |
-| Leitura atual | Dentro do posto, fora do raio, localização obtida, GPS fraco >200 m (`v2:227-254`) | “Localizacao obtida” se lat e lng verdadeiros (`apto:221-224`) |
-| Negado inicialmente | Placeholder explicativo e selo “sem GPS” (`v2:213-218`) | Erro silencioso, no clique aviso genérico (`base_triagem:68`, `apto:225-227`) |
-| Indisponível inicialmente | “GPS indisponível”, selo “sem GPS”; sem API permanece aguardando (`v2:207-218`) | Aviso “Sem GPS - registrando para revisao”, offline toast uma vez (`apto:225-227,275-282`) |
-| Leitura antiga, nova tentativa falha | Mantém coordenadas antigas e selo anterior, inclusive verde (`v2:212,336-342`) | Mantém coordenadas antigas e exibe verde quando verdadeiras (`apto:216-224`) | [nao verificado]
-
-### Campos, inconsistências e trechos
-
-`app/templates/ponto/bater_ponto_v2.html:200-203`
-
-```js
-if(gpsLat!=null && gpsAccuracy!=null && acc>gpsAccuracy && (Date.now()-gpsCapturedAt)<120000) return;
-gpsLat=pos.coords.latitude; gpsLng=pos.coords.longitude; gpsAccuracy=acc; gpsCapturedAt=Date.now();
-window._gpsAccuracy=gpsAccuracy; window._gpsCapturedAt=gpsCapturedAt;
-$('v2-lat').value=gpsLat; $('v2-lng').value=gpsLng;
-```
-
-A falha posterior retorna imediatamente se existe latitude (`:212`). O clique repete uma captura com idade máxima de 10 segundos, devolve somente lat/lng/acc (`:315-323`) e grava `Date.now()` de novo. Uma captura bem sucedida no clique não redesenha mapa nem selo (`:339`).
-
-A v2 envia precisão arredondada online e omite horário da leitura (`:357-369`). Na exceção de rede usa lat/lng locais combinadas com metadados globais, que podem ter sido alterados por outra captura em segundo plano (`:357-377`). Offline passa a leitura global (`:390`). A triagem faz renovação apenas de lat/lng e não transporta precisão no formulário online (`app/templates/ponto/triagem/apto.html:86-92,198-235`). O legado também combina coordenadas do retry com precisão/hora globais na fila (`app/templates/ponto/bater_ponto.html:480-505,530-543`).
-
-`app/static/pwa.js:113-119`
-
-```js
-tx.objectStore('batidas_pendentes').add({
-  tipo, timestamp: tsCorrigido,
-  timestamp_dispositivo: new Date().toISOString(),
-  timestamp_gap_ms: gap, latitude: lat, longitude: lng,
-  gps_accuracy: accuracy, gps_captured_at: capturedAt,
-  foto: fotoBlob || null,
-});
-```
-
-`app/static/pwa.js:143-147`
-
-```js
-const form = new FormData();
-form.append('tipo', b.tipo || '');
-if (b.latitude != null) form.append('latitude', b.latitude);
-if (b.longitude != null) form.append('longitude', b.longitude);
-if (b.timestamp_dispositivo) form.append('timestamp_dispositivo', b.timestamp_dispositivo);
-```
-
-A fila retém os dois campos inicialmente, porém ambos ficam fora do multipart enviado ao endpoint (`app/static/pwa.js:148-157`).
-
-O helper público `JulianiPWA.capturarGPS` devolve `capturedAt: new Date().toISOString()` (`app/static/pwa.js:289-318`). Sua inicialização não o invoca (`:323-346`). Chamada de prewarm efetiva [não verificado]. O ping geográfico separado envia lat/lng/accuracy para outra rota (`:392-423`).
-
-### Desenho mínimo proposto
-
-- Unificar os quatro valores capturados e estado numa leitura indivisível, usando `pos.timestamp`. Origem `v2:197-220`, `:315-342`, `base_triagem:53-73`, `apto:198-235`.
-- Renderizar selo e mapa a partir da mesma leitura usada no envio. Ao falhar após sucesso, marcar desatualizada e preservar a possibilidade de gravar sem GPS. `v2:212-218,336-342`; `apto:215-235`.
-- Snapshot único da leitura por toque para impedir mistura durante o fallback de rede. `v2:357-390`.
-- Transportar precisão e captura guardadas pelo sincronizador, conforme contrato do backend a confirmar. `app/static/pwa.js:113-119,143-157`.
-
-Casos de teste propostos [não verificado]: [nao verificado]
-
-1. Sucesso seguido de erro após expiração, sela desatualizado e permite batida. Mata retorno antecipado que conserva verde. [nao verificado]
-2. Cache de 25 s, preserva instante original. Mata `Date.now()` como captura.
-3. Sucesso no retry muda selo e mapa junto com as coordenadas. Mata atualização parcial.
-4. Background muda posição enquanto POST falha. Fila mantém tuple do toque. Mata mistura de globais.
-5. Offline com precisão e hora, verifica multipart na sincronização. Mata omissão de cada campo.
-6. Negado, indisponível, timeout e API ausente registram sem GPS. Mata qualquer barreira GPS.
-
-O smoke deve incluir as duas bases e iPhone/PWA, conforme `app/docs/BACKLOG.md:2737`.
-
-_5182 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5183 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
