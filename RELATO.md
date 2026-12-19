@@ -837,6 +837,14 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:12 colhido AVISO-ABONO-EM-DIA-TRABALHADO inteira_p3/r.rc (00:11 rc=0): 20.738 testes verdes na juncao 87de3f068 sobre a main c4a379f9b; leitura final do opus depois da medida p8b da B3
 - 00:15 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f2/r.rc (00:14 rc=0): parte 1 (juiz) com 27 de 27 mutantes mortos; segue a conferencia do aval e o construtor_f4
 - 00:17 colhido MOTOR-LE-O-TURNO recorte_n1h/r.rc (00:17 rc=1): 19 de 22 mortos, RED e controle certos; sem_excesso ja caiu na n1i, sem_l084 da vespera e borda_teto entram no brief da n1k (D7)
+- 00:21 colhido PREVISTO-ZERADO-SEM-GUARDA inteira_c16/r.rc (00:20 rc=0): 20.739 testes verdes na pista3, hash ad1abb585; falta opus final e pouso. Comboio com a AVISO-ABONO (sem arquivo em comum): PREVISTO pousa primeiro, AVISO sobre ela, inteira propria da arvore junta
+- 00:24 colhido B3-SOLTA-INSTAVEL volta_p8b/r.rc (00:21 rc=1): selo da B3 verde; vermelho so test_suite_motivo, porque a volta deixa VOLTA_PORQUE entrar no isolamento de disco so leitura (reproduzido: com caminho sem escrita falha igual, sem a variavel passa). Defeito do bin/suite_impacto_host.sh, no caminho da obra: cura na p9
+- 00:24 colhido B3-SOLTA-INSTAVEL verif_p8/r.rc (00:21 rc=3): nao abriu, volta vermelha
+- 00:24 colhido B3-SOLTA-INSTAVEL mutantes_p8/r.rc (00:21 rc=3): nao abriu, volta vermelha
+- 00:24 DESPACHO B3-SOLTA-INSTAVEL resto_p8a e resto_p8b: os 17 selos depois do vermelho, que a bateria nao alcancou -> sessao (shell destacado)
+- 00:24 colhido PISTA-PESO prova_c6/r.rc (00:22 rc=1): controle 16 OK, RED certo, 15 de 16 mutantes mortos; o 02 nao aplicou (patch desencontrado), refazer so ele
+- 00:24 colhido APP-MENSAGENS-MSG-0 recorte_c5/r.rc (00:23 rc=1): controle 306 OK, 10 mortos; 11 sem veredito porque o executor paralelo quebrou ao devolver o subTest; refazer so eles em serie
+- 00:24 leitura final PREVISTO-ZERADO-SEM-GUARDA laudo_c16: APROVADO, bloqueia 0, fila 8; AVISO-ABONO-EM-DIA-TRABALHADO laudo_p4: APROVADO, bloqueia 0, fila 10; pouso_c16 e pouso_p4 no ar esperando ensaio do dia e inteira_p4 (prazo 12:00)
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.

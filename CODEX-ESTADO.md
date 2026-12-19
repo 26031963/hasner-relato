@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 00:05** · publicado em **19/12/2026 00:04** (UTC-3)
+> Ultima resposta processada: **19/12/2026 00:24** · publicado em **19/12/2026 00:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 00:24 · sessao 0d86a7b55a8e · B3-SOLTA-INSTAVEL · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver divergencias ao chat | onde: x_4_porta_nova.sh.txt:22
+
+**A. Conferência do aval**
+
+- Porta antiga e horários 21:32 e 17:08 conferem. Eram seis leituras consecutivas, separadas por 10 s. A espera antiga tinha prazo de quatro horas, com vencimento sem PAREI. `x_2_registros.md:2,21,25`, `x_3_porta_velha.txt:4-8`
+- Carga 27/17/14, CADEIAS=6, duração exata da sombra e retorno efetivo do `rc_sem_colher` às 23:30 [nao verificado]. Isso não muda a decisão.
+- `rc_sem_colher=0` significa ausência de pendências detectadas pelo juiz. `bin/rc_sem_colher.py:918-927`
+
+**B. Escopo e PROIBIDO**
+
+- Largada às 23:35 cumpre 00:30, segundo o registro. Teto e asserções preservados segundo o relato. Nenhum sinal de morte foi relatado. Substituir a espera da própria p8b preserva o objetivo autorizado. `x_2_registros.md:3-7`
+- Conteúdo efetivamente substituído e ausência de largada duplicada [nao verificado]. Não altera o vermelho.
+- **Bloqueio:** ambos os laços Codex admitem 360 tentativas, seis horas só de sleeps, e terminam sem PAREI. O verificador ainda pode bloquear indefinidamente no gate ou rodízio de slots, antes do timeout de execução. `x_4_porta_nova.sh.txt:22-23`, `x_5_volta_a10.sh.txt:25-26`, `bin/codex_pergunta.sh:1007-1037`
+- O PRONTO permanece [nao verificado]. O lançamento foi registrado, mas a colheita e o pouso ainda precisam acontecer. `x_2_registros.md:6,20` [nao verificado]
+
+**C. ESMERIL**
+
+- O gatilho é o `rc=0` do pouso. A execução depende também da integridade da cópia, junção e carga. `x_5_volta_a10.sh.txt:8-21` [nao verificado]
+- O glob aceita qualquer `pouso_*`, inclusive recibo antigo. Recibo ausente, ilegível ou escrito como `0` isolado impede o disparo. O formato real do futuro recibo [nao verificado]. `x_5_volta_a10.sh.txt:8-9`, `bin/acorda.py:81-82`
+- Junção recusada registra rc 5. Falha no `cd`, travamento do Git ou Docker, morte da máquina ou falha de escrita do recibo podem deixar a cadeia muda. `x_5_volta_a10.sh.txt:4-7,14-19`
+
+**D. Lei viva**
+
+- L-004 exige cumprimento literal. L-078 condena espera longa presa à sessão. L-074 preserva o veredito pelo rc do processo. `app/docs/LEIS.md:62,103,107`
+- A espera única rege a sessão. O processo destacado com recibo atende ao rito posterior. `CLAUDE.md:251-266`, `.claude/skills/raias-e-pouso/SKILL.md:58-65`
+- MUTANTE-SO-NO-FIM admite os três mutantes na cadeia final anunciada. ESMERIL-ANDA deve ser lida junto da dependência posterior expressa no aval atual. `app/docs/CORTES.md:720,711`, `x_1_aval.txt:4`
+
+perguntas de lei: 0
 
 ## 19/12 00:05 · sessao 368020ce5fba · MOTOR-LE-O-TURNO · verificador · origem=Code
 
@@ -1974,104 +2005,4 @@ Regime/CCT efetivo, horários das marcas internas reais e incidência da emenda 
 
 Execução e morte dos mutantes [nao verificado]. Nenhum arquivo alterado.
 
-## 18/12 23:23 · sessao bdb8ca475f8a · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | proximo: fechar a exigencia de medicao do LACO | onde: app/docs/CORTES.md:717
-
-## 1. Cabeçalho do selo — verde [nao verificado]
-
-| Linha | Conferência |
-|---|---|
-| 4 | Verdadeira. Exige título literal único e compara integralmente as duas linhas normativas da seção recortada. `bin/tests/test_copias_por_obra.sh:41-61` |
-| 5 | Verdadeira. Reduz sequências de espaços e tabs, aplica `casefold()` e procura as duas substrings. `bin/tests/test_copias_por_obra.sh:41-48` |
-| 6 | Verdadeira. As vedações são expressamente lexicais, determinadas pelas expressões regulares. `bin/tests/test_copias_por_obra.sh:31-39` |
-| 7 | Verdadeira. O comparador tem o alcance textual declarado. `bin/tests/test_copias_por_obra.sh:41-61` |
-
-Reconferência pelo juiz efetivo em memória:
-
-| Estado | RC |
-|---|---:|
-| Skill atual | 0 |
-| Título literal duplicado | 3 |
-| Contraexemplo com ênfase do s5 | 0 |
-| H1, cerca de tis, `====` isolado ou `<details>` | 3 |
-
-Fonte: `bin/tests/test_copias_por_obra.sh:25-61`.
-
-Nenhuma promessa excedente nas quatro frases novas. B2 do s5 fechado quanto à fidelidade da garantia declarada. `bin/tests/test_copias_por_obra.sh:4-7`
-
-## 2. Delta s6 — verde [nao verificado]
-
-Hashes Git calculados diretamente sobre os quatro arquivos da cópia:
-
-| Arquivo | Hash | Resultado |
-|---|---|---|
-| Selo | `beee95e07` | Igual a x_1 e x_3 |
-| Skill | `f491fb554` | Igual a x_1 |
-| `claude_md_linhas.ref` | `7404ec24d` | Igual a x_1 |
-| `claude_md_regras.ref` | `886f53cc2` | Igual a x_1 |
-
-Reverti exclusivamente o comentário **em memória**. O hash resultante foi `b298f6631`, exatamente a base informada em `x_3_delta_s6.patch:2`. Todo o executável e os 20 MORDE permanecem byte a byte iguais à base reconstruída. `bin/tests/test_copias_por_obra.sh:8-168`
-
-O delta fornecido preserva a skill e os dois `.ref`. Comparação independente desses três arquivos com uma cópia física do s5 [nao verificado].
-
-## 3. Decisão do LAÇO
-
-**A redução da promessa do selo é procedente.** O aval exige linha na skill com selo. O comparador literal continua protegendo integralmente a regra avalizada. A redução encontra autorização no MENOS-E-MAIS e no próprio rito do LAÇO. `x_2_aval.txt:1`, `CLAUDE.md:175-179,212-219`
-
-O contraexemplo do título com ênfase está expressamente fora da garantia atual. Nenhum bloqueio por esse contraexemplo. `bin/tests/test_copias_por_obra.sh:7,41-48`
-
-### B1 — BLOQUEIA — condição formal da decisão
-
-O corte posterior determina que toda decisão do LAÇO responda QUANTO AFETA antes de escolher sua saída. A exigência alcança toda decisão, e o corte subsequente também menciona expressamente o LAÇO. `app/docs/CORTES.md:717,724`
-
-**Estado que falha:** x_6 escolhe reduzir escopo e registra a medição exigida como [nao verificado].
-
-A incorporação da frase ao CLAUDE.md aguarda pouso, mas o corte Ronald vale como ordem nos seus limites. A dispensa específica dessa medição para instrumentos [nao verificado]. `CLAUDE.md:207-209`, `app/docs/BACKLOG.md:2944`
-
-Bloqueia a certificação da decisão do LAÇO pelo requisito precedente à escolha e pela dúvida prevista no PRINCIPIO. O delta textual está verde independentemente desse achado. `CLAUDE.md:162-167,212-219` [nao verificado]
-
-### F1 — FILA — autoria
-
-**Estado que falha:** novo despacho de opus construtor seguindo a atribuição original do BACKLOG.
-
-A cláusula pétrea entrega `.claude/` ao Codex nas obras abertas após o corte 0950. Esta obra foi aberta em 13/12. `CLAUDE.md:297-300`, `app/docs/BACKLOG.md:2967`
-
-A instrução de x_6 para o Codex corrigir o selo respeita a porta vigente. A divergência de autoria permanece no registro da obra. `bin/disjuntor.py:4196-4223`
-
-Fila por ser externa à correção textual desta volta. Autoria efetiva [nao verificado]. `CLAUDE.md:168-170`
-
-## 4. Diff inteiro — verde [nao verificado]
-
-| Exigência do aval | Conferência |
-|---|---|
-| Limpeza no mesmo ato da criação | Skill:75 |
-| Preservar as duas cópias mais novas | Skill:75 |
-| Limpeza integral no pouso | Skill:75 | [nao verificado]
-| Ref anterior em `refs/rescaldo` | Skill:75 |
-| Remoção sem `--force` | Skill:75 |
-| Seis proibições de remoção | Skill:75 |
-| Ressalvas obrigatórias de lease e recusa | Skill:76 |
-
-Skill = `.claude/skills/raias-e-pouso/SKILL.md`.
-
-A linha 76 preserva a lei existente do descarte de cópias recusadas e da perda de lease. `.claude/skills/codex-e-agentes/SKILL.md:44-47`, `bin/codex_pergunta.sh:583,801,1114,1152,1205-1214`
-
-Reconstituí em memória as bases dos três arquivos alterados pelo x_1. Os hashes coincidem com os três hashes anteriores do patch. O diff fornecido preserva todas as frases anteriores, cria somente o selo e mantém `bin/retencao_disco.py` intocado. Comparação direta com a main [nao verificado].
-
-### Referências e leitores
-
-- Referências de linhas recalculadas: **882 linhas, zero faltantes, zero excedentes**. Os três hashes novos correspondem às linhas 74–76 da skill. `bin/tests/claude_md_linhas.ref:321,643,775`, `bin/tests/test_claude_md_regras_preservadas.sh:93-96,122-129`
-- Referência de nomes ordenada, zero nomes faltantes. `bin/tests/claude_md_regras.ref:122`, `bin/tests/test_claude_md_regras_preservadas.sh:55-61,138-150`
-- Nenhuma regressão identificada nos leitores inspecionados: `bin/tests/test_instrumento_so_com_efeito.sh:11-31`, `bin/tests/test_agente_no_modelo.sh:357-365,433-440`, `bin/tests/test_segredo_fora_do_argv.sh:34-40`, `bin/tests/test_suite_sh.sh:20-24`, `bin/tests/test_teto_construtores_fonte_unica.sh:47-50`.
-- O selo entra pelos runners existentes. `bin/regua.sh:138-145`, `bin/suite_impacto_host.sh:18-48`.
-
-## 5. Portões restantes
-
-Selos de host s6, execução dos 20 MORDE, suite integral, registro do LAÇO pelo Code, `APROVA-DIFF`, PROXIMO vivo, primeiro efeito real, GB liberados, df e teto efetivo de cópias [nao verificado]. [nao verificado]
-
-O ato único sobre as cópias existentes continua aguardando `!`. `app/docs/CORTES.md:768`, `app/docs/BACKLOG.md:2967`
-
-A obra exige mão única e opus final com `APROVA-DIFF`. `CLAUDE.md:301-305`
-
-_4630 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4631 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
