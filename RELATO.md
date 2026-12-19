@@ -1117,6 +1117,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 04:02 PUXADA INTERVALO-PRE-ASSINALADO-CONTRATO -> vaga 1: construtor_f9 por subtracao, cinco REDs e as 57 falhas da inteira.
 - 04:05 colhido APP-MENSAGENS-MSG-0 laco_c9/r.rc (04:04 rc=0): a corrida existe e ja existia na main; o laudo pede continuar, mas deixou a medida por fazer.
 - 04:05 MEDIDO APP-MENSAGENS-MSG-0 (sonda_c9/sonda.out, producao, desde 29/10): 15 batida_ausente fechadas por dedup, 1 voltou com a outra cobranca viva e sem fato novo = 1 colab, 1 dia (12/11, 170 ms depois, sinal de volta em sequencia, causa nao provada). DECIDIDO PELA LEI CORTES.md:729 (LACO-MEDE-IMPACTO: menos de 10 colabs e nada exportado errado = reduzir): sem c10; a corrida de reconciliador.py:1031 vai ao BACKLOG como saldo e o opus final da j3 julga com esse numero | contestavel.
+- 04:10 colhido REGISTRO-LIMPO proxima_obra/r.rc (04:07 rc=0): das dividas medidas, a 1a obra de produto e ABONO-LE-O-CATALOGO (11: 16 colabs/253 dias; 12: 16/243) e a 2a e VINCULO-DE-HOJE-FORA-DO-CENSO, so o drawer (11: 89 colabs/1626 dias; 12: 33/426).
+- 04:10 colhido APP-MENSAGENS-MSG-0 inteira_c9/r.rc (04:05 rc=0): suite inteira da c9 verde, 20795 testes; falta a inteira da juncao j3.
+- 04:10 DECIDIDO (PARADA 5): ABONO-LE-O-CATALOGO nao abre construtor ainda: com o abono do INSS em zero o percentual de prontidao dessas pessoas cairia, e o dossie nao cobria isso; leitura fecha o ponto.
+- 04:10 DESPACHO ABONO-LE-O-CATALOGO: prontidao, ata e exportada -> Codex leitura (logs/ABONO-LE-O-CATALOGO/prontidao/).
+- 04:10 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: fatia do drawer -> Codex construtor (logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_a1/); ENTRADA-DE-OBRA: nao faz, 89 colabs, cabe na origem.
+- 04:10 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 2
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -14046,6 +14052,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 04:10:36 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:db4fc648d4 (55 car., na trilha privada)
 
 **19/12 03:31:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ede79cbd23 (2584 car., na trilha privada)
 
