@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 10:46:18.** Transcript: `6319702b-6100-42f3-a980-2d54926ccc8b.jsonl` (3.8 MB). Acoes na janela: **70**.
+**Medido em 19/12/2026 10:48:48.** Transcript: `6319702b-6100-42f3-a980-2d54926ccc8b.jsonl` (3.8 MB). Acoes na janela: **71**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 10:46:29 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s" 2>/dev/null; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 10:46:15 | Bash | Registra a decisão e relança o construtor da ABONO como a7b | `cd /home/ronald/saas-hasner; O=$PWD/logs/ABONO-LE-O-CATALOGO; A=$O/construtor_a7; D=$O/construtor_a7b; mkdir -p $D; W=/home/ronald/wt-codex-abono-le-o-catalogo-104416 [ -z "$(git -C $W status --porcelain)" ] && echo limpa; cp $A/x_1* $D/; cp $A/r.md $D/x_2_parada_a7.md python3 - <<'E' import time b='/home/ronald/saas-hasner/logs/ABONO-LE-O-CATALOGO/' t=open(b+'construtor_a7/brief.md',encoding='utf ...` |
 | 10:45:51 | Bash |  | `cd /home/ronald/saas-hasner; H=4c1fb1f26; s(){ git show $H:app/$1 \| sed -n "$2"; }; echo ==testes; s ponto/tests/test_abono_a4_portas.py 149,184p; s ponto/tests/test_abono_le_catalogo.py 172,216p; echo ==antes_do_laco; s ponto/services/cartorio.py 1100,1180p; echo ==emissoes; git show $H:app/ponto/services/cartorio.py \| awk 'NR>=1640&&NR<=2300&&/^ for \|^ [a-z_]+.*=\|push_\|emissor\.\|carimbar\( ...` |
 | 10:45:37 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/ABONO-LE-O-CATALOGO/construtor_a7; cat $D/r.rc; tail -3 $D/codex.out \| cut -c1-300; wc -c $D/r.md; head -c 14000 $D/r.md; echo; echo ==WT; git -C /home/ronald/wt-codex-abono-le-o-catalogo-104416 status --short; git -C /home/ronald/wt-codex-abono-le-o-catalogo-104416 diff --stat` |
