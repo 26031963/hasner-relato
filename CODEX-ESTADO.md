@@ -1,7 +1,201 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:07** · publicado em **19/12/2026 14:08** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:09** · publicado em **19/12/2026 14:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:09 · sessao 89f06ba45b66 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 7 | proximo: corrigir leitores financeiros e lacunas da ata escalar | onde: app/ponto/calculador/regras.py:887, app/ponto/services/cartorio.py:1490, app/ponto/services/lastro.py:120
+
+## Bloqueios
+
+### B1 — BLOQUEIA: o oráculo indeniza intervalo que o motor conservou em zero
+
+O próprio RED comercial da f18 fornece o contraexemplo, com dois períodos de 330 e 230 minutos. Ele cobra trabalhad​o, pontualidade, HE e referência financeira, mas deixa de cobrar a intra dos leitores. `app/ponto/tests/test_intervalo_regressoes_f17.py:134-176,198-209`.
+
+| Grandeza | Motor | Oráculo | Releitura |
+|---|---:|---:|---:|
+| Trabalhado | 560 | 560 | 560 |
+| Referência financeira | 540 | 540 | 540 |
+| Intra indenizada | 0 | **60** | 0 |
+| HE | 20 | 20 | 20 |
+
+O motor aplica o gatilho de 360 minutos por período. Nenhum dos dois períodos o ultrapassa. O oráculo aplica o gatilho sobre o agregado de 560 minutos e indeniza 60. A releitura calcula o déficit por período. `app/ponto/juiz_batida.py:886-915`, `app/ponto/calculador/regras.py:868-898`, `app/ponto/calculador/periodo.py:331,781-797`.
+
+A divergência chega à lavratura de `DiaPago`, versão `oraculo`, pela porta real do fechamento. `app/ponto/services/fechamento.py:1510-1545`, `app/ponto/services/dia_pago.py:354-362`.
+
+### B2 — BLOQUEIA: o limite financeiro continua divergindo em dia com duas pausas
+
+O previsto desconta todas as pausas. O intervalo declarado para recomposição do limite continua devolvendo apenas a primeira. O comercial mantém ainda sua própria construção do limite mensal. `app/escala/utils.py:2399-2403,2482-2496`, `app/ponto/motor_calculo_v2.py:3852-3880`.
+
+Contraexemplo com o cadastro de duas pausas de 85 minutos já reproduzido em teste ORM. Considere duas pausas reconhecidas de 20 minutos cada, com presença das 07h às 19h. O juiz determinado entrega déficit de 130 minutos. `app/escala/tests/test_previsto_desconta_as_duas_pausas.py:44-65`, `app/ponto/juiz_batida.py:372-379,410-425`.
+
+- Previsto = 720 − 170 = 550.
+- Trabalhado = 720 − 40 = 680.
+- Limite correto pela regra de recomposição = 550 + 130 = 680.
+- Limite do oráculo = 550 + min(130, 85) = 635.
+- HE afirmada pelo oráculo = **45 minutos**.
+- Limite mensal comercial = 720 − 85 + 85 = 720, resultando em HE zero.
+
+`app/ponto/calculador/regras.py:893-898`, `app/ponto/motor_calculo_v2.py:2130-2133,3866-3884`.
+
+A geometria específica registrada em produção permanece [nao verificado]. A divergência aritmética está demonstrada pelo código.
+
+### B3 — BLOQUEIA: leitores da ata ignoram as duas faltas escalares
+
+O cartório publica `marcos_intervalo_faltantes`. A autoridade de leitura `marcos_apagados` continua enumerando apenas lâmpadas nominais e `batida_sem_par`. `app/ponto/services/cartorio.py:1702-1712`, `app/ponto/services/lastro.py:120-147`.
+
+Contraexemplo real de montagem existente na cópia, cadastro 07h–16h, duração 60, E07h/S16h. O cartório produz duas perguntas e `FURO_PARCIAL`, mas os leitores seguintes perdem ambas as faltas. `app/ponto/tests/test_intervalo_regressoes_f17.py:218-243`.
+
+| Leitor | Consequência |
+|---|---|
+| Contagem de marcos | 2 previstos, 0 furados. `app/relatorios/furos.py:46-59` |
+| Preenchimento do espelho | Dia contado como completo. `app/inteligencia/calculadores.py:59-75` |
+| Colaboradores sem furo | Dia omitido. `app/folha/services/sem_furo.py:15-32` |
+| Prévia da folha | Nenhuma linha para as duas faltas. `app/folha/previa.py:85-95` |
+| Reemissão de cobrança C2 | Contexto sem os marcos escalares. `app/chamados/reconciliador.py:895-899` |
+
+Existe também uma lacuna na resposta positiva. Depois de E07/S12/E13/S16, `marcos_acesos` retorna `None` para a cobrança escalar e `fato_do_marco_no_espelho` continua sem horário nominal para provar a concordância. Uma pergunta respondida, ainda sem validação humana, pode continuar viva mesmo com as marcas posteriormente registradas. `app/ponto/services/lastro.py:200-205`, `app/chamados/juizes.py:1062-1075,1545-1546,1624-1634`.
+
+### B4 — BLOQUEIA: estoque de atas completas pode nunca receber o julgamento escalar
+
+A impressão da célula é calculada antes da nova consulta ao juiz. Uma impressão considerada atual provoca `continue` antes da publicação escalar. A segunda guarda compara somente `batida_sem_par`. `app/ponto/services/cartorio.py:1639-1667,1690-1712,1775-1777`.
+
+Contraexemplo. Dia 07h–16h, intervalo por duração de 60 minutos, duas pontas lavradas na base e impressão atual. Depois do pouso, sem batida nova e dentro do horizonte de emissão, o julgamento ordinário conserva a ata anterior sem as duas faltas. O cron chama `processar_cartorio --apply` sem `--forcar`. `app/config/crons.py:671`, `app/ponto/management/commands/processar_cartorio.py:29,70`.
+
+Os testes novos usam rejulgamento forçado. A passagem normal sobre esse estoque permanece [nao verificado]. `app/ponto/tests/test_intervalo_regressoes_f17.py:56-63`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:148`.
+
+### B5 — BLOQUEIA: a proteção da ata escalar de competência entregue tem um ramo descoberto
+
+O ramo principal protege `batida_sem_par` e `marcos_intervalo_faltantes`. O ramo sem nenhuma batida apurável na vida protege exclusivamente `batida_sem_par`. `app/ponto/services/cartorio.py:1426-1434,1490,1659-1664`.
+
+Contraexemplo de código. Colaborador com uma única jornada registrada, E07/S16, ata com as duas faltas escalares, competência posteriormente entregue. Remoção das duas batidas pela regularização externa confirmada. A remoção final permite alcançar o ramo sem adesão e relavrar a célula com `_ata_nb`, perdendo a proteção específica da ata escalar. `app/chamados/services/regularizacao_ext.py:106-145`, `app/ponto/registro_batida.py:434-449`, `app/ponto/services/cartorio.py:1490-1526,1550-1556`.
+
+A ocorrência desse cenário em competência efetivamente exportada permanece [nao verificado].
+
+## Fila
+
+1. **FILA — F7c conserva T360 no motor e a releitura pode devolver T300.** Na geometria E21/S22:31/E23:31/S03, o motor conserva desconto zero. A releitura sem cauda recupera os segmentos históricos e subtrai novamente os 60 minutos da pausa. O teste fortalecido da f18 cobra exclusivamente o resultado do motor nesse caso. `app/ponto/tests/test_intervalo_regressoes_f17.py:119-132`, `app/ponto/calculador/periodo.py:772-795`.
+
+2. **FILA — Plantão.** Presença 1410, previsto 1440, atraso devido de 30 minutos. A f18 retirou essa cobrança do RED F17. O B-I27f continua cobrando os 30 minutos na releitura. É a pendência explicitamente deixada fora da volta pelo construtor. `app/ponto/tests/test_intervalo_regressoes_f17.py:108-117`, `app/ponto/tests/test_o280_bateria_da_lei.py:4327-4344`.
+
+3. **FILA — Comercial que cruza meia-noite.** O RED f19 conserva T610/HE130, com limite histórico 480. A conta diária do oráculo usa P660 e produz HE zero quando não há outra contribuição. A divergência precede a extração O73. `app/ponto/tests/test_ramo2b_motor_reds.py:82-113`, `app/ponto/motor_calculo_v2.py:3852-3880`, `app/ponto/calculador/regras.py:893-898`.
+
+4. **FILA — Dobra comercial com crédito noturno em jornada aberta.** A recomposição publica os minutos noturnos do crédito, mas o comercial recalcula a dobra sobre os portadores, e `_aplicar_he_noturna` retorna imediatamente para o portador sem saída. Na geometria do RED F15, 90 minutos noturnos creditados podem ficar com split de HE100 noturna zero quando transportados para a família comercial. A produção dessa geometria específica pelo pareador permanece [nao verificado]. `app/ponto/motor_calculo_v2.py:1148-1151,2063-2070,3144-3150,3823-3829`, `app/ponto/tests/test_intervalo_regressoes_f15.py:21-42`.
+
+5. **FILA — Falta selo específico para O73 com exatamente um marco de pausa.** A condição `hii and hfi` está preservada. Com somente `hii`, a correção de pontas internas entra. Os testes O73 e relâmpago examinados não prendem essa combinação específica. `app/ponto/motor_calculo_v2.py:1170-1183`, `app/ponto/tests/test_o73_volta_do_intervalo.py:93-122`, `app/ponto/tests/test_par_relampago_nao_se_julga.py:61-119`.
+
+6. **FILA — Esmeril ainda condicionado ao vínculo do último dia.** Três dias anteriormente cobertos, seguidos de término de vigência antes de `fim`, podem ficar sem A1/A6. O portão anterior à apuração por fatia continua exigindo vínculo em `fim`. A regressão específica da f19 por troca de vínculo na borda permanece [nao verificado]. `app/ponto/services/esmeril_espelho.py:190-214`.
+
+7. **FILA — Adiamento do cartório amplia a janela de ata velha.** O mecanismo de adiamento já existia para situações especiais de lavra. A publicação escalar introduz uma nova passagem obrigatória pela trava da empresa. O efeito transitório está demonstrado. Um dano financeiro irreversível produzido nesse intervalo permanece [nao verificado]. `app/ponto/services/cartorio.py:1055-1087,1704,2463-2488,2549-2554`.
+
+## Conferência das dez perguntas
+
+### 1. Escritores e leitores da decisão
+
+| Componente | Sítio |
+|---|---|
+| Juiz que produz decisão determinada ou conservada | `app/ponto/juiz_batida.py:225-230,393-429,1235-1278` |
+| Juiz que produz `base_financeira_main` | `app/ponto/juiz_batida.py:847-883,1251-1253,1270-1273` |
+| Motor que carrega a decisão no período | `app/ponto/motor_calculo_v2.py:2267-2311,3135` |
+| Motor que lê teto, desconto, limite e noturno | `app/ponto/motor_calculo_v2.py:1134-1163,1354,2130,2195,3874` |
+| Oráculo | `app/ponto/calculador/alimentacao.py:620-644,685-718`, `app/ponto/calculador/regras.py:868-898` |
+| Releitura | `app/ponto/calculador/periodo.py:627-641,772-810,882-885` |
+
+A referência financeira conservada foi efetivamente transportada na f18. O caso P300/T360/base360/HE0 possui cobrança dos três leitores. O multipar 12x36 P660/T650/base720/teto70/atraso30 também possui essa cobrança. `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:209-235`, `app/ponto/tests/test_intervalo_regressoes_f17.py:185-196`.
+
+A equivalência universal falha nos contraexemplos B1, B2 e nas pendências F7c e comercial noturno.
+
+### 2. O73 contra a base
+
+A extração preserva a condição do motor, incluindo o caso de exatamente um marco de pausa. A aplicação exige dois ou mais períodos, as duas bordas externas e ausência do par completo de marcos de pausa. `app/ponto/motor_calculo_v2.py:1170-1183,3291-3308`, x_2.
+
+O efeito próprio da extração no motor é neutro. O calculador passa a retirar atraso de entradas internas e antecipada de saídas internas quando os marcos comuns satisfazem a condição. `app/ponto/calculador/regras.py:269-298`.
+
+Exemplo da f19. Saída interna às 13:01:28, última saída depois das 22h, antecipada anterior limitada a 518,68 minutos. Com O73, antecipada zero. `app/ponto/tests/test_par_relampago_nao_se_julga.py:71-94`.
+
+Quantidade de dias efetivamente modificados em produção [nao verificado].
+
+### 3. Decisão conservada em `do_dia`
+
+Os acessos ao déficit, ao abatimento noturno e à base integral noturna estão protegidos pela condição `determinada`. A referência histórica é deliberadamente lida também na classe conservada. `app/ponto/calculador/regras.py:868-894,964,980`.
+
+Na conservada, a régua noturna continua vindo do CCT anteriormente utilizado pelo oráculo e pela releitura. Contudo, o déficit reservado continua sendo recalculado, dando origem ao B1. `app/ponto/calculador/alimentacao.py:503-505,689-690`, `app/ponto/calculador/periodo.py:804-809`, `app/ponto/calculador/regras.py:887-891`.
+
+### 4. Tupla de seis elementos
+
+As duas chamadas identificadas de produção passam pela projeção de sete elementos. A reconstrução da primeira tupla preserva o sétimo elemento em ambas as portas. `app/ponto/calculador/alimentacao.py:351-352,685-688`, `app/ponto/calculador/periodo.py:475-477`, `app/ponto/calculador/regras.py:988`.
+
+Ainda existe `decisao_intervalo=None` legítimo na produção do turno partido, por ausência de escrita nesse ramo. `app/ponto/motor_calculo_v2.py:263,3395-3396,3492-3498`.
+
+Outro chamador de produção que entregue seis elementos diretamente [nao verificado].
+
+### 5. Recortes do esmeril
+
+A cura da f19 separa corretamente a carga ampliada das contagens interiores.
+
+- A2/A8, A4/A5/A7/A9 e medida de órfãs continuam usando `cels` interior. `app/ponto/services/esmeril_espelho.py:122-181`.
+- Turnos continuam solicitados no miolo, pelo juiz que trabalha com a geometria necessária. `app/ponto/services/esmeril_espelho.py:129-131`, `app/ponto/turnos.py:1864-1880`.
+- Batidas do motor conservam a margem de um dia e ausências continuam solicitadas no intervalo interior. `app/ponto/services/esmeril_espelho.py:193-214`.
+- A ordem dos vínculos é a mesma por `data_inicio`. O esmeril carrega candidatos e geradoras do pad previamente, enquanto fechamento e espelho recuperam os donos da borda por `carregar_bordas_da_geometria=True`. `app/ponto/services/esmeril_espelho.py:201-214`, `app/ponto/services/fechamento.py:266-276,894,991-993`, `app/ponto/services/espelho.py:1113-1116,1224-1226`.
+
+A alimentação ampliada corrige a perda da última madrugada demonstrada pelos REDs A6. A troca integrada de vínculo exatamente na borda permanece [nao verificado].
+
+Os consumidores atingidos são o retrato individual, a lavra da frota, Cadastro x Realidade e a classificação da fila de validação. `app/api/views_mensageria.py:1810,1825`, `app/ponto/services/esmeril_espelho.py:253-292,386-435`, `app/escala/services/cadastro_realidade.py:1127-1156`, `app/chamados/services/validacao.py:1364-1378`.
+
+### 6. Ata adiada e ordem das travas
+
+O adiamento é anterior à obra. A utilização dele para a falta escalar nasce com a nova consulta em `cartorio.py:1704`. `app/ponto/services/cartorio.py:2470-2488,2549-2554`, x_2.
+
+Além da rejeição offline mencionada pelo construtor, a regularização externa confirmada fornece um caminho que remove batidas efetivas sob a trava do colaborador. `app/chamados/services/regularizacao_ext.py:106-145`, `app/ponto/registro_batida.py:434-442`, `app/ponto/signals.py:97-114,175-176`.
+
+Até o callback relavrar, a ata anterior pode absolver o destino. A migração lê o veredito e `pergunta_viva` dentro da sua transação de conferência. O teste f19 passa a garantir a ordem das travas e a precondição acusatória. `app/chamados/juizes.py:1513-1572`, `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:477-501`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:50-55,144-164`.
+
+O callback do cartório é registrado antes do recálculo mensal por evento, que também é agendado para depois do commit. Conclusão efetiva dos callbacks em produção [nao verificado]. `app/ponto/services/cartorio.py:2470-2477`, `app/ponto/services/fechamento.py:2292-2296`.
+
+### 7. Asserções antigas, REDs e mutantes
+
+**F18.** A retirada da cobrança de atraso30 do plantão é um afrouxamento identificável. F7c recebeu geometria mais específica e cobrança do par externo, do gozo e da classe reservada. A montagem temporal passou a exigir ausência inicial das perguntas. Os hunks O280 apresentados alteram a fundamentação textual das contas, preservando as asserções numéricas. `app/ponto/tests/test_intervalo_regressoes_f17.py:108-132,248-271`, `app/ponto/tests/test_o280_bateria_da_lei.py:5217-5222,5258,5286`, x_6.
+
+**F19.** As montagens comercial e de migração preservam as antigas cobranças finais, acrescentando identidade, alimentação e precondições. `app/ponto/tests/test_ramo2b_motor_reds.py:82-113`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:144-164`.
+
+O novo relâmpago testa corretamente a fronteira temporal. Com 361 segundos, teto aritmético de aproximadamente 512,66 minutos permite cobrar os 20 minutos de antecipada externa. Com 360 segundos, a guarda zera a pontualidade. A geometria original acima do teto fica como controle O73. `app/ponto/tests/test_par_relampago_nao_se_julga.py:85-119`, `app/ponto/motor_calculo_v2.py:1284-1295,1354-1378`.
+
+| Mutante | Avaliação do motivo esperado |
+|---|---|
+| M1 | Perda da testemunha da fatia. `app/ponto/tests/test_esmeril_espelho.py:143-152` |
+| M2 | Contagem indevida de duas órfãs do pad. `app/ponto/tests/test_esmeril_espelho.py:231-244` |
+| M3 | Omissão detectada direta e transitivamente. `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:268-285` |
+| M4 | Ata escalar indisponível antes da migração. `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:150-158` |
+| M5 | 361 segundos indevidamente absolvidos. `app/ponto/tests/test_par_relampago_nao_se_julga.py:104-110` |
+| M6 | Perda da guarda temporal. `app/ponto/tests/test_par_relampago_nao_se_julga.py:61-69,96-102,112-119` |
+| M7 | Retorno da cobrança interna O73. `app/ponto/tests/test_par_relampago_nao_se_julga.py:85-94` |
+| M8 | Falha da montagem sem identidade. `app/ponto/tests/test_ramo2b_motor_reds.py:91-108`, `app/ponto/juiz_batida.py:864-880` |
+
+O x_5 fornecido registra controle verde, RED vermelho e morte dos oito mutantes. As pilhas e as asserções exatas que falharam permanecem [nao verificado]. M8 demonstra uma falha de montagem, enquanto a produção fornece vínculos ORM. A geometria invertida do relâmpago é uma entrada defensiva sintética. `app/ponto/tests/test_par_relampago_nao_se_julga.py:47-51,112-119`.
+
+O x_9 não está presente no trecho fornecido. Certificação dos mutantes da f18 [nao verificado].
+
+### 8. Censo S3
+
+A classificação do esmeril como vigia fora da lavratura monetária segue fundamentada. Ele usa HE e pontualidade como magnitude das anomalias. A leitura financeira de escala certa consulta somente A2/A8 e retorna antes da chamada ao motor. `app/ponto/services/esmeril_espelho.py:132-136,219-241`, `app/escala/services/escala_certa.py:42`.
+
+O censo agora reconhece `apurar_por_fatia` e seus apelidos. `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:147-184,268-276`.
+
+### 9. Quatro invariantes
+
+- **Juiz único.** A decisão financeira das famílias contínuas passa por `periodos_do_dia`. A derivação paralela do turno partido permanece, assim como a revaloração conservada dos leitores. `app/ponto/motor_calculo_v2.py:2267-2311,3492-3498`, `app/ponto/calculador/regras.py:887-898`.
+- **Sem default fora do juiz ou data civil.** A degradação histórica por data civil continua presente. O contexto novo distingue `_dia_intervalo` de `dia_pago`, mas a conservação pode valorizar o dia pago mesmo quando falta dia julgado. `app/ponto/motor_calculo_v2.py:2898,2986-3000`, `app/ponto/juiz_batida.py:847-857,1003-1006,1270-1273`.
+- **Indenização pela flag.** Na duração B1 e na pausa fixa B1 determinada, o desconto com déficit zero corresponde ao aval posterior de marca sem trilha. Nas classes conservadas a referência histórica calcula déficit independentemente da flag. A indenização por gozo batido insuficiente tem regra própria no complemento L-031. `app/ponto/juiz_batida.py:258-273,315-338,352-390,886-915`, `app/docs/LEIS.md:79-82`.
+- **DIFF e opus final.** Continuam obrigatórios pelo aval de 10/12. A guarda financeira examinada protege empresas exportadas na competência cadastrada, atualmente 09/2026. A lacuna da ata entregue está em B5. Movimento efetivo de competência exportada, DIFF integral e opus final [nao verificado]. `app/docs/PROMPTS.md:3700`, `app/ponto/services/fechamento.py:39-55,1932-1944`.
+
+### 10. Órfãos e derivações paralelas remanescentes
+
+Os principais remanescentes comprovados estão em `marcos_apagados`, no cálculo agregado da intra do oráculo, no limite comercial por marcos, na releitura das classes conservadas e no ramo histórico do turno partido. `app/ponto/services/lastro.py:120-147`, `app/ponto/calculador/regras.py:887-898`, `app/ponto/motor_calculo_v2.py:3866-3880,3492-3498`, `app/ponto/calculador/periodo.py:772-797`.
+
+O placar f19 resolve os vermelhos selecionados, mas os cinco bloqueios acima impedem o aval da obra inteira.
+
+**Parecer entregue somente por leitura.** Execução de testes, consulta ao banco, acesso a logs e certificação independente do resultado fornecido [nao verificado]. [nao verificado]
 
 ## 19/12 14:07 · sessao 01dc753f6833 · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -2882,100 +3076,4 @@ Existe divergência documental com a referência à comp 11 exportada em CORTES.
 
 **Conclusão:** o inventário de 14 pares HJ-026 está confirmado, os 2404 minutos são reproduzíveis e os 472 minutos de col988 pertencem à medição anterior da candidata. A rubrica devida após a cura e a entrega efetiva da lista nominal ao DP são [nao verificado]. (x_1_destinos.txt:25-48,100-103,108; RELATO.md:51,60; CORTES.md:835-839)
 
-## 19/12 13:00 · sessao 29f4c573ed3e · ABONO-LE-O-CATALOGO · sonda · origem=Code
-
-RESUMO: vermelho | bloqueia 1 | proximo: corrigir a medição da v6 e encaminhar a ausência inválida ao DP | onde: sonda/anexos:446
-
-Referências à saída numeradas a partir de `sonda_leitura`, inclusive linhas em branco. O contrato anexado tem numeração própria.
-
-## 1. Competências sem TXT vigente
-
-Universo de **3.574 ausências distintas e 460 colaboradores**. Das 24.043 competências, 23.986 estão sem ausência. (sonda/anexos:26-28)
-
-Cada par abaixo representa ausências/colaboradores.
-
-| Competência | Estado | A | B | C | União | Saída |
-|---|---|---:|---:|---:|---:|---|
-| 2026-06 | Aguardando decisão | 1/1 | 0/0 | 1/1 | 1/1 | :160-174 |
-| 2026-06 | Aprovada | 0/0 | 0/0 | 0/0 | 0/0 | :160-174 |
-| 2026-06 | Rejeitada e demais | 0/0 | 0/0 | 0/0 | 0/0 | :160-174 |
-| 0026-03, 0026-10 a 12 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :34-60 |
-| 0206-07 a 08 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :62-74 |
-| 2020-11 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :76-81 |
-| 2025-07 a 12 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :83-123 |
-| 2026-01 a 05 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :125-158 |
-| 2026-07 a 08 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :176-188 |
-| 2026-10 a 12 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :190-209 |
-| 2027-01 a 2029-09 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :211-440 |
-| **Total distinto** | **Todos** | **1/1** | **0/0** | **1/1** | **1/1** | :29-32 |
-
-A mesma ausência de tipo `obito` pertence a A e C. Nenhuma ausência inválida aprovada foi encontrada nesse escopo. (sonda/anexos:160-174)
-
-## 2. Competências entregues alcançadas pela v6
-
-| Medida | Resultado |
-|---|---:|
-| Janelas entregues no universo | 7 |
-| Janelas selecionadas pelo quadro E | 0 |
-| Competências selecionadas | 0 |
-| Células efetivamente alcançadas pela v6 | [nao verificado] |
-| Colaboradores efetivamente alcançados pela v6 | [nao verificado] |
-| Acervo inválido efetivamente alcançado pela v6 | [nao verificado] |
-
-O quadro E consultou a versão **5**. Os quatro quadros de entregues ficaram com universo vazio. As 159.579 células informadas pertencem ao acervo geral. (sonda/anexos:446,454-460)
-
-A cópia declara somente versões até a v5. `versao_para` devolve a maior versão declarada aplicável à competência. O contrato prevê acrescentar a v6 com horizonte 2026-11. (app/ponto/services/cartorio.py:161-164,284-303; x_1_contrato_a8.md:46)
-
-## 3. SUPRIME ativo com flag parcial
-
-Dos 27 tipos lidos, 26 ativos, **zero tipos encontrados**. Nenhum código ou ausência vinculada a essa combinação. (sonda/anexos:442-443)
-
-## 4. Condição do pouso [nao verificado]
-
-**Liberação não demonstrada.** A condição expressa na seção 6 manda corrigir o acervo inválido alcançável pela v6 e repetir a sonda. (x_1_contrato_a8.md:338)
-
-A ausência encontrada em 2026-06 antecede o horizonte previsto da v6. A sua inclusão na lista de correção do DP está sustentada. O impedimento de liberar o pouso é a falta da medida válida das entregues alcançadas pela v6. (sonda/anexos:160-174,446; x_1_contrato_a8.md:46,334,338) [nao verificado]
-
-### Lista do DP
-
-| Tipo | Competência | Aprovadas | Aguardando decisão | Rejeitadas | Total | Colaboradores |
-|---|---|---:|---:|---:|---:|---:|
-| `obito` | 2026-06 | 0 | 1 | 0 | 1 | 1 |
-
-Fonte: son­da/anexos:160-174.
-
-O DP deve corrigir o registro pela porta `editar_ausencia_registro`. A API reconhece `obito` como código legado e o converte em `licenca_luto`. A validade desse destino no cadastro atual de produção é [nao verificado]. (app/api/views.py:1740-1743; app/ponto/services/ausencia.py:767-817)
-
-Caso o DP confirme que `obito` deve existir como tipo próprio, cabe regularizar seu cadastro pela porta `gravar_tipo_ausencia`. Sua inexistência ou inativação específica é [nao verificado]. (sonda/anexos:161-169; app/ponto/services/ausencia.py:1987-2000)
-
-## 5. Coerência da saída
-
-- 57 competências com ausência + 23.986 omitidas = 24.043. Confere. (sonda/anexos:26,34-440)
-- A distribuição anual das ausências soma 5.736. A das células soma 159.579. Confere. (sonda/anexos:5,8,14-16)
-- A soma das ausências por competência é 3.978, enquanto o total distinto é 3.574. A sobreposição entre competências permite essa diferença. (sonda/anexos:28,34-440; app/ponto/turnos.py:2922-2936)
-- A união de A e C contém uma única ausência. Confere. (sonda/anexos:29-32,160-174)
-- **Defeito de universo no quadro E:** versão consultada 5, com zero janelas selecionadas para medir a v6. (sonda/anexos:446,454)
-
-## 6. Anos anômalos
-
-| Campo | Ano 0026 | Ano 0206 | Total |
-|---|---:|---:|---:|
-| `Ausencia.data` | 3 | 1 | 4 |
-| `Ausencia.data_fim` | 3 | 1 | 4 |
-| `CelulaDia.data` | 0 | 0 | 0 |
-
-Fonte: sonda/anexos:14-16.
-
-São oito valores anômalos distribuídos entre os dois campos de ausência. O número distinto de registros na união desses campos é [nao verificado].
-
-**Portas de entrada identificadas:**
-
-- Lançamento administrativo interpreta a data com `fromisoformat` e chama `criar_ausencia`. (app/ponto/views.py:2610,2637)
-- PWA e API aceitam datas pelo mesmo formato. (app/ponto/views.py:2748-2772; app/api/views.py:1768-1792)
-- Edição administrativa aceita a data e encaminha ao escritor. (app/ponto/views.py:3032-3053)
-
-Os campos são `DateField` sem limite explícito de ano. Os escritores derivam `data_fim` e persistem as datas sem guarda de ano razoável. (app/ponto/models.py:755-759,903-917; app/ponto/services/ausencia.py:245-257,676,706,783-817)
-
-A porta efetivamente utilizada pelos registros anômalos em produção é [nao verificado].
-
-_5029 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5030 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
