@@ -578,6 +578,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 20:39 colhido SEM-TRANSBORDO-VM-V4-pre r.rc (20:38 rc=0): verde, 0 divergencias; nada registrado, espera o aval
 - 20:39 colhido REABRIR-QUESTIONARIO-DESTRUTIVO volta_rq1/r.rc (20:38 rc=1): 20952 testes, 1 vermelho, test_TETO_do_modal_prod_like (3045 contra teto 1238); causa em leitura
 - 20:39 PIRAMIDE-DOS-JUIZES: controle da previa com 2 erros da montagem so de leitura (testes que regravam MAPA.md e ARQUITETURA.mmd); controle refeito com docs gravavel
+- 20:40 colhido REABRIR-QUESTIONARIO-DESTRUTIVO verif_rq1/r.rc (20:39 rc=3): nao abriu, porque a volta teve vermelho. Causa: a etiqueta do anuncio no modal rele as 330 perguntas em instancias novas e perde o memo de pergunta_viva. O teto fica em 1238
+- 20:40 DESPACHO REABRIR-QUESTIONARIO-DESTRUTIVO: cura do teto do modal (construtor_rq2) -> Codex
+- 20:41 superado APP-MENSAGENS-MSG-0 verif_d2/r.rc (20:40 rc=3): a volta_d2 teve 1 vermelho de teste, corrigido na d3
+- 20:41 colhido APP-MENSAGENS-MSG-0 recorte_d2/r.rc (20:40 rc=0): controle verde, RED vermelho e 8 de 8 mutantes mortos; volta_d3 verde (20954 testes) e verif_d3 no ar
+- 20:42 colhido VINCULO-DE-HOJE-FORA-DO-CENSO recorte_fd1/r.rc (20:41 rc=0): controle verde, RED vermelho e mutantes mortos 20:41:10
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
 - 20:26 colhido HAIKU-INSUMO-WKGOV-V2-pre r.rc (20:24 rc=0): texto corrigido verde, 0 divergencias; nada registrado, espera o aval
 - 20:26 colhido PIRAMIDE-DOS-JUIZES construtor_p3a/r.rc (20:24 rc=0): guarda entregue, 3 arquivos, 101 de 103 perguntas classificadas, 26 arestas, passivo 3 (FE05, HL31, status_do_dia_lavrado); testes ainda nao rodados
