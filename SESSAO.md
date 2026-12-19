@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 14:43:37.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (23.7 MB). Acoes na janela: **341**.
+**Medido em 19/12/2026 14:49:39.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (23.7 MB). Acoes na janela: **342**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 14:46:07 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py 2>/dev/null; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s" 2>/dev/null; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r =  ...` |
 | 14:41:01 | Bash | Registra o recorte da ABONO e volta à espera única | `cd /home/ronald/saas-hasner; python3 -I - "$(date +%H:%M)" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; t=open(p).read(); a='e o verificador abre sozinho com ele verde\n'; assert t.count(a)==1; i=t.index(a)+len(a) t=t[:i]+f"- {h} colhido ABONO-LE-O-CATALOGO recorte_a8g/r.rc (14:40 rc=0): controle verde em 274 testes, 2 RED vermelhos e 13 mutantes mortos; verificador aberto em cadeia\n ...` |
 | 14:40:35 | Bash | Corrige o M15, registra a volta da ABONO e espera | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-competencia-paga-um-juiz-142600; P=$PWD/logs/COMPETENCIA-PAGA-UM-JUIZ/recorte_k1/mut/M15.patch sed -i -E 's#^--- a/(.*)$#diff --git a/\1 b/\1\n--- a/\1#' $P; git -C $W apply --check --recount --unidiff-zero $P && echo M15 aplica grep -lc '^--- a/' logs/*/recorte_{g1,dna1,s1,k1}/mut/*.patch 2>/dev/null \| while read f; do [ $(grep -c '^--- a/' $f ...` |
 | 14:40:06 | Bash | Refaz o mutante M15 e volta à espera única | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-competencia-paga-um-juiz-142600; P=$PWD/logs/COMPETENCIA-PAGA-UM-JUIZ/recorte_k1/mut/M15.patch python3 -I - $W $P <<'EOF' import sys,difflib w,p=sys.argv[1:]; out='' for f in ('app/folha/models.py','app/folha/migrations/0014_competenciapagaforadosistema.py'): t=open(f'{w}/{f}').read(); k=t.index('folha_competencia_paga_ativa_unica'); i=t.rfind(" ...` |
