@@ -1,7 +1,219 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:38** · publicado em **18/12/2026 23:38** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:55** · publicado em **18/12/2026 23:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:55 · sessao 794488ff23e5 · BO-ROTULO-TERCEIRO-VOCABULARIO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 9 | proximo: devolver ao construtor na mesma obra | onde: app/folha/retrato_folha.py:1201
+
+A volta cura os quatro contraexemplos específicos de x_10, mas ainda apresenta três falhas de contrato nos leitores. Os produtores dos estados descritos abaixo existem no código. A ocorrência nominal desses novos contraexemplos em produção está [nao verificado].
+
+## BLOQUEIA
+
+### B1 — O resumo ainda confunde indisponibilidade da ação com falta de permissão
+
+A cura de `sem_acesso` chegou à retenção individual. O resumo da gaveta continua usando outro critério.
+
+**Contraexemplo:** um editor autorizado consulta o Retrato que publicou Plano de Folgas. Depois da correção cadastral, o C19 deixa de oferecer aquela ação. A consulta dos destinos vigentes devolve uma lista vazia. O resumo acrescenta «Sem acesso à tela da ação», apesar de o editor possuir a permissão devida.
+
+A porta normal de correção cadastral permite produzir essa sequência. `app/escala/views_plano_folgas.py:162-176`, `app/folha/portas_retencao.py:297-304`, `app/folha/retrato_folha.py:1196-1202`
+
+O detalhe distingue a ausência de destino pelo estado devolvido pelo C19. O resumo decide pela ausência do botão. `app/folha/retrato_folha.py:1103-1110`
+
+**BLOQUEIA pelo contrato de apresentação e autorização.** O selo novo verifica `sem_acesso` na publicação individual e sua ausência na fotografia, deixando esse caminho do resumo escapar. `app/folha/tests/test_dono_cadastral_do_dia.py:261-300`
+
+### B2 — A terceira competência aberta pode conservar uma A11 falsa indefinidamente
+
+**Contraexemplo:** em dezembro, a competência 10 permanece aberta e contém aviso cadastral publicado em outubro. O administrador cadastra a folga daquele vínculo e mês. O defeito deixa de existir pela autoridade vigente. A lista continua lendo o aviso gravado. [nao verificado]
+
+- A correção normal grava a folga e promove o rejulgamento cadastral. `app/escala/views_plano_folgas.py:162-176`, `app/escala/folgas.py:344-349,369-375,387-396`
+- A relavra automática do Retrato visita somente a competência anterior e a atual. `app/folha/retrato_folha.py:1487-1502`, `app/folha/management/commands/lavrar_retrato_folha.py:60-79`
+- O leitor novo alcança fotografias mais antigas e aceita o aviso gravado sem conferir seu defeito atual. `app/escala/services/cadastro_realidade.py:659-683`
+- Se a A11 estiver isolada, o desempate encerra a iteração antes de consultar o juiz atual. `app/escala/services/cadastro_realidade.py:1309-1318`
+
+Assim, mesmo após sucessivas relavras automáticas, a lista pode continuar mandando cadastrar uma folga cadastrada. A assinatura também alimenta `dias_na_lista` como CADASTRO. `app/escala/services/cadastro_realidade.py:678-681,1376-1383`
+
+**BLOQUEIA pela L-099 e pelo caso obrigatório de encerramento do aviso após a correção do defeito.** O aumento do universo de leitura introduziu um consumo permanente de fotografias fora do universo de atualização automática. `app/docs/LEIS.md:124`, `app/escala/models.py:1388-1397`
+
+### B3 — Competência atual entregue esconde a anterior aberta
+
+**Contraexemplo:** competência 12 entregue por K6, competência 11 ainda aberta, com aviso publicado no Retrato. [nao verificado]
+
+O Esmeril começa na atual inclusive quando entregue e retrocede à anterior aberta. Já o leitor das A11 datadas interrompe a caminhada antes de entregar qualquer janela. Portanto, a A11 da competência 11 desaparece. `app/ponto/services/esmeril_espelho.py:47-54,70-78`, `app/escala/services/cadastro_realidade.py:663-669`
+
+A porta de exportação recebe empresa, mês e ano escolhidos e registra o TXT daquela competência. A entrega é julgada por tripla, sem depender da entrega das competências anteriores. `app/folha/views.py:112-136,277-281`, `app/folha/export.py:693-706`
+
+**BLOQUEIA pela cobertura obrigatória das competências abertas.** O selo de três competências cobre a entrega intermediária, deixando escapar a entrega da atual. `app/folha/tests/test_dono_cadastral_do_dia.py:552-571`
+
+A existência dessa configuração de entregas na frota fornecida está [nao verificado].
+
+## FILA
+
+| Achado | Contraexemplo e fundamento |
+|---|---|
+| F1 — Fotografia ausente | Sem fotografia ou sem aviso conhecido, a lista fica calada quanto à A11 datada. Uma exceção no novo leitor pode derrubar a lista inteira. `app/escala/services/cadastro_realidade.py:659-669,1093-1097` |
+| F2 — C11 e A11 simultâneas | Um dia do beco pode apresentar as duas assinaturas. O consumidor deduplica o par, mas a tela conserva ambas. A combinação sem mocks está [nao verificado]. `app/escala/services/cadastro_realidade.py:598-608,1376-1383` |
+| F3 — União de linhas | A união concatena datas e tarefas, conservando `dias` e `saldo` de uma das partes. `app/folha/retrato_folha.py:1040-1048` |
+| F4 — Permissão da lista admin | O leitor autorizado a consultar Cadastro x Realidade pode receber oferta do Plano sem permissão para editá-lo. A guarda do POST permanece válida. Saldo já destinado ao Esmeril em x_2. `app/escala/views.py:758-766`, `app/escala/views_plano_folgas.py:25-32,132-135` |
+| F5 — Entrega parcial | Havendo TXT vigente com colaborador retido fora dele, K6 exclui a competência inteira. Saldo reconhecido em x_2. `app/folha/views.py:228-238`, `app/folha/export.py:700-706`, `app/ponto/services/esmeril_espelho.py:50-51` |
+| F6 — Destino da A11 agregada | A lavra mede o EC de ontem. Se hoje começa outro vínculo, a agregada preservada continua oferecendo o posto e mês de hoje. O selo verifica a existência das duas assinaturas, sem verificar o destino da agregada. Deficiência da oferta preexistente. `app/escala/services/cadastro_realidade.py:873-874,1215-1228`, `app/folha/tests/test_dono_cadastral_do_dia.py:476-482` |
+| F7 — Legenda HTML desatualizada | O PDF foi corrigido, mas o HTML continua descrevendo as assinaturas A como retrato da vigia. A A11 datada agora nasce também do Retrato da Folha. `app/templates/escala/cadastro_x_realidade.html:18`, `app/escala/services/cadastro_realidade.py:677-681,1420-1421` |
+| F8 — Leitor da validação | O bloco «assinaturas no cadastro x realidade» continua lendo apenas o `por_colab` da lavra. Pode omitir uma A11 existente somente na nova lista datada. `app/chamados/services/validacao.py:1364-1375` |
+| F9 — Custo da retenção agregada | A consulta do defeito mensal passou a ocorrer também quando `com_motivos_por_dia=False`. Há cache por vínculo/mês, mas cada chave consulta `FolgaDia`. Custo efetivo de frota [nao verificado]. `app/folha/fora_da_folha.py:221-227,257-258`, `app/folha/portas_retencao.py:348-352`, `app/escala/models.py:1393-1397` |
+
+## X_10 — bloqueios anteriores, um a um
+
+| Bloqueio | Veredicto nesta volta |
+|---|---|
+| B1 — Retenção individual comunica ação errada | **Curado.** Distingue ausência de destino e falta de permissão, conserva o fio e devolve o aviso. `app/folha/portas_retencao.py:353-358`, `app/folha/fora_da_folha.py:355-365` |
+| B2 — Supressão indevida da agregada | **Curado quanto à supressão.** Exige identidade do vínculo e mês medidos. Permanece F6 quanto ao destino da agregada. `app/escala/services/cadastro_realidade.py:1126-1133,1215-1228` |
+| B3 — Universo de apenas duas competências | **Curado para a terceira competência aberta consecutiva.** A ampliação apresenta os novos bloqueios B2 e B3 deste laudo. `app/escala/services/cadastro_realidade.py:659-669` |
+| B4 — Ordem cadastral falsa após desempate | **Curado no contraexemplo original.** Resposta BATIDA ou ESTRUTURA elimina a A11 datada. Resposta `None` conserva o aviso. `app/escala/services/cadastro_realidade.py:1336-1345` |
+
+Os sete bloqueios históricos reproduzidos dentro de x_10 ficam assim.
+
+| Bloqueio histórico | Resultado |
+|---|---|
+| Segundo juiz do fio | Curado no escritor. `app/folha/portas_retencao.py:383-407` |
+| Data escondida | Curado no HTML e PDF da lista. `app/templates/escala/cadastro_x_realidade.html:31`, `app/escala/services/cadastro_realidade.py:1436-1444` |
+| C14 consulta dia errado | Curado. A presença da C14 obriga o ramo que deriva `dia` da chave da iteração. `app/escala/services/cadastro_realidade.py:1311-1339` |
+| Fotografia vence juiz atual | Curado na discordância da F6. A fotografia isolada apresenta B2 deste laudo. `app/escala/services/cadastro_realidade.py:1312-1343` |
+| Relavra de entregue | Descartado como bloqueio pela decisão x_2, conforme a natureza da projeção. `app/folha/models.py:284-305` |
+| Substituição da ação de outra causa | Curado. A prioridade da ausência parcial permanece. `app/folha/portas_retencao.py:14-17,383-403` |
+| Ausência de publicação | Curado para avisos plurais existentes no universo percorrido. Permanece B3 deste laudo. `app/folha/portas_retencao.py:411-417`, `app/escala/services/cadastro_realidade.py:663-681` |
+
+## 1. UM DONO
+
+O resultado esperado para os dois dias da medida fornecida é:
+
+| Dia | Resumo e detalhe da Folha | Lista admin |
+|---|---|---|
+| 13/12 | Admin · Validar no fio · aviso cadastral | A11 · CADASTRO · 13/12 |
+| 16/12 | Colab · Responder no app · aviso cadastral | A11 · CADASTRO · 16/12 |
+
+Fundamento em `x_4_medida.txt:4`, `app/folha/retrato_folha.py:580-600,1121-1127,1192-1206`. Resultado efetivo após o pouso [nao verificado].
+
+- **Escritor:** preserva fio e verbo recebidos do C19. O aviso cadastral é publicado separadamente. `app/folha/portas_retencao.py:369-407`
+- **Resumo e detalhe:** compartilham os rótulos da publicação, com o defeito de autorização B1. `app/folha/retrato_folha.py:1121-1127,1192-1206`
+- **PDF e Raio-X da Folha:** exibem o LED com os donos agregados e suas contagens. A ação operacional individual de cada data não integra essas apresentações. `app/folha/views_retrato.py:440-459,535-542`
+- **Retenção individual:** o fio colab sem endereço administrativo conserva a indicação de responder à pergunta. `app/folha/fora_da_folha.py:47-57,355-365`
+
+O Vigia continua dando precedência à porta do C19. A classificação cadastral da lista atua nos dias sem porta. `app/chamados/services/vigia_fio.py:644-667`
+
+## 2. SEMÂNTICA
+
+| Campo | Escritor, significado e leitores |
+|---|---|
+| `dono` da linha | Fio agregado da pessoa, escrito em `montar_linhas`. Consumido por `fio_da_linha`, baldes e LED. `app/folha/retrato_folha.py:478-491,1331-1353` |
+| `fio`, `dono` da tarefa | Saída operacional C19 e balde correspondente. Consumidos pela agregação, apresentação diária e retenção individual. `app/folha/portas_retencao.py:383-403`, `app/folha/fora_da_folha.py:263-289` |
+| `acao` | Verbo, rota, ausência e, quando aplicável, turno e alvo. Consumido pela gaveta para consultar o destino vigente. `app/folha/portas_retencao.py:149-153,247-267,397-403` |
+| `enderecos` | Ofertas estruturadas, enriquecidas com EC/posto quando há Plano de Folgas. `app/chamados/services/tarefa_do_dia.py:925-950`, `app/folha/portas_retencao.py:390-403` |
+| `destinos` | Referências resumidas tela/id, mantidas para o acervo. `app/folha/portas_retencao.py:394-403` |
+| `aviso_cadastral` | Classificação L-099, data, vínculo, posto e texto. Consumido pela Folha e pela A11 datada. `app/folha/portas_retencao.py:369-381,411-417`, `app/escala/services/cadastro_realidade.py:668-681` |
+| `avisos_cadastrais` | Projeção plural do aviso diário, também aceita no formato legado. `app/folha/retrato_folha.py:1272-1276,1365-1366` |
+| `tarefas_retencao` | Acervo das publicações diárias e bloqueios do export. `app/folha/retrato_folha.py:1332-1355` |
+
+A data do aviso é a da célula retida. O Plano usa o mês civil dessa data. `dia_do_turno` é transportado separadamente para localizar a operação quando necessário. `app/folha/export.py:1373-1374`, `app/folha/portas_retencao.py:149-153,369-378`, `app/escala/services/cadastro_realidade.py:865-869`
+
+Os dois vocabulários de dono mantêm significado próprio. `app/folha/portas_retencao.py:374-384`
+
+## 3. FOTO
+
+| Caso | Comportamento |
+|---|---|
+| Fotografia antiga com aviso plural | Recupera o aviso. Na ausência do EC gravado, consulta o vínculo histórico em lote. `app/folha/portas_retencao.py:411-417`, `app/escala/services/cadastro_realidade.py:671-681` |
+| Fotografia anterior aos avisos e tarefas | Conserva o fio agregado e os mecanismos legados. `app/folha/retrato_folha.py:478-491,1096-1099,1141-1143` |
+| Linha mista | Exibe a distribuição de datas por dono. Cor e filtro continuam pertencendo ao balde agregado da pessoa. `app/folha/retrato_folha.py:603-629,660-664` |
+| União | Concatena publicações e agrega o fio das partes. Permanece F3. `app/folha/retrato_folha.py:1037-1048` |
+| DP sem edição de escala | Retira o link do Plano. `app/colaboradores/views.py:1003-1006`, `app/folha/retrato_folha.py:1133-1137` |
+| Usuário sem permissão de Retrato | A consulta retorna um queryset vazio. `app/colaboradores/views.py:981-991` |
+| Colaborador sem vínculo | Não publica o aviso de folga indefinida. O C19 pode publicar a ação de vínculo. `app/folha/portas_retencao.py:18-20,346-352`, `app/chamados/services/tarefa_do_dia.py:778-784` |
+
+A lista A11 independe dos `enderecos` operacionais. Se faltar o vínculo recuperável, apresenta «Sem vínculo publicado para o dia». `app/escala/services/cadastro_realidade.py:673-681,865-872`
+
+## 4. LISTA
+
+**C15 saiu inteira desta funcionalidade.** A assinatura nova utiliza A11 no produtor, no registro do juiz e na apresentação. A ocorrência `MatrizC15Test` pertence a outro selo. `app/escala/services/cadastro_realidade.py:677-681,1279`, `app/folha/tests/test_os6_fio_unico_sem_banco.py:200`
+
+A medida fornecida contém 500 dias com aviso, dos quais 401 pertencem a pessoas já presentes pela A11 agregada. Isso não demonstra identidade de vínculo e mês entre as assinaturas. Cobertura efetiva dos 500 dias após o pouso [nao verificado]. `x_4_medida.txt:1-3`, `app/escala/services/cadastro_realidade.py:1217-1222`
+
+O desempate F6 volta ao juiz atual ou reaproveita a resposta atual da C11. A C14 usa a data da própria iteração. `app/escala/services/cadastro_realidade.py:1319-1343`
+
+**Consumidores de `dias_na_lista`:**
+
+- **Reatamento:** conserva seu universo próprio, consultando diretamente o produtor C11 e exigindo pai LIMBO na fila. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:51-72`
+- **Alarme:** uma A11 datada pode retirar um dia sem porta do fio morto e encaminhá-lo para `fio_do_admin`. A A11 obsoleta do bloqueio B2 também pode provocar essa retirada indevida. `app/chamados/services/vigia_fio.py:196-208,268-279`
+- **Disputa/backfill:** o comando seleciona dias classificados como `sem_porta`. A inclusão na lista pode retirar candidatos. A execução do comando é sob ordem. `app/chamados/management/commands/backfill_fio_morto_e4b.py:79-82,539`, `app/config/crons.py:888-889`
+
+A exclusão usa corretamente K6 por empresa e competência. O defeito está na caminhada quando a atual já foi entregue, conforme B3. `app/folha/export.py:693-706`, `app/ponto/services/esmeril_espelho.py:47-54`
+
+## 5. DINHEIRO
+
+**Nenhuma mudança direta de minuto, fechamento ou conteúdo do TXT foi identificada.**
+
+1. A geração do TXT obtém a apuração em somente leitura e chama `classificar_export`. `app/folha/views.py:182-188`
+2. A classificação consulta o retentor vigente, que lê as células julgadas. `app/folha/export.py:1096-1101,1356-1392`
+3. A publicação cadastral é posterior à classificação e à obtenção dos dias retidos. `app/folha/fora_da_folha.py:150-169,218-258`
+4. As rubricas do TXT continuam saindo dos fechamentos e da seleção de entrada. `app/folha/export.py:826-850`
+5. O cron do Retrato chama o lavrador, cujo escritor atualiza `RetratoFolha.linhas` e `lavrado_em`. `app/config/crons.py:1774-1776`, `app/folha/management/commands/lavrar_retrato_folha.py:65-79`
+
+A medição monetária de escala certa consulta `assinaturas_do_colab` diretamente. A nova identidade da A11 somente é registrada quando o chamador fornece o dicionário `medida`. `app/escala/services/escala_certa.py:42`, `app/ponto/services/esmeril_espelho.py:115-119`
+
+Igualdade de minutos e hashes da frota em produção [nao verificado].
+
+## 6. LEIS
+
+A **L-129 permanece vigente**. A precedência do colaborador com pergunta exigível continua dentro do C19. `app/docs/LEIS.md:151`, `app/chamados/services/tarefa_do_dia.py:814-847`
+
+A **L-099** continua atribuindo ao CADASTRO o defeito de folga, inclusive antes da paridade das batidas. A inconsistência remanescente está no consumo da fotografia descrito em B2. `app/docs/LEIS.md:124`, `app/ponto/management/commands/e6_oraculo.py:98-110`
+
+O predicado da **C11** mantém célula indefinida, pergunta viva sem porta, defeito mensal e condições de âncora terminal ou M1. `app/escala/services/cadastro_realidade.py:538-609`
+
+A F6 conserva sua autoridade. O caso de A11 isolada fica fora da consulta de desempate. `app/docs/PROMPTS.md:1858`, `app/escala/services/cadastro_realidade.py:1312-1336`
+
+## 7. SELO
+
+O recibo fornecido em `x_9_red_mutantes.txt:1-8` registra controle de 263 testes verdes e morte dos seis mutantes B1–B4, D1 e D2. [nao verificado]
+
+Os testes mordem comportamento e dados, incluindo preservação do fio, autorização, vínculo histórico, cardinalidade e consulta ao juiz. Também conferem texto e links no HTML e PDF. `app/folha/tests/test_dono_cadastral_do_dia.py:216-300,422-464,573-614`
+
+**Limites da certificação:**
+
+- A fixture da disputa respondida inclui o chamado-container, produzido normalmente pela emissão de disputa. Porém, força veredito, DNA, ata e protestos mediante atualização direta. Reprodução integral pelos escritores naturais [nao verificado]. `app/chamados/services/disputa_emissao.py:602-628`, `app/folha/tests/test_dono_cadastral_do_dia.py:87-116`
+- O selo B2 verifica cardinalidade das assinaturas, deixando escapar o destino da agregada em F6. `app/folha/tests/test_dono_cadastral_do_dia.py:476-482`
+- O selo B3 cria fotografias diretamente e não cobre a correção cadastral seguida das relavras automáticas. `app/folha/tests/test_dono_cadastral_do_dia.py:552-571`
+- A combinação C11 usa oferta DP artificialmente suprimida. Reprodução equivalente sem mock [nao verificado]. `app/folha/tests/test_dono_cadastral_do_dia.py:679-702`
+
+**Os 13 vermelhos da volta h:** os três motivos de reprovação estão removidos na fonte atual. Desapareceram a derivação pelo carimbo, o `except-pass` e os imports diretos das ofertas pela retenção individual. `app/escala/services/cadastro_realidade.py:1126-1133`, `app/folha/fora_da_folha.py:352-365`
+
+A execução integral dos selos sobre f4j está [nao verificado]. A captura das variáveis do laço está presente na cópia. `app/folha/tests/test_dono_cadastral_do_dia.py:283-284`
+
+## 9. LAVRA DO ESMERIL
+
+Os dois campos são justificáveis como testemunhas necessárias para a supressão segura da A11 agregada.
+
+- `medido_ate` identifica o fim efetivamente medido, independente do instante de gravação.
+- `ecs_a11` identifica o vínculo que efetivamente produziu a assinatura, inclusive sem células.
+
+Ambos provêm da medição existente. `app/ponto/services/esmeril_espelho.py:115-119,250-283`
+
+O escritor continua sendo `lavrar` → `gravar_lavra`, com o snapshot como autoridade. `app/ponto/services/esmeril_espelho.py:348-382`
+
+### Censo dos leitores de `ler_lavra`
+
+| Leitor | Lavra antiga sem os campos novos |
+|---|---|
+| Cadastro x Realidade | Conserva as duas A11 quando houver agregada e datada. `app/escala/services/cadastro_realidade.py:1126-1133,1215-1228` |
+| Aplicação da proposta | Lê `proposta` e `por_colab`. `app/escala/views.py:728-741` |
+| Escala automática | Lê `por_colab`. `app/escala/services/escala_auto.py:168-185` |
+| Validação de chamados | Lê `por_colab` e o vínculo atual. Permanece F8. `app/chamados/services/validacao.py:1364-1375` |
+| Pautas do Esmeril | Consomem as assinaturas anteriores normalmente. `app/ponto/services/pautas_do_esmeril.py:57-61` |
+| Pauta semanal | Lê `por_assinatura`. `app/ponto/services/esmeril_espelho.py:410-419` |
+| Comando Esmeril | Imprime assinaturas, universo e carimbo. `app/ponto/management/commands/esmeril_espelho.py:17-24` |
+| API da mensageria | Seleciona explicitam
+
+[truncado em 20000 de 23700 caracteres]
 
 ## 18/12 23:38 · sessao c0f5100098d2 · PISTA-PESO · construtor · origem=Code
 
@@ -2394,229 +2606,4 @@ Curar B2, reconferir, cumprir suite verde e opus final com `APROVA-DIFF` (`CLAUD
 
 Execução integral dos scripts, oito MORDE do preservador, origem do `Broken pipe`, PROXIMO vivo, efeito em produção, GB liberados e teto efetivo de cópias [nao verificado].
 
-## 18/12 23:10 · sessao b0859127cebe · PISTA-PESO · verificador · origem=Code
-
-RESUMO: bloqueia 7 | fila 9 | proximo: corrigir os sete bloqueios e repetir RED e mutantes | onde: bin/pista_roda.sh:147
-
-O redesenho melhorou a autoridade sobre o término, a exclusão da admissão e a preservação dos recibos. Ainda existem regressões e garantias obrigatórias incompletas. `bin/pista.sh:288-435`; `bin/pista_roda.sh:90-153`.
-
-## BLOQUEIO
-
-### B1. Cancelar um pedido pode matar outro executor na fila
-
-Intercalamento pela porta real, em dez núcleos:
-
-1. A ocupa oito núcleos, B espera com peso oito e C espera com peso dois.
-2. C recolhe a lista de candidatos sob `.admissao` e solta a trava.
-3. `cancela B` publica o rc e arquiva B.
-4. C executa `sorted(fila, key=ordem)`. A pasta de B desapareceu e `ordem()` chega a `d.stat()`, que levanta `FileNotFoundError`.
-5. C morre. Sua recuperação pode publicar 130, embora ninguém tenha cancelado C.
-
-`bin/pista_roda.sh:139-153`; `bin/pista.sh:143-153,382,443-469,688-689`.
-
-**Correção mínima:** concluir a leitura da ordem e a identificação do primeiro candidato dentro da exclusão da admissão. Acrescentar RED intercalando cancelamento, arquivamento e ordenação da fila.
-
-### B2. Uma recusa definitiva de criação ainda pode prender a reserva
-
-`requisicao()` distingue recusa definitiva exclusivamente pelo prefixo `Error response from daemon:`. Qualquer outro erro deixa `rpc=create`. Uma falha local anterior ao envio, inclusive falha ao executar o programa, percorre esse caminho. A ausência posteriormente confirmada do container continua insuficiente para `resolve()`. `bin/pista_roda.sh:90-110`; `bin/pista.sh:208-220,346-353`.
-
-O próprio dublê permite reproduzir a condição por `falha_create`, retornando erro antes de criar o container. O selo de recusa definitiva exercita somente a variante com o prefixo esperado. `bin/tests/test_pista_admissao.sh:85-89,138-140,718-726`.
-
-**Correção mínima:** distinguir falha comprovadamente anterior ao envio, rejeição definitiva e resposta inconclusiva. Exercitar as três pela porta `pede`.
-
-### B3. Falha de infraestrutura depois do aceite pode sair como cancelamento
-
-O `pede` consulta `nproc`, aceita e publica o job. Se a consulta seguinte, feita pelo executor ainda na fila, falhar, a exceção encerra o executor. A recuperação encontra um dono morto sem `inicio` e publica 130, com `cancelado`. `bin/pista.sh:179-186,382-384,487-524`; `bin/pista_roda.sh:136-137,197-205`.
-
-A falha conhecida de infraestrutura deveria produzir 71, conforme x_12.
-
-**Correção mínima:** tratar a falha de capacidade no executor e preservar sua classificação de infraestrutura. O selo atual testa falha de `nproc` em `ping`. `bin/tests/test_pista_admissao.sh:362-366`.
-
-### B4. Cancelamento destrói o log produzido até a interrupção
-
-Quando `docker kill` tem sucesso e o container termina com 137 sem OOM, `resolve()` pula `coleta()`, publica o resumo `cancelado` e remove o container. O log do job nunca é gravado. A consulta posterior retorna `pista: sem log`, rc 64. `bin/pista.sh:361-390,578-599`.
-
-O predecessor gravava stdout e stderr diretamente em `log`, inclusive durante uma execução interrompida. `x_7_roda_atual.sh:58-64`.
-
-**Correção mínima:** recolher e conferir o log do container interrompido antes de removê-lo, preservando o recibo de cancelamento. Acrescentar RED de falha de coleta durante cancelamento.
-
-### B5. A repetição da limpeza pode publicar rc sem concluir o Git
-
-`limpa_copia()` retorna imediatamente quando o diretório do worktree inexiste. Se o helper remover a cópia e o `git worktree prune` falhar em seguida, a próxima tentativa encontra o diretório ausente, pula o prune e permite publicar o rc terminal. `bin/pista.sh:254-274,393-399`.
-
-Isso deixa sem confirmação uma etapa de limpeza anteriormente recusada.
-
-**Correção mínima:** executar e conferir o prune também na retomada em que a cópia já desapareceu. Exercitar especificamente falha do prune depois da remoção.
-
-### B6. A instalação ainda carece de uma barreira comprovável
-
-A c5 retirou corretamente a descoberta automática por `/proc`. O fechamento e a reconstrução do índice existem. `bin/pista.sh:138-140,490-491,644-676,692-705`.
-
-O procedimento entregue em x_8 substitui a heurística automática por inventários administrativos de processos, sessões, descritores e containers. Esses inventários não estabelecem por si uma barreira que impeça a passagem de trabalho de um produtor antigo para um descendente entre observações. A prova integral exigida por x_10 está [nao verificado].
-
-**Correção mínima:** estabelecer uma barreira administrativa com identificação e drenagem comprováveis de todos os produtores anteriores à troca. Exercitar o predecessor real suspenso antes do `mkdir`, durante `setsid` e durante coleta Docker. `x_6_servidor_atual.sh:24-27`; `x_7_roda_atual.sh:38-73`.
-
-### B7. Uma garantia obrigatória desapareceu do selo
-
-O caso atual `docker_lento` exercita um `create` lento de um executor vivo. Ele testa corretamente `ping`, `estado` e `pede` concorrentes, mas deixou de exercitar vários donos mortos com Docker lento, garantia identificada no laudo c4. `bin/tests/test_pista_admissao.sh:440-460`.
-
-O caso também não cobre um `start` já enviado cuja resposta se perde e cujo efeito chega posteriormente. `bin/tests/test_pista_admissao.sh:718-745,777-814`.
-
-**Correção mínima:** recuperar o caso dos vários abandonados e acrescentar o intercalamento determinístico de `start` inconclusivo, cancelamento e resposta tardia.
-
-## 0. Reavaliação dos cinco bloqueios da c4
-
-| Bloqueio de x_9 | Situação | Evidência |
-|---|---|---|
-| B1 — término convertido em cancelamento | **Parcial** | O término comprovado antes do cancelamento preserva seu rc. Ainda existe ambiguidade na interrupção com 137 e perda de confirmação do sinal. `bin/pista.sh:361-384` |
-| B2 — lançamento inconclusivo | **Parcial** | A recusa reconhecida do daemon termina em 71. Restam as recusas definitivas descritas no B2 deste laudo. `bin/pista_roda.sh:90-110` |
-| B3 — preparação bloqueada | **Parcial** | Operações externas têm prazo e o descritor do job deixa de chegar aos subprocessos. A aquisição de `.prepara` continua sem prazo, assim como a espera de `.operacao` pelo cancelamento. `bin/pista.sh:43-56,208-220,256,678`; `bin/pista_roda.sh:48-82,154` |
-| B4 — lançamento após cancelamento | **Parcial** | `create`, `start` e publicação do cancelamento compartilham `.autoriza`. Uma operação já enviada e inconclusiva conserva a possibilidade de efeito tardio. `bin/pista_roda.sh:90-125`; `bin/pista.sh:350-353,663-678` |
-| B5 — perda de log | **Parcial** | Término normal recolhe log conferido antes do `rm`. Cancelamento ainda perde sua fonte de log, conforme B4 deste laudo. `bin/pista.sh:288-310,373-390` |
-
-### Cumprimento do redesenho
-
-- O Docker passou a determinar existência, identidade, execução, ExitCode e OOM. A criação está separada do início e o início usa o ID imutável retornado pelo Docker. `bin/pista.sh:236-251,288-310`; `bin/pista_roda.sh:113-125,159-173`.
-- As sete marcas antigas desapareceram. `rpc` registra a intenção de uma operação ainda sem confirmação, informação que uma consulta instantânea ao Docker não fornece. Essa marca também pode existir antes do envio efetivo. `bin/pista_roda.sh:90-100`.
-- **`rpc` não constitui uma segunda autoridade sobre o estado do container.** Constitui uma condição adicional para liberar a reserva. Sua resolução continua dependente de prova sobre a operação pendente. `bin/pista.sh:346-353`.
-- `cancelando` guarda também as fases `interrompendo` e `interrompido`. A distinção entre término por sinal e término espontâneo depende dessa informação adicional e do resultado Docker. `bin/pista.sh:361-377`.
-- Os recuperadores destacados saíram. A recuperação ocorre pela cabeça viva da fila ou pela espera do próprio job. `bin/pista_roda.sh:147-152`; `bin/pista.sh:408-421,551-562,621-628`.
-- Os três arquivos têm 720, 209 e 965 linhas, totalizando 1.894. São 112 linhas a menos que as 2.006 informadas para a c4. A comparação Git contra main e a identidade do hash estão [nao verificado].
-- O anexo x_11 demonstra criação sem início, leitura depois do término e recusa de início depois do `rm`. A concorrência efetiva entre `start`, `kill` e `rm` permanece [nao verificado].
-
-**Julgamento de x_10 e x_12: parcial.** O desenho principal entrou. Os bloqueios acima impedem declarar cumpridas todas as garantias.
-
-## 1. Docker lento e exclusão global
-
-Não encontrei chamada de Docker, Git ou remoção de worktree executada com `.admissao` tomada pelo código novo. As operações demoradas estão sob exclusões por job ou `.prepara`. `bin/pista.sh:254-286,339-399`; `bin/pista_roda.sh:48-82,139-173`.
-
-`ping`, `estado` e `pede` também deixaram de disparar recuperação Docker. Vários donos mortos não acrescentam diretamente vários timeouts Docker a essas consultas. `bin/pista.sh:472-542,615-628`.
-
-Ainda existem esperas relevantes:
-
-- `estado` aguarda `.arquivo` e percorre o histórico. `bin/pista.sh:443-469,526-542`.
-- A auditoria de conclusão pode percorrer todo `cancela.log` sob `.admissao`. `bin/pista.sh:322-337,395-399`.
-- Enquanto fechada, a medição percorre os jobs legados. `bin/pista.sh:138-140,164-199`.
-
-**Resposta em até 30 segundos com vários abandonados:** [nao verificado]. O caso atual mede a concorrência com uma criação lenta. `bin/tests/test_pista_admissao.sh:440-460`.
-
-## 2. As 12 decisões de x_2
-
-| Decisão | Julgamento | Evidência |
-|---|---|---|
-| 1. Admissão por peso | Cumprida | Peso persistido antes do ID, padrão oito, soma conferida. `bin/pista.sh:424-435,472-524` |
-| 2. FIFO | Parcial | Ordem monotônica persistida, mas a corrida do B1 pode destruir um pedido legítimo. `bin/pista.sh:143-160,503-510`; `bin/pista_roda.sh:139-153` |
-| 3. Reserva | Parcial | Exclusão correta com capacidade constante. Reservas definitivamente irresolvidas pelo B2. `bin/pista.sh:350-353,424-435` |
-| 4. Instalação e volta | Parcial | Fechamento implementado. Barreira administrativa pendente conforme B6. `bin/pista.sh:692-705` |
-| 5. Retenção | Parcial | 200 visíveis, oito no estado e consulta nos dois diretórios. Retomada após morte do arquivador ainda depende de outra operação. `bin/pista.sh:93-100,443-469,526-542` |
-| 6. Custo | Cumprida | Índice de ativos e varredura Python, sem subprocesso por entrada histórica. `bin/pista.sh:103-140,424-435,526-542` |
-| 7. Protocolo | Parcial | Ping ampliado e gramática principal preservada. Regressão do log cancelado e diferenças em IDs legados. `bin/pista.sh:437-440,574-628` |
-| 8. Cliente | Cumprida por leitura | Parser aceita os campos adicionais do ping. A gramática ordinária do estado permanece compatível. `bin/suite.sh:501-516` |
-| 9. Porta e credenciais | Cumprida | Caracteres e verbos delimitados, arquivo de ambiente mantido no host. `bin/pista.sh:615-641`; `bin/pista_roda.sh:164-165` |
-| 10. Identidade | Cumprida | Colisões verificadas em ambos os diretórios sob exclusão. `bin/pista.sh:489-524` |
-| 11. Contrato do instrumento | Parcial | Limite de peso implementado. Medições anteriores e posteriores, instalação e certificação efetiva [nao verificado]. `bin/pista.sh:424-435,487-493` |
-| 12. Cancela | Parcial | ID exato, SQL delimitado e rc posterior à limpeza implementados. Restam B4 e B5 e operações inconclusivas. `bin/pista.sh:277-286,339-399,644-689` |
-
-### Pode exceder os núcleos?
-
-Com capacidade constante, índice íntegro e somente o par novo admitindo, não encontrei intercalamento de excesso de reserva. A conferência da soma e a gravação do `inicio` acontecem na mesma exclusão. `bin/pista_roda.sh:137-143`; `bin/pista.sh:424-435`.
-
-Com capacidade variável, pode. O `nproc` é consultado antes da aquisição da trava. Uma redução nesse intervalo permite admitir com capacidade desatualizada. `bin/pista_roda.sh:137-142`.
-
-A FIFO é respeitada entre pedidos publicados. A ordem é definida na publicação, de modo que pedidos ainda anteriores à aquisição da trava podem inverter sua chegada externa. `bin/pista.sh:487-510`.
-
-### Pode travar para sempre? Quem avisa?
-
-Sim, nestes estados:
-
-| Estado | Consequência |
-|---|---|
-| `rpc=create`, ausência continuadamente confirmada | Reserva permanece. `bin/pista.sh:350-353` |
-| `rpc=start`, container permanece `created` | Reserva permanece. `bin/pista.sh:350-353` |
-| Container exited 137 sem OOM e marca `interrompendo` | Reserva permanece, inclusive com daemon novamente acessível. `bin/pista.sh:372-374` |
-| Limpeza permanentemente recusada | Rc terminal não publicado. `bin/pista.sh:390-407` |
-
-O `cancela` explícito informa a falha e registra trilha. O executor vivo pode imprimir o problema em `roda.out`. A recuperação automática suprime `Recusa` e continua tentando. `espera` pode permanecer bloqueada sem informar a causa. **Não existe aviso ativo ao operador nessa recuperação.** `bin/pista.sh:401-421,544-571`; `bin/pista_roda.sh:192-194`.
-
-A intervenção administrativa mencionada em x_8 é necessária nesses estados. Sua execução real está [nao verificado].
-
-## 3. Resultado real e consumidores
-
-| Saída | Leitor atual |
-|---|---|
-| Verde real, rc 0 e provas completas | Certifica. `bin/suite.sh:792-797`; `bin/pista_certifica.sh:48-119` |
-| Vermelho real, rc 1 e provas completas | Retorna 1. `bin/suite.sh:799-802` |
-| `cancelado`, rc 130 | Três tentativas de leitura e infraestrutura 71 por ausência de recibo. `bin/suite.sh:688-748` |
-| Abandono na fila, rc 130 | Mesmo tratamento do cancelamento explícito. `bin/pista.sh:382-384,550-565` |
-| Infraestrutura, rc 71 | Interrompe a coleta e informa infraestrutura. `bin/suite.sh:732-748` |
-| Rc natural 130 com recibo | Passa pela leitura de recibo. Com prova de vermelho, retorna 1. Sem essa prova, no pouso retorna 71 e no recorte pode devolver 130. `bin/suite.sh:741-754,799-809` |
-
-**O número 130 isolado permanece ambíguo.** O servidor distingue o término natural pelo cabeçalho `id=` e o cancelamento pelo texto `cancelado`. O cliente atual conhece somente a gramática do recibo. `bin/pista.sh:437-440,550-568`; `bin/suite.sh:725-748`.
-
-Há uma divergência literal em x_12 entre reservar 130 exclusivamente ao cancelamento e preservar integralmente o rc natural. A implementação escolheu preservar o rc natural. A interpretação explícita pelo cliente pertence ao pouso B. [nao verificado]
-
-Uma suíte verde ou vermelha comprovadamente `exited` antes da consulta de cancelamento é recolhida com seu resultado real. A causalidade em um término espontâneo 137 concorrente com `docker kill` permanece [nao verificado]. `bin/pista.sh:361-377`.
-
-Não encontrei caminho que converta um cancelamento concluído em verde certificável. O certificador exige rc 0, identidade, camadas, ausência de OOM e provas de inteira. `bin/pista_roda.sh:36-38`; `bin/pista_certifica.sh:48-111`.
-
-O leitor de impacto continua exigindo rc 0 ou 1 em seu TSV. A adaptação do escritor e o comportamento dos painéis estão [nao verificado]. `bin/suite_impacto_estado.py:45-56`.
-
-## 4. Cancela e bancos
-
-A seleção SQL está corretamente delimitada. Usa igualdade para `test_<id>` e expressão ancorada para `test_<id>_[0-9]+`. Um ID de oito caracteres hexadecimais não é alcançado pelo prefixo de um ID legado de sete. `bin/pista.sh:33,93-100,277-286`.
-
-O Django recebe o nome do banco pelo `REGUA_DB`. `bin/pista_roda.sh:165`; `app/config/settings/ci.py:17`.
-
-O comando usa `"$POSTGRES_USER"` dentro de `pista_db`, sem senha no texto. A autenticação efetiva e as permissões para executar `DROP DATABASE ... WITH (FORCE)` nas pistas estão [nao verificado]. `bin/pista.sh:285-286`.
-
-Quanto ao nascimento posterior:
-
-- Depois da marca `cancelando`, uma nova autorização de `create` ou `start` é recusada. `bin/pista_roda.sh:36-38,113-121`.
-- Uma chamada previamente enviada cujo retorno foi perdido pode continuar inconclusiva quando a marca é publicada. O `cancela` então falha e conserva o peso. `bin/pista.sh:350-353,673-684`.
-- O efeito tardio dessa chamada no daemon real está [nao verificado].
-
-A garantia de ausência de novo início depois de cancelamento **concluído** permanece sustentada pela remoção confirmada do container e pela verificação da autorização. `bin/pista.sh:385-399`; `bin/pista_roda.sh:113-121`.
-
-## 5. Instalação e volta
-
-| Situação | Julgamento |
-|---|---|
-| Novos pedidos e cancelamentos durante fechamento | Recusados sob exclusão. `bin/pista.sh:490-491,648-676` |
-| Bash antigo suspenso antes do pedido | A porta antiga pode prosseguir depois da troca. `x_6_servidor_atual.sh:24-27` |
-| `setsid`, executor e descendentes antigos | A drenagem integral depende do inventário administrativo. [nao verificado] |
-| Drenagem terminar cedo | Não demonstrada a barreira que exclua essa possibilidade. B6. |
-| Drenagem nunca terminar | Possível diante dos estados inconclusivos ou de processos suspensos. `bin/pista.sh:350-353,373-374,678` |
-| Pede novo suspenso durante volta | Conservando `.fechada`, a retomada recusa esse pedido. `bin/pista.sh:490-491`; `bin/tests/test_pista_admissao.sh:937-949` |
-
-O procedimento de volta fornecido em x_8 possui preflight de colisões e `mv -nT`, com verificação da origem depois de cada movimento. Pela leitura do procedimento, preserva os recibos e para diante de colisão. Sua execução com o predecessor real está [nao verificado].
-
-O selo `fechamento` substitui o servidor antigo por um script que imprime `legado`. Ele não prova drenagem, retorno de recibos pelo predecessor nem conferência do par instalado. `bin/tests/test_pista_admissao.sh:912-949`.
-
-## 6. Comparação com o par atual x_6/x_7
-
-| Aspecto | Comparação |
-|---|---|
-| CPU e memória | Mantidos `--cpus` pelo parallel e `--memory 6g`. `x_7_roda_atual.sh:58`; `bin/pista_roda.sh:159-164` |
-| Rede e credenciais | `pista_net` e `env_pista` preservados. `x_7_roda_atual.sh:58-59`; `bin/pista_roda.sh:164-165` |
-| Variáveis | Preservadas `REGUA_DB`, `PYTHONDONTWRITEBYTECODE` e as seis informações HASNER. `x_7_roda_atual.sh:59-60`; `bin/pista_roda.sh:165-168` |
-| Montagens e argumentos | Preservados app, staticfiles somente leitura, settings CI, noinput e parallel. `x_7_roda_atual.sh:61-63`; `bin/pista_roda.sh:169-172` |
-| Shm e ulimits | Ambos usam os padrões do Docker. Mesmas referências acima. |
-| Imagem | Melhora. O executor utiliza o ID da imagem cujas camadas conferiu. `bin/pista_roda.sh:57-73,171` |
-| Log | Antes era captura contínua. Agora, consulta Docker durante o voo e coleta terminal. O log da execução interrompida é perdido, conforme B4. `x_7_roda_atual.sh:58-64`; `bin/pista.sh:288-310,574-599` |
-| Limpeza | Antes usava helper Docker e prune. Agora tenta Git, remoção local e helper. `x_7_roda_atual.sh:71-73`; `bin/pista.sh:254-274` |
-| Diagnóstico | Desaparece a mensagem `imagem camadas local=... vm=...`. Falhas de preparação passam ao diagnóstico de infraestrutura. `x_7_roda_atual.sh:38-52`; `bin/pista_roda.sh:48-78,174-179` |
-| SHA de sete caracteres | Antes aceito em novos pedidos, agora recusado. Consultas históricas de sete permanecem. `x_6_servidor_atual.sh:13-14`; `bin/pista.sh:33,93-100,472-475` |
-
-## 7. Selo
-
-Além do caso obrigatório faltante, encontrei as seguintes fragilidades:
-
-- `morto` usa eventos globais `evento_ps` e `ps_mudo`. Uma consulta do executor vivo pode satisfazer o evento esperado do recuperador. O teste pode avançar antes de exercitar a recuperação pretendida. `bin/tests/test_pista_admissao.sh:101-106,416-434`.
-- `criacao` chama `cancela` imediatamente depois da rejeição definitiva. Isso enfraquece a prova de que a rejeição, sozinha, libera a reserva e permite prosseguir a FIFO. `bin/tests/test_pista_admissao.sh:718-726`.
-- `cancelamento_sem_lancar` confere ausência de início, mas não exige ausência de chamada `create`. Um container criado e depois removido pode escapar dessa asserção. `bin/tests/test_pista_admissao.sh:622-645`.
-- O caso da rejeição tardia introduz manualmente um container no dublê. Trata-se de uma prova da reconciliação após seu aparecimento. O comportamento concorrente efetivo do daemon permanece [nao verificado]. `bin/tests/test_pista_admissao.sh:729-745`.
-- D
-
-[truncado em 20000 de 24303 caracteres]
-
-_4618 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4619 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
