@@ -1038,6 +1038,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:45 DESPACHO AVISO-ABONO-EM-DIA-TRABALHADO: dossie da fatia 2 -> Codex leitura (DOSSIE/fatia2)
 - 02:45 PUXADA AVISO-ABONO-EM-DIA-TRABALHADO -> vaga Codex de leitura
 - 02:46 colhido DIA-DA-BATIDA-JUIZ-UNICO diff_f21/r.rc (02:45 rc=0): coleta e comparacao das 26 rubricas do fechamento por colab, competencias 10, 11 e 12, revisadas; a rodada base a53b892e4 contra f21 5ef98feb6 espera a trava da sombra, presa pela sonda do MOTOR.
+- 02:46 colhido REGISTRO-LIMPO sondas_dinheiro/d4/r.rc (02:46 rc=0): 18 dividas lidas, 9 com medida por leitura; sonda revisada e no ar em roda_d4.
+- 02:50 colhido REGISTRO-LIMPO o31/a/r.rc (02:50 rc=0): 181 de 181 pendentes da metade classificados: 154 validos, 24 superados, 3 portas cobertas, 0 sem conclusao. Baixas demonstradas pela L-118: zero (faltam medida de frota, numero literal, contador no mesmo commit e linha de reversao). Achado: test_contract_portas.py:17 exige mais de 100 portas e fica vermelho quando a lista cair a 100.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
