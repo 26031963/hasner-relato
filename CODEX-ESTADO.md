@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 06:59** · publicado em **19/12/2026 06:59** (UTC-3)
+> Ultima resposta processada: **19/12/2026 07:11** · publicado em **19/12/2026 07:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 07:11 · sessao 30c697b2e9f8 · - · - · origem=Ronald (tmux)
+
+**Q3 — existência em produção [nao verificado].** Os anexos medem testes. A lei determina que o dia de trabalho de quem nunca bateu seja tratado como dívida de adesão, com destino ao cadastro e sem cobrança diária. `app/docs/TICKETS.md:357`, `app/docs/CORTES.md:509`, `app/ponto/services/cartorio.py:1417-1425,1513-1522,1541-1546`.
+
+- **API e PWA:** registram a batida antes de gerar a disputa da saída sem entrada. Uma primeira saída viva já constitui adesão. `app/api/views.py:657-673,734-759`, `app/api/views_core.py:646-662,723-748`, `app/ponto/services/triagem_batida.py:713-757`, `app/ponto/services/adesao.py:31-45`.
+- **Turno órfão:** o detector exige entrada pendente no universo apurável. `app/ponto/utils_turno_orfao.py:20-47`, `app/chamados/detector_anomalias.py:29-53`.
+- **Fábrica da célula:** escreve perguntas por marco da ata, inclusive diante de dia sem batidas, mas exclui expressamente `nunca_bateu`. `app/chamados/services/fabrica_da_celula.py:52-74,87-106,160-186`.
+- **Declarações e repasse:** também escrevem perguntas por marco, mas passam o chamado de destino existente. `app/chamados/services/declaracao_texto.py:400-404,705-710`, `app/chamados/services/disputa_emissao.py:1323-1340,1374-1381,1393-1413`.
+
+Não existe exigência universal de batida-origem para esses motivos, que pertencem à família MARCO. Uma pergunta legada ou uma célula com veredito desatualizado é estruturalmente possível. Sua incidência em produção está [nao verificado]. `app/chamados/catalogo/motivos.py:34-35`, `app/chamados/models.py:3521-3537,3673-3685,4405-4420`.
+
+O dia anterior à primeira batida viva, sem fato pertencente ao turno, recebe `FURO_PRE_ADOCAO`, expressamente não cobrável. Uma primeira batida órfã pertencente ao turno pode fundamentar `FURO_PARCIAL` após o encerramento. `app/ponto/supra_juiz.py:31-51,364-388,489-501`.
+
+A revalidação da c12 conserva a lei da célula vigente. `app/docs/LEIS.md:97,124`, `app/chamados/reconciliador.py:1083-1087,1194-1208`.
+
+## 19/12 07:11 · sessao e46e9a9483cf · - · - · origem=Ronald (tmux)
+
+**Decisão C.** A adesão anterior corrige a causa do veto, mas a sonda com adesão ainda falha em quatro testes e gera um erro. A cura precisa preservar o caminho específico exercitado pelas asserções [nao verificado]. `app/chamados/reconciliador.py:1083-1087,1203-1207`.
+
+- Os oito primeiros cenários sem batida anterior recebem `nunca_bateu`, sem protestos cobráveis. O cenário de premissa viva tem uma entrada posterior ao dia cobrado e recebe `FURO_PRE_ADOCAO`. `app/ponto/services/cartorio.py:1417-1425,1513-1522`, `app/ponto/supra_juiz.py:387`, `app/chamados/tests/test_orfa_sem_candidato.py:37,91-97`.
+- Com adesão, o cartório pode emitir antes do C2, deixando `cobrado` e permitindo costura. O chamado emitido pelo cartório carece da origem exigida pelos dois testes de premissa. `app/ponto/services/cartorio.py:2080-2112,1198-1208`, `app/ponto/management/commands/detectar_ausencias.py:705-723`, `app/chamados/tests/test_orfa_sem_candidato.py:84-85,108`.
+- As falhas de trilha podem decorrer das perguntas adicionais produzidas pela emissão interna. Os asserts específicos que falham no braço com adesão estão [nao verificado]. `app/chamados/tests/test_emissao_reata_orfa.py:257-269,275-301`, `app/ponto/management/commands/detectar_ausencias.py:808-822`.
+- O erro do chamado preexistente pode decorrer da lavra disparada na abertura de sua fixture. Traceback [nao verificado]. `app/chamados/tests/test_emissao_reata_orfa.py:123-135`, `app/chamados/signals.py:203-241`.
+- A c13 pode controlar somente a emissão interna e as perguntas laterais, mantendo a lavra real, conforme precedente da c12. `app/ponto/tests/test_cobparc7_instante_do_ato.py:148-155`.
+- O teste de premissa viva precisa alinhar a E ao dia do `TurnoMaterializado`, preservar o turno aberto e testemunhar a premissa antes da chamada. `app/chamados/tests/test_orfa_sem_candidato.py:91-109`, `app/chamados/reconciliador.py:84-116`.
+- `test_o_cron_nao_tem_mais_o_que_fazer` pode passar sem a emissão inicial, pois só verifica zero reates posteriores. `app/chamados/tests/test_emissao_reata_orfa.py:97-101`.
+
+A aprovação da proposta em execução permanece [nao verificado].
+
+## 19/12 07:11 · sessao e88c8fcc8d50 · - · - · origem=Ronald (tmux)
+
+**Q4 — Sim.** O teste `C2ReemiteORestoTest.test_RED_parcial_com_periodo_o_resto_e_reemitido` possui a mesma incoerência. [nao verificado]
+
+- Cria colaborador com vínculo, sem batidas. `app/ponto/tests/test_cobparc_v4_procedentes.py:198-209`
+- O signal da ausência provoca lavra real, mas a fixture sobrescreve posteriormente veredito, protestos e instante do julgamento, preservando a ata. `app/ponto/signals.py:179-183`, `app/ponto/tests/test_cobparc_v4_procedentes.py:216-226`
+- Espera uma cobrança pelo reconciliador. `app/ponto/tests/test_cobparc_v4_procedentes.py:227-235`
+- A ata existente contém lâmpadas produzidas pelo cartório, inclusive no ramo `nunca_bateu`. Assim, `_ctx_c2` pode dispensar nova lavra e conservar o protesto artificial. `app/ponto/services/cartorio.py:1466,1516-1522,763-806`, `app/chamados/reconciliador.py:884-902,1194-1208`
+
+Proposta para c13, após `app/ponto/tests/test_cobparc_v4_procedentes.py:209`, usando `_aware` já definido em `:38-39`:
+
+```python
+from ponto.models import Batida
+Batida.objects.bulk_create([
+    Batida(
+        colaborador=cls.colab,
+        tipo=tipo,
+        aprovada=True,
+        timestamp=_aware(
+            cls.DIA - datetime.timedelta(days=1), hora),
+    )
+    for tipo, hora in (('E', 8), ('S', 17))
+])
+```
+
+A ausência pode provocar emissão interna antecipada após a adesão. Controlar exclusivamente essa emissão durante a criação da ausência, usando o padrão de `app/ponto/tests/test_cobparc7_instante_do_ato.py:148-156`, e exigir zero cobrança antes da chamada do reconciliador. Manter as três asserções existentes de `app/ponto/tests/test_cobparc_v4_procedentes.py:235,238,241`. Resultado efetivo [nao verificado].
+
+Outros candidatos conferidos:
+
+- `app/chamados/tests/test_reemissao_c2.py:75-80` possui entrada real no dia investigado.
+- `app/chamados/tests/test_o261_c_viva_sem_chamado_do_dia.py:86-100` possui entrada real e documenta expressamente o problema da fixture sem adesão.
+- `app/chamados/tests/test_raiz_disputa_acervo.py:270-282` e `app/chamados/tests/test_porta_reapontamento_pergunta.py:238-245,285-303` exercitam costura em chamado existente.
+
+A exaustividade dos caminhos indiretos de todos os testes permanece [nao verificado]. [nao verificado]
 
 ## 19/12 06:59 · sessao 15385f2e567e · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2090,210 +2154,4 @@ LASTRO está materializada no mapa explícito de faixas e na recusa `TipoSemFaix
 
 Execução na sombra e correspondência dos imports na MAIN [nao verificado].
 
-## 19/12 06:34 · sessao abf7a6695bdc · APP-MENSAGENS-MSG-0 · leitura · origem=Code
-
-RESUMO: vermelho | decisao C | proximo: corrigir a fixture e preservar o instante anterior da parcial na revalidacao pos-lavra | onde: app/chamados/reconciliador.py:1087-1101,1184-1198
-
-## 1. Qual veto atuou
-
-**Atuou o veto de protestos, em `reconciliador.py:1078-1082`.** A sonda x_11 demonstra a transformação ocorrida sob a trava.
-
-| Campo | Antes da lavra | Depois da lavra |
-|---|---|---|
-| Protestos | `FURO_SEM_COBRANCA` | `[]` |
-| Veredito | `furo` | `nunca_bateu` |
-| Piso | Permitido | Permitido |
-| Ausência | False | False |
-| CVC | None | NUNCA_BATEU |
-
-Fonte: `x_11_medida.txt:2-4`.
-
-O CVC também vetaria, mas o retorno pela interseção vazia acontece antes de sua consulta. `app/chamados/reconciliador.py:1078-1104`.
-
-A cadeia de escrita está identificada.
-
-1. `_ctx_c2` encontra a célula sem lâmpadas e chama `julgar_celula`. `app/chamados/reconciliador.py:883-899`.
-2. `julgar_celula` chama `julgar_colab`. `app/ponto/services/cartorio.py:2479-2485`.
-3. O cartório procura a primeira batida não retratada da vida do colaborador. Sem nenhuma, entra no ramo da dívida de adesão. `app/ponto/services/cartorio.py:1417-1425`.
-4. Esse ramo lavra `nunca_bateu` com `codigos=[]`. `app/ponto/services/cartorio.py:1513-1522`.
-5. `CelulaDia.lavrar_veredito` delega ao escritor canônico, que substitui os protestos pelos códigos recebidos, ressalvada a decisão humana. `app/escala/models.py:1979-1989`, `app/ponto/portas/celula.py:1694-1730`.
-6. `carimbar` persiste os campos lavrados juntamente com `julgada_em`. `app/ponto/portas/celula.py:1817-1838`.
-
-A fixture do MORDE cria um colaborador sem batida anterior e declara artificialmente um furo cobrável. A lavra real corrige essa inconsistência. `app/chamados/tests/test_emissao_reemite_c2.py:32-47,63-72`.
-
-## 2. O furo legítimo em produção
-
-O conjunto cobrável contém exatamente `FURO_PARCIAL`, `FURO_SEM_COBRANCA` e `FURO_COM_COBRANCA_MORTA`. `app/ponto/services/furos_sem_cobranca.py:35`.
-
-Para turno encerrado, previsão válida, marco exigível, depois da adoção, sem cobertura integral e sem cobrança que já explique o furo, o classificador produz os seguintes resultados.
-
-| Caso | Veredito e protesto | Intersecta? |
-|---|---|---|
-| Dia inteiro sem batidas, sem chamado | `furo` / `FURO_SEM_COBRANCA` | Sim. `app/ponto/supra_juiz.py:364-424` |
-| Dia inteiro sem batidas, cobrança antiga morta | `furo` / `FURO_COM_COBRANCA_MORTA` | Sim. `app/ponto/supra_juiz.py:412-424` |
-| Saída ou volta de intervalo faltante, com realizado | `furo` / `FURO_PARCIAL` | Sim. `app/ponto/supra_juiz.py:468-478` |
-| Saída sem entrada ou entrada sem saída, realizado zero | `furo` / `FURO_PARCIAL` | Sim. `app/ponto/supra_juiz.py:482-501` |
-| Ponta sem par em dia fechado, realizada jornada inferior à prevista | `furo` / `FURO_PARCIAL` | Sim. `app/ponto/supra_juiz.py:74-76,343-356,431-432` |
-| Órfã fora da tolerância com marco faltante exigível | `furo` / `FURO_PARCIAL`, podendo coexistir com protesto de discordância | Sim. `app/ponto/supra_juiz.py:433-478,555-586`, `app/escala/models.py:1769-1789` |
-| Órfã espúria em dia cheio, sem furo devido | `discordante`, quando há protesto de batida órfã | Não. `app/docs/CORTES.md:686`, `app/ponto/supra_juiz.py:555-586` |
-
-As classes que legitimamente saem do conjunto cobrável são estas.
-
-| Veredito | Motivo |
-|---|---|
-| `nunca_bateu` | Dívida de adesão. `app/ponto/services/cartorio.py:1417-1425,1513-1522` |
-| `furo` | `FURO_PRE_ADOCAO` ou `FURO_COM_REGUA_DEGENERADA`. `app/ponto/supra_juiz.py:387-406` |
-| `indefinida` | Vínculo inválido, âncora indefinida, fase ausente ou parcial sem período. `app/ponto/supra_juiz.py:392-411,433-442` |
-| `concorde` | Ausência de protestos após aplicação das precedências. `app/escala/models.py:1782-1789` |
-| `cobrado` | Fio vivo de chamado que ainda protesta pelo dia. `app/ponto/services/cartorio.py:1756-1781` |
-| `coberta`, `cobranca_indevida`, `fato_em_ausencia` | Cobertura, cobrança sem furo ou fato dentro da ausência. `app/ponto/supra_juiz.py:450-456,509-550,595-598` |
-
-**Resultado da leitura:** os ramos normais de furo devido e descoberto preservam a interseção. Existe, porém, diferença temporal no veto da parcial, descrita no item 4, mesmo quando a interseção permanece válida. `app/ponto/supra_juiz.py:364-501`, `app/chamados/reconciliador.py:1093-1101`.
-
-Duas ressalvas ao universo:
-
-- A segunda passada do cartório pode retirar o protesto porque a própria lavra criou a cobrança. A c11 então reclassifica B, permitindo costura no vivo ou aplicando D1. `app/ponto/services/cartorio.py:1175-1208`, `app/chamados/reconciliador.py:1192-1198`.
-- O cartório conta fios vivos de chamados do dia, enquanto D1 exige também atendimento ao motivo. A equivalência universal sobre estados legados do acervo permanece [nao verificado]. `app/ponto/services/cartorio.py:133-158,1617-1622`, `app/chamados/reconciliador.py:1152-1162`.
-
-A existência em produção de cobrança devida perdida pela c11, sua incidência e a execução equivalente na main estão [nao verificado].
-
-## 3. Qual veredito prevalece pela lei
-
-**Se a lavra válida absolveu o dia, o C2 deve recusar a emissão.**
-
-- L-061 determina que o consumidor leia a lâmpada. `app/docs/LEIS.md:97`.
-- L-099 exige coerência determinística entre os consumidores do mesmo dado. `app/docs/LEIS.md:124`.
-- O comentário de 23/10 estabelece expressamente que o C2 só cobra aquilo que a emissão cobra, exigindo protesto cobrável. `app/chamados/reconciliador.py:1068-1082`.
-- O corte de 31/10 estabelece a leitura da ata deste julgamento como autoridade. `app/docs/CORTES.md:547`, `app/ponto/services/cartorio.py:69-87`.
-
-O comentário sobre falha na nomeação do marco protege a emissão quando a nomeação falha. A sonda demonstrou uma lavra concluída que modificou o veredito. `app/chamados/reconciliador.py:892-907`, `x_11_medida.txt:3-4`.
-
-Há lei suficiente para conservar o veto pós-lavra.
-
-## 4. Quais vetos podem mudar sob C
-
-| Veto | Escritor e possibilidade de mudança |
-|---|---|
-| Piso | Empresa. Pode mudar independentemente de C. `app/ponto/services/cartorio.py:366-380`, `app/colaboradores/services/estrutura.py:18-22` |
-| Isenção | Cadastro do colaborador, cuja atualização disputa a mesma linha travada. `app/core/constants.py:13-18`, `app/chamados/models.py:3302-3306` |
-| Ausência | A porta ordinária adquire C. A lavra grava sua referência na célula. `app/ponto/services/ausencia.py:75-105,466-478`, `app/ponto/portas/celula.py:1817-1838` |
-| Protestos | **A própria lavra altera.** `app/ponto/portas/celula.py:1694-1730` |
-| Parcial | **A própria lavra altera** ata e `julgada_em`. `app/ponto/portas/celula.py:1817-1838` |
-| CVC | **A própria lavra altera** o veredito consultado pelo veto. `app/ponto/marcos.py:166-213` |
-| Régua | Template, vínculo e escore possuem escritores independentes. O chamado de cadastro produzido pelo emissor é consequência da régua. `app/escala/regua_defesa.py:35-79,552-561`, `app/colaboradores/services/vinculo.py:1104-1122` |
-
-Existem ainda escritores independentes de C no catálogo de ausências, nos templates compartilhados e na regeneração quando inexiste cobrança viva no recorte. Portanto, C por si só não certifica estabilidade conjunta dos sete vetos. `app/ponto/services/ausencia.py:1974-1988`, `app/escala/services/cadastro_tipo.py:309-330`, `app/ponto/portas/celula.py:263-282`.
-
-### Achado COBPARC v7
-
-**Sim, a releitura pós-lavra pode confundir o julgamento deste ato com o anterior.**
-
-1. `julgar_colab` fotografa o julgamento anterior e o relógio antes do corpo. `app/ponto/services/cartorio.py:1105-1113`.
-2. `carimbar` grava o novo `julgada_em`. `app/ponto/portas/celula.py:1829-1838`.
-3. Ao sair, `julgar_colab` restaura seu contexto temporal. `app/ponto/services/cartorio.py:1263-1266`.
-4. Se o C2 iniciou a lavra fora desse contexto, `_ja_c2` passa a devolver o carimbo recém-gravado. `app/ponto/services/cartorio.py:90-108`, `app/chamados/reconciliador.py:1093-1101`.
-5. A consulta de fato novo usa o intervalo posterior a esse carimbo. A parcial com período que deveria emitir por fato novo pode virar somente lista. `app/ponto/services/cartorio.py:383-421,450-455`.
-
-Isso contraria o corte JUIZ-PERIODO-DA-PARCIAL, que determina emissão por fato novo. `app/docs/CORTES.md:510`.
-
-O RED existente monta uma ata pronta e instala manualmente o contexto temporal do julgamento. Falta exercitar a saída da lavra iniciada pelo próprio C2. `app/ponto/tests/test_cobparc7_instante_do_ato.py:62-92`.
-
-Quando a lavra já tornou B vivo, esse veto é dispensado pela costura. A incidência de cobrança efetivamente perdida com B ainda encerrado está [nao verificado]. `app/chamados/reconciliador.py:1192-1198`.
-
-## 5. Decisão C para a c12
-
-Manter a revalidação integral da c11 e corrigir dois pontos.
-
-- **Fixture.** Dar adesão real ao colaborador do MORDE com batidas aprovadas anteriores ao dia testado. Conservar o furo de 22/10, a tentativa de lavra e a asserção original da linha 72. Acrescentar testemunha de que o destino está vivo. `app/chamados/tests/test_emissao_reemite_c2.py:63-72,105-124`.
-- **Instante da parcial.** Entregar à revalidação posterior a ata atual e o par `(julgada_antes, agora)` da lavra pertinente, incluindo `None` como primeiro julgamento válido. Aproveitar a leitura já feita em `_ctx_c2` e o instantâneo existente no cartório. A referência precisa corresponder ao julgamento efetivamente iniciado, inclusive perante tentativa que falha. O predicado continua sendo `parcial_so_lista`. `app/chamados/reconciliador.py:883-900,1087-1101`, `app/ponto/services/cartorio.py:1105-1113,424-455`.
-
-A opção B permitiria conservar uma autorização sobre protestos que a própria lavra acabou de invalidar. A opção A isolada deixaria a regressão temporal da parcial aberta. `app/chamados/reconciliador.py:1078-1082,1093-1101,1184-1198`.
-
-### REDs e mutantes
-
-| RED | Mutante que deve morrer |
-|---|---|
-| B encerrado nas duas leituras, piso muda. | Suprimir a revalidação sob C. `app/chamados/tests/test_emissao_reemite_c2.py:586-607` |
-| B encerrado nas duas leituras, ausência integral nasce. | Conservar autorização anterior à trava. `app/chamados/tests/test_emissao_reemite_c2.py:608-628` |
-| Veto muda durante a tentativa de lavra, com sucesso ou falha. | Suprimir revalidação posterior. `app/chamados/tests/test_emissao_reemite_c2.py:637-685` |
-| Erro SQL real na releitura posterior, mantendo aprovação e batida. | Retirar o savepoint de `app/chamados/reconciliador.py:1191`. RED existente em `app/chamados/tests/test_emissao_reemite_c2.py:687-770`. |
-| **Novo —** fotografia antiga cobrável, lavra real conclui `concorde`, sem interseção e sem CVC. Exigir zero nascimento C2. | Dispensar exclusivamente o protesto pós-lavra. `app/chamados/reconciliador.py:1078-1082,1194-1196` |
-| **Novo —** primeiro julgamento de parcial declarada, e segundo cenário com fato novo desde julgamento anterior. Ata ausente força lavra. Manter B ainda sem emissão interna para exercitar o C2 e exigir destino vivo. | Restaurar a leitura do `julgada_em` recém-gravado como anterior. `app/ponto/tests/test_cobparc7_instante_do_ato.py:62-92`, `app/chamados/reconciliador.py:1093-1101` |
-
-O último RED precisa observar a lavra e o escritor reais, controlando somente a emissão interna do cartório para alcançar a revalidação de C2. Controles de parcial sem fato novo e sem período declarado devem continuar recusando. `app/ponto/services/cartorio.py:2093-2112,2147-2156,450-455`.
-
-### Tetos
-
-| Teto | Conta proposta da c12 |
-|---|---|
-| **224** | Delta estático zero na costura estável. O transporte do instante utiliza dados já lidos. Nenhuma consulta ou savepoint novo nesse caminho. `app/chamados/reconciliador.py:883-899,1166-1191`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291,501-534` |
-| **32** | Delta estático zero na recusa barata, que permanece anterior à tentativa de lavra. `app/chamados/reconciliador.py:1139-1144`, `app/ponto/tests/test_selo_chokepoint_escrita.py:296,404-414` |
-
-Totais efetivos, REDs da c12, mutantes e suíte integral [nao verificado]. Conserva-se o portão de mutantes definido em `app/docs/CORTES.md:720`.
-
-**Conclusão:** a falha observada é explicada pela fixture incoerente. A c12 deve também fechar a referência temporal da parcial, mantendo os vetos atuais, D1 e o isolamento SQL. `app/chamados/tests/test_emissao_reemite_c2.py:63-72`, `app/chamados/reconciliador.py:1087-1101,1184-1198`.
-
-## 19/12 06:33 · sessao 21c8433f0a5f · - · - · origem=Ronald (tmux)
-
-**Q1 — veto de protesto.** A sonda x_11 registra `FURO_SEM_COBRANCA → []` e `furo → nunca_bateu`. O primeiro retorno verdadeiro é a interseção vazia em `app/chamados/reconciliador.py:1078-1082`. O veto de célula `NUNCA_BATEU` também seria verdadeiro, mas aparece posteriormente em `:1102-1106`.
-
-A fixture cria colaborador e vínculo sem nenhuma batida, gerando artificialmente protesto de furo sem ata. `app/chamados/tests/test_emissao_reemite_c2.py:32-47,63-72`.
-
-Cadeia de escrita:
-
-- `_ctx_c2` chama `julgar_celula` na ausência de lâmpadas. `app/chamados/reconciliador.py:883-899`.
-- `julgar_celula` delega a `julgar_colab`. `app/ponto/services/cartorio.py:2479-2485`.
-- Adoção é a data da primeira batida não retratada. Sem adoção, a dívida pertence à adesão e sai por ramo próprio. `app/ponto/services/cartorio.py:1417-1425`.
-- O ramo grava `nunca_bateu`, `codigos=[]`, ata e carimbo. `app/ponto/services/cartorio.py:1513-1516,1541-1546`.
-- `CelulaDia.lavrar_veredito` delega à porta, que substitui protestos e veredito. Decisão humana preserva ambos. `app/escala/models.py:1979-1989`, `app/ponto/portas/celula.py:1694-1703,1724-1738,1817-1838,1557-1566`.
-
-**Q2 — classificação do furo devido.**
-
-| Caso | Veredito e protesto |
-|---|---|
-| Dia inteiro exigível, encerrado, sem batidas nem fio, após adoção, cadastro válido | `furo`, `FURO_SEM_COBRANCA` ou `FURO_COM_COBRANCA_MORTA`. `app/ponto/supra_juiz.py:364-424` |
-| Intervalo apagado, inclusive realizado maior ou igual ao previsto | `furo`, `FURO_PARCIAL`. `app/ponto/supra_juiz.py:468-478,509-522` |
-| Saída sem entrada ou entrada sem saída, realizado zero | `furo`, `FURO_PARCIAL`. `app/ponto/supra_juiz.py:489-501` |
-| Extremidade especial sem par | `furo`, `FURO_PARCIAL`. `app/ponto/supra_juiz.py:343-356,431-432`, `app/ponto/services/cartorio.py:833-842` |
-| Órfã e marco efetivamente faltante | `FURO_PARCIAL` pode coexistir com `BATIDA_ORFA_FORA_TOLERANCIA`. O veredito de furo tem precedência. `app/ponto/supra_juiz.py:468-478,565-586`, `app/escala/models.py:1769-1790` |
-| Discordância apenas de pareamento, sem marco devido | `discordante`, sem protesto cobrável. `app/ponto/supra_juiz.py:555-586`, `app/escala/models.py:1774` |
-
-Os três protestos de furo devido pertencem a `PROTESTOS_QUE_COBRAM`. `app/ponto/services/furos_sem_cobranca.py:35`.
-
-A releitura O222 pode retirar o protesto após criação de cobrança pelo próprio ato, produzindo `cobrado` quando existe fio vivo. `app/ponto/services/cartorio.py:1175-1208,1756-1781`. A c11 reclassifica B e dispõe de D1 nessa hipótese. `app/chamados/reconciliador.py:1192-1198`.
-
-Chamados de outros dias fortes não entram no universo da classificação deste dia. `app/ponto/services/cartorio.py:133-158,1585-1587`. As categorias canônicas de turno cobrem os quatro motivos. `app/chamados/models.py:4624-4661`, `app/chamados/juizes.py:2443-2454`.
-
-A classificação conta qualquer fio vivo dos chamados de furo daquele dia. A existência de fio indevidamente costurado ou categoria legada fora do mapa poderia criar diferença em relação ao C2, cujo D1 exige motivo atendido. Incidência e realizabilidade desse estado em produção [nao verificado]. `app/ponto/services/cartorio.py:1617-1622`, `app/chamados/reconciliador.py:1152-1162`.
-
-**Proposta:** corrigir o MORDE com adoção anterior comprovada, duas lâmpadas apagadas e assertiva adicional da origem `reconciliador_c2`, preservando a assertiva antiga. Selar separadamente a tentativa de lavra real com B ausente. `app/chamados/tests/test_emissao_reemite_c2.py:63-72,273-289`.
-
-Para a parcial, conservar a ata atualizada junto ao instante anterior à tentativa. Usar a nova `julgada_em` depois do retorno de uma lavra independente transforma primeiro julgamento em julgamento sem fato novo. Preservar apenas o booleano anterior também perderia uma parcial sem período descoberta na lavra. `app/ponto/services/cartorio.py:424-455,1105-1112,1263-1266`. Execução dos REDs e incidência produtiva [nao verificado].
-
-## 19/12 06:33 · sessao 33febc155d41 · - · - · origem=Ronald (tmux)
-
-**Q4 — a lavra modifica três dos sete vetos do C2.**
-
-| Veto | Fonte e possibilidade de mudança |
-|---|---|
-| Piso | Competência calculada pela Empresa. Escritor independente de C. `app/ponto/services/cartorio.py:366-380`, `app/colaboradores/services/estrutura.py:18-22`. |
-| Isenção | Flag do próprio colaborador. A escrita fica serializada pela trava de sua linha. `app/core/constants.py:13-18`, `app/colaboradores/views.py:183-184`, `app/chamados/models.py:3302-3306`. |
-| Ausência | Ausência vencedora não rejeitada. A porta ordinária toma C. A lavra grava somente sua FK na célula. `app/chamados/services/materializacao.py:60-85`, `app/ponto/services/ausencia.py:75-105,466-478`, `app/ponto/portas/celula.py:1817-1839`. |
-| Protestos | A própria lavra pode alterá-los. `app/ponto/services/cartorio.py:1019-1026`. |
-| Parcial | A própria lavra altera ata e `julgada_em`, ambos insumos do veto. `app/chamados/reconciliador.py:1087-1101`, `app/ponto/portas/celula.py:1817-1839`. |
-| CVC | A própria lavra pode alterar o veredito. `app/ponto/marcos.py:166-213`, `app/ponto/services/cartorio.py:1019-1026`. |
-| Régua | Template, vínculo e escore. A lavra pode criar aviso de cadastro, mas o aviso não altera o escore. `app/ponto/services/furos_vetados.py:21-46`, `app/escala/regua_defesa.py:35-79,552-561,639-643`. |
-
-O escore é escrito pela avaliação do termômetro, pela corroboração humana ou por seu desfazimento. A porta de gravação atualiza o vínculo sem adquirir C. `app/escala/regua_defesa.py:645-768`, `app/escala/management/commands/termometro_regua.py:41-44`, `app/colaboradores/services/vinculo.py:1104-1122`.
-
-Há também escritores independentes de C no catálogo de tipos de ausência, nos templates compartilhados e na regeneração quando inexiste cobrança viva no recorte. `app/ponto/services/ausencia.py:1974-1988`, `app/escala/services/cadastro_tipo.py:309-330`, `app/ponto/portas/celula.py:263-282`.
-
-**COBPARC:** o risco temporal existe. O C2 iniciado fora do cartório chama a lavra unitária. Esta captura o julgamento anterior e restaura o contexto temporal ao retornar. A releitura seguinte pelo C2 usa então o `julgada_em` recém-gravado como anterior, podendo converter um fato novo em lista sem emissão. `app/chamados/reconciliador.py:883-897,1093-1101`, `app/ponto/services/cartorio.py:90-109,424-455,1105-1113,1263-1266`.
-
-O RED vigente cobre o C2 dentro do contexto temporal do cartório com ata já lavrada. O caminho que inicia e retorna da própria lavra precisa de RED específico. `app/ponto/tests/test_cobparc7_instante_do_ato.py:62-92`.
-
-A cura proposta preserva o julgamento anterior à tentativa, inclusive `None`, e o relógio pertinente, reaplicando o mesmo predicado sobre a ata atual. Preserva também reclassificação, D1 e savepoint. `app/chamados/reconciliador.py:883-897,1187-1198`, `app/ponto/services/cartorio.py:424-455`.
-
-Execução dos REDs propostos, incidência em produção e conta efetiva de consultas [nao verificado].
-
-_4859 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4862 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
