@@ -1,7 +1,295 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:16** · publicado em **19/12/2026 18:15** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:18** · publicado em **19/12/2026 18:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:18 · sessao a650bf3a1088 · LOGGING-DO-PONTO-SAI-PELO-LASTRESORT-DO-PYTHON · leitura · origem=Code
+
+RESUMO: achado | proximo: conciliar a fila com a cura de 25/10 e conferir a raiz da mensageria | onde: app/config/settings/saas.py:183
+
+**A classe do defeito está curada no SaaS nesta cópia.** A raiz existe, preserva WARNING, formata os registros e encaminha ERROR para o arquivo. A mensageria ainda carece de configuração explícita e o perfil on-prem continua com o defeito. `app/config/settings/saas.py:151-184`, `mensageria/config/settings.py:1-53`, `app/config/settings/prod.py:55-75`.
+
+Cópia examinada pelo hash informado, `90bcd7bdb85cdee424a6551a0170cd1636ad5d2d`. A confirmação independente do hash pelo Git ficou indisponível. [nao verificado]
+
+## 1. Settings e processos de produção
+
+| Processo | Settings declarado | Estado do defeito |
+|---|---|---|
+| Web `saas_ui` | `config.settings.saas` | Curado. `app/docs/INFRA.md:37-39`, `app/config/wsgi.py:14`, `app/config/settings/saas.py:183` |
+| Web `saas_core` | `config.settings.saas` | Curado. Mesmas referências da UI. |
+| Comandos Django do SaaS | `config.settings.saas` | Curado pelo mesmo settings. `app/manage.py:9` |
+| Crons Django por empresa | `config.settings.saas` | Executam `manage.py tenant_command` em `saas_core`. `app/config/crons.py:21,2030-2033` |
+| Web da mensageria | `config.settings` | Ausência de `LOGGING` explícito. `mensageria/config/wsgi.py:3`, `mensageria/config/settings.py:1-53`, `docker-compose.mensageria.yml:20` |
+| Comandos e crons da mensageria | `config.settings` | Mesma lacuna de configuração. `mensageria/manage.py:4`, `mensageria/bin/sentinela_diario.sh:16`, `mensageria/bin/negou_fogo_diario.sh:10-11` |
+| On-prem legado | `config.settings.prod` | Sem raiz configurada. O próprio arquivo declara que esse perfil não está em uso. `app/config/settings/prod.py:31-35,55-75` |
+
+Os pontos de entrada usam `setdefault`, permitindo sobrescrita por variável de ambiente. Os settings efetivamente carregados pelos processos vivos permanecem [nao verificado]. `app/config/wsgi.py:14`, `app/config/asgi.py:14`, `app/manage.py:9`, `mensageria/config/wsgi.py:3`.
+
+### Roteamento atual do SaaS
+
+| Logger | DEBUG | INFO | WARNING | ERROR |
+|---|---|---|---|---|
+| Apps sem configuração própria | Descartado | Descartado | Console | Console + `errors.log` |
+| `ponto.*` | Descartado | `ponto.log` | `ponto.log` | `ponto.log` + console |
+| `django`, `django.request` | Descartado | Descartado | Descartado | Console + `errors.log` |
+
+Fonte da tabela: `app/config/settings/saas.py:122-183`.
+
+O `ponto` já tem arquivo próprio em INFO e interrompe a propagação. Seu WARNING deixou de aparecer pelo `lastResort` e possui destino específico. Seu ERROR também fica fora de `errors.log`, sendo registrado em `ponto.log` e console. `app/config/settings/saas.py:160-181`.
+
+Os handlers de console são `logging.StreamHandler` sem `stream` explícito, portanto o destino padrão é stderr. O Docker agrega essas emissões aos logs do container. `app/config/settings/saas.py:131-135,155-159`, `bin/vigia_logins.sh:45`.
+
+### Particularidade do Gunicorn
+
+As duas cascas declaram uma raiz Gunicorn em INFO com handlers vazios. Os loggers próprios de acesso e erro são isolados. A configuração Django posterior instala a raiz do SaaS. Uma cura na configuração do Gunicorn poderia interferir no contrato de acesso já existente. `app/gunicorn.conf.py:103-115`, `app/gunicorn.core.conf.py:95-107`, `app/core/tests/test_access_log_persistido.py:61-85`.
+
+Na mensageria, a declaração disponível executa Gunicorn sem configuração de logging própria. Existem emissores reais, inclusive o WARNING de `nucleo.diario` e o ERROR do comando `enviar_outbox`. O comportamento efetivo do Gunicorn e do `lastResort` nesse serviço permanece [nao verificado]. `docker-compose.mensageria.yml:20`, `mensageria/nucleo/diario.py:146`, `mensageria/nucleo/management/commands/enviar_outbox.py:72`.
+
+## 2. Quem lê os logs
+
+### Leitores operacionais
+
+| Leitor | O que consome | Efeito possível da mudança |
+|---|---|---|
+| Docker logs | Streams das cascas | WARNING de app passa a ter hora, nível e logger. `app/config/settings/saas.py:151-159` |
+| `importerror_na_janela.sh` | `errors.log`, timestamp, `Internal Server Error:` e traceback | Novo ERROR pode entrar no universo lido. Duplicação pode inflar contagem. `bin/importerror_na_janela.sh:16,27-48`, `bin/deploy.sh:407` |
+| `selo_paginas_500.sh` | Linhas Docker que casam ` -> 50[0-9] ` | Duplicata que case o padrão aumenta o contador. `bin/selo_paginas_500.sh:15-19`, `bin/placar_code.sh:174` |
+| Vigia de logins | Docker logs de `saas_core`, `POST /api/auth/login/` | Duplicata aumenta tentativas e 401 por linha. O conjunto de aparelhos usa deduplicação. `bin/vigia_logins.sh:45-54`, `bin/vigia_logins_conta.py:20-38` |
+| Lavra de abriu e não bateu | Docker logs das duas cascas | O parser exige campos de acesso. Duplicata idêntica é absorvida pelos conjuntos usados na apuração. `bin/lavrar_abriu_nao_bateu.sh:20-24`, `app/ponto/services/abriu_nao_bateu.py:31-90` |
+| Placar, latência UI | Linhas de acesso em Docker logs | Duplicação parcial pode alterar amostragem e p95. `bin/placar_code.sh:428-442` |
+| Portas da tela | `access-ui.log*` | Conta requisições e usuários distintos. O isolamento dos loggers Gunicorn protege esse leitor da raiz Django. `app/core/portas_da_tela.py:109-125`, `app/gunicorn.conf.py:103-115` |
+| Codex, latência core | `access-core.log*` | Depende do arquivo de acesso persistido. `bin/codex_pergunta.sh:787-790` |
+
+A ocorrência real de novas linhas que coincidam com os padrões dos vigias permanece [nao verificado].
+
+### Leitor específico de `ponto.log`
+
+Há consumidor de negócio das linhas de recusa crítica, inclusive nos arquivos rotacionados.
+
+- `bin/recusa_estado.py:35-45,59-68` chama o leitor de `app/core/recusa_critica.py:95-139`.
+- `bin/gerar_estado.py:247-256` leva os contadores ao ESTADO.
+- `app/api/views_mensageria.py:142-151,1873-1888` usa o caminho configurado pelo `pontofile` para responder à mensageria.
+- `bin/tests/test_recusa_estado.sh:96-117,199-214,229-240` certifica o leitor, inclusive a contagem de linhas repetidas.
+
+Mover a recusa para outro arquivo, alterar seu formato ou duplicá-la em `ponto.log` pode mudar o resultado desses consumidores. `app/core/recusa_critica.py:95-139`, `bin/tests/test_recusa_estado.sh:229-240`.
+
+### Crons, sondas e vigias de execução
+
+| Consumidor | Contrato observado |
+|---|---|
+| Crons | Redirecionam stdout e stderr para logs individuais. Linhas novas aparecem nesses arquivos. `app/config/crons.py:2020-2034` |
+| Vigia de cron quebrado | Julga RC, incluindo o significado especial de RC 2. A mudança apenas no logging não altera essa decisão. `bin/cron_run.sh:11-36` |
+| Sonda frota | Filtra stdout e mantém stderr separado. `bin/sonda_frota.sh:41-47` |
+| Sonda leitura | Seleciona `sombra` ou `saas` e captura stdout junto com stderr. `bin/sonda_leitura.sh:94-96,203,235-243` |
+| Sonda rollback | Procura o último marcador `^SONDA_ROLLBACK\|`. `bin/sondas.sh:36-42`, `bin/sondas_rollback.py:66-72` |
+| Vigia árvore | Executa testes em `ci`, captura ambos os streams e verifica o resultado do unittest. `bin/vigia_arvore.sh:85-86,105,113,133-148`, `bin/vigia_veredito.sh:11-15` |
+| Placar, comandos | Há leitor que usa `tail -2` antes de extrair a métrica. Uma linha adicional no fim da saída pode deslocá-la. `bin/placar_code.sh:514-516` |
+
+Por isso, o destino stderr do handler merece ser preservado no desenho. A ocorrência concreta de corrupção dessas saídas em produção está [nao verificado]. `bin/sonda_frota.sh:41-47`, `bin/placar_code.sh:514-516`.
+
+### Testes com `assertLogs` e `assertNoLogs` [nao verificado]
+
+O censo encontrou consumidores nos seguintes grupos.
+
+- **Core:** `app/core/tests/test_engolir_loud.py:15,25,33`, `app/core/tests/test_contrato_recusa_critica.py:232,241`.
+- **API:** `app/api/tests/test_ausencia_4xx_com_motivo.py:76-166`, `app/api/tests/test_bo_atestado_409_mudo.py:75`, `app/api/tests/test_o204_hora_do_aparelho.py:106,126`.
+- **Chamados:** `app/chamados/tests/test_hx_ata_nao_sabe.py:85`, `test_raiz_disputa_acervo.py:297`, `test_e4c_f5_a1c_passagem_da_ausencia.py:497`, `test_hx_disputa_muda_sem_ata.py:54`, `test_o318_card_nao_oferece_o_que_a_porta_recusa.py:186`, `test_badge_topo_coerente.py:51`, `test_e4_c20.py:200`.
+- **Ponto:** `app/ponto/tests/test_dp_lote_rejeita_sob_trava.py:340,419,453`, `test_feriado_um_juiz_porta.py:512`, `test_e4b_c5_sem_banco.py:1797,1812`, `test_guardas_par_relampago.py:83`, `test_feriado_um_juiz.py:228`, `test_razao_sobra_c11_sem_banco.py:780,796`, `test_selo_engolir_conta.py:62`, `test_juiz_unico_eventos.py:443,598-638`, `test_lost_update_ausencia_c10.py:151`, `test_previsto_zerado_sem_guarda.py:239-300`, `test_o273_recusa_do_sistema_envelhece.py:264`.
+- **Colaboradores:** `app/colaboradores/tests/test_e4cal_l1_calendario_le_o_d4.py:273`, `test_calendario_um_juiz.py:97`.
+- **Folha:** `app/folha/tests/test_porta_sem_beco_item4.py:111`, `test_porta_sem_beco_item2.py:221-595`.
+
+Esses testes capturam registros no logger escolhido. Conseguem encontrar a emissão original, inclusive INFO, independentemente de seu destino na configuração de produção. Precisam do selo de roteamento como complemento. `app/core/tests/test_engolir_loud.py:15-37`, `app/ponto/tests/test_logging_de_todo_app.py:12,69-101`.
+
+### Testes que leem stderr [nao verificado]
+
+Foram encontrados testes de stderr explícito dos comandos Django, entre eles `app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:386-396`, `app/chamados/tests/test_medir_passivo_slot_celula.py:130-140` e `app/escala/tests/test_desfazer_corroboracao_regua_sem_banco.py:24,66`. Existe também captura de stderr do argparse nos testes `app/chamados/tests/test_e4a2_disparar_e_vigia.py:121` e `test_e4a2_matriz_memoria.py:98`.
+
+Nenhum leitor que exija especificamente o formato cru do `lastResort` foi localizado na busca. A ausência absoluta desse tipo de leitor permanece [nao verificado].
+
+## 3. Volume e dado pessoal
+
+### INFO que passaria a aparecer
+
+O censo estático encontrou 27 pontos de chamada INFO e um DEBUG, excluindo testes e migrações. Destes, 16 INFO ficam abaixo da raiz WARNING do SaaS. Para fazê-los aparecer seria preciso baixar o nível efetivo do logger **e** do handler. `app/config/settings/saas.py:155-183`.
+
+| App/logger | Conteúdo que passaria a aparecer em INFO |
+|---|---|
+| `chamados.signals` | Disputa e quantidade de regularizações materializadas. `app/chamados/signals.py:151-152` |
+| `chamados.fcm_utils` | Tipo de mensagem, ID e prefixo real do token FCM. `app/chamados/fcm_utils.py:86` |
+| `chamados.services.disputa_emissao` | Disputa, perguntas sem dia e motivos de supressão de push. `app/chamados/services/disputa_emissao.py:456,2061-2062` |
+| `chamados.reconciliador` | IDs, datas, status, vetos e motivos. `app/chamados/reconciliador.py:1110,1114-1115,1128,1233,1236-1238,1255,2114,2135` |
+| API | Registro e logout de FCM, colaborador e prefixo do token. `app/api/views.py:2400,2415`, `app/api/views_core.py:998` |
+| `escala.services.cadastro_tipo` | Tipo anterior/novo, motivo livre e ator. `app/escala/services/cadastro_tipo.py:137-138` |
+
+### INFO que já possui destino
+
+As outras 11 chamadas INFO estão sob `ponto.*` e possuem destino em `ponto.log`. `app/config/settings/saas.py:160-167,181`.
+
+- Fechamento, período, minutos, IDs, motivos e contadores. `app/ponto/services/fechamento.py:1083-1084,1254-1255,1616-1617,1765-1766,2084-2086,2248-2250,2282-2284`.
+- Metadados de upload, ID, tipo, tamanho e plataforma. `app/api/views.py:1686-1689,1751-1755`, `app/ponto/views.py:2650-2654`.
+- Ensaio de apuração, período, empresas e quantidade de colaboradores. `app/ponto/services/diff_frota.py:95-97`.
+
+O DEBUG direto localizado registra falha no fechamento de anexo, ID da ausência e `exc_info`. Continua suprimido mesmo que a raiz seja baixada para DEBUG, devido ao nível INFO próprio do `ponto`. `app/ponto/services/atestados_lote.py:170-172`, `app/config/settings/saas.py:161-167,181`.
+
+A frequência efetiva dessas chamadas e o volume diário adicional são [nao verificado].
+
+### Dados pessoais
+
+Há exposição possível também nos níveis que já possuem destino.
+
+| Dado | Evidência |
+|---|---|
+| Nome completo | ERROR de recálculo escreve `colab.nome`. `app/ponto/services/fechamento.py:1578-1580` |
+| CPF integral | WARNING de diagnóstico de câmera. `app/api/views.py:2609-2621` |
+| Username que pode conter CPF | Warnings de regeneração, recusa crítica e push. Há criação e atualização de username a partir do CPF. `app/ponto/portas/regen_exportada.py:329-331`, `app/core/recusa_critica.py:70-85`, `app/chamados/push_utils.py:54`, `app/colaboradores/views.py:1285-1296,1462-1464` |
+| Token | Prefixo real de 12 caracteres do FCM, inclusive em INFO, WARNING e ERROR. `app/chamados/fcm_utils.py:44,86,91,97`, `app/api/views.py:2400,2415`, `app/api/views_core.py:998` |
+| Matrícula e texto livre | Diagnóstico e resposta inválida. `app/api/views.py:2431-2436`, `app/chamados/models.py:4481-4498` |
+| Atestado | A allowlist exclui descrição, CID, médico, nome e conteúdo do arquivo. Registra mensagem de erro, que pode carregar conteúdo livre. `app/api/views.py:1864-1868,1883-1887` |
+| Coordenadas | Os logs identificados do ping registram contexto da assinatura, IDs e mensagens de erro. As coordenadas não aparecem como argumentos diretos nesses registros. `app/api/views.py:138-204,2261-2276`, `app/api/views_core.py:56-120,869-874` |
+
+A presença efetiva de informações pessoais adicionais em exceções, motivos livres ou tracebacks permanece [nao verificado]. `app/core/observ.py:73-82`, `app/core/erros.py:73-75`.
+
+### Rotação e acesso
+
+| Arquivo | Nível | Rotação |
+|---|---|---|
+| `/app/logs/errors.log` | ERROR | 5 MiB, três backups. `app/config/settings/saas.py:136-143` |
+| `/app/logs/ponto.log` | INFO | 5 MiB, três backups. `app/config/settings/saas.py:160-167` |
+| `/app/logs/errors.log` on-prem | ERROR | 5 MiB, três backups. `app/config/settings/prod.py:63-69` |
+
+O diretório é criado com `makedirs(..., exist_ok=True)`. Os handlers não estipulam modo de permissão. `app/config/settings/saas.py:118`, `app/config/settings/prod.py:54`.
+
+Permissões, proprietário, grupo, umask, retenção do Docker e comportamento da rotação concorrente com múltiplos workers em produção estão [nao verificado].
+
+## 4. A classe já foi curada?
+
+**Sim, no settings SaaS, pela obra LOG-BEST-EFFORT-EM-DOBRO.** O registro de fechamento informa pouso de `a86d0e1d` em 25/10 e registra a linha formatada de smoke. `app/docs/BACKLOG.md:1250`, `app/docs/RELATO-ARQUIVO.md:50506-50512`.
+
+Existe uma divergência documental. A linha original continua em FILA e a linha fechada atribui a alteração a `base.py`. O código efetivo da cura nesta cópia está em `saas.py`. `app/docs/BACKLOG.md:3336,1250`, `app/config/settings/saas.py:151-184`.
+
+O selo `test_logging_de_todo_app.py` já verifica:
+
+- Existência de handler na cadeia. `app/ponto/tests/test_logging_de_todo_app.py:78-82`.
+- Ausência do mesmo handler duas vezes na cadeia. `app/ponto/tests/test_logging_de_todo_app.py:84-91`.
+- Passagem de WARNING e presença do formatter denominado `full`. `app/ponto/tests/test_logging_de_todo_app.py:93-101`.
+
+O resultado atual da execução dos testes permanece [nao verificado]. O relato registra uma execução histórica verde, `app/docs/RELATO-ARQUIVO.md:50511`.
+
+**Lacunas do selo existente:**
+
+- Examina apenas o dict de `saas.py`. `app/ponto/tests/test_logger_ponto_vai_para_arquivo.py:32-45`.
+- O censo de loggers aceita argumentos literais e perde casos com `__name__`, constantes como `LOGGER` e outros nomes dinâmicos. `app/ponto/tests/test_logging_de_todo_app.py:26-50`, `app/core/recusa_critica.py:30,85`.
+- A asserção de formato verifica o identificador `full`, permitindo que seu formato real seja alterado. `app/ponto/tests/test_logging_de_todo_app.py:100-101`.
+- Dois handlers com nomes diferentes escrevendo no mesmo destino passam pelo teste de duplicação por nome. `app/ponto/tests/test_logging_de_todo_app.py:84-91`.
+
+## 5. Desenho mais curto da cura
+
+### SaaS
+
+A solução na origem está presente. O trecho que realiza a cura é este, dentro de `LOGGING`.
+
+```python
+'appconsole': {
+    'level': 'WARNING',
+    'class': 'logging.StreamHandler',
+    'formatter': 'full',
+},
+```
+
+```python
+'root': {'handlers': ['appconsole', 'errfile'], 'level': 'WARNING'},
+```
+
+`app/config/settings/saas.py:155-159,183`.
+
+O formato é `%(asctime)s %(levelname)s %(name)s %(message)s`, com WARNING no console e ERROR também no arquivo rotativo. `app/config/settings/saas.py:122,136-143,155-159`.
+
+O próximo passo no SaaS é regularizar a fila e complementar a comprovação. A implementação já atende à regra de curar a raiz e à proibição de INFO em `errors.log`. `app/docs/BACKLOG.md:3336`, `app/config/settings/saas.py:136-183`.
+
+### `prod.py`, se confirmado algum consumidor ativo
+
+Proposta de delta mínimo, reproduzindo a regra da raiz existente no SaaS e eliminando a duplicação do handler dos loggers Django.
+
+```python
+# Dentro de handlers
+'appconsole': {
+    'level': 'WARNING',
+    'class': 'logging.StreamHandler',
+    'formatter': 'full',
+},
+
+# Dentro de loggers
+'django.request': {
+    'handlers': ['errfile'], 'level': 'ERROR', 'propagate': False,
+},
+'django': {
+    'handlers': ['errfile'], 'level': 'ERROR', 'propagate': False,
+},
+
+# Dentro de LOGGING
+'root': {'handlers': ['appconsole', 'errfile'], 'level': 'WARNING'},
+```
+
+Base da proposta: `app/config/settings/prod.py:55-75`, `app/config/settings/saas.py:155-174,183`. O perfil on-prem é declarado inativo em `app/config/settings/prod.py:31-35`.
+
+### Mensageria
+
+Proposta de cura para o serviço separado, condicionada à confirmação da lacuna no processo efetivo. Como o serviço monta `./mensageria` em `/srv`, o desenho abaixo dá a ele arquivo próprio persistente nesse volume. O caminho novo é uma decisão técnica proposta, ainda sem comprovação de permissões. `docker-compose.mensageria.yml:13-14`, `mensageria/Dockerfile:2`, [nao verificado].
+
+```python
+import os
+
+os.makedirs('/srv/logs', exist_ok=True)
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'full': {'format': '%(asctime)s %(levelname)s %(name)s %(message)s'},
+    },
+    'handlers': {
+        'appconsole': {
+            'level': 'WARNING',
+            'class': 'logging.StreamHandler',
+            'formatter': 'full',
+        },
+        'errfile': {
+            'level': 'ERROR',
+            'class': 'logging.handlers.RotatingFileHandler',
+            'filename': '/srv/logs/errors.log',
+            'maxBytes': 5 * 1024 * 1024,
+            'backupCount': 3,
+            'formatter': 'full',
+        },
+    },
+    'loggers': {
+        'django.request': {
+            'handlers': ['appconsole', 'errfile'],
+            'level': 'ERROR',
+            'propagate': False,
+        },
+        'django': {
+            'handlers': ['appconsole', 'errfile'],
+            'level': 'ERROR',
+            'propagate': False,
+        },
+    },
+    'root': {'handlers': ['appconsole', 'errfile'], 'level': 'WARNING'},
+}
+```
+
+Modelo da regra em `app/config/settings/saas.py:119-183`. Sitio proposto `mensageria/config/settings.py:1-53`. A compatibilidade efetiva com o Gunicorn e as permissões do novo destino precisam de comprovação [nao verificado].
+
+### Casos pela regra, respostas e mutantes
+
+Executar o dict real em processo de teste isolado, redirecionando os arquivos para diretório temporário. O teste vizinho já demonstra emissão com `RotatingFileHandler` isolado. `app/ponto/tests/test_logger_ponto_vai_para_arquivo.py:147-176`.
+
+| Caso | Resposta esperada pela regra | Mutantes que deve matar |
+|---|---|---|
+| Logger de app comum em WARNING | Uma entrada de console, com data, nível, nome e mensagem. Nenhuma em `errors.log`. `saas.py:122,136-159,183` | Remover raiz, subir raiz/console para ERROR, retirar formato, baixar errfile para WARNING. |
+| Mesmo logger em ERROR | Uma entrada no console e uma no arquivo. `saas.py:136-159,183` | Retirar errfile, retirar console, de
+
+[truncado em 20000 de 29706 caracteres]
 
 ## 19/12 18:16 · sessao fb362a1871be · - · - · origem=Ronald (tmux)
 
@@ -1796,368 +2084,4 @@ Se contrafolga significa ato humano explícito de trabalho, o corte de dezembro 
 
 **Produção:** o anexo confirma a origem da obra. Quantidade de pessoas, dias, valor financeiro e extensão do passivo atual [nao verificado].
 
-## 19/12 17:53 · sessao 36ce93497e1e · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: medir alcance das cinco classes e corrigir as portas de escrita primeiro | onde: app/ponto/views.py:3631
-
-As cinco linhas ainda têm fundamento no código da cópia. O alcance atual em produção está [nao verificado]. As consultas abaixo são propostas de leitura, sem execução.
-
-## 1. [nome] — VIEW-EMPRESAS-VISIVEIS
-
-**1. Já faz? Defeito confirmado, com alcance maior que o registro original.**
-
-`feriado_vira_trabalho_view` verifica a permissão `editar_escalas`, mas carrega diretamente o colaborador pelo identificador recebido.
-
-```python
-colab = get_object_or_404(Colaborador, pk=form.cleaned_data['colab'])
-```
-
-Confere a oferta do calendário e chama `editar_dia`, que efetivamente altera a célula. Falta conferir o alcance do usuário e a visibilidade da empresa. (`app/ponto/views.py:3624-3650`, `app/ponto/portas/celula.py:701-788`)
-
-Há duas restrições distintas.
-
-- `empresas_visiveis()` seleciona empresas ativas e exclui o prefixo de CNPJ `11222333`, usado para diagnóstico. A função é global. (`app/colaboradores/queries.py:78-87`)
-- Existe restrição por usuário em `get_colaboradores_visiveis(user)`. Supervisores têm alcance pelas empresas dos setores associados aos seus grupos. Outros perfis têm alcance por posto, pelo próprio colaborador ou acesso amplo. (`app/colaboradores/mixins.py:200-265`, `app/colaboradores/models.py:595-624`)
-
-`tem_acao` verifica a permissão funcional. A supervisão recebe `editar_escalas` na configuração padrão. Portanto, um supervisor pode alcançar pela porta direta um colaborador fora de seu setor. As permissões efetivamente concedidas em produção estão [nao verificado]. (`app/colaboradores/mixins.py:322-362`)
-
-**Censo das portas irmãs encontradas**
-
-| Porta | Situação | Prova |
-|---|---|---|
-| Feriado vira trabalho | Escrita, colaborador por PK direto | `app/ponto/views.py:3624-3650` |
-| Resolver dia | Escrita, colaborador por PK direto | `app/ponto/views.py:3512-3566` |
-| Regularizar | Formulário e escrita, colaborador por PK direto | `app/colaboradores/views.py:3119-3156` |
-| Calendário | Leitura direta | `app/colaboradores/views.py:2082-2117` |
-| Drawer diagnóstico | Já restringe por usuário, falta empresa visível | `app/colaboradores/views.py:3104-3114` |
-| Painéis de fechamento e vínculo | Leitura direta | `app/ponto/views.py:987-1027`, `app/colaboradores/views.py:269-275` |
-| Detalhe geográfico e atos sobre batida | Leitura e escrita por PK direto | `app/ponto/views.py:3420-3468` |
-| Par Relâmpago | Já exige os dois recortes | `app/ponto/services/par_relampago_na_lista.py:382-409` |
-
-O retrato da folha apresenta também seleção explícita de empresa por PK fora de `empresas_visiveis()`. (`app/folha/views_retrato.py:149-166`)
-
-Censo integral de todas as portas do sistema [nao verificado].
-
-**2. Quanto afeta?**
-
-Consulta para contar pessoas e células potencialmente acessíveis fora do alcance de um usuário `u` com `editar_escalas`.
-
-```python
-from colaboradores.models import Colaborador
-from colaboradores.queries import empresas_visiveis
-from colaboradores.mixins import get_colaboradores_visiveis
-from escala.models import CelulaDia
-
-permitidos = get_colaboradores_visiveis(u).filter(
-    empresa__in=empresas_visiveis()
-)
-fora = Colaborador.objects.exclude(pk__in=permitidos.values("pk"))
-dias = CelulaDia.objects.filter(colaborador__in=fora, trabalha=False)
-
-print(fora.count(),
-      dias.values("colaborador_id").distinct().count(),
-      dias.count())
-```
-
-Esse é um teto de exposição para a porta de feriado. A elegibilidade efetiva ainda depende da oferta do calendário e das guardas do escritor. (`app/ponto/views.py:3640-3650`, `app/escala/models.py:1839-1849`)
-
-Para contar alterações registradas nessa porta sobre colaboradores atualmente fora do alcance de `u`
-
-```python
-from core.models import LogAuditoria
-
-atos = LogAuditoria.objects.filter(
-    usuario=u,
-    acao="editar_dia",
-    modelo="CelulaDia",
-    valor_depois__motivo__startswith="feriado vira dia de trabalho: ",
-    valor_antes__trabalha=False,
-    valor_depois__trabalha=True,
-)
-afetados = CelulaDia.objects.filter(
-    colaborador__in=fora, pk__in=atos.values("objeto_id")
-)
-
-print(afetados.values("colaborador_id").distinct().count(),
-      afetados.values("colaborador_id", "data").distinct().count())
-```
-
-Fontes do registro e seus campos. (`app/ponto/portas/celula.py:761-769`, `app/core/models.py:295-307`)
-
-Alcance histórico do usuário no instante da edição e acessos de leitura já realizados [nao verificado].
-
-**3. Cabe na origem?** Sim, pela validação do alvo na entrada de cada porta. A correção pode reaproveitar os dois querysets existentes. (`app/colaboradores/mixins.py:200-265`, `app/colaboradores/queries.py:78-87`)
-
-**4. Classe já curada ou em outra obra?**
-
-- [nome] permanece registrada. `app/docs/BACKLOG.md:2209`.
-- `UI-EMPRESA-OCULTA-POR-PK` e `ESCOPO-POR-BASE` são trabalhos relacionados. `app/docs/BACKLOG.md:2654,2915`, `app/docs/RELATO.md:9693,8783-8784`.
-- Há molde funcional na porta Par Relâmpago. `app/ponto/services/par_relampago_na_lista.py:382-409`.
-- Leis pertinentes em `app/docs/LEIS.md:60,65,69`. Absorção integral da [nome] em `CORTES.md` [nao verificado].
-
-**5. Desenho mínimo de obra**
-
-Centralizar a seleção do colaborador autorizado em `colaboradores/mixins.py` e aplicá-la nas portas identificadas de `ponto/views.py` e `colaboradores/views.py`. As views leem o queryset autorizado. O escritor `editar_dia` continua responsável pela célula e sua auditoria. (`app/colaboradores/mixins.py:200-265`, `app/ponto/portas/celula.py:701-788`)
-
-**RED proposto:** supervisor da empresa A forja o PK de colaborador da empresa B. Repetir com empresa de diagnóstico e empresa inativa. A porta deve recusar antes de carregar ou alterar o dia. O colaborador autorizado continua passando.
-
-## 2. MESA-BOTOES-CEGOS-SEM-TRATADOR
-
-**1. Já faz? Defeito confirmado nos dois botões.**
-
-| Botão | POST emitido | Destino e resultado |
-|---|---|---|
-| Aplicar correção sugerida | `acao=confirmar_correcao_pergunta`, `chamado_id`, `pergunta_id` | `modal_fio.html:191-197` |
-| Apagar | `acao=apagar_pergunta_cega`, `chamado_id`, `pergunta_id` | `modal_fio.html:198-204` |
-
-Caminho comum, seguindo o POST efetivamente emitido pelos formulários.
-
-1. `app/chamados/urls.py:42` encaminha à view `modal_fio_colaborador`.
-2. `app/chamados/views.py:903-915` valida gestor, carrega colaborador e marca followups lidos.
-3. `app/chamados/views.py:986-989` encaminha para `processar_post_fio`.
-4. `app/chamados/services/fio.py:760-763` recebe os campos. Os tratadores das linhas 769-819 não reconhecem as duas ações.
-5. O ramo de resposta rápida exige `conteudo`, ausente nos formulários. `app/chamados/services/fio.py:981-982`.
-6. Ambos chegam ao retorno **“Nada a fazer.”** `app/chamados/services/fio.py:1019`.
-
-O teste de correção manipula diretamente o modelo. O contrato da rota B verifica a presença dos botões no HTML. Essas provas deixam o POST descoberto. (`app/chamados/tests/test_corrigir_pergunta_cega.py:54-74`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:194-214`)
-
-**2. Quanto afeta?**
-
-O anexo registra o chamado 36687. Quantidade atual de perguntas, pessoas, dias e cliques frustrados [nao verificado].
-
-Consulta usando os leitores da própria mesa, para um gestor `u`.
-
-```python
-from django.db.models import Q
-from chamados.models import ChamadoColaborador as C
-from chamados.models import PerguntaDisputa as P, DecisaoPergunta as D
-from chamados.services.fio import (
-    carga_dos_cartoes_do_fio,
-    disputa_do_cabecalho_no_fio,
-    disputa_fechada_da_reabertura_admin,
-)
-from chamados.juizes import pergunta_respondida
-from chamados.templatetags.chamados_extras import pergunta_cega
-from chamados.utils import pode_agir_chamado
-from chamados.views import _is_gestor
-
-ids = set()
-if _is_gestor(u):
-    pessoas = P.objects.filter(
-        motivo__in=("saida_sem_entrada", "orfao_14h")
-    ).order_by().values_list("disputa__colaborador_id", flat=True).distinct()
-
-    for cid in pessoas:
-        cs = list(C.objects.filter(colaborador_id=cid))
-        eleitas, por_ch, proprias, disputas, _ = carga_dos_cartoes_do_fio(
-            cid, [c.pk for c in cs], com_fechadas=True
-        )
-        for c in cs:
-            ps = por_ch.get(c.pk, ())
-            d = disputa_do_cabecalho_no_fio(
-                c.pk, ps, eleitas, disputas,
-                disputa_fechada_da_reabertura_admin(proprias.get(c.pk, ()))
-            )
-            if d and pode_agir_chamado(u, c):
-                ids.update(p.pk for p in ps
-                           if pergunta_cega(p)
-                           and not pergunta_respondida(D.composta(p)))
-
-q = P.objects.filter(pk__in=ids)
-print(q.count(),
-      q.order_by().values("disputa__colaborador_id").distinct().count(),
-      q.filter(conversa=False, data_evento__isnull=False).order_by()
-       .values("disputa__colaborador_id", "data_evento").distinct().count(),
-      q.filter(Q(conversa=True) | Q(data_evento__isnull=True)).count())
-```
-
-Retorna perguntas expostas, pessoas, pessoa-dia e perguntas sem dia factual identificável. (`app/chamados/services/fio.py:298-359,448-473`, `app/chamados/models.py:3015-3038,5150-5163`, `app/chamados/juizes.py:346-350,1745-1754`, `app/templates/chamados/partials/modal_fio.html:188-204`)
-
-**3. Cabe na origem?** Parcialmente. A emissão atual procura derivar a data e recusa nascimento quando o texto continua ausente. As perguntas legadas continuam podendo chegar à mesa. Desabilitar a oferta cega elimina a promessa frustrada. Executar a correção exige tratador. (`app/chamados/services/disputa_emissao.py:365-387`, `app/chamados/services/fio.py:1019`)
-
-**4. Classe já curada ou em outra obra?**
-
-- A medida foi arquivada, mas o achado dos botões segue registrado. `app/docs/BACKLOG.md:2175-2176`.
-- A família de portas que enganam integra `CHAMADO-PRESO-CLASSE-PORTAS-2611`, na E2 de ESCRITOR-UNICO-DE-CHAMADO. `app/docs/BACKLOG.md:850-851`, `app/docs/RELATO.md:12563,12696`.
-- Existem atos irmãos tratados na mesma porta. `app/chamados/services/fio.py:786-819,898-912`.
-- Leis pertinentes em `app/docs/LEIS.md:65,146,153`. Absorção literal da cura em `CORTES.md` [nao verificado].
-
-**5. Desenho mínimo de obra**
-
-Acrescentar os atos ao tratador `chamados/services/fio.py`, com releitura da pergunta sob `PerguntaDisputa.trava_na_ordem`, confirmação de vínculo ao chamado, autorização e estado vigente. (`app/chamados/models.py:3239-3259`, `app/chamados/services/fio.py:818-881`)
-
-A correção deve usar o catálogo e a autoridade da data factual, inclusive quando uma jornada cruza a meia-noite. O leitor permanece a apresentação da pergunta. (`app/chamados/catalogo/query.py:45-66`, `app/chamados/models.py:3676-3685`, `app/chamados/juizes.py:1075-1089`)
-
-Para Apagar, existe a porta de retratação por fato extinto, que preserva identidade e decisões. A ausência de data exige confirmação do fato antes de oferecer esse ato. (`app/chamados/models.py:2441-2508,2546-2564`)
-
-Arquivos propostos para alteração:
-
-- `chamados/services/fio.py`
-- `chamados/models.py`, se necessária uma operação de correção auditada
-- `templates/chamados/partials/modal_fio.html`
-- `chamados/tests/test_corrigir_pergunta_cega.py`
-
-**RED proposto:** realizar os dois POSTs reais. Correção válida atualiza a apresentação e grava trilha. Pergunta respondida, de outro colaborador ou sem data factual segura é recusada. Retratação válida preserva o histórico. Falha na auditoria desfaz o ato. (`app/core/observ.py:94-152`, `app/chamados/models.py:5296-5355`)
-
-## 3. RETRATO-PDF-HORA-DA-GERACAO
-
-**1. Já faz? A tela já avisa. O PDF continua com o defeito.**
-
-O recorte comum lê a foto gravada e calcula a hora da lavra mais antiga do conjunto.
-
-```python
-_atualizado = min([r.lavrado_em for r in _retratos], default=None)
-```
-
-Também consulta `frescor_dos_retratos` e entrega `frescor_aviso`. (`app/folha/views_retrato.py:194-214,240-244`)
-
-A tela exibe esse aviso ou a hora da atualização. (`app/templates/folha/_retrato_barra.html:20-23`)
-
-O PDF recebe o mesmo `_rec`, mas seu cabeçalho usa apenas título, pessoas e contadores. O rodapé recebe `timezone.now()` do gerador auditável e imprime “Gerado em”. A hora da lavra e o aviso ficam fora do papel. (`app/folha/views_retrato.py:397-399,429-439,477-483`, `app/relatorios/pdf_base.py:70-79,145-151`)
-
-O dado do anexo registra col967, foto de 06:49 e situação viva de rescisão. Estado atual desse caso [nao verificado].
-
-**2. Quanto afeta?**
-
-Toda foto emitida por essa rota está sujeita à omissão do carimbo da fonte. A comparação de frescor já possui autoridade no código. (`app/folha/retrato_folha.py:1504-1546`)
-
-Consulta para contar o universo gravado e a parcela cujo fechamento mudou depois da lavra.
-
-```python
-from django.db.models import Exists, OuterRef
-from colaboradores.queries import empresas_visiveis
-from folha.models import RetratoFolha
-from ponto.models import FechamentoMensal
-
-mudou = FechamentoMensal.objects.filter(
-    colaborador__empresa_id=OuterRef("empresa_id"),
-    mes=OuterRef("mes"),
-    ano=OuterRef("ano"),
-    atualizado_em__gt=OuterRef("lavrado_em"),
-)
-q = RetratoFolha.objects.filter(
-    empresa__in=empresas_visiveis()
-).annotate(desatualizado=Exists(mudou))
-
-def contar(qs):
-    pessoas, dias = set(), set()
-    sem_datas = 0
-    for linhas in qs.values_list("linhas", flat=True).iterator():
-        for l in linhas:
-            pessoas.add(l["colab"])
-            dias.update((l["colab"], d) for d in l.get("datas") or [])
-            sem_datas += l.get("status") == "fora" and l.get("datas") is None
-    return len(pessoas), len(dias), sem_datas
-
-print(contar(q), contar(q.filter(desatualizado=True)))
-```
-
-A consulta lê os JSONs pelo ORM e conta internamente pessoas e dias gravados, incluindo a quantidade de linhas retidas sem datas conhecidas. (`app/folha/models.py:298-341,343-367`, `app/ponto/models.py:484`)
-
-Mudança de carimbo comprova desatualização pelo critério existente. Divergência efetiva de cada pessoa e dia [nao verificado]. A foto anterior é substituída na próxima lavra. (`app/folha/management/commands/lavrar_retrato_folha.py:77-79`)
-
-**3. Cabe na origem?** Sim. Para o defeito do PDF basta exibir a hora da fonte e o aviso já calculado. A invalidação da própria foto é uma questão adicional da O48, passo 6. (`app/folha/views_retrato.py:205-214`, `app/docs/BACKLOG.md:1698-1699`)
-
-**4. Classe já curada ou em outra obra?**
-
-- Aviso da tela já implementado e coberto por teste. `app/folha/tests/test_retrato_aviso_de_frescor.py:52-66`.
-- Complemento do PDF permanece registrado. `app/docs/BACKLOG.md:1699`.
-- `RETRATO-PDF-CORTA-POR-QUE` está arquivada como feita, com outro alcance. `app/docs/BACKLOG.md:2194`, `app/docs/RELATO.md:5972,12102`.
-- O PDF como leitor do retrato integra o caminho da O48. `app/docs/CORTES.md:78`.
-- L-002 exige que as testemunhas leiam a mesma autoridade. `app/docs/LEIS.md:60`.
-
-**5. Desenho mínimo de obra**
-
-Em `folha/views_retrato.py::retrato_pdf`, apresentar no cabeçalho `Retrato lavrado em DD/MM HH:MM`, usando `_rec['atualizado']`, e os avisos de `_rec['frescor_aviso']`. A geração do documento mantém seu próprio carimbo auditável. O lavrador continua como escritor da foto. (`app/folha/views_retrato.py:243-244,429-439`, `app/folha/management/commands/lavrar_retrato_folha.py:77-79`)
-
-Arquivos propostos: `folha/views_retrato.py` e `folha/tests/test_retrato_pdf.py`.
-
-**RED proposto:** foto de 06:49, fechamento alterado às 15:00, PDF emitido às 16:00. O papel deve mostrar 06:49 como lavra, a desatualização às 15:00 e 16:00 como emissão. Com duas empresas, mostrar a lavra mais antiga. O teste existente que exige zero chamadas à classificação viva continua valendo. (`app/folha/tests/test_retrato_pdf.py:138-150`)
-
-## 4. ADMIN-FECHA-SEM-MOTIVO
-
-**1. Já faz? Defeito confirmado.**
-
-```python
-def fechar(..., resolucao=''):
-```
-
-A API aceita resolução vazia. O ato de fechamento chega ao escritor de estado, que registra autor, via e estado antes/depois sem exigir motivo. (`app/chamados/models.py:505-511,261-279,327-337`)
-
-A porta `transicionar_com_pauta` descarta o motivo no ramo de estados encerrados. A ação de detalhe aceita POST com o novo status sem conteúdo. O fio exige conteúdo para a resposta rápida, mas o registra como mensagem separada. (`app/chamados/services/fecho_runtime.py:174-188`, `app/chamados/services/acoes_chamado.py:292-338`, `app/chamados/services/fio.py:981-1019`)
-
-**2. Quanto afeta?**
-
-O dado fornecido mede historicamente 18 dias, sendo 17 no identificador #846 e um no #845. Natureza desses identificadores e quantidade atual de pessoas [nao verificado].
-
-Consulta para contar chamados atualmente encerrados via admin com registro de transição sem motivo estruturado.
-
-```python
-from django.db.models import Q
-from chamados.catalogo.motor import VIVOS, ENCERRADOS
-from chamados.models import ChamadoColaborador
-from chamados.juizes import dia_do_fato
-from core.models import LogAuditoria
-
-l = LogAuditoria.objects.filter(
-    modelo="ChamadoColaborador",
-    acao="estado_chamado",
-    valor_antes__status_local__in=VIVOS,
-    valor_depois__status_local__in=ENCERRADOS,
-    valor_depois__via="admin",
-).filter(
-    Q(valor_depois__motivo__isnull=True)
-    | Q(valor_depois__motivo="")
-    | Q(valor_depois__motivo=None)
-)
-q = ChamadoColaborador.objects.filter(
-    via_encerramento="admin", status_local__in=ENCERRADOS,
-    pk__in=l.values("objeto_id"),
-).select_related("celula")
-
-pares = set()
-sem_dia = 0
-for c in q:
-    d = dia_do_fato(c, fortes=True)
-    if d is None:
-        sem_dia += 1
-    else:
-        pares.add((c.colaborador_id, d))
-
-print(q.count(),
-      q.order_by().values("colaborador_id").distinct().count(),
-      len(pares), sem_dia)
-```
-
-Fontes da consulta. (`app/chamados/models.py:52-74,327-337`, `app/chamados/juizes.py:90-132`, `app/core/models.py:285-307`)
-
-Para restringir à classe E de pergunta viva presa em chamado encerrado, usar a interseção com `chamado_que_lista(p)` e `reabrir_credor_de_pergunta_viva(p, executar=False)`, modo de leitura já empregado pelo backfill. (`app/chamados/services/disputa_emissao.py:2102-2129,2162-2164`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:265-285`)
-
-A consulta mede ausência de motivo estruturado nos atos registrados. Existência de justificativa em mensagens antigas sem vínculo formal ao ato [nao verificado].
-
-**3. Cabe na origem?** Sim. Validar o motivo obrigatório na porta humana de encerramento e gravá-lo junto com a transição. A disputa já possui esse modelo de validação. (`app/chamados/models.py:2399-2420`)
-
-**4. Classe já curada ou em outra obra?**
-
-- `ADMIN-FECHA-SEM-MOTIVO` segue registrada como saída simples. `app/docs/BACKLOG.md:2738`.
-- Na disputa administrativa, a classe irmã já exige motivo. `app/chamados/models.py:2410-2420`, `app/docs/BACKLOG.md:1696`, `app/docs/CORTES.md:478`, `app/docs/RELATO.md:13813-13816`.
-- E4B trata pergunta viva e âncora encerrada. `app/docs/BACKLOG.md:2609`.
-- A exigência de usuário, antes/depois e motivo está na L-007. `app/docs/LEIS.md:65`.
-
-**5. Desenho mínimo de obra**
-
-O escritor central exige motivo no encerramento humano, recebe o autor e grava a auditoria estrita na mesma transação. Os leitores das telas exibem o motivo do ato. As portas devem propagar o campo até o escritor existente. (`app/chamados/models.py:143-231,327-337`, `app/core/observ.py:94-152`)
-
-Arquivos propostos:
-
-- `chamados/models.py`
-- `chamados/services/fecho_runtime.py`
-- `chamados/services/acoes_chamado.py`
-- `chamados/services/fio.py`
-- Templates de detalhe, fio, modal e painel de chamado. (`app/templates/chamados/detalhe_local.html:384-401`, `app/templates/chamados/fio_colaborador.html:261-278`, `app/templates/chamados/partials/modal_fio.html:696-716`, `app/templates/chamados/partials/painel_chamado_turno.html:69-83`)
-
-**RED proposto:** POST de encerramento humano com status e motivo vazio deve falhar. Com motivo válido, deve gravar uma única transição com autor, antes/depois e motivo. Falha na auditoria 
-
-[truncado em 20000 de 25159 caracteres]
-
-_5159 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5160 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
