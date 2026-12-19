@@ -1,3 +1,4 @@
+PAREI: ! APP-MENSAGENS-MSG-0 aval | espera Ronald -- (19/12 14:25) so a fatia da contagem do encerramento; a c22 segue no ar. A conferencia do aval LIBERA-B3-APP-MSG0-1912-1350 saiu vermelha em 1 ponto: o DESENHO diz que a aprovacao encerra a cobranca ligada, e isso nao vale quando a origem ja estava encerrada ou e de outro modulo (app/ponto/services/justificativa.py:222-229), caso que o opus final ja tinha posto na fila. Saida: aval com o DESENHO corrigido, ou a linha do Ronald `aval sem conferencia LIBERA-B3-APP-MSG0-1912-1350: <motivo>`. Laudo: logs/avais/LIBERA-B3-APP-MSG0-1912-1350/r.md
 PAREI: censo-ABONO-LE-O-CATALOGO | RESPONDIDA por brief corrigido (19/12 14:06, DECISOES no formato do juiz; construtor_a8g rc=0)
 
 RESPONDIDA por REARMA B3 APP-MENSAGENS-MSG-0 (19/12 13:55:04 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! APP-MENSAGENS-MSG-0 B3 | espera Ronald -- (19/12 13:46) c22 pronta: inteira verde com 20944 testes, opus final APROVADO com 0 bloqueios (logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md); aval LIBERA-B3-APP-MSG0-1912-1350 recebido 13:50 (logs/AVAIS-1912/libera_b3_app_msg0_1912_1350.txt); o disjuntor so aceita o rearme feito no terminal dele, falta esse comando
@@ -1641,6 +1642,26 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 14:14 PUXADA AVISO-ABONO-EM-DIA-TRABALHADO -> vaga 1 (destravada pelo pouso da APP; ausencia.py fica fora, e da ABONO)
 - 14:14 PUXA ESMERIL-DA-FABRICA, PISTA-PESO, PUBLICADOR-NUMA-PASSADA, EC141-JORNADA-42H-1012-1110, ESCADA-PELA-COTA-1312-1825 -> B3-SOLTA-INSTAVEL: o comboio pousa primeiro; falta a volta_j3b, que mede tempo e espera as duas leituras da sombra
 - 14:14 PUXA REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE -> DIA-DA-BATIDA-JUIZ-UNICO -> INTERVALO-PRE-ASSINALADO-CONTRATO: esmeril_espelho.py em comum; a INTERVALO esta na triagem dos 5 bloqueios
+- 14:19 colhido DIA-DA-BATIDA-JUIZ-UNICO alcance_prop4/roda/r.rc (14:18 rc=0): 3.816 itens julgados na base e na prop4; 333 chamados e 165 perguntas iguais; 8 dias mudam a completude, 2 em exportada e sem leitor vivo, 6 em aberta (logs/DIA-DA-BATIDA-JUIZ-UNICO/alcance_prop4/roda/compara.out)
+- 14:19 colhido DIA-DA-BATIDA-JUIZ-UNICO dossie_dna/r.rc (14:19 rc=0): DECIDIDO PELA LEI L-020: o coletor le os marcos do DNA por EC.marcos_do_dia (app/ponto/propositor.py:358) | contestavel
+- 14:19 PUXADA DIA-DA-BATIDA-JUIZ-UNICO -> vaga 2: marcos pelo DNA, construtor_dna1 sobre a prop4; sonda de frota mede_dna encadeada depois da volta_j3b
+- 14:20 colhido APP-MENSAGENS-MSG-0 dossie_f2/r.rc (14:19 rc=0): duas fatias; a contagem do encerramento tem lei (L-002, L-007); a origem em cobranca ja encerrada tem lacuna, 171 pendentes expostas em 57 colabs, e a pergunta so sobe com a medida das aprovadas que deixaram chamado vivo
+- 14:20 PUXADA APP-MENSAGENS-MSG-0 -> vaga 3: construtor_d1 (contagem) | sonda_origem -> Codex leitura escreve, a sessao roda
+- 14:20 colhido APP-MENSAGENS-MSG-0 construtor_d1/r.rc (14:20 rc=2): o portao do censo pede a conferencia do aval LIBERA-B3-APP-MSG0-1912-1350; Codex verificador em voo e o construtor encadeado no verde
+- 14:22 colhido COMPETENCIA-PAGA-UM-JUIZ recompoe_f24/r.rc (14:21 rc=0): dos 7 bloqueios da f23, 2 ja respondidos pela main; tres fatias com brief
+- 14:22 PUXADA COMPETENCIA-PAGA-UM-JUIZ -> vagas livres: construtor_k1 (cadastro e K10) e construtor_s1 (selo da lavra), sem arquivo em comum com as obras em voo; FURO4 espera INTERVALO e ABONO
+- 14:22 DESPACHO RUNNER-QUADRO-VIVO-1912-1425: quadro -> sessao (um arquivo). Reescrito 14:22, com a trava da B3 desde 18/12 23:36
+- 14:23 colhido INTERVALO-PRE-ASSINALADO-CONTRATO diff_f19/roda/r.rc (14:22 rc=1): as duas arvores rodaram ate o fim; o comparador acusou 125 lacunas, em leitura antes de valer como impacto (logs/INTERVALO-PRE-ASSINALADO-CONTRATO/diff_f19/impacto.md). A volta_j3b da B3 mede desde 14:22; a linha do corte RUNNER-QUADRO-VIVO no CORTES e no LEIS entra depois dela
+- 14:24 INTERVALO, impacto da f19: as 125 lacunas sao campo vazio nos dois lados (25 fechamentos, 5 campos), sem efeito na comparacao. Comp 10, 11 e 12, todas abertas: indenizacao do intervalo desce 1.830,86 h, 1.917,21 h e 1.666,87 h e sobe 68,66 h, 75,01 h e 66,12 h. A EXPLICAR antes do pouso: minutos_previstos desce 9.905 so na comp 12, em 160 fechamentos (logs/INTERVALO-PRE-ASSINALADO-CONTRATO/diff_f19/impacto.md)
+- 14:24 colhido VINCULO-DE-HOJE-FORA-DO-CENSO saldo_1912/r.rc (14:24 rc=0): duas classes de defeito, vinculo escolhido sem a data e acesso ao colaborador; medir por sitio antes do construtor
+- 14:25 colhido LIBERA-B3-APP-MSG0-1912-1350 r.rc (14:24 rc=0): conferencia vermelha em 1 ponto, o resto do aval confere; nada gravado em confere.rc
+- 14:25 colhido APP-MENSAGENS-MSG-0 construtor_d1/r.rc (rc=3): nao abriu, a conferencia do aval nao ficou verde
+- 14:26 colhido INTERVALO-PRE-ASSINALADO-CONTRATO triagem_f19/r.rc (14:25 rc=0): bloqueia 8 (B1 com o contraexemplo corrigido, B2 a B5, itens 3, 4 e 6 da fila), fila 1 (releitura sem chamador de producao); vai a f20
+- 14:26 colhido APP-MENSAGENS-MSG-0 sonda_origem/r.rc (14:25 rc=0): script pronto, ainda nao executado; roda depois da volta_j3b, que mede tempo
+- 14:27 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_dna1/r.rc (14:25 rc=0): verde; commit e recorte com os mutantes saem depois da volta_j3b
+- 14:27 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: f20 (8 bloqueios) -> Codex construtor | queda de minutos_previstos na comp 12 -> Codex leitura; os dois armados para abrir quando a volta_j3b terminar
+- 14:27 colhido INTERVALO-PRE-ASSINALADO-CONTRATO inteira_f19/r.rc (14:27 rc=0): suite inteira verde na f19; nao pousa, a triagem deixou 8 bloqueios e a f20 muda a arvore
+- 14:27 colhido ABONO-LE-O-CATALOGO volta_a8f/r.rc (14:26 rc=1): 20930 testes, 4 vermelhos; versao superada pela a8g, a lista serve de conferencia da volta_a8g
 - 14:10 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_f19/r.rc (14:09 rc=0): bloqueia 5, fila 7: B1 oraculo indeniza 60 onde o motor da 0; B2 limite com duas pausas; B3 leitores da ata sem as faltas escalares; B4 estoque de atas sem rejulgamento; B5 ata de competencia entregue sem batida apuravel. LACO nao dispara: o verificador anterior (f14) apontava outro arquivo
 - 14:10 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO triagem_f19: regressao x preexistente x entrega, produtor em producao, origem da cura e sonda de frota -> Codex leitura; inteira e DIFF seguem
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
@@ -14580,6 +14601,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 14:20:19 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:5751e457fd (45 car., na trilha privada)
 
 **19/12 14:06:00 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3c46fe8799 (45 car., na trilha privada)
 
