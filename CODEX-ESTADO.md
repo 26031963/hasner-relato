@@ -1,7 +1,206 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 20:43** · publicado em **19/12/2026 20:43** (UTC-3)
+> Ultima resposta processada: **19/12/2026 20:47** · publicado em **19/12/2026 20:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 20:47 · sessao 3dae9ee28297 · - · - · origem=Ronald (tmux)
+
+RESUMO: bloqueia 1 | fila 4 | proximo: resolver o alcance da escrita em competencia entregue | onde: app/escala/services/furos_diarios.py:76
+
+## 1. Dono do dia
+
+A correção consulta a autoridade declarada. `vinculos_dos_dias` carrega inclusive as geradoras que estão fora da janela e delega a escolha a `vinculo_do_dia`. `app/escala/alimentacao.py:362-370`.
+
+No cenário dos testes: [nao verificado]
+
+| Dia | Dono |
+|---|---|
+| 03 e 04/08 | Vínculo anterior |
+| 05 a 07/08 | Vínculo atual |
+
+A premissa confere os IDs das geradoras efetivamente gravadas. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:83-89`.
+
+**FILA 1 — Órfão de vínculo com ata positiva.** Contraexemplo: célula de 05/08 cuja geradora encerrou em 04/08. A juíza devolve `None`, mesmo existindo outro vínculo vigente. A grade pode continuar apresentando a ata como trabalho. `app/escala/alimentacao.py:281-298`, `app/escala/services/leitor_celula.py:515-553`.
+
+Se o vínculo ativo estiver suspeito, antes o furo desaparecia. Depois, o dia sem dono passa pelo veto e pode ganhar FuroDiario. A passagem está expressamente autorizada pela D2, mas merece prova específica para a geradora fora da vigência, cuja responsabilidade é de cadastro. `x_7_delta.patch:26-28`, `app/escala/services/furos_diarios.py:50-56`, `app/escala/tests/test_escala_vigente_pergunta_a_celula.py:80-86`.
+
+O teste existente cobre 12/08 sem vínculo cadastrado. O caso com geradora inválida e vínculo atual suspeito permanece sem prova dedicada. `app/escala/tests/test_hx_furos_diarios_celula.py:13-30`.
+
+Dias e colaboradores efetivamente sem dono em produção: [nao verificado].
+
+## 2. Escritores e leitores
+
+| Papel | Sítio |
+|---|---|
+| Escritor único | `app/ponto/portas/celula.py:1877` |
+| Chamador do cron | `app/escala/services/furos_diarios.py:98` |
+| Chamador pós-vínculo | `app/colaboradores/services/pos_vinculo.py:89-93` |
+| Ranking agregado | `app/escala/services/furos_diarios.py:132` |
+| Ranking por colaborador | `app/escala/services/furos_diarios.py:177` |
+| Quem cobrar | `app/relatorios/views.py:1704-1713` |
+| Relatório de pendências | `app/relatorios/views_pend.py:23-26` |
+| Auditoria A4 | `app/chamados/management/commands/auditar_invariantes_chamados.py:1411-1430` |
+| Lista de deslogados | `app/ponto/services/deslogados.py:92-102` |
+
+**FILA 2 — Classe `apurado` esconde cadastro suspeito.** Contraexemplo: vínculo atual suspeito e dois dias confiáveis do anterior. O colaborador passa a ter classe `apurado`. A classificação da régua atual fica reservada a quem não possui apuração. O relatório de pendências cadastrais pula justamente a classe `apurado`. `app/escala/services/furos_diarios.py:277-282`, `:300-314`, `app/relatorios/pendencias.py:123-133`.
+
+O campo passa a representar também apuração parcial de uma janela com cadastro suspeito. O brief exclui a revisão desse sítio desta fatia. `x_3_brief.md:15`.
+
+**FILA 3 — Ranking por template continua atribuindo o passado ao ativo.** Os furos recuperados de 03 e 04/08 serão agrupados pelo template atual, caso os vínculos tenham templates distintos. Dívida declarada no selo. `app/escala/services/furos_diarios.py:119`, `:155-159`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:221`.
+
+**FILA 4 — Deslogados ficou fora do censo do construtor.** Dois plantões confiáveis inteiramente furados, anteriores à troca para vínculo suspeito, podem agora tornar o colaborador candidato à lista. Satisfeitas as demais condições, o comando encadeado lavra o retrato e abre pauta de supervisão. `app/ponto/services/deslogados.py:105-186`, `app/ponto/management/commands/lavrar_deslogados.py:69-82`, `app/ponto/services/pautas_dos_deslogados.py:63-83`, `app/config/crons.py:1680-1682`.
+
+A necessidade de alterar esse comportamento permanece [nao verificado].
+
+## 3. O próximo cron e a competência exportada
+
+Considerando a ata positiva de cinco dias dos testes: [nao verificado]
+
+| Régua suspeita | Antes do diff | Depois do diff |
+|---|---|---|
+| Atual | Apaga os cinco dias | Mantém ou cria 03 e 04; apaga 05 a 07 |
+| Anterior | Grava os cinco dias | Apaga 03 e 04; mantém ou cria 05 a 07 |
+
+`x_7_delta.patch:26-28`, `app/escala/services/furos_diarios.py:36-56`, `app/ponto/portas/celula.py:1890-1904`.
+
+**BLOQUEIA 1 — Alteração de FuroDiario em competência entregue.**
+
+Contraexemplo concreto de código:
+
+- Empresa com corte 21, cron em 22/08 e competência de agosto já exportada, ainda sem tranca. A entrega e a tranca possuem predicados independentes. `app/ponto/janelas.py:22-45`, `app/ponto/services/fechamento.py:1844-1851`, `app/folha/models.py:174-188`.
+- O cron inclui a competência anterior porque consulta somente `competencia_trancada`. `app/escala/services/furos_diarios.py:72-77`.
+- Nesse estado, o diff permite criar os furos confiáveis de 03 e 04/08 ou apagar os suspeitos de 03 e 04/08, conforme o cenário. A porta executa a alteração. `app/escala/services/furos_diarios.py:98-108`, `app/ponto/portas/celula.py:1892-1904`.
+
+Classifico como bloqueio pelo critério explícito de alcance da escrita em competência exportada. O conteúdo do TXT é produzido pela apuração do fechamento, e a retenção consulta o espelho. `app/folha/views.py:203-210`, `app/folha/export.py:1096-1101`. Alteração efetiva de dinheiro ou do TXT já entregue: [nao verificado].
+
+O dado fornecido contém apenas as contagens da sombra de outubro, novembro e dezembro. PKs, datas individuais, estado das exportações e estoque a apagar ou criar: [nao verificado]. `x_3_brief.md:9`.
+
+## 4. Busca do dono
+
+Acesso por chave em `donos[(colab.pk, dt_)]` é seguro para a grade real. A carga inclui cada data que passa pelos mesmos limites usados no laço, e o carregador devolve uma entrada para cada par solicitado, inclusive com valor `None`. `app/escala/services/furos_diarios.py:36-50`, `app/escala/alimentacao.py:362-370`.
+
+Nenhum `KeyError` demonstrado nesse caminho.
+
+## 5. Portas e mutantes
+
+Os cinco testes usam objetos reais, geração pela porta e lavra delegada à porta da célula. A ata e os valores da régua são preparados pela fixture. O teste de persistência chama `apurar(empresa)` e atravessa `gravar_furos`. As duas medições de SQL executam as funções reais por `wraps`. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:37-81`, `:109-144`, `app/escala/models.py:1979-1989`.
+
+| Mutante | Mordida semântica conferida por leitura |
+|---|---|
+| M1 | Atual suspeito elimina indevidamente 03 e 04 |
+| M2 | Vínculo único suspeito devolve cinco linhas |
+| M3 | Anterior suspeito elimina indevidamente 05 a 07 |
+
+`app/escala/tests/test_furos_diarios_vinculo_do_dia.py:91-107`.
+
+O placar fornecido registra controle verde e morte dos três mutantes pelos testes esperados. `x_4_placar.txt:1-5`. Tracebacks e asserções exatas das falhas em execução: [nao verificado]. [nao verificado]
+
+A volta fornecida registra 20.949 testes, zero vermelhos, zero fora da catraca e Ruff zero. `x_5_volta.txt:1`. [nao verificado]
+
+## 6. Classes recorrentes de reprovação
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz | Nenhum novo no diff. `app/escala/alimentacao.py:370` |
+| Derivação paralela | Contagem continua delegada. `app/escala/services/furos_diarios.py:12-16` |
+| Relógio fora da borda | Teto de ontem preservado no cron. Pós-vínculo inclui hoje pela borda explícita existente. `app/escala/services/furos_diarios.py:26`, `:108`, `app/colaboradores/services/pos_vinculo.py:62-63`, `:89` |
+| Selo sem mordida | Selo estrutural acusa M1 e os testes comportamentais acusam M1, M2 e M3. `x_4_placar.txt:3-5`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:362-371` |
+| Órfão | FILA 1 |
+| Campo com dois significados | FILA 2 |
+
+**Condição para liberar:** resolver a escrita sobre competências entregues e certificar sua fronteira com a autoridade `competencia_entregue`. `app/folha/export.py:668`, `app/escala/services/furos_diarios.py:76`.
+
+## 19/12 20:47 · sessao aa27f89be9c6 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: comprovar a montagem dos RED pelos produtores e medir consultas | onde: app/ponto/services/justificativa.py:228
+
+### 1. Chamadores e retorno
+
+| Chamador | Tratamento do retorno |
+|---|---|
+| Aprovação individual | Descarta o retorno. `app/ponto/services/justificativa.py:408` |
+| Aprovação em lote | Descarta o retorno e incrementa a quantidade de justificativas aprovadas. `app/ponto/views.py:1826-1827` |
+| Materialização | Soma o inteiro à cascata e publica o total na auditoria e na mensagem. `app/ponto/services/justificativa.py:754-763` |
+
+O Resolver transmite a mensagem da materialização. Nenhum dos três chamadores reduz o inteiro a booleano. `app/ponto/services/veredito_celula.py:345-346`
+
+### 2. Alcance do encerramento
+
+O novo alcance compreende cobranças vivas `turno_aberto` e `batida_ausente`, do mesmo colaborador, dia canônico e justificativa, independentemente do módulo e estado da origem. `app/ponto/services/justificativa.py:16-26,224-232` e `app/chamados/catalogo/modulos.py:83`
+
+- Outro dia, outra justificativa e envelope posterior ficam fora pelo filtro do laço.
+- Irmã respondida sem consumo e justificativa alheia pendente continuam protegidas pela unidade de retratação. `app/chamados/reconciliador.py:442-468,591-606`
+- A justificativa aprovada regulariza a premissa antes da inspeção dos marcos faltantes. Portanto, uma cobrança que ainda nomeia outra batida pode encerrar. Essa precedência já existe no juiz e na grade, que dispensa os marcos faltantes do dia justificado. `app/chamados/models.py:1367-1389` e `app/escala/utils.py:1382-1387`
+
+**FILA 1 — Divergência de data na cascata preexistente.** O controle de R7 possui célula em D+1 e contexto em D. Se submetido à materialização de D, entraria na cascata pelo contexto, embora esteja corretamente excluído do novo laço pelo dia canônico. A existência desse formato em produção é [nao verificado]. `app/ponto/tests/test_aprovacao_alcanca_cobranca_viva.py:54-68` e `app/ponto/services/justificativa.py:235-247,742-754`
+
+### 3. Duplicação e instância velha
+
+A consulta do laço ocorre após a retratação da origem e seleciona somente vivos. Caso um signal encerre outro chamado depois de carregada a consulta, `reconciliar` relê seu estado no banco antes de decidir. O motor recusa nova retratação de terminal. `app/ponto/services/justificativa.py:22-26,224-232`, `app/chamados/models.py:727-730,788-808` e `app/chamados/catalogo/motor.py:111`
+
+A cascata também relê o estado antes de encerrar. `app/chamados/models.py:1830-1846`
+
+**FILA 2 — Tentativa redundante sobre a origem retida.** Uma origem `batida_ausente`, viva, apontando para J e retida por J2 pendente, recebe uma tentativa como origem e outra no laço. Ambas retornam falso. A auditoria deduplica a retenção, porém as consultas se repetem. `app/ponto/services/justificativa.py:225-231` e `app/chamados/reconciliador.py:591-596,509-513`
+
+### 4. Travas
+
+A ordem permanece Colaborador → Disputas abertas → Chamados → Justificativa na entrada das três portas. A trava inicial já abrange todos os vivos, incluindo os novos alvos do laço. `app/ponto/services/justificativa.py:281-335,689-691` e `app/ponto/views.py:1781-1784`
+
+A retratação reutiliza o mesmo universo de travas antes de consultar a retenção. A rejeição de justificativas pendentes trava essas linhas depois dos chamados. `app/chamados/reconciliador.py:578-593,662-664` e `app/ponto/services/justificativa.py:478-484,572`
+
+Deadlock novo demonstrado [nao verificado].
+
+### 5. Folha
+
+O abono já decorre do status aprovado da justificativa. O fechamento mensal consome `datas_justificadas`, e a grade preserva batidas reais. `app/ponto/services/fechamento.py:897-902` e `app/escala/utils.py:1382-1387`
+
+O encerramento pode disparar julgamento da célula e, pela lavra, recálculo mensal. `app/chamados/signals.py:233-241` e `app/ponto/portas/celula.py:1557-1577`
+
+A retratação conserva a cerca sobre escritas de perguntas de competências entregues. A proteção específica do recálculo mensal depende de `GUARDA_COMPETENCIA`. `app/chamados/reconciliador.py:599-603` e `app/ponto/services/fechamento.py:39-53,1106-1131`
+
+Alteração efetiva de dinheiro ou competência exportada [nao verificado].
+
+### 6. Custo no lote
+
+| Situação da justificativa | Consultas adicionais |
+|---|---|
+| Sem origem | Zero. `app/ponto/services/justificativa.py:209-210` |
+| Origem envelope | Zero consultas de seleção adicionais frente ao HEAD. `x_1_diff.patch`, primeiro hunk |
+| Outra origem, sem cobrança elegível | Uma consulta de seleção, com célula carregada junto. `app/ponto/services/justificativa.py:22-26,228-231` |
+| Outra origem, com cobrança elegível | Uma consulta de seleção mais as consultas de cada retratação. `app/chamados/reconciliador.py:578-599` |
+
+Chamados sem data forte podem provocar consultas adicionais no juiz do dia. O total SQL por justificativa permanece [nao verificado]. `app/chamados/juizes.py:131-141`
+
+### 7. RED e mutantes
+
+**FILA 3 — Proveniência das montagens.** R1 e R5 injetam deliberadamente célula em D e contexto em D+1 para escapar da cascata. R7 cria diretamente uma justificativa com origem GPS e liga manualmente as cobranças. Os POSTs e a função observada são reais. A produção desses formatos pelos emissores permanece [nao verificado]. `app/ponto/tests/test_materializar_saida_caracterizacao.py:199-229,249-273,305-324` e `app/ponto/tests/test_aprovacao_alcanca_cobranca_viva.py:54-68`
+
+R6 tem respaldo no caminho de reenvio que conserva a origem histórica e liga a nova cobrança. O teste anterior R13 já exercita esse caminho pelo envio real. `app/ponto/services/justificativa.py:128-183` e `app/ponto/tests/test_envio_justificativa_unico.py:387-428`
+
+| Mutante | Falha esperada compatível com x_4 |
+|---|---|
+| M1 | Tipo booleano ou quantidade incorreta. `app/ponto/tests/test_materializar_saida_caracterizacao.py:271-273,323-324` |
+| M2 | R1/R5, total reduzido a um. `app/ponto/tests/test_materializar_saida_caracterizacao.py:323,424` |
+| M3 | R3/R7, tentativa retida contabilizada. `app/ponto/tests/test_materializar_saida_caracterizacao.py:380` |
+| M4 | R2, cobrança sobrevivente ao envelope terminal. `app/ponto/tests/test_materializar_saida_caracterizacao.py:347-361` |
+| M5/M6 | R4, total da cascata incorreto. `app/ponto/tests/test_materializar_saida_caracterizacao.py:397` |
+| M7 | R6/R7, cobrança permanece viva. `app/ponto/tests/test_aprovacao_alcanca_cobranca_viva.py:26-104` |
+| M8 | R7, origem GPS permanece viva ou falta a trilha de retenção. `app/ponto/tests/test_aprovacao_alcanca_cobranca_viva.py:85-104` |
+
+O placar fornecido é compatível com essas previsões. A asserção exata que falhou em cada execução, particularmente o `ERROR` de M8, permanece [nao verificado].
+
+### 8. Classes de reprovação
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz | A seleção reutiliza catálogo e juiz do dia. `app/ponto/services/justificativa.py:16-26` |
+| Segundo escritor | Retratação delegada ao escritor existente. `app/chamados/reconciliador.py:647-670` |
+| Relógio fora da borda | Testes congelam o instante antes do fim do turno. `app/ponto/tests/test_materializar_saida_caracterizacao.py:171-194` |
+| Derivação paralela | Contagem proveniente do retorno de cada retratação. `app/ponto/services/justificativa.py:224-232` |
+| Selo sem mordida | x_4 informa oito mutantes mortos. Motivos exatos [nao verificado]. |
+| Campo com dois significados | Origem histórica e ponteiro de resposta conservam papéis distintos. A divergência entre data canônica e contexto consta na FILA 1. `app/ponto/services/justificativa.py:163-183,228-229,242-243` |
+
+**Volta informada:** 20.954 testes, zero vermelhos, zero fora da catraca e ruff zero (`x_5_volta.txt:1`). Execução independente [nao verificado]. [nao verificado]
 
 ## 19/12 20:43 · sessao b5e419109b90 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
@@ -1551,115 +1750,4 @@ A regra de destino da dona decorre da instrução do usuário e encontra precede
 
 **Autorizações próprias:** NE2, H15, NK30 e PA03 merecem marcação preventiva de `!` se a migração envolver dado de escala/vínculo, motor de ponto ou gravado exportado. NC4 e NK28 merecem marcação quanto ao gravado exportado caso a migração passe a alterá-lo. A comparação PA03 já consulta devido com `somente_leitura=True` e `calcular_devido=True` em `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:126-128`. O fluxo de folga também distingue leitura do devido da escrita `app/escala/folgas.py:834-853`. A necessidade efetiva de qualquer desses atos na futura construção permanece [nao verificado]. O aval para os 14 sítios do motor da DIA tem escopo literal. `CLAUDE.md:190-192`, `app/docs/CORTES.md:836-837`.
 
-## 19/12 19:51 · sessao 83f5894a065c · - · - · origem=Ronald (tmux)
-
-Matriz e ADR encaminhados ao agente principal, com referências verificadas na cópia. O corte B preserva a hierarquia semântica por pergunta, permite acesso direto à autoridade e exige composição declarada, acíclica e sem recálculo.
-
-As arestas proibidas sem ocorrência nominal demonstrada permanecem [nao verificado]. A leitura de marcações cruas em C3→C0 é expressamente autorizada por `app/docs/LEIS.md:76` e exemplificada em `app/api/views.py:302-304`.
-
-## 19/12 19:50 · sessao 9adbcc8f1fa0 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code certificar RED-CERTO e Opus verificar diff | onde: app/chamados/tests/test_implausivel_exige_motivo.py:133
-
-**P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO**
-
-Cura construída. Compilação de sintaxe aprovada, `git diff --check` aprovado e cinco mutantes conferidos quanto à aplicabilidade.
-
-[Diff completo, incluindo os testes novos](</tmp/tmp.IkjzF2SNhb/p14.patch>). [nao verificado]
-
-Execução da suíte, RED e morte dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
-
-## Decisões
-
-- **D1.** Argumento exclusivamente nomeado, normalização dos espaços, estado cadastrado e recusa antes do carimbo. `app/chamados/services/validacao.py:57`, `:707`, `:795`.
-- **D2.** Trilha `val_perg_disp` registra hora respondida, prevista, diferença, motivo, autor e valores antes/depois. A descrição original é preservada nas validações comuns. `app/chamados/services/validacao.py:881-896`. O aceite de folga usa `FOLGA_CONTESTA`, código que o juiz não consegue interpretar como hora. A porta de folga foi preservada. `app/chamados/services/validacao.py:92`, `:509-511`, `app/chamados/juizes.py:2066-2076`, `:2265-2285`.
-- **D3.** Detalhe e fio encaminham o motivo e devolvem `aviso` com a mensagem do service. O Resolver encaminha o motivo e devolve `ok=False` com a mesma mensagem, pelo contrato existente. `app/chamados/services/acoes_disputa.py:24`, `:41`, `app/ponto/services/veredito_celula.py:313-316`.
-- **D4.** A declaração em texto deixa de confirmar automaticamente. A resposta já gravada permanece disponível ao administrador pela listagem de perguntas vivas. `app/chamados/services/declaracao_texto.py:732-749`, `app/chamados/juizes.py:1619-1629`, `app/chamados/services/acoes_chamado.py:365-369`, `app/templates/chamados/detalhe_local.html:289-291`.
-- **D5.** Os três formulários apresentam o rótulo visível, `required` e `maxlength="300"` no ramo do alerta. O servidor também recusa motivos superiores a 300 caracteres. `app/templates/chamados/partials/_pergunta_card.html:85-89`, `app/templates/chamados/partials/modal_fio.html:305-309`, `app/templates/ponto/partials/_veredito_dia.html:22-31`, `app/chamados/services/validacao.py:804-806`.
-- **D6.** POST legado sem motivo recebe a recusa da nova guarda. O código da base extrai campos conhecidos do POST, permitindo o campo adicional do template novo. Os contratos de renderização cruzada permanecem nos testes existentes. `app/chamados/tests/test_implausivel_exige_motivo.py:107-134`, base `app/chamados/services/acoes_disputa.py:21-24`, `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:133-165`. Compatibilidade em execução [nao verificado].
-- **D7.** Novos testes pelas portas reais do detalhe, fio, modal, Resolver, service e declaração em texto. A comparação de estado abrange pergunta, decisões, batidas e auditoria. `app/chamados/tests/test_implausivel_exige_motivo.py:81`, `:133-239`.
-- **D8.** Adequações dos testes existentes listadas abaixo. [nao verificado]
-- **D9.** A cura utiliza o juiz existente `motivo_implausivel_validacao`. Inventário das alterações disponível no [diff completo](</tmp/tmp.IkjzF2SNhb/p14.patch>). `app/chamados/services/validacao.py:795`.
-
-## Testes existentes adequados [nao verificado]
-
-| Arquivo | Caso |
-|---|---|
-| `app/chamados/tests/test_validacao_implausivel.py:75` | Confirmação de 05:00 contra 17:00. |
-| `app/chamados/tests/test_service_validar_puro.py:86` | Confirmação pelo service puro. |
-| `app/chamados/tests/test_bug31_irma_orfa.py:90` | Resposta de 07:00 contra saída prevista às 19:00. |
-| `app/chamados/tests/test_bug_par_projetado.py:334` | Volta de 14:00 contra 02:00. |
-| `app/chamados/tests/test_e3_porta_A_reabrir_nao_planta_segunda.py:125` | Confirmações de 21:00 e 03:00. |
-| `app/chamados/tests/test_e3_porta_A_reabrir_nao_planta_segunda.py:178` | Mesmas horas no caminho do limbo. |
-
-As alterações nesses testes acrescentam os motivos de confirmação, preservando as asserções, conforme o diff. [nao verificado]
-
-## Mutantes RED-CERTO
-
-Todos os patches abaixo passaram em `git apply --check --recount --unidiff-zero`. A morte de cada mutante pela suíte aguarda certificação [nao verificado]. [nao verificado]
-
-**M1 — Retira a recusa do motivo vazio.** O teste `test_RED_detalhe_recusa_post_legado_e_exige_motivo` exige a recusa do POST legado e a preservação da pergunta, batida e trilha. `app/chamados/tests/test_implausivel_exige_motivo.py:133`, `:120-128`.
-
-```diff
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -801,3 +800,0 @@
--            if not motivo_implausivel:
--                return {'ok': False, 'estado': 'implausivel_sem_motivo',
--                        'msg': 'Informe o motivo para validar a hora implausivel.', 'erros': [], 'implausivel': imp}
-```
-
-**M2 — Permite motivo composto por espaços.** O teste `test_RED_service_recusa_sem_motivo_e_com_espacos_e_trilha_o_aceite` exige recusa e preservação integral do estado. `app/chamados/tests/test_implausivel_exige_motivo.py:145-153`.
-
-```diff
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -800 +800 @@
--            motivo_implausivel = (motivo_implausivel or '').strip()
-+            motivo_implausivel = (motivo_implausivel or '')
-```
-
-**M3 — Cobra motivo de uma hora plausível.** O teste `test_RED_service_motivo_so_para_hora_implausivel_preserva_folga` exige sucesso para 17:00 contra 17:00, inclusive com confirmação. `app/chamados/tests/test_implausivel_exige_motivo.py:163-178`.
-
-```diff
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -799 +799 @@
--        if imp and confirmar_implausivel:
-+        if confirmar_implausivel:
-```
-
-**M4 — Retira o motivo da descrição e dos dados estruturados da trilha.** O teste `test_RED_service_recusa_sem_motivo_e_com_espacos_e_trilha_o_aceite` exige o motivo registrado e a autoria. `app/chamados/tests/test_implausivel_exige_motivo.py:98-105`, `:158-161`.
-
-```diff
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -886,2 +886,2 @@
--                          'diferenca=%d min, motivo=%s' % (
--                              imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
-+                          'diferenca=%d min' % (
-+                              imp['resp'], imp['esperada'], imp['delta_min']))
-@@ -892 +892 @@
--                                 'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel,
-+                                 'delta_min': imp['delta_min'],
-```
-
-**M5 — Restaura a confirmação automática na declaração em texto.** O mutante fornece também um motivo automático para atravessar D1. O teste `test_RED_declaracao_texto_implausivel_fica_respondida_no_cartao` exige a mensagem do juiz, resposta sem validação, ausência de batida nova e manutenção do cartão. `app/chamados/tests/test_implausivel_exige_motivo.py:196-239`.
-
-```diff
-diff --git a/app/chamados/services/declaracao_texto.py b/app/chamados/services/declaracao_texto.py
---- a/app/chamados/services/declaracao_texto.py
-+++ b/app/chamados/services/declaracao_texto.py
-@@ -747 +747,2 @@
--    r = validar_pergunta(perg.pk, autor, disputa=d, request=request,
-+    r = validar_pergunta(perg.pk, autor, confirmar_implausivel=True, disputa=d, request=request,
-+                         motivo_implausivel='Declaracao em texto',
-```
-
-LEI-AKITA: origem=app/chamados/services/validacao.py::validar_pergunta, testemunha=app/chamados/juizes.py::motivo_implausivel_validacao, RED=app/chamados/tests/test_implausivel_exige_motivo.py, quem-mais-le=acoes_disputa.py:21, veredito_celula.py:310, declaracao_texto.py:747, chamados/views.py:513, juizes novos=0, padrao=juiz unico.
-
-_5243 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5245 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
