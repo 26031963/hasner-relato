@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:58** · publicado em **19/12/2026 16:58** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:04** · publicado em **19/12/2026 17:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:04 · sessao cca23e99b44a · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code verifica RED, mutantes e suite; opus verifica diff | onde: app/colaboradores/services/drawer.py:73
+
+**Entrega:** [diff integral](/tmp/tmp.TeSUe10DpG/vinculo-de-hoje-fora-do-censo.diff) e [r.md](/tmp/tmp.TeSUe10DpG/r.md).
+
+Sintaxe conferida com `py_compile`, `git diff --check` aprovado e três patches mutantes aplicáveis pelo `git apply --check`. Execução da suíte, REDs e morte dos mutantes [nao verificado]. [nao verificado]
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D1 | Janela inteira consultada em lote e grade iniciada pelo primeiro dia com dono. `app/colaboradores/services/drawer.py:64-75,130` |
+| D2 | Janela sem dono fica sem calendário e sem aviso. `app/colaboradores/services/drawer.py:124-128` |
+| D3 | Removidos o ramo invertido e seu mock. `app/colaboradores/services/drawer.py:124-137`, `app/colaboradores/tests/test_drawer_caracterizacao.py:74-97` |
+| D4 | Posto da batida pelo dia do turno, com precedência da substituição. `app/colaboradores/services/drawer.py:50-92` |
+| D5 | Carga única de vínculos reutilizada. Teste fixa a janela completa. `app/colaboradores/tests/test_drawer_caracterizacao.py:301-336` |
+| D6 | Quatro testes novos pela porta HTTP. `app/colaboradores/tests/test_drawer_caracterizacao.py:136-200` |
+
+## Testes existentes [nao verificado]
+
+- `test_envelope_e_valores` perde somente o mock da janela invertida. `app/colaboradores/tests/test_drawer_caracterizacao.py:74-97`
+- `test_RED_troca_escala_ouve_a_geradora_do_dia` passa a esperar o calendário histórico. Asserções do posto preservam a verificação da precedência da geradora. `app/colaboradores/tests/test_drawer_caracterizacao.py:232-277`
+- O teste de lote passa a exigir a janela inteira independentemente da vigência ativa. `app/colaboradores/tests/test_drawer_caracterizacao.py:301-336`
+
+## Mutantes
+
+Aplicar separadamente sobre a cura. Todos passaram pela conferência de aplicabilidade. Morte dos mutantes [nao verificado].
+
+**M1 — restaurar o começo pelo vínculo ativo.** Deve falhar `test_RED_troca_escala_grade_comeca_no_vinculo_anterior`, em `data_ini`. `app/colaboradores/tests/test_drawer_caracterizacao.py:145`
+
+```diff
+diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -130 +130,2 @@
+-        _ini = min(_hoje, min(dia for (_, dia), v in vinculos.items() if v is not None))
++        from ponto.services.espelho import piso_visual
++        _ini = max(_ini, piso_visual(colab, _hoje))
+```
+
+**M2 — restaurar o posto de hoje nas batidas.** Devem falhar `test_RED_batidas_antes_e_depois_da_troca_mostram_seus_postos` e `test_RED_janela_sem_dono_sem_calendario_e_batidas_sem_posto`. `app/colaboradores/tests/test_drawer_caracterizacao.py:164-170,197-200`
+
+```diff
+diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -85 +85 @@
+-            posto_b = vinculo.posto.nome if vinculo else '-'
++            posto_b = posto_nome or '-'
+```
+
+**M3 — usar o dia civil da batida.** Deve falhar `test_RED_batida_da_madrugada_da_troca_mostra_posto_do_turno`, pois a saída da madrugada receberia o posto novo. `app/colaboradores/tests/test_drawer_caracterizacao.py:172-190`
+
+```diff
+diff --git a/app/colaboradores/services/drawer.py b/app/colaboradores/services/drawer.py
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -80 +80 @@
+-        dia = dias_turno.get(b.pk, local.date())
++        dia = local.date()
+```
+
+LEI-AKITA: origem=app/colaboradores/services/drawer.py::contexto_drawer, testemunha=app/escala/alimentacao.py::vinculos_dos_dias, RED=app/colaboradores/tests/test_drawer_caracterizacao.py, quem-mais-le=app/colaboradores/views.py:3112-3114 e app/templates/colaboradores/partials/_drawer_diagnostico.html:32-54, juizes novos=0, padrao=juiz unico
 
 ## 19/12 16:58 · sessao 177eb9f95e0e · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -2419,12 +2484,4 @@ Teste com oráculo independente que fixe o ciclo pelo vínculo ativo atual [nao 
 
 **Fatia.** Recomendo separar (18). Sua consulta é somente leitura, mas a troca do critério de ciclo modifica quem entra no ranking e os totais de HE apresentados. A regra para competências atravessadas por troca de ciclo ainda precisa ser estabelecida. `app/folha/services/ranking_he.py:130-163`, `app/folha/export.py:341-360`.
 
-## 19/12 16:20 · sessao 2d2794b1ee93 · - · - · origem=Ronald (tmux)
-
-Sítio (13) concluído em leitura. O ramo `ativa=True` alimenta exclusivamente o rótulo da escala, sua ordenação e o contador de ausência de escala na competência (`app/ponto/services/fechamento_lista.py:70–76,135,143`, `app/ponto/views.py:1201`, `app/templates/ponto/_fech_linha.html:38–45`).
-
-Cabe numa fatia sem dinheiro, preservando os cálculos independentes de prontidão, classificação e aprovação (`app/ponto/services/fechamento_lista.py:66–69,77–85,97–114`). A representação de uma competência com vários vínculos exige decisão sobre o rótulo [nao verificado].
-
-Trechos integrais, consumidores, testes existentes e entrada ABERTO foram enviados ao agente principal. [nao verificado]
-
-_5104 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5105 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
