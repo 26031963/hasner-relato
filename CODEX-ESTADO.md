@@ -1,7 +1,205 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 06:04** · publicado em **19/12/2026 06:04** (UTC-3)
+> Ultima resposta processada: **19/12/2026 06:05** · publicado em **19/12/2026 06:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 06:05 · sessao 37b7acf842a9 · APP-MENSAGENS-MSG-0 · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: manter D1, fechar a estratificacao causal e certificar os dois bloqueios | onde: app/chamados/reconciliador.py:1141-1170
+
+## 1. Decisão do laço
+
+**Ramo A para o recorte medido em x_1. A redução pelo ramo B ainda não tem condição demonstrada.** A incidência efetiva com o código atualmente no ar permanece [nao verificado]. Aplicam-se `app/docs/CORTES.md:717,724`, `app/docs/LEIS.md:62` e `CLAUDE.md:167,233-238`.
+
+### O que diz cada lei candidata
+
+| Autoridade | Resposta |
+|---|---|
+| LACO-MEDE-IMPACTO — `app/docs/CORTES.md:717` | Exige colaboradores e minutos por competência, medidos pela função real. Abaixo de dez colaboradores e sem dinheiro exportado errado, reduz-se a obra. A janela temporal da medida não está definida. |
+| ENTRADA-DE-OBRA — `CLAUDE.md:233-238` | Pergunta no presente se o sistema já faz e quanto afeta. Estabelece o mesmo limite. Não determina uma data a partir da qual excluir o histórico. |
+| FOLHA-ESTRATIFICA — `app/docs/CORTES.md:724` | Aplica expressamente a estratificação causal a toda abertura, LACO e BO. Encerrou uma obra com 161 colaboradores na competência 10, zero na 11 e quatro na 12 porque “o problema vivo acabou e o que sobra e historia”. Exige filtro causal certificado no universo da competência e na anterior. |
+| FOLHA-ONLINE-MEDE-ANTES — `app/docs/CORTES.md:722` | Tratava expressamente do impacto atual e do limite por competência. Foi integralmente substituído pelo corte de `:724`. |
+| L-003 e L-004 — `app/docs/LEIS.md:61-62` | Exigem medida pela fonte real e determinam PAROU quando a condição de um aval condicional não fecha. |
+| L-099 — `app/docs/LEIS.md:124` | Define o destino de cadastro, batida e estrutura. Não define a janela de incidência. |
+| L-114 — `app/docs/LEIS.md:159` | Distingue certificação pela regra de medida de impacto. Não estabelece a janela quantitativa do LACO. |
+| L-117 — `app/docs/LEIS.md:140` | Impede criar uma regra temporal nova por iniciativa do agente. |
+
+A aplicação mais recente da lei favorece medir **o problema que continua vivo, depois de demonstrada a causa que eliminou o histórico**. O precedente da FOLHA é explícito nesse sentido. Ele não transforma automaticamente 29/10 em fronteira válida para a MSG-0. `app/docs/CORTES.md:724`.
+
+Na abrangência originalmente medida por x_1, há 37 colaboradores confirmados, acima do corte. Na abrangência posterior a 29/10, há um confirmado e indeterminados suficientes para ainda ultrapassar dez. `x_2_numeros.txt:175-180`, `x_3_datas.txt:36,74-103`.
+
+**Decisão operacional:** conservar A. A liberação de B depende de demonstrar o impacto vivo inferior ao limite. A lei estabelece essa condição e manda parar quando ela não fecha. Não há fundamento para liberar a próxima construção apenas com o número de um confirmado. `app/docs/LEIS.md:62`, `CLAUDE.md:212-238`.
+
+O grupo (ii) fica excluído da incidência, pois a própria sonda consulta os vetos atuais. A incidência dos vetos no instante de cada renascimento é [nao verificado].
+
+## 2. O que mudou por volta de 29/10
+
+Há uma sequência de curas documentadas compatíveis com a redução observada.
+
+| Data | Mudança encontrada |
+|---|---|
+| 23/10 | O C2 passou a respeitar o piso de emissão e os protestos cobráveis do cartório. Os comentários registram emissões anteriores abaixo do piso e sobre protestos vetados. `app/chamados/reconciliador.py:1023-1027,1061-1074` |
+| 25–26/10 | A reabertura passou a perguntar pela mesma premissa do fechamento e a exigir fato novo depois de decisão administrativa. O comentário registra 338 chamados e 1.257 trocas em sete dias antes da cura. `app/docs/BACKLOG.md:1884`, `app/chamados/models.py:1442-1464,1479-1493` |
+| 27/10 | O fechamento sistêmico passou a consultar a premissa compartilhada. `app/docs/BACKLOG.md:1896`, `app/chamados/models.py:810-832` |
+| 28–31/10 | O dedup ganhou identificação do sobrevivente e trilha. A escolha pelo C8 foi posteriormente concentrada no próprio gate. `app/docs/BACKLOG.md:933`, `app/chamados/models.py:834-859`, `app/chamados/juizes.py:2486-2489` |
+| 29/10 | O-OUTBOX e ORFAS avançaram para o julgamento por evento. O registro informa vigia de 332 para zero e 81 órfãs reabertas. O selo distingue marco regularizado de furo verdadeiro. `app/docs/BACKLOG.md:26-28`, `app/docs/PROMPTS.md:1616`, `app/chamados/tests/test_orfas_pelo_evento.py:1-16` |
+| 30/10 | A régua passou a ser consultada diretamente na porta de renascimento automático. `app/docs/BACKLOG.md:1181`, `app/chamados/models.py:1113-1122,1424-1428` |
+| 05/11 | O cron `reconciliar_chamados` deixou de executar o reate periódico e passou ao papel de vigia. Emissão e batida continuam podendo chamar o reate. `app/chamados/management/commands/reconciliar_chamados.py:1-15,29`, `app/chamados/reconciliador.py:1961-1968` |
+
+Essas mudanças reduziram caminhos capazes de alimentar o ciclo de fechamento e renascimento. A atribuição da queda específica dos 135 eventos a qualquer uma delas, isoladamente ou em conjunto, permanece [nao verificado].
+
+### A main já protege o caso sequencial de (i)?
+
+**Não. Existe contraexemplo estrutural na main descrita pelo diff x_5.**
+
+1. A chave do C2 identifica `batida_ausente` pelo dia. `app/chamados/reconciliador.py:1033`.
+2. `abrir` encontra B encerrado pela mesma chave e tenta renascê-lo pela porta canônica. `app/chamados/models.py:998-1024`.
+3. A guarda de irmão vivo usa a identidade do turno pelo `entrada_timestamp`. Sem esse carimbo, devolve `None`. O dia sozinho é insuficiente para aquele juiz. `app/chamados/juizes.py:2457-2464,2492-2526`.
+4. O contexto do C2 fornece dia, origem e marcos faltantes, sem exigir `entrada_timestamp`. `app/chamados/reconciliador.py:882,898-907`.
+5. O RED sequencial acrescentado pela MSG-0 monta justamente B encerrado e T vivo, com a fixture sem aquele carimbo, e exige recusa antes de `abrir`. `app/chamados/tests/test_emissao_reemite_c2.py:126-134,148-161,194-199`.
+
+O lado main de x_5 não possui a consulta D1 atualmente presente em `app/chamados/reconciliador.py:1124-1137,1151-1152`.
+
+Portanto, há prova estática de que a main ainda admite a classe sequencial. A execução independente desse RED contra a main permanece [nao verificado].
+
+## 3. Os indeterminados depois de 29/10
+
+Somando as linhas INDET posteriores a 29/10:
+
+| Medida | Número |
+|---|---:|
+| Eventos confirmados de (i) | 1 |
+| Eventos indeterminados | **54** |
+| Datas de ocorrência dos indeterminados | 30 |
+| Soma das contagens diárias de colaboradores indeterminados | 41 |
+| Limite superior de colaboradores distintos, incluindo o confirmado | 42 |
+
+Fonte dos números: `x_3_datas.txt:36,74-103`, numerando o anexo a partir da linha `sonda_leitura`.
+
+Há ainda um dado decisivo. A competência 12 possui **18 eventos indeterminados em 12 colaboradores distintos**, todos posteriores a 29/10. `x_2_numeros.txt:122-124`, `x_3_datas.txt:74-103`.
+
+Assim:
+
+- Os 54 indeterminados deixam aberta a possibilidade de superar o corte, inclusive dentro de uma única competência.
+- A quantidade efetiva de colaboradores distintos atingidos pela classe (i) depois de 29/10 permanece [nao verificado].
+- A exposição registrada a competência exportada ou com TXT gerado é zero no universo da sonda. `x_2_numeros.txt:173-180`.
+
+**Os indeterminados impedem concluir B pela incidência posterior a 29/10.** `app/docs/LEIS.md:61-62`, `app/docs/CORTES.md:717,724`.
+
+## 4. Contrato da próxima volta — ramo A
+
+O contrato abaixo fecha o comportamento exigido e os portões de aceitação. Uma implementação que satisfaça simultaneamente a concorrência e os dois tetos ainda não está demonstrada. `app/chamados/reconciliador.py:1042-1183`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291-296`.
+
+### Arquivos da fatia C2
+
+| Arquivo e trecho na c10 | Mudança exigida |
+|---|---|
+| `app/chamados/reconciliador.py:865-907` | Conservar o contexto com marco nomeado e a indicação de tentativa de lavra. A tentativa continua obrigando reclassificação posterior. |
+| `app/chamados/reconciliador.py:1042-1108` | Reutilizar os sete predicados existentes na autorização efetiva. |
+| `app/chamados/reconciliador.py:1110-1119` | Conservar a recusa barata anterior à cerca e ao trabalho concorrente. |
+| `app/chamados/reconciliador.py:1124-1137` | Conservar integralmente D1, inclusive a outra cobrança que responde ao motivo e a chave forte do catálogo sem FK. |
+| `app/chamados/reconciliador.py:1139-1152` | Para emissão ou renascimento, exigir autorização atualizada sob C, inclusive quando B permaneceu encerrado nas duas leituras. |
+| `app/chamados/reconciliador.py:1154-1170` | Após tentativa de lavra, reclassificar e revalidar a emissão. Isolar o SQL acrescentado mediante savepoint no caminho pré-travado. |
+| `app/chamados/tests/test_emissao_reemite_c2.py:248-587` | Acrescentar os REDs específicos dos dois bloqueios, reutilizando o intercalador existente. |
+
+A autorização deve receber o dono atualizado. `donos_relidos_sob_a_trava` já fornece colaborador com empresa, mas possui memo por aquisição da trava. A atualidade após alterações independentes ou após lavra precisa ser demonstrada. `app/chamados/services/trava_do_colaborador.py:103-145`.
+
+**Limite do desenho:** Empresa e régua possuem escritores que podem alterar o veto independentemente de C. Uma simples troca de condição em `:1148` e `:1167` não certifica estabilidade conjunta dos sete vetos até `abrir`. Essa prova continua exigida antes da aprovação. `app/colaboradores/services/estrutura.py:18-22`, `app/colaboradores/services/vinculo.py:1104-1122`.
+
+### O que fica da entrega original
+
+O aval original está em `app/docs/BACKLOG.md:2693` e `app/docs/PROMPTS.md:2105`.
+
+- Escritor único, eleição C8, dia canônico, envelope por dia, releitura da pendente e rollback da vinculação. `app/ponto/services/justificativa.py:16-180`.
+- Delegação pelas portas app e web. `app/api/views.py:1938-1944`, `app/ponto/views.py:1639-1648`.
+- Ícones Justificar e formulário com dias de cobrança viva. `app/templates/core/dashboard_colaborador.html:97`, `app/templates/core/dashboard_colaborador_v2.html:82`, `app/templates/ponto/justificativa_form.html:17-53`.
+- A porta de apontamento usada pelo cron. `app/ponto/management/commands/processar_alertas_turno.py:409-414`.
+
+### Testes que ficam e que saem [nao verificado]
+
+No ramo A, **nenhum selo D1 sai**.
+
+| Selos preservados | Onde |
+|---|---|
+| Quatro testes originais do piso e costura no vivo | `app/chamados/tests/test_emissao_reemite_c2.py:49-103` |
+| Cinco REDs sequenciais D1 e quatro controles | `app/chamados/tests/test_emissao_reemite_c2.py:163-247` |
+| R1, R2 e R3, incluindo a assimetria do alertador | `app/chamados/tests/test_emissao_reemite_c2.py:402-440` |
+| A, B, C, controle de B vivo e RED da lavra | `app/chamados/tests/test_emissao_reemite_c2.py:496-587` |
+| Eleição, envelope, virada, formulário, escritor único, disputa concorrente da pendente | `app/ponto/tests/test_envio_justificativa_unico.py:147-483` |
+| Dublês e leitores da entrega original | `app/ponto/tests/test_justificativa_entrada_c13.py:19-79`, `app/ponto/tests/test_justificativa_celula_c14.py:47-74`, `app/ponto/tests/test_justificativa_sem_pk_c15.py:83-109`, `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:113-173` |
+
+### Novos REDs e mutantes
+
+1. **B encerrado nas duas leituras, piso alterado entre elas.** Exigir recusa e zero renascimento registrado. Mutante retira a reaplicação do veto nesse caminho. `app/chamados/reconciliador.py:1143-1149`, `app/chamados/tests/test_emissao_reemite_c2.py:477-494`.
+
+2. **B encerrado nas duas leituras, ausência integral pendente criada no intervalo.** Exigir a mesma recusa pela porta real. Mutante conserva a autorização anterior. `app/ponto/services/ausencia.py:466-478`, `app/ponto/turnos.py:2599-2608`.
+
+3. **Tentativa de lavra seguida de B ainda encerrado e veto alterado.** Exigir nova autorização, inclusive no caso de falha da tentativa de lavra. Mutante suprime somente a revalidação posterior. `app/chamados/reconciliador.py:1162-1170`.
+
+4. **Erro SQL real na nova releitura posterior à lavra, com C previamente adquirida.** O erro chega ao tratador do reate, mas a transação da batida permite continuar consultando e gravando, com a aprovação preservada. Mutante retira somente o isolamento. O molde executável usa `SELECT 1/0` e verifica que a conexão não ficou em `INERROR`. `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:440-454`, `app/chamados/reconciliador.py:1953-1958`, `app/ponto/services/justificativa.py:362-397`.
+
+Os mutantes anteriores de D1, da trava e da entrega original permanecem no portão. Pela regra mais recente, as voltas intermediárias rodam RED-CERTO e os testes da fatia. Os mutantes são executados na cadeia que abre o opus final. `app/docs/CORTES.md:720`.
+
+### Conta de consultas
+
+Os tetos são independentes e permanecem **224 e 32**. A referência histórica documentada do primeiro é 223 → 224, e a do segundo é 30 + 2 → 32. `app/ponto/tests/test_selo_chokepoint_escrita.py:291-296`.
+
+Custo estático de uma passagem pelo C2:
+
+| Operação | Delta |
+|---|---:|
+| Dispensar a leitura de protestos na costura viva | −1 |
+| Adquirir C antecipadamente quando ainda não adquirida | +1 |
+| Reler B depois de adquirir C | +1 |
+| Atomic adicional dentro da transação da batida | +2 |
+| Reler B após tentativa de lavra | +1 |
+| Consultar C8 e, quando necessário, o restante do universo D1 | +1 a +2 |
+| Reler colaborador com empresa, sem memo utilizável | +1 |
+| Repetir os sete vetos | Variável |
+
+Fontes: `app/chamados/reconciliador.py:1042-1108,1124-1170`, `app/chamados/juizes.py:2467-2483`, `app/chamados/services/trava_do_colaborador.py:103-145`.
+
+**Teto 224:** na costura estável, sem lavra, com C previamente adquirida, a c10 economiza estaticamente uma consulta por passagem. Sem C prévia, o delta líquido desse caminho é +3. O isolamento adicional da próxima volta deve alcançar o caminho de SQL novo sem cobrar indiscriminadamente um par de savepoint da costura estável. O total efetivo da próxima volta permanece [nao verificado]. Selo: `app/ponto/tests/test_selo_chokepoint_escrita.py:501-534`.
+
+**Teto 32:** as consultas e o isolamento novos precisam ficar depois da recusa barata da órfã vetada. O delta pretendido nesse cenário é zero. Selo: `app/ponto/tests/test_selo_chokepoint_escrita.py:404-414`.
+
+A aceitação exige captura efetiva dos dois totais em `registrar_batida`, contador de `on_commit`, REDs pela porta, mutantes no portão final e suíte integral verde. Sem fechar essa conta e a atualidade dos vetos, a volta continua bloqueada. `app/ponto/tests/test_selo_chokepoint_escrita.py:343-354`, `CLAUDE.md:168-175`.
+
+### Contrato exato da redução, caso B venha a fechar
+
+Como a decisão quantitativa sobre a incidência viva permanece aberta, deixo também delimitada a redução prevista em x_1. Ela está completamente identificada no lado removido de x_5.
+
+| Arquivo | Restauração sobre a c10 |
+|---|---|
+| `app/chamados/reconciliador.py:865-907` | Restaurar `_ctx_c2` sem callback, inclusive a assinatura e a lavra original. |
+| `app/chamados/reconciliador.py:976-1183` | Restaurar literalmente o corpo da main de `reemitir_chamado_do_dia`: vetos lineares, consulta original de protestos, cerca, `abrir` com `_ctx_c2` nos defaults. Retirar trava antecipada, D1, gerador de régua, classificação adicional e releitura posterior à lavra. |
+| `app/chamados/tests/test_emissao_reemite_c2.py:11-19,104-587` | Restaurar imports anteriores e retirar todo o acréscimo D1, incluindo os testes sequenciais e concorrentes. Conservar os quatro testes anteriores em `:49-103`. |
+| `app/chamados/tests/test_e4b_c4v11_memoria.py:69-116` | Restaurar o dublê anterior às adaptações D1, conservando as asserções de `:119-122`. |
+
+O reconciliador voltaria a ser **textualmente idêntico à main representada pelo x_5**, blob `b730fd093`. Identidade independente com a árvore Git da main [nao verificado].
+
+Nenhuma entrega do aval original depende do trecho retirado. As mudanças originais de justificativa, eleição, envelope, formulário e seus respectivos selos permanecem. `app/docs/BACKLOG.md:2693`, `app/docs/PROMPTS.md:2105`, `app/ponto/services/justificativa.py:16-180`.
+
+O delta estático do C2 voltaria a zero em relação à main, inclusive com a restauração da consulta de protestos na costura. A aprovação efetiva dos tetos 224 e 32 ainda exigiria os respectivos selos. `app/ponto/tests/test_selo_chokepoint_escrita.py:291-296,404-414,531-534`.
+
+## 5. Destino dos dois bloqueios de x_4
+
+| Bloqueio | Ramo A escolhido | Se B for autorizado |
+|---|---|---|
+| 1 — autorização vencida | Continua bloqueando até a revalidação demonstrada sob C e após lavra. `app/chamados/reconciliador.py:1148,1167` | Sai o compromisso concorrente incompleto da c10. A janela original dos vetos volta à forma da main e vira saldo. |
+| 2 — nova consulta SQL sem savepoint | Continua bloqueando até o RED de isolamento passar pela transação real da batida. `app/chamados/reconciliador.py:1162-1170` | Desaparece a consulta nova de `:1164` e, com ela, a regressão específica da c10. |
+
+A classe anterior de falha SQL continua identificável nas consultas do contexto, nos vetos e na costura. `app/chamados/reconciliador.py:883-900,1070-1089,1953-1958`, `app/chamados/services/fio.py:1177-1188`.
+
+Pelo ramo A, os dois bloqueios continuam pertencendo ao PRONTO da fatia. Pelo ramo B, os contraexemplos D1 e a autorização original vencida passariam ao saldo, junto da classe transacional preexistente. `CLAUDE.md:163-175`, `app/docs/CORTES.md:717`.
+
+**Linha proposta para o BACKLOG agora**, vinculada a `app/docs/BACKLOG.md:2693`:
+
+> APP-MENSAGENS-MSG-0 — C2-CONCORRENCIA | D1 mantida. Incidencia historica: 37 colabs, 50 colab-dias, 135 renascimentos sobre outra cobranca viva; apos 29/10: 1 confirmado e 54 indeterminados, destes 18 eventos em 12 colabs distintos da comp 12; zero exposicao exportada/TXT. Impacto vivo e minutos [nao verificado]. BLOQUEIA 2: autorizacao vencida e SQL novo sem savepoint. Saldo preexistente: classe de falha SQL no reate. A reducao fica condicionada a estratificacao causal pelo LACO-MEDE-IMPACTO e FOLHA-ESTRATIFICA.
+
+Fontes: `x_2_numeros.txt:119-124,175-180`, `x_3_datas.txt:36,74-103`, `app/docs/CORTES.md:717,724`, `app/chamados/reconciliador.py:1141-1170`.
+
+**Conclusão:** a queda temporal é real no dado fornecido. A eliminação da causa no código em produção não foi demonstrada, a main ainda admite o caso sequencial e os indeterminados impedem certificar o limite inferior a dez. O ramo B, portanto, não está liberado. `app/chamados/juizes.py:2492-2526`, `app/chamados/tests/test_emissao_reemite_c2.py:194-199`, `app/docs/LEIS.md:62`.
 
 ## 19/12 06:04 · sessao 3d70d752c17e · - · - · origem=Ronald (tmux)
 
@@ -2447,22 +2645,4 @@ def calcular_frota_empresa(s, colaboradores):
 
 [truncado em 20000 de 43082 caracteres]
 
-## 19/12 05:11 · sessao d5877b5064b1 · - · - · origem=Ronald (tmux)
-
-- **INTERVALO-12X36-PAUSA-ENTRE-PARES — SIM, aberta.** A medição por leitura conta colaboradores e dias de motor `Motor12x36` com múltiplos pares fechados, pausa entre pares reconhecida por `minutos_do_oraculo` e intrajornada indenizada pelo motor. O teste F10h caracteriza 60 minutos indevidamente indenizados e a diferença entre 600 e 660 minutos de HE 100 de feriado. O teste da correção permanece `expectedFailure`. `app/docs/BACKLOG.md:2141`, `app/ponto/motor_calculo_v2.py:3044`, `app/ponto/motor_calculo_v2.py:3072`, `app/ponto/calculador/nucleo.py:156`, `app/ponto/tests/test_o280_bateria_da_lei.py:1665`. O valor da correção na frota permanece [nao verificado].
-
-- **V2-I2-FILA — parcialmente curada.** Permanecem mensuráveis divergência do split com pontas efetivas, divergência entre versões lavradas e exposição ao guarda de 26 horas. `app/docs/BACKLOG.md:2536`, `app/ponto/motor_calculo_v2.py:1127`, `app/ponto/calculador/alimentacao.py:83`, `app/ponto/motor_calculo_v2.py:94`.
-
-- Curas comprovadas por código e testes existentes: [nao verificado]
-  - Esmeril conta dias únicos pelo juiz. `app/ponto/services/esmeril_espelho.py:185`, `app/ponto/tests/test_esmeril_espelho.py:170`.
-  - Dobra centralizada em um escritor. `app/ponto/motor_calculo_v2.py:1994`, `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:385`.
-  - Testemunha agrupa por dia da jornada. `app/folha/porta_export.py:106`, `app/folha/tests/test_porta_do_export.py:362`.
-  - Banco e DSR comercial leem o dia publicado. `app/ponto/motor_calculo_v2.py:3737`, `app/ponto/motor_calculo_v2.py:3780`, `app/ponto/tests/test_ramo2_heranca_vao.py:532`.
-  - Espelho e PDF reutilizam a apuração por dia. `app/ponto/services/espelho.py:54`, `app/relatorios/pdf_espelho.py:176`, `app/relatorios/tests/test_ramo2_c15_pdf.py:63`.
-  - Releitura v3 lê a dobra do período. `app/ponto/calculador/periodo.py:794`, `app/ponto/tests/test_o280_bateria_da_lei.py:4542`.
-
-As 184 recusas históricas dependem de logs indisponíveis [nao verificado]. A leitura próxima compara as linhas `DiaPago` de ambas as versões, contando ausências e divergências nas datas comuns, sem atribuir motivo à ausência. `app/ponto/services/fechamento.py:1507`, `app/ponto/services/dia_pago.py:583`.
-
-Os testes foram inspecionados no código. Resultado de execução [nao verificado]. [nao verificado]
-
-_4832 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4833 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
