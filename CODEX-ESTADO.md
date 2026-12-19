@@ -1,7 +1,320 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 20:59** · publicado em **18/12/2026 20:59** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:01** · publicado em **18/12/2026 21:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:01 · sessao 806346410d2f · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e opus final com APROVA-DIFF | onde: bin/disjuntor.py:2910
+
+## 1. Cura entregue
+
+| Função ou sítio | Alteração |
+|---|---|
+| `COTA_ESCADA` | Limite único de 98,0%. `bin/disjuntor.py:162` |
+| `escada` | Prioridade da palavra preservada. Consulta `ler_cota` e arma com cota válida ≥ 98%. `bin/disjuntor.py:2910` |
+| `b4_decide` | Usa a decisão comum da escada. `bin/disjuntor.py:2923` |
+| `_b4_so_aviso` | Cota ilegível gera AVISO. O aviso anterior permanece na faixa inferior ao disparo. `bin/disjuntor.py:2931` |
+| `b4_stop` | Usa a mesma decisão e limpa `b4_para` quando desarmada. `bin/disjuntor.py:2949` |
+| Hook de Stop | Alterado exclusivamente o comentário do B4. `bin/hook_stop_fila1.py:1871` |
+
+A chamada sem raiz indicada no brief encontra-se em `test_orcamento_contexto.sh`, linha 798. Foi isolada numa raiz temporária vazia, cumprindo a decisão 5. Esse é o quarto arquivo do diff.
+
+## 2. RED-CERTO
+
+Caso `escada_cota` executado contra o disjuntor original da base `4ea9994d6e272b6169e201bd7d62ab7453954866`.
+
+Saída observada:
+
+```text
+escada_cota: rc=4
+Disjuntor:
+2026-12-18 20:47:33 AVISO B4-SEM-FREIO-DE-COTA: cota 7d 98% (faltam 24.0 h para o reset semanal): o Agent passa; o Ronald providencia
+```
+
+O RED chegou à negativa esperada do Agent em 98% e falhou porque a base o autorizava. `bin/tests/test_disjuntor.sh:696`
+
+Após a cura:
+
+```text
+escada_cota: rc=0
+```
+
+O caso cobre:
+
+- 97,9% com AVISO e passagem pelas duas portas. `bin/tests/test_disjuntor.sh:689`
+- 98% com negativa do Agent, pedido do Stop e liberação após topo e handoff. `bin/tests/test_disjuntor.sh:694`
+- Queda para 3% com remoção de `b4_para`. `bin/tests/test_disjuntor.sh:707`
+- Cota vencida, ausente, JSON inválido, tipo textual e NaN. `bin/tests/test_disjuntor.sh:717`
+- Palavra com cota ilegível e prioridade da palavra quando ambos os gatilhos armam. `bin/tests/test_disjuntor.sh:730`
+
+## 3. Execuções completas
+
+| Selo | Resultado |
+|---|---|
+| `test_disjuntor.sh` | rc 0 — 178 de 314 jobs, 240 s |
+| `test_disjuntor_b3cx.sh` | rc 0 — 136 de 314 jobs, 206 s |
+| `test_orcamento_contexto.sh` | rc 0 — 24 mutantes mortos com a falha nomeada |
+
+As duas partes do disjuntor emitiram `OK`, com todos os controles e mutantes aprovados pelo mecanismo do selo. `bin/tests/test_disjuntor.sh:2655`
+
+O selo de orçamento também emitiu `OK`. `bin/tests/test_orcamento_contexto.sh:880`
+
+## 4. Mutantes diretamente ligados à obra
+
+Reexecutados individualmente para registrar o motivo e o código do RED.
+
+| Mutante | Alteração plantada | Caso | RC |
+|---|---|---|---:|
+| `escada-cota-limiar-99` | Limite 98 → 99 | `escada_cota` | 4 |
+| `escada-cota-limiar-estrito` | `>=` → `>` | `escada_cota` | 4 |
+| `escada-cota-ilegivel-arma` | Cota `None` retorna motivo de escada | `escada_cota` | 14 |
+| `escada-cota-sem-ramo` | Substitui a condição do gatilho por `False` | `escada_cota` | 4 |
+| `freio-religado-agent` | Restaura negativa gradual | `b4_sem_freio` | 1 |
+| `freio-religado-codex` | Restaura negativa do Codex | `b4_sem_freio` | 5 |
+| `freio-religado-estado` | Restaura mensagem de freio no ESTADO | `b4_sem_freio` | 11 |
+| `b4-aviso-calado` | Suprime AVISO a 97% | `b4_sem_freio` | 2 |
+
+Declarações em `bin/tests/test_disjuntor.sh:2254` e `bin/tests/test_disjuntor.sh:2281`. Os controles correspondentes passaram.
+
+### Demais mutantes do B4
+
+- `escada_palavra` matou `escada-sem-palavra`, `escada-qualquer-lugar`, `escada-le-harness`, `escada-le-tool-result`. `bin/tests/test_disjuntor.sh:2287`
+- `b4` matou `P5-diff-cala-tudo`, `P6-nan-na-cota`, `P6-nan-na-statusline`, `P7-tipo-solto`, `P13-estado-vira-vazio`. `bin/tests/test_disjuntor.sh:2476`
+
+O AST permite `ler_cota` exclusivamente em `escada` dentre as funções de decisão examinadas e mantém as proibições anteriores. `bin/tests/test_disjuntor.sh:782`
+
+## 5. Inventário restante do selo do disjuntor
+
+Caso que matou cada mutante, conforme as declarações executadas nas duas partes.
+
+**C1**
+
+- `c1_par` — `sem-handoff`. `bin/tests/test_disjuntor.sh:2271`
+- `c1_limiar` — `teto-velho`. `bin/tests/test_disjuntor.sh:2272`
+- `c1_piso` — `piso-fixo`, `piso-nao-registra`, `piso-no-stop`, `piso-semear-ultimo`, `piso-sem-boundary`, `P18-pula-turno-zero`, `P18-consome-sem-medir`. `bin/tests/test_disjuntor.sh:2273`
+- `c1_dez_min` — `janela-30`. `bin/tests/test_disjuntor.sh:2304`
+- `c1_diff` — `sem-guarda-diff`. `bin/tests/test_disjuntor.sh:2305`
+- `c1_agente` — `sem-entrega`. `bin/tests/test_disjuntor.sh:2312`
+- `c1_orc_quebrado` — `P14-clear-preso-sem-orcamento`. `bin/tests/test_disjuntor.sh:2582`
+
+**B1**
+
+- `b1_nega` — `b1-sem-mtime`, `b1-handback`. `bin/tests/test_disjuntor.sh:2328`
+- `b1_nao_nega` — `b1-volta-a-15`, `P12-copia-cega`, `P12-meta-calado`. `bin/tests/test_disjuntor.sh:2260`
+- `b1_filho` — `b1-sem-filho`, `b1-vinculo-so-no-campo`, `b1-filho-ilegivel-dispara`. `bin/tests/test_disjuntor.sh:2330`
+- `b1_filho_dispara` — `b1-filho-de-qualquer`, `b1-filho-citado`, `b1-vinculo-qualquer-caminho`, `b1-filho-leitor`, `b1-filho-zumbi`, `b1-filho-opaco-antigo`. `bin/tests/test_disjuntor.sh:2331`
+- `b1_filho_formas` — `b1-conteudo-em-lista-ignorado`, `b1-id-sem-caminho-dispara`. `bin/tests/test_disjuntor.sh:2335`
+
+**B3**
+
+- `b3` — `b3-curta-conta`, `B-final-literal`, `B-obra-sem-markdown`, `B-veredito-com-markdown`, `B-sem-contador`, `B3-stop-cala`, `P2-rearme-ignorado`, `B3-liberado-volta`, `B3-so-a-1a-candidata`, `B3-sem-consumo`, `B3-sem-topo-no-disparo`, `B3-sitio-nao-confere-integrado`, `B3-topo-so-linha-1`, `B3-sem-migracao`, `B3-topo-branco-encerra`, `B3-topo-bloco-inteiro`, `P13-gravacao-derruba`, `B-cauda-sem-markdown`, `v2-verificador-nao-varre`, `v2-commit-nao-varre`, `v2-id-cru`. `bin/tests/test_disjuntor.sh:2342`
+- `b3_sem_obra_historico` — `historico-reconta`, `forma-invalida-vira-zero`, `duplicata-reconta`. `bin/tests/test_disjuntor.sh:2261`
+- `b3_final_sem_obra` — `final-sem-obra-passa`, `prefixo-do-disparo`, `regra-sem-hifen`. `bin/tests/test_disjuntor.sh:2266`
+- `b3_limiar` — `B3-limiar-3`, `B3-sem-lei-escritor`, `B3-sem-foto-tardia`, `B3-gravou-mente`, `B3-foto-ilegivel-vira-vazia`, `B3-foto-ilegivel-calada`, `B3-anuncia-antes-de-gravar`, `B3-libera-sem-gravar`. `bin/tests/test_disjuntor.sh:2369`
+- `b3_topo` — `B3-sem-lei-juiz`, `B3-sem-lei-escritor-topo`, `B3-sem-lei-celula`, `B3-sem-lei-lampada`, `B3-acento-conta`, `B3-linha-zero`, `B3-linha-alem-do-fim`, `B3-ultima-sem-quebra`, `B3-fora-da-raiz`, `B3-desenho-no-meio`, `B3-id-substring`, `B3-obra-fora-do-cabecalho`, `B3-sem-lei`, `B3-sem-arquivo-linha`, `B3-pergunta-sem-texto`, `B3-bobo-qualquer`, `B3-bobo-pontuacao`, `B3-bobo-underscore`, `B3-sitio-nao-confere`, `B3-sitio-so-o-1o`, `B3-numero-sem-fronteira`, `B3-ref-ruim-ignorada`, `B3-ref-fora-da-pergunta`, `B3-symlink`, `B3-topo-sem-lookbehind`, `B3-topo-sem-sublinhado`, `B3-topo-sem-re-I`, `B3-topo-sem-validacao`, `B3-identidade-sem-hifen`, `B3-identidade-sem-upper`, `B3-topo-parcial-vira-none`, `B3-topo-sem-cauda`. `bin/tests/test_disjuntor.sh:2373`
+- `b3_atomico` — `B3-sem-mtime`, `B3-mtime-estrito`, `B3-observacao-sem-restat`, `B3-topo-fora-da-trava`, `B3-duas-travas`. `bin/tests/test_disjuntor.sh:2391`
+- `b3_v4` — `B3-migra-sobrescreve`, `B3-foto-parcial`, `B3-foto-parcial-engolida`, `B3-foto-sem-bytes`, `B3-sem-refoto`, `B3-instante-do-relogio`, `B3-anuncia-fora-da-trava`, `B3-rearma-fora-da-trava`, `B3-anuncia-hook-calado`. `bin/tests/test_disjuntor.sh:2395`
+- `b3_codex` — `b3-sem-codex`, `b3-codex-conta-descartado`, `b3-codex-limiar-2`, `b3-codex-sem-sidecar`, `b3-codex-libera-sem-limpar`, `b3-codex-por-achado`, `b3-codex-acumula`, `b3-codex-rearme-sem-pendente`, `b3-codex-sem-sha`, `v2-merge-sem-linha-passa`, `v2-merge-armada-passa`, `v2-obra-cruza-linha`, `v2-ff-passa`, `v2-ff-regex-no-texto`, `v2-ff-so-ff-only`, `v2-ff-then-ignorado`, `v4-comentario-ignorado`, `v4-comentario-ate-o-fim`, `v4-sem-ansi-c`, `v4-aspas-viram-operador`, `v4-merge-sem-agora`, `v2-ff-config-ignorada`. `bin/tests/test_disjuntor.sh:2313`
+
+**B3 — portas e triagem**
+
+- `b3cx_porta_dispara` — `cx1-porta-le-estado`. `bin/tests/test_disjuntor.sh:2350`
+- `b3cx_porta_libera` — `cx2-porta-nao-libera`. `bin/tests/test_disjuntor.sh:2351`
+- `b3cx_porta_sidecar` — `cx12-sidecar-preso-passa`. `bin/tests/test_disjuntor.sh:2352`
+- `b3cx_parser` — `cx3-primeira-vale`, `cx3-sem-shell`. `bin/tests/test_disjuntor.sh:2353`
+- `b3cx_reset` — `cx6-libera-so-a-lista`, `cx6-rearme-so-a-lista`. `bin/tests/test_disjuntor.sh:2355`
+- `b3cx_rearme_novo` — `cx7-rearme-sem-registro`. `bin/tests/test_disjuntor.sh:2358`
+- `b3cx_fonte` — `cx8-ausente-e-vazia`, `cx8-ausente-sem-falha`. `bin/tests/test_disjuntor.sh:2359`
+- `b3cx_trilha_ruim` — `cx9-linha-ruim-pula`, `cx9-encolheu-passa`, `cx9-sem-quebra-passa`. `bin/tests/test_disjuntor.sh:2361`
+- `b3cx_trava` — `cx10-sem-trava`. `bin/tests/test_disjuntor.sh:2364`
+- `b3cx_naosei_porta` — `v4-juiz-naosei-livre`, `v4-decisao-sem-naosei`. `bin/tests/test_disjuntor.sh:2518`
+- `b3cx_naosei_pretool` — `v4-stop-naosei-calado`, `v2-merge-naosei-passa`. `bin/tests/test_disjuntor.sh:2522`
+- `b3cx_herdado` — `v4-herdado-ausente-vazio`, `v4-herdado-reduzido-passa`. `bin/tests/test_disjuntor.sh:2525`
+- `b3cx_naosei_obra` — `ns-obra-vira-todas`, `ns-obra-chave-sem-obra`, `ns-obra-juiz-calado`, `ns-obra-tria-por-cima`, `ns-obra-rearma-por-cima`, `ns-obra-recalcula`. `bin/tests/test_disjuntor.sh:2528`
+- `b3cx_nasce_vazia` — `ns-leitor-rebaixa`, `ns-ato-trunca`, `ns-ato-sem-motivo`. `bin/tests/test_disjuntor.sh:2535`
+- `b3cx_naosei_stop` — `ns-stop-obra-calado`, `ns-stop-sem-nso`. `bin/tests/test_disjuntor.sh:2539`
+- `b3cx_naosei_solta` — `ns-obra-solta`. `bin/tests/test_disjuntor.sh:2543`
+- `b3cx_naosei_desenho` — `ns-obra-libera`. `bin/tests/test_disjuntor.sh:2544`
+- `b3cx_painel` — `v4-painel-zero`, `v4-painel-instante-pula`. `bin/tests/test_disjuntor.sh:2545`
+- `b3cx_resposta_trava` — `v4-resposta-sem-trava`, `v4-triagem-sem-trava`, `v4-identidade-por-mtime`. `bin/tests/test_disjuntor.sh:2551`
+
+**Codex, chave e trilha**
+
+- `codex` — `anexo-cheio-passa`, `marca-solta`, `P11-fifo-prende`, `P16-bash-perde-marca`, `P16-echo-conta`, `A-sem-subshell`, `A-sem-continuacao`, `A-heredoc-e-comando`, `A-sem-palavra-chave`, `A-herestring-vira-heredoc`, `A-redirecao-colada`. `bin/tests/test_disjuntor.sh:2302`
+- `desligado` — `chave-nao-desliga`, `chave-env-volta`, `chave-stop-surda`. `bin/tests/test_disjuntor.sh:2292`
+- `chave` — `chave-sem-guarda`, `chave-guarda-so-ligado`, `chave-settings-livre`, `chave-rearme-livre`. `bin/tests/test_disjuntor.sh:2294`
+- `trilha_relato` — `trilha-calada`, `trilha-no-fim`, `C-alvo-cru`, `C-sem-trava-de-saida`, `P8-negou-depois`, `P8-ausente-mudo`, `P8-estado-nao-conta`, `P9-novo-fixo`, `P9-sem-trava`, `P10-trava-sem-prazo`. `bin/tests/test_disjuntor.sh:2297`
+
+Total declarado de **215 mutantes** do disjuntor, sujeitos à conferência do inventário fechado. `bin/tests/test_disjuntor.sh:2586`
+
+## 6. Mutantes do orçamento de contexto
+
+Saída observada, condensada por mutante, caso e RC. `bin/tests/test_orcamento_contexto.sh:827`
+
+```text
+M1-noite-so-com-disparo          _r1    11
+M2-sem-ramo-clear-noturno        _r2    22
+M3-sem-pop-da-troca              _r3    33
+M4-armamento-diurno              _r4    41
+M5-recado-noturno-repete          _r5    53
+M5L-sem-return-noturno           _r5    55
+M6-sem-handoff-min               _r6    61
+M7-ausencia-maior-ou-igual       _r7    72
+M7b-borda-da-hora                _r7    73
+M8-recado-interpola-a-forma      _r8m   82
+M9-p14-libera-de-noite           _r9    91
+M9b-quebrado-libera-de-noite     _r9    92
+M9c-quebrado-sem-limite          _r9    95
+M9d-limite-alternado             _r9    96
+M10-contador-sem-ramo            _r10  101
+M11-janela-le-o-transcript       _r11  113
+M12-recado-le-a-fila             _r12  121
+M13-marca-antes-do-recado        _r13  132
+M14a-sem-volta-do-operador       _r14a 141
+M14b-compact-apaga-o-aviso       _r14b 143
+M14c-volta-sem-disparo           _r14c 147
+M14d-clear-nao-atende-o-aviso    _r14d 148
+M15-carimbo-pula-a-fala          _r15  151
+M16-troca-sem-noite-visto        _r16  161
+```
+
+## 7. Texto da casa
+
+- **Desatualizado:** `.claude/skills/paradas-e-avais/SKILL.md:14` ainda declara cota no ESTADO, sem freio, e escada exclusivamente pela palavra.
+- Registros históricos da regra anterior em `app/docs/PROMPTS.md:2926` e `app/docs/PROMPTS.md:2933`. O novo aval consta em `app/docs/PROMPTS.md:3895`.
+- A referência encontrada no `CLAUDE.md:187` trata da liberação de `PAREI: ! COTA` pela porta própria do Stop e permanece compatível com a cura.
+
+## 8. Fecho da cópia
+
+A conferência final mostrou quatro arquivos modificados, `git diff --check` sem ocorrências e HEAD ainda em `4ea9994d6e272b6169e201bd7d62ab7453954866`.
+
+O `find` final em `bin/` e `app/` retornou vazio para `__pycache__`, `.pyc` e `.pyo`.
+
+**Sem rodar:** demais selos da casa, execução em produção, handoff real, retomada por login novo e colheita de jobs reais em voo [nao verificado].
+
+LEI-AKITA — origem `bin/disjuntor.py:2910`, testemunha `bin/disjuntor.py:2833`, RED `bin/tests/test_disjuntor.sh:687`, leitores `bin/disjuntor.py:2923` e `bin/disjuntor.py:2949`, juízes novos zero.
+
+A certificação pelo Code e a verificação opus final com `APROVA-DIFF` ficam pendentes.
+
+## 18/12 21:01 · sessao 86064ce3337e · - · - · origem=Ronald (tmux)
+
+Cinco mutantes enviados ao agente principal. Cada `de` tem exatamente uma ocorrência no arquivo correspondente, e cada fonte alterada compila em memória. Execução dos REDs e importação real [nao verificado].
+
+## 18/12 21:01 · sessao f09d2b38af5a · - · - · origem=Ronald (tmux)
+
+Sete mutantes com todas as trocas únicas nos respectivos arquivos e `compile()` bem-sucedido em memória. Importação efetiva e REDs PostgreSQL [nao verificado].
+
+```json
+[
+  {
+    "nome": "c14_ferias_admin_sem_borda",
+    "item": "1 — Férias",
+    "arquivo": "app/ferias/views.py",
+    "trocas": [
+      {
+        "de": "            from ponto.services.fechamento import travar_colaboradores_do_evento\n            travar_colaboradores_do_evento([colaborador.pk])\n",
+        "para": ""
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_edicao_admin_de_ferias_espera_empresa_antes_do_agendamento"], [nao verificado]
+    "motivo": "Agendamento e Período são travados antes da Empresa (app/ferias/views.py:537; app/ferias/services.py:652,735). Deve cair assertFalse de trava anterior no mesmo ato (app/ponto/tests/test_previsto_zerado_sem_guarda.py:191,1094). RED [nao verificado]."
+  },
+  {
+    "nome": "c14_ferias_solicitacao_sem_borda",
+    "item": "1 — Férias",
+    "arquivo": "app/ferias/views.py",
+    "trocas": [
+      {
+        "de": "        from ponto.services.fechamento import travar_colaboradores_do_evento\n        travar_colaboradores_do_evento(\n            lambda: SolicitacaoFerias.objects.filter(pk=sid, status='pendente')\n            .values_list('colaborador_id', flat=True))\n",
+        "para": ""
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_avaliar_solicitacao_espera_empresa_antes_da_solicitacao"], [nao verificado]
+    "motivo": "Solicitação recebe FOR UPDATE antes da Empresa (app/ferias/views.py:805,808; app/ferias/services.py:786). Deve cair assertFalse de trava anterior no mesmo ato (app/ponto/tests/test_previsto_zerado_sem_guarda.py:191,1112). RED [nao verificado]."
+  },
+  {
+    "nome": "c14_regularizacao_trava_tardia",
+    "item": "1 — Regularização",
+    "arquivo": "app/ponto/services/regularizacao.py",
+    "trocas": [
+      {
+        "de": "        colab = travar_colaboradores_do_evento([colab.pk])[colab.pk]\n",
+        "para": ""
+      },
+      {
+        "de": "            j.save(update_fields=['saida_informada', 'descricao', 'status', 'atualizado_em'])\n\n        # 5b) Ausencias para dias intermediarios",
+        "para": "            j.save(update_fields=['saida_informada', 'descricao', 'status', 'atualizado_em'])\n        colab = travar_colaboradores_do_evento([colab.pk])[colab.pk]\n\n        # 5b) Ausencias para dias intermediarios"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_regularizacao_espera_empresa_antes_de_gravar_justificativa"], [nao verificado]
+    "motivo": "Justificativa é escrita antes da aquisição de Empresa (app/ponto/services/regularizacao.py:89-106). Deve cair assertFalse de escrita anterior no mesmo ato (app/ponto/tests/test_previsto_zerado_sem_guarda.py:191,1131). RED [nao verificado]."
+  },
+  {
+    "nome": "c14_posto_antes_dos_donos",
+    "item": "1 — Posto e feriado",
+    "arquivo": "app/colaboradores/services/estrutura.py",
+    "trocas": [
+      {
+        "de": "            donos = travar_colaboradores_do_evento(lambda: ecs.values_list('colaborador_id', flat=True))\n            antes = (Posto.objects.select_for_update(no_key=True).filter(pk=posto_pk)\n                     .values_list('municipio_id', flat=True).first())",
+        "para": "            antes = (Posto.objects.select_for_update(no_key=True).filter(pk=posto_pk)\n                     .values_list('municipio_id', flat=True).first())\n            donos = travar_colaboradores_do_evento(lambda: ecs.values_list('colaborador_id', flat=True))"
+      }
+    ],
+    "teste": [ [nao verificado]
+      "ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_posto_espera_empresa_antes_de_alterar_municipio",
+      "ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_definir_municipio_espera_empresa_antes_do_posto"
+    ],
+    "motivo": "A função compartilhada trava Posto antes de Empresa (app/colaboradores/services/estrutura.py:60,90,119). Deve cair assertFalse de trava anterior no mesmo ato nas duas portas (app/ponto/tests/test_previsto_zerado_sem_guarda.py:191,592,595). RED [nao verificado]."
+  },
+  {
+    "nome": "c14_feriado_retratacao_posto_primeiro",
+    "item": "1 — Posto e feriado",
+    "arquivo": "app/colaboradores/services/feriado_do_posto.py",
+    "trocas": [
+      {
+        "de": "    for previsto, _ in plano['alvo']:\n        with transaction.atomic():\n            from ponto.services.fechamento import travar_colaboradores_do_evento\n            travar_colaboradores_do_evento([previsto.colaborador_id])\n            relido = Posto.objects.select_for_update(no_key=True).get(pk=posto.pk)",
+        "para": "    for previsto, _ in plano['alvo']:\n        with transaction.atomic():\n            from ponto.services.fechamento import travar_colaboradores_do_evento\n            relido = Posto.objects.select_for_update(no_key=True).get(pk=posto.pk)\n            travar_colaboradores_do_evento([previsto.colaborador_id])"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_retratacao_feriado_espera_empresa_antes_do_posto"], [nao verificado]
+    "motivo": "No segmento da retratação, o SELECT FOR NO KEY UPDATE de Posto antecede o de Empresa (app/colaboradores/services/feriado_do_posto.py:346-350). Deve cair assertFalse de trava anterior no mesmo ato (app/ponto/tests/test_previsto_zerado_sem_guarda.py:191,598). RED [nao verificado]."
+  },
+  {
+    "nome": "c14_auto_inicio_antigo",
+    "item": "1/2 — Escala automática",
+    "arquivo": "app/escala/services/escala_auto_executor.py",
+    "trocas": [
+      {
+        "de": "    with transaction.atomic():\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio",
+        "para": "    with transaction.atomic():\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_escala_auto_espera_empresa_e_usa_corte_relido"], [nao verificado]
+    "motivo": "Calcula início ainda com corte 21 antes de esperar o corte 25 (app/escala/services/escala_auto_executor.py:24-31,99-105; app/ponto/tests/test_previsto_zerado_sem_guarda.py:44,644-652). AssertEqual de 25/10 deve receber 21/11 (app/ponto/tests/test_previsto_zerado_sem_guarda.py:549). RED [nao verificado]."
+  },
+  {
+    "nome": "c14_auto_template_precoce",
+    "item": "1/2 — Escala automática",
+    "arquivo": "app/escala/services/escala_auto_executor.py",
+    "trocas": [
+      {
+        "de": "    with transaction.atomic():\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio\n        derivado = derivar_template(ec, acoes)",
+        "para": "    with transaction.atomic():\n        derivado = derivar_template(ec, acoes)\n        from ponto.services.fechamento import travar_colaboradores_do_evento\n        dono = travar_colaboradores_do_evento([ec.colaborador_id])[ec.colaborador_id]\n        ec.refresh_from_db()\n        ec.colaborador = dono\n        inicio = desde or inicio_do_efeito(ec, hoje)\n        assert inicio > hoje, 'ESCALA-AUTO: o ajuste nunca vale para hoje nem para o passado (%s)' % inicio"
+      }
+    ],
+    "teste": ["ponto.tests.test_previsto_zerado_sem_guarda.PrevistoZeradoSemGuardaTest.test_escala_auto_espera_empresa_e_usa_corte_relido"], [nao verificado]
+    "motivo": "Derivar template grava TipoEscala antes de Empresa (app/escala/services/escala_auto_executor.py:61,84,99-106; app/escala/services/cadastro_tipo.py:456). Deve cair assertFalse de escrita anterior no mesmo ato (app/ponto/tests/test_previsto_zerado_sem_guarda.py:191,559). RED [nao verificado]."
+  }
+]
+```
+
+A ordem na propagação isolada do feriado (`app/colaboradores/services/feriado_do_posto.py:369`) não é exercitada pelo teste de retratação, cuja fixture já tem `trabalha_em_feriado=False` e aplica `False` (`app/ponto/tests/test_previsto_zerado_sem_guarda.py:614,624`). O plano seleciona exclusivamente divergências (`app/colaboradores/services/feriado_do_posto.py:293`). Teste que mate especificamente a inversão dessa aquisição [nao verificado].
+
+## 18/12 21:00 · sessao f343df984017 · - · - · origem=Ronald (tmux)
+
+Os seis mutantes das portas enumeradas de Chamados têm troca única e compilação Python conferidas em memória. Todos antecipam `PerguntaDisputa.trava_na_ordem` à aquisição de Empresa, provocando a recusa de ordem e a falha de `assertTrue(bloqueada)` em `app/ponto/tests/test_previsto_zerado_sem_guarda.py:187`. Execução [nao verificado].
+
+A condicional compartilhada em `app/chamados/services/materializacao.py:2373` carece de RED independente demonstrado. As portas testadas adquirem Empresa anteriormente em `app/chamados/services/validacao.py:759` e `app/chamados/services/materializacao.py:2498`. O consumidor do passivo seleciona perguntas de horário em `app/chamados/services/vigia_carimbo.py:115`.
 
 ## 18/12 20:59 · sessao 41cf46bc3304 · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -903,199 +1216,4 @@ Reprodução independente desse cenário pela porta e ocorrência na frota [nao 
 
 A confirmação em produção, a execução dos testes e a identidade criptográfica da cópia estão [nao verificado]. [nao verificado]
 
-## 18/12 20:35 · sessao e4cc8d49e996 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: separar o pouso dos servidores do pouso do cliente | onde: bin/suite.sh:815
-
-**A. Conferência**
-
-- Confirmados o teto 8, as duas vagas fixas, a varredura integral de `runs` e o custo de dois processos por entrada rodando ou terminada e um por entrada na fila. `bin/suite.sh:201-204,514-547`, `x_4_servidor.sh:34-40`, `x_5_roda.sh:25-35`.
-- As correções do peso padrão, dos cinco pontos de simulação do ping e dos selos pétreos procedem. `bin/suite.sh:665`, `bin/codex_pergunta.sh:345-358`, `x_2_texto_da_sessao.md:7-8,19`.
-
-**B. Escopo**
-
-Os dois avais cobrem admissão, retenção, versionamento e painéis. A FIFO estrita cabe na condição literal de admissão. `x_7_os_dois_avais.txt:1-2`, `x_3_brief.md:20-24`. A entrega dos painéis continua pendente [nao verificado].
-
-**C. Dois bloqueios**
-
-1. **Pouso circular.** O cliente candidato recusa servidores antigos e pistas fechadas. O brief só reabre as pistas depois do deploy do cliente. Porém, o pouso exige certificação prévia pelo cliente da própria cópia, sem VM. A sequência é inexequível. Pousar os servidores primeiro, instalá-los, reabrir e então certificar o cliente candidato. `x_3_brief.md:23,27`, `bin/suite.sh:401-410,815-819`, `CLAUDE.md:171-174`, `app/docs/PROMPTS.md:3453`.
-2. **Falha no fechamento.** Se o primeiro rename falhar, o servidor anterior continua aceitando pedidos, contrariando o caso que exige pista fechada. Distinguir falha anterior e posterior ao fechamento efetivo. `x_3_brief.md:23,52`, `x_4_servidor.sh:11-27`.
-
-A cláusula pétrea e o contrato do cancela conferem com o brief atualizado. `CLAUDE.md:293-307`, `app/docs/RELATO-ARQUIVO.md:45752`.
-
-**D. Pronto**
-
-Verificável pelo selo de admissão e seus mutantes, certificação real, hashes das duas instalações, teste de painel com timeout e quatro medidas por pista durante 2 h antes e depois. `x_3_brief.md:64-65`, `x_1_aval.txt:1`. [nao verificado]
-
-Carga, CPU, memória, swap, tempos de 32/13 s, falso zero, 5566 entradas, 1,7 GB e tamanhos/identidade dos scripts [nao verificado]. Essas medidas não alteram os bloqueios identificados pelo código.
-
-perguntas de lei: 0
-
-## 18/12 20:35 · sessao 2fd82f38aad2 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir fechamento e cancelamento pendente | onde: x_3_brief.md:23
-
-**A. Conferência**
-
-- A condição do aval está provada. O estado percorre `runs` inteiro, abrindo dois processos por entrada terminada ou em voo e um por entrada na fila. A retenção está autorizada. `x_1_aval.txt:1`, `x_4_servidor.sh:34-40`.
-- Conferem o parallel padrão 8, as duas vagas fixas e a divisão por 2. `x_4_servidor.sh:15-23`, `x_5_roda.sh:25-34`, `bin/suite.sh:514-547`.
-- Os 2632/3461 bytes, a identidade dos quatro arquivos, as 5566 entradas, 1,7 GB e todas as medidas de carga e duração nas pistas são [nao verificado]. Nenhuma altera a decisão de corrigir.
-- Ressalva factual: somente a primeira etapa da espera percorre `runs` a cada 5 s. A espera posterior pelas vagas usa outro laço. `x_5_roda.sh:11-34`.
-
-**B. Escopo**
-
-Cabe nos dois avais. A entrega separada do NOC e vercodex continua devida. A retenção de 200 terminados e a FIFO são decisões técnicas. `x_2_texto_da_sessao.md:2-4`, `x_3_brief.md:20-24`, `x_7_os_dois_avais.txt:1-2`.
-
-Persistem dois bloqueios:
-
-1. Se falhar o primeiro rename da instalação, o servidor anterior continua aceitando pedidos. Isso contradiz o caso que exige pista fechada após falha de rename. `x_3_brief.md:23,52`.
-2. Com limpeza pendente, `cancelando` existe e `rc` ainda inexiste. O lançamento precisa consultar também `cancelando` sob a trava por job, impedindo novo container durante a limpeza. `x_3_brief.md:31,55-56`.
-
-**C. Lei**
-
-A autoria dos selos fechados e o rito pétreo conferem. `CLAUDE.md:293-307`, `bin/codex_pergunta.sh:338-359`, `bin/disjuntor.py:4113-4122`. O pouso no hash informado permanece [nao verificado].
-
-O contrato de desligamento e cancela cabe nas leis existentes, corrigidos os bloqueios acima. `app/docs/RELATO.md:10450,10339` (anexo x_8), `app/docs/RELATO-ARQUIVO.md:45752`, `app/docs/PISTA.md:174-180`.
-
-**D. Pronto**
-
-Verificável pelo selo adversarial, RED, mutantes, inteira verde, APROVA-DIFF, hashes instalados nas duas pistas e medições de 2 h antes e depois por pista, registradas no RELATO. `x_3_brief.md:63-65`, `x_7_os_dois_avais.txt:1`. Resultados ainda [nao verificado]. [nao verificado]
-
-perguntas de lei: 0
-
-## 18/12 20:35 · sessao 276bd75837c7 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 1
-
-## 1. Fidelidade ao aval
-
-A regra operacional reproduz o item (1) do aval (`x_2_aval.txt:1`).
-
-| Cláusula | Conferência |
-|---|---|
-| Limpeza pelo criador, no mesmo ato, preservando as duas mais novas | Literal. |
-| Limpeza no pouso | Literal. | [nao verificado]
-| Ref anterior à remoção em `refs/rescaldo` | Preservada. |
-| `git worktree remove` sem `--force` | Literal. |
-| Sem script operacional novo | Preservada. |
-| Vetos a processo vivo, cópia suja, ausência de ref, branch, volume e dado de produção | Todos presentes. |
-
-Fonte de todas as cláusulas: `.claude/skills/raias-e-pouso/SKILL.md:75`.
-
-O proibido de mexer em `bin/retencao_disco.py` foi respeitado pelo diff. Trata-se de restrição desta obra. A LIMPEZA-3-DISCO tem autorização própria para modificar esse arquivo (`x_1_diff.patch:1-40`, `app/docs/BACKLOG.md:3364`).
-
-## 2. Conflitos com regras vivas
-
-**B1 — BLOQUEIA — conflito entre ordens de remoção.**
-
-- A regra nova proíbe remover cópia suja e exige ref de volta (`.claude/skills/raias-e-pouso/SKILL.md:75`).
-- A regra de descarte por inventário recusado manda executar `worktree remove --force` (`.claude/skills/codex-e-agentes/SKILL.md:44-47`).
-- O wrapper efetivamente emite essa ordem, exigindo lease livre (`bin/codex_pergunta.sh:1208-1214`).
-
-**Estado que falha:** uma cópia excedente, recusada pelo inventário, suja, com lease livre e sem ref de volta. Uma regra manda preservá-la e a outra manda descartá-la.
-
-**Destino:** resolver o alcance das duas regras pelo corte. A ausência de reversão e a dúvida bloqueiam pelo `CLAUDE.md:162-167`.
-
-Demais compatibilidades:
-
-- O limite de duas cópias tem autorização expressa posterior ao corte de uma cópia por obra (`app/docs/CORTES.md:669`, `x_2_aval.txt:1`).
-- No pouso, a limpeza deve respeitar a sequência merge, commit e deploy, sem intervenção entre eles (`app/docs/LEIS.md:135`).
-- A limpeza continua sujeita aos vetos existentes, inclusive quando eles deixam uma obra acima do teto de duas cópias (`.claude/skills/raias-e-pouso/SKILL.md:75`).
-
-## 3. Mordida do selo
-
-Por inspeção do juiz em `bin/tests/test_copias_por_obra.sh:12-27`:
-
-| Frase | Apagada | Trocada | Mutante incluído |
-|---|---|---|---|
-| Título | Vermelho | Vermelho | 1 |
-| Limite de duas | Vermelho | Vermelho | 2 |
-| Limpeza no pouso | Vermelho | Vermelho | 3 | [nao verificado]
-| Ref, remoção sem força e sem script | Vermelho | Vermelho | Apenas no 1 |
-| Proibições | Vermelho | Vermelho | Apenas no 1 |
-
-Mutantes existentes em `bin/tests/test_copias_por_obra.sh:47-55`.
-
-**B2 — BLOQUEIA — selo sem mordida sobre a vigência da regra.**
-
-Estado errado que passa:
-
-- Preservar o título e colocar a linha 75 integralmente dentro de um comentário HTML.
-- Escrever como regra vigente que todas as cópias podem ser mantidas.
-
-O juiz procura substrings no arquivo inteiro. Os três mutantes continuam dando vermelho, e o selo de preservação das linhas também aceita esse estado (`bin/tests/test_copias_por_obra.sh:20-27`, `:47-55`, `bin/tests/test_claude_md_regras_preservadas.sh:122-129`).
-
-**Destino:** cura na obra. O selo é entrega obrigatória do aval (`x_2_aval.txt:1`, `CLAUDE.md:164`).
-
-## 4. Referências
-
-**`claude_md_linhas.ref` — confere.**
-
-SHA-256 calculados pela mesma convenção do leitor (`bin/tests/test_claude_md_regras_preservadas.sh:122-123`):
-
-| Linha da skill | Hash abreviado | Referência |
-|---|---|---|
-| 74 | `bf0e4b9640b08064…` | `bin/tests/claude_md_linhas.ref:642` |
-| 75 | `dbd184a88fe83d2e…` | `bin/tests/claude_md_linhas.ref:774` |
-
-Os hashes completos conferem. O diff acrescenta exatamente dois hashes e retira zero (`x_1_diff.patch:15-34`).
-
-**B3 — BLOQUEIA — referência nominal incompleta.**
-
-O nome `LIMPEZA-3-ORIGEM-1212-2010` está ausente de `bin/tests/claude_md_regras.ref:121-122`. O leitor determina acrescentar nomes novos no mesmo commit, embora emita apenas aviso quando faltam (`bin/tests/test_claude_md_regras_preservadas.sh:10-11`, `:54-55`, `:149-150`).
-
-**Estado que falha:** regra nova publicada sem seu nome na referência nominal. [nao verificado]
-
-**Destino:** completar a entrega no mesmo commit (`CLAUDE.md:164`). [nao verificado]
-
-## 5. Quem lê
-
-| Leitor da skill | Local |
-|---|---|
-| Agentes pelo gatilho de worktree e pouso | `CLAUDE.md:76-81` | [nao verificado]
-| Selo novo | `bin/tests/test_copias_por_obra.sh:9-29` |
-| Selo de instrumento com efeito | `bin/tests/test_instrumento_so_com_efeito.sh:11-31` |
-| Preservação das regras | `bin/tests/test_claude_md_regras_preservadas.sh:93-96` |
-| Selos de modelo de agente | `bin/tests/test_agente_no_modelo.sh:357-365`, `:433-440` |
-| Selo de segredo | `bin/tests/test_segredo_fora_do_argv.sh:34-40` |
-| Selo da suite | `bin/tests/test_suite_sh.sh:20-24` |
-| Selo de teto de construtores | `bin/tests/test_teto_construtores_fonte_unica.sh:15` |
-
-O leitor do `.ref` é `bin/tests/test_claude_md_regras_preservadas.sh:125-147`. O mesmo arquivo contém seu escritor, em `:138`.
-
-O selo novo entra automaticamente na régua e na suite de host (`bin/regua.sh:138-145`, `bin/suite_impacto_host.sh:18-48`). Nenhuma quebra de leitor identificada por inspeção dos trechos acima. Execução integral dos selos [nao verificado].
-
-**F1 — FILA — divergência no despacho do construtor.**
-
-O aval e o BACKLOG determinam construção pelo opus. A cláusula pétrea geral posterior à abertura permitida pelo corte 0950 entrega `.claude/` ao Codex (`x_2_aval.txt:1`, `app/docs/BACKLOG.md:2967`, `CLAUDE.md:297-305`).
-
-**Estado que falha:** despacho de subagente opus construtor declarando exclusivamente os três arquivos deste diff. A porta de agentes o recusa (`bin/disjuntor.py:4219-4223`).
-
-**Destino:** fila de ajuste do despacho, por ser divergência externa ao texto novo (`CLAUDE.md:168-170`). Autoria efetiva da construção [nao verificado].
-
-## Pouso e ato [nao verificado]
-
-O ato único permanece esperando `!` do Ronald (`app/docs/CORTES.md:768`, `app/docs/BACKLOG.md:2967`).
-
-PROXIMO vigente, execução em produção, GB liberados, teto efetivo de cópias, suite inteira, opus final e APROVA-DIFF [nao verificado]. [nao verificado]
-
-**Próximo passo:** curar B1–B3 e repetir a verificação antes do rito final (`.claude/skills/cura-e-selos/SKILL.md:44-51`).
-
-## 18/12 20:34 · sessao d1a01b9c332a · - · - · origem=Ronald (tmux)
-
-**B4 — há alcance adicional de escrita, mas o efeito financeiro da falta provisória não está demonstrado.** (`app/ponto/management/commands/marcar_abandono_provisorio.py:53-81`; `app/ponto/turnos.py:2599-2609`)
-
-- A porta cria a falta em competência exportada. A antiga recusa foi retirada, e o comando já tinha dispensa expressa. (`app/ponto/services/ausencia.py:421-444,663-665,714-723`)
-- A falta nasce aguardando decisão. A folha considera exclusivamente ausências aprovadas, portanto o lançamento provisório não invalida diretamente a projeção mensal nem acrescenta minutos de falta. (`app/ponto/services/ausencia.py:580-592,1044-1063,164-177,218-234`; `app/folha/export.py:71-92,125-141`)
-- O signal julga a célula. O cartório protege dias fora do vínculo em competência fechada e atas com batida sem par nas condições especificadas. Uma célula vigente sem batida nem ata de batida sem par pode ser lavrada. (`app/ponto/signals.py:97-113,180-183`; `app/ponto/services/cartorio.py:1287-1304,1610-1612,1648-1657`)
-- A simples alteração da ausência vinculada à célula não agenda recálculo. Quando a primeira lavra ou o rejulgamento altera ata ou veredito, há disparo do mensal após o commit. (`app/ponto/portas/celula.py:1500,1557-1577,1685-1739,1817-1837`; `app/ponto/services/fechamento.py:2245-2288`)
-- A guarda protege somente setembro de 2026 nas empresas com TXT vigente. Bloqueia antes de escrever FechamentoMensal e DiaPago. Fora desse recorte, o evento pode regravar ambos e publicar Pauta DP se valores persistidos mudarem. (`app/ponto/services/fechamento.py:39-54,773-775,854-857,1106-1131,1397-1448,1461-1462,1559-1560,1932-1944`; `app/ponto/services/dia_pago.py:394-395`)
-- O TXT entregue conserva conteúdo e hash. A geração de nova versão ocorre pela porta de exportação. (`app/folha/models.py:143-188`; `app/folha/views.py:260-281`)
-
-A BASE já alcançava competências exportadas para os dias candidatos calculados pela data física da entrada, conforme a linha substituída em x_2 e o laço conservado em `app/ponto/management/commands/marcar_abandono_provisorio.py:53-81`.
-
-Testes existentes corroboram o veto da competência 09 e a possibilidade de atualização nas demais exportadas. (`app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:192-205`; `app/ponto/tests/test_razao_sobra_fechamento.py:162-190`; `app/ponto/tests/test_grade_v5_cartorio_rejulga_a_exportada.py:120-132`)
-
-O R5 verifica datas da falta, sem verificar diferenças de FechamentoMensal, DiaPago ou TXT. (`app/ponto/tests/test_abandono_nucleo.py:83-94`) Efeito monetário efetivo em produção [nao verificado].
-
-_4529 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4533 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
