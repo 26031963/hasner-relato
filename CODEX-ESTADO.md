@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:28** · publicado em **19/12/2026 04:28** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:30** · publicado em **19/12/2026 04:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:30 · sessao 61ab63526d11 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: verde | bloqueia 0 | proximo: verificação pelo Code e opus | onde: app/core/tests/test_medida_turno_do_par.py:518
+
+**D1 — Registro corrigido**
+
+Os quatro nomes de `x_1` foram acrescentados em ordem, com o comentário da causa. Todos integram o juiz do turno.
+
+- `_compor_fechos_adiados` — exige concordância dos dois donos. `app/ponto/turnos.py:1942`
+- `_compor_fechos_adiados.assinatura` — identifica as peças do fecho. `app/ponto/turnos.py:1947`
+- `_materializar_fecho_com_aviso` — efetiva o fecho autorizado. `app/ponto/turnos.py:1178`
+- `_pks_do_turno` — identifica as batidas para verificar exclusividade. `app/ponto/turnos.py:1958`
+
+**D2/D3 — Censo AST após a edição**
+
+| Registro | Registrado | Medido | Local |
+|---|---:|---:|---|
+| Pareadores | 9 | 9 | test_medida_turno_do_par.py:131 |
+| Derivações de dia | 54 | 54 | test_medida_turno_do_par.py:131 |
+| A1 | 6 | 6 | test_medida_turno_do_par.py:132 |
+| B1 | 51 | 51 | test_medida_turno_do_par.py:132 |
+| Composição | 60 | 60 | test_medida_turno_do_par.py:133 |
+| Identidades de REGISTRO | 63 | 63 | test_medida_turno_do_par.py:198 |
+| Contagens por ocorrência | 117 | 117 | test_medida_turno_do_par.py:263 |
+| CLASSIFICAR | 135 | 135 | test_medida_turno_do_par.py:327 |
+
+Igualdade integral dos registros, inclusive identidades e contagens individuais. O diff contém somente quatro entradas e um comentário. `app/core/tests/test_medida_turno_do_par.py:157`
+
+**RED-CERTO**
+
+- Antes da edição, 3 verdes e 1 RED por ausência dos quatro nomes.
+- Depois da edição, 4 verdes.
+- Mutante equivalente ao estado anterior — retirar as quatro entradas acrescentadas de `COMPOSICAO_REGISTRADA`. O RED reproduzido foi `composicao mudou: registrar no MESMO commit`. `app/core/tests/test_medida_turno_do_par.py:515`
+
+Execução em memória, sem Django e com bytecode desabilitado. `app/core/tests/test_medida_turno_do_par.py:44`
+
+Suite completa de 131 testes e certificação pelo Code e opus: [nao verificado]. [nao verificado]
 
 ## 19/12 04:28 · sessao c5463220c830 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1632,18 +1670,4 @@ Exportada é competência com TXT vigente pelo juiz existente; o DIFF não certi
 
 A causa compartilhada é a ampliação da valoração financeira da pausa para efeitos de HE e indenização fora da resposta autorizada. Não existe uma única reversão textual que resolva B2, B3 e B5. B2 exige retirar recomputação por jornada, B3 exige que os leitores existentes consumam o abatimento julgado, e B5 exige restringir o déficit ao estado autorizado pela lei. (`app/ponto/motor_calculo_v2.py:3019-3048`, `app/ponto/juiz_batida.py:262-272,294-302`, `app/docs/LEIS.md:79-82`, `app/docs/CORTES.md:732,767`).
 
-## 19/12 03:59 · sessao ddd2c7d17e6c · - · - · origem=Ronald (tmux)
-
-**B4 confirmado.** A pendência do juiz conserva o crédito histórico no motor, mas o calculador acrescenta artificialmente o dia com zero. A lavratura pode substituir o crédito positivo na versão oráculo. A main não introduzia esse zero pela pendência. A possibilidade de recusa pela main permanece condicionada à procedência das rubricas. `app/ponto/juiz_batida.py:1072-1075`, `app/ponto/motor_calculo_v2.py:3027-3037`, `app/ponto/calculador/alimentacao.py:109-139,581-625`, `app/ponto/services/dia_pago.py:345-365`, `app/ponto/services/fechamento.py:1504-1542`.
-
-- **RED:** 12x36, 07–19, pausa fixa 12–13, previsto 660, perfil de intervalo zero, batidas E07/S14/E15. Esperado 420 trabalhados, zero indenização, HE e noturno, crédito conservado, entrada aberta e pendência administrativa. Reutilizar a testemunha mensal do teste existente. A declaração `nao_decide` conserva os minutos transportados pelo escritor e explicita a pendência. `app/ponto/tests/test_intervalo_duas_lacunas_f5.py:40-60`, `app/ponto/motor_calculo_v2.py:966-973`, `app/ponto/juiz_batida.py:775-776`, `app/ponto/services/dia_pago.py:50-75,198-211,355-365`.
-
-**B5 confirmado.** A ata fixa com uma ponta ausente produz o caso pela porta mensal. `_valorar_pausa` aplica déficit novo a qualquer estado diferente de B1, enquanto a main exigia base superior a 360 minutos. A cura preserva a valoração histórica para UMA_PONTA e mantém pergunta e piso vigente. Preserva também a indenização histórica da jornada longa. `app/ponto/motor_calculo_v2.py:665-746`, `app/ponto/juiz_batida.py:285-306,454-485,680-688,729-751`, `app/docs/LEIS.md:79-80`, `app/docs/PROMPTS.md:3718`, `app/docs/CORTES.md:460`.
-
-- **RED:** 12x36 07–19, previsto 660, pausa 12–13, flag False, E07/S12/S12:55, ata hi/hii/hf, janela desligada e pergunta sem validação. Esperado 355 trabalhados, desconto zero, indenização zero, HE zero e pergunta existente. A candidata permite 60 de indenização. Controle longo já exige 720 trabalhados e 60 indenizados. `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:20-25,203-215`, `app/ponto/juiz_batida.py:294-306,454-485,742-751`.
-
-**Sombra:** contar por competência, empresa, colaborador distinto e dia do juiz. B4 exige pendência com crédito positivo e rubrica emitida inferior à contribuição conservada. B5 exige resposta determinada, pausa fixa UMA_PONTA sem validação e diferença financeira perante a fórmula histórica, discriminando família, flag e base até/acima de 360. Incidência, minutos efetivamente alterados e exportadas afetadas [nao verificado].
-
-B2, B3 e B5 compartilham a ampliação do julgamento financeiro para além da pausa autorizada, mas têm sítios distintos. A volta da classificação HE à main resolve a recomposição de B2. B3 ainda exige ler o abatimento escalar determinado por R2. B5 exige restringir o déficit no juiz à regra autorizada. `app/ponto/motor_calculo_v2.py:1184-1194,3019-3048`, `app/ponto/juiz_batida.py:262-272,294-306`, `app/docs/CORTES.md:713,767`.
-
-_4798 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4799 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
