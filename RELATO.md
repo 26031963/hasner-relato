@@ -1,4 +1,4 @@
-PAREI: censo-DIA-DA-BATIDA-JUIZ-UNICO | espera Codex
+PAREI: censo-DIA-DA-BATIDA-JUIZ-UNICO | RESPONDIDA por censo e construtor_prop1 (12:04 rc=0)
 
 PAREI: ! CLEAR | RESPONDIDA por Ronald (11:50, aval MOTOR-VIRA-FATIA-V4-1912-1150) -- (19/12 11:46) PRONTO PARA CLEAR; cadeias destacadas com rc em arquivo: B3-SOLTA volta_j1b, INTERVALO triagem_f17 (dela sai a f18), ABONO laco_a7 (a8 parada ate a decisao), APP volta_c21 (recorte, volta, verificador e inteira), MOTOR sonda_destinos_roda e pre_confere do texto corrigido do V3, ESMERIL volta_a10 e PISTA-PESO volta_c8
 lei: MOTOR-LE-O-TURNO | RESPONDIDA por MOTOR-VIRA-FATIA-V4-1912-1150 -- (19/12 11:45) aval MOTOR-VIRA-FATIA-V3-1912-1145 conferido VERMELHO e devolvido, como ele manda: 22/11 e 29/11 entraram; falta 1 par no portao, col129 em 02/11 (segunda-feira), porque a letra fala so em domingos e o corte pede os 11 pares (app/docs/CORTES.md:746,749). Texto corrigido inteiro em logs/avais/MOTOR-VIRA-FATIA-V3-1912-1145/texto_corrigido.txt; so falta o aval dele
@@ -1562,6 +1562,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 12:05 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_prop1/r.rc (12:04 rc=0): propositor le o dia do juiz e o universo apuravel, 0 pergunta de lei; commit c28417008 na copia. O bloqueio 1 do relato e a catraca em voo na INTERVALO, baixa no rebase. Recorte com 4 mutantes e volta lancados; verificador abre sozinho se so a catraca ficar vermelha
 - 12:08 colhido APP-MENSAGENS-MSG-0 construtor_c22/r.rc (12:06 rc=0): so o R14 muda, exige uma disputa e o mesmo pk no 3o envio; commit 322468100 na copia. Recorte (RED e 14 mutantes) e volta lancados; verdes abrem verificador e inteira
 - 12:08 colhido ABONO-LE-O-CATALOGO sonda_acervo_escreve/r.rc (12:08 rc=0): texto conferido, sem escrita e so com contagens. DESPACHO ABONO-LE-O-CATALOGO: sonda do acervo em prod -> Codex sonda. O construtor_a8b pegou vaga 12:07
+- 12:13 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f18/r.rc (12:09 rc=0): a decisao do juiz chega ao teto, ao oraculo e a releitura. Achado na leitura: a extracao do O73 trocava a condicao dos quatro marcos da main; restaurada antes do commit fd17c6ce2. Recorte e volta lancados
+- 12:14 colhido ABONO-LE-O-CATALOGO construtor_a8b/r.rc (12:10 rc=0): parou pela D7, arvore limpa; a trava recusaria atraso e saida_antecipada, semeados como suprime e parcial (0052:12-13). Trocar o efeito em producao espera o ! da O28
+- 12:14 DESPACHO ABONO-LE-O-CATALOGO: desenho dos dois tipos pela lei escrita -> Codex leitura lei_a8c, encadeada na sonda do acervo
+- 12:14 superado APP-MENSAGENS-MSG-0 volta_c21/r.rc (12:10 rc=1): vermelho no R14, conta do teste; a c22 cura
+- 12:14 superado APP-MENSAGENS-MSG-0 inteira_c21/r.rc (12:10 rc=3): nao aberta, a c22 substitui
+- 12:14 vagas de construtor: 2 livres, nenhuma obra aberta com brief pronto e sem trava; a ordem espera INTERVALO (recorte_f18), B3-SOLTA (inteira_j2) e a leitura lei_a8c da ABONO
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
 - 11:54 colhido ABONO-LE-O-CATALOGO laco_a7/r.rc (rc=0): DECIDIDO redesenhar, trava na origem em ausencia.py::gravar_tipo_ausencia, recusa dentro do julgamento sai, zero provado por eh_dia_trabalho; 0 pergunta de lei. DESPACHO ABONO-LE-O-CATALOGO: contrato da a8 -> Codex leitura
 - 11:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: 1a fatia PROPOSITOR -> Codex construtor quando houver vaga; propositor.py esta livre, test_medida_turno_do_par.py e da INTERVALO e a baixa nele espera o pouso dela
