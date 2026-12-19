@@ -1,7 +1,176 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 06:10** · publicado em **19/12/2026 06:11** (UTC-3)
+> Ultima resposta processada: **19/12/2026 06:25** · publicado em **19/12/2026 06:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 06:25 · sessao 5564cc39d188 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes, tetos 224/32 e suite | onde: app/chamados/reconciliador.py:1166-1198
+
+## 1. Cura entregue
+
+- **D1 — Autorização atualizada.** Todo nascimento ou renascimento passa pelos vetos sob a trava do Colaborador, inclusive quando B permanece encerrado nas duas leituras. A tentativa de lavra exige nova classificação e autorização. `app/chamados/reconciliador.py:1166-1198`.
+- **D2 — Dono atualizado.** As autorizações empregam uma leitura atualizada de Colaborador e Empresa. `app/chamados/reconciliador.py:1042-1051,1123-1138`.
+- **D3 — Isolamento.** A releitura posterior à tentativa de lavra recebe savepoint no ramo da costura previamente travada. Os demais ramos já possuem atomic envolvente. `app/chamados/reconciliador.py:1166-1198`.
+- **D6 — Cobrança viva e sentido inverso.** A classificação pelos estados vigentes, a consulta C8 e a chave forte continuam presentes. `app/chamados/reconciliador.py:1146-1176`.
+
+O nascimento e o renascimento continuam pela porta `ChamadoColaborador.abrir`. Juízes novos: **0**. `app/chamados/reconciliador.py:1199`, `app/chamados/models.py:998-1024`.
+
+### Atualidade do memo por leitura
+
+| Leitura | Situação do memo | Tratamento |
+|---|---|---|
+| Primeira, sem C | Instância recebida pode estar velha | Recusa preliminar |
+| Primeira, com C | A aquisição pode possuir memo anterior | Uma consulta conjunta de dono e estado de B |
+| Depois de adquirir C | A aquisição nova possui estampa própria | Nova leitura do dono para autorizar a emissão |
+| Depois da tentativa de lavra | A mesma estampa pode conservar o dono anterior à alteração | Nova leitura de Colaborador e Empresa |
+
+`app/chamados/services/trava_do_colaborador.py:65-84,103-145`, `app/chamados/reconciliador.py:1042-1051,1123-1139,1170-1198`.
+
+Preservei também a leitura única da parcial dentro do ato do cartório. Quando o relógio desse ato está definido e C ainda precisa ser adquirida, a consulta da parcial ocorre na autorização sob C. Essa escolha preserva a asserção existente de COBPARC v7. `app/chamados/reconciliador.py:1093-1102`, `app/ponto/tests/test_cobparc7_instante_do_ato.py:63-91`. Execução [nao verificado].
+
+### D5 — Limite
+
+Os escritores de Empresa e de régua podem alterar seus insumos independentemente da trava do Colaborador. A janela entre a última autorização e `abrir` permanece possível nesses casos. `app/colaboradores/services/estrutura.py:18-22`, `app/colaboradores/services/vinculo.py:1104-1122`.
+
+Incidência efetiva em produção [nao verificado].
+
+## 2. Conta de consultas
+
+Conta estática local do C2:
+
+- **V** — consultas dos sete vetos de emissão, conforme os predicados alcançados.
+- **G** — consultas dos vetos comuns à costura.
+- **Q** — C8 e eventual consulta das demais cobranças, de uma a duas consultas.
+- **A** — preparação do contexto, porta `abrir` e costura.
+
+`app/chamados/reconciliador.py:1042-1116,1146-1243`.
+
+| Caminho sem tentativa de lavra | Conta local | Delta sobre c10 |
+|---|---:|---:|
+| Recusa barata por protesto | Mesmo prefixo de consulta | 0 |
+| B vivo, C previamente adquirida | 1 + G + A | 0 |
+| B continua vivo, C adquirida pelo C2 | 1 + G + 4 + A | 0 |
+| Emissão, C previamente adquirida | 1 + V + 2 + Q + A | 0 |
+| B permanece encerrado, C adquirida pelo C2 | 1 + V + 4 + 1 + V + Q + A | +1 + V |
+| B vivo passa a encerrado durante a espera | 1 + G + 4 + 1 + V + Q + A | Até +1 |
+| B encerrado passa a vivo durante a espera | 1 + V + 4 + A | 0 |
+
+Os quatro custos da aquisição são a consulta da trava, a releitura de B e o par transacional. O `+1` da autorização renovada corresponde à leitura do dono com Empresa. A eventual consulta anterior da Empresa por atributo não está incluída em V. `app/chamados/models.py:3301-3306`, `app/chamados/reconciliador.py:1042-1051,1166-1176`.
+
+### Depois da tentativa de lavra
+
+| Caminho | Custo local da etapa posterior |
+|---|---:|
+| Costura previamente travada, B continua vivo | 1 releitura + 2 comandos de savepoint |
+| Costura previamente travada, B passa a encerrado | 1 releitura + 2 comandos de savepoint + 1 dono + V + Q |
+| Emissão ou aquisição de C pelo C2 | 1 releitura e, se B estiver encerrado, 1 dono + V + Q |
+| Erro SQL no ramo previamente travado | SAVEPOINT, ROLLBACK TO SAVEPOINT e RELEASE |
+
+`app/chamados/reconciliador.py:1187-1198`.
+
+**Teto 224.** A costura estável previamente travada conserva uma consulta inicial e zero savepoints adicionais. Permanece a economia de uma consulta de protestos em relação à referência histórica. `app/chamados/reconciliador.py:1078-1083,1123-1138,1166-1198`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291,512-534`.
+
+**Teto 32.** A recusa barata permanece anterior à aquisição de C, à cerca, à revalidação e ao savepoint novo. Delta estático zero nesse recorte. `app/chamados/reconciliador.py:1078-1083,1139-1144`, `app/ponto/tests/test_selo_chokepoint_escrita.py:296,404-414`.
+
+Totais efetivos dos dois tetos e contador de `on_commit` [nao verificado].
+
+## 3. RED-CERTO
+
+| Teste acrescentado | Resultado exigido | Mutante | [nao verificado]
+|---|---|---|
+| Encerrado nas duas leituras, corte alterado de 21 para 28 | Recusa e zero renascimentos | M1 |
+| Encerrado nas duas leituras, ausência integral aguardando decisão | Recusa e zero renascimentos | M1 |
+| Encerrado nas duas leituras com autorização vigente | Renascimento e costura | Controle |
+| Veto alterado durante lavra | Recusa antes de `abrir` | M2 |
+| Veto alterado durante tentativa de lavra que falha | Recusa antes de `abrir` | M2 |
+| SQL real `SELECT 1/0` na releitura posterior à lavra | Transação utilizável, aprovação e batida persistidas | M3 |
+
+`app/chamados/tests/test_emissao_reemite_c2.py:586,608,629,637,681,684,687`.
+
+Os dois primeiros REDs utilizam o intercalador existente com espera PostgreSQL comprovada por `pg_blocking_pids`. O teste de SQL percorre a aprovação real, injeta a falha na primeira consulta posterior ao contexto e exige `INTRANS` quando a exceção chega ao tratador do reate. `app/chamados/tests/test_emissao_reemite_c2.py:327-384,687-768`.
+
+Execução dos REDs, motivo observado de falha e morte dos mutantes [nao verificado].
+
+## 4. Mutantes sobre a entrega
+
+### M1 — Suprime a revalidação de B encerrado nas duas leituras
+
+Devem morrer os testes de piso e de ausência integral, pela autorização vencida. `app/chamados/tests/test_emissao_reemite_c2.py:586,608`.
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1136,6 +1136,7 @@
+     else:
+         _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
+         _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
++        _encerrado_na_primeira = _ex is not None and _ex.status_local in ENCERRADOS
+     if _vetada(_costura_no_vivo, antes_da_trava=not _ja_travado):
+         return False
+     if not _decidir(_NASC, 'EMITIR').permitido:
+@@ -1170,7 +1171,9 @@
+             _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
+             _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
+         if not _costura_no_vivo:
+-            if not _ja_travado and _vetada(False, reler_dono=True):
++            if (not _ja_travado
++                    and not (_encerrado_na_primeira and _ex is not None and _ex.status_local in ENCERRADOS)
++                    and _vetada(False, reler_dono=True)):
+                 return False
+             if _outra_cobranca_responde():
+                 return False
+```
+
+### M2 — Suprime a revalidação posterior à tentativa de lavra
+
+Devem morrer os dois REDs da lavra, inclusive o que provoca `RuntimeError` depois de alterar o veto. `app/chamados/tests/test_emissao_reemite_c2.py:637-685`.
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1192,8 +1192,6 @@
+                 _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
+                 _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
+                 if not _costura_no_vivo:
+-                    if _vetada(False, reler_dono=True):
+-                        return False
+                     if _outra_cobranca_responde():
+                         return False
+         ch_novo, _cr = ChamadoColaborador.abrir(
+```
+
+### M3 — Retira o savepoint posterior à lavra
+
+Deve morrer o RED de SQL real, pela conexão em `INERROR` quando a exceção chega ao reate. `app/chamados/tests/test_emissao_reemite_c2.py:736-768`.
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1188,7 +1188,7 @@
+             # No ramo pretravado da costura, o reate pode capturar um erro SQL
+             # aqui. Desfaz o savepoint antes de devolver o erro a transacao da
+             # batida; nos demais ramos o atomic externo ja protege este SQL.
+-            with transaction.atomic() if _costura_pretravada else nullcontext():
++            with nullcontext():
+                 _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
+                 _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
+                 if not _costura_no_vivo:
+```
+
+Os três textos mutantes compilam em memória. Execução [nao verificado].
+
+## 5. Conferências realizadas
+
+- HEAD conferido em `8fc63937bc8eb3b1896e6d2d931362fb4ad66644`.
+- Diff restrito aos três arquivos autorizados. `git diff --check` sem ocorrências.
+- Compilação em memória dos três arquivos concluída.
+- Selo de memória com **2 testes aprovados**, após adequação do dublê da leitura do dono. `app/chamados/tests/test_e4b_c4v11_memoria.py:69-123`.
+- Asserções existentes preservadas no diff. `app/chamados/tests/test_emissao_reemite_c2.py:49-585`.
+
+Django, PostgreSQL, RED-CERTO, R1–R4, mutantes executados, tetos medidos e suíte integral [nao verificado]. A certificação permanece com Code e opus. [nao verificado]
+
+**LEI-AKITA** — origem=`app/chamados/reconciliador.py:955`, testemunha=vetos lidos sob C em `:1139,1173,1195`, RED=`app/chamados/tests/test_emissao_reemite_c2.py:586,608`, quem-mais-le=batida, emissão e encerramento de filho (`app/ponto/signals.py:245`, `app/chamados/services/disputa_emissao.py:704-720`, `app/chamados/signals.py:397-403`), juízes novos=0, padrão=escritor único.
 
 ## 19/12 06:10 · sessao 768de75e3235 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -3085,11 +3254,4 @@ A inteira, a prova na sombra e o opus final permanecem [nao verificado].
 
 Os testes escritos ilustram B3, saldo misto e B5. (`app/ponto/tests/test_intervalo_reducao_f9.py:55-80`, `:96-106`.) Execução dos testes, incidência na sombra e deltas contra a main [nao verificado].
 
-## 19/12 05:45 · sessao dd032ec26bb5 · - · - · origem=Ronald (tmux)
-
-- **B1:** observar a chamada real a `_jornada_do_dia` durante `MotorPlantao.calcular_periodo`, incluindo quando o excedente calculado termina em zero. O ponto é `app/ponto/motor_calculo_v2.py:3275`. O teste f9 afirma 120 minutos HE50 e 840 HE100 em seu caso nominal. `app/ponto/tests/test_intervalo_reducao_f9.py:20`. Execução histórica do teste e minutos da main [nao verificado].
-- **B2:** selecionar `Motor12x36`, excluindo `MotorIntermitente`, e ler `composicao_aberta` no portador. `app/ponto/motor_calculo_v2.py:2959`, `app/ponto/motor_calculo_v2.py:2986`, `app/ponto/juiz_batida.py:1098`.
-- A ausência de decisão vigente difere da ausência de registro. `app/ponto/models.py:1315`, `app/ponto/motor_calculo_v2.py:1588`. A dobra efetiva é publicada por `feriado_em_dobra` e `_feriado_dobra_no_dia`. `app/ponto/motor_calculo_v2.py:1045`, `app/ponto/motor_calculo_v2.py:4091`.
-- O DIFF interno confronta motor e calculador, excluindo rubricas recusadas. `app/ponto/management/commands/diff_calculador.py:589`. O delta entre árvores exige a coleta externa com insumos idênticos [nao verificado].
-
-_4837 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4838 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
