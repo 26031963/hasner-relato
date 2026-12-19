@@ -916,6 +916,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:19 INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f4 encerrado por mim: controle vermelho (5 falhas em 65, 4 de ponto flutuante e 1 de 0,0018 min em test_c71_b1b); os 6 mortos nao valem; o recorte refaz inteiro sobre a volta com controle verde
 - 01:20 colhido MOTOR-LE-O-TURNO recorte_n1k/r.rc (01:19 rc=1): controle verde, RED certo, 26 de 27 mortos; o vivo (sem_l084 na 2a chamada) e equivalente pela prova do construtor (r.md D7a), que conferi no codigo: dia civil tem os mesmos marcos, vespera limita a saida ao envelope; o verificador contesta se discordar. volta_n1k no ar, depois verificador
 - 01:21 conferencia de vaga (2 livres): COMPETENCIA-PAGA-UM-JUIZ travada por: pouso da PREVISTO; EC141 travada por: B3-SOLTA-INSTAVEL e INTERVALO; PUBLICADOR travada por: B3-SOLTA-INSTAVEL; VAO-DA-JORNADA-JUIZ estacionada ate 20/20; INTERVALO f6 pega a vaga quando a prova_f5 sair
+- 01:26 colhido APP-MENSAGENS-MSG-0 volta_j1/r.rc (01:26 rc=1): a volta rodou a inteira (mapa ausente), 20792 testes, 1 vermelho: test_ruff_zero com 8 acusacoes da propria obra (2 imports mortos em api/views.py, 6 B023 no teste)
+- 01:26 colhido APP-MENSAGENS-MSG-0 inteira_j1/r.rc (01:26 rc=3): nao aberta, volta vermelha
+- 01:26 colhido APP-MENSAGENS-MSG-0 verif_j1/r.rc (01:26 rc=3): nao aberto, volta vermelha
+- 01:26 DESPACHO APP-MENSAGENS-MSG-0: construtor_c6 (so o lint) -> Codex
+- 01:26 PUXADA APP-MENSAGENS-MSG-0 -> vaga Codex livre
+- 01:30 colhido APP-MENSAGENS-MSG-0 construtor_c6/r.rc (01:29 rc=0): commit 994e707ba, ruff limpo na arvore inteira; volta_j2 no ar, depois verificador e inteira juntos
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.

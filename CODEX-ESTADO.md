@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 01:17** · publicado em **19/12/2026 01:18** (UTC-3)
+> Ultima resposta processada: **19/12/2026 01:29** · publicado em **19/12/2026 01:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 01:29 · sessao 74ad56d53fa9 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+RESUMO: achado 0 | proximo: Code rodar test_ruff_zero e conferir diff | onde: app/core/tests/test_contract_esmeril.py:22
+
+### Alterações
+
+- `app/api/views.py:3` e `:1922` (BASE) — removidos os dois imports mortos. A busca no arquivo inteiro e nos testes confirmou ausência de referências dependentes. O import necessário ao histórico permanece em `app/api/views.py:1994`.
+- `app/ponto/tests/test_envio_justificativa_unico.py:443` e `:447` — vinculadas as variáveis do laço por argumentos padrão.
+
+### Prova da intercalação
+
+- Cada porta cria sua própria lista `intercalou`, cuja condição impede uma segunda intercalação (`:433`, `:441`, `:445`).
+- A execução isolada do callback confirmou uma chamada e um update por porta, mesmo com duas leituras-alvo (`:443`–`:449`).
+- A comparação integral das ASTs confirmou a preservação das asserções, dos dados e da ordem do teste (`:451`–`:458`). [nao verificado]
+
+### RED e mutante
+
+Nenhum juiz novo. O RED existente é `app/core/tests/test_contract_esmeril.py:22`.
+
+O mutante recoloca os dois imports e remove os argumentos padrão acrescentados. Deve restaurar as duas acusações F401 e as seis B023 do anexo [nao verificado].
+
+Ruff indisponível no ambiente. Resultado final do esmeril [nao verificado].
+
+O `git diff --check` passou. O diff contém exclusivamente os dois arquivos autorizados. [nao verificado]
 
 ## 19/12 01:17 · sessao 2f2b5c4cea08 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2879,56 +2904,4 @@ Comando forç
 
 [truncado em 20000 de 22298 caracteres]
 
-## 19/12 00:29 · sessao 23108f572166 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: verde | proximo: liberar f4 e preparar contrato e REDs da f5 | onde: app/docs/PROMPTS.md:3700
-
-### A. Conferência
-
-- **365 dias:** 86+103+176, sendo 338 comparáveis e 27 pendentes. Confere. (`x_1_custo.txt:28-29,80-81,132-133`, conforme x_3).
-- **2.853 dias:** 971+1.026+856. Diferença entre distribuições de 103.041,6 minutos de adicional noturno exportável. Confere. (`x_1_custo.txt:241,411,572`, conforme x_3).
-- ESPELHO-ONLINE está na linha 699 da cópia e na 709 do vivo fornecido. O conteúdo coincide. A divergência de endereço é inócua. O corte autoriza o recálculo e seu encaminhamento ao DP. A escolha B está expressamente autorizada pelo novo aval. (`app/docs/CORTES.md:699`, `x_2_registros.md:2-3`, `x_1_aval.txt:2`).
-- As linhas 3–4 do RELATO da cópia divergem das citadas. RELATO vivo, laudo original, hash efetivo, dados brutos e exportada intocada [nao verificado]. Isso impede certificar a entrega, sem impedir a construção autorizada.
-
-### B. Execução
-
-Cabe concluir o oráculo na f4, conservar as classes pendentes e implementar ambas as respostas na f5, com REDs próprios. A ordem respeita a autonomia da esteira. (`CLAUDE.md:193-203`, `x_2_registros.md:6,14`, `x_4_brief_do_construtor.md:6-17`).
-
-Cabe retirar o contador adicional de execução da L-084, preservando a prova da decisão financeira única. (`app/ponto/tests/test_intervalo_nucleo_motor_f2.py:323-339`, `app/docs/CORTES.md:767`).
-
-### C. Lei e autorização
-
-**A correção de x_2 resolve o impedimento da v1.** O `!` integral de 10/12 autoriza o motor dentro do escopo da obra, sem lista de linhas. A resposta 1 inclui expressamente a recomposição do crédito. O escritor em `:2909-2929` pode transportar déficit e noturno da decisão do juiz na f5. (`x_5_comboio_literal.txt:1`, `x_1_aval.txt:2`, `x_2_registros.md:10-13`, `app/ponto/motor_calculo_v2.py:2909-2929`).
-
-As duas respostas são compatíveis com as leis lidas:
-
-- **R3:** crédito exclusivamente dos pares fechados, rotulado, sem saída presumida ou pagamento duplicado. (`app/docs/PROMPTS.md:1356-1358`).
-- **L-031/L-032:** desconto cadastral incidente. A expressão «só pela flag» aplica-se ao intervalo não batido. O complemento posterior exige indenizar o déficit batido a menor independentemente da flag. (`app/docs/LEIS.md:79-82`).
-- **L-097:** preservar trabalhado e noturno da cauda e classificar a HE conforme autorização. (`app/docs/LEIS.md:117`).
-- **L-099:** pendências sem composição segura vão ao admin, com dono e motivo. (`app/docs/LEIS.md:124`).
-
-A autorização técnica fecha. A execução continua condicionada a zero derivação própria da pausa no motor. (`app/docs/CORTES.md:767`).
-
-### D. REDs mínimos da f5
-
-Valores em minutos. Cadastro com B1 elegível quando indicado, sem prorrogação noturna. Nos casos abertos, a geometria deve estar confirmada pelo juiz.
-
-| Resposta | Cadastro e batidas | Esperado |
-|---|---|---|
-| 1 | 07–19, pausa 12–13, E07 S14 E15, B1 | T360, I0, aberto |
-| 1 | 07–19, devido 60, E07 S12 E12:20 S15 E16, gozo reconhecido de 20 | T460, I40 uma vez |
-| 1 | 07–19, somente E07 | T0, aberto |
-| 1 | 19–07, pausa 23–00, E19 S02 E03, B1 | T360, I0, noturno de relógio180, aberto |
-| 2 | 19–07, duração 60, E19 S07 | T660, base660, noturno420, I0 |
-| 2 | Mesmo cadastro, E19 S08, janela ligada, HE sem autorização | T720, base660, cauda60 pendente, noturno420, I0 |
-| 2 | 22–05, duração 60, E22 S05 | T360, noturno360, I0 |
-
-Fundamento dos valores (`app/docs/LEIS.md:79-86,117,154`, `app/docs/PROMPTS.md:1356-1358`, `x_1_aval.txt:2-3`).
-
-Guarda adicional obrigatória para col749, cadastro 10:40–19, pausa 14–15, E11:08 E15:32 S16:59 E20:02. Enquanto pendente, T351, crédito zero e conflito contado uma vez. (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:221-232`).
-
-**Pronto verificável** pela bateria L-114, sete casos c71, mapa com zero derivações próprias, identidade da decisão motor/oráculo, DIFF 10/11/12 por rubrica e dono, inteira e opus final. Execução dessas provas [nao verificado]. (`app/docs/LEIS.md:159`, `app/docs/CORTES.md:767`, `app/docs/PROMPTS.md:3700`).
-
-**perguntas de lei: 0** (`x_1_aval.txt:2-3`, `x_5_comboio_literal.txt:1`).
-
-_4654 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4655 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
