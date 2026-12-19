@@ -1,3 +1,5 @@
+PAREI: censo-ENTRADA-DE-OBRA-1112-1620 | espera Codex
+
 PAREI: ! APP-MENSAGENS-MSG-0 aval | RESPONDIDA por Ronald (14:29, LIBERA-B3-APP-MSG0-V2-1912-1430) -- (19/12 14:25) so a fatia da contagem do encerramento; a c22 segue no ar. A conferencia do aval LIBERA-B3-APP-MSG0-1912-1350 saiu vermelha em 1 ponto: o DESENHO diz que a aprovacao encerra a cobranca ligada, e isso nao vale quando a origem ja estava encerrada ou e de outro modulo (app/ponto/services/justificativa.py:222-229), caso que o opus final ja tinha posto na fila. Saida: aval com o DESENHO corrigido, ou a linha do Ronald `aval sem conferencia LIBERA-B3-APP-MSG0-1912-1350: <motivo>`. Laudo: logs/avais/LIBERA-B3-APP-MSG0-1912-1350/r.md
 PAREI: censo-ABONO-LE-O-CATALOGO | RESPONDIDA por brief corrigido (19/12 14:06, DECISOES no formato do juiz; construtor_a8g rc=0)
 RESPONDIDA por REARMA B3 SELOS-LENTOS-CENSO-300 (19/12 15:36:47 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! SELOS-LENTOS-CENSO-300 B3 | espera Ronald -- (19/12 15:34) o pouso_j3 (junto com a B3-SOLTA-INSTAVEL) foi recusado pela trava B3: a obra foi reprovada pelo opus final em 18/12 06:22 (laudo_bw7, 2 bloqueios, ACHADO), numa sessao anterior, e so o Ronald solta. Os 2 bloqueios foram dados por curados no laudo_e5 (18/12 12:40, APROVADO) e a juncao j3 tem laudo_j3 APROVADO (bloqueia 0), volta_j3b com 20884 testes OK e inteira_j3 verde. Nada foi ao ar; o HEAD segue e3b107e69. Pedido: o Ronald rearma o B3 da obra no terminal dele; depois a sessao relanca o mesmo pouso_j3. Espera por isso: ESMERIL-DA-FABRICA, PISTA-PESO, PUBLICADOR-NUMA-PASSADA, EC141, ESCADA
@@ -1723,6 +1725,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 16:09 colhido ENTRADA-DE-OBRA-1112-1620 construtor_cl1/r_rc_nao_aberto_1608.txt (16:08 rc=3): relancado com os dois laudos anexos
 - 16:09 colhido VINCULO-DE-HOJE-FORA-DO-CENSO marco_run/r.rc (16:06 rc=0): o marco pelo vinculo do dia muda a classe da resposta em 33 colabs e 122 perguntas na comp 11 e 13 e 31 na 12; a resposta implausivel muda em 13 e 11 perguntas; 4 ja validadas com batida plantada passariam a implausiveis. E obra, mas espera a INTERVALO, que muda a mesma funcao (app/chamados/juizes.py::_marco_esperado_da_grade)
 - 16:09 PUXA VINCULO-DE-HOJE-FORA-DO-CENSO (marco esperado) -> INTERVALO-PRE-ASSINALADO-CONTRATO: mesma funcao em obra na f20c
+- 16:12 colhido ESMERIL-DA-FABRICA volta_a10/r.rc (16:11 rc=71): sem teste vermelho; o selo do censo passou de 420 s com a suite da INTERVALO rodando na mesma VM. O primeiro efeito da SELOS-LENTOS-CENSO-300 nao apareceu: segue NO AR SEM EFEITO
+- 16:12 superado ESMERIL-DA-FABRICA verif_a10/r.rc (16:11 rc=3) e inteira_a10/r.rc (16:11 rc=3): nao abriram, volta nao verde
+- 16:12 DESPACHO ESMERIL-DA-FABRICA: volta_a11 -> sessao, depois da PUBLICADOR p4, so com a VM sem suite e carga abaixo de 6
+- 16:13 colhido ENTRADA-E-LACO-POR-CLASSE-1912-1600 r.rc (16:13 rc=0): conferencia verde e gravada; PUXADA ENTRADA-DE-OBRA-1112-1620 cl1 -> vaga de construtor
+- 16:15 superado ENTRADA-DE-OBRA-1112-1620 construtor_cl1/r_rc_precheck_1613.txt (16:13 rc=2): o censo do brief nao tinha arquivo:linha; corrigido e relancado 16:14
+- 16:15 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_fd1/r.rc (16:13 rc=0): a regua suspeita passa a vetar so os dias do vinculo dela; diff lido, recorte_fd1 -> volta_fd1 -> verif_fd1 em cadeia (mao dupla)
+- 16:15 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO tl1 (agenda semanal, furos antes da troca, contador de celulas) -> vaga de construtor
 - 15:13 colhido ABONO-LE-O-CATALOGO verif_a8g_c/r.rc (15:11 rc=0): bloqueia 1, o mesmo da parte b (a semente cria atraso e saida antecipada numa combinacao que a admissao nova recusa). Triagem procedente
 - 15:13 ABONO-LE-O-CATALOGO a9 num brief so: trava dos donos nas tres portas de ferias e semente compativel. DECIDIDO PELA LEI PRINCIPIO 7b e contrato da a8 secao 1 item 4 ("os consumidores herdados conservam o modo atual de leitura"): palavra do dia e lista de faltas que leem o efeito vigente em dia ja lavrado vao a fila, porque a main ja faz igual e a troca mexe no 8792 do TXT | contestavel. PUXADA ABONO-LE-O-CATALOGO -> vaga 1, parte assim que a medicao de tempo da volta_j3b acabar, para nao disputar CPU com ela
 - 15:11 colhido APP-MENSAGENS-MSG-0 construtor_d2/r.rc (15:10 rc=0): 4 arquivos, diff lido e conforme o brief; testes ainda nao rodados. Cadeia recorte_d2 (controle, RED e 8 mutantes), volta_d2 e verif_d2 parte depois da volta_j3b. Saldo registrado pela D6: envelope novo de justificativa cuja origem historica ja encerrou segue vivo
@@ -14665,6 +14674,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 16:13:34 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:279797360b (51 car., na trilha privada)
 
 **19/12 15:34:07 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:9e8901465f (2362 car., na trilha privada)
 
