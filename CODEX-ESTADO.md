@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:58** · publicado em **19/12/2026 09:58** (UTC-3)
+> Ultima resposta processada: **19/12/2026 10:00** · publicado em **19/12/2026 09:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 10:00 · sessao 3b277b5d9d20 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar suite e RED-CERTO | onde: app/ponto/tests/test_envio_justificativa_unico.py:529
+
+### Entrega
+
+- D1. Três portas testadas, app por dia, web por dia e web por entrada, sem justificativa prévia. Cada cenário tem isolamento transacional. `app/ponto/tests/test_envio_justificativa_unico.py:548-566`
+- D2. Percurso integral dos dois ícones, com GET sem redirecionamento, extração da opção HTML e POST pelo formulário apresentado. `app/ponto/tests/test_envio_justificativa_unico.py:568-612`
+- D3. Helper compartilhado comprova justificativa pendente, texto persistido, vínculo recíproco, cobrança viva e identidade dos IDs de todos os chamados do colaborador. `app/ponto/tests/test_envio_justificativa_unico.py:90-109,529-546`
+
+### Mutantes previstos para o RED-CERTO
+
+| Mutante | Alteração mínima | Asserção atingida |
+|---|---|---|
+| A | Inserir chamado sem célula quando `entrada_pk` estiver presente. `app/ponto/services/justificativa.py:181` | Igualdade dos conjuntos de PKs. Teste:546,548 |
+| B | Trocar o destino do ícone por `chamados:abrir` em cada painel. `app/templates/core/dashboard_colaborador.html:97` e `app/templates/core/dashboard_colaborador_v2.html:82` | GET e template esperado. Teste:580-582 |
+| C | Suprimir o bloco que grava o ponteiro na cobrança. `app/ponto/services/justificativa.py:175-181` | Vínculo recíproco, nos dois testes novos. Teste:102,538 |
+
+### Verificação
+
+- Validação sintática por AST e `git diff --check` aprovadas.
+- Diff restrito ao arquivo autorizado, com 86 linhas adicionadas.
+- Execução Django, passagem da suíte e morte efetiva dos mutantes [nao verificado]. Certificação reservada ao Code e ao Opus verificador. [nao verificado]
 
 ## 19/12 09:58 · sessao f608837e2685 · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -1184,47 +1208,4 @@ Referências em `app/ponto/tests/test_envio_justificativa_unico.py`. Morte dos m
 
 **LEI-AKITA:** origem=app/ponto/tests/test_envio_justificativa_unico.py, testemunha=cartório e `PerguntaDisputa.do_fato` (:397-405), RED=R13 web com entrada, quem-mais-le=0, juizes novos=0, padrao=escritor unico.
 
-## 19/12 09:12 · sessao 0b20edccad17 · ABONO-LE-O-CATALOGO · construtor · origem=Code
-
-RESUMO: verde 2 | proximo: Code executar RED-CERTO e conferir M1 a M10 | onde: app/ponto/tests/test_abono_le_catalogo.py:217, app/relatorios/tests/test_lavratura_parcial.py:140.
-
-### Alterações
-
-Os dois cenários agora usam o par único 15h–19h, com comentário da conta dos 240 minutos trabalhados. Todos os esperados de x_1 conferem por leitura estática.
-
-| Arquivo:linha | Esperado |
-|---|---|
-| `app/ponto/tests/test_abono_le_catalogo.py:225` | `(660, 240)` |
-| `app/ponto/tests/test_abono_le_catalogo.py:230` | `4` |
-| `app/ponto/tests/test_abono_le_catalogo.py:234` | `(0, 0, 0, 4)` |
-| `app/relatorios/tests/test_lavratura_parcial.py:149` | `('suprime', 660, 240)` |
-| `app/relatorios/tests/test_lavratura_parcial.py:152` | `(0, 4)` |
-| `app/relatorios/tests/test_lavratura_parcial.py:161` | `(0, 4, 4)` |
-
-### Conferência contra a base
-
-- **Ata:** previsto factual de 660 minutos e realizado de 240 minutos. (`app/ponto/tests/test_abono_le_catalogo.py:40-42`, `app/ponto/turnos.py:736-754`)
-- **SUPRIME:** previsto exigível, realizado para cumprimento e abono iguais a zero. (`app/ponto/services/dia_pago.py:430-444`)
-- **Mensal e DiaPago:** 240 ÷ 60 = 4 horas trabalhadas. (`app/ponto/motor_calculo_v2.py:3058-3093`, `app/ponto/services/fechamento.py:1245-1251`, `app/ponto/services/dia_pago.py:197-210`)
-- **Cartão:** saldo de +4 horas, pela subtração 4 − 0. (`app/relatorios/cartao_pela_celula.py:161-168,395-397`)
-
-Nenhuma divergência encontrada nos valores propostos. F7c permanece intacto. (`app/ponto/tests/test_o280_bateria_da_lei.py:2086-2110`)
-
-### RED-CERTO
-
-| Mutante proposto | Asserção que deve falhar |
-|---|---|
-| Forçar `_suprimido = False` em `dia_pago.py:431` | Grade em `test_abono_le_catalogo.py:226` e previsto do DiaPago em `test_lavratura_parcial.py:152` |
-| Suprimir a comprovação do previsto zero em `cartao_pela_celula.py:163-166` | Totais do cartão em `test_lavratura_parcial.py:161-163` |
-
-As definições numeradas de M1 a M10 da a4 não foram localizadas na cópia nem no anexo fornecido. A sobrevivência individual desses mutantes está **[nao verificado]**.
-
-### Verificação
-
-- Sintaxe e par único conferidos por AST nos dois testes. [nao verificado]
-- Edição restrita aos dois cenários autorizados, com todas as asserções preservadas.
-- Django, suíte, RED efetivo e execução dos mutantes **[nao verificado]**. [nao verificado]
-
-Sem commit e sem geração de bytecode. Certificação pendente do Code e do opus verificador. [nao verificado]
-
-_4932 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4933 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
