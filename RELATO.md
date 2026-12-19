@@ -974,6 +974,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 02:08 DESPACHO MOTOR-LE-O-TURNO: construtor n1l -> Codex | sonda de dinheiro main x n1l na sombra -> Codex/shell depois da n1l | comentario do crons.py -> opus
 - 02:11 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f8/r.rc (02:08 rc=0): o dia recusado pela L-084 na janela de HE passa a aparecer em CADASTRO x REALIDADE, uma vez por dia; nenhum minuto muda. Commit 75fe478ac, ruff limpo
 - 02:11 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: recorte_f8 (RED e 61 mutantes) e volta_f8 no ar -> verif_f8 (Codex) e inteira_f8; DIFF na sombra depois do ensaio
+- 02:12 colhido B3-SOLTA-INSTAVEL volta_p9c/r.rc (02:10 rc=71): sem assercao vermelha; o test_censo_antes_da_vaga.sh passou do teto de 420 s com a VM em carga mediana 11,4 e pico 17 (na p9b, carga mediana 7,9, ele passou). O selo nao esta no diff da obra; teto e assercao intocados. A volta_p9d repete a mesma arvore quando a carga de 5 min ficar abaixo de 8
+- 02:12 colhido B3-SOLTA-INSTAVEL inteira_p9/r.rc (02:10 rc=3): nao aberta, dependia da volta_p9c
+- 02:12 colhido MOTOR-LE-O-TURNO construtor_n1l/r.rc (02:11 rc=0): nada alterado; parou na condicao D2 do pedido, porque alargar a borda para todos os turnos podia trocar a saida de um turno ja fechado (exemplo: 1.380 min virariam 1.530). Decisao tecnica (PARADA 5, a cura mais restritiva): so a entrada que sobrou aberta procura a saida no envelope de 26 h. DESPACHO MOTOR-LE-O-TURNO: n1m -> Codex
+- 02:14 colhido REGISTRO-LIMPO peneira/r4/r.rc (02:13 rc=0): lote r4, 26 achados, a medir por causa; entra no relato da peneira
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
