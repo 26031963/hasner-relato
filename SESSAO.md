@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 12:48:30.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (5.2 MB). Acoes na janela: **91**.
+**Medido em 19/12/2026 12:51:52.** Transcript: `f7ee5298-5223-47de-971e-accb17dd26e5.jsonl` (5.2 MB). Acoes na janela: **93**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:50:16 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 12:50:14 | Bash | Colhe recorte e verificador da DIA e registra no RELATO | `cd /home/ronald/saas-hasner; D=logs/DIA-DA-BATIDA-JUIZ-UNICO; h=$(date +%H:%M); echo $h; cat $D/verif_prop1/r.rc $D/recorte_prop1/r.rc; cut -c1-330 $D/recorte_prop1/placar.txt; T=$(date -r $D/recorte_prop1/r.rc +%H:%M); R=$(grep -oE '^rc=[0-9]+' $D/recorte_prop1/r.rc); python3 -I - "$h" "$T" "$R" <<'EOF' import sys h,T,R=sys.argv[1:]; p='app/docs/RELATO.md'; t=open(p).read() k='colhido DIA-DA-BATI ...` |
 | 12:46:38 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 12:46:37 | Bash | Registra a volta vermelha da DIA no RELATO e nos PROXIMO | `cd /home/ronald/saas-hasner; h=$(date +%H:%M); python3 -I - "$h" <<'EOF' import sys h=sys.argv[1]; p='app/docs/RELATO.md'; t=open(p).read() k='colhido ABONO-LE-O-CATALOGO lei_a8c/r.rc (12:28 rc=0)' assert t.count(k)==1,t.count(k) i=t.index('\n',t.index(k))+1 t=t[:i]+f"- {h} colhido DIA-DA-BATIDA-JUIZ-UNICO volta_prop1/r.rc (12:46 rc=1): 8 vermelhos; 6 sao a catraca do medidor (5 nela e 1 pela C8c) ...` |
 | 12:46:25 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/DIA-DA-BATIDA-JUIZ-UNICO; L=$D/volta_prop1/volta.log; W=/home/ronald/wt-codex-dia-da-batida-juiz-unico-115540; date; for t in test_registrar_batida_com_1_furo test_registrar_batida_com_3_furos test_selo_turno_sem_derivacao_nova; do echo "== $t"; awk -v t="$t" '/^(FAIL\|ERROR): /{p=index($0,t)>0} /^Ran /{p=0} p' $L \| grep -vE '^\s*\^+\|unittest/case' \| cut -c1- ...` |
