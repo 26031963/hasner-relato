@@ -1,7 +1,106 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:11** · publicado em **18/12/2026 23:11** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:15** · publicado em **18/12/2026 23:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:15 · sessao 615785792135 · LIMPEZA-3-ORIGEM-1212-2010 · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: reduzir a promessa do selo e reconferir | onde: bin/tests/test_copias_por_obra.sh:4
+
+## 1. Aval e alcance do selo
+
+O aval exige literalmente **“linha na skill com selo”**, protegendo a regra de limpeza, o limite de duas cópias, a limpeza no pouso e as proibições de remoção. Não exige um reconhecedor de equivalência entre títulos Markdown. (`x_5_aval.txt:1`) [nao verificado]
+
+O construtor acrescentou a garantia de que a seção seria visível, com nome e identidade únicos em toda a skill. Essa garantia excede a entrega literal do aval. (`bin/tests/test_copias_por_obra.sh:4`)
+
+A regra aprovada e as ressalvas de lease estão integralmente presentes. (`.claude/skills/raias-e-pouso/SKILL.md:74-76`)
+
+## 2. O contraexemplo do s5 bloqueia pelo PRINCIPIO?
+
+**Não, pelos fatos demonstrados no laudo.**
+
+| Critério literal | Aplicação ao contraexemplo |
+|---|---|
+| Dinheiro errado, exportada, corrupção, mistura silenciosa ou irreversibilidade | Nenhum desses efeitos foi demonstrado. `CLAUDE.md:162-163` |
+| Regressão criada pela volta | O s5 demonstra insuficiência de uma garantia que já estava incompleta no s4. `bin/tests/test_copias_por_obra.sh:38-45` |
+| Bug provado no caminho da fatia | A reprodução demonstra duplicação textual com corpos idênticos. Erro na execução da limpeza [nao verificado]. `CLAUDE.md:163-166` |
+| Entrega obrigatória ou PRONTO descumprido | A unicidade visual universal não consta do aval. `x_5_aval.txt:1` |
+| Dúvida bloqueia | Os dois corpos prescrevem a mesma conduta. Dúvida sobre qual conduta aplicar nesse contraexemplo [nao verificado]. `CLAUDE.md:167` |
+
+O s5 demonstrou um defeito real na **promessa escrita do selo**. Sua classificação como bloqueio depende de tratar essa promessa adicional como entrega obrigatória do aval. Essa equiparação não encontra fundamento na letra do aval. (`bin/tests/test_copias_por_obra.sh:4`, `x_5_aval.txt:1`, `CLAUDE.md:164`)
+
+## 3. A classe de variantes
+
+Executei o juiz efetivo em memória, mantendo a seção original e acrescentando cada título com corpo idêntico. Também simulei uma cura limitada à retirada dos marcadores de ênfase na normalização. (`bin/tests/test_copias_por_obra.sh:22-58`)
+
+| Variante acrescentada | Atual | Cura só de ênfase |
+|---|---:|---:|
+| `## Copias **por obra** (LIMPEZA-3-ORIGEM-1212-**2010**)` | 0 | 3 |
+| `## Copias [por obra](#regra) (LIMPEZA-3-ORIGEM-1212-[2010](#regra))` | 0 | 0 |
+| `## Copias por&#32;obra (LIMPEZA-3-ORIGEM-1212-&#50;010)` | 0 | 0 |
+| `## Copias por&#32;obra (LIMPEZA\-3-ORIGEM-1212-2010)` | 0 | 0 |
+| `## Cоpias por obra (LIMPEZА-3-ORIGEM-1212-2010)` | 0 | 0 |
+
+Na última variante, o `о` e o `А` são cirílicos. O escape isolado na identidade retorna 3 porque o nome da seção continua reconhecível. (`bin/tests/test_copias_por_obra.sh:38-48`)
+
+Renderização efetiva dessas variantes [nao verificado].
+
+A classe não fecha pela enumeração de formas. O juiz procura duas substrings após normalização de espaços e caixa. Cada transformação adicional abre combinações que esse reconhecimento precisa contemplar. (`bin/tests/test_copias_por_obra.sh:38-45`)
+
+## 4. Decisão do LAÇO
+
+**DECIDIDO PELA LEI CLAUDE.md:175-179 e 212-219: REDUZIR ESCOPO | contestavel**
+
+O MENOS-E-MAIS proíbe tecnicismo e hemorragia mental. Os laudos sucessivos demonstram que a perseguição de variantes do Markdown está consumindo voltas para sustentar uma garantia adicional ao aval. (`CLAUDE.md:175-179`, `bin/tests/test_copias_por_obra.sh:83-162`)
+
+Quanto afeta: o aval registra 62,6 GB em cópias, crescimento de 2,2 GB/h e disco em 75%. Impacto em colabs e minutos por competência, exigido pelo corte posterior, [nao verificado]. A fatia examinada é de instrumento, conforme `app/docs/BACKLOG.md:2967` e `app/docs/CORTES.md:717`.
+
+A redução preserva integralmente a entrega da limpeza na origem e delimita a garantia do selo à conferência textual que ele efetivamente realiza. (`x_5_aval.txt:1`, `bin/tests/test_copias_por_obra.sh:22-58`)
+
+## 5. Instrução ao construtor
+
+**1. Substituir exclusivamente o comentário da linha 4 do selo** pelo seguinte texto. (`bin/tests/test_copias_por_obra.sh:4`)
+
+```bash
+# Garante o titulo literal unico e as duas linhas normativas da secao recortada pelo juiz.
+# A unicidade textual usa as substrings de nome e identidade, normalizando espacos, tabs e caixa.
+# Aplica as vedacoes lexicais de marcacao e H1 do juiz.
+# Fora da garantia: equivalencia visual ou semantica de titulos Markdown, sentido da prosa de outras secoes e execucao da limpeza.
+```
+
+**2. Preservar** o comparador literal, as guardas existentes, as linhas 74-76 da skill e os dois `.ref`. A alteração do comentário do selo dispensa regeneração das referências, cujo universo é o texto composto do CLAUDE.md e das skills. (`bin/tests/test_copias_por_obra.sh:22-58`, `bin/tests/test_claude_md_regras_preservadas.sh:93-96,122-129`)
+
+**3. RED e mutantes.** Os 20 MORDE existentes continuam exigíveis.
+
+| MORDE | Garantia preservada |
+|---|---|
+| 1–7 | Presença, conteúdo normativo, ref e proibições |
+| 8 | Duplicata literal |
+| 9–15 | Marcações proibidas e seção sob H1 |
+| 16 | Proibição com LEASE_PERDIDA |
+| 17–20 | Duplicatas reconhecidas pela normalização existente |
+
+Fonte: `bin/tests/test_copias_por_obra.sh:83-162`.
+
+Reconferi em memória o verde da skill atual e o vermelho por seção apagada, limite 3, pouso apagado, ref apagada, cópia suja, lease apagada e duplicatas reconhecidas. (`bin/tests/test_copias_por_obra.sh:22-58`)
+
+O contraexemplo s5 permanece rc 0, resultado esperado dentro do contrato reduzido. O RED continua sendo exigido para violações da regra avalizada. (`CLAUDE.md:22-23`, `bin/tests/test_copias_por_obra.sh:75-78`)
+
+**4. Rito.** Construtor Codex para a correção do selo, reconferência, suite verde e opus final com `APROVA-DIFF`, depois de o Code conferir e registrar esta decisão. (`CLAUDE.md:215-224,297-305`) [nao verificado]
+
+## 6. Saldo ao BACKLOG
+
+Linhas propostas, com donos:
+
+- **Code:** equivalência visual e semântica de títulos Markdown fora da garantia do selo. Reabrir a avaliação diante de conflito normativo efetivo, conforme `CLAUDE.md:162-170`.
+- **Code:** reconciliar a atribuição a opus no registro da obra com a cláusula pétrea vigente. A porta atual atribui ao Codex a construção desses caminhos. Autoria efetiva [nao verificado]. (`app/docs/BACKLOG.md:2967`, `CLAUDE.md:297-300`, `bin/disjuntor.py:4219-4223`)
+- **Code/Ronald:** inventário das cópias elegíveis, ato único aguardando `!` e comprovação de GB liberados, df e teto de cópias. (`app/docs/CORTES.md:768`, `x_5_aval.txt:1`)
+
+## 7. Pergunta de lei
+
+Nenhuma. O escopo literal do aval, o MENOS-E-MAIS e a autorização expressa para reduzir escopo no LAÇO respondem à questão. (`CLAUDE.md:31-32,175-179,212-222`)
+
+Suite integral, `APROVA-DIFF`, PROXIMO vivo e primeiro efeito real [nao verificado]. [nao verificado]
 
 ## 18/12 23:11 · sessao 5241138037b6 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -3533,16 +3632,4 @@ Leitores da autoridade incluem calendário, restauração de posição, eventos 
 
 Identidade Git independente do hash [nao verificado].
 
-## 18/12 22:29 · sessao b0e45e9111fa · - · - · origem=Ronald (tmux)
-
-**Universo e medida faltante:** usuários autorizados às gavetas de Folha, Postos e Holerites, incluindo lotes, colaboradores e vínculos alcançados. Ocorrência e dimensão em produção [nao verificado]. `app/holerite/views.py:1671-1676,1724-1735`, `app/colaboradores/views.py:693-746`.
-
-**Sonda somente leitura:** por schema e período disponível, exclusivamente por agregação:
-
-- Ler `access-ui.log*`, contar usuários e requisições por porta, identificar intervalos HTTP sobrepostos entre duas aberturas distintas do mesmo usuário.
-- Cruzar candidatos com eventos `lote_holerite_job`, `lote_holerite_publicado` e históricos de vínculo/desvínculo. Contar lotes, holerites, colaboradores distintos, avisados, vistos e assinados.
-- Emitir somente contagens por competência, estado e porta, incluindo cobertura temporal. `app/gunicorn.conf.py:48-49,83`, `app/core/portas_da_tela.py:109-125`, `app/holerite/management/commands/processar_lote_holerite.py:149-155`, `app/holerite/models.py:103-176`, `app/colaboradores/models.py:548-589`.
-
-O log disponível registra rota, duração e usuário, sem identidade da abertura ou empresa exibida. A auditoria do job atribui o ator ao criador do lote. A publicação sobrescreve `empresa` e `detalhe` do lote, inclusive a empresa esperada. Assim, a sonda produz candidatos. Número de publicações efetivamente autorizadas sob empresa divergente [nao verificado]. `app/gunicorn.conf.py:48-49`, `app/holerite/views.py:1664-1668,1724-1729`, `app/holerite/motor.py:423-433`.
-
-_4601 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4602 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
