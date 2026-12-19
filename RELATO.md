@@ -1293,6 +1293,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 07:53 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f14/r.rc (07:52 rc=0): a pergunta ao juizo da dobra voltou ao if; selo sem violacao; commit 265ee8f50; recorte e volta no ar.
 - 07:53 colhido MOTOR-LE-O-TURNO recorte_n1s/r.rc (07:52 rc=1): controle com 1 falha em 59, test_teto_vira_aviso.py:871, que ainda exige a troca artificial de vinculo retirada pela D7; vai a proxima volta com o que a suite de descoberta mostrar.
 - 07:55 colhido MOTOR-LE-O-TURNO construtor_n1t/r.rc (07:54 rc=0): lista do teto cobra par separado sem vinculo e fecho com vinculo continuo; gravada. n1u cura a assercao de test_teto_vira_aviso.py:871.
+- 07:56 colhido MOTOR-LE-O-TURNO construtor_n1u/r.rc (07:56 rc=0): assercao do misto cobra o mesmo vinculo em D e D+1; commit 668c246af; recorte com RED e 9 mutantes no ar.
+- 07:59 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f14/r.rc (07:59 rc=0): controle verde com 85 testes, inclusive o selo da dobra; RED vermelho e 6 mutantes mortos.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
