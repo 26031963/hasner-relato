@@ -1804,6 +1804,12 @@ DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_gv1 (gaveta), construtor_rj1 
 - 17:39 PUXADA ROTULO-APLICADA-SEM-BATIDA -> vaga 2. ENTRADA: ja faz? nao, o resumo le so o booleano do juiz; quanto? 361 perguntas de 88 colabs (13/12); cabe na origem? sim, o resumo le a prova que o juiz ja devolve; classe curada? so as duas recusas. construtor_ap1 sobre 90bcd7bdb.
 - 17:39 colhido COMPETENCIA-PAGA-UM-JUIZ volta_k1/r.rc (17:39 rc=1): 20.959 testes, 2 vermelhos da propria fatia: o comando carregar_competencias_pagas sem casa no contrato de crons e folha/services/competencia_paga.py sem contrato no mapa. Entram na k2, junto do rebase sobre a s2.
 - 17:40 COMPETENCIA-PAGA-UM-JUIZ k2 69115ba8c: s2 mais o cadastro, com o comando em FORA_DE_PIPELINE e a inscricao da bolha; nenhum codigo muda. volta_k2 na pista, verif_k2 encadeado atras dela e do recorte_k1.
+- 17:46 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c2/r.rc (17:43 rc=0): as duas portas automaticas da celula perguntam ao juiz de desligamento antes de escrever; diff conferido, 2 arquivos, mao unica; recorte com controle, RED e 6 mutantes, volta e verificador encadeados
+- 17:47 DESPACHO FILA-LIVRE le_1912_1: entrada de 5 candidatas ([nome]-VIEW, MESA-BOTOES-CEGOS, RETRATO-PDF-HORA, ADMIN-FECHA-SEM-MOTIVO, VETO-ATO-HUMANO) -> Codex leitura
+- 17:47 DESPACHO GRADE-FOLGA-GERADOR: dossie e censo -> Codex leitura; construtor depois, na vaga que abrir
+- 17:48 colhido ROTULO-APLICADA-SEM-BATIDA construtor_ap1/r.rc (17:47 rc=0): o resumo so diz gravado quando o juiz mostra batida; diff conferido, 9 arquivos, mao dupla; recorte com controle, RED e 4 mutantes, volta e verificador encadeados
+- 17:49 ESMERIL-DA-FABRICA: a volta_a11 segura a VM e a suite dela caiu no fim da fila da pista3 (job 1219173753, 30 na frente); seis voltas longas minhas, ainda sem comecar (pd2, rf1, s2, gv1, rj1, rq1), saem da frente e sao pedidas de novo quando a a11 comecar (logs/ESMERIL-DA-FABRICA/vez_a11); nenhum teste cortado
+- 17:52 DESPACHO FOLGA-TRABALHADA-RESOLVE: dossie, censo e consulta de alcance -> Codex leitura (aval de 30/10, BACKLOG:1159); construtor so se passar na ENTRADA
 - 15:13 colhido ABONO-LE-O-CATALOGO verif_a8g_c/r.rc (15:11 rc=0): bloqueia 1, o mesmo da parte b (a semente cria atraso e saida antecipada numa combinacao que a admissao nova recusa). Triagem procedente
 - 15:13 ABONO-LE-O-CATALOGO a9 num brief so: trava dos donos nas tres portas de ferias e semente compativel. DECIDIDO PELA LEI PRINCIPIO 7b e contrato da a8 secao 1 item 4 ("os consumidores herdados conservam o modo atual de leitura"): palavra do dia e lista de faltas que leem o efeito vigente em dia ja lavrado vao a fila, porque a main ja faz igual e a troca mexe no 8792 do TXT | contestavel. PUXADA ABONO-LE-O-CATALOGO -> vaga 1, parte assim que a medicao de tempo da volta_j3b acabar, para nao disputar CPU com ela
 - 15:11 colhido APP-MENSAGENS-MSG-0 construtor_d2/r.rc (15:10 rc=0): 4 arquivos, diff lido e conforme o brief; testes ainda nao rodados. Cadeia recorte_d2 (controle, RED e 8 mutantes), volta_d2 e verif_d2 parte depois da volta_j3b. Saldo registrado pela D6: envelope novo de justificativa cuja origem historica ja encerrou segue vivo
@@ -14746,6 +14752,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 17:49:25 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:cb0001dbe3 (1484 car., na trilha privada)
 
 **19/12 16:13:34 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:279797360b (51 car., na trilha privada)
 

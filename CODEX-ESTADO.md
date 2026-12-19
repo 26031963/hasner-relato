@@ -1,7 +1,110 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:50** · publicado em **19/12/2026 17:50** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:51** · publicado em **19/12/2026 17:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:51 · sessao 66da964f6344 · - · - · origem=Ronald (tmux)
+
+**Estado da obra.** GRADE-FOLGA-GERADOR permanece viva e em fila. A consulta própria do gerador continua na ALLOWLIST, cuja retirada exige a cura simultânea. [app/docs/BACKLOG.md:1128; app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:160-181]
+
+GRADE-FOLGA-JUIZ pousou em `6f583cbc2`, centralizando carregamento e validade da folga, grade, precedência, declaração do dia e rejulgamento. O vigia de fase ficou fora; C5 foi fechado sem intervenção. [app/docs/BACKLOG.md:986-987,1127; app/docs/RELATO-ARQUIVO.md:55015-55017; app/escala/utils.py:1228-1250; app/ponto/services/declarar_dia.py:69-75; app/ponto/management/commands/rejulgar_ausencia_em_folga.py:51-65]
+
+**Matriz pela regra**
+
+| Caso | Esperado |
+|---|---|
+| Folga manual do vínculo antigo | Folga, pertence à pessoa. CORTES.md:567 |
+| Folga e contrafolga | Se contrafolga é decisão humana expressa de trabalho, vence o ato humano mais novo. CORTES.md:718. Se é mera retirada em outro vínculo, alcance da revogação [nao verificado]. |
+| Folga calendário × manual | Calendário somente do vínculo do dia; manual da pessoa. CORTES.md:567; LEIS.md:74 |
+| Exportada | Correção pela porta existente, respeitada guarda explícita, trilha e Pauta DP. CORTES.md:716,718; LEIS.md:127,160-161 |
+| Célula editada | Regeração automática preserva; decisão humana mais nova confirmada pode corrigir. LEIS.md:71; CORTES.md:718 |
+| Dois vínculos | Geradora vigente escolhe vínculo; juiz recebe todas as folgas da pessoa. CORTES.md:490,493,567 |
+
+`FolgaDia` é exclusivamente positiva, com unicidade vínculo/data. A retirada apaga a linha. O Plano pode registrar trabalho por edição humana ao desmentir calendário. [app/escala/models.py:1740-1763; app/escala/folgas.py:380-419,740-767] A precedência atual ainda inclui folga válida mesmo quando a célula editada diz trabalho. [app/ponto/precedencia.py:424-434,468-486]
+
+**Arquivos comuns.** INTERVALO-PRE-ASSINALADO-CONTRATO está em voo, com interseção histórica em `celula.py` e achado em `escala/models.py`. A lista de arquivos da volta f18 não está disponível [nao verificado]. [app/docs/BACKLOG.md:2923; app/docs/RELATO.md:3,10925,4012-4013] DIA-DA-BATIDA-JUIZ-UNICO recebeu MOTOR como fatia e deve construir fora dos arquivos de INTERVALO. [app/docs/BACKLOG.md:1929] O317 e FOLHA-ONLINE encerraram, LASTRO pousou, O10-D publicou porta/carta e tem tela aberta. [app/docs/BACKLOG.md:1813,2633,2269,2805] Interseção atual das cópias [nao verificado].
+
+**Perguntas de lei**
+
+1. Folga manual de vínculo antigo pode determinar a paridade dos outros dias do novo vínculo 12x36/24x48? L-022 trata paridade da foto, L-023 trata complementação do ciclo, ambas sem tratar proveniência entre vínculos. CORTES:567 decide o fato de um dia, :490/493 escolhem o vínculo, :660/716 corrigem o dia e :718 ordena atos humanos. Nenhuma explicita extrapolação de fase entre vínculos. [app/docs/LEIS.md:73-74; app/docs/CORTES.md:490,493,567,660,716,718]
+2. Caso contrafolga signifique retirar, no vínculo novo, a folga manual ainda gravada no antigo, a retirada revoga o fato pessoal? Os cortes :567, :716 e :718 definem validade, alcance e ordem de decisões humanas, sem definir o registro alvo dessa retirada. L-007 exige trilha e L-020 protege a célula. [app/docs/CORTES.md:567,716,718; app/docs/LEIS.md:65,71] Caso signifique decisão humana explícita de trabalho, :718 responde a pergunta.
+
+## 19/12 17:51 · sessao 62dbca43c2fa · - · - · origem=Ronald (tmux)
+
+**MESA-BOTOES-CEGOS-SEM-TRATADOR: achado confirmado.**
+
+1. Os botões **Aplicar correção sugerida** e **Apagar** continuam enviando as ações `confirmar_correcao_pergunta` e `apagar_pergunta_cega`, respectivamente, ao modal (`app/templates/chamados/partials/modal_fio.html:188-204`). A URL chama `modal_fio_colaborador` (`app/chamados/urls.py:42`), cuja view encaminha o POST para `processar_post_fio` (`app/chamados/views.py:986-989`). Nenhum verbo está na porteira da supervisão (`app/chamados/services/fio.py:818-819`). Ambos chegam ao retorno `"Nada a fazer."` (`app/chamados/services/fio.py:981-1019`). Os testes existentes simulam gravação/exclusão direta, sem exercitar o POST (`app/chamados/tests/test_corrigir_pergunta_cega.py:54-74`).
+
+2. O alcance atual inclui perguntas `saida_sem_entrada` ou `orfao_14h` sem data no texto e sem resposta vigente, listadas em cartão com disputa e permissão de atuação (`app/chamados/templatetags/chamados_extras.py:6-11`, `app/templates/chamados/partials/modal_fio.html:125,188`). O anexo cita o chamado 36687. Quantidade atual e cliques efetivos [nao verificado]. A consulta ORM reproduzindo carga, autorização e resposta vigente e contando pessoas e pessoas-dia foi encaminhada ao agente principal.
+
+3. O gerador atual já busca a data da grade e recusa criar pergunta quando não consegue produzir texto (`app/chamados/services/disputa_emissao.py:365-387`). O catálogo ainda admite literal de data inválido (`app/chamados/catalogo/query.py:62-66`). Aviso e retirada dos botões removem a promessa enganosa. Corrigir o estoque exige a porta de domínio (`app/docs/LEIS.md:59,65`).
+
+4. A linha segue registrada (`app/docs/BACKLOG.md:2176`). A medida foi arquivada (`app/docs/BACKLOG.md:2175`). Há classe relacionada em CHAMADO-PRESO-CLASSE-PORTAS-2611, fatia do ESCRITOR-UNICO-DE-CHAMADO E2 incompleto (`app/docs/BACKLOG.md:850-851`, `app/docs/RELATO.md:12696`). Absorção literal desta cura em CORTES [nao verificado]. O mesmo tipo de omissão já foi tratado para recusar e corrigir respostas (`app/chamados/services/fio.py:813-819,898-912`).
+
+5. Obra pequena a média. Reutilizar a porta do fio, autorização, vínculo pergunta/cartão e releitura sob a trava do colaborador (`app/chamados/services/fio.py:818-881`, `app/chamados/models.py:3239-3259`). Corrigir pela autoridade do dia e pela data civil da ponta (`app/chamados/services/fio.py:40-95`, `app/chamados/models.py:3676-3685`). Retração de ocorrência comprovadamente inválida conserva a pergunta e registra ator, instante e motivo (`app/chamados/models.py:2441-2486,2499-2508,2546-2564`). Usar trilha estrita no mesmo atomic (`app/core/observ.py:94-110,137-141`). RED via POST de cada formulário real, verificando efeito, trilha, recusa de data incerta, autorização, corrida de resposta e rollback quando falha a auditoria. A lei aplicável é L-007 e L-123 (`app/docs/LEIS.md:65,146`).
+
+Uma porta irmã merece o censo. `aplicar_declaracao_texto` posta no modal (`app/templates/chamados/partials/modal_fio.html:138-145`), mas seu tratador está na página de detalhe (`app/chamados/views.py:511-514`). Incidência [nao verificado].
+
+## 19/12 17:51 · sessao 2111a593cbcc · - · - · origem=Ronald (tmux)
+
+### [nome]-VIEW-EMPRESAS-VISIVEIS
+
+**1. Já faz? Parcialmente.** Feriado ainda carrega o colaborador por PK sem restrição de empresa ou usuário e chama o escritor da célula. O dia precisa ser feriado com célula de folga. `app/ponto/views.py:3624–3650`, `app/colaboradores/services/calendario.py:879–881`.
+
+`empresas_visiveis()` é um filtro global da interface: empresa ativa, excluindo CNPJ iniciado por `11222333`. O escopo por usuário é independente e existe em `get_colaboradores_visiveis(user)`: supervisão limitada às empresas dos setores ativos do usuário, supervisor de posto limitado aos postos vinculados, perfis administrativos amplos veem todos. `app/colaboradores/queries.py:78–87`, `app/colaboradores/mixins.py:200–265`.
+
+A permissão para editar escalas é atribuída por padrão à supervisão e TI. Superuser passa e outras permissões podem ser concedidas na gestão. A falha alcança empresas ocultas e colaboradores fora do escopo de supervisão. Permissões efetivas na produção [nao verificado]. `app/colaboradores/mixins.py:322–331,355–387`, `app/core/views_quadro.py:21–45`.
+
+Censo da família imediata:
+
+- Escritas sem ambos os recortes: Resolver dia, regularizar, flip, retratar e desfazer retratação. `app/ponto/views.py:3512–3566,3434–3468`, `app/colaboradores/views.py:3119–3156`.
+- Leituras sem ambos: calendário, detalhe, painel de vínculo, cadastro, fechamento e geolocalização. `app/colaboradores/views.py:2082–2117,512–522,269–275,1021–1045`, `app/ponto/views.py:987–1027,3420–3430`.
+- Drawer diagnóstico já aplica escopo do usuário, mas ainda falta filtro global de empresa. `app/colaboradores/views.py:3104–3114`.
+- Par Relâmpago já exige os dois filtros. `app/ponto/services/par_relampago_na_lista.py:407–409`.
+
+**2. Quanto afeta?** Pessoas e dias efetivamente atingidos [nao verificado]. Contagem ORM proposta do universo oculto e das edições de feriado sobre alvos atualmente ocultos:
+
+```python
+from colaboradores.models import Colaborador
+from colaboradores.queries import empresas_visiveis
+from escala.models import CelulaDia
+from core.models import LogAuditoria
+
+ocultos = Colaborador.objects.exclude(empresa__in=empresas_visiveis())
+dias = CelulaDia.objects.filter(colaborador__in=ocultos)
+ocultos.count(), dias.count()
+
+trilha = LogAuditoria.objects.filter(
+    acao='editar_dia',
+    modelo='CelulaDia',
+    valor_depois__motivo__startswith='feriado vira dia de trabalho: ',
+    valor_antes__trabalha=False,
+    valor_depois__trabalha=True,
+)
+alterados = dias.filter(pk__in=trilha.values('objeto_id'))
+alterados.values('colaborador_id').distinct().count()
+alterados.values('colaborador_id', 'data').distinct().count()
+```
+
+`app/colaboradores/models.py:321`, `app/escala/models.py:1839–1849,1994`, `app/core/models.py:295–307`, `app/ponto/views.py:3649`, `app/ponto/portas/celula.py:761–769`.
+
+**3. Origem.** Validação de cadastro ou aviso não impede carregar PK fora do alcance. A guarda cabe antes de carregar a pessoa na porta da interface. `app/ponto/views.py:3631`, `app/ponto/services/par_relampago_na_lista.py:407–409`.
+
+**4. Classe.** Continua registrada em `app/docs/BACKLOG.md:2209`. UI-EMPRESA-OCULTA-POR-PK é correlata e tem medida declarada para retrato/preferência, especificamente. `app/docs/BACKLOG.md:2654`, `app/docs/RELATO.md:9693`. ESCOPO-POR-BASE está em curso para recorte por postos, sem prova de absorção de [nome]. `app/docs/BACKLOG.md:2915`, `app/docs/RELATO.md:8783–8784,8877`. Leis pertinentes `app/docs/LEIS.md:60,65,69`. Corte específico em CORTES [nao verificado].
+
+**5. Desenho proposto.** Reaproveitar a interseção de `get_colaboradores_visiveis(user)` com `empresas_visiveis()` em `app/colaboradores/mixins.py`, consumir nas portas irmãs em `app/colaboradores/views.py` e `app/ponto/views.py`. `editar_dia` conserva a responsabilidade de escrever célula, trilha e efeitos posteriores. `app/ponto/portas/celula.py:749–788`.
+
+RED proposto: empresa de diagnóstico ativa, empresa inativa e empresa normal fora do setor do supervisor, cada uma aberta por PK em leitura e escrita. Exigir recusa e ausência de alterações na célula e na trilha. Controle positivo com empresa normal autorizada. `app/ponto/views.py:3631–3650`, `app/ponto/portas/celula.py:749–772`.
+
+## 19/12 17:51 · sessao 82bd2e77e805 · - · - · origem=Ronald (tmux)
+
+**ADMIN-FECHA-SEM-MOTIVO — achado confirmado.** A porta aceita resolução vazia, e o escritor registra estado, autor e via sem exigir motivo. A porta irmã `DisputaSupervisao.admin_encerra` já exige motivo escrito. A cura pode aproveitar esse padrão, o escritor existente e `LogAuditoria`, sem migration. (app/chamados/models.py:505–511,327–337,2410–2420; app/docs/LEIS.md:65)
+
+Dado fornecido registra 18 dias históricos. Alcance atual [nao verificado]. A consulta ORM e o desenho com RED foram encaminhados ao agente principal.
+
+**VETO-ATO-HUMANO-MOSTRA-E-TRILHA — achado confirmado.** A reabertura humana ignora a consulta do veto e a trilha específica da exceção. Desarquivamento, disputa administrativa e reabertura de competência possuem trilhas próprias que omitem o veto. A assinatura de reabertura implementada para desligados também não contém o veto da régua. (app/chamados/models.py:1442–1445,1492–1498,1544–1558; app/chamados/views_arquivar.py:79–101; app/chamados/services/acoes_disputa.py:275–293; app/chamados/services/competencia_trancada.py:288–301; app/chamados/services/trilha_reabertura.py:29–42)
+
+O vigia existente permite contar chamados, pessoas e dias atualmente vetados mediante o juiz canônico. Quantidade e origem humana efetiva [nao verificado]. A obra permanece registrada como complemento da O261. (app/ponto/services/furos_vetados.py:88–114; app/docs/BACKLOG.md:1174,1184; app/docs/CORTES.md:563)
 
 ## 19/12 17:50 · sessao 0161de76ab4d · - · - · origem=Ronald (tmux)
 
@@ -1174,66 +1277,4 @@ Recorte 2291–2718 do anexo, 161 linhas.
 
 Total: **161**. Os números exclusivos das linhas foram enviados ao agente principal. A linha 2624 teve o trecho intermediário truncado, mas seu estado de andamento foi identificado. O código dos demais descartados não recebeu verificação individual.
 
-## 19/12 17:24 · sessao 66d5b631a295 · - · - · origem=Ronald (tmux)
-
-Recorte 1525–1969, 65 linhas do anexo. Candidatas confirmadas no código desta cópia:
-
-- **1705 — [nome]-HE-NAO-POR-MINUTO.** A gestão usa decisão por dia, ignorando os minutos já recusados (`app/ponto/services/gestao_he.py:92-108,302-310`). Caso histórico de um colaborador (`app/docs/BACKLOG.md:1705`); frota [nao verificado], cruzar recusas vigentes do admin e minutos novos da lavra. Cura de tela em `gestao_he.py`. A regra está respondida (`app/docs/CORTES.md:480`), e a recusa do sistema já recebeu tratamento equivalente (`app/docs/RELATO.md:5672`).
-- **1699 — RETRATO-PDF-HORA-DA-GERACAO.** A tela conhece o instante da lavra, mas o PDF só mostra instante da geração (`app/folha/views_retrato.py:205,243,431-439,477-483`; `app/relatorios/pdf_base.py:74,145`). Um colaborador documentado (`app/docs/BACKLOG.md:1699`); total [nao verificado], comparar retratos com fechamento posterior. Aviso simples no PDF, em `views_retrato.py`. A autoridade e seu frescor já são tratados na tela (`app/docs/BACKLOG.md:1698`; `app/folha/views_retrato.py:205-212`).
-- **1854 — FURO-APURADO-FALSE-EM-VEZ-DE-NONE.** O encerramento filtra a lista de furos (`app/ponto/services/fechamento.py:1141-1145`), mas as duas lavras passam essa lista integral (`:1487,1541`) e todos os dias ausentes recebem `False` (`app/ponto/services/dia_pago.py:378`). Alcance [nao verificado], contar colaboradores com dia não encerrado na hora da lavra e `furo_apurado=False`. Exige alteração da semântica diária da lavra, em `fechamento.py`, `dia_pago.py` e leitores. L-073 (`app/docs/LEIS.md:102`), triestado (`app/ponto/services/dia_pago.py:178`). O teto já curou a afirmação prematura de `True` (`app/ponto/services/fechamento.py:451-486`).
-- **1966 — FICHA-LE-O-CARIMBO.** A ficha passa vínculos sem a célula (`app/colaboradores/services/ficha.py:120-128`), embora a autoridade seja a geradora (`app/escala/alimentacao.py:240-259,281-289`). Alcance [nao verificado], comparar a seleção atual com a seleção alimentada pela célula de hoje. Cura em `ficha.py` e caminho que carrega a célula. Lei O69 (`app/docs/BACKLOG.md:1556`); mesma classe curada em outros leitores (`app/docs/CORTES.md:490`; `app/docs/BACKLOG.md:1967`). Custo da consulta excederia teto em uma query (`app/docs/BACKLOG.md:1966`).
-
-Grupos exclusivos, números referentes a `app/docs/BACKLOG.md`:
-
-- Instrumento/conduta/limpeza técnica/medida/registro (23) — 1528, 1529, 1532, 1533, 1534, 1535, 1539, 1551, 1736, 1739, 1807, 1811, 1829, 1834, 1839, 1840, 1842, 1859, 1921, 1935, 1938, 1950, 1952.
-- Curadas/absorvidas (4) — 1712, 1730, 1735, 1872. Esta última pousou segundo `app/docs/RELATO.md:6322`; choice presente em `app/ponto/models.py:24`.
-- Espera corte, ordem, censo obrigatório ou dependência (24) — 1525, 1537, 1541, 1704, 1728, 1729, 1733, 1805, 1808, 1831, 1846, 1848, 1850, 1853, 1868, 1930, 1931, 1932, 1933, 1934, 1936, 1937, 1941, 1969.
-- Sem confirmação suficiente de classe, código ou nexo (7) — 1597, 1710, 1722, 1818, 1845, 1877, 1911.
-- Evolução/cadastro/zero sem obra (3) — 1527, 1838, 1844. A classe de truncamento de 1838 teve zero de alcance (`app/docs/BACKLOG.md:1837`).
-
-Total de 65, incluindo quatro candidatas.
-
-## 19/12 17:24 · sessao 72d6ddbc0a3f · - · - · origem=Ronald (tmux)
-
-**Candidatos confirmados**
-
-- **829 — RECUSA-DO-ADMIN-DIZ-O-QUE-FAZER.** As recusas de sobreposição ainda omitem fatos e ações necessárias ao DP. A mensagem de criação pede que o próprio DP procure o DP, e a edição informa apenas número, tipo e início. `app/ponto/services/ausencia.py:571-575`, `:608-614`, `:793-800`. Caso nominal de uma pessoa, col298. Total [nao verificado]. As duas dependências pousaram (`BACKLOG.md:2510`, `:2688`). Cabe aviso na origem usando o juiz existente (`app/ponto/turnos.py:2941`). Lei respondida em `CORTES.md:544`. Cura em `ponto/services/ausencia.py`, `ponto/views.py` e respectivos templates.
-- **746 — HJ-091-REJEITADA-SOBREVIVE-A-JANELA.** A troca de datas apaga ausências rejeitadas fora da janela e uma troca posterior pode recriá-las aprovadas (`app/ferias/services.py:733-746`, `app/ponto/services/ausencia.py:1681-1687`, `:1610-1620`). Há 18 candidatos e zero sequências provadas (`BACKLOG.md:746`). Cabe aviso ao DP decidido em 13/12. Preservar a rejeição exige resposta de lei. Cura em `ferias/services.py`, `ferias/views.py` e `ponto/services/ausencia.py`.
-
-**Contagem exclusiva, 107 linhas**
-
-- Instrumento, selo, pista, cron, medida ou registro — 63.
-- Baixa, absorção ou decisão de lista sem obra — 23.
-- Espera de lei, corte ou `!` — 7.
-- Dependência de obra ou investigação existente — 7.
-- Resíduo estrutural sem defeito de produto demonstrado — 5.
-- Candidatos confirmados — 2.
-
-Os mecanismos dos demais itens foram classificados pelos respectivos registros do `BACKLOG.md:742-949`. Não conferi individualmente toda a implementação dos descartados.
-
-## 19/12 17:24 · sessao 44e302b929ed · - · - · origem=Ronald (tmux)
-
-**Candidatos confirmados**
-
-- **3460 LASTRO-GUARDA-NO-CADASTRO.** A origem permite ativar tipo sem faixa. A validação já existe para lançar ausências, mas falta no cadastro e na prévia do chat. `app/ponto/services/ausencia.py:75,1987`, `app/ponto/views_tipos_ausencia.py:79`, `app/ponto/services/checar_ausencia.py:23`. Cabe guarda simples pela regra registrada em `app/docs/BACKLOG.md:2269`. Impacto específico [nao verificado].
-- **3351 DP-LOTE-ACHADOS-FILA.** A regularização de retorno pode recolocar uma justificativa decidida sem saída no estado pendente. `app/ponto/services/regularizacao.py:87-104`. A classe já foi curada na porta de justificativa do app, `app/ponto/services/justificativa.py:126-138`. Cabe guarda sob trava. Impacto [nao verificado].
-- **2827 F-346-FILA-OPUS.** Confirmar férias antigas deixa confirmação válida após remarcação, e a tela esconde o reenvio. A remarcação também carece de trilha própria. `app/ferias/services.py:729-749`, `app/templates/ferias/_secao_colab.html:118-135`, `app/ferias/views.py:741-758`. Cabe aviso e trilha pela L-007. Invalidar confirmação exige decisão específica, pois a preservação é testada em `app/ferias/test_remarcar_limpa_janela_f346.py:107-120`.
-- **3374 AVISO-12X36-CLAUSULA-LIGADA.** Aviso cadastral possível independentemente de mudança no motor. Zero pessoas nas datas medidas em `app/docs/BACKLOG.md:3374`. Cabe somente o aviso de que falta resposta de lei, `app/core/views_config.py:282-346`, `app/ponto/motor_calculo_v2.py:1643-1664`.
-
-**Descartes recomendados**
-
-- Medida pendente ou lista ao DP — 2834, 2864, 2944, 3353–3355, 3461–3463 (`app/docs/BACKLOG.md` nas respectivas linhas).
-- Dependência, corte ou lei pendente — 2804, 2806, 2837, 2867, 3332, 3341 (`app/docs/BACKLOG.md` nas respectivas linhas).
-
-## 19/12 17:23 · sessao 266f6a7a554e · - · - · origem=Ronald (tmux)
-
-Candidatos confirmados, em ordem de prioridade:
-
-- **2738 — ADMIN-FECHA-SEM-MOTIVO.** Encerramento de chamado permite resolução vazia, com trilha sem motivo. A regra L-007 exige motivo, já obrigatório no encerramento administrativo de disputas. Medidos 18 dias, segundo `app/docs/BACKLOG.md:2738`. Evidências `app/chamados/models.py:505-511`, `:327-333`, `:2410-2420`, `app/chamados/services/fecho_runtime.py:181-188`, `app/docs/LEIS.md:65`.
-- **3485 — A4-PUSH-E-BOTAO-DA-ESPERA.** Push fixo comunica decisão do DP mesmo quando falta documento. O histórico do drawer oferece PDF e abre HTML. Medidas de 25 chamados em 90 dias, 12 pessoas, segundo `app/docs/BACKLOG.md:3485`. Cura anterior pousada em `app/docs/BACKLOG.md:2159`. Evidências `app/ponto/services/ausencia.py:986`, `app/templates/ponto/partials/painel_ausencia.html:258`, `app/ponto/views.py:2035`, `:3055`.
-- **2731 — BO-ROTULO-FILA-DO-VERIF-C6.** PDF imprime código cru de status, enquanto a tela dispõe do catálogo de rótulos. Filtro pode aceitar estado que não aparece no seletor. Medida específica [nao verificado]. Evidências `app/relatorios/pdf_chamados.py:116-123`, `app/chamados/services/verbos.py:170-176`, `app/chamados/templatetags/chamados_tags.py:89-94`, `app/relatorios/views.py:800`. Obra-mãe no ar conforme `app/docs/BACKLOG.md:2730`.
-- **3486 — A4-HISTORICO-FILA-DO-OPUS.** Mensagem ao reverter rejeição afirma existência de anexo inclusive para tipos que dispensam documento. Medida específica [nao verificado]. Evidências `app/ponto/views.py:2739-2742`, `app/ponto/services/ausencia.py:1086-1103`.
-
-Todos admitem correção localizada. Demais decisões e evidências já encaminhadas ao agente principal.
-
-_5135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5139 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
