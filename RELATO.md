@@ -1381,6 +1381,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 09:05 colhido ABONO-LE-O-CATALOGO causa_a4b/r.rc (09:03 rc=0): 7h-13h com pausa de 60 min vale 5 h pela regra e o motor publica 6 h; heranca da main (F7c), dona INTERVALO-PRE-ASSINALADO-CONTRATO; 0 pergunta de lei; construtor_a5 troca so o cenario dos dois testes, espera vaga
 - 09:07 colhido MOTOR-LE-O-TURNO alcance_n1v/r.rc (09:06 rc=0): regressao da borda 0 turnos nas comps 10 a 12; par diurno 8 colabs (5, 2 e 2 por comp), 0 exposicao em TXT; as duas curas seguem na n1x, a medida nao muda o contrato
 - 09:07 colhido INTERVALO-PRE-ASSINALADO-CONTRATO alcance_f14/infra_0906/r.rc (09:06 rc=125): nada medido, faltava a pasta app/staticfiles na copia; pasta criada e sonda de volta a fila da sombra
+- 09:11 colhido REGISTRO-LIMPO construtor_g1/r.rc (09:10 rc=0): gerar o BACKLOG passa a trocar so as tabelas tecnicas; RED, verde, copia do BACKLOG vivo, commit, verificador e volta encadeados para depois da medida do selo do censo
+- 09:11 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_j1/r.rc (09:10 rc=0): volta da juncao 8f10d6cbe verde, testes=20884; inteira aberta, depois leitura final do opus e pouso
+- 09:12 colhido MOTOR-LE-O-TURNO construtor_n1x/r.rc (09:11 rc=0): as duas curas na origem (turnos.py); commit, recorte com RED e 9 mutantes, volta, verificador e inteira encadeados para depois da medida do selo do censo
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.

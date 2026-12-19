@@ -1,7 +1,360 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 09:10** · publicado em **19/12/2026 09:10** (UTC-3)
+> Ultima resposta processada: **19/12/2026 09:12** · publicado em **19/12/2026 09:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 09:12 · sessao 0b20edccad17 · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: verde 2 | proximo: Code executar RED-CERTO e conferir M1 a M10 | onde: app/ponto/tests/test_abono_le_catalogo.py:217, app/relatorios/tests/test_lavratura_parcial.py:140.
+
+### Alterações
+
+Os dois cenários agora usam o par único 15h–19h, com comentário da conta dos 240 minutos trabalhados. Todos os esperados de x_1 conferem por leitura estática.
+
+| Arquivo:linha | Esperado |
+|---|---|
+| `app/ponto/tests/test_abono_le_catalogo.py:225` | `(660, 240)` |
+| `app/ponto/tests/test_abono_le_catalogo.py:230` | `4` |
+| `app/ponto/tests/test_abono_le_catalogo.py:234` | `(0, 0, 0, 4)` |
+| `app/relatorios/tests/test_lavratura_parcial.py:149` | `('suprime', 660, 240)` |
+| `app/relatorios/tests/test_lavratura_parcial.py:152` | `(0, 4)` |
+| `app/relatorios/tests/test_lavratura_parcial.py:161` | `(0, 4, 4)` |
+
+### Conferência contra a base
+
+- **Ata:** previsto factual de 660 minutos e realizado de 240 minutos. (`app/ponto/tests/test_abono_le_catalogo.py:40-42`, `app/ponto/turnos.py:736-754`)
+- **SUPRIME:** previsto exigível, realizado para cumprimento e abono iguais a zero. (`app/ponto/services/dia_pago.py:430-444`)
+- **Mensal e DiaPago:** 240 ÷ 60 = 4 horas trabalhadas. (`app/ponto/motor_calculo_v2.py:3058-3093`, `app/ponto/services/fechamento.py:1245-1251`, `app/ponto/services/dia_pago.py:197-210`)
+- **Cartão:** saldo de +4 horas, pela subtração 4 − 0. (`app/relatorios/cartao_pela_celula.py:161-168,395-397`)
+
+Nenhuma divergência encontrada nos valores propostos. F7c permanece intacto. (`app/ponto/tests/test_o280_bateria_da_lei.py:2086-2110`)
+
+### RED-CERTO
+
+| Mutante proposto | Asserção que deve falhar |
+|---|---|
+| Forçar `_suprimido = False` em `dia_pago.py:431` | Grade em `test_abono_le_catalogo.py:226` e previsto do DiaPago em `test_lavratura_parcial.py:152` |
+| Suprimir a comprovação do previsto zero em `cartao_pela_celula.py:163-166` | Totais do cartão em `test_lavratura_parcial.py:161-163` |
+
+As definições numeradas de M1 a M10 da a4 não foram localizadas na cópia nem no anexo fornecido. A sobrevivência individual desses mutantes está **[nao verificado]**.
+
+### Verificação
+
+- Sintaxe e par único conferidos por AST nos dois testes. [nao verificado]
+- Edição restrita aos dois cenários autorizados, com todas as asserções preservadas.
+- Django, suíte, RED efetivo e execução dos mutantes **[nao verificado]**. [nao verificado]
+
+Sem commit e sem geração de bytecode. Certificação pendente do Code e do opus verificador. [nao verificado]
+
+## 19/12 09:11 · sessao 160fb33a873a · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: achado 2 | proximo: Code executar RED-CERTO, suite e verificacao opus | onde: app/ponto/turnos.py:1568,2405
+
+## 1. Entrega
+
+As duas curas foram implementadas na cópia da base `5afe6847cc420aebcd635e09b43cfce4db80768e`.
+
+- **Borda financeira:** o limite superior publicado pela autoridade da apuração passou a integrar a guarda do fecho com aviso. A recusa segue pelo caminho de separação existente. `app/ponto/turnos.py:1568-1577`.
+- **Turno vivo:** a alimentação adicional de DNA passou a incluir exclusivamente os dias classificados por `turno_cruza_meia_noite`. O transporte dos donos continua pelo mapa de papéis. `app/ponto/turnos.py:2394-2409`.
+- **Importação:** `ponto.janelas` depende da biblioteca padrão e importa `django.utils.timezone` localmente. Por leitura estática, a importação direta pode ser utilizada sem ciclo entre os apps. `app/ponto/janelas.py:1-20`, `app/ponto/turnos.py:42`.
+
+Foram alterados os cinco arquivos autorizados. A única mudança de gabarito existente é a separação do par de 1.560 minutos terminado em D+2. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:651-673`.
+
+**Conferências realizadas:** análise sintática AST dos cinco arquivos, `git diff --check` e verificação de aplicabilidade dos nove patches mutantes com `git apply --check`. Todas passaram.
+
+**Pendente de certificação:** execução Django, RED na base, GREEN na cura, morte dos mutantes, contagens efetivas de consultas, suíte inteira e impacto financeiro por competência. [nao verificado] [nao verificado]
+
+## 2. RED-CERTO
+
+As falhas abaixo são previstas pela leitura do código. Todas as execuções estão [nao verificado].
+
+| Caso | Falha esperada na base ou controle exigido | Teste | [nao verificado]
+|---|---|---|
+| F1 | O histórico fecha o par de 1.560 min. O teste exige as duas peças, E aberta na competência 10 e ausência de pagamento duplicado na 11. | `test_RED_F1_F2_aviso_respeita_carga_financeira_do_dia`, `app/ponto/tests/test_o142_turno_invariante_na_janela.py:676` |
+| F2 | O histórico fecha a mesma geometria no interior da competência. O teste exige separação também no recorte diário. | Mesmo teste, segundo cenário. | [nao verificado]
+| F3 | Controle positivo de 26 h terminando em D+1. Deve fechar com aviso. | `test_RED_F3_F4_aviso_ate_o_instante_limite_da_carga`, `app/ponto/tests/test_teto_vira_aviso.py:131` |
+| F4 | A base autoriza inclusive a saída um microssegundo além do limite financeiro. | Mesmo teste, terceira saída. | [nao verificado]
+| F5 | O caso de 1.560 min em D+2 muda para separado. Os controles de 1.561 e 1.620 min preservam seus gabaritos. | `test_controle_limites_de_duracao_no_mesmo_segmento`, `app/ponto/tests/test_o142_turno_invariante_na_janela.py:651` |
+| V1 | A base deixa presença aberta, sugere S e pode gravar S/2. O teste cobra presença falsa, sugestão E e gravação E/1 nos dois kernels. | `test_RED_V1_diurno_acima_do_teto_grava_nova_entrada_nos_dois_kernels`, `app/api/tests/test_l030_batida_pela_porta.py:69` |
+| V2 | O DNA diurno entra no mapa apesar de o template vigente ser noturno. O teste cobra fecho ordinário e presença falsa. | `test_RED_V2_V3_V4_V5_dna_do_turno_vivo_por_dia`, `app/ponto/tests/test_teto_vira_aviso.py:684` |
+| V3 | Controle de separação de 780/732 min na troca de dono para o diurno. | Mesmo teste, cenário V3. | [nao verificado]
+| V4 | Controle de fecho com aviso de 780/732 min sob dono contínuo. | Mesmo teste, cenário V4. | [nao verificado]
+| V5 | Controles de folga, marcos iguais e preservação das duas pausas do template. | Mesmo teste, cenários V5. | [nao verificado]
+| Lote | A base mantém a presença diurna indevida. O teste também cobra constância das consultas entre entrada aberta, candidato a fecho individual e candidatos em lote. | `test_RED_V1_V4_lote_com_candidato_a_fecho_custo_constante`, `app/ponto/tests/test_colabs_em_turno_stored.py:63` |
+
+Os controles positivos F3, F5, V3, V4 e V5 foram incorporados aos testes que exercitam as regressões, de modo a cobrar também os limites da cura. [nao verificado]
+
+Selos anteriores disponíveis para certificação:
+
+- Motor partido, dono e zero consultas dentro do ato. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:425-455`.
+- Motor direto e carga única de vínculos. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:631-649`.
+- Presença em lote. `app/ponto/tests/test_colabs_em_turno_stored.py:47-60`.
+- Casos de origem, competência 10 e col879. `app/ponto/tests/test_teto_vira_aviso.py:70-75,596-600,805`.
+
+## 3. Diff integral
+
+```diff
+diff --git a/app/api/tests/test_l030_batida_pela_porta.py b/app/api/tests/test_l030_batida_pela_porta.py
+index 18449d2b6..e5ed4a80e 100644
+--- a/app/api/tests/test_l030_batida_pela_porta.py
++++ b/app/api/tests/test_l030_batida_pela_porta.py
+@@ -4,18 +4,22 @@ Volta 9 (aval BO-0611-05-POUSO): so o 403 sem GPS saiu. A barreira de SITUACAO f [nao verificado]
+ desligado, ferias e qualquer situacao fora de ('ativo', 'afastado') seguem com 403 ANTES da porta
+ (BO-0611-05-DESLIGADO-FERIAS, lei a confirmar pelo DP).
+ """
++import datetime
+ from types import ModuleType
+ from unittest.mock import patch
+ 
+ from django.contrib.auth import get_user_model
+ from django.test import TestCase, override_settings
+ from django.urls import include, path
++from django.utils import timezone
+ from freezegun import freeze_time
+ from rest_framework.test import APIClient
+ 
+ from colaboradores.models import Colaborador, Empresa, Posto, Praca
++from escala.models import CelulaDia, EscalaColaborador, TipoEscala
+ from ponto.models import Batida
+ from ponto.registro_batida import registrar_batida
++from ponto.turnos import proximo_tipo_de, turno_aberto_de
+ 
+ 
+ @freeze_time('2026-09-15 12:00:00')
+@@ -28,16 +32,21 @@ class BatidaPelaPortaTest(TestCase):
+             latitude=-23.0, longitude=-51.0, raio_metros=100,
+         )
+ 
+-    def _postar(self, kernel, situacao, coordenadas):
++    def _colab(self, situacao):
+         user = get_user_model().objects.create_user(username=f'l030_{Colaborador.objects.count()}')
+-        colab = Colaborador.objects.create(
++        return Colaborador.objects.create(
+             usuario=user, nome='L030', cpf=f'{user.pk:011d}', empresa=self.empresa,
+             posto=self.posto, situacao=situacao, onboarding_completo=True,
+         )
++
++    def _postar(self, kernel, situacao, coordenadas):
++        return self._postar_colab(kernel, self._colab(situacao), coordenadas)
++
++    def _postar_colab(self, kernel, colab, coordenadas):
+         urls = ModuleType(f'l030_{kernel}')
+         urls.urlpatterns = [path('api/', include(kernel))]
+         client = APIClient()
+-        client.force_authenticate(user=user)
++        client.force_authenticate(user=colab.usuario)
+         with override_settings(ROOT_URLCONF=urls), patch(
+             'ponto.registro_batida.registrar_batida', wraps=registrar_batida,
+         ) as porta:
+@@ -56,6 +65,37 @@ class BatidaPelaPortaTest(TestCase):
+         self.assertEqual(resposta.data['id'], batida.pk)
+         return batida
+ 
++    @freeze_time('2026-09-15 20:30:00-03:00')
++    def test_RED_V1_diurno_acima_do_teto_grava_nova_entrada_nos_dois_kernels(self):
++        agora = timezone.now()
++        dia = timezone.localdate(agora)
++        tipo = TipoEscala.objects.create(codigo='L030-V1', descricao='Diurno sem pausa marcada', tipo_ciclo='5x2',
++                                        tipo_base=TipoEscala.TIPO_BASE_COMERCIAL, minutos_jornada=480,
++                                        hora_inicio=datetime.time(8), hora_fim=datetime.time(17))
++        for kernel in ('api.urls_core', 'api.urls'):
++            with self.subTest(kernel=kernel):
++                colab = self._colab('ativo')
++                ec = EscalaColaborador.objects.create(colaborador=colab, posto=self.posto, tipo_escala=tipo,
++                                                      ativa=True, data_inicio=dia)
++                CelulaDia.objects.update_or_create(
++                    colaborador=colab, data=dia,
++                    defaults={'trabalha': True, 'escala_geradora': ec, 'ata': None,
++                              'dna': {'dna_versao': 1, 'marcos': {'hi': '08:00', 'hf': '17:00'}}})
++                Batida.objects.bulk_create([
++                    Batida(colaborador=colab, tipo=papel, sequencia=seq,
++                           timestamp=timezone.make_aware(datetime.datetime.combine(dia, hora)))
++                    for papel, hora, seq in (('E', datetime.time(4), 1), ('S', datetime.time(17, 1), 2))
++                ])
++                presenca = turno_aberto_de(colab, agora) is not None
++                sugestao = proximo_tipo_de(colab, agora)
++                _, resposta, porta = self._postar_colab(kernel, colab, {})
++                self.assertEqual(resposta.status_code, 200, resposta.data)
++                porta.assert_called_once()
++                self.assertEqual(Batida.objects.filter(colaborador=colab).count(), 3)
++                batida = Batida.objects.get(colaborador=colab, pk=resposta.data['id'])
++                self.assertEqual(batida.timestamp, agora)
++                self.assertEqual((presenca, sugestao, batida.tipo, batida.sequencia), (False, 'E', 'E', 1))
++
+     def test_MORDE_sem_coordenadas_ativo_e_afastado_gravam_nos_dois_kernels(self):
+         for kernel in ('api.urls_core', 'api.urls'):
+             for situacao in ('ativo', 'afastado'):
+diff --git a/app/ponto/tests/test_colabs_em_turno_stored.py b/app/ponto/tests/test_colabs_em_turno_stored.py
+index a697a7384..7276ae539 100644
+--- a/app/ponto/tests/test_colabs_em_turno_stored.py
++++ b/app/ponto/tests/test_colabs_em_turno_stored.py
+@@ -9,6 +9,7 @@ from django.test.utils import CaptureQueriesContext
+ from django.contrib.auth.models import User
+ from django.db import connection
+ from django.utils import timezone
++from freezegun import freeze_time
+ from colaboradores.models import Empresa, Praca, Posto, Colaborador
+ from escala import alimentacao
+ from escala.models import CelulaDia, TipoEscala, EscalaColaborador
+@@ -28,13 +29,13 @@ class ColabsEmTurnoTest(TestCase):
+             hora_inicio=datetime.time(19, 0), hora_fim=datetime.time(7, 0),
+             minutos_jornada=720)
+ 
+-    def _colab(self, ancora, cpf="[cpf]"):
++    def _colab(self, ancora, cpf="[cpf]", tipo=None):
+         u = User.objects.create_user(username=cpf, password="x")
+         c = Colaborador.objects.create(
+             cpf=cpf, nome="Colab E6", empresa=self.empresa, posto=self.posto,
+             usuario=u, onboarding_completo=True, situacao="ativo")
+         EscalaColaborador.objects.create(
+-            colaborador=c, posto=self.posto, tipo_escala=self.esc_not,
++            colaborador=c, posto=self.posto, tipo_escala=tipo or self.esc_not,
+             data_inicio=ancora - datetime.timedelta(days=30),
+             data_ancora_colaborador=ancora, ativa=True)
+         return c
+@@ -58,6 +59,42 @@ class ColabsEmTurnoTest(TestCase):
+         self.assertEqual({cid for cid, turno in um.items() if turno}, {c.pk})
+         self.assertEqual({cid for cid, turno in lote.items() if turno}, {c.pk, outro.pk})
+ 
++    @freeze_time('2026-10-30 21:00:00-03:00')
++    def test_RED_V1_V4_lote_com_candidato_a_fecho_custo_constante(self):
++        dia = datetime.date(2026, 10, 29)
++        amanha = dia + datetime.timedelta(days=1)
++        for numero, hi, hf, e, dia_s, s, hora_agora in (
++                (1, '08:00', '17:00', '04:00', dia, '17:01', '20:30'),
++                (2, '21:30', '05:42', '17:30', amanha, '06:30', '06:31')):
++            with self.subTest(hi=hi, hf=hf):
++                tipo = TipoEscala.objects.create(
++                    codigo=f'E6-VIVO-{numero}', descricao=f'Vivo {hi}-{hf}', tipo_ciclo='12x36',
++                    hora_inicio=datetime.time.fromisoformat(hi), hora_fim=datetime.time.fromisoformat(hf))
++                colabs = [self._colab(dia, cpf=f'000000108{numero}{i}', tipo=tipo) for i in range(2)]
++                agora = timezone.make_aware(datetime.datetime.combine(dia_s, datetime.time.fromisoformat(hora_agora)))
++                for colab in colabs:
++                    ec = EscalaColaborador.objects.get(colaborador=colab)
++                    for d in {dia, dia_s}:
++                        CelulaDia.objects.update_or_create(
++                            colaborador=colab, data=d,
++                            defaults={'trabalha': True, 'escala_geradora': ec, 'ata': None,
++                                      'dna': {'dna_versao': 1, 'marcos': {'hi': hi, 'hf': hf}}})
++                    Batida.objects.bulk_create([Batida(colaborador=colab, tipo='E', timestamp=timezone.make_aware(
++                        datetime.datetime.combine(dia, datetime.time.fromisoformat(e))))])
++                with CaptureQueriesContext(connection) as consultas_aberto:
++                    aberto = turnos_abertos_de(colabs[:1], agora)
++                self.assertIsNotNone(aberto[colabs[0].pk])
++
++                Batida.objects.bulk_create([
++                    Batida(colaborador=colab, tipo='S', timestamp=timezone.make_aware(
++                        datetime.datetime.combine(dia_s, datetime.time.fromisoformat(s)))) for colab in colabs])
++                with self.assertNumQueries(len(consultas_aberto)):
++                    um = turnos_abertos_de(colabs[:1], agora)
++                with self.assertNumQueries(len(consultas_aberto)):
++                    lote = turnos_abertos_de(colabs, agora)
++                self.assertEqual(um, {colabs[0].pk: None})
++                self.assertEqual(lote, {colab.pk: None for colab in colabs})
++
+     def test_fora_da_margem_some(self):
+         hoje = timezone.localdate()
+         ontem = hoje - datetime.timedelta(days=1)
+diff --git a/app/ponto/tests/test_o142_turno_invariante_na_janela.py b/app/ponto/tests/test_o142_turno_invariante_na_janela.py
+index 3e8f038a7..c1375dad7 100644
+--- a/app/ponto/tests/test_o142_turno_invariante_na_janela.py
++++ b/app/ponto/tests/test_o142_turno_invariante_na_janela.py
+@@ -658,8 +658,10 @@ class O142TurnoInvarianteNaJanelaTest(TestCase):
+                     (-2, 'E', '23:00'), (0, 'S', hora)])
+                 ampla = self._consulta_virada(colab, d, (e, s))
+                 if minutos == 1560:
+-                    self._confere_fecho(ampla, d - 2 * um, e, s, minutos)
+-                    self._confere_aviso(ampla, d - 2 * um, e, s, minutos, 'fechado_com_aviso')
++                    # F5: a saída em D+2 ultrapassa a carga financeira diária.
++                    # A autorização nova de aviso se restringe a essa carga.
++                    self._confere_aberto_orfa(ampla, d - 2 * um, d - um, e, s)
++                    self._confere_aviso(ampla, d - 2 * um, e, s, minutos, 'separado')
+                 else:
+                     self._confere_aberto_orfa(ampla, d - 2 * um, d - um, e, s)
+                     self.assertEqual(pares_separados_pelo_teto(ampla), [])
+@@ -670,6 +672,42 @@ class O142TurnoInvarianteNaJanelaTest(TestCase):
+         self._confere_fecho(ampla, d - 2 * um, e, s, 1620)
+         self.assertEqual(pares_separados_pelo_teto(ampla), [])
+ 
++    @freeze_time('2026-11-25 12:00:00-03:00')
++    def test_RED_F1_F2_aviso_respeita_carga_financeira_do_dia(self):
++        from ponto.janelas import periodo_apuracao
++        from ponto.services.espelho import autoridade_do_periodo, espelho_do_colab
++        from ponto.services.fechamento import recalcular_fechamento_mes
++
++        um = datetime.timedelta(days=1)
++        comp10 = periodo_apuracao(10, 2026, 21)
++        comp11 = periodo_apuracao(11, 2026, 21)
++        for numero, dia, competencias in (
++                (31, comp10[1], ((10, comp10), (11, comp11))),
++                (32, datetime.date(2026, 10, 13), ((10, comp10),))):
++            with self.subTest(dia=dia):
++                colab, (e, s) = self._virada(dia + 2 * um, numero, '21:30', '05:42', [
++                    (-2, 'E', '23:00'), (0, 'S', '01:00')])
++                ampla = turnos_do_colab(colab, datetime.date(2026, 10, 1), datetime.date(2026, 10, 31))
++                self._confere_aberto_orfa(ampla, dia, dia + um, e, s)
++                self._confere_aviso(ampla, dia, e, s, 1560, 'separado')
++                self.assertCountEqual([b.pk for t in ampla for b in t.batidas], [e.pk, s.pk])
++                for ini, fim in ((dia, dia), (dia + um, dia + um), comp10, comp11):
++                    recorte = [t for t in ampla if ini <= t.data_turno <= fim]
++                    self.assertEqual(self._foto(turnos_do_colab(colab, ini, fim)), self._foto(recorte))
++                self._confere_financeiro(colab, dia, dia, e, s, fechado=False)
++                for mes, (ini, fim) in competencias:
++                    with self.subTest(competencia=mes):
++                        autoridade = autoridade_do_periodo(colab, ini, fim)
++                        espelho = espelho_do_colab(colab, fim, ini, fim, agora=timezone.now(), periodo_exato=True)
++                        esperado = [(e.timestamp, None)] if mes == 10 else []
++                        for resultado in (autoridade.resultado, espelho['resultado']):
++                            self.assertEqual([(p.entrada, p.saida)
++                                              for p in (*resultado.periodos, *resultado.periodos_ft)], esperado)
++                        mensal = recalcular_fechamento_mes(
++                            mes, 2026, colaborador_ids=[colab.pk], somente_leitura=True,
++                            retornar_objeto=True, propagar_falha=True, agora=timezone.now())[colab.pk]
++                        self.assertEqual(mensal.horas_trabalhadas, 0)
++
+     def test_controle_fecho_anterior_preservado_na_virada(self):
+         d = datetime.date(2026, 9, 15)
+         um = datetime.timedelta(days=1)
+diff --git a/app/ponto/tests/test_teto_vira_aviso.py b/app/ponto/tests/test_teto_vira_aviso.py
+index 12f7ae203..86c844f7a 100644
+--- a/app/ponto/tests/test_teto_vira_aviso.py
++++ b/app/ponto/tests/test_teto_vira_aviso.py
+@@ -128,6 +128,24 @@ class TetoViraAvisoFechoTest(SimpleTestCase):
+                          [(entrada, saida, False)])
+         self.assertEqual(pares_separados_pelo_teto(ts), [])
+ 
++    def test_RED_F3_F4_aviso_ate_o_instante_limite_da_carga(self):
++        # F3: 26 h ainda cabem em D+1. F4: a data civil é a mesma nas duas
++        # pontas de prova, mas um microssegundo já excede a carga financeira.
++        for e, s, vao, situacao in (
++                ('21:30', '23:30', 1560, FECHADO),
++                ('22:00', '23:59:59', 1559, FECHADO),
++                ('22:00', '23:59:59.000001', 1559, SEPARADO)):
++            with self.subTest(saida=s):
++                entrada, saida = _batidas((D, e, 'E'), (D + UM_DIA, s, 'S'))
++                ts = parear_turnos([entrada, saida], marcos_por_dia={D: NOITE})
++                esperado = ([(D, entrada, saida, False)] if situacao == FECHADO else
++                            [(D, entrada, None, True), (D + UM_DIA, None, saida, False)])
++                self.assertEqual(_forma(ts), esperado)
++                self.assertCountEqual([b.pk for t in ts for b in t.batidas], [entrada.pk, saida.pk])
++                item, = pares_separados_pelo_teto(ts)
++                self.assertEqual((item['data_turno'], item['situacao'], item['vao_min'], item['teto_min']),
++                                 (D, situacao, vao, 732))
++
+     def test_borda_do_teto_civil_fecha_no_proprio_dia(self):
+         # 360 min == teto civil. A véspera tem teto de 330 min e
+         # envelope até 04:30, portanto O68b não recuperaria a separação.
+@@ -651,6 +669,100 @@ class TetoViraAvisoPortasTest(TestCase):
+             self.assertFalse([p for p in (*resultado.periodos, *resultado.periodos_ft)
+                               if p.entrada == e.timestamp and p.saida == s.timestamp])
+ 
++    def _vivo_com_julgamento(self, colab, agora):
++        from ponto.turnos import turno_aberto_de, turno_aberto_vivo
++
++        # As duas autoridades rodam de verdade. O argumento da expiração
++        # permite conferir t
+
+[truncado em 20000 de 40990 caracteres]
 
 ## 19/12 09:10 · sessao cc07312fc665 · REGISTRO-LIMPO · construtor · origem=Code
 
@@ -1482,86 +1835,4 @@ with transaction.atomic():
 
 B1 mede o caso específico de déficit creditado com HE feriado residual perdida. B2 troca somente o insumo do limite e deixa o escritor original calcular a HE. Sua atribuição exige a coincidência do dia efetivamente lido com o dia julgado. B3 usa horas do oráculo multiplicadas por 60 e minutos de relógio dos campos de HE do motor. O contrafactual é uma medida parcial da f14, e o DIFF integral contra a main segue [nao verificado].
 
-## 19/12 08:56 · sessao 8062724744d6 · BO-ROTULO-TERCEIRO-VOCABULARIO · verificador · origem=Code
-
-RESUMO: verde | fila 0 | proximo: certificar a suite integral da j1 | onde: app/ponto/services/esmeril_espelho.py:267
-
-**Veredicto da junção j1:** nenhum bloqueio ou item novo de fila identificado na leitura estática. `app/ponto/services/esmeril_espelho.py:94-302`, `app/colaboradores/views.py:1088-1094,3106-3114`
-
-## 1. Resolução do conflito
-
-Os quatro trechos conservam as contribuições dos dois lados.
-
-| Campo | Escritor | Leitor |
-|---|---|---|
-| `periodos_sem_dia` | Esmeril, linhas 208-220 e 277 | Retorno individual, acumulação da frota e teste | [nao verificado]
-| `medido_ate` | Esmeril, linhas 274 e 297 | `cadastro_realidade.py:1136-1138` |
-| `ecs_a11` | Esmeril, linhas 117-121 e 278-279 | `cadastro_realidade.py:1222-1226` |
-
-`app/ponto/services/esmeril_espelho.py:201-302`, `app/ponto/tests/test_esmeril_espelho.py:234-242`
-
-O escritor persiste o dicionário integral e o leitor recupera esse mesmo dicionário. Os três campos sobrevivem à gravação. `app/ponto/services/esmeril_espelho.py:374-401,405-424`
-
-O contador individual também chega à API de mensageria. Consumidor específico do contador agregado da frota [nao verificado]. `app/api/views_mensageria.py:1824-1825`
-
-Uma lavra antiga continua legível. A ausência de `medido_ate` ou `ecs_a11` impede a supressão da A11 agregada, conforme o comportamento aprovado na f4n. `app/escala/services/cadastro_realidade.py:1127-1138,1222-1226`
-
-## 2. `colaboradores/views.py`
-
-As duas entradas conservam suas respectivas alterações.
-
-- O painel da Folha entrega ao resumo os estados por data calculados pelo detalhe. `app/colaboradores/views.py:1088-1092`
-- A gaveta de diagnóstico exige a ação de calendário e restringe a consulta aos colaboradores visíveis. `app/colaboradores/views.py:3106-3114`
-- O serviço de diagnóstico resolve os vínculos históricos pela mesma autoridade utilizada pela A11 datada. `app/colaboradores/services/drawer.py:120-136`, `app/escala/services/cadastro_realidade.py:677-693`
-
-## 3. Interações com os commits da main [nao verificado]
-
-| Obra | Conferência na junção |
-|---|---|
-| VINCULO-DE-HOJE-FORA-DO-CENSO | O novo leitor utiliza `vinculos_dos_dias`, cuja assinatura e autoridade permanecem compatíveis com a f4n. `app/colaboradores/services/drawer.py:120-136`, `app/escala/alimentacao.py:346-370` |
-| LASTRO-FAIXA-SEM-DEFAULT | Há mudança semântica real na A2. Tipo desconhecido recebe recusa explícita. O tipo `declaracao`, usado no teste de ausência parcial da f4n, tem faixa declarada. `app/ponto/precedencia.py:50-109`, `app/folha/tests/test_dono_cadastral_do_dia.py:441-455` |
-| DIA-DA-BATIDA-JUIZ-UNICO | A1 e A6 passam a contar dias distintos do turno. A11 continua utilizando o vínculo do fim medido. `app/ponto/services/esmeril_espelho.py:117-121,202-225` |
-| ORFAS-VOLTOU | O reatamento imediato conserva a porta existente e acrescenta a trilha do desfecho. C19 continua consultando a âncora vigente da pergunta. `app/chamados/services/disputa_emissao.py:490-522`, `app/chamados/services/tarefa_do_dia.py:768-773`, `app/chamados/services/fio.py:117-118` |
-| AVISO-ABONO-EM-DIA-TRABALHADO | O aviso consulta as batidas apuráveis e produz texto informativo. A retenção mantém a ação de conferir ausência parcial. `app/ponto/services/ausencia.py:260-285`, `app/folha/portas_retencao.py:14-18` |
-| PREVISTO-ZERADO-SEM-GUARDA | Os dois invalidadores consultam a guarda da competência antes do update. `app/ponto/services/fechamento.py:2019-2031,2069-2081` |
-
-A alteração da faixa de ausência alcança o C19 pela leitura de oferta do calendário. A recusa da A2 é explicitamente transportada ao predicado da oferta. Nenhuma segunda decisão de dono foi introduzida nesse caminho. `app/ponto/status_dia.py:270-281`, `app/colaboradores/services/calendario.py:212-217`, `app/chamados/services/tarefa_do_dia.py:766-785,814-838`
-
-O desempate cadastral continua consultando `InsumosDoDono`, enquanto a publicação da Folha conserva o fio e a ação recebidos do C19. `app/escala/services/cadastro_realidade.py:1327-1347`, `app/folha/portas_retencao.py:387-411`
-
-**Testes vizinhos:** permanecem as asserções sobre minutos e dias de turno da main, a recusa de faixa desconhecida e o encaminhamento da ausência parcial da f4n. Nenhuma incompatibilidade de assinatura encontrada nesses caminhos. `app/ponto/tests/test_esmeril_espelho.py:137-195`, `app/ponto/tests/test_faixa_sem_default.py:38-45`, `app/folha/tests/test_dono_cadastral_do_dia.py:441-455`
-
-## 4. Dinheiro e competência exportada
-
-Nenhuma alteração financeira adicional atribuível à junção demonstrada.
-
-- O leitor monetário consulta `assinaturas_do_colab(so_escala=True)`, cujo retorno antecede o trecho alterado de A1/A6. `app/escala/services/escala_certa.py:42-46`, `app/ponto/services/esmeril_espelho.py:128-132`
-- O TXT continua utilizando a apuração e `classificar_export`. A publicação dos avisos ocorre depois da classificação dos retidos. `app/folha/views.py:203-210`, `app/folha/fora_da_folha.py:218-258`
-- A relavra do Retrato grava `linhas` e `lavrado_em`. O teste que compara hash, conteúdo do TXT e valores do fechamento permanece presente. `app/folha/management/commands/lavrar_retrato_folha.py:77-79`, `app/folha/tests/test_dono_cadastral_do_dia.py:1044-1059`
-
-Igualdade efetiva de minutos, fechamentos e TXT na frota após a junção [nao verificado].
-
-## 5. Resíduos da junção
-
-A documentação dos campos de `medida` corresponde à execução. As importações necessárias aos dois lados estão presentes e utilizadas. `app/ponto/services/esmeril_espelho.py:94-124,202-225`
-
-A busca nos 13 arquivos de x_1 não encontrou marcas de conflito. Os trechos resolvidos estão íntegros. `app/ponto/services/esmeril_espelho.py:97-102,266-302`
-
-## Limites da verificação
-
-A cópia não contém metadados Git. A identidade criptográfica do HEAD, a atribuição individual de todas as alterações aos commits de x_4 e o resultado da suíte integral sobre j1 permanecem [nao verificado]. [nao verificado]
-
-Nenhum arquivo criado, editado ou apagado. Nenhum Django executado e nenhum subagente aberto.
-
-## 19/12 08:56 · sessao c564951fe958 · - · - · origem=Ronald (tmux)
-
-- **B1 real e alcançável:** a dobra recebe `(300,0,0)` e `(90,45,90)`, correspondentes a base, déficit e noturno. Retira 45 do diurno pago e conserva os 90 noturnos creditados. O resultado devido é 345 de HE100, dos quais 90 noturnos. A f14 publica apenas 255, contra 300 na main. O crédito temporário perde sua HE na transferência ao portador aberto. `app/ponto/motor_calculo_v2.py:782-819,2039-2055,2183-2199,3107-3124`.
-- **B3 real e alcançável:** 540 − 58 = 482 trabalhados, 420 − 58 = 362 noturnos, déficit 2. Dobra correta de 480, com 362 noturnos. O oráculo recua 480 minutos trabalhados sobre a geometria original e começa às 22h02, resultando em 360 noturnos. A main teria HE482, split362 e déficit zero pela tolerância histórica. `app/ponto/juiz_batida.py:285-324,758-784`, `app/ponto/motor_calculo_v2.py:414-429,782-819`, `app/ponto/calculador/alimentacao.py:146-158`, `app/ponto/calculador/regras.py:939-955`.
-- B1 e B3 decorrem da composição financeira e da publicação fragmentadas. B2 tem origem independente no produtor do previsto. Os três exigem um contrato coerente de consumo da decisão do juiz. `app/docs/CORTES.md:767`, `app/ponto/juiz_batida.py:1102-1139`.
-- O produtor normal usa `get_motor_cct` por fatia, admite geometria 12x36 com ciclo 6x1, feriado em dobra e régua estrita. A incidência efetiva dos três casos está [nao verificado]. `app/ponto/services/fechamento.py:961-989`, `app/ponto/motor_calculo_v2.py:4093-4104,4139-4151`, `app/core/regua_cct.py:466-479`.
-- A flag decide somente a pausa não batida. Pausas batidas a menor indenizam o déficit exato em ambas as flags, pelo aval que corrige expressamente a invariante (c). `app/docs/LEIS.md:79-81`, `app/docs/PROMPTS.md:3703-3704,3715`.
-- Redesenho condicionado à medida. Os casos abaixo de dez colaboradores, sem exportação errada, devem seguir para lista ao DP, conservando integralmente a valoração histórica da classe retirada. `CLAUDE.md:212-238`, `app/docs/CORTES.md:717`.
-
-**perguntas de lei: 0**. Dobra, destino do déficit, pausa batida e regime noturno têm resposta escrita. `app/docs/PROMPTS.md:2956,3703-3704`, `app/docs/LEIS.md:80,85,120,154`.
-
-_4911 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4913 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
