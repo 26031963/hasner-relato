@@ -1,7 +1,95 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 22:41** · publicado em **18/12/2026 22:41** (UTC-3)
+> Ultima resposta processada: **18/12/2026 22:43** · publicado em **18/12/2026 22:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 22:43 · sessao ce650717d139 · - · - · origem=Ronald (tmux)
+
+## Arquivos a retornar à main
+
+O diff x_6 identifica 24 arquivos de produção. Recomendo reconstruir o corte partindo da main, removendo as alterações dessas famílias:
+
+- `app/chamados/services/competencia_trancada.py:305`, `app/chamados/services/fio.py:874`, `app/chamados/views_cobrar.py:218`.
+- `app/colaboradores/admin.py:21`, `app/colaboradores/services/colaborador.py:152`, `app/colaboradores/services/estrutura.py:19`, `app/colaboradores/services/feriado_do_posto.py:349`, `app/colaboradores/services/vinculo.py:208`, `app/colaboradores/views.py:1518`.
+- `app/escala/services/cadastro_tipo.py:158`, `app/escala/services/escala_auto_executor.py:101`, `app/escala/signals.py:138`, `app/escala/views.py:644`, `app/escala/views_plano_folgas.py:120`.
+- `app/ferias/services.py:299`, `app/ferias/views.py:537`.
+- `app/folha/management/commands/regerar_txt_dominio.py:67`, `app/folha/views.py:135`.
+- `app/ponto/portas/celula.py:118`, `app/ponto/services/ausencia.py:75`, `app/ponto/services/regularizacao.py:89`, `app/ponto/services/veredito_celula.py:260`, `app/ponto/views.py:1282`.
+- `app/ponto/services/fechamento.py:2071`, aproveitando somente a lógica de guarda, os savepoints e os vetos pertinentes ao PRONTO. Se o desenho escolhido exigir sincronização dos registradores de TXT ou tratamento das recusas administrativas, reconstruir apenas esses trechos nos arquivos pertinentes.
+
+Os testes adaptados nomeados pelo relato x_3 que deixam de necessitar das mudanças são: [nao verificado]
+
+- `app/ponto/tests/test_materializar_turnos.py:122`.
+- `app/ponto/tests/test_saida_noturna_c48_sem_banco.py:268`.
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:1037`.
+- `app/chamados/tests/test_e4_backfill_porta_c3.py:465`.
+- `app/chamados/tests/test_e4b_c4v14_memoria.py:88`.
+- `app/escala/tests/test_atomicidade_plano_folgas.py:18`.
+- `app/colaboradores/tests/test_lote3_c5_recusa_e_trava.py:71`.
+
+Outros dublês da infraestrutura introduzida nas voltas são `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:136`, `app/chamados/tests/test_fio_k6_sem_banco.py:29`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:387` e `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:82`. X_2 também identifica dublês do Resolver em `test_resolver_passa_na_frente.py:201`, `test_resolver_f1a.py:64` e `test_resolver_f1a_grade.py:177`. O diff total dos testes frente à main permanece [nao verificado], pois a cópia não contém histórico Git.
+
+Preservar e adaptar os REDs de `app/ponto/tests/test_previsto_zerado_sem_guarda.py:265` ao protocolo mínimo escolhido.
+
+## Os 59 vermelhos restantes
+
+| Quantidade | Classe e causa |
+|---:|---|
+| 6 | `AssertionError` no comando de cura de fase. São recusas pela própria `EntregaNaoTravada`, encapsuladas na mensagem de `app/ponto/management/commands/censo_fase_12x36.py:428-433`. |
+| 19 | `TypeError` dos dublês que não aceitam `com_empresa` ou `para_lavra`. A assinatura dos dublês é `ids`, em `app/ponto/tests/test_cadastro_futuro_sem_banco.py:387` e `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:82`. |
+| 1 | Retomada de marca de feriado. O teste esperava uma propagação concluída e falha na segunda. A primeira também pode sofrer a nova recusa. `app/colaboradores/tests/test_feriado_por_posto.py:512-524`, `app/colaboradores/services/feriado_do_posto.py:369`. |
+| 1 | E2, interposição da atualização de corte antes da trava. A atualização passou a adquirir o Colaborador e viola a própria premissa adversarial. `app/chamados/tests/test_e2_pergunta_so_ao_c6.py:205-220,269`, `app/colaboradores/services/estrutura.py:19-24`. |
+| 6 | Lost-update de ausência. A mudança retirou a aquisição preexistente de Empresa, alterando a ordem exigida e impedindo os ganchos concorrentes dos testes. `app/ponto/services/ausencia.py:75-91`, `app/ponto/tests/test_lost_update_ausencia_c3.py:62,108`, `app/ponto/tests/test_lost_update_ausencia_c5.py:131,177,370`, `app/ponto/tests/test_lost_update_ausencia_c7.py:207`. |
+| 5 | Contrato textual da aprovação em lote alterado. `app/ponto/views.py:1407`, `app/ponto/tests/test_botao_aprovar_le_o_juiz.py:121,134,151,215,247`. |
+| 14 | Ausência de recálculo ou lavratura em setembro, incluindo O140, O85, C42, O280, reversão, LIMBO e quatro testes de PDF. O novo invalidador adquire Colaborador mesmo sem mensal candidato. Isso conserva o dono no `TestCase`, e o recálculo veta o nascimento sem Empresa precedente. A lavratura avulsa de `DiaPago` também passa pelo crivo. `app/escala/signals.py:137-150`, `app/ponto/services/fechamento.py:746,1117-1140,2076-2078`. O280 explicita o veto `ordem_travas` em x_1. |
+| 2 | Ata de ponta sem par e razão de sobra. Mecanismo compatível com o adiamento do cartório quando existe Colaborador sem Empresa. `app/folha/tests/test_causas.py:738-747`, `app/ponto/tests/test_razao_sobra_lavra.py:224-232`, `app/ponto/services/cartorio.py:2422-2447`. Causa específica [nao verificado]. |
+| 2 | Testes novos do app e validação exigem `derivado_em` nulo após commit. O primeiro passou na asserção dentro do atomic, conforme x_7. Já existe recálculo agendado no commit, inclusive na validação. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:268-276,291-305`, `app/chamados/services/validacao.py:819-821`, `app/ponto/services/fechamento.py:2348-2353`. Na resposta do app, Ausencia dispara julgamento, que pode agendar recálculo pela célula. `app/ponto/signals.py:179-183`, `app/ponto/portas/celula.py:1561-1581`. Callback efetivamente executado [nao verificado]. |
+| 1 | B8. A view relê a competência depois da espera e perde a identidade da intenção originalmente carregada. Essa obra tem outra dona. `app/ponto/views.py:1527-1529`, `app/ponto/tests/test_recalculo_apaga_aprovacao.py:343-353`, `app/docs/BACKLOG.md:3346`. |
+| 2 | Diagrama divergente. `app/core/tests/test_selo_diagrama_do_codigo.py:46,98`. |
+
+Voltar a infraestrutura anterior elimina estaticamente as causas introduzidas pelas novas assinaturas, precedências e aquisições de Colaborador. A confirmação de quais testes efetivamente voltam ao verde exige execução do recorte na base e depois no desenho mínimo [nao verificado]. [nao verificado]
+
+## 18/12 22:43 · sessao 426675e254bf · - · - · origem=Ronald (tmux)
+
+## Causa
+
+O registro da trava de Colaborador vive na fila de `on_commit` da conexão. O helper exige Empresa antes do primeiro Colaborador registrado na transação inteira, ainda que seja de outro ato. `app/chamados/services/trava_do_colaborador.py:32-80`, `app/ponto/services/fechamento.py:2409-2420`, `app/folha/export.py:624-665`
+
+A criação da fixture de `EscalaColaborador` dispara o sinal que chama `invalidar_previsto`. Na c15, essa função trava o Colaborador mesmo quando não existe mensal para invalidar. O `TestCase` conserva esse registro em sua transação exterior. Isso explica as duas mensagens de `EntregaNaoTravada` apresentadas. `app/escala/signals.py:136-151`, `app/ponto/services/fechamento.py:2072-2086`
+
+| Porta | Colaborador previamente travado em produção |
+|---|---|
+| `executar_vinculo` | Nenhum chamador identificado. O executor abre seu atomic. Tela, Haiku, lista, chamado e cura de fase chegam por consultas. `app/colaboradores/services/vinculo.py:196-208`, `app/colaboradores/views.py:427-478`, `app/colaboradores/services/troca_pelo_chat.py:64-75`, `app/escala/regua_defesa.py:283-314`, `app/chamados/views.py:482-487`, `app/ponto/management/commands/censo_fase_12x36.py:403-433` |
+| `aplicar_marca` | CLI sem atomic exterior. Cada segmento tem sua própria transação. `app/colaboradores/management/commands/marcar_feriado_do_posto.py:41-77,103-124`, `app/colaboradores/services/feriado_do_posto.py:324-378` |
+| `previa_da_marca` | Executa somente na SOMBRA, em atomic exterior que engloba todos os segmentos. Pode exigir nova Empresa depois do primeiro dono, independentemente de `TestCase`, caso o universo atravesse empresas. A seleção usa o posto do vínculo, e a transferência altera a empresa do cadastro. `app/colaboradores/services/feriado_do_posto.py:209-225,394-430`, `app/colaboradores/views.py:1531-1545` |
+| Plano de folgas | Nenhum anterior identificado. O POST confirmado começa a aquisição em `_travar_correcao`. `app/escala/views_plano_folgas.py:115-125,135-157,183-217` |
+| `marcar_trabalha_em_feriado` | Sim, quando chamado pela marca, mas Empresa já antecede Colaborador. O comando administrativo chama diretamente, sem dono anterior. `app/colaboradores/services/feriado_do_posto.py:369-375`, `app/colaboradores/management/commands/sincronizar_feriado_admin.py:69-73`, `app/colaboradores/services/vinculo.py:916-947` |
+| Posto | Nenhum anterior identificado. Tela e backfill chegam aos serviços com atomic próprio. `app/colaboradores/views.py:929`, `app/colaboradores/management/commands/backfill_municipio_posto.py:93`, `app/colaboradores/services/estrutura.py:65,87-100,120-129` |
+| Transferência | O decorator apenas consulta disputa. A view inicia a aquisição de origem e destino. `salvar_inteiro` recebe dono já travado pela view, com Empresas em precedência. `app/colaboradores/mixins.py:292-313`, `app/chamados/services/disputa_emissao.py:39-47`, `app/colaboradores/views.py:1511-1535`, `app/colaboradores/services/colaborador.py:162` |
+| `aplicar_folga_calendario` | Nenhum anterior identificado. O decorator confere permissão, e o atomic começa nas linhas 642–644. `app/colaboradores/mixins.py:329-346`, `app/escala/views.py:609-644` |
+
+As fixtures confirmam o mecanismo em `app/colaboradores/tests/test_escala_aceite.py:26,28,50`, `app/chamados/tests/test_jv1_feriado_vira_vigia.py:39,56`, `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:45,77`, `app/colaboradores/tests/test_feriado_por_posto.py:52,100`, `app/escala/tests/test_bug136_plano_em_lote_relavra.py:29,47`, `app/escala/tests/test_folga_alcanca_o_dia.py:37,53`, `app/escala/tests/test_folga_aplicar.py:12,32`, `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:27,49` e `app/ponto/tests/test_materializar_turnos.py:50,91,122`.
+
+Ocorrência efetiva em produção [nao verificado].
+
+## Fidelidade
+
+A opção C foi cumprida parcialmente. Os invalidadores usam Colaborador, e a entrega toma Empresa e os donos dos mensais existentes da chave cadastrada. `app/ponto/services/fechamento.py:2077,2117,2446-2457`, `app/folha/views.py:135-138`, `app/folha/management/commands/regerar_txt_dominio.py:67-69`
+
+Restam:
+
+- `com_empresa=True` em vínculo, flag de feriado, dois segmentos da marca, posto, calendário e Plano. `app/colaboradores/services/vinculo.py:208,947`, `app/colaboradores/services/feriado_do_posto.py:349,369`, `app/colaboradores/services/estrutura.py:65`, `app/escala/views.py:644`, `app/escala/views_plano_folgas.py:120-122`.
+- `empresa_ids` na transferência, no save inteiro com intenção de transferir e na reabertura de período com chave cadastrada. `app/colaboradores/views.py:1518-1519`, `app/colaboradores/services/colaborador.py:162`, `app/ponto/services/fechamento.py:1854-1857`.
+- `para_lavra=True` na edição de template e no callback de célula. O helper considera qualquer cobrança viva do dono, enquanto o protocolo já existente da célula restringe a aquisição às cobranças relevantes ao intervalo regenerado. `app/escala/services/cadastro_tipo.py:158`, `app/ponto/portas/celula.py:128,270-285,620-631`, `app/ponto/services/fechamento.py:2401-2412,2434-2442`.
+
+O Plano já adquiria Empresa antes de Colaborador na main, conforme o diff x_6. Esse protocolo deve ser recuperado. As novas exigências de Empresa nas demais portas constituem escolhas técnicas da c15. O PRONTO exige proteger o mensal guardado, permitir REGEN nominal e preservar o hash após edição do vínculo. `app/docs/BACKLOG.md:1533`, `app/docs/LEIS.md:161`, `app/docs/CORTES.md:725`
+
+Duas classes aparentemente diferentes em x_1 são efeitos da mesma exceção:
+
+- O teste da falha na segunda propagação captura `RuntimeError`. `EntregaNaoTravada` herda dessa classe, permitindo que a exceção prematura passe despercebida até a asserção `[False, False]`. `app/colaboradores/tests/test_feriado_por_posto.py:504-524`, `app/folha/export.py:645`.
+- As seis falhas de cura de fase recebem `RECUSADO` porque o comando captura toda exceção do executor e a imprime. `app/ponto/management/commands/censo_fase_12x36.py:426-433`.
+
+A leitura respeitou o caráter somente leitura. Nenhum teste foi executado. [nao verificado]
 
 ## 18/12 22:41 · sessao d78aeabf0ee7 · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
 
@@ -2992,361 +3080,4 @@ Limitar o fecho com aviso para esconder a herança contrariaria o alcance pela c
 
 Os outros 18 já apresentam concordância de dia e HE zero segundo o anexo x_1. O impacto de uma cura geral ou filtro por vão sobre seus predecessores e os 10.019 dias sem leitura do motor está [nao verificado].
 
-## 18/12 22:15 · sessao cd1d67e1783c · UI-SETAS-CLASSE · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 8 | proximo: completar a invalidação das respostas da gaveta diante de qualquer troca de recorte ou escritor | onde: app/templates/core/_drawer_generico.html:12-48
-
-## 1. Conferência do laudo anterior
-
-| Item de s14 | Resultado em s16 | Evidência |
-|---|---|---|
-| Bloqueio 1 — Resposta antiga na gaveta da Folha | **Fechou no cenário original** | `app/templates/core/_drawer_generico.html:30-48,83-89` |
-| Fila 1 — Navegação e recortes parciais | Aberta | `app/templates/ponto/fechamento.html:37-60` |
-| Fila 2 — Visibilidade e sanitização | Aberta | `app/folha/views.py:134-145,348-361,622-626` |
-| Fila 3 — Custo da prévia automática | Aberta | `app/folha/fora_da_folha.py:150-178` |
-| Fila 4 — Fixture sem produtor vivo | Aberta | `app/folha/tests/test_volta_do_fechamento.py:186-193` |
-| Fila 5 — Limites do selo | Aberta, com melhora | `app/folha/tests/test_fechamento_para_folha.py:567-652` |
-| Fila 6 — Competência civil e relógio | Aberta | `app/folha/views.py:93-105` |
-| Fila 7 — Comentário falso | Aberta | `app/templates/folha/retrato_folha.html:26` |
-
-A cura de s15 efetivamente impede que uma abertura superada escreva o fragmento, execute o callback ou entregue o corpo pela promessa. Fechar também invalida a abertura pendente. `app/templates/core/_drawer_generico.html:12-48,83-89`
-
-## 2. PRONTO
-
-| Caminho | Resultado |
-|---|---|
-| Fechamento → atalho Exportar | Preserva o trio selecionado no clique. `app/templates/ponto/fechamento.html:88` |
-| Fechamento → menu Folha | Preserva o mesmo trio. `app/templates/base.html:259,345-356` |
-| Fechamento → Voltar à Folha | Recupera o recorte empacotado na ida. `app/templates/folha/index.html:18-24,44-57` |
-| Fechamento → Voltar a Exportar | Recupera o recorte quando existe envelope de origem. `app/folha/views.py:405-414,738-745` |
-| Retrato → menu Folha | Recupera o recorte inicial ou o selecionado posteriormente. `app/templates/folha/retrato_folha.html:28-50` |
-
-**O clique específico do aval está atendido pelo código.** Uma empresa visível em 11/2026 chega selecionada em ambas as telas, inclusive quando o mês civil é dezembro. `app/folha/views.py:95-105` `app/folha/tests/test_fechamento_para_folha.py:173-207,333-347`
-
-Execução com J.A em produção [nao verificado].
-
-**FILA 1 — Perdas de recorte restantes.**
-
-- Todas as empresas em 11/2026 abre Folha sem empresa, no mês civil. `app/folha/views.py:99-105`
-- Filtrar no Fechamento perde o envelope de volta. Avançar competência conserva o envelope anterior. `app/templates/ponto/fechamento.html:37-60`
-- Abrir pelo menu de contexto do navegador pode utilizar o endereço anterior à troca, pois a atualização ocorre no evento `click`. `app/templates/base.html:345-356`
-- Partir de Todas as empresas e selecionar E mantém o atalho Raio-X ausente até submeter o filtro. `app/templates/ponto/fechamento.html:53-60,89`
-
-## 3. SEMÂNTICA
-
-| Etapa | Escritor ou leitor |
-|---|---|
-| Chegada | `_seletores_folha` resolve o GET e a seleção visível. `app/folha/views.py:88-113` |
-| Formulário | Os seletores recebem o trio resolvido. `app/templates/folha/index.html:95-129` `app/templates/folha/exportar.html:28-49` |
-| Prévia | HTMX envia o trio e `dias_que_seguram` classifica a competência. `app/folha/views.py:348-361` |
-| POST | Os campos do formulário principal ou os ocultos da prévia fornecem o trio. `app/templates/folha/index.html:87-137` `app/folha/views.py:465-475` |
-| TXT | O POST sanitizado alimenta a classificação, a montagem, o nome e o registro do arquivo. `app/folha/views.py:134-158,204-210,260-303` |
-
-Com corte 21, competência 11/2026 significa 21/10–20/11. O valor padrão da chegada continua sendo o mês civil. `app/ponto/janelas.py:22-45` `app/folha/views.py:93-105`
-
-A prévia antiga é removida quando os seletores mudam. Os formulários ficam independentes e o TXT utiliza os parâmetros efetivamente submetidos. O contraexemplo do POST contendo a empresa anterior permanece corrigido. `app/templates/folha/index.html:85-99` `app/templates/folha/exportar.html:23-27` `app/folha/tests/test_fechamento_para_folha.py:361-416`
-
-TXT incorreto efetivamente gerado em produção [nao verificado].
-
-## 4. VISIBILIDADE
-
-| Entrada | Resultado na chegada |
-|---|---|
-| Usuário sem a ação necessária | Redirecionamento ao dashboard. `app/folha/views.py:117-122,480-482` |
-| Empresa inexistente, inativa ou de diagnóstico | Empresa vazia, competência civil. `app/folha/views.py:95-105` `app/colaboradores/queries.py:78-87` |
-| Empresa textual ou ID excessivo | Mesmo fallback. `app/core/sanitiza.py:11-27` |
-| Empresa válida, mês 0 ou 13 | Mês civil. `app/core/sanitiza.py:30-31` |
-| Empresa válida, ano fora de 2000–2100 | Ano civil. `app/core/sanitiza.py:34-35` |
-| Somente empresa válida | Mês e ano civis. `app/folha/views.py:99-105` |
-| Somente mês e ano | Empresa vazia, competência civil. `app/folha/views.py:99-105` |
-
-**FILA 2 — Portas diretas com validações diferentes.**
-
-- A prévia consulta `Empresa.objects.get` e converte mês e ano com `int`. Empresa inativa pode ser consultada e mês 13 pode provocar erro na janela. `app/folha/views.py:348-361` `app/ponto/janelas.py:22-33`
-- O Raio-X entrega o ID bruto ao ORM. `empresa=lixo` pode falhar antes da validação de competência. `app/folha/views.py:622-626`
-- O POST sanitiza competência, mas consulta o gerente geral de empresas. O Retrato também consulta esse gerente. `app/folha/views.py:134-145` `app/folha/views_retrato.py:149-166`
-
-A visibilidade do dropdown é determinada pela atividade e pelo CNPJ. O RBAC verifica ações do usuário. `app/colaboradores/queries.py:78-87` `app/colaboradores/mixins.py:322-331`
-
-O código SaaS configura isolamento por schema. Vazamento entre clientes e aplicação dessa configuração na produção [nao verificado]. `app/config/settings/saas.py:34-95`
-
-## 5. CHEGADA SEM RECORTE
-
-O menu das demais telas conserva o comportamento da main descrito no diff fornecido. Empresa vazia, mês e ano civis, sem prévia automática. `app/templates/base.html:259` `app/folha/views.py:93-105` `app/templates/folha/index.html:97` `app/templates/folha/exportar.html:30`
-
-**FILA 3 — Custo automático.** Uma empresa válida na chegada dispara a classificação de exportação e o detalhamento individual dos dias retidos. `app/folha/views.py:361` `app/folha/fora_da_folha.py:150-178`
-
-A prévia consulta o estado da porta. O disparo da medição e o registro da exportação pertencem ao caminho POST. `app/folha/porta_export.py:1367-1459` `app/folha/views.py:156-158,298-303`
-
-Custo real para J.A [nao verificado].
-
-## 6. CASCAS
-
-- São duas cascas distintas. A autoridade `app_shell` fornece `base_tpl`. As telas Folha, Exportar, Fechamento e Retrato estendem diretamente `base.html`. `app/core/context_processors.py:194-210` `app/templates/folha/index.html:1` `app/templates/folha/exportar.html:1` `app/templates/ponto/fechamento.html:1` `app/templates/folha/retrato_folha.html:1`
-- Os blocos novos do menu ficam vazios nas demais telas administrativas. O ouvinte retorna quando inexiste formulário associado. `app/templates/base.html:259,345-348`
-- O Retrato mantém seu formulário durante as substituições parciais HTMX. O selo exercita trocas sucessivas da empresa e competência. `app/templates/folha/retrato_folha.html:36-55` `app/folha/tests/test_fechamento_para_folha.py:282-331`
-- Voltar pelo navegador pode reconstruir o recorte original da URL. O `pageshow` força recarga em restauração do cache e a URL prevalece sobre a preferência. Permanece na fila 1. `app/static/pwa.js:431` `app/folha/views_retrato.py:155-159`
-
-Smoke de restauração pelo navegador, página inteira inserida por HTMX e WebView [nao verificado].
-
-## 7. RAIO-X
-
-| Caso | Resultado |
-|---|---|
-| Troca em Exportar | Limpa prévia e Raio-X, cancela a resposta pendente. `app/templates/folha/exportar.html:23-27` |
-| Prévia e Raio-X simultâneos | Sincronizações independentes. `app/templates/folha/exportar.html:24,56` |
-| Dois cliques em Exportar | `hx-sync` substitui a requisição anterior. `app/templates/folha/exportar.html:56` |
-| Dois cliques na gaveta | Apenas a abertura vigente escreve. `app/templates/core/_drawer_generico.html:12-48` |
-| Fechar e reabrir com outro recorte | Resposta e erro antigos são descartados. `app/templates/core/_drawer_generico.html:30-48,83-89` |
-| Todas as empresas | Exportar devolve mensagem de seleção e Folha exige empresa. `app/folha/views.py:622-626` `app/templates/folha/index.html:34-38` |
-| Cabeçalho | A razão social passa por `escape` no produtor comum do fragmento. `app/folha/views.py:674-678` |
-
-### BLOQUEIA 1 — Troca de recorte com a gaveta ainda aberta
-
-Contraexemplo deduzido do código.
-
-1. Abrir Raio-X de E, 11/2026. `app/templates/folha/index.html:30-38`
-2. Alcançar pelo teclado o seletor de mês e trocar para outubro. A gaveta utiliza uma sobreposição visual e os campos da página continuam habilitados. `app/templates/core/_drawer_generico.html:3-9,16-22` `app/templates/folha/index.html:91-129`
-3. A troca limpa somente a prévia. A abertura do Raio-X permanece vigente e sua resposta de novembro ainda pode ser escrita. `app/templates/folha/index.html:91-92` `app/templates/core/_drawer_generico.html:30-31`
-
-O contrato de acompanhar toda troca de recorte permanece incompleto nesse caminho. A reprodução pelo teclado em navegador [nao verificado].
-
-## 7b. GAVETA GENÉRICA
-
-### Censo dos chamadores
-
-| Chamador | Efeito da cura |
-|---|---|
-| Folha, Raio-X e Rescisão | Prevalece a última abertura. `app/templates/folha/index.html:16,37-38` |
-| Retrato, Raio-X e ficha | Mesmo comportamento. `app/templates/folha/_retrato_barra.html:74` `app/templates/folha/_retrato_lista.html:61` `app/templates/folha/_retrato_raiox.html:70` |
-| Retrato, editor | O callback ativa o script somente na abertura vigente. `app/templates/folha/_retrato_o_que_fazer.html:79-86` |
-| Atendimento, arquivados e validação em lote | A abertura superada perde o direito de escrever. `app/templates/chamados/meu_atendimento.html:45` `app/templates/chamados/painel_gestao.html:17,435` |
-| Atendimento, Raio-X | O callback instala os eventos das linhas vigentes. `app/templates/chamados/painel_gestao.html:647-660` `app/templates/chamados/partials/_raiox_lente.html:5` |
-| Holerites | As aberturas iniciais passam pela proteção. `app/templates/holerite/_quadrinho_celula.html:17` `app/templates/holerite/historico_lotes.html:7` `app/templates/holerite/lista_dp.html:12` |
-| Ausências e férias | Prevalece a última ficha solicitada. `app/templates/ponto/ausencias.html:229` `app/templates/ferias/lista.html:81` |
-| Benefícios e diagnósticos | Prevalece o último painel solicitado. `app/templates/colaboradores/beneficios_lista.html:86` `app/templates/colaboradores/partials/_ps_linha.html:4` `app/templates/colaboradores/partials/pendencias_disputa.html:10` |
-| Cadastro | O consumidor da promessa verifica `corpo` antes de restaurar o calendário. `app/templates/core/_drawer_generico.html:124-132` |
-| Postos | O callback inicializa o mapa da abertura vigente. `app/templates/colaboradores/postos.html:65-73` |
-
-A restauração de posição pode provocar outra abertura durante o evento `contexto-volta:conteudo`. A verificação posterior ao evento protege o retorno da primeira promessa. `app/templates/core/_posicao_volta.html:144-165` `app/templates/core/_drawer_generico.html:42-43`
-
-Dependência legítima de executar uma resposta superada depois de fechar [nao verificado].
-
-### BLOQUEIA 2 — Escritores concorrentes fora da proteção
-
-Há produtores efetivos capazes de substituir o conteúdo da abertura vigente.
-
-**Contraexemplo em Postos**
-
-1. Abrir posto A e solicitar um vínculo ou desvínculo. `app/templates/colaboradores/postos.html:65,129-136`
-2. Fechar a gaveta e abrir posto B. `app/templates/core/_drawer_generico.html:83-89` `app/templates/colaboradores/postos.html:65`
-3. O POST de A retorna seu painel, e `reinjeta` busca o corpo global e escreve nele. O B pode estar selecionado na lista enquanto o painel exibe A. `app/colaboradores/views.py:693-746` `app/templates/colaboradores/postos.html:63-65,94-101`
-
-**Contraexemplo em Holerites**
-
-O DP inicia a análise de um lote, fecha a gaveta e abre o quadrinho de outra empresa. O POST anterior conserva como alvo `#drawer-geral-corpo`. Seu retorno contém o progresso ou a prévia do lote anterior, podendo substituir o conteúdo sob o título da empresa posterior. Há formulário de publicação com o ID daquele lote. `app/templates/holerite/_lote_drawer.html:17-19` `app/templates/holerite/_quadrinho_celula.html:17` `app/holerite/views.py:1724-1735` `app/templates/holerite/_lote_progresso.html:120-124`
-
-O HTMX local conserva o alvo no contexto da requisição. A identidade criada por s15 é verificada somente dentro da cadeia de `abrirDrawer`. `app/core/tests/vendor/htmx-1.9.10.min.js:1` `app/templates/core/_drawer_generico.html:23-48`
-
-São caminhos preexistentes, com mistura de conteúdo ainda possível após a cura compartilhada. Ocorrência real ou publicação de lote errado [nao verificado].
-
-Outros escritores diretos encontrados:
-
-- Mapas escrevem título e corpo sem trocar a identidade da abertura. `app/templates/chamados/fio_colaborador.html:312-318` `app/templates/chamados/painel_gestao.html:606-612` `app/static/js/geo-colab-map.js:33-44`
-- Buscas internas de arquivados escrevem no corpo global quando recebem resposta. Ativação desses scripts pelo fluxo normal da gaveta [nao verificado]. `app/templates/chamados/partials/_busca_arquivados.html:64-72` `app/templates/chamados/partials/_meus_arquivados.html:45-52`
-
-### FILA 8 — Reinjeção do script e cobertura das duas cascas
-
-Ambas incluem o mesmo partial, portanto recebem a cura. `app/templates/base.html:416` `app/templates/base_app.html:154`
-
-Se o script executar novamente no mesmo documento, reinicializa `aberturaDrawerAtual` e registra ouvintes adicionais. Uma abertura pendente pode ser invalidada pela reinicialização. Dois ouvintes de Escape também podem fechar o lightbox e a gaveta no mesmo gesto. `app/templates/core/_drawer_generico.html:12,90-97,138-140`
-
-Reinserção efetiva preservando a gaveta anterior em produção [nao verificado].
-
-## 8. SELO
-
-O anexo informa **50 testes verdes, RED de s15 com quatro falhas e dez mutantes mortos**, dos quais cinco pertencem à cura da gaveta. `x_3_red_mutantes.txt:1-12` [nao verificado]
-
-Os novos testes mordem pela regra: [nao verificado]
-
-- Identidade do fragmento preservada após resposta atrasada.
-- Ausência de callback e evento da abertura superada.
-- Promessa antiga resolvida com `undefined`.
-- Uma única escrita e sequência correta de processamento na abertura vigente.
-
-`app/folha/tests/test_fechamento_para_folha.py:592-603,635-652`
-
-**FILA 4 — Fixture impossível pelo produtor vivo.** A retenção `nao_aprovado` continua sendo fabricada pelo mock para fazer nascer uma seta. O juiz declara aprovação como consequência da geração e deixou de emitir esse motivo. `app/folha/tests/test_volta_do_fechamento.py:186-193` `app/folha/export.py:879-892,968-972`
-
-**FILA 5 — Limites do selo.** As empresas da fixture são representáveis pelo modelo. Os testes novos entregam fragmentos reais, mas a elegibilidade é fabricada nos testes de prévia, o POST é interceptado e a preferência testada usa chave artificial. `app/colaboradores/models.py:40-44` `app/folha/tests/test_fechamento_para_folha.py:164-207,398-416,567-574`
-
-## 9. CLASSES HISTÓRICAS
-
-**FILA 6 — Competência civil e relógio.** Em 25/12/2026, com corte 21 e somente empresa no GET, a Folha seleciona 12/2026 enquanto `janela_atual` responde 01/2027. O desvio segue registrado no juiz K8. `app/folha/views.py:93-105` `app/ponto/janelas.py:36-45,72-75` `app/core/juizes.py:837`
-
-Permanece também a leitura independente do relógio entre classificação e detalhamento dos dias. `app/folha/fora_da_folha.py:141-152` `app/folha/export.py:1432-1439`
-
-**FILA 7 — Comentário falso.** O Retrato afirma estar fora do menu, embora seja o destino de Fechamento. `app/templates/folha/retrato_folha.html:26` `app/templates/base.html:153`
-
-| Classe histórica | Resultado |
-|---|---|
-| Segundo juiz do seletor | Chegadas consolidadas em `_seletores_folha`. Fila 6. |
-| Derivação paralela | Bloqueios 1 e 2, fila 1. |
-| Relógio fora da borda | Fila 6. |
-| Selo sem mordida | Filas 4 e 5. |
-| Campo com dois significados | Fila 6. |
-| Órfão deixado pela volta | Fila 4. |
-| Comentário falso | Fila 7. |
-
-**Veredito:** o clique do aval e o bloqueio anterior estão corrigidos no código. A gaveta ainda admite divergência por troca de recorte sem fechamento e por escritores concorrentes que escapam à identidade da abertura. `app/templates/folha/index.html:34-38,91-99` `app/templates/core/_drawer_generico.html:12-48` `app/templates/colaboradores/postos.html:94-101`
-
-Identidade Git do hash, execução independente da suíte e efeitos em produção [nao verificado]. [nao verificado]
-
-## 18/12 22:14 · sessao c1f151c4036d · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO e sessao rodar selo integral | onde: bin/disjuntor.py:2930
-
-## 1. Diff por função
-
-| Local | Alteração |
-|---|---|
-| `bin/disjuntor.py:2930` | `_b4_transicao` concentra a observação e a transição de estado sob a mesma trava nas duas portas. Remove somente `b4_para` quando desarmada. |
-| `bin/disjuntor.py:2958` | Recupera a observação e o AVISO quando o estado está indisponível. Confere `gravou` e registra a falha de desarme. |
-| `bin/disjuntor.py:2972` | `b4_decide` utiliza a transição comum e preserva a negativa do Agent com escada armada. |
-| `bin/disjuntor.py:2997` | `b4_stop` utiliza a mesma transição, com a guarda DIFF/apply e a autorização por handoff. |
-| `bin/tests/test_hook_stop_vivo.sh:51` | Confere a existência do hook após a escolha da cópia. |
-| `bin/tests/test_hook_stop_vivo.sh:59` | Exige RC 0 e decisão recém-gravada na trilha temporária. O silêncio exige `ALLOW fila 1 vazia`. |
-| `bin/tests/test_disjuntor.sh:747` | Rearme serial com reset absoluto fixo. |
-| `bin/tests/test_disjuntor.sh:767` | Testemunhas novas de concorrência, indisponibilidade, persistência e ilegibilidade. |
-| `bin/tests/test_disjuntor.sh:1017` | Fotografia adicional dos logs após o controle e testes de execução defeituosa do hook copiado. |
-| `bin/tests/test_disjuntor.sh:2623` | Mutantes adaptados ao redesenho e novas cobranças registradas no inventário. |
-
-O auxiliar `_b4_desarma` foi retirado. A transição usa o escritor existente `_com_estado`. `bin/disjuntor.py:367`, `:2930`.
-
-## 2. RED e cura
-
-Os casos foram executados com `python -B` e `PYTHONDONTWRITEBYTECODE=1`, extraindo as funções do selo candidato e utilizando cópias temporárias dos instrumentos.
-
-**Base:** 11 passaram e quatro falharam.
-
-**Cura:** 15 passaram.
-
-| Caso | RC base | RC cura | Referência |
-|---|---:|---:|---|
-| `escada_rearme_concorrente` | 1 | 0 | `bin/tests/test_disjuntor.sh:767` |
-| `escada_estado_indisponivel` | 1 | 0 | `bin/tests/test_disjuntor.sh:836` |
-| `escada_desarme_sem_gravar` | 1 | 0 | `bin/tests/test_disjuntor.sh:866` |
-| `escada_rearme_ilegivel` | 0 | 0 | `bin/tests/test_disjuntor.sh:914` |
-| `hook_stop_vivo_execucao` | 1 | 0 | `bin/tests/test_disjuntor.sh:1041` |
-| `hook_stop_vivo_isolado` | 0 | 0 | `bin/tests/test_disjuntor.sh:1017` |
-| `escada_rearme` | 0 | 0 | `bin/tests/test_disjuntor.sh:747` |
-| `escada_cota` | 0 | 0 | `bin/tests/test_disjuntor.sh:687` |
-| `escada_estado_sem_disparo` | 0 | 0 | `bin/tests/test_disjuntor.sh:954` |
-| `escada_leitura` | 0 | 0 | `bin/tests/test_disjuntor.sh:975` |
-| `escada_aviso_stop` | 0 | 0 | `bin/tests/test_disjuntor.sh:1003` |
-| `escada_aviso_precisao` | 0 | 0 | `bin/tests/test_disjuntor.sh:1011` |
-| `b4` | 0 | 0 | `bin/tests/test_disjuntor.sh:623` |
-| `b4_sem_freio` | 0 | 0 | `bin/tests/test_disjuntor.sh:1092` |
-| `escada_palavra` | 0 | 0 | `bin/tests/test_disjuntor.sh:673` |
-
-Saídas completas em [base.log](/tmp/tmp.tIZwwEjLUA/c4-prova/base.log) e [cura.log](/tmp/tmp.tIZwwEjLUA/c4-prova/cura.log).
-
-### Diagnósticos do RED
-
-**D2 — concorrência.** A base apresentou:
-
-```text
-Agent: disparo posterior apagado: {'sentinela': 42}
-Stop: disparo posterior apagado: {'sentinela': 42}
-```
-
-A sincronização utiliza eventos de leitura, contenção da trava e conclusão do Stop concorrente. `bin/tests/test_disjuntor.sh:767`.
-
-**D3 — estado indisponível e persistência.** A base apresentou:
-
-```text
-trava/80: Agent nao passou com AVISO novo [nao verificado]
-trava/ilegivel: Agent nao passou com AVISO novo [nao verificado]
-ilegivel/80: Agent nao passou com AVISO novo [nao verificado]
-ilegivel/ilegivel: Agent nao passou com AVISO novo [nao verificado]
-Agent: confirmacao da falha de desarme ausente
-Stop: confirmacao da falha de desarme ausente
-```
-
-A falha de persistência foi reproduzida por `PermissionError` injetado no `os.replace` do estado. A testemunha verifica os bytes conservados no disco, a linha de diagnóstico, a tentativa seguinte e a exigência de novo handoff. `bin/tests/test_disjuntor.sh:836`, `:866`.
-
-**D4 — RED já verde na base.** As cinco formas de ilegibilidade, partindo de disparo atendido, passaram também na base. A testemunha foi mantida e derruba os mutantes que condicionam o desarme à medida legível ou apagam as demais chaves. `bin/tests/test_disjuntor.sh:914`.
-
-**D5 — execução do selo.** A base aceitou os quatro hooks defeituosos com RC 0. Saída na cura:
-
-```text
-ausente: selo vermelho (rc=1)
-rc: selo vermelho (rc=1)
-sem_decisao: selo vermelho (rc=1)
-raiz_errada: selo vermelho (rc=1)
-CASO hook_stop_vivo_execucao rc=0
-```
-
-O controle com hook que efetivamente decide também passou. A testemunha de isolamento passou na base e na cura. `bin/tests/test_disjuntor.sh:1017`, `:1041`.
-
-## 3. Mutantes executados
-
-**37 mutantes, 37 casos vermelhos**, com âncoras encontradas e código mutado sintaticamente válido. [mutantes.log](/tmp/tmp.tIZwwEjLUA/c4-prova/mutantes.log).
-
-| Mutante e regra retirada | Caso que falhou | RC | Declaração |
-|---|---|---:|---|
-| `escada-observa-fora-trava` — observa antes da trava | `escada_rearme_concorrente` | 1 | `bin/tests/test_disjuntor.sh:2643` |
-| `escada-stop-desarma-medida-velha` — remove pela observação anterior | `escada_rearme_concorrente` | 1 | `bin/tests/test_disjuntor.sh:2650` |
-| `escada-aviso-apos-estado` — posterga AVISO para após operação falível | `escada_estado_indisponivel` | 1 | `bin/tests/test_disjuntor.sh:2658` |
-| `escada-descarte-gravou` — descarta confirmação da gravação | `escada_desarme_sem_gravar` | 1 | `bin/tests/test_disjuntor.sh:2670` |
-| `escada-so-desarma-legivel` — conserva disparo com cota ilegível | `escada_rearme_ilegivel` | 1 | `bin/tests/test_disjuntor.sh:2671` |
-| `escada-apaga-estado` — substitui `pop` por `clear` | `escada_rearme_ilegivel` | 1 | `bin/tests/test_disjuntor.sh:2672` |
-| `escada-cota-limiar-estrito` — troca `>=` por `>` | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2627` |
-| `escada-cota-igual` — troca `>=` por `==` | `escada_cota` | 20 | `bin/tests/test_disjuntor.sh:2632` |
-| `hook-stop-vivo-sem-rc` — descarta RC do hook | `hook_stop_vivo_execucao` | 1 | `bin/tests/test_disjuntor.sh:2677` |
-| `hook-stop-vivo-sem-trilha` — dispensa decisão na trilha | `hook_stop_vivo_execucao` | 1 | `bin/tests/test_disjuntor.sh:2678` |
-| `hook-stop-vivo-raiz-sem-base` — usa raiz julgada na fase sem base | `hook_stop_vivo_isolado` | 5 | `bin/tests/test_disjuntor.sh:2679` |
-| `hook-stop-vivo-copia-inexistente` — aponta para hook ausente | `hook_stop_vivo_isolado` | 5 | `bin/tests/test_disjuntor.sh:2676` |
-| `escada-stop-sem-guarda` — retira proteção DIFF/apply | `escada_cota` | 22 | `bin/tests/test_disjuntor.sh:2623` |
-| `escada-cota-limiar-99` — sobe limiar para 99 | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2626` |
-| `escada-cota-ilegivel-arma` — arma com medida ilegível | `escada_cota` | 14 | `bin/tests/test_disjuntor.sh:2628` |
-| `escada-cota-sem-ramo` — retira acionamento por cota | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2631` |
-| `escada-rearme-agent` — retira desarme do Agent | `escada_rearme` | 4 | `bin/tests/test_disjuntor.sh:2633` |
-| `escada-rearme-stop` — retira desarme do Stop | `escada_rearme` | 8 | `bin/tests/test_disjuntor.sh:2634` |
-| `escada-estado-regrava` — força gravação desnecessária | `escada_estado_sem_disparo` | 1 | `bin/tests/test_disjuntor.sh:2635` |
-| `escada-cota-rele-agent` — relê medida no Agent | `escada_leitura` | 1 | `bin/tests/test_disjuntor.sh:2636` |
-| `escada-cota-rele-stop` — relê medida no Stop | `escada_leitura` | 1 | `bin/tests/test_disjuntor.sh:2637` |
-| `escada-stop-aviso-calado` — retira AVISO do Stop | `escada_aviso_stop` | 2 | `bin/tests/test_disjuntor.sh:2642` |
-| `escada-aviso-arredonda` — arredonda a medida | `escada_aviso_precisao` | 2 | `bin/tests/test_disjuntor.sh:2673` |
-| `hook-stop-vivo-sem-raiz` — retira raiz temporária | `hook_stop_vivo_isolado` | 1 | `bin/tests/test_disjuntor.sh:2674` |
-| `hook-stop-vivo-base-escapa` — dispensa cópia na ausência da base | `hook_stop_vivo_isolado` | 6 | `bin/tests/test_disjuntor.sh:2675` |
-| `escada-sem-palavra` — retira gatilho pela palavra | `escada_palavra` | 2 | `bin/tests/test_disjuntor.sh:2680` |
-| `escada-qualquer-lugar` — aceita palavra em qualquer posição | `escada_palavra` | 5 | `bin/tests/test_disjuntor.sh:2681` |
-| `escada-le-harness` — aceita mensagem do harness | `escada_palavra` | 3 | `bin/tests/test_disjuntor.sh:2682` |
-| `escada-le-tool-result` — aceita resultado de ferramenta | `escada_palavra` | 3 | `bin/tests/test_disjuntor.sh:2683` |
-| `freio-religado-agent` — volta freio gradual do Agent | `b4_sem_freio` | 1 | `bin/tests/test_disjuntor.sh:2594` |
-| `freio-religado-codex` — volta freio do Codex | `b4_sem_freio` | 5 | `bin/tests/test_disjuntor.sh:2597` |
-| `freio-religado-estado` — volta indicação de freio | `b4_sem_freio` | 11 | `bin/tests/test_disjuntor.sh:2600` |
-| `b4-aviso-calado` — suprime AVISO numérico | `b4_sem_freio` | 2 | `bin/tests/test_disjuntor.sh:2601` |
-| `P5-diff-cala-tudo` — suspende também negativa B4 | `b4` | 23 | `bin/tests/test_disjuntor.sh:2869` |
-| `P6-nan-na-cota` — aceita NaN no leitor | `b4` | 5 | `bin/tests/test_disjuntor.sh:2872` |
-| `P6-nan-na-statusline` — aceita NaN no produtor | `b4` | 16 | `bin/tests/test_disjuntor.sh:2873` |
-| `P7-tipo-solto` — dispensa validação do payload | `b4` | 18 | `bin/tests/test_disjuntor.sh:2874` |
-
-## 4. Limite aceito em D3
-
-**Se a gravação falhar e nenhuma nova observação desarmada ocorrer antes do retorno a 98%, a autorização antiga ainda vale.** A falha fica registrada na trilha e a próxima observação desarmada tenta remover novamente o disparo. `bin/disjuntor.py:2959`, `:2967`, `:3006`.
-
-## 5. Conferência final
-
-- LEI-AKITA: origem `escada`, testemunha `ler_cota_e_reset`, portas `b4_decide` e `b4_stop`. Juízes novos: 0. `bin/disjuntor.py:2820`, `:2913`, `:2972`, `:2997`.
-- Inventário de casos, controles e mutantes conferido, sem nomes ausentes ou duplicados. `bin/tests/test_disjuntor.sh:2982`.
-- `bash -n` e `git diff --check` passaram. O diff contém os três arquivos autorizados.
-- `find` em `bin/` e `app/` retornou vazio para `__pycache__`.
-- Cópia sem commit. [nao verificado]
-
-**Pendências:** selo integral, execução da fila integral de controles e mutantes, certificação pelo Code, opus final e APROVA-DIFF [nao verificado]. B5 permanece para após o pouso da LIMPEZA-3-ORIGEM, conforme D6 do brief. [nao verificado]
-
-A ocorrência dos cenários em produção permanece [nao verificado].
-
-_4589 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4591 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
