@@ -1,7 +1,245 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 22:37** · publicado em **18/12/2026 22:37** (UTC-3)
+> Ultima resposta processada: **18/12/2026 22:41** · publicado em **18/12/2026 22:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 22:41 · sessao d78aeabf0ee7 · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO e sessao rodar selo integral | onde: bin/disjuntor.py:2938
+
+# r.md — ESCADA-PELA-COTA-1312-1825 c5
+
+## 1. Diff por função
+
+- `_b4_transicao` — obtém o instante da observação sob a trava e usa a mesma leitura de relógio para a validade da cota, o AVISO e o disparo. `bin/disjuntor.py:2937`
+- `b4_stop` — grava em `desde` o instante recebido da observação. Preserva a comparação inclusiva com o mtime do handoff. `bin/disjuntor.py:3009`
+- `b4_decide` — utiliza a transição com o relógio da observação. `bin/disjuntor.py:2974`
+- `b3_atomico` — **escolha D2(b)**. A leitura do transcript e da cota alongaria a posse do B3 se fosse incorporada à sua transição. O selo exige uma posse para o B3 e comprova, mediante instrumentação dos acessos ao estado, que a posse do B4 consulta e modifica exclusivamente `b4_para`. `bin/disjuntor.py:2050`, `bin/disjuntor.py:2937`, `bin/tests/test_disjuntor.sh:1528`
+- B7 — limite declarado na docstring conforme D3. `bin/disjuntor.py:2933`
+- D4 — limiar inclusivo de 98%, palavra prioritária e tratamento de ilegibilidade preservados. `bin/disjuntor.py:2913`
+
+## 2. RED na base
+
+**D1 — `escada_instante_disparo`**, `bin/tests/test_disjuntor.sh:837`.
+
+```text
+escada_instante_disparo: desde-T0=0 handoff anterior=libera handoff novo=libera
+AssertionError
+escada_instante_disparo: rc=1
+```
+
+A ordenação é feita por `flock` real e eventos. O teste controla o relógio com `patch.object(D.time, 'time', ...)`, avançando de T0 até T4. O instante T0 continua sendo passado pela borda. `bin/tests/test_disjuntor.sh:850`, `bin/tests/test_disjuntor.sh:864`, `bin/tests/test_disjuntor.sh:869`
+
+**D2 — `b3_atomico` original**, executado antes da alteração do selo. `bin/tests/test_disjuntor.sh:1499`
+
+```text
+b3_atomico stop: recado=[] travas=1 leituras_dentro=[True, True]
+b3_atomico pretool: neg=None travas=2 leituras_dentro=[True, True]
+b3_atomico restat: aberturas=6 paradas=['OBRA-C', 'OBRA-F', 'OBRA-G']
+b3_atomico falhas: [2]
+b3_atomico: rc=2
+```
+
+## 3. Cura
+
+```text
+escada_instante_disparo: desde-T0=3 handoff anterior=lembrete handoff novo=libera
+escada_instante_disparo: rc=0
+
+b3_atomico stop: recado=[] travas=1 leituras_dentro=[True, True]
+b3_atomico pretool: neg=None travas_b3=1 leituras_dentro=[True, True] travas_b4=1 chaves_b4=['b4_para'] liberou=True
+b3_atomico restat: aberturas=6 paradas=['OBRA-C', 'OBRA-F', 'OBRA-G']
+b3_atomico falhas: []
+b3_atomico: rc=0
+```
+
+Resultados dos casos selecionados, executados com Python `-B` e `PYTHONDONTWRITEBYTECODE=1`.
+
+| Caso | Base | Cura | Testemunha |
+|---|---:|---:|---|
+| `escada_instante_disparo` | 1 | 0 | `bin/tests/test_disjuntor.sh:837` |
+| `b3_atomico` original | 2 | — | `bin/tests/test_disjuntor.sh:1499` |
+| `b3_atomico` ajustado | 0 | 0 | `bin/tests/test_disjuntor.sh:1581` |
+| `escada_rearme_concorrente` | 0 | 0 | `bin/tests/test_disjuntor.sh:767` |
+| `escada_estado_indisponivel` | 0 | 0 | `bin/tests/test_disjuntor.sh:900` |
+| `escada_desarme_sem_gravar` | 0 | 0 | `bin/tests/test_disjuntor.sh:930` |
+| `escada_rearme_ilegivel` | 0 | 0 | `bin/tests/test_disjuntor.sh:981` |
+
+O verde do `b3_atomico` ajustado na base decorre da escolha D2(b). A mordida contra a divisão do B3 foi conferida pelos mutantes abaixo. `bin/tests/test_disjuntor.sh:2956`
+
+## 4. Mutantes da volta
+
+**`escada-desde-entrada`** — `escada_instante_disparo`, rc=1. Gravou T0 e liberou o handoff anterior. `bin/tests/test_disjuntor.sh:2736`
+
+```diff
+- b4p = est['b4_para'] = {'desde': instante}
++ b4p = est['b4_para'] = {'desde': agora}
+```
+
+**`escada-desde-antes-da-trava`** — `escada_instante_disparo`, rc=1. Gravou T0 e liberou o handoff anterior. `bin/tests/test_disjuntor.sh:2737`
+
+```diff
++ agora = time.time()
+  def observar():
+-     agora = time.time()
+```
+
+**`escada-handoff-antigo`** — `escada_instante_disparo`, rc=1. Gravou T3 corretamente, porém liberou o handoff de T1. `bin/tests/test_disjuntor.sh:2740`
+
+```diff
+- and handoff_mtime >= b4p['desde']:
++ and True:
+```
+
+**`B3-topo-em-outra-trava`** — `b3_atomico`, rc=1, casos 1 e 2 vermelhos. Duas posses do B3, ambas com leituras internas. `bin/tests/test_disjuntor.sh:2960`
+
+```diff
+@@ _fn(est)
+- topo, mt = _topo_consistente()
+  _le_transcripts()
+
+@@ decide_b3
+  gravou = []
++ topo, mt = _com_estado(lambda est: _topo_consistente(), raiz)
+  out = _com_estado(_fn, raiz, gravou, _anuncia)
+```
+
+**`B3-topo-fora-da-trava`** — `b3_atomico`, rc=1, casos 1 e 2 vermelhos. `leituras_dentro=[False, True]`. `bin/tests/test_disjuntor.sh:2930`
+
+```diff
++ topo, mt = _topo_consistente()
+  def _fn(est):
+      ...
+-     topo, mt = _topo_consistente()
+```
+
+**`escada-le-b3`** — `b3_atomico`, rc=2. A instrumentação registrou `['b3', 'b4_para']`. `bin/tests/test_disjuntor.sh:2741`
+
+```diff
+  e, _, _ = observacao
++ est.get('b3')
+  return stop is not None if e else 'b4_para' in est
+```
+
+**`escada-muda-b3`** — `b3_atomico`, rc=2. A instrumentação registrou `['b3_limiar', 'b4_para']`. `bin/tests/test_disjuntor.sh:2745`
+
+```diff
++ est['b3_limiar'] = 99
+  est.pop('b4_para', None)
+```
+
+## 5. Mutantes anteriores reconferidos
+
+**`B3-duas-travas`** — `b3_atomico`, rc=1, casos 1 e 2. `bin/tests/test_disjuntor.sh:2956`
+
+```diff
+  gravou = []
++ _com_estado(lambda e: None, raiz)
+  out = _com_estado(_fn, raiz, gravou, _anuncia)
+```
+
+**`B3-sem-mtime`** — `b3_atomico`, rc=5. `bin/tests/test_disjuntor.sh:2898`
+
+```diff
+- if mt < float(r.get('disparado_em') or 0):
++ if False:
+```
+
+**`B3-mtime-estrito`** — `b3_atomico`, rc=4. `bin/tests/test_disjuntor.sh:2899`
+
+```diff
+- if mt < float(r.get('disparado_em') or 0):
++ if mt <= float(r.get('disparado_em') or 0):
+```
+
+**`B3-observacao-sem-restat`** — `b3_atomico`, rc=6. `bin/tests/test_disjuntor.sh:2928`
+
+```diff
+- if chave(s1) != chave(s2) or d1 != d2:
++ if d1 != d2:
+```
+
+**`escada-observa-fora-trava`** — `escada_rearme_concorrente`, rc=1. `bin/tests/test_disjuntor.sh:2757`
+
+```diff
+  nonlocal observacao
+- observacao = observar()
++ if observacao is None:
++     observacao = observar()
+
+@@
++ observacao = observar()
+  try:
+      resultado = _com_estado(transita, raiz, gravou=gravou, se=se)
+```
+
+**`escada-stop-desarma-medida-velha`** — `escada_rearme_concorrente`, rc=1. `bin/tests/test_disjuntor.sh:2764`
+
+```diff
++ if stop is not None:
++     observacao = observar()
++     if not observacao[0]:
++         _com_estado(lambda est: est.pop('b4_para', None), raiz,
++                     se=lambda est: 'b4_para' in est)
++         return None, None
+  try:
+      resultado = _com_estado(transita, raiz, gravou=gravou, se=se)
+```
+
+**`escada-aviso-apos-estado`** — `escada_estado_indisponivel`, rc=1. Âncora atualizada para a observação com três valores. `bin/tests/test_disjuntor.sh:2772`
+
+```diff
+@@ observar()
+- if not e:
+-     if stop is None:
+-         _b4_so_aviso(agora, medida, raiz)
+-     elif medida is None:
+-         _b4_so_aviso(agora, medida, raiz, porta='Stop')
+  return e, medida, agora
+
+@@ transicao normal
+  resultado = _com_estado(transita, raiz, gravou=gravou, se=se)
++ e, medida, agora = observacao
++ if not e:
++     if stop is None:
++         _b4_so_aviso(agora, medida, raiz)
++     elif medida is None:
++         _b4_so_aviso(agora, medida, raiz, porta='Stop')
+```
+
+**`escada-descarte-gravou`** — `escada_desarme_sem_gravar`, rc=1. `bin/tests/test_disjuntor.sh:2784`
+
+```diff
+- if not e and gravou == [False]:
++ if False:
+```
+
+**`escada-so-desarma-legivel`** — `escada_rearme_ilegivel`, rc=1. `bin/tests/test_disjuntor.sh:2785`
+
+```diff
+- return stop is not None if e else 'b4_para' in est
++ return stop is not None if e else observacao[1] is not None and 'b4_para' in est
+```
+
+**`escada-apaga-estado`** — `escada_rearme_ilegivel`, rc=1. `bin/tests/test_disjuntor.sh:2786`
+
+```diff
+- est.pop('b4_para', None)
++ est.clear()
+```
+
+## 6. Fecho
+
+- **17 mutantes executados.** Todos produziram RC vermelho pelo caso correspondente. Declarações em `bin/tests/test_disjuntor.sh:2736` e `bin/tests/test_disjuntor.sh:2898`.
+- Inventário conferido estaticamente. 370 nomes, sendo 63 casos, 60 controles, 242 mutantes e 5 preparos. `bin/tests/test_disjuntor.sh:3098`
+- `bash -n` e `git diff --check` passaram. O `find ../bin ../app -type d -name __pycache__` retornou vazio.
+- Alterações limitadas a `bin/disjuntor.py:2930` e `bin/tests/test_disjuntor.sh:767`. Sem commit.
+
+**LEI-AKITA** — origem `_b4_transicao`, testemunha `ler_cota_e_reset`, leitores `b4_decide` e `b4_stop`, juízes novos=0. `bin/disjuntor.py:2820`, `bin/disjuntor.py:2930`, `bin/disjuntor.py:2974`, `bin/disjuntor.py:3000`
+
+**Pendente:** execução do restante do selo, certificação pelo Code, opus verificador e APROVA-DIFF. [nao verificado]
+
+perguntas de lei: 0
 
 ## 18/12 22:37 · sessao 3cd5a4d6601c · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
 
@@ -3111,428 +3349,4 @@ O controle com hook que efetivamente decide também passou. A testemunha de isol
 
 A ocorrência dos cenários em produção permanece [nao verificado].
 
-## 18/12 22:13 · sessao efbae5ae4609 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: vermelho | bloqueia 1 | proximo: medir o impacto e corrigir a alimentação do juiz histórico | onde: app/ponto/turnos.py:1950
-
-A cópia contém a B3 descrita no anexo. A confirmação criptográfica do HEAD está [nao verificado], pois a cópia não contém `.git`.
-
-## 1. Causa
-
-**Hipótese confirmada, com um segundo defeito no consumo do mapa.**
-
-O caminho completo é:
-
-| Sítio | Comportamento |
-|---|---|
-| `app/ponto/turnos.py:1864` | `turnos_do_colab` consulta o histórico. |
-| `app/ponto/turnos.py:3222` | O carregador fornece `marcos_dna_periodo`. |
-| `app/escala/utils.py:85` | O mapa contém exclusivamente dias com DNA e marcos preenchidos. |
-| `app/ponto/turnos.py:1926` | O dono de cada dia é consultado corretamente. |
-| `app/ponto/turnos.py:1898` | Os marcos de reserva saem dos atributos crus do template, via `marcos_do_template`. |
-| `app/ponto/turnos.py:1950` | O segmento entrega esses marcos e o mapa ao pareador. |
-| `app/ponto/turnos.py:1218` | `_ivm_de` procura a pausa pela data civil da batida. |
-
-No sábado do teste, o template declara 09–18, pausa 12–13. A S12:01 está a um minuto da pausa e a 181 minutos da borda mais próxima do template. O pareador a consome como interna. O turno permanece aberto e `_completude` contabiliza zero saídas externas, produzindo `incompleto 0<1`. `app/ponto/tests/test_completude_marcos_do_dia.py:25`, `app/ponto/turnos.py:1366`, `app/ponto/management/commands/reconciliar_fantasmas.py:111`.
-
-**Preencher o mapa sozinho é insuficiente.** Mesmo se receber `(08:00, 12:00, None, None)`, `_ivm_de` encontra `_cand` vazio e retorna a pausa crua do template. O empate de distância entre pausa e borda continua favorecendo a pausa. `app/ponto/turnos.py:1218–1224`, `app/ponto/turnos.py:1371`.
-
-## 2. Decisão pela lei viva
-
-**DECIDIDO PELA LEI L-001, L-020 e CLAUDE.md seção 4 — defeito do juiz.**
-
-| Situação | Autoridade |
-|---|---|
-| Dia sem célula | Vínculo dono do dia, consultando os marcos do dia da semana. `app/escala/alimentacao.py:255`, `app/escala/models.py:335`, `app/escala/models.py:1280`. |
-| Célula com marcos | DNA congelado. `app/escala/models.py:1271`. |
-| Célula existente com marcos nulos | A previsão conserva seu contrato de consulta ao template. A pausa declarada para o realizado é vazia. `app/escala/models.py:1282`, `app/escala/models.py:1349`. |
-
-A distinção do terceiro caso é expressa no corte RESPOSTAS-COERENCIA-1.5, que preserva a previsão com pausa do template quando os marcos são nulos. A regra R4 de `intervalo_do_dia` impede descontar do realizado uma pausa que a célula jamais declarou. `app/docs/CORTES.md:555`, `app/escala/models.py:1282–1311`.
-
-### Portas de produção
-
-**Batida apurável sem célula é um estado alcançável.**
-
-- A API consulta o vínculo e registra a batida pela porta comum. `app/api/views_core.py:575`, `app/api/views_core.py:648`.
-- PWA e regularização externa também alimentam essa porta. `app/ponto/services/triagem_batida.py:713`, `app/chamados/services/regularizacao_ext.py:53`.
-- `registrar_batida` cria a batida sem exigir célula. `batidas_apuraveis` seleciona pelo estado de retratação, colaborador e instantes. `app/ponto/registro_batida.py:171–230`, `app/ponto/turnos.py:3017`.
-- O cartório retorna quando falta célula. O núcleo pode materializar o turno independentemente dela. `app/ponto/services/cartorio.py:2415`, `app/ponto/nucleo.py:40`, `app/ponto/nucleo.py:90`.
-- A geração de células tem janela limitada e condições de exclusão. A regeneração também pode encontrar competência lavrada e preservar um buraco. `app/ponto/management/commands/gerar_celulas.py:290`, `app/ponto/portas/celula.py:336`, `app/ponto/portas/celula.py:1460`.
-
-**Célula existente com marcos nulos também é alcançável.** `montar_dna` declara marcos quando `trabalha is True`. Folga e dia indefinido podem produzir DNA com marcos nulos, inclusive pelas portas de geração e edição humana. `app/ponto/management/commands/gerar_celulas.py:73–109`, `app/ponto/portas/celula.py:729`, `app/ponto/portas/celula.py:1465`.
-
-A existência de ocorrências concretas dessas duas classes nas competências 10, 11 e 12 está [nao verificado].
-
-## 3. Quem mais lê e qual o risco
-
-`turnos_do_colab`, `dia_das_batidas`, o julgamento de uma batida reapresentada e a leitura em lote convergem para o mesmo carregador histórico. `app/ponto/turnos.py:1876`, `app/ponto/turnos.py:3051`, `app/ponto/turnos.py:3091`, `app/ponto/turnos.py:3358`.
-
-| Família potencialmente afetada | Leitores |
-|---|---|
-| Núcleo e alertas | `app/ponto/nucleo.py:40`, `app/ponto/signals.py:19`, `app/ponto/management/commands/processar_alertas_turno.py:67` |
-| Faltas e abandono | `app/escala/servico_jornada.py:249`, `app/ponto/management/commands/marcar_abandono_provisorio.py:54` |
-| Chamados e disputas | `app/chamados/juizes.py:464`, `app/chamados/juizes.py:2458`, `app/chamados/services/disputa_emissao.py:783` |
-| Espelho, API, calendário e PDF | `app/ponto/services/espelho.py:483`, `app/api/views.py:1418`, `app/colaboradores/services/calendario.py:355`, `app/relatorios/pdf_espelho.py:252` |
-| Esmeril e diagnóstico de escala | `app/ponto/services/esmeril_espelho.py:107`, `app/ponto/services/esmeril_espelho.py:186`, `app/escala/detector_proposta.py:65`, `app/escala/regua_defesa.py:353` |
-| Fechamento | `app/ponto/services/fechamento.py:603`, `app/ponto/services/fechamento.py:1273`, `app/ponto/services/fechamento.py:1487` |
-
-### Motor e dinheiro
-
-O motor utiliza o mesmo fornecedor `marcos_dna_periodo` e o mesmo pareador por dois caminhos:
-
-- `turnos_via_autoridade`. `app/ponto/motor_calculo_v2.py:501–522`.
-- `MotorBase._turnos_do_juiz`, via `turnos_de_batidas`. `app/ponto/motor_calculo_v2.py:970–998`, `app/ponto/turnos.py:1526`.
-
-Uma alteração restrita à alimentação de `_turnos_do_colab_puro` deixa esses dois caminhos com sua alimentação atual. Uma alteração no fornecedor compartilhado ou no pareador pode modificar períodos e dinheiro. O próprio contrato da 4-tupla documenta esse risco. `app/escala/utils.py:36–39`.
-
-Há também efeito potencial sobre dinheiro pelo fechamento, pelas sobras de turnos e pela materialização de `turnos_abertos`. Este último participa das retenções do export. `app/ponto/services/fechamento.py:603`, `app/ponto/services/fechamento.py:1273`, `app/folha/export.py:945`, `app/folha/export.py:1096`.
-
-O TXT lê os fechamentos gravados. Qualquer diferença efetiva em competência entregue precisa observar L-092 com a emenda L-113, preservando a fotografia anterior e medindo o impacto. `app/folha/export.py:830–849`, `app/docs/LEIS.md:127`, `app/docs/LEIS.md:160`.
-
-Dias, valores, rubricas e competências efetivamente afetados pela cura estão [nao verificado].
-
-## 4. Cura menor na origem
-
-A classe da cura é **alimentar o juiz com a autoridade do dia da jornada**, preservando os estados distintos de existência da célula. `CLAUDE.md:11–21`, `CLAUDE.md:126–132`.
-
-Sítios da cura:
-
-1. `_turnos_do_colab_puro`, em `app/ponto/turnos.py:1922` e `app/ponto/turnos.py:1950`. Completar a alimentação histórica consultando `EC.marcos_do_dia` do vínculo dono quando faltar célula, com DNA soberano quando existir.
-2. `parear_turnos`, em `app/ponto/turnos.py:1218`. Distinguir resposta explícita de ausência de pausa de ausência de informação. Para célula existente com marcos nulos, respeitar `EC.pausas_do_dia`. `app/escala/models.py:1313–1355`.
-3. Os consumidores dos marcos precisam respeitar o dia da jornada durante a travessia da meia-noite. Revisar `_ivm_de`, `_bm_de`, `_vespera` e o teto do fechamento. `app/ponto/turnos.py:1218`, `app/ponto/turnos.py:1226`, `app/ponto/turnos.py:1287`, `app/ponto/turnos.py:1437`, `app/docs/LEIS.md:119`.
-
-A cura necessita preservar os caminhos de intervalo por duração e segundo intervalo, que hoje têm guardas próprias. `app/ponto/turnos.py:1208`, `app/ponto/turnos.py:1954`, `app/escala/models.py:290`.
-
-### Casos adicionais pela regra
-
-| Caso | Resultado exigido | Mutante derrubado |
-|---|---|---|
-| Sábado com DNA congelado 08–12 sem pausa, template 09–18 com pausa 12–13. E08 S12:01. | Um turno fechado, respeitando o DNA. | Sobrescrever DNA pelo template vivo ou recuperar pausa do template quando a pausa do dia é vazia. `app/ponto/turnos.py:1221`. |
-| Célula com `dna.marcos=null`, template e override declarando pausa 12–13. E08 S12:01, sem ata declarando pausa. | Saída externa fecha o turno, sem inventar pausa. | Equiparar célula existente sem marcos a célula ausente. `app/escala/models.py:1349`. |
-| Sexta 23–09, pausa 07–08, sábado com override 08–12 sem pausa. E23 sexta, S07 E08 S09 sábado. | Um turno de sexta, com pausa interna 07–08. | Consultar os marcos de sábado para julgar a continuação da jornada de sexta. `app/ponto/turnos.py:1219`, `app/ponto/turnos.py:1227`, `app/docs/LEIS.md:119`. |
-
-A execução desses três casos e seus mutantes está [nao verificado]. O teste de entrada na madrugada pertencente à véspera já existe em `app/ponto/tests/test_completude_marcos_do_dia.py:70`.
-
-### Destino da B3
-
-**Conservar a B3 na cópia pendente e manter o bloqueio.** O reconciliador consulta o histórico inteiro e emprega a completude como diagnóstico. O núcleo decide o encerramento. `app/ponto/management/commands/reconciliar_fantasmas.py:91`, `app/ponto/management/commands/reconciliar_fantasmas.py:179`, `app/ponto/management/commands/reconciliar_fantasmas.py:224`.
-
-A origem da regressão está fora da lista de arquivos do brief f17. O encaixe técnico proposto é a obra existente MOTOR-LE-O-TURNO, que já possui o assunto do dia do par, como dependência do pouso da B3, sujeito à medida da ENTRADA-DE-OBRA. `app/docs/BACKLOG.md:2132`, `app/docs/BACKLOG.md:2538`.
-
-A obrigação de corrigir a regressão permanece pelo portão de pouso. `CLAUDE.md:162–170`. Reintroduzir o pareamento com marcos fixos de d0 faria retornar o defeito histórico cobrado pelo RED da B3, `app/ponto/tests/test_reconciliar_fantasmas_paridade.py:119`.
-
-## 5. ENTRADA-DE-OBRA
-
-- **Já faz?** A fonte dos marcos por dia já existe. A alimentação histórica perde sua resposta quando falta célula, e o pareador perde a ausência explícita de pausa. `app/escala/models.py:335`, `app/ponto/turnos.py:1898`, `app/ponto/turnos.py:1218`.
-- **Quanto afeta?** [nao verificado]. O placar raspado demonstra uma regressão de teste. Não fornece população afetada em produção. [nao verificado]
-- **Cabe na origem?** Sim, pela alimentação e pelo consumo dos marcos no juiz existente. `app/ponto/turnos.py:1950`, `app/ponto/turnos.py:1218`. Abrir uma fatia adicional depende da medida prevista em `CLAUDE.md:233–238`.
-
-### Sonda somente leitura
-
-A sonda usa as competências das empresas, o universo apurável e o dia atribuído pelo juiz atual. Consulta o histórico inteiro para preservar a vizinhança das jornadas noturnas. `app/ponto/janelas.py:66`, `app/ponto/turnos.py:2992`, `app/ponto/turnos.py:3140`.
-
-Compara duas alimentações experimentais no mesmo pareador:
-
-- `marcos_do_dia` literal, inclusive sua resposta para célula nula.
-- Marcos respeitando também a soberania da célula nula quanto à pausa e à ausência de marcos declarados. `app/escala/models.py:1245`, `app/escala/models.py:1313`.
-
-A alteração experimental ocorre exclusivamente na memória do processo. Ela permite medir a sensibilidade aos marcos e à ausência explícita de pausa. O resultado final da cura, inclusive uma eventual alteração da ancoragem noturna e dos modos de intervalo, continua [nao verificado].
-
-Envelope existente: `bin/sonda_leitura.sh:233–241`. Sonda preparada por leitura, execução [nao verificado].
-
-```python
-import inspect
-from collections import defaultdict
-from copy import copy
-from functools import lru_cache
-from unittest.mock import patch
-
-from django.db import connection, transaction
-
-from colaboradores.models import Colaborador
-from escala.alimentacao import (
-    celulas_do_periodo,
-    escalas_do_periodo_por_colab,
-    vinculo_do_dia,
-)
-from ponto.janelas import janela_fechamento
-from ponto import turnos as juiz
-
-MESES = (10, 11, 12)
-ANO = 2026
-
-# Executa uma variante exclusivamente em memoria do pareador real.
-# app/ponto/turnos.py:1218-1232
-fonte = inspect.getsource(juiz.parear_turnos)
-
-for funcao, fornecedor in (
-    ("_ivm_de", "_sonda_pausas"),
-    ("_bm_de", "_sonda_bordas"),
-):
-    trecho = f"    def {funcao}(b):\n"
-    assert fonte.count(trecho) == 1
-    fonte = fonte.replace(
-        trecho,
-        trecho
-        + "        dia = timezone.localdate(b.timestamp)\n"
-        + f"        if dia in {fornecedor}:\n"
-        + f"            return {fornecedor}[dia]\n",
-    )
-
-codigo_pareador = compile(fonte, "<sonda-pareador>", "exec")
-codigo_corpo = compile(
-    inspect.getsource(juiz._turnos_do_colab_puro),
-    "<sonda-corpo>",
-    "exec",
-)
-
-
-def contrafactual(cid, marcos, pausas):
-    # Isola a alimentacao experimental no corpo historico.
-    contexto = dict(vars(juiz))
-    contexto["_sonda_pausas"] = {
-        dia: [hora for par in pares for hora in par]
-        for dia, pares in pausas.items()
-    }
-    contexto["_sonda_bordas"] = {
-        dia: [hora for hora in m[:2] if hora is not None]
-        for dia, m in marcos.items()
-    }
-
-    exec(codigo_pareador, contexto)
-    pareador = contexto["parear_turnos"]
-
-    def parear_com_marcos(*args, **kwargs):
-        mapa = dict(kwargs.get("marcos_por_dia") or {})
-        mapa.update(marcos)
-        kwargs["marcos_por_dia"] = mapa
-        return pareador(*args, **kwargs)
-
-    contexto["parear_turnos"] = parear_com_marcos
-    exec(codigo_corpo, contexto)
-
-    with patch.object(
-        juiz,
-        "_turnos_do_colab_puro",
-        contexto["_turnos_do_colab_puro"],
-    ):
-        return juiz._carregar_dias_das_batidas(
-            [cid], None, None
-        ).get(cid, ([], {}))
-
-
-def assinatura_por_dia(resposta):
-    turnos, dias = resposta
-    resultado = defaultdict(set)
-
-    # Inclui toda PK apuravel, inclusive marca sem reclamante.
-    # app/ponto/turnos.py:3105
-    for pk, dia in dias.items():
-        resultado[dia].add(("batida", pk))
-
-    for turno in turnos:
-        resultado[turno.data_turno].add((
-            "turno",
-            getattr(turno.entrada, "pk", None),
-            getattr(turno.saida, "pk", None),
-            tuple(b.pk for b in turno.batidas),
-            turno.aberto,
-            turno.cross_meianoite,
-        ))
-
-    return resultado
-
-
-@lru_cache(maxsize=None)
-def janelas(empresa_id):
-    return {
-        mes: janela_fechamento(mes, ANO, empresa_id)
-        for mes in MESES
-    }
-
-
-def mes_do_dia(dia, empresa_id):
-    for mes, (ini, fim) in janelas(empresa_id).items():
-        if ini <= dia <= fim:
-            return mes
-    return None
-
-
-def override_diferente(te, dia):
-    # Consulta a mesma autoridade com e sem HPD,
-    # em copia do objeto, sem save.
-    if not te._override_do_dia(dia):
-        return False
-
-    template = copy(te)
-    template.horarios_por_dia = {}
-
-    return (
-        te.marcos_do_dia(dia),
-        te.pausas_do_dia(dia),
-    ) != (
-        template.marcos_do_dia(dia),
-        template.pausas_do_dia(dia),
-    )
-
-
-contagem = defaultdict(set)
-
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute(
-            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-        )
-
-    ids = (
-        juiz.batidas_apuraveis(None)
-        .order_by()
-        .values_list("colaborador_id", flat=True)
-        .distinct()
-    )
-
-    colaboradores = (
-        Colaborador.objects.filter(pk__in=ids)
-        .order_by("pk")
-        .values_list("pk", "empresa_id")
-    )
-
-    for cid, empresa_id in colaboradores.iterator(chunk_size=100):
-        base = juiz._carregar_dias_das_batidas(
-            [cid], None, None
-        ).get(cid, ([], {}))
-
-        dias_alvo = {
-            dia: mes_do_dia(dia, empresa_id)
-            for dia in set(base[1].values())
-        }
-        dias_alvo = {
-            dia: mes
-            for dia, mes in dias_alvo.items()
-            if mes is not None
-        }
-
-        if not dias_alvo:
-            continue
-
-        ini, fim = min(dias_alvo), max(dias_alvo)
-        celulas = celulas_do_periodo([cid], ini, fim)
-        escalas = escalas_do_periodo_por_colab(
-            [cid],
-            ini,
-            fim,
-            mais=[
-                c.escala_geradora_id
-                for c in celulas.values()
-                if c.escala_geradora_id is not None
-            ],
-        ).get(cid, ())
-
-        candidatos = {}
-        marcos_literais = {}
-        pausas_literais = {}
-        marcos_soberanos = {}
-        pausas_soberanas = {}
-
-        for dia, mes in dias_alvo.items():
-            ec = vinculo_do_dia(
-                cid, dia, escalas, celulas=celulas
-            )
-
-            if ec is None:
-                continue
-
-            if not override_diferente(ec.tipo_escala, dia):
-                continue
-
-            cel = celulas.get((cid, dia))
-
-            if cel is None:
-                classe = "a_sem_celula"
-            elif (cel.dna or {}).get("marcos") is None:
-                classe = "b_marcos_nulos"
-            else:
-                continue
-
-            candidatos[dia] = (mes, classe)
-            contagem[mes, classe, "total"].add((cid, dia))
-
-            m = ec.marcos_do_dia(dia, celulas=celulas)
-            marcos_literais[dia] = m
-
-            pausas_literais[dia] = (
-                ((m[2], m[3]),)
-                if m[2] is not None and m[3] is not None
-                else ()
-            )
-
-            if cel is None:
-                marcos_soberanos[dia] = m
-            else:
-                marcos_soberanos[dia] = (None, None, None, None)
-
-            pausas_soberanas[dia] = ec.pausas_do_dia(
-                dia, celulas=celulas
-            )
-
-        if not candidatos:
-            continue
-
-        antes = assinatura_por_dia(base)
-
-        literal = assinatura_por_dia(
-            contrafactual(cid, marcos_literais, pausas_literais)
-        )
-        soberano = assinatura_por_dia(
-            contrafactual(cid, marcos_soberanos, pausas_soberanas)
-        )
-
-        for dia, (mes, classe) in candidatos.items():
-            if antes[dia] != literal[dia]:
-                contagem[mes, classe, "mudam_marcos_do_dia"].add(
-                    (cid, dia)
-                )
-
-            if antes[dia] != soberano[dia]:
-                contagem[mes, classe, "mudam_celula_soberana"].add(
-                    (cid, dia)
-                )
-
-for mes in MESES:
-    for classe in ("a_sem_celula", "b_marcos_nulos"):
-        print(f"COMP={mes:02d}/{ANO} CLASSE={classe}")
-
-        for medida in (
-            "total",
-            "mudam_marcos_do_dia",
-            "mudam_celula_soberana",
-        ):
-            dias_colab = contagem[mes, classe, medida]
-            pks = sorted({cid for cid, _ in dias_colab})
-
-            print(
-                f"  {medida}"
-                f" dias_colab={len(dias_colab)}"
-                f" colabs={len(pks)}"
-                f" pks={pks}"
-            )
-
-print("FIM")
-```
-
-A medida de mudança considera dia atribuído, composição das batidas, entrada, saída e estado aberto do turno. As intervenções são simultâneas nos dias candidatos de cada colaborador. O deslocamento de minutos e o efeito monetário ainda precisam de medida própria. `app/ponto/turnos.py:43`, `app/docs/CORTES.md:706`.
-
-## 6. Perguntas de lei
-
-**Zero.**
-
-- LEI-AKITA 1 e 2 determinam origem única e consumidores da autoridade. `CLAUDE.md:11–16`.
-- LEI-AKITA 4 determina aplicar a lei existente. `CLAUDE.md:19–21`.
-- L-020 responde pela soberania do DNA. `app/docs/LEIS.md:71`.
-- L-085 responde pelo dia da jornada noturna. `app/docs/LEIS.md:119`.
-- W12X36-HPD responde pela prevalência dos horários por dia. `app/docs/CORTES.md:377`.
-- RESPOSTAS-COERENCIA-1.5 e a regra R4 respondem pela distinção entre previsão e pausa declarada da célula nula. `app/docs/CORTES.md:555`, `app/escala/models.py:1282`.
-
-Resta uma decisão técnica condicionada à medida de impacto. A regra de negócio está escrita. `CLAUDE.md:193–203`, `CLAUDE.md:233–238`.
-
-_4588 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4589 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

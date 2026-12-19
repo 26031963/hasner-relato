@@ -724,6 +724,14 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:34 colhido PISTA-PESO desenho_c4/r.rc (22:33 rc=0): refazer o ciclo de vida do job com o Docker como unica autoridade; saem sete marcas em arquivo, a recuperacao destacada e a drenagem por /proc.
 - 22:34 DECIDIDO PELA LEI 7b PRINCIPIO e LEI-AKITA 1: PISTA-PESO c5 refaz o ciclo de vida sobre a c4 | contestavel. Prova no Docker da VM em logs/PISTA-PESO/construtor_c5/x_8_docker_real.txt.
 - 22:34 DESPACHO PISTA-PESO: c5 -> Codex construtor
+- 22:38 colhido UI-GAVETA-ESCRITOR-UNICO sonda_texto/r.rc (22:37 rc=0): sonda rodada em prod, so leitura (logs/UI-GAVETA-ESCRITOR-UNICO/sonda/saida.txt). Em 90 dias: 5 lotes de holerite publicados e nenhum refeito; 151 atos de posto, 13 colabs em pares da gaveta com menos de 2 min e 1 ato desfeito no mesmo dia. A trilha nao guarda a empresa exibida: erro que ninguem desfez nao aparece.
+- 22:38 DECIDIDO PELA LEI ENTRADA-DE-OBRA (PARADA 3): UI-GAVETA-ESCRITOR-UNICO nao abre (1 candidato, abaixo de 10, sem dinheiro exportado) | contestavel. O caso segue aberto no codigo; a cura da gaveta esta pronta em 0855ae502.
+- 22:38 colhido BO-ROTULO-TERCEIRO-VOCABULARIO construtor_f4i/r.rc (22:37 rc=0): as 3 causas dos 13 vermelhos, commit 58d852b05 na copia; recorte e volta no ar, verdes abrem verificador e inteira.
+- 22:38 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: verificacao da f4i -> Codex verificador
+- 22:39 colhido PREVISTO-ZERADO-SEM-GUARDA volta_c15/r.rc (22:38 rc=1): 215 falhas, 156 por EntregaNaoTravada; a c14 teve 262 e 194. 14 testes cairam nas duas voltas: LACO (PARADA 3 (c)), sem construtor ate a decisao.
+- 22:39 DESPACHO PREVISTO-ZERADO-SEM-GUARDA: decisao do LACO, com corte minimo entre as opcoes -> Codex leitura
+- 22:42 colhido ESCADA-PELA-COTA-1312-1825 construtor_c5/r.rc (22:41 rc=0): o disparo data da observacao sob a trava; 17 mutantes mortos pelo relato do construtor; commit 7dea1a88f na copia, selo integral no ar.
+- 22:42 DESPACHO ESCADA-PELA-COTA-1312-1825: verificacao da c5 -> Codex verificador
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
