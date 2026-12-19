@@ -1,9 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:42** · publicado em **18/12/2026 21:42** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:44** · publicado em **18/12/2026 21:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 18/12 21:42 · sessao 65cefe9aa230 · - · - · origem=Ronald (tmux)
+## 18/12 21:44 · sessao 7bf6d47000be · - · - · origem=Ronald (tmux)
+
+A fatia 2 exige `!` do Ronald para modificar o motor. A decisão deve sair dos dois ramos financeiros atuais e ser lida uma vez da resposta do juiz existente.
+
+- **Transporte:** `app/ponto/motor_calculo_v2.py:625-769` já lê o juiz, mas transporta somente bordas e pausas com batidas. Preservar timestamps reais, origem cadastral e resposta financeira. O cálculo recebe a geometria em `:2741-2744`.
+- **Julgamento duplicado:** substituir `:3068-3093` e `:3530-3550` pela leitura compartilhada. Preservar a escrita de base HE em `:1976-1994`, o carimbo em `:2087-2095` e a classificação do feriado em `:1995-2016`.
+- **Noturno:** `:1089-1125` precisa ler o desconto noturno escalar determinável. Atualmente uma pausa sem segmentos conserva o noturno bruto. Jornada 22–05 com duração pré-assinalada de 60 minutos deve resultar em T360, I0, N360 de relógio. O fator legal é o existente. Em jornadas parcialmente noturnas, o desconto exato depende da localização desconhecida.
+- **HE:** `:2018-2055` evita duplicar indenização e HE. Preservar `:3148-3166`, `:3577-3590`, `:3679-3701`. O relógio e a base HE são distintos na presença da cauda.
+- **Exclusões:** L-084 julga ambas as pontas acima de 180 minutos em `:2183-2201`. Preservar a fatia 1, a composição da jornada aberta em `:2796-2857` e o Partido em `:3198-3209,3257-3297`. Plantão e 12x36ComEscala reutilizam o ramo 12x36 em `:3831-3834,3845-3846`.
+
+**Leitores adicionais:** `app/ponto/calculador/alimentacao.py:35-42,143-177,600-608` quebra períodos pelos segmentos. Sem localização temporal da pausa, conserva segmentos brutos e acusa divergência do desconto. `app/ponto/calculador/periodo.py:748-780` refaz T/I/N. `app/ponto/calculador/regras.py:66-88,389-440,925-940` mede noturno e splits. A lavra do oráculo existe em `app/ponto/services/fechamento.py:1505-1546`. A sonda dada projeta exclusivamente a versão motor. O impacto no oráculo está [nao verificado].
+
+**Mutantes existentes:** `app/ponto/tests/test_noturno_sitio_unico.py:107,114,130,187,192,196`, `app/ponto/tests/test_o272_intra_fora_da_janela.py:85,105`, `app/ponto/tests/test_he_intra_dobrada.py:77,88,95`. A expectativa legada de tolerância de um minuto em `app/ponto/tests/test_intra_tolerancia.py:34` deve ser revista no escopo da L-031. Execução [nao verificado].
+
+Nenhum arquivo alterado.
+
+## 18/12 21:43 · sessao 40dfed7f4e39 · - · - · origem=Ronald (tmux)
+
+- A cópia documental diverge de x₃. `CORTES.md:767` está [nao verificado], pois o arquivo termina na linha 715. Os cortes pertinentes estão em `app/docs/CORTES.md:449,708`.
+- **Fatia 2:** ! vigente no escopo da obra, com origem única, cadastro existente, sem juiz novo, sem data civil como substituto e sem ampliação do escopo. `app/docs/PROMPTS.md:3700,3715`; `app/docs/BACKLOG.md:2903`; `CLAUDE.md:119,189-192`.
+- **Gabarito:** L-031 estabelece devido cadastrado, déficit exato e independência da flag na pausa batida a menor. SDF exige cadastro reconhecido. L-032 define dedução da pausa. A ausência de batida até 4h sem horário cadastrado conserva a jornada integral. Uma ponta sem validação indeniza, com pergunta aberta. `app/docs/LEIS.md:79-83,85-86`; `app/docs/CORTES.md:449,708`; `app/docs/PROMPTS.md:3718`.
+- **Lacuna a:** regra parcial em L-031/L-032/L-097/L-131, sem composição escrita do crédito em jornada aberta. x₂ mede 3 dias/2 colabs em 10, 4/2 em 11, 0/0 em 12. Censo da frota restante [nao verificado]. `app/docs/LEIS.md:79-82,117,154`.
+- **Lacuna b:** L-032 determina dedução, L-097 distingue cauda, porém a distribuição de pausa sem horário entre base e cauda permanece em aberto. Nenhuma pendência `DURACAO_SEM_DISTRIBUICAO_BASE_HE` publicada em x₂. Contagem na frota x₁ [nao verificado]. `app/docs/LEIS.md:82,117`; `app/docs/CORTES.md:708`.
+- **Lacuna c:** L-131 responde ao último vão entre períodos, com exemplo 0/0/30. Não atribui déficit de pausa interna ao próprio período fundido. Nenhuma pendência `DESTINO_DEFICIT_PAUSA_INTERNA` publicada em x₂. Contagem na frota x₁ [nao verificado]. `app/docs/LEIS.md:154`; `app/docs/PROMPTS.md:3783,3804`.
+- **MENOS-E-MAIS:** a lista DP cabe se a incidência integral for inferior a dez colabs e não houver dinheiro errado exportado. O recorte x₂ atende numericamente, a incidência integral e a situação financeira das pendências estão [nao verificado]. `CLAUDE.md:175-180,233-239`. O precedente de encerramento de fatia por impacto zero consta em `app/docs/BACKLOG.md:3342`.
+- **Lâmpada:** papel pela ata, instante pela batida. Resposta humana validada vira registro; sem resposta ou recusada, segue indenização. O estado aceso desacompanhado de instante não comprova gozo quantificável. `app/docs/LEIS.md:97,121`; `app/docs/CORTES.md:449`.
+- **Certificação:** bateria pela regra, partes somando total, idempotência, previsto independente do realizado e todos os leitores com o mesmo valor. Mutantes na cadeia pré-opus, RED e testes por volta. `CLAUDE.md:11-25,39-45`; `app/docs/LEIS.md:138,159`; `app/docs/CORTES.md:709`.
+
+## 18/12 21:42 · sessao 65cefe9aa230 · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
 
 RESUMO: verde | proximo: certificacao pelo Code e APROVA-DIFF pelo opus | onde: bin/tests/test_disjuntor.sh:2253
 
@@ -1967,53 +1995,4 @@ A condicional compartilhada em `app/chamados/services/materializacao.py:2373` ca
 
 [resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
 
-## 18/12 20:54 · sessao bd39b534a75f · LIMPEZA-3-ORIGEM-1212-2010 · construtor · origem=Code
-
-RESUMO: verde | proximo: conferencia do Code, suite e opus final com APROVA-DIFF | onde: bin/tests/test_copias_por_obra.sh:141
-
-### Alterações
-
-| Arquivo | Cura |
-|---|---|
-| `.claude/skills/raias-e-pouso/SKILL.md:76` | Ressalva literal da cópia recusada pelo inventário. |
-| `bin/tests/test_copias_por_obra.sh:18-141` | Comparação integral da seção vigente, título único e oito mordidas. |
-| `bin/tests/claude_md_linhas.ref:823` | Acrescentado o SHA-256 da nova linha. |
-| `bin/tests/claude_md_regras.ref:122` | Acrescentado `LIMPEZA-3-ORIGEM-1212-2010` em ordem. |
-
-A linha 75 permanece literal. Cada referência ganhou uma entrada, com zero remoções.
-
-### Selos executados
-
-**`test_copias_por_obra.sh` — rc 0**
-
-| Mutante | Saída | Onde |
-|---|---|---|
-| 1. Seção apagada | vermelho | :99-101 |
-| 2. Limite trocado | vermelho | :102-104 |
-| 3. Frase do pouso apagada | vermelho | :105-107 | [nao verificado]
-| 4. Seção em comentário HTML | vermelho | :108-115 |
-| 5. Frase contrária acrescentada ao final | vermelho | :116-123 |
-| 6. Frase da ref apagada | vermelho | :124-126 |
-| 7. Proibição de cópia suja apagada | vermelho | :127-129 |
-| 8. Título duplicado, ambos os corpos corretos | vermelho | :130-138 |
-
-**RED observado:** o juiz anterior deixou passar os mutantes 4, 5 e 8, produzindo rc 1 no selo. Provas adicionais em cópias temporárias deram rc 1 ao esconder a seção em blocos de código, comentar seu corpo e apagar ou trocar a ressalva nova (`bin/tests/test_copias_por_obra.sh:21-75`).
-
-**`test_claude_md_regras_preservadas.sh` — rc 0** (`:223`). Resultado agregado de 194 nomes preservados, 882 linhas congeladas e oito mordidas vermelhas. Restaram 25 avisos nominais preexistentes e uma mensagem `Broken pipe`. O nome desta obra saiu dos avisos (`:149-150`).
-
-### Pendente
-
-Suite integral, certificação do Code, opus final, APROVA-DIFF e ato operacional [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=.claude/skills/raias-e-pouso/SKILL.md:74-76, testemunha=a própria seção, RED=bin/tests/test_copias_por_obra.sh:99-138, quem-mais-le=censo fornecido, juizes novos=0, padrao=n/a (instrumento). [nao verificado]
-
-## 18/12 20:52 · sessao 66189e05f82f · - · - · origem=Ronald (tmux)
-
-- **Leitura da decisão:** use `gestao_he.estado_por_dia` e `estado_do_dia`. Ausência de decisão vigente resulta em `sem_decisao`, inclusive após revogação. Uma recusa vigente é decisão. (`app/ponto/services/gestao_he.py:69-106`, `app/ponto/models.py:1315-1342`)
-- **Minutos de HE:** leia `minutos_extra_50` e `minutos_extra_100` dos períodos resultantes. Exclua `minutos_extra_100_feriado` da HE ordinária e contabilize a dobra separadamente. (`app/ponto/services/dia_pago.py:197-210,261-266`, `app/ponto/tests/test_teto_vira_aviso.py:588-595`)
-- **Atribuição ao aviso:** o motor redistribui a HE diária ao último período, inclusive a HE semanal ao último período da última jornada da semana. Em dias mistos, registre os minutos carimbados no período e o total do dia, indicando atribuição causal indeterminada. (`app/ponto/motor_calculo_v2.py:3211-3252,3378-3475,3602-3633,3695-3713`)
-- **Controle B3:** dia 15/10/2026, E17:30 e S06:30 no dia seguinte, escala 21:30–05:42, intervalo 01:00–02:00, previsto 432 minutos, janela desligada e nenhuma decisão vigente. O contraexemplo esperado é 288 minutos de HE ordinária. (`app/ponto/tests/test_teto_vira_aviso.py:336-401,562-567,643-654`) Execução [nao verificado].
-- **Origem alternativa:** a parametrização da empresa pode explicar janela desligada, sem vigência ou saída desativada. (`app/colaboradores/models.py:54-61,101-121`, `app/ponto/management/commands/aplicar_janela_he_total.py:93-120`). A L-084, contudo, afasta a janela mesmo quando ativa, antes da leitura das decisões, e o excedente continua sendo calculado. (`app/ponto/motor_calculo_v2.py:1743-1758,1792-1837,3150-3169`). A cura universal precisa alcançar o cálculo financeiro preservando a L-084 e as dobras. A configuração efetiva da frota está [nao verificado].
-- **Autorização adicional:** a extra declarada pela escala também autoriza minutos sem uma `DecisaoHE`, devendo ser identificada no censo. (`app/escala/models.py:1357-1385`, `app/ponto/services/espelho.py:729-746`)
-
-_4546 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4548 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
