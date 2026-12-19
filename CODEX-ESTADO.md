@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 03:41** · publicado em **19/12/2026 03:42** (UTC-3)
+> Ultima resposta processada: **19/12/2026 03:48** · publicado em **19/12/2026 03:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 03:48 · sessao da696655bfa0 · LASTRO-FAIXA-SEM-DEFAULT · construtor · origem=Code
+
+RESUMO: bloqueia 10 | proximo: autorizar bordas D7 e conferir RED-CERTO pelo Code | onde: app/api/views.py:1558
+
+Construção entregue nos 12 arquivos autorizados, com 18 testes novos e 27 mutantes descritos. [nao verificado]
+
+**Relatório integral:** [r.md](/tmp/tmp.ShthHWiKnU/r.md). Contém os resultados esperados na BASE e na saída, referências por linha e os 27 blocos diff independentes, cuja aplicabilidade foi conferida com `git apply --check`.
+
+## Validação
+
+- A execução isolada de `faixa_de` confirmou quatro divergências na BASE e as 30 classificações esperadas na saída (`app/ponto/precedencia.py:50–109`).
+- O código desconhecido passou de `atestado` para `TipoSemFaixa`, com a mensagem exigida (`app/ponto/precedencia.py:96–109`).
+- AST dos 12 arquivos e `git diff --check` passaram.
+- Suite Django, RED de integração e morte dos mutantes [nao verificado]. A certificação cabe ao Code e ao opus. [nao verificado]
+
+## Bloqueios encontrados pelo D7
+
+| Borda | Local |
+|---|---|
+| Diagnóstico do dia futuro no app | `app/api/views.py:1558–1585` |
+| Lote de chamados espúrios | `app/chamados/services/feriado_reavaliar.py:24–41` |
+| Emissão de chamados | `app/ponto/management/commands/detectar_ausencias.py:623–625` |
+| Abriu e não bateu | `app/ponto/services/abriu_nao_bateu.py:123` |
+| Faltas de hoje | `app/ponto/services/faltas_de_hoje.py:61` |
+| Deslogados | `app/ponto/services/deslogados.py:166` |
+| Placar sem furo | `app/folha/services/sem_furo.py:28` |
+| Diagnóstico da semana na API | `app/api/views_mensageria.py:2136–2152` |
+| Selo antigo exige oito contadores | `app/ponto/tests/test_a6_vigia_familia_ausencia.py:141` |
+| Selo antigo exige rótulo de tipo inédito | `app/relatorios/tests/test_rotulo_ausencia_pdf.py:57–64` |
+
+A execução dessas bordas está [nao verificado]. Os casos e as alterações necessárias estão registrados no relatório, conforme D7.
+
+LEI-AKITA: origem=app/ponto/precedencia.py::faixa_de, testemunha=mapa _FAIXA_DE_TIPO, RED=ponto/tests/test_faixa_sem_default.py, quem-mais-le=censo do brief, juizes novos=0, padrao=Single Source of Truth.
 
 ## 19/12 03:41 · sessao 9d61609dbdf8 · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -2443,16 +2477,4 @@ Smokes específicos das portas válidas acima [nao verificado].
 
 Nenhum arquivo criado, alterado ou apagado.
 
-## 19/12 02:49 · sessao dd1f57e74799 · - · - · origem=Ronald (tmux)
-
-**Censo concluído na cópia.** O nascimento de `Ausencia` converge em `criar_ausencia`, mas aprovação, edição e cura de faixa possuem escritores próprios no mesmo serviço. O selo estrutural declara a allowlist vazia. `app/ponto/services/ausencia.py:348`, `app/ponto/services/ausencia.py:755`, `app/ponto/services/ausencia.py:1223`, `app/ponto/services/ausencia.py:1957`, `app/ponto/tests/test_chokepoint_ausencia_gate.py:52`
-
-- **Resolver avulso e Haiku** já apresentam o aviso. **Resolver lote** já consulta o juiz, mas descarta o conteúdo das ações bem-sucedidas na resposta agregada. `app/ponto/services/veredito_celula.py:538`, `app/core/views_ia.py:1009`, `app/ponto/views.py:3654`, `app/ponto/views.py:3674`
-- **Lançamento DP, aprovação individual e lote, edição de tipo/faixa e período parcial** precisam consumir o juiz no resultado dos atos bem-sucedidos. `app/ponto/views.py:2637`, `app/ponto/views.py:2876`, `app/ponto/views.py:2470`, `app/ponto/views.py:3053`, `app/ponto/views.py:2920`
-- **PWA, API, anexo e reabertura** deixam a ausência aguardando decisão ou documento. O juiz retorna lista vazia para esses estados. O aviso cabe na aprovação posterior. `app/ponto/views.py:2772`, `app/api/views.py:1793`, `app/ponto/services/ausencia.py:1072`, `app/ponto/services/ausencia.py:1199`, `app/ponto/services/ausencia.py:1535`, `app/ponto/services/ausencia.py:253`
-- **Commands de cura e rederivação** alteram registros existentes, podendo apresentar o aviso no stdout após aplicação bem-sucedida. `app/ponto/management/commands/curar_ausencia_sem_fim.py:50`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:171`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:277`
-- **Regularização web e APIs, abandono provisório e declaração de falta** registram falta. **Férias** ficam explicitamente fora do predicado da fatia 1. `app/ponto/services/regularizacao.py:116`, `app/api/views.py:2878`, `app/api/views_core.py:1164`, `app/ponto/management/commands/marcar_abandono_provisorio.py:76`, `app/ponto/services/declarar_dia.py:215`, `app/ponto/services/ausencia.py:261`
-
-Command genérico de lançamento de abono, escrita operacional externa à cópia e atribuição histórica exata por porta permanecem [nao verificado]. A auditoria registra o objeto e a transição, porém seu modelo não possui campo de rota. `app/core/models.py:285`, `app/ponto/services/ausencia.py:719`, `app/ponto/services/ausencia.py:1167`
-
-_4773 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4774 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
