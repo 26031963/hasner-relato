@@ -1,7 +1,181 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 04:16** · publicado em **19/12/2026 04:17** (UTC-3)
+> Ultima resposta processada: **19/12/2026 04:18** · publicado em **19/12/2026 04:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 04:18 · sessao e47361ec3263 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: Code validar REDs, mutantes e suite | onde: app/colaboradores/services/drawer.py:121
+
+## Construção entregue
+
+- **D1.** `escala_label` e `posto_nome` conservam a consulta da escala atual. `app/colaboradores/services/drawer.py:28-38`.
+- **D2.** Uma chamada a `vinculos_dos_dias` cobre toda a janela, inclusive suas extremidades. O calendário é montado quando algum vínculo escolhido tem previsão por dia. `app/colaboradores/services/drawer.py:119-136`.
+- **D3.** O aviso de escala sem previsão exige vínculo válido na janela e ausência de tipos posicionáveis. `app/colaboradores/services/drawer.py:124-128`.
+- **D4.** Janela, piso visual e instante único preservados. O caso de janela invertida conserva a condição original, incluindo o tratamento de mês civil pelo calendário. `app/colaboradores/services/drawer.py:24-25,106-118,135-136`, `app/colaboradores/services/calendario.py:333-342`.
+- **D5.** Seis novos testes pela porta HTTP existente, além dos controles incorporados à caracterização. `app/colaboradores/tests/test_drawer_caracterizacao.py:68-103,125-250`.
+
+Arquivos alterados:
+
+- [drawer.py](app/colaboradores/services/drawer.py)
+- [test_drawer_caracterizacao.py](app/colaboradores/tests/test_drawer_caracterizacao.py)
+
+## RED-CERTO
+
+Respostas da base inferidas por leitura de `drawer.py:28-30,103-127` do hash `1cce2d11c5e377bf164361cfffc323869b6d8038`. Execução dos REDs [nao verificado].
+
+| Caso | Resposta esperada da base | Asserção da entrega |
+|---|---|---|
+| A — Encerrado com batidas | `cal=None` | `cal` presente e D na lista. `test_drawer_caracterizacao.py:125-135` |
+| B — Encerrado sem batidas | `cal=None` | `cal` presente e D na lista. `test_drawer_caracterizacao.py:137-153` |
+| C — Inativo sem fim nem geradora | `cal=None` | Controle preservado. `test_drawer_caracterizacao.py:139-145` |
+| D — Ativo | Calendário presente | Caracterização preservada. `test_drawer_caracterizacao.py:73-95` |
+| E — Troca para personalizado sem blocos | `cal=None`, aviso verdadeiro | Calendário presente, aviso falso. `test_drawer_caracterizacao.py:155-192` |
+| F — Consulta em lote | Nenhuma chamada à autoridade | Uma chamada para cada janela completa e igualdade da contagem de consultas. `test_drawer_caracterizacao.py:216-250` |
+| Personalizado histórico sem blocos | Aviso falso | Aviso verdadeiro e `cal=None`. `test_drawer_caracterizacao.py:194-201` |
+| Ativo fora da janela | Calendário presente | `cal=None`, aviso falso. `test_drawer_caracterizacao.py:203-214` |
+
+O caso E usa uma fronteira inclusiva entre os dois vínculos. Sem geradora, vence o ativo. Com a geradora histórica válida, vence o antigo. Ao encerrar a vigência antes de D, a geradora perde autoridade. Essa sequência preserva o piso visual real e exercita a precedência existente. `app/colaboradores/tests/test_drawer_caracterizacao.py:155-192`, `app/escala/alimentacao.py:281-298`.
+
+### Janela invertida
+
+O piso real é limitado a hoje e a janela corrente contém hoje. A inversão é, portanto, inalcançável pelas implementações atuais dessas duas funções. A compatibilidade solicitada está preservada e tem controle com piso simulado. `app/ponto/services/espelho.py:44-51`, `app/ponto/janelas.py:36-45`, `app/colaboradores/tests/test_drawer_caracterizacao.py:97-103`.
+
+## Mutantes
+
+Os quatro diffs abaixo passaram em `git apply --check` sobre a entrega. A morte dos mutantes durante os testes permanece [nao verificado]. [nao verificado]
+
+**M1 — Voltar à condição do vínculo ativo.**
+
+Devem falhar os casos A, B, E, personalizado histórico e ativo fora da janela. `app/colaboradores/tests/test_drawer_caracterizacao.py:134,152,183,201,213`.
+
+```diff
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -119,8 +119,5 @@
+     else:
+         # O dono de cada dia da janela vem da autoridade da escala, em lote.
+-        vinculos = vinculos_dos_dias(
+-            (colab.pk, _ini + timedelta(days=i)) for i in range((_fim - _ini).days + 1)
+-        )
+-        tipos = [v.tipo_escala for v in vinculos.values() if v is not None]
++        tipos = [esc.tipo_escala] if esc and esc.tipo_escala else []
+
+     _posicionavel = any(te.tipo_ciclo != 'personalizado' or te.horarios_por_dia for te in tipos)
+```
+
+**M2 — Substituir a autoridade por filtro próprio de candidatos.**
+
+Deve falhar o caso E antes mesmo de gravar a geradora, pois o filtro encontra o vínculo antigo com blocos e abre indevidamente o calendário. `app/colaboradores/tests/test_drawer_caracterizacao.py:169-173`.
+
+```diff
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -119,8 +119,11 @@
+     else:
+         # O dono de cada dia da janela vem da autoridade da escala, em lote.
+-        vinculos = vinculos_dos_dias(
+-            (colab.pk, _ini + timedelta(days=i)) for i in range((_fim - _ini).days + 1)
+-        )
+-        tipos = [v.tipo_escala for v in vinculos.values() if v is not None]
++        from django.db.models import Q
++        candidatos = EscalaColaborador.objects.filter(
++            colaborador=colab, data_inicio__lte=_fim,
++        ).filter(Q(ativa=True) | Q(data_fim__isnull=False)).filter(
++            Q(data_fim__isnull=True) | Q(data_fim__gte=_ini),
++        ).select_related('tipo_escala')
++        tipos = [v.tipo_escala for v in candidatos]
+
+     _posicionavel = any(te.tipo_ciclo != 'personalizado' or te.horarios_por_dia for te in tipos)
+```
+
+**M3 — Ignorar o tipo escolhido para o dia.**
+
+Devem falhar o personalizado histórico e o controle inicial do caso E. `app/colaboradores/tests/test_drawer_caracterizacao.py:172,200`.
+
+```diff
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -124,5 +124,5 @@
+         tipos = [v.tipo_escala for v in vinculos.values() if v is not None]
+
+-    _posicionavel = any(te.tipo_ciclo != 'personalizado' or te.horarios_por_dia for te in tipos)
++    _posicionavel = bool(tipos)
+     escala_sem_previsao = bool(tipos) and not _posicionavel
+     cal = None
+```
+
+**M4 — Reintroduzir uma consulta por dia.**
+
+Deve falhar o caso F pela contagem crescente de consultas e pela violação do contrato de chamada única. `app/colaboradores/tests/test_drawer_caracterizacao.py:248-250`.
+
+```diff
+--- a/app/colaboradores/services/drawer.py
++++ b/app/colaboradores/services/drawer.py
+@@ -119,7 +119,7 @@
+     else:
+         # O dono de cada dia da janela vem da autoridade da escala, em lote.
+-        vinculos = vinculos_dos_dias(
+-            (colab.pk, _ini + timedelta(days=i)) for i in range((_fim - _ini).days + 1)
+-        )
++        vinculos = {}
++        for i in range((_fim - _ini).days + 1):
++            vinculos.update(vinculos_dos_dias([(colab.pk, _ini + timedelta(days=i))]))
+         tipos = [v.tipo_escala for v in vinculos.values() if v is not None]
+
+```
+
+## Comandos para a sessão verificadora
+
+Na cópia RED, preparar os testes entregues sobre o `drawer.py` da base. Executar o mesmo recorte sobre a entrega e, individualmente, sobre cada mutante. A porta de recorte está em `bin/suite.sh:25-34`.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bash "$COPIA_RED/bin/suite.sh" \ [nao verificado]
+  --dir "$COPIA_RED" --parallel 1 \
+  --only "colaboradores.tests.test_drawer_caracterizacao"
+
+PYTHONDONTWRITEBYTECODE=1 bash "$COPIA_ENTREGA/bin/suite.sh" \ [nao verificado]
+  --dir "$COPIA_ENTREGA" \
+  --only "colaboradores.tests.test_drawer_caracterizacao ponto.tests.test_e3_badge_chamado ponto.tests.test_o137_esmeril_ausencia_le_o_cadastro chamados.tests.test_e3_r3_c16_sem_banco escala.tests.test_semselo5_ativo_nao_responde_por_dia"
+```
+
+Para cada cópia com um mutante aplicado: [nao verificado]
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bash "$COPIA_MUTANTE/bin/suite.sh" \ [nao verificado]
+  --dir "$COPIA_MUTANTE" --parallel 1 \
+  --only "colaboradores.tests.test_drawer_caracterizacao"
+```
+
+Suite inteira da entrega, conforme `bin/suite.sh:30`.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 bash "$COPIA_ENTREGA/bin/suite.sh" \ [nao verificado]
+  --dir "$COPIA_ENTREGA" \
+  --motivo "pre-opus VINCULO-DE-HOJE-FORA-DO-CENSO"
+```
+
+## LEI-AKITA
+
+LEI-AKITA: origem=app/colaboradores/services/drawer.py::contexto_drawer, testemunha=app/escala/alimentacao.py::vinculos_dos_dias, RED=casos a, b, e de D5, quem-mais-le=colaboradores/views.py e o parcial do drawer, juizes novos=0, padrao=juiz unico
+
+Referências:
+
+- Origem e consumo da autoridade — `app/colaboradores/services/drawer.py:121-136`.
+- Testemunha — `app/escala/alimentacao.py:346-370`.
+- Porta HTTP — `app/colaboradores/views.py:3105-3110`.
+- Renderização — `app/templates/colaboradores/partials/_drawer_diagnostico.html:3-7,32-39`.
+
+## Verificação e limites
+
+Validação sintática por AST concluída nos dois arquivos. `git diff --check` passou. A inspeção AST encontrou uma chamada a `timezone.now()` e uma a `vinculos_dos_dias`. `app/colaboradores/services/drawer.py:24,121`.
+
+- Motivos efetivos dos REDs e mortes dos mutantes [nao verificado].
+- Contagem efetiva das consultas HTTP. O teste mede duas janelas com a mesma presença de sete dias e calendário dispensado, isolando a mudança solicitada. `app/colaboradores/tests/test_drawer_caracterizacao.py:216-250` [nao verificado].
+- Suite inteira, renderização em execução e impacto pós-cura em produção [nao verificado]. [nao verificado]
+- Demais sítios do BACKLOG [nao verificado].
+
+Django não foi executado nesta construção. A certificação permanece com o Code e o opus verificador.
 
 ## 19/12 04:16 · sessao 0d5c8a062344 · ABONO-LE-O-CATALOGO · leitura · origem=Code
 
@@ -1820,188 +1994,4 @@ Morte dos mutantes [nao verificado].
 
 Leitura concluída. Diff apresentado em texto, sem aplicação. Suíte, mutantes e medida financeira [nao verificado]. [nao verificado]
 
-## 19/12 03:29 · sessao 579714009f0c · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar REDs ORM, mutantes M1–M5 e suíte | onde: app/ponto/turnos.py:1547
-
-## 1. Construção entregue
-
-- Retirada a segunda passada e restaurada a cópia rasa das batidas por segmento. `app/ponto/turnos.py:1999-2012`
-- O fecho com aviso exige que os dias do aberto, da órfã e do fecho pertençam ao mesmo segmento. A separação conserva o carimbo C9 existente. `app/ponto/turnos.py:1543-1558`
-- `_pks_do_turno` permanece disponível para seus demais consumidores. `app/ponto/turnos.py:2210,2224,2246,3312`
-- Implementados R1–R6, o adversarial de R4 e os controles da n1m. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:301-457`
-
-## 2. RED-CERTO
-
-Conferi BASE e saída executando as funções puras extraídas do código, com os vínculos, marcos e batidas dos casos fornecidos em memória. A reprodução pela porta ORM, a suíte e a morte efetiva dos mutantes estão **[nao verificado]**. [nao verificado]
-
-Os testes escritos consultam `turnos_do_colab`, comparam a fotografia diária com o recorte da consulta ampla e conferem a multiplicidade das PKs por `assertCountEqual`. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:301-309`
-
-| Caso | BASE — resultado observado no corpo puro | Saída — resultado observado no corpo puro |
-|---|---|---|
-| R1 | Fecho de 1.530 e 1.560 min. Vermelho pela mudança de contrato. `BASE:2005-2024` | Aberto e órfã, C9 separado, cada PK uma vez. `turnos.py:1547-1558` |
-| R2 | PK da saída duplicada. `BASE:2017-2024` | Aberto e órfã, cada PK uma vez. `turnos.py:2008-2012` |
-| R3 | Fecho indevido E–S1 de 1.530 min. `BASE:2014-2023` | E aberta e S2 órfã. S1 permanece saldo. `turnos.py:459-477,2008-2012` |
-| R4 | Fecho de 780 min entre segmentos. `BASE:1539-1547` | Aberto e órfã, C9 separado de 780/732 min. `turnos.py:1547-1558` |
-| R4 adversarial | PK da entrada duplicada. `BASE:1539-1547,2024` | Aberto em D, órfã em D+1, C9 separado de 1.320/732 min. `turnos.py:1547-1558` |
-| R5 | Fecho autorizado de 780 min. Controle positivo. `BASE:1539-1547` | Mesmo fecho, C9 `fechado_com_aviso`. `turnos.py:1550-1554` |
-| R6 | Fecho de 1.380 min com S1, nos dois subcasos. `BASE:2003-2024` | Mesmo fecho com S1. Perda herdada de S2 permanece saldo. `turnos.py:459-477,2008-2012` |
-
-### Controles da n1m
-
-- L3b conserva 1.560 contra 1.561 minutos dentro do segmento A. O teto de 27 h também passou para esse segmento. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:394-414`
-- Fecho anterior de 492 minutos preservado. As pontas seguintes permanecem separadas. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:416-425`
-- Preservados D2 e o controle do par degenerado. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:427-457`
-- Os controles de teto, col879 e dinheiro em `test_teto_vira_aviso.py` continuam com as asserções originais. `app/ponto/tests/test_teto_vira_aviso.py:105-129,643-707,762-788`
-
-## 3. Mutantes
-
-Cada diff deve ser aplicado independentemente sobre a saída. Os cinco passaram em `git apply --check`. A morte pela execução ORM fica **[nao verificado]**. [nao verificado]
-
-### M1 — Retirar a guarda
-
-Teste que deve matar: R1, `test_MORDE_virada_de_vinculo_com_saida_em_d_mais_2`. A saída desaparece no recorte de B. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:303,332-345`
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1543,10 +1543,7 @@
-             if (aberto.aberto and aberto.entrada is not None and aberto.saida is None
-                     and _identidade_batida(aberto.entrada) == chave_e
-                     and orfa.entrada is None and orfa.saida is not None
--                    and _identidade_batida(orfa.saida) == chave_s
--                    and (segmento is None or all(
--                        segmento[0] <= d <= segmento[1]
--                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
-+                    and _identidade_batida(orfa.saida) == chave_s):
-                 turnos[i] = aberto._replace(data_turno=dia, saida=orfa.saida, aberto=False,
-                                            batidas=aberto.batidas + orfa.batidas,
-                                            cross_meianoite=data_local(orfa.saida.timestamp) != dia)
-```
-
-### M2 — Conferir somente o dia do fecho
-
-Testes que devem matar: R4 e seu adversarial. O primeiro expõe a duplicação da saída e o segundo expõe a duplicação da entrada. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:366-382`
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1544,9 +1544,7 @@
-                     and _identidade_batida(aberto.entrada) == chave_e
-                     and orfa.entrada is None and orfa.saida is not None
--                    and _identidade_batida(orfa.saida) == chave_s
--                    and (segmento is None or all(
--                        segmento[0] <= d <= segmento[1]
--                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
-+                    and _identidade_batida(orfa.saida) == chave_s
-+                    and (segmento is None or segmento[0] <= dia <= segmento[1])):
-                 turnos[i] = aberto._replace(data_turno=dia, saida=orfa.saida, aberto=False,
-                                            batidas=aberto.batidas + orfa.batidas,
-                                            cross_meianoite=data_local(orfa.saida.timestamp) != dia)
-```
-
-### M3 — Desligar a materialização no histórico
-
-Teste que deve matar: R5, `test_controle_fecho_com_aviso_dentro_do_mesmo_segmento`. O fecho autorizado passa a duas peças separadas. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:384-392`
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1544,9 +1544,7 @@
-                     and _identidade_batida(aberto.entrada) == chave_e
-                     and orfa.entrada is None and orfa.saida is not None
--                    and _identidade_batida(orfa.saida) == chave_s
--                    and (segmento is None or all(
--                        segmento[0] <= d <= segmento[1]
--                        for d in (aberto.data_turno, orfa.data_turno, dia)))):
-+                    and _identidade_batida(orfa.saida) == chave_s
-+                    and segmento is None):
-                 turnos[i] = aberto._replace(data_turno=dia, saida=orfa.saida, aberto=False,
-                                            batidas=aberto.batidas + orfa.batidas,
-                                            cross_meianoite=data_local(orfa.saida.timestamp) != dia)
-```
-
-### M4 — Retirar a alimentação do segmento
-
-Teste que deve matar: R1, pela perda da saída. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:303,332-345`
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -2007,7 +2007,7 @@
-         # meia-correcao, e o colab com troca de escala no mes e' justamente quem mais tem dia torto.
-         out.extend(t for t in parear_turnos(seg_bs, papel_por_minuto=_papel, marcos_intervalo=mi,
-                                             marcos_borda=mb, marcos_por_dia=_mpd_seg,
--                                            ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
-+                                            ultima_batida=ultima_bat)
-                    if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
-     out.sort(key=lambda t: t.data_turno)
-     return out
-```
-
-### M5 — Reintroduzir a segunda passada da BASE
-
-Mantém a alimentação da guarda na primeira passada e restaura a segunda carga original, com julgamento ampliado e substituição pela mesma PK de entrada. R2 deve morrer pela duplicação de S e R3 pelo fechamento indevido com S1. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:347-364`
-
-```diff
---- a/app/ponto/turnos.py
-+++ b/app/ponto/turnos.py
-@@ -1996,7 +1996,7 @@
-         # batida (aviso em turnos.py ~898-900), e a mesma instancia aparecia em mais de um segmento --
-         # o carimbo de um vazava para o julgamento do outro. Copia rasa: mesmo pk, mesmos campos,
-         # carimbo por segmento.
--        seg_bs = [_copy.copy(b) for b in bs if b_lo_dt <= b.timestamp < b_hi_dt]
-+        seg_bs = [b for b in bs if b_lo_dt <= b.timestamp < b_hi_dt]
-         mi, mb = _marcos_de(esc)
-         _te_s = getattr(esc, 'tipo_escala', None)
-         _mpd_seg = None
-@@ -2005,10 +2005,30 @@
-             _mpd_seg = mpd_do_periodo()
-         # o segmento recebe a mesma alimentacao do caminho de antes: papel meio-alimentado seria
-         # meia-correcao, e o colab com troca de escala no mes e' justamente quem mais tem dia torto.
--        out.extend(t for t in parear_turnos(seg_bs, papel_por_minuto=_papel, marcos_intervalo=mi,
--                                            marcos_borda=mb, marcos_por_dia=_mpd_seg,
--                                            ultima_batida=ultima_bat, segmento=(seg_ini, seg_fim))
--                   if t.data_turno and seg_ini <= t.data_turno <= seg_fim)
-+        insumos = dict(papel_por_minuto=_papel, marcos_intervalo=mi, marcos_borda=mb,
-+                       marcos_por_dia=_mpd_seg, ultima_batida=ultima_bat)
-+        seg_turnos = [t for t in parear_turnos([_copy.copy(b) for b in seg_bs], segmento=(seg_ini, seg_fim), **insumos)
-+                      if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
-+        abertos = [i for i, t in enumerate(seg_turnos)
-+                   if t.aberto and t.entrada is not None and t.entrada.pk is not None]
-+        if abertos:
-+            # Busca a saída faltante até o envelope contado da meia-noite seguinte ao segmento.
-+            # O novo julgamento usa cópias próprias: os turnos já fechados mantêm seus carimbos.
-+            b_hi_fecho = timezone.make_aware(datetime.datetime.combine(
-+                seg_fim + datetime.timedelta(days=1), datetime.time.min)) + datetime.timedelta(
-+                    seconds=ENVELOPE_FECHO_SEGUNDOS)
-+            extras = [b for b in bs if b_hi_dt <= b.timestamp <= b_hi_fecho]
-+            if extras:
-+                novos = [t for t in parear_turnos([_copy.copy(b) for b in seg_bs + extras], **insumos)
-+                         if t.data_turno and seg_ini <= t.data_turno <= seg_fim]
-+                for i in abertos:
-+                    fechado = next((t for t in novos if not t.aberto and t.entrada is not None
-+                                    and t.saida is not None and t.entrada.pk == seg_turnos[i].entrada.pk), None)
-+                    if fechado is not None and not any(
-+                            _pks_do_turno(fechado) & _pks_do_turno(t)
-+                            for j, t in enumerate(seg_turnos) if j != i):
-+                        seg_turnos[i] = fechado
-+        out.extend(seg_turnos)
-     out.sort(key=lambda t: t.data_turno)
-     return out
- 
-```
-
-## 4. Fechamento da construção
-
-A conferência sintática por AST e `git diff --check` passaram nos arquivos editados. O histórico contém uma única chamada ao pareador por segmento. `app/ponto/turnos.py:2008`
-
-Os comentários da materialização e dos controles foram atualizados. A ocorrência externa localizada sobre segunda passada trata do reaproveitamento de instâncias pelo motor, assunto distinto desta retirada. `app/ponto/turnos.py:1472,1530`, `app/docs/TICKETS.md:311`
-
-Django, suíte, medida financeira das competências 10–12 e certificação final: **[nao verificado]**. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/turnos.py:1543-1558, testemunha=data_turno e limites do segmento, RED=R1-R5 pela porta turnos_do_colab, quem-mais-le=pares_separados_pelo_teto e julgamento histórico, juizes novos=0, padrao=juiz unico
-
-Perguntas de lei: 0.
-
-_4791 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4792 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
