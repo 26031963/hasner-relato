@@ -1358,6 +1358,24 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 08:56 PUXADA MOTOR-LE-O-TURNO n1x -> vaga 2 | SELOS-LENTOS-CENSO-300 c1b -> vaga 1
 - 08:56 PRE-APROVADO (a): cancelados seis jobs proprios de volta superada: inteira_f14 (INTERVALO), volta_c16 e diag_c16 (APP), volta_n1w (MOTOR), volta_a4 e diag_a4 (ABONO)
 - 08:56 colhido ABONO-LE-O-CATALOGO diff_a3/r.rc (08:51 rc=1): main x novo gravado zero diferenca nas 3 competencias, INESPERADAS 0, falhas 0; se relavrar, 365 colaborador-competencia (285 pessoas) mudam; o rc=1 vem de 428 campos vazios nos dois lados
+- 08:56 superado APP-MENSAGENS-MSG-0 volta_c16/r.rc (08:56 rc=71): volta superada, job proprio cancelado
+- 08:56 superado APP-MENSAGENS-MSG-0 verif_c16/r.rc (08:56 rc=3): volta superada, job proprio cancelado
+- 08:56 superado APP-MENSAGENS-MSG-0 inteira_c16/r.rc (08:56 rc=3): volta superada, job proprio cancelado
+- 08:56 superado APP-MENSAGENS-MSG-0 diag_c16/r.rc (08:56 rc=71): volta superada, job proprio cancelado
+- 08:56 superado ABONO-LE-O-CATALOGO volta_a4/r.rc (08:56 rc=71): volta superada, job proprio cancelado
+- 08:56 superado ABONO-LE-O-CATALOGO verif_a4/r.rc (08:56 rc=3): volta superada, job proprio cancelado
+- 08:56 superado ABONO-LE-O-CATALOGO inteira_a4/r.rc (08:56 rc=3): volta superada, job proprio cancelado
+- 08:56 superado ABONO-LE-O-CATALOGO diag_a4/r.rc (08:56 rc=71): volta superada, job proprio cancelado
+- 08:56 superado MOTOR-LE-O-TURNO volta_n1w/r.rc (08:56 rc=71): volta superada, job proprio cancelado
+- 08:56 superado MOTOR-LE-O-TURNO inteira_n1w/r.rc (08:56 rc=3): volta superada, job proprio cancelado
+- 08:56 superado INTERVALO-PRE-ASSINALADO-CONTRATO inteira_f14/r.rc (08:56 rc=71): volta superada, job proprio cancelado
+- 08:58 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_j1/r.rc (08:56 rc=0): verde, fila 0; volta_j1 na pista3, verde abre a inteira
+- 08:58 colhido APP-MENSAGENS-MSG-0 diag_c16b/r.rc (08:56 rc=1): o 3o chamado e disputa_supervisao do orfao de 14 h, com cobranca viva do mesmo marco; causa_c16 -> Codex leitura
+- 08:58 colhido ABONO-LE-O-CATALOGO diag_a4b/r.rc (08:57 rc=1): 6 h no fechamento e 300 min na celula; causa_a4 -> Codex leitura
+- 09:00 colhido INTERVALO-MARCA-SEM-TRILHA-1912-0855 r.rc (08:58 rc=0): conferencia do aval verde, recibo gravado; a f15 espera decisao_f14
+- 09:00 ABONO-LE-O-CATALOGO causa_a4 parada por mim (anexo cortado, sem a ata) e relancada em causa_a4b com o diagnostico inteiro
+- 09:01 colhido REGISTRO-LIMPO DOSSIE/r.rc (09:00 rc=0): dossie com 7 fatias e zero pergunta de lei. DESPACHO REGISTRO-LIMPO: construtor da fatia 1 (bin/gerar_backlog.py preserva a cauda do BACKLOG) -> Codex, conferencia do RED e commit -> sessao. As duas vagas de construtor estao ocupadas (SELOS-LENTOS e MOTOR); o lancador espera na fila
+- 09:02 colhido INTERVALO-PRE-ASSINALADO-CONTRATO decisao_f14/r.rc (09:01 rc=0): DECIDIDO (laco, Codex): redesenhar, sem construtor ate a medida | contestavel. Os 3 bloqueios sao reais e tem origens diferentes: HE da parcela creditada nao publicada, previsto que ignora a duracao declarada, leitor que refaz a parte noturna. Zero pergunta de lei. DESPACHO: sonda de alcance nas comps 10 a 12 -> sombra, so leitura, atras da medida da MOTOR
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
