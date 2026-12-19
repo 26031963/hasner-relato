@@ -1,7 +1,175 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:25** · publicado em **19/12/2026 11:25** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:26** · publicado em **19/12/2026 11:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:26 · sessao ffa6ef486347 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+RESUMO: achado 0 | proximo: Code executar RED-CERTO, mutantes, Ruff e suite [nao verificado] | onde: app/ponto/services/justificativa.py:139
+
+## 1. Cura c20
+
+- `origem_divergente` exige uma origem viva pertencente a `COBRANCAS_DO_TURNO` e diferente da cobrança eleita. (`app/ponto/services/justificativa.py:139`)
+- O reenvio conserva o envelope como origem da mesma J, atualiza a resposta e vincula a cobrança pelo escritor existente. (`app/ponto/services/justificativa.py:153–181`)
+- Na aprovação, `encerrar_chamado_de_origem` alcança também as cobranças vivas do mesmo colaborador e dia que apontam para aquela J, quando sua origem é o envelope. Ambos passam por `retratar`. (`app/ponto/services/justificativa.py:222–229`)
+
+## 2. Aprovação e rejeição
+
+A extensão do encerramento é necessária para D3.
+
+| Porta | Caminho de encerramento |
+|---|---|
+| Aprovação individual | Grava a aprovação e chama `encerrar_chamado_de_origem` no mesmo atomic. (`app/ponto/services/justificativa.py:393–405`) |
+| Aprovação em lote | Chama a mesma função após a decisão e eventual geração da saída. (`app/ponto/views.py:1776–1826`) |
+| Materialização de saída | Encerra pela cascata existente e chama a mesma função para alcançar a origem. (`app/ponto/services/justificativa.py:740–752`) |
+| Rejeição | Grava a rejeição e cria o chamado de comunicação ao colaborador. (`app/ponto/services/justificativa.py:504–520`, `:612–645`) |
+
+O save da J acorda o cartório, que retorna imediatamente quando inexiste célula. Por isso, depender desse caminho para encerrar a cobrança pode deixar vivo um `turno_aberto` sem célula. (`app/ponto/signals.py:198`, `app/ponto/services/cartorio.py:2427–2429`)
+
+A unidade `retratar` aplica as retenções existentes, decide pela porta `reconciliar` e executa a resolução das perguntas. A justificativa apontada e aprovada regulariza a premissa da cobrança. (`app/chamados/reconciliador.py:442–469`, `:562–608`, `:647–677`, `app/chamados/models.py:1353–1367`)
+
+O estado é lido sob a trava do colaborador. Na aprovação, a trava abrange os chamados vivos antes da trava da J. (`app/chamados/models.py:3239–3260`, `app/ponto/services/justificativa.py:72`, `:278–329`)
+
+## 3. Caso × main × c19 × c20
+
+Comparação por leitura das respectivas versões. Resultados de execução [nao verificado].
+
+| Caso | Main 5140f952b | c19 | c20 |
+|---|---|---|---|
+| App envia antes da cobrança e reenvia depois | Aceita e aponta para J existente. `api/views.py:1978–1992` | Recusa por origem divergente. `justificativa.py:137–141` | Aceita e liga à mesma J. `justificativa.py:139–181` |
+| Web por entrada, mesma sequência | Origem inicial nula. Reenvio preenche com a cobrança. `ponto/views.py:1690–1727` | Envelope impede reenvio. `justificativa.py:137–141` | Aceita, conserva envelope e liga cobrança. `justificativa.py:139–181` |
+| Web por dia, mesma sequência | Primeiro envio sem cobrança é recusado. `ponto/views.py:1664` | Primeiro envio aceito. Reenvio recusado. `justificativa.py:106–141` | Ambos aceitos. `justificativa.py:106–181` |
+| Duas cobranças reais, origem viva perdedora | App e web por dia podem recusar por ambiguidade. Web por entrada elege por PK. `justificativa.py:16–35` | Recusa por origem divergente. `justificativa.py:137–141` | Recusa preservada. `justificativa.py:139–144` |
+| Reenvio repetido | App reutiliza J. `api/views.py:1978–1992` | Bloqueado no caso do envelope vivo. `justificativa.py:137–141` | Mesma J, mesmo envelope, mesma cobrança vinculada. `justificativa.py:153–184` |
+| DP aprova após web por entrada | Cobrança de origem encerrada pela retratação. `justificativa.py:37–70` | Reenvio bloqueado. | Cobrança e envelope passam pela retratação. `justificativa.py:222–229` |
+| DP aprova com envelope de origem e cobrança apontada, sem célula ou nova batida | Fecha diretamente o envelope. A cobrança pode continuar viva. `justificativa.py:37–70` | Mesmo limite no encerramento, se montado o vínculo. `justificativa.py:186–218` | Alcança os dois chamados. `justificativa.py:222–229` |
+| DP rejeita | J rejeitada e chamado de rejeição criado. `justificativa.py:451–478` | Mesmo caminho de decisão. `justificativa.py:600–631` | Mesmo caminho de decisão. `justificativa.py:612–645` |
+
+Os encerramentos seguem sujeitos às retenções da unidade existente. (`app/chamados/reconciliador.py:442–469`)
+
+## 4. Testes e RED esperado [nao verificado]
+
+Acrescentei dois métodos, com relógio fixado pelo `setUp` existente. (`app/ponto/tests/test_envio_justificativa_unico.py:36–39`)
+
+| Teste | Cobertura | RED esperado contra c19 | [nao verificado]
+|---|---|---|
+| `test_R14_envelope_vivo_aceita_cobranca_nascente_e_origem_cobranca_viva_recusa` | Três portas, dois módulos, reenvio repetido, identidade da J e do envelope, ponteiro da cobrança e controle de duas cobranças reais. | Falha na asserção de sucesso do reenvio, linha 517. |
+| `test_R14_dp_decide_envelope_e_cobranca_pela_porta_de_producao` | Aprovação integrada, aprovação isolada do reenvio e rejeição pela porta HTTP do DP. | No cenário isolado sem célula, falha na asserção de cobrança resolvida, linha 579. |
+
+Arquivo dos testes `app/ponto/tests/test_envio_justificativa_unico.py:477–588`.
+
+O cenário isolado monta o vínculo com `apontar_justificativa`, permitindo ao Code medir diretamente o defeito de encerramento da c19. Os nascimentos das cobranças são montados por fixtures. (`app/ponto/tests/test_envio_justificativa_unico.py:544–560`)
+
+RED e execução dos testes [nao verificado]. [nao verificado]
+
+## 5. Mutantes de produto
+
+Os cinco diffs tiveram aplicabilidade conferida com `git apply --check` sobre a entrega. A morte por asserção indicada abaixo é esperada por leitura [nao verificado].
+
+### M1 — Envelope volta a ser disputa
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -139,5 +139,6 @@
+                 if (j.chamado_origem_id not in (None, chamado_turno.pk)
+                         and ChamadoColaborador.objects.filter(
+-                            pk=j.chamado_origem_id, modulo_origem__in=COBRANCAS_DO_TURNO, status_local__in=VIVOS,
++                            pk=j.chamado_origem_id, modulo_origem__in=(*COBRANCAS_DO_TURNO, 'justificativa_colab'),
++                            status_local__in=VIVOS,
+                         ).exists()):
+                     transaction.set_rollback(True)
+```
+
+Morte esperada na asserção de sucesso do reenvio. (`app/ponto/tests/test_envio_justificativa_unico.py:517`)
+
+### M2 — Cobrança viva deixa de ser disputa
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -139,5 +139,5 @@
+                 if (j.chamado_origem_id not in (None, chamado_turno.pk)
+                         and ChamadoColaborador.objects.filter(
+-                            pk=j.chamado_origem_id, modulo_origem__in=COBRANCAS_DO_TURNO, status_local__in=VIVOS,
++                            pk=j.chamado_origem_id, modulo_origem__in=COBRANCAS_DO_TURNO, status_local__in=(),
+                         ).exists()):
+                     transaction.set_rollback(True)
+```
+
+Morte esperada na asserção de recusa do controle novo e em `test_R8_E4`. (`app/ponto/tests/test_envio_justificativa_unico.py:510–512`, `:334–348`)
+
+### M3 — Cobrança nascente deixa de apontar para a J
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -176,5 +176,7 @@
+                     chamado_origem=chamado_turno,
+                 )
+-            if chamado_turno.justificativa_relacionada_id != j.pk:
++            if (chamado_turno.justificativa_relacionada_id != j.pk
++                    and (j.chamado_origem_id == chamado_turno.pk
++                         or chamado_turno.modulo_origem not in COBRANCAS_DO_TURNO)):
+                 if not _vinc.apontar_justificativa(chamado_turno, j):
+                     chamado_turno.refresh_from_db(fields=['justificativa_relacionada'])
+```
+
+Morte esperada na igualdade entre o ponteiro da cobrança e a PK da J. (`app/ponto/tests/test_envio_justificativa_unico.py:526`)
+
+### M4 — Aprovação deixa a cobrança viva
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -221,10 +221,4 @@
+                 '(JUSTIFICATIVA-ENCERRA-ORIGEM).' % j.pk)
+     fechou = ch.status_local in VIVOS and retratar(ch, conteudo=conteudo)
+-    if ch.modulo_origem == 'justificativa_colab':
+-        # A origem permanece como trilha; o reenvio liga a cobrança pelo ponteiro.
+-        for dia, cobranca in _cobrancas_com_dia(j.colaborador):
+-            if dia == j.data_turno and cobranca.justificativa_relacionada_id == j.pk:
+-                if retratar(cobranca, conteudo=conteudo):
+-                    fechou = True
+     return fechou
+ 
+```
+
+Morte esperada na asserção `('resolvido', 'sistema')` da cobrança, no cenário de aprovação isolada sem célula. (`app/ponto/tests/test_envio_justificativa_unico.py:579`)
+
+### M5 — Aprovação deixa o envelope vivo
+
+```diff
+--- a/app/ponto/services/justificativa.py
++++ b/app/ponto/services/justificativa.py
+@@ -220,5 +220,5 @@
+     conteudo = ('Justificativa #%s aprovada: a premissa do chamado foi regularizada pela aprovacao '
+                 '(JUSTIFICATIVA-ENCERRA-ORIGEM).' % j.pk)
+-    fechou = ch.status_local in VIVOS and retratar(ch, conteudo=conteudo)
++    fechou = ch.status_local in VIVOS and ch.modulo_origem != 'justificativa_colab' and retratar(ch, conteudo=conteudo)
+     if ch.modulo_origem == 'justificativa_colab':
+         # A origem permanece como trilha; o reenvio liga a cobrança pelo ponteiro.
+```
+
+Morte esperada na asserção `('resolvido', 'sistema')` do envelope. (`app/ponto/tests/test_envio_justificativa_unico.py:580`)
+
+## 6. Entrega e verificação
+
+- HEAD conferido em `6e89789b916bb37043a59f68ff7251db37906c78`. Diff restrito aos dois arquivos autorizados.
+- Sintaxe Python e `git diff --check` aprovados para os dois arquivos.
+- Os 42 métodos existentes do arquivo de testes foram comparados integralmente por AST, incluindo `test_R8_E4` e os dois `test_R13`. (`app/ponto/tests/test_envio_justificativa_unico.py:334–476`)
+- Ruff indisponível no host, com retorno 127. Resultado do Ruff, RED, mutantes e suite [nao verificado]. [nao verificado]
+- Nenhum Django executado, commit realizado ou bytecode gerado. [nao verificado]
+
+**LEI-AKITA**
+
+- Origem = `app/ponto/services/justificativa.py:47`
+- Testemunha = `app/chamados/catalogo/modulos.py:83` e `app/chamados/catalogo/motor.py:24`
+- RED = `app/ponto/tests/test_envio_justificativa_unico.py:477–588`
+- Quem mais lê = censo fechado do brief, incluindo `app/ponto/services/justificativa.py:450`, `app/chamados/reconciliador.py:442`, `app/api/views.py:1938` e `app/ponto/views.py:1639`.
+- Juízes novos = 0. Escritores existentes reutilizados em `app/ponto/services/justificativa.py:179` e `:222–229`.
+
+A certificação fica pendente do Code e do opus verificador.
 
 ## 19/12 11:25 · sessao b61231cb93bc · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -2618,239 +2786,4 @@ A equivalência da linha de base com a sonda original de 11/11 e a redução sem
 
 **Conclusão:** nenhum bloqueio novo demonstrado no contrato da c15 ou no CASO-DE-ORIGEM da c19. As duas filas dizem respeito à divergência viva residual e ao ciclo posterior dos atendimentos ligados à J. `app/ponto/services/justificativa.py:137-141,186-218`. A certificação integral da suíte permanece [nao verificado].
 
-## 19/12 10:27 · sessao dd710313c5ab · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | perguntas de lei: 0 | proximo: fechar brief dos sitios 7, 15 e 16 para construcao apos o comboio | onde: app/ponto/janelas.py:87-104, app/ponto/services/fechamento.py:2254-2268
-
-## 1. Resultado do desenho
-
-Os três sítios comportam reclassificação de **J para P**, condicionada à eliminação da possibilidade de usar a data civil como resposta substituta do dia da jornada. A conversão civil permanece necessária para perguntas específicas de guarda, revisão e normalização de datas administrativas. (`app/ponto/tests/test_contract_no_batida_date.py:258,344-345`, `app/ponto/services/fechamento.py:2355-2368`)
-
-| Pergunta | Resposta que deve prevalecer |
-|---|---|
-| A qual dia pertence a batida? | T1, por `dia_do_turno_da_batida`. (`app/ponto/turnos.py:3070-3096`) |
-| Posso escrever o ajuste? | F6, considerando a competência do turno e a do instante físico. (`app/ponto/janelas.py:87-104`) |
-| Quais competências um evento ordinário de batida afetou? | Dias julgados pelo evento, incluindo mudanças de outros turnos. (`app/ponto/turnos.py:3246-3292`) |
-| Quais competências a revisão C13 deve proteger? | União dos dias julgados e do dia físico, submetida à guarda existente. (`app/ponto/services/fechamento.py:2355-2368`) |
-| Quais competências uma ausência toca? | Intervalo administrativo declarado, pela autoridade das janelas. (`app/ponto/services/dia_pago.py:748-764`) |
-
-A marca sem reclamante pode receber o dia civil **por decisão expressa do próprio T1**. Ausência de resposta do juiz continua sendo desconhecimento. (`app/ponto/turnos.py:3027-3034,3070-3096,3105-3114`)
-
-O desenho independe de alterações em `ResultadoMes.dia_da_jornada`, pois estas três portas trabalham com fatos de escrita ou eventos anteriores à apuração mensal. (`app/ponto/registro_batida.py:202-230,267-277`, `app/ponto/services/fechamento.py:2219-2226`)
-
-## 2. Sítio 7 — `app/ponto/janelas.py:96`
-
-### 2.1. Pergunta e autoridade atual
-
-`competencia_fechada` responde se uma escrita administrativa pode ocorrer. Consulta o `FechamentoMensal` do colaborador, pelo corte da empresa, e recusa os estados aprovado e exportado. Quando recebe `data_turno`, consulta também a competência daquele dia. (`app/ponto/janelas.py:87-104`)
-
-A parte civil é legítima porque protege a competência em que a marca existe fisicamente. A brecha está em permitir que `data_turno=None` reduza a guarda de uma batida administrativa à competência civil. (`app/ponto/janelas.py:96-99`)
-
-F6, K4 e K6 conservam suas respectivas perguntas. O registro dos juízes já distingue a permissão de escrever um ajuste da permissão de recalcular ou exportar. (`app/core/juizes.py:76-86`, `app/chamados/services/materializacao.py:913-931`)
-
-### 2.2. Chamadores
-
-**Quatro chamadores produtivos diretos encontrados.**
-
-| Chamador | O que possui |
-|---|---|
-| `app/ponto/registro_batida.py:208` | Colaborador, instante, tipo, dia do turno opcional. |
-| `app/ponto/services/flip_batida.py:38-45` | Colaborador, PK da batida sob trava e dia respondido pelo T1. |
-| `app/chamados/services/materializacao.py:925-931` | Colaborador, pergunta, instante e dia declarado da pergunta. |
-| `app/escala/management/commands/lavrar_foto_folgas.py:90-98` | Colaborador e datas administrativas das pontas do mês. |
-
-A testemunha de materialização chega ainda por `materializacao.py:1017,1041,1679`. A chamada de `:2125` usa somente a guarda de entrega. (`app/chamados/services/materializacao.py:913-931,1017,1041,1679,2125`)
-
-**Portas administrativas que chegam ao escritor sem transportar necessariamente um dia julgado.**
-
-| Porta | Insumos disponíveis |
-|---|---|
-| Aprovação de exceção | Colaborador, instante, tipo e sequência. A sequência responde outra pergunta e devolve inteiro. (`app/chamados/services/acoes_chamado.py:35-51`, `app/ponto/turnos.py:2454-2465`) |
-| Primeira entrada por disputa | Pergunta, colaborador, instante declarado e âncora do plantio. (`app/chamados/services/materializacao.py:623-674,1794-1821`) |
-| Aprovação de justificativa | Justificativa, `j.data_turno`, colaborador e saída informada. (`app/ponto/services/justificativa.py:206-223`) |
-| Materialização posterior de saída | Os mesmos insumos e a batida de entrada vinculada. (`app/ponto/services/justificativa.py:538-554`) |
-| Aprovação em lote | Justificativa, data do turno e timestamp informado. (`app/ponto/views.py:1883-1903`) |
-| Veredito da célula | Colaborador, data da célula, novas marcas. Fornece `data_turno` condicionalmente. (`app/ponto/services/veredito_celula.py:480-497`) |
-
-A materialização de resposta de hora já transporta `_dia_de_turno_da_pergunta(p)`. Esse leitor devolve o dia do turno declarado na pergunta e devolve `None` para conversa. (`app/chamados/services/materializacao.py:1683-1693`, `app/chamados/juizes.py:346-350`)
-
-As portas de chão e as que chegam com `autoridade_humana=False` sem `fato_de_chao=False` seguem o contrato vigente de `registrar_batida`. Estão nesse caminho regularização externa, API e triagem. Alterar a política dessas portas ampliaria esta fatia. (`app/ponto/registro_batida.py:202-210`, `app/chamados/services/regularizacao_ext.py:61-72`, `app/api/views.py:660-662`, `app/api/views_core.py:648-650`, `app/ponto/services/triagem_batida.py:715-717`)
-
-### 2.3. Desenho para o brief
-
-Assinatura proposta de F6, com dois modos explícitos.
-
-`competencia_fechada(colaborador, timestamp=None, *, data_turno=None, dia_administrativo=None)`
-
-- **Marca:** instante físico e dia julgado são necessários. F6 conserva a projeção civil de `timestamp` e verifica a união das competências.
-- **Fato administrativo:** recebe diretamente `dia_administrativo`.
-- **Marca sem dia julgado:** impedimento explícito por ausência de resposta. Nenhuma autorização de escrita decorre do calendário.
-
-Fundamento dos três contratos em `app/ponto/janelas.py:87-104`, `app/ponto/tests/test_dia_batida_leitores_c4.py:19-39` e `app/escala/management/commands/lavrar_foto_folgas.py:85-98`.
-
-**Quem fornece o dia.**
-
-- `registrar_batida` aproveita o dia autoritativo disponível. Para ajuste que chega sem ele, consulta T1 por `tentativa=(timestamp, tipo)`, uma vez, depois do dedup e antes da F6. O T1 aceita tentativa sem PK. (`app/ponto/registro_batida.py:185-210`, `app/ponto/turnos.py:3070-3096`)
-- Flip conserva o dia que já consultou sob trava. (`app/ponto/services/flip_batida.py:20-45`)
-- Materialização conserva a leitura do dia da pergunta. Quando a origem é célula, existe `dia_do_turno_da_celula`. Declaração de formulário permanece âncora a validar pelo plantio. (`app/chamados/juizes.py:346-350`, `app/ponto/turnos.py:3099-3103`, `app/chamados/services/materializacao.py:623-674`)
-- Folgas entregam as datas administrativas que já possuem. (`app/escala/management/commands/lavrar_foto_folgas.py:90-98`)
-
-A testemunha e o escritor devem usar a mesma resposta para o mesmo slot. A testemunha mantém a precedência K6/F6, sem carregar novamente o histórico do turno. (`app/chamados/services/materializacao.py:913-931,1677-1693`)
-
-**Achado adicional de encanamento.** A aprovação de exceção usa `_batida` no tratamento de conflito sem verificar previamente se a porta devolveu `None`. O brief deve incluir o tratamento da recusa antes de anotar, anexar foto ou aprovar a ocorrência. (`app/chamados/services/acoes_chamado.py:44-68`)
-
-**L-111.** Morre `_meio_dia`, que tem como finalidade fabricar um timestamp para a consulta administrativa. Morre também o ramo da F6 que aceita uma marca sem dia julgado mediante a competência civil. A função F6 permanece viva. (`app/escala/management/commands/lavrar_foto_folgas.py:85-98`, `app/ponto/janelas.py:98`, `app/docs/LEIS.md:139`)
-
-### 2.4. Testes existentes [nao verificado]
-
-| Teste | Tratamento | [nao verificado]
-|---|---|
-| `app/ponto/tests/test_dia_batida_leitores_c4.py:19-39` | **Preservar integralmente a guarda dupla.** |
-| `app/ponto/tests/test_ajuste_retroativo_folha_fechada.py:28-70` | Manter aprovado recusa, aberto aceita, ausência de mensal aceita e chão entra. Usar julgamento da tentativa ou fornecer sentença autoritativa na fixture. |
-| `app/ponto/tests/test_f4e_ordem_batida.py:241-242` | Migrar as consultas diretas sem dia para o contrato administrativo explícito. |
-| `app/ponto/tests/test_dia_batida_c1.py:41-54` | Fornecer o dia à fixture de escrita. Preservar a prova de que ausência de oposta dispensa a consulta de geometria da colisão. |
-| `app/ponto/tests/test_registrar_batida.py:32-78` | Preservar dedup, colisão e autoridade humana. Adaptar a entrada da guarda. |
-| `app/chamados/tests/test_bug_par_projetado.py:684-727,817-822,987-998` | Adaptar as chamadas diretas e dublês de F6. Preservar igualdade entre recusa da porta e testemunha, seletividade por slot e atomicidade do par. |
-| `app/chamados/tests/test_dia_batida_c1.py:407-424` | Preservar a testemunha lendo o dia forte. |
-| `app/ponto/tests/test_dia_batida_leitores_c10.py:17-47` | Preservar o flip usando o julgamento real. |
-| `app/ponto/tests/test_flip_auto.py:29-58` | Preservar a recusa e a trilha do flip. |
-| `app/escala/tests/test_foto_folga_continua.py:199-206` | Preservar a guarda da foto administrativa. |
-| `app/chamados/tests/test_bug_par_sem_banco.py:152-178` | Preservar a precedência de K6. |
-
-### 2.5. REDs e mutantes
-
-Casos sintéticos propostos, com corte 21 e cadastro de plantão 20/11 19h–21/11 07h. E20/11 19h e tentativa S21/11 02h. O dia do turno é 20/11 e a marca física é de 21/11. Fundamento em `app/docs/LEIS.md:119`, `app/ponto/turnos.py:3070-3096` e no caso selado em `app/ponto/tests/test_dia_batida_leitores_c4.py:19-39`.
-
-| Situação | Resposta | Mutante |
-|---|---|---|
-| Novembro fechado, dezembro aberto | Recusa | Guarda somente civil |
-| Novembro aberto, dezembro fechado | Recusa | Guarda somente turno |
-| Ambas abertas | F6 permite | Recusar toda virada |
-| T1 indisponível ou devolve `None` | Não sei, ajuste recusado | Autorizar pelo civil |
-| Marca duplicada já existente | Dedup vigente, sem nova escrita | Subordinar dedup à nova guarda |
-| Batida de chão | Registrar o fato | Aplicar F6 ao chão |
-| Folga administrativa abrangendo o corte | Consultar as duas competências das datas declaradas | Exigir turno para fato administrativo |
-
-Os controles de dedup, chão e guarda administrativa estão em `app/ponto/registro_batida.py:185-210`, `app/escala/management/commands/lavrar_foto_folgas.py:90-98`. Execução dos novos REDs e mutantes [nao verificado].
-
-### 2.6. Dinheiro
-
-Uma autorização indevida pode criar ou inverter marca, modificar períodos e provocar nova lavra mensal. Uma recusa indevida pode manter o gravado desatualizado. (`app/ponto/registro_batida.py:202-230,267-277`, `app/ponto/services/flip_batida.py:51-60`)
-
-Na sombra, medir por colaborador e PK ou tentativa os conjuntos de competências consultadas, aceitações e recusas antes/depois, seguindo o ato até `FechamentoMensal` e `DiaPago`. O impacto real na frota está [nao verificado].
-
-## 3. Sítio 15 — ramo aware
-
-### 3.1. Pergunta atual
-
-`_so_a_data` recebe um fato possivelmente representado por datetime e o normaliza para data civil localizada. O ramo aware mantém a localização do projeto. (`app/ponto/services/fechamento.py:1947-1959`)
-
-A distinção decisiva está no uso da resposta.
-
-- Evento ordinário de batida já entrega `dias_da_jornada`. O timestamp recebido em `quando` fica fora da seleção quando o conjunto foi fornecido, inclusive quando vazio. (`app/ponto/services/fechamento.py:2254-2265`)
-- Revisão C13 acrescenta deliberadamente a data física aos dias do turno. (`app/ponto/services/fechamento.py:2355-2368`)
-- Invalidação administrativa trabalha sobre a data ou intervalo do fato. (`app/ponto/services/fechamento.py:1962-1993,2070-2082`)
-
-### 3.2. Censo direto de `_so_a_data`
-
-Este censo também vale para o sítio 16, pois ambos os ramos pertencem à mesma função.
-
-| Chamador | Insumos e pergunta |
-|---|---|
-| `app/ponto/services/fechamento.py:1984-1985` | Colaborador, início e fim do fato. Quais competências o intervalo toca? |
-| `app/ponto/services/fechamento.py:2260` | Colaborador ou PK, dias julgados ou data do outro fato. Qual competência recalcular? |
-| `app/ponto/services/fechamento.py:2364` | Colaborador, instante físico, dias julgados e empresas da revisão. Quais competências distintas relavrar? |
-| `app/ponto/registro_batida.py:48` | Colaborador/ID, instante e dia da célula. Qual a distância física para coalescer os efeitos? |
-| `app/ponto/services/par_relampago_na_lista.py:106` | Colaborador, batida e dia julgado. Os vínculos dos dois dias concordam? |
-| `app/ponto/services/par_relampago_na_lista.py:337` | Batida, colaborador, dia julgado e julgamento do evento. Qual a janela física protegida da recomposição? |
-| `app/ponto/services/par_relampago_na_lista.py:505` | Batida, empresa do fato, dia do turno e dias afetados. Quais competências entram na reabertura? |
-
-São oito chamadas estáticas, contando separadamente os dois endpoints do intervalo. Chamadas dinâmicas [nao verificado].
-
-### 3.3. Chamadores das portas de competência
-
-| Família | Chamador e fato que possui |
-|---|---|
-| Salvamento de batida | `app/ponto/registro_batida.py:267-277` — PK, colaborador, dias do salvamento, dias lavrados e eventual dia declarado. |
-| Anotação/retratação | `app/ponto/registro_batida.py:387-402` — batida e julgamento do salvamento. |
-| Exclusão | `app/ponto/registro_batida.py:435-447` — PK e união de dias julgados antes/depois da exclusão. |
-| Restauração C13 | `app/ponto/registro_batida.py:404-420` — batida, colaborador, empresas e dias do fato/salvamento. |
-| Ausência | `app/ponto/services/ausencia.py:226-242` — colaborador e intervalos administrativos. |
-| Justificativa | `app/ponto/services/justificativa.py:242,573`, `app/ponto/views.py:1883` — colaborador e `j.data_turno`. |
-| HE | `app/ponto/portas/he.py:161,250,549` — colaborador e data da decisão. |
-| Célula | `app/ponto/portas/celula.py:129-132,1406-1411,1532,1577` — colaborador/PK e datas das células. |
-| Folga | `app/escala/folgas.py:745,831`, `app/chamados/services/validacao.py:636` — colaborador e data declarada. |
-| Validação de pergunta | `app/chamados/services/validacao.py:820` — colaborador e `perg.data_evento`. |
-| Reconciliação | `app/chamados/reconciliador.py:1650` — colaborador e `evento.data`. |
-| Lavra de efeito mensal | `app/chamados/services/foto_e4b.py:78`, `app/ponto/services/fechamento.py:2302-2309` — efeito com colaborador e dia. |
-
-Consumidores de comando/script que chegam pela mesma porta:
-
-- `app/chamados/management/commands/backfill_decisoes_pergunta.py:80,150`
-- `app/chamados/management/commands/medir_passivo_slot_celula.py:154`
-- `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:342`
-- `app/ponto/management/commands/marcar_abandono_provisorio.py:98`
-- `app/ponto/management/commands/aplicar_col900.py:63`
-- `app/scripts/medir_custo_frota_razao.py:46`
-
-Todos esses últimos trabalham com datas declaradas ou já selecionadas nos respectivos fatos. Os dois chamadores produtivos encontrados que transportam diretamente timestamps de batida para `recalcular_por_evento` já transportam o conjunto dos dias julgados. (`app/ponto/registro_batida.py:276,446`)
-
-### 3.4. Desenho para o brief
-
-Assinaturas propostas.
-
-| Porta | Contrato |
-|---|---|
-| `_data_civil(quando: date \| datetime) -> date` | Nome explícito para a normalização de `_so_a_data`, preservando os ramos civis. |
-| `competencias_do_fato(colaborador, de: date, ate: date \| None = None)` | Receber datas do fato e delegar o percurso de janelas existente. |
-| `competencia_do_fato(colaborador, dia: date)` | Fato individual com data explícita. |
-| `invalidar_fechamento(colaborador, dia: date, *, motivo, ate=None, ...)` | Datas administrativas ou julgadas anteriormente. |
-| `recalcular_por_evento(colaborador, dia_do_fato=None, *, dias_da_jornada=None, ...)` | Entrada administrativa por data ou evento de batida por conjunto de dias julgados. |
-| `recalcular_na_revisao(colaborador, dia_civil: date, *, empresas_da_revisao, dias_do_fato)` | Dia físico e dias julgados transportados separadamente. |
-
-Base dessas assinaturas em `app/ponto/services/fechamento.py:1947-1993,2034-2082,2219-2299,2346-2368`.
-
-Decisões:
-
-1. `registro_batida` passa o conjunto que já recebeu do juiz do evento. O leitor mensal usa aquele conjunto. Se vazio, nenhuma lavra é inventada. (`app/ponto/registro_batida.py:267-277,435-447`)
-2. A exclusão continua conservando os dias julgados antes do delete, inclusive quando o julgamento posterior falha. (`app/ponto/tests/test_juiz_unico_eventos.py:429-452`)
-3. C13 conserva o dia físico, o dia julgado e os demais dias afetados. A revisão sem resposta sobre o turno segue a recusa existente. (`app/ponto/services/par_relampago_na_lista.py:324-342`)
-4. Fatos administrativos conservam ordenação dos endpoints, intervalos inclusivos e corte da empresa. (`app/ponto/services/fechamento.py:1984-1989`, `app/ponto/services/dia_pago.py:748-764`)
-5. A normalização civil permanece pura e disponível para coalescência, vínculo e guardas da revisão. (`app/ponto/registro_batida.py:48`, `app/ponto/services/par_relampago_na_lista.py:106,337,505`)
-
-**L-111.** Na assinatura escolhida, apagar o nome `_so_a_data` depois da migração, com lápide e atualização dos dublês. Morre a entrada genérica que aceita timestamp como candidato a dia da jornada na porta mensal. Também perde finalidade o `dia_do_evento` que alterna dia do turno e timestamp antes de entregar os dias julgados. (`app/ponto/services/fechamento.py:1947-1959,2254-2265`, `app/ponto/registro_batida.py:219-230`, `app/docs/LEIS.md:139`)
-
-### 3.5. REDs e mutantes específicos do aware
-
-| Cadastro e batidas/fato | Resposta | Mutante |
-|---|---|---|
-| Corte 21, turno 20/07 19h–21/07 07h, E19h/S02h. Evento julgado somente em 20/07 | Recalcular julho | Acrescentar agosto pela saída civil |
-| Mesmo turno, revisão, ambas livres | Recalcular julho e agosto | Retirar qualquer uma das competências |
-| Mesmo turno, prova unitária da porta de revisão, julho entregue | Recalcular somente agosto | Recalcular entregue |
-| Mesmo turno, restauração C13 com agosto entregue | Impedir restauração pela guarda da janela física | Proteger exclusivamente o turno |
-| Instante UTC 21/07 02h, localizado em 20/07 23h | Competência civil julho | `.date()` diretamente no UTC |
-| Evento sem dias julgados | Nenhuma competência inventada | `dias_da_jornada or (quando,)` |
-
-Gabaritos derivados de `app/ponto/services/fechamento.py:1957-1959,2254-2265,2355-2368`, `app/ponto/tests/test_revisar_par_relampago.py:177-195,820-829` e `app/ponto/tests/test_e5_evento_mantem_o_gravado.py:137-184`. Execução [nao verificado].
-
-### 3.6. Dinheiro
-
-A escolha errada pode deixar uma competência aberta com mensal velho, provocar relavra de outra competência ou invalidar o carimbo de uma projeção que não foi afetada. A revisão possui recálculo dentro do atomic e a invalidação altera o carimbo, com guarda própria. (`app/ponto/services/fechamento.py:2070-2082,2346-2368`)
-
-O valor afetado precisa ser medido no escritor real por competência e colaborador. Impacto de produção [nao verificado].
-
-## 4. Sítio 16 — ramo naive
-
-### 4.1. Pergunta, autoridade e chamadores
-
-O ramo naive devolve a data escrita no próprio valor, pois o datetime não carrega fuso. Ele integra a mesma normalização civil e os mesmos oito sítios de chamada do item 3.2. (`app/ponto/services/fechamento.py:1947-1959`)
-
-Existe prova de que algumas portas administrativas recebem datas declaradas, inclusive justificativas, ausências e células. Ocorrência produtiva de timestamp naive de batida chegando a `_so_a_data` [nao verificado]. (`app/ponto/services/justificativa.py:242,573`, `app/ponto/services/ausencia.py:226-242`, `app/ponto/portas/celula.py:129-132`)
-
-### 4.2. Desenho
-
-Conservar o ramo naive na assinatura civil explícita `_data_civil`. Um datetime naive pode ser interpretado como representação de um fato civil declarado nessa entrada. O contrato de eventos de batida recebe dias julgados e exige datas, as
-
-[truncado em 20000 de 33279 caracteres]
-
-_4965 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4966 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
