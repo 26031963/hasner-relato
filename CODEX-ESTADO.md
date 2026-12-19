@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:40** · publicado em **19/12/2026 02:40** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:42** · publicado em **19/12/2026 02:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:42 · sessao 364ced0766f3 · - · - · origem=Ronald (tmux)
+
+- `empresas_exportadas_no_escopo(mes, ano, empresa_ids=ids)` consulta o juiz K6 e aceita IDs explícitos, incluindo empresas inativas. Cite `app/ponto/services/fechamento.py:1867-1911`.
+- O predicado K6 exige TXT vigente sem invalidação. Cite `app/folha/export.py:668-706`.
+- `empresas_com_competencia_guardada(mes, ano, empresa_ids=ids, exportadas=exportadas)` determina quais empresas estão efetivamente guardadas. Cite `app/ponto/services/fechamento.py:1932-1944`.
+- A guarda da cópia contém somente setembro de 2026. Outubro, novembro e dezembro estão fora dela. Cite `app/ponto/services/fechamento.py:39-53`.
+- `calcular_devido=True` com leitura pura permite calcular até competências guardadas, medindo o devido hipotético. Cite `app/ponto/services/fechamento.py:648-678,746-762,792-810`.
+- As exportações efetivas da sombra estão [não verificado].
+- O fechamento retorna 26 campos, incluindo mês, ano e quantitativos em horas, minutos, dias e contagens. Cite `app/ponto/management/commands/aplicar_09_corte_b.py:71-78`, `app/ponto/services/fechamento.py:2171-2175`. O impacto em reais está [não verificado]. O Domínio calcula reflexos da folha. Cite `app/folha/export.py:419-475`.
+
+## 19/12 02:41 · sessao 01a96a46a392 · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
+
+RESUMO: achado 0 | proximo: Code executar RED-CERTO, suite e mutantes | onde: app/escala/services/cadastro_realidade.py:1222
+
+## Cura
+
+- Supressão pela identidade medida em `ecs_a11` e pelo mês civil de `medido_ate`. Retirada a consulta ao vínculo vigente no fim medido. `app/escala/services/cadastro_realidade.py:1027,1134-1139,1222-1226`.
+- Ajustados os controles de identidade desconhecida. `app/folha/tests/test_dono_cadastral_do_dia.py:527-530,738-765`.
+
+## RED
+
+- `test_a11_datada_representa_lavra_apos_troca_retroativa_no_fim_medido` exige exclusivamente a datada de A, seu endereço e uma ocorrência no placar. `app/folha/tests/test_dono_cadastral_do_dia.py:579-616`.
+- `test_a11_datada_representa_lavra_apos_encerrar_vinculo_sem_sucessor` exige exclusivamente a datada após o encerramento de A. `app/folha/tests/test_dono_cadastral_do_dia.py:618-635`.
+- Ajustado `test_a11_datada_representa_agregada_do_mes_e_vinculo_medidos` para exigir ambas quando falta `ecs_a11`. `app/folha/tests/test_dono_cadastral_do_dia.py:520-535`.
+
+## Mutantes
+
+Cada diff foi conferido individualmente com `git apply --check`. A execução dos respectivos testes está [nao verificado]. [nao verificado]
+
+### M1 — Restaurar a exigência do vínculo vigente no fim medido
+
+Deve morrer nos dois RED novos. `app/folha/tests/test_dono_cadastral_do_dia.py:579,618`.
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1219,8 +1219,11 @@
+                 continue
+             if cod == 'A11':
+                 da_lavra.add(cid)
++                from escala.alimentacao import vinculo_do_dia_carregado
+                 ec_medido = (d.get('ecs_a11') or {}).get(str(cid))
+-                if ec_medido is not None and mes_da_lavra is not None and any(
++                ec_da_lavra = (getattr(vinculo_do_dia_carregado(cid, dia_da_lavra), 'pk', None)
++                               if dia_da_lavra is not None else None)
++                if ec_medido is not None and ec_medido == ec_da_lavra and mes_da_lavra is not None and any(
+                         a['codigo'] == 'A11' and a['ec_do_dia'] == ec_medido
+                         and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
+                     continue
+```
+
+### M2 — Ignorar a igualdade do EC
+
+Deve morrer em `test_a11_agregada_do_vinculo_de_ontem_e_datada_do_novo`. `app/folha/tests/test_dono_cadastral_do_dia.py:511`.
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1221,7 +1221,7 @@
+                 da_lavra.add(cid)
+                 ec_medido = (d.get('ecs_a11') or {}).get(str(cid))
+                 if ec_medido is not None and mes_da_lavra is not None and any(
+-                        a['codigo'] == 'A11' and a['ec_do_dia'] == ec_medido
++                        a['codigo'] == 'A11'
+                         and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
+                     continue
+                 _e = por_cod.setdefault(cod, {'colabs': set(), 'ocorrencias': 0})
+```
+
+### M3 — Ignorar a igualdade do mês
+
+Deve morrer em `test_a11_agregada_e_datada_do_mes_anterior_do_mesmo_vinculo`. `app/folha/tests/test_dono_cadastral_do_dia.py:501`.
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1221,8 +1221,7 @@
+                 da_lavra.add(cid)
+                 ec_medido = (d.get('ecs_a11') or {}).get(str(cid))
+                 if ec_medido is not None and mes_da_lavra is not None and any(
+-                        a['codigo'] == 'A11' and a['ec_do_dia'] == ec_medido
+-                        and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
++                        a['codigo'] == 'A11' and a['ec_do_dia'] == ec_medido for a in cad.get(cid, ())):
+                     continue
+                 _e = por_cod.setdefault(cod, {'colabs': set(), 'ocorrencias': 0})
+                 _e['colabs'].add(cid)
+```
+
+### M4 — Inferir o EC ausente pelo cadastro atual
+
+Deve morrer em `test_a11_datada_representa_agregada_do_mes_e_vinculo_medidos`. `app/folha/tests/test_dono_cadastral_do_dia.py:528-530`.
+
+```diff
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1220,6 +1220,9 @@
+             if cod == 'A11':
+                 da_lavra.add(cid)
+                 ec_medido = (d.get('ecs_a11') or {}).get(str(cid))
++                if ec_medido is None and dia_da_lavra is not None:
++                    from escala.alimentacao import vinculo_do_dia_carregado
++                    ec_medido = getattr(vinculo_do_dia_carregado(cid, dia_da_lavra), 'pk', None)
+                 if ec_medido is not None and mes_da_lavra is not None and any(
+                         a['codigo'] == 'A11' and a['ec_do_dia'] == ec_medido
+                         and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
+```
+
+## Entrega
+
+- [r.md](/tmp/tmp.FJHngBzV9N/r.md) com o relato e os quatro mutantes.
+- Validação sintática e `git diff --check` concluídos nos dois arquivos autorizados.
+- RED, suíte e execução dos mutantes reservados à certificação pelo Code [nao verificado]. [nao verificado]
+
+## 19/12 02:41 · sessao db53be6e1a13 · - · - · origem=Ronald (tmux)
+
+O item 9 da O67b é mensurável em leitura mediante cobertura aprovada de atestado, folga suprimida pelo juiz de precedência, rótulo real de abono e linha diária lavrada com zero minutos abonados. O PDF utiliza esse mesmo rótulo. `app/ponto/precedencia.py:383-411`, `app/ponto/services/dia_decidido.py:485,543-556`, `app/relatorios/pdf_espelho.py:176-249,636-646`.
+
+O código proposto foi enviado ao agente principal. Os demais itens dependem da sombra.
 
 ## 19/12 02:40 · sessao db53be6e1a13 · - · - · origem=Ronald (tmux)
 
@@ -1810,32 +1929,4 @@ O desenho cabe na regra existente, com uma condição simplificada e a retirada 
 - **2328**, **2350** — sombra. A seleção real instancia o motor (app/core/regua_cct.py:428-482, app/ponto/motor_calculo_v2.py:3928-4007).
 - **2330** — reprodução em sombra. O sinal histórico identifica uma batida e a trilha correspondente (app/ponto/services/par_relampago_na_lista.py:258-279). Identidade histórica das duas batidas do par embutido [nao verificado].
 
-## 19/12 02:29 · sessao da508c7e0b6c · - · - · origem=Ronald (tmux)
-
-- **1402** — medir divergência por data entre `datas_falta_janela` e o carimbo `detalhe['falta_min']` das linhas de `linhas_do_periodo`. Ausência de linha é indeterminação. Rateio por `minutos_de_falta_por_dia`. (app/folha/export.py:125,169; app/ponto/services/dia_pago.py:305-308,373-379,879)
-- **2311** — medir abono positivo pelo `por_dia_da_grade`, utilizando `grade_da_celula` e cobertura vigente aprovada pelo catálogo SUPRIME. A carga em lote fornece células, vínculos e coberturas. Erro do TXT histórico [nao verificado]. (app/ponto/services/fechamento.py:1280-1335; app/escala/services/leitor_celula.py:487; app/ponto/turnos.py:3295-3412; app/ponto/catalogo/ausencias.py:293)
-- **2832** — medir parcialmente tipos ativos sem faixa declarada que vencem pelo juiz `fatos_do_periodo`, com fallback confirmado por `faixa_de`. Exceções e recusas omitidas requerem reprodução. (app/docs/BACKLOG.md:2254,2832; app/ponto/precedencia.py:76,259,397)
-- **1593** — fora. O relatório padrão consulta o juiz de desligamento e o filtro explícito de situações corresponde à seleção solicitada. O filtro cru no export está na trava de âncora. (app/relatorios/services.py:124-130,190,247; app/folha/export.py:930)
-- **2845** — fora da medida de dinheiro. O escritor produz instante local naive, o leitor temporal normaliza o fuso e o juiz de lastro consulta o estado da lâmpada. Alteração causal de julgamento [nao verificado]. (app/ponto/management/commands/gerar_celulas.py:36-69; app/ponto/marcos.py:117-139; app/ponto/services/lastro.py:180)
-
-## 19/12 02:28 · sessao cb908123a405 · - · - · origem=Ronald (tmux)
-
-**A cura cabe na própria SELOS-LENTOS-CENSO-300.** O aval específico manda executar a fatia 2/2 como pré-requisito da SELOS n9, mantendo 420 s até comprovar folga em 300 s. Proíbe aumento de teto e retirada do selo. O PRONTO continua exigindo 168 mutantes mortos sem amostrar nem pular. `app/docs/CORTES.md:727`, `app/docs/BACKLOG.md:1528`.
-
-- A moratória de ferramentas impede **obra nova** que toque `bin/`, `.claude/` ou `CLAUDE.md`, mas preserva as obras do comboio. Também admite exceção por bug provado que trave pouso de produto e estabelece uma bateria de host por vez na VM. Seu encerramento efetivo está [nao verificado]. `app/docs/BACKLOG.md:3326-3328`.
-- A L-117 veda propor ou numerar lei nova sem corte literal. O aval SELOS-LENTOS-JA está expressamente registrado como regra de obra. `app/docs/LEIS.md:140`, `app/docs/LEIS.md:544`.
-- O congelamento posterior da ESMERIL alcança a troca do wrapper. O orquestrador foi redirecionado ao runner e espera o pouso do registro do job. A dependência declarada é a ESMERIL esperar SELOS, conforme seu aval. `app/docs/CORTES.md:711`, `app/docs/CORTES.md:727`, `app/docs/CORTES.md:729`, `app/docs/CORTES.md:735-739`, `app/docs/BACKLOG.md:2965`.
-- MUTANTE-SO-NO-FIM altera o momento da bateria de mutantes da obra, preservando integralmente sua lista e o portão. Não autoriza reduzir os 168 mutantes internos do selo. `app/docs/CORTES.md:720`.
-- Contrato de volta: RED que morde, mutantes, inteira da cópia, opus final e pouso próprio do instrumento, observando o rito da petrea. `app/docs/LEIS.md:133`, `app/docs/LEIS.md:149`, `app/docs/BACKLOG.md:2966`.
-
-## 19/12 02:28 · sessao 52bd7a2fb0c2 · - · - · origem=Ronald (tmux)
-
-**1553 — O70** admite medida em leitura dos dias com célula sem geradora e vínculo reconhecido pelo juiz. O mesmo juiz exclui as células intencionalmente sem vínculo. `app/escala/alimentacao.py:240-298`, `app/ponto/services/vigia_cadastro_futuro.py:64-88`.
-
-**2239 — FERIADO-NASCER-ACHADOS-V1** admite medida parcial da exposição atual de vínculos futuros excluídos da propagação, com alteração efetiva da classificação do dia pelos juízes de feriado e jornada. `app/colaboradores/services/feriado_do_posto.py:181-225`, `app/escala/models.py:1399-1553`.
-
-As funções e assinaturas verificadas foram encaminhadas ao agente principal. Minutos e divergências efetivas do TXT permanecem [nao verificado].
-
-As demais dívidas deste grupo exigem reprodução de portas, concorrência ou decisão cadastral do DP. `app/docs/BACKLOG.md:2196-2200,2240`.
-
-_4738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4741 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
