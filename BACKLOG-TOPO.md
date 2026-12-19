@@ -40,9 +40,9 @@ lista — ela e o que esta EM PE._
 | **O29** | RELATORIO-ATESTADOS-FOTOS | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O30** | AUSENCIAS-DRAWER-E-LOTE | espera aval |
 | **O31** | ESTEIRA-RETA-FINAL | **recebido -- obra de ESTEIRA/FABRICANTE |
-| **O32** | ZUMBIDO | **recebido -- obra de ESTEIRA/FABRICANTE |
+| **O32** | ZUMBIDO | espera corte |
 | **O33** | CARTAO-TOTAL-IGUAL-SOMA | espera `!` |
-| **O34** | FATIA-ANCORA-ENVELHECE | espera `!` |
+| **O34** | FATIA-ANCORA-ENVELHECE | espera corte |
 | **O35** | CONTRATOS-14 | espera `!` |
 | **O36** | PRONTA-QUE-NAO-POUSA | **NO AR** -- curado e no ar; o 1 item fi |
 | **O37** | UMA-FOLGA-NAO-APAGA-A-FASE-DO-12X36 | espera `!` |
@@ -53,7 +53,7 @@ lista — ela e o que esta EM PE._
 | **O42** | ESTEIRA-SECA-25-09 + ADENDO | **8 de 10 feitos; 1 e 2 em cura** |
 | **O43** | RASTRO-ADMIN | **livre** |
 | **O44** | ARQUIVO-SIMPLES v2 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O45** | EM-ABERTO-CARTAO-X-TELA | **REMEDIDO 02/10 06:2x, e o fato e MAIS  |
+| **O45** | EM-ABERTO-CARTAO-X-TELA | espera corte |
 | **O46** | EXECUTA-CLAUDE-6 / SINAL-QUE-MENTE | o que afirma |
 | **O47** | AUDITORIA-JSP02: ato de admin sem IP | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O48** | FECHAMENTO-ONLINE | espera aval |
@@ -80,30 +80,30 @@ lista — ela e o que esta EM PE._
 | **O69** | VINCULO-DO-DIA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O70** | GERADORA-EM-TODA-CELULA | **livre** -- entra APOS a O68 |
 | **O71** | REJULGAR-09 | espera `!` |
-| **O72** | COL704-MARCO-DO-DIA-SEGUINTE | **P7.1 -- fura a fila, antes do apply da |
+| **O72** | COL704-MARCO-DO-DIA-SEGUINTE | espera corte |
 | **O73** | VOLTA-DO-INTERVALO-COBRADA-COMO-ATRASO | espera corte |
 | **O74** | ROTULO-PELA-DEFINICAO | espera corte |
 | **O75** | MEDIDOR IMPRIME O UNIVERSO DE CAMPOS | **livre, esteira** |
 | **O76** | DIA DO PLANTAO VEM DO MARCO, NAO DA DATA CIVIL DA ENTRADA | espera corte |
-| **O77** | SELO DA L-084 | **livre** |
+| **O77** | SELO DA L-084 | espera corte |
 | **O78** | SELO DA L-086 | **FECHADA: o selo EXISTE** -- `ponto/tes |
 | **O79** | SELO DO VOCABULARIO falta x furo | **livre** |
 | **O80** | FECHADA 27/09 10:1x | **livre, prioridade** |
 | **O81** | ATA-SEM-LAMPADA | espera corte |
 | **O81** | o espelho cai no builder na 09 por ata AGREGADA de 08/2026 | espera corte |
 | **O82** | PORTAO-DA-SOMBRA-CEGO-ENTRE-00-E-04 | espera aval |
-| **O83** | E6-CLASSES | **em curso** |
+| **O83** | E6-CLASSES | espera corte |
 | **O84** | FECHADA 27/09 ~14:5x | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O85** | BURACO DE VINCULO: dia com batida e sem escala vigente nao entra em soma nenhuma | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O86** | O PAREADOR NAO FECHA TENDO `S` NA MAO | **livre, depois da O85 e da O84** |
+| **O86** | O PAREADOR NAO FECHA TENDO `S` NA MAO | espera corte |
 | **O87** | NAO HA GUARDA CONTRA INTERVALO FORA DO TURNO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O88** | O PAREAMENTO NAO SABE O QUE A L-084 JA SABE | **livre, com a O86** |
+| **O88** | O PAREAMENTO NAO SABE O QUE A L-084 JA SABE | espera corte |
 | **O89** | O MOTOR MUTACIONA A `Batida` QUE RECEBE | espera `!` |
-| **O90** | O PLACAR DO TICKETS GUARDA O HASH DO ULTIMO PUSH, ENTAO NASCE VELHO | **livre, pequena** |
+| **O90** | O PLACAR DO TICKETS GUARDA O HASH DO ULTIMO PUSH, ENTAO NASCE VELHO | espera corte |
 | **O91** | FECHADA 27/09 10:3x pelo corte "nao instala" | espera `!` |
 | **O92** | PREVISTO DO DIA EM LOTE | **livre, pequena e de caminho quente** |
 | **O93** | FOLGA-TRABALHADA-HERDA-O-DIA-ANTERIOR | espera aval |
-| **O94** | TURNO ABERTO DEIXA DE SER PAGO | espera `!` |
+| **O94** | TURNO ABERTO DEIXA DE SER PAGO | espera corte |
 | **O95** | A PAUSA DECLARADA ABSORVE QUEM NAO VOLTOU | espera aval |
 | **O96** | PAUSA MAXIMA E CADASTRO DA ESCALA, nao constante de classe | espera aval |
 | **O97** | SELO VAZIO DESDE 30/06 | **FECHADA 30/09 21:1x -- os DOIS selos v |
@@ -157,7 +157,7 @@ lista — ela e o que esta EM PE._
 | **O146** | HE-FIXA-DA-ESCALA-E-CADASTRO | espera corte |
 | **O147** | OS 3 ATRASADOS DA 09 | PAREI |
 | **O148** | FOLGAS DUPLICANDO | nao comecado |
-| **O149** | 3 VINCULOS COM FIM ANTES DO INICIO | ENCAIXE. Mudanca de dado de VINCULO e NU |
+| **O149** | 3 VINCULOS COM FIM ANTES DO INICIO | espera corte |
 | **O150** | FURO DO HOOK NAO-PARAR | ENCAIXE. Selo de host, sem Django |
 | **O151** | OS 13 CHAMADOS DO `--forcar` DE 02/10 | ENCAIXE. Retratacao pela porta (`chamado |
 | **O152** | BUSCA-DA-CASA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
@@ -178,7 +178,7 @@ lista — ela e o que esta EM PE._
 | **O167** | OS QUATRO CADASTROS FICAM SOMENTE LEITURA NO DJANGO ADMIN | espera corte |
 | **O168** | A GUARDA DE CONVERSA VALE NO EVENTO, NAO SO NA VARREDURA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O169** | O CHAMADO DE CLUSTER MORRE POR IDADE, NAO POR LASTRO -- E ISSO E LEI NA MESA DELE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O170** | JUIZ-DE-CHAMADO: OS 12 GANCHOS, COM OS 4 PRE-REQUISITOS NA FRENTE | espera aval |
+| **O170** | JUIZ-DE-CHAMADO: OS 12 GANCHOS, COM OS 4 PRE-REQUISITOS NA FRENTE | espera corte |
 | **O171** | O GRAVADO DA FOLHA NAO SEGUIU A ATA CURADA PELO O142 | espera corte |
 | **O172** | A `impressao_insumos` NAO IDENTIFICA O DIA QUE A GEROU | achado de carona do O142, **nao tocado** |
 | **O173** | O SELO DO IMPORT TARDIO TEM A DIRECAO INVERTIDA | **O RED DELE MORREU NO DEPLOY DAS 10:02* |
@@ -197,11 +197,11 @@ lista — ela e o que esta EM PE._
 | **O186** | LEI-PROTEGE-SITIO: a lei escrita passa a MORDER no diff | espera corte |
 | **O187** | MAPA-QUEM-LE: o MAPA lista, por campo de ata/fechamento, quem LE | espera corte |
 | **O188** | SELO-DE-PENDENTE-POR-CHAMADA: o selo de PENDENTES casa FRASE LITERAL, e renomear passa por | **REGISTRADO, NAO CONSTRUIR** -- fila 2, |
-| **O189** | MEDE-OS-73-DE-ATA-ZERO | **MEDIDA e PUBLICADA** (RELATO 13:3x): 7 |
+| **O189** | MEDE-OS-73-DE-ATA-ZERO | espera corte |
 | **O190** | O VIGIA PERIODICO E CEGO AO NUCLEO. | fila 2, depois do pouso do `cert-ast` |
 | **O191** | A PALAVRA SEM NUMERO, E O ZERO DECLARADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O192** | A COPIA E DOS DOIS PROJETOS, OS TRES `--tmpfs` SAO DE UM | **ABERTA, e PERTENCE AO POUSO DO `cert-a |
-| **O193** | O ALARME `vigia_sem_efeito` NAO MIGROU PARA A PAUSA COM DONO | **ABERTA, INSTRUMENTO -- pouso proprio p |
+| **O193** | O ALARME `vigia_sem_efeito` NAO MIGROU PARA A PAUSA COM DONO | espera corte |
 | **O194** | O TETO TEMPORAL DA LAVRA NAO ESPERA O TURNO DO DIA DE FOLGA | **REGISTRADO, NAO CONSTRUIDO** -- defeit |
 | **O195** | A GUARDA L-085 MANDA O TURNO PARA O DIA DE FOLGA, E O SELO DA O76 NAO MORDE | espera `!` |
 | **O196** | A FOTO DA PORTA DE RELAVRATURA COBRE UMA TABELA DE DUAS, E A CASA JA TINHA ESCRITO ISSO | **registrado, nao construido** -- a orde |
@@ -216,12 +216,12 @@ lista — ela e o que esta EM PE._
 | **O206** | PAINEL-OFERECE-COBRAR-NAO-REABRIR | espera `!` |
 | **O207** | VINCULO-INICIO-DECLARADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O209** | A ATA DA FROTA ESTA STALE CONTRA O JUIZ DE HOJE | espera `!` |
-| **O210** | A DERIVA DA COMPETENCIA 10: 174 de 572 fechamentos | **portao aberto** -- comp 10 aberta, app |
+| **O210** | A DERIVA DA COMPETENCIA 10: 174 de 572 fechamentos | espera corte |
 | **O211** | REGUA-PELA-EMPRESA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O212** | O INCREMENTAL DA SOMBRA NAO FECHA A FK DO CADASTRO | **fila 2, pouso de INSTRUMENTO proprio** |
 | **O213** | O TIPO DERIVADO DO MOTIVO DISCORDA DO TIPO DA ATA NO MESMO MARCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O214** | HE-DECISAO-EM-ESCALA | espera `!` |
-| **O215** | PAUTA-DP-09-RELAVRATURA: O NUMERO DO DOMINIO, TXT x TXT | **sem portao** -- e MEDICAO na sombra, n |
+| **O215** | PAUTA-DP-09-RELAVRATURA: O NUMERO DO DOMINIO, TXT x TXT | espera corte |
 | **O216** | O NUMERO DA L-103 SE REPUBLICA COM O JUIZ CURADO | **sem portao** -- conta e publica, PRE-A |
 | **O217** | A LAVRATURA NAO E PONTO FIXO: relavrar de novo muda o numero | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O218** | BATERIA-DA-LAVRATURA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
@@ -233,7 +233,7 @@ lista — ela e o que esta EM PE._
 | **O224** | DIETA-DO-CLAUDE-MD | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O225** | UM ROTULO DE EFEITO SEM NENHUM LEITOR DE TEMPLATE | livre -- e tela e tag, nao numero. Fila  |
 | **O226** | DUAS VERDADES SOBRE "ESTE PARAMETRO TEM EFEITO" | livre. Fila de INSTRUMENTO (ordem dele d |
-| **O227** | O GUARDA DA L-092 RECUSA LEITURA | livre -- nao toca numero, so quem pode P |
+| **O227** | O GUARDA DA L-092 RECUSA LEITURA | espera corte |
 | **O228** | ESMERIL-CELULA-TURNO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O229** | OS IRMAOS DA O145 -- o que o censo dos dois leitores achou e a O145 NAO cura | **na fila, nenhum comecado** -- nascem d |
 | **O230** | SONDA-LEITURA-[nome]: o dev da casa le TUDO e nao escreve em nada | **POUSO 1 FECHADO** 09/10 14:1x: `bin/so |
@@ -252,7 +252,7 @@ lista — ela e o que esta EM PE._
 | **O243** | ESMERIL-3-VALIDACAO | **registrada 10/10 11:4x, nada construid |
 | **O244** | CONTRATOS-DAS-FAMILIAS | **registrada 10/10 11:4x, nada construid |
 | **O245** | DIAGRAMA-VIVO-EXPLICA | **registrada 10/10 11:4x, nada construid |
-| **O246** | BACKFILL-ACEITE-FOLGA | **registrada 10/10 16:0x, nada construid |
+| **O246** | BACKFILL-ACEITE-FOLGA | espera corte |
 | **O247** | UNIVERSO-CRU-PAREAR-TURNOS + TRIPWIRE B5-j | espera corte |
 | **O248** | JUIZ-DIA-ENCERRADO | espera corte |
 | **O249** | JUIZ-PAR-COMPLETO | espera aval |
@@ -317,19 +317,19 @@ lista — ela e o que esta EM PE._
 | **O308** | O207-TELA-LE-O-VINCULO | **FEITA 13/12**: merge 6762eb096 no ar 1 |
 | **O309** | O223-AVISO-DO-EMPATE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O310** | O256-E4-FALTA-O-RAIO-X | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O311** | O206-PUSH-NATIVO-E-COBRANCA-DE-DISPUTA | ABERTA -- fila 2 (UI). O painel de cobra |
-| **O312** | O214-COLAB-SINTETICO-COM-HE | ABERTA -- insumo. O codigo do item 2 da  |
+| **O311** | O206-PUSH-NATIVO-E-COBRANCA-DE-DISPUTA | espera corte |
+| **O312** | O214-COLAB-SINTETICO-COM-HE | espera corte |
 | **O313** | OBRA-INTERROMPIDA-VOLTA-SOZINHA -- o medidor | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O314** | COL427-O-DIA-CUSTA-UMA-VEZ-SO | ABERTO |
 | **O315** | ABSURDO-E-REGRA-SO-DA-CLASSE-P | espera corte |
 | **O316** | AS-CINCO-MENORES-DO-ESMERIL | espera `!` |
 | **O317** | O306-PASSIVO-ENTRA-PELA-PORTA | espera corte |
 | **O318** | CARD DE PERGUNTA VALIDADA SEM PLANTIO NAO OFERECE FORMULARIO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O319** | SMOKE DAS RESPOSTAS NOVAS E SEPARADO | ABERTO 18/10. Nao e o mesmo smoke do car |
+| **O319** | SMOKE DAS RESPOSTAS NOVAS E SEPARADO | espera corte |
 | **O320** | A FORMA MUDOU PELO CORTE DE 19/10 00:0x, O ASSUNTO E O MESMO: os 36 dias `discordante` vir | espera corte |
 | **O322** | AFASTADO NAO SE COBRA | espera corte |
 | **O323** | O PARAMETRO QUE MUDA DINHEIRO E NAO TINHA TELA | espera `!` |
 | **O324** | O PLACAR DO EVAL CONTA FALHA DO PROPRIO JUIZ COMO DEFEITO DO MEDIDO. | FILA 2 -- INSTRUMENTO, pousa separado (L |
-| **O325** | A COMPETENCIA 09 TEM 601 DE 607 FECHAMENTOS VENCIDOS E NINGUEM OS RE-DERIVA. | FILA 1 -- dono **ESTRUTURA** (L-099), fa |
+| **O325** | A COMPETENCIA 09 TEM 601 DE 607 FECHAMENTOS VENCIDOS E NINGUEM OS RE-DERIVA. | espera corte |
 | **O326** | `PerguntaDisputa` NASCE SEM CARIMBO, ENTAO TODO CENSO DELA E PISO. | FILA 2 -- INSTRUMENTO, pousa separado (L |
 | **O327** | O ORACULO DA 10 NAO JULGA 107 DE 608 E ESSA FALHA NAO TEM DONO. | espera aval |

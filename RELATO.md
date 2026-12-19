@@ -935,6 +935,17 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 01:45 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_f4l/r.rc (01:44 rc=1): 20.746 testes, 2 vermelhos, os dois em fixture vizinha que simula vinculo sem posto ou nao simula o carregador; producao conferida
 - 01:45 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: construtor_f4m (duas fixtures) -> Codex
 - 01:45 PUXADA BO-ROTULO-TERCEIRO-VOCABULARIO -> vaga Codex livre
+- 01:47 REGISTRO-LIMPO pedaco 1: PAROU: 356 de 363 arquivadas, faltam 7: ORFAS-VOLTOU (reaberta); GUARDA-LE-O-JUIZ e E3-10-CURA-NO-ESCRITOR (absorvidas por lei, sem obra dona); QUEIMA-ATE-1800, FIO-E0-V4-E4B e GRADE-MESTRA (formato da linha); E4C-F5-FILA-OPUS (id repetido). BACKLOG 356 linhas trocadas, nenhuma a mais nem a menos; texto antigo no RELATO-ARQUIVO.md (+2.497 linhas); 2a rodada = 0. Reversao: tar xzf logs/REGISTRO-LIMPO/antes_do_vivo.tgz, so se nada mais tiver sido escrito nos dois arquivos
+- 01:47 colhido REGISTRO-LIMPO-1812-1830 r.rc (01:46 rc=0): aval conferido verde, recibo gravado
+- 01:47 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f7/r.rc (01:45 rc=0): f7 6f8b65789, so teste, ruff limpo; recorte com controle, RED e 56 mutantes no ar
+- 01:47 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4l/r.rc (01:45 rc=0): controle 271 verdes, RED com 9 falhas, 3 de 3 mutantes mortos
+- 01:47 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_f4l/r.rc (01:45 rc=3): nao aberto, a volta f4l ficou vermelha
+- 01:47 colhido BO-ROTULO-TERCEIRO-VOCABULARIO inteira_f4l/r.rc (01:45 rc=3): nao aberta, a volta f4l ficou vermelha
+- 01:47 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_j1/r.rc (01:45 rc=0): volta da juncao 5db2f1f28 verde; verificador e inteira abrem sozinhos
+- 01:47 DESPACHO REGISTRO-LIMPO: peneira das 229 dividas em 10 lotes, dinheiro primeiro -> Codex
+- 01:50 colhido BO-ROTULO-TERCEIRO-VOCABULARIO construtor_f4m/r.rc (01:49 rc=0): as duas fixtures curadas, mas o ruff recusa 3 vezes (B023); sem commit
+- 01:50 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: construtor_f4n (f4m + ruff) -> Codex
+- 01:50 colhido MOTOR-LE-O-TURNO volta_n1k/r.rc (01:49 rc=0): n1k 09a3073ae verde; o verificador abre pelo lancador
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
