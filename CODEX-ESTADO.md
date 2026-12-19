@@ -1,7 +1,88 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 17:55** · publicado em **19/12/2026 17:56** (UTC-3)
+> Ultima resposta processada: **19/12/2026 17:57** · publicado em **19/12/2026 17:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 17:57 · sessao f15461f8e7db · - · - · origem=Ronald (tmux)
+
+**Item 7 — consulta ORM de leitura para contagem total.**
+
+O período é a competência pelo corte da empresa, usando `janela_fechamento`; a competência não corresponde ao mês civil (`app/ponto/janelas.py:22-33,48-69`). O dia de cada batida vem de `CargaDaJanela.dia_das_batidas`, incluindo a atribuição pelo juiz de turno que atravessa a meia-noite (`app/ponto/turnos.py:3027-3054,3380-3383`). Batida viva tem `retratada_em IS NULL`, inclusive pendente de aprovação (`app/ponto/turnos.py:2992-2998,3014-3024`).
+
+```python
+from collections import defaultdict
+from datetime import datetime, time, timedelta
+
+from django.utils import timezone
+from colaboradores.models import Colaborador
+from ponto.janelas import janela_fechamento
+from ponto.turnos import CargaDaJanela, batidas_apuraveis
+from ponto.precedencia import fatos_do_periodo
+from ponto.services.simular_dia import grade_dia
+
+agora = timezone.now()
+hoje = timezone.localdate(agora)
+nomes = ('11/2026', '12/2026', '90d')
+cs = list(Colaborador.objects.filter(
+    pk__in=batidas_apuraveis(None)
+    .filter(timestamp__lte=agora).values('colaborador_id')
+).select_related('empresa'))
+
+js = {
+    c.pk: dict(zip(nomes, (
+        janela_fechamento(11, 2026, c.empresa),
+        janela_fechamento(12, 2026, c.empresa),
+        (hoje - timedelta(days=89), hoje),
+    ))) for c in cs
+}
+
+pessoas = {s: set() for s in nomes}
+dias = dict.fromkeys(nomes, 0)
+
+if cs:
+    ini = min(a for j in js.values() for a, z in j.values())
+    carga = CargaDaJanela(cs, ini, hoje)
+    for c in cs:
+        mapa = carga.dia_das_batidas(c, ate=agora)
+        tipos = defaultdict(list)
+        for b in batidas_apuraveis(c).filter(
+            pk__in=mapa, timestamp__lte=agora
+        ):
+            d = mapa[b.pk]
+            if d is not None and ini <= d <= hoje:
+                tipos[d].append(b.tipo)
+
+        fatos = fatos_do_periodo(
+            c, ini, hoje,
+            celulas_geradoras=carga.celulas_de(c.pk, ini, hoje),
+            diagnosticar=True,
+        )
+        for d, ts in tipos.items():
+            if not ts or len(ts) % 2 or ts == ['E', 'S'] * (len(ts) // 2):
+                continue
+            if fatos[d].get('faixa') != 'folga':
+                continue
+            j0 = timezone.make_aware(datetime.combine(d, time.min))
+            bs = list(batidas_apuraveis(c).filter(
+                timestamp__gte=j0,
+                timestamp__lt=j0 + timedelta(days=2),
+                timestamp__lte=agora,
+            ))
+            _, dd = grade_dia(c, bs, d, agora=agora)
+            if dd.get('tipo_dia') != 'folga':
+                continue
+            for s, (a, z) in js[c.pk].items():
+                if a <= d <= z:
+                    pessoas[s].add(c.pk)
+                    dias[s] += 1
+
+for s in nomes:
+    print(s, len(pessoas[s]), dias[s])
+```
+
+A consulta mede folga efetiva pela precedência A2, confirmada pela mesma grade do ramo `trabalhou` (`app/ponto/precedencia.py:415-431,466-489`, `app/ponto/services/simular_dia.py:5-8`, `app/ponto/services/veredito_celula.py:390-401`). Se a obra incluir feriado dispensado, a seleção da faixa deve incorporar `feriado`, que possui precedência própria (`app/ponto/precedencia.py:466-489`). `status_dia='folga_trabalhada'` sozinho incluiria outros fatos sem previsão (`app/ponto/status_dia.py:143-158`).
+
+O universo contado inclui todas as batidas vivas, mesmo protegidas ou em competência exportada. As restrições para o ato são distintas (`app/ponto/services/veredito_celula.py:20,417-424`, `app/ponto/janelas.py:87-104`). Resultado numérico [nao verificado], consulta não executada.
 
 ## 19/12 17:55 · sessao a0fed11ec7ce · - · - · origem=Ronald (tmux)
 
@@ -1837,25 +1918,4 @@ Os números abaixo são referências às linhas de `app/docs/BACKLOG.md`, sem re
 
 **Limite da leitura:** a classificação do BACKLOG abrangeu as 321 linhas. O trecho intermediário da linha 2624 ficou truncado. O código dos descartados não recebeu verificação individual exaustiva. O hash fornecido pelo usuário ficou [nao verificado] por ausência de metadados Git na cópia.
 
-## 19/12 17:27 · sessao dd3d07ecf2b1 · - · - · origem=Ronald (tmux)
-
-**3 candidatos confirmados em 136 linhas.**
-
-- **1142 — P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO.** Confirmação sem justificativa humana permanece possível (`app/chamados/services/validacao.py:705`, `:795`, `:809`, `:872`). Correção simples na origem, amparada pela L-007 e pelo aval de 30/10 (`app/docs/LEIS.md:65`, `app/docs/PROMPTS.md:1692`). Número afetado [não verificado]. A trilha impede reconstruir as confirmações históricas (`app/docs/RELATO.md:11707`). O317, antiga dependência, encerrou sua segunda fatia (`app/docs/RELATO.md:11683`).
-- **1128 — GRADE-FOLGA-GERADOR.** O gerador consulta folgas exclusivamente do vínculo (`app/escala/models.py:1431`, `:1436`, `:1460`), gravando o resultado (`app/ponto/portas/celula.py:341`, `:1465`). O juiz existente estabelece que folga manual pertence à pessoa (`app/ponto/precedencia.py:226`, `:244`, `:255`; `app/docs/CORTES.md:567`). Cura na origem para futuras, passado exige `!` (`app/docs/BACKLOG.md:1128`). Impacto [não verificado].
-- **1159 — FOLGA-TRABALHADA-RESOLVE.** O botão exclui `folga_trabalhada` e o serviço recusa o veredito em dia que não seja trabalho (`app/colaboradores/services/calendario.py:93`, `:96`; `app/ponto/services/veredito_celula.py:400`). O aval já determina a correção humana por `flip_tipo` (`app/docs/PROMPTS.md:1666`). Caso nominal col502 em `app/docs/BACKLOG.md:1159`, total [não verificado].
-
-**Contagem consolidada do trecho 954–1160 do anexo**
-
-- Instrumento, selo, cron, pista, registro técnico: 53.
-- Medida, caso sem dano demonstrado ou ato futuro: 16.
-- Pousado, absorvido ou já feito: 21.
-- Espera de lei, aval ou `!`: 7.
-- Dependência de obra aberta: 20.
-- App: 1.
-- Candidatos selecionados: 3.
-- Residual sem confirmação individual: 15.
-
-**Total: 136.** Os residuais são `BACKLOG.md:1001,1002,1004,1008,1039,1077,1080,1082,1085,1086,1096,1102,1132,1140,1144`. Não concluí a verificação integral de seus fluxos de produção.
-
-_5143 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5144 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
