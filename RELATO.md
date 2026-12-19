@@ -1,4 +1,4 @@
-PAREI: censo-ABONO-LE-O-CATALOGO | espera Codex
+PAREI: censo-ABONO-LE-O-CATALOGO | RESPONDIDA por brief corrigido (19/12 14:06, DECISOES no formato do juiz; construtor_a8g rc=0)
 
 RESPONDIDA por REARMA B3 APP-MENSAGENS-MSG-0 (19/12 13:55:04 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! APP-MENSAGENS-MSG-0 B3 | espera Ronald -- (19/12 13:46) c22 pronta: inteira verde com 20944 testes, opus final APROVADO com 0 bloqueios (logs/APP-MENSAGENS-MSG-0/final/laudo_c22.md); aval LIBERA-B3-APP-MSG0-1912-1350 recebido 13:50 (logs/AVAIS-1912/libera_b3_app_msg0_1912_1350.txt); o disjuntor so aceita o rearme feito no terminal dele, falta esse comando
 PAREI: censo-DIA-DA-BATIDA-JUIZ-UNICO | RESPONDIDA por censo e construtor_prop1 (12:04 rc=0)
@@ -1635,6 +1635,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 14:06 DESPACHO ABONO-LE-O-CATALOGO a8g: cura do observador e semente em 3 testes de ferias e chamados -> Codex construtor
 - 14:08 colhido ABONO-LE-O-CATALOGO construtor_a8g/r.rc (14:07 rc=0): so testes, sem assercao afrouxada; recorte_a8f/r.rc (14:05 rc=1) superado pela a8g
 - 14:08 DESPACHO ABONO-LE-O-CATALOGO: volta_a8g e recorte_a8g (controle, 2 RED, 13 mutantes) -> pista | verif_a8g -> Codex verificador, encadeado
+- 14:14 colhido APP-MENSAGENS-MSG-0 pouso_c22b/r.rc (14:12 rc=0): NO AR em e3b107e69, 21 arquivos, deploy ok 14:12:41, tres cascas e tres rotas provadas; B3 solto pelo Ronald as 13:55
+- 14:14 colhido DIA-DA-BATIDA-JUIZ-UNICO alcance_prop4/r.rc (14:11 rc=0): sonda e comparador prontos; rodam na sombra contra a base e a prop4
+- 14:14 DESPACHO RETOMA-VAGA: AVISO-ABONO-EM-DIA-TRABALHADO fatia 2 -> Codex construtor | fatia seguinte da APP, DNA no coletor da DIA, recomposicao da COMPETENCIA-PAGA, saldo da VINCULO -> Codex leitura com brief
+- 14:14 PUXADA AVISO-ABONO-EM-DIA-TRABALHADO -> vaga 1 (destravada pelo pouso da APP; ausencia.py fica fora, e da ABONO)
+- 14:14 PUXA ESMERIL-DA-FABRICA, PISTA-PESO, PUBLICADOR-NUMA-PASSADA, EC141-JORNADA-42H-1012-1110, ESCADA-PELA-COTA-1312-1825 -> B3-SOLTA-INSTAVEL: o comboio pousa primeiro; falta a volta_j3b, que mede tempo e espera as duas leituras da sombra
+- 14:14 PUXA REGUA-DO-PERIODO-VEM-DA-ESCALA-DE-HOJE -> DIA-DA-BATIDA-JUIZ-UNICO -> INTERVALO-PRE-ASSINALADO-CONTRATO: esmeril_espelho.py em comum; a INTERVALO esta na triagem dos 5 bloqueios
 - 14:10 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_f19/r.rc (14:09 rc=0): bloqueia 5, fila 7: B1 oraculo indeniza 60 onde o motor da 0; B2 limite com duas pausas; B3 leitores da ata sem as faltas escalares; B4 estoque de atas sem rejulgamento; B5 ata de competencia entregue sem batida apuravel. LACO nao dispara: o verificador anterior (f14) apontava outro arquivo
 - 14:10 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO triagem_f19: regressao x preexistente x entrega, produtor em producao, origem da cura e sonda de frota -> Codex leitura; inteira e DIFF seguem
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
