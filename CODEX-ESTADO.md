@@ -1,7 +1,516 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:50** · publicado em **19/12/2026 02:50** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:54** · publicado em **19/12/2026 02:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:54 · sessao adc088037d66 · - · - · origem=Ronald (tmux)
+
+**GRADE/INVENTARIO-GERADOR — achado.**
+
+- JSON contém 1.164 registros, todos com ID distinto, sendo 469 obras, 554 complementos e 141 obsoletas. Cabeçalho derivado registra 446 obras faltantes. `app/docs/GRADE-MESTRA.json:3–1166`, `app/docs/GRADE-MESTRA.md:23`.
+- BACKLOG declara conciliação de 469 para 236 obras em 11/12. Na cópia, permanecem 469. Há 188 IDs marcados MORTA e outros 83 IDs marcados SAIU DA GRADE ainda classificados como obra no JSON. `app/docs/BACKLOG.md:817,913,2062,2366,2579`.
+- Correspondência literal entre IDs encontra 1.152 dos 1.164 registros. Os 12 restantes têm identificadores sujeitos à raspagem. Identidade semântica [nao verificado]. Existem três correspondências ambíguas. `app/docs/GRADE-MESTRA.json:3–1166`, `app/docs/BACKLOG.md:722–2968`.
+- Das 1.164 linhas, 1.155 têm referência BACKLOG por número. Nenhuma referência numérica coincide com a primeira célula literal do ID atual. Exemplo, `app/docs/GRADE-MESTRA.json:3` aponta para `app/docs/BACKLOG.md:751`, enquanto o ID está em `app/docs/BACKLOG.md:817`.
+- A cauda contém 166 linhas, 161 IDs distintos, todos ausentes da GRADE por comparação literal. PAR-PELO-TURNO ocupa seis linhas da cauda e uma no bloco principal. `app/docs/BACKLOG.md:2165,3297–3462,3340–3345`.
+
+**Escritores e leitores**
+
+- Sessão mantém JSON no marco. `app/docs/GRADE-MESTRA.md:6`.
+- `placar_grade.py` lê JSON, valida tipos e IDs, gera MD e PLACAR, sela a tomada e confere igualdade byte a byte. `bin/placar_grade.py:31–51,104–134,243–313,520–549,722–767`.
+- RELATO copia a fonte, gera o placar, raspa e publica. `bin/relato.sh:93–143,246,260–261`.
+- INVENTARIO-GERADOR consome a mesma emissão, lê também BACKLOG, RELATO, testes e FILA, gera seis saídas e manifesto. `bin/gerar_inventario.py:3–40,71–79,376–401,433–491,698–732`.
+- Publicação do inventário pelo RELATO. `bin/relato.sh:169–209`.
+- Timer de cinco minutos, serviço executa RELATO. `bin/hasner-relato.timer:5–7`, `bin/hasner-relato.service:12–15`.
+- Selos existentes: `bin/tests/test_placar_grade.sh:6–21`, `bin/tests/test_inventario_gerador.sh:6–9`, `bin/tests/test_grade_publicada.py:454,646,853,923,932,1172`.
+- Hook, tela de produto ou cron Django consumidor direto da GRADE [nao verificado].
+
+A fonte de gestão indicada é o BACKLOG por ID, incorporando os campos exclusivos da GRADE sob a obra correspondente. O INVENTARIO-GERADOR já recupera ID único quando a linha citada muda, em `bin/gerar_inventario.py:376–401`. A derivação tem de preservar os campos de rito, balde, obra-mãe, resolução, portão e BO de `bin/placar_grade.py:31–51`, além da cauda integral do BACKLOG. Nenhum arquivo alterado.
+
+## 19/12 02:54 · sessao 59a581492536 · - · - · origem=Ronald (tmux)
+
+**Achado bloqueador:** `gerar_backlog.py` apagaria 166 linhas existentes depois da tabela de sítios. Dessas, 162 têm formato aceito pelo hook, abrangendo 157 IDs distintos, 156 exclusivos daquela região. Duas das 15 obras da raia vigente só aparecem fora do bloco: RECALCULO-APAGA-APROVACAO e PUBLICADOR-NUMA-PASSADA. `app/docs/BACKLOG.md:9,2968,3297–3462,3346,3355`; `bin/gerar_backlog.py:119–140`; `bin/hook_stop_fila1.py:128–141,288–310`.
+
+A recomendação é conservar BACKLOG como autoridade de identidade, dono e andamento de obra, com PENDENTES apontando para a dona pelo ID inteiro e GRADE derivando situação e referência de obra. A identidade técnica do sítio continua `família + arquivo + impressão`; o ordinal da tabela é descartável. `app/docs/BACKLOG.md:722,736,1360`; `bin/gerar_backlog.py:76–92`; `app/core/registro_baixa.py:17`.
+
+Antes de regenerar, reunir e preservar as linhas externas e resolver IDs duplicados. A alteração de fonte exigiria aproximadamente oito arquivos existentes, conforme o desenho enviado ao agente principal. O custo final depende da escolha entre projeção e referência.
+
+Censo completo de escritores, leitores e selos transmitido ao agente principal. Nenhum arquivo alterado.
+
+## 19/12 02:54 · sessao 1d349e472eea · REGISTRO-LIMPO · leitura · origem=Code
+
+RESUMO: achado 1 | proximo: instruir baixa pela L-118 | onde: app/core/juizes.py:1182
+
+## 1. Contagem atual
+
+| Família | Pendentes | Fonte |
+|---|---:|---|
+| Célula/precedência | 0 | app/core/juizes.py:387 |
+| Turno/marcos | 0 | app/core/juizes.py:417 |
+| Ausência/férias | 0 | app/core/juizes.py:460 |
+| Chamado | 0 | app/core/juizes.py:491 |
+| Feriado/prazo | 11 | app/core/juizes.py:494–515 |
+| Fechamento | 0 | app/core/juizes.py:517 |
+| Tela | 108 | app/core/juizes.py:770–1062 |
+| Portas | 123 | app/core/juizes.py:1073–1197 |
+| Batida | 0 | app/core/juizes.py:1301 |
+| Escala | 0 | app/core/juizes.py:1383 |
+| **Total** | **242** | app/core/juizes.py:1513–1517 |
+
+A distribuição do laudo fornecido fecha aritmeticamente sobre o registro atual.
+
+| Família | Válidos | Superados ou cobertos | Sem conclusão |
+|---|---:|---:|---:|
+| Tela | 84 | 22 | 2 |
+| Portas | 12 | 2 | 109 |
+| Feriado/prazo | 9 | 2 | 0 |
+| **Total** | **105** | **26** | **111** |
+
+Fonte da distribuição: laudo x_1 fornecido. Contagem do registro conferida em `app/core/juizes.py:494,770,1073`.
+
+**Minha metade compreende 62 portas**, ordinais atuais 62–123, adotando 61 entradas para a primeira metade. Dessas, 56 estavam sem conclusão e seis pertenciam à amostra anterior. `app/core/juizes.py:1135–1196`.
+
+## 2. Segunda metade das portas
+
+A pergunta comum, indicada por **Q** na tabela, é «a porta de escrita tem uso humano e smoke de clique?». Seu juiz declarado é `core/portas_da_tela.py::censo`. `app/core/juizes.py:1065–1073`.
+
+Os ordinais são os **atuais**, posteriores à retirada da antiga PORT-69. Asterisco identifica a amostra anteriormente examinada pelo laudo.
+
+Em todas as linhas VALIDO, a conclusão refere-se à existência da porta e à falta de cobertura específica demonstrada na leitura. Uso humano atual, execução dos smokes e resultado em produção [nao verificado].
+
+| familia | pergunta | arquivo:linha lido | conclusao | prova |
+|---|---|---|---|---|
+| portas 62 | Q — confirmar_ciencia | app/holerite/views.py:1508 | VALIDO | Grava ciência na linha 1528. Formulário em app/templates/holerite/meus.html:30–32. |
+| portas 63 | Q — ver_holerite_erro | app/holerite/views.py:1361 | VALIDO | Recebe beacon e grava auditoria, linhas 1361–1385. Disparo automático em app/templates/holerite/ver.html:86–108. |
+| portas 64 | Q — drawer_celula | app/holerite/views.py:414 | VALIDO | Consome POST `modo` para renderizar, linhas 432–545. Permanece no critério sintático do censo, app/core/portas_da_tela.py:55–62. |
+| portas 65 | Q — validar_e_enviar | app/holerite/views.py:604 | VALIDO | Escrita nas linhas 604–616. Botão em app/templates/holerite/_celula_lista.html:29. |
+| portas 66 | Q — reenviar_filtro | app/holerite/views.py:733 | VALIDO | Reenvio nas linhas 733–746. Botão em app/templates/holerite/_celula_lista.html:37. |
+| portas 67 | Q — upload_lote_v2 | app/holerite/views.py:1673 | VALIDO | Importação nas linhas 1714–1734. Formulário em app/templates/holerite/_drawer_modo_lote.html:13–15. |
+| portas 68 | Q — avisar_lote | app/holerite/views.py:1743 | VALIDO | Envio nas linhas 1743–1753. POST em app/templates/holerite/historico_lotes.html:57. |
+| portas 69 | Q — upload_holerite | app/holerite/views.py:1144 | VALIDO | Upload nas linhas 1144–1178. Formulário em app/templates/holerite/_drawer_modo_avulso.html:11. |
+| portas 70* | Q — aprovar_colaborador | app/ponto/views.py:1484 | VALIDO | Aprovação na linha 1538. Formulário em app/templates/ponto/partials/painel_fechamento.html:86. |
+| portas 71 | Q — aprovar_fechamento | app/ponto/views.py:1280 | VALIDO | Aprovação nas linhas 1385–1390. Formulário em app/templates/ponto/fechamento.html:224. |
+| portas 72 | Q — reabrir_colaborador | app/ponto/views.py:1457 | VALIDO | Reabertura nas linhas 1457–1475. Botão em app/templates/ponto/_fech_linha.html:59. |
+| portas 73 | Q — reabrir_periodo | app/ponto/views.py:1543 | VALIDO | Reabertura nas linhas 1543–1566. Formulário em app/templates/ponto/fechamento.html:238. |
+| portas 74 | Q — reavaliar_vazios | app/ponto/views.py:1406 | VALIDO | Reavaliação na linha 1446. Formulário em app/templates/ponto/fechamento.html:91. |
+| portas 75* | Q — recalcular_fechamento | app/ponto/views.py:1249 | VALIDO | POST nas linhas 1249–1251. Formulário em app/templates/ponto/fechamento.html:102,204. |
+| portas 76 | Q — espelho_pdf_avulso | app/relatorios/views.py:1105 | VALIDO | Processa pedido nas linhas 1105–1155. Formulário em app/templates/relatorios/espelho_pdf_avulso.html:18. |
+| portas 77 | Q — anexar_espelho_chamado | app/relatorios/views.py:1026 | VALIDO | Anexação nas linhas 1026–1060. Formulário em app/templates/chamados/detalhe_local.html:347. |
+| portas 78* | Q — login_view | app/core/views.py:42 | VALIDO | POST na linha 53. Smoke genérico usa `force_login`, app/core/tests/test_smoke_chromium.py:152. |
+| portas 79 | Q — admitir_colaborador | app/colaboradores/views.py:1210 | VALIDO | Admissão nas linhas 1210–1252. Formulário em app/templates/colaboradores/admitir.html:21. |
+| portas 80 | Q — editar_colaborador | app/colaboradores/views.py:1352 | VALIDO | Edição nas linhas 1352–1412. Formulário em app/templates/colaboradores/editar.html:25. |
+| portas 81 | Q — resetar_senha | app/colaboradores/views.py:1620 | VALIDO | Redefinição nas linhas 1620–1632. Formulário em app/templates/colaboradores/editar.html:231. |
+| portas 82 | Q — form_posto | app/colaboradores/views.py:781 | VALIDO | Criação/edição nas linhas 781–835. Rotas em app/colaboradores/urls.py:38–39. |
+| portas 83 | Q — colab_regularizar | app/colaboradores/views.py:3115 | VALIDO | Cria regularização na linha 3150. Formulário em app/templates/colaboradores/partials/_form_regularizar.html:2,25. |
+| portas 84 | Q — desligar_colaborador | app/colaboradores/views.py:1566 | VALIDO | Desliga na linha 1573. Rota em app/colaboradores/urls.py:52. |
+| portas 85 | Q — reativar_colaborador | app/colaboradores/views.py:1545 | VALIDO | Reativa na linha 1556. Rota em app/colaboradores/urls.py:53. |
+| portas 86 | Q — trocar_senha | app/core/views.py:272 | VALIDO | Troca senha na linha 292. Rota em app/core/urls.py:25. |
+| portas 87 | Q — conta_bancaria | app/colaboradores/views.py:1747 | VALIDO | Salva conta na linha 1774. Rota em app/colaboradores/urls.py:65. |
+| portas 88 | Q — definir_senha_manual | app/colaboradores/views.py:1702 | VALIDO | Define senha temporária na linha 1722. Rota em app/colaboradores/urls.py:62. |
+| portas 89 | Q — disparar_onboarding | app/colaboradores/views.py:1660 | VALIDO | Grava onboarding pendente na linha 1669. Rota em app/colaboradores/urls.py:60. |
+| portas 90 | Q — linhas_transporte | app/colaboradores/views.py:2268 | VALIDO | Cria linha na linha 2281. Rota em app/colaboradores/urls.py:78. |
+| portas 91 | Q — alterar_perfil | app/colaboradores/views.py:1603 | VALIDO | Altera perfil na linha 1613. Rota em app/colaboradores/urls.py:57. |
+| portas 92 | Q — resetar_onboarding | app/colaboradores/views.py:1637 | VALIDO | Redefine onboarding na linha 1649. Rota em app/colaboradores/urls.py:59. |
+| portas 93 | Q — toggle_acesso | app/colaboradores/views.py:1729 | VALIDO | Alterna acesso na linha 1737. Rota em app/colaboradores/urls.py:63. |
+| portas 94 | Q — transferir_posto | app/colaboradores/views.py:1490 | VALIDO | Salva posto na linha 1516. Rota em app/colaboradores/urls.py:51. |
+| portas 95 | Q — cancelar_beneficio | app/colaboradores/views.py:2021 | VALIDO | Cancela na linha 2028. Rota em app/colaboradores/urls.py:71. Chamador de tela [nao verificado]. |
+| portas 96 | Q — lancar_beneficio_lote | app/colaboradores/views.py:1964 | VALIDO | Cria benefícios na linha 1993. Rota em app/colaboradores/urls.py:70. |
+| portas 97 | Q — lancar_beneficio | app/colaboradores/views.py:1913 | VALIDO | Cria benefício na linha 1940. Rota em app/colaboradores/urls.py:69. |
+| portas 98 | Q — avaliar_solicitacao_beneficio | app/colaboradores/views.py:2205 | VALIDO | Conclui solicitação na linha 2246. Rota em app/colaboradores/urls.py:76. |
+| portas 99 | Q — solicitar_beneficio | app/colaboradores/views.py:2119 | VALIDO | Registra solicitação na linha 2148. Rota em app/colaboradores/urls.py:74. |
+| portas 100 | Q — configuracao_va | app/colaboradores/views.py:2309 | VALIDO | Salva configuração na linha 2325. Rota em app/colaboradores/urls.py:80. |
+| portas 101 | Q — disparar_onboarding_massa | app/colaboradores/views.py:1680 | VALIDO | Grava onboarding na linha 1691. Rota em app/colaboradores/urls.py:61. Chamador de tela [nao verificado]. |
+| portas 102* | Q — form_empresa | app/colaboradores/views.py:540 | VALIDO | Cria/atualiza empresa nas linhas 576,587. Rotas em app/colaboradores/urls.py:28–29. |
+| portas 103 | Q — passe_livre | app/colaboradores/views.py:153 | VALIDO | Grava isenção na linha 184. Formulário em app/templates/colaboradores/passe_livre.html:13,26. |
+| portas 104 | Q — posto_add_colab | app/colaboradores/views.py:693 | VALIDO | Vincula posto na linha 710. Rota em app/colaboradores/urls.py:43. |
+| portas 105 | Q — posto_remove_colab | app/colaboradores/views.py:723 | VALIDO | Remove posto na linha 737. Rota em app/colaboradores/urls.py:44. |
+| portas 106 | Q — toggle_posto | app/colaboradores/views.py:943 | VALIDO | Altera estado ativo na linha 960. Formulário em app/templates/colaboradores/partials/painel_posto.html:67. |
+| portas 107 | Q — form_praca | app/colaboradores/views.py:613 | VALIDO | Cria/edita praça nas linhas 635–638. Rotas em app/colaboradores/urls.py:33–34. |
+| portas 108 | Q — importar_feriados_nacionais | app/core/views_config.py:156 | VALIDO | Importa na linha 167. O smoke de formulário exclui outras portas em app/core/tests/test_smoke_clique_feriado_form.py:157–169. |
+| **portas 109** | **Q — parametros_sistema** | **app/core/views_config.py:483** | **SUPERADO** | POST recusado nas linhas 489–495. Formulário exclusivamente GET em app/templates/core/config/parametros.html:8,23. A porta de escrita morreu pela O124. |
+| portas 110* | Q — form_sindicato | app/core/views_config.py:261 | VALIDO | Cobertura parcial. Edição tem clique em app/core/tests/test_smoke_clique_sindicato_p5h.py:139–169. Cadastro novo usa `client.post` nas linhas 173–181. Duas rotas em app/core/urls.py:47–48. |
+| portas 111 | Q — marcar_alerta_lido | app/inteligencia/views.py:419 | VALIDO | Atualiza alerta na linha 424. Botão em app/templates/inteligencia/index.html:334. |
+| portas 112 | Q — marcar_todos_lidos | app/inteligencia/views.py:432 | VALIDO | Atualiza todos na linha 437. Botão em app/templates/inteligencia/index.html:343. |
+| portas 113 | Q — onboarding_aceitar_termos | app/core/views.py:1088 | VALIDO | Grava aceite na linha 1096. Disparo em app/templates/core/onboarding.html:312. |
+| portas 114 | Q — concluir_onboarding | app/core/views.py:468 | VALIDO | Grava conclusão na linha 484. Disparo em app/templates/core/onboarding.html:318. |
+| portas 115 | Q — onboarding_confirmar_contato | app/core/views.py:1105 | VALIDO | Salva contato na linha 1126. Disparo em app/templates/core/onboarding.html:288. |
+| portas 116 | Q — onboarding_permissoes | app/core/views.py:1059 | VALIDO | Salva permissões na linha 1080. Disparos em app/templates/core/onboarding.html:227,251,269. |
+| portas 117 | Q — onboarding_salvar_selfie | app/core/views.py:1028 | VALIDO | Salva selfie nas linhas 1049–1051. Disparo em app/templates/core/onboarding.html:220. |
+| portas 118 | Q — bater_ponto | app/ponto/views.py:261 | VALIDO | Registra batida na linha 368. Teste de navegador intercepta API distinta em app/ponto/tests/test_camera_alternativa_previa.py:59–64,112–127. |
+| portas 119 | Q — criar_cobertura | app/ponto/views.py:3300 | VALIDO | Designa cobertura na linha 3311. Botão em app/templates/core/painel_operacional.html:410. |
+| portas 120 | Q — salvar_foto_batida | app/ponto/views.py:3157 | VALIDO | Anexa foto na linha 3165. Rota em app/ponto/urls.py:14. Chamador atual de tela [nao verificado]. |
+| portas 121 | Q — batidas_offline_pendentes | app/ponto/views.py:444 | VALIDO | Aprova/apaga batida nas linhas 482–490. Formulário em app/templates/ponto/batidas_offline_pendentes.html:105–115. |
+| portas 122 | Q — notificacao_negada | app/ponto/views.py:2026 | VALIDO | Grava negativa na linha 2050. Disparo em app/static/pwa.js:262. |
+| portas 123* | Q — regularizar_retorno | app/ponto/views.py:3416 | VALIDO | Regulariza turno na linha 3478. Formulário em app/templates/ponto/regularizar_retorno.html:23,54. |
+
+### Ressalvas ao censo
+
+- **63 e 64** continuam válidas pelo critério formal de reconhecimento de POST. Uma é beacon automático e a outra renderiza conteúdo. A adequação dessas duas ao universo de portas de escrita oferecidas ao humano merece decisão. `app/holerite/views.py:1361–1385,414–545`, `app/core/portas_da_tela.py:55–62`.
+- **110** possui cobertura de edição demonstrada. Reclassifico a impressão inteira como VALIDO porque ela também registra `novo_sindicato`, cujo teste usa POST direto. `app/core/juizes.py:1183`, `app/core/tests/test_smoke_clique_sindicato_p5h.py:139–181`.
+- O censo reconhece smoke por nome ou prefixo textual da rota. A correspondência pode inflar a cobertura de cliques. `app/core/portas_da_tela.py:101–106,151`.
+
+## 3. Baixa dos superados pela L-118 e O141
+
+**Nenhuma das 27 candidatas examinadas tem baixa sem pergunta integralmente demonstrada.**
+
+A L-118 exige condição escrita em corte do Ronald e quatro provas cumulativas:
+
+1. Medição na frota inteira pela função real, com universo não vazio.
+2. Resultado correspondente à condição literal.
+3. Contador no código no mesmo commit, com valor esperado e caso que morde. [nao verificado]
+4. Linha no RELATO com números e frase de reversão do pendente.
+
+Fundamento em `app/docs/LEIS.md:141`, `app/docs/PROMPTS.md:1194`, `app/docs/CORTES.md:448`.
+
+Na tabela seguinte mantenho os IDs **originais do laudo** para facilitar a conciliação. Para todas as linhas, a medição atual da frota e o cumprimento do valor literal estão [nao verificado]. Os números históricos encontrados nos documentos são expressamente identificados como históricos.
+
+| Item | Condição escrita em corte | Função real e universo da medida | Contador no mesmo commit | RELATO com números e reversão | [nao verificado]
+|---|---|---|---|---|
+| TELA-01 | Proposta de baixa em app/docs/RELATO-ARQUIVO.md:16338. Resposta específica [nao verificado]. | `turno_aberto_de`, app/colaboradores/painel_cell.py:68–70. | Casos do LED em app/colaboradores/tests/test_led_pelo_juiz.py:69,96. Contador específico [nao verificado]. | Registro histórico da proposta, app/docs/RELATO-ARQUIVO.md:16338. Reversão [nao verificado]. |
+| TELA-05 | BALAO-DO-ADMIN, corte 16/09 registrado em app/docs/TICKETS.md:1194. | Fila, app/core/context_processors.py:131–155. | Selo funcional em app/chamados/tests/test_balao_do_admin.py:80,94. Contador específico [nao verificado]. | Medição histórica 836/738 em app/docs/TICKETS.md:1194. Linha de baixa com reversão [nao verificado]. |
+| TELA-16 | Condição geral O31, app/docs/BACKLOG.md:1489. Corte específico [nao verificado]. | Janela e partição, app/chamados/services/fila_por_causa.py:349–379. | [nao verificado] | [nao verificado] |
+| TELA-23 | Proposta de retirar a casca PDF, app/docs/RELATO-ARQUIVO.md:16340. Resposta [nao verificado]. | Ranking recebido, app/relatorios/views.py:1740–1749. | [nao verificado] | Proposta histórica na linha 16340. Reversão [nao verificado]. |
+| TELA-36 | FECH-ENCERRADA, app/docs/TICKETS.md:1082. Proposta de retirar a linha órfã, app/docs/RELATO-ARQUIVO.md:16341. | `janela_anterior`, app/inteligencia/calculadores.py:181–210. | Selo de competência, app/holerite/test_fech_encerrada_pelo_juiz.py:41–56. Contador específico [nao verificado]. | app/docs/RELATO-ARQUIVO.md:16341. Reversão [nao verificado]. |
+| TELA-37 | Corte específico de baixa [nao verificado]. | Janela e juiz, app/ponto/views.py:1017–1027. | [nao verificado] | [nao verificado] |
+| TELA-52 | Corte específico de baixa [nao verificado]. | Resultado do espelho, app/api/views.py:1411–1415. Confronto integral com `realizado_do_dia` [nao verificado]. | [nao verificado] | [nao verificado] |
+| TELA-53 | E4-CALENDARIO, app/docs/PROMPTS.md:1775. | `status_dos_dias_lavrados`, app/core/juizes.py:885–889. | Catraca AST em app/core/tests/test_medida_leitor_do_dia.py:39–55. Contador específico na frota [nao verificado]. | app/docs/RELATO-ARQUIVO.md:48021 registra catraca 5→3 e medidas históricas da obra. Reversão do pendente [nao verificado]. |
+| TELA-55 | Corte específico [nao verificado]. O próprio registro declara que a tela segue classe C, app/core/juizes.py:898–901. | `contexto_calendario`, app/colaboradores/services/drawer.py:116–127. | [nao verificado] | [nao verificado] |
+| TELA-59 | NOITE-0411, app/docs/PROMPTS.md:1839. | `status_dos_dias_lavrados`, app/core/juizes.py:907–911. | Catraca AST, app/core/tests/test_medida_leitor_do_dia.py:39–55. | Catraca histórica 2→1, app/docs/RELATO-ARQUIVO.md:47971. Reversão do pendente [nao verificado]. |
+| TELA-63 | ESPELHO-TELA-LE-A-FOLHA, app/docs/TICKETS.md:1254. | Resumo e totais da folha, app/relatorios/pdf_espelho.py:240–248,292. | Selo funcional citado em app/docs/TICKETS.md:1254. Contador específico [nao verificado]. | Medição histórica de 40 colaboradores em app/docs/TICKETS.md:1254. Linha de baixa com reversão [nao verificado]. |
+| TELA-82 | Corte específico [nao verificado]. | Janela por empresa, app/inteligencia/views.py:113–124. | [nao verificado] | [nao verificado] |
+| TELA-85 | BALAO-DO-ADMIN, app/docs/TICKETS.md:1194. | Placar lavrado, app/core/management/commands/lavrar_badge_navbar.py:80–83. | Selo funcional em app/chamados/tests/test_balao_do_admin.py:94. Contador específico [nao verificado]. | app/docs/RELATO-ARQUIVO.md:17546. Reversão [nao verificado]. |
+| TELA-87 | Condição específica de baixa [nao verificado]. | Grade e contagem comum, app/inteligencia/calculadores.py:126–153. | [nao verificado] | [nao verificado] |
+| TELA-91 | A própria fila exige O141/L-118, app/docs/BACKLOG.md:1972. Condição específica [nao verificado]. | Lavra de fase, app/escala/services/fase_12x36.py:67–75. | [nao verificado] | Medida histórica da obra V-FASE em app/docs/RELATO-ARQUIVO.md:48365. Reversão do pendente [nao verificado]. |
+| TELA-93 | Corte específico [nao verificado]. | Impressão em docstring, app/api/views_mensageria.py:2159–2176. Função julgadora correspondente [nao verificado]. | [nao verificado] | [nao verificado] |
+| TELA-94 | Corte específico [nao verificado]. | Histórico e VIVOS, app/chamados/services/historico.py:143,180–182. | [nao verificado] | [nao verificado] |
+| TELA-95 | Corte específico [nao verificado]. | Juiz de validação, app/chamados/juizes.py:2282–2300. | [nao verificado] | [nao verificado] |
+| TELA-104 | Condição de retirada específica [nao verificado]. | Redirecionamento, app/escala/views.py:663–672. Universo de usos [nao verificado]. | [nao verificado] | Alvo aposentado registrado em app/docs/RELATO-ARQUIVO.md:16365. Reversão [nao verificado]. |
+| TELA-105 | FECH-ENCERRADA, app/docs/TICKETS.md:1082. | `janela_anterior`, app/holerite/matriz.py:24–49. Universo multiempresa atual [nao verificado]. | Selo funcional em app/holerite/test_fech_encerrada_pelo_juiz.py:41–56. Contador específico [nao verificado]. | Linha de baixa com reversão [nao verificado]. |
+| TELA-109 | Condição específica de baixa [nao verificado]. | `status_de_periodo`, app/relatorios/views.py:425–427. | [nao verificado] | [nao verificado] |
+| TELA-114 | Corte A-AFASTADO-JUIZ registrado em app/docs/TICKETS.md:1076. | `afastamentos_no_dia`, app/relatorios/views.py:462–478. | Selo funcional em app/ponto/tests/test_afastado_hoje.py:190. Contador específico [nao verificado]. | Medida histórica 12→11 em app/docs/TICKETS.md:1076. Linha de baixa com reversão [nao verificado]. |
+| FERI-04 | Corte 27/09 reproduzido em app/ponto/motor_calculo_v2.py:1017–1037. | `_feriado_dobra_no_dia`, app/ponto/motor_calculo_v2.py:3383–3400. | Selo AST com mutantes, app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:3
+
+[truncado em 20000 de 24084 caracteres]
+
+## 19/12 02:54 · sessao 71b896f3b6ca · AVISO-ABONO-EM-DIA-TRABALHADO · leitura · origem=Code
+
+RESUMO: achado | proximo: medir por porta e escrever os REDs da fatia 2 | onde: app/ponto/views.py:3679
+
+# DOSSIE — AVISO-ABONO-EM-DIA-TRABALHADO, fatia 2/2
+
+O juiz da fatia 1 está presente na cópia. O primeiro achado é que **o lote do Resolver já consulta o juiz, mas descarta o aviso na resposta final**. As demais portas administrativas precisam consumir a mesma resposta. `app/ponto/services/veredito_celula.py:538`, `app/ponto/views.py:3657`, `app/ponto/views.py:3679`
+
+O BACKLOG da cópia ainda apresenta o estado anterior ao pouso. Adoto o estado de 19/12 fornecido em x_3. `app/docs/BACKLOG.md:2901`, `x_3_backlog.txt:2906`
+
+## 1. Já faz?
+
+| Porta | Situação encontrada | Veredito |
+|---|---|---|
+| Resolver avulso | Consulta o juiz e devolve o aviso nas ações. `app/ponto/services/veredito_celula.py:535` | Sai da ampliação. |
+| Haiku | Consulta o juiz e acrescenta o texto à resposta. `app/core/views_ia.py:1009` | Sai da ampliação. |
+| Vigia | Consulta o juiz e publica ocorrências da semana anterior. `app/ponto/services/vigia_ausencia.py:50` | Já faz. Examinar janela e custo pela fila. |
+| Resolver lote | Consulta uma vez por dia, descarta o texto dos sucessos na montagem do resumo. `app/ponto/views.py:3653`, `app/ponto/views.py:3679` | Entra somente a entrega do aviso. |
+| Lançar ausência | Possui retorno de sucesso e avisos de INSS e atestados acumulados. `app/ponto/views.py:2637`, `app/ponto/views.py:2689` | Falta consumir o juiz. |
+| Aprovação individual | Aprova também os irmãos do documento. `app/ponto/views.py:2863`, `app/ponto/views.py:2876` | Falta consumir o juiz. |
+| Aprovação em lote | Decide por ID e retorna contadores e mensagem JSON. `app/ponto/views.py:2448`, `app/ponto/views.py:2484` | Falta consumir o juiz. |
+| Edição de tipo/faixa | Grava o registro e retorna sucesso. `app/ponto/views.py:3053`, `app/ponto/views.py:3075` | Falta consumir o juiz. |
+| Edição de período parcial | Usa a porta de decisão da ausência já aprovada. `app/ponto/views.py:2909`, `app/ponto/views.py:2920` | Falta consumir o juiz. |
+| API de envio | Cria em estado aberto. O reenvio pode devolver registro existente. `app/api/views.py:1793`, `app/api/views.py:1826`, `app/ponto/services/ausencia.py:1072` | Aplicar o contrato do juiz ao estado devolvido. |
+| Commands de correção | Alteram faixa ou rederivam registros existentes. `app/ponto/management/commands/curar_ausencia_sem_fim.py:50`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:171` | Falta consumir o juiz quando o ato produz uma ausência aprovada abonadora. |
+
+## 2. Censo fechado da cópia
+
+### 2.1 Escritores
+
+O selo da criação tem allowlist vazia. O selo dos escritores da família concentra as operações no serviço de ausência. A criação, a edição e a decisão possuem funções distintas. `app/ponto/tests/test_contract_porta_ausencia.py:40`, `app/ponto/tests/test_contract_porta_ausencia.py:68`, `app/ponto/tests/test_chokepoint_ausencia_gate.py:52`
+
+| Família | Porta e função de gravação |
+|---|---|
+| Nascimento pelo DP | `lancar_ausencia` → `criar_ausencia`. `app/ponto/views.py:2637` |
+| Nascimento pelo Resolver | `veredito_celula` → `criar_ausencia`. `app/ponto/services/veredito_celula.py:505` |
+| Nascimento pelo Haiku | `_aplicar_ausencia` → `lancar_ausencia_porta` → `criar_ausencia`. `app/core/views_ia.py:1000`, `app/ponto/services/checar_ausencia.py:46` |
+| Nascimento pelo PWA | `submeter_ausencia` → `criar_ausencia`. `app/ponto/views.py:2772` |
+| Nascimento pela API | `api_ausencias` → `criar_ausencia`. `app/api/views.py:1793` |
+| Disputa | `_declarar_ausencia_de_pergunta` e `_materializar_ausencia_de_resposta` → `criar_ausencia`. Atestado nasce aberto. `app/chamados/services/materializacao.py:1107`, `app/chamados/services/materializacao.py:1146` |
+| Aprovação individual e lote | `_a4_decidir` → `decidir` → `_decidir_no_ato` → `mudar_estado`. `app/ponto/views.py:86`, `app/ponto/views.py:2470`, `app/ponto/views.py:2876`, `app/ponto/services/ausencia.py:1223`, `app/ponto/services/ausencia.py:1291` |
+| Edição de tipo e faixa | `editar_ausencia_registro` → `Ausencia.save`. `app/ponto/services/ausencia.py:755`, `app/ponto/services/ausencia.py:804` |
+| Edição do período parcial | `decidir` → `_decidir_no_ato` → `Ausencia.save`. `app/ponto/services/ausencia.py:1291`, `app/ponto/services/ausencia.py:1294` |
+| Reabertura | `_reabrir` → `mudar_estado`. Reutiliza a identidade do registro e volta a estado aberto. `app/ponto/services/ausencia.py:1512`, `app/ponto/services/ausencia.py:1535` |
+| Anexação | `anexar_documento` → `mudar_estado`, de aguardando documento para aguardando decisão. `app/ponto/services/ausencia.py:1177`, `app/ponto/services/ausencia.py:1199` |
+| Rejeição e cancelamento | Individual e lote → `_a4_decidir` → estado rejeitada. `app/ponto/views.py:2506`, `app/ponto/views.py:2543`, `app/ponto/views.py:2952`, `app/ponto/views.py:2992` |
+| Cura de faixa | `curar_ausencia_sem_fim` → `rederivar_fim`. `app/ponto/management/commands/curar_ausencia_sem_fim.py:50`, `app/ponto/services/ausencia.py:1957` |
+| Correção H06 | `rederivar_minutos_h06_comp11`, inclusive reversão → `editar_ausencia_registro`. `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:171` |
+| Férias | `espelhar_ferias` cria as diárias derivadas do agendamento. `rejeitar_ausencias_de_ferias` trata o cancelamento. `app/ponto/services/ausencia.py:1552`, `app/ponto/services/ausencia.py:1602`, `app/ponto/services/ausencia.py:1709` |
+
+**Portas adicionais ao pedido**
+
+- Regularização web e APIs, abandono provisório e declaração de falta usam os escritores da família para registrar faltas. `app/ponto/services/regularizacao.py:116`, `app/api/views.py:2878`, `app/api/views_core.py:1164`, `app/ponto/management/commands/marcar_abandono_provisorio.py:76`, `app/ponto/services/declarar_dia.py:215`
+- `rejulgar_status_por_tipo` e `escalonar_documentos_ausencia` alteram estados abertos. `app/ponto/management/commands/rejulgar_status_por_tipo.py:30`, `app/ponto/services/ausencia.py:815`, `app/ponto/services/ausencia.py:1403`
+- O cadastro de tipos pode mudar o efeito vigente e tornar abonadora uma ausência existente. Sua porta é `gravar_tipo_ausencia`. Cabe lista pelo mesmo juiz quando necessário. `app/ponto/views_tipos_ausencia.py:94`, `app/ponto/services/ausencia.py:1974`
+- O relatório de atestados em lote exporta documentos. O Django Admin de `Ausencia` é somente leitura. `app/ponto/services/atestados_lote.py:46`, `app/ponto/admin.py:37`
+- Command genérico de lançamento de abono e escritores manuais externos à cópia [nao verificado].
+
+### 2.2 Todos os leitores encontrados do aviso
+
+| Leitor | Caminho |
+|---|---|
+| Resolver | `datas_de_abono_com_batidas` → `texto_aviso_abono_com_batidas` → ações → envelope web. `app/ponto/services/veredito_celula.py:538`, `app/ponto/views.py:3674` |
+| Haiku | Mesmo juiz e formatador → JSON `resposta` → bolha do copiloto. `app/core/views_ia.py:1009`, `app/templates/core/_copiloto.html:187` |
+| Vigia | `_contador_abonos_em_dias_trabalhados` → `contadores` → `revisao_semanal` → pauta DP. `app/ponto/services/vigia_ausencia.py:50`, `app/ponto/services/vigia_ausencia.py:234`, `app/ponto/services/vigia_ausencia.py:256` |
+| Command semanal | Imprime chave e quantidade. É executado segunda-feira às 08:42. `app/ponto/management/commands/vigiar_familia_ausencia.py:24`, `app/config/crons.py:790` |
+| API semanal DP | Consome `contadores`. `app/api/views_mensageria.py:1435` |
+| API semanal geral | Consome `revisao_semanal`. `app/api/views_mensageria.py:2232` |
+| Cliente mensageria DP | `revisao_semanal_dp`. `mensageria/nucleo/core_client.py:206` |
+| Cliente mensageria geral | `revisao_semanal`. `mensageria/nucleo/core_client.py:287` |
+| Ferramenta DP | `revisao_semanal_dp`. `mensageria/nucleo/ferramentas.py:1675` |
+| Ferramenta geral | `revisao_da_pergunta`. `mensageria/nucleo/ferramentas.py:929` |
+| Exibição compartilhada web/PWA | Django messages e `showToast`, nas duas cascas. `app/core/respostas.py:169`, `app/templates/core/_dialogo.html:26`, `app/templates/base.html:338`, `app/templates/base_app.html:92` |
+
+O consumo pelo aplicativo nativo de um eventual campo de aviso da API de ausências permanece [nao verificado].
+
+## 3. Quanto se usa
+
+### Dado disponível
+
+- **14 colaboradores, 14 dias, 21 lançamentos**, conforme a sonda do primeiro dossiê registrada no relato. `app/docs/RELATO.md:4252`
+- O aval inicial relata 16 de 18 abonos de um mesmo administrador em dia com batida apurável, 21 dias e um colaborador com sete dias. `app/docs/PROMPTS.md:3418`
+- A distribuição dos números entre competências 11 e 12, portas, autores, estados históricos e dinheiro exportado errado permanece [nao verificado].
+
+Pela ENTRADA-DE-OBRA-1112-1620, **cada porta com menos de 10 colaboradores e sem dinheiro errado já exportado deve receber lista ao DP ou aviso simples na origem**. O total de 14 colaboradores da sonda não prova escala suficiente em cada porta. `CLAUDE.md:233-238`
+
+### Como medir
+
+Medir por competência da empresa, usando `janela_fechamento`, `ausencias_vigentes` e `datas_de_abono_com_batidas`. Para mês civil, fornecer explicitamente os limites de novembro e dezembro. Contar três unidades distintas: lançamentos, colaboradores únicos e pares colaborador/dia do turno. `app/ponto/janelas.py:66`, `app/ponto/turnos.py:3474`, `app/ponto/services/ausencia.py:251`
+
+Há uma limitação de atribuição histórica.
+
+| Porta | Evidência disponível no banco |
+|---|---|
+| Haiku | Ação `ia_lancou_ausencia`. `app/core/views_ia.py:1007` |
+| Resolver | Trilha `veredito_celula` com ID da ausência nas ações. Avulso e lote compartilham a trilha. `app/ponto/services/veredito_celula.py:505`, `app/ponto/services/veredito_celula.py:532` |
+| Edição DP | Ação `editar_ausencia`. `app/ponto/views.py:3067` |
+| Aprovação | Transição genérica para aprovada. A ação específica `aprovar` identifica a aprovação individual com confirmação do desconto. `app/ponto/services/ausencia.py:1167`, `app/ponto/views.py:2882` |
+| Commands | Auditoria pode identificar ator de sistema pelo prefixo `sistema:`. `app/core/observ.py:22` |
+| PWA/API | Autoria pelo próprio colaborador e logs de upload. A atribuição inequívoca de cada ausência à porta está [nao verificado]. `app/ponto/views.py:2740`, `app/api/views.py:1754` |
+| Lançar ausência | Trilha genérica do produtor, sem campo de rota. `app/ponto/services/ausencia.py:720`, `app/core/models.py:285` |
+
+**Sonda proposta, apenas para execução futura**, no shell do tenant com conexão leitora. Usa transação PostgreSQL somente leitura, conforme o padrão da casa. A saída contém exclusivamente contagens agregadas. `bin/sonda_leitura.sh:4`, `app/chamados/tests/cef_c3_sonda.py:22`
+
+```python
+from collections import defaultdict
+from datetime import date
+import re
+
+from django.db import connection, transaction
+
+from colaboradores.models import Empresa
+from core.models import LogAuditoria
+from folha.export import competencia_entregue, txt_vigente_x_gravado
+from ponto.janelas import janela_fechamento
+from ponto.services.ausencia import datas_de_abono_com_batidas
+from ponto.turnos import ausencias_vigentes
+
+
+def medir(civil=False):
+    if connection.in_atomic_block:
+        raise RuntimeError("A sonda exige transacao externa propria")
+
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
+            )
+
+        resolver = set()
+        trilhas = LogAuditoria.objects.filter(
+            modelo="CelulaDia",
+            acao="veredito_celula",
+            valor_depois__veredito="justificado",
+        ).values_list("valor_depois__acoes", flat=True)
+
+        for acoes in trilhas.iterator():
+            for acao in acoes or []:
+                marca = re.fullmatch(r"ausencia #(\d+) \S+", acao)
+                if marca:
+                    resolver.add(int(marca[1]))
+
+        for mes in (11, 12):
+            grupos = defaultdict(set)
+            entregues = divergentes = 0
+
+            for empresa in Empresa.objects.all().iterator():
+                if civil:
+                    inicio = date(2026, mes, 1)
+                    fim = date(2026, mes, 30 if mes == 11 else 31)
+                else:
+                    inicio, fim = janela_fechamento(mes, 2026, empresa)
+
+                ausencias = (
+                    ausencias_vigentes(inicio, fim)
+                    .filter(
+                        status="aprovada",
+                        colaborador__empresa_id=empresa.pk,
+                    )
+                    .select_related("colaborador")
+                    .only(
+                        "tipo", "data", "data_fim", "status",
+                        "colaborador_id", "registrado_por_id",
+                        "chamado_origem_id", "colaborador__usuario_id",
+                    )
+                )
+
+                tocou = False
+                for ausencia in ausencias.iterator():
+                    dias = datas_de_abono_com_batidas(
+                        ausencia, inicio=inicio, fim=fim
+                    )
+                    if not dias:
+                        continue
+
+                    tocou = True
+                    grupos_da_linha = {"total"}
+
+                    logs = LogAuditoria.objects.filter(
+                        modelo="Ausencia", objeto_id=ausencia.pk
+                    )
+                    acoes = set(logs.values_list("acao", flat=True))
+
+                    if "ia_lancou_ausencia" in acoes:
+                        grupos_da_linha.add("Haiku")
+                    if ausencia.pk in resolver:
+                        grupos_da_linha.add("Resolver_avulso_ou_lote")
+                    if ausencia.chamado_origem_id:
+                        grupos_da_linha.add("vinculo_chamado")
+                    if (
+                        ausencia.registrado_por_id
+                        and ausencia.registrado_por_id
+                        == ausencia.colaborador.usuario_id
+                    ):
+                        grupos_da_linha.add("autoria_colab_PWA_API")
+                    if "editar_ausencia" in acoes:
+                        grupos_da_linha.add("edicao_DP")
+                    if logs.filter(
+                        acao="editar",
+                        valor_depois__status="aprovada",
+                    ).exists():
+                        grupos_da_linha.add("aprovacao_individual_ou_lote")
+                    if "aprovar" in acoes:
+                        grupos_da_linha.add("aprovacao_individual_confirmada")
+                    if logs.filter(ator__startswith="sistema:").exists():
+                        grupos_da_linha.add("trilha_command")
+                    if not (
+                        "Haiku" in grupos_da_linha
+                        or "Resolver_avulso_ou_lote" in grupos_da_linha
+                    ):
+                        grupos_da_linha.add("sem_marcador_Haiku_Resolver")
+
+                    for grupo in grupos_da_linha:
+                        grupos[grupo].update(
+                            (ausencia.pk, ausencia.colaborador_id, dia)
+                            for dia in dias
+                        )
+
+                if (
+                    not civil and tocou
+                    and competencia_entregue(empresa.pk, mes, 2026)
+                ):
+                    entregues += 1
+                    divergentes += int(
+                        txt_vigente_x_gravado(
+                            empresa, mes, 2026
+                        )["divergente"]
+                    )
+
+            grupos.setdefault("total", set())
+            for grupo, linhas in sorted(grupos.items()):
+                print(
+                    mes, grupo,
+                    "lancamentos", len({a for a, c, d in linhas}),
+                    "colabs", len({c for a, c, d in linhas}),
+                    "dias_colab", len({(c, d) for a, c, d in linhas}),
+                )
+
+            if not civil:
+                print(
+                    mes,
+                    "empresas_com_ocorrencia_e_TXT", entregues,
+                    "TXT_divergente_do_gravado", divergentes,
+                )
+
+
+medir()
+
+# Para meses civis, executar medir(civil=True).
+```
+
+A consulta mede o estado presente das ausências e das marcas, com grupos de evidências sobrepostos. A quantidade de eventos históricos efetivos por porta permanece [nao verificado]. Para recuperar esse eixo, seria necessário correlacionar as trilhas dos atos com os registros e suas fotografias na época. `app/ponto/models.py:825`, `app/ponto/services/ausencia.py:720`, `app/core/models.py:307`
+
+`competencia_entregue` identifica o TXT vigente, e `txt_vigente_x_gravado` identifica divergência frente ao gravado atual. A causalidade financeira de um abono específico permanece [nao verificado]. `app/folha/export.py:668`, `app/folha/export.py:743`, `app/folha/export.py:802`
+
+Script apresentado sem execução em produção ou validação runtime nesta leitura.
+
+## 4. Cabe na origem?
+
+**Sim, quanto ao juiz.** A autoridade já mora em `datas_de_abono_com_batidas`, e o texto em `texto_aviso_abono_com_batidas`. `app/ponto/services/ausencia.py:251`, `app/ponto/services/ausencia.py:270`
+
+A família tem vários atos de escrita dentro de um mesmo serviço.
+
+- `criar_ausencia` para nascimento.
+- `decidir` para aprovação e período parcial.
+- `editar_ausencia_registro` para tipo e faixa.
+- `rederivar_fim` para cura da faixa.
+
+Todos devolvem a ausência resultante do ato. `app/ponto/services/ausencia.py:348`, `app/ponto/services/ausencia.py:755`, `app/ponto/services/ausencia.py:1223`, `app/ponto/services/ausencia.py:1957`
+
+O desenho mínimo é consumir essa ausência pelo juiz existente, nos atos pertinentes, e entregar a resposta pelo canal de cada porta.
+
+| Consumidor | Entrega proposta |
+|---|---|
+| DP web | Acrescentar o texto ao retorno de sucesso existente. `app/core/respostas.py:153` |
+| Resolver lote | Aproveitar as datas que o serviço já julgou e agregar os sucessos. `app/ponto/views.py:3657` |
+| Aprovação lote | Agregar as ocorrências em `msg`, preservando `ok` e os contadores. `app/ponto/views.py:2484` |
+| API | Campo informativo opcional `aviso` quando o registro devolvido satisfizer o juiz. Preservar `status`, ID e idempotência. `app/api/views.py:1826`, `app/api/views.py:1830` |
+| Commands | Imprimir o mesmo texto no stdout após ato efetivo já confirmado. `app/ponto/management/commands/curar_ausencia_sem_fim.py:58`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:277` |
+
+A API de envio normalmente devolve ausência pendente, portanto o juiz produz lista vazia. Em reenvio de ausência já aprovada, pode devolver a informação correspondente ao mesmo registro. O DP recebe o aviso na aprovação. `app/ponto/services/ausencia.py:253`, `app/ponto/services/ausencia.py:1072`, `app/api/views.py:1826`
+
+A entrega web em lote precisa de atenção específica. O JavaScript dispara o toast e recarrega a página após 900 ms. A edição individual já usa `history.state` para reapresentar o toast depois da recarga. Reusar esse comportamento local. `app/templates/ponto/ausencias.html:203`, `app/templates/ponto/ausencias.html:272`, `app/templates/ponto/ausencias.html:316`
+
+## 5. Contrato da fatia 2
+
+| Aspecto | Regra |
+|---|---|
+| Universo | Ausências aprovadas, efeito vigente `ABONA`, com exclusão das férias derivadas. `app/ponto/services/ausencia.py:251` |
+| Unidade | Colaborador e data do turno. Ao menos uma batida apurável acende a data. `app/ponto/turnos.py:3416` |
+| Batida pendente | Entra no universo apurável. `app/ponto/turnos.py:2992` |
+| Retratação | Marca retratada fica fora. `app/ponto/turnos.py:3017` |
+| Madrugada | A saída do turno iniciado no dia D pertence a D. `app/ponto/turnos.py:3436`, `app/ponto/tests/test_aviso_abono_dia_trabalhado.py:35` |
+| Faixa | Ler `dias_da_ausencia`. Fim nulo significa dia único para tipo fechado e faixa até o limite consultado para tipo aberto. `app/ponto/turnos.py:2922` |
+| Parcial | O mesmo aviso responde à 
+
+[truncado em 20000 de 33341 caracteres]
+
+## 19/12 02:53 · sessao 5fd4c492c1d8 · - · - · origem=Ronald (tmux)
+
+### PENDENTES de `app/core/juizes.py`
+
+- Fonte atual dos sítios com derivação própria, com família, pergunta, arquivo, impressão, zona e motivo. A chave da baixa é família + arquivo + impressão. Os contadores derivam do tamanho da lista e os dez aliases mantêm compatibilidade. `app/core/juizes.py:10–14,382–387,1396–1405,1511–1517`; `app/core/registro_baixa.py:17–19`.
+- Escritor automático identificado é o integrador, que aplica `registro.baixa` antes da suíte, registra baixas não encontradas e restaura o registro se desfizer a cópia. O casamento efetivo usa arquivo e impressão, sem restringir a busca à família. `app/core/registro_baixa.py:44–104`; `app/core/integrador_lote.py:324–340,410–480`. Agendamento declarado a cada cinco minutos. Estado efetivo do timer [nao verificado]. `bin/hasner-integrador.timer:1–7`; `bin/integrador.sh:3,24,52`.
+
+**Leitores identificados**
+
+- `bin/censo_registro.py:34–71`, `bin/fabricante_alvo.py:287–322`, `bin/gerar_backlog.py:63–100`, `bin/gerar_mapa_juizes.py:15–24,54–67`, `bin/sitios_por_pergunta.py:42–98`, `app/core/management/commands/gerar_diagrama.py:341–347,627–650,751–775`.
+- Placar e publicação indireta em `bin/placar_code.sh:336,362–363,394,447,502–504`, `app/core/placar_registro.py:17`, `bin/relato.sh:233–237,246,261`.
+- Copiloto em `app/api/urls.py:32`, `app/api/views_mensageria.py:1451–1475`, `mensageria/nucleo/core_client.py:211–213`, `mensageria/nucleo/ferramentas.py:412,1695–1726`. Tela administrativa direta [nao verificado].
+- Matriz e selos em `app/core/contratos_estruturais.py:167,227,252,268,360,382,451`, `app/core/tests/test_selo_contratos_estruturais.py:24–25,85–93`, `app/core/tests/test_selo_estrutural.py:28–31`, além dos nove arquivos `test_contract_juiz_*` e `test_contract_portas.py`, 24 selos de smoke e selos específicos enumerados nas mensagens ao consolidante.
+- Suíte e ganchos indiretos em `bin/regua.sh:134–138,168`, `app/core/hooks/pre-push.sh:80–87`, `bin/molde_autocura/cadeia.sh:40–42`, `bin/molde_fatia/cadeia.sh:41–42`, `app/core/integrador_lote.py:636,824`.
+
+**Achados**
+
+- O ranking `sitios_por_pergunta.py` só lê a atribuição inicial em formato dict e ignora atribuições por subskripto como `PENDENTES['tela']`. Com a família inicial vazia, o leitor pode anunciar zero apesar dos 242 sítios. `bin/sitios_por_pergunta.py:59–98`; `app/core/juizes.py:387–407,494,770,1073`.
+- A GRADE guarda O31 com referência antiga e escopo de fabricante, enquanto a linha atual do BACKLOG traz agrupamento por pergunta. A associação deve usar o ID O31. `app/docs/GRADE-MESTRA.json:310`; `app/docs/BACKLOG.md:1489`. O registro dos sítios não guarda ID de obra. `app/core/juizes.py:382–383`.
+- `gerar_mapa_juizes.py` e a fabricação automática estão autorizados para remoção em LIMPEZA-1. O censo ainda importa funções de `fabricante_alvo.py`, portanto permanece um leitor a considerar. `app/docs/CORTES.md:707`; `app/docs/BACKLOG.md:3324`; `bin/censo_registro.py:27,43`.
+
+Preservar a interface `PENDENTES` permite manter os consumidores existentes. A baixa semântica continua sujeita à L-118 e à prova de saída. `app/docs/LEIS.md:141`. Nenhum arquivo alterado.
 
 ## 19/12 02:50 · sessao a8374a9f12dc · REGISTRO-LIMPO · leitura · origem=Code
 
@@ -2244,143 +2753,4 @@ Os ganhos dos três barateamentos e a identidade Git da cópia estão [nao verif
 - Os registros de sucesso examinados carregam identificadores, sem nomes. Exceções internas do motor podem registrar tracebacks, cujo conteúdo pessoal permanece [não verificado]. `app/ponto/services/fechamento.py:1083-1084,1254-1255`, `app/ponto/motor_calculo_v2.py:667-669,1428-1430,1502-1506,1537-1541`.
 - Compatibilidade da outra árvore e execução na sombra permanecem [não verificado].
 
-## 19/12 02:42 · sessao 0eceb590e2b7 · - · - · origem=Ronald (tmux)
-
-- `recalcular_fechamento_mes` aceita todos os parâmetros do modelo, com `somente_leitura=True`, `lavrar_dias_pagos=False`, `calcular_devido=True`, `propagar_falha=True` e `agora` fixo. `app/ponto/services/fechamento.py:648–653,746,792,1389,1573–1579`.
-- O retorno padrão contém exatamente 26 chaves numéricas, incluindo mês e ano. `app/ponto/management/commands/aplicar_09_corte_b.py:71–78`, `app/ponto/services/fechamento.py:2171–2175`.
-- Cinco campos podem retornar `None` quando a grade não responde. Preserve esse estado e contabilize a indisponibilidade. `app/ponto/services/fechamento.py:1360–1371`.
-- `inconsistencias` contém uma contagem inteira. `app/ponto/services/fechamento.py:1373,1379`.
-- A guarda vigente no código da cópia inclui somente setembro de 2026. Exportação efetiva das empresas nas três competências solicitadas [nao verificado]. `app/ponto/services/fechamento.py:39–53,1867–1889,1932–1944`.
-- O fechamento retorna horas, minutos e contagens. O TXT encaminha quantidades ao Domínio, que calcula reflexos de DSR. O impacto monetário em reais permanece [nao verificado]. `app/ponto/models.py:417–474`, `app/folha/export.py:34–43,419–476,843–853`.
-
-Todos os arquivos permaneceram intactos. Uma janela de leitura teve 129 linhas, excedendo ligeiramente a meta de aproximadamente 120.
-
-## 19/12 02:42 · sessao 364ced0766f3 · - · - · origem=Ronald (tmux)
-
-- `empresas_exportadas_no_escopo(mes, ano, empresa_ids=ids)` consulta o juiz K6 e aceita IDs explícitos, incluindo empresas inativas. Cite `app/ponto/services/fechamento.py:1867-1911`.
-- O predicado K6 exige TXT vigente sem invalidação. Cite `app/folha/export.py:668-706`.
-- `empresas_com_competencia_guardada(mes, ano, empresa_ids=ids, exportadas=exportadas)` determina quais empresas estão efetivamente guardadas. Cite `app/ponto/services/fechamento.py:1932-1944`.
-- A guarda da cópia contém somente setembro de 2026. Outubro, novembro e dezembro estão fora dela. Cite `app/ponto/services/fechamento.py:39-53`.
-- `calcular_devido=True` com leitura pura permite calcular até competências guardadas, medindo o devido hipotético. Cite `app/ponto/services/fechamento.py:648-678,746-762,792-810`.
-- As exportações efetivas da sombra estão [não verificado].
-- O fechamento retorna 26 campos, incluindo mês, ano e quantitativos em horas, minutos, dias e contagens. Cite `app/ponto/management/commands/aplicar_09_corte_b.py:71-78`, `app/ponto/services/fechamento.py:2171-2175`. O impacto em reais está [não verificado]. O Domínio calcula reflexos da folha. Cite `app/folha/export.py:419-475`.
-
-## 19/12 02:41 · sessao 01a96a46a392 · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
-
-RESUMO: achado 0 | proximo: Code executar RED-CERTO, suite e mutantes | onde: app/escala/services/cadastro_realidade.py:1222
-
-## Cura
-
-- Supressão pela identidade medida em `ecs_a11` e pelo mês civil de `medido_ate`. Retirada a consulta ao vínculo vigente no fim medido. `app/escala/services/cadastro_realidade.py:1027,1134-1139,1222-1226`.
-- Ajustados os controles de identidade desconhecida. `app/folha/tests/test_dono_cadastral_do_dia.py:527-530,738-765`.
-
-## RED
-
-- `test_a11_datada_representa_lavra_apos_troca_retroativa_no_fim_medido` exige exclusivamente a datada de A, seu endereço e uma ocorrência no placar. `app/folha/tests/test_dono_cadastral_do_dia.py:579-616`.
-- `test_a11_datada_representa_lavra_apos_encerrar_vinculo_sem_sucessor` exige exclusivamente a datada após o encerramento de A. `app/folha/tests/test_dono_cadastral_do_dia.py:618-635`.
-- Ajustado `test_a11_datada_representa_agregada_do_mes_e_vinculo_medidos` para exigir ambas quando falta `ecs_a11`. `app/folha/tests/test_dono_cadastral_do_dia.py:520-535`.
-
-## Mutantes
-
-Cada diff foi conferido individualmente com `git apply --check`. A execução dos respectivos testes está [nao verificado]. [nao verificado]
-
-### M1 — Restaurar a exigência do vínculo vigente no fim medido
-
-Deve morrer nos dois RED novos. `app/folha/tests/test_dono_cadastral_do_dia.py:579,618`.
-
-```diff
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1219,8 +1219,11 @@
-                 continue
-             if cod == 'A11':
-                 da_lavra.add(cid)
-+                from escala.alimentacao import vinculo_do_dia_carregado
-                 ec_medido = (d.get('ecs_a11') or {}).get(str(cid))
--                if ec_medido is not None and mes_da_lavra is not None and any(
-+                ec_da_lavra = (getattr(vinculo_do_dia_carregado(cid, dia_da_lavra), 'pk', None)
-+                               if dia_da_lavra is not None else None)
-+                if ec_medido is not None and ec_medido == ec_da_lavra and mes_da_lavra is not None and any(
-                         a['codigo'] == 'A11' and a['ec_do_dia'] == ec_medido
-                         and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
-                     continue
-```
-
-### M2 — Ignorar a igualdade do EC
-
-Deve morrer em `test_a11_agregada_do_vinculo_de_ontem_e_datada_do_novo`. `app/folha/tests/test_dono_cadastral_do_dia.py:511`.
-
-```diff
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1221,7 +1221,7 @@
-                 da_lavra.add(cid)
-                 ec_medido = (d.get('ecs_a11') or {}).get(str(cid))
-                 if ec_medido is not None and mes_da_lavra is not None and any(
--                        a['codigo'] == 'A11' and a['ec_do_dia'] == ec_medido
-+                        a['codigo'] == 'A11'
-                         and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
-                     continue
-                 _e = por_cod.setdefault(cod, {'colabs': set(), 'ocorrencias': 0})
-```
-
-### M3 — Ignorar a igualdade do mês
-
-Deve morrer em `test_a11_agregada_e_datada_do_mes_anterior_do_mesmo_vinculo`. `app/folha/tests/test_dono_cadastral_do_dia.py:501`.
-
-```diff
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1221,8 +1221,7 @@
-                 da_lavra.add(cid)
-                 ec_medido = (d.get('ecs_a11') or {}).get(str(cid))
-                 if ec_medido is not None and mes_da_lavra is not None and any(
--                        a['codigo'] == 'A11' and a['ec_do_dia'] == ec_medido
--                        and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
-+                        a['codigo'] == 'A11' and a['ec_do_dia'] == ec_medido for a in cad.get(cid, ())):
-                     continue
-                 _e = por_cod.setdefault(cod, {'colabs': set(), 'ocorrencias': 0})
-                 _e['colabs'].add(cid)
-```
-
-### M4 — Inferir o EC ausente pelo cadastro atual
-
-Deve morrer em `test_a11_datada_representa_agregada_do_mes_e_vinculo_medidos`. `app/folha/tests/test_dono_cadastral_do_dia.py:528-530`.
-
-```diff
---- a/app/escala/services/cadastro_realidade.py
-+++ b/app/escala/services/cadastro_realidade.py
-@@ -1220,6 +1220,9 @@
-             if cod == 'A11':
-                 da_lavra.add(cid)
-                 ec_medido = (d.get('ecs_a11') or {}).get(str(cid))
-+                if ec_medido is None and dia_da_lavra is not None:
-+                    from escala.alimentacao import vinculo_do_dia_carregado
-+                    ec_medido = getattr(vinculo_do_dia_carregado(cid, dia_da_lavra), 'pk', None)
-                 if ec_medido is not None and mes_da_lavra is not None and any(
-                         a['codigo'] == 'A11' and a['ec_do_dia'] == ec_medido
-                         and a['data'][:7] == mes_da_lavra for a in cad.get(cid, ())):
-```
-
-## Entrega
-
-- [r.md](/tmp/tmp.FJHngBzV9N/r.md) com o relato e os quatro mutantes.
-- Validação sintática e `git diff --check` concluídos nos dois arquivos autorizados.
-- RED, suíte e execução dos mutantes reservados à certificação pelo Code [nao verificado]. [nao verificado]
-
-## 19/12 02:41 · sessao db53be6e1a13 · - · - · origem=Ronald (tmux)
-
-O item 9 da O67b é mensurável em leitura mediante cobertura aprovada de atestado, folga suprimida pelo juiz de precedência, rótulo real de abono e linha diária lavrada com zero minutos abonados. O PDF utiliza esse mesmo rótulo. `app/ponto/precedencia.py:383-411`, `app/ponto/services/dia_decidido.py:485,543-556`, `app/relatorios/pdf_espelho.py:176-249,636-646`.
-
-O código proposto foi enviado ao agente principal. Os demais itens dependem da sombra.
-
-## 19/12 02:40 · sessao db53be6e1a13 · - · - · origem=Ronald (tmux)
-
-- **2799 — parcial verificável.** Carimbos de competências futuras mediante `FechamentoMensal.derivado_em` e `janela_fechamento`. app/ponto/models.py:403-474, app/ponto/janelas.py:66.
-- **1941 — parcial verificável.** O drawer eleva efetivamente seu limite inferior pelo `piso_visual`. Confrontar os dias excluídos com `vinculo_do_dia`, utilizando alimentação em lote. app/colaboradores/services/drawer.py:114-126, app/ponto/services/espelho.py:17-53, app/escala/alimentacao.py:54-164,240-300.
-- **1549 — item 9 verificável.** Confrontar `rotulo_de` sobre atestado incidente em folga com abono lavrado igual a zero. app/ponto/services/dia_decidido.py:485,543-556, app/ponto/precedencia.py:358-411, app/ponto/services/dia_pago.py:726-740, app/relatorios/pdf_espelho.py:636-646.
-- **2266 — sombra.** O estoque O85 tem minutos identificáveis, mas o espelho já lê a linha paga. app/ponto/services/dia_pago.py:300-303, app/ponto/services/espelho.py:798-804.
-- **2241 — sombra e trilha incompleta.** A apuração dos minutos chama o espelho, enquanto eventos processados são expurgados. app/ponto/services/he_pendente_lavrado.py:85-90, app/chamados/reconciliador.py:1631.
-- **1930 — sombra.** A prova causal exige reproduzir o alinhamento com a classificação L-084. app/escala/utils.py:617-656.
-
-_4757 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4762 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
