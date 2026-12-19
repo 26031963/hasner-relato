@@ -1,3 +1,4 @@
+PAREI: ! PREVISTO-ZERADO-SEM-GUARDA | espera Ronald -- (18/12 23:56) libera B3 da PREVISTO-ZERADO-SEM-GUARDA? O aval PREVISTO-DOIS-INVALIDADORES-1812-2316 autoriza o pouso e nao cita o B3, armado em 17/12 por 3 voltas do Codex. A c16 (so os dois invalidadores) tem recorte verde, RED 11 de 13 e 9 de 9 mutantes mortos; verificador no ar; inteira e opus final seguem obrigatorios
 PAREI: ! UI-SETAS-CLASSE | RESPONDIDA por Ronald (23:18, aval UI-SETAS-SMOKE-OK-1812-2320); pergunta e laudos no PROXIMO.md da obra
 PAREI: ! MOTOR-LE-O-TURNO | RESPONDIDA por Ronald (23:20, aval MOTOR-879-AO-DP-1812-2320): o ! do motor NAO foi dado; a 1/N pousa sem tocar o motor
 
@@ -812,6 +813,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:49 colhido DIA-DA-BATIDA-JUIZ-UNICO override_f17/r.rc (23:49 rc=0): alcance medido na sombra, numeros em logs/override_sem_celula_f17.out; entra no brief do construtor_f18
 - 23:49 colhido AVISO-ABONO-EM-DIA-TRABALHADO inteira_p2/r.rc (23:49 rc=1): 221 falhas em 20725, todas de ambiente (Chromium sem carregar, conexao do banco vencida); srv-glpi levou 12458 s contra 1316 s na pista3. Nenhuma assercao da obra. Junta a main c4a379f9b = 87de3f068, inteira_p3 no ar
 - 23:51 PISTA srv-glpi doente: os 6 jobs terminados que ela lista deram rc=1 e um roda desde 20:49; rc=1 vindo dela se separa por motivo antes de virar defeito de obra. Vai como medida de antes da PISTA-PESO
+- 23:54 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_f16/r.rc (23:54 rc=1): 166 falhas em 20732, todas de ambiente da srv-glpi (9807 s); nao relanca, o verif_f16 ja pede correcao e a arvore muda na f18
+- 23:54 colhido MOTOR-LE-O-TURNO selos_n1g/r.rc (23:54 rc=0): 54 testes verdes da n1g, versao ja superada pela n1i
+- 23:56 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_f4j/r.rc (23:55 rc=0): bloqueia 3, fila 9 (a f4g tinha 4, em outro arquivo: nao e LACO); volta ao construtor (f4k). PRE-APROVADO (a): cancelar a inteira_f4j, volta superada, log logs/BO-ROTULO-TERCEIRO-VOCABULARIO/inteira_f4j
+- 23:56 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: os 3 bloqueios do verif_f4j -> Codex construtor
+- 23:56 PREVISTO-ZERADO-SEM-GUARDA: o merge da main na copia foi recusado pelo B3 (armado por 3 voltas do Codex em 17/12; 0 reprovacao de opus, entao opus final sozinho nao solta); verif_c16 no ar sobre bcdc39bc9, inteira so depois da juncao
+- 23:58 superado BO-ROTULO-TERCEIRO-VOCABULARIO inteira_f4j/r.rc (23:57 rc=71): cancelada pela sessao, a f4k muda a arvore
+- 23:59 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: escopo da f18 (curar o juiz x tirar so a troca do reconciliador; alcance 0 dias sem celula, 3 dias mudam marco) -> Codex leitura
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
