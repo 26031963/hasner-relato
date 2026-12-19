@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:28** · publicado em **19/12/2026 02:28** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:29** · publicado em **19/12/2026 02:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:29 · sessao 470b9aaa2ae4 · - · - · origem=Ronald (tmux)
+
+- **1369** — medida parcial em leitura. Usar `CargaDaJanela(colaboradores, ini, fim)` e `turnos(cid)` (app/ponto/turnos.py:3304,3358). Confrontar os pares emitidos por `_papeis_do_turno` com `intervalos_do_turno` e `pausas_abaixo_do_piso` (app/escala/utils.py:450-485, app/ponto/turnos.py:485-550). Contar pares externos omitidos pela não adjacência, separando conflitos conforme app/docs/PROMPTS.md:2003. Minutos de folha e erro exportado dependem de sombra.
+- **2702** — medida parcial em leitura. `DecisaoHE.objects.vigentes()` (app/ponto/models.py:1315-1319) confrontada com recusas revogadas de origem sistema que o motor reincorpora (app/ponto/motor_calculo_v2.py:1585-1590). Medir colaboradores e dias expostos. Dinheiro depende do julgamento efetivo e da sombra (app/ponto/motor_calculo_v2.py:1620-1652).
+- **1550** — sombra. Instrumento existente `plano_b_no_dinheiro` usa o motor com rollback (app/ponto/management/commands/plano_b_no_dinheiro.py:62-115).
+- **1787** — sombra. A duplicação surge nos períodos do resultado do motor (app/ponto/calculador/alimentacao.py:241-318, app/ponto/calculador/periodo.py:736-746).
+- **2328**, **2350** — sombra. A seleção real instancia o motor (app/core/regua_cct.py:428-482, app/ponto/motor_calculo_v2.py:3928-4007).
+- **2330** — reprodução em sombra. O sinal histórico identifica uma batida e a trilha correspondente (app/ponto/services/par_relampago_na_lista.py:258-279). Identidade histórica das duas batidas do par embutido [nao verificado].
+
+## 19/12 02:29 · sessao da508c7e0b6c · - · - · origem=Ronald (tmux)
+
+- **1402** — medir divergência por data entre `datas_falta_janela` e o carimbo `detalhe['falta_min']` das linhas de `linhas_do_periodo`. Ausência de linha é indeterminação. Rateio por `minutos_de_falta_por_dia`. (app/folha/export.py:125,169; app/ponto/services/dia_pago.py:305-308,373-379,879)
+- **2311** — medir abono positivo pelo `por_dia_da_grade`, utilizando `grade_da_celula` e cobertura vigente aprovada pelo catálogo SUPRIME. A carga em lote fornece células, vínculos e coberturas. Erro do TXT histórico [nao verificado]. (app/ponto/services/fechamento.py:1280-1335; app/escala/services/leitor_celula.py:487; app/ponto/turnos.py:3295-3412; app/ponto/catalogo/ausencias.py:293)
+- **2832** — medir parcialmente tipos ativos sem faixa declarada que vencem pelo juiz `fatos_do_periodo`, com fallback confirmado por `faixa_de`. Exceções e recusas omitidas requerem reprodução. (app/docs/BACKLOG.md:2254,2832; app/ponto/precedencia.py:76,259,397)
+- **1593** — fora. O relatório padrão consulta o juiz de desligamento e o filtro explícito de situações corresponde à seleção solicitada. O filtro cru no export está na trava de âncora. (app/relatorios/services.py:124-130,190,247; app/folha/export.py:930)
+- **2845** — fora da medida de dinheiro. O escritor produz instante local naive, o leitor temporal normaliza o fuso e o juiz de lastro consulta o estado da lâmpada. Alteração causal de julgamento [nao verificado]. (app/ponto/management/commands/gerar_celulas.py:36-69; app/ponto/marcos.py:117-139; app/ponto/services/lastro.py:180)
 
 ## 19/12 02:28 · sessao cb908123a405 · - · - · origem=Ronald (tmux)
 
@@ -1020,55 +1037,4 @@ Apliquei literalmente a regra **sem número causal admissível = MEDIR**, inclus
 
 Hash Git efetivo da cópia [nao verificado].
 
-## 19/12 02:11 · sessao f8f3f5203af4 · MOTOR-LE-O-TURNO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: resolver o efeito da carga ampliada sobre turnos já fechados, conforme D2 | onde: app/ponto/turnos.py:459
-
-## PAREI — D2
-
-A ampliação da carga interfere no reconhecimento de batidas internas por `_marca_intra_duracao`, podendo alterar a saída de um turno já fechado. `app/ponto/turnos.py:459-472,1211-1212`
-
-**Contraexemplo por leitura do código**, com vínculos A até D e B desde D+1, DNA de 01:00–00:00, sem pausa declarada e sem ata interveniente.
-
-| Batida | Instante |
-|---|---|
-| E | D 23:00 |
-| S1 | D+1 22:00 |
-| S2 | D+2 00:30 |
-
-O teto declarado é 1.620 minutos. O fechamento normal de jornadas previstas de 23 horas já está contemplado pelo controle de preservação da main. `app/ponto/turnos.py:85-89`, `app/ponto/tests/test_teto_vira_aviso.py:121-129`
-
-| Resultado do segmento A | Borda atual | Borda proposta |
-|---|---|---|
-| Dia | D | D |
-| Saída | S1 | S2 |
-| Minutos brutos | 1.380 | 1.530 |
-
-A borda atual exclui S2. Com a ampliação, S2 fica a 30 minutos do marco de saída, enquanto S1 fica a 120 minutos. O ramo `S,S` carimba S1 como interna e S2 passa a fechar o turno, acrescentando **150 minutos**. `app/ponto/turnos.py:333-346,459-472,1387-1392,1514-1517,1986-1992`
-
-Resultado deduzido estaticamente. Execução e incidência na frota [nao verificado]. Identidade integral com a main implantada [nao verificado].
-
-## Conta da borda D1
-
-Meia-noite de D+1 mais `ENVELOPE_FECHO_SEGUNDOS` resulta em D+2 às 02:00. O último microssegundo de D, acrescido de 26 horas, chega a D+2 às 01:59:59.999999. `app/ponto/turnos.py:390,1986-1992`
-
-## D4 — redação sugerida para o cron
-
-> Lavra os pares acima do teto do dia, separados ou fechados com aviso, para a lista Cadastro x Realidade (C9). A situação é declarada pelo pareador.
-
-`app/config/crons.py:556-558`, `app/ponto/turnos.py:188-221`
-
-A construção foi interrompida pela condição expressa de D2. Nenhum arquivo foi alterado. REDs e mutantes permanecem pendentes [nao verificado].
-
-## 19/12 02:11 · sessao 2ac20ae7565a · - · - · origem=Ronald (tmux)
-
-- **2133 — ESTRUTURA, MEDIR.** A reconciliação filtra células que não acusam, e o juiz mantém a pergunta viva pela acusação do dia inteiro. `app/chamados/reconciliador.py:798-829`, `app/chamados/juizes.py:1684-1691`. Medida de 03/12 registra 66 perguntas, 26 na competência 11, sem quantidade de colaboradores, minutos ou repetição na anterior. `app/docs/BACKLOG.md:2896`. Dona RAIZ-DA-DISPUTA-REAGE-A-REGEN.
-- **2134 — ESTRUTURA, MEDIR.** O nascimento guarda identidade e texto, porém o previsto deriva novamente da escala ativa. `app/chamados/models.py:3020-3049,3674-3687`, `app/chamados/juizes.py:2128-2150,2176-2193`. Padrão snapshot imutável. Dona FIO-E0-V4.
-- **2138 e 2140 — ESTRUTURA de instrumento.** Mesma função lança senha no argv e interpola IDs de log em shell. `app/core/esteira_vigia.py:740,750-764`. Padrões existentes env-file `bin/recursos.sh:105` e argumentos separados. Impacto monetário [nao verificado]. Dona SEGREDO-ARGV-VIGIA/VIGIA-IDS-EM-SH, lançador comum.
-- **2144 — ESTRUTURA, MEDIR.** Mapa ESPERA coincide atualmente com ABERTAS, mas acesso direto ainda pode falhar. `app/ponto/services/dia_decidido.py:146-149,479`, `app/ponto/services/ausencia.py:1030`. Item histórico curado, 21 lançamentos de 12 pessoas registrados em 17/12. `app/docs/BACKLOG.md:2145`. API ainda oferece anexo que a porta de férias recusa. `app/api/views.py:1035`, `app/ponto/services/ausencia.py:130-136,1149-1164`. Dona A4-ESPELHO-AUSENCIA-ABERTA.
-- **2146 — ESTRUTURA, MEDIR.** A frase exata do crachá é composta no template com `get_status_display`, fonte distinta de ESPERA, ambas sem acento. `app/templates/ponto/espelho.html:206`, `app/ponto/models.py:707`, `app/ponto/services/dia_decidido.py:148`. Mesma dona A4, padrão fonte única.
-- **2162 — ESTRUTURA, MEDIR.** Botões acionados pelo filtro `pergunta_cega` não possuem despacho correspondente, e teste altera/apaga objeto diretamente. `app/chamados/templatetags/chamados_extras.py:6-11`, `app/templates/chamados/partials/modal_fio.html:188-205`, `app/chamados/services/fio.py:818-825,1019`, `app/chamados/tests/test_corrigir_pergunta_cega.py:61,67`. Dona MESA-BOTOES-CEGOS-SEM-TRATADOR.
-
-Sondas agrupadas e provas adicionais enviadas ao agente principal.
-
-_4720 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4722 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
