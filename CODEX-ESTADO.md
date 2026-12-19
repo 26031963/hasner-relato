@@ -1,7 +1,235 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 11:02** · publicado em **19/12/2026 11:02** (UTC-3)
+> Ultima resposta processada: **19/12/2026 11:05** · publicado em **19/12/2026 11:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 11:05 · sessao 72042ddb0133 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, suite e mutantes | onde: app/ponto/motor_calculo_v2.py:2031
+
+## 1. Cura construída
+
+A publicação das sete contribuições financeiras no portador passou para `_escrever_dobra_do_dia`. A reapuração repassa os argumentos sob o juízo existente. `app/ponto/motor_calculo_v2.py:2031,2058-2066,2200-2203`.
+
+| Decisão | Conferência por leitura |
+|---|---|
+| D1 | Publicação concentrada no escritor único. `motor_calculo_v2.py:2058-2065` |
+| D2 | Mesmas somas, preservada a ordem relativa ao consumo do intervalo e à escrita das noturnas. `motor_calculo_v2.py:3119-3122` |
+| D3 | Chamada guardada pelo juízo, total acumulado exclusivamente sobre as parcelas. `motor_calculo_v2.py:2057,2200-2202` |
+| D4 | Escritas da dobra concentradas nas linhas 2054 e 2062. Os demais sítios são resets. `motor_calculo_v2.py:1683,2115,3435,3786` |
+
+A equivalência financeira executada permanece [nao verificado].
+
+## 2. Ordem das escritas
+
+| Antes — base | Depois — cópia |
+|---|---|
+| Valorar intervalo e noturnas das parcelas, `3101-3107` | Valorar intervalo e noturnas das parcelas, `3111-3117` |
+| Escrever dobra das parcelas, `2192` | Escrever dobra das parcelas, `2202` |
+| Reapurar HE por par pago, `2196-2199` | Publicar créditos no portador, `2058-2065` |
+| Publicar créditos no portador, `3110-3117` | Reapurar HE por par pago, `2206-2209` |
+| Consumir intervalo do portador, `3118` | Consumir intervalo do portador, `3120` |
+| Escrever noturnas do portador, `3120` | Escrever noturnas do portador, `3122` |
+
+Referências da tabela em `app/ponto/motor_calculo_v2.py`.
+
+A antecipação da publicação atravessa somente a reapuração dos pares pagos. `_pagos_dia` seleciona períodos fechados, `_creditos` contém os períodos calculados para crédito e `_portador` é um período aberto. A reapuração escreve sobre `pagos` e consulta dos créditos o déficit de intrajornada. Portanto, por leitura, as contribuições creditadas permanecem iguais nesse deslocamento. `app/ponto/motor_calculo_v2.py:3043-3044,3070-3077,2206-2209`.
+
+## 3. Gabaritos pela regra
+
+| Rubrica | B1 existente | Dois créditos |
+|---|---:|---:|
+| Trabalhado | 390 | 375 |
+| Intra indenizada | 45 | 30 |
+| HE100 paga | 255 | 270 |
+| HE100 creditada | 90 | 75 |
+| HE100 feriado do dia | **345** | **345** |
+| HE100 noturna | 90 | 75 |
+
+`app/ponto/tests/test_intervalo_regressoes_f15.py:21-61`, `app/ponto/motor_calculo_v2.py:782-819`.
+
+O novo teste atua na fronteira financeira com parcelas já julgadas. Essa escolha decorre da guarda de composição insegura quando existe mais de um turno aberto e inexiste borda posicional. `app/ponto/juiz_batida.py:1088`, `app/ponto/turnos.py:659`.
+
+A conta verifica separadamente os créditos de 45 e 30 minutos, os 75 publicados no portador, o total retornado pelo escritor e a soma publicada do dia de 345 minutos. `app/ponto/tests/test_intervalo_regressoes_f15.py:43-61`.
+
+## 4. Demais selos
+
+Pelos predicados estruturais conferidos, nenhuma segunda acusação à publicação da f15 foi identificada.
+
+| Selo | Objeto fiscalizado |
+|---|---|
+| `app/ponto/tests/test_ramo2b_c2_base_da_he.py:546-641` | Escrita dos dois campos da base da HE. |
+| `app/ponto/tests/test_noturno_sitio_unico.py:29-158` | Escritor dos minutos noturnos legais e de relógio. |
+| `app/ponto/tests/test_s5b_split_noturno_tem_um_dono.py:129-148` | Delegação do cálculo do split à função compartilhada. |
+| `app/ponto/tests/test_contract_juiz_batida.py:145,282,386` | Censo das portas e impressões de minutos trabalhados. |
+| `app/ponto/tests/test_s5b_porta_unica.py:147-155` | Unicidade do carimbo. |
+| `app/ponto/tests/test_selo_motor_nao_pareia_pelo_tipo_gravado.py:65-85` | Chamadas ao juiz e contadores do pareamento. |
+| `app/ponto/tests/test_bug100_intra_da_autoridade.py:151-174` | Ausência do juiz paralelo e do pareamento por tipo. |
+| `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:156-208` | Autoridade do cadastro e do piso. |
+| `app/ponto/tests/test_ramo2b_c2u_escopo.py:72-79` | Hash dos corpos dos motores partidos. |
+| `bin/tests/test_dinheiro_nao_le_jornada_lixo.sh:23-33` | Leituras dos campos de jornada declarados lixo. |
+
+O L-086 identifica precisamente o `setattr` registrado no anexo x_1. A cura mantém as duas escritas não nulas dentro do escopo reconhecido por `_dentro_do_escritor`. `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:213-261`.
+
+Resultado executado dos selos [nao verificado].
+
+## 5. Diff
+
+```diff
+diff --git a/app/ponto/motor_calculo_v2.py b/app/ponto/motor_calculo_v2.py
+@@ -2030,3 +2030,3 @@
+-    def _escrever_dobra_do_dia(self, periodos, *, reapuracao=False):
++    def _escrever_dobra_do_dia(self, periodos, *, reapuracao=False, portador=None, creditos=()):
+@@ -2037,2 +2037,4 @@
+         anterior: o comercial passa o par por `calcular_periodo` e por `calcular_mes`, e nao subtrai duas vezes.
++        Na composicao aberta, publica a contribuicao dos creditos no portador. O total continua sendo
++        o das parcelas valoradas, pois o portador representa os creditos na publicacao do dia.
+         """
+@@ -2055,2 +2057,10 @@
+             total += he
++        if portador is not None:
++            portador.minutos_extra = sum(p.minutos_extra for p in creditos)
++            portador.minutos_extra_50 = sum(p.minutos_extra_50 for p in creditos)
++            portador.minutos_extra_100 = sum(p.minutos_extra_100 for p in creditos)
++            portador.minutos_extra_100_feriado = sum(p.minutos_extra_100_feriado for p in creditos)
++            portador.minutos_extra_50_noturna = sum(p.minutos_extra_50_noturna for p in creditos)
++            portador.minutos_extra_100_noturna = sum(p.minutos_extra_100_noturna for p in creditos)
++            portador.hora_extra_100 = any(p.hora_extra_100 for p in creditos)
+         return total
+@@ -2183,3 +2193,3 @@
+-    def _reapurar_he_das_parcelas(self, pagos, creditos, dia):
++    def _reapurar_he_das_parcelas(self, pagos, creditos, dia, *, portador=None):
+@@ -2191,3 +2201,3 @@
+             partes = sorted(pagos + creditos, key=lambda p: p.entrada)
+-            self._escrever_dobra_do_dia(partes, reapuracao=True)
++            self._escrever_dobra_do_dia(partes, reapuracao=True, portador=portador, creditos=creditos)
+             dobra = True
+@@ -3108,11 +3118,3 @@
+                         if not _comercial:
+-                            dobra_reapurada = self._reapurar_he_das_parcelas(_pagos_dia, _creditos, _d_a)
+-                            if dobra_reapurada:
+-                                # O escritor da dobra já valorou cada crédito, inclusive o split.
+-                                # Publicar a contribuição na mesma peça que recebe o trabalhado.
+-                                for campo in ('minutos_extra', 'minutos_extra_50', 'minutos_extra_100',
+-                                              'minutos_extra_100_feriado', 'minutos_extra_50_noturna',
+-                                              'minutos_extra_100_noturna'):
+-                                    setattr(_portador, campo, sum(getattr(p, campo) for p in _creditos))
+-                                _portador.hora_extra_100 = any(p.hora_extra_100 for p in _creditos)
++                            self._reapurar_he_das_parcelas(_pagos_dia, _creditos, _d_a, portador=_portador)
+                         self._consumir_intervalo(_portador, None, None, None, (),
+```
+
+```diff
+diff --git a/app/ponto/tests/test_intervalo_regressoes_f15.py b/app/ponto/tests/test_intervalo_regressoes_f15.py
+@@ -7,2 +7,3 @@
+ from escala.utils import intervalo_declarado_do_dia, minutos_previstos_do_dia
++from ponto.motor_calculo_v2 import Motor12x36, PeriodoCalculo
+@@ -10,3 +11,3 @@
+-from ponto.tests.test_intervalo_nucleo_f2 import DIA
++from ponto.tests.test_intervalo_nucleo_f2 import DIA, instante
+@@ -41,2 +42,22 @@
++    def test_b1_dobra_de_dois_creditos_contada_uma_vez(self):
++        # Parcelas já julgadas no mesmo dia: 300 diurnos pagos + 45 e 30
++        # noturnos creditados, dois gozos de 15 e déficit 30 no último crédito.
++        # Pela regra da dobra, os 30 saem dos diurnos: 270 + 45 + 30 = 345.
++        # O portador recebe 75 de HE100, todos noturnos. No dia, 270 + 75 = 345.
++        motor = Motor12x36(feriados={DIA}, prorrogacao_noturna_pos5h=False)
++        pago = PeriodoCalculo(instante('17:00'), instante('22:00'), minutos_trabalhados=300)
++        primeiro = PeriodoCalculo(instante('22:15'), instante('23:00'), minutos_trabalhados=45)
++        segundo = PeriodoCalculo(instante('23:15'), instante('23:45'), minutos_trabalhados=30,
++                                 minutos_intrajornada_indenizada=30)
++        portador = PeriodoCalculo(instante('22:15'), None, turno_aberto=True)
++
++        total = motor._escrever_dobra_do_dia(
++            [pago, primeiro, segundo], reapuracao=True, portador=portador, creditos=[primeiro, segundo])
++
++        for p, he, noturna in ((pago, 270, 0), (primeiro, 45, 45), (segundo, 30, 30), (portador, 75, 75)):
++            f13.IntervaloHEParcelaF13Test.conferir_he(self, p, 0, he, feriado=he, not100=noturna)
++        self.assertEqual(total, 345)
++        self.assertEqual(sum(p.minutos_extra_100_feriado for p in (pago, portador)), 345)
++
+```
+
+## 6. Mutantes para o RED-CERTO
+
+### M1 — Portador sem publicação
+
+`app/ponto/motor_calculo_v2.py:2058-2065`.
+
+```diff
+-        if portador is not None:
+-            portador.minutos_extra = sum(p.minutos_extra for p in creditos)
+-            portador.minutos_extra_50 = sum(p.minutos_extra_50 for p in creditos)
+-            portador.minutos_extra_100 = sum(p.minutos_extra_100 for p in creditos)
+-            portador.minutos_extra_100_feriado = sum(p.minutos_extra_100_feriado for p in creditos)
+-            portador.minutos_extra_50_noturna = sum(p.minutos_extra_50_noturna for p in creditos)
+-            portador.minutos_extra_100_noturna = sum(p.minutos_extra_100_noturna for p in creditos)
+-            portador.hora_extra_100 = any(p.hora_extra_100 for p in creditos)
+         return total
+```
+
+Falhas esperadas:
+
+- B1 existente recebe zero no portador, onde espera 90. `app/ponto/tests/test_intervalo_regressoes_f15.py:32-33`.
+- B1 com dois créditos recebe zero no portador, onde espera 75. `app/ponto/tests/test_intervalo_regressoes_f15.py:58-59`.
+
+Execução [nao verificado].
+
+### M2 — Crédito somado duas vezes
+
+`app/ponto/motor_calculo_v2.py:2065-2066`.
+
+```diff
+             portador.hora_extra_100 = any(p.hora_extra_100 for p in creditos)
++            total += portador.minutos_extra_100_feriado
+         return total
+```
+
+O retorno passa de 345 para 420 minutos, devendo morrer na asserção do total. `app/ponto/tests/test_intervalo_regressoes_f15.py:60`.
+
+Execução [nao verificado].
+
+### M3 — `setattr` de volta ao laço
+
+`app/ponto/motor_calculo_v2.py:3119`.
+
+```diff
+-                            self._reapurar_he_das_parcelas(_pagos_dia, _creditos, _d_a, portador=_portador)
++                            dobra_reapurada = self._reapurar_he_das_parcelas(
++                                _pagos_dia, _creditos, _d_a, portador=_portador)
++                            if dobra_reapurada:
++                                for campo in ('minutos_extra', 'minutos_extra_50', 'minutos_extra_100',
++                                              'minutos_extra_100_feriado', 'minutos_extra_50_noturna',
++                                              'minutos_extra_100_noturna'):
++                                    setattr(_portador, campo, sum(getattr(p, campo) for p in _creditos))
++                                _portador.hora_extra_100 = any(p.hora_extra_100 for p in _creditos)
+```
+
+O mutante restaura o segundo escritor com as mesmas somas financeiras. O selo deve acusá-lo pela resolução do nome do campo no laço literal. `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:232-261,385-386`.
+
+Execução [nao verificado].
+
+## 7. Estado da entrega
+
+- HEAD conferido em `69c3e239720840a069d48f029ebab346ca2b7324`.
+- Sintaxe AST dos dois arquivos conferida com `PYTHONDONTWRITEBYTECODE=1`. `app/ponto/motor_calculo_v2.py:2031`, `app/ponto/tests/test_intervalo_regressoes_f15.py:43`.
+- `git diff --check` passou e o diff contém exclusivamente os dois arquivos autorizados. [nao verificado]
+- Os nove REDs da base são os fornecidos no anexo x_1. Sua reprodução, o verde de B1, o RED do novo contrato de argumentos, a morte dos mutantes e a suíte inteira permanecem [nao verificado]. [nao verificado]
+- Certificação pendente conforme o rito em `.claude/skills/codex-e-agentes/SKILL.md:22-23`.
+
+**LEI-AKITA** — origem `MotorBase._escrever_dobra_do_dia`, testemunha do escritor único em `app/ponto/motor_calculo_v2.py:2054-2065`. RED em `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:385`. Juízes novos = 0.
+
+## 19/12 11:05 · sessao e87072615f2a · - · - · origem=Ronald (tmux)
+
+**Migração — 26 testes, classe F.** Todos compartilham a fixture `_Cenario`, direta ou indiretamente. Ela cadastra duração padrão de 60 minutos, mas monta somente a entrada plantada às 19h e a saída às 7h do dia seguinte, sem batidas internas. `app/chamados/tests/test_plantio_noturno_mais1.py:48-56`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:53-84`, `app/escala/models.py:107-109,928-930`.
+
+O cartório da f15 passa a reconhecer a pausa sem batidas, lavrando furo que acusa. A pergunta antiga materializada e respondida continua viva porque `_resposta_concorda_com_a_luz` exige veredito coerente, conforme o aval de 25/10. O descarimbo continua encontrando essa pergunta após a migração, acionando o rollback global e impedindo a produção do JSON. `app/ponto/services/cartorio.py:1690-1713`, `app/chamados/juizes.py:1572,1622-1634`, `app/docs/PROMPTS.md:1445`, `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:241-283`.
+
+O DRY passou pelas verificações de três candidatas e três migrações tentadas, falhando somente em `descarimbaria=0`. O veto efetivamente impresso, o contador completo e eventual exceção adicional estão [nao verificado]. `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:136-144`.
+
+**Cura da fixture:** inserir S às 00h e E à 01h na jornada noturna da materializada. Comservar o caso de duas batidas como RED do veto legítimo. A produção pode encontrar o mesmo veto quando falta a pausa. A trava deve continuar protegendo os carimbos. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:271-278`, `app/docs/LEIS.md:79`, `app/docs/PROMPTS.md:1445`.
+
+**Regressão independente de retenção:** a folha ignora as faltas escalares, pois `_furo_so_da_pausa` reconhece apenas lâmpadas apagadas de pausa fixa. Com as duas lâmpadas externas acesas, retorna falso e impede a isenção exigida pela L-033. RED com entrada e saída acesas, faltas escalares lavradas e protesto `FURO_PARCIAL`, exigindo folha pagável. `app/folha/export.py:1328-1335,1353,1427-1429`, `app/docs/LEIS.md:83`. Valor efetivamente pago ou exportado [nao verificado].
 
 ## 19/12 11:02 · sessao c190c3c60ef8 · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -2291,49 +2519,4 @@ Arquivos previstos para a cura são `nucleo.py`, `alimentacao.py`, `diff_calcula
 
 **Perguntas de lei — 0.** L-085 resolve a pertença diária, L-095 estabelece leitura da lavratura e L-111 determina baixa de sítios sem chamador. (`app/docs/LEIS.md:119,115,139`)
 
-## 19/12 10:15 · sessao a63d1a21af39 · ORDEM-VIVA-1912-1012 · verificador · origem=Code
-
-RESUMO: verde | proximo: volta_c1b da SELOS-LENTOS-CENSO-300 | onde: BACKLOG.md:2023 [nao verificado]
-
-**A. Registro fiel.** Marcador, IDs, ordem das raias e PAREI conferem. A ordem anterior consta substituída. A realização no mesmo commit fica [nao verificado]. (BACKLOG.md:8-11,2022-2023; CORTES.md:816-825) [nao verificado]
-
-**B. Fatos conferidos.**
-
-- RECALCULO pousada, O317 encerrada e PETREA pousada. A PETREA ainda tem uma fatia aberta, sem alterar sua retirada da ordem prioritária. (BACKLOG.md:3365,1812,2985)
-- As cinco dependências da B3-SOLTA-INSTAVEL conferem nos PROXIMOs fornecidos. (RELATO.md:1462,11520,11510,891)
-- **20/20:** última célula vermelha, 30 sítios (14 no motor e 16 fora), estes últimos distribuídos em dez fatias que esperam MOTOR e INTERVALO. (RELATO.md:1258,1269; app/core/contratos_estruturais.py:225-231)
-- As referências à espera da REGISTRO-LIMPO e ao pouso_p8 estão superadas pelos registros das 10:09. A decisão permanece válida. (RELATO.md:1454-1456; BACKLOG.md:2984)
-- Dial preservado em duas vagas na cópia. (bin/codex_vagas.conf:1)
-
-**C. Lei viva.** Nenhum impedimento identificado. O corte literal autoriza a precedência e a janela de pouso nos limites escritos. (CLAUDE.md:209-212; LEIS.md:133,140; CORTES.md:820-821; .claude/skills/fila-e-dossie/SKILL.md:25-29)
-
-EC141 e PIRAMIDE continuam com suas perguntas abertas. (RELATO.md:371,407)
-
-**perguntas de lei: 0**
-
-## 19/12 10:11 · sessao 275db9383de7 · ORDEM-VIVA-1912-1005 · leitura · origem=Code
-
-RESUMO: verde | proximo: volta_c1b da SELOS-LENTOS-CENSO-300 | onde: app/docs/RELATO.md:1454
-
-**A. Registro — confere.**
-
-- Marcador, ID, precedência e ordem das raias fiéis ao aval. Ordem anterior fechada às 10:09. `BACKLOG.md:8-10,2020-2021`.
-- A enumeração das saídas foi invertida sem efeito na prioridade. O registro no mesmo commit está [nao verificado]. `CORTES.md:807`, `BACKLOG.md:2021`. [nao verificado]
-
-**B. Fatos — conferem.**
-
-- RECALCULO pousada, O317 encerrada e PETREA pousada. A PETREA ainda deve o primeiro efeito e possui fatia aberta. A O317 conserva saldo histórico. O corte autoriza as três saídas. `BACKLOG.md:3363,1811,2983`.
-- As cinco esperas pela B3 conferem. ESMERIL, PISTA-PESO, PUBLICADOR, EC141 e LIMPEZA. `x_2_registros.md:14,17,20,23,26`. [nao verificado]
-- A precedência da SELOS sobre REGISTRO foi aplicada às 10:09. As restrições de vaga ociosa e pouso após o reset estão registradas. `RELATO.md:1407,1454-1456`, `BACKLOG.md:2021`. [nao verificado]
-- A trava antiga da ESMERIL por `pouso_p8` já está corrigida no registro. A PISTA cita `volta_p9/r.rc`, embora declare esperar o pouso. Lançadores [nao verificado]. `x_2_registros.md:14,17`, `RELATO.md:1458`.
-- EC141 e PIRAMIDE continuam com perguntas abertas. Dial permanece em duas vagas. `RELATO.md:371,407`, `bin/codex_vagas.conf:1`.
-
-**C. Leis — nenhuma oposição ao corte literal.**
-
-A precedência respeita DEPENDENCIA-PUXA. A restrição de pouso e a inversão entre c1b e g1b possuem autorização específica. Permanecem exigíveis os selos e a medição sob carga normal. `.claude/skills/fila-e-dossie/SKILL.md:35-36`, `CLAUDE.md:31`, `CORTES.md:797-798,810-811`, `LEIS.md:140,567`.
-
-As divergências documentais acima não alteram a decisão de fila. `CORTES.md:806-814`.
-
-perguntas de lei: 0
-
-_4954 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4956 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
