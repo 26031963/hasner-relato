@@ -702,6 +702,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 21:51 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: brief_f2 (escopo do `!`, lacunas pela lei, sonda de custo, brief do construtor) -> Codex
 - 21:51 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_f7b/r.rc (21:49 rc=0): controle verde com 198 testes, RED cai e os mutantes caem (4 de 4 na conta do placar, RED incluido); faltam recorte_f17 e recorte_f7.
 - 21:51 colhido MOTOR-LE-O-TURNO recorte_n1f/r.rc (21:49 rc=1): 21 de 22 mutantes caem, do codigo anterior; sobrevive r_sem_l084 (trocar _teto_do_fecho por _teto_da_jornada no pareador). O recorte_n1h nao tem esse mutante: entra caso que o derrube antes do verificador.
+- 21:56 colhido BO-ROTULO-TERCEIRO-VOCABULARIO construtor_f4h/r.rc (21:54 rc=0): os quatro bloqueios curados no codigo, sem teste rodado; commit 73f44483e na copia. A lavra do Esmeril ganhou dois campos fora do brief (medido_ate, ecs_a11): pergunta propria ao verificador.
+- 21:56 DESPACHO BO-ROTULO-TERCEIRO-VOCABULARIO: recorte_f4h (controle, RED, 4 mutantes) e volta_f4h -> host | verif_f4h -> Codex e inteira_f4h -> pista, se as duas verdes
+- 21:55 colhido ESCADA-PELA-COTA-1312-1825 laco_c3/r.rc (21:54 rc=0): LACO decide REDESENHAR a prova do disparo e do rearme; nenhuma pergunta de lei.
+- 21:55 ESCADA-PELA-COTA-1312-1825, decisao tecnica (PARADA 5): as duas portas seguem encerrando o disparo, com observacao e transicao sob a mesma trava e AVISO que nao depende do estado; o Stop como dono unico foi recusado porque perde a queda vista so pelo Agent. Limite declarado: gravacao do desarme falha, sem outra observacao antes da volta a 98, conserva a autorizacao antiga | contestavel.
+- 21:55 DESPACHO ESCADA-PELA-COTA-1312-1825: construtor_c4 (B6 a B9) -> Codex; B5 (texto da skill) espera o pouso da LIMPEZA-3-ORIGEM
 - 21:49 colhido ESCADA-PELA-COTA-1312-1825 verif_c3/r.rc (21:48 rc=0): bloqueia 5, fila 5: B1 a B4 curados no caminho serial; restam o desarme gravado (concorrencia, falha de escrita e teste fraco), o selo do hook que passa sem provar que ele rodou e o texto da skill.
 - 21:49 LACO ESCADA-PELA-COTA-1312-1825: mesmo arquivo no `onde:` (bin/disjuntor.py) e 5 bloqueios na c2 e na c3; sem construtor ate a decisao.
 - 21:49 DESPACHO ESCADA-PELA-COTA-1312-1825: laco_c3 (continuar, reduzir ou redesenhar) -> Codex

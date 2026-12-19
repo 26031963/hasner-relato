@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:54** · publicado em **18/12/2026 21:55** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:56** · publicado em **18/12/2026 21:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:56 · sessao 89bb4bb83c96 · - · - · origem=Ronald (tmux)
+
+- Lacuna (a) permanece real. R3 determina o crédito dos pares fechados, L-031/L-032 determinam a pausa, L-115 determina a saída posicional e L-131 determina o destinatário após um vão reconhecido. A composição com períodos anteriormente pagos permanece sem julgamento localizado. (`app/docs/PROMPTS.md:1356-1358`; `app/docs/LEIS.md:79-82,154,158`)
+- A opção A está concretamente selada para conflitos entre a pausa posicional e o par pago. No exemplo col749, o juiz responde 447 minutos, o motor conserva 351 minutos e registra o conflito. (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:221-232`)
+- Cobertura integral da lacuna: 349 dias de crédito admitido, 236 pares colaborador–competência e 2.950 minutos de déficit candidato. O efeito financeiro independente permanece bloqueado. (`x_4_censo.txt:42,48,51,57,60,66`)
+- Enviei ao agente principal a implementação proposta de `make_a(mode)`, preservando as âncoras do controle zero de x₂ e contando separadamente as composições cuja autoridade permanece insuficiente. A execução está [nao verificado].
+- Nenhum arquivo foi criado, editado ou apagado.
 
 ## 18/12 21:54 · sessao f9ffffefcadb · BO-ROTULO-TERCEIRO-VOCABULARIO · construtor · origem=Code
 
@@ -1365,187 +1373,4 @@ HEAD permanece na base solicitada, com apenas os três arquivos autorizados modi
 
 **Pendentes:** suite integral, certificação pelo Code, opus final e efeitos em produção [nao verificado]. [nao verificado]
 
-## 18/12 21:38 · sessao 04ee604074a9 · PREVISTO-ZERADO-SEM-GUARDA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: reduzir escopo pela opcao C e certificar a guarda no escritor | onde: app/ponto/services/fechamento.py:2399
-
-## 1. O dano e o ponto da cura
-
-O dano é a alteração do `FechamentoMensal` de competência guardada por uma escrita genérica. Inclui os carimbos, mesmo quando os valores monetários permanecem iguais. O PRONTO exige preservar o gravado, admitir exclusivamente a REGEN nominal e demonstrar estabilidade do hash da 09 após editar um vínculo. `app/docs/BACKLOG.md:1533`
-
-O caminho que originou a obra é:
-
-`EscalaColaborador.save()` → sinal → `invalidar_previsto` → atualização de `previsto_em` e `atualizado_em`. `app/escala/signals.py:138-150`, `app/ponto/services/fechamento.py:2065-2079`
-
-O menor ponto de controle é a autoridade de escrita do mensal, em `ponto/services/fechamento.py`. Sua exclusividade já possui selo estrutural. A guarda deve alcançar cada operação de escrita dessa autoridade. `app/ponto/services/fechamento.py:1626`, `app/folha/tests/test_chokepoint_folha_gate.py:72`
-
-O predicado existente combina duas condições:
-
-- A competência está cadastrada em `GUARDA_COMPETENCIA`. `app/ponto/services/fechamento.py:39`
-- A empresa possui exportação vigente naquela competência, segundo K6. `app/ponto/services/fechamento.py:1978-1991`, `app/folha/export.py:700-705`
-
-A c14 condiciona a aquisição de Empresa e Colaborador ao fato de chegar ao helper, independentemente da competência que será escrita. Isso amplia o alcance da obra para atos que podem sequer alterar um mensal. `app/ponto/services/fechamento.py:2373-2420`
-
-Essa ampliação excede o PRONTO literal. `app/docs/BACKLOG.md:1533`, `CLAUDE.md:31-32`
-
-## 2. Comparação das três saídas
-
-### A — Continuar subindo a trava de Empresa
-
-O censo das portas relacionadas aos erros fornecidos é o seguinte. A presença na lista identifica um caminho afetado. A necessidade de alterar cada borda em produção depende de onde começa sua transação real.
-
-| Família | Portas |
-|---|---|
-| Resposta | `app/api/views.py:2634`, `app/chamados/views.py:1316`, `app/chamados/services/disputa_emissao.py:1750,1777` |
-| Validação | `app/chamados/services/validacao.py:761,1205`, `app/chamados/views.py:535`, `app/chamados/views_cobrar.py:218`, `app/chamados/services/acoes_disputa.py:440`, `app/chamados/services/declaracao_texto.py:747`, `app/api/foto_recebida.py:96` |
-| Materialização | `app/chamados/services/materializacao.py:2498`, `app/chamados/services/fio.py:876`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:235` |
-| Mensal e TXT | `app/ponto/views.py:1318,1323,1448,1527`, `app/folha/views.py:222`, `app/ponto/services/fechamento.py:1848` |
-| Ausência | `app/ponto/services/ausencia.py:77,433,727,1150,1198`, `app/api/views.py:3125`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:139` |
-| Férias | `app/ferias/models.py:394,449`, `app/ferias/services.py:580` |
-| Cadastro | `app/colaboradores/services/vinculo.py:56,437`, `app/colaboradores/views.py:1518`, `app/escala/services/cadastro_tipo.py:158` |
-
-Há uma distinção importante nos 194 erros. A resposta do app e da web passa por um núcleo cujo atomic termina antes da materialização da ausência. Um atomic exterior pode conservar as travas anteriores. Os testes do app apresentados usam `TestCase`, assim como os testes de geração do TXT. A falha isolada de cada uma dessas portas HTTP em produção permanece [nao verificado]. `app/chamados/services/disputa_emissao.py:1635-1750`, `app/api/tests/test_falta_na_resposta.py:9`, `app/folha/tests/test_sm1_monster_export.py:53`
-
-O TXT já trava Empresa antes de chamar a aprovação. Aprovar fechamento também já possui atomic e aquisição na entrada. Acrescentar outra chamada a esses dois lugares, por si só, não explica nem resolve o vermelho. `app/folha/views.py:104,135,222`, `app/ponto/views.py:1281,1318`
-
-**Risco de A:** ampliar sucessivamente a primeira aquisição até encontrar todos os chamadores compostos. A completude transitiva dessa ampliação permanece [nao verificado].
-
-### B — O helper adquirir Empresa e depois Colaborador
-
-Essa implementação já existe quando o helper entra sem Colaborador previamente travado. Ele ordena Empresas por PK, adquire-as, adquire Colaboradores por PK e reconfere o universo. Quando encontra Colaborador travado, exige a precedência da Empresa. `app/ponto/services/fechamento.py:2393-2420`
-
-Retirar apenas essa exigência cria os seguintes pares de inversão:
-
-| Caminho que já possui dono | Caminho concorrente |
-|---|---|
-| Foto tardia: Colaborador → validação → Empresa. `app/api/foto_recebida.py:92-96`, `app/chamados/services/validacao.py:761` | TXT: Empresa → aprovação → Colaborador. `app/folha/views.py:135,222`, `app/ponto/services/fechamento.py:1644` |
-| Backfill interno: Colaborador/Pergunta → materialização → Empresa. `app/chamados/management/commands/backfill_fio_morto_e4b.py:229,235`, `app/chamados/services/materializacao.py:2498` | Entrega ou REGEN: Empresa → Colaborador. `app/ponto/portas/regen_exportada.py:148-157` |
-| Agendamento já salvo → espelhamento → Empresa. `app/ferias/models.py:444-449` | Cancelamento: Empresa → Colaborador → Agendamento. `app/ferias/services.py:675-677,650-655` |
-| Vínculo já salvo → sinal → Empresa. `app/escala/signals.py:138-150` | Plano de folgas: Empresa → Colaborador → vínculo. `app/escala/views_plano_folgas.py:119-123` |
-
-São ciclos possíveis derivados da ordem do código. Deadlock efetivamente ocorrido [nao verificado].
-
-O backfill também possui uma entrada de produção que já adquire Empresa antes dos executáveis. Esse protocolo deve ser considerado ao reproduzir a corrida. `app/chamados/management/commands/backfill_fio_morto_e4b.py:467-475`
-
-B, portanto, exigiria corrigir as bordas de A nos caminhos que já possuem dono.
-
-### C — Guardar o mensal no escritor
-
-A aquisição de Empresa fica restrita aos protocolos que efetivamente necessitam dela. A escrita genérica do mensal consulta a guarda na sua própria fronteira. `app/ponto/services/fechamento.py:1978-1991`, `app/docs/BACKLOG.md:1533`
-
-**C precisa resolver a corrida com a primeira entrega.** Uma competência cadastrada pode estar livre no início do ato e tornar-se guardada antes do `UPDATE`. Consultar K6 antecipadamente e remover a sincronização permitiria essa janela. `app/folha/views.py:135,280`, `app/folha/management/commands/regerar_txt_dominio.py:67,123`
-
-Minha decisão técnica para C é aproveitar a trava existente de Colaborador como ponto de sincronização dos escritores de mensais existentes com a entrega:
-
-- Os invalidadores adquirem ou reaproveitam Colaborador, releem a autoridade e consultam K6 antes da escrita.
-- O POST de TXT e o `--aplicar`, quando a chave está cadastrada na guarda, adquirem Empresa e depois os Colaboradores dos mensais alcançados pela entrega, antes da leitura que fundamenta a entrega.
-- O nascimento de mensal na chave cadastrada conserva a proteção Empresa → Colaborador do recálculo.
-- Transferência intencional e alteração do corte devem participar desse protocolo, estabilizando respectivamente a FK e a autoridade de competência.
-
-É um desenho proposto, ainda [nao verificado], derivado dos mecanismos existentes em `app/ponto/services/fechamento.py:1106-1135,1198,2373-2420`, `app/folha/views.py:135`, `app/colaboradores/services/estrutura.py:18-26`, `app/colaboradores/views.py:1518-1530`.
-
-Esse desenho permite preservar a invalidação síncrona. Adiar genericamente a invalidação para `on_commit` criaria uma janela entre a gravação do fato e a invalidação. O cartório já conhece adiamento para sua lavra específica, cujo contrato deve ser preservado. `app/ponto/services/cartorio.py:2421-2435`, `app/ponto/services/fechamento.py:2100-2134`
-
-### Custo e proteção
-
-| Opção | Resposta do colaborador e batida | Proteção restante |
-|---|---|---|
-| A | Serializa escritores de uma mesma Empresa, inclusive materializações de competências livres. Se a aquisição subir à batida, a espera antecede o fato. `app/folha/export.py:599-618`, `app/ponto/registro_batida.py:226-235` | Depende da cobertura integral das bordas. |
-| B | Mesma contenção de Empresa, acrescentando possibilidade de inversão quando já existe dono. `app/ponto/services/fechamento.py:2399-2412` | Ordem segura somente nas entradas sem dono prévio. |
-| C | Mantém a granularidade por Colaborador nas portas genéricas. Concentra a aquisição adicional na entrega da chave cadastrada e nos protocolos específicos de cadastro. Desenho [nao verificado]. | Protege o gravado guardado. Competências livres continuam sujeitas à atualização online da L-113. `app/docs/LEIS.md:160-161` |
-
-A batida atualmente grava o fato e agenda a lavra mensal posterior ao commit. A espera do callback ainda pode interferir no tempo da resposta. Latência, volume de espera e efeito de A/B/C em produção [nao verificado]. `app/ponto/registro_batida.py:226-235,267-277`, `app/ponto/services/fechamento.py:2312,2341-2348,2432-2439`
-
-## 3. Decisão pela lei escrita
-
-**DECIDIDO PELA LEI COMP11-SEM-TRAVA-1712-1845 + L-007 + LEI-AKITA 9: C** | contestavel
-
-A lei já estabelece o alcance:
-
-- O corte determina recálculo das competências abertas sem trava nova e conserva a proteção da 09. `app/docs/CORTES.md:725`
-- A L-113 vence fora da guarda cadastrada. `app/docs/LEIS.md:160-161`
-- A L-007 determina escritor canônico e exceção pela porta própria. `app/docs/LEIS.md:65`
-- A L-081 manda aplicar a cura mais restritiva ao bug provado. Seu universo continua subordinado ao escopo literal do aval. `app/docs/LEIS.md:110`, `CLAUDE.md:31-32`
-- O PRONTO nomeia a escrita do mensal guardado e a REGEN. `app/docs/BACKLOG.md:1533`
-
-A restrição deve incidir sobre a escrita proibida do mensal. O protocolo preciso de sincronização é decisão técnica, conforme a PARADA E AUTONOMIA. `CLAUDE.md:193-218`
-
-Também deve sobreviver a proteção da batida da L-030, respeitadas suas recusas já existentes. `app/docs/LEIS.md:78`
-
-## 4. Triagem das 68 ocorrências restantes
-
-A cópia disponível não contém histórico Git. A identidade do HEAD e a presença de qualquer vermelho na base `5f5967071` ficam [nao verificado].
-
-| Classe do dado fornecido | Triagem |
-|---|---|
-| **30 ImportError `unknown location`** | **Dublês envelhecidos.** O módulo sintético de fechamento não fornece o helper novo importado pela produção. `app/ponto/tests/test_resolver_passa_na_frente.py:201-210`, `app/ponto/tests/test_resolver_f1a.py:64-66,140-142`, `app/ponto/tests/test_saida_noturna_c48_sem_banco.py:15-20`, `app/ponto/tests/test_resolver_f1a_grade.py:177-188`, `app/ponto/tests/test_e4b_c5_sem_banco.py:1017-1020` |
-| 5 RuntimeError de dias recusados | Provável dublê envelhecido. Backfill instala módulo sem o helper; a materialização passou a importá-lo, e o command agrega os dias recusados. Exceção interna [nao verificado]. `app/chamados/tests/test_e4_backfill_porta_c3.py:325-330,468-473`, `app/chamados/services/materializacao.py:2498`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:663` |
-| 4 `N != N` | Cobrança/contadores exigem diagnóstico. Cartório pode adiar a lavra conforme a ordem das travas. Causa individual e base [nao verificado]. `app/ponto/tests/test_furo_cobranca_morta_reabre.py:83-95`, `app/ponto/tests/test_furo_parcial_sem_cobranca.py:227-236`, `app/ponto/services/cartorio.py:2422-2447` |
-| 3 `cannot pickle 'module' object` | Candidato a efeito dos dublês de módulo no grupo sem banco, com subtests. Mecanismo da falha de serialização [nao verificado]. `app/ponto/tests/test_resolver_passa_na_frente.py:106-115,201-210`, `app/ponto/tests/test_resolver_f1a.py:291-306` |
-| 3 `Lists differ [(N,N)]` | **Fixture envelhecida.** Simula transferência usando `salvar_inteiro(...,'posto')`, sem assinalar a intenção de mudar Empresa. O novo serviço preserva a FK vigente. `app/ponto/tests/test_materializar_turnos.py:113-127`, `app/colaboradores/services/colaborador.py:152-166` |
-| 2 `('empresa', N) is not in list` | Fixture de ordem envelhecida. A criação de EC passou a adquirir Empresa via sinal antes da instalação do espião. `app/ponto/tests/test_feriado_guarda_c11n.py:30-33,100-132`, `app/escala/signals.py:138-150` |
-| 2 NameError do helper | **Dublê envelhecido.** O teste extrai isoladamente por AST `reabrir_periodo`, sem seu novo auxiliar global. `app/chamados/tests/test_e4b_c4v14_memoria.py:80-87`, `app/ponto/services/fechamento.py:1848` |
-| 2 `a porta ainda não leu a irmã` | Teste envelhecido pelo deslocamento da primeira trava para antes da eleição. Recolocar a barreira na janela real da eleição/reconferência e conservar a propriedade adversarial. `app/chamados/tests/test_e4c_f5_validacao_plantio.py:112-141`, `app/chamados/services/validacao.py:757-764` |
-| 1 IntegrityError do hash PDF | Colisão demonstrada pelo dado. Existe conflito entre duas gerações exigidas pelo teste e a unicidade do hash. Presença na base [nao verificado]. `app/relatorios/tests_pdf_chamados.py:77-97`, `app/relatorios/pdf_base.py:146-173`, `app/relatorios/models.py:32-38` |
-| 1 `'desligado' not found` | **Defeito de produção da obra.** A transferência relê um dono já desligado e prossegue. A guarda do serviço admite o valor que já está desligado. `app/colaboradores/views.py:1518-1535`, `app/colaboradores/services/colaborador.py:62-69`, `app/colaboradores/tests/test_lote3_c5_recusa_e_trava.py:71-85` |
-| 1 ordem `[colab]` versus `[txt, empresa]` | Fixture de ordem envelhecida pela aquisição antecipada no sinal. `app/ponto/tests/test_feriado_guarda_c11n.py:100-132`, `app/ponto/services/fechamento.py:2071` |
-| 1 ordem `[empresa,colab]` versus `[txt,empresa]` | Mesma família. Preservar a prova das duas precedências reais. `app/ponto/tests/test_feriado_guarda_c11n.py:100-132` |
-| 1 `resolvido` — dia inteiro | Candidato a regressão da lavra/reabertura ou fixture temporal. Causa [nao verificado]. `app/ponto/tests/test_furo_cobranca_morta_reabre.py:48-65`, `app/ponto/services/cartorio.py:2422-2447` |
-| 1 `resolvido` — dia trancado | Mesma investigação, especialmente piso de emissão e adiamento. `app/ponto/tests/test_furo_cobranca_morta_reabre.py:83-95`, `app/ponto/services/cartorio.py:324,380` |
-| 1 `pendente != aprovada` | Possível defeito de produção por rollback da aprovação em cascata. O erro interno e o relógio da fixture precisam ser identificados [nao verificado]. `app/ponto/services/justificativa.py:170-249`, `app/ponto/tests/test_justificativa_caracterizacao.py:139-161` |
-| 1 FakeDatetime não avançou | Candidato a fixture de relógio congelado. O escritor usa `timezone.now()` e o teste exige avanço estrito. `app/ponto/services/fechamento.py:2128`, `app/ponto/tests/test_o48p6_projecao_carimbada.py:113-129`, `app/core/runner_quarentena.py:98-105` |
-| 1 vigia de plantio em folga | Causa [nao verificado]. O teste constrói turno e escala; o vigia consulta os respectivos juízes. `app/ponto/tests/test_vigia_plantio_overnight.py:10-42`, `app/ponto/management/commands/vigia_plantio_overnight.py:38-55` |
-| 1 cada geração deixa sua linha | Candidato a fixture temporal. A view pode recusar a data final antes da geração. `app/relatorios/tests/test_cauda_trilha_do_cartao.py:59-66`, `app/relatorios/services.py:40-46`, `app/relatorios/views.py:1231-1253` |
-| 1 fantasma segurou dedup | Fixture ambiental provável, PID fixo e relógio. `app/relatorios/tests/test_selo_job_lote_espelho.py:287-315`, `app/relatorios/models.py:149-172` |
-| 1 `gerando != erro` | Mesma família. O juiz verifica carência e existência do processo. PID e relógio efetivos [nao verificado]. `app/relatorios/models.py:149-172`, `app/relatorios/services/lote_espelho.py:66-100` |
-| 1 texto da guarda de paridade | Teste envelhecido pelo deslocamento da trava anterior à eleição. Conferir a recusa e o persistido com a janela corrigida. `app/chamados/tests/test_e4c_f5_plantio_concorrente.py:136-171`, `app/chamados/services/materializacao.py:2498` |
-| 1 atomicidade Plano de Folgas | Fixture acoplada à profundidade de savepoint. O helper introduz atomic próprio. A ordem efetiva das tabelas no erro raspado [nao verificado]. `app/escala/tests/test_atomicidade_plano_folgas.py:23-45`, `app/ponto/services/fechamento.py:2396` |
-| 1 `DoesNotExist not raised` | **Defeito de produção.** A view refresca a linha e pode transformar a competência da intenção original na competência nova. É o saldo B8 com dono próprio. `app/ponto/views.py:1526-1542`, `app/ponto/services/fechamento.py:1676-1699`, `app/ponto/tests/test_recalculo_apaga_aprovacao.py:343-353`, `app/docs/BACKLOG.md:1533` |
-| 2 erros do diagrama | Artefato/selo desatualizado. As duas propriedades são verificadas pelo teste. Arestas específicas divergentes e situação na base [nao verificado]. `app/core/tests/test_selo_diagrama_do_codigo.py:44-47,85-99` |
-
-**Tratamento especial de `resolvido`, `aprovada` e `gerando`:** repetir o recorte com o mesmo relógio e configuração da inteira, inclusive na base. Um congelamento anterior a setembro é uma hipótese capaz de afetar simultaneamente cobrança, carência do job e filtro de relatório. O dado raspado não permite confirmar essa hipótese. `app/ponto/services/cartorio.py:324,380`, `app/relatorios/models.py:163`, `app/relatorios/services.py:40-46`
-
-O cabeçalho agrupado de x_1 discrimina 67 ocorrências fora de `EntregaNaoTravada`. A segunda falha do diagrama aparece no detalhamento. As duas falhas de pendências cadastrais presentes em x_2 também precisam ser conciliadas com os agrupamentos genéricos. A atribuição individual fica [nao verificado]. `app/relatorios/tests/test_pend_cadastro_juiz.py:44-62`
-
-## 5. Brief da volta c15
-
-**PAPEL:** construir  
-**OBRA:** PREVISTO-ZERADO-SEM-GUARDA  
-**BASE:** c14 fornecida, identidade do hash [nao verificado].  
-**MAO UNICA. PRONTO:** somente REGEN nominal escreve mensal guardado, com RED e mutante, hash da 09 preservado após edição real de vínculo. `app/docs/BACKLOG.md:1533`
-
-### CENSO FECHADO
-
-`leitores:`
-
-- Guarda, K6 e vigência do TXT. `app/ponto/services/fechamento.py:1913-1991`, `app/folha/export.py:668-705`, `app/folha/models.py:203-230`
-- Prontidão do previsto, lista e simulador. `app/folha/export.py:1221`, `app/ponto/services/fechamento_lista.py:97`, `app/folha/management/commands/simular_folha.py:87`
-- Vencimento do derivado e teto da ausência aberta. `app/ponto/services/fechamento.py:2173,2199`, `app/ponto/services/ausencia.py:177`, `app/ponto/management/commands/projecoes_vencidas.py:64`
-- Fotografia, retrato, hashes e conferência da REGEN. `app/chamados/services/foto_e4b.py:301`, `app/folha/retrato_folha.py:1480`, `app/ponto/management/commands/lavrar_dias_pagos.py:68-79`, `app/ponto/portas/regen_exportada.py:158-184`
-
-`escritores:`
-
-| Operação | Fonte |
-|---|---|
-| Recálculo, nascimento e atualização | `app/ponto/services/fechamento.py:1192,1198,1397,1417-1447` |
-| Aprovação individual e lote | `app/ponto/services/fechamento.py:1657,1670` |
-| Reabertura individual, lote e período | `app/ponto/services/fechamento.py:1702,1712,1841` |
-| REGEN nominal | `app/ponto/services/fechamento.py:1726-1743` |
-| Restauração genérica | `app/ponto/services/fechamento.py:1746-1797` |
-| Invalidação do previsto e derivado | `app/ponto/services/fechamento.py:2065,2082` |
-| Exclusão restrita a ensaio | `app/ponto/services/fechamento.py:2240`, `app/ponto/management/commands/zerar_dados_operacionais.py:92-94` |
-| Alteração da vigência consumida por K6 | `app/folha/views.py:280`, `app/folha/management/commands/regerar_txt_dominio.py:123-127`, `app/folha/models.py:143,174` |
-
-**Universo fechado de revisão da exigência introduzida pelo helper — 55 chamadas diretas de produção.** A lista serve para A, B e C. Em B muda-se o comportamento transitivo de todas. Em C retiram-se as aquisições genéricas e preservam-se as justificadas pelo protocolo específico.
-
-| Arquivo | Chamadas |
-|---|---|
-| `app/ponto/services/fechamento.py` | 1644, 1681, 1717, 1848, 2071, 2111 |
-| `app/ponto/views.py` | 1318, 1323, 1448, 1490, 1527, 2680 |
-| `app/ponto/portas/celula.py` | 128 |
-| `app/ponto/services/ausencia.py` | 77, 1914 |
-| `app/ponto/serv
-
-[truncado em 20000 de 28166 caracteres]
-
-_4562 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4563 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
