@@ -1,7 +1,192 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:05** · publicado em **19/12/2026 19:05** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:08** · publicado em **19/12/2026 19:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:08 · sessao c95c4d7825ed · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code executar R18 e certificar RED/mutantes | onde: bin/tests/test_suite_impacto_host_mundo.sh:38
+
+Cura construída nos nove arquivos autorizados. O [r.md](/tmp/tmp.wYbvKGsP2S/r.md) contém o relato completo e os 13 mutantes.
+
+## Decisões
+
+- **D1** — Verde condicionado à declaração final da porta. R11 cobre TERM nas quatro portas e R12 cobre as saídas legítimas, inclusive a consulta `--quem` sob a subporta da suite. `bin/registro_job.py:728`, `bin/tests/test_registro_job.sh:420`, `bin/tests/test_registro_job.sh:432`.
+- **D2** — Falha de anotação conserva o bruto nulo. `bin/registro_job.py:351`, `bin/tests/test_registro_job.sh:479`.
+- **D3** — ACORDA verifica a importação e, diante da falha, executa diretamente o lançador. `bin/acorda.py:202`, `bin/tests/test_registro_job.sh:496`.
+- **D4** — Abertura perdida acrescenta uma linha e entra na medida de DESCOBERTO. `bin/registro_job.py:74`, `bin/registro_job.py:662`, `bin/tests/test_registro_job.sh:535`.
+- **D5** — Cobertura individual por tentativa e janela temporal da etapa. A última linha do lançador tem limite superior aberto. `bin/registro_job.py:536`, `bin/registro_job.py:587`, `bin/tests/test_registro_job.sh:552`.
+- **D6** — Obra do pai transmitida por `REGISTRO_JOB_OBRA`, preservando `CODEX_OBRA`. `bin/volta_intermediaria.sh:42`, `bin/suite_impacto_host.sh:26`, `bin/tests/test_registro_job.sh:587`.
+- **D7** — Prova de montagem condiciona as exigências do registro à presença do módulo. `bin/tests/test_suite_impacto_host_mundo.sh:113`, `bin/tests/test_registro_job.sh:606`.
+- **D8** — Cópia dos módulos por `BIN.glob('*.py')`. A expressão da JUIZ-FECHADA encontrou conjunto vazio nos três selos alterados. `bin/tests/test_suite_impacto.py:118`, `bin/codex_pergunta.sh:344`.
+- **D9** — Recuperação, prazo e campos de recursos preservados. `bin/registro_job.py:38`, `bin/registro_job.py:269`, `bin/registro_job.py:365`.
+- **D10** — R11–R18 acrescentados, preservando R1–R10. `bin/tests/test_registro_job.sh:617`.
+
+## Prova local
+
+- `bash -n`, `py_compile` e `git diff --check` concluídos com rc 0. [nao verificado pelo Code]
+- R1–R17 passaram no selo `test_registro_job.sh`. R16 passou também isoladamente após o ajuste da última linha. `bin/tests/test_registro_job.sh:552`.
+- R18 bloqueado pelo sistema de arquivos somente para leitura ao criar `/tmp/selos-worktree.XXXXXX`. A montagem permanece por verificar. `bin/tests/test_suite_impacto_host_mundo.sh:38`.
+
+## Mutantes
+
+Todos os blocos abaixo passaram por `git apply --check --recount --unidiff-zero`. A execução e certificação dos mutantes cabem ao Code. [nao verificado]
+
+**R11 — Suite.** Declaração incondicional permite o falso verde após TERM. `bin/suite.sh:45`.
+
+```diff
+--- a/bin/suite.sh
++++ b/bin/suite.sh
+@@ -45 +45 @@
+-    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" "${_JOB_DECISAO[@]}" \
++    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" --decidido \
+```
+
+**R11 — Volta.** Declaração incondicional. `bin/volta_intermediaria.sh:22`.
+
+```diff
+--- a/bin/volta_intermediaria.sh
++++ b/bin/volta_intermediaria.sh
+@@ -22 +22 @@
+-    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" "${_JOB_DECISAO[@]}" \
++    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" --decidido \
+```
+
+**R11 — Host.** Declaração incondicional. `bin/suite_impacto_host.sh:21`.
+
+```diff
+--- a/bin/suite_impacto_host.sh
++++ b/bin/suite_impacto_host.sh
+@@ -21 +21 @@
+-    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" "${_JOB_DECISAO[@]}" \
++    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" --decidido \
+```
+
+**R11 — Sombra.** Declaração incondicional. `bin/sombra.sh:71`.
+
+```diff
+--- a/bin/sombra.sh
++++ b/bin/sombra.sh
+@@ -71 +71 @@
+-    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" "${_JOB_DECISAO[@]}" \
++    python3 -B "$_JOB_MOD" fecha --id "$_JOB_ID" --pid "$$" --rc "$rc" --decidido \
+```
+
+**R12.** Retira a declaração do seco legítimo. `bin/suite.sh:396`.
+
+```diff
+--- a/bin/suite.sh
++++ b/bin/suite.sh
+@@ -396 +395,0 @@
+-  _JOB_DECISAO=(--decidido)
+```
+
+**R13.** Restaura o preenchimento do bruto pelo rc traduzido. `bin/registro_job.py:351`.
+
+```diff
+--- a/bin/registro_job.py
++++ b/bin/registro_job.py
+@@ -351 +351 @@
+-            rc_executor = dados.get('rc_executor')
++            rc_executor = dados.get('rc_executor', rc_job)
+```
+
+**R14.** Seleciona o intermediário pela existência do arquivo. `bin/acorda.py:202`.
+
+```diff
+--- a/bin/acorda.py
++++ b/bin/acorda.py
+@@ -201,9 +201 @@
+-    try:
+-        spec = importlib.util.spec_from_file_location('registro_job', modulo)
+-        registro = importlib.util.module_from_spec(spec)
+-        spec.loader.exec_module(registro)
+-        if not callable(registro.main):
+-            raise ValueError('modulo sem porta')
+-    except (Exception, SystemExit):
+-        print('registro_job: modulo indisponivel', file=sys.stderr)
+-    else:
++    if modulo.is_file():
+@@ -213,0 +206,2 @@
++    else:
++        print('registro_job: modulo indisponivel', file=sys.stderr)
+```
+
+**R15 — Porta.** Elimina a linha de abertura perdida. `bin/registro_job.py:403`.
+
+```diff
+--- a/bin/registro_job.py
++++ b/bin/registro_job.py
+@@ -403 +403 @@
+-        _abertura_perdida(raiz, obra, tipo, erro)
++        avisa(erro)
+```
+
+**R15 — Executor.** Elimina a linha de reserva perdida. `bin/registro_job.py:436`.
+
+```diff
+--- a/bin/registro_job.py
++++ b/bin/registro_job.py
+@@ -436 +436 @@
+-        _abertura_perdida(raiz, obra, tipo, erro)
++        avisa(erro)
+```
+
+**R16 — Disparo.** Restaura a reutilização do registro anterior. `bin/registro_job.py:587`.
+
+```diff
+--- a/bin/registro_job.py
++++ b/bin/registro_job.py
+@@ -587,9 +587,3 @@
+-            candidatos = sorted(j['reservado_em'] for j in registros if j.get('insumo') == lanca)
+-            i = 0
+-            for k, (instante, n) in enumerate(linhas):
+-                limite = linhas[k + 1][0] + 1 if k + 1 < len(linhas) else float('inf')
+-                while i < len(candidatos) and candidatos[i] < instante:
+-                    i += 1
+-                if i < len(candidatos) and candidatos[i] <= limite:
+-                    i += 1
+-                else:
++            for instante, n in linhas:
++                if not any(j.get('insumo') == lanca and j['reservado_em'] <= instante + 1
++                           for j in registros):
+```
+
+**R16 — Etapa.** Elimina a janela temporal da cobertura. `bin/registro_job.py:537`.
+
+```diff
+--- a/bin/registro_job.py
++++ b/bin/registro_job.py
+@@ -537 +537 @@
+-        return any(durante(j, instante) and any(
++        return any(any(
+```
+
+**R17.** Restaura a obra do ambiente original no filho. `bin/suite_impacto_host.sh:26`.
+
+```diff
+--- a/bin/suite_impacto_host.sh
++++ b/bin/suite_impacto_host.sh
+@@ -26 +26 @@
+-_JOB_OBRA="${REGISTRO_JOB_OBRA:-${CODEX_OBRA:-avulsa}}"
++_JOB_OBRA="${CODEX_OBRA:-avulsa}"
+```
+
+**R18.** Torna obrigatória a cópia do módulo na candidata antiga. `bin/tests/test_suite_impacto_host_mundo.sh:113`.
+
+```diff
+--- a/bin/tests/test_suite_impacto_host_mundo.sh
++++ b/bin/tests/test_suite_impacto_host_mundo.sh
+@@ -113,4 +113,2 @@
+-    if [[ -e $registro_job || -L $registro_job ]]; then
+-        cp -- "$registro_job" "$dir/registro_job.py" || exit 1
+-        tem_registro=1
+-    fi
++    cp -- "$registro_job" "$dir/registro_job.py" || exit 1
++    tem_registro=1
+```
+
+**Pendente:** execução de R18, certificação RED-CERTO pelo Code e verificação pelo opus. [nao verificado]
 
 ## 19/12 19:05 · sessao 300d7995536b · BO-ROTULO-FILA-DO-VERIF-C6 · construtor · origem=Code
 
@@ -1975,14 +2160,4 @@ def ler(empresa, mes, ano):
 
 Nenhum arquivo alterado e testes não executados. Análise restrita à leitura da cópia. [nao verificado]
 
-## 19/12 18:31 · sessao 40283d0f22dd · - · - · origem=Ronald (tmux)
-
-**1 — Ano inválido:** ainda há troca silenciosa quando o ano explícito fora de 2000–2100 difere do ano corrente da empresa. O mês permanece o solicitado. A pílula produz um endereço correto pelo calendário, mas a entrada pode reinterpretá-lo. Caso natural de fronteira, anterior 12/2101 pendente, corrente 01/2102, abre 12/2102. Na competência corrente 2101, o default também é 2101, logo não há necessariamente divergência. Em 2026, uma URL natural da Central com ano fora da faixa não foi demonstrada. `app/core/sanitiza.py:11-35`, `app/ponto/views.py:936-942`, `app/ponto/services/he_pendente_lavrado.py:330-345`.
-
-**3 — Permissões:** confirmado. Staff passa pela Central sem as permissões específicas de HE, recebe a pílula e encontra 404. Relatórios apresenta vulnerabilidade de navegação equivalente para quem possui apenas `ver_relatorios`. A classe de acesso do decisor foi curada, mas a visibilidade do atalho permanece. Existe precedente de filtragem pelo mesmo juiz em Tarefa do Dia. `app/chamados/views.py:38-41,754-802`, `app/ponto/views.py:918-924`, `app/colaboradores/mixins.py:322-331`, `app/relatorios/views.py:21-57`, `app/chamados/services/tarefa_do_dia.py:1150-1161`.
-
-**7 — Card de Relatórios:** confirmado. O texto discrimina competências, mas o href abre a competência corrente da primeira empresa visível. Pode conduzir a uma decisão sobre outro dia ou empresa, pois a ação posterior usa os dados da tela efetivamente aberta. `app/templates/relatorios/index.html:113-135`, `app/ponto/views.py:925-942,533-540`, `app/colaboradores/queries.py:78-87`, `app/ponto/portas/he.py:226-251`.
-
-Propostas, casos, mutantes, referências de testes e trechos literais foram encaminhados ao agente principal. Incidências em produção [nao verificado]. [nao verificado]
-
-_5193 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5194 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
