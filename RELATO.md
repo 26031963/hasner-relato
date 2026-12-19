@@ -745,6 +745,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:52 DESPACHO LIMPEZA-3-ORIGEM-1212-2010: unicidade do titulo pela classe (construtor_s5) -> Codex construtor, na fila da vaga
 - 22:52 superado PREVISTO-ZERADO-SEM-GUARDA recorte_c15/r.rc (22:52 rc=4): cancelado pela sessao; media uma volta abandonada pelo LACO, sem certificar nada.
 - 22:52 superado PREVISTO-ZERADO-SEM-GUARDA recorte_c14m/r.rc (22:52 rc=4): cancelado pela sessao; media uma volta abandonada pelo LACO, sem certificar nada.
+- 23:02 colhido PISTA-PESO construtor_c5/r.rc (23:00 rc=0): ciclo de vida pelo Docker, 22 casos verdes pelo relato do construtor; commit f3350bd0d na copia; os 16 mutantes foram recuperados do registro da sessao do Codex.
+- 23:02 DESPACHO PISTA-PESO: verif_c5 -> Codex verificador | prova_c5 (controle, RED e mutantes) -> shell destacado
+- 23:02 colhido ESCADA-PELA-COTA-1312-1825 verif_c5/r.rc (22:46 rc=0): bloqueia 1, fila 8: parametro sem uso no b4_decide; o instante do disparo esta curado. Colhido 14 min depois porque o PROXIMO foi escrito antes da colheita.
+- 23:02 DESPACHO ESCADA-PELA-COTA-1312-1825: tirar o parametro orfao (construtor_c6) -> Codex construtor, na fila da vaga
+- 23:04 colhido PISTA-PESO prova_c5/r.rc (23:04 rc=0): controle verde, RED vermelho sobre a c4 e 16 de 16 mutantes mortos, rodados pela sessao sobre f3350bd0d (logs/PISTA-PESO/prova_c5/placar.txt).
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
