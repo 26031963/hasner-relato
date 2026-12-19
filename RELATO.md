@@ -1619,6 +1619,15 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 13:51 superado INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f18/r.rc (13:51 rc=0): vale a f19
 - 13:51 aval LIBERA-B3-APP-MSG0-1912-1350 registrado; o disjuntor recusou o rearme pela sessao, falta o comando no terminal do Ronald; pouso_c22b pronto
 - 13:54 colhido DIA-DA-BATIDA-JUIZ-UNICO recorte_prop4/r.rc (13:54 rc=0): controle verde, RED vermelho nos casos pedidos e 8 mutantes mortos 13:54:43; o verificador abre pela propria cadeia
+- 14:00 colhido ABONO-LE-O-CATALOGO construtor_a8f2/r.rc (13:59 rc=0): semente unica do catalogo nos testes com transacao real e saida de checar_parcial; 14 arquivos, uma unica linha de producao de assinatura
+- 14:00 superado ABONO-LE-O-CATALOGO recorte_a8e/r.rc (14:00 rc=3): vale a a8f
+- 14:00 superado ABONO-LE-O-CATALOGO volta_a8e/r.rc (14:00 rc=3): vale a a8f
+- 14:00 superado ABONO-LE-O-CATALOGO verif_a8e/r.rc (14:00 rc=3): vale a a8f
+- 14:00 DESPACHO ABONO-LE-O-CATALOGO: volta_a8f, recorte_a8f (controle, 2 RED e 13 mutantes) -> pista | verif_a8f -> Codex verificador, encadeado
+- 14:00 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_f19/r.rc (14:00 rc=0): 21021 testes, 0 vermelhos, ruff 0; recorte_f19/r.rc (14:00 rc=0): controle verde, RED vermelho e 8 mutantes mortos; verificador em voo
+- 14:01 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: inteira_f19 -> pista | diff_f19 (10, 11 e 12, main contra f19) -> sombra; volta_j3b da B3-SOLTA religada para correr depois da limpeza e do DIFF, sozinha na VM
+- 14:03 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_prop4/r.rc (14:02 rc=0): 0 bloqueios; os 6 vermelhos sao a baixa da catraca, que entra no rebase; fila 4: (1) coletor le marcos do template e nao do DNA, preexistente; (2) fixtures com DNA v1; (3) custo com historico longo e sem escala; (4) alcance em competencia entregue pelo c1, medir ANTES do pouso
+- 14:03 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO alcance_prop4: sonda do alcance em exportada -> Codex leitura; roda na sombra nas duas arvores
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
 - 11:54 colhido ABONO-LE-O-CATALOGO laco_a7/r.rc (rc=0): DECIDIDO redesenhar, trava na origem em ausencia.py::gravar_tipo_ausencia, recusa dentro do julgamento sai, zero provado por eh_dia_trabalho; 0 pergunta de lei. DESPACHO ABONO-LE-O-CATALOGO: contrato da a8 -> Codex leitura
 - 11:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: 1a fatia PROPOSITOR -> Codex construtor quando houver vaga; propositor.py esta livre, test_medida_turno_do_par.py e da INTERVALO e a baixa nele espera o pouso dela

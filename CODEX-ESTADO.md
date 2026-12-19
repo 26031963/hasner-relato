@@ -1,7 +1,210 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:59** · publicado em **19/12/2026 13:59** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:02** · publicado em **19/12/2026 14:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:02 · sessao b7342cee403f · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: vermelho | bloqueia 0 | fila 4 | proximo: registrar a baixa da catraca e verificar o alcance sobre exportadas | onde: app/core/tests/test_medida_turno_do_par.py:287
+
+A última volta, x_7, elimina consultas redundantes e conserva a regra introduzida pela prop1 nas entradas regulares de cadastro. O controle de 114 testes passou. A volta geral registra seis falhas, todas relacionadas à catraca da medida do turno. [x_4_placar.txt:1; x_5_volta.txt:1; app/ponto/propositor.py:351-382]
+
+## 1. Escritores, leitores e efeitos
+
+| Dado | Escritor ou autoridade | Leitor |
+|---|---|---|
+| Identidade, colaborador, instante e tipo da batida | `registro_batida.registrar_batida`, app/ponto/registro_batida.py:223 | app/ponto/turnos.py:3163-3193 |
+| `retratada_em`, `aprovada` | app/ponto/registro_batida.py:351-374,398 | app/ponto/turnos.py:3017 |
+| Papel de intervalo e geometria | app/ponto/services/veredito_celula.py:448,490; app/ponto/turnos.py:1333-1407 | app/ponto/turnos.py:1497-1508 |
+| Dia atribuído à PK | app/ponto/turnos.py:3109-3118 | app/ponto/propositor.py:353,371 |
+| Vínculo, vigência, tipo de escala | app/colaboradores/services/vinculo.py:304-328 | app/escala/alimentacao.py:150-161,281-298 |
+| Célula, geradora, DNA | app/ponto/portas/celula.py:346-355,1468-1471 | app/ponto/turnos.py:3207-3230 |
+| Ata | app/ponto/services/cartorio.py:2192; app/ponto/portas/celula.py:1725 | app/ponto/juiz_batida.py:241-284 |
+| Marcos do template | app/escala/services/cadastro_tipo.py:312; app/escala/models.py:335-353 | app/ponto/propositor.py:358-364 |
+| Turno materializado | app/ponto/nucleo.py:49-63 | app/chamados/reconciliador.py:96-114 |
+
+### Mudanças de resposta contra a main
+
+| Caso | Main → cópia | Fundamento |
+|---|---|---|
+| Plantão anterior termina às 02h e D tem seu par 09h–13h | False → True | A saída anterior deixa o conjunto de D. app/ponto/tests/test_propositor_dia_do_juiz.py:141-150 |
+| D possui entrada 09h e falta a saída | False → False | O controle conserva o furo. app/ponto/tests/test_propositor_dia_do_juiz.py:152-158 |
+| Entrada viva e saída retratada | True → False | A saída deixa o universo apurável. app/ponto/tests/test_propositor_dia_do_juiz.py:167-179 |
+| Jornada 13h–23h, saída às 00h10 de D+1 reclamada por D | False → True | A saída passa a valer 24h10 no eixo de D. app/ponto/tests/test_propositor_dia_do_juiz.py:191-196 |
+| D+1 possui seu par completo, além da saída pertencente a D | False → True | A saída da véspera pertence a D. app/ponto/tests/test_propositor_dia_do_juiz.py:198-205 |
+
+Também existe True → False pela transferência legítima de uma marca viva. Se o dia civil tinha duas marcas suficientes para os slots e uma pertence à jornada anterior, sobra um furo no dia julgado. [app/ponto/propositor.py:313-338,370-382; app/ponto/turnos.py:3109-3118]
+
+### Caminho até o efeito final
+
+O veto é coletivo. `turnos_abertos_de` devolve vazio quando **todos** os turnos consultados têm dia posicionalmente completo. Se um único julgamento retorna False, devolve a lista original inteira. Contraexemplo: dois turnos abertos na janela, um completo e outro incompleto, conservam ambos na resposta. [app/chamados/reconciliador.py:96-116]
+
+- **Premissa do chamado.** O recorte por entrada declarada ou dia passa por `turno_do_chamado_aberto`. False → True pode matar a premissa de `turno_aberto`, `turno_aberto_24h`, `entrada_bloqueada_turno_aberto` e `disputa_supervisao/orfao_14h`. O inverso pode conservar a cobrança. A escrita efetiva passa por `_retratar`, retenção e transição do chamado. [app/chamados/reconciliador.py:142-155,263-305,1794-1809; app/chamados/catalogo/premissa.py:47-50,116-135]
+- **Pergunta órfã.** `lavrar_sem_turno_aberto` pode carimbar uma pergunta sem resposta quando desaparece o turno aberto e o C6 também a considera morta. A lavra bem-sucedida evita a tentativa subsequente de reemissão do chamado pelo c2. [app/chamados/reconciliador.py:365-419,1976-1979]
+- **Emissão de disputa.** O veto interfere no desempate do destino. Sem entradas abertas, o desempate devolve os candidatos originais. Havendo mais de um, a pergunta pode nascer órfã. [app/chamados/services/disputa_emissao.py:140-167,240-251,454-498]
+- **Alertas de turno.** A resposta controla o fechamento do chamado quando existe outro turno materializado no mesmo dia. A emissão do alerta sobre turno aberto segue o ramo próprio do comando. [app/ponto/management/commands/processar_alertas_turno.py:81-143,203-219]
+
+A retratação alcançada por esse caminho grava o chamado, suas perguntas e justificativas pendentes. A porta que retrata uma **Batida** é outra, em `registro_batida.retratar_batida`. Mudança direta da decisão de retratar uma marca por este coletor [nao verificado]. [app/chamados/reconciliador.py:648-671; app/ponto/registro_batida.py:392-400]
+
+## 2. Dia, instante, fuso e marcos
+
+O juiz projeta inicialmente o dia civil local de todas as marcas apuráveis e sobrepõe o dia do turno reclamante. O coletor usa essa resposta por PK e converte o instante para minutos relativos à meia-noite local do dia julgado. Ambos usam o fuso local do Django, configurado como `America/Sao_Paulo`. [app/ponto/turnos.py:52-55,3109-3118,3192; app/ponto/propositor.py:367-377; app/config/settings/base.py:94]
+
+Para marcos diurnos estritamente crescentes, o eixo funciona. No exemplo de x_1, 23h corresponde a 1.380 minutos e 00h10 do dia seguinte a 1.450, diferença de 70 minutos dentro da tolerância de 240. [app/ponto/propositor.py:78,87-91,152]
+
+**FILA 1 — Marcos do template vivo e limitação do intervalo.**
+
+O coletor continua lendo `ec.tipo_escala.marcos_do_dia(dia)`. A autoridade dos marcos congelados é `ec.marcos_do_dia(dia)`, que consulta o DNA da célula. [app/ponto/propositor.py:358; app/escala/models.py:1245-1280]
+
+Contraexemplo: célula histórica com jornada 09h–18h e pausa fixa 12h–13h, seguida de edição do template para 09h–13h. Duas marcas às 09h e 13h podem satisfazer integralmente os slots do coletor, embora os marcos congelados exijam quatro marcas. A produção possui a porta que edita templates e preserva células barradas pela regeneração. [app/escala/services/cadastro_tipo.py:312-355; app/ponto/portas/celula.py:336-355]
+
+Outro limite permanece nos marcos 18h, 23h, 00h, 02h. O coletor constrói quatro horas civis e o juiz posicional recusa a sequência decrescente. A regra canônica de `marcos_turno` encadeia esses marcos no instante correto. [app/ponto/propositor.py:288-292,360-364; app/escala/servico_jornada.py:74-93]
+
+São diferenças preexistentes, preservadas deliberadamente pelo D5 da última volta. Efeito concreto adicional em produção [nao verificado].
+
+## 3. Janela e universo
+
+Para julgar D, o coletor solicita D−1 até D+1. O pad do carregador amplia isso para D−3 até D+2. [app/ponto/propositor.py:350-352; app/ponto/turnos.py:1848-1860]
+
+O julgamento usa o histórico apurável inteiro. Depois inclui no mapa todas as PKs dos turnos apresentados, inclusive as que ultrapassam o pad civil. O coletor percorre a mesma lista histórica, selecionando pelo valor atribuído à PK. Portanto, uma marca reclamada por D que esteja além do dia civil seguinte chega ao coletor. [app/ponto/turnos.py:3163-3168,3192-3195,3233-3242; app/ponto/propositor.py:370-378]
+
+Há inclusive teste preexistente do par de 24h10 que começa às 23h55 e termina dois dias civis depois às 00h05. [app/ponto/tests/test_dia_das_batidas_estavel_na_janela.py:62-65] [nao verificado]
+
+As exclusões da main identificáveis são:
+
+- Marcas retratadas, pela autoridade do universo apurável. [app/ponto/turnos.py:2992-3024]
+- Marcas cujo dia reclamante é outro, pela autoridade do dia da batida. [app/ponto/turnos.py:3109-3118]
+
+Marca viva sem turno reclamante conserva o dia civil e continua participando da régua, inclusive pendente de DP. Os controles de marca interna e sobra viva prendem esses dois casos. [app/ponto/tests/test_propositor_dia_do_juiz.py:181-189,207-216]
+
+Desaparecimento adicional de marca que a lei mandaria conservar [nao verificado].
+
+## 4. RED e mutantes
+
+**FILA 2 — Fidelidade das fixtures e alcance das provas.**
+
+O RED usa ORM real e a porta real de leitura. Entretanto, a preparação usa `bulk_create` de batidas, criação direta de vínculos e escrita manual de células. [app/ponto/tests/test_propositor_dia_do_juiz.py:47-74]
+
+Há três diferenças concretas perante os produtores:
+
+- O DNA sintético é v1 e contém somente os marcos. O produtor atual grava DNA v2, incluindo lâmpadas e identificação do vínculo. [app/ponto/tests/test_propositor_dia_do_juiz.py:63-66; app/ponto/management/commands/gerar_celulas.py:16,73-114]
+- A saída retratada do RED mantém `aprovada=True` por default. A porta real grava conjuntamente `aprovada=False` e `retratada_em`. O filtro testado continua correto. [app/ponto/tests/test_propositor_dia_do_juiz.py:170; app/ponto/models.py:68-72; app/ponto/registro_batida.py:398]
+- O vínculo sobreposto do teste M3 representa um estado histórico admitido pelo leitor. A porta atual fecha vigências anteriores sobrepostas ao salvar a nova. [app/ponto/tests/test_propositor_dia_do_juiz.py:117-124; app/colaboradores/services/vinculo.py:272-307]
+
+### Placar de mutações
+
+| Mutante | Mordida conferida por leitura |
+|---|---|
+| M1 | Reintroduz consulta de batidas. Falha a contagem por tabela. app/ponto/tests/test_propositor_dia_do_juiz.py:87-92,175-176 |
+| M2 | Reintroduz leitura independente de célula e eventualmente vínculo. app/escala/servico_jornada.py:46-66; app/ponto/tests/test_propositor_dia_do_juiz.py:87-92 |
+| M3 | Ignora a geradora antiga e seleciona o vínculo de 18h–22h. As marcas 09h–13h ficam incompatíveis com a régua. app/ponto/tests/test_propositor_dia_do_juiz.py:117-127 |
+| M4 | Usa célula de amanhã ou deixa de usar a célula correta. A geradora futura é recusada por vigência. app/escala/alimentacao.py:281-298; app/ponto/tests/test_propositor_dia_do_juiz.py:129-138 |
+| M5 | A leitura crua viola o filtro SQL de retratação. app/ponto/tests/test_propositor_dia_do_juiz.py:175-179 |
+
+O placar x_4 confirma a reprovação dos cinco mutantes. A identificação da asserção exata que falhou em cada execução permanece [nao verificado], pois o anexo fornece os nomes dos testes, sem traceback. [nao verificado]
+
+D1, D3 e D4 também morreram, conforme x_4. A implementação exata desses três mutantes [nao verificado]. Os testes de seleção por PK, marca sem reclamante e eixo de 24h10 oferecem testemunhas comportamentais correspondentes. [app/ponto/tests/test_propositor_dia_do_juiz.py:141-150,181-216] [nao verificado]
+
+A contagem de consultas mede SQL efetivamente executado. A cláusula `retratada_em IS NULL` prende a forma do carregamento SQL e as asserções de mapa e completude prendem seu resultado. O `assert_called_once_with` prende adicionalmente a forma da chamada pública. [app/ponto/tests/test_propositor_dia_do_juiz.py:84-92,147-150,175-179]
+
+A morte isolada do mutante que apenas acrescenta uma segunda chamada pública, descrito em x_2, [nao verificado].
+
+## 5. Contratos e os seis vermelhos
+
+As duas baixas de `test_contract_no_batida_date.py` correspondem precisamente às expressões removidas em x_1:
+
+- `timestamp__date__in=viz`.
+- `_tzp.localdate(b.timestamp)`.
+
+O cálculo restante converte o instante em posição, após receber o dia do juiz. [app/ponto/propositor.py:370-378; app/ponto/tests/test_contract_no_batida_date.py:52-89,427-433]
+
+A catraca conta chamadas `.date()`, `localdate` e `data_local` que derivam datas. A chamada removida configurava B1. O cálculo atual por diferença de datetimes não incrementa esse detector. [app/core/medida_turno_do_par.py:197-229]
+
+A baixa pertence à prop1, já incorporada na base da última volta. O x_7 conserva essa baixa pendente. [app/ponto/propositor.py:348-382; app/core/tests/test_medida_turno_do_par.py:287]
+
+Registro esperado:
+
+| Local | Alteração |
+|---|---|
+| app/core/tests/test_medida_turno_do_par.py:131 | `derivacoes_de_dia` 47 → 46 |
+| app/core/tests/test_medida_turno_do_par.py:132 | B1 44 → 43 |
+| app/core/tests/test_medida_turno_do_par.py:229 | Remover o par do propositor de `REGISTRO` |
+| app/core/tests/test_medida_turno_do_par.py:287 | Remover a ocorrência B1 do propositor de `CONTAGENS_REGISTRADAS` |
+
+As falhas dos testes MORDE são compatíveis com a mesma baixa pendente, porque eles reutilizam `_catraca`. O selo vizinho também executa `_catraca` com o registro congelado. [app/core/tests/test_medida_turno_do_par.py:480-486,625-633,768-775,899-905; app/chamados/tests/test_e3_c8c_sem_banco.py:153-165]
+
+A remedição integral dos contadores depois dessas baixas [nao verificado]. O x_5 registra zero vermelho fora da catraca e Ruff zero. [x_5_volta.txt:1]
+
+## 6. Custo e equivalência dos vínculos
+
+A conta de x_2 usa como base a **prop1**, já modificada. Contra a main de x_1, a conta é diferente.
+
+| Cadastro, com marca e marcos no dia | Main | Prop1 | Cópia |
+|---|---:|---:|---:|
+| Célula com geradora candidata | 2 | 5 | 3 |
+| Célula sem geradora | 3 | 6 | 3 |
+| Sem célula | 3 | 6 | 3 |
+| Geradora em D+1 fora dos candidatos | 2 | 6 | 4 |
+
+Conta estática a partir das leituras de `escala_vigente`, do coletor antigo indicado em x_1 e da carga histórica atual. [app/escala/servico_jornada.py:46-66; app/ponto/turnos.py:3163-3168,3207,3222-3224; app/escala/alimentacao.py:150-161]
+
+A segunda consulta de vínculos ocorre pelo `mais`, quando uma célula nomeia uma geradora ausente dos candidatos iniciais. A exceção está preservada. [app/escala/alimentacao.py:157-161; app/ponto/tests/test_propositor_dia_do_juiz.py:129-138]
+
+A equivalência do vínculo segue da janela histórica:
+
+- Dia civil sem reclamante está entre a primeira e a última marca.
+- Dia de turno reclamante nasce da referência civil ou sua véspera.
+- Logo, existindo marca atribuída a D, a carga abrange D, sua célula e os vínculos que o cobrem. [app/ponto/turnos.py:292-325,3109-3118,3192-3224]
+
+Célula com geradora própria, geradora fora da vigência, célula sem geradora e ausência de célula têm a mesma resposta pelas duas alimentações. O caso de geradora alheia diverge conforme já aceito no D5. [app/escala/servico_jornada.py:46-66; app/escala/alimentacao.py:130-161,281-298]
+
+O possível empate exato em `data_inicio` mencionado pelo construtor é impedido pela unicidade declarada para `(colaborador, data_inicio)`. [app/escala/models.py:1151]
+
+### FILA 3 — Custo fora do cenário favorável
+
+Contraexemplo: chamado de D sem escala vigente, mas com histórico extenso de batidas. A main podia retornar após consultar célula e vínculo. A cópia inicia a leitura e julgamento histórico antes de descobrir a ausência de vínculo. [app/ponto/propositor.py:351-357; app/ponto/turnos.py:3163-3242; app/escala/servico_jornada.py:46-66]
+
+O custo em linhas carregadas e CPU permanece relevante nos laços sobre a frota:
+
+- Reconciliador de chamados e reate de perguntas por colaborador. [app/chamados/reconciliador.py:1794-1809,1878-1886]
+- Vigia de chamados vivos. [app/chamados/management/commands/reconciliar_chamados.py:80-85]
+- Alertas de turno. [app/ponto/management/commands/processar_alertas_turno.py:81-89,204]
+- Reconciliação de fantasmas. [app/ponto/management/commands/reconciliar_fantasmas.py:167,229-267]
+- Auditor de invariantes A4. [app/chamados/management/commands/auditar_invariantes_chamados.py:1422-1455]
+
+O controle de 114 testes comprova que os dois tetos registrados passaram. Os números exatos obtidos após a cura e o custo sobre a frota [nao verificado]. [x_4_placar.txt:1; app/ponto/tests/test_selo_chokepoint_escrita.py:277,291,526-534]
+
+### Demais consumidores
+
+Sem `com_carga`, continua saindo o mapa, e o carregador interno continua devolvendo o par `(turnos, dias)`. Permanecem compatíveis o julgamento de evento, reapresentação, carga em lote, espelho cru e os consumidores de exportação. [app/ponto/turnos.py:3055-3058,3132-3135,3239-3242,3264-3268,3355-3393; app/folha/export.py:527]
+
+## 7. Classes de reprovação e exportadas
+
+| Classe | Veredito |
+|---|---|
+| Segundo juiz do dia da batida | A nova leitura delega à autoridade existente. app/ponto/propositor.py:348-355 |
+| Segundo escritor | O diff opera por leitura e projeção em memória. app/ponto/turnos.py:3225-3242 |
+| Relógio fora da borda | O coletor usa o dia recebido e os instantes gravados. app/ponto/propositor.py:341-382 |
+| Derivação paralela | A seleção civil anterior saiu. Permanece a divergência preexistente entre template e DNA, registrada na fila 1. |
+| Selo sem mordida | Há mortes registradas para M1–M5, com as limitações da fila 2. |
+| Ordem de trava | Nenhuma aquisição nova no trecho alterado. A retratação conserva sua unidade atômica. app/chamados/reconciliador.py:562-599 |
+| Campo com dois significados | O mapa continua usando PK e dia atribuído pelo juiz. app/ponto/turnos.py:3109-3118 |
+
+**FILA 4 — Alcance indireto sobre competências entregues.**
+
+A retratação S128 possui cerca de competência entregue, com rollback da unidade quando alcança pergunta vetada. [app/chamados/reconciliador.py:568-599; app/chamados/services/fio.py:1711-1768]
+
+Entretanto, o c1 (`lavrar_sem_turno_aberto`) possui um caminho conhecido de escrita fora dessa cerca. Existe teste específico que exige a gravação de `materializada_em` numa pergunta de competência entregue pelo c1. [app/chamados/tests/test_e4c_b2b_f0_espinha.py:405-424] [nao verificado]
+
+Contraexemplo a conferir integralmente: dia entregue com saída de plantão anterior às 02h, par próprio às 09h e 13h, turno materializado indevidamente aberto e pergunta órfã morta pelo C6. A mudança False → True pode liberar a lavra que o turno aberto anteriormente impedia. [app/ponto/tests/test_propositor_dia_do_juiz.py:141-150; app/chamados/reconciliador.py:376-419]
+
+A combinação efetivamente produzida desses estados, o alcance na competência entregue e eventual alteração monetária [nao verificado]. O risco pertence à mudança contra a main, pois x_7 conserva o veredito da prop1.
+
+## Conclusão
+
+A carga única está coerente com o contrato D5 nos casos demonstráveis. O vermelho registrado exige a baixa da catraca fora da fatia, e as quatro filas acima têm contraexemplos identificados. Certificação de ausência de alterações em competências exportadas [nao verificado].
+
+Relatório entregue em resposta, em obediência à restrição de somente leitura.
 
 ## 19/12 13:59 · sessao 9531752bd851 · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -2737,46 +2940,4 @@ O inventário completo dos RED e portões está em `app/docs/BACKLOG.md:2553`.
 - **col879:** HE devida zero no dia 16/10. Os 747 minutos autorizados em 17/10 precisam ser redecididos no dia correto. `app/docs/CORTES.md:796`. A decisão de 17/10 está [nao verificado] em x_1.
 - Os insumos exatos dos contraexemplos n1v/n1y, B3 e as identidades dos nove casos B vivo originais estão [nao verificado].
 
-## 19/12 12:59 · sessao c931d0356021 · - · - · origem=Ronald (tmux)
-
-### Conferência do aval, item 4
-
-- **2 colaboradores e 14 pares conferem.** São 3 casos adicionais da comp 10 e 11 pares do HJ-026 nas comps 11–12. `x_1:26,28–48,108`.
-- **1.626,6 trabalhados e 1.755,6 noturnos** são impactos da candidata documentados em `app/docs/RELATO.md:51`. A main grava zero nas duas rubricas. Os vãos após 21:30 somam 1.626,381 min, compatíveis aproximadamente com a projeção histórica. A nova lavra permanece [nao verificado]. `x_1:26,39,41`.
-- **1.728 de dobra** correspondem a 4 × (492 − 60), nos dias col129 02, 08 e 15/11 e col155 15/11. A main grava zero. A nova rubrica permanece [nao verificado]. `x_1:31,33,35,45`; `app/docs/RELATO.md:51`.
-- **472 min col988** conferem como resíduo histórico da candidata t10, 196 + 276. Na main, os extras são 308,49 em 16/10 e 96,49 em 29/10, total de 404,98, divergente de 472. `app/docs/RELATO.md:60,10925`; `x_1:100,102–103`.
-- **2.404 min** reproduzidos somando antecipações dos dez domingos, arredondadas para cima individualmente. O método da sonda anterior permanece [nao verificado]. A referência correta é `app/docs/CORTES.md:737`, também documentada em `app/docs/RELATO.md:103`.
-
-| Colab | Dia | Comp. | Antecipação arredondada | Fonte |
-|---|---|---:|---:|---|
-| col129 | 25/10 | 11 | 240 | x_1:28 |
-| col129 | 01/11 | 11 | 240 | x_1:29 |
-| col129 | 02/11 | 11 | 239 (segunda-feira) | x_1:31 |
-| col129 | 08/11 | 11 | 240 | x_1:33 |
-| col129 | 15/11 | 11 | 240 | x_1:35 |
-| col155 | 25/10 | 11 | 242 | x_1:42 |
-| col155 | 01/11 | 11 | 241 | x_1:43 |
-| col155 | 15/11 | 11 | 241 | x_1:45 |
-| col155 | 22/11 | 12 | 240 | x_1:46 |
-| col129 | 29/11 | 12 | 238 | x_1:37 |
-| col155 | 29/11 | 12 | 242 | x_1:48 |
-
-Os dez domingos somam 2.404 min, dos quais 720 na comp 12. Incluindo 02/11, são 2.643 min nos 11 pares. `x_1:28–48`.
-
-### Competência 12
-
-14 dias únicos, 11 colaboradores, 16 registros com repetições de grupo. Total apurado e gravado deduplicado, em minutos.
-
-| Rubrica | Total |
-|---|---:|
-| Trabalhado | 2.348,05 |
-| Noturno | 1.016,95 |
-| Dobra | 0 |
-| Falta | 0 |
-| Previsto | 6.596 |
-| Realizado | 2.877 |
-| Intrajornada indenizada | 60 |
-
-`x_1:37,46,48,54–56,58–59,66,71–72,85,87,104`.
-
-_5027 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5028 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
