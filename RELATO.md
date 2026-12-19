@@ -1194,6 +1194,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 05:25 colhido APP-MENSAGENS-MSG-0 volta_c10/r.rc (05:25 rc=0): volta verde na c10 8fc63937b, 20863 testes.
 - 05:36 colhido APP-MENSAGENS-MSG-0 recorte_c10/r.rc (05:35 rc=0): controle verde (60 testes), RED vermelho (4 falhas), 4 de 4 mutantes mortos; verif_c10 e inteira_c10 abrem sozinhos.
 - 05:38 colhido INTERVALO-PRE-ASSINALADO-CONTRATO volta_f11/r.rc (05:38 rc=0): volta verde na f11 1185c4f58, 20806 testes; espera recorte_f10 e recorte_f11 para abrir verif_f11 e inteira_f11.
+- 05:41 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f10/r.rc (05:40 rc=0): controle verde, RED vermelho, 7 de 7 mutantes mortos.
+- 05:41 superado INTERVALO-PRE-ASSINALADO-CONTRATO verif_f10/r.rc (05:40 rc=3): a volta da f10 foi trocada pela f11, nunca abriu.
+- 05:41 superado INTERVALO-PRE-ASSINALADO-CONTRATO inteira_f10/r.rc (05:40 rc=3): a volta da f10 foi trocada pela f11, nunca abriu.
+- 05:41 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_a3b/r.rc (05:41 rc=0): mesma arvore 4ca7aac0a verde, 20830 testes; as 8 falhas e 3313 erros da volta_a3 eram da queda do Postgres da pista3. Espera recorte_a3.
+- 05:42 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f11/r.rc (05:42 rc=0): controle verde (48), 2 de 2 mutantes mortos; verif_f11 e inteira_f11 abrem sozinhos.
+- 05:42 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: sonda das contagens B1-B5 -> Codex leitura (sonda_b15); folha 10/11/12 da f11 na sombra -> shell (diff_f11, atras da REGISTRO-LIMPO na trava da sombra).
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
