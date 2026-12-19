@@ -1,7 +1,202 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 08:17** · publicado em **19/12/2026 08:18** (UTC-3)
+> Ultima resposta processada: **19/12/2026 08:22** · publicado em **19/12/2026 08:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 08:22 · sessao 312c4a20e4af · ABONO-LE-O-CATALOGO · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 6 | proximo: corrigir horizonte, transição das atas, efeitos indevidos e leitores de zero; certificar novamente | onde: app/ponto/services/cartorio.py:288
+
+Verificação estática da cópia e dos anexos fornecidos. Identidade Git do hash informado, execução da inteira após a a3 e estado atual da produção [nao verificado].
+
+## 1. Achados que bloqueiam
+
+### B1 — BLOQUEIA | O catálogo contém efeitos incompatíveis com cortes vigentes
+
+A obra passa a produzir consequências mensais de uma classificação cuja correção ainda está pendente.
+
+- `saida_antecipada` está semeada como SUPRIME. O corte determina DESCONTA em minutos. `app/ponto/migrations/0052_seed_tipoausencia.py:13`, `app/docs/CORTES.md:389`.
+- `suspensao` está semeada como SUPRIME. O corte determina desconto da jornada prevista e perda do DSR da semana. Existe ainda uma contradição entre esse corte e o serviço de efeito, que exemplifica suspensão como SUPRIME. `app/ponto/catalogo/ausencias.py:89`, `app/docs/CORTES.md:396`, `app/ponto/services/efeito_ausencia.py:12`.
+- `atraso` também está semeado como SUPRIME, embora seja um tipo parcial e a exportação trate atraso como desconto em horas. `app/ponto/catalogo/ausencias.py:90`, `app/folha/export.py:463-466`.
+
+**Contraexemplo:** saída antecipada aprovada de 60 minutos num plantão de 660, com 600 minutos batidos. A grade transporta SUPRIME e cobertura parcial. O derivador elimina os 660 minutos previstos e os 600 realizados da régua mensal. O corte exige desconto em minutos. `app/escala/utils.py:1312,1335,1353`, `app/ponto/services/dia_pago.py:429-440`, `app/docs/CORTES.md:389`.
+
+Quantidade dessas ocorrências em produção [nao verificado].
+
+### B2 — BLOQUEIA | Efeito desconhecido vira ausência sem abono silenciosamente
+
+O cadastro permite inativar tipos e declara que o histórico será preservado. O catálogo vigente exclui os inativos, podendo devolver `None`. A grade grava a chave com esse valor e o derivador passa a negar o abono. `app/ponto/models.py:614-615`, `app/ponto/catalogo/ausencias.py:240-250,293-296`, `app/escala/utils.py:1335`, `app/ponto/services/dia_pago.py:429-435`.
+
+**Contraexemplo:** atestado aprovado, previsto 660, nenhuma batida. Inativar o tipo pelo cadastro e relavrar pela v6 pode produzir `ausencia_efeito: null`. A resposta passa de 660 minutos abonados para zero, embora nenhuma decisão DESCONTA tenha sido tomada. `app/ponto/views_tipos_ausencia.py:57-86`, `app/ponto/services/cartorio.py:814-815`, `app/ponto/services/dia_pago.py:433-434`.
+
+### B3 — BLOQUEIA | A versão 6 alcança competências exportadas
+
+`versao_para` seleciona a versão pelo horizonte, deliberadamente sem consultar a entrega. A guarda geral da competência fechada no cartório opera apenas para classe fora do vínculo. Existe outra guarda específica de batida sem par. Um dia ordinário de ausência pode atravessar ambas em competência entregue. `app/ponto/services/cartorio.py:288-307,1305-1324,1634,1674-1678`.
+
+**Contraexemplo:** empresa com novembro exportado e ata v5 de INSS com previsto e abono de 660 minutos. O lote normal encontra impressão vencida, lavra v6 e transporta SUPRIME. A porta da célula agenda recálculo mensal, que pode atualizar os campos gravados. `app/ponto/services/cartorio.py:1626-1658,1679-1682,2235`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/fechamento.py:1410-1437`.
+
+A legislação vigente permite recálculo de exportada fora da guarda temporária, mas D5 delimita esta obra às abertas. A simples troca de versão constitui o gatilho da mudança descrita. `app/docs/LEIS.md:147,161`, `app/ponto/services/cartorio.py:164,535-536`.
+
+### B4 — BLOQUEIA | O mensal aceita estado misto e carimba a foto
+
+Uma ata sem chave conserva abono legado. Uma ata v6 aplica o efeito novo. O mensal soma ambas indistintamente e preenche `previsto_em`. `app/ponto/services/dia_pago.py:429-440`, `app/ponto/services/fechamento.py:1324-1350`.
+
+**Contraexemplo:** dois dias de INSS, cada qual com 660 minutos previstos, somente um relavrado. O mensal grava 660 previstos, 660 abonados, um dia previsto e prontidão 100%. Após a segunda relavra, a resposta seria previsto zero, abono zero e motivo `afastado`. `app/ponto/services/fechamento.py:1324-1350`, `app/folha/export.py:1221-1256`.
+
+O julgamento unitário provocado pelo signal de ausência oferece uma entrada real para essa transição. `app/ponto/signals.py:179-184`, `app/ponto/portas/celula.py:1574-1577`.
+
+### B5 — BLOQUEIA | O cartão descarta previsto zero conhecido
+
+O leitor mensal aceita zero. O leitor da lavratura transforma zero em `None`, e `aplicar_nos_totais` ignora esse valor. `app/relatorios/cartao_pela_celula.py:110-114,162,180,189-199`.
+
+**Contraexemplo:** recorte com dia SUPRIME já lavrado, previsto exigível zero e cinco horas trabalhadas. O catálogo é posteriormente alterado para ABONA, enquanto a ata permanece SUPRIME. O espelho pode obter 11 horas previstas pela autoridade de cadastro atual. A lavratura responde zero, mas o cartão conserva as 11 horas e calcula saldo −6h, enquanto a projeção lavrada implica +5h. `app/ponto/services/espelho.py:1106-1130,1338-1345`, `app/relatorios/cartao_pela_celula.py:162,196-199,337-356,390-392`.
+
+### B6 — BLOQUEIA | O teste do DESCONTA cadastrado pela tela contorna uma recusa real [nao verificado]
+
+A a3 acrescentou `desconto_especial` à tabela de precedência mediante `patch.dict`. A porta real do cadastro cria o tipo, mas a porta de lançamento exige faixa conhecida e o cartório também recusa códigos sem faixa. `app/ponto/tests/test_abono_le_catalogo.py:59-67`, `app/ponto/views_tipos_ausencia.py:83-94`, `app/ponto/services/ausencia.py:75-82,418`, `app/ponto/services/cartorio.py:1295-1301`.
+
+**Contraexemplo:** criar `desconto_especial` pela tela e tentar lançar a ausência pela porta normal. A precedência recusa `TipoSemFaixa`. O teste cria diretamente o registro após instalar uma faixa artificial. Assim, D7 cobre a derivação com fixture preparada, mas não comprova o percurso real anunciado. `app/ponto/precedencia.py:104-109`, `app/ponto/tests/test_abono_le_catalogo.py:59-67`.
+
+### B7 — BLOQUEIA | Feriado em folga pode virar afastamento integral
+
+O predicado `_afastado` exige uma linha `ausencia` SUPRIME e soma de previsto exigível zero. Ele aceita ausência aplicada sobre folga com previsto original zero. A grade converte folga coberta por ausência diferente de `falta` em `ausencia`. `app/folha/causas.py:28-37,53`, `app/escala/utils.py:1332-1345`.
+
+**Contraexemplo:** janela sem plantões previstos, contendo apenas uma ausência `feriado_folga` aprovada e folgas. O tipo é SUPRIME, mas nenhuma jornada foi efetivamente suprimida. A causa anterior `sem_escala` passa a `afastado`. Isso ultrapassa D4, que exige ausência em dia útil da janela. `app/ponto/catalogo/ausencias.py:94`, `app/folha/causas.py:80-89`.
+
+## 2. Conferência literal de D1 a D8
+
+| Decisão | Veredito | Prova |
+|---|---|---|
+| D1 | Cumprida no transporte, com falha para efeito desconhecido | `app/escala/utils.py:1312,1335`, `app/ponto/services/cartorio.py:814`, `app/escala/services/leitor_celula.py:566` |
+| D2 | Cumprida para os três efeitos explícitos | `app/ponto/services/dia_pago.py:429-440` |
+| D3 | Cumprida para a grade produzida pelo leitor normal, com ressalva de cardinalidade | `app/ponto/services/fechamento.py:1346-1349`, `app/escala/services/leitor_celula.py:515-576` |
+| D4 | Implementada em foto e ao vivo, com os defeitos B5 e B7 nos consumidores | `app/folha/export.py:1243-1283`, `app/folha/causas.py:28-37,162-164` |
+| D5 | Parcial. Ata legada preservada, horizonte sem proteção suficiente de exportada e sem coordenação da transição | `app/ponto/services/dia_pago.py:433`, `app/ponto/services/cartorio.py:288-307` |
+| D6 | Carimbos parciais e falta literal preservados. Parcial SUPRIME produz efeito mensal adicional | `app/escala/utils.py:1353-1388`, `app/ponto/services/dia_pago.py:425-440` |
+| D7 | Bateria substantiva, com falha de integração B6 | `app/ponto/tests/test_abono_le_catalogo.py:59-67,176-217`, `app/folha/tests/test_abono_le_catalogo.py:56-133` |
+| D8 | O diff apresentado permanece nos arquivos autorizados, usando a ata JSON e os campos existentes | `app/escala/models.py:1934-1938`, `app/ponto/models.py:437-459`, anexo `x_1_diff.patch` |
+
+## 3. Catálogo e regra escrita
+
+Considerando dia anteriormente classificado como `ausencia`, com previsto positivo, a mudança é a seguinte.
+
+| Tipo semeado | efeito novo na projeção |
+|---|---|
+| `atestado_inss`, `afastamento_inss` | SUPRIME |
+| `suspensao`, `atraso`, `saida_antecipada` | SUPRIME, com as ressalvas de B1 |
+| `feriado_folga` | SUPRIME, normalmente com jornada originalmente zero |
+| `falta` | Continua excluída pelo tipo literal |
+| Demais tipos ABONA semeados | Conservam o abono do descoberto |
+
+`app/ponto/migrations/0052_seed_tipoausencia.py:10-26`, `app/ponto/catalogo/ausencias.py:88-104`, `app/ponto/services/dia_pago.py:425-440`.
+
+Nenhum outro DESCONTA aparece na semente. Tipos adicionais efetivamente cadastrados e seus efeitos atuais [nao verificado].
+
+**Casos herdados**
+
+- Férias e declaração permanecem ABONA pela semente. `app/ponto/catalogo/ausencias.py:96,101`.
+- Atestado por horas pode ser parcial, inclusive após a migration que habilitou essa entrada. O derivador continua abonando todo o descoberto, como na base. `app/ponto/migrations/0063_atestado_aceita_horas.py:20`, `app/ponto/turnos.py:2673-2690`, `app/ponto/services/dia_pago.py:433-434`.
+- Justificativa aprovada conserva sua via própria de dispensa, sem adquirir automaticamente abono pelo mapa de ausências. `app/escala/utils.py:1384-1388`, `app/ponto/services/cartorio.py:881-894`.
+- Ausência pendente ou rejeitada fica fora da cobertura de folha. `app/ponto/turnos.py:2599-2609`.
+
+**F1 — FILA | Divergência herdada da cobertura parcial e da falta literal.** Uma parcial ABONA de 60 minutos com 300 minutos batidos sobre 660 permite abono de 360 no mapa. O serviço de efeito declara crédito limitado à parcial. A falta literal continua sem os 660 minutos previstos esperados pela regra DESCONTA, por decisão expressa D6. `app/ponto/services/efeito_ausencia.py:19-23,46-61`, `app/ponto/services/dia_pago.py:425-440`.
+
+## 4. Exportadas, horizonte e relavra
+
+| Caminho | Resultado da inspeção |
+|---|---|
+| Leitor da célula | Transporta a chave somente quando a ata possui a chave. `app/escala/services/leitor_celula.py:566-567` |
+| Retrato da 09 guardada | Retorna antes de usar o derivador. `app/ponto/services/dia_pago.py:488-498` |
+| Retrato de exportada fora da guarda | Pode atualizar ou zerar os três campos em DiaPago. `app/ponto/services/dia_pago.py:501-534` |
+| `porta_export` | Pode mudar a classificação da divergência entre grade, mensal e DiaPago. `app/folha/porta_export.py:128-151,524-528` |
+| Prontidão | Foto existente lê os campos gravados. Sem foto, consulta a grade pelo derivador novo. `app/folha/export.py:1221-1283` |
+| Cartório | A v6 altera a impressão a partir da competência 11. `app/ponto/services/cartorio.py:164,303-307,535-536` |
+
+Para a 09 e a 10, a declaração de versões conserva a versão anterior, inclusive quando o corte da empresa difere de 21. A 10 está fora da guarda específica de competência exportada, portanto permanece sujeita aos caminhos anteriores de recálculo. `app/ponto/services/cartorio.py:162-164,288-307`, `app/ponto/services/fechamento.py:39-55`.
+
+**O horizonte não equivale ao conjunto das abertas.** Em 19/12, empresa com corte 21 está na competência 12, enquanto empresa com corte 10 está na competência 01/2027. Ambas recebem a v6 desde 11. A condição de entrega também independe desse cálculo. `app/ponto/janelas.py:22-46`, `app/ponto/services/cartorio.py:288-307`.
+
+Cortes e exportações efetivos de cada empresa [nao verificado].
+
+### Quem relavra
+
+O `processar_cartorio --apply` está agendado por empresa às 06h27, sujeito às dependências da rotina. Percorre células anteriores a hoje e delega ao cartório. Um evento unitário também pode julgá-las antes desse lote. `app/config/crons.py:671`, `app/ponto/management/commands/processar_cartorio.py:40-78`, `app/ponto/signals.py:179-184`.
+
+O lote relê as células sob as travas existentes. Se uma célula for pulada pela guarda de competência entregue, permanecerá com a ata anterior. Se houver recusa de faixa, o comando pode pular o colaborador inteiro. Nenhum desses caminhos estabelece, nesta obra, um estado mensal de transição. `app/ponto/services/cartorio.py:1085-1107,1674-1678`, `app/ponto/management/commands/processar_cartorio.py:73-79`, `app/ponto/services/fechamento.py:1324-1350`.
+
+## 5. Leitor único e equivalência com main
+
+A derivação dos três mapas converge em `por_dia_da_grade`. Os chamadores são mensal, retrato, conferência da folha, prontidão ao vivo e predicado de afastamento. `app/ponto/services/dia_pago.py:399-442,501`, `app/ponto/services/fechamento.py:1324`, `app/folha/porta_export.py:145`, `app/folha/export.py:1272`, `app/folha/causas.py:36`.
+
+A foto e o caminho ao vivo são equivalentes quando a foto foi materializada da mesma grade e causa, respeitadas as guardas de rescisão e isenção. O estado misto B4 impede garantir igualdade durante a implantação. `app/folha/export.py:1212-1283`, `app/ponto/services/fechamento.py:1343-1350`.
+
+**F2 — FILA | A prova de identidade com main depende da cardinalidade.**
+
+| Entrada sintética | Main: dias/previsto | Cópia: dias/previsto |
+|---|---:|---:|
+| Duas linhas de mesma data, 660 cada | 2 / 1320 | 1 / 1320 |
+| Uma linha trabalho sem data, 660 | 1 / 660 | 0 / 0 |
+| Uma linha SUPRIME batida, 660/300 | 1 / 660 | 0 / 0 |
+
+O último caso também elimina os 300 minutos do realizado limitado, conforme D2. A grade de produção normal monta uma linha datada por iteração do calendário. Produtor de duplicata ou linha sem data nesse percurso [nao verificado]. `anexo x_1_diff.patch`, `app/ponto/services/dia_pago.py:425-440`, `app/escala/services/leitor_celula.py:515-576`.
+
+**F3 — FILA | Autoridades paralelas herdadas.** O cálculo do motor ainda consulta efeito vigente, a apresentação diária consulta o catálogo e o espelho monta previsto por período. Por exemplo, uma edição de catálogo pode mudar a explicação apresentada antes de mudar a ata. A projeção mensal nova já possui uma fonte única para seus mapas, mas o restante da casa continua com essa diferença temporal. `app/ponto/services/fechamento.py:917-938`, `app/ponto/services/dia_decidido.py:522-527`, `app/ponto/services/espelho.py:1106-1130,1338-1349`.
+
+## 6. Zero, causas, tela e elegibilidade
+
+A prontidão verifica denominador zero antes da divisão e preserva a precedência da rescisão. Com órfã, o classificador responde `sem_previsao_escala` e a prontidão responde `sem_escala`, tanto pela foto quanto ao vivo. `app/folha/export.py:1227-1256,1265-1283`, `app/folha/causas.py:81-89,162-164`.
+
+### Consumidores do conjunto de causas encontrados
+
+| Consumidor | Tratamento |
+|---|---|
+| Mensal | Materializa `causa_espelho`. `app/ponto/services/fechamento.py:1340-1345` |
+| Prontidão | Consome a causa gravada ou chama o classificador no caminho ao vivo. `app/folha/export.py:1244,1277` |
+| Lista | Transporta a causa gravada. `app/ponto/services/fechamento_lista.py:134` |
+| Linha HTML | Apresenta o rótulo `afastado`. `app/templates/ponto/_fech_linha.html:6-8,37` |
+| Retrato da folha | Mapeia `afastado` para `TIPO_SEM_CAUSA` e lê a causa gravada. `app/folha/retrato_folha.py:295,432,1185` |
+| Selo de exaustividade | Compara causas produzidas com as chaves do mapa. `app/folha/tests/test_retrato_folha_quadros.py:292-311` |
+
+A aprovação e a elegibilidade utilizam suas próprias respostas de cadastro, espelho e rubricas. Nenhuma condição encontrada consulta diretamente `causa_espelho` ou o novo denominador zero para excluir o colaborador do TXT. `app/folha/export.py:926-965,983-1151`.
+
+**F4 — FILA | Rótulos agregados imprecisos.** A causa `afastado` aparece na faixa `cego`, cujo tooltip ainda diz sem vigência de escala. No retrato, a categoria exigida por D4 tem legenda que afirma inexistir causa gravada. Exemplo, afastado com escala vigente e causa efetivamente lavrada recebe ambas as descrições imprecisas. `app/ponto/services/fechamento_lista.py:124-129`, `app/templates/ponto/fechamento.html:200`, `app/folha/retrato_folha.py:295,384`.
+
+## 7. Dinheiro e TXT
+
+Mantidos os campos do motor e a elegibilidade, nenhuma rubrica do TXT usa diretamente `minutos_previstos`, `dias_previstos`, `dias_incertos`, `minutos_abonados` ou `minutos_realizados`.
+
+- HE50, HE100, feriado, folga trabalhada, adicional noturno, intrajornada e 8069 usam campos próprios de horas. `app/folha/export.py:437-466`.
+- Falta usa datas consultadas pelo efeito DESCONTA vigente. `app/folha/export.py:169-185,851-855`.
+- A autoridade auxiliar da 8932 consulta o catálogo. O montador atual emite eventos-hora e o bloco de falta. `app/folha/export.py:193-206,843-857`.
+- Os campos atingidos chegam aos totais, saldo do cartão, PDF, comparação do pago com devido e prontidão. `app/relatorios/cartao_pela_celula.py:110-114,162-180`, `app/relatorios/pdf_espelho.py:474-485`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:132-185`, `app/folha/export.py:1252-1256`.
+
+Identidade efetiva do TXT, mudanças indiretas de elegibilidade e valores por rubrica em produção [nao verificado].
+
+## 8. Impressão e cobranças
+
+A impressão inclui efeito e versão como insumos determinísticos. Com insumos estáveis, a nova chave, por si só, não cria laço. Os dois ramos usam a mesma autoridade de versão, com cache por data. `app/ponto/services/cartorio.py:535-536,592-593,1411-1414,1495-1505,1657-1682`.
+
+Editar exclusivamente o tipo de ausência relavra **zero dias imediatamente**. A porta de cadastro salva o tipo e o signal invalida o cache. O próximo julgamento normal pode relavrar as células alcançadas pela v6 cujo efeito mudou. Esse número depende da cobertura, das guardas e das células existentes. `app/ponto/services/ausencia.py:1987-2001`, `app/ponto/models.py:1281-1284`, `app/ponto/services/cartorio.py:592-593`.
+
+Quantidade de dias atingidos e eventual oscilação entre processos durante o TTL do catálogo [nao verificado]. `app/ponto/catalogo/ausencias.py:257-281`.
+
+**F5 — FILA | Reentrada na emissão por troca de versão.** A v6 invalida também a impressão de dias sem ausência. Um dia com furo, cobrança morta e sem chamado vivo, anteriormente pulado pela impressão em dia, pode voltar ao portão de emissão. Permanecem as guardas de emissão, afastamento e parcial sem fato novo. Reaberturas efetivas e perda de fato novo [nao verificado]. `app/ponto/services/cartorio.py:535-536,1679-1682,2069-2128`, `app/ponto/management/commands/detectar_ausencias.py:729-751`.
+
+## 9. Testes e delta da a3 [nao verificado]
+
+### Os testes mordem? [nao verificado]
+
+A matriz fixa valores explícitos de previsto, realizado, abono, cardinalidade e prontidão. O teste mensal verifica persistência e soma de DiaPago. Os testes de relavra verificam ata v5, efeito novo, mudança da impressão e segunda passada idempotente. `app/folha/tests/test_abono_le_catalogo.py:56-89`, `app/ponto/tests/test_abono_le_catalogo.py:75-135,176-217`.
+
+O anexo `x_7_placares.txt` informa controle de 174 testes OK, RED de 31 testes com 20 falhas e falhas nos 16 mutantes. Motivo preciso de cada falha, execução integral após a a3 e inteira certificada [nao verificado]. [nao verificado]
+
+### Mudanças nos testes antigos [nao verificado]
+
+- **O219:** acrescenta v6 à declaração esperada. O selo de chamada ao helper permanece. `app/ponto/tests/test_o219_versao_da_regra.py:79-82,235-242`.
+- **C7:** atualiza versão e hash esperados de 5 para 6. Conserva a exigência de relavra, razão da sobra e escrita única. `app/ponto/tests/test_c7_razao_sobra_sem_banco.py:160-167`.
+- **B5u:** `kw.pop('ausencia_efeito', None)` amplia deliberadamente o mutante de cegueira à cobertura. Sem essa remoção, o efeito novo poderia invalidar a impressão e impedir a reprodução do defeito histórico. A asserção final continua exigindo ausência não
+
+[truncado em 20000 de 23723 caracteres]
 
 ## 19/12 08:17 · sessao b2fda29eeade · APP-MENSAGENS-MSG-0 · verificador · origem=Code
 
@@ -2220,27 +2415,4 @@ Uma carga centralizada dos donos na porta de `parear_turnos`, delegando uma úni
 
 A sonda deve usar `autoridade_do_periodo`, observar os fechos declarados pela função real `turnos_via_autoridade`, cruzá-los com os períodos efetivamente calculados e com o histórico correspondente. `app/ponto/services/espelho.py:1029,1222-1229`, `app/ponto/motor_calculo_v2.py:578-579,3011,3045-3051`. A ocorrência em TXT exige conferir o registro vigente e sua matrícula internamente, publicando apenas IDs e contagens. `app/folha/export.py:668-704,1120-1125`. Impacto real [nao verificado].
 
-## 19/12 06:49 · sessao b8a538b70a55 · - · - · origem=Ronald (tmux)
-
-**DECIDIDO PELA LEI — REDUZIR ESCOPO | contestável**, sujeito à medida real e à preservação dos casos de origem. A regressão criada pela obra bloqueia independentemente da incidência. A ampliação da cura na virada depende do critério de impacto. `CLAUDE.md:162-179,212-220,233-238`, `app/docs/CORTES.md:717,728,730-733`.
-
-**Brief de testes para a redução** [nao verificado]
-
-- R4, templates diferentes e três vínculos sem reivindicação concorrente passam a exigir aberto em D, órfã em D+1, C9 separado 780/732 e cada PK uma vez. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:386-402,469-476`.
-- Duas órfãs passam a exigir três turnos, preservando ambas as saídas e o C9 da primeira. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:438-450`.
-- R5, limites 1.560/1.561, fechos anteriores, dissenso e reivindicação concorrente conservam seus gabaritos. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:404-436,452-467,478-556`.
-- RED financeiro reproduz os casos de 1.050 e 870 minutos pela porta real do espelho/apuração por fatia, exigindo ausência do período indevidamente fechado. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:404-413,487-495`, `app/ponto/services/espelho.py:1222-1229`.
-- RED da tentativa consulta S sem PK antes de gravar e consulta a mesma S gravada depois, ambas em D+1. Controle dentro do segmento exige D em ambas as consultas, preservando também virada comum dentro do teto. `app/ponto/turnos.py:3182-3225`, `app/ponto/tests/test_dia_das_batidas_estavel_na_janela.py:74-80`.
-- As duas APIs consomem o dia antes de tipar e escrever. `app/api/views.py:591-607,660`, `app/api/views_core.py:574-590,648`. Preservar os controles de retipagem existentes. `app/api/tests/test_dia_batida_c1.py:42-48,103-109`.
-
-**Atenção aos casos de origem.** A fixture cria artificialmente uma troca em D+1 para col129 e misto. O controle dos onze mais três pares exige fecho em todas as jornadas. Só se pode retirar essa virada artificial do col129 se a sonda comprovar que a origem real permanece curada. A fixture mista pode conservar a troca diurno/noturno anterior a D para continuar verificando C9 misto, com teste separado da virada recusada. `app/ponto/tests/test_teto_vira_aviso.py:500-520,544-586,794-852`, `app/docs/CORTES.md:731-733`. Incidência real [nao verificado].
-
-Mutantes específicos devem retirar separadamente a guarda da porta sem segmento, retirar a guarda histórica, conferir apenas o dia do fecho, equiparar templates em vez de vínculos e desligar todos os fechos de um colaborador que teve virada. Os respectivos controles são B1, R4/B2, adversarial de 1.050 minutos, R4 de template idêntico e R5. Execução [nao verificado]. `app/ponto/turnos.py:1557-1562`, `app/ponto/tests/test_o142_turno_invariante_na_janela.py:386-393,487-505`.
-
-Retirar `_compor_fechos_adiados`, `fechos_adiados`, `Counter` e os dois registros da composição. `_pks_do_turno` tem outros consumidores e permanece. `app/ponto/turnos.py:38,47-51,1942-1990,2072-2073,2286,2308,3374`, `app/core/tests/test_medida_turno_do_par.py:157-159`.
-
-A alimentação financeira precisa carregar identidade dos segmentos. O mapa de marcos sozinho não distingue vínculos de horário idêntico. O fornecedor atual devolve quatro horários por dia apenas quando há DNA com marcos. `app/escala/utils.py:85-109`. A autoridade do vínculo é `app/escala/alimentacao.py:240-298`. Qualquer enriquecimento precisa contemplar folga, dias sem célula e sequência A→B→A. Consultar diretamente o banco em `turnos_de_batidas` violaria seu contrato de pureza. `app/ponto/turnos.py:1583-1601`.
-
-Perguntas de lei: **0**. A lacuna é de impacto e certificação. `CLAUDE.md:193-203`. Nenhum arquivo foi alterado.
-
-_4873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4874 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
