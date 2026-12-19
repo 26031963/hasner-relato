@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 19:53** · publicado em **19/12/2026 19:53** (UTC-3)
+> Ultima resposta processada: **19/12/2026 19:57** · publicado em **19/12/2026 19:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 19:57 · sessao 2599286299ee · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code roda suite e mutante | onde: app/ponto/tests/test_cadastro_futuro_c5.py:73
+
+### Cura
+
+`PORTA_NOMES` inclui `_dia_apos_desligamento`, carregando a função real da porta pelo AST. Nenhuma alteração em produção, testes ou asserções além da lista de funções. `app/ponto/tests/test_cadastro_futuro_c5.py:71-73,89-92`
+
+### Conferência D3
+
+| Carregador | Motivo pelo qual não quebra |
+|---|---|
+| C3 | Herda o carregador de dependências da base e o usa também para o gerador. `app/ponto/tests/test_cadastro_futuro_c3.py:19,295` |
+| C5b | Herda o carregador da base para regeneração. No gerador, o colaborador sem `data_demissao` evita a chamada da auxiliar. `app/ponto/tests/test_cadastro_futuro_c5b.py:88,253`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:321`, `app/ponto/portas/celula.py:1471,1482` |
+| C5e | Usa o carregador da base. Os testes de `hoje=None` também interrompem a execução pela guarda de entrada. `app/ponto/tests/test_cadastro_futuro_c5e.py:38,174,182` |
+| Cadastro futuro sem banco | Carrega transitivamente as dependências por AST. `app/ponto/tests/test_cadastro_futuro_sem_banco.py:36,404`, `app/chamados/tests/e4_apoio.py:23-40` |
+| Razão sobra C15N | A fixture usa `SimpleNamespace` sem `data_demissao`, preservando o curto-circuito do gerador. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:58,279`, `app/ponto/portas/celula.py:1471,1482` |
+| Reverter exportada | Extrai e executa `reverter_regeneracao_dia`. `app/ponto/tests/test_reverter_exportada_sem_banco.py:498-499,526` |
+| Feriado matriz P1 | Executa o fonte completo em seu namespace, incluindo a auxiliar. `app/colaboradores/tests/test_feriado_matriz_p1.py:91-92` |
+
+### Prova
+
+- `python3 -m py_compile` e `git diff --check` passaram. `app/ponto/tests/test_cadastro_futuro_c5.py:73`
+- Mutante proposto: retirar `_dia_apos_desligamento` de `PORTA_NOMES`, reproduzindo o `NameError` na chamada da porta. `app/ponto/tests/test_cadastro_futuro_c5.py:73`, `app/ponto/portas/celula.py:353`
+- Suite e morte do mutante [nao verificado]. [nao verificado]
+
+### Diff
+
+```diff
+ PORTA_NOMES = {'regenerar_celulas_vinculo', 'reverter_regeneracao_dia', 'desfazer_julgamento_da_futura',
+-               '_valor_da_trilha', 'salvar_e_emitir', 'emitir_evento_celula', '_emitir_eventos_das_folgas_reescritas'}
++               '_valor_da_trilha', 'salvar_e_emitir', 'emitir_evento_celula', '_emitir_eventos_das_folgas_reescritas',
++               '_dia_apos_desligamento'}
+```
 
 ## 19/12 19:53 · sessao fa1865740f46 · - · - · origem=Ronald (tmux)
 
@@ -1859,59 +1894,4 @@ if v != c
 
 Nenhuma alteração de arquivo executada.
 
-## 19/12 19:21 · sessao 8beb1c149f0b · - · - · origem=Ronald (tmux)
-
-**Lote e célula — achado.** O serviço central ainda pode anunciar ponto gravado para uma resposta de escolha, cuja materialização é explicitamente sem batida. `app/chamados/services/materializacao.py:1865-1884`, `app/chamados/services/validacao.py:912-913`.
-
-- **Lote da Central:** `validar_lote_classe_a` conta a validação pela decisão persistida, mas infere a ausência de gravação pelo tipo do aviso. Uma gravação acompanhada de aviso sobre irmãs pode ser classificada como não gravada. A tela mostra os IDs sem o motivo de `nao_gravados`. `app/chamados/services/validacao.py:1208-1226`, `app/chamados/services/acoes_disputa.py:66-72`, `app/templates/chamados/partials/_lote_preview.html:6-10`.
-- **Copiloto:** o JSON entrega `nao_gravados`, mas o JS ignora o campo e pode dizer “Todos entraram”. O chat IA mostra contagens, omitindo os motivos individuais. `app/chamados/views_cobrar.py:279-285`, `app/templates/core/_copiloto.html:248-258`, `app/core/views_ia.py:191-207`.
-- **Validação inline:** conta sucessos pelo tipo, ignora erro/info e recolhe avisos. Num resultado misto, a tela omite todos os avisos quando houve algum sucesso. Se nenhum sucesso, mostra apenas o primeiro. `app/chamados/views_cobrar.py:204-232`, `app/templates/chamados/partials/_lista_chamados.html:150-172`.
-- **Resolver dia:** barra competência trancada previamente e competência entregue. Chama o serviço com `somente_pergunta=True`, devolvendo `ok` e erros concatenados ou `msg`. A view conserva esse texto; não traduz a recusa como o fio, não inclui avisos das irmãs e herda o sucesso falso da origem. `app/ponto/services/veredito_celula.py:249-315`, `app/ponto/views.py:3550-3553`, `app/core/respostas.py:151-170`.
-
-**Desenho:** produzir o recibo de gravação na unidade materializadora, preservá-lo até `validar_pergunta` e consumir o resultado por pergunta nas agregações. Separar erro da pergunta e das irmãs, mantendo o motivo retornado. Adaptar os templates citados. Não inferir pela coluna `materializada_em`, pois já existe abertura explícita para escolha sem batida e colisão terminal. `app/chamados/services/materializacao.py:1865-1884,1890-1933`, `app/chamados/services/validacao.py:865-913`.
-
-**Testes/mutantes propostos:** misto sucesso/recusa por competência/irmã travada, assertindo a Batida por pergunta e aviso apresentado. Mata o mutante `tipo == sucesso` como prova de batida, descarte de motivos, erro da irmã atribuído à principal e fallback “gravou”. Ampliar os testes existentes `app/chamados/tests/test_e4c_f5_voltaD_portas.py:351-375`, `app/chamados/tests/test_fila_validar_lote.py:155-163`, `app/ponto/tests/test_resolver_f1a.py:464-489`. Execução [nao verificado].
-
-**Dependência:** não usar a testemunha `estado_aplicacao_pergunta` para provar a gravação, pois ela ainda declara aplicada pelo carimbo, classe da obra ROTULO-APLICADA-SEM-BATIDA. A mudança de critério de competência pertence à COMPETENCIA-PAGA-UM-JUIZ. O recibo da operação pode conservar as autoridades existentes. `app/chamados/services/materializacao.py:948-972`, `app/docs/BACKLOG.md:2520,2546`, `app/chamados/services/validacao.py:214-240`.
-
-**Medição:** vigia existente `vigiar_carimbo_sem_registro`, que conta pelo juiz do lastro as perguntas validadas de hora/data_hora sem registro correto. `app/chamados/services/vigia_carimbo.py:68-84,113-145`, `app/chamados/management/commands/vigiar_carimbo_sem_registro.py:10-15,59-71`. Número atual [nao verificado].
-
-**Leis:** L-002, L-007, L-011, L-060, L-061, L-092, L-130. `app/docs/LEIS.md:60,65,69,96,97,127,153`. Pergunta de lei nova identificada nesta fatia: 0 [nao verificado quanto às demais portas].
-
-**Trechos iniciais**
-
-`app/chamados/services/validacao.py:1216-1226`
-
-```python
-if DecisaoPergunta.composta(perg).validada_em:
-    validadas += 1
-    if resultado.get('tipo') != 'sucesso':
-        nao_gravados.append(
-            {'ref': ref,
-             'motivo': resultado.get('msg') or 'Ponto nao gravado.'})
-else:
-    recusados.append({'ref': ref,
-                      'motivo': resultado.get('msg') or 'Nao validada.'})
-return {'validadas': validadas, 'recusados': recusados,
-        'nao_gravados': nao_gravados, 'erros': []}
-```
-
-`app/ponto/services/veredito_celula.py:310-315`
-
-```python
-resultado = validar_pergunta(
-    p.pk, request.user, request=request, disputa=p.disputa, somente_pergunta=True,
-    confirmar_implausivel=request.POST.get('confirmar_implausivel') == '1',
-    sem_reabrir=p.disputa.fechada_em is not None,
-)
-return resultado['ok'], ' '.join(resultado['erros']) or resultado['msg']
-```
-
-`app/chamados/services/validacao.py:912-913`
-
-```python
-return {'ok': True, 'estado': 'validada',
-        'msg': 'Pergunta validada e ponto gravado no espelho.', 'erros': [], 'irmas': irmas}
-```
-
-_5227 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5228 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
