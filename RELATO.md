@@ -788,6 +788,11 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 23:20 DESPACHO ESCADA-PELA-COTA-1312-1825: mutante curado (construtor_c7) -> Codex construtor, na fila de vaga
 - 23:21 colhido BO-ROTULO-TERCEIRO-VOCABULARIO construtor_f4j/r.rc (23:20 rc=0): ruff verde nos .py da obra; commit 5a59eb805. Volta no ar e, verde, abre verificador e inteira.
 - 23:21 colhido PREVISTO-ZERADO-SEM-GUARDA construtor_c16/r.rc (23:21 rc=0): so os dois invalidadores e o selo, escopo do aval; o achado e a corrida que o aval mandou ao BACKLOG. Commit bcdc39bc9; volta e recorte (RED e 9 mutantes) no ar.
+- 23:22 colhido UI-SETAS-CLASSE entrada_mes/r.rc (23:21 rc=0): defeito provado por leitura (folha/views.py:100-105): de Todas as empresas, a Folha abre no mes civil. Sem empresa nao ha previa nem TXT.
+- 23:22 DECIDIDO PELA LEI ENTRADA-DE-OBRA-1112-1620: UI-SETAS-CLASSE nao abre obra nova; vira aviso ao DP (conferir mes e ano depois de escolher a empresa, antes do TXT) | contestavel. Alcance [nao verificado]: access-core.log nao guarda os parametros da URL. Reabre com caso real; a cura caberia em _seletores_folha, sem base.html.
+- 23:22 colhido ESCADA-PELA-COTA-1312-1825 selo_c6/r.rc (23:22 rc=0): tres selos verdes, mas com o mutante do B12 caindo por NameError; nao certifica, vale o selo da c7.
+- 23:24 colhido LIMPEZA-3-ORIGEM-1212-2010 verif_s6/r.rc (23:23 rc=0): delta e diff inteiro verdes; bloqueia 1 formal, a decisao do LACO nao trazia QUANTO AFETA (LACO-MEDE-IMPACTO-1712-1530).
+- 23:24 LACO LIMPEZA-3-ORIGEM-1212-2010, QUANTO AFETA: 0 colabs e 0 minutos por competencia; o diff 4ea9994d6..085cdd1ec tem 4 arquivos (skill, selo, dois .ref) e nenhum em app/. Abaixo do limite, a saida do corte e reduzir, que e a decisao aplicada na s6. B1 fechado | contestavel.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
