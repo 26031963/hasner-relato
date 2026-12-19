@@ -1,7 +1,246 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:13** · publicado em **19/12/2026 13:12** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:16** · publicado em **19/12/2026 13:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:16 · sessao 13e23cc9473a · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | bloqueia 2 | fila 0 | proximo: f19 corrigir alimentacao do esmeril e certificar os seis REDs | onde: app/ponto/services/esmeril_espelho.py:206, app/ponto/tests/test_s3_leitor_nao_chama_motor.py:146
+
+## 1. Classificação dos seis vermelhos
+
+Há uma regressão de produção manifestada em dois testes, duas montagens insuficientes, um gabarito envelhecido e uma regressão no instrumento de censo. Os dois bloqueios identificados são a perda do A6 e a cegueira do censo obrigatório. A certificação dos seis continua exigida pelo PRINCÍPIO. `CLAUDE.md:162-174`. [nao verificado]
+
+| Vermelho | Sítio do diff causador | Classificação |
+|---|---|---|
+| Comercial mensal, limite480 | `app/ponto/juiz_batida.py:1270,864-880` | Montagem |
+| Migração com falta da pausa | `app/ponto/services/cartorio.py:1704` | Montagem, com confirmação pendente |
+| A6 noturno e controle diurno | `app/ponto/services/esmeril_espelho.py:197,206,210` | Regressão de produção |
+| A6 três dias com período repetido | `app/ponto/services/esmeril_espelho.py:197,206,210` | Mesma regressão |
+| Par de 361 segundos | `app/ponto/calculador/regras.py:294-297` | Gabarito envelhecido pela aplicação do O73 |
+| S3 lista só encolhe | `app/ponto/services/esmeril_espelho.py:210` | Censo desatualizado |
+
+A suíte integral fornecida comprova os seis vermelhos. A comparação independente com a main permanece [nao verificado]. [nao verificado]
+
+## 2. Comercial mensal — montagem insuficiente
+
+`test_comercial_mensal_com_saida_no_marco_mantem_limite_de_480`.
+
+### Caminho da entrada
+
+A fixture fornece:
+
+- Cadastro 19–07, pausa fixa 00–01, previsto660.
+- Batidas E19:50/S00/E01/S07.
+- Colaborador representado por `SimpleNamespace(empresa=empresa)`, sem `pk`.
+- Memos de previsto660 e intervalo descontado60.
+
+`app/ponto/tests/test_ramo2b_motor_reds.py:33-65,82-86`.
+
+O mensal entrega o vínculo ao contexto financeiro do juiz. A decisão conservada agora chama `_base_financeira_main`, que recebe os dois memos positivos, recupera `vinculo.colaborador` e pergunta a `intervalo_declarado_do_dia`. Como falta alimentação de células, a consulta tenta acessar `colab.pk`. A pilha fornecida termina precisamente nesse acesso. `app/ponto/motor_calculo_v2.py:2988-3003`, `app/ponto/juiz_batida.py:857-880,1270`, `app/escala/utils.py:2302,2377`.
+
+### Conta que o RED deve preservar
+
+| Grandeza | Conta | Resultado |
+|---|---|---:|
+| Trabalho anterior à pausa | 19:50–00:00 | 250 min |
+| Trabalho posterior | 01:00–07:00 | 360 min |
+| Trabalhado | 250 + 360 | 610 min |
+| HE histórica | 610 − 480 | 130 min |
+| Banco semanal da fixture | (610 − 130 − 2640) / 60 | −36 h |
+
+O limite480 é uma característica histórica expressamente cobrada pelo teste. O ramo mensal mantém essa referência quando os marcos cruzam a meia-noite. `app/ponto/tests/test_ramo2b_motor_reds.py:88-91`, `app/ponto/motor_calculo_v2.py:3699-3700,3852-3880,3922-3928`.
+
+A alteração de duração sem janela não fundamenta mudança nesse gabarito de pausa fixa. `app/escala/utils.py:2389-2403`, `app/docs/CORTES.md:719`.
+
+**Alcance:** as portas de produção encontradas entregam colaboradores e vínculos ORM, com identificadores. A falta de `pk` desta pilha pertence à montagem sintética. `app/escala/models.py:1007-1013`, `app/ponto/services/fechamento.py:413-418,1065-1067`, `app/ponto/services/espelho.py:1242-1243`.
+
+**Cura:** completar a alimentação cadastral da fixture, seguindo o modelo já utilizado pelo RED RAMO2 c2l, preservando a execução sem banco e as asserções610/130/−36. `app/ponto/tests/test_ramo2b_c2l_red_motor.py:17-46`.
+
+## 3. Migração — o destino continua devendo acusar a pausa
+
+`test_MORDE_destino_com_falta_da_pausa_veta_a_migracao`.
+
+### Regra e conta
+
+A fixture cria turno 19–07 com intervalo por duração de 60 minutos e `intervalo_indenizavel=False`. Inicialmente possui E19/S00/E01/S07. O teste elimina as duas batidas internas e pede rejulgamento forçado do destino. `app/chamados/tests/test_plantio_noturno_mais1.py:48-56`, `app/escala/models.py:107-109,241-259`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:52-65,136-150`.
+
+Pela L-031, L-032 e pelo corte INTERVALO-TURNO-CURTO:
+
+- Presença entre as pontas = 720 minutos.
+- Desconto cadastrado = 60 minutos.
+- Previsto e trabalhado financeiros = 660 minutos.
+- Indenização por intervalo = zero.
+- Permanecem duas faltas de marcação, `intervalo_saida` e `intervalo_volta`, ambas sem hora nominal.
+
+`app/docs/LEIS.md:79,82`, `app/docs/CORTES.md:719`, `app/ponto/juiz_batida.py:262-273,315-338`.
+
+**A recusa da migração segue devida.** A concordância da resposta19:00 com a luz de entrada exige também que o veredito do destino seja coerente. `app/chamados/juizes.py:1513-1572`, `app/docs/PROMPTS.md:1442,1445`.
+
+### Onde a montagem perde o furo
+
+O ponto causal identificado por leitura é a nova consulta `_competencia_entregue(data)` antes da publicação dos marcos escalares. `app/ponto/services/cartorio.py:1704-1712`.
+
+1. A fixture herda `TestCase` e abre uma `PerguntaDisputa`, adquirindo a trava do colaborador.
+2. Essa trava permanece registrada até o commit. [nao verificado]
+3. A publicação escalar exige a trava da entrega da empresa.
+4. Com a ordem invertida, o cartório desfaz o savepoint e adia o julgamento para depois do atomic.
+
+`app/chamados/tests/test_plantio_noturno_mais1.py:39,62-68`, `app/chamados/models.py:3501`, `app/chamados/services/trava_do_colaborador.py:32-84`, `app/ponto/services/cartorio.py:1409-1414,2463-2477,2518-2519,2549-2554`.
+
+A consequência reconstruída é que a ata completa anterior permanece disponível. O comando lê o destino por `pergunta_viva`, encontra a resposta19:00 concordante e conta zero carimbos derrubáveis. O anexo confirma `migradas=3`, `descarimbaria=0` e `modo=APLICADO`. `app/chamados/juizes.py:1572,1634`, `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:250-275,477-501`.
+
+A ata efetivamente lida e a execução do callback permanecem [nao verificado]. A f19 precisa confirmar essa cadeia antes de considerar o caso fechado.
+
+### Alcance e cura
+
+A ordem Empresa → Colaborador é obrigatória, inclusive nos atos que protegem competências entregues. O adiamento possui selo específico. `app/folha/export.py:583-603`, `app/ponto/tests/test_cartorio_adiamento.py:47-71`.
+
+A montagem deve adquirir a trava da empresa antes de abrir as perguntas. Após excluir S00/E01, deve exigir os dois marcos escalares, o `FURO_PARCIAL` e a vitalidade da pergunta no destino. Em seguida, conservar as cobranças `PAREI`, rollback, foto intacta e ausência de arquivo de reversão. `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:136-150`.
+
+O comando existe como ato de migração de acervo. Ocorrência equivalente em produção e movimento financeiro efetivo [nao verificado]. `app/config/crons.py:895-899`.
+
+## 4. Esmeril — os dois A6 perderam a testemunha financeira
+
+### Primeiro RED
+
+| Controle | Trabalhado | Previsto | HE |
+|---|---:|---:|---:|
+| Diurno 08–13, cadastro08–12 | 300 | 240 | 60 |
+| Noturno E00:30/S05:30, cadastro23–03 | 300 | 240 | 60 |
+
+O teste exige três ocorrências nos dias de turno 03, 05 e 07/08. A testemunha direta do motor recebe HE60 nos três períodos. A falha ocorre somente ao cobrar a assinatura noturna. `app/ponto/tests/test_esmeril_espelho.py:89-90,154-168`.
+
+### Segundo RED
+
+O primeiro dia contém dois períodos. Os demais contêm um cada.
+
+| Dia do turno | Conta histórica testemunhada |
+|---|---|
+| 03/08 | 420 − 360 = 60 e 180 − 120 = 60 |
+| 05/08 | 180 − 120 = 60 |
+| 07/08 | 180 − 120 = 60 |
+
+São quatro períodos, porém **três dias distintos**. O detector deve listar exatamente esses três dias. `app/ponto/tests/test_esmeril_espelho.py:184-204`.
+
+### Sítio que perde a ocorrência
+
+O esmeril carrega células apenas de 03 a 07/08 e inclui nas batidas a madrugada de 08/08. A obra entrega esse mapa interior como alimentação completa ao motor da fatia. `app/ponto/services/esmeril_espelho.py:122,188-210`.
+
+A célula de 08/08 existe nas duas fixtures, expressamente para alimentar aquela madrugada. `app/ponto/tests/test_esmeril_espelho.py:104-114`.
+
+O contrato da alimentação determina que chave ausente significa célula inexistente. Assim, a última madrugada pode receber previsto zero, perdendo os 60 minutos de HE que entram na assinatura. `app/escala/models.py:1226-1229,1252-1257`, `app/ponto/motor_calculo_v2.py:1436-1462,2192-2204`.
+
+O A6 agrupa HE em classes de dez minutos, por **dia do turno**, e exige três dias distintos. Perdida a terceira ocorrência, a chave `A6` desaparece. `app/ponto/services/esmeril_espelho.py:215-237`.
+
+A violação do contrato de alimentação é concreta. O valor intermediário efetivamente produzido pela fatia, eventual alteração do pareamento ou exceção absorvida pelo `except` permanecem [nao verificado]. `app/ponto/services/esmeril_espelho.py:211-212`, `app/ponto/motor_calculo_v2.py:666-676`.
+
+### Quem passou a responder [nao verificado]
+
+`apurar_por_fatia` passou a escolher as vigências, chamar o motor de cada fatia e compor os períodos. O esmeril fornece o motor e sua alimentação. `app/ponto/services/esmeril_espelho.py:203-210`, `app/ponto/services/fechamento.py:167-218,413-430`.
+
+A migração para a apuração por vigência corresponde à questão registrada para o esmeril em `app/docs/PROMPTS.md:30`.
+
+### Alcance de produção e bloqueio
+
+As próprias fixtures usam colaboradores, vínculos, células e batidas persistidos, passando pela função real `assinaturas_do_colab`. A classe de entrada é alcançável pela API individual e pelo cron que lavra o retrato da frota. `app/ponto/tests/test_esmeril_espelho.py:91-134`, `app/api/views_mensageria.py:1825`, `app/config/crons.py:694`.
+
+O A6 deixa de detectar uma recorrência de HE. O efeito direto está no retrato e nas listas administrativas. Movimento de rubrica financeira gravada decorrente desse vermelho [nao verificado]. `app/ponto/services/esmeril_espelho.py:386-435`, `app/ponto/services/pautas_do_esmeril.py:57`.
+
+**Bloqueia o pouso** como regressão introduzida pela obra em uma porta de produção. `CLAUDE.md:162-167`. [nao verificado]
+
+## 5. S3 — o censo perdeu uma chamada transitiva
+
+O motor continua sendo chamado por meio de `apurar_por_fatia`. Contudo, a constante `CHAMADAS` reconhece somente quatro nomes e omite essa porta. Por isso o censo encontra `esmeril_espelho.py` na lista de exceções, sem encontrar a chamada correspondente. `app/ponto/services/esmeril_espelho.py:210`, `app/ponto/services/fechamento.py:413`, `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:146,175-182,270-277`.
+
+A linha do censo a atualizar é **`app/ponto/tests/test_s3_leitor_nao_chama_motor.py:113`**. Ela deve registrar a utilização transitiva do motor para A1/A6. O reconhecimento da chamada precisa alcançar `apurar_por_fatia`, na linha146.
+
+O detector A6 mantém sua finalidade escrita. Os dois vermelhos demonstram que a nova alimentação comprometeu sua capacidade de exercê-la. `app/ponto/services/esmeril_espelho.py:20,229-237`.
+
+**Bloqueia a certificação**, pois o censo é obrigatório no rito de mão única. `CLAUDE.md:159-174`.
+
+## 6. Par relâmpago — 361 segundos e antecipada devida
+
+`test_MORDE_par_ACIMA_do_teto_nao_desarma_o_dia`.
+
+A entrada possui dois pares com marcos comuns 10–22 e sem intervalo posicional. `app/ponto/tests/test_par_relampago_nao_se_julga.py:81-88`.
+
+| Par | Saída | Antecipada individual |
+|---|---|---:|
+| 09:40:17–13:01:28 | 13:01:28 | 538,53 min |
+| 22:01:45–22:07:46 | 22:07:46 | 0 min |
+
+O segundo par dura **6 min 1 s = 361 s**. O teto temporal continua permitindo o julgamento, pois 361 supera 360. `app/ponto/motor_calculo_v2.py:1284-1295`.
+
+Pela L-093, o teto aritmético seria:
+
+**720 − (181,61 + 19,71) = 518,68 minutos.**
+
+`app/docs/LEIS.md:113`, `app/ponto/motor_calculo_v2.py:1367-1377`.
+
+Entretanto, o **O73** determina que, sem os quatro marcos posicionais, somente as pontas externas do dia são julgadas. A saída13:01:28 é interna. A última saída22:07:46 ocorre depois do marco22h. A antecipada devida é, portanto, **zero**. `app/docs/RELATO-ARQUIVO.md:7124`, `app/ponto/tests/test_o73_volta_do_intervalo.py:11-17,116-122`.
+
+O ponto exato que elimina os 538,53 minutos é `MotorBase._corrigir_pontas_sem_marcos_intervalo`, agora chamado também pelo calculador. `app/ponto/calculador/regras.py:294-297`, `app/ponto/motor_calculo_v2.py:1170-1183`.
+
+### RED que realmente morde os 360 segundos
+
+Manter a geometria original como controle O73 de antecipada zero. Para testar a fronteira temporal, utilizar como segundo par:
+
+| Entrada | Saída | Duração | Antecipada devida |
+|---|---|---:|---:|
+| 21:34:00 | 21:40:00 | 360 s | 0 |
+| 21:33:59 | 21:40:00 | 361 s | 20 min |
+
+No segundo caso, o teto é aproximadamente `720 − (181,61 + 19,71 + 361/60) = 512,66`. A antecipada externa de20 minutos cabe integralmente nesse teto. `app/ponto/motor_calculo_v2.py:1170-1183,1284-1295,1354-1378`.
+
+A mesma revisão deve recuperar o poder de detecção dos controles de 8 segundos e par invertido, que também podem passar com a antecipada eliminada pelo O73. `app/ponto/tests/test_par_relampago_nao_se_julga.py:49-58,92-98`.
+
+Execução das novas geometrias [nao verificado].
+
+## 7. Censo dos demais consumidores
+
+| Sítio | Outros leitores e escritores pertinentes |
+|---|---|
+| Referência financeira conservada | Motor escreve a decisão em `app/ponto/motor_calculo_v2.py:2291` e a lê no teto, intra e HE em `:1354,2130,2195,3874`. Oráculo em `app/ponto/calculador/alimentacao.py:620-621`, `app/ponto/calculador/regras.py:868-898`. Releitura em `app/ponto/calculador/periodo.py:637-641,882-885`. |
+| Publicação da falta escalar | Juiz em `app/ponto/juiz_batida.py:805-816`. Cartório em `app/ponto/services/cartorio.py:1701-1712,2167,2219,2250-2256,2347`. Emissão em `app/ponto/management/commands/detectar_ausencias.py:562-569,722-724,789,802`. |
+| Leitura da falta escalar | `app/chamados/juizes.py:570,1027-1029,2101-2105`, `app/chamados/services/disputa_emissao.py:830-832,980-990`, `app/ponto/services/lastro.py:200-205`, `app/folha/export.py:1335`. |
+| Trava da entrega | `app/folha/export.py:583-662`, `app/chamados/services/trava_do_colaborador.py:32-84`, `app/ponto/services/cartorio.py:1055-1087,2463-2477`, `app/ponto/signals.py:97-114,174-176`. |
+| Fixture compartilhada da migração | `app/chamados/tests/test_e1_v15c2_descarimbo_efeito.py:24,31`, `app/chamados/tests/test_e1_v13d_exportada_fora.py:37,202`, `app/chamados/tests/test_e1_v15e_contrato_de_saida.py:45,340`, `app/chamados/tests/test_e1_v15g.py:32,99`. |
+| Apuração por fatia | Fechamento em `app/ponto/services/fechamento.py:991`, espelho em `app/ponto/services/espelho.py:1224`. |
+| Assinaturas do esmeril | Frota e retrato individual em `app/ponto/services/esmeril_espelho.py:253,288,379-435`. Pautas em `app/ponto/services/pautas_do_esmeril.py:57`. Escala certa consulta `so_escala=True` em `app/escala/services/escala_certa.py:42`, ramo que retorna antes da apuração financeira em `app/ponto/services/esmeril_espelho.py:128`. |
+| Pontualidade O73 | Escritor compartilhado em `app/ponto/motor_calculo_v2.py:1170,3308`. Oráculo em `app/ponto/calculador/regras.py:297,988-992`. Releitura em `app/ponto/calculador/periodo.py:477,843-848`. Lavratura em `app/ponto/services/fechamento.py:1508-1545`. |
+
+## 8. F19 — lista fechada de seis arquivos
+
+| Arquivo | Mudança autorizável | RED |
+|---|---|---|
+| `app/ponto/tests/test_ramo2b_motor_reds.py:33-65,82-91` | Completar identidade e alimentação cadastral da fixture comercial. | T610, HE130, banco−36. |
+| `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:136-150` | Preparar trava da empresa antes da primeira trava do colaborador. Certificar a ata escalar antes de migrar. | Dois marcos escalares, destino acusatório, `PAREI`, rollback integral. |
+| `app/ponto/services/esmeril_espelho.py:122,197-210` | Carregar células pelo carregador existente com `janela_com_pad`, alimentar motor e fatias com vínculos e células completos. Preservar o recorte interior das assinaturas. | Última madrugada mantém sua testemunha financeira. |
+| `app/ponto/tests/test_esmeril_espelho.py:119-204` | Capturar o resultado da porta real por fatia e cobrar seus períodos e HE antes de verificar a assinatura. | HE60 nos três dias, duplicata conta uma vez, controle de dois dias sem A6. |
+| `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:113,146,246-274` | Atualizar a descrição do esmeril e reconhecer `apurar_por_fatia`, inclusive por apelido. | Censo reconhece a chamada transitiva e conserva sua exceção justificada. |
+| `app/ponto/tests/test_par_relampago_nao_se_julga.py:49-98` | Preservar controle O73 e introduzir geometrias que exercitem efetivamente o teto temporal. | 360s → antecipada0. 361s → antecipada20. |
+
+O carregador e a extensão de janela já existem em `app/escala/alimentacao.py:54-78,165-188` e `app/ponto/turnos.py:1848-1861`.
+
+### Mutantes independentes
+
+| Sítio | Mutante que deve morrer |
+|---|---|
+| Fixture comercial | Restaurar colaborador sem identidade em `app/ponto/tests/test_ramo2b_motor_reds.py:48`. |
+| Fixture da migração | Retirar a aquisição antecipada da trava da empresa. A precondição de ata escalar precisa falhar. `app/ponto/services/cartorio.py:1704`. |
+| Alimentação do motor do esmeril | Restaurar o mapa truncado ao fim da janela. `app/ponto/services/esmeril_espelho.py:206`. |
+| Recorte das assinaturas | Incluir células do pad na contagem interior. `app/ponto/services/esmeril_espelho.py:122`. |
+| Censo | Omitir `apurar_por_fatia` de `CHAMADAS`. `app/ponto/tests/test_s3_leitor_nao_chama_motor.py:146`. |
+| Limiar relâmpago | Ampliar o teto de 360 para 361 segundos. `app/ponto/motor_calculo_v2.py:1291`. |
+| Guarda temporal | Eliminar o veto do par ínfimo. `app/ponto/motor_calculo_v2.py:1294`. |
+| O73 | Retirar sua chamada compartilhada do calculador. `app/ponto/calculador/regras.py:297`. |
+
+**Pronto da f19:** seis REDs certificados, mutantes mortos individualmente, censo verde, suíte integral verde e conferência da sombra exigida pelo rito de mão única. `CLAUDE.md:162-174`. [nao verificado]
+
+O plantão permanece na decisão D6 do brief fornecido, fora desta lista de seis arquivos. Sua resolução [nao verificado].
+
+Nenhum arquivo foi criado, editado ou apagado. A análise foi exclusivamente por leitura. Execução das curas, mutantes e certificação do pouso [nao verificado]. [nao verificado]
 
 ## 19/12 13:13 · sessao de0fa6e1d126 · - · - · origem=Ronald (tmux)
 
@@ -1581,451 +1820,4 @@ A catraca deve perder `decisao_intervalo`, e o caso sintético de duas chamadas 
 
 **Pendentes de certificação:** RED-CERTO, morte dos mutantes, recortes de 90 e 180 testes da base, suíte inteira, DIFF sombra e APROVA-DIFF do opus [nao verificado]. [nao verificado]
 
-## 19/12 12:08 · sessao 9f03b5ef2261 · ABONO-LE-O-CATALOGO · leitura · origem=Code
-
-RESUMO: verde | proximo: executar a sonda em role de leitura e conferir o acervo | onde: app/ponto/turnos.py:2922
-
-```python
-# ABONO-LE-O-CATALOGO — sonda da seção 6 do x_1.
-# Executar via manage.py shell no tenant do acervo, com role de leitura.
-# Seleção do tenant de referência: bin/sonda_frota.sh:45.
-# Consultas ORM e agregação em memória.
-
-from collections import Counter, defaultdict
-from datetime import timedelta
-from functools import lru_cache
-from types import SimpleNamespace
-
-from django.db import connection, transaction
-from django.utils import timezone
-
-from colaboradores.models import Empresa
-from escala.models import CelulaDia
-from folha.export import competencia_entregue
-from folha.models import ExportacaoDominio, anotar_vigencia
-from ponto.catalogo.ausencias import ABONA, DESCONTA, SUPRIME
-from ponto.janelas import janela_atual, janela_fechamento
-from ponto.models import Ausencia, FechamentoMensal, TipoAusencia
-from ponto.services.cartorio import REGRA_VERSOES, versao_para
-from ponto.turnos import cobre_parte_do_dia, dias_da_ausencia
-
-
-# Horizonte da v6 previsto no anexo x_1, seção 2.
-# Nesta cópia, a v5 tem exatamente esse horizonte.
-# app/ponto/services/cartorio.py:161-164,284-303
-HORIZONTE_V6 = "2026-11"
-
-EFEITOS_VALIDOS = {ABONA, DESCONTA, SUPRIME}
-ESTADOS = tuple(dict(Ausencia.STATUS_CHOICES)) + ("outros",)
-UM_DIA = timedelta(days=1)
-
-
-def medidas(linhas):
-    return (
-        f"ausencias={len({r[0] for r in linhas})} "
-        f"colaboradores={len({r[1] for r in linhas})}"
-    )
-
-
-def detalhar(linhas):
-    por_estado = defaultdict(list)
-    por_tipo = defaultdict(list)
-    por_tipo_estado = defaultdict(list)
-
-    for linha in linhas:
-        _, _, tipo, estado, _ = linha
-        por_estado[estado].append(linha)
-        por_tipo[tipo].append(linha)
-        por_tipo_estado[tipo, estado].append(linha)
-
-    for estado in ESTADOS:
-        print(f"  estado={estado} {medidas(por_estado[estado])}")
-
-    for tipo in sorted(por_tipo):
-        print(f"  tipo={tipo!r} {medidas(por_tipo[tipo])}")
-        for estado in ESTADOS:
-            print(
-                f"    estado={estado} "
-                f"{medidas(por_tipo_estado[tipo, estado])}"
-            )
-
-
-def imprimir_quadros(escopo, competencias, empresas_por_comp):
-    print(f"\nQUADROS A/B/C/UNIAO — {escopo}")
-    print("Universo: ausencias de todos os estados com dia ocupado na janela.")
-    print("A: codigo ausente do cadastro ativo.")
-    print("B: SUPRIME ativo e cobertura efetivamente parcial.")
-    print("C: efeito fora das tres escolhas, incluindo efeito ausente.")
-    print("UNIAO: ausencia distinta que pertence a A, B ou C.")
-
-    for comp in sorted(competencias):
-        universo = competencias[comp]
-
-        print(
-            f"\ncompetencia={comp} "
-            f"empresas={empresas_por_comp[comp]} "
-            f"total_lido_na_competencia={len(universo)} "
-            f"{medidas(universo)}"
-        )
-
-        for quadro in ("A", "B", "C", "UNIAO"):
-            if quadro == "UNIAO":
-                selecionadas = [r for r in universo if r[4]]
-            else:
-                selecionadas = [r for r in universo if quadro in r[4]]
-
-            print(f"quadro={quadro} {medidas(selecionadas)}")
-            detalhar(selecionadas)
-
-            if quadro == "C":
-                com_cadastro = [
-                    r for r in selecionadas if "A" not in r[4]
-                ]
-                print(f"  C_com_cadastro_ativo {medidas(com_cadastro)}")
-
-
-def sondar():
-    declaracoes = dict(REGRA_VERSOES)
-
-    if declaracoes.get(6) == HORIZONTE_V6:
-        limiar_versao = 6
-    elif (
-        declaracoes.get(5) == HORIZONTE_V6
-        and max(declaracoes, default=0) == 5
-    ):
-        # A autoridade real da v5 identifica o mesmo alcance temporal
-        # da v6 proposta, pela igualdade dos horizontes.
-        limiar_versao = 5
-    else:
-        raise RuntimeError("Declaracao de horizontes diferente da conferida.")
-
-    # app/colaboradores/models.py:40-46
-    empresas = {
-        e.pk: e
-        for e in Empresa.objects.order_by().only(
-            "pk", "dia_inicio_competencia"
-        )
-    }
-
-    # app/ponto/models.py:576-613
-    tipos = list(
-        TipoAusencia.objects.order_by().values_list(
-            "codigo", "efeito", "parcial", "ativo"
-        )
-    )
-
-    ativos = {
-        codigo: (efeito, parcial)
-        for codigo, efeito, parcial, ativo in tipos
-        if ativo
-    }
-
-    parciais = {
-        codigo
-        for codigo, (_, parcial) in ativos.items()
-        if parcial
-    }
-
-    # app/ponto/models.py:748-760,814
-    ausencias = list(
-        Ausencia.objects.order_by().values_list(
-            "pk",
-            "colaborador_id",
-            "colaborador__empresa_id",
-            "tipo",
-            "data",
-            "data_fim",
-            "minutos",
-            "status",
-        )
-    )
-
-    # app/escala/models.py:1839-1843
-    # app/colaboradores/models.py:321
-    celulas = list(
-        CelulaDia.objects.order_by().values_list(
-            "colaborador_id", "colaborador__empresa_id", "data"
-        )
-    )
-
-    # app/folha/models.py:120-137,192-226
-    exportacoes = list(
-        ExportacaoDominio.objects.order_by().only(
-            "pk", "empresa_id", "mes", "ano", "invalidada_em"
-        )
-    )
-
-    exportacoes_por_tripla = defaultdict(list)
-    for registro in anotar_vigencia(exportacoes):
-        chave = (registro.empresa_id, registro.mes, registro.ano)
-        exportacoes_por_tripla[chave].append(registro)
-
-    # Fechamentos existentes também delimitam o acervo observado.
-    # O status do fechamento não participa do juiz de entrega.
-    # app/ponto/models.py:403-415; app/folha/export.py:668-706
-    fechamentos = set(
-        FechamentoMensal.objects.order_by().values_list(
-            "colaborador__empresa_id", "mes", "ano"
-        ).distinct()
-    )
-
-    # Recorte finito por empresa, incluindo a competência corrente,
-    # datas de ausências, células, exportações e fechamentos existentes.
-    # Necessário porque dias_da_ausencia aceita fim indeterminado.
-    # app/ponto/turnos.py:2922-2936
-    hoje = timezone.localdate()
-    limites = {eid: [hoje, hoje] for eid in empresas}
-
-    def incluir_data(eid, data):
-        if data is not None:
-            limites[eid][0] = min(limites[eid][0], data)
-            limites[eid][1] = max(limites[eid][1], data)
-
-    for _, _, eid, _, data, data_fim, _, _ in ausencias:
-        incluir_data(eid, data)
-        incluir_data(eid, data_fim)
-
-    for _, eid, data in celulas:
-        incluir_data(eid, data)
-
-    for eid, mes, ano in set(exportacoes_por_tripla) | fechamentos:
-        ini, fim = janela_fechamento(mes, ano, empresas[eid])
-        incluir_data(eid, ini)
-        incluir_data(eid, fim)
-
-    # Índices exclusivamente internos.
-    @lru_cache(maxsize=None)
-    def tripla_do_dia(eid, data):
-        _, fim = janela_atual(data, empresas[eid])
-        return eid, fim.month, fim.year
-
-    def competencia(chave):
-        _, mes, ano = chave
-        return f"{ano:04d}-{mes:02d}"
-
-    quadros = {
-        "SEM_TXT_VIGENTE": defaultdict(list),
-        "ENTREGUE_ALCANCADA_V6": defaultdict(list),
-    }
-    empresas_por_comp = {
-        escopo: Counter() for escopo in quadros
-    }
-    janelas_por_empresa = defaultdict(list)
-    entregues_v6 = set()
-    total_janelas = 0
-    total_entregues = 0
-
-    # app/ponto/janelas.py:66-76
-    # app/folha/export.py:668-706
-    # app/ponto/services/cartorio.py:284-303
-    for eid, empresa in empresas.items():
-        primeira_data, ultima_data = limites[eid]
-        inicio, _ = janela_atual(primeira_data, empresa)
-
-        while inicio <= ultima_data:
-            chave = tripla_do_dia(eid, inicio)
-            _, mes, ano = chave
-            ini, fim = janela_fechamento(mes, ano, empresa)
-            comp = competencia(chave)
-            total_janelas += 1
-
-            entregue = competencia_entregue(
-                eid,
-                mes,
-                ano,
-                exportacoes=exportacoes_por_tripla.get(chave, ()),
-            )
-
-            escopo = None
-
-            if entregue:
-                total_entregues += 1
-                versao = versao_para(fim, empresa)
-                if versao is not None and versao >= limiar_versao:
-                    entregues_v6.add(chave)
-                    escopo = "ENTREGUE_ALCANCADA_V6"
-            else:
-                escopo = "SEM_TXT_VIGENTE"
-
-            if escopo is not None:
-                # Materializa também competências com zero ocorrências.
-                quadros[escopo][comp]
-                empresas_por_comp[escopo][comp] += 1
-                janelas_por_empresa[eid].append(
-                    (escopo, comp, ini, fim)
-                )
-
-            if fim >= ultima_data:
-                break
-
-            inicio = fim + UM_DIA
-
-    tipos_utilizados = Counter()
-
-    for pk, colab, eid, tipo, data, data_fim, minutos, status in ausencias:
-        tipos_utilizados[tipo] += 1
-
-        efeito, _ = ativos.get(tipo, (None, False))
-        marcas = set()
-
-        if tipo not in ativos:
-            marcas.add("A")
-
-        ausencia = SimpleNamespace(
-            tipo=tipo,
-            data=data,
-            data_fim=data_fim,
-            minutos=minutos,
-        )
-
-        # app/ponto/turnos.py:2673-2690
-        if efeito == SUPRIME and cobre_parte_do_dia(
-            ausencia, parciais=parciais
-        ):
-            marcas.add("B")
-
-        if efeito not in EFEITOS_VALIDOS:
-            marcas.add("C")
-
-        estado = status if status in ESTADOS else "outros"
-
-        for escopo, comp, ini, fim in janelas_por_empresa[eid]:
-            # Poda de candidatos por limites explícitos.
-            if data > fim:
-                continue
-            if data_fim is not None and data_fim < ini:
-                continue
-
-            # Autoridade da ocupação, inclusive ranges anteriores
-            # à competência e os legitimamente indeterminados.
-            # app/ponto/turnos.py:2922-2936
-            if dias_da_ausencia(tipo, data, data_fim, ini, fim):
-                quadros[escopo][comp].append(
-                    (pk, colab, tipo, estado, frozenset(marcas))
-                )
-
-    print("UNIVERSO GERAL — ACERVO LIDO")
-    print(f"empresas_lidas={len(empresas)}")
-    print(f"ausencias_lidas={len(ausencias)}")
-    print(f"colaboradores_com_ausencia={len({r[1] for r in ausencias})}")
-    print(f"tipos_lidos={len(tipos)} tipos_ativos={len(ativos)}")
-    print(f"celulas_lidas={len(celulas)}")
-    print(f"exportacoes_lidas={len(exportacoes)}")
-    print(f"triplas_de_fechamento_lidas={len(fechamentos)}")
-    print(f"janelas_empresa_competencia={total_janelas}")
-    print(f"janelas_entregues={total_entregues}")
-
-    todas_janelas = sorted(
-        competencia(tripla_do_dia(eid, data))
-        for eid, datas in limites.items()
-        for data in datas
-    )
-    if todas_janelas:
-        print(
-            f"primeira_competencia={todas_janelas[0]} "
-            f"ultima_competencia={todas_janelas[-1]}"
-        )
-
-    print("Recorte: acervo representado e competencia corrente.")
-    print("Ausencias sem fim: medidas ate o limite do acervo da empresa.")
-
-    imprimir_quadros(
-        "SEM_TXT_VIGENTE",
-        quadros["SEM_TXT_VIGENTE"],
-        empresas_por_comp["SEM_TXT_VIGENTE"],
-    )
-
-    # Quadro adicional de tipos, independentemente de referências.
-    # app/ponto/models.py:576-613
-    suprime_parcial = sorted(
-        codigo
-        for codigo, (efeito, parcial) in ativos.items()
-        if efeito == SUPRIME and parcial
-    )
-
-    print("\nQUADRO D — TIPOS ATIVOS SUPRIME COM FLAG PARCIAL")
-    print(
-        f"universo_tipos_lidos={len(tipos)} "
-        f"universo_tipos_ativos={len(ativos)} "
-        f"tipos_encontrados={len(suprime_parcial)}"
-    )
-
-    for codigo in suprime_parcial:
-        print(
-            f"tipo={codigo!r} "
-            f"ausencias_vinculadas_no_acervo={tipos_utilizados[codigo]}"
-        )
-
-    # Quadro E: todas as células das janelas entregues alcançadas.
-    celulas_por_comp = Counter()
-    colabs_por_comp = defaultdict(set)
-    empresas_entregues_por_comp = Counter(
-        competencia(chave) for chave in entregues_v6
-    )
-
-    for colab, eid, data in celulas:
-        chave = tripla_do_dia(eid, data)
-        if chave in entregues_v6:
-            comp = competencia(chave)
-            celulas_por_comp[comp] += 1
-            colabs_por_comp[comp].add(colab)
-
-    print("\nQUADRO E — COMPETENCIAS ENTREGUES ALCANCADAS PELA V6")
-    print(
-        f"horizonte={HORIZONTE_V6} "
-        f"versao_consultada={limiar_versao} "
-        f"universo_celulas_lidas={len(celulas)} "
-        f"universo_janelas_entregues={total_entregues} "
-        f"janelas_entregues_alcancadas={len(entregues_v6)} "
-        f"competencias_alcancadas={len(empresas_entregues_por_comp)}"
-    )
-
-    for comp in sorted(empresas_entregues_por_comp):
-        print(
-            f"competencia={comp} "
-            f"empresas_entregues={empresas_entregues_por_comp[comp]} "
-            f"celulas={celulas_por_comp[comp]} "
-            f"colaboradores={len(colabs_por_comp[comp])}"
-        )
-
-    # Acervo inválido nas entregues alcançadas, necessário para
-    # avaliar a condição de liberação da seção 6.
-    imprimir_quadros(
-        "ENTREGUE_ALCANCADA_V6",
-        quadros["ENTREGUE_ALCANCADA_V6"],
-        empresas_por_comp["ENTREGUE_ALCANCADA_V6"],
-    )
-
-
-# Transação PostgreSQL somente leitura, com fotografia consistente.
-# A role de leitura deve estar configurada na conexão do shell.
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute(
-            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-        )
-    sondar()
-```
-
-### Assinaturas conferidas
-
-| Autoridade | Assinatura | Onde |
-|---|---|---|
-| Ocupação | `dias_da_ausencia(tipo, data, data_fim, ini, fim)` | `app/ponto/turnos.py:2922-2936` |
-| Parcialidade efetiva | `cobre_parte_do_dia(a, parciais=None)` | `app/ponto/turnos.py:2673-2690` |
-| Janela | `janela_fechamento(mes, ano, empresa=None)` | `app/ponto/janelas.py:66-69` |
-| Entrega | `competencia_entregue(empresa_id, mes, ano, registro=False, *, exportacoes=None)` | `app/folha/export.py:668-706` |
-| Versão | `versao_para(data, empresa=None)` | `app/ponto/services/cartorio.py:284-303` |
-| Janela da data | `janela_atual(data, empresa=None)` | `app/ponto/janelas.py:72-75` |
-| Vigência em lote | `anotar_vigencia(regs)` | `app/folha/models.py:203-226` |
-
-**Decisões de recorte**
-
-- A v6 projetada tem o mesmo horizonte da v5 existente. A sonda verifica essa igualdade antes de consultar a autoridade real. `app/ponto/services/cartorio.py:161-164,284-303`.
-- C inclui efeito ausente. O subtotal `C_com_cadastro_ativo` permite identificar separadamente os efeitos inválidos efetivamente cadastrados. `app/ponto/catalogo/ausencias.py:294-295`.
-- Os quatro estados cadastrados aparecem separadamente, inclusive `aguardando_documento`. `app/ponto/models.py:706-709`.
-- Ausências indeterminadas são medidas até o limite finito do acervo observado. A autoridade conserva sua consulta ao catálogo vivo com cache. `app/ponto/turnos.py:2922-2936`, `app/ponto/catalogo/ausencias.py:257-281`.
-
-**[nao verificado]** Execução da sonda, role efetiva, resultados de produção, competências futuras além do recorte e quantidade efetivamente relavrada. A identidade Git independente também não pôde ser conferida na cópia fornecida.
-
-_5018 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5019 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
