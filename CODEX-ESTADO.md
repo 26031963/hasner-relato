@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 22:15** · publicado em **18/12/2026 22:16** (UTC-3)
+> Ultima resposta processada: **18/12/2026 22:17** · publicado em **18/12/2026 22:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 22:17 · sessao ac762237fb7c · - · - · origem=Ronald (tmux)
+
+## Testes e próximos REDs [nao verificado]
+
+- `test_x2_pertenca_dos_pares_seguintes_pela_porta`: corrigir os três casos de vão de 30 min para a jornada iniciada em D, inclusive no juiz e no financeiro. Preservar identidade dos pares, durações individuais de 870 e 180 min e controle D+2. Fundamento: L-085 e herança de 6 h. (`app/ponto/tests/test_teto_vira_aviso.py:471-514`, `app/docs/PROMPTS.md:3401`, `app/docs/LEIS.md:119`).
+- Os quatro métodos N9 mantêm a exigência de zero HE nova sem decisão, conforme o PRONTO do aval x_3. Mantido o fechamento dos pares, exigem cura financeira no motor.
+
+| Teste | HE50/HE100 previstas pelo motor | HE50/HE100 exigidas | [nao verificado]
+|---|---:|---:|
+| Janela desligada (:643) | 120/168 | 0/0 |
+| Janela sem vigência (:656) | 120/168 | 0/0 |
+| Saída desligada (:668) | 48/0 | 0/0 |
+| Janela afastada pela L-084 (:677) | 120/708 | 0/0 |
+
+Referências: `app/ponto/tests/test_teto_vira_aviso.py:643-707`, anexo x_6. Execução individual [nao verificado].
+
+A dobra devida continua com controle de 432 min. (`app/ponto/tests/test_teto_vira_aviso.py:588-595`).
+
+**Casos para os mutantes**
+
+- `r_sem_l084`: escala 21:30–05:42, E às 13:00 de D, S às 10:00 de D+1. Distâncias de 510 e 258 min, vão de 1.260 contra teto ordinário de 732. Ambas as pontas afastadas pela L-084. Exigir fecho ordinário em D, C9 vazio e nenhuma declaração de excesso. (`app/ponto/turnos.py:334-347,1243-1252,1442-1457`).
+- `sem_excesso`, se remove a condição da linha 1456: véspera 23:00–11:00, civil 04:00–06:00, E 00:00/S 06:30. Vão de 390 excede teto civil de 360, cabe no teto efetivo de 960. A recuperação O68b pode tornar o mutante indistinguível no resultado final. Acrescentar ao controle existente uma testemunha que exija o carimbo civil SEPARADO na entrada de O68b, com recuperação final na véspera e C9 vazio. (`app/ponto/tests/test_teto_vira_aviso.py:141-157`, `app/ponto/turnos.py:1455-1466,1069-1088,1515-1518`).
+
+Diff literal dos dois mutantes e certificação da morte [nao verificado].
+
+## 18/12 22:17 · sessao 67d8668d165f · - · - · origem=Ronald (tmux)
+
+- **Dia 16/10, pela pertença da jornada:** a autorização de 17/10 não se transfere. A janela deve consultar o mesmo dia que recebe o pagamento. (`app/ponto/motor_calculo_v2.py:1039-1055,1714-1737,1827-1838`; `app/docs/LEIS.md:117,119`).
+- **Rubricas esperadas no dia 16:** 1.767 min trabalhados, 891,428571 min noturnos legais, HE50, HE100, respectivas noturnas, dobra e intrajornada indenizada zeradas. O segundo par contribui com 1.287 min trabalhados e 480 min noturnos, integralmente após o marco de saída de 17/10 às 05:00. A cauda não gera intra indenizada sem autorização. (`app/ponto/motor_calculo_v2.py:1928-1948,3054-3099`; `app/ponto/calculador/regras.py:850-868`; valores do anexo x_2).
+- **Atenção à cura:** deslocar o dia do juiz sozinho afastaria a janela pela L-084 do par no HEAD, pois ambas as pontas do segundo par ficariam distantes. Pela L-084 do dia inteiro, a primeira entrada está somente 4,622 min distante e apenas a última saída está longe. A lei não autoriza afastar a janela nesse caso. (`app/docs/LEIS.md:118`; `app/ponto/motor_calculo_v2.py:1743-1785,2186-2203`).
+- A recusa sistêmica de 5 min deve ser revista se a pendência viva ultrapassar o limite cadastrado, mantendo a trilha. Os 747 min pagos indevidamente não representam automaticamente o valor da pendência. O limite de decisão, a pendência rejulgada e o resultado financeiro executado estão [nao verificado]. (`app/docs/PROMPTS.md:1226,1228`; `app/ponto/portas/he.py:461-520`).
+- O corte da entrada antecipada em obra própria pode acrescentar 4,622 min trabalhados conforme a classe aplicável, totalizando 1.771,622 min; aplicação ao caso [nao verificado]. (`app/docs/CORTES.md:704,715`).
+
+## 18/12 22:17 · sessao c379b75ff3db · - · - · origem=Ronald (tmux)
+
+**16/10 é o dia da jornada.** O vão real de 180 minutos satisfaz a regra de continuidade de 6 h, vinculada à L-085. O corte de 11 h do V3 foi substituído pelo V6, reafirmado após encerramento da PAR. A regra posterior de evidência de fim da jornada usa o vão instantâneo e exige autoridade única. (`LEIS.md:119`, `PROMPTS.md:2829,2852,3494,3497`, `CORTES.md:710`).
+
+O juiz atual usa o dia civil quando a entrada ocorre depois do marco final da véspera. Aqui, 08:00 supera 05:00. O motor, corretamente quanto à pertença deste par, herda 16/10. A autorização de 17/10 não autoriza esse trabalho. (`turnos.py:293-317`, `motor_calculo_v2.py:2663-2693`).
+
+A solução estrutural deve corrigir a autoridade do dia, reaproveitando a autoridade de vão prevista no QUATRO-B, e impedir pagamento de HE recusada. O `!` antigo do vão exige valor igual e pertence à VAO-DA-JORNADA-JUIZ. O `!` condicionado das linhas 2663–2690 continua ineficaz. (`PROMPTS.md:3497,3609,3787`, `BACKLOG.md:2397,2538`).
+
+Limitar o fecho com aviso para esconder a herança contrariaria o alcance pela classe e o teto convertido em aviso. Reproduzir o predicado do motor em `turnos.py` criaria uma segunda autoridade. A lista ao DP é cabível para diferenças e dados, mas insuficiente para divergência estrutural. (`CORTES.md:710,714`, `LEIS.md:124,146,156`, `PROMPTS.md:3497`).
+
+Os outros 18 já apresentam concordância de dia e HE zero segundo o anexo x_1. O impacto de uma cura geral ou filtro por vão sobre seus predecessores e os 10.019 dias sem leitura do motor está [nao verificado].
 
 ## 18/12 22:15 · sessao cd1d67e1783c · UI-SETAS-CLASSE · verificador · origem=Code
 
@@ -2017,175 +2062,4 @@ Fontes — `CLAUDE.md:11-25,39-45`; `app/docs/LEIS.md:80-86,117,159`; `app/ponto
 
 [truncado em 20000 de 25883 caracteres]
 
-## 18/12 21:48 · sessao 26140206359f · ESCADA-PELA-COTA-1312-1825 · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 5 | proximo: curar rearme concorrente, falhas de desarme, selos e regra vigente | onde: bin/disjuntor.py:2932
-
-## 1. Conferência dos bloqueios de c2
-
-| Bloqueio | Veredito c3 |
-|---|---|
-| B1 — Rearme | Curado na sequência serial. Agent e Stop removem `b4_para` quando observam o desarme. Restam os problemas B6 e B7 abaixo. `bin/disjuntor.py:2932`, `:2940`, `:2967` |
-| B2 — Aviso divergente | Curado no caminho normal. As duas portas recebem a medida da própria decisão e o Stop avisa quando ela é ilegível. Resta a exceção descrita em B7. `bin/disjuntor.py:2922`, `:2941`, `:2966` |
-| B3 — Mutante de igualdade | Curado. Ambas as portas são cobradas a 99%, sem a palavra. O mutante `>=` → `==` encontra essas cobranças. `bin/tests/test_disjuntor.sh:735`, `:2396` |
-| B4 — Selo consumindo disparo real | Curado com os arquivos estáveis. O hook recebe raiz temporária e o alarme consulta a trilha original. Resta a deficiência de certificação B9. `bin/tests/test_hook_stop_vivo.sh:47`, `:59`, `:78` |
-| B5 — Regra vigente contraditória | **Continua bloqueando.** A lei operacional ainda declara escada exclusivamente pela palavra. `.claude/skills/paradas-e-avais/SKILL.md:14` |
-
-**B5 não pode ficar para depois.** O texto integra a lei vigente da casa e contradiz diretamente o novo comportamento autorizado. `CLAUDE.md:312`, `app/docs/PROMPTS.md:3895`. Destino pelo PRINCÍPIO 7b, `CLAUDE.md:163`.
-
-**F1 e F3 podem ficar para a fila.** O AST incompleto é deficiência estrutural anterior, e o produtor normal exclui booleanos antes de gravar a cota. `bin/tests/test_disjuntor.sh:889`, `bin/statusline_cota.py:28`, `CLAUDE.md:166`, `:168`.
-
-## 2. Bloqueios restantes
-
-### B6 — Desarme atrasado apaga disparo posterior
-
-A condição `se` está corretamente dentro da trava. A observação da cota, entretanto, ocorre antes de adquiri-la. O desarme apaga qualquer `b4_para` encontrado. `bin/disjuntor.py:399`, `:2932`, `:2937`, `:2963`.
-
-Intercalação possível pelas portas reais:
-
-1. Agent lê 97% e demora a adquirir a trava. `bin/disjuntor.py:2937`
-2. A status line grava 98%. `bin/statusline_cota.py:54`
-3. Stop adquire a trava e grava novo disparo. `bin/disjuntor.py:2976`
-4. Agent retoma e apaga esse disparo posterior à sua leitura. `bin/disjuntor.py:2932`
-5. O próximo Stop volta a emitir o primeiro `siga`, podendo exigir outro handoff. `bin/disjuntor.py:2974`, `:2978`, `:2981`
-
-A trava preserva escritas de outros campos, mas permite essa inversão temporal da transição B4. A ocorrência real dessa intercalação [nao verificado].
-
-**Destino: bloqueia.** Regressão concorrente introduzida pelo desarme no Agent. `CLAUDE.md:163`, `:173`.
-
-### B7 — Desarme que falha conserva a autorização antiga
-
-Se `_com_estado` falhar ao gravar, registra FALHA e devolve o resultado da transição em memória. `_b4_desarma` descarta esse resultado e o Agent passa. `bin/disjuntor.py:407`, `:414`, `:419`, `:2932`, `:2941`.
-
-Estado errado alcançável:
-
-- Disparo anterior atendido com handoff e `PAREI`.
-- Cota cai para 97%. A remoção de `b4_para` falha na gravação.
-- Agent passa. A cota retorna a 98%.
-- Stop encontra o disparo conservado e aceita o handoff anterior. `bin/disjuntor.py:2940`, `:2978`
-
-Há também perda do AVISO de ilegibilidade no Agent se a trava estiver ocupada ou o estado estiver ilegível. A exceção ocorre antes do aviso e alcança o caminho de falha aberta do PreToolUse. `bin/disjuntor.py:389`, `:396`, `:2940`, `:4507`.
-
-**Destino: bloqueia.** A cura introduziu dependência de uma transição persistida sem conferir seu sucesso. `CLAUDE.md:163`.
-
-### B8 — Selo aceita desarme incorreto diante de cota ilegível
-
-Mutante sobrevivente por inspeção em `bin/disjuntor.py:2940`:
-
-```python
-if medida is not None:
-    _b4_desarma(raiz)
-```
-
-O caso de rearme cobra somente a queda para 97%. Os casos de cota ilegível começam depois de o disparo já ter sido removido. `bin/tests/test_disjuntor.sh:707`, `:715`, `:746`, `:755`.
-
-Esse mutante conserva `b4_para` quando o Agent observa cota ilegível, permite outro Agent e posteriormente aceita o handoff antigo. O AST também admite essa alteração. `bin/tests/test_disjuntor.sh:890`, `:897`.
-
-A preservação de estado alheio também é cobrada apenas quando `b4_para` está ausente. Uma remoção que apagasse todo o estado quando ele estivesse presente escaparia dessa testemunha. `bin/tests/test_disjuntor.sh:768`, `:775`.
-
-**Destino: bloqueia.** Falta mordida na transição central da cura. `CLAUDE.md:164`, `:173`. Sobrevivência por execução [nao verificado].
-
-### B9 — A cópia temporária do selo pode passar sem provar a execução
-
-O selo descarta o stderr e aceita stdout vazio independentemente do RC do hook. `bin/tests/test_hook_stop_vivo.sh:59`, `:60`, `:70`.
-
-Mutante sobrevivente por inspeção em `bin/tests/test_hook_stop_vivo.sh:49`:
-
-```bash
-HOOK="$_tmp/bin/inexistente.py"
-```
-
-Na fase de base ausente, o Python falharia, o selo declararia silêncio e a testemunha encontraria a base viva ainda ausente. O caso passaria pela verificação de isolamento. `bin/tests/test_disjuntor.sh:841`, `:843`.
-
-Além disso, essa segunda fase confere exclusivamente a ausência da base. Uma regressão que redirecionasse o hook à raiz viva somente nessa modalidade escaparia da comparação dos logs, feita na primeira fase. `bin/tests/test_disjuntor.sh:835`, `:843`.
-
-**Destino: bloqueia.** A nova modalidade de execução precisa provar que o hook realmente decidiu e preservou a raiz viva. `CLAUDE.md:164`, `:173`.
-
-## 3. Saldo da queda invisível
-
-**Fila.** A queda e o retorno entre duas observações podem conservar o disparo. A autoridade concedida é a cota lida pelas portas existentes, enquanto a status line permanece escritora da medida. Nesse intervalo, nenhuma porta B4 observou o desarme. `bin/disjuntor.py:2913`, `:2937`, `:2963`, `bin/statusline_cota.py:54`.
-
-B6 e B7 são distintos desse saldo porque envolvem queda efetivamente observada e transição perdida ou malsucedida. `bin/disjuntor.py:2932`, `:2940`, `:414`. A deficiência fora do marco observado segue o destino do saldo. `CLAUDE.md:168`.
-
-## 4. Estado, concorrência e censo
-
-| Objeto | Resultado da conferência |
-|---|---|
-| `_com_estado` | Condição conferida após leitura e validação do estado, sob `flock`. Retorno antecipado fecha o descritor pelo `finally`. Preserva inode e bytes quando não há disparo. `bin/disjuntor.py:384`, `:399`, `:421` |
-| `escada` | Um único predicado, palavra prioritária e limiar inclusivo. `bin/disjuntor.py:2917`, `:2925` |
-| `b4_decide` | Porta Agent existente em `_pretool`. `bin/disjuntor.py:4421` |
-| `b4_stop` | Porta Stop existente, com raiz explícita. `bin/hook_stop_fila1.py:1700` |
-| `ler_cota` | Continua delegando à mesma leitura e validação de `ler_cota_e_reset`. `bin/disjuntor.py:2820`, `:2838` |
-| `cota.json` | Escritor único conserva gravação atômica. Arquivo segue excluído como prova de ESPERANDO. `bin/statusline_cota.py:54`, `bin/hook_stop_fila1.py:800` |
-| ESTADO | Continua consumindo a medida numérica pelo leitor existente. `bin/disjuntor.py:4625`, `bin/gerar_estado.py:279` |
-
-O censo não revelou segundo juiz ou segundo escritor de cota. O desarme utiliza o escritor existente do estado. `bin/disjuntor.py:2922`, `:2932`, `:407`.
-
-## 5. Saída da sessão
-
-No caminho serial, o par `PAREI: ! COTA` e handoff posterior ao disparo libera. O primeiro `siga` transforma-se em lembrete se o par faltar. A guarda DIFF/apply permanece. `bin/disjuntor.py:2972`, `:2978`, `:2981`, `bin/hook_stop_fila1.py:1876`.
-
-A concorrência de B6 pode repetir o primeiro `siga` e invalidar handoffs sucessivos. O estado é compartilhado pela raiz e contém apenas `desde`. `bin/disjuntor.py:141`, `:2976`, `.claude/settings.json:9`, `:68`.
-
-Uma cota de 99% antiga permanece válida até seu reset ou substituição, inclusive após troca de login. Isso decorre do contrato existente de validade da medida. `bin/statusline_cota.py:8`, `:11`, `bin/disjuntor.py:2827`. Frequência e duração desse estado em sessões reais [nao verificado].
-
-## 6. Selo e isolamento
-
-As novas testemunhas cobram rearme serial pelas duas portas, preservação do estado sem disparo, leitura única, aviso do Stop, precisão de 97,9% e isolamento inicial. Os respectivos mutantes estão declarados. `bin/tests/test_disjuntor.sh:740`, `:760`, `:781`, `:809`, `:817`, `:823`, `:2396`.
-
-Os casos B4 usam cota de prova e raiz temporária. R15 também recebeu raiz explícita, vazia. `bin/tests/test_disjuntor.sh:57`, `:124`, `:619`, `bin/tests/test_orcamento_contexto.sh:798`.
-
-O selo irmão, em sua configuração normal, consulta settings, HEAD e trilha da raiz viva. O hook de prova recebe outra raiz. A criação da base fica isolada quando sua ausência é constatada antes da chamada. Resta uma janela entre a verificação de existência e a leitura do checador caso a base desapareça nesse intervalo. `bin/tests/test_hook_stop_vivo.sh:21`, `:47`, `:59`, `:78`, `bin/relato_afirma_com_prova.py:94`, `:101`. Produtor dessa remoção concorrente [nao verificado].
-
-## 7. Fila
-
-| Achado | Estado errado ou saldo | Destino |
-|---|---|---|
-| F1 | Leitor indireto em auxiliar fora do conjunto `DECISAO` escapa do AST. `bin/tests/test_disjuntor.sh:890` | Fila |
-| F2 | AVISO de 97,9% corrigido, mas ESTADO e status line ainda mostram 98% arredondados. `bin/disjuntor.py:2949`, `:4862`, `bin/statusline_cota.py:62` | Fila |
-| F3 | Booleano gravado externamente pode ser aceito como 1%. O produtor normal o rejeita. `bin/disjuntor.py:2827`, `bin/statusline_cota.py:28` | Fila |
-| F4 | Queda e retorno sem observação intermediária pelas portas. `bin/disjuntor.py:2937`, `:2963` | Fila |
-| F5 | Selo principal, quando chamado diretamente sem proteção contra bytecode, pode gerar cache Python na árvore julgada. `bin/tests/test_disjuntor.sh:124`, `:127`, `:2305` | Fila, deficiência preexistente |
-
-Classificação dos cinco saldos pelo `CLAUDE.md:166`, `:168`.
-
-## 8. Portão do pouso [nao verificado]
-
-O BACKLOG mantém a dependência da PETREA-CODEX-1212-0945. A autorização técnica existe no wrapper da cópia. O pouso do pré-requisito na main [nao verificado]. `app/docs/BACKLOG.md:3367`, `bin/codex_pergunta.sh:355`.
-
-Continuam obrigatórios selo integral verde, opus final e APROVA-DIFF da candidata. `CLAUDE.md:172`, `:301`. Resultados de execução declarados em x_4 [nao verificado]. [nao verificado]
-
-**Veredito: devolver ao construtor pelos cinco bloqueios.** `CLAUDE.md:163`, `:164`.
-
-Inspeção exclusivamente estática, sem executar selos ou modificar arquivos.
-
-## 18/12 21:45 · sessao 7bf6d47000be · - · - · origem=Ronald (tmux)
-
-**Exemplos condicionados a uma jornada ordinária 12x36, com cadastro de 60 minutos, sem feriado, cauda ou ajuste individual.** São resultados deduzidos do código, sem execução.
-
-| Cadastro e batidas | T | I | N relógio | HE |
-|---|---:|---:|---:|---:|
-| L084, 07–19, E14 S02 | 720 | 60 | 240 | 0 |
-| L084, 13–01, E17 S05 | 720 | 60 | 420 | 0 |
-| Dia curto, fixa 12–13, E07 S11 | 240 | 0 | 0 | 0 |
-| Dia curto, duração 60, E07 S11 | 240 | 0 | 0 | 0 |
-| Uma ponta sem validação, E07 S12 S19 | 720 | 60 | 0 | 0 |
-
-Fontes: `app/ponto/motor_calculo_v2.py:90-123,1738-1762,1875-1878,1927-1929,2018-2055,3068-3093,3151-3165`; `app/docs/CORTES.md:449,708`; `app/docs/LEIS.md:80-82`.
-
-Para HE de outras famílias, aplicar os respectivos limites, feriados e CCT. O comercial usa 480 minutos no cálculo do par e recalcula por marcos no mês quando o turno não cruza a meia-noite (`motor_calculo_v2.py:3578-3590,3679-3718`).
-
-SDF explicitamente cadastrado, plantão ordinário diurno 07–19: B1 de 60 minutos resulta em T660/I0/N0, gozo reconhecido de 20 em T700/I0/N0. A HE segue as parcelas e condições da cláusula 25. O cadastro SDF com leitor ainda está pendente (`app/docs/LEIS.md:81,625`).
-
-O oráculo de produção precisa consumir a resposta financeira em `app/ponto/calculador/alimentacao.py:518-525,600-608` e `app/ponto/calculador/regras.py:823-830,849-871,925-953`. O caminho `periodo.py:748-780` também recompõe T/I/N, mas as chamadas localizadas de `reler` são testes. O efeito no oráculo de produção permanece [nao verificado].
-
-Nenhum arquivo alterado.
-
-## 18/12 21:45 · sessao 40dfed7f4e39 · - · - · origem=Ronald (tmux)
-
-- **B1 `True`:** indeniza o devido integral se não houve gozo. T bruto é coerente com o núcleo existente e com o registro que reprova 720/60 → 660/0, mas a L-032 não explicita a relação entre trabalhado e base HE nesse caso. `app/docs/LEIS.md:79-82`; `app/docs/RELATO.md:1802`.
-- **SDF cadastrado:** I=0, com ou sem batida. A regra não exige valor específico da flag nem determina T próprio. `app/docs/LEIS.md:81`.
-- **Uma ponta:** sem resposta ou recusada, conserva indenização do suprimido. Validada, torna-se registro do intervalo e retira a indenização. O desconto de T depende do gozo apurável registrado. `app/docs/CORTES.md:449`; `app/docs/LEIS.md:80,82`; `app/docs/PROMPTS.md:3718`.
-- O resumo antigo do B1 diverge da regra posterior expressamente registrada, que manda observar a flag no intervalo totalmente não batido. `app/docs/BACKLOG.md:2903`; `app/docs/RELATO.md:260`; `app/docs/PROMPTS.md:3715`.
-
-_4571 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4574 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
