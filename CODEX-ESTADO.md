@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 05:06** · publicado em **19/12/2026 05:07** (UTC-3)
+> Ultima resposta processada: **19/12/2026 05:09** · publicado em **19/12/2026 05:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 05:09 · sessao b738a14bc663 · - · - · origem=Ronald (tmux)
+
+- **V3-ALIMENTACAO-VAZIA — CURADA no caso original sem pares.** A validação exige procedência para dias com rubricas ou contribuições não nulas de períodos, e continua recusando rubricas sem dono. O teste de ausência de pares exige as duas linhas de ajuste, motor e oráculo. A recusa quando há antecipação sem rubrica permanece testada. `app/ponto/services/dia_pago.py:285-338`, `app/ponto/tests/test_feriado_um_juiz.py:597-606`, `:531-540`. A leitura pode medir os colaboradores cujo `rubricas_por_dia` retorna vazio e a ausência do ajuste oráculo persistido, sem atribuir causalidade histórica. `app/ponto/calculador/alimentacao.py:416`, `:522-544`, `app/ponto/models.py:317`.
+
+- **NOTURNO-A-ACHADOS-OPUS-V10B — cura parcial.** A marcação visual agora lê o recorte publicado pelo motor, com teste do cenário da cauda noturna trabalhada. `app/ponto/janela_he.py:203-231`, `:234-310`, `app/colaboradores/tests/test_relogio_riscado_calendario.py:127-163`. A janela ainda pode ler o dia cru do juiz ou a data civil, enquanto o dia publicado pela apuração considera herança e virada. Medir por fatia as diferenças entre `motor._dia_do_turno_do_par(p.entrada)` e `resultado.dia_da_jornada[id(p)]`, o retorno sem juiz, diferenças do predicado `_feriado_dobra_no_dia` entre as datas e coincidências dos recortes com dias acusados. `app/ponto/motor_calculo_v2.py:1039-1054`, `:2663-2695`, `:2744-2748`, `:1797-1809`. O impacto financeiro histórico permanece [nao verificado].
+
+- **PARTIDO-HE-NOTURNA-SAIDA-BRUTA — SIM, permanece aberta.** O período partido calcula trabalho entre pontas efetivas, enquanto o split usa a saída bruta quando o campo da base é ausente. Medir na mesma apuração, nos eventos reais de `_aplicar_he_noturna`, o split de `he_noturna` com a saída bruta e com a efetiva, mantendo extras, intervalos e prorrogação. Agrupar diferenças por dia de jornada e colaborador. `app/ponto/motor_calculo_v2.py:3198-3209`, `:1127-1147`, `:3445`, `:430-471`. O caso de teste mantém a cauda do Partido recortada. `app/ponto/tests/test_ramo2b_turno_que_cruza.py:141-152`.
+
+Backlog atual em `app/docs/BACKLOG.md:2079`, `:2137`, `:2139`. Nenhum resultado de execução da sonda em sombra verificado.
 
 ## 19/12 05:06 · sessao 24b66e5aa9fa · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -2466,178 +2476,4 @@ Proposta para a resposta de lei: percentual indefinido com motivo de afastamento
 
 Nenhum arquivo alterado. Execução da bateria, hash Git e impacto em produção **[nao verificado]**.
 
-## 19/12 04:07 · sessao efdf5734ad50 · REGISTRO-LIMPO · leitura · origem=Code
-
-RESUMO: achado 28 | proximo: ABONO-LE-O-CATALOGO | onde: app/ponto/services/dia_pago.py:430
-
-## 1. Peneira das dívidas
-
-**ABONO-LE-O-CATALOGO passa nas três perguntas da ENTRADA-DE-OBRA.** Existe erro de cálculo demonstrável, o alcance supera dez colaboradores por competência e a correção cabe na cadeia de alimentação existente. `app/docs/BACKLOG.md:2311`, `app/ponto/services/dia_pago.py:421-437`, `CLAUDE.md:233-238`.
-
-Convenções da tabela:
-
-- Números apresentados como **colabs/dias**, por competência de 2026, salvo janeiro de 2027.
-- `EE` representa o campo `exportada_errada` da sonda. `?` significa **[nao verificado]**.
-- `A*` indica competência aberta para efeitos de cálculo pelo corte de 17/12. `G*` indica setembro protegido por esse corte. O estado efetivo da exportação por empresa depende de `competencia_entregue`. `app/docs/CORTES.md:725`, `app/folha/export.py:668-707`.
-- As referências aos anexos contam a primeira linha `sonda_leitura` como linha 1. Os IDs foram conferidos diretamente no BACKLOG.
-
-| ID e BACKLOG | Medida por competência | Dinheiro / EE | Competência | Balde | Razão |
-|---|---|---|---|---|---|
-| APP-MENSAGENS-MSG-0 — `app/docs/BACKLOG.md:2693` | 11 e 12: 0/0 | ? | A* | FECHA POR ZERO | Zero divergência de cobrança no recorte. `x_2_medidas_d1.txt:3-4` |
-| ABSOLVIDA-PELA-FOLGA — `app/docs/BACKLOG.md:2725` | 07: 0/0 · 08: 11/13 · 09: 15/18 · 10: 14/14 · 11: 16/16 · 12: 2/2 | ? | 07–08 ? · 09 G* · 10–12 A* | OBRA | 63 dias reconhecíveis pelo turno. Outros 493 casos sem prova ficam fora dessa contagem. `x_2_medidas_d1.txt:5-10` |
-| REGULARIZAR-TRAVA-PELO-DIA — `app/docs/BACKLOG.md:2606` | 11 e 12: 0/0 | ? | A* | FECHA POR ZERO | Zero itens confirmados atingidos pela guarda atual. `x_2_medidas_d1.txt:11-12` |
-| FERIADO-NASCER-ACHADOS-V1 — `app/docs/BACKLOG.md:2239` | 11 e 12: 0/0 | ? | A* | FECHA POR ZERO | Exposição medida zerada. `x_2_medidas_d1.txt:13-14` |
-| DATA-EVENTO-CRU — `app/docs/BACKLOG.md:2708` | 11: 1/1 · 12: 0/0 | ? | A* | ADMIN | Caso isolado. A autoridade do dia do turno já existe. `x_2_medidas_d1.txt:15-16`, `app/chamados/juizes.py:346-350` |
-| O70 — `app/docs/BACKLOG.md:1553` | 08, 09, 11 e 12: 0/0 | ? | 08 ? · 09 G* · 11–12 A* | FECHA POR ZERO | Zero célula sem geradora com vínculo no recorte. `x_2_medidas_d1.txt:17-20` |
-| PAR-NAO-ADJACENTE — `app/docs/BACKLOG.md:1369` | 08: 13/14 · 09: 3/4 · 10: 3/4 · 11: 3/3 · 12: 0/0 | Dinheiro ? · EE não em 10–12 | 08 ? · 09 G* · 10–12 A* | OBRA | 25 papéis de par omitidos. A restrição por adjacência persiste. `x_3_medidas_d2.txt:3-24`, `app/escala/utils.py:476-485` |
-| ABONO-LE-O-CATALOGO — `app/docs/BACKLOG.md:2311` | 08: 14/149 · 09: 5/66 · 10: 17/273 · 11: 16/253 · 12: 16/243 | 676.495 min medidos · R$ ? · EE não em 10–12 | 08 ? · 09 G* · 10–12 A* | **OBRA** | Ausência que SUPRIME entra na derivação do abono. `x_3_medidas_d2.txt:4-25`, `app/ponto/services/dia_pago.py:430-431` |
-| BUG-8792 — `app/docs/BACKLOG.md:1402` | 08: 0/0 · 09: 5/8 · 10–12: 0/0 | FN/FP zero · EE não em 10–12 | 08 ? · 09 G* · 10–12 A* | ADMIN | Resíduo abaixo do piso. O leitor cru ainda existe. `x_3_medidas_d2.txt:5-26`, `app/folha/export.py:169-181` |
-| LASTRO-FILA-PREVERIF-C11 — `app/docs/BACKLOG.md:2832` | 09: 132/380 · 10: 100/246 · 11: 124/303 · 12: 93/148 | ? · EE não em 10–12 | 09 G* · 10–12 A* | OBRA | A medição alcança a mesma causa do LASTRO, fallback de faixa. Os demais achados C11 ainda carecem de medida própria. `x_3_medidas_d2.txt:6-23`, `app/ponto/precedencia.py:52-79` |
-| REGENERA-TOMA-CELULA-DE-OUTRO-VINCULO — `app/docs/BACKLOG.md:2235` | 09 e 10: 0/0 · 11: 2/54 · 12: 3/31 | ? · EE não em 10–12 | 09 G* · 10–12 A* | ADMIN | Exposição em até cinco colaboradores somados nas duas competências. `x_3_medidas_d2.txt:10-28`, `app/ponto/portas/celula.py:333-356` |
-| FERIADO-L097-FILA-OPUS-FINAL — `app/docs/BACKLOG.md:2702` | 10: 12/42 · 11: 5/6 · 12: 14/35 | FN/FP zero · EE não | A* | AVISO | A recusa sistêmica revogada é considerada intencionalmente pelo motor. `x_3_medidas_d2.txt:15-27`, `app/ponto/motor_calculo_v2.py:1584-1590` |
-| H12H06-B-FILA-OPUS — `app/docs/BACKLOG.md:2799` | 05, 06, 11, 12: 0/0 · 01/27: 69/2139 | ? · EE não | 05–06 ? · 11–12 A* · 01/27 ? | AVISO | A projeção futura é contemplada expressamente pelo código e pelo teste. `x_4_medidas_d3.txt:3-24`, `app/ponto/services/ausencia.py:181-208`, `app/ponto/tests/test_lote7_fato_de_ausencia_acorda_projecao.py:419-424` |
-| O67b — `app/docs/BACKLOG.md:1549` | 08: 3/4 · 09: 25/69 · 10: 17/34 · 11: 19/40 · 12: 20/50 | Abono zero nos casos medidos · EE não em 10–12 | 08 ? · 09 G* · 10–12 A* | AVISO | Item 9, rótulo de abonado em folga. O cálculo usa o previsto, que é zero nesse caso. `x_4_medidas_d3.txt:5-22`, `app/ponto/services/dia_pago.py:422-435`, `app/ponto/services/dia_decidido.py:526-555` |
-| VINCULO-DE-HOJE-FORA-DO-CENSO — `app/docs/BACKLOG.md:1941` | 09 e 10: 0/0, zero examinados · 11: 89/1626 · 12: 33/426 | ? · EE não | 09 G* · 10–12 A* | **OBRA** | O drawer exclui vínculos históricos válidos pela seleção do vínculo ativo. `x_4_medidas_d3.txt:7-23`, `app/colaboradores/services/drawer.py:28-30`, `:100-127` |
-| [nome]-PRECEDENCIA-FERIADO-EDITADA — `app/docs/BACKLOG.md:2193` | 11: 8/13 · 12: 2/2 | ? · EE não | A* | ADMIN | FP do filtro 6 em novembro e zero em dezembro. `x_4_medidas_d3.txt:10-17`, `app/ponto/precedencia.py:369-383` |
-| LASTRO-FAIXA-SEM-DEFAULT — `app/docs/BACKLOG.md:2254` | 11: 124/304 · 12: 93/148 | ? · EE não | A* | OBRA | 17 tipos ativos sem faixa, com fallback. Cura estrutural já pertencente ao LASTRO. `x_4_medidas_d3.txt:11-18`, `app/ponto/precedencia.py:52-79` |
-| FAIXA-NO-CADASTRO — `app/docs/BACKLOG.md:2830` | 11: 124/304 · 12: 93/148 | ? · EE não | A* | ADMIN | Mesma população da 2254. Cadastro absorvido pela causa existente, sem duplicar a medida. `x_4_medidas_d3.txt:12-19` |
-| TIPO-ATA-12-CHAVES-B — `app/docs/BACKLOG.md:2844` | 11: 517/7989 · 12: 518/7012 | ? · EE não | A* | FALTA MEDIR | Muito estoque sem instante explícito. O leitor consegue derivar o instante relativo aos marcos, faltando medir respostas efetivamente erradas. `x_4_medidas_d3.txt:13-20`, `app/ponto/juiz_batida.py:89-119` |
-| MODO-COMUM-PASSE-LIVRE-PELO-DIA — `app/docs/BACKLOG.md:2091` | 10: 0/0 · 11: 1/3 · 12: 1/10 | ? | A* | ADMIN | Resíduo pequeno. Os indeterminados carecem de prova adicional. `x_5_medidas_d4.txt:18-36`, `app/core/constants.py:13-18` |
-| REG-EXTERNA-FATO-DE-CHAO — `app/docs/BACKLOG.md:2135` | 05–07: 0/0 · 08: 2/2 · 09–12: 0/0 | ? · EE não em 08–12 | 05–08 ? · 09 G* · 10–12 A* | ADMIN | Dois casos para a porta existente e lista DP. `x_5_medidas_d4.txt:3-37`, `app/chamados/services/regularizacao_ext.py:67-73` |
-| E1-PREVISAO-24H — `app/docs/BACKLOG.md:2151` | 05–07: 0/0 · 08: 1/15 · 09: 1/6 · 10: 1/15 · 11: 1/16 · 12: 1/15 | ? · EE não em 08–12 | 05–08 ? · 09 G* · 10–12 A* | ADMIN | Validação no cadastro do tipo de escala. `x_5_medidas_d4.txt:4-38`, `app/escala/models.py:356-361` |
-| E1-INTERMITENTE-PAR-LONGO — `app/docs/BACKLOG.md:2155` | 10–12: 0/0 | ? | A* | FECHA POR ZERO | Zero par fechado fora da regra medida. `x_5_medidas_d4.txt:21-39` |
-| MESA-VALIDA-SEM-BATIDA — `app/docs/BACKLOG.md:2163` | 10: 38/88 · 11: 25/46 · 12: 5/5 | ? | A* | AVISO | O escritor atual exige prova da materialização e desfaz a tentativa recusada. Resta etiqueta enganosa no estoque. Dano do escritor atual [nao verificado]. `x_5_medidas_d4.txt:22-40`, `app/chamados/services/materializacao.py:2185-2206`, `:948-976` |
-| FDS-C6-ESC12-SAIDA-NA-PAUSA — `app/docs/BACKLOG.md:2358` | 10 e 11: 0/0 · 12: 1/1 | ? | A* | ADMIN | Um caso residual, no pareador ocupado. `x_5_medidas_d4.txt:23-41`, `app/ponto/turnos.py:1217-1237` |
-| INVENTARIO-CLASSES-SEM-OBRA-T2 — `app/docs/BACKLOG.md:2405` | 10: 13/30 · 11: 12/32 · 12: 18/45 | ? | A* | AVISO | AUS-03 é classificação de atestado em folga, com apuração pelos dias previstos. ESC-12 ADMIN. CMP-14 FALTA MEDIR. `x_5_medidas_d4.txt:24-42`, `app/docs/LEIS.md:185`, `app/ponto/motor_calculo_v2.py:2888-2915` |
-| E4D-CONTRATO-ATO-FUTURO — `app/docs/BACKLOG.md:2416` | 10–12: 0/0 | ? | A* | FECHA POR ZERO | Zero divergência da leitura da tarefa. `x_5_medidas_d4.txt:25-43` |
-| E4B-FILA-OPUS-C14 — `app/docs/BACKLOG.md:2596` | 05–09: 0/0 · 10: 1/1 · 11–12: 0/0 | ? · EE não em 08–12 | 05–08 ? · 09 G* · 10–12 A* | ADMIN | Uma âncora aberta e zero limbo sem exportada. `x_5_medidas_d4.txt:5-44`, `app/chamados/services/disputa_emissao.py:2124-2174` |
-
-Os demais IDs destinados a MEDIR em x_1, sem resultado em x_2 a x_5, permanecem **FALTA MEDIR**.
-
-## 2. Arquivos e cruzamento com as obras em voo
-
-Confirmei todos os caminhos ocupados fornecidos.
-
-| Raia | Caminhos confirmados |
-|---|---|
-| INTERVALO | `app/ponto/motor_calculo_v2.py:30`, `app/ponto/juiz_batida.py:75`, `app/ponto/calculador/nucleo.py:28`, `app/ponto/calculador/periodo.py:187`, `app/ponto/calculador/alimentacao.py:35`, `app/ponto/calculador/regras.py:39` |
-| MOTOR | `app/ponto/turnos.py:46` |
-| LASTRO | `app/ponto/precedencia.py:72`, `app/ponto/services/ausencia.py:59`, `app/ponto/services/vigia_ausencia.py:46` |
-| APP | `app/chamados/reconciliador.py:84`, `app/ponto/services/justificativa.py:16`, `app/ponto/views.py:44`, `app/api/views.py:17` |
-| BO-ROTULO | `app/ponto/services/esmeril_espelho.py:31` |
-| COMPETENCIA | `app/ponto/services/fechamento.py:57` |
-
-| Obra | Arquivos da cura | Cruzamento |
-|---|---|---|
-| ABONO-LE-O-CATALOGO | `escala/utils.py:1304-1345`, `ponto/services/cartorio.py:763-808`, `escala/services/leitor_celula.py:547-576`, `ponto/services/dia_pago.py:421-437`, `folha/export.py:1271-1290`, sob `app/` | Livre perante os caminhos ocupados informados. |
-| VINCULO-DE-HOJE-FORA-DO-CENSO | `app/colaboradores/services/drawer.py:100-127`, `app/colaboradores/tests/test_drawer_caracterizacao.py:63-86` | Livre na fatia medida do drawer. |
-| PAR-NAO-ADJACENTE | `app/escala/utils.py:476-485`, `app/escala/tests/test_montador_realizado_pela_autoridade.py:24` | Compartilha `escala/utils.py` com ABONO. |
-| ABSOLVIDA-PELA-FOLGA | `app/chamados/services/fio.py:1313`, `app/chamados/reconciliador.py:829-858` | APP. |
-| LASTRO-FAIXA-SEM-DEFAULT e medida correspondente de LASTRO-FILA-PREVERIF-C11 | `app/ponto/precedencia.py:52-79`, `app/ponto/services/ausencia.py:1974-1987` | LASTRO. |
-
-Interseções adicionais com diffs em andamento fora dos caminhos informados **[nao verificado]**.
-
-## 3. Ordem das obras livres
-
-1. **ABONO-LE-O-CATALOGO.** 984 dias e 676.495 minutos medidos. Prioridade pelo erro em campo de dinheiro da lavratura. `x_3_medidas_d2.txt:4-25`, `app/ponto/services/dia_pago.py:40-41`.
-2. **VINCULO-DE-HOJE-FORA-DO-CENSO.** 2.052 dias excluídos do drawer em novembro e dezembro. Maior alcance visual medido. `x_4_medidas_d3.txt:16-23`, `app/colaboradores/services/drawer.py:100-127`.
-
-PAR-NAO-ADJACENTE fica imediatamente atrás do ABONO pelo arquivo comum. Tem 25 dias medidos. `x_3_medidas_d2.txt:3-24`, `app/escala/utils.py:476-485`.
-
-### Dossiê 1 — ABONO-LE-O-CATALOGO
-
-**Já faz?** Parcialmente. A autoridade do catálogo distingue ABONA, DESCONTA e SUPRIME. A derivação da grade soma abono sem consultar esse efeito e a prontidão repete a derivação. `app/ponto/catalogo/ausencias.py:293-310`, `app/ponto/services/dia_pago.py:430-431`, `app/folha/export.py:1276-1277`.
-
-**Contrato de entrada**
-
-Dia, previsto, realizado, ausência aprovada que cobre a folha e seu efeito pelo catálogo existente. O efeito acompanha a grade e a ata até o leitor. O universo do previsto e a cobertura pelas batidas seguem a regra existente. `app/ponto/turnos.py:2599-2609`, `:2867-2890`, `app/ponto/services/fechamento.py:1288-1291`, `app/ponto/services/dia_pago.py:399-437`.
-
-**Censo da derivação e dos campos atingidos**
-
-| Responsabilidade | Sítio |
-|---|---|
-| Cadastro e autoridade do efeito | `app/ponto/services/ausencia.py:1974`, `app/ponto/catalogo/ausencias.py:293` |
-| Cobertura folha e montagem da grade | `app/ponto/turnos.py:2867-2890`, `app/escala/utils.py:1304-1345` |
-| Escritor da ata e porta da célula | `app/ponto/services/cartorio.py:763-808`, `:1466`, `:2212`, `app/ponto/portas/celula.py:1817-1839` |
-| Leitura da grade | `app/escala/services/leitor_celula.py:487-576`, `app/folha/export.py:329-339` |
-| Derivação | `app/ponto/services/dia_pago.py:399-437` |
-| Três chamadores diretos da derivação | `app/ponto/services/fechamento.py:1334`, `app/ponto/services/dia_pago.py:497`, `app/folha/porta_export.py:145` |
-| Derivação paralela a absorver | `app/folha/export.py:1271-1290` |
-| Escrita mensal e diária | `app/ponto/services/fechamento.py:1335`, `:1441`, `:1473`, `:1533`, `app/ponto/services/dia_pago.py:319-321`, `:509-572` |
-| Leitores dos campos | `app/relatorios/cartao_pela_celula.py:111`, `:142`, `:176`, `:424-425`, `app/relatorios/pdf_espelho.py:476-477`, `app/folha/export.py:1254`, `app/ponto/services/fechamento_lista.py:62`, `:97` |
-| Conferência e retrato | `app/folha/porta_export.py:145`, `:524`, `app/ponto/portas/regen_exportada.py:302`, `app/ponto/services/dia_pago.py:738` |
-
-**Leis herdadas.** L-002, L-061, L-089, L-095, L-099, L-110, L-124 e B-B21, que limita o abono à parte do previsto descoberta pelas batidas. `app/docs/LEIS.md:60`, `:97`, `:123-124`, `:115`, `:138`, `:147`, `app/ponto/services/dia_pago.py:410-419`.
-
-**Matriz de casos pela regra**
-
-Exemplos sintéticos para a bateria, com jornada prevista de 660 minutos nos dias de trabalho.
-
-| Cadastro | Batidas | Resposta esperada |
-|---|---|---|
-| Atestado aprovado, ABONA | Nenhuma | Abono 660 min. |
-| Atestado aprovado, ABONA | 07h–12h | Realizado 300 min, abono 360 min. |
-| Atestado aprovado, ABONA | Previsto integral cumprido | Abono zero. |
-| INSS, SUPRIME | Nenhuma | Abono zero. |
-| INSS, SUPRIME | 07h–12h | Realizado 300 min, abono zero. |
-| Ausência DESCONTA | Nenhuma | Abono zero, efeito pelo catálogo. |
-| Atestado pendente ou rejeitado | Nenhuma | Zero cobertura de folha por essa ausência. |
-| Folga, previsto zero | Nenhuma | Abono zero. |
-| Ata legada sem efeito registrado | Batidas históricas | Preservar foto e usar a relavra existente quando autorizada. |
-
-Fontes da matriz: `app/ponto/services/dia_pago.py:410-437`, `:440-495`, `app/ponto/catalogo/ausencias.py:89-94`, `app/ponto/turnos.py:2599-2609`.
-
-**Arquivos da construção.** Os cinco arquivos indicados na seção 2, conferência do contrato em `app/folha/porta_export.py:128-150` e testes existentes `app/ponto/tests/test_bob_b2_abono_feriado_guarda.py:46`, `app/ponto/tests/test_retrato_exportada.py:43`.
-
-**Pronto.** Bateria pela regra, DIFF por dia e rubrica nas abertas, foto guardada preservada. Alteração efetiva do TXT **[nao verificado]**. `app/docs/LEIS.md:127`, `:159`.
-
-**Perguntas de lei — 0. Juízes novos — 0.** O efeito já tem autoridade escrita. `app/ponto/catalogo/ausencias.py:293-310`, `app/docs/BACKLOG.md:2311`.
-
-### Dossiê 2 — VINCULO-DE-HOJE-FORA-DO-CENSO
-
-**Já faz?** A autoridade do vínculo por dia existe. O drawer condiciona a renderização do período à escala ativa atual, escondendo dias de vínculos históricos válidos. `app/escala/alimentacao.py:240-299`, `app/colaboradores/services/drawer.py:28-30`, `:100-127`.
-
-A obra cabe na **fatia medida do drawer**. O impacto dos demais sítios mencionados no BACKLOG permanece [nao verificado]. `app/docs/BACKLOG.md:1941`, `x_4_medidas_d3.txt:7-23`.
-
-**Censo fechado da fatia**
-
-| Responsabilidade | Sítio |
-|---|---|
-| Entrada HTTP | `app/colaboradores/urls.py:86`, `app/colaboradores/views.py:3105-3110` |
-| Seleção atual e montagem do contexto | `app/colaboradores/services/drawer.py:28-39`, `:61-68`, `:100-127`, `:143-165` |
-| Autoridade existente | `app/escala/alimentacao.py:280-299`, `:346-370` |
-| Consumidor do calendário | `app/colaboradores/services/calendario.py:350-360`, `:431-470` |
-| Seleção diária | `app/ponto/precedencia.py:316-349` |
-| Escritores das fontes | `app/colaboradores/services/vinculo.py:608`, `:854`, `app/ponto/portas/celula.py:346-352` |
-| Renderização | `app/templates/colaboradores/partials/_drawer_diagnostico.html:3-7`, `:31-39` |
-
-O escritor da projeção é o próprio `contexto_drawer`, que entrega seu contexto à view. `app/colaboradores/services/drawer.py:143-165`, `app/colaboradores/views.py:3110`.
-
-**Leis herdadas.** L-002, L-021, L-099, L-110 e O69. A autoridade é o vínculo do dia e a geradora da célula. `app/docs/LEIS.md:60`, `:72`, `:124`, `:138`, `app/docs/BACKLOG.md:1552`.
-
-**Contrato de entrada.** Colaborador, janela da empresa, data de referência, vínculos que cobrem cada dia e célula geradora. A consulta em lote existente entrega os vínculos diários. `app/escala/alimentacao.py:213-223`, `:346-370`.
-
-**Matriz de casos pela regra**
-
-| Cadastro | Batidas | Resposta esperada |
-|---|---|---|
-| 12x36 vigente, previsto 07h–19h | E07/S19 | Dia visível pelo vínculo vigente. |
-| Vínculo encerrado hoje, válido durante D | E07/S19 em D | D histórico visível pelo vínculo de D. |
-| Mesmo vínculo histórico válido | Nenhuma | D visível, estado pela autoridade existente. |
-| Vínculo inativo sem fim declarado e sem geradora válida | Nenhuma | Ausência de vínculo válido, lista de cadastro. |
-| Vínculo novo ativo e geradora histórica válida em D | E07/S19 em D | Geradora histórica selecionada em D. |
-| Geradora fora da vigência declarada | Nenhuma | Autoridade retorna ausência de vínculo válido. |
-
-Fonte da matriz: `app/escala/alimentacao.py:240-299`, `app/ponto/precedencia.py:316-349`.
-
-**Arquivos da construção.** `app/colaboradores/services/drawer.py:100-127` e `app/colaboradores/tests/test_drawer_caracterizacao.py:63-86`.
-
-**Perguntas de lei — 0. Juízes novos — 0.** A cura usa o seletor diário existente. `app/escala/alimentacao.py:346-370`.
-
----
-
-**Decisão de despacho:** liberar **ABONO-LE-O-CATALOGO** para a vaga disponível. Manter **VINCULO-DE-HOJE-FORA-DO-CENSO**, na fatia do drawer, como próxima obra independente.
-
-Leitura realizada sem alteração de arquivos. Hash Git da cópia [nao verificado].
-
-_4809 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4810 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
