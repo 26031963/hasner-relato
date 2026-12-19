@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:58** · publicado em **19/12/2026 14:58** (UTC-3)
+> Ultima resposta processada: **19/12/2026 15:00** · publicado em **19/12/2026 15:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 15:00 · sessao 212aeb3c866a · ABONO-LE-O-CATALOGO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: corrigir ordem das travas na remarcacao de ferias | onde: app/ferias/services.py:742
+
+## 2. TRAVA
+
+### B1 — BLOQUEIA: remarcação de férias × lançamento de ausência
+
+**Regressão contra a MAIN.** A remarcação pode adquirir a trava do fechamento antes da trava da entrega. A nova admissão de férias completa o ciclo. `app/ferias/services.py:723-746`, `app/ponto/services/ausencia.py:499-503,1698-1711`.
+
+Contraexemplo concreto, com férias futuras e fechamento da competência aberta já carimbado:
+
+| Transação A — remarcar férias | Transação B — lançar ausência aprovada |
+|---|---|
+| Trava agendamento e período aquisitivo. | |
+| Apaga as ausências da janela anterior e invalida o fechamento, adquirindo sua trava. | |
+| | Trava entrega, colaborador e tipo. |
+| | Tenta invalidar o mesmo fechamento, esperando A. |
+| Espelha os novos dias de férias e tenta adquirir a entrega, esperando B. | |
+
+`app/ferias/services.py:646-649,742-746`, `app/ponto/services/ausencia.py:1708-1711,1636,499-503,770`, `app/ponto/services/fechamento.py:2063-2069`.
+
+Na MAIN, a criação derivada de férias dispensava a aquisição explícita dos donos. Para dias futuros, o cartório também retorna antes de adquirir essas travas. O ciclo descrito nasce com a alteração da obra. `x_1`, diff de `criar_ausencia`; `app/ponto/services/cartorio.py:2438-2439`.
+
+A reprodução concorrente pelas duas portas reais está [nao verificado].
+
+### Ordem efetiva das portas
+
+| Porta | Ordem encontrada |
+|---|---|
+| Lançamento DP, PWA, API e copiloto | Entrega, dono, ausência existente quando selecionada, tipo SHARE, escrita, célula, invalidação do fechamento. `app/ponto/services/ausencia.py:115-125,499-503,541-563,730-770` |
+| Edição | Entrega, dono, ausência, tipo SHARE, escrita e projeção. `app/ponto/services/ausencia.py:128-140,791-844` |
+| Aprovação e rejeição comuns | Entrega, dono, ausência, escrita de estado e projeção. Sem admissão do tipo. `app/ponto/services/ausencia.py:1256-1348` |
+| Materialização de disputa | Dono e atendimento previamente travados, ausência e tipo SHARE. A aquisição tardia da entrega é evitada pela porta de ausência. `app/chamados/services/materializacao.py:2347-2354,2472-2491`, `app/ponto/services/ausencia.py:115-125` |
+| Resolver dia | Dono, admissão da ausência, fechamento do fio. `app/ponto/services/veredito_celula.py:365-367,505-527` |
+| Espelho de férias | Agendamento/período anteriormente travados, seguido da admissão de cada novo dia. `app/ferias/services.py:574-597`, `app/ferias/models.py:444-449`, `app/ponto/services/ausencia.py:1636-1643` |
+| Abandono | Todas as entregas candidatas em ordem crescente, depois colaboradores em PK crescente, ausência e tipo SHARE. `app/ponto/management/commands/marcar_abandono_provisorio.py:22,39-44,73-112` |
+| Cadastro | Tipo UPDATE, leitura simples das referências, gravação do tipo. `app/ponto/services/ausencia.py:2008-2036` |
+
+**Conversão de SHARE para UPDATE:** nenhum produtor operacional encontrado. Os chamadores de `gravar_tipo_ausencia` são as duas alternativas do POST de cadastro. A consulta de referências e o signal do cadastro não adquirem donos, ausências, células ou fechamentos. `app/ponto/views_tipos_ausencia.py:84,92`, `app/ponto/services/ausencia.py:2023-2035`, `app/ponto/models.py:1281-1284`.
+
+O placar informado confirma os controles da trava compartilhada. Entretanto, os três testes adicionais de concorrência usam `_lancar` com `cartorio.calado()`. A corrida com o caminho completo de julgamento e fechamento permanece [nao verificado]. `app/ponto/tests/test_abono_a4_portas.py:473-475,513,539,560`, `x_6_placar.txt:1-2,12-14`.
+
+### F1 — FILA: cancelamento de férias × cartório
+
+O cancelamento pode apagar uma ausência e adquirir a trava da célula pelo `SET_NULL`. O signal de exclusão posteriormente tenta adquirir a entrega. O cartório concorrente pode possuir a entrega e esperar a mesma célula. `app/ponto/services/ausencia.py:1621`, `app/escala/models.py:1956-1958`, `app/ponto/signals.py:187-188`, `app/ponto/services/cartorio.py:1093-1100`, `app/ponto/portas/celula.py:1557-1564`.
+
+**MAIN:** já possui essa ordem. Reprodução efetiva [nao verificado].
+
+### F2 — FILA: regularização de retorno × aprovação de justificativa
+
+A regularização pode atualizar uma justificativa existente antes de adquirir o dono. A aprovação do DP adquire o dono antes de travar a justificativa. Cada transação pode esperar a linha mantida pela outra. O próprio código registra essa possibilidade. `app/ponto/services/regularizacao.py:87-116`, `app/ponto/services/justificativa.py:118-169`.
+
+**MAIN:** mesma ordem. Reprodução efetiva [nao verificado].
+
+## 3. Fronteiras transacionais
+
+**Nenhum chamador estático encontrado chega à admissão em autocommit.**
+
+- `criar_ausencia` abre seu próprio `atomic`, inclusive no espelho de férias. `app/ponto/services/ausencia.py:499-509,563`.
+- `editar_ausencia_registro` possui `@transaction.atomic`. `app/ponto/services/ausencia.py:791-805`.
+- Abandono possui transação externa abrangendo o comando. `app/ponto/management/commands/marcar_abandono_provisorio.py:22-23,104`.
+- Regularização possui transação externa. `app/ponto/services/regularizacao.py:87,116`.
+- O comando de rederivação abre uma transação por registro antes de editar. `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:136-172`.
+
+Ocorrência de `TransactionManagementError` em produção [nao verificado].
+
+## 4. Leitura após a espera
+
+**Sim, para os campos da validação da admissão.** A consulta bloqueante seleciona a linha pelo código e valida `ativo`, `efeito` e `parcial`. O `SELECT *` contém todos os campos concretos do modelo, incluindo a chave primária. `app/ponto/services/ausencia.py:75-103`, `app/ponto/models.py:567-614`.
+
+Os quatro controles de corrida verificam a espera e o resultado da inativação nos dois sentidos, tanto na criação quanto na edição. `app/ponto/tests/test_abono_a4_portas.py:423-464`. O isolamento efetivo do banco de produção está [nao verificado].
+
+### F3 — FILA: restante do lançamento pode consumir cadastro antigo
+
+A linha recém-lida é descartada após a validação. A derivação do fim ocorre antes da admissão na criação, e o estado inicial continua consultando o catálogo com TTL de 60 segundos. `app/ponto/services/ausencia.py:103,462,645,1106-1124`, `app/ponto/catalogo/ausencias.py:260-287,428-433`.
+
+Contraexemplo: outro processo altera `exige_documento` de falso para verdadeiro. Após esperar, o lançamento admite o tipo ativo, mas pode registrar pedido sem documento como `aguardando_decisao`, usando a fotografia anterior.
+
+**MAIN:** já consumia esse cache. A fotografia fresca integral foi contratada para a grade, conforme `x_3`, seção 1. Ocorrência em produção [nao verificado].
+
+**Conclusão:** a troca para `FOR SHARE` resolve a concorrência entre admissões demonstrada no placar. A aquisição tardia da entrega na remarcação de férias permanece como regressão bloqueante, deduzida pela ordem das travas no código. `app/ponto/services/ausencia.py:97-103,499-503`, `app/ferias/services.py:742-746`.
 
 ## 19/12 14:58 · sessao d2d61a36d9f0 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
 
@@ -2712,38 +2795,4 @@ O caso reproduzível por leitura de maior gravidade dessa parte é a Defesa-1. U
 
 ENTRADA-DE-OBRA exige colabs e dias medidos ou dinheiro errado já exportado. Todos os quantitativos atuais permanecem [nao verificado]. A correção de seleção diária cabe nos leitores existentes, sem juiz novo, conforme `CLAUDE.md:233-239` e padrão Bitemporal data `app/docs/GLOSSARIO.md:27`.
 
-## 19/12 14:18 · sessao c922d924a276 · - · - · origem=Ronald (tmux)
-
-### F1 — retorno e contagem
-
-A busca pelo símbolo encontrou três chamadores de produção.
-
-| Chamador | Uso atual | Contrato correto |
-|---|---|---|
-| Aprovação individual | Ignora o retorno. O booleano que controla a notificação de desbloqueio vem de outra função. `app/ponto/services/justificativa.py:405-406,429` | Ignorar a quantidade devolvida. |
-| Aprovação em lote | Ignora o retorno e soma justificativas aprovadas. `app/ponto/views.py:1826-1827,1838-1845` | Ignorar a quantidade devolvida. |
-| Materialização retroativa | Soma um para qualquer retorno verdadeiro. `app/ponto/services/justificativa.py:752-753` | Somar diretamente a quantidade de retratações bem-sucedidas. |
-
-A materialização registra o total na descrição e no JSON da auditoria e o devolve na mensagem. As duas portas de produção apresentam essa mensagem ao DP:
-
-- Materialização retroativa, `app/ponto/services/justificativa.py:755-762`, `app/ponto/views.py:3320-3325`.
-- Resolver dia, `app/ponto/services/veredito_celula.py:345-346`, `app/ponto/views.py:3549-3552`.
-- O escritor da auditoria recebe descrição e JSON em `app/core/auditoria.py:8-22`, `app/core/observ.py:137-152`. A camada HTTP apresenta a mensagem em `app/core/respostas.py:167-173`.
-
-O contrato deve devolver inteiro zero para os guardas e para nenhuma retratação efetiva, um para um sucesso e N para N sucessos. Origem envelope encerrada ainda permite sucessos no laço de cobranças. `app/ponto/services/justificativa.py:207-229`. A autoridade do sucesso continua sendo `retratar`, em `app/chamados/reconciliador.py:557-559,593-606,673-677`.
-
-Aplicam-se L-001, L-002, L-003 e L-007. A quantidade nasce junto aos atos existentes e alimenta os leitores da mesma fonte. `app/docs/LEIS.md:59-61,65`. Padrão Single Writer Principle, `app/docs/GLOSSARIO.md:12`.
-
-### Testes [nao verificado]
-
-- POST pelas duas portas, inclusive `ponto:materializar_saida_retroativa` e `ponto:veredito_celula`. Afirmar estados persistidos, número na auditoria e mensagem. `app/ponto/urls.py:44,58`.
-- Caso RED de envelope vivo mais cobrança sobrevivente, célula de D e contexto D+1. A fixture de divergência já existe em `app/ponto/tests/test_envio_justificativa_unico.py:50-61`. A montagem integral sem fechamento antecipado pelos sinais está [nao verificado].
-- Uma montagem candidata utiliza D igual a hoje, relógio anterior ao fim da escala e `batida_ausente`. O cartório não julga antes do fim do turno nesse caso. `app/ponto/services/cartorio.py:2460-2465`. A falta de coleta da premissa conserva esse módulo vivo no reconciliador reativo. `app/chamados/catalogo/premissa.py:59,127-131`, `app/chamados/reconciliador.py:261-304`. A execução da montagem está [nao verificado].
-- Mutantes de contagem booleana, contagem por tentativa, retorno zero com envelope terminal e cobrança viva, contagem exclusiva da origem e duplicação de fechamento da cascata. `app/ponto/services/justificativa.py:222-229,737-753`.
-- Testes existentes para adaptar em `app/ponto/tests/test_materializar_saida_caracterizacao.py:46-58,132-152` e `app/ponto/tests/test_justificativa_encerra_origem.py:205-231`.
-- Atualizar o dublê de `app/ponto/tests/test_resolver_f1a.py:80,165-169` para inteiro zero. O caso chama a porta e verifica a chamada, mas atualmente não verifica a quantidade. `app/ponto/tests/test_resolver_f1a.py:291-308`.
-- O selo estrutural reconhece a chamada dentro de uma soma por AST e mantém a exigência de atomicidade após persistência da aprovação. `app/ponto/tests/test_selo_aprovacao_encerra_origem.py:61-68,94-107,145-154`.
-
-Nenhuma execução de testes ou mutantes foi realizada [nao verificado]. [nao verificado]
-
-_5058 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5059 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
