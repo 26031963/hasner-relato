@@ -1,7 +1,256 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 16:39** · publicado em **19/12/2026 16:39** (UTC-3)
+> Ultima resposta processada: **19/12/2026 16:41** · publicado em **19/12/2026 16:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 16:41 · sessao b00f15448e1f · - · - · origem=Ronald (tmux)
+
+### (1) Drawer — `app/colaboradores/services/drawer.py`
+
+A consulta diária da grade **já foi corrigida** em `contexto_drawer:120–124`. O registro da entrega informa pouso de `c9cb5068b` em 19/12 às 06:47 (app/docs/RELATO.md:1150,1279). O resíduo demonstrável é o piso obtido da escala ativa, aplicado antes da consulta em lote (app/colaboradores/services/drawer.py:110–113).
+
+#### a. Trecho completo
+
+`app/colaboradores/services/drawer.py`
+
+```python
+  6 from datetime import timedelta
+  7
+  8 from django.utils import timezone
+  9
+ 10 from ponto.models import Batida
+ 11 from escala.models import EscalaColaborador
+ 12 from chamados.models import DisputaSupervisao
+ 13 from chamados.catalogo.query import label_motivo
+ 14 from chamados.catalogo.motor import VIVOS
+ 15
+ 16
+ 17 def contexto_drawer(colab, user):
+ 18     """Escala, presenca 7d, ultimas batidas, falha em destaque, grade S130."""
+ 19     from colaboradores.mixins import tem_acao as _ta
+ 20
+ 21     _pode_reg = _ta(user, 'regularizar_batida')
+ 22     # UM relogio por borda (c16): o dia local do drawer (presenca 7d, janela do calendario, piso, `hoje` do template)
+ 23     # sai do MESMO instante que vai ao calendario -- perto da meia-noite, grade e janela nao caem em dias diferentes.
+ 24     agora = timezone.now()
+ 25     _hoje_da_borda = timezone.localtime(agora).date()
+ 26     corte = agora - timedelta(days=7)
+ 27
+ 28     esc = EscalaColaborador.objects.filter(
+ 29         colaborador=colab, ativa=True
+ 30     ).select_related('tipo_escala', 'posto').order_by('-data_inicio').first()
+ 31     escala_label = None
+ 32     if esc and esc.tipo_escala:
+ 33         te = esc.tipo_escala
+ 34         if te.tipo_ciclo == 'personalizado':
+ 35             escala_label = te.template_nome or te.descricao
+ 36         else:
+ 37             escala_label = f"{te.descricao} ({te.hora_inicio:%H:%M}-{te.hora_fim:%H:%M})"
+ 38     posto_nome = (esc.posto.nome if esc and esc.posto else (colab.posto.nome if colab.posto else None))
+ 39
+ 40     bs = list(Batida.objects.filter(
+ 41         colaborador=colab, timestamp__gte=corte
+ 42     ).select_related('ordem_substituicao__posto').order_by('-timestamp'))
+ 43
+ 44     # F8.5: presenca 7d pela AUTORIDADE de geometria (turnos_do_colab) —
+ 45     # loop manual perdia par na borda do corte e errava cross-midnight.
+ 46     # Soma pares E->S DENTRO de cada turno (intervalo segue descontado).
+ 47     from ponto.turnos import turnos_do_colab as _tdc
+ 48     _hoje = _hoje_da_borda
+ 49     total = timedelta()
+ 50     for _t in _tdc(colab, _hoje - timedelta(days=7), _hoje):
+ 51         _ab = None
+ 52         for _b in _t.batidas:
+ 53             if _b.tipo == 'E':
+ 54                 _ab = _b.timestamp
+ 55             elif _b.tipo == 'S' and _ab is not None:
+ 56                 total += _b.timestamp - _ab
+ 57                 _ab = None
+ 58     horas = int(total.total_seconds() // 3600)
+ 59     mins = int((total.total_seconds() % 3600) // 60)
+ 60     presenca_7d = f"{horas}h{mins:02d}"
+ 61
+ 62     batidas = []
+ 63     for b in bs[:8]:
+ 64         posto_b = b.ordem_substituicao.posto.nome if (b.ordem_substituicao_id and b.ordem_substituicao.posto) else (posto_nome or '-')
+ 65         batidas.append({
+ 66             'quando': timezone.localtime(b.timestamp).strftime('%d/%m %H:%M'),
+ 67             'tipo': b.tipo,
+ 68             'tem_gps': bool(b.latitude and b.longitude),
+ 69             'tem_selfie': bool(b.foto),
+ 70             'posto': posto_b,
+ 71         })
+ 72
+ 73     # falha em destaque: motivo da disputa aberta (traduzido), nao a disputa em si
+ 74     disp = DisputaSupervisao.objects.filter(
+ 75         colaborador=colab, fechada_em__isnull=True
+ 76     ).order_by('-aberta_em').first()
+ 77     falha_texto = None
+ 78     falha_bg, falha_fg = '#fef2f2', '#b91c1c'
+ 79     if disp:
+ 80         # S142: banner reflete perguntas PENDENTES, nao o agregado disp.motivos (que nao poda)
+ 81         _pend = []
+ 82         from chamados.models import perguntas_vivas_de as _vivas_de  # HX-LEITORES-OUVEM-A-LEI
+ 83         for _m in [_p.motivo for _p in _vivas_de(disp)]:
+ 84             if _m not in _pend:
+ 85                 _pend.append(_m)
+ 86         if _pend:
+ 87             falha_texto = ' · '.join(label_motivo(m) for m in _pend)
+ 88     # COERENCIA (Ronald 16/08): "Sem disputa em aberto" era verde mesmo com chamados [nao verificado]
+ 89     # de furo VIVOS na fita — o banner passa a contar o fio inteiro do colab.
+ 90     # BO-[nome] D: fica em VIVOS de proposito -- so conta modulos de furo, que nao nascem `registrado`
+ 91     # (MODULOS_AUDITORIA nao os contem, `catalogo/natureza.py`), e o aviso e do fio inteiro do colab, nao da fila.
+ 92     from chamados.models import ChamadoColaborador as _ChC
+ 93     chamados_furo_vivos = _ChC.objects.filter(
+ 94         colaborador=colab, status_local__in=VIVOS,
+ 95         modulo_origem__in=('batida_ausente', 'furo_grade', 'intervalo_ausente', 'orfao_14h')).count()
+ 96     if not falha_texto and chamados_furo_vivos:
+ 97         falha_texto = 'Sem disputa · %d chamado(s) de furo aguardando o colaborador' % chamados_furo_vivos
+ 98         falha_bg, falha_fg = '#fffbeb', '#b45309'
+ 99
+100     # S130 - matriz escala x batidas (planilha) + link da falha
+101     from django.urls import reverse
+102     from ponto.janelas import janela_atual as _ja
+103     from ponto.services.espelho import piso_visual as _pv
+104     from escala.alimentacao import vinculos_dos_dias
+105
+106     _hoje = _hoje_da_borda
+107     _emp_dw = colab.empresa if colab.empresa_id else None
+108     _atual_ini, _fim = _ja(_hoje, _emp_dw)
+109     _ant_ini, _ant_fim = _ja(_atual_ini - timedelta(days=1), _emp_dw)
+110     _ini = _ant_ini
+111     _floor = _pv(colab, _hoje)
+112     if _ini < _floor:
+113         _ini = _floor
+114
+115     if _ini > _fim:
+116         # D4: conserva a condicao original para a janela invertida, que o
+117         # contexto_calendario ja interpreta como mes civil.
+118         tipos = [esc.tipo_escala] if esc and esc.tipo_escala else []
+119     else:
+120         # O dono de cada dia da janela vem da autoridade da escala, em lote.
+121         vinculos = vinculos_dos_dias(
+122             (colab.pk, _ini + timedelta(days=i)) for i in range((_fim - _ini).days + 1)
+123         )
+124         tipos = [v.tipo_escala for v in vinculos.values() if v is not None]
+125
+126     _posicionavel = any(te.tipo_ciclo != 'personalizado' or te.horarios_por_dia for te in tipos)
+127     escala_sem_previsao = bool(tipos) and not _posicionavel
+128     cal = None
+129     if _posicionavel:
+130         # UNIFICACAO (mandato Ronald 15/08 "mesmo registro em qualquer lugar"): o
+131         # drawer consome o MESMO componente do calendario do perfil (grid que quebra
+132         # linha, badge, espuria, ausencia, porta de ultimo recurso). Fim da tabela
+133         # horizontal propria (30 colunas, rolagem) — mesma janela de sempre.
+134         from colaboradores.services.calendario import contexto_calendario
+135         cal = contexto_calendario(colab, {'modo': 'custom', 'data_ini': _ini.isoformat(), 'data_fim': _fim.isoformat()},
+136                                   agora=agora, com_resolver_f1a=_pode_reg)
+137     falha_url = None
+138     if disp and disp.chamado_id:
+139         try:
+140             falha_url = reverse('chamados:detalhe_local', kwargs={'chamado_id': disp.chamado_id})
+141         except Exception:
+142             falha_url = None
+143     from chamados.models import RegularizacaoExterna as _RegExt
+144     _tipos_aus = []
+145     if _pode_reg:
+146         # O137 (03/10): o menu saia do CATALOGO CONGELADO -- tipo cadastrado pela
+147         # UI nao aparecia, e cadastro que a tela nao alcanca nao e cadastro
+148         # (LEI-AKITA 12). `choices_vigentes` le o cadastro. 'falta' segue fora:
+149         # nao e ausencia que se escolha, e o veredito do dia.
+150         from ponto.catalogo.ausencias import choices_vigentes as _choices
+151         _tipos_aus = [(k, r) for k, r in _choices() if k != 'falta']
+152     return {
+153         'colab': colab,
+154         'categorias': _RegExt.MOTIVO_CATEGORIA_CHOICES,
+155         'perfil_pode_regularizar': _pode_reg,
+156         'posto_nome': posto_nome,
+157         'escala_label': escala_label,
+158         'presenca_7d': presenca_7d,
+159         'n_batidas_7d': len(bs),
+160         'batidas': batidas,
+161         'falha_texto': falha_texto,
+162         'falha_bg': falha_bg,
+163         'falha_fg': falha_fg,
+164         'falha_url': falha_url,
+165         'chamados_furo_vivos': chamados_furo_vivos,
+166         'cal': cal,
+167         'pode_veredito': _pode_reg,
+168         # [nome]-FERIADO-PELA-TELA: o botao "Tornar dia de trabalho" segue o juiz da acao da view (`editar_escalas`)
+169         'pode_editar_dia': _ta(user, 'editar_escalas'),
+170         'tipos_ausencia': _tipos_aus,
+171         'hoje': _hoje_da_borda,
+172         'volta_url': reverse('colaboradores:detalhe', args=[colab.pk]),
+173         'escala_sem_previsao': escala_sem_previsao,
+174     }
+```
+
+Chamador `app/colaboradores/views.py`
+
+```python
+3105 @login_required
+3106 def colab_diagnostico_drawer(request, cid):
+3107     """Diagnostico seco para o drawer (casca F2.3/F5)."""
+3108     if not tem_acao(request.user, ACAO_ABRIR_CALENDARIO):
+3109         return HttpResponse(status=403)
+3110     from colaboradores.mixins import get_colaboradores_visiveis
+3111     colab = get_object_or_404(get_colaboradores_visiveis(request.user), pk=cid)
+3112     from colaboradores.services.drawer import contexto_drawer
+3113     return render(request, 'colaboradores/partials/_drawer_diagnostico.html',
+3114                   contexto_drawer(colab, request.user))
+```
+
+Leitor `app/templates/colaboradores/partials/_drawer_diagnostico.html`
+
+```html
+32   {% if escala_sem_previsao %}
+33   <div style="font-size:11px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:7px 10px;margin:12px 0 4px;">Escala personalizada sem blocos definidos -- sem previsao por dia. Conferir pelas batidas abaixo.</div>
+34   {% endif %}
+35   {% if cal %}{# UNIFICACAO 16/08: mesmo componente do calendario do perfil #}
+36   <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#475569;margin:12px 0 4px;">Escala x batidas · {{ cal.data_ini|date:"d/m" }}–{{ cal.data_fim|date:"d/m" }}</div>
+37   {% include 'colaboradores/partials/_calendario_grade.html' with dias=cal.dias resumo=cal.resumo colaborador=colab layout='fita' %}
+38   {% if pode_veredito %}{% include 'ponto/partials/_veredito_lote_barra.html' with colab_pk=colab.pk volta=volta_url %}{% endif %}
+39   {% include 'colaboradores/partials/_geo_modal.html' %}
+40   {% endif %}
+```
+
+#### b–d. Leitores, escritores, período e destino
+
+- A rota está em `app/colaboradores/urls.py:86`. Os botões de abertura estão em `app/templates/colaboradores/partials/_ps_linha.html:4` e `pendencias_disputa.html:10`. A view renderiza o dicionário do serviço diretamente (app/colaboradores/views.py:3112–3114).
+- `contexto_drawer` constrói o dicionário em memória; o piso controla `_ini`, os tipos determinam se exibe calendário ou aviso, e os campos chegam ao template (app/colaboradores/services/drawer.py:110–136,166,173). O leitor final dos dias é `_calendario_grade.html:63–69` e o dos contadores é o mesmo template nas linhas 179–218. O calendário declara expressamente que lê e nunca escreve (app/colaboradores/services/calendario.py:11). Comandos ou cron que chamem diretamente o serviço [nao verificado]; a busca estática encontrou somente a view como chamadora de produção.
+- O cabeçalho representa o cadastro atual, portanto `escala_label` e `posto_nome` permanecem como estão (app/colaboradores/services/drawer.py:28–38,156–157; app/templates/colaboradores/partials/_drawer_diagnostico.html:6–7). Há uma segunda leitura de `posto_nome` como fallback do posto das batidas passadas em `drawer.py:64`, exibida pelo template nas linhas 47–53, fora do trecho do piso.
+- A pergunta da grade representa a competência anterior mais a atual, incluindo dias passados (app/colaboradores/services/drawer.py:106–124). O piso atual sobe ao início do ativo, podendo retirar os dias de vínculos antigos antes mesmo da pergunta ao dono do dia (app/ponto/services/espelho.py:42–51). `vinculos_dos_dias` já consulta os donos dos dias restantes (app/escala/alimentacao.py:346–370).
+- A janela invertida usa `esc` em `drawer.py:115–118`. Com o piso real ela é inalcançável, pois o piso é limitado a `hoje` (app/ponto/services/espelho.py:49–51) e a janela atual contém `hoje` (app/ponto/janelas.py:72–75). O teste existente força a inversão por mock, preservando a queda para mês civil (app/colaboradores/tests/test_drawer_caracterizacao.py:97–103; app/colaboradores/services/calendario.py:334–345).
+
+O destino demonstrado é a exibição do calendário, os contadores e o aviso visual, via `app/templates/colaboradores/partials/_drawer_diagnostico.html:32–40`. Cabe na fatia visual do piso.
+
+#### e. Testes existentes [nao verificado]
+
+Arquivo `app/colaboradores/tests/test_drawer_caracterizacao.py`:
+
+| Teste e linha | O que fixa | [nao verificado]
+|---|---|
+| `test_envelope_e_valores`:73 | Rótulo atual, presença, batidas, dia na grade; **fixa fallback atual** para mês civil se o piso é artificialmente maior que o fim (98–103). |
+| `test_RED_encerrado_com_batidas_mostra_dia_historico`:125 | Com vínculo encerrado, cabeçalho sem escala atual e calendário histórico presente (126–135). |
+| `test_RED_encerrado_sem_batidas_mostra_dia_historico`:137 | Vínculo desativado sem fim declarado nem geradora não mostra calendário; declarando fim, exibe dia histórico sem batida (138–153). |
+| `test_RED_troca_escala_ouve_a_geradora_do_dia`:155 | Sem geradora ganha vínculo ativo que cobre D; geradora histórica dentro da vigência permite calendário; geradora fora da vigência deixa de valer. **Fixa piso atual** na asserção `cal.data_ini == self.dia` (185). |
+| `test_RED_encerrado_personalizado_sem_blocos_avisa`:194 | Encerrado personalizado sem horários gera aviso, sem calendário (195–201). |
+| `test_RED_ativo_fora_da_janela_nao_mostra_calendario`:203 | Ativo cuja vigência começa depois da janela mantém rótulo atual, mas sem calendário (206–214). |
+| `test_RED_consulta_em_lote_uma_vez_para_a_janela_inteira`:216 | Uma consulta em lote, quantidade de queries constante. **Fixa o recorte atual**: pares esperados iniciam no `data_inicio` alterado do vínculo ativo (230–250). |
+
+O teste `test_RED_drawer_le_o_relogio_uma_vez` (app/chamados/tests/test_e3_r3_c16_sem_banco.py:150–153) fixa a leitura única do relógio.
+
+#### f. Censo
+
+O drawer consta em `HOJE`, com a descrição `"drawer do colaborador: rotulo da escala atual"` (app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:73–74). O resíduo do recorte está coberto pela declaração `ABERTO` de `piso_visual`, `"piso visual do espelho (data_inicio do vinculo ativo) para qualquer periodo pedido"` (mesmo arquivo:242–243).
+
+#### g. Lei
+
+- L-037 — `LEIS.md:87` declara o período pedido e a célula de qualquer vínculo; cita `espelho_do_colab`.
+- `CORTES.md:490` declara `vinculo_do_dia` como autoridade da pergunta sobre qual vínculo vale no dia.
+- Lei que cite diretamente `drawer.py::contexto_drawer` [nao verificado].
+
+
 
 ## 19/12 16:39 · sessao 6a81365f7f0c · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -2035,52 +2284,4 @@ A L-002 determina a leitura da autoridade única. A juíza existente resolve a v
 
 Nenhum arquivo foi criado, editado ou apagado. Leitura realizada na cópia indicada; confirmação independente do hash por metadados Git [nao verificado].
 
-## 19/12 15:53 · sessao 8d116265da95 · - · - · origem=Ronald (tmux)
-
-## Itens 1–8 e 90
-
-Números em colaboradores/dias, na ordem competências 10, 11 e 12, conforme x_2.
-
-| Item | Medição efetiva da sonda e consequência | Classificação |
-|---|---|---|
-| 1 | **0/0, 89/1626, 33/426.** Dias com vínculo reconhecido dentro da janela da gaveta que são cortados pelo piso. A gaveta migrou a escolha diária, mas ainda corta a janela antes dessa escolha. Calendário incompleto, sem escrita. `app/ponto/services/espelho.py:43-49`, `app/colaboradores/services/drawer.py:110-137`. | **OBRA** |
-| 2 | **151/992, 115/678, 45/181.** Pares colaborador/dia contendo pergunta de hora sem marco explícito cujo marco esperado diverge. Compara HH:MM ou None, inclusive divergência entre template vivo e DNA congelado. Afeta entrada da classificação e da guarda de validação. Quantas respostas, classes, recusas ou batidas efetivamente mudam [nao verificado]. `app/chamados/juizes.py:2090-2118`, `app/escala/models.py:1245-1280`, `app/chamados/services/validacao.py:794-810,1328-1341`. | **OBRA** pelo marco incorreto |
-| 3 | **110/2361, 84/1512, 29/475.** Dias sem AgendaDia superior com divergência em trabalho/folga/indefinido ou nos horários inicial/final. Modal semanal navegável apresenta esses valores, sem escrita. O painel dos próximos dias compartilha o problema, mas seu impacto futuro não foi medido. `app/colaboradores/views.py:279-301,2354-2403`, `app/templates/colaboradores/partials/agenda_modal.html:118-135`. | **OBRA** |
-| 4 | **0/0 nas três.** Comparação entre dois resultados completos de `fatos_do_periodo`, quando a ativa cobre as duas pontas. Nenhuma divergência medida. `app/colaboradores/services/calendario.py:632-652`. | **NADA** |
-| 5 | **56/799, 33/461, 13/107.** Diferença na presença de uma linha apurada com previsão positiva, sob o rótulo da régua do dono do dia. Muda a projeção FuroDiario e pode modificar cobrança, classificação e pauta. A quantidade de marcos furados e pautas efetivamente alteradas [nao verificado]. `app/escala/services/furos_diarios.py:18-51,92-103`, `app/ponto/portas/celula.py:1877-1905`. | **OBRA** |
-| 6 | **16/304, 13/199, 3/33.** Divergência de existência de vínculo, rótulo da régua ou previsão de trabalho, em ativos sem FuroDiario. A sonda não calcula a classe final. Por exemplo, True e False podem terminar igualmente em `sem_dia`. `app/escala/services/furos_diarios.py:240-340`. | **[nao verificado]** |
-| 7 | **168/1761, 135/1338, 106/566.** Dias com batida cujo conjunto de marcos do dono diverge da referência única do diagnóstico ou cujo diagnóstico é None. Inclui amostra insuficiente e variação natural do template. Não mede mudança final em medianas, deslocamento ou texto. Há consumo no explicador e na causa gravada pelo flip automático. `app/chamados/services/desvio_escala.py:45-97,110-143`, `app/chamados/services/explicador.py:200-204`, `app/ponto/management/commands/flip_automatico.py:70-83`. | **[nao verificado]** |
-| 8 | **19/19, 70/461, 29/170.** Dias cujo pertencimento à lista `dias_furo_antes` muda, sem turno fechado, nos últimos 60 dias. A frase produzida usa a contagem e é apresentada e gravada no histórico quando há troca. Quantas frases finais mudariam, considerando cancelamento das diferenças e períodos de trocas solicitadas [nao verificado]. `app/escala/services/impacto_troca.py:22-48`, `app/colaboradores/services/vinculo.py:168-176,377-386`. | **OBRA** pela lista divergente |
-| 90 | **290/2706, 385/3694, 455/4525.** Pares colaborador/dia de perguntas em disputas abertas, cujo colaborador está fora da visibilidade de pelo menos um usuário ativo. A rota lista indiscriminadamente o coletor. Não mede acessos realizados, número de usuários atingidos ou disputas distintas. Sem escrita. `app/colaboradores/views.py:3167-3183`, `app/chamados/relatorios_disputa.py:33-55`, `app/colaboradores/mixins.py:238-264`. | **OBRA**, pd1 em construção conforme x_3 |
-
-Classificações conforme a porta `CLAUDE.md:233-239`. Os itens 1, 2, 3, 5 e 8 têm cura na origem, lendo o juiz `app/escala/alimentacao.py:240-277,346-370`. O item 90 lê o juiz de escopo. Os itens 6 e 7 precisam de medição da saída efetiva.
-
-## Primeira fatia candidata, apuração dos furos
-
-O item 5 merece prioridade pela repercussão na cobrança. O item 6 pertence ao mesmo arquivo, condicionado à medição das classes finais.
-
-**Censo dos produtores, escritores e leitores localizados**
-
-- `escala/services/furos_diarios.py:18-51` produz linhas. O cron `escala/management/commands/apurar_furos_diarios.py:8-13` chama `apurar` (`furos_diarios.py:53-108`).
-- `colaboradores/services/pos_vinculo.py:86-103` reapura e registra o placar. Chamadores em `colaboradores/services/vinculo.py:373`, `colaboradores/management/commands/corrigir_escala_retroativa.py:238` e `ponto/views.py:3576`.
-- Escritor único `ponto/portas/celula.py:1877-1905`, com contrato em `core/portas.py:114`.
-- Leitores da projeção: `furos_diarios.py:82-85,126-158,171-238`, `relatorios/views.py:1704-1713,1740-1767`, `relatorios/views_pend.py:23-26` e auditor `chamados/management/commands/auditar_invariantes_chamados.py:1410-1414`.
-- `relatorios/pendencias.py:123-135,169-195` separa cadastro de pendências do espelho e orienta cobranças.
-- `ponto/services/deslogados.py:92-103,125-195` usa FuroDiario para formar corrida de plantões sem batida. `ponto/management/commands/lavrar_deslogados.py:67-85` grava snapshot e sincroniza pauta. `ponto/services/pautas_dos_deslogados.py:52-84` abre e fecha pautas de supervisão. Cron com `--apply` em `config/crons.py:1680-1682`.
-- A exportação utiliza diretamente a célula, conforme `config/crons.py:1750-1751`.
-
-**REDs propostos**, conforme `CLAUDE.md:11-25,39-46`:
-
-1. Vínculo antigo confiável e novo suspeito. Somente os dias do dono confiável com previsão positiva geram FuroDiario.
-2. Caso inverso, incluindo linha anterior que deve desaparecer.
-3. Sobreposição, vínculo encerrado com fim válido, vínculo morto sem fim, futuro e célula cuja geradora perdeu vigência. Ler `alimentacao.py:240-277,346-370`.
-4. Preservar isenção, folga, ausência parcial, previsão zero e teto temporal. `furos_diarios.py:21-51`.
-5. Exercitar cron e pós-vínculo, idempotência e descarte da premissa morta. `ponto/portas/celula.py:1877-1905`.
-6. Conferir quem-cobrar, PDF, pendências, auditor e dependência de pauta de dois plantões sem batida.
-7. Atualizar o censo estrutural `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:213-228`.
-
-**Perguntas de lei da cura do item 5: 0.** A autoridade já existe em `LEIS.md:60`, `escala/alimentacao.py:240-277`, `escala/regua_defesa.py:618-631` e `escala/services/furos_diarios.py:31-50`.
-
-Para eventual ampliação ao item 6, a nova classe de pessoa com trabalho previsto e sem apuração permanece expressamente sem corte em `app/docs/PENDENTES_RONALD.json:1224-1232`. A mudança de vigência pode preservar as classes atuais. Criar outra classe exige decisão específica.
-
-_5092 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5093 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
