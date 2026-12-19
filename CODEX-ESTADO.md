@@ -1,7 +1,664 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:43** · publicado em **19/12/2026 02:43** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:44** · publicado em **19/12/2026 02:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:44 · sessao a661beac6978 · REGISTRO-LIMPO · leitura · origem=Code
+
+RESUMO: achado 18 | proximo: rodar as 7 sondas parciais em leitura | onde: app/docs/CORTES.md:724
+
+| linha | obra | medida no script? | se nao, por que e onde se mede (sombra com motor, reproducao de porta, trilha inexistente) |
+|---:|---|---|---|
+| 2193 | [nome]-PRECEDENCIA-FERIADO-EDITADA | Sim, dias com precedência divergente | Dinheiro na sombra. `app/ponto/precedencia.py:358-418` |
+| 2254 | LASTRO-FAIXA-SEM-DEFAULT | Sim, catálogo e incidência efetiva | Dinheiro na sombra. `app/ponto/precedencia.py:52-79,408` |
+| 2830 | FAIXA-NO-CADASTRO | Parcial, mesma incidência da 2254 | Efeito da futura faixa cadastrada [nao verificado]. `app/docs/BACKLOG.md:2830` |
+| 1706 | CARIMBO-SEM-VIGENCIA | Não | Relavra na sombra. Trilha histórica de vigência incompleta. `app/escala/services/vigencia_sem_trilha.py:1-30` |
+| 2699 | B5-F4-DONA-DO-PROTESTO | Não | Reprodução do backfill. Identidade anterior da cobertura [nao verificado]. `app/ponto/portas/celula.py:1856-1876` |
+| 2844 | TIPO-ATA-12-CHAVES-B | Parcial, lâmpadas de fatos reais sem instante com fuso | Demais chaves [nao verificado]. `app/ponto/services/cartorio.py:744-756` |
+| 2700 | GUARDA-09-TODO-ESCRITOR | Não | Reprodução dos escritores na sombra, considerando a exceção histórica da apuração de furo. `app/ponto/services/dia_pago.py:631-719` |
+| 2799 | H12H06-B-FILA-OPUS | Parcial, carimbos futuros e precoces | Demais subitens na sombra. `app/ponto/models.py:472`, `app/docs/BACKLOG.md:2799` |
+| 2266 | FOLHA-JULGA-DIA-ORFAO-COL741 | Não | Sombra com motor. O estoque O85 mede pagamento de órfãos e a divergência efetiva entre leitores permanece [nao verificado]. `app/ponto/services/dia_pago.py:300-303`, `app/ponto/services/espelho.py:798-804` |
+| 2241 | PONTA-ACHADOS-OPUS-V4 | Não | Sombra e reprodução de concorrência. Eventos baixados são expurgados. `app/ponto/services/he_pendente_lavrado.py:85-90`, `app/chamados/reconciliador.py:1631` |
+| 1522 | K6-SITIOS-FORA-DO-CARTORIO | Não | Reprodução das portas. Trilha integral dos atos [nao verificado]. `app/chamados/services/materializacao.py:1375-1397` |
+| 2195 | [nome]-VIEW-EMPRESAS-VISIVEIS | Não | Reprodução das views. Visibilidade histórica no instante do ato [nao verificado]. `app/colaboradores/queries.py:78-87`, `app/ponto/portas/celula.py:758-776` |
+| 1549 | O67b | Parcial, item 9 | Itens 6 a 8 na sombra. `app/ponto/services/dia_decidido.py:485,543-556`, `app/relatorios/pdf_espelho.py:636-646` |
+| 2782 | PWA-FILA-OFFLINE-400 | Não | Trilha inexistente dos descartes e reprodução das falhas HTTP. `app/static/pwa.js:166-175`, `app/templates/ponto/bater_ponto_v2.html:366-381` |
+| 2692 | TRIAGEM-OFFLINE-SEM-CAMERA | Não | Reprodução do clique offline. A perda precede o enfileiramento. `app/templates/ponto/triagem/apto.html:242-282` |
+| 2718 | TRIAGEM-OFFLINE-FILA | Não | Reprodução da sincronização. Valores originais omitidos indisponíveis. `app/static/pwa.js:107-158` |
+| 1930 | ATA-X-TURNO-PAUSA | Não | Sombra com motor para reproduzir o alinhamento e classificar pela L-084. `app/escala/utils.py:617-656` |
+| 1941 | VINCULO-DE-HOJE-FORA-DO-CENSO | Parcial, dias excluídos do drawer apesar de vínculo válido | Demais leitores na sombra. `app/colaboradores/services/drawer.py:114-126`, `app/escala/alimentacao.py:240` |
+
+As medidas de minutos divergentes e a certificação final FP/FN da FOLHA-ESTRATIFICA permanecem [nao verificado]. O script mede a incidência observável pelas funções reais e consulta a existência de entrega vigente. (`app/docs/CORTES.md:724`, `app/folha/export.py:668`)
+
+Execução e duração em produção [nao verificado].
+
+```python
+from collections import defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import datetime, timedelta
+from functools import lru_cache
+import logging
+
+
+PADRAO = {(11, 2026), (12, 2026)}
+
+OBRAS = {
+    2193: "[nome]-PRECEDENCIA-FERIADO-EDITADA",
+    2254: "LASTRO-FAIXA-SEM-DEFAULT",
+    2830: "FAIXA-NO-CADASTRO",
+    2844: "TIPO-ATA-12-CHAVES-B",
+    2799: "H12H06-B-FILA-OPUS",
+    1549: "O67b",
+    1941: "VINCULO-DE-HOJE-FORA-DO-CENSO",
+}
+
+
+class Descarte:
+    def write(self, texto):
+        return len(texto)
+
+    def flush(self):
+        pass
+
+
+@lru_cache(maxsize=1)
+def hoje():
+    from django.utils import timezone
+
+    return timezone.localdate()
+
+
+@lru_cache(maxsize=1)
+def universo(mes, ano):
+    # app/ponto/services/fechamento.py:505
+    from ponto.services.fechamento import universo_da_competencia
+
+    # app/ponto/janelas.py:66
+    from ponto.janelas import janela_fechamento
+
+    colabs = list(
+        universo_da_competencia(mes, ano)
+        .select_related("empresa")
+        .order_by("pk")
+    )
+    janelas = {
+        c.pk: janela_fechamento(mes, ano, c.empresa)
+        for c in colabs
+    }
+    return colabs, janelas
+
+
+def dias_inclusivos(inicio, fim):
+    for n in range((fim - inicio).days + 1):
+        yield inicio + timedelta(days=n)
+
+
+def resultado(pares, obs):
+    return {cid for cid, _ in pares}, len(pares), obs
+
+
+@lru_cache(maxsize=1)
+def carga(mes, ano):
+    # app/escala/alimentacao.py:54,83,107
+    from escala.alimentacao import (
+        celulas_do_periodo,
+        escalas_do_periodo_por_colab,
+        folgas_do_periodo,
+    )
+
+    colabs, janelas = universo(mes, ano)
+    inicio = min(i for i, f in janelas.values())
+    fim = max(f for i, f in janelas.values())
+
+    celulas = celulas_do_periodo(
+        [c.pk for c in colabs], inicio, fim
+    )
+
+    por_colab = defaultdict(dict)
+    for chave, celula in celulas.items():
+        por_colab[chave[0]][chave] = celula
+
+    geradoras = {
+        cel.escala_geradora_id
+        for cel in celulas.values()
+        if cel.escala_geradora_id is not None
+    }
+
+    vinculos = escalas_do_periodo_por_colab(
+        [c.pk for c in colabs],
+        inicio,
+        fim,
+        mais=list(geradoras),
+    )
+
+    folgas = folgas_do_periodo(
+        list({
+            v.pk
+            for lista in vinculos.values()
+            for v in lista
+        }),
+        inicio,
+        fim,
+    )
+
+    return celulas, por_colab, vinculos, folgas
+
+
+@lru_cache(maxsize=1)
+def fatos_da_competencia(mes, ano):
+    # app/core/feriados.py:96,135
+    from core.feriados import carregar, feriados_do_colab
+
+    # app/ponto/precedencia.py:259
+    from ponto.precedencia import fatos_do_periodo
+
+    colabs, janelas = universo(mes, ano)
+    _, por_colab, vinculos, folgas = carga(mes, ano)
+
+    inicio = min(i for i, f in janelas.values())
+    fim = max(f for i, f in janelas.values())
+    feriados = carregar(inicio, fim)
+
+    fatos = {}
+    for c in colabs:
+        i, f = janelas[c.pk]
+        cs = por_colab.get(c.pk, {})
+        vs = vinculos.get(c.pk, [])
+
+        feriados_dia = feriados_do_colab(
+            c, i, f,
+            carregados=feriados,
+            vinculos=vs,
+            celulas=cs,
+        )
+
+        fatos[c.pk] = fatos_do_periodo(
+            c, i, f,
+            feriados=feriados_dia,
+            vinculos=vs,
+            folgas_foto=folgas,
+            celulas_geradoras=cs,
+        )
+
+    return fatos
+
+
+def medir_2193(mes, ano):
+    # Juiz de vínculo: app/escala/alimentacao.py:240
+    from escala.alimentacao import vinculo_do_dia
+
+    # Origem/trabalha: app/escala/models.py:1841-1850
+    # Resposta do juiz: app/ponto/precedencia.py:358-418
+    celulas, por_colab, vinculos, _ = carga(mes, ano)
+    fatos = fatos_da_competencia(mes, ano)
+
+    candidatos = set()
+    atingidos = set()
+
+    for cid, dias in fatos.items():
+        cs = por_colab.get(cid, {})
+        vs = vinculos.get(cid, [])
+
+        for dia, fato in dias.items():
+            cel = celulas.get((cid, dia))
+
+            if not cel or cel.origem != "editada":
+                continue
+            if cel.trabalha is not True:
+                continue
+            if vinculo_do_dia(
+                cid, dia, vs, celulas=cs
+            ) is None:
+                continue
+
+            if fato["fatos"]["feriado"]:
+                candidatos.add((cid, dia))
+
+            if (
+                fato["faixa"] == "feriado"
+                and "trabalho" in fato["suprimidos"]
+            ):
+                atingidos.add((cid, dia))
+
+    return resultado(
+        atingidos,
+        f"fp_filtro={len(candidatos - atingidos)},"
+        f"fn_filtro={len(atingidos - candidatos)}",
+    )
+
+
+@lru_cache(maxsize=1)
+def incidencia_sem_faixa(mes, ano):
+    # app/ponto/models.py:583-615
+    from ponto.models import TipoAusencia
+
+    # Mapa e juiz reais: app/ponto/precedencia.py:52-79
+    from ponto.precedencia import _FAIXA_DE_TIPO, faixa_de
+
+    ativos = set(
+        TipoAusencia.objects.filter(ativo=True)
+        .values_list("codigo", flat=True)
+    )
+
+    respostas = {tipo: faixa_de(tipo) for tipo in ativos}
+    fora = ativos.difference(_FAIXA_DE_TIPO)
+
+    fallback = {
+        tipo
+        for tipo in fora
+        if respostas[tipo] == "atestado"
+    }
+
+    fatos = fatos_da_competencia(mes, ano)
+    atingidos = set()
+    tipos_incidentes = set()
+
+    # Lista de ausências efetivamente incidentes:
+    # app/ponto/precedencia.py:408
+    for cid, dias in fatos.items():
+        for dia, fato in dias.items():
+            incidentes = (
+                set(fato["fatos"]["ausencias"]) & fallback
+            )
+            if incidentes:
+                atingidos.add((cid, dia))
+                tipos_incidentes.update(incidentes)
+
+    return (
+        atingidos,
+        len(ativos),
+        len(fora),
+        len(fallback),
+        len(tipos_incidentes),
+    )
+
+
+def medir_2254(mes, ano):
+    pares, ativos, fora, fallback, incidentes = (
+        incidencia_sem_faixa(mes, ano)
+    )
+    return resultado(
+        pares,
+        f"ativos={ativos},sem_faixa={fora},"
+        f"fallback_atestado={fallback},incidentes={incidentes}",
+    )
+
+
+def medir_2830(mes, ano):
+    # Causa compartilhada com 2254:
+    # app/docs/BACKLOG.md:2254,2830
+    pares, ativos, fora, _, incidentes = (
+        incidencia_sem_faixa(mes, ano)
+    )
+    return resultado(
+        pares,
+        f"mesma_causa_2254,ativos={ativos},"
+        f"sem_faixa={fora},incidentes={incidentes}",
+    )
+
+
+def instante_com_fuso(valor):
+    # Validação do formato, conforme o contrato da chave:
+    # app/ponto/services/cartorio.py:744-756
+    if not isinstance(valor, str):
+        return False
+
+    try:
+        instante = datetime.fromisoformat(
+            valor.replace("Z", "+00:00")
+        )
+        return instante.utcoffset() is not None
+    except ValueError:
+        return False
+
+
+def medir_2844(mes, ano):
+    # estado_da_lampada(lampada, *, somente_lavrado=True)
+    # app/ponto/marcos.py:20-29
+    from ponto.marcos import estado_da_lampada
+
+    # app/ponto/models.py:12-16
+    from ponto.models import Batida
+
+    _, janelas = universo(mes, ano)
+    celulas, _, _, _ = carga(mes, ano)
+
+    atingidos = set()
+    quantidade = 0
+    tipos_reais = dict(Batida.TIPO_CHOICES)
+
+    for (cid, dia), cel in celulas.items():
+        inicio, fim = janelas[cid]
+        if not inicio <= dia <= fim:
+            continue
+
+        # Escritor das lâmpadas: cartorio.py:744-756
+        for lampada in (cel.ata or {}).get("lampadas") or []:
+            if not isinstance(lampada, dict):
+                continue
+            if estado_da_lampada(lampada) is not True:
+                continue
+            if lampada.get("tipo_real") not in tipos_reais:
+                continue
+            if lampada.get("isencao") or lampada.get("dispensada"):
+                continue
+
+            luz = lampada.get("luz")
+            if luz and not instante_com_fuso(luz):
+                atingidos.add((cid, dia))
+                quantidade += 1
+
+    return resultado(
+        atingidos,
+        f"lampadas_sem_instante={quantidade}",
+    )
+
+
+def medir_2799(mes, ano):
+    # app/ponto/models.py:403-474
+    from ponto.models import FechamentoMensal
+    from django.utils import timezone
+
+    colabs, janelas = universo(mes, ano)
+
+    carimbos = (
+        FechamentoMensal.objects.filter(
+            mes=mes,
+            ano=ano,
+            colaborador_id__in=[c.pk for c in colabs],
+            derivado_em__isnull=False,
+        )
+        .values_list("colaborador_id", "derivado_em")
+    )
+
+    futuros = set()
+    precoces = set()
+
+    for cid, derivado_em in carimbos:
+        inicio, _ = janelas[cid]
+
+        data_carimbo = (
+            timezone.localtime(derivado_em).date()
+            if timezone.is_aware(derivado_em)
+            else derivado_em.date()
+        )
+
+        # Janela real da competência: app/ponto/janelas.py:66
+        if inicio > hoje():
+            futuros.add(cid)
+
+        if inicio > data_carimbo:
+            precoces.add(cid)
+
+    afetados = futuros | precoces
+
+    # Dias abrangidos pelas janelas dos carimbos encontrados.
+    # Impacto diário em dinheiro: [nao verificado].
+    dias = sum(
+        (janelas[cid][1] - janelas[cid][0]).days + 1
+        for cid in afetados
+    )
+
+    return (
+        afetados,
+        dias,
+        f"carimbos_futuros={len(futuros)},"
+        f"carimbos_precoces={len(precoces)},"
+        "dias=cobertura_das_janelas",
+    )
+
+
+def medir_1549(mes, ano):
+    # CargaDaJanela(colaboradores, ini, fim, *, dias_anteriores=0)
+    # cobertura(self, colab, para) -> {data: Ausencia}
+    # app/ponto/turnos.py:3295,3404-3415
+    from ponto.turnos import CargaDaJanela
+
+    # app/ponto/models.py:316-372
+    from ponto.models import DiaPago
+
+    # rotulo_de(ausencia): app/ponto/services/dia_decidido.py:543
+    from ponto.services.dia_decidido import rotulo_de
+
+    # ate_ontem(data_fim, *, hoje)
+    # app/relatorios/cartao_pela_celula.py:37-39
+    from relatorios.cartao_pela_celula import ate_ontem
+
+    colabs, janelas = universo(mes, ano)
+    fatos = fatos_da_competencia(mes, ano)
+
+    inicio = min(i for i, f in janelas.values())
+    fim = max(f for i, f in janelas.values())
+
+    carga_periodo = CargaDaJanela(colabs, inicio, fim)
+
+    # Leitura do estoque lavrado.
+    # app/ponto/services/dia_pago.py:726-740
+    linhas = {
+        (cid, dia): minutos
+        for cid, dia, minutos in (
+            DiaPago.objects.filter(
+                mes=mes,
+                ano=ano,
+                versao="motor",
+                tipo=DiaPago.TIPO_DIA,
+                colaborador_id__in=[c.pk for c in colabs],
+            )
+            .values_list(
+                "colaborador_id", "data", "minutos_abonados"
+            )
+        )
+    }
+
+    atingidos = set()
+    sem_linha = set()
+    rotulos = {}
+
+    for c in colabs:
+        i, f = janelas[c.pk]
+        f = ate_ontem(f, hoje=hoje())
+
+        for dia, ausencia in carga_periodo.cobertura(
+            c, "folha"
+        ).items():
+
+            if not i <= dia <= f or ausencia.tipo != "atestado":
+                continue
+
+            fato = fatos[c.pk].get(dia)
+            if not fato:
+                continue
+
+            # app/ponto/precedencia.py:383-411
+            if (
+                fato["tipo_do_dia"] != "atestado"
+                or "folga" not in fato["suprimidos"]
+                or fato["fatos"]["feriado"]
+            ):
+                continue
+
+            if ausencia.pk not in rotulos:
+                rotulos[ausencia.pk] = rotulo_de(ausencia)
+
+            # Palavra usada pelo PDF:
+            # app/relatorios/pdf_espelho.py:636-646
+            if not rotulos[ausencia.pk].endswith("(abonado)"):
+                continue
+
+            chave = (c.pk, dia)
+            if chave not in linhas:
+                sem_linha.add(chave)
+            elif linhas[chave] == 0:
+                atingidos.add(chave)
+
+    return resultado(
+        atingidos,
+        f"item9_rotulo_abonado_abono_zero,"
+        f"sem_linha_lavrada={len(sem_linha)}",
+    )
+
+
+def medir_1941(mes, ano):
+    # piso_visual(colaborador, hoje)
+    # app/ponto/services/espelho.py:17-53
+    from ponto.services.espelho import piso_visual
+
+    # app/ponto/janelas.py:72,78
+    from ponto.janelas import janela_atual, janela_anterior
+
+    # app/escala/alimentacao.py:240
+    from escala.alimentacao import vinculo_do_dia
+
+    # app/core/constants.py:5
+    from core.constants import DATA_INICIO_OPERACAO
+
+    colabs, janelas = universo(mes, ano)
+    _, por_colab, vinculos, _ = carga(mes, ano)
+
+    atingidos = set()
+    dias_examinados = 0
+
+    for c in colabs:
+        i, f = janelas[c.pk]
+
+        # Alcance efetivo do drawer:
+        # app/colaboradores/services/drawer.py:114-126
+        anterior = janela_anterior(hoje(), c.empresa)
+        atual = janela_atual(hoje(), c.empresa)
+
+        inicio = max(i, anterior[0], DATA_INICIO_OPERACAO)
+        fim = min(f, atual[1], hoje())
+
+        if inicio > fim:
+            continue
+
+        piso = piso_visual(c, hoje())
+        cs = por_colab.get(c.pk, {})
+        vs = vinculos.get(c.pk, [])
+
+        for dia in dias_inclusivos(inicio, fim):
+            dias_examinados += 1
+
+            if dia >= piso:
+                continue
+
+            if vinculo_do_dia(
+                c.pk, dia, vs, celulas=cs
+            ) is not None:
+                atingidos.add((c.pk, dia))
+
+    return resultado(
+        atingidos,
+        f"drawer_vinculo_valido_excluido,"
+        f"dias_examinados={dias_examinados}",
+    )
+
+
+@lru_cache(maxsize=1)
+def exportada_errada(mes, ano):
+    # ExportacaoDominio: app/folha/models.py:75-104
+    # anotar_vigencia(regs): app/folha/models.py:203-222
+    from folha.models import ExportacaoDominio, anotar_vigencia
+
+    # competencia_entregue(empresa_id, mes, ano, registro=False,
+    #                      *, exportacoes=None)
+    # app/folha/export.py:668-706
+    from folha.export import competencia_entregue
+
+    registros = anotar_vigencia(list(
+        ExportacaoDominio.objects.filter(mes=mes, ano=ano)
+        .only(
+            "pk", "empresa_id", "mes", "ano",
+            "gerado_em", "invalidada_em",
+        )
+        .order_by()
+    ))
+
+    grupos = defaultdict(list)
+    for r in registros:
+        grupos[r.empresa_id].append(r)
+
+    for empresa_id, grupo in grupos.items():
+        if competencia_entregue(
+            empresa_id, mes, ano,
+            registro=True,
+            exportacoes=grupo,
+        ) is not None:
+            # Atribuição monetária à causa: [nao verificado].
+            return "nao_medido"
+
+    # Nenhuma entrega vigente nessa competência.
+    return "nao"
+
+
+def competencias_2799():
+    # app/ponto/models.py:403-474
+    from ponto.models import FechamentoMensal
+
+    comps = PADRAO | {(5, 2026), (6, 2026)}
+
+    carimbadas = (
+        FechamentoMensal.objects
+        .filter(ano__gte=2026, derivado_em__isnull=False)
+        .order_by()
+        .values_list("mes", "ano")
+        .distinct()
+    )
+
+    for mes, ano in carimbadas:
+        if (ano, mes) >= (2026, 12):
+            comps.add((mes, ano))
+            anterior = (
+                (12, ano - 1) if mes == 1 else (mes - 1, ano)
+            )
+            comps.add(anterior)
+
+    return comps
+
+
+def executar(linha, funcao, mes, ano, amostras):
+    prefixo = (
+        f"MEDIDA {linha} {OBRAS[linha]} comp={mes:02d}/{ano}"
+    )
+
+    try:
+        with redirect_stdout(Descarte()), redirect_stderr(Descarte()):
+            colabs, _ = universo(mes, ano)
+
+            if colabs:
+                ids, dias, obs = funcao(mes, ano)
+                exportada = exportada_errada(mes, ano)
+
+        if not colabs:
+            print(f"{prefixo} universo=SEM UNIVERSO")
+            return
+
+        # Limite acumulado de 10 IDs distintos por dívida.
+        restantes = 10 - len(amostras[linha])
+        novos = sorted(ids - amostras[linha])[:restantes]
+        amostras[linha].update(novos)
+
+        if novos:
+            obs += ",ids=" + ",".join(str(int(pk)) for pk in novos)
+
+        print(
+            f"{prefixo} universo={len(colabs)} "
+            f"colabs={len(ids)} dias={dias} "
+            f"minutos=nao_medido exportada_errada={exportada} "
+            f"obs={obs}"
+        )
+
+    except Exception as erro:
+        print(f"ERRO {linha} {type(erro).__name__}")
+
+
+def principal():
+    logging.disable(logging.CRITICAL)
+
+    try:
+        with redirect_stdout
+
+[truncado em 20000 de 21101 caracteres]
 
 ## 19/12 02:43 · sessao 9504d6467f33 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -1821,20 +2478,4 @@ Cumprida essa prova, voltar à SELOS n9. `app/docs/CORTES.md:727`.
 - Cada handoff do topo lança 1 Bash, 4 Python e 6 Git esperados na fixture sem repositório. São dois handoffs por unidade `casos_topo`. `bin/tests/test_censo_antes_da_vaga.sh:1746-1750,1783,1800`; `bin/handoff_sessao.sh:36-48,233-241,283-319`.
 - A candidata de maior interesse adicional é isolar as fontes de métricas de `casos_linha`. Até 24 chamadas `--linha` podem provocar 48 varreduras do histórico Claude. Seus números de censo vêm de fixtures próprias. O ganho temporal é [nao verificado]. `bin/disjuntor.py:4492-4523,4600-4606,4783-4802`; `bin/tests/test_censo_antes_da_vaga.sh:1899,1935-1940,1959-1963,2272,2317-2318,2325,2343-2344`.
 
-## 19/12 02:31 · sessao 75e087e11739 · - · - · origem=Ronald (tmux)
-
-Barateamentos recomendados, em ordem estimada de ganho/risco.
-
-| Mudança | Preservação da prova | Custo estimado |
-|---|---|---|
-| Limpar `chamadas.log` quando `_base_aval` já elimina todos os recibos e os recria. | Mantém históricos dentro dos casos, pid/hash próprios e novos recibos válidos. Elimina histórico de fixtures extintas que `_prova_conferencia` percorre integralmente. `bin/tests/test_censo_antes_da_vaga.sh:654–701`, `bin/disjuntor.py:3652–3671`. | 2–4 linhas [nao verificado] |
-| Preparar um molde compilado pelo pai, antes dos quatro lotes. | Poupa três cópias integrais e seis chamadas `compileall`. Cada lote mantém cópia julgada privada, restauração, conferência e recompilação do alvo mutado. `bin/tests/test_censo_antes_da_vaga.sh:136–140,284–341,2222–2227`. | 8–15 linhas [nao verificado] |
-| Calcular o prefixo relativo uma vez por diretório em `_foto` e `_ficha`. | Mantém inventário, atributos, comparação byte a byte e conferência independente. `bin/tests/test_censo_antes_da_vaga.sh:241–247,290–328`. | 6–10 linhas [nao verificado] |
-| Gerar JSON de fixture pelo `mao` no forno. | Mantém `json.dumps`, mesmo payload e julgamentos em processos próprios. Atualmente são 38 chamadas textuais de fabricação de payload em `casos_pretool`. `bin/tests/test_censo_antes_da_vaga.sh:1472–1488,1545–1731`. | 15–30 linhas [nao verificado] |
-| Consolidar o primeiro `git log` de `_pouso_conferido` com pais e corpo. | Poupa uma chamada git no pouso comum, preservando raiz, ordem, pais, marcas exatas e fotografia. Exige ajustar as âncoras dos mesmos mutantes e recertificar os leitores do juiz vivo. `bin/disjuntor.py:3473–3491`, `bin/tests/test_censo_antes_da_vaga.sh:2388–2394`. | 10–25 linhas [nao verificado] |
-
-Ganho temporal individual de todas as propostas [nao verificado].
-
-Contrato do construtor. Começar pelo próprio selo. RED para unidade omitida, duplicada, recibo absent​e ou trocado, falsa morte por `PREPARO`/`EXECUTOR`, âncora ausente, compilação falha, cópia contaminada, senha incorreta ou forno morto. Preservar todos os 168 mutantes, as oito origens reais, os oito controles e as seis negativas simultâneas do topo. Medir A/B integral pelo rito existente, com quatro lotes e mesmo teto. `bin/tests/test_censo_antes_da_vaga.sh:146–159,205–218,277–341,419–548,1848–1854,2199–2251`.
-
-_4744 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4745 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
