@@ -713,6 +713,16 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:26 DECIDIDO PELA LEI PRINCIPIO 7b e PARADA 3 (UI-SETAS-CLASSE): pousa a s14 (925d8b1a6) sem a s15 e a s16. Arvore do pouso 6cc7f69b4, com a suite inteira e o opus final no ar. | contestavel
 - 22:26 DESPACHO UI-GAVETA-ESCRITOR-UNICO: entrada de obra -> Codex leitura | ESCADA-PELA-COTA-1312-1825: construtor_c5 -> Codex construtor
 - 22:26 colhido PISTA-PESO prova_c4/r.rc (22:23 rc=1): controle 19 de 19, RED pelo motivo certo e os 14 mutantes caem. O rc 1 vem do meu criterio: B2 e B3 caem por estouro do prazo que o proprio caso mede, e eu exigia AssertionError.
+- 22:28 colhido PISTA-PESO verif_c4/r.rc (22:28 rc=0): bloqueia 5, eram 4, em outro arquivo. Nenhum construtor abre antes da decisao do desenho.
+- 22:28 DESPACHO PISTA-PESO: desenho_c4 (continuar, reduzir ou redesenhar) -> Codex leitura
+- 22:30 UI-SETAS-CLASSE: opus final APROVADO na arvore 873dc72e1 (laudo_s14p.md), 0 bloqueios e 9 itens de fila. Na gaveta da Folha o Raio-X so le o recorte ao abrir. O pouso_s14p esta armado e so larga com a inteira_s14p verde.
+- 22:30 colhido UI-GAVETA-ESCRITOR-UNICO entrada/r.rc (22:30 rc=0): o sistema nao impede e a cura cabe na origem; falta medir quantos afeta, entao ainda nao e obra.
+- 22:30 DESPACHO UI-GAVETA-ESCRITOR-UNICO: texto da sonda de impacto -> Codex leitura
+- 22:32 colhido MOTOR-LE-O-TURNO construtor_n1i/r.rc (22:30 rc=0): so testes, commit 94eb8f5d6 na copia; o caso do col879 fica vermelho ate o `!` do motor. recorte_n1i roda os 2 mutantes que sobreviveram na n1h.
+- 22:32 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f2/r.rc (22:30 rc=0): parte 1, so o juiz (01bb5adc6); o motor segue com 4 sitios proprios. recorte_f2 no ar com 27 mutantes; construtor_f3 liga o motor quando o controle da parte 1 sair verde.
+- 22:32 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: ligar o motor e o oraculo ao juiz -> Codex construtor
+- 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
+- 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_f4h/r.rc (22:17 rc=1): 13 vermelhos em 20.736, todos desta volta (a f4g passou inteira), 3 causas: dia derivado do carimbo da lavra na lista do admin, except que engole, e leitor da folha importando oferta de endereco alem da tarefa (L-129). Os selos estao certos.
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO verif_f4h/r.rc (22:17 rc=3): nao abriu, a volta nao ficou verde.
@@ -13640,6 +13650,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**18/12 22:30:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f378255b9 (701 car., na trilha privada)
 
 **18/12 21:40:53 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:721e7c858d (52 car., na trilha privada)
 
