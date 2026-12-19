@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 21:29** · publicado em **18/12/2026 21:29** (UTC-3)
+> Ultima resposta processada: **18/12/2026 21:35** · publicado em **18/12/2026 21:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 21:35 · sessao c8b15bd95ffd · - · - · origem=Ronald (tmux)
+
+Triagem entregue ao agente principal.
+
+- **Regressões diretamente atribuíveis à obra:** transferência de posto de desligado e aprovação de mensal cuja competência mudou durante a espera. `app/colaboradores/views.py:1518`, `app/colaboradores/services/colaborador.py:62`, `app/ponto/views.py:1527`.
+- **Dublês e fixtures envelhecidos:** 30 ImportError, dois NameError, três testes de transferência, quatro ocorrências de ordem de travamento no feriado e testes concorrentes que interceptam a eleição da irmã. As referências individuais foram encaminhadas. [nao verificado]
+- **Vermelhos de origem ainda indeterminada:** cobrança `resolvido`, justificativa `pendente`, PID `gerando`, relógio congelado e demais relatórios. A confirmação de que já existiam em `5f5967071` está [nao verificado], pois a cópia não contém histórico Git.
+- Os totais dos anexos apresentam inconsistência na discriminação, especialmente nas duas ocorrências de pendências cadastrais e no segundo erro do diagrama. A repartição exata das 68 está [nao verificado].
+
+Nenhuma escrita executada.
+
+## 18/12 21:35 · sessao d753323db915 · - · - · origem=Ronald (tmux)
+
+**Q1 — dano e ponto único.** O PRONTO exige preservar integralmente `FechamentoMensal` guardado, exceto pela REGEN nominal, e comprovar hash estável após edição de vínculo. A fonte existente é `app/ponto/services/fechamento.py:1626` e a exclusividade está selada em `app/folha/tests/test_chokepoint_folha_gate.py:72`. O predicado existente conjuga chave cadastrada e K6 vigente. A expansão da trava para todas as bordas excede esse predicado. `app/docs/BACKLOG.md:1533`, `app/ponto/services/fechamento.py:1978-1991`, `app/folha/export.py:700-705`.
+
+**DECIDIDO PELA LEI L-007 + MENOS-E-MAIS: C.** A guarda fica no escritor, respeitando a atualização de exportadas livres da L-113 e a proteção da batida da L-030. `app/docs/LEIS.md:65,78,160`, `CLAUDE.md:175`.
+
+**CENSO FECHADO**
+
+`leitores:`
+
+- Prontidão e seus consumidores. `app/folha/export.py:1221`, `app/ponto/services/fechamento_lista.py:97`, `app/folha/management/commands/simular_folha.py:87`.
+- Vencimento do derivado e teto da ausência aberta. `app/ponto/services/fechamento.py:2120,2173,2199`, `app/ponto/management/commands/projecoes_vencidas.py:64`, `app/ponto/services/ausencia.py:177`.
+- Retrato, foto E4B, hash da frota e conferência REGEN. `app/folha/retrato_folha.py:1480`, `app/chamados/services/foto_e4b.py:301`, `app/ponto/management/commands/lavrar_dias_pagos.py:68-79`, `app/ponto/portas/regen_exportada.py:158-184`.
+
+`escritores:`
+
+- Recálculo, nascimento e atualização. `app/ponto/services/fechamento.py:1192,1198,1397,1417`.
+- Aprovação em lote e individual. `app/ponto/services/fechamento.py:1657,1670`.
+- Reabertura em lote, individual e de período. `app/ponto/services/fechamento.py:1702,1712,1841`.
+- REGEN nominal e restauração genérica. `app/ponto/services/fechamento.py:1726,1734,1746`.
+- Invalidadores de previsto e derivado. `app/ponto/services/fechamento.py:2065,2082`.
+- Exclusão restrita ao ensaio. `app/ponto/services/fechamento.py:2240`, `app/ponto/management/commands/zerar_dados_operacionais.py:92-94`.
+- Escritores de vigência consumida pelo K6. `app/folha/views.py:280`, `app/folha/management/commands/regerar_txt_dominio.py:123-127`, `app/folha/models.py:143,174`.
+
+`DECISOES:`
+
+- Preservar a corrida entre a primeira entrega e a escrita de uma chave cadastrada. Uma simples consulta ao K6 seguida de atualização permite que a entrega vença entre as duas operações. Ambas as portas de TXT adquirem Empresa. `app/folha/views.py:135`, `app/folha/management/commands/regerar_txt_dominio.py:67`.
+- Concentrar a sincronização nas chaves cadastradas. Em contexto que já adquiriu dono sem Empresa, reusar o adiamento pós-commit da lavra quando necessário para evitar inversão. Relê-se FK, corte e K6 no novo ato. O adiamento tem uma janela entre commits que deve ser coberta por RED. `app/ponto/services/cartorio.py:2421-2435,2494-2499`.
+- Preservar as travas independentes exigidas pela regeneração com cobrança viva. `app/ponto/portas/celula.py:273-283`.
+- Preservar a REGEN nominal, cujo universo e identidade de chamador já são conferidos. `app/ponto/services/fechamento.py:1726-1743`.
+- Conferir linha completa e hash da frota. O hash de `lavrar_dias_pagos` inclui previsto e derivado, mas exclui atualizado. `app/ponto/management/commands/lavrar_dias_pagos.py:68-79`.
+
+**REDs:** resposta real pelo app em competência livre e guardada, disputa com primeira entrega pelo POST e pelo comando, ambas as precedências, FK e corte alterados durante a aquisição, aprovação/reabertura, revogação, chave alternativa cadastrada, nascimento do mensal e REGEN nominal. Prova de ordem com duas conexões: C já adquirido e a outra conexão com E esperando C; ambas devem terminar, com preservação da guarda e do ato. `app/api/views.py:2634`, `app/ponto/services/ausencia.py:433`, `app/folha/views.py:135`, `app/ponto/services/fechamento.py:2393-2420`, `app/ponto/portas/regen_exportada.py:148-157`.
+
+**Mutantes:** remover individualmente cada veto, antecipar K6 à espera, inverter E/C, suprimir a invalidação livre, usar a FK antiga, fixar 09, tratar todo exportado como guardado, retirar o snapshot/trilha nominal e executar callback antes do commit. `app/ponto/services/fechamento.py:1986,2073,2121,2405`, `app/ponto/portas/regen_exportada.py:173-182`.
+
+`perguntas de lei: 0` — `app/docs/BACKLOG.md:1533`, `app/docs/LEIS.md:65,78,160`, `CLAUDE.md:175`.
+
+Identidade do commit, execução de concorrência e mutantes [nao verificado]. A cópia não contém metadados `.git`. [nao verificado]
+
+## 18/12 21:34 · sessao 37878f1a4363 · - · - · origem=Ronald (tmux)
+
+**Censo de travas.** São 55 chamadas diretas de produção a `travar_colaboradores_do_evento`. O helper já adquire Empresa antes de Colaborador quando inicia sem trava anterior. Se encontra Colaborador registrado, exige Empresa previamente registrada e na ordem correta. `app/ponto/services/fechamento.py:2373-2418`
+
+- **A:** ampliar exigência às bordas mantém a ordem apenas se todos os atos compostos forem abrangidos. Há inversão demonstrável na validação da foto (`app/api/foto_recebida.py:92-96` → `app/chamados/services/validacao.py:761`) contra o TXT (`app/folha/views.py:135,222` → `app/ponto/services/fechamento.py:1644,2405-2412`). Há ainda Agendamento → Empresa no espelhamento sob atomic externo (`app/ferias/models.py:444-449`) contra Empresa → Colaborador → Agendamento (`app/ferias/services.py:675-677,650-655`).
+- **B:** suprimir a exigência do helper permite as inversões acima. O helper já implementa a aquisição canônica quando ainda não existem travas registradas. `app/ponto/services/fechamento.py:2397-2418`
+- **C:** conservar a proteção apenas no escritor de competência cadastrada na guarda, utilizando os protocolos existentes nas respectivas portas. Competência cadastrada ainda livre exige serialização quando puder tornar-se entregue durante a operação. `app/ponto/services/fechamento.py:39-55,1106-1138,1978-1990`
+
+A resposta do app e da web usa o núcleo comum, cujo atomic de resposta termina antes da materialização da ausência. A existência de atomic externo altera essa condição. `app/api/views.py:2634`, `app/chamados/views.py:1316`, `app/chamados/services/disputa_emissao.py:1635-1709,1750`, `app/chamados/services/materializacao.py:1146`
+
+A batida grava o fato primeiro e agenda o recálculo serializado pelo commit. Adquirir Empresa antes da batida levaria a contenção ao próprio registro do fato. O custo novo permanece [nao verificado]. `app/ponto/registro_batida.py:226-243,267-277`, `app/ponto/services/fechamento.py:2312,2341-2348,2432-2439`
+
+**DECIDIDO PELA LEI COMP11-SEM-TRAVA-1712-1845: C.** O corte preserva a guarda da 09 e expressamente determina recálculo das competências abertas sem nova trava. `app/docs/CORTES.md:725`. Preservar também as exigências anteriores do estoque e da REGEN. `app/chamados/models.py:5416-5434`, `app/ponto/portas/regen_exportada.py:148`
 
 ## 18/12 21:29 · sessao 0e52996e0129 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1646,76 +1711,4 @@ O aval anterior da INTERVALO-V2 também está registrado, com escopo literal da 
 
 Nenhum arquivo foi criado, editado ou apagado.
 
-## 18/12 20:47 · sessao b1efde71317f · PISTA-PESO · verificador · origem=Code
-
-RESUMO: verde | proximo: construir pouso A | onde: x_3_brief.md:4 [nao verificado]
-
-**A. Conferência.** Os fundamentos conferem.
-
-- Servidor com padrão 8, executor com duas vagas fixas e sem controle da soma dos pesos. `x_4_servidor.sh:15-26`, `x_5_roda.sh:25-37`.
-- Certificação em parallel 8 preservada. `bin/suite.sh:201-204`, `app/docs/PROMPTS.md:2835`.
-- O estado percorre todo `runs`, com dois processos por entrada terminada ou rodando e um por entrada na fila. `x_4_servidor.sh:34-40`.
-- Os cinco simuladores de ping e o mutante da divisão conferem. `bin/tests/test_suite_pista_c16.sh:89,365`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`.
-
-**B. Escopo.** A divisão em entregas preserva os dois avais. A FIFO estrita aperfeiçoa a ordem pretendida pelo executor atual. A retenção está expressamente autorizada pelo segundo aval. As correções finais de instalação e desligamento conferem com o contrato das 20:44. `x_5_roda.sh:10-23`, `x_7_os_dois_avais.txt:1-2`, `x_8_contrato_e_corte.txt:13`, `x_2_texto_da_sessao.md:23`.
-
-**C. Leis.** Nenhuma oposição identificada. O desenho atende à origem, ao escopo literal, ao RED e ao rito pétreo. Os dois selos fechados cabem ao Codex no pouso B, com opus final e APROVA-DIFF. `CLAUDE.md:11-33,293-307`, `bin/codex_pergunta.sh:338-359`.
-
-**D. Pronto.** Verificável pelos REDs e mutantes do selo de admissão, certificação, hashes instalados, teste dos painéis indisponíveis e medição das quatro grandezas por pista durante duas horas antes e depois. O fechamento exige efeito real registrado no RELATO. `x_3_brief.md:34-57`, `x_1_aval.txt:1`, `.claude/skills/raias-e-pouso/SKILL.md:68-73`.
-
-**[nao verificado]** Núcleos, carga, CPU, memória, swap, simultaneidade das suítes, tempos observados, falha efetiva do NOC, 5566 entradas, 1,7 GB, tamanhos e igualdade dos scripts instalados. Tampouco está comprovada a conclusão das medições. Isso permite construir, mas impede declarar a obra concluída.
-
-perguntas de lei: 0
-
-## 18/12 20:46 · sessao 2f61c9bda575 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: verde | proximo: construir pouso A | onde: bin/suite.sh:514
-
-**A. Conferência**
-
-- O estado percorre todo `runs`, com dois processos por job terminado ou em voo e um por job na fila. A retenção está autorizada. `x_4_servidor.sh:34-40`.
-- O executor usa duas vagas por padrão, independentemente do peso. O servidor adota parallel 8 quando omitido. `x_5_roda.sh:25-35`, `x_4_servidor.sh:15-27`.
-- Os cinco simuladores do ping antigo conferem, inclusive a classificação dos dois selos pétreos. `bin/codex_pergunta.sh:345-358`, `bin/tests/test_suite_pista_c16.sh:89`, `bin/tests/test_suite_pouso_na_pista.sh:133`, `bin/tests/test_suite_rota_pista.sh:59,477`, `bin/tests/test_acorda.sh:386`.
-- A referência original `RELATO:3` foi atualizada para `app/docs/RELATO.md:5` no anexo x_8.
-- Horários, tamanhos 2632/3461 bytes, identidade das cópias, 5566 entradas, 1,7 GB e todas as medições de carga, memória, CPU, duração e NOC [nao verificado]. Isso não altera a decisão de construir.
-
-**B. Escopo**
-
-As entregas separadas preservam os dois avais. A admissão fica no servidor, o cliente atual aceita a gramática ampliada e a correção da rota fica devida no pouso B, assim como os painéis em entrega própria. A ordem de instalação e reversão coincide com o contrato das 20:44 fornecido em x_8. `bin/suite.sh:501-516`, `x_2_texto_da_sessao.md:23`, `x_3_brief.md:20-31`.
-
-**C. Lei**
-
-Nenhuma oposição encontrada. O corte está registrado em `app/docs/LEIS.md:557`. A divisão técnica cabe na PARADA 5. Concorrência exige revisão e mutantes. Os selos fechados do pouso B exigem construção pelo Codex, opus final e APROVA-DIFF. `CLAUDE.md:171-179,293-307`, `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
-
-O cancela permanece limitado à volta superada da mesma obra, com registro no RELATO. `app/docs/RELATO-ARQUIVO.md:45752`.
-
-**D. Pronto**
-
-- Pouso A: selo adversarial, RED, mutantes, inteira certificada e hashes instalados conferidos. `x_3_brief.md:20-31`, `CLAUDE.md:22-37`. [nao verificado]
-- Obra completa: pousos A e B, painéis entregues, quatro medidas por pista durante 2 h antes e 2 h depois, registradas no RELATO. `app/docs/CORTES.md:780` (anexo x_8).
-
-Resultados das provas e medições completas [nao verificado].
-
-perguntas de lei: 0
-
-## 18/12 20:45 · sessao b52c7157bd09 · - · - · origem=Ronald (tmux)
-
-**FALHA_CONTROLE.** O acesso concreto vulnerável é `m.localizar(instante).replace(...)`, na função `ao_minuto` do script x₂. Uma lâmpada pode ter `acesa=True` e `instante_luz=None`, pois esses campos são derivados independentemente. A main verifica a existência dos instantes ao reconhecer a pausa, mas o script chama `instante_real` sem essa guarda quando ambas as lâmpadas estão acesas. Como `localizar(None)` devolve `None`, o acesso a `.replace` levanta `AttributeError`. A ocorrência desse caminho nos 28 casos permanece [nao verificado]. (`app/ponto/marcos.py:20-29`; `app/ponto/juiz_batida.py:89-122`, `385-395`; `app/ponto/motor_calculo_v2.py:73-79`)
-
-O censo da fatia 4 cobriu todo o universo informado em x₁, indicando que a passagem A chegou à publicação do censo. A0 já executa os métodos instrumentados com a troca desativada. O sítio exato e a fase exata da falha permanecem [nao verificado].
-
-A apuração ocorre antes do bloco que encapsula exceções em `RuntimeError`, permitindo que um `AttributeError` da instrumentação escape diretamente. (`app/ponto/services/fechamento.py:413-418`, `991-994`, `1099`, `1573-1576`)
-
-Mudança mínima no `except` de `FALHA_CONTROLE` do script x₂, sem imprimir mensagens de exceção, valores ou variáveis locais:
-
-```python
-import traceback
-
-# Dentro do except existente
-for frame, linha in traceback.walk_tb(exc.__traceback__):
-    print(f"{frame.f_code.co_filename}:{linha}")
-```
-
-A pilha inteira permite identificar tanto o acesso defeituoso quanto seu chamador. A execução desse diagnóstico permanece [nao verificado].
-
-_4539 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4542 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
