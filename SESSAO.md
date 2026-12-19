@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 05:27:40.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (76.8 MB). Acoes na janela: **1241**.
+**Medido em 19/12/2026 05:33:15.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (76.8 MB). Acoes na janela: **1243**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:30:32 | Bash | Espera única por resultado novo das obras | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 05:30:26 | Bash |  | `cd /home/ronald/saas-hasner; /bin/grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bm68c1z4v.output \| cut -c1-250; bash /tmp/claude-1001/s/863293328147/scratchpad/colhe.sh 2>/dev/null \| cut -c1-2500 \| head -45; echo == novos; find logs -mindepth 2 -name 'r.rc' -mmin -8 -printf '%TH:%TM %p ' -exec head -c 200 {} \; 2>/dev/null; date` |
 | 05:25:22 | Bash | Espera única por resultado novo das obras | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 05:25:19 | Bash | Confere a volta c10 e registra a colheita | `cd /home/ronald/saas-hasner; A=logs/APP-MENSAGENS-MSG-0; /bin/grep -aE '^Ran \|^OK\|^FAILED\|RECIBO PISTA: (id\|Ran)\|^VOLTA_\|^rc=' $A/volta_c10/volta.log $A/volta_c10/*.out \| cut -c1-200 \| tail; echo == recorte; /bin/ls $A/recorte_c10; cat $A/recorte_c10/r.rc $A/recorte_c10/placar.txt 2>/dev/null \| tail -15; echo == B3; git merge-base --is-ancestor 382022dc4 main && echo pousou \|\| echo fora ...` |
 | 05:25:06 | Bash |  | `cd /home/ronald/saas-hasner; /bin/grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/btg4jv6hd.output \| cut -c1-250; bash /tmp/claude-1001/s/863293328147/scratchpad/colhe.sh 2>/dev/null \| cut -c1-2500 \| head -45; echo == novos; find logs -mindepth 2 -name 'r.rc' -mmin -8 -printf '%TH:%TM %p ' -exec head -c 200 {} \; 2>/dev/null; echo ...` |
