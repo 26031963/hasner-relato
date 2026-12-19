@@ -721,6 +721,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 22:32 colhido MOTOR-LE-O-TURNO construtor_n1i/r.rc (22:30 rc=0): so testes, commit 94eb8f5d6 na copia; o caso do col879 fica vermelho ate o `!` do motor. recorte_n1i roda os 2 mutantes que sobreviveram na n1h.
 - 22:32 colhido INTERVALO-PRE-ASSINALADO-CONTRATO construtor_f2/r.rc (22:30 rc=0): parte 1, so o juiz (01bb5adc6); o motor segue com 4 sitios proprios. recorte_f2 no ar com 27 mutantes; construtor_f3 liga o motor quando o controle da parte 1 sair verde.
 - 22:32 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: ligar o motor e o oraculo ao juiz -> Codex construtor
+- 22:34 colhido PISTA-PESO desenho_c4/r.rc (22:33 rc=0): refazer o ciclo de vida do job com o Docker como unica autoridade; saem sete marcas em arquivo, a recuperacao destacada e a drenagem por /proc.
+- 22:34 DECIDIDO PELA LEI 7b PRINCIPIO e LEI-AKITA 1: PISTA-PESO c5 refaz o ciclo de vida sobre a c4 | contestavel. Prova no Docker da VM em logs/PISTA-PESO/construtor_c5/x_8_docker_real.txt.
+- 22:34 DESPACHO PISTA-PESO: c5 -> Codex construtor
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
