@@ -1,7 +1,186 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 03:16** · publicado em **19/12/2026 03:17** (UTC-3)
+> Ultima resposta processada: **19/12/2026 03:26** · publicado em **19/12/2026 03:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 03:26 · sessao 7ce1ace56201 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, R1-R3, mutantes e suite | onde: app/chamados/reconciliador.py:1105
+
+## Diagnóstico
+
+O caminho medido passa por `abrir`, no ramo `_costura_no_vivo` (`app/chamados/reconciliador.py:1032,1106,1125`).
+
+O anexo x_4 demonstra as três operações acrescentadas pela c8:
+
+- Consulta 162 — SAVEPOINT externo.
+- Consulta 163 — aquisição redundante da trava do colaborador.
+- Consulta 169 — RELEASE SAVEPOINT externo.
+
+As consultas 165–168 correspondem ao atomic, à trava e ao dedup próprios de `ChamadoColaborador.abrir` (`app/chamados/models.py:998-1005`).
+
+## Cura entregue
+
+O atomic externo e a aquisição antecipada da trava passam a ocorrer somente no ramo de emissão. A costura no chamado vivo utiliza a proteção existente em `abrir` (`app/chamados/reconciliador.py:1103-1125`).
+
+A consulta de cobrança viva permanece sob a trava, abrangida pelo mesmo atomic que envolve o nascimento (`app/chamados/reconciliador.py:1105-1137`).
+
+### Conta esperada
+
+Considerando `Q` como o custo da consulta de cobrança viva e `A` como o custo de preparar o contexto e executar `abrir`:
+
+| Caminho | j2 | c8 | Cura |
+|---|---:|---:|---:|
+| Veto | Q | Q + 3 | Q + 3 |
+| Nascimento | Q + A | Q + A + 3 | Q + A + 3 |
+| Costura no vivo | A | A + 3 | A |
+| Batida do selo | 223 | 226 | **223** |
+
+Fonte: x_4, consultas 158–169, e `app/chamados/reconciliador.py:1105-1137`. Total após a cura [nao verificado].
+
+O teto continua em 224 (`app/ponto/tests/test_selo_chokepoint_escrita.py:291`).
+
+## RED e controles
+
+- R1–R3 preservados integralmente (`app/chamados/tests/test_emissao_reemite_c2.py:402-441`).
+- O RED de desempenho já existe em `app/ponto/tests/test_selo_chokepoint_escrita.py:531`.
+- R4 é dispensável nesta solução, pois o veto continua no ramo existente, sob a trava (`app/chamados/reconciliador.py:1106-1124`).
+- Selo de memória executado com dois testes OK. Os dublês existentes atendem à cura (`app/chamados/tests/test_e4b_c4v11_memoria.py:85-119`).
+
+Certificação ORM, RED dos mutantes e suite [nao verificado]. [nao verificado]
+
+## Mutantes
+
+Os quatro diffs foram conferidos com `git apply --check` e compilação em memória.
+
+### M1 — Remove a trava antecipada
+
+RED esperado em R1 pela duplicação da cobrança (`app/chamados/tests/test_emissao_reemite_c2.py:419`).
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1104,7 +1104,6 @@
+     # Na costura no vivo, abrir ja tem seu atomic e trava para o dedup.
+     with nullcontext() if _costura_no_vivo else transaction.atomic():
+         if not _costura_no_vivo:
+-            PerguntaDisputa.trava_do_colaborador(colab)
+             from itertools import chain
+ 
+             from chamados.catalogo.modulos import MOTIVOS
+```
+
+### M2 — Remove a consulta sob a trava
+
+O caminho escolhido possui uma única execução do predicado. Sua remoção permite o nascimento indevido, que R1 detecta (`app/chamados/tests/test_emissao_reemite_c2.py:419`).
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1105,23 +1105,6 @@
+     with nullcontext() if _costura_no_vivo else transaction.atomic():
+         if not _costura_no_vivo:
+             PerguntaDisputa.trava_do_colaborador(colab)
+-            from itertools import chain
+-
+-            from chamados.catalogo.modulos import MOTIVOS
+-            from chamados.juizes import cobranca_viva_do_dia, dia_do_fato, motivos_atendidos
+-
+-            _vivo = cobranca_viva_do_dia(colab, MOTIVOS, _d_hz)
+-            # C8 elege a mais nova. Outra cobranca pode responder ao motivo, inclusive
+-            # a do acervo sem FK e com a chave de dia declarada no catalogo.
+-            _outros = ChamadoColaborador.objects.filter(
+-                colaborador=colab, modulo_origem__in=MOTIVOS, status_local__in=VIVOS,
+-            ).select_related('celula')
+-            if _vivo is not None:
+-                _outros = _outros.exclude(pk=_vivo.pk)
+-            if any(p.motivo in motivos_atendidos(ch.categoria, ch.subcategoria)
+-                   and dia_do_fato(ch, fortes=True) == _d_hz
+-                   for ch in chain((_vivo,) if _vivo is not None else (), _outros)):
+-                return False
+         ch_novo, _cr = ChamadoColaborador.abrir(
+             colaborador=colab, **_chave_c2,
+             defaults={
+```
+
+### M3 — Consulta fora do atomic
+
+RED esperado em R1 pela consulta anterior à confirmação concorrente (`app/chamados/tests/test_emissao_reemite_c2.py:419-428`).
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1102,26 +1102,27 @@
+         return False
+     # A consulta de cobranca e abrir ficam juntos sob a trava na emissao.
+     # Na costura no vivo, abrir ja tem seu atomic e trava para o dedup.
++    if not _costura_no_vivo:
++        from itertools import chain
++
++        from chamados.catalogo.modulos import MOTIVOS
++        from chamados.juizes import cobranca_viva_do_dia, dia_do_fato, motivos_atendidos
++
++        _vivo = cobranca_viva_do_dia(colab, MOTIVOS, _d_hz)
++        # C8 elege a mais nova. Outra cobranca pode responder ao motivo, inclusive
++        # a do acervo sem FK e com a chave de dia declarada no catalogo.
++        _outros = ChamadoColaborador.objects.filter(
++            colaborador=colab, modulo_origem__in=MOTIVOS, status_local__in=VIVOS,
++        ).select_related('celula')
++        if _vivo is not None:
++            _outros = _outros.exclude(pk=_vivo.pk)
++        if any(p.motivo in motivos_atendidos(ch.categoria, ch.subcategoria)
++               and dia_do_fato(ch, fortes=True) == _d_hz
++               for ch in chain((_vivo,) if _vivo is not None else (), _outros)):
++            return False
+     with nullcontext() if _costura_no_vivo else transaction.atomic():
+         if not _costura_no_vivo:
+             PerguntaDisputa.trava_do_colaborador(colab)
+-            from itertools import chain
+-
+-            from chamados.catalogo.modulos import MOTIVOS
+-            from chamados.juizes import cobranca_viva_do_dia, dia_do_fato, motivos_atendidos
+-
+-            _vivo = cobranca_viva_do_dia(colab, MOTIVOS, _d_hz)
+-            # C8 elege a mais nova. Outra cobranca pode responder ao motivo, inclusive
+-            # a do acervo sem FK e com a chave de dia declarada no catalogo.
+-            _outros = ChamadoColaborador.objects.filter(
+-                colaborador=colab, modulo_origem__in=MOTIVOS, status_local__in=VIVOS,
+-            ).select_related('celula')
+-            if _vivo is not None:
+-                _outros = _outros.exclude(pk=_vivo.pk)
+-            if any(p.motivo in motivos_atendidos(ch.categoria, ch.subcategoria)
+-                   and dia_do_fato(ch, fortes=True) == _d_hz
+-                   for ch in chain((_vivo,) if _vivo is not None else (), _outros)):
+-                return False
+         ch_novo, _cr = ChamadoColaborador.abrir(
+             colaborador=colab, **_chave_c2,
+             defaults={
+```
+
+### M4 — Restaura o custo redundante da c8
+
+Adaptação do mutante de desempenho ao ramo efetivamente percorrido. Restaura o atomic e a trava externos incondicionais. RED esperado de 226 contra 224 (`app/ponto/tests/test_selo_chokepoint_escrita.py:291,531`, x_1).
+
+```diff
+--- a/app/chamados/reconciliador.py
++++ b/app/chamados/reconciliador.py
+@@ -1102,9 +1102,9 @@
+         return False
+     # A consulta de cobranca e abrir ficam juntos sob a trava na emissao.
+     # Na costura no vivo, abrir ja tem seu atomic e trava para o dedup.
+-    with nullcontext() if _costura_no_vivo else transaction.atomic():
++    with transaction.atomic():
++        PerguntaDisputa.trava_do_colaborador(colab)
+         if not _costura_no_vivo:
+-            PerguntaDisputa.trava_do_colaborador(colab)
+             from itertools import chain
+ 
+             from chamados.catalogo.modulos import MOTIVOS
+```
+
+## LEI-AKITA
+
+origem=app/chamados/reconciliador.py:951, testemunha=cobranca_viva_do_dia sob trava_do_colaborador (:1107-1124), RED=test_registrar_batida_com_3_furos_vivos_que_ficam, quem-mais-le=app/chamados/reconciliador.py:1908,2003; app/ponto/signals.py:245-257; app/chamados/juizes.py:90,2481,2505; app/chamados/services/disputa_emissao.py:498; escritor=app/chamados/models.py:929, juizes novos=0, padrao=Single Writer Principle.
 
 ## 19/12 03:16 · sessao 5cdb43c2015d · MOTOR-LE-O-TURNO · leitura · origem=Code
 
@@ -1865,17 +2044,4 @@ Portas 83–102: **20 VÁLIDOS, 0 SUPERADOS, 0 PORTAS COBERTAS**, sendo 19 novas
 
 Todas mantêm rotas de escrita (`app/colaboradores/urls.py:28–29,51–80,87`; `app/core/urls.py:25`). Chamadores de tela de 95 e 101 [nao verificado]. Smoke específico e execução atual [nao verificado], após busca dos testes segundo `app/core/portas_da_tela.py:101–106`. O reconhecimento de prefixos pelo censo (`app/core/portas_da_tela.py:151`) pode atribuir cobertura sem clique específico.
 
-## 19/12 02:48 · sessao 2e5196a158a8 · - · - · origem=Ronald (tmux)
-
-Portas atuais 62–82, em `app/core/juizes.py:1135–1155`: **21 válidas no critério estático do censo, incluindo as três já decididas pelo laudo (70, 75, 78)**.
-
-Os 18 casos sem conclusão foram verificados. Nenhum smoke de clique específico foi demonstrado. A execução dos testes e o uso humano atual permanecem [nao verificado]. [nao verificado]
-
-Duas ressalvas de classificação:
-
-- 63, `ver_holerite_erro`, recebe beacon automático e grava auditoria. `app/holerite/views.py:1361–1385`, `app/templates/holerite/ver.html:86–108`.
-- 64, `drawer_celula`, lê o parâmetro POST `modo` exclusivamente para renderização. `app/holerite/views.py:414–432,457–458,501–545`. Ambos permanecem reconhecidos pelo critério estático do censo, que considera a presença de `request.POST`. `app/core/portas_da_tela.py:55–62`; `app/docs/CENSO_PORTAS.md:87–88`.
-
-As provas individuais e os respectivos formulários foram encaminhados ao agente principal. Nenhuma baixa demonstrada nesta fatia.
-
-_4770 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4771 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
