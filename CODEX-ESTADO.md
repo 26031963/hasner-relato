@@ -1,7 +1,364 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 06:51** · publicado em **19/12/2026 06:51** (UTC-3)
+> Ultima resposta processada: **19/12/2026 06:55** · publicado em **19/12/2026 06:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 06:55 · sessao 10b9a859a42d · MOTOR-LE-O-TURNO · leitura · origem=Code
+
+RESUMO: reduzir | bloqueios reais: 2 | perguntas de lei: 0 | proximo: rodar sonda das comps 10–12 e selar a reducao na origem | onde: app/ponto/turnos.py:1557
+
+## 1. Veredito dos bloqueios
+
+**Os dois bloqueios são reais por leitura estática e têm leitores de produção.** Sua incidência efetiva na frota permanece [nao verificado]. `app/ponto/turnos.py:1557-1562,1962-1981,3182-3206`, `app/ponto/services/fechamento.py:395-417`, `app/api/views.py:591-607`.
+
+A escolha de reduzir é contestável até a medida exigida pelo LACO. `CLAUDE.md:212-220,233-238`, `app/docs/CORTES.md:717`.
+
+### Bloqueio 1 — Fecho financeiro recusado pelo histórico
+
+Refeito o contraexemplo de x_1, com A terminando em D, B começando em D+1 e ambos com jornada 21:30–05:42. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:487-495`.
+
+| Fato | Resultado |
+|---|---|
+| E em D+1 00:30 | Aberto atribuído a D pela geometria da véspera. |
+| S em D+1 18:00 | Órfã atribuída a D+1. |
+| Vão | 1.050 min contra teto de 732 min. |
+| Dia do fecho proposto | D+1, pois a saída ultrapassa o envelope da véspera. |
+
+`app/ponto/turnos.py:293-332,1453-1493`.
+
+A divergência nasce depois de O68b e O95.
+
+- No histórico, a composição recusa o fecho porque `dia != aberto.data_turno`. `app/ponto/turnos.py:1537-1540,1962-1964`.
+- Na porta financeira, `segmento is None` autoriza a materialização. O mesmo escritor transforma as duas peças em um turno fechado de D+1. `app/ponto/turnos.py:1178-1182,1557-1561`.
+- O motor pergunta tanto pelos períodos quanto pelo dia do turno usando essa alimentação sem segmento. `app/ponto/motor_calculo_v2.py:551-554,970-985`.
+- A apuração por fatia recebe as batidas das bordas. O tratamento especial de virada exige pelo menos quatro marcas, portanto as duas marcas deste contraexemplo seguem pelo caminho ordinário. `app/ponto/services/fechamento.py:310-335,349-359,395-417`.
+
+**Segundo contraexemplo independente.** E em D às 17:30 e S em D+1 às 08:00. A admite o fecho de 870 minutos. Em B, a proximidade da saída aos marcos da pausa, depois do envelope de absorção, encerra o aberto antes do julgamento da saída. Falta a concordância de B, embora a porta financeira de A possa fechar. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:404-413`, `app/ponto/turnos.py:1378-1384,1557-1562`.
+
+Pelo lado removido do diff x_3, a MAIN conservava o aberto e a órfã nesses casos de excesso do teto.
+
+**Produtores e leitores alcançáveis**
+
+| Porta | Leitura ou escrita |
+|---|---|
+| Períodos financeiros | `app/ponto/adaptador_motor.py:74-86`, `app/ponto/motor_calculo_v2.py:2599-2606,3045-3096` |
+| Espelho | `app/ponto/services/espelho.py:1222-1229` |
+| Diária | `app/ponto/services/dia_pago.py:197-210`, `app/ponto/services/fechamento.py:1462-1475` |
+| Mensal | `app/ponto/services/fechamento.py:1417-1435` |
+| Exportação | `app/folha/export.py:1109-1147`, `app/folha/porta_export.py:205-229` |
+
+A existência de período financeiro indevido está demonstrada pelo código. Valor efetivamente lavrado, exportado ou pago [nao verificado].
+
+### Bloqueio 2 — A tentativa recebe outro dia
+
+Refeito o R4 literal. A termina em D, B começa em D+1, ambos com marcos 21:30–05:42. E gravada em D às 17:30 e tentativa S em D+1 às 06:30. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:386-393`.
+
+| Versão das marcas | Dia atribuído à S |
+|---|---|
+| E gravada + S tentativa com `pk=None` | D+1 |
+| E gravada + mesma S gravada com PK | D |
+
+A tentativa entra no histórico por `dia_do_turno_da_batida`. A composição recusa qualquer PK `None`. Depois da gravação, os certificados do R4 permitem a união, e o mapa de dias passa a atribuir D à saída. `app/ponto/turnos.py:3182-3206,1968-1989,3217-3225`.
+
+Há consumo dessa resposta antes da persistência.
+
+| Leitor | Consequência possível |
+|---|---|
+| API retroativa | Consulta os marcos de outro vínculo para determinar E/S. `app/api/views.py:591-607`, `app/api/views_core.py:574-590` |
+| Registro | Seleciona o envelope de colisão a partir do dia da tentativa. `app/ponto/registro_batida.py:54-62` |
+| API após tipagem | Encaminha a marca ao registro. `app/api/views.py:660`, `app/api/views_core.py:648` |
+
+O R4 prova a mudança de dia com templates iguais. A mudança efetiva de tipo, com templates diferentes, exige RED próprio pela API. Ocorrência real [nao verificado].
+
+## 2. Cura menor na origem
+
+### B1 — Selar a materialização existente
+
+A origem é uma única operação, `_materializar_fecho_com_aviso`, autorizada em `parear_turnos` depois de O68b e O95. `app/ponto/turnos.py:1178-1182,1537-1565`.
+
+A guarda deve exigir que as peças e o fecho proposto pertençam ao mesmo segmento contínuo. Para a redução integral da virada, incluo também os dias civis das marcas que compõem as peças. Assim, uma jornada que atravessa fisicamente a virada conserva o comportamento anterior ao novo fecho com aviso. Essa extensão da guarda é uma decisão proposta, cuja incidência precisa ser medida. `app/ponto/turnos.py:293-332,1537-1565`, `CLAUDE.md:175-179`.
+
+**Há uma insuficiência de alimentação que precisa ser resolvida.** A porta financeira recebe horários, porém o mapa de DNA contém somente datas e quatro marcos. Dois vínculos consecutivos com o mesmo template são indistinguíveis de um vínculo contínuo nesse mapa. `app/escala/utils.py:85-109`, `app/ponto/motor_calculo_v2.py:518-526,981-985`.
+
+A alimentação deve carregar os limites dos segmentos decididos por `vinculo_do_dia`, incluindo dias sem célula, folgas e retorno A→B→A. Essa autoridade já existe. `app/escala/alimentacao.py:240-298`, `app/ponto/turnos.py:2031-2041`.
+
+Forma proposta para o construtor:
+
+1. Concentrar a guarda em `parear_turnos`, usando o `segmento` existente no histórico.
+2. Transportar a informação de vínculo pela alimentação existente de `marcos_dna_periodo`, preservando os quatro horários e seu contrato de leitura.
+3. Cobrir também o motor partido pelo mapa já recebido de `papel_por_minuto_da_ata`. O motor partido reconstrói o mapa de DNA, eliminando atributos externos do dicionário. Essa cobertura precisa de RED específico. `app/ponto/motor_calculo_v2.py:523-550,3171-3186`, `app/ponto/turnos.py:1613-1616`.
+4. Para chamadas diretas com DNA gravado e sem células fornecidas, a carga dos donos pode usar o carregador existente `vinculos_dos_dias`, numa única operação por julgamento. Isso altera o contrato de pureza da porta pública e precisa ser avaliado pelos testes de consultas. O corpo geométrico deve permanecer puro. `app/escala/alimentacao.py:346-371`, `app/ponto/turnos.py:1214-1217`.
+
+A guarda fica em `turnos.py`. O transporte pela alimentação exige alterar também `app/escala/utils.py`. Uma solução estritamente confinada a `turnos.py`, mantendo a pureza e usando somente os argumentos atuais, não consegue distinguir os dois vínculos do contraexemplo. `app/escala/utils.py:85-109`.
+
+**Custo e risco:** carga adicional de vínculos, cobertura do motor partido, preservação do contrato de células fornecidas e testes de consultas. Desempenho e compatibilidade da implementação [nao verificado]. [nao verificado]
+
+### B2 — Duas alternativas
+
+| Alternativa | Custo |
+|---|---|
+| Reduzir a virada à separação anterior | Retirar a composição. A tentativa e a marca gravada deixam de depender de dois certificados com PKs. |
+| Conservar a composição | Dar identidade efêmera à tentativa uma única vez, antes das cópias por segmento, e utilizá-la nas assinaturas, multiplicidades e substituição das peças. |
+
+`app/ponto/turnos.py:184-186,1942-1990,2058,3182-3206`.
+
+Na segunda alternativa, a identidade precisa sobreviver às cópias da mesma tentativa e distinguir duas marcas diferentes com o mesmo instante e tipo. A substituição atual por igualdade de PK também teria de mudar, pois todas as marcas sem PK teriam `None` como chave. `app/ponto/turnos.py:1965-1970,1983-1988`.
+
+A redução permite conservar a identidade local atual, inclusive o comportamento das fixtures puras sem PK. `app/ponto/turnos.py:184-186`, `app/ponto/tests/test_teto_vira_aviso.py:332-351`.
+
+## 3. Redução versus manutenção da composição
+
+**Sim. Conservar o comportamento da MAIN em todo par afetado pela virada fecha os dois contraexemplos e permite retirar código**, desde que a guarda seja aplicada também à porta financeira sem segmento. `app/ponto/turnos.py:1557-1562,1942-1990,2072-2073`.
+
+| Aspecto | Reduzir | Manter composição |
+|---|---|---|
+| Dissenso financeiro | Conserva as peças anteriores ao fecho | Exige certificado histórico integral disponível à apuração |
+| Tentativa sem PK | Recupera a igualdade nos casos introduzidos pela composição | Exige identidade compartilhada entre cópias |
+| Alimentação | Exige conhecimento do segmento | Exige conhecimento do segmento e transporte dos certificados |
+| R4 concordante | Volta a separado | Continua fechado |
+| Fechos longe da virada | Permanecem curados | Permanecem curados |
+
+`app/ponto/turnos.py:1537-1565,1942-1990`, `app/ponto/tests/test_o142_turno_invariante_na_janela.py:386-402,497-527`.
+
+Manter a composição exige ainda selar a concordância entre os parâmetros do histórico e os parâmetros financeiros. Caso o histórico feche e a porta financeira apenas recuse o fecho sem certificado, aparece a divergência no sentido inverso. `app/ponto/motor_calculo_v2.py:551-554,970-985`, `app/ponto/turnos.py:2064-2073`.
+
+A redução retira:
+
+- `_compor_fechos_adiados`, inclusive `assinatura`.
+- `fechos_adiados` de `_TurnosComAta`.
+- Acumulação e consumo de `adiados`.
+- Importação de `Counter`, usada pela composição.
+- Os dois registros correspondentes da catraca.
+
+`app/ponto/turnos.py:38,46-51,1541,1562,1942-1990,2046,2072-2073`, `app/core/tests/test_medida_turno_do_par.py:157-159`.
+
+Permanecem `_pks_do_turno`, o materializador único, os pendentes locais e o carimbo C9. Todos têm consumidores independentes da composição. `app/ponto/turnos.py:177-221,1178-1182,1537-1565,2272-2286,2308,3374`.
+
+## 4. Decisão e brief do construtor
+
+**DECIDIDO PELA LEI — REDUZIR ESCOPO | contestável, pendente da medida real.**
+
+A cura das regressões introduzidas pela obra é obrigatória. A necessidade de manter a ampliação da cura na virada depende da medida exigida pelo LACO. `CLAUDE.md:162-179,212-220,233-238`.
+
+O dado fornecido registra:
+
+| Medida anterior | Resultado |
+|---|---:|
+| Colaboradores com batida | 727 |
+| Colaboradores com virada | 498 |
+| Viradas | 839 |
+| Colaboradores com aberto encontrado pela sonda anterior | 6 |
+| Abertos encontrados | 11 |
+
+`x_2_laco_n1m.md`, seção 1, referência a `x_5_medida_da_virada.txt:3-73` no anexo.
+
+Esses números medem outra ampliação da obra, a segunda passada. A incidência dos dois bloqueios atuais permanece [nao verificado].
+
+### Arquivos e funções
+
+| Arquivo | Alteração proposta |
+|---|---|
+| `app/ponto/turnos.py:1537-1565` | Guarda única antes do materializador. |
+| `app/ponto/turnos.py:1942-1990,2044-2075` | Retirada da composição. |
+| `app/ponto/turnos.py:1613-1647` | Alimentação da informação de segmento na porta existente da ata. |
+| `app/escala/utils.py:85-109` | Completar a alimentação do DNA com a informação necessária do vínculo. |
+| `app/core/tests/test_medida_turno_do_par.py:157-159` | Retirar os símbolos eliminados. |
+| `app/ponto/tests/test_contract_no_batida_date.py:364-367` | Registrar eventual nova leitura civil usada exclusivamente para a guarda da geometria. |
+
+O motor permanece fora do diff por MOTOR-879-AO-DP-1812-2320. `app/docs/CORTES.md:789`, conforme x_5.
+
+### REDs pela porta real
+
+| RED | Asserção |
+|---|---|
+| B1, 1.050/732 min | Histórico conserva os dois dias. Apuração por fatias e espelho deixam de produzir o período fechado indevido. |
+| B1, dissenso de 870 min | A autorização unilateral de A deixa de produzir o fecho financeiro. |
+| B2, R4 | Consultar S tentativa, gravar a mesma S e consultar novamente. Ambas respondem D+1. |
+| B2, vínculo contínuo | A mesma geometria responde D antes e depois da gravação e fecha com aviso. |
+| R5 | Fecho de 780/732 min dentro de A preservado nas portas histórica, financeira e C9. |
+| Motor partido | Virada separada e controle interno fechado, inclusive com mapa de papéis vazio. |
+| A→B→A | A igualdade dos donos nos extremos não autoriza atravessar B. |
+| Dia sem dono | Ausência de célula ou vínculo não se confunde com continuidade de segmento. |
+
+`app/ponto/tests/test_o142_turno_invariante_na_janela.py:386-421,487-527`, `app/ponto/tests/test_teto_vira_aviso.py:766-792`, `app/ponto/motor_calculo_v2.py:523-550`, `app/escala/alimentacao.py:281-298`.
+
+### Asserções atuais que mudam
+
+- R4, templates diferentes e três vínculos sem reivindicação concorrente passam a exigir E aberta e S órfã, com C9 separado de 780/732 minutos e multiplicidade unitária. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:386-402,469-476`.
+- O caso de duas órfãs passa a exigir três peças, preservando E, S1 e S2 e atribuindo o carimbo ao par que o recebeu. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:438-450`.
+- R1, R2, R3, D2, dissensos, reivindicação concorrente e os limites dentro do segmento conservam seus gabaritos. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:352-384,404-436,452-467,478-556`.
+- O selo C9 separado deve ser conferido na consulta que contém ambas as peças. O recorte estreito conserva a igualdade dos turnos e das PKs. `app/ponto/tests/test_o142_turno_invariante_na_janela.py:318-330`, `app/ponto/turnos.py:208-211`.
+
+**Cuidado obrigatório com o caso de origem.** A fixture de COL129 cria uma troca de vínculo artificial em D+1, enquanto exige o fecho de todos os onze mais três pares pelas portas. A sonda precisa provar que a redução conserva os casos reais de origem antes de alterar essa fixture. `app/ponto/tests/test_teto_vira_aviso.py:500-520,544-586`, `app/docs/CORTES.md:730-733`.
+
+O dado de produção fornecido não informa os proprietários de todos esses pares. [nao verificado]
+
+### Mutantes
+
+| Mutante | RED que deve morrer |
+|---|---|
+| Restabelecer `segmento is None` como autorização incondicional | B1 |
+| Retirar a guarda histórica ou recolocar a composição | R4/B2 |
+| Conferir somente o dia do fecho | Adversarial de 1.050 min |
+| Comparar template ou marcos em vez do vínculo | R4 com template idêntico |
+| Comparar somente os donos dos extremos | A→B→A |
+| Desligar o aviso em todo colaborador que teve virada | R5 |
+| Perder a informação do segmento na projeção do motor partido | RED do partido |
+
+`app/ponto/turnos.py:1557-1562,1962-1981`, `app/ponto/motor_calculo_v2.py:523-526`, `app/ponto/tests/test_o142_turno_invariante_na_janela.py:386-393,487-505`.
+
+Execução dos REDs, mutantes, suíte e selos de consultas [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** `origem=app/ponto/turnos.py:1557; testemunha=segmentos decididos por escala/alimentacao.py:240-298; RED=B1+B2+R5; juizes novos=0; escritor do fecho=app/ponto/turnos.py:1178`.
+
+`CLAUDE.md:11-15,58-66`.
+
+## 5. Sonda de impacto
+
+### Universo e critério
+
+- B1 financeiro mensal, todos os colaboradores de `universo_da_competencia` nas competências 10, 11 e 12 de 2026. `app/ponto/services/fechamento.py:505-566`.
+- B1 espelho e B2, colaboradores com marcas apuráveis cujo julgamento alcança a competência. Inclui desligados com histórico. `app/ponto/turnos.py:3104-3136,3252-3298`.
+- Cada competência usa o corte da própria empresa. `app/ponto/janelas.py:66-69`.
+- A medida da redução inclui todos os fechos com aviso que seriam retirados pela guarda da virada, mesmo quando hoje existe concordância. `app/ponto/turnos.py:1557-1562,1942-1990`.
+
+A sonda deve rodar **com o código da candidata sobre a base de produção**, em processo isolado, sem deploy. A MAIN sozinha não contém o escritor e a composição que precisam ser observados. A disponibilidade dessa candidata no ambiente executor [nao verificado]. [nao verificado]
+
+O script abaixo observa as funções existentes mediante substituições temporárias em memória. Usa a porta financeira em modo de leitura e a transação PostgreSQL read-only. `app/ponto/services/fechamento.py:648-672`, `app/ponto/services/espelho.py:1222-1229`.
+
+A diferença entre tentativa e marca gravada é medida retirando primeiro a PK original da carga em memória. Assim, a tentativa ocupa o lugar da marca, sem duplicá-la artificialmente. `app/ponto/turnos.py:3268-3295`.
+
+```python
+import copy
+import logging
+import datetime as dt
+from collections import Counter, defaultdict
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+from colaboradores.models import Colaborador
+from ponto import turnos as T
+from ponto.services import fechamento as F
+from ponto.services.espelho import autoridade_do_periodo
+from ponto.janelas import janela_fechamento
+from escala.alimentacao import (
+    celulas_do_periodo,
+    escalas_do_periodo_por_colab,
+    vinculo_do_dia,
+)
+from folha.models import ExportacaoDominio
+from folha.export import agregar_export_dominio, competencia_entregue
+
+logging.disable(logging.CRITICAL)
+
+MESES = (10, 11, 12)
+ANO = 2026
+UM = dt.timedelta(days=1)
+
+P = T.parear_turnos
+W = T._materializar_fecho_com_aviso
+C = T._compor_fechos_adiados
+L = T._carregar_dias_das_batidas
+A = F.apurar_por_fatia
+
+pares = defaultdict(dict)
+colabs = defaultdict(set)
+erros = defaultdict(set)
+numeros = defaultdict(Counter)
+exportacoes = defaultdict(set)
+matriculas_encontradas = defaultdict(set)
+
+CAMPOS = (
+    'minutos_trabalhados',
+    'minutos_extra_50',
+    'minutos_extra_100',
+    'minutos_noturnos_legais',
+    'minutos_intrajornada_indenizada',
+)
+
+def observar(destino):
+    def escritor(aberto, orfa, dia, marcos, teto, vao):
+        chave = (
+            aberto.data_turno,
+            orfa.data_turno,
+            dia,
+            tuple(b.pk for b in aberto.batidas),
+            tuple(b.pk for b in orfa.batidas),
+            tuple(marcos[:2]),
+            teto,
+            vao,
+        )
+        destino[chave] = (aberto.entrada.pk, orfa.saida.pk)
+        return W(aberto, orfa, dia, marcos, teto, vao)
+    return escritor
+
+def contar(mes, classe, cid, e, s, vao):
+    pares[mes, classe][cid, e, s] = vao
+    colabs[mes, classe].add(cid)
+
+def fim_certificado(chave, pontas):
+    return chave[2], *pontas, chave[3] + chave[4]
+
+with transaction.atomic():
+    with connection.cursor() as cursor:
+        cursor.execute(
+            'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY'
+        )
+
+    agora = timezone.now()
+
+    universo = {
+        m: set(F.universo_da_competencia(m, ANO)
+               .values_list('pk', flat=True))
+        for m in MESES
+    }
+
+    for colab in Colaborador.objects.select_related('empresa').order_by(
+        'pk'
+    ).iterator(chunk_size=200):
+
+        cid = colab.pk
+        historico = {}
+        compostos = {}
+
+        try:
+            with transaction.atomic():
+                bs = list(T.batidas_apuraveis(colab)
+                          .order_by('timestamp', 'pk'))
+                if not bs:
+                    continue
+
+                por_pk = {b.pk: b for b in bs}
+                repeticoes = Counter(b.timestamp for b in bs)
+                civis = [T.data_local(b.timestamp) for b in bs]
+
+                inicio = min(civis) - UM
+                ultimo = max(civis)
+                ci, cf = T.janela_com_pad(inicio, ultimo)
+
+                cel = celulas_do_periodo([cid], ci, cf)
+                esc = escalas_do_periodo_por_colab(
+                    [cid], ci, ultimo,
+                    mais=[c.escala_geradora_id for c in cel.values()],
+                ).get(cid, ())
+                esc = sorted(esc, key=lambda e: e.data_inicio)
+                donos = {}
+
+                def dono(d):
+                    if d not in donos:
+                        donos[d] = getattr(
+                            vinculo_do_dia(cid, d, esc, celulas=cel),
+                            'pk', None,
+                        )
+                    return donos[d]
+
+                def atravessa(k):
+                    ds = list(k[:3])
+                    ds.extend(
+                        T.data_local(
+
+[truncado em 20000 de 33593 caracteres]
 
 ## 19/12 06:51 · sessao 4592ff615124 · - · - · origem=Ronald (tmux)
 
@@ -1809,173 +2166,4 @@ O selo COBPARC v7 atual monta a ata pronta e o contexto temporal manualmente. El
 
 **Decisão C.** Preservar a revalidação da fotografia atual, corrigir a fixture incoerente e fazer a parcial pós-lavra receber a ata atual com os instantes próprios daquela lavra, conservando `parcial_so_lista` como predicado único. RED com parcial declarada e fato novo ou primeiro julgamento, sem cobrança viva após a lavra, exigindo emissão e destino. Controles sem fato novo e sem período exigem recusa. Mutante restaura a leitura do carimbo recém-gravado como julgamento anterior. Execução e custo [nao verificado]. `app/chamados/reconciliador.py:884-900,1083-1101,1184-1198`, `app/ponto/services/cartorio.py:424-455,1105-1113`.
 
-## 19/12 06:25 · sessao 5564cc39d188 · APP-MENSAGENS-MSG-0 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes, tetos 224/32 e suite | onde: app/chamados/reconciliador.py:1166-1198
-
-## 1. Cura entregue
-
-- **D1 — Autorização atualizada.** Todo nascimento ou renascimento passa pelos vetos sob a trava do Colaborador, inclusive quando B permanece encerrado nas duas leituras. A tentativa de lavra exige nova classificação e autorização. `app/chamados/reconciliador.py:1166-1198`.
-- **D2 — Dono atualizado.** As autorizações empregam uma leitura atualizada de Colaborador e Empresa. `app/chamados/reconciliador.py:1042-1051,1123-1138`.
-- **D3 — Isolamento.** A releitura posterior à tentativa de lavra recebe savepoint no ramo da costura previamente travada. Os demais ramos já possuem atomic envolvente. `app/chamados/reconciliador.py:1166-1198`.
-- **D6 — Cobrança viva e sentido inverso.** A classificação pelos estados vigentes, a consulta C8 e a chave forte continuam presentes. `app/chamados/reconciliador.py:1146-1176`.
-
-O nascimento e o renascimento continuam pela porta `ChamadoColaborador.abrir`. Juízes novos: **0**. `app/chamados/reconciliador.py:1199`, `app/chamados/models.py:998-1024`.
-
-### Atualidade do memo por leitura
-
-| Leitura | Situação do memo | Tratamento |
-|---|---|---|
-| Primeira, sem C | Instância recebida pode estar velha | Recusa preliminar |
-| Primeira, com C | A aquisição pode possuir memo anterior | Uma consulta conjunta de dono e estado de B |
-| Depois de adquirir C | A aquisição nova possui estampa própria | Nova leitura do dono para autorizar a emissão |
-| Depois da tentativa de lavra | A mesma estampa pode conservar o dono anterior à alteração | Nova leitura de Colaborador e Empresa |
-
-`app/chamados/services/trava_do_colaborador.py:65-84,103-145`, `app/chamados/reconciliador.py:1042-1051,1123-1139,1170-1198`.
-
-Preservei também a leitura única da parcial dentro do ato do cartório. Quando o relógio desse ato está definido e C ainda precisa ser adquirida, a consulta da parcial ocorre na autorização sob C. Essa escolha preserva a asserção existente de COBPARC v7. `app/chamados/reconciliador.py:1093-1102`, `app/ponto/tests/test_cobparc7_instante_do_ato.py:63-91`. Execução [nao verificado].
-
-### D5 — Limite
-
-Os escritores de Empresa e de régua podem alterar seus insumos independentemente da trava do Colaborador. A janela entre a última autorização e `abrir` permanece possível nesses casos. `app/colaboradores/services/estrutura.py:18-22`, `app/colaboradores/services/vinculo.py:1104-1122`.
-
-Incidência efetiva em produção [nao verificado].
-
-## 2. Conta de consultas
-
-Conta estática local do C2:
-
-- **V** — consultas dos sete vetos de emissão, conforme os predicados alcançados.
-- **G** — consultas dos vetos comuns à costura.
-- **Q** — C8 e eventual consulta das demais cobranças, de uma a duas consultas.
-- **A** — preparação do contexto, porta `abrir` e costura.
-
-`app/chamados/reconciliador.py:1042-1116,1146-1243`.
-
-| Caminho sem tentativa de lavra | Conta local | Delta sobre c10 |
-|---|---:|---:|
-| Recusa barata por protesto | Mesmo prefixo de consulta | 0 |
-| B vivo, C previamente adquirida | 1 + G + A | 0 |
-| B continua vivo, C adquirida pelo C2 | 1 + G + 4 + A | 0 |
-| Emissão, C previamente adquirida | 1 + V + 2 + Q + A | 0 |
-| B permanece encerrado, C adquirida pelo C2 | 1 + V + 4 + 1 + V + Q + A | +1 + V |
-| B vivo passa a encerrado durante a espera | 1 + G + 4 + 1 + V + Q + A | Até +1 |
-| B encerrado passa a vivo durante a espera | 1 + V + 4 + A | 0 |
-
-Os quatro custos da aquisição são a consulta da trava, a releitura de B e o par transacional. O `+1` da autorização renovada corresponde à leitura do dono com Empresa. A eventual consulta anterior da Empresa por atributo não está incluída em V. `app/chamados/models.py:3301-3306`, `app/chamados/reconciliador.py:1042-1051,1166-1176`.
-
-### Depois da tentativa de lavra
-
-| Caminho | Custo local da etapa posterior |
-|---|---:|
-| Costura previamente travada, B continua vivo | 1 releitura + 2 comandos de savepoint |
-| Costura previamente travada, B passa a encerrado | 1 releitura + 2 comandos de savepoint + 1 dono + V + Q |
-| Emissão ou aquisição de C pelo C2 | 1 releitura e, se B estiver encerrado, 1 dono + V + Q |
-| Erro SQL no ramo previamente travado | SAVEPOINT, ROLLBACK TO SAVEPOINT e RELEASE |
-
-`app/chamados/reconciliador.py:1187-1198`.
-
-**Teto 224.** A costura estável previamente travada conserva uma consulta inicial e zero savepoints adicionais. Permanece a economia de uma consulta de protestos em relação à referência histórica. `app/chamados/reconciliador.py:1078-1083,1123-1138,1166-1198`, `app/ponto/tests/test_selo_chokepoint_escrita.py:291,512-534`.
-
-**Teto 32.** A recusa barata permanece anterior à aquisição de C, à cerca, à revalidação e ao savepoint novo. Delta estático zero nesse recorte. `app/chamados/reconciliador.py:1078-1083,1139-1144`, `app/ponto/tests/test_selo_chokepoint_escrita.py:296,404-414`.
-
-Totais efetivos dos dois tetos e contador de `on_commit` [nao verificado].
-
-## 3. RED-CERTO
-
-| Teste acrescentado | Resultado exigido | Mutante | [nao verificado]
-|---|---|---|
-| Encerrado nas duas leituras, corte alterado de 21 para 28 | Recusa e zero renascimentos | M1 |
-| Encerrado nas duas leituras, ausência integral aguardando decisão | Recusa e zero renascimentos | M1 |
-| Encerrado nas duas leituras com autorização vigente | Renascimento e costura | Controle |
-| Veto alterado durante lavra | Recusa antes de `abrir` | M2 |
-| Veto alterado durante tentativa de lavra que falha | Recusa antes de `abrir` | M2 |
-| SQL real `SELECT 1/0` na releitura posterior à lavra | Transação utilizável, aprovação e batida persistidas | M3 |
-
-`app/chamados/tests/test_emissao_reemite_c2.py:586,608,629,637,681,684,687`.
-
-Os dois primeiros REDs utilizam o intercalador existente com espera PostgreSQL comprovada por `pg_blocking_pids`. O teste de SQL percorre a aprovação real, injeta a falha na primeira consulta posterior ao contexto e exige `INTRANS` quando a exceção chega ao tratador do reate. `app/chamados/tests/test_emissao_reemite_c2.py:327-384,687-768`.
-
-Execução dos REDs, motivo observado de falha e morte dos mutantes [nao verificado].
-
-## 4. Mutantes sobre a entrega
-
-### M1 — Suprime a revalidação de B encerrado nas duas leituras
-
-Devem morrer os testes de piso e de ausência integral, pela autorização vencida. `app/chamados/tests/test_emissao_reemite_c2.py:586,608`.
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1136,6 +1136,7 @@
-     else:
-         _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
-         _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
-+        _encerrado_na_primeira = _ex is not None and _ex.status_local in ENCERRADOS
-     if _vetada(_costura_no_vivo, antes_da_trava=not _ja_travado):
-         return False
-     if not _decidir(_NASC, 'EMITIR').permitido:
-@@ -1170,7 +1171,9 @@
-             _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
-             _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
-         if not _costura_no_vivo:
--            if not _ja_travado and _vetada(False, reler_dono=True):
-+            if (not _ja_travado
-+                    and not (_encerrado_na_primeira and _ex is not None and _ex.status_local in ENCERRADOS)
-+                    and _vetada(False, reler_dono=True)):
-                 return False
-             if _outra_cobranca_responde():
-                 return False
-```
-
-### M2 — Suprime a revalidação posterior à tentativa de lavra
-
-Devem morrer os dois REDs da lavra, inclusive o que provoca `RuntimeError` depois de alterar o veto. `app/chamados/tests/test_emissao_reemite_c2.py:637-685`.
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1192,8 +1192,6 @@
-                 _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
-                 _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
-                 if not _costura_no_vivo:
--                    if _vetada(False, reler_dono=True):
--                        return False
-                     if _outra_cobranca_responde():
-                         return False
-         ch_novo, _cr = ChamadoColaborador.abrir(
-```
-
-### M3 — Retira o savepoint posterior à lavra
-
-Deve morrer o RED de SQL real, pela conexão em `INERROR` quando a exceção chega ao reate. `app/chamados/tests/test_emissao_reemite_c2.py:736-768`.
-
-```diff
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1188,7 +1188,7 @@
-             # No ramo pretravado da costura, o reate pode capturar um erro SQL
-             # aqui. Desfaz o savepoint antes de devolver o erro a transacao da
-             # batida; nos demais ramos o atomic externo ja protege este SQL.
--            with transaction.atomic() if _costura_pretravada else nullcontext():
-+            with nullcontext():
-                 _ex = ChamadoColaborador.objects.filter(colaborador=colab, **_chave_c2).first()
-                 _costura_no_vivo = _ex is not None and _ex.status_local in VIVOS
-                 if not _costura_no_vivo:
-```
-
-Os três textos mutantes compilam em memória. Execução [nao verificado].
-
-## 5. Conferências realizadas
-
-- HEAD conferido em `8fc63937bc8eb3b1896e6d2d931362fb4ad66644`.
-- Diff restrito aos três arquivos autorizados. `git diff --check` sem ocorrências.
-- Compilação em memória dos três arquivos concluída.
-- Selo de memória com **2 testes aprovados**, após adequação do dublê da leitura do dono. `app/chamados/tests/test_e4b_c4v11_memoria.py:69-123`.
-- Asserções existentes preservadas no diff. `app/chamados/tests/test_emissao_reemite_c2.py:49-585`.
-
-Django, PostgreSQL, RED-CERTO, R1–R4, mutantes executados, tetos medidos e suíte integral [nao verificado]. A certificação permanece com Code e opus. [nao verificado]
-
-**LEI-AKITA** — origem=`app/chamados/reconciliador.py:955`, testemunha=vetos lidos sob C em `:1139,1173,1195`, RED=`app/chamados/tests/test_emissao_reemite_c2.py:586,608`, quem-mais-le=batida, emissão e encerramento de filho (`app/ponto/signals.py:245`, `app/chamados/services/disputa_emissao.py:704-720`, `app/chamados/signals.py:397-403`), juízes novos=0, padrão=escritor único.
-
-_4857 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4858 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
