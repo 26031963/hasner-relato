@@ -760,7 +760,7 @@
       "classe": "ESC-09",
       "família": "escala",
       "frente": "espelho",
-      "nascente": "app/docs/BACKLOG.md:2169",
+      "nascente": "app/docs/BACKLOG.md:2176",
       "caso em": "app/ponto/tests/test_inventario_escala.py:350",
       "teste": "ponto.tests.test_inventario_escala.InventarioEscalaTest.test_ESC_09_descanso_entre_jornadas_de_22h_a_8h",
       "dono": "ESTRUTURA",
