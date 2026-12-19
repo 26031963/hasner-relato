@@ -1170,6 +1170,10 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 04:49 superado LASTRO-FAIXA-SEM-DEFAULT verif_h4/r.rc (04:47 rc=3): mesma causa.
 - 04:49 colhido LASTRO-FAIXA-SEM-DEFAULT recorte_h4/r.rc (04:47 rc=0): controle verde, RED vermelho, 29 mutantes mortos.
 - 04:50 colhido REGISTRO-LIMPO sete_restantes/r.rc (04:49 rc=0): 7 restantes classificados no BACKLOG: 2 feitas, 3 superadas, 2 abertas com resto (ORFAS-VOLTOU, FIO-E0-V4-E4B); nada apagado, copia anterior em logs/REGISTRO-LIMPO/sete_restantes/backlog_antes.md.
+- 04:53 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_a2/r.rc (04:53 rc=0): volta verde em 76edf5a47; verif_a2 e inteira_a2 abriram.
+- 04:54 colhido LASTRO-FAIXA-SEM-DEFAULT construtor_h5/r.rc (04:53 rc=0): dubles e fixtures dos 10 modulos vizinhos com a faixa, cartorio volta a borda engolir; commit 9ecc7769f, ruff limpo; recorte_h5 (3 mutantes do cartorio, os outros 27 valem da h4) e volta_h5 no ar, verdes abrem verif_h5 e inteira_h5.
+- 04:57 superado LASTRO-FAIXA-SEM-DEFAULT volta_h5/r.rc (04:54 rc=0): verde FALSO, anulado; a volta leu o job do recorte (24 testes, mesmo id 1219045427_9ecc7769). Rodada 2 no ar (job 1219045641), verde so com 15000 testes ou mais.
+- 04:57 ACHADO JOB-DA-PISTA-COM-ID-REPETIDO: o id do job e MMDDHHMMSS + 8 do commit; dois pedidos no mesmo segundo e mesmo commit recebem o mesmo id e o segundo le o resultado do primeiro. 4 voltas com verde falso em 30 dias (MOTOR n1e 43 testes, n1m 63; INTERVALO f8 98; LASTRO h5 24), medidas nos logs; nenhuma virou pouso: n1m e f8 cairam na inteira, n1e nao chegou a ela. Conduta ja: recorte e volta nao largam juntos, e o lancador confere a contagem de testes. Cura da origem no BACKLOG.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
