@@ -1335,6 +1335,12 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 08:41 superado APP-MENSAGENS-MSG-0 volta_c15/r.rc (08:40 rc=71): cancelada por mim, a c16 substitui.
 - 08:41 superado APP-MENSAGENS-MSG-0 verif_c15/r.rc (08:40 rc=3): nao aberto.
 - 08:41 superado APP-MENSAGENS-MSG-0 inteira_c15/r.rc (08:40 rc=3): nao aberta.
+- 08:45 colhido MOTOR-LE-O-TURNO recorte_n1w/r.rc (08:44 rc=0): controle verde, RED vermelho, M1 a M3 mortos.
+- 08:45 colhido MOTOR-LE-O-TURNO verif_n1v/r.rc (08:44 rc=0): os 2 bloqueios da n1r curados; bloqueia 2 novos (borda da competencia no par de mais de 24 h; turno vivo diurno muda a tipagem), fila 11.
+- 08:45 DESPACHO MOTOR-LE-O-TURNO: decisao dos 2 bloqueios pela lei e sonda de alcance -> Codex leitura (decisao_n1v).
+- 08:45 RETOMA-VAGA e COLHE-AUTO repetidos: ja recebidos 03:55 e 06:10; vagas conferidas no ato.
+- 08:45 VAGAS: construtor 2/2 (ABONO a4, APP c16); leitura 2 (INTERVALO verif_f14, MOTOR decisao_n1v); demais obras travadas por B3-SOLTA, BO, INTERVALO ou resposta do Ronald.
+- 08:46 colhido APP-MENSAGENS-MSG-0 construtor_c16/r.rc (08:45 rc=0): so o teste; gravado 0a250a5d3, recorte (RED e 5 mutantes, um processo) e volta no ar; verdes abrem verificador e inteira.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
