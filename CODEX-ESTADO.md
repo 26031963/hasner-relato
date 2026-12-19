@@ -1,7 +1,142 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:07** · publicado em **19/12/2026 13:08** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:09** · publicado em **19/12/2026 13:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:09 · sessao 425a7eb5881e · - · - · origem=Ronald (tmux)
+
+**Relâmpago: gabarito envelhecido pela aplicação do O73 ao calculador.** `app/ponto/calculador/regras.py:294–297`.
+
+O teste apresenta dois pares com os mesmos marcos 10h–22h, sem janela posicional de intervalo. `app/ponto/tests/test_par_relampago_nao_se_julga.py:30–39,81–88`.
+
+- Primeiro par: 09:40:17–13:01:28. Antecipada inicial = 538,53 minutos.
+- Segundo par: 22:01:45–22:07:46. Duração361 segundos, antecipada0.
+- Teto L-093 = 720 − (181,61 + 19,71) = 518,68 minutos.
+- O73 elimina a antecipada da saída interna. A última saída ocorreu depois do marco. Antecipada devida = **0**. `app/ponto/motor_calculo_v2.py:1170–1183,1284–1295,1354–1378,2490–2494`.
+
+A regra O73 antecede a obra e está escrita em `app/docs/RELATO-ARQUIVO.md:7124` e `app/ponto/tests/test_o73_volta_do_intervalo.py:11–17,116–122`. A nova chamada compartilhada elimina a divergência entre motor e calculador. A guarda de 360 segundos continua intacta.
+
+**Cura f19:** somente `app/ponto/tests/test_par_relampago_nao_se_julga.py:81–98`.
+
+Preservar a geometria antiga como controle O73, com antecipada0. Acrescentar controle com o segundo par 21:33:59–21:40:00, duração361 segundos, trabalhado361/60. A antecipada externa devida é 20 minutos, inferior ao teto512,66. O gêmeo de 360 segundos e o invertido devem zerar pelo teto temporal.
+
+Mutantes independentes:
+
+- Ampliar o limiar em um segundo: o controle361 deve falhar. `app/ponto/motor_calculo_v2.py:1291`.
+- Eliminar a guarda do par ínfimo: o gêmeo360 deve falhar. `app/ponto/motor_calculo_v2.py:1294`.
+- Retirar a chamada O73 do calculador: a geometria original volta a cobrar 518,68 minutos e deve falhar. `app/ponto/calculador/regras.py:297`.
+
+Leitores de produção: projeção `app/ponto/calculador/alimentacao.py:367`, oráculo `app/ponto/calculador/regras.py:988–992`, releitura `app/ponto/calculador/periodo.py:843–848,477`, lavratura do oráculo `app/ponto/services/fechamento.py:1508–1545`, DIFF `app/ponto/management/commands/diff_calculador.py:466`. O motor já consumia O73, hoje pelo escritor compartilhado em `app/ponto/motor_calculo_v2.py:3308`.
+
+Este vermelho exige correção do certificado, conforme `CLAUDE.md:162–174`. Execução dos novos controles, morte dos mutantes e incidência efetiva em produção [nao verificado].
+
+## 19/12 13:09 · sessao 3be6dfabf7af · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: bloqueia 3 | proximo: revisar D2, D4/D6 e o RED (d) | onde: app/escala/alimentacao.py:157, app/ponto/tests/test_propositor_dia_do_juiz.py:89 e :159
+
+## 1. Bloqueios
+
+**D2 — A carga existente pode fazer quatro consultas mesmo com cadastro válido.**
+
+Contra-exemplo adicional:
+
+- O colaborador tem batidas em D, sendo D seu último dia com marcação.
+- Existe célula em D+1, gerada por um vínculo cuja vigência começa em D+1.
+- A carga de células alcança D+1, mas a consulta principal de vínculos termina em D.
+- A geradora de D+1 entra em `mais`, provocando uma segunda consulta de vínculos.
+
+Isso decorre de `app/ponto/turnos.py:3189-3217` e `app/escala/alimentacao.py:150-161`.
+
+Garantir o teto absoluto de três consultas pela carga existente exigiria rever `app/escala/alimentacao.py:150-161`, arquivo ausente de ARQUIVOS. Incide a parada de D8. Execução ORM do contra-exemplo [nao verificado].
+
+**D4/D6 — Asserções existentes incompatíveis com a interface solicitada.**
+
+A prop1 contém estas duas asserções:
+
+```python
+juiz.assert_called_once_with(self.colab, VESPERA, AMANHA)
+universo.assert_any_call(self.colab)
+```
+
+A primeira reprova a passagem do novo parâmetro opcional exigido por D4. A segunda prende a chamada cuja consulta redundante se pretende eliminar, enquanto a carga histórica chama `batidas_apuraveis(None)`.
+
+Referências: `app/ponto/tests/test_propositor_dia_do_juiz.py:87-89`, `:114-116` e `app/ponto/turnos.py:3158`.
+
+**RED (d) — Noturno previsto cruzando meia-noite.**
+
+O coletor atual conserva os marcos previstos em HH:MM. O juiz posicional rejeita marcos cujos minutos deixam de ser estritamente crescentes. O teste existente afirma `False` para o plantão 18:00–02:00 completo. Exigir `True` para esse caso conflita com D5 e D6. [nao verificado]
+
+Referências: `app/ponto/propositor.py:288-293`, `:353-359` e `app/ponto/tests/test_propositor_dia_do_juiz.py:155-159`.
+
+## 2. Prova da janela e equivalência
+
+Para uma batida atribuída pelo juiz a D:
+
+- Sem turno reclamante, D é seu dia civil (`app/ponto/turnos.py:3105-3114`).
+- Com turno reclamante, D é o dia civil da entrada ou saída de referência, ou sua véspera (`app/ponto/turnos.py:292-325`).
+- A carga começa antes da primeira marca civil e termina na última, com margem adicional para as células (`app/ponto/turnos.py:3189-3202`).
+
+Portanto, D pertence à janela carregada de células e candidatos quando existe batida atribuída a D.
+
+| Entrada | Comparação por leitura |
+|---|---|
+| Célula com geradora própria | Ambas escolhem pela PK da geradora. |
+| Geradora fora da vigência | Ambas devolvem `None`. |
+| Célula sem geradora | Ambas consultam a precedência por vigência. |
+| Dia sem célula | Mesma precedência por vigência. |
+| Geradora de outro colaborador | `escala_vigente` entrega a geradora diretamente. A carga agrupa pelo proprietário e a juíza devolve `None`. |
+
+Fundamento da tabela: `app/escala/servico_jornada.py:46-66` e `app/escala/alimentacao.py:150-161,281-298`. O caso de geradora alheia é o conhecido, registrado com zero ocorrências em produção no comentário de `app/escala/alimentacao.py:130-136`. Medição atual [nao verificado].
+
+**Outra divergência de alimentação, fora dos dias com batida atribuída:** se a última batida ocorreu em D−1, D está sem célula e um vínculo começa em D, `escala_vigente` encontra esse vínculo. A carga histórica termina os candidatos em D−1 e `vinculo_do_dia` sobre essa carga devolve `None`. O coletor permanece `False` pela ausência de marcas em D.
+
+Referências: `app/ponto/turnos.py:3190-3217`, `app/escala/servico_jornada.py:64-66`, `app/escala/alimentacao.py:150-153,297-298` e `app/ponto/propositor.py:375-378`. Execução [nao verificado].
+
+## 3. Conta das consultas
+
+Consultas redundantes identificadas para retirada:
+
+| Consulta | Origem |
+|---|---|
+| Célula independente | `app/ponto/propositor.py:350` → `app/escala/servico_jornada.py:46-48` |
+| Vínculos independentes, quando necessários | `app/escala/servico_jornada.py:64-66` → `app/escala/alimentacao.py:150-156` |
+| Segunda leitura das batidas | `app/ponto/propositor.py:368` |
+
+Carga a aproveitar:
+
+- Batidas apuráveis — `app/ponto/turnos.py:3158-3163`.
+- Células — `app/ponto/turnos.py:3202`.
+- Vínculos — `app/ponto/turnos.py:3215-3217`.
+
+A sonda fornecida x_3 mede seis consultas nas chamadas investigadas. A economia pretendida de três consultas por chamada retiraria as quinze excedentes do cenário com cinco chamadas. Os tetos permanecem 148 e 224 (`app/ponto/tests/test_selo_chokepoint_escrita.py:277,291`). Economia após a cura [nao verificado].
+
+## 4. RED previstos
+
+| Caso | Resultado esperado na base por leitura |
+|---|---|
+| (a) Com geradora | Vermelho pelo teto. |
+| (b) Sem geradora | Vermelho pelo teto. |
+| (b) Sem célula | Vermelho pelo teto. |
+| (c) Geradora mais antiga | A escolha do vínculo já está implementada na base. |
+| (d) Noturno previsto 18:00–02:00 | Vermelho se exigido `True`. |
+
+Referências: `app/ponto/propositor.py:350-378`, `app/escala/servico_jornada.py:46-66` e `app/ponto/propositor.py:288-293`. Todos os novos RED [nao verificado].
+
+## 5. Quem mais lê
+
+- Reconciliador, pelo veto posicional — `app/chamados/reconciliador.py:113-116`.
+- Emissor de disputa — `app/chamados/services/disputa_emissao.py:138-145`.
+- Alertas de turno — `app/ponto/management/commands/processar_alertas_turno.py:203-209`.
+
+## 6. Entrega
+
+Parei a construção pelas incompatibilidades identificadas. Diff vazio. Nenhum arquivo editado.
+
+Mutantes M1, M2, M3 e M4 pendentes, respectivamente nos sítios da releitura das batidas, consulta independente da escala, omissão da célula e entrega da célula vizinha. Sem uma cura construída, os respectivos blocos de diff e sua morte são [nao verificado].
+
+Django, suite, ORM, banco e mutantes não foram executados. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/propositor.py::dia_posicional_completo e app/ponto/turnos.py::dia_das_batidas, testemunha=app/ponto/turnos.py::dia_das_batidas, RED=app/ponto/tests/test_selo_chokepoint_escrita.py e test_propositor_dia_do_juiz.py, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico.
 
 ## 19/12 13:07 · sessao 62ee22293397 · APP-MENSAGENS-MSG-0 · verificador · origem=Code
 
@@ -1889,200 +2024,4 @@ Falha esperada no terceiro envio por duplicidade da disputa em `app/ponto/tests/
 - O universo finito recomendado abrange competências históricas e futuras representadas no acervo, incluindo a corrente. Ausências indefinidas são avaliadas até esse limite explícito, pois a autoridade aceita qualquer fim de janela. `app/ponto/turnos.py:2922-2938`. Competências futuras além do recorte [nao verificado].
 - A contagem de células por competência entregue usa `CelulaDia.colaborador_id`, `data` e a empresa do colaborador, carregados em lote. `app/escala/models.py:1839-1847`, `app/colaboradores/models.py:321`.
 
-## 19/12 12:04 · sessao c286cf91bdfc · - · - · origem=Ronald (tmux)
-
-- `versao_para(data, empresa=None)` existe e consulta exclusivamente a versão declarada aplicável à competência. A v6 ainda está ausente, e a v5 tem o mesmo horizonte previsto, `2026-11`. `app/ponto/services/cartorio.py:161-164,284-303`.
-- A sonda pode declarar `HORIZONTE_V6 = '2026-11'`, confirmar a igualdade com o horizonte da v5 e usar o retorno real de `versao_para(fim, empresa) >= 5`, sem alterar a declaração. A equivalência depende da declaração conferida neste hash. `app/ponto/services/cartorio.py:161-164,302-303`.
-- A data final de `janela_fechamento` pertence à própria competência e respeita o corte da empresa. `app/ponto/janelas.py:22-44,66-76`.
-- Contar todas as `CelulaDia` das empresas e janelas entregues alcançadas, inclusive competências com zero células, usando `colaborador__empresa_id`, `data` e colaboradores distintos. `app/escala/models.py:1839-1843`, `app/colaboradores/models.py:321`.
-- Quantidade efetivamente sujeita à relavra [nao verificado]. O horizonte define o alcance potencial, e existem guardas adicionais. `app/ponto/services/cartorio.py:1310-1324,1658-1673`.
-
-## 19/12 12:04 · sessao 383a01663bf7 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: baixar o selo compartilhado e Code executar RED, mutantes e suite | onde: app/core/tests/test_medida_turno_do_par.py:131
-
-## 1. Cura construída
-
-- **D1/D3:** o coletor seleciona as PKs pelo dia atribuído por `dia_das_batidas`, incluindo marcas vivas sem turno reclamante. `app/ponto/propositor.py:360-364`
-- **D2:** a carga usa `batidas_apuraveis`, limitada às PKs selecionadas pelo juiz. `app/ponto/propositor.py:368`
-- **D4:** a conversão reutiliza `hora_no_eixo`, preservando o deslocamento desde a meia-noite do dia julgado. `app/ponto/propositor.py:365-374`
-- **D6:** uma chamada ao mapa por julgamento, com carga das marcas em lote. `app/ponto/propositor.py:361,368`
-
-Fundamento: L-025 e L-085. Perguntas de lei: **0**. Juízes novos: **0**. `app/docs/LEIS.md:76,119`
-
-## 2. RED e controles
-
-Executei isoladamente o juiz posicional puro, antes da cura, com as marcas que cada coletor entregaria. Os testes ORM estão escritos com relógio congelado. Sua execução permanece **[nao verificado]**. [nao verificado]
-
-| Caso | Régua na base | Régua pela regra | Teste | [nao verificado]
-|---|---:|---:|---|
-| a. Saída do plantão anterior | False | True | RED, linha 80 |
-| b. Saída realmente ausente | False | False | Controle, linha 91 |
-| c. Tipos trocados | True | True | Controle, linha 99 |
-| d. Saída retratada | True | False | RED, linha 106 |
-| e. Marca sem reclamante | True | True | Controle, linha 118 |
-| f. Saída às 00:10 | False | True | RED, linha 128 |
-| g. Próprio dia seguinte completo | False | True | RED, linha 135 |
-
-Fonte dos casos: [test_propositor_dia_do_juiz.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-115540/app/ponto/tests/test_propositor_dia_do_juiz.py:80).
-
-**Motivos dos REDs previstos na base**
-
-- a e g recebem três marcas para dois marcos de uma jornada curta. A régua recusa a completude. `app/ponto/propositor.py:307-309`
-- d inclui a saída retratada na consulta crua. `app/ponto/propositor.py:362` (base).
-- f perde a saída de D+1 no recorte civil e fica com o marco S faltante. `app/ponto/propositor.py:364` (base).
-
-**Conta de f:** `24:10 = 1450 min`. O marco `23:00 = 1380 min`. Desvio de **70 minutos**, dentro da tolerância de 240 minutos. A execução isolada de `atribuir_global` devolveu deslocamentos `{0: 0, 1: 70}`. `app/ponto/propositor.py:78,128-180`
-
-**Contra-exemplo adicional:** par 09:00–13:00 completo, acrescido de uma marca viva às 15:00, pendente de DP e sem turno reclamante. A régua recusa as três marcas. Ao descartar a sobra, declara o dia completo. O controle ORM está escrito em `app/ponto/tests/test_propositor_dia_do_juiz.py:144`. Sua execução é [nao verificado].
-
-Também conferi isoladamente que uma marca às 23:59 de D−1 produz `-1:59`, recusado por `_tem_hora`. `app/ponto/propositor.py:24-31,83-91,370-373`
-
-## 3. Catracas
-
-Censo AST executado antes e depois, empregando os instrumentos existentes.
-
-| Medida | Antes | Depois |
-|---|---:|---:|
-| Registro J | 30 | 29 |
-| Registro P | 83 | 82 |
-| Registro E | 55 | 55 |
-| Total do registro | 168 | 166 |
-| B1 | 44 | 43 |
-| B2 | 165 | 164 |
-| Derivações do dia | 47 | 46 |
-| Ocorrências | 99 | 98 |
-
-Fontes: `app/ponto/tests/test_contract_no_batida_date.py:387-433`, `app/core/medida_turno_do_par.py:335-447`.
-
-O detector do contrato devolveu listas vazias de sítios novos e registros obsoletos. `app/ponto/tests/test_contract_no_batida_date.py:413-433`
-
-**Baixa pendente no selo em voo**, pelos endereços da cópia:
-
-- Linha 131, `derivacoes_de_dia`: 47 → 46.
-- Linha 132, B1: 44 → 43.
-- Linha 229, retirar a identidade de `dia_posicional_completo`.
-- Linha 287, retirar sua ocorrência registrada.
-
-`app/core/tests/test_medida_turno_do_par.py:131-132,229,287`
-
-## 4. Diff
-
-### Propositor
-
-```diff
---- a/app/ponto/propositor.py
-+++ b/app/ponto/propositor.py
-@@ -345,7 +345,7 @@
-     (pura nao-confiavel) — sempre conservador."""
-     import datetime as _dtp
-     from django.utils import timezone as _tzp
--    from ponto.models import Batida
-+    from ponto.turnos import batidas_apuraveis, dia_das_batidas
-     from escala.servico_jornada import escala_vigente
-@@ -357,11 +357,21 @@
-     if hii and hfi:
-         slots += [('S', hii.strftime('%H:%M')), ('E', hfi.strftime('%H:%M'))]
-     slots.append(('S', hf.strftime('%H:%M')))
--    viz = (dia - _dtp.timedelta(days=1), dia, dia + _dtp.timedelta(days=1))
--    marcas = [_tzp.localtime(b.timestamp).strftime('%H:%M')
--              for b in Batida.objects.filter(
--                  colaborador=colab, timestamp__date__in=viz).order_by('timestamp')
--              if _tzp.localdate(b.timestamp) == dia]
-+    um_dia = _dtp.timedelta(days=1)
-+    dias = dia_das_batidas(colab, dia - um_dia, dia + um_dia)
-+    # L-085: a janela de PKs do juiz inclui as marcas sem turno reclamante
-+    # e todas as marcas dos turnos apresentados, inclusive alem do pad civil.
-+    pks = [pk for pk, dia_da_batida in dias.items() if dia_da_batida == dia]
-+    meia_noite = _dtp.datetime.combine(dia, _dtp.time.min)
-+    marcas = []
-+    # L-025: universo apuravel, ja ordenado por timestamp.
-+    for b in batidas_apuraveis(colab).filter(pk__in=pks):
-+        local = _tzp.localtime(b.timestamp)
-+        deslocamento_dias = (local.replace(tzinfo=None) - meia_noite).days
-+        hora = hora_no_eixo(local.strftime('%H:%M'), deslocamento_dias)
-+        if not _tem_hora(hora):
-+            return False  # instante fora do eixo representavel pela regua
-+        marcas.append(hora)
-     if not marcas:
-         return False
-     r = primeiro_furo_posicional(slots, marcas)
-```
-
-### Contrato
-
-```diff
---- a/app/ponto/tests/test_contract_no_batida_date.py
-+++ b/app/ponto/tests/test_contract_no_batida_date.py
-@@ -312,4 +312,0 @@
--@ ponto/propositor.py | ponto
--P | dia_posicional_completo | 1 | timestamp__date__in=viz | Borda civil das marcas que alimentam a posição no turno.
--J | dia_posicional_completo | 1 | _tzp.localdate(b.timestamp) | O calendário seleciona marcas para o teste de completude posicional. [nao verificado]
--
-```
-
-### Testes novos [nao verificado]
-
-Adição integral de 159 linhas em [app/ponto/tests/test_propositor_dia_do_juiz.py](/home/ronald/wt-codex-dia-da-batida-juiz-unico-115540/app/ponto/tests/test_propositor_dia_do_juiz.py:1).
-
-O arquivo contém as sete respostas da regra, os casos ORM correspondentes, o contra-exemplo da sobra viva e o controle de cadastro noturno. `app/ponto/tests/test_propositor_dia_do_juiz.py:1-159`
-
-## 5. Mutantes para o Code
-
-Os quatro mutantes abaixo estão especificados para aplicação individual. Execução e morte dos mutantes **[nao verificado]**.
-
-**D1 — restaurar o recorte civil.** Deve morrer em a e g. `app/ponto/propositor.py:368`
-
-```diff
--    for b in batidas_apuraveis(colab).filter(pk__in=pks):
-+    for b in batidas_apuraveis(colab).filter(timestamp__date=dia):
-```
-
-**D2 — restaurar o universo cru.** Deve morrer em d. O mapa também exclui a retratada, portanto o teste observa a chamada real a `batidas_apuraveis` com `wraps`, preservando sua execução ORM. A mutação elimina essa chamada do coletor. `app/ponto/tests/test_propositor_dia_do_juiz.py:106-116`
-
-```diff
--    for b in batidas_apuraveis(colab).filter(pk__in=pks):
-+    from ponto.models import Batida
-+    for b in Batida.objects.filter(
-+            colaborador=colab, pk__in=pks).order_by('timestamp'):
-```
-
-**D3 — descartar marcas sem turno reclamante.** Deve morrer em e e no contra-exemplo da sobra viva. `app/ponto/tests/test_propositor_dia_do_juiz.py:118,144`
-
-```diff
--    pks = [pk for pk, dia_da_batida in dias.items() if dia_da_batida == dia]
-+    from ponto.turnos import batidas_do_dia_turno
-+    reclamadas = {b.pk for b in batidas_do_dia_turno(colab, dia)}
-+    pks = [pk for pk, dia_da_batida in dias.items()
-+           if dia_da_batida == dia and pk in reclamadas]
-```
-
-**D4 — perder o deslocamento do dia.** Deve morrer em f. `app/ponto/tests/test_propositor_dia_do_juiz.py:128`
-
-```diff
--        hora = hora_no_eixo(local.strftime('%H:%M'), deslocamento_dias)
-+        hora = local.strftime('%H:%M')
-```
-
-## 6. Quem mais lê
-
-| Leitor | Endereço |
-|---|---|
-| Juiz da completude | `app/ponto/propositor.py:277` |
-| Veto posicional dos turnos abertos | `app/chamados/reconciliador.py:113-115` |
-| Turno do chamado e premissa booleana | `app/chamados/reconciliador.py:119,142,160,171` |
-| Premissa da cobrança | `app/chamados/reconciliador.py:290` |
-| Emissor, desempate pelo turno | `app/chamados/services/disputa_emissao.py:102,140` |
-| Consumidor da decisão de retratar | `app/chamados/reconciliador.py:1796-1808` |
-
-Impacto quantitativo em produção [nao verificado].
-
-## 7. Estado da entrega
-
-Os três arquivos autorizados foram escritos. A sintaxe AST dos três foi conferida. `app/ponto/propositor.py:341`, `app/ponto/tests/test_propositor_dia_do_juiz.py:1`, `app/ponto/tests/test_contract_no_batida_date.py:312`
-
-HEAD, suite Django, RED ORM e execução dos mutantes [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
-
-`LEI-AKITA: origem=app/ponto/propositor.py::dia_posicional_completo, testemunha=ponto/turnos.py::dia_das_batidas, RED=app/ponto/tests/test_propositor_dia_do_juiz.py, quem-mais-le=censo acima, juizes novos=0, padrao=juiz unico`
-
-_5014 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5016 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
