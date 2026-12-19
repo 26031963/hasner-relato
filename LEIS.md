@@ -560,6 +560,11 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `RUNNER-ORQUESTRADOR-1812-1345` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `RUNNER-QUADRO-1812-1505` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `RUNNER-REGISTRO-DO-JOB-1812-1305` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `B3-SOLTA-ESPERA-COM-PRAZO-1812-2335` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `LIBERA-B3-PREVISTO-1812-2400` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `MOTOR-879-AO-DP-1812-2320` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `PREVISTO-DOIS-INVALIDADORES-1812-2316` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `UI-SETAS-SMOKE-OK-1812-2320` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 
 ## CORTES que viraram lei
 
