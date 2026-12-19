@@ -1559,6 +1559,9 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 12:03 colhido ABONO-LE-O-CATALOGO contrato_a8/r.rc (12:01 rc=0): desenho fechado, 0 pergunta de lei; a recusa sai do julgamento e a trava fica no cadastro do tipo e na admissao da ausencia. DESPACHO ABONO-LE-O-CATALOGO: a8 a partir da main -> Codex construtor; texto da sonda do acervo -> Codex leitura
 - 12:03 ABONO-LE-O-CATALOGO construtor_a8b na fila de vaga (teto 2: INTERVALO e DIA ocupam); insiste sozinho a cada minuto
 - 12:03 colhido APP-MENSAGENS-MSG-0 diag_c21/r.rc (12:03 rc=0): o 3o chamado e a disputa_supervisao (orfao_14h), nasce uma vez e nao repete; a base nao a mostra porque recusa o 2o envio. Producao certa, conta do teste incompleta. DESPACHO APP-MENSAGENS-MSG-0: c22 so de teste -> Codex construtor, na fila de vaga
+- 12:05 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_prop1/r.rc (12:04 rc=0): propositor le o dia do juiz e o universo apuravel, 0 pergunta de lei; commit c28417008 na copia. O bloqueio 1 do relato e a catraca em voo na INTERVALO, baixa no rebase. Recorte com 4 mutantes e volta lancados; verificador abre sozinho se so a catraca ficar vermelha
+- 12:08 colhido APP-MENSAGENS-MSG-0 construtor_c22/r.rc (12:06 rc=0): so o R14 muda, exige uma disputa e o mesmo pk no 3o envio; commit 322468100 na copia. Recorte (RED e 14 mutantes) e volta lancados; verdes abrem verificador e inteira
+- 12:08 colhido ABONO-LE-O-CATALOGO sonda_acervo_escreve/r.rc (12:08 rc=0): texto conferido, sem escrita e so com contagens. DESPACHO ABONO-LE-O-CATALOGO: sonda do acervo em prod -> Codex sonda. O construtor_a8b pegou vaga 12:07
 - 11:54 decisao tecnica INTERVALO-PRE-ASSINALADO-CONTRATO: o caso do plantao sem atraso de 30 min fica fora da f18; por leitura, o motor da main so julga pontualidade em dois pontos fora do MotorPlantao, e curar ali pede ! novo do motor; quantos colabs usam plantao [nao verificado]
 - 11:54 colhido ABONO-LE-O-CATALOGO laco_a7/r.rc (rc=0): DECIDIDO redesenhar, trava na origem em ausencia.py::gravar_tipo_ausencia, recusa dentro do julgamento sai, zero provado por eh_dia_trabalho; 0 pergunta de lei. DESPACHO ABONO-LE-O-CATALOGO: contrato da a8 -> Codex leitura
 - 11:54 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: 1a fatia PROPOSITOR -> Codex construtor quando houver vaga; propositor.py esta livre, test_medida_turno_do_par.py e da INTERVALO e a baixa nele espera o pouso dela
@@ -14496,6 +14499,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 12:06:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3dd38aa3a3 (765 car., na trilha privada)
 
 **19/12 12:02:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:934f47bd5f (659 car., na trilha privada)
 

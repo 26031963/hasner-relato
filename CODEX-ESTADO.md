@@ -1,7 +1,246 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 12:08** · publicado em **19/12/2026 12:08** (UTC-3)
+> Ultima resposta processada: **19/12/2026 12:10** · publicado em **19/12/2026 12:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 12:10 · sessao dfb6fd7d81ae · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: autorizar adequação das fixtures da MAIN | onde: app/ponto/migrations/0052_seed_tipoausencia.py:13
+
+**PAREI pela D7.** O contrato de admissão conflita com o cadastro semeado na MAIN.
+
+A migration declara `atraso` e `saida_antecipada` com `efeito='suprime'` e `parcial=True`. A nova validação obrigatoriamente recusará esses tipos. `app/ponto/migrations/0052_seed_tipoausencia.py:12-13,33-35`.
+
+Há testes preexistentes que exigem justamente a admissão desses registros pelas portas canônicas. [nao verificado]
+
+| Selo da MAIN | Resultado exigido |
+|---|---|
+| `app/ponto/tests/test_lost_update_ausencia_c12.py:45,94` | Edição para saída antecipada de 45 minutos, com trilha correspondente. |
+| `app/ponto/tests/test_lost_update_ausencia_c13.py:48,66` | Edição bem-sucedida para saída antecipada. |
+| `app/ponto/tests/test_ausencia_tipo_rejulga.py:37,39` | Edição seguida de estado `aguardando_decisao`. |
+| `app/ponto/tests/test_ausencia_doc_na_tela.py:21` | Criação pela porta canônica. |
+
+Esses arquivos estão fora da lista da obra. A solução que preserva suas asserções é explicitar, nas respectivas fixtures, um cadastro válido com DESCONTA e parcial habilitada. Essa ampliação precisa de aval.
+
+**Travas encontradas na origem**
+
+- Criação adquire as travas dos donos dentro da transação. `app/ponto/services/ausencia.py:475-480`.
+- Edição adquire as travas de entrega, colaborador e Ausencia, nessa ordem. `app/ponto/services/ausencia.py:84-108,776`.
+- Cadastro atualmente grava diretamente. `app/ponto/services/ausencia.py:1987-2000`.
+
+Ordem definitiva com a nova trava [nao verificado].
+
+**Entrega:** base conferida no hash solicitado, árvore limpa. Cura, REDs R1–R7, mutantes e suíte pendentes [nao verificado]. Nenhum arquivo alterado. [nao verificado]
+
+Perguntas de lei: 0. O bloqueio é de compatibilidade das fixtures dentro do escopo autorizado.
+
+## 19/12 12:08 · sessao a85e42dd8c87 · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | bloqueia 1 | proximo: Code certificar REDs, mutantes e recortes | onde: app/ponto/motor_calculo_v2.py:1354,4010
+
+Cura construída nos oito arquivos autorizados. O bloqueio conhecido remanescente é o do plantão, excluído desta volta pela D6. A certificação da cura permanece [nao verificado].
+
+## 1. Diff por decisão
+
+| Decisão | Alteração | Onde |
+|---|---|---|
+| D1 | O teto chama diretamente `MotorBase._base_financeira_main(ps)`. | `app/ponto/motor_calculo_v2.py:1354` |
+| D2 | A projeção transporta a decisão inteira como sétimo elemento. As duas remontagens preservam esse elemento. | `app/ponto/calculador/alimentacao.py:350,688`, `app/ponto/calculador/periodo.py:475` |
+| D2 | O período mínimo recebe explicitamente `decisao_intervalo`. | `app/ponto/calculador/regras.py:166–182,290–292` |
+| D2 | O oráculo utiliza o previsto histórico e o intervalo descontado histórico publicados pelo juiz. | `app/ponto/calculador/alimentacao.py:620`, `app/ponto/calculador/regras.py:868–898` |
+| D2 | A releitura utiliza a referência histórica no piso da intra e no limite de HE, preservando a régua cadastral. | `app/ponto/calculador/periodo.py:637–641,781–789,882–885` |
+| D3 | A catraca percorre transitivamente as chamadas internas do motor e cobra a identidade da decisão projetada. | `app/ponto/tests/test_fronteira_pontualidade_completa.py:64–153` |
+| D4 | F7c recebe a geometria E21/S22:31/E23:31/S03 e exige primeiro o par externo, a pausa reconhecida e a classe reservada. | `app/ponto/tests/test_intervalo_regressoes_f17.py:119–132` |
+| D5 | As fixtures nascem às 06:57. O relógio avança para 07:05, preservando as cobranças 0/2/0. | `app/ponto/tests/test_intervalo_regressoes_f17.py:248–271` |
+| D6 | O plantão conserva as cobranças P1440/T1410/HE0/I60. A cobrança de atraso30 permanece no B-I27f. | `app/ponto/tests/test_intervalo_regressoes_f17.py:108–117`, `app/ponto/tests/test_o280_bateria_da_lei.py:4327–4344` |
+| D7 | Fundamentação RAMO2 atualizada para T735. Gêmeo com HE11 e pinado com HE0 preservados. | `app/ponto/tests/test_o280_bateria_da_lei.py:5171,5181,5258,5279,5286` |
+
+### Achado adicional durante a construção
+
+A geometria original do multipar 12x36 exige também o escritor existente do O73. Antes do teto, o oráculo teria atraso30 e antecipada90 pela saída interna das 17:30. Mesmo com o teto70 correto, o rateio produziria atraso17,50 e antecipada52,50. (`app/ponto/calculador/regras.py:231–298`, `app/ponto/motor_calculo_v2.py:1354–1381`.)
+
+Extraí o escritor O73 de sua localização original e reutilizei-o no calculador. Ele elimina a cobrança das pontas internas mantendo a tolerância e o teto existentes. Essa foi uma alteração complementar necessária ao RED solicitado de atraso30 integral. (`app/ponto/motor_calculo_v2.py:1170–1183,3308`, `app/ponto/calculador/regras.py:294–298`.)
+
+## 2. REDs pela regra
+
+| Caso | Conta exigida | Testemunha |
+|---|---|---|
+| B-O271a | T = 540 − 60 − 17 = 463. Teto = 480 − 463 = 17. A17/HE0. | `app/ponto/tests/test_intervalo_regressoes_f17.py:178–183` |
+| Multipar 12x36 | T = 600 + 50 = 650. P publicado660. Base720. Teto70, atraso30 integral. | `app/ponto/tests/test_intervalo_regressoes_f17.py:185–196` |
+| Multipar comercial | T = 330 + 230 = 560. P publicado480. Base540. HE20. | `app/ponto/tests/test_intervalo_regressoes_f17.py:198–209` |
+| Conservação L-084 | P300/T360/base360/HE0. A perda da referência financeira produziria HE60. | `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:209–235` |
+| Transporte | A mesma decisão deve chegar por identidade ao período mínimo, pelo oráculo e pela releitura. | `app/ponto/tests/test_intervalo_regressoes_f17.py:134–176` |
+| Catraca | Sete elementos na projeção, com os seis anteriores preservados e a decisão inteira no sétimo. | `app/ponto/tests/test_fronteira_pontualidade_completa.py:135–153` |
+
+O caso L-084 também distingue o mutante do limite de HE quando a indenização da intra poderia mascarar a perda da referência financeira em outros casos.
+
+### F7c
+
+Executei isoladamente as funções geométricas extraídas por AST, sem importar Django. [nao verificado]
+
+- Saída22:31 a 91 minutos da borda.
+- Retorno23:31 a 151 minutos da borda mais próxima.
+- Pausa reconhecida de 60 minutos.
+- Presença de 360 minutos.
+
+As condições de reconhecimento foram satisfeitas em `app/ponto/turnos.py:393–436,485–529`. A condição de reserva corresponde a `app/ponto/juiz_batida.py:372–373`.
+
+O julgamento integrado pela porta de apuração e as asserções P300/T360/base360/HE0 permanecem [nao verificado].
+
+## 3. Os 75 vermelhos
+
+| Grupo | Ocorrências | Tratamento nesta volta |
+|---|---:|---|
+| A | 72 | D1 elimina a chamada incompatível. D2 completa o transporte financeiro. `app/ponto/motor_calculo_v2.py:1354` |
+| B | 1 | D4 corrige a montagem F7c e exige a classe reservada. `app/ponto/tests/test_intervalo_regressoes_f17.py:119–132` |
+| C | 1 | D6 exclui a cura do plantão. `app/ponto/motor_calculo_v2.py:4010–4013` |
+| D | 1 | D5 corrige o instante de criação das fixtures. `app/ponto/tests/test_intervalo_regressoes_f17.py:248–271` |
+| **Total** | **75** | **74 tratados no escopo, com certificação pendente. Um fora da volta.** |
+
+O grupo A compreende as 18 ocorrências do controle e as 54 da bateria, conforme o anexo `x_1_triagem_f17.md` e as pilhas do `x_2_controle.txt:26–721`. A distribuição fornecida é de 19 pelo oráculo, 47 pela releitura e seis pela unidade de pontualidade.
+
+O resultado dos recortes após a cura permanece [nao verificado].
+
+## 4. Quem mais lê
+
+- **Lavratura de produção:** `app/ponto/services/fechamento.py:1508–1558`.
+- **DIFF do calculador:** `app/ponto/management/commands/diff_calculador.py:466`. A remontagem em `:513–536` serve à impressão diagnóstica das seis grandezas. As rubricas vêm da porta em `:549`.
+- **Consumidores financeiros do motor:** `app/ponto/motor_calculo_v2.py:2130,2195,3874`.
+- **Dublê do teto L-093:** `app/ponto/tests/test_l093_trabalhado_real.py:27–47`.
+- **Chamadas avulsas de pontualidade com seis elementos:** `app/ponto/tests/test_s5b_regra_pontualidade.py:157–164` e `app/ponto/tests/test_o280_bateria_da_lei.py:5978`. Essa entrada histórica continua aceita em `app/ponto/calculador/regras.py:232–233`.
+
+## 5. Mutantes para o Code
+
+Todos os mutantes abaixo estão descritos para aplicação individual. Execução e morte dos mutantes [nao verificado].
+
+**D1 — restaurar a chamada pelo contexto mínimo.**
+
+RED esperado em B-O271a pela ausência do método no contexto. `app/ponto/tests/test_intervalo_regressoes_f17.py:178`.
+
+```diff
+--- app/ponto/motor_calculo_v2.py:1354
+- base_main = MotorBase._base_financeira_main(ps)
++ base_main = self._base_financeira_main(ps)
+```
+
+**D2 — projeção descarta a decisão.**
+
+A catraca deve acusar os seis elementos recebidos em lugar de sete. `app/ponto/tests/test_fronteira_pontualidade_completa.py:135–153`.
+
+```diff
+--- app/ponto/calculador/alimentacao.py:350
+- out.setdefault(_dia, []).append((_ce, _cs, _me, _ms, 0.0, 0.0,
+-                                  getattr(p, 'decisao_intervalo', None)))
++ out.setdefault(_dia, []).append((_ce, _cs, _me, _ms, 0.0, 0.0))
+```
+
+**D2 — período mínimo perde a decisão.**
+
+As cobranças de identidade devem falhar nos dois leitores. `app/ponto/tests/test_intervalo_regressoes_f17.py:145–165`.
+
+```diff
+--- app/ponto/calculador/regras.py:182
+- self.decisao_intervalo = decisao_intervalo
+```
+
+**D2 — remontagem da tupla do oráculo.**
+
+A primeira parcela chega ao teto sem sua testemunha. `app/ponto/tests/test_intervalo_regressoes_f17.py:145–148`.
+
+```diff
+--- app/ponto/calculador/alimentacao.py:688
+- float(mins or 0), float(_fora_por_dia.get(k, 0.0)), *_p0[6:])
++ float(mins or 0), float(_fora_por_dia.get(k, 0.0)))
+```
+
+**D2 — remontagem da tupla da releitura.**
+
+A cobrança de identidade da primeira parcela deve falhar. `app/ponto/tests/test_intervalo_regressoes_f17.py:163–165`.
+
+```diff
+--- app/ponto/calculador/periodo.py:475
+- _t[0] = (_p0[0], _p0[1], _p0[2], _p0[3], float(trab_dia_min or 0), float(fora_dia_min or 0), *_p0[6:])
++ _t[0] = (_p0[0], _p0[1], _p0[2], _p0[3], float(trab_dia_min or 0), float(fora_dia_min or 0))
+```
+
+**D2 — piso da intra.**
+
+Cada hunk é um mutante independente. O oráculo deve acusar o piso cadastral, e a releitura deve acusar a régua recebida pelo mínimo. `app/ponto/tests/test_intervalo_regressoes_f17.py:154–175`.
+
+```diff
+--- app/ponto/calculador/regras.py:872
+- _base_piso = float(previsto_financeiro or 0) or (_trab_he + _pausa_he)
++ _base_piso = float(previsto_min or 0) or (_trab_he + _pausa_he)
+
+--- app/ponto/calculador/periodo.py:640
+- regua_intra = (dataclasses.replace(regua, previsto_min=base_main['previsto'])
+-                if base_main is not None else regua)
++ regua_intra = regua
+```
+
+**D2 — limite de HE.**
+
+Cada hunk é um mutante independente. No caso conservado L-084, T360 contra P300 produziria HE60. `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:209–235`.
+
+```diff
+--- app/ponto/calculador/regras.py:896
+- _limite = float(previsto_financeiro or 0) + min(suprimido, float(descontado_financeiro or 0))
++ _limite = float(previsto_min or 0) + min(suprimido, float(intervalo_declarado_min or 0))
+
+--- app/ponto/calculador/periodo.py:882
+- regua_he = (dataclasses.replace(regua, previsto_min=base_main['previsto'],
+-                                 intervalo_declarado_min=base_main['intervalo_descontado'])
+-             if base_main is not None else regua)
++ regua_he = regua
+```
+
+**D3 — apagar a travessia transitiva.**
+
+A catraca deve perder `decisao_intervalo`, e o caso sintético de duas chamadas deve falhar. `app/ponto/tests/test_fronteira_pontualidade_completa.py:109–131`.
+
+```diff
+--- app/ponto/tests/test_fronteira_pontualidade_completa.py:76
+  lidos.update(_campos_do_periodo(fn))
+- for no in ast.walk(fn):
+-     if (isinstance(no, ast.Call) and isinstance(no.func, ast.Attribute)
+-             and isinstance(no.func.value, ast.Name)
+-             and no.func.value.id in ('self', 'MotorBase') and no.func.attr in metodos):
+-         pendentes.append(no.func.attr)
+```
+
+### Mutantes complementares
+
+**Perda da decisão conservada antes das rubricas.** O caso L-084 deve acusar a referência perdida. `app/ponto/tests/test_intervalo_nucleo_oraculo_f2.py:209–235`.
+
+```diff
+--- app/ponto/calculador/alimentacao.py:620
+- decisao = next((p.decisao_intervalo for p in periodos_intervalo
+-                if 'base_financeira_main' in p.decisao_intervalo), None)
++ decisao = None
+```
+
+**Remoção da chamada compartilhada do O73.** O multipar 12x36 volta a apresentar antecipada interna e perde o atraso integral. `app/ponto/tests/test_intervalo_regressoes_f17.py:185–196`.
+
+```diff
+--- app/ponto/calculador/regras.py:294
+- if len(_marcos_das_pontas) == 1:
+-     MotorBase._corrigir_pontas_sem_marcos_intervalo(_ps, next(iter(_marcos_das_pontas)))
+```
+
+## 6. LEI-AKITA e entrega
+
+- **Origem:** `app/ponto/calculador/alimentacao.py:350–352`.
+- **Testemunha:** decisão publicada por `app/ponto/juiz_batida.py:847–883,1270–1273`.
+- **RED principal:** `app/ponto/tests/test_intervalo_regressoes_f17.py:178–209`.
+- **Juízes novos:** zero. O escritor O73 foi extraído e compartilhado. `app/ponto/motor_calculo_v2.py:1170,3308`.
+
+**Verificações locais realizadas**
+
+- Compilação em memória dos oito arquivos concluída.
+- Catraca por AST antes da cura apontou a falta de `decisao_intervalo`. Depois da cura, encontrou dez campos, sem faltas ou sobras. `app/ponto/tests/test_fronteira_pontualidade_completa.py:64–107`.
+- Geometria pura de F7c reconheceu a pausa60. `app/ponto/turnos.py:393–436`.
+
+**Pendentes de certificação:** RED-CERTO, morte dos mutantes, recortes de 90 e 180 testes da base, suíte inteira, DIFF sombra e APROVA-DIFF do opus [nao verificado]. [nao verificado]
 
 ## 19/12 12:08 · sessao 9f03b5ef2261 · ABONO-LE-O-CATALOGO · leitura · origem=Code
 
@@ -1639,52 +1878,4 @@ O impacto integral atual do encerramento está [nao verificado]. Caso a decisão
 
 Nenhuma API estrita ou histórica de efeito foi identificada no catálogo. A preservação do histórico está declarada, mas o efeito retroativo de tipos inativos carece de decisão específica de lei. `app/ponto/models.py:612-613`, `app/ponto/catalogo/ausencias.py:240-359`.
 
-## 19/12 11:47 · sessao d3740143de8f · - · - · origem=Ronald (tmux)
-
-**B3 — regressão da a7 na cura do A3.** A prova de zero aceita uma resposta que agrega folga, falta de escala, template incompleto e fase desconhecida. O defeito lógico está demonstrado em `app/ponto/services/dia_pago.py:481-493` e `app/escala/utils.py:2418-2433`. Dano financeiro ou alteração numérica efetiva em produção [nao verificado].
-
-A autoridade existente é `EscalaColaborador.eh_dia_trabalho`, cujo contrato preserva `True`, `False` e `None`, inclusive quando lê `CelulaDia.trabalha`. `app/escala/models.py:1216-1244,1399-1403,1514-1521`; `app/docs/LEIS.md:73`.
-
-O diagnóstico de previsto cego já distingue ausência de vínculo, ausência de tipo, fase indefinida e marcos incompletos. `app/escala/services/previsto_cego.py:69-115`.
-
-Para as bordas do vínculo empregatício, a autoridade existente é `_fora`, cujo resultado alimenta `grade_da_celula` e o cartório. `app/escala/services/leitor_celula.py:15-31,38-65,517-523`; `app/ponto/services/cartorio.py:1307-1311`.
-
-**Cura proposta:** conservar o contrato numérico de `minutos_previstos_do_dia`. Na prova de zero, aceitar dias sem linha somente mediante folga comprovada (`False`) ou exclusão pela autoridade do vínculo. Para jornada desconhecida, conservar `None` na projeção dos totais, conforme `app/relatorios/cartao_pela_celula.py:194-204`.
-
-**RED:** cartão parcial pela porta `_coletar_dados_espelho` com SUPRIME lavrado e segundo dia sem linha, em escala sem fase ou célula `trabalha=None`; consultar o juiz real e exigir que a projeção preserve o previsto não comprovado. A a7 emprega dublê com retorno impossível nesse caminho. `app/relatorios/tests/test_lavratura_parcial.py:193-237`; `app/relatorios/pdf_espelho.py:240-247`.
-
-**Censo:** 14 chamadas herdadas e uma nova, em 14 arquivos.
-
-- `app/escala/regua_defesa.py:357`
-- `app/escala/services/previsto_cego.py:111`
-- `app/escala/services/leitor_celula.py:539`
-- `app/escala/folgas.py:744`
-- `app/ponto/calculador/periodo.py:515`
-- `app/ponto/calculador/alimentacao.py:604`
-- `app/ponto/models.py:900`
-- `app/ponto/services/espelho.py:1214,1341`
-- `app/ponto/motor_calculo_v2.py:1425`
-- `app/ponto/management/commands/diff_calculador.py:515`
-- `app/ponto/management/commands/e6_piso_autopsia.py:124`
-- `app/folha/export.py:1070`
-- `app/folha/porta_export.py:589`
-- `app/ponto/services/dia_pago.py:492` — nova.
-
-Alterar globalmente o retorno para `None` afeta inclusive somas diretas da falta aprovada e do espelho. `app/ponto/models.py:900`; `app/ponto/services/espelho.py:1341`.
-
-Reprodução executada, impacto em produção e RED confirmado [nao verificado].
-
-## 19/12 11:47 · sessao 951958ca0164 · - · - · origem=Ronald (tmux)
-
-B1 e B2 são regressões da recusa introduzida pela obra, já possíveis na a6. B3 acrescenta um erro específico na tentativa de curar A3. `app/ponto/services/cartorio.py:1122,1157,1214,1429-1451`, `app/ponto/services/dia_pago.py:478-493`.
-
-- O push anterior ao commit é defeito herdado e já registrado expressamente em **O-OUTBOX-PUSH-ANTES-DO-COMMIT**, com destino definido. `app/docs/BACKLOG.md:2234`.
-- O produtor de B1 existe pelas portas de cadastro e cron. O cache local tem TTL de 60 segundos, de modo que a releitura pode observar a alteração concorrente após expiração. A ocorrência efetiva em produção [nao verificado]. `app/ponto/services/ausencia.py:1987-2000`, `app/ponto/catalogo/ausencias.py:257-281`, `app/config/crons.py:671`.
-- B2 propaga pelo `apos_julgar`, desfazendo a correção do Plano de Folgas. `app/escala/folgas.py:387-409`, `app/ponto/portas/celula.py:540-563`, `app/escala/views_plano_folgas.py:134-135,181-182,244-254`.
-- A catraca se resolve restaurando as guardas e a contagem no laço original, com a remoção da pré-conferência. Os tetos permanecem conforme a declaração existente. `app/core/tests/test_tripwire_contagem_de_pendencia.py:134-146,358-381`.
-
-Recomendo decisão C, com validação no cadastro segundo MENOS-E-MAIS. A simples retirada da exceção sem salvaguarda do acervo permitiria interpretar efeito `None` como DESCONTA e SUPRIME parcial como supressão integral. O acervo sem efeito já recebeu destino de lista DP, com seis registros medidos em novembro, três aprovados em competências entregues e zero em aberta. `CLAUDE.md:175-180`, `app/ponto/services/dia_pago.py:425-443`, `app/docs/BACKLOG.md:2093`.
-
-Nenhum teste executado ou arquivo alterado. [nao verificado]
-
-_4999 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5001 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
