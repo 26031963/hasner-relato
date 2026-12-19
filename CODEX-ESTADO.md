@@ -1,7 +1,358 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:32** · publicado em **18/12/2026 23:33** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:38** · publicado em **18/12/2026 23:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:38 · sessao c0f5100098d2 · PISTA-PESO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO e volta intermediaria | onde: bin/tests/test_pista_admissao.sh:752
+
+## Entrega
+
+| Arquivo | Linhas |
+|---|---:|
+| `bin/pista.sh` | 312 |
+| `bin/pista_roda.sh` | 152 |
+| **Produção** | **464** |
+| `bin/tests/test_pista_admissao.sh` | 762 |
+
+A meta D13 foi excedida. A produção inclui publicação indivisível, retenção, leitura concorrente de recibos e diagnóstico administrativo, além da preparação e execução preservadas do predecessor. O selo incorpora integralmente as 129 linhas dos predecessores, os dublês e os 16 casos. `bin/pista.sh:112-201`, `bin/pista_roda.sh:34-145`, `bin/tests/test_pista_admissao.sh:553-683`.
+
+**Execução local:** 16 casos passaram. Os 16 mutantes abaixo foram exercitados individualmente e todos devolveram rc 1 por `AssertionError`. Certificação independente pelo Code, inteira de pouso e APROVA-DIFF [nao verificado]. `bin/tests/test_pista_admissao.sh:280-762`.
+
+### Decisões da implementação
+
+- Peso padrão oito, FIFO por ordem de publicação e reserva ponderada sob a mesma exclusão. `bin/pista.sh:130-182`.
+- `docker run` anexado, imagem conferida por ID, credenciais e montagens preservadas, captura direta do log. `bin/pista_roda.sh:34-112`.
+- Reserva conservada diante de morte do dono, término inconclusivo ou falha de limpeza. `bin/pista.sh:98,185-201`, `bin/pista_roda.sh:136-145`.
+- Ping conserva as posições antigas, acrescenta os pesos e repete a data no final para atender à expressão regular do cliente. `bin/pista.sh:279-291`, `bin/suite.sh:501-512`.
+- SHA novo exige oito caracteres ou mais para atender ao formato do cliente. IDs históricos de sete continuam consultáveis. `bin/pista.sh:22,76-82,130-133`.
+- A migração inicial mantém 200 terminados em `runs`. As consultas resolvem IDs exatos nas duas pastas. `bin/pista.sh:68-82,112-127,185-238`.
+
+O estado persistido acrescenta `peso`, `ordem`, `dono` e `cancelando`. `.ordem` guarda o contador de publicação. O diagnóstico reutiliza `resumo`, e a reserva reutiliza `inicio`. `.pedido-*` constitui armazenamento temporário da publicação. `bin/pista.sh:50,56,157-170,185-201`, `bin/pista_roda.sh:136-145`.
+
+**LEI-AKITA** — origem `bin/pista.sh` e `bin/pista_roda.sh`, testemunha `peso` e `inicio`, RED `bin/tests/test_pista_admissao.sh`, demais leitores conforme censo, juízes novos 0.
+
+## Instalação e volta
+
+1. **Medir e guardar.** Medir duas horas por pista antes da troca, com suites/hora, duração média, latência de estado e carga. Guardar cópias, modos e hashes do par instalado e inventário dos recibos. A migração com 5.566 entradas está exercitada em `bin/tests/test_pista_admissao.sh:490-516`. Medidas reais [nao verificado].
+
+2. **Fechar os produtores.** Uma pista por vez. Pausar ACORDA pela porta `bin/pausar.sh`, suspender despachos manuais e fechar novas entradas, inclusive canais de sessões SSH existentes e produtores locais. Conferir a pausa e a geração. `bin/pausar.sh:34-42,74-91`, `bin/acorda.py:217-243`. Configuração administrativa efetiva [nao verificado].
+
+3. **Drenar a geração antiga.** Com a entrada fechada, comprovar que a unidade administrativa contendo todos os produtores e descendentes está vazia. Conferir pedidos sem rc e containers de jobs e auxiliares. Quando essa contenção for desconhecida, usar reinicialização controlada com entradas persistentemente desabilitadas, conferência do novo boot e do daemon reiniciado. O selo usa os predecessores fornecidos, com trava herdável representando a contenção. Exercita suspensão antes de `mkdir`, durante `setsid` e na coleta Docker. `bin/tests/test_pista_admissao.sh:553-683,686-722`. Barreira real [nao verificado].
+
+4. **Trocar o par e migrar.** Instalar `bin/pista.sh` como `$HOME/pista/pista.sh` e `bin/pista_roda.sh` como `$HOME/pista/roda.sh`, ambos executáveis. Sob a barreira, executar:
+
+   ```bash
+   env -u SSH_ORIGINAL_COMMAND "$HOME/pista/pista.sh" --arquiva
+   ```
+
+   Conferir rc, hashes, inventário dos recibos e limite de 200 terminados. O selo compara o par byte a byte, migra e consulta recibos antigos e novos. `bin/pista.sh:259-278`, `bin/tests/test_pista_admissao.sh:723-734`.
+
+5. **Conferir e reabrir.** Testar ping, estado e um pedido de certificação em oito, conferindo espera, log e certificador antes da reabertura. Repetir na segunda pista. Soltar a pausa do ACORDA e realizar a medição posterior de duas horas. `bin/tests/test_pista_admissao.sh:280-304,437-451`, `bin/pista_certifica.sh:48-119`. Certificação real, reabertura, medidas e RELATO [nao verificado].
+
+6. **Volta.** Caso B já tenha sido publicado, voltar e certificar seu cliente primeiro. Fechar pela mesma barreira, drenar e executar: [nao verificado]
+
+   ```bash
+   env -u SSH_ORIGINAL_COMMAND "$HOME/pista/pista.sh" --volta
+   ```
+
+   A conferência das colisões precede os movimentos. Em erro, preservar ambos os lados. Conferir inventário, restaurar o par anterior com seus modos e hashes, testar recibos pelo predecessor e reabrir. A prova local inclui colisão e leitura dos recibos após restauração. `bin/pista.sh:259-278`, `bin/tests/test_pista_admissao.sh:735-750`. Volta real [nao verificado].
+
+### Reserva inconclusiva
+
+Fechar a entrada e estabelecer a barreira do passo 3. Identificar o ID exato e comprovar que executor, descendentes e eventual operação pendente do daemon perderam a possibilidade de lançar o job. Preservar os logs e o resultado comprovado. Conferir remoção da cópia e sucesso do `git worktree prune`.
+
+Sob `.admissao`, publicar `resumo`, `fim` e, por último, `rc` por arquivos temporários seguidos de rename. Preservar um rc existente. Sem prova do resultado real, registrar infraestrutura 71. Usar 130 para cancelamento confirmado. Executar `--arquiva` após resolver os pendentes e conferir novamente estado, espera, log e peso. `bin/pista.sh:33,50,112-127,203-238,259-278`, `bin/pista_roda.sh:62-112`.
+
+Reconciliação real [nao verificado]. A causalidade do rc 137 concorrente com cancelamento e a eficácia de um kill anterior ao nascimento tardio do container permanecem no saldo do contrato integral do `cancela`. A reserva continua conservada. `bin/pista.sh:240-257`, `bin/pista_roda.sh:75-112`.
+
+## Mutantes
+
+Cada bloco é aplicável isoladamente sobre a entrega. Os casos indicados falharam por asserção na execução local.
+
+### 01. Restaurar duas vagas fixas — caso01
+
+```diff
+--- a/bin/pista.sh
++++ b/bin/pista.sh
+@@ -176,7 +176,7 @@
+     fila = [o for o in ds if not (o / "inicio").exists()]
+     if not fila or min(fila, key=ordem) != d:
+         return False
+-    if medida(ds)[0] + peso(d) > capacidade:
++    if sum((o / "inicio").exists() for o in ds) >= 2:
+         return False
+     grava(d / "inicio", agora())
+     return True
+```
+
+### 02. Separar conferência e reserva — caso02
+
+```diff
+--- a/bin/pista.sh
++++ b/bin/pista.sh
+@@ -178,7 +178,6 @@
+         return False
+     if medida(ds)[0] + peso(d) > capacidade:
+         return False
+-    grava(d / "inicio", agora())
+     return True
+ 
+ 
+--- a/bin/pista_roda.sh
++++ b/bin/pista_roda.sh
+@@ -132,6 +132,7 @@
+             if admite(R, capacidade):
+                 break
+         time.sleep(INTERVALO)
++    grava(R / "inicio", agora())
+     try:
+         rc, resumo = suite() [nao verificado]
+         grava(R / "resumo", resumo)
+```
+
+### 03. Ordenar pelo ID textual — caso03
+
+```diff
+--- a/bin/pista.sh
++++ b/bin/pista.sh
+@@ -174,7 +174,7 @@
+ def admite(d, capacidade):
+     ds = ativos()
+     fila = [o for o in ds if not (o / "inicio").exists()]
+-    if not fila or min(fila, key=ordem) != d:
++    if not fila or min(fila, key=lambda o: o.name) != d:
+         return False
+     if medida(ds)[0] + peso(d) > capacidade:
+         return False
+```
+
+### 04. Aceitar peso impossível — caso04
+
+```diff
+--- a/bin/pista.sh
++++ b/bin/pista.sh
+@@ -143,8 +143,6 @@
+         else:
+             raise Recusa(f"pista: opcao desconhecida: {op}", 64)
+     with trava():
+-        if par > nucleos():
+-            raise Recusa("pista: peso excede os nucleos")
+         segundo = subprocess.check_output(["date", "+%m%d%H%M%S"], text=True).strip()
+         t = datetime.strptime("2000" + segundo, "%Y%m%d%H%M%S")
+         while True:
+```
+
+### 05. Converter falha de nproc em cancelamento — caso05
+
+```diff
+--- a/bin/pista_roda.sh
++++ b/bin/pista_roda.sh
+@@ -127,7 +127,7 @@
+                 if peso(R) > capacidade:
+                     raise Recusa("peso excede capacidade atual")
+             except Recusa as e:
+-                terminal(R, 71, str(e))
++                terminal(R, 130, str(e))
+                 return
+             if admite(R, capacidade):
+                 break
+```
+
+### 06. Retirar exclusividade do ID — caso06
+
+```diff
+--- a/bin/pista.sh
++++ b/bin/pista.sh
+@@ -149,7 +149,7 @@
+         t = datetime.strptime("2000" + segundo, "%Y%m%d%H%M%S")
+         while True:
+             id = t.strftime("%m%d%H%M%S") + "_" + sha[:8]
+-            if not any(os.path.lexists(raiz / id) for raiz in (RUNS, ARQUIVO)):
++            if True:
+                 break
+             t += timedelta(seconds=1)
+             if t.year > 2000:
+```
+
+### 07. Aceitar PID reciclado — caso07
+
+```diff
+--- a/bin/pista.sh
++++ b/bin/pista.sh
+@@ -62,7 +62,7 @@
+ 
+ def dono_vivo(d):
+     dono = le(d / "dono")
+-    return bool(dono and dono == identidade(dono.split()[0]))
++    return bool(dono and identidade(dono.split()[0]))
+ 
+ 
+ def jobs():
+```
+
+### 08. Liberar peso pela morte do dono — caso08
+
+```diff
+--- a/bin/pista.sh
++++ b/bin/pista.sh
+@@ -96,7 +96,7 @@
+ 
+ 
+ def medida(ds):
+-    voo = sum(peso(d) for d in ds if (d / "inicio").exists())
++    voo = sum(peso(d) for d in ds if (d / "inicio").exists() and dono_vivo(d))
+     return voo, sum(peso(d) for d in ds) - voo
+ 
+ 
+```
+
+### 09. Publicar rc 130 antecipadamente — caso09
+
+```diff
+--- a/bin/pista.sh
++++ b/bin/pista.sh
+@@ -245,7 +245,7 @@
+             print(f"pista: {id} ja terminou rc={rc}")
+             return
+         grava(d / "cancelando", agora())
+-        if not (d / "inicio").exists():
++        if True:
+             terminal(d, 130, "cancelado")
+             print(f"pista: {id} cancelado")
+             return
+```
+
+### 10. Interpretar inspect recusado como ausência comprovada — caso10
+
+```diff
+--- a/bin/pista_roda.sh
++++ b/bin/pista_roda.sh
+@@ -93,8 +93,11 @@
+             return 71, "pista: infraestrutura: " + str(e)
+         rc_run = filho.wait()
+     # Um retorno de run sozinho (inclusive 125) nao prova que o daemon terminou.
+-    status = comando("docker", "inspect", "-f", "{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}",
+-                     "pista_" + id).split()
++    try:
++        status = comando("docker", "inspect", "-f", "{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}",
++                         "pista_" + id).split()
++    except subprocess.CalledProcessError:
++        return 71, "pista: infraestrutura"
+     if len(status) != 3 or status[:2] != ["exited", str(rc_run)] or status[2] not in ("true", "false"):
+         raise Recusa("docker run/inspect inconclusivo")
+     rc, oom = rc_run, int(status[2] == "true")
+```
+
+### 11. Suprimir log até o término — caso11
+
+```diff
+--- a/bin/pista_roda.sh
++++ b/bin/pista_roda.sh
+@@ -79,7 +79,7 @@
+             return 130, "cancelado"
+     except (OSError, Recusa, subprocess.CalledProcessError, TypeError) as e:
+         return 71, "pista: infraestrutura: " + str(e)
+-    with (R / "log").open("wb") as log:
++    with (R / ".log.novo").open("wb") as log:
+         try:
+             filho = subprocess.Popen(["docker", "run", "--name", "pista_" + id, "--cpus", par,
+                 "--memory", "6g", "--network", "pista_net", "--env-file", P / "env_pista",
+@@ -92,6 +92,7 @@
+         except OSError as e:
+             return 71, "pista: infraestrutura: " + str(e)
+         rc_run = filho.wait()
++    (R / ".log.novo").rename(R / "log")
+     # Um retorno de run sozinho (inclusive 125) nao prova que o daemon terminou.
+     status = comando("docker", "inspect", "-f", "{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}",
+                      "pista_" + id).split()
+```
+
+### 12. Omitir prune depois da remoção — caso12
+
+```diff
+--- a/bin/pista_roda.sh
++++ b/bin/pista_roda.sh
+@@ -65,6 +65,8 @@
+                 "saas-hasner-core:latest", "rm", "-rf", "/w/" + id)
+     if W.exists():
+         raise Recusa("remocao da copia inconclusiva")
++    if not W.exists():
++        return
+     with trava(".prepara") as fd:
+         comando("git", "-C", P / "repo", "worktree", "prune", fd=fd)
+ 
+```
+
+### 13. Consultar Docker sob exclusão global — caso13
+
+```diff
+--- a/bin/pista_roda.sh
++++ b/bin/pista_roda.sh
+@@ -93,8 +93,9 @@
+             return 71, "pista: infraestrutura: " + str(e)
+         rc_run = filho.wait()
+     # Um retorno de run sozinho (inclusive 125) nao prova que o daemon terminou.
+-    status = comando("docker", "inspect", "-f", "{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}",
+-                     "pista_" + id).split()
++    with trava():
++        status = comando("docker", "inspect", "-f", "{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}",
++                         "pista_" + id).split()
+     if len(status) != 3 or status[:2] != ["exited", str(rc_run)] or status[2] not in ("true", "false"):
+         raise Recusa("docker run/inspect inconclusivo")
+     rc, oom = rc_run, int(status[2] == "true")
+```
+
+### 14. Varredura histórica com subprocesso por entrada — caso14
+
+```diff
+--- a/bin/pista.sh
++++ b/bin/pista.sh
+@@ -184,6 +184,8 @@
+ 
+ def estado():
+     with trava():
++        for antigo in ARQUIVO.iterdir():
++            subprocess.check_output(["cat", antigo / "rc"])
+         ds = jobs()
+         abertos = sorted((d for d in ds if not (d / "rc").exists()), key=ordem)
+         fins = sorted((d for d in ds if (d / "rc").exists() and len(d.name) == 19), key=fim_ordem)
+```
+
+### 15. Consultar somente runs — caso15
+
+```diff
+--- a/bin/pista.sh
++++ b/bin/pista.sh
+@@ -75,7 +75,7 @@
+ 
+ def acha(id):
+     if ID.fullmatch(id):
+-        for raiz in (RUNS, ARQUIVO):
++        for raiz in (RUNS,):
+             if (raiz / id).is_dir():
+                 return raiz / id
+     raise Recusa("pista: id desconhecido", 64)
+```
+
+### 16. Mover recibos antes da conferência de colisões — caso16
+
+```diff
+--- a/bin/pista.sh
++++ b/bin/pista.sh
+@@ -265,8 +265,6 @@
+                 raise Recusa("pista: ha pedidos pendentes")
+             ARQUIVO.mkdir(exist_ok=True)
+             antigos = sorted(ARQUIVO.iterdir())
+-            if any(os.path.lexists(RUNS / d.name) for d in antigos):
+-                raise Recusa("pista: colisao historica")
+             if sys.argv[1:] == ["--arquiva"]:
+                 arquiva()
+             elif sys.argv[1:] == ["--volta"]:
+```
+
+**Pendente de certificação:** conferência independente dos REDs e mutantes, volta intermediária, inteira, APROVA-DIFF, instalação nas pistas e medidas operacionais [nao verificado].
 
 ## 18/12 23:32 · sessao 3b13e7c0e8a8 · MOTOR-LE-O-TURNO · verificador · origem=Code
 
@@ -2268,42 +2619,4 @@ Além do caso obrigatório faltante, encontrei as seguintes fragilidades:
 
 [truncado em 20000 de 24303 caracteres]
 
-## 18/12 23:05 · sessao 26ba7efbab36 · LIMPEZA-3-ORIGEM-1212-2010 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO e suite, opus verificador conferir o diff | onde: bin/tests/test_copias_por_obra.sh:38
-
-## Cura B2
-
-- Unicidade do nome e da identidade verificada em toda a skill, com espaços e tabs colapsados e caixa normalizada. Ocorrências adicionais retornam rc 3 com número da linha. (`bin/tests/test_copias_por_obra.sh:38-48`)
-- Comparação literal e vedações preservadas. Contagem atualizada para 20 MORDE. (`bin/tests/test_copias_por_obra.sh:27-58,165`)
-- Somente o selo foi alterado. Skill e `.ref` conferidos sem diff. (`.claude/skills/raias-e-pouso/SKILL.md:74-76`, `bin/tests/claude_md_regras.ref:122`)
-
-## RED e mutante
-
-| MORDE | Juiz da base | Juiz novo |
-|---|---:|---:|
-| 17 — Dois espaços | rc 0 | rc 3 |
-| 18 — Tab | rc 0 | rc 3 |
-| 19 — Sublinhado `---` | rc 0 | rc 3 |
-| 20 — Dois espaços e limite 3 | rc 0 | rc 3 |
-
-Cada caso novo produziu diagnóstico na linha 83 da skill mutada. (`bin/tests/test_copias_por_obra.sh:38-45,158-162`)
-
-**Mutante executado:** restauração exclusiva do reconhecedor de títulos da base, mantendo as 20 mordidas. As quatro novas voltaram a dar verde e o selo saiu com rc 1. (`bin/tests/test_copias_por_obra.sh:38-45,76-78`)
-
-## Testes executados [nao verificado]
-
-- `test_copias_por_obra.sh` — rc 0, 20 MORDE vermelhos. (`bin/tests/test_copias_por_obra.sh:165`)
-- `test_claude_md_regras_preservadas.sh` — rc 0, 882 linhas preservadas e 8 MORDE vermelhos. (`bin/tests/test_claude_md_regras_preservadas.sh:223-224`)
-
-O preservador emitiu também um aviso `Broken pipe`. Sua origem específica está [nao verificado].
-
-O [r.md](/tmp/tmp.49cL2or6Ze/r.md) contém a saída individual das 20 mordidas, o RED e a execução do mutante.
-
-LEI-AKITA: origem=bin/tests/test_copias_por_obra.sh:38, testemunha=secao literal da skill, RED=quatro titulos repetidos, quem-mais-le=runners de bin/tests, juizes novos=0, padrao=n/a (instrumento)
-
-## Pendente
-
-Suite integral, certificação pelo Code, opus verificador, APROVA-DIFF e efeito em produção [nao verificado]. [nao verificado]
-
-_4617 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4618 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
