@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 22:03** · publicado em **18/12/2026 22:03** (UTC-3)
+> Ultima resposta processada: **18/12/2026 22:09** · publicado em **18/12/2026 22:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 22:09 · sessao 627593ddca7e · - · - · origem=Ronald (tmux)
+
+**Item 2 — defeito do juiz.** A lei prevê a célula soberana e admite expressamente a consulta ao vínculo quando ela falta. `CLAUDE.md:120-132`, `app/docs/LEIS.md:71`, `app/escala/alimentacao.py:240-259`.
+
+- **Sem célula:** o vínculo vigente continua respondendo pelo dia, pela autoridade `vinculo_do_dia`. `app/escala/alimentacao.py:281-298`. Seus marcos devem incorporar o override daquele dia. `app/escala/models.py:335-354,1245-1280`, `app/docs/CORTES.md:377`.
+- **Célula com marcos nulos:** o previsto pode consultar o template, inclusive sua pausa, conforme `app/docs/CORTES.md:555`. Para julgar pausa efetivamente declarada, a célula existente com marcos nulos informa ausência de pausa. `app/escala/models.py:1282-1311,1336-1355`. Preservar os contratos distintos.
+
+**Portas de produção:**
+
+- API, inclusive retroativa, consulta o vínculo e grava pela porta comum. `app/api/views_core.py:575-590,648-662`. PWA também grava pela porta. `app/ponto/services/triagem_batida.py:713-727`. Regularização externa confirmada materializa batidas oficiais. `app/chamados/services/regularizacao_ext.py:37-72`.
+- A porta comum cria a batida sem exigir célula. O universo apurável independe da sua existência. `app/ponto/registro_batida.py:171-230`, `app/ponto/turnos.py:2992-3024`.
+- O signal de batida aciona o cartório, que retorna quando inexiste célula. O núcleo materializa o turno independentemente dela, sem fabricá-la para emitir eventos. `app/ponto/signals.py:97-114,167-171`, `app/ponto/services/cartorio.py:2415-2420`, `app/ponto/nucleo.py:40-71,90-97`.
+- Embora todo dia com vínculo vigente deva ter célula, o gerador opera numa janela limitada e pula vínculos inativos no presente/passado. A regeneração pode barrar a criação em competência lavrada. `app/ponto/portas/celula.py:1422-1434,1460-1471,336-346`, `app/ponto/management/commands/gerar_celulas.py:290-300`.
+- A geração e a edição humana produzem legitimamente DNA sem marcos em folga ou dia indefinido. `app/ponto/management/commands/gerar_celulas.py:73-109`, `app/ponto/portas/celula.py:729-759,1465-1471`, `app/escala/models.py:1399-1402`. A lei contempla folga trabalhada. `app/docs/LEIS.md:120`.
+
+A ocorrência e frequência desses casos nas competências solicitadas permanecem **[nao verificado]**. Nenhuma pergunta de lei adicional necessária, conforme `CLAUDE.md:11-21`.
+
+## 18/12 22:09 · sessao 458a5e4ac1de · - · - · origem=Ronald (tmux)
+
+### Consumidores e impacto da cura
+
+A correção em `_turnos_do_colab_puro` alcança tanto `turnos_do_colab` quanto `dia_das_batidas`, a consulta de uma batida reapresentada e o julgamento em lote. Todos convergem para `_carregar_dias_das_batidas`. `app/ponto/turnos.py:1876,3051,3091,3223,3358`.
+
+Consumidores potencialmente afetados:
+
+- Materialização dos turnos e alertas. `app/ponto/nucleo.py:40`, `app/ponto/signals.py:19`, `app/ponto/management/commands/processar_alertas_avancados.py:57`.
+- Classificação de faltas, disputas e abandono. `app/escala/servico_jornada.py:249,403`, `app/chamados/juizes.py:464,2458`, `app/chamados/services/disputa_emissao.py:783`, `app/ponto/management/commands/marcar_abandono_provisorio.py:54,104`.
+- Espelho, API, PDF e calendário. `app/ponto/services/espelho.py:483,632`, `app/api/views.py:1418`, `app/relatorios/pdf_espelho.py:252`, `app/colaboradores/services/calendario.py:355`.
+- Esmeril, proposta, defesa da escala e realizado. `app/ponto/services/esmeril_espelho.py:107,186`, `app/escala/detector_proposta.py:65`, `app/escala/regua_defesa.py:353,514`, `app/escala/utils.py:1141,1587`.
+
+**Motor:** usa o mesmo fornecedor `marcos_dna_periodo`, tanto para a geometria de `turnos_via_autoridade` quanto para a atribuição do dia em `_turnos_do_juiz`. Uma correção circunscrita ao corpo histórico não alcança diretamente essas duas chamadas. Alterar o fornecedor comum pode modificar períodos e valores. `app/ponto/motor_calculo_v2.py:515,521,551,578,975,983,985,2599`. A própria implementação registra que modificar essa alimentação pode afetar o dinheiro. `app/escala/utils.py:36-39`.
+
+**Fechamento e exportação:** o fechamento usa o juiz histórico para descontar sobras de turnos abertos e limitar a afirmação de furos. Esses dados integram as retenções e lavraturas. `app/ponto/services/fechamento.py:603,500,1273,1487`, `app/folha/export.py:945,1096`. O TXT utiliza fechamentos gravados e existe guarda da competência entregue. `app/folha/export.py:830-849`, `app/ponto/services/fechamento.py:1106-1132`. O efeito efetivo sobre dinheiro, colaboradores e competências entregues nas três competências é [nao verificado].
+
+O arquivo do motor exige aval explícito. A cura de seu fornecedor exige medir o alcance antes de abrir obra. `CLAUDE.md:119,233-238`.
+
+## 18/12 22:09 · sessao fa82c66a5d59 · - · - · origem=Ronald (tmux)
+
+A hipótese está confirmada, com uma segunda falha no consumo do mapa. `marcos_dna_periodo` omite dias sem célula e células sem marcos. `_turnos_do_colab_puro` alimenta o pareador com esse mapa e os atributos crus do template. Ainda que o mapa passe a conter `(08:00, 12:00, None, None)`, `_ivm_de` recai no intervalo cru quando não encontra horários de pausa. A S12:01 fica interna e o turno segue aberto porque não existe batida posterior. `app/escala/utils.py:85-107`, `app/ponto/turnos.py:1898-1899,1950-1961,1206-1232,1334-1384,1154-1160`.
+
+A correção deve utilizar o vínculo dono do dia, já obtido em `turnos.py:1926`, e alimentar os marcos vivos do dia sem célula. Célula com DNA conserva os seus próprios marcos. Célula existente sem marcos declara ausência de pausa, conforme `EscalaColaborador.intervalo_do_dia` e `pausas_do_dia`; o fallback de `marcos_do_dia` continua válido para a grade. `app/escala/models.py:1245-1280,1282-1311,1313-1355`.
+
+Casos adicionais pela regra, execução [nao verificado]:
+
+- Célula com DNA 08–12 sem pausa, template 09–18 com pausa 12–13 e batidas E08 S12:01. Fecha um turno. Derruba substituição do DNA pelo template e fallback da pausa vazia. `app/ponto/turnos.py:1218-1224`.
+- Célula com `dna.marcos=null`, template e override declarando pausa 12–13, E08 S12:01. Fecha um turno sem inventar pausa. Derruba equiparação entre célula ausente e célula sem marcos. `app/escala/models.py:1349-1355`.
+- Sexta 23–09, pausa 07–08, sábado override 08–12 sem pausa. E23 sexta, S07 E08 S09 sábado devem formar um turno de sexta. Derruba consumo do mapa pela data civil da batida, inclusive o ramo de pausa deslocada. `app/ponto/turnos.py:1219,1227,1473-1474`.
+
+O fornecedor DNA também alimenta o motor, nos dois caminhos `app/ponto/motor_calculo_v2.py:520-521,982-985`. O parecer requer avaliar os ramos de modo de duração e turno partido presentes em `app/ponto/turnos.py:1208-1210,1318,1474` e `app/ponto/motor_calculo_v2.py:523-527`. A mudança de mapa isoladamente é insuficiente.
+
+Conservar B3 e os dois selos, com bloqueio até a correção na origem. O diagnóstico recebe o juiz histórico e o núcleo decide o encerramento. Reintroduzir o pareamento fixo volta à falha do RED apresentado. `app/ponto/management/commands/reconciliar_fantasmas.py:91,179-186,224-231`.
+
+O diretório fornecido contém a alteração B3 do anexo, mas `git rev-parse HEAD` retornou ausência de repositório Git. Confirmação criptográfica do HEAD [nao verificado].
 
 ## 18/12 22:03 · sessao b4f80ff8c137 · PREVISTO-ZERADO-SEM-GUARDA · construtor · origem=Code
 
@@ -1514,137 +1568,4 @@ A pergunta sobre distribuição noturna chegou a ser registrada como respondida.
 
 Para L-084, há corte anterior encaminhando pausas afastadas do cadastro à lista Cadastro x Realidade, conservando dinheiro. `app/docs/LEIS.md:118`; `app/docs/RELATO-ARQUIVO.md:49415`. O corte específico de 18/12 citado em x₃ está [nao verificado] na cópia.
 
-## 18/12 21:44 · sessao 7bf6d47000be · - · - · origem=Ronald (tmux)
-
-A fatia 2 exige `!` do Ronald para modificar o motor. A decisão deve sair dos dois ramos financeiros atuais e ser lida uma vez da resposta do juiz existente.
-
-- **Transporte:** `app/ponto/motor_calculo_v2.py:625-769` já lê o juiz, mas transporta somente bordas e pausas com batidas. Preservar timestamps reais, origem cadastral e resposta financeira. O cálculo recebe a geometria em `:2741-2744`.
-- **Julgamento duplicado:** substituir `:3068-3093` e `:3530-3550` pela leitura compartilhada. Preservar a escrita de base HE em `:1976-1994`, o carimbo em `:2087-2095` e a classificação do feriado em `:1995-2016`.
-- **Noturno:** `:1089-1125` precisa ler o desconto noturno escalar determinável. Atualmente uma pausa sem segmentos conserva o noturno bruto. Jornada 22–05 com duração pré-assinalada de 60 minutos deve resultar em T360, I0, N360 de relógio. O fator legal é o existente. Em jornadas parcialmente noturnas, o desconto exato depende da localização desconhecida.
-- **HE:** `:2018-2055` evita duplicar indenização e HE. Preservar `:3148-3166`, `:3577-3590`, `:3679-3701`. O relógio e a base HE são distintos na presença da cauda.
-- **Exclusões:** L-084 julga ambas as pontas acima de 180 minutos em `:2183-2201`. Preservar a fatia 1, a composição da jornada aberta em `:2796-2857` e o Partido em `:3198-3209,3257-3297`. Plantão e 12x36ComEscala reutilizam o ramo 12x36 em `:3831-3834,3845-3846`.
-
-**Leitores adicionais:** `app/ponto/calculador/alimentacao.py:35-42,143-177,600-608` quebra períodos pelos segmentos. Sem localização temporal da pausa, conserva segmentos brutos e acusa divergência do desconto. `app/ponto/calculador/periodo.py:748-780` refaz T/I/N. `app/ponto/calculador/regras.py:66-88,389-440,925-940` mede noturno e splits. A lavra do oráculo existe em `app/ponto/services/fechamento.py:1505-1546`. A sonda dada projeta exclusivamente a versão motor. O impacto no oráculo está [nao verificado].
-
-**Mutantes existentes:** `app/ponto/tests/test_noturno_sitio_unico.py:107,114,130,187,192,196`, `app/ponto/tests/test_o272_intra_fora_da_janela.py:85,105`, `app/ponto/tests/test_he_intra_dobrada.py:77,88,95`. A expectativa legada de tolerância de um minuto em `app/ponto/tests/test_intra_tolerancia.py:34` deve ser revista no escopo da L-031. Execução [nao verificado].
-
-Nenhum arquivo alterado.
-
-## 18/12 21:43 · sessao 40dfed7f4e39 · - · - · origem=Ronald (tmux)
-
-- A cópia documental diverge de x₃. `CORTES.md:767` está [nao verificado], pois o arquivo termina na linha 715. Os cortes pertinentes estão em `app/docs/CORTES.md:449,708`.
-- **Fatia 2:** ! vigente no escopo da obra, com origem única, cadastro existente, sem juiz novo, sem data civil como substituto e sem ampliação do escopo. `app/docs/PROMPTS.md:3700,3715`; `app/docs/BACKLOG.md:2903`; `CLAUDE.md:119,189-192`.
-- **Gabarito:** L-031 estabelece devido cadastrado, déficit exato e independência da flag na pausa batida a menor. SDF exige cadastro reconhecido. L-032 define dedução da pausa. A ausência de batida até 4h sem horário cadastrado conserva a jornada integral. Uma ponta sem validação indeniza, com pergunta aberta. `app/docs/LEIS.md:79-83,85-86`; `app/docs/CORTES.md:449,708`; `app/docs/PROMPTS.md:3718`.
-- **Lacuna a:** regra parcial em L-031/L-032/L-097/L-131, sem composição escrita do crédito em jornada aberta. x₂ mede 3 dias/2 colabs em 10, 4/2 em 11, 0/0 em 12. Censo da frota restante [nao verificado]. `app/docs/LEIS.md:79-82,117,154`.
-- **Lacuna b:** L-032 determina dedução, L-097 distingue cauda, porém a distribuição de pausa sem horário entre base e cauda permanece em aberto. Nenhuma pendência `DURACAO_SEM_DISTRIBUICAO_BASE_HE` publicada em x₂. Contagem na frota x₁ [nao verificado]. `app/docs/LEIS.md:82,117`; `app/docs/CORTES.md:708`.
-- **Lacuna c:** L-131 responde ao último vão entre períodos, com exemplo 0/0/30. Não atribui déficit de pausa interna ao próprio período fundido. Nenhuma pendência `DESTINO_DEFICIT_PAUSA_INTERNA` publicada em x₂. Contagem na frota x₁ [nao verificado]. `app/docs/LEIS.md:154`; `app/docs/PROMPTS.md:3783,3804`.
-- **MENOS-E-MAIS:** a lista DP cabe se a incidência integral for inferior a dez colabs e não houver dinheiro errado exportado. O recorte x₂ atende numericamente, a incidência integral e a situação financeira das pendências estão [nao verificado]. `CLAUDE.md:175-180,233-239`. O precedente de encerramento de fatia por impacto zero consta em `app/docs/BACKLOG.md:3342`.
-- **Lâmpada:** papel pela ata, instante pela batida. Resposta humana validada vira registro; sem resposta ou recusada, segue indenização. O estado aceso desacompanhado de instante não comprova gozo quantificável. `app/docs/LEIS.md:97,121`; `app/docs/CORTES.md:449`.
-- **Certificação:** bateria pela regra, partes somando total, idempotência, previsto independente do realizado e todos os leitores com o mesmo valor. Mutantes na cadeia pré-opus, RED e testes por volta. `CLAUDE.md:11-25,39-45`; `app/docs/LEIS.md:138,159`; `app/docs/CORTES.md:709`.
-
-## 18/12 21:42 · sessao 65cefe9aa230 · ESCADA-PELA-COTA-1312-1825 · construtor · origem=Code
-
-RESUMO: verde | proximo: certificacao pelo Code e APROVA-DIFF pelo opus | onde: bin/tests/test_disjuntor.sh:2253
-
-## 1. Diff da cura
-
-| Achado | Alteração | Sítio |
-|---|---|---|
-| B1 | `_com_estado` verifica a condição de gravação sob a trava existente. `_b4_desarma` é chamado pelas duas portas. | `bin/disjuntor.py:367`, `:399`, `:2930` |
-| B2 | `escada` entrega a medida usada na decisão ao AVISO. Stop registra cota ilegível. | `bin/disjuntor.py:2913`, `:2944`, `:2961` |
-| B3 | `escada_cota` cobra 99% nas duas portas, sem a palavra. | `bin/tests/test_disjuntor.sh:735` |
-| B4 | O selo executa o hook com `HOOK_STOP_RAIZ` temporária e consulta a trilha original para o alarme. | `bin/tests/test_hook_stop_vivo.sh:41`, `:59`, `:78` |
-| F2 | O AVISO usa `%g`, preservando 97.9%. | `bin/disjuntor.py:2949` |
-
-O AST permite exclusivamente `ler_cota_e_reset` em `escada`, preservando as demais restrições. `bin/tests/test_disjuntor.sh:897`
-
-### Isolamento do Stop
-
-Os caminhos de escrita foram conferidos:
-
-- Trilha, memória de ESPERANDO e borda usam `RAIZ`. `bin/hook_stop_fila1.py:34`, `:645`, `:1070`
-- Estado do orçamento e registro de piso também usam a raiz de prova. `bin/hook_stop_fila1.py:1048`, `:1424`
-- O disjuntor recebe essa raiz explicitamente. `bin/hook_stop_fila1.py:1700`
-
-**Havia uma exceção.** O checador do RELATO pode criar sua base junto ao próprio código quando ela falta. Nessa situação, o selo executa uma cópia temporária dos fontes, isolando também essa escrita. `bin/relato_afirma_com_prova.py:93`, `:101`, `bin/tests/test_hook_stop_vivo.sh:47`
-
-## 2. RED e cura executados
-
-Casos selecionados, com Python `-B` e `PYTHONDONTWRITEBYTECODE=1`.
-
-| Caso | RC base | RC cura | Sítio |
-|---|---:|---:|---|
-| `escada_rearme` | 4 | 0 | `bin/tests/test_disjuntor.sh:740` |
-| `escada_estado_sem_disparo` | 1 | 0 | `bin/tests/test_disjuntor.sh:760` |
-| `escada_leitura` | 1 | 0 | `bin/tests/test_disjuntor.sh:781` |
-| `escada_aviso_stop` | 2 | 0 | `bin/tests/test_disjuntor.sh:809` |
-| `escada_aviso_precisao` | 2 | 0 | `bin/tests/test_disjuntor.sh:817` |
-| `hook_stop_vivo_isolado` | 2 | 0 | `bin/tests/test_disjuntor.sh:823` |
-| `escada_cota` | 0 | 0 | `bin/tests/test_disjuntor.sh:687` |
-| `b4` | 0 | 0 | `bin/tests/test_disjuntor.sh:623` |
-| `b4_sem_freio` | 13 | 0 | `bin/tests/test_disjuntor.sh:861` |
-| `escada_palavra` | 0 | 0 | `bin/tests/test_disjuntor.sh:673` |
-
-Motivos observados na base:
-
-- B1 liberou o último Stop com o handoff antigo. `bin/tests/test_disjuntor.sh:751`
-- B2 abriu a cota duas vezes e registrou 99% após decidir com 97%. `bin/tests/test_disjuntor.sh:781`
-- B4 alterou o estado e as trilhas na raiz que simulava a viva. Para executar esse RED, adaptei exclusivamente `R` numa cópia temporária do selo da base. `bin/tests/test_hook_stop_vivo.sh:21`
-- F2 registrou 98% para a medida de 97.9%. `bin/tests/test_disjuntor.sh:817`
-- `b4_sem_freio` falhou pelo ajuste da exceção AST. `bin/tests/test_disjuntor.sh:897`
-
-**B3:** a base já possui o limiar inclusivo. Com o mutante `>=` trocado por `==`, o caso antigo retornou 0 e o caso ampliado retornou 20. `bin/tests/test_disjuntor.sh:735`, `:2396`
-
-A chamada de compatibilidade `_r15` também retornou 0 na base e na cura. `bin/tests/test_orcamento_contexto.sh:798`
-
-## 3. Mutantes novos executados
-
-| Mutante e alteração | Caso que falhou | RC | Sítio |
-|---|---|---:|---|
-| `escada-rearme-agent` — remove o desarme pelo Agent | `escada_rearme` | 4 | `bin/tests/test_disjuntor.sh:2397` |
-| `escada-rearme-stop` — remove o desarme pelo Stop | `escada_rearme` | 8 | `bin/tests/test_disjuntor.sh:2399` |
-| `escada-estado-regrava` — elimina a condição de gravação | `escada_estado_sem_disparo` | 1 | `bin/tests/test_disjuntor.sh:2401` |
-| `escada-cota-rele-agent` — relê a cota para o AVISO | `escada_leitura` | 1 | `bin/tests/test_disjuntor.sh:2402` |
-| `escada-cota-rele-stop` — relê a cota no Stop | `escada_leitura` | 1 | `bin/tests/test_disjuntor.sh:2403` |
-| `escada-stop-aviso-calado` — elimina o AVISO de ilegibilidade | `escada_aviso_stop` | 2 | `bin/tests/test_disjuntor.sh:2407` |
-| `escada-cota-igual` — troca `>=` por `==` | `escada_cota` | 20 | `bin/tests/test_disjuntor.sh:2396` |
-| `escada-aviso-arredonda` — restaura `%.0f` | `escada_aviso_precisao` | 2 | `bin/tests/test_disjuntor.sh:2408` |
-| `hook-stop-vivo-sem-raiz` — retira `HOOK_STOP_RAIZ` | `hook_stop_vivo_isolado` | 2 | `bin/tests/test_disjuntor.sh:2409` |
-| `hook-stop-vivo-base-escapa` — elimina o isolamento da criação da base | `hook_stop_vivo_isolado` | 6 | `bin/tests/test_disjuntor.sh:2410` |
-
-### Mutantes existentes reexecutados
-
-| Mutante | Caso | RC | Sítio |
-|---|---|---:|---|
-| `freio-religado-agent` | `b4_sem_freio` | 1 | `bin/tests/test_disjuntor.sh:2363` |
-| `freio-religado-codex` | `b4_sem_freio` | 5 | `bin/tests/test_disjuntor.sh:2364` |
-| `freio-religado-estado` | `b4_sem_freio` | 11 | `bin/tests/test_disjuntor.sh:2367` |
-| `b4-aviso-calado` | `b4_sem_freio` | 2 | `bin/tests/test_disjuntor.sh:2368` |
-| `escada-cota-limiar-99` | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2390` |
-| `escada-cota-limiar-estrito` | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2391` |
-| `escada-cota-ilegivel-arma` | `escada_cota` | 14 | `bin/tests/test_disjuntor.sh:2392` |
-| `escada-cota-sem-ramo` | `escada_cota` | 4 | `bin/tests/test_disjuntor.sh:2395` |
-| `escada-sem-palavra` | `escada_palavra` | 2 | `bin/tests/test_disjuntor.sh:2411` |
-| `escada-qualquer-lugar` | `escada_palavra` | 5 | `bin/tests/test_disjuntor.sh:2412` |
-| `escada-le-harness` | `escada_palavra` | 3 | `bin/tests/test_disjuntor.sh:2413` |
-| `escada-le-tool-result` | `escada_palavra` | 3 | `bin/tests/test_disjuntor.sh:2414` |
-| `P5-diff-cala-tudo` | `b4` | 23 | `bin/tests/test_disjuntor.sh:2600` |
-| `P6-nan-na-cota` | `b4` | 5 | `bin/tests/test_disjuntor.sh:2603` |
-| `P6-nan-na-statusline` | `b4` | 16 | `bin/tests/test_disjuntor.sh:2604` |
-| `P7-tipo-solto` | `b4` | 18 | `bin/tests/test_disjuntor.sh:2605` |
-| `P13-estado-vira-vazio` | `b4` | 21 | `bin/tests/test_disjuntor.sh:2625` |
-
-Resultado local de **27 mutantes com RC diferente de zero**. A certificação dos motivos do RED e dos mutantes cabe ao Code.
-
-## 4. Conferência final e saldo
-
-- Inventário conferido sem divergências, com 57 casos, 54 controles, 225 mutantes e os cinco preparos iniciais. `bin/tests/test_disjuntor.sh:2253`, `:2710`
-- `bash -n`, compilação em memória do Python e `git diff --check` passaram.
-- `find ../bin ../app -type d -name __pycache__ -print` retornou saída vazia.
-- Alterações restritas aos três arquivos autorizados. Nenhum commit realizado. [nao verificado]
-
-**Saldo declarado:** uma queda e retorno da cota dentro do mesmo turno, sem Agent nem Stop intermediário, pode conservar o disparo antigo. `bin/disjuntor.py:2935`, `:2961`
-
-O selo integral, suas duas partes, os controles restantes e o comportamento na sessão real ficam pendentes de certificação. B5, F1 e F3 seguem fora desta volta. [nao verificado]
-
-_4565 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4568 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
