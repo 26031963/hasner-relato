@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 15:39** · publicado em **19/12/2026 15:39** (UTC-3)
+> Ultima resposta processada: **19/12/2026 15:47** · publicado em **19/12/2026 15:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 15:47 · sessao 029d50828b66 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: Code conferir RED, mutante e suite | onde: app/colaboradores/views.py:2918
+
+## Decisões
+
+- **D1.** Guarda `tem_acao(request.user, 'ver_painel_situacional')` antes de `coletar()`, com 403 vazio. `app/colaboradores/views.py:3170`.
+- **D2.** `coletar()` continua global, inclusive para o command. `app/chamados/relatorios_disputa.py:33`, `app/chamados/management/commands/relatorio_pendencias_disputa.py:15`.
+- **D3.** Teste pela rota de produção com Client, cobrindo os três cenários, relógio congelado e criação de disputa conforme o helper vizinho. `app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:10`, `app/chamados/tests/test_relatorio_pendencias.py:20`.
+- **D4.** Nenhum teste existente precisou de ajuste. O selo de desempenho autentica um superusuário. `app/core/tests/test_selo_performance.py:290`, `:337`, `:384`.
+
+**Achado no brief:** `painel_situacional_linhas` usa `is_superuser or is_staff` (`app/colaboradores/views.py:2918`). A ação adotada é a do painel principal (`app/colaboradores/views.py:2726`).
+
+## Diff da cura
+
+```patch
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -3167,6 +3167,8 @@
+ @login_required
+ def pendencias_disputa(request):
+     """S128 - Aba de pendencias de disputas por responsavel (lazy HTMX). Leitura pura."""
++    if not tem_acao(request.user, 'ver_painel_situacional'):
++        return HttpResponse(status=403)
+     from chamados.relatorios_disputa import coletar, ORDEM_HUMANA, TECNICAS
+     buckets = coletar()
+     titulos = {
+```
+
+Novo teste entregue em [test_pendencias_disputa_exige_acao.py](colaboradores/tests/test_pendencias_disputa_exige_acao.py).
+
+## RED-CERTO
+
+O mutante retira a guarda. O teste `PendenciasDisputaExigeAcaoTest.test_lista_exige_acao_do_painel_situacional` deve falhar no subcaso `colaborador sem acao`, pois receberá 200 em vez de 403 (`app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:38`). Execução [nao verificado].
+
+```diff
+diff --git a/app/colaboradores/views.py b/app/colaboradores/views.py
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -3170,2 +3169,0 @@
+-    if not tem_acao(request.user, 'ver_painel_situacional'):
+-        return HttpResponse(status=403)
+```
+
+Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`. `py_compile` passou nos dois arquivos entregues. Suíte, RED e execução do mutante ficam para certificação pelo Code [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/colaboradores/views.py:3168, testemunha=app/colaboradores/mixins.py:322, RED=app/colaboradores/tests/test_pendencias_disputa_exige_acao.py:31, quem-mais-le=censo do brief, juizes novos=0, padrao=Policy Enforcement Point
 
 ## 19/12 15:39 · sessao 70bf9f4d9013 · ABONO-LE-O-CATALOGO · construtor · origem=Code
 
@@ -2415,366 +2464,4 @@ print("FIM")
 
 Execução da sonda e incidência na frota [nao verificado].
 
-## 19/12 14:25 · sessao 03b2a3331e6b · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: bloqueia 8 | proximo: corrigir a publicação da decisão financeira, completar a autoridade da ata e repetir os REDs pelas portas reais | onde: app/ponto/juiz_batida.py:1270, app/ponto/services/lastro.py:120, app/ponto/services/cartorio.py:1640
-
-## Resultado da triagem
-
-| Item | Fato do laudo | Classificação | Destino |
-|---|---|---|---|
-| B1 | Contraexemplo literal incorreto. Divergência financeira comprovada em outro caso | PREEXISTENTE | BLOQUEIA |
-| B2 | Verdadeiro, inclusive no motor 12x36 | PREEXISTENTE | BLOQUEIA |
-| B3 | Verdadeiro | REGRESSÃO | BLOQUEIA |
-| B4 | Verdadeiro | REGRESSÃO | BLOQUEIA |
-| B5 | Verdadeiro | REGRESSÃO | BLOQUEIA |
-| Fila 1 | Verdadeiro | PREEXISTENTE | FILA |
-| Fila 3 | Verdadeiro | PREEXISTENTE | BLOQUEIA |
-| Fila 4 | Verdadeiro na recomposição comercial | ENTREGA | BLOQUEIA |
-| Fila 6 | Verdadeiro | PREEXISTENTE | BLOQUEIA |
-
-Fundamentação nas seções abaixo. A classificação da main usa os trechos anteriores à alteração fornecidos em x_2. A cópia examinada não possui metadados Git para conferência independente de 5140f952b. Os anexos x_3 e x_4 também não estão disponíveis integralmente no material fornecido. [nao verificado]
-
-A obrigação de decisão no juiz existente e competência exportada intocada está disponível no aval `INTERVALO-REFATORA-NO-JUIZ-1812-1615`. `app/docs/CORTES.md:767`.
-
-Nenhum arquivo foi criado ou alterado. Um dos exploradores excedeu a janela de 120 linhas em duas leituras, respectivamente de 185 e 131 linhas. Execução de testes, mutantes e coleta de produção [nao verificado]. [nao verificado]
-
-## B1 — Divergência de intra nas classes conservadas
-
-**PREEXISTENTE — BLOQUEIA.**
-
-### 1. Fato e conta
-
-O contraexemplo específico do laudo está incorreto.
-
-As batidas do RED comercial são E04:30/S10:00 e E13:10/S17:00. `app/ponto/tests/test_intervalo_regressoes_f17.py:198-209`.
-
-| Grandeza | Conta | Minutos |
-|---|---|---:|
-| Primeiro período | 10:00 − 04:30 | 330 |
-| Segundo período | 17:00 − 13:10 | 230 |
-| Trabalhado | 330 + 230 | 560 |
-| Vão | 13:10 − 10:00 | 190 |
-| Referência financeira | 480 + 60 | 540 |
-| Intra do motor | Ambos os períodos abaixo de 360 | 0 |
-| Intra do oráculo | max(0, 60 − 190) | 0 |
-| HE | 560 − 540 | 20 |
-
-O núcleo do oráculo soma os vãos entre pares do mesmo dia como pausa. Portanto, a hipótese de pausa zero do laudo é falsa. `app/ponto/calculador/nucleo.py:147-158`, `app/ponto/calculador/regras.py:868-898`.
-
-**Entretanto, o RED vizinho demonstra a divergência inversa.**
-
-E07:30/S17:30 e E18:40/S19:30, em 12x36. `app/ponto/tests/test_intervalo_regressoes_f17.py:185-196`.
-
-- T = 600 + 50 = 650.
-- Vão = 70.
-- Referência financeira histórica = 720.
-- Motor I = 60 + 0 = 60.
-- Oráculo I = max(0, 60 − 70) = 0.
-- HE = 0 em ambos.
-
-`app/ponto/juiz_batida.py:886-915`, `app/ponto/calculador/nucleo.py:147-158`, `app/ponto/calculador/regras.py:887-898`.
-
-Há ainda um contraexemplo no sentido original do laudo. Comercial 07–16, duração60, janela desligada, E10:30/S16:00/E16:30/S20:20. Dois períodos de 330 e 230, separados por 30 minutos. Motor I0; oráculo I30; HE20. Execução dessa montagem específica [nao verificado].
-
-### 2. Main
-
-A main já aplicava o gatilho de indenização por período no motor e sobre o agregado no oráculo. O problema é preexistente pelos hunks anteriores de `calcular_periodo` e `do_dia` em x_2. `app/ponto/juiz_batida.py:886-915`, `app/ponto/calculador/regras.py:887-891`.
-
-### 3. Produtor
-
-O RED 12x36 existente usa cadastro e batidas ORM. O pareador fecha o primeiro período e abre o segundo. A montagem comercial alternativa também passa pela regra que impede considerar pausa uma saída coincidente com a borda final do turno. `app/ponto/tests/test_intervalo_regressoes_f17.py:29-74,185-196`, `app/ponto/turnos.py:419-440,1409-1453,1497-1508`, `app/ponto/adaptador_motor.py:61-81`.
-
-### 4. Escritor
-
-A divergência chega à coluna `horas_intra_indenizada` de `DiaPago`, versão `oraculo`. `app/ponto/services/fechamento.py:1510-1544`, `app/ponto/services/dia_pago.py:354-362,393-395`.
-
-Dinheiro efetivamente pago com essa diferença [nao verificado].
-
-### 5. Cura, RED e mutante
-
-Origem em `periodos_do_dia`, cuja resposta conservada já contém `valoracao` por período. A projeção financeira precisa transportar integralmente essa resposta, incluindo o déficit julgado, sem reconstruí-lo pelos vãos agregados. `app/ponto/juiz_batida.py:913-915,1270-1273`.
-
-Leitores e chamadores atingidos:
-
-- Motor e sua base financeira. `app/ponto/motor_calculo_v2.py:2267-2311`.
-- Projeção dos períodos e rubricas. `app/ponto/calculador/alimentacao.py:106-108,620-641,690-718`.
-- Oráculo. `app/ponto/calculador/regras.py:868-898`.
-- Releitura. `app/ponto/calculador/periodo.py:627-641,772-797,882-885`.
-- Lavratura. `app/ponto/services/fechamento.py:1456-1544`.
-
-RED: fortalecer o caso ORM 12x36 existente para exigir I60 nos três leitores e na lavratura do oráculo. Acrescentar o comercial com vão30 e exigir I0. Mutante: voltar a calcular a intra sobre o agregado diário. Execução [nao verificado].
-
-**A mesma cura de origem atende à fila 1.**
-
-## B2 — Reposição incompleta de duas pausas
-
-**PREEXISTENTE — BLOQUEIA.**
-
-### 1. Fato e conta
-
-O cadastro de duas pausas de 85 minutos existe em teste ORM. Para a geometria E07/S09:45/E10:05/S14:45/E15:05/S19, as duas pausas de 20 minutos ultrapassam o piso do pareador. `app/escala/tests/test_previsto_desconta_as_duas_pausas.py:44-65`, `app/ponto/turnos.py:482`.
-
-| Grandeza | Conta | Minutos |
-|---|---|---:|
-| Presença | 19h − 7h | 720 |
-| Pausas cadastradas | 85 + 85 | 170 |
-| P | 720 − 170 | 550 |
-| Gozo | 20 + 20 | 40 |
-| T | 720 − 40 | 680 |
-| I | (85 − 20) × 2 | 130 |
-| Limite pela recomposição integral | 550 + 130 | 680 |
-| Limite do oráculo e da releitura | 550 + min(130, 85) | 635 |
-| HE correspondente | 680 − 635 | **45** |
-| Limite mensal comercial | 720 − 85 + 85 | 720 |
-| HE comercial | max(0, 680 − 720) | 0 |
-
-`app/escala/utils.py:2384-2403,2482-2496`, `app/ponto/juiz_batida.py:372-390,410-425`, `app/ponto/calculador/regras.py:893-899`, `app/ponto/motor_calculo_v2.py:3852-3884`.
-
-O problema é mais grave no 12x36. Seu motor usa P550 diretamente e repõe somente 85, produzindo também HE45. `app/ponto/motor_calculo_v2.py:2195-2210`.
-
-### 2. Main
-
-As contas das pausas fixas e do limite comercial já eram essas. A alteração de `intervalo_declarado_do_dia` acrescentou o tratamento da duração, conservando o primeiro intervalo fixo. x_2, hunk de `escala/utils.py` a partir da antiga linha 2355.
-
-### 3. Produtor
-
-Existe montagem ORM de seis batidas e duas pausas na ata. O motor recupera o par externo com suas pausas pela autoridade. `app/ponto/tests/test_o119_intra_de_todas_as_pausas.py:63-97`, `app/ponto/motor_calculo_v2.py:697-777`.
-
-A ocorrência exata das duas pausas de 20 minutos na frota [nao verificado].
-
-### 4. Escritor
-
-No 12x36, as HE45 podem chegar ao fechamento mensal, ao `DiaPago motor` e à exportação. A própria guarda de excesso da exportação usa o declarado85, permitindo a HE45 passar pelo teto defeituoso. `app/ponto/services/fechamento.py:1217,1271,1397`, `app/ponto/services/dia_pago.py:202-210,393-395`, `app/folha/porta_export.py:344-370,590`, `app/folha/export.py:437-455`.
-
-### 5. Cura, RED e mutantes
-
-A origem cadastral é `intervalo_declarado_do_dia`, que deve responder quanto o previsto efetivamente retirou. O limite comercial deve consumir a mesma referência financeira, respeitando os cortes históricos aplicáveis à virada. `app/escala/utils.py:2361-2403,2482-2496`, `app/ponto/motor_calculo_v2.py:3852-3880`.
-
-Chamadores e leitores:
-
-- Motor, memos e recomposição. `app/ponto/motor_calculo_v2.py:1516-1544,2199-2201,3635,3751,3880`.
-- Juiz. `app/ponto/juiz_batida.py:878-882`.
-- Espelho. `app/ponto/services/espelho.py:1204-1217`.
-- Oráculo e releitura. `app/ponto/calculador/alimentacao.py:694-696`, `app/ponto/calculador/periodo.py:520-526`.
-- Guarda da exportação. `app/folha/porta_export.py:387,590`.
-
-RED ORM com seis marcas, P550, declarado170, I130, limite680 e HE0. Segundo controle com T710 e mesma I130, em jornada sem bloqueio de janela, exigindo HE30. Esse controle impede que o limite comercial incorreto passe por coincidência de HE0.
-
-Mutantes:
-
-- Restituir apenas a primeira pausa.
-- Voltar a construir o limite comercial pelo primeiro intervalo.
-
-Execução [nao verificado].
-
-## B3 — Marcos escalares ausentes nos leitores da ata
-
-**REGRESSÃO — BLOQUEIA.**
-
-### 1. Fato e conta
-
-No cenário ORM E07/S16, duração60:
-
-- P = T = 540 − 60 = 480.
-- Duas pontas externas acesas.
-- Duas faltas escalares lavradas, com hora `None`.
-- Duas perguntas vivas.
-- `marcos_apagados` retorna lista vazia.
-
-`app/ponto/tests/test_intervalo_regressoes_f17.py:218-243`, `app/ponto/services/cartorio.py:1690-1712`, `app/ponto/services/lastro.py:120-147`.
-
-A contagem correta dos marcos exigidos é 4 previstos e 2 furados. A contagem atual resulta em 2 previstos e 0 furados. `app/relatorios/furos.py:46-59`.
-
-Na direção positiva, após o gozo reconhecido, a remoção da falta escalar deixa `marcos_acesos` respondendo `None`. A pergunta já respondida pode permanecer viva mesmo quando resposta e batida concordam. `app/ponto/services/lastro.py:200-205`, `app/chamados/juizes.py:1027-1075,1545-1546,1624-1634`.
-
-### 2. Main
-
-A main não produzia essa identidade escalar. O hunk anterior de `juiz_batida.py`, antiga linha 410, declarava que a pausa por duração não gerava perguntas. A incoerência passa a existir com a nova publicação. x_2.
-
-A obrigação de perguntar pela batida faltante consta da L-031 e da exceção financeira L-033. `app/docs/LEIS.md:79,83`.
-
-### 3. Produtor
-
-Cartório, emissão de furo parcial e repasse à disputa. `app/ponto/services/cartorio.py:1690-1712,2163-2189,2254-2258,2347-2352`.
-
-O RED ORM já exige as duas perguntas. `app/ponto/tests/test_intervalo_regressoes_f17.py:228-240`.
-
-### 4. Escritor
-
-A omissão pode persistir no `contexto_json` da cobrança C2 reemitida. `app/chamados/reconciliador.py:895-899,1110`.
-
-A falta exclusivamente de intervalo está corretamente isentada da retenção financeira pela L-033. Dinheiro errado por este caso [nao verificado]. `app/folha/export.py:1328-1335`.
-
-### 5. Cura, RED e mutante
-
-Origem da leitura negativa em `lastro.marcos_apagados`. Origem da prova positiva no juiz existente, com publicação na ata da testemunha real das marcas reconhecidas. `app/ponto/services/lastro.py:120-147,197-205`, `app/ponto/juiz_batida.py:798-839`.
-
-Chamadores da leitura negativa:
-
-- `app/relatorios/furos.py:46-59,159,231-235`.
-- `app/inteligencia/calculadores.py:59-75,154-164`.
-- `app/folha/services/sem_furo.py:15-32`.
-- `app/folha/previa.py:85-95`.
-- `app/chamados/reconciliador.py:895-899`.
-- `app/relatorios/dia_da_frota.py:24-25`.
-- `app/ponto/worklist.py:26-27`.
-- `app/ponto/supra_juiz.py:347`.
-- `app/ponto/services/cartorio.py:2338`.
-- `app/chamados/management/commands/nomear_marco_por_lampada.py:61-95`.
-- `app/ponto/management/commands/curar_residuo_bug115.py:84-98`.
-
-A adaptação precisa tratar `hora=None` nos formatos de saída e nas contagens. O `worklist` atualmente fatia a hora, e contagens que testam apenas a presença da chave `hora` precisam reconhecer a identidade escalar. `app/ponto/worklist.py:26-27`, `app/inteligencia/calculadores.py:68-70`, `app/relatorios/furos.py:235`.
-
-Leitores da prova positiva:
-
-- `app/chamados/juizes.py:822,1091,1538,1545,1650,1667`.
-- `app/chamados/models.py:1389,1632,3850`.
-- `app/chamados/services/materializacao.py:279`.
-- `app/chamados/services/vigia_fio.py:887`.
-- `app/chamados/services/rejuncao.py:147`.
-- `app/chamados/reconciliador.py:1289`.
-- `app/chamados/management/commands/encerrar_perguntas_com_fato.py:44`.
-- `app/ponto/services/lastro.py:221-230,530`.
-- `app/ponto/services/cartorio.py:1133,1745`.
-- `app/ponto/signals.py:231`.
-- `app/ponto/management/commands/detectar_ausencias.py:406`.
-
-RED: lavrar E07/S16 pela porta real, exigir 4/2, duas linhas de falta e reemissão contendo as duas identidades. Responder as perguntas, registrar S12/E13 e exigir resolução quando as horas concordarem pela régua existente.
-
-Mutantes: omitir as escalares de `marcos_apagados` e omitir a testemunha positiva da ata. Execução [nao verificado].
-
-**LEI FALTA:** para fechar automaticamente uma pergunta escalar quando existem várias pausas reconhecidas e nenhuma identidade unívoca. L-031/L-033 determinam a cobrança e a possibilidade de pagamento, mas não escolhem a batida correspondente. O aval de 25/10 exige concordância comprovada e reserva ao administrador as respostas sem hora comparável. `app/docs/LEIS.md:79,83`, `app/docs/PROMPTS.md:1442,1445`. O RED com uma pausa unívoca possui lei suficiente.
-
-## B4 — Estoque pulado pela impressão antiga
-
-**REGRESSÃO — BLOQUEIA.**
-
-### 1. Fato e conta
-
-No dia E07/S16, duração60, uma ata anterior possui duas pontas acesas e impressão atual.
-
-1. Calcula-se `imp` com os insumos existentes.
-2. `cel.impressao == imp` torna `_em_dia` verdadeiro.
-3. Sem `forcar` e sem `batida_sem_par`, o cartório executa `continue`.
-4. A consulta escalar posterior fica inacessível.
-5. A ata continua com zero das duas faltas.
-
-`app/ponto/services/cartorio.py:1640-1667,1690-1712`.
-
-A segunda guarda de idempotência também considera exclusivamente `batida_sem_par`. `app/ponto/services/cartorio.py:1775-1783`.
-
-### 2. Main
-
-A guarda existia, mas a obrigação de publicar a falta escalar nasceu nesta obra. A tabela de versões da regra permanece sem versão específica para essa nova decisão. `app/ponto/services/cartorio.py:162-164,284-302`, x_2.
-
-### 3. Produtor
-
-O cron regular chama a lavratura sem `--forcar`. O comando seleciona todas as células passadas do colaborador e chama `julgar_colab`. `app/config/crons.py:671`, `app/ponto/management/commands/processar_cartorio.py:29,47-70`.
-
-Os testes novos de emissão escalar exercitam a passagem forçada. `app/ponto/tests/test_intervalo_regressoes_f17.py:56-63`.
-
-### 4. Escritor
-
-O defeito conserva incorretamente a ata anterior e impede a emissão das perguntas. Dano financeiro efetivo por esse estoque [nao verificado]. `app/ponto/services/cartorio.py:1665-1667,2248-2258`.
-
-### 5. Cura, RED e mutante
-
-Origem na versão da regra e na impressão dos insumos do cartório. Usar o mecanismo existente para alcançar as atas no horizonte autorizado, completando as duas guardas. `app/ponto/services/cartorio.py:162-164,284-302,500-531,1651-1667,1775-1783`.
-
-Chamadores afetados:
-
-- Cron e comando de lote. `app/config/crons.py:671`, `app/ponto/management/commands/processar_cartorio.py:70`.
-- Lavratura unitária. `app/ponto/services/cartorio.py:2439-2558`.
-- Emissão e leitores de B3. `app/ponto/services/cartorio.py:2163-2258`.
-
-RED: montar ata anterior pela regra antiga, conservar impressão e batidas, executar `processar_cartorio` sem forçar e exigir publicação e duas perguntas. Segunda rodada deve ser idempotente. Controles para competência entregue e fora do horizonte.
-
-Mutante: retirar a nova versão da impressão ou restaurar a guarda incompleta. Execução [nao verificado].
-
-A reconstrução das projeções e o alcance temporal já são previstos pelas L-121 e L-124. `app/docs/LEIS.md:144,147`.
-
-## B5 — Perda da ata escalar entregue no ramo sem adesão
-
-**REGRESSÃO — BLOQUEIA.**
-
-### 1. Fato e conta
-
-- Colaborador possui apenas E07/S16.
-- Cartório publica duas faltas escalares.
-- Competência é entregue.
-- Ambas as batidas são retratadas.
-- A consulta de adesão retorna `None`.
-- A guarda do ramo sem adesão procura somente `batida_sem_par`.
-- `_ata_nb` substitui a ata anterior, perdendo as duas faltas.
-
-`app/ponto/services/cartorio.py:1426-1434,1475-1494,1527-1533,1550-1556`.
-
-A consulta de adesão desse ramo verifica batidas com `retratada_em__isnull=True`. Essa é a condição que precisa ser reproduzida na medida. `app/ponto/services/cartorio.py:1426-1434`.
-
-### 2. Main
-
-A main não possuía a nova identidade escalar. A obra protege essa identidade no ramo principal e deixa o ramo sem adesão descoberto. `app/ponto/services/cartorio.py:1490,1659-1664`, x_2.
-
-A obrigação de exportada intocada desta obra é expressa. `app/docs/CORTES.md:767`.
-
-### 3. Produtor
-
-A porta humana é suficiente para produzir o estado, inclusive sem depender da regularização externa:
-
-- `app/ponto/views.py:3537-3546`.
-- `app/ponto/services/retratar_humano.py:140-199`.
-- `app/ponto/registro_batida.py:330-401`.
-- `app/ponto/signals.py:97-114,170-176`.
-
-A regularização externa confirmada também remove marcas, respeitadas suas condições de entrada. `app/chamados/services/regularizacao_ext.py:106-145`, `app/ponto/registro_batida.py:424-449`.
-
-### 4. Escritor
-
-`lavrar_veredito` e `carimbar` substituem a ata e persistem o estado do ramo sem adesão. `app/ponto/services/cartorio.py:1527-1556`, `app/ponto/portas/celula.py:1671-1698,1724-1732,1817-1837`.
-
-Há perda da ata de competência entregue. A ocorrência efetiva na frota [nao verificado].
-
-### 5. Cura, RED e mutante
-
-Origem na guarda da lavratura, compartilhada pelos ramos normal e sem adesão. A guarda antecipada da lavratura unitária também deve reconhecer a identidade escalar e respeitar a ordem das travas. `app/ponto/services/cartorio.py:1490,1659-1664,2482-2488`.
-
-Chamadores afetados incluem lote, signals da batida, retratação humana, regularização externa e os leitores de ata enumerados em B3. `app/ponto/management/commands/processar_cartorio.py:70`, `app/ponto/signals.py:97-114`, `app/ponto/services/retratar_humano.py:159-199`, `app/chamados/services/regularizacao_ext.py:106-145`.
-
-RED: criar ata escalar pela porta real, entregar a competência, retratar as duas únicas marcas pela porta humana e aguardar os callbacks do commit. Conferir identidade da ata, veredito, protestos e impressão. Controle com competência aberta. [nao verificado]
-
-Mutante: remover `marcos_intervalo_faltantes` da guarda do ramo sem adesão. Execução [nao verificado].
-
-A L-113 permite recalcular em determinadas competências após fato novo. A proteção examinada aqui decorre também do corte específico da obra e da proteção que ela própria introduziu para a ata entregue. `app/docs/LEIS.md:160-161`, `app/docs/CORTES.md:767`.
-
-## Fila 1 — F7c e releitura
-
-**PREEXISTENTE — FILA.**
-
-1. E21/S22:31/E23:31/S03. Presença360, gozo60. O motor conserva desconto0 e T360. A releitura recupera o segmento histórico e devolve 360 − 60 = 300. `app/ponto/tests/test_intervalo_regressoes_f17.py:119-132`, `app/ponto/calculador/periodo.py:772-797`.
-
-2. A recuperação histórica do segmento na releitura já existia na main, pelo hunk anterior de x_2, antiga linha 745 de `periodo.py`.
-
-3. A geometria possui produtor ORM. A chamada de produção de `reler` é que não foi encontrada pela verificação:
-
-   `rg -n '\breler\b|calculador\.periodo' app --glob '*.py' --glob '!**/tests/**'`
-
-   Aparecem a definição, comentários e imports de outras funções de `periodo.py`. `app/ponto/calculador/periodo.py:547`, `app/ponto/calculador/alimentacao.py:63,480`.
-
-4. Escritor monetário alimentado por essa releitura [nao verificado].
-
-5. A cura comum com B1 consiste em preservar as quantidades da valoração conservada, distinguindo segmento testemunhado de desconto efetivo. `app/ponto/juiz_batida.py:913-915,1270-1273`. RED acrescentando a releitura ao F7c e exigindo T360. Mutante recorta 60 minutos apesar de desconto0. Execução [nao verificado].
-
-## Fila 3 — Comercial que cruza meia-noite
-
-**PREEXISTENTE — BLOQUEIA.**
-
-1. E19:50/S00:00/E01:00/S07:00. T = 250 + 360 = 610. P = 720 − 60 = 660. I0. Motor HE = 610 − 480 = 130, repartida em 120/10. Oráculo HE = max(0, 610 − 660) = 0. `app/ponto/tests/test_ramo2b_motor_reds.py:82-113`, `app/ponto/motor_calculo_v2.py:3852-3887`, `app/ponto/calculador/regras.py:893-900,929-933`.
-
-2. A main já conservava limite480 na virada. O aval mantém essa referência histórica para RAMO2-B e reserva a migração à grade para E1C. `app/docs/PROMPTS.md:3148,3160`, x_2.
-
-3. Existe produtor cadastral. Embora o comercial escalar noturno seja recusado, o HPD permite template comercial com DNA noturno. `app/escala/models.py:3
-
-[truncado em 20000 de 45357 caracteres]
-
-_5068 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5069 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
