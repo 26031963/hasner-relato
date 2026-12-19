@@ -1073,6 +1073,16 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 03:23 colhido APP-MENSAGENS-MSG-0 mede_teto_c8/r.rc (03:22 rc=0): 223 consultas na j2, 226 na c8; o caminho sai por `abrir` e as 3 a mais sao SAVEPOINT, RELEASE e a trava repetida. Entregue ao construtor_c9 (x_4, x_5).
 - 03:23 leitura final da BO-ROTULO-TERCEIRO-VOCABULARIO f4n aberta de novo, com o pedido na forma do hook.
 - 03:26 leitura final BO-ROTULO-TERCEIRO-VOCABULARIO f4n: APROVADO arvore=76f906e3a, 0 bloqueio, 6 filas, laudo gravado e conferido no disco (final/laudo_f4n.md 03:25). Falta o B3 (Ronald), a juncao com a main, a inteira dela e o pouso; F6: conferir 13/12 e 16/12 nas telas depois da lavra seguinte.
+- 03:27 colhido APP-MENSAGENS-MSG-0 construtor_c9/r.rc (03:26 rc=0): atomic externo e trava antecipada so na emissao; a costura no vivo volta a 223 consultas esperadas, teto 224 intocado. Commit a3e97da1a.
+- 03:27 DESPACHO APP-MENSAGENS-MSG-0: recorte_c9 (controle, RED, 4 mutantes) e volta_c9 juntos -> pista | verdes -> verif_c9, Codex, e inteira_c9.
+- 03:28 colhido DIA-DA-BATIDA-JUIZ-UNICO diff_f21/roda/r.rc (03:27 rc=1): impacto ZERO em 10, 11 e 12 na sombra (698, 654 e 603 colabs no universo; 511, 518 e 522 com horas; coletas identicas; exportadas 0). O rc 1 e o rotulo de lacuna: 25 fechamentos com 5 campos nulos nos DOIS lados (125), anteriores a obra.
+- 03:28 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: leitura final da f21 5ef98feb6 -> opus verificador.
+- 03:28 DIA-DA-BATIDA-JUIZ-UNICO: merge-tree com a main = a propria arvore certificada (1dc4b7a56), sem suite nova; pouso_f21 armado, espera so o laudo APROVADO.
+- 03:30 LASTRO-FAIXA-SEM-DEFAULT: brief h3 gravado a partir do dossie, censo fechado rc 0; o PAREI de censo saiu do topo. Arquivo em comum com a AVISO-ABONO fatia 2 (app/ponto/services/ausencia.py): uma de cada vez, a primeira que destravar larga.
+- 03:31 colhido MOTOR-LE-O-TURNO construtor_n1o/r.rc (03:29 rc=0): segunda passada retirada; suspeita da sessao: o segmento nasce recortado pela janela, e a consulta [D,D] nao uniria o que a ampla une (turnos.py:1977-1988 da copia). Provando por ORM em prova_n1o antes da volta.
+- 03:31 MOTOR-LE-O-TURNO: CORRECAO da suspeita das 03:31: o segmento nao e recortado pela janela consultada. O chamador julga o historico inteiro e filtra depois (turnos.py:3274-3279 da copia). A prova por ORM segue, agora como pre-teste da n1o.
+- 03:32 colhido APP-MENSAGENS-MSG-0 recorte_c9/r.rc (03:31 rc=0): controle verde, RED vermelho, 4 mutantes mortos; volta no ar.
+- 03:32 MOTOR-LE-O-TURNO: n1o commitada 0e04c5675 na copia; volta_n1o armada, larga com a prova por ORM verde (recorte, volta, verificador, inteira).
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
@@ -14002,6 +14012,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 03:31:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ede79cbd23 (2584 car., na trilha privada)
+
+**19/12 03:28:42 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:ecaa096fa6 (50 car., na trilha privada)
 
 **19/12 03:21:54 disjuntor (NEGOU LAUDO)** -- agente a64d0a0b24ce385c1 -- Write -- alvo sha1:842ed53cef (79 car., na trilha privada)
 
