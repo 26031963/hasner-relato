@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 02:11** · publicado em **19/12/2026 02:10** (UTC-3)
+> Ultima resposta processada: **19/12/2026 02:11** · publicado em **19/12/2026 02:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 02:11 · sessao f8f3f5203af4 · MOTOR-LE-O-TURNO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: resolver o efeito da carga ampliada sobre turnos já fechados, conforme D2 | onde: app/ponto/turnos.py:459
+
+## PAREI — D2
+
+A ampliação da carga interfere no reconhecimento de batidas internas por `_marca_intra_duracao`, podendo alterar a saída de um turno já fechado. `app/ponto/turnos.py:459-472,1211-1212`
+
+**Contraexemplo por leitura do código**, com vínculos A até D e B desde D+1, DNA de 01:00–00:00, sem pausa declarada e sem ata interveniente.
+
+| Batida | Instante |
+|---|---|
+| E | D 23:00 |
+| S1 | D+1 22:00 |
+| S2 | D+2 00:30 |
+
+O teto declarado é 1.620 minutos. O fechamento normal de jornadas previstas de 23 horas já está contemplado pelo controle de preservação da main. `app/ponto/turnos.py:85-89`, `app/ponto/tests/test_teto_vira_aviso.py:121-129`
+
+| Resultado do segmento A | Borda atual | Borda proposta |
+|---|---|---|
+| Dia | D | D |
+| Saída | S1 | S2 |
+| Minutos brutos | 1.380 | 1.530 |
+
+A borda atual exclui S2. Com a ampliação, S2 fica a 30 minutos do marco de saída, enquanto S1 fica a 120 minutos. O ramo `S,S` carimba S1 como interna e S2 passa a fechar o turno, acrescentando **150 minutos**. `app/ponto/turnos.py:333-346,459-472,1387-1392,1514-1517,1986-1992`
+
+Resultado deduzido estaticamente. Execução e incidência na frota [nao verificado]. Identidade integral com a main implantada [nao verificado].
+
+## Conta da borda D1
+
+Meia-noite de D+1 mais `ENVELOPE_FECHO_SEGUNDOS` resulta em D+2 às 02:00. O último microssegundo de D, acrescido de 26 horas, chega a D+2 às 01:59:59.999999. `app/ponto/turnos.py:390,1986-1992`
+
+## D4 — redação sugerida para o cron
+
+> Lavra os pares acima do teto do dia, separados ou fechados com aviso, para a lista Cadastro x Realidade (C9). A situação é declarada pelo pareador.
+
+`app/config/crons.py:556-558`, `app/ponto/turnos.py:188-221`
+
+A construção foi interrompida pela condição expressa de D2. Nenhum arquivo foi alterado. REDs e mutantes permanecem pendentes [nao verificado].
+
+## 19/12 02:11 · sessao 2ac20ae7565a · - · - · origem=Ronald (tmux)
+
+- **2133 — ESTRUTURA, MEDIR.** A reconciliação filtra células que não acusam, e o juiz mantém a pergunta viva pela acusação do dia inteiro. `app/chamados/reconciliador.py:798-829`, `app/chamados/juizes.py:1684-1691`. Medida de 03/12 registra 66 perguntas, 26 na competência 11, sem quantidade de colaboradores, minutos ou repetição na anterior. `app/docs/BACKLOG.md:2896`. Dona RAIZ-DA-DISPUTA-REAGE-A-REGEN.
+- **2134 — ESTRUTURA, MEDIR.** O nascimento guarda identidade e texto, porém o previsto deriva novamente da escala ativa. `app/chamados/models.py:3020-3049,3674-3687`, `app/chamados/juizes.py:2128-2150,2176-2193`. Padrão snapshot imutável. Dona FIO-E0-V4.
+- **2138 e 2140 — ESTRUTURA de instrumento.** Mesma função lança senha no argv e interpola IDs de log em shell. `app/core/esteira_vigia.py:740,750-764`. Padrões existentes env-file `bin/recursos.sh:105` e argumentos separados. Impacto monetário [nao verificado]. Dona SEGREDO-ARGV-VIGIA/VIGIA-IDS-EM-SH, lançador comum.
+- **2144 — ESTRUTURA, MEDIR.** Mapa ESPERA coincide atualmente com ABERTAS, mas acesso direto ainda pode falhar. `app/ponto/services/dia_decidido.py:146-149,479`, `app/ponto/services/ausencia.py:1030`. Item histórico curado, 21 lançamentos de 12 pessoas registrados em 17/12. `app/docs/BACKLOG.md:2145`. API ainda oferece anexo que a porta de férias recusa. `app/api/views.py:1035`, `app/ponto/services/ausencia.py:130-136,1149-1164`. Dona A4-ESPELHO-AUSENCIA-ABERTA.
+- **2146 — ESTRUTURA, MEDIR.** A frase exata do crachá é composta no template com `get_status_display`, fonte distinta de ESPERA, ambas sem acento. `app/templates/ponto/espelho.html:206`, `app/ponto/models.py:707`, `app/ponto/services/dia_decidido.py:148`. Mesma dona A4, padrão fonte única.
+- **2162 — ESTRUTURA, MEDIR.** Botões acionados pelo filtro `pergunta_cega` não possuem despacho correspondente, e teste altera/apaga objeto diretamente. `app/chamados/templatetags/chamados_extras.py:6-11`, `app/templates/chamados/partials/modal_fio.html:188-205`, `app/chamados/services/fio.py:818-825,1019`, `app/chamados/tests/test_corrigir_pergunta_cega.py:61,67`. Dona MESA-BOTOES-CEGOS-SEM-TRATADOR.
+
+Sondas agrupadas e provas adicionais enviadas ao agente principal.
 
 ## 19/12 02:11 · sessao 2868ab80ba93 · - · - · origem=Ronald (tmux)
 
@@ -1173,156 +1224,4 @@ RED ORM com vínculo A terminando em D, B começando em D+1, E D 23:00 e S D+2 0
 
 A perda silenciosa bloqueia independentemente da contagem da frota. `CLAUDE.md:162-167`. A ocorrência na frota e execução dos REDs estão [nao verificado].
 
-## 19/12 01:59 · sessao 0eeb7c282d2d · REGISTRO-LIMPO · leitura · origem=Code
-
-RESUMO: achado 18 | proximo: medir por causa e encaminhar cadastro ao admin | onde: app/docs/CORTES.md:724
-
-Peneira pela L-099, pela ENTRADA-DE-OBRA e pela FOLHA-ESTRATIFICA (`app/docs/LEIS.md:124`, `CLAUDE.md:233`, `app/docs/CORTES.md:724`). As medidas históricas abaixo não comprovam integralmente a estratificação exigida. Hash da cópia [nao verificado].
-
-| BACKLOG linha | obra | ja faz | colabs | minutos | exportada errada | cabe na origem | destino | obra dona | prova |
-|---|---|---|---|---|---|---|---|---|---|
-| 2079 | V3-ALIMENTACAO-VAZIA — ESTRUTURA | Parcial. Inclui dias bloqueados pelo motor, mas ainda recusa alimentação vazia. | [nao verificado] | [nao verificado] | [nao verificado] | Na autoridade dos dias. Peça padrão: Single Source of Truth. | MEDIR | V3 | `app/ponto/calculador/alimentacao.py:533-545`, `app/ponto/services/dia_pago.py:344-353`, `app/ponto/services/fechamento.py:1545-1555` |
-| 2091 | MODO-COMUM-PASSE-LIVRE-PELO-DIA — ESTRUTURA | Não. A flag corrente é aplicada à janela histórica. | [nao verificado] | [nao verificado] | [nao verificado] | Na autoridade `isento_ponto`, pela vigência da trilha existente. Peça padrão: vigência temporal. | MEDIR | MODO-COMUM | `app/core/constants.py:13-18`, `app/ponto/services/cartorio.py:1390-1393`, `app/colaboradores/views.py:181-194` |
-| 2135 | REG-EXTERNA-FATO-DE-CHAO — ESTRUTURA | Parcial. Materializa, porém a natureza institucional do ato fica implícita. A L-113 permite recalcular fora da guarda. | [nao verificado]. Em 25/11, comp. 11: 0 regularizações/itens. Estoque: 2, comps. 08/09, pela `sonda_leitura` (`BACKLOG.md:2135`). | [nao verificado] | Duas exportadas no estoque. Erro no TXT [nao verificado]. | Na porta institucional, respeitando a materialização autorizada e a guarda. Peça padrão: Policy Enforcement Point. | MEDIR | REG-EXTERNA-FATO-DE-CHAO / REGEN-EM-EXPORTADA | `app/chamados/services/regularizacao_ext.py:67-72`, `app/ponto/registro_batida.py:203-210`, `app/ponto/services/fechamento.py:613-624`, `app/docs/LEIS.md:161` |
-| 2137 | NOTURNO-A-ACHADOS-OPUS-V10B — ESTRUTURA | Parcial. Grade já lê recortes do motor. Permanecem fallback civil e assimetria das pontas. | [nao verificado]. Recorte da entrada antecipada: 9 na comp. 11 (`CORTES.md:726`). | 862 min nesse recorte, sonda de 17/12. Total da dívida [nao verificado]. | [nao verificado] | Na autoridade do turno e nos leitores existentes. Peça padrão: juiz único. | MEDIR | MOTOR-LE-O-TURNO / NOTURNO-NAO-APURADO | `app/ponto/services/espelho.py:746-762`, `app/ponto/motor_calculo_v2.py:1885-1898`, `:2663`, `app/core/juizes.py:367-371`, `app/docs/BACKLOG.md:2538` |
-| 2139 | PARTIDO-HE-NOTURNA-SAIDA-BRUTA — ESTRUTURA | Não. Recorta o período, mas o split pode ler a saída bruta. | [nao verificado] | Caso de 27/11: 0 contra 25,7 min (`BACKLOG.md:2139`). Frota/competência [nao verificado]. | [nao verificado] | Na entrada do juiz de HE noturna, usando as pontas efetivas. Peça padrão: fonte única. | MEDIR | MOTOR-LE-O-TURNO, B-SPLIT | `app/ponto/motor_calculo_v2.py:1127-1144`, `:3190-3208`, `app/ponto/calculador/alimentacao.py:118-125`, `app/docs/BACKLOG.md:2538` |
-| 2141 | INTERVALO-12X36-PAUSA-ENTRE-PARES — ESTRUTURA | Não. Apura intra dentro do par e pode ignorar a pausa gozada entre pares. RED permanece. | [nao verificado] | Caso de teste: 60 contra 0. Impacto por competência [nao verificado]. | [nao verificado] | No cálculo de intervalo da jornada. Peça padrão: autoridade única do intervalo. | MEDIR | INTERVALO | `app/ponto/motor_calculo_v2.py:3072-3092`, `app/ponto/tests/test_o280_bateria_da_lei.py:1655-1677`, `app/docs/PROMPTS.md:2956` |
-| 2151 | E1-PREVISAO-24H — CADASTRO | Parcial. Valida o template, mas falta o veredito completo da previsão inválida na célula. | [nao verificado] | [nao verificado] | [nao verificado] | Sim. Validação dos marcos na entrada do TipoEscala e lista do admin. Peça padrão: validação de invariantes. | LISTA AO DP (admin) | O54 E1 | `app/escala/models.py:645-669`, `:1911-1919`, `app/docs/PROMPTS.md:2960`, `app/docs/BACKLOG.md:2151` |
-| 2155 | E1-INTERMITENTE-PAR-LONGO — ESTRUTURA | O envelope de 26 h existe e está declarado. Obrigação específica de cortar em 24 h [nao verificado]. | [nao verificado] | [nao verificado] | [nao verificado] | Aviso de jornada longa é compatível com o corte vigente. Peça padrão: limite de duração existente. | MEDIR | E1 | `app/ponto/turnos.py:73-89`, `:390`, `:1440-1459`, `app/ponto/motor_calculo_v2.py:3868-3883`, `app/docs/CORTES.md:721` |
-| 2163 | MESA-VALIDA-SEM-BATIDA — ESTRUTURA | Não. Pode devolver sucesso sem comprovar a materialização correspondente. | [nao verificado]. Três ocorrências citadas em 25/11 (`BACKLOG.md:2163`). | [nao verificado] | [nao verificado] | Na própria porta de validação/materialização. Peça padrão: máquina de estados e verificação da pós-condição. | MEDIR | ESCRITOR-UNICO-DE-CHAMADO | `app/chamados/services/validacao.py:862-886`, `:909-913`, `app/chamados/services/materializacao.py:968-994`, `app/docs/BACKLOG.md:848` |
-| 2170 | PORTA-DO-RESOLVER-CONFERE-OFERTA — ESTRUTURA | Não. O POST verifica outras condições, mas omite o predicado da oferta. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, na porta existente, conferindo a oferta. Peça padrão: validação de pré-condição. | MEDIR | RESOLVER-PASSA-NA-FRENTE | `app/ponto/views.py:3651-3659`, `app/ponto/services/veredito_celula.py:372-385`, `app/colaboradores/services/calendario.py:96-104`, `app/docs/BACKLOG.md:2169` |
-| 2358 | FDS-C6-ESC12-SAIDA-NA-PAUSA — ESTRUTURA | Não. A pausa do template pode absorver saída em dia cujo DNA não contém pausa. | Comp. 11: 3 colabs/3 dias, recorte de 442 colabs e 5.089 dias, S0b de 27/11 (`BACKLOG.md:2358`). Frota integral [nao verificado]. | [nao verificado] | [nao verificado] | No pareador, respeitando o DNA do dia. Peça padrão: fonte única. | MEDIR | MOTOR-LE-O-TURNO, candidata pelo escopo. Dona formal [nao verificado]. | `app/ponto/turnos.py:1217-1225`, `:1363-1382`, `app/ponto/tests/test_inventario_escala.py:424-448`, `app/docs/BACKLOG.md:2538` |
-| 2405 | INVENTARIO-CLASSES-SEM-OBRA-T2 — ESTRUTURA | ESC-12 persiste. AUS-03 já encaminhada ao DP. CMP-14 conserva cálculo semanal após desligamento. | AUS-03: 9 colabs/20 dias, sombra de 13/12 (`BACKLOG.md:2359`). ESC-12/CMP-14 integrais [nao verificado]. | ESC-12: caso de 240 min. Totais [nao verificado]. | [nao verificado] | Pareador pelo DNA, precedência folga/ausência e vigência antes do DSR. Peças padrão: fonte única e validação de vigência. | MEDIR | ESC-12: mesma candidata da 2358. AUS-03: lista DP. CMP-14: dona [nao verificado]. | `app/docs/FILA.md:19`, `:21`, `:24`, `app/escala/utils.py:1274-1284`, `app/ponto/motor_calculo_v2.py:3756-3780`, `app/folha/tests/test_inventario_competencia.py:556-581` |
-| 2410 | RELAVRA-11-DOS-50 — ESTRUTURA | Parcial. Foto mensal existente. Falta a cobertura de DiaPago e a reversão demonstrada na porta desta cópia. | 47 autorizados para apply condicionado (`BACKLOG.md:2410`). Apply e afetados atuais [nao verificado]. | Abono 52.146→168.246 registrado no laudo. Delta causal atual [nao verificado]. | [nao verificado] | Na foto da própria relavratura. Peça padrão: snapshot e rollback. | MEDIR | O196 / RELAVRA-11-DOS-50 | `app/ponto/management/commands/recalcular_fechamento.py:57-72`, `:130-151`, `app/ponto/services/dia_pago.py:394-395`, `app/docs/BACKLOG.md:1647`, `app/docs/RELATO-ARQUIVO.md:45766`, `:45777` |
-| 2416 | E4D-CONTRATO-ATO-FUTURO — ESTRUTURA | Parcial. Compensação temporal declarada, leitores com horizontes diferentes e criação sem PK admitida. | [nao verificado]. Zero atos futuros na sombra de 22/11 (`BACKLOG.md:2416`). | [nao verificado] | [nao verificado] | Na porta do ato, conforme a decisão sobre admitir ato futuro [nao verificado]. Peça padrão: Clock Injection. | MEDIR | E4D-PROJECAO-UM-ESCRITOR | `app/chamados/models.py:4954-4957`, `:5023-5051`, `:5227-5258`, `app/chamados/services/tarefa_do_dia.py:415`, `app/docs/BACKLOG.md:2414` |
-| 2475 | INVALIDAR-PREVISTO-ALCANCA-EXPORTADA — ESTRUTURA | Não. Invalida previsto de todas as competências do colaborador. A exportação pode voltar à grade viva. | 6 FM da comp. 10, sombra de 21/11 (`BACKLOG.md:2475`). Colabs estratificados [nao verificado]. | [nao verificado] | Alteração gravada na sombra. TXT errado [nao verificado]. | Na invalidação existente, respeitando a guarda. Peça padrão: invalidação de snapshot. | MEDIR | COMPETENCIA-PAGA-UM-JUIZ | `app/escala/signals.py:137-146`, `app/ponto/services/fechamento.py:2019-2025`, `app/folha/export.py:1218-1224`, `:1266-1284`, `app/docs/LEIS.md:161` |
-| 2512 | PORTA-EXPORT-FOTO-NAO-INVALIDA — ESTRUTURA | Não. Carimbo de hoje e tentativa concluída podem autorizar a porta após alteração dos insumos. | [nao verificado] | [nao verificado] | [nao verificado] | Na própria porta de exportação. Peça padrão: invalidação de cache e conferência de frescor. | MEDIR | PORTA-MEDE-A-QUE-VAI-SAIR / PORTA-DO-EXPORT-SEM-BECO | `app/folha/porta_export.py:784-822`, `:1367-1407`, `:1448-1463`, `app/docs/BACKLOG.md:2514` |
-| 2536 | V2-I2-FILA — ESTRUTURA, com parcela CADASTRO | Parcial. Testemunhas da porta já leem o dia da autoridade e a dobra possui escritor comum. Split cru/efetivo e esmeril pela entrada civil persistem. Feriado em dobra do 12x36 é cadastro. | 92 colabs/184 falhas no laudo de 06–07/11 (`BACKLOG.md:2536`). Classe causal integral [nao verificado]. | Dois exemplos de divergência em outubro (`BACKLOG.md:2536`). Total [nao verificado]. | [nao verificado] | Nos leitores dos juízes existentes. Cadastro `feriado_em_dobra` ao admin. Peça padrão: juiz e escritor únicos. | MEDIR | MOTOR-LE-O-TURNO, fatia DIA/B-SPLIT | `app/folha/porta_export.py:100-108`, `:555-561`, `app/ponto/motor_calculo_v2.py:1127-1144`, `:3383-3397`, `:3646-3666`, `app/ponto/services/esmeril_espelho.py:181-188`, `app/docs/BACKLOG.md:2538` |
-| 2596 | E4B-FILA-OPUS-C14 — ESTRUTURA | Parcial. A recusa contempla carga exportada/limbo, a Pauta ancora na pergunta e o backfill usa data civil. Selo admite lacuna na associação do ato. | [nao verificado] | [nao verificado] | [nao verificado] | No juiz do dia e na porta de transição existentes. Peça padrão: escritor único e transação atômica. | MEDIR | FIO-E0-V4-E4B | `app/chamados/services/disputa_emissao.py:2111-2143`, `:2299-2304`, `app/chamados/services/fecho_runtime.py:118-146`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:266-283`, `app/chamados/tests/e4b_c12_ast.py:255` |
-
-**Mesmas causas**
-
-- **2139 + parcela B-SPLIT da 2536:** pontas brutas contra efetivas. Dona MOTOR-LE-O-TURNO (`app/docs/BACKLOG.md:2538`).
-- **2137 + parcela DIA da 2536:** pertencimento do período pela data civil em vez do dia da jornada. Dona MOTOR-LE-O-TURNO (`app/docs/BACKLOG.md:2132`, `:2538`).
-- **2358 + ESC-12 da 2405:** mesma absorção da saída pela pausa do template. MOTOR-LE-O-TURNO é candidata pelo escopo do pareador. Atribuição formal [nao verificado] (`app/docs/BACKLOG.md:2405`, `:2538`).
-- **2079:** mesma classe da ORACULO-RECUSA-LINHA-SO-FOLGA, dona V3 (`app/docs/BACKLOG.md:1906`).
-- **2410:** a lacuna da foto de DiaPago já pertence à O196 (`app/docs/BACKLOG.md:1647`).
-- **2475:** mesma invalidação sem recorte das linhas ENCERRAR-VINCULO-INVALIDA-PREVISTO-SEM-FILTRO e FERIADO-PREVISTO-EM-SEM-RECORTE (`app/docs/BACKLOG.md:1511`, `:2236`).
-
-**Sondas necessárias**
-
-Todas com filtro exclusivamente causal, universo integral, FP=0, FN=0 e repetição sem ajuste na competência anterior. Contar colaboradores distintos, dias e minutos por rubrica e competência. A comparação com o TXT deve usar a autoridade `txt_vigente_x_gravado`, conferindo os insumos vigentes quando ocorreu a exportação (`app/docs/CORTES.md:724`, `app/folha/export.py:743`). Resultado das sondas [nao verificado].
-
-**S1 — Grade, motor, lavratura e exportação.** Uma passagem pelo `universo_da_competencia` e pelos FM gravados de todas as empresas, comps. 12/11, 11/10 e períodos históricos apontados com suas anteriores. Motor e operações de escrita exclusivamente na sombra (`app/ponto/services/fechamento.py:505`, `:648`, `app/ponto/services/espelho.py:1029`).
-
-- **2079:** `rubricas_por_dia` vazio seguido de recusa real da porta. Contar recusas, DiaPago ausente/antigo e diferenças de rubricas (`app/ponto/calculador/alimentacao.py:533-545`, `app/ponto/services/dia_pago.py:344-353`).
-- **2137 e 2536:** comparar o dia produzido pelo juiz do turno com o mapa do motor, esmeril e testemunhas. Filtrar divergência efetiva de dia, recorte L-084, dobra e rubricas. Contar também falhas de lavratura e verificar os resíduos restantes da fila (`app/ponto/motor_calculo_v2.py:987-998`, `:2663`, `app/ponto/services/esmeril_espelho.py:181-188`).
-- **2139 e 2536:** pares com HE positiva e pontas efetivas diferentes das brutas, cujo split diverge. Medir HE noturna pela função real `he_noturna` (`app/ponto/motor_calculo_v2.py:430`, `:1127-1144`, `app/ponto/calculador/alimentacao.py:118-125`).
-- **2141:** 12x36 com pausa gozada entre pares da mesma jornada e intra apurada inferior à pausa devida. Medir diferença de intra e dobra (`app/ponto/motor_calculo_v2.py:3072-3092`).
-- **2151:** todos os tipos e células vigentes, marcos invertidos ou jornada prevista superior a 24 h. Conferir `TipoEscala.clean` e `derivar_veredito`, listar cadastro inválido e medir o efeito nas comps. 06–12 (`app/escala/models.py:645-669`, `:1782`).
-- **2155:** todos os pares intermitentes, contar separadamente duração entre 24 e 26 h e pares acima do teto efetivamente admitidos. A primeira faixa tem cobertura pela escolha vigente de 26 h (`app/ponto/turnos.py:1440-1459`, `app/docs/CORTES.md:721`).
-- **2358 e 2405:** ESC-12 com DNA sem pausa e saída absorvida pelo template. AUS-03 com folga transformada em ausência. CMP-14 com semana posterior ao desligamento produzindo DSR positivo (`app/ponto/turnos.py:1363-1382`, `app/escala/utils.py:1274-1284`, `app/ponto/motor_calculo_v2.py:3756-3780`).
-- **2410:** executar a relavratura em transação desfeita, comparando a foto real, FM e ambas as versões de DiaPago antes e depois. Contar colaboradores/dias alterados sem cobertura da foto, diferenças de minutos e identidade do TXT, comps. 11/10 (`app/ponto/management/commands/recalcular_fechamento.py:57-72`, `app/ponto/services/dia_pago.py:394-395`).
-- **2475 e 2512:** confrontar alteração causal dos insumos após snapshot/carimbo com `prontidao`, `estado_da_porta` e nova medição real. Contar FM invalidados, liberações indevidas e diferenças de rubricas, inclusive comps. 10/09 (`app/folha/export.py:1202`, `app/ponto/services/fechamento.py:2019`, `app/folha/porta_export.py:374`, `:1367`).
-
-**S2 — Trilhas, chamados, atos e materialização.** Universo de todos os dias-colab, regularizações, perguntas e atos das competências 12/11, 11/10 e 09/08, acrescentando 08/07 e 06/05 para o estoque histórico informado. Consultas em leitura na produção. Reexecução de atos e cálculo somente na sombra.
-
-- **2091:** confrontar a vigência reconstruível de `LogAuditoria` com `isento_ponto` atual e o resultado de `classificar_dia`. Contar mudanças de veredito/cobrança e minutos. Trilha insuficiente fica indeterminada (`app/core/models.py:285-307`, `app/ponto/supra_juiz.py:227-246`).
-- **2135:** regularizações confirmadas e itens materializados, existência da Batida, natureza institucional inferida, competência entregue e guarda. Conferir Pauta e simular materialização pela porta real. Incluir o estoque lateral de 27 itens sem batida registrado em 25/11 (`app/docs/BACKLOG.md:2135`, `app/chamados/services/regularizacao_ext.py:37`, `app/ponto/janelas.py:87-104`).
-- **2163 e 2170:** reconstituir o estado anterior ao ato, comparar a resposta de validar com a prova de Batida e a aceitação do Resolver com a oferta real. Contar sucessos sem aplicação, encerramentos indevidos e POSTs aceitos sem oferta (`app/chamados/services/validacao.py:705`, `app/ponto/services/veredito_celula.py:349`, `app/colaboradores/services/calendario.py:96`).
-- **2416 e 2596:** `DecisaoPergunta.leitura` com os horizontes reais, `tarefa_do_dia` e `reabrir_credor_de_pergunta_viva(executar=False)`. Filtrar atos futuros com divergência, data civil diferente do dia do turno, recusas e Pautas com competência divergente. Conferir também os chamadores do selo AST (`app/chamados/models.py:5023`, `app/chamados/services/tarefa_do_dia.py:1264`, `app/chamados/services/disputa_emissao.py:2082`, `app/chamados/tests/e4b_c12_ast.py:255`).
-
-**Total por destino**
-
-- CURADA: 0
-- AVISO: 0
-- LISTA AO DP: 1 (cadastro, lista do admin)
-- FATIA DA OBRA DONA: 0
-- MEDIR: 17
-- **Total: 18 dívidas**
-
-O total corresponde às 18 linhas da tabela. A 2155 permanece em MEDIR pela exigência de número, embora o teto vigente esteja declarado. A AUS-03 conserva o encaminhamento já registrado ao DP (`app/docs/CORTES.md:721`, `app/docs/BACKLOG.md:2359`).
-
-## 19/12 01:59 · sessao fcd336a7cf0d · REGISTRO-LIMPO · leitura · origem=Code
-
-RESUMO: achado 18 | proximo: MEDIR por estratificação causal | onde: app/docs/CORTES.md:724
-
-As 18 dívidas têm correspondência no BACKLOG. Nenhuma medida localizada satisfaz integralmente o critério de estratificação vigente. A classificação abaixo considera a causa da dívida, conforme `app/docs/LEIS.md:124`, e a quarta pergunta da entrada de obra, conforme `app/docs/PROMPTS.md:3906`.
-
-| BACKLOG linha | obra | ja faz | colabs | minutos | exportada errada | cabe na origem | destino | obra dona | prova |
-|---|---|---|---|---|---|---|---|---|---|
-| 2193 | [nome]-PRECEDENCIA-FERIADO-EDITADA | **ESTRUTURA.** Não. A condição do vínculo ainda prevalece sobre a célula editada. | [nao verificado] | [nao verificado] | [nao verificado] | Edição válida. Cabe migrar o leitor para a célula soberana. Peça padrão: fonte única. | MEDIR | O10-TROCA-DE-PLANTAO-ENTRA | `app/ponto/precedencia.py:358-383`, `app/ponto/portas/celula.py:750-758`, `app/docs/BACKLOG.md:2785` |
-| 2254 | LASTRO-FAIXA-SEM-DEFAULT | **ESTRUTURA.** Não. Tipo desconhecido ainda recebe `atestado`. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, parcialmente. Validar catálogo na porta existente e aplicar a recusa nomeada já declarada. Peça padrão: conjunto fechado de valores. | MEDIR | LASTRO | `app/ponto/precedencia.py:52-79`, `app/ponto/views_tipos_ausencia.py:57-97`, `app/docs/PROMPTS.md:2126`, `app/docs/BACKLOG.md:2254` |
-| 2830 | FAIXA-NO-CADASTRO | **ESTRUTURA.** Não. Cadastro continua sem faixa e o mapa permanece fixo. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, pelo campo de cadastro já deliberado. Peça padrão: fonte única e escolhas fechadas. | MEDIR | LASTRO, etapa FAIXA-NO-CADASTRO | `app/ponto/models.py:567-615`, `app/ponto/precedencia.py:52-79`, `app/docs/BACKLOG.md:2830` |
-| 1706 | CARIMBO-SEM-VIGENCIA | **ESTRUTURA.** Não. A impressão considera a classe do vínculo trabalhista, mas omite a vigência da escala. | [nao verificado] | [nao verificado] | [nao verificado] | Uma alteração válida de vigência pode deixar o carimbo vencido. Peça padrão: bitemporal e projeção reconstruível. | MEDIR | CONTRATOS-RESTANTES-E1-E2-FOLHA-K6 | `app/ponto/services/cartorio.py:500-514,584-587,1631-1658`, `app/escala/services/leitor_celula.py:38-63`, `app/docs/BACKLOG.md:1703` |
-| 2699 | B5-F4-DONA-DO-PROTESTO | **ESTRUTURA.** Não. A impressão omite a identidade da cobertura e o backfill pode trocar a FK sem rejulgar. | [nao verificado] | [nao verificado] | [nao verificado] | A troca pode ser legítima. Cabe na porta existente. Peça padrão: escritor único e reprocessamento. | MEDIR | B5 F4 | `app/ponto/services/cartorio.py:500-514`, `app/ponto/portas/celula.py:1856-1876`, `app/docs/BACKLOG.md:2699` |
-| 2844 | TIPO-ATA-12-CHAVES-B | **ESTRUTURA.** Parcial. Ainda existem chaves que guardam horas de fatos sem instante. | [nao verificado] | [nao verificado] | [nao verificado] | Cabe no escritor da ata. Peça padrão: tipo soma e Expand-Contract, já deliberados. | MEDIR | TIPO-NA-FONTE | `app/ponto/services/cartorio.py:744-780`, `app/docs/GLOSSARIO.md:19,34`, `app/docs/BACKLOG.md:2844` |
-| 2700 | GUARDA-09-TODO-ESCRITOR | **ESTRUTURA.** Parcial. `retratar_exportada` consulta a guarda. A apuração histórica de furo ainda grava por outra porta. | [nao verificado] | [nao verificado] | [nao verificado] | Cabe aplicar a guarda existente nas portas da classe, considerando a exceção histórica declarada. Peça padrão: Policy Enforcement Point. | MEDIR | GUARDA-09-TODO-ESCRITOR | `app/ponto/services/dia_pago.py:480-490,636-647,684-719`, `app/docs/BACKLOG.md:2700` |
-| 2799 | H12H06-B-FILA-OPUS | **ESTRUTURA residual.** Teto temporal e invalidação do fim já tratados. Predicado repetido permanece. Divergência efetiva [nao verificado]. | [nao verificado] | [nao verificado] | [nao verificado] | Cabe conferir a projeção e o escritor existente. Peça padrão: CQRS. | MEDIR | LEI-H12H06-B-A | `app/ponto/services/ausencia.py:181-232,1929-1943`, `app/ponto/services/efeito_ausencia.py:48,55`, `app/ponto/services/credito_parcial.py:30`, `app/ponto/services/fechamento.py:931`, `app/docs/BACKLOG.md:2108` |
-| 2266 | FOLHA-JULGA-DIA-ORFAO-COL741 | **ESTRUTURA.** A folha contempla horas órfãs de vínculo parcial pela regra declarada da O85. O espelho apura as fatias cobertas. A ausência do vínculo, isoladamente, é CADASTRO. | [nao verificado] | [nao verificado] | [nao verificado] | Cadastro insuficiente vai ao admin. A divergência entre leitores pertence à projeção. Peça padrão: fonte única. | MEDIR | TELA-MENOR-QUE-O-GRAVADO | `app/ponto/services/fechamento.py:1007-1084`, `app/ponto/services/espelho.py:1220-1226`, `app/docs/BACKLOG.md:1813` |
-| 2241 | PONTA-ACHADOS-OPUS-V4 | **ESTRUTURA.** Limite atual aplicado ao evento antigo; candidato à emissão exige dia trabalhado; retorno 2 ainda existe. Concorrência exige medida. A documentação do evento não morto continua divergente. | [nao verificado] | [nao verificado] | [nao verificado] | Aviso na alteração do limite pode resolver parte cadastral. Emissão, consumo e concorrência pertencem ao fluxo existente. Peça padrão: Timeout/Deadline Event. | MEDIR | PONTA-PEQUENA-NA-BORDA | `app/ponto/services/ponta_pequena.py:12,83-117`, `app/ponto/services/vigia_de_hora.py:23-32,88-125`, `app/ponto/management/commands/recusar_ponta_pequena.py:66-77,128-129`, `app/chamados/reconciliador.py:1545-1637` |
-| 1522 | K6-SITIOS-FORA-DO-CARTORIO | **ESTRUTURA.** Reabertura continua alcançável por `on_commit`, materialização e escritor da pergunta sem consulta à K6 nesses trechos. | [nao verificado] | [nao verificado] | [nao verificado] | Cabe nas portas existentes. Peça padrão: Policy Enforcement Point. | MEDIR | K6-SITIOS-FORA-DO-CARTORIO | `app/ponto/signals.py:289-311`, `app/chamados/services/materializacao.py:1375-1397`, `app/chamados/models.py:2672-2691`, `app/docs/PROMPTS.md:3035` |
-| 2195 | [nome]-VIEW-EMPRESAS-VISIVEIS | **ESTRUTURA.** A view consulta o colaborador sem restringi-lo a `empresas_visiveis`. O drawer apresenta a mesma lacuna. Alcance efetivo [nao verificado]. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, validação de escopo nas próprias views. Peça padrão: Policy Enforcement Point. | MEDIR | [nome]-FERIADO-PELA-TELA | `app/ponto/views.py:3702-3736`, `app/colaboradores/views.py:3105-3111`, `app/colaboradores/queries.py:78-87`, `app/docs/BACKLOG.md:2175` |
-| 1549 | O67b | **ESTRUTURA residual.** Item 6 parcialmente curado pela O156. Composição distinta do badge tem escolha declarada. Restam divergências efetivas, HE (7), atribuição de jornada (8) e rótulo do efeito do atestado (9). | [nao verificado] | [nao verificado] | [nao verificado] | Cabe nos leitores e na tradução do efeito real. Peça padrão: projeção única. | MEDIR | O67b, família E3/O65; O156 para o rodapé | `app/relatorios/pdf_espelho.py:448,467,615-620,696-706`, `app/relatorios/cartao_pela_celula.py:89-106`, `app/ponto/services/dia_decidido.py:398-407,485`, `app/docs/BACKLOG.md:1549,1605` |
-| 2782 | PWA-FILA-OFFLINE-400 | **ESTRUTURA.** IndexedDB já guarda batidas offline. HTTP 400 apaga a pendência; HTTP 5xx online na v2 pode encerrar sem enfileirar. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, nas duas rotinas existentes de envio e sincronização. Peça padrão: fila durável e desfecho visível. | MEDIR | PWA-FILA-OFFLINE / PWA-SYNC-NAO-DIZ-STATUS | `app/static/pwa.js:107-125,166-175`, `app/templates/ponto/bater_ponto_v2.html:366-381`, `app/docs/BACKLOG.md:2298,2629,2782` |
-| 2692 | TRIAGEM-OFFLINE-SEM-CAMERA | **ESTRUTURA.** Online libera sem câmera; offline pode retirar o botão que possibilita registrar a batida. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, na admissibilidade das cascas existentes. Peça padrão: escritor único, conforme L-030. | MEDIR | BO-0611-05-RESTO-DA-CLASSE | `app/templates/ponto/triagem/apto.html:159-163,252-256,280`, `app/ponto/registro_batida.py:110`, `app/docs/LEIS.md:78`, `app/docs/BACKLOG.md:2691-2692` |
-| 2718 | TRIAGEM-OFFLINE-FILA | **ESTRUTURA.** Sincronização omite precisão, gap e instante corrigido. O texto de selfie obrigatória persiste. Onboarding já possui alternativa de captura. Dependência alegada da foto online em `pwa.js` [nao verificado]. | [nao verificado] | [nao verificado] | [nao verificado] | Sim, no transporte e na admissibilidade existentes. Peça padrão: fila durável e escritor único. | MEDIR | BO-0611-05-RESTO-DA-CLASSE / PWA-FILA-OFFLINE | `app/static/pwa.js:114-117,145-158`, `app/templates/ponto/triagem/apto.html:124,228-255`, `app/templates/core/onboarding.html:152-181` |
-| 1930 | ATA-X-TURNO-PAUSA | **ESTRUTURA.** Alinhamento ainda pode retirar batida de marco ocupado pelo papel atribuído. A classe L-084 está deliberada. | [nao verificado] | [nao verificado] | [nao verificado] | Cabe no leitor da resposta do juiz de turno. Cadastro divergente já tem aviso próprio. Peça padrão: fonte única. | MEDIR | ATA-X-TURNO-PAUSA | `app/escala/utils.py:599-605,645`, `app/ponto/juiz_batida.py:225`, `app/docs/LEIS.md:118`, `app/docs/PROMPTS.md:3996`, `app/docs/BACKLOG.md:1930` |
-| 1941 | VINCULO-DE-HOJE-FORA-DO-CENSO | **ESTRUTURA.** Restam leitores que selecionam pelo ativo de hoje. `regen_exportada` já consulta a cobertura declarada. | [nao verificado] | [nao verificado] | [nao verificado] | Validação de vigência resolve a parte CADASTRO. Os leitores remanescentes precisam consultar a juíza existente. Peça padrão: fonte única e bitemporal. | MEDIR | O137-ESCALA | `app/ponto/services/espelho.py:46,213`, `app/ponto/services/faltas_de_hoje.py:35`, `app/ponto/turnos.py:2552,2571`, `app/ponto/portas/regen_exportada.py:226-250`, `app/api/views.py:577-584,661` |
-
-### Causas compartilhadas
-
-| Dívidas | Causa comum | Dona |
-|---|---|---|
-| 2254 e 2830 | Descompasso entre catálogo de ausências e mapa de precedência. | LASTRO, com a etapa posterior FAIXA-NO-CADASTRO. `app/ponto/precedencia.py:52-79`, `app/docs/BACKLOG.md:2254,2830` |
-| 1706 e 2699 | Impressão de insumos incompleta, permitindo conservar julgamento de insumo anterior. | CONTRATOS-RESTANTES para vigência; B5 F4 para identidade da cobertura. `app/ponto/services/cartorio.py:500-514,1631-1658` |
-| 2700 e 1522 | Escritores fora da aplicação da K6, com escopos registrados distintos. | GUARDA-09-TODO-ESCRITOR e K6-SITIOS-FORA-DO-CARTORIO, respectivamente. `app/docs/BACKLOG.md:1522,2700` |
-| 2692 e 2718 | Admissibilidade divergente entre as cascas. | BO-0611-05-RESTO-DA-CLASSE. `app/docs/BACKLOG.md:2691-2692` |
-| 2782 e 2718 | Perda de informação no fluxo de transporte offline. | PWA-FILA-OFFLINE e o complemento PWA-SYNC-NAO-DIZ-STATUS. `app/static/pwa.js:114-175`, `app/docs/BACKLOG.md:2298,2629` |
-
-A falta de vínculo, a ausência parcial sem período e a escala que não descreve a realidade pertencem à lista do admin quando classificadas como CADASTRO pelo juiz existente. As dívidas estruturais correspondentes são as divergências dos leitores ou escritores. `app/ponto/management/commands/e6_oraculo.py:53-108`, `app/ponto/supra_juiz.py:435-441`, `app/docs/LEIS.md:124`.
-
-### Medidas anteriores aproveitáveis como histórico
-
-- **2193.** Pré-desenho de 19/11 registrou zero células editadas na classe e dois sítios leitores. Falta comprovação pela estratificação atual. `app/docs/BACKLOG.md:2785`.
-- **2266.** O caso registrado em 18/11 aponta 718 minutos em um dia órfão. O laudo de 19/10 da obra dona, com 269,57 horas em nove colaboradores, corresponde integralmente a folga trabalhada sem escala certa. `app/docs/BACKLOG.md:2263,2266,1813`.
-- **1930.** Sombra de 27/10, 122 dias-colaborador e 40 colaboradores. O próprio registro invalida o DIFF de 08/11 como impacto. `app/docs/BACKLOG.md:1930`.
-- **1549.** O156 registra em 18/12 smoke de 48 cartões das competências 09 e 11, com zero divergências de rodapé, além do contador histórico `cartao_x_fechamento_total` de 325/520. `app/docs/BACKLOG.md:1605`.
-- **2782.** PWA-FILA-OFFLINE registra na competência 11 zero de 876 batidas PWA com atraso superior a uma hora. A obra PWA-SYNC-NAO-DIZ-STATUS encerrou em 13/12 com quatro colaboradores medidos na sombra. `app/docs/BACKLOG.md:2298,2629`.
-
-A validade desses números para as causas específicas desta peneira permanece [nao verificado], conforme `app/docs/CORTES.md:724`.
-
-### Sondas necessárias
-
-**Régua comum.** Competências de 2026, janela real por empresa (`app/ponto/janelas.py:66`), universo integral do escritor (`app/ponto/services/fechamento.py:505`), filtro por atributo causal e validação contra a função real no universo inteiro, com FP=0 e FN=0, repetida na competência anterior. Contar colaboradores distintos, dias e minutos divergentes por rubrica. Para dinheiro, usar `recalcular_fechamento_mes(somente_leitura=True, retornar_objeto=True, calcular_devido=True)` na sombra e confrontar o TXT vigente por `competencia_entregue`, `montar_linhas_export` e `diff_de_linhas`. `app/docs/CORTES.md:724`, `app/ponto/services/fechamento.py:648-673`, `app/folha/export.py:668,802`, `app/folha/services/vigia_txt.py:120`. Atribuir divergência à causa antes de declarar exportação errada, conforme `app/docs/LEIS.md:160`.
-
-**S1 — Uma carga da frota mensal, células, atas, vínculos, ausências e batidas**, com os seguintes filtros sobre o mesmo universo:
-
-- **2193, 2254, 2830 — 12/11.** `fatos_do_periodo` e `faixa_de` (`app/ponto/precedencia.py:259,76`): célula editada para trabalho em feriado ainda classificada como feriado; tipos ativos e efetivamente incidentes fora do mapa de faixas. Contar tipos, dias, colaboradores e efeitos divergentes. Leitura; efeito monetário pelo recálculo na sombra, condicionado à faixa declarada.
-- **1706, 2699, 2844 — 12/11; também 10/09 para vigência.** `impressao_insumos`, `julgar_colab` e `julgar_celula` (`app/ponto/services/cartorio.py:500,1006,2397`): vigência alterada após lavra, identidade de cobertura alterada com impressão igual, chave de fato sem instante válido. Contar carimbos indevidamente conservados, protestos, chaves, colaboradores e minutos. Leitura de estoque e trilha; relavra normal e forçada na sombra. Histórico insuficiente de alterações fica [nao verificado].
-- **2799 — 06/05, 12/11 e competências futuras carimbadas com suas anteriores.** `recalcular_fechamento_mes` e o juiz da cobertura parcial (`app/ponto/services/fechamento.py:648`, `app/ponto/turnos.py:2673-2689`): derivação futura indevida, ausência com fim rederivado, divergência efetiva do predicado pago/parcial e universo ausente do retorno. Contar linhas futuras, colaboradores omitidos, dias e minutos. Sombra.
-- **2266 — 11/10 e 12/11.** Motor do fechamento e autoridade do espelho (`app/ponto/services/fechamento.py:1045-1084`, `app/ponto/services/espelho.py:1029,1220`): batida em dia descoberto dentro de janela com vínculo parcial. Comparar minutos falados e pagos e classificar pelo dono real. Sombra.
-- **1549, 1930 — 09/08, 10/09 e 12/11.** `_coletar_dados_espelho`, `_build_story`, `dia_das_batidas`, `periodos_do_dia` e `_alinhar_por_papel` (`app/relatorios/pdf_espelho.py:176,363`, `app/ponto/turnos.py:3027`, `app/ponto/juiz_batida.py:225`, `app/escala/utils.py:524,599`): divergência efetiva de mesma rubrica descontada a composição declarada; HE e batida atribuídas ao dia divergente do juiz; pausa fechada desalojada; rótulo de abono incompatível com efeito real. Contar cartões, furos espúrios, colaboradores e minutos por classe. Sombra.
-- **1941 — 10/09 e 12/11.** `vinculo_do_dia` confrontado com `piso_visual`, `resumo_escala`, `faltas_de_hoje_sem_cobranca` e `proximo_tipo_de` (`app/escala/alimentacao.py:240`, `app/ponto/services/espelho.py:17,204`, `app/ponto/services/faltas_de_hoje.py:14`, `app/ponto/turnos.py:2538`): ativo de hoje diferente do vínculo válido com resposta efetivamente divergente. Contar sítios, dias, colaboradores, tipos e minutos alterados. Leitura dos leitores; motor e TXT na sombra.
-- **2241 — 11/10 e 12/11.** `motivo_de_nao_decidir`, `minutos_do_dia`, `decidir_dias` e a porta `recusar_ponta_pequena` (`app/ponto/services/ponta_pequena.py:39,65,83`, `app/ponto/portas/he.py:317`): mudança do limite após emissão, folga com batida sem evento, evento não morto e falhas transitórias. Contar eventos, colaboradores, dias e minutos; leitura do estoque, consumo e concorrência na sombra.
-
-**S2 — K6, universo integral de atos sobre competências entregues — 2700 e 1522.** Comp. 09/08 para a guarda específica; demais entregues e respectivas anteriores para reabertura. `competencia_entregue` e `empresas_com_competencia_guardada` (`app/folha/export.py:668`, `app/ponto/services/fechamento.py:1932`), confrontadas com `apurar_furo_da_exportada` e materialização (`app/ponto/services/dia_pago.py:684`, `app/chamados/services/materializacao.py:1375`). Filtrar atos posteriores à entrega que efetivamente ultrapassaram a guarda aplicável; contar atas, reaberturas, colaboradores e minutos/rubricas afetados. Leitura da trilha; portas de escrita somente na sombra.
-
-**S3 — Escopo das views — 2195.** Comp. 11/10 e 12/11, todas as empresas, colaboradores, permissões e portas irmãs. Comparar decisões das views com `empresas_visiveis` (`app/ponto/views.py:3702`, `app/colaboradores/views.py:3105`, `app/colaboradores/queries.py:78`). Filtrar atos aceitos fora do escopo; contar acessos, colaboradores, dias alterados e eventual impacto em minutos. Leitura da trilha disponível; chamadas mutantes na sombra.
-
-**S4 — Uma sonda das tentativas de captura e envio nas duas cascas PWA — 2782, 2692, 2718.** Comp. 11/10 e 12/11. Fluxos reais `registrarBatidaOffline`, `sincronizarBatidas`, `v2Confirmar`, `handleBatida`, `abrirCameraOffline` e porta da API (`app/static/pwa.js:107,126`, `app/templates/ponto/bater_ponto_v2.html:351`, `app/templates/ponto/triagem/apto.html:210,242`, `app/api/views.py:395,661`). Filtrar 400 descartado, 5xx sem fila, câmera falha com botão morto e metadados presentes na captura omitidos no envio. Contar tentativas, perdas, duplicatas, colaboradores e minutos pelo escritor mensal. Leitura do estoque de batidas e replay na sombra. Tentativas perdidas antes do POST ou apagadas da fila carecem de testemunha completa; incidência histórica e FP/FN zero permanecem [nao verificado]. `app/static/pwa.js:166-175`, `app/ponto/models.py:60-84`.
-
-### Total por destino
-
-| Destino | Dívidas |
-|---|---:|
-| CURADA | 0 |
-| AVISO | 0 |
-| LISTA AO DP | 0 |
-| FATIA DA OBRA DONA | 0 |
-| MEDIR | **18** |
-| **Total** | **18** |
-
-Fechamento pelo critério de `app/docs/CORTES.md:724` e pelas 18 linhas do lote entre `app/docs/BACKLOG.md:1522-2844`. Há subitens já curados ou declarados, identificados na tabela. A medida residual de cada dívida continua pendente.
-
-_4700 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4702 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
