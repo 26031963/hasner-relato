@@ -894,6 +894,13 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 00:55 colhido B3-SOLTA-PRAZO-CUMPRIDO-1912-0050 r.rc (00:52 rc=0): conferencia curta do aval; a p9 ja estava no ar
 - 00:55 colhido BO-ROTULO-TERCEIRO-VOCABULARIO volta_f4k/r.rc (00:52 rc=0): volta verde; verif_f4k e inteira_f4k encadeados
 - 00:55 censo da INTERVALO-PRE-ASSINALADO-CONTRATO recusado 00:53 pelo formato das DECISOES do brief da f5, corrigido e fechado 00:53; PISTA-PESO prova_c7b 16/16 antigos mortos, volta_c7 no ar
+- 00:57 colhido B3-SOLTA-INSTAVEL construtor_p9/r.rc (00:53 rc=0): p9 commitada (382022dc4), 2 linhas de cura em suite_impacto_host.sh::isolamento; RED e 2 mutantes, volta com a carga normal (amostrada), depois verificador, mutantes da p8 e inteira, tudo num lancador
+- 00:59 colhido DIA-DA-BATIDA-JUIZ-UNICO volta_f19/r.rc (00:55 rc=1): 16 erros de duble sem batidas_apuraveis e 5 da catraca (derivacoes de dia 49 -> 47 sem registro); construtor_f20 so em testes
+- 00:59 colhido DIA-DA-BATIDA-JUIZ-UNICO inteira_f19/r.rc (00:55 rc=3): nao aberta, pela volta vermelha
+- 00:59 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_f19/r.rc (00:55 rc=3): nao aberto, pela volta vermelha
+- 00:59 colhido B3-SOLTA-INSTAVEL recorte_p9/r.rc (00:55 rc=0): controle OK, RED e 2 mutantes mortos pela assercao nova; volta_p9 rodando
+- 00:58 colhido ORFAS-VOLTOU verif_f5/r.rc (00:57 rc=0): 0 bloqueios, 3 itens de fila (filtro da auditoria sem a acao nova, autoria lida antes do savepoint, janela sem atomic externo); juncao a53b892e4 sobre a AVISO em inteira_j1, pouso_j1 armado
+- 00:58 superado ORFAS-VOLTOU inteira_f5/r.rc (00:58 rc=71): cancelada por mim (PRE-APROVADO-AMPLIA a), a arvore que pousa e a da juncao
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
 - 22:18 colhido BO-ROTULO-TERCEIRO-VOCABULARIO recorte_f4h/r.rc (22:17 rc=0): controle verde com 93 testes, RED e os 4 mutantes caem.
