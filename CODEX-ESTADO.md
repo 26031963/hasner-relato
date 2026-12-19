@@ -1,7 +1,201 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 08:29** · publicado em **19/12/2026 08:29** (UTC-3)
+> Ultima resposta processada: **19/12/2026 08:31** · publicado em **19/12/2026 08:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 08:31 · sessao 413187a51c0a · ABONO-LE-O-CATALOGO · leitura · origem=Code
+
+RESUMO: bloqueia 5 | proximo: a4 restrita a B1 parcial, B2, B5, B6 e B7 | onde: app/ponto/services/cartorio.py:814
+
+## 1. Decisão
+
+**Continuar a obra com escopo reduzido.** O problema original tem produtor em produção e ultrapassa o limite de 10 colaboradores da ENTRADA-DE-OBRA. Os números atuais sustentam a correção do INSS e dos demais efeitos efetivamente cadastrados. `CLAUDE.md:233-239`, `app/docs/BACKLOG.md:2311`, `x_5_medida.txt:58-92`.
+
+Dos sete bloqueios:
+
+- **Procedentes:** B1 quanto à parcial SUPRIME, B2, B5, B6 quanto à prova contratual e B7.
+- **Descartados como bloqueios atuais:** B3 e B4, pelas guardas, pelo horizonte declarado e pela recomposição existente no lote. `CLAUDE.md:162-170`, `app/ponto/services/cartorio.py:288-307,1080-1107`, `app/ponto/services/fechamento.py:2210-2287`.
+
+**Limite da conferência:** a cópia disponibilizada não contém `.git`. A comparação com a main foi reconstruída pelo lado removido de x_3 e conferida contra os arquivos da a3. A identidade Git da base e do hash permanece [nao verificado]. As referências a x_5 contam suas linhas a partir de `sonda_leitura`. Nenhum arquivo foi alterado.
+
+## 2. Os sete bloqueios
+
+### B1 — Efeitos do catálogo e cobertura parcial
+
+| Pergunta | Decisão |
+|---|---|
+| Main × a3 | A semente SUPRIME é herdada. A main abonava o descoberto de qualquer `ausencia`. A a3 passa a eliminar previsto e realizado quando recebe SUPRIME, inclusive parcial. `app/ponto/catalogo/ausencias.py:89-91`, `app/ponto/services/dia_pago.py:425-440`, x_3. |
+| Produtor | Os três tipos discutidos estão cadastrados como DESCONTA. Zero ocorrência de SUPRIME parcial nas quatro competências medidas. `x_5_medida.txt:9,26-27,38-98`. |
+| Verificador | Errou ao tratar o catálogo congelado como efeito vigente em produção. Acertou quanto à regressão da parcial SUPRIME. `app/ponto/catalogo/ausencias.py:240-281,293-296`, `app/escala/utils.py:1312,1353`, `app/ponto/services/dia_pago.py:429-440`. |
+| Destino | **Bloqueia somente a regressão da parcial.** A divergência do catálogo congelado segue a fila existente. `app/docs/BACKLOG.md:2831`, `CLAUDE.md:162-177`. |
+
+#### A. O cadastro já cumpre os cortes?
+
+| Tipo | Congelado | Vigente em produção | Lei |
+|---|---|---|---|
+| `saida_antecipada` | SUPRIME | DESCONTA | `app/docs/CORTES.md:389`, `x_5_medida.txt:26` |
+| `suspensao` | SUPRIME | DESCONTA | `app/docs/CORTES.md:396`, `x_5_medida.txt:27` |
+| `atraso` | SUPRIME | DESCONTA | `app/docs/BACKLOG.md:1771`, `x_5_medida.txt:9` |
+
+A autoridade vigente é `TipoAusencia`. A migration histórica usa `get_or_create` e o catálogo consulta os tipos ativos do banco. Portanto, o ajuste cadastral dos efeitos **já está realizado**. Não há migration de dados necessária como pré-requisito desta obra. A inconsistência da semente e do fallback permanece na obra própria `EFEITO-SEM-FALLBACK-CATALOGO`. `app/ponto/migrations/0052_seed_tipoausencia.py:28-35`, `app/ponto/catalogo/ausencias.py:240-296`, `app/docs/BACKLOG.md:2831`.
+
+#### Produção medida
+
+| Competência | Saída antecipada, colabs/dias | Suspensão, colabs/dias | Atraso | Empresas entregues |
+|---|---:|---:|---:|---:|
+| 10/2026 | 1–2 / 2 | 0 / 0 | 0 / 0 | 0/7 |
+| 11/2026 | 2 / 2 | 0 / 0 | 0 / 0 | 0/7 |
+| 12/2026 | 1 / 1 | 2 / 6 | 0 / 0 | 0/7 |
+| 01/2027 | 0 / 0 | 0 / 0 | 0 / 0 | 0/7 |
+
+Fonte `x_5_medida.txt:33-36,38-98`. Na 10, a sonda separa saída integral e parcial, sem identificar se pertencem ao mesmo colaborador.
+
+#### Dinheiro
+
+- **8069:** soma `horas_atraso` e `horas_saida_antecipada`. A lei do atraso já existe e determina desconto em minutos nas duas pontas. `app/folha/export.py:463-466`, `app/docs/BACKLOG.md:1771`.
+- **Falta/8792:** a exportação consulta os tipos DESCONTA vigentes e conta suas datas. Uma alteração de SUPRIME para DESCONTA pode incluir datas nesse evento, inclusive parciais pelo filtro atual. `app/folha/export.py:169-185,215-221,851-855`.
+- **DSR:** o corte da suspensão determina desconto da jornada prevista e perda do DSR semanal. O motor considera dias obrigatórios sem trabalho ou justificativa. A efetividade da perda de DSR numa suspensão com batidas merece conferência própria. `app/docs/CORTES.md:396`, `app/ponto/motor_calculo_v2.py:2886-2913`.
+
+Como o cadastro atual já é DESCONTA, a correção cadastral desses três efeitos produziria **zero alteração de efeito vigente**. Valores efetivos da 8069, 8792 e DSR [nao verificado]. Faltam rubricas calculadas, datas, batidas e semanas de DSR por colaborador. `x_5_medida.txt:9,26-27,38-98`.
+
+#### Parcial SUPRIME
+
+| Caso de 60 minutos, jornada 660, realizado 600 | Main | A3 |
+|---|---:|---:|
+| Previsto | 660 | 0 |
+| Realizado limitado | 600 | 0 |
+| Abono | 60 | 0 |
+
+`app/ponto/services/dia_pago.py:425-440`, x_3.
+
+A porta de cadastro admite combinar SUPRIME e parcial, embora não exista ocorrência dessa combinação no recorte medido. A cobertura parcial deve preservar a cobrança do restante, conforme D6 e o próprio escritor da grade. `app/ponto/views_tipos_ausencia.py:64-83`, `app/escala/utils.py:1353-1368`, `x_5_medida.txt:38-98`.
+
+**Cura mínima:** recusar explicitamente a lavra SUPRIME parcial, conservando a ata anterior até o cadastro ser resolvido. O derivador não deve inventar uma supressão em minutos. A validação definitiva da combinação no cadastro segue o PRINCÍPIO MENOS-E-MAIS. `CLAUDE.md:174-179`.
+
+### B2 — Efeito desconhecido
+
+| Pergunta | Decisão |
+|---|---|
+| Main × a3 | Na main, ausência de efeito dava abono do descoberto. A a3 grava `ausencia_efeito=None` e passa a produzir abono zero. Regressão. `app/escala/utils.py:1312,1335`, `app/ponto/services/cartorio.py:814-815`, `app/ponto/services/dia_pago.py:429-435`, x_3. |
+| Produtor | Seis registros sem efeito vigente, sendo quatro `atestado_medico`, um `obito` e um `outros`. Zero linhas None na tabela por competência da sonda. Colabs, dias, aprovação e entrega dos seis registros [nao verificado]. `x_5_medida.txt:30-38,38-98`. |
+| Verificador | Correto. Os três códigos históricos possuem faixa, portanto a guarda da LASTRO não resolve a falta de efeito. `app/ponto/precedencia.py:73-75`, `app/ponto/services/cartorio.py:1295-1301`. |
+| Destino | **Bloqueia a regressão.** Os registros históricos sem cadastro seguem a lista ao DP já decidida no BACKLOG. `app/docs/BACKLOG.md:2093`, `CLAUDE.md:162-170`. |
+
+**Resposta à pergunta B:** recusar a nova lavra quando o efeito obrigatório não estiver resolvido e, por consequência, conservar a ata e impressão anteriores. Inativação preserva histórico. A lei exige estado com autoridade conhecida e a testemunha lê a decisão lavrada. `app/ponto/models.py:612-613`, `CLAUDE.md:14-16,21-27`.
+
+D5 continua permitindo ata genuinamente legada sem a chave. O `None` explícito da a3 representa uma tentativa de lavra sem resposta válida. `app/ponto/services/dia_pago.py:418-435`.
+
+A recusa deve aproveitar a transação e o tratamento por colaborador já existentes no cartório, com motivo próprio de efeito inválido. `app/ponto/services/cartorio.py:1080-1107,1295-1301,1264-1277`, `app/ponto/management/commands/processar_cartorio.py:68-79`.
+
+### B3 — Horizonte e exportadas
+
+| Pergunta | Decisão |
+|---|---|
+| Main × a3 | A main já recalculava exportadas fora da guarda. A v6 altera a impressão e oferece um gatilho adicional para relavra pela permissão existente. `app/ponto/services/fechamento.py:699-717,754-792,1404-1437`, `app/ponto/services/cartorio.py:159-164,535-536`, x_3. |
+| Produtor | Sete empresas, todas com corte 21. Zero entregues nas competências 10, 11, 12 e 01/2027. Entrega atual da 09 [nao verificado] pela sonda. `x_5_medida.txt:32-36`. |
+| Verificador | Acertou o alcance potencial da v6. Errou ao concluir que há competência entregue nesse horizonte com o dado atual. `app/ponto/services/cartorio.py:288-307`, `x_5_medida.txt:33-36`. |
+| Destino | **Não é bloqueio atual.** Manter horizonte 11 e a guarda vigente. `app/docs/LEIS.md:147,160-161`, `app/docs/CORTES.md:549`. |
+
+**Resposta C:** a versão permanece determinada pelo horizonte declarado. Selecioná-la por situação de entrega permitiria retroceder da v6 para a v5 após a exportação, alterando novamente a impressão. Isso contraria a L-124. `app/ponto/services/cartorio.py:191-198,288-307`, `app/docs/LEIS.md:147`.
+
+A guarda temporária protege a 09. A L-113 autoriza o recálculo genérico das demais exportadas fora da guarda, preservando a trilha do TXT. `.claude/skills/dinheiro-e-exportacao/SKILL.md:24-44`, `app/ponto/services/fechamento.py:39-55`.
+
+**Cura de código necessária para B3 neste dado: nenhuma.** A Sonda de entrega deve ser reconferida no ato do pouso para comprovar o cumprimento de D5. `CLAUDE.md:29-30`, `app/docs/LEIS.md:147,161`.
+
+### B4 — Mensal misto durante a relavra
+
+| Pergunta | Decisão |
+|---|---|
+| Main × a3 | O julgamento unitário e o recálculo por evento são herdados. A a3 introduz a coexistência temporária das duas semânticas de abono. `app/ponto/signals.py:179-184`, `app/ponto/portas/celula.py:1557-1577`, `app/ponto/services/dia_pago.py:429-440`, x_3. |
+| Produtor | Universo candidato INSS de 437 dias na 11 e 441 na 12. Número de atas parcialmente relavradas [nao verificado]. `x_5_medida.txt:60,63,79,82`. |
+| Verificador | Acertou o estado intermediário. A permanência de mensal incorreto após lote completo não foi demonstrada. `app/ponto/services/cartorio.py:1080-1107,1264-1277`, `app/ponto/services/fechamento.py:2210-2287`. |
+| Destino | **Transição normal, não defeito**, condicionada à recomposição do lote completo. Exigir RED pela porta real dessa propriedade. `CLAUDE.md:162-166`. |
+
+**Resposta D:** o lote julga as células do colaborador dentro da mesma transação. A porta agenda a recomposição mensal em `on_commit`, quando as atas daquele lote já foram gravadas. `app/ponto/management/commands/processar_cartorio.py:61-79`, `app/ponto/services/cartorio.py:1080-1107,1264-1277`, `app/ponto/services/fechamento.py:2210-2287`.
+
+| Possível pulo | Medida |
+|---|---|
+| Batida sem par em competência entregue | Zero pela entrega medida entre 10 e 01. `app/ponto/services/cartorio.py:1674-1678`, `x_5_medida.txt:33-36` |
+| Fora do vínculo em competência fechada | A própria grade exclui o dia fora do vínculo. Holerites publicados [nao verificado]. `app/ponto/services/cartorio.py:1305-1324`, `app/escala/services/leitor_celula.py:519-523` |
+| Tipo sem faixa | Recusa toda a passada. Os tipos aprovados enumerados em x_5 têm faixa. Demais registros não rejeitados [nao verificado]. `app/ponto/services/cartorio.py:1295-1301`, `app/ponto/precedencia.py:50-81` |
+| Falha do recálculo pós-commit | Caminho herdado com registro da falha. Quantidade [nao verificado]. `app/ponto/services/fechamento.py:2275-2289` |
+
+Uma passada recusada pode conservar mistura anterior proveniente de julgamento unitário. Falta medir atas por versão, motivo de recusa e resultado do callback. A cura mínima é provar a recomposição pelo lote existente, sem introduzir estado mensal de implantação. `app/ponto/services/fechamento.py:1324-1350,2210-2289`.
+
+### B5 — Zero conhecido descartado pelo cartão
+
+| Pergunta | Decisão |
+|---|---|
+| Main × a3 | A conversão de zero em `None` é herdada e deliberada para preservar a ambiguidade das lavras antigas. A a3 aumenta o universo de zeros conhecidos ao aplicar SUPRIME. `app/relatorios/cartao_pela_celula.py:158-162,189-199`, `app/ponto/services/dia_pago.py:425-440`, x_3. |
+| Produtor | INSS com previsto positivo gravado em 253 dias na 11 e 257 na 12. A 12 contém 299 minutos realizados de `atestado_inss`. Recortes com total zero e divergência efetiva do cartão [nao verificado]. `x_5_medida.txt:60,63,79,82`. |
+| Verificador | Correto quanto à perda do zero. O contraexemplo depende do caminho de lavratura, disponível no PDF de rescisão ou na falta de mensal. `app/relatorios/pdf_espelho.py:188-192,239-243`, `app/relatorios/cartao_pela_celula.py:55-71,337-377`. |
+| Destino | **Bloqueia enquanto não houver RED pela porta real distinguindo zero conhecido de ausência de resposta.** `CLAUDE.md:162-166`. |
+
+**Resposta E:** herdado, com agravamento devido ao novo resultado SUPRIME.
+
+A troca indiscriminada de truthiness por `is not None` quebraria a semântica anterior. `DiaPago` tem default zero e as somas também normalizam valores para zero. `app/ponto/models.py:354-356`, `app/ponto/services/dia_pago.py:587-607,838-840`.
+
+A cura mínima deve usar a resposta já lavrada e o derivador único para comprovar o zero no recorte, conservando o significado de `None` quando falta testemunha. O mensal inteiro já sabe consumir zero conhecido. `app/relatorios/cartao_pela_celula.py:110-114`, `app/ponto/services/dia_pago.py:399-440`.
+
+Há um segundo cuidado: SUPRIME sem batida pode perder a linha diária porque sai dos três mapas. Deve continuar existindo evidência da lavratura do dia respondido. `app/ponto/services/dia_pago.py:318-323,365-390`.
+
+### B6 — Tipo novo sem faixa
+
+| Pergunta | Decisão |
+|---|---|
+| Main × a3 | A exigência de faixa é herdada da LASTRO. A a3 introduziu uma faixa artificial no teste. `app/ponto/precedencia.py:104-109`, `app/ponto/services/ausencia.py:75-82,418`, `app/ponto/tests/test_abono_le_catalogo.py:59-67`. |
+| Produtor | Zero tipos ativos sem faixa entre os 26 enumerados em x_5. Zero ocorrência de `desconto_especial` nas competências medidas. `app/ponto/precedencia.py:50-81`, `x_5_medida.txt:4-30,38-98`. |
+| Verificador | Correto quanto à insuficiência do teste D7. A recusa de lançamento é comportamento decidido pela LASTRO. `app/docs/BACKLOG.md:2254`. |
+| Destino | **Bloqueia a entrega contratual D7.** A validação do cadastro de tipo ativo sem faixa já tem fila própria. `app/docs/BACKLOG.md:3439`, `CLAUDE.md:163-165`. |
+
+**Resposta F:** usar no teste `declaracao_acompanhante_sem_ab`, que possui faixa declarada, está ausente da semente original e existe como DESCONTA em produção. Criá-lo pela tela e lançar pela porta real. `app/ponto/precedencia.py:69-74`, `app/ponto/migrations/0052_seed_tipoausencia.py:10-26`, `x_5_medida.txt:12`.
+
+### B7 — Feriado em folga vira afastamento
+
+| Pergunta | Decisão |
+|---|---|
+| Main × a3 | A main não possuía a causa `afastado`. A a3 introduz predicado que aceita SUPRIME com previsto original zero. `app/folha/causas.py:28-37,80-89`, x_3. |
+| Produtor | Zero `feriado_folga` aprovado nas quatro competências medidas. Há 184 dias INSS com DiaPago e previsto zero na 11 e 166 na 12. Quantos representam folga e janela integralmente sem escala [nao verificado]. `x_5_medida.txt:38-98`. |
+| Verificador | Correto. A grade pode converter uma folga coberta por ausência em `tipo_dia=ausencia`. `app/escala/utils.py:1332-1345`. |
+| Destino | **Bloqueia por regressão e descumprimento de D4.** `CLAUDE.md:162-166`. |
+
+**Resposta G:** `_afastado` exige pelo menos uma ausência SUPRIME lavrada cujo `minutos_previstos` original seja positivo, além da soma exigível zerada. Preservar a precedência da órfã nos dois ramos do classificador. `app/folha/causas.py:28-37,80-89,162-164`.
+
+## 3. Destino das seis filas
+
+| Fila | Destino pela lei viva |
+|---|---|
+| **F1 — Parcial ABONA e falta literal** | A parcial ABONA que excede sua cobertura é herdada. `ABONO-PARCIAL-TETO` foi fechada sem obra em 13/12, com 8 colabs, 7 dias e 1.942 minutos enviados ao DP. D6 conserva a falta literal. A medida atual do excesso parcial [nao verificado]. `app/docs/BACKLOG.md:2312`, `app/ponto/services/dia_pago.py:425-440`. |
+| **F2 — Cardinalidade** | Não é defeito demonstrado no produtor normal. O leitor percorre uma data por vez e a célula tem unicidade. Duplicata ou dia sem data exige demonstração de outro produtor para virar obra. `app/escala/services/leitor_celula.py:487-576`, `app/escala/models.py:1994`. |
+| **F3 — Autoridades paralelas** | Fila de estrutura herdada. Convergência temporal entre motor, espelho e apresentação do dia permanece trabalho próprio. `app/ponto/services/fechamento.py:917-938`, `app/ponto/services/dia_decidido.py:522-527`, `app/ponto/services/espelho.py:1128-1130,1338-1349`. |
+| **F4 — Rótulos agregados** | Fila de apresentação. D4 já rotula a linha individual e determina exatamente o mapeamento usado no retrato. Número de colaboradores com causa `afastado` [nao verificado]. `app/templates/ponto/_fech_linha.html:6-8,37`, `app/folha/retrato_folha.py:295,384`, `app/templates/ponto/fechamento.html:200`. |
+| **F5 — Reentrada na emissão** | Fila de estrutura, com RED de proteção na a4. A v6 invalida impressões inclusive sem ausência. Cobranças reabertas indevidamente [nao verificado]. Faltam impressões, chamados mortos e vivos, fato novo e emissões por dia. `app/ponto/services/cartorio.py:535-536,2077-2118`, `app/chamados/models.py:1437-1451`. |
+| **F6 — Comentário falso** | Esmeril do próprio marco. Corrigir na a4 o comentário sobre quantidade de chamadores e recálculo em exportada. `app/ponto/services/fechamento.py:1320-1323`, `app/docs/LEIS.md:161`. |
+
+## 4. H — Contrato fechado da a4
+
+**Escopo:** transportar e consumir os efeitos válidos lavrados, proteger a resposta anterior diante de efeito inválido e assegurar a mesma resposta para os consumidores de zero. Manter a correção geral pelo catálogo, inclusive DESCONTA. `CLAUDE.md:10-16,162-179`, `app/docs/BACKLOG.md:2311`.
+
+### Mudanças autorizáveis e REDs
+
+| Arquivo::função | Mudança mínima | RED pela regra |
+|---|---|---|
+| `app/ponto/services/cartorio.py::_julgar_colab_corpo` | Validar o efeito candidato à lavra v6, nos dois ramos, antes da escrita. Recusar efeito desconhecido e SUPRIME parcial pela transação existente. | Atendido ABONA com 660 previstos, 660 abonados. Inativação do tipo recusa relavra e conserva os 660 e a impressão. Parcial SUPRIME de 60 minutos sobre 660/600 recebe recusa. `cartorio.py:1295-1301,1485,1626-1634`. |
+| `app/ponto/management/commands/processar_cartorio.py::handle` | Integrar a recusa nomeada ao tratamento existente por colaborador, se necessário para propagação da recusa de efeito. | Dois colaboradores no lote. Primeiro recusado conserva suas atas. Segundo conclui normalmente. `processar_cartorio.py:68-79`. |
+| `app/ponto/services/dia_pago.py::por_dia_da_grade` | Preservar três resultados explícitos. Garantir que SUPRIME respondido com zero possa deixar evidência diária na lavratura existente, mesmo sem batida. | DESCONTA 660/600 → previsto 660, realizado 600, abono 0, prontidão 91%. SUPRIME integral 660/300 → 0/0/0, batidas de 300 na ata. SUPRIME sem batida → dia apurado zero. `dia_pago.py:318-323,425-440`. |
+| `app/relatorios/cartao_pela_celula.py::_rubricas_da_lavratura`, `folha_manda` | Consumir zero quando comprovado pela ata/grade lavrada e pelo derivador existente. Preservar `None` legítimo. | Recorte SUPRIME lavrado, 5h batidas, cadastro depois alterado para ABONA: previsto 0h, saldo +5h. Base do leitor: 11h, saldo −6h. Dia sem ata e lavra legada sem evidência conservam ausência de resposta. `cartao_pela_celula.py:158-162,337-392`. |
+| `app/folha/causas.py::_afastado` | Exigir SUPRIME sobre jornada originalmente positiva. | Folga coberta 0 → `sem_escala`. SUPRIME sobre 660 → `afastado`. Com órfã → `sem_previsao_escala`. Foto e vivo iguais. `causas.py:28-37,80-89,162-164`. |
+| `app/ponto/services/fechamento.py::recalcular_fechamento_mes` | Corrigir F6 no comentário já alterado. | Conservação dos valores e do comportamento do escritor. `fechamento.py:1320-1324`. |
+
+A evidência diária de SUPRIME pode reaproveitar os mapas já aceitos por `lavrar`, mantendo zero explícito no mapa de abono enquanto o mapa de previsto exigível exclui a data. Assim a linha diária pode existir e `dias_previstos` permanece zero. A contagem de dias efetivamente abonados usa valor positivo. `app/ponto/services/dia_pago.py:318-323,730-752`, `app/ponto/services/fechamento.py:1346-1349`.
+
+### REDs adicionais de integração
+
+| Prova | Resposta exigida |
+|---|---|
+| **B3 — Horizonte** | 09 = v1, 10 = v4, 11 e posteriores = v6. Alterar situação de entrega não muda a versão. Competência guardada conserva mensal e DiaPago. `app/ponto/services/cartorio.py:159-164,288-307`, `app/
+
+[truncado em 20000 de 25279 caracteres]
 
 ## 19/12 08:29 · sessao 6b74574b66de · ABONO-LE-O-CATALOGO · leitura · origem=Code
 
@@ -2405,161 +2599,4 @@ Outros candidatos conferidos:
 
 A exaustividade dos caminhos indiretos de todos os testes permanece [nao verificado]. [nao verificado]
 
-## 19/12 06:59 · sessao 15385f2e567e · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
-
-RESUMO: achado 2 | proximo: Code executar RED-CERTO e opus conferir DIFF | onde: app/ponto/motor_calculo_v2.py:2153
-
-**Cura f13 entregue na cópia da base `0724b5168ed281c89987cd05b0f0924925be89a4`.**
-
-### 1. O que mudou
-
-| Alteração | Local |
-|---|---|
-| Previsto resolvido na primeira valoração guardado no período e reutilizado na reapuração, preservando os contadores. | `app/ponto/motor_calculo_v2.py:264,2153-2157` |
-| Déficit da parcela creditada incorporado ao limite da HE pela função existente, uma única vez. | `app/ponto/motor_calculo_v2.py:2160-2165,2193-2199` |
-| Dobra calculada sobre todas as parcelas do dia, com o resultado individual de cada parcela paga. | `app/ponto/motor_calculo_v2.py:2131,2188-2191` |
-| Reapuração transferida para depois do consumo de todas as decisões de intervalo da composição. | `app/ponto/motor_calculo_v2.py:3096-3106` |
-| Nove testes acrescentados. | `app/ponto/tests/test_intervalo_he_parcela_f13.py:79-211` |
-
-A decisão de implementação para múltiplas parcelas pagas foi aplicar o déficit creditado à primeira parcela, em ordem cronológica, com HE a pagar cujo limite aumenta. O déficit próprio continua atribuído à sua parcela. `app/ponto/motor_calculo_v2.py:2183-2199`.
-
-### 2. Contas dos testes [nao verificado]
-
-Todos os valores abaixo estão em minutos.
-
-| Caso | Conta pela regra | Teste em f13 | [nao verificado]
-|---|---|---|
-| **a — Dia comum** | Déficit `60 − 15 = 45`. Limite `480 + 45 = 525`. HE50 paga `540 − 525 = 15`. Excedente máximo diário `550 − 525 = 25`. | Linha 79 |
-| **b — Feriado** | `550 − 45 = 505`. Retiram-se 10 do crédito e 35 do pago. HE100 paga = 505. | Linha 87 |
-| **c — Déficit próprio** | Base `615 − 15 = 600`. HE50 `600 − 525 = 75`. Na dobra, `600 − 45 = 555`. | Linha 94 |
-| **d — Pausa integral** | Déficit zero. HE50 `600 − 480 = 120`. Na dobra, parcela paga = 600. Crédito de 10 permanece fora da HE do portador. | Linha 108 |
-| **e — Previsto zero** | `360 − 60 = 300` trabalhados, HE zero e `_dias_sem_previsto = 1`. | Linha 122 |
-| **f — Juiz sem resposta** | `600 − 60 − 480 = 60` HE50. `_dias_sem_juiz = 1`, correspondente à primeira valoração. | Linha 134 |
-| **g — Ordem invertida** | Repetição de a e b com as parcelas da decisão invertidas. HE50 = 15 e HE100 = 505. | Linha 147 |
-| **h — Plantão 24h** | `1.440 − 480 = 960` excedentes, sendo 120 HE50 e 840 HE100. | Linha 167 |
-
-**Duas pagas e uma creditada.** Testemunha financeira adicional com bases 540, 540 e 10, dois vãos de 15 e déficit de 30 atribuído ao crédito.
-
-- Dia comum: primeira HE50 `540 − (480 + 30) = 30`, segunda `540 − 480 = 60`. Total de 90.
-- Dobra: `1.090 − 30 = 1.060`. Crédito absorve 10, primeira paga absorve 20 e recebe 520, segunda recebe 540.
-
-`app/ponto/tests/test_intervalo_he_parcela_f13.py:176`.
-
-Esse teste exercita a fronteira financeira com parcelas já julgadas. A borda posicional exige um único turno fechado. `app/ponto/turnos.py:621-658`.
-
-### 3. Verificação realizada
-
-Sondagem isolada das funções financeiras extraídas do código, sem Django:
-
-| Predicado | F12 | Entrega |
-|---|---:|---:|
-| HE50 de a | 60 | 15 |
-| HE100 de b | 540 | 505 |
-| HE50 com déficit próprio | 75 | 75 |
-| Contador de previsto zero | 2 | 1 |
-| Contador de juiz sem resposta | 2 | 1 |
-| HE50 total das duas pagas | 120 | 90 |
-| Dobra total das duas pagas | 1.080 | 1.060 |
-
-Referências das funções sondadas: `app/ponto/motor_calculo_v2.py:781-818,1454-1469,2031-2199`.
-
-A sondagem da borda posicional confirmou os 15 minutos de pausa e os 10 de crédito das quatro batidas originais. `app/ponto/turnos.py:658-686`. A chegada à composição aberta pela execução mensal completa dos testes a e b está **[nao verificado]**.
-
-Sintaxe Python conferida nos dois arquivos e `git diff --check` sem apontamentos. Suíte Django, RED-CERTO integral, execução dos mutantes, incidência em produção e certificação pelo Code e opus **[nao verificado]**. [nao verificado]
-
-### 4. Censo de consumidores
-
-| Consumidor | Efeito |
-|---|---|
-| Alimentação | Continua lendo os cinco campos de HE da composição. `app/ponto/calculador/alimentacao.py:728-741` |
-| DiaPago | Continua lavrando os valores dos períodos. `app/ponto/services/dia_pago.py:202-211` |
-| 12x36 | Primeira valoração pelo escritor existente. `app/ponto/motor_calculo_v2.py:3343` |
-| Plantão | Reutiliza o cálculo por par. `app/ponto/motor_calculo_v2.py:3974-3977` |
-| Partido | Conserva o limite por dia. `app/ponto/motor_calculo_v2.py:3605` |
-| Comercial | Conserva a apuração por par e por dia. `app/ponto/motor_calculo_v2.py:3721,3844` |
-| Juiz do intervalo | Conserva a atribuição do déficit ao destinatário. `app/ponto/juiz_batida.py:1061-1085` |
-
-A tolerância, os splits e a separação HE50/HE100 continuam no escritor único. `app/ponto/motor_calculo_v2.py:2165-2179`.
-
-### 5. Mutantes para RED-CERTO
-
-Os diffs abaixo aplicam-se individualmente sobre a entrega. Sintaxe dos mutantes conferida. Morte dos selos na execução Django **[nao verificado]**.
-
-**M1 — Ignorar o déficit creditado no limite.** O teste a (linha 79) deve morrer com HE50 de 60 em vez de 15. [nao verificado]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2160,5 +2160,5 @@
-             limite = self._limite_com_suprimido(_prev_dia, [periodo], e) if _prev_dia else duracao
-             if creditos and duracao - limite > (TOLERANCIA_HE_MIN_DIA if isinstance(self, Motor12x36) else 0):
--                limite_com_creditos = self._limite_com_suprimido(_prev_dia, [periodo, *creditos], e)
-+                limite_com_creditos = self._limite_com_suprimido(_prev_dia, [periodo], e)
-                 credito_aplicado = limite_com_creditos > limite
-                 limite = limite_com_creditos
-```
-
-**M2 — Ignorar o déficit creditado na dobra.** O teste b (linha 87) deve morrer com HE100 de 540 em vez de 505. [nao verificado]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2188,5 +2188,5 @@
-         dobra = self._feriado_dobra_no_dia(dia)
-         if dobra:
--            partes = sorted(pagos + creditos, key=lambda p: p.entrada)
-+            partes = pagos
-             self._escrever_dobra_do_dia(partes, reapuracao=True)
-         # Na régua por par, o déficit creditado entra uma vez, no primeiro par
-```
-
-**M3 — Contar novamente na segunda valoração.** Os testes e e f (linhas 122 e 134) devem morrer com contador 2 em vez de 1. [nao verificado]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2151,8 +2151,7 @@
-             # (limite 0) transformaria o dia inteiro em HE por falta de cadastro, que e o erro mais
-             # caro possivel para quem recebe.
--            if not reapuracao:
--                periodo._previsto_he = self._jornada_do_dia(e)
--                if not periodo._previsto_he:
--                    self._dias_sem_previsto += 1
-+            periodo._previsto_he = self._jornada_do_dia(e)
-+            if not periodo._previsto_he:
-+                self._dias_sem_previsto += 1
-             _prev_dia = periodo._previsto_he
-             # BUG-HE-INTRA-DOBRADA: o previsto do juiz e LIQUIDO; o suprimido indenizado entra no
-```
-
-**M4a — Descontar o déficit creditado em duas parcelas pagas.** O teste da linha 176 deve morrer com 30 + 30 = 60 HE50, em vez de 90. [nao verificado]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2197,5 +2197,5 @@
-             if self._escrever_he_por_par(p, base, p.efetivo_entrada, dia, reapuracao=True,
-                                         creditos=creditos_limite, dobra_reapurada=dobra and base > 0):
--                creditos_limite = ()
-+                pass
- 
-     def _intra_minima(self, quando, bruto_min=None):
-```
-
-**M4b — Descontar duas vezes o déficit próprio.** O teste c (linha 94) deve morrer com HE50 de 60, pois o limite incorporaria 60 de suprimido em vez de 45. [nao verificado]
-
-```diff
---- a/app/ponto/motor_calculo_v2.py
-+++ b/app/ponto/motor_calculo_v2.py
-@@ -2158,5 +2158,5 @@
-             # BUG-HE-INTRA-DOBRADA: o previsto do juiz e LIQUIDO; o suprimido indenizado entra no
-             # limite, senao a mesma hora sai como HE e como intra.
--            limite = self._limite_com_suprimido(_prev_dia, [periodo], e) if _prev_dia else duracao
-+            limite = self._limite_com_suprimido(_prev_dia, [periodo, periodo] if reapuracao else [periodo], e) if _prev_dia else duracao
-             if creditos and duracao - limite > (TOLERANCIA_HE_MIN_DIA if isinstance(self, Motor12x36) else 0):
-                 limite_com_creditos = self._limite_com_suprimido(_prev_dia, [periodo, *creditos], e)
-```
-
-**LEI-AKITA:** origem=app/ponto/motor_calculo_v2.py::_escrever_he_por_par, testemunha=decisão do intervalo do dia, RED=app/ponto/tests/test_intervalo_he_parcela_f13.py:79,87,122, quem-mais-le=alimentacao e dia_pago, juizes novos=0, padrao=escritor unico.
-
-_4878 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4879 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
