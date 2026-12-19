@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 14:02** · publicado em **19/12/2026 14:02** (UTC-3)
+> Ultima resposta processada: **19/12/2026 14:07** · publicado em **19/12/2026 14:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 14:07 · sessao 01dc753f6833 · ABONO-LE-O-CATALOGO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code rodar pista e conferir mutante | onde: app/ponto/tests/test_abono_a4_portas.py:423
+
+- D1 aplicada, com as asserções preservadas (`app/ponto/tests/test_abono_a4_portas.py:423-433`).
+- D2 conferida. A outra leitura já limpa a foto em `_atividade` (`app/ponto/tests/test_abono_a4_portas.py:502,575`).
+- D3 aplicada nos três `setUp`. As contagens permanecem intactas. Resultado dinâmico [nao verificado]. [nao verificado]
+
+**Prova:** os quatro arquivos passaram pelo `py_compile` em memória, com a escrita de bytecode desabilitada. `git diff --check` passou. Suíte e mutantes [nao verificado]. [nao verificado]
+
+**Mutante:** remover a chamada da linha 423 restaura a leitura da foto antiga nos quatro testes de `_corrida` (`app/ponto/tests/test_abono_a4_portas.py:454-465`). RED esperado conforme o brief, pendente de certificação.
+
+**Diff** — quatro arquivos, oito inserções.
+
+```diff
+--- a/app/ponto/tests/test_abono_a4_portas.py
++++ b/app/ponto/tests/test_abono_a4_portas.py
+@@ -421,2 +421,4 @@
+                     while freezegun_api.real_monotonic() < limite:
++                        # A transacao conserva a foto de pg_stat_activity ate o fim.
++                        cursor.execute('SELECT pg_stat_clear_snapshot()')
+                         cursor.execute(
+--- a/app/chamados/tests/test_atomicidade_portas_c3.py
++++ b/app/chamados/tests/test_atomicidade_portas_c3.py
+@@ -20,1 +20,2 @@
+ from ponto.services.justificativa import pendentes_do_vinculo
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -25,1 +26,2 @@
+     def setUp(self):
++        semear_tipos_ausencia()
+--- a/app/ferias/tests/test_atomicidade_da_porta.py
++++ b/app/ferias/tests/test_atomicidade_da_porta.py
+@@ -18,1 +18,2 @@
+ from ferias.test_hj090_um_juiz import D, HOJE, _ag, _periodo, _tem_for_update
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -22,1 +23,2 @@
+     def setUp(self):
++        semear_tipos_ausencia()
+--- a/app/ferias/tests/test_atomicidade_porta.py
++++ b/app/ferias/tests/test_atomicidade_porta.py
+@@ -13,1 +13,2 @@
+ from ferias.test_hj090_um_juiz import D, HOJE, _periodo
++from ponto.tests.semente_tipos_ausencia import semear_tipos_ausencia
+@@ -21,1 +22,2 @@
+         from django.contrib.auth.models import User
++        semear_tipos_ausencia()
+```
 
 ## 19/12 14:02 · sessao b7342cee403f · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -2930,14 +2978,4 @@ Os campos são `DateField` sem limite explícito de ano. Os escritores derivam `
 
 A porta efetivamente utilizada pelos registros anômalos em produção é [nao verificado].
 
-## 19/12 12:59 · sessao f50691766347 · - · - · origem=Ronald (tmux)
-
-O inventário completo dos RED e portões está em `app/docs/BACKLOG.md:2553`.
-
-- **Portão da DIA:** 14 pares HJ-026, col879, col988, col924, col934, col865, col516 e col727. Os cinco casos R10–R11/R29–R30/R66 e os 62 dias em 23 colaboradores também pertencem ao portão, com identificação nominal [nao verificado].
-- **Matriz RED:** as duas classes dos verificadores n1v/n1y, os 13 candidatos B, A9 e os complementos registrados. As batidas e os cadastros disponíveis foram encaminhados à consolidação com as respectivas linhas de x_1. `app/docs/RELATO.md:1357,1502`; `app/docs/BACKLOG.md:2553`.
-- **HJ-026:** testar jornada que cruza meia-noite, marcos 21:30–05:42, previsto 492, intervalo declarado 60 e teto 732 convertido em aviso, preservando a autorização de HE e a dobra de feriado devida pelo ciclo. `x_1_destinos.txt:26–48`; `app/docs/CORTES.md:749–752`.
-- **col879:** HE devida zero no dia 16/10. Os 747 minutos autorizados em 17/10 precisam ser redecididos no dia correto. `app/docs/CORTES.md:796`. A decisão de 17/10 está [nao verificado] em x_1.
-- Os insumos exatos dos contraexemplos n1v/n1y, B3 e as identidades dos nove casos B vivo originais estão [nao verificado].
-
-_5028 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5029 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
