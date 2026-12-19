@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 12:59** · publicado em **19/12/2026 12:59** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:00** · publicado em **19/12/2026 13:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:00 · sessao 29f4c573ed3e · ABONO-LE-O-CATALOGO · sonda · origem=Code
+
+RESUMO: vermelho | bloqueia 1 | proximo: corrigir a medição da v6 e encaminhar a ausência inválida ao DP | onde: sonda/anexos:446
+
+Referências à saída numeradas a partir de `sonda_leitura`, inclusive linhas em branco. O contrato anexado tem numeração própria.
+
+## 1. Competências sem TXT vigente
+
+Universo de **3.574 ausências distintas e 460 colaboradores**. Das 24.043 competências, 23.986 estão sem ausência. (sonda/anexos:26-28)
+
+Cada par abaixo representa ausências/colaboradores.
+
+| Competência | Estado | A | B | C | União | Saída |
+|---|---|---:|---:|---:|---:|---|
+| 2026-06 | Aguardando decisão | 1/1 | 0/0 | 1/1 | 1/1 | :160-174 |
+| 2026-06 | Aprovada | 0/0 | 0/0 | 0/0 | 0/0 | :160-174 |
+| 2026-06 | Rejeitada e demais | 0/0 | 0/0 | 0/0 | 0/0 | :160-174 |
+| 0026-03, 0026-10 a 12 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :34-60 |
+| 0206-07 a 08 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :62-74 |
+| 2020-11 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :76-81 |
+| 2025-07 a 12 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :83-123 |
+| 2026-01 a 05 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :125-158 |
+| 2026-07 a 08 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :176-188 |
+| 2026-10 a 12 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :190-209 |
+| 2027-01 a 2029-09 | Todos | 0/0 | 0/0 | 0/0 | 0/0 | :211-440 |
+| **Total distinto** | **Todos** | **1/1** | **0/0** | **1/1** | **1/1** | :29-32 |
+
+A mesma ausência de tipo `obito` pertence a A e C. Nenhuma ausência inválida aprovada foi encontrada nesse escopo. (sonda/anexos:160-174)
+
+## 2. Competências entregues alcançadas pela v6
+
+| Medida | Resultado |
+|---|---:|
+| Janelas entregues no universo | 7 |
+| Janelas selecionadas pelo quadro E | 0 |
+| Competências selecionadas | 0 |
+| Células efetivamente alcançadas pela v6 | [nao verificado] |
+| Colaboradores efetivamente alcançados pela v6 | [nao verificado] |
+| Acervo inválido efetivamente alcançado pela v6 | [nao verificado] |
+
+O quadro E consultou a versão **5**. Os quatro quadros de entregues ficaram com universo vazio. As 159.579 células informadas pertencem ao acervo geral. (sonda/anexos:446,454-460)
+
+A cópia declara somente versões até a v5. `versao_para` devolve a maior versão declarada aplicável à competência. O contrato prevê acrescentar a v6 com horizonte 2026-11. (app/ponto/services/cartorio.py:161-164,284-303; x_1_contrato_a8.md:46)
+
+## 3. SUPRIME ativo com flag parcial
+
+Dos 27 tipos lidos, 26 ativos, **zero tipos encontrados**. Nenhum código ou ausência vinculada a essa combinação. (sonda/anexos:442-443)
+
+## 4. Condição do pouso [nao verificado]
+
+**Liberação não demonstrada.** A condição expressa na seção 6 manda corrigir o acervo inválido alcançável pela v6 e repetir a sonda. (x_1_contrato_a8.md:338)
+
+A ausência encontrada em 2026-06 antecede o horizonte previsto da v6. A sua inclusão na lista de correção do DP está sustentada. O impedimento de liberar o pouso é a falta da medida válida das entregues alcançadas pela v6. (sonda/anexos:160-174,446; x_1_contrato_a8.md:46,334,338) [nao verificado]
+
+### Lista do DP
+
+| Tipo | Competência | Aprovadas | Aguardando decisão | Rejeitadas | Total | Colaboradores |
+|---|---|---:|---:|---:|---:|---:|
+| `obito` | 2026-06 | 0 | 1 | 0 | 1 | 1 |
+
+Fonte: son­da/anexos:160-174.
+
+O DP deve corrigir o registro pela porta `editar_ausencia_registro`. A API reconhece `obito` como código legado e o converte em `licenca_luto`. A validade desse destino no cadastro atual de produção é [nao verificado]. (app/api/views.py:1740-1743; app/ponto/services/ausencia.py:767-817)
+
+Caso o DP confirme que `obito` deve existir como tipo próprio, cabe regularizar seu cadastro pela porta `gravar_tipo_ausencia`. Sua inexistência ou inativação específica é [nao verificado]. (sonda/anexos:161-169; app/ponto/services/ausencia.py:1987-2000)
+
+## 5. Coerência da saída
+
+- 57 competências com ausência + 23.986 omitidas = 24.043. Confere. (sonda/anexos:26,34-440)
+- A distribuição anual das ausências soma 5.736. A das células soma 159.579. Confere. (sonda/anexos:5,8,14-16)
+- A soma das ausências por competência é 3.978, enquanto o total distinto é 3.574. A sobreposição entre competências permite essa diferença. (sonda/anexos:28,34-440; app/ponto/turnos.py:2922-2936)
+- A união de A e C contém uma única ausência. Confere. (sonda/anexos:29-32,160-174)
+- **Defeito de universo no quadro E:** versão consultada 5, com zero janelas selecionadas para medir a v6. (sonda/anexos:446,454)
+
+## 6. Anos anômalos
+
+| Campo | Ano 0026 | Ano 0206 | Total |
+|---|---:|---:|---:|
+| `Ausencia.data` | 3 | 1 | 4 |
+| `Ausencia.data_fim` | 3 | 1 | 4 |
+| `CelulaDia.data` | 0 | 0 | 0 |
+
+Fonte: sonda/anexos:14-16.
+
+São oito valores anômalos distribuídos entre os dois campos de ausência. O número distinto de registros na união desses campos é [nao verificado].
+
+**Portas de entrada identificadas:**
+
+- Lançamento administrativo interpreta a data com `fromisoformat` e chama `criar_ausencia`. (app/ponto/views.py:2610,2637)
+- PWA e API aceitam datas pelo mesmo formato. (app/ponto/views.py:2748-2772; app/api/views.py:1768-1792)
+- Edição administrativa aceita a data e encaminha ao escritor. (app/ponto/views.py:3032-3053)
+
+Os campos são `DateField` sem limite explícito de ano. Os escritores derivam `data_fim` e persistem as datas sem guarda de ano razoável. (app/ponto/models.py:755-759,903-917; app/ponto/services/ausencia.py:245-257,676,706,783-817)
+
+A porta efetivamente utilizada pelos registros anômalos em produção é [nao verificado].
 
 ## 19/12 12:59 · sessao f50691766347 · - · - · origem=Ronald (tmux)
 
@@ -1705,17 +1801,4 @@ O cadastro legado ativo precisa ser saneado antes de liberar a relavra ou ter a 
 
 Censo completo das chamadas consultadas e dos escritores operacionais encaminhado ao agente principal.
 
-## 19/12 11:54 · sessao 899b4327ec82 · - · - · origem=Ronald (tmux)
-
-D4 fechado por leitura estática.
-
-- Preservar a prova existente sobre todas as linhas diárias, exigindo ata SUPRIME, pelo derivador único. `app/ponto/services/dia_pago.py:459-479`.
-- Nas datas sem linha, consultar `_fora(colab)(data, ata).fora_vinculo`. Se dentro do vínculo, selecionar `esc = vinculo_do_dia(colab.pk, data, escalas, celulas=celulas)` e exigir `esc.eh_dia_trabalho(data, celulas=celulas, folgas=folgas, feriados=feriados) is False`. `app/escala/services/leitor_celula.py:38-65`, `app/escala/alimentacao.py:240-298`, `app/escala/models.py:1216-1244`.
-- Folga conhecida ou exclusão comprovada contribui para provar zero. Trabalho, fase desconhecida, escala ausente ou geradora inválida conservam a projeção `None`. Apenas a prova integral permite publicar `0.0`. `app/relatorios/cartao_pela_celula.py:162-167,194-204`.
-- Reutilizar `feriados_do_colab` para alimentação completa, evitando consultas por data. `app/core/feriados.py:135-167`.
-
-RED pela porta real `_coletar_dados_espelho(..., origem=ORIGEM_RESCISAO)`, verificando também `espelho_do_colab(...)['totais_da_folha']['horas_previstas']`. Plantão ausente da lavratura com 660 minutos mantém resumo de 11 horas. Fase desconhecida e célula `trabalha=None` mantêm projeção `None`. Folga conhecida permite zero. SUPRIME lavrado com 240 minutos trabalhados produz previsto 0, trabalhadas 4 e saldo +4 horas. `app/relatorios/pdf_espelho.py:240-247`, `app/ponto/services/espelho.py:1337-1372,1393`, `app/relatorios/tests/test_lavratura_parcial.py:140-237`.
-
-Censo e referências adicionais enviados ao agente principal. Execução e ocorrência desses cenários em produção [nao verificado].
-
-_5009 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5010 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
