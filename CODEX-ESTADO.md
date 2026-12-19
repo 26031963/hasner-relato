@@ -1,7 +1,111 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 01:02** · publicado em **19/12/2026 01:03** (UTC-3)
+> Ultima resposta processada: **19/12/2026 01:08** · publicado em **19/12/2026 01:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 01:08 · sessao 0909d12fd46b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code certificar RED e mutante, Opus verificar diff | onde: app/core/tests/test_medida_turno_do_par.py:131
+
+## Diff por arquivo
+
+| Arquivo | Alterações | Diff |
+|---|---|---:|
+| `app/ponto/tests/test_e4b_c5_sem_banco.py:118` | Testemunhas carregadas da fonte real, preservando batidas, filtros temporais e `Exists` correlacionado. | +36 −6 |
+| `app/ponto/tests/test_os6_lastro_sem_banco.py:101` | Reutilização dos dublês corrigidos, preservando a batida PK 17 e isolando o leitor de célula. | +11 −8 |
+| `app/core/tests/test_medida_turno_do_par.py:131` | Derivações 49 → 47. B1 46 → 44. | +2 −2 |
+
+A comparação por AST confirmou os mesmos métodos de teste e as mesmas 373 asserções. O diff contém exclusivamente os três arquivos autorizados. [nao verificado]
+
+## Medida da catraca
+
+Medida pela função real `app/core/medida_turno_do_par.py:447`.
+
+| Indicador | Antes de F7 (`b5fbbeb1e`) | Base recebida | Após a cura |
+|---|---:|---:|---:|
+| Pareadores | 9 | 9 | 9 |
+| Derivações de dia | 49 | 47 | 47 |
+| A1 | 6 | 6 | 6 |
+| A2 | 15 | 15 | 15 |
+| B1 | 46 | 44 | 44 |
+| B2 | 167 | 165 | 165 |
+
+As duas derivações retiradas por F7 foram:
+
+- `_dia_do_contexto_fraco` — hunk `@@ -138,42 +137,41 @@` de x_2. O carimbo passa pelo juiz do turno. `app/chamados/juizes.py:174`.
+- `_plantio_na_hora_do_slot` — hunk `@@ -276,15 +265,21 @@` de x_2. A âncora passa a ser o dia declarado. `app/chamados/juizes.py:269`.
+
+Zero identidades novas ou renomeadas nessa baixa. A composição medida contém 54 funções. Os registros de identidades, ocorrências e classificação já correspondiam à medida. `app/core/tests/test_medida_turno_do_par.py:133`, `:191`, `:249`, `:306`.
+
+## Ensaios locais
+
+**172 testes passaram**, em Python sem Django, com bytecode desabilitado. [nao verificado]
+
+- 43 testes da catraca. `app/core/tests/test_medida_turno_do_par.py:473`.
+- 65 testes dos dois módulos corrigidos e do selo consumidor. `app/ponto/tests/test_e4b_c5_sem_banco.py:153`, `app/ponto/tests/test_os6_lastro_sem_banco.py:23`, `app/chamados/tests/test_e3_c8c_sem_banco.py:153`.
+- 64 testes adicionais identificados na varredura abaixo. [nao verificado]
+
+O RED fornecido em x_1 foi reproduzido retirando `batidas_apuraveis` dos dublês em memória. Três testes representativos voltaram a produzir o `ImportError`. Restaurar o registro 49 também reproduziu a falha `47 not greater than or equal to 49`. `app/ponto/management/commands/supra_juiz.py:73`, `app/core/tests/test_medida_turno_do_par.py:485`.
+
+## Demais testes encontrados [nao verificado]
+
+Todos estes já dispunham da autoridade necessária. Os 64 ensaios adicionais passaram.
+
+- `app/ponto/tests/test_dia_batida_leitores_c10.py:251`.
+- `app/api/tests/test_dia_batida_c1.py:121`.
+- `app/ponto/tests/test_dedup_retratada_c1.py:130`.
+- `app/ponto/tests/test_dedup_retratada_c2.py:73`.
+- `app/ponto/tests/test_dedup_retratada_c3.py:64`.
+- `app/ponto/tests/test_dedup_retratada_c4.py:42`.
+- `app/ponto/tests/test_dia_batida_leitores_c4.py:65`.
+- `app/chamados/tests/test_cef_c2_sem_banco.py:65`.
+
+## Mutante de produção
+
+Consulta crua nos dois pontos de leitura do `supra_juiz`. Patch conferido com `git apply --check` e exercitado exclusivamente em memória.
+
+```diff
+diff --git a/app/ponto/management/commands/supra_juiz.py b/app/ponto/management/commands/supra_juiz.py
+--- a/app/ponto/management/commands/supra_juiz.py
++++ b/app/ponto/management/commands/supra_juiz.py
+@@ -67,10 +67,11 @@
+     def handle(self, *args, **o):
+         from django.db.models import Exists, OuterRef
+         from colaboradores.models import Colaborador
++        from ponto.models import Batida
+         from chamados.models import ChamadoColaborador
+         from chamados.juizes import dia_do_fato, fio_vivo
+         from escala.services.leitor_celula import grade_da_celula
+-        from ponto.turnos import ausencia_cobre, batidas_apuraveis, dia_das_batidas, janela_com_pad
++        from ponto.turnos import ausencia_cobre, dia_das_batidas, janela_com_pad
+         from ponto.supra_juiz import COBRANCA_ORFA_REGENERACAO as motivo_cobranca_orfa
+         from ponto.supra_juiz import classificar_dia
+         from django.utils import timezone as _tz
+@@ -104,7 +105,7 @@
+         fim_pad = _tz.make_aware(dt.datetime.combine(pad_fim + dt.timedelta(days=1), dt.time.min))
+         # A janela do mapa anterior exigia ao menos uma marca física no pad.
+         # Conserva esse universo antes de pedir o mapa histórico completo.
+-        marcas_na_janela = batidas_apuraveis(None).filter(
++        marcas_na_janela = Batida.objects.filter(
+             colaborador_id=OuterRef('pk'), timestamp__gte=inicio_pad, timestamp__lt=fim_pad)
+         for c in Colaborador.objects.filter(empresa_id=o['empresa'], situacao='ativo').filter(Exists(marcas_na_janela)):
+             dias_por_batida = dia_das_batidas(c, None, None)
+@@ -124,7 +125,7 @@
+             g = grade_da_celula(c, ini, fim)
+             # adesao = 1a batida do colab no sistema (fato, nao cadastro):
+             # antes disso o furo e gate por construcao (cutover/admissao).
+-            _p = batidas_apuraveis(c).order_by('timestamp', 'pk').first()
++            _p = Batida.objects.filter(colaborador=c).order_by('timestamp', 'pk').first()
+             adesao = dias_por_batida.get(_p.pk) if _p else None
+             # T6.1: o leitor nao tem regua-uniao do periodo; os marcos sao do
+             # DIA (dna da celula). Passar a uniao aqui era o que fabricava
+```
+
+**Morte do mutante [nao verificado].** Os 13 ensaios sem banco exercitados sobreviveram. O teste candidato é `test_RED_R4_supra_primeira_retratada`, que exige o piso da primeira batida viva. `app/ponto/tests/test_pisos_adesao_f5.py:155`. Sua execução depende de Django e banco.
+
+**LEI-AKITA** — origem `app/ponto/turnos.py:2992`, testemunha `app/ponto/tests/test_e4b_c5_sem_banco.py:118`, juízes novos = 0, padrão juiz único.
+
+Certificação pendente pelo Code e pelo Opus verificador.
 
 ## 19/12 01:02 · sessao faefeb81014a · BO-ROTULO-TERCEIRO-VOCABULARIO · verificador · origem=Code
 
@@ -2438,54 +2542,4 @@ Execução, entrega efetiva ao DP e certificação financeira integral dos 10.01
 
 perguntas de lei: 0
 
-## 19/12 00:24 · sessao c61598e1008b · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: conferir o ! do escritor do credito na proxima fatia; liberar o nucleo atual | onde: app/ponto/motor_calculo_v2.py:2909
-
-### A. Conferência do aval
-
-- **365 dias:** 86+103+176. Projeção completa em 338; pendentes 27. Confere. (`x_1_custo.txt:28-29,80-81,132-133`, conforme x_3).
-- **2.853 dias:** 971+1.026+856. Confere. A diferença entre distribuições soma 103.041,6 minutos de adicional noturno exportável. (`x_1_custo.txt:241,411,572`, conforme x_3).
-- ESPELHO-ONLINE-0312-1810 está na linha 699 da cópia e na 709 do vivo fornecido. O literal coincide. A divergência de endereço não muda a decisão. (`app/docs/CORTES.md:699`; `x_2_registros.md:2-3`).
-- O corte determina o efeito do recálculo e seu encaminhamento ao DP. A escolha B vem do próprio x_1. (`app/docs/CORTES.md:699`; `x_1_aval.txt:2`).
-- RELATO:3-4 vivo, laudo original no caminho citado, hash efetivo, dados brutos e exportada intocada [nao verificado]. A ausência dessas provas não invalida as escolhas, mas impede certificar a entrega.
-
-### B. Ordem de execução
-
-Cabe concluir o oráculo agora e aplicar as duas respostas na volta seguinte. A esteira pode avançar pelos itens independentes. (`CLAUDE.md:193-203`; `x_2_registros.md:6`; `x_4_brief_do_construtor.md:6-19`).
-
-Retirar o teste de execução única da L-084, preservando o teste de decisão financeira única, respeita o escopo demonstrado. (`CLAUDE.md:31-32`; `app/ponto/tests/test_intervalo_nucleo_motor_f2.py:323-339`).
-
-### C. Lei e impedimento
-
-- **R3:** somente pares fechados, crédito rotulado, nenhuma saída presumida nem duplicação de pagamento. (`app/docs/PROMPTS.md:1356-1358`).
-- **L-031/L-032:** desconto cadastral incidente; déficit batido a menor indenizado exatamente, independentemente da flag; flag fundamentada para não batido. (`app/docs/LEIS.md:79-82`).
-- **L-097:** cauda integra trabalhado e noturno, preservada a classificação da HE. (`app/docs/LEIS.md:117`).
-- **L-099:** os 27 pendentes precisam de dono e destino administrativo. (`app/docs/LEIS.md:124`).
-
-**Impedimento da resposta 1:** o contexto financeiro é limpo após calcular o par (`app/ponto/motor_calculo_v2.py:2800-2814`). O crédito posterior chama `calcular_periodo` novamente e aproveita trabalhado, fora da janela e base HE, descartando déficit e noturno daquele cálculo (`app/ponto/motor_calculo_v2.py:2909-2929`). Alterar somente o juiz não basta.
-
-A autorização desse trecho adicional para recompor as rubricas do crédito precisa ser demonstrada na próxima fatia. O corte vigente delimita a decisão da pausa e o brief atual exclui crédito aberto. (`app/docs/CORTES.md:767`; `app/docs/PROMPTS.md:3700`; `x_4_brief_do_construtor.md:10-11`). Isso muda o resultado da conferência integral, sem impedir o núcleo atual.
-
-### D. Pronto e REDs mínimos
-
-REDs sintéticos pela regra, em minutos, com B1 elegível quando indicado. Execução [nao verificado].
-
-| Resposta | Cadastro e batidas | Esperado |
-|---|---|---|
-| 1 | 07–19, pausa fixa 12–13; E07 S14 E15; juiz confirma parcela fechada 07–14, B1 | T360, I0, aberto preservado. L-032, R3. |
-| 1 | 07–19, devido 60; E07 S12 E12:20 S15 E16; juiz confirma parte fechada e gozo de 20 | T460, I40 uma única vez. L-031, R3. |
-| 1 | 07–19; somente E07 | T0, aberto. R3. |
-| 2 | 19–07, duração 60; E19 S07 | T660, base660, noturno de relógio420, I0. |
-| 2 | Mesmo cadastro; E19 S08, janela ligada, HE sem autorização | T720, base660, cauda60 pendente, noturno de relógio420, I0. |
-| 2 | 22–05, duração 60; E22 S05 | T360, noturno de relógio360, I0. |
-
-Fundamento dos valores: `app/docs/LEIS.md:79-86,117`; `app/docs/PROMPTS.md:1356-1358`; `x_1_aval.txt:2-3`. Noturno sem prorrogação.
-
-Acrescentar a guarda do conflito col749, sem crédito duplo; composição segura desse caso [nao verificado]. (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:221-232`).
-
-O pronto é verificável pela bateria L-114, sete casos c71, mapa com zero derivações próprias da pausa, identidade motor/oráculo, DIFF 10/11/12 por rubrica e dono, inteira e opus final. (`app/docs/LEIS.md:159`; `app/docs/CORTES.md:767`; `app/docs/PROMPTS.md:3700`). Resultado dessas provas [nao verificado].
-
-**perguntas de lei: 0** — as escolhas financeiras foram respondidas. Resta delimitar a autorização técnica do escritor do crédito. (`x_1_aval.txt:2-3`; `CLAUDE.md:31-32,199-203`).
-
-_4651 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4652 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
