@@ -1,7 +1,178 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 07:11** · publicado em **19/12/2026 07:11** (UTC-3)
+> Ultima resposta processada: **19/12/2026 07:13** · publicado em **19/12/2026 07:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 07:13 · sessao aaf4734b018d · APP-MENSAGENS-MSG-0 · leitura · origem=Code
+
+RESUMO: achado | decisao C | proximo: corrigir as fixtures por cenario e isolar a emissao interna do cartorio nos testes do C2 | onde: app/chamados/reconciliador.py:1203-1209
+
+## 1. Os nove testes vermelhos [nao verificado]
+
+O veto efetivamente aplicável aos nove casos é o da **interseção dos protestos cobráveis**, em `app/chamados/reconciliador.py:1083-1087`.
+
+O conjunto aceito contém `FURO_PARCIAL`, `FURO_SEM_COBRANCA` e `FURO_COM_COBRANCA_MORTA`. `app/ponto/services/furos_sem_cobranca.py:35`.
+
+A tabela individualiza as conclusões por leitura das fixtures. A sonda x_5 confirma os vereditos, embora suas impressões não identifiquem nominalmente cada teste. [nao verificado]
+
+| Teste | Veto após a lavra e diagnóstico | Com adesão | [nao verificado]
+|---|---|---|
+| `test_MORDE_furo_sem_cobranca_emite` | `nunca_bateu`, protestos vazios. Colaborador criado sem batidas e célula artificialmente cobrável. Fixture incoerente. `app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:24-52,70-74` | Verde |
+| `test_MORDE_falha_da_trilha_do_nascimento_preserva_emissao_e_reate` | `nunca_bateu`. A fixture comum não sustenta a cobrança necessária para testar a falha do log de nascimento. `app/chamados/tests/test_emissao_reata_orfa.py:24-49,271-301` | Vermelho |
+| `test_MORDE_falha_da_trilha_do_reate_preserva_emissao_e_reate` | `nunca_bateu`. A emissão esperada pelo teste de falha do segundo evento fica vetada. `app/chamados/tests/test_emissao_reata_orfa.py:24-49,271-291,303-308` | Verde |
+| `test_MORDE_repetir_o_fato_nao_acrescenta_trilha_de_nascimento_ou_reate` | `nunca_bateu`. A primeira emissão, necessária para testar idempotência, parte de fixture incoerente. `app/chamados/tests/test_emissao_reata_orfa.py:24-49,257-269` | Vermelho |
+| `test_MORDE_trilha_de_falha_do_reate_apos_rollback` | `nunca_bateu`. O reate real retorna falso antes de existir o destino que o teste pretende desfazer. `app/chamados/tests/test_emissao_reata_orfa.py:230-255` | Verde |
+| `test_orfao_nasce_com_o_chamado_do_dia` | `nunca_bateu`. A pergunta criada artificialmente encontra uma célula que a lavra transforma em dívida de adesão. `app/chamados/tests/test_emissao_reata_orfa.py:24-49,79-91` | Verde |
+| `test_saida_sem_entrada_tambem` | `nunca_bateu`. A fixture também carece da própria saída que dá sentido ao motivo. `app/chamados/tests/test_emissao_reata_orfa.py:24-49,93-95` | Verde |
+| `test_premissa_morta_SEM_o_juiz_de_acordo_nao_carimba_reemite` | `nunca_bateu`. O juiz inicialmente considera viva a pergunta sobre a foto artificial, mas a lavra corrige o dia sem adesão. `app/chamados/tests/test_orfa_sem_candidato.py:24-55,57-85` | Vermelho |
+| `test_premissa_viva_reemite_e_reata` | **`FURO_PRE_ADOCAO`.** Existe uma entrada, porém seu timestamp é `now()-20h`, posterior ao dia cobrado, definido como `now()-5d`. O `TurnoMaterializado` declara artificialmente outro dia. Fixture temporalmente incoerente. `app/chamados/tests/test_orfa_sem_candidato.py:37,87-109` | Vermelho |
+
+Resultados dos dois braços conforme `x_5_medida.txt:13-23,36-42`, anexo fornecido.
+
+Nos oito primeiros testes, o cartório encontra zero batidas não retratadas e lavra `nunca_bateu` com `codigos=[]`. O CVC também vetaria esse veredito, mas a interseção vazia retorna primeiro. `app/ponto/services/cartorio.py:1417-1425,1513-1522`, `app/ponto/marcos.py:166,208-209`, `app/chamados/reconciliador.py:1083-1115`.
+
+No nono, a primeira batida posterior ao dia determina pré-adoção. Esse protesto está expressamente fora da cobrança do colaborador. `app/ponto/supra_juiz.py:31-51,314,385-388`.
+
+**Nenhum dos nove demonstra, como está montado, supressão de cobrança diária devida pela lei vigente.** `app/ponto/services/cartorio.py:1420-1425`, `app/ponto/supra_juiz.py:385-388`.
+
+## 2. O braço com adesão
+
+**Não.** Dos nove vermelhos, cinco ficam verdes, quatro permanecem vermelhos e surge um erro em `test_MORDE_chamado_do_dia_ja_existe_nao_duplica`. `x_5_medida.txt:36-42`.
+
+Há uma mudança relevante no caminho exercitado:
+
+1. Com adesão, o cartório pode emitir seu próprio chamado durante a lavra. `app/ponto/services/cartorio.py:2080-2112`.
+2. Pode produzir perguntas adicionais e reler a célula como `cobrado`. `app/ponto/services/cartorio.py:1174-1208`.
+3. O C2 encontra o chamado já vivo e segue pela costura. `app/chamados/reconciliador.py:1203-1209`.
+
+Isso explica a importância das fotografias `('cobrado', [])` do braço com adesão (`x_5_medida.txt:25-35`). A origem individual dos chamados dessa sonda permanece [nao verificado].
+
+### O que precisa ser preservado
+
+| Cenário | Condição que a cura precisa conservar |
+|---|---|
+| Premissa morta | Núcleo sem turno aberto, pergunta viva pelo juiz, nenhum carimbo e chamado originado pelo C2. `app/chamados/tests/test_orfa_sem_candidato.py:69-85` |
+| Premissa viva | Entrada e turno aberto correspondentes ao dia da pergunta, destino do C2 e mesma data. `app/chamados/tests/test_orfa_sem_candidato.py:91-109` |
+| Falha de trilha | Exatamente a tentativa de auditoria referente à pergunta testada. `app/chamados/tests/test_emissao_reata_orfa.py:275-308` |
+| Idempotência | Uma única pergunta na disputa e trilha idêntica após repetição. `app/chamados/tests/test_emissao_reata_orfa.py:257-269` |
+| Chamado preexistente | Reutilização do chamado original, contagem unitária e trilha correspondente. `app/chamados/tests/test_emissao_reata_orfa.py:123-135` |
+
+Os dois testes de premissa exigem `contexto_json.origem == 'reconciliador_c2'`. O emissor interno do cartório cria contexto sem essa origem. `app/chamados/tests/test_orfa_sem_candidato.py:84-85,108`, `app/ponto/management/commands/detectar_ausencias.py:705-723`.
+
+A emissão interna também pode gerar perguntas adicionais, afetando a cardinalidade exigida nos testes de trilha. `app/ponto/management/commands/detectar_ausencias.py:808-822`, `app/chamados/tests/test_emissao_reata_orfa.py:264,291`.
+
+O erro novo no teste do chamado preexistente pode decorrer da lavra disparada pela abertura de `ch0`. A exceção específica está [nao verificado]. `app/chamados/tests/test_emissao_reata_orfa.py:123-129`, `app/chamados/signals.py:203-241`.
+
+Os quatro asserts que falharam após a adesão também estão [nao verificado], pois x_5 não traz seus tracebacks.
+
+## 3. Produção e lei viva
+
+**A existência de colaborador real nas condições perguntadas, com diferença de emissão entre main e c12, está [nao verificado].**
+
+Os escritores esclarecem a possibilidade estrutural:
+
+| Caminho escritor | Condição |
+|---|---|
+| Anomalia `orfao_14h` | O detector procura uma entrada pendente no universo de batidas. `app/ponto/utils_turno_orfao.py:20-47`, `app/chamados/detector_anomalias.py:29-53` |
+| Anomalia `saida_sem_entrada` | A batida é registrada antes da geração da disputa. A primeira saída válida já constitui adesão. `app/ponto/services/triagem_batida.py:713-757`, `app/api/views.py:657-673,734-759` |
+| Fábrica da célula | Pode gerar perguntas a partir de marcos previstos sem batidas, mas possui guarda expressa para `nunca_bateu`. `app/chamados/services/fabrica_da_celula.py:52-74,87-106,160-186` |
+| Declaração e repasse de chamados | Criam perguntas fornecendo um chamado de destino. `app/chamados/services/declaracao_texto.py:400-404,705-710`, `app/chamados/services/disputa_emissao.py:1323-1340,1374-1413` |
+
+Há uma ressalva. Os motivos `orfao_14h` e `saida_sem_entrada` pertencem à família MARCO, cuja porta admite pergunta sem `batida_origem`. Isso permite estruturalmente pergunta legada ou derivada de uma célula desatualizada. Sua incidência real está [nao verificado]. `app/chamados/catalogo/motivos.py:34-35`, `app/chamados/models.py:3521-3537,4405-4420`.
+
+### Lei aplicável
+
+- **Corte c3-adesao, 11/09:** quem nunca bateu ou cessou não recebe cobrança diária. Há chamado agregado e pauta da supervisão. `app/docs/TICKETS.md:357`.
+- **Dívida de adesão:** o cartório registra o dia trabalhável de quem nunca bateu e encerra o ramo sem emitir. `app/ponto/services/cartorio.py:1420-1425,1513-1522,1541-1546`.
+- **Pré-adoção:** `FURO_PRE_ADOCAO` pertence ao conjunto de protestos declaradamente não cobráveis do colaborador. `app/ponto/supra_juiz.py:31-51`.
+- **L-061 e L-099:** o consumidor lê a lâmpada vigente e conserva coerência entre consumidores. `app/docs/LEIS.md:97,124`.
+
+Uma primeira batida órfã pertencente ao próprio turno pode gerar `FURO_PARCIAL` quando existe marco faltante exigível. `app/ponto/supra_juiz.py:482-501`.
+
+Portanto, a manutenção do veto pós-lavra é coerente com a lei. `app/chamados/reconciliador.py:1083-1087,1194-1208`.
+
+## 4. Outro teste com fixture incoerente [nao verificado]
+
+**Sim.** `C2ReemiteORestoTest.test_RED_parcial_com_periodo_o_resto_e_reemitido`, em `app/ponto/tests/test_cobparc_v4_procedentes.py:234-241`.
+
+A sequência explica como ele pode passar:
+
+1. Cria colaborador com vínculo e sem batidas. `app/ponto/tests/test_cobparc_v4_procedentes.py:198-209`.
+2. A ausência provoca lavra real pelo signal. `app/ponto/signals.py:179-183`.
+3. A fixture sobrescreve veredito, protestos e carimbo, preservando a ata. `app/ponto/tests/test_cobparc_v4_procedentes.py:216-226`.
+4. Com lâmpadas presentes, `_ctx_c2` dispensa nova lavra e, consequentemente, a revalidação posterior à tentativa. `app/chamados/reconciliador.py:884-902,1194-1208`.
+
+O teste espera uma emissão sobre essa foto artificial. `app/ponto/tests/test_cobparc_v4_procedentes.py:234-241`.
+
+A confirmação por execução isolada e a exaustividade dos caminhos indiretos da suíte estão [nao verificado]. [nao verificado]
+
+Outro controle merece atenção. `test_o_cron_nao_tem_mais_o_que_fazer` verifica zero reates posteriores mesmo quando a emissão inicial falha. `app/chamados/tests/test_emissao_reata_orfa.py:97-101`.
+
+## 5. Decisão para a c13 — C
+
+A c13 precisa corrigir os cenários de teste e demonstrar que o escritor exercitado continua sendo o pretendido. A adesão global de x_2 mostrou-se insuficiente. `x_5_medida.txt:36-42`. [nao verificado]
+
+Existe um precedente na própria c12 para conservar a lavra real, controlando as emissões laterais do cartório. `app/ponto/tests/test_cobparc7_instante_do_ato.py:148-155`.
+
+### Arquivos propostos
+
+| Arquivo | Alteração |
+|---|---|
+| `app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:70-74` | Adesão anterior no cenário positivo e testemunha de nascimento pelo C2. |
+| `app/chamados/tests/test_emissao_reata_orfa.py:24-49,79-101,123-149,230-308` | Adesão nos cenários positivos, controle dos escritores laterais e preservação das cardinalidades da trilha. |
+| `app/chamados/tests/test_orfa_sem_candidato.py:37,57-109` | Adesão anterior e alinhamento temporal da entrada aberta no teste de premissa viva. |
+| `app/ponto/tests/test_cobparc_v4_procedentes.py:198-241` | Adesão anterior, lavra coerente da parcial e testemunha de emissão pelo reconciliador. |
+
+### Fixture proposta para os cenários positivos
+
+O par de batidas de x_2 serve como base, aplicado ao colaborador e dia de cada cenário (`cls.colab/cls.DIA` ou `self.colab/self.data`). A execução dessa proposta está [nao verificado].
+
+```python
+Batida.objects.bulk_create([
+    Batida(
+        colaborador=colab,
+        tipo=tipo,
+        aprovada=True,
+        timestamp=timezone.make_aware(
+            datetime.datetime.combine(
+                dia - datetime.timedelta(days=1),
+                datetime.time(hora),
+            )
+        ),
+    )
+    for tipo, hora in (('E', 8), ('S', 17))
+])
+```
+
+Nos testes específicos do C2, controlar os escritores laterais conforme o padrão existente em `app/ponto/tests/test_cobparc7_instante_do_ato.py:148-155`.
+
+```python
+mock.patch.object(
+    Command, '_abrir_chamado', return_value='VETO_TESTE'
+)
+mock.patch.object(
+    fabrica_da_celula, 'perguntar', return_value=0
+)
+```
+
+O retorno textual é contado pelo cartório como veto de emissão. `app/ponto/services/cartorio.py:2359-2368`.
+
+No teste de premissa viva, alinhar o timestamp da entrada à data do `TurnoMaterializado`. `app/chamados/tests/test_orfa_sem_candidato.py:91-97`. Exigir testemunha de turno aberto pelo leitor real. `app/chamados/reconciliador.py:84-116,160-170`.
+
+Preservar especificamente os controles de pré-adoção, cuja premissa temporal seria alterada pela adesão global. `app/chamados/tests/test_c2_le_o_protesto_que_cobra.py:54-58`, `app/chamados/tests/test_emissao_reata_orfa.py:137-149`.
+
+### Prova exigida na volta
+
+- Diff conservando integralmente as asserções originais de emissão, origem, idempotência, trilha e rollback citadas acima.
+- Testemunhas adicionais de adesão, premissa do núcleo, zero chamado anterior quando devido e destino vivo originado pelo C2.
+- Tracebacks completos para qualquer falha residual.
+- Suíte integral verde e tetos de **224 e 32** preservados. `app/ponto/tests/test_selo_chokepoint_escrita.py:291,296`.
+
+A proposta altera exclusivamente testes, portanto seu delta estático nas consultas do produto é zero. A medição efetiva dos tetos e o resultado da c13 estão [nao verificado]. [nao verificado]
+
+O hash da cópia também não pôde ser conferido por Git, pois o diretório fornecido não contém metadados de repositório. [nao verificado]
+
+Nenhum arquivo foi criado, editado ou apagado. Nenhum teste foi executado. [nao verificado]
 
 ## 19/12 07:11 · sessao 30c697b2e9f8 · - · - · origem=Ronald (tmux)
 
@@ -2141,17 +2312,4 @@ A célula chamado já está verde pelo aval de 07/12 que levantou a condição L
 
 LASTRO está materializada no mapa explícito de faixas e na recusa `TipoSemFaixa` (`app/ponto/precedencia.py:48-84`, `:96-109`), com teste da tabela completa e da recusa (`app/ponto/tests/test_faixa_sem_default.py:24-45`). Pouso de 19/12 06:36 e execução da suite desse hash [nao verificado]. O workspace não contém metadados Git acessíveis [nao verificado por arquivo:linha].
 
-## 19/12 06:40 · sessao 379e50cee9bd · - · - · origem=Ronald (tmux)
-
-- `recalcular_fechamento_mes(mes, ano, empresa_id=..., colaborador_ids=[cid], somente_leitura=True, lavrar_dias_pagos=False, calcular_devido=True, retornar_objeto=True, propagar_falha=True, agora=...)` executa a apuração real sem gravar. `app/ponto/services/fechamento.py:648-653,746-753,991-998,1383-1389`.
-- Os 26 campos numéricos encontram-se em `CAMPOS`, importável de `ponto.management.commands.aplicar_09_corte_b`. `app/ponto/management/commands/aplicar_09_corte_b.py:71-78`, `app/ponto/services/fechamento.py:2171-2175`.
-- O observador deve chamar a implementação original de `apurar_por_fatia`, capturando `resultado`, `dias_cobertos` e `periodos_do_resultado(resultado)`. A data é `resultado.dia_da_jornada[id(periodo)]`. `app/ponto/services/fechamento.py:167-169,411-444`, `app/ponto/calculador/nucleo.py:367-405`, `app/ponto/motor_calculo_v2.py:289-313`.
-- O universo da folha é menor que o universo potencial de batidas apuráveis. IDs explícitos apenas restringem a seleção. Ausências de linha devem ser contabilizadas como fora do universo da folha ou falha, conforme o caso. `app/ponto/services/fechamento.py:551-568,728-733,749-753`.
-- `calcular_devido=True` deriva inclusive competências guardadas. `False` lê os mensais gravados nas guardadas e omite aqueles sem registro. Convém medir os dois retratos. `app/ponto/services/fechamento.py:792-810`.
-- A grade canônica é `folha.export.grade_do_fechamento(fech)`, e `ponto.services.dia_pago.por_dia_da_grade(grade)` retorna os mapas de abono, previsto e realizado. `app/folha/export.py:329-339`, `app/ponto/services/dia_pago.py:399-435`.
-- Eventos financeiros podem ser observados também por `folha.export.eventos_do_fechamento_da_competencia(fech)`. A função fornece eventos-horas, e faltas têm portas próprias. Valor efetivamente pago em moeda [nao verificado]. `app/folha/export.py:125,169,184,388-397,419-477`.
-- Parte do cálculo ocorre antes do `try` individual e existe tratamento de falha de grade que produz campos `None`. Recomenda-se isolamento por savepoint e colaborador, ou lote limitado seguido de recuperação individual. `app/ponto/services/fechamento.py:991,1099,1360-1372,1573-1581`.
-
-Execução na sombra e correspondência dos imports na MAIN [nao verificado].
-
-_4862 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4863 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
