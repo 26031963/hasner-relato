@@ -1,7 +1,170 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **18/12/2026 23:22** · publicado em **18/12/2026 23:23** (UTC-3)
+> Ultima resposta processada: **18/12/2026 23:24** · publicado em **18/12/2026 23:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 18/12 23:24 · sessao c79ded248ce7 · - · - · origem=Ronald (tmux)
+
+**Conclusão do desenho.** A classe já recorta escalas que cruzam meia-noite. Col879 pertence à classe, portanto manter o filtro atual de `turno_cruza_meia_noite` deixa passar seu par de 1.287 min, contra teto 780 e envelope 1.560. (`app/ponto/turnos.py:1439-1463`, `app/escala/servico_jornada.py:104-111`, x_3_2, `/dias_que_mudam`).
+
+| Alternativa | Julgamento |
+|---|---|
+| Recortar novamente a classe | Só seria admissível com atributo causal demonstrado e compatível com o aval 1320. Antecedência, duração arbitrária e ocupação da véspera podem excluir outros pares. Alcance [nao verificado]. |
+| Veto por decisão gravada em outro dia | Distinguiria o col879 dos demais 18 no raspado. Em execução, o dia financeiro nasce após o pareamento no motor. Copiar a herança de seis horas viola QUATRO-B. Consultar o motor nesse ponto produz dependência circular. (`app/ponto/motor_calculo_v2.py:501-555,578,2663-2693`, `app/ponto/turnos.py:1178-1204`) |
+| Retirar materialização dos pendentes | Preserva a separação da main, mas perde todos os 19 fechamentos recuperados, inclusive os 11 casos de origem. Mantém C9 separado pelo escritor existente. (`app/ponto/turnos.py:1518-1542`, `app/ponto/tests/test_teto_vira_aviso.py:22-75`) |
+
+**Minutos.** Se o veto alcançar precisamente a divergência observada, preserva os 18 demais e os 11 de origem, com 1.287 min a menos que a candidata para col879 e zero perda frente à main. No juiz, são 1.227 min de realizado recuperado que deixam de entrar. Retirar o ramo inteiro suprime contribuições candidatas de 11.562,252630 min, sendo 10.275,252630 dos demais 18 e 5.944,738634 dos 11 de origem. Delta financeiro líquido dos demais dias [nao verificado]. (x_3_1, linhas 1–19, x_3_2, `/dias_que_mudam`).
+
+O aval x_1 muda a decisão do x_2 ao determinar preservação do resultado anterior nesse caso e destino ao DP. O limite é esse resultado medido. A classe do aval x_3_3, a proibição de casuísmo e o PRONTO financeiro continuam vigentes. (`app/docs/LEIS.md:146,159`, `CLAUDE.md:162-179`, x_1:1, x_3_3:2-4).
+
+**Ponto mínimo de eventual alteração:** `app/ponto/turnos.py:1518-1542`, antes da materialização, conservando O68b, O95, identidade e carimbo de separado. O predicado que alcança exatamente o caso pela causa, sem segundo juiz, permanece [nao verificado]. A sonda precisa trazer predecessor, sucessor, dia financeiro e decisões vigentes, além de testar o atributo causal nas três competências. Filtro apenas no produtor `turnos_do_colab` deixaria de alcançar os caminhos do próprio motor. (`app/ponto/turnos.py:1992-1995`, `app/ponto/motor_calculo_v2.py:501-555,970-985`).
+
+Nenhuma edição, execução ou medição adicional realizada.
+
+## 18/12 23:23 · sessao 643c9003ac54 · - · - · origem=Ronald (tmux)
+
+### Testes [nao verificado]
+
+O controle `x_5_vermelhos_do_controle.txt` registra seis métodos vermelhos, contabilizando os subcasos separadamente.
+
+- `test_col879_decisao_de_he_pertence_ao_dia_da_jornada` — preservar o caso normativo integral na V3 e escrever o RED de conservação dos valores da main nesta fatia. `app/ponto/tests/test_teto_vira_aviso.py:571–633`, `app/docs/BACKLOG.md:1763`.
+- `test_x2_pertenca_dos_pares_seguintes_pela_porta` — conservar identidades, fechos e durações de 870/180. Separar o contrato transitório do pareador e a pertença normativa, que exige 1.050 minutos em D nos três casos com vão de 30 minutos. O controle D+2 permanece. A correção estrutural pertence à autoridade única do dia da jornada. `app/ponto/tests/test_teto_vira_aviso.py:521–569`, `app/docs/BACKLOG.md:2397`, `app/docs/PROMPTS.md:3497`.
+- Quatro N9 — transferir intactas as exigências financeiras normativas à bateria pela regra, conservando trabalhadas, intra e HE zero. Os contraexemplos previstos são 120/168, 120/168 nos dois subcasos, 48/0 e 120/708. A transferência dos testes não sana uma regressão que continue reproduzível pela porta. `app/ponto/tests/test_teto_vira_aviso.py:762–826`, `CLAUDE.md:162–170`.
+- Conservar N3, N4 e N8, inclusive pendências de 288 minutos, dobra legítima de 432 minutos, C9 por par e idempotência da lavra. `app/ponto/tests/test_teto_vira_aviso.py:688–760`.
+
+### Caso V3
+
+Fixture representativa, conforme `app/ponto/tests/test_teto_vira_aviso.py:584–604`.
+
+- CLT, ciclo/base 12x36, marcos 20:00–05:00, intervalo 01:00–02:00, previsto 480 minutos, HE ativa, piso 0, tetos 60, adicionais declarados zero.
+- 16/10 E 19:55, 17/10 S 01:00/E 02:00/S 05:00/E 08:00, 18/10 S 05:27.
+- Recusa de 5 minutos em D e autorização de 747 minutos em D+1.
+- Ambos os pares pertencem a D pelo vão de 180 minutos. `app/docs/LEIS.md:119`, `app/docs/PROMPTS.md:3497`.
+
+| Rubrica | D, gabarito do laudo | D+1 | Autoridade |
+|---|---:|---:|---|
+| Trabalhadas | 1.767 | 0 | L-085, L-097 |
+| Noturnas | 891,428571 | 0 | L-035, L-097 |
+| HE50, HE100 e respectivos noturnos | 0 | 0 | L-097 |
+| Dobra | 0 | 0 | L-097 |
+| Intrajornada indenizada | 0 | 0 | L-031, L-032, base da HE |
+| Previsto | 480 | Cadastro do dia | L-110 |
+
+Referências `app/docs/LEIS.md:79–86,117–119,138`, `app/ponto/motor_calculo_v2.py:3053–3094`.
+
+A regra posterior da entrada antecipada determina que os cinco minutos também componham trabalhadas na fixture cruzada, produzindo **1.772 minutos** na V3 pela lei viva. A geometria exata do dado raspado acrescentaria 4,622266 minutos se confirmada a classe cadastral. Convém registrar tanto o gabarito encaminhado ao DP pelo aval quanto a incidência da emenda na bateria V3. `app/docs/CORTES.md:704,715`.
+
+Regime/CCT efetivo, horários das marcas internas reais e incidência da emenda no col879 [nao verificado].
+
+### Mutantes
+
+- `r_sem_l084` — `app/ponto/tests/test_teto_vira_aviso.py:131–154`.
+- `sem_excesso` — `app/ponto/tests/test_teto_vira_aviso.py:156–179`.
+- M1, absorção indevida de pausa — `app/ponto/tests/test_teto_vira_aviso.py:280–301,635–656`.
+- M2, pontas reutilizadas — `app/ponto/tests/test_teto_vira_aviso.py:303–350`.
+- M3, declaração dupla — `app/ponto/tests/test_teto_vira_aviso.py:290–301`.
+
+Execução e morte dos mutantes [nao verificado]. Nenhum arquivo alterado.
+
+## 18/12 23:23 · sessao bdb8ca475f8a · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: fechar a exigencia de medicao do LACO | onde: app/docs/CORTES.md:717
+
+## 1. Cabeçalho do selo — verde [nao verificado]
+
+| Linha | Conferência |
+|---|---|
+| 4 | Verdadeira. Exige título literal único e compara integralmente as duas linhas normativas da seção recortada. `bin/tests/test_copias_por_obra.sh:41-61` |
+| 5 | Verdadeira. Reduz sequências de espaços e tabs, aplica `casefold()` e procura as duas substrings. `bin/tests/test_copias_por_obra.sh:41-48` |
+| 6 | Verdadeira. As vedações são expressamente lexicais, determinadas pelas expressões regulares. `bin/tests/test_copias_por_obra.sh:31-39` |
+| 7 | Verdadeira. O comparador tem o alcance textual declarado. `bin/tests/test_copias_por_obra.sh:41-61` |
+
+Reconferência pelo juiz efetivo em memória:
+
+| Estado | RC |
+|---|---:|
+| Skill atual | 0 |
+| Título literal duplicado | 3 |
+| Contraexemplo com ênfase do s5 | 0 |
+| H1, cerca de tis, `====` isolado ou `<details>` | 3 |
+
+Fonte: `bin/tests/test_copias_por_obra.sh:25-61`.
+
+Nenhuma promessa excedente nas quatro frases novas. B2 do s5 fechado quanto à fidelidade da garantia declarada. `bin/tests/test_copias_por_obra.sh:4-7`
+
+## 2. Delta s6 — verde [nao verificado]
+
+Hashes Git calculados diretamente sobre os quatro arquivos da cópia:
+
+| Arquivo | Hash | Resultado |
+|---|---|---|
+| Selo | `beee95e07` | Igual a x_1 e x_3 |
+| Skill | `f491fb554` | Igual a x_1 |
+| `claude_md_linhas.ref` | `7404ec24d` | Igual a x_1 |
+| `claude_md_regras.ref` | `886f53cc2` | Igual a x_1 |
+
+Reverti exclusivamente o comentário **em memória**. O hash resultante foi `b298f6631`, exatamente a base informada em `x_3_delta_s6.patch:2`. Todo o executável e os 20 MORDE permanecem byte a byte iguais à base reconstruída. `bin/tests/test_copias_por_obra.sh:8-168`
+
+O delta fornecido preserva a skill e os dois `.ref`. Comparação independente desses três arquivos com uma cópia física do s5 [nao verificado].
+
+## 3. Decisão do LAÇO
+
+**A redução da promessa do selo é procedente.** O aval exige linha na skill com selo. O comparador literal continua protegendo integralmente a regra avalizada. A redução encontra autorização no MENOS-E-MAIS e no próprio rito do LAÇO. `x_2_aval.txt:1`, `CLAUDE.md:175-179,212-219`
+
+O contraexemplo do título com ênfase está expressamente fora da garantia atual. Nenhum bloqueio por esse contraexemplo. `bin/tests/test_copias_por_obra.sh:7,41-48`
+
+### B1 — BLOQUEIA — condição formal da decisão
+
+O corte posterior determina que toda decisão do LAÇO responda QUANTO AFETA antes de escolher sua saída. A exigência alcança toda decisão, e o corte subsequente também menciona expressamente o LAÇO. `app/docs/CORTES.md:717,724`
+
+**Estado que falha:** x_6 escolhe reduzir escopo e registra a medição exigida como [nao verificado].
+
+A incorporação da frase ao CLAUDE.md aguarda pouso, mas o corte Ronald vale como ordem nos seus limites. A dispensa específica dessa medição para instrumentos [nao verificado]. `CLAUDE.md:207-209`, `app/docs/BACKLOG.md:2944`
+
+Bloqueia a certificação da decisão do LAÇO pelo requisito precedente à escolha e pela dúvida prevista no PRINCIPIO. O delta textual está verde independentemente desse achado. `CLAUDE.md:162-167,212-219` [nao verificado]
+
+### F1 — FILA — autoria
+
+**Estado que falha:** novo despacho de opus construtor seguindo a atribuição original do BACKLOG.
+
+A cláusula pétrea entrega `.claude/` ao Codex nas obras abertas após o corte 0950. Esta obra foi aberta em 13/12. `CLAUDE.md:297-300`, `app/docs/BACKLOG.md:2967`
+
+A instrução de x_6 para o Codex corrigir o selo respeita a porta vigente. A divergência de autoria permanece no registro da obra. `bin/disjuntor.py:4196-4223`
+
+Fila por ser externa à correção textual desta volta. Autoria efetiva [nao verificado]. `CLAUDE.md:168-170`
+
+## 4. Diff inteiro — verde [nao verificado]
+
+| Exigência do aval | Conferência |
+|---|---|
+| Limpeza no mesmo ato da criação | Skill:75 |
+| Preservar as duas cópias mais novas | Skill:75 |
+| Limpeza integral no pouso | Skill:75 | [nao verificado]
+| Ref anterior em `refs/rescaldo` | Skill:75 |
+| Remoção sem `--force` | Skill:75 |
+| Seis proibições de remoção | Skill:75 |
+| Ressalvas obrigatórias de lease e recusa | Skill:76 |
+
+Skill = `.claude/skills/raias-e-pouso/SKILL.md`.
+
+A linha 76 preserva a lei existente do descarte de cópias recusadas e da perda de lease. `.claude/skills/codex-e-agentes/SKILL.md:44-47`, `bin/codex_pergunta.sh:583,801,1114,1152,1205-1214`
+
+Reconstituí em memória as bases dos três arquivos alterados pelo x_1. Os hashes coincidem com os três hashes anteriores do patch. O diff fornecido preserva todas as frases anteriores, cria somente o selo e mantém `bin/retencao_disco.py` intocado. Comparação direta com a main [nao verificado].
+
+### Referências e leitores
+
+- Referências de linhas recalculadas: **882 linhas, zero faltantes, zero excedentes**. Os três hashes novos correspondem às linhas 74–76 da skill. `bin/tests/claude_md_linhas.ref:321,643,775`, `bin/tests/test_claude_md_regras_preservadas.sh:93-96,122-129`
+- Referência de nomes ordenada, zero nomes faltantes. `bin/tests/claude_md_regras.ref:122`, `bin/tests/test_claude_md_regras_preservadas.sh:55-61,138-150`
+- Nenhuma regressão identificada nos leitores inspecionados: `bin/tests/test_instrumento_so_com_efeito.sh:11-31`, `bin/tests/test_agente_no_modelo.sh:357-365,433-440`, `bin/tests/test_segredo_fora_do_argv.sh:34-40`, `bin/tests/test_suite_sh.sh:20-24`, `bin/tests/test_teto_construtores_fonte_unica.sh:47-50`.
+- O selo entra pelos runners existentes. `bin/regua.sh:138-145`, `bin/suite_impacto_host.sh:18-48`.
+
+## 5. Portões restantes
+
+Selos de host s6, execução dos 20 MORDE, suite integral, registro do LAÇO pelo Code, `APROVA-DIFF`, PROXIMO vivo, primeiro efeito real, GB liberados, df e teto efetivo de cópias [nao verificado]. [nao verificado]
+
+O ato único sobre as cópias existentes continua aguardando `!`. `app/docs/CORTES.md:768`, `app/docs/BACKLOG.md:2967`
+
+A obra exige mão única e opus final com `APROVA-DIFF`. `CLAUDE.md:301-305`
 
 ## 18/12 23:22 · sessao 1c4d9ba8b767 · - · - · origem=Ronald (tmux)
 
@@ -2202,123 +2365,4 @@ Pouso condicionado também a B5, aos pré-requisitos registrados, ao selo integr
 
 Resultados do selo c5 [nao verificado]. Inspeção exclusivamente estática.
 
-## 18/12 22:46 · sessao b79c38ea6503 · LIMPEZA-3-ORIGEM-1212-2010 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir suite, RED e mutantes, seguido de opus final com APROVA-DIFF | onde: bin/tests/test_copias_por_obra.sh:149
-
-## Alterações
-
-- `.claude/skills/raias-e-pouso/SKILL.md:76` — **B1:** ressalva literal do brief, abrangendo todo momento de `LEASE_PERDIDA`. Linha 75 preservada integralmente.
-- `bin/tests/test_copias_por_obra.sh:4,25,34-36,141-149` — **B2:** títulos de nível 1 proibidos em toda a skill, com rc 3 e indicação da linha. Limite do selo documentado. Acrescentados os três MORDE pedidos.
-- `bin/tests/claude_md_linhas.ref:321` — substituído exclusivamente o hash da ressalva antiga. Multiconjunto conferido com zero faltantes e zero excedentes.
-
-## RED
-
-Resultados observados com o juiz de `bin/tests/test_copias_por_obra.sh:14-49`.
-
-| Estado | Resultado |
-|---|---|
-| x_1 contra a base | rc 0 — defeito |
-| x_1 contra o novo juiz | rc 3 — linha 74 |
-| Título sublinhado por `=` | rc 3 — linha 75 |
-| Frase `LEASE_PERDIDA` apagada | rc 3 |
-| Skill corrigida | rc 0 |
-
-A retirada da guarda de títulos fez os MORDE 14 e 15 darem verde indevidamente, derrubando o selo. A retirada da frase `LEASE_PERDIDA` da skill e da expectativa também derrubou o selo pelo MORDE 16 (`bin/tests/test_copias_por_obra.sh:61-75,141-146`).
-
-## Selos executados
-
-**Verde — `bin/tests/test_copias_por_obra.sh:77-149`**
-
-```text
-MORDE 1 (secao apagada): vermelho
-MORDE 2 (limite trocado): vermelho
-MORDE 3 (frase do pouso apagada): vermelho [nao verificado]
-MORDE 4 (secao em comentario HTML): vermelho
-MORDE 5 (frase contraria acrescentada): vermelho
-MORDE 6 (frase da ref apagada): vermelho
-MORDE 7 (proibicao de copia suja apagada): vermelho
-MORDE 8 (titulo duplicado): vermelho
-MORDE 9 (secao em pre): vermelho
-MORDE 10 (secao em details): vermelho
-MORDE 11 (secao em cerca de crases): vermelho
-MORDE 12 (secao em cerca de tis): vermelho
-MORDE 13 (comentario HTML aberto no meio de uma linha anterior): vermelho
-MORDE 14 (secao sob titulo de regras revogadas): vermelho
-MORDE 15 (secao sob titulo sublinhado de regras revogadas): vermelho
-MORDE 16 (frase da LEASE_PERDIDA apagada): vermelho
-OK test_copias_por_obra (secao vigente inteira, 16 MORDE)
-```
-
-**Verde — `bin/tests/test_claude_md_regras_preservadas.sh:223-224`**
-
-194 nomes preservados, 16 skills, 17 blocos literais, 882 linhas congeladas e 8 MORDE vermelhos. Rc 0. Houve um aviso `grep: write error: Broken pipe`, cuja causa ficou [nao verificado].
-
-## Entrega
-
-[r.md completo](/tmp/tmp.NerPOLk1u9/r.md), com censo, hashes, RED e mutantes.
-
-Diff restrito aos três arquivos autorizados. Sem commit. Nenhum bytecode ou `__pycache__` encontrado na conferência final. [nao verificado]
-
-Suite inteira, comparação direta com a main, certificação pelo Code, opus final, APROVA-DIFF e efeito em produção [nao verificado]. [nao verificado]
-
-## 18/12 22:44 · sessao 7b41b9484e6d · - · - · origem=Ronald (tmux)
-
-**Recomendo REDESENHAR**, limitando a cura aos escritores do mensal, aos dois produtores do TXT e à alteração canônica da FK de Empresa. O PRINCÍPIO bloqueia escrita em exportada e PRONTO incompleto, mesmo sem dinheiro alterado. `CLAUDE.md:162-174`, `app/docs/BACKLOG.md:1533`.
-
-- O predicado no UPDATE deixa uma corrida de snapshot durante a espera pela linha do mensal. A trava de linha, seguida de nova consulta K6, resolve esse trecho se POST e command também travarem os mensais antes de montar o TXT. `app/folha/views.py:224,282`, `app/folha/management/commands/regerar_txt_dominio.py:91,125`. Certificação concorrente [nao verificado].
-- A FK também precisa participar. O mensal identifica empresa pelo cadastro do colaborador. Transferência concorrente pode mudar a resposta da guarda sem modificar a linha mensal. `app/ponto/models.py:410,490`, `app/colaboradores/views.py:1533`.
-- O corte do calendário afeta a seleção da competência do fato. A guarda consulta mês e ano da linha existente. Esse problema de corte pode permanecer em saldo próprio, desde que o escritor nunca modifique a chave protegida. `app/ponto/services/fechamento.py:1992,2014-2040`.
-- A ordem precisa considerar sinal que invalida mensal e depois revalida disputa, tomando Colaborador. Portanto existe caminho M→C, enquanto o recálculo guardado toma E→C→M. `app/escala/signals.py:138-182`, `app/chamados/models.py:2508-2519`, `app/ponto/services/fechamento.py:1106-1140`. Uma retentativa integral da transferência após rollback das travas próprias é alternativa técnica a certificar [nao verificado].
-- Estimativa para a próxima volta entre 125 e 225 linhas de produção, concentradas nos escritores, tratamento das recusas administrativas, entrega e FK [nao verificado].
-- O corte dos dois invalidadores custaria aproximadamente 15–35 linhas. Preservaria o dinheiro e curaria o dano estável. Deixaria a corrida residual e os demais escritores administrativos fora do PRONTO. `app/ponto/services/fechamento.py:1668,1690,1692,1711,1728,1875,2085,2134`.
-
-Escolher esse último corte exigiria autorização expressa de Ronald para redefinir o PRONTO e aceitar a corrida residual capaz de tocar exportada. Uma linha no BACKLOG é insuficiente. `CLAUDE.md:162-174,190-192`.
-
-## 18/12 22:43 · sessao ce650717d139 · - · - · origem=Ronald (tmux)
-
-## Arquivos a retornar à main
-
-O diff x_6 identifica 24 arquivos de produção. Recomendo reconstruir o corte partindo da main, removendo as alterações dessas famílias:
-
-- `app/chamados/services/competencia_trancada.py:305`, `app/chamados/services/fio.py:874`, `app/chamados/views_cobrar.py:218`.
-- `app/colaboradores/admin.py:21`, `app/colaboradores/services/colaborador.py:152`, `app/colaboradores/services/estrutura.py:19`, `app/colaboradores/services/feriado_do_posto.py:349`, `app/colaboradores/services/vinculo.py:208`, `app/colaboradores/views.py:1518`.
-- `app/escala/services/cadastro_tipo.py:158`, `app/escala/services/escala_auto_executor.py:101`, `app/escala/signals.py:138`, `app/escala/views.py:644`, `app/escala/views_plano_folgas.py:120`.
-- `app/ferias/services.py:299`, `app/ferias/views.py:537`.
-- `app/folha/management/commands/regerar_txt_dominio.py:67`, `app/folha/views.py:135`.
-- `app/ponto/portas/celula.py:118`, `app/ponto/services/ausencia.py:75`, `app/ponto/services/regularizacao.py:89`, `app/ponto/services/veredito_celula.py:260`, `app/ponto/views.py:1282`.
-- `app/ponto/services/fechamento.py:2071`, aproveitando somente a lógica de guarda, os savepoints e os vetos pertinentes ao PRONTO. Se o desenho escolhido exigir sincronização dos registradores de TXT ou tratamento das recusas administrativas, reconstruir apenas esses trechos nos arquivos pertinentes.
-
-Os testes adaptados nomeados pelo relato x_3 que deixam de necessitar das mudanças são: [nao verificado]
-
-- `app/ponto/tests/test_materializar_turnos.py:122`.
-- `app/ponto/tests/test_saida_noturna_c48_sem_banco.py:268`.
-- `app/ponto/tests/test_e4b_c5_sem_banco.py:1037`.
-- `app/chamados/tests/test_e4_backfill_porta_c3.py:465`.
-- `app/chamados/tests/test_e4b_c4v14_memoria.py:88`.
-- `app/escala/tests/test_atomicidade_plano_folgas.py:18`.
-- `app/colaboradores/tests/test_lote3_c5_recusa_e_trava.py:71`.
-
-Outros dublês da infraestrutura introduzida nas voltas são `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:136`, `app/chamados/tests/test_fio_k6_sem_banco.py:29`, `app/ponto/tests/test_cadastro_futuro_sem_banco.py:387` e `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:82`. X_2 também identifica dublês do Resolver em `test_resolver_passa_na_frente.py:201`, `test_resolver_f1a.py:64` e `test_resolver_f1a_grade.py:177`. O diff total dos testes frente à main permanece [nao verificado], pois a cópia não contém histórico Git.
-
-Preservar e adaptar os REDs de `app/ponto/tests/test_previsto_zerado_sem_guarda.py:265` ao protocolo mínimo escolhido.
-
-## Os 59 vermelhos restantes
-
-| Quantidade | Classe e causa |
-|---:|---|
-| 6 | `AssertionError` no comando de cura de fase. São recusas pela própria `EntregaNaoTravada`, encapsuladas na mensagem de `app/ponto/management/commands/censo_fase_12x36.py:428-433`. |
-| 19 | `TypeError` dos dublês que não aceitam `com_empresa` ou `para_lavra`. A assinatura dos dublês é `ids`, em `app/ponto/tests/test_cadastro_futuro_sem_banco.py:387` e `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:82`. |
-| 1 | Retomada de marca de feriado. O teste esperava uma propagação concluída e falha na segunda. A primeira também pode sofrer a nova recusa. `app/colaboradores/tests/test_feriado_por_posto.py:512-524`, `app/colaboradores/services/feriado_do_posto.py:369`. |
-| 1 | E2, interposição da atualização de corte antes da trava. A atualização passou a adquirir o Colaborador e viola a própria premissa adversarial. `app/chamados/tests/test_e2_pergunta_so_ao_c6.py:205-220,269`, `app/colaboradores/services/estrutura.py:19-24`. |
-| 6 | Lost-update de ausência. A mudança retirou a aquisição preexistente de Empresa, alterando a ordem exigida e impedindo os ganchos concorrentes dos testes. `app/ponto/services/ausencia.py:75-91`, `app/ponto/tests/test_lost_update_ausencia_c3.py:62,108`, `app/ponto/tests/test_lost_update_ausencia_c5.py:131,177,370`, `app/ponto/tests/test_lost_update_ausencia_c7.py:207`. |
-| 5 | Contrato textual da aprovação em lote alterado. `app/ponto/views.py:1407`, `app/ponto/tests/test_botao_aprovar_le_o_juiz.py:121,134,151,215,247`. |
-| 14 | Ausência de recálculo ou lavratura em setembro, incluindo O140, O85, C42, O280, reversão, LIMBO e quatro testes de PDF. O novo invalidador adquire Colaborador mesmo sem mensal candidato. Isso conserva o dono no `TestCase`, e o recálculo veta o nascimento sem Empresa precedente. A lavratura avulsa de `DiaPago` também passa pelo crivo. `app/escala/signals.py:137-150`, `app/ponto/services/fechamento.py:746,1117-1140,2076-2078`. O280 explicita o veto `ordem_travas` em x_1. |
-| 2 | Ata de ponta sem par e razão de sobra. Mecanismo compatível com o adiamento do cartório quando existe Colaborador sem Empresa. `app/folha/tests/test_causas.py:738-747`, `app/ponto/tests/test_razao_sobra_lavra.py:224-232`, `app/ponto/services/cartorio.py:2422-2447`. Causa específica [nao verificado]. |
-| 2 | Testes novos do app e validação exigem `derivado_em` nulo após commit. O primeiro passou na asserção dentro do atomic, conforme x_7. Já existe recálculo agendado no commit, inclusive na validação. `app/ponto/tests/test_previsto_zerado_sem_guarda.py:268-276,291-305`, `app/chamados/services/validacao.py:819-821`, `app/ponto/services/fechamento.py:2348-2353`. Na resposta do app, Ausencia dispara julgamento, que pode agendar recálculo pela célula. `app/ponto/signals.py:179-183`, `app/ponto/portas/celula.py:1561-1581`. Callback efetivamente executado [nao verificado]. |
-| 1 | B8. A view relê a competência depois da espera e perde a identidade da intenção originalmente carregada. Essa obra tem outra dona. `app/ponto/views.py:1527-1529`, `app/ponto/tests/test_recalculo_apaga_aprovacao.py:343-353`, `app/docs/BACKLOG.md:3346`. |
-| 2 | Diagrama divergente. `app/core/tests/test_selo_diagrama_do_codigo.py:46,98`. |
-
-Voltar a infraestrutura anterior elimina estaticamente as causas introduzidas pelas novas assinaturas, precedências e aquisições de Colaborador. A confirmação de quais testes efetivamente voltam ao verde exige execução do recorte na base e depois no desenho mínimo [nao verificado]. [nao verificado]
-
-_4610 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_4613 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
