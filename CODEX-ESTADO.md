@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 20:02** · publicado em **19/12/2026 20:02** (UTC-3)
+> Ultima resposta processada: **19/12/2026 20:04** · publicado em **19/12/2026 20:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 20:04 · sessao e72e953e65d6 · - · - · origem=Ronald (tmux)
+
+**Fonte única** — `app/core/juizes.py:1-14,190-364,750-765,1072,1219-1235,1339-1342`. Há 103 inscrições de perguntas e 90 referências distintas. A composição já aparece em prosa para `par_completo` e K9 (`:246-251,354-362`).
+
+Acrescentar camada e composição nessa fonte preservando a identidade família/pergunta e a referência existente equivale a zero juízes novos. A TRAVA exige corte quando se inscreve autoridade ausente (`CLAUDE.md:70-72`, `bin/tests/test_juiz_novo_tem_corte.sh:26-41`, `app/core/juizes.py:329-341`).
+
+- `batidas_apuraveis` está ausente do registro atual, mas tem corte literal em `app/docs/CORTES.md:446` e autoridade reconhecida pela L-025 (`app/docs/LEIS.md:76`).
+- `pode_agendar` e `_filtrar_universal` também estão ausentes, embora seus respondedores existam (`app/ferias/models.py:233-234`, `app/holerite/views.py:397-413`). O rito para declará-los está escrito em `.claude/skills/paradas-e-avais/SKILL.md:40-45,61-63`. A unicidade já medida exigida pelo rito permanece [nao verificado].
+- O teste do mapa ignora quatro famílias atribuídas por subscript (`bin/tests/test_mapa_juizes.sh:25-40`). A TRAVA ignora nomes de arquivos com dígitos, incluindo três autoridades de `ponto/motor_calculo_v2.py` (`bin/tests/test_juiz_novo_tem_corte.sh:26-28`, `app/core/juizes.py:225,322,1221`).
+- O censo de escritores e leitores foi transmitido ao agente principal, incluindo os consumidores diretos, instrumentos indiretos e testes. [nao verificado]
+
+A forma canônica literal de `JUIZES` é exigida por `bin/mao_unica.py:84-142`. Preservá-la permite anexar metadados na mesma fonte sem alterar a projeção consumida pelos instrumentos. Alterar essa projeção exige cuidar dos leitores e do rito da cláusula pétrea (`bin/codex_pergunta.sh:338-359`, `CLAUDE.md:293-305`).
+
+Perguntas de lei demonstradas — **zero**, conforme o ADR, L-011, L-025 e PARADA item 5. Nenhum arquivo foi modificado.
 
 ## 19/12 20:02 · sessao 19412febb306 · - · - · origem=Ronald (tmux)
 
@@ -1702,22 +1717,4 @@ A13 ainda não pousou e sua implementação remota, seu efeito real e a medida p
 
 Nenhum arquivo foi alterado.
 
-## 19/12 19:35 · sessao 43a3a41df44e · - · - · origem=Ronald (tmux)
-
-**Etapa 3 — contrato definido, condicionado ao pouso da etapa 1.** [nao verificado]
-
-O corte vigente determina o orquestrador sobre o registro do job, proíbe construí-lo sobre o `--encadeia` antigo e exige zero passos elegíveis parados com vaga livre. (`app/docs/CORTES.md:754-758`)
-
-- **Medida:** 276 turnos e 1,208 ponto de cota em 99 minutos, equivalentes a 167,27 turnos/h e 0,732 ponto/h. Comparar as mesmas janelas COLHE-AUTO, carga, RETOMA-VAGA e uso total. Exigir também um LANCADO real e ausência de passos elegíveis ociosos. (`x_3`, `logs/ESMERIL-DA-FABRICA/fatia3b_contrato/r.md:51`, `app/docs/CORTES.md:756`)
-- **Estado:** declaração imutável, chave lógica do passo, identidade distinta por tentativa, aceite do juiz vinculado à identidade e evidência. O orquestrador é escritor do despacho e consumo. O registro da a13 é escritor da tentativa. A porta fornece o veredito. Juízes decidem política. (`app/docs/CORTES.md:748`, `754-758`)
-- **Morte e concorrência:** reserva recuperável somente com prova de ausência de execução. Depois de GO, conciliar executor, lease e recurso externo antes de repetir. Morte comprovada sem resultado devolve divergência. A janela de despacho começa no aceite elegível. (`bin/acorda.py:147-245`, `bin/rc_sem_colher.py:351-411`)
-- **Dependências a13:** cinco grupos, identificados em `x_5`, `bin/registro_job.py:1-742`. Identidade e publicação (`reserva`, `rodando`), terminal imutável (`termina`, `_resultado`, `--decidido`), vida e recuperação (`vida`, `_pode_recuperar`, `recupera`), abertura perdida e prazo (`abre_porta`, `executa`, `_abertura_perdida`, R4/R14/R15/R16), cobertura e medida (`medida`, `_cobertura`). A colisão explícita de ID ainda permite executar sem registro, demonstrada por R16. O registro requer um mecanismo de exclusão de despacho. (`x_5`, `bin/tests/test_registro_job.sh:1-621`)
-- **Fatias:** declaração e recibo; reserva, concorrência e recuperação; encadeamento autorizado e aceites; exceções, despertador e troca de autoridade. Casos RED e mutantes enviados ao agente principal.
-- **Pétrea:** aplicar a lista atual de `bin/codex_pergunta.sh:345-358` e o rito de `CLAUDE.md:293-307`. O pouso da mudança está registrado em `app/docs/BACKLOG.md:2986`. Cron antigo permanece até o pouso do orquestrador. (`app/docs/CORTES.md:787`)
-- **Correções no x_3:** preservar a matriz de eventos, provas, limites, LAÇO e medida. Substituir PROXIMO/r.rc/mtime como autoridade pelo registro e pela declaração de despacho. Respeitar mutantes uma vez antes do final. A cura do corte de anexos permanece registrada, sem construtor. (`app/docs/CORTES.md:739`, `754-758`, `app/docs/BACKLOG.md:3368`)
-
-**Pergunta de lei 1.** Qual autoridade pode substituir a conferência da sessão no RED-CERTO e na triagem de achados novos? As regras exigem a conferência do motivo e mutante, aprovação do RED e triagem de todo achado. O corte posterior modifica o momento dos mutantes e fixa o objetivo de reduzir acordadas, sem definir a delegação dessas decisões. (`.claude/skills/codex-e-agentes/SKILL.md:21-23`, `.claude/skills/cura-e-selos/SKILL.md:42-57`, `app/docs/CORTES.md:739`, `754-758`)
-
-Nenhuma execução ou alteração de arquivo efetuada.
-
-_5232 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5233 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
