@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 13:30** · publicado em **19/12/2026 13:30** (UTC-3)
+> Ultima resposta processada: **19/12/2026 13:33** · publicado em **19/12/2026 13:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 13:33 · sessao 58374cbc8778 · LIMPEZA-3-ORIGEM-1212-2010 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 9 | fila 5 | proximo: corrigir e reconferir as guardas antes de aplicar | onde: x_2_ato6.py:19
+
+**O script literal falha antes da primeira remoção.** Os nove bloqueios abaixo consideram os caminhos disponíveis após corrigir o erro de entrada. A ocorrência concreta desses caminhos na máquina é [nao verificado]. [x_2_ato6.py:19,200]
+
+## 1. Perda de dados
+
+**B1 — Corrida entre guarda e remoção.** A última conferência compara a lista de estados e caminhos de `sujeira()`. Um arquivo modificado pode mudar de conteúdo mantendo o mesmo estado `M`. A alteração posterior à gravação do patch desapareceria na remoção forçada. O `flock` somente protege contra processos que respeitem o mesmo lock. [x_2_ato6.py:219,242–249]
+
+**B2 — Guarda incompleta do índice.**
+
+- Uma alteração exclusivamente staged e uma alteração exclusivamente unstaged, com o mesmo conteúdo, podem produzir arquivos de guarda indistinguíveis. Quando `ind==corpo`, o script descarta `ind` e perde a informação de staging. [x_2_ato6.py:151–155]
+- Um índice com entradas em conflito pode conter blobs dos estágios 1, 2 e 3 que o diff não preserva individualmente. A conferência procura marcadores de operações Git, mas não veta explicitamente entradas unmerged. [x_2_ato6.py:151–155,184–186]
+- O ambiente herdado pode conter `GIT_INDEX_FILE`. Nesse caso, status e diff do índice podem consultar um índice alternativo, deixando alterações do índice real sem guarda. [x_2_ato6.py:7,112,127–128,149–151]
+
+**B3 — Submódulos.** Não existe resgate recursivo das alterações e commits internos de submódulos. O diff do repositório principal pode representar somente o gitlink, enquanto a remoção forçada elimina o conteúdo local. [x_2_ato6.py:112,131,151,249] [nao verificado]
+
+**B4 — Exclusão adicional de arquivos ignorados.** O script exclui também `__pycache__` composto exclusivamente de `.pyc`, embora esse cache não figure na enumeração literal do aval. Esses arquivos podem desaparecer sem sequer constar da lista. A autorização anterior específica para essa exclusão é [nao verificado]. [x_1_aval.txt:1; x_2_ato6.py:118–123]
+
+| Dado | Guarda prevista pelo script |
+|---|---|
+| Arquivo novo até 5 MiB | Nome, tamanho e tentativa de inclusão no diff. [x_2_ato6.py:5,136–140,150] |
+| Arquivo novo acima de 5 MiB | Nome e tamanho. [x_2_ato6.py:136–140] |
+| Ignorado comum | Nome e tamanho, inclusive links simbólicos para diretórios. [x_2_ato6.py:141–147] |
+| Quatro caches autorizados | Excluídos da guarda. [x_1_aval.txt:1; x_2_ato6.py:6,119,145] |
+
+O aval exige diff e lista dos arquivos novos. A guarda apenas nominal dos novos acima do TETO é compatível com essa redação. A guarda integral dos dados apresenta as lacunas B1–B4. [x_1_aval.txt:1]
+
+## 2. Aplicabilidade do patch
+
+**F1 — Conferência incompleta do artefato.**
+
+- O corpo passa por `git apply --check --cached` sobre um índice temporário carregado com HEAD. [x_2_ato6.py:152–153]
+- O arquivo completo, com cabeçalho, e o patch separado do índice não passam pela mesma conferência. [x_2_ato6.py:154–155,242–244]
+- A comparação posterior verifica a igualdade dos bytes dos patches gerados. Não compara o estado restaurado com o original. [x_2_ato6.py:244]
+
+O `git apply` normalmente aceita texto introdutório antes do primeiro diff. Um patch contendo exclusivamente linhas `#` pode ser recusado por ausência de diff aplicável. O comportamento da versão instalada é [nao verificado].
+
+## 3. Isolamento do índice
+
+`i1` recebe uma cópia do índice real. `add -N` opera em `i1`, enquanto `read-tree` e `apply --check` operam em `i2`, por meio de `GIT_INDEX_FILE`. [x_2_ato6.py:126–128,148–153]
+
+No caminho normal, não há escrita intencional no índice real ou nos arquivos rastreados da cópia antes da remoção. O script usa `GIT_OPTIONAL_LOCKS=0` e grava refs no repositório compartilhado. Configurações Git, filtros externos e ambiente efetivo são [nao verificado]. [x_2_ato6.py:7,148–153,232–237]
+
+## 4. Refs
+
+**B5 — Cobertura incompleta das pontas recuperáveis.**
+
+- HEAD recebe sempre uma ref própria. Os SHAs antigo e novo das entradas dos reflogs locais são coletados, assim como ORIG_HEAD. [x_2_ato6.py:95–100,228]
+- `merge-base --independent` reduz pontas ancestrais redundantes. Os commits ancestrais permanecem alcançáveis pelas pontas preservadas. [x_2_ato6.py:103–109] [nao verificado]
+- Refs privadas da worktree, como `refs/worktree/*`, sem entrada de reflog correspondente, não são enumeradas. Um commit alcançável exclusivamente por uma dessas refs pode ficar sem resgate. [x_2_ato6.py:91–109] [nao verificado]
+- Toda falha de `cat-file` é tratada como objeto já podado. O código não distingue objeto inexistente de falha na consulta. [x_2_ato6.py:101]
+
+A nomenclatura das refs adicionais evita o conflito direto pasta/arquivo com a ref principal e trata colisões dos prefixos de 12 caracteres entre as pontas coletadas. Entretanto, nomes inválidos e conflitos com refs preexistentes podem interromper o lote, conforme B9. [x_2_ato6.py:195–196,228–237]
+
+A validade dos nomes e do namespace efetivo é [nao verificado].
+
+## 5. Proteções da autorização
+
+**B6 — Processo vivo dentro da cópia pode escapar.**
+
+- Os ancestrais do limpador são excluídos da inspeção, mesmo quando seu diretório corrente está dentro da cópia. [x_2_ato6.py:26–30,38–39]
+- Uma falha ao ler `cmdline` descarta toda a inspeção daquele processo. [x_2_ato6.py:40–41]
+- Processos com `cmdline` vazio ou abrangidos pela expressão de exceções podem escapar do veto por opacidade. [x_2_ato6.py:19,56–57]
+- Um processo pode começar depois da última inspeção, conforme B1. [x_2_ato6.py:247–249]
+
+**B7 — Obra em voo pode escapar.** A identificação depende do ID literal da obra no `cmdline` ou ambiente dos processos. Escapam potencialmente construtor, suite, volta, recorte e verificador que utilizem nome genérico, identificação indireta ou ambiente inacessível. [x_2_ato6.py:71–89] [nao verificado]
+
+A leitura complementar procura apenas caminhos absolutos de scripts `.sh` sob o diretório `logs`. Scripts chamados por caminho relativo, outros formatos e cadeias indiretas podem escapar. O texto encontrado serve para identificar a cópia citada, mas não para identificar obras em voo. [x_2_ato6.py:79–89]
+
+**F2 — Vetos excedentes.** Podem permanecer cópias citadas em comentários de scripts ativos, montadas por contêineres parados ou pertencentes a obras cujo ID apareça em processo sem relação com sua execução. A proteção por citação também pode conservar cópias da MOTOR-LE-O-TURNO. [x_2_ato6.py:59–64,87–89]
+
+Quais cópias concretas se enquadram nesses casos é [nao verificado].
+
+## 6. Erros, parada parcial e retomada
+
+**F3 — Erro impeditivo de entrada.** `[nome]=re.compile(...)` tenta desempacotar um objeto `re.Pattern`, causando `TypeError` antes de qualquer remoção. [x_2_ato6.py:19]
+
+**B9 — Parada parcial e retomada incompleta.** Após corrigir a entrada, continuam possíveis interrupções no meio do lote.
+
+- `[nome].match(cm)` tenta chamar `match` em uma lista. [x_2_ato6.py:57]
+- `docker inspect` com saída vazia ou inválida pode provocar `JSONDecodeError`. [x_2_ato6.py:58,223,247]
+- A segunda consulta de sujeira durante a conferência do patch pode devolver `None`, provocando `TypeError` dentro de `patch()`. [x_2_ato6.py:113,137,244–245]
+- A abertura do diretório ocorre fora do tratamento de falhas da guarda. [x_2_ato6.py:218–221]
+- Uma ref inválida, conflitante ou cuja releitura divirja provoca saída imediata, inclusive após gravações e remoções anteriores. [x_2_ato6.py:232–237]
+- Uma remoção parcial provoca `sys.exit(5)`. A repetição pula caminhos ausentes, ainda que reste registro residual. A leitura do registro também descarta o código de retorno do Git. [x_2_ato6.py:20–25,203,249–251]
+
+A retomada reaproveita refs corretas e conserva patches divergentes mediante nomes numerados. Essas medidas não reconciliam remoções parciais nem recuperam dados perdidos anteriormente. [x_2_ato6.py:156–163,232–237,249–251]
+
+**F4 — RELATO e medição.** O script imprime resultados individuais e totais, mas não grava a linha exigida no RELATO. O inventário também gera `0 bytes` para todas as cópias. A complementação externa desses dados e a localização efetiva dos patches no diretório autorizado são [nao verificado]. [x_1_aval.txt:1; x_2_ato6.py:5,156–163,213,252–255; x_4_seco.py:51]
+
+**F5 — Abrangência do inventário.** Cópias `wt-*` fora do registro Git ficam apenas relacionadas no resumo, sem entrar no lote. O script ainda aceita que o lote seja um subconjunto do inventário. [x_4_seco.py:27–29,52–55; x_2_ato6.py:18]
+
+## 7. Afrouxamentos em relação ao ato5
+
+| Mudança | Avaliação |
+|---|---|
+| Proteger somente duas cópias recentes de obra em voo | Expressamente autorizado. [x_1_aval.txt:1; x_3_ato5.py:80–82; x_2_ato6.py:88–89] |
+| Retirar proteção coletiva da MOTOR | Expressamente autorizado. [x_1_aval.txt:1; x_2_ato6.py:88] |
+| Retirar proteção coletiva de SEM-OBRA | Sem autorização para excluir uma cópia que pertença, de fato, a obra em voo. [x_1_aval.txt:1; x_2_ato6.py:88] |
+| Proteger cópia citada em script ativo | Proteção adicional, além das exceções literais do aval. [x_2_ato6.py:79–87] |
+
+As demais guardas centrais de patch, índice temporário, reflog e remoção forçada são equivalentes às do x_3 fornecido. Os afrouxamentos históricos mencionados em x_5 não constituem diferenças novas entre estes dois scripts. [x_3_ato5.py:84–248; x_2_ato6.py:91–255]
+
+## 8. As duas mais novas e as três proteções
+
+**B8 — NOVA2 pode selecionar as cópias erradas.**
+
+- A identificação por prefixo do nome prevalece sobre a identificação pelo commit. Os aliases também podem atribuir obra incorreta. [x_4_seco.py:16–25,34–39] [nao verificado]
+- Uma cópia cujo HEAD pertence à main pode ficar SEM-OBRA, mesmo tendo sido criada para obra ainda em voo. [x_4_seco.py:20,25]
+- A primeira entrada disponível do reflog pode não representar a criação original, caso entradas anteriores tenham expirado. [x_4_seco.py:30–32]
+- Datas desconhecidas recebem prioridade sobre as datas conhecidas. Duas cópias antigas sem data podem ocupar as duas posições, deixando as verdadeiras mais novas desprotegidas. Todas as cópias sem data ainda recebem NOVA2. [x_4_seco.py:43–46]
+- Não há desempate explícito por criação, nem atualização de NOVA2 durante o ato. [x_4_seco.py:45–51; x_2_ato6.py:13–15,85–89]
+
+**Uma cópia em uso pode escapar simultaneamente das três proteções.** Basta que o processo não seja identificado por `usos()`, que a cópia não apareça literalmente nos scripts examinados e que a obra ou sua marca NOVA2 esteja incorreta. O script então pode considerá-la elegível e removê-la. [x_2_ato6.py:38–41,79–89,191–194,247–249]
+
+A seleção efetiva das duas mais novas, os processos vivos e as cópias realmente sujeitas aos nove bloqueios são [nao verificado].
 
 ## 19/12 13:30 · sessao 95ec631ab46b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
 
@@ -2308,31 +2427,4 @@ Qual efeito deve ser definido para `atraso`?
 
 Universo e impacto de ambas as opções [nao verificado]. O x_5 fornecido foi truncado antes do quadro D. Seu relatório informa 27 tipos e 26 ativos, sem identificar quais possuem a combinação inválida. O `!` da saída já está exigido pela lei escrita. Sonda, alteração de fixtures e ordem das travas são condicionantes técnicos. `app/docs/BACKLOG.md:1489`, `CLAUDE.md:199-203`.
 
-## 19/12 12:25 · sessao 7ac12d1a6a2a · - · - · origem=Ronald (tmux)
-
-**Censo estático: 8 arquivos, 21 métodos, 44 casos de teste que alcançam os dois tipos**, contabilizando subtestes e fixtures compartilhadas. [nao verificado]
-
-| Arquivo e linhas | Métodos / casos | Ajuste |
-|---|---:|---|
-| `app/ponto/tests/test_lost_update_ausencia_c12.py:45,55,98,102` | 3 / 4 | Saída DESCONTA parcial em fixture. Preserva edição de 45 minutos e trilha. |
-| `app/ponto/tests/test_lost_update_ausencia_c13.py:27-30,48,66,79,83` | 2 / 8 | Ambos DESCONTA parcial em fixture. Atraso por ORM, saída pela edição canônica. |
-| `app/ponto/tests/test_ausencia_tipo_rejulga.py:33,44,53,61,83,87,94` | 6 / 6 | Saída DESCONTA parcial para quatro provas canônicas. Os dois testes do passivo criam por ORM e exercitam correção de status. |
-| `app/ponto/tests/test_ausencia_doc_na_tela.py:21,31,36` | 2 / 2 | Saída DESCONTA parcial na fixture compartilhada. |
-| `app/ponto/tests/test_lost_update_ausencia.py:97-107,239-246,340-348` | 2 / 2 | ORM. Edição resultante para atestado passa pela guarda do tipo resultante. |
-| `app/ponto/tests/test_lost_update_ausencia_c15.py:25-33,89-93,109-121` | 2 / 18 | ORM, atraso de 30 minutos. Fixture DESCONTA parcial se exigida coerência do cadastro. |
-| `app/ponto/tests/test_abono_dia_inteiro_zera_pontualidade.py:53-60,123-138` | 1 / 1 | ORM. Saída DESCONTA conserva a exigência `efeito != ABONA`. |
-| `app/chamados/tests/test_cobparc5_parcial_sem_periodo_so_lista.py:55,107,147,157,160,176-177` | 3 / 3 | ORM. Saída DESCONTA parcial conserva 195 minutos, parcial sem período e as três provas herdadas. |
-
-Quatro arquivos admitem o tipo pelas portas canônicas. Os outros criam diretamente por ORM. A execução das provas com fixtures corrigidas está [nao verificado].
-
-Alterar também o catálogo congelado exige ajustar os valores esperados em três selos preexistentes.
-
-- `app/ponto/tests/test_catalogo_ausencias.py:36-37` exige que apenas falta desconte.
-- `app/ponto/tests/test_rotulo_x_efeito.py:30,48-63` exige a lista atual de conflitos.
-- `app/ponto/tests/test_contract_rotulo_x_efeito.py:30,45-53` obriga reduzir explicitamente essa lista ao curá-la.
-
-Desligar a flag parcial também contradiz `app/ponto/tests/test_camada2_parcial.py:37-47`, que exige saída antecipada no catálogo parcial.
-
-Não há execução de testes nem alteração de arquivos. [nao verificado]
-
-_5023 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5024 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
