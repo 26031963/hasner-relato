@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 03:37:46.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (59.2 MB). Acoes na janela: **956**.
+**Medido em 19/12/2026 03:41:13.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (59.2 MB). Acoes na janela: **957**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:41:09 | Bash |  | `cd /home/ronald/saas-hasner; /bin/grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bqo5bzjt9.output \| cut -c1-250; bash /tmp/claude-1001/s/863293328147/scratchpad/colhe.sh 2>/dev/null \| cut -c1-1500 \| head -45; date` |
 | 03:36:05 | Bash | Espera única pelo próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 03:36:03 | Bash | Registra o recorte da INTERVALO e confere as próximas etapas | `cd /home/ronald/saas-hasner; python3 - <<'X' import datetime h=datetime.datetime.now(); now=h.strftime('%H:%M'); d=h.strftime('%d/%m') p='app/docs/RELATO.md'; s=open(p).read(); a='- 22:28 colhido PISTA-PESO construtor_c4/r.rc'; assert s.count(a)==1 s=s.replace(a,f'- {now} colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f8/r.rc (03:35 rc=0): controle verde, RED vermelho, 61 mutantes mortos; abre  ...` |
 | 03:35:56 | Bash |  | `cd /home/ronald/saas-hasner; /bin/grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/byu1by4ud.output \| cut -c1-250; bash /tmp/claude-1001/s/863293328147/scratchpad/colhe.sh 2>/dev/null \| cut -c1-1500 \| head -40; date` |
