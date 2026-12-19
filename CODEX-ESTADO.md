@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 18:22** · publicado em **19/12/2026 18:22** (UTC-3)
+> Ultima resposta processada: **19/12/2026 18:23** · publicado em **19/12/2026 18:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 18:23 · sessao e79df8c56d2f · - · - · origem=Ronald (tmux)
+
+### Encerramento e passivo
+
+**O passivo em D/D+1 continua sendo um achado no código.** A migração detecta uma pergunta já aberta no dia correto e conserva a pergunta antiga, registrando `FORA colisao`. Há teste que exige precisamente esse comportamento. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:168-176`, `app/chamados/tests/test_migrar_data_evento_dia_do_turno.py:183-198`.
+
+O encerramento de duplicatas da mesma identidade já existe:
+
+- `canonica_do_grupo` prioriza resposta válida e, no empate, o menor PK. `app/chamados/services/fio.py:1560-1571`.
+- `plano_de_retratacao` protege decisões de mérito e episódios diferentes. `app/chamados/services/fio.py:1574-1637`.
+- `retratar_para_canonica` executa sob transação e trava ordenada. `app/chamados/services/fio.py:1828-1851`.
+- `retratar_duplicata` carimba `duplicata`, preserva carimbo original quando existente e aponta a canônica em `recusa_motivo`. `app/chamados/services/fio.py:1854-1872`.
+- O executor do passivo registra auditoria individual e do grupo. `app/chamados/management/commands/backfill_decisoes_pergunta.py:363-379`.
+
+Essa porta atualmente recebe grupos de mesma chave e o fecho recusa outro dia do turno. `app/chamados/services/fio.py:1881-1884`, `2285-2307`, `2475-2481`.
+
+### Efeito da resposta
+
+Responder uma pergunta registra a resposta e o ato naquela pergunta. A resposta de horário depende de validação e materialização. `app/chamados/services/disputa_emissao.py:1700-1740`, `app/chamados/services/validacao.py:835-848`.
+
+Uma irmã muda pode ser encerrada pelo evento quando a luz do próprio marco acender e o dia estiver encerrado. Uma respondida fica protegida dessa passagem. `app/chamados/reconciliador.py:1396-1418`, `1477-1505`. Uma irmã ligada à célula errada D+1 não tem automaticamente o lastro do turno D, pois o juiz lê sua própria célula. `app/chamados/juizes.py:996-1039`.
+
+Depois de carimbada como duplicata, fica terminal inclusive se já respondida. `app/chamados/models.py:3950-3984`, `app/chamados/juizes.py:1612-1613`.
+
+### Medida em produção
+
+Consultar `PerguntaDisputa` com `motivo='orfao_14h'`, `tipo_resposta='hora'`, `conversa=False`, `data_evento__isnull=False`, excluindo `VIAS_FORA_DO_FATO`. Contar colisões do `classificar` da migração e pares adjacentes candidatos do mesmo colaborador, motivo e instância de marco. A classificação examina fonte inequívoca do turno, mas exclui `orfao_14h` materializada antes do teste de colisão. `app/chamados/models.py:3012-3052`, `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:95-177`.
+
+`classificar` faz leitura e julgamento em memória. `app/ponto/turnos.py:1864-1879`, `3070-3096`, `3140-3233`. O próprio comando de migração, mesmo em dry, executa escritas com rollback. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:5-6`. O volume atual é [nao verificado].
+
+A batida 147824 pertence ao passivo registrado. Seu estado atual é [nao verificado]. A lei L-099 atribui o dado de batida à intervenção administrativa. `app/docs/LEIS.md:124`.
+
+### Desenho proposto
+
+Aproveitar a classificação existente para colocar colisões comprovadas em uma porta de reconciliação, preservando o veto de exportada, horizonte e mérito. Eleger a canônica sob trava. Se estiver no dia errado, retratar a outra e rechavear a canônica no mesmo ato, revertendo tudo se houver recusa. `app/chamados/services/fio.py:1313-1384`, `1560-1655`, `1828-1872`.
+
+Os testes devem cobrir D/D+1 mudas, resposta em D, resposta em D+1, dois plantões efetivamente distintos, competência exportada, mérito perdedor, corrida de resposta e rollback após falha de rechaveamento. Mutantes correspondentes incluem agrupar pela data gravada, sempre escolher menor PK, aceitar dia civil, ignorar os vetos, ler antes da trava ou remover atomicidade. Proposta apoiada nas leis L-085, L-092, L-124 e L-130. `app/docs/LEIS.md:119`, `127`, `147`, `153`.
+
+O arquivo histórico `app/docs/RELATO-ARQUIVO.md:46688` cita ensaio verde e mutante vermelho para pergunta dupla, porém o arquivo de teste nominal não aparece na cópia. O teste disponível de plantio cobre a data do turno, plantio em D+1 e dois turnos separados. `app/chamados/tests/test_plantio_noturno_mais1.py:78-144`.
+
+Leitura exclusivamente de arquivos. Uma janela desse último teste foi indevidamente estendida até 149 linhas. Nenhum arquivo alterado. [nao verificado]
 
 ## 19/12 18:22 · sessao 79bc6eb4c2d0 · - · - · origem=Ronald (tmux)
 
@@ -1926,33 +1968,4 @@ O tratamento exclusivo de `tipo == 'sucesso'` seria incompleto, pois `aviso` tam
 
 6. **Arquivos a tocar.** `app/chamados/services/validacao.py` e o teste de lote. O leitor da IA em `app/core/views_ia.py:198–200` também possui uma explicação genérica que atribui todas as recusas à mudança da classe ou à validação prévia, embora exista a corrida posterior. Pode ser adequada para descrever as recusas fornecidas pela autoridade do lote.
 
-## 19/12 18:04 · sessao 342361fa9889 · - · - · origem=Ronald (tmux)
-
-**[nome]-HE-NAO-POR-MINUTO — achado, segue aberto para decisões humanas.**
-
-- Corte literal, `app/docs/CORTES.md:480`: “'Nao' cobre os minutos da trilha (antes/depois), nao o dia inteiro; dia que ganhou minutos novos acima do limite_decisao volta a chamar o DP na Gestao de HE. Lei nova: precisa de corte, so de tela, dinheiro igual (zero).”
-- A ciência guarda o total `minutos_na_decisao`, com uma linha por colaborador/dia. A trilha registra os totais anterior e posterior, sem discriminar pontas. `app/ponto/models.py:1352-1369,1409`, `app/ponto/portas/he.py:61-99`.
-- Mesmo estado é tratado como operação idempotente independentemente dos minutos novos. A Gestão lê a decisão vigente e não compara o total da ciência com o atual. `app/ponto/portas/he.py:215-228`, `app/ponto/services/gestao_he.py:93-108,302-311`.
-- A classe equivalente da recusa automática foi curada pela O273. A porta protege explicitamente a ciência humana dessa revogação. `app/docs/BACKLOG.md:1759`, `app/docs/RELATO.md:5672`, `app/ponto/portas/he.py:520-541`.
-
-**Medição proposta**
-
-Usar `DecisaoHE.objects.vigentes().filter(colaborador__empresa=e, data__range=(ini,fim), estado=DecisaoHE.NAO, origem=DecisaoHE.ORIGEM_ADMIN).values_list('colaborador_id','data','minutos_na_decisao')`. Cruzar por colaborador/dia com `L.ler(e,mes,ano)` e chamar `acima_do_limite(minutos_da_foto-minutos_na_decisao,e.limite_decisao_he_min)`. Contar dias e colaboradores distintos, além de competências sem retrato. Campos em `app/ponto/models.py:1352-1367`, `app/colaboradores/models.py:82,321`. Fonte dos minutos e filtro de retrato em `app/ponto/services/he_pendente_lavrado.py:60-73,98-118,261-265,313-320`. Usar a janela real da competência, `app/ponto/janelas.py:66-75`. A medida exata dos sentidos antigos, das substituições de minutos sem aumento líquido e os números de produção ficam [nao verificado].
-
-**Cura mínima**
-
-Alterar a projeção de ciência da Gestão, preservando a decisão registrada e o predicado financeiro. Fazer a mesma leitura dos minutos novos na Gestão, Central e crachá do espelho. Permitir que o novo “Não” atualize a foto e a trilha uma única vez. Os pontos são `app/ponto/services/gestao_he.py:69-130,302-311,426-435,492-494`, `app/ponto/services/espelho.py:958-968`, `app/ponto/services/he_pendente_lavrado.py:98-118,230-233`, `app/ponto/portas/he.py:61-99,215-228,285`, `app/ponto/views.py:538-542,599-620`. Testes da classe em `app/ponto/tests/test_tela_gestao_he_forma_b.py:179`, `app/ponto/tests/test_he_revogada_na_porta.py:106`.
-
-Uma migração seria necessária se a lei exigir guardar a cobertura discriminada por ponta ou intervalo no histórico, cuja estrutura atual contém apenas o total (`app/ponto/models.py:1356-1358`).
-
-Casos pela regra proposta, limite 15: ciência 20→20 ou 20→35 permanece, 20→36 reabre, duas pontas novas de 8 passam juntas, limite zero reabre com um minuto. Segunda ciência atualiza a foto e gera uma trilha, repetição idêntica gera zero. Provar dinheiro zero em todas as rubricas inclusive feriado, pela relevância financeira de `estado='nao'` em `app/ponto/motor_calculo_v2.py:1585-1590,1651-1654`. Instrumento de DIFF `app/ponto/services/diff_frota.py:45`.
-
-**Perguntas de lei pendentes de confirmação**
-
-1. Substituir minutos recusados de uma ponta por outra, sem aumento líquido, configura minutos novos? Qual tratamento honesto para histórico sem fotografia discriminada?
-2. O novo pedido de decisão também retém o colaborador pelo corte de 17/12? A ordem original é só tela, enquanto a emenda à L-097 retém HE pendente no TXT. `app/docs/CORTES.md:480,733`, `app/docs/LEIS.md:117`, `app/folha/export.py:1135-1150`.
-3. Se o DP optar por autorizar apenas os minutos novos, é necessária regra de dinheiro. Hoje a autorização cobre o dia integral, e o lote recusa sobrescrever o “Não” administrativo. `app/ponto/motor_calculo_v2.py:1930-1935`, `app/ponto/portas/he.py:637-642`.
-
-Leis aplicáveis L-001, L-002, L-003, L-006, L-007, L-095, L-097, L-099, L-110 e L-123 (`app/docs/LEIS.md:59-65,115,117,124,138,146`). Padrões existentes escritor/juiz único e projeção reconstruível (`app/docs/GLOSSARIO.md:12,24`).
-
-_5166 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5167 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
