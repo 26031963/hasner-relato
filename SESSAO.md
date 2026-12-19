@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 19/12/2026 08:00:13.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (95.2 MB). Acoes na janela: **1574**.
+**Medido em 19/12/2026 08:05:43.** Transcript: `4ea6564d-5fa5-42da-a153-76baff35b980.jsonl` (96.0 MB). Acoes na janela: **1577**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 08:05:11 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 08:05:09 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import datetime,os,subprocess n=datetime.datetime.now();h=n.strftime('%H:%M');d=n.strftime('%d/%m') den=subprocess.run('git merge-base --is-ancestor 382022dc4 HEAD',shell=True).returncode==0 ex=os.path.exists('logs/B3-SOLTA-INSTAVEL/pouso_p9/r.rc') q='logs/LIMPEZA-3-ORIGEM-1212-2010/PROXIMO.md';x=open(q).read() open(q,'w').write(f"- {d} {h}: conferido:  ...` |
+| 08:05:01 | Bash |  | `cd /home/ronald/saas-hasner; /bin/grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/b6fjfbo12.output \| cut -c1-250; bash /tmp/claude-1001/s/863293328147/scratchpad/colhe.sh 2>/dev/null \| cut -c1-2000 \| head -50; date` |
 | 07:59:54 | Bash |  | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 07:59:52 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import datetime,os,subprocess p='app/docs/RELATO.md';t=open(p).read();a='- 22:28 colhido PISTA-PESO construtor_c4/r.rc' assert t.count(a)==1 n=datetime.datetime.now();h=n.strftime('%H:%M');d=n.strftime('%d/%m');I='INTERVALO-PRE-ASSINALADO-CONTRATO' open(p,'w').write(t.replace(a,f"- {h} colhido {I} recorte_f14/r.rc (07:59 rc=0): controle verde com 85 tes ...` |
 | 07:59:44 | Bash |  | `cd /home/ronald/saas-hasner; /bin/grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/6b467e2c-20fd-4928-89fb-e3f7e9fc7498/tasks/bxaudbez4.output \| cut -c1-250; bash /tmp/claude-1001/s/863293328147/scratchpad/colhe.sh 2>/dev/null \| cut -c1-1500 \| head -45; date` |
