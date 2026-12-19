@@ -1497,6 +1497,8 @@ DESPACHO [nome]-E-ROTA-0512-1905: (1) UI-RETRATO-TRIAGEM -> so registro (BACKLOG
 - 10:52 colhido MOTOR-LE-O-TURNO volta_n1z/r.rc (10:51 rc=0): 20945 testes verdes sobre a main 5140f952b
 - 10:52 colhido MOTOR-LE-O-TURNO construtor_n2b/r.rc (10:51 rc=0): os dois bloqueios curados, 4 arquivos, +211/-20; diff lido inteiro e commitado so na copia, 894d670a5; suite, RED e mutantes em curso
 - 10:52 DESPACHO MOTOR-LE-O-TURNO: recorte_n2b (3 RED, 12 mutantes, 2 copias) e volta_n2b nas pistas remotas -> sessao; verif_n2b -> Codex verificador com o recorte verde; a inteira_n2b abre com tudo verde
+- 10:59 INTERVALO-PRE-ASSINALADO-CONTRATO: controle do recorte_f15 vermelho em 9 casos do selo L-086; causa na f15, segundo escritor da dobra (motor_calculo_v2.py:3116). Filas do recorte_f15 paradas por mim, mutantes sem valor; a volta inteira segue para listar os outros vermelhos
+- 10:59 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: construtor_f16 -> Codex construtor (a publicacao da dobra volta para dentro do escritor; LEI-AKITA 7, o selo nao muda)
 - 09:41 ESMERIL-DA-FABRICA volta_a10 e PISTA-PESO volta_c8: o passo de recomposicao quebraria (o repositorio recusa merge --squash com merge.ff=false); trocado por aplicar o diff em 3 vias e relancados, sem nada perdido. As duas juntam com a main sem conflito; o apply so roda na largada. Seguem esperando o pouso da B3-SOLTA-INSTAVEL.
 - 22:28 colhido PISTA-PESO construtor_c4/r.rc (22:20 rc=0): cura os 4 bloqueios da c3 em 3 arquivos; 19 casos e 14 mutantes são alegação do construtor; commit deb6bde4c só na cópia.
 - 22:28 DESPACHO PISTA-PESO: verif_c4 (leitura) -> Codex | prova_c4 (controle, RED e 14 mutantes) -> VM, depois do selo_c4 da ESCADA
