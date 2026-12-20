@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 10:38** · publicado em **20/12/2026 10:38** (UTC-3)
+> Ultima resposta processada: **20/12/2026 10:40** · publicado em **20/12/2026 10:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 10:40 · sessao 3b1ed3a9690c · - · - · origem=Ronald (tmux)
+
+**ORFAS 2 — NAO ABRE, pergunta (1).** O risco estrutural existe, pois a autoria é resolvida antes do savepoint. Nenhum produtor real da falha foi encontrado nas portas examinadas. O cron resolve o ator sem consultar o banco. A batida, o login web e as portas autenticadas já resolvem o usuário antes dos atos auditados. `app/core/observ.py:17-32,110-137`, `app/api/views.py:392-398`, `app/core/views.py:42-68`, `app/config/settings/base.py:34-44`. Incidência em produção [nao verificado].
+
+**ORFAS 3 — NAO ABRE, pergunta (1).** O ramo da foto exige pergunta recém-criada. Os produtores reais executam dentro de transação externa e mantêm a trava do colaborador pelo PK, impedindo a concorrência apontada. `app/chamados/services/disputa_emissao.py:490-510,704-720,769-775,1173-1183,1434-1436`, `app/chamados/models.py:3287-3306`.
+
+A chamada adicional da fábrica está protegida no cartório, no consumidor de eventos e no backfill. O smoke recusa banco de produção. `app/chamados/services/fabrica_da_celula.py:160-176`, `app/ponto/services/cartorio.py:1073-1102,1180`, `app/chamados/reconciliador.py:1713-1718`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:467-475,538-539`, `app/chamados/management/commands/smoke_chamados.py:31-45`.
+
+Nenhum produtor real sem proteção identificado. Incidência e dinheiro errado [nao verificado].
 
 ## 20/12 10:38 · sessao 3b66087a2ca2 · - · - · origem=Ronald (tmux)
 
@@ -915,107 +925,4 @@ Suite, RED na BASE, morte dos mutantes, confirmação independente do hash e imp
 
 A certificação permanece com o Code e o opus verificador.
 
-## 20/12 09:57 · sessao 1d99933b1c5d · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: vermelho | proximo: corrigir as divergencias remanescentes do desenho e reconferir | onde: bin/simular_folha.sh:68
-
-## 1. Reconferência das divergências
-
-| Item | Veredito | Conferência |
-|---|---|---|
-| E1 suite | Verde | Sim. O temporário independente de `_RCF` preserva o repasse de sinais e permite publicar o bruto depois da devolução da vez. `bin/suite.sh:210-223,959-998` |
-| E1 sombra | **Vermelho** | A herança está incompleta e a unidade por ocupação pode esconder tentativas distintas. `bin/sombra.sh:606-615`, `bin/simular_folha.sh:67-70` |
-| E3 | **Vermelho** | A fotografia identifica mudança do arquivo, mas ainda permite atribuí-la à tentativa errada. `bin/registro_job.py:429-445,512-518` |
-| E5 | Verde | Frase corrigida. Todos os avisos, inclusive os do próprio Bash quando o módulo falta, usam o canal seguro ou `/dev/null`. `bin/suite_impacto_host.sh:27-33`, `bin/volta_intermediaria.sh:31-57` |
-| E6 | **Vermelho** | Ainda falta distinguir executor que não nasceu de executor que devolveu legitimamente 126 ou 127. `bin/registro_job.py:417-427,487,512-518` |
-| E7 | **Vermelho** | A representação perde a descrição da árvore já medida e deixa indefinido o momento da declaração imutável. `bin/suite.sh:180-195,307-318,668-689,935-944` |
-| E8 | Verde no desenho | As três fixtures restauradas ficam sem escritor adjacente. Execução futura [nao verificado]. `bin/tests/test_suite_impacto_host_mundo.sh:106-113,223-229`, `bin/tests/test_suite_impacto.py:114-119`, `bin/tests/test_volta_intermediaria_rc.sh:10-40` |
-| `executa` | Verde no princípio | A exceção explícita resolve a incompatibilidade apontada por x_5. O orçamento anterior ao comando inclui reserva, publicação de `rodando` e recuperação. `x_3_contrato_atual.md:8-9`, `bin/registro_job.py:429-518` |
-| Comando | **Vermelho** | Selecionar todo argumento iniciado por `--` pode gravar um valor posicional secreto. `executa` admite comandos arbitrários. `bin/registro_job.py:710-714` |
-
-### E6 — frase corrigida
-
-Bruto da pista vem do recibo identificado, inclusive quando uma decisão posterior de transporte ou certificação impede o verde. Bruto desconhecido permanece nulo. A recusa de montagem anterior ao Ruff também deixa bruto nulo, pois o `ruff_rc=71` é atribuído pela porta. A exigência de decisão pela CLI e API está resolvida no texto. (`bin/suite.sh:787-815,833-853`, `bin/volta_intermediaria.sh:75-94`, `bin/registro_job.py:335-351,407-414,725-732`).
-
-### E7 — frase corrigida
-
-A árvore conserva também a descrição de `ARVORE_RUN`, que distingue cópia suja, ausência de Git, subpasta e falha de medição. A reconferência na vez ocorre somente quando há `DIR`. Falta definir como conservar a declaração imutável quando a suite abre seu ID antes da volta e da escolha da rota. (`bin/suite.sh:62-71,180-208,307-318,679-698`, `app/docs/CORTES.md:756`).
-
-A regra de obra está resolvida no texto. O caminho seletivo recebe o ambiente herdado por `vizinhos_da_volta.py` e `suite_impacto.py`. (`bin/vizinhos_da_volta.py:27-33`, `bin/suite_impacto.py:298-306`).
-
-Para o comando, conservar somente nomes de opções identificados como tais pela porta. Em comando opaco, um argumento como `--SEGREDO` pode ser simplesmente um valor entregue ao programa. (`bin/registro_job.py:423,710-714`).
-
-## 2. E1 sombra — universo e titulares
-
-A equivalência cabe para etapas internas de uma mesma operação. A regra geral por ocupação **não cabe integralmente no contrato literal**.
-
-Uma foto chama `sombra.sh --conferir` e `--cobre-competencia`, cada qual com RC próprio. Além disso, `--com-a-sombra` admite qualquer comando, inclusive duas sondas `sombra.sh --rodar` distintas sob a mesma trava. A exceção de `suite --na-vez` trata expressamente da mesma execução. A ocupação da trava, isoladamente, é insuficiente para estabelecer essa identidade. (`bin/simular_folha.sh:67-77`, `bin/sombra.sh:606-615,637-647`, `x_3_contrato_atual.md:7-9,25`).
-
-Há ainda duas divergências operacionais.
-
-- `simular_folha par` e `diff_janela_he_total.sh` também podem ser chamados com trava herdada pelo comando admitido em `--com-a-sombra`. A regra de herança precisa alcançá-los. (`bin/sombra.sh:606-615`, `bin/sombra_trava.sh:21-22`).
-- Fechar FD 8 no titular garante o fechamento daquele descritor. Descendentes podem conservar o descritor herdado. O fechamento do registro precisa respeitar a devolução efetiva, sem alterar a posse da trava existente. (`bin/sombra_trava.sh:4-7,26-38`).
-
-**Titulares encontrados na cópia**
-
-| Titular | Aquisição |
-|---|---|
-| `sombra.sh` | `bin/sombra.sh:592,605,610,641` |
-| `simular_folha.sh` | `bin/simular_folha.sh:67,96` |
-| `diff_janela_he_total.sh` | `bin/diff_janela_he_total.sh:18` |
-
-Existem também aquisições breves para sondagem em `bin/handoff_sessao.sh:263-275` e `bin/disjuntor.py:435-454`. As fixtures adquirem travas descartáveis em `bin/tests/test_disjuntor.sh:244,251,307,646` e `bin/tests/test_b3_solta_sozinho.sh:817-818`.
-
-Nenhum selo pétreo encontrado nomeia os dois scripts. A referência a `simular_folha.sh` está em `bin/tests/test_crons_na_documentacao.sh:18-23`, fora da lista de `bin/codex_pergunta.sh:345-358`.
-
-## 3. E3 — identidade do recibo
-
-A foto distingue reescrita byte a byte idêntica quando muda o inode, mtime ou ctime. Em reescrita no mesmo inode, depende da mudança observável dos timestamps. A casa já utiliza essa comparação, acrescentando `st_dev`. Garantia absoluta da resolução do sistema de arquivos [nao verificado]. (`bin/colher_rc.py:54-63`, `bin/codex_pergunta.sh:868-879`).
-
-| Rotina | Efeito encontrado |
-|---|---|
-| Compressão | Seleciona `.log`. `bin/retencao_disco.py:385-407` |
-| Colheita | Confere o recibo e publica PROXIMO e RELATO. `bin/colher_rc.py:94-111,155-168` |
-| ACORDA | Lê o recibo e registra sua própria trilha. `bin/acorda.py:82-114` |
-| Rito dos avais | Documenta movimentação do `r.rc` para `vN/`, preservando mtime. Efeito sobre ctime [nao verificado]. `bin/rc_sem_colher.py:115-125` |
-
-O rito dos avais está fora da varredura atual de pastas de obras. Corrigir a expressão de x_1 para `logs/<OBRA>/`, conforme x_3. (`bin/registro_job.py:541-549`, `x_3_contrato_atual.md:10`).
-
-**Contraexemplo decisivo.** A tentativa A fotografa um recibo velho. Uma tentativa B, cuja reserva falhou, executa diretamente e reescreve o mesmo recibo. A termina sem escrevê-lo e fotografa a versão produzida por B. Pela regra de x_1, existe exatamente um registro terminado com a foto atual. O recibo de B seria falsamente COBERTO. (`bin/registro_job.py:429-445,512-518`, `app/docs/MODO-CHAT-CODEX.md:24-30`).
-
-Mudança da foto precisa estar acompanhada de vínculo comprovado ao produtor. Sem essa prova, permanece INDETERMINADO. A etapa preparada previamente também requer vínculo pelo insumo declarado, pois a regra atual ainda depende de sobreposição temporal. A busca do vínculo deve alcançar registros anteriores à janela que tenham produzido recibos dentro dela. (`bin/registro_job.py:536-552,636,655`).
-
-## 4. E8 — retorno dos três selos
-
-Pela inversão dos hunks de x_6, as fixtures restauradas deixam de copiar o módulo. Assim, nenhuma delas escreveria JSON do registro.
-
-| Selo | Local da porta | Destino hipotético com o módulo adjacente e a raiz padrão de x_1 |
-|---|---|---|
-| MUNDO | `$T/porta/` e `$T/git-montagem/` | `$T/logs/registro_jobs` |
-| Impacto | `self.root/porta/bin/` | `self.root/porta/logs/registro_jobs` |
-| Volta RC | `$T/<caso>/bin/` | `$T/<caso>/logs/registro_jobs` |
-
-(`bin/tests/test_suite_impacto_host_mundo.sh:106-113,223-229`, `bin/tests/test_suite_impacto.py:74-119`, `bin/tests/test_volta_intermediaria_rc.sh:10-40`, `bin/registro_job.py:59-68`).
-
-O retorno é compatível com as portas registrando, desde que os avisos de escritor ausente respeitem E5. Há provas que exigem diagnóstico exato e seriam afetadas por esses avisos. (`bin/tests/test_volta_intermediaria_rc.sh:83-90`, `bin/tests/test_suite_impacto.py:1025-1037`).
-
-Igualdade byte a byte com o blob da main e execução dos três selos [nao verificado]. A cópia fornecida não contém o repositório Git.
-
-## 5. REDs ainda furados
-
-| RED | Regra quebrada que poderia passar | Asserção que falta |
-|---|---|---|
-| E1 suite | Publicação prematura em `_RCF` ou demora no repasse de sinais. | Bruto separado, prontidão de `_RCF` e repasse de TERM, INT e HUP enquanto o executor existe. `bin/suite.sh:959-990` |
-| E1 sombra | `par` ou diff abre registro sob trava herdada. | Executá-los também dentro de um titular anterior e observar a devolução efetiva. `bin/sombra.sh:610-615`, `bin/simular_folha.sh:96-101` |
-| E3 | Foto de relance descoberto atribuída à tentativa registrada. | Relance concorrente sem registro, reescrita idêntica e tentativa ainda aberta declarando o caminho. `bin/registro_job.py:429-445,512-518` |
-| E4 | Perda com rastro desaparece do censo. | Cobrar também a classificação do rastro independente e a declaração de quantidade desconhecida quando não há rastro. `bin/registro_job.py:525-622` |
-| E5 | Escritor permanentemente desativado. | Exercitar a porta verdadeira com escritor disponível e indisponível, incluindo FD fechado. `bin/tests/test_registro_job.sh:240-246` |
-| E6 | Falha de `execvpe` registrada como bruto 127. | Comparar comando inexistente com comando que efetivamente devolve 127. `bin/registro_job.py:417-427,512-518` |
-| E7 | Obra correta apenas na volta inteira, árvore incorreta ou segredo em argumento iniciado por `--`. | Exercitar também a volta seletiva, conferir SHA efetivamente medido, descrição e argumento secreto posicional. `bin/suite.sh:307-318,180-195`, `bin/registro_job.py:710-714` |
-| E8 | Ambas as variantes omitem o registro e apresentam decisões iguais. | Exigir execução da porta nas duas variantes e JSON terminado com o RC observado na variante com escritor. `bin/tests/test_suite_impacto_host_mundo.sh:139-159`, `bin/tests/test_registro_job.sh:606-615` |
-
-**Decisão:** o construtor ainda precisa receber as correções de E1 sombra, E3, E6, E7 e comando. Elas alteram o comportamento a construir. (`app/docs/CORTES.md:756`, `bin/sombra.sh:606-615`, `bin/registro_job.py:417-445`, `bin/suite.sh:180-195`).
-
-Conferência exclusivamente por leitura. Uma janela do subagente excedeu a dieta, com 152 linhas em `bin/tests/test_suite_impacto_host_mundo.sh:552-703`. Nenhum teste foi executado. Efeito em produção [nao verificado].
-
-_5582 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5583 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
