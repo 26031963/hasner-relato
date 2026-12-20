@@ -1,4 +1,4 @@
-AVISO: CLEAR devido desde 06:53
+AVISO: CLEAR devido desde 07:24
 PAREI: censo-SELOS-LENTOS-CENSO-300 | RESPONDIDA por aval conferido (06:10) -- faltava o recibo da conferencia da ORDEM-VIVA-1912-1005; construtor_nv1 aberto na vaga 1
 
 PAREI: ! ABONO-LE-O-CATALOGO B3 | espera Ronald -- (20/12 05:32) pronta para pousar, opus final APROVADO, TXT igual em 10, 11 e 12; falta so `libera B3 ABONO-LE-O-CATALOGO`; com ele: rearme, commit do merge na copia e pouso_ja10b -- (05:51) a main andou para 464118b3a: juncao refeita em /home/ronald/wt-abono-ja11, arvore f746698c7; a inteira_ja11 e novo opus final vem antes do pouso
@@ -1165,6 +1165,14 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:15 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab2 -> Codex, em espera pela janela das 06:00-07:30 -- causa lida no codigo: o segundo cadastro do teste trava o primeiro para numerar a matricula (app/colaboradores/models.py:436) e a pergunta de ordem le esse resto; o comando nao muda; diag_ab1 confirma na execucao
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
+- 07:24 o aviso de clear das 06:53 foi RESPONDIDA por clear_auto (07:23); o topo volta a AVISO desde 07:24 por pedido do hook de Stop (janela sem operador)
+- 07:24 colhido RETIRA-PRIORIDADE-2012-0040 r.rc (07:23 rc=0): conferencia verde, 0 perguntas de lei, recibo gravado; PISTA-PESO construtor_c11 aberto 07:23 na vaga 1; bloqueios 6 -> 2, sem LACO
+- 07:23 retomada pelo HANDOFF-SESSAO.md (clear_auto): aviso de clear das 06:53 marcado como RESPONDIDA; vaga 1 = PISTA-PESO construtor_c11; vaga 2 livre, sem brief pronto ate a sondas_2012
+- 07:23 HJ-066: proximo passo escrito (faltava desde a colheita das 07:07); espera volta_c1 e verif_c1, cadeia viva
+- 07:21 avais RETOMA-VAGA e COLHE-AUTO (repetidos): todas as travas das obras da ordem conferidas, cada uma com processo vivo na cadeia dela; a segunda vaga de construtor fica sem brief pronto ate a sondas_2012
+- 07:21 DESPACHO FILA-LIVRE: sondas das linhas sem numero da entrada_2012 -> Codex leitura (sondas_2012); sem medida nenhuma abre construtor (ENTRADA-DE-OBRA)
+- 07:21 DESPACHO PISTA-PESO: conferencia do aval RETIRA-PRIORIDADE-2012-0040 -> Codex verificador; verde grava o recibo e abre o construtor_c11 em cadeia
+- 07:21 colhido PISTA-PESO construtor_c11/r.rc (07:20 rc=2) -- recusa antes do Codex: faltava o recibo da conferencia do aval RETIRA-PRIORIDADE-2012-0040; relancado em cadeia
 - 07:20 PUXADA PISTA-PESO -> vaga 1 (construtor_c11)
 - 07:20 colhido PISTA-PESO verif_c10c/r.rc (07:18 rc=0) -- bloqueia 2 (eram 6 na c6), fila 8, os dois procedentes: falha de leitura antes do lancamento prende o peso (pista_roda.sh:83) e a volta deixa id que o servidor antigo reutiliza (pista.sh:151); fila no saldo, logs/PISTA-PESO/verif_c10c/triagem.md; DESPACHO PISTA-PESO: construtor_c11 -> Codex
 - 07:18 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_m4/r.rc (07:17 rc=0) -- 3 linhas na fixture, nenhuma assercao mexida, commit b8b805ee6 na copia; DESPACHO COMPETENCIA-PAGA-UM-JUIZ: volta_m4 -> pista; verif_m4 -> Codex, com a volta verde e o recorte_m2 no esperado
