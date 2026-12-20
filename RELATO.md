@@ -795,6 +795,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 00:20 vagas do construtor Codex: 2 livres, sem obra que caiba; li o PROXIMO.md das obras tocadas em 48 h e as abertas esperam rc, pouso, data ou resposta. FURO-APURADO segue atras do pouso da ABONO (mesmos arquivos); a trava escrita da ENTRADA-DE-OBRA venceu e a volta_cl1 esta rodando.
 - 00:20 O50-CELULA-APOS-DESLIGAMENTO: diff_c9 espera a trava da sombra, que o cron refaz agora; com a foto nova, a base e medida de novo
 - 00:20 DESPACHO DESLIGADO-PORTA-DO-CHAMADO: sonda de leitura devida desde 18/12 (chamado vivo nascido para desligado depois do deploy) -> Codex sonda (medida_prod2)
+- 00:21 colhido REABRIR-QUESTIONARIO-DESTRUTIVO volta_rq2/r.rc (00:20 rc=1): 20958 testes, 4 vermelhos, duas causas. Tres sao a catraca da leitura composta (acoes_disputa.py:118 pergunta a pergunta crua); um e o fio.py:489, que consulta DisputaSupervisao sem faltar disputa. O teto do modal, vermelho na rq1, passou
+- 00:21 DESPACHO REABRIR-QUESTIONARIO-DESTRUTIVO: volta 3 -> Codex construtor (construtor_rq3)
+- 00:22 colhido DESLIGADO-PORTA-DO-CHAMADO medida_prod2/r.rc (00:22 rc=0): desde o deploy de 18/12 11:46, 0 chamados vivos nascidos para desligado, com 409 chamados no controle; nenhuma demissao vencida sem desligamento. A prova da porta (fatia 1/2) fecha; a 2/2 segue como passivo registrado
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
@@ -15090,6 +15093,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 00:21:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c55b946aec (674 car., na trilha privada)
 
 **20/12 00:04:10 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:2d12f96a79 (50 car., na trilha privada)
 
