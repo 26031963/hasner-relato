@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 19:44** · publicado em **20/12/2026 19:45** (UTC-3)
+> Ultima resposta processada: **20/12/2026 19:50** · publicado em **20/12/2026 19:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 19:50 · sessao 9d9950986a6a · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code roda os quatro REDs, opus confere APROVA-DIFF | onde: bin/trava_teste.sh:112
+
+Construção entregue nos quatro arquivos autorizados. A validação verde nesta volta é de sintaxe. Selos, suite e mutantes em execução [nao verificado]. [nao verificado]
+
+## Decisões implementadas
+
+| Decisão | Implementação | Onde |
+|---|---|---|
+| D1 | Classes extraídas da lei escrita. Identificação por `CODEX_OBRA`, motivo da suite ou caminho da cópia. | `bin/trava_teste.sh:72`, `bin/trava_teste.sh:112` |
+| D2 | Inscrição sob guarda, sequência de chegada, eleição por classe e sequência, publicação atômica e preservação do fd 9. | `bin/trava_teste.sh:159`, `bin/trava_teste.sh:175`, `bin/trava_teste.sh:272`, `bin/trava_teste.sh:305` |
+| D3 | Exclusão de bilhetes mortos, zumbis ou com starttime divergente. | `bin/trava_teste.sh:59`, `bin/trava_teste.sh:198` |
+| D4 | Prazo único, default 3600, saída 75 no vencimento e retorno do rc do comando. | `bin/trava_teste.sh:22`, `bin/trava_teste.sh:169`, `bin/trava_teste.sh:268`, `bin/trava_teste.sh:308` |
+| D5 | Consulta passiva pelo inode em `/proc/locks`. Handoff exibe titular e fila por `--quem`. | `bin/trava_teste.sh:205`, `bin/trava_teste.sh:227`, `bin/handoff_sessao.sh:263` |
+| D6 | Exclusão das cópias antigas pelo mesmo arquivo de trava. | `bin/trava_teste.sh:21`, `bin/trava_teste.sh:245` |
+| D7 | Quatro REDs com travas isoladas. | `bin/tests/test_trava_teste.sh:100`, `bin/tests/test_handoff_sessao.sh:234` |
+| D8 | Sombra conserva seu mecanismo. Selo pétreo segue para APROVA-DIFF. | `bin/handoff_sessao.sh:274`, `CLAUDE.md:297` |
+
+## REDs e mutantes
+
+| RED | Regra cobrada | Mutante proposto |
+|---|---|---|
+| Precedência | L chega primeiro, seguido de M e P. Exige P → M → L, inclusive após alteração da precedência na fixture. `bin/tests/test_trava_teste.sh:237` | Em `bin/trava_teste.sh:160`, trocar `return bilhete["classe"], bilhete["seq"]` por `return bilhete["seq"]`. |
+| FIFO | Inscrições confirmadas de A, B e C. Exige A → B → C. `bin/tests/test_trava_teste.sh:257` | Em `bin/trava_teste.sh:160`, trocar `return bilhete["classe"], bilhete["seq"]` por `return bilhete["classe"], -bilhete["seq"]`. |
+| Morte | Mata A com SIGKILL, cobra seu desaparecimento da fila e a execução de B. `bin/tests/test_trava_teste.sh:265` | Em `bin/trava_teste.sh:198`, trocar `if vivo(b) and b["prazo"] > agora` por `if b["prazo"] > agora`. |
+| Espiada | Mantém A inscrito durante a cessão de H, intercepta tentativas de flock da VM e exige a vez de A. `bin/tests/test_handoff_sessao.sh:276` | Em `bin/handoff_sessao.sh:263`, trocar `if _vm=$(bash "$RAIZ/bin/trava_teste.sh" --quem); then` por `if _vm=$(flock -n /tmp/juliani_db_test.lock true; bash "$RAIZ/bin/trava_teste.sh" --quem); then`. |
+
+Resultado dos quatro REDs e respectivos mutantes [nao verificado].
+
+## Prova desta volta
+
+- `bash -n` passou nos quatro arquivos. [nao verificado]
+- A compilação em memória dos blocos Python passou com `PYTHONDONTWRITEBYTECODE=1`. [nao verificado]
+- `git diff --check` passou. [nao verificado]
+- O diff contém somente os quatro arquivos autorizados.
+
+A execução dos selos e a certificação RED-CERTO ficam para o Code, conforme o rito solicitado. [nao verificado]
 
 ## 20/12 19:44 · sessao 1f506b28fb3a · BO-ROTULO-FILA-DO-LAUDO-J1 · verificador · origem=Code
 
@@ -1792,13 +1831,4 @@ A medida_c15 e os passos de 20/12 continuam [nao verificado].
 - Confere a pétrea de `test_handoff_sessao.sh` por nomear `hook_stop_fila1`. Codex constrói a nova fatia, opus confere com APROVA-DIFF. `bin/tests/test_handoff_sessao.sh:208-216`; `bin/codex_pergunta.sh:338-359`; `CLAUDE.md:293-303`.
 - A dona segue ESMERIL-DA-FABRICA. `app/docs/BACKLOG.md:2985,3425,3428`. A ausência de sobreposição com `volta_a16c` permanece [nao verificado].
 
-## 20/12 19:04 · sessao f6c2a027b03f · - · - · origem=Ronald (tmux)
-
-- Os “não respondem” conferem. O182 trata da porta única, as versões 3B e o RUNNER tratam da orquestração, DIAL trata das vagas Codex, ESTOQUE e ACORDA destinam saldos ao orquestrador. TRAVA-E-SITIO item 2 foi substituído e ROTA-DA-PISTA trata da escolha da pista. `app/docs/BACKLOG.md:1637,891,2409,2680`, `app/docs/PROMPTS.md:3925,3931-3934`, `app/docs/CORTES.md:638,762-766,795,798`.
-- Preservar L-074, pouso próprio de instrumento, concorrência com revisão e mutantes verdes. `app/docs/LEIS.md:103,133`, `CLAUDE.md:171-174`, `app/docs/CORTES.md:747`.
-- O selo do handoff é pétreo por nomear `hook_stop_fila1`. Codex constrói, opus confere com APROVA-DIFF antes do merge. `bin/tests/test_handoff_sessao.sh:207-216`, `bin/codex_pergunta.sh:345-358`, `CLAUDE.md:297-306`.
-- Dona ESMERIL-DA-FABRICA, registrar complemento ou fatia na linha existente, dentro do bloco preservado pelo gerador. Sobreposição com a16c [nao verificado]. `app/docs/BACKLOG.md:2985,2988,3425,3428`, `bin/gerar_backlog.py:103-121`, `.claude/skills/paradas-e-avais/SKILL.md:40-42`.
-- Registrar o aval literal no `app/docs/CORTES.json` com `fatia: ESMERIL-DA-FABRICA`, como no precedente `app/docs/CORTES.json:2753-2758`. O escritor `bin/gerar_cortes.py:23-32,114-136` gera CORTES.md e atualiza SEUS CORTES no RELATO. Indexar o ato sem lei nova conforme `bin/tests/test_leis_indice.sh:4-14`, `app/docs/LEIS.md:140`.
-- A referência 821 corresponde à precedência da 1005. O texto foi repetido na vigente 1012 em `app/docs/CORTES.md:826-830`, com marcador `app/docs/BACKLOG.md:8`.
-
-_5907 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5908 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
