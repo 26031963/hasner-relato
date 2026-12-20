@@ -644,6 +644,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 17:11 vagas de construtor 1 e 2 livres: nenhuma obra andavel; FURO-APURADO-FALSE-EM-VEZ-DE-NONE travada por COMPETENCIA-PAGA-UM-JUIZ, PAR-NAO-ADJACENTE por INTERVALO-PRE-ASSINALADO-CONTRATO, O50-CELULA-APOS-DESLIGAMENTO pelo contrato_f2
 - 17:11 colhido MAPA-TRAVAS leitura_c8/r.rc (17:10 rc=0): 11 partes entregues, todas com achado; a c8 traz inversao entre periodo aquisitivo e agendamento de ferias, e deixou cadeias por fechar
 - 17:11 DESPACHO MAPA-TRAVAS: sintese e minuta do contrato de ordem -> Codex leitura (logs/MAPA-TRAVAS/sintese_s1); nada se constroi
+- 17:12 superado MAPA-TRAVAS sintese_s1/r.rc (17:12 rc=9): eu a parei; levava so 11 das 17 partes entregues e 416 KB de anexo, acima do corte de 300 KB do wrapper
+- 17:12 DESPACHO MAPA-TRAVAS: sintese e minuta do contrato -> Codex leitura (logs/MAPA-TRAVAS/sintese_s2), com as 17 partes reduzidas as secoes de inversao, guarda, alcance e cobertura (288 KB)
+- 17:14 colhido O50-CELULA-APOS-DESLIGAMENTO contrato_f2/r.rc (17:13 rc=0): achado; as tres opcoes de eh_dia_trabalho reprovam (False cria FT em motor:2732-2753; None vira trabalho em alimentacao:514; zerar so o previsto aciona o bloqueio de feriado sob janela de HE, motor:1621-1625, amostra conferida); os sitios monetarios sao da DIA-DA-BATIDA-JUIZ-UNICO (CORTES.md:855) e a protecao da entregue (espelho:1337-1345, TXT reemitido) falta provar; 0 perguntas de lei
+- 17:14 PUXA O50-CELULA-APOS-DESLIGAMENTO fatia 2/4 -> DIA-DA-BATIDA-JUIZ-UNICO: o previsto zero depois do desligamento move dinheiro pelo motor, e a particao e da DIA; construtor da fatia 2 fechado ate a DIA pousar e os 4 portoes do item 5 do laudo fecharem; fatia 1 segue na verif_c16
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
