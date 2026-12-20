@@ -1,5 +1,6 @@
 ESPERANDO: /home/ronald/saas-hasner/bin/codex_pergunta.sh | pid=3806323 | arquivo=/home/ronald/saas-hasner/logs/codex/O50-CELULA-APOS-DESLIGAMENTO_20261219_224920_3806323.jsonl
 PAREI: censo-O50-CELULA-APOS-DESLIGAMENTO | espera Codex
+AVISO: CLEAR devido desde 23:14
 
 PAREI: ! CLEAR | RESPONDIDA por Ronald (22:46, segue) -- (19/12 22:45) PRONTO PARA CLEAR; marco: c4 da O50 colhida e commitada na copia, censo c5 colhido, voltas a10 e rf2 verdes, recorte or2 no esperado, volta_lt1 vermelha por relogio solto e construtor_lt2 no Codex; proximo: colher a conferencia do aval O50-DIA-POS-DEMISSAO-1912-2245 (logs/avais/O50-DIA-POS-DEMISSAO-1912-2245/r.rc) e so com o verde registrar a regra; depois decisao_c5 e dirigida_c4 para o construtor_c5, e construtor_lt2; todos os atos estao destacados com rc em arquivo
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por censo fechado (22:44) -- brief da lt2 corrigido e aceito pelo portao
@@ -719,6 +720,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:09 DESPACHO BUG-ORFAO-COM-PAR: controle, RED, 5 mutantes e o teto de consultas por batida (rc proprio) -> pistas; a volta_or3 so parte com o teto medido, porque a trava nova acrescenta consultas e o teto de hoje tem folga zero
 - 23:09 DESPACHO BUG-ORFAO-COM-PAR: conta das consultas que a or3 acrescenta por batida e como reduzir -> Codex leitura (a pista3 estima mais de 5 h de fila)
 - 23:09 DESPACHO PETREA-WRAPPER-SALDO: as tres perguntas da ENTRADA-DE-OBRA para cada item do saldo -> Codex leitura
+- 23:13 colhido PETREA-WRAPPER-SALDO entrada/r.rc (23:13 rc=0): nenhum dos 9 itens vira obra; defeitos menores seguem no codigo, com 0 caso no repositorio nos que o censo alcancou (a arvore viva tem 4 pastas vazias em .claude/, que o git nao versiona); fechada sem obra no BACKLOG, com a lista e a correcao de cada um em logs/PETREA-WRAPPER-SALDO/entrada/r.md
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
 - 20:26 colhido HAIKU-INSUMO-WKGOV-V2-pre r.rc (20:24 rc=0): texto corrigido verde, 0 divergencias; nada registrado, espera o aval
 - 20:26 colhido PIRAMIDE-DOS-JUIZES construtor_p3a/r.rc (20:24 rc=0): guarda entregue, 3 arquivos, 101 de 103 perguntas classificadas, 26 arestas, passivo 3 (FE05, HL31, status_do_dia_lavrado); testes ainda nao rodados

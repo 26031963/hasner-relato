@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 23:13** · publicado em **19/12/2026 23:12** (UTC-3)
+> Ultima resposta processada: **19/12/2026 23:13** · publicado em **19/12/2026 23:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 23:13 · sessao 35a23935b075 · PETREA-WRAPPER-SALDO · leitura · origem=Code
+
+RESUMO: achado | proximo: fechar saldo sem obra nova, com saidas locais | onde: app/docs/BACKLOG.md:3386
+
+A PETREA pousou em 18/12, conforme o registro versionado. A linha do saldo permanece aberta. A análise aplica as três perguntas da ENTRADA-DE-OBRA ao código atual. (`app/docs/BACKLOG.md:2986`, `app/docs/BACKLOG.md:3386`, `CLAUDE.md:233-238`)
+
+### 1. Selo como symlink
+
+- **JÁ FAZ?** Parcialmente. O inventário recusa symlink tocado. O despacho ainda lê o blob da árvore Git sem conferir seu modo, permitindo interpretar o alvo do link como conteúdo do selo. (`bin/codex_pergunta.sh:406-420`, `bin/mao_unica.py:173-182`, `bin/disjuntor.py:4211-4222`)
+- **QUANTO AFETA?** Censo físico de `bin/tests/` encontrou 155 arquivos regulares e **0 symlinks**, coerente com a medida de 17/12 registrada em `app/docs/BACKLOG.md:3386`. Despachos afetados [nao verificado].
+- **CABE NA ORIGEM?** Sim. Conferir o modo regular em `_texto_da_arvore`. O despacho já sabe recusar quando o leitor retorna `None`. (`bin/mao_unica.py:173-182`, `bin/disjuntor.py:4211-4213`)
+
+### 2. Selo vazio
+
+- **JÁ FAZ?** Não na CLI. Arquivo vazio e ausente recebem a mesma representação, produzindo `NAO SEI`. O merge já segue outro ramo e cobra recibo para `bin/`. (`bin/mao_unica.py:173-195`, `bin/mao_unica.py:274-291`, `bin/disjuntor.py:2593-2603`)
+- **QUANTO AFETA?** **0 arquivos vazios** no censo físico dos 155 arquivos. Existem dois casos de teste de esvaziamento, um aceito e um recusado. (`app/docs/BACKLOG.md:3386`, `bin/tests/test_codex_pergunta.sh:620-625`)
+- **CABE NA ORIGEM?** Sim. Distinguir ausência de conteúdo vazio no leitor existente. (`bin/mao_unica.py:274-278`)
+
+### 3. Pasta vazia em `.claude/` na encadeada
+
+- **JÁ FAZ?** Não. O inventário emite `TOCADO` para pasta nova. `_enc_commit` pula caminhos terminados em `/` antes de conferir a raiz. Uma edição válida em `app/` permite armar a cadeia. (`bin/codex_pergunta.sh:395`, `bin/codex_pergunta.sh:423`, `bin/codex_pergunta.sh:684-690`)
+- **QUANTO AFETA?** Censo físico encontrou 18 arquivos, 19 diretórios contando a raiz e **0 diretórios vazios** em `.claude/`. O caso `enc_petrea` tem dois subcasos com arquivos, nenhum com pasta vazia. (`bin/tests/test_codex_pergunta.sh:1422-1426`)
+- **CABE NA ORIGEM?** Sim. Conferir a raiz antes de pular o diretório em `_enc_commit`. (`bin/codex_pergunta.sh:684-687`)
+
+### 4. `crons.py` como pasta
+
+- **JÁ FAZ?** Parcialmente. A regex só reconhece o caminho exato. Quando o arquivo regular existe na base, sua substituição por pasta já é recusada pela detecção do arquivo desaparecido. (`bin/codex_pergunta.sh:328`, `bin/codex_pergunta.sh:395-425`)
+- **QUANTO AFETA?** Dois arquivos chamados `crons.py`, somente um no caminho protegido. **0 pastas homônimas** na cópia. Quatro sítios de teste criam o arquivo regular. (`app/config/crons.py:308`, `app/core/management/commands/crons.py:21`, `bin/tests/test_codex_pergunta.sh:525,1142,1162,1258`)
+- **CABE NA ORIGEM?** Sim. Ampliar a expressão de `p_crons` para incluir o diretório e seus descendentes. O despacho já consome essa expressão. (`bin/codex_pergunta.sh:328`, `bin/disjuntor.py:4125-4131`)
+
+### 5. Regex repetidas
+
+- **JÁ FAZ?** O despacho já reaproveita as regex e a lista do wrapper. Permanecem três famílias repetidas entre `PROIBIDOS` e `_PETREA_RE`, com escopos distintos e divergência entre `$` e `\Z`. Quais regex o w3 apontou especificamente [nao verificado]. (`bin/codex_pergunta.sh:330-357`, `bin/disjuntor.py:4097-4131`)
+- **QUANTO AFETA?** Censo físico encontrou um `CLAUDE.md` na raiz, 18 arquivos em `.claude/` e quatro `.gitignore`. **0 caminhos encontrados que materializem a divergência** entre os padrões examinados. (`bin/codex_pergunta.sh:330-357`)
+- **CABE NA ORIGEM?** Sim. Eventual alinhamento cabe nas expressões existentes. (`bin/codex_pergunta.sh:330-357`)
+
+### 6. Nomes crus na encadeada
+
+- **JÁ FAZ?** Não integralmente. O inventário publica nomes delimitados por tabulação e quebra de linha. A lista declarada ao hook usa espaços como separador. (`bin/codex_pergunta.sh:423`, `bin/codex_pergunta.sh:682-692`, `bin/commit_so_o_declarado.sh:28-49`)
+- **QUANTO AFETA?** Dos 4.875 caminhos examinados em `app/` e `bin/`, zero possuem espaços, TAB, CR, LF ou bytes UTF-8 inválidos. **Um nome com acentos**, sujeito à representação com aspas pelo Git. (`app/docs/MAPA/Respostas_de_ação_e_destino_de_volta.md:1`). Configuração efetiva do Git e ocorrência na encadeada [nao verificado].
+- **CABE NA ORIGEM?** Sim. Recusar explicitamente na origem nomes que a representação existente não comporta, usando a saída de recusa da encadeada. (`bin/codex_pergunta.sh:679-692`, `bin/codex_pergunta.sh:1262-1265`)
+
+### 7. `md_prova_cai` dependente do relógio
+
+- **JÁ FAZ?** A perda silenciosa de bytes está tratada por `_MDRC=1` e `_IRC=3`. O teste continua dependente do prazo de 20 segundos diante do `CONT` previsto para 22 segundos. (`bin/codex_pergunta.sh:555`, `bin/codex_pergunta.sh:1196-1200`, `bin/tests/test_codex_pergunta.sh:572-578`)
+- **QUANTO AFETA?** **Um caso e um mutante**. O executor ainda considera qualquer `FALHA` como morte do mutante. Frequência de falhas pelo relógio [nao verificado]. (`bin/tests/test_codex_pergunta.sh:1638`, `bin/tests/test_codex_pergunta.sh:1744`)
+- **CABE NA ORIGEM?** Sim. Controlar as respostas das duas provas no caso existente e exigir a recusa específica pelo inventário. (`bin/tests/test_codex_pergunta.sh:572-578`)
+
+### Demais achados do x_1
+
+- **Permissão do `CLAUDE.md`.** O defeito permanece. A devolução compara somente os bits de execução. Um arquivo é alcançado por essa porta e o caso `md_modo` testa `chmod +x`. A comparação integral dos modos já obtidos resolve localmente. Ocorrências reais [nao verificado]. (`bin/codex_pergunta.sh:288-312`, `bin/tests/test_codex_pergunta.sh:593`)
+- **Virada do hook e textos.** O manual já contém a seção 5a, com conferência pelo juiz extraído, igualdade de pai, árvore e mensagem, instalação e `check`. A execução efetiva dessas conferências no pouso real [nao verificado]. (`app/docs/MODO-CHAT-CODEX.md:72-83`, `bin/hooks.sh:48-50`)
+
+### Decisão de entrada
+
+| Item | Destino | Por quê |
+|---|---|---|
+| Selo symlink | Fecha sem obra | Zero no acervo, recusa no leitor existente. `bin/mao_unica.py:173` |
+| Selo vazio | Fecha sem obra | Zero no acervo, classificação conservadora. `bin/mao_unica.py:274` |
+| Pasta vazia | Fecha sem obra | Correção na ordem das verificações. `bin/codex_pergunta.sh:684` |
+| `crons.py/` | Fecha sem obra | Base atual protegida, ajuste local de regex. `bin/codex_pergunta.sh:328` |
+| Regex repetidas | Fecha sem obra | Zero divergências materializadas no censo. `bin/codex_pergunta.sh:330` |
+| Nomes crus | Fecha sem obra | Recusa simples na encadeada. `bin/codex_pergunta.sh:679` |
+| `md_prova_cai` | Fecha sem obra | Correção no teste existente. `bin/tests/test_codex_pergunta.sh:572` |
+| Permissão do `CLAUDE.md` | Fecha sem obra | Comparação local de modo. `bin/codex_pergunta.sh:310` |
+| Virada e textos | Fecha sem obra | Roteiro já incorporado. `app/docs/MODO-CHAT-CODEX.md:72` |
+
+**Zero obras novas recomendadas**, pela regra de saída simples da ENTRADA-DE-OBRA. (`CLAUDE.md:233-238`)
+
+Execução dos testes, estado instalado do hook e frequência dos defeitos em produção [nao verificado]. [nao verificado]
 
 ## 19/12 23:13 · sessao 5646f20927e0 · - · - · origem=Ronald (tmux)
 
@@ -1413,329 +1484,4 @@ O chamador de produção identificado é `materializar_passivo_validado --apply`
 
 O modo de ensaio abre um atomic exterior e está restrito à sombra. Para preservar a ordem nesse modo, preparar as entregas de todas as empresas do recorte antes de adquirir o primeiro colaborador. `app/chamados/management/commands/materializar_passivo_validado.py:71-79,99-107`, `app/folha/export.py:630-665`.
 
-## 19/12 22:26 · sessao 5bd9467104d2 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
-
-RESUMO: bloqueia 3 | proximo: Code conferir RED e mutantes, ajustar bordas externas e carregadores AST, Ronald decidir nascimento com batida | onde: app/ponto/portas/celula.py:364
-
-## 1. Entrega c4
-
-Alterações nos sete arquivos autorizados. Sintaxe conferida pelo módulo `py_compile`, com a gravação de bytecode desabilitada. `git diff --check` e a aplicabilidade dos seis mutantes conferidos. Execução da suíte, RED e morte dos mutantes [nao verificado]. [nao verificado]
-
-| Decisão | Implementação |
-|---|---|
-| D1 | Regenerador relê o colaborador sob C antes de carregar existentes. Gerador relê donos e vínculos em lote. `app/ponto/portas/celula.py:274-303,1471-1481` |
-| D2 | Lotes de até 100 colaboradores, empresas em PK crescente, uma aquisição coletiva de C por lote, regeneração de hoje seguida da geração. `app/ponto/management/commands/gerar_celulas.py:303,356-385` |
-| D3 | Antecipação de C nas portas indicadas e nos escritores de vínculo atingidos dentro dos arquivos autorizados. `app/ponto/services/cadastro_futuro.py:30-40`, `app/escala/folgas.py:679-681`, `app/colaboradores/services/vinculo.py:1090-1100,1209-1214` |
-| D4 | Existente vetada incrementa `puladas`. Ausente continua sem nascimento. `app/ponto/portas/celula.py:1503-1506` |
-| D5 | Ato explícito permanece conforme análise abaixo. `app/ponto/portas/regen_exportada.py:271-335` |
-| D6 | Alteração exclusiva da fixture para `data_demissao=None`. `app/ponto/tests/test_sem_celula_11_afastado_tem_celula.py:68` |
-
-### Cobrança surgida durante a espera
-
-Após adquirir C, o regenerador invalida o cache de cobranças e consulta novamente. Se houver cobrança viva, exige entrega previamente travada, inclusive conferindo a ordem. Na falta dela, `EntregaNaoTravada` interrompe o atomic antes da escrita de células. O chamador precisa repetir o ato preparando a entrega na borda. `app/ponto/portas/celula.py:291-303`, `app/folha/export.py:650-665`
-
-### Convergência dos lotes
-
-O teste de falha executa a escrita real do segundo lote e lança uma exceção antes do commit daquele lote. Confere a persistência do primeiro, a ausência dos nascimentos do segundo e terceiro e a igualdade do resultado após repetir o comando. O gerador conserva as células existentes e o regenerador compara seus campos antes de reescrever. `app/ponto/tests/test_o50_celula_apos_desligamento.py:382`, `app/ponto/portas/celula.py:370-393,1507-1534`
-
-Resultado executável e duração efetiva das travas [nao verificado].
-
-## 2. Censo de travas
-
-| Chamador | Ordem encontrada |
-|---|---|
-| Cron | Entrega → C do lote → regenerador e gerador. `app/ponto/management/commands/gerar_celulas.py:369-379` |
-| Resolver dia | C adquirido antes do gerador. `app/ponto/services/veredito_celula.py:367,517` |
-| Curar resíduo BUG 115 | Chamada direta ao gerador, que adquire C. `app/ponto/management/commands/curar_residuo_bug115.py:100,138` |
-| Suplemento futuro | C antes de travar células, pela seleção compartilhada. `app/ponto/services/cadastro_futuro.py:34-40,62-73` |
-| Foto futura e foto mensal | C antes de EC. A foto mensal também prepara entrega quando entra sem C. `app/escala/folgas.py:178-183,679-681` |
-| Plano de folgas | Entrega → C → EC. `app/escala/views_plano_folgas.py:115-124` |
-| Chave de feriado | Entrega preparada quando entra sem C, seguida de C antes do `save` de EC. `app/colaboradores/services/vinculo.py:64-75,961-977` |
-| Signals de vigência e âncora | Podem chegar após escrita de EC dentro de atomic externo. Encerramento de vínculo foi antecipado no arquivo autorizado. Outros escritores externos ainda exigem censo da borda. `app/escala/signals.py:35-81,87-125`, `app/colaboradores/services/vinculo.py:903` |
-| Cadastro de tipo | Atomic externo e regeneração por colaborador. Existe risco de precisar de entrega de outra empresa depois de C anterior. `app/escala/services/cadastro_tipo.py:142,334-375` |
-| Escala automática | Fechamento da EC agora adquire C antes do `UPDATE`; regeneração subsequente acontece sob o mesmo atomic. `app/escala/services/escala_auto_executor.py:101-107`, `app/colaboradores/services/vinculo.py:689-696,1184` |
-| Exportada pelo passivo validado | C, disputa, chamado e pergunta já adquiridos; entrega precisa estar preparada na borda se houver cobrança viva. `app/chamados/services/passivo_validado.py:431-449,549`, `app/chamados/services/materializacao.py:2347-2356` |
-| Correção retroativa | O comando salva o cadastro e depois chama o regenerador, sem atomic externo explícito nesse trecho. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:164-231` |
-
-Também antecipei C no escritor da troca de calendário, no fechamento e reabertura da vigência e na execução do vínculo, pois alcançam o suplemento ou a regeneração após escrever EC. `app/colaboradores/services/vinculo.py:241,504-508,689-696,785-789`
-
-As bordas externas de cadastro de tipo e passivo validado continuam sendo achados para tratamento. A possibilidade de impasse ou recusa nominal em produção [nao verificado].
-
-## 3. D5 e lacuna de lei
-
-Com `_n == 0`, a regeneração em exportada prossegue chamando `recalcular_fechamento_mes`, `retratar_exportada` e `registrar_log`. Portanto, pode gravar fechamento, retrato e auditoria mesmo quando o veto preservou todas as células. O retrato atualiza os três campos de grade de `DiaPago` e pode criar linhas ausentes. As guardas próprias e o resultado do recálculo determinam a escrita efetiva. `app/ponto/portas/regen_exportada.py:279-335`, `app/ponto/services/dia_pago.py:482-578`, `app/core/auditoria.py:8-24`
-
-Efeito monetário de um caso nominal [nao verificado].
-
-A futura exceção de nascimento com batida apurável entraria junto ao veto, nas linhas:
-
-- Regenerador — `app/ponto/portas/celula.py:364`.
-- Gerador — `app/ponto/portas/celula.py:1503`.
-
-O corte de lei permanece pendente de Ronald. `app/docs/PROMPTS.md:3551,3959`
-
-## 4. RED-CERTO
-
-| Teste | Mordida esperada | [nao verificado]
-|---|---|
-| T1 regenerador | Instância anterior ao desligamento permitiria nascer células indevidas. `app/ponto/tests/test_o50_celula_apos_desligamento.py:198` |
-| T1 gerador | Fotografia obtida antes da trava permitiria nascer células indevidas. `app/ponto/tests/test_o50_celula_apos_desligamento.py:206` |
-| T1 cobrança concorrente | Cache anterior à trava permitiria prosseguir sem entrega preparada. `app/ponto/tests/test_o50_celula_apos_desligamento.py:222` |
-| T2 | SQL efetivo identifica aquisição de C posterior à primeira trava ou escrita de EC/CelulaDia, ou sua ausência. `app/ponto/tests/test_o50_celula_apos_desligamento.py:234-330` |
-| T3 | Lote único indevido ou rollback da frota inteira viola as asserções. `app/ponto/tests/test_o50_celula_apos_desligamento.py:351,382` |
-| T4 | Retorno `(0, 0, 0)` em vez de `(0, 0, 1)`. `app/ponto/tests/test_o50_celula_apos_desligamento.py:412` |
-| T5 | Releitura coletiva ausente ou custo SQL crescente entre janelas integralmente vetadas. `app/ponto/tests/test_o50_celula_apos_desligamento.py:418` |
-| D6 | Geração além da data final do vínculo. `app/ponto/tests/test_sem_celula_11_afastado_tem_celula.py:68-72` |
-
-T5 mede janelas vetadas, isolando o custo da releitura. O cálculo e a escrita de dias admitidos continuam tendo custo por dia. `app/ponto/portas/celula.py:1507-1525`
-
-Todos os resultados RED permanecem [nao verificado].
-
-## 5. Carregadores AST — achado
-
-Os carregadores existentes precisam ser adaptados para representar as novas travas:
-
-- `test_cadastro_futuro_sem_banco.py` fornece um `transaction` fictício sem `get_connection` e um dublê de `PerguntaDisputa`. A nova leitura do registro de travas exige alimentação adicional. `app/ponto/tests/test_cadastro_futuro_sem_banco.py:340-344,393-415`
-- Os carregadores do comando extraem somente `Command` e `_regenerar_hoje_existentes`. A constante `TAMANHO_LOTE` fica fora do namespace extraído. `app/ponto/tests/test_cadastro_futuro_sem_banco.py:972`, `app/ponto/tests/test_cadastro_futuro_c3.py:292-304`, `app/ponto/tests/test_cadastro_futuro_c5b.py:250-263`
-- Os carregadores derivados c4/c5/c5b/c5e compartilham a infraestrutura da base. Há também a nova dependência de `_travar_antes_da_regeneracao` para extrações isoladas de funções de vínculo. `app/ponto/tests/test_cadastro_futuro_c5.py:71-113`, `app/ponto/tests/test_cadastro_futuro_c5b.py:89-109`, `app/colaboradores/services/vinculo.py:64,241`
-
-Impacto identificado por leitura estática. Execução desses selos [nao verificado].
-
-## 6. Mutantes
-
-Os seis blocos foram conferidos com `git apply --check --recount --unidiff-zero` sobre o resultado da cura, individualmente.
-
-**M1 — Suprime as releituras do regenerador.** Mordem T1 regenerador e T1 cobrança concorrente. `app/ponto/tests/test_o50_celula_apos_desligamento.py:198,222`
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -291,3 +290,0 @@
--        ec.colaborador = donos_relidos_sob_a_trava(
--            [ec.colaborador_id], 'regenerar_celulas_vinculo')[ec.colaborador_id]
--        cobrancas_por_dia.cache_clear()
-```
-
-**M2 — Utiliza os donos fotografados antes da trava do gerador.** Mordem T1 gerador e T5. `app/ponto/tests/test_o50_celula_apos_desligamento.py:206,418`
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1476 +1476 @@
--    donos = donos_relidos_sob_a_trava(_ids, 'gerar_celulas_periodo')
-+    donos = {e.colaborador_id: e.colaborador for e in ecs}
-```
-
-**M3 — Retira a aquisição antecipada na foto futura.** A aquisição pelo suplemento fica posterior à trava de EC. Morde T2 foto. `app/ponto/tests/test_o50_celula_apos_desligamento.py:273`
-
-```diff
-diff --git a/app/escala/folgas.py b/app/escala/folgas.py
---- a/app/escala/folgas.py
-+++ b/app/escala/folgas.py
-@@ -679,2 +678,0 @@
--        if ec.colaborador_id not in colaboradores_travados():
--            PerguntaDisputa.trava_na_ordem(ec.colaborador_id)
-```
-
-Os mutantes análogos de ordem retiram as aquisições antecedentes em `alcance_celulas_geradas`, `reverter_para_snapshot`, `desfazer_ajuste_do_sistema` e `fechar_vigencia`. Cada teste T2 correspondente exige o SQL de C anterior à escrita ou trava protegida. `app/ponto/tests/test_o50_celula_apos_desligamento.py:261,304,314,323`
-
-**M4 — Restaura um lote com a frota inteira.** Mordem ambos os testes T3. `app/ponto/tests/test_o50_celula_apos_desligamento.py:351,382`
-
-```diff
-diff --git a/app/ponto/management/commands/gerar_celulas.py b/app/ponto/management/commands/gerar_celulas.py
---- a/app/ponto/management/commands/gerar_celulas.py
-+++ b/app/ponto/management/commands/gerar_celulas.py
-@@ -367,2 +367,2 @@
--        for inicio in range(0, len(ids), TAMANHO_LOTE):
--            lote = ids[inicio:inicio + TAMANHO_LOTE]
-+        for inicio in range(0, len(ids), max(1, len(ids))):
-+            lote = ids[inicio:]
-```
-
-**M5 — Apaga a contagem da existente vetada.** Morde T4. `app/ponto/tests/test_o50_celula_apos_desligamento.py:412`
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1504,2 +1503,0 @@
--                if d in existentes:
--                    puladas += 1
-```
-
-**M6 — Apaga a guarda de vigência do gerador.** Morde o selo restaurado pela fixture D6. `app/ponto/tests/test_sem_celula_11_afastado_tem_celula.py:66-72`
-
-```diff
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -1498,2 +1497,0 @@
--            if not vinculo_cobre_a_data(ec, d):
--                continue
-```
-
-## 7. Diff da cura
-
-```diff
-diff --git a/app/colaboradores/services/vinculo.py b/app/colaboradores/services/vinculo.py
---- a/app/colaboradores/services/vinculo.py
-+++ b/app/colaboradores/services/vinculo.py
-@@ -63,0 +64,14 @@
-+def _travar_antes_da_regeneracao(colaborador_id):
-+    """Prepara a entrega antes de C para atos de vínculo que podem alcançar o passado."""
-+    from chamados.models import PerguntaDisputa
-+    from chamados.services.trava_do_colaborador import colaboradores_travados
-+    from colaboradores.models import Colaborador
-+    from folha.export import entregas_travadas, travar_entrega
-+
-+    empresa_id = Colaborador.objects.values_list('empresa_id', flat=True).get(pk=colaborador_id)
-+    if not colaboradores_travados() and empresa_id not in entregas_travadas():
-+        travar_entrega(empresa_id)
-+    if colaborador_id not in colaboradores_travados():
-+        PerguntaDisputa.trava_na_ordem(colaborador_id)
-+
-+
-@@ -226,0 +241 @@
-+        _travar_antes_da_regeneracao(colaborador.pk)
-@@ -488,0 +504,5 @@
-+        from chamados.models import PerguntaDisputa
-+        from chamados.services.trava_do_colaborador import colaboradores_travados
-+
-+        if ec.colaborador_id not in colaboradores_travados():
-+            PerguntaDisputa.trava_na_ordem(ec.colaborador_id)
-@@ -669 +689,8 @@
--        fechados = qs.filter(data_inicio__lte=data_fim).update(ativa=False, data_fim=data_fim)
-+        from chamados.models import PerguntaDisputa
-+        from chamados.services.trava_do_colaborador import colaboradores_travados
-+
-+        alvo_fechado = qs.filter(pk__in=_antes, data_inicio__lte=data_fim)
-+        faltam = sorted(set(alvo_fechado.values_list('colaborador_id', flat=True)) - colaboradores_travados())
-+        if faltam:
-+            PerguntaDisputa.trava_na_ordem(faltam)
-+        fechados = alvo_fechado.update(ativa=False, data_fim=data_fim)
-@@ -757,0 +785,5 @@
-+        from chamados.models import PerguntaDisputa
-+        from chamados.services.trava_do_colaborador import colaboradores_travados
-+
-+        if ec.colaborador_id not in colaboradores_travados():
-+            PerguntaDisputa.trava_na_ordem(ec.colaborador_id)
-@@ -870,0 +903 @@
-+        _travar_antes_da_regeneracao(ec.colaborador_id)
-@@ -927,0 +961 @@
-+    _travar_antes_da_regeneracao(ec.colaborador_id)
-@@ -1036,0 +1071,2 @@
-+    from chamados.models import PerguntaDisputa
-+    from chamados.services.trava_do_colaborador import colaboradores_travados
-@@ -1054 +1090,3 @@
--        # Ordem única E (vínculos em pk) -> C (células), como fechar_vigencia.
-+        if colaborador.pk not in colaboradores_travados():
-+            PerguntaDisputa.trava_na_ordem(colaborador.pk)
-+        # Colaborador -> vínculos em pk -> células.
-@@ -1062 +1100 @@
--            escala_geradora_id__in=list(remover.values_list('pk', flat=True))))
-+            escala_geradora_id__in=list(remover.values_list('pk', flat=True))).order_by('colaborador_id', 'data'))
-@@ -1164,0 +1203,2 @@
-+        from chamados.models import PerguntaDisputa
-+        from chamados.services.trava_do_colaborador import colaboradores_travados
-@@ -1168,0 +1209,3 @@
-+            faltam = sorted({antigo.colaborador_id, novo.colaborador_id} - colaboradores_travados())
-+            if faltam:
-+                PerguntaDisputa.trava_na_ordem(faltam)
-@@ -1170 +1213,2 @@
--            referencias = list(CelulaDia.objects.select_for_update().filter(escala_geradora_id=novo.pk))
-+            referencias = list(CelulaDia.objects.select_for_update().filter(
-+                escala_geradora_id=novo.pk).order_by('colaborador_id', 'data'))
-diff --git a/app/escala/folgas.py b/app/escala/folgas.py
---- a/app/escala/folgas.py
-+++ b/app/escala/folgas.py
-@@ -167,0 +168,4 @@
-+    from chamados.models import PerguntaDisputa
-+    from chamados.services.trava_do_colaborador import colaboradores_travados
-+    from colaboradores.models import Colaborador
-+    from folha.export import entregas_travadas, travar_entrega
-@@ -173,0 +178,5 @@
-+        empresa_id = Colaborador.objects.values_list('empresa_id', flat=True).get(pk=ec.colaborador_id)
-+        if not colaboradores_travados() and empresa_id not in entregas_travadas():
-+            travar_entrega(empresa_id)
-+        if ec.colaborador_id not in colaboradores_travados():
-+            PerguntaDisputa.trava_na_ordem(ec.colaborador_id)
-@@ -660,0 +670,2 @@
-+    from chamados.models import PerguntaDisputa
-+    from chamados.services.trava_do_colaborador import colaboradores_travados
-@@ -667,0 +679,2 @@
-+        if ec.colaborador_id not in colaboradores_travados():
-+            PerguntaDisputa.trava_na_ordem(ec.colaborador_id)
-diff --git a/app/ponto/management/commands/gerar_celulas.py b/app/ponto/management/commands/gerar_celulas.py
---- a/app/ponto/management/commands/gerar_celulas.py
-+++ b/app/ponto/management/commands/gerar_celulas.py
-@@ -303 +303,4 @@
--def _regenerar_hoje_existentes(ini, fim, *, hoje, colaborador_id=None):
-+TAMANHO_LOTE = 100
-+
-+
-+def _regenerar_hoje_existentes(ini, fim, *, hoje, colaborador_id=None, colaboradores_ids=None):
-@@ -318,0 +322,2 @@
-+    if colaboradores_ids is not None:
-+        cels = cels.filter(colaborador_id__in=colaboradores_ids)
-@@ -337,0 +343,6 @@
-+        from chamados.models import PerguntaDisputa
-+        from chamados.services.trava_do_colaborador import donos_relidos_sob_a_trava
-+        from colaboradores.models import Colaborador
-+        from escala.alimentacao import q_sem_vigencia_declarada
-+        from escala.models import CelulaDia, EscalaColaborador
-+        from folha.export import exigir_entrega_travada, travar_entrega
-@@ -344,0 +356,28 @@
-+        medida = medir(ini, fim, hoje=hoje, colaborador_id=opts['colab'])
-+        if opts['colab'] is not None:
-+            ids = list(Colaborador.objects.filter(pk=opts['colab']).values_list('pk', flat=True))
-+        else:
-+            ids = set(EscalaColaborador.objects.exclude(q_sem_vigencia_declarada())
-+                      .values_list('colaborador_id', flat=True))
-+            if ini <= hoje <= fim:
-+                ids.update(CelulaDia.objects.filter(data=hoje, origem='gerada')
-+                           .values_list('colaborador_id', flat=True))
-+            ids = sorted(ids)
-+        c = a = p = 0
-+        for inicio in range(0, len(ids), TAMANHO_LOTE):
-+            lote = ids[inicio:inicio + TAMANHO_LOTE]
-+            with transaction.atomic():
-+                empresas = sorted(set(Colaborador.objects.filter(pk__in=lote)
-+                                      .values_list('empresa_id', flat=True)))
-+                for empresa_id in empresas:
-+                    travar_entrega(empresa_id)
-+                PerguntaDisputa.trava_na_ordem(lote)
-+                donos = donos_relidos_sob_a_trava(lote, 'gerar_celulas')
-+                exigir_entrega_travada({d.empresa_id for d in donos.values()}, 'gerar_celulas')
-+                atualizadas_hoje = _regenerar_hoje_existentes(
-+                    ini, fim, hoje=hoje, colaboradores_ids=lote)
-+                criadas, atualizadas, puladas = gerar_celulas_periodo(
-+                    ini, fim, hoje=hoje, colaboradores_ids=lote)
-+                c += criadas
-+                a += atualizadas + atualizadas_hoje
-+                p += puladas - atualizadas_hoje  # hoje já atualizado não é uma célula pulada
-@@ -346,7 +384,0 @@
--            medida = medir(ini, fim, hoje=hoje, colaborador_id=opts['colab'])
--            atualizadas_hoje = _regenerar_hoje_existentes(
--                ini, fim, hoje=hoje, colaborador_id=opts['colab'])
--            c, a, p = gerar_celulas_periodo(ini, fim, hoje=hoje,
--                                            colaborador_id=opts['colab'])
--            a += atualizadas_hoje
--            p -= atualizadas_hoje  # hoje já atualizado não é uma célula pulada
-diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
---- a/app/ponto/portas/celula.py
-+++ b/app/ponto/portas/celula.py
-@@ -258,4 +257,0 @@
--    if apesar_da_lavra:
--        _exp = []
--    else:
--        _exp = _competencias_exportadas(_empresa_do_colab(ec.colaborador_id), colaborador_id=ec.colaborador_id)
-@@ -278,11 +274,16 @@
--        tem_cobranca = (desde <= ate_hoje or bool(dias_para_rejulgar)) and any(
--            desde.isoformat() <= dia <= ate_hoje.isoformat() or dia in dias_para_rejulgar
--            for
-
-[truncado em 20000 de 37479 caracteres]
-
-_5300 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5301 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
