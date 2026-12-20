@@ -1,7 +1,199 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:50** · publicado em **19/12/2026 21:51** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:56** · publicado em **19/12/2026 21:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:56 · sessao 4ab1f2559de0 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar recorte e cinco mutantes | onde: app/chamados/services/validacao.py:888
+
+### Decisões
+
+- **D1.** Retirado `validada_em` dos dois valores da trilha. Preservadas as horas, a diferença e a justificativa da confirmação. A própria auditoria registra autor e instante. `app/chamados/services/validacao.py:885-895`, `app/core/models.py:295-307`.
+
+- **D2.** O nascimento do chamado acorda o cartório, mesmo após sua execução explícita no teste. A cobrança do marco inexistente pode ser encerrada pelo cartório. No reúso da pergunta canônica, a guarda da costura recusa um destino terminal e devolve a pergunta com seu destino anterior, explicando o `None` observado. `app/chamados/signals.py:233-241`, `app/ponto/services/lastro.py:100-117`, `app/ponto/services/cartorio.py:1879-1889`, `app/chamados/models.py:3628-3656`, `app/chamados/services/fio.py:1052-1074`. Diagnóstico por leitura, execução [nao verificado].
+
+  A montagem agora costura a pergunta com a cobrança das 08:00 e estabelece o desacordo de 17:00 pela porta `renovar_contexto`. `app/chamados/tests/test_implausivel_exige_motivo.py:207-218`, `app/chamados/services/contexto.py:82-105`.
+
+- **D3.** Conferidas por leitura as asserções posteriores à costura.
+
+  | Asserção | Autoridade |
+  |---|---|
+  | Pergunta inicialmente sem resposta | `app/chamados/models.py:3668-3685` |
+  | Proposta 08:03 aceita perante o marco 08:00 | `app/chamados/services/declaracao_texto.py:650-663` |
+  | Implausibilidade perante 17:00, diferença de 537 minutos | `app/chamados/juizes.py:2062-2087`, `app/chamados/juizes.py:2265-2286` |
+  | Toast com aviso de implausibilidade | `app/chamados/views.py:511-514`, `app/chamados/services/validacao.py:795-798` |
+  | Resposta gravada e estado RESPONDIDA | `app/chamados/services/disputa_emissao.py:1700-1740`, `app/chamados/models.py:3710-3719` |
+  | Ausência de validação, materialização, trilha de aceite e novas batidas | `app/chamados/services/validacao.py:795-815` |
+  | Cartão visível, campo de motivo e botão de confirmação | `app/chamados/services/acoes_chamado.py:365-368`, `app/templates/chamados/partials/_pergunta_card.html:25-90` |
+
+  Preservadas as asserções originais e acrescentada uma asserção explícita sobre o desacordo entre os dois leitores. `app/chamados/tests/test_implausivel_exige_motivo.py:215-243`. Execução [nao verificado].
+
+- **D4.** As asserções existentes da trilha continuam compatíveis com o conteúdo gravado. O diff contém os dois arquivos autorizados. `app/chamados/tests/test_implausivel_exige_motivo.py:99-106`.
+
+### Prova
+
+`python3 -m py_compile` passou nos dois arquivos alterados. `git diff --check` passou. Os cinco mutantes abaixo passaram na checagem de aplicabilidade com `git apply --check --recount --unidiff-zero`. [nao verificado]
+
+Suite, RED comportamental e morte efetiva dos mutantes [nao verificado], reservados ao Code. [nao verificado]
+
+### Diff da cura
+
+```text
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -887,10 +887,9 @@ def validar_pergunta(pergunta_id, autor, confirmar_implausivel=False,
+                               imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
+             valores = {
+                 'valor_antes': {'hora_prevista': imp['esperada'], 'hora_respondida': imp['resp'],
+-                                'delta_min': imp['delta_min'], 'validada_em': None},
++                                'delta_min': imp['delta_min']},
+                 'valor_depois': {'hora_respondida': imp['resp'], 'hora_prevista': imp['esperada'],
+-                                 'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel,
+-                                 'validada_em': perg.validada_em and perg.validada_em.isoformat()},
++                                 'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
+             }
+         registrar_log(request or _req_para_trilha(autor), 'val_perg_disp',
+                       'PerguntaDisputa', perg.pk, descricao, **valores)
+diff --git a/app/chamados/tests/test_implausivel_exige_motivo.py b/app/chamados/tests/test_implausivel_exige_motivo.py
+--- a/app/chamados/tests/test_implausivel_exige_motivo.py
++++ b/app/chamados/tests/test_implausivel_exige_motivo.py
+@@ -12,6 +12,7 @@ from freezegun import freeze_time
+
+ from chamados.juizes import motivo_implausivel_validacao
+ from chamados.models import ChamadoColaborador, DisputaSupervisao, FollowupChamado, PerguntaDisputa
++from chamados.services.contexto import renovar_contexto
+ from chamados.services.declaracao_texto import propostas_do_chamado
+ from chamados.services.disputa_emissao import disputa_para_declaracao
+ from chamados.services.validacao import frase_implausivel, validar_pergunta
+@@ -44,14 +45,14 @@ class ImplausivelExigeMotivoTest(TestCase):
+     def setUp(self):
+         self.client.force_login(self.admin)
+
+-    def _chamado(self, *, modulo='turno_aberto'):
++    def _chamado(self, *, modulo='turno_aberto', hora_prevista='17:00'):
+         return ChamadoColaborador.objects.create(
+             colaborador=self.colab, assunto='Saida sem entrada', titulo='Saida sem entrada',
+             area='supervisao', categoria='saida_sem_entrada', modulo_origem=modulo,
+             status_local='aberto', contexto_json={
+                 'data_turno': self.DIA.isoformat(),
+                 'marcos_faltantes': [
+-                    {'tipo': 'E', 'hora': '17:00', 'motivo': 'saida_sem_entrada'}],
++                    {'tipo': 'E', 'hora': hora_prevista, 'motivo': 'saida_sem_entrada'}],
+             },
+         )
+
+@@ -203,7 +204,9 @@ class ImplausivelExigeMotivoTest(TestCase):
+         gerar_celulas_periodo(self.DIA - dt.timedelta(days=1), self.DIA,
+                               hoje=self.DIA + dt.timedelta(days=1), colaborador_id=self.colab.pk)
+         call_command('processar_cartorio', '--empresa', str(self.empresa.pk), '--apply', verbosity=0)
+-        ch = self._chamado(modulo='batida_ausente')
++        # O nascimento acorda o cartório, que fecha a cobrança de marco inexistente.
++        # Costure primeiro no chamado do marco real, ainda vivo.
++        ch = self._chamado(modulo='batida_ausente', hora_prevista='08:00')
+         disputa = disputa_para_declaracao(
+             self.colab, 'saida_sem_entrada', origem='declaracao_texto', descricao='Conferir entrada.')
+         p, _ = PerguntaDisputa.abrir(
+@@ -211,6 +214,8 @@ class ImplausivelExigeMotivoTest(TestCase):
+             pergunta='Qual a hora da entrada?', tipo_resposta='hora')
+         self.assertEqual(p.chamado_destino_id, ch.pk)
+         self.assertIsNone(p.respondida_em)
++        renovar_contexto(ch, marcos_faltantes=[
++            {'tipo': 'E', 'hora': '17:00', 'motivo': 'saida_sem_entrada'}])
+         fu = FollowupChamado.objects.create(chamado=ch, autor_tipo='colaborador',
+                                             autor_user=self.colab.usuario, conteudo='Esqueci de bater as 8:03')
+         proposta, = propostas_do_chamado(ch)
+@@ -222,6 +227,7 @@ class ImplausivelExigeMotivoTest(TestCase):
+         p.refresh_from_db()
+         imp = motivo_implausivel_validacao(p)
+         self.assertIsNotNone(imp)
++        self.assertEqual((imp['resp'], imp['esperada'], imp['delta_min']), ('08:03', '17:00', 537))
+         self.assertEqual(json.loads(resposta['HX-Trigger'])['showToast']['msg'], frase_implausivel(imp))
+         self.assertEqual(p.resposta_colab, '08:03')
+         self.assertIsNotNone(p.respondida_em)
+```
+
+### M1 — Retirada da guarda do motivo
+
+Teste que deve matar o mutante: `test_RED_service_recusa_sem_motivo_e_com_espacos_e_trilha_o_aceite`, pela recusa esperada sem motivo. `app/chamados/tests/test_implausivel_exige_motivo.py:149-154`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -799,8 +798,0 @@
+-        if imp and confirmar_implausivel:
+-            motivo_implausivel = (motivo_implausivel or '').strip()
+-            if not motivo_implausivel:
+-                return {'ok': False, 'estado': 'implausivel_sem_motivo',
+-                        'msg': 'Informe o motivo para validar a hora implausivel.', 'erros': [], 'implausivel': imp}
+-            if len(motivo_implausivel) > 300:
+-                return {'ok': False, 'estado': 'implausivel',
+-                        'msg': 'O motivo deve ter ate 300 caracteres.', 'erros': [], 'implausivel': imp}
+```
+
+### M2 — Motivo composto de espaços passa
+
+Teste que deve matar o mutante: `test_RED_service_recusa_sem_motivo_e_com_espacos_e_trilha_o_aceite`, no subteste com espaços e tabulação. `app/chamados/tests/test_implausivel_exige_motivo.py:149-154`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -800 +800 @@
+-            motivo_implausivel = (motivo_implausivel or '').strip()
++            motivo_implausivel = motivo_implausivel or ''
+@@ -803,0 +804 @@
++            motivo_implausivel = motivo_implausivel.strip()
+```
+
+### M3 — Cobrança do motivo também para hora plausível
+
+Teste que deve matar o mutante: `test_RED_service_motivo_so_para_hora_implausivel_preserva_folga`, no controle da hora plausível com `confirmar=True`. `app/chamados/tests/test_implausivel_exige_motivo.py:166-171`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -799 +799 @@
+-        if imp and confirmar_implausivel:
++        if confirmar_implausivel:
+```
+
+### M4 — Trilha perde motivo
+
+Teste que deve matar o mutante: `test_RED_service_recusa_sem_motivo_e_com_espacos_e_trilha_o_aceite`, mediante as asserções do motivo na descrição e em `valor_depois`. `app/chamados/tests/test_implausivel_exige_motivo.py:101-106`.
+
+```diff
+diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
+--- a/app/chamados/services/validacao.py
++++ b/app/chamados/services/validacao.py
+@@ -886,2 +886,2 @@
+-                          'diferenca=%d min, motivo=%s' % (
+-                              imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
++                          'diferenca=%d min' % (
++                              imp['resp'], imp['esperada'], imp['delta_min']))
+@@ -892 +892 @@
+-                                 'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
++                                 'delta_min': imp['delta_min']},
+```
+
+### M5 — Declaração em texto confirma automaticamente
+
+O mutante fornece também um motivo automático para atravessar a guarda P14 e exercitar a confirmação indevida.
+
+Teste que deve matá-lo: `test_RED_declaracao_texto_implausivel_fica_respondida_no_cartao`, pelo aviso esperado e pela ausência dos efeitos da validação. `app/chamados/tests/test_implausivel_exige_motivo.py:229-243`.
+
+```diff
+diff --git a/app/chamados/services/declaracao_texto.py b/app/chamados/services/declaracao_texto.py
+--- a/app/chamados/services/declaracao_texto.py
++++ b/app/chamados/services/declaracao_texto.py
+@@ -748 +748,2 @@
+-                         resposta_esperada=aceita)
++                         resposta_esperada=aceita, confirmar_implausivel=True,
++                         motivo_implausivel="Confirmacao automatica da declaracao em texto.")
+```
 
 ## 19/12 21:50 · sessao 6b3a71c284b5 · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
 
@@ -2014,39 +2206,4 @@ Fundamento em x_2, SEGUNDA TENTATIVA e CONTRATO, e `bin/suite.sh:637-678`. Conti
 
 Nenhum desses pontos comprova divergência do aval.
 
-## 19/12 20:50 · sessao 0d22acca1509 · - · - · origem=Ronald (tmux)
-
-Censo fechado no universo solicitado, por busca literal com `rg --hidden --no-ignore`, sem modificações. [nao verificado]
-
-### Arquivos e cláusula pétrea
-
-| Arquivo | Situação |
-|---|---|
-| `bin/suite.sh` | Muda. Fora da lista pétrea. `bin/codex_pergunta.sh:345` |
-| `bin/tests/test_suite_rota_pista.sh` | Muda. Pétrea por nomear `pista_certifica.sh`. `bin/tests/test_suite_rota_pista.sh:15,44,92`; `bin/codex_pergunta.sh:345-350` |
-| `bin/tests/test_suite_pista_c16.sh` | Muda. Fora da pétrea pelo texto atual, que divide o nome do certificador em duas strings. `bin/tests/test_suite_pista_c16.sh:16`; `bin/codex_pergunta.sh:346-358` |
-| `.claude/skills/suite-e-pistas/SKILL.md` | Muda. Pétrea. `bin/codex_pergunta.sh:357-358` |
-
-O diff completo exige mão única, opus final e APROVA-DIFF. `CLAUDE.md:293-305`.
-
-### Chamadores operacionais
-
-- Volta comum, pre-opus comum e pouso pela própria cópia, respectivamente em `bin/volta_intermediaria.sh:71-78`. Mantém chamadas e classificação dos rc. `bin/volta_intermediaria.sh:85-104`.
-- ACORDA exporta geração e SHA ao lançador. Mantém. `bin/acorda.py:238-244`.
-- Régua e pre-push chamam diretamente a trava. Mantêm. `bin/regua.sh:165`; `bin/pre-push.sh:142,149-150`.
-- Skill apresenta comando canônico sem `--dir`, portanto VM, e documenta as demais rotas. `.claude/skills/suite-e-pistas/SKILL.md:12-24`.
-- CLAUDE.md remete à skill e à volta intermediária. Mantém. `CLAUDE.md:85,101,146-150`.
-- Chamadores operacionais exteriores ao universo pesquisado [nao verificado].
-
-### Texto atual da skill atingido
-
-`.claude/skills/suite-e-pistas/SKILL.md:16-17`
-
-> (com recorte -- `--only` ou `--volta` -- ou com a INTEIRA `--motivo "pre-opus <OBRA>"` VAI A PISTA3 e depois a pista 2 (ROTA-PISTA3-2811-1625; ordem pela lei DESENHO-SEIS-0312-1750 (2)), `ROTA PISTA: host=<h> job=<id> sha=<40>`, e a coleta fica no host do aceite; VM so com as duas fora (fora ou fila
-> acima de 30 min) = `ROTA VM: <motivo>` pela trava; pedido sem id tenta a outra pista; depois do aceite nunca cai na VM: falha de transporte = `ERRO-INFRA PISTA`
-
-A linha 18 contém a continuidade do rc 71 e a regra protegida de pouso. A linha 19 documenta o repasse de `--espera`, cujo significado precisa acompanhar o aval. A linha 46 documenta certificação de pouso e fica. `.claude/skills/suite-e-pistas/SKILL.md:18-19,46`.
-
-Os levantamentos internos, leitores de saída, âncoras de mutantes e chamadores dos selos foram enviados à consolidação. [nao verificado]
-
-_5270 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5271 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
