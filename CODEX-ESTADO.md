@@ -1,7 +1,195 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 05:12** · publicado em **20/12/2026 05:12** (UTC-3)
+> Ultima resposta processada: **20/12/2026 05:14** · publicado em **20/12/2026 05:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 05:14 · sessao fda960832653 · ATA-X-TURNO-PAUSA · censo · origem=Code
+
+RESUMO: achado | proximo: decompor os 201 dias por ramo do casador e escrever a bateria pela regra | onde: app/escala/utils.py:583
+
+## 1. MAPA — da pausa reconhecida ao FURO_PARCIAL
+
+A conclusão estrutural de x_3 procede. Existe um caminho pelo qual o casador recebe uma pausa reconhecida, atribui suas duas batidas aos marcos e posteriormente retira uma delas. Entretanto, existem outros caminhos capazes de produzir a mesma assinatura. (`app/escala/utils.py:450-479`, `app/escala/utils.py:583-604`)
+
+Encontrei **seis degraus diagnosticáveis**.
+
+| Degrau | Mecanismo | Como distingui-lo |
+|---|---|---|
+| 1. Seleção do turno | O alinhamento por papel exige exatamente um turno fechado no dia, com as batidas disponíveis e ainda não consumidas. | Registrar quantidade de turnos, identidade das batidas, `consumed` e retorno de `_papeis_do_turno`. (`app/escala/utils.py:457-467`, `app/escala/utils.py:1736-1744`) |
+| 2. Admissão do papel | L-084 desativa o papel. Cadeia incompatível ou quantidade de pares superior às pausas disponíveis também devolve o casamento à DP. | Registrar motivo do abandono e distância das duas pontas externas. (`app/escala/utils.py:538-557`, `app/escala/utils.py:628-659`) |
+| 3. [nome] | O par inicialmente ocupa dois marcos. A guarda posterior pode retirar uma perna. A DP possui a mesma guarda. | Comparar a atribuição imediatamente antes e depois da guarda, incluindo a exceção dos 90/15 minutos. (`app/escala/utils.py:515-521`, `app/escala/utils.py:583-604`, `app/escala/utils.py:672-688`) |
+| 4. Projeção na régua | Marco casado sem coluna correspondente pode virar órfã. Pausas sem coluna nominal disputam os slots `I` disponíveis. | Comparar `abs_marcos`, `indices`, ocupantes e capacidade dos slots. (`app/escala/utils.py:1852-1884`) |
+| 5. Segundo julgamento | O builder consulta novamente o juiz usando a ata montada em memória. A reconciliação subsequente percorre somente entrada e saída externas. | Comparar as pausas de `_turnos_pre` com as de `_turnos_juiz` e com os ocupantes finais. (`app/escala/utils.py:1599-1603`, `app/escala/utils.py:2038-2048`, `app/escala/utils.py:2125`, `app/escala/utils.py:2197`) |
+| 6. Lavratura antiga | A ata persistida pode conservar uma resposta de julgamento anterior. O cartório pode pular uma célula cuja impressão continua válida. | Comparar a grade atual, a ata produzida dela e a ata gravada. (`app/ponto/services/cartorio.py:1651-1672`, `app/ponto/services/cartorio.py:1006-1016`) |
+
+O caminho principal é:
+
+1. `batidas_apuraveis` entrega as batidas válidas ao cartório, que chama o builder oficial. (`app/ponto/services/cartorio.py:1360-1379`)
+2. `turnos_do_colab` fornece os turnos, e `intervalos_do_turno` fornece as pausas reconhecidas. (`app/escala/utils.py:1583-1603`, `app/ponto/turnos.py:485-529`)
+3. `_papeis_do_turno` entrega entrada, saída, pares internos e batidas soltas ao casador. (`app/escala/utils.py:450-479`)
+4. O builder produz `celulas`, `orfas` e minutos realizados. O realizado desconta as pausas reconhecidas pelo juiz. (`app/escala/utils.py:1849-1899`, `app/escala/utils.py:2202-2215`, `app/ponto/turnos.py:740-754`)
+5. `ata_do_dia` publica lâmpadas, órfãs, contagens e minutos. (`app/ponto/services/cartorio.py:763-797`)
+6. `classificar_dia` acusa `FURO_PARCIAL` quando há fato, previsão, dia encerrado e marco faltante, observadas as demais guardas. (`app/ponto/supra_juiz.py:330-359`, `app/ponto/supra_juiz.py:430-500`)
+7. O cartório emite ou atualiza a cobrança e lavra o veredito. (`app/ponto/services/cartorio.py:2141-2197`)
+
+**Distinção fundamental:** existem dois julgamentos do turno durante a montagem. Logo, a pausa reconhecida na segunda consulta pode aparecer órfã mesmo que a primeira consulta não tenha fornecido aquele par. A hipótese de x_3 sobre [nome] é verdadeira como mecanismo, mas sua participação nos 201 dias permanece [nao verificado]. (`app/escala/utils.py:1599-1603`, `app/escala/utils.py:2048`, `app/escala/utils.py:2125`)
+
+O caso histórico col841, 20/10, confirma a assinatura da obra, com pausa 21:44–22:41, cadastro 01:00–02:00 e 681 minutos realizados. Sua reprodução na cópia atual permanece [nao verificado]. (`app/docs/BACKLOG.md:1941`)
+
+## 2. CENSO FECHADO — escritores e leitores
+
+### 2.1 Escritores e autoridades
+
+| Estado | Autoridade ou escritor |
+|---|---|
+| Marcos congelados | `montar_dna`, consumido pelas portas de geração e regeneração da célula. (`app/ponto/management/commands/gerar_celulas.py:73`, `app/ponto/portas/celula.py:342`, `app/ponto/portas/celula.py:736`) |
+| Associação batida–marco | `_match_marcos`, registrado como juiz único. (`app/core/juizes.py:222`, `app/escala/utils.py:617`) |
+| Células e órfãs | Builders por turno e legado, incluindo distribuição das sobras, dispensas e reconciliação de pontas. (`app/escala/utils.py:818-851`, `app/escala/utils.py:1274-1386`, `app/escala/utils.py:1849-1986`, `app/escala/utils.py:2195-2197`) |
+| Lâmpadas e representação da ata | `lampadas_do_dia` e `ata_do_dia`. (`app/ponto/services/cartorio.py:630`, `app/ponto/services/cartorio.py:763`) |
+| Protesto | `classificar_dia`, com derivação do veredito pela entidade. (`app/ponto/supra_juiz.py:227`, `app/escala/models.py:1770`) |
+| Persistência da ata, protestos e veredito | `CelulaDia.lavrar_veredito`, delegando à porta da célula. (`app/escala/models.py:1979-1989`, `app/ponto/portas/celula.py:1646-1736`) |
+| Cadastro x realidade | O motor publica `_cadastro_x_realidade` em `ResultadoMes.dias_cadastro_x_realidade`. (`app/ponto/motor_calculo_v2.py:1839-1867`, `app/ponto/motor_calculo_v2.py:3013`) |
+
+A ata provisória usada dentro da grade é escrita numa cópia em memória da célula. A persistência permanece pela porta. (`app/escala/utils.py:2038-2048`, `app/ponto/portas/celula.py:1725-1732`)
+
+A decisão humana conserva seu veredito e protestos enquanto o cartório pode atualizar a ata factual. Esse controle precisa integrar a regressão. (`app/ponto/portas/celula.py:1694-1708`)
+
+### 2.2 Leitores que chegam a dinheiro
+
+| Rubrica ou decisão | Caminho atingido |
+|---|---|
+| Previsto | `minutos_previstos_do_dia`, previsto da grade, `_previsto_do_dia` do motor e consolidação da folha. (`app/escala/utils.py:2391-2451`, `app/escala/utils.py:1769-1790`, `app/ponto/motor_calculo_v2.py:1375`, `app/folha/export.py:1221-1281`) |
+| Realizado | `periodos_do_dia` → `papel_por_minuto_da_ata` → pareador → realizado. (`app/ponto/juiz_batida.py:225`, `app/ponto/turnos.py:1562-1679`, `app/ponto/turnos.py:690-754`) |
+| Períodos remunerados e intervalo | `_periodos_pelo_marco` lê a ata e pode substituir períodos fornecidos pela geometria. Uma mudança nas lâmpadas altera a possibilidade de aceitar a ata. (`app/ponto/motor_calculo_v2.py:582`, `app/ponto/motor_calculo_v2.py:664-734`) |
+| Atraso, antecipada e HE | Zona 5 chama `_match_marcos` diretamente. A defesa da volta do intervalo também passa pelo casador mediante `marco_ocupado_pela_batida`. (`app/ponto/motor_calculo_v2.py:3353-3370`, `app/ponto/motor_calculo_v2.py:2370`, `app/escala/regua_defesa.py:454-487`, `app/escala/utils.py:440`) |
+| Noturno e HE noturna | Os períodos e intervalos alimentam `_escrever_noturnas` e `_aplicar_he_noturna`. (`app/ponto/motor_calculo_v2.py:1114-1139`, `app/ponto/motor_calculo_v2.py:3101`, `app/ponto/motor_calculo_v2.py:3555`) |
+| Intrajornada | `periodos_do_dia` distingue pausa batida e cadastrada. O motor consome os intervalos e calcula supressão. (`app/ponto/juiz_batida.py:379-419`, `app/ponto/motor_calculo_v2.py:2145`, `app/ponto/motor_calculo_v2.py:3072-3073`) |
+| Retenção e TXT | `motivos_retencao_celula` lê veredito e protestos. A isenção L-033 exige exclusivamente `FURO_PARCIAL` e furo apenas de pausa. (`app/folha/export.py:1325-1353`, `app/folha/export.py:1427`, `app/folha/export.py:1483-1486`) |
+| Projeções financeiras | `FechamentoMensal`, `DiaPago` e a comparação do gravado com a grade. (`app/ponto/services/fechamento.py:648`, `app/ponto/services/dia_pago.py:160`, `app/ponto/services/dia_pago.py:497`, `app/folha/porta_export.py:145`) |
+
+Portanto, uma alteração de `_match_marcos` tem superfície financeira direta, mesmo com o diff limitado a `escala/utils.py`. (`app/ponto/motor_calculo_v2.py:3353-3370`)
+
+### 2.3 Leitores de tela, diagnóstico e chamados
+
+O censo estático dos consumidores localizados, incluindo os leitores intermediários, é o seguinte.
+
+| Família | Leitores e referências |
+|---|---|
+| Leitura comum da ata | `escala/services/leitor_celula.py:170`, `:247`, `:314`, `:487`, que alimentam as grades e sobras dos consumidores. |
+| Espelho, calendário e cartão | `app/ponto/services/espelho.py:512-545`, `app/colaboradores/services/calendario.py:436-468`, `app/relatorios/cartao_pela_celula.py:276-282`, `app/relatorios/pdf_espelho.py:280`, `app/templates/ponto/espelho.html:155-162`. |
+| Relatórios, indicadores e inteligência | `app/relatorios/furos.py:135-155`, `:217-220`, `app/relatorios/dia_da_frota.py:25`, `app/escala/services/furos_diarios.py:16-34`, `app/inteligencia/calculadores.py:44`, `:143`, `:330`. |
+| Lista DP e causa da retenção | `app/escala/services/cadastro_realidade.py:301`, `:447`, `:732`, `app/ponto/services/cxr_na_lista.py:79`, `app/ponto/services/esmeril_espelho.py:153-166`, `app/folha/causas.py:119-175`, `app/folha/portas_retencao.py:123`, `app/folha/previa.py:85`, `app/folha/services/sem_furo.py:23`. |
+| Diagnóstico nominal do dia | `app/ponto/worklist.py:20-30`, `app/ponto/services/dia_do_colab.py:31-51`, `app/ponto/services/diagnostico_escala.py:157`, `app/pautas/services.py:461-462`, `app/colaboradores/services/feriado_do_posto.py:100`. |
+| Lastro e encerramento | `app/ponto/services/lastro.py:84-180`, `:215`, `:448`, `app/chamados/signals.py:231`, `app/chamados/models.py:1387-1389`, `app/chamados/juizes.py:568-575`, `:1031-1083`, `:1533`, `:1663`, `app/chamados/reconciliador.py:903`, `:1341`, `:1802`, `app/ponto/services/entrada_sincronizada.py:26`. |
+| Formação e materialização da pergunta | `app/chamados/services/tarefa_do_dia.py:112-128`, `:689-697`, `app/chamados/services/materializacao.py:446-454`, `:514`, `:564`, `app/chamados/services/disputa_emissao.py:87-88`, `app/chamados/services/carga_pergunta_viva.py:150-153`, `app/chamados/services/declaracao_texto.py:101-104`. |
+| Detectores | `app/chamados/detector_anomalias.py:179-200`, `app/ponto/propositor.py:39`, `app/ponto/services/cluster_espurio.py:31-34`, `app/ponto/services/furos_sem_cobranca.py:35-57`, `app/ponto/management/commands/detectar_intervalo_ausente.py:29-67`. |
+| Folga e simulação | `app/escala/folgas.py:735`, `:823`, `app/ponto/services/simular_dia.py:5-12`. |
+| Vigias e instrumentos | `app/ponto/services/vigia_pareador_celula.py:76-80`, `app/ponto/services/vigia_entrada.py:82`, `:127`, `app/ponto/services/bordas_realizado.py:49-68`, `app/folha/services/vigia_pausa.py:62`, `:127`, `:157`, `app/ponto/management/commands/reconciliar_grade.py:117`, `app/ponto/management/commands/tripwire_celulas.py:266`, `:344`. |
+
+Os leitores de chamados têm efeito potencial indireto na folha pela cobrança, resolução e retenção. Exemplos são o lastro da pergunta e a classificação do veredito retido. (`app/ponto/services/lastro.py:180`, `app/folha/export.py:1483-1486`)
+
+O censo cobre os produtores e consumidores localizados pelas referências estáticas aos campos e às funções comuns. Chamadores dinâmicos, comandos efetivamente habilitados em produção e a incidência de cada consumidor nos 201 dias são [nao verificado].
+
+## 3. LEIS HERDADAS E AVAIS
+
+### Origem e autoridade
+
+> L-001 — “ORIGEM, NUNCA BAND-AID: a cura vai no sitio que e a FONTE”. (`app/docs/LEIS.md:59`)
+
+> L-002 — “TESTEMUNHA LE, NAO RECALCULA”. (`app/docs/LEIS.md:60`)
+
+> L-007 — “campo de estado tem 1 escritor canonico + tripwire”. (`app/docs/LEIS.md:65`)
+
+> ATA-PAUSA-ORDEM — “ata le o juiz do par, sem limite proprio; >3 h a CADASTRO x REALIDADE antes do pouso”. (`app/docs/PROMPTS.md:1527`)
+
+O aval posterior de 08/11 acrescenta a obrigação de consultar a ocupação pelo juiz existente.
+
+> “ocupacao pelo juiz core/juizes.py:200 marco_ocupado_pela_batida, bloco METADE PAUSA deixa de derivar, fixture contra o juiz”. (`app/docs/PROMPTS.md:1984`)
+
+Na cópia, `marco_ocupado_pela_batida` transcreve a resposta de `_match_marcos`. A referência ao número antigo de linha no aval deve ser atualizada para o registro atual do juiz. (`app/escala/utils.py:400-449`, `app/core/juizes.py:222`)
+
+### [nome]
+
+O corte D1 das 18:00 foi substituído. Vale o item 1 de RESPOSTAS-1711-1950.
+
+> “a guarda NAO tira a batida que esta a ate RAIO_DO_MARCO_MIN do PROPRIO marco E a mais de JANELA_CLUSTER_MIN da batida DONA do marco vizinho. Nenhum numero novo. Vale nos dois ramos, pela mesma funcao.” (`app/docs/CORTES.md:672`)
+
+A comparação anterior permanece vigente. A implementação usa 90 minutos para o marco próprio e separação estritamente superior a 15 minutos da batida vizinha. (`app/docs/CORTES.md:672`, `app/escala/regua_defesa.py:387`, `app/escala/orfa_classe.py:16`, `app/escala/utils.py:515-521`)
+
+**Consequência:** remover genericamente a guarda para qualquer pausa reconhecida violaria o corte vigente. (`app/docs/CORTES.md:672`)
+
+### Pausa realizada e cadastro
+
+> L-032 — “batida de intervalo fora do horario exato mas dentro do envelope E o intervalo -- nunca espuria, nunca HE”. (`app/docs/LEIS.md:82`)
+
+> L-033 — “dia com entrada E saida batidas e so a batida de intervalo faltando e PAGAVEL, e a pergunta ao colab segue aberta sem bloquear”. (`app/docs/LEIS.md:83`)
+
+> L-084 — “entrada E saida, as DUAS, a mais de 3 h dos seus marcos = o TURNO INTEIRO esta em outro horario e o cadastro NAO descreve o dia”. (`app/docs/LEIS.md:118`)
+
+A L-084 determina Cadastro x Realidade, supressão da pontualidade contra aquele cadastro e contagem normal das horas trabalhadas. O predicado utiliza ambas as distâncias e o limite de 180 minutos. (`app/docs/LEIS.md:118`, `app/ponto/motor_calculo_v2.py:2184-2199`)
+
+Há duas aplicações distintas do limite, a incoerência das pontas externas do turno e a incoerência das pontas da pausa. A segunda tem aval próprio.
+
+> ATA-PAUSA-NO-MOTOR — “os 10 turnos de pausa a >3 h nas duas pontas explicados 10 de 10 (na CxR com causa l084_pausa ou com motivo nomeado por turno); dinheiro igual na frota (minutos, periodos, atraso, intrajornada) provado no DIFF.” (`app/docs/CORTES.md:518`)
+
+O método `acusar_pausa_l084` referido nesse aval pertence ao trabalho histórico. Na cópia, a publicação existente ocorre por `_acusa_cadastro_x_realidade` e `ResultadoMes.dias_cadastro_x_realidade`. (`app/ponto/motor_calculo_v2.py:1839-1867`, `:3013`)
+
+**Complemento de 18/12**, ausente da análise x_3.
+
+> “em dia L-084 a pausa pre-assinalada nao desconta pelo cadastro [...], vale o resultado da main e o dia vai a CADASTRO x REALIDADE”. (`app/docs/PROMPTS.md:3996`)
+
+Essa classe foi recebida pela ATA-X-TURNO-PAUSA como registro. (`app/docs/BACKLOG.md:1941`)
+
+### Demais leis que decidem os controles
+
+| Lei | Trecho decisório |
+|---|---|
+| L-020 | “dia + marcos sao DADO com DNA congelado, irretroativo”. (`app/docs/LEIS.md:71`) |
+| L-031 | “quem decide se o intervalo NAO BATIDO indeniza e o CADASTRO”. (`app/docs/LEIS.md:79`) |
+| L-085 | “A JORNADA PERTENCE AO DIA DE INICIO”. (`app/docs/LEIS.md:119`) |
+| L-087 | “o papel (E/S) sai da ata contra o DNA congelado, o instante sai da `Batida`”. (`app/docs/LEIS.md:121`) |
+| L-093 | “atraso + saida antecipada do DIA nunca passam de (previsto do dia - trabalhado do dia)”. (`app/docs/LEIS.md:113`) |
+| L-099 | “O estrutural se separa do dado.” (`app/docs/LEIS.md:124`) |
+| L-115 | “essa batida e a SAIDA do turno pela POSICAO, qualquer que seja o tipo GRAVADO”. (`app/docs/LEIS.md:158`) |
+| L-131 | “todo o deficit de intra indenizada vai no periodo apos o ultimo vao reconhecido”. (`app/docs/LEIS.md:154`) |
+| L-132 | “jornada nao atravessa troca de vinculo”. (`app/docs/LEIS.md:155`) |
+
+O aval F4-PAR-PELA-CELULA resolve ainda a ausência de marco de pausa.
+
+> “par da pausa LIDO dos marcos da celula (sem juiz novo); sem marco de pausa = CADASTRO”. (`app/docs/PROMPTS.md:2095`)
+
+## 4. CONTRATO DE ENTRADA
+
+| Elemento | Contrato |
+|---|---|
+| Fonte do cadastro | Célula do dia, DNA congelado, vínculo gerador e cadeia dos marcos declarados. (`app/docs/LEIS.md:71`, `app/escala/utils.py:1754-1768`) |
+| Fonte do fato | Turnos e pausas reconhecidos pelo juiz do par. (`app/ponto/turnos.py:485-529`, `:1864-1879`) |
+| Fonte da atribuição | `_match_marcos`. (`app/core/juizes.py:222`) |
+| Unidade | Colaborador, `data_turno`, ocorrência da batida e par de pausa. `HH:MM` é a representação histórica da lâmpada. (`app/escala/utils.py:608-614`, `app/escala/utils.py:2111-2125`, `app/ponto/turnos.py:3025-3048`) |
+| Universo | Batidas apuráveis, inclusive pendentes do DP, excluídas as retratadas. (`app/ponto/turnos.py:2992-3023`) |
+| Piso da pausa | 15 minutos para descanso reconhecido. Pares abaixo do piso também chegam ao alinhamento por papel, com seu tratamento financeiro próprio. (`app/ponto/turnos.py:482-554`, `app/escala/utils.py:468`) |
+| Escalas | Cadeia fixa ou personalizada, diurna ou noturna, com zero, uma ou duas pausas no DNA. Intervalo livre e intermitente têm ramos próprios. (`app/escala/models.py:1810-1824`, `app/escala/utils.py:1614-1638`, `:1751-1849`) |
+| Exclusões e controles | Folga, ausência, dispensa, isenção, falta de vínculo, turno aberto, L-084 e excesso de pausas sobre os marcos disponíveis exigem os respectivos caminhos existentes. (`app/escala/utils.py:1274-1386`, `:457-467`, `:538-557`, `:628-644`, `:1751-1757`) |
+| Escala operacional | Alimentação por janela e lote, com relógio recebido na borda. A construção deve aproveitar os turnos já carregados. (`app/escala/utils.py:1585-1603`, `app/ponto/services/cartorio.py:1360-1379`) |
+
+O parâmetro `agora` do builder e o `ate` de `turnos_do_colab` precisam ser considerados na equivalência do instrumento. A consulta `_parear` do builder sem carga chama `turnos_do_colab` sem passar `ate=agora`. (`app/escala/utils.py:1585-1588`, `app/ponto/turnos.py:1864-1879`)
+
+## 5. MATRIZ DE CASOS — regra antes do código
+
+Fixtures sintéticas. Os números abaixo são gabaritos calculados para os horários escolhidos. A execução dos testes e seu estado RED ou GREEN são [nao verificado]. O critério é escrever os casos pela regra, conforme L-110 e L-114. (`app/docs/LEIS.md:138`, `:159`)
+
+`D+1` significa o dia seguinte ao início do turno.
+
+| Caso | Cadastro | Batidas | Resposta pela regra | Selo |
+|---|---|---|---|---|
+| Pausa deslocada | 07–11–12–19 | E07, S11:31, E12, S19 | As quatro batidas ocupam seus marcos. Previsto 660, realizado 691 min. A própria exceção [nome] exige preservar 11:31. (`app/docs/CORTES.md:672`, `app/ponto/turnos.py:740-754`) | RED histórico da guarda; controle da cura atual |
+| Pausa atravessa meia-noite | 19–23:45–00:45–07 | E19, S23:30, E00:30 D+1, S07 D+1 | Pausa de 60 min no turno D. Previsto e realizado 660 min. Ambas as lâmpadas acesas na célula D. (`app/docs/LEIS.md:119`, `:121`, `app/escala/utils.py:1736-1744`) | RED de propriedade e conservação |
+| Pausa fora de qualquer marco próximo | 19–01–02–07 | E19, S21:44, E22:41, S07 D+1 | Pausa real de 57 min, realizado 663 min. Ambas as pontas da pausa distam mais de 180 min dos respectivos marcos. Deve haver publicação CxR com a causa da pausa. (`app/docs/CORTES.md:518`, `app/docs/PROMPTS.md:1527`) | RED de CxR |
+| Meia pausa | 07–12–13–19 | E07, S12:26, S19 | Ida ocupada, volta faltante. Pergunta legítima, dia pagável pela exceção L-033. (`app/docs/LEIS.md:79`, `:83`, `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:208-219`) | Controle |
+| Meia pausa inversa | 07–12–13–19 | E07, E13:09, S19 | Volta ocupada, ida faltante. Pergunta legítima. (`app/docs/LEIS.md:83`, `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:221-230`) | Controle |
+| Duas pausas | 07–10–10:30–14–14:30–19 | E07, S09:50, E10:20, S14:10, E14:40, S19 | Seis lâmpadas, duas pausas de 30 min, previsto e realizado 660 min. (`app/escala/models.py:1810-1824`, `app
+
+[truncado em 20000 de 31733 caracteres]
 
 ## 20/12 05:12 · sessao 20f0c7dd7547 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -2311,39 +2499,4 @@ Os três vermelhos do plantio decorrem da instrumentação antiga. O preparo adq
 
 Nenhum arquivo foi alterado. Uma leitura E1 ultrapassou a dieta, com 153 linhas.
 
-## 20/12 04:06 · sessao 5e38e46ead61 · - · - · origem=Ronald (tmux)
-
-### b) Custo em consultas — 10 vermelhos de produção
-
-A regressão demonstrável é a leitura tardia de `EscalaColaborador.colaborador`, FK declarada em `app/escala/models.py:1008`. Tanto `eh_dia_trabalho` quanto `marcos_do_dia` passaram a dereferenciar essa relação quando falta célula (`app/escala/models.py:1244,1284`). Isso emite um SELECT de `colaboradores_colaborador` pelo PK para cada instância cujo dono não esteja carregado. O juiz `esta_desligado` trabalha em memória quando recebe o objeto (`app/colaboradores/services/desligamento.py:27-42`).
-
-| Vermelhos | Caminho real e causa |
-|---|---|
-| Situacional 100/30 e placar página 1 | `/colaboradores/painel-situacional/` e `/linhas/` → `montar_situacional` → `turnos_abertos_de` → `_turno_aberto_puro` → `marcos_do_dia`. A carga plural traz tipo e posto, mas omite colaborador. `app/colaboradores/urls.py:81-83`, `app/colaboradores/services/situacional.py:155`, `app/ponto/turnos.py:2288,2426,2446-2450`, `app/escala/alimentacao.py:150-161`. |
-| Painel operacional, lotes, três A2 e D4 1/50/500 | `/painel/` e `/painel/lote/` → `montar_painel_operacional`. Além do turno plural antes do filtro, há outra carga de EC sem colaborador para previsto da linha. D4 utiliza `CargaDaJanela`, que também carrega ECs sem dono, e consulta o fim do turno via `marcos_do_dia`. `app/core/urls.py:29-30`, `app/core/services/painel_op.py:80,90-96,131-133,181,209-213,285-301`, `app/ponto/turnos.py:2074-2091,3317-3323`, `app/escala/servico_jornada.py:69-94`. |
-| Turno stored | O selo mede exclusivamente a igualdade do número de consultas de um e dois colaboradores e falha antes de verificar o conteúdo dos turnos. É a mesma porta plural, também chamada pelo GET `/ponto/turnos-abertos/`. `app/ponto/tests/test_colabs_em_turno_stored.py:46-59`, `app/ponto/views.py:380-390`, `app/ponto/urls.py:15`. |
-| Modal | GET `/chamados/modal/<id>/` → `modal_fio_colaborador` → `montar_chamados_fio` → `estado_aplicacao_no_fio` → `estado_aplicacao_pergunta` → `_estado_pelo_derivador` → `_ts_tipo_do_plantio` → `_ajustar_saida_overnight` → `escala_vigente` → `marcos_turno` → `EC.marcos_do_dia`. Recarregar o vínculo por pergunta deixa a nova FK sujeita à consulta por item. `app/chamados/urls.py:42`, `app/chamados/views.py:904-924,962-985`, `app/chamados/services/fio.py:362-378,597`, `app/chamados/services/materializacao.py:766,948-997`, `app/chamados/juizes.py:329-333`, `app/escala/servico_jornada.py:43-77`. A parcela exata do excedente atribuída a essa consulta está [nao verificado]. |
-
-O teste situacional cria vínculos e batidas via `bulk_create`, sem células explicitamente criadas, e exige custo constante (`app/colaboradores/tests/test_situacional_pergunta_em_lote.py:55-77,94-103`). O teste sem D4 prova que o custo também está fora desse leitor (`app/core/tests/test_e4_7iii_painel_e_presenca.py:305-316`). Os selos de teto confirmam HTTP 200 antes de cobrar o número de consultas, portanto o efeito demonstrado é encarecimento do GET. Latência em produção [nao verificado]. (`app/core/tests/test_selo_performance.py:343-357,407-410,438-441`.)
-
-**Cura na origem.** Alimentar os juízes de dia com o dono já carregado no mesmo ato de leitura. A carga comum `escalas_do_periodo_por_colab` (`app/escala/alimentacao.py:150-161`) deve fornecer os insumos de desligamento em lote, assim como as cargas de vínculos do painel e de `CargaDaJanela`. No caminho singular, `escala_vigente` pode reutilizar o colaborador recebido. No modal, a vida e os slots devem chegar carregados junto dos cartões, aproveitando a autoridade existente `CargaDaVida`, que já carrega janela, vínculos e slots (`app/chamados/services/carga_pergunta_viva.py:80-101,152-159`).
-
-Outros leitores de `turnos_abertos_de` incluem dashboard, supervisor, TV e lavrador do placar (`app/core/views.py:122,366,770`, `app/core/management/commands/lavrar_placar_situacional.py:56`).
-
-### c) `Colaborador.DoesNotExist` — fixture
-
-O teste instancia `EscalaColaborador(colaborador_id=610)` sem salvar nem fornecer o colaborador real, atribuindo somente o template. Antes da obra, o contrato alimentado permitia isso. A nova leitura da FK no caso sem célula provoca a exceção. (`app/ponto/tests/test_r4_celula_sem_marcos.py:45-52,113-121`, `app/escala/models.py:1284`.)
-
-A fixture deve fornecer um colaborador ativo real em memória, mantendo a verificação do fallback do template para dia anterior ao desligamento. O FK inexistente em produção está [nao verificado].
-
-### Cinco `SimpleNamespace.marcos_do_dia` — dublês
-
-Os três testes do AST e os dois da grade completa utilizam vínculos intermitentes simulados que omitem `marcos_do_dia`. A obra acrescentou a chamada exigindo exatamente esse método (`app/escala/tests/test_dia_batida_c1.py:107-112,185-190`, `app/ponto/tests/dia_batida_c1_apoio.py:35-37`, `app/escala/utils.py:1695`). Fornecer o método real equivalente no dublê, inclusive `celulas=`, preservando as verificações de âncora, reservas e sobras.
-
-### RED adicionais
-
-- Colaborador ativo e desligado, dia com e sem célula, com e sem DNA, exigindo zero consultas no julgamento depois da carga (`app/escala/models.py:1234-1286`).
-- Contar especificamente SELECT de `colaboradores_colaborador` ao variar 1/50/500 linhas, conservando os selos existentes, inclusive D4 desativado (`app/core/tests/test_e4_7iii_lote_d4.py:47-60`, `app/core/tests/test_e4_7iii_painel_e_presenca.py:305-316`).
-- Variar quantidade de perguntas de hora no modal em dias sem célula e verificar o custo da montagem junto da resposta correta de cada slot (`app/chamados/services/materializacao.py:948-997`).
-
-_5431 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5432 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
