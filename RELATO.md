@@ -816,6 +816,8 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 00:42 DESPACHO O38: conferencia do aval RETOMA-VAGA -> Codex verificador (logs/avais/RETOMA-VAGA/r.rc); verde grava o recibo e abre a dz2 sozinha; vermelha para ali
 - 00:42 prompt repetido: RETIRA-PRIORIDADE-2012-0040, ja recebido e registrado as 00:37, nada a construir
 - 00:43 P14: a volta_mi2 roda sobre a rq2 e pode trazer os mesmos 4 vermelhos dela; se vierem so esses, junta com a rq3 em vez de abrir construtor
+- 00:45 colhido RETOMA-VAGA r.rc (00:44 rc=0): conferencia verde, recibo gravado pelo escritor unico (logs/avais/RETOMA-VAGA/confere.rc)
+- 00:45 PUXADA O38 -> vaga 1: construtor_dz2 no ar desde 00:44 sobre 30e37855d; a vaga 2 segue com a BUG-ORFAO-COM-PAR
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
