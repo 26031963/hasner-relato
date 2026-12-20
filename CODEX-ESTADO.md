@@ -1,7 +1,123 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 22:46** · publicado em **19/12/2026 22:46** (UTC-3)
+> Ultima resposta processada: **19/12/2026 22:47** · publicado em **19/12/2026 22:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 22:47 · sessao 59e0806bd839 · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o aval antes de registrar e soltar a volta seguinte | onde: app/docs/PROMPTS.md:3551
+
+A opção **(b) é compatível com a finalidade da O50**. As divergências estão na descrição do previsto atual, no tratamento do furo e na garantia de encaminhamento ao DP. (x_2, RELATO.md:2; app/docs/PROMPTS.md:3551,3959)
+
+## DIVERGÊNCIAS
+
+### 1. O previsto ainda não é zero em todo dia posterior à demissão
+
+O T4.2 apresenta previsto zero, mas `minutos_previstos_do_dia` pode devolver jornada positiva quando existe vínculo cobrindo a data, inclusive na ausência de célula. A própria decisão anterior reconheceu esse problema em F2. (app/escala/services/leitor_celula.py:518-523; app/escala/utils.py:2421-2436; x_4, seção 6)
+
+**Texto corrigido mínimo**
+
+> O previsto passará a ser zero nos dias posteriores ao desligamento efetivado, independentemente de haver batida, respeitado o passivo e as competências exportadas.
+
+### 2. O66 atualmente preserva o furo da classe com batida
+
+O teste específico de dia posterior à demissão com batida exige expressamente `furo` e `FURO_PARCIAL`. O aval anterior também determina encaminhamento ao DP e veda a cura por código do cadastro desse colaborador. (app/chamados/tests/test_o66_classe_c_memoria.py:296-304; app/docs/PROMPTS.md:3551)
+
+A E4-8-FORA-VINCULO está registrada **em fila** e descreve célula irregular de colaborador **ativo** fora do vínculo. Sua existência não fundamenta a supressão do furo do desligado. (app/docs/BACKLOG.md:2834)
+
+**Texto corrigido mínimo**
+
+> Essa célula não gera cobrança ao colaborador. A célula nova sem previsto preserva o fato para tratamento pelo DP, respeitando o julgamento do passivo da O66.
+
+### 3. O encaminhamento ao DP precisa ser garantido pela obra
+
+A lei determina o destino DP. Entretanto, o caminho existente de pauta por batida sem vínculo exclui desligados, e o informativo da rescisão termina na data da demissão. A garantia de encaminhamento do novo tipo de célula ainda não existe nesses caminhos. (app/docs/PROMPTS.md:3551; app/escala/services/previsto_cego.py:138-156; app/folha/export.py:1395-1407,1439-1446)
+
+**Texto corrigido mínimo**
+
+> Garantir que a batida apurável posterior ao desligamento chegue à lista do DP pela porta existente, independentemente de previsto ou veredito de furo.
+
+## NOTAS — conferência das sete perguntas
+
+### 1. Fidelidade aos registros e à sonda
+
+| Afirmação do aval | Conferência |
+|---|---|
+| Pergunta do RELATO:2 e opção (b) | Confere. x_2, RELATO.md:2. |
+| 1 colaborador, 25 dias anteriores, zero na corrente | Confere com os números reportados para (b). x_3, seção 1. |
+| Opção (c) alcança dias vazios e futuros | Confere. 122 dias anteriores, 58 na corrente até hoje e 2 futuros. x_3, seção 1. |
+| E4-8-FORA-VINCULO | Registro existente, em fila, referente a colaborador ativo. app/docs/BACKLOG.md:2834. |
+| Desligado com batida = DP | Confere com o item 2 do aval anterior. app/docs/PROMPTS.md:3551. |
+
+A sonda ainda apresenta quatro dias anteriores e um na janela com batida sem vínculo. Todos possuem célula segundo o anexo. O alcance desses casos na opção (b) precisa ser conferido, pois o gerador atual exige cobertura de vínculo. (x_3, seções 1-3; app/ponto/portas/celula.py:1494-1502)
+
+A implementação de `mede.py`, a distribuição por competência exportada e o impacto financeiro efetivo permanecem [nao verificado].
+
+### 2. Representação da célula sem previsto
+
+Já existem representações aproveitáveis.
+
+| Representação | Escritor ou leitor |
+|---|---|
+| `trabalha=False`, DNA sem marcos | Regenerador neutraliza células existentes fora da vigência. `app/ponto/portas/celula.py:315-350` |
+| DNA sem vínculo, `vinculo_id=None` | Produtor canônico `montar_dna(None, dia, False)`. `app/ponto/management/commands/gerar_celulas.py:73-85` |
+| `tipo_dia='fora_vinculo'` | Classificação do leitor T4.2, com previsto e realizado zerados. `app/escala/services/leitor_celula.py:518-523` |
+| `trabalha=None` | Indeterminado, sujeito a cobrança. `app/escala/models.py:1844-1847` |
+
+`eh_dia_trabalho` lê a célula ou recorre à aritmética. `minutos_previstos_do_dia` lê essa autoridade, e o motor consome seu resultado. O fechamento também utiliza `eh_dia_trabalho` para formar os dias previstos. (app/escala/models.py:1216-1243; app/escala/utils.py:2421-2436; app/ponto/motor_calculo_v2.py:1375-1420; app/ponto/services/fechamento.py:965-970)
+
+**Trabalho da obra:** o zero precisa ser coerente inclusive no dia pós-demissão sem célula, evitando que o fallback aritmético devolva previsto positivo. A c4 ainda veta o nascimento indiscriminadamente nas duas portas. (app/ponto/portas/celula.py:364-370,1503-1512)
+
+### 3. Cartório, furos e perguntas
+
+- **Cartório:** julga células existentes, inclusive de desligados, e conserva a exigibilidade da classe `POS_DEMISSAO_DP`. Pode lavrar `FURO_PARCIAL`. (app/ponto/management/commands/processar_cartorio.py:47-71; app/escala/services/leitor_celula.py:26-28; app/chamados/tests/test_o66_classe_c_memoria.py:296-304)
+- **Leitor de furos:** `dataset_furos` exclui desligados. Para os demais, consulta o D4 e apresenta os dias irregulares, inclusive mediante o rótulo quando não há marcos. A matriz `furos_por_dia` pula `fora_vinculo`. (app/relatorios/furos.py:140-164,210-238)
+- **Cobrança e perguntas:** os dois portões de emissão do cartório excluem desligados. A fábrica de perguntas também exige colaborador ativo. (app/ponto/services/cartorio.py:2075-2076,2141; app/chamados/services/fabrica_da_celula.py:110-116)
+
+Portanto, **o furo lavrado pode existir sem cobrança ao colaborador**. É precisamente uma distinção presente no comportamento do O66. (app/chamados/tests/test_o66_classe_c_memoria.py:296-304; app/ponto/services/cartorio.py:2141)
+
+### 4. Caminho do fato até o DP
+
+Há uma porta existente que pode encaminhar cadastro independentemente de previsto, furo ou mesmo célula.
+
+`medir_batida_sem_vinculo` → `_encaminhar_ao_dp` → `pauta_cadastro_sem_turno` → `pautas.services.escrever`, com destinatário `dp`. (app/escala/services/previsto_cego.py:148-170; app/escala/management/commands/lavrar_previsto_cego.py:60-86; app/chamados/services/fabrica_da_celula.py:370-396)
+
+O impedimento atual está na seleção de elegíveis, que exclui desligados e dias com cobertura de vínculo. (app/escala/services/previsto_cego.py:138-156)
+
+Além disso, zerar o previsto pode levar o supra-juiz a `FATO_SEM_PREVISAO`. Esse veredito fica fora do universo do contador O66, que seleciona `furo` e `cobrado`. (app/ponto/supra_juiz.py:462-467; app/escala/models.py:1778; app/chamados/services/furo_sem_canal.py:41,81-89)
+
+O recebimento efetivo pelo DP dos casos da sonda permanece [nao verificado].
+
+### 5. Leis, cortes e exportadas
+
+A escolha (b) é conciliável com as leis existentes, observadas estas fronteiras:
+
+- **LEI-AKITA 13:** a existência excepcional da célula depende da batida. O valor do previsto deve continuar independente dela. O escritor da célula permanece canônico. (CLAUDE.md:19-23,39-43,125-132)
+- **LU-13 e LU-14:** preservação de células exportadas, editadas ou com batida, remoção com trilha e autorização própria para apply retroativo. (app/docs/CORTES.md:610-611; x_2, CORTES vivo:618-619)
+- **O155-B:** primeiro o gerador, depois o passivo pela porta com DIFF por empresa e competência e `!` próprio. (app/docs/PROMPTS.md:3959)
+- **Exportadas:** o regenerador possui guarda explícita. O laço de nascimento do gerador precisa respeitar igualmente a proibição literal deste aval ao receber a nova exceção. (app/ponto/portas/celula.py:357-372,1489-1512; x_1, PROIBIDO)
+
+O aval pode preservar as zonas invioláveis, sem alteração do motor, fabricação de batida, mudança automática de vínculo ou reescrita de competência exportada. (CLAUDE.md:119-133; app/docs/PROMPTS.md:3551)
+
+Quantos dos 25 dias estão exportados ou possuem célula editada [nao verificado].
+
+### 6. Dia da batida própria
+
+A autoridade existente responde:
+
+- Batida reclamada por turno pertence ao dia da jornada. A saída na madrugada de D+1 pode pertencer a D, inclusive quando D é o último dia trabalhado. (app/docs/LEIS.md:119,155; app/ponto/turnos.py:3027-3032)
+- Batida órfã sem turno reclamante pertence ao dia civil local em que aconteceu. (app/ponto/turnos.py:3027-3032,3105-3114; app/docs/CORTES.md:720)
+- Batida retratada fica fora do universo apurável. (app/docs/LEIS.md:76; app/ponto/turnos.py:2992-3024)
+
+Há uma diferença relevante: o T4.2 atualmente classifica `POS_DEMISSAO_DP` pela existência de batida apurável a partir da meia-noite de D+1, mesmo quando ela pertence ao turno de D. Para o nascimento excepcional, deve valer a atribuição do dia próprio pelo juiz da batida. (app/escala/services/leitor_celula.py:45-59; x_4, seção 3)
+
+### 7. PRONTO
+
+**É cumprível como marco de registro e lançamento do próximo construtor**, após as três correções acima. A aprovação do pouso exige a comprovação da regra construída. (x_1, PRONTO; CLAUDE.md:162-170) [nao verificado]
+
+A volta seguinte precisa incorporar a exceção nas duas portas, conservar a releitura sob trava da c4, demonstrar previsto zero mesmo sem célula, encaminhar o fato ao DP e preservar exportadas e passivo. (x_4, decisões da c4; x_5, diff das duas portas; app/docs/PROMPTS.md:3551,3959)
+
+A conferência foi exclusivamente de leitura. Resultado de testes, reconhecimento independente do hash Git e execução em produção [nao verificado]. [nao verificado]
 
 ## 19/12 22:46 · sessao 4e668bf02dc8 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -1728,196 +1844,4 @@ RESUMO: verde 1 | proximo: Code conferir selo e mutante | onde: bin/tests/test_p
 
 Juízes novos: 0.
 
-## 19/12 21:56 · sessao 4ab1f2559de0 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar recorte e cinco mutantes | onde: app/chamados/services/validacao.py:888
-
-### Decisões
-
-- **D1.** Retirado `validada_em` dos dois valores da trilha. Preservadas as horas, a diferença e a justificativa da confirmação. A própria auditoria registra autor e instante. `app/chamados/services/validacao.py:885-895`, `app/core/models.py:295-307`.
-
-- **D2.** O nascimento do chamado acorda o cartório, mesmo após sua execução explícita no teste. A cobrança do marco inexistente pode ser encerrada pelo cartório. No reúso da pergunta canônica, a guarda da costura recusa um destino terminal e devolve a pergunta com seu destino anterior, explicando o `None` observado. `app/chamados/signals.py:233-241`, `app/ponto/services/lastro.py:100-117`, `app/ponto/services/cartorio.py:1879-1889`, `app/chamados/models.py:3628-3656`, `app/chamados/services/fio.py:1052-1074`. Diagnóstico por leitura, execução [nao verificado].
-
-  A montagem agora costura a pergunta com a cobrança das 08:00 e estabelece o desacordo de 17:00 pela porta `renovar_contexto`. `app/chamados/tests/test_implausivel_exige_motivo.py:207-218`, `app/chamados/services/contexto.py:82-105`.
-
-- **D3.** Conferidas por leitura as asserções posteriores à costura.
-
-  | Asserção | Autoridade |
-  |---|---|
-  | Pergunta inicialmente sem resposta | `app/chamados/models.py:3668-3685` |
-  | Proposta 08:03 aceita perante o marco 08:00 | `app/chamados/services/declaracao_texto.py:650-663` |
-  | Implausibilidade perante 17:00, diferença de 537 minutos | `app/chamados/juizes.py:2062-2087`, `app/chamados/juizes.py:2265-2286` |
-  | Toast com aviso de implausibilidade | `app/chamados/views.py:511-514`, `app/chamados/services/validacao.py:795-798` |
-  | Resposta gravada e estado RESPONDIDA | `app/chamados/services/disputa_emissao.py:1700-1740`, `app/chamados/models.py:3710-3719` |
-  | Ausência de validação, materialização, trilha de aceite e novas batidas | `app/chamados/services/validacao.py:795-815` |
-  | Cartão visível, campo de motivo e botão de confirmação | `app/chamados/services/acoes_chamado.py:365-368`, `app/templates/chamados/partials/_pergunta_card.html:25-90` |
-
-  Preservadas as asserções originais e acrescentada uma asserção explícita sobre o desacordo entre os dois leitores. `app/chamados/tests/test_implausivel_exige_motivo.py:215-243`. Execução [nao verificado].
-
-- **D4.** As asserções existentes da trilha continuam compatíveis com o conteúdo gravado. O diff contém os dois arquivos autorizados. `app/chamados/tests/test_implausivel_exige_motivo.py:99-106`.
-
-### Prova
-
-`python3 -m py_compile` passou nos dois arquivos alterados. `git diff --check` passou. Os cinco mutantes abaixo passaram na checagem de aplicabilidade com `git apply --check --recount --unidiff-zero`. [nao verificado]
-
-Suite, RED comportamental e morte efetiva dos mutantes [nao verificado], reservados ao Code. [nao verificado]
-
-### Diff da cura
-
-```text
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -887,10 +887,9 @@ def validar_pergunta(pergunta_id, autor, confirmar_implausivel=False,
-                               imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
-             valores = {
-                 'valor_antes': {'hora_prevista': imp['esperada'], 'hora_respondida': imp['resp'],
--                                'delta_min': imp['delta_min'], 'validada_em': None},
-+                                'delta_min': imp['delta_min']},
-                 'valor_depois': {'hora_respondida': imp['resp'], 'hora_prevista': imp['esperada'],
--                                 'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel,
--                                 'validada_em': perg.validada_em and perg.validada_em.isoformat()},
-+                                 'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
-             }
-         registrar_log(request or _req_para_trilha(autor), 'val_perg_disp',
-                       'PerguntaDisputa', perg.pk, descricao, **valores)
-diff --git a/app/chamados/tests/test_implausivel_exige_motivo.py b/app/chamados/tests/test_implausivel_exige_motivo.py
---- a/app/chamados/tests/test_implausivel_exige_motivo.py
-+++ b/app/chamados/tests/test_implausivel_exige_motivo.py
-@@ -12,6 +12,7 @@ from freezegun import freeze_time
-
- from chamados.juizes import motivo_implausivel_validacao
- from chamados.models import ChamadoColaborador, DisputaSupervisao, FollowupChamado, PerguntaDisputa
-+from chamados.services.contexto import renovar_contexto
- from chamados.services.declaracao_texto import propostas_do_chamado
- from chamados.services.disputa_emissao import disputa_para_declaracao
- from chamados.services.validacao import frase_implausivel, validar_pergunta
-@@ -44,14 +45,14 @@ class ImplausivelExigeMotivoTest(TestCase):
-     def setUp(self):
-         self.client.force_login(self.admin)
-
--    def _chamado(self, *, modulo='turno_aberto'):
-+    def _chamado(self, *, modulo='turno_aberto', hora_prevista='17:00'):
-         return ChamadoColaborador.objects.create(
-             colaborador=self.colab, assunto='Saida sem entrada', titulo='Saida sem entrada',
-             area='supervisao', categoria='saida_sem_entrada', modulo_origem=modulo,
-             status_local='aberto', contexto_json={
-                 'data_turno': self.DIA.isoformat(),
-                 'marcos_faltantes': [
--                    {'tipo': 'E', 'hora': '17:00', 'motivo': 'saida_sem_entrada'}],
-+                    {'tipo': 'E', 'hora': hora_prevista, 'motivo': 'saida_sem_entrada'}],
-             },
-         )
-
-@@ -203,7 +204,9 @@ class ImplausivelExigeMotivoTest(TestCase):
-         gerar_celulas_periodo(self.DIA - dt.timedelta(days=1), self.DIA,
-                               hoje=self.DIA + dt.timedelta(days=1), colaborador_id=self.colab.pk)
-         call_command('processar_cartorio', '--empresa', str(self.empresa.pk), '--apply', verbosity=0)
--        ch = self._chamado(modulo='batida_ausente')
-+        # O nascimento acorda o cartório, que fecha a cobrança de marco inexistente.
-+        # Costure primeiro no chamado do marco real, ainda vivo.
-+        ch = self._chamado(modulo='batida_ausente', hora_prevista='08:00')
-         disputa = disputa_para_declaracao(
-             self.colab, 'saida_sem_entrada', origem='declaracao_texto', descricao='Conferir entrada.')
-         p, _ = PerguntaDisputa.abrir(
-@@ -211,6 +214,8 @@ class ImplausivelExigeMotivoTest(TestCase):
-             pergunta='Qual a hora da entrada?', tipo_resposta='hora')
-         self.assertEqual(p.chamado_destino_id, ch.pk)
-         self.assertIsNone(p.respondida_em)
-+        renovar_contexto(ch, marcos_faltantes=[
-+            {'tipo': 'E', 'hora': '17:00', 'motivo': 'saida_sem_entrada'}])
-         fu = FollowupChamado.objects.create(chamado=ch, autor_tipo='colaborador',
-                                             autor_user=self.colab.usuario, conteudo='Esqueci de bater as 8:03')
-         proposta, = propostas_do_chamado(ch)
-@@ -222,6 +227,7 @@ class ImplausivelExigeMotivoTest(TestCase):
-         p.refresh_from_db()
-         imp = motivo_implausivel_validacao(p)
-         self.assertIsNotNone(imp)
-+        self.assertEqual((imp['resp'], imp['esperada'], imp['delta_min']), ('08:03', '17:00', 537))
-         self.assertEqual(json.loads(resposta['HX-Trigger'])['showToast']['msg'], frase_implausivel(imp))
-         self.assertEqual(p.resposta_colab, '08:03')
-         self.assertIsNotNone(p.respondida_em)
-```
-
-### M1 — Retirada da guarda do motivo
-
-Teste que deve matar o mutante: `test_RED_service_recusa_sem_motivo_e_com_espacos_e_trilha_o_aceite`, pela recusa esperada sem motivo. `app/chamados/tests/test_implausivel_exige_motivo.py:149-154`.
-
-```diff
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -799,8 +798,0 @@
--        if imp and confirmar_implausivel:
--            motivo_implausivel = (motivo_implausivel or '').strip()
--            if not motivo_implausivel:
--                return {'ok': False, 'estado': 'implausivel_sem_motivo',
--                        'msg': 'Informe o motivo para validar a hora implausivel.', 'erros': [], 'implausivel': imp}
--            if len(motivo_implausivel) > 300:
--                return {'ok': False, 'estado': 'implausivel',
--                        'msg': 'O motivo deve ter ate 300 caracteres.', 'erros': [], 'implausivel': imp}
-```
-
-### M2 — Motivo composto de espaços passa
-
-Teste que deve matar o mutante: `test_RED_service_recusa_sem_motivo_e_com_espacos_e_trilha_o_aceite`, no subteste com espaços e tabulação. `app/chamados/tests/test_implausivel_exige_motivo.py:149-154`.
-
-```diff
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -800 +800 @@
--            motivo_implausivel = (motivo_implausivel or '').strip()
-+            motivo_implausivel = motivo_implausivel or ''
-@@ -803,0 +804 @@
-+            motivo_implausivel = motivo_implausivel.strip()
-```
-
-### M3 — Cobrança do motivo também para hora plausível
-
-Teste que deve matar o mutante: `test_RED_service_motivo_so_para_hora_implausivel_preserva_folga`, no controle da hora plausível com `confirmar=True`. `app/chamados/tests/test_implausivel_exige_motivo.py:166-171`.
-
-```diff
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -799 +799 @@
--        if imp and confirmar_implausivel:
-+        if confirmar_implausivel:
-```
-
-### M4 — Trilha perde motivo
-
-Teste que deve matar o mutante: `test_RED_service_recusa_sem_motivo_e_com_espacos_e_trilha_o_aceite`, mediante as asserções do motivo na descrição e em `valor_depois`. `app/chamados/tests/test_implausivel_exige_motivo.py:101-106`.
-
-```diff
-diff --git a/app/chamados/services/validacao.py b/app/chamados/services/validacao.py
---- a/app/chamados/services/validacao.py
-+++ b/app/chamados/services/validacao.py
-@@ -886,2 +886,2 @@
--                          'diferenca=%d min, motivo=%s' % (
--                              imp['resp'], imp['esperada'], imp['delta_min'], motivo_implausivel))
-+                          'diferenca=%d min' % (
-+                              imp['resp'], imp['esperada'], imp['delta_min']))
-@@ -892 +892 @@
--                                 'delta_min': imp['delta_min'], 'motivo_implausivel': motivo_implausivel},
-+                                 'delta_min': imp['delta_min']},
-```
-
-### M5 — Declaração em texto confirma automaticamente
-
-O mutante fornece também um motivo automático para atravessar a guarda P14 e exercitar a confirmação indevida.
-
-Teste que deve matá-lo: `test_RED_declaracao_texto_implausivel_fica_respondida_no_cartao`, pelo aviso esperado e pela ausência dos efeitos da validação. `app/chamados/tests/test_implausivel_exige_motivo.py:229-243`.
-
-```diff
-diff --git a/app/chamados/services/declaracao_texto.py b/app/chamados/services/declaracao_texto.py
---- a/app/chamados/services/declaracao_texto.py
-+++ b/app/chamados/services/declaracao_texto.py
-@@ -748 +748,2 @@
--                         resposta_esperada=aceita)
-+                         resposta_esperada=aceita, confirmar_implausivel=True,
-+                         motivo_implausivel="Confirmacao automatica da declaracao em texto.")
-```
-
-_5290 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5291 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
