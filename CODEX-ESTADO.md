@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:09** · publicado em **20/12/2026 15:10** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:11** · publicado em **20/12/2026 15:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:11 · sessao 8bbfac423da6 · ABONO-LE-O-CATALOGO · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar o aval e separar a cj5 pelo rito vigente | onde: .claude/skills/raias-e-pouso/SKILL.md:48
+
+## DIVERGENCIAS
+
+Nenhuma que mude a decisao. A separacao determinada pelo aval cumpre a L-105 (`app/docs/LEIS.md:133`).
+
+## NOTAS
+
+**1. Citacoes e horarios**
+
+- RAIAS itens 4 e 5, PROMPTS:1147 e PISTA:37 conferem literalmente com as regras citadas (`.claude/skills/raias-e-pouso/SKILL.md:44-49`, `app/docs/PROMPTS.md:1147`, `app/docs/PISTA.md:33-38`).
+- As duas quedas por teto conferem. Às 11:50, `test_hook_stop_borda`, 300 s. Às 13:15, `test_censo_antes_da_vaga.sh`, 420 s. Ambas rc 71 (x_2, RELATO:1345,1422). Os tetos conferem com `bin/suite_impacto_host.sh:19-27`.
+- O inicio às 06:16 está [nao verificado]. O primeiro despacho apresentado da cj1 é às 07:55, a rq5 entra às 10:28 e a a11 às 10:42 (x_2, RELATO:1598,1273,1293).
+
+**2. cj4 versus cj5**
+
+NOTA de atualizacao. A rq5 ja saiu, cumprindo parte do objetivo do aval. A mistura de instrumento e produto persiste na cj5. A decisao de separar continua aplicavel (x_2, RELATO:1471-1473).
+
+**3. Classificacao dos instrumentos**
+
+- nv1 e instrumento porque altera `bin/tests/test_codex_n_vagas.sh`.
+- cl2 e instrumento porque altera `CLAUDE.md` e dois `.ref` dentro de `bin/tests/`. Tambem toca a petrea, exigindo opus final completo e APROVA-DIFF.
+
+Fontes: x_2, FATOS VIVOS; `.claude/skills/raias-e-pouso/SKILL.md:48-49`; `CLAUDE.md:294-302`.
+
+Os dois podem compor um pouso de instrumento depois do produto, cumpridos os ritos de ambas as obras, inclusive o recibo por obra do diff que pousa. Aplicam-se as condicoes de comboio de 30 minutos, ausencia de conflito e separacao se vermelho (`.claude/skills/raias-e-pouso/SKILL.md:41-49`, `.claude/skills/codex-e-agentes/SKILL.md:28-35`). O verde completo desse pouso esta [nao verificado].
+
+**4. Aproveitamento da inteira da cj5**
+
+Os 21.078 testes verdes constituem evidencia sobre o `app/` identico da a11. A pista monta esse conteudo (x_2, FATOS VIVOS e RELATO:1530; `bin/suite.sh:607-610`).
+
+**A certificacao formal do pouso da a11 ainda precisa ser obtida.** A regra exige a identidade da arvore certificada, e o certificador exige o SHA que pousa (`app/docs/PISTA.md:39-42`, `bin/pista_certifica.sh:54-56`). Os quatro arquivos externos ao `app/` diferenciam as arvores (x_2, RELATO:1530).
+
+Falta comprovar:
+
+- Inteira certificada e bateria de host da candidata de produto (`.claude/skills/suite-e-pistas/SKILL.md:18-23`).
+- Recorte, volta, verificador, mutantes e censo verdes, conforme o rito de mao unica. Resultados completos da a11 [nao verificado] (`CLAUDE.md:146-149,159-174`, `app/docs/CORTES.md:747`).
+- Opus final sobre a arvore que efetivamente pousara (`.claude/skills/cura-e-selos/SKILL.md:50-54`).
+
+A inclusao da g4 exige certificar a arvore resultante da juncao (x_2, RELATO:1444-1445; `app/docs/PISTA.md:39-42`).
+
+**5. Bateria de host no pouso de produto** [nao verificado]
+
+**SIM, e obrigatoria.** A frase decisiva do corte SELO-SO-QUANDO-MUDA-1212-0840 e:
+
+> No pouso a bateria completa roda 1x (como o TETO-HOST ja manda). [nao verificado]
+
+`app/docs/CORTES.md:733`.
+
+A dispensa por diff aplica-se à volta intermediaria (`CLAUDE.md:146-150`). A skill confirma que no pre-opus e no pouso a bateria roda inteira (`.claude/skills/suite-e-pistas/SKILL.md:22-23`).
+
+O codigo confirma:
+
+- `bin/volta_intermediaria.sh:69-82` distingue volta intermediaria e rito final, chamando a bateria completa neste ultimo.
+- `bin/suite.sh:266-274` aplica a mesma distincao.
+- `bin/deploy.sh:284,394-404` executa os portoes proprios da publicacao. A obrigacao da bateria integra o rito anterior ao deploy (`app/docs/CORTES.md:733`).
+
+Portanto, separar a a11 exige a bateria de host da propria candidata de produto. O aval preserva essa exigencia ao proibir pular selos (x_1, PROIBIDO).
+
+**6. Lei nova ou cumprimento da existente**
+
+A frase sobre nenhum comboio futuro misturar instrumento e produto aplica a L-105 aos comboios de pouso. A proibicao ja consta de `app/docs/CORTES.md:452`, `app/docs/LEIS.md:133` e `.claude/skills/raias-e-pouso/SKILL.md:48-49`.
+
+A omissao do COMPLEMENTO-1-POUSOS-CONDICIONAIS-1611 e correta. Aquele corte regula especificamente a ordem de B1, LOTE3 e LOTE7 (`app/docs/CORTES.md:641`).
+
+**Veredito final:** aval verde para registro e separacao. O pouso de produto continua condicionado à certificacao da sua arvore, bateria de host completa e rito final verde (`app/docs/CORTES.md:733`, `.claude/skills/raias-e-pouso/SKILL.md:41-49`).
 
 ## 20/12 15:09 · sessao ae2c42022882 · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
 
@@ -3510,12 +3579,4 @@ def medir_origem():
 
 [truncado em 20000 de 33816 caracteres]
 
-## 20/12 14:48 · sessao f01cf65996b8 · - · - · origem=Ronald (tmux)
-
-- A identidade persistida de `orfao_14h` é MARCO, por colaborador, motivo, data e instância. `batida_origem` tem contrato de família BATIDA. A presença de um par fechado no dia não comprova a entrada cobrada. `app/chamados/models.py:3029-3045,3424-3437`.
-- O detector deixa os PKs em `entradas_pendentes`, enquanto a API pode deixar `entrada_sem_saida.entrada_id`. As datas individuais de `entradas_pendentes` são civis. Cruze PK, colaborador e `Turno.data_turno` retornado pelo juiz. Contexto agregado sozinho não garante associação original. `app/chamados/detector_anomalias.py:34-53`, `app/api/views.py:640-650`, `app/ponto/utils_turno_orfao.py:31-42`, `app/chamados/services/disputa_emissao.py:261-308`.
-- O nascimento efetivo registra `LogAuditoria` com ação `pergunta_emitida`, objeto da pergunta e `valor_depois.destino_no_nascimento`. A ausência de trilha é possível, pois a exceção do log é engolida. `app/chamados/models.py:3685-3699`. Use o instante dessa trilha, preservando casos sem nascimento comprovado como indeterminados.
-- Compare `saida.criado_em` ao instante do nascimento, pois `timestamp` representa a hora da marca. A ordem de commits e a geometria conforme os insumos vigentes no nascimento ficam [nao verificado]. `app/ponto/models.py:27,84`, `app/ponto/turnos.py:3140-3164`.
-- Com a chamada única exigida, o juiz devolve a geometria atual limitada por `timestamp <= ate`, incluindo o dia, entrada, saída e estado aberto. `app/ponto/turnos.py:43,3140-3164`. Uma saída posterior ao nascimento demonstra a cronologia do par atual. A correção jurídica original da cobrança fica [nao verificado] quando os insumos históricos do julgamento não são reconstruídos.
-
-_5703 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5704 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
