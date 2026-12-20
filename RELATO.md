@@ -818,6 +818,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 00:43 P14: a volta_mi2 roda sobre a rq2 e pode trazer os mesmos 4 vermelhos dela; se vierem so esses, junta com a rq3 em vez de abrir construtor
 - 00:45 colhido RETOMA-VAGA r.rc (00:44 rc=0): conferencia verde, recibo gravado pelo escritor unico (logs/avais/RETOMA-VAGA/confere.rc)
 - 00:45 PUXADA O38 -> vaga 1: construtor_dz2 no ar desde 00:44 sobre 30e37855d; a vaga 2 segue com a BUG-ORFAO-COM-PAR
+- 00:49 colhido BUG-ORFAO-COM-PAR construtor_or6/r.rc (00:48 rc=0): diff lido inteiro e commitado na copia (ae367d4e2); a retratacao da orfa roda depois do commit da batida; dois selos nao conheciam o callback novo
+- 00:49 decisao tecnica (PARADA 5) BUG-ORFAO-COM-PAR: o contador de callbacks da batida sobe com justificativa ao lado e segue exato, o teto de consultas nao muda, e a transacao simulada do os6 ganha on_commit
+- 00:49 PUXADA BUG-ORFAO-COM-PAR -> vaga 2; DESPACHO BUG-ORFAO-COM-PAR: or7 (so os dois selos) -> Codex construtor; recorte, volta e verificador depois
+- 00:50 PRE-APROVADO (a): recorte_or5 da BUG-ORFAO-COM-PAR cancelado, volta superada pela or6 e or7 (logs/BUG-ORFAO-COM-PAR/recorte_or5/cancelado.txt)
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
@@ -15113,6 +15117,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 00:49:21 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:9d4d5d8b67 (5276 car., na trilha privada)
 
 **20/12 00:41:49 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:f08a89fd04 (29 car., na trilha privada)
 
