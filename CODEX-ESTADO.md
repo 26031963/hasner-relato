@@ -1,7 +1,173 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 04:40** · publicado em **20/12/2026 04:40** (UTC-3)
+> Ultima resposta processada: **20/12/2026 04:48** · publicado em **20/12/2026 04:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 04:48 · sessao f42b10790869 · AVISO-ABONO-EM-DIA-TRABALHADO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar REDs, mutantes e suite, seguido do opus final | onde: app/ponto/views.py:2620
+
+## 1. Entrega
+
+B1 e B2 corrigidos nos três arquivos autorizados. A sintaxe Python foi conferida com sucesso. A certificação comportamental continua [nao verificado].
+
+### Decisões implementadas
+
+- **D1 — B1.** O tipo da resposta depende dos alertas anteriores. O parâmetro `recusas` recebe o motivo original antes do acréscimo do texto do abono. (`app/ponto/views.py:2616`, `app/core/respostas.py:158`)
+- **D2 — B2.** Aprovação, rejeição e cancelamento em lote tratam falhas de rede e de leitura do JSON pelo mesmo `toastLoteERecarregar`. O cancelamento conserva sua recarga imediata quando recebe JSON. (`app/templates/ponto/ausencias.html:292`, `:320`, `:332`, `:345`)
+- **D3.** O RED médico exige uma linha real de recusa, com motivo idêntico nos cenários com e sem batida. (`app/ponto/tests/test_aviso_abono_portas_f2.py:138`)
+- **D4.** Acrescentados dois REDs de navegador, exercitando as três ações em lote. (`app/ponto/tests/test_aviso_abono_portas_f2.py:489`, `:492`)
+
+A mensagem apresentada ao DP é:
+
+> O lote não terminou normalmente. Parte das alterações pode ter sido gravada. Confira a lista recarregada.
+
+(`app/templates/ponto/ausencias.html:321`)
+
+O servidor conserva o atomic por item e a propagação da exceção técnica. (`app/ponto/views.py:2385`, `:2396`)
+
+## 2. Contrato de B1
+
+| Alerta anterior | Aviso de abono | Tipo | Recusas |
+|---|---|---|---|
+| Ausente | Ausente | Sucesso | 0 |
+| Ausente | Presente | Sucesso | 0 |
+| Presente | Ausente | Aviso | 1, motivo original |
+| Presente | Presente | Aviso | 1, motivo original |
+
+Fonte das quatro combinações por inspeção: `app/ponto/views.py:2616-2624` e `app/core/respostas.py:158`.
+
+LEI-AKITA: origem=app/ponto/views.py::lancar_ausencia, testemunha=app/core/recusa_critica.py::registrar, RED=app/ponto/tests/test_aviso_abono_portas_f2.py, quem-mais-le=app/core/respostas.py:158 e app/core/recusa_critica.py:108, juizes novos=0, padrao=juiz unico
+
+## 3. REDs
+
+| Teste | Motivo esperado do vermelho na base | [nao verificado]
+|---|---|
+| `test_RED_aviso_do_abono_coexiste_com_alerta_medico_preservando_recusa` | Com batida, a base retorna sucesso e suprime a recusa. O RED exige tipo aviso, ambos os textos na tela e a linha original no logger real. `app/ponto/tests/test_aviso_abono_portas_f2.py:138`, base `app/ponto/views.py:2621`. |
+| `test_RED_lote_com_500_html_avisa_gravacao_parcial_e_recarrega` | `r.json()` rejeita a promessa ao receber HTML. Na base, a recarga e o toast ficam sem execução. `app/ponto/tests/test_aviso_abono_portas_f2.py:489`, `:541`. |
+| `test_RED_lote_com_rede_recusada_avisa_gravacao_parcial_e_recarrega` | O Chromium rejeita o POST na interceptação existente. Na base, falta o tratamento da promessa rejeitada. `app/ponto/tests/test_aviso_abono_portas_f2.py:492`, `:546`, `app/core/tests/smoke_feriado_chromium.js:181`. |
+
+O par médico usa o mesmo colaborador e o mesmo terceiro lançamento, com rollback entre os cenários. A linha esperada contém exatamente o mesmo motivo, usuário, porta e tipo. (`app/ponto/tests/test_aviso_abono_portas_f2.py:138-161`)
+
+Os REDs de tela exigem um pedido, um toast imediato de erro, uma recarga real, o texto presente após a recarga e o consumo do estado do toast. (`app/ponto/tests/test_aviso_abono_portas_f2.py:495-508`)
+
+As asserções do smoke de sucesso foram preservadas, assim como o RED de rollback parcial do servidor. (`app/ponto/tests/test_aviso_abono_portas_f2.py:475-487`, `:311-329`)
+
+Execução dos REDs na base e na cura [nao verificado].
+
+## 4. Mutantes
+
+Os sete patches abaixo passaram individualmente por `git apply --check --recount --unidiff-zero`, na cópia corrigida. A mordida de cada execução permanece [nao verificado].
+
+### M1 — Restaurar a supressão do tipo aviso
+
+Mordida esperada pelo RED médico em `app/ponto/tests/test_aviso_abono_portas_f2.py:138`.
+
+```diff
+diff --git a/app/ponto/views.py b/app/ponto/views.py
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -2623 +2623 @@
+-            return resposta_acao(request, tipo='aviso' if _avisos else 'sucesso', msg=_msg_aus,
++            return resposta_acao(request, tipo='aviso' if _avisos and not aviso_abono else 'sucesso', msg=_msg_aus,
+```
+
+### M2 — Contaminar o motivo da recusa com o aviso de abono
+
+Mordida esperada pela comparação da linha do logger em `app/ponto/tests/test_aviso_abono_portas_f2.py:156`.
+
+```diff
+diff --git a/app/ponto/views.py b/app/ponto/views.py
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -2620 +2620 @@
+-            _recusas = [{'motivo': _msg_aus}] if _avisos else []
++            _recusas = [{}] if _avisos else []
+```
+
+### M3 — Registrar recusa quando existe somente o aviso de abono
+
+Mordida esperada pelo RED existente `test_RED_lancar_avisa_pendente_apuravel_e_preserva_criterios_do_juiz`, em `app/ponto/tests/test_aviso_abono_portas_f2.py:116`.
+
+```diff
+diff --git a/app/ponto/views.py b/app/ponto/views.py
+--- a/app/ponto/views.py
++++ b/app/ponto/views.py
+@@ -2620 +2620 @@
+-            _recusas = [{'motivo': _msg_aus}] if _avisos else []
++            _recusas = [{'motivo': _msg_aus}] if _avisos or aviso_abono else []
+```
+
+### M4 — Retirar tratamento da aprovação
+
+Mordida esperada pelos dois REDs de tela, subcaso `aprovar`. (`app/ponto/tests/test_aviso_abono_portas_f2.py:489`, `:492`)
+
+```diff
+diff --git a/app/templates/ponto/ausencias.html b/app/templates/ponto/ausencias.html
+--- a/app/templates/ponto/ausencias.html
++++ b/app/templates/ponto/ausencias.html
+@@ -332 +332 @@
+-    }).then(r => r.json()).then(toastLoteERecarregar, falhaLoteERecarregar);
++    }).then(r => r.json()).then(toastLoteERecarregar);
+```
+
+### M5 — Retirar tratamento da rejeição
+
+Mordida esperada pelos mesmos REDs, subcaso `rejeitar`. (`app/ponto/tests/test_aviso_abono_portas_f2.py:489`, `:492`)
+
+```diff
+diff --git a/app/templates/ponto/ausencias.html b/app/templates/ponto/ausencias.html
+--- a/app/templates/ponto/ausencias.html
++++ b/app/templates/ponto/ausencias.html
+@@ -345 +345 @@
+-    }).then(r => r.json()).then(toastLoteERecarregar, falhaLoteERecarregar);
++    }).then(r => r.json()).then(toastLoteERecarregar);
+```
+
+### M6 — Retirar tratamento do cancelamento
+
+Mordida esperada pelos mesmos REDs, subcaso `cancelar`. (`app/ponto/tests/test_aviso_abono_portas_f2.py:489`, `:492`)
+
+```diff
+diff --git a/app/templates/ponto/ausencias.html b/app/templates/ponto/ausencias.html
+--- a/app/templates/ponto/ausencias.html
++++ b/app/templates/ponto/ausencias.html
+@@ -292 +292 @@
+-    }).then(function (r) { return r.json(); }).then(function () { location.reload(); }, falhaLoteERecarregar);
++    }).then(function (r) { return r.json(); }).then(function () { location.reload(); });
+```
+
+### M7 — Exibir o erro e omitir a recarga
+
+Mordida esperada pelos dois REDs de tela, pela ausência do novo documento. (`app/ponto/tests/test_aviso_abono_portas_f2.py:502`, `:507-508`)
+
+```diff
+diff --git a/app/templates/ponto/ausencias.html b/app/templates/ponto/ausencias.html
+--- a/app/templates/ponto/ausencias.html
++++ b/app/templates/ponto/ausencias.html
+@@ -321 +321 @@
+-  toastLoteERecarregar({ok: false, msg: 'O lote não terminou normalmente. Parte das alterações pode ter sido gravada. Confira a lista recarregada.'});
++  hxToast('O lote não terminou normalmente. Parte das alterações pode ter sido gravada. Confira a lista recarregada.', true);
+```
+
+## 5. Módulos para certificação pelo Code
+
+- `ponto.tests.test_aviso_abono_portas_f2` — REDs novos, controle de sucesso e rollback.
+- `ponto.tests.test_resolver_passa_na_frente` — controle da composição do aviso.
+- `ponto.tests.test_lancar_casca` — contrato de lançamento.
+- `ponto.tests.test_editar_cancelar_ausencia` — contrato do cancelamento em lote.
+- `core.tests.test_contrato_recusa_critica` — registro e contador de recusas.
+- `core.tests.test_resposta_acao_contrato` — contrato do envelope.
+
+## 6. Conferências realizadas e pendências
+
+- `python3 -m py_compile` passou para `app/ponto/views.py` e `app/ponto/tests/test_aviso_abono_portas_f2.py`, com bytecode temporário removido fora da árvore da obra.
+- `git diff --check` passou nos três arquivos alterados. [nao verificado]
+- Sintaxe JavaScript por ferramenta dedicada [nao verificado]. Node indisponível nesta execução.
+- Suite, Chromium, execução diferencial dos mutantes, comportamento efetivo em produção e opus final [nao verificado]. [nao verificado]
+- FILA 1–4 do laudo continuam fora desta entrega, conforme escopo do brief.
+
+**Cura e testes entregues para certificação pelo Code.** Nenhuma pergunta de lei necessária. [nao verificado]
 
 ## 20/12 04:40 · sessao d485efedb32d · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
 
@@ -2059,15 +2225,4 @@ Pela origem, o conflito está entre duas entradas do alinhamento para o mesmo tu
 
 Leitura da árvore fornecida, sem alteração de arquivos. Confirmação independente do HEAD Git e medição atual [nao verificado].
 
-## 20/12 03:51 · sessao efff948d5589 · - · - · origem=Ronald (tmux)
-
-**Medição pendente:** Os 573 de 5.505 dias são resultado histórico de 29/10, com a volta posicionada no `hii` nos 573 casos. O resultado neste hash é [nao verificado]. `app/docs/RELATO-ARQUIVO.md:49202`
-
-- Instrumentar `autoridade_do_periodo` e capturar as chamadas reais de `cumpriu_a_volta_do_intervalo`, conforme o teste existente. Comparar com a grade produzida por `montar_grade_prevista_periodo`, que passa o turno fechado à autoridade `_match_marcos`. `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:244-298`, `app/escala/utils.py:1849`
-- Usar as janelas reais por empresa. Com corte padrão, 21/09–20/10, 21/10–20/11 e 21/11–20/12, com margem de um dia para batidas. `app/ponto/janelas.py:12-34`, `app/ponto/janelas.py:48-68`
-- Medir colabs distintos, dias divergentes e minutos por competência. Para a candidata, comparar gravado, cálculo atual e cálculo corrigido com `diff_frota.medir` e `somar`. `app/docs/CORTES.md:744`, `app/ponto/services/diff_frota.py:45-127`
-- A rubrica diretamente relacionada é `horas_atraso`. O teto de pontualidade pode redistribuir `horas_saida_antecipada`; ambas compõem a rubrica 8069, HORAS FALTAS PARCIAL. Os valores efetivamente afetados são [nao verificado]. `app/ponto/motor_calculo_v2.py:2370-2374`, `app/ponto/motor_calculo_v2.py:1321-1343`, `app/folha/export.py:400-416`
-
-**Destino:** nao abre. O registro histórico da MOTOR-LE-O-TURNO inclui a obra na fatia PAR, e o corte posterior destina a MOTOR inteira à DIA-DA-BATIDA-JUIZ-UNICO. A quarta pergunta da entrada de obra determina absorção pela dona do juiz ainda em unificação. `app/docs/BACKLOG.md:2553`, `app/docs/CORTES.md:842-848`, `app/docs/CORTES.md:854-857`
-
-_5424 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5425 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
