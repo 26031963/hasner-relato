@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 03:17** · publicado em **20/12/2026 03:18** (UTC-3)
+> Ultima resposta processada: **20/12/2026 03:20** · publicado em **20/12/2026 03:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 03:20 · sessao 054f7126bfac · - · - · origem=Ronald (tmux)
+
+**Sonda proposta, somente leitura**
+
+- Selecionar `Ausencia` com `status__in=ABERTAS`, usando a autoridade de `esta_aberta` (app/ponto/models.py:716-725, app/ponto/services/ausencia.py:1073).
+- Identificar a reabertura mais recente do ciclo vigente em `LogAuditoria`, modelo `Ausencia`, ação `editar`, estado anterior `rejeitada`, estado posterior em `ABERTAS` e descrição contendo `BUG 113: reaberta sobre a rejeicao anterior`. Conferir autoria do próprio colaborador (app/core/models.py:285-307, app/ponto/services/ausencia.py:1182-1185,1550-1552).
+- Pela chave `colaborador`, `modulo_origem='ausencia_colab'`, `contexto_json__ausencia_id=a.pk`, procurar ausência de chamado em `COBRANCA`, distinguindo encerrados, registrados e inexistentes (app/ponto/services/ausencia.py:965-985, app/chamados/catalogo/motor.py:24-31).
+- Nos encerrados, chamar o juiz de leitura `ch.recusa_da_reabertura(marcos=None, humano=False)` e conferir também as guardas externas de renascimento, separando recusas legítimas (app/chamados/models.py:1105-1122,1419-1464,1492-1493).
+- Expandir os dias decorridos até hoje com `dias_da_ausencia` e classificar cada dia por `competencia_do_dia_entregue(dia, empresa)`, que chama a janela empresarial e o juiz do TXT vigente (app/ponto/turnos.py:2922-2938, app/chamados/services/vigia_fio.py:839-861, app/folha/export.py:668-706). Contar distintos colaboradores e pares `(colaborador_id, dia)` por competência aberta ou exportada. Totais [nao verificado].
+
+A trilha de transição registra estados e autor, enquanto a origem API/PWA aparece no log operacional. A atribuição exclusiva à API permanece [nao verificado] (app/ponto/services/ausencia.py:1182-1185, app/api/views.py:1750-1756, app/ponto/views.py:2651-2657). O censo proposto mede os candidatos vivos e o passivo de fila. A existência de dinheiro exportado errado permanece [nao verificado].
+
+## 20/12 03:19 · sessao 48a6d469fd41 · - · - · origem=Ronald (tmux)
+
+**Achado confirmado na cópia.** O POST autenticado `api_ausencias` (`app/api/views.py:1655-1666`) chama `criar_ausencia` com `se_existir='devolver_mesmo_fato'` (`app/api/views.py:1791-1799`). O produtor busca o mesmo colaborador, tipo e data e, encontrando rejeitada sem conflito, chama `_reabrir` (`app/ponto/services/ausencia.py:515-577`). Esta muda o estado, devolvendo `_criada=False` e `_reaberta=True` (`app/ponto/services/ausencia.py:1542-1558`). A API responde `ja_recebido` antecipadamente, deixando de chamar `abrir_chamado_ausencia_colab` (`app/api/views.py:1819-1828`).
+
+O consumidor de `post_save` também deixa escapar esse caso. Ele reconcilia cobranças e fecha chamados de ausências decididas (`app/ponto/signals.py:289-318`), enquanto seu universo de reconciliação exclui `ausencia_colab` (`app/chamados/services/silencio_ausencia.py:22-26`).
+
+A cura proposta é distinguir a reabertura efetiva do retry idempotente na porta da API. O escritor existente `abrir_chamado_ausencia_colab` identifica o chamado pela ausência, e `ChamadoColaborador.abrir` já delega o renascimento à porta canônica (`app/ponto/services/ausencia.py:965-990`, `app/chamados/models.py:1001-1024,1084-1126`). Preservar o contrato do retry concorrente já testado (`app/ponto/tests/test_lost_update_ausencia_c5.py:221-238`).
+
+Para medir, cruzar ausências abertas com a última transição rejeitada → aberta no `LogAuditoria`, os chamados da chave exata e a fila real `qs_na_fila` (`app/core/models.py:285-307`, `app/ponto/services/ausencia.py:1182-1185`, `app/chamados/services/painel.py:158-190`). Chamar `recusa_da_reabertura` para encerrados e considerar as guardas adicionais do renascimento (`app/chamados/models.py:1105-1122,1419-1464`). Expandir dias pelo juiz `dias_da_ausencia` (`app/ponto/turnos.py:2922-2938`). Atribuição específica à API permanece [nao verificado], pois API e PWA compartilham a reabertura, cuja trilha recebe `request=None` (`app/ponto/services/ausencia.py:576-577`, `app/ponto/views.py:2685-2691`). Quantidade atual [nao verificado].
+
+Os dois pushes da PWA permanecem no nascimento, um pelo helper e outro pela própria view (`app/ponto/services/ausencia.py:986-989`, `app/ponto/views.py:2695-2701`).
+
+## 20/12 03:19 · sessao 8bf8b716cbbb · - · - · origem=Ronald (tmux)
+
+- **Dois pushes na PWA:** confirmado no código, quando o chamado é recém-criado. `submeter_ausencia` chama o escritor que já envia push e depois envia outro diretamente (`app/ponto/views.py:2695-2701`, `app/ponto/services/ausencia.py:986-989`).
+- **Textos manuais:** persistem no retorno da reversão de rejeição e na descrição da ausência materializada, embora exista o mapa central `ESPERA` (`app/ponto/views.py:2740-2744`, `app/chamados/services/materializacao.py:1087-1095`, `app/ponto/services/dia_decidido.py:146-149`).
+- **Histórico:** o link navega para outra página, cujo botão Voltar leva à lista sem identificar o formulário anterior (`app/templates/ponto/partials/painel_ausencia.html:148,258`, `app/templates/ponto/historico_atestados.html:51-53`, `app/templates/ponto/ausencias.html:203-217`). Reprodução em navegador [nao verificado].
+- **Selo:** os testes do push verificam frases literais, permitindo uma cópia idêntica do mapa (`app/ponto/tests/test_push_diz_a_espera.py:21-71`). O escritor atualmente consulta `ESPERA` (`app/ponto/services/ausencia.py:953,987`). Execução do mutante [nao verificado].
 
 ## 20/12 03:17 · sessao cdc76564327e · ROTULO-APLICADA-SEM-BATIDA · construtor · origem=Code
 
@@ -1876,40 +1907,4 @@ A cobertura dos testes foi examinada por leitura. Execução e resultado dos mut
 | DST-ESCRITOR-FORA-DA-PORTA | **Medir primeiro** | As duas escritas diretas persistem (`app/ponto/services/entrada_sincronizada.py:32-47`, `app/ponto/services/triagem_batida.py:610-626`). A porta reúne origem e ponteiro, aplica retenção e trava (`app/ponto/services/justificativa.py:453-589`). O selo cobre somente os dois leitores originalmente migrados (`app/ponto/tests/test_dst_l2_jz1_c6_retencao_origem.py:128-131`). | Comparar o universo rejeitado diretamente com `pendentes_do_vinculo` sob a retenção da porta. Contar PKs divergentes, colaboradores, dias e dinheiro exportado. Tudo [nao verificado]. Cabe lista/aviso enquanto se mede. **Migração exige aval Ronald**, conforme D3 (`app/docs/BACKLOG.md:2508`). DIA tem `triagem_batida.py` no inventário (`app/docs/RELATO.md:454`), conflito no diff atual [nao verificado]. |
 | ENTRADA-DEPOIS-DA-EXPIRACAO | **Medir primeiro — só registrar** | A expiração já tem juiz ancorado no fim previsto mais quatro horas (`app/ponto/turnos.py:1966-1998`). Há teste da independência do fim gravado (`app/ponto/tests/test_colabs_em_turno_stored.py:127-145`). A sugestão pode devolver E quando inexiste turno vivo (`turnos.py:2538-2566`). | Medir 30 dias por `batidas_apuraveis`, `turnos_do_colab`, `expiracao_da_aberta` e `papel_por_minuto_da_ata` (`turnos.py:2992,1864-1879,1966-1998,2300-2312`). Contar E vencida ao nascer, nova E em até 12h e correção pela ata. Volume [nao verificado]. Cabe lista ao DP. Lei somente após medida e aval Ronald (`app/docs/BACKLOG.md:3469`). DIA em voo, com interseção documentada no mesmo arquivo (`app/docs/RELATO.md:1,8763`). |
 
-## 20/12 02:48 · sessao 01b10bf29402 · - · - · origem=Ronald (tmux)
-
-- **E4C-F5-FILA-OPUS-B0935-SELO — saída simples.** Lacuna continua em `app/chamados/tests/test_e4c_f5_selo_par_ato_coluna.py:281-330,381-408`, contra a escrita real em `app/chamados/models.py:1735-1739,1781-1791`. O anexo registra A=B=0 em 51.953 perguntas (`app/docs/BACKLOG.md:2481`). Medir a frota atual por `app/chamados/services/vigia_ato_x_coluna.py:12-36`, incluindo indeterminados. Registrar o limite do selo, sem obra autônoma. Ampliação além do escopo literal exige aval (`CLAUDE.md:31`). Conflito atual no arquivo [nao verificado].
-
-- **E4C-F5-FILA-OPUS-B0935-COMENTARIO — saída simples.** Comentários ainda presentes em `app/chamados/juizes.py:1579,1753`, apesar da composição em `app/chamados/models.py:5150-5163` e da catraca com `RESTAM` vazio em `app/chamados/tests/test_e4c_f5_selo_chamada.py:23-28,189-193`. Atualizar no próximo marco do arquivo, sem aval de lei (`app/docs/BACKLOG.md:2484`). INTERVALO toca o arquivo (`app/docs/RELATO.md:1686`).
-
-- **BUG-PAR-103-MUTANTES-MAIN — saída simples.** Para `command_txt`, o teste precisa conferir `exportadas` (`app/chamados/tests/bug_par_mutantes.py:82-84`, `app/chamados/tests/test_bug_par_103.py:64-76`). Para `f5_sem_dia_calado`, o contador pode recolocar na pauta a linha omitida pela mutação (`app/chamados/management/commands/bug_par_103.py:63-64,81-86,143-151`). Confirmar equivalência ou escolher testemunha que diferencie os caminhos. Medir pelo DRY de `Command.handle` e por `app/chamados/services/materializacao.py:313-386`. Resultados atuais e conflito no arquivo [nao verificado]. Não exige aval para teste que preserve o comportamento autorizado.
-
-## 20/12 02:48 · sessao 1ac6f151406a · - · - · origem=Ronald (tmux)
-
-### DST-ESCRITOR-FORA-DA-PORTA
-
-- **Já faz?** Não. Os dois escritores diretos permanecem em `app/ponto/services/entrada_sincronizada.py:42-47` e `app/ponto/services/triagem_batida.py:618-626`. A porta central usa a união de origem e ponteiro, exclui a justificativa em aprovação e aplica retenção (`app/ponto/services/justificativa.py:453-483,572-589`).
-- O teste distingue explicitamente pendente pela origem sem ponteiro (`app/ponto/tests/test_dst_l2_jz1_rejeita_justificativa.py:299-308`). O selo de compartilhamento do predicado verifica apenas dois leitores (`app/ponto/tests/test_dst_l2_jz1_c6_retencao_origem.py:128-131`). A expressão “escritor UNICO” permanece na docstring do teste (`app/ponto/tests/test_dst_l2_jz1_c3_lote_portao.py:2-6`).
-- **Quanto afeta?** Contar ocorrências `entrada_sincronizada_resolveu` e `batida_resolveu`, comparar justificativas apontadas com `pendentes_do_vinculo` e `retencao_da_retratacao`, deduplicar colaboradores e dias. Impacto e dinheiro exportado [nao verificado]. `entrada_sincronizada.py:39-47`, `triagem_batida.py:616-626`, `justificativa.py:453-483,578-586`.
-- **Origem e decisão.** Medir primeiro. Cabe lista de divergências. Migrar para D3 exige aval expresso (`app/docs/BACKLOG.md:2508`). Existe porta unitária com trava por PK (`justificativa.py:507-524`). DP-LOTE já pousou (`app/docs/BACKLOG.md:2510`). Colisão atual com APP/DIA nesses arquivos [nao verificado].
-
-### ENTRADA-DEPOIS-DA-EXPIRACAO
-
-- **Já faz?** O juiz atual calcula expiração pelo previsto mais margem, quatro horas por padrão, e descarta aberta quando `agora > prazo` (`app/ponto/turnos.py:1966-1998`). Testes conferem a propriedade (`app/chamados/tests/test_orfas_pelo_evento.py:407-440`). Sem aberta viva, o próximo tipo sugerido pode ser E (`app/ponto/turnos.py:2538-2566`).
-- **Quanto afeta?** Amostra de 30 dias de batidas apuráveis (`turnos.py:2992-3024`). Reconstituir cada E pelo corte de `turnos_do_colab(..., ate=...)` (`:1864-1879`), confrontar com `expiracao_da_aberta`, contar outra E do mesmo colaborador até 12 horas e conferir a interpretação pela ata (`:1901-1905,2300-2312`). Quantidade de colaboradores, dias, E vencidas ao nascer, correções pela ata e dinheiro [nao verificado].
-- **Origem e decisão.** Medir primeiro, somente registrar. Aviso/lista ao DP é saída possível após a medida. Mudança de expiração requer novo aval (`app/docs/BACKLOG.md:3469`). DIA está em voo (`app/docs/RELATO.md:1,1902`), com conflito histórico explícito em `turnos.py` (`:8763`). Arquivos exatos da fatia atual [nao verificado].
-
-## 20/12 02:47 · sessao cb287f74696d · - · - · origem=Ronald (tmux)
-
-| ID | Decisão | Prova | Próximo passo |
-|---|---|---|---|
-| O169-ATA-VAZIA-FOLGA | Saída simples, sem aval de lei | `cluster_espurio.py:23-32` já consulta o juiz antes dos insumos. `chamados/juizes.py:511-517` reconhece folga com ata vazia. | Acrescentar o caso ao teste existente quando houver marco no arquivo. |
-| O169-LIMIAR-15-DUPLO | Saída simples para a constante. Medir primeiro para unificar a assinatura. | `escala/orfa_classe.py:14-24`, `ponto/services/cluster_espurio.py:33-38`. | Reusar `JANELA_CLUSTER_MIN`. Comparar os universos antes de unificar os predicados. |
-
-**ATA-VAZIA-FOLGA.** Testes atuais cobrem ata vazia com `trabalha=True` e folga com ata preenchida, respectivamente em `app/ponto/tests/test_o169_cluster_nao_fecha_por_idade.py:64-71,85-89,107-111`. O caso específico que mataria a alteração da ordem dos insumos permanece pendente. Medir colabs e dias pelo retorno `a_fechar` de `pendencias` (`app/ponto/services/cluster_espurio.py:155-175`), restritos a chamados vivos com célula `trabalha=False`, `ata={}`. Volume e impacto exportado [nao verificado]. A origem já resolve o comportamento.
-
-**LIMIAR-15-DUPLO.** A classificação por ocorrência exclui miolos e utiliza instantes completos (`app/escala/orfa_classe.py:78-104`). O chamado utiliza HH:MM e exige lâmpada apagada (`app/ponto/services/cluster_espurio.py:33-38`). Medir diferenças por `razao_da_sobra`, `_leitura_da_celula` e `pendencias`, especialmente segundos na fronteira dos 15 minutos, miolos e virada do dia. Volume [nao verificado]. Aviso ou validação cadastral não resolve a duplicidade. Reuso da constante preservando comportamento dispensa aval de lei; mudança de universo exige aval.
-
-**Obras em voo.** C20-O169 pousada (`app/docs/BACKLOG.md:2113`). RAZAO-DA-SOBRA pousada (`app/docs/RELATO.md:4669,4672`). Nenhuma delas consta da ordem viva atual (`app/docs/BACKLOG.md:9`). Outras intervenções simultâneas nesses arquivos [nao verificado].
-
-_5381 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5384 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
