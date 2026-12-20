@@ -1,7 +1,128 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 23:57** · publicado em **19/12/2026 23:57** (UTC-3)
+> Ultima resposta processada: **20/12/2026 00:05** · publicado em **20/12/2026 00:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 00:05 · sessao daca64bc9271 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: rever criterio B1 para data_local | onde: app/core/medida_turno_do_par.py:220
+
+**D3 impede a construção.** `data_local(b.timestamp)` continua entrando na contagem.
+
+- O detector reconhece explicitamente chamadas a `data_local` em `app/core/medida_turno_do_par.py:220`.
+- O atributo `timestamp` recebe a marca `T` em `app/core/medida_turno_do_par.py:30` e `:154`.
+- Essa marca inclui a chamada no critério B1 em `app/core/medida_turno_do_par.py:225`, contabilizado em `derivacoes_de_dia` na linha 438.
+
+Pela leitura estática, a substituição proposta manteria a contagem em 48. A medição após a troca está [nao verificado].
+
+Preservados os 47 registrados em `app/core/tests/test_medida_turno_do_par.py:131`.
+
+Parei conforme D3, sem alterações. Diff, compilação e mutante M1 pendentes. M2–M5 [nao verificado].
+
+## 20/12 00:05 · sessao 69df5e11a736 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
+
+RESUMO: bloqueia 1 | proximo: Code executar RED-CERTO e ajustar dublê fora do escopo | onde: app/ponto/tests/test_resolver_passa_na_frente.py:171
+
+## Cura construída
+
+O Resolver agora chama `preparar_regeneracao(entrega=True)` na abertura do ato. A autoridade existente trava Empresa, colaborador, disputa, chamado e pergunta nessa ordem. `app/ponto/services/veredito_celula.py:365`, `app/ponto/services/cadastro_futuro.py:51–87`.
+
+A troca concorrente de Empresa resulta em recusa com rollback, usando a instância relida sob a trava. `app/ponto/services/veredito_celula.py:369–379`.
+
+### Alcance do ato inteiro
+
+| Escritor | Efeito da cura | Referência |
+|---|---|---|
+| `criar_ausencia` | Recebe Empresa e colaborador previamente travados. | `app/ponto/services/ausencia.py:84–94` |
+| `registrar_batida` | Executa a materialização sob as travas preparadas. | `app/ponto/services/veredito_celula.py:500` |
+| `recompute_turnos` | Executa dentro do mesmo ato. | `app/ponto/services/veredito_celula.py:508` |
+| `gerar_celulas_periodo` | Recebe a entrega exigida pela c7. | `app/ponto/services/veredito_celula.py:527`, `app/ponto/portas/celula.py:1525` |
+
+## Censo dos chamadores
+
+As conclusões abaixo decorrem da leitura estática.
+
+| Chamador | Empresa antes do colaborador |
+|---|---|
+| `veredito_celula.py:527` | **Curado**, preparação na linha 371. |
+| `ponto/management/commands/gerar_celulas.py:374` | Sim, preparação na linha 371. |
+| `ponto/management/commands/gerar_celulas.py:328` | Sim, mesma preparação do lote na linha 371. |
+| `colaboradores/services/vinculo.py:362` | Sim, linha 213. |
+| `colaboradores/services/vinculo.py:969` | Sim, linha 950, quando alcança até hoje. |
+| `colaboradores/services/vinculo.py:1025` | Sim, linha 1016, quando algum vínculo cobre hoje. |
+| `colaboradores/management/commands/corrigir_escala_retroativa.py:235` | Sim, linha 199, conforme alcance ou autorização de lavra. |
+| `escala/services/cadastro_tipo.py:358` | Sim, linhas 318 e 342, conforme alcance passado. |
+| `escala/signals.py:70` e `:117` | Preparação nos escritores de vigência e âncora em `colaboradores/services/vinculo.py:213`, `:888` e `:1054`. |
+| `escala/folgas.py:312` | Sim, para alcance passado ou mês corrente, linhas 177, 358, 440, 469 e 580. |
+| `escala/folgas.py:416` e `:422` | Sim, preparação do Plano em `escala/views_plano_folgas.py:121`. |
+| `escala/services/escala_auto_executor.py:107` e `:147` | Alcance futuro. Entrega preparada quando o reparentamento alcança o passado, em `colaboradores/services/vinculo.py:1189` e `:1208`. |
+| `ponto/services/cadastro_futuro.py:153` | Alcance futuro. Entrega preparada na linha 140 quando há `apesar_da_lavra`. |
+| `ponto/portas/regen_exportada.py:283` | Sim, linha 220, e preparação do plantio em `chamados/services/passivo_validado.py:414` e `:441`. |
+| `ponto/portas/celula.py:1368` | Delegação da porta de dia. O ensaio de DIFF prepara entrega em `ponto/services/diff_frota.py:78`. |
+
+Chamadas independentes examinadas em `ponto/management/commands/curar_residuo_bug115.py:138` e `ponto/management/commands/aplicar_col900.py:236`.
+
+Nenhuma outra correção de chamador de produção foi identificada nesse censo estático. A certificação do alcance fica pendente do verificador. [não verificado em execução]
+
+## RED-CERTO
+
+Os cinco testes novos usam o POST real do Resolver e a classe `TransactionTestCase` com relógio congelado. `app/ponto/tests/test_o50_celula_apos_desligamento.py:35`, `:223`.
+
+| Teste | Mutante a aplicar | Resultado esperado do RED | [nao verificado]
+|---|---|---|
+| `test_c8_01` — linha 246 | Trocar `entrega=True` por `entrega=False` | `EntregaNaoTravada` ao gerar a célula. |
+| `test_c8_02` — linha 269 | Apagar o rollback da recusa por célula ausente | O retrato persistido diverge. |
+| `test_c8_03` — linha 280 | Remover o veto da competência exportada em `ponto/portas/celula.py:1597` | A célula nasce indevidamente e o retrato diverge. |
+| `test_c8_04` — linha 301 | Restaurar a aquisição inicial somente do colaborador | O registro real da ordem acusa Empresa ausente ou tardia. |
+| `test_c8_05` — linha 341 | Apagar a comparação da Empresa original ou a tradução de `UniversoMudouSobATrava` | Uma das duas janelas concorrentes deixa de produzir a recusa exigida. |
+
+Os resultados dos REDs e mutantes estão **[não verificado]**, conforme a proibição de executar a suíte. [nao verificado]
+
+## Bloqueio fora dos ARQUIVOS
+
+O teste preexistente `app/ponto/tests/test_resolver_passa_na_frente.py:171` substitui `chamados.services.fio` por um módulo artificial que não oferece `UniversoMudouSobATrava`. O mesmo ambiente precisará representar a autoridade `preparar_regeneracao`.
+
+O ajuste desse dublê cai fora dos quatro arquivos autorizados. A incompatibilidade foi encontrada por leitura estática. [não verificado em execução]
+
+## Prova e diff
+
+- Sintaxe dos dois arquivos alterados conferida pelo módulo `py_compile`, executado com a gravação de bytecode interceptada para respeitar a restrição.
+- `git diff --check` sem apontamentos.
+- Suíte e mutantes pendentes de execução pelo Code. [nao verificado]
+
+Diff integral entregue na cópia de trabalho, com **185 inserções e 4 remoções** em dois arquivos.
+
+- [veredito_celula.py](/home/ronald/wt-codex-o50-celula-apos-desligamento-235543/app/ponto/services/veredito_celula.py:365)
+- [test_o50_celula_apos_desligamento.py](/home/ronald/wt-codex-o50-celula-apos-desligamento-235543/app/ponto/tests/test_o50_celula_apos_desligamento.py:206)
+
+Diff da cura de produção:
+
+```diff
+@@
+-    from chamados.services.trava_do_colaborador import empresa_relida_na_instancia
++    from chamados.services.fio import UniversoMudouSobATrava
++    from ponto.services.cadastro_futuro import preparar_regeneracao
+@@
+     with transaction.atomic():
+-        from chamados.models import PerguntaDisputa as _PD_ordem
+-        _PD_ordem.trava_do_colaborador(colaborador.pk)
++        # A ausência, as batidas e a geração de célula podem alcançar a lavra.
++        # Prepara Empresa -> Colaborador -> Disputa -> Chamado -> Pergunta no ato inteiro.
++        empresa_id = colaborador.empresa_id
++        try:
++            dono = preparar_regeneracao([colaborador.pk], entrega=True)[colaborador.pk]
++        except UniversoMudouSobATrava as exc:
++            transaction.set_rollback(True)
++            return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': [str(exc)]}
++        if dono.empresa_id != empresa_id:
++            transaction.set_rollback(True)
++            return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': ['O colaborador mudou de empresa.']}
++        colaborador = dono
+@@
+-        empresa_relida_na_instancia(colaborador, 'veredito_celula')
+```
+
+Certificação funcional pendente do Code e do opus verificador.
 
 ## 19/12 23:57 · sessao 4aaa4cf828a7 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
 
@@ -2562,31 +2683,4 @@ Existem dois casos de newline sob `models/`, dois nomes com bytes inválidos no 
 
 - A nova etapa captura falhas do fechamento da disputa fora de seu savepoint. Falhas antes disso podem propagar e desfazer toda a reconciliação. `app/chamados/reconciliador.py:1903-1926`, `app/chamados/services/fio.py:1739-1767`. Efeitos em produção [nao verificado].
 
-## 19/12 23:11 · sessao fc25634188be · - · - · origem=Ronald (tmux)
-
-- **`.claude/`** — 18 arquivos regulares, 19 diretórios contando a raiz, nenhum diretório vazio e nenhum symlink, conforme consulta física. As oito criações literais encontradas são preparações de testes que preenchem a pasta. `bin/tests/test_codex_pergunta.sh:128,609,612,1126`, `bin/tests/test_agente_no_modelo.sh:46,481`, `bin/tests/test_disjuntor.sh:87`, `bin/tests/test_b3_solta_sozinho.sh:282`.
-- **`crons.py/`** — zero produtores encontrados. Quatro casos de teste criam o arquivo regular. `bin/tests/test_codex_pergunta.sh:525,1142,1162,1258`. A única referência textual pertinente ao diretório é o registro do saldo. `app/docs/RELATO.md:9633`.
-
-Ocorrências reais dos dois defeitos [nao verificado].
-
-## 19/12 23:11 · sessao c18a47dda62e · - · - · origem=Ronald (tmux)
-
-### Selo como symlink
-
-1. **Já faz?** Parcialmente. O inventário recusa symlinks tocados e exclui o texto dos links da base. O leitor da árvore Git ainda lê o blob sem verificar o modo. O despacho pode, portanto, autorizar o Opus pela menção ao nome residual contida no alvo do link. `bin/codex_pergunta.sh:406-420`, `bin/mao_unica.py:173-182`, `bin/disjuntor.py:4211-4222`
-2. **Quanto afeta?** Censo da cópia com `find bin/tests` encontrou 155 arquivos regulares e zero symlinks, coerente com `app/docs/BACKLOG.md:3386`. Existe um teste de symlink no disco, cuja recusa já está prevista. `bin/tests/test_mao_unica.sh:223`. Ocorrências em despachos reais [nao verificado].
-3. **Cabe na origem?** Sim. A verificação do modo regular no leitor `_texto_da_arvore` pode aproveitar a resposta `None`, que já impede autorização pelo selo e produz classificação conservadora. `bin/mao_unica.py:175-182`, `bin/mao_unica.py:276-291`, `bin/disjuntor.py:4211-4213`
-
-**Fecha sem obra autônoma.** Zero selos atingidos no acervo examinado, com correção simples no leitor existente. `app/docs/BACKLOG.md:3386`, `CLAUDE.md:233-238`
-
-### Selo vazio
-
-1. **Já faz?** O defeito persiste na CLI. Os leitores representam ausência e arquivo vazio pela mesma string; `not any(textos)` classifica ambos como `NAO SEI`. A árvore do merge segue outro ramo e o recibo permanece obrigatório para `bin/`. `bin/mao_unica.py:173-195`, `bin/mao_unica.py:274-291`, `bin/disjuntor.py:2593-2603`
-2. **Quanto afeta?** Zero arquivos vazios entre os 155 regulares examinados, coerente com `app/docs/BACKLOG.md:3386`. Há um caso de teste que esvazia um selo transferido e espera aceite, e um caso que esvazia selo residual e espera recusa. `bin/tests/test_codex_pergunta.sh:125`, `bin/tests/test_codex_pergunta.sh:620-625`. Uso efetivo da CLI sobre selo vazio [nao verificado].
-3. **Cabe na origem?** Sim. Distinguir presença de conteúdo vazio nos leitores existentes, preservando a classificação conservadora quando ambos os arquivos estão ausentes. `bin/mao_unica.py:173-195`, `bin/mao_unica.py:274-278`, `bin/tests/test_mao_unica.sh:383`
-
-**Fecha sem obra.** Zero casos atuais no acervo examinado, consequência conservadora da classificação e correção localizada. `app/docs/BACKLOG.md:3386`, `CLAUDE.md:233-238`
-
-Testes executados e estado atual da árvore Git [nao verificado]. [nao verificado]
-
-_5315 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5317 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
