@@ -1,7 +1,976 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:44** · publicado em **20/12/2026 18:44** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:49** · publicado em **20/12/2026 18:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:49 · sessao 567c46cd4fc6 · ENTRADA-COM-APETITE · leitura · origem=Code
+
+RESUMO: diverge | proximo: devolver ao chat a emenda do item (c) e o alcance do item (6) | onde: CLAUDE.md:214
+
+## 1. Citações
+
+- **ENTRADA-DE-OBRA-1112-1620:** confere. As três perguntas originais estão em `CLAUDE.md:233-238`.
+- **Quarta pergunta:** **DEPENDE DE JUIZ EM OBRA?** Se outra obra viva já está unificando o juiz, a célula ou sua entrada, o trabalho vira fatia k/N da dona. Está registrada em `app/docs/CORTES.md:855`, ainda pendente de incorporação ao CLAUDE.md, conforme `app/docs/BACKLOG.md:2964`.
+- A ausência do número (4) no x_1 é coerente com a preservação dessa quarta pergunta. A redação final precisa mantê-la expressamente. `app/docs/CORTES.md:855`.
+- **LACO-MEDE-IMPACTO-1712-1530:** existe em `app/docs/CORTES.md:744`.
+- **FOLHA-ESTRATIFICA-1712-1845:** existe em `app/docs/CORTES.md:751` e estende a estratificação à abertura, ao LAÇO e ao BO.
+- **MOTOR-879-AO-DP-1812-2320:** confere, inclusive o caso único e seu destino ao DP e à bateria v3. `app/docs/CORTES.md:804`.
+- **O50, medida_c15:** os números 4, 2 e 1 nas competências 10, 11 e 12 constam do aval fornecido. A confirmação independente da medida no RELATO é **[nao verificado]**.
+- **INTERVALO:** 13 colaboradores, zero exportado, mais de 70 fatias e encerramento pela medida das 18:29 **[nao verificado]**.
+
+## 2. Conflito com a lei viva
+
+**O item (5) exige emenda expressa ao item (c).** Atualmente, o LAÇO pode escolher entre continuar, reduzir escopo ou redesenhar. `CLAUDE.md:214-219`.
+
+Redação proposta para integrar o corte ao item (c), preservando a medição de impacto e o novo gatilho por classe:
+
+> Dentro do teto escrito no contrato, o LAÇO decide pela lei viva entre continuar, reduzir escopo ou redesenhar. Estourado o teto, decide entre reduzir ao que cabe no teto ou encerrar pela saída do item (3).
+
+Fundamento em `CLAUDE.md:217`, `app/docs/CORTES.md:744` e `app/docs/CORTES.md:856`.
+
+O PRINCÍPIO permanece compatível com essa emenda, pois rege os bloqueios do pouso por achado. A redução de escopo continua sujeita aos portões obrigatórios. `CLAUDE.md:158-175`. [nao verificado]
+
+A **L-117 permite** a emenda por corte literal do Ronald. O próprio aval identifica-se como `corte Ronald`, permitindo incorporá-lo à regra existente sem criar outro L-NNN. `app/docs/LEIS.md:140`.
+
+## 3. Onde mora
+
+A redação operativa deve entrar em dois pontos da PARADA 3 do **CLAUDE.md**.
+
+- LEI-PELO-CODEX, item (c), em `CLAUDE.md:214-219`.
+- ENTRADA-DE-OBRA, em `CLAUDE.md:233-238`, substituindo também a expressão “Passou nas tres”. [nao verificado]
+
+As skills `fila-e-dossie` e `paradas-e-avais` dispensam duplicação dessa regra. A PARADA 3 pertence ao CLAUDE.md pela tabela de localização dos blocos. `CLAUDE.md:109-112`.
+
+**Selo de preservação**
+
+- As linhas antigas que contêm `JA FAZ?` e `CABE NA ORIGEM?` estão efetivamente congeladas em `bin/tests/claude_md_linhas.ref:602` e `bin/tests/claude_md_linhas.ref:198`, respectivamente.
+- A alteração legítima por corte exige regenerar essa referência no mesmo commit. O selo prevê expressamente essa operação. `bin/tests/test_claude_md_regras_preservadas.sh:119-138`.
+- A redação superada que se tornar história deve ir a LAPIDES.md com ponteiro, conforme `CLAUDE.md:313-315` e `app/docs/LEIS.md:137`.
+- O selo indicado não estabelece teto de bytes ou de linhas para o CLAUDE.md. Suas verificações são de preservação de nomes, conteúdo, referências e skills. `bin/tests/test_claude_md_regras_preservadas.sh:66-150`.
+
+## 4. Pétrea e obra dona
+
+**Confere o rito.** CLAUDE.md pertence à pétrea. Após o corte 0950, o Codex constrói e o opus confere, com opus final completo e APROVA-DIFF antes do merge. `CLAUDE.md:293-305`.
+
+**Obra dona: ENTRADA-DE-OBRA-1112-1620.** ENTRADA-COM-APETITE-2012-1850 deve ser sua nova fatia, tal como as emendas de 17/12 e 19/12 já registradas sob essa obra. `app/docs/BACKLOG.md:2964`.
+
+O registro original é anterior ao 0950, mas as fatias posteriores têm autorização expressa para construção pelo Codex. `app/docs/CORTES.md:744` e `app/docs/CORTES.md:859`.
+
+## 5. Obras da raia PRODUTO para o item (6)
+
+O marcador vigente contém cinco obras, nesta ordem. `app/docs/BACKLOG.md:8-9`.
+
+| Obra | Referência |
+|---|---|
+| INTERVALO-PRE-ASSINALADO-CONTRATO | `app/docs/BACKLOG.md:2923` |
+| DIA-DA-BATIDA-JUIZ-UNICO | `app/docs/BACKLOG.md:1929` |
+| COMPETENCIA-PAGA-UM-JUIZ | `app/docs/BACKLOG.md:2546` |
+| VAO-DA-JORNADA-JUIZ | `app/docs/BACKLOG.md:2412` |
+| EC141-JORNADA-42H-1012-1110 | `app/docs/BACKLOG.md:2025` |
+
+A MOTOR saiu da raia e virou fatia da DIA. `app/docs/CORTES.md:843-847`.
+
+**Divergência de abrangência:** a O50-CELULA-APOS-DESLIGAMENTO está aberta em `app/docs/BACKLOG.md:1513`, porém ausente da raia PRODUTO em `app/docs/BACKLOG.md:9`. O x_1 a designa expressamente como primeira leitura. A interpretação que concilia os dois registros é incluir a O50 além das cinco obras do marcador. O universo completo das demais obras de produto vivas permanece **[nao verificado]**.
+
+**Devolução ao chat:** explicitar a emenda do item (c) e confirmar o universo do item (6) antes de registrar o corte. `CLAUDE.md:214-219`, `app/docs/BACKLOG.md:9` e `app/docs/BACKLOG.md:1513`.
+
+## 20/12 18:48 · sessao 8ad1d42e43bd · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar REDs, mutantes e ordem de travas | onde: app/ponto/portas/celula.py:280
+
+## 1. Entrega D1–D6
+
+| Decisão | Alteração |
+|---|---|
+| D1 | Regeneração composta adquire Empresa antes de K9. A aquisição adicional de Colaborador continua condicionada ao ato autônomo ou à cobrança viva. `app/ponto/portas/celula.py:272-293` |
+| D2 | Edição, regeneração autônoma e reversão adquirem a Empresa correspondente à filiação relida após travar o Colaborador. `app/ponto/portas/celula.py:282-290`, `:726-738`, `:1381-1391` |
+| D3 | A cabeça existente da competência corrente recebe novas filhas, preservando as anteriores, inclusive as feitas. O C11 inclui a corrente paga e conserva o veto da reata em competência paga. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:145-203`, `app/escala/services/cadastro_realidade.py:649-656`, `:1120-1122` |
+| D4 | A publicação adquire as Empresas dos titulares dos holerites, inclusive em lote multiempresa, relê a filiação sob a trava do Colaborador e carimba `publicado_em`. `app/holerite/management/commands/processar_lote_holerite.py:125-147` |
+| D5 | Conferência por porta abaixo. |
+| D6 | Diff restrito aos cinco arquivos autorizados. A correção da tela ocorre pela porta que ela já chama. `app/ponto/views.py:3649`, `app/ponto/portas/celula.py:726-738` |
+
+O alvo textual do mutante `regen_trava_sem_cobranca` permanece presente em `app/ponto/portas/celula.py:282`. O selo c30 conserva sua asserção em `app/ponto/tests/test_e4b_c5_sem_banco.py:1512`. Resultado de ambos [nao verificado].
+
+## 2. D5 — Cadastro sob a trava
+
+| Porta | Releitura |
+|---|---|
+| Regeneração autônoma | Filiação relida sob C, com aquisição da Empresa encontrada. `app/ponto/portas/celula.py:282-293` |
+| Regeneração composta sem cobrança | Filiação relida após aquisição de E. A estabilidade cadastral durante todo o ato permanece [nao verificado]. `app/ponto/portas/celula.py:279-293` |
+| Edição | Filiação relida sob C antes de K9. `app/ponto/portas/celula.py:733-738` |
+| Reversão | Filiação relida sob C antes de K9, com UPDATE condicional da célula. `app/ponto/portas/celula.py:1386-1409` |
+| Pauta | Empresa e colaboradores relidos sob as respectivas travas. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:107-132` |
+| Admin | Filiação e atividade conferidas na segunda carga. `app/escala/services/cadastro_realidade.py:553-560` |
+| Publicação | Titulares e empresas relidos sob C antes da publicação. `app/holerite/management/commands/processar_lote_holerite.py:138-147` |
+
+### Achados para a certificação
+
+- **Ordem E/Célula.** O calendário adquire a linha da célula antes de chegar à regeneração, enquanto a edição adquire E antes da linha da célula. A D1, conforme determinada, permite uma espera circular entre esses atos. A reprodução concorrente desse ciclo permanece [nao verificado]. Para eliminar essa inversão seria necessário examinar a aquisição antecipada de E nos compositores, especialmente `app/escala/folgas.py:668-688` e `app/ponto/services/cadastro_futuro.py:30-65`, ambos fora da lista autorizada. A ordem inversa está em `app/ponto/portas/celula.py:730-761`.
+
+- **Filhas legadas.** As novas filhas da corrente identificam o colaborador pelo PK. Nas antigas, o texto guardava somente nome e datas. O reconhecimento utiliza nomes inequívocos no cadastro para evitar suprimir homônimos. A correspondência histórica após renomeações permanece [nao verificado]. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:152-178`.
+
+- **Fila 3 do x_1.** Alcance incidental nas escritas de `editar_dia` compostas pela troca e permuta. A aquisição de E antes das barreiras iniciais permanece pendente. `app/ponto/portas/celula.py:932-934`, `:1071`, `:1254`.
+
+A resolução integral dos demais itens de fila está [nao verificado].
+
+## 3. RED-CERTO
+
+Sete testes acrescentados em `app/folha/tests/test_consumidores_competencia_paga.py`.
+
+| Teste | Motivo esperado do RED na BASE | [nao verificado]
+|---|---|
+| T8a — calendário | A marca confirma enquanto a guarda possui a resposta antiga. Falha na asserção de PID bloqueado. `:1070`, `:1075-1097` |
+| T8b — tela de feriado | A transferência confirma antes da trava original de A, e `EntregaNaoTravada` sobe quando a porta encontra B. `:1140-1161` |
+| T8b — regeneração | A mesma transferência derruba a regeneração autônoma. `:1163-1177` |
+| T8b — reversão | A mesma transferência derruba a reversão. `:1179-1193` |
+| T8c — transferido | A cabeça existente impede a filha nova. A segunda execução também verifica idempotência e presença no C11. `:607-670` |
+| T8c — filha legada | A cabeça existente impede acrescentar o dia de 26/10. `:672-691` |
+| T8d — publicação | O publicador confirma sem aguardar E. Falha na comprovação do PID bloqueado. `:1070-1072`, `:1195-1236` | [nao verificado]
+
+Os testes concorrentes usam `pg_blocking_pids` e identificam a tabela da consulta bloqueada. `app/folha/tests/test_consumidores_competencia_paga.py:1049-1072`.
+
+**Execução dos REDs, GREENs e mortes dos mutantes** [nao verificado].
+
+## 4. Mutantes de produção
+
+Aplicar individualmente sobre a cura. Os oito diffs abaixo tiveram sua sintaxe Python conferida em memória. Mortes dos mutantes [nao verificado].
+
+### M1 — Retirar E da regeneração composta
+
+Morde T8a em `app/folha/tests/test_consumidores_competencia_paga.py:1070`.
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -277,14 +277,14 @@
+             desde.isoformat() <= dia <= ate_hoje.isoformat() or dia in dias_para_rejulgar
+             for dia in cobrancas_por_dia())
+         _emp_id = _empresa_do_colab(ec.colaborador_id)
+-        if (ato_autonomo or tem_cobranca or not apesar_da_lavra) and _emp_id not in entregas_travadas():
++        if (ato_autonomo or tem_cobranca) and _emp_id not in entregas_travadas():
+             travar_entrega(_emp_id)
+         if ato_autonomo or tem_cobranca:
+             from chamados.models import PerguntaDisputa
+ 
+             # A folga reescrita é julgada neste atomic, antes de emitir o evento.
+             PerguntaDisputa.trava_na_ordem(ec.colaborador_id)
+-        if ato_autonomo or tem_cobranca or not apesar_da_lavra:
++        if ato_autonomo or tem_cobranca:
+             _emp_id = _empresa_do_colab(ec.colaborador_id)
+             if _emp_id not in entregas_travadas():
+                 travar_entrega(_emp_id)
+```
+
+### M2 — Suprimir aquisição da empresa relida na edição
+
+Morde T8b da tela pela conferência da trava de B em `app/folha/tests/test_consumidores_competencia_paga.py:1132`.
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -732,8 +732,6 @@
+         # A mesma ordem da confirmação do Plano. A edição e o DIFF se serializam por colaborador.
+         PerguntaDisputa.trava_na_ordem(_cid)
+         _emp_id = _empresa_do_colab(_cid)
+-        if _emp_id not in entregas_travadas():
+-            travar_entrega(_emp_id)
+         if not apesar_da_lavra:
+             _exp = _competencias_exportadas(_emp_id, colaborador_id=_cid)
+             if any(a <= dia <= z for a, z, _m, _a in _exp):
+```
+
+### M3 — Suprimir aquisição da empresa relida na regeneração
+
+Morde T8b da regeneração em `app/folha/tests/test_consumidores_competencia_paga.py:1163`, pela asserção de `:1132`.
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -286,8 +286,6 @@
+             PerguntaDisputa.trava_na_ordem(ec.colaborador_id)
+         if ato_autonomo or tem_cobranca or not apesar_da_lavra:
+             _emp_id = _empresa_do_colab(ec.colaborador_id)
+-            if _emp_id not in entregas_travadas():
+-                travar_entrega(_emp_id)
+         if tem_cobranca:
+             cobrancas_por_dia.cache_clear()
+         _exp = [] if apesar_da_lavra else _competencias_exportadas(_emp_id, colaborador_id=ec.colaborador_id)
+```
+
+### M4 — Suprimir aquisição da empresa relida na reversão
+
+Morde T8b da reversão em `app/folha/tests/test_consumidores_competencia_paga.py:1179`, pela asserção de `:1132`.
+
+```diff
+diff --git a/app/ponto/portas/celula.py b/app/ponto/portas/celula.py
+--- a/app/ponto/portas/celula.py
++++ b/app/ponto/portas/celula.py
+@@ -1385,8 +1385,6 @@
+             travar_entrega(_emp_id)
+         PerguntaDisputa.trava_na_ordem(ec.colaborador_id)
+         _emp_id = _empresa_do_colab(ec.colaborador_id)
+-        if _emp_id not in entregas_travadas():
+-            travar_entrega(_emp_id)
+         if not apesar_da_lavra:
+             _exp = _competencias_exportadas(_emp_id, colaborador_id=ec.colaborador_id)
+             if any(a <= dia <= z for a, z, _m, _a in _exp):
+```
+
+### M5 — Voltar a barrar qualquer filha da cabeça existente
+
+Morde os dois T8c em `app/folha/tests/test_consumidores_competencia_paga.py:660`, `:688`.
+
+```diff
+diff --git a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+--- a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
++++ b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+@@ -184,8 +184,7 @@
+                     self.stdout.write('  FILHA : %s' % f)
+                 if ja:
+                     self.stdout.write('  pauta #%s ja existe (%s; idempotente)' % (ja.pk, 'feita' if ja.feito_em else 'viva'))
+-                    if not corrente:
+-                        continue
++                    continue
+                 if o['dry'] or not filhas:
+                     continue
+                 autor = autor or autor_sistema(informado='ti')
+```
+
+### M6 — Retirar a corrente paga da lista admin
+
+Morde T8c do transferido em `app/folha/tests/test_consumidores_competencia_paga.py:669`.
+
+```diff
+diff --git a/app/escala/services/cadastro_realidade.py b/app/escala/services/cadastro_realidade.py
+--- a/app/escala/services/cadastro_realidade.py
++++ b/app/escala/services/cadastro_realidade.py
+@@ -1118,7 +1118,7 @@
+     # C11 no MESMO dicionario, pela mesma guarda: falha na leitura do beco da folga nao derruba a lista.
+     try:
+         for _cid, _itens in _folga_nao_definida_sem_porta(
+-                empresas, hoje, agora=agora, incluir_corrente_paga=True).items():
++                empresas, hoje, agora=agora, incluir_corrente_paga=False).items():
+             cad.setdefault(_cid, []).extend(_itens)
+     except Exception:  # noqa: BLE001
+         import logging
+```
+
+### M7 — Ignorar dias já pautados
+
+Morde T8c pela repetição do dia antigo em `app/folha/tests/test_consumidores_competencia_paga.py:663`, `:690`.
+
+```diff
+diff --git a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+--- a/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
++++ b/app/pautas/management/commands/pauta_folga_nao_definida_exportada.py
+@@ -172,6 +172,7 @@
+                     if nome in nomes_unicos:
+                         existentes = existentes | cobertos[nome]
+                     datas = ['%s/%s' % (d[8:10], d[5:7]) for d in sorted(ds)]
++                    existentes.clear()
+                     datas = [d for d in datas if d not in existentes]
+                     if datas:
+                         pessoa = '%s - %s' % (chave, nome) if corrente else nome
+```
+
+### M8 — Retirar E da publicação, conservando C
+
+Morde T8d pela identificação da tabela bloqueada em `app/folha/tests/test_consumidores_competencia_paga.py:1071`.
+
+```diff
+diff --git a/app/holerite/management/commands/processar_lote_holerite.py b/app/holerite/management/commands/processar_lote_holerite.py
+--- a/app/holerite/management/commands/processar_lote_holerite.py
++++ b/app/holerite/management/commands/processar_lote_holerite.py
+@@ -129,20 +129,13 @@
+                 lote.refresh_from_db()
+                 from chamados.models import PerguntaDisputa
+                 from chamados.services.trava_do_colaborador import donos_relidos_sob_a_trava
+-                from colaboradores.models import Colaborador
+-                from folha.export import entregas_travadas, travar_entrega
+                 from holerite.models import Holerite
+ 
+                 # K9 lê o holerite por pessoa. Um lote pode ter várias empresas
+                 # e a filiação de hoje pode divergir da empresa impressa no PDF.
+                 cids = set(Holerite.objects.filter(lote=lote).values_list('colaborador_id', flat=True))
+-                empresas = set(Colaborador.objects.filter(pk__in=cids).values_list('empresa_id', flat=True))
+-                for eid in sorted(empresas - entregas_travadas()):
+-                    travar_entrega(eid)
+                 PerguntaDisputa.trava_na_ordem(cids)
+-                donos = donos_relidos_sob_a_trava(cids, 'processar_lote_holerite')
+-                for eid in sorted({c.empresa_id for c in donos.values()} - entregas_travadas()):
+-                    travar_entrega(eid)
++                donos_relidos_sob_a_trava(cids, 'processar_lote_holerite')
+                 lote.estado = L.PUBLICADO [nao verificado]
+                 lote.publicado_em = timezone.now() [nao verificado]
+             else:
+```
+
+## 5. Prova entregue
+
+- `ast.parse` passou nos cinco arquivos modificados e nos oito mutantes construídos em memória, com `PYTHONDONTWRITEBYTECODE=1`. [nao verificado]
+- `git diff --check` passou. [nao verificado]
+- Suite, REDs efetivos, mortes dos mutantes, Ruff e incidência em produção [nao verificado]. [nao verificado]
+
+A certificação permanece com Code e opus.
+
+LEI-AKITA: origem=app/ponto/portas/celula.py:280, testemunha=competencia_ja_paga e K9 lidas sob a trava da Empresa, RED=app/folha/tests/test_consumidores_competencia_paga.py:607, quem-mais-le=compositores da regeneracao, tela de feriado, pauta e publicador de holerite, juizes novos=0, padrao=juiz unico [nao verificado]
+
+## 20/12 18:48 · sessao 6e20a3a6e4e7 · - · - · origem=Ronald (tmux)
+
+RESUMO: achado | proximo: completar i1c, i3c em lotes e TXT antes de decidir a f21g | onde: app/docs/CORTES.md:717
+
+Os dados fornecidos ainda deixam duas incógnitas decisivas:
+
+- **i1:** zero reproduções indevidas em um universo filtrado vazio. A quantidade efetivamente afetada permanece [nao verificado]. `x_5_r_i1.md:7-11`.
+- **i3:** 13 colaboradores expostos, 18 dias mistos e cobertura de 787 dos 1.352 colab-comp enumerados. A quantidade efetivamente afetada permanece [nao verificado]. `x_4_r_i3.md:9-17`.
+
+O LAÇO exige menos de dez colaboradores efetivamente afetados e ausência de dinheiro errado exportado para autorizar a saída simples. `CLAUDE.md:233-238`, `app/docs/CORTES.md:717`.
+
+## 1. i1c — Censo e reprodução indevida da guarda legada
+
+**Onde roda:** sombra, com `SONDA_ARVORE` apontando para o `app` da cópia da obra. É necessário observar a guarda da candidata, pelo código que contém a impressão composta e a reprodução de versões anteriores. `app/ponto/services/cartorio.py:595-608,1467-1494`, `bin/sonda_leitura.sh:227-240`.
+
+O censo contempla todas as empresas, células e impressões nas três competências. A exclusão de DNA sem `intervalo_livre` seria excessiva para a reprodução de versão anterior. `app/ponto/services/cartorio.py:1475-1479`.
+
+**Tempo estimado:** 10–90 segundos para o censo inicial e um lote de até 100 candidatos [nao verificado].
+
+SONDA i1c:
+```python
+import hashlib
+import io
+import json
+import logging
+import re
+import signal
+import sys
+
+from collections import defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import datetime
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+from django.utils.dateparse import parse_datetime
+
+from colaboradores.models import Empresa
+from core.models import LogAuditoria
+from escala.models import CelulaDia, EscalaColaborador
+from escala.services.regeneracao import reescrita_da_celula
+from folha.export import competencia_entregue, janela_competencia
+from chamados.services import vigia_fio
+from ponto.services import cartorio
+
+ANO = 2026
+MESES = (10, 11, 12)
+
+INICIO = 0
+TAMANHO = 100
+AGORA_ISO = None
+SHA_CANDIDATOS = None
+
+AGORA = (
+    datetime.fromisoformat(AGORA_ISO)
+    if AGORA_ISO else timezone.now()
+)
+
+S = defaultdict(set)
+M = defaultdict(lambda: [0, 0, 0])
+versoes = {}
+real_entregue = vigia_fio.competencia_do_dia_entregue
+
+
+def emitir(tipo, **dados):
+    print(
+        "I1C_" + tipo,
+        json.dumps(dados, ensure_ascii=True, sort_keys=True),
+        flush=True,
+    )
+
+
+def marcar(rotulo, k):
+    S[rotulo].add(k)
+
+
+def trilha(cel):
+    # app/ponto/portas/celula.py:350-356,737-770,1366-1386
+    # app/escala/models.py:1872-1887
+    #
+    # Reconstrói a cadeia de edições quando ela está disponível.
+    # O DNA imediatamente anterior pode não ser o DNA da lavra.
+
+    r = reescrita_da_celula(cel.regenerada_em, cel.editada_em)
+
+    if r == cel.editada_em:
+        logs = LogAuditoria.objects.filter(
+            acao="editar_dia",
+            modelo="CelulaDia",
+            objeto_id=cel.pk,
+            criado_em__gte=cel.julgada_em,
+        ).order_by("criado_em", "pk").values_list(
+            "valor_antes", "valor_depois"
+        )
+
+        por_instante = defaultdict(list)
+
+        for antes, depois in logs:
+            if not isinstance(antes, dict):
+                continue
+            if not isinstance(depois, dict):
+                continue
+            if not depois.get("editada_em"):
+                continue
+
+            instante = parse_datetime(depois["editada_em"])
+            por_instante[instante].append((antes, depois))
+
+        atual = cel.dna
+        t = r
+        imediato = None
+
+        sem_regen = (
+            cel.regenerada_em is None
+            or cel.regenerada_em <= cel.julgada_em
+        )
+
+        while t is not None and t > cel.julgada_em:
+            pares = [
+                (a, d)
+                for a, d in por_instante.get(t, ())
+                if d.get("dna") == atual
+            ]
+
+            if len(pares) != 1:
+                return imediato, None, "edicao"
+
+            antes, _ = pares[0]
+
+            if imediato is None:
+                imediato = antes.get("dna")
+
+            atual = antes.get("dna")
+
+            if "editada_em" not in antes:
+                return imediato, None, "edicao"
+
+            anterior = (
+                parse_datetime(antes["editada_em"])
+                if antes["editada_em"] else None
+            )
+
+            if anterior is not None and anterior >= t:
+                return imediato, None, "edicao"
+
+            t = anterior
+
+        return imediato, atual if sem_regen else None, "edicao"
+
+    if isinstance(cel.dna_anterior, dict):
+        unica = (
+            cel.regeneracoes == 1
+            and (
+                cel.editada_em is None
+                or cel.editada_em <= cel.julgada_em
+            )
+        )
+
+        return (
+            cel.dna_anterior,
+            cel.dna_anterior if unica else None,
+            "regeneracao",
+        )
+
+    antes = LogAuditoria.objects.filter(
+        acao="regenerar_celulas_vinculo",
+        modelo="EscalaColaborador",
+        objeto_id__in=EscalaColaborador.objects.filter(
+            colaborador_id=cel.colaborador_id
+        ).values("pk"),
+        descricao__startswith=f"celula {cel.data} REVERTIDA ",
+        criado_em__gte=r,
+        valor_depois__revertida=True,
+        valor_depois__dna=cel.dna,
+    ).order_by("criado_em", "pk").values_list(
+        "valor_antes", flat=True
+    ).first()
+
+    return (antes or {}).get("dna"), None, "reversao"
+
+
+def observar(cel, sem_guarda=False):
+    obs = {"guardas": []}
+
+    def entrega(*args, **kwargs):
+        real = real_entregue(*args, **kwargs)
+
+        # Contraprova limitada à guarda ordinária que reproduziu
+        # uma impressão. O juiz da entrega continua sendo chamado.
+        # cartorio.py:1467-1494,1789-1794
+        pai = sys._getframe(1)
+        avo = pai.f_back
+
+        if (
+            sem_guarda
+            and pai.f_code.co_name == "_competencia_entregue"
+            and avo.f_globals is vars(cartorio)
+            and avo.f_code.co_name == "_proteger_ata_entregue"
+            and avo.f_locals.get("reproduz") is True
+        ):
+            return False
+
+        return real
+
+    def tracer(frame, evento, arg):
+        if evento != "call" or frame.f_globals is not vars(cartorio):
+            return None
+
+        nome = frame.f_code.co_name
+
+        if nome not in (
+            "_proteger_ata_entregue",
+            "_julgar_colab_corpo",
+        ):
+            return None
+
+        frame.f_trace_lines = False
+
+        def local(f, ev, val):
+            if ev != "return":
+                return local
+
+            l = f.f_locals
+
+            if nome == "_proteger_ata_entregue":
+                if val is True:
+                    if l.get("reproduz") is not True:
+                        classe = "sem_hora_ou_ponta"
+                    elif "comum" not in l:
+                        classe = "versao_anterior"
+                    elif ":" in cel.impressao:
+                        classe = "prefixo_composto"
+                    else:
+                        classe = "legado_mesma_versao"
+                else:
+                    classe = "nao_protege"
+
+                obs["guardas"].append(classe)
+
+            elif "_par_da_lavra" in l:
+                # Resposta do juiz real, antes da escrita.
+                # cartorio.py:1911
+                obs["par"] = l["_par_da_lavra"]
+                obs["ata"] = dict(l["_ata_agora"].ata)
+
+            return local
+
+        return local
+
+    anterior = sys.gettrace()
+    sys.settrace(tracer)
+
+    try:
+        with patch.object(
+            vigia_fio, "competencia_do_dia_entregue", entrega
+        ):
+            with redirect_stdout(io.StringIO()):
+                with redirect_stderr(io.StringIO()):
+                    obs["out"] = cartorio.julgar_celula(
+                        cel.colaborador,
+                        cel.data,
+                        agora=AGORA,
+                        apply_=False,
+                        forcar=True,
+                    )
+    finally:
+        sys.settrace(anterior)
+
+    return obs
+
+
+def medir():
+    candidatos = []
+
+    for mes in MESES:
+        for emp in Empresa.objects.order_by("pk"):
+            ini, fim = janela_competencia(emp, mes, ANO)
+
+            reg = competencia_entregue(
+                emp.pk, mes, ANO, registro=True
+            )
+
+            emitir(
+                "EMPRESA",
+                mes=mes,
+                empresa_id=emp.pk,
+                export_id=reg.pk if reg else None,
+            )
+
+            qs = CelulaDia.objects.filter(
+                colaborador__empresa_id=emp.pk,
+                data__range=(ini, fim),
+            ).select_related(
+                "colaborador__empresa"
+            ).order_by("pk")
+
+            for cel in qs.iterator(chunk_size=500):
+                k = (mes, cel.colaborador_id, cel.data)
+                marcar("celulas", k)
+
+                if reg is not None:
+                    marcar("entrega", k)
+
+                vk = (emp.pk, cel.data)
+                if vk not in versoes:
+                    versoes[vk] = cartorio.versao_para(
+                        cel.data, emp
+                    )
+
+                regra = versoes[vk]
+                marcar(f"versao_{regra}", k)
+
+                if not cel.julgada_em:
+                    marcar("excluida_sem_julgamento", k)
+                    continue
+
+                marcar("julgadas", k)
+
+                if not cel.impressao:
+                    formato = "ausente"
+                elif re.fullmatch(
+                    r"[0-9a-f]{64}", cel.impressao
+                ):
+                    formato = "legada"
+                elif re.fullmatch(
+                    r"[0-9a-f]{47}:[0-9a-f]{16}",
+                    cel.impressao,
+                ):
+                    formato = "composta"
+                else:
+                    formato = "outra"
+
+                marcar("impressao_" + formato, k)
+
+                reescrita = reescrita_da_celula(
+                    cel.regenerada_em, cel.editada_em
+                )
+
+                posterior = (
+                    reescrita is not None
+                    and reescrita > cel.julgada_em
+                )
+
+                if posterior:
+                    marcar("reescrita_pos_lavra", k)
+                    marcar("reescrita_" + formato, k)
+
+                if reg is None:
+                    marcar("excluida_sem_entrega", k)
+                elif (regra or 0) < cartorio.VERSAO_INTERVALO_ESCALAR:
+                    marcar("excluida_horizonte", k)
+                elif not cel.impressao:
+                    marcar("excluida_sem_impressao", k)
+                elif not posterior:
+                    marcar("excluida_sem_reescrita", k)
+                else:
+                    marcar("candidatas", k)
+                    candidatos.append((cel, k))
+
+    candidatos.sort(key=lambda x: (x[1][0], x[0].pk))
+
+    sha = hashlib.sha256(json.dumps(
+        [(k[0], cel.pk) for cel, k in candidatos]
+    ).encode()).hexdigest()
+
+    if SHA_CANDIDATOS is not None and sha != SHA_CANDIDATOS:
+        raise RuntimeError("universo de candidatos alterado")
+
+    if not (0 <= INICIO <= len(candidatos) and TAMANHO > 0):
+        raise ValueError("lote invalido")
+
+    lote = candidatos[INICIO:INICIO + TAMANHO]
+
+    for cel, k in lote:
+        normal = observar(cel)
+        marcar("consultadas", k)
+
+        guardas = set(normal["guardas"])
+
+        if not guardas:
+            marcar("nao_chegou_guarda", k)
+
+        for classe in guardas:
+            marcar(classe, k)
+
+        if not guardas.intersection({
+            "versao_anterior", "legado_mesma_versao",
+        }):
+            continue
+
+        marcar("reproducao_legada_pos_reescrita", k)
+
+        imediato, da_lavra, origem = trilha(cel)
+
+        if isinstance(imediato, dict) and imediato != cel.dna:
+            marcar("dna_imediato_mudou", k)
+            marcar("dna_imediato_mudou_" + origem, k)
+
+        provou_dna = isinstance(da_lavra, dict)
+        indevida = provou_dna and da_lavra != cel.dna
+
+        if not provou_dna:
+            marcar("dna_da_lavra_indeterminado", k)
+        elif indevida:
+            marcar("reproducao_indevida_comprovada", k)
+        else:
+            marcar("dna_da_lavra_conservado", k)
+
+        contra = observar(cel, sem_guarda=True)
+        par = contra.get("par")
+
+        if par is None:
+            marcar("contraprova_nao_chegou_lavra", k)
+
+            if (contra.get("out") or {}).get("nunca_bateu"):
+                marcar("contraprova_sem_adesao_indeterminada", k)
+
+            continue
+
+        marcar("contraprova_chegou_lavra", k)
+
+        mudou = tuple(par) != (cel.veredito, cel.veredito_via)
+
+        if mudou:
+            marcar("veredito_mudou", k)
+
+        ata = cel.ata or {}
+        ata_nova = contra["ata"]
+
+        for campo in (
+            "minutos_previstos", "minutos_realizados",
+        ):
+            if campo not in ata or campo not in ata_nova:
+                marcar("minutos_indeterminados", k)
+                continue
+
+            delta = float(ata_nova[campo]) - float(ata[campo])
+            n = M[k[0], campo]
+            n[0] += delta
+            n[1] += abs(delta)
+            n[2] += 1
+
+            if delta:
+                mudou = True
+                marcar("minutos_ata_mudaram", k)
+
+        if mudou:
+            marcar("efeito_relavra_observado", k)
+
+            if indevida:
+                marcar("afetados_comprovados", k)
+
+    # Permite deduplicar todos os casos entre lotes e competências.
+    for cel, k in lote:
+        emitir(
+            "CASO",
+            mes=k[0],
+            empresa_id=cel.colaborador.empresa_id,
+            colab_id=k[1],
+            dia=k[2].isoformat(),
+            medidas=sorted(
+                nome for nome, conjunto in S.items()
+                if k in conjunto
+            ),
+        )
+
+    return sha, len(candidatos), len(lote)
+
+
+class Prazo(BaseException):
+    pass
+
+
+def interromper(*_):
+    raise Prazo("prazo i1c")
+
+
+nivel = logging.root.manager.disable
+logging.disable(logging.CRITICAL)
+signal.signal(signal.SIGALRM, interromper)
+signal.setitimer(signal.ITIMER_REAL, 220)
+
+try:
+    with transaction.atomic():
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "SET TRANSACTION ISOLATION LEVEL "
+                    "REPEATABLE READ, READ ONLY"
+                )
+                cursor.execute(
+                    "SET LOCAL statement_timeout = '10000ms'"
+                )
+
+            sha, total, tamanho = medir()
+        finally:
+            transaction.set_rollback(True)
+except Exception as exc:
+    raise RuntimeError(
+        f"I1C falhou tipo={type(exc).__name__}"
+    ).with_traceback(exc.__traceback__) from None
+finally:
+    signal.setitimer(signal.ITIMER_REAL, 0)
+    logging.disable(nivel)
+
+for mes in (*MESES, "total"):
+    medidas = set(S) | {
+        "celulas", "entrega", "julgadas", "impressao_legada",
+        "impressao_composta", "reescrita_pos_lavra", "candidatas",
+        "consultadas", "reproducao_legada_pos_reescrita",
+        "reproducao_indevida_comprovada", "afetados_comprovados",
+        "dna_da_lavra_indeterminado", "nao_chegou_guarda",
+    }
+
+    for nome in sorted(medidas):
+        a = {
+            k for k in S[nome]
+            if mes == "total" or k[0] == mes
+        }
+
+        emitir(
+            "MEDIDA",
+            mes=mes,
+            medida=nome,
+            colabs=len({k[1] for k in a}),
+            dia_colab=len(a),
+        )
+
+for (mes, campo), (liq, absoluto, n) in sorted(M.items()):
+    emitir(
+        "MINUTOS",
+        mes=mes,
+        campo=campo,
+        minutos_liquidos=liq,
+        minutos_absolutos=absoluto,
+        comparacoes=n,
+    )
+
+emitir(
+    "LOTE",
+    estado="completo",
+    agora_iso=AGORA.isoformat(),
+    sha_candidatos=sha,
+    universo_candidatos=total,
+    inicio=INICIO,
+    tamanho_real=tamanho,
+    proximo=INICIO + tamanho,
+    fim=INICIO + tamanho == total,
+)
+```
+
+### O que responde ao LAÇO
+
+| Saída | Pergunta respondida | Autoridade |
+|---|---|---|
+| `celulas`, `entrega`, `julgadas`, `versao_*` | Cobertura integral das competências | `app/ponto/services/cartorio.py:291-307,1475-1494` |
+| `impressao_*`, `reescrita_*` | Alcance das exclusões da i1 anterior | `app/ponto/services/cartorio.py:595-608` |
+| `reproducao_legada_pos_reescrita` | Quantos dias a guarda real protege após reescrita | `app/ponto/services/cartorio.py:1478-1494` |
+| **`reproducao_indevida_comprovada`** | **Colabs e dias com reprodução legada apesar da mudança comprovada do DNA desde a lavra** | `app/ponto/portas/celula.py:1366-1386` |
+| `afetados_comprovados` | Subconjunto com alteração demonstrada de veredito ou minutos da ata | `app/ponto/services/cartorio.py:1911` |
+| `dna_da_lavra_indeterminado` | Passivo cuja trilha ainda impede concluir afetação | `app/escala/models.py:1872-1887` |
+
+A regeneração pode conservar apenas o DNA imediatamente anterior, deixando inconclusiva a reconstrução do DNA que existia na lavra após múltiplas reescritas. `app/ponto/portas/celula.py:444-460`, `app/escala/models.py:1872-1887`.
+
+**Quantos a guarda efetivamente reproduz indevidamente hoje:** [nao verificado]. O número solicitado sairá de `reproducao_indevida_comprovada`, deduplicado pelos registros `I1C_CASO`.
+
+## 2. i3c — Fechamento integral em lotes retomáveis
+
+**Onde roda:** sombra com `SONDA_ARVORE`. A publicação das decisões da pausa pertence ao código da obra. `app/ponto/calculador/alimentacao.py:720-759`, `bin/sonda_leitura.sh:227-240`.
+
+**Tempo estimado:** aproximadamente 30 segundos por lote de 100 colab-comp, tomando como referência os 787 processados em 240 segundos na i3 anterior. O custo adicional das contraprovas permanece [nao verificado]. `x_4_r_i3.md:3,9-12`.
+
+Começar com `INICIO=0` e `TAMANHO=100`, recuperando também os 18 dias já observados. O dado raspado apresenta somente suas contagens agregadas. `x_4_r_i3.md:9-17`.
+
+A sonda observa dois mecanismos reais de substituição: a publicação das cinco HE e o consumo das valorações da pausa. `app/ponto/calculador/regras.py:815-830,905-921`.
+
+A contraprova principal retira do dia misto a pretensão de autoridade integral, pela entrada `periodos_com_decisao_intervalo` da montagem existente. Conserva os demais insumos do motor e permite à montagem real aplicar inclusive o bloqueio total independente. `app/ponto/calculador/alimentacao.py:377-389,595-674,720-759`.
+
+SONDA i3c:
+```python
+import hashlib
+import io
+import json
+import logging
+import signal
+import sys
+
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import datetime
+from unittest.mock import patch
+
+from django.db import connection, transaction
+from django.utils import timezone
+
+from folha.export import competencia_entregue
+from ponto.services import fechamento as F
+from ponto.calculador import regras as R
+from ponto.calculador.alimentacao import (
+    insumos_do_calculador,
+    periodos_bloqueados_do_motor,
+    rubricas_por_dia,
+    tem_decisao_do_dia,
+)
+from ponto.management.commands.e6_oraculo import InsumosDoDono
+
+ANO = 2026
+MESES = (10, 11, 12)
+
+INICIO = 0
+TAMANHO = 100
+
+# Copiar estes valores da primeira execução completa.
+AGORA_ISO = None
+SHA_UNIVERSO = None
+
+agora = (
+    datetime.fromisoformat(AGORA_ISO)
+    if AGORA_ISO else timezone.now()
+)
+
+if not timezone.is_aware(agora):
+    raise ValueError("AGORA_ISO precisa de fuso")
+
+HE = (
+    "horas_extras_50",
+    "horas_extras_100",
+    "horas_extras_100_feriado",
+    "horas_extras_50_noturna",
+    "horas_extras_100_noturna",
+)
+
+EPS = 1e-7
+
+particionar_real = R.particionar_ft
+do_dia_real = R.do_dia
+
+apurados = set()
+mensais = set()
+normais = set()
+sem_dia = set()
+dias = []
+entregues = {}
+universo = []
+lote = []
+
+
+def emitir(tipo, dado):
+    print(
+        "I3C_"
+
+[truncado em 20000 de 53248 caracteres]
 
 ## 20/12 18:44 · sessao 610dcdb73c34 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -2477,95 +3446,4 @@ O diretório `logs/ESMERIL-DA-FABRICA` está ausente da cópia. Contratos integr
 - A decisão explícita por ordem de chegada sem ultrapassagem refere-se à PISTA-PESO. `app/docs/RELATO.md:11799`, `app/docs/RELATO.md:11844`.
 - A L-074 determina um run por vez e veredito pelo rc. `app/docs/LEIS.md:103`.
 
-## 20/12 18:22 · sessao 433ac2f692e6 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
-
-RESUMO: saida simples | proximo: consolidar i2 com i1 e i3 no LACO | onde: app/docs/CORTES.md:717
-
-**i2 — resultado no snapshot fornecido.** Estado `completo`, com zero candidatos à sobreposição escalar examinada. `app/ponto/management/commands/reconciliar_grade.py:193-201`.
-
-| Comp. | Colabs candidatos/universo | Dia-colab afetados | Colabs em comp. entregue |
-|---|---:|---:|---:|
-| 10 | 0/557 | 0/0 | 0/557 |
-| 11 | 0/558 | 0/0 | 0/558 |
-| 12 | 0/556 | 0/0 | 0/556 |
-| **Total** | **0/558** | **0/0** | **0/558** |
-
-Fonte numérica: dado raspado S2. Autoridades: `app/ponto/management/commands/reconciliar_grade.py:82-105,193-201`, `app/folha/export.py:668-707`.
-
-- **1.671 colab-comp:** soma dos universos das três competências, correspondentes a 558 colaboradores distintos.
-- **Zero afetados:** nenhuma ata escalar candidata, cobrança obsoleta ou falta nominal descartada observada. `reconciliar_grade.py:193-201,228-247,308-323`.
-- **Grade obtida 0/0:** nenhum candidato chegou à avaliação da grade. `reconciliar_grade.py:115-120,193-201`.
-- **Delta em dinheiro:** [nao verificado]. A entrega por TXT vigente foi zero no universo medido. `app/folha/export.py:668-707`.
-
-**Limites**
-
-- Subestima a incidência potencial após nova lavratura pela f21f, pois depende de atas escalares previamente gravadas. `app/ponto/services/cartorio.py:1773-1800`.
-- Pode superestimar cobranças efetivamente alteradas ao incluir CREATE planejado e órfãs com fio preso. Nesta rodada, ambos deram zero. `reconciliar_grade.py:242-247,485-493`.
-
-**LAÇO:** saída simples para o recorte observado de i2, com zero afetados e zero em competência entregue. A redução da obra inteira, a incidência pós-lavratura e a ausência histórica de dinheiro errado exportado permanecem [nao verificado]. `app/docs/CORTES.md:717`.
-
-## 20/12 18:22 · sessao 0a5b5e98957c · O38 · construtor · origem=Code
-
-RESUMO: achado | proximo: certificar REDs e mutantes no Code | onde: app/chamados/services/validacao.py:1284
-
-## Diff
-
-Cura construída na cópia da O38. Quatro arquivos alterados, com 246 inserções e 28 remoções.
-
-- B1 — Releitura final da identidade da validação e da materialização. `app/chamados/services/validacao.py:1284`
-- B2 — Avisos das irmãs filtrados pelo estado final, com atualização da causa por dono. Inline e lote usam a mesma função. `app/chamados/services/validacao.py:1256`, `app/chamados/views_cobrar.py:240`, `app/chamados/services/validacao.py:1419`
-- B3 — Copiloto apresenta os avisos e condiciona “Todos entraram” à ausência de pendências. `app/templates/core/_copiloto.html:255`
-
-A distinção entre batida criada e reaproveitada conserva a informação do materializador, condicionada ao carimbo final. `app/chamados/services/validacao.py:1243`, `app/chamados/services/validacao.py:1316`
-
-## REDs e mutantes para certificação
-
-| RED | Mutante |
-|---|---|
-| B1 inline — `test_validar_diz_o_desfecho.py:450` | Em `validacao.py:1307`, trocar `if sem_gravar:` por `if sem_gravar or erros:`. |
-| B1 lote — `test_validar_diz_o_desfecho.py:493` | Em `validacao.py:1248`, trocar `pk not in validacoes` por `pk in validacoes`. |
-| B2 irmã posteriormente materializada — `test_validar_diz_o_desfecho.py:526` | Em `validacao.py:1299`, retirar `sem_gravar and` da condição. |
-| B2 mudança de causa — `test_validar_diz_o_desfecho.py:526` | Em `validacao.py:1256`, trocar a atribuição por `irmas.setdefault(dono, [erro])`. |
-| B3 apresentação — `test_validar_diz_o_desfecho.py:573` | Remover `_copiloto.html:260`. |
-| B3 mensagem de sucesso — `test_validar_diz_o_desfecho.py:573` | Em `_copiloto.html:258`, trocar o `else if` por `else`. |
-
-## Prova
-
-- `ast.parse` dos três arquivos Python e `git diff --check` passaram.
-- Conferência isolada do JavaScript reproduziu B3 na base. Os quatro cenários passaram na cópia e os dois mutantes B3 falharam nessa conferência. `app/templates/core/_copiloto.html:248`
-- Ruff indisponível e suíte Django não executada. REDs e mutantes B1/B2 aguardam certificação pelo Code. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/validacao.py::recolher_validacoes_do_clique, testemunha=leitura do ato no fim do clique, RED=chamados.tests.test_validar_diz_o_desfecho, quem-mais-le=toast inline, JSON do lote, botao do Copiloto, chat do Copiloto, juizes novos=0, padrao=juiz unico.
-
-## 20/12 18:20 · sessao 66d882c8a3e5 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
-
-RESUMO: vermelho | proximo: confirmar cobertura da i1 e apurar dinheiro exportado | onde: app/docs/CORTES.md:717
-
-**S1 — execução completa**, uma execução, sem erro reportado no dado raspado. `mede.py:217-240` (anexo).
-
-| Competência | Colabs distintos afetados | Dia-colab afetados | Colabs em entregue |
-|---|---:|---:|---:|
-| 10 | 0/0 | 0/0 | 0/0 |
-| 11 | 0/0 | 0/0 | 0/0 |
-| 12 | 0/0 | 0/0 | 0/0 |
-| Total deduplicado | 0/0 | 0/0 | 0/0 |
-
-Fonte: saída S1 fornecida, `mede.py:261-271`.
-
-**O que os zeros respondem**
-
-- `entregues`, `fora_horizonte`, `alvos`: universo filtrado vazio. `mede.py:118-168`.
-- `julgados`, `guarda_examinada`, `sem_guarda_examinada`: nenhuma célula submetida ao julgamento. `mede.py:170-178`.
-- `pulos_legados` e suas duas variantes: nenhuma reprodução observada. `mede.py:180-186`.
-- `afetados` e suas subdivisões: nenhuma alteração de DNA demonstrada. `mede.py:188-206`.
-- `trilha_inconclusiva`, `trilha_sem_contraexemplo`: nenhuma trilha examinada. `mede.py:188-206`.
-- Delta financeiro em minutos ou reais: [nao verificado].
-
-**Limites da sonda**
-
-- **Subestima:** exclui impressões com separador, células sem reescrita posterior ao julgamento e competências fora do recorte. `mede.py:118-150`, `app/ponto/services/cartorio.py:595-608`.
-- **Pode superestimar:** uma diferença de DNA com versão e marcos iguais pode ser contabilizada como afetação sem demonstrar mudança no veredito ou nas rubricas. `mede.py:194-204`.
-
-**Decisão do LAÇO:** zero afetados no universo filtrado. A cobertura desse universo e a ausência de dinheiro errado exportado permanecem [nao verificado]. A condição para saída simples ainda não está demonstrada. `CLAUDE.md:233-238`, `app/docs/CORTES.md:717`.
-
-_5873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5876 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
