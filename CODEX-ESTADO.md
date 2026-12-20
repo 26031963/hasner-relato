@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 08:35** · publicado em **20/12/2026 08:35** (UTC-3)
+> Ultima resposta processada: **20/12/2026 08:41** · publicado em **20/12/2026 08:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 08:41 · sessao 08281a72e63d · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e opus verificar o diff | onde: app/templates/colaboradores/partials/painel_situacional.html:168
+
+Verde de sintaxe. Execução dos testes, REDs e mutantes [nao verificado]. [nao verificado]
+
+## Cura entregue
+
+| Decisão | Alteração |
+|---|---|
+| D1 | Função única de filtro, com invalidação imediata e preservação do foco e cursor. `painel_situacional.html:168-215` |
+| D2 | Validação HTTP e da raiz, preservação do recorte e aviso de falha. `painel_situacional.html:180-217` |
+| D3 | Consultas somente leitura e gravações explícitas de praça ordenadas. `painel_situacional.html:160-193`, `colaboradores/views.py:2735` |
+| D4 | Total atualizado a cada montagem. `painel_situacional.html:245` |
+| D5 | Enter interceptado pela porta comum. `painel_situacional.html:259` |
+| D6 | Recorte aplicado e marcador de reabertura incorporados ao envelope existente. `_ps_linha.html:4`, `_drawer_diagnostico.html:4` | [nao verificado]
+| D7 | Regularização com contexto de volta e destino padrão no dashboard. `colaboradores/views.py:3151`, `_form_regularizar.html:5` |
+
+Catraca reduzida de 47 para 46 pendentes. `app/core/tests/test_selo_volta_ao_contexto.py:638`.
+
+## Mutantes propostos para o RED-CERTO
+
+| Decisão | Mutante | Teste que deve matá-lo | [nao verificado]
+|---|---|---|
+| D1 | Postergar a invalidação para depois do debounce. | Smoke:398, Smoke:370 |
+| D2 | Restaurar a aceitação indiscriminada da resposta e o tratamento silencioso de erros. | Smoke:422 |
+| D3 | Restaurar a escrita incondicional de praça e retirar a distinção das consultas no navegador. | HTTP:50, Smoke:434 |
+| D4 | Recolocar `__psTotalServidor` dentro da instalação única. | Smoke:461 |
+| D5 | Retirar `event.preventDefault()` do submit do painel. | Smoke:473 |
+| D6 | Retirar os filtros situacionais e o marcador do envelope do diagnóstico. | Smoke:482, HTTP:72 |
+| D7 | Restaurar o redirect direto ao partial e retirar `contexto_volta` do formulário. | HTTP:72, HTTP:89 |
+
+**Smoke** = `app/core/tests/test_smoke_clique_painel_situacional_busca.py`
+
+**HTTP** = `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py`
+
+Motivos de falha previstos por leitura do código. Morte efetiva dos mutantes [nao verificado].
+
+## Diff
+
+Entregue na cópia de trabalho, sobre a base `c3f771a85b6bcd1bbb949d4eb07acf38ff8ef3cc`.
+
+```text
+10 arquivos alterados
+524 inserções
+82 remoções
+```
+
+Incluí uma alteração adicional no executor de Chromium existente para o Enter nativo via CDP, conforme exigido pelo teste. `app/core/tests/smoke_feriado_chromium.js:149-155`.
+
+## Conferência
+
+- `python3 -m py_compile` dos quatro arquivos Python alterados: rc 0.
+- Sintaxe JavaScript conferida pelo parser V8. Node indisponível.
+- `git diff --check`: rc 0.
+- Suite, REDs, mutantes e comportamento no navegador [nao verificado]. [nao verificado]
 
 ## 20/12 08:35 · sessao 2b7f74294839 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -2314,16 +2371,4 @@ Pelo filtro exato de caminho de x_3, `disputa_emissao.py` cruza, entre outras, a
 
 Leitura concluída sem alteração de arquivos.
 
-## 20/12 07:55 · sessao 57614293a6c7 · - · - · origem=Ronald (tmux)
-
-Censo estático concluído e enviado ao agente principal.
-
-- `chamado_destino`: nascimento/reuso e reapontamento, com `SET_NULL` na exclusão. `app/chamados/models.py:3657,3674,4303`; `app/chamados/services/fio.py:1258`.
-- `motivo`: nascimento da pergunta. `app/chamados/models.py:3020,3674`.
-- `materializada_em`: porta do carimbo e descarimbo em lote. `app/chamados/models.py:3796,4001,4107`.
-- `status_local`: transição e nascimento. `app/chamados/models.py:261,337,1037,1070,1196`.
-- Laços análogos no repasse consultam enquanto também escrevem. `app/chamados/services/disputa_emissao.py:1191–1237`.
-
-Leitores detalhados enviados por arquivo. Escritores dinâmicos externos e execução dos selos [nao verificado].
-
-_5533 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5534 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
