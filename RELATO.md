@@ -1071,6 +1071,15 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 05:04: colhido RAIZ-DA-DISPUTA-REAGE-A-REGEN sonda_run/r.rc (05:03 rc=0): 54 perguntas vivas indevidas, 9 colabs, 31 dias, 0 em exportada (26 indeterminadas, 10 colabs). Abaixo de 10 colabs e sem dinheiro exportado: pela ENTRADA-DE-OBRA nao e obra, vai a lista de saneamento; volta se passar de 10.
 - 05:04: colhido SOBRAS-O169-E4C-F5 sondas_run/r.rc (05:03 rc=1): s2 mediu; s1 e s3 cairam na disputa do arquivo temporario da credencial, repetidas em sondas_run2.
 - 05:04: DESPACHO ABONO-LE-O-CATALOGO: DIFF de folha main x arvore que pousa (diff_ja10b, sombra, so leitura) -> sessao destacada; o DIFF anterior era da a3. Depois, opus final.
+- 05:05: colhido DIA-FILA-ABANDONO-COMPETENCIA sonda_run/r.rc (05:04 rc=0): um --apply hoje criaria 2045 dias de falta provisoria em competencia entregue, 60 colabs (simulacao; nada foi gravado). Passa na ENTRADA-DE-OBRA: cura na origem, a guarda de entrega vale para todo dia; construtor na vaga 2.
+- 05:05: colhido A4-PUSH-FILA-DO-VERIF-PB2 sonda_run/r.rc (05:04 rc=0): 0 reaberturas na trilha, 0 colabs. Pela ENTRADA-DE-OBRA o item da API nao abre; fica na fila como registro.
+- 05:05: triagem VINCULO-DE-HOJE-FORA-DO-CENSO verif_gv2: descartado (bloqueia 0; os 3 itens estao em VINCULO-FILA-DO-VERIF-GV2).
+- 05:05: PUXADA DIA-FILA-ABANDONO-COMPETENCIA -> vaga 2
+- 05:05: DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: construtor_ab1 (guarda de entrega para todo dia) -> Codex construtor | diff e recorte -> sessao
+- 05:05: DECIDIDO PELA LEI DINHEIRO 2 e JUIZ-COMPETENCIA-ENTREGUE-NASCE: o lote de abandono nao grava em competencia entregue; o toque do admin pela tela segue livre (O44) | contestavel
+- 05:06: colhido ATA-X-TURNO-PAUSA sonda_run/r.rc (05:05 rc=0): pausa reconhecida e orfa na ata, viva na grade de hoje em 49 colabs e 201 dias (48 em competencia entregue). Passa na ENTRADA-DE-OBRA; dossie de mao unica antes do construtor.
+- 05:06: colhido SOBRAS-O169-E4C-F5 sondas_run2/r.rc (05:05 rc=0): limiar de 15 min sem divergencia (0 em 72 pares comparaveis); entrada depois da expiracao 8 colabs, 0 corrigida pela ata: as duas fecham por saida simples. Escritor fora da porta: 78 chamados, 60 colabs; migrar depende da lei, no Codex.
+- 05:06: DESPACHO ATA-X-TURNO-PAUSA: DOSSIE -> Codex censo | DESPACHO SOBRAS-O169-E4C-F5: dst_lei (LEI-PELO-CODEX) -> Codex leitura
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
