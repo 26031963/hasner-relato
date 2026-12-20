@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:10** · publicado em **20/12/2026 06:09** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:10** · publicado em **20/12/2026 06:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:10 · sessao 61c3bfd85f70 · CLOCK-INJECTION-RESTO · leitura · origem=Code
+
+RESUMO: achado | proximo: medir os universos atingidos e injetar o relogio desde as bordas | onde: app/escala/folgas.py:561, app/colaboradores/services/vinculo.py:99, app/ponto/services/cartorio.py:2414
+
+## 1. Triagem dos sítios
+
+Os casos abaixo são entradas concretas deduzidas do código. A incidência e o prejuízo efetivo em produção estão [nao verificado].
+
+- **`aplicar_folgas_em_lote` — SEM EFEITO.** O default que lê o relógio permanece (`app/escala/folgas.py:444,449`). O único chamador de produção, a confirmação do Plano de Folgas, injeta `agora` e `hoje` derivados do mesmo instante (`app/escala/views_plano_folgas.py:236-247`). Nenhum chamador de produção omite o argumento. O efeito residual no cartório está descrito abaixo.
+
+- **`reparentar_folga` — ACHADO.** Permanece o default (`app/escala/folgas.py:520,561`). Omitem o dia o command `reparentar_folgas --apply` a cada item e o signal de criação/alteração de vigência do vínculo, pelo wrapper (`app/escala/management/commands/reparentar_folgas.py:26-34`, `app/escala/signals.py:185-204`, `app/escala/folgas.py:578-590`). A relavra também consulta o relógio (`app/escala/folgas.py:295`). Exemplo: empresa com corte 21, command iniciado em 20/10 às 23h59, folga manual de 20/10 presa no vínculo encerrado em 19/10, destino 12x36 com âncora 20/10 e célula gerada de trabalho. Após 00h00, a competência mudou e a migração entra em `so_rejulgar`, sem regenerar aquela célula. A leitura anterior à virada regeneraria o dia (`app/escala/folgas.py:299-314,564-574`, `app/escala/models.py:1388-1397,1441-1467`, `app/ponto/janelas.py:23-75`). Grava FK e pode deixar grade, ata e dinheiro divergentes (`app/ponto/portas/celula.py:345-364,465-470,572-581`).
+
+- **`recusa_ancora_futura` — ACHADO.** Permanece o default (`app/escala/models.py:1085,1112-1119`). Omitem `hoje` o `julgar_vinculo`, que já leu o dia para o piso, e `corrigir_escala_retroativa`, que lê o dia na projeção e novamente na regeneração (`app/colaboradores/services/vinculo.py:99,162-165`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,185-189,227`). Exemplo: Salvar vínculo às 23h59 de 20/12, colaborador ativo com posto, 12x36, início 20/12 e âncora 21/12. Após 00h00, `max(hoje,data_inicio)` admite a âncora que seria recusada no instante inicial. Grava cadastro e permite regeneração, com efeito potencial no dinheiro (`app/colaboradores/services/vinculo.py:313-330,355-371`).
+
+- **`escala_auto_executor` — ACHADO.** Permanecem os defaults de `inicio_do_efeito`, `aplicar_no_vinculo` e `desfazer` (`app/escala/services/escala_auto_executor.py:24-31,87-111,118-150`). O command `ajustar_escalas_auto` omite `hoje` na aplicação e no desfazimento. O DRY da mesma execução também lê o dia internamente, por vínculo (`app/escala/management/commands/ajustar_escalas_auto.py:39,58,95`, `app/escala/services/escala_auto.py:76-82,163-182`). Exemplo: empresa corte 21, 6x1 ativo elegível à proposta automática A7, `--apply --so-automaticas` com aval válido, DRY em 20/12 às 23h59 e aplicação em 21/12 às 00h00. O início calculado passa de 21/12 para 21/01. Vínculos do mesmo lote podem receber competências distintas (`app/escala/services/escala_auto.py:89-100`, `app/escala/services/escala_auto_executor.py:29-31,98-108`). Grava template, vínculo, células e histórico, alterando o previsto futuro (`app/escala/services/cadastro_tipo.py:425-448`, `app/escala/services/escala_auto_executor.py:103-113`).
+
+- **`furos_diarios.apurar_colab` — SEM EFEITO do default.** Permanece `hoje=None` (`app/escala/services/furos_diarios.py:18-26`). Ambos os chamadores de produção injetam o dia. `apurar` usa seu relógio e `pos_vinculo` transmite `hoje+1`, incluindo o dia corrente deliberadamente (`app/escala/services/furos_diarios.py:65-67,98`, `app/colaboradores/services/pos_vinculo.py:62-89`). Há, contudo, **efeito no fluxo de `apurar`**. A seleção de colaboradores lê outro relógio (`app/escala/services/furos_diarios.py:81`, `app/colaboradores/queries.py:62-64`). Às 23h59 de 20/12, com vínculo terminando nesse dia e ata de trabalho com furo em 19/12, a seleção executada após 00h00 pode excluir o colaborador ativo que ainda não possui `FuroDiario`. A apuração deixa de gravá-lo (`app/escala/services/furos_diarios.py:88-108`). Afeta dado gravado e leitores operacionais (`app/ponto/portas/celula.py:1893-1904`, `app/ponto/services/deslogados.py:94-101`).
+
+- **`vinculo.julgar_vinculo` — ACHADO.** Na cópia, a leitura é incondicional, sem parâmetro de relógio (`app/colaboradores/services/vinculo.py:90,99`). Chamadores: POST do vínculo, cuja leitura começa no juiz; régua de realocação, que já recebe ou obtém `hoje`; prévia e confirmação do chat, que recebem as datas da proposta; censo `--curar`, que já capturou o relógio na abertura do command (`app/colaboradores/views.py:466-478`, `app/escala/regua_defesa.py:307-314`, `app/escala/views.py:706,731-741`, `app/colaboradores/services/troca_pelo_chat.py:58,72-75`, `app/core/views_ia.py:957-975,1017-1034`, `app/ponto/management/commands/censo_fase_12x36.py:65-69,269,427-428`). O mesmo julgamento lê novamente na recusa da âncora e no impacto da troca. A entrada 12x36 descrita acima demonstra mudança de aceite. O executor ainda captura outro dia (`app/colaboradores/services/vinculo.py:162-171,224`, `app/escala/services/impacto_troca.py:22-42`). Efeito sobre cadastro e possível dinheiro.
+
+- **`_copiar_folga_padrao` — ACHADO.** Leitura interna incondicional, sem parâmetro (`app/colaboradores/services/vinculo.py:180-195`). Os dois chamadores estão no executor, que já possui `_hoje` (`app/colaboradores/services/vinculo.py:224,314,330`). Exemplo: Salvar vínculo 6x1 sem folga semanal fixa às 23h59 de 30/11, calendário padrão indicando folga em 30/11 e sem lançamento manual. A cópia às 00h00 de 01/12 fotografa dezembro e janeiro, quando o relógio inicial determinaria novembro e dezembro. Pode omitir a folga de 30/11. Grava `FolgaDia`, modifica o trabalho previsto e pode repercutir no dinheiro (`app/escala/folgas.py:194-213,231-234`, `app/escala/models.py:1393-1397,1430-1467`, `app/ponto/portas/celula.py:567-581`).
+
+- **`pos_vinculo.reconciliar_apos_vinculo` — ACHADO.** Leitura interna incondicional (`app/colaboradores/services/pos_vinculo.py:56,62-63`). Chamam o executor do vínculo, que já possui `_hoje`, a correção retroativa, que já leu o dia duas vezes, e Resolver dia, cujos vereditos capturam `agora` após a trava (`app/colaboradores/services/vinculo.py:224,373-374`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,227,238`, `app/ponto/views.py:3566-3578`, `app/ponto/services/veredito_celula.py:365-377`). Exemplo: correção retroativa iniciada às 23h59 de 20/12, vínculo sem fim e célula de trabalho de 21/12, turno 00h–06h, sem batidas. Se a regeneração terminar às 06h30 de 21/12, o pós-vínculo inclui e julga um dia adicional, podendo gravar seu `FuroDiario`. Com o relógio inicial esse dia estaria fora do ato (`app/colaboradores/services/pos_vinculo.py:62-92`, `app/ponto/services/cartorio.py:2460-2465`, `app/escala/services/furos_diarios.py:24-56`). Grava ata, cobrança, furos e trilha.
+
+- **`cartorio.julgar_celula` — ACHADO.** Permanece `agora=None` com leitura interna (`app/ponto/services/cartorio.py:2406,2414-2415`). Omitem o relógio os signals de batida, ausência e justificativa, que julgam por dia e, na ausência, já calculam um teto civil (`app/ponto/signals.py:97-114,149-204`); o signal de chamado, que obtém o dia do fato (`app/chamados/signals.py:202-241`); Cobrar dia, que já leu `localdate` (`app/chamados/services/cobrar_dia.py:27-41`); a reescrita da célula, que já recebe `hoje` da regeneração/edição (`app/ponto/portas/celula.py:480-547,745-784`); o pós-vínculo, que já possui `hoje` (`app/colaboradores/services/pos_vinculo.py:62,80`); `cobrar_furos_sem_cobranca`, cujo `medir` já leu o dia (`app/ponto/services/furos_sem_cobranca.py:53,128`, `app/ponto/management/commands/cobrar_furos_sem_cobranca.py:18-30`); `rejulgar_ausencia_em_folga`, que leu o dia da janela (`app/ponto/management/commands/rejulgar_ausencia_em_folga.py:49-78`); e `curar_residuo_bug115`, que já possui `hoje` no command (`app/ponto/management/commands/curar_residuo_bug115.py:74,135-146`). A omissão em `_ctx_c2` é um ramo sem chamador de produção identificado, pois o chamador existente fornece o callback que captura e injeta `agora` (`app/chamados/reconciliador.py:895-901,1194`). **Caso concreto:** feriado cadastrado, célula de folga, vínculo vigente de 08h–18h, competência não lavrada e admin autorizado solicita Tornar dia de trabalho às 17h59min59s. A view injeta seu instante na edição, mas o rabo o perde. Às 18h00min01s o cartório admite julgamento que o instante original adiaria (`app/ponto/views.py:3640-3652`, `app/ponto/portas/celula.py:745-784,547`, `app/ponto/services/cartorio.py:2460-2465,2491`). Grava veredito, ata e insumos antes do recálculo mensal (`app/ponto/services/cartorio.py:2192-2227`, `app/ponto/portas/celula.py:572-581`).
+
+### Outro relógio dentro do próprio cartório
+
+Mesmo recebendo `agora`, o portão de afastamento consulta `afastado_na_batida(c)` sem dia, que acaba em `datetime.date.today()` (`app/ponto/services/cartorio.py:1585-1588`, `app/ponto/services/afastado_avisa.py:20-43`, `app/ponto/turnos.py:2857-2864`). Colaborador com situação ativa, ausência de afastamento encerrada em D, furo anterior elegível à cobrança. A lavra iniciada antes da virada de D pode emitir o chamado após a virada, quando o relógio do afastamento muda. O portão decide emissão e gravação de cobrança (`app/ponto/services/cartorio.py:2073-2121,2142-2169`). O fuso efetivo do processo de produção está [nao verificado].
+
+## 2. Grupos com efeito
+
+### A. Migração de folga
+
+- **JA FAZ?** A regeneração já exige `hoje`, assim como a regeneração de futuras do cadastro. O Plano de Folgas injeta o relógio na borda (`app/ponto/portas/celula.py:140-169`, `app/ponto/services/cadastro_futuro.py:37-63`, `app/escala/views_plano_folgas.py:236-247`).
+- **QUANTO AFETA?** Consultar `LogAuditoria` com ação `folga_migrada_de_vinculo` ao redor da virada do corte da empresa. Cruzar a migração com `FolgaDia`, vínculo de destino, `CelulaDia` gerada, resultado de `eh_dia_trabalho_calculado`, `DiaPago` e `FechamentoMensal`. Contar células divergentes e diferenças de rubricas, respeitando a guarda de lavra (`app/core/models.py:294-306`, `app/escala/folgas.py:564-574`, `app/escala/models.py:1430-1467`, `app/ponto/models.py:315-350,403-449`). Quantidade [nao verificado].
+- **CABE NA ORIGEM?** Sim. Propagar o dia da operação de migração até o wrapper, signal e relavra. Arquivos `app/escala/folgas.py:295,520,578`, `app/escala/signals.py:185`, `app/escala/management/commands/reparentar_folgas.py:26`, `app/escala/views.py:651`.
+
+### B. Cadastro do vínculo, âncora, cópia e pós-vínculo
+
+- **JA FAZ?** O piso recebe dia explícito. O executor já reutiliza `_hoje` na regeneração e no suplemento de futuras. O pós-vínculo já injeta seu dia na apuração de furos (`app/colaboradores/services/vinculo.py:64-80,224,355-366`, `app/colaboradores/services/pos_vinculo.py:89-92`).
+- **QUANTO AFETA?** Consultar três universos:
+  - Criações e edições de vínculo próximas da meia-noite, em `HistoricoVinculo` e `LogAuditoria`. Comparar início, âncora, piso e impacto para D e D+1. Selecionar especialmente âncora D+1 com início até D (`app/colaboradores/models.py:565-584`, `app/colaboradores/services/vinculo.py:29-44,397-410`, `app/escala/models.py:1112-1119`).
+  - Vínculos com calendário padrão copiado na virada mensal. Comparar calendário, fotografia e folgas manuais nos meses envolvidos, cruzando divergências com células e pagamentos (`app/escala/folgas.py:94-121,194-213`).
+  - Auditoria `pos_vinculo` próxima da meia-noite, cruzada com janela reconciliada, decisões humanas e `FuroDiario` do dia adicional (`app/colaboradores/services/pos_vinculo.py:62-100`, `app/ponto/services/veredito_celula.py:532-534`).
+
+  Quantidades, recusas ocorridas e instante inicial dos atos históricos [nao verificado].
+
+- **CABE NA ORIGEM?** Sim. Um relógio por POST, confirmação do chat, consulta da régua ou execução do command, propagado até julgamento, executor, impacto, cópia, regeneração e pós-vínculo. Arquivos `app/colaboradores/views.py:466`, `app/colaboradores/services/vinculo.py:90,180,199`, `app/colaboradores/services/troca_pelo_chat.py:58,72`, `app/core/views_ia.py:965,1028`, `app/escala/regua_defesa.py:307`, `app/escala/services/impacto_troca.py:22`, `app/escala/models.py:1085`, `app/escala/folgas.py:162,295`, `app/ponto/management/commands/censo_fase_12x36.py:67,427`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:67,185,227`, `app/colaboradores/services/pos_vinculo.py:56`, `app/ponto/views.py:3566`, `app/ponto/services/veredito_celula.py:369`.
+
+### C. Escala automática
+
+- **JA FAZ?** Dentro de uma aplicação, o executor já transmite o mesmo `hoje` à definição do início, troca de vínculo e regeneração de futuras (`app/escala/services/escala_auto_executor.py:98-111`).
+- **QUANTO AFETA?** Consultar `HistoricoVinculo` dos ajustes automáticos, agrupando por aval, empresa e data local de criação. Cruzar vigência efetivamente gravada com o início da próxima competência para D e D+1. Comparar também as propostas automáticas elegíveis nas duas datas e as células dos intervalos de vigência divergentes (`app/escala/services/escala_auto_executor.py:24-31,109-113`, `app/escala/services/escala_auto.py:163-192`, `app/colaboradores/models.py:548-584`). Instante inicial do command e quantidade atingida [nao verificado].
+- **CABE NA ORIGEM?** Sim. Relógio único no `handle`, transmitido ao DRY, seleção do universo, aplicação e desfazimento. Arquivos `app/escala/management/commands/ajustar_escalas_auto.py:31,39,58,95`, `app/escala/services/escala_auto.py:76,163`, `app/escala/services/escala_auto_executor.py:24,87,118`, `app/colaboradores/queries.py:50`.
+
+### D. Universo da apuração de furos
+
+- **JA FAZ?** `apurar_colab` recebe o dia em todos os caminhos existentes. A seleção de colaboradores ainda possui relógio próprio (`app/escala/services/furos_diarios.py:65-98`, `app/colaboradores/queries.py:62`).
+- **QUANTO AFETA?** Comparar os universos de colaboradores em operação para D e D+1. Selecionar vínculos que deixam de cobrir a data na virada, cruzando suas atas de trabalho e furos com a ausência ou divergência de `FuroDiario` (`app/escala/alimentacao.py:227-237`, `app/escala/services/furos_diarios.py:35-56,81-108`). Quantidade [nao verificado].
+- **CABE NA ORIGEM?** Sim. O command captura o dia e o propaga para todas as empresas, incluindo a seleção do universo. Arquivos `app/escala/management/commands/apurar_furos_diarios.py:6-12`, `app/escala/services/furos_diarios.py:59,81`, `app/colaboradores/queries.py:50`.
+
+### E. Cartório
+
+- **JA FAZ?** A vigia de hora injeta `agora`. O cartório preserva o instante no adiamento por `on_commit`, transmite-o ao julgamento e à fábrica de perguntas. O juiz de encerramento verifica o turno (`app/ponto/services/vigia_de_hora.py:141-183`, `app/ponto/services/cartorio.py:2441,2491,1171,1338-1342`). O command do cartório ainda captura `hoje` e `agora` separadamente (`app/ponto/management/commands/processar_cartorio.py:40-41`).
+- **QUANTO AFETA?** Cruzar `CelulaDia.editada_em`, `regenerada_em` e `julgada_em`, auditoria das edições, batidas e horários de término previsto. Selecionar atos atravessando o término do turno ou a meia-noite. Cruzar atas/vereditos, chamados emitidos e `DiaPago` da mesma data. Para afastamentos, selecionar mudanças de cobertura em D/D+1 e cruzar com furos elegíveis à emissão, sem chamado vivo (`app/ponto/portas/celula.py:745-765,1817-1838`, `app/escala/servico_jornada.py:97-102`, `app/ponto/turnos.py:2839-2864`, `app/ponto/services/cartorio.py:2073-2121`, `app/escala/services/leitor_celula.py:525-547`). Quantidade e diferença financeira [nao verificado].
+- **CABE NA ORIGEM?** Sim. Propagar `agora` da operação original pelos escritores e signals até a lavra, usando o mesmo instante para o portão de afastamento. Arquivos `app/ponto/services/cartorio.py:1585,2406`, `app/ponto/services/afastado_avisa.py:20`, `app/ponto/signals.py:97`, `app/chamados/signals.py:202`, `app/ponto/registro_batida.py:171`, `app/api/views.py:503,659`, `app/ponto/portas/celula.py:480,663`, `app/colaboradores/services/pos_vinculo.py:56`, `app/chamados/services/cobrar_dia.py:16`, `app/ponto/services/furos_sem_cobranca.py:117`, `app/ponto/management/commands/cobrar_furos_sem_cobranca.py:18`, `app/ponto/management/commands/rejulgar_ausencia_em_folga.py:49`, `app/ponto/management/commands/curar_residuo_bug115.py:74`, `app/ponto/management/commands/processar_cartorio.py:40`.
+
+## 3. Fecho
+
+A cura cabe na L-128. Piso de cadastro, fotografia mensal e competência têm semântica civil expressa. Encerramento de jornada já possui juiz próprio (`app/colaboradores/services/vinculo.py:64-80,180-195`, `app/ponto/janelas.py:23-75`, `app/ponto/turnos.py:2001-2092`, anexo x_2:101-103).
+
+leitores: `app/escala/folgas.py:295,449,561,574`; `app/escala/models.py:1112`; `app/colaboradores/services/vinculo.py:99,162,171,192,224`; `app/escala/services/impacto_troca.py:28`; `app/colaboradores/services/pos_vinculo.py:62,80,89`; `app/escala/services/escala_auto.py:81,171`; `app/escala/services/escala_auto_executor.py:29,98,127`; `app/escala/services/furos_diarios.py:25,66,81`; `app/colaboradores/queries.py:62`; `app/ponto/services/cartorio.py:1588,2414`; `app/ponto/turnos.py:2862`; `app/escala/services/leitor_celula.py:525`; `app/folha/export.py:338`.
+
+escritores: `app/escala/folgas.py:209-213,564-569`; `app/colaboradores/services/vinculo.py:191,313-330,380,402-409`; `app/colaboradores/management/commands/corrigir_escala_retroativa.py:192-215`; `app/escala/services/cadastro_tipo.py:425-448`; `app/escala/services/escala_auto_executor.py:103-113`; `app/colaboradores/services/pos_vinculo.py:80,92,99`; `app/ponto/portas/celula.py:345-356,745-756,1817-1838,1893-1904`; `app/ponto/services/cartorio.py:2192-2227`; `app/ponto/services/dia_pago.py:394-395`.
+
+perguntas de lei: 0 (anexo x_2:97-103).
 
 ## 20/12 06:10 · sessao 37a4466ef563 · SELOS-LENTOS-CENSO-300 · verificador · origem=Code
 
@@ -2474,232 +2552,4 @@ O selo completo aponta para a árvore viva por caminho absoluto; a conferência 
 
 [truncado em 20000 de 23233 caracteres]
 
-## 20/12 05:45 · sessao bcf6ca0f5daa · FOLGA-TRABALHADA-RESOLVE · leitura · origem=Code
-
-RESUMO: redesenhar | proximo: medir impacto e encaixar a cura nas autoridades existentes antes de abrir construtor | onde: app/docs/CORTES.md:744
-
-## 1. Julgamento dos cinco bloqueios
-
-O laço disparou corretamente. Os dois laudos registram cinco bloqueios e apontam para `app/ponto/services/veredito_celula.py:349`. A condição da PARADA 3 está satisfeita. `CLAUDE.md:212-219`.
-
-A árvore disponível contém a base anterior ao diff. A função `veredito_celula` ainda começa na linha 349 e recusa a folga. As referências à candidata abaixo correspondem às alterações apresentadas em x_3 e examinadas em x_2. A identidade Git da cópia está [nao verificado]. `app/ponto/services/veredito_celula.py:349,400-401`.
-
-### B1 — Inversão da ordem das travas
-
-**BLOQUEIA.**
-
-- **Na candidata:** existe. A nova aquisição de Empresa antecede Colaborador em todo `trabalhou`, inclusive nos dias de trabalho.
-- **Na main:** a declaração de folga já pode adquirir Colaborador → Empresa. A classe de inversão também preexiste contra a revisão de pares. O ciclo específico envolvendo o Resolver nasce do diff.
-
-`app/ponto/services/veredito_celula.py:367` (base), `app/ponto/services/veredito_celula.py:421-425` (candidata), `app/ponto/services/par_relampago_na_lista.py:184-186`.
-
-O produtor de produção está demonstrado pela cadeia:
-
-1. A validação aceita a declaração sob trava do colaborador. `app/chamados/services/validacao.py:589-597,800`.
-2. A declaração chama `lancar_folga`. `app/ponto/services/declarar_dia.py:179-194`.
-3. A porta relavra as células. `app/escala/folgas.py:306-311,349-360`.
-4. Havendo cobrança viva no intervalo, a regeneração tenta adquirir Empresa. `app/ponto/portas/celula.py:270-280`.
-
-A candidata acrescenta um participante ao ciclo de espera e altera a concorrência do dia de trabalho expressamente preservado pelo pedido. Enquadra-se em regressão criada pela volta e bug provado no caminho da fatia. `CLAUDE.md:163-167`, `app/docs/BACKLOG.md:1159`.
-
-Deadlock efetivamente ocorrido em produção [nao verificado].
-
-### B2 — Aprovação e trancamento concorrentes
-
-**BLOQUEIA.**
-
-- **Na candidata:** existe. F6 pode responder aberto, outra transação aprovar a competência e o flip escrever depois.
-- **Na main:** a janela concorrente já existe no Resolver de trabalho. A candidata estende o caminho à folga.
-
-`app/ponto/services/flip_batida.py:41-54` (base), `app/ponto/services/veredito_celula.py:478-488` (base), `app/ponto/services/veredito_celula.py:373-393` (candidata).
-
-Os produtores são as portas HTTP de aprovação individual, aprovação em lote e trancamento. Seus escritores carecem da coordenação pelas travas que protegem o novo ato. `app/ponto/views.py:1388-1393,1484-1535`, `app/ponto/services/fechamento.py:1633-1671,1771-1796`.
-
-O fechamento em modo somente leitura também deixa de adquirir as travas condicionadas à escrita. `app/ponto/services/fechamento.py:1105-1139,2178-2187`.
-
-É bug no caminho da nova escrita. A origem anterior do defeito não o torna saldo elegível para fila quando a candidata passa a depender dele. `CLAUDE.md:20-25,163-169`.
-
-Dinheiro efetivamente alterado por essa corrida [nao verificado].
-
-### B3 — FolgaDia e célula editada dão respostas diferentes
-
-**BLOQUEIA.**
-
-- **Na candidata:** existe. O calendário acrescenta o veto `celula.trabalha=True`, enquanto o clique obedece ao `tipo_dia` da grade.
-- **Na main:** a divergência entre a foto de folga e a célula já pode existir. A promessa contraditória acompanhada da nova correção de batidas nasce do diff.
-
-`app/escala/utils.py:1244-1253,1992`, `app/colaboradores/services/calendario.py:795-801` (candidata), `app/ponto/services/veredito_celula.py:461-469` (candidata).
-
-Há produtor real. A porta de lançamento cria `FolgaDia`. A edição posterior do feriado escreve `CelulaDia.trabalha=True`, preservando a possibilidade de aplicação do overlay. `app/escala/folgas.py:350-360`, `app/ponto/views.py:3647-3658`, `app/ponto/portas/celula.py:736-756`.
-
-A lei da célula soberana e a autoridade da folga lançada precisam ser respeitadas conjuntamente. O veto exclusivo da tela cria uma segunda resposta e deixa de cumprir a promessa da ação. `app/docs/LEIS.md:60,71,124`, `app/docs/CORTES.md:575`.
-
-Enquadra-se em regressão e descumprimento da entrega obrigatória. `CLAUDE.md:163-166`, `app/docs/BACKLOG.md:1159`.
-
-Incidência da combinação em produção [nao verificado].
-
-### B4 — Paridade calculada sobre universos diferentes
-
-**BLOQUEIA.**
-
-- **Na candidata:** existe. O calendário conta as batidas dos turnos apresentados. O Resolver conta também as apuráveis sem reclamante, atribuídas pelo mapa ao dia civil.
-- **Na main:** os dois universos já existem para finalidades distintas. A utilização deles para responder à mesma pergunta de paridade nasce do diff.
-
-`app/colaboradores/services/calendario.py:357-361,437-440,737` (base), `app/ponto/turnos.py:3027-3054,3105-3113`, `app/colaboradores/services/calendario.py:797-801` (candidata), `app/ponto/services/veredito_celula.py:358-367` (candidata).
-
-O contraexemplo das três batidas é produzível pelas portas existentes. Há materialização manual de intervalo, retração administrativa e lançamento de folga. O pareador pode deixar o intervalo sem reclamante e produzir as duas saídas órfãs. `app/ponto/services/veredito_celula.py:448,490-491`, `app/ponto/views.py:3450-3457`, `app/escala/folgas.py:399`, `app/ponto/turnos.py:1378-1383,1501-1502`.
-
-A recusa do ímpar está correta isoladamente. A oferta fundada em outra contagem é a regressão. A autoridade apurável e o mapa por PK já existem. `app/docs/LEIS.md:60,76,124`, `CLAUDE.md:163-166`.
-
-Ocorrência do conjunto exato em produção [nao verificado].
-
-### B5 — Promessa do lote
-
-**BLOQUEIA.**
-
-- **Na candidata:** existe. O checkbox acompanha a ampliação da oferta e a barra continua prometendo trabalho no horário da escala.
-- **Na main:** a barra e os checkboxes já existem. Uma folga alcançada pelo Resolver era recusada no `trabalhou`. O sucesso mediante inversão de tipos sob a promessa antiga nasce do diff.
-
-`app/templates/colaboradores/partials/_calendario_grade.html:155-158`, `app/templates/ponto/partials/_veredito_lote_barra.html:10`, `app/ponto/services/veredito_celula.py:400-401` (base), `app/ponto/services/veredito_celula.py:461-474` (candidata).
-
-O produtor é o próprio POST coletivo, que chama o serviço por data. Um lote misto pode materializar marcos no trabalho e inverter tipos na folga. `app/ponto/views.py:3564-3572`.
-
-É regressão da promessa e consequência direta da ampliação do universo selecionável. `CLAUDE.md:163-166`, `app/docs/LEIS.md:60,124`.
-
-Uso desse lote misto em produção [nao verificado].
-
-**Placar do julgamento: cinco bloqueios mantidos.** Nenhum depende exclusivamente de fixture artificial sem produtor de produção. A eventual ausência de ocorrências observadas não elimina os contraexemplos pelo critério escrito do PRINCÍPIO. `CLAUDE.md:163-169`.
-
-## 2. Pedido original versus crescimento do diff
-
-O contrato original está reproduzido em `app/docs/BACKLOG.md:1159`. O aval também explicita proteção das batidas retratadas e intocáveis, RED e idempotência em `app/docs/PROMPTS.md:1666`.
-
-### Partes exigidas pela encomenda
-
-| Parte da candidata | Fundamento |
-|---|---|
-| Ramo de folga no `trabalhou`, alternância E,S,E,S e recusa explicada do ímpar | PRONTO original. `app/ponto/services/veredito_celula.py:349-371,461-474` (candidata). |
-| Uso de `flip_tipo`, autor e motivo determinados | Escritor único e trilha. `app/docs/BACKLOG.md:1159`, `app/docs/LEIS.md:65`. |
-| Preservação das PKs e horários, exclusão das retratadas e proteção das inversões intocáveis | Aval original e universo apurável. `app/docs/PROMPTS.md:1666`, `app/docs/LEIS.md:76`. |
-| Lavratura pelo fio existente, inclusive quando já existem tipos em ordem | Veredito administrativo pedido. `app/ponto/services/veredito_celula.py:598-605` (candidata). |
-| Ampliação da oferta pelo juiz existente e texto avulso correspondente | `app/docs/BACKLOG.md:1159`, `app/colaboradores/services/calendario.py:96-108` (candidata). |
-| RED, controle do dia de trabalho e idempotência | `app/docs/PROMPTS.md:1666`, `CLAUDE.md:22-23`, `app/docs/LEIS.md:138`. |
-
-A extração de `tipos_fora_da_ordem` compartilha uma operação determinada pelo pedido. É compatível com o escritor único e evita duas implementações da alternância. `app/ponto/services/flip_batida.py:10-12` (candidata), `app/docs/LEIS.md:60,65`.
-
-### Partes acrescentadas para responder aos laudos
-
-| Ampliação | Origem e lei aplicável |
-|---|---|
-| C20 e K6 nas datas do turno e civis, extração de `dias_da_competencia` | B1 de x_1. Proteção da competência e derivação única. L-026, L-085 e PRINCÍPIO. `app/docs/LEIS.md:77,119`, `CLAUDE.md:163-164`. |
-| Empresa → Colaborador e releitura da empresa | B2 de x_1. A lei exige consistência do ato e proteção da exportada. A implementação concreta deve obedecer à ordem global existente. `app/folha/export.py:599-665`, `CLAUDE.md:163-174`. |
-| Mapa ampliado D−1 a D+1 e comparação integral após os flips | B3 de x_1. Protege atribuição ao dia e coerência. L-085 e L-099. `app/docs/LEIS.md:119,124`. |
-| Captura de `tipo_dia` da grade e veto sobre `celula.trabalha` | B4 de x_1. A promessa uniforme é exigida por L-002. O veto adicional específico não decorre da lei e introduz B3 de x_2. `app/docs/LEIS.md:60,71`. |
-| Guarda explícita de vínculo histórico válido | B5 de x_1. Protege a jurisdição do ato pela autoridade existente do vínculo. `app/escala/alimentacao.py:280-297,332-342`, `CLAUDE.md:33-36`. |
-| Geração de célula, rollback e recompute | Infraestrutura para assegurar a lavratura da própria entrega. A necessidade da integridade decorre da L-007 e L-099. `app/docs/LEIS.md:65,124`. |
-| Dublês, registro da medida e catraca de data civil | Consequências das extrações e importações. A lei exige selos que mordem e censo proporcional. `CLAUDE.md:22-23,171-174`, `app/core/tests/test_medida_turno_do_par.py:213,271` (candidata). |
-
-A aquisição de Empresa para **todo** `trabalhou` ultrapassa a fronteira da folga. O pedido preserva expressamente o dia de trabalho. `app/ponto/services/veredito_celula.py:421-425` (candidata), `app/docs/BACKLOG.md:1159`, `app/docs/LEIS.md:62`.
-
-Há ainda uma decisão de oferta a explicitar. A candidata restringe o último recurso de `folga_trabalhada` ao par fora da ordem. O pedido menciona folga com batida e recusa do ímpar no clique. O registro resumido não determina expressamente essa restrição adicional. `app/colaboradores/services/calendario.py:96-108` (candidata), `app/docs/BACKLOG.md:1159`. Aceitação dessa restrição pelo caso real [nao verificado].
-
-As guardas de competência precisam respeitar a alteração da L-092 pela L-113. Existe autorização geral para recálculo fora da guarda, preservados o TXT anterior e a trilha. O escopo desta obra continua sujeito à PARADA 2 para tocar o gravado exportado. `app/docs/LEIS.md:127,160-161`, `CLAUDE.md:190-192`.
-
-## 3. Ordem das travas e as três saídas
-
-### Censo das entradas relevantes
-
-| Entrada de produção | Ordem observada |
-|---|---|
-| Resolver avulso e lote, `trabalhou` | Colaborador na base. Empresa → Colaborador → Batida na candidata. `app/ponto/views.py:3514-3519,3564-3572`, `app/ponto/services/veredito_celula.py:367` (base), `:424-425` (candidata). |
-| Resolver `faltou` e `justificado` | Colaborador → porta de ausência. A ausência verifica a ordem antes de adquirir Empresa. `app/ponto/services/ausencia.py:84-94`. |
-| Declaração interna de falta | Entra exclusivamente pelo `faltou`. `app/ponto/services/declarar_dia.py:213-219`. |
-| Declaração de folga | Colaborador → regeneração que pode adquirir Empresa. Alcança também o fechamento do fio. `app/ponto/services/declarar_dia.py:179-211`, `app/ponto/portas/celula.py:270-280`. |
-| F1a pelo mesmo POST | Colaborador primeiro. Validação de horário delimitada à pergunta. `app/ponto/views.py:3536-3555`, `app/ponto/services/veredito_celula.py:249-346`, `app/chamados/services/validacao.py:196-204,790-800`. |
-| Revisão de pares | Empresas → Colaborador → Batidas. `app/ponto/services/par_relampago_na_lista.py:184-186`. |
-| Aprovação individual/coletiva e tranca | Escritores sem a coordenação necessária com o novo Resolver. `app/ponto/services/fechamento.py:1633-1671,1771-1796`. |
-| Exportador e fechamento | Autoridade de Empresa anterior ao dono e verificação de precedência. `app/folha/export.py:599-665`, `app/ponto/services/fechamento.py:1105-1139`. |
-
-A ordem interna do fio também precisa ser preservada, Colaborador → Disputa → Chamado → Pergunta. `app/chamados/models.py:3230-3308`.
-
-Chamador de produção de `trabalhou` entrando com Colaborador previamente travado [nao verificado].
-
-### A. Continuar com o escopo integral
-
-Arquivos que a próxima construção teria de alcançar:
-
-- `app/ponto/services/veredito_celula.py`, para a operação nova e sua atomicidade.
-- `app/chamados/services/validacao.py`, `app/ponto/services/declarar_dia.py` e a porta de regeneração, nos pontos responsáveis pela ordem inversa.
-- `app/ponto/services/fechamento.py` e os chamadores das aprovações e trancas.
-- `app/colaboradores/services/calendario.py`, `app/ponto/turnos.py` e a fonte da natureza do dia na grade.
-- Os templates avulso e coletivo e os respectivos selos.
-
-Locais responsáveis: `app/chamados/services/validacao.py:589-597`, `app/ponto/portas/celula.py:270-280`, `app/ponto/services/fechamento.py:1633-1671,1771-1796`, `app/colaboradores/services/calendario.py:437-440`, `app/escala/utils.py:1244-1253`, `app/templates/ponto/partials/_veredito_lote_barra.html:10`.
-
-**O que deixa sem cura.** As dívidas de regularização externa, trilha best-effort e efeitos posteriores ao lote permanecem sujeitas a avaliação individual. `app/chamados/services/regularizacao_ext.py:148-166`, `app/core/observ.py:108-151`, `app/colaboradores/services/pos_vinculo.py:67-90`.
-
-**Risco.** A pequena porta humana passa a exigir mudanças em escritores de aprovação, tranca, escala e fechamento compartilhados por outras operações. É especialmente inadequado repetir a ampliação local de guardas enquanto as autoridades correspondentes estão em unificação. `CLAUDE.md:176-179`, `app/docs/CORTES.md:855`, `app/docs/BACKLOG.md:1929,2546`.
-
-### B. Reduzir
-
-Há duas reduções possíveis.
-
-- **Somente avulso:** retirar a nova folga da seleção coletiva, usando a mesma autoridade de oferta. Arquivos mínimos envolvidos são o calendário, o template da grade, o template avulso, a view e o serviço do veredito. Resolve B5, mas deixa B1, B2, B3 e B4 alcançáveis no próprio clique. `app/templates/colaboradores/partials/_calendario_grade.html:155-158`, `app/ponto/views.py:3564-3572`, `app/ponto/services/veredito_celula.py:349` (candidata).
-- **Lista ao DP/admin:** manter a base e encaminhar os casos identificados para as portas humanas existentes. É a redução determinada pelo corte posterior quando o impacto medido fica abaixo de dez colaboradores e inexiste dinheiro exportado errado. `app/docs/CORTES.md:744`, `app/docs/LEIS.md:124`.
-
-**O que deixa sem cura.** Na segunda redução, permanece por entregar a automação de um clique do col502. Na primeira, permanecem quatro bloqueios. `app/docs/BACKLOG.md:1159`, `CLAUDE.md:163-167`.
-
-**Risco.** Declarar a obra reduzida e pronta sem provar o critério quantitativo faria o PRONTO desaparecer por uma decisão técnica sem fundamento suficiente. `app/docs/CORTES.md:744`, `app/docs/LEIS.md:62`.
-
-### C. Redesenhar
-
-O desenho deve separar o ato administrativo das correções das autoridades que ele consome.
-
-1. **Dia da batida e universo.** Calendário e Resolver devem consumir a mesma atribuição por PK e o mesmo universo apurável, aproveitando a carga existente. A exibição de marcações conserva seu universo cru, conforme L-025. `app/ponto/turnos.py:2992-3054,3380-3383`, `app/docs/LEIS.md:76`.
-
-2. **Natureza do dia.** Resolver na fonte a combinação da célula editada com a folga lançada. Uma resposta comum alimenta grade, oferta e ação. `app/escala/utils.py:1244-1253`, `app/ponto/precedencia.py:244-269`, `app/docs/LEIS.md:60,71`, `app/docs/CORTES.md:575`.
-
-3. **Competência e concorrência.** Coordenar as portas de declaração, aprovação e tranca pela ordem existente de Empresa e Colaborador, antes da leitura decisória. Revalidar empresa, universo e jurisdição após a aquisição das travas. O caminho interno de falta precisa continuar compatível com a entrada sob Colaborador. `app/folha/export.py:599-665`, `app/ponto/services/declarar_dia.py:213-219`, `app/ponto/services/fechamento.py:1633-1671,1771-1796`.
-
-4. **Ato da folga.** Conservar a alternância, o escritor `flip_tipo` e a lavratura pelo fio. Validar a geometria antes e depois da alteração pela autoridade existente. A comparação exclusiva de PK → data é insuficiente para demonstrar igualdade de papéis, minutos e assinaturas de turnos. `app/ponto/turnos.py:3252-3278`, `app/docs/BACKLOG.md:1159`.
-
-Os arquivos de responsabilidade seriam `turnos.py`, `calendario.py`, `escala/utils.py` e a precedência, as portas de validação e fechamento identificadas acima, `veredito_celula.py` e os templates. O conjunto exato de arquivos de cada fatia depende do encaixe nas obras donas. `app/docs/CORTES.md:842-843,855`.
-
-**O que deixa sem cura.** Até a conclusão das dependências e da porta humana, o col502 continua sem o novo comportamento solicitado. As dívidas independentes seguem a classificação individual do PRINCÍPIO. `app/docs/BACKLOG.md:1159`, `CLAUDE.md:168-170`.
-
-**Risco.** Alterar uma autoridade compartilhada pode atingir outros leitores e escritores. Por isso o redesenho exige o censo da dona, RED pela regra e medição de impacto. `CLAUDE.md:22-23,28-29,171-174`.
-
-## 4. Decisão pela lei viva
-
-**A saída técnica sustentada é redesenhar, condicionada à medição exigida pelo corte posterior.**
-
-A L-001 determina a cura na origem. A L-002 determina autoridade comum entre leitores. A L-099 exige coerência estrutural mesmo diante de dado imperfeito. Os cinco bloqueios demonstram que a candidata encontrou problemas nas próprias fronteiras dessas autoridades. `app/docs/LEIS.md:59-60,124`.
-
-Há dois cortes decisivos.
-
-- **LACO-MEDE-IMPACTO-1712-1530.** Antes da escolha efetiva, é obrigatório medir colaboradores e minutos por competência pela função real. Abaixo de dez colaboradores e sem dinheiro exportado errado, a saída é reduzir para lista ou aviso. `app/docs/CORTES.md:744`.
-- **ENTRADA-E-LACO-POR-CLASSE-1912-1600.** Se a solução depende de autoridade cuja entrada ainda está sendo unificada por obra viva, o novo trabalho entra como fatia da dona. `app/docs/CORTES.md:854-859`.
-
-A DIA-DA-BATIDA-JUIZ-UNICO está viva e trabalha precisamente sobre a atribuição e a entrada comum que B4 necessita. O desenho deve ser encaixado nela. A parte de competência precisa ser conferida com a COMPETENCIA-PAGA-UM-JUIZ, também registrada como viva, preservando a distinção das perguntas K6, C20 e F6. `app/docs/CORTES.md:778-783,842-843`, `app/docs/BACKLOG.md:1929,2546`, `app/folha/export.py:668-741`.
-
-### Registro da decisão
-
-`DECIDIDO PELA LEI L-001/L-002/L-099 e CORTES.md:854-859: redesenhar a candidata pelas autoridades existentes | contestavel`
-
-A aplicação definitiva dessa decisão fica condicionada à medida de `app/docs/CORTES.md:744`. O dado fornecido identifica o caso golden, mas não fornece o universo apurado nem os minutos por competência. Limiar de redução [nao verificado].
-
-**Perguntas de lei: 0.** A insuficiência é de medição e de desenho técnico. A regra escrita já determina o destino de cada resultado possível da medição. `CLAUDE.md:193-203,214-229`, `app/docs/CORTES.md:744`.
-
-## 5. Medição pendente e casos RED do redesenho
-
-### Consulta de leitura necessária
-
-O caso col502, 10/10, #35892, está nomeado no PRONTO. Suas batidas, competência, vínculo, estado financeiro e resultado de um clique estão [nao verificado]. `app/docs/BACKLOG.md:1159`.
-
-A consulta para responder ao corte de impacto deve:
-
-1. Obter os colaboradores com batidas por `batidas_apuraveis(None)` e atribuir as PKs aos di
-
-[truncado em 20000 de 24813 caracteres]
-
-_5473 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
