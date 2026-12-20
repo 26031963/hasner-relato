@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 10:25** · publicado em **20/12/2026 10:25** (UTC-3)
+> Ultima resposta processada: **20/12/2026 10:26** · publicado em **20/12/2026 10:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 10:26 · sessao 8770f54338d1 · - · - · origem=Ronald (tmux)
+
+**B1/B2 — contrato de integração**
+
+- Empresa → Colaborador → Batidas em ordem de PK. Reaproveitar `travar_entrega` e o padrão de `travar_batidas_do_sinal`. A entrada relê empresa e competência após as travas, como `_colaborador_do_evento_travado`. `app/folha/export.py:599-665`, `app/ponto/services/par_relampago_na_lista.py:172-188`, `app/ponto/services/fechamento.py:2310-2331`.
+- B1 permanece até demonstrar a correção da declaração sob Colaborador, que ainda alcança a aquisição posterior de Empresa. `app/chamados/services/validacao.py:589-597`, `app/ponto/services/declarar_dia.py:188-193`, `app/ponto/portas/celula.py:267-280`.
+- B2 permanece até aprovações e trancamento compartilharem a serialização. A entrada da dona `competencia_ja_paga` está contratada, mas sua existência no código pós-pouso e a cura dessas corridas estão [nao verificado]. `app/docs/BACKLOG.md:2546`, `app/ponto/services/fechamento.py:1621-1661,1759-1811`.
+- K6 significa exportação vigente. F6 responde sobre fechamento individual aprovado/exportado. C20 responde sobre acervo trancado. K9 abrange entrega ou holerite publicado. A dona acrescenta a autoridade de competência paga fora do sistema. `app/folha/export.py:668-741`, `app/ponto/janelas.py:87-104`, `app/chamados/juizes.py:1092-1106`, `app/docs/BACKLOG.md:2546`.
+- Reutilizar `competencias_do_intervalo` e o adaptador `competencias_do_fato`. O precedente `recalcular_na_revisao` mantém a consequência financeira no atomic administrativo e propaga falha. `app/ponto/services/dia_pago.py:799-816`, `app/ponto/services/fechamento.py:1950-1981,2334-2357`.
+- Para recusas, a porta única de Pauta é `app/pautas/services.py:176-212`. Há precedente de encaminhamento idempotente ao DP por dia em `app/chamados/services/fabrica_da_celula.py:253-287`. A lista da competência 08 deve conservar caráter informativo, pois o corte registrado determina inexistência de acerto retroativo para 07/08. `app/docs/BACKLOG.md:1542-1543`.
+
+**FechamentoSemResposta.** O anexo registra três falhas na etapa financeira. A leitura de fechamento retorna um mapa por colaborador e pode omitir uma chave por exclusão do universo ou falha capturada. O significado preciso da classe na sonda está [nao verificado]. `app/ponto/services/fechamento.py:746-767,1561-1569,1606-1609,2170-2174`. A cobertura fornecida soma 181 comparações de 200 tentativas, 19 sem comparação e 16 sem gravado. A diferença de três é compatível com as falhas informadas. Identidade dos colaboradores e causas individuais [nao verificado].
 
 ## 20/12 10:25 · sessao 73d36323e76d · - · - · origem=Ronald (tmux)
 
@@ -1116,43 +1129,4 @@ Nenhum selo pétreo encontrado nomeia os dois scripts. A referência a `simular_
 
 A devolução efetiva da trava exige que nenhum descendente conserve seu descritor. Fechar FD8 no titular sozinho não garante esse predicado para o comando arbitrário admitido por `--com-a-sombra`. (`bin/sombra_trava.sh:4-7,26-38`, `bin/sombra.sh:610-615`). Ocorrências externas à cópia [nao verificado].
 
-## 20/12 09:54 · sessao 44b833cc8cb7 · - · - · origem=Ronald (tmux)
-
-## Motor e limite da alteração
-
-- `MotorBase.calcular_mes` reúne os turnos do juiz em `self._turnos_juiz_calc`, resolve os marcos pelo vínculo ou template e publica a lista existente. O ponto apropriado para a acusação fica imediatamente antes da publicação, em `app/ponto/motor_calculo_v2.py:2656-2658,2979-2983,3010-3015`.
-- Reaproveitar `_cadastro_nao_descreve`, que exige ambas as distâncias absolutas estritamente maiores que 180 minutos, e `intervalos_do_turno`, que retorna os pares reconhecidos pelo juiz com piso de 15 minutos. `app/ponto/motor_calculo_v2.py:2184-2202`, `app/ponto/turnos.py:485-529`.
-- Ler todas as pausas por `EscalaColaborador.pausas_do_dia` e materializar os instantes por `cadeia_do_dia`, incluindo a madrugada seguinte. A célula existente sem marcos de pausa devolve coleção vazia. `app/escala/models.py:1313-1355`, `app/escala/utils.py:331-364`.
-- Deduplicar a causa `l084_pausa` por dia do turno, reiniciando o estado a cada cálculo, conforme o padrão existente. Preservar outras causas. `app/ponto/motor_calculo_v2.py:1796-1812,2534-2536,2658`.
-- A raia antiga precisa restringir a acusação ao dia elegível na fatia. O fechamento fornece batidas com pad de um dia dos dois lados e concatena a lista entre fatias. Sem essa restrição, o laço antigo pode acusar o vizinho da competência. `app/ponto/services/fechamento.py:317-318,393-430`, `app/ponto/motor_calculo_v2.py:2713-2716`.
-
-## Neutralidade financeira
-
-A busca de todas as referências à coleção no motor encontrou sua declaração, três escritores, reinicialização e publicação. As propriedades financeiras somam campos de `periodos` e `periodos_ft`. `app/ponto/motor_calculo_v2.py:309,315-391,1803-1812,1854-1856,2242-2257,2536,3013`.
-
-A acusação pode usar apenas o predicado comum. `_janela_do_dia` desativa a janela ao reconhecer L-084 e `aplicar_tolerancia` devolve pontualidade zero. `app/ponto/motor_calculo_v2.py:1790-1813,2241-2258`.
-
-Os caminhos financeiros existentes são:
-
-- Períodos e intervalos reconhecidos pela ata. `app/ponto/motor_calculo_v2.py:664-751`.
-- Cálculo por período, desconto da pausa, intrajornada e trabalhado. `app/ponto/motor_calculo_v2.py:2742-2744,3053-3096`.
-- Noturno e HE noturna. `app/ponto/motor_calculo_v2.py:1114-1147,3101`.
-- Zona 5 e pontualidade. `app/ponto/motor_calculo_v2.py:3353-3371`.
-- Subclasses recebem o resultado do `super()` e recalculam rubricas nos próprios períodos, preservando a referência CxR. `app/ponto/motor_calculo_v2.py:2950-2956,3220-3252,3608-3633`.
-
-A igualdade efetiva depende de DIFF de períodos, intervalos, minutos, atraso, intrajornada, noturno, rubricas e gravado exportado. [nao verificado]
-
-## Casos e raia antiga
-
-- L-084 externa continua protegida por seu produtor atual. `app/ponto/motor_calculo_v2.py:1790-1813`.
-- Pausa pré-assinalada sem batida e meia pausa realmente ausente ficam sem acusação específica, pois a regra lê o par real reconhecido. Uma ponta órfã na ata com par inteiro reconhecido continua elegível. `app/ponto/turnos.py:525-529,739-747`.
-- Dois pares devem ser comparados às pausas declaradas completas, evitando acusar a segunda contra a primeira. `app/escala/models.py:290-317,1313-1355`.
-- Meia-noite pela cadeia do dia. `app/escala/utils.py:331-364`.
-- Sem marco de pausa, motivo CADASTRO. `app/docs/PROMPTS.md:2095`, `app/escala/models.py:1344-1355`.
-- Desligado é escopado pela competência. O universo inclui desligados cuja demissão ocorreu a partir do início da janela da empresa. `app/ponto/services/fechamento.py:520-534,555-566`.
-- O bloco da raia que reescreve órfãs e lâmpadas fica fora. O papel já entra no alinhamento pela origem e a guarda vigente permanece nos dois ramos. `app/escala/utils.py:450-487,515-521,617-688`.
-- A alimentação com papel já existe para o pareamento dos períodos em `turnos_via_autoridade`. `app/ponto/motor_calculo_v2.py:542-554`. A outra entrada `_turnos_do_juiz` ainda chama `turnos_de_batidas` sem papel. `app/ponto/motor_calculo_v2.py:970-985`, `app/ponto/turnos.py:1526-1544`. A cura pertence à DIA, conforme `app/docs/BACKLOG.md:2553`.
-
-A L-115 também expõe uma pausa posicional pela função `_borda_posicional`, consumida por `realizado_dos_turnos`. A incidência dessa forma entre os 54 AUSENTE permanece [nao verificado]. `app/ponto/turnos.py:621-682,708-715`.
-
-_5576 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5577 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
