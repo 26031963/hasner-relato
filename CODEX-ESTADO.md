@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 12:47** · publicado em **20/12/2026 12:47** (UTC-3)
+> Ultima resposta processada: **20/12/2026 12:55** · publicado em **20/12/2026 12:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 12:55 · sessao f2586d47c027 · PISTA-PESO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code confere RED e mutantes, seguido do opus verificador | onde: bin/pista.sh:166
+
+## Entrega c12
+
+| Decisão | Resultado |
+|---|---|
+| D1 | `roda.out` criado antes do lançamento e da publicação, com stdout e stderr herdados pelo executor. `bin/pista.sh:162-175` |
+| D2 | `ValueError` capturado estritamente no `Popen`. A liberação do peso ocorre após a limpeza. `bin/pista_roda.sh:95-104,135-144` |
+| D3 | Criado `bin/pista_retorno.sh`, com diretório exclusivo e recusa de colisão por rc 71. A igualdade com o predecessor, descontada a guarda, é testada. `bin/pista_retorno.sh:24-27`, `bin/tests/test_pista_admissao.sh:846` |
+| D4 | Retirada a interpretação de calendário da volta. Preservada a conferência de colisão entre as raízes. `bin/pista.sh:295-302` |
+
+## Casos executados
+
+| Caso | Testemunha | Resultado |
+|---|---|---|
+| 07 | Abertura recusada, ausência de órfão, pedido seguinte concluído e conteúdo de `roda.out` preservado. | OK — `bin/tests/test_pista_admissao.sh:413-425` |
+| 16 | Colisão após a volta, recibo e logs intactos, pedido do segundo seguinte concluído. Espera pelo conteúdo `1` do rc. | OK — `bin/tests/test_pista_admissao.sh:827-846` |
+| 18 | `LABELS` com NUL, rc 71, peso liberado e cópia limpa. | OK — `bin/tests/test_pista_admissao.sh:67,900-920` |
+| 23 | Histórico com `fim` truncado restaurado e colisão posterior recusada. | OK — `bin/tests/test_pista_admissao.sh:1057-1081` |
+
+**Saída da execução local**, rc 0, pelo seletor de casos de `bin/tests/test_pista_admissao.sh:1084-1095`.
+
+```text
+bash -n: OK (4 arquivos)
+OK caso07
+OK caso16
+OK caso18
+OK caso23
+```
+
+## RED e mutantes
+
+Os quatro mutantes foram executados em cópias temporárias isoladas. Cada execução terminou em rc 1, na asserção correspondente.
+
+| Mutante | Alteração exata | Caso e asserção observada |
+|---|---|---|
+| D1 | Substituir `bin/pista.sh:166-169` pelo `Popen` original da base, linhas 187-189. Restaurar em `bin/pista_roda.sh:119` a abertura posterior, linhas 120-125 da base. | 07 — `roda.out recusado publicou pedido`. O mutante devolveu rc 0 e ID. `bin/tests/test_pista_admissao.sh:416` |
+| D2 | Trocar `except (OSError, ValueError) as e:` por `except OSError as e:` em `bin/pista_roda.sh:97`. | 18 — `labels_nul: falha anterior ao run prendeu pedido`. `bin/tests/test_pista_admissao.sh:909` |
+| D3 | Trocar a guarda de `bin/pista_retorno.sh:25` por `mkdir -p "$P/runs/$id"`. | 16 — `colisao aceitou id na volta`. O mutante devolveu rc 0 e ID. `bin/tests/test_pista_admissao.sh:745` |
+| D4 | Reinserir `segundo_id()` da base, linhas 113-131, antes de `bin/pista.sh:113`, e as conferências temporais da base, linhas 321-326, antes de `bin/pista.sh:301`. | 23 — `fim truncado impediu a volta`. O mutante devolveu rc 71 com `Invalid isoformat string: '2026-12-20 07:'`. `bin/tests/test_pista_admissao.sh:1075` |
+
+## Enumeração do arquivo novo
+
+A busca local por `bin/pista*`, `bin/pista_*`, `pista*.sh` e `pista_*.sh` retornou zero ocorrências. O selo acessa os scripts por nome explícito. `bin/tests/test_pista_admissao.sh:179-180,726-727`.
+
+## LEI-AKITA
+
+- **Origem** — `bin/pista.sh:131`, `bin/pista_retorno.sh:12`.
+- **Testemunha** — publicação exclusiva e preservação do recibo. `bin/tests/test_pista_admissao.sh:745-752`.
+- **RED** — casos 07, 16, 18 e 23.
+- **Quem mais lê** — `bin/suite.sh:670,732`, `bin/pista_certifica.sh:48`.
+- **Juízes novos** — 0.
+- **Padrão** — n/a, instrumento.
+
+Certificação pelo Code, verificação pelo opus, suite inteira e instalação nas pistas [nao verificado]. [nao verificado]
 
 ## 20/12 12:47 · sessao 894c11257642 · PISTA-PESO · leitura · origem=Code
 
@@ -2126,18 +2184,4 @@ T10 injeta diretamente ata
 
 [truncado em 20000 de 25652 caracteres]
 
-## 20/12 12:14 · sessao 4d208f662299 · Q-VIVAS-LEITORES-SEM-JUIZ · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir controle e mutante | onde: app/chamados/tests/test_c1_janela_colab.py:196
-
-**Causa confirmada.** O nascimento de um chamado fechado dispara o S128, que varre as disputas abertas do colaborador e fecha aquelas sem credor vivo (`app/chamados/signals.py:96`, `app/chamados/services/disputa_emissao.py:2390`, `:2453`).
-
-**Cura.** Todos os chamados nascem antes das disputas. Os lotes têm 2 e 10 chamados, com colaboradores distintos e o mesmo corte de competência. Antes da medição, cada disputa corrigível é conferida no banco (`app/chamados/tests/test_c1_janela_colab.py:196`).
-
-O comportamento de `_caso` para os demais testes foi preservado (`app/chamados/tests/test_c1_janela_colab.py:108`).
-
-**Mutante RED-CERTO.** Trocar `.prefetch_related('decisoes').order_by()` por `.order_by()` em `app/chamados/services/janela_colab.py:75` faz a leitura das decisões gerar consultas por pergunta (`app/chamados/models.py:5038`). A igualdade entre as contagens deve falhar (`app/chamados/tests/test_c1_janela_colab.py:228`). Execução do mutante [nao verificado].
-
-**Prova.** Sintaxe validada com `PYTHONDONTWRITEBYTECODE=1`. Diff restrito ao arquivo solicitado, com as demais asserções preservadas. Suíte e mutante aguardam certificação pelo Code. [nao verificado]
-
-_5629 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5630 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
