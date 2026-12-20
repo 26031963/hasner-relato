@@ -1,6 +1,6 @@
 {
-  "deploy": "2026-12-20 08:38:19.502383 7ae42142bcaa0ce9d31de738cb7a5d2e4f3db4b0 0",
-  "hora": "2026-12-20T08:40:27-03:00",
+  "deploy": "2026-12-20 10:01:08.139586 4c2c73a300a90d77f6fb5e2a9665cf974fbfa660 0",
+  "hora": "2026-12-20T10:01:31-03:00",
   "casos": [
     {
       "classe": "CMP-01",
@@ -188,7 +188,7 @@
       "classe": "CMP-12",
       "família": "folha_export",
       "frente": "txt",
-      "nascente": "app/folha/export.py:1395",
+      "nascente": "app/folha/export.py:1389",
       "caso em": "app/folha/tests/test_inventario_competencia.py:426",
       "teste": "folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_CMP_12_desligado_no_dia_20_vai_para_rescisao_com_informativo",
       "dono": "[nao verificado]",
@@ -201,7 +201,7 @@
       "classe": "CMP-16",
       "família": "competencia",
       "frente": "txt",
-      "nascente": "app/folha/export.py:1432",
+      "nascente": "app/folha/export.py:1426",
       "caso em": "app/folha/tests/test_inventario_competencia.py:472",
       "teste": "folha.tests.test_inventario_competencia.InventarioCompetenciaTest.test_dias_retidos_so_incluem_chamados_acusadores_com_lastro",
       "dono": "[nao verificado]",

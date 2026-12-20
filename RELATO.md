@@ -1236,6 +1236,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 09:57 colhido BO-ROTULO-FILA-DO-VERIF-RF2 laco_i6/r.rc (09:56 rc=0): redesenhar; os dois bloqueios procedem; DECIDIDO PELA LEI (LEI-AKITA 1 e 2, LACO): o GET passa a ler as perguntas uma vez so | contestavel
 - 09:57 BO-ROTULO-FILA-DO-VERIF-RF2: brief da i7 pronto; toca fio.py, o mesmo arquivo da REABRIR-QUESTIONARIO-DESTRUTIVO rq5, entao abre depois do pouso dela (RAIAS item 1)
 - 09:57 colhido ATA-X-TURNO-PAUSA contrato_acusador/r.rc (09:56 rc=0): a acusacao cabe no motor, antes da publicacao da lista; contrato e REDs prontos; constroi depois da INTERVALO e da entrada unica da DIA-DA-BATIDA
+- 09:58 colhido ESMERIL-DA-FABRICA contrato_a16b/r.rc (09:57 rc=0): vermelho em cinco pontos; desenho simplificado: o recibo nomeia o job, a sombra publica depois de soltar a trava
+- 09:58 DESPACHO ESMERIL-DA-FABRICA: contrato_a16c (terceira conferencia do desenho) -> Codex leitura
+- 10:00 colhido DIA-FILA-ABANDONO-COMPETENCIA construtor_ab3/r.rc (09:59 rc=0): diff lido e gravado na copia em 99d8a327b; testes ainda nao rodados
+- 10:00 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: recorte_ab3 e volta_ab3 -> pista | verif_ab3 -> Codex, encadeado
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
