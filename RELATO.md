@@ -974,6 +974,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 03:03 colhido ROTULO-APLICADA-SEM-BATIDA recorte_ap2/r.rc (03:02 rc=0): controle verde, RED vermelho, M1 a M8 mortos; verif_ap2 abriu sozinho
 - 03:06 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr2/r.rc (03:06 rc=0): a busca do painel situacional passa por core.busca.qs_colaborador; commit 9a17b298b na copia
 - 03:06 VINCULO-DE-HOJE-FORA-DO-CENSO: recorte_pr2 (controle, RED e M1 a M6) e volta_pr2 nas pistas; verif_pr2 abre sozinho com os dois no esperado
+- 03:08 colhido ROTULO-APLICADA-SEM-BATIDA verif_ap2/r.rc (03:07 rc=0): bloqueia 1 (eram 2), fila 2. Pergunta muda em competencia trancada aparece como espera do colaborador numa disputa que ja pode fechar
+- 03:08 DECIDIDO PELA LEI C6 (chamados/juizes.py::pergunta_viva): o explicador pergunta ao C6 se a muda ainda espera alguem; vale para a tranca e para a celula que ja nao acusa | contestavel
+- 03:08 ROTULO-APLICADA-SEM-BATIDA fila do verif_ap2, saida simples: motivo generico da escolha confirmada e item repetido entre cartoes da mesma disputa, so apresentacao
+- 03:08 PUXADA ROTULO-APLICADA-SEM-BATIDA -> vaga 1: construtor_ap3
+- 03:10 colhido UI-PILULA-HE-CENTRAL-SALDO inteira_cb2/r.rc (03:09 rc=0): 20991 testes OK na arvore 42d455eed da juncao cb2 (uh1, A4 pb2, BO-ROTULO rf2); main com a mesma arvore da base
+- 03:10 UI-PILULA-HE-CENTRAL-SALDO: opus final da cb2 no ar (um laudo para as tres partes, como na jm1); pouso_cb2 pronto, so abre com APROVADO desta arvore
 - 00:01 (20/12) vaga 2 do Codex construtor livre, sem obra que caiba: VAO espera o 20/20; EC141 espera a INTERVALO; COMPETENCIA espera verif_k3 e verif_s3; VINCULO item 2 mexe em juizes.py (INTERVALO, O38 e ROTULO em voo), a guarda do decidir_he em ponto/views.py (A4 em voo) e o espelho de terceiro em chamados/views.py (BO-ROTULO, O38, P14 e REABRIR em voo).
 - 00:01 (20/12) COBPARC-FUROS-LEITOR-PARCIAL: a trava escrita venceu (inteira_b2 da O317 saiu rc=3 em 17/12); resta so o commit de teste 6bc7ceed3, que junta com a main sem conflito e entra na juncao da VINCULO depois da j3.
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
