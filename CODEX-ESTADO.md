@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 07:52** · publicado em **20/12/2026 07:52** (UTC-3)
+> Ultima resposta processada: **20/12/2026 07:54** · publicado em **20/12/2026 07:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 07:54 · sessao dac1c7435499 · - · - · origem=Ronald (tmux)
+
+- Chamadores diretos de `_derivar_chamado_destino`: emissão por motivo (`app/chamados/services/disputa_emissao.py:434,436`) e reate individual (`app/chamados/reconciliador.py:2022`). O primeiro pode chamar novamente pelo reate após criar uma pergunta órfã (`disputa_emissao.py:472–498`).
+- A batida dispara a varredura (`app/ponto/signals.py:245–255`), que reata uma vez cada pergunta selecionada (`app/chamados/reconciliador.py:1966–1997`). Os 810 SELECTs de vivos registrados em x_1 correspondem a aproximadamente 11,91 derivações por batida nessa cadeia (`disputa_emissao.py:206`). Distribuição individual e total das demais cadeias [nao verificado].
+- A lista de chamados vivos é relida para cada pergunta, inclusive perguntas da mesma disputa. Entre perguntas podem ocorrer costura, materialização, fechamento e reemissão (`reconciliador.py:2085–2137,1174–1237`). A releitura do status sob trava também protege a costura concorrente (`app/chamados/services/fio.py:1023–1053,1174–1183`). Identidades concretas repetidas em x_1 [nao verificado].
+- A menor fatia é carregar uma vez por derivação os destinos ocupados por perguntas do mesmo motivo e `materializada_em IS NULL`, mantendo a elegibilidade por categoria e a consulta ao dia na ordem atual (`disputa_emissao.py:208–238`). Economia estimada de pelo menos 7.041 consultas nessa cadeia, calculada por 7.851 − 810. Economia aferida e equivalência sob escritas concorrentes [nao verificado].
+
+## 20/12 07:54 · sessao 2571f5e6093c · - · - · origem=Ronald (tmux)
+
+**RED de volume:** adaptar a fixture de `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:47–56`, criando oito chamados elegíveis, em datas distintas, com um único destino correto. Exigir uma consulta à guarda de ocupação e o mesmo `(pk, data)`. Hoje são oito consultas pela execução de `exists()` dentro do laço. `app/chamados/services/disputa_emissao.py:206–239`. Execução [nao verificado].
+
+**Paridade e mutantes individuais:**
+
+- Retirar filtro por destino ou restringir à disputa atual: pergunta pendurada por outra disputa deve continuar bloqueando. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:97–104,122–130`.
+- Retirar filtro por motivo: motivo irmão deve passar. Dois motivos pendurados devem bloquear individualmente, deixando um terceiro livre. `app/chamados/services/disputa_emissao.py:218–233`.
+- Retirar filtro por materialização: pergunta carimbada deve liberar o destino. `app/chamados/tests/test_selo_mapa_motivos_do_dia.py:132–143`.
+- Retirar filtro de categoria, colaborador ou status: respectivos candidatos indevidos devem continuar excluídos. `app/chamados/services/disputa_emissao.py:202–217`.
+- Inverter prioridade das datas ou aceitar divergência: testes existentes em `app/chamados/tests/test_selo_derivacao_pela_data_da_pergunta.py:80–108` e `app/chamados/tests/test_c5_fabrica.py:23–29`.
+- Exigir dia do chamado: candidato único sem dia continua aceito, retornando a data da pergunta ou `None` quando ambas faltam. `app/chamados/services/disputa_emissao.py:235–258`.
+- Escolher arbitrariamente entre dois candidatos: preservar recusa sem desempate e seleção pelo turno verdadeiro. `app/chamados/tests/test_selo_desempate_destino.py:86–127`.
+- Antecipar juiz do dia: testar que candidatos incompatíveis ou ocupados jamais chegam a `dia_do_fato`, inclusive quando a avaliação levantaria exceção. `app/chamados/services/disputa_emissao.py:216–235`.
+
+Manter a guarda por carimbo cru dentro da função conserva a exceção já cadastrada no teste de vitalidade. `app/chamados/tests/test_contract_leitores_vitalidade.py:115`.
 
 ## 20/12 07:52 · sessao 2dc43f3aa00b · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
 
@@ -1298,242 +1322,4 @@ A medida HJ-058 depende do armazenamento verdadeiro montado somente para leitura
 
 CLOCK exige SOMBRA com conexão somente leitura, chamadas `julgar_celula(apply_=False)` e demais leitores reais, sem executar as portas gravadoras. A prova de dinheiro exportado incorretamente permanece [nao verificado].
 
-## 20/12 07:23 · sessao a70dee1bc50c · PISTA-PESO · verificador · origem=Code
-
-RESUMO: verde | proximo: gravar conferencia e liberar c11 pelos portoes vigentes | onde: app/docs/PROMPTS.md:4079
-
-**A. Cumprido.** Retira V1 e V2 integralmente, conserva os laudos como subsidio, reserva a ordenacao ao contrato da PISTA-PESO, preserva a precedencia e determina zero construcao por este aval. O alivio segue pela SEM-TRANSBORDO-VM, ainda esperando a cura do selo. (PROMPTS.md:4079, RELATO.md:17,819,828, BACKLOG.md:2923, x_2_registros.md:21)
-
-**B. Fatos.**
-
-- As duas devolucoes vermelhas e as cinco divergencias da V2 conferem. A repeticao de classe justifica encerrar a tentativa. (RELATO.md:17,783,787)
-- O laudo V2 escreve PISTA-42 onde a precedencia vigente nomeia PISTA-PESO. Erro nominal sem efeito na decisao de retirada. (x_2_registros.md:118, CORTES.md:830)
-- As omissoes sao pertinentes. ESMERIL-ANDA segura o pouso e ESMERIL-VOLTA-SOZINHA-V2 rege a bateria de host da VM. (CORTES.md:738,862) [nao verificado]
-- Buscas realizadas, leitura exclusiva do resumo, versao 11.1 e autorizacao das 23:41 [nao verificado].
-
-**C.** Nenhuma ordem retirada permanece operante nos registros fornecidos. A frase residual sobre V3 na linha do topo esta subordinada ao estado RESPONDIDA. As raias preservam a ordem vigente. (RELATO.md:17,779,782,819, BACKLOG.md:8-9,2024). Servidores em producao [nao verificado].
-
-**D.** O brief c11 limita-se ao fechamento das falhas anteriores ao lancamento, liberacao do peso e seguranca da identidade na reversao, com RED e mutantes. Nenhuma ordenacao por classes ou promocao de fila. Cabe no escopo original. (x_2_registros.md:220-224, CORTES.md:801). Os escritores da candidata c11 [nao verificado].
-
-**E.** Nenhuma oposicao ao aval ou ao escopo da c11. A abertura exige o recibo verde pelo escritor existente. Se o verificador anterior tambem bloqueou, aplica-se a comparacao por classe antes da construcao. Essa comparacao [nao verificado]. (bin/disjuntor.py:3395-3397,3575-3584, CORTES.md:856-857, CLAUDE.md:22-25, app/docs/LEIS.md:62, .claude/skills/fila-e-dossie/SKILL.md:34)
-
-perguntas de lei: 0
-
-## 20/12 07:18 · sessao 58cbd022ffcb · PISTA-PESO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 8 | proximo: fechar a classificacao pre-lancamento e proteger os recibos na volta | onde: bin/pista_roda.sh:83
-
-## BLOQUEIO — 2
-
-### B1. Falha comprovadamente anterior ao lançamento ainda pode prender a reserva
-
-A c7 corrigiu os dois caminhos específicos identificados na c6, mas deixou uma classe de falhas escapar do tratamento de infraestrutura. `bin/pista_roda.sh:75-90,142-154`.
-
-Intercalamento pela porta real, com dublê:
-
-1. `pede` aceita o pedido e o executor reserva o peso.
-2. O primeiro SSH de `prepara()` devolve bytes inválidos para a codificação usada por `check_output(text=True)`.
-3. A decodificação levanta `UnicodeDecodeError`, subclasse de `ValueError`.
-4. O tratamento de `suite()` deixa essa exceção escapar. [nao verificado]
-5. O tratamento externo grava reserva inconclusiva, sem publicar rc, embora sequer tenha tentado criar o worktree. `bin/pista_roda.sh:31-58,75-84,142-154`.
-
-A mesma classe de falha na consulta de `nproc` após o aceite pode abandonar a cabeça da fila antes da admissão. `bin/pista.sh:85-93`, `bin/pista_roda.sh:127-140`.
-
-**Correção mínima:** tratar a falha de decodificação no próprio trecho anterior ao lançamento e na consulta de capacidade, permitindo concluir rc 71. A execução desse RED está [nao verificado].
-
-### B2. A volta pode devolver um recibo anterior como resultado de um pedido novo
-
-O servidor novo antecipa segundos para produzir IDs exclusivos. O predecessor restaurado calcula novamente o ID pelo relógio e usa `mkdir -p`, mesmo quando a pasta já existe. `bin/pista.sh:151-159`, `x_5_servidor_atual.sh:24-27`.
-
-O próprio caso16 permite construir o intercalamento:
-
-1. Concluir o pedido `novo`.
-2. Executar `--volta` e restaurar o predecessor.
-3. Fazer o relógio do dublê coincidir com o segundo do ID `novo`.
-4. Pedir novamente o mesmo SHA.
-
-O predecessor devolve o ID existente. Seu executor trunca `roda.out`, substitui `pid` e encontra o rc anterior. `espera` devolve imediatamente o recibo antigo. `bin/tests/test_pista_admissao.sh:739-756`, `x_6_roda_atual.sh:6-9,24-25`, `x_5_servidor_atual.sh:28-33`.
-
-Com o mesmo SHA, ID e provas válidas, o consumidor pode aceitar aquele verde como resultado do pedido novo. `bin/suite.sh:670-678,792-797`.
-
-**Correção mínima:** estabelecer na volta uma proteção efetiva contra reutilização dos IDs restaurados antes de reabrir a entrada. A simples conferência do inventário é insuficiente. Acrescentar ao caso16 um pedido após a restauração, com colisão deliberada. Execução e ocorrência real [nao verificado].
-
-## 1. Os seis bloqueios da c6
-
-| Bloqueio de x_7 | Julgamento |
-|---|---|
-| B1 — diagnóstico quebra o parser | **Fechado.** O diagnóstico passou para a porta específica. O caso17 executa a função real do cliente. `bin/pista.sh:188-213`, `bin/tests/test_pista_admissao.sh:759-784`. |
-| B2 — falha anterior ao lançamento prende peso | **Aberto residualmente.** Fetch recusado e abertura do log foram corrigidos. Persiste o caminho do B1 deste laudo. `bin/pista_roda.sh:75-90,142-154`. |
-| B3 — resposta conserva a exclusão | **Fechado.** As seis portas emitem suas respostas depois de soltar a trava. `bin/pista.sh:173,210-250,265-273,314`. |
-| B4 — SHA7 e histórico legado | **Fechado conforme a decisão D4.** SHA7 aceito, ID novo compatível e histórico consultável pelo ID original. `bin/pista.sh:77-82,131-159,206-209`. |
-| B5 — barreira de instalação | **Fechado no escopo do brief c7.** O fechamento da geração nova está implementado e o caso21 exercita o produtor suspenso. A contenção antiga ficou expressamente com o operador. A integridade da volta ainda tem o B2 deste laudo. `bin/pista.sh:146-148,275-302`, `bin/tests/test_pista_admissao.sh:899-934`. |
-| B6 — selo verde sem caso | **Fechado.** Nomes desconhecidos e argumento vazio são recusados. Sem argumentos, executa os 22 casos. `bin/tests/test_pista_admissao.sh:937-958`. |
-
-**Regressão específica da c7 sobre a c6:** `estado argumento` antes era tolerado e agora devolve 64. Há referência a essa forma no selo do disjuntor, mas seu uso como consumidor efetivo da pista está [nao verificado]. A mudança cabe na fila de compatibilidade. `bin/pista.sh:317-320`, `bin/tests/test_agente_no_modelo.sh:323`.
-
-## 2. Decisões D1 a D6
-
-| Decisão | Julgamento | Evidência |
-|---|---|---|
-| D1 | **Cumprida** | `bin/pista.sh:188-213`, `bin/tests/test_pista_admissao.sh:759-784`. |
-| D2 | **Parcial** | Os caminhos exigidos pelo caso18 estão corrigidos. Permanece B1 deste laudo. `bin/pista_roda.sh:75-90,142-154`. |
-| D3 | **Cumprida** | Emissão fora da exclusão e caso19 cobrindo as seis portas. `bin/pista.sh:173-273,309-314`, `bin/tests/test_pista_admissao.sh:810-875`. |
-| D4 | **Cumprida** | Aceitação SHA7, seleção dos oito considerando legados e consulta histórica. `bin/pista.sh:77-82,131-159,206-209`. |
-| D5 | **Cumprida na exigência literal do brief** | Marcador, recusa na publicação, migração e volta fechadas. Segurança integral da volta depende da correção adicional B2. `bin/pista.sh:146-148,275-302`, `bin/tests/test_pista_admissao.sh:899-934`. |
-| D6 | **Cumprida** | `bin/tests/test_pista_admissao.sh:937-958`. |
-
-### Consequências para os consumidores
-
-- O zero acrescentado ao SHA7 integra apenas o ID. O SHA original segue para o Git, ambiente e recibo. O cliente ordinário trabalha com SHA completo e exige correspondência com seus oito primeiros caracteres. `bin/pista.sh:153-168`, `bin/pista_roda.sh:54-58,94-98,117`, `bin/suite.sh:665-672`.
-- O certificador exige SHA40. O leitor de impacto aceita o ID como identificador opaco. `bin/pista_certifica.sh:30-31,61-63`, `bin/suite_impacto_estado.py:47-58`.
-- Com um legado entre os oito terminados, aparecem sete linhas compatíveis. O cliente usa até cinco IDs recentes, portanto um único legado nessa situação conserva a quantidade necessária. Com vários legados, pode perder amostras suficientes e recusar uma pista ocupada por falta de medida. `bin/pista.sh:206-209`, `bin/suite.sh:518-539`.
-
-O censo externo x_a não foi incluído no dado recebido. Eventuais consumidores que extraem o SHA diretamente do ID estão [nao verificado].
-
-### Mecanismos que podem sair
-
-O subprocesso `date` pode ser substituído pelo relógio Python, que já existe no servidor. Também é possível simplificar o cálculo de `.ordem`, preservando a ordem monotônica entre publicações. `bin/pista.sh:40-41,151-161`.
-
-O marcador `.fechada`, a identidade do dono e a publicação indivisível têm função concreta no contrato reduzido. `bin/pista.sh:57-65,146-173,279-302`.
-
-## 3. Reserva e FIFO
-
-**Capacidade constante, geração nova isolada:** a soma dos pesos reservados respeita o limite. Conferência da cabeça, soma e gravação de `inicio` acontecem sob a mesma trava. `bin/pista.sh:73-74,99-102,177-185`, `bin/pista_roda.sh:127-139`.
-
-A FIFO segue a ordem de publicação, inclusive na virada do ano. Uma chegada anterior pela rede pode publicar depois de outra. `bin/pista.sh:146-185`.
-
-Existem situações de parada indefinida:
-
-| Situação | Efeito |
-|---|---|
-| Dono morto na cabeça da fila | Nenhum pedido posterior ultrapassa. `bin/pista.sh:177-181`. |
-| Dono morto em voo | O peso continua contado. `bin/pista.sh:73-74,99-102`. |
-| Docker inconclusivo | Reserva retida. `bin/pista_roda.sh:101-105,149-154`. |
-| Limpeza ou prune recusados | Reserva retida. `bin/pista_roda.sh:65-72,142-154`. |
-| Comando externo indefinidamente bloqueado | Executor pode permanecer vivo sem progresso. `bin/pista_roda.sh:31-58,100-103`. |
-
-O operador descobre abandonos mediante `estado --diagnostico`. O estado ordinário fica limpo para o cliente. `espera` permanece esperando e inexiste aviso automático nesses caminhos. `bin/pista.sh:188-233`.
-
-A recuperação administrativa foi mantida no saldo autorizado. Sua execução nas pistas está [nao verificado]. `app/docs/BACKLOG.md:2919`.
-
-Se os núcleos diminuírem durante uma execução, o peso anteriormente reservado pode superar a capacidade nova. A próxima admissão consulta novamente a capacidade. `bin/pista_roda.sh:131-139`.
-
-## 4. Exclusão e prazo
-
-Docker, Git e limpeza de worktree estão fora de `.admissao`. A preparação e o prune usam `.prepara`. O kill também acontece depois da liberação da exclusão. `bin/pista_roda.sh:35-118,142-148`, `bin/pista.sh:253-273`.
-
-Permanecem operações de filesystem, arquivamento e publicação de diretório temporário sob admissão. `bin/pista.sh:113-128,161-173`.
-
-**O prazo do cliente ainda não está garantido:**
-
-- Cada executor pendente consulta `nproc` sob exclusão, mesmo fora da cabeça da fila, com timeout individual de dois segundos. Diversas consultas lentas consecutivas podem consumir o prazo do cliente. `bin/pista_roda.sh:127-140`, `bin/pista.sh:85-93`.
-- `pede` chama `date` sem timeout sob a exclusão. `bin/pista.sh:146-159`.
-- `ping` e `estado` percorrem os diretórios correntes. O histórico arquivado sai dessa varredura, mas os abandonados permanecem nela. `bin/pista.sh:69-74,188-205,309-313`.
-
-Os prazos do cliente são 30 segundos para ping e estado e 60 para pedido. Os casos13, 14 e 19 exercitam respectivamente Docker lento, retenção de 5.566 recibos sintéticos e saída bloqueada com 300 abandonados. Latência efetiva nas pistas sob carga [nao verificado]. `bin/suite.sh:429,501-505`, `bin/tests/test_pista_admissao.sh:463-518,810-875`.
-
-## 5. Vereditos recebidos hoje
-
-| Resultado | Interpretação |
-|---|---|
-| Verde com provas completas | Aceitável pelo cliente e, no pouso, pelo certificador. `bin/suite.sh:783-797`. |
-| Vermelho comprovado | Retorna 1. `bin/suite.sh:799-802`. |
-| Cancelado com rc 130 e texto `cancelado` | O cliente acaba classificando como infraestrutura 71 pela ausência do recibo completo. `bin/pista_roda.sh:115-116`, `bin/suite.sh:725-748,410`. |
-| Infraestrutura conhecida, rc 71 | Encerra a coleta como infraestrutura. `bin/suite.sh:732-748`. |
-| Reserva inconclusiva | Continua esperando. `bin/pista.sh:216-233`. |
-
-Um término espontâneo 137, sem OOM, pode virar 130 se o marcador de cancelamento for gravado depois da saída do container e antes da classificação. O kill confirmado sequer é condição dessa classificação. Trata-se do saldo do pouso próprio do cancela. `bin/pista.sh:260-273`, `bin/pista_roda.sh:103-116`.
-
-Existe ainda a classificação do cliente de rc 3 e 75 como 1, além do caminho de vermelho de pouso baseado em `FAILED`, `Ran` e SHA. São comportamentos do cliente atual. `bin/suite.sh:799-809`.
-
-O certificador exige identidade, SHA, rc zero, OOM zero e provas da inteira. A reutilização de recibo descrita no B2 é a exceção relevante para a integridade dessa identidade. `bin/pista_certifica.sh:48-111`.
-
-## 6. Comparação com o par atual
-
-| Aspecto | Resultado |
-|---|---|
-| CPU e memória | Mantidos `--cpus par` e `--memory 6g`. `x_6_roda_atual.sh:58`, `bin/pista_roda.sh:92-93`. |
-| Rede e credenciais | Mantidos `pista_net` e `env_pista` no host. `x_6_roda_atual.sh:58-59`, `bin/pista_roda.sh:93-94`. |
-| Variáveis | Mantidas `REGUA_DB`, `PYTHONDONTWRITEBYTECODE` e as cinco `HASNER_*`. `x_6_roda_atual.sh:59-60`, `bin/pista_roda.sh:94-96`. |
-| Montagens | Mantidas app e staticfiles somente leitura. `x_6_roda_atual.sh:61`, `bin/pista_roda.sh:97`. |
-| Shm e ulimits | Ambos usam os padrões do Docker. `x_6_roda_atual.sh:58-63`, `bin/pista_roda.sh:92-99`. |
-| Imagem | A execução nova usa o ID da imagem previamente conferida. `bin/pista_roda.sh:39-53,98`. |
-| Vagas | Saem `PISTA_VAGAS`, `.trava.N` e `vaga`, substituídos pela reserva ponderada. `x_6_roda_atual.sh:25-35`, `bin/pista.sh:177-185`. |
-| Destacamento | `setsid nohup` passa a `start_new_session=True`. Desaparece a imunidade explícita a SIGHUP. `x_5_servidor_atual.sh:26`, `bin/pista.sh:166-168`. |
-| Identidade | `pid` passa a `dono`, contendo PID, boot e instante de nascimento. `x_6_roda_atual.sh:9`, `bin/pista.sh:57-65`. |
-| Log | Captura direta preservada. A pesquisa dos sessenta erros percorre o arquivo inteiro. `x_5_servidor_atual.sh:45-46`, `bin/pista.sh:236-250`. |
-| Mensagens | Desaparece a linha de digests local/VM. Falhas de preparação 70, 72, 73, 74 e 75 podem passar a 71. `x_6_roda_atual.sh:38-56`, `bin/pista_roda.sh:35-90`. |
-| Ping | Prefixo preservado, pesos acrescentados e data final repetida. `bin/pista.sh:309-314`. |
-| ID | Colisões evitadas nas duas raízes, segundos incrementados e SHA7 preenchido com zero. `bin/pista.sh:151-159`. |
-| Cancela | Fila termina em 130 sob exclusão. Em voo, a reserva é conservada até conclusão pelo executor. `bin/pista.sh:253-273`. |
-
-O paralelo padrão oito permanece, inclusive quando o cliente omite o argumento. `bin/pista.sh:135-140`, `bin/suite.sh:665`.
-
-## 7. Instalação, arquivo e volta
-
-O marcador é suficiente para os produtores da geração nova enquanto a entrada permanece fechada. O caso21 prova a recusa antes da publicação na migração e na volta. `bin/pista.sh:146-148`, `bin/tests/test_pista_admissao.sh:899-934`.
-
-Para a geração antiga, o caso16 injeta uma trava herdável no produtor selecionado. Isso prova a propriedade da trava simulada, inclusive através de `setsid`, e a necessidade de uma barreira anterior à publicação. `bin/tests/test_pista_admissao.sh:700-729`.
-
-A pausa do ACORDA cobre sua geração e sua porta de lançamento. Chamadas diretas, canais SSH e processos locais exigem a conferência administrativa prevista na entrega. `bin/pausar.sh:34-42,74-91`, `bin/acorda.py:218-245`, `bin/suite.sh:417-429`.
-
-A abrangência efetiva do recusador e a enumeração integral dos produtores antigos estão [nao verificado].
-
-O arquivamento e `--volta` conferem colisões antes de renomear diretórios. `espera` e `log` mantêm o descritor aberto durante uma movimentação concorrente. Uma interrupção pode dividir o histórico entre as duas raízes, permitindo retomar a operação fechada. `bin/pista.sh:113-128,216-250,293-302`.
-
-O risco de reutilização posterior pelo predecessor é o B2 deste laudo.
-
-## 8. Selo e mutantes
-
-Há cobertura estrutural dos 16 casos anteriores:
-
-| Propriedade | Caso atual |
-|---|---|
-| Peso, concorrência, FIFO, capacidade variável e falha normal de nproc | 01–05. `bin/tests/test_pista_admissao.sh:280-354`. |
-| ID exclusivo, dono suspenso, PID reciclado, morto e cancelamento | 06–09. `bin/tests/test_pista_admissao.sh:357-421`. |
-| Falha anterior ao run, run inconclusivo, recibo, log e prune | 10–12 e 18. `bin/tests/test_pista_admissao.sh:424-460,786-807`. |
-| Consultas perante Docker lento e histórico extenso | 13–14 e 19. `bin/tests/test_pista_admissao.sh:463-518,810-875`. |
-| Arquivamento concorrente, legado, instalação e volta | 15–16, 20–21. `bin/tests/test_pista_admissao.sh:520-554,690-756,877-934`. |
-
-O mecanismo antigo de `create/start` saiu do escopo. A propriedade remanescente de conservar peso diante de um lançamento inconclusivo segue exercitada pelo caso10. `bin/pista_roda.sh:100-105`, `bin/tests/test_pista_admissao.sh:424-434`, `app/docs/BACKLOG.md:2919`.
-
-**Lacunas:**
-
-- O caso20 chama o parser real, mas permanece no ramo de vaga imediata. A estimativa baseada nos recibos terminados fica sem exercício nesse caso. `bin/tests/test_pista_admissao.sh:759-769,877-896`, `bin/suite.sh:514-539`.
-- O caso16 consulta recibos depois da volta, mas deixa de pedir um novo job sob o predecessor restaurado. `bin/tests/test_pista_admissao.sh:751-756`.
-- O selo básico de verde/vermelho deixa de exercitar o certificador real e OOM verdadeiro. `bin/tests/test_pista_admissao.sh:437-449`.
-- Os tetos de 15 segundos podem causar oscilação por carga. No caso19, a leitura integral do pipe acontece antes do `wait(timeout=15)`, podendo também esperar indefinidamente. `bin/tests/test_pista_admissao.sh:120-124,841-843`.
-- `mata()` usa pidfd e confere boot e nascimento. `encerra()` usa somente a coincidência do HOME temporário para determinar pertencimento. Um processo alheio que compartilhasse esse HOME seria atingido. Ocorrência [nao verificado]. `bin/tests/test_pista_admissao.sh:245-277`.
-
-A c10 contém a guarda `${W:?}` na fixture do predecessor, conforme solicitado. `bin/tests/test_pista_admissao.sh:667`. A execução do selo de guarda está [nao verificado].
-
-O anexo x_b está ausente. Assim, os mutantes específicos que deixaram de aplicar, seus resultados e a razão efetiva de cada RED estão [nao verificado].
-
-## 9. SSH, HOME e versões
-
-A entrada continua interpretando `SSH_ORIGINAL_COMMAND`, aceita as chamadas remotas da gramática e distingue os verbos administrativos locais. `bin/pista.sh:275-325`.
-
-O cabeçalho aceita execução pelo shell e carregamento Python. O executor carrega obrigatoriamente o servidor instalado em `$HOME/pista/pista.sh`, exigindo instalação coerente do par. `bin/pista.sh:1-6,20`, `bin/pista_roda.sh:1-6,17-23`.
-
-O produto requer pelo menos Python 3.7, incluindo `time.time_ns()` e `subprocess` com `text=True`. O selo requer adicionalmente Python 3.9 e suporte do kernel a pidfd. `bin/pista.sh:86,160`, `bin/tests/test_pista_admissao.sh:247-254`.
-
-O comando forçado, HOME efetivo, versões de Bash e Python e kernel disponíveis nas duas pistas estão [nao verificado].
-
-## FILA — 8
-
-| Item | Correção mínima |
-|---|---|
-| F1. Cancelamento e classificação causal | Confirmar interrupção antes de atribuir 130, incluindo cancelamento entre preparação e run. Pouso próprio. `bin/pista.sh:260-273`, `bin/pista_roda.sh:79-116`. |
-| F2. Cliente e painéis | Estimativa ponderada, amostras legadas, classificação de cancelamento e pista sem resposta. Pouso B e saldo dos painéis. `bin/suite.sh:501-547,725-748`, `x_4_avais.txt:1`. |
-| F3. Reserva inconclusiva | Preservar a prova de término antes de eventual falha no `docker rm` e indicar executor vivo sem progresso. `bin/pista_roda.sh:103-118,142-154`. |
-| F4. Prazo da admissão | Remover subprocesso `date` e consultas de capacidade desnecessárias dos pedidos fora da cabeça, preservando o tratamento de peso impossível. `bin/pista.sh:151-159`, `bin/pista_roda.sh:127-140`. |
-| F5. Custo do log | Encerrar a busca após sessenta erros e evitar carregar todo `roda.out` para devolver cinco linhas. `bin/pista.sh:233,242-250`. |
-| F6. Precisão do selo | Exercitar estimativa ocupada, OOM, certificador e distinguir timeout de falha da propriedade. `bin/tests/test_pista_admissao.sh:120-124,437-449,759-769,841-843`. |
-| F7. Isolamento do selo | Restringir a limpeza a processos comprovadamente pertencentes à execução. `bin/tests/test_pista_admissao.sh:258-277`. |
-| F8. Compatibilidade restante | Conferir nomes históricos fora da expressão de ID, tolerância anterior de `estado` e comportamento perante SIGHUP. `bin/pista.sh:69,317-320,166-168`, `x_5_servidor_atual.sh:26,34-40`. |
-
-**Veredito:** a admissão ponderada central está correta sob capacidade constante e geração isolada. Restam dois bloqueios de conclusão e preservação dos recibos. `bin/pista.sh:177-185`, `bin/pista_roda.sh:75-90,142-154`, `x_5_servidor_atual.sh:24-33`.
-
-Identidade Git da cópia, execução independente dos selos e mutantes, instalação, volta real e medições de duas horas por pista [nao verificado]. A cópia não apresentava metadados Git acessíveis. A verificação foi exclusivamente por leitura.
-
-_5511 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5513 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
