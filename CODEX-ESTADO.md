@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 09:19** · publicado em **20/12/2026 09:20** (UTC-3)
+> Ultima resposta processada: **20/12/2026 09:22** · publicado em **20/12/2026 09:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 09:22 · sessao 9c61d2635595 · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes e suíte | onde: app/chamados/tests/test_saida_noturna_c45_sem_banco.py:520
+
+- **D1.** O teste usa `Context()` real, mantém a contagem esperada em `1` e exige `reabrir_tem_pendentes=False`. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:520`
+- **Conta c55.** Âncora e irmã possuem texto e instante de resposta. Das duas perguntas, zero estão pendentes a cobrar, em ambas as condições de entrega. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:400,486` e `app/chamados/services/acoes_disputa.py:116`.
+- **D2.** Removida exclusivamente a linha de `test_recobrar_questionario.py`. `app/core/tests/testes_sem_relogio.txt:127`
+- **D3.** O diff contém somente os dois arquivos autorizados.
+
+**Mutantes**
+
+- Apagar a publicação de `reabrir_tem_pendentes` deve causar `KeyError` na nova asserção. `app/chamados/templatetags/chamados_tags.py:277`. Execução [nao verificado].
+- Repor a linha removida faz o cálculo estático de `curados` retornar `test_recobrar_questionario.py`. Verificado em memória. `app/core/tests/test_selo_teste_sem_relogio.py:73`
+
+**Prova local**
+
+- `ast.parse` e `git diff --check` passaram.
+- Conferência estática do selo retornou zero divergências. `app/core/tests/test_selo_teste_sem_relogio.py:67`
+- Testes completos bloqueados pela ausência dos módulos Django. Resultado da suíte [nao verificado]. [nao verificado]
+- `find` confirmou ausência de `__pycache__` e `.pyc` em `app/`.
 
 ## 20/12 09:19 · sessao 413c2fee07cb · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
 
@@ -1778,55 +1799,4 @@ O arquivo da catraca foi preservado conforme D8. `app/core/tests/test_medida_tur
 
 A certificação cabe ao Code e ao opus verificador.
 
-## 20/12 08:14 · sessao ba945ec42e6e · REABRIR-QUESTIONARIO-DESTRUTIVO · sonda · origem=Code
-
-RESUMO: achado | proximo: registrar B2=0 e B3=45 sem inferir efeitos da reabertura | onde: mede.py:19-28
-
-## 1. Identificação da execução
-
-- Script informado: `mede.py`, hash `e24a21b937c44c42`, cpuset 4-7, banco `saas_hasner`, acesso de leitor. [nao verificado]
-- O script declara transação `REPEATABLE READ, READ ONLY` e timeout de 20 segundos por instrução. `mede.py:6-8` (anexo).
-
-Os números abaixo são transcritos da saída fornecida.
-
-## 2. Leitura da saída
-
-### `agora 2026-12-20 08:12:49.465399-03:00`
-
-- **Mede:** horário local impresso antes da abertura da transação. `mede.py:5-6`.
-- **Limite:** o instante impresso não é passado como parâmetro aos juízes. `mede.py:14,22,25`.
-
-### `perguntas em disputa aberta 38665 disputas 521`
-
-- **Mede:** 38.665 perguntas distribuídas em 521 disputas distintas com `fechada_em` nulo. `mede.py:10-18`.
-- **Limite:** ficam fora as disputas fechadas e as disputas sem perguntas. Não há filtro por vitalidade, resposta ou validação nessa contagem. `mede.py:10-18`.
-
-### `B2 ato diferente da coluna 0 colabs 0`
-
-- **Mede:** zero perguntas com divergência no resultado booleano de `pergunta_respondida` entre leitura composta e coluna, envolvendo zero colaboradores distintos. `mede.py:14-19`.
-- Respondida exige instante preenchido e texto não vazio após `strip()`. `app/chamados/juizes.py:1727-1729,1745-1754`.
-- **Limite:** a comparação não verifica igualdade dos instantes, validação ou materialização. A leitura composta utiliza o texto da própria coluna e admite atos sintetizados a partir da projeção. Portanto, o zero também admite ausência de linhas reais correspondentes. `app/chamados/models.py:4988-4998,5038-5055,5156-5163`.
-
-### `disputas com pendente viva e resposta 311`
-
-- **Mede:** 311 disputas contendo simultaneamente pelo menos uma pergunta não respondida pela leitura composta e viva pelo juiz, e pelo menos uma pergunta respondida. `mede.py:14,21-23,27`.
-- **Limite:** não conta quantas perguntas pendentes ou respondidas existem nessas disputas, nem exige validação ou materialização da irmã respondida. `mede.py:22-23`.
-
-### `B3 validada sem materializacao com irma pendente viva 45 disputas 18 colabs 18`
-
-- **Mede:** 45 perguntas respondidas e validadas pela leitura composta, com `materializada_em` nulo, em 18 disputas de 18 colaboradores distintos, contendo cada disputa pelo menos uma irmã pendente viva. `mede.py:21-28`.
-- A condição `pergunta_sem_lastro_ou_viva(p)` já é satisfeita pela ausência de `materializada_em`. `app/chamados/juizes.py:1694-1698`.
-- A vitalidade exigida pertence à irmã pendente. O juiz considera morta a própria pergunta validada. `mede.py:22-25` e `app/chamados/juizes.py:1599-1602`.
-- **Limite:** ausência de carimbo não comprova ausência de fato materializado. A contagem também não examina quais atos uma reabertura produziria. `mede.py:25-28`.
-
-### `FIM`
-
-- **Mede:** chegada à impressão final, após a saída do bloco transacional, conforme a saída fornecida. `mede.py:6-29`.
-
-## 3. Resultado da sonda
-
-- **B2:** 0 perguntas, 0 colaboradores, pelo booleano medido. `mede.py:14-19`.
-- **B3:** 45 perguntas, 18 disputas, 18 colaboradores, pelo predicado medido. `mede.py:21-28`.
-- Efeito destrutivo efetivo de uma reabertura, perda de respostas ou alteração de validações: [nao verificado].
-
-_5541 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5542 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
