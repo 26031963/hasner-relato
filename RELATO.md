@@ -1,6 +1,6 @@
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por brief corrigido (03:02) -- a recusa era de forma (texto depois do 0 em perguntas de lei); leitores e escritores em logs/VINCULO-DE-HOJE-FORA-DO-CENSO/construtor_pr2/brief.md
 
-AVISO: CLEAR devido desde 04:19
+AVISO: CLEAR devido desde 04:43
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (04:17) -- (20/12 04:16) era o AVISO de clear devido; fila retomada pelo HANDOFF-SESSAO.md
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (03:16) -- (20/12 03:15) PRONTO PARA CLEAR; marco: comboio cb2 no ar (f14753762, 03:14); jobs vivos todos destacados, com rc em arquivo. Proximo: (1) ROTULO-APLICADA construtor_ap3 pronto = commit, recorte M1 a M11, volta e verif_ap3; (2) VINCULO verif_pr2 verde = inteira, opus final e pouso; (3) inteira_cb3 verde = pouso da rc3, mao dupla; (4) inteira_a10b verde = opus final com digest novo; (5) sondas_run da SOBRAS e sonda_run da RAIZ = decidir pela ENTRADA-DE-OBRA; (6) vaga 2 de construtor livre
 PAREI: censo-FOLGA-TRABALHADA-RESOLVE | RESPONDIDA por censo fechado (00:10) -- brief da ft5 aceito pelo portao e construtor entregue
@@ -1050,6 +1050,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 04:37 colhido O50-CELULA-APOS-DESLIGAMENTO construtor_c11/r.rc (04:35 rc=0) -- c11 reduzida commitada na copia (4b072719b); 2 bloqueios: ato que ja travou o dono sem a empresa cai ao criar celula pos-demissao, e 2 selos na forma antiga. Volta inteira da c11 lancada para ter a lista de vermelhos
 - 04:37 DECIDIDO (encaixe tecnico, PARADA 5), O50 bloqueio 1: o regenerador deixa o dia com batida propria para o gerador, que trava na ordem certa, e avisa em barrados; nada de tomar a empresa depois do dono | contestavel
 - 04:37 PUXADA O50-CELULA-APOS-DESLIGAMENTO -> vaga 2 (construtor c12)
+- 04:38 pistas cheias: 18 jobs na fila em cada uma (estimativa delas para a proxima vaga: 14306 s na pista, 18027 s na pista3). O recorte_k4 da COMPETENCIA ja foi superado pela m2 e segue na fila: foi lancado pela sessao anterior, esta nao o para; marcar superado quando o rc sair
+- 04:40 colhido AVISO-ABONO-EM-DIA-TRABALHADO verif_g2/r.rc (04:38 rc=0) -- bloqueia 2, os dois procedentes: o 3o atestado com batida perde a linha do alerta medico (views.py:2621); falha no meio do lote deixa a tela muda com parte aprovada. 4 itens de fila no BACKLOG AVISO-ABONO-FILA-DO-VERIF-G2; triagem em verif_g2/triagem.md
+- 04:40 AVISO-ABONO-EM-DIA-TRABALHADO: construtor g3 com brief pronto, esperando vaga de construtor (as 2 com COMPETENCIA m3 e O50 c12)
+- 04:44 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_m3/r.rc (04:40 rc=0) -- so dubles de 4 testes, nenhuma assercao nem codigo de producao; no container sem banco a m2 falha nos 4 modulos e a m3 passa (17, 41, 60 e 8 testes), logs/COMPETENCIA-PAGA-UM-JUIZ/volta_m3/harness_m2.txt e harness_m3.txt; ruff 0 em 45 arquivos. Volta inteira da m3 na fila; o verificador abre sozinho com ela e o recorte_m2 no esperado
 - 23:59 colhido O50-CELULA-APOS-DESLIGAMENTO dirigida_c4/r.rc (23:58 rc=1): volta superada (c4); 124 vermelhos em 24 modulos (trava da entrega ausente ou depois do dono, e nomes que faltam nos testes sem banco). As curas c5 a c7 mexeram nas causas, mas nenhuma volta provou esses modulos: a lista modulos_vermelhos_c4.txt entra no controle do recorte da c8.
 - 23:58 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr1/r.rc (23:57 rc=0): recorte unico de empresa, praca e busca na tela e no lote do painel situacional, diff lido inteiro; commit 4f4b788c7 na copia; recorte, volta e verificador no ar
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
