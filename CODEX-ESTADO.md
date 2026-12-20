@@ -1,7 +1,707 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 20:43** · publicado em **20/12/2026 20:44** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:47** · publicado em **20/12/2026 20:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:47 · sessao deb6d63de2a9 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: lacuna | chamadas=7 | proximo: medir os 31 dias na sombra e consolidar | onde: app/docs/RELATO.md:805, x_4_total.txt:271
+
+## 1. Causa dos 31 dias pendentes
+
+A perda da captura está localizada em `x_1_mede.py:238-304`. Existem três possibilidades:
+
+- Exceção durante a preparação dos insumos ou execução do consumidor.
+- Exceção durante a resposta real ou a contraprova de `do_dia`.
+- Dia ausente do universo efetivamente visitado pelo consumidor, formado pelos minutos do núcleo e pelos dias bloqueados admitidos na janela.
+
+As duas primeiras possibilidades podem provocar `respostas.clear()`. A terceira deixa `respostas.get(d)` vazio. Os anexos apresentam o mesmo resultado final para ambas as situações. `x_1_mede.py:257-304`, `app/ponto/calculador/alimentacao.py:518-556`
+
+### Diagnóstico individual
+
+| Competência | Colab ID | Data | Causa concreta | Evidência |
+|---|---:|---|---|---|
+| 10 | 277 | 2026-10-02 | [nao verificado] | x_4_total.txt:4-8 |
+| 10 | 277 | 2026-10-18 | [nao verificado] | x_4_total.txt:9-13 |
+| 10 | 384 | 2026-09-26 | [nao verificado] | x_4_total.txt:14-18 |
+| 10 | 439 | 2026-10-10 | [nao verificado] | x_4_total.txt:19-23 |
+| 10 | 516 | 2026-09-22 | [nao verificado] | x_4_total.txt:24-28 |
+| 10 | 820 | 2026-10-05 | [nao verificado] | x_4_total.txt:29-33 |
+| 10 | 879 | 2026-10-16 | [nao verificado] | x_4_total.txt:34-38 |
+| 10 | 922 | 2026-09-26 | [nao verificado] | x_4_total.txt:39-43 |
+| 10 | 932 | 2026-10-07 | [nao verificado] | x_4_total.txt:44-48 |
+| 10 | 932 | 2026-10-09 | [nao verificado] | x_4_total.txt:49-53 |
+| 10 | 932 | 2026-10-15 | [nao verificado] | x_4_total.txt:54-58 |
+| 10 | 932 | 2026-10-17 | [nao verificado] | x_4_total.txt:59-63 |
+| 10 | 932 | 2026-10-19 | [nao verificado] | x_4_total.txt:64-68 |
+| 10 | 944 | 2026-10-11 | [nao verificado] | x_4_total.txt:69-73 |
+| 10 | 949 | 2026-10-16 | [nao verificado] | x_4_total.txt:74-78 |
+| 10 | 962 | 2026-10-11 | [nao verificado] | x_4_total.txt:79-83 |
+| 11 | 81 | 2026-11-11 | [nao verificado] | x_4_total.txt:84-88 |
+| 11 | 130 | 2026-10-29 | [nao verificado] | x_4_total.txt:89-93 |
+| 11 | 220 | 2026-11-10 | [nao verificado] | x_4_total.txt:104-108 |
+| 11 | 250 | 2026-11-06 | [nao verificado] | x_4_total.txt:109-113 |
+| 11 | 515 | 2026-10-27 | [nao verificado] | x_4_total.txt:114-118 |
+| 11 | 788 | 2026-11-02 | [nao verificado] | x_4_total.txt:119-123 |
+| 11 | 820 | 2026-10-28 | [nao verificado] | x_4_total.txt:124-128 |
+| 11 | 820 | 2026-11-03 | [nao verificado] | x_4_total.txt:129-133 |
+| 11 | 1011 | 2026-11-03 | [nao verificado] | x_4_total.txt:144-148 |
+| 12 | 250 | 2026-12-18 | [nao verificado] | x_4_total.txt:149-153 |
+| 12 | 282 | 2026-12-08 | [nao verificado] | x_4_total.txt:154-158 |
+| 12 | 865 | 2026-12-13 | [nao verificado] | x_4_total.txt:179-183 |
+| 12 | 1052 | 2026-12-12 | [nao verificado] | x_4_total.txt:199-203 |
+| 12 | 1102 | 2026-12-18 | [nao verificado] | x_4_total.txt:209-213 |
+| 12 | 1105 | 2026-12-18 | [nao verificado] | x_4_total.txt:214-218 |
+
+O x_3 conserva os resultados nulos, inclusive em lotes com estado `completo`. O x_6 contém somente os caminhos das quatro chamadas posteriores. Tipo, mensagem e sequência das exceções originais permanecem [nao verificado]. `x_3_lotes_i3.txt:1-41`, `x_6_chamadas.txt:1-8`
+
+**Resultado: 0/31 causas individuais comprovadas.** O atendimento ao limite de dez colaboradores continua [nao verificado]. `CLAUDE.md:233-238`, `x_4_total.txt:271`
+
+## 2. Script completo substituto de `mede.py`
+
+Há um detalhe importante na captura. O consumidor pode falhar enquanto monta os argumentos, antes de chamar `regras.do_dia`. Por isso, cada dia precisa ter sua própria execução protegida, preservando os insumos e a janela integral da competência. `app/ponto/calculador/alimentacao.py:453-490,553-629`
+
+O script abaixo seleciona o dia no laço do consumidor mediante instrumentação em memória. Preserva a chamada original do fechamento, o cálculo das cinco rubricas do motor e o juiz de entrega. `app/ponto/services/fechamento.py:1222-1238,1503-1512`, `app/ponto/services/dia_pago.py:197-208,261-268`, `app/folha/export.py:668-706`
+
+A execução na f21f e a compatibilidade da estrutura do seu consumidor estão [nao verificado]. Mensagens livres de exceção são raspadas quando sua publicação puder expor dados pessoais.
+
+```python
+import ast
+import hashlib
+import inspect
+import io
+import json
+import logging
+import math
+import re
+import signal
+import sys
+import textwrap
+
+from collections import defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import date, datetime
+from unittest.mock import patch
+
+
+# Interface de x_2_driver.py
+MODO = "i3"
+ANO = 2026
+MES = 10
+INICIO = 0
+TAMANHO = 50
+AGORA_ISO = "2026-12-20T23:01:49.897267+00:00"
+
+ENTRADAS = r"""
+"""
+
+# Competencia explicita: a data civil pode pertencer
+# ao mes anterior.
+# Fonte: x_4_total.txt:4-218.
+ALVOS = {
+    10: [
+        (277, "2026-10-02"),
+        (277, "2026-10-18"),
+        (384, "2026-09-26"),
+        (439, "2026-10-10"),
+        (516, "2026-09-22"),
+        (820, "2026-10-05"),
+        (879, "2026-10-16"),
+        (922, "2026-09-26"),
+        (932, "2026-10-07"),
+        (932, "2026-10-09"),
+        (932, "2026-10-15"),
+        (932, "2026-10-17"),
+        (932, "2026-10-19"),
+        (944, "2026-10-11"),
+        (949, "2026-10-16"),
+        (962, "2026-10-11"),
+    ],
+    11: [
+        (81, "2026-11-11"),
+        (130, "2026-10-29"),
+        (220, "2026-11-10"),
+        (250, "2026-11-06"),
+        (515, "2026-10-27"),
+        (788, "2026-11-02"),
+        (820, "2026-10-28"),
+        (820, "2026-11-03"),
+        (1011, "2026-11-03"),
+    ],
+    12: [
+        (250, "2026-12-18"),
+        (282, "2026-12-08"),
+        (865, "2026-12-13"),
+        (1052, "2026-12-12"),
+        (1102, "2026-12-18"),
+        (1105, "2026-12-18"),
+    ],
+}
+
+HE = {
+    "horas_extras_50": "minutos_extra_50",
+    "horas_extras_100": "minutos_extra_100",
+    "horas_extras_100_feriado": "minutos_extra_100_feriado",
+    "horas_extras_50_noturna": "minutos_extra_50_noturna",
+    "horas_extras_100_noturna": "minutos_extra_100_noturna",
+}
+
+NV = "[nao verificado]"
+EPS = 1e-7
+MARCA = "destinos_pendentes31_v1"
+
+TODOS = {
+    (mes, cid, dia)
+    for mes, pares in ALVOS.items()
+    for cid, dia in pares
+}
+
+TXT_RESOLVIDO = {
+    "nao_entregue", "igual", "moveu", "porta_moveu"
+}
+
+
+class Prazo(BaseException):
+    pass
+
+
+class FalhaSonda(Exception):
+    pass
+
+
+def interromper(*_):
+    raise Prazo()
+
+
+def imprimir(rotulo, objeto):
+    print(rotulo + json.dumps(
+        objeto,
+        ensure_ascii=False,
+        sort_keys=True,
+        allow_nan=False,
+    ))
+
+
+def assinatura(mes):
+    return hashlib.sha256(
+        json.dumps(sorted(ALVOS[mes])).encode()
+    ).hexdigest()
+
+
+def chave(c):
+    return c["mes"], c["colab_id"], c["data"]
+
+
+def ler_lotes():
+    lotes = [
+        json.loads(linha.strip()[5:])
+        for linha in ENTRADAS.splitlines()
+        if linha.strip().startswith("LOTE=")
+    ]
+
+    # Os lotes antigos continuam aceitos pelo driver.
+    # A consolidacao usa exclusivamente a nova medicao.
+    return [
+        p for p in lotes
+        if p.get("sonda") == MARCA
+        and p.get("modo") in ("i3", "main")
+    ]
+
+
+def medidas(h):
+    if h is None:
+        return {"h": NV, "min": NV, "h+min": NV}
+
+    minutos = h * 60
+    inteiro = round(abs(minutos))
+    sinal = "-" if minutos < 0 and inteiro else ""
+
+    return {
+        "h": round(h, 8),
+        "min": round(minutos, 4),
+        "h+min": (
+            f"{sinal}{inteiro // 60}h{inteiro % 60:02d}"
+        ),
+    }
+
+
+def valores(resposta):
+    saida = dict.fromkeys(HE)
+
+    for r in HE:
+        if (
+            resposta is not None
+            and r not in resposta.nao_decide
+            and r in resposta.valores
+        ):
+            h = float(resposta.valores[r])
+
+            if math.isfinite(h):
+                saida[r] = h
+
+    return saida
+
+
+def mensagem_segura(exc):
+    # Mensagens de autoria desta sonda contem somente
+    # textos fixos, sem interpolacao de registros.
+    if isinstance(exc, FalhaSonda):
+        return str(exc)
+
+    if isinstance(exc, Prazo):
+        return "prazo global da sonda"
+
+    mensagem = str(exc).strip()
+
+    seguras = {
+        "division by zero",
+        "float division by zero",
+        "list index out of range",
+        "tuple index out of range",
+        "canceling statement due to statement timeout",
+    }
+
+    if mensagem in seguras:
+        return mensagem
+
+    campos = (
+        "he_publicada|decisao_intervalo|valores|"
+        "nao_decide|dia_da_jornada|periodos|dia|"
+        "minutos_base_da_he|pausa_base_da_he_min"
+    )
+
+    padroes = (
+        rf"do_dia\(\) got an unexpected keyword argument "
+        rf"'(?:{campos})'",
+        rf"'NoneType' object has no attribute '(?:{campos})'",
+        rf"'(?:{campos})'",
+    )
+
+    if any(re.fullmatch(p, mensagem) for p in padroes):
+        return mensagem
+
+    # Localizacao diagnostica sem imprimir repr de
+    # modelos, parametros SQL ou mensagem livre.
+    tb = exc.__traceback__
+
+    if tb is not None:
+        while tb.tb_next is not None:
+            tb = tb.tb_next
+
+        arquivo = tb.tb_frame.f_code.co_filename
+        arquivo = arquivo.rsplit("/", 1)[-1]
+
+        return (
+            f"{NV} mensagem raspada "
+            f"em {arquivo}:{tb.tb_lineno}"
+        )
+
+    return f"{NV} mensagem raspada"
+
+
+def registrar(c, fase, tipo, mensagem):
+    c["erros"].append({
+        "fase": fase,
+        "tipo": tipo,
+        "mensagem": mensagem,
+    })
+
+
+def registrar_excecao(c, fase, exc):
+    registrar(
+        c, fase, type(exc).__name__, mensagem_segura(exc)
+    )
+
+
+def imprimir_erros(c):
+    for e in c["erros"]:
+        print(
+            f"ERRO_DIA {c['colab_id']} {c['data']} "
+            f"{e['tipo']} {e['mensagem']} "
+            f"(fase={e['fase']})"
+        )
+
+
+def novo_caso(cid, dia):
+    return {
+        "mes": MES,
+        "colab_id": cid,
+        "data": dia,
+        "escala_id": None,
+        "captura": "nao_executado",
+        "visitou_do_dia": False,
+        "publicacao_capturada": None,
+        "main_h": dict.fromkeys(HE),
+        "regra_real_h": dict.fromkeys(HE),
+        "regra_sem_publicacao_h": dict.fromkeys(HE),
+        "erros": [],
+    }
+
+
+def consumidor_de_um_dia(original):
+    """
+    Recorta a iteracao do consumidor em memoria.
+
+    Conserva data_ini, data_fim, nucleo, CCT, particao FT
+    e demais insumos da competencia.
+
+    Referencia da estrutura:
+    app/ponto/calculador/alimentacao.py:416-629.
+    """
+    linhas, primeira = inspect.getsourcelines(original)
+    arvore = ast.parse(textwrap.dedent("".join(linhas)))
+
+    if len(arvore.body) != 1:
+        raise FalhaSonda("estrutura do consumidor desconhecida")
+
+    funcao = arvore.body[0]
+
+    if (
+        not isinstance(funcao, ast.FunctionDef)
+        or funcao.decorator_list
+        or original.__code__.co_freevars
+    ):
+        raise FalhaSonda("estrutura do consumidor desconhecida")
+
+    lacos = [
+        no for no in funcao.body
+        if isinstance(no, ast.For)
+        and any(
+            isinstance(x, ast.Call)
+            and isinstance(x.func, ast.Attribute)
+            and x.func.attr == "do_dia"
+            for x in ast.walk(no)
+        )
+    ]
+
+    if len(lacos) != 1:
+        raise FalhaSonda("laco diario do consumidor indeterminado")
+
+    laco = lacos[0]
+
+    if (
+        not isinstance(laco.target, ast.Tuple)
+        or len(laco.target.elts) != 2
+        or not isinstance(laco.target.elts[0], ast.Name)
+    ):
+        raise FalhaSonda("chave diaria do consumidor indeterminada")
+
+    variavel = laco.target.elts[0].id
+
+    guarda = ast.parse(
+        f"if {variavel} not in "
+        "(_sonda_dia, _sonda_dia.isoformat()):\n"
+        "    continue\n"
+    ).body[0]
+
+    ast.increment_lineno(guarda, laco.lineno - 1)
+    laco.body.insert(0, guarda)
+
+    funcao.args.kwonlyargs.append(
+        ast.arg(arg="_sonda_dia")
+    )
+    funcao.args.kw_defaults.append(None)
+
+    ast.fix_missing_locations(arvore)
+    ast.increment_lineno(arvore, primeira - 1)
+
+    globais = dict(original.__globals__)
+
+    exec(
+        compile(
+            arvore,
+            original.__code__.co_filename,
+            "exec",
+        ),
+        globais,
+    )
+
+    return globais[original.__name__]
+
+
+def comparar_txt(colab, registro, fechamentos):
+    from colaboradores.models import Colaborador
+
+    from folha.export import (
+        classificar_export,
+        montar_linhas_export,
+        partes_da_linha,
+    )
+    from folha.services.vigia_txt import diff_de_linhas
+
+    # Matricula usada internamente pelo comparador do TXT.
+    mat = (colab.codigo_dominio or "").strip().zfill(10)
+
+    codigos = [
+        (codigo or "").strip().zfill(10)
+        for codigo in Colaborador.objects.filter(
+            empresa_id=colab.empresa_id
+        ).values_list("codigo_dominio", flat=True)
+    ]
+
+    if not colab.codigo_dominio or codigos.count(mat) != 1:
+        return {"estado": "matricula_indeterminada"}
+
+    itens = classificar_export(
+        colab.empresa, MES, ANO,
+        fechamentos=fechamentos,
+    )
+
+    linhas, _ = montar_linhas_export(
+        colab.empresa, MES, ANO,
+        itens=itens,
+        fechamentos=fechamentos,
+    )
+
+    diff = diff_de_linhas(
+        registro.conteudo, linhas, itens=itens
+    )
+
+    if diff["desconhecidas"] or diff["datas_sem_dono"]:
+        return {"estado": "layout_indeterminado"}
+
+    def matriculas(ls):
+        encontrados = set()
+
+        for linha in ls:
+            p = partes_da_linha(linha)
+
+            if p and p["reg"] == "10":
+                encontrados.add(p["matricula"])
+
+        return encontrados
+
+    antigas = matriculas(
+        (registro.conteudo or "").splitlines()
+    )
+    atuais = matriculas(linhas)
+
+    porta = next(
+        (
+            x["lado"] for x in diff["porta_moveu"]
+            if x["matricula"] == mat
+        ),
+        None,
+    )
+
+    moveu = any(
+        x["matricula"] == mat
+        for x in diff["valor_moveu"]
+    )
+
+    datas_moveu = any(
+        x["matricula"] == mat
+        for x in diff["datas_por_chave"]
+    )
+
+    if porta:
+        estado = "porta_moveu"
+    elif mat in antigas and mat in atuais:
+        estado = "moveu" if moveu or datas_moveu else "igual"
+    else:
+        estado = "ausente_dos_dois_txt"
+
+    return {
+        "estado": estado,
+        "porta": porta,
+        "datas_moveu": datas_moveu,
+    }
+
+
+def conferir_entrega(cid, mensal, casos):
+    from django.db import transaction
+    from colaboradores.models import Colaborador
+    from ponto.models import FechamentoMensal
+    from folha.export import competencia_entregue, hash_do_txt
+
+    t = {
+        "mes": MES,
+        "colab_id": cid,
+        "entregue": None,
+        "exportacao_id": None,
+        "gravado": {"estado": NV},
+        "recalculado": {"estado": NV},
+    }
+
+    try:
+        with transaction.atomic():
+            colab = Colaborador.objects.select_related(
+                "empresa"
+            ).get(pk=cid)
+
+            reg = competencia_entregue(
+                colab.empresa_id, MES, ANO, registro=True
+            )
+
+            t["entregue"] = reg is not None
+            t["exportacao_id"] = reg.pk if reg else None
+
+            if reg is None:
+                t["gravado"] = {"estado": "nao_entregue"}
+                t["recalculado"] = {"estado": "nao_entregue"}
+                return t
+
+            valido = (
+                bool(reg.conteudo or not reg.total_linhas)
+                and (
+                    not reg.hash_sha256
+                    or hash_do_txt(reg.conteudo or "")
+                    == reg.hash_sha256
+                )
+            )
+
+            if not valido:
+                t["gravado"] = {
+                    "estado": "conteudo_indeterminado"
+                }
+                t["recalculado"] = {
+                    "estado": "conteudo_indeterminado"
+                }
+                return t
+
+            gravados = list(
+                FechamentoMensal.objects.filter(
+                    colaborador_id=cid,
+                    ano=ANO,
+                    mes=MES,
+                ).select_related("colaborador")
+            )
+
+            fontes = {
+                "gravado": gravados,
+                "recalculado": (
+                    [mensal] if mensal is not None else None
+                ),
+            }
+
+            for fonte, fotos in fontes.items():
+                if fotos is None:
+                    continue
+
+                try:
+                    with transaction.atomic():
+                        t[fonte] = comparar_txt(
+                            colab, reg, fotos
+                        )
+
+                except Exception as exc:
+                    t[fonte] = {"estado": "erro_comparacao"}
+
+                    for c in casos:
+                        registrar_excecao(
+                            c, "txt_" + fonte, exc
+                        )
+
+    except Exception as exc:
+        for c in casos:
+            registrar_excecao(c, "entrega", exc)
+
+    return t
+
+
+def executar(agora):
+    from django.db import connection, transaction
+    from django.utils import timezone
+
+    from ponto.services import fechamento as F
+    from ponto.calculador import regras as R
+    from ponto.calculador import alimentacao as A
+    from ponto.services.dia_pago import dobra_da_folga_feriado
+
+    por_colab = defaultdict(list)
+
+    for cid, dia in ALVOS[MES]:
+        por_colab[cid].append(novo_caso(cid, dia))
+
+    ids = sorted(por_colab)
+
+    if not 0 <= INICIO <= len(ids) or TAMANHO <= 0:
+        raise FalhaSonda("fatia invalida")
+
+    fim = min(INICIO + TAMANHO, len(ids))
+    fatia = ids[INICIO:fim]
+
+    pacote = {
+        "sonda": MARCA,
+        "modo": MODO,
+        "ano": ANO,
+        "mes": MES,
+        "agora": agora.isoformat(),
+        "estado": "parcial_erro",
+        "universo": len(ids),
+        "assinatura": assinatura(MES),
+        "inicio": INICIO,
+        "fim": fim,
+        "casos": [
+            c for cid in fatia for c in por_colab[cid]
+        ],
+        "apurados": 0,
+        "mensais_lidos": 0,
+        "txt": [],
+    }
+
+    particionar_real = R.particionar_ft
+    do_dia_real = R.do_dia
+    capturados = set()
+    consumidor = None
+
+    def regra(c, colab, resultado, particao, cache, loc):
+        d = date.fromisoformat(c["data"])
+        ini, fim = loc["_data_ini"], loc["_data_fim"]
+
+        if not ini <= d <= fim:
+            raise FalhaSonda("dia fora da janela da competencia")
+
+        fase = "insumos_competencia"
+
+        def observar_dia(**kw):
+            nonlocal fase
+
+            if kw.get("dia") != d:
+                raise FalhaSonda("consumidor chamou dia diverso")
+
+            c["visitou_do_dia"] = True
+            publicada = kw.get("he_publicada") is not None [nao verificado]
+            c["publicacao_capturada"] = publicada [nao verificado]
+
+            fase = "regra_real"
+            real = do_dia_real(**kw)
+            c["regra_real_h"] = valores(real)
+
+            fase = "regra_sem_publicacao"
+            sem = (
+                do_dia_real(**dict(kw, he_publicada=None))
+                if publicada else real [nao verificado]
+            )
+
+            c["regra_sem_publicacao_h"] = valores(sem)
+            fase = "consumidor"
+
+            return real
+
+        try:
+            insumos = A.insumos_do_calculador(
+                colab, resultado, ini, fim,
+                celulas=loc["_cels_lote"],
+            )
+
+            fase = "consumidor"
+
+            with patch.object(R, "do_dia", observar_dia):
+                respostas = consumidor(
+                    colab,
+                    resultado,
+                    ini,
+                    fim,
+                    insumos=insumos,
+                    celulas=loc["_cels_lote"],
+                    certa_cache=dict(cache),
+                    tipo_escala=loc["tipo_escala"],
+                    escala_colaborador=loc["esc"],
+                    feriados=loc["feriados"],
+                    part
+
+[truncado em 20000 de 35143 caracteres]
 
 ## 20/12 20:43 · sessao 73ecf4c18106 · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
 
@@ -2879,120 +3579,4 @@ Produção fornecida mantém B2=0 e B3=45 em 18 colaboradores. Dano efetivo [nao
 
 Verificação somente por leitura. A cópia carece de metadados Git, portanto a confirmação independente da base e a execução dos testes permanecem [nao verificado]. [nao verificado]
 
-## 20/12 19:16 · sessao 1cd271c0a1e4 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 6 | proximo: liberar mi6 e registrar a fila | onde: app/chamados/services/validacao.py:814
-
-## 1. B1 — Comunicação parcial curada
-
-As duas portas usam `avisar_regularizacao`, alimentada pelo resultado do materializador. `app/chamados/services/acoes_disputa.py:215-222`, `app/chamados/services/fio.py:952-960`
-
-| Materializadas | Disputa fechada | Resultado nos dois canais |
-|---:|---|---|
-| 0 | Não | Nenhum aviso |
-| 1 ou mais | Não | Regularização parcial, com pendência expressa |
-| Qualquer número | Sim | Texto de regularização total |
-
-A expressão “Supervisao resolveu sua disputa” está restrita ao ramo de fechamento. O corpo parcial é compartilhado pelo web push e pelo FCM. `app/chamados/services/acoes_disputa.py:164-190`
-
-O controle positivo utiliza materialização real, confere a batida, o fechamento e os dois avisos. `app/chamados/tests/test_implausivel_exige_motivo.py:326-345`
-
-A mi6 conserva o critério de emissão da mi5. Há uma ressalva sobre carimbos terminais por colisão, registrada na FILA 5. `app/chamados/services/acoes_disputa.py:165-167`, `app/chamados/services/materializacao.py:1921-1934,2490-2501`
-
-## 2. B2 — Atomicidade da confirmação fundamentada
-
-A sequência agora é trava, releitura, juiz, confirmação fundamentada, trilha, carimbo e plantio. A trilha e o carimbo pertencem ao mesmo atomic. `app/chamados/services/validacao.py:757-842`
-
-| Caminho | Resultado |
-|---|---|
-| `devolvida=False` | Conserva a trilha e a validação. `app/chamados/services/validacao.py:880-885` |
-| `devolvida=True` | Desfaz a validação, registra a devolução e remove a trilha de aceite desta tentativa. `app/chamados/services/validacao.py:301-338,880-885` |
-| `devolvida=None` | Recusa repetida sobre estado equivalente. Remove a trilha provisória e retorna a recusa. `app/chamados/services/validacao.py:326-328,883-885,902-906` |
-| `entregue_depois_do_ato` | O rollback desfaz trilha, carimbo e escritas do plantio. `app/chamados/services/validacao.py:876-895` |
-| `somente_pergunta=True` | Preserva as irmãs, admite o par eleito e mantém o fechamento eventual dentro do atomic. `app/chamados/services/validacao.py:838-839,868-889` |
-
-**Irmãs confirmadas.** A eleição é reconferida sob a trava. A irmã implausível ainda sem validação exige confirmação pela própria tela. Se o par falhar, o savepoint restitui o estado anterior da irmã. `app/chamados/services/materializacao.py:209-222,2347-2368`, `app/chamados/services/validacao.py:683-696`
-
-**Unicidade.** O aceite implausível usa `evento_kw`. O `registrar_log` posterior está condicionado a `not imp`. A repetição sobre pergunta já validada retorna antes de ambos. `app/chamados/services/validacao.py:782-784,824-832,907-911`
-
-**Particularidade de `data_hora`.** O juiz alcança esse tipo de resposta, cujo aceite fundamentado pode ficar registrado mesmo quando o plantio posterior é recusado. Nesse caso, a validação permanece vigente, conforme o comportamento anterior dessa modalidade. `app/chamados/juizes.py:2265-2285`, `app/chamados/services/validacao.py:196-205,868-898`, `app/chamados/services/materializacao.py:1794-1807`
-
-### Remoção da trilha na devolução
-
-A remoção é aceitável pelo D2. `evento_kw` retorna uma instância recém-criada de `LogAuditoria`, removida antes do commit da própria tentativa. `x_3_brief.md:17`, `app/core/observ.py:137-162`, `app/chamados/services/validacao.py:883-885`
-
-A sequência imutável de `DecisaoPergunta` conserva os atos de validação e devolução. A proteção explícita contra exclusão pertence a esse modelo. `app/chamados/services/validacao.py:174-180,303-313`, `app/chamados/models.py:4799-4825`
-
-O teste lê deliberadamente a trilha provisória dentro da transação. Leitor de produção que dependa dessa linha antes do commit ou obrigação legal externa de retenção dessa inserção provisória [nao verificado]. `app/chamados/tests/test_implausivel_exige_motivo.py:476-482`
-
-## 3. Recusa sem trilha e sem push [nao verificado]
-
-Se `evento_kw` retorna `None`, o service retorna antes do carimbo, do recálculo e do plantio. O escritor de auditoria possui savepoint próprio para a falha de inserção. `app/core/observ.py:128-153`, `app/chamados/services/validacao.py:833-854,868-874`
-
-O caminho de produção anteriormente identificado está interrompido na origem:
-
-- Criação da batida. `app/ponto/registro_batida.py:223-225`
-- Julgamento síncrono pelo `post_save`. `app/ponto/signals.py:97-114,167-172`
-- Emissão de cobrança pelo cartório. `app/ponto/services/cartorio.py:2149-2165`
-- Push direto da supervisão, sujeito ao perfil operacional. `app/ponto/management/commands/detectar_ausencias.py:788-799`
-
-**Alcance do selo:** o escritor da batida é real e está instrumentado com `wraps`. O julgamento que produz a cobrança é um dublê. O controle positivo exige batida, trilha e chamada ao push. Isso prova a precedência necessária ao bloqueio B2. A reprodução integral da elegibilidade de uma célula operacional permanece [nao verificado]. `app/chamados/tests/test_implausivel_exige_motivo.py:436-467`
-
-## 4. Contagem `erros_proprios`
-
-O número passou a ser invariavelmente zero na descrição inicial do aceite implausível. A lista nasce vazia e somente depois da trilha chega ao materializador. `app/chamados/services/validacao.py:754,820-823,870-874`
-
-Os selos conferem autoria, motivo, horários e diferença. O número de erros tem apenas uma verificação de formato no caso plausível. A tela de auditoria exibe a descrição inteira. Leitor automatizado que interprete esse número [nao verificado]. `app/chamados/tests/test_implausivel_exige_motivo.py:102-109,178-181`, `app/templates/core/log_auditoria.html:73`
-
-Ressalva diagnóstica registrada na FILA 6.
-
-## 5. RED, mutantes e teste sem banco [nao verificado]
-
-O placar apresenta correspondência integral entre as falhas esperadas e os testes que morreram. `x_4_placar.txt:1-5` [nao verificado]
-
-| Execução | Falhas | Motivo compatível com o código |
-|---|---:|---|
-| Controle | 0 | 167 testes verdes. `x_4_placar.txt:1` | [nao verificado]
-| RED | 7 | Quatro falhas de comunicação, duas de plantio/push e uma de precedência da trilha. `x_4_placar.txt:2` | [nao verificado]
-| M1 | 4 | O corpo incorreto é compartilhado pelos dois canais, nas duas portas. `app/chamados/tests/test_implausivel_exige_motivo.py:377-386` |
-| M2 | 3 | Plantio e push antecedem a recusa, e falta trilha durante a materialização. `app/chamados/tests/test_implausivel_exige_motivo.py:455-459,476-479` |
-| M3 | 1 | Sobrevive a trilha do aceite devolvido. `app/chamados/tests/test_implausivel_exige_motivo.py:488-495` |
-
-O placar fornece os nomes dos testes e as quantidades de falhas. As linhas exatas das asserções atingidas durante a execução [nao verificado]. [nao verificado]
-
-**Teste sem banco.** Conservou os asserts de estado, batidas e materialização da irmã, além dos dois asserts de push. A ausência de `avisar_regularizacao` agora produz falha explícita antes da extração. A função presente continua sendo executada a partir da fonte real. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:245-266`, `app/chamados/tests/e4_apoio.py:52-77`
-
-## 6. Classes históricas
-
-- **Segundo juiz e derivação paralela.** A P14 consulta `motivo_implausivel_validacao`, utilizando sua diferença e seus horários na trilha. `app/chamados/services/validacao.py:795-831`
-- **Ordem de trava.** A gravação nova ocorre após `travar_o_ato_do_plantio` e a releitura. `app/chamados/services/validacao.py:757-825`
-- **Dado pessoal.** A justificativa é texto livre autorizado e persistido integralmente. A máscara da sombra já contempla descrição, IP e ambos os JSONs da auditoria. Presença efetiva de CPF ou outros dados pessoais na justificativa em produção [nao verificado]. `app/chamados/services/validacao.py:820-831`, `bin/sombra_regras_pessoais.py:73,94,148`
-- **Selo sem mordida.** M1–M3 morreram nos grupos de testes correspondentes às respectivas alterações. `x_4_placar.txt:3-5` [nao verificado]
-- **Órfão.** O detalhe e o modal despacham a declaração textual pela mesma ação, com as respectivas guardas de autorização. `app/chamados/views.py:511-513`, `app/chamados/services/fio.py:824-836`
-
-## 7. Fila
-
-Os quatro primeiros itens pertencem à classe anterior à P14, conforme a decisão D3. `x_3_brief.md:18`
-
-| Achado | Contraexemplo |
-|---|---|
-| **FILA 1 — Push antes do veto K6** | Uma batida provoca emissão de cobrança. A reconferência posterior da competência determina rollback. `app/chamados/services/validacao.py:870-878` |
-| **FILA 2 — Push antes do rollback do par** | A irmã planta e provoca cobrança. A principal reprova e o savepoint restitui o par. `app/chamados/services/materializacao.py:1971-1985`, `app/chamados/services/validacao.py:683-696` |
-| **FILA 3 — Push antes do julgamento de lastro** | A batida é criada e o juiz posterior reprova seu lastro, desfazendo a materialização. `app/chamados/services/materializacao.py:2183-2206` |
-| **FILA 4 — Atomic externo do fio** | Plantio com emissão síncrona seguido de falha posterior na ação abrangida pela transação externa. `app/chamados/services/fio.py:878-891` |
-| **FILA 5 — Aviso de carimbo terminal** | Colisão com lastro suficiente carimba `fato_ocupado`, mas retorna falso ao contador de materializações. Com irmã pendente, o aviso é suprimido. O critério atual cumpre D1. `app/chamados/services/materializacao.py:1921-1934,2190-2191,2490-2501`, `app/chamados/services/acoes_disputa.py:165-167` |
-| **FILA 6 — Contador diagnóstico antecipado** | Uma recusa de paridade com marco aceso acrescenta erro e admite carimbo terminal. Se a confirmação for implausível, a trilha de aceite conserva `erros=0`, embora o plantio tenha relatado erro. `app/chamados/services/materializacao.py:1624-1629,1646-1671`, `app/chamados/services/validacao.py:822,880-885` |
-
-Incidência efetiva desses contraexemplos em produção [nao verificado].
-
-## 8. Certificação
-
-- **B1:** curado. `app/chamados/services/acoes_disputa.py:164-190`
-- **B2:** curado. `app/chamados/services/validacao.py:814-885`
-- **Volta:** 20.976 testes, zero vermelhos, zero fora da catraca e Ruff zero. `x_5_volta.txt:1` [nao verificado]
-
-Identidade Git do HEAD da cópia e reprodução independente da suíte [nao verificado]. [nao verificado]
-
-**Veredito pela leitura da cópia e pelo placar fornecido: mi6 liberável, com seis itens de fila.** `app/chamados/services/validacao.py:814-885`, `x_4_placar.txt:1-5`, `x_5_volta.txt:1`
-
-_5921 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5922 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
