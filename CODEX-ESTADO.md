@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 03:21** · publicado em **20/12/2026 03:21** (UTC-3)
+> Ultima resposta processada: **20/12/2026 03:24** · publicado em **20/12/2026 03:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 03:24 · sessao ea883cefb755 · - · - · origem=Ronald (tmux)
+
+O ícone **Avisos** e o botão **Atestado** dentro de Mensagens não foram encontrados no fluxo atual do colaborador. O atestado está acessível pelo ícone independente Ausência/Solicitar Ausência (`app/templates/core/dashboard_colaborador_v2.html:87-91`, `app/templates/core/dashboard_colaborador.html:109-116`), com formulário próprio (`app/templates/ponto/submeter_ausencia.html:8-66`).
+
+A abertura de chamados também redireciona ao detalhe local, que aceita resposta livre (`app/chamados/views.py:211,389-402,581-585`, `app/templates/chamados/detalhe_local.html:384-409`). Essa é outra entrada a considerar na centralização da MSG-1.
+
+As escritas de férias pelo colaborador confirmadas são confirmar e recusar o agendamento próprio (`app/ferias/views.py:983-1022`, `app/ferias/test_confirmacao_agendamento.py:67-85`). Criar período, agendar e cancelar já exigem permissão administrativa (`app/ferias/views.py:134-136,289-291,349-351`). A sugestão de férias pelo colaborador carece de porta atual identificada [não verificado].
+
+A pesquisa no código não localizou `mensagem_sem_cobranca_ligada` nem “E sobre isto?” [não verificado]. Nenhuma escrita ou teste executado. [nao verificado]
+
+## 20/12 03:24 · sessao 88086819a0b5 · - · - · origem=Ronald (tmux)
+
+**MSG-0 presente.** `app/ponto/services/justificativa.py:16-186` unifica seleção da cobrança, gravação e vínculo da justificativa. Web e API delegam ao serviço (`app/ponto/views.py:1642`, `app/api/views.py:1938`).
+
+**MSG-1 pendente.** A abertura web (`app/chamados/views.py:165-208`, `app/chamados/services/abertura.py:19-65`) e a API (`app/api/views.py:2057-2106`) ainda criam chamados separados, sem data do fato informada ou consulta à cobrança correspondente. O aviso existente apenas informa perguntas pendentes (`app/chamados/services/aviso_pendencia.py:7-19`).
+
+**Sonda proposta, sem execução.** Ler `ChamadoColaborador`, desde 23/07/2026 no fuso do sistema, pela origem `chamados`, proxy oficial web (`app/chamados/rotulos.py:14-36`). Categorias remapeadas limitam a identificação histórica dessa rota (`app/chamados/services/abertura.py:28-33`). Apurar data estruturada com `dia_do_fato`, consultar `cobranca_da_justificativa` e verificar os vínculos efetivos. Contar chamados e colaboradores distintos, deixando data ausente e cobrança ambígua como indeterminadas (`app/chamados/juizes.py:90-142`, `app/ponto/services/justificativa.py:16-44`). Resultado [nao verificado].
+
+O contador `mensagem_sem_cobranca_ligada` consta do corte (`app/docs/CORTES.md:815`). Implementação não localizada na pesquisa literal.
+
+A contagem d3 já está implementada em `app/ponto/services/justificativa.py:189-248,741-763`, com testes de aprovação, cascata e contagem em `app/ponto/tests/test_justificativa_encerra_origem.py:74,86,119,166` e `app/ponto/tests/test_materializar_saida_caracterizacao.py:314,326,337,347,382,416`. Execução dos testes [nao verificado].
+
+## 20/12 03:24 · sessao c65819032bad · - · - · origem=Ronald (tmux)
+
+- **MSG-2 deve esperar MSG-1.** O BACKLOG.md:2709 registra a precedência E4C D05 → RAIZ F1 → MSG-1. O corte CORTES.md:811-816 exige a porta única, autoriza somente registro.
+- **D05 parcialmente comprovada.** `app/chamados/services/tarefa_do_dia.py:502-535` implementa a exigência por pergunta e a conservação de `aguarda_admin`. `app/api/views.py:2457-2493` consome essa autoridade. BACKLOG.md:2512 registra F6F7 no ar. A exigibilidade como campo aditivo prevista no BACKLOG.md:2669 não aparece nessa resposta da API. Fecho integral de D05 [não verificado].
+- **RAIZ F1 permanece pendente.** BACKLOG.md:2614 e :2620 registram matriz e espera de aval. As portas ainda procuram disputa aberta do colaborador ou criam outra (`app/chamados/services/disputa_emissao.py:580-621`, :1244-1281, :1506-1534). A eleição da fechada mais recente (`app/chamados/services/fio.py:185-198`) atende à reabertura administrativa. A nova pergunta recebe a disputa fornecida (`app/chamados/models.py:3666-3680`).
+- **Nenhuma autorização posterior encontrada para MSG-2.** PROMPTS.md:2105 autoriza MSG-0, :4046 somente registra MSG-2/3. CORTES.md:851-853 libera a fatia de contagem do encerramento da MSG-0. BACKLOG.md:2710 mantém o beco do aceite de agenda registrado, com cura sugerida pelo servidor.
+- Aplicar também a quarta pergunta da ENTRADA-DE-OBRA (CORTES.md:854-855). Caso MSG-1 pretenda unificar novamente a eleição de raiz ou destino, essa alteração pertence à obra RAIZ. A interface MSG-2 deve consumir a porta pronta.
 
 ## 20/12 03:21 · sessao 4a887edd7864 · ATA-X-TURNO-PAUSA · leitura · origem=Code
 
@@ -1934,27 +1964,4 @@ A leitura de `motivos_pela_ata` exige cuidado porque `[]` pode representar teste
 
 O DNA anterior preserva somente a versão imediatamente anterior à regeneração. A identidade registrada da pergunta também não distingue inequivocamente dois intervalos. Essas limitações exigem classificação indeterminada quando faltarem testemunhas suficientes. (`app/escala/models.py:1872`, `app/chamados/services/declaracao_texto.py:49`)
 
-## 20/12 02:52 · sessao 2c84cd270b70 · - · - · origem=Ronald (tmux)
-
-Sonda O169 entregue ao agente principal, com comparação controlada pela `razao_da_sobra`, fotografia persistida, assinatura do cluster, pendências e competência exportada (`app/escala/orfa_classe.py:78-120`, `app/ponto/services/cluster_espurio.py:15-86,155-175`, `app/folha/export.py:668-709`).
-
-Ressalva: `pendencias` limita os achados à janela solicitada, mas consulta chamados vivos de qualquer idade para determinar `a_fechar` (`app/ponto/services/cluster_espurio.py:55-80,155-175`). Execução, duração e resultados em produção [nao verificado].
-
-## 20/12 02:52 · sessao a9b10b459b74 · - · - · origem=Ronald (tmux)
-
-A sonda proposta foi encaminhada com as referências e os custos estimados.
-
-`turnos_do_colab` consulta o histórico integral antes de recortar os resultados. A alternativa limitada a 30 dias usa diretamente seu corpo real, `_turnos_do_colab_puro`, com alimentação em lote. `app/ponto/turnos.py:1864-1878,1884-1964,3140-3233`.
-
-A reconstrução usa os dados atualmente armazenados. O estado da ata e do cadastro no instante original, os volumes em produção e eventual dinheiro incorreto exportado permanecem [nao verificado].
-
-## 20/12 02:52 · sessao d00e47d2d694 · - · - · origem=Ronald (tmux)
-
-DST-ESCRITOR-FORA-DA-PORTA: sonda prospectiva sobre os últimos 30 dias de `Justificativa.data_turno`, entregue ao agente principal.
-
-- A comparação usa `pendentes_do_vinculo(travar=False)` e `retencao_da_retratacao`, sem executar os escritores. `app/ponto/services/justificativa.py:453-484,527-589`; `app/chamados/reconciliador.py:442-468`.
-- A seleção direta corresponde ao ponteiro entre as pendências retornadas pela função real. `app/ponto/services/entrada_sincronizada.py:38-47`; `app/ponto/services/triagem_batida.py:615-626`.
-- A competência usa `janela_atual` e `competencia_entregue`. `app/ponto/janelas.py:72-75`; `app/folha/export.py:668-709`.
-- Custo estimado de duas consultas iniciais, até duas por chamado com pendência, uma carga de colaboradores e até duas por tripla de competência. Executar na sombra. Resultado efetivo, histórico da rejeição e impacto financeiro [nao verificado].
-
-_5387 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5390 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
