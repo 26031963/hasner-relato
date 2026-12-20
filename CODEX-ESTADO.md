@@ -1,7 +1,106 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:02** · publicado em **20/12/2026 02:02** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:09** · publicado em **20/12/2026 02:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:09 · sessao 355cf8572168 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: corrigir o aval quanto ao limite da tranca e reconferir | onde: app/colaboradores/services/pos_vinculo.py:89-93
+
+## DIVERGÊNCIA
+
+**1. A escrita não termina necessariamente quando a competência tranca.** O aval promete essa fronteira e afirma que nada precisa ser construído. O código demonstra o contrário.
+
+| Caminho | Respeita a tranca? | Prova |
+|---|---|---|
+| Cron, competência anterior | Sim | `app/escala/services/furos_diarios.py:67-71` |
+| Cron, competência corrente | Não | `app/escala/services/furos_diarios.py:61-71` |
+| Pós-vínculo | Não | `app/colaboradores/services/pos_vinculo.py:86-93` |
+| Porta compartilhada | Não | `app/ponto/portas/celula.py:1877-1905` |
+
+O próprio vínculo admite alteração dentro do piso temporal em competência trancada, conforme o corte O44, e chama o pós-vínculo mesmo quando a regeneração devolve dias barrados. `app/colaboradores/services/vinculo.py:64-80,355-374`.
+
+A fd1 preserva essas fronteiras. Portanto, manter literalmente **«até a competência trancar»** exige adequação do código. A afirmação **«nada a construir»** não se cumpre. `x_1`, `x_6`, hunk de `apurar_colab`.
+
+## NOTAS
+
+### 1. Conferência dos precedentes
+
+| Referência | Conferência |
+|---|---|
+| L-113 | Confere. Revoga a guarda de regeneração como trava. Sua implementação permanece parcial. `app/docs/LEIS.md:160` |
+| LEI-EXPORTADA-B-2511 | Confere como precedente. Recusou ampliar a guarda para 06/07/08. `app/docs/PROMPTS.md:2957` |
+| MENOS-E-MAIS-1112-1615 | Confere. Mecanismo novo para casuísmo exige corte Ronald e custo escrito. `CLAUDE.md:175-179`, `app/docs/PROMPTS.md:3759` |
+| K6 | Confere no sentido da parada. O alcance literal era a migração dos seis leitores em 08/2026. `app/docs/CORTES.md:86,489` |
+| RELATO:4 vivo | Confere com a opção (a) e os custos apresentados. `x_2`, trecho RELATO:4 |
+| Verif_j3, seção 2 | Confere a mudança da seleção pelo vínculo ativo para o dono do dia. `x_3`, seção 2, `x_6` |
+
+Os números também conferem entre os anexos. São sete empresas, zero entregues sem tranca nas duas janelas medidas, 6.941 linhas na anterior e 6.502 na corrente. Historicamente, três das sete competências com TXT estão entregues sem tranca. `x_4`, seção 3, `x_5`, seções 1–3.
+
+### 2. Escrita existente e efeito da fd1
+
+Os dois caminhos de escrita já existem na base da fd1. A porta executa `update_or_create` e exclui os dias ausentes da apuração. `app/escala/services/furos_diarios.py:89-102`, `app/colaboradores/services/pos_vinculo.py:89-93`, `app/ponto/portas/celula.py:1892-1904`.
+
+A mudança da seleção produz efeitos concretos no estoque.
+
+| Régua do ativo | Régua do dono | Efeito da fd1 |
+|---|---|---|
+| Suspeita | Confiável | Pode criar linha antes ausente |
+| Confiável | Suspeita | Pode apagar linha existente |
+| Suspeita | Sem dono | Pode incluir dia pela ata |
+
+`x_3`, seção 2, `x_6`, hunk de `apurar_colab`.
+
+O aval acerta quanto à mudança de seleção. Convém explicitar que ela também altera quais linhas são criadas e apagadas pela porta existente.
+
+### 3. GUARDA_COMPETENCIA
+
+A guarda contém setembro de 2026. Ela alcança justamente as três competências entregues sem tranca da medida, das empresas 2, 3 e 4. `app/ponto/services/fechamento.py:39-53`, `x_5`, seção 3.
+
+Seu objeto é o recálculo financeiro de `FechamentoMensal` e `DiaPago`. A LEIS.md:161 disciplina essa proteção, conforme DINHEIRO 2. `app/ponto/services/fechamento.py:30-34,773-775`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`.
+
+A guarda é independente da escrita de FuroDiario. Sua existência em setembro não altera a decisão sobre reapuração do indicador. `app/ponto/portas/celula.py:1877-1905`.
+
+### 4. Compatibilidade com as leis e K6
+
+A permissão de reapurar depois da entrega é compatível com as leis examinadas. K6 determina a parada com números e define entrega pela existência de TXT vigente. K9 disciplina a geração da célula. Nenhum deles estabelece congelamento de FuroDiario. `app/docs/CORTES.md:489-490`, `app/folha/export.py:668-724`.
+
+O K6 admite a decisão expressa de Ronald como resposta à parada, conforme o rito de pergunta de lei. `CLAUDE.md:193-203`, `x_2`, RELATO:4.
+
+A ressalva material permanece na fronteira da **tranca**, conforme a divergência acima.
+
+### 5. Leitores de FuroDiario
+
+| Leitor | Sítio |
+|---|---|
+| Universo do próprio cron | `app/escala/services/furos_diarios.py:82-85` |
+| Ranking agregado | `app/escala/services/furos_diarios.py:126-155` |
+| Ranking por colaborador | `app/escala/services/furos_diarios.py:171-179` |
+| Quem Cobrar | `app/relatorios/views.py:1704-1713` |
+| Pendências | `app/relatorios/views_pend.py:23-26` |
+| Auditoria A4 | `app/chamados/management/commands/auditar_invariantes_chamados.py:1411-1430` |
+| Deslogados | `app/ponto/services/deslogados.py:92-102` |
+| Placar do pós-vínculo | `app/colaboradores/services/pos_vinculo.py:86-93` |
+
+Nenhum caminho financeiro consumidor de FuroDiario foi identificado. O fechamento usa batidas e células, o TXT usa a apuração do fechamento e sua retenção consulta a célula. `app/ponto/services/fechamento.py:961-993`, `app/folha/views.py:203-210`, `app/folha/export.py:1356-1392`.
+
+Há efeito operacional demonstrável na abertura e no encerramento de pautas de supervisão. `app/ponto/services/pautas_dos_deslogados.py:63-83`.
+
+### 6. Reabertura e limite temporal
+
+Reabrir remove a tranca vigente e permite novamente que a competência anterior entre no cron, enquanto ainda estiver nessa janela. `app/ponto/services/fechamento.py:1803-1812,1844-1851`, `app/escala/services/furos_diarios.py:67-71`.
+
+A corrente e o pós-vínculo já permitem a escrita independentemente da reabertura. Competências mais antigas ficam fora do cron ordinário mesmo sem tranca. `app/escala/services/furos_diarios.py:61-71`, `app/colaboradores/services/pos_vinculo.py:86-93`.
+
+### 7. Bloqueios restantes
+
+O verif_j3 e o verif_fd1 têm um único bloqueio cada, da mesma classe. A decisão de permitir escrita após a entrega responde à lacuna que os originou. `x_3`, seção 2, `x_7`, seção 3, `x_4`, seção 5.
+
+O que permanece é o descumprimento do limite temporal escrito no aval. As filas dos verificadores continuam classificadas como filas nos próprios laudos. `x_3`, `x_7`.
+
+**Não demonstrado** — quantos colaboradores, dias e linhas de uma competência entregue seriam efetivamente criados, atualizados ou apagados pela fd1 em produção. A sonda contém contagens de estoque, sem esse delta. `x_5`, seções 1–3.
+
+**Veredito:** devolver o aval ao chat para decidir se a tranca deve realmente impedir toda reapuração de FuroDiario ou se permanece o comportamento existente. Essa decisão determina se cabe afirmar «nada a construir». `app/ponto/portas/celula.py:1877-1905`, `CLAUDE.md:193-203`.
 
 ## 20/12 02:02 · sessao 0c36c6edb54b · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -1592,20 +1691,4 @@ diff --git a/app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py b/app/
      def test_RED_dia_sem_dono_com_vinculo_ativo_hoje(self):
 ```
 
-## 20/12 00:58 · sessao 55fd25c84d25 · - · - · origem=Ronald (tmux)
-
-**Três causas comprovadas nas falhas de trava.**
-
-1. **Registro de atos anteriores retido pelo TestCase.** `ponto/services/cadastro_futuro.py:49-67` exige que Empresa esteja registrada antes do primeiro Colaborador. A fila mantém os registros até o fim da transação (`chamados/services/trava_do_colaborador.py:35-85`, `folha/export.py:599-665`). O próprio repositório documenta a diferença entre TestCase e produção sem `ATOMIC_REQUESTS` em `chamados/tests/_ato_da_fixture.py:1-29`.
-
-   A c9 remove a causa quando a fixture gera inicialmente células passadas de um único colaborador, pois agora o gerador prepara E antes de C (`ponto/portas/celula.py:1524-1526`). Exemplos são a base compartilhada `colaboradores/tests/test_vinculo_regenera_celulas.py:21-26`, `escala/tests/test_e4_regenerar_recusa_sem_vigencia.py:36-41`, `folha/tests/test_causas.py:601-605,799-813`, `ponto/tests/test_col129_teto_vira_lista.py:184-198`, `ponto/tests/test_abandono_nucleo.py:55-73`, `escala/tests/test_celula_dia.py:323-333`. Resultado integral dos testes [nao verificado].
-
-   Nos demais atos que já chegam com C, a trava continua recusando. Preservar o contrato de rollback, aplicação e ordem de cada teste, usando atos reais com commit ou o padrão de encerramento do ato da fixture já documentado, sem alterar os verificadores de produção. [nao verificado]
-
-2. **Universo crescente depois de C.** Os 14 blocos de `CelulaDiaTest`, `ChokepointFase2Test`, `DnaContratoTest` e `TripwireCelulasTest.test_feriado_relampago` seguem vermelhos por leitura. As fixtures criam múltiplos colaboradores sem matrícula explícita (`escala/tests/test_celula_dia.py:34-47,400-407`). A atribuição da matrícula registra C do maior colaborador (`colaboradores/models.py:426-438`). A preparação do gerador ainda recusa universo que mistura dono anteriormente travado com novo dono (`ponto/services/cadastro_futuro.py:64-67`). A cura acompanha a fronteira real do ato em `escala/tests/test_celula_dia.py`, preservando idempotência, DNA, paridade e o papel do vigia.
-
-3. **Gancho concorrente na fronteira antiga.** Os sete timeouts de `PassivoReleituraTest` e `GuardaPlantioS144ConcorrenteTest` seguem vermelhos. O passivo prepara E/C/D/Ch/P antes do gancho `travar_o_ato_do_plantio` (`chamados/services/passivo_validado.py:430-442`). Os testes interceptam esse gancho e esperam o commit na segunda conexão (`chamados/tests/test_e4c_f5_passivo_releitura.py:49-102`, `chamados/tests/test_e4c_f5_guarda_plantio_s144.py:99-112,317-338`). O timeout de quatro segundos decorre dessa espera circular. Os dois arquivos de teste devem interpor a alteração depois da foto e antes da primeira aquisição real, conservando mutantes de comparação, segundo PID, recusa do escopo, ausência de batida e validação posterior do mesmo PK.
-
-Nos rastros atribuídos a esses três grupos, uma falha remanescente da mesma ordem em produção não ficou comprovada [nao verificado]. `marcar_abandono_provisorio.py:75-99` já adquire E antes de K6. `colaboradores/views.py:220-253` realiza a mudança do calendário e as fotos em atos próprios. `colaboradores/services/feriado_do_posto.py:325-374` separa atos de marca, retratação e propagação. As recusas de c5 nesses testes são compatíveis com a retenção do registro pelo TestCase.
-
-_5350 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5351 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
