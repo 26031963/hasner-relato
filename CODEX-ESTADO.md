@@ -1,7 +1,204 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:31** · publicado em **20/12/2026 15:32** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:34** · publicado em **20/12/2026 15:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:34 · sessao 32949e2c2b12 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
+
+RESUMO: achado 1 | proximo: completar medida de impacto e encaminhar a O69 | onde: app/docs/BACKLOG.md:1556
+
+### 1. Completude e predicado
+
+O envelope declara `completo=true`, 718 colaboradores lidos, 271 tipos lidos e nenhum erro. A implementação da sonda e a equivalência do seu predicado estão [nao verificado].
+
+O predicado efetivo da apuração é mais restritivo que a simples sobreposição de vigências.
+
+- Admite vínculos ativos e encerrados cuja vigência cobre o dia. `app/escala/alimentacao.py:150-154,222-224`
+- Uma geradora válida atribui o dia ao vínculo responsável. `app/ponto/services/fechamento.py:237-241`
+- Mesmo sem geradora naquele dia, se existirem dias com dono dentro da fatia, `_julgados` impede incluir o dia sobreposto sem dono. `app/ponto/services/fechamento.py:284,297-311`
+- Se ambas as fatias têm `_julgados` vazio, ambas recebem integralmente suas vigências, inclusive o dia sobreposto. `app/ponto/services/fechamento.py:330-332,394-396`
+
+Portanto, contar toda sobreposição pode contar dias a mais. Contar somente dois vínculos ativos, somente ausência de célula ou exatamente dois vínculos também pode contar a menos. Quais desses filtros a sonda utilizou está [nao verificado].
+
+### 2. Exposição medida e ocorrência
+
+| Comp. | Estado | Colabs expostos | Dias expostos | Ocorrência de HE duplicada |
+|---|---|---:|---:|---|
+| 10 | Entregue | 10 | 83 | [nao verificado] |
+| 11 | Aberta | 2 | 54 | [nao verificado] |
+| 12 | Aberta | 3 | 41 | [nao verificado] |
+| **Total** | | **15 colabs-comp** | **178** | [nao verificado] |
+
+Fonte dos números: envelope fornecido, `medidas` da `sonda.py` de hash `22d29fba99125063`. Predicado e execução [nao verificado].
+
+São 95 dias de exposição em competências abertas e 83 na entregue. O número de colaboradores distintos entre competências está [nao verificado].
+
+A sonda reporta zero tipos partidos e nenhuma classe mista. Isso indica ausência observada do contraexemplo específico do D8. A equivalência da classificação com a fábrica efetiva dos motores permanece [nao verificado]. A fábrica considera a geometria do turno e possui tratamento próprio para tipos sem horários declarados. `app/ponto/motor_calculo_v2.py:3954-3990`
+
+Minutos duplicados, dinheiro efetivamente entregue errado e distribuição dos dias por presença de geradora estão [nao verificado].
+
+### 3. Anterioridade do defeito
+
+**A cópia já contém a possibilidade de duplicação financeira.**
+
+- A apuração concatena os períodos produzidos pelas fatias. `app/ponto/services/fechamento.py:120,423-430`
+- O resultado mensal soma a HE de todos esses períodos. `app/ponto/motor_calculo_v2.py:345-365`
+- O fechamento utiliza essas somas nos campos financeiros. `app/ponto/services/fechamento.py:1216-1221`
+
+A duplicação na origem é, portanto, anterior à composição `he_publicada` descrita no D8. O BACKLOG já registra precisamente esse defeito como A1 da O69, em 17/12. `app/docs/BACKLOG.md:1556`
+
+O consumo de HE publicada introduzido pela obra pode propagar essa duplicação ao calculador diário. Seu impacto incremental e a execução do teste x_2 estão [nao verificado]. A identidade da cópia com a main atual também está [nao verificado]. [nao verificado]
+
+### 4. Destino pela lei vigente
+
+- **ESTRUTURA:** a duplicação de períodos pertence à **O69 — VINCULO-DO-DIA**, fatia latente A1, com reabertura condicionada a caso medido. `app/docs/BACKLOG.md:1556`
+- **CADASTRO:** as vigências sobrepostas devem seguir para a lista do admin pela L-099. `app/docs/LEIS.md:124`
+- **Entrada de obra:** os dez colaboradores da competência entregue representam exposição. Falta demonstrar quantos efetivamente sofreram impacto e quantos minutos foram afetados, conforme LACO-MEDE-IMPACTO. `CLAUDE.md:233-238`, `app/docs/PROMPTS.md:3971`
+
+A cura estrutural tem dona registrada. A medida fornecida ainda não autoriza reabrir sua construção nem quitar o portão financeiro do D8, enquanto persistir a dúvida sobre o impacto. `app/docs/BACKLOG.md:1556`, `CLAUDE.md:162-169`
+
+## 20/12 15:34 · sessao 062c59bb309d · O50-CELULA-APOS-DESLIGAMENTO · sonda · origem=Code
+
+RESUMO: achado | proximo: construir fatia 1/4 do encaminhamento ao DP e completar a medicao | onde: app/escala/services/previsto_cego.py:139
+
+## 1. Validade da sonda
+
+**A sonda saiu incompleta.** O envelope registra `completo=false`, um colaborador com erro e um `ValueError` em `medir_colaborador`. A causa específica do erro e a competência afetada estão [nao verificado].
+
+As autoridades chamadas pelo script do anexo existem na cópia:
+
+- Desligamento efetivado — `app/colaboradores/services/desligamento.py:27`.
+- Janela da competência — `app/ponto/janelas.py:66`.
+- Batidas apuráveis, dia atribuído e vínculo — `app/ponto/turnos.py:2992,3155,3295,3380,3385`.
+- Previsto — `app/escala/utils.py:2395`.
+- Entrega e tranca — `app/folha/export.py:709`, `app/chamados/juizes.py:1092`.
+
+| Impedimento | Consequência |
+|---|---|
+| Um `ValueError` | Invalida a pretensão de total exato da frota. Os valores registrados são limites inferiores, considerando o script de x_1. |
+| Autoridade ausente | Nenhuma ausência identificada na cópia. Identidade das autoridades na árvore executada em produção [nao verificado]. |
+| Prazo estourado | Duração, limite e eventual interrupção [nao verificado]. Se houve interrupção, a cobertura restante também fica indeterminada. |
+
+A cópia contém código anterior às mudanças descritas na c15, como demonstra o filtro original da C14. A identificação Git da main e a correspondência entre `sonda.py` e o script de x_1 estão [nao verificado]. `app/escala/services/previsto_cego.py:139-168`.
+
+## 2. Medida por competência e classe
+
+Cada tripla representa **colaboradores / dias / minutos previstos**. Os números são transcritos de `todas_empresas` no envelope, cuja execução independente está [nao verificado].
+
+| Classe medida | 10 entregue | 10 não entregue | 11 não entregue | 12 não entregue |
+|---|---:|---:|---:|---:|
+| `universo_posterior` | 22 / 230 / 660 | 336 / 9966 / 41250 | 412 / 11933 / 38550 | 441 / 12784 / 37430 |
+| `posterior_com_vinculo` | 1 / 2 / 660 | 4 / 120 / 41250 | 4 / 124 / 38550 | 4 / 120 / 37430 |
+| `previsto_positivo` | 1 / 1 / 660 | 4 / 91 / 41250 | 4 / 76 / 38550 | 4 / 74 / 37430 |
+| `previsto_positivo_no_passivo` | 1 / 1 / 660 | 4 / 91 / 41250 | 4 / 76 / 38550 | 4 / 74 / 37430 |
+| `passivo_celula_declara_trabalho` | 21 / 146 / 660 | 51 / 963 / 41250 | 81 / 1131 / 38550 | 49 / 324 / 37430 |
+| `passivo_celula_sem_batida_propria` | 21 / 219 / 660 | 52 / 1426 / 33690 | 84 / 1765 / 35610 | 60 / 1329 / 37430 |
+| `batida_posterior` | 1 / 1 / 0 | 3 / 20 / 7560 | 2 / 8 / 2940 | 1 / 1 / 0 |
+| `batida_posterior_com_vinculo` | — | 1 / 18 / 7560 | 1 / 7 / 2940 | — |
+
+O envelope não apresenta linhas entregues das competências 11 e 12. Também omite as seguintes classes em todos os grupos:
+
+- `previsto_positivo_sem_celula`;
+- `batida_fora_universo_ordinario_c14`;
+- `batida_posterior_sem_celula`;
+- `nascimento_vetado_entregue`;
+- `nascimento_candidato_aberto`;
+- `nascimento_em_tranca_isolada`.
+
+Pelo formato esparso do script de x_1, essas ausências corresponderiam a zero entre os colaboradores medidos. Zero definitivo na frota [nao verificado].
+
+**Duas distinções decisivas:**
+
+- A classe `previsto_positivo` tem exatamente os mesmos dias e minutos de `previsto_positivo_no_passivo` nos agregados fornecidos. Todos os minutos positivos observados estão no passivo. A confirmação independente fica [nao verificado].
+- A classificação `entregue` do script engloba TXT vigente ou holerite publicado para o colaborador. Os 660 minutos de outubro merecem proteção, mas a diferença efetivamente paga ou exportada está [nao verificado]. `app/folha/export.py:709-740`.
+
+Os 73, 84 e 60 colaboradores com passivo sem batida e os 72, 81 e 49 com célula declarando trabalho são exposições por competência. Os grupos podem sobrepor-se. A quantidade de pessoas distintas entre competências está [nao verificado].
+
+## 3. Aplicação do corte às oito classes do laço
+
+**DECIDIDO PELA LEI — REDESENHAR por classe.** A régua de dez colaboradores disciplina a abertura e a extensão da cura. Regressão da própria volta, bug no caminho obrigatório, corrupção silenciosa e alteração indevida de exportada continuam bloqueantes. `app/docs/CORTES.md:744,854-859`, `CLAUDE.md:162-169,233-237`.
+
+| Classe de x_1 | Alcance demonstrado | Origem e destino |
+|---|---|---|
+| **1. Fotografia decisória** | O passivo exposto supera dez nas três competências e toca outubro entregue. Corridas ocorridas [nao verificado]. | A regeneração sem C já existe na cópia. A c15 introduziu o compromisso de preservar o passivo e deixou a proteção incompleta. Os dois OD4 são faltas de selo. Curar na O50. `app/ponto/portas/celula.py:267-282,338-359`; x_1, classe 1. |
+| **2. Inversão de travas** | Número de ciclos de espera e deadlocks [nao verificado]. | Aquisições adicionais atribuídas à c15 pelo laudo. Curar a ordem do ato composto da O50. A generalização pertence à O10-B-FILA e O10-D-PERMUTA-RECIPROCA. `app/chamados/models.py:3239-3283`, `app/docs/BACKLOG.md:2804-2805`. |
+| **3. Guarda ordinária da exportada** | A sonda seleciona desligados. Alcance do gerador ordinário sobre ativos entregues [nao verificado]. | Lacuna anterior, presente no gerador da cópia. A O50 protege seus próprios caminhos. A guarda ordinária geral segue a dona da lavra. `app/ponto/portas/celula.py:1415-1491`, `app/docs/BACKLOG.md:2804`. |
+| **4. Universo incompleto do DP** | Batida posterior em 4, 2 e 1 colaboradores por competência. Um caso em outubro entregue. | Exclusão herdada da O143. O atendimento incompleto do item 4 é bloqueio da c15. Construir o encaminhamento e entregar os fatos ao DP. `app/escala/services/previsto_cego.py:117-178`, `app/docs/BACKLOG.md:3359`. |
+| **5. Classificação monetária** | Batida posterior com vínculo em 1 colaborador na 10 e 1 na 11, ambos não entregues. Rubrica errada e contaminação efetiva [nao verificado]. | Os mecanismos de FT e A2/A8 são anteriores. A célula excepcional da c15 pode alterar suas entradas, criando regressão. Curar a semântica na O50. Decisão monetária individual ao DP. `app/ponto/services/esmeril_espelho.py:81-91`, `app/ponto/calculador/regras.py:370-454`. |
+| **6. Aviso falso** | Ocorrências de adiamento e POSTs com motivo incorreto [nao verificado]. | Regressão pela composição do retorno novo da c15 com o wizard anterior. Apresentar o motivo verdadeiro na própria O50. `app/escala/views_wizard.py:115-126`; x_1, classe 6. |
+| **7. Geradora apagada e DNA órfão** | Estoque protegido superior a dez, inclusive entregue. Número de DNAs órfãos na sonda atual [nao verificado]. | Classe antiga, dona SETNULL-ORFA-DNA. A c15 agrava a composição ao impedir a regeneração posterior. Proteger o passivo da O50 contra a exclusão. `app/colaboradores/services/vinculo.py:1050-1068,1157-1179`, `app/docs/BACKLOG.md:2867`. |
+| **8. Segundo juiz do dono** | A exposição com batida e vínculo é de 1 colaborador na 10 e 1 na 11. Divergência de dono efetivamente observada [nao verificado]. | Resposta paralela introduzida pela c15, segundo x_1. Integrar o item 4 ao juiz existente. `app/ponto/management/commands/e6_oraculo.py:53,98-110,182-195`, `app/docs/LEIS.md:124`. |
+
+Portanto, **a classe 4 toca diretamente uma competência entregue**. As classes 1 e 7 têm estoque exposto superior a dez colaboradores, inclusive entregue. A ocorrência concreta dos defeitos concorrentes e referenciais continua [nao verificado]. A classe 5 possui exposição medida, mas dinheiro errado exportado [nao verificado].
+
+### Consequência para o aval
+
+- **Item 1:** o nascimento excepcional tem alcance observado reduzido, sem candidato de célula ausente registrado. Cabe a guarda mínima nas portas existentes, acompanhada do encaminhamento obrigatório ao DP. `app/ponto/portas/celula.py:338-359,1454-1489`; medida do envelope [nao verificado].
+- **Item 2:** o problema do previsto positivo é concreto no passivo, com 41.910, 38.550 e 37.430 minutos respectivamente nas três competências. A cura precisa respeitar o estoque e preservar a entrega. Aplicação retroativa fica para o DIFF e o `!` próprio já registrados. `app/docs/BACKLOG.md:1513`; confirmação dos minutos [nao verificado].
+- **Itens 3 e 4:** preservar o fato, o veredito exigido pela O66 e encaminhá-lo ao DP continuam obrigações literais. `app/docs/BACKLOG.md:1548,1599,3359`, `app/docs/LEIS.md:124`.
+
+## 4. Redesenho em quatro fatias
+
+### 1/4 — Encaminhamento ao DP, classes 4 e 8
+
+**Pousa separadamente em princípio.** A fábrica O143 já aceita colaborador, dia e prazo sem depender de célula materializada. O comando já possui seleção nominal e encaminhamento idempotente. `app/chamados/services/fabrica_da_celula.py:333-408`, `app/escala/management/commands/lavrar_previsto_cego.py:49-85`.
+
+- **Fonte:** completar o universo dos desligados efetivados com batida apurável, usando seu dia atribuído. Integrar o fato posterior ao `dono_da_divergencia`, inclusive quando há vínculo sobrevivente. A C14 deve ler a mesma resposta e conservar motivo verdadeiro. `app/escala/services/previsto_cego.py:117-178`, `app/ponto/supra_juiz.py:162-224`, `app/escala/services/cadastro_realidade.py:792-799,1283-1353`.
+- **RED:** comando real, desligado isento, empresa inativa, vínculo posterior, competência entregue, batida retratada, saída noturna do último turno e duas lavras. Conferir C14, dono CADASTRO, prazo e ausência de duplicata.
+- **Mutantes:** restaurar exclusão de desligados; excluir o fato posterior com vínculo vigente; substituir a decisão do juiz por CADASTRO fixo; retirar o prazo.
+- **Arquivos previstos:** `app/escala/services/previsto_cego.py`, `app/ponto/management/commands/e6_oraculo.py`, `app/ponto/supra_juiz.py`, `app/escala/services/cadastro_realidade.py`, `app/escala/tests/test_o143_batida_sem_vinculo.py`. Fábrica e comando somente se seus contratos falharem no RED.
+
+A seleção atual possui três barreiras — empresa ativa, não isento e não desligado — além de excluir competências entregues/trancadas e dias com vínculo. O RED precisa alcançar todas as barreiras pertinentes ao fato posterior. `app/escala/services/previsto_cego.py:126-168`.
+
+A independência técnica está sustentada pela porta nominal existente. Cruzamento de arquivos com obras vivas e execução da fatia sobre a main [nao verificado].
+
+### 2/4 — Previsto zero, significado do fato e O66, classes 1 e 5
+
+- **Fonte:** autoridade de desligamento, jornada prevista e dia de trabalho. Preservar o passivo e distinguir a célula excepcional de fato posterior da folga prevista usada na classificação A2/A8. `app/colaboradores/services/desligamento.py:27-55`, `app/escala/models.py:1216-1287`, `app/escala/utils.py:2395-2488`, `app/ponto/services/esmeril_espelho.py:81-91`.
+- **RED:** saída do último turno noturno, dia posterior com e sem vínculo, ausência de batida, batida própria, passivo intacto, competência entregue intacta e veredito de furo da O66 preservado. Fechamento com folga legítima anterior à demissão e três fatos posteriores, controlando janela de HE e autorização.
+- **Mutantes:** retirar o veto de trabalho posterior; voltar a atribuir a batida pela meia-noite civil; contar os fatos posteriores em A8/A2 como folga prevista.
+- **Arquivos previstos:** `app/escala/models.py`, `app/escala/services/leitor_celula.py`, `app/ponto/services/esmeril_espelho.py` e testes da O50/O66. Censo dos leitores do previsto antes de escolher alterações adicionais.
+
+A cópia já distingue `POS_DEMISSAO_CURA` de `POS_DEMISSAO_DP` e preserva a diferença na dispensa de falta de batida. Aproveitar essa autoridade. A atribuição atual consulta batidas a partir da meia-noite civil posterior à demissão e exige o RED noturno. `app/escala/services/leitor_celula.py:19-59`.
+
+Se a cura exigir alterar o juiz de turno ou regra do motor, o sítio vai para DIA-DA-BATIDA-JUIZ-UNICO. `CLAUDE.md:119`, `app/docs/BACKLOG.md:1929,2553`.
+
+### 3/4 — Nascimento e preservação do passivo, classes 1, 2, 3 e 7
+
+- **Fonte:** portas de gerar, regenerar, editar e reverter célula. Decidir e escrever sob proteção da mesma fotografia, adquirir empresas e donos do ato exterior antes da primeira escrita, na ordem estabelecida. `app/ponto/portas/celula.py:140,267-282,663,1415`, `app/folha/export.py:599-665`, `app/chamados/models.py:3239-3283`.
+- **RED:** desligamento concorrente ao regenerador; calendário/template concorrente a cron e edição; TXT concorrente nas duas ordens; holerite publicado; tranca isolada; edição e reversão de célula posterior; desfazer e snapshot que atingiriam geradora de passivo protegido. Acrescentar os dois REDs do OD4 pelo Resolver real. [nao verificado]
+- **Mutantes:** dispensar proteção da fotografia; adquirir C incrementalmente em ordem inversa; adquirir C depois do UPDATE; retirar guarda de entrega ou veto de nascimento sem batida; permitir exclusão que deixe DNA órfão; retirar individualmente a releitura da empresa e da situação.
+- **Arquivos previstos:** `app/ponto/portas/celula.py`, `app/ponto/management/commands/gerar_celulas.py`, `app/ponto/services/veredito_celula.py`, `app/escala/views.py`, `app/escala/services/cadastro_tipo.py`, `app/ponto/services/cadastro_futuro.py`, `app/colaboradores/services/vinculo.py` e testes da fatia.
+
+A cópia já oferece `trava_na_ordem` para coleção de colaboradores e `empresa_relida_na_instancia` que atualiza empresa e situação. Reutilizar essas portas. `app/chamados/models.py:3270-3283`, `app/chamados/services/trava_do_colaborador.py:146-151`.
+
+A cura geral da exclusão de geradora permanece com SETNULL-ORFA-DNA. A O50 deve recusar a composição que viole seu passivo protegido até a porta da dona oferecer a proteção. `app/docs/BACKLOG.md:2867`.
+
+### 4/4 — Avisos verdadeiros e portão final, classe 6
+
+- **Fonte:** retorno de `regenerar_celulas_vinculo`, propagação de `barrados` e apresentação pelo wizard. `app/ponto/portas/celula.py:157-158`, `app/escala/services/cadastro_tipo.py:324-330`, `app/escala/views_wizard.py:119-126`.
+- **RED:** POST real com uma competência lavrada e um adiamento em aberta, exibindo seus respectivos motivos. Conferir também os chamadores que descartam retornos.
+- **Mutante:** restaurar a mensagem genérica de competência lavrada.
+- **Arquivos previstos:** `app/escala/views_wizard.py`, `app/escala/services/cadastro_tipo.py` e testes do wizard. Demais consumidores conforme o censo.
+
+Fechar o conjunto com os quatro itens do aval, DIFF do previsto por empresa e competência, preservação da O66 e mutantes no portão final. `app/docs/BACKLOG.md:1513,1548`, `app/docs/CORTES.md:747`.
+
+## 5. Aproveitamento da c15 e saldo
+
+**Aproveitar da c15**, como referência para reconstrução na cópia:
+
+- Os contraexemplos e os REDs de nascimento, proteção do passivo, entrega, O66 e DP.
+- A releitura sob trava, usando a autoridade existente na cópia. `app/chamados/services/trava_do_colaborador.py:103-151`.
+- O recorte de nascimento pela batida própria e o previsto zero, submetidos aos selos monetários.
+- O encaminhamento pela O143, completando universo e juiz.
+
+A correspondência exata dos testes e trechos reaproveitáveis da c15 está [nao verificado], pois a cópia não contém a árvore daquela volta. [nao verificado]
+
+**Lista ao DP:** batidas posteriores, previsto positivo do estoque protegido e decisão individual sobre eventual diferença monetária. **Aviso:** adiamento verdadeiro do nascimento quando o ato não puder materializá-lo. `app/docs/LEIS.md:124`, `app/docs/BACKLOG.md:1513,1599`.
+
+**Outra dona:** fechamento integral dos vínculos futuros na O50-DESLIGAR-ENCERRA-TUDO; generalização das travas na O10-B-FILA e O10-D-PERMUTA-RECIPROCA; alteração do juiz do dia na DIA-DA-BATIDA-JUIZ-UNICO; integridade referencial geral em SETNULL-ORFA-DNA. `app/docs/BACKLOG.md:1512,1929,2804-2805,2867`.
+
+O dado sustenta começar pela fatia 1/4. A dimensão exata do passivo, a ausência de casos de nascimento excepcional e o DIFF contemporâneo exigido para o pouso permanecem [nao verificado]. [nao verificado]
 
 ## 20/12 15:31 · sessao f3e649a5f78f · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -968,26 +1165,4 @@ A simultaneidade efetiva, incidência de bloqueios por porta e consequências fi
 
 Nenhuma escrita realizada. Inventário das janelas lidas e arquivos pendentes enviado ao agente principal.
 
-## 20/12 15:21 · sessao bde2294316ca · - · - · origem=Ronald (tmux)
-
-13/12 — 45 laudos examinados. Classificação pela evidência do anexo x_2, cuja numeração original está [nao verificado].
-
-- 16 laudos com causa transacional ou concorrente demonstrada.
-- 15 defeitos distintos, sendo 9 de ordem invertida, 3 de efeito fora da transação e 3 de atomicidade.
-- 8 defeitos exigem ordenação entre entidades. O nono exige ordenar colaboradores por PK.
-- 4 defeitos potencialmente evitáveis por veto de `exigir_colaboradores_travados`, 10 que a guarda não resolve e 1 insuficientemente documentado.
-- 12 laudos de menção ou outro defeito, 14 de infraestrutura e 3 com evidência insuficiente.
-
-O inventário individual, referências, deduplicação e ressalvas sobre as versões foram encaminhados ao agente principal.
-
-## 20/12 15:21 · sessao f249f16122f8 · - · - · origem=Ronald (tmux)
-
-Folha concluída em leitura. As portas com travas de entidades do escopo e suas dependências foram encaminhadas ao agente principal.
-
-- A geração do TXT adquire Empresa e depois escreve FechamentoMensal. A decisão de aprovação e os dados cadastrais são lidos antes do UPDATE do mensal (`app/folha/views.py:145-243`, `app/folha/export.py:612-618`, `app/ponto/services/fechamento.py:1621-1630`).
-- O pré-fechamento escreve Pauta antes de ContadorPauta, ordem inversa à do agrupador de recusas dos chamados (`app/folha/management/commands/pre_fechamento.py:85-113`, `app/pautas/services.py:278-299,390-395`, `app/chamados/services/fecho_runtime.py:130-142`). O conflito efetivo sobre uma mesma linha de Pauta e sua ocorrência em produção são [nao verificado].
-- O código também contém escritores indiretos com FK para Empresa, incluindo integração, rubricas, exportação e retrato (`app/folha/models.py:50-54,77,233,343-345`).
-
-Dados de bloqueios e dinheiro efetivamente afetado por cada porta em produção permanecem [nao verificado].
-
-_5727 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5729 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
