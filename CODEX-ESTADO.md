@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 12:55** · publicado em **20/12/2026 12:55** (UTC-3)
+> Ultima resposta processada: **20/12/2026 13:16** · publicado em **20/12/2026 13:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 13:16 · sessao 83855d28df1f · - · - · origem=Ronald (tmux)
+
+- Retenção ainda recorta pelas datas cadastrais em `app/folha/export.py:1434–1440`. A borda ainda dispensa `sem_celula` pela igualdade com D em `app/folha/export.py:1472–1482`.
+- Prontidão mantém dois portões próprios, snapshot em `app/folha/export.py:1243–1245` e cálculo ao vivo em `app/folha/export.py:1263–1267`. A grade consultada após o portão já usa o leitor único em `app/folha/export.py:329–338`.
+- A sonda pode chamar os retentores reais com o cadastro original e, para os dias `DENTRO` recuperados por `_fora`, com uma cópia em memória sem as datas que causam o recorte. Preserva as isenções, o veredito e os destinos de retenção e informativo. `app/folha/export.py:1378–1402,1416–1484`.
+- Para dinheiro, chamar `classificar_export` por lote de fechamentos afetados, com os motivos contrafactuais já medidos, e `montar_linhas_export` nos dois cenários. H12 continua anterior ao retentor e pode impedir alterações no TXT. `app/folha/export.py:802–852,879–904,983–988,1096–1102`.
+- Prova quantitativa, hashes e duração em produção [nao verificado]. Nenhum arquivo alterado.
+
+## 20/12 13:15 · sessao d168f006acf3 · - · - · origem=Ronald (tmux)
+
+- Entrada de obra em `CLAUDE.md:233–238`. Abaixo de 10 colaboradores, sem dinheiro errado exportado, encaminha-se cadastro ou lista ao DP. A estratificação por causa, com universo completo e controle de falsos positivos/negativos, está em `app/docs/CORTES.md:751`.
+- Fatia aberta, com DINHEIRO 1 e lista antes, em `app/docs/BACKLOG.md:1549` e `app/docs/PROMPTS.md:3571,3574`.
+- Validação cadastral já admite desligamento futuro legítimo. O agendamento grava a data e preserva o estado até efetivação. A reativação limpa a data. `app/colaboradores/services/desligamento.py:26–39,63–87,190–205,314–326`. A divergência entre leitores exige autoridade comum. `app/docs/LEIS.md:60,124`.
+- Travas antigas encerradas. ATELA pousada `app/docs/BACKLOG.md:2290`, PAR encerrada `:2179`, FOLHA-ONLINE encerrada `:2633`.
+- A sonda utiliza role `leitor`, GRANT SELECT, rede isolada e `tenant_command shell --schema=juliani`. `bin/sonda_leitura.sh:4–26,137–178,226–240`. Exemplo em `logs/` [nao verificado], diretório ausente na cópia.
+- Janela real por empresa em `app/ponto/janelas.py:48–69`.
+- Comparação real do TXT e dos retidos em `app/folha/management/commands/simular_folha.py:58–92,94–176`. A sonda deve chamar diretamente as funções da competência indicada e manter as linhas em memória. O modo `recalcular=True` grava, enquanto a consulta gravada e a modalidade `lido` têm autoridades distintas.
+- DINHEIRO 1 em `.claude/skills/dinheiro-e-exportacao/SKILL.md:20–30`. O impacto da fatia, o hash exportado e o tempo de execução em produção estão [nao verificado].
+
+## 20/12 13:14 · sessao 1c928277b108 · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e suíte [nao verificado] | onde: app/templates/core/dashboard_colaborador_v2.html:65
+
+## r.md — VINCULO-DE-HOJE-FORA-DO-CENSO, pr7
+
+### Alterações
+
+- `app/templates/core/dashboard_colaborador_v2.html:16,65,104,109` — matrícula, empresa e os três cartões condicionados à existência do colaborador.
+- `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:244` — asserções de HTTP 200 e ausência dos três links e da matrícula, preservando as asserções anteriores.
+- `app/colaboradores/tests/test_painel_situacional_recorte_pr4.py:257` — teste novo conferindo os três links com o ID da ficha do usuário e sua ausência para outro usuário sem ficha.
+- `app/core/tests/test_smoke_clique_painel_situacional_busca.py:746` — concedida `rbac_ver_inconsistencias` conforme exigida pela aba Disponibilidade (`app/colaboradores/views.py:2994`).
+
+### Conferência sem ficha
+
+- Os demais reverses do dashboard dispensam argumentos. Os filtros `default` e `capfirst` são compatíveis com o contexto fornecido pela view (`app/templates/core/dashboard_colaborador_v2.html:14,31,56,60,78,82,88,100,133,137`).
+- A view inicializa os indicadores e as iniciais mesmo sem ficha (`app/core/views.py:231–260`).
+- A comparação estática confirmou igualdade byte a byte com a base ao retirar exclusivamente os quatro pares de tags condicionais acrescentados. HTML efetivamente renderizado [nao verificado].
+
+### Mutantes para o RED-CERTO
+
+| Teste | Mutante exato | Falha esperada | [nao verificado]
+|---|---|---|
+| `test_regularizar_sem_dashboard_de_gestao_e_botao_pela_acao_situacional` | Retirar a guarda de Confirmar Batidas, mantendo seu conteúdo (`dashboard_colaborador_v2.html:65,71`). | `NoReverseMatch` no POST com `follow=True` (`test_painel_situacional_recorte_pr4.py:242`). |
+| `test_dashboard_exibe_atalhos_somente_com_ficha_do_usuario` | Apagar o bloco de Benefícios (`dashboard_colaborador_v2.html:104–107`). | `assertContains` falha para o usuário com ficha (`test_painel_situacional_recorte_pr4.py:268`). |
+| `test_botao_abre_painel_para_usuario_sem_staff_nem_dashboard_de_gestao` | Retirar `rbac_ver_inconsistencias` da lista (`test_smoke_clique_painel_situacional_busca.py:746`). | `403 != 200` em Disponibilidade (`test_smoke_clique_painel_situacional_busca.py:516`). |
+
+### Verificação
+
+Diff restrito aos três arquivos autorizados. `git diff --check` e análise sintática dos dois arquivos Python passaram.
+
+Execução dos testes Django, mutantes, smoke Chromium e suíte inteira [nao verificado]. Certificação pelo Code e opus [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/templates/core/dashboard_colaborador_v2.html, testemunha=ficha do usuario lida pela view dashboard, RED=app/colaboradores/tests/test_painel_situacional_recorte_pr4.py, quem-mais-le=app/core/views.py::dashboard, juizes novos=0, padrao=escritor unico
+
+## 20/12 13:14 · sessao 6a447564cf66 · - · - · origem=Ronald (tmux)
+
+- **Raio-X já corrigido.** A matriz usa os dias de `dias_que_seguram` para a pintura, e `furos_por_dia` só acrescenta detalhes dos marcos apagados. `app/folha/views.py:632–660,707–712`. O antigo recorte por demissão desapareceu. O rótulo de desligamento ainda consulta diretamente a data, `app/folha/views.py:701`.
+- `dias_que_seguram` chama `classificar_export` e obtém as datas pelo retentor real, `motivos_retencao_celula(com_dias=True)`. Portanto, a divergência que restar no retentor chega ao Raio-X. `app/folha/fora_da_folha.py:119–126,150–170`. Para medir os dias pintados, basta comparar as datas publicadas, mantendo a classificação real `fora/furo_espelho`. O detalhe dos marcos consulta a grade. `app/relatorios/furos.py:210–235`.
+- **Obra viva em ambos os arquivos:** RC1-6-EXPORT-FILTRO-NO-JUIZ, explicitamente registrada em `app/docs/BACKLOG.md:806`. A PAR deixou de travá-la em 17/12. A view passa os mesmos itens de `classificar_export` a `montar_linhas_export`. `app/folha/views.py:207–213,248–260`. Colisão de hunks atual [nao verificado], pois a cópia carece do repositório Git.
+- A RAIOX-DIAS-DERIVA está no ar desde 13/12, merge `00d5b2e31`, com sobras abertas na fila própria. `app/docs/BACKLOG.md:749–750`. A RAZAO-DA-SOBRA pousou em `c45e9d33a`. `app/docs/RELATO.md:4672`.
+- Validação ou aviso cadastral não resolve a divergência estrutural perante a autoridade única. `app/docs/LEIS.md:60,124`.
 
 ## 20/12 12:55 · sessao f2586d47c027 · PISTA-PESO · construtor · origem=Code
 
@@ -1893,295 +1955,4 @@ O contexto existente `_colaborador_do_evento_travado` já toma Empresa→Colabor
 
 Nenhuma escrita ou execução de banco realizada.
 
-## 20/12 12:23 · sessao 926e03024dce · - · - · origem=Ronald (tmux)
-
-**BLOQUEIA 3 confirmado.** A pauta lê `Empresa` antes da trava, trava somente pelo PK e calcula a janela com a instância anterior. Uma alteração confirmada de corte 21 para 15 desloca 18/10 de outubro para novembro, mas a pauta continua consultando outubro e pode registrar esse dia indevidamente. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101`, `:104`, `:117`, `:149`; `app/ponto/janelas.py:22`, `:36`, `:48`; `app/escala/services/cadastro_realidade.py:538`.
-
-- O POST de cadastro grava pela porta `atualizar_empresa`, que executa `save()` integral. O admin também permite editar o corte. Ambos disputam fisicamente a mesma linha que `travar_entrega` seleciona com `FOR NO KEY UPDATE`, apesar de dispensarem a chamada explícita à porta. Portanto, reler a Empresa depois da trava fecha essa janela. `app/colaboradores/views.py:540`, `:575`; `app/colaboradores/services/estrutura.py:18`; `app/colaboradores/admin.py:7`; `app/folha/export.py:599`.
-- O gesto básico já existia na k3, pelo lado removido do patch x_3. A m4 amplia seu alcance às competências marcadas externamente. O defeito bloqueia por bug provado no caminho da fatia e mistura silenciosa da competência da pauta. Alteração monetária ou do TXT decorrente dessa pauta [nao verificado]. `CLAUDE.md:162`; `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:105`, `:117`, `:149`.
-- Cura mínima: obter a Empresa atual depois da aquisição da trava existente e entregar essa instância aos leitores da janela. A própria `travar_entrega` pode devolver a instância do `select_for_update`, mantendo seu registro e a mesma ordem. `app/folha/export.py:612`; `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:104`.
-- RED em `TransactionTestCase`, com beco em 18/10 e outubro marcado. Intercalar a confirmação do corte 15 por escritor real em conexão independente após materializar o queryset do comando, antes de adquirir a trava. Exigir ausência de pauta de outubro. A testemunha existente de beco usa gravações diretas de célula e ata. `app/folha/tests/test_consumidores_competencia_paga.py:394`; `app/escala/tests/test_f3_beco1_folga_na_lista.py:91`, `:120`.
-
-**Outros sítios relevantes**
-
-| Sítio | Evidência |
-|---|---|
-| Gerar TXT | Empresa lida antes da trava e usada para corte, faltas, flags e limite de HE. `app/folha/views.py:145`, `:157`, `:260`; `app/folha/export.py:851`, `:935`, `:1137`. |
-| Fechamento | Colaboradores e empresas materializados antes da trava de Empresa. Confere posteriormente o identificador da empresa, conservando os demais insumos antigos. `app/ponto/services/fechamento.py:771`, `:782`, `:791`, `:859`, `:1132`. |
-| Regeneração de células | Estoque de janelas protegidas consultado antes do atomic e utilizado após as travas. `app/ponto/portas/celula.py:257`, `:273`, `:284`, `:342`; `app/ponto/management/commands/gerar_celulas.py:163`, `:185`. |
-| Cartório | Colaborador previamente carregado, travas E/C, releitura somente das células e consulta de competência pelo colaborador anterior. `app/ponto/management/commands/processar_cartorio.py:62`, `:69`; `app/ponto/services/cartorio.py:1067`, `:1091`, `:1414`. |
-| Lavra/revisão de HE | Seleção e limite anteriores à trava do retrato, que não serializa o cadastro da Empresa. `app/ponto/management/commands/lavrar_he_pendente.py:31`; `app/ponto/services/he_pendente_lavrado.py:192`, `:226`, `:268`, `:292`; `app/ponto/portas/he.py:526`, `:549`. |
-| Selo dos leitores | Empresa e ativação da janela anteriores à trava de Empresa; retrato posterior usa a instância recebida. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:29`, `:40`, `:43`, `:49`. |
-
-O regerador de TXT exemplifica a sequência correta, travando e consultando a Empresa em seguida. `app/folha/management/commands/regerar_txt_dominio.py:67`.
-
-`donos_relidos_sob_a_trava` já confere o registro de Colaborador e devolve a instância com Empresa carregada, enquanto `travar_entrega` atualmente devolve `None`. A proteção do corte exige também a precedência da trava da Empresa correspondente. `app/chamados/services/trava_do_colaborador.py:103`, `:135`; `app/folha/export.py:599`, `:650`.
-
-O corte literal `ENTRADA-E-LACO-POR-CLASSE-1912-1600` não foi localizado no material consultado [nao verificado]. Os cortes disponíveis exigem medida de impacto e estratificação pela causa. Não existe medida dos três contraexemplos nos anexos fornecidos [nao verificado]. `app/docs/CORTES.md:736`, `:743`.
-
-## 20/12 12:22 · sessao 41fb6a83e53f · - · - · origem=Ronald (tmux)
-
-**BLOQUEIA 1 confirmado, com regressão específica da m4.**
-
-- A fábrica recebe `colab` com Empresa materializada em `app/chamados/reconciliador.py:1714-1718`. Ela usa o PK recebido e carrega outras instâncias de Colaborador e Empresa pelas células, sem atualizar a instância original. `app/chamados/services/fabrica_da_celula.py:290-304`.
-- O admin pode salvar o limite de HE, pois somente o regime trabalhista é readonly. `app/colaboradores/admin.py:7-19`. O `save` delega ao ORM. `app/colaboradores/models.py:172-175`.
-- A fábrica trava Colaborador, cuja linha é distinta da Empresa. `app/chamados/models.py:3301-3306`. O UPDATE cadastral da Empresa conflita fisicamente com o `select_for_update(no_key=True)` da mesma linha empregado por `travar_entrega`. `app/folha/export.py:611-618`.
-- Com limite 0→15 confirmado durante a fábrica, o consumidor ainda usa zero, pula o atomic da HE e baixa o evento. `app/chamados/reconciliador.py:1721-1727`, `:1733-1741`.
-- A base, pelo trecho removido de x_3, carregava Colaborador sem `select_related` e chamava `decidir_eventos` imediatamente após a fábrica. A leitura lazy do limite ocorria então. `app/ponto/services/ponta_pequena.py:115-123`. Existia a janela após essa leitura, mas a m4 introduziu o descarte pela fotografia anterior à aquisição da trava.
-- Bloqueia por regressão e bug comprovável no caminho produtivo da fatia. `CLAUDE.md:162-167`. O limite decide se a ponta demanda intervenção humana, sem alterar o dinheiro. `app/colaboradores/models.py:82-89`.
-
-**Cura existente.** `_colaborador_do_evento_travado` já oferece a ordem Empresa–Colaborador, releitura conjunta, conferência da empresa e retomada quando houve transferência. `app/ponto/services/fechamento.py:2322-2343`. É usado pelo efeito financeiro serializado pós-commit. `app/ponto/services/fechamento.py:2261-2276`, `:2291-2296`.
-
-Reutilizar esse contexto no atomic separado da HE para todo colaborador presente, inclusive limite zero, antes dos atalhos de `decidir_eventos`. `app/chamados/reconciliador.py:1721-1727`, `app/ponto/services/ponta_pequena.py:49-66`, `:94-123`. Preservar o comportamento para colaborador desaparecido. A mudança de empresa exige retomar em transação própria, nunca tomar outra Empresa depois de Colaborador. `app/folha/export.py:650-665`.
-
-**RED:** estender T9 com janela de HE vigente, ponta real de nove minutos e competência aberta. Após a leitura da Empresa com limite zero, durante a fábrica, outro ator confirma o POST cadastral alterando o limite para 15. Após a conclusão da fábrica, exigir decisão `NAO`, origem sistema, nove minutos, e baixa normal. Hoje a decisão falta. A prova de limite zero estável deve continuar exigindo ausência de decisão e espelho, com a ordem de trava corrigida. `app/folha/tests/test_consumidores_competencia_paga.py:252`, `app/chamados/reconciliador.py:1721-1741`. Execução [nao verificado].
-
-**Demais sítios encontrados.**
-
-| Sítio | Situação |
-|---|---|
-| `app/ponto/management/commands/lavrar_he_pendente.py:31-38`, `app/ponto/services/he_pendente_lavrado.py:192-209` | Empresa, corte e limite anteriores aos atos individuais de revisão. |
-| `app/ponto/portas/he.py:151-167`, `:517-528`, `:549-558` | Revogação recebe limite anterior, trava Colaborador e adquire Empresa somente pela guarda antiga. |
-| `app/ponto/services/he_pendente_lavrado.py:224-230` | Publicação trava retrato, empregando Empresa e janela anteriores. |
-| `app/ponto/management/commands/recusar_ponta_pequena.py:56-64`, `:79-100`, `app/ponto/portas/he.py:379`, `:394-416` | Vigia seco utiliza Empresa e limite anteriores à trava do Colaborador e da decisão. Efeito de leitura. |
-| `app/folha/views.py:145`, `:157-158`, `:167-183` | Exportação carrega Empresa antes de travá-la e entrega a instância original ao portão. |
-| `app/ponto/portas/celula.py:255-257`, `:264-286` | Consulta competências antes de travar Empresa e Colaborador. |
-| `app/ponto/services/fechamento.py:771-791`, `:1111-1138`, `:1141` | Materializa colaboradores e Empresas antes das travas. Confirma apenas FK, usando cadastro e resultado anteriores. |
-| `app/folha/management/commands/regerar_txt_dominio.py:64-76`, `:91` | Controle correto: trava Empresa e depois carrega a instância. |
-
-Central de HE e seleção de competências são leituras sem aquisição de trava própria. `app/ponto/services/gestao_he.py:469-494`, `app/ponto/services/he_pendente_lavrado.py:330-346`. A cobrança materializa seleção e cache antes do envio, também sem trava nessa seleção. `app/chamados/services/cobranca_folha.py:62-68`, `app/chamados/views_cobrar.py:91-97`, `:116`.
-
-**Classe:** k3 e m4 compartilham a família de incoerência temporal de leitura, mas a causa concreta de k3 era a eleição TXT mediante segunda consulta de acervo. Essa causa foi curada pela materialização única. `app/folha/models.py:234-270`, `app/folha/export.py:700`, `app/folha/services/competencia_paga.py:59`. A m4 introduz a decisão cadastral anterior à trava. `app/chamados/reconciliador.py:1721`. Os arquivos dos dois resumos são distintos, portanto o gatilho literal de arquivo idêntico da PARADA 3(c) não se satisfaz. `CLAUDE.md:212-218`, anexos x_1 e x_2, primeira linha.
-
-Minha recomendação é continuar a obra com a cura da classe pelas portas existentes, condicionada à verificação dos bloqueios restantes e sem migração pela metade. `app/docs/LEIS.md:59-60`, `app/docs/BACKLOG.md:2546`, `CLAUDE.md:162-170`. Ocorrência produtiva, quantidade de colaboradores e minutos efetivamente afetados [nao verificado]. Nenhuma escrita de arquivo realizada.
-
-## 20/12 12:16 · sessao 2e5a124de724 · O38 · construtor · origem=Code
-
-RESUMO: verde 0 | proximo: Code certificar os testes | onde: app/chamados/tests/test_dia_batida_c1.py:320
-
-## Entrega
-
-- **D1:** Injetada a classe real `Resultado` por `resultado_da_fonte()` no único ambiente que executa `_materializar_uma`. `app/chamados/tests/test_dia_batida_c1.py:320,343`.
-- **D2:** Dublê retorna `{q.pk: 'batida_criada'}`. `app/chamados/tests/test_validacao_respeita_tranca.py:91`.
-- **D3:** O teste utiliza banco de teste. O recibo persiste a validação pela fixture canônica antes do retorno. `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:41,180-184`.
-- **D4:** Diff limitado aos três arquivos autorizados, com todas as asserções preservadas.
-
-## RED e mutantes
-
-Reversões pontuais para certificação pelo Code.
-
-| Mutante | Falha esperada |
-|---|---|
-| Remover `Resultado=resultado_da_fonte()` | Falha ao resolver `Resultado` em `app/chamados/services/materializacao.py:2138`. |
-| Restaurar `return_value=True` | Recusa por ausência do mapa em `app/chamados/services/materializacao.py:2227`. |
-| Remover `carimbar_na_fixture` do recibo | Contagem de validadas igual a zero, contrariando `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:190`. |
-
-## Conferência
-
-Sintaxe AST aprovada nos três arquivos. `git diff --check` aprovado.
-
-Suite, REDs e mortes dos mutantes [nao verificado]. Certificação pelo Code e opus verificador pendente. [nao verificado]
-
-LEI-AKITA: origem=contrato real da unidade de plantio nos dubles, testemunha=desfecho devolvido pelo materializador, RED=app/chamados/tests/test_dia_batida_c1.py:363, quem-mais-le=app/chamados/services/materializacao.py:2295 e app/chamados/services/validacao.py:857 e app/chamados/views_cobrar.py:228, juizes novos=0, padrao=juiz unico.
-
-## 20/12 12:15 · sessao 0efecc1947e1 · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 7 | proximo: corrigir as releituras sob trava e certificar novamente | onde: app/chamados/reconciliador.py:1721
-
-## Achados bloqueantes
-
-### BLOQUEIA 1 — O consumidor pode baixar um evento usando o limite de HE anterior à trava
-
-O consumidor carrega a Empresa no atomic da fábrica. Depois do commit, decide se abrirá o atomic da HE usando essa instância, sem releitura quando o limite é zero. `app/chamados/reconciliador.py:1716`, `:1721`.
-
-Contraexemplo:
-
-1. Uma empresa tem janela de HE vigente e limite de decisão automática igual a zero.
-2. O consumidor carrega essa empresa e executa a fábrica.
-3. Durante a fábrica, o administrador altera o limite para 15. A fábrica segura somente o Colaborador.
-4. O consumidor usa o zero anteriormente carregado, pula a HE e baixa o evento.
-5. Um dia encerrado, com ponta de nove minutos e competência aberta, fica sem decisão.
-
-O cadastro permite alterar o limite pelo admin. O evento pode nascer pela porta real da célula. A baixa ocorre mesmo sem ter entrado em `decidir_eventos`. `app/colaboradores/admin.py:7`, `app/ponto/portas/celula.py:1513`, `app/chamados/reconciliador.py:1721`, `:1741`.
-
-O teste T9 verifica o limite zero estável. Ele não intercala a alteração do cadastro entre as duas transações. `app/folha/tests/test_consumidores_competencia_paga.py:252`.
-
-### BLOQUEIA 2 — Abandono pode consultar K10 para uma empresa e gravar a falta de um colaborador de outra
-
-O comando guarda a instância do colaborador antes de travar as empresas. A consulta K10 e a criação da ausência continuam usando essa instância. `app/ponto/management/commands/marcar_abandono_provisorio.py:72`, `:77`, `:99`, `:105`.
-
-Contraexemplo:
-
-1. O colaborador é candidato ao abandono na empresa A, com competência aberta.
-2. O cadastro transfere o colaborador para B, cuja competência está marcada como paga.
-3. O comando trava A e consulta K10 para A.
-4. A porta de ausência grava a falta pelo identificador do colaborador, agora pertencente a B.
-
-A transferência tem escritor real. A porta de ausência adquire as travas pelos identificadores recebidos e prossegue para a criação sem conferir novamente a empresa do colaborador. `app/colaboradores/views.py:1432`, `:1461`, `app/colaboradores/services/colaborador.py:152`, `app/ponto/services/ausencia.py:480`, `:481`, `:674`, `:706`.
-
-A proteção adotada na recusa automática de HE já demonstra a conferência necessária. `app/ponto/portas/he.py:398`.
-
-### BLOQUEIA 3 — A pauta pode lavrar dias na competência errada após alteração do corte
-
-A pauta recebe a Empresa do queryset anterior à trava e calcula a janela usando a mesma instância depois de adquirir a trava. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:101`, `:104`, `:117`.
-
-Contraexemplo:
-
-- Empresa com corte 21, competência 10/2026 marcada como paga.
-- Após a leitura da Empresa, o cadastro confirma corte 15.
-- A pauta toma a trava e utiliza o corte antigo.
-- Um beco de folga em 18/10 entra na pauta de outubro, embora pelo cadastro confirmado pertença a novembro, que pode estar aberto.
-
-O corte tem escritor real e a consulta do beco aceita a janela recebida. `app/colaboradores/views.py:551`, `:578`, `app/colaboradores/services/estrutura.py:18`, `app/ponto/janelas.py:22`, `:36`, `app/escala/services/cadastro_realidade.py:538`, `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:149`.
-
-A ocorrência efetiva dos três contraexemplos em produção é [nao verificado].
-
-## Achados de fila
-
-| Achado | Contraexemplo e evidência |
-|---|---|
-| FILA 1 — Reaplicação da migration ainda aceita parte dos esquemas incompatíveis | Tabela com todas as colunas nomeadas e índice parcial correto, porém sem FK de autoria, passa pela conferência. `app/folha/migrations/0014_competenciapagaforadosistema.py:21` |
-| FILA 2 — Catraca incompleta para formulários | Dentro de `save_model`, `f = form` seguido de `f.save()` escapa da proibição literal e da atribuição pelo parâmetro `obj`. `app/core/censo_escritas.py:609`, `:734`, `app/folha/tests/test_chokepoint_folha_gate.py:125` |
-| FILA 3 — RED com estado montado diretamente | O holerite recebe o estado publicado correto, porém sem executar a publicação. T8 e T10 recebem nove minutos de um espelho simulado mesmo com a janela de HE desligada na fixture. `app/folha/tests/test_competencia_ja_paga.py:221`, `app/folha/tests/test_consumidores_competencia_paga.py:217`, `app/ponto/tests/test_o214_ponta_pequena.py:53`, `app/colaboradores/models.py:58`, `app/ponto/services/espelho.py:743` |
-| FILA 4 — K10 ainda pode combinar dois instantes | K10 lê ausência de marca. Outra transação marca o pagamento e depois revoga o TXT sem substituta. K10 lê o TXT revogado e responde falso, embora tenha havido pagamento durante todo o intervalo. A porta de invalidação admite esse ato, mas seu chamador de produção sem substituta é [nao verificado]. `app/folha/services/competencia_paga.py:52`, `:56`, `app/folha/models.py:174` |
-| FILA 5 — Desfazimento sem retomada automática da recusa | Evento baixado enquanto a competência estava marcada. Desfeita a marca, a decisão volta a ser elegível, porém o vigia pode considerar o evento anterior suficiente. Dias históricos também ficam fora de sua janela ordinária. `app/folha/services/competencia_paga.py:124`, `app/chamados/reconciliador.py:1741`, `app/ponto/services/vigia_de_hora.py:108`, `:120`, `:163` |
-| FILA 6 — Vocabulário de entrega passou a representar pagamento | Uma competência exclusivamente marcada recebe `entregue=True`, motivo `competencia entregue` e pode produzir `todas_entregues=True`. `app/ponto/portas/he.py:411`, `app/ponto/services/ponta_pequena.py:35`, `app/ponto/services/gestao_he.py:519`, `app/templates/relatorios/index.html:129` |
-| FILA 7 — K10 ausente do registro vivo de juízes | Há autoridade implementada e chamada, mas a declaração de pagamento não consta junto de K6–K9. `app/folha/services/competencia_paga.py:37`, `app/core/juizes.py:185`, `:352`, `:362` |
-
-## 1. Cura dos achados da k3
-
-| Achado de x_4 | Veredito |
-|---|---|
-| Dupla leitura concorrente da vigência | **Curado na origem.** K6 e K10 elegem o vigente sobre o acervo já materializado. O desempate permanece `(gerado_em, pk)`. `app/folha/export.py:700`, `app/folha/models.py:234`, `:244`, `app/folha/services/competencia_paga.py:59` |
-| Migration aceita tabela sem restrição | **Curado para o contraexemplo original.** Confere colunas, unicidade, ordem das colunas, validade e predicado parcial. Resta FILA 1. `app/folha/migrations/0014_competenciapagaforadosistema.py:21` |
-| Gerente reverso e `form.save()` | **Parcialmente curado.** O gerente reverso foi eliminado no modelo e migration. A proibição direta de `form.save()` existe no teste específico. Resta FILA 2. `app/folha/models.py:78`, `app/folha/migrations/0014_competenciapagaforadosistema.py:68`, `app/folha/tests/test_chokepoint_folha_gate.py:109`, `:120` |
-| Reversão antes do commit ou em outro banco | **Curado para os casos originais.** A reversão aplicada trava as empresas do manifesto antes da consulta e distingue carga inexistente de carga inteiramente desfeita. `app/folha/management/commands/carregar_competencias_pagas.py:112`, `:118` |
-| Fixture de holerite pendente | **Estado corrigido.** A testemunha da publicação real continua pendente na FILA 3. `app/folha/tests/test_competencia_ja_paga.py:221`, `app/holerite/management/commands/processar_lote_holerite.py:127` |
-
-A cura da vigência também alcança a carga de tarefa, o histórico por competência, o regerador e os dois leitores do vigia de TXT. `app/chamados/services/tarefa_do_dia.py:619`, `app/folha/haiku_export.py:69`, `app/folha/management/commands/regerar_txt_dominio.py:74`, `app/folha/services/vigia_txt.py:215`, `:300`.
-
-## 2. Semântica dos consumidores
-
-Em estado estável, K10 responde:
-
-| Estado | K6 | K10 |
-|---|---|---|
-| TXT vigente | Sim | Sim |
-| TXT revogado sem substituta e sem marca | Não | Não |
-| Somente marca ativa | Não | Sim |
-| Marca desfeita sem TXT vigente | Não | Não |
-| Sem fechamento, com marca ativa | Não | Sim |
-| Sem fechamento, sem marca e sem TXT | Não | Não |
-
-`app/folha/export.py:700`, `app/folha/services/competencia_paga.py:52`, `:64`.
-
-### Consumidores migrados
-
-| Consumidor | Pergunta e efeito da troca |
-|---|---|
-| Cobrança | **Pagamento.** Conserva empresa, competência do dia e cache. Passa a excluir da cobrança a marcada externamente. `app/chamados/services/cobranca_folha.py:62` |
-| Competências a lavrar | **Pagamento da anterior.** Conserva a corrente incondicional e exclui a anterior marcada externamente. `app/ponto/services/he_pendente_lavrado.py:341` |
-| Central de HE | **Pagamento.** Também exclui a corrente marcada, conservando os recortes por empresa e competência. `app/ponto/services/gestao_he.py:473` |
-| Leitura da ponta pequena | **Pagamento.** Passa a vetar a recusa automática por marca ativa. `app/ponto/services/ponta_pequena.py:58` |
-| Porta da recusa | **Pagamento.** A marca passa a impedir criação ou reativação da decisão automática. A decisão humana conserva sua porta. `app/ponto/portas/he.py:410`, `:422`, `:178` |
-| Abandono | **Pagamento.** Veta somente a falta do alcance adicional. O alcance anterior continua passando diretamente à porta de ausência. `app/ponto/management/commands/marcar_abandono_provisorio.py:96` |
-| Pauta de folga | **Pagamento.** Passa a criar pauta para a marcada externamente, usando texto correspondente à fonte e a mesma identidade da pauta. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:32`, `:105`, `:139` |
-
-Há uma consequência adicional da seleção da anterior. O cron de HE deixa de chamar `apurar_lote` nessa competência quando ela está marcada. Essa função também revisa e revoga recusas antigas. Portanto, a troca restringe tanto a publicação do retrato quanto essa revisão automática. `app/ponto/management/commands/lavrar_he_pendente.py:34`, `app/ponto/services/he_pendente_lavrado.py:195`, `:206`.
-
-A cobrança passa a contar `paga_fora`, mas a view ainda devolve somente `fora_da_folha_exportada` e `fora_da_folha_sem_data`. Trata-se da pendência expressamente reservada ao próximo lote em D3. `app/chamados/services/cobranca_folha.py:70`, `app/chamados/views_cobrar.py:109`.
-
-### Convivência de K6 e K10 na mesma operação
-
-A pauta consulta K10 para escolher a competência e, pelo predicado do beco, chega à tarefa do dia, que continua consultando K6. Em uma competência exclusivamente marcada, K10 autoriza a pauta enquanto K6 ainda permite determinadas extensões administrativas da tarefa. Isso pode alterar a composição do beco conforme a fonte do pagamento. As duas perguntas têm finalidades distintas no código. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:105`, `:118`, `app/escala/services/cadastro_realidade.py:552`, `:558`, `app/chamados/services/tarefa_do_dia.py:289`, `:620`.
-
-O consumidor do outbox também pode fabricar pergunta de limbo pelo K6 e vetar a HE automática pelo K10. O primeiro decide o destino da cobrança da célula e o segundo decide a recusa da HE. `app/chamados/services/fabrica_da_celula.py:216`, `:225`, `app/ponto/services/ponta_pequena.py:62`.
-
-A equivalência integral dos encaminhamentos de uma competência marcada e de uma exportada permanece [nao verificado]. Os consumidores ainda reservados ao lote seguinte não foram contabilizados como achados.
-
-## 3. Ordem das travas
-
-| Caminho | Ordem observada |
-|---|---|
-| Marcar e desfazer | Empresa, escrita da marca, trilha. `app/folha/services/competencia_paga.py:108`, `:130` |
-| Carga e reversão | Empresas em ordem crescente de PK, depois marcas. `app/folha/management/commands/carregar_competencias_pagas.py:85`, `:112` |
-| Recusa automática com escrita | Empresa, Colaborador, DecisaoHE, conferência de precedência e LOCK SHARE do TXT. `app/ponto/portas/he.py:376`, `:379`, `:398`, `:409` |
-| Recusa automática em dry-run | Colaborador e DecisaoHE, sem escrita. `app/ponto/portas/he.py:379`, `:413` |
-| Pauta | Empresa, leitura da fonte e do beco, escrita da pauta. Ressalva do BLOQUEIA 3. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:102` |
-| Abandono | Empresas candidatas, depois Colaborador pela porta da ausência. Ressalva do BLOQUEIA 2. `app/ponto/management/commands/marcar_abandono_provisorio.py:77`, `app/ponto/services/ausencia.py:84` |
-
-### Chamadores da recusa automática
-
-- `decidir_dias` é o chamador da escrita. `decidir_eventos` o alimenta pelo outbox. `app/ponto/services/ponta_pequena.py:110`, `:123`.
-- O comando vigia utiliza `dry_run=True`. `app/ponto/management/commands/recusar_ponta_pequena.py:99`.
-- Se o chamador chega com Colaborador travado sem Empresa anterior, a porta não adquire Empresa tardiamente. Uma decisão já vigente retorna idempotentemente. Para uma decisão nova ou revogada, a conferência levanta `EntregaNaoTravada` antes da escrita. `app/ponto/portas/he.py:376`, `:381`, `:399`, `app/folha/export.py:658`.
-- Se a Empresa mudou, a porta utiliza o colaborador relido sob a trava e exige precedência da empresa relida. `app/ponto/portas/he.py:398`.
-
-### Consumidor do outbox
-
-O chamador de produção localizado é o management command, protegido pela exclusividade por schema. Ele chama o consumidor sem atomic externo declarado. `app/chamados/management/commands/consumir_eventos_celula.py:17`, `:31`, `app/chamados/reconciliador.py:1548`, `:1557`.
-
-Existe uma etapa financeira anterior e preexistente que trava `EventoCelula` antes de encaminhar o recálculo. Sua ordem merece ser considerada em qualquer certificação global de travas. `app/chamados/reconciliador.py:1762`, `:1769`.
-
-### Relação com as demais portas
-
-- Batida de chão grava pela porta e encaminha o fechamento por evento. `app/ponto/registro_batida.py:203`, `:223`, `:228`.
-- Recálculo por evento agenda o efeito após commit e o efeito financeiro toma Empresa antes do Colaborador. `app/ponto/services/fechamento.py:2294`, `:2336`.
-- Cartório toma Empresa antes do Colaborador na lavra ordinária e possui tratamento da ordem inversa. `app/ponto/services/cartorio.py:1081`, `:1091`, `:2435`.
-- Exportação e regeração tomam Empresa antes da montagem e do registro do TXT. `app/folha/views.py:157`, `:300`, `app/folha/management/commands/regerar_txt_dominio.py:67`, `:124`.
-
-Não encontrei um ciclo novo demonstrável entre essas portas e a aquisição Empresa–Colaborador da recusa automática. Execução concorrente dessas combinações [nao verificado].
-
-## 4. Entrega, falha e repetição do outbox
-
-| Situação | Resultado |
-|---|---|
-| Recusa efetuada | Confirma a decisão e posteriormente baixa o evento. `app/chamados/reconciliador.py:1727`, `:1741` |
-| Competência paga | K10 veta a decisão e o evento recebe baixa normal. `app/ponto/services/ponta_pequena.py:64`, `app/chamados/reconciliador.py:1741` |
-| Falha na fábrica | O atomic da fábrica reverte e o evento recebe tentativa e erro. `app/chamados/reconciliador.py:1714`, `:1728`, `:1735` |
-| Falha na recusa | A fábrica anteriormente confirmada permanece. O atomic da HE reverte e o evento continua sem baixa. `app/chamados/reconciliador.py:1722`, `:1735` |
-| Falha repetida | Após cinco tentativas o evento sai da fila viva e entra no contador de mortos. `app/chamados/reconciliador.py:1542`, `:1582`, `:1588` |
-| Adiamento | Continua pendente sem consumir tentativa. `app/chamados/reconciliador.py:1736` |
-
-A repetição da fábrica consulta novamente a célula e desconta os motivos já existentes. A repetição da HE encontra a decisão vigente e retorna sem gravar outra. `app/chamados/services/fabrica_da_celula.py:154`, `:290`, `app/ponto/portas/he.py:381`.
-
-T10 morde precisamente a separação dos atomics e a repetição das perguntas. A baixa silenciosa pela seleção antiga do limite e a retomada depois do desfazimento não são exercitadas. `app/folha/tests/test_consumidores_competencia_paga.py:297`, `app/chamados/reconciliador.py:1721`.
-
-## 5. Campos, unidades e relógio
-
-| Campo ou valor | Escritor e leitor |
-|---|---|
-| Marca `empresa_id`, `mes`, `ano`, `ativo`, autoria, motivo, datas e `carga_id` | Escrita em `marcar`/`desfazer`. Leitura por K10, admin, planejamento e reversão. `app/folha/services/competencia_paga.py:84`, `:113`, `:139`, `app/folha/admin.py:15`, `app/folha/management/commands/carregar_competencias_pagas.py:23`, `:116` |
-| TXT `gerado_em`, `pk`, `invalidada_em` | Registro e invalidação pelo modelo. Vigência por maior par `(gerado_em, pk)` e validade por ausência de invalidação. `app/folha/models.py:189`, `:205`, `:234`, `app/folha/export.py:703` |
-| Dia da competência | Janela da empresa, identificada pelo mês e ano do fim. Limites inclusivos. Corte 15 faz 14/12 pertencer a dezembro e 15/12 a janeiro seguinte. `app/ponto/janelas.py:22`, `:36`, `app/folha/services/competencia_paga.py:29` |
-| `EventoCelula.data`, `criado_em` | Porta de emissão grava o dia da célula. Consumidor usa o máximo entre o instante da rodada e o instante dos eventos daquele dia. `app/ponto/portas/celula.py:1524`, `app/escala/models.py:2021`, `app/ponto/services/ponta_pequena.py:119` |
-| `processado_em`, `tentativas`, `erro` | Consumidor grava a baixa ou a falha. A fila consulta ausência de baixa e tentativas restantes. `app/chamados/reconciliador.py:1733`, `:1582` |
-| `limite_decisao_he_min`, minutos da ponta e `minutos_na_decisao` | Limite cadastral em minutos, espelho como fonte dos minutos e porta HE como escritor da decisão. A borda é inclusiva, 15 cabe no limite 15. `app/colaboradores/models.py:82`, `app/ponto/services/he_pendente_lavrado.py:90`, `app/ponto/portas/he.py:67`, `:313` |
-| Abandono | Parte do dia do turno, conserva o instante da entrada e compara com a meia-noite civil local. `app/ponto/management/commands/marcar_abandono_provisorio.py:33`, `:65`, `:97` |
-
-O projeto configura `America/Sao_Paulo` e datetimes com fuso. Não identifiquei nova conversão de unidade ou calendário paralelo nesses consumidores. `app/config/settings/base.py:94`, `:96`, `app/ponto/janelas.py:72`, `app/ponto/services/fechamento.py:1983`.
-
-A ressalva temporal e semântica está nos BLOQUEIAS 1–3 e nas FILAS 4–6.
-
-## 6. Migration e marca
-
-- **Ida.** Cria cadastro com FKs protegidas, histórico e unicidade da marca ativa por tripla. `app/folha/migrations/0014_competenciapagaforadosistema.py:52`.
-- **Volta.** Retira o modelo do estado migratório, preservando fisicamente a tabela. `app/folha/migrations/0014_competenciapagaforadosistema.py:40`.
-- **Reaplicação.** Reutiliza a tabela preservada após as conferências de esquema. Há RED para coluna e restrição ausentes, além da preservação do histórico. `app/folha/tests/test_competencia_ja_paga.py:496`, `:518`, `:540`.
-- **Carga.** Abrange empresas cadastradas, inclusive inativas, até agosto de 2026. Exclui marcas já ativas, grava manifesto e utiliza a porta. `app/folha/management/commands/carregar_competencias_pagas.py:23`, `:85`, `:94`.
-- **Reversão.** Exige o UUID da carga, atividade da marca e presença da tripla no manifesto. Preserva marca substituta de outro lote. `app/folha/management/commands/carregar_competencias_pagas.py:116`.
-- **Tenants.** `folha` está no conjunto de apps dos tenants e a migration respeita o router. O RED apresentado usa uma conexão. Ida, volta e reaplicação em dois ou mais schemas efetivos [nao verificado]. `app/config/settings/saas.py:34`, `:45`, `:93`, `app/folha/migrations/0014_competenciapagaforadosistema.py:14`, `app/folha/tests/test_competencia_ja_paga.py:540`.
-
-## 7. RED, dublês e mutantes
-
-### Qualidade das testemunhas
-
-As marcas A são produzidas pela porta `marcar`, B usa `ExportacaoDominio.registrar`, D registra e invalida o TXT. Os consumidores principais são chamados diretamente. `app/folha/tests/test_consumidores_competencia_paga.py:43`, `:73`, `:124`, `:217`.
-
-A prova de abandono cria escala, gera células, confirma o turno aberto real e invoca o comando. A batida inicial é inserida por `bulk_create`. `app/ponto/tests/test_abandono_nucleo.py:55`, `:70`, `:74`.
-
-T10 injeta diretamente ata 
-
-[truncado em 20000 de 25652 caracteres]
-
-_5630 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5634 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

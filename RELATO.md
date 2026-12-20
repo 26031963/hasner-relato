@@ -1410,6 +1410,13 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 12:55 PRE-APROVADO (a): sonda_45 tinha a vez da VM desde 12:33 sem ter comecado; encerrada e recolocada no fim da fila para a bateria de host da cj4 passar (comboio primeiro). Nada medido se perdeu.
 - 12:56 colhido PISTA-PESO construtor_c12/r.rc (12:55 rc=0): diff lido e aceito; o servidor da volta muda uma linha so sobre o de hoje. Tirei do selo um formato de date sem chamador (L-111); os 4 casos tocados passaram na copia. Commit 1f6da6e6c.
 - 12:56 DESPACHO PISTA-PESO: prova_c12 (4 controles, 3 RED, 4 mutantes) e volta_c12 -> sessao, na vez da VM | verif_c12 -> Codex, encadeado
+- 13:10 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_pr6/r.rc (13:09 rc=1): 21003 testes, 4 vermelhos, 3 causas. Usuario sem ficha e sem dashboard de gestao recebe erro 500 na tela do colaborador (defeito anterior, no caminho, cura na pr7); o teste do botao nao dava a permissao da aba Disponibilidade; MAPA.md derivado sem regerar. O controle do recorte_pr6 mostra os mesmos dois de comportamento; verif_pr6 saira rc=3.
+- 13:10 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1: construtor_pr7
+- 13:10 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_pr7 -> Codex | derivados, commit, recorte e volta -> sessao
+- 13:12 RETOMA-VAGA repetida e retomada pelo HANDOFF (ja recebidas 12:10): VINCULO pr7 na vaga 1 desde 13:10. Vaga 2 sem obra que abra: as copias prontas estao em cadeia nas pistas e as de contrato pronto esperam INTERVALO, O38, REABRIR ou DIA-DA-BATIDA.
+- 13:12 BECO-FATIA-3-EXPORT-FORA: travas antigas cairam (ATELA no ar; FOLHA-ONLINE e PAR encerradas); trava de hoje = INTERVALO e COMPETENCIA mudam app/folha/export.py (RAIAS 1). Adianta a ENTRADA-DE-OBRA, nunca medida.
+- 13:12 DESPACHO BECO-FATIA-3-EXPORT-FORA: entrada_2012 -> Codex
+- 13:12 DESPACHO COBPARC-FUROS-LEITOR-PARCIAL: efeito_2012 -> Codex
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
