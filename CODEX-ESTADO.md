@@ -1,7 +1,124 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 23:38** · publicado em **19/12/2026 23:41** (UTC-3)
+> Ultima resposta processada: **19/12/2026 23:44** · publicado em **19/12/2026 23:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 23:44 · sessao 70a4a09169ac · PISTA-PESO · verificador · origem=Code
+
+RESUMO: vermelho | proximo: devolver o aval ao chat para corrigir a precedencia, a garantia de espera e o contrato | onde: app/docs/CORTES.md:830-831, app/docs/PISTA.md:174-179, x_2
+
+## DIVERGÊNCIA
+
+**1. A jm1 já estava rodando na hora da medição do aval.** A inteira foi lançada às 20:48, recebeu o job `1219225033_52625835` às 22:50 e começou a rodar às 23:04:10. Às 23:27, portanto, já estava em execução. Sua espera na fila da pista foi de aproximadamente 13 min e 37 s. A espera anterior ao pedido e a alegação de que estava atrás de mutantes de obras recém-iniciadas permanecem [nao verificado]. (x_1, x_2: inteira_jm1 e pista 2)
+
+**2. As três classes contrariam a PRECEDÊNCIA vigente.** A cadeia SELOS-LENTOS-CENSO-300, B3-SOLTA-INSTAVEL, ESMERIL-DA-FABRICA e PISTA-PESO tem direito à primeira vaga andável, antes de qualquer outra obra. O objetivo permitiria que uma inteira de outra obra, um job mais antigo da classe 2 ou um job promovido da classe 3 passasse na frente dessa cadeia. Também permitiria que REGISTRO-LIMPO e LIMPEZA disputassem vagas que lhes estão reservadas somente quando ociosas. É necessário preservar essas condições na seleção. `app/docs/CORTES.md:830-831`, `app/docs/BACKLOG.md:2024`, x_2.
+
+**3. A promoção após duas horas não garante que toda obra tenha vez.** Uma sucessão contínua de jobs da classe 1 pode impedir indefinidamente a execução das classes 2 e 3, inclusive dos jobs promovidos. A finalidade declarada de impedir espera indefinida não é garantida pela regra proposta. A ocorrência concreta desse cenário em produção permanece [nao verificado]. (x_1, OBJETIVO)
+
+**4. O contrato omite o resultado esperado da medição.** A regra exige contador e esperado. O aval nomeia dois indicadores e suas janelas, mas deixa indefinido o resultado que caracteriza o efeito pretendido. Também falta explicitar como o desligamento alcança o servidor remoto, caso a implementação escolhida resida nele. `app/docs/PISTA.md:174-179`, `app/docs/BACKLOG.md:2919`, x_1, CONTRATO.
+
+## NOTA
+
+### 1. Fatos e precedentes
+
+| Afirmação | Conferência |
+|---|---|
+| Pista 21, pista3 10, VM 29 às 23:27 | [nao verificado] naquele horário. Às 23:40, x_2 mostra respectivamente **14, 21 e 24 esperando**. A mudança de horário não constitui divergência. |
+| Pista3 estimava mais de cinco horas às 23:09 | Confere com o RELATO reproduzido em x_2. |
+| Último pouso às 21:06 | Confere com o último pouso apresentado em x_2, `pouso_j2`, rc 0. A ausência de qualquer pouso posterior fora do recorte fornecido permanece [nao verificado]. | [nao verificado]
+| ESMERIL-ANDA | Confere. Construção e voltas seguem, preservada a ordem de pouso. `app/docs/CORTES.md:738`. |
+| TUDO-ANDA | Confere. Construção paralela em cópia própria e despacho pela ordem viva. `app/docs/PROMPTS.md:3677`. |
+| MOTOR-VIRA-FATIA-V4, item 5 | Confere. Alteração da raia com marcador no mesmo commit. O precedente foi uma substituição de obra. `app/docs/CORTES.md:847`. |
+| PISTA-PRIMEIRO-JA-V2 | Confere como precedente de prioridade por obra, especificamente ABONO e RAMO2-B, comp. 11. `app/docs/PROMPTS.md:3060`. |
+| PISTA.md:174 | Referência correta ao CONTRATO-DE-INSTRUMENTO. `app/docs/PISTA.md:174-179`. |
+| Omissão de ESMERIL-VOLTA-SOZINHA-V2 | Correta. A exclusividade alcança a bateria de host na VM. (x_5, item 1 do aval 1810). |
+
+### 2. Compatibilidade com leis e cortes
+
+- **Acrescentar as quatro obras é autorizado pelo próprio aval.** PRODUTO passa de cinco para nove obras. O teto vigente limita construtores simultâneos, atualmente duas vagas Codex, e o teto medido do instrumento é quatro. Não há teto de quantidade de obras inscritas demonstrado. As quatro aparecem no BACKLOG e possuem lançadores vivos. `bin/codex_vagas.conf:1`, `bin/codex_admissao.py:54`, `app/docs/PROMPTS.md:4021`, `app/docs/BACKLOG.md:1953,2326,2731,3331`, x_2.
+
+- **PECA-E-PISTA permanece aplicável.** Com pista cheia, inteira de pre-opus depende de recorte e verificador verdes. Obra nova da fila livre continua sujeita ao portão de lançamento. A prioridade pode ordenar jobs elegíveis respeitando essas exigências. `app/docs/PROMPTS.md:3906`, `app/docs/CORTES.md:870`, x_1, PROIBIDO.
+
+- **SEM-TRANSBORDO-V4 é compatível com seleção por classe no servidor.** Com pista viva, fila cheia ou ausência de medida não deve mandar o job elegível à VM. A fatia ainda estava em prova conforme os registros fornecidos. (x_4, PROXIMO 22:01; x_5, PROMPTS.md:4070).
+
+- A prioridade preserva a L-105, o pouso certificado e os mutantes obrigatórios se aplicada exclusivamente à seleção dos jobs elegíveis. `app/docs/LEIS.md:133`, `bin/suite.sh:790-796`, `app/docs/CORTES.md:747`.
+
+- O PROIBIDO da LEITURA-LONGA-V2 pertence àquele corte de leituras. O novo aval autoriza expressamente alterar a fila e acrescentar obras. A precedência reservada continua sendo a divergência 2. `app/docs/CORTES.md:868-871`, x_1.
+
+### 3. Onde deve morar a seleção
+
+**Servidor hoje.** Nos dois servidores, `pede` valida SHA, paralelismo e labels, cria o diretório do job e dispara `roda.sh` imediatamente em processo destacado. O comando `estado` enumera os diretórios e distingue fila, execução e término. A escolha efetiva de quem começa está em código não fornecido. A garantia de FIFO atual e o mecanismo de admissão efetivo permanecem [nao verificado]. (x_3, `pede` e `estado`)
+
+**Cliente hoje.** Escolhe pista3 ou pista 2 pela vaga imediata ou menor estimativa elegível. Publica a foto Git, pede o job e acompanha o id aceito no mesmo host. `bin/suite.sh:496-547,551-606,607-679,689-722`.
+
+| Alternativa | Consequência |
+|---|---|
+| Servidor | Pode escolher entre os jobs já enfileirados, recalcular a promoção e conservar os jobs em execução. Deve aplicar a prioridade sobre a elegibilidade por peso. Exige conhecer e versionar a implementação real de `roda.sh` e da admissão. (x_3, x_4; `app/docs/BACKLOG.md:2919`). |
+| Ordem dos pedidos do cliente | Pode ordenar pedidos futuros. Os jobs já aceitos aguardam no servidor, fora do controle dessa ordenação. Para controlar todos os pedidos pelo cliente seria necessária uma fila anterior ao `pede`, alterando o QUEM ESPERA do contrato e o ingresso previsto pela SEM-TRANSBORDO. `bin/suite.sh:665-679,689-722`, x_3, x_5. |
+
+**Conclusão:** a alternativa do servidor é a que permite cumprir a fila contratada, condicionada à correção da precedência e à fatia de versionamento do servidor prevista na PISTA-PESO. `app/docs/BACKLOG.md:2919`, x_1, x_3.
+
+### 4. Identificação de obra e tipo do job
+
+| Tipo | Informação disponível no cliente |
+|---|---|
+| Inteira pre-opus | `MOTIVO="pre-opus <OBRA>"` e seleção efetivamente inteira. `bin/suite.sh:255,313-341`. |
+| Inteira de pouso | Motivo, obra e guarda específica da inteira certificável. `bin/suite.sh:813-814`. |
+| Recorte | `--only` informa labels, sem obra obrigatória. `bin/suite.sh:191-208`. |
+| Volta | `--volta` informa commit-base. A volta inteira pode receber o motivo interno `volta-inteira <base>`, sem obra. `bin/suite.sh:257-285,331-336`. |
+| Mutante | Não existe argumento próprio de mutante na interface atual. `bin/suite.sh:198-214`. |
+
+O diretório da cópia pode ajudar a reconhecer a obra. Já existe reconhecedor com casamento pelo token mais longo e recusa de ambiguidades, usado no censo da fila 1. `bin/disjuntor.py:3325-3353`.
+
+**O servidor não recebe essas identidades:** recebe SHA, paralelismo e labels. Uma inteira e uma volta inteira podem chegar com os mesmos labels. `bin/suite.sh:665-669`, x_3, `pede`.
+
+Jobs antigos sem classificação comprovada entram na classe 3 pelo próprio contrato, sujeitos à promoção após duas horas. O instante considerado precisa ser o ingresso original na fila. (x_1, CONTRATO e OBJETIVO; x_3, criação do id).
+
+### 5. Fonte da classe
+
+A linha RAIAS é suficiente como fonte de pertencimento às raias ativas. Já existe leitor em `bin/rc_sem_colher.py:679-689` e validação de frescor contra o marcador e o HEAD em `bin/rc_sem_colher.py:828-873`. O juiz do marcador é `bin/hook_stop_fila1.py:247-270`.
+
+O cliente pode consultar essa autoridade e transmitir identidade e tipo. O servidor precisará da classificação vigente na seleção, inclusive após mudanças da ordem viva. Hoje, nenhuma dessas informações é transportada pelo pedido. `bin/suite.sh:665-669`, x_3.
+
+Dois casos precisam de definição explícita:
+
+- **PAREI.** O leitor de RAIAS inclui esse bloco. A leitura literal do aval poderia colocar ESMERIL-V2 e O243 na classe 2. Para respeitar a condição de estacionamento, a classe 2 inicial deve considerar INSTRUMENTO e PRODUTO. A prioridade superior de uma inteira pressupõe que ela seja elegível. `app/docs/BACKLOG.md:9`, `bin/rc_sem_colher.py:679-689`, `bin/hook_stop_fila1.py:1732-1753`.
+- **Cauda de fatia.** Uma fatia identificada canonicamente como PISTA-PESO pertence à PISTA-PESO. É preciso preservar as identidades qualificadas que constituem obras distintas, como `O9 (C)`. Identificação ausente ou ambígua cai na classe 3. `bin/disjuntor.py:753-774,3325-3366`, x_1, CONTRATO.
+
+### 6. Estimativa e medição
+
+A estimativa atual é:
+
+`(restante dos jobs rodando + quantidade na fila × D) / 2`
+
+D é a maior duração válida entre até cinco recibos recentes. O limite de 1.800 s pode ser reduzido por `--espera`. `bin/suite.sh:496-547,589-593`.
+
+Com prioridade, essa conta pode superestimar a espera da classe 1 e subestimar a da classe 3. Já é uma aproximação baseada em duas vagas, incompatível como previsão individual garantida sob admissão por peso e reordenação. A SEM-TRANSBORDO deve preservar a espera na pista quando houver pista viva. `bin/suite.sh:514-547`, `app/docs/BACKLOG.md:2919`, x_5.
+
+A espera efetiva continua mensurável pela diferença entre ingresso e início. Para a **espera por classe**, faltam:
+
+- Classe original, classe efetiva na partida e promoção.
+- Instante de ingresso e de início por job.
+- Tratamento dos jobs ainda esperando ao final da janela.
+
+O servidor já possui id com horário e arquivo `inicio`, mas o `estado` apresenta somente os últimos oito terminados e não publica classe. Acrescentar campos diretamente às linhas atuais também quebraria o parser estrito do cliente. (x_3, `pede` e `estado`; `bin/suite.sh:507-513`).
+
+### 7. Contrato e PRONTO
+
+Os cinco campos nominais estão presentes. A gravação do contrato em cinco linhas no RELATO e a coleta completa das duas horas anteriores não estão demonstradas. (x_1, CONTRATO; x_2 [nao verificado]).
+
+O PRONTO é tecnicamente alcançável com a seleção no servidor, preservando os portões e a admissão por peso, após:
+
+1. Resolver a precedência e a garantia de espera.
+2. Incorporar ao repositório o servidor e seu mecanismo efetivo de seleção.
+3. Transportar e registrar os metadados, mantendo compatibilidade com lançadores existentes.
+4. Medir a base e o efeito real com a mesma definição de classe.
+
+`app/docs/CORTES.md:830-831`, `app/docs/BACKLOG.md:2919`, `bin/suite.sh:665-679`, `.claude/skills/raias-e-pouso/SKILL.md:68-72`.
+
+A conferência x_6 trata do aval anterior de reencaminhamento da VM, rejeitado e ainda não aplicado segundo x_5. Ela confirma a limitação da rota atual, mas seus números pertencem a outro retrato. [nao verificado]
+
+A identidade Git da cópia permanece [nao verificado], pois ela foi fornecida sem metadados do repositório. Conferência realizada somente em leitura.
 
 ## 19/12 23:38 · sessao 8d25e11c8f00 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
@@ -2316,208 +2433,4 @@ A construção precisa tratar três condições dessa porta:
 
 Execução dos testes, identificação independente do hash, implementação da sonda e impacto financeiro efetivo [nao verificado]. [nao verificado]
 
-## 19/12 22:51 · sessao d654022fa106 · BUG-ORFAO-COM-PAR · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 7 | proximo: voltar ao construtor para corrigir a corrida e o retorno das APIs | onde: app/chamados/services/disputa_emissao.py:758
-
-## 1. Achados bloqueantes
-
-**B1 — BLOQUEIA. A releitura não serializa o nascimento da pergunta com a gravação da saída.**
-
-A emissão trava o colaborador com `select_for_update(no_key=True)`. A porta de criação da batida executa o `INSERT` sem adquirir previamente essa mesma trava. A reconciliação ocorre no `post_save`. `app/chamados/models.py:3304`, `app/ponto/registro_batida.py:222`, `app/ponto/signals.py:245`.
-
-Contraexemplo concreto:
-
-1. A emissão relê uma entrada ainda aberta. `app/chamados/services/disputa_emissao.py:758`.
-2. Outra requisição grava a saída correspondente. `app/ponto/registro_batida.py:223`.
-3. A primeira requisição utiliza o contexto anteriormente filtrado e chama o gerador de perguntas. `app/chamados/services/disputa_emissao.py:807`.
-4. A porta de nascimento pode inserir a pergunta sobre o marco sem conferir novamente se aquela entrada continua aberta. `app/chamados/models.py:3674-3686`.
-5. A filtragem posterior das entradas pendentes não desfaz essa inserção. A emissão pode inclusive chamar o push. `app/chamados/services/disputa_emissao.py:812-821`.
-
-A sequência concorrente é admissível pelo código. Sua ocorrência em produção e a duração da cobrança após a reconciliação estão [nao verificado].
-
-**B2 — BLOQUEIA. As APIs devolvem motivo de cobrança que a própria emissão acabou de eliminar.**
-
-A emissão trabalha numa lista própria de motivos, removendo `orfao_14h` quando a entrada fecha. As duas APIs continuam utilizando a lista anterior para preencher `motivos_disputa`. `app/chamados/services/disputa_emissao.py:748-782`, `app/api/views.py:811`, `app/api/views_core.py:800`.
-
-Contraexemplo: saída retroativa que fecha uma entrada de 19 horas, recebida por uma requisição sem `device_id` e sem selfie. A API acrescenta `foto_ausente`, a emissão elimina `orfao_14h`, a disputa nasce pela selfie e a resposta ainda anuncia ambos os motivos. É uma regressão do contrato da resposta introduzida pela filtragem. `app/ponto/registro_batida.py:83-121`, `app/api/views.py:453-459`, `app/chamados/services/disputa_emissao.py:779-791`.
-
-O teste da view utiliza `device_id` e verifica somente o cenário sem disputa. O teste com outro motivo chama diretamente o emissor. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:148-161`, `:213-229`. A reação visual do APK ao motivo excedente está [nao verificado].
-
-## 2. Escritores, leitores e significados
-
-| Campo ou função | Escritores e leitores | Unidade |
-|---|---|---|
-| `pks_entradas_abertas` | Autoridade `turnos_do_colab`, consumida pelo detector e pelas duas releituras da emissão. `app/ponto/utils_turno_orfao.py:9-16`, `:32`, `app/chamados/services/disputa_emissao.py:285-287`, `:756-758` | Conjunto de PKs de entradas abertas |
-| `entradas_pendentes` | Detector produz, detector de anomalias incorpora, emissão filtra, APIs consultam e `reconciliar_grade` lê. `app/ponto/utils_turno_orfao.py:34-42`, `app/chamados/detector_anomalias.py:50`, `app/chamados/services/disputa_emissao.py:282`, `:759-776`, `app/api/views.py:359`, `app/api/views_core.py:345`, `app/ponto/management/commands/reconciliar_grade.py:378` | PK, data civil, HH:MM local, horas decimais arredondadas |
-| `entrada_sem_saida` | APIs produzem, emissão remove quando o PK fecha, `_data_furo_da_grade` resolve a origem pelo PK ou timestamp legado. `app/api/views.py:646-650`, `app/api/views_core.py:635-639`, `app/chamados/services/disputa_emissao.py:64-82`, `:761-762` | Instante ISO da entrada, PK, hora local da tentativa |
-| `saida_sem_entrada` | APIs e triagem produzem. APIs atribuem data após gravar a batida. Emissão usa sua presença como evidência remanescente. `app/api/views.py:630`, `:737-745`, `app/api/views_core.py:619`, `:726-734`, `app/ponto/services/triagem_batida.py:747-756`, `app/chamados/services/disputa_emissao.py:779` | Dia do turno da saída, hora da tentativa |
-| `orfao_14h.data` | Detector de anomalias, fábrica da célula e emissão escrevem. Texto da pergunta, derivador do chamado e reconciliador leem. `app/chamados/detector_anomalias.py:47-52`, `app/chamados/services/fabrica_da_celula.py:174`, `app/chamados/services/disputa_emissao.py:195-200`, `:298-300`, `:769-775`, `app/chamados/catalogo/query.py:59-65`, `app/ponto/management/commands/reconciliar_grade.py:377` | Dia do turno |
-| `hora_abertura` | Detector escreve, emissão recalcula. `app/chamados/detector_anomalias.py:40`, `:52`, `app/chamados/services/disputa_emissao.py:775` | HH:MM local da entrada |
-| `tem_bloqueio` | Detector calcula pelo predicado da triagem. Detector de anomalias consome. `app/ponto/utils_turno_orfao.py:47-48`, `app/ponto/services/triagem_batida.py:25-31`, `app/chamados/detector_anomalias.py:33` | Booleano, faixa de 14 a menos de 96 horas |
-| `regularizacao_obrigatoria` | Ambas as APIs escrevem literalmente `False`. `app/api/views.py:336-359`, `app/api/views_core.py:322-345` | Booleano |
-
-O fuso configurado é `America/Sao_Paulo`, com `USE_TZ=True`. Os timestamps são convertidos para hora local na apresentação. `app/config/settings/base.py:94-96`, `app/ponto/utils_turno_orfao.py:31-42`.
-
-`hora_tentativa` representa o relógio da requisição, enquanto `entrada_aberta_em` representa o instante efetivo da entrada. A hora recebida e a hora efetiva podem divergir na sincronização offline. `app/api/views.py:503-515`, `:646-650`.
-
-## 3. Quem muda de estado e o efeito nas telas
-
-O dado fornecido registra 1.705 entradas exclusivas do pareador cru e 697 exclusivas da autoridade histórica, além de 43 perguntas em 26 pessoas (`x_3_brief.md`, FATO). A identificação individual e a transição efetiva de `tem_bloqueio` dessas pessoas estão [nao verificado].
-
-- `True → False` quando desaparece a última entrada dentro da faixa `[14, 96)`.
-- `False → True` quando aparece uma entrada dentro dessa faixa.
-- Uma entrada de 100 horas pode mudar de pertencimento ao conjunto sem alterar o booleano.
-
-As três consequências decorrem de `app/ponto/utils_turno_orfao.py:32-48` e `app/ponto/services/triagem_batida.py:25-31`.
-
-No `/me/`, o aplicativo recebe `regularizacao_obrigatoria=False` e `entradas_pendentes=[]` em qualquer desses estados. As cobranças aparecem pelo questionário e pelo badge de atendimento. `app/api/views.py:336-365`, `app/api/views_core.py:322-351`, `app/chamados/services/pergunta_no_app.py:133-145`.
-
-**F1 — FILA. A tela web conserva uma derivação paralela.**
-
-A triagem web continua pareando o histórico com os marcos do vínculo de hoje. Contraexemplo: a ata histórica reconhece uma saída registrada como E, enquanto a triagem conserva a entrada aberta pelo seu pareamento. O detector da API acompanha a autoridade histórica, mas a web ainda pode criar o chamado `entrada_bloqueada_turno_aberto`. `app/ponto/services/triagem_batida.py:135-204`, `app/ponto/views.py:294-324`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:122-138`.
-
-Esse chamado funciona como sinalização. A view segue para a gravação da entrada. A edição analisada não acrescenta barreira de batida. `app/ponto/views.py:330-333`. As recusas preexistentes de desligamento continuam nas APIs. `app/api/views.py:408-418`, `app/api/views_core.py:392-402`.
-
-## 4. Matriz da emissão
-
-Resultado do envelope **antes da agregação**. Na tabela, O significa `orfao_14h`, L é `entradas_pendentes` e E é `entrada_sem_saida`.
-
-| Contexto recebido | Entrada aberta | Entrada fechada ou PK ausente |
-|---|---|---|
-| Só L, com PK válido | O, lista filtrada, data e hora preservadas | Retira O e seu contexto, retorna `None` se era o único motivo |
-| Só E, com `entrada_id` | O e E preservados. Data depende do derivador da grade | Retira E e O, retorna `None` |
-| L e E | Preserva ambas as evidências abertas | Retira as fechadas. Se somente E sobreviver, recalcula data/hora pelo PK de E e deixa L vazia |
-| L com uma entrada fechada e outra aberta | O permanece, somente PK aberto fica na lista | Recalcula data/hora se o alvo original fechou |
-| L e `saida_sem_entrada` | Preserva O e a evidência da saída | Remove contexto de O, conserva o motivo O pela presença da saída |
-| L vazia, sem E | Retira O | Retira O |
-| L vazia e E aberta | Conserva integralmente o contexto O recebido, inclusive data/hora | Retira O e E |
-| Contexto sem as duas chaves de evidência | Preserva motivo, data e hora recebidos | Preserva motivo, data e hora recebidos |
-| L contém item sem PK | Descarta o item | Descarta o item |
-| Outro motivo junto | Preserva ambos enquanto O tiver evidência | Emite somente o outro quando esgotada a evidência de O |
-
-Referências da matriz: `app/chamados/services/disputa_emissao.py:748-791`. O fallback de data para E está em `:64-87` e `:369-391`.
-
-**F2 — FILA. Combinações limítrofes preservam contexto inconsistente.**
-
-Contraexemplo: L vazia, `data=19/10`, `hora_abertura=19:00` e E aberta de 21/10 às 20:00. A condição da linha 763 é falsa e a da linha 777 também é falsa. A data de 19/10 sobrevive. `app/chamados/services/disputa_emissao.py:759-782`.
-
-As APIs atuais impedem a composição simultânea das evidências ao testar a ausência prévia de `orfao_14h`. Um produtor atual dessa combinação está [nao verificado]. `app/api/views.py:627-650`, `app/api/views_core.py:616-639`.
-
-A saída sem entrada também possui duas representações: nas APIs usa o motivo guarda-chuva `orfao_14h`, enquanto a triagem usa `saida_sem_entrada`. O teste novo fornece ambos os motivos artificialmente. `app/api/views.py:629-632`, `app/ponto/services/triagem_batida.py:749`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:314-320`.
-
-**F3 — FILA. O contexto persistido conserva a mistura de datas.**
-
-O escritor de pendências atualiza `data` sem atualizar `hora_abertura`. A agregação também conserva chaves de contextos anteriores quando o novo envelope as omite. Contraexemplo: duas entradas abertas, uma em 19/10 às 19:00 e outra em 21/10 às 20:00. A última pergunta criada pode deixar o contexto com data de 21/10 e hora de 19:00. `app/chamados/services/disputa_emissao.py:298-308`, `:595-620`.
-
-Adicionalmente, `reconciliar_grade` reúne o dia do turno do contexto e o dia civil de cada item como dias reivindicados. Uma entrada civil de 22/10 pertencente ao turno de 21/10 reivindica ambos. `app/ponto/management/commands/reconciliar_grade.py:375-379`, `:207-220`. São costuras preexistentes que a obra mantém.
-
-## 5. Relógio, retroatividade e concorrência
-
-**F4 — FILA. Existem cortes temporais diferentes dentro do mesmo ato.**
-
-O detector captura seu instante e o repassa à autoridade. A emissão captura outro instante, sob sua trava. A filtragem das pendências captura um terceiro. `app/ponto/utils_turno_orfao.py:13-16`, `:31-32`, `app/chamados/services/disputa_emissao.py:758`, `:287`.
-
-O `resolver_data_evento` consulta a autoridade de dia da batida sem transmitir o corte `ate` utilizado para determinar se a entrada está aberta. `app/escala/servico_jornada.py:506-509`, `app/ponto/turnos.py:3090-3095`.
-
-Contraexemplos:
-
-- Entrada ontem às 19:00, saída de hoje às 07:00 sincronizada às 14:00. O primeiro detector acusa, a releitura após a gravação pode retirar o motivo. Esse cenário está selado pelo teste da view. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:141-161`.
-- Saída previamente gravada com timestamp futuro. Antes do seu horário, a nova autoridade a exclui; depois, inclui. O pareador anterior carregava as batidas sem esse corte, conforme `x_7_delta.patch`. `app/ponto/turnos.py:3158-3163`.
-- Uma mudança de dia atribuída à mesma entrada entre detector e emissão pode preservar a data antiga, pois o recálculo exige que o PK do alvo tenha deixado o conjunto de abertas. `app/chamados/services/disputa_emissao.py:764-775`. Um caso dessa classe no dado fornecido está [nao verificado].
-
-A API aceita o instante retroativo até 48 horas. Um timestamp futuro ou mais antigo que esse limite é substituído pelo instante recebido pelo servidor. `app/api/hora_do_aparelho.py:63`, `:124-153`.
-
-## 6. Custo do histórico
-
-**F5 — FILA. A medição exigida em SQL real não foi entregue.**
-
-`turnos_do_colab(colab, None, None, ate=agora)` carrega todas as batidas apuráveis da vida do colaborador até o corte. A carga histórica de células vai do primeiro dia civil menos três dias até o último dia civil mais um. Os vínculos incluem os nomeados pelas células. `app/ponto/turnos.py:3158-3214`, `:1848-1863`.
-
-| Caminho | Consultas atribuíveis à alteração, por inspeção |
-|---|---|
-| Detector anterior | 1 consulta de batidas + 1 de justificativas quando há pendências |
-| Detector atual | 1 de batidas históricas + 1 de células + 1–2 de vínculos + 1 de PKs abertos + 1 de justificativas quando há pendências |
-| Batida com evidência de O | Detector, nova carga histórica na emissão e outra carga na filtragem de pendências, se houver PKs |
-| Repasse | Nova carga histórica por colaborador cujo contexto contenha PKs, seguida da consulta de batidas remanescentes |
-
-Referências: `app/ponto/utils_turno_orfao.py:32-59`, `app/ponto/turnos.py:3158-3214`, `app/escala/alimentacao.py:146-159`, `app/chamados/services/disputa_emissao.py:285-295`, `:758`, `:812`, `:1472`.
-
-A sonda dublada de 60 dias informa **2 → 5** consultas. O total SQL real por abertura do app, batida e repasse está [nao verificado].
-
-O contraexemplo de custo é um único colaborador com anos de histórico e uma entrada pendente. Cada releitura carrega seus anos de marcas e células. Há ainda processamento por dia e por segmento. `app/ponto/turnos.py:1918-1954`. Os carregadores novos são em lote, mas a obtenção do dia de cada PK remanescente continua carregando o histórico por chamada. `app/ponto/turnos.py:3093-3095`, `app/chamados/services/disputa_emissao.py:289-295`.
-
-## 7. Entradas abertas que podem deixar de ser cobradas
-
-| Caso | Verificação |
-|---|---|
-| Intervalo sem saída final | Cobrança preservada pelo selo. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:163-182` |
-| Dois turnos no dia, um fechado | Cobrança da aberta preservada pelo selo. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:184-198` |
-| Saída retratada | Continua fora do universo apurável. `app/ponto/turnos.py:3014-3025`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:200-211` |
-| Vínculo trocado | A autoridade segmenta por vínculo de cada dia. Perda concreta de aberta nesse cenário [nao verificado]. `app/ponto/turnos.py:1918-1954` |
-| Sem célula | O julgamento histórico admite segmento sem dono e alimentação pelo vínculo disponível. Cobrança efetiva em todos os casos [nao verificado]. `app/ponto/turnos.py:1908-1954` |
-| Desligado | A emissão recusa nascimento antes da releitura. `app/chamados/services/disputa_emissao.py:707-715`, `app/chamados/services/trilha_reabertura.py:8-15` |
-| Virada de mês | A carga histórica atravessa a fronteira mensal. Caso específico de virada de competência [nao verificado]. `app/ponto/turnos.py:3158-3214` |
-
-**F6 — FILA. Uma regularização pendente continua silenciando todas as entradas do detector.**
-
-Contraexemplo: a autoridade histórica revela uma entrada pendente antiga com justificativa em aprovação, enquanto outra entrada de 19 horas segue aberta e sem justificativa. `tem_bloqueio=True`, mas `tem_regularizacao_pendente=True` impede o motivo O inteiro. É um predicado preexistente cuja população pode mudar com a obra. `app/ponto/utils_turno_orfao.py:51-64`, `app/chamados/detector_anomalias.py:33-36`.
-
-A ocorrência dessa combinação nas 697 entradas agora visíveis está [nao verificado].
-
-## 8. Tratamento de `None`
-
-| Chamador | Tratamento |
-|---|---|
-| API principal | `em_disputa = disputa is not None`. `app/api/views.py:757-760` |
-| API gêmea | Mesma condição. `app/api/views_core.py:746-749` |
-| Triagem | Descarta o retorno e segue gravando os efeitos da batida. `app/ponto/services/triagem_batida.py:747-766` |
-| Fábrica da célula | Só chama novamente o gerador se receber disputa. `app/chamados/services/fabrica_da_celula.py:174-176` |
-| Comando de foto retroativa | Incrementa contador somente quando recebe disputa. `app/ponto/management/commands/marcar_foto_ausente_retro.py:96-106` |
-| Repasse | Contrato próprio de disputa, `None` ou `REPASSE_RECUSADO`. `app/chamados/services/disputa_emissao.py:1172-1194`, `:1498-1506` |
-
-O retorno `None` é tratado pelos chamadores diretos encontrados. A inconsistência dos motivos quando o retorno é uma disputa parcialmente filtrada permanece no B2.
-
-## 9. RED, mutantes e volta
-
-| Prova | Avaliação da mordida esperada |
-|---|---|
-| RED | Os 11 testes falham segundo o placar. A causa individual das falhas está [nao verificado], pois não foram fornecidos tracebacks. | [nao verificado]
-| M1 | O teste da ata distingue explicitamente pareador cru e autoridade histórica. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:122-138` |
-| M2 | O teste da view exige batida gravada, chamada ao emissor com contexto anterior e nenhuma disputa. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:141-161` |
-| M3 | O teste exige preservar a outra entrada realmente aberta. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:184-198` |
-| M4 | O teste estabelece que a lei acusa o dia por outra entrada e exige que o PK fechado não autorize esse dia no repasse. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:271-305` |
-| M5 | O teste exige emissão legítima pela fábrica, seguida da recusa do contexto velho. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:249-269` |
-| M6 | O teste exige mudança do alvo, da data e da hora quando a entrada anterior fecha. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:163-182` |
-
-O teste CEF existente conserva as asserções e altera a fixture para uma entrada aberta, com dublê da autoridade retornando seu PK. `x_7_delta.patch`, `app/chamados/tests/test_cef_c1_sem_banco.py:243`, `:272-277`.
-
-**F7 — FILA. A cobertura dos selos deixa lacunas.**
-
-O teste denominado corrida executa a sequência dentro de uma única requisição, sem dois escritores concorrentes. O teste de motivo adicional chama diretamente a emissão e não verifica o JSON das APIs. São precisamente os contraexemplos B1 e B2. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:141-161`, `:213-229`.
-
-Conforme `x_8_nota_or2.md`:
-
-- RED, M1, M3 e M5 foram medidos na or1.
-- Controle, M2, M4 e M6 foram medidos na or2.
-- O ajuste da or2 foi na fixture do repasse, que passa a usar `bulk_create` e declarar o marco faltante. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:289-300`.
-
-O placar fornecido relata 21.955 menos 1.000, ou seja, **20.955 testes, zero vermelhos, zero fora da catraca e ruff zero** (`x_5_volta.txt`). Execução independente e identidade Git da cópia [nao verificado]. [nao verificado]
-
-## 10. Classes históricas de reprovação
-
-| Classe | Veredito |
-|---|---|
-| Segundo juiz | F1. A web conserva pareamento próprio. |
-| Segundo escritor fora da porta | O diff conserva as portas existentes de nascimento. `app/chamados/services/disputa_emissao.py:787-812`, `app/chamados/models.py:3671-3686` |
-| Relógio fora da borda | F4. Instantes independentes e derivação do dia sem o mesmo corte. |
-| Derivação paralela | F1. Detector REST e triagem web podem divergir. |
-| Selo sem mordida | F7. Os selos mordem os mutantes indicados por inspeção, mas deixam descobertas a concorrência real e a resposta com motivos misturados. |
-| Ordem de trava | B1. A criação da batida não participa da serialização anterior à releitura. |
-| Campo com dois significados | F2 e F3. Dia civil, dia do turno e hora do alvo possuem consumidores inconsistentes. |
-
-Alteração de dinheiro ou de competência exportada causada por esse diff [nao verificado].
-
-**Veredito:** devolver a obra. A suíte informada está verde, mas os dois caminhos bloqueantes permanecem demonstráveis por leitura das portas reais. `app/ponto/registro_batida.py:223`, `app/chamados/services/disputa_emissao.py:758`, `app/api/views.py:811`, `app/api/views_core.py:800`.
-
-_5311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5312 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
