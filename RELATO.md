@@ -1394,6 +1394,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 12:37 colhido ORFAS-VOLTOU nascimento_2012/r.rc (12:37 rc=0): nao abre. Das 187 perguntas novas sem destino (43 pessoas, 80 dias), so 3 tem dispensa expressa de cobranca; 8 ja tem resposta e 167 seguem vivas, entao recusar no nascimento apagaria cobranca devida. Falta o protesto de cada dia para saber quantas sao de antes da adocao.
 - 12:37 DESPACHO ORFAS-VOLTOU: protestos_2012 (protesto por pergunta, ultima medida do nascimento) -> Codex sonda
 - 12:38 colhido PISTA-PESO volta_c11/r.rc (12:37 rc=0): verde, 20944 testes na pista3 em f954c6687 e 143 selos de host; verif_c11 em cadeia
+- 12:40 colhido COMPETENCIA-PAGA-UM-JUIZ construtor_m5/r.rc (12:39 rc=0): diff lido e aceito; a recusa de HE entra sempre pela porta que trava e rele, e a pauta rele a Empresa; 5 testes novos, 4 vermelhos esperados na base. Abandono fica para a juncao com a DIA-FILA-ABANDONO.
+- 12:40 DESPACHO COMPETENCIA-PAGA-UM-JUIZ: recorte_m5 e volta_m5 -> pista | verif_m5 -> Codex, encadeado
+- 12:40 colhido AVISO-ABONO-EM-DIA-TRABALHADO volta_g4/r.rc (12:39 rc=0): verde, 20968 testes; falta o recorte_g4, depois verif_g4 sozinho
+- 12:41 colhido ORFAS-VOLTOU protestos_2012/r.rc (12:41 rc=0): a recusa no nascimento NAO ABRE pela ENTRADA-DE-OBRA: so a pre-adocao tem dispensa expressa, e sao 74 perguntas de 5 pessoas em 23 dias, 4 delas ja respondidas. Saida simples: esses dias vao a triagem do DP, e as respondidas seguem na validacao. Segue devida a fatia da entrega administrativa (66 perguntas, 20 pessoas), depois da O38 e da REABRIR.
+- 12:42 colhido PISTA-PESO verif_c11/r.rc (12:42 rc=0): bloqueia 3, fila 1, todos na fila de testes: falha antes do lancamento que prende a reserva, volta ao servidor anterior que aceita id repetido com relogio recuado, e recibo com fim truncado que tranca a volta. A c10 tinha bloqueado 2 no mesmo arquivo, entao e laco.
+- 12:42 DESPACHO PISTA-PESO: laco_c11 (compara c10 e c11; continuar, reduzir ou redesenhar) -> Codex leitura; sem construtor ate a decisao
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
