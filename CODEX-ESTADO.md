@@ -1,7 +1,266 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:10** · publicado em **19/12/2026 21:11** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:12** · publicado em **19/12/2026 21:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:12 · sessao c1be64c71034 · BO-ROTULO-FILA-DO-VERIF-C6 · construtor · origem=Code
+
+RESUMO: verde 0 | proximo: Code validar os dois testes e os mutantes M7/M8 | onde: app/folha/tests/test_os6_botao_do_dia_c6.py:325, app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:175
+
+## Decisões cumpridas
+
+- **D1.** Função real importada e incluída no ambiente AST. Asserções anteriores preservadas e acrescentada a comparação de `status_display` com a fonte. `app/folha/tests/test_os6_botao_do_dia_c6.py:303,319,323-325`.
+- **D2.** Lookbehind negativo para `turno `, preservando `(?i)`, os seis estados e a asserção entre tags. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:174-175`.
+- **D3.** O diff contém exclusivamente os dois testes autorizados. Censo abaixo. [nao verificado]
+
+## Censo D3
+
+Outros executores de trechos AST de `app/api/views.py` com ambientes montados pelos testes:
+
+| Arquivo:linha | Trecho |
+|---|---|
+| `app/api/tests/test_dia_batida_c1.py:30-39,73-83` | `api_bater_ponto` |
+| `app/api/tests/test_espelho_app_aberto_publicado_sem_banco.py:15-21` | Espelho e justificativas |
+| `app/chamados/tests/test_ordem_historico_resolver.py:43` | `api_disputa_perguntas` |
+| `app/ponto/tests/test_resolver_passa_na_frente.py:221-224` | Perguntas e resposta de disputa |
+| `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:160-165` | `api_me` |
+| `app/ponto/tests/test_dedup_retratada_c1.py:141-171` | Deduplicação de batida |
+| `app/ponto/tests/test_dedup_retratada_c2.py:130-175` | Registro e resposta de batida |
+
+Consumidores indiretos do executor de deduplicação:
+
+- `app/ponto/tests/test_dedup_retratada_c3.py:64,84`
+- `app/ponto/tests/test_dedup_retratada_c4.py:42,63,94`
+- `app/ponto/tests/test_dia_batida_leitores_c4.py:65,93`
+- `app/chamados/tests/test_cef_c2_sem_banco.py:65,86`
+- `app/chamados/tests/test_cef_c3_sem_banco.py:65,96-99`
+
+A busca não localizou executores AST com ambiente fixo para PDF ou alerta SLA. Os testes localizados usam as respectivas portas em `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:67,129`.
+
+## Prova
+
+`python3 -m py_compile` concluiu com código 0 para ambos os arquivos, com cache temporário na pasta auxiliar autorizada. `git diff --check` também passou. Ambos os patches de mutantes passaram em `git apply --check --recount --unidiff-zero`. [nao verificado]
+
+Execução dos testes, confirmação dos REDs e morte dos mutantes [nao verificado]. Certificação pendente pelo Code e opus verificador. [nao verificado]
+
+## Diff entregue
+
+```text
+diff --git a/app/chamados/tests/test_rotulo_do_estado_nos_leitores.py b/app/chamados/tests/test_rotulo_do_estado_nos_leitores.py
+--- a/app/chamados/tests/test_rotulo_do_estado_nos_leitores.py
++++ b/app/chamados/tests/test_rotulo_do_estado_nos_leitores.py
+@@ -172,4 +172,4 @@
+         espera = verbos.rotulo_para_pessoa('em_analise', aguarda_resposta_do_titular=True)[0]
+         self.assertIn(f'<em>{espera}</em>', secao)
+         self.assertNotRegex(secao, r'(?i)>(Aberto|Em análise|Resolvido|Fechado|Cancelado|Superado)<')
+-        self.assertNotRegex(secao, r'(?i)"(Aberto|Em análise|Resolvido|Fechado|Cancelado|Superado)"')
++        self.assertNotRegex(secao, r'(?i)(?<!turno )"(Aberto|Em análise|Resolvido|Fechado|Cancelado|Superado)"')
+diff --git a/app/folha/tests/test_os6_botao_do_dia_c6.py b/app/folha/tests/test_os6_botao_do_dia_c6.py
+--- a/app/folha/tests/test_os6_botao_do_dia_c6.py
++++ b/app/folha/tests/test_os6_botao_do_dia_c6.py
+@@ -300,6 +300,7 @@
+ 
+     def test_API_preserva_disputa_id_nulo_quando_a_eleita_e_externa(self):
+         import ast
++        from chamados.services.verbos import rotulo_para_pessoa
+ 
+         arquivo = 'api/views.py'
+         arvore = ast.parse(fonte_real(arquivo))
+@@ -315,11 +316,13 @@
+                 ambiente = dict(colab=COLAB, chamados=[chamado], disputa_por_chamado={41: eleita},
+                                 perguntas_por_chamado={}, _proj_por_chamado={}, _anexo_por_chamado={},
+                                 perguntas_do_fio={}, ENCERRADOS=('fechado',), resultado_chamados=[],
++                                rotulo_para_pessoa=rotulo_para_pessoa,
+                                 _assunto_publico=lambda c: 'Fixture', pode_solicitar_correcao=lambda d, p: d is not None)
+                 exec(codigo, ambiente)
+                 resultado, = ambiente['resultado_chamados']
+                 self.assertEqual(esperado, resultado['disputa_id'])
+                 self.assertEqual(esperado is not None, resultado['pode_solicitar_correcao'])
++                self.assertEqual(resultado['status_display'], rotulo_para_pessoa('aberto')[0])
+ 
+ 
+ class PainelAusenciaTest(TestCase):
+```
+
+## Mutantes
+
+### M7 — retorno ao código cru
+
+```diff
+diff --git a/app/api/views.py b/app/api/views.py
+--- a/app/api/views.py
++++ b/app/api/views.py
+@@ -1116 +1116 @@
+-            'status_display': rotulo_para_pessoa(c.status_local)[0],
++            'status_display': c.status_local,
+```
+
+Teste que deve matar M7: `test_API_preserva_disputa_id_nulo_quando_a_eleita_e_externa`. O RED esperado é a divergência entre `aberto` e `Com o DP`, em ambos os subtestes. `app/folha/tests/test_os6_botao_do_dia_c6.py:325`, `app/chamados/services/verbos.py:114-115`. [nao verificado]
+
+### M8 — estado antigo entre aspas na seção 10
+
+```diff
+diff --git a/app/templates/core/manual.html b/app/templates/core/manual.html
+--- a/app/templates/core/manual.html
++++ b/app/templates/core/manual.html
+@@ -200 +200,2 @@
+     <h2 id="s10">10. Chamados</h2>
++    <p>O estado inicial do chamado é "Aberto".</p>
+```
+
+Teste que deve matar M8: `test_RED_manual_ensina_espera_registro_e_movimentos_da_fonte`. O RED esperado é a última `assertNotRegex` encontrar `"Aberto"` fora da exceção `turno `. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:175`. [nao verificado]
+
+## 19/12 21:12 · sessao 89c08b744086 · ROTULO-APLICADA-SEM-BATIDA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | proximo: corrigir a afirmacao de ausencia de batida e conferir o motivo no modal | onde: app/chamados/services/desenlace.py:71
+
+## Achados
+
+**B1 — BLOQUEIA — O resumo pode negar uma batida que existe.**
+
+A ausência de testemunha no ramo retornado virou afirmação de ausência de batida no espelho. `app/chamados/services/explicador.py:124-128`, `app/chamados/services/desenlace.py:70-72`.
+
+Contraexemplo pelo produtor real:
+
+- O colaborador confirma a primeira entrada. O materializador grava a batida E e registra a pergunta que lhe deu origem. `app/chamados/services/materializacao.py:1795-1859`.
+- O gestor calibra a âncora enquanto a disputa permanece aberta por outro motivo. O signal chama `remover_motivo`. `app/escala/signals.py:157-180`.
+- A pergunta anteriormente materializada recebe `motivo_retratado`, preservando seu carimbo. A operação altera a pergunta e sua trilha, sem retratar a batida correspondente. `app/chamados/models.py:2541-2568`, `app/chamados/models.py:3974-3982`.
+- O juiz passa a devolver `via_identidade_ou_sem_dia` antes de consultar o slot. O explicador produz `prova_batida=False` e o resumo afirma «sem batida desta resposta». `app/chamados/juizes.py:776-789`, `app/chamados/services/desenlace.py:70-91`.
+
+A classificação dos ramos está correta quanto à **prova disponível**. A frase precisa respeitar essa limitação. Ocorrência desse contraexemplo no banco atual [nao verificado].
+
+**B2 — BLOQUEIA — A tela promete um motivo que oculta.**
+
+O novo resumo termina em «motivo por pergunta abaixo». O template exclui precisamente os itens com `estado='resolvida'`, que incluem as perguntas encerradas por outra via. `app/chamados/services/desenlace.py:71`, `app/templates/chamados/partials/modal_fio.html:480-487`.
+
+Contraexemplo: a própria pergunta absolvida pela célula do teste novo produz um item resolvido com motivo correto. O teste termina no dicionário do desenlace. No modal, esse motivo fica oculto. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:97-105`, `app/chamados/services/explicador.py:125-128`.
+
+O caminho real do modal consome esse resultado. `app/chamados/views.py:924`, `app/chamados/views.py:962`, `app/chamados/services/fio.py:572-573`, `app/chamados/services/fio.py:663-664`.
+
+**F1 — FILA — Zero itens ainda afirma gravação.**
+
+`explicacao={'pode_fechar': True, 'itens': []}` produz «Tudo validado e gravado.». A disputa vazia é condição expressamente reconhecida pelo C7 e pelo vigia. `app/chamados/services/desenlace.py:67-93`, `app/chamados/models.py:2137-2152`, `app/chamados/services/vigia_fio.py:742-748`.
+
+Defeito anterior à volta. Existência de disputa vazia atualmente exibida na Central [nao verificado].
+
+**F2 — FILA — Escolha legítima perde sua distinção semântica.**
+
+Uma confirmação de presença, com resposta «Confirma», normalmente resolve sem plantar ponto. A nova frase a contabiliza como encerrada por outra via. A ausência de batida é verdadeira, mas a resolução ocorreu pela via normal prevista para aquela pergunta. `app/chamados/catalogo/perguntas.py:88-96`, `app/chamados/services/materializacao.py:1866-1885`, `app/chamados/juizes.py:803-806`.
+
+O teste de consultas cristaliza essa apresentação. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:171-185`.
+
+**F3 — FILA — Falta mordida específica para `lampada_espelho`.**
+
+Os testes novos comprovam `slot` e `slot_vinculada`. Nenhum deles exige `prova_batida=True` para o ramo `lampada_espelho`. Retirar somente esse ramo da constante preservaria os cenários novos apresentados. `app/chamados/juizes.py:752`, `app/chamados/juizes.py:826-842`, `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:87-185`. Sobrevivência desse mutante na suíte inteira [nao verificado].
+
+## 1. Censo dos ramos verdadeiros
+
+| Ramo | Testemunha retornada | Prova de batida viva |
+|---|---|---|
+| `slot` | PK de batida do colaborador, no tipo e na janela esperados | Sim. `app/chamados/juizes.py:241-253`, `:887-890` |
+| `slot_vinculada` | PK de batida vinculada à pergunta, viva e na janela | Sim. `app/chamados/juizes.py:256-287`, `:816-821` |
+| `lampada_espelho` | PK ou conjunto de PKs vinculados às luzes dos marcos | Sim. `app/chamados/juizes.py:826-842` |
+| `escolha_carimbo` | Carimbo | Não exigida. `app/chamados/juizes.py:803-806` |
+| `via_identidade_ou_sem_dia` | Via | Indeterminada. `app/chamados/juizes.py:789` |
+| `via_fora_da_janela` | Via | Indeterminada. `app/chamados/juizes.py:791` |
+| `via_lei_sem_acusacao_ou_indisponivel` | Via | Indeterminada. `app/chamados/juizes.py:792-802` |
+| `destino_encerrado` | PK do chamado | Indeterminada. `app/chamados/juizes.py:865-871` |
+| `turno_saida` | Turno fechado | Há completude do turno, sem identificação de batida da resposta. `app/chamados/juizes.py:437-460`, `:893-894` |
+| `retratacao_com_trilha` | PK do ato de auditoria | Indeterminada. `app/chamados/juizes.py:294-306`, `:744-748` |
+
+Os dez ramos foram contemplados, inclusive a retratação alcançada indiretamente por quatro retornos. `RAMOS_COM_BATIDA` contém exatamente os três ramos que entregam identidade de batida viva. `app/chamados/juizes.py:752,812,872,891,895`.
+
+O ramo `slot` admite reaproveitamento de uma batida existente, inclusive sem vínculo de origem com a pergunta. Esse comportamento está expressamente coberto pelo teste positivo. `app/chamados/juizes.py:241-253`, `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:87-94`.
+
+## 2. Censo dos leitores
+
+| Leitor | Consumo |
+|---|---|
+| Explicador | Consulta `ESTADOS_DE_RECUSA`. `app/chamados/services/explicador.py:132-136` |
+| Desenlace | Consulta `gravou`, `prova_batida` e estado do item. `app/chamados/services/desenlace.py:67-92` |
+| Fio | Encaminha a testemunha, aplica a guarda de validação e entrega a explicação ao desenlace. `app/chamados/services/fio.py:362-387,572-573,599,663-664` |
+| Materializador | Consulta os estados da testemunha para paridade e espera. `app/chamados/services/materializacao.py:360-378,837-838` |
+| Calendário | Compara com `aplicavel` e `ja_satisfeita`. `app/colaboradores/services/calendario.py:126-132` |
+| Template | Imprime a frase, seleciona badges pelo estado e filtra itens resolvidos. `app/templates/chamados/partials/modal_fio.html:118-121,237-281,477-487` |
+
+O censo estático dos consumidores acima confirma ausência de comparação com o antigo literal `aplicada`. Os homônimos encontrados pertencem a outras operações. `app/core/intake_conversa.py:18`, `app/core/views_ia.py:892`, `app/ponto/management/commands/rederivar_minutos_h06_comp11.py:191,263,275`.
+
+Nos caminhos examinados, o explicador é acionado pelo modal administrativo mediante `com_explicacao=True`. Leitores diretos da frase ou do item em JS, API, e-mail e app externo [nao verificado]. `app/chamados/services/fio.py:557-572`.
+
+## 3. Matriz do que a tela diz
+
+Considerando chamado vivo, explicação presente, C7 favorável e ausência da precedência de filhos vivos. `app/chamados/services/desenlace.py:48-63`.
+
+| Combinação | Resultado |
+|---|---|
+| Tudo com prova | Tudo validado e gravado. `:92-93` |
+| Uma com prova, outra sem | Tudo resolvido com 1 batida no espelho e 1 encerrada por outra via. `:87-91` |
+| Somente outra via | Tudo resolvido, com a contagem por outra via e a afirmação de ausência de batida. `:70-72,87-91` |
+| Recusa | Contagem de encerradas pela recusa da porta. `:73-84` |
+| Validada sem gravar | Contagem de validadas e não gravadas. `:73-84` |
+| Recusa ou validada sem gravar mais outra via | Acrescenta a contagem por outra via, sem duplicar recusas. `:68-85` |
+| Sem itens | Tudo validado e gravado. `:67-93` |
+| Escolha carimbada | Entra na contagem por outra via. `:70-91` |
+
+Referências da tabela em `app/chamados/services/desenlace.py`.
+
+Há ainda uma divergência de apresentação quando uma pergunta sem carimbo sai da fila pela tranca. C7 permite fechar, o explicador pode devolver `sem_resposta`, e o desenlace a inclui na contagem das outras vias. O modal pode simultaneamente mostrar «Aguardando o COLABORADOR responder». `app/chamados/tests/test_c7_red_minimos.py:362-368`, `app/chamados/models.py:3714-3722`, `app/chamados/services/explicador.py:102-105`, `app/templates/chamados/partials/modal_fio.html:480-483`. Integra o problema de apresentação de B2.
+
+## 4. Escolha e confirmação
+
+A testemunha `carimbada` continua restrita à pergunta de hora respondida, ressalvadas as precedências de desligamento e recusa. Uma escolha ordinária retorna `None` nessa testemunha. `app/chamados/services/materializacao.py:958-976`.
+
+Para escolha, a frase deveria transmitir a conclusão regular da resposta, conforme F2. O escritor resolve esse tipo deliberadamente sem criar batida. `app/chamados/services/materializacao.py:1866-1885`.
+
+## 5. Custo
+
+| Medição | Antes | Depois |
+|---|---:|---:|
+| Carregamento da disputa na fixture | 3 consultas | 3 |
+| Pergunta data/hora com prova pelo slot | 2 consultas | 2 |
+| Escolha carimbada na mesma fixture | 0 consultas adicionais | 0 |
+| Total | 5, por inspeção estática | 5, conforme teste do controle | [nao verificado]
+
+`app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:171-185`, `app/chamados/services/explicador.py:169-188`, `x_4_placar.txt:1`.
+
+O booleano anterior já executava o juiz detalhado. A volta aproveita seu retorno na mesma chamada. Acréscimo estático de consultas por pergunta igual a zero. `app/chamados/juizes.py:738-741`, `app/chamados/services/explicador.py:122-124`.
+
+A testemunha conserva o custo do atalho do carimbo. `app/chamados/services/materializacao.py:969-976`. Medição executada na base e em todos os demais ramos [nao verificado].
+
+## 6. RED, mutantes e testes alterados [nao verificado]
+
+O placar fornecido registra controle verde, 15 falhas no RED e morte dos quatro mutantes. `x_4_placar.txt:1-6`. [nao verificado]
+
+| Mutante | Mordida correspondente ao defeito |
+|---|---|
+| M1, 6 falhas | Célula absolvida indevidamente conta como prova. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:97-105` |
+| M2, 7 falhas | Desaparece a contagem por outra via, inclusive no item legado. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:107-114`, `app/chamados/tests/test_desenlace.py:40-45` |
+| M3, 2 falhas | Recusa ou validada sem gravar entra duas vezes na contagem. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:138-159` |
+| M4, 6 falhas | Testemunha volta a afirmar `aplicada` com mero carimbo. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:187-191` |
+
+O RED também tem mordidas correspondentes às mudanças. Os testes positivos exigem o novo campo, os negativos exigem as novas frases, e os testes migrados exigem o novo estado. `app/chamados/tests/test_resumo_so_diz_gravado_com_batida.py:87-191`, `app/chamados/tests/test_estado_aplicacao.py:72-78`.
+
+Os nomes das falhas coincidem com os mecanismos esperados. A asserção exata que falhou em cada execução [nao verificado], pois o placar não contém tracebacks.
+
+**Testes alterados:** os dois testes de ordem continuam conferindo a gravação real do par e a idempotência. O teste do passivo continua exigindo ausência de escrita indevida. `app/chamados/tests/test_bug_par_projetado.py:108-116,1150-1173,1212-1220`. O dublê positivo foi atualizado e ganhou a contraparte do item legado sem prova. `app/chamados/tests/test_bug_par_projetado.py:310-313`, `app/chamados/tests/test_desenlace.py:40-45`.
+
+Não identifiquei enfraquecimento dessas asserções. A cobertura transitiva dos dublês antigos [nao verificado].
+
+## 7. Classes de reprovação
+
+| Classe | Resultado |
+|---|---|
+| Segundo juiz | Não identificado. O explicador consome o juiz existente. `app/chamados/services/explicador.py:98,122-124` |
+| Derivação paralela | Não identificada na volta. `app/chamados/juizes.py:752`, `app/chamados/services/explicador.py:124` |
+| Import circular | A importação nova é local à função. `app/chamados/services/explicador.py:96-98` |
+| Consulta adicional por pergunta | Zero por inspeção estática. `app/chamados/juizes.py:738-741`, `app/chamados/services/explicador.py:122-124` |
+| Selo sem mordida | Quatro mutantes mortos. Cobertura específica faltante conforme F3. `x_4_placar.txt:3-6` |
+| Órfão | O novo campo tem produtor e leitor. `app/chamados/services/explicador.py:126`, `app/chamados/services/desenlace.py:70` |
+| Rótulo que mente para o outro lado | B1 e B2. `app/chamados/services/desenlace.py:70-91` |
+
+A volta registra 20.954 testes verdes e zero ocorrências na catraca e no Ruff. `x_5_volta.txt:1`. A inspeção do diff fornecido não identifica mudanças nos escritores de batida ou nos mecanismos de exportação. `x_7_delta.patch`. [nao verificado]
+
+Os dois bloqueios são de apresentação demonstráveis pelo código. A incidência atual em produção e os efeitos financeiros [nao verificado].
 
 ## 19/12 21:10 · sessao b77ccc638abd · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -1757,239 +2016,4 @@ Nenhuma incompatibilidade identificada no escopo do registro. O V2 preserva o av
 
 A conferência independente do hash por Git [nao verificado], pois a cópia não contém metadados Git.
 
-## 19/12 20:24 · sessao b4dc677097f6 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: achado | violacoes vivas 3 | nao classificadas 2 | proximo: Code certificar RED-CERTO e opus verificar | onde: app/core/tests/test_piramide_dos_juizes.py:49
-
-## 1. Entrega
-
-- Declarações de camada e composição por família e pergunta. `app/core/juizes.py:1523-1699`
-- Resolução de dependências por escopo lexical e quatro selos com catracas nominais. `app/core/management/commands/gerar_diagrama.py:610-957`
-- 17 testes estruturais, incluindo os mutantes solicitados. `app/core/tests/test_piramide_dos_juizes.py:40-303`
-
-**Juízes novos = 0.** A projeção do registro pelo `_registro` de `mao_unica.py` retornou conteúdo idêntico ao da base. `bin/mao_unica.py:84-142`
-
-## 2. Classificação
-
-103 perguntas, correspondentes a 90 autoridades distintas. Todas as autoridades possuem definição identificada no censo estático. `app/core/juizes.py:1523-1643`, `app/core/management/commands/gerar_diagrama.py:741-797`
-
-| Família | Camada 1 | Camada 2 | Não classificadas | Declaração |
-|---|---:|---:|---:|---|
-| célula/precedência | 5 | 5 | 0 | `juizes.py:1524` |
-| turno/marcos | 12 | 4 | 0 | `juizes.py:1535` |
-| ausência/férias | 14 | 3 | 0 | `juizes.py:1552` |
-| chamado | 9 | 15 | 0 | `juizes.py:1570` |
-| feriado/prazo | 4 | 2 | 0 | `juizes.py:1595` |
-| fechamento | 5 | 4 | 0 | `juizes.py:1602` |
-| tela | 5 | 7 | 0 | `juizes.py:1612` |
-| portas | 0 | 0 | 1 | `juizes.py:1638` |
-| batida | 3 | 1 | 1 | `juizes.py:1626` |
-| escala | 2 | 1 | 0 | `juizes.py:1631` |
-| **Total** | **59** | **42** | **2** | `juizes.py:1523-1643` |
-
-Não classificadas, nominalmente:
-
-- `MotorBase.calcular_periodo`, cuja implementação registrada é abstrata. `app/ponto/motor_calculo_v2.py:3020-3021`
-- `portas_da_tela.censo`, cujo papel envolve consumo de código e logs de uso. `app/core/portas_da_tela.py:156-190`
-
-## 3. Arestas efetivas
-
-O censo encontrou **26 arestas diretas**, todas declaradas, em 797 fontes Python e 286 templates. `app/core/juizes.py:1647-1699`, `app/core/management/commands/gerar_diagrama.py:741-855`
-
-| Autoridade leitora | Autoridades consultadas | Sítio |
-|---|---|---|
-| competencia_do_chamado | janela_atual | `app/chamados/juizes.py:2672` |
-| fio_vivo | pergunta_viva | `app/chamados/juizes.py:1720` |
-| ChamadoColaborador.abrir | decidir | `app/chamados/models.py:1034` |
-| DisputaSupervisao.pode_fechar | fio_vivo, respostas_sem_veredito | `app/chamados/models.py:2146` |
-| retencao | motivo_fora_da_fabrica | `app/chamados/services/pergunta_no_app.py:176` |
-| reconciliar_por_ausencia | VIVOS, ABERTAS, ausencia_cobre | `app/chamados/services/silencio_ausencia.py:62-79` |
-| vinculo_do_dia | vinculo_cobre_a_data | `app/escala/alimentacao.py:297` |
-| classificar_falta | turnos_do_colab | `app/escala/servico_jornada.py:403` |
-| status_de_periodo | PeriodoAquisitivo.dias_saldo | `app/ferias/models.py:98` |
-| classificar_export | esta_desligado, minutos_previstos_do_dia, competencia_entregue | `app/folha/export.py:1070,1119,1126` |
-| competencia_fechada_para_celula | competencia_entregue | `app/folha/export.py:730` |
-| janela_anterior | janela_atual | `app/ponto/janelas.py:83-84` |
-| periodos_do_dia | vinculo_do_dia | `app/ponto/juiz_batida.py:256` |
-| veto_de_lancamento | folga_lancada_do_dia | `app/ponto/precedencia.py:595` |
-| resumo_atestados | janela_atual, cobertura_ausencia_periodo | `app/ponto/services/alertas_ausencia.py:45-48` |
-| batida_dentro_da_parcial | periodo_da_parcial_no_dia | `app/ponto/turnos.py:2754-2762` |
-| par_completo | turnos_do_colab | `app/ponto/turnos.py:2194` |
-| proximo_tipo_de | turno_aberto_de | `app/ponto/turnos.py:2562` |
-| realizado_do_dia | turnos_do_colab | `app/ponto/turnos.py:763` |
-| turno_aberto_de | esta_desligado | `app/ponto/turnos.py:2342-2344` |
-
-## 4. Violações vivas
-
-| Selo | Violações | Catraca |
-|---|---:|---|
-| 1 — Arestas | 0 | `app/core/juizes.py:1717` |
-| 2 — Ciclos | 0 | `app/core/juizes.py:1718` |
-| 3 — Recálculos | 2 | `app/core/juizes.py:1703-1710` |
-| 4 — Respondedor sem chamador | 1 | `app/core/juizes.py:1712-1715` |
-| **Total detectado** | **3** | |
-
-Passivo nominal:
-
-- **FE05.** O template repete o predicado de `PeriodoAquisitivo.pode_agendar`. `app/templates/ferias/saldo.html:46`, `app/ferias/models.py:233-234`
-- **HL31.** O CSV aplica igualdade individual de estado, divergindo do filtro universal. `app/holerite/views.py:1079,397-413`
-- **Achado adicional da P3.** `status_do_dia_lavrado` possui zero leitores estáticos de produção identificados. Sua forma de lote atende os consumidores. `app/ponto/status_dia.py:201-223`, `app/core/juizes.py:1712-1715`
-
-## 5. RED-CERTO — mutantes entregues
-
-| Caso | Mutante da fonte em memória | Mutante da guarda que deve morrer |
-|---|---|---|
-| M1 | `batidas_apuraveis` consulta `classificar_export`, com composição declarada. | Retirar a proibição 1→2. `test_piramide_dos_juizes.py:121` |
-| M2 | K9 e `classificar_export` consultam-se reciprocamente, com ambas as declarações. | Suprimir a detecção do retorno ao nó inicial. `test_piramide_dos_juizes.py:138` |
-| M3 — FE05 | Reintroduzir o predicado próprio após a cura simulada. | Suprimir o reconhecimento do predicado de agendamento. `test_piramide_dos_juizes.py:153` |
-| M3 — HL31 | Reintroduzir a igualdade de estado após a cura simulada. | Suprimir o reconhecimento da comparação por igualdade. `test_piramide_dos_juizes.py:169` |
-| M3 — catraca | Acrescentar segundo sítio ao mesmo arquivo ou fazer desaparecer a impressão aceita. | Isentar o arquivo inteiro ou retirar uma direção da comparação da catraca. `test_piramide_dos_juizes.py:194` |
-| M4 | Remover a chamada preservando o import, ou plantar respondedor sem chamador. | Suprimir a inclusão do respondedor no conjunto de autoridades sem chamador. `test_piramide_dos_juizes.py:209,222` |
-| M5 | Retirar aresta efetiva, omitir composição, duplicar declaração ou plantar chave órfã. | Suprimir a conferência entre declaração e grafo ou a validação de chaves. `test_piramide_dos_juizes.py:248,261` |
-
-Também foram incluídos ensaios de import sem uso, isolamento entre funções, aliases, imports relativos, reexportação, sombra lexical e referências entre perguntas irmãs. `app/core/tests/test_piramide_dos_juizes.py:277`
-
-Os três controles positivos do ADR estão no teste de linha 89. A execução dos testes e a morte dos mutantes permanecem **[nao verificado]**, aguardando certificação pelo Code. [nao verificado]
-
-## 6. Limites
-
-Dos 90 respondedores, 86 possuem leitor estático identificado, um integra o passivo do selo 4 e três permanecem como **não sei**. `app/core/management/commands/gerar_diagrama.py:935-947`
-
-| Autoridade com leitura indeterminada | Exemplo de sítio |
-|---|---|
-| EscalaColaborador.eh_dia_trabalho | `app/api/views.py:266` |
-| EscalaColaborador.marcos_do_dia | `app/api/views.py:267` |
-| AgendamentoFerias.clean | Despacho de método, sem prova estática de identidade. `app/ferias/models.py:357`, `app/colaboradores/models.py:927` |
-
-O grafo cobre dependências diretas dos corpos inscritos. Dependências mediadas por auxiliares, inferência geral de tipos, despacho dinâmico sem origem identificável e equivalência semântica de outras fórmulas permanecem [nao verificado]. `app/core/management/commands/gerar_diagrama.py:610-797,878-932`
-
-Impacto em produção e total de violações fora dessa cobertura [nao verificado].
-
-## 7. Prova do construtor
-
-- `python3 -m py_compile` concluído com sucesso nos três arquivos alterados.
-- Projeção canônica de `mao_unica._registro` conferida na cópia.
-- Resultado estático de `cobertura`, no modo padrão, comparado com a base e preservado. `app/core/management/commands/gerar_diagrama.py:1092`
-- O teste de formato possui skip explícito quando `bin/mao_unica.py` estiver ausente. A montagem do placar leva `app/` ao container. `app/core/tests/test_piramide_dos_juizes.py:80-87`, `bin/placar_code.sh:140-142`
-
-Comando exato para o Code, a partir de `app/`:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test \
-  core.tests.test_piramide_dos_juizes \
-  core.tests.test_selo_diagrama_do_codigo \
-  --settings=config.settings.ci --noinput
-```
-
-Suíte reservada à certificação. A cópia foi devolvida com os três arquivos solicitados e sem artefatos da compilação. [nao verificado]
-
-## 19/12 20:24 · sessao f900d1a1750e · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver o aval ao chat para completar a regra de escolha e o contrato | onde: bin/suite.sh:596-606
-
-## DIVERGÊNCIAS
-
-1. **A escolha entre uma pista medida e outra sem medida continua indefinida.** O x_1 oferece duas grandezas diferentes, segundos de espera e quantidade de jobs. Falta estabelecer a precedência entre elas. A PROIBIÇÃO de acrescentar regras impede o construtor de resolver esse caso por conta própria. (`bin/suite.sh:539-547,596-604`; x_1; `app/docs/PISTA.md:174-179`).
-
-2. **O desempate pode contrariar a prioridade legal da vaga imediata.** Uma pista3 cheia pode ter estimativa de zero segundos quando seus jobs ultrapassaram a duração histórica máxima. A pista 2 pode ter vaga imediata, também com espera zero. O desempate literal do aval escolheria pista3, contrariando a ordem de aproveitar a pista com vaga. (`bin/suite.sh:512-514,540-547`; `app/docs/PROMPTS.md:3426`; x_1).
-
-3. **A fronteira entre pista fora e pista cheia permanece incompleta.** O contrato diz que pista fora antes do aceite segue pela VM. Hoje, a rota ainda consulta a outra pista. O aval precisa decidir expressamente o caso de uma pista fora e outra cheia, além do estado ilegível recebido com SSH bem-sucedido. A lei exige tentar a segunda pista elegível. (`bin/suite.sh:503-511,539-541,594-606`; `app/docs/PROMPTS.md:3435`; x_1).
-
-4. **A segunda tentativa pode reintroduzir o transbordo.** Após pedido sem ID, o código consulta novamente a outra pista pelo limite atual. Se ela estiver cheia ou sem medida, será descartada e o pedido seguirá à VM. O x_1 deixa indefinida a aplicação da nova elegibilidade nessa segunda tentativa e a distinção entre recusa do pedido e saturação. (`bin/suite.sh:637-654,670-676`; x_1).
-
-5. **O contrato de falha e limite está incompleto.** `PISTA.md:174-179` exige erro, timeout e limite. O texto «sem teto novo» não esclarece a consequência operacional de aceitar uma espera potencialmente ilimitada, nem resolve as situações anteriores. O cliente tem prazos nas sondagens e no pedido, mas a coleta após aceite não possui teto total explícito. (`bin/suite.sh:429,501-523,688-735`; x_1). O limite no servidor está [nao verificado].
-
-## NOTAS
-
-### 1. Conferência dos fatos
-
-| Afirmação | Resultado |
-|---|---|
-| Transbordo na linha 606 | Confere. `bin/suite.sh:606`. |
-| 57 rotas VM em seis horas | Confere com as 57 de 413 linhas da medida às 20:12:31. (x_3). |
-| 52 esperadores | Confere como contagem de processos `trava_teste.sh`. (x_3). |
-| Trava presa aproximadamente 49 minutos | Confere, desde 19:23:21 até 20:12:32. (x_3). |
-| PUBLICADOR-NUMA-PASSADA, volta_p5 | Confere a identificação do detentor da trava. A execução específica da bateria de host está [nao verificado]. (x_3). | [nao verificado]
-| Saturação das pistas | A medida mostra dois jobs rodando e cinco na fila. O estado simultâneo das duas pistas está [nao verificado]. (x_3). |
-| Fatia da PISTA-PESO | Confere o nome da obra, o arquivo e a previsão do pouso B por peso. `app/docs/BACKLOG.md:2919`. |
-
-Quantas das 57 rotas decorreram especificamente de saturação está [nao verificado]. A mensagem atual agrega indisponibilidade, ausência de medida e estimativa acima do limite. (`bin/suite.sh:503-547,606`; x_3).
-
-A correspondência do HEAD com o hash informado está [nao verificado]. A cópia disponibilizada não possui metadados Git acessíveis.
-
-### 2. Leis e cortes vivos
-
-| Norma | Conferência |
-|---|---|
-| ROTA-PISTA3 | A restrição original à alteração da estimativa pertencia à troca de host. A ordem posterior autoriza a escolha entre pistas. `app/docs/PROMPTS.md:3253,3425-3426`. |
-| DESENHO-SEIS, item 2 | Autoriza a espera com ambas cheias, preservando a preferência por vaga e a tentativa na outra pista. Ressalvas nas divergências 2–4. `app/docs/PROMPTS.md:3426,3435`. |
-| TRES-B e CINCO | O aval preserva a certificação pela própria cópia, a ausência de VM no pouso e o vermelho real rc 1, inclusive Chromium. `app/docs/PROMPTS.md:3453,3462`; x_1. |
-| PISTA-PESO | Compatível com admissão por peso e parallel da certificação. As medidas originais continuam obrigatórias. `app/docs/CORTES.md:801`. |
-| PECA-E-PISTA | Continuam valendo a retenção da pre-opus, a retenção de obra nova da fila livre e o cancelamento de volta superada. `app/docs/PROMPTS.md:3906`; x_1. |
-| ORDEM-VIVA | A PISTA-PESO tem precedência expressa quando houver passo andável. `app/docs/CORTES.md:829-830`. |
-| ENTRADA-DE-OBRA e L-117 | O aval é decisão literal do Ronald dentro de obra registrada. `CLAUDE.md:233-239`; `app/docs/CORTES.md:854-855`; `app/docs/LEIS.md:140`; x_1. |
-| Cláusula pétrea | A alteração da skill no mesmo commit exige o rito de mão única e APROVA-DIFF. `CLAUDE.md:293-305`; x_1. | [nao verificado]
-
-### 3. Cobertura da escolha
-
-| Situação | Decisão pelo x_1 |
-|---|---|
-| Duas estimativas válidas | Menor estimativa, empate pista3. |
-| Só uma estimativa válida | Indefinida. |
-| Nenhuma medida, ambas com estado legível | Menor quantidade de jobs, empate pista3. |
-| Estado ilegível | Classificação insuficientemente explicitada. |
-| Uma fora e outra cheia | Limite de aplicação da regra indefinido. |
-| Segunda tentativa após pedido sem ID | Nova elegibilidade precisa ser explicitada. |
-
-Fundamento: x_1 e `bin/suite.sh:496-547,594-606,637-654`.
-
-**`--espera` e rc 75.** Pela redação do x_1, nas rotas comuns a fila da pista deixa de respeitar o teto de `--espera`. O rc 75 continua disponível quando expira a espera da trava da VM. O rc 75 recebido de um job remoto continua sendo traduzido para 1. (`bin/suite.sh:589-593,807,888`; `bin/trava_teste.sh:35-38`; x_1).
-
-**Pouso e ACORDA.** A preservação expressa exige manter a elegibilidade atual, inclusive os limites de estimativa, rc 71 sem pista elegível e zero pedidos à VM. A retirada global do limite de `_rp_estima` violaria essa preservação. (`bin/suite.sh:399-410,589-606,812-832`; x_1).
-
-**As duas divergências da V1:**
-
-- PRONTO incompatível com rotas legítimas da VM: resolvida. (x_1; x_2, divergência 1).
-- Ausência de regra para filas sem medida: parcialmente resolvida. O caso misto continua aberto. (x_1; x_2, divergência 2).
-
-O contrato contém os cinco campos exigidos, mas precisa completar suas decisões operacionais. Seu registro no RELATO está [nao verificado]. (`app/docs/PISTA.md:174-179`; x_1).
-
-### 4. Selos e chamadores
-
-**Selos que precisam mudar:**
-
-| Arquivo e linha | Comportamento fixado |
-|---|---|
-| `bin/tests/test_suite_rota_pista.sh:368-369,654-657` | Pistas cheias levam à VM, sem pedido na pista. |
-| `bin/tests/test_suite_pista_c16.sh:211-217,303` | Fila sem medida leva à VM. |
-| `bin/tests/test_suite_pista_c16.sh:224-233,304,365-366` | Estimativa de 1800,5 segundos leva à VM. |
-| `bin/tests/test_suite_rota_pista.sh:824-827,834-835` | Âncoras dos mutantes da rota sem pista e da segunda tentativa. |
-
-**Selos de preservação:**
-
-- ACORDA com ambas cheias, rc 71 e zero pedidos à VM. (`bin/tests/test_suite_rota_pista.sh:692-713`).
-- Pouso sem medida ou acima do limite, rc 71. (`bin/tests/test_suite_pouso_na_pista.sh:615-630,680-695`).
-- Recusa sem ID nas duas pistas, atualmente uma ida à VM. (`bin/tests/test_suite_rota_pista.sh:591-597`).
-- Tradução do rc 75 remoto para 1. (`bin/tests/test_suite_rota_pista.sh:445,805`).
-
-**Chamadores comprovados:**
-
-- `bin/volta_intermediaria.sh:71-78` chama a suite para volta, pre-opus e pouso, repassando `VOLTA_ESPERA`, com default 3600.
-- O mesmo chamador distingue rc 75 de rc 71 e de vermelho real. (`bin/volta_intermediaria.sh:89-99`).
-- A chamada canônica está em `.claude/skills/suite-e-pistas/SKILL.md:12-24`.
-- Régua e pre-push usam diretamente a trava. (`bin/regua.sh:165`; `bin/pre-push.sh:142`).
-
-Dependência obrigatória de algum lançador operacional do transbordo por saturação está [nao verificado].
-
-### 5. PRONTO
-
-**Mensurável como meta, com aferição ainda incompleta.** (x_1; x_3).
-
-- A mensagem agregada atual precisa identificar os motivos individualmente para permitir a contagem exigida. (`bin/suite.sh:606`).
-- A contagem de jobs aceitos deve usar a linha com host, job e SHA. Existem outras linhas `ROTA PISTA` referentes a troca de host, coleta e término. (`bin/suite.sh:644,678,737,793,808`).
-- A janela comparável de duas horas antes, a condição simultânea das duas pistas e a espera média efetiva estão [nao verificado] na medida fornecida. (x_3).
-- O PRONTO da obra-mãe continua exigindo suites por hora, duração média, tempo do estado e carga por pista. (`app/docs/CORTES.md:801`).
-
-**Parecer:** o objetivo tem amparo na lei viva. O vermelho decorre das decisões de rota ainda incompletas diante da proibição de regras adicionais e do contrato obrigatório antes do construtor. (`app/docs/PISTA.md:174-179`; x_1).
-
-_5257 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5259 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
