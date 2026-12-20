@@ -704,6 +704,21 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 18:11 DECIDIDO tecnico (PARADA 5): a D6 da c16 abre fabrica_da_celula.py e o template so para B1/B2 do verif_c16; o laudo diz que a cura exige o recorte
 - 18:11 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: B1-B5 do verif_c16 -> Codex construtor (construtor_c17, wt sobre 18d40bd32, vaga 1)
 - 18:11 DESPACHO O38: B1-B3 do verif_dz7 (recibo e avisos pelo estado final do clique; botao de lote do Copiloto le avisos) -> Codex construtor (construtor_dz8, wt sobre a83d10945, vaga 2)
+- 18:13 colhido Q-VIVAS-LEITORES-SEM-JUIZ inteira_ja14/r.rc (18:06 rc=0): ae4cd8da1, 21112 testes, 0 vermelhos; mao dupla (bin/mao_unica.py, 5 caminhos em chamados/ e core/tests)
+- 18:13 DESPACHO Q-VIVAS-LEITORES-SEM-JUIZ: opus final da ja14 (previsto no PROXIMO 17:03) -> opus (final/laudo_ja14.md) | pouso_ja14 armado (merge, deploy, revert se falhar): so entra com o laudo APROVADO desta arvore e pista_certifica rc 0
+- 18:13 colhido COMPETENCIA-PAGA-UM-JUIZ verif_m7d/r.rc (18:07 rc=0): bloqueia 4, fila 7 (corridas restantes da celula, cobertura da pauta), onde: celula.py:272; LACO nao dispara (anterior com laudo, verif_m5, em cadastro_realidade.py); construtor_m8 espera vaga (1 e 2 cheias); juncao com a DIA-FILA-ABANDONO segue retida
+- 18:13 colhido MAPA-TRAVAS rodar_f1/r.rc (18:06 rc=0): OBRA, regeneracao trava o colab so quando ha cobranca (celula.py:267-357); 208 dia-colab, 70.120 min de previsto, 0 em entregue, dinheiro exportado vazio
+- 18:13 colhido MAPA-TRAVAS rodar_f2/r.rc (18:08 rc=0): saida simples, universo auditado vazio (0 colabs, 0 dia-colab)
+- 18:13 colhido MAPA-TRAVAS rodar_f3/r.rc (18:10 rc=0): saida simples, alocador de matricula sem lacuna atual (538 colabs de alcance, vitima de corrida [nao verificado])
+- 18:13 superado MAPA-TRAVAS rodar_f4/r_1.rc (18:03 rc=4): envelope de leitura falhou sem saida (sonda nao conclui); refeita sozinha depois da f6 (fila_sondas_c)
+- 18:14 colhido BO-ROTULO-FILA-DO-LAUDO-J1 recorte_rd3/r.rc (18:12 rc=0): controle verde (231), M6 morto pelo teste novo; volta_rd3 na pista, verif_rd3 pela cadeia
+- 18:14 colhido MAPA-TRAVAS rodar_f4/r.rc (18:13 rc=0): OBRA, ordem Colaborador -> User na porta de credenciais (core/credenciais.py:55)
+- 18:14 colhido MAPA-TRAVAS rodar_f5 (18:05 rc=0, saida simples) e rodar_f6 (18:06 rc=0, vermelho: 0 contadores certamente divergentes, dano efetivo [nao verificado], pautas/services.py:382-398) -- marcas por estarem atras do rc mais novo
+- 18:14 DESPACHO MAPA-TRAVAS: conferencia da ENTRADA-DE-OBRA das 6 fatias, contrato minimo das obras e ordem -> Codex leitura (conferencia_s5)
+- 18:16 colhido Q-VIVAS-LEITORES-SEM-JUIZ opus final ja14: APROVADO, bloqueia 0, fila 3 (p95 10->50 ms tambem no detalhe e Arquivados; encerrado preso por pergunta viva de disputa fechada, como a base; conversa sem destino fora, como a base), vao ao esmeril; pouso_ja14 segue
+- 18:16 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sondas_impacto_i1/r.rc (18:14 rc=0): texto das 3 medidas, todas na sombra com o codigo da f21f; 1a tentativa rc 4 (docker 125: copia sem app/logs e app/media), pastas criadas, fila_medir relancada (envelope_sombra.sh segura a trava da sombra)
+- 18:17 superado Q-VIVAS-LEITORES-SEM-JUIZ pouso_ja14/r.rc (18:16 rc=2): faltavam o log e o recibo da pista; buscados (ssh pista log/espera do job 1220170350_ae4cd8da): rc 0, Ran 21112; nada entrou na main; pouso_ja14 relancado
+- 18:17 superado INTERVALO-PRE-ASSINALADO-CONTRATO medir_i1/r.rc (18:16 rc=4): docker sem app/staticfiles na copia; pasta criada, envelope prova ok, fila_medir relancada
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
@@ -16178,6 +16193,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 18:16:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cfbbc650ee (404 car., na trilha privada)
 
 **20/12 18:10:09 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:858cc80d51 (54 car., na trilha privada)
 
