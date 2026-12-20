@@ -1360,6 +1360,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 12:07 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr6/r.rc (12:06 rc=0): diff lido, 9 arquivos; a praca so aparece depois de gravada, GET nao grava, volta tambem por Pendencias; quem e staff sem a permissao do painel deixa de ver o botao
 - 12:07 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: commit, recorte_pr6 (controle, RED, M1 a M7), volta_pr6 -> pista | verif_pr6 -> Codex, em cadeia
 - 12:08 colhido ABONO-LE-O-CATALOGO verif_a11/r.rc (12:08 rc=0): verde, bloqueia 0, fila 0; a excecao da M1, que ele deixou sem prova, esta no log do recorte (TransactionManagementError); volta_a11 verde, 21078 testes
+- 12:10 RETOMA-VAGA ja recebido 11:22, em execucao: vaga 2 = O38 dz3b viva; vaga 1 = livre desde 12:06 (VINCULO pr6 entregue), vai para Q-VIVAS-LEITORES-SEM-JUIZ j2
+- 12:11 Q-VIVAS-LEITORES-SEM-JUIZ: causa do vermelho da j1 lida no codigo: cada chamado que o teste cria ja nasce fechado, e o fecho varre as disputas abertas do colaborador (disputa_emissao.py:2391 e :2449); a producao esta certa, muda so a ordem do teste
+- 12:11 PUXADA Q-VIVAS-LEITORES-SEM-JUIZ -> vaga 1: DESPACHO construtor_j2 -> Codex; depois recorte, volta e verificador
+- 12:11 colhido O38 construtor_dz3b/r.rc (12:11 rc=0): achado 3, os tres sao dubles de teste fora da lista; diff lido pela sessao e coerente com as D1 a D7; commit em copia 249db4c80; seis mutantes recuperados do jsonl e aplicaveis
+- 12:14 DESPACHO O38: dz3c -> Codex construtor, so os tres dubles (nenhuma assercao muda); recorte, volta e verificador depois
+- 12:14 PUXADA O38 -> vaga 2
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel

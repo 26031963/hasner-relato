@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 12:08** · publicado em **20/12/2026 12:07** (UTC-3)
+> Ultima resposta processada: **20/12/2026 12:14** · publicado em **20/12/2026 12:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 12:14 · sessao 4d208f662299 · Q-VIVAS-LEITORES-SEM-JUIZ · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir controle e mutante | onde: app/chamados/tests/test_c1_janela_colab.py:196
+
+**Causa confirmada.** O nascimento de um chamado fechado dispara o S128, que varre as disputas abertas do colaborador e fecha aquelas sem credor vivo (`app/chamados/signals.py:96`, `app/chamados/services/disputa_emissao.py:2390`, `:2453`).
+
+**Cura.** Todos os chamados nascem antes das disputas. Os lotes têm 2 e 10 chamados, com colaboradores distintos e o mesmo corte de competência. Antes da medição, cada disputa corrigível é conferida no banco (`app/chamados/tests/test_c1_janela_colab.py:196`).
+
+O comportamento de `_caso` para os demais testes foi preservado (`app/chamados/tests/test_c1_janela_colab.py:108`).
+
+**Mutante RED-CERTO.** Trocar `.prefetch_related('decisoes').order_by()` por `.order_by()` em `app/chamados/services/janela_colab.py:75` faz a leitura das decisões gerar consultas por pergunta (`app/chamados/models.py:5038`). A igualdade entre as contagens deve falhar (`app/chamados/tests/test_c1_janela_colab.py:228`). Execução do mutante [nao verificado].
+
+**Prova.** Sintaxe validada com `PYTHONDONTWRITEBYTECODE=1`. Diff restrito ao arquivo solicitado, com as demais asserções preservadas. Suíte e mutante aguardam certificação pelo Code. [nao verificado]
+
+## 20/12 12:11 · sessao 0972007e65fd · O38 · construtor · origem=Code
+
+RESUMO: achado 3 | proximo: completar dubles fora da lista e certificar pelo Code | onde: app/chamados/tests/test_dia_batida_c1.py:317
+
+Relatório completo com D1–D8, censo dos 19 leitores, seis REDs e mutantes aplicáveis: [r.md](/tmp/tmp.eVucJ4t0HP/r.md).
+
+## Entrega
+
+| Decisão | Cura | Referência |
+|---|---|---|
+| D1 | Desfecho pelo estado relido, com atribuição correta dos erros das irmãs. | `app/chamados/services/validacao.py:882` |
+| D2 | Validações efetivas e pendências recalculadas pelo juiz existente. | `app/chamados/views_cobrar.py:227` |
+| D3 | Motivos visíveis no inline, deduplicados e com tipo de toast correspondente ao desfecho. | `app/templates/chamados/partials/_lista_chamados.html:150` |
+| D4 | Aviso de reuso condicionado à materialização bem-sucedida. | `app/chamados/services/materializacao.py:2285` |
+| D5 | Tradução de posto restrita à marca `posto_dropdown`. | `app/chamados/catalogo/recusa.py:59` |
+| D6 | `Resultado` de módulo, mapa obrigatório e leitores diretos. Cinco arquivos de dublês ajustados. | `app/chamados/services/materializacao.py:2106` |
+| D7 | Âncora e pergunta de posto emitidas pelos produtores reais. | `app/chamados/tests/test_validar_diz_o_desfecho.py:85,512` |
+
+A D5 preserva a tradução legítima de posto e os demais motivos conhecidos. O texto desconhecido continua preservado pelo catálogo. `app/chamados/catalogo/recusa.py:59,95`.
+
+## Achados fora da lista autorizada — D8
+
+- `app/chamados/tests/test_dia_batida_c1.py:317` — ambiente AST precisa receber a classe `Resultado`.
+- `app/chamados/tests/test_validacao_respeita_tranca.py:91` — dublê positivo precisa devolver o mapa da pergunta.
+- `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:180` — recibo simulado precisa persistir a validação pela fixture canônica.
+
+## RED e mutantes
+
+Os patches completos estão no [r.md](/tmp/tmp.eVucJ4t0HP/r.md:57).
+
+| Mutante | Regra removida | RED |
+|---|---|---|
+| M1 | Saída antecipada por reabertura. | `test_validar_diz_o_desfecho.py:242` |
+| M2 | Releitura da materialização e atribuição da recusa à irmã. | `test_validar_diz_o_desfecho.py:267` |
+| M3 | Recontagem das pendências pelo juiz. | `test_validar_diz_o_desfecho.py:298` |
+| M4 | Apresentação dos motivos no JavaScript. | `test_validar_diz_o_desfecho.py:362` |
+| M5 | Condição de publicação do reuso após sucesso. | `test_validar_diz_o_desfecho.py:383` |
+| M6 | Restrição da tradução de posto. | `test_validar_diz_o_desfecho.py:461` |
+
+**Conferências:** sintaxe AST dos dez arquivos Python aprovada. Os seis patches passaram em `git apply --check --recount --unidiff-zero`.
+
+Suite, RED na base, mortes dos mutantes e execução JavaScript [nao verificado]. Node indisponível nesta cópia. A certificação permanece com o Code e o opus verificador. [nao verificado]
 
 ## 20/12 12:08 · sessao 1694950721fb · ABONO-LE-O-CATALOGO · verificador · origem=Code
 
@@ -1889,37 +1946,4 @@ Sítios de origem e de prova. `app/ponto/management/commands/detectar_ausencias.
 
 [truncado em 20000 de 27321 caracteres]
 
-## 20/12 11:13 · sessao 291b8f9a9a48 · - · - · origem=Ronald (tmux)
-
-**Contraexemplo confirmado por leitura estática.** O push síncrono já existe na main. A jan3 cria a regressão específica em que o envio contém a URL de um chamado eliminado pelo rollback. Na main, a cláusula anterior `if erros and not acoes` conserva a entrada aceita e o chamado de 19/11. Na jan3, `if erros` desfaz ambos. `app/ponto/services/veredito_celula.py:490-540`, anexo x_4, `app/ponto/management/commands/detectar_ausencias.py:705-725,790-799`.
-
-A primeira lavra de uma célula ordinária, sem ata de batida sem par, segue dentro da transação do Resolver mesmo com a trava do colaborador adquirida. O cartório posterga casos específicos de ordem inversa, mas executa a lavra ordinária em `atomic` aninhado. Aceita dia passado dentro do horizonte. `app/ponto/services/cartorio.py:324,366-380,1055-1113,2430-2456,2488-2494`.
-
-**N1:** recomendo corrigir na mesma volta. Há dois rollbacks explícitos, mas a restituição da instância ocorre apenas no primeiro. Um cenário possível por produtores reais combina um trecho histórico inativo sem célula, batida de app, pergunta datada `foto_ausente` emitida pelo cron, reset administrativo de onboarding e preenchimento do marco faltante pelo Resolver. A execução dessa combinação [nao verificado]. `app/ponto/services/veredito_celula.py:512-528`, `app/ponto/portas/celula.py:1460-1473`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:194-204,223-245`, `app/ponto/management/commands/marcar_foto_ausente_retro.py:94-104`, `app/core/credenciais.py:150-182`.
-
-**N2:** a consulta por tentativa perdeu a mordida no teste da testemunha. A conversa de hora usada anteriormente não nasce pelo emissor atual, e ocorrência no acervo [nao verificado]. O mutante literal é trocar `dia = dia_do_turno_da_batida(colaborador, tentativa=(t, tipo))` por `dia = None`. A prova exige observar o juiz chamado e a mensagem específica da competência. `app/chamados/services/materializacao.py:927-934`, `app/chamados/services/disputa_emissao.py:451-479`, `app/ponto/tests/test_guarda_f6_dia_julgado.py:244-271`.
-
-**N3:** completar a prova exigida na mesma volta por meio da fábrica, com adesão anterior. A fixture atual contorna o produtor que exclui células `nunca_bateu`. `CLAUDE.md:162-174`, `app/chamados/services/fabrica_da_celula.py:87-106`, `app/ponto/tests/test_guarda_f6_dia_julgado.py:73-93,328-354`.
-
-O RED do push deve observar o transporte real substituído por mock, sem substituir a porta que agenda callbacks, e usar commit real, rollback exterior, savepoint recusado e controle fora do `atomic`. O transporte está em `app/chamados/push_utils.py:39-47`. Execução e entrega em produção [nao verificado].
-
-## 20/12 11:12 · sessao 109868979171 · - · - · origem=Ronald (tmux)
-
-**CONTINUAR.** A cura transacional pode ser concluída com uma proteção comum na porta de envio, preservando o retorno síncrono nos chamadores que leem a confirmação de entrega. Isso aplica a L-001, a L-007 e o PRINCIPIO (app/docs/LEIS.md:59,65; CLAUDE.md:162-180).
-
-- **N1 — mesma volta.** A restauração incompleta diz respeito à mesma garantia do ato recusado. O segundo rollback já existia, mas a instância continua reutilizada no lote. A inexistência de produtor para esse caso permanece [nao verificado]. O PRINCIPIO determina que dúvida bloqueia. (app/ponto/services/veredito_celula.py:512-528; app/ponto/views.py:3653-3661; CLAUDE.md:162-168).
-- **N2 — completar a prova na mesma volta.** A perda da mordida afeta o comportamento acrescentado pelo próprio diff. A conversa de hora não tem produtor atual encontrado, mas o modelo admite estoque legado sem data. A prova local do ramo deve ser distinguida do RED pela porta produtiva. (app/chamados/services/disputa_emissao.py:451-469,1547-1554; app/chamados/services/acoes_disputa.py:278-282; app/chamados/models.py:3026-3029,3424-3440; CLAUDE.md:21-22,164-176).
-- **N3 — mesma volta.** Corrigir o produtor da fixture é condição da prova do rollback. O RED do push exige adesão anterior e julgamento real, respeitando a fábrica. (app/chamados/services/fabrica_da_celula.py:87-89,106-107,180-184; CLAUDE.md:21-22,164-176).
-
-**Ressalvas de lei e ordem**
-
-- O BACKLOG já registra a classe `O-OUTBOX-PUSH-ANTES-DO-COMMIT`, como futura fatia com migration, sem trilha da incidência de pushes de atos desfeitos. A proteção por `on_commit` fecha a regressão desta volta. A entrega durável por tabela e consumidor pertence ao contrato da O-OUTBOX. (app/docs/BACKLOG.md:2248; app/docs/PLANO-PADROES.md:10,16-23).
-- O padrão aplicável à porta de push é **Single Writer Principle**, denominado escritor único no glossário. (app/docs/GLOSSARIO.md:12).
-- O corte LACO-MEDE-IMPACTO exige medir quantos colaboradores e minutos por competência foram afetados. Esses valores estão [nao verificado]. O dado fornecido não autoriza concluir que o impacto fica abaixo de dez colaboradores. (app/docs/CORTES.md:736).
-- A DIA pode construir em arquivos que INTERVALO não toca e pousa depois dela. Os hashes do x_5 não identificam nominalmente suas obras ou os trechos concorrentes [nao verificado]. (app/docs/CORTES.md:834-841; app/docs/BACKLOG.md:1929).
-- Os arquivos `onde:` dos dois laudos são diferentes. O gatilho literal pela repetição do arquivo não foi satisfeito, embora a repetição das falhas da catraca seja relatada. A reiteração efetiva das execuções permanece [nao verificado]. (CLAUDE.md:213-219).
-- Perguntas de lei: zero. A fonte única, a restauração do ato e a prova têm orientação suficiente na lei escrita. O nascimento de chamado mesmo em competência exportada é expressamente permitido pela L-113. (app/docs/LEIS.md:59,65,140,146,160; CLAUDE.md:195-203).
-
-**Cuidado com o contrato de retorno.** A confirmação do transporte é lida pela cobrança e pela API de mensageria. A cobrança encerra seu `atomic` local antes do toque. (app/chamados/services/cobranca.py:99-121,172-207; app/api/views_mensageria.py:511-532). O julgamento silencia a emissão de disputa mediante ContextVar. A decisão de silenciamento deve ocorrer durante o agendamento, quando esse contexto ainda está ativo. (app/chamados/services/fabrica_da_celula.py:219-220; app/chamados/services/disputa_emissao.py:2054-2063).
-
-_5608 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5610 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
