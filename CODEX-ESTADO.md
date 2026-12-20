@@ -1,7 +1,624 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 20:05** · publicado em **20/12/2026 20:04** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:05** · publicado em **20/12/2026 20:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:05 · sessao fdfd3541c5fc · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
+
+RESUMO: bloqueia 1 | proximo: executar aud.py e classificar as 381 recusas | onde: app/ponto/services/veredito_celula.py:534
+
+## 1. Censo dos escritores
+
+**Dois módulos escritores, três sítios de emissão** encontrados no código de produção da cópia.
+
+| Sítio | `descricao` | `valor_depois` |
+|---|---|---|
+| `app/ponto/services/veredito_celula.py:534-536` | `veredito %s do colab #%s em %s: %s` | `{'veredito': veredito, 'acoes': acoes, 'erros': erros}` |
+| `app/ponto/portas/celula.py:1719-1723` | `status do dia %s -> %s (veredito %s via %s)` | `{'veredito': v, 'via': via, 'protestos': protestos, 'status_dia': _alvo[0]}` |
+| `app/ponto/portas/celula.py:1734-1738` | `veredito %s -> %s via %s` | `{'veredito': v, 'via': via, 'protestos': list(cel.protestos or []), 'status_dia': cel.status_dia}` |
+
+Os três sítios desembocam no escritor físico `core.observ.evento`, que persiste integralmente a descrição e o JSON recebidos. `app/core/auditoria.py:17-20`, `app/core/observ.py:140-152`.
+
+A constante `ACAO_TRILHA` é usada para leitura em `app/ponto/services/veredito_celula.py:75,116`. A constante `TOQUE_RESOLVER_DIA` também é usada para leitura em `app/chamados/juizes.py:1230,1476`.
+
+O próprio leitor do dia decidido reconhece que a lavra e o log do Resolver podem descrever o mesmo ato. Contar ambos duplicaria atos de D1. `app/ponto/services/veredito_celula.py:119-120`.
+
+Escritores históricos que já desapareceram da cópia [nao verificado].
+
+## 2. Diagnóstico das recusas
+
+| Escritor | Resultado esperado na x_1 | Decisão |
+|---|---|---|
+| Resolver | Passa pela expressão regular e pelo teste das listas | Incluir em D1. `app/ponto/services/veredito_celula.py:534-536` |
+| Lavra de status | Expressão regular falha, chave `acoes` ausente, segue pelo `continue` | Exclusão legítima. `app/ponto/portas/celula.py:1719-1723` |
+| Lavra de veredito | Expressão regular falha, chave `acoes` ausente, segue pelo `continue` | Exclusão legítima. `app/ponto/portas/celula.py:1734-1738` |
+
+**Nenhum dos três formatos atuais explica diretamente as 381 recusas.** `x_1_sonda_2012b.py:318-362`, `app/ponto/services/veredito_celula.py:534-536`, `app/ponto/portas/celula.py:1719-1738`.
+
+| Motivo | Interpretação |
+|---|---|
+| (a) | Candidato a ato do Resolver com descrição incompatível. Defeito do filtro se confirmada a legitimidade do formato histórico. |
+| (b) | Colaborador ausente do universo atual. Exclusão coerente com `cortes`, com impacto histórico pendente de identificação. |
+| (c) | Estrutura incompatível com as duas listas que o Resolver grava. |
+| (d) | Data reconhecida pela expressão regular, porém inválida no calendário. |
+| (e) | Exceção inesperada durante a classificação. |
+
+Fonte da classificação e da ordem das recusas: `x_1_sonda_2012b.py:318-362`.
+
+O laudo informa 381 erros sem atribuição a colaborador. Isso é compatível com falhas anteriores à atribuição de `cid`, inclusive (a). A distribuição verdadeira entre os cinco motivos permanece [nao verificado]. `x_2_laudo_2012b.md:5-9`, `x_1_sonda_2012b.py:318-362`.
+
+## 3. Sonda `aud.py`
+
+Preserva a ordem de classificação da x_1 para permitir comparar os 381 erros. Reconhece as duas assinaturas de lavra e contabiliza separadamente registros sem assinatura identificável que a x_1 ignoraria. Mantém D1 restrito aos atos com identidade, data e listas reconhecidas. `x_1_sonda_2012b.py:318-362`, `app/ponto/portas/celula.py:1719-1738`, `app/ponto/services/veredito_celula.py:534-536`.
+
+Sonda proposta, execução [nao verificado].
+
+```python
+import datetime as dt
+import hashlib
+import json
+import logging
+import re
+import signal
+import time
+
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from unittest.mock import patch
+from zoneinfo import ZoneInfo
+
+from django.db import connection
+from django.db.models import Q
+from django.utils import timezone
+
+from colaboradores.models import Colaborador
+from core.models import LogAuditoria
+from core.medida_turno_do_par import censo
+from escala.models import CelulaDia
+from escala.utils import minutos_previstos_do_dia
+
+from chamados.catalogo.motor import COBRANCA
+from chamados.juizes import (
+    _dia_de_turno_da_pergunta,
+    dia_do_fato,
+    pergunta_respondida,
+    pergunta_viva,
+)
+from chamados.models import (
+    ChamadoColaborador,
+    DecisaoPergunta,
+    DisputaSupervisao,
+    PerguntaDisputa,
+)
+from chamados.reconciliador import turnos_abertos_de
+from chamados.services import materializacao
+from chamados.services.disputa_emissao import (
+    chamado_orfao_e_regularizavel,
+)
+
+from ponto import janelas
+from ponto.models import Batida, FechamentoMensal, TurnoMaterializado
+from ponto.propositor import dia_posicional_completo
+from ponto.services.simular_dia import grade_dia, dia_perfeito
+from ponto.services.veredito_celula import _marcos_do_dia, _abs_marcos
+from ponto.turnos import dia_do_turno_da_batida
+
+
+ANO = 2026
+MESES = (10, 11, 12)
+TZ = ZoneInfo("America/Sao_Paulo")
+UM_DIA = dt.timedelta(days=1)
+PRAZO = 420
+MAX_IDS_ERRO = 3000
+
+AGORA = timezone.now()
+HOJE = timezone.localdate(AGORA, TZ)
+INICIO = time.monotonic()
+
+# app/ponto/services/veredito_celula.py:534-536
+RE_AUDITORIA = re.compile(
+    r"^veredito \S+ do colab #(\d+) em "
+    r"(\d{4}-\d{2}-\d{2}):"
+)
+
+# app/ponto/portas/celula.py:1719-1723
+RE_LAVRA_STATUS = re.compile(
+    r"^status do dia .* -> .* "
+    r"\(veredito .* via (admin|cartorio)\)$"
+)
+
+# app/ponto/portas/celula.py:1734-1738
+RE_LAVRA_VEREDITO = re.compile(
+    r"^veredito .* -> .* via (admin|cartorio)$"
+)
+
+MOTIVOS = ("a", "b", "c", "d", "e")
+ESCRITORES = (
+    "resolver",
+    "lavra_status",
+    "lavra_veredito",
+    "candidato_resolver",
+    "nao_identificado",
+)
+
+CHAVES = (
+    "D1_atos_auditados",
+    "D1_parcial",
+)
+
+
+class PrazoAtingido(BaseException):
+    pass
+
+
+class LimiteErros(BaseException):
+    pass
+
+
+def alarme(*args):
+    raise PrazoAtingido()
+
+
+class Descarte:
+    def write(self, texto):
+        return len(texto)
+
+    def flush(self):
+        return None
+
+
+motivos = Counter({m: 0 for m in MOTIVOS})
+escritores = Counter({e: 0 for e in ESCRITORES})
+desfechos = defaultdict(Counter)
+amostras = {
+    m: [] for m in (*MOTIVOS, "sem_assinatura")
+}
+
+erros_colab = Counter()
+erros_etapa = Counter()
+avisos_internos = Counter()
+contexto = [0, "inicio"]
+
+cortes = {}
+periodos = {}
+fechamentos = {}
+universo = defaultdict(Counter)
+minutos = {}
+
+total_colabs = 0
+fim_auditoria = False
+fim_normal = False
+interrupcao = 0
+
+
+def nova_metrica():
+    return {
+        "colabs": set(),
+        "dias_fato": set(),
+        "registros": set(),
+    }
+
+
+metricas = defaultdict(nova_metrica)
+
+
+def erro(cid, etapa):
+    erros_colab[int(cid or 0)] += 1
+    erros_etapa[etapa] += 1
+
+    if len(erros_colab) + sum(motivos.values()) >= MAX_IDS_ERRO:
+        raise LimiteErros()
+
+
+class LogSeguro(logging.Handler):
+    def emit(self, record):
+        cid, etapa = contexto
+        if record.levelno >= logging.ERROR or record.exc_info:
+            erro(cid, etapa)
+        elif record.levelno >= logging.WARNING:
+            avisos_internos[etapa] += 1
+
+
+raiz_logger = logging.getLogger()
+raiz_logger.handlers[:] = [LogSeguro()]
+raiz_logger.setLevel(logging.WARNING)
+
+for logger in logging.Logger.manager.loggerDict.values():
+    if isinstance(logger, logging.Logger):
+        logger.handlers.clear()
+        logger.propagate = True
+        logger.setLevel(logging.WARNING)
+
+
+def so_select(execute, sql, params, many, ctx):
+    if time.monotonic() - INICIO >= PRAZO:
+        raise PrazoAtingido()
+
+    texto = str(sql).lstrip()
+
+    if many or not re.match(r"SELECT\b", texto, re.IGNORECASE):
+        raise RuntimeError("SQL fora da sonda")
+
+    if re.search(
+        r"\bFOR\s+(UPDATE|SHARE|NO\s+KEY\s+UPDATE|KEY\s+SHARE)\b"
+        r"|pg_advisory",
+        texto,
+        re.IGNORECASE,
+    ):
+        raise RuntimeError("SQL de trava fora da sonda")
+
+    return execute(sql, params, many, ctx)
+
+
+# Mesma funcao de competencia da x_1.
+# app/ponto/janelas.py:36-45
+def competencia(cid, dia):
+    if dia is None:
+        return None
+
+    fim = janelas.periodo_apuracao_atual(
+        dia, cortes[cid]
+    )[1]
+
+    if fim.year == ANO and fim.month in MESES:
+        return fim.month
+    return None
+
+
+def carregar_universo():
+    global total_colabs, fechamentos
+
+    cols = list(
+        Colaborador.objects
+        .select_related("empresa", "usuario")
+        .order_by("pk")
+    )
+    total_colabs = len(cols)
+
+    # Mesmo universo de colaboradores e cortes da x_1.
+    # app/ponto/janelas.py:22-60
+    for c in cols:
+        cid = c.pk
+        corte = janelas.corte_da_empresa(c.empresa)
+        cortes[cid] = corte
+
+        periodos[cid] = {
+            mes: janelas.periodo_apuracao(mes, ANO, corte)
+            for mes in MESES
+        }
+
+        for mes, (ini, fim) in periodos[cid].items():
+            universo[mes]["colabs_existentes"] += 1
+            universo[mes]["colab_dias_calendario"] += (
+                fim - ini
+            ).days + 1
+
+    fechamentos = {
+        (cid, ano, mes): status
+        for cid, ano, mes, status in (
+            FechamentoMensal.objects.filter(
+                Q(ano=ANO, mes__in=MESES)
+                | Q(ano=ANO + 1, mes=1)
+            ).values_list(
+                "colaborador_id", "ano", "mes", "status"
+            )
+        )
+    }
+
+    for (cid, ano, mes), status in fechamentos.items():
+        if ano == ANO and mes in MESES and status == "exportado":
+            universo[mes]["colabs_com_exportada_hoje"] += 1
+
+    return {c.pk: c for c in cols}
+
+
+def identificar_escritor(match, descricao, depois):
+    if match is not None:
+        return "resolver"
+
+    if not isinstance(depois, dict):
+        return "nao_identificado"
+
+    if "acoes" in depois:
+        return "candidato_resolver"
+
+    # Assinaturas da lavra.
+    # app/ponto/portas/celula.py:1719-1738
+    if (
+        "veredito" not in depois
+        or not isinstance(depois.get("protestos"), list)
+    ):
+        return "nao_identificado"
+
+    via = depois.get("via")
+    if via not in ("admin", "cartorio"):
+        return "nao_identificado"
+
+    for escritor, expressao in (
+        ("lavra_status", RE_LAVRA_STATUS),
+        ("lavra_veredito", RE_LAVRA_VEREDITO),
+    ):
+        m = expressao.fullmatch(descricao or "")
+        if m is not None and m.group(1) == via:
+            return escritor
+
+    return "nao_identificado"
+
+
+def registrar(mes, chave, cid, dia, pk):
+    m = metricas[(mes, chave)]
+    m["colabs"].add(cid)
+    m["dias_fato"].add((cid, dia))
+    m["registros"].add(pk)
+
+
+def classificar_auditoria(pk, descricao, depois):
+    cid = 0
+    escritor = "nao_identificado"
+
+    try:
+        # Preserva a ordem das recusas da x_1:318-362.
+        match = RE_AUDITORIA.match(descricao or "")
+        escritor = identificar_escritor(match, descricao, depois)
+
+        if match is None:
+            if isinstance(depois, dict) and "acoes" in depois:
+                return escritor, "a", cid
+
+            if escritor in ("lavra_status", "lavra_veredito"):
+                return escritor, "outra_porta", cid
+
+            return escritor, "sem_assinatura", cid
+
+        cid = int(match.group(1))
+
+        try:
+            dia = dt.date.fromisoformat(match.group(2))
+        except ValueError:
+            return escritor, "d", cid
+
+        if cid not in cortes:
+            return escritor, "b", cid
+
+        mes = competencia(cid, dia)
+        if mes is None:
+            return escritor, "fora_competencia", cid
+
+        if (
+            not isinstance(depois, dict)
+            or not isinstance(depois.get("acoes"), list)
+            or not isinstance(depois.get("erros"), list)
+        ):
+            return escritor, "c", cid
+
+        # app/ponto/services/veredito_celula.py:487-536
+        parcial = bool(depois["acoes"] and depois["erros"])
+
+        registrar(mes, "D1_atos_auditados", cid, dia, pk)
+
+        if parcial:
+            registrar(mes, "D1_parcial", cid, dia, pk)
+
+        return escritor, "aceita_D1", cid
+
+    except Exception:
+        # O chamador contabiliza toda excecao como motivo (e).
+        return escritor, "e", cid
+
+
+def guardar_amostra(motivo, pk):
+    if len(amostras[motivo]) < 3:
+        amostras[motivo].append(pk)
+
+
+def carregar_auditorias():
+    global fim_auditoria
+
+    # Sem corte por criado_em, conforme x_1:318-362.
+    qs = LogAuditoria.objects.filter(
+        acao="veredito_celula",
+        modelo="CelulaDia",
+    ).order_by("pk").values_list(
+        "pk", "descricao", "valor_depois"
+    )
+
+    for pk, descricao, depois in qs.iterator(chunk_size=500):
+        contexto[:] = [0, "auditoria"]
+
+        escritor, motivo, cid = classificar_auditoria(
+            pk, descricao, depois
+        )
+
+        escritores[escritor] += 1
+        desfechos[escritor][motivo] += 1
+
+        if motivo in MOTIVOS:
+            motivos[motivo] += 1
+            guardar_amostra(motivo, pk)
+            erro(cid, "auditoria")
+
+        elif motivo == "outra_porta":
+            avisos_internos["auditoria_de_outra_porta"] += 1
+
+        elif motivo == "sem_assinatura":
+            avisos_internos["auditoria_sem_assinatura"] += 1
+            guardar_amostra(motivo, pk)
+
+    fim_auditoria = True
+
+
+def medir_minutos(colaboradores):
+    # Mesma medida de jornada prevista usada pela x_1.
+    # app/escala/utils.py:2395
+    dias = set()
+
+    for mes in MESES:
+        dias.update(
+            metricas[(mes, "D1_parcial")]["dias_fato"]
+        )
+
+    for cid, dia in sorted(dias):
+        contexto[:] = [cid, "minutos"]
+
+        try:
+            minutos[(cid, dia)] = minutos_previstos_do_dia(
+                colaboradores[cid], dia
+            )
+        except Exception:
+            erro(cid, "minutos")
+
+
+def resumir(mes, chave):
+    m = metricas.get((mes, chave), nova_metrica())
+    dias = m["dias_fato"]
+
+    r = {
+        "colabs": len(m["colabs"]),
+        "dias_fato": len(dias),
+        "dias_referencia": len(dias),
+        "registros": len(m["registros"]),
+        "sem_dia_forte": 0,
+        "dias_em_exportada_hoje": sum(
+            fechamentos.get((cid, ANO, mes)) == "exportado"
+            for cid, dia in dias
+        ),
+    }
+
+    if chave == "D1_parcial":
+        conhecidos = dias.intersection(minutos)
+
+        r.update({
+            "minutos_previstos_medidos": sum(
+                minutos[d] for d in conhecidos
+            ),
+            "dias_com_minutos_medidos": len(conhecidos),
+            "dias_sem_medida_minutos": len(dias - conhecidos),
+        })
+
+    return r
+
+
+signal.signal(signal.SIGALRM, alarme)
+signal.setitimer(signal.ITIMER_REAL, PRAZO)
+
+try:
+    with redirect_stdout(Descarte()), redirect_stderr(Descarte()):
+        with timezone.override(TZ):
+            with connection.execute_wrapper(so_select):
+                contexto[:] = [0, "ambiente"]
+
+                with connection.cursor() as cur:
+                    cur.execute(
+                        "SELECT current_user, current_schema(), "
+                        "current_setting('transaction_read_only')"
+                    )
+                    role, schema, leitura = cur.fetchone()
+
+                    if (
+                        role != "leitor"
+                        or schema != "juliani"
+                        or leitura != "on"
+                    ):
+                        raise RuntimeError("Ambiente invalido")
+
+                    cur.execute(
+                        "SELECT set_config("
+                        "'statement_timeout', '8000', false)"
+                    )
+                    cur.execute(
+                        "SELECT set_config("
+                        "'lock_timeout', '2000', false)"
+                    )
+
+                contexto[:] = [0, "universo"]
+                colaboradores = carregar_universo()
+
+                contexto[:] = [0, "auditoria"]
+                carregar_auditorias()
+
+                contexto[:] = [0, "minutos"]
+                medir_minutos(colaboradores)
+
+                fim_normal = True
+
+except PrazoAtingido:
+    interrupcao = 1
+    erros_colab[contexto[0]] += 1
+    erros_etapa[contexto[1]] += 1
+
+except LimiteErros:
+    interrupcao = 2
+
+except Exception:
+    interrupcao = 3
+    erros_colab[contexto[0]] += 1
+    erros_etapa[contexto[1]] += 1
+
+finally:
+    signal.setitimer(signal.ITIMER_REAL, 0)
+
+
+sem_assinatura = sum(
+    c["sem_assinatura"] for c in desfechos.values()
+)
+
+outra_porta = sum(
+    c["outra_porta"] for c in desfechos.values()
+)
+
+saida = {
+    "data_consulta": HOJE.isoformat(),
+    "segundos": round(time.monotonic() - INICIO, 2),
+    "completa": int(
+        fim_normal
+        and not erros_colab
+        and sem_assinatura == 0
+    ),
+    "interrupcao": interrupcao,
+    "universo_colabs": total_colabs,
+    "varredura_auditoria_completa": int(fim_auditoria),
+    "auditorias_lidas": sum(escritores.values()),
+    "cobertura_colabs_por_etapa": {
+        "D1": total_colabs if fim_auditoria else 0,
+    },
+    "erros_quantidade": sum(erros_colab.values()),
+    "colabs_com_erro": sum(cid != 0 for cid in erros_colab),
+    "erros_por_etapa": dict(erros_etapa),
+    "avisos_internos_por_etapa": dict(avisos_internos),
+    "auditorias_invalidas_quantidade": sum(motivos.values()),
+    "auditorias_por_motivo": dict(motivos),
+    "auditorias_por_escritor": dict(escritores),
+    "desfechos_por_escritor": {
+        e: dict(desfechos[e]) for e in ESCRITORES
+    },
+    "pk_por_motivo": amostras,
+    "ignoradas_x1_sem_acoes": outra_porta + sem_assinatura,
+    "excluidas_lavra_identificada": outra_porta,
+    "sem_assinatura_identificada": sem_assinatura,
+    "competencias": {},
+    "sem_competencia_forte_nas_tres_coortes": {},
+}
+
+for mes in MESES:
+    saida["competencias"][f"{ANO}-{mes:02d}"] = {
+        "universo_limite_superior": dict(universo[mes]),
+        "medidas": {
+            chave: resumir(mes, chave)
+            for chave in CHAVES
+        },
+        "minutos_efetivamente_corrigidos": None,
+        "exportacoes_comprovadamente_erradas": None,
+    }
+
+print(json.dumps(
+    saida,
+    ensure_ascii=True,
+    separators=(",", ":"),
+    sort_keys=True,
+))
+```
+
+A quantidade verdadeira de parciais em 10, 11 e 12/2026 continua [nao verificado].
 
 ## 20/12 20:05 · sessao a8a98f60cd47 · FILA-LIVRE · leitura · origem=Code
 
@@ -1807,29 +2424,4 @@ A edição manual de CORTES.md é vedada pelo próprio arquivo. `app/docs/CORTES
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 20/12 19:05 · sessao 1324839ca2c9 · - · - · origem=Ronald (tmux)
-
-O item (6) define um universo verificável no ambiente vivo. O mecanismo existente usa `logs/<OBRA>` e marcas do RELATO, com janela de 24 horas. A data da marca depende do mtime do rc. `bin/rc_sem_colher.py:11-34`.
-
-Para 19/12 19:05–20/12 19:05, a cópia comprova estes passos de produto em 19/12:
-
-| Obra | Passo mais recente registrado |
-|---|---|
-| BO-ROTULO-FILA-DO-VERIF-C6 | construtor_rc2, 19:15. `RELATO.md:1879` |
-| BUG-ORFAO-COM-PAR | volta_or1, 19:19; or2 aberta 19:27. `RELATO.md:1883` |
-| FOLGA-TRABALHADA-RESOLVE | recorte/verif_ft1, 19:25. `RELATO.md:1893` |
-| COMPETENCIA-PAGA-UM-JUIZ | volta/verif_k2, 19:23; k3 e s3 no ar às 19:40. `RELATO.md:1894` |
-| VINCULO-DE-HOJE-FORA-DO-CENSO | volta_rf1, 19:23; cadeia rf2 no ar às 19:40. `RELATO.md:1895` |
-| DIA-DA-BATIDA-JUIZ-UNICO | construtor_jan1, aberto 19:47. `RELATO.md:1902` |
-| P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO | construtor_mi1, 19:50. `RELATO.md:1904` |
-| O50-CELULA-APOS-DESLIGAMENTO | construtor_c3, 19:57. `RELATO.md:1909` |
-
-**Instrumento:** ESMERIL-DA-FABRICA, construtor_a13, 19:08; volta_a13 armada às 19:17. `RELATO.md:1876,1880`.
-
-**Programa:** PIRAMIDE-DOS-JUIZES, ADR por leitura às 19:58, fora dos quatro passos previstos pelo item (6). `BACKLOG.md:2402`, `RELATO.md:1910-1911`.
-
-INTERVALO, ABONO, APP-MENSAGENS, A4, UI-PILULA, ROTULO e REABRIR aparecem com cadeias destacadas em 19/12 às 19:49. O horário específico dos passos mais recentes depende dos logs. `RELATO.md:1`.
-
-A cópia carece de `logs/`, excluído pelo `.gitignore:53-54`. A exaustividade da lista, os passos de 20/12 e a medida_c15 permanecem **[nao verificado]**.
-
-_5911 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5912 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
