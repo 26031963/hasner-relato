@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 12:37** · publicado em **20/12/2026 12:37** (UTC-3)
+> Ultima resposta processada: **20/12/2026 12:39** · publicado em **20/12/2026 12:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 12:39 · sessao 0118640a79c5 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO e opus verificar a juncao B2 | onde: app/chamados/reconciliador.py:1725
+
+## 1. Cura da m5
+
+- **B1 — Outbox.** Todo colaborador presente passa pela porta existente `_colaborador_do_evento_travado`. O decisor recebe o cadastro relido sob as travas Empresa → Colaborador. A fábrica conserva seu atomic separado. `app/chamados/reconciliador.py:1715`, `:1725`, `:1730`.
+- **D2 — Desaparecimento do colaborador.** `ExitStack` permite capturar exclusivamente `Colaborador.DoesNotExist` durante a entrada na porta. A baixa normal é preservada. Exceções durante a decisão seguem para o tratamento de falha existente. `app/chamados/reconciliador.py:1724`, `:1726`, `:1731`, `:1744`.
+- **B3 — Pauta.** A Empresa é relida imediatamente após `travar_entrega`. Empresa desativada é descartada. Fonte, janela, dias e pautas utilizam a instância relida. O modo seco continua sem trava. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:103`, `:105`, `:108`, `:120`, `:152`.
+- **D6 — T9 existente.** Retirada a exigência de ausência da trava no limite zero. Permanecem as exigências de zero consulta ao espelho, zero decisão e baixa do evento. `app/folha/tests/test_consumidores_competencia_paga.py:306`.
+
+## 2. Testemunhas e RED esperado
+
+Os casos novos utilizam `TransactionTestCase`, confirmação em outra conexão e conferência de PIDs PostgreSQL distintos. Os casos de HE registram as batidas pela porta real, lavram a célula pelo cartório e exigem nove minutos medidos pelo leitor real. `app/folha/tests/test_consumidores_competencia_paga.py:60`, `:318`, `:330`, `:335`, `:340`.
+
+| Teste | Resultado esperado na BASE | Linha da cura | [nao verificado]
+|---|---|---|
+| T9a — 0 → 15 | Zero decisões devido ao limite antigo. Esperada uma recusa NAO, sistema, nove minutos e baixa normal. `app/folha/tests/test_consumidores_competencia_paga.py:381` | `app/chamados/reconciliador.py:1725` |
+| T9b — 15 → 0 | Controle inverso. A BASE já relê o limite quando inicialmente positivo. Esperado verde na BASE e vermelho no mutante M2. `app/folha/tests/test_consumidores_competencia_paga.py:386` | `app/chamados/reconciliador.py:1730` |
+| T9c — transferência A → B | A BASE trava A, relê B e chega à recusa sem a trava exigida de B. Esperada decisão efetiva sob B, com ordem registrada. `app/folha/tests/test_consumidores_competencia_paga.py:391` | `app/chamados/reconciliador.py:1725` |
+| T6b — corte 21 → 15 | A janela antiga inclui indevidamente 18/10 em outubro. O controle exige cabeça e filha em novembro quando pago. `app/folha/tests/test_consumidores_competencia_paga.py:633` | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:105` |
+| T6c — desativação | A BASE continua consultando a fonte da Empresa desativada. O teste exige ausência dessa consulta na execução de escrita e zero pauta. `app/folha/tests/test_consumidores_competencia_paga.py:650` | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:106` |
+
+T6b e T6c reutilizam a montagem do beco da fixture existente. O comando, o predicado do beco e os escritores cadastrais e da pauta são reais. A produção integral do beco desde seu nascimento permanece [nao verificado]. `app/escala/tests/test_f3_beco1_folga_na_lista.py:91`, `app/folha/tests/test_consumidores_competencia_paga.py:584`, `:607`.
+
+## 3. Mutantes para o Code
+
+| Mutante | Arquivo e linha | Original → mutado | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| M1 | `app/chamados/reconciliador.py:1722` | `if colab is not None` → `if colab is not None and colab.empresa.limite_decisao_he_min` | T9a |
+| M2 | `app/chamados/reconciliador.py:1730` | `decidir_eventos(atual, lote, agora)` → `decidir_eventos(colab, lote, agora)` | T9b, T9c |
+| M3 | `app/chamados/reconciliador.py:1725` | Porta composta → atomic com trava da Empresa do objeto anterior à fábrica, trava do dono e releitura simples do colaborador | T9c |
+| M4 | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:105` | `emp = Empresa.objects.get(pk=emp.pk)` → `pass` | T6b |
+| M5 | `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:106` | Remover `if not emp.ativa: continue` | T6c |
+| M6 | `app/chamados/reconciliador.py:1723` | Captura específica durante a entrada na porta → captura genérica envolvendo também `decidir_eventos`, com `pass` | T10, que exige evento pendente após falha da recusa |
+
+Mortes dos mutantes e REDs executados [nao verificado].
+
+## 4. B2 — leitura de x_3
+
+**A junção com K10 fecha a corrupção pela Empresa antiga, com uma ressalva de execução.**
+
+O x_3 trava as empresas candidatas, depois os colaboradores, relê o cadastro e confere se a Empresa efetiva pertence ao conjunto travado. Com K10 no leitor das competências do intervalo, a falta fica protegida pela Empresa efetiva. `app/ponto/management/commands/marcar_abandono_provisorio.py:79`, `:90`, `:100`, `:117` (numeração de x_3).
+
+Quando B ficou fora do conjunto inicial, o x_3 adia integralmente aquele colaborador. Para satisfazer também o resultado na mesma execução proposto em x_1, seção 6, falta reiniciar o ato com a Empresa B incluída na aquisição ordenada. `app/ponto/management/commands/marcar_abandono_provisorio.py:100` (x_3).
+
+A junção também precisa importar `competencia_ja_paga` de `folha.services.competencia_paga` e utilizá-la em cada chave do intervalo. `app/ponto/management/commands/marcar_abandono_provisorio.py:38`, `:117` (x_3).
+
+## 5. Compatibilidade dos testes existentes [nao verificado]
+
+Foram necessários três ajustes adicionais nos dublês antigos do consumidor para representar a porta composta. Suas asserções foram preservadas.
+
+- `app/chamados/tests/test_os6_relogio_memoria.py:750`
+- `app/ponto/tests/test_e4b_c5_sem_banco.py:247`
+- `app/ponto/tests/test_os6_turno_aberto_saida.py:520`
+
+## 6. Validação
+
+`python3 -m py_compile` concluído com sucesso nos seis arquivos alterados. `git diff --check` concluído sem apontamentos.
+
+Suíte Django, REDs executados, mutantes e comportamento em produção [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
 
 ## 20/12 12:37 · sessao b28af76f9e3c · ORFAS-VOLTOU · sonda · origem=Code
 
@@ -1893,12 +1955,4 @@ diff --git a/app/templates/ponto/ausencias.html b/app/templates/ponto/ausencias.
 
 LEI-AKITA: origem=app/templates/ponto/ausencias.html::toastLoteERecarregar, testemunha=app/ponto/views.py:2359-2487 e app/core/middleware.py:19-40, RED=app/ponto/tests/test_aviso_abono_portas_f2.py:500-593, quem-mais-le=app/templates/ponto/ausencias.html:212-216 e :284-350, juizes novos=0, padrao=fonte unica
 
-## 20/12 11:52 · sessao 9ac24526993b · O38 · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: autorizar ajuste do duble de recusa | onde: app/chamados/tests/test_fio_le_o_juiz.py:251
-
-A D6 exige corrigir um arquivo fora da lista autorizada. O dublê de `_materializar_uma` retorna implicitamente `None`, incompatível com a leitura direta de `resultado.desfechos` exigida pela decisão. `app/chamados/tests/test_fio_le_o_juiz.py:251` e `app/chamados/services/validacao.py:857`.
-
-Parei conforme a D8. Nenhum arquivo alterado. Cura, REDs e mutantes pendentes [nao verificado].
-
-_5624 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5625 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
