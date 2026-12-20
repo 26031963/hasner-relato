@@ -767,6 +767,7 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 23:43 RETIRA-REENCAMINHA-1912-2345 registrado: o REENCAMINHA-FILA-VM-1912-2330 sai inteiro e a lei do topo desce RESPONDIDA; o caminho e o pouso do SEM-TRANSBORDO-VM-V4-1912-2045 (PISTA-PESO, volta_st1 em curso); o reencaminhador segue so no recorte_f20d da INTERVALO
 - 23:44 DESPACHO PRIORIDADE-NA-PISTA-V2-1912-2345: substitui a V1-1912-2340; a conferencia da V1 terminou e vai como subsidio; conferencia da V2 -> Codex verificador (logs/avais/PRIORIDADE-NA-PISTA-V2-1912-2345/r.rc); so depois do verde entra em PROMPTS, CORTES e BACKLOG
 - 23:44 colhido PRIORIDADE-NA-PISTA-1912-2340 r.rc (23:44 rc=0): conferencia da V1 vermelha, aval ja substituido pela V2; laudo anexado a conferencia da V2, nada aplicado
+- 23:45 colhido APP-MENSAGENS-MSG-0 inteira_jm1/r.rc (23:44 rc=0): 526258356 verde, 20966 testes; opus final da jm1 aberto (logs/APP-MENSAGENS-MSG-0/final/laudo_jm1.md); aprovado = pouso_jm1
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
 - 11:26 colhido MOTOR-LE-O-TURNO destino_casos/r.rc (11:25 rc=0): vermelho por lacuna, parte dos casos sem colab, dia ou minutos; a lista nao vai ao BACKLOG ate a sombra medir
 - 11:26 DESPACHO MOTOR-LE-O-TURNO: script da sonda nominal -> Codex leitura, depois da volta_j1 da B3 (sonda_destinos)
