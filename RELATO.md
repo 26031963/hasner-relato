@@ -1261,6 +1261,10 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 10:11 DESPACHO FILA-LIVRE: alcance_tres -> Codex sonda (leitura em prod), as tres contagens e o miolo do brief de quem passar na ENTRADA-DE-OBRA
 - 10:13 colhido FILA-LIVRE alcance_tres/r.rc (10:12 rc=4): erro meu na sonda (campo status no lugar de status_local), curado e relancado
 - 10:13 MEDIDO em prod, so leitura (logs/FILA-LIVRE/alcance_tres/direto.txt): Q-VIVAS-LEITORES-SEM-JUIZ: 774 chamados de 222 colaboradores ficam na lista so por pergunta que o juiz da por morta; LOTE-CONHECE-A-IRMA: 51 perguntas de 28 colaboradores fora do lote so pela metade irma gravada, 1 ambigua; F1C4-3-NONE-LEITORES: 30 dias de 1 colaborador na 12 e na 01
+- 10:20 colhido FILA-LIVRE alcance_tres/r.rc (10:18 rc=0): Q-VIVAS-LEITORES-SEM-JUIZ passa na ENTRADA-DE-OBRA (222 colaboradores); F1C4-3-NONE-LEITORES nao passa (1 colaborador, vai como cadastro); LOTE-CONHECE-A-IRMA precisa da contagem pela identidade completa da irma
+- 10:20 DECIDIDO (PARADA 5) Q-VIVAS-LEITORES-SEM-JUIZ: sai da lista so o chamado antigo encerrado, sem pergunta viva e sem correcao disponivel; os 216 ainda abertos ficam, porque ainda oferecem resposta; tres predicados existentes, nenhum juiz novo
+- 10:20 PUXADA Q-VIVAS-LEITORES-SEM-JUIZ -> vaga 2
+- 10:20 DESPACHO Q-VIVAS-LEITORES-SEM-JUIZ: construtor_j1 -> Codex | DESPACHO LOTE-CONHECE-A-IRMA: alcance_identidade -> Codex sonda
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
