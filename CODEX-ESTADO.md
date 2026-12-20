@@ -1,7 +1,319 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 16:35** · publicado em **20/12/2026 16:35** (UTC-3)
+> Ultima resposta processada: **20/12/2026 16:36** · publicado em **20/12/2026 16:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 16:36 · sessao 14b333c7a67b · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code executar REDs e mutantes e encaminhar D4 ao dono do motor | onde: app/ponto/turnos.py:1841
+
+## 1. Construção
+
+| Decisão | Resultado |
+|---|---|
+| D1 | Proteção da ata entregue limitada à mudança de duração comprovada pela impressão. `app/ponto/services/cartorio.py:1478` |
+| D2 | Impressão escalar de 64 caracteres com dois componentes verificáveis. `app/ponto/services/cartorio.py:595` |
+| D3 | Reprodução da impressão anterior à f21d, inclusive na versão 6. `app/ponto/services/cartorio.py:1486` |
+| D4 | **Achado no produto.** Expectativa de dois períodos confirmada pelo contrato do motor. `app/ponto/motor_calculo_v2.py:3383` |
+| D5 | Dependências incluídas na bancada em memória. `app/ponto/tests/test_e3_nb_impressao_memoria.py:182` |
+| D6 | Composição medida registrada. Contadores preservados em 8 e 46. `app/core/tests/test_medida_turno_do_par.py:139,189` |
+
+### D1–D3 — Impressão e proteção da ata
+
+A representação escolhida contém 47 caracteres hexadecimais do hash dos insumos comuns, um separador `:` e 16 caracteres hexadecimais do hash da duração. A família e o DNA integral participam do componente comum. O separador permite distinguir o formato anterior. `app/ponto/services/cartorio.py:595,607`
+
+A comparação preserva a foto entregue quando o componente comum coincide e a duração mudou. Mudanças nos demais insumos seguem pelos portões existentes da lavra. `app/ponto/services/cartorio.py:1473,1487,1742`
+
+A reprodução anterior à f21d utiliza a mesma função de impressão, na mesma versão, sem o argumento da duração. Fora do recorte escalar, permanece a representação histórica de SHA-256. `app/ponto/services/cartorio.py:608,1486`
+
+A prova de compatibilidade do carimbo antigo alcança os insumos que ele efetivamente registrava. Uma alteração de duração em carimbo monolítico produzido pela própria f21d não pode ser identificada separadamente a partir daquele hash. Sua ocorrência em produção está **[nao verificado]**.
+
+A fonte da duração continua sendo `insumos_intervalo_duracao`, compartilhada com o juiz que publica as faltas escalares. `app/ponto/juiz_batida.py:342,848` e `app/ponto/services/cartorio.py:1448`
+
+### D4 — Achado no turno partido
+
+Para E07:00, S12:00, E15:00 e S19:00, o comportamento declarado pelo `MotorTurnoPartido` é produzir dois períodos independentes, de 300 e 240 minutos. O motor declara `AUT_INTRA_MAX_S = 0` e `AUT_MARCOS_INTERVALO = False`. `app/ponto/motor_calculo_v2.py:3383,3401`
+
+A fixture efetivamente configura uma janela fixa. O `save()` deriva esse modo da presença dos dois horários. `app/ponto/tests/test_intervalo_identidade_f21d.py:423,429` e `app/escala/models.py:241,928`
+
+A divergência está na alimentação do pareador:
+
+1. O motor retira os marcos internos da geometria utilizada pelo pareador. `app/ponto/motor_calculo_v2.py:528`
+2. A apuração também alimenta os papéis das batidas fornecidos pela ata. `app/ponto/services/fechamento.py:404,408`
+3. As duas luzes internas acesas recebem o papel `Xi`, inclusive com teto de duração zero. `app/ponto/turnos.py:1841`
+4. O pareador carimba `Xi` como batida interna e a absorve no período corrente. `app/ponto/turnos.py:1305,1378`
+
+Isso explica o único período observado no traceback fornecido. O T4 conserva sua exigência de dois períodos. A D4 fica pendente de cura do produto, conforme o limite do brief. `app/ponto/tests/test_intervalo_identidade_f21d.py:374,438`
+
+### D5 — Bancada em memória
+
+Incluídas as constantes `VERSAO_INTERVALO_ESCALAR`, `VERSAO_RAZAO_SOBRA` e `REGRA_VERSOES`. O extrator passou a aceitar também `ast.AnnAssign`, forma utilizada pela declaração de `REGRA_VERSOES`. Todas as asserções existentes foram preservadas. `app/ponto/tests/test_e3_nb_impressao_memoria.py:56,65,182`
+
+### D6 — Catraca
+
+Medição realizada pela função real `censo`, que examina a composição estática do juiz. `app/core/medida_turno_do_par.py:344,380,447`
+
+| Medida | Registrada na BASE | Medida atual |
+|---|---:|---:|
+| Composição | 97 | 98 |
+| Pareadores | 8 | 8 |
+| Derivações de dia | 46 | 46 |
+
+- `insumos_intervalo_duracao` entrou por ser chamado na publicação das faltas escalares. Compõe o leitor da família e o leitor do intervalo cadastrado. `app/ponto/juiz_batida.py:342,848`
+- `turnos_do_colab` já figurava como autoridade registrada e como membro de `COMPOSICAO_REGISTRADA`. Delega a carga e o julgamento ao carregador existente. O último elemento mostrado no traceback decorre do deslocamento da lista pela entrada adicional. `app/core/medida_turno_do_par.py:344`, `app/core/tests/test_medida_turno_do_par.py:241` e `app/ponto/turnos.py:1864,1876`
+
+Nenhuma nova derivação de turno foi introduzida por essas funções. A composição registrada agora coincide integralmente com a medida. `app/core/tests/test_medida_turno_do_par.py:189`
+
+## 2. REDs e controles
+
+Todos em `app/ponto/tests/test_intervalo_identidade_f21d.py`.
+
+| Caso | Resultado exigido e comportamento esperado na BASE |
+|---|---|
+| R1 — `test_R1_RED_volta_autorizada_entregue_relavra_o_dna` | Reversão pela porta real restaura DNA e ata de 240 minutos. A proteção ampla da BASE deixa a ata em 480. `:124,150` |
+| R2 — `test_R2_RED_batida_nova_entregue_invalida_a_impressao` | Nova batida com duração, DNA e carimbos de regeneração e edição iguais exige relavratura. Na BASE, a proteção ampla impede o novo carimbo. `:153,168` |
+| R3 — `test_T1_controle_entregue_conserva_a_foto` | Mudanças exclusivamente de duração preservam a foto integral. Controle da BASE. `:111,121` |
+| R4 — `test_R4_carimbo_anterior_a_f21d_protege_so_com_os_mesmos_insumos` | Preserva o carimbo legado enquanto os demais insumos coincidem. Após batida nova, exige relavratura. A segunda etapa deve falhar na BASE. `:182,193` |
+| R5 — `test_T1_RED_editar_duracao_invalida_a_ata_ordinaria` | Competência aberta relavra, publica as duas identidades e emite as perguntas. Controle da BASE. `:77,98` |
+| R5 complementar — `test_R5_controle_aberta_com_carimbo_anterior_a_f21d_relavra` | Exige o mesmo resultado com carimbo anterior à f21d. `:196,204` |
+
+A confirmação executada dos REDs, seus motivos e a morte dos mutantes permanece **[nao verificado]**.
+
+## 3. Mutantes para o Code
+
+Aplicação individual sobre a construção entregue. Execução **[nao verificado]**.
+
+### M1 — D1 — Restaurar a proteção ampla
+
+Matadores esperados: R1, R2 e a segunda etapa de R4. `app/ponto/tests/test_intervalo_identidade_f21d.py:150,168,193`
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -1484,7 +1484,7 @@
+                 # O carimbo anterior à f21d já continha os demais insumos.
+                 # Reproduzi-lo na mesma versão prova a compatibilidade legada.
+                 reproduz = reproduz or cel.impressao == imprimir(regra=regra, intervalo_duracao=None)
+-            if not reproduz:
++            if not reproduz and not intervalo_escalar:
+                 return False
+         if not _competencia_entregue(cel.data, exigir_trava=tinha_sem_hora):
+             return False
+```
+
+### M2 — D2 — Restaurar a impressão monolítica
+
+Matador esperado: R3, pela alteração indevida da foto entregue quando passam a valer 300 minutos de duração. `app/ponto/tests/test_intervalo_identidade_f21d.py:118`
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -594,17 +594,7 @@
+         partes.append('fora_vinculo:dp' if not classe_vinculo.dispensa_falta_de_batida else 'fora_vinculo:1')
+     if (intervalo_duracao is not None and (dna or {}).get('intervalo_livre') is True
+             and regra is not None and regra >= VERSAO_INTERVALO_ESCALAR):
+-        import json
+-
+-        # A competência entregue precisa provar que só a duração mudou.
+-        # A família e o DNA inteiro pertencem aos demais insumos. O separador
+-        # distingue este carimbo de 64 caracteres do SHA-256 integral legado.
+-        familia, duracao = intervalo_duracao
+-        partes.append('familia_intervalo:%s' % familia)
+-        partes.append('dna:%s' % json.dumps(dna, sort_keys=True, separators=(',', ':')))
+-        comum = hashlib.sha256('|'.join(partes).encode()).hexdigest()
+-        duracao_hash = hashlib.sha256(str(duracao).encode()).hexdigest()
+-        return f'{comum[:47]}:{duracao_hash[:16]}'
++        partes.append('intervalo_duracao:%s' % (intervalo_duracao,))
+     return hashlib.sha256('|'.join(partes).encode()).hexdigest()[:64]
+ 
+ 
+```
+
+### M3 — D3 — Suprimir a reprodução do carimbo legado
+
+Matador esperado: primeira etapa de R4, que exige conservar a foto integral. `app/ponto/tests/test_intervalo_identidade_f21d.py:189`
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -1483,7 +1483,6 @@
+                             and cel.impressao.startswith(comum + separador))
+                 # O carimbo anterior à f21d já continha os demais insumos.
+                 # Reproduzi-lo na mesma versão prova a compatibilidade legada.
+-                reproduz = reproduz or cel.impressao == imprimir(regra=regra, intervalo_duracao=None)
+             if not reproduz:
+                 return False
+         if not _competencia_entregue(cel.data, exigir_trava=tinha_sem_hora):
+```
+
+### M4 — D5 — Restaurar a extração incompleta da bancada
+
+Matador esperado: `test_F1_costura_do_isento_e_unica`, pelo `NameError` já observado no anexo. `app/ponto/tests/test_e3_nb_impressao_memoria.py:213`
+
+```diff
+--- a/app/ponto/tests/test_e3_nb_impressao_memoria.py
++++ b/app/ponto/tests/test_e3_nb_impressao_memoria.py
+@@ -62,8 +62,6 @@
+         elif isinstance(no, ast.Assign) and any(
+                 isinstance(alvo, ast.Name) and alvo.id in nomes for alvo in no.targets):
+             nos.append(no)
+-        elif isinstance(no, ast.AnnAssign) and isinstance(no.target, ast.Name) and no.target.id in nomes:
+-            nos.append(no)
+     exec(compile(ast.Module(body=nos, type_ignores=[]), str(ROOT / rel), 'exec'), ambiente)
+ 
+ 
+@@ -179,7 +177,6 @@
+             _completar_status=lambda *a: self.chamadas.append('completar_status'))
+         extrair(CARTORIO, {'_julgar_colab_corpo', '_dia_novo_no_ato', 'impressao_insumos',
+                           '_reescrita_da_folga_cobrada',
+-                          'VERSAO_INTERVALO_ESCALAR', 'REGRA_VERSOES', 'VERSAO_RAZAO_SOBRA',
+                           'HORIZONTE_SEM_ADESAO', 'sem_adesao_no_horizonte',
+                           '_cob_parcial_da_impressao', 'dispensar_por_ausencia',
+                           'DISPENSA_POR_JUSTIFICATIVA'},
+```
+
+### M5 — D6 — Retirar o registro da composição
+
+Matador esperado: `test_CATRACA_composicao_congelada_exige_registro_no_mesmo_commit`. `app/core/tests/test_medida_turno_do_par.py:539`
+
+```diff
+--- a/app/core/tests/test_medida_turno_do_par.py
++++ b/app/core/tests/test_medida_turno_do_par.py
+@@ -186,7 +186,6 @@
+     'ponto/juiz_batida.py::_valorar_duracao_b1',
+     'ponto/juiz_batida.py::_valorar_pausa',
+     'ponto/juiz_batida.py::duracao_descontada_do_dia',
+-    'ponto/juiz_batida.py::insumos_intervalo_duracao',
+     'ponto/juiz_batida.py::intervalo_cadastrado',
+     'ponto/juiz_batida.py::periodos_do_dia',
+     'ponto/management/commands/gerar_celulas.py::_hhmm',
+```
+
+### M6 — Controle de alcance da D3 — Proteger também a competência aberta
+
+Matador esperado: R5 complementar, pela ausência de relavratura do carimbo legado em competência aberta. `app/ponto/tests/test_intervalo_identidade_f21d.py:202`
+
+```diff
+--- a/app/ponto/services/cartorio.py
++++ b/app/ponto/services/cartorio.py
+@@ -1486,8 +1486,6 @@
+                 reproduz = reproduz or cel.impressao == imprimir(regra=regra, intervalo_duracao=None)
+             if not reproduz:
+                 return False
+-        if not _competencia_entregue(cel.data, exigir_trava=tinha_sem_hora):
+-            return False
+         if dias_entregues is not None:
+             dias_entregues.add(cel.data)
+         return True
+```
+
+D4 e D7 permanecem fora dos mutantes por ausência de construção nesses sítios.
+
+## 4. Ramo `tinha_sem_hora`
+
+**Sim.** A volta autorizada de um dia entregue cuja ata contém `marcos_intervalo_faltantes` também fica presa na fotografia anterior.
+
+- A presença dessas faltas torna `tinha_sem_hora` verdadeiro e dispensa a comparação das impressões. `app/ponto/services/cartorio.py:1469,1471`
+- A competência entregue determina o retorno que protege a ata. `app/ponto/services/cartorio.py:1489`
+- A autorização `apesar_da_lavra` abre a porta da reversão do DNA. A chamada subsequente ao cartório recebe `forcar=True` e continua sujeita à proteção da ata. `app/ponto/portas/celula.py:1344,1393,547`
+
+A repercussão financeira desse caso específico permanece **[nao verificado]**. O ramo foi preservado conforme a instrução de responder sem construir.
+
+## 5. Verificações e entrega
+
+- Base conferida pelo `git rev-parse HEAD`.
+- Sintaxe conferida por `compile()` em memória, com `PYTHONDONTWRITEBYTECODE=1`, nos quatro arquivos alterados.
+- `git diff --check` passou. [nao verificado]
+- Composição AST medida e registro conferido. `app/core/medida_turno_do_par.py:447`
+- Suíte, REDs executados, mutantes e homologação dos dois testes financeiros preexistentes **[nao verificado]**. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/cartorio.py:507,1467, testemunha=app/ponto/juiz_batida.py:342,848, RED=app/ponto/tests/test_intervalo_identidade_f21d.py:124,153,182, quem-mais-le=cartório e recálculo disparado pela reversão (`app/ponto/portas/celula.py:547,1393`), juizes novos=0, padrao=fonte unica.
+
+**Parecer do construtor:** D1–D3, D5 e D6 construídas. D4 permanece como achado de produto, com a asserção original preservada. A homologação cabe ao Code e ao verificador.
+
+## 20/12 16:36 · sessao 6f18698c4f35 · MAPA-TRAVAS · leitura · origem=Code
+
+RESUMO: achado | proximo: completar as chamadas transitivas de escrita para fechar a ordem global | onde: app/chamados/services/limbo_folgas.py:267,313–324; app/chamados/services/regularizacao_ext.py:110,204,367–368
+
+## 1. Mapa das portas de escrita
+
+**Resultado parcial, dentro do teto de 14 comandos de leitura.** Há uma ordem explícita para as quatro entidades de atendimento em `app/chamados/models.py:3304–3338`. A ordem global envolvendo as demais entidades permanece [não verificado].
+
+Para leitura da tabela, as referências com nomes abreviados de arquivos correspondem aos arquivos de `app/chamados/services/`, salvo `models.py`, `juizes.py`, `reconciliador.py` e `rejuncao.py`, que ficam em `app/chamados/`.
+
+| Entidade | Aquisição na rotina comum `PerguntaDisputa.trava_na_ordem` |
+|---|---|
+| C — Colaborador | `select_for_update(no_key=True)`, por PK crescente. `models.py:3304` |
+| D — DisputaSupervisao | `select_for_update()`. `models.py:3315` |
+| Ch — ChamadoColaborador | `select_for_update()`. `models.py:3331` |
+| P — PerguntaDisputa | `select_for_update(of=('self',))`. `models.py:3338` |
+
+Cada ocorrência dessas entidades em uma sequência da tabela remete às aquisições acima, pela chamada indicada na respectiva linha. A aquisição depende dos argumentos efetivamente fornecidos à rotina (`models.py:3301–3338`). O registro do colaborador travado ocorre em `models.py:3306`.
+
+### Limbo de folgas, materialização e passivo validado
+
+| Porta | Entidades travadas/escritas na ordem encontrada | Atomic | Relê cadastro sob a trava? | Efeitos | Guarda | Cron ou pessoa |
+|---|---|---|---|---|---|---|
+| `aplicar_sugestao` | Escrita de contexto/texto do Ch (`limbo_folgas.py:60–62`). Aquisições anteriores [não verificado]. | Sem atomic próprio no trecho `:50–63`. | Não, lê sugestão e contagem de escala antes da escrita (`:50–61`). | Atualização de contexto/texto (`:60–62`). Despacho externo [não verificado]. | Guarda C local [não verificado]. | [não verificado]. |
+| `aceitar_sugestao` | Escrita de tipo de escala pela chamada `salvar_tipo` → Ch/Pauta por transição (`limbo_folgas.py:74–96`). Travas internas [não verificado]. | Atomic transitivo [não verificado]. | Não no corpo lido. Usa sugestão e TipoEscala de `:74–84`. | Auditoria `:87–89`, transição e nota `:91–96`. Outbox [não verificado]. | Guarda interna de `salvar_tipo` e transição [não verificado]. | Pessoa (`app/chamados/views.py:468`). |
+| `reatar_perguntas_ao_limbo` | P/Ch pela chamada `reapontar_resolvedora` (`limbo_folgas.py:231–237`). Trava efetiva da chamada [não verificado]. | [não verificado]. | Não localmente. Seleciona e verifica se já está reatada antes da chamada (`:218–237`). | Reapontamento `:231–237`. | Elegibilidade e vínculo existente (`:218–237`). Guarda C transitiva [não verificado]. | Comando (`app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:118`). |
+| `agrupar_furo` | C → D abertas → Ch pai/furo (`limbo_folgas.py:267`) → contexto `:268` → reapontamento de P `:274–275` → transição Ch/Pauta `:276–279`. Travas das últimas chamadas [não verificado]. | `:263`, savepoint `:270–281`. | Não. Decisão `agrupado_em` anterior (`:244–246`). | Nota após atomic próprio (`:284–286`). Outbox [não verificado]. | Trava C/D/Ch (`:267`). Guarda downstream [não verificado]. | Serviço chamado pelo agrupamento (`:295–324`). |
+| `agrupar_furos_sob_limbo` | Seleção de pais/furos e chamadas a `agrupar_furo` (`limbo_folgas.py:295–324`). Ordem por furo conforme linha anterior. | Atomic de `agrupar_furo` (`:263`). | **Não.** Usa escala vigente, defeito e decisão de calar antes da trava (`:313–324`). | Conforme agrupamento (`:268–286`). | Predicados de elegibilidade e defeito (`:295–324`). | Comando (`app/escala/management/commands/apurar_furos_diarios.py:19`). |
+| `devolver_absorvidas_da_ausencia_rejeitada` | C → D → Ch → P (`materializacao.py:1349–1353`) → reabertura P/D (`:1365–1372`). Trava própria de Ausencia [não verificado]. | `:1345`. | Parcial. Relê Ausencia, cobertura e perguntas (`:1355–1364`). Motivo construído antes (`:1343–1344`). | Evento dentro do ato (`:1373–1376`). | Interseção de perguntas e nova leitura da cobertura (`:1355–1364`). | Signal (`app/ponto/signals.py:301`), gesto DP descrito em `materializacao.py:1308–1323`. |
+| `materializar_perguntas_validadas_da_disputa` | C → D → Ch → P (`materializacao.py:2474,2353`) → ramo Batida (`:1685–1693,1809–1821`) ou Ausencia (`:1882,1087–1095`) → P (`:2240`) → Ch/Pauta (`:1468–1471`) → fechamento final D (`:2492`). Aquisições transitivas [não verificado]. | Por P `:2472`, unidade de plantio `:2183`; cauda `:2492`. | Parcial. Relê P e entrega dono relido (`:2478–2487`), verifica universo/irmãs (`:2356–2366`). VinculoEscala e Posto integralmente relidos [não verificado]. | Auditoria/notas (`:1750–1773,1835,1930`); efeitos externos transitivos [não verificado]. | Entrega de dono relido, universo do plantio e reprovação com rollback (`:2481,2356–2366,2198–2201,2238`). | Administrativo (`:2430,2457`). |
+| Ramo `_materializar_ausencia_de_resposta` | Criação de Ausencia (`materializacao.py:1126–1134`) → C no processamento de irmã (`:1164`) → decisão/carimbo P (`:1196,1217–1224`) → Ch/D (`:1247–1251`). Ordem anterior do chamador e trava de Ausencia [não verificado]. | Atomic por irmã `:1163`. Atomic abrangente anterior [não verificado]. | Parcial. Tipo/data definidos antes do atomic local (`:1121–1134`); relê dono, grupo e irmã (`:1167–1181`). | Evento após atomic interno (`:1235`). | Entrega de dono relido e nova conferência de escape (`:1167,1217–1224`). | [não verificado]. |
+| `materializar_pendentes_aprovadas` | Carimbo de P (`materializacao.py:2539–2551`), evento `:2557`. Travas internas [não verificado]. | Sem atomic próprio demonstrado (`:2504–2557`). | Leitura local anterior ao carimbo (`:2539–2551`); eventual releitura na porta escritora [não verificado]. | Evento `:2557`. | Predicado/juiz da materialização (`:2539–2551`). Guarda C transitiva [não verificado]. | Signal (`app/chamados/signals.py:179`). |
+| `reparar` — passivo validado | C → D → Ch → P (`passivo_validado.py:437`, `materializacao.py:2353`) → plantio (`passivo_validado.py:633`) → regeneração FechamentoMensal (`:549–551`) → escrita Pauta (`:554–565`). Travas reais dos três últimos estágios [não verificado]. | Por C/competência `:431–449,523–528`; cauda própria `:485`. | Sim para P/D/C/Empresa, classificação, dia e competência (`:438–445,496–510`). Cadastro completo de vínculo/posto [não verificado]. | Plantio, regeneração e pauta dentro do ato (`:431–449,523–565`). Outbox [não verificado]. | Universo do ato e `AtoDoPlantioMudou` (`:622–661`). | Comando (`app/chamados/management/commands/materializar_passivo_validado.py:68`). |
+| `pauta_de_quem_saiu` | Porta localizada em `passivo_validado.py:266`. Ordem efetiva [não verificado]. | [não verificado]. | [não verificado]. | [não verificado]. | [não verificado]. | [não verificado]. |
+
+### Regularização externa
+
+| Porta | Entidades travadas/escritas na ordem encontrada | Atomic | Relê cadastro sob a trava? | Efeitos | Guarda | Cron ou pessoa |
+|---|---|---|---|---|---|---|
+| `materializar_regularizacao_externa` | C, conjunto de donos (`regularizacao_ext.py:110`) → D → Ch → P (`:115`) → registrar/apagar/anotar Batida (`:67,139,157`) → UPDATE Item (`:144,167,192`) → UPDATE Regularização (`:204`) → Ch/Pauta (`:205–209`). Travas internas da Batida e Pauta [não verificado]. | `:104`. | Parcial. Relê conjunto dos donos, disputa e itens (`:111–127`); estado de `reg` consultado antes (`:53`). | Auditoria interna (`:82–94`), nota/transição (`:205–209`). Outbox [não verificado]. | Comparação de donos (`:112–114`), disputa aberta (`:121`). | Confirmação humana (`:98–102`). |
+| `retomar_regularizacoes_confirmadas` | Por regularização, chama sequência da linha anterior (`regularizacao_ext.py:228`). | `:104`, por regularização. | Parcial. Seleção por estado e materialização anterior à chamada (`:222–228`). | Conforme materializador `:228`. | Conforme materializador `:228`. | [não verificado]. |
+| `criar_regularizacao_externa` | Chamado.criar (`regularizacao_ext.py:240–249`) → INSERT Regularização com referência C/Ch (`:252–255`) → INSERT Item (`:257–261`). Ordem interna de `criar` e trava FK efetiva [não verificado]. | `:239`. | Não no trecho. Usa nome da instância (`:246–247`). | [não verificado]. | Aquisição/guarda C interna do chamado [não verificado]. | Serviço público (`:234`). |
+| `abrir_lote` | C (`regularizacao_ext.py:321`) → criação da regularização (`:330`), conforme linha anterior. | `:320`. | Parcial. Relê lote (`:324–329`); entrega C recebido (`:330`). | [não verificado]. | `recusa_nascimento` (`:322`). | Supervisão (`:314`). |
+| `recusar_regularizacao_externa` | UPDATE Regularização (`regularizacao_ext.py:271`) → nota Ch (`:277`). Travas da nota [não verificado]. | Sem atomic local em `:265–278`. | Não. Consulta estado recebido (`:268`). | Nota `:277`. Outbox [não verificado]. | Idempotência pelo estado (`:268`). | Colaborador (`:266`). |
+| `adicionar_item` | Item `get_or_create` (`regularizacao_ext.py:337–339`). Trava FK de pai/alvo [não verificado]. | [não verificado]. | Consulta existência do item (`:337–339`); releitura de cadastro sob trava [não verificado]. | [não verificado]. | Guarda C local ausente no corpo `:334–340`. | [não verificado]. |
+| `remover_item` | DELETE Item (`regularizacao_ext.py:347`). | [não verificado]. | Não. Usa PK recebido (`:345`). | [não verificado]. | Verificação do PK (`:345`). | [não verificado]. |
+| `enviar_lote` | UPDATE Regularização (`regularizacao_ext.py:355`). | Sem atomic próprio em `:351–356`. | Não. Usa estado recebido (`:353`). | [não verificado]. | Estado recebido (`:353`). | [não verificado]. |
+| `confirmar_e_materializar` | UPDATE Regularização (`regularizacao_ext.py:367`) → materializador (`:368`) → C (`:110`) → D/Ch/P (`:115`) → escritas do materializador. | UPDATE anterior ao atomic do materializador (`:367–368,104`). Atomic externo [não verificado]. | Não para o estado inicial (`:364`); parcial no materializador. | Conforme materializador (`:368`). | Checagem de estado (`:364`), trava C posterior (`:110`). | Pessoa, web/API (`:360–362`). |
+
+### Relavra e validação
+
+| Porta | Entidades travadas/escritas na ordem encontrada | Atomic | Relê cadastro sob a trava? | Efeitos | Guarda | Cron ou pessoa |
+|---|---|---|---|---|---|---|
+| `relavrar` | UPDATE P (`relavra_via.py:127–128`). Aquisições anteriores [não verificado]. | Sem atomic próprio em `:106–139`. | Não localmente. Usa P fornecida e juiz `:117–126`. | Evento `:132–138`. Outbox [não verificado]. | Compara via derivada e mudança (`:118–122`). | Serviço público (`:106`). |
+| `relavrar_dia` | Consulta P/Ch/D (`relavra_via.py:153–156`) → `relavrar` (`:157`) → UPDATE P (`:127`). | Sem atomic próprio em `:142–157`. | Não sob trava local (`:153–157`). | Evento `:132–138`. | Guarda C transitiva [não verificado]. | Serviço reativo (`:143`); origem efetiva [não verificado]. |
+| `desfazer_carimbo_sem_lastro` | C dos dois donos → D → P (`relavra_via.py:234`) → descarimbar P (`:259`) → reabrir D (`:274`). Travas adicionais da reabertura [não verificado]. | Por P `:223`. | Sim, relê P/D/C/Empresa e CelulaDia (`:238–255`). Trava própria de CelulaDia [não verificado]. | Evento interno (`:261–265`). | `leitura_de_donos_do_ato` (`:223`), `donos_relidos_sob_a_trava` (`:249`), desligamento (`:250`). | [não verificado]. |
+| `devolver_validacao_recusada` | C → D → Ch → P (`validacao.py:284–285`) → decisão/projeção P (`:309–313`) → eventual reabertura D (`:324`). | `:274` se necessário, `:306`. | Parcial. Relê campos da P e composição (`:286–297`), D (`:320`). | Evento dentro do ato (`:329–337`). | Resposta de hora, ausência de materialização e composição da validação (`:288–301`). | Validação/acervo (`:248–250`). |
+| `devolver_paridade_bug_par_103` | C → D → Ch → P (`validacao.py:365`) → decisão/projeção P (`:387–392`). | `:364`. | Sim para P/D/C e reavaliação K6 (`:366–373`). Trava de Empresa/Fechamento [não verificado]. | Evento interno obrigatório (`:393–404`). | Predicado e K6 (`:367,371–373`). | Serviço de acervo (`:341–354`). |
+| `devolver_instante_sem_texto_l130` | C → D → Ch → P (`validacao.py:466`, anexo x_2). Escrita da resposta descrita em `:448–451`. Continuação [não verificado]. | `:465`, anexo x_2. | [não verificado]. | Trilha descrita em `:449–451`. | `impedimento_estoque_l130` (`:415–439`). Aplicação final [não verificado]. | Comando de estoque (`:410–411`). |
+| `validar_pergunta` | C/D/Ch/P pela trava do plantio (`validacao.py:759`, `materializacao.py:2353`) → decisão/carimbo P (`validacao.py:809,177–180`) → recálculo fechamento (`:820`) → par ou materialização (`:837–841`) → possível devolução/fechamento D (`:847–852`). Nova materialização após atomic (`:862`). Travas transitivas [não verificado]. | `:756`; savepoint do par `:683`; carimbo `:174`; recusa pós-rollback `:856`. | Parcial. Refresh P (`:760`), reavalia estado, cartão, resposta, implausibilidade e K6 (`:765–802,843`). | Beco e recálculo por `on_commit` descritos em `:748–752`. Chamada de recálculo interna `:820–821`; logs após atomic `:872,885,898`. | `travar_o_ato_do_plantio` (`:759`), guardas de cartão/resposta/K6 (`:765–802`). | Admin (`:717,795`). |
+| Ramo `_aceitar_a_folga` | Aquisições C/D/Ch/P nas chamadas `validacao.py:560,592` do anexo x_2. Recálculo `:635–636`. Ordem completa e escritas intermediárias [não verificado]. | `:556,589`, anexo x_2. | [não verificado]. | Recálculo `:635–636`; demais [não verificado]. | [não verificado]. | Ramo de validação humana (`:799–800`). |
+| `recusar_pergunta` | C (`validacao.py:1008`) → UPDATE P (`:1029`) → reabertura para correção (`:1032–1033`) → nota Ch (`:1037`). Travas da reabertura [não verificado]. | `:1007`. | Sim para P/C e reavaliação de cartão/disputa (`:1012–1024`). | Nota/evento/log `:1037–1049`; push FCM direto após atomic local `:1051–1054`. Atomic externo [não verificado]. | `_guarda` (`:980–998,1022`), cartão e D (`:1013–1021`). | Admin (`:935`). | [nao verificado]
+| `conferir_data_do_fato` | C (`validacao.py:1101`) → UPDATE P (`:1115`). | `:1100`. | Sim para P (`:1102`), fato e desligamento (`:1105–1107`). Cadastro integral [não verificado]. | Log dentro (`:1116–1121`). | Justificativa, divergência e idempotência (`:1096–1112`). | Humano, view descrita em `:1071–1078`. |
+| `validar_lote_classe_a` | C (`validacao.py:1199`) → ação de validar (`:1208`). Travas da ação conforme ramo de validação efetivamente chamado [não verificado]. | Por item (`:1196`). | Sim para P/D/decisões e reclassificação (`:1200–1207`). VinculoEscala/Posto [não verificado]. | Ação/log/nota descritos dentro do atomic (`:1198`). | Reclassificação sob C (`:1202–1207`). | Botão de tela e confirmação por admin (`:1147–1150`). |
+
+### Reconciliador e rejunção
+
+| Porta | Entidades travadas/escritas na ordem encontrada | Atomic | Relê cadastro sob a trava? | Efeitos | Guarda | Cron ou pessoa |
+|---|---|---|---|---|---|---|
+| `retratar_com_motivo` | C → D → Ch (`reconciliador.py:580`); ramo CSF chama D/Ch/P (`:630`) → transição/Pauta (`:640,654`). Travas posteriores [não verificado]. | `:571,634`. | Parcial. Refresh do ponteiro de justificativa (`:589–593`), célula CSF (`:627–628`). | Rejeição de justificativas, resolução P e ocorrência (`:662–669`). | Retenção, cerca, CSF (`:593,599,628`). | Serviço alcançado pela batida/outbox (`:1881–1886`). |
+| `retratar` | Entrada pública da retratação (`reconciliador.py:673–677`). Sequência do ato de retratar acima (`:580,630`). | `:571,634`. | Parcial (`:589–593,627–628`). | Conforme retratação (`:662–669`). | Conforme retratação (`:593,599,628`). | Batida/outbox (`:1881–1886`). |
+| `retratar_perguntas_absolvidas_por_celula` | C (`reconciliador.py:732`) → D → Ch → P (`:739–747`) → carimbo (`:753`) → fechamento (`:773–777`). | `:726,752`. | Sim para seletor, C/Empresa, célula e decisões (`:734–736,749`). | Carimbo/fecho e signal (`:765–777`). Falha reaproveitada pelo outbox (`:721–725`). | **`exigir_colaboradores_travados`** (`:733`), tranca em lote (`:748`). | Batida (`:721–725,1868`) e cron outbox (`:1783`). |
+| `reemitir_chamado_do_dia` | C (`reconciliador.py:1179`), ou trava preexistente (`:1133`) → abertura Ch (`:1209`) → costura (`:1253`). Travas de abertura/costura [não verificado]. | `:1177,1201`; costura após atomic próprio (`:1253`). | **Parcial.** Nova foto C/Empresa (`:1055,1183`); situação e alcance anteriores (`:1023,1153`). | Tentativa de lavra (`:1194`), abertura (`:1209`), costura (`:1253`). | `colaboradores_travados` (`:1133`), vetos (`:1056–1129,1183,1205`). | Serviço alcançado pela batida (`:1005,2087`). |
+| `encerrar_orfas_pela_lampada` | C (`reconciliador.py:1458`) → `encerrar_fantasma` (`:1480`) → fechamento D (`:1504`). Travas internas [não verificado]. | Por item (`:1457`); fechamento posterior (`:1491–1505`). Atomic externo pelo consumidor (`:1703–1707`). | Parcial. Empresa relida (`:1464`), P e veredito frescos (`:1465–1469`). | Trilha interna (`:1482–1488`), fechamento posterior (`:1504`). | `empresa_relida_na_instancia` (`:1464`), veredito/teto (`:1469–1474`). | Cron outbox (`:1430,1795`). |
+| `consumidor_exclusivo` | Advisory lock de sessão por chave derivada do schema (`reconciliador.py:1554,1568`), unlock `:1575`. | Sessão `:1567–1575`. | [não verificado]. | [não verificado]. | `pg_try_advisory_lock` (`:1568`). | Exclusão entre consumidores descrita em `:1557–1559`. Chamada efetiva [não verificado]. |
+| `consumir_eventos_celula` | **Atomic 1:** EventoCelula SFU (`reconciliador.py:1754`) → recálculo financeiro (`:1760`). **Atomic 2:** C (`:1704`) → rejunção/retratações (`:1780–1803`). **Atomic 3:** C (`:1714`) → fábrica/HE (`:1717–1718`). **Depois:** UPDATE EventoCelula (`:1726,1732`) e DELETE (`:1740`). Travas internas financeiras [não verificado]. | `:1753` durable, `:1703,1713,1723`. | Parcial. C/Empresa lidos na etapa financeira (`:1758–1759`); C fresco nas etapas seguintes (`:1705,1715`). | Consumo de outbox, tentativa ou baixa (`:1723–1732`). | Falhas preservam eventos (`:1720–1732`); aquisição C nas etapas `:1704,1714`. | Cron por minuto (`:1281–1284`). |
+| `semear_eventos_celula` | Emissão EventoCelula (`reconciliador.py:1636,1649`). Travas internas [não verificado]. | Sem atomic explícito no corpo `:1617–1651`. | Não sob C no trecho `:1628–1649`. | Outbox (`:1625,1636,1649`). | Deduplicação de pendente (`:1634,1647`). | Semeadura única (`:1618`). |
+| `rejuntar_celula_dos_vivos` | Escrita da FK Ch→CelulaDia por `apontar_celula` (`rejuncao.py:107`, `vinculos.py:100–101`). Ordem da rotina interna de trava e aquisição efetiva do pai CelulaDia [não verificado]. | `vinculos.py:98`. | Não há releitura explícita dos candidatos/célula após trava nos trechos (`rejuncao.py:78–95`, `vinculos.py:96–101`). | Save FK dentro do atomic (`vinculos.py:101`). | Escopo dia, chamado vivo e célula existente (`rejuncao.py:59–62,88–95`). | Cron outbox (`reconciliador.py:1780`), regeneração (`rejuncao.py:36–42`). |
+| `rejuntar_perguntas_dos_eventos` | C (`rejuncao.py:139`) → costura P (`:152–153`). Travas internas da costura [não verificado]. | `:138`. | Sim para célula, P, D e C/Empresa (`:140–149`). | Escrita de costura (`:153`). | Marco no espelho, competência e pergunta viva (`:144–150`). | Cron outbox (`reconciliador.py:1781`). |
+| `lavrar_sem_turno_aberto` | Carimbo P (`reconciliador.py:410`) → fechamento D (`:417`). Travas internas [não verificado]. | Sem atomic próprio no corpo `:343–419`. | Decide antes da chamada escritora (`:365–403`). Releitura interna [não verificado]. | Carimbo e fechamento (`:410–418`), signal descrito em `:412–414`. | Motivo, resposta, materialização, turno e pergunta viva (`:365–403`). | Serviço alcançado pela batida (`:399–400,2085`). |
+| `encerrar_com_retencao` | Transição Ch/Pauta (`reconciliador.py:547`). Travas internas [não verificado]. | Sem atomic próprio em `:536–551`. | Decisão de retenção anterior à transição (`:5
+
+[truncado em 20000 de 39859 caracteres]
 
 ## 20/12 16:35 · sessao f1977a7bc4a3 · - · - · origem=Ronald (tmux)
 
@@ -721,48 +1033,4 @@ A cadeia é `holerite/servicos.py:24-45` → `chamados/fcm_utils.py:83-105,30-45
 
 [truncado em 20000 de 34890 caracteres]
 
-## 20/12 16:08 · sessao b3b6f5c67e1d · - · - · origem=Ronald (tmux)
-
-15 comandos executados, exclusivamente de leitura. Referências abreviadas na tabela `V = app/api/views.py`, `K = app/api/views_core.py`. Ordem central `C → D → Ch → P` corresponde a Colaborador, DisputaSupervisao, ChamadoColaborador e PerguntaDisputa (`app/chamados/models.py:3304,3315,3331,3338`).
-
-| Porta | Ordem das travas e escritas | Atomic | Releitura | Efeitos e guarda | Ator |
-|---|---|---|---|---|---|
-| `api_bater_ponto`, V:394/K:378 | INSERT Batida `app/ponto/registro_batida.py:223`, FK C `app/ponto/models.py:27`. Signal síncrono `app/ponto/signals.py:167` → Empresa → C → CelulaDia UPDATE `app/ponto/services/cartorio.py:1073-1101`, `app/ponto/portas/celula.py:1563-1564`. Reconciliador C→D→Ch→P `app/chamados/reconciliador.py:726-744`. Após commit Empresa→C→Fechamento `app/ponto/services/fechamento.py:2322-2326,1192,1385`. Atos posteriores Ch leve V:706/K:695 → C→Ch INSERT `app/chamados/models.py:1164,1196`. Disputa V:756/K:745 → C→D→Ch `app/chamados/services/disputa_emissao.py:714,577-579,619,643`. Foto V:763/K:752 → FotoBatida INSERT → C→Batida `app/ponto/registro_batida.py:463,347-348`. Geofence V:772/K:761 → alerta INSERT e C `app/ponto/services/geofence.py:271,357-358`. Cobrança de entrada V:783/K:772 → Justificativa UPDATE `app/ponto/services/entrada_sincronizada.py:47`. | Atomics do cartório, fechamento e chamados nas linhas citadas. | Parcial. Célula e empresa relidas. Contexto da batida formado anteriormente V:659-760. | Outbox célula `app/ponto/portas/celula.py:1514`, fechamento `on_commit` `app/ponto/services/fechamento.py:2282-2284`. Dedup e colisão `app/ponto/registro_batida.py:186-219`. Batida inviolável. | Pessoa |
-| `api_upload_foto`, V:828/K:807 | C→Batida `app/ponto/registro_batida.py:347-348,380`, depois FotoBatida update_or_create :468. C→resposta P `app/api/foto_recebida.py:75-86`, `app/chamados/services/disputa_emissao.py:1917-1937`. Segundo ato C→D→Ch→P validação `app/api/foto_recebida.py:92-96`, `app/chamados/services/validacao.py:284,756`. Aparar/fechar D :125-132 e `app/chamados/models.py:2516-2522,2314,2348`. | Cada etapa com atomic próprio citado. | Sim, predicados :65-79,92-96, pergunta/disputa relidas :1923,1928. | Exigir :1922, outbox decisão `app/chamados/models.py:5321-5329`. Materialização subsequente [nao verificado]. | Pessoa |
-| `api_ausencias`, V:1657 | E→C→Ausencia→TipoAusencia FOR SHARE→INSERT `app/ponto/services/ausencia.py:122,125,541,550-562,91-100,732`. FK C/Ch `app/ponto/models.py:748,791`. Signal célula `app/ponto/signals.py:180-185`. Anexo V:1822 E→C→Ausencia :137-140,1230. Chamado V:1826 → `app/ponto/services/ausencia.py:985`, `app/chamados/models.py:998-1070`. | Ausência :499, anexo :369-376. | Parcial, ausência e tipo relidos, empresa vem do objeto :503. | Arquivo dentro da escrita :714-737, limpeza :512, push direto :1006. Guarda precedência, constraint, donos. | Pessoa |
-| `api_ausencia_documento`, V:3023 | E→C→A UPDATE `app/ponto/services/ausencia.py:369-376,137-140,1230` → atos separados C→Ch `app/chamados/services/contexto.py:101-104`, `texto.py:31-36`, `app/chamados/models.py:529-540`; Followup INSERT `nota.py:103`. | Atomics individuais. | Parcial, status/doc relidos :1223-1229. Contexto e texto calculados antes `contexto.py:97-100`, `texto.py:28-30`. | Arquivo/trilha :1230-1234, guardas da ausência. | Pessoa |
-| `api_justificativas`, V:1914 | C→D→Ch `app/ponto/services/justificativa.py:71-72` → Ch novo :102-120 → Justificativa select_for_update :132 ou UPDATE/INSERT :166,168 → signal célula `app/ponto/signals.py:197-205`. | Justificativa :71. | Parcial, turno consultado sob C :79-92 usando objeto Colaborador prévio, J relida :132. | Outbox célula :1563-1564/1514. Recusa nascimento :73 e guardas :139-155. | Pessoa |
-| `api_abrir_chamado`, V:2042 | C→Ch INSERT `app/chamados/models.py:1164,1196`; Followup INSERT posteriormente `app/chamados/services/nota.py:103`, V:2106. | Gate :1156. | Parcial, recusa nascimento :1165 sob C, classificação, nome e empresa anteriores V:2050-2114. | Outbox eventual :1198-1200, push direto V:2108-2120. Guarda recusa/veto :1165-1184. | Pessoa |
-| `api_chamados_v2`, V:954 | Followup INSERT POST `app/chamados/services/nota.py:103,107`; GET UPDATE :126-132. | Sem atomic externo, idempotência :106. | Não, pertencimento V:970-972 antes da escrita. | Aviso direto V:976. Guarda de pertencimento. | Pessoa |
-| `api_disputa_responder`, V:2540 | C→Ch→Decisao/P `app/chamados/services/disputa_emissao.py:1657,1669`, `app/chamados/models.py:5322-5329`. D explícita e sequência da materialização [nao verificado]. | :1654. | Sim, pergunta :1662, opções :1675, dono :1671 e vitalidade :1690-1694. | Exigir :1658, outbox :5321-5329. | Pessoa |
-| `api_solicitar_correcao_disputa`, V:2628 | C→D→Ch `app/chamados/models.py:2791` → Decisao/P `app/chamados/services/disputa_emissao.py:1847,1851,1888-1892` → D UPDATE :2815 (já travada). | Models :2788. | Sim, D/limite :2795-2809. | Outbox :1857/1891, nota após atomic :2819-2824. Exigir :1852. | Pessoa |
-| `api_registrar_fcm`, V:2377/K:975 | UPDATE C em lote `app/colaboradores/fcm.py:51-59` → `app/colaboradores/services/colaborador.py:173`, depois UPDATE C alvo V:2399/K:997 → serviço :136. | Sem atomic conjunto. | Não, pks/token anteriores. | Trilha :60-65, guarda whitelist :110-116, guarda situação inaplicável :130. | Pessoa |
-| `api_logout`, V:2406 | UPDATE C fcm_token V:2417 → serviço Colaborador :136. | Sem atomic explícito. | Não. | Guarda whitelist, sem exigir C. | Pessoa |
-| `api_device_register`, V:2669/K:1004 | Device `app/colaboradores/services/aparelho.py:16-52`, depois UPDATE C plataforma V:2718,2729/K:1053,1064 → Colaborador :136. | Sem atomic C :105-107,130. | Não, plataforma decidida anteriormente. | Push DP direto V:2732/K:1067. Guarda whitelist. | Pessoa |
-| `api_trocar_senha`, V:2845/K:1180 | Credenciais usuário V:2894/K:1229, depois UPDATE C V:2899/K:1234 → Colaborador :136. | Sem atomic explícito C. | Não. | Guarda whitelist. | Pessoa |
-| `api_regularizar_turno`, V:2783/K:1118 | Justificativa get_or_create/UPDATE `app/ponto/services/regularizacao.py:89,104` → signal célula `app/ponto/signals.py:197-205` → garantia Ausencia :116 → E→C→A `app/ponto/services/ausencia.py:122-125,541,732`; Ch analisar :133-139. | Regularização :87. | Não, turno órfão/dia antes do atomic :47-66. | Guardas do turno anteriores, guardas próprias da ausência, trilha :145. | Pessoa |
-| `api_regularizacao_responder`, V:2943/K:1278 | Regularizacao UPDATE recusa `app/chamados/services/regularizacao_ext.py:271` ou confirmação :367, depois C lote→D→Ch→P :110,115, items UPDATE :144,167,192, Batida :223/348, reg :204. | Materialização :104, confirmação anterior. | Parcial, fecho relido :111-114, situação reg anterior :365. | Mensal on_commit da batida; guarda UniversoMudouSobATrava :112-114. | Pessoa |
-| `api_ping_geo`, V:2238/K:836 | PingGeo INSERT V:2337/K:935, FK C [nao verificado]. | Sem atomic explícito. | Não, posto/geo calculados anteriormente V:2311-2337. | Push direto V:2361/K:959, sem guarda C. | Pessoa | [nao verificado]
-| `api_mensageria_push`, `app/api/views_mensageria.py:491` | Push FCM :508, fallback :518, limpeza eventual C conforme `app/colaboradores/fcm.py:3-8,57-59`, corpo FCM [nao verificado]. | [nao verificado] | Cadastro anterior :505. | Push direto, token HTTP :493. | Serviço mensageria |
-
-**Inversão adicional** J→C no regularizar turno (`app/ponto/services/regularizacao.py:89,104` → signal `app/ponto/signals.py:197-205` → cartório :1100) versus C→J na justificativa (`app/ponto/services/justificativa.py:72,132`). Ambas portas API, concorrência efetiva em produção [nao verificado].
-
-**Decisões pré-trava** regularização pode gravar justificativa/ausências apesar de saída concorrente fechar turno (regularizacao :47-66,89-116). FCM pode apagar token renovado entre seleção e update (`app/colaboradores/fcm.py:51-59`). Contexto de chamado pode sobrescrever JSON com fotografia anterior (`app/chamados/services/contexto.py:97-104`). Confirmação regularização externa usa status anterior (`app/chamados/services/regularizacao_ext.py:365-367`).
-
-**Guarda** cabe nas portas que já detêm C no mesmo atomic, como criação chamado, justificativas, validação, correção. FCM, logout, senha, dispositivo, nota isolada, pauta pura e confirmação externa anterior ao materializador não detêm C registrada. A batida de chão permanece inviolável (`app/ponto/registro_batida.py:240-242`).
-
-**Arquivos varridos:** `app/api/{views.py,views_core.py,views_mensageria.py,urls.py,urls_core.py,login_helpers.py,foto_recebida.py,credencial.py,corpo_recebido.py,hora_do_aparelho.py}`. Todos cinco comandos em `app/pautas/management/commands/`.
-
-**Pendências:** leitura integral dos serviços chamados de geofence/detecção/anomalia/entrada_sincronizada/push, login, fluxos holerite/aviso, materialização de pergunta/validação, cascatas completas de signals, consultas GET da mensageria com possíveis efeitos indiretos, migrações FK/deferral. Alcance real e montantes em produção [nao verificado]. [nao verificado]
-
-Cron `lavrar_pautas` */5 --apply (`app/config/crons.py:417`); suporte_hasner cron somente `--fila` :809. Folga/pago atos únicos :912/918; pauta dia ato de deploy :1367. Pautas foram anteriormente comunicadas com referências.
-
-## 20/12 16:05 · sessao 9dd78f80614c · - · - · origem=Ronald (tmux)
-
-RESUMO: achado | proximo: conferir as chamadas transitivas pendentes | onde: app/chamados/services/silencio_isentos.py:41-49
-
-O lote de silenciamento adquire Colaborador e Chamado por item, enquanto o protocolo de backfill adquire previamente o conjunto de colaboradores. Há divergência de ordem demonstrada no código. A ocorrência simultânea e seus efeitos em produção permanecem [nao verificado]. (`app/chamados/models.py:3304,3331`, `app/chamados/management/commands/backfill_decisoes_pergunta.py:240-261`).
-
-Entreguei ao agente principal o inventário dos comandos, referências das travas, guardas, decisões anteriores à aquisição, efeitos externos, configuração dos crons e arquivos pendentes. Limite de 17 comandos de leitura atingido.
-
-_5770 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5772 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
