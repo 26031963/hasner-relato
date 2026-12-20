@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 04:29** · publicado em **20/12/2026 04:29** (UTC-3)
+> Ultima resposta processada: **20/12/2026 04:32** · publicado em **20/12/2026 04:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 04:32 · sessao a5eb6069d9c0 · COMPETENCIA-PAGA-UM-JUIZ · construtor · origem=Code
+
+**M2 construída.** O consumidor agora toma Empresa → Colaborador em atomic próprio, após a fábrica de perguntas. `app/chamados/reconciliador.py:1714–1727`
+
+- [Diff completo da cura](./../../../../../tmp/tmp.Enw07Jrpz2/m2.diff)
+- [r.md — decisões, censo, asserções e mutantes](/tmp/tmp.Enw07Jrpz2/r.md)
+
+| Mutante | RED esperado |
+|---|---|
+| N11 — retirar a trava da Empresa | T9, linha 278 |
+| N12 — inverter a ordem das travas | T9, linha 280 |
+| N13 — absorver a falha e baixar o evento | T10, linha 327 |
+
+Referências em `app/folha/tests/test_consumidores_competencia_paga.py`.
+
+**Validação estática:** `py_compile` rc 0 nos seis arquivos, `git diff --check` rc 0 e os três mutantes aplicáveis. Execução da suíte, REDs e morte dos mutantes [nao verificado]. [nao verificado]
+
+O relatório registra também as pendências dos harnesses fora de ARQUIVOS, conforme solicitado. [r.md](/tmp/tmp.Enw07Jrpz2/r.md:67)
 
 ## 20/12 04:29 · sessao ae9b0385626f · ENTRADA-DE-OBRA-1112-1620 · verificador · origem=Code
 
@@ -1862,22 +1881,4 @@ diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito
 
 Os cinco mutantes têm diferenças observáveis previstas pelas asserções indicadas. Sua equivalência ou morte efetiva permanece [nao verificado].
 
-## 20/12 03:50 · sessao 90bcb6d6df85 · - · - · origem=Ronald (tmux)
-
-**Absorção confirmada no planejamento.** A obra MOTOR-PASSA-O-TURNO-A-VOLTA está expressamente na fatia 1 PAR de MOTOR-LE-O-TURNO, encerrada sem pouso em 19/12 e transferida para DIA-DA-BATIDA-JUIZ-UNICO (app/docs/BACKLOG.md:2553; app/docs/CORTES.md:842-849).
-
-O aval original está em app/docs/RELATO-ARQUIVO.md:49205. Concede `!` para passar o turno à função, com DIFF monetário prévio, competência 09 protegida por hash, reversão e prova. MADRUGADA-2910 substituiu formalmente o aval, preservando seu conteúdo, e RESPOSTAS-2910-MANHA confirmou o resíduo corrigido de 573/5.505 (app/docs/PROMPTS.md:1608-1609).
-
-O corte vigente MOTOR-VIRA-FATIA-V4 encerra MOTOR sem pouso, mantém os 14 sítios do motor autorizados em 10/12 e proíbe obra de nome novo (app/docs/CORTES.md:842-849). A inclusão específica da chamada `cumpriu_a_volta_do_intervalo` nesse escopo autorizado permanece [nao verificado]. O selo registra seis sítios de `_julgar_pontualidade`, todos referentes à data civil (app/ponto/tests/test_contract_no_batida_date.py:305-306).
-
-Arquivos com sobreposição documentada:
-
-- Motor e `ponto/juiz_batida.py` — INTERVALO (app/docs/CORTES.md:794).
-- Motor — DIA, 14 sítios (app/ponto/tests/test_contract_no_batida_date.py:299-310).
-- `escala/utils.py` — INTERVALO, dedução por duração (app/docs/RELATO.md:1704); DIA, jornada intermitente (app/ponto/tests/test_contract_no_batida_date.py:238).
-- `ponto/calculador/regras.py` — INTERVALO (app/docs/RELATO.md:3036,1762).
-- `escala/regua_defesa.py` — pertencimento atual a uma obra [nao verificado].
-
-**Destino sugerido: nao abre**, pela quarta pergunta da entrada de obra, que determina fatia da dona quando o juiz está em unificação (app/docs/CORTES.md:854-855). Padrão *single source of truth / um juiz por pergunta* (app/docs/PLANO-PADROES.md:49).
-
-_5420 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5421 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
