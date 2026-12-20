@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 00:37** · publicado em **20/12/2026 00:37** (UTC-3)
+> Ultima resposta processada: **20/12/2026 00:44** · publicado em **20/12/2026 00:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 00:44 · sessao aa5b5fb3e2ee · O38 · verificador · origem=Code
+
+RESUMO: verde | proximo: colher construtor_dz2 e seguir o rito de prova | onde: app/docs/RELATO.md:813
+
+## DIVERGENCIA
+
+Nenhuma divergência comprovada pelos quatro anexos. A escolha da O38 é compatível com a regra de preenchimento das vagas. O cumprimento integral dos requisitos de entrada e precedência permanece parcialmente [nao verificado]. `.claude/skills/fila-e-dossie/SKILL.md:16-35`
+
+## NOTA
+
+**1. Literal e alcance do aval**
+
+O registro das 21:45 contém:
+
+> zero construtor Codex ha 15 min; despachar toda obra da ORDEM VIVA com passo andavel.
+
+A O38 aparece somente na linha de Estado, como escolha da sessão. `x_1 — app/docs/PROMPTS.md:4073`
+
+O literal equivalente das 14:11 determina ainda a leitura do topo do RELATO, comboio primeiro e estacionamento individual por `!` ou lei. O literal integral das 21:45 está [nao verificado]. `x_1 — logs/AVAIS-1912/retoma_vaga_1912_1411.txt`
+
+**2. Alcance fora das raias**
+
+Sim, para o preenchimento da vaga. A ORDEM VIVA designa o topo prioritário, seguindo-se o bloco OBRAS inteiro, na ordem dele. `.claude/skills/fila-e-dossie/SKILL.md:25-29`
+
+A VAGA-NUNCA-OCIOSA proíbe puxar obra fora do BACKLOG e exige os requisitos de entrada. `.claude/skills/fila-e-dossie/SKILL.md:16-21`
+
+O corte vivo confirma expressamente: “Depois das raias, a vaga segue o bloco OBRAS na ordem dele”. A O38 está nesse bloco, fora das raias nominadas. `x_2 — marcador RAIAS e app/docs/BACKLOG.md:1499,2024`
+
+**3. Precedência às 21:45**
+
+- ESMERIL, PISTA-PESO e INTERVALO tinham cadeias de prova registradas em curso. SELOS-LENTOS esperava a trava atrás da volta_c9. `x_3 — RELATO, PAREI ! CLEAR das 21:08 e 21:37`
+- Às 21:45, a O38 foi despachada. Às 21:48, BO-ROTULO recebeu a segunda vaga. Às 21:49, P14 esperava vaga após a volta vermelha. `x_3 — app/docs/RELATO.md:676,679 e PAREI ! CLEAR das 21:49`
+- A afirmação de que a O38 era a única obra do bloco OBRAS com passo livre consta expressamente do registro da sessão. `x_1 — app/docs/PROMPTS.md:4073`
+
+A conferência individual de **todas** as obras das raias e das anteriores à O38, no instante do despacho, está [nao verificado]. Também estão [nao verificado] os 15 minutos exatos de ociosidade e a linha formal `PUXADA` da O38 exigida pela regra. `.claude/skills/fila-e-dossie/SKILL.md:19,35`
+
+**4. Entrada da O38**
+
+| Requisito | Constatação |
+|---|---|
+| JÁ FAZ? | Parcialmente. O aviso afirma gravação mesmo quando a escolha resolve sem Batida. `x_4 — leitura_vm1/r.md, seção 1` |
+| QUANTO AFETA? | 64 escolhas de 13 pessoas em 30 dias, acima do limiar de dez colaboradores. Dias distintos afetados [nao verificado]. `x_2 — BACKLOG.md:1499`; `CLAUDE.md:233-237` |
+| CABE NA ORIGEM? | Sim. Desfecho devolvido pelo serviço central, com zero juiz novo previsto. `x_4 — leitura_vm1/r.md, seção 3` |
+| Mão única | O brief inclui `app/ponto/services/veredito_celula.py`, enquadrando o escopo declarado em mão única. `x_4 — cabeçalho do brief`; `CLAUDE.md:159-160` |
+| Dossiê completo | [nao verificado]. O mapa foi apresentado, mas o conteúdo integral de `logs/O38/DOSSIE/` não foi anexado. `.claude/skills/fila-e-dossie/SKILL.md:32-34` |
+| Censo e perguntas de lei | O `rc=0` da dz1 é evidência indireta favorável. O wrapper exige censo antes da vaga e recusa perguntas de lei sem corte. Brief integral e recibo do censo [nao verificado]. `x_4 — construtor_dz1/r.rc`; `bin/codex_pergunta.sh:729`; `bin/disjuntor.py:3203-3229` |
+| Parada própria | Nenhuma linha de estacionamento da O38 aparece no topo anexado. A fotografia integral do topo às 21:45 está [nao verificado]. `x_3 — topo do RELATO` |
+
+**5. Compatibilidade com a lei e o corte vivo**
+
+O aval respeita a ordem das vagas e preserva as paradas individuais. `x_1 — literal das 14:11`; `x_2 — BACKLOG.md:2024`; `CLAUDE.md:187-192`
+
+A PARADA item 2 continua exigindo `!` específico para seus atos reservados. O RETOMA-VAGA autoriza despacho de obra andável, dentro dos portões existentes. `CLAUDE.md:189-192`
+
+Há uma ressalva de dependência. A regra exige pré-requisito pousado, enquanto a sessão construiu sobre a junção P14 + ROTULO, reservando o pouso para depois das duas. O PROXIMO das 19:40 apontava especificamente o `r.rc` da mi1 como trava. A existência de pré-requisito funcional que exigisse pouso anterior à própria construção está [nao verificado]. `.claude/skills/fila-e-dossie/SKILL.md:17`; `x_2 — PROXIMO.md, 19:40 e 21:45`; `x_3 — RELATO.md:676`
+
+**6. Autorização da dz2**
+
+A dz2 tem fundamento autônomo na **VOLTA DO MEIO**, que determina o retorno ao construtor quando a volta fica vermelha. Curar também é ato PRE-APROVADO. `CLAUDE.md:146-149`; `.claude/skills/paradas-e-avais/SKILL.md:47-51`
+
+A volta_dz1 registrou oito vermelhos, quatro herdados da REABRIR e quatro próprios da O38. A dz2 foi despachada sobre a junção com rq3. O cancelamento da prova superada tem autorização expressa no PRE-APROVADO-AMPLIA (a). `x_3 — app/docs/RELATO.md:812-814`; `.claude/skills/paradas-e-avais/SKILL.md:52-53`
+
+Portanto, a abertura da dz2 dispensa novo RETOMA-VAGA, observados os portões normais de construção e prova. `CLAUDE.md:146-149`
 
 ## 20/12 00:37 · sessao ac77d7da60f9 · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -2650,159 +2714,4 @@ O preparo de atendimento anterior à EC do Plano de Folgas exige alteração em 
 
 A certificação da concorrência, contenção das travas, regressões da suíte e equivalência monetária da competência exportada permanece com o Code e o opus verificador [nao verificado]. [nao verificado]
 
-## 19/12 23:15 · sessao b5b012c1aa2c · BUG-ORFAO-COM-PAR · leitura · origem=Code
-
-RESUMO: achado | proximo: eliminar consultas redundantes e medir o delta restante na pista | onde: app/chamados/reconciliador.py:1929
-
-## 1. Conta esperada da or3 contra o selo
-
-Conta estática, tomando o teto anterior como a medida de base, conforme a premissa fornecida. A captura efetiva de SQL está [nao verificado].
-
-A or3 acrescenta quatro pontos de custo possíveis.
-
-- `SAVEPOINT` e `RELEASE` do novo `atomic`. `app/chamados/reconciliador.py:1929`
-- `SELECT ... FOR NO KEY UPDATE` do colaborador, quando ainda não travado. `app/chamados/reconciliador.py:1957` e `app/chamados/models.py:3304`
-- `SELECT` das perguntas potencialmente retratáveis. `app/chamados/reconciliador.py:1867`
-- `SELECT` de decisões pelo prefetch, quando a consulta anterior retorna perguntas. `app/chamados/reconciliador.py:1871`
-
-| Caso | Teto | SAVEPOINT + RELEASE | Trava | Perguntas | Decisões | Total esperado |
-|---|---:|---:|---:|---:|---:|---:|
-| Sem pergunta | 26 | 2 | 1 | 1 | 0 | **30 (+4)** |
-| 3 perguntas | 62 | 2 | 0 | 1 | 1 | **66 (+4)** |
-| 1 furo fecha | 254 | 2 | 0 | 1 | 0 | **257 (+3)** |
-| 3 furos fecham | 318 | 2 | 0 | 1 | 0 | **321 (+3)** |
-| 1 furo FICA | 148 | 2 | 0 | 1 | 1 | **152 (+4)** |
-| 3 furos FICAM | 224 | 2 | 0 | 1 | 1 | **228 (+4)** |
-| Órfã de intervalo vetada | 32 | 2 | 1 | 1 | 0 | **36 (+4)** |
-
-Tetos em `app/ponto/tests/test_selo_chokepoint_escrita.py:110`, `:111`, `:218`, `:254`, `:277`, `:291`, `:296`. Totais efetivos [nao verificado].
-
-### Particularidades de cada caso
-
-- **Sem pergunta.** Sem célula, o cartório retorna antes de adquirir a trava. O novo seletor retorna vazio. `app/ponto/services/cartorio.py:2427` e `app/ponto/tests/test_selo_chokepoint_escrita.py:380`
-- **3 perguntas.** A criação dos chamados já tomou a trava dentro da transação do teste. A pergunta `orfao_14h` respondida entra no seletor novo, mas o contexto vazio encerra o processamento depois do prefetch. `app/chamados/models.py:1165`, `app/ponto/tests/test_selo_chokepoint_escrita.py:362`, `app/chamados/reconciliador.py:1867-1888`
-- **Furos que fecham.** A preparação já trava o colaborador. A saída prévia gera a pergunta correspondente à entrada faltante, cujo motivo é `saida_sem_entrada`. `app/ponto/tests/test_selo_chokepoint_escrita.py:462-489`, `app/chamados/services/declaracao_texto.py:43-48`
-- **Furos que ficam.** A fábrica pergunta pelo marco de saída ainda faltante, motivo `orfao_14h`. O contexto produzido contém a data, sem os PKs exigidos pela nova retratação. Daí o SELECT e o prefetch, seguidos do retorno antecipado. `app/ponto/tests/test_selo_chokepoint_escrita.py:501-524`, `app/chamados/services/fabrica_da_celula.py:169-176`, `app/chamados/reconciliador.py:1874-1888`
-- **Intervalo vetado.** A trava antecipada muda o ramo de C2. Sai um `SELECT` de Chamado e entra um `SELECT` de Colaborador com Empresa e subconsulta de status. Troca de uma consulta por outra, saldo zero. O veto por falta de protesto encerra o caminho. `app/chamados/reconciliador.py:1083-1087`, `:1133-1150`
-
-A troca de C2 acima é a retirada identificada no caminho desses casos. O diff não elimina diretamente os SELECTs antigos da reconciliação. `app/chamados/reconciliador.py:1959-1970`
-
-O teste comparativo de custo do gate também chama `registrar_batida` indiretamente, mas cobra diferenças de até 3 e 9 consultas. O acréscimo comum às duas variantes tende a cancelar. `app/ponto/tests/test_selo_chokepoint_escrita.py:536-567` Resultado [nao verificado].
-
-## 2. Quais consultas são dispensáveis
-
-A restrição fundamental está correta. A aquisição da trava precisa anteceder inclusive o `exists()` da absolvição por célula. A emissão relê o histórico sob a mesma trava. `app/chamados/reconciliador.py:1953-1961`, `app/chamados/services/disputa_emissao.py:707-759`
-
-Existem três economias relevantes no caminho quente e uma economia adicional quando E2 encontra candidatas.
-
-## 3. Menor diff, risco e teste protetor [nao verificado]
-
-### A. Eliminar o par de savepoints redundante
-
-**Economia de 2 comandos por reconciliação.**
-
-Manter o novo `atomic` externo. Parametrizar o `atomic` interno de `retratar_perguntas_absolvidas_por_celula` com `savepoint=True` por padrão e passar `savepoint=False` exclusivamente na chamada de dentro de `reconciliar_chamados_colab`. `app/chamados/reconciliador.py:680`, `:726`, `:1929`, `:1959`
-
-A exceção que escapa de E2 já alcança o `atomic` externo, que desfaz a reconciliação antes de o receiver engolir a falha. O savepoint das chamadas avulsas continua necessário. `app/ponto/signals.py:252-257`
-
-O teste existente de isolamento da recusa SQL explica esse requisito. `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:435-456`
-
-Simplesmente usar `atomic(savepoint=False)` no decorador externo economizaria os mesmos dois comandos, mas arriscaria abortar a transação do chamador quando o receiver captura uma exceção. `app/ponto/signals.py:252-257`
-
-**Corrida protegida:** ambos os testes, incluindo o caminho com transação externa explícita. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:455`, `:499` A equivalência em caso de falha permanece [nao verificado].
-
-### B. Dispensar a trava repetida de E2
-
-**Economia de 1 SELECT quando E2 encontra candidatas.**
-
-Condicionar a chamada de `trava_do_colaborador` em E2 à ausência do PK em `colaboradores_travados()`, mantendo `exigir_colaboradores_travados`. `app/chamados/reconciliador.py:729-736`
-
-O registro existente acompanha a vida da trava na transação, incluindo rollback de savepoint, e custa zero SQL. `app/chamados/services/trava_do_colaborador.py:32-62`
-
-O risco seria aceitar uma trava perdida após rollback. A consulta ao registro existente trata essa condição. A economia só ocorre quando E2 ultrapassa sua recusa barata. `app/chamados/reconciliador.py:729-730`
-
-**Corrida protegida:** os dois testes verificam a serialização pela trava do colaborador. O caminho especificamente positivo de E2 não está demonstrado neles. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:455-519`
-
-### C. Adiar o prefetch de decisões
-
-**Economia de 1 SELECT nos casos com perguntas, mas sem evidência útil.**
-
-Retirar `.prefetch_related('decisoes')` do seletor novo e chamar `prefetch_related_objects(candidatas, 'decisoes')` depois da seleção das candidatas, antes de `DecisaoPergunta.composta`. `app/chamados/reconciliador.py:1871`, `:1903-1909`
-
-Até esse ponto, a função usa contexto, PKs e dias do histórico. O primeiro consumo das decisões ocorre no julgamento da candidata. `app/chamados/reconciliador.py:1874-1909`
-
-O risco é introduzir N+1 se o prefetch for simplesmente removido. `app/chamados/models.py:5024-5038`
-
-**Corrida protegida:** `test_emissao_rele_antes_da_saida_reconciliacao_espera_e_retrata`, que exige a materialização final da pergunta. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:455-497`
-
-### D. Juntar o SELECT novo ao SELECT do reata
-
-**Economia de 1 SELECT por reconciliação sem candidata à escrita.**
-
-Materializar, depois de E2, a união dos dois seletores existentes em uma consulta, preservando seus respectivos predicados. O seletor do reata exige `chamado_destino` nulo. A retratação nova também alcança perguntas com destino. `app/chamados/reconciliador.py:1867-1871`, `:2057-2064`
-
-Entregar os subconjuntos aos consumidores existentes, mantendo a ordem das operações. Fazer prefetch das decisões quando necessário em cada subconjunto. `app/chamados/reconciliador.py:1909`, `:1959-1961`, `:2082-2084`
-
-O risco é reutilizar perguntas desatualizadas depois de um carimbo, fechamento de disputa ou cascata. A redução pode preservar a releitura atual do reata sempre que a nova retratação chegou à fase de escrita, inclusive se retornou zero. `app/chamados/reconciliador.py:1903-1925`
-
-**Corrida protegida:** o primeiro teste exige encontrar e retratar a pergunta após o commit concorrente. O segundo exige que a emissão espere a saída e desista da pergunta. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:455-519`
-
-A equivalência completa da fusão para perguntas com destino e cascatas está [nao verificado].
-
-## 4. Aumento legítimo restante
-
-Com as economias A, C e D, a conta esperada fica assim. `app/chamados/reconciliador.py:726`, `:1867-1909`, `:1929`, `:2078-2084`
-
-| Caso | Teto | Or3 | Após reduções |
-|---|---:|---:|---:|
-| Sem pergunta | 26 | 30 | **27 (+1)** |
-| 3 perguntas | 62 | 66 | **62** |
-| 1 furo fecha | 254 | 257 | **254** |
-| 3 furos fecham | 318 | 321 | **318** |
-| 1 furo FICA | 148 | 152 | **148** |
-| 3 furos FICAM | 224 | 228 | **224** |
-| Intervalo vetada | 32 | 36 | **33 (+1)** |
-
-Medida dos diffs propostos [nao verificado].
-
-**Justificativa C8 para o +1 restante:** a reconciliação adquire uma vez a trava existente do colaborador, quando ausente, antes da primeira leitura de perguntas. Isso permite esperar a emissão concorrente inclusive no caminho sem célula, que antes dispensava a trava. O custo é por reconciliação, independente da quantidade de perguntas. `app/chamados/reconciliador.py:1953-1961`, `app/ponto/services/cartorio.py:2427-2429`
-
-O par de comandos transacionais passa a proteger a reconciliação inteira. A economia A compensa esse custo transferindo a responsabilidade de isolamento do bloco interno para o externo. `app/chamados/reconciliador.py:726`, `:1929`
-
-Nos casos com evidência real, permanece o custo de consultar o histórico, identificar o dia das batidas, ler as decisões e executar as portas existentes de retratação. Essas etapas são condicionais à evidência ou à candidata. `app/chamados/reconciliador.py:1887-1925`
-
-O selo exige justificativa escrita ao lado do teto. Seus exemplos atribuem o delta por SQL normalizado e explicam a necessidade de cada comando. `app/ponto/tests/test_selo_chokepoint_escrita.py:110`, `:343-354`
-
-**O teto definitivo depende da captura antes/depois na pista.** [nao verificado]
-
-## 5. Efeito de colocar a reconciliação inteira numa transação
-
-### Erro engolido
-
-O `INSERT` da batida precede o receiver síncrono. O novo `atomic` envolve as quatro etapas da reconciliação, e o receiver continua capturando exceções. `app/ponto/registro_batida.py:222-230`, `app/ponto/signals.py:245-257`, `app/chamados/reconciliador.py:1929-1970`
-
-- **Em autocommit:** uma exceção propagada agora desfaz a reconciliação inteira. Antes, etapas com transações próprias podiam já ter confirmado. `app/chamados/reconciliador.py:557-606`, `:726-795`
-- **Em transação externa:** o savepoint novo permite desfazer a reconciliação e continuar a transação da batida. `app/chamados/reconciliador.py:1929`, `app/ponto/signals.py:252-257`
-
-Há um risco adicional. O reata e a retratação de premissa morta possuem capturas de exceção dentro dos seus laços. Um erro SQL engolido pode deixar a transação abortada e invalidar gravações anteriores da mesma reconciliação. `app/chamados/reconciliador.py:1995-2015`, `:2082-2088`
-
-A guarda `_transacao_viva()` documenta justamente esse problema, mas atualmente cobre apenas a etapa de absolvição por célula. Existe risco de retorno de contador positivo com gravações revertidas. `app/chamados/reconciliador.py:782-795` Reprodução [nao verificado].
-
-### `on_commit`
-
-Em autocommit, callbacks que antes podiam executar depois do commit de uma etapa passam a esperar o commit da reconciliação inteira. Isso alcança: [nao verificado]
-
-- Fechamento de becos. `app/chamados/signals.py:252-265`
-- Reconciliação do pai após morte do filho. `app/chamados/signals.py:383-403`
-- Retomada de regularizações após fechamento da disputa. `app/chamados/signals.py:132-156`
-
-Sob transação externa, esses callbacks já aguardavam o commit do chamador. O sentinela novo de trava é excluído explicitamente do contador de trabalho `on_commit` do selo. `app/chamados/services/trava_do_colaborador.py:32-39`, `app/ponto/tests/test_selo_chokepoint_escrita.py:314-319`
-
-### Chamadores em lote
-
-- **Lotes de veredito e regularização externa.** Já possuem transação e trava. Cada batida aciona indiretamente a reconciliação, agora com savepoint próprio. A trava permanece até o commit do lote. `app/ponto/services/veredito_celula.py:349-367`, `:488-498`, `app/chamados/services/regularizacao_ext.py:61-72`, `:104-115`, `:170-194`
-- **Consumidor de EventoCelula.** Chama diretamente os auxiliares existentes, sob transação própria por colaborador. Portanto, o novo decorador e a nova retratação não são alcançados por esse caminho. `app/chamados/reconciliador.py:1691-1707`, `:1772-1804`
-
-Os dois testes de `CorridaOrfaoComParTest` verificam espera pela trava e desfecho das perguntas. Falhas engolidas, momento dos callbacks, equivalência dos lotes e custo SQL depois das reduções permanecem [nao verificado]. [nao verificado]
-
-_5322 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5323 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
