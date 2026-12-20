@@ -1166,6 +1166,9 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
 - 06:21 retomada pelo HANDOFF-SESSAO.md (clear_auto): nenhum CLEAR aberto no topo, nenhum rc sem colher; vaga 1 = VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr3; vaga 2 fechada pelo portao ate 07:30, com DIA-FILA-ABANDONO-COMPETENCIA construtor_ab2 em espera; verif_nv1 da SELOS-LENTOS-CENSO-300 no Codex
+- 06:29 colhido O50-CELULA-APOS-DESLIGAMENTO volta_c11/r.rc (06:28 rc=1) -- 42 testes vermelhos em 21043, ruff 9; os 9 testes vermelhos da c13 estao todos entre eles; CORRIGE a linha das 06:24, que so comparou com a c10
+- 06:29 LACO-SUITE O50-CELULA-APOS-DESLIGAMENTO: mesmos testes vermelhos na c11 e na c13 (a c12 nao teve volta); nenhum construtor novo, e o diff da c14, aberta 06:26, nao se usa antes da decisao
+- 06:29 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: laco_c13 (continuar, reduzir escopo ou redesenhar, pela lei viva e pelos laudos) -> Codex leitura
 - 06:28 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_pr3/r.rc (06:26 rc=0) -- diff lido contra o brief, 4 arquivos; commit c3f771a85 na copia, sem pouso; RED e mutantes ainda nao rodados
 - 06:28 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: recorte_pr3 (controle, RED e 5 mutantes) e volta_pr3 -> pistas; verif_pr3 -> Codex, so com os dois no esperado
 - 06:25 colhido INTERVALO-PRE-ASSINALADO-CONTRATO recorte_f20d/r.rc (06:25 rc=0) -- controle verde, RED vermelho e mutantes mortos; verif_f20d aberto as 06:25 (bf1747f8944e)

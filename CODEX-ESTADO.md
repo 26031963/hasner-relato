@@ -1,7 +1,184 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 06:31** · publicado em **20/12/2026 06:31** (UTC-3)
+> Ultima resposta processada: **20/12/2026 06:33** · publicado em **20/12/2026 06:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 06:33 · sessao fa6e58df1356 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
+
+RESUMO: reduzir | proximo: recortar a c14, retirar a trava de entrega incondicional dos atos humanos e curar os sete grupos de vermelhos | onde: app/ponto/portas/celula.py:874
+
+## 1. Causas dos vermelhos repetidos
+
+São **sete causas imediatas para dez ocorrências vermelhas**, distribuídas por nove métodos de teste. Uma regressão funcional de produção e seis problemas de teste, incluindo o selo textual da lavra. Quatro ocorrências compartilham a causa das travas da O10-D. [nao verificado]
+
+### 1.1. `test_K10c_mudanca_dentro_da_porta_antes_da_trava` — produção
+
+O gancho do teste altera a célula durante `montar_dna`. A c13 já carregou a célula em memória quando essa alteração acontece. A decisão de `so_se_folga` usa a fotografia anterior e permite a edição indevida. Isso explica precisamente o resultado `editada` em vez de `mudou` de x_2. [nao verificado]
+
+`app/ponto/tests/test_kaua_feriado_pela_tela.py:475-491`, `app/ponto/portas/celula.py:891-917`.
+
+D1 está correta. A leitura decisória deve acontecer depois de montar o DNA, incluindo a conferência imediatamente anterior à criação.
+
+### 1.2. Os quatro vermelhos de ordem da O10-D — teste [nao verificado]
+
+- `test_RED_ordem_na_permuta_com_quatro_celulas_e_com_uma_ausente`, nos dois subcasos.
+- `test_RED_ordem_na_repeticao_antes_de_igual`.
+- `test_RED_ordem_na_troca_isolada_com_papeis_invertidos_em_relacao_aos_pks`.
+
+A causa comum é demonstrável em quatro passos.
+
+1. A fixture da permuta herda a preparação da troca, que regenera as células dos colaboradores. `app/ponto/tests/test_o10d_permuta_reciproca.py:41-54`, `app/ponto/tests/test_o10b_editar_dia_troca.py:87-101`.
+2. A regeneração passou a adquirir a trava dos donos quando existem células a nascer. `app/ponto/portas/celula.py:400-422`.
+3. O registro dessa trava permanece na transação corrente, abrangendo a preparação do `TestCase`. `app/chamados/services/trava_do_colaborador.py:32-84`.
+4. `_travar_donos_da_celula` reaproveita os colaboradores já travados. O teste captura somente o SQL posterior à aquisição da fixture. `app/ponto/portas/celula.py:185-193`, `app/ponto/tests/test_o10d_permuta_reciproca.py:610-636,653-679,698-725`.
+
+Isso explica as quatro ocorrências de `['carta', 'celula']` em x_2.
+
+A cura deve fazer o selo observar a primeira aquisição numa transação independente da preparação. A reentrada também precisa continuar provada, inclusive no retorno `igual`. Os critérios de ordenação dos PKs e aquisição antes da escrita permanecem obrigatórios.
+
+### 1.3. `test_custo_do_E2_sem_falta_aberta_e_medido` — teste [nao verificado]
+
+Os três callbacks têm origens identificáveis.
+
+| Registro | Finalidade | Fonte |
+|---|---|---|
+| `_TravaDaEntrega` | Sentinela da trava de empresa | `app/folha/export.py:582-618` |
+| `_TravaDoColaborador` | Sentinela da trava do dono | `app/chamados/services/trava_do_colaborador.py:32-84` |
+| `_reavaliar_o_dia` | Rejunção e reavaliação de falta espúria | `app/ponto/portas/celula.py:773-790` |
+
+Os dois sentinelas executam `return None`. O teste conta os três registros indistintamente, embora seu contrato seja medir o trabalho do E2. `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:320-335`.
+
+A correção deve distinguir especificamente esses dois sentinelas e conservar a exigência de um callback funcional com teto de quatro consultas. O custo síncrono das novas aquisições e releituras existe. Seu valor medido está [nao verificado].
+
+### 1.4. `test_MORDE_a_assinatura_exige_o_motivo_e_a_trilha_o_guarda` — selo textual
+
+O teste procura literalmente `if apesar_da_lavra:`. A c13 substituiu essa construção pelo ternário equivalente dentro de `ler_insumos`. O argumento com default vazio e a gravação do motivo continuam presentes. [nao verificado]
+
+`app/ponto/tests/test_contract_competencia_lavrada.py:123-133`, `app/ponto/portas/celula.py:238,385-395,608-616`.
+
+D2 está correta. Trata-se de restaurar a forma exigida pelo selo, preservando integralmente a guarda específica do nascimento pós-demissão.
+
+### 1.5. `test_MORDE_a_data_representante_cai_DENTRO_da_competencia_dela` — teste [nao verificado]
+
+A releitura do vínculo cria outra instância Django do colaborador. O teste exige identidade de objeto com `assertIs`. A porta conserva a identidade do dono pelo PK. [nao verificado]
+
+`app/ponto/portas/celula.py:355-365,414-420`, `app/ponto/tests/test_r6_dinheiro_acompanha_cadastro.py:89-106`.
+
+D4 está correta. Comparar o PK e conservar todas as asserções sobre datas, quantidade e competência representada.
+
+### 1.6. `test_RED_c11_B1_a_grade_entrega_uma_coluna_por_ocorrencia_ao_cartorio` — teste [nao verificado]
+
+O `SimpleNamespace` da escala omite `colaborador_id`. A grade passou a usar esse atributo para associar o vínculo ao colaborador já carregado. O modelo real possui essa relação. [nao verificado]
+
+`app/ponto/tests/test_atela_pergunta_sem_par.py:237-244,273-280`, `app/escala/utils.py:1435-1444`, `app/escala/models.py:1007-1008`.
+
+D5 está correta. Completar o dublê com o PK correspondente e preservar as asserções por ocorrência.
+
+### 1.7. `test_RED_modal_sem_select_de_colaborador_por_pergunta` — teste [nao verificado]
+
+A fixture grava o ato de resposta sem projetar o texto e o instante na pergunta.
+
+- A fixture registra somente a linha do ato. `app/ponto/tests/test_o50_celula_apos_desligamento.py:1381-1385`, `app/chamados/tests/_ato_da_fixture.py:36-44`.
+- O escritor grava a projeção quando ela é fornecida. `app/chamados/models.py:5328-5335`.
+- O juiz exige texto e instante, conforme a L-130. `app/chamados/juizes.py:1745-1754`, `app/docs/LEIS.md:153`.
+- O template exibe a mensagem de espera diante desse estado. `app/templates/chamados/partials/modal_fio.html:220-225,356-357`.
+
+A causa de D6 está, portanto, identificada. A fixture deve registrar a resposta e sua projeção pelo escritor real, seguindo o exemplo de `app/chamados/services/disputa_emissao.py:1700-1740`. Devem permanecer as asserções de `20:00` e quantidade de consultas.
+
+## 2. Decisão do laço
+
+**DECIDIDO PELA LEI — LEI-AKITA 1, 6 e 9, PARADA 3(c), BACKLOG O50 — REDUZIR ESCOPO | contestavel.** `CLAUDE.md:11-28,175-179,212-221`, `app/docs/BACKLOG.md:1513`.
+
+### Fica na O50
+
+- O veto ao nascimento posterior ao desligamento efetivado e a exceção da batida própria, preservando o último dia. `app/ponto/portas/celula.py:140-175`.
+- A serialização do nascimento com o desligamento e, quando admitido o fato próprio, com a entrega. `app/ponto/portas/celula.py:416-441,1623-1630,1685-1699`.
+- O veto ao nascimento pela edição humana e sua propagação aos atos compostos. `app/ponto/portas/celula.py:891-917,1069-1078`.
+- As sete curas identificadas acima, pelo dever de curar regressões encontradas no caminho. `CLAUDE.md:19-24`.
+
+### Sai do escopo
+
+| Item | Destino |
+|---|---|
+| Serialização incondicional da edição humana com a entrega | O10-B-FILA, que já registra o TOCTOU da lavra. `app/docs/BACKLOG.md:2804` |
+| Ampliação do protocolo de travas da troca e da permuta além do necessário ao veto O50 | O10-D-PERMUTA-RECIPROCA, preservando seu contrato vigente. `app/docs/BACKLOG.md:2805` |
+| Aplicação do passivo de células existentes | Etapa posterior da própria O50, com DIFF e autorização própria. `app/docs/BACKLOG.md:1513` |
+
+### O que pesa contra reduzir
+
+A aquisição de empresa também protege a edição contra uma entrega concorrente e pode determinar quando o cartório julga dentro de atos aninhados. Retirá-la exige preservar os contratos desses caminhos. `app/folha/export.py:599-618`, `app/ponto/services/cartorio.py:2430-2456`.
+
+Também há progresso entre c11 e c13, de 46 para 10 vermelhos conforme x_1. Isso favorece aproveitar a construção existente. A reprodução independente desses placares está [nao verificado].
+
+O BACKLOG registra historicamente 2.546 células de trabalho posteriores à demissão em 108 colaboradores. Existe fundamento para conservar a cura estrutural. O impacto atual em colaboradores e minutos por competência, exigido pelo corte posterior do laço, está [nao verificado]. `app/docs/BACKLOG.md:1513`, `app/docs/CORTES.md:744,751`.
+
+A decisão técnica é reduzir. A abertura da próxima construção deve observar essa medição e a conferência previstas pela lei viva.
+
+## 3. As travas de empresa e dono são necessárias?
+
+**A trava do dono e sua releitura são necessárias. A trava da empresa, nesses três caminhos humanos, é dispensável para o contrato específico de nascimento da O50.** `app/ponto/portas/celula.py:157-175,874,1036-1058,1349-1352`.
+
+### `editar_dia`
+
+O caso `edicao=True` retorna `False` em `_pode_nascer_celula` antes de qualquer exigência de trava da entrega. Assim, o veto independe de E. `app/ponto/portas/celula.py:157-175,891-900`.
+
+C precisa permanecer. Sem ela, seria possível ler o colaborador ativo, consumar o desligamento em outra transação e criar a célula pela fotografia anterior. A porta de desligamento adquire C e relê o dono antes de efetivar. `app/colaboradores/services/desligamento.py:156-184,230-232`.
+
+### Troca
+
+A troca chama `editar_dia` para ambos os lados. Qualquer resultado diferente de `editada` ou `igual` provoca recusa dentro do atomic, desfazendo o outro lado. Portanto, herda integralmente o veto O50. `app/ponto/portas/celula.py:1030-1078,1101-1108`.
+
+As travas C, cartas e células continuam necessárias ao contrato da troca.
+
+### Permuta
+
+A permuta já relê ambos os colaboradores sob C e possui recusa explícita de desligado antes da primeira troca. `app/ponto/portas/celula.py:1200-1208,1349-1352,1394-1410`.
+
+O caminho antecipado de `igual` exige quatro células existentes e coincidentes com a trilha anterior, sem criar célula. `app/ponto/portas/celula.py:1368-1393`.
+
+**Conclusão:** pode-se retirar a aquisição incondicional de E dos três atos, mantendo C, a releitura do dono e as guardas existentes. A necessidade de E para o nascimento automático admitido por batida própria continua demonstrada pelo contrato do gerador. `app/ponto/portas/celula.py:150-175,1685-1699`.
+
+## 4. Competência exportada, regras externas e obras em voo
+
+| Correção | Efeito dentro do escopo |
+|---|---|
+| Ordem da leitura em `editar_dia` | Restaura a conferência da oferta vigente, mantendo a guarda da lavra. `app/ponto/portas/celula.py:875-917` |
+| Forma explícita da guarda da lavra | Preserva os mesmos predicados e a trilha do motivo. `app/ponto/portas/celula.py:385-395,608-616` |
+| Selo da ordem de travas | Corrige a observação da aquisição e da reentrada. `app/ponto/tests/test_o10d_permuta_reciproca.py:610-636` |
+| Medição do E2 | Corrige a contagem dos callbacks conservando o trabalho e seu teto. `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:320-335` |
+
+Essas correções delimitadas dispensam alteração das regras de competência exportada. A L-113 e sua emenda distinguem a competência guardada da exportada que admite recálculo pelas portas existentes. `app/docs/LEIS.md:160-161`.
+
+Na guarda do nascimento pós-demissão existe ainda uma distinção importante entre `_exp` e `exp_pos`. D2 precisa preservá-la, inclusive quando `apesar_da_lavra` tem motivo. `app/ponto/portas/celula.py:385-395,426-435`.
+
+**Há interseção com outra obra.** A O10-D possui a porta já pousada e a fatia da tela aberta. Sua alteração funcional deve respeitar o contrato próprio. O problema anterior da concorrência da lavra em `editar_dia` também possui destino registrado. `app/docs/BACKLOG.md:2804-2805`.
+
+O efeito monetário real das correções, o DIFF atual do previsto e a coincidência com arquivos de outras cópias em construção estão [nao verificado].
+
+## 5. Revisão do brief x_3
+
+| Decisão | Parecer |
+|---|---|
+| D1 | Correta. Acrescentar conferência do veto de nascimento imediatamente antes do `create`. `app/ponto/portas/celula.py:908-917` |
+| D2 | Correta. Preservar `exp_pos` e a trilha. `app/ponto/portas/celula.py:385-395,608-616` |
+| D3 — O10-D | Causa agora demonstrada. A captura começa após a aquisição da fixture. `app/ponto/tests/test_o10d_permuta_reciproca.py:41-54,610-636` |
+| D3 — E2 | Causa agora demonstrada. Dois sentinelas e um callback funcional. `app/folha/export.py:582-618`, `app/chamados/services/trava_do_colaborador.py:32-84`, `app/ponto/portas/celula.py:773-790` |
+| D4 | Correta. Comparar o dono pelo PK. `app/ponto/tests/test_r6_dinheiro_acompanha_cadastro.py:89-106` |
+| D5 | Correta. Completar o dublê. `app/ponto/tests/test_atela_pergunta_sem_par.py:237-244` |
+| D6 | Causa agora demonstrada. Falta projetar a resposta pela porta. `app/chamados/models.py:5328-5335` |
+| D7 | Ampla demais quanto à aquisição de E nos atos humanos. O veto destes caminhos acontece independentemente dela. `app/ponto/portas/celula.py:157-175` |
+
+O brief contempla os sete grupos. Precisa corrigir três pontos substantivos.
+
+- **A hipótese de D3 sobre uma escrita interromper a captura das travas está errada para E.** A aquisição da entrega usa `SELECT FOR NO KEY UPDATE`. `app/folha/export.py:599-618`.
+- **Falta provar explicitamente o veto humano concorrente sob C**, incluindo a troca e a permuta. O selo atual do nascimento cobre a edição e os dois escritores automáticos. `app/ponto/tests/test_o50_celula_apos_desligamento.py:1302-1343`.
+- **Sobra a proteção incondicional de E na edição, troca e permuta.** O contrato da O50 exige a proteção do nascimento, enquanto o aprofundamento da concorrência da lavra possui obra dona registrada. `app/ponto/portas/celula.py:150-175`, `app/docs/BACKLOG.md:2804-2805`.
+
+O próximo brief deve continuar exigindo RED, mutantes e conservação das asserções anteriores, conforme a LEI-AKITA. `CLAUDE.md:19-28`.
+
+O verde após essas curas, o impacto contemporâneo em produção e a correspondência Git da cópia com o hash informado estão [nao verificado]. [nao verificado]
+
+Nenhum arquivo foi criado, editado ou apagado.
 
 ## 20/12 06:31 · sessao f26fce53d0a0 · - · - · origem=Ronald (tmux)
 
@@ -2274,116 +2451,4 @@ O Histórico tem link na mesma aba, com formulário no painel e retorno à lista
 
 A execução dos testes e a identidade Git do HEAD estão [nao verificado]. A cópia não tem metadados `.git` acessíveis [nao verificado]. Nenhum arquivo foi criado, editado ou apagado. [nao verificado]
 
-## 20/12 05:55 · sessao e3542a148d0a · ORFAS-FILA-DO-VERIFICADOR · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suite | onde: app/core/views.py:728
-
-**ORFAS-FILA-DO-VERIFICADOR — s1**
-
-Cura e cinco testes entregues. `py_compile` concluído com rc 0. Suite e resultado dos mutantes pendentes de certificação pelo Code e opus. [nao verificado] [nao verificado]
-
-### Decisões implementadas
-
-- **D1.** Ações distintas da trilha com ordenação explícita. `app/core/views.py:728-730`
-- **D2.** Rótulos provenientes de `LogAuditoria.ACOES`, usando o próprio verbo quando desconhecido. `app/core/views.py:733-734`
-- **D3.** Inclusão da ação solicitada no GET quando ausente da trilha. `app/core/views.py:731-732`
-- **D4.** Preservados os filtros, a permissão, o limite de 500 e o contrato do template. `app/core/views.py:684-724`, `app/templates/core/log_auditoria.html:23-28`
-
-### RED-CERTO
-
-| Teste | Resultado esperado | Onde | [nao verificado]
-|---|---|---|
-| T1 | Base falha por ausência do verbo. M2 falha por duplicidade. | `app/core/tests/test_auditoria_seletor_de_acao.py:32` |
-| T2 | M4 falha por rótulo incorreto. | `app/core/tests/test_auditoria_seletor_de_acao.py:39` |
-| T3 | M1 falha por ausência da opção selecionada. | `app/core/tests/test_auditoria_seletor_de_acao.py:45` |
-| T4 | M3 falha por ausência da opção solicitada. | `app/core/tests/test_auditoria_seletor_de_acao.py:54` |
-| T5 | M5 falha por ausência do redirecionamento. | `app/core/tests/test_auditoria_seletor_de_acao.py:61` |
-
-Resultados de execução [nao verificado]. Os testes utilizam GET real, permissão RBAC e registros gravados por `evento`. A diferença temporal é garantida na preparação das linhas. `app/core/tests/test_auditoria_seletor_de_acao.py:12-30`
-
-### Comando dos testes [nao verificado]
-
-A executar pelo Code, a partir de `app/`, no ambiente de testes previsto em `bin/suite.sh:895-896`.
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 manage.py test core.tests.test_auditoria_seletor_de_acao --settings=config.settings.ci --noinput --parallel 1
-```
-
-### Mutantes
-
-Os cinco patches passaram em `git apply --check --recount --unidiff-zero`. A morte dos mutantes permanece [nao verificado]. Aplicar individualmente a partir da raiz da cópia curada.
-
-**M1 — Voltar às opções fixas de ACOES.** Deve derrubar T1 e T3.
-
-```diff
-diff --git a/app/core/views.py b/app/core/views.py
---- a/app/core/views.py
-+++ b/app/core/views.py
-@@ -728,7 +727,0 @@
--    acoes_distintas = list(
--        LogAuditoria.objects.values_list('acao', flat=True).distinct().order_by('acao')
--    )
--    if acao and acao not in acoes_distintas:
--        acoes_distintas.append(acao)
--    rotulos_acoes = dict(LogAuditoria.ACOES)
--    acoes = [(codigo, rotulos_acoes.get(codigo, codigo)) for codigo in acoes_distintas]
-@@ -741 +734 @@
--        'acoes': acoes,
-+        'acoes': LogAuditoria.ACOES,
-```
-
-**M2 — Remover a ordenação explícita.** Deve derrubar a unicidade de T1, pois `Meta.ordering` inclui `criado_em`. `app/core/models.py:312`
-
-```diff
-diff --git a/app/core/views.py b/app/core/views.py
---- a/app/core/views.py
-+++ b/app/core/views.py
-@@ -729 +729 @@
--        LogAuditoria.objects.values_list('acao', flat=True).distinct().order_by('acao')
-+        LogAuditoria.objects.values_list('acao', flat=True).distinct()
-```
-
-**M3 — Remover a inclusão da ação pedida no GET.** Deve derrubar T4.
-
-```diff
-diff --git a/app/core/views.py b/app/core/views.py
---- a/app/core/views.py
-+++ b/app/core/views.py
-@@ -731,2 +730,0 @@
--    if acao and acao not in acoes_distintas:
--        acoes_distintas.append(acao)
-```
-
-**M4 — Usar sempre o verbo como rótulo.** Deve derrubar T2.
-
-```diff
-diff --git a/app/core/views.py b/app/core/views.py
---- a/app/core/views.py
-+++ b/app/core/views.py
-@@ -733,2 +733 @@
--    rotulos_acoes = dict(LogAuditoria.ACOES)
--    acoes = [(codigo, rotulos_acoes.get(codigo, codigo)) for codigo in acoes_distintas]
-+    acoes = [(codigo, codigo) for codigo in acoes_distintas]
-```
-
-**M5 — Remover a guarda de permissão.** Mutante adicional para conferir a mordida de T5.
-
-```diff
-diff --git a/app/core/views.py b/app/core/views.py
---- a/app/core/views.py
-+++ b/app/core/views.py
-@@ -684,2 +683,0 @@
--    if not tem_acao(request.user, 'ver_saude_sistema'):  # J3 classe-2 20/07
--        return redirect('core:dashboard')
-```
-
-### Entrega
-
-`git status` apresentou somente os dois arquivos autorizados, sem artefatos de compilação.
-
-- [app/core/views.py](app/core/views.py:728)
-- [app/core/tests/test_auditoria_seletor_de_acao.py](app/core/tests/test_auditoria_seletor_de_acao.py:11)
-
-LEI-AKITA: origem=app/core/views.py:682, testemunha=LogAuditoria.acao (app/core/models.py:296), RED=app/core/tests/test_auditoria_seletor_de_acao.py:32, quem-mais-le=app/templates/core/log_auditoria.html:25, juizes novos=0, padrao=Single Source of Truth.
-
-_5480 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
