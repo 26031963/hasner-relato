@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:48** · publicado em **20/12/2026 02:48** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:50** · publicado em **20/12/2026 02:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:50 · sessao 4cdff47837c1 · RAIZ-DA-DISPUTA-REAGE-A-REGEN · leitura · origem=Code
+
+RESUMO: achado | proximo: medir primeiro | onde: app/chamados/juizes.py:1652
+
+## 1. JÁ FAZ? Parcialmente.
+
+- `regenerar_celulas_vinculo` preserva o DNA anterior, grava o novo e marca as cobranças órfãs. Em seguida, `_o_chao_do_dia_mudou` chama `julgar_celula`. (`app/ponto/portas/celula.py:349`, `:373`, `:547`)
+- O cartório relavra a ata, emite `EventoCelula` e chama `perguntar_pela_celula`. O consumidor do evento roda a cada minuto. (`app/ponto/services/cartorio.py:2192`, `:1171`, `app/ponto/portas/celula.py:1557`, `app/config/crons.py:429`)
+- `retratar_perguntas_absolvidas_por_celula` encerra perguntas quando a célula absolve o dia inteiro, mediante consulta ao juiz `pergunta_viva`. (`app/chamados/reconciliador.py:680`, `:798`, `:849`)
+
+**O caso que escapa:** desaparece o marco de intervalo, mas a célula continua acusando por outro motivo.
+
+`fato_do_marco_no_espelho` devolve `None` quando o marco desaparece. O C6 mantém a pergunta viva diante de um veredito acusador. O seletor de perguntas absolvíveis exclui justamente essas células. (`app/chamados/juizes.py:1060`, `:1652`, `app/chamados/reconciliador.py:817`)
+
+O cartório já tenta encerrar chamados cujos marcos desapareceram, mediante `marcos_inexistentes`. Entretanto, exige que todos os marcos cobrados tenham desaparecido. A atualização de `marcos_faltantes` também conserva as perguntas individualmente. (`app/ponto/services/lastro.py:100`, `app/ponto/services/cartorio.py:1879`, `app/ponto/management/commands/detectar_ausencias.py:548`)
+
+O encerramento do chamado consulta novamente o C6 e pode recusar o fechamento enquanto houver pergunta viva. O resolver S128 também preserva essa pergunta. (`app/chamados/models.py:462`, `app/chamados/services/disputa_emissao.py:2331`)
+
+## 2. QUANTO AFETA?
+
+**História:** 66 abertas em 03/12, incluindo os chamados 41733 e 42642. A quantidade atual é **[nao verificado]**. (`app/docs/BACKLOG.md:2912`)
+
+Sonda proposta, exclusivamente de leitura:
+
+- **Model:** `PerguntaDisputa`. Filtrar `motivo` em `intervalo_saida` e `intervalo_volta`, `conversa=False`, `data_evento` preenchida até hoje. Consultar cada linha pelo juiz real `chamados.juizes.pergunta_viva`, com instante comum. (`app/chamados/models.py:3010`, `app/chamados/juizes.py:936`)
+- **Prova da regeneração:** cruzar a célula do colaborador-dia, `dna_anterior`, DNA atual, `regenerada_em` e a ata posterior. Conferir o nascimento anterior à regeneração pela trilha `LogAuditoria`, ação `pergunta_emitida`, objeto `PerguntaDisputa`. (`app/ponto/portas/celula.py:349`, `app/chamados/models.py:3690`, `app/core/models.py:285`)
+- **Prova do fundamento perdido:** consultar `CelulaDia.marcos_presentes`, `motivos_pela_ata` e `fato_do_marco_no_espelho`. Separar ausência comprovada do marco de falta de ata ou testemunha insuficiente. (`app/escala/models.py:1830`, `app/chamados/services/fabrica_da_celula.py:52`, `app/chamados/juizes.py:1004`)
+- **Competência:** chamar `competencia_do_dia_entregue`, que compõe `janela_atual` e `competencia_entregue`. Contar perguntas, colaboradores distintos e pares distintos colaborador-dia por empresa e competência. (`app/chamados/services/vigia_fio.py:839`)
+
+| Competência | Colabs | Dias | Perguntas vivas indevidas |
+|---|---|---|---|
+| Aberta | [nao verificado] | [nao verificado] | [nao verificado] |
+| Exportada | [nao verificado] | [nao verificado] | [nao verificado] |
+
+Dinheiro exportado errado e minutos afetados: **[nao verificado]**.
+
+## 3. CABE NA ORIGEM?
+
+A cura proposta é no escritor da consequência da lavra. O cadastro corrigido já produz o novo DNA. Falta reavaliar individualmente a pergunta que perdeu seu fundamento. (`app/ponto/portas/celula.py:349`, `app/chamados/reconciliador.py:798`)
+
+Reaproveitar o consumidor de `EventoCelula`, o C6 e a porta existente `DisputaSupervisao.remover_motivo`, que já admite retratação por pergunta, com trilha e preservação da conversa. (`app/chamados/reconciliador.py:1772`, `app/chamados/models.py:2441`)
+
+A validação cadastral ou o aviso podem encaminhar o passivo ao DP, conforme a medida. (`CLAUDE.md:233`)
+
+## 4. Obras em voo
+
+- **INTERVALO-PRE-ASSINALADO-CONTRATO** — toca `chamados/juizes.py`. (`app/docs/RELATO.md:1686`)
+- **ABONO-LE-O-CATALOGO** — toca `ponto/services/cartorio.py`, em construção a9. (`app/docs/RELATO.md:1163`, `:1749`)
+- **DIA-DA-BATIDA-JUIZ-UNICO** — tem fatia de `disputa_emissao` pendente. (`app/docs/RELATO.md:1897`)
+
+A espera original pela ACORDA fatia 2 perdeu fundamento pelo seu encerramento registrado. (`app/docs/BACKLOG.md:2409`)
+
+## 5. Decisão proposta
+
+**MEDIR PRIMEIRO.** A lacuna existe no código. O alcance atual ainda precisa ser demonstrado. Abaixo de 10 colaboradores e sem dinheiro exportado errado, lista ao DP. Caso contrário, fatia da RAIZ-DA-DISPUTA, pelo rito da obra dona e após conferir as dependências das obras em voo. (`CLAUDE.md:233`, `app/docs/BACKLOG.md:2147`, `app/docs/CORTES.md:744`, `:855`)
+
+Leis e cortes aplicados: [nao verificado]
+
+- L-001, L-003 e L-007 — origem, medida pelo juiz real e escritor único. (`app/docs/LEIS.md:59`, `:61`, `:65`)
+- L-020 e L-061 — soberania da célula e consumo da ata. (`app/docs/LEIS.md:71`, `:97`)
+- L-033 — furo legítimo de intervalo pode permanecer perguntado sem reter folha. (`app/docs/LEIS.md:83`)
+- L-113 — respeito à guarda, à trilha e ao histórico exportado. (`app/docs/LEIS.md:160`, `:161`)
+- ENTRADA-E-LACO-POR-CLASSE-1912-1600 — incorporar à obra dona quando houver dependência de juiz em unificação. (`app/docs/CORTES.md:855`)
 
 ## 20/12 02:48 · sessao 23646e20c907 · SOBRAS-O169-E4C-F5 · leitura · origem=Code
 
@@ -1448,15 +1512,4 @@ A cura mais restritiva da PARADA 5 pressupõe bug provado. A escolha de congelar
 
 - **Reduzir o escopo**, mantendo a fatia fd1 estacionada até resolver a fronteira e permitindo seguir as fatias independentes, observados seus portões. Lei escrita que responda autoriza decisão contestável, enquanto lacuna real exige pergunta com números, candidatas, duas opções e custos. `CLAUDE.md:193-203,212-228`. A cura mais restritiva por decisão técnica pressupõe bug provado. `.claude/skills/paradas-e-avais/SKILL.md:40-46`.
 
-## 20/12 01:53 · sessao 00fc5105f077 · - · - · origem=Ronald (tmux)
-
-**A prova de código confirma a alteração de quais linhas podem ser escritas ou excluídas, dentro de janelas já alcançadas antes do diff.**
-
-- O cron inclui sempre a corrente e inclui a anterior enquanto não trancada. A porta utiliza `update_or_create`, renova `avaliada_em` e exclui os dias ausentes do resultado. O pós-vínculo também chama essa porta, inclusive para hoje. `app/escala/services/furos_diarios.py:67-108`, `app/ponto/portas/celula.py:1877-1905`, `app/colaboradores/services/pos_vinculo.py:86-95`.
-- Entrega e tranca são predicados independentes. `app/folha/export.py:668-705`, `app/ponto/services/fechamento.py:1844-1851`.
-- Em 21/12/2026, para corte 21, a competência 21/11–20/12 vira anterior. Seu estado futuro de entrega/tranca permanece [nao verificado]. `app/ponto/janelas.py:22-45,72-84`.
-- FuroDiario é agregado de acompanhamento. O cálculo financeiro recebe célula e batidas, o TXT recebe fechamento e classificação. `app/escala/models.py:2040-2053`, `app/ponto/services/fechamento.py:961-993`, `app/folha/views.py:203-210`, `app/folha/export.py:824-855,1096-1101`, `app/config/crons.py:1743-1751`.
-- Há consequências operacionais possíveis no ranking, pendências, auditoria e abertura/fechamento de pautas de deslogados. `app/escala/services/furos_diarios.py:122-177,246-314`, `app/relatorios/views_pend.py:23-31`, `app/chamados/management/commands/auditar_invariantes_chamados.py:1410-1430`, `app/ponto/services/deslogados.py:92-186`, `app/ponto/services/pautas_dos_deslogados.py:59-89`. Consequências efetivas em produção [nao verificado].
-- Os novos testes exercitam competência corrente. O teste anterior de seleção por tranca usa universo vazio. A preservação do estoque diante de TXT vigente permanece [nao verificado]. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:25-41,91-119`, `app/escala/tests/test_apurar_janela_anterior.py:12-26`.
-
-_5365 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5366 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
