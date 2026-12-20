@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:34** · publicado em **20/12/2026 15:34** (UTC-3)
+> Ultima resposta processada: **20/12/2026 15:43** · publicado em **20/12/2026 15:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 15:43 · sessao 617d39dbecf6 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
+
+RESUMO: verde | proximo: encerrar sonda | onde: sonda.py [nao verificado]
+
+Fonte de todos os valores abaixo — JSON fornecido de `sonda.py`. Referência arquivo:linha [nao verificado].
+
+| competencia | estado | classe | colabs | dias |
+|---|---|---|---:|---:|
+| 10 | entregue | dois_vinculos | 10 | 83 |
+| 10 | entregue | dois_vinculos_sem_geradora | 0 | 0 |
+| 10 | entregue | continuo_e_partido | 0 | 0 |
+| 10 | entregue | misto_sem_geradora | 0 | 0 |
+| 10 | entregue | misto_sem_geradora_com_batida | 0 | 0 |
+| 11 | aberta | dois_vinculos | 2 | 54 |
+| 11 | aberta | dois_vinculos_sem_geradora | 0 | 0 |
+| 11 | aberta | continuo_e_partido | 0 | 0 |
+| 11 | aberta | misto_sem_geradora | 0 | 0 |
+| 11 | aberta | misto_sem_geradora_com_batida | 0 | 0 |
+| 12 | aberta | dois_vinculos | 3 | 41 |
+| 12 | aberta | dois_vinculos_sem_geradora | 0 | 0 |
+| 12 | aberta | continuo_e_partido | 0 | 0 |
+| 12 | aberta | misto_sem_geradora | 0 | 0 |
+| 12 | aberta | misto_sem_geradora_com_batida | 0 | 0 |
+
+```json
+{
+  "completo": true,
+  "colabs_lidos": 718,
+  "tipos_lidos": 271,
+  "tipos_partidos": 0,
+  "erros": {}
+}
+```
+
+**Não.** Pelo JSON fornecido, existem zero dias com dois vínculos e sem geradora na célula.
+
+## 20/12 15:43 · sessao 6fb2f72d7ba4 · - · - · origem=Ronald (tmux)
+
+**Achado ORDEM-GLOBAL-CONTADORPAUTA:** existe inversão na ordem das classes Pauta e ContadorPauta.
+
+- Escrita comum e alterações de estado seguram Pauta antes de atualizar ContadorPauta (`app/pautas/services.py:203-211,238-241,270-274,295-299,317-320,392-395`).
+- O fechamento com recusas executa o ato de Chamado primeiro, adquire ContadorPauta DP, adquire as travas advisory das âncoras ordenadas e insere Pauta (`app/chamados/services/fecho_runtime.py:164-171,181-188,130-141,92`).
+- O fechamento insere uma Pauta nova. A colisão sobre a mesma linha de Pauta necessária para comprovar um ciclo permanece [nao verificado].
+- `lavrar` calcula os totais antes de adquirir a trava pelo UPDATE. Uma contagem pode ficar desatualizada enquanto espera uma atualização concorrente (`app/pautas/services.py:386-395`).
+- A emissão de cadastro da fábrica adquire Colaborador antes de Pauta e ContadorPauta. Relê a existência de Pauta, mas usa nome e dia recebidos previamente (`app/chamados/services/fabrica_da_celula.py:382-396`).
+
+A tabela detalhada, chamadores identificados, guardas, janelas efetivamente lidas e limitações foram enviados ao agente principal para consolidação. A ocorrência em produção permanece [nao verificado].
 
 ## 20/12 15:34 · sessao 32949e2c2b12 · INTERVALO-PRE-ASSINALADO-CONTRATO · sonda · origem=Code
 
@@ -1139,30 +1187,4 @@ Encaminhei ao agente principal a classificação individual dos 77 laudos, os 19
 - A regularização externa possui operações independentes sem trava do Colaborador para editar itens, enviar, recusar e confirmar inicialmente. Sua materialização adquire Colaborador, Disputa, Chamado e Pergunta antes de escrever batidas e concluir o lote. `app/chamados/services/regularizacao_ext.py:104-209,265-278,334-368`.
 - Comandos agendados e manuais, respectivos caminhos de escrita, arquivos examinados e limites da leitura foram enviados ao agente principal. Nenhuma escrita foi executada. A concorrência efetivamente ocorrida em produção permanece [nao verificado].
 
-## 20/12 15:21 · sessao 545eb4c4f214 · - · - · origem=Ronald (tmux)
-
-Entreguei ao agente principal as portas de cadastro, vínculo, comandos e serviços públicos com respectivas referências.
-
-As inversões confirmadas incluem:
-
-- **Vínculo → Empresa → Colaborador**, na regeneração quando existe cobrança viva, contra **Colaborador → Vínculo** no desligamento. `vinculo.py:313,358`, `ponto/portas/celula.py:267-280`, `desligamento.py:158,232`.
-- **Vínculo → CelulaDia → Colaborador**, na recusa do aceite de escala. `chamados/services/acoes_chamado.py:142-155`, `vinculo.py:1056-1062`.
-- **Colaborador → Empresa**, no comando `normalizar_identificadores.py:106-112`, contra **Empresa → Colaborador**, em `ponto/portas/celula.py:277-279`.
-- **Posto → Colaborador → Disputa → Chamado → Pergunta**, pela revalidação disparada após salvar posto em transação. `estrutura.py:66-78`, `signals.py:71-82`, `chamados/models.py:2516-2525`.
-
-A coexistência efetiva dessas transações em produção, a distribuição dos bloqueios e os prejuízos financeiros são [nao verificado]. A leitura não alterou arquivos.
-
-## 20/12 15:21 · sessao 6aacef5b482a · - · - · origem=Ronald (tmux)
-
-Escopo de `app/escala/` entregue ao agente principal, incluindo os escritores de folgas, templates, vínculos automáticos, réguas, propostas e feriados, com as referências das travas transitivas.
-
-Inversões estruturais verificadas:
-
-- Plano de Folgas adquire Empresa → Colaborador → Vínculo, enquanto a materialização da foto pode adquirir Vínculo → Empresa → Colaborador quando há cobrança viva. `app/escala/views_plano_folgas.py:119-124`, `app/escala/folgas.py:173-176`, `app/ponto/portas/celula.py:267-279`.
-- A regeneração futura adquire CelulaDia antes de eventual trava de Colaborador pela renovação do contexto de chamado órfão. A edição humana adquire Colaborador antes de CelulaDia. `app/ponto/services/cadastro_futuro.py:30-33`, `app/ponto/management/commands/gerar_celulas.py:252-264`, `app/chamados/services/contexto.py:101-104`, `app/chamados/models.py:529-541`, `app/ponto/portas/celula.py:727-737`. A existência de cobrança futura que satisfaça esse caminho em produção é [nao verificado].
-
-A simultaneidade efetiva, incidência de bloqueios por porta e consequências financeiras em produção são [nao verificado].
-
-Nenhuma escrita realizada. Inventário das janelas lidas e arquivos pendentes enviado ao agente principal.
-
-_5729 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5731 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
