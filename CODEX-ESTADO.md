@@ -1,7 +1,381 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 22:10** · publicado em **19/12/2026 22:11** (UTC-3)
+> Ultima resposta processada: **19/12/2026 22:19** · publicado em **19/12/2026 22:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 22:19 · sessao 9040ff334338 · FOLGA-TRABALHADA-RESOLVE · construtor · origem=Code
+
+RESUMO: achado 5 | proximo: Code certificar suite, RED e mutantes | onde: app/ponto/services/veredito_celula.py:349
+
+## Cura entregue
+
+| Decisão | Alteração | Testemunha |
+|---|---|---|
+| D1 | C20 e K6 consultam também as datas civis das batidas. | `app/ponto/services/veredito_celula.py:373` |
+| D2 | Empresa travada antes do Colaborador, com recusa se a empresa relida mudou. | `app/ponto/services/veredito_celula.py:421` |
+| D3 | Igualdade integral dos mapas de PKs e dias antes e depois dos flips. | `app/ponto/services/veredito_celula.py:398` |
+| D4 | Promessa baseada na grade já carregada e na célula soberana. | `app/colaboradores/services/calendario.py:795` |
+| D5 | Vínculo vigente exigido pelo carregador do juiz existente antes dos flips. | `app/ponto/services/veredito_celula.py:384` |
+
+**D2 — censo.** A chamada de produção que recebe `trabalhou` está na view, que busca o colaborador antes de chamar o serviço por dia. `declarar_dia` chama exclusivamente `faltou`. `app/ponto/views.py:3514`, `:3519`, `:3565`, `app/ponto/services/declarar_dia.py:215`.
+
+**D3 — desenho do contraexemplo.** O teste usa D 19h S, D 20h S de intervalo manual e D+1 01h S. Exige que o pareador real demonstre a absorção da terceira PK e que a recusa desfaça o ato. `app/ponto/tests/test_folga_trabalhada_resolve.py:370`. Comportamento em execução [nao verificado].
+
+**D4 — resposta da grade.** O feriado sem trabalho recebe `tipo_dia='folga'`. O construtor pula a jornada quando `eh_dia_trabalho` devolve `False` e monta a linha como folga. `app/escala/utils.py:1753`, `:1944`.
+
+**LEI-AKITA.** Reutilizados C20, K6, F6, `vinculo_do_dia`, `dia_das_batidas` e `flip_tipo`. Juízes novos = 0. `app/ponto/services/veredito_celula.py:351`, `:373`, `:384`, `:389`, `:397`.
+
+**Ajuste adicional.** Acrescentei o dublê de `travar_entrega` à matriz existente que executa a porta em memória. `app/ponto/tests/test_resolver_passa_na_frente.py:191`.
+
+## Prova
+
+- Sintaxe dos quatro arquivos conferida pelo `py_compile`, com a gravação de bytecode suprimida.
+- `git diff --check` aprovado.
+- M1–M5 conferidos individualmente com `git apply --check --recount --unidiff-zero`.
+- Suíte, resultado do RED e morte efetiva dos mutantes [nao verificado]. [nao verificado]
+
+## RED e mutantes
+
+### M1 — competência civil
+
+Reduz os dias envolvidos ao dia do turno. Devem cair os testes de competência civil entregue e trancada. `app/ponto/tests/test_folga_trabalhada_resolve.py:262`, `:272`.
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -373 +373 @@
+-    dias_envolvidos = sorted({data} | {timezone.localtime(b.timestamp).date() for b in batidas})
++    dias_envolvidos = [data]
+```
+
+### M2 — trava da entrega e releitura da empresa
+
+Retira a aquisição da trava e a recusa pela mudança da empresa. Devem cair os dois testes de D2. `app/ponto/tests/test_folga_trabalhada_resolve.py:281`, `:299`.
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -421,4 +420,0 @@
+-        empresa_id = colaborador.empresa_id
+-        if veredito == 'trabalhou' and empresa_id is not None:
+-            from folha.export import travar_entrega
+-            travar_entrega(empresa_id)
+@@ -430,3 +425,0 @@
+-        if veredito == 'trabalhou' and colaborador.empresa_id != empresa_id:
+-            return {'ok': False, 'veredito': veredito, 'acoes': [],
+-                    'erros': ['A empresa do colaborador mudou. Tente novamente.']}
+```
+
+### M3 — conjunto de batidas
+
+Restaura a conferência restrita às PKs originais. Deve cair `test_flip_que_absorve_batida_do_vizinho_desfaz_tudo`. `app/ponto/tests/test_folga_trabalhada_resolve.py:370`.
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -398 +398 @@
+-    if dias_depois != dias:
++    if any(dias_depois.get(b.pk) != data for b in batidas):
+```
+
+### M4 — promessa do feriado
+
+Restaura a promessa baseada em status e faixa de precedência. Deve cair `test_feriado_promete_folga_so_quando_a_grade_do_clique_diz_folga`. `app/ponto/tests/test_folga_trabalhada_resolve.py:482`.
+
+```diff
+diff --git a/app/colaboradores/services/calendario.py b/app/colaboradores/services/calendario.py
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -795,4 +795,2 @@
+-        # A promessa segue o tipo da grade e a célula soberana, inclusive feriado editado.
+-        celula = _cels_mes.get((colaborador.pk, data))
+-        folga_com_batidas = bool(batidas_dia and tipos_dia_grade.get(data) == 'folga'
+-                                 and getattr(celula, 'trabalha', None) is not True)
++        folga_com_batidas = bool(batidas_dia and
++                                 (status == 'folga_trabalhada' or _fd.get('faixa') in ('folga', 'feriado')))
+```
+
+### M5 — vínculo encerrado
+
+Retira a consulta ao juiz de vínculo e sua recusa. Deve cair `test_folga_de_celula_antiga_sem_vinculo_recusa_antes_do_flip`. `app/ponto/tests/test_folga_trabalhada_resolve.py:393`.
+
+```diff
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -352 +351,0 @@
+-    from escala.alimentacao import vinculos_do_dia_carregado
+@@ -384,2 +382,0 @@
+-    if vinculos_do_dia_carregado([colaborador.pk], data)[colaborador.pk] is None:
+-        return False, ['Dia sem vinculo de escala. Corrija o cadastro antes de resolver.']
+```
+
+## Diff entregue
+
+```diff
+diff --git a/app/colaboradores/services/calendario.py b/app/colaboradores/services/calendario.py
+index f51314d10..f0f67ef15 100644
+--- a/app/colaboradores/services/calendario.py
++++ b/app/colaboradores/services/calendario.py
+@@ -443,12 +443,17 @@ def contexto_calendario(colaborador, GET, *, datas_em_aberto=None, agora=None, c
+         for data, turnos in turnos_por_dia.items() if data_ini <= data <= data_fim
+     }
+     atas = {data: celula.ata for (_, data), celula in _cels_mes.items()}
++    tipos_dia_grade = {}
++
+     def obter_grade_viva():
+         from escala.utils import grade_espelho_janela
+ 
+         batidas = sorted({batida.pk: batida for turno in turnos_calendario
+                          for batida in turno.batidas}.values(), key=lambda batida: batida.timestamp)
+-        return grade_espelho_janela(colaborador, batidas, data_ini, data_fim, agora=agora, carga=_carga)
++        grade = grade_espelho_janela(colaborador, batidas, data_ini, data_fim, agora=agora, carga=_carga)
++        tipos_dia_grade.update((data_fim - datetime.timedelta(days=i), dia.get('tipo_dia'))
++                               for i, dia in enumerate(grade.get('dias') or []))
++        return grade
+ 
+     sobras_por_data = sobras_das_linhas(atas, batidas_por_data, data_fim, obter_grade_viva)
+ 
+@@ -484,6 +489,8 @@ def contexto_calendario(colaborador, GET, *, datas_em_aberto=None, agora=None, c
+             _data = _d.get('data')
+             if _data is None:
+                 continue
++            # A grade viva, quando lida para as sobras, já respondeu nesta passada.
++            tipos_dia_grade.setdefault(_data, _d.get('tipo_dia'))
+             if _d.get('celula_id') is not None:
+                 ata_min_map[_data] = int(_d.get('minutos_realizados') or 0)
+             # O QUE FALTA, PARA A PALAVRA DIZER (O130). O calendario e o 5o leitor da palavra do dia
+@@ -785,8 +792,10 @@ def contexto_calendario(colaborador, GET, *, datas_em_aberto=None, agora=None, c
+         # O STATUS E O ROTULO DO DIA SAO DO D4 (E4-CALENDARIO-L1): esta rota nao tem regra de dia.
+         _st = _status_d4[(colaborador.pk, data)]
+         status = _st['status']
+-        folga_com_batidas = bool(batidas_dia and
+-                                 (status == 'folga_trabalhada' or _fd.get('faixa') in ('folga', 'feriado')))
++        # A promessa segue o tipo da grade e a célula soberana, inclusive feriado editado.
++        celula = _cels_mes.get((colaborador.pk, data))
++        folga_com_batidas = bool(batidas_dia and tipos_dia_grade.get(data) == 'folga'
++                                 and getattr(celula, 'trabalha', None) is not True)
+         batidas_pares_fora_da_ordem = bool(
+             folga_com_batidas and len(batidas_dia) % 2 == 0
+             and tipos_fora_da_ordem(sorted(batidas_dia, key=lambda b: (b.timestamp, b.pk))))
+diff --git a/app/ponto/services/veredito_celula.py b/app/ponto/services/veredito_celula.py
+index 664fe4d76..443547b8d 100644
+--- a/app/ponto/services/veredito_celula.py
++++ b/app/ponto/services/veredito_celula.py
+@@ -349,13 +349,15 @@ def resolver_horario(colaborador, data, acao, alvo, request):
+ def _resolver_folga_trabalhada(colaborador, data, autor, request):
+     """Sob a trava do colaborador e o atomic do veredito: (ok, ações ou erros)."""
+     from chamados.juizes import dia_da_pergunta_trancado
++    from escala.alimentacao import vinculos_do_dia_carregado
+     from folha.export import competencia_entregue
+     from ponto.janelas import competencia_fechada, janela_atual
+     from ponto.nucleo import recompute_turnos
+     from ponto.services.flip_batida import flip_tipo, tipos_fora_da_ordem
+     from ponto.turnos import batidas_apuraveis, dia_das_batidas
+ 
+-    dias = dia_das_batidas(colaborador, data, data)
++    um_dia = datetime.timedelta(days=1)
++    dias = dia_das_batidas(colaborador, data - um_dia, data + um_dia)
+     ids = [pk for pk, dia in dias.items() if dia == data]
+     batidas = list(batidas_apuraveis(colaborador).filter(pk__in=ids).order_by('timestamp', 'pk'))
+     if not batidas:
+@@ -368,16 +370,19 @@ def _resolver_folga_trabalhada(colaborador, data, autor, request):
+             return False, ['Batida das %s intocável. Corrija o dia antes de resolver.' %
+                            timezone.localtime(b.timestamp).strftime('%d/%m %H:%M')]
+ 
+-    if dia_da_pergunta_trancado(colaborador=colaborador, dia=data):
++    dias_envolvidos = sorted({data} | {timezone.localtime(b.timestamp).date() for b in batidas})
++    if any(dia_da_pergunta_trancado(colaborador=colaborador, dia=dia) for dia in dias_envolvidos):
+         return False, ['Competência trancada.']
+     if colaborador.empresa_id is not None:
+-        _, fim = janela_atual(data, colaborador.empresa)
+-        if competencia_entregue(colaborador.empresa_id, fim.month, fim.year):
++        competencias = {janela_atual(dia, colaborador.empresa)[1] for dia in dias_envolvidos}
++        if any(competencia_entregue(colaborador.empresa_id, fim.month, fim.year) for fim in sorted(competencias)):
+             return False, ['Competência do dia do turno entregue.']
+     for b in batidas:
+         msg = competencia_fechada(colaborador, b.timestamp, data_turno=data)
+         if msg:
+             return False, [msg]
++    if vinculos_do_dia_carregado([colaborador.pk], data)[colaborador.pk] is None:
++        return False, ['Dia sem vinculo de escala. Corrija o cadastro antes de resolver.']
+ 
+     acoes = []
+     for b in inversoes:
+@@ -387,11 +392,10 @@ def _resolver_folga_trabalhada(colaborador, data, autor, request):
+         if not ok:
+             return False, [msg]
+         acoes.append(msg)
+-    um_dia = datetime.timedelta(days=1)
+     recompute_turnos(colaborador, data - um_dia, data + um_dia)
+     # Consulta avulsa, com histórico relido do banco após todos os flips.
+-    dias_depois = dia_das_batidas(colaborador, data, data)
+-    if any(dias_depois.get(b.pk) != data for b in batidas):
++    dias_depois = dia_das_batidas(colaborador, data - um_dia, data + um_dia)
++    if dias_depois != dias:
+         return False, ['O ajuste desloca uma batida para outro dia do turno. Corrija a batida antes de resolver.']
+     return True, acoes
+ 
+@@ -414,11 +418,18 @@ def veredito_celula(*, colaborador, data, veredito, autor, tipo_ausencia=None, r
+     acoes, erros = [], []
+     with transaction.atomic():
+         from chamados.models import PerguntaDisputa as _PD_ordem
+-        _PD_ordem.trava_do_colaborador(colaborador.pk)  # FIO-E0-V4-E1 v5: ordem global, o colaborador primeiro
++        empresa_id = colaborador.empresa_id
++        if veredito == 'trabalhou' and empresa_id is not None:
++            from folha.export import travar_entrega
++            travar_entrega(empresa_id)
++        _PD_ordem.trava_do_colaborador(colaborador.pk)
+         # Uma resposta pode ter sido gravada enquanto o Resolver esperava a trava.
+         _agora_do_ato = timezone.now()
+         abertas_antes, trilha = set(), ''
+         empresa_relida_na_instancia(colaborador, 'veredito_celula')
++        if veredito == 'trabalhou' and colaborador.empresa_id != empresa_id:
++            return {'ok': False, 'veredito': veredito, 'acoes': [],
++                    'erros': ['A empresa do colaborador mudou. Tente novamente.']}
+         if motivo is not None:
+             if dia_da_pergunta_trancado(colaborador=colaborador, dia=data):
+                 return {'ok': False, 'veredito': veredito, 'acoes': [], 'erros': ['competência trancada']}
+diff --git a/app/ponto/tests/test_folga_trabalhada_resolve.py b/app/ponto/tests/test_folga_trabalhada_resolve.py
+index 1c7f4dbc0..d8845321a 100644
+--- a/app/ponto/tests/test_folga_trabalhada_resolve.py
++++ b/app/ponto/tests/test_folga_trabalhada_resolve.py
+@@ -4,6 +4,7 @@ import json
+ from unittest import mock
+ 
+ from django.contrib.auth.models import User
++from django.db import connection
+ from django.template.loader import render_to_string
+ from django.test import SimpleTestCase, TestCase
+ from django.urls import reverse
+@@ -13,7 +14,7 @@ from freezegun import freeze_time
+ from chamados.models import ChamadoColaborador, DisputaSupervisao, PerguntaDisputa
+ from colaboradores.models import Colaborador, Empresa, Posto, Praca
+ from colaboradores.services.calendario import contexto_calendario, resolver_dia_oferecido_nas_datas
+-from core.models import LogAuditoria
++from core.models import Feriado, LogAuditoria
+ from escala.models import CelulaDia, EscalaColaborador, TipoEscala
+ from folha.models import ExportacaoDominio
+ from ponto.models import Batida, FechamentoMensal, PeriodoFechado, TurnoMaterializado
+@@ -249,6 +250,70 @@ class FolgaTrabalhadaResolveTest(TestCase):
+         self.assertEqual(dia_das_batidas(self.colab, FOLGA, FOLGA), mapa)
+         self._assert_lavrado()
+ 
++    def _turno_na_virada_da_competencia(self):
++        Empresa.objects.filter(pk=self.emp.pk).update(dia_inicio_competencia=18)
++        self._celula()
++        batidas = self._batidas(((18, 'S'), (19, 'E'), (23, 'E'), (28, 'S')))
++        self.assertEqual(dia_das_batidas(self.colab, FOLGA, FOLGA), {b.pk: FOLGA for b in batidas})
++        self.assertEqual(timezone.localtime(batidas[-1].timestamp).date(), FOLGA + dt.timedelta(days=1))
++        for mes in (10, 11):
++            FechamentoMensal.objects.create(colaborador=self.colab, mes=mes, ano=2026, status='aberto')
++
++    def test_competencia_civil_da_saida_entregue_recusa_com_fechamento_aberto(self):
++        self._turno_na_virada_da_competencia()
++        ExportacaoDominio.objects.create(empresa=self.emp, mes=11, ano=2026, gerado_por=self.admin,
++                                        nome_arquivo='ft.txt', hash_sha256='0' * 64)
++        antes = self._estado()
++        r = self._resolver()
++        self.assertFalse(r['ok'], r)
++        self.assertEqual(r['erros'], ['Competência do dia do turno entregue.'])
++        self.assertEqual(self._estado(), antes)
++
++    def test_competencia_civil_da_saida_trancada_recusa_com_fechamento_aberto(self):
++        self._turno_na_virada_da_competencia()
++        PeriodoFechado.objects.create(empresa=self.emp, mes=11, ano=2026, fechado_por=self.admin)
++        antes = self._estado()
++        r = self._resolver()
++        self.assertFalse(r['ok'], r)
++        self.assertEqual(r['erros'], ['Competência trancada.'])
++        self.assertEqual(self._estado(), antes)
++
++    def test_trava_da_entrega_antecede_a_do_colaborador(self):
++        self._celula()
++        self._batidas()
++        travas = []
++
++        def registrar(execute, sql, params, many, context):
++            if 'FOR NO KEY UPDATE' in sql:
++                for modelo in (Empresa, Colaborador):
++                    if modelo._meta.db_table in sql:
++                        travas.append(modelo)
++            return execute(sql, params, many, context)
++
++        with connection.execute_wrapper(registrar):
++            r = self._resolver()
++        self.assertTrue(r['ok'], r)
++        self.assertEqual(travas[:2], [Empresa, Colaborador])
++        self._assert_lavrado()
++
++    def test_empresa_alterada_durante_espera_pela_trava_recusa(self):
++        self._celula()
++        self._batidas()
++        nova = Empresa.objects.create(razao_social='FT nova', cnpj='11222333001588')
++        antes = self._estado()
++        adquirir = PerguntaDisputa.trava_do_colaborador
++
++        def mudou_empresa(pk):
++            # Publica a alteração concorrente antes de a trava do colaborador ser tomada.
++            Colaborador.objects.filter(pk=pk).update(empresa=nova)
++            return adquirir(pk)
++
++        with mock.patch.object(PerguntaDisputa, 'trava_do_colaborador', side_effect=mudou_empresa):
++            r = self._resolver()
++        self.assertFalse(r['ok'], r)
++        self.assertEqual(r['erros'], ['A empresa do colaborador mudou. Tente novamente.'])
++        self.assertEqual(self._estado(), antes)
++
+     def test_seis_batidas_sem_inventar_horario(self):
+         self._celula()
+         batidas = self._batidas(((8, 'E'), (10, 'S'), (11, 'S'), (12, 'E'), (13, 'E'), (17, 'S')))
+@@ -286,7 +351,7 @@ class FolgaTrabalhadaResolveTest(TestCase):
+ 
+         def mapa(colab, ini, fim):
+             dias = dia_das_batidas(colab, ini, fim)
+-            if (ini, fim) != (FOLGA, FOLGA):
++            if (ini, fim) != (FOLGA - dt.timedelta(days=1), FOLGA + dt.timedelta(days=1)):
+                 return dias
+             leituras.append(dias.copy())
+             if len(leituras) == 2:
+@@ -302,6 +367,41 @@ class FolgaTrabalhadaResolveTest(TestCase):
+         self.assertEqual(len(leituras), 2)
+         self.assertEqual(self._estado(), antes)
+ 
++    def test_flip_que_absorve_batida_do_vizinho_desfaz_tudo(self):
++        self._celula()
++        vizinho = FOLGA + dt.timedelta(days=1)
++        batidas = self._batidas(((19, 'S'), (20, 'S'), (25, 'S')),
++                                campos={1: {'origem': 'manual', 'is_intervalo': True}})
++        ini = FOLGA - dt.timedelta(days=1)
++        mapa = dia_das_batidas(self.colab, ini, vizinho)
++        self.assertEqual(mapa, {batidas[0].pk: FOLGA, batidas[1].pk: FOLGA, batidas[2].pk: vizinho})
++        antes = self._estado()
++        mapas_apos_flip = []
++
++        def observar_flip(b, **kw):
++            resultado = flip_tipo(b, **kw)
++            mapas_apos_flip.append(dia_das_batidas(self.colab, ini, vizinho))
++            return resultado
++
++        with mock.patch('ponto.services.flip_batida.flip_tipo', side_effect=observar_flip):
++            r = self._resolver()
++        self.assertFalse(r['ok'], r)
++        self.assertEqual(r['erros'], ['O ajuste desloca uma batida para outro dia do turno. Corrija a batida antes de resolver.'])
++        self.assertEqual(mapas_apos_flip, [{b.pk: FOLGA for b in batidas}])
++        self.assertEqual(self._estado(), antes)
++
++    def test_folga_de_celula_antiga_sem_vinculo_recusa_antes_do_flip(self):
++        self._celula()
++        self._batidas(((8, 'S'), (17, 'E')))
++        EscalaColaborador.objects.filter(pk=self.ec.pk).update(ativa=False, data_fim=FOLGA - dt.timedelta(days=1))
++        antes = self._estado()
++        with mock.patch('ponto.services.flip_batida.flip_tipo', wraps=flip_tipo) as escritor:
++            r = self._resolver()
+
+[truncado em 20000 de 24058 caracteres]
 
 ## 19/12 22:10 · sessao 58b378612b48 · O50-CELULA-APOS-DESLIGAMENTO · sonda · origem=Code
 
@@ -1482,25 +1856,4 @@ Autoridades para os estados: `app/folha/export.py:668-740`, `app/ponto/services/
 
 Minha leitura favorece **pousa com item na fila**, condicionada à confirmação do censo de leitores pelo outro explorer. DINHEIRO 2 identifica explicitamente o gravado como `FechamentoMensal` da competência guardada. O cron de acompanhamento possui política anterior de tranca, com comportamento expressamente testado. Instituir proteção de FuroDiario por entrega modifica essa política preexistente e, na versão comum, modifica também pós-vínculo. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`, `app/escala/tests/test_apurar_janela_anterior.py:12-26`, `app/colaboradores/services/pos_vinculo.py:86-95`.
 
-## 19/12 21:13 · sessao 44d813921ec0 · - · - · origem=Ronald (tmux)
-
-**PARADA 2:** `FuroDiario` é agregado persistido de acompanhamento da frota (`app/escala/models.py:2040-2053`). O sentido específico de GRAVADO em DINHEIRO 2 é `FechamentoMensal` de competência abrangida pela `GUARDA_COMPETENCIA` (`.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`, `app/docs/LEIS.md:160-161`).
-
-**Lacuna sobre o comportamento específico do cron.** Candidatas conferidas:
-
-- L-092 e L-052, `app/docs/LEIS.md:127,95`, parcialmente revogadas pela L-113, `:160-161`. Regulam dinheiro e regeneração de células.
-- L-121, `app/docs/LEIS.md:144` e `app/docs/CORTES.md:494`, determina reconstrução de projeções no pouso de cura de juiz e remete exportadas à L-092/L-113.
-- L-124, `app/docs/LEIS.md:147`, determina horizonte de regra do cartório.
-- L-050/L-051, `app/docs/LEIS.md:93-94`, disciplinam perguntas e passivo.
-- `app/docs/CORTES.md:481-482` define os juízes K6 e K9. K6 significa TXT vigente, K9 inclui holerite publicado e responde à guarda de geração de células.
-- `app/docs/CORTES.md:627,637,653` disciplina materialização e destino de perguntas específicas.
-- `app/docs/BACKLOG.md:1595,1707` registra que gerar TXT não tranca, pela lei da fotografia. `:1737` trata revogação sem substituta no K6. `:1953` deixa os demais leitores de vínculo para saldo ainda não medido.
-- `app/escala/tests/test_furos_diarios.py:26-43` documenta apuração da competência anterior enquanto a folha não fechou, mas não prepara o caso entregue sem tranca.
-
-A lei autoriza correções em exportadas fora da guarda de dinheiro (`.claude/skills/dinheiro-e-exportacao/SKILL.md:25-44`), porém não estabelece se o indicador de acompanhamento deve permanecer atualizado ou congelar na entrega.
-
-**Decisão sugerida:** pergunta de lei ao Ronald sobre essa fronteira, porque o delta muda concretamente as linhas possíveis no escritor e o PRINCÍPIO determina bloquear dúvida sobre alteração em competência exportada (`CLAUDE.md:162-170`). Duas opções são congelar o indicador na entrega ou mantê-lo atualizado até tranca, com custos distintos de divergência da ata e alteração dos indicadores.
-
-A medida anterior à decisão deve contar colaboradores/dias e criações, atualizações e remoções diferenciais em competências entregues vigentes, sem tranca, usando as autoridades reais. Quantidades de produção [nao verificado]. O rito exige números, candidatas e custo de duas opções (`CLAUDE.md:193-203,219-221,233-238`).
-
-_5279 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5280 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
