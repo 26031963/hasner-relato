@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 08:28** · publicado em **20/12/2026 08:28** (UTC-3)
+> Ultima resposta processada: **20/12/2026 08:32** · publicado em **20/12/2026 08:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 08:32 · sessao a0e859389fbf · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 0 | proximo: corrigir a camada de turnos_do_colab e conferir suas composicoes | onde: app/core/juizes.py:1614
+
+## 1. Classificação das perguntas 52 a 101
+
+**Leitura concluída: 50 de 50 perguntas.**
+
+- Primeira (52): «o prazo (SLA) do chamado estourou?» — `app/core/juizes.py:1579`.
+- Última (101): «qual a razao desta ocorrencia que sobrou na grade?» — `app/core/juizes.py:1634`.
+
+### BLOQUEIA — Pergunta 84
+
+**«quais sao os turnos do colaborador (pares de batida)?»** — declarada na camada 1, deveria estar na camada 2. `app/core/juizes.py:752,1614`.
+
+O caminho efetivo de `turnos_do_colab` demonstra a composição:
+
+- Carrega e julga o histórico. `app/ponto/turnos.py:1876,3224`.
+- Consulta o papel atribuído pela ata e o vínculo vigente. `app/ponto/turnos.py:1905,1926`.
+- A consulta da ata chama `periodos_do_dia`, autoridade declarada na camada 2. `app/ponto/turnos.py:1645`, `app/core/juizes.py:1627`.
+- O pareador utiliza essa resposta para decidir o papel da batida. `app/ponto/turnos.py:1958,1389`.
+
+**Contraexemplo concreto:** o teste existente fornece duas batidas gravadas como `S`, às 22h e às 6h do dia seguinte. A ata atribui os papéis `E` e `S`, e o teste exige um turno fechado de 480 minutos. O resultado depende do julgamento de outra autoridade. `app/ponto/tests/test_premarcacao_sem_marcos.py:414-438`.
+
+A declaração atual permite uma dependência 1→2 proibida pela matriz. O censo registra arestas pelo respondedor que contém a leitura direta, deixando essa dependência mediada pelos auxiliares fora da guarda. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:30-39`, `app/core/management/commands/gerar_diagrama.py:697,792-793,854`.
+
+A correção também precisa considerar a pergunta irmã, inscrita na mesma autoridade e na camada 1. `app/core/juizes.py:1536`.
+
+### Demais perguntas conferidas
+
+Não identifiquei outra discordância comprovada de camada neste recorte. Segue a conferência por autoridade, com as classificações declaradas em `app/core/juizes.py:1579-1634`.
+
+| Nº | Camada | Corpo conferido |
+|---|---:|---|
+| 52 | 1 | `app/chamados/catalogo/motor.py:54` |
+| 53 | 1 | `app/escala/services/regeneracao.py:141` |
+| 54 | 2 | `app/chamados/services/silencio_ausencia.py:52` |
+| 55 | 2 | `app/chamados/services/disputa_emissao.py:845` |
+| 56 | 2 | `app/chamados/services/pergunta_no_app.py:164` |
+| 57 | 2 | `app/chamados/juizes.py:2651` |
+| 58 | 2 | `app/chamados/juizes.py:1707` |
+| 59 | 2 | `app/ponto/services/furos_vetados.py:30` |
+| 60 | 2 | `app/chamados/juizes.py:1913` |
+| 61 | 1 | `app/chamados/juizes.py:502` |
+| 62 | 2 | `app/chamados/services/tarefa_do_dia.py:207,1264` |
+| 63 | 2 | `app/chamados/juizes.py:1092,1126` |
+| 64 | 1 | `app/chamados/juizes.py:1745` |
+| 65 | 1 | `app/chamados/services/fabrica_da_celula.py:333` |
+| 66 | 2 | `app/chamados/models.py:2082,2102` |
+| 67 | 2 | `app/ponto/supra_juiz.py:648,777` |
+| 68 | 2 | `app/ponto/precedencia.py:274,330` |
+| 69 | 1 | `app/ponto/motor_calculo_v2.py:3925` |
+| 70 | 1 | `app/ponto/janelas.py:72` |
+| 71 | 2 | `app/ponto/janelas.py:87` |
+| 72 | 1 | `app/chamados/catalogo/motor.py:84` |
+| 73 | 1 | `app/ponto/catalogo/justificativas.py:39` |
+| 74, 75, 88 | 2 | `app/folha/export.py:879` |
+| 76 | 2 | `app/folha/export.py:1201` |
+| 77 | 1 | `app/ponto/services/fechamento.py:1844` |
+| 78 | 1 | `app/ponto/janelas.py:78` |
+| 79 | 1 | `app/folha/export.py:668` |
+| 80 | 1 | `app/ponto/services/fechamento.py:1835` |
+| 81, 89 | 1 | `app/ponto/janelas.py:72` |
+| 82 | 2 | `app/folha/export.py:709` |
+| 83 | 2 | `app/ponto/turnos.py:2327` |
+| 85 | 2 | `app/escala/servico_jornada.py:280` |
+| 86 | 2 | `app/ponto/turnos.py:757` |
+| 87 | 1 | `app/folha/export.py:419` |
+| 90 | 2 | `app/chamados/juizes.py:936,1595` |
+| 91 | 1 | `app/ponto/catalogo/ausencias.py:293` |
+| 92 | 2 | `app/ferias/models.py:65` |
+| 93 | 2 | `app/colaboradores/services/calendario.py:96` |
+| 94 | 1 | `app/core/respostas.py:51,80` |
+| 95 | 2 | `app/ponto/juiz_batida.py:225` |
+| 96 | 1 | `app/ponto/services/geofence.py:95` |
+| 97 | 1 | `app/ponto/registro_batida.py:110` |
+| 98 | 1 | `app/ponto/services/geofence.py:126` |
+| 99 | 1 | `app/escala/alimentacao.py:240` |
+| 100 | 1 | `app/escala/alimentacao.py:213` |
+| 101 | 2 | `app/escala/orfa_classe.py:78` |
+
+**Limites:** impacto em produção e execução individual do contraexemplo [nao verificado].
+
+A janela de leitura `app/core/respostas.py:1-150` excedeu o limite solicitado pela dieta.
 
 ## 20/12 08:28 · sessao 34a15a4d69ea · BUG-ORFAO-COM-PAR · construtor · origem=Code
 
@@ -1962,14 +2047,4 @@ Valores em minutos. T = trabalhado, I = intra indenizada.
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 20/12 07:51 · sessao b8587c5ec8ec · - · - · origem=Ronald (tmux)
-
-- **B1:** `app/ponto/calculador/regras.py:844–853` recalcula indevidamente a intra. Deve consumir a valoração por período já recebida em `alimentacao.py:717–720`, compartilhando o consumo de `regras.py:883–899`. Preservar a partição de folga. Diferença na main exata [nao verificado].
-- **B2:** `regras.py:903–916` e `periodo.py:880–909` derivam HE pelo agregado. Consumir os créditos publicados por período, já transportados em `alimentacao.py:145–158,715`. A divergência histórica v2/v3 está registrada em `app/docs/RELATO-ARQUIVO.md:659–661`. Preservar HE por período conforme `app/docs/CORTES.md:713`. A divergência exata do DiaPago oráculo na main [nao verificado].
-- Ambos ficam na cura do consumo. Juntos atingem 12 colaboradores distintos, ultrapassando o limite da obra (`x_3_alcance.md`, `CLAUDE.md:233–238`). A mudança de HE por jornada pertence à matéria de `app/docs/BACKLOG.md:2439`, cuja PAR encerrou conforme `CORTES.md:712–713`.
-- **Caso B1:** 6x1 CLT 07–15, folga-feriado, sem intervalo cadastrado, E17/S18:30 E22/S05+1. T510, I60, HE50 zero, HE100 feriado450, HE100 noturna420, adicional noturno480 minutos legais. `app/docs/LEIS.md:79–80,85–86,120`, `app/docs/PROMPTS.md:2956`.
-- **Caso B2:** 12x36 07–19, pausa duração60, flag falsa, janela HE desligada, E07:30/S17:30 E18:40/S21:10. P660, T750, I60, HE0, noturno0. `app/docs/CORTES.md:713`, `app/docs/LEIS.md:79–82`.
-- Preservar duas pausas, virada comercial, dobra composta e F10h fora da obra. `app/ponto/tests/test_intervalo_regressoes_f20.py:144–188`, `app/docs/BACKLOG.md:2141`.
-- Em B6, a guarda de P0 precisa alcançar `motor_calculo_v2.py:3891`. **PRECISA DE !**. A igualdade da duração com o bruto é atualmente admitida; tornar a comparação estrita para evitar P0 ampliaria a fronteira da lei vigente. `app/ponto/juiz_batida.py:262–264`, `app/docs/CORTES.md:719,767`. Caminho equivalente sem motor [nao verificado].
-
-_5529 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5530 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
