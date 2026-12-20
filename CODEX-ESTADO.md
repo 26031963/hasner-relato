@@ -1,7 +1,108 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:09** · publicado em **20/12/2026 02:09** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:12** · publicado em **20/12/2026 02:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:12 · sessao a9547ec18e1f · A4-PUSH-E-BOTAO-DA-ESPERA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 6 | proximo: colher a volta e registrar a fila | onde: app/ponto/services/ausencia.py:987
+
+## 1. Chamadores e estados
+
+Há dois chamadores de produção no código.
+
+- PWA, `submeter_ausencia`. Cria ou reabre a ausência e chama o serviço. `app/ponto/views.py:2682`, `:2693`.
+- API, `api_ausencias`. Chama o serviço somente após criação nova. Reenvios e reaberturas com `_criada=False` saem antes. `app/api/views.py:1784`, `:1819`, `:1827`.
+
+Ambos deixam a escolha do estado inicial para `estado_inicial`. `app/ponto/services/ausencia.py:618`, `:629`, `:1087`.
+
+| Estado | Corpo do push | Veredito | [nao verificado]
+|---|---|---|
+| `aguardando_documento` | Aguardando documento. | Verdadeiro. Documento exigido e ausente. |
+| `aguardando_decisao` | Aguardando decisao do DP. | Verdadeiro. Documento presente ou dispensado. |
+| `aprovada` | Aprovada. | Fallback coerente. |
+| `rejeitada` | Rejeitada. | Fallback coerente. |
+| `pendente` | Pendente. | Fallback legado coberto pelo teste. | [nao verificado]
+
+Fontes: `app/ponto/services/ausencia.py:987`, `:1098`, `app/ponto/services/dia_decidido.py:146`, `app/ponto/models.py:695`, `app/ponto/tests/test_push_diz_a_espera.py:65`.
+
+Os dois primeiros são os estados alcançáveis pelos chamadores examinados. Na PWA, até a reabertura consulta `estado_inicial`. `app/ponto/services/ausencia.py:1542`. A presença de estados legados no banco atual é [nao verificado].
+
+O título, a URL, a chave de deduplicação e o gate `if criado` conferem com o código anterior fornecido. `app/ponto/services/ausencia.py:955`, `:965`, `:986`.
+
+## 2. Censo da palavra de espera
+
+| Leitor ou escritor | Origem | Evidência |
+|---|---|---|
+| Push do DP | `ESPERA` | `app/ponto/services/ausencia.py:987` |
+| Palavra do dia | `ESPERA` | `app/ponto/services/dia_decidido.py:479` |
+| Linha do tempo | `ESPERA` | `app/ponto/services/dia_decidido.py:674` |
+| Histórico do drawer | Linha do tempo | `app/ponto/views.py:2013`, `app/templates/ponto/partials/painel_ausencia.html:198` |
+| Relatório em lote | Linha do tempo | `app/ponto/services/atestados_lote.py:54`, `app/templates/relatorios/atestados_lote.html:79` |
+| Grade | Palavra do dia | `app/colaboradores/services/calendario.py:669` |
+| Espelho e PDF | Palavra do dia | `app/ponto/services/espelho.py:314`, `app/relatorios/pdf_espelho.py:641` |
+| Cabeçalho e irmãos do drawer | `get_status_display` | `app/templates/ponto/partials/painel_ausencia.html:24`, `:112` |
+| API do app | `status`, `status_display`, `palavra_dia` | `app/api/views.py:1499`, `:1845` |
+| Service worker | `data.body` recebido | `app/static/sw.js:92` |
+
+O transporte do push serializa o corpo recebido diretamente. `app/chamados/push_utils.py:28–32`. O service worker o exibe. `app/static/sw.js:88–99`. A busca pelo texto antigo na cópia não encontrou comparador ou leitor dependente dele. Código do aplicativo nativo fora da cópia e comportamento de versões instaladas [nao verificado].
+
+**FILA 1 — Rótulo paralelo na reversão de rejeição.** Uma falta rejeitada, sem documento, pode voltar para `aguardando_decisao` e receber a mensagem «o DP (o anexo ja esta la)». O anexo pode continuar ausente, pois o tipo dispensa documento. Defeito anterior à obra. `app/ponto/catalogo/ausencias.py:88`, `app/ponto/services/ausencia.py:1105`, `:1542`, `app/ponto/views.py:2738`.
+
+**FILA 2 — Rótulo paralelo na materialização de disputa.** Uma resposta `ATESTADO` materializada sem anexo pode nascer em `aguardando_documento`, embora a descrição gravada diga «Aguarda aprovacao do DP.». `app/chamados/models.py:4676`, `app/chamados/services/materializacao.py:1087–1095`, `app/ponto/services/ausencia.py:1103`. Ocorrência desse caminho em produção [nao verificado].
+
+## 3. Autoridade e import
+
+`ESPERA` é a autoridade da **frase curta**. A autoridade do estado é `estado_inicial` e a máquina de transições. O rótulo completo pertence a `STATUS_CHOICES`. `app/ponto/services/dia_decidido.py:144–149`, `app/ponto/services/ausencia.py:1073–1105`, `app/ponto/models.py:695–710`.
+
+O import reverso de `ABERTAS` em `dia_decidido` também é local. Não há ciclo de inicialização demonstrado. O novo import lê um módulo de apresentação e o acesso ao mapa não acrescenta consulta ORM. `app/ponto/services/ausencia.py:953`, `app/ponto/services/dia_decidido.py:146`, `:506`. Custo cronometrado [nao verificado].
+
+## 4. Histórico
+
+O escritor da chave é `_historico_do_colab`, consumido pelo painel. O leitor HTML é o link da linha 258. O selo passou a conferir precisamente o destino e o rótulo. `app/ponto/views.py:2034`, `:2110`, `app/templates/ponto/partials/painel_ausencia.html:258`, `app/ponto/tests/test_drawer_ausencia_no_molde.py:137–143`.
+
+A rota devolve HTML com os atestados médicos aprovados do ano selecionado. `app/ponto/urls.py:75`, `app/ponto/views.py:3000–3015`, `:3054`, `app/templates/ponto/historico_atestados.html:1–6`.
+
+O selo de PDF verifica botões que anunciam PDF. O smoke da ausência cobre edição e atualização de efeito, sem prova específica do clique em Histórico. `app/core/tests/test_contract_btn_pdf.py:59–90`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:210–219`. Nenhuma referência residual a `pdf_historico_url` foi localizada na cópia.
+
+**FILA 3 — Perda do formulário na navegação.** Alterar `dias_corridos`, trocar para Histórico e clicar no link navega na mesma aba. A troca de guia apenas oculta o formulário, e o link não salva seus valores. O retorno pelo navegador ainda pode recarregar a página. Este comportamento já existia no ramo `pdf_href` do partial. `app/templates/ponto/partials/painel_ausencia.html:148–156`, `:258`, `app/templates/core/_drawer_generico.html:135–149`, `app/templates/core/_btn_pdf.html:35–38`, `app/static/pwa.js:431`. Clique em navegador real [nao verificado].
+
+## 5. Outros avisos ao DP
+
+**FILA 4 — Push paralelo na PWA.** Um atestado novo sem anexo dispara «Aguardando documento.» pelo serviço e também «Nova ausência» com tipo e período pela view. O segundo push tem URL genérica e não atravessa o gate de deduplicação do primeiro. Ambos já existiam antes da obra. `app/ponto/services/ausencia.py:986–989`, `app/ponto/views.py:2693–2698`.
+
+O cron de SLA também pode notificar o DP sobre o chamado de ausência, com texto próprio de prazo estourado. `app/chamados/catalogo/natureza.py:36`, `app/chamados/services/painel.py:188–190`, `app/chamados/management/commands/alertar_chamados_sla.py:48–52`. A cobrança do documento envia push ao colaborador, enquanto o vencimento cria pauta ao DP. `app/ponto/services/ausencia.py:1424–1439`, `:1462–1480`.
+
+**FILA 5 — Reabertura pela API pode deixar o chamado encerrado.** Um atestado anteriormente rejeitado, cujo chamado foi resolvido, pode ser reenviado. `_reabrir` devolve `_criada=False` e a API responde `ja_recebido` antes de chamar `abrir_chamado_ausencia_colab`. É uma assimetria anterior à obra. `app/ponto/services/ausencia.py:1000–1007`, `:1556–1558`, `app/api/views.py:1819–1827`. Ocorrência em produção [nao verificado].
+
+## 6. RED e mutantes
+
+O controle passou e todos os resultados observados são compatíveis com as respectivas asserções. [nao verificado]
+
+| Prova | Resultado fornecido | Motivo conferido no código |
+|---|---|---|
+| RED | 6 falhas | Cinco corpos incorretos e o botão PDF antigo. `x_4_placar.txt:2` |
+| M1 | 5 falhas | Corpo fixo viola as expectativas de espera e do legado. `app/ponto/tests/test_push_diz_a_espera.py:25`, `:34`, `:43`, `:59`, `:68` |
+| M2 | 1 falha | Segunda chamada viola `call_count == 1`. `app/ponto/tests/test_push_diz_a_espera.py:49` |
+| M3 | 1 falha | O partial devolve rótulo diferente de `Historico`. `app/ponto/tests/test_drawer_ausencia_no_molde.py:139–143` |
+| M4 | 2 falhas | Classe incorreta viola a expectativa do link e a allowlist. `app/ponto/tests/test_drawer_ausencia_no_molde.py:142`, `:194–204` |
+
+Os tracebacks individuais das falhas são [nao verificado]. O placar contém os nomes dos testes e as quantidades. `x_4_placar.txt:1–6`. [nao verificado]
+
+O teste alterado do drawer ganhou precisão, preservando as demais verificações históricas e a allowlist. `app/ponto/tests/test_drawer_ausencia_no_molde.py:133–153`, `:194–204`.
+
+**FILA 6 — Selo da autoridade ainda incompleto.** Uma cópia literal das duas entradas de `ESPERA` dentro de `abrir_chamado_ausencia_colab` satisfaria as cinco novas expectativas. Os selos antigos já demonstram a técnica de mutar o mapa original e exigir que seus leitores acompanhem a mudança. `app/ponto/tests/test_push_diz_a_espera.py:21–71`, `app/ponto/tests/test_a4_palavra_espera_da_ausencia.py:52–56`, `:131–142`. Execução desse mutante adicional [nao verificado].
+
+## 7. Fecho
+
+- **Segundo juiz e derivação paralela:** a implementação nova consulta `ESPERA`. Os rótulos paralelos anteriores estão nas filas 1 e 2. `app/ponto/services/ausencia.py:987`.
+- **Import circular:** nenhum ciclo de inicialização identificado. `app/ponto/services/dia_decidido.py:506`.
+- **Selo sem mordida:** os quatro mutantes morreram. A fidelidade à autoridade merece a fila 6. `x_4_placar.txt:3–6`.
+- **Órfão:** escritor e leitor do histórico correspondem. A assimetria anterior da API está na fila 5. `app/ponto/views.py:2034`, `app/templates/ponto/partials/painel_ausencia.html:258`.
+- **Dinheiro e exportação:** as alterações examinadas atingem apresentação, testes e chave de contexto. `x_7_delta.patch`. [nao verificado]
+- **Volta fornecida:** 20.949 testes, zero vermelhos, zero fora da catraca e Ruff zero. `x_5_volta.txt:1`. [nao verificado]
+
+O resultado autoriza colher a volta pelo material apresentado. Banco, logs, entrega efetiva dos pushes e confirmação independente do hash Git [nao verificado]. [nao verificado]
 
 ## 20/12 02:09 · sessao 355cf8572168 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
@@ -1538,157 +1639,4 @@ O x1 demonstra a violação do selo. Folga migrada incorretamente ou entrega alc
 
 [truncado em 20000 de 29220 caracteres]
 
-## 20/12 01:00 · sessao 4ae63f4e064e · VINCULO-DE-HOJE-FORA-DO-CENSO · construtor · origem=Code
-
-RESUMO: verde | bloqueia 0 | proximo: Code certificar RED, M4, M5 e suite | onde: app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:88
-
-## Entrega
-
-- **D1.** Comentário com o retorno esperado pela regra e asserção dos quatro campos do diagnóstico. `app/ponto/tests/test_completude_marcos_do_dia.py:56`.
-- **D2.** Abertura `E09:00` e motivo `incompleto 0<1` exigidos. `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:137`.
-- **D3.** Corrigidos os três textos sobre a autoridade da decisão e removido o atributo `cls.ec`. `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:13`, `:66`, `:118`, `:134`.
-- **D4.** Dublê removido após confirmar a ausência de leitor no `handle`. `app/ponto/tests/test_dia_batida_c1.py:123`, `app/ponto/management/commands/reconciliar_fantasmas.py:157`.
-- **D5.** Novo teste encerra a vigência no domingo, comprova a ausência de dono na segunda e exige que o diagnóstico de sábado termine em S16:00. `app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:88`.
-- **D6.** Help atribui a decisão ao núcleo e à premissa. `app/ponto/management/commands/reconciliar_fantasmas.py:144`.
-- **D7.** Todas as asserções anteriores preservadas. A comparação por AST confirma que a única alteração de produção é o help. `app/ponto/management/commands/reconciliar_fantasmas.py:144`.
-
-## Prova
-
-`python3 -m py_compile` retornou rc 0 nos cinco arquivos alterados, com cache temporário removido. `git diff --check` retornou rc 0. Os dois mutantes passaram em `git apply --check --recount --unidiff-zero`.
-
-Resultado comportamental dos testes, morte dos mutantes e suite [nao verificado]. [nao verificado]
-
-### M4
-
-Retorno incondicional de ausência de escala. As novas asserções de `test_dia_normal_intervalo_ainda_exigido` e `test_RED_sitio2_S_retratada_nao_COMPLETA_o_turno` devem falhar pela ausência de `E09:00` e do motivo esperado.
-
-`app/ponto/tests/test_completude_marcos_do_dia.py:64`, `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:137`.
-
-```diff
-diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
---- a/app/ponto/management/commands/reconciliar_fantasmas.py
-+++ b/app/ponto/management/commands/reconciliar_fantasmas.py
-@@ -75,0 +76,1 @@
-+    return (False, 'sem escala no dia', 0, 0, 'sem diagnostico')
-```
-
-### M5
-
-A próxima entrada sem dono deixa de encerrar a janela. `test_RED_proxima_abertura_em_dia_sem_dono_encerra_janela` deve falhar pela incorporação de S22:00 ao diagnóstico de sábado, com duas saídas e distância de 360 minutos do fim previsto.
-
-`app/ponto/management/commands/reconciliar_fantasmas.py:108`, `:120`, `:136`, `app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py:98`.
-
-```diff
-diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
---- a/app/ponto/management/commands/reconciliar_fantasmas.py
-+++ b/app/ponto/management/commands/reconciliar_fantasmas.py
-@@ -109,1 +109,1 @@
--            return True
-+            return False
-```
-
-LEI-AKITA: origem=app/ponto/management/commands/reconciliar_fantasmas.py::_completude, testemunha=escala/alimentacao.py::vinculos_dos_dias, RED=app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py, quem-mais-le=censo do brief, juizes novos=0, padrao=juiz unico
-
-Desvio de leitura registrado. Duas janelas iniciais excederam 120 linhas, em `app/ponto/management/commands/reconciliar_fantasmas.py:1` e `app/ponto/tests/test_o247_retratada_fora_do_pareamento.py:1`.
-
-## Diff entregue
-
-Cinco arquivos, 29 inserções e 12 remoções na cópia.
-
-```patch
-diff --git a/app/ponto/management/commands/reconciliar_fantasmas.py b/app/ponto/management/commands/reconciliar_fantasmas.py
---- a/app/ponto/management/commands/reconciliar_fantasmas.py
-+++ b/app/ponto/management/commands/reconciliar_fantasmas.py
-@@ -144,4 +144,4 @@
-     help = (
--        "Varre e reconcilia chamados turno_aberto/entrada_bloqueada fantasmas (turno "
--        "completo, morfologia OK). Dry-run por padrao; --apply escreve (auditado, idempotente)."
-+        "Varre e reconcilia chamados turno_aberto/entrada_bloqueada fantasmas (nucleo indica turno "
-+        "fechado e premissa do catalogo morta). Dry-run por padrao; --apply escreve (auditado, idempotente)."
-     )
-diff --git a/app/ponto/tests/test_completude_marcos_do_dia.py b/app/ponto/tests/test_completude_marcos_do_dia.py
---- a/app/ponto/tests/test_completude_marcos_do_dia.py
-+++ b/app/ponto/tests/test_completude_marcos_do_dia.py
-@@ -56,6 +56,9 @@
-     def test_dia_normal_intervalo_ainda_exigido(self):
-+        # Regra: segunda E09:00 e S12:00 so de almoco, sem saida final.
-+        # Diagnostico: (False, 'E09:00', 1, 0, 'incompleto 0<1').
-         seg = datetime.date(2026, 7, 13)
-         self._b(seg, 9, 0, 'E')
-         self._b(seg, 12, 0, 'S')  # so almoco: falta a saida final
-         completo, marcos, esp, n, motivo = _completude(self.colab.pk, seg)
-         self.assertFalse(completo)
-+        self.assertEqual((marcos, esp, n, motivo), ('E09:00', 1, 0, 'incompleto 0<1'))
-diff --git a/app/ponto/tests/test_dia_batida_c1.py b/app/ponto/tests/test_dia_batida_c1.py
---- a/app/ponto/tests/test_dia_batida_c1.py
-+++ b/app/ponto/tests/test_dia_batida_c1.py
-@@ -123,4 +123,3 @@
-         ns = dict(datetime=dt, ChamadoColaborador=SimpleNamespace(objects=Query([chamado])),
-                   MODULOS_ALVO=['entrada_bloqueada_turno_aberto'], VIVOS=['aberto'],
--                  EscalaColaborador=SimpleNamespace(objects=Query()),
-                   PerguntaDisputa=SimpleNamespace(objects=Query()),
-diff --git a/app/ponto/tests/test_o247_retratada_fora_do_pareamento.py b/app/ponto/tests/test_o247_retratada_fora_do_pareamento.py
---- a/app/ponto/tests/test_o247_retratada_fora_do_pareamento.py
-+++ b/app/ponto/tests/test_o247_retratada_fora_do_pareamento.py
-@@ -10,5 +10,5 @@
--Os tres sitios e o que cada um decidia com uma batida que a apuracao nao ve:
-+Os tres sitios e o efeito de uma batida que a apuracao nao ve:
-   1. `ponto/utils_turno_orfao.py::detectar_bloqueio_turno_orfao` -- o gate de turno orfao >=14h, lido
-      por `chamados/detector_anomalias.py:31` (motivo `orfao_14h`);
--  2. `ponto/management/commands/reconciliar_fantasmas.py::_completude` -- quem decide se um chamado de
--     turno aberto e FANTASMA (e com `--apply` morre) ou LEGITIMO (e fica);
-+  2. `ponto/management/commands/reconciliar_fantasmas.py::_completude` -- diagnostico dos marcos e da
-+     completude do turno, exibido na reconciliacao cuja decisao cabe ao nucleo e a premissa;
-@@ -66,3 +66,3 @@
--        cls.ec = EscalaColaborador.objects.create(
-+        EscalaColaborador.objects.create(
-             colaborador=cls.colab, posto=cls.posto, tipo_escala=cls.te, ativa=True,
-             data_inicio=datetime.date(2026, 1, 1))
-@@ -117,6 +117,6 @@
-     def test_RED_sitio2_S_retratada_nao_COMPLETA_o_turno(self):
--        """`_completude` decide fantasma x legitimo. Com a unica S retratada, o turno esta ABERTO.
-+        """`_completude` diagnostica turno ABERTO com a unica S final retratada.
- 
--        O custo de errar aqui nao e um relatorio: `reconciliar_fantasmas --apply` FECHA o chamado que
--        ele chama de fantasma. Um turno fechado por batida retratada mata um chamado legitimo.
-+        O comando usa o diagnostico no detalhe da reconciliacao, inclusive na ocorrencia e na trilha
-+        com `--apply`. A decisao sobre o chamado cabe ao nucleo e a premissa do catalogo.
-         """
-@@ -133,4 +133,5 @@
-         self.assertFalse(completo,
--                         'o turno foi dado por COMPLETO pela S RETRATADA (marcos=%s motivo=%s): com '
--                         '--apply o chamado legitimo morreria como fantasma' % (marcos, motivo))
-+                         'o diagnostico deu o turno por COMPLETO pela S RETRATADA '
-+                         '(marcos=%s motivo=%s)' % (marcos, motivo))
-         self.assertEqual(n, 0, 'a S retratada entrou na contagem de saidas do turno: %s' % marcos)
-+        self.assertEqual((marcos, esp, motivo), ('E09:00', 1, 'incompleto 0<1'))
-diff --git a/app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py b/app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py
---- a/app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py
-+++ b/app/ponto/tests/test_reconciliar_fantasmas_vinculo_do_dia.py
-@@ -12,4 +12,5 @@
- from chamados.models import ChamadoColaborador
- from colaboradores.models import Colaborador, Empresa, Posto, Praca
-+from escala.alimentacao import vinculos_dos_dias
- from escala.models import CelulaDia, EscalaColaborador, TipoEscala
- from ponto.management.commands.reconciliar_fantasmas import _completude
-@@ -84,4 +85,17 @@
-         self.assertEqual(_completude(self.colab.pk, self.dia),
-                          (True, 'E07:00 S16:00', 1, 1, 'ok'))
- 
-+    def test_RED_proxima_abertura_em_dia_sem_dono_encerra_janela(self):
-+        # A vigencia termina no domingo. E13:00 de segunda abre outra
-+        # janela mesmo sem dono; S22:00 pertence a esse outro turno.
-+        sem_dono = self.troca + datetime.timedelta(days=1)
-+        EscalaColaborador.objects.filter(colaborador=self.colab, data_inicio=self.troca).update(
-+            ativa=False, data_fim=self.troca)
-+        self._par(self.dia, 7, 16)
-+        self._par(sem_dono, 13, 22)
-+        chave = (self.colab.pk, sem_dono)
-+        self.assertIsNone(vinculos_dos_dias([chave])[chave])
-+        self.assertEqual(_completude(self.colab.pk, self.dia),
-+                         (True, 'E07:00 S16:00', 1, 1, 'ok'))
-+
-     def test_RED_dia_sem_dono_com_vinculo_ativo_hoje(self):
-```
-
-_5351 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5352 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
