@@ -1,7 +1,147 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 20:41** · publicado em **20/12/2026 20:40** (UTC-3)
+> Ultima resposta processada: **20/12/2026 20:43** · publicado em **20/12/2026 20:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 20:43 · sessao 73ecf4c18106 · COMPETENCIA-PAGA-UM-JUIZ · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 1 | proximo: corrigir a ordem das travas e a identificação das filhas legadas | onde: app/ponto/portas/celula.py:280
+
+## 1. Bloqueios
+
+### B1 — BLOQUEIA: espera circular entre Empresa e célula
+
+Confirmado o achado do construtor. Dois atos acessíveis pelas telas de produção permitem esta sequência, sobre uma mesma célula futura gerada, em competência aberta.
+
+| Ato A — salvar calendário | Ato B — feriado vira trabalho |
+|---|---|
+| Trava a célula. `app/ponto/services/cadastro_futuro.py:32` | Trava a Empresa. `app/ponto/portas/celula.py:731` |
+| Solicita a Empresa. `app/ponto/portas/celula.py:281` | Solicita a célula. `app/ponto/portas/celula.py:761` |
+
+O ato A chega pela tela `app/escala/views.py:591`, passando pelo atomic de `app/escala/folgas.py:627` e pela seleção travada de `app/escala/folgas.py:671`. O ato B chega por `app/ponto/views.py:3649`.
+
+A espera circular existe mesmo sem cobrança viva. Adquirir somente a trava adicional da Empresa, conforme D1 ajustada, continua compatível com a necessidade de adquiri-la antes da célula. `app/ponto/portas/celula.py:276-293`
+
+### B2 — BLOQUEIA: transferência durante regeneração composta
+
+A regeneração composta sem cobrança toma a Empresa, relê a filiação e consulta K9, mas dispensa a trava do colaborador. `app/ponto/portas/celula.py:272-293`
+
+Contraexemplo concreto:
+
+1. O calendário regenera amanhã de um colaborador da empresa A, cuja competência está aberta.
+2. Depois da leitura de K9, o cadastro transfere o colaborador para B, cuja competência está paga.
+3. A transferência consegue confirmar, pois sua porta trava o colaborador e salva o cadastro. `app/colaboradores/services/colaborador.py:84-91` `app/colaboradores/services/colaborador.py:152-161`
+4. A regeneração conserva `_exp` da empresa A e reescreve o DNA. `app/ponto/portas/celula.py:349-370`
+
+A própria tela permite alterar essa filiação. `app/colaboradores/views.py:1432` `app/colaboradores/views.py:1461`
+
+D1 precisa ser preservada mediante serialização da transferência com a guarda da Empresa. O caminho atual permite alterar uma célula cuja competência da filiação corrente está paga.
+
+### B3 — BLOQUEIA: publicador adquire Empresas fora da ordem global [nao verificado]
+
+O publicador adquire Empresas em ordem crescente, depois colaboradores e, finalmente, Empresas descobertas na releitura. `app/holerite/management/commands/processar_lote_holerite.py:138-145`
+
+Isso permite dois ciclos.
+
+- **Empresa × Colaborador.** O publicador seleciona C na empresa A. Uma transferência confirma C na empresa B. O publicador trava A e C. Uma edição trava B e espera C. O publicador relê C e espera B. `app/holerite/management/commands/processar_lote_holerite.py:139-145` `app/ponto/portas/celula.py:726-736`
+- **Empresa × Empresa.** Considere empresas 2 e 3. O lote A seleciona um titular da 3, transferido para a 2 antes da trava do dono. A trava inicial fica na 3. O lote B, com titulares distintos das empresas 2 e 3, trava a 2 e espera a 3. O lote A solicita a 2 na segunda aquisição. `app/holerite/management/commands/processar_lote_holerite.py:139-145`
+
+O segundo ciclo permanece possível com lotes multiempresa e titulares distintos. A ordenação individual dos dois conjuntos permite uma aquisição global decrescente.
+
+Há uma consequência adicional. Os documentos já podem estar confirmados pelo atomic do motor quando o publicador entra no atomic final. Se este sofrer deadlock, o carimbo do lote pode ficar ausente apesar dos documentos existentes. `app/holerite/motor.py:409-411` `app/holerite/management/commands/processar_lote_holerite.py:124-147`
+
+### B4 — BLOQUEIA: identidade legada inferida pelo nome atual
+
+O reconhecimento usa a unicidade do nome no cadastro corrente. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:155-175`
+
+Contraexemplos:
+
+- **Supressão silenciosa.** A filha antiga diz `Pessoa A: 25/10`. Seu titular passa a se chamar Pessoa B. Outro colaborador passa a se chamar Pessoa A e entra no beco em 25/10. O nome é atualmente único e a filha necessária é suprimida.
+- **Duplicação.** Dois colaboradores passam a ter o mesmo nome. A filha legada deixa de ser reconhecida. O titular original recebe novamente uma filha pelo dia já pautado.
+- **Renomeação simples.** O titular muda de nome e recebe novamente os dias da filha antiga.
+
+A alteração de nome existe na tela de cadastro. `app/colaboradores/views.py:1430` A regra de deduplicação responsável pelos três casos está em `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:165-178`.
+
+A segunda execução é idempotente para as novas filhas identificadas por `col<ID>`. Isso não recupera a identidade histórica das filhas legadas.
+
+### B5 — BLOQUEIA: abandono consulta K10 com filiação anterior
+
+O comando materializa candidatos, trava as Empresas daqueles objetos e posteriormente consulta K10 com `colab.empresa_id` da seleção original. A leitura e a criação da ausência usam esse cadastro carregado. `app/ponto/management/commands/marcar_abandono_provisorio.py:72-105`
+
+Contraexemplo: candidato transferido de A aberta para B paga entre a seleção e a aquisição das travas. O pagamento consultado continua sendo o de A, permitindo alcançar a criação da falta adicional que K10 deveria vetar.
+
+A transferência está disponível pela porta de cadastro e o comando de abandono dispõe de `--apply`. `app/colaboradores/views.py:1432-1461` `app/ponto/management/commands/marcar_abandono_provisorio.py:18-20`
+
+## 2. Certificação das portas
+
+| Porta | Resultado |
+|---|---|
+| Edição | K9 passou para dentro do atomic, após releitura da filiação. A aquisição tardia de Empresa ainda permite inversão. `app/ponto/portas/celula.py:722-738` |
+| Regeneração autônoma | Toma Empresa e colaborador, relê a empresa e consulta K9. `app/ponto/portas/celula.py:272-293` |
+| Regeneração composta | Guarda parcialmente corrigida. Permanecem B1 e B2. |
+| Reversão | Consulta K9 dentro do atomic. O UPDATE condicional preserva a proteção contra reversão de uma fotografia superada. `app/ponto/portas/celula.py:1381-1408` |
+| Tela de feriado | Delega à edição e reconfirma a condição de folga sob a trava da célula. `app/ponto/views.py:3649` `app/ponto/portas/celula.py:761-763` |
+| Pauta | Relê Empresa, atividade, filiação e beco sob E → C. A falha remanescente está na identidade legada. `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:105-132` |
+| Admin da marca | As escritas convergem para `marcar` e `desfazer`, que tomam a Empresa. `app/folha/admin.py:48-56` `app/folha/services/competencia_paga.py:101-144` |
+| Reata | Reconfirma pai, cadastro, competência aberta e perguntas antes da costura. `app/chamados/management/commands/reatar_beco_folga_ao_limbo.py:112-137` |
+| Publicador | Serializa K9 no caso de filiação estável. Permanece B3. | [nao verificado]
+
+A cabeça corrente feita pelo DP é preservada. A consulta inclui pautas feitas, seleciona a cabeça existente e escreve somente as novas filhas. `app/pautas/models.py:60-64` `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:145-148` `app/pautas/management/commands/pauta_folga_nao_definida_exportada.py:185-203`
+
+A correspondência exata com os quatro bloqueios numerados de `x_3` ficou [nao verificado], pois seu conteúdo não consta do recorte recebido.
+
+## 3. Publicador e leitores de dinheiro [nao verificado]
+
+O caminho de seleção dos titulares e gravação dos PDFs antecede as novas travas. O documento mantém a empresa impressa no PDF. `app/holerite/motor.py:489-513`
+
+O carimbo `publicado_em` do lote já existia no contexto do diff fornecido. A alteração acrescenta espera antes desse carimbo. `app/holerite/management/commands/processar_lote_holerite.py:138-147`
+
+A tela dos próprios holerites consulta os documentos diretamente. Consequentemente, eles podem estar visíveis enquanto o lote ainda aguarda a trava para concluir sua publicação. `app/holerite/views.py:1225-1227`
+
+A resposta de `exportada` continua vindo de K6. O marco `paga` continua lendo os holerites de lotes carimbados. `app/ponto/services/fechamento.py:1911-1923`
+
+Alteração efetiva de valores monetários em produção [nao verificado].
+
+### F1 — FILA: consumidor legado de pagamento
+
+`materializar_turnos` utiliza os marcos `exportada` e `paga` para recusar o backfill. Uma empresa com marca externa ativa, sem TXT e sem holerite publicado, recebe K10 verdadeiro e passa por essa guarda legada. `app/ponto/management/commands/materializar_turnos.py:37-48` `app/ponto/services/fechamento.py:1916-1919`
+
+É um comando avulso sob ordem. `app/config/crons.py:1519` A inclusão desse consumidor no escopo D1–D6 ficou [nao verificado].
+
+## 4. REDs, mutantes e sentinela m9
+
+Os sete testes novos são localizáveis: [nao verificado]
+
+| Testes | Comportamento exigido | [nao verificado]
+|---|---|
+| T8a | A marca concorrente espera a regeneração composta, sem trava adicional do colaborador. `app/folha/tests/test_consumidores_competencia_paga.py:1075-1097` |
+| T8b × 3 | Edição, regeneração autônoma e reversão consultam a empresa transferida. `app/folha/tests/test_consumidores_competencia_paga.py:1140` `app/folha/tests/test_consumidores_competencia_paga.py:1163` `app/folha/tests/test_consumidores_competencia_paga.py:1179` |
+| T8c × 2 | Complementação da pauta corrente e reconhecimento da filha legada. `app/folha/tests/test_consumidores_competencia_paga.py:607` `app/folha/tests/test_consumidores_competencia_paga.py:672` |
+| T8d | Publicador espera a Empresa do titular e a edição posterior encontra K9 fechada. `app/folha/tests/test_consumidores_competencia_paga.py:1195-1236` |
+
+**A espera concorrente tem mordida.** O teste exige PIDs distintos, observa o PID bloqueador via `pg_blocking_pids`, confere a tabela Empresa no SQL bloqueado e exige o registro da trava. Uma execução em que o escritor simplesmente termine antes não satisfaz esses asserts. `app/folha/tests/test_consumidores_competencia_paga.py:1035-1072`
+
+Os testes possuem limites de espera, portanto a estabilidade temporal absoluta ficou [nao verificado]. Eles exercitam a serialização em uma direção, deixando sem testemunha os ciclos de B1 e B3. [nao verificado]
+
+O T8d substitui o motor por um dublê e prepara os documentos antecipadamente. Assim, certifica a fase final do publicador. `app/folha/tests/test_consumidores_competencia_paga.py:1208-1223`
+
+Os sete REDs terem falhado pelo motivo exato e os oito mutantes terem morrido pelos respectivos asserts ficaram [nao verificado]. A nota fornecida informa o resultado agregado, mas o placar detalhado `x_7` está ausente do recorte.
+
+**Sentinela da m9 — procedente.** `_TravaDaEntrega` representa a aquisição da Empresa na transação e seu callback retorna `None`. O callback do E2 executa a rejunção e a reavaliação. São responsabilidades distintas. `app/folha/export.py:582-618` `app/ponto/portas/celula.py:625-639`
+
+A m9 exige exatamente dois callbacks, identifica o sentinela, confere a Empresa e executa ambos sob o teto de quatro consultas. Isso preserva a mordida do teste de custo. `app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:332-342`
+
+A contagem alcança o custo dos callbacks. O custo da aquisição da trava ocorre antes desse trecho medido.
+
+## 5. Juízes e conclusão
+
+K10 compõe K6 com a marca ativa e K9 acrescenta a autoridade individual do holerite. A eleição do TXT continua centralizada. `app/folha/services/competencia_paga.py:52-69` `app/folha/export.py:728-739`
+
+A guarda de pagamento tem origem definida. As lacunas verificadas estão na serialização, na identidade histórica da pauta e no cadastro carregado pelo abandono.
+
+Superação integral das classes de órfão e derivação paralela da obra inteira, resultado da suíte e estado real da produção [nao verificado]. [nao verificado]
+
+**Parecer: m9 reprovada pelos cinco bloqueios acima.**
 
 ## 20/12 20:41 · sessao 48e2c182df2a · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -2855,660 +2995,4 @@ Identidade Git do HEAD da cópia e reprodução independente da suíte [nao veri
 
 **Veredito pela leitura da cópia e pelo placar fornecido: mi6 liberável, com seis itens de fila.** `app/chamados/services/validacao.py:814-885`, `x_4_placar.txt:1-5`, `x_5_volta.txt:1`
 
-## 20/12 19:12 · sessao 366a416d18da · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
-
-RESUMO: lacuna | chamadas=28+⌈U12/50⌉+Σ⌈Cm/50⌉ [nao verificado] | onde: bin/sonda_leitura.sh:227-240
-
-## 1. Onde roda e quantas chamadas
-
-A sonda posterior exige duas passagens sobre o mesmo retrato da sombra.
-
-| Passagem | Código | Finalidade |
-|---|---|---|
-| i3 | f21f `9b6b3c878` | Identificar os dias mistos e reproduzir a contraprova da publicação. |
-| Main | Cópia da main | Medir as cinco rubricas efetivamente calculadas pelo motor e conferir o TXT vigente. |
-
-A assinatura de `do_dia` na cópia disponível não contém `he_publicada`. A reprodução integral da i3 depende da árvore f21f, cuja disponibilidade está [nao verificado]. `app/ponto/calculador/regras.py:680-690`.
-
-A porta aceita a seleção de árvore por `SONDA_ARVORE`. `bin/sonda_leitura.sh:227-240`.
-
-```bash
-SONDA_ARVORE=<copia-f21f>/app bin/sonda_leitura.sh --sombra mede.py
-SONDA_ARVORE=<copia-main>/app bin/sonda_leitura.sh --sombra mede.py
-```
-
-Com fatias de 50 colaboradores:
-
-| Competência | Universo original | Chamadas i3 previstas |
-|---|---:|---:|
-| 10 | 698 | 14 |
-| 11 | 654 | 14 |
-| 12 | U12 [nao verificado] | ⌈U12/50⌉ |
-
-Os 18 dias e os 89 colaboradores alcançados em novembro estão individualmente [nao verificado]. É necessário repetir outubro e novembro integralmente. O filtro por `colaborador_ids` permite essa divisão. `app/ponto/services/fechamento.py:648-653,748-753`.
-
-A segunda passagem custa `Σ⌈Cm/50⌉` chamadas, onde `Cm` é a quantidade de colaboradores com dias mistos em cada competência. A duração real de cada fatia está [nao verificado]. Em caso de prazo, subdividir a faixa.
-
-A identidade dos 18 casos históricos depende da disponibilidade do retrato original da i3 [nao verificado].
-
-## 2. Script completo — sonda_destinos
-
-O mesmo script possui os modos `i3`, `main` e `total`. Os resultados dos lotes são transportados pela constante `ENTRADAS`, mediante as linhas `LOTE=` impressas. A seleção usa posições na lista ordenada por PK, com assinatura do universo para detectar alterações entre chamadas. `app/ponto/services/fechamento.py:563,748-753`.
-
-A contraprova mantém a comparação original entre a publicação observada e a chamada com `he_publicada=None`. A comparação adicional usa os minutos efetivamente calculados pela main, incluindo a dobra da folga-feriado. A equivalência da contraprova com a cura integral permanece [nao verificado]. `app/ponto/services/dia_pago.py:139-157,197-208,261-268`.
-
-```python
-import hashlib
-import inspect
-import io
-import json
-import logging
-import signal
-import sys
-from collections import Counter, defaultdict
-from contextlib import redirect_stdout, redirect_stderr
-from datetime import date
-from unittest.mock import patch
-
-
-# PARAMETROS DA CHAMADA
-MODO = "i3"  # i3 | main | total
-ANO = 2026
-MES = 10
-INICIO = 0
-TAMANHO = 50
-
-# Na primeira chamada pode ser None.
-# Nas seguintes, repetir o agora impresso no primeiro LOTE.
-AGORA_ISO = None
-
-# Colar aqui as linhas LOTE= das chamadas anteriores.
-ENTRADAS = r"""
-"""
-
-MESES = (10, 11, 12)
-NV = "[nao verificado]"
-EPS = 1e-7
-
-HE = {
-    "horas_extras_50": "minutos_extra_50",
-    "horas_extras_100": "minutos_extra_100",
-    "horas_extras_100_feriado": "minutos_extra_100_feriado",
-    "horas_extras_50_noturna": "minutos_extra_50_noturna",
-    "horas_extras_100_noturna": "minutos_extra_100_noturna",
-}
-
-
-class Prazo(BaseException):
-    pass
-
-
-def interromper(*_):
-    raise Prazo()
-
-
-def imprimir(rotulo, objeto):
-    print(
-        rotulo + json.dumps(
-            objeto, ensure_ascii=False, sort_keys=True
-        )
-    )
-
-
-def ler_lotes():
-    return [
-        json.loads(linha.strip()[5:])
-        for linha in ENTRADAS.splitlines()
-        if linha.strip().startswith("LOTE=")
-    ]
-
-
-def assinatura(ids):
-    return hashlib.sha256(
-        json.dumps(ids).encode()
-    ).hexdigest()
-
-
-def chave(caso):
-    return caso["mes"], caso["colab_id"], caso["data"]
-
-
-def diferenca(a, b):
-    if a is None or b is None:
-        return None
-    return a - b
-
-
-def medidas(horas):
-    if horas is None:
-        return {"h": NV, "min": NV}
-    return {
-        "h": round(horas, 8),
-        "min": round(horas * 60, 4),
-    }
-
-
-def cobertura(lotes, modo, mes):
-    selecionados = [
-        p for p in lotes
-        if p["modo"] == modo and p["mes"] == mes
-    ]
-
-    if not selecionados:
-        return 0, None
-
-    identidades = {
-        (p["universo"], p["assinatura"], p["agora"])
-        for p in selecionados
-    }
-
-    if len(identidades) != 1:
-        raise ValueError("universos divergentes")
-
-    n = selecionados[0]["universo"]
-    posicoes = set()
-
-    for p in selecionados:
-        if p["estado"] == "completo":
-            posicoes.update(range(p["inicio"], p["fim"]))
-
-    return len(posicoes), n
-
-
-def casos_i3(lotes, mes=None):
-    casos = {}
-
-    for p in lotes:
-        if p["modo"] != "i3" or p["estado"] != "completo":
-            continue
-        if mes is not None and p["mes"] != mes:
-            continue
-
-        for c in p["casos"]:
-            k = chave(c)
-            if k in casos and casos[k] != c:
-                raise ValueError("caso divergente entre lotes")
-            casos[k] = c
-
-    return casos
-
-
-def executar(lotes):
-    from django.db import connection, transaction
-    from django.utils import timezone
-
-    from colaboradores.models import Colaborador
-    from ponto.services import fechamento as F
-    from ponto.calculador import regras as R
-    from ponto.calculador.alimentacao import (
-        insumos_do_calculador,
-        rubricas_por_dia,
-    )
-    from ponto.models import DiaPago, FechamentoMensal
-    from ponto.services.dia_pago import dobra_da_folga_feriado
-    from folha.export import (
-        competencia_entregue,
-        classificar_export,
-        montar_linhas_export,
-        partes_da_linha,
-        hash_do_txt,
-        _rubricas_map,
-    )
-    from folha.services.vigia_txt import diff_de_linhas
-
-    agora = (
-        timezone.datetime.fromisoformat(AGORA_ISO)
-        if AGORA_ISO else timezone.now()
-    )
-
-    if lotes and any(
-        p["agora"] != agora.isoformat() for p in lotes
-    ):
-        raise ValueError("agora diferente")
-
-    pacote = {
-        "modo": MODO,
-        "ano": ANO,
-        "mes": MES,
-        "agora": agora.isoformat(),
-        "estado": "parcial_erro",
-        "universo": None,
-        "assinatura": None,
-        "inicio": INICIO,
-        "fim": INICIO,
-        "casos": [],
-        "apurados": 0,
-        "mensais_lidos": 0,
-        "sem_dia_atribuido": [],
-        "mensais": [],
-        "txt": [],
-    }
-
-    casos = {}
-    capturados = set()
-    alvos = defaultdict(set)
-
-    particionar_real = R.particionar_ft
-    do_dia_real = R.do_dia
-
-    def valores(resposta):
-        return {
-            r: (
-                float(resposta.valores[r])
-                if resposta is not None
-                and r not in resposta.nao_decide
-                and r in resposta.valores
-                else None
-            )
-            for r in HE
-        }
-
-    # Critério i3 original, fornecido no anexo x_1.
-    def capturar_i3(colab, resultado, particao, cache, l):
-        from ponto.calculador.alimentacao import (
-            periodos_bloqueados_do_motor,
-            tem_decisao_do_dia,
-        )
-
-        bloqueados = periodos_bloqueados_do_motor(resultado)
-        por_dia = defaultdict(list)
-        ini, fim = l["_data_ini"], l["_data_fim"]
-
-        for p in resultado.periodos:
-            if id(p) in bloqueados:
-                continue
-
-            d = resultado.dia_da_jornada.get(id(p))
-
-            if d is None:
-                pacote["sem_dia_atribuido"].append(colab.pk)
-            elif ini <= d <= fim:
-                por_dia[d].append(p)
-
-        mistos = {
-            d for d, ps in por_dia.items()
-            if {
-                tem_decisao_do_dia([p.decisao_intervalo])
-                for p in ps
-            } == {True, False}
-        }
-
-        respostas = {}
-
-        def observar_dia(**kw):
-            real = do_dia_real(**kw)
-            d = kw["dia"]
-
-            if d in mistos:
-                publicada = kw.get("he_publicada") is not None [nao verificado]
-
-                # Contraprova da i3, pelo mesmo consumidor.
-                sem_publicacao = (
-                    do_dia_real(**dict(kw, he_publicada=None))
-                    if publicada else real [nao verificado]
-                )
-
-                respostas[d] = (
-                    real, sem_publicacao, publicada [nao verificado]
-                )
-
-            return real
-
-        if mistos:
-            try:
-                with transaction.atomic():
-                    with patch.object(R, "do_dia", observar_dia):
-                        rubricas_por_dia(
-                            colab,
-                            resultado,
-                            ini,
-                            fim,
-                            insumos=insumos_do_calculador(
-                                colab, resultado, ini, fim,
-                                celulas=l["_cels_lote"],
-                            ),
-                            celulas=l["_cels_lote"],
-                            certa_cache=cache,
-                            tipo_escala=l["tipo_escala"],
-                            escala_colaborador=l["esc"],
-                            feriados=l["feriados"],
-                            particao_ft=(
-                                particao
-                                if l["feriado_classificado"]
-                                else None
-                            ),
-                            feriado_classificado=(
-                                l["feriado_classificado"]
-                            ),
-                            batidas_locais=[
-                                timezone.localtime(b.timestamp)
-                                for b in l["batidas"]
-                            ],
-                            dias_com_ausencia_inteira=(
-                                l["_dias_aus_inteira"]
-                            ),
-                        )
-            except Exception:
-                respostas.clear()
-
-        for d in sorted(mistos):
-            resposta = respostas.get(d)
-
-            if resposta is None:
-                real = sem = None
-                publicada = None [nao verificado]
-            else:
-                real, sem, publicada = resposta [nao verificado]
-
-            cel = l["_cels_lote"].get((colab.pk, d))
-            vr, vs = valores(real), valores(sem)
-
-            c = {
-                "mes": MES,
-                "colab_id": colab.pk,
-                "empresa_id": colab.empresa_id,
-                "data": d.isoformat(),
-                "escala_id": (
-                    cel.escala_geradora_id if cel else None
-                ),
-                "publicacao_capturada": publicada, [nao verificado]
-                "regra_real_h": vr,
-                "regra_sem_publicacao_h": vs,
-                "delta_publicacao_min": {
-                    r: (
-                        60 * (vr[r] - vs[r])
-                        if publicada [nao verificado]
-                        and vr[r] is not None
-                        and vs[r] is not None
-                        else None
-                    )
-                    for r in HE
-                },
-                "contribuicao_sem_decisao_min": {
-                    r: sum(
-                        float(getattr(p, atributo) or 0)
-                        for p in por_dia[d]
-                        if not tem_decisao_do_dia(
-                            [p.decisao_intervalo]
-                        )
-                    )
-                    for r, atributo in HE.items()
-                },
-            }
-            casos[chave(c)] = c
-
-    # MAIN: leitura dos valores diários provenientes do motor.
-    # dia_pago.py:197-208,261-268.
-    def capturar_main(colab, resultado, particao, l):
-        mapa = resultado.dia_da_jornada
-
-        por_dia = defaultdict(
-            lambda: {r: 0.0 for r in HE}
-        )
-        sem_dia = False
-
-        for p in resultado.periodos:
-            d = mapa.get(id(p))
-
-            if d is None:
-                sem_dia = True
-                continue
-
-            for r, atributo in HE.items():
-                por_dia[d][r] += float(
-                    getattr(p, atributo) or 0
-                )
-
-        for f in particao[1]:
-            if mapa.get(id(f[0])) is None:
-                sem_dia = True
-
-        if not sem_dia:
-            for f, he, noturna in dobra_da_folga_feriado(
-                particao[1], mapa
-            ):
-                d = mapa[id(f[0])]
-                por_dia[d]["horas_extras_100"] += he
-                por_dia[d]["horas_extras_100_feriado"] += he
-                por_dia[d]["horas_extras_100_noturna"] += noturna
-
-        if sem_dia:
-            pacote["sem_dia_atribuido"].append(colab.pk)
-
-        for d in sorted(alvos[colab.pk]):
-            dentro = l["_data_ini"] <= d <= l["_data_fim"]
-            c = {
-                "mes": MES,
-                "colab_id": colab.pk,
-                "empresa_id": colab.empresa_id,
-                "data": d.isoformat(),
-                "main_h": {
-                    r: (
-                        por_dia[d][r] / 60
-                        if dentro and not sem_dia
-                        else None
-                    )
-                    for r in HE
-                },
-            }
-            casos[chave(c)] = c
-
-    def capturar(colab, resultado, contexto, cache, **kwargs):
-        particao = particionar_real(
-            colab, resultado, contexto, cache, **kwargs
-        )
-
-        frame = sys._getframe(1)
-
-        if frame.f_code is F.recalcular_fechamento_mes.__code__:
-            if MODO == "i3":
-                capturar_i3(
-                    colab, resultado, particao,
-                    cache, frame.f_locals,
-                )
-            else:
-                capturar_main(
-                    colab, resultado, particao, frame.f_locals
-                )
-
-            capturados.add(colab.pk)
-
-        return particao
-
-    def conferir_gravado(leitura):
-        ids = {c["colab_id"] for c in casos.values()}
-
-        fotos = defaultdict(dict)
-
-        for f in DiaPago.objects.filter(
-            ano=ANO,
-            mes=MES,
-            tipo="dia",
-            colaborador_id__in=ids,
-            versao__in=("motor", "oraculo"),
-        ).values("colaborador_id", "data", "versao", *HE):
-            k = (
-                MES, f["colaborador_id"], f["data"].isoformat()
-            )
-            fotos[k][f["versao"]] = {
-                r: float(f[r]) for r in HE
-            }
-
-        for k, c in casos.items():
-            motor = fotos[k].get("motor", {})
-            oraculo = fotos[k].get("oraculo", {})
-
-            c["motor_gravado_h"] = motor
-            c["oraculo_gravado_h"] = oraculo
-            c["delta_gravado_oraculo_motor_min"] = {
-                r: (
-                    60 * (oraculo[r] - motor[r])
-                    if r in oraculo and r in motor
-                    else None
-                )
-                for r in HE
-            }
-
-        for f in FechamentoMensal.objects.filter(
-            ano=ANO, mes=MES, colaborador_id__in=ids
-        ).values("colaborador_id", *HE):
-            mensal = leitura.get(f["colaborador_id"])
-
-            if mensal is None:
-                continue
-
-            pacote["mensais"].append({
-                "colab_id": f["colaborador_id"],
-                "delta_lido_gravado_min": {
-                    r: 60 * (
-                        float(getattr(mensal, r)) - float(f[r])
-                    )
-                    for r in HE
-                },
-            })
-
-    def matriculas(linhas):
-        presentes = set()
-        for linha in linhas:
-            p = partes_da_linha(linha)
-            if p and p["reg"] == "10":
-                presentes.add(p["matricula"])
-        return presentes
-
-    # export.py:802-856 e vigia_txt.py:120-193.
-    def comparar_txt(empresa, registro, fechs, colabs):
-        itens = classificar_export(
-            empresa, MES, ANO, fechamentos=fechs
-        )
-        linhas, _ = montar_linhas_export(
-            empresa, MES, ANO, itens=itens,
-            fechamentos=fechs,
-        )
-
-        diff = diff_de_linhas(
-            registro.conteudo, linhas, itens=itens
-        )
-
-        antigas = matriculas(
-            (registro.conteudo or "").splitlines()
-        )
-        atuais = matriculas(linhas)
-
-        codigos = Counter(
-            (codigo or "").strip().zfill(10)
-            for codigo in Colaborador.objects.filter(
-                empresa_id=empresa.pk
-            ).values_list("codigo_dominio", flat=True)
-        )
-
-        tipos = defaultdict(set)
-        for rubrica in _rubricas_map(empresa).values():
-            tipos[rubrica.codigo_fopag.zfill(4)].add(
-                rubrica.tipo
-            )
-
-        saida = {}
-
-        for c in colabs:
-            mat = (c.codigo_dominio or "").strip().zfill(10)
-
-            if not c.codigo_dominio or codigos[mat] != 1:
-                saida[c.pk] = {"estado": "matricula_indeterminada"}
-                continue
-
-            if diff["desconhecidas"] or diff["datas_sem_dono"]:
-                saida[c.pk] = {"estado": "layout_indeterminado"}
-                continue
-
-            movimentos = []
-
-            for x in diff["valor_moveu"]:
-                if x["matricula"] != mat:
-                    continue
-
-                v, h = x["valor_vigente"], x["valor_hoje"]
-                r = x["rubrica"]
-
-                movimentos.append({
-                    "rubrica_txt": r,
-                    "vigente_cru": v,
-                    "hoje_cru": h,
-                    "delta_cru": h - v,
-                    "vigente_h": v / 100
-                    if tipos[r] == {"horas"} else None,
-                    "hoje_h": h / 100
-                    if tipos[r] == {"horas"} else None,
-                    "delta_min": (h - v) * 0.6
-                    if tipos[r] == {"horas"} else None,
-                })
-
-            porta = next(
-                (
-                    x["lado"] for x in diff["porta_moveu"]
-                    if x["matricula"] == mat
-                ),
-                None,
-            )
-
-            datas_moveu = any(
-                x["matricula"] == mat
-                for x in diff["datas_por_chave"]
-            )
-
-            if porta:
-                estado = "porta_moveu"
-            elif mat in antigas and mat in atuais:
-                estado = (
-                    "moveu" if movimentos or datas_moveu
-                    else "igual"
-                )
-            else:
-                estado = "ausente_dos_dois_txt"
-
-            saida[c.pk] = {
-                "estado": estado,
-                "porta": porta,
-                "valores": movimentos,
-                "datas_moveu": datas_moveu,
-            }
-
-        return saida
-
-    def conferir_txt(leitura):
-        grupos = defaultdict(list)
-        ids = {c["colab_id"] for c in casos.values()}
-
-        for c in Colaborador.objects.filter(
-            pk__in=ids
-        ).select_related("empresa"):
-            grupos[c.empresa_id].append(c)
-
-        for empresa_id, colabs in grupos.items():
-            empresa = colabs[0].empresa
-            reg = competencia_entregue(
-                empresa_id, MES, ANO, registro=True
-            )
-
-            resultados = {
-                c.pk: {
-                    "mes": MES,
-                    "colab_id": c.pk,
-                    "entregue": reg is not None,
-                    "exportacao_id": reg.pk if reg else None,
-                    "gravado": {"estado": "nao_entregue"},
-                    "recalculado": {"estado": "nao_entregue"},
-                }
-                for c in colabs
-            }
-
-            if reg is not None:
-                valido = (
-                    bool(reg.conteudo or not reg.total_linhas)
-                    and (
-                        not reg.hash_sha256
-                        or hash_do_txt(reg.conteudo or "")
-                  
-
-[truncado em 20000 de 32416 caracteres]
-
-_5920 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5921 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
