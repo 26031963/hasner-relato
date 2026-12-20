@@ -1,7 +1,154 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:32** · publicado em **20/12/2026 02:32** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:33** · publicado em **20/12/2026 02:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:33 · sessao 8c0aec19697e · BO-ROTULO-FILA-DO-VERIF-RF2 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir alcance e registrar as saidas simples, sem abrir construtor | onde: CLAUDE.md:233
+
+## 1. Entrada de obra
+
+A lei exige três condições cumulativas. O sistema ainda precisa da cura, o impacto precisa estar medido e uma solução simples na origem precisa ser insuficiente. Abaixo de 10 colaboradores, sem dinheiro errado já exportado, cabe saída simples. `CLAUDE.md:233-239`.
+
+O dado fornecido não contém contagens de colaboradores, dias afetados ou diferenças financeiras em produção. **Nenhuma entrada de obra está demonstrada neste momento.** [nao verificado]
+
+Para as sondas abaixo, contar colaboradores distintos, pares colaborador/dia do fato e chamados distintos. O dia deve vir de `dia_do_fato`, sem inventar uma data quando ela for desconhecida. `app/chamados/juizes.py:90-134`, `CLAUDE.md:28-29`.
+
+## 2. Exame dos nove itens, agrupados pela origem
+
+### Grupo A — Vocabulário e apresentação (1, 3, 6, 7 e 8)
+
+**FILA 1 — Estado desconhecido vira Encerrado**
+
+- **Já faz?** Parcialmente. O motor recusa estados desconhecidos, mas o rótulo apresenta `Encerrado` para estado vazio ou fora do mapa. A API pode entregar esse texto acompanhado de `pode_responder=True`. `app/chamados/catalogo/motor.py:125-138`, `app/chamados/services/verbos.py:162-176`, `app/api/views.py:1113-1122`.
+- **Quanto afeta?** Titular do chamado, leitor do histórico HTML e PDF. O filtro GET do PDF aceita inclusive código desconhecido sem chamado correspondente. `app/templates/relatorios/historico_chamados.html:122`, `app/relatorios/views.py:946-975`, `app/relatorios/pdf_chamados.py:88`.
+- **Sonda:** levantar estados fora de `ESTADOS`, contar chamados, colaboradores e dias alcançados pela janela do aplicativo. Conferir também PDFs emitidos com filtros desconhecidos, pelo `filtros_json`. `app/chamados/services/janela_colab.py:67-73`, `app/relatorios/models.py:59-63`. Resultado [nao verificado].
+- **Cabe na origem?** Sim. Rótulo explícito de estado desconhecido em `verbos.py` e validação do filtro na entrada do relatório. O motor já contém a autoridade dos estados válidos. `app/chamados/services/verbos.py:162-176`, `app/chamados/catalogo/motor.py:125-138`.
+
+**FILA 3 — Manual mistura as superfícies**
+
+- **Já faz?** A Central distingue o verbo administrativo, o detalhe apresenta a espera do colaborador e o registro apresenta o desfecho. O manual ainda mistura esses públicos e anuncia um seletor retirado da Central. `app/chamados/services/verbos.py:149-176`, `app/templates/core/manual.html:202,275-290`, `app/templates/chamados/painel_gestao.html:145-156`.
+- **Quanto afeta?** Usuários autenticados que consultam o manual, especialmente DP e supervisão. `app/core/views.py:329-331`. Sonda de acessos ao manual e colaboradores/dias dos chamados posteriormente atendidos por esses usuários. Exposição efetiva [nao verificado].
+- **Cabe na origem?** Sim. Corrigir a descrição das três superfícies e dos filtros existentes no manual. `app/templates/core/manual.html:199-202,249-260,275-295`.
+
+**FILA 6 — Carimbo e rodapé do detalhe local**
+
+- **Já faz?** O detalhe GLPI já apresenta `Encerrado em` e `Este chamado está encerrado.`. A casca local conserva as duas expressões antigas. `app/templates/chamados/detalhe.html:61,153`, `app/templates/chamados/detalhe_local.html:68,414`.
+- **Quanto afeta?** Quem abre o detalhe local de chamados encerrados. O carimbo representa a saída da vida e pode ser preservado na passagem de resolvido para fechado. `app/chamados/models.py:233-280`. Sonda dos chamados com `resolvido_em` e dos fechados que alcançam o rodapé, por colaborador e dia do fato. Acessos efetivos [nao verificado].
+- **Cabe na origem?** Sim. Acerto dos dois textos. `app/templates/chamados/detalhe_local.html:68,414`.
+
+**FILA 7 — Código cru no calendário**
+
+- **Já faz?** O produtor ainda entrega `status_local` diretamente ao tooltip. Também existe o valor especial `cadastro` para chamados agrupados. `app/colaboradores/services/calendario.py:547-567`, `app/templates/colaboradores/partials/_calendario_grade.html:120`.
+- **Quanto afeta?** Gestores que consultam calendário e gaveta de diagnóstico. `app/colaboradores/views.py:2082-2117`, `app/templates/colaboradores/partials/_drawer_diagnostico.html:37`. Sonda das grades que efetivamente apresentam `ticket_falta`, contando colaboradores e datas das células. Resultado [nao verificado].
+- **Cabe na origem?** Sim. O tooltip pode consumir o vocabulário existente, preservando o significado específico de `cadastro`. `app/chamados/services/verbos.py:149-176`, `app/colaboradores/services/calendario.py:560-567`.
+
+**FILA 8 — Tooltips literais**
+
+- **Já faz?** Ainda existem três ocorrências de `Em analise` associadas à data de uma mensagem, à área responsável e à distância do posto. `app/templates/chamados/detalhe.html:106`, `app/templates/chamados/fio_colaborador.html:229`, `app/templates/chamados/partials/_relatorio_geo.html:22`.
+- **Quanto afeta?** Leitores do detalhe GLPI, gestores no fio e leitores do relatório geográfico. O último componente atende também ao modal. `app/templates/chamados/detalhe_local.html:258`, `app/templates/chamados/partials/modal_fio.html:540`. Sonda dos chamados e dias que renderizam cada uma dessas três condições. Exposição efetiva [nao verificado].
+- **Cabe na origem?** Sim. Retirar o estado indevido dos tooltips ou descrever o próprio dado apresentado. `app/docs/LEIS-UI.md:77-85`.
+
+**Lei do grupo:** L-001 e L-002, fonte única e testemunha leitora. LEIS-UI § L7, vocabulário compartilhado. `CLAUDE.md:11-16`, `app/docs/LEIS-UI.md:77-85`.
+
+### Grupo B — Movimentos e instruções operacionais (4)
+
+**FILA 4 — Movimento oferecido diverge do permitido**
+
+- **Já faz?** O servidor já valida transições pela matriz central. Entretanto, os seletores oferecem destinos fixos, inclusive `aberto` como Reabrir. Para gestor comum, a transição de `resolvido` para `em_analise` é permitida e a transição para `aberto` é recusada. `app/chamados/models.py:133-165`, `app/chamados/catalogo/motor.py:102-108,140-155`, `app/templates/chamados/detalhe_local.html:392-397`.
+- O manual também promete saída da fila ao assumir a apuração, embora `em_analise` continue em `COBRANCA`. `app/templates/core/manual.html:209-210`, `app/chamados/catalogo/motor.py:29`.
+- **Achado adicional da mesma classe:** o formulário GLPI oferece os movimentos, mas seu endpoint apenas envia followup ao GLPI. O POST de `novo_status` não é consumido nesse caminho. `app/templates/chamados/detalhe.html:127-140`, `app/chamados/urls.py:13`, `app/chamados/views.py:304-339`.
+- **Quanto afeta?** DP, gestores e titulares dos atendimentos cuja transição esperada não ocorreu. A resposta livre local pode gravar mensagem e realizar a tentativa de transição em seguida. `app/chamados/services/acoes_chamado.py:296-339`. Sonda dos destinos oferecidos versus `pode_transicionar`, por perfil, chamado, colaborador e dia. Medir separadamente tentativas recusadas e uso do formulário GLPI. Resultado [nao verificado].
+- **Cabe na origem?** A instrução do manual admite acerto simples. A divergência operacional exige que a oferta consulte a autoridade da transição e que o formulário execute a ação prometida. `app/docs/LEIS-UI.md:23-37,39-54`.
+
+**Lei do grupo:** LEIS-UI L2 e L4, tela e ação consultam a mesma função e botão só existe quando age. L-007, escritor único. `app/docs/LEIS-UI.md:23-54`, `CLAUDE.md:23-26`.
+
+### Grupo C — Contexto da pergunta pendente (5)
+
+**FILA 5 — API perde a espera específica**
+
+- **Já faz?** O detalhe web e Meu Atendimento já usam a espera contextual. A API continua chamando `rotulo_para_pessoa` apenas com o estado. `app/chamados/views.py:223-240`, `app/chamados/services/fio.py:602-604`, `app/api/views.py:1116`.
+- A API já recebe tanto `perguntas_do_fio` quanto a partição `pendentes/historico`. O juiz de vitalidade e a autoridade da resposta também existem. `app/api/views.py:989-1013,1151`, `app/chamados/services/pergunta_no_app.py:65-79,106-118`, `app/chamados/juizes.py:1707-1720,1745-1753`.
+- **Quanto afeta?** Titulares de chamados visíveis com pergunta viva ainda aguardando texto. Sonda de divergência entre os rótulos produzidos pela API e pelo detalhe para o mesmo chamado, agrupando pela âncora canônica e contando colaboradores e datas das perguntas. `app/chamados/services/fio.py:98-117,226-252`. Quantidade e apresentação nos clientes nativos [nao verificado].
+- **Cabe na origem?** Cadastro e texto fixo são insuficientes. Cabe reutilizar o contexto já carregado e a autoridade existente. Equivalência integral dos universos e custo em consultas [nao verificado].
+
+**Lei do grupo:** L-002 e L-130. Uma autoridade para vitalidade e uma para resposta composta por instante e texto. `CLAUDE.md:14-16`, `app/chamados/juizes.py:1707-1720,1745-1753`.
+
+### Grupo D — SLA (2 e 9)
+
+**FILA 2 — Referência temporal implícita**
+
+- **Já faz?** Sim, quanto à conta. O prazo parte da última resposta do DP ou da abertura, se nunca houve resposta. A reabertura limpa `resolvido_em` e restaura a urgência. `app/chamados/services/sla.py:17-39`, `app/chamados/models.py:281-286`.
+- A frase permanece ambígua na nota e no push. `app/chamados/management/commands/alertar_chamados_sla.py:40-52`.
+- **Quanto afeta?** DP, [nome] e setores com competência DP que recebem o push. `app/chamados/push_utils.py:64-83`. Sonda dos avisos persistidos, separando referência na abertura e referência na última resposta, com colaboradores e dias dos chamados. `app/chamados/services/sla.py:17-23,42-45`. Resultado [nao verificado].
+- **Cabe na origem?** Sim. Explicitar na frase qual instante inicia a contagem, preservando a chave da ocorrência e a deduplicação. `app/chamados/services/nota.py:62-65,96-109`.
+
+**FILA 9 — Dois relógios no SLA**
+
+- **Já faz?** O parâmetro `agora` já existe em `qs_na_fila`, porém o cron não o repassa. `app/chamados/services/painel.py:158-190`, `app/chamados/management/commands/alertar_chamados_sla.py:25-32`.
+- A mesma omissão está em `vencidos_na_fila`. A Central também seleciona a fila antes de capturar `agora_sla`. `app/chamados/services/sla.py:56-65`, `app/chamados/services/painel.py:212,345,375-378`.
+- **Quanto afeta?** DP, destinatários do push e leitores dos contadores. O candidato é o chamado cujo silêncio vence entre a captura do primeiro instante e a seleção da fila. Sonda comparando os universos de `qs_na_fila` nos dois instantes e aplicando `sla.vencido` e `sla.ja_avisado`, inclusive corte do passivo e teto da passada. `app/chamados/management/commands/alertar_chamados_sla.py:25-39`. Colaboradores, dias e ocorrências reais [nao verificado].
+- **Cabe na origem?** O parâmetro existente resolve a inconsistência quando recebe o instante da borda. Aviso textual não resolve a corrida temporal. `app/chamados/services/painel.py:188-190`.
+
+**Lei do grupo:** L-002 e L-128, Clock Injection. O relógio é lido uma vez na borda e entregue ao julgamento. `app/docs/PLANO-PADROES.md:97-104`.
+
+## 3. Dinheiro e documentos já emitidos
+
+Para os **nove itens**, dinheiro errado já exportado em produção [nao verificado].
+
+Os itens puramente textuais têm efeito direto de apresentação nos caminhos examinados. Os itens 4, 5 e 9 podem interferir no atendimento, na percepção da cobrança ou no momento do aviso. `app/chamados/services/verbos.py:162-176`, `app/chamados/services/acoes_chamado.py:296-339`, `app/api/views.py:1116`, `app/chamados/management/commands/alertar_chamados_sla.py:25-52`.
+
+A sonda financeira deve cruzar os colaboradores/dias atingidos com as competências exportadas e o conteúdo preservado do TXT, apurando eventual diferença pela regra vigente. O PDF de histórico possui registro auditável próprio. `app/folha/models.py:75-86`, `app/relatorios/models.py:12-63`.
+
+## 4. Tabela de decisão
+
+**Obra condicionada** significa candidata técnica cuja entrada depende da medição exigida em `CLAUDE.md:233-239`.
+
+| Item | Veredito | Sítio da origem | Quem mais lê | Caso RED proposto |
+|---|---|---|---|---|
+| 1 | Saída simples | `verbos.py:162-176`, `relatorios/views.py:946` | API, histórico HTML/PDF, tags e pauta de resposta tardia (`resposta_tardia.py:61-64`) | Vazio e código desconhecido recebem identificação honesta. Filtro inválido recebe tratamento explícito. Sete estados válidos preservados. |
+| 3 | Saída simples | `templates/core/manual.html:202,275-295` | Central `painel.py:383-384`, histórico `historico_chamados.html:122` | Manual descreve corretamente Registro, Encerrado e Encerrado · Resolvido nas respectivas superfícies. |
+| 6 | Saída simples | `detalhe_local.html:68,414` | Casca GLPI `detalhe.html:61,153` | Fechado com carimbo apresenta os mesmos textos de encerramento nas duas cascas. |
+| 7 | Saída simples | `calendario.py:556-567` | Calendário e gaveta `_calendario_grade.html:120`, `_drawer_diagnostico.html:37` | Chamado em análise ganha rótulo humano. Agrupamento de cadastro preserva seu significado. |
+| 8 | Saída simples | `detalhe.html:106`, `fio_colaborador.html:229`, `_relatorio_geo.html:22` | Detalhe local e modal `modal_fio.html:540` | Tooltips de data, área e distância deixam de afirmar um estado indevido. |
+| 4 | Obra condicionada; manual com saída simples | `catalogo/motor.py:125-155`, `models.py:133-165` | Detalhes, fio, modal e painel de turno (`chamados_tags.py:98-108`) | Gestor comum pode retomar apuração de resolvido pela opção correta. Destino recusado não é oferecido. POST GLPI cumpre a ação anunciada. |
+| 5 | Obra condicionada | `services/fio.py:226-252`, `api/views.py:1116` | Meu Atendimento `fio.py:602-604`, detalhe `views.py:236`, partição do app `pergunta_no_app.py:106-118` | API e web concordam para pergunta viva sem resposta, respondida, morta, trancada e ancorada por destino. Conferir teto de consultas. |
+| 2 | Saída simples | `alertar_chamados_sla.py:40-52` | Central `painel.py:375-379`, dedup `sla.py:42-45` | Chamado de 72h, última resposta há 26h e reabertura há 1h. Nota e push identificam a referência de 26h, com uma só ocorrência. | [nao verificado]
+| 9 | Obra condicionada | `alertar_chamados_sla.py:25-32`, `sla.py:56-65` | `marcar_corte_sla.py:23`, `sla_vencido_sem_aviso.py:17`, painel `painel.py:212,345` | Silêncio expira entre duas leituras simuladas. Seleção e cálculo respeitam o instante da borda, com caso de controle no instante seguinte. |
+
+## 5. Fecho para o BACKLOG
+
+**DECIDIDO PELA LEI ENTRADA-DE-OBRA, seção 7b:** seis itens admitem saída simples (1, 2, 3, 6, 7 e 8). Três permanecem candidatos a obra (4, 5 e 9), sujeitos à medição de alcance e dinheiro exportado. `CLAUDE.md:233-239`.
+
+Manter a entrada **sem construtor**, acrescentando à sonda já solicitada dos itens 1 e 5 o alcance operacional de 4 e a divergência temporal de 9.
+
+Identidade Git do comboio, impacto efetivo em produção e execução dos REDs propostos [nao verificado].
+
+## 20/12 02:33 · sessao f8735e9bd4b4 · UI-PILULA-FILA-DO-VERIF-UH1 · sonda · origem=Code
+
+RESUMO: verde | proximo: registrar saida simples | onde: CLAUDE.md:235-238 [nao verificado]
+
+**1. Resultado da sonda:** 16 retratos, zero com `erros > 0` e zero sem o campo `erros`. (Saída fornecida, `mede.py:14-20`.)
+
+| Empresa PK | Competências de 2026 | Trava export | Retratos com erros |
+|---|---|---|---:|
+| 1 | 09 a 12 | Desligada | 0/4 |
+| 2 | 09 a 12 | Ligada | 0/4 |
+| 3 | 09 a 12 | Ligada | 0/4 |
+| 4 | 09 a 12 | Ligada | 0/4 |
+
+Empresas 20, 21 e 29 sem retratos e com trava desligada. (Saída fornecida, `mede.py:12-20`.)
+
+**2. Competências entregues:** três, todas de 09/2026, empresas 2, 3 e 4. Todas com zero erros. (Saída fornecida, `mede.py:19-20`.)
+
+**3. Limite da prova:** o defeito existe no código. Uma falha de medição incrementa `erros` e omite o colaborador do retrato. O export monta a retenção a partir dos colaboradores presentes, sem consultar `erros`. (`app/ponto/services/he_pendente_lavrado.py:147-162`, `app/folha/export.py:1109-1145`.)
+
+O lote seguinte sobrescreve o retrato anterior via `update_or_create`. (`app/ponto/services/he_pendente_lavrado.py:253-257`.)
+
+Erros em lotes anteriores, colaboradores e dias efetivamente afetados ou dinheiro errado já exportado: [nao verificado].
+
+**4. ENTRADA-DE-OBRA (2): saída simples.** Zero retratos atualmente com erros e nenhum colaborador ou dia prejudicado demonstrado pela sonda. O impacto necessário para justificar obra não foi demonstrado. (`mede.py:14-20`, `CLAUDE.md:235-238`.)
 
 ## 20/12 02:32 · sessao edd4b58fd0ad · UI-PILULA-FILA-DO-VERIF-UH1 · leitura · origem=Code
 
@@ -1675,82 +1822,4 @@ A sonda entregue ao coordenador conta proximidade entre rastros identificáveis 
 - **(3) Cabe na origem?** Requer restringir os campos gravados na porta existente. A validação numérica aceita um código antigo válido. `app/colaboradores/views.py:1382-1384,1461`.
 - **(4) Depende de juiz em obra viva?** Nenhuma dependência demonstrada. A classe LOST-UPDATE-AUSENCIA já pousou, aplicando releitura e `update_fields` em outra entidade. `app/docs/BACKLOG.md:2688`, `app/ponto/services/ausencia.py:817,1173,1981`.
 
-## 20/12 01:32 · sessao ee7860bbed84 · ENTRADA-DE-OBRA-1112-1620 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code confere RED e opus final confere APROVA-DIFF | onde: CLAUDE.md:46 [nao verificado]
-
-[Relatório r.md com o diff completo e as linhas exatas alteradas](/tmp/tmp.EI09bMrdoe/r.md).
-
-- Os dois textos foram inseridos literalmente. A LEI-AKITA conserva os 13 itens. `CLAUDE.md:46-49,259-262`
-- O extrator reconheceu os quatro nomes, inclusive `CASO-DE-ORIGEM-1812-0825`. `bin/tests/claude_md_regras.ref:18-19,77-78`
-- `claude_md_linhas.ref` permanece reservado à sessão. `bin/tests/test_claude_md_regras_preservadas.sh:116-138`
-
-**Mutantes para o Code:** apagar individualmente cada bloco inserido, preservando suas referências. O RED esperado acusa a falta dos respectivos nomes. `bin/tests/test_claude_md_regras_preservadas.sh:66-73`
-
-Suite e execução dos mutantes [nao verificado], conforme a PROVA. [nao verificado]
-
-## 20/12 01:29 · sessao 8fc41a444958 · ENTRADA-DE-OBRA-1112-1620 · leitura · origem=Code
-
-RESUMO: verde | proximo: inserir as duas frases pelo rito da petrea e atualizar as referencias | onde: CLAUDE.md:254 [nao verificado]
-
-### 1. Compatibilidade com a lei viva
-
-**Compatível, com uma ressalva de interpretação.**
-
-- A pergunta (2) mantém o limiar de 10 colaboradores e o destino dos casos abaixo dele. A estratificação qualifica a medição. `CLAUDE.md:247-249`, `x_1_aval_estratifica.txt:1`.
-- O LACO já exige medição pela função real. O novo corte reforça essa exigência, conforme também determina a LEI-AKITA 8. `CLAUDE.md:240-243`, `CLAUDE.md:29-30`.
-- A MENOS-E-MAIS continua aplicável. A estratificação serve à decisão de escopo e destino por causa. `CLAUDE.md:175-180`, `app/docs/LEIS.md:124`.
-- A ressalva é preservar a certificação do cálculo pela bateria de casos e pelas propriedades fixas. Usar a estratificação como certificação colidiria com a LEI-AKITA 13, a L-110 e a L-114. `CLAUDE.md:39-45`, `app/docs/LEIS.md:138`, `app/docs/LEIS.md:159`.
-- A origem literal do corte satisfaz a L-117. `app/docs/LEIS.md:140`, `x_1_aval_estratifica.txt:1`.
-
-A diferença de unidades já existe na cópia: colaboradores e dias na abertura, colaboradores e minutos por competência no LACO. O item (1) preserva ambas as medidas. `CLAUDE.md:247`, `CLAUDE.md:241-242`, `x_1_aval_estratifica.txt:1`.
-
-### 2. Alcance dos avais posteriores
-
-**Os dois avais decidiram o encerramento daquela obra.** O primeiro restringiu a investigação aos 17 FN das competências 10 e 12. O segundo destinou os 17 resíduos à lista e encerrou a obra. A regra geral do item (1) permanece vigente. `x_4_avais_posteriores.txt:1-2`, `x_1_aval_estratifica.txt:1`.
-
-### 3. Frase exata proposta
-
-> FOLHA-ESTRATIFICA (corte Ronald FOLHA-ESTRATIFICA-1712-1845). Em toda abertura, LACO e BO, QUANTO AFETA se responde por estratificacao, com afetados pelo rotulo do juiz real e filtro so por atributo de causa (nunca id de colab), testado no universo inteiro da comp ate falso positivo e falso negativo zerados e conferido na comp anterior sem ajuste.
-
-Fonte — `x_1_aval_estratifica.txt:1`.
-
-Inserir depois do trecho literal **“entrada como obra independente.”**, ao final da ENTRADA-DE-OBRA. `CLAUDE.md:254`.
-
-### 4. Frase do CASO-DE-ORIGEM
-
-**Cabe integralmente, sem ajuste.** O ponto de inserção continua sendo depois de:
-
-> novo por DIFF contra o velho e PROIBIDO, e amostra nao e prova. **L-110**.
-
-`CLAUDE.md:45`, `x_3_laudo_caso_de_origem.md:41-43`.
-
-A ampliação do LACO por CLASSE continua dentro do item (c). A sonda do caso de origem antecede a medição de impacto e a decisão. `CLAUDE.md:212-243`, `x_2_aval_caso_de_origem.txt:1`.
-
-### 5. Filtro que não consegue zerar
-
-**Lacuna.** O aval exige FP e FN zerados, mas não estabelece o procedimento geral quando isso é inalcançável. Os avais posteriores resolvem somente os resíduos daquela obra. `x_1_aval_estratifica.txt:1`, `x_4_avais_posteriores.txt:1-2`.
-
-### 6. Referências do selo
-
-Para as duas frases acima, entram estas três linhas em `bin/tests/claude_md_regras.ref`, em ordem lexicográfica:
-
-```text
-CASO-DE-ORIGEM
-FOLHA-ESTRATIFICA
-FOLHA-ESTRATIFICA-1712-1845
-```
-
-Conferido pelo extrator literal de `bin/tests/test_claude_md_regras_preservadas.sh:54-56`:
-
-```bash
-_regras() {
-  "$G" -oE '\bL-[0-9]{3}\b|\b[A-Z][A-Z0-9]*(-[A-Z0-9]+)+\b' "$1" | LC_ALL=C sort -u
-}
-```
-
-O mesmo commit deve atualizar `claude_md_linhas.ref`, conforme `bin/tests/test_claude_md_regras_preservadas.sh:116-124`.
-
-Resultado dos selos completos e hash Git da cópia [nao verificado].
-
-_5357 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5359 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
