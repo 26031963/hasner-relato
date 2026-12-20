@@ -1,9 +1,102 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:32** · publicado em **20/12/2026 18:31** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:32** · publicado em **20/12/2026 18:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 20/12 18:32 · sessao 4140943ad66f · - · - · origem=Ronald (tmux)
+## 20/12 18:32 · sessao e78d19d4e9bc · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: medir | proximo: completar i1 e i3, conferir os casos de origem e aplicar o LACO ao escopo reduzido | onde: app/docs/CORTES.md:717
+
+## 1. Decisão da obra
+
+**Manter a decisão de REDUZIR da x_1. A abertura da f21g aguarda a conclusão da medida.** O LACO-MEDE-IMPACTO exige conhecer quantos colaboradores são efetivamente afetados antes de decidir a continuidade da construção. `app/docs/CORTES.md:717`.
+
+| Classe | Resultado fornecido | Destino |
+|---|---|---|
+| i1 — proteção legada | Zero afetados em universo filtrado vazio | Completar cobertura. `cartorio.py:1476-1494` |
+| i2 — reconciliador | Zero afetados em 558 colaboradores | Saída simples para o universo observado. `reconciliar_grade.py:193-201` |
+| i3 — publicação mista | 13 expostos, 18 dia-colab, zero publicações capturadas | Completar medida de afetação. `alimentacao.py:720-753` |
+
+Fonte numérica dos três resultados: anexos x_2, x_3 e x_4 fornecidos. Reprodução independente [nao verificado].
+
+### Julgamento das três opções
+
+- **Pousar a f21f com lista:** vedado. A proteção legada, a prevalência da ata obsoleta e a publicação mista apresentam defeitos no caminho da fatia. O PRINCIPIO considera esses achados bloqueadores do pouso independentemente do volume encontrado. `CLAUDE.md:162-173`. [nao verificado]
+- **Construir a f21g reduzida:** caminho cabível se a medida justificar a continuidade da obra. `app/docs/CORTES.md:717,767`.
+- **Fechar com saída simples:** exige demonstrar menos de dez colaboradores afetados e ausência de dinheiro errado exportado. As condições permanecem [nao verificado]. `CLAUDE.md:233-238`.
+
+Há ainda uma medida obrigatória do problema original. O BACKLOG registra historicamente B1 com 207 dias/74 colaboradores e B2 com 93 dias/43 colaboradores. A incidência atual desses casos e sua cura pela f21f permanecem [nao verificado]. `app/docs/BACKLOG.md:2903`.
+
+## 2. As lacunas exigem nova medida?
+
+**Sim, para decidir entre construir e encerrar.** A lei já resolve o destino dos bloqueios de pouso e estabelece o limiar de continuidade. A satisfação desse limiar depende dos fatos medidos. `CLAUDE.md:162-170,233-238`, `app/docs/CORTES.md:717`.
+
+### i1 — medida mínima
+
+Completar a cobertura mediante uma contagem progressiva:
+
+1. Competências 10, 11 e 12, empresas e entregas vigentes, células julgadas, versões aplicáveis, impressões legadas e reescritas posteriores à lavra. `app/ponto/services/cartorio.py:162-165,1476-1494`.
+2. Examinar as exclusões da sonda e demonstrar que elas realmente afastam a reprodução indevida. Para os candidatos restantes, chamar `julgar_celula` em leitura e observar a guarda real. `app/ponto/services/cartorio.py:2533-2624`.
+3. Confrontar os DNAs pela trilha existente e medir eventual relavratura impedida, mudança de veredito e minutos. `app/ponto/portas/celula.py:1366-1386`.
+
+Se o censo completo comprovar ausência de competências entregues no universo pertinente, a própria condição da guarda resolve a incidência observada de i1. `app/ponto/services/cartorio.py:1460-1465,1489-1494`.
+
+### i2 — medida suficiente para o snapshot
+
+O zero observado sustenta saída simples para o passivo existente. A incidência depois da lavratura pela f21f permanece [nao verificado]. Caso o produtor escalar permaneça no contrato reduzido, a regressão do reconciliador continua sujeita ao portão do PRINCIPIO. `app/ponto/services/cartorio.py:1773-1800`, `CLAUDE.md:162-167`.
+
+### i3 — medida mínima
+
+A execução alcançou 787 de 1.352 colab-comp já enumerados. Novembro ficou incompleto e dezembro sequer foi alcançado, conforme x_4. A distribuição integral permanece [nao verificado].
+
+- Completar novembro e dezembro em lotes pelo fechamento real, aproveitando a sonda existente. `app/ponto/services/fechamento.py:648-672,1222-1227`.
+- Nos 18 dias conhecidos e nos novos dias mistos, identificar chegada ao consumidor, ausência de dia valorável, pendência de crédito, publicação efetiva ou falha de diagnóstico. `app/ponto/calculador/alimentacao.py:595-643,720-753`.
+- Quando houver publicação mista, confrontar a resposta do consumidor com a régua aplicável pela autoridade existente. Medir colaboradores efetivamente afetados e diferenças de minutos por rubrica, líquidas e absolutas. `app/ponto/calculador/regras.py:905-921`, `app/docs/LEIS.md:61`.
+
+Os 13 colaboradores satisfazem o limiar de **exposição**. A quantidade efetivamente afetada pela publicação indevida permanece [nao verificado].
+
+### Dinheiro errado exportado
+
+O zero fornecido corresponde à ausência de entregas entre os dias mistos observados. As comparações efetivas de TXT foram zero, conforme x_4. **Dinheiro errado exportado igual a zero permanece [nao verificado].**
+
+A igualdade das cinco rubricas entre as duas versões gravadas em 16 dias também tem alcance limitado. O mensal recebe os valores do motor, enquanto o calculador lavra a versão oráculo e o TXT lê o mensal. `app/ponto/services/fechamento.py:1215-1221,1504-1543`, `app/folha/export.py:802-856`.
+
+A medida mínima é censar os TXT vigentes nas competências pertinentes e, onde existirem entregas atingidas, confrontar o conteúdo entregue com o devido calculado em leitura, pela montagem real do TXT. Atribuir cada divergência ao seu dono. `app/folha/export.py:668-707,802-856`, `app/folha/services/vigia_txt.py:120-195`, `app/docs/LEIS.md:124`.
+
+Mesmo admitindo zero dinheiro errado exportado como premissa, ainda falta conhecer a quantidade de colaboradores efetivamente afetados.
+
+## 3. Escopo exato da eventual f21g reduzida
+
+Se a medida justificar continuidade, o contrato é o seguinte.
+
+| Componente | Escopo |
+|---|---|
+| Juiz da pausa | Preservar `periodos_do_dia` como autoridade declarada e o motor como consumidor da resposta em um único sítio. `app/docs/CORTES.md:767`, `app/core/juizes.py:1220` |
+| i1 | Condicionar a reprodução legada à evidência de conservação dos insumos, respeitando reescritas posteriores à lavra. Preservar a proteção legítima da fotografia entregue. `app/ponto/services/cartorio.py:1476-1494` |
+| i2 | Consumir o julgamento vigente da cobrança, preservar identidades escalares legítimas e faltas nominais devidas, respeitar cobertura e isenção antes das ações. `app/ponto/management/commands/reconciliar_grade.py:193-201,227-267,308-337` |
+| i3 | Exigir cobertura integral da decisão para substituir rubricas e valorações. Preservar o bloqueio total e a régua existente para os demais casos. Conferir a mesma condição em `reler`. `app/ponto/calculador/alimentacao.py:646-674,720-759`, `app/ponto/calculador/periodo.py:622-648,821-844` |
+
+A cura mínima ou a retirada efetiva dos caminhos regressivos é obrigatória para qualquer candidata ao pouso. O baixo volume observado permite reduzir investimento em funcionalidades, sujeito ao portão de regressão. `CLAUDE.md:162-180`. [nao verificado]
+
+**Ficam na fila:**
+
+- Duplicação histórica sem geradora, sob a O69, cuja reabertura exige caso medido. `app/docs/BACKLOG.md:1552`.
+- Mecanismos adicionais para sobreposição cadastral e composição financeira parcial, sujeitos à ENTRADA-DE-OBRA e à identificação do dono. `CLAUDE.md:175-180,233-238`, `app/docs/LEIS.md:124`.
+- Demais achados de x_1 elegíveis como saldo, após resolver eventual regressão no recorte mantido. `CLAUDE.md:162-170`.
+
+**PRONTO:** casos da L-031, L-084 e turno curto, incluindo col1023 de 06/11 e os sete casos do laço c71, verdes pela autoridade real. Zero derivação própria da pausa no motor, DIFF 10/11/12 por dono e rito completo de mão única. `app/docs/CORTES.md:719,728,767`.
+
+Os resultados atuais desses casos, os REDs das três curas e a certificação integral permanecem [nao verificado].
+
+## 4. Registro
+
+`DECIDIDO PELA LEI LACO-MEDE-IMPACTO-1712-1530: REDUZIR ESCOPO E COMPLETAR A MEDIDA ANTES DE ABRIR F21G OU ENCERRAR POR SAIDA SIMPLES | contestavel`
+
+Fundamento: `app/docs/CORTES.md:717,728,767`, `CLAUDE.md:162-180,212-238`, `app/docs/LEIS.md:61,124`.
+
+Comprovados menos de dez afetados e zero dinheiro errado exportado, encerra-se a candidata sem pouso, com saída simples registrada no RELATO e no BACKLOG. Confirmado impacto a partir de dez colaboradores ou dinheiro errado exportado, segue o rito do laço sobre o contrato reduzido. `CLAUDE.md:233-238`, `app/docs/CORTES.md:717`.
+
+## 20/12 18:32 · sessao 4140943ad66f · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
 RESUMO: achado | proximo: Code certificar RED-CERTO e suíte, Opus conferir | onde: app/escala/tests/test_o143_batida_sem_vinculo.py:320
 
@@ -2338,54 +2431,4 @@ Seletores: `app/colaboradores/management/commands/normalizar_identificadores.py:
 
 **Parecer:** obra para credenciais pelo alcance potencial superior ao corte de dez colaboradores. Saída simples para normalização. Ocorrência efetiva da corrida [nao verificado]. `CLAUDE.md:233-238`.
 
-## 20/12 18:10 · sessao 0a106a9ef48e · MAPA-TRAVAS · sonda · origem=Code
-
-RESUMO: saida simples | proximo: registrar f3 como inventário sem lacunas atuais | onde: CLAUDE.md:233-238
-
-**Sonda f3 concluída 1/1.** Recorte desde 21/09/2026 até a execução (`mede.py:18-20,155`, anexo).
-
-### 1. JÁ FAZ?
-
-Sim, parcialmente. O `save()` já calcula a próxima matrícula, trava o colaborador de maior matrícula e relê o máximo (`app/colaboradores/models.py:427-439`).
-
-Persistem duas fragilidades:
-
-- A edição completa pode adquirir a trava do colaborador editado antes da trava do alocador (`app/colaboradores/services/colaborador.py:84-92,152-160`).
-- A edição parcial pode calcular uma matrícula sem persistir esse campo (`app/colaboradores/services/colaborador.py:126-148`, `app/colaboradores/models.py:419-439`).
-
-### 2. QUANTO AFETA?
-
-| Medida | Colabs distintos | Dia-colab | Colabs em entregue | Fonte |
-|---|---:|---:|---:|---|
-| Matrícula ausente atual | 0/1016 | — | — | `mede.py:99-101` |
-| Atos com trilha | 538 | 624 | 0 | `mede.py:103` |
-| Última atualização | 532 | 532 | 0 | `mede.py:105-116` |
-| Edição genérica | 171 | 176 | 0 | `mede.py:105-116` |
-| Adição ao posto | 20 | 21 | 0 | `mede.py:105-116` |
-| Transferência | 80 | 100 | 0 | `mede.py:105-116` |
-| Adição e transferência no mesmo dia | 0/99 | 0/121 | 0 | `mede.py:118-121` |
-| Adição e edição no mesmo dia | 0/190 | 0/197 | 0 | `mede.py:127-130` |
-| Adição e última atualização no mesmo dia | 1/537 | 1/552 | 0 | `mede.py:131-134` |
-| Atos de atualmente sem matrícula | 0 | 0 | 0 | `mede.py:136-139` |
-
-Todos os dia-colab em competência entregue também resultaram em zero (`mede.py:89-97`, anexo).
-
-Os 538 colaboradores representam alcance observado das trilhas. O número comprovado de vítimas de corrida permanece [nao verificado].
-
-Dinheiro errado já exportado [nao verificado]. O identificador utilizado no TXT é `codigo_dominio` (`app/folha/export.py:838-850`).
-
-### 3. CABE NA ORIGEM?
-
-Sim. A alocação está concentrada no `Colaborador.save()` e as operações passam pela porta existente de colaborador (`app/colaboradores/models.py:415-439`, `app/colaboradores/services/colaborador.py:126-160`).
-
-Para a população atualmente medida, basta registrar a ausência de pendências cadastrais, conforme o critério da ENTRADA-DE-OBRA (`CLAUDE.md:233-238`, `mede.py:99-101`).
-
-### O que a sonda subestima ou superestima
-
-- **Subestima** episódios históricos porque usa a matrícula atual, o último carimbo de atualização e trilhas selecionadas. Transações abortadas e matrículas posteriormente preenchidas permanecem [nao verificado] (`mede.py:37-84`).
-- **Superestima** possíveis conflitos ao considerar edições genéricas e coincidências por dia civil como aproximação de concorrência (`mede.py:57-66,118-134`).
-- **Pode subestimar ou superestimar** a exposição a competências entregues ao usar a empresa atual e o dia do ato. A transferência pode mudar a empresa do colaborador (`mede.py:22-35,90`, `app/colaboradores/views.py:1514-1529`).
-
-**Veredito:** saída simples pelo dano cadastral observado de zero colaboradores, sem ocorrência medida em competência entregue. A dimensão histórica do risco de concorrência permanece [nao verificado] (`CLAUDE.md:233-238`, `mede.py:99-139`).
-
-_5866 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5867 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
