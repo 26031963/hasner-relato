@@ -1,7 +1,305 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 14:53** · publicado em **20/12/2026 14:53** (UTC-3)
+> Ultima resposta processada: **20/12/2026 14:55** · publicado em **20/12/2026 14:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 14:55 · sessao e51146cac1f0 · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e inteira | onde: app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:257
+
+## 1. Entrega
+
+- **D1:** renomeado para `test_RED_c1_par_persistido_recusa_e_colab_nao_reabre_resposta_retirada`. Preservada a primeira metade do teste. A segunda exige a recusa literal da porta, contador zero, fotografia idêntica da pergunta e igualdade integral dos atos persistidos. `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:241-264`
+- A busca pelo nome antigo encontrou somente sua declaração original na linha 241.
+- **D2:** controle já existente. A supervisão reabre em T3, o colaborador responde em T4 e consegue reabrir em T5, totalizando dois atos de REABERTURA. Aproveitada essa cobertura, conforme a instrução de evitar duplicação. `app/chamados/tests/test_saida_noturna_c56_ancora.py:169-187`
+- **D3:** acrescentado `q_texto_da_resposta` como `Predicado`, utilizando o `texto_vazio` da fonte. A composta e o juiz de resposta já estavam disponíveis no ambiente. Todas as asserções foram preservadas. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:323-330,362`
+
+O diff contém exclusivamente os dois arquivos autorizados.
+
+## 2. RED-CERTO
+
+| Testemunha | Mutante para o Code | Falha esperada |
+|---|---|---|
+| D1, resposta retirada pelo ato | Remover `pergunta_respondida(DecisaoPergunta.composta(p)) and` de `app/chamados/juizes.py:1970`. | A porta devolve sucesso e consome uma reabertura, derrubando a igualdade de `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:257`. |
+| D2, controle existente | Acrescentar em `app/chamados/juizes.py:1970` uma exclusão de toda pergunta com REABERTURA anterior, independentemente da resposta posterior. | A segunda reabertura recebe recusa, derrubando `app/chamados/tests/test_saida_noturna_c56_ancora.py:184`. |
+
+O D3 é uma adequação do ambiente de execução dos selos existentes. Seu mutante de preservação do lastro continua podendo retirar `and pergunta_sem_lastro_ou_viva(p)` de `app/chamados/juizes.py:1970`, atingindo as expectativas de proteção das perguntas terminais em `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:434,442,513,528`.
+
+Execução dos REDs e morte dos mutantes pelo Code [nao verificado].
+
+## 3. D4 — censo dos demais testes [nao verificado]
+
+| Local | Resultado esperado pela leitura |
+|---|---|
+| `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:302,335` | São os dois cenários cujo resultado muda com a rq6. Ambos já exigem o comportamento corrigido. |
+| `app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:247,264` | A precedência da cobrança da pendente viva já protege as respostas desde a rq5. |
+| `app/chamados/tests/test_e4c_f5_guarda_par_s143.py:30,120,133` | Continua exigindo sucesso, pois a DEVOLUÇÃO retira a validação e conserva a resposta. `app/chamados/models.py:5006-5007` |
+| `app/chamados/tests/test_ui_resposta_diz_o_que_e.py:299,333,400` | Os casos de RECUSA com texto residual já exigem leitura composta sem resposta vigente. As expectativas permanecem compatíveis. |
+| `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:561` | A divergência simulada está na validação. A resposta continua vigente. |
+
+Nenhuma outra expectativa incompatível identificada no censo por leitura. Resultado da suíte desses arquivos [nao verificado]. [nao verificado]
+
+## 4. Prova
+
+- **py_compile:** rc 0 nos dois arquivos alterados, com saída temporária removida após a compilação.
+- **C45 sem banco:** a execução direta encontrou `ModuleNotFoundError: django.template`, importado em `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:10`.
+- **Ensaio auxiliar em memória:** 10/10 casos passaram com um dublê de `Context` fornecido exclusivamente durante a execução. Os mesmos 10 casos passaram com o seletor anterior simulado em memória. Nenhuma diferença observada nas asserções.
+- **Django integral, RED-CERTO e inteira:** [nao verificado]. Homologação a cargo do Code e do opus verificador.
+
+LEI-AKITA: origem=app/chamados/juizes.py:1962, testemunha=DecisaoPergunta.composta, RED=chamados.tests.test_e4c_f5_guarda_reconciliador, quem-mais-le=app/chamados/models.py:2769, app/chamados/services/acoes_disputa.py:121, app/chamados/templatetags/chamados_tags.py:258, app/chamados/views.py:1375, app/api/views.py:2649, juizes novos=0, padrao=juiz unico.
+
+## 20/12 14:55 · sessao 0d1657c9b72f · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: corrigir a materialização escalar e a invalidação da impressão | onde: app/chamados/juizes.py:615, app/ponto/services/cartorio.py:515
+
+A volta registra 21.055 testes, zero vermelhos e Ruff zero (`x_5_volta.txt:1`). A ocorrência dos contraexemplos abaixo na frota permanece [nao verificado]. [nao verificado]
+
+## 6. Proteção da ata entregue
+
+**Curada conforme o contrato da f21b.**
+
+- No ramo sem adesão, a chamada original e a reprodução recebem as mesmas batidas, cobertura, chamados, DNA, isenção, cobertura parcial e `sem_adesao`. `app/ponto/services/cartorio.py:1515`, `:1524`.
+- No ramo ordinário, ambas compartilham `insumos`, `cel.dna`, `isento` e `detalhes`, inclusive veto, teto, encerramento, fio, cobertura parcial e classe do vínculo. `app/ponto/services/cartorio.py:1675`, `:1693`.
+- A reprodução respeita inclusive a inclusão condicional de `isento` pela versão. A condição mora dentro de `impressao_insumos`, que é chamada novamente com a versão anterior. `app/ponto/services/cartorio.py:584`.
+- Uma impressão anterior à introdução de `sem_adesao`, quando esse marcador agora vale, pode deixar de ser reproduzível. A relavratura já era possível na f20d, cuja proteção alcançava as identidades especiais. O mesmo vale para outros insumos efetivamente alterados. `x_7_delta.patch`, `app/ponto/services/cartorio.py:1440`, `:1530`.
+
+**Efeito sobre `forcar`.** São chamadores reais o comando `processar_cartorio --forcar`, a relavratura posterior à reescrita da célula, a segunda passada do próprio cartório e o comando administrativo de cobrar dia. A proteção ordinária agora prevalece sobre esses chamadores quando a impressão anterior é reproduzível e a competência está entregue. É a alteração expressa em D2 da f21b. `app/ponto/management/commands/processar_cartorio.py:29`, `:69`, `app/ponto/portas/celula.py:547`, `app/ponto/services/cartorio.py:1155`, `app/chamados/services/cobrar_dia.py:41`, `app/ponto/tests/test_intervalo_regressoes_f21.py:279`.
+
+**Ordem das travas.** O lote toma Empresa antes de Colaborador. Na entrada unitária em ordem inversa, a consulta ordinária usa `obrigatoria=False`, enquanto as identidades especiais continuam exigindo adiamento quando necessário. O teste verifica a relavratura dentro do próprio atomic. `app/ponto/services/cartorio.py:1062`, `:1091`, `:1429`, `:1445`, `:2510`, `app/ponto/tests/test_intervalo_regressoes_f21.py:263`.
+
+**FILA 1 — segunda fonte da versão.** A constante `VERSAO_INTERVALO_ESCALAR` declara 6, mas a proteção e a publicação consultam o literal 6. Uma renumeração da regra poderia alterar a declaração sem alterar os dois leitores. Hoje coincidem. `app/ponto/services/cartorio.py:162`, `:1440`, `:1727`.
+
+## 7. Versão da regra e emissão
+
+O dia da competência 10 recebe versão 4 mesmo diante de fato novo. O B5 verifica precisamente a relavratura desse dia sem introduzir a pergunta escalar. O estoque aberto da versão 5, alcançado pela versão 6, também tem RED próprio. `app/ponto/services/cartorio.py:304`, `:1727`, `app/ponto/tests/test_intervalo_regressoes_f21.py:300`, `app/ponto/tests/test_intervalo_regressoes_f20.py:344`.
+
+**BLOQUEIA 1 — duração alterada sem invalidar a impressão.**
+
+Contraexemplo de leitura:
+
+- Comercial previsto das 07:00 às 12:00, com duas batidas às 07:00 e 11:50. Duração cadastrada inicialmente de 295 minutos. A presença de 290 minutos não comporta o desconto escalar. O juiz devolve zero faltas escalares. `app/ponto/juiz_batida.py:262`, `:342`, `:840`.
+- O administrador corrige a duração para 60 minutos pela porta de cadastro. Essa edição é persistida. A derivação de `minutos_jornada` apresentada nessa porta é restrita à criação. `app/escala/services/cadastro_tipo.py:240`, `:282`, `:309`.
+- A duração cadastrada não integra o DNA produzido nem a impressão. Mantidos os demais campos, a regeneração considera a célula igual. `app/ponto/management/commands/gerar_celulas.py:104`, `app/ponto/portas/celula.py:349`, `app/ponto/services/cartorio.py:515`.
+- Com a célula ordinária já julgada na versão 6, a impressão igual permite o pulo antes de consultar novamente o juiz escalar. A falta que agora deveria produzir duas perguntas permanece sem publicação. `app/ponto/services/cartorio.py:1699`, `:1724`.
+
+A mesma lacuna afeta a afirmação de que somente a versão mudou quando a duração é alterada simultaneamente ao bump. A impressão não testemunha esse insumo. `app/ponto/services/cartorio.py:1442`, `:515`, `app/ponto/juiz_batida.py:155`.
+
+## 8. Consumidores da identidade escalar
+
+Todos os leitores diretos encontrados de `_marcos_cobrados` tratam a identidade de forma compatível.
+
+| Leitor | Tratamento |
+|---|---|
+| `_lampada` | Compara a identidade integral. `app/ponto/services/lastro.py:92` |
+| `marcos_inexistentes` | Consulta a identidade e o modo do DNA. `app/ponto/services/lastro.py:123` |
+| `marcos_acesos` | Separa escalares antes da leitura nominal. `app/ponto/services/lastro.py:228` |
+| `julgar` | Consulta a ata antes do caminho que usa `split(':')`. `app/ponto/services/lastro.py:384`, `:397` |
+| `_texto_da_nota` | Usa motivo, tipo e luz escalar. `app/ponto/services/lastro.py:467` |
+| `cobra_marcos_da_ata` | Reconhece o escalar antes do leitor nominal. `app/chamados/services/disputa_emissao.py:830` |
+
+Com `intervalo_livre` ausente, `marcos_inexistentes` devolve **False**, pois exige `is False` explícito. O cartório encerra por inexistência em sua lista `_velhos`, e o modelo usa a mesma resposta na guarda de reconciliação. A ausência da chave não autoriza esses dois encerramentos por inexistência. `app/ponto/services/lastro.py:133`, `app/ponto/services/cartorio.py:1944`, `app/chamados/models.py:1398`.
+
+**BLOQUEIA 2 — leitor residual na materialização da pergunta.**
+
+O problema está fora de `_marcos_cobrados`, em outro leitor do mesmo contexto.
+
+- O produtor publica `intervalo_volta`, tipo `E`, `hora=None`. A fábrica cria a pergunta de hora com o chamado-destino. `app/ponto/juiz_batida.py:267`, `app/chamados/services/disputa_emissao.py:924`.
+- `entrada_de_marco` rejeita essa entrada porque exige `_mk.get('hora')`. `app/chamados/juizes.py:615`.
+- O materializador perde a prova do tipo `E` e consulta o marco nominal mais próximo. `app/chamados/services/materializacao.py:550`, `:568`.
+- No próprio cadastro do B3, 07:00–16:00, a resposta correta de retorno do intervalo às 13:00 fica a 180 minutos da saída nominal `S`, dentro da tolerância de 240 minutos. O leitor da grade fornece os marcos das lâmpadas externas. `app/ponto/tests/test_intervalo_regressoes_f20.py:81`, `app/escala/services/leitor_celula.py:204`, `app/chamados/services/declaracao_texto.py:26`.
+- Ao tentar materializar a resposta, `_ts_tipo_do_plantio` recebe `S` para uma pergunta de retorno `E` e recusa a batida por suposto marco oposto. A porta real de materialização retorna sem plantar. `app/chamados/services/materializacao.py:729`, `:750`, `:1554`, `:1561`.
+
+É um chamado produzido legitimamente pela obra cuja resposta correta pode ser recusada pela perda da identidade escalar. O B3 insere as batidas posteriores diretamente pelo ORM, portanto não atravessa esse consumidor. `app/ponto/tests/test_intervalo_regressoes_f21.py:174`, `app/ponto/tests/test_intervalo_regressoes_f20.py:268`.
+
+**FILA 2 — identidade perdida na regeneração.** O marcador `orfa_regeneracao` filtra apenas marcos com hora. Um chamado com as duas identidades escalares passa pelo reconhecimento de cobrança órfã, mas não recebe o marcador. A fila correspondente também apresenta `[None, None]` como marcos cobrados. `app/ponto/management/commands/gerar_celulas.py:257`, `app/escala/services/regeneracao.py:148`, `:196`. Consequência adicional sobre fechamento [nao verificado].
+
+## 9. REDs e mutantes
+
+Os REDs financeiros utilizam cadastro, DNA, batidas ORM e apuração por fatia. B1 passa pelo fechamento mensal e consulta `DiaPago` de motor e oráculo. Os demais conferem diretamente motor, rubricas e releitura. `app/ponto/tests/test_intervalo_regressoes_f17.py:29`, `:70`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:264`, `app/ponto/tests/test_intervalo_regressoes_f21.py:28`, `:57`.
+
+Os REDs de ata atravessam `julgar_colab`, `julgar_celula` e `processar_cartorio`. A entrega é representada por uma linha ORM de `ExportacaoDominio`, reconhecida pelo juiz de entrega. `app/ponto/tests/test_intervalo_regressoes_f17.py:61`, `app/ponto/tests/test_intervalo_regressoes_f20.py:69`, `:77`, `app/folha/export.py:668`.
+
+### Mutações da f21b
+
+| Mutante | Mordida conferida pelo código e pelo placar |
+|---|---|
+| M1 | Batida de saída alterada em cinco minutos sem mover o carimbo de criação. Exige relavratura. `app/ponto/tests/test_intervalo_regressoes_f21.py:246`, `x_4_placar.txt:4` |
+| M2 | A perda da proteção quebra as duas fotografias entregues, com e sem `forcar`. `app/ponto/tests/test_intervalo_regressoes_f21.py:235`, `:279`, `x_4_placar.txt:5` |
+| M3 | A trava obrigatória impede a lavra ordinária dentro do atomic em ordem inversa. `app/ponto/tests/test_intervalo_regressoes_f21.py:263`, `x_4_placar.txt:6` |
+| M4 | `forcar` deixa de preservar a fotografia cujo único delta é a versão. `app/ponto/tests/test_intervalo_regressoes_f21.py:279`, `x_4_placar.txt:7` |
+
+### Demais mutações
+
+| Mutantes | Evidência |
+|---|---|
+| N1 | Déficit de 60 na folga multipar. `app/ponto/tests/test_intervalo_regressoes_f21.py:28`, `x_4_placar.txt:10` |
+| N2, N2b | HE publicada zero, positiva e com previsto zero. `app/ponto/tests/test_intervalo_regressoes_f21.py:83`, `:91`, `:126`, `x_4_placar.txt:11` e `:12` |
+| N3, N3b, N3c, N3d | Identidade, testemunha, inexistência e nota. `app/ponto/tests/test_intervalo_regressoes_f21.py:163`, `x_4_placar.txt:13` a `:16` |
+| N5 | Fato novo na competência 10. `app/ponto/tests/test_intervalo_regressoes_f21.py:300`, `x_4_placar.txt:9` |
+| N6 | Preservação de HE60. `app/ponto/tests/test_intervalo_regressoes_f21.py:126`, `:147`, `x_4_placar.txt:17` |
+| N7, N7b | Bloqueio total e preservação da pendência. `app/ponto/tests/test_intervalo_regressoes_f21.py:133`, `x_4_placar.txt:18` e `:19` |
+| N8 | Preservação das faixas positivas e demais casos financeiros. `app/ponto/tests/test_intervalo_regressoes_f21.py:91`, `x_4_placar.txt:20` |
+| N4b, N9 | Mortes registradas com múltiplos erros e falhas. `x_4_placar.txt:8`, `:21` |
+
+O motivo individual dos mutantes N permanece [nao verificado]. O anexo fornece nomes e contagens, sem os respectivos patches e rastros das asserções.
+
+## 10. Censo dos campos
+
+| Campo ou conjunto | Escritor e leitores conferidos |
+|---|---|
+| `intervalo_livre`, `marcos`, `dna_versao` | `gerar_celulas.py:104` publica. `juiz_batida.py:342`, `cartorio.py:515`, `:1725` e `lastro.py:133` leem. |
+| Duração cadastrada | `escala/services/cadastro_tipo.py:248` grava. `juiz_batida.py:155` lê. A ausência na impressão causa o bloqueio 1. |
+| Previsto e intervalo declarado | `escala/utils.py:1789`, `:2411`, `:2498` consomem `duracao_descontada_do_dia`. A autoridade do previsto está registrada em `app/docs/JUIZES.md:136`. |
+| `marcos_intervalo_faltantes`, `marcos_intervalo_acesos` | Juiz em `juiz_batida.py:842`, `:849`. Lavra em `cartorio.py:1746`, `:1751`. Leitores em `lastro.py:92`, `chamados/juizes.py:1027`, `:1068`, `:1559`, `relatorios/furos.py:66` e `folha/export.py:1335`. |
+| `marcos_faltantes`, `horario_previsto`, `atraso_min` do chamado | Emissão e atualização em `detectar_ausencias.py:560`, `:721`. Fábrica em `disputa_emissao.py:831`, `:980`. Leitores residuais nos bloqueio 2 e fila 2. |
+| `impressao`, `julgada_em`, `ata`, `veredito`, `protestos` | Cartório pelas portas de lavra e carimbo em `cartorio.py:2261`, `:2290`, `ponto/portas/celula.py:1646`, `:1817`. Proteção e idempotência em `cartorio.py:1432`, `:1698`. |
+| `decisao_intervalo`, `classe`, `classes`, `conservar_main`, `pausas`, `atribuicao`, descontos, déficit e segmentos | Juiz em `juiz_batida.py:226`, `:447`, `:1295`. Motor recebe e publica em `motor_calculo_v2.py:2287`, `:2291`. Leitura financeira em `alimentacao.py:646`, `periodo.py:353`, `regras.py:814`. |
+| `valoracao`, `base_financeira_main`, `base_he_comercial`, `regua_noturna`, `base_integral_noturna` | Juiz em `juiz_batida.py:881`, `:920`, `:946`, `:1334`, `:1338`, `:446`. Consumo em `motor_calculo_v2.py:2089`, `:2292`, `:3881`, `:1163`, `alimentacao.py:718`, `regras.py:896`. |
+| `parcelas`, `composicao_aberta`, `pendencia_credito`, `parcelas_referencia`, `credito_com_autoridade` | Juiz em `juiz_batida.py:1278`, `:1309`. Motor em `motor_calculo_v2.py:3138`; projeção em `alimentacao.py:630`, `diff_calculador.py:485`. |
+| HE50, HE100, dobra e subconjuntos noturnos | Motor em `motor_calculo_v2.py:2074`, `:2209`, `:1163`. Consumo em `alimentacao.py:722`, `regras.py:905`, `periodo.py:821`. |
+| `dias_sem_previsto_fora_da_janela`, períodos bloqueados | Motor em `motor_calculo_v2.py:1711`, `:3320`. Identificação e exclusão em `alimentacao.py:45`, `:127`, `:612`, `periodo.py:633`. |
+| `periodos_com_decisao_intervalo`, `he_publicada`, `valoracoes_intervalo` | Alimentação em `alimentacao.py:136`, `:722`, `:756`. Rubricas em `regras.py:815`, `:905`. Fechamento em `fechamento.py:1515`, `:1517`. |
+| `classes_intervalo`, `respostas_intervalo_f5`, `pendencias_credito` | Projeção em `alimentacao.py:638`, `:768`, `:779`; medição em `diff_calculador.py:485`, `:579`. |
+| Pontualidade, tupla com decisão e L-084 | `alimentacao.py:373`, `regras.py:292`, `motor_calculo_v2.py:1170`, `:1862`, `:1880`, `:3318`. |
+| `dias_entregues` | Corpo do cartório em `cartorio.py:1448`, `:1742`; seleção da célula retornada à borda em `:1246`. |
+
+O fechamento da cadeia de HE publicada é verificável nos consumidores da f21. A identidade escalar ainda tem um leitor concorrente que perde o tipo do marco, e a impressão omite a duração consumida pelo juiz. Esses são os dois bloqueios deste laudo. O censo exaustivo dos demais leitores transitivos e o alcance na produção permanecem [nao verificado]. [nao verificado]
+
+## 20/12 14:54 · sessao 0383e434032d · O38 · sonda · origem=Code
+
+RESUMO: bloqueia 2 | proximo: completar a medida e corrigir o recibo por pergunta na dz5 | onde: app/chamados/views_cobrar.py:227
+
+## 1. A sonda saiu completa?
+
+**Não.** O envelope registra `completa=0`, 537 erros e cobertura de apenas 247 das 542 disputas em B1 e B2 (45,6%). A autoridade `chamados.juizes.RAMOS_COM_BATIDA` está ausente.
+
+- 91 erros em B1, 445 na etapa disputa e um no lastro da origem.
+- 80,53 segundos de execução, nenhuma interrupção e nenhum bloqueio SQL. Prazo estourado [nao verificado].
+- Hash efetivamente executado [nao verificado].
+
+A ausência da autoridade compromete a classificação por testemunha de Batida, cuja decisão depende do ramo e do lastro. Os erros impedem tomar os totais de exposição como censo completo ou provar impacto inferior a dez colaboradores. Os registros parciais de guardas conservam seu valor. `app/chamados/juizes.py:751`, `app/docs/CORTES.md:744`.
+
+## 2. Impacto por competência
+
+### B1 — Contagem do par
+
+Dados do envelope, chave `medidas`. A interpretação decorre da validação conjunta e da contagem por iteração. `app/chamados/services/validacao.py:676–689`, `app/chamados/views_cobrar.py:227–232`.
+
+| Competência | Pares admitidos | Perguntas | Colabs | Dias | Minutos previstos |
+|---|---:|---:|---:|---:|---:|
+| 11/2026 | 2 | 4 | 2 | 2 | 1.320 |
+| 12/2026 | 1 | 2 | 1 | 1 | 480 |
+| Total parcial | 3 | 6 | 3 | 3 | 1.800 |
+
+Os três pares têm leitura favorável. Se efetivamente validados juntos, projetam três perguntas a menos no contador. A ocorrência real dos três cliques e a confirmação independente das Batidas [nao verificado]. `app/chamados/tests/test_bug_par_projetado.py:108–117`.
+
+### B2 — Repetição de aviso
+
+Dados do envelope, chaves `medidas` e `B2_donas_amostra`. Principais deduplicadas por disputa dentro de cada classe. As recusas por guarda são sustentadas pela porta de escrita, e `invalida` vem da previsão do leitor. `app/chamados/services/materializacao.py:877–894,991–1006,2124–2169`.
+
+| Competência | Evidência | Donas da recusa | Principais | Colabs | Dias | Avisos excedentes projetados | Minutos previstos |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 09/2026 | Guarda | 9 | 10 | 3 | 5 | 29 | 2.400 |
+| 09/2026 | Previsão | 5 | 11 | 3 | 5 | 16 | 2.820 |
+| 10/2026 | Previsão | 15 | 27 | 4 | 4 | 84 | 1.860 |
+| 11/2026 | Previsão | 1 | 2 | 1 | 1 | 1 | 480 |
+| 12/2026 | Guarda | 2 | 43 | 1 | 1 | 84 | 420 |
+
+Das guardas medidas:
+
+- K6, competência 09/2026, oito perguntas donas, dois colaboradores, quatro dias.
+- `DATA_EM_DISPUTA`, competência 09/2026, uma pergunta, um colaborador, um dia.
+- `DATA_EM_DISPUTA`, competência 12/2026, duas perguntas, um colaborador, um dia.
+
+`app/chamados/services/materializacao.py:2124–2169`.
+
+Deduplicando o envelope inteiro, B2 apresenta **32 perguntas donas, nove colaboradores distintos e 12 colaborador-dias**, parcialmente medidos. Setembro tem quatro colaboradores distintos entre as duas classes. `app/chamados/services/materializacao.py:2376–2384`.
+
+As 204 disputas com múltiplas admitidas representam exposição. Avisos efetivamente repetidos, validações concorrentes desfeitas e minutos financeiros efetivamente alterados [nao verificado]. `app/chamados/services/materializacao.py:2465–2492`.
+
+## 3. Uso real
+
+Registros por **competência atualmente associada à pergunta**, extraídos do envelope.
+
+| Competência | `val_perg_disp` linhas / perguntas distintas | Folga | Folga já existente | Não gravou |
+|---|---:|---:|---:|---:|
+| 10/2026 | 1.634 / 1.605 | 51 | 35 | 272 |
+| 11/2026 | 981 / 978 | 54 | 74 | 106 |
+| 12/2026 | 280 / 280 | 5 | 11 | 23 |
+
+`app/chamados/services/validacao.py:572,605,872–889`.
+
+Lotes da prévia, por **mês civil do clique**.
+
+| Mês | Cliques | Pedidas | Validadas no recibo | Recusadas no recibo |
+|---|---:|---:|---:|---:|
+| Outubro | 60 | 1.158 | 528 | 630 |
+| Novembro | 39 | 2.510 | 516 | 1.994 |
+| Dezembro | [nao verificado] | | | |
+
+`app/chamados/views_cobrar.py:396–410`.
+
+A auditoria reconheceu 113 registros de lote, dos quais 99 estão discriminados nessa tabela. Também há 1.002 registros `val_perg_disp` em outro formato. A reconciliação integral dos formatos [nao verificado].
+
+O volume demonstra uso frequente da autoridade de validação e do lote. A frequência específica do inline, a competência das perguntas do lote e a probabilidade de ocorrência de cada defeito [nao verificado]. `app/chamados/services/validacao.py:872–876`, `app/chamados/views_cobrar.py:407–409`.
+
+## 4. Decisão pela lei
+
+| Bloqueio | Alcança dez colaboradores? | Competência entregue? | Origem |
+|---|---|---|---|
+| B1 | Três medidos, total [nao verificado] | [nao verificado] | Preexistente na main |
+| B2 | Nove medidos, total [nao verificado] | Sim, dois colaboradores sob guarda K6 na 09 | Regressão de apresentação da dz4 |
+
+**B1 já existe na main.** A porta valida ambas as metades, mas o inline incrementa uma vez por retorno de sucesso. No contraexemplo isolado, a main devolve `validadas=1`, `pendentes=1`. A dz4 corrige as pendências para zero e conserva a contagem incorreta de validações. `app/chamados/services/validacao.py:684–689`, `app/chamados/views_cobrar.py:204–232`, anexo x_1, seção 1.
+
+**B2 é regressão da dz4.** Na main, a casca concatena o aviso, mas o JavaScript apresenta a contagem no sucesso ou somente o primeiro aviso na recusa. A dz4 passa a apresentar múltiplas mensagens, permitindo repetir a mesma dona da recusa. `app/chamados/services/acoes_disputa.py:66–74`, `app/templates/chamados/partials/_lista_chamados.html:156–168`, anexo x_1, seção 1.
+
+O K6 comprova exposição de competência entregue a uma tentativa recusada. Dinheiro exportado incorretamente [nao verificado]. `app/chamados/services/materializacao.py:2124–2131`.
+
+**DECIDIDO PELA LEI — PRINCÍPIO 7b e LACO-MEDE-IMPACTO: continuar com escopo reduzido à entrega obrigatória | contestavel.**
+
+- B1 seria candidato à redução por volume se o censo completo comprovasse o limite. A entrega obrigatória da O38 exige contagem correta.
+- B2 deve ser curado pela regra da regressão criada pela volta, independentemente do volume.
+
+`CLAUDE.md:162–167,233–238`, `app/docs/CORTES.md:744`, `app/docs/BACKLOG.md:1499`.
+
+O corte por classe já está presente nesta cópia e manda disparar o laço mesmo com redução do placar quando a classe se repete. `app/docs/CORTES.md:854–857`.
+
+## 5. Contrato da dz5, por item da seção 6 de x_1
+
+| Sítio | Destino |
+|---|---|
+| `app/chamados/services/validacao.py:684–706,908–913` | **Curar.** Conservar as PKs efetivamente validadas, incluindo a irmã Carolina do par. |
+| `app/chamados/services/validacao.py:124–141,916–931` | **Curar.** Consolidar a recusa por dona, preservar causas distintas e erros sem dono. |
+| `app/chamados/services/acoes_disputa.py:42–74` | **Curar.** Separar mensagem própria e avisos das irmãs, preservando as respostas do detalhe e do fio. |
+| `app/chamados/views_cobrar.py:172,204–232` | **Curar.** Contar por PK selecionada, relida pela composta vigente, e calcular pendências na mesma leitura final. |
+| `app/chamados/services/validacao.py:1144–1225` | **Curar.** Usar a mesma unidade no lote, preservando a classe A. A elegibilidade simultânea das duas metades [nao verificado]. |
+| `app/templates/chamados/partials/_lista_chamados.html:156–168` | **Curar.** Um toast com contagem e avisos consolidados por dona. |
+
+**Lista ou aviso ao DP:**
+
+- As oito perguntas barradas por K6 devem conservar a competência entregue e seguir para Pauta DP. `app/chamados/services/materializacao.py:877–894`.
+- As três perguntas com `DATA_EM_DISPUTA` devem indicar a necessidade de conferência da data. `app/chamados/services/materializacao.py:2135–2169`.
+- As 21 recusas previstas como `invalida` entram como lista a conferir. Seu desfecho efetivo [nao verificado].
+
+Os cinco REDs da seção 6 continuam pertinentes ao contrato de contagem e apresentação. A corrida efetiva em produção [nao verificado]. `app/chamados/services/disputa_emissao.py:1801`, `app/chamados/views_cobrar.py:204–232`.
+
+N1 e N3 permanecem dúvidas do laudo. N2 e N4 são lacunas de cobertura descritas no anexo x_1, seção 7. `CLAUDE.md:166–167`.
+
+## 6. Pergunta 25092
+
+O envelope registra para col504, competência 09/2026:
+
+- Disputa 4009 resolvida, K6 entregue e K4 destrancada.
+- Validação na coluna e na composta ausentes.
+- Materialização em 29/10/2026.
+- C6 morta, L-130 não respondida.
+- Zero Batidas vinculadas.
+- Veto F6 e lastro efetivo [nao verificado].
+
+O estado atual **muda o ponto de partida do caso de origem**. O carimbo de materialização pode corresponder a encerramento sem Batida, conforme o ramo do juiz. `app/chamados/juizes.py:751–810`.
+
+A execução original exigida pelo BACKLOG permanece pendente de prova, com competência trancada e aberta na sombra, examinando mensagem, validação, materialização e Batida. A cura do BO original [nao verificado]. `app/docs/BACKLOG.md:1499`.
 
 ## 20/12 14:53 · sessao dab7950dec75 · INTERVALO-PRE-ASSINALADO-CONTRATO · verificador · origem=Code
 
@@ -2306,198 +2604,4 @@ REDs para a construção, ainda sem execução [nao verificado]:
 
 Leitura integralmente sem escrita, dentro da quota de 19 comandos.
 
-## 20/12 14:40 · sessao e57208d0b439 · O38 · leitura · origem=Code
-
-RESUMO: continuar | proximo: medir o impacto por classe e corrigir o resultado por pergunta relida | onde: app/chamados/views_cobrar.py:211
-
-## 1. B1 e B2 — procedem?
-
-### B1 — CONFIRMADO
-
-O inline conta iterações bem-sucedidas, embora uma iteração possa validar duas perguntas.
-
-- O emissor produz as duas metades do intervalo. `app/chamados/services/disputa_emissao.py:1287–1307`.
-- A primeira validação carimba a irmã e exige que ambas sejam materializadas antes de concluir o savepoint. `app/chamados/services/validacao.py:684–689`.
-- O inline incrementa a contagem uma vez. Quando chega à segunda metade, o C6 já a considera morta e o inline pula a iteração. `app/chamados/views_cobrar.py:230–235`, `app/chamados/juizes.py:1603–1606`.
-
-Resultado demonstrável pelo código.
-
-| Testemunha | Quantidade |
-|---|---:|
-| Perguntas validadas | 2 |
-| Batidas criadas no contraexemplo | 2 |
-| `validadas` no JSON | 1 |
-| `pendentes` no JSON | 0 |
-
-`app/chamados/tests/test_bug_par_projetado.py:108–117`, `app/chamados/views_cobrar.py:234–244`.
-
-O defeito demonstrado está na resposta. As duas validações e as duas batidas são sustentadas pelos escritores existentes. `app/chamados/services/validacao.py:684–689`.
-
-Também procede o subcaso concorrente. Uma validação contabilizada pode ser desfeita entre iterações, enquanto `pendentes` é calculado posteriormente. A resposta passa a reunir estados de momentos diferentes. `app/chamados/views_cobrar.py:221–242`, `app/chamados/services/disputa_emissao.py:1801`.
-
-### B2 — CONFIRMADO
-
-O materializador percorre as irmãs validadas e ainda não materializadas a cada chamada. A mesma irmã recusada pode, portanto, retornar nas duas validações principais. `app/chamados/services/materializacao.py:2401–2409`, `app/chamados/services/materializacao.py:2493–2521`.
-
-A casca concatena o aviso das irmãs à mensagem própria de cada principal. O JavaScript deduplica a frase inteira, conservando frases diferentes que contêm o mesmo aviso. `app/chamados/services/acoes_disputa.py:52–54`, `app/templates/chamados/partials/_lista_chamados.html:174–175`.
-
-O erro demonstrado é de apresentação. A repetição do mesmo motivo de recusa não duplica sua gravação nem a ocorrência no fio, pois o escritor verifica se o motivo mudou. `app/chamados/services/materializacao.py:1926–1940`.
-
-Ocorrências concretas de B1 e B2 em produção e eventuais consequências financeiras indiretas [nao verificado].
-
-## 2. Comparação com a base e bloqueio do pouso [nao verificado]
-
-A main e a base `afcf9e23b0fead32de0f988c0e1dfd233012b2e2` não estão disponíveis para comparação Git nesta cópia. A atribuição exata do nascimento de cada defeito à O38 fica [nao verificado].
-
-| Achado | Comparação possível | Decisão pelo PRINCÍPIO |
-|---|---|---|
-| B1 | A dz2 já contabilizava por resultado de cada ação. A dz4 passou a ler a validação composta, conservando a unidade errada da contagem. | **Bloqueia.** Contagem incorreta no caminho da própria entrega. | [nao verificado]
-| B2 | A dz2 omitia o aviso no sucesso. A dz4 passou a mostrá-lo, podendo repeti-lo. O comportamento anterior à obra permanece [nao verificado]. | **Bloqueia.** Apresentação incorreta no caminho da própria entrega. | [nao verificado]
-
-Anexo x_2, seção 6, e `app/chamados/views_cobrar.py:230–244`, `app/templates/chamados/partials/_lista_chamados.html:168–177`.
-
-A O38 é **VALIDACAO-QUE-NAO-GRAVA-DIZ-O-MOTIVO**. Sua entrega inclui motivo verdadeiro e unificação dos toasts com contagem. `app/docs/BACKLOG.md:1499`.
-
-Mesmo que a main tenha os mesmos defeitos, ambos permanecem bloqueantes pelo bug provado no caminho da fatia e pela entrega obrigatória incompleta. Essas são condições expressas do PRINCÍPIO, além da regressão criada pela volta. A dúvida também bloqueia. `CLAUDE.md:162–167`.
-
-## 3. QUANTO AFETA
-
-O impacto depende das situações alcançáveis pelas funções reais. `app/docs/CORTES.md:736,743`.
-
-| Classe | Contagem de leitura necessária |
-|---|---|
-| B1 — Par | Colaboradores, competências e pares de perguntas vivas respondidas para os quais `par_do_intervalo` admite a validação conjunta. Medir a diferença entre perguntas validadas e perguntas contabilizadas. |
-| B1 — Concorrência | Perguntas inicialmente contabilizadas cuja validação vigente mudou antes da resposta final. |
-| B2 — Aviso | Disputas com múltiplas validações no mesmo clique e uma mesma irmã validada, não materializada, sujeita à recusa repetida. Contar avisos excedentes por PK dona da recusa. |
-
-Fontes das condições de seleção e pertencimento às classes — `app/chamados/services/materializacao.py:186–252,2401–2409`, `app/chamados/views_cobrar.py:179–244`, `app/chamados/services/validacao.py:126–141`.
-
-A medida deve apresentar colaboradores distintos, dias e minutos por competência e por causa, conferindo os falsos positivos e negativos no universo da competência e na anterior. `app/docs/CORTES.md:736,743`.
-
-O efeito direto demonstrado desses dois erros de apresentação sobre os minutos gravados é zero. O número de colaboradores afetados, a frequência dos cliques, as corridas efetivamente ocorridas e o impacto indireto estão [nao verificado].
-
-O censo histórico de 105 perguntas, das quais 52 eram alvo do materializador e 53 estavam fora do alvo, não mede esses dois contraexemplos. `app/docs/BACKLOG.md:1499`.
-
-**Não há prova de estar abaixo do limite de dez colaboradores.** A aplicação desse limite permanece [nao verificado]. `CLAUDE.md:233–238`, `app/docs/CORTES.md:736`.
-
-## 4. Mesma classe dos bloqueios da dz2?
-
-**Sim, para ambos.**
-
-| Dz4 | Dz2 | Classe comum |
-|---|---|---|
-| B1 — «O inline deixa de contar uma metade do intervalo validada» | B2 — «O inline conta uma validação efetiva como pendente» | Contagem da resposta divergente da validação efetivamente vigente. |
-| B2 — «A mesma irmã recusada pode aparecer duas vezes no aviso» | B3 — «A interface inline perdeu o aviso da irmã recusada» | Perda de fidelidade na apresentação do resultado das irmãs. |
-
-Trechos dos anexos x_1, seção 1, e x_2, seção 6. A correspondência está em `app/chamados/views_cobrar.py:230–244` e `app/templates/chamados/partials/_lista_chamados.html:168–177`.
-
-O subcaso concorrente do novo B1 também pertence à classe do B1 da dz2 — «O fallback pode afirmar uma validação que já foi desfeita». A correção passou a existir dentro do serviço individual, mas a agregação ainda reúne leituras de instantes distintos. Anexo x_2, seção 3, `app/chamados/services/validacao.py:883–892`, `app/chamados/views_cobrar.py:221–244`.
-
-Pela redação de PARADA 3, o arquivo do `onde` se repetiu, mas os bloqueios caíram de três para dois. O critério original de disparo pelo placar não se completou. `CLAUDE.md:212–218`. Repetição dos mesmos vermelhos na suíte inteira [nao verificado]. [nao verificado]
-
-O corte **ENTRADA-E-LACO-POR-CLASSE-1912-1600** não foi localizado nesta cópia do CORTES.md. Sua redação e eventual alteração desse critério estão [nao verificado].
-
-## 5. Caminho — CONTINUAR
-
-**DECIDIDO PELA LEI — PRINCÍPIO 7b e MENOS-E-MAIS: continuar | contestável**, condicionado à medida de impacto e à conferência do caso de origem antes de abrir outra volta. `CLAUDE.md:162–180`, `app/docs/CORTES.md:736,747`.
-
-- **Contra reduzir:** retirar a correção da contagem e dos avisos compromete a entrega expressa da O38. O limite que autorizaria redução a aviso ou lista ao DP permanece sem medida. `app/docs/BACKLOG.md:1499`, `CLAUDE.md:235–238`.
-- **Contra redesenhar:** já existem o mapa de desfechos por PK, a leitura composta e o identificador do dono do erro. O defeito está em como essas testemunhas são consumidas. `app/chamados/services/validacao.py:126–141,882–884`, `app/chamados/models.py:5150–5163`.
-- **Contra continuar:** a repetição da classe mostra que as correções individuais deixaram aberta a agregação. Outra volta restrita aos dois exemplos do inline deixaria os consumidores irmãos expostos. `app/chamados/views_cobrar.py:211–244`, `app/chamados/services/validacao.py:1232–1283`.
-
-A O38 também exige reconferir o caso original da pergunta 25092, com competência trancada e aberta, examinando a mensagem, o carimbo e a Batida. A execução dessa sonda na dz4 está [nao verificado]. `app/docs/BACKLOG.md:1499`, `app/docs/CORTES.md:747`.
-
-## 6. Menor conjunto de mudanças
-
-### Correção comum na origem
-
-| Sítio | Mudança proposta |
-|---|---|
-| `app/chamados/services/validacao.py:684–706,882–970` | Preservar, no retorno, o mapa de desfechos por PK já recolhido; incluir a validação indireta do par e distinguir o que ficou por outro ato. |
-| `app/chamados/services/validacao.py:126–141,973–988` | Reunir recusas pelo dono identificado por `dono_do_erro`. Apresentar as causas próprias de cada irmã uma vez, conservando erros sem dono. |
-| `app/chamados/services/acoes_disputa.py:34–54` | Entregar separadamente mensagem própria e avisos identificados por pergunta. Preservar os retornos HTTP do detalhe e do fio. |
-| `app/chamados/views_cobrar.py:144–148,211–244` | Conservar as PKs da seleção inicial e os desfechos recolhidos. Ao fim, reler o conjunto sob a trava existente e calcular a contagem pela validação composta vigente de cada pergunta. Recalcular pendências pela C6 e L-130 na mesma leitura final. |
-| `app/chamados/services/validacao.py:1230–1283` | Aplicar a mesma unidade ao lote, respeitando sua seleção por classe A e as reconferências sob trava. |
-| `app/templates/chamados/partials/_lista_chamados.html:168–177` | Consumir os avisos já consolidados por pergunta. |
-
-A contagem final precisa distinguir a validação que permaneceu da validação desfeita ou realizada por outro ato. Uma pergunta validada sem plantio pode legitimamente aparecer em `validadas` e `nao_gravados`, mas sua validação vigente a retira de `pendentes`. `app/chamados/models.py:5150–5163`, `app/chamados/juizes.py:1603–1606`, `app/chamados/services/validacao.py:928–934`.
-
-Essa correção cabe nas autoridades existentes, conforme L-130 e MENOS-E-MAIS. `app/docs/LEIS.md:153`, `CLAUDE.md:175–180`.
-
-### Outros casos encontrados da mesma classe
-
-| Porta | Achado |
-|---|---|
-| Inline | A reabertura entre iterações pode tornar inconsistente a contagem acumulada. `app/chamados/views_cobrar.py:221–242`. |
-| Lote | Uma irmã selecionada e validada indiretamente pode aparecer como recusada por «Ja validada», enquanto somente a primeira metade entra na contagem. A execução com as duas referências efetivamente elegíveis à classe A está [nao verificado]. `app/chamados/services/validacao.py:1256–1281,1383–1401`. |
-| Lote | A recusa da irmã desaparece do resultado quando a principal cria batida. O teste existente comprova a recusa e espera as duas listas vazias. `app/chamados/tests/test_validar_diz_o_desfecho.py:202–213`. |
-| Lote | Quando várias principais recebem mensagens compostas, a mesma irmã pode constar de vários motivos. `app/chamados/services/validacao.py:1275–1281`, `app/chamados/services/acoes_disputa.py:52–54`. |
-| Detalhe e fio | Os ramos `nao_gravou` e `ok=False` deixam de apresentar irmãs presentes no retorno. `app/chamados/services/acoes_disputa.py:47–54`, `app/chamados/services/validacao.py:889–891,928–934`. |
-| Todas as cascas | `aviso_das_irmas` reúne os IDs de todas as recusadas, mas traduz exclusivamente `irmas[0]`. Irmãs com causas distintas podem receber uma explicação comum incorreta. `app/chamados/services/validacao.py:978–988`. |
-
-### Outros leitores a preservar ou adaptar
-
-- Detalhe e fio/modal. `app/chamados/views.py:534`, `app/chamados/services/fio.py:891`.
-- Lote JSON, preview e Copiloto. `app/chamados/views_cobrar.py:291–297,417–421`, `app/templates/chamados/partials/_lote_preview.html:6–9`, `app/templates/core/_copiloto.html:254–256`.
-- Resposta e trilha do lote pela IA. `app/core/views_ia.py:181–203`.
-- Correção administrativa, declaração de texto, grade, API de foto e comando de classe A, consumidores diretos de `validar_pergunta`. `app/chamados/services/acoes_disputa.py:458`, `app/chamados/services/declaracao_texto.py:747`, `app/ponto/services/veredito_celula.py:310`, `app/api/foto_recebida.py:96`, `app/chamados/management/commands/validar_classe_a.py:132`.
-
-### REDs que devem morder a dz4
-
-1. **Par pelo POST inline:** aproveitar o cenário existente do intervalo, exigindo duas validações, duas batidas, `validadas=2` e `pendentes=0`. A contagem atual devolve um. `app/chamados/tests/test_bug_par_projetado.py:138–153`, `app/chamados/views_cobrar.py:230–235`.
-2. **Par pelo lote:** demonstrar as duas referências em classe A antes do POST e exigir duas validações, sem recusa indevida da segunda. `app/chamados/services/validacao.py:1256–1281`.
-3. **Aviso repetido:** ampliar o teste existente para duas principais aceitas e uma mesma irmã recusada. Exigir uma ocorrência da PK e da causa no recibo e no toast executado pelo JavaScript real. `app/chamados/tests/test_validar_diz_o_desfecho.py:330–381`.
-4. **Reabertura entre itens:** exigir que a pergunta cuja validação foi desfeita saia de `validadas` e de `nao_gravados`, acompanhando sua situação final pelo C6 e L-130. `app/chamados/views_cobrar.py:221–244`.
-5. **Recusas com causas diferentes:** exigir a causa correspondente a cada irmã e sua apresentação quando a principal grava ou recusa, também no lote. `app/chamados/services/validacao.py:973–988`, `app/chamados/tests/test_validar_diz_o_desfecho.py:202–213`.
-
-São REDs propostos para os contraexemplos demonstrados. Execução e resultado efetivo [nao verificado].
-
-## 7. Filas N1 a N4
-
-| Fila | Obrigatoriedade antes do pouso | [nao verificado]
-|---|---|
-| **N1 — Frase da reprovação** | **Resolver a dúvida.** A frase afirma criação desfeita mesmo quando houve reaproveitamento. Além do aviso, pode persistir como `recusa_motivo`. O RED força a reprovação do juiz, e a produção natural desse estado está [nao verificado]. `app/chamados/services/materializacao.py:609–610,2226,2287–2288`, `app/chamados/tests/test_validar_diz_o_desfecho.py:383–402`. |
-| **N2 — Selo com lacuna** | O código vigente lê corretamente a composta. O fechamento dessa lacuna de cobertura não é bloqueio autônomo demonstrado. A correção de B1 deve conservar essa leitura. `app/chamados/views_cobrar.py:144–148`, `app/chamados/tests/test_contract_leitores_vitalidade.py:300–301,366–368`, `app/chamados/tests/test_e4c_f5_selo_catraca.py:17–29`. |
-| **N3 — Deploy** | **Resolver a dúvida.** A página previamente carregada conserva seu handler, e a página nova pode receber um recibo antigo sem `desfecho`. A coexistência efetiva durante o deploy está [nao verificado]. `app/templates/chamados/partials/_lista_chamados.html:149,168–177`, `app/docs/LEIS.md:135`. |
-| **N4 — Dublês** | Limitação de cobertura. Nenhum defeito adicional de produção foi demonstrado por esses dublês. `app/chamados/tests/test_dia_batida_c1.py:317–351`, `app/chamados/tests/test_e4_backfill_porta_c3.py:661–667`. |
-
-N1 e N3 exigem esclarecer a alcançabilidade e a consequência para a entrega antes do pouso. A classificação como fila, por si só, não afasta a regra de bloqueio na dúvida. `CLAUDE.md:162–170`. [nao verificado]
-
-**Conclusão:** os dois bloqueios procedem e repetem classes já encontradas na dz2. A correção deve alcançar a unidade de contagem e apresentação nas portas irmãs, aproveitando as autoridades existentes. A decisão de nova volta depende da medida por classe e da conferência do caso original. `CLAUDE.md:162–180`, `app/docs/CORTES.md:736,743,747`, `app/docs/BACKLOG.md:1499`.
-
-## 20/12 14:40 · sessao f39bd047ad6e · - · - · origem=Ronald (tmux)
-
-**MAPA e censo da main**
-
-- Detector compartilhado, utilizado pelas duas APIs, deriva as entradas abertas com `parear_turnos(batidas_apuraveis(colaborador))`, sem alimentação histórica de marcos. O detector transforma essa lista em `orfao_14h`, levando os PKs e o dia atribuído à entrada. `app/ponto/utils_turno_orfao.py:19-64`, `app/chamados/detector_anomalias.py:29-53`, `app/api/views.py:440`, `app/api/views_core.py:424`.
-- A autoridade histórica é `turnos_do_colab(colab, None, None, ate=agora)`, que alimenta o pareamento com papel da ata, vínculos históricos, DNA e marcas apuráveis. `app/ponto/turnos.py:1864-1963`.
-- As APIs também emitem `orfao_14h` nas hipóteses de saída sem entrada e entrada consecutiva, utilizando `turno_aberto_de` e `motivo_da_lei`. A última hipótese fornece `entrada_id`. Cada hipótese precisa preservar sua identidade. `app/api/views.py:608-650`, `app/api/views_core.py:597-639`.
-- A web deriva a lista histórica pelo pareador cru com marcos do vínculo de hoje, produzindo sinal, chamado e push de entrada bloqueada por turno aberto. O ramo de saída sem entrada utiliza a autoridade `turno_aberto_de` e emite `saida_sem_entrada`. `app/ponto/services/triagem_batida.py:135-204`, `:643-672`, `:739-754`, `app/ponto/views.py:294-333`.
-- A emissão agrega a disputa e chama `gerar_perguntas_disputa` com envelope transitório do ato. A emissão adicional `perguntar_entradas_pendentes` consulta o contexto persistido, resolve dia pelos PKs e pergunta a `classificar_falta`. A prevenção precisa alcançar ambas. `app/chamados/services/disputa_emissao.py:261-308`, `:310-327`, `:707-783`.
-- A fábrica da célula emite pela ata, com envelope contendo o dia. O repasse de chamados tem sua própria guarda histórica de par noturno e delega ao classificador da jornada. Essas origens também compartilham o motivo. `app/chamados/services/fabrica_da_celula.py:139-176`, `app/chamados/services/disputa_emissao.py:786-812`, `:850-951`.
-
-**Contexto**
-
-Os três métodos do anexo existem na main. `app/chamados/models.py:2422,2577,2610`.
-
-- `renovar_contexto` no alerta diário. `app/ponto/management/commands/alertar_disputas_pendentes.py:48`.
-- `anotar_contexto` na escalada e correção web. `app/ponto/management/commands/escalonar_chamados_supervisao.py:158`, `app/chamados/views.py:1394`.
-- `aparar_motivo_respondido` na recepção da foto. `app/api/foto_recebida.py:127`.
-
-Retirada da dependência do novo contexto elimina a necessidade desses escritores para a cura específica A. Integridade concorrente geral do contexto e impacto independente [nao verificado].
-
-**Limite da prova**
-
-Censo literal de `orfao_14h` fornecido ao coordenador. Fechamento de todos os usos indiretos pelos mapas e famílias [nao verificado]. Duas janelas de leitura excederam inadvertidamente o limite de 120 linhas. Nenhum arquivo foi escrito.
-
-## 20/12 14:40 · sessao 93e4b7a9ee01 · - · - · origem=Ronald (tmux)
-
-**Passivo.** Perguntas com célula e lâmpada acesa têm a porta `encerrar_orfas_pela_lampada`, condicionada à vitalidade, ausência de resposta e encerramento temporal do dia. Sem célula, o juiz devolve `None`. A porta C1 também exige que o juiz já considere a pergunta morta. A retirada automática das perguntas sem célula vivas permanece [nao verificado]. `app/chamados/reconciliador.py:343-418`, `:1372-1500`, `app/chamados/juizes.py:1004-1023`.
-
-O escopo registrado exige prevenir a emissão falsa. Para o passivo residual, a lista nominal ao DP é compatível com a ENTRADA-DE-OBRA e a MENOS-E-MAIS. `app/docs/BACKLOG.md:3448`, `CLAUDE.md:175-181`, `:233-238`.
-
-**Travas.** A inversão existe na main. A declaração adquire Colaborador, a lavra mensal concorrente adquire Empresa e espera Colaborador, a declaração escreve a folga e alcança a regeneração, que solicita Empresa quando encontra cobrança viva. Forma-se o ciclo. `app/chamados/services/validacao.py:756-760`, `app/ponto/services/declarar_dia.py:188-209`, `app/ponto/services/fechamento.py:2311-2329`, `app/escala/folgas.py:353-359`, `app/ponto/portas/celula.py:267-279`.
-
-No redesenho exclusivamente preventivo, a inversão segue como achado estrutural independente, sujeito à medição e ao critério de entrada de obra. Ocorrência efetiva e impacto em produção [nao verificado]. `CLAUDE.md:159-173`, `:233-238`.
-
-_5688 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5691 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

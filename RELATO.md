@@ -1515,6 +1515,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 14:50 DESPACHO O38: medida_dz4 -> Codex sonda, impacto dos dois bloqueios na main antes da dz5
 - 14:50 colhido BO-ROTULO-FILA-DO-LAUDO-J1 sonda_45/r.rc (14:49 rc=1): item 3 medido: linha sem aviso com mais de um dono em 36 pessoas na 11 e 77 na 12, logo a rd2 se justifica; itens 4 e 5 nao mediram porque o recorte do script nao publicava a lista
 - 14:50 DESPACHO BO-ROTULO-FILA-DO-LAUDO-J1: sonda_45b -> shell na fila da trava, so os itens 4 e 5
+- 14:53 colhido DIA-FILA-ABANDONO-COMPETENCIA construtor_ab4/r.rc (14:51 rc=0): o lote recusa rodar se o tipo falta estiver com fim indeterminado; commit 663fd11c7 na copia
+- 14:53 DESPACHO DIA-FILA-ABANDONO-COMPETENCIA: recorte_ab4 (3 RED, 17 mutantes) e volta_ab4 -> shell; verif_ab4 -> Codex, encadeado
+- 14:53 PUXADA BO-ROTULO-FILA-DO-LAUDO-J1 -> vaga 1: construtor_rd2 -> Codex, so a linha com mais de um dono; a acao vem da oferta vigente
+- 14:53 colhido BUG-ORFAO-COM-PAR sonda_rd1_escreve/r.rc (14:52 rc=0): script lido inteiro, so SELECT e papel leitor; a obra vira fatia da DIA-DA-BATIDA-JUIZ-UNICO, e a medida diz o tamanho
+- 14:53 DESPACHO BUG-ORFAO-COM-PAR: medida_rd1 -> Codex sonda
+- 14:53 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_f21c_a/r.rc (14:53 rc=0): os sete bloqueios curados; bloqueia 1 novo (hora extra noturna zero no periodo aberto com credito, motor_calculo_v2.py:1148), ocorrencia real nao medida; decide junto com a metade b
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
