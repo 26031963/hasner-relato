@@ -1,6 +1,7 @@
 ESPERANDO: /home/ronald/saas-hasner/bin/codex_pergunta.sh | pid=653754 | arquivo=/home/ronald/saas-hasner/logs/codex/O50-CELULA-APOS-DESLIGAMENTO_20261219_232742_653754.jsonl
 PAREI: censo-O50-CELULA-APOS-DESLIGAMENTO | RESPONDIDA por censo fechado (23:27) -- leitores e escritores dos itens 1 a 4 em logs/avais/O50-DIA-POS-DEMISSAO-V2-1912-2320/r.md
-AVISO: CLEAR devido desde 23:28
+lei: REENCAMINHA-FILA-VM-1912-2330 | espera Ronald -- (19/12 23:38) conferencia do Codex vermelha, nada aplicado (logs/avais/REENCAMINHA-FILA-VM-1912-2330/r.md). O aval manda entrar no fim da fila da pista sem exigir vaga e proibe mexer no bin/suite.sh; com a estimativa das duas pistas acima de 1800 s, bin/suite.sh:606 devolve o job a VM. Medido 23:38: VM 27 esperando (22 recortes e a inteira a10 com na_pista no lancador, 4 sem), pista3 2 rodando e 20 na fila, pista 2 rodando e 14 na fila; a jm1 ja roda na pista desde 23:04. Opcao A: ampliar o alcance a toda a fila, tirando o job so quando a estimativa da pista couber em 1800 s; custo: a fila da VM desce aos poucos. Opcao B: nao ampliar e esperar o SEM-TRANSBORDO, cuja volta_st1 tambem espera a trava; custo: a VM segue presa ate la
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (23:39) -- (19/12 23:37) era o AVISO de clear devido; fila retomada pelo HANDOFF-SESSAO.md
 
 PAREI: ! CLEAR | RESPONDIDA por Ronald (22:46, segue) -- (19/12 22:45) PRONTO PARA CLEAR; marco: c4 da O50 colhida e commitada na copia, censo c5 colhido, voltas a10 e rf2 verdes, recorte or2 no esperado, volta_lt1 vermelha por relogio solto e construtor_lt2 no Codex; proximo: colher a conferencia do aval O50-DIA-POS-DEMISSAO-1912-2245 (logs/avais/O50-DIA-POS-DEMISSAO-1912-2245/r.rc) e so com o verde registrar a regra; depois decisao_c5 e dirigida_c4 para o construtor_c5, e construtor_lt2; todos os atos estao destacados com rc em arquivo
 PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por censo fechado (22:44) -- brief da lt2 corrigido e aceito pelo portao
@@ -750,6 +751,17 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 20:06 DESPACHO PIRAMIDE-DOS-JUIZES: guarda da P3 -> Codex construtor (construtor_p3a); os dois sitios entram como passivo nominal e a cura e da P4
 - 20:06 PUXADA PIRAMIDE-DOS-JUIZES -> vaga livre do Codex
 - 20:03 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_pd2/r.rc (20:01 rc=0): 497123ed1 verde, 20946 testes, ruff 0; falta o recorte_pd2 e o verif_pd2
+- 23:33 DESPACHO REENCAMINHA-FILA-VM-1912-2330: conferencia do aval contra lei, PECA-E-PISTA e codigo da rota, com o retrato da trava -> Codex verificador (logs/avais/REENCAMINHA-FILA-VM-1912-2330/r.rc); nada aplicado antes do verde
+- 23:34 colhido BUG-ORFAO-COM-PAR construtor_or5/r.rc (23:31 rc=0): or5 commitada na copia (9704af40a); com savepoint=True a trava do colaborador volta a ser tomada sempre
+- 23:34 PRE-APROVADO (a): recorte_or3 da BUG-ORFAO-COM-PAR cancelado, volta superada pela or5: 5 jobs na fila da pista, nenhum rodando (logs/BUG-ORFAO-COM-PAR/recorte_or3/cancelado.txt)
+- 23:35 BUG-ORFAO-COM-PAR: recorte_or5 (controle, teto, RED e 11 mutantes) e volta_or5 em voo; verif_or5 abre sozinho com os dois no esperado
+- 23:36 colhido ABONO-LE-O-CATALOGO verif_a10/r.rc (23:35 rc=0): bloqueia 0, fila 3; recorte e volta ja no esperado; proximo: inteira pre-opus, opus final e pouso
+- 23:36 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_lt2/r.rc (23:35 rc=0): 0495b28fb verde, 20953 testes, ruff 0; verif_lt2 ja no ar
+- 23:37 ABONO-LE-O-CATALOGO: inteira_a10 pre-opus lancada sobre a juncao com a main, merge sem commit (arvore 481d33840): a porta recusou o commit porque a migration 0082 pede APROVA-DIFF, que so o opus final grava
+- 23:38 colhido REENCAMINHA-FILA-VM-1912-2330 r.rc (23:37 rc=0): conferencia vermelha, 4 divergencias; nada aplicado, volta ao chat
+- 23:38 REENCAMINHA-FILA-VM-1912-2330: devolvido ao chat com duas opcoes (linha no topo); reencaminhador segue so no alcance da INTERVALO
+- 23:39 colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_lt2/r.rc (23:38 rc=0): bloqueia 0, fila 8 (F01 a F08 em verif_lt2/r.md, vao ao BACKLOG no pouso); lt2 0495b28fb provada com recorte e volta; proximo: juncao depois da jm1
+- 23:40 DESPACHO PRIORIDADE-NA-PISTA-1912-2340: conferencia do aval (3 classes na fila das pistas, fatia da PISTA-PESO) contra lei, ORDEM VIVA, PECA-E-PISTA e o servidor -> Codex verificador (logs/avais/PRIORIDADE-NA-PISTA-1912-2340/r.rc); so depois do verde entra em PROMPTS, CORTES e BACKLOG
 - 11:26 colhido MOTOR-LE-O-TURNO volta_n2b/r.rc (11:25 rc=0): 894d670a5 verde, 20948 testes, ruff 0
 - 11:26 colhido MOTOR-LE-O-TURNO destino_casos/r.rc (11:25 rc=0): vermelho por lacuna, parte dos casos sem colab, dia ou minutos; a lista nao vai ao BACKLOG ate a sombra medir
 - 11:26 DESPACHO MOTOR-LE-O-TURNO: script da sonda nominal -> Codex leitura, depois da volta_j1 da B3 (sonda_destinos)
@@ -15041,6 +15053,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 23:36:25 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:0c44b6b991 (3112 car., na trilha privada)
+
+**19/12 23:35:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:43eba0a304 (1033 car., na trilha privada)
+
+**19/12 23:34:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0c2e971a8a (1473 car., na trilha privada)
 
 **19/12 22:49:10 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:768b38e1ac (893 car., na trilha privada)
 

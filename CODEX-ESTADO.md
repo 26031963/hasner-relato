@@ -1,7 +1,104 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 23:37** · publicado em **19/12/2026 23:37** (UTC-3)
+> Ultima resposta processada: **19/12/2026 23:38** · publicado em **19/12/2026 23:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 23:38 · sessao 8d25e11c8f00 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 8 | proximo: liberar a volta e registrar as filas | onde: app/colaboradores/views.py:2918
+
+## 1. Chamadores e tratamento da recusa
+
+O dashboard abre a tela por `fetch`. O modal utiliza HTMX. Ambos recebem a primeira sentinela, que dispara automaticamente o lote após 150 ms. Cada lote substitui a própria sentinela pelas linhas recebidas e pela próxima sentinela. (app/templates/core/dashboard2.html:19-23, app/templates/colaboradores/partials/botao_painel_situacional.html:30-41, app/templates/colaboradores/partials/painel_situacional.html:306, app/templates/colaboradores/partials/_ps_lote.html:11-12)
+
+**F01 — FILA. Tratamento de interrupção do carregamento.**
+
+- **403:** as linhas existentes permanecem, a sentinela continua indicando carregamento e o toast informa “Não deu: Sessão expirada ou página velha. Recarregue (F5).” A mensagem específica da recusa RBAC é ignorada pelo tratamento global do 403. (app/templates/core/_dialogo.html:56-73)
+- **302:** o lote redireciona ao login, cuja resposta é uma página HTML completa. Existe possibilidade de inserção dessa página dentro da tabela pelo `outerHTML`. Resultado visual no navegador [nao verificado]. (app/colaboradores/views.py:2903, app/templates/login.html:2-139, app/templates/colaboradores/partials/_ps_lote.html:12)
+
+Contraexemplo: permissão revogada entre dois lotes ou sessão expirada durante o carregamento.
+
+Chamador nativo direto do lote [nao verificado]. A casca web e a do app incluem o mesmo tratamento de erros HTMX. (app/templates/base.html:405, app/templates/base_app.html:145)
+
+## 2. Paridade de autorização
+
+A tela e o lote consultam exatamente `tem_acao(user, 'ver_painel_situacional')`, com a mesma mensagem de recusa. (app/colaboradores/views.py:2726-2728,2918-2920)
+
+| Usuário | Tela | Lote |
+|---|---|---|
+| Staff sem ação | 403 | 403 |
+| Staff com ação | Autorizado | Autorizado |
+| Superusuário | Autorizado | Autorizado |
+| Gestor | Conforme ação | Conforme ação |
+| Supervisor | Conforme ação | Conforme ação |
+| Colaborador | Conforme ação | Conforme ação |
+| Anônimo | Login | Login |
+
+O juiz considera autenticação, superusuário e permissões efetivas. (app/colaboradores/mixins.py:322-331, app/colaboradores/views.py:2716,2903)
+
+Nenhum usuário que satisfaz a guarda da tela perde autorização no lote pela alteração de x_7. A quantidade de usuários efetivamente afetados em produção [nao verificado].
+
+**F02 — FILA. A entrada visual ainda julga por staff.** O leitor autorizado sem staff, reproduzido na fixture nova, recebe 200 nas duas rotas, mas não recebe o botão do modal nem o painel aninhado do dashboard. (app/colaboradores/tests/test_lote_situacional_exige_acao.py:41-43,61-68, app/templates/colaboradores/partials/botao_painel_situacional.html:2, app/templates/core/dashboard2.html:84)
+
+## 3. Recorte
+
+O universo básico é compartilhado: colaboradores ativos, empresa ativa em rollout, usuário operacional e vínculo vigente. Ambas as rotas aplicam empresa, praça, período, plataforma e ordenação por nome e PK. O predicado de plataforma também é compartilhado. (app/colaboradores/queries.py:25-29,50-63, app/colaboradores/views.py:2730-2824,2927-2970, app/colaboradores/services/situacional.py:26-53,159)
+
+**F03 — FILA. Busca divergente.** A tela pesquisa nome, CPF e matrícula. O lote pesquisa somente nome e CPF. Contraexemplo: 31 colaboradores que correspondam à busca exclusivamente pela matrícula. A tela apresenta os primeiros 30, mas o lote perde o restante. (app/colaboradores/views.py:2784-2787,2947-2949)
+
+**F04 — FILA. Praça persistida pode mudar durante o carregamento.** A sentinela transporta a query string original. Quando `praca_id` está ausente, cada lote relê a preferência. Contraexemplo: abrir na praça A e alterar a preferência para B em outra aba antes do próximo lote. O lote passa a paginar B dentro da tela de A. (app/colaboradores/views.py:2733-2737,2895-2900,2930-2931, app/colaboradores/models.py:205-216)
+
+Alterar empresa ou praça na URL solicita outro recorte do mesmo universo autorizado, disponível também pelo GET da tela. Não identifiquei ampliação da autorização por esses parâmetros. (app/colaboradores/views.py:2753-2787,2943-2950)
+
+## 4. Outras rotas
+
+A célula `/live-cell/colab-status/<id>/` devolve o mesmo partial de linha e exige a mesma ação. Os painéis operacional, lote operacional e TV também exigem essa ação. (app/core/urls.py:16, app/core/live_cell.py:23-33, app/colaboradores/painel_cell.py:74-81, app/core/views.py:594,619,747)
+
+**F05 — FILA. Célula viva com universo mais amplo.** O renderizador procura diretamente pelo PK, sem o censo operacional. Contraexemplo: colaborador desligado ou sem vínculo vigente, acessível pela célula a um leitor autorizado, embora excluído da tela e do lote. (app/colaboradores/painel_cell.py:76-81, app/colaboradores/queries.py:25-29,50-63)
+
+**F06 — FILA. Derivação paralela da linha viva.** O montador da célula usa janela fixa de 14 horas e não entrega `estado_app`. Contraexemplo: colaborador com dispositivo ativo e batida há dois dias aparece com estado correspondente à atividade no painel de sete dias e pode passar a “sem device ativo” após o refresh da célula. (app/colaboradores/painel_cell.py:27-71, app/colaboradores/services/situacional.py:176-180, app/templates/colaboradores/partials/_ps_linha.html:12, app/static/js/live-cell.js:38-51)
+
+Outra rota que devolva o mesmo partial com autorização RBAC mais frouxa [nao verificado].
+
+## 5. Semente
+
+A migration 0035 cria a permissão e a atribui aos grupos existentes de TI e supervisão. Grupos novos recebem `SEMEIA_PADRAO` pelo signal de criação. (app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:12-38, app/colaboradores/signals.py:25-31)
+
+**F07 — FILA. Divergência da semente DP.** A migration 0035 não atribui a ação ao grupo DP existente, enquanto `SEMEIA_PADRAO` a inclui para novos grupos DP. Contraexemplo: dois grupos DP, um anterior à migration e outro criado posteriormente, sem ajustes manuais de permissões. (app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:18-20, app/colaboradores/mixins.py:363-365)
+
+Permissões efetivamente instaladas e atribuídas em produção [nao verificado].
+
+## 6. RED, mutantes e volta
+
+| Prova | Resultado informado | Motivo esperado pelo código |
+|---|---|---|
+| Controle | 43 verdes | Guardas equivalentes |
+| RED e M1 | 2 falhas cada | Staff indevidamente aceito e leitor sem staff indevidamente recusado |
+| M2 | 1 falha | Staff sem ação indevidamente aceito |
+
+O placar é compatível com as asserções previstas. (x_4_placar.txt:1-4, app/colaboradores/tests/test_lote_situacional_exige_acao.py:57,67)
+
+Os tracebacks e valores efetivamente obtidos em cada falha [nao verificado].
+
+A volta informa 20.953 testes, zero vermelhos e ruff zero, no hash solicitado. (x_5_volta.txt:1) [nao verificado]
+
+O delta fornecido não altera os dois testes existentes. Ambos já utilizam superusuário. (x_7_delta.patch:1, app/colaboradores/tests/test_selo_lotes_x_paginador.py:38, app/core/tests/test_selo_placar_situacional.py:159)
+
+**F08 — FILA. Mordida incompleta do selo antigo de paginação.** `test_lote_progressivo_nao_repete_nem_pula` só verifica interseção quando os dois conjuntos são não vazios. Contraexemplo: um lote parcialmente truncado, com linhas distintas das primeiras 30, passa nessa asserção. (app/core/tests/test_selo_placar_situacional.py:246-261)
+
+## 7. Relógio da lt2 e classes de reprovação
+
+O congelamento abrange a classe inteira. A fixture continua criando vínculo ativo, iniciado 30 dias antes, sem término, satisfazendo o juiz de vigência e o censo operacional. (app/colaboradores/tests/test_lote_situacional_exige_acao.py:15-36, app/escala/models.py:1012, app/escala/alimentacao.py:227-235, app/colaboradores/queries.py:60-63)
+
+A sessão permanece válida no mesmo instante congelado. O signal de sessão única preserva a chave da sessão atual. A asserção de HTTP 200 exige ainda a presença efetiva da linha. (app/core/signals.py:46-53, app/core/views.py:26-37, app/colaboradores/tests/test_lote_situacional_exige_acao.py:61-68)
+
+- **Segundo juiz:** a volta reutiliza o juiz existente. (app/colaboradores/mixins.py:322, app/colaboradores/views.py:2918)
+- **Segundo escritor:** o lote consulta e renderiza dados. (app/colaboradores/views.py:2936-2978)
+- **Relógio:** a lt2 preserva as asserções e satisfaz o varredor. A execução isolada do mutante do relógio [nao verificado]. (app/core/tests/test_selo_teste_sem_relogio.py:28-45,67-70)
+- **Derivação paralela e selo sem mordida:** F03, F06 e F08 são anteriores à alteração descrita pelo delta. (x_7_delta.patch:1, app/colaboradores/painel_cell.py:11-81)
+- **Campo com dois significados:** nenhuma alteração de campo consta no delta. (x_7_delta.patch:1)
+
+**Veredito:** o delta fornecido sana a divergência de autorização e preserva a prova HTTP. Os oito achados ficam em fila. Ocorrência concreta desses achados em produção e confirmação independente do hash via Git [nao verificado].
 
 ## 19/12 23:37 · sessao faada604013b · PISTA-PESO · verificador · origem=Code
 
@@ -2423,120 +2520,4 @@ Alteração de dinheiro ou de competência exportada causada por esse diff [nao 
 
 **Veredito:** devolver a obra. A suíte informada está verde, mas os dois caminhos bloqueantes permanecem demonstráveis por leitura das portas reais. `app/ponto/registro_batida.py:223`, `app/chamados/services/disputa_emissao.py:758`, `app/api/views.py:811`, `app/api/views_core.py:800`.
 
-## 19/12 22:47 · sessao 59e0806bd839 · O50-CELULA-APOS-DESLIGAMENTO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: corrigir o aval antes de registrar e soltar a volta seguinte | onde: app/docs/PROMPTS.md:3551
-
-A opção **(b) é compatível com a finalidade da O50**. As divergências estão na descrição do previsto atual, no tratamento do furo e na garantia de encaminhamento ao DP. (x_2, RELATO.md:2; app/docs/PROMPTS.md:3551,3959)
-
-## DIVERGÊNCIAS
-
-### 1. O previsto ainda não é zero em todo dia posterior à demissão
-
-O T4.2 apresenta previsto zero, mas `minutos_previstos_do_dia` pode devolver jornada positiva quando existe vínculo cobrindo a data, inclusive na ausência de célula. A própria decisão anterior reconheceu esse problema em F2. (app/escala/services/leitor_celula.py:518-523; app/escala/utils.py:2421-2436; x_4, seção 6)
-
-**Texto corrigido mínimo**
-
-> O previsto passará a ser zero nos dias posteriores ao desligamento efetivado, independentemente de haver batida, respeitado o passivo e as competências exportadas.
-
-### 2. O66 atualmente preserva o furo da classe com batida
-
-O teste específico de dia posterior à demissão com batida exige expressamente `furo` e `FURO_PARCIAL`. O aval anterior também determina encaminhamento ao DP e veda a cura por código do cadastro desse colaborador. (app/chamados/tests/test_o66_classe_c_memoria.py:296-304; app/docs/PROMPTS.md:3551)
-
-A E4-8-FORA-VINCULO está registrada **em fila** e descreve célula irregular de colaborador **ativo** fora do vínculo. Sua existência não fundamenta a supressão do furo do desligado. (app/docs/BACKLOG.md:2834)
-
-**Texto corrigido mínimo**
-
-> Essa célula não gera cobrança ao colaborador. A célula nova sem previsto preserva o fato para tratamento pelo DP, respeitando o julgamento do passivo da O66.
-
-### 3. O encaminhamento ao DP precisa ser garantido pela obra
-
-A lei determina o destino DP. Entretanto, o caminho existente de pauta por batida sem vínculo exclui desligados, e o informativo da rescisão termina na data da demissão. A garantia de encaminhamento do novo tipo de célula ainda não existe nesses caminhos. (app/docs/PROMPTS.md:3551; app/escala/services/previsto_cego.py:138-156; app/folha/export.py:1395-1407,1439-1446)
-
-**Texto corrigido mínimo**
-
-> Garantir que a batida apurável posterior ao desligamento chegue à lista do DP pela porta existente, independentemente de previsto ou veredito de furo.
-
-## NOTAS — conferência das sete perguntas
-
-### 1. Fidelidade aos registros e à sonda
-
-| Afirmação do aval | Conferência |
-|---|---|
-| Pergunta do RELATO:2 e opção (b) | Confere. x_2, RELATO.md:2. |
-| 1 colaborador, 25 dias anteriores, zero na corrente | Confere com os números reportados para (b). x_3, seção 1. |
-| Opção (c) alcança dias vazios e futuros | Confere. 122 dias anteriores, 58 na corrente até hoje e 2 futuros. x_3, seção 1. |
-| E4-8-FORA-VINCULO | Registro existente, em fila, referente a colaborador ativo. app/docs/BACKLOG.md:2834. |
-| Desligado com batida = DP | Confere com o item 2 do aval anterior. app/docs/PROMPTS.md:3551. |
-
-A sonda ainda apresenta quatro dias anteriores e um na janela com batida sem vínculo. Todos possuem célula segundo o anexo. O alcance desses casos na opção (b) precisa ser conferido, pois o gerador atual exige cobertura de vínculo. (x_3, seções 1-3; app/ponto/portas/celula.py:1494-1502)
-
-A implementação de `mede.py`, a distribuição por competência exportada e o impacto financeiro efetivo permanecem [nao verificado].
-
-### 2. Representação da célula sem previsto
-
-Já existem representações aproveitáveis.
-
-| Representação | Escritor ou leitor |
-|---|---|
-| `trabalha=False`, DNA sem marcos | Regenerador neutraliza células existentes fora da vigência. `app/ponto/portas/celula.py:315-350` |
-| DNA sem vínculo, `vinculo_id=None` | Produtor canônico `montar_dna(None, dia, False)`. `app/ponto/management/commands/gerar_celulas.py:73-85` |
-| `tipo_dia='fora_vinculo'` | Classificação do leitor T4.2, com previsto e realizado zerados. `app/escala/services/leitor_celula.py:518-523` |
-| `trabalha=None` | Indeterminado, sujeito a cobrança. `app/escala/models.py:1844-1847` |
-
-`eh_dia_trabalho` lê a célula ou recorre à aritmética. `minutos_previstos_do_dia` lê essa autoridade, e o motor consome seu resultado. O fechamento também utiliza `eh_dia_trabalho` para formar os dias previstos. (app/escala/models.py:1216-1243; app/escala/utils.py:2421-2436; app/ponto/motor_calculo_v2.py:1375-1420; app/ponto/services/fechamento.py:965-970)
-
-**Trabalho da obra:** o zero precisa ser coerente inclusive no dia pós-demissão sem célula, evitando que o fallback aritmético devolva previsto positivo. A c4 ainda veta o nascimento indiscriminadamente nas duas portas. (app/ponto/portas/celula.py:364-370,1503-1512)
-
-### 3. Cartório, furos e perguntas
-
-- **Cartório:** julga células existentes, inclusive de desligados, e conserva a exigibilidade da classe `POS_DEMISSAO_DP`. Pode lavrar `FURO_PARCIAL`. (app/ponto/management/commands/processar_cartorio.py:47-71; app/escala/services/leitor_celula.py:26-28; app/chamados/tests/test_o66_classe_c_memoria.py:296-304)
-- **Leitor de furos:** `dataset_furos` exclui desligados. Para os demais, consulta o D4 e apresenta os dias irregulares, inclusive mediante o rótulo quando não há marcos. A matriz `furos_por_dia` pula `fora_vinculo`. (app/relatorios/furos.py:140-164,210-238)
-- **Cobrança e perguntas:** os dois portões de emissão do cartório excluem desligados. A fábrica de perguntas também exige colaborador ativo. (app/ponto/services/cartorio.py:2075-2076,2141; app/chamados/services/fabrica_da_celula.py:110-116)
-
-Portanto, **o furo lavrado pode existir sem cobrança ao colaborador**. É precisamente uma distinção presente no comportamento do O66. (app/chamados/tests/test_o66_classe_c_memoria.py:296-304; app/ponto/services/cartorio.py:2141)
-
-### 4. Caminho do fato até o DP
-
-Há uma porta existente que pode encaminhar cadastro independentemente de previsto, furo ou mesmo célula.
-
-`medir_batida_sem_vinculo` → `_encaminhar_ao_dp` → `pauta_cadastro_sem_turno` → `pautas.services.escrever`, com destinatário `dp`. (app/escala/services/previsto_cego.py:148-170; app/escala/management/commands/lavrar_previsto_cego.py:60-86; app/chamados/services/fabrica_da_celula.py:370-396)
-
-O impedimento atual está na seleção de elegíveis, que exclui desligados e dias com cobertura de vínculo. (app/escala/services/previsto_cego.py:138-156)
-
-Além disso, zerar o previsto pode levar o supra-juiz a `FATO_SEM_PREVISAO`. Esse veredito fica fora do universo do contador O66, que seleciona `furo` e `cobrado`. (app/ponto/supra_juiz.py:462-467; app/escala/models.py:1778; app/chamados/services/furo_sem_canal.py:41,81-89)
-
-O recebimento efetivo pelo DP dos casos da sonda permanece [nao verificado].
-
-### 5. Leis, cortes e exportadas
-
-A escolha (b) é conciliável com as leis existentes, observadas estas fronteiras:
-
-- **LEI-AKITA 13:** a existência excepcional da célula depende da batida. O valor do previsto deve continuar independente dela. O escritor da célula permanece canônico. (CLAUDE.md:19-23,39-43,125-132)
-- **LU-13 e LU-14:** preservação de células exportadas, editadas ou com batida, remoção com trilha e autorização própria para apply retroativo. (app/docs/CORTES.md:610-611; x_2, CORTES vivo:618-619)
-- **O155-B:** primeiro o gerador, depois o passivo pela porta com DIFF por empresa e competência e `!` próprio. (app/docs/PROMPTS.md:3959)
-- **Exportadas:** o regenerador possui guarda explícita. O laço de nascimento do gerador precisa respeitar igualmente a proibição literal deste aval ao receber a nova exceção. (app/ponto/portas/celula.py:357-372,1489-1512; x_1, PROIBIDO)
-
-O aval pode preservar as zonas invioláveis, sem alteração do motor, fabricação de batida, mudança automática de vínculo ou reescrita de competência exportada. (CLAUDE.md:119-133; app/docs/PROMPTS.md:3551)
-
-Quantos dos 25 dias estão exportados ou possuem célula editada [nao verificado].
-
-### 6. Dia da batida própria
-
-A autoridade existente responde:
-
-- Batida reclamada por turno pertence ao dia da jornada. A saída na madrugada de D+1 pode pertencer a D, inclusive quando D é o último dia trabalhado. (app/docs/LEIS.md:119,155; app/ponto/turnos.py:3027-3032)
-- Batida órfã sem turno reclamante pertence ao dia civil local em que aconteceu. (app/ponto/turnos.py:3027-3032,3105-3114; app/docs/CORTES.md:720)
-- Batida retratada fica fora do universo apurável. (app/docs/LEIS.md:76; app/ponto/turnos.py:2992-3024)
-
-Há uma diferença relevante: o T4.2 atualmente classifica `POS_DEMISSAO_DP` pela existência de batida apurável a partir da meia-noite de D+1, mesmo quando ela pertence ao turno de D. Para o nascimento excepcional, deve valer a atribuição do dia próprio pelo juiz da batida. (app/escala/services/leitor_celula.py:45-59; x_4, seção 3)
-
-### 7. PRONTO
-
-**É cumprível como marco de registro e lançamento do próximo construtor**, após as três correções acima. A aprovação do pouso exige a comprovação da regra construída. (x_1, PRONTO; CLAUDE.md:162-170) [nao verificado]
-
-A volta seguinte precisa incorporar a exceção nas duas portas, conservar a releitura sob trava da c4, demonstrar previsto zero mesmo sem célula, encaminhar o fato ao DP e preservar exportadas e passivo. (x_4, decisões da c4; x_5, diff das duas portas; app/docs/PROMPTS.md:3551,3959)
-
-A conferência foi exclusivamente de leitura. Resultado de testes, reconhecimento independente do hash Git e execução em produção [nao verificado]. [nao verificado]
-
-_5310 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
