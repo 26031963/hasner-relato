@@ -1,7 +1,100 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:15** · publicado em **20/12/2026 02:16** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:18** · publicado em **20/12/2026 02:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:18 · sessao 0d1d569fdcdc · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
+
+RESUMO: verde | proximo: registrar FURO-DIARIO-SEGUE-V2-2012-0215 e devolver fd1 à fila de pouso | onde: app/escala/services/furos_diarios.py:67-71
+
+## DIVERGÊNCIA
+
+**Nenhuma.** O V2 resolve a divergência de x_8 e corresponde à opção (a1) do RELATO vivo. A autorização preserva as fronteiras existentes de reapuração. (x_1, primeiro parágrafo; x_2, RELATO.md:4.)
+
+## NOTAS
+
+### 1. Fronteira da tranca e «nada a construir»
+
+Conferência independente de x_8, com as linhas da cópia deste hash.
+
+| Caminho | Fronteira efetiva | Prova |
+|---|---|---|
+| Cron, anterior | Inclui somente se estiver sem tranca | `app/escala/services/furos_diarios.py:67-71` |
+| Cron, corrente | Inclusão incondicional, apuração até ontem | `app/escala/services/furos_diarios.py:25,61-66,89-102` |
+| Pós-vínculo | Reapura o trecho solicitado, inclusive hoje, independentemente da entrega e da tranca | `app/colaboradores/services/pos_vinculo.py:62-63,86-93` |
+| Porta `gravar_furos` | Cria, atualiza e apaga conforme os intervalos recebidos | `app/ponto/portas/celula.py:1877-1905` |
+
+**«Nada a construir» se cumpre.** O diff fd1 altera a seleção dos dias pela régua de seu respectivo vínculo e conserva essas quatro fronteiras. (x_6, hunk de `apurar_colab`.)
+
+### 2. Outros caminhos de escrita
+
+Há dois chamadores adicionais da rotina pós-vínculo que merecem ficar explícitos no registro.
+
+- **Resolver dia.** Após pelo menos um veredito bem-sucedido, reapura o intervalo entre a primeira e a última data solicitada. O ato individual do Resolver respeita a tranca. `app/ponto/views.py:3565-3579`, `app/ponto/services/veredito_celula.py:372-374`.
+- **Correção retroativa de escala.** Com `--apply`, chama `reconciliar_apos_vinculo` a partir do piso escolhido. `app/colaboradores/management/commands/corrigir_escala_retroativa.py:158-168,223-239`.
+
+Ambos atravessam a mesma porta contemplada pelo aval. Nenhum escritor explícito adicional foi encontrado, em consonância com o contrato estrutural. A decisão permanece verde. `app/ponto/portas/celula.py:1877-1905`, `app/core/contratos_estruturais.py:113-125`.
+
+Existe ainda a exclusão em cascata caso o próprio colaborador seja apagado. O ocorrer desse ato por caminho de produção permanece [nao verificado]. O admin de colaboradores recusa exclusão. `app/escala/models.py:2044`, `app/colaboradores/admin.py:47-48`, `app/core/admin.py:65-66`.
+
+### 3. Precedentes citados
+
+| Referência | Conferência |
+|---|---|
+| L-113 | Confere. Revoga a guarda de regeneração como trava. Sua implementação permanece parcial. `app/docs/LEIS.md:160`, `app/docs/PROMPTS.md:1077` |
+| LEI-EXPORTADA-B-2511 | Confere como precedente específico da recusa de ampliar a guarda para 06, 07 e 08/2026. `app/docs/PROMPTS.md:2957`, `app/docs/BACKLOG.md:2163,2181` |
+| MENOS-E-MAIS-1112-1615 | Confere. Mecanismo novo para casuísmo exige corte Ronald e custo escrito. `CLAUDE.md:175-179`, `app/docs/PROMPTS.md:3759` |
+| K6 | Confere quanto à parada com número. O corte original tratava da migração dos seis leitores em 08/2026. `app/docs/CORTES.md:86,489` |
+| RELATO:4 | O V2 escolhe exatamente (a1), corrigida após x_8. x_2, trecho RELATO:4. |
+| LEI-AKITA 2 | Confere. A apuração lê a ata e pode ficar desatualizada caso seja congelada antes de uma correção que altere os marcos. `app/docs/LEIS.md:60`, `app/escala/services/furos_diarios.py:31-50` |
+
+As duas omissões declaradas são pertinentes. COBPARC trata da elegibilidade do dia, com exceção expressa para a ausência parcial que cobra o resto. O104 trata da entrada sem par antiga. `app/docs/BACKLOG.md:933,1427`, `app/escala/services/furos_diarios.py:39-50`.
+
+### 4. Compatibilidade com as leis e o K9
+
+**K9 conferido.** Seu predicado é competência entregue OU holerite publicado para o colaborador. Sua finalidade é proteger a geração e regeneração da célula. A porta `gravar_furos` constitui operação própria de carimbar a projeção. K9 não estabelece congelamento de FuroDiario. `app/docs/CORTES.md:87,490`, `app/folha/export.py:709-740`, `app/ponto/management/commands/gerar_celulas.py:155-183`, `app/ponto/portas/celula.py:248-251,1877-1905`.
+
+A `GUARDA_COMPETENCIA` de setembro protege o gravado financeiro, incluindo precisamente a competência das três empresas entregues sem tranca da medida histórica. FuroDiario está fora dessa proteção. `app/ponto/services/fechamento.py:39-53`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`, x_5, seção 3.
+
+Entrega e tranca possuem autoridades independentes. A permissão agora expressa resolve a dúvida que motivou a parada pelo PRINCÍPIO 7b. Está dentro do rito de resposta à pergunta de lei. `app/folha/export.py:668-706`, `app/ponto/services/fechamento.py:1844-1851`, `CLAUDE.md:162-167,193-203`, x_1 e x_2.
+
+Nenhuma contrariedade demonstrada a lei escrita ou corte vivo.
+
+### 5. Leitores e custo aceito
+
+| Leitor | Prova |
+|---|---|
+| Ranking agregado e individual | `app/escala/services/furos_diarios.py:116-179` |
+| Quem Cobrar | `app/relatorios/views.py:1704-1713` |
+| Pendências | `app/relatorios/views_pend.py:23-26` |
+| Auditoria A4 | `app/chamados/management/commands/auditar_invariantes_chamados.py:1411-1430` |
+| Deslogados | `app/ponto/services/deslogados.py:92-102` |
+| Universo do próprio cron | `app/escala/services/furos_diarios.py:74-85` |
+| Placar e trilha pós-vínculo | `app/colaboradores/services/pos_vinculo.py:86-100` |
+
+Os cinco consumidores citados no aval conferem. Os dois leitores internos completam o censo.
+
+Nenhum consumidor financeiro foi identificado. O fechamento utiliza batidas e células, o TXT utiliza a apuração do fechamento e a retenção consulta a célula. O holerite tem seu próprio caminho de publicação. `app/ponto/services/fechamento.py:961-993`, `app/folha/views.py:203-210`, `app/folha/export.py:1432-1454,1493-1499`, `app/holerite/views.py:1192-1202`.
+
+O custo escrito em x_1 pode ser explicitado com outros efeitos visíveis:
+
+- Pendência de cadastro suspeito pode desaparecer quando o colaborador ganha classe `apurado`. `app/escala/services/furos_diarios.py:271-276,294-308`, `app/relatorios/pendencias.py:123-133`.
+- A4 pode mudar seus contadores, inclusive o recorte de exportadas. `app/chamados/management/commands/auditar_invariantes_chamados.py:1411-1430,1480-1489,1528-1530`.
+- Deslogados pode alterar o retrato lavrado e abrir ou encerrar pautas automaticamente. `app/ponto/management/commands/lavrar_deslogados.py:69-82`, `app/ponto/services/pautas_dos_deslogados.py:63-84`.
+
+São notas porque x_1 identifica esses consumidores e autoriza expressamente a reapuração do indicador. A enumeração do custo é incompleta, mas compatível com a decisão.
+
+### 6. Bloqueios e retorno à fila
+
+**Bloqueios restantes dos dois verificadores contra a volta da fd1 à fila de pouso: zero.** A escrita de FuroDiario em competência entregue era o único bloqueio de ambos. O V2 a permite expressamente e resolve também a fronteira da tranca. (x_3, BLOQUEIA 1; x_7, BLOQUEIA 1; x_4, seção 5; x_1.) [nao verificado]
+
+Os demais achados permanecem classificados como filas nos respectivos laudos. (x_3 e x_7.)
+
+A medida confere entre os anexos, com sete empresas, 6.941 linhas na anterior, 6.502 na corrente, zero entregues sem tranca nessas duas janelas e três competências históricas entregues sem tranca. (x_2, RELATO:4; x_5, seções 1–3.)
+
+Quantidade efetiva de linhas criadas, alteradas ou apagadas pela fd1 em produção [nao verificado]. Certificação independente dos placares de testes fornecidos [nao verificado]. [nao verificado]
+
+**Aval V2 aprovado para registro e retorno à fila de pouso**, pelos termos de x_1 e da opção (a1) de x_2, RELATO:4. [nao verificado]
 
 ## 20/12 02:15 · sessao 252bed7fbc24 · UI-PILULA-HE-CENTRAL-SALDO · verificador · origem=Code
 
@@ -1637,15 +1730,4 @@ Nenhuma quebra identificada nesses leitores por inspeção estática.
 
 **Limites:** execução integral dos selos, hash do commit e cumprimento efetivo dos ritos de pouso [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
 
-## 20/12 01:20 · sessao 3a01dfd705c9 · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
-
-RESUMO: bloqueia 1 | proximo: integrar assinaturas com a frente de fixtures e certificar REDs | onde: app/escala/tests/test_vigencia_um_escritor.py:106
-
-- [Relatório r.md com censo e mutantes K7, K8 e K9](/tmp/tmp.RwunLf3Pzm/r.md)
-- [Diff completo](/tmp/tmp.RwunLf3Pzm/o50.diff)
-
-Sintaxe dos 46 arquivos alterados aprovada pelo `py_compile`. O censo estático encontrou 35 leituras de relógio e 21 entradas na catraca de folga, sem divergências dos respectivos tetos.
-
-Quatro arquivos da frente paralela precisam receber as assinaturas novas. As causas dos grupos 21 e 22, a suíte e a execução dos mutantes continuam [nao verificado]. [nao verificado]
-
-_5354 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5355 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
