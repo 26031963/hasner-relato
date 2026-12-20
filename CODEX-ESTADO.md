@@ -1,7 +1,154 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 02:12** · publicado em **20/12/2026 02:11** (UTC-3)
+> Ultima resposta processada: **20/12/2026 02:14** · publicado em **20/12/2026 02:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 02:14 · sessao f182c1f00063 · BO-ROTULO-FILA-DO-VERIF-C6 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 9 | proximo: registrar os achados na fila | onde: app/api/views.py:1116
+
+**OBRA BO-ROTULO-FILA-DO-VERIF-C6**
+
+A volta informa 20.950 testes, zero vermelhos, zero fora da catraca e ruff zero. Os oito mutantes morreram. `x_5_volta.txt:1`, `x_4_placar.txt:3-10`. [nao verificado]
+
+Verificação realizada somente por leitura. A identidade Git da cópia não pôde ser confirmada porque ela não contém `.git`. [nao verificado]
+
+## 1. Escritores e leitores
+
+| Superfície | Caminho conferido |
+|---|---|
+| API do aplicativo | `app/api/urls.py:73`, `app/api/views.py:1113-1122` |
+| Detalhes web | `app/templates/chamados/detalhe.html:38-46`, `app/templates/chamados/detalhe_local.html:45-53` |
+| Meu Atendimento | `app/templates/chamados/partials/_card_atendimento.html:18-24` |
+| Central do DP | `app/chamados/services/painel.py:383-384`, `app/templates/chamados/partials/_lista_chamados.html:80-88` |
+| Histórico HTML | `app/templates/relatorios/historico_chamados.html:57-59`, `:122` |
+| Histórico PDF | `app/relatorios/pdf_chamados.py:88`, `:117`, `:123` |
+
+O JavaScript da Central compara `dataset.status` com o código do filtro. O atributo recebe `status_local`. Portanto, a substituição de `status_display` não interfere nessa comparação. `app/templates/chamados/painel_gestao.html:395-401`, `app/templates/chamados/partials/_lista_chamados.html:34`.
+
+Os consumidores Android e iOS não foram localizados na cópia. A existência de comparação pelo texto nesses aplicativos permanece [nao verificado].
+
+## 2. Autoridade dos rótulos
+
+Os resultados das duas funções são:
+
+| Estado | Colaborador | Registro |
+|---|---|---|
+| `aberto` | Com o DP | Com o DP |
+| `em_analise` | Em apuracao | Em apuracao |
+| `registrado` | Registrado | Registrado |
+| `resolvido` | Encerrado | Encerrado · Resolvido |
+| `fechado` | Encerrado | Encerrado · Fechado |
+| `cancelado` | Encerrado | Encerrado · Cancelado |
+| `superado` | Encerrado | Encerrado · Superado |
+
+Fonte: `app/chamados/services/verbos.py:100-122`, `:162-176`, `app/chamados/catalogo/motor.py:29-31`.
+
+A API emprega a função adequada ao colaborador. O PDF emprega a função adequada ao registro forense. A Central possui vocabulário próprio para ações do DP, fornecido por `rotulo_de_linha`. `app/api/views.py:1116`, `app/relatorios/pdf_chamados.py:88`, `:117`, `app/chamados/services/verbos.py:149-159`.
+
+**FILA 1 — Estado desconhecido apresentado como encerrado.** As duas funções devolvem `Encerrado` para `None`, vazio e código desconhecido. A API descarta o título que permitiria identificar o desconhecido. Contraexemplo concreto: `em_atendimento`, anteriormente exibido como “Em atendimento”, agora produziria `Encerrado` junto de `pode_responder=True`. O PDF também aceita um filtro GET desconhecido e pode imprimir “Encerrado” enquanto guarda o código desconhecido em `filtros_json`. `app/chamados/services/verbos.py:166-176`, `app/api/views.py:1113-1122`, `app/relatorios/views.py:946`, `:974-975`, `:998`, `app/relatorios/pdf_chamados.py:88`. Ocorrência desses estados em produção [nao verificado].
+
+## 3. PDF, hash e documento já emitido
+
+- O conteúdo canônico passa a conter as palavras novas. Uma nova emissão calcula o SHA-256 sobre esses bytes. `app/relatorios/pdf_chamados.py:88`, `:117`, `app/relatorios/pdf_base.py:159-161`.
+- Os filtros persistidos continuam recebendo os códigos e os IDs dos chamados. A conversão ocorre durante a montagem do conteúdo visível. `app/relatorios/pdf_chamados.py:166-174`.
+- Cada emissão cria um novo `RegistroPDFAuditavel`. O caminho examinado não atualiza o registro anterior. `app/relatorios/pdf_base.py:95`, `:164-174`.
+- A consulta pelo código antigo continua procurando o hash completo ou seu prefixo no banco. Ela devolve os metadados existentes, sem gerar novamente o PDF. `app/chamados/views.py:1248-1259`, `app/templates/chamados/verificar_pdf.html:37-50`.
+
+O histórico de chamados não entrega os bytes do PDF para armazenamento em `arquivo_pdf`, embora o modelo disponha desse campo. A emissão pelo relatório é uma nova geração. Não localizei uma porta de reemissão do histórico pelo hash antigo. `app/relatorios/models.py:58`, `app/relatorios/pdf_base.py:164-188`, `app/relatorios/views.py:1005-1017`.
+
+Verificação de um documento efetivamente emitido antes da obra [nao verificado].
+
+## 4. SLA
+
+A referência é o nascimento do chamado quando nunca houve resposta do DP. Havendo resposta, é o instante do último followup `dp_rh`. `app/chamados/services/sla.py:17-23`.
+
+O cron conserva essa referência, o limite e a identificação `sla_estourado`. `app/chamados/management/commands/alertar_chamados_sla.py:40-46`.
+
+**FILA 2 — Referência temporal implícita na frase.** “Sem resposta há Xh” é compatível com o tempo desde a última resposta do DP, mas omite qual resposta inicia a contagem. Contraexemplo: chamado criado há 72 horas, respondido pelo DP há 26 horas e reaberto há uma hora. Sem novo followup do DP, a conta permanece em 26 horas. A reabertura limpa `resolvido_em` e restaura a urgência. `app/chamados/services/sla.py:17-23`, `app/chamados/models.py:281-286`, `:1545-1547`.
+
+A deduplicação reconhece a palavra `SLA` em followup de sistema. Ambas as frases satisfazem esse critério. A chave da ocorrência depende de chamado, tipo, objeto e autor. `app/chamados/services/sla.py:42-45`, `app/chamados/services/nota.py:62-64`, `:96-109`. Outro consumidor externo dependente da frase antiga [nao verificado].
+
+## 5. Manual e duas cascas
+
+As tags aceitam os argumentos empregados no manual. `espera` aceita estado textual ou objeto preparado. `estado_no_registro` recebe o estado textual. Ambas devolvem a dupla texto e título, corretamente acessada por `.0`. `app/chamados/templatetags/chamados_tags.py:72-85`, `app/templates/core/manual.html:199`.
+
+As quatro opções de movimento existem nos dois detalhes e são produzidas por `MOVER_PARA`. `app/chamados/services/verbos.py:132-146`, `app/templates/chamados/detalhe.html:137-140`, `app/templates/chamados/detalhe_local.html:394-397`.
+
+Também existem os controles de resposta, validação, aprovação de exceção e regularização mencionados pelo manual. `app/templates/chamados/detalhe_local.html:240`, `:299-306`, `:377`, `:406`, `app/templates/chamados/partials/_pergunta_card.html:110`.
+
+**FILA 3 — Manual mistura as superfícies.** A seção 10.6 promete pílulas exatamente como aparecem na tela da administração. Contraexemplo: um chamado resolvido aparece como `Registro` na Central, `Encerrado` no detalhe e `Encerrado · Resolvido` no histórico. A tabela demonstra apenas o último rótulo. Ainda anuncia filtro de status no topo, embora a Central tenha substituído esse seletor pelas ações da fila. `app/templates/core/manual.html:202`, `:275`, `:290`, `app/chamados/services/verbos.py:149-176`, `app/templates/chamados/painel_gestao.html:152-156`.
+
+**FILA 4 — Movimentos oferecidos e permitidos divergem.** Contraexemplos:
+
+- Escolher “Assumir a apuração” move para `em_analise`, que continua em `COBRANCA`. O passo seguinte afirma que o chamado sai da fila. `app/templates/core/manual.html:209-210`, `app/chamados/catalogo/motor.py:29`, `:132-136` de `app/chamados/services/verbos.py`.
+- “Reabrir” envia `aberto`. Para gestor comum, a matriz de um chamado `resolvido` permite retorno a `em_analise`, mas recusa `aberto`. O detalhe GLPI também esconde o seletor quando `fechado`. `app/chamados/catalogo/motor.py:102-108`, `:150-155`, `app/templates/chamados/detalhe.html:122`, `:140`.
+
+A correspondência integral das demais instruções narrativas do manual com todos os cenários operacionais [nao verificado].
+
+## 6. Divergência entre aplicativo e detalhe web
+
+**FILA 5 — Pergunta pendente perde o rótulo específico na API.**
+
+Contraexemplo: chamado `em_analise`, visível ao titular, com pergunta viva de disputa aberta ainda sem resposta.
+
+- API: `Em apuracao`. `app/api/views.py:1116`.
+- Detalhe web: `Falta a sua resposta`. `app/chamados/views.py:223-240`, `app/chamados/services/verbos.py:162-165`.
+
+Para uma pergunta já respondida com texto, o predicado web deixa de indicar espera do colaborador. Também exclui perguntas mortas e as caladas pela tranca, conforme C6. `app/chamados/services/fio.py:226-252`, `app/chamados/juizes.py:1603-1604`, `:1720`.
+
+A alternativa de passar somente o estado está prevista no brief. Entretanto, a API já carrega `consulta['pendentes']`, calculada pelo C6, e agrupa perguntas pela mesma âncora. Existe insumo previamente carregado para investigar a equivalência sem novas consultas. `app/api/views.py:989`, `:1005-1013`, `app/chamados/services/pergunta_no_app.py:65-79`, `:106-118`. A equivalência integral dos dois universos e a necessidade de consultas adicionais [nao verificado].
+
+## 7. Leitores restantes fora do diff
+
+**FILA 6 — Carimbo e rodapé do detalhe local.** Um chamado fechado continua mostrando “Resolvido em” e “Este chamado está fechado.” nessa casca. `app/templates/chamados/detalhe_local.html:68`, `:414`. Arquivo expressamente excluído da obra. `x_3_brief.md`, decisão D6.
+
+**FILA 7 — Código cru no calendário.** Um chamado `em_analise` aparece no tooltip como `Chamado #… (em_analise)`. O produtor entrega `status_local` diretamente. `app/colaboradores/services/calendario.py:556`, `:559`, `app/templates/colaboradores/partials/_calendario_grade.html:120`. Área expressamente excluída da obra. `x_3_brief.md`, decisão D6.
+
+**FILA 8 — Tooltips literais de estado.** Um followup de chamado encerrado ainda pode apresentar “Em analise” ao passar o cursor sobre sua data. O mesmo texto literal aparece no rótulo de área e na distância do posto. `app/templates/chamados/detalhe.html:106`, `app/templates/chamados/fio_colaborador.html:229`, `app/templates/chamados/partials/_relatorio_geo.html:22`.
+
+Outros contratos identificados:
+
+- GLPI mantém seu mapa de estados externos, consumido pela tabela GLPI. `app/chamados/glpi_client.py:126-143`, `app/templates/chamados/partials/tabela_chamados.html:43`.
+- Mensageria expõe os códigos em `status_local` e `situacao`. `app/api/views_mensageria.py:430`, `:1101`.
+- Histórico estruturado expõe o código em `estado`. `app/chamados/services/historico.py:158`.
+- O modelo mantém os nomes de `STATUS_CHOICES`. `app/chamados/models.py:42-49`.
+
+Consumo humano direto desses últimos códigos em produção [nao verificado].
+
+## 8. RED, mutantes e classes de reprovação
+
+O placar é compatível com as asserções encontradas:
+
+| Mutante | Falhas | Mordida esperada |
+|---|---:|---|
+| M1 | 10 | Rótulo API desconectado da fonte. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:80`, `:89`, `app/folha/tests/test_os6_botao_do_dia_c6.py:325` |
+| M2 | 8 | Código cru na linha do PDF. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:93`, `:108` |
+| M3 | 8 | Código cru no filtro impresso. Mesmo arquivo, `:94`, `:111` |
+| M4 | 1 | Frase antiga do SLA. Mesmo arquivo, `:131-132` |
+| M5 | 1 | Textos antigos do detalhe. Mesmo arquivo, `:150-153` |
+| M6 | 4 | Movimentos, tabelas e vocabulário do manual. Mesmo arquivo, `:164`, `:171`, `:174` |
+| M7 | 10 | Retorno ao estado cru na API. Mesmo arquivo, `:80`, `:89`, `app/folha/tests/test_os6_botao_do_dia_c6.py:325` |
+| M8 | 1 | Estado antigo entre aspas fora da exceção. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:175` |
+
+Placar: `x_4_placar.txt:3-10`.
+
+O RED tem 24 falhas, distribuídas pelos sete testes esperados. `x_4_placar.txt:2`. O ponto exato da primeira asserção que falhou em cada execução, individualmente, permanece [nao verificado], pois o anexo contém os nomes dos testes e a contagem de falhas. [nao verificado]
+
+O teste existente de disputa externa conserva os dois asserts anteriores e acrescenta uma asserção de `status_display`, utilizando a função real no ambiente AST. `app/folha/tests/test_os6_botao_do_dia_c6.py:303`, `:319`, `:323-325`.
+
+A correção do teste do manual preserva a proibição entre tags e introduz a exceção específica para `turno ` no regex entre aspas. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:174-175`, anexo `x_7_delta.patch`.
+
+**FILA 9 — Dois instantes na seleção do SLA.** Defeito anterior à volta. O cron captura `agora`, mas chama `qs_na_fila()` sem repassá-lo. Contraexemplo: o silêncio expira entre as duas leituras do relógio e o chamado passa na seleção da fila com um instante posterior ao empregado na conta do SLA. `app/chamados/management/commands/alertar_chamados_sla.py:25-40`, `app/chamados/services/painel.py:188-190`.
+
+Quanto às demais classes:
+
+- **Segundo juiz e derivação paralela:** os leitores alterados delegam a palavra a `verbos.py`. A divergência contextual da API está registrada na FILA 5. `app/api/views.py:1116`, `app/relatorios/pdf_chamados.py:88`, `:117`.
+- **Segundo escritor:** a escrita de estado permanece no modelo, a ocorrência SLA passa pela porta `nota` e o PDF pela criação do registro auditável. `app/chamados/models.py:233-261`, `app/chamados/services/nota.py:75-109`, `app/relatorios/pdf_base.py:95`.
+- **Selo sem mordida:** todos os mutantes informados morreram. A cobertura comprova vocabulário e preservação dos códigos. A validade operacional dos movimentos do manual e a recuperação de PDFs antigos têm cobertura insuficiente nesses testes. `x_4_placar.txt:3-10`, `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:97-116`, `:155-175`.
+- **Campo com dois significados:** `status` conserva o código e `status_display` entrega o texto. O desfecho desconhecido está registrado na FILA 1. `app/api/views.py:1113-1116`.
+
+**Parecer:** nenhum bloqueio comprovado no diff examinado. Os nove achados ficam na fila. A execução em produção dos contraexemplos e a compatibilidade dos consumidores nativos permanecem [nao verificado].
 
 ## 20/12 02:12 · sessao a9547ec18e1f · A4-PUSH-E-BOTAO-DA-ESPERA · verificador · origem=Code
 
@@ -1421,222 +1568,4 @@ index a4968e5d8..a012f2040 100644
          'empresas': empresas,
 ```
 
-## 20/12 01:01 · sessao 5c6f87cd8672 · O50-CELULA-APOS-DESLIGAMENTO · leitura · origem=Code
-
-RESUMO: achado | seguem vermelhos 19 grupos | producao 2 | proximo: curar contratos de preparo, fixtures e selos numa volta | onde: app/ponto/services/cadastro_futuro.py:26-38,49-87
-
-## 1. Resultado da leitura da c9
-
-A contagem reúne 19 grupos com falha ainda demonstrável pela leitura, incluindo um grupo com parte dos testes cuja causa foi removida na c9. Outros três grupos têm resultado indeterminado. Os dois grupos de produção correspondem a infrações estruturais dos contratos existentes de relógio e de folga lançada. Incidência efetiva em produção [nao verificado]. [nao verificado]
-
-A execução integral na c9 e a execução na base `90bcd7bdb` estão [nao verificado]. A cópia disponibilizada não contém o histórico Git.
-
-### Grupo 1 — Entrega exigida depois de um ato anterior
-
-**Segue vermelho em parte. Causa predominante nas fixtures.**
-
-O preparo exige Empresa antes de Colaborador. A cada aquisição, o registro permanece na fila de `on_commit` até terminar a transação. O `TestCase` mantém aberta uma transação que atravessa atos que, em produção, teriam commits independentes. O próprio repositório documenta essa diferença e fornece um mecanismo de encerramento de ato de fixture. (`app/ponto/services/cadastro_futuro.py:49-67`, `app/folha/export.py:650-665`, `app/chamados/services/trava_do_colaborador.py:32-84`, `app/chamados/tests/_ato_da_fixture.py:1-29`.)
-
-**Testes que conservam a causa:** [nao verificado]
-
-| Arquivo em `app/` | Testes do x1 | Evidência na c9 | [nao verificado]
-|---|---|---|
-| `chamados/tests/test_a27_recusa_com_dono.py` | `test_lote_classe_a_reverte_so_o_item_cuja_consulta_do_lote_falha` | Atendimento preparado anteriormente, linhas 220-239, 278-288 e 441-465. |
-| `chamados/tests/test_bug_par_projetado.py` | `test_RED_6_lote_trava_colaborador_disputa_e_chamados_antes_da_batida`, `test_9_lote_trava_as_quatro_antes_da_batida` | Validação antecede o lote, linhas 426-434 e 776-785. |
-| `chamados/tests/test_o330_plantio_nao_abre_turno.py` | Os seis testes vermelhos de `ReparoNaoAbreTurnoTest` | Criação de dois colaboradores e preparação anterior ao lote, linhas 56-88 e 125-128. |
-| `colaboradores/tests/test_feriado_por_posto.py` | `test_A3_ajustar_marca_muda_PELA_PORTA_e_desfazer_nasce_pela_nova` | Atos sucessivos na mesma transação de teste, linhas 803-813. |
-| `colaboradores/tests/test_vincular_folga_view.py` | `test_post_grava_calendario_e_materializa`, `test_vazio_volta_ao_padrao_do_template` | A troca de calendário precede materialização, `app/colaboradores/views.py:248-253`, `app/colaboradores/services/vinculo.py:492`. |
-| `escala/tests/test_termometro_camada3.py` | `test_realocar_para_destino_pela_porta_unica` | Segundo colaborador criado antes da realocação, linhas 89-100. |
-| `escala/tests/test_vigencia_um_escritor.py` | `test_a_porta_humana_RECUSA_com_mensagem` | Dois donos no ato da fixture, linhas 102-117. |
-| `ponto/tests/test_declarar_dia.py` | `test_MORDE_a_folga_declarada_fecha_o_chamado_do_dia` | Preparação anterior ao declarar, linhas 161-175. A folga continua entrando por `app/ponto/services/declarar_dia.py:179-212`. |
-
-Os onze `setUpClass` de `P1MatrizTrocaNaMeiaNoite`, `Adversariais`, `Bordas`, `EditarDiaContrato`, `FixtureDoCadastro`, `Golden`, `AtomicidadeETravas`, `FixtureDaPermuta`, `NadaSaiAntesDoCommit`, `PermutaEfetiva` e `RegrasDaLei` têm a mesma causa. A fixture compartilhada cria quatro colaboradores e depois regenera o passado, mantendo registros anteriores de C. (`app/ponto/tests/test_o10b_editar_dia_troca.py:87-93`, `app/ponto/tests/test_o10d_permuta_reciproca.py:54`, `app/colaboradores/models.py:427-438`.)
-
-**Causa removida pela mudança da c9, resultado integral ainda [nao verificado]:**
-
-A c9 passou a preparar E antes de C na geração inicial de período passado quando ainda não existe C registrado. (`app/ponto/portas/celula.py:1524-1526`.)
-
-- `HistoricoVinculoTest`: os dois vermelhos.
-- `PosVinculoTest`: os dois vermelhos.
-- `PortaAncoraTest`: os dois vermelhos.
-- `TemplateRegeneraCelulasTest`: os dois vermelhos.
-- `VinculoRegeneraCelulasTest`: `test_trocar_template_pela_porta_regenera_passado`.
-
-Essas classes utilizam a preparação compartilhada de `app/colaboradores/tests/test_vinculo_regenera_celulas.py:20-26`.
-
-Também têm a causa original removida pela geração antecipada:
-
-- `test_MORDE_com_data_fim_declarada_regenera` — `app/escala/tests/test_e4_regenerar_recusa_sem_vigencia.py:36-41`.
-- `test_stale_gritado_e_zerado_pos_regen` — `app/escala/tests/test_celula_dia.py:323-333`.
-- Os quatro erros de `CausasParciaisComAtaTest` que passam pelo signal de vigência — `app/folha/tests/test_causas.py:474-479,601-605,799-813`.
-- `test_MORDE_corrigido_o_cadastro_pela_porta_o_par_sai_da_lista` — `app/ponto/tests/test_col129_teto_vira_lista.py:184-198`.
-- `test_RED_R5_competencias_10_e_11_entregues_sob_trava` — `app/ponto/tests/test_abandono_nucleo.py:55-78,128-153`. O comando já adquire E antes das consultas de entrega em `app/ponto/management/commands/marcar_abandono_provisorio.py:73-99`.
-
-**Indeterminados dentro deste grupo:**
-
-- Os quatro testes de `FaseMarcadaNoCalendario`. [nao verificado]
-- `test_MORDE_caso_2_sem_batida_no_trecho_a_data_declarada_vale_igual`.
-- Os dois testes de `FuroSemPremissaTest`. [nao verificado]
-- `test_falha_apos_reescrita_desfaz_segmento_e_a_mesma_lista_pode_ser_retomada`.
-- `test_ela_repassa_a_abertura_da_lavra_porque_o_uso_e_competencia_exportada`.
-
-A existência de C anterior, o caminho da fixture e o dia utilizado na regeneração determinam se a nova preparação do gerador resolve o erro. (`app/colaboradores/tests/test_fase_12x36_tela.py:46-70`, `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:83-90`, `app/escala/tests/test_bug135_furo_sem_premissa.py:45-65`, `app/escala/tests/test_cura_de_fase_virada_data.py:59-73,169-198`, `app/ponto/tests/test_porta_celula_dia.py:160-178`.)
-
-**Cura:** reproduzir as fronteiras dos atos mediante `TransactionTestCase` ou preparação de fixture com encerramento dos registros pertencentes ao próprio ato. Conservar as asserções de ordem E/C, rollback, plantio e aplicação. (`app/chamados/tests/_ato_da_fixture.py:15-29`.)
-
-A existência de uma falha equivalente nas portas humanas de produção deste grupo está [nao verificado].
-
-### Grupo 2 — Universo ampliado depois da trava do colaborador
-
-**Segue vermelho. Teste/fixture.** [nao verificado]
-
-São os 14 blocos:
-
-- `CelulaDiaTest`: paridade, idempotência e editada/passado imutáveis.
-- `ChokepointFase2Test`: os três herdados e `test_juiz_le_celula_editada`.
-- `DnaContratoTest`: os três herdados, backfill, DNA congelado e vocabulário/conteúdo.
-- `TripwireCelulasTest.test_feriado_relampago`.
-
-A fixture cria dois colaboradores sem matrícula explícita. O segundo `save` registra a trava do primeiro para calcular a matrícula. A geração posterior alcança ambos e encontra universo parcialmente travado. A c9 mantém essa recusa. (`app/escala/tests/test_celula_dia.py:34-49,400-407`, `app/colaboradores/models.py:427-438`, `app/ponto/services/cadastro_futuro.py:63-67`.)
-
-**Cura:** preparar a fixture com atos concluídos e conservar os contratos de paridade, imutabilidade, idempotência e DNA. Arquivo `app/escala/tests/test_celula_dia.py`.
-
-### Grupo 3 — Concorrência instrumentada na fronteira antiga
-
-**Segue vermelho. Teste que descreve a forma antiga.** [nao verificado]
-
-Os sete testes são: [nao verificado]
-
-- `GuardaPlantioS144ConcorrenteTest.test_RED_passivo_foto_velha_recusa_escopo_e_mesa_valida_mesmo_pk`.
-- `PassivoReleituraTest.test_RED_batida_fora_do_slot_muda_a_classe_com_TS_igual`.
-- `test_RED_conferencia_da_avulsa_recusa_o_grupo_sem_DATA_EM_DISPUTA`.
-- `test_RED_corte_da_empresa_muda_a_competencia_com_dia_e_TS_iguais`.
-- `test_RED_data_evento_muda_o_dia_com_TS_e_competencia_iguais`.
-- `test_RED_marco_fixo_muda_o_TS_com_dia_e_competencia_iguais`.
-- `test_RED_slot_do_contexto_muda_o_dia_e_a_competencia_sem_data_evento`.
-
-O lote prepara E/C/D/Ch/P antes de `travar_o_ato_do_plantio`. Os testes interceptam essa segunda operação e esperam outra conexão concluir a alteração. A outra conexão encontra as linhas já travadas. Essa configuração explica os timeouts fornecidos no x1. (`app/chamados/services/passivo_validado.py:430-442`, `app/ponto/services/cadastro_futuro.py:44-87`, `app/chamados/tests/test_e4c_f5_passivo_releitura.py:49-102`, `app/chamados/tests/test_e4c_f5_guarda_plantio_s144.py:99-112,317-338`.)
-
-**Cura:** posicionar o concorrente depois da fotografia inicial e antes da aquisição real, mantendo a segunda conexão, as mutações, a recusa por escopo alterado e os controles de ausência de gravação e validação posterior do mesmo PK. Os testes continuam exercitando as travas reais. (`app/chamados/tests/test_e4c_f5_passivo_releitura.py:49-102`, `app/chamados/tests/test_e4c_f5_guarda_plantio_s144.py:317-338`.)
-
-A atribuição desses timeouts simplesmente à carga está [nao verificado].
-
-## 2. Testes sem banco e fixtures quebradas [nao verificado]
-
-| Grupo | Testes | Causa na c9 e cura | [nao verificado]
-|---|---|---|
-| **4 — Passivo sem banco** | Os cinco vermelhos de `DiaDoPassivoValidadoTest` | Seguem vermelhos. Dublês omitem `entregas_travadas`, `PerguntaDisputa` e a classe de exceção usada pelo `except`. Reconstituir o preparo e a exceção no ambiente AST. `app/chamados/tests/test_dia_batida_c1.py:16-30,44-90`, `app/chamados/tests/e4_apoio.py:52-77`, `app/chamados/services/passivo_validado.py:441,460,522`. |
-| **5 — Plano de folgas sem banco** | L1, L2 e L3 de `EscalaNaoDescreveC5Test` | Seguem vermelhos. O teste substitui módulos de travas e `_travar_correcao`. A c9 prepara o universo coletivo na view. Reconstituir a transação simulada e os dublês de E/C. `app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:50,78-81,100`, `app/escala/views_plano_folgas.py:117-126`, `app/escala/folgas.py:440,469`. |
-| **6 — Município sem banco** | `test_atomic_definir_municipio_desfaz_update`, `test_atomic_municipio_desfaz_save` | Seguem vermelhos. O dublê substitui `colaboradores.models` por módulo que contém somente `Posto`. Acrescentar Posto ao módulo preparado, preservando Colaborador. `app/ponto/tests/test_cadastro_futuro_c3.py:182-218`, `app/ponto/services/cadastro_futuro.py:20`, `app/colaboradores/services/estrutura.py:86,125`. |
-| **7 — Mensal sem banco** | `test_template_invalida_as_competencias_tocadas_sem_recalcular_no_commit` | Segue vermelho. Dublê de `cadastro_futuro` omite `preparar_regeneracao`. Completar o dublê. `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:372-389`, `app/escala/services/cadastro_tipo.py:312-318`. |
-| **8 — Resolver hora sem banco** | Os doze vermelhos de `ResolverHoraTest` | Seguem vermelhos. Falta `colaboradores_travados` no dublê da trava. Completar preparo e registro coerentes. `app/ponto/tests/test_resolver_f1a.py:115-116`, `app/chamados/services/validacao.py:759-764`, `app/chamados/services/trava_do_colaborador.py:55`. |
-| **9 — Importação de patch** | `FormaDaPortaTest.test_reparar_none_recusa_sem_escrever` | Segue vermelho. `patch` é chamado e não importado. `app/ponto/tests/test_cadastro_futuro_c5e.py:18,250`. |
-| **10 — Fixture O317** | Os 17 blocos de `O317B2LavraUnicaTest`, R1 a R13 | Seguem vermelhos. Chamada de `setUpTestData` sobre fixture que fornece `setUp` de `TransactionTestCase`. Extrair preparação reutilizável entre as duas classes. `app/chamados/tests/test_o317_b1_lavra_unica.py:43-58`, `app/chamados/tests/test_o317_passivo_pela_porta.py:41-64`. |
-| **11 — CPF da fixture O199** | `test_MORDE_C5_aceite_desfaz_carimbo_e_folga_se_fecho_falha` | Segue vermelho. Sufixo alfanumérico deixa dez dígitos após normalização. Usar identificador sintético numérico único. `app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:82,305`, `app/colaboradores/models.py:418`, `app/core/identifiers.py:39-43`. |
-
-### Mordidas que devem permanecer
-
-- **Grupo 4:** corte de competência, overnight, dia forte, primeira entrada exportada e distinção dry/apply. (`app/chamados/tests/test_dia_batida_c1.py:161-252,296-310,426-460`.)
-- **Grupo 5:** recálculo e pauta DP, conservação do TXT e confirmação do calendário sem foto. (`app/escala/tests/test_escala_nao_descreve_c5_sem_banco.py:149-191`.)
-- **Grupo 6:** falha após a escrita desfaz a alteração do município. (`app/ponto/tests/test_cadastro_futuro_c3.py:75-107,182-218`.)
-- **Grupo 7:** invalidação das duas competências tocadas, preservação da vizinha e ausência de recálculo no commit. (`app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:383-389`.)
-- **Grupo 8:** irmã correta, horários declarados, implausibilidade, rollback de resposta/nota/log, identidade dos pares, competência overnight, idempotência e batida retratada. (`app/ponto/tests/test_resolver_f1a.py:261-507`.)
-- **Grupo 9:** recusa de `hoje=None` antes de classificar/escrever, com controle positivo. (`app/ponto/tests/test_cadastro_futuro_c5e.py:241-252`.)
-- **Grupo 10:** lavra única, retrato, pauta, hash, vizinha, rollback, recuperação do oráculo e alterações de corte, feriado e CCT. (`app/chamados/tests/test_o317_b1_lavra_unica.py:139-646`.)
-- **Grupo 11:** reversão do carimbo de aceite e da folga quando o fechamento falha. (`app/chamados/tests/test_o199_aceite_de_folga_decide_o_dia.py:307-317`.)
-
-## 3. Demais vermelhos determinísticos
-
-### Grupo 12 — Contagem de callbacks do E2
-
-**Segue vermelho. Teste da forma anterior.** [nao verificado]
-
-`CustoDoE2SemFalta.test_custo_do_E2_sem_falta_aberta_e_medido` espera um callback. A preparação acrescentou dois sentinelas de trava na fila usada pelo teste. (`app/chamados/tests/test_jv1_volta2_lugar_e_ciclo.py:329-335`, `app/folha/export.py:616-618`, `app/chamados/services/trava_do_colaborador.py:74-84`.)
-
-**Contrato:** distinguir os sentinelas pelo tipo, exigir um callback funcional do E2 e conservar seu teto de quatro consultas. O custo efetivo na c9 está [nao verificado]. O agendamento mensal também precisa permanecer observável. (`app/ponto/portas/celula.py:680-697,1471-1482`.)
-
-### Grupo 13 — Primeira consulta do gerador de fotos
-
-**Segue vermelho. Testes da forma anterior.** [nao verificado]
-
-- `test_materializa_e_carrega_provenance`.
-- `test_sincronizar_foto_futura_trava_o_vinculo_e_grava_a_foto`.
-
-O preparo agora consulta e trava o dono antes de travar o vínculo. A asserção da primeira consulta ficou incompatível com a ordem introduzida. (`app/escala/tests/test_gerador_folgas.py:42-68,94-102`, `app/escala/folgas.py:175-180,710-715`, `app/ponto/services/cadastro_futuro.py:39-70`.)
-
-**Cura:** exigir E quando aplicável, C antes de EC, e EC antes da escrita da foto. Conservar as verificações de procedência, materialização e trava das células.
-
-### Grupo 14 — Catraca do ativo
-
-**Segue vermelho. Detector da forma anterior.**
-
-`test_guarda_estrutural_da_arvore_sem_sitio_novo_nem_lista_velha`.
-
-A leitura `ativa=True` permanece em `_propagar_regeneracao_template`, agora através de `qs`. O scanner reconhece a raiz do modelo e seus aliases, mas perde a raiz do queryset. (`app/escala/services/cadastro_tipo.py:340-346`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:127,278-291,350-355`.)
-
-**Cura:** recuperar a detecção do sítio explicitando a consulta equivalente no código ou fazendo o detector acompanhar o queryset. A retirada da exceção permanece condicionada à cura real do sítio.
-
-### Grupo 15 — Leituras de relógio acima do teto
-
-**Segue vermelho. Produção da obra, infração estrutural.**
-
-Abrange `CatracaDoRelogioNoInteriorTest.test_catraca_so_encolhe` e os mutantes:
-
-- `test_a_catraca_MORDE_anotacao_sem_valor_nao_apaga`
-- `test_a_catraca_MORDE_apelido_por_desempacotamento`
-- `test_a_catraca_MORDE_escopo_de_comprehension_e_lambda`
-- `test_a_catraca_MORDE_leitura_dentro_do_alvo`
-- `test_a_catraca_MORDE_leitura_nova_com_apelido`
-- `test_a_catraca_MORDE_nome_atribuido_ao_relogio`
-- `test_a_catraca_MORDE_none_por_variavel`
-- `test_a_catraca_MORDE_none_posicional`
-- `test_a_catraca_MORDE_valor_resolvido_antes_do_alvo`
-- `test_a_catraca_MORDE_value_none`
-- `test_a_catraca_MORDE_walrus_none_no_argumento`
-- `test_def_class_import_redefinem_o_nome`
-
-Os mutantes exigem que o censo encontre exclusivamente o furo que cada teste introduz. Os nove excedentes reais contaminam essas comparações. (`app/ponto/tests/test_cadastro_futuro_c5e.py:601-611,629-651,695-704`.)
-
-#### Inventário sítio a sítio
-
-| Sítio na c9 | Classificação |
-|---|---|
-| `app/colaboradores/services/estrutura.py:85` — `atualizar_posto` | Leitura deslocada de `_evento_do_municipio`. |
-| `app/colaboradores/services/estrutura.py:124` — `definir_municipio_posto` | Outra materialização da leitura deslocada. |
-| `app/colaboradores/services/vinculo.py:887` — `encerrar_vinculo` | Leitura para preparar E/reparentamento. |
-| `app/colaboradores/services/vinculo.py:1039` — `criar_trecho_retroativo` | Leitura para o novo preparo. |
-| `app/colaboradores/services/vinculo.py:1053` — `corrigir_vinculo_retroativo` | Leitura para o novo preparo. |
-| `app/escala/folgas.py:176` — `gerar_foto_folgas` | Leitura ligada ao preparo. |
-| `app/escala/folgas.py:356` — `lancar_folga` | Fallback de relógio interior. |
-| `app/escala/folgas.py:438` — `alterar_folga` | Fallback de relógio interior. |
-| `app/escala/folgas.py:615` — `reparentar_folgas_do_colaborador` | Fallback de relógio interior. |
-| `app/colaboradores/services/pos_vinculo.py:62` — `reconciliar_apos_vinculo` | Leitura já admitida, teto 1. O excedente é injetado pelo mutante. |
-| `app/colaboradores/services/vinculo.py:614` — `fechar_vigencia` | Leitura introduzida pelo próprio teste mutante. |
-
-O teto antigo de `_evento_do_municipio` permanece em `app/ponto/tests/test_cadastro_futuro_c5e.py:353`. As injeções em `fechar_vigencia` e `reconciliar_apos_vinculo` estão nas linhas 629-651 e 695-704 do mesmo arquivo. A origem histórica exata contra a base está [nao verificado].
-
-**Portas humanas e consequências possíveis:**
-
-- A vinculação de folgas escolhe os meses por um dia e o materializador lê novamente o relógio para preparar e relavrar. Na virada do mês, os dois recortes podem divergir. (`app/colaboradores/views.py:248-253`, `app/escala/folgas.py:176-180,299-318`.)
-- O encerramento de vínculo calcula o dia do fim na tela e o serviço lê outro dia para determinar o preparo. (`app/escala/views.py:504`, `app/colaboradores/services/vinculo.py:887-889`.)
-- A correção retroativa fixa o dia na borda, mas os escritores e signals podem reler durante o ato. (`app/colaboradores/management/commands/corrigir_escala_retroativa.py:196-219,232-238`, `app/colaboradores/services/vinculo.py:1039-1055`, `app/escala/signals.py:66,112`.)
-
-Uma manifestação concreta em produção está [nao verificado].
-
-**Cura:** descer o mesmo `hoje` desde a borda até os escritores e leitores. Retirar os sítios desaparecidos do teto e reduzir o total na mesma volta, conforme `app/ponto/tests/test_cadastro_futuro_c5e.py:608-611`.
-
-### Grupo 16 — Segunda seleção da folga lançada
-
-**Segue vermelho. Produção da obra, infração estrutural.**
-
-`CatracaFolgaLancadaUmJuizTest.test_so_encolhe` acusa dois sítios dentro de `preparar_regeneracao`, a leitura da origem e o filtro de FolgaDia manual. Ambos permanecem na c9. (`app/ponto/services/cadastro_futuro.py:26-38`, `app/ponto/tests/test_catraca_folga_lancada_um_juiz.py:86-108,139-181`.)
-
-A consulta dimensiona a necessidade de travar E antes de C devido ao possível reparentamento. Os escritores de vínculo a alcançam em `app/colaboradores/services/vinculo.py:888-889,1040-1041,1054-1055,1189,1209`. O signal e a porta que migram a folga estão em `app/escala/signals.py:176-193` e `app/escala/folgas.py:592-626`.
-
-**Cura:** reaproveitar a autoridade de carregamento e julgamento da folga lançada, preservando todas as candidatas, inclusive as presas em vínculos anteriores. O carregador e o predicado existentes estão em `app/ponto/precedencia.py:226-271`. Preservar a consulta coletiva, o recorte e a necessidade de E.
-
-O x1 demonstra a violação do selo. Folga migrada incorretamente ou entrega alcançada
-
-[truncado em 20000 de 29220 caracteres]
-
-_5352 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5353 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
