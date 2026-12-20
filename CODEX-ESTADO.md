@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 15:57** · publicado em **20/12/2026 15:57** (UTC-3)
+> Ultima resposta processada: **20/12/2026 16:04** · publicado em **20/12/2026 16:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 16:04 · sessao e14741f3baa9 · - · - · origem=Ronald (tmux)
+
+| Porta | Entidades travadas na ordem | Atomic | Cadastro relido | Efeito externo/trilha | Guarda | Acionamento |
+|---|---|---|---|---|---|---|
+| `pre_fechamento --apply`, encerrar pauta | Pauta UPDATE (`app/pautas/services.py:295`) → ContadorPauta get_or_create/UPDATE (`:390-395`) | `app/pautas/services.py:278`, por pauta | Não. Contagem de bloqueios e Empresa anteriores aos atomics (`app/folha/management/commands/pre_fechamento.py:45-60`) | LogAuditoria dentro do atomic (`app/pautas/services.py:298,407-411`; `app/core/observ.py:139-152`) | Estado previamente lido da Pauta (`app/pautas/services.py:292`); nenhuma guarda de Colaborador | Cron 05:35 (`app/config/crons.py:447`) |
+| `pre_fechamento --apply`, criar pauta | Pauta INSERT (`app/pautas/services.py:203`) → ContadorPauta get_or_create/UPDATE (`:390-395`). Âncora competência textual, sem FK Empresa/Colaborador (`app/pautas/models.py:84-88`) | `app/pautas/services.py:175` | Não (`app/folha/management/commands/pre_fechamento.py:45-60,94-112`) | LogAuditoria síncrono dentro do atomic (`app/pautas/services.py:209,407-411`; `app/core/observ.py:139-152`) | Autor, existência da pauta do dia e validações (`app/folha/management/commands/pre_fechamento.py:98-103`; `app/pautas/services.py:180-188`) | Cron 05:35 (`app/config/crons.py:447`) |
+| `simular_folha --recalcular` / `instantaneo(recalcular=True)` | Exclusivamente na competência guardada, Empresa NO KEY (`app/ponto/services/fechamento.py:1127`; `app/folha/export.py:612`) → Colaborador NO KEY (`app/ponto/services/fechamento.py:1132`; `app/chamados/models.py:3304`). Demais competências começam pelo mensal. FechamentoMensal SELECT FOR UPDATE/get_or_create se aviso de exportada, get_or_create comum nos demais (`app/ponto/services/fechamento.py:1192-1200`), SAVE/UPDATE (`:1385,1405`). FK Colaborador no INSERT (`app/ponto/models.py:410-412`). DiaPago DELETE/INSERT e FK Colaborador (`app/ponto/services/dia_pago.py:393-395`; `app/ponto/models.py:320`). Se aviso de exportada e números alterados, Pauta cabeça → ContadorPauta → Pauta filhas com FK cabeça (`app/ponto/services/fechamento.py:1548,613-625`; `app/chamados/services/passivo_validado.py:257-263`; `app/pautas/services.py:203-211,390-395`; `app/pautas/models.py:101`) | Por colaborador (`app/ponto/services/fechamento.py:1104-1105`) | Parcial na competência guardada, relê apenas empresa_id (`:1133-1138`); cadastro, células, vínculos, janelas e resultado previamente obtidos (`:840-880,991-994`); faltas relidas no atomic (`:1160`). | Pauta e auditoria síncronas (`:1548`; `app/pautas/services.py:209`; `app/core/observ.py:139-152`); demais efeitos [não verificado] | Banco de ensaio (`app/folha/management/commands/simular_folha.py:109-111`; `app/ponto/registro_batida.py:473-485`); precedência Empresa/Colaborador e empresa relida apenas para competência guardada (`app/ponto/services/fechamento.py:39,1111-1138`) | Pessoa/script de ensaio (`bin/simular_folha.sh:73`); produção recusada pela guarda de ensaio. |
+
+**Inversões.** Entre essas portas, nenhuma sequência inversa comprovada. Pré-fechamento adquire Pauta antes do ContadorPauta. O recálculo com Pauta DP pode adquirir novas Pautas filhas depois de adquirir o contador, mas a FK aponta para a cabeça inserida na mesma transação (`app/chamados/services/passivo_validado.py:257-263`). Ocorrência de deadlock envolvendo esses caminhos em produção [não verificado].
+
+**Decisão anterior à trava.** Pré-fechamento pode fechar uma pauta depois de aparecer novo bloqueio ou publicar quantidade e gavetas obsoletas (`app/folha/management/commands/pre_fechamento.py:45-60,94-112`). O contador pode persistir contagem obsoleta porque calcula os `COUNT`s antes do UPDATE que trava a linha existente (`app/pautas/services.py:390-395`). O recálculo pode persistir horas, adicionais e faltas derivados de células/vínculos anteriores à escrita (`app/ponto/services/fechamento.py:840-880,991-994,1385,1405-1425`). Dinheiro efetivamente errado exportado [não verificado].
+
+**Guarda existente.** Pré-fechamento usa âncora de competência sem colaborador associado, portanto `exigir_colaboradores_travados` não tem conjunto de CIDs para conferir (`app/folha/management/commands/pre_fechamento.py:89-112`; `app/chamados/services/trava_do_colaborador.py:92-99`). No recálculo, a guarda caberia sem adquirir trava adicional no ramo que já chama `PerguntaDisputa.trava_na_ordem` (`app/ponto/services/fechamento.py:1132`). Nas demais competências, esse ramo inexiste (`:1106`).
+
+**Portas de leitura.** Pré-fechamento sem `--apply` (`app/folha/management/commands/pre_fechamento.py:36,59-66`), `simular_folha --lido` e padrão (`app/folha/management/commands/simular_folha.py:119-133`), `vigiar_pausa_export` (`app/folha/management/commands/vigiar_pausa_export.py:28-46`) e `vigiar_retido_calado` (`app/folha/management/commands/vigiar_retido_calado.py:28-41`).
+
+**Pendências de leitura.** Serviços `vigia_pausa`, `certificacao`, `sem_furo`, comandos `colabs_nao_certificados`/`colabs_sem_furo` e `previa.py` foram varridos por `rg`, sem leitura integral. Efeitos adicionais do recálculo após `app/ponto/services/fechamento.py:1555` e momento efetivo da aquisição de locks FK no schema de produção [não verificado]. Nenhum arquivo escrito.
 
 ## 20/12 15:57 · sessao 5378b1f9fabb · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -1273,73 +1291,4 @@ A correspondência exata dos testes e trechos reaproveitáveis da c15 está [nao
 
 O dado sustenta começar pela fatia 1/4. A dimensão exata do passivo, a ausência de casos de nascimento excepcional e o DIFF contemporâneo exigido para o pouso permanecem [nao verificado]. [nao verificado]
 
-## 20/12 15:31 · sessao f3e649a5f78f · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o V3 e aguardar o pouso da P3 para concluir a medida | onde: app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:61
-
-## DIVERGENCIAS — 0
-
-A divergência restante do V2 foi curada pela incorporação literal da frase corretiva do anexo x_2.
-
-> as 35 fichas anteriores entram obrigatoriamente na reconciliacao do censo, sem prioridade propria; permanecem no lote as que tiverem violacao comprovada, com motivo e prova registrados por ficha para permanencia, saida ou lacuna [nao verificado].
-
-Isso resolve os casos NK28 e CO45, cuja permanência exige comprovação individual. (`app/folha/porta_export.py:1428-1429`; `app/colaboradores/views.py:2044-2046,2072`; anexos x_1 e x_2.)
-
-### 1. As cinco divergências do 0920
-
-| Divergência | Resultado | Prova |
-|---|---|---|
-| Substituição do corte literal | Resolvida | O V3 substitui expressamente o item do primeiro lote. Anexo x_1; `app/docs/CORTES.md:864`. |
-| Cobertura insuficiente da P3 | Resolvida | Exige censo complementar das camadas 0 e 3 e dos recálculos adicionais, inclusive NE2. Anexo x_1; `app/core/management/commands/gerar_diagrama.py:979,1066-1089`. |
-| Classificação insuficiente | Resolvida integralmente | Reconciliação obrigatória das 35 fichas e inclusão explícita das lacunas de classificação. Anexo x_1; `app/core/juizes.py:1638-1643`. |
-| Atribuição da violação | Resolvida por autonomia técnica | Mantida a conclusão do V2. `.claude/skills/paradas-e-avais/SKILL.md:40-46`; ADR 0004:24,26,61. |
-| PRONTO inexequível pela guarda | Resolvida | Extração após o pouso, complementação pelo código, totais comprovados e lacunas explícitas. Anexo x_1; `app/core/management/commands/gerar_diagrama.py:956-1122`. |
-
-### 2. Compatibilidade do V3
-
-Nenhuma afirmação falsa nova identificada nos pontos verificáveis.
-
-- **Lei escrita:** preserva a autoridade única e respeita a substituição por corte literal. (`app/docs/LEIS.md:60,140`.)
-- **Corte e ADR:** preserva a camada aberta, a matriz e os selos. A substituição autorizada alcança o item do lote. (Anexo x_1; ADR 0004:19-40,61,66-73.)
-- **ORDEM VIVA:** preserva a precedência das demais obras e a posição da PIRAMIDE na raia INSTRUMENTO. (`app/docs/BACKLOG.md:8-9`; `app/docs/CORTES.md:829-830`.) Alterações posteriores da ordem [nao verificado].
-- **Coerência interna:** a inclusão obrigatória das 35 na reconciliação é compatível com a permanência condicionada à prova. (Anexo x_1.)
-
-## NOTAS
-
-### 3. Referências por linha
-
-| Referência do V3 | Conferência na cópia | Linha viva, segundo x_4 |
-|---|---|---|
-| RELATO:479 | 431, lei da P1 | 479. A resposta expressa pela opção B está na linha 50. |
-| CORTES.md:864 | 864, frase literal das 35 fatias | 867, início do corte. A linha do item seria 868 pela continuidade, mas seu conteúdo vivo está [nao verificado]. |
-| ADR 0004:61 | 61, primeiro lote de 35 | 61, confirmado literalmente. |
-
-As referências conferem quanto ao conteúdo demonstrado. (Anexo x_4; `app/docs/RELATO.md:2,431`; `app/docs/CORTES.md:863-864`; ADR 0004:61.)
-
-### 4. Cumprimento do PRONTO
-
-**Cabe já**
-
-- Registrar o V3 em CORTES, ADR e BACKLOG.
-- Preparar a reconciliação das 35 fichas e a leitura complementar pelo código e inventário P0/P2. (Anexo x_1; ADR 0004:5,61-63.)
-
-**Depende do pouso da P3** [nao verificado]
-
-- Extrair os achados da guarda na versão pousada.
-- Consolidar a reconciliação e publicar os totais comprovados por camada, as lacunas e a lista ordenada da P4. (Anexo x_1.)
-
-O levantamento é cumprível em somente leitura, seguido das publicações documentais previstas no aval. A P4 permanece fechada até a medida, respeitando o rito de passagem entre etapas. (Anexo x_1; `.claude/skills/paradas-e-avais/SKILL.md:47-50`.)
-
-Pouso da P3, totais definitivos, impacto em produção e autorização do atalho v11.2 às 00:39 [nao verificado]. [nao verificado]
-
-### 5. Texto exato para substituir o item do ADR 0004:61
-
-> - 1o lote da P4 (aval Ronald: PIRAMIDE-LOTE-POR-CAMADA-V3-2012-1525) = toda violacao comprovada da matriz, nas quatro camadas, uma pergunta por vez, da base para cima. As 35 fichas anteriores entram obrigatoriamente na reconciliacao do censo, sem prioridade propria; permanecem no lote as que tiverem violacao comprovada, com motivo e prova registrados por ficha para permanencia, saida ou lacuna [nao verificado]. Pergunta sem camada demonstrada entra na lista como lacuna a classificar no dossie da propria fatia.
-
-Texto fundamentado no anexo x_1 e no ADR 0004:24,61.
-
-**Outro registro a acompanhar:** `app/docs/BACKLOG.md:2402` na cópia, linha **2404** no vivo, que ainda contém “P1 e P2 fechadas (ADR 0004, lote de 35)”. (Anexo x_4.)
-
-**Aval conferido verde para registro.** [nao verificado]
-
-_5746 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5747 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
