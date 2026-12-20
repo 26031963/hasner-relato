@@ -1,3 +1,5 @@
+PAREI: ! CLEAR | RESPONDIDA por Ronald (18:23, aval TRAVA-DA-VM-POR-CHEGADA-2012-1825) -- (20/12 18:20) PRONTO PARA CLEAR. Marco: Q-VIVAS-LEITORES-SEM-JUIZ ja14 no ar, 02f8a79ea, deploy ok 18:19:44 (opus final APROVADO, bloqueia 0, fila 3 ao esmeril). Seguem sozinhos, com rc em arquivo: O50 construtor_c17, O38 construtor_dz8, REABRIR recorte_rq8/verif_rq8, BO-ROTULO volta_rd3/verif_rd3, INTERVALO fila_medir (i1-i3 na sombra), MAPA-TRAVAS sonda_f6b
+
 PAREI: censo-O50-CELULA-APOS-DESLIGAMENTO | RESPONDIDA por brief corrigido (18:11) -- a recusa era de forma (DECISOES com parenteses no titulo e itens E); construtor_c17 relancado
 
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (18:02) -- (20/12 18:03) PRONTO PARA CLEAR, pedido pelo Ronald junto do RETOMA-VAGA. Vagas 1 e 2 cheias (construtor_rq8 da REABRIR, construtor_rd3 da BO-ROTULO-FILA-DO-LAUDO-J1). Destacados seguem sozinhos, com rc em arquivo. Na retomada, primeiro: (1) colher sondas_s4b da MAPA-TRAVAS e rodar as 6 sondas (s4a f1-f3 ja entregue) pelo --sonda, papel sonda, so leitura; (2) colher laco_f21f da INTERVALO (decide continuar/reduzir/redesenhar; sem construtor antes), verif_m7d da COMPETENCIA-PAGA (reaberto 18:01; verde = juncao com a DIA-FILA-ABANDONO, que tem verif_ab4 bloqueia 0), verif_c16 da O50, verif_dz7 da O38, verif_rq7 ja colhido; (3) ao colher a rq8: recorte com N3 (sem @freeze_time da classe em test_recobrar_questionario.py); (4) rearmar a espera unica
@@ -719,6 +721,11 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 18:16 colhido INTERVALO-PRE-ASSINALADO-CONTRATO sondas_impacto_i1/r.rc (18:14 rc=0): texto das 3 medidas, todas na sombra com o codigo da f21f; 1a tentativa rc 4 (docker 125: copia sem app/logs e app/media), pastas criadas, fila_medir relancada (envelope_sombra.sh segura a trava da sombra)
 - 18:17 superado Q-VIVAS-LEITORES-SEM-JUIZ pouso_ja14/r.rc (18:16 rc=2): faltavam o log e o recibo da pista; buscados (ssh pista log/espera do job 1220170350_ae4cd8da): rc 0, Ran 21112; nada entrou na main; pouso_ja14 relancado
 - 18:17 superado INTERVALO-PRE-ASSINALADO-CONTRATO medir_i1/r.rc (18:16 rc=4): docker sem app/staticfiles na copia; pasta criada, envelope prova ok, fila_medir relancada
+- 18:19 superado Q-VIVAS-LEITORES-SEM-JUIZ pouso_ja14/r.rc (18:18 rc=2): log da pista veio truncado (ssh pista log sem o 1000000); buscado inteiro, pista_certifica CERTIFICA (Ran 21112, rc 0); pouso_ja14 relancado
+- 18:19 colhido MAPA-TRAVAS conferencia_s5/r.rc (18:18 rc=0): ENTRADA-DE-OBRA por fatia -- f1 OBRA (15 colabs, 106 dia-colab; contrato ORDEM-CADASTRO-CELULA, desbloqueia P4-SYNC-FERIADO), f4 credenciais OBRA (220 desligados no reset padrao; ORDEM-CREDENCIAL), f2 f3 f5 saida simples, f6 pendente do DIFF exato dos contadores; zero lei nova (L-117)
+- 18:19 DESPACHO MAPA-TRAVAS: texto da sonda f6b (DIFF exato ContadorPauta x universo) -> Codex leitura (sonda_f6b); rodar por --sonda ao chegar
+- 18:23 colhido Q-VIVAS-LEITORES-SEM-JUIZ pouso_ja14/r.rc (18:19 rc=0): pouso 02f8a79ea, deploy ok 18:19:44 -- marco; PAREI CLEAR + handoff
+- 18:23 aval TRAVA-DA-VM-POR-CHEGADA-2012-1825 recebido; DESPACHO TRAVA-DA-VM-POR-CHEGADA: conferencia (fatos de bin/trava_teste.sh:36, dono pela ORDEM VIVA, sobreposicao com a volta_a16c da ESMERIL-DA-FABRICA, leis, desenho minimo) -> Codex leitura (conferencia_c1); registro no BACKLOG so depois da conferencia (o aval manda; divergencia volta ao chat)
 - 20:52 colhido UI-PILULA-HE-CENTRAL-SALDO volta_uh1/r.rc (20:50 rc=0): volta verde, 20951 testes; falta o recorte_uh1
 - 20:52 ROTULO-APLICADA-SEM-BATIDA: volta_ap1 verde (20954); falta o recorte_ap1 para o verif_ap1 abrir
 - 21:02 colhido PISTA-PESO dossie_sem_transbordo/r.rc (20:55 rc=0): verde, 0 perguntas de lei; amostra conferida em bin/suite.sh:496-654 e nos dois selos
@@ -16193,6 +16200,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**20/12 18:20:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ff89638392 (172 car., na trilha privada)
+
+**20/12 18:20:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cf1524573e (230 car., na trilha privada)
 
 **20/12 18:16:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cfbbc650ee (404 car., na trilha privada)
 
