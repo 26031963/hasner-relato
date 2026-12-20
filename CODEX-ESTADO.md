@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 00:22** · publicado em **20/12/2026 00:22** (UTC-3)
+> Ultima resposta processada: **20/12/2026 00:27** · publicado em **20/12/2026 00:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 00:27 · sessao b89c5ebc9c45 · REABRIR-QUESTIONARIO-DESTRUTIVO · construtor · origem=Code
+
+RESUMO: achado 1 | proximo: Code conferir RED, M7, M8 e suite | onde: app/chamados/services/disputa_emissao.py:1700
+
+## Decisões
+
+- **D1.** Aplicada a leitura composta em `app/chamados/services/acoes_disputa.py:119`. O prefetch continua atendendo à leitura dos atos (`app/chamados/services/fio.py:294`, `app/chamados/models.py:5038`). Teto preservado no código, medição [nao verificado].
+- **D2.** Os ramos podem divergir quando existe texto não vazio e somente um dos instantes de resposta, ato vigente ou coluna, está preenchido. A lista diverge se a pergunta também passar pelo juiz da vida (`app/chamados/models.py:5156-5163`, `app/chamados/juizes.py:1754`, `app/chamados/juizes.py:1799`).
+  - **Há uma porta capaz de produzir essa divergência.** Uma reabertura com instante T2 seguida de resposta humana com relógio recuado para T1 grava a coluna em T1, embora a reabertura continue posterior na sequência dos atos. A resposta conserva seu instante original (`app/chamados/services/disputa_emissao.py:1700-1740`, `app/chamados/models.py:5074`, `app/chamados/models.py:5238-5251`). Ocorrência efetiva em produção [nao verificado].
+  - O caso inverso, texto preenchido com coluna de instante vazia, é recusado pela guarda de escrita (`app/chamados/services/fio.py:2086-2089`). Conforme D2, o ramo SQL foi preservado.
+- **D3.** A consulta complementar de disputas agora depende de `_disputas_faltantes` não vazio (`app/chamados/services/fio.py:489-492`).
+- **D4.** Corrigido o quinto elemento do dublê para entregar o universo carregado (`app/folha/tests/test_os6_botao_do_dia_c2.py:70-71`). Preservadas as asserções do teste original. A carga real inicializa as chaves das abertas eleitas pelo container e complementa as eleitas restantes (`app/chamados/services/fio.py:322`, `app/chamados/services/fio.py:486-505`).
+- **D5.** C5 usa `com_explicacao=False` (`app/folha/tests/test_os6_botao_do_dia_c5.py:130`). O outro teste verifica as chamadas por AST (`app/chamados/tests/test_validar_pergunta_listada.py:83-98`). Ambos foram preservados. Execução [nao verificado].
+- **D6.** O diff de produção se limita à leitura composta e à condição da carga complementar (`app/chamados/services/acoes_disputa.py:112-120`, `app/chamados/services/fio.py:488-496`).
+- **D7.** O Django elimina o SQL de `pk__in` vazio por `EmptyResultSet` [nao verificado nesta instalação]. Preservado o teste HTTP congelado existente (`app/chamados/tests/test_reabrir_cobra_so_a_pendente.py:20`, `:329`). Acrescentei na OS6 um caso específico de disputa preterida com universo faltante, pois a correção do dublê original retira daquele teste a passagem pela carga complementar (`app/folha/tests/test_os6_botao_do_dia_c2.py:329-350`).
+
+## Mutantes
+
+**M7 — restaurar a pergunta crua.** Deve falhar `test_e4c_f5_selo_chamada.py::SeloChamadaTest::test_producao_respeita_catraca`, pela chamada sem leitura composta (`app/chamados/tests/test_e4c_f5_selo_chamada.py:189-193`).
+
+```diff
+diff --git a/app/chamados/services/acoes_disputa.py b/app/chamados/services/acoes_disputa.py
+--- a/app/chamados/services/acoes_disputa.py
++++ b/app/chamados/services/acoes_disputa.py
+@@ -119 +119 @@
+-                    and not pergunta_respondida(DecisaoPergunta.composta(p)))
++                    and not pergunta_respondida(p))
+```
+
+**M8 — restaurar a consulta incondicional.** Deve falhar `test_os6_botao_do_dia_c2.py::CentralTest::test_RED_modal_carrega_perguntas_da_preterida_sem_reler_disputa`, pelo acesso indevido ao manager (`app/folha/tests/test_os6_botao_do_dia_c2.py:175`, `:329-350`).
+
+```diff
+diff --git a/app/chamados/services/fio.py b/app/chamados/services/fio.py
+--- a/app/chamados/services/fio.py
++++ b/app/chamados/services/fio.py
+@@ -489,4 +489,3 @@
+-        if _disputas_faltantes:
+-            for d in DisputaSupervisao.objects.filter(pk__in=_disputas_faltantes).select_related(
+-                    'chamado', 'colaborador__empresa'):
+-                _disputa_por_pk[d.pk] = d
++        for d in DisputaSupervisao.objects.filter(pk__in=_disputas_faltantes).select_related(
++                'chamado', 'colaborador__empresa'):
++            _disputa_por_pk[d.pk] = d
+```
+
+## Entrega
+
+Diff gravado na cópia, com 32 inserções e 6 exclusões em três arquivos.
+
+- `python3 -m py_compile` passou nos quatro arquivos solicitados. [nao verificado]
+- `git diff --check` passou. [nao verificado]
+- Ambos os mutantes passaram em `git apply --check --recount --unidiff-zero`.
+- Suite e execução dos mutantes [nao verificado]. A certificação fica com o Code e o opus verificador. [nao verificado]
 
 ## 20/12 00:22 · sessao a56f0789a1fd · DESLIGADO-PORTA-DO-CHAMADO · sonda · origem=Code
 
@@ -2714,75 +2768,4 @@ Nos FICA, o julgamento emite motivo `orfao_14h` pelo marco final S (`app/ponto/s
 
 A redução mais localizada elimina o prefetch antecipado em `app/chamados/reconciliador.py:1871` e chama `prefetch_related_objects(candidatas, 'decisoes')` após a recusa em `:1900-1901`, antes de `:1909`. Poupa +1 nos três cenários com candidatos SQL que não trazem evidência histórica. O prefetch em lote continua disponível sob a trava para `DecisaoPergunta.composta`.
 
-## 19/12 23:13 · sessao 35a23935b075 · PETREA-WRAPPER-SALDO · leitura · origem=Code
-
-RESUMO: achado | proximo: fechar saldo sem obra nova, com saidas locais | onde: app/docs/BACKLOG.md:3386
-
-A PETREA pousou em 18/12, conforme o registro versionado. A linha do saldo permanece aberta. A análise aplica as três perguntas da ENTRADA-DE-OBRA ao código atual. (`app/docs/BACKLOG.md:2986`, `app/docs/BACKLOG.md:3386`, `CLAUDE.md:233-238`)
-
-### 1. Selo como symlink
-
-- **JÁ FAZ?** Parcialmente. O inventário recusa symlink tocado. O despacho ainda lê o blob da árvore Git sem conferir seu modo, permitindo interpretar o alvo do link como conteúdo do selo. (`bin/codex_pergunta.sh:406-420`, `bin/mao_unica.py:173-182`, `bin/disjuntor.py:4211-4222`)
-- **QUANTO AFETA?** Censo físico de `bin/tests/` encontrou 155 arquivos regulares e **0 symlinks**, coerente com a medida de 17/12 registrada em `app/docs/BACKLOG.md:3386`. Despachos afetados [nao verificado].
-- **CABE NA ORIGEM?** Sim. Conferir o modo regular em `_texto_da_arvore`. O despacho já sabe recusar quando o leitor retorna `None`. (`bin/mao_unica.py:173-182`, `bin/disjuntor.py:4211-4213`)
-
-### 2. Selo vazio
-
-- **JÁ FAZ?** Não na CLI. Arquivo vazio e ausente recebem a mesma representação, produzindo `NAO SEI`. O merge já segue outro ramo e cobra recibo para `bin/`. (`bin/mao_unica.py:173-195`, `bin/mao_unica.py:274-291`, `bin/disjuntor.py:2593-2603`)
-- **QUANTO AFETA?** **0 arquivos vazios** no censo físico dos 155 arquivos. Existem dois casos de teste de esvaziamento, um aceito e um recusado. (`app/docs/BACKLOG.md:3386`, `bin/tests/test_codex_pergunta.sh:620-625`)
-- **CABE NA ORIGEM?** Sim. Distinguir ausência de conteúdo vazio no leitor existente. (`bin/mao_unica.py:274-278`)
-
-### 3. Pasta vazia em `.claude/` na encadeada
-
-- **JÁ FAZ?** Não. O inventário emite `TOCADO` para pasta nova. `_enc_commit` pula caminhos terminados em `/` antes de conferir a raiz. Uma edição válida em `app/` permite armar a cadeia. (`bin/codex_pergunta.sh:395`, `bin/codex_pergunta.sh:423`, `bin/codex_pergunta.sh:684-690`)
-- **QUANTO AFETA?** Censo físico encontrou 18 arquivos, 19 diretórios contando a raiz e **0 diretórios vazios** em `.claude/`. O caso `enc_petrea` tem dois subcasos com arquivos, nenhum com pasta vazia. (`bin/tests/test_codex_pergunta.sh:1422-1426`)
-- **CABE NA ORIGEM?** Sim. Conferir a raiz antes de pular o diretório em `_enc_commit`. (`bin/codex_pergunta.sh:684-687`)
-
-### 4. `crons.py` como pasta
-
-- **JÁ FAZ?** Parcialmente. A regex só reconhece o caminho exato. Quando o arquivo regular existe na base, sua substituição por pasta já é recusada pela detecção do arquivo desaparecido. (`bin/codex_pergunta.sh:328`, `bin/codex_pergunta.sh:395-425`)
-- **QUANTO AFETA?** Dois arquivos chamados `crons.py`, somente um no caminho protegido. **0 pastas homônimas** na cópia. Quatro sítios de teste criam o arquivo regular. (`app/config/crons.py:308`, `app/core/management/commands/crons.py:21`, `bin/tests/test_codex_pergunta.sh:525,1142,1162,1258`)
-- **CABE NA ORIGEM?** Sim. Ampliar a expressão de `p_crons` para incluir o diretório e seus descendentes. O despacho já consome essa expressão. (`bin/codex_pergunta.sh:328`, `bin/disjuntor.py:4125-4131`)
-
-### 5. Regex repetidas
-
-- **JÁ FAZ?** O despacho já reaproveita as regex e a lista do wrapper. Permanecem três famílias repetidas entre `PROIBIDOS` e `_PETREA_RE`, com escopos distintos e divergência entre `$` e `\Z`. Quais regex o w3 apontou especificamente [nao verificado]. (`bin/codex_pergunta.sh:330-357`, `bin/disjuntor.py:4097-4131`)
-- **QUANTO AFETA?** Censo físico encontrou um `CLAUDE.md` na raiz, 18 arquivos em `.claude/` e quatro `.gitignore`. **0 caminhos encontrados que materializem a divergência** entre os padrões examinados. (`bin/codex_pergunta.sh:330-357`)
-- **CABE NA ORIGEM?** Sim. Eventual alinhamento cabe nas expressões existentes. (`bin/codex_pergunta.sh:330-357`)
-
-### 6. Nomes crus na encadeada
-
-- **JÁ FAZ?** Não integralmente. O inventário publica nomes delimitados por tabulação e quebra de linha. A lista declarada ao hook usa espaços como separador. (`bin/codex_pergunta.sh:423`, `bin/codex_pergunta.sh:682-692`, `bin/commit_so_o_declarado.sh:28-49`)
-- **QUANTO AFETA?** Dos 4.875 caminhos examinados em `app/` e `bin/`, zero possuem espaços, TAB, CR, LF ou bytes UTF-8 inválidos. **Um nome com acentos**, sujeito à representação com aspas pelo Git. (`app/docs/MAPA/Respostas_de_ação_e_destino_de_volta.md:1`). Configuração efetiva do Git e ocorrência na encadeada [nao verificado].
-- **CABE NA ORIGEM?** Sim. Recusar explicitamente na origem nomes que a representação existente não comporta, usando a saída de recusa da encadeada. (`bin/codex_pergunta.sh:679-692`, `bin/codex_pergunta.sh:1262-1265`)
-
-### 7. `md_prova_cai` dependente do relógio
-
-- **JÁ FAZ?** A perda silenciosa de bytes está tratada por `_MDRC=1` e `_IRC=3`. O teste continua dependente do prazo de 20 segundos diante do `CONT` previsto para 22 segundos. (`bin/codex_pergunta.sh:555`, `bin/codex_pergunta.sh:1196-1200`, `bin/tests/test_codex_pergunta.sh:572-578`)
-- **QUANTO AFETA?** **Um caso e um mutante**. O executor ainda considera qualquer `FALHA` como morte do mutante. Frequência de falhas pelo relógio [nao verificado]. (`bin/tests/test_codex_pergunta.sh:1638`, `bin/tests/test_codex_pergunta.sh:1744`)
-- **CABE NA ORIGEM?** Sim. Controlar as respostas das duas provas no caso existente e exigir a recusa específica pelo inventário. (`bin/tests/test_codex_pergunta.sh:572-578`)
-
-### Demais achados do x_1
-
-- **Permissão do `CLAUDE.md`.** O defeito permanece. A devolução compara somente os bits de execução. Um arquivo é alcançado por essa porta e o caso `md_modo` testa `chmod +x`. A comparação integral dos modos já obtidos resolve localmente. Ocorrências reais [nao verificado]. (`bin/codex_pergunta.sh:288-312`, `bin/tests/test_codex_pergunta.sh:593`)
-- **Virada do hook e textos.** O manual já contém a seção 5a, com conferência pelo juiz extraído, igualdade de pai, árvore e mensagem, instalação e `check`. A execução efetiva dessas conferências no pouso real [nao verificado]. (`app/docs/MODO-CHAT-CODEX.md:72-83`, `bin/hooks.sh:48-50`)
-
-### Decisão de entrada
-
-| Item | Destino | Por quê |
-|---|---|---|
-| Selo symlink | Fecha sem obra | Zero no acervo, recusa no leitor existente. `bin/mao_unica.py:173` |
-| Selo vazio | Fecha sem obra | Zero no acervo, classificação conservadora. `bin/mao_unica.py:274` |
-| Pasta vazia | Fecha sem obra | Correção na ordem das verificações. `bin/codex_pergunta.sh:684` |
-| `crons.py/` | Fecha sem obra | Base atual protegida, ajuste local de regex. `bin/codex_pergunta.sh:328` |
-| Regex repetidas | Fecha sem obra | Zero divergências materializadas no censo. `bin/codex_pergunta.sh:330` |
-| Nomes crus | Fecha sem obra | Recusa simples na encadeada. `bin/codex_pergunta.sh:679` |
-| `md_prova_cai` | Fecha sem obra | Correção no teste existente. `bin/tests/test_codex_pergunta.sh:572` |
-| Permissão do `CLAUDE.md` | Fecha sem obra | Comparação local de modo. `bin/codex_pergunta.sh:310` |
-| Virada e textos | Fecha sem obra | Roteiro já incorporado. `app/docs/MODO-CHAT-CODEX.md:72` |
-
-**Zero obras novas recomendadas**, pela regra de saída simples da ENTRADA-DE-OBRA. (`CLAUDE.md:233-238`)
-
-Execução dos testes, estado instalado do hook e frequência dos defeitos em produção [nao verificado]. [nao verificado]
-
-_5320 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5321 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
