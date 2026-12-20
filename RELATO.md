@@ -1498,6 +1498,23 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 14:45 PUXADA DIA-FILA-ABANDONO-COMPETENCIA -> vaga 1: construtor_ab4, base 99d8a327b, contrato na secao 5 de laco_ab3/r.md
 - 14:45 colhido P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO construtor_mi5/r.rc (14:44 rc=0): so o teste sem banco mudou, com a funcao real e um push cobrado por canal; commit 98a2d95fa na copia
 - 14:45 DESPACHO P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO: recorte_mi5 (RED e 2 mutantes) e volta_mi5 -> pista; verif_mi5 -> Codex, em cadeia, depois do recorte_mi4
+- 14:46 colhido O50-CELULA-APOS-DESLIGAMENTO recorte_c15/r.rc (14:44 rc=1): controle verde, REDs vermelhos e todos os mutantes mortos menos o OD4, que tira a releitura de empresa e situacao no Resolver e passou nos 123 testes
+- 14:46 colhido O50-CELULA-APOS-DESLIGAMENTO verif_c15/r.rc (14:44 rc=3): nao tinha aberto por causa do OD4
+- 14:46 colhido O50-CELULA-APOS-DESLIGAMENTO diff_c15/r.rc (14:44 rc=3): nao tinha aberto pela mesma razao
+- 14:46 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: verif_c15 -> Codex, com o OD4 como 1a pergunta (equivalente, orfao ou falta de selo); diff_c15 segue encadeado e so roda com bloqueia 0
+- 14:46 colhido BUG-ORFAO-COM-PAR dossie_rd1/r.rc (14:44 rc=0): prevencao na origem pelo juiz historico que a main ja tem; o passivo vai pelas portas existentes e o resto a lista do DP; a inversao Colaborador e Empresa na folga ja existe na main e e achado a parte; falta medir o impacto e provar a corrida da emissao
+- 14:46 DESPACHO BUG-ORFAO-COM-PAR: sonda_rd1_escreve -> Codex: sonda de impacto, dependencia da DIA-DA-BATIDA-JUIZ-UNICO e a menor garantia para a corrida
+- 14:50 colhido REABRIR-QUESTIONARIO-DESTRUTIVO construtor_rq6/r.rc (14:46 rc=0): os dois bloqueios curados, commit a0134659c na copia; dois testes antigos ainda exigem a leitura pela coluna
+- 14:50 PUXADA REABRIR-QUESTIONARIO-DESTRUTIVO -> vaga 2: construtor_rq7 -> Codex, so os dois testes; depois recorte com mutantes, volta e verificador
+- 14:50 colhido FILA-LIVRE sonda_2012_raiox_o168/r.rc (14:46 rc=0): medida completa; O168-FILA-OPUS nao vira obra (1 colaborador exposto no Fix A: col566, 29/11, justificativa 3938, conferir antes de qualquer --executar); RAIOX-DIAS-DERIVA-FILA vira fatia da RC1-6-EXPORT-FILTRO-NO-JUIZ no relogio e na leitura repetida (154 pessoas mudariam de porta se a leitura virasse o dia no meio da exportacao), e legenda, docstring e teste vao a lista de ajustes
+- 14:50 colhido INTERVALO-PRE-ASSINALADO-CONTRATO verif_f21c/r.rc (14:48 rc=124): estourou o tempo sem laudo
+- 14:50 DESPACHO INTERVALO-PRE-ASSINALADO-CONTRATO: verif_f21c_a e verif_f21c_b -> Codex, as mesmas 10 perguntas divididas em dois verificadores
+- 14:50 superado PISTA-PESO verif_c12/r.rc (14:48 rc=3): nao abriu; a prova c12 esta verde, e a volta caiu no teto de 300 s de um selo com a VM em carga 13
+- 14:50 DESPACHO PISTA-PESO: volta_c12b -> shell, so a volta, depois da bateria de host da cj5; verif_c12b -> Codex, encadeado
+- 14:50 colhido O38 sonda_dz4_escreve/r.rc (14:48 rc=0): script lido inteiro, so SELECT e papel leitor
+- 14:50 DESPACHO O38: medida_dz4 -> Codex sonda, impacto dos dois bloqueios na main antes da dz5
+- 14:50 colhido BO-ROTULO-FILA-DO-LAUDO-J1 sonda_45/r.rc (14:49 rc=1): item 3 medido: linha sem aviso com mais de um dono em 36 pessoas na 11 e 77 na 12, logo a rd2 se justifica; itens 4 e 5 nao mediram porque o recorte do script nao publicava a lista
+- 14:50 DESPACHO BO-ROTULO-FILA-DO-LAUDO-J1: sonda_45b -> shell na fila da trava, so os itens 4 e 5
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
