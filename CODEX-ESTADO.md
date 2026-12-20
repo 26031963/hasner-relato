@@ -1,7 +1,700 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 18:10** · publicado em **20/12/2026 18:10** (UTC-3)
+> Ultima resposta processada: **20/12/2026 18:14** · publicado em **20/12/2026 18:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 18:14 · sessao 14c20919d728 · INTERVALO-PRE-ASSINALADO-CONTRATO · leitura · origem=Code
+
+RESUMO: achado | proximo: executar as tres medidas na sombra com a arvore f21f | onde: app/docs/CORTES.md:717
+
+## 1. Condições da medida
+
+As três sondas medem comportamentos específicos da obra. A correspondência com a main `52c5cb239` está [nao verificado].
+
+O envelope aceita `SONDA_ARVORE=<copia>/app` juntamente com `--sombra`, permitindo consultar o banco de ensaio pelo código da f21f. `bin/sonda_leitura.sh:227-240`.
+
+Cada sonda tem limite de 240 segundos no Python, transação somente leitura, rollback obrigatório e saída agregada. O tempo necessário para completar a frota está [nao verificado]. Uma execução parcial impede concluir que o impacto está abaixo do limite legal. `app/docs/CORTES.md:717`.
+
+A competência é determinada pela janela da empresa. A entrega é determinada pelo TXT vigente, pela função `competencia_entregue(empresa_id, mes, ano, registro=False, *, exportacoes=None)`. `app/folha/export.py:47,668-707`.
+
+## 2. Proteção legada
+
+**Onde roda:** sombra f21f. A reprodução legada que interessa à medida está na guarda específica da obra. `app/ponto/services/cartorio.py:1467-1494`.
+
+**Autoridade:** `julgar_celula(colaborador, data, *, agora=None, apply_=True, write=None, forcar=False, teto_de_hoje=False, toque=False)`. A sonda observa a guarda real durante o julgamento forçado, em modo leitura. `app/ponto/services/cartorio.py:2533-2624`.
+
+A trilha da reversão registra o DNA anterior e o restaurado, permitindo distinguir exposição de alteração comprovada. `app/ponto/portas/celula.py:1366,1381-1386`.
+
+SONDA i1:
+
+```python
+import io
+import logging
+import signal
+import sys
+from collections import defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+
+from django.db import connection, transaction
+from django.db.models import F, Q
+from django.utils import timezone
+
+from colaboradores.models import Empresa
+from core.models import LogAuditoria
+from escala.models import CelulaDia, EscalaColaborador
+from escala.services.regeneracao import reescrita_da_celula
+from folha.export import janela_competencia
+from chamados.services.vigia_fio import competencia_do_dia_entregue
+from ponto.janelas import janela_atual
+from ponto.services import cartorio
+
+MESES = (10, 11, 12)
+S = defaultdict(set)
+memo = {}
+agora = timezone.now()
+
+
+def dna_anterior(cel, reescrita):
+    if reescrita == cel.editada_em:
+        qs = LogAuditoria.objects.filter(
+            acao="editar_dia",
+            modelo="CelulaDia",
+            objeto_id=cel.pk,
+        )
+        origem = "edicao"
+    elif cel.dna_anterior:
+        return cel.dna_anterior, "regeneracao"
+    else:
+        qs = LogAuditoria.objects.filter(
+            acao="regenerar_celulas_vinculo",
+            modelo="EscalaColaborador",
+            objeto_id__in=EscalaColaborador.objects.filter(
+                colaborador_id=cel.colaborador_id
+            ).values("pk"),
+            descricao__startswith=f"celula {cel.data} REVERTIDA ",
+            valor_depois__revertida=True,
+        )
+        origem = "reversao"
+
+    antes = qs.filter(
+        criado_em__gte=reescrita,
+        valor_depois__dna=cel.dna,
+    ).order_by(
+        "criado_em", "pk"
+    ).values_list("valor_antes", flat=True).first()
+
+    return (antes or {}).get("dna"), origem
+
+
+def consultar_guarda(cel):
+    resultado = set()
+
+    def tracer(frame, event, arg):
+        if (
+            event != "call"
+            or frame.f_code.co_name != "_proteger_ata_entregue"
+            or frame.f_globals is not vars(cartorio)
+        ):
+            return None
+
+        entrou_reproducao_legada = False
+
+        def local(f, evento, valor):
+            nonlocal entrou_reproducao_legada
+
+            # cartorio.py:1486
+            if evento == "line" and f.f_lineno == 1486:
+                entrou_reproducao_legada = not f.f_locals["reproduz"]
+
+            if evento == "return":
+                resultado.add("guarda_examinada")
+                if valor is True:
+                    if entrou_reproducao_legada:
+                        resultado.add("pulo_mesma_versao")
+                    elif (
+                        f.f_locals.get("reproduz") is True
+                        and "comum" not in f.f_locals
+                    ):
+                        resultado.add("pulo_versao_anterior")
+            return local
+
+        return local
+
+    anterior = sys.gettrace()
+    sys.settrace(tracer)
+    try:
+        cartorio.julgar_celula(
+            cel.colaborador,
+            cel.data,
+            agora=agora,
+            apply_=False,
+            forcar=True,
+        )
+    finally:
+        sys.settrace(anterior)
+
+    return resultado
+
+
+def medir():
+    janelas = [
+        janela_competencia(e, m, 2026)
+        for e in Empresa.objects.all()
+        for m in MESES
+    ]
+    if not janelas:
+        return
+
+    qs = CelulaDia.objects.filter(
+        data__gte=min(j[0] for j in janelas),
+        data__lte=max(j[1] for j in janelas),
+        julgada_em__isnull=False,
+        dna__intervalo_livre=True,
+        impressao__regex=r"^[0-9a-f]{64}$",
+    ).filter(
+        Q(regenerada_em__gt=F("julgada_em"))
+        | Q(editada_em__gt=F("julgada_em"))
+    ).select_related("colaborador__empresa").order_by("pk")
+
+    alvos = []
+
+    for cel in qs.iterator(chunk_size=500):
+        emp = cel.colaborador.empresa
+        fim = janela_atual(cel.data, emp)[1]
+
+        if fim.year != 2026 or fim.month not in MESES:
+            continue
+
+        ata = cel.ata or {}
+        if any(ata.get(x) for x in (
+            "batida_sem_par",
+            "marcos_intervalo_faltantes",
+            "marcos_intervalo_acesos",
+        )):
+            continue
+
+        reescrita = reescrita_da_celula(
+            cel.regenerada_em, cel.editada_em
+        )
+        if reescrita is None or reescrita <= cel.julgada_em:
+            continue
+
+        k = (fim.month, cel.colaborador_id, cel.data)
+        S["universo"].add(k)
+
+        entregue = competencia_do_dia_entregue(
+            cel.data, emp, memo=memo
+        )
+        if entregue:
+            S["entregues"].add(k)
+
+        versao = cartorio.versao_para(cel.data, emp) or 0
+        if versao < cartorio.VERSAO_INTERVALO_ESCALAR:
+            S["fora_horizonte"].add(k)
+            continue
+
+        if entregue:
+            S["alvos"].add(k)
+            alvos.append((cel, reescrita, k))
+
+    for cel, reescrita, k in alvos:
+        observacao = consultar_guarda(cel)
+        S["julgados"].add(k)
+
+        for rotulo in observacao:
+            S[rotulo].add(k)
+
+        if "guarda_examinada" not in observacao:
+            S["sem_guarda_examinada"].add(k)
+
+        if not observacao.intersection({
+            "pulo_mesma_versao",
+            "pulo_versao_anterior",
+        }):
+            continue
+
+        S["pulos_legados"].add(k)
+
+        antes, origem = dna_anterior(cel, reescrita)
+
+        if not isinstance(antes, dict):
+            S["trilha_inconclusiva"].add(k)
+            continue
+
+        atual = cel.dna
+        if (
+            antes != atual
+            and antes.get("dna_versao") == atual.get("dna_versao")
+            and antes.get("marcos") == atual.get("marcos")
+        ):
+            S["afetados"].add(k)
+            S["afetados_" + origem].add(k)
+
+            if "pulo_mesma_versao" in observacao:
+                S["afetados_mesma_versao"].add(k)
+        else:
+            S["trilha_sem_contraexemplo"].add(k)
+
+
+class Prazo(BaseException):
+    pass
+
+
+def interromper(*_):
+    raise Prazo()
+
+
+estado = "completo"
+logging.disable(logging.CRITICAL)
+signal.signal(signal.SIGALRM, interromper)
+signal.setitimer(signal.ITIMER_REAL, 240)
+
+try:
+    with transaction.atomic():
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SET TRANSACTION READ ONLY")
+                cursor.execute("SET LOCAL statement_timeout = '10000ms'")
+
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                medir()
+        finally:
+            transaction.set_rollback(True)
+except Prazo:
+    estado = "parcial_prazo"
+except Exception:
+    estado = "parcial_erro"
+finally:
+    signal.setitimer(signal.ITIMER_REAL, 0)
+
+print(f"S1 estado={estado} universo_execucoes=1")
+
+bases = {
+    "entregues": "universo",
+    "fora_horizonte": "universo",
+    "alvos": "universo",
+    "julgados": "alvos",
+    "guarda_examinada": "alvos",
+    "sem_guarda_examinada": "alvos",
+    "pulos_legados": "guarda_examinada",
+    "pulo_mesma_versao": "guarda_examinada",
+    "pulo_versao_anterior": "guarda_examinada",
+    "afetados": "alvos",
+    "afetados_mesma_versao": "alvos",
+    "afetados_reversao": "alvos",
+    "afetados_regeneracao": "alvos",
+    "afetados_edicao": "alvos",
+    "trilha_inconclusiva": "pulos_legados",
+    "trilha_sem_contraexemplo": "pulos_legados",
+}
+
+for mes in (*MESES, "total"):
+    def recorte(nome):
+        return {k for k in S[nome] if mes == "total" or k[0] == mes}
+
+    for rotulo, base in bases.items():
+        a, b = recorte(rotulo), recorte(base)
+        print(
+            f"S1 comp={mes} medida={rotulo} universo={base} "
+            f"colabs={len({k[1] for k in a})}/{len({k[1] for k in b})} "
+            f"dia_colab={len(a)}/{len(b)}"
+        )
+```
+
+### O que os números respondem
+
+| Medida | Resposta ao LAÇO |
+|---|---|
+| `alvos` | Universo entregue exposto à reprodução legada após reescrita. `cartorio.py:1476-1494` |
+| `afetados_mesma_versao` | Bloqueio específico da f21f com mudança de DNA comprovada. `cartorio.py:1486` |
+| `afetados_reversao` | Casos com testemunha da reversão registrada. `portas/celula.py:1381-1386` |
+| `trilha_inconclusiva` | Pulos observados cuja alteração anterior precisa de comprovação. |
+| Dinheiro errado exportado | [nao verificado]. |
+
+O `total` deduplica colaboradores entre as três competências. A proteção medida responde pela relavratura impedida. O efeito financeiro exige comprovação adicional. `app/ponto/services/cartorio.py:1742-1746`.
+
+## 3. Reconciliador de cobranças escalares antigas
+
+**Onde roda:** sombra f21f. A sobreposição da ata antiga, o CREATE escalar e a inibição da retratação pertencem ao comportamento examinado da obra. `app/ponto/management/commands/reconciliar_grade.py:193-201,242-247,308-323`.
+
+**Autoridades conferidas:**
+
+- `Command.handle(self, *a, **o)` e `_relavrar_orfa(self, ch, marks, apply)`. `app/ponto/management/commands/reconciliar_grade.py:73,449`.
+- `classificar_falta(colaborador, data_evento, celulas=None, *, carga=None, agora=None)`. `app/escala/servico_jornada.py:280`.
+- `periodos_do_dia(celula, tipo_escala, *, com_intervalo=True, vinculos_por_id=None, ata_recusada=False, conferir_tipo_nominal=False, contexto_intervalo=None, batidas_para_perguntas=None, turnos_para_perguntas=())`. `app/ponto/juiz_batida.py:1305-1307`.
+
+A sonda usa o comando real em shadow. A seleção em memória, após colher seu universo, restringe o processamento às pessoas com ata escalar no período. A presença dessa ata é condição necessária da sobreposição investigada. `app/ponto/management/commands/reconciliar_grade.py:82-105,193-201`.
+
+SONDA i2:
+
+```python
+import io
+import logging
+import signal
+import sys
+from collections import defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from types import SimpleNamespace
+
+from django.db import connection, transaction
+
+from colaboradores.models import Empresa
+from escala.alimentacao import celulas_do_periodo
+from escala.servico_jornada import classificar_falta
+from folha.export import competencia_entregue, janela_competencia
+from ponto.marcos import marco_escalar
+from ponto.juiz_batida import periodos_do_dia
+from ponto.services import cartorio
+from ponto.management.commands import reconciliar_grade as RG
+
+MESES = (10, 11, 12)
+S = defaultdict(set)
+U = set()
+UCAND = set()
+UGRADE = set()
+UENTREGUE = set()
+entregues = set()
+
+
+def identidade(m):
+    return (m.get("marco"), m.get("motivo"), m.get("tipo"), m.get("hora"))
+
+
+def julgar_atual(colab, data, agora):
+    atual = None
+
+    def tracer(frame, event, arg):
+        if (
+            event == "call"
+            and frame.f_code is cartorio._julgar_colab_corpo.__code__
+        ):
+            return local
+        return None
+
+    def local(frame, event, arg):
+        nonlocal atual
+
+        # Ata atual, imediatamente antes da guarda de entrega.
+        # cartorio.py:1701
+        if event != "line" or frame.f_lineno != 1701:
+            return local
+
+        l = frame.f_locals
+        cel, dia = l["cel"], l["dia"]
+
+        if cel.data != data or dia is None:
+            return local
+
+        # Condições da publicação escalar real, cartorio.py:1773-1776.
+        if (
+            l["classe_vinculo"].dispensa_falta_de_batida
+            or l["_isento"]
+            or cel.trabalha is not True
+            or (cel.dna or {}).get("intervalo_livre") is not True
+            or dia.get("tipo_dia") != "trabalho"
+            or dia.get("justificado")
+            or not l["_turno_encerrado"](data)
+            or (l["_regra_do_dia"](data) or 0)
+                < cartorio.VERSAO_INTERVALO_ESCALAR
+        ):
+            atual = set()
+            return local
+
+        ec = l["vinculo_da_lavra"](data)
+        if ec is None:
+            return local
+
+        n_bat = sum(
+            isinstance(x, dict)
+            and not x.get("missing")
+            and not x.get("dispensada")
+            for x in (dia.get("celulas") or [])
+        ) + len(dia.get("orfas") or [])
+
+        turnos = (
+            tuple(t for t in l["_turnos_para_intervalo"]()
+                  if t.data_turno == data)
+            if n_bat > 2 else ()
+        )
+
+        testemunha = SimpleNamespace(
+            data=data,
+            dna=cel.dna,
+            ata=l["ata"],
+            colaborador_id=colab.pk,
+            escala_geradora_id=cel.escala_geradora_id,
+        )
+
+        resposta = periodos_do_dia(
+            testemunha,
+            ec.tipo_escala,
+            vinculos_por_id={ec.pk: ec},
+            batidas_para_perguntas=(
+                n_bat, tuple(b.timestamp for b in l["bs"])
+            ),
+            turnos_para_perguntas=turnos,
+        )
+
+        atual = {
+            identidade(m)
+            for m in resposta.get("marcos_intervalo_faltantes", []) or []
+            if marco_escalar(m)
+        }
+        return local
+
+    anterior = sys.gettrace()
+    sys.settrace(tracer)
+    try:
+        cartorio.julgar_celula(
+            colab, data, agora=agora, apply_=False, forcar=True
+        )
+    finally:
+        sys.settrace(anterior)
+
+    return atual
+
+
+def medir_competencia(emp, mes):
+    ini, fim = janela_competencia(emp, mes, 2026)
+    entregue = competencia_entregue(emp.pk, mes, 2026)
+
+    overlays = {}
+    acoes = {}
+    existentes = {}
+    retratados = set()
+    instante = None
+
+    def tracer(frame, event, arg):
+        if event != "call":
+            return None
+        if frame.f_code is RG.Command.handle.__code__:
+            return comando
+        if frame.f_code is RG.Command._relavrar_orfa.__code__:
+            return orfa
+        return None
+
+    def orfa(frame, event, arg):
+        if event == "return":
+            pai = frame.f_back
+            if pai.f_code is RG.Command.handle.__code__:
+                l = pai.f_locals
+                k = (mes, l["c"].pk, l["dt"])
+                acoes[k] = arg or "KEEP"
+        return orfa
+
+    def comando(frame, event, arg):
+        nonlocal instante
+
+        if event != "line":
+            return comando
+
+        l = frame.f_locals
+        linha = frame.f_lineno
+
+        # Universo original do comando, antes da carga histórica, :105.
+        if linha == 105:
+            instante = l["_agora_do_ato"]
+            colabs = l["colabs"]
+            ids = [c.pk for c in colabs]
+
+            U.update((mes, cid) for cid in ids)
+            if entregue:
+                UENTREGUE.update((mes, cid) for cid in ids)
+
+            carga = celulas_do_periodo(ids, ini, fim)
+            candidatos = set()
+
+            for (cid, dt), cel in carga.items():
+                if (
+                    dt < l["hoje"]
+                    and cel.trabalha is True
+                    and (cel.dna or {}).get("intervalo_livre") is True
+                    and any(
+                        marco_escalar(m)
+                        for m in (cel.ata or {}).get(
+                            "marcos_intervalo_faltantes", []
+                        )
+                    )
+                ):
+                    k = (mes, cid, dt)
+                    S["atas_escalares"].add(k)
+                    candidatos.add(cid)
+                    if entregue:
+                        entregues.add(k)
+
+            UCAND.update((mes, cid) for cid in candidatos)
+
+            # Poda em memória. Os demais não podem entrar no ramo :200.
+            colabs[:] = [c for c in colabs if c.pk in candidatos]
+
+        elif linha == 193:
+            UGRADE.add((mes, l["c"].pk))
+
+        elif linha == 200:
+            k = (mes, l["c"].pk, l["dt"])
+            overlays[k] = (
+                l["c"],
+                list(l["escalares"]),
+                list(l["furo"].get(l["dt"], [])),
+            )
+            S["sobreposicao"].add(k)
+
+        elif linha == 227:
+            ck = (mes, l["c"].pk)
+            existentes.setdefault(
+                ck,
+                (list(l["existing"]), dict(l["por_dia"])),
+            )
+
+        elif linha == 229:
+            k = (mes, l["c"].pk, l["dt"])
+            acoes[k] = "SUPPRESS_SUBST"
+
+        elif linha == 244:
+            k = (mes, l["c"].pk, l["dt"])
+            acoes[k] = "CREATE"
+
+        elif linha == 337:
+            retratados.update(r[3] for r in l["retracts"])
+
+        return comando
+
+    cmd = RG.Command(stdout=io.StringIO(), stderr=io.StringIO())
+    anterior = sys.gettrace()
+
+    sys.settrace(tracer)
+    try:
+        cmd.handle(
+            apply=False,
+            empresa=str(emp.pk),
+            ref=fim.isoformat(),
+            dias=(fim - ini).days + 1,
+            limit=0,
+            so_retratar=False,
+            verbosity=0,
+        )
+    finally:
+        sys.settrace(anterior)
+
+    for k, (colab, antigos, nominais) in overlays.items():
+        dt = k[2]
+        acao = acoes.get(k)
+        if acao is None:
+            S["acao_indeterminada"].add(k)
+            continue
+
+        if acao == "SUPPRESS_SUBST":
+            S["cobertos"].add(k)
+            continue
+
+        S["acoes_observadas"].add(k)
+
+        tipo, motivo, _ = classificar_falta(
+            colab, dt, agora=instante
+        )
+        isento = RG.isento_art62(colab)
+
+        if not motivo:
+            S["lei_nominal_cala"].add(k)
+
+        if nominais:
+            S["nominal_descartado_grade"].add(k)
+            if not isento and any(
+                m[0] == motivo and m[1] == tipo for m in nominais
+            ):
+                S["nominal_descartado_confirmado"].add(k)
+
+        vigentes = (
+            set() if isento else julgar_atual(colab, dt, instante)
+        )
+
+        if vigentes is None:
+            S["juizo_atual_indeterminado"].add(k)
+            continue
+
+        S["juizo_atual_obtido"].add(k)
+        anteriores = {identidade(m) for m in antigos}
+        obsoletas = anteriores - vigentes
+
+        if not obsoletas:
+            S["escalares_conservados_legitimos"].add(k)
+            continue
+
+        S["escalares_obsoletos"].add(k)
+
+        if acao == "CREATE":
+            S["create_com_escalar_obsoleto"].add(k)
+
+            if not vigentes and (isento or motivo is None):
+                S["create_falso"].add(k)
+
+            if isento:
+                S["create_falso_isento"].add(k)
+
+        if acao.startswith("ORFA_"):
+            S[acao.lower() + "_obsoleta"].add(k)
+
+        existentes_colab, por_dia = existentes.get(
+            (mes, colab.pk), ([], {})
+        )
+
+        ch = por_dia.get(dt)
+        if (
+            ch is not None
+            and ch.pk not in retratados
+        ):
+            ctx = ch.contexto_json or {}
+            cobradas = {
+                identidade(m)
+                for m in ctx.get("marcos_faltantes", []) or []
+            
+
+[truncado em 20000 de 41617 caracteres]
+
+## 20/12 18:13 · sessao 90e022dcbd6a · MAPA-TRAVAS · sonda · origem=Code
+
+RESUMO: obra | proximo: corrigir a ordem Colaborador → User na porta de credenciais | onde: app/core/credenciais.py:55
+
+**Sonda f4 completa: 1/1**, conforme dado raspado. Execução independente [nao verificado].
+
+### 1. JÁ FAZ?
+
+- **Normalização:** já valida o formato de CPF/CNPJ e aborta diante de identificadores inválidos. Ainda escreve Colaborador antes de Empresa, ordem inversa à do fechamento mensal. `app/colaboradores/management/commands/normalizar_identificadores.py:89-112`, `app/ponto/services/fechamento.py:2323-2325`.
+- **Credenciais:** falta ordenar as escritas. O reset grava User antes de Colaborador. O desligamento trava Colaborador antes de bloquear User. O reset também executa `u.save()` integral, permitindo sobrescrever um estado de acesso anteriormente lido. `app/core/credenciais.py:53-57`, `app/colaboradores/services/desligamento.py:158,230-231`.
+
+### 2. QUANTO AFETA?
+
+Números do dado raspado, segundo os seletores indicados.
+
+| População | Colabs distintos | Dia-colab | Colabs / dia-colab exportados |
+|---|---:|---:|---:|
+| CPF candidato | 0 | 0 | 0 / 0 |
+| CNPJ candidato | 0 | 0 | 0 / 0 |
+| Mesmo par C-E | 0 | 0 | 0 / 0 |
+| Senha padrão | 264 | 3.819 | 0 / 0 |
+| Senha force | 1.016 | 54.034 | 0 / 0 |
+| Padrão já desligado | 220 | 702 | 0 / 0 |
+| Force já desligado | 443 | 9.076 | 0 / 0 |
+
+Seletores: `app/colaboradores/management/commands/normalizar_identificadores.py:31-55`, `app/colaboradores/management/commands/regerar_senhas_iniciais.py:21-48`, `app/colaboradores/services/desligamento.py:27-54`, `app/folha/export.py:668-707`.
+
+- CPF planejados/inválidos: 0/1.016. CNPJ planejados/inválidos: 0/7.
+- Reset, desligamento consumado, coincidência entre ambos e carimbos mensais: todos 0/0 no dado raspado.
+- Dinheiro errado efetivamente exportado e colaboradores prejudicados por corrida [nao verificado].
+
+### 3. CABE NA ORIGEM?
+
+- **Normalização — saída simples.** Aviso de cadastro já normalizado, com zero candidatos atuais. `app/colaboradores/management/commands/normalizar_identificadores.py:99-102`.
+- **Credenciais — obra.** Pela exposição medida, inclusive 220 desligados aptos no modo padrão. A correção cabe na porta existente, adquirindo Colaborador antes de User e relendo sob a trava. Um aviso isolado não resolve a concorrência. `app/chamados/models.py:3239-3282`, `app/core/credenciais.py:47-64`. Critério `CLAUDE.md:233-238`.
+
+### Limites da sonda
+
+- **Superestima:** aptidão para reset e células existentes medem exposição potencial. Necessidade real de reset e dano consumado [nao verificado]. `app/colaboradores/management/commands/regerar_senhas_iniciais.py:21-62`.
+- **Subestima:** auditoria best effort e transações abortadas podem escapar da contagem. `app/core/auditoria.py:17-27`.
+- **Subestima:** normalizações anteriores e derivações mensais substituídas ou invalidadas escapam da fotografia atual. `app/colaboradores/services/colaborador.py:164-173`, `app/ponto/services/fechamento.py:1384,1434,2069`.
+- A exportação é julgada pela competência da empresa atual e pela vigência do TXT. Histórico de transferências e valores efetivamente entregues [nao verificado]. `app/ponto/janelas.py:72-75`, `app/folha/export.py:668-707`.
+
+**Parecer:** obra para credenciais pelo alcance potencial superior ao corte de dez colaboradores. Saída simples para normalização. Ocorrência efetiva da corrida [nao verificado]. `CLAUDE.md:233-238`.
 
 ## 20/12 18:10 · sessao 0a106a9ef48e · MAPA-TRAVAS · sonda · origem=Code
 
@@ -2541,55 +3234,4 @@ O RED deve executar a edição inversa do T1 e chamar o reconciliador real antes
 
 Contagem somente leitura pelo mesmo universo de `reconciliar_grade` e sua carga de grade e células, confrontando as faltas antigas com `periodos_do_dia`, `classificar_falta`, isenção e cobertura atuais. Contar colaboradores distintos e pares colaborador/data divergentes, discriminando chamados vivos, órfãs e CREATE falso. A incidência permanece [nao verificado]. `app/ponto/management/commands/reconciliar_grade.py:73-115,186-208,410-429`; `app/ponto/services/cartorio.py:1773-1800`.
 
-## 20/12 17:59 · sessao 1dab97cde339 · - · - · origem=Ronald (tmux)
-
-**Bloqueio legado confirmado por leitura. É regressão da f21c para f21f.**
-
-A reversão autorizada conserva o carimbo antigo enquanto restaura DNA e geradora, grava o horário de regeneração e chama o cartório com `forcar=True`. O comando de produção chega efetivamente a essa porta. `app/ponto/portas/celula.py:1365-1373,1393-1396,547`; `app/ponto/management/commands/aplicar_col900.py:173-189`.
-
-Com DNA diferente e marcos iguais, o hash legado coincide. Na f21c, a guarda devolvia `False` diante dessa igualdade e a lavra forçada prosseguia. Na f21f, o hash composto diverge, mas a reprodução legada autoriza o pulo antes da lavra. `x_4_delta_f21c_f21f.patch`, hunk `@@ -1437`; `app/ponto/services/cartorio.py:518-522,595-608,1475-1493,1742-1751`.
-
-- **Classe:** mesma lacuna de testemunho da impressão observada na f21c, que omitia a duração. O efeito atual ocorre na proteção da ata entregue.
-- **Bloqueio:** regressão da volta por porta de produção, conforme `CLAUDE.md:162-167`. Dinheiro errado efetivamente gravado ou exportado [nao verificado].
-- **Cura:** subordinar a reprodução legada, inclusive a de versões anteriores, à evidência já disponível de reescrita posterior à lavra. Preservar as guardas de identidade especial. `app/ponto/services/cartorio.py:1478-1486,2574-2584`.
-- **RED:** combinar R1 e R4, produzindo carimbo legado pela lavra da ida, DNA anterior diferente com mesmas pontas, entrega e reversão autorizada. Exigir avanço de `julgada_em` e carimbo correspondente ao DNA restaurado. Usar caso ordinário sem novas faltas escalares, pois existe proteção posterior independente. `app/ponto/tests/test_intervalo_identidade_f21d.py:124-151,173-194`; `app/ponto/services/cartorio.py:1789-1793`.
-- **Impacto:** quantitativo real [nao verificado]. Consultar células ordinárias entregues com carimbo legado v6, reescrita efetiva posterior à lavra e reprodução legada coincidente. Usar `julgar_celula(...apply_=False, forcar=True)` e `impressao_insumos` nos argumentos reais da lavra. Contar colaboradores distintos e dias por competência. A trilha da reversão conserva os dois DNAs mesmo após limpar `dna_anterior`. `app/ponto/services/cartorio.py:2533,2621-2624,1721-1728`; `app/ponto/portas/celula.py:1366,1381-1386`.
-- **Leitores:** os dois ramos da lavra, proteção ordinária, idempotência e escritor do carimbo. `app/ponto/services/cartorio.py:1562-1571,1728-1751,1467-1493`; `app/ponto/portas/celula.py:1827-1831`.
-
-O limite de incidência precisa ser medido antes da decisão de laço. `CLAUDE.md:233-238`; `app/docs/CORTES.md:717`. A comparação exata com a main permanece [nao verificado].
-
-## 20/12 17:58 · sessao eba28a4069c6 · DIA-FILA-ABANDONO-COMPETENCIA · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | proximo: APROVA-DIFF | onde: app/ponto/management/commands/marcar_abandono_provisorio.py:44
-
-**1. Bloqueio de x_8 — curado na origem.** A recusa antecede qualquer escrita. Para falta finita, a guarda cobre também o intervalo das rejeitadas. A porta cria, reabre ou devolve registro existente sem gravá-lo. Nenhum escape demonstrado. `app/ponto/management/commands/marcar_abandono_provisorio.py:18-26,44-49,130-149`; `app/ponto/services/ausencia.py:576-599,754-763`.
-
-**2. Travas e cache.** Nenhum caminho inverso encontrado. A edição cadastral salva diretamente o tipo e seu signal invalida o cache. A releitura ocorre sob a trava e os consumidores posteriores consultam o catálogo vivo. `app/ponto/services/ausencia.py:1989-2002`; `app/ponto/models.py:1281-1284`; `app/ponto/catalogo/ausencias.py:257-281,430-435`.
-
-A nova trava serializa os lotes de abandono e retém a edição de `falta` até o término da transação. Leituras comuns continuam disponíveis. Espera efetiva [nao verificado]. `app/ponto/management/commands/marcar_abandono_provisorio.py:37-45`.
-
-**3. Outros atributos.** `efeito` altera precedência, `parcial` condiciona a cobertura intradiária e `exige_documento` altera o estado inicial. A extensão temporal continua governada por `data_fim` e `TIPOS_EM_ABERTO`. `app/ponto/precedencia.py:136-177`; `app/ponto/turnos.py:2685-2690,2922-2938`; `app/ponto/services/ausencia.py:1087-1105`.
-
-**4. Recusa operacional.** O comando está em `FORA_DE_PIPELINE`, como ação de RH sob ordem. O operador recebe `CommandError` explícito. A recusa integral é deliberada e antecede inclusive a criação do bot. Nenhuma escrita parcial. Visibilidade em produção [nao verificado]. `app/config/crons.py:825,1520`; `app/manage.py:18`; `app/ponto/management/commands/marcar_abandono_provisorio.py:37-60`.
-
-**5. Escritores, leitores e selos.**
-
-| Valor | Quem escreve | Quem lê |
-|---|---|---|
-| `codigo`, `fim`, `ativo` | `app/ponto/views_tipos_ausencia.py:67-94`; `app/ponto/services/ausencia.py:1989-2002` | `app/ponto/catalogo/ausencias.py:184-205,249-251`; comando:44-47 |
-| Cache | `app/ponto/catalogo/ausencias.py:261-281` | `app/ponto/services/ausencia.py:245-257`; `app/ponto/turnos.py:2922-2938` |
-| Recusa | `app/ponto/management/commands/marcar_abandono_provisorio.py:48-49` | `app/ponto/tests/test_abandono_nucleo.py:367,396,409,420` |
-
-T1–T5 têm asserções pertinentes. O placar fornecido registra a morte de N1–N5. Confirmação independente [nao verificado].
-
-**Fila desta volta (3)**
-
-1. **Lacuna de selo.** Mover a aquisição da trava para depois da consulta de `em_aberto_permitido` provavelmente sobreviveria aos testes atuais. T5 observa somente a ordem das travas SQL. Execução do mutante [nao verificado]. `app/ponto/tests/test_abandono_nucleo.py:413-449`.
-2. **Contenção.** Medir a espera da edição cadastral durante o lote inteiro. `app/ponto/management/commands/marcar_abandono_provisorio.py:37-45,72-149`.
-3. **Cadastro retroativo.** Uma edição posterior ao commit para `indeterminado` pode ampliar a cobertura das faltas já gravadas com fim nulo. Risco preexistente da porta cadastral. Impacto efetivo [nao verificado]. `app/ponto/views_tipos_ausencia.py:76-86`; `app/ponto/turnos.py:2927-2932`.
-
-**Portão MAO UNICA.** Zero bloqueios demonstrados pelos critérios do PRINCIPIO. `CLAUDE.md:158-174`.
-
-Hash independente, execução dos testes e confirmação em produção [nao verificado]. [nao verificado]
-
-_5847 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5849 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
