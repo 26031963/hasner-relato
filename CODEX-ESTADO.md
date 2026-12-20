@@ -1,7 +1,157 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 03:52** · publicado em **20/12/2026 03:52** (UTC-3)
+> Ultima resposta processada: **20/12/2026 03:56** · publicado em **20/12/2026 03:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 03:56 · sessao 2dc4598217e0 · P14-CONFIRMAR-IMPLAUSIVEL-SEM-MOTIVO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 5 | proximo: corrigir as portas da declaracao e garantir a trilha do motivo | onde: app/chamados/services/fio.py:1025
+
+## 1. Portas de produção
+
+| Porta | Autoridade | Resultado |
+|---|---|---|
+| Detalhe do chamado | `views.py:535` → `acoes_disputa.py:21-25` | Exige motivo. |
+| Fio e modal | `services/fio.py:876-888` | Exigem motivo. |
+| Inline | `views_cobrar.py:214-232` | Passa pela mesma guarda. |
+| Lote e copiloto | `services/validacao.py:1216-1246` | Reclassificam sob trava. |
+| Resolver da grade | `ponto/services/veredito_celula.py:310-316` | Exige motivo. |
+| Aplicativo, recebimento de foto | `api/foto_recebida.py:92-98` | Chama sem confirmação automática. |
+| Correção administrativa | `services/acoes_disputa.py:474-485` | Chama sem confirmação automática. |
+| Declaração em texto | `services/declaracao_texto.py:747-749` | Chama sem confirmação automática. |
+| Comando de classe A | `management/commands/validar_classe_a.py:124-133` | Chama sem confirmação automática. |
+
+Todas essas chamadas convergem para `app/chamados/services/validacao.py:795-806`.
+
+O carimbo da irmã de intervalo também está protegido. A eleição recusa a irmã implausível ainda sem validação antes de `_carimbar_validacao`. `app/chamados/services/materializacao.py:214-222`, `app/chamados/services/validacao.py:676-685`.
+
+**FILA 1 — Carimbos por resolução externa.** `PerguntaDisputa.carimbar(resposta='validar')` continua podendo preencher `validada_em` sem passar pela guarda P14. Há chamadas no fechamento por fato e na absorção por ausência. Contraexemplo: uma pergunta respondida às 05:00, seguida de declaração de falta em outra pergunta do mesmo dia, pode receber carimbo e vínculo de absorção. O ato resolve pela ausência, com trilha própria, sem plantar aquela hora. Convém explicitar esse alcance da P14. `app/chamados/models.py:3886-3903`, `app/chamados/services/disputa_emissao.py:1767-1770,2350-2359`, `app/chamados/services/materializacao.py:1195-1196,1221-1224,1271-1285`.
+
+## 2. Recusa e ordem de trava
+
+A recusa por ausência, espaços ou excesso de comprimento ocorre depois da trava e da releitura, antes do carimbo, recálculo e materialização. Funciona também dentro do atomic externo das portas do fio, lote, inline e Resolver. `app/chamados/services/validacao.py:757-818`, `app/chamados/services/materializacao.py:2347-2368`.
+
+A ordem permanece Colaborador → Disputa → Chamado → Pergunta. `app/chamados/models.py:3301-3342`.
+
+A afirmação literal de ausência de **qualquer gravação** tem três ressalvas:
+
+- O modal carimba mensagens como lidas antes de despachar o POST. `app/chamados/views.py:912-915`, `app/chamados/services/nota.py:126-133`.
+- A declaração em texto e a correção administrativa gravam a resposta antes da tentativa de validação. `app/chamados/services/declaracao_texto.py:732-748`, `app/chamados/services/acoes_disputa.py:440-475`.
+- Os envelopes de recusa podem registrar a mensagem no arquivo de log. `app/core/respostas.py:158-160,185-187`, `app/core/recusa_critica.py:70-86`.
+
+**FILA 2 — Vinculação da confirmação à resposta exibida.** Contraexemplo: o gestor vê 05:00 e informa motivo referente a esse horário. O colaborador altera a resposta para 01:00 antes do POST. A validação relê 01:00 sob a trava e utiliza o motivo fornecido anteriormente. O formulário envia identidade, confirmação e motivo, enquanto a guarda de `resposta_esperada` depende de parâmetro opcional. O inline ainda reaproveita os campos do POST para todas as perguntas selecionadas. `app/templates/chamados/partials/_pergunta_card.html:83-90`, `app/api/views.py:2578-2596`, `app/chamados/services/validacao.py:778-806`, `app/chamados/views_cobrar.py:205-226`. Incidência efetiva [nao verificado].
+
+## 3. Leitores do estado novo
+
+- A casca compartilhada reconhece `implausivel_sem_motivo` e devolve aviso com a mensagem original. `app/chamados/services/acoes_disputa.py:34-42`.
+- Inline agrega a mensagem em `avisos`. A interface informa as pendências quando há sucesso parcial. `app/chamados/views_cobrar.py:227-232`, `app/templates/chamados/partials/_lista_chamados.html:155-168`.
+- O lote conta pela validação efetivamente gravada e conserva a mensagem da recusa. `app/chamados/services/validacao.py:1234-1246`.
+- O Resolver devolve `ok=False` e a mensagem específica. `app/ponto/services/veredito_celula.py:310-316`.
+- A declaração em texto propaga `estado`, `ok` e `msg`. O detalhe apresenta o erro com seu conteúdo específico. `app/chamados/services/declaracao_texto.py:747-749`, `app/chamados/views.py:511-514`.
+
+O motivo com 301 caracteres retorna `estado='implausivel'` e a mensagem do limite. As cascas preservam essa mensagem, portanto o gestor recebe a razão verdadeira da recusa. `app/chamados/services/validacao.py:804-806`, `app/chamados/services/acoes_disputa.py:41-42`.
+
+## 4. Declaração em texto e destino da resposta
+
+A resposta permanece `RESPONDIDA`, aguardando decisão do gestor. O juiz conserva viva a resposta cujo marco segue apagado, e a listagem do chamado inclui a pergunta viva ancorada nele. O cartão apresenta o campo obrigatório e o botão de confirmação. `app/chamados/juizes.py:1619-1631`, `app/chamados/models.py:3710-3719`, `app/chamados/services/acoes_chamado.py:365-368`, `app/templates/chamados/partials/_pergunta_card.html:46-90`.
+
+**BLOQUEIA 1 — O botão real de aplicar declaração está sem despacho.**
+
+Contraexemplo: havendo proposta aceita de 08:03 no modal, o gestor clica em “Aplicar 08:03 e validar”. O formulário envia `aplicar_declaracao_texto` ao modal. O modal delega a `processar_post_fio`, cujo despacho carece dessa ação e termina em “Nada a fazer”.
+
+- Produtor da proposta: `app/chamados/services/fio.py:553-557`.
+- Formulário: `app/templates/chamados/partials/modal_fio.html:138-146`.
+- Despacho: `app/chamados/views.py:986-989`, `app/chamados/services/fio.py:751-824,986-1025`.
+
+O teste usa diretamente o POST do detalhe local, que possui o despacho correspondente. `app/chamados/tests/test_implausivel_exige_motivo.py:224-226`, `app/chamados/views.py:511-514`. O defeito está fora do delta apresentado em x_7 e pertence ao caminho de produção que esta obra pretende assegurar.
+
+**BLOQUEIA 2 — O colaborador pode receber confirmação falsa de regularização.**
+
+Contraexemplo: a declaração implausível permanece respondida, sem validação. O modal considera todas as perguntas respondidas e oferece “Regularizar disputa e fechar”. O materializador encontra zero perguntas validadas, preservando a pendência. Mesmo assim, a porta envia push afirmando que a situação foi regularizada. [nao verificado]
+
+`app/chamados/services/fio.py:226-237,608-610`, `app/templates/chamados/partials/modal_fio.html:377-404`, `app/chamados/services/materializacao.py:2380-2384,2285-2288`, `app/chamados/services/fio.py:949-976`.
+
+O mesmo envio existe no detalhe. `app/chamados/services/acoes_disputa.py:180-205`. Entrega efetiva dos pushes [nao verificado].
+
+## 5. Aceite de folga
+
+`FOLGA_CONTESTA` não possui hora interpretável. O juiz retorna `None` porque a conversão em horas e minutos falha. Assim, o aceite regular de folga atravessa a porta própria sem exigir justificativa de implausibilidade.
+
+`app/chamados/juizes.py:2066-2074,2274-2285`, `app/chamados/services/validacao.py:509-511,808-809`.
+
+O controle testa precisamente essa situação e exige ausência de batida plantada. `app/chamados/tests/test_implausivel_exige_motivo.py:180-192`.
+
+O desvio possui trilha própria em `val_perg_folga` ou `val_perg_folga_ja`. `app/chamados/services/validacao.py:572-579,605-610`.
+
+## 6. Deploy com versões misturadas [nao verificado]
+
+**FILA 3 — Compatibilidade funcional durante o deploy.** [nao verificado]
+
+| Combinação | Contraexemplo |
+|---|---|
+| Template antigo + processo novo | Confirmação de 05:00 envia somente a flag. O processo recusa com pedido de motivo. |
+| Template novo + processo antigo | O gestor informa motivo, mas o processo antigo consome somente a flag. Pode validar sem registrar a justificativa. |
+
+Evidência da versão nova em `app/chamados/services/acoes_disputa.py:21-25`, `app/chamados/services/validacao.py:795-806,884-895`, `app/templates/chamados/partials/_pergunta_card.html:83-90`. Comportamento anterior demonstrado pelo lado removido de x_7. Execução com versões misturadas [nao verificado].
+
+## 7. RED e mutantes
+
+| Mutante | Asserção que deve mordê-lo | Evidência no código |
+|---|---|---|
+| M1 | Recusa quando falta o motivo | `app/chamados/tests/test_implausivel_exige_motivo.py:149-154` |
+| M2 | Recusa espaços e tabulação | Mesmo arquivo, `:149-154` |
+| M3 | Hora plausível aceita com confirmação, folga preservada | Mesmo arquivo, `:166-190` |
+| M4 | Motivo presente na descrição e no JSON | Mesmo arquivo, `:99-106` |
+| M5 | Aviso de implausibilidade, resposta preservada sem validação | Mesmo arquivo, `:229-243` |
+
+O placar fornecido em x_4 registra controle verde, RED vermelho e os cinco mutantes mortos nos testes correspondentes. O primeiro assert que derrubou cada execução e a causa dos sete erros do RED [nao verificado]. [nao verificado]
+
+As adequações preservam as asserções de validação e materialização dos testes anteriores. `app/chamados/tests/test_service_validar_puro.py:86-94`, `app/chamados/tests/test_validacao_implausivel.py:91-103`, `app/chamados/tests/test_bug_par_projetado.py:353-357`, `app/chamados/tests/test_e3_porta_A_reabrir_nao_planta_segunda.py:123-150`.
+
+O x_5 fornecido registra 20.966 testes, zero vermelhos, zero fora da catraca e Ruff zero na junção. Execução independente e mortes dos mutantes sobre a junção [nao verificado]. [nao verificado]
+
+## 8. Construção da declaração no teste [nao verificado]
+
+**FILA 4 — Alcance da prova de regressão.**
+
+A montagem corrigida utiliza a porta real de costura e a porta real de contexto. O sinal do nascimento pode encerrar a cobrança de marco inexistente. A guarda de costura recusa o destino terminal, justificando a alteração da montagem. `app/chamados/signals.py:233-241`, `app/ponto/services/cartorio.py:1879-1889`, `app/chamados/services/fio.py:1057-1074`.
+
+Há produtores reais de desacordo entre célula atual e contexto antigo. A regeneração marca a cobrança órfã conservando os marcos anteriores. A reconciliação pode preservar a cobrança quando existe resposta viva. `app/ponto/portas/celula.py:352-373`, `app/ponto/management/commands/gerar_celulas.py:252-265`, `app/ponto/management/commands/reconciliar_grade.py:446-472`.
+
+Entretanto, a sequência exata do teste — célula cobrando 08:00, pergunta muda costurada e contexto posteriormente alterado para 17:00 — tem seu desacordo introduzido explicitamente pela montagem. Um produtor de produção dessa sequência precisa [nao verificado]. `app/chamados/tests/test_implausivel_exige_motivo.py:209-222`.
+
+O teste prova a reação do serviço ao desacordo, a persistência da resposta, a ausência de validação e batida e a presença posterior do cartão. Deixa sem prova o clique pelo modal e a comunicação ao colaborador. `app/chamados/tests/test_implausivel_exige_motivo.py:224-243`.
+
+Outro contraexemplo de cobertura: o teste do BUG31 pode encontrar uma irmã pendente e o chamado aberto mesmo se a primeira validação tiver sido recusada. Ele descarta o retorno da validação. `app/chamados/tests/test_bug31_irma_orfa.py:90-103`.
+
+## 9. Trilha e autoria
+
+O censo textual encontrou os leitores de `val_perg_disp` verificando existência, descrição, motivo, horas e diferença. O leitor do valor removido `validada_em` especificamente nessa ação [nao verificado]. `app/chamados/tests/test_implausivel_exige_motivo.py:99-106`.
+
+A auditoria guarda usuário e instante de criação. O instante exato da validação possui autoridade própria na sequência de decisões. `app/core/models.py:295-307`, `app/chamados/services/validacao.py:172-180`.
+
+**BLOQUEIA 3 — A justificativa obrigatória pode desaparecer após o aceite.**
+
+A validação e a materialização antecedem a auditoria do motivo. A auditoria opera em best-effort, com exceção engolida e savepoint próprio. O sucesso final independe da existência da linha contendo o motivo.
+
+`app/chamados/services/validacao.py:818-895,932-933`, `app/core/auditoria.py:17-27`, `app/core/observ.py:86-91,128-153`.
+
+Contraexemplo estático: POST com motivo contendo caractere NUL (`"\u0000"`). A guarda aceita esse caractere pelo comprimento e pelo `strip()`. O valor segue para campos textuais e JSON da auditoria no backend PostgreSQL, criando caminho para falha de persistência isolada da justificativa. A operação pode terminar com validação bem-sucedida. `app/chamados/services/validacao.py:799-806,885-895`, `app/core/models.py:299-301`, `app/config/settings/prod.py:11`. Reprodução em banco [nao verificado].
+
+Existe precedente local de escrita humana cuja trilha é obrigatória e cuja ausência provoca rollback. `app/ponto/portas/celula.py:760-772`.
+
+## 10. Classes históricas de reprovação
+
+- **Segundo juiz e derivação paralela:** a P14 reutiliza `motivo_implausivel_validacao`. As classificações existentes de tela e validação continuam usando as mesmas fontes e limites para horas válidas. `app/chamados/juizes.py:2121-2156,2184-2186,2265-2285`.
+- **Ordem de trava:** preservada na validação examinada. `app/chamados/services/validacao.py:757-806`.
+- **Texto sem escape:** o motivo chega à descrição da auditoria, cuja tela utiliza interpolação normal do Django. `app/templates/core/log_auditoria.html:56,73`. Execução adversarial no navegador [nao verificado].
+- **Selo sem mordida:** cobertura comportamental parcial, conforme FILA 4.
+- **Órfão:** a costura possui guarda para destinos terminais. `app/chamados/services/fio.py:1057-1074`. O botão sem despacho e a falsa regularização são os bloqueios 1 e 2.
+- **FILA 5 — Dados pessoais na trilha.** Contraexemplo: inserir CPF ou informação médica no motivo livre. O texto integral é armazenado duas vezes, na descrição e em `valor_depois`, sem tratamento nesse percurso. `app/chamados/services/validacao.py:800-806,885-895`, `app/core/observ.py:138-152`. Ocorrência em produção [nao verificado].
+
+**Conclusão:** a guarda central cumpre a exigência do motivo para a validação humana direta. Os três bloqueios permanecem na entrada real da declaração, na comunicação de regularização e na garantia de persistência da justificativa. `app/chamados/services/validacao.py:795-806`, `app/chamados/services/fio.py:949-976,1025`, `app/core/auditoria.py:17-27`.
+
+Nenhuma incidência de produção pôde ser confirmada pelos anexos fornecidos. [nao verificado]
 
 ## 20/12 03:52 · sessao a7eb33113ecd · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
 
@@ -1331,12 +1481,4 @@ O contador `mensagem_sem_cobranca_ligada` consta do corte (`app/docs/CORTES.md:8
 
 A contagem d3 já está implementada em `app/ponto/services/justificativa.py:189-248,741-763`, com testes de aprovação, cascata e contagem em `app/ponto/tests/test_justificativa_encerra_origem.py:74,86,119,166` e `app/ponto/tests/test_materializar_saida_caracterizacao.py:314,326,337,347,382,416`. Execução dos testes [nao verificado].
 
-## 20/12 03:24 · sessao c65819032bad · - · - · origem=Ronald (tmux)
-
-- **MSG-2 deve esperar MSG-1.** O BACKLOG.md:2709 registra a precedência E4C D05 → RAIZ F1 → MSG-1. O corte CORTES.md:811-816 exige a porta única, autoriza somente registro.
-- **D05 parcialmente comprovada.** `app/chamados/services/tarefa_do_dia.py:502-535` implementa a exigência por pergunta e a conservação de `aguarda_admin`. `app/api/views.py:2457-2493` consome essa autoridade. BACKLOG.md:2512 registra F6F7 no ar. A exigibilidade como campo aditivo prevista no BACKLOG.md:2669 não aparece nessa resposta da API. Fecho integral de D05 [não verificado].
-- **RAIZ F1 permanece pendente.** BACKLOG.md:2614 e :2620 registram matriz e espera de aval. As portas ainda procuram disputa aberta do colaborador ou criam outra (`app/chamados/services/disputa_emissao.py:580-621`, :1244-1281, :1506-1534). A eleição da fechada mais recente (`app/chamados/services/fio.py:185-198`) atende à reabertura administrativa. A nova pergunta recebe a disputa fornecida (`app/chamados/models.py:3666-3680`).
-- **Nenhuma autorização posterior encontrada para MSG-2.** PROMPTS.md:2105 autoriza MSG-0, :4046 somente registra MSG-2/3. CORTES.md:851-853 libera a fatia de contagem do encerramento da MSG-0. BACKLOG.md:2710 mantém o beco do aceite de agenda registrado, com cura sugerida pelo servidor.
-- Aplicar também a quarta pergunta da ENTRADA-DE-OBRA (CORTES.md:854-855). Caso MSG-1 pretenda unificar novamente a eleição de raiz ou destino, essa alteração pertence à obra RAIZ. A interface MSG-2 deve consumir a porta pronta.
-
-_5407 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5408 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
