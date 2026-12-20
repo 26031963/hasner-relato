@@ -1,7 +1,166 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 11:14** · publicado em **20/12/2026 11:14** (UTC-3)
+> Ultima resposta processada: **20/12/2026 11:22** · publicado em **20/12/2026 11:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 11:22 · sessao 75087bcd73bc · ABSOLVIDA-PELA-FOLGA · leitura · origem=Code
+
+RESUMO: achado | proximo: selar a origem do dia na emissao das perguntas, depois da jan3 | onde: app/chamados/services/disputa_emissao.py:1317,1394,451
+
+## 1. Rastro dos sete casos
+
+Há uma limitação importante na prova. A sonda recupera o instante do log `pergunta_emitida`, mas lê o destino, a célula, a data e o contexto **atuais**. O próprio log contém o dia e o destino no nascimento, campos que a sonda deixou de extrair. Assim, é possível identificar os caminhos compatíveis com cada nascimento, mas a atribuição individual ao produtor permanece parcialmente inferida. `x_2_sonda.md:39-57`, `app/chamados/models.py:3693-3696`
+
+Todas as datas abaixo são de dezembro de 2026.
+
+| Pergunta | Produtor e caminho mais compatível | Campo que fornece o dia | Dia correto do turno aberto |
+|---|---|---|---|
+| **70089** | Nascimento às 05:30:39, compatível com o julgamento periódico da célula, seguido de `fabrica_da_celula.perguntar` e `gerar_perguntas_disputa`. Sem destino atual. Produtor individual [nao verificado]. | `cel.data`, transportado para `contexto[motivo]['data']`. `app/chamados/services/fabrica_da_celula.py:174,221` | **10/12**, caso a pergunta cobre a entrada 178135, de 10/12 às 06:11, ainda presente entre as pendentes. `x_1_rastro.txt:3` |
+| **70672** | Nascimento às 07:32:38, compatível com o `vigia_de_hora` julgando o fim do plantão. Destino `batida_ausente` já existente desde 12/12 às 19:30, cobrando entrada. Também compatível com o repasse pela ata. Produtor individual [nao verificado]. | Data da célula ou `contexto_json['data_turno']` do chamado 44798. `app/chamados/services/disputa_emissao.py:1333-1340` | **11/12**, se cobra a saída da entrada 179679, de 11/12 às 18:55. Ela consta nas pendentes. `x_1_rastro.txt:4` |
+| **71130** | Nascimento às 06:31:28, cinco segundos após o `batida_ausente` 45048. Forte compatibilidade com criação do chamado → sinal do cartório → fábrica da célula, ou repasse imediato pela ata. `app/chamados/signals.py:203-241` | `data_turno=13/12`, com saída prevista em 14/12 às 00:00. `x_1_rastro.txt:5` | **13/12 para o marco explicitamente identificado pelo destino.** Outro turno que a pergunta efetivamente cobrasse [nao verificado]. |
+| **71586** | Nascimento às 07:32:32. Destino `batida_ausente` 45189, aberto na noite anterior para cobrar entrada. Caminho compatível com julgamento periódico da célula ou repasse pela ata. Produtor individual [nao verificado]. | `data_turno=14/12` do destino ou `cel.data`. `app/chamados/services/disputa_emissao.py:1333-1340`, `app/chamados/services/fabrica_da_celula.py:174` | **13/12**, se cobra a saída da entrada 181221, de 13/12 às 19:01. Identidade do turno cobrado [nao verificado]. `x_1_rastro.txt:6` |
+| **72496** | Nascimento às 00:30:56, sem destino atual. Compatível com a fábrica acionada pelo julgamento periódico da célula. Produtor individual [nao verificado]. | `cel.data` ou data fornecida ao gerador da disputa. `app/chamados/services/disputa_emissao.py:392-398,451-478` | **15/12**, se cobra a saída da entrada 183125, de 15/12 às 19:05. Identidade do turno cobrado [nao verificado]. `x_1_rastro.txt:7` |
+| **73151** | Nascimento às 06:20:41, três segundos após o chamado `turno_aberto` 45913. Caminho compatível com `processar_alertas_turno._abrir_chamado_critico`, sinal e repasse. `app/ponto/management/commands/processar_alertas_turno.py:324-385` | `TurnoMaterializado.data_turno` ou dia julgado da entrada do episódio. | **17/12**, exatamente o dia gravado. A entrada declarada corresponde à batida 184968 e a saída 185320 também pertence a 17/12. `x_1_rastro.txt:8` |
+| **73899** | Nascimento às 07:32:21. Mesmo padrão de 71586, inclusive a mesma disputa 7664. Destino `batida_ausente` 46110, existente desde 18/12 às 19:31. Compatível com julgamento periódico ou repasse pela ata. Produtor individual [nao verificado]. | `data_turno=18/12` do destino ou `cel.data`. `app/chamados/services/disputa_emissao.py:1333-1340` | **17/12**, se cobra a saída da entrada 185056, de 17/12 às 19:07. Identidade do turno cobrado [nao verificado]. `x_1_rastro.txt:9` |
+
+### O que os horários demonstram
+
+O `vigia_de_hora` roda a cada dez minutos, seleciona as células de hoje e ontem e chama `julgar_celula` com a data da célula. O `processar_alertas_turno` roda a cada cinco minutos e o `processar_alertas_avancados` a cada trinta. Os horários dos sete nascimentos são compatíveis com mais de um desses caminhos. `app/config/crons.py:397-402`, `app/ponto/services/vigia_de_hora.py:158-183`
+
+Os contextos `qtd`, `ultima_em`, `hora_abertura` e `entradas_pendentes` indicam disputas que acumularam ocorrências. O contexto é fundido a cada atualização, inclusive depois do nascimento da pergunta. Seu campo `data` atual não demonstra qual valor entrou na emissão original. `app/chamados/services/disputa_emissao.py:592-619`, `app/chamados/detector_anomalias.py:35-53`
+
+## 2. Classes pelo produtor
+
+O código permite distinguir três caminhos de alimentação do escritor único.
+
+**A. Fábrica da célula**
+
+`julgar_celula` → `perguntar_pela_celula` → `perguntar` → `criar_ou_atualizar_disputa` → `gerar_perguntas_disputa`.
+
+O dia vem de `cel.data`. É o caminho provável de 70089 e 72496 e também pode produzir as quatro perguntas com destino `batida_ausente`. `app/ponto/services/cartorio.py:1178-1183`, `app/chamados/services/fabrica_da_celula.py:174,221`
+
+**B. Repasse pela ata do chamado**
+
+`criar_disputa_a_partir_de_chamados_orfaos` → `_por_ata` → `_complementar_marcos_faltantes` → `_criar_pergunta_se_couber`.
+
+O dia vem do campo declarado pelo catálogo do chamado. Para `batida_ausente`, é `data_turno`. É o outro caminho compatível com 70672, 71130, 71586 e 73899. `app/chamados/catalogo/modulos.py:105,219-225`, `app/chamados/services/disputa_emissao.py:1317-1342,978-987`
+
+**C. Repasse de turno aberto identificado pela batida**
+
+`processar_alertas_turno` → chamado `turno_aberto` → repasse agrupado por batida → T1 → emissão.
+
+É compatível com 73151, cuja data está correta. `app/ponto/management/commands/processar_alertas_turno.py:335-385`, `app/chamados/services/disputa_emissao.py:1347-1378`
+
+Há ainda o fallback `sem_origem`, que lê `data_evento_do_contexto`. Ele merece a mesma fatia porque pode transformar `entrada_timestamp` ou `horario_previsto` diretamente em uma data, sem julgamento do turno. Sua participação nos sete casos é [nao verificado]. `app/chamados/services/disputa_emissao.py:1393-1409`, `app/chamados/data_evento.py:7-39`
+
+### Por que o escritor único permite o erro
+
+`orfao_14h` pertence à família MARCO. A porta recebe uma chave de dia e, nessa família, `dia_do_turno_da_linha` chama `dia_do_turno_da_celula(d)`. Esta função declara o dia recebido como dia do turno. Portanto, uma chave errada fornecida pelo produtor pode atravessar o contrato de saída e selecionar a célula errada. `app/chamados/catalogo/motivos.py:34`, `app/chamados/services/fio.py:2160-2170`, `app/ponto/turnos.py:3099-3103`, `app/chamados/models.py:3534-3555`
+
+O ponto único de escrita continua sendo `gravar_dia_do_fato`. `app/chamados/models.py:3673-3685`, `app/chamados/services/fio.py:1072-1082`
+
+## 3. Alcance da jan3
+
+**A jan3 não cura diretamente nenhum desses produtores de `data_evento`.** [x_4_jan3.patch, alterações em `app/ponto/registro_batida.py:205`, `app/ponto/propositor.py:345` e `app/chamados/services/materializacao.py:924`]
+
+Ela corrige dois consumidores relevantes:
+
+- F6 passa a exigir o dia julgado na guarda de competência da batida administrativa. `app/ponto/janelas.py:87` (diff x_4).
+- `dia_posicional_completo` passa a consumir o mapa de dias do juiz, corrigindo o veto posicional usado em `turnos_abertos_de`. `app/ponto/propositor.py:345` (diff x_4), `app/chamados/reconciliador.py:107-116`.
+
+Continuam fora da jan3 a alimentação da fábrica pela célula, o repasse pela ata e o fallback por contexto. `app/chamados/services/fabrica_da_celula.py:174`, `app/chamados/services/disputa_emissao.py:1333,1394`
+
+## 4. O caminho que escapou em 73899
+
+A f21 entrou no ar às 03:31:33 de 19/12. A pergunta 73899 nasceu às 07:32:21. `app/docs/RELATO.md:1119`, `x_1_rastro.txt:9`
+
+O caminho que continua aberto na cópia é o da **pergunta de marco datada pela célula ou pelo chamado**. A data declarada pelo destino passa como fonte forte em `dia_do_fato`, e o escritor de MARCO aceita essa chave. A resolução do dia pela batida só ocorre quando há episódio identificado. `app/chamados/juizes.py:102-132`, `app/chamados/services/fio.py:2163-2170`
+
+No caso 73899, o destino declara 18/12 e a entrada anterior observada pertence a 17/12. Se a cobrança efetivamente se destina à saída dessa entrada, esse é o caminho que escapou. A identificação desse episódio no instante do nascimento permanece [nao verificado]. `x_1_rastro.txt:9`
+
+## 5. CONTRATO — fatia posterior à jan3
+
+**Lei:** L-085. O dia da pergunta sobre a saída de um turno identificado é o dia de início desse turno. `app/docs/LEIS.md:119`
+
+**Padrão:** escritor único e juiz único. `app/chamados/services/fio.py:2138-2158`
+
+### Arquivos
+
+| Arquivo | Papel na fatia |
+|---|---|
+| `app/chamados/services/disputa_emissao.py:310,1317,1393` | Alimentação do dia nos caminhos da emissão. |
+| `app/chamados/services/fabrica_da_celula.py:160-176` | Preservação da origem do dia no ato da célula. |
+| `app/chamados/data_evento.py:16-39` | Leitor de contexto com fallbacks civis. |
+| `app/chamados/juizes.py:90-174,2529` | Validação do dia do chamado e da resolvedora. |
+| `app/chamados/models.py:3476-3555` | Porta de nascimento. |
+| `app/chamados/services/fio.py:1072,2138` | Escritor único e contrato do dia. |
+| `app/chamados/tests/test_pergunta_no_app.py`, `app/chamados/tests/test_plantio_noturno_mais1.py` | Módulos existentes para os REDs da emissão. `:167`, `:3` |
+
+### Leitores
+
+- `dia_do_fato`, `_derivar_chamado_destino` e `resolvedora_valida`. `app/chamados/juizes.py:90,2529`, `app/chamados/services/disputa_emissao.py:170`.
+- O C6 lê o dia gravado da pergunta. O reconciliador seleciona a célula vinculada e pergunta ao C6 antes do carimbo de absolvição. `app/chamados/juizes.py:346-350`, `app/chamados/reconciliador.py:798-862`.
+- O plantio também consome o dia da pergunta. `app/chamados/services/materializacao.py:440-443`.
+
+### Escritores
+
+- Nascimento → `PerguntaDisputa.abrir` → `_nascer` → `gravar_dia_do_fato`. `app/chamados/models.py:3424,3476,3676`.
+- Costura → `reapontar_resolvedora`. `app/chamados/services/fio.py:1114`.
+- Acervo → `rechavear_data_evento`, com as guardas existentes. `app/chamados/services/fio.py:1316-1384`.
+
+### DECISÕES
+
+1. **D1 — Turno identificado.** O produtor que conhece a entrada consulta `ponto.turnos.dia_do_turno_da_batida(colaborador, entrada)`. Já existe a fachada `escala.servico_jornada.resolver_data_evento` para essa operação. Juízes novos = 0. `app/ponto/turnos.py:3070-3096`, `app/escala/servico_jornada.py:495-509`.
+
+2. **D2 — Marco nominal da célula.** A data continua sendo a do marco da própria célula quando essa é a fonte do fato. Uma saída nominal faltante também pode existir em dia sem entrada registrada. `app/ponto/turnos.py:3099-3103`, `app/chamados/services/disputa_emissao.py:954-987`.
+
+3. **D3 — Divergência de fontes.** Quando há entrada identificada e dia declarado pelo chamado, conferir ambos antes da criação. Se o T1 responder outro dia, a emissão deve usar a fonte julgada e passar pela validação existente da resolvedora. Caso o destino ainda fale de outro turno, a porta recusa a associação. `app/chamados/models.py:3534-3549`, `app/chamados/juizes.py:2529`.
+
+4. **D4 — Fallback civil.** O ramo `sem_origem` deve consumir o leitor existente do dia do chamado e, quando houver instante e tipo do episódio, a resposta de T1. A leitura de `[:10]` de um timestamp não pode sustentar sozinha uma pergunta sobre turno identificado. `app/chamados/services/disputa_emissao.py:1394`, `app/chamados/data_evento.py:7-39`, `app/chamados/juizes.py:144-174`.
+
+5. **D5 — Proveniência do ato.** A chamada complementar da fábrica em `gerar_perguntas_disputa(d, [motivo])` deve conservar o envelope explícito do dia julgado, como a chamada que já usa `contexto_emissao`. Hoje ela volta a ler o contexto agregado. Seu efeito nos sete casos é [nao verificado]. `app/chamados/services/fabrica_da_celula.py:174-176`, `app/chamados/services/disputa_emissao.py:318-326,769-775`.
+
+6. **D6 — Fonte desconhecida.** Sem episódio identificado ou marco nominal determinado, aplica-se a abstenção existente de pergunta de hora sem dia. `app/chamados/services/disputa_emissao.py:451-457`.
+
+### REDs com datas fixas
+
+São casos propostos para execução pelo construtor. A reprodução e o resultado RED ainda são [nao verificado].
+
+| RED | Dado de entrada pelos produtores reais | Resultado exigido |
+|---|---|---|
+| R1 — absolvida pela folga | Entrada 10/12/2026 às 06:11, saída faltante, célula de 11/12 de folga, julgamento às 05:30 de 12/12. | Se a pergunta cobra essa entrada, `data_evento=10/12`, célula de 10/12. A folga de 11/12 não a absolve. Âncora 70089. `x_1_rastro.txt:3` |
+| R2 — destino de entrada antigo | Entrada 11/12 às 18:55, chamado `batida_ausente` de 12/12 às 19:30 com marco E faltante, emissão às 07:32 de 13/12. | Separar as duas cobranças pela origem do fato. Saída da entrada de 11/12 pertence a 11/12. Âncora 70672. `x_1_rastro.txt:4` |
+| R3 — recorrência depois da cura | Entrada 17/12 às 19:07, chamado de entrada de 18/12 às 19:31, disputa anterior reutilizada, emissão às 07:32 de 19/12. | Se emitida para a entrada real, dia 17/12. Segunda passagem conserva a identidade. Âncora 73899. `x_1_rastro.txt:9` |
+| R4 — marco nominal legítimo | Turno de 18/12 às 19:00 até 19/12 às 07:00, ausência de ambas as marcas e ata acusando ambas. | As duas perguntas nominais pertencem a 18/12, mesmo havendo entrada órfã de outro turno anterior. `app/chamados/services/disputa_emissao.py:954-987` |
+| R5 — saída à meia-noite | Chamado `batida_ausente`, `data_turno=13/12`, `horario_previsto=14/12T00:00:00-03:00`, motivo `orfao_14h`. | Preservar 13/12. Âncora 71130. `x_1_rastro.txt:5` |
+| R6 — turno explicitamente identificado | Entrada 17/12 às 18:52:58, chamado `turno_aberto` às 06:20 de 18/12, saída às 06:57 de 18/12. | Pergunta de 17/12, célula de 17/12, fechamento pelo fato correto. Âncora 73151. `x_1_rastro.txt:8` |
+
+### Mutantes — trocas literais
+
+Proposta de mutação, com execução [nao verificado].
+
+| Mutante | Troca literal | Caso que deve matar |
+|---|---|---|
+| Repasse volta ao contexto | `data_evento = dia_do_turno_da_batida(colaborador, batida_origem)` → `data_evento = _ddc(canonico.contexto_json)` | R1/R3, com contexto civil divergente. `app/chamados/services/disputa_emissao.py:1363` |
+| Emissão ignora envelope | `contexto_emissao=contexto or {}` → `contexto_emissao=None` | R3, com contexto anterior divergente do ato corrente. `app/chamados/services/disputa_emissao.py:770` |
+| Marco passa ao dia seguinte | `data_evento=_dtc_g(_dia_p)` → `data_evento=_dtc_g(_dia_p + __import__('datetime').timedelta(days=1))` | R5/R6. `app/chamados/services/disputa_emissao.py:478` |
+| Validação aceita divergência | Na validação proposta em D3, `if dia_julgado is None or dia_julgado != dia_pedido:` → `if dia_julgado is None:` | R1/R3. Sítio novo proposto. [nao verificado] |
+
+A fatia só deve ser considerada demonstrada quando os casos produzirem a pergunta pela porta real, com a data, a FK da célula, o destino e a decisão do C6 conferidos. O contrato já possui os pontos para fazer essas verificações. `app/chamados/models.py:3534-3555`, `app/chamados/reconciliador.py:829-862`
+
+## 6. Falsos positivos da sonda
+
+**73151 é o contraexemplo demonstrado.** O chamado identifica a entrada de 17/12 e a própria sonda devolve 17/12 como dia do turno tanto da entrada quanto da saída. A pergunta tem esse mesmo dia. Sua emissão respeita L-085. `x_1_rastro.txt:8`, `app/docs/LEIS.md:119`
+
+**71130 também apresenta coerência documental.** O destino cobra uma saída prevista à meia-noite de 14/12, pertencente ao dia de turno 13/12. A existência de outra entrada órfã no histórico não demonstra identidade com essa cobrança. `x_1_rastro.txt:5`, `app/ponto/turnos.py:3099-3103`
+
+Para 70672, 71586 e 73899, os chamados de entrada ausente podem corresponder a um dia nominal que posteriormente passou a cobrar também a saída. A ata histórica é necessária para distingui-los de uma saída indevidamente atribuída ao dia seguinte. `app/chamados/services/disputa_emissao.py:954-987`
+
+O classificador `_fonte_viva` identifica candidatos pela coincidência entre o dia da saída esperada de um turno anterior e `data_evento`. Essa coincidência precisa ser confrontada com a identidade da cobrança nominal. `app/chamados/management/commands/migrar_data_evento_dia_do_turno.py:109-120`
+
+**Resultado da leitura:** há caminhos de emissão ainda capazes de entregar uma data declarada sem conferência com uma entrada identificada. A contagem de sete nascimentos defeituosos e a atribuição exata de cada nascimento ao cron correspondente permanecem [nao verificado]. A fatia deve levar os REDs acima e a conferência da fonte, incluindo o controle positivo de 73151.
+
+Leitura concluída. Nenhum arquivo criado, editado ou apagado.
 
 ## 20/12 11:14 · sessao ce736e85a442 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -1410,61 +1569,4 @@ A decisão escrita cobre a multiplicidade: exatamente uma irmã sai do conflito,
 
 O corte de 19/12 acrescenta uma quarta pergunta de dependência de juiz em obra viva. Sua conferência [nao verificado]. (`app/docs/CORTES.md:855`.)
 
-## 20/12 10:11 · sessao deab98146be8 · FILA-LIVRE · leitura · origem=Code
-
-RESUMO: achado | proximo: medir colaboradores distintos nas candidatas sem contagem | onde: app/docs/BACKLOG.md:1722
-
-**Nenhuma obra confirmada para ocupar a vaga agora.** A varredura cobriu todo o bloco OBRAS, delimitado por `app/docs/BACKLOG.md:725` e `app/docs/BACKLOG.md:2988`.
-
-## Candidatas que ainda precisam de contagem
-
-Ordenação pelo efeito potencial para o usuário. [nao verificado]
-
-### 1. Q-VIVAS-LEITORES-SEM-JUIZ — BACKLOG:1722
-
-- **Defeito:** chamados antigos permanecem na lista de trabalho do colaborador por perguntas que o juiz considera mortas. `app/chamados/services/janela_colab.py:60`
-- **Arquivos da cura:** `app/chamados/services/janela_colab.py:60` e `app/chamados/tests/test_c1_janela_colab.py:51`.
-- **Leitores e escritor:** `app/api/views.py:994`, `app/chamados/views.py:231`, `app/chamados/services/fio.py:461`; escritor de carimbo em `app/chamados/models.py:3802`.
-- **Número disponível:** 160 perguntas selecionadas indevidamente nas competências 10 e 11, 2.963 na frota. `app/docs/BACKLOG.md:1722`
-- **RED proposto:** chamado fora da janela com todas as perguntas mortas desaparece da lista de trabalho.
-- **Falta para o brief:** contar colaboradores distintos com chamados mantidos exclusivamente por esse defeito e validar o recorte sem interferência em competência exportada. [nao verificado]
-
-### 2. F1C4-3-NONE-LEITORES — BACKLOG:1077
-
-- **Defeito:** dois leitores ainda interpretam `trabalha=None` como folga ou dia sem marca esperada. `app/relatorios/dia_da_frota.py:50`, `app/ponto/services/dia_do_colab.py:136`
-- **Arquivos da cura:** os dois leitores acima, consultando o juiz existente em `app/chamados/juizes.py:502`.
-- **Leitores e escritores:** `app/api/views_mensageria.py:1844`, `app/api/views_mensageria.py:1993`, `app/colaboradores/services/ficha.py:282`; escritores da célula em `app/ponto/portas/celula.py:752` e `app/ponto/portas/celula.py:1646`.
-- **Número disponível:** 196 dias indeterminados medidos em outro leitor, sem contagem atribuível a estes dois. `app/docs/RELATO-ARQUIVO.md:45749`
-- **RED proposto:** dia indeterminado com marco apagado permanece visível como indeterminado.
-- **Falta para o brief:** contar colaboradores afetados pelos dois leitores em competência aberta. [nao verificado]
-
-### 3. LOTE-CONHECE-A-IRMA — BACKLOG:2928
-
-- **Defeito:** a metade de intervalo já gravada é considerada conflito e impede a validação em lote da outra metade. `app/chamados/services/validacao.py:1342`
-- **Arquivos da cura:** `app/chamados/services/validacao.py:1308` e `app/chamados/tests/test_fila_validar_lote.py:49`.
-- **Leitores e escritores:** `app/chamados/views_cobrar.py:306`, `app/api/views_mensageria.py:560`; validação em `app/chamados/services/validacao.py:705` e materialização em `app/chamados/services/materializacao.py:2098`.
-- **Número disponível:** 23 perguntas cujo único conflito era a irmã gravada. `app/docs/RELATO-ARQUIVO.md:44827`
-- **RED proposto:** uma única irmã gravada permite a classe A, enquanto duas mantêm a classe B.
-- **Falta para o brief:** contar colaboradores distintos e conferir disponibilidade de `validacao.py`, compartilhado com a P14. `app/docs/RELATO.md:1896`
-
-### 4. DIA-FILA-HORA-DA-TENTATIVA-OFFLINE — BACKLOG:1936
-
-- **Defeito:** as duas APIs registram a hora da recepção como hora da tentativa de saída offline. `app/api/views.py:631`, `app/api/views_core.py:620`
-- **Arquivos da cura:** as duas APIs e `app/api/tests/test_dia_da_batida_f2.py:155`.
-- **Escritor:** `app/chamados/services/disputa_emissao.py:646`. O consumo efetivo desse campo aninhado pela tela permanece [nao verificado].
-- **RED proposto:** saída órfã enviada com atraso conserva a hora efetiva da tentativa.
-- **Falta para o brief:** contar colaboradores com divergência real e comprovar o efeito no leitor. [nao verificado]
-
-## Exclusões relevantes
-
-| Obra | Motivo |
-|---|---|
-| A-TELA-PARTE-2 | 55 pessoas, mas espera FOLGA-TRABALHADA-RESOLVE. `app/docs/BACKLOG.md:2186`, `app/docs/RELATO.md:1884` |
-| ROTULO-APLICADA-SEM-BATIDA | 88 colaboradores, construtor já despachado. `app/docs/RELATO.md:1811` |
-| O38 | 13 pessoas, espera P14. `app/docs/BACKLOG.md:1499` |
-| CONTRATO-20-E2-QUAL-ATO | 10 pessoas, depende da O-OUTBOX. `app/docs/BACKLOG.md:1234` |
-| RECONCILIAR-SEM-GATILHO | 112 chamados, ainda falta identificar o gatilho omitido e contar colaboradores. `app/docs/BACKLOG.md:938` |
-
-**Próximo passo:** leitura de alcance da Q-VIVAS-LEITORES-SEM-JUIZ, seguida da F1C4-3-NONE-LEITORES. Ambas conservam defeito observável no código desta cópia. `app/chamados/services/janela_colab.py:63`, `app/relatorios/dia_da_frota.py:50`
-
-_5591 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5592 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
