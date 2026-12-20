@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald
+PAREI: ! CLEAR | RESPONDIDA por Ronald (08:13) -- aval COLHE-AUTO: a fila segue
 PAREI: censo-SELOS-LENTOS-CENSO-300 | RESPONDIDA por aval conferido (06:10) -- faltava o recibo da conferencia da ORDEM-VIVA-1912-1005; construtor_nv1 aberto na vaga 1
 
 PAREI: ! ABONO-LE-O-CATALOGO B3 | espera Ronald -- (20/12 05:32) pronta para pousar, opus final APROVADO, TXT igual em 10, 11 e 12; falta so `libera B3 ABONO-LE-O-CATALOGO`; com ele: rearme, commit do merge na copia e pouso_ja10b -- (05:51) a main andou para 464118b3a: juncao refeita em /home/ronald/wt-abono-ja11, arvore f746698c7; a inteira_ja11 e novo opus final vem antes do pouso
@@ -1166,6 +1166,17 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 06:16 colhido SELOS-LENTOS-CENSO-300 construtor_nv1/r.rc (06:15 rc=0) -- e90303660; DESPACHO SELOS-LENTOS-CENSO-300: verif_nv1 -> Codex; selo antigo, selo novo e mutantes M1 e M2 na vez da trava que o perfil_n_vagas ja esperava
 - 06:16 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga 1 (construtor_pr3, entrou 06:15)
 - 07:48 colhido INTERVALO-PRE-ASSINALADO-CONTRATO alcance_f20d2/r.rc (07:47 rc=0) -- B1 5 colabs/5 dias/228 min, B2 9 colabs/32 dias/4068 min, 12 distintos, 0 em competencia entregue; B3 a B7 zero, ainda sem prova de que o zero nao e vazio; 526 lacunas de dia sem projecao ou recusa
+- 08:14 colhido VINCULO-DE-HOJE-FORA-DO-CENSO verif_pr3/r.rc (08:14 rc=0) -- bloqueia 7, fila 10, todos na troca do painel pelo navegador; os 2 bloqueios da pr2 fechados
+- 08:14 LACO VINCULO-DE-HOJE-FORA-DO-CENSO: mesmo arquivo da pr2 (painel_situacional.html) e bloqueios de 2 para 7; laco_pr3 decide continuar, reduzir ou redesenhar; sem construtor novo na pr3 ate aplicar
+- 08:14 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: decisao do laco da pr3 -> Codex leitura
+- 08:13 colhido REABRIR-QUESTIONARIO-DESTRUTIVO verif_rq3/r.rc (08:04 rc=0) -- bloqueia 4, fila 2: B1, B2 e B4 procedem e vao ao construtor_rq4; B3 nao e perda, a validada volta ao Reabrir quando a pendente for respondida
+- 08:13 DECIDIDO PELA LEI aval 20/10 11:2x (BACKLOG, REABRIR): com pendente viva cobra so ela e a resposta fica, inclusive a validada sem materializacao | contestavel; medida_b3 conta os casos
+- 08:13 colhido BUG-ORFAO-COM-PAR verif_or7/r.rc (08:04 rc=0) -- bloqueia 2, fila 10: os dois procedem e vao ao construtor_or8; LACO nao dispara, o onde mudou de arquivo
+- 08:13 colhido FILA-LIVRE sonda1_o261/r.rc (08:06 rc=0) -- script dos itens 3 e 5b entregue, rodando na sombra
+- 08:13 superado COMPETENCIA-PAGA-UM-JUIZ verif_k4/r.rc (08:07 rc=3) -- a k4 ficou vermelha na volta; a m4 segue
+- 08:13 PUXADA REABRIR-QUESTIONARIO-DESTRUTIVO -> vaga 2; BUG-ORFAO-COM-PAR na espera da proxima vaga
+- 08:13 DESPACHO REABRIR-QUESTIONARIO-DESTRUTIVO: construtor_rq4, medida_b3 -> Codex
+- 08:13 DESPACHO BUG-ORFAO-COM-PAR: construtor_or8 -> Codex
 - 08:02 colhido FILA-LIVRE sondas_2012_p1/r.rc (08:02 rc=124) -- prazo estourado sem resposta
 - 08:02 colhido FILA-LIVRE sondas_2012_p2/r.rc (08:02 rc=124) -- prazo estourado sem resposta
 - 08:02 DESPACHO FILA-LIVRE: HJ-068, O261 itens 3 e 5b, PREVISTO itens 1 a 3, um script por pedido -> Codex leitura

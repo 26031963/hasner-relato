@@ -1,7 +1,128 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 08:13** · publicado em **20/12/2026 08:14** (UTC-3)
+> Ultima resposta processada: **20/12/2026 08:14** · publicado em **20/12/2026 08:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 08:14 · sessao d4422bb8b5dc · INTERVALO-PRE-ASSINALADO-CONTRATO · construtor · origem=Code
+
+RESUMO: achado | bloqueia 0 | proximo: Code executar RED-CERTO, mutantes e inteira, seguido de opus APROVA-DIFF | onde: app/ponto/tests/test_intervalo_regressoes_f21.py:25
+
+## Entrega f21
+
+Construídos os sete reparos, os sete REDs e os três controles solicitados. A certificação ORM está [nao verificado].
+
+### Decisões
+
+| Decisão | Cura e retirada | Contraexemplo adicional |
+|---|---|---|
+| D1 — B1 | Déficit consumido antes da bifurcação da folga. Retirada a segunda conta pelo vão agregado. `app/ponto/calculador/regras.py:815` | Folga de 240 minutos, sem indenização, conferida por leitura do controle existente. `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:316` |
+| D2 — B2/B6 | Consumo das faixas de HE publicadas, inclusive zero e subconjuntos noturnos. Retirada a derivação diária dos períodos julgados. `app/ponto/calculador/alimentacao.py:720`, `regras.py:905`, `periodo.py:821,891` | Controle com HE240, repartida em 120/120, incluindo 30 minutos noturnos em cada faixa. `app/ponto/tests/test_intervalo_regressoes_f21.py:88` |
+| D3 — B3 | Identidade escalar integral, motivo e luz consumidos pelo vigia, nota, reconhecimento de marcos inexistentes e relatório da frota. `app/ponto/services/lastro.py:64,86,111,275,452`, `app/relatorios/dia_da_frota.py:24` | Troca efetiva para pausa fixa após conferir as testemunhas divergentes. `app/ponto/tests/test_intervalo_regressoes_f21.py:199` |
+| D4 — B4 | Guarda compartilhada da ata ordinária entregue no horizonte v6, consultando entrega e fato novo. Aplicada também no ramo sem adesão. `app/ponto/services/cartorio.py:1432,1529,1698` | Estoque aberto relavra e estabiliza na segunda passada. `app/ponto/tests/test_intervalo_regressoes_f21.py:243` |
+| D5 — B5 | Publicação escalar condicionada à versão da regra do dia. Retirada a autorização pelo horizonte de emissão. `app/ponto/services/cartorio.py:1731` | Estoque com versão vigente e impressão igual, mas ata incompleta, conferido por leitura do selo f20. `app/ponto/tests/test_intervalo_regressoes_f20.py:357` |
+| D6 — B7 | Exclusão do período bloqueado antes do consumo da decisão financeira anterior, conservando a pendência. `app/ponto/calculador/alimentacao.py:45,127,612`, `periodo.py:633` | Janela ativa sem bloqueio conserva T60 e HE60. `app/ponto/tests/test_intervalo_regressoes_f21.py:144` |
+| D7 | Cura nos consumidores, preservando o escritor da HE por período. `app/ponto/motor_calculo_v2.py:2195,3891` | A10 sem autoridade cadastral conserva a convenção de HE zero. `app/ponto/calculador/alimentacao.py:59`, `app/ponto/tests/test_o280_bateria_da_lei.py:3970` |
+| D8 | Composição medida em memória com identidades e ordem iguais ao registro. `app/core/tests/test_medida_turno_do_par.py:534,565,593,662` | Conferidas também as contagens de ocorrências e a classificação informativa. |
+
+### Quem mais lê
+
+- **D1/D2/D6:** fechamento, DIFF e lavratura do DiaPago. `app/ponto/services/fechamento.py:1517`, `app/ponto/management/commands/diff_calculador.py:466,482,578`, `app/ponto/services/dia_pago.py:361`. O relato do bloqueio permanece disponível ao espelho em `app/ponto/services/espelho.py:448`.
+- **D3:** concordância da resposta, fábrica de perguntas e reconciliação pelo cartório. `app/chamados/juizes.py:1069,1560`, `app/chamados/services/disputa_emissao.py:833`, `app/ponto/services/cartorio.py:1933,1948`.
+- **D4/D5:** processamento ordinário e julgamento unitário do cartório, pelo mesmo corpo. `app/ponto/management/commands/processar_cartorio.py:69`, `app/ponto/services/cartorio.py:1013,2485`.
+
+### REDs e mutantes para o Code
+
+Todos os seletores abaixo pertencem a `app/ponto/tests/test_intervalo_regressoes_f21.py`. Os resultados são os gabaritos das asserções, com execução [nao verificado].
+
+| Caso | Linha | Gabarito | Mutante a aplicar |
+|---|---:|---|---|
+| B1 | 25 | T510, I60, HE100 450, HE noturna 420, N480 | Restaurar o déficit calculado pelo vão agregado no ramo FT. |
+| B2 | 80 | P660, T750, I60, HE0, N0 | Ignorar a HE publicada em `do_dia` e, em mutação independente, restaurar a redistribuição diária em `reler`. | [nao verificado]
+| B3 | 160 | Duas identidades, testemunhas 12:40/13:40, T480, perguntas divergentes vivas | Restaurar a exclusão por `hora=None`. Mutar também, separadamente, o leitor de inexistência, a nota e o rótulo da frota. |
+| B4 | 232 | Fotografia entregue integralmente idêntica | Restaurar a guarda limitada às identidades especiais. |
+| B5 | 254 | Versão 4, fato novo e nenhuma identidade escalar nova | Restaurar `emissao_no_horizonte(...) or toque` na publicação escalar. |
+| B6 | 123 | P0, T60, I0, HE60, N0 | Restaurar o veto de HE pelo previsto zero nos leitores. |
+| B7 | 130 | T0, I0, HE0, N0, pendência60 | Reintroduzir a decisão anterior ao bloqueio na alimentação ou na releitura. |
+
+Mutantes dos controles:
+
+- **D2, linha 88:** zerar indiscriminadamente a HE publicada. [nao verificado]
+- **D4, linha 243:** aplicar a proteção de entrega também ao estoque aberto.
+- **D6, linha 144:** excluir períodos com janela ativa independentemente do bloqueio publicado. [nao verificado]
+
+### Validação local
+
+- `py_compile` concluído para os sete arquivos alterados e para a catraca, com a gravação de bytecode interceptada.
+- Medida em memória de `app/core/tests/test_medida_turno_do_par.py:522,534,565,593,662`:
+
+```text
+pareadores: 8
+derivacoes_de_dia: 46
+composicao: 97 itens
+identidades e ordem: iguais ao registro
+REGISTRO, CONTAGENS_REGISTRADAS e CLASSIFICAR: iguais
+```
+
+O arquivo da catraca foi preservado conforme D8. `app/core/tests/test_medida_turno_do_par.py:141`
+
+### Limites pendentes
+
+- Valor histórico efetivamente gravado de B5 [nao verificado].
+- Lei que imponha HE0 ao cadastro vigente de B6 [nao verificado]. O selo exige os 60 minutos publicados pelo escritor. `app/ponto/tests/test_intervalo_regressoes_f21.py:123`
+- Suíte ORM, motivo individual dos REDs, morte dos mutantes, DIFF 10/11/12 e preservações financeiras em execução [nao verificado]. [nao verificado]
+
+A certificação cabe ao Code e ao opus verificador.
+
+## 20/12 08:14 · sessao ba945ec42e6e · REABRIR-QUESTIONARIO-DESTRUTIVO · sonda · origem=Code
+
+RESUMO: achado | proximo: registrar B2=0 e B3=45 sem inferir efeitos da reabertura | onde: mede.py:19-28
+
+## 1. Identificação da execução
+
+- Script informado: `mede.py`, hash `e24a21b937c44c42`, cpuset 4-7, banco `saas_hasner`, acesso de leitor. [nao verificado]
+- O script declara transação `REPEATABLE READ, READ ONLY` e timeout de 20 segundos por instrução. `mede.py:6-8` (anexo).
+
+Os números abaixo são transcritos da saída fornecida.
+
+## 2. Leitura da saída
+
+### `agora 2026-12-20 08:12:49.465399-03:00`
+
+- **Mede:** horário local impresso antes da abertura da transação. `mede.py:5-6`.
+- **Limite:** o instante impresso não é passado como parâmetro aos juízes. `mede.py:14,22,25`.
+
+### `perguntas em disputa aberta 38665 disputas 521`
+
+- **Mede:** 38.665 perguntas distribuídas em 521 disputas distintas com `fechada_em` nulo. `mede.py:10-18`.
+- **Limite:** ficam fora as disputas fechadas e as disputas sem perguntas. Não há filtro por vitalidade, resposta ou validação nessa contagem. `mede.py:10-18`.
+
+### `B2 ato diferente da coluna 0 colabs 0`
+
+- **Mede:** zero perguntas com divergência no resultado booleano de `pergunta_respondida` entre leitura composta e coluna, envolvendo zero colaboradores distintos. `mede.py:14-19`.
+- Respondida exige instante preenchido e texto não vazio após `strip()`. `app/chamados/juizes.py:1727-1729,1745-1754`.
+- **Limite:** a comparação não verifica igualdade dos instantes, validação ou materialização. A leitura composta utiliza o texto da própria coluna e admite atos sintetizados a partir da projeção. Portanto, o zero também admite ausência de linhas reais correspondentes. `app/chamados/models.py:4988-4998,5038-5055,5156-5163`.
+
+### `disputas com pendente viva e resposta 311`
+
+- **Mede:** 311 disputas contendo simultaneamente pelo menos uma pergunta não respondida pela leitura composta e viva pelo juiz, e pelo menos uma pergunta respondida. `mede.py:14,21-23,27`.
+- **Limite:** não conta quantas perguntas pendentes ou respondidas existem nessas disputas, nem exige validação ou materialização da irmã respondida. `mede.py:22-23`.
+
+### `B3 validada sem materializacao com irma pendente viva 45 disputas 18 colabs 18`
+
+- **Mede:** 45 perguntas respondidas e validadas pela leitura composta, com `materializada_em` nulo, em 18 disputas de 18 colaboradores distintos, contendo cada disputa pelo menos uma irmã pendente viva. `mede.py:21-28`.
+- A condição `pergunta_sem_lastro_ou_viva(p)` já é satisfeita pela ausência de `materializada_em`. `app/chamados/juizes.py:1694-1698`.
+- A vitalidade exigida pertence à irmã pendente. O juiz considera morta a própria pergunta validada. `mede.py:22-25` e `app/chamados/juizes.py:1599-1602`.
+- **Limite:** ausência de carimbo não comprova ausência de fato materializado. A contagem também não examina quais atos uma reabertura produziria. `mede.py:25-28`.
+
+### `FIM`
+
+- **Mede:** chegada à impressão final, após a saída do bloco transacional, conforme a saída fornecida. `mede.py:6-29`.
+
+## 3. Resultado da sonda
+
+- **B2:** 0 perguntas, 0 colaboradores, pelo booleano medido. `mede.py:14-19`.
+- **B3:** 45 perguntas, 18 disputas, 18 colaboradores, pelo predicado medido. `mede.py:21-28`.
+- Efeito destrutivo efetivo de uma reabertura, perda de respostas ou alteração de validações: [nao verificado].
 
 ## 20/12 08:13 · sessao aed2f471d88e · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
 
@@ -2231,55 +2352,4 @@ Preservar o estoque aberto relavrado sem forçar, estabilidade da segunda rodada
 - **Exportada:** a L-113 de 07/10 foi delimitada em 25/11. Setembro continua na guarda específica. Comparação em memória, Pauta DP com os dois números se houver diferença; preservação do gravado e TXT. (`app/docs/LEIS.md:127`, `:160-161`, `app/ponto/services/fechamento.py:22-55`)
 - **RED:** casos 11:31 e 12:29 com mutantes das condições 90/15; controles 11:29, rajada e três selos existentes; teste contra o juiz, convergência, pausa integral, meia pausa real, L-084 externa e pausa deslocada em ambas as pernas. Certificação pela regra e DIFF financeiro conforme aval específico. (CORTES vivo `:674`, `:520`, PROMPTS vivo `:1984`, `app/docs/LEIS.md:138`, `:159`, `app/escala/tests/test_juiz_do_par_ata_casa_pelo_turno.py:101`, `:175`, `:301`)
 
-## 20/12 07:48 · sessao c97680f6007a · - · - · origem=Ronald (tmux)
-
-- A publicação específica da pausa ausente: `aplicar_tolerancia` compara períodos trabalhados E→S, inclusive P1 e P2 do partido. Nenhum desses caminhos compara conjuntamente ida e volta da pausa reconhecida. `app/ponto/motor_calculo_v2.py:2204-2258,2470,3339-3374`.
-- O motor publica acusações do turno e da janela de HE em `app/ponto/motor_calculo_v2.py:1782-1813,1839-1857,1895-1897,1941-1943,2241-2258,3013`. A lista C12 lê essa publicação por `app/ponto/services/cxr_na_lista.py:79-104` e `app/escala/services/cadastro_realidade.py:447-466`.
-- A obrigação específica consta de `app/docs/PROMPTS.md:1527` (27/10), `app/docs/CORTES.md:520` (27/10, x_3 vivo) e `app/docs/PROMPTS.md:1984` (08/11). Exigem acusador no motor existente, causa explícita ou motivo por turno e identidade financeira medida.
-- O impacto possível da cura na ata alcança períodos e intervalos pelo leitor `app/ponto/motor_calculo_v2.py:664-760` e pontualidade pela Zona 5 `app/ponto/motor_calculo_v2.py:3353-3374`. Valores efetivamente afetados [nao verificado].
-- Setembro permanece protegido pela guarda específica de 09, conforme `app/docs/LEIS.md:161` (25/11). A diferença deve ser medida sem alteração do gravado, conforme L-092 (`app/docs/LEIS.md:127`, 27/09).
-
-Nenhum arquivo foi alterado.
-
-## 20/12 07:47 · sessao c97fbf1f8649 · - · - · origem=Ronald (tmux)
-
-## ENTRADA-DE-OBRA
-
-A regra original de 11/12 exige três respostas: se já faz, quanto afeta e se cabe na origem. Abaixo de dez colaboradores e sem dinheiro errado exportado, o destino é cadastro ou lista ao DP. MENOS-E-MAIS manda validar o cadastro na origem, com aviso simples. (`CLAUDE.md:175-180`, `:233-238`)
-
-Complementos vigentes:
-
-- **17/12 15:30:** medir pela função real, por competência, colaboradores e minutos, inclusive para obras anteriores à ENTRADA-DE-OBRA. (`app/docs/CORTES.md:744`)
-- **17/12 18:45:** estratificar pela causa, com filtro conferido no universo integral e na competência anterior, sem falsos positivos ou negativos. (`app/docs/CORTES.md:751`)
-- **19/12 15:57:** quarta pergunta, se depende de juiz, célula ou entrada que outra obra viva unifica, vira fatia da dona. (`app/docs/CORTES.md:854-857`)
-- Pela L-099, corte de 02/10, numerada em 03/10, somente ESTRUTURA é fatia. CADASTRO e BATIDA são lista do admin. (`app/docs/LEIS.md:124`)
-
-### Quantitativos possíveis
-
-| Classe de x_1 | Dias |
-|---|---:|
-| Degrau 1 | 1 |
-| Degrau 2 | 26 |
-| Degrau 3, até 90 e dona até 15 | 1 |
-| Degrau 3, acima de 90 | 173 |
-| Destes 173, ambas as pontas da pausa acima de 180 | 59 |
-| Destes 173, demais formas | 114 |
-
-Fonte: anexo `x_1_decomposicao.txt`, seções DEGRAU e FORMA. Medição independente [nao verificado].
-
-Os 114 dias correspondem a 26–33 colaboradores distintos, pelos limites inferior e superior das contagens FORMA. O total distinto exato permanece [nao verificado]. A distribuição dos 59 dias de pausa acima de 180 nas duas pontas por competência permanece [nao verificado], porque o anexo não cruza FORMA com competência.
-
-Se a classe de 114 dias for juridicamente defeito, os limites de dias por competência são 09: 3–47; 10: 1–33; 11: 0–31; 12: 4–61. São limites independentes derivados das contagens por DEGRAU e FORMA, com total global de 114 dias. A contagem exata de colaboradores e dias por competência fica [nao verificado].
-
-A classe completa acima de 180 nas duas pontas compreende 86 dias, incluindo os 26 do degrau 2 que já se enquadram na L-084 do turno inteiro. A incidência da publicação efetivamente ausente e seu impacto financeiro permanecem [nao verificado].
-
-## Cruzamentos
-
-- **ABONO-LE-O-CATALOGO:** BACKLOG registra a cura do efeito SUPRIME em `dia_pago.py:386-396` (15/11, situação de 19/12). Há arquivo comum com PAR-NAO-ADJACENTE, que mexe em `_papeis_do_turno`. A função específica compartilhada entre ABONO e ATA-PAUSA permanece [nao verificado]. (`app/docs/BACKLOG.md:2326`, `:1372`)
-- **O50-CELULA-APOS-DESLIGAMENTO:** registrada 11/11, reaberta 17/12, trata gerador, regeneração e passivo pela porta. Em 19/12, duas portas automáticas da célula passaram a consultar o juiz de desligamento. O registro aponta dois arquivos sem nomeá-los. Cruzamento de função com a cura da pausa [nao verificado]. (`app/docs/BACKLOG.md:1512-1513`, `app/docs/PROMPTS.md:3959`, `app/docs/RELATO.md:1806`, `:1814`)
-- **INTERVALO-PRE-ASSINALADO-CONTRATO:** o corte de 18/12 16:15 desloca a decisão para `periodos_do_dia`, com leitura de `intervalo_cadastrado`. O registro de 19/12 15:34 identifica os sítios `utils.py:2497` e `:1784` relativos ao previsto. Na cópia, `:1783-1787` pertence a `montar_grade_prevista_periodo_por_turno`, que também abriga a construção da ata. Cruzamento direto com `_match_marcos` ou `_alinhar_por_papel` permanece [nao verificado]. (`app/docs/CORTES.md:794`, `app/docs/BACKLOG.md:2923`, `app/docs/RELATO.md:1704`, `app/escala/utils.py:1783-1787`)
-- **DIA-DA-BATIDA-JUIZ-UNICO:** o corte de 19/12 11:50 identifica essa obra como dona da entrada turno/marcos. A dependência material da cura sobre sua entrada única exige a quarta pergunta da ENTRADA-DE-OBRA. (`app/docs/CORTES.md:842-845`, `:854-857`)
-
-O aval de 06/12 determina série para obras com arquivo comum. (`app/docs/PROMPTS.md:3573`)
-
-_5521 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5523 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
