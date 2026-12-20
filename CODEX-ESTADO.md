@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 23:08** · publicado em **19/12/2026 23:08** (UTC-3)
+> Ultima resposta processada: **19/12/2026 23:11** · publicado em **19/12/2026 23:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 23:11 · sessao fc25634188be · - · - · origem=Ronald (tmux)
+
+- **`.claude/`** — 18 arquivos regulares, 19 diretórios contando a raiz, nenhum diretório vazio e nenhum symlink, conforme consulta física. As oito criações literais encontradas são preparações de testes que preenchem a pasta. `bin/tests/test_codex_pergunta.sh:128,609,612,1126`, `bin/tests/test_agente_no_modelo.sh:46,481`, `bin/tests/test_disjuntor.sh:87`, `bin/tests/test_b3_solta_sozinho.sh:282`.
+- **`crons.py/`** — zero produtores encontrados. Quatro casos de teste criam o arquivo regular. `bin/tests/test_codex_pergunta.sh:525,1142,1162,1258`. A única referência textual pertinente ao diretório é o registro do saldo. `app/docs/RELATO.md:9633`.
+
+Ocorrências reais dos dois defeitos [nao verificado].
+
+## 19/12 23:11 · sessao c18a47dda62e · - · - · origem=Ronald (tmux)
+
+### Selo como symlink
+
+1. **Já faz?** Parcialmente. O inventário recusa symlinks tocados e exclui o texto dos links da base. O leitor da árvore Git ainda lê o blob sem verificar o modo. O despacho pode, portanto, autorizar o Opus pela menção ao nome residual contida no alvo do link. `bin/codex_pergunta.sh:406-420`, `bin/mao_unica.py:173-182`, `bin/disjuntor.py:4211-4222`
+2. **Quanto afeta?** Censo da cópia com `find bin/tests` encontrou 155 arquivos regulares e zero symlinks, coerente com `app/docs/BACKLOG.md:3386`. Existe um teste de symlink no disco, cuja recusa já está prevista. `bin/tests/test_mao_unica.sh:223`. Ocorrências em despachos reais [nao verificado].
+3. **Cabe na origem?** Sim. A verificação do modo regular no leitor `_texto_da_arvore` pode aproveitar a resposta `None`, que já impede autorização pelo selo e produz classificação conservadora. `bin/mao_unica.py:175-182`, `bin/mao_unica.py:276-291`, `bin/disjuntor.py:4211-4213`
+
+**Fecha sem obra autônoma.** Zero selos atingidos no acervo examinado, com correção simples no leitor existente. `app/docs/BACKLOG.md:3386`, `CLAUDE.md:233-238`
+
+### Selo vazio
+
+1. **Já faz?** O defeito persiste na CLI. Os leitores representam ausência e arquivo vazio pela mesma string; `not any(textos)` classifica ambos como `NAO SEI`. A árvore do merge segue outro ramo e o recibo permanece obrigatório para `bin/`. `bin/mao_unica.py:173-195`, `bin/mao_unica.py:274-291`, `bin/disjuntor.py:2593-2603`
+2. **Quanto afeta?** Zero arquivos vazios entre os 155 regulares examinados, coerente com `app/docs/BACKLOG.md:3386`. Há um caso de teste que esvazia um selo transferido e espera aceite, e um caso que esvazia selo residual e espera recusa. `bin/tests/test_codex_pergunta.sh:125`, `bin/tests/test_codex_pergunta.sh:620-625`. Uso efetivo da CLI sobre selo vazio [nao verificado].
+3. **Cabe na origem?** Sim. Distinguir presença de conteúdo vazio nos leitores existentes, preservando a classificação conservadora quando ambos os arquivos estão ausentes. `bin/mao_unica.py:173-195`, `bin/mao_unica.py:274-278`, `bin/tests/test_mao_unica.sh:383`
+
+**Fecha sem obra.** Zero casos atuais no acervo examinado, consequência conservadora da classificação e correção localizada. `app/docs/BACKLOG.md:3386`, `CLAUDE.md:233-238`
+
+Testes executados e estado atual da árvore Git [nao verificado]. [nao verificado]
+
+## 19/12 23:11 · sessao fc25634188be · - · - · origem=Ronald (tmux)
+
+### Pasta vazia em `.claude/` na encadeada
+
+- **Já faz?** Não. A pasta nova recebe `TOCADO` e `_enc_commit` ignora caminhos terminados em `/` antes de conferir a raiz. Uma edição válida em `app/` pode armar a cadeia. `bin/codex_pergunta.sh:395,423,684-690,696,1262`.
+- **Quanto afeta?** Dois subcasos existentes exercitam arquivos da pétrea, nenhum exercita pasta vazia. `bin/tests/test_codex_pergunta.sh:1422-1426`. A consulta física encontrou zero pastas vazias em `.claude/`. Ocorrência em execução [nao verificado].
+- **Cabe na origem?** Sim, conferir a raiz antes de ignorar caminhos de diretórios. `bin/codex_pergunta.sh:684-687`.
+
+### `crons.py` como pasta
+
+- **Já faz?** Parcialmente. A regex só cobre o nome exato. Quando o arquivo existe na base, substituí-lo por pasta também implica a ausência do arquivo original, que o inventário detecta e recusa. `bin/codex_pergunta.sh:328,395-402,414,423-425`.
+- **Quanto afeta?** Dois arquivos chamados `crons.py`, um no caminho protegido. `app/config/crons.py:308`, `app/core/management/commands/crons.py:21`. Zero pastas homônimas na consulta física. O caso existente testa a criação do arquivo em uma base sem ele, sem testar diretórios. `bin/tests/test_codex_pergunta.sh:116-130,525`. Ocorrência em execução [nao verificado].
+- **Cabe na origem?** Sim, ampliar `p_crons` para aceitar `/` ou final absoluto após o nome. O despacho já consome essa expressão por tag. `bin/codex_pergunta.sh:328`, `bin/disjuntor.py:4023,4125-4131,4220`.
+
+Ambos **fecham sem obra autônoma**, com correção simples na porta existente, conforme `CLAUDE.md:233-237`.
 
 ## 19/12 23:08 · sessao dde7d8beeb68 · BUG-ORFAO-COM-PAR · construtor · origem=Code
 
@@ -2220,246 +2263,4 @@ Conservar `situacao='desligado'` e ambas as asserções. A guarda O50 deixa de p
 | F5, desligado sem D e vínculo vencido | Última célula exatamente no fim do vínculo. `app/ponto/tests/test_sem_celula_11_afastado_tem_celula.py:66-72` |
 | Lote concorrente com desligamento e batida de chão | Serialização por C em ordem canônica, registro da batida preservado e consultas sem crescimento por dia. `app/chamados/models.py:3277-3342`, `app/docs/LEIS.md:78`, `app/ponto/tests/test_o50_celula_apos_desligamento.py:166-179` |
 
-## 19/12 22:03 · sessao cf9f58a541c5 · FOLGA-TRABALHADA-RESOLVE · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 6 | proximo: corrigir guardas, universo e promessa do Resolver | onde: app/ponto/services/veredito_celula.py:349
-
-## BLOQUEIA
-
-### B1. A guarda de competência entregue e trancada perde a virada
-
-O serviço consulta três autoridades:
-
-- C20 (`dia_da_pergunta_trancado`), pelo dia do turno. `app/ponto/services/veredito_celula.py:371`
-- K6 (`competencia_entregue`), pela competência do turno. `app/ponto/services/veredito_celula.py:374`
-- F6 (`competencia_fechada`), pelas competências do turno e da data civil de cada batida. Esta autoridade consulta exclusivamente o status do fechamento individual. `app/ponto/janelas.py:96-104`
-
-**Contraexemplo:** reproduzir o turno noturno do teste existente, com corte da competência no dia 18. O turno de 17/10 pertence à competência 10 e a saída de 18/10 pertence civilmente à competência 11. Se a 11 estiver entregue, com fechamento individual ainda aberto, nenhuma das três guardas acusa essa entrega. O TXT admite colaboradores cujo fechamento permanece aberto. `app/ponto/tests/test_folga_trabalhada_resolve.py:241`, `app/ponto/janelas.py:36`, `app/folha/views.py:216-240`
-
-A mesma lacuna existe para C20 na competência civil. O teste noturno atual usa corte 21, portanto deixa ambas as datas dentro da mesma competência. `app/ponto/tests/test_folga_trabalhada_resolve.py:44`, `:241`
-
-### B2. Corrida entre Resolver e exportação
-
-O Resolver adquire a trava do colaborador, consulta as guardas e escreve. A entrega do TXT usa a trava da empresa. A porta de revisão de batidas já estabelece a ordem Empresa → Colaborador → Batida. `app/ponto/services/veredito_celula.py:415-421`, `app/folha/export.py:599`, `app/ponto/services/par_relampago_na_lista.py:184-186`
-
-**Contraexemplo:** depois da última consulta de `competencia_fechada` dentro de `flip_tipo`, o exportador monta e registra o TXT. O Resolver prossegue para `anotar`, sem repetir K6. A leitura do fechamento feita pelo exportador ocorre em `somente_leitura=True`, fora do ramo que adquire a trava do colaborador. `app/ponto/services/flip_batida.py:48-59`, `app/folha/views.py:206-208`, `:300`, `app/ponto/services/fechamento.py:1105-1140`
-
-A aquisição das duas travas no recálculo posterior ao commit chega depois da escrita da batida. `app/ponto/services/fechamento.py:2292-2296`, `:2323-2343`
-
-### B3. A conferência final permite incorporar uma batida do dia vizinho
-
-O serviço verifica se todas as PKs inicialmente selecionadas continuam no dia. Uma PK adicional que passou a pertencer ao dia satisfaz essa conferência. `app/ponto/services/veredito_celula.py:393-396`
-
-**Contraexemplo de código**, em escala diurna, sem papel atribuído pela ata:
-
-| Instante | Tipo inicial | Particularidade |
-|---|---|---|
-| D 19h | S | App |
-| D 20h | S | Intervalo manual |
-| D+1 01h | S | App |
-
-A segunda batida, marcada como intervalo, fica sem turno enquanto inexiste entrada aberta. O mapa atribui-lhe o dia civil. O Resolver seleciona as duas primeiras, inverte a primeira e mantém a segunda, que já está na posição correta e pode ser intocável. A entrada recém-corrigida permite absorver o intervalo e fechar o turno com a saída de D+1. As duas PKs originais continuam em D, portanto a conferência aceita o conjunto agora ímpar. `app/ponto/turnos.py:3105-3113`, `:1378-1383`, `:1426-1502`, `app/ponto/services/veredito_celula.py:358-396`
-
-Existe produtor de batida manual com `is_intervalo` no próprio Resolver de trabalho. `app/ponto/services/veredito_celula.py:511`, `:553-555`
-
-O deslocamento altera a geometria do vizinho, cujas competências receberam nenhuma guarda neste exemplo. Ocorrência efetiva em produção [nao verificado].
-
-### B4. Feriado transformado em dia de trabalho recebe a promessa errada
-
-Existe uma porta de produção que transforma explicitamente o feriado em dia de trabalho, escrevendo `CelulaDia.trabalha=True`. `app/ponto/views.py:3613-3658`, `app/ponto/portas/celula.py:749-756`
-
-**Contraexemplo:** feriado de uma escala 5x2 que normalmente folga em feriados, posteriormente transformado em dia de trabalho pelo admin. A precedência ainda pode devolver faixa `feriado`, pois consulta `feriado_vira_folga` do vínculo. A grade consulta a célula soberana e produz `trabalho`. `app/ponto/precedencia.py:425-467`, `app/escala/models.py:1216-1244`, `app/escala/utils.py:1753-1755`
-
-Com batidas e status irregular elegível, a tela promete acertar tipos pela ordem. O clique entra no tratamento de trabalho, que pode materializar marcações faltantes conforme os marcos previstos. É uma regressão da promessa ao admin. `app/colaboradores/services/calendario.py:788-792`, `app/templates/ponto/partials/_veredito_dia.html:35-40`, `app/ponto/services/veredito_celula.py:463-555`
-
-### B5. Folga legítima e cadastro fora do vínculo chegam pelo mesmo `tipo_dia`
-
-O juiz de vínculo devolve `None` quando a geradora da célula está fora de vigência. O construtor da grade pula o dia sem vínculo e posteriormente produz `tipo_dia='folga'`. `app/escala/alimentacao.py:280-297`, `app/escala/utils.py:1746-1750`, `:1944`
-
-**Contraexemplo:** duas batidas S,E em uma célula antiga de folga. Entre a abertura da tela e o clique, encerra-se retroativamente o vínculo. A porta `fechar_vigencia` preserva as células passadas e altera o fim da vigência. O POST relê o dia, recebe `folga`, corrige as batidas e pode lavrar `trabalhou` na célula preexistente. A geração de célula, que poderia descobrir a falta de vínculo, sequer é necessária nesse caso. `app/colaboradores/services/vinculo.py:669-694`, `app/ponto/services/veredito_celula.py:451-462`, `:578-589`
-
-O caminho aceita decidir uma folga cuja jurisdição de cadastro desapareceu. `app/chamados/services/tarefa_do_dia.py:229-230`
-
-## 1. Censo dos escritores e leitores
-
-| Campo ou função | Escritor e leitores |
-|---|---|
-| `Batida.tipo` | Nasce em `registrar_batida`, inclusive pelo aplicativo. A inversão nova usa `flip_tipo` → `anotar`. O pareador lê o tipo gravado e o papel da ata. `app/ponto/registro_batida.py:225-229`, `app/api/views.py:659`, `app/ponto/services/flip_batida.py:56`, `app/ponto/turnos.py:1389` |
-| `origem`, `aprovada_por_id`, `retratada_em` | Escritas pela porta das batidas. A cura consulta origem e autor da aprovação apenas nas inversões. A seleção apurável exclui retratadas. `app/ponto/registro_batida.py:298-301`, `app/ponto/views.py:482`, `app/ponto/turnos.py:3010-3025`, `app/ponto/services/veredito_celula.py:366-369` |
-| `CelulaDia.trabalha`, DNA e geradora | Geração e edição pela porta da célula. `_marcos_do_dia` e `eh_dia_trabalho` leem a célula. `app/ponto/portas/celula.py:749-756`, `:1471-1476`, `app/ponto/services/veredito_celula.py:23`, `app/escala/models.py:1236-1244` |
-| Veredito, ata e status | Escritor `lavrar_veredito`. D4 lê a palavra lavrada e aplica o julgamento temporal. `app/ponto/portas/celula.py:1646`, `app/ponto/status_dia.py:279-305` |
-| Trilha | `anotar` → `_trilha` → `registrar_log` → `evento`. O fio também grava decisões e ocorrências. `app/ponto/registro_batida.py:319-327`, `:382-388`, `app/core/auditoria.py:8`, `app/core/observ.py:94`, `app/ponto/services/veredito_celula.py:218-244` |
-| `tipos_fora_da_ordem` | Função pura compartilhada pelo serviço e calendário. `app/ponto/services/flip_batida.py:10-12`, `app/ponto/services/veredito_celula.py:365`, `app/colaboradores/services/calendario.py:792` |
-| `folga_com_batidas`, `batidas_pares_fora_da_ordem` | Produzidos pelo calendário. O primeiro alimenta o texto, o segundo alimenta a oferta. `app/colaboradores/services/calendario.py:788-792`, `:860-861`, `:108`, `app/templates/colaboradores/partials/_calendario_grade.html:158` |
-| `resolver_dia_oferecido` | Produzido pelo predicado do calendário. Leitores: template, consulta plural, tarefa e, indiretamente, vigia. `app/colaboradores/services/calendario.py:96`, `:219`, `:265`, `:911`, `app/chamados/services/tarefa_do_dia.py:766`, `app/chamados/services/vigia_fio.py:391` |
-
-**A unidade diverge.** Ambos trabalham por colaborador e dia do turno, com conversão local de horário. A tela usa as batidas dos turnos carregados até `agora`. O serviço usa o mapa histórico por PK, incluindo batida sem turno reclamante, atribuída ao dia civil. O fuso padrão da cópia é `America/Sao_Paulo`. `app/colaboradores/services/calendario.py:362-365`, `:441-444`, `app/ponto/turnos.py:52`, `:3027-3054`, `:3140-3159`, `app/config/settings/base.py:94`
-
-## 2. Matriz tela × clique
-
-Aplicam-se as pernas comuns da oferta: passado, ausência de recusa de precedência, pergunta aberta ou último recurso. O template ainda verifica permissão e impedimento F1a. `app/colaboradores/services/calendario.py:104-108`, `app/templates/colaboradores/partials/_calendario_grade.html:151-158`
-
-| Situação | Tela | Clique em Trabalhou |
-|---|---|---|
-| Folga, par fora da ordem | Nova oferta quando elegível | Corrige, respeitando guardas |
-| Folga, par em ordem | Oferta com pergunta aberta ou status genérico elegível | Lavra com zero inversões |
-| Folga, ímpar | Pode oferecer por pergunta aberta ou status genérico | Recusa com contagem |
-| Feriado sem jornada prevista | Texto novo | Caminho de folga |
-| Feriado com jornada prevista, por escala | Texto usual, se faixa trabalho | Caminho antigo de trabalho |
-| Feriado convertido em trabalho | Pode mostrar texto novo | Caminho antigo de trabalho. B4 |
-| Ausência aprovada | Texto usual quando elegível, salvo status que indique folga trabalhada | `tipo_dia='ausencia'` recusa |
-| Falta aprovada em trabalho | Texto usual quando elegível | `tipo_dia='falta'` recusa |
-| Falta aprovada sobre folga | Grade preserva folga | Caminho de folga |
-| Sem célula, vínculo vigente | Pode oferecer por `sem_certidao` | Pode gerar célula e lavrar |
-| Fora do vínculo, sem célula | Pode oferecer por `sem_certidao` quando há batida | Recusa se a geração não encontrar vínculo |
-| Fora do vínculo, com célula antiga | Depende do status | Pode aceitar indevidamente. B5 |
-
-Evidência da matriz: `app/colaboradores/services/calendario.py:96-108`, `:788-792`, `app/ponto/status_dia.py:297-305`, `app/escala/utils.py:1332-1343`, `:1746-1755`, `:1944-1955`, `app/ponto/services/veredito_celula.py:358-396`, `:451-464`, `:578-586`, `app/ponto/portas/celula.py:1460-1476`.
-
-## 3. Ordem das travas, recusas e escritas
-
-| Momento da recusa | Estado |
-|---|---|
-| Veredito inválido | Antes do atomic. |
-| C20 inicial, motivo obrigatório | Dentro do atomic e sob trava do colaborador, antes das inversões. |
-| Sem batidas, ímpar, intocável, competência | Antes da primeira inversão. |
-| Recusa de qualquer flip | O atomic exterior recebe `set_rollback(True)`. |
-| Deslocamento de PK original | Mesmo rollback. |
-| Geração sem célula | Mesmo rollback, inclusive das inversões anteriores. |
-| Exceção propagada | Saída excepcional do atomic. |
-| Sucesso | Fecha perguntas, lavra decisão, reconcilia chamados e registra trilha. |
-
-Evidência: `app/ponto/services/veredito_celula.py:411-433`, `:361-396`, `:451-455`, `:578-603`.
-
-O primeiro flip já pode ter acionado núcleo, cartório, reconciliador e agendamento de recálculo antes do segundo. As escritas transacionais e callbacks registrados para commit estão subordinados ao atomic externo. `app/ponto/registro_batida.py:378-388`, `app/ponto/signals.py:45-49`, `:167-172`, `:245-279`, `app/ponto/services/fechamento.py:2292-2296`
-
-A recusa HTTP deixa registro deliberado no log de recusas críticas, depois do retorno do serviço. O aviso específico de abono permanece condicionado a `justificado`. `app/ponto/views.py:3564-3592`, `app/core/respostas.py:158`, `app/core/recusa_critica.py:70-86`, `app/ponto/services/veredito_celula.py:602-607`
-
-### FILA F1. Trilha e efeitos essenciais são best-effort
-
-Se a gravação de `LogAuditoria` falhar, `evento` trabalha com savepoint próprio e captura a falha. O flip pode retornar sucesso. O recálculo financeiro posterior também captura exceções. Contraexemplo: falha de inserção da trilha durante a primeira inversão, seguida de inversões bem-sucedidas. `app/core/observ.py:108-151`, `app/core/auditoria.py:18-28`, `app/ponto/services/fechamento.py:2283-2290`
-
-Falha real em produção e efeitos externos eventualmente disparados pela cascata completa [nao verificado].
-
-## 4. Duas inversões e vizinhança
-
-Cada flip relê a batida sob trava, pergunta novamente seu dia de turno e usa o tipo encontrado naquele momento. Portanto, o primeiro flip modifica a entrada do pareamento consultado pelo segundo. `app/ponto/services/flip_batida.py:28-31`, `:46-59`
-
-O julgamento de salvamento compara mapas anteriores e posteriores, inclusive mudanças de outras PKs e assinaturas de turnos. Seus consumidores podem atuar sobre dias vizinhos. A proteção final do Resolver é insuficiente diante de B3. `app/ponto/turnos.py:3246-3278`, `app/ponto/signals.py:130-146`
-
-## 5. Competências
-
-- Aprovada ou exportada pelo status individual do fechamento: ambos os lados da virada estão cobertos por F6.
-- Entregue pelo TXT vigente: somente o dia do turno está coberto por K6.
-- Trancada por C20: somente o dia do turno está coberto, respeitada a exceção do toque administrativo posterior.
-- Entrega concorrente: permanece a janela descrita em B2.
-
-`app/ponto/janelas.py:96-104`, `app/ponto/services/veredito_celula.py:371-380`, `app/chamados/juizes.py:1126`, `app/folha/export.py:668-706`
-
-## 6. Lote, tarefa e vigia
-
-O lote chama exatamente o mesmo `_vc` para cada data, com o mesmo motivo e tratamento de recusa. Dias bem-sucedidos permanecem gravados mesmo quando outro dia falha. Depois de qualquer sucesso, a view reconcilia o intervalo inteiro entre as datas selecionadas. `app/ponto/views.py:3564-3580`
-
-### FILA F2. A recusa individual dentro do lote ainda pode receber escritas posteriores
-
-Contraexemplo: sábado resolvido e domingo ímpar recusado. O pós-vínculo percorre ambos os dias, pode julgar novamente a célula recusada e regravar seus furos. Portanto, a garantia de estado intacto demonstrada pelo teste avulso precisa de um caso de lote. `app/ponto/views.py:3573-3580`, `app/colaboradores/services/pos_vinculo.py:67-90`, `app/ponto/tests/test_folga_trabalhada_resolve.py:153`
-
-### FILA F3. Oferta e capacidade de executar Trabalhou são perguntas diferentes
-
-Dia ímpar com pergunta aberta ainda recebe oferta. O mesmo ocorre por `aberto`, `irregular` ou `sem_certidao`. O serviço recusa Trabalhou. A tarefa, quando chega ao ramo sem outra rota elegível, publica `resolver_dia/admin/porta_acao`; o vigia conta essa rota como alcançável. `app/colaboradores/services/calendario.py:93-108`, `app/ponto/services/veredito_celula.py:363-364`, `app/chamados/services/tarefa_do_dia.py:758-771`, `:853-862`, `app/chamados/services/vigia_fio.py:406`, `:644-655`
-
-O contador continua descrevendo a existência de uma porta. A possibilidade de resolver legitimamente esse dia por Faltou ou Justificado depende do caso. Falsidade efetiva do vigia no universo de produção [nao verificado].
-
-## 7. Repetição, concorrência e relógio
-
-Dois administradores que disputem o mesmo colaborador serializam a aquisição da trava. O segundo relê as batidas. O `flip_tipo` também relê a linha travada. `app/chamados/models.py:3304`, `app/ponto/services/veredito_celula.py:415-432`, `app/ponto/services/flip_batida.py:28-31`
-
-Batida chegada entre tela e clique integra o novo histórico. Se tornar a contagem ímpar, haverá recusa. Se duas novas batidas mantiverem a paridade, o serviço poderá corrigi-las junto das anteriores. `app/ponto/services/veredito_celula.py:358-365`
-
-### FILA F4. Idempotência limitada e nova batida durante o ato
-
-Repetir o clique com as batidas em ordem evita nova trilha de inversão e, normalmente, nova decisão. Ainda executa `recompute_turnos`, que apaga e recria materializações, e a view executa pós-vínculo com trilha própria. `app/ponto/services/veredito_celula.py:391-396`, `:461-462`, `:593`, `app/ponto/nucleo.py:61-69`, `app/colaboradores/services/pos_vinculo.py:93-98`
-
-Contraexemplo de concorrência a cobrir: o aplicativo planta uma nova batida depois da seleção das PKs. A criação começa antes dos sinais que reconciliam o estado; a conferência final verifica somente as PKs iniciais. O interleaving completo com o banco [nao verificado]. `app/api/views.py:659`, `app/ponto/registro_batida.py:225-233`, `app/ponto/services/veredito_celula.py:393-396`
-
-O ato captura `agora` depois da trava, mas o helper consulta o histórico sem teto temporal. O flip usa `timezone.localdate()` como fallback do recálculo, e o cartório pode ler novo instante em cada sinal. Contraexemplo a testar: execução atravessando meia-noite com batida sem turno materializado. `app/ponto/services/veredito_celula.py:419`, `:358-360`, `app/ponto/services/flip_batida.py:64`, `app/ponto/services/cartorio.py:2415`
-
-## 8. Dinheiro
-
-O tipo gravado pode modificar pares, intervalos e atribuição ao dia. O papel da ata e `is_intervalo` também influenciam o pareador. Assim, E,S,E,S gravado, isoladamente, é insuficiente para certificar as horas resultantes. `app/ponto/turnos.py:1177-1189`, `:1333-1426`
-
-O motor consome o pareador, produz `periodos_ft`; o fechamento particiona esses períodos e soma os minutos da rubrica de folga trabalhada. A lavratura diária escreve `DiaPago`, e a exportação lê a rubrica mensal `horas_folga_trabalhada`. Feriado possui classificação financeira própria. `app/ponto/motor_calculo_v2.py:551`, `:2776`, `app/ponto/calculador/regras.py:375`, `app/ponto/services/fechamento.py:1227-1245`, `:1462-1465`, `app/ponto/services/dia_pago.py:254`, `app/folha/export.py:460`
-
-Horas antes/depois dos 18 dias mencionados no brief [nao verificado].
-
-## 9. RED e mutantes
-
-O placar fornecido registra controle verde, RED vermelho e sete mutantes mortos. `x_4_placar.txt:1-9` [nao verificado]
-
-| Mutante | Aval do motivo |
-|---|---|
-| M1 | Compatível. Falha o teste de ímpar e ausência de escrita. `app/ponto/tests/test_folga_trabalhada_resolve.py:153` |
-| M2 | Compatível. Morrem os casos manual e aprovado a inverter. `app/ponto/tests/test_folga_trabalhada_resolve.py:178`, `:190` |
-| M3 | Compatível. Morrem os três testes com zero inversões. `app/ponto/tests/test_folga_trabalhada_resolve.py:209`, `:219`, `:230` |
-| M4 | Compatível. O mesmo rollback protege a segunda recusa e o deslocamento. `app/ponto/tests/test_folga_trabalhada_resolve.py:263`, `:281` |
-| M5 | Compatível. Retratada entra indevidamente no universo. `app/ponto/tests/test_folga_trabalhada_resolve.py:165` |
-| M6 | Compatível. A asserção adicional protege a folga em ordem mesmo com último recurso. `app/ponto/tests/test_folga_trabalhada_resolve.py:345`, `:432` |
-| M7 | Compatível. A retirada da função real invalida a importação do calendário usado pelos dublês. `app/chamados/tests/e3_lu3_apoio.py:118-120`, `app/colaboradores/services/calendario.py:301`, `app/ponto/tests/test_resolver_f1a_grade.py:221` |
-
-### FILA F5. Lacunas dos selos
-
-O RED mistura 20 falhas com 32 erros. Os nomes são compatíveis com as regressões esperadas, porém os tracebacks e as asserções específicas que falharam [nao verificado].
-
-O teste de controle de trabalho também executa folga no final. Sua morte no RED, sozinha, não demonstra alteração do comportamento do trabalho. `app/ponto/tests/test_folga_trabalhada_resolve.py:322-333`
-
-Contraexemplos sem selo específico: B1–B5, lote misto, duas execuções concorrentes, diferença de universo e valor financeiro antes/depois. O teste de deslocamento simula a saída de uma PK original, deixando descoberta a entrada de PK adicional. `app/ponto/tests/test_folga_trabalhada_resolve.py:281-303`
-
-## 10. Classes históricas de reprovação
-
-| Classe | Veredito |
-|---|---|
-| Segundo juiz | A alternância tem uma função única. A natureza do dia diverge entre status/faixa e grade. B4 e B5. `app/ponto/services/flip_batida.py:10`, `app/colaboradores/services/calendario.py:788`, `app/ponto/services/veredito_celula.py:451` |
-| Segundo escritor | A obra utiliza `flip_tipo` e a porta existente. `app/ponto/services/veredito_celula.py:384`, `app/ponto/services/flip_batid
-
-[truncado em 20000 de 21704 caracteres]
-
-## 19/12 22:02 · sessao a6f7e91cc29b · O38 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suite e opus verificar | onde: app/chamados/tests/test_validar_diz_o_desfecho.py:106
-
-**O38 construída sobre a base `b8d22a31f4190746c61f72e1fbb99929784234e5`.**
-
-- [Diff completo da cura](/tmp/tmp.6eBRZWTXbL/O38.diff)
-- [r.md com D1–D9, testes alterados e seis mutantes](/tmp/tmp.6eBRZWTXbL/r.md) [nao verificado]
-- [Testes pelas portas reais](/home/ronald/wt-codex-o38-214433/app/chamados/tests/test_validar_diz_o_desfecho.py:106) [nao verificado]
-
-`python3 -m py_compile` passou nos 13 arquivos Python alterados. `git diff --check` passou. Os seis mutantes passaram na conferência de aplicabilidade com `git apply --check --recount --unidiff-zero`. [nao verificado]
-
-**RED, suite e morte dos mutantes [nao verificado]**, conforme o rito solicitado. Certificação pendente pelo Code e pelo opus. [nao verificado]
-
-A compatibilidade da materialização foi preservada por um retorno de valor booleano equivalente a 0/1, com o mapa de desfechos por PK em atributo próprio. [materializacao.py:2128](/home/ronald/wt-codex-o38-214433/app/chamados/services/materializacao.py:2128)
-
-## 19/12 22:01 · sessao 87ed81d77d17 · - · - · origem=Ronald (tmux)
-
-**B1 exige releitura sob a trava da linha de Colaborador.** O desligamento imediato e o agendado já tomam essa trava, relêem o cadastro e efetivam situação/data/encerramento do vínculo sob ela. `app/colaboradores/services/desligamento.py:154-184,224-232`.
-
-- Regenerador: na entrada do `atomic`, antes da leitura das células e da decisão pós-demissão, assegurar entrega da empresa quando necessária, tomar a trava C, reler a instância completa e limpar o cache de cobranças. `app/ponto/portas/celula.py:269-292,353-377`.
-- Gerador: tomar em lote a trava dos donos candidatos a escrita, por PK crescente, antes do laço. Reler colaboradores e coberturas sob a trava e usar essas instâncias. O conjunto deve incluir nascimentos e enriquecimentos de DNA. Filtrar apenas quem já apresenta data de demissão deixa passar B1. `app/ponto/portas/celula.py:1429-1430,1450-1502`.
-- A autoridade é `PerguntaDisputa.trava_na_ordem(...)`, seguida de `donos_relidos_sob_a_trava(cids, onde)`, que entrega mapa por `in_bulk`. `empresa_relida_na_instancia` atualiza somente empresa e situação, portanto deixa D velha. `app/chamados/models.py:3239-3249,3277-3306`, `app/chamados/services/trava_do_colaborador.py:103-123,135-159`.
-
-**Ordem canônica** — entrega da Empresa → Colaborador → Disputa → Chamado → Pergunta → célula. Cada classe por PK crescente, com a célula em ordem colaborador/data nos atos compostos. `app/folha/export.py:599-618,650-665`, `app/chamados/models.py:3241-3249,3277-3342`, `app/ponto/portas/celula.py:741-752,1173-1197`.
-
-Chamadores relevantes:
-
-- Resolver dia chama o gerador já segurando C. `app/ponto/services/veredito_celula.py:365-371,514-522`.
-- Cron reúne as duas portas sob um único atomic externo, começando pelos regeneradores de hoje. O conjunto de travas precisa ser preparado antes de ambos os escritores. `app/ponto/management/commands/gerar_celulas.py:303-325,345-353`.
-- Desligamento chama suplemento futuro sob C/D/Ch/P. `app/colaboradores/services/desligamento.py:176-184,227-232`, `app/colaboradores/services/vinculo.py:687-692`.
-- Passivo validado chama regeneração exportada sob C/D/Ch/P. A entrega deve ser preparada na borda se necessária. `app/chamados/services/passivo_validado.py:431-449,521-551`, `app/chamados/services/materializacao.py:2347-2356`, `app/ponto/portas/regen_exportada.py:271-279`.
-- Plano de folgas já prepara entrega, C e vínculo. `app/escala/views_plano_folgas.py:115-124,153-175,211-246`.
-- Suplemento futuro, sincronização de calendário, reversão de vínculo e desfazer ajuste podem chegar com célula ou EC previamente travadas. Introduzir aquisição de C dentro da regeneração amplia a inversão já registrada pela MAPA-TRAVAS. A cura exige antecipar C nos chamadores atingidos. `app/ponto/services/cadastro_futuro.py:30-33,52-66`, `app/escala/folgas.py:667-689`, `app/colaboradores/services/vinculo.py:1053-1071,1168-1177`, `app/docs/BACKLOG.md:2215`, `app/docs/PROMPTS.md:2801`.
-
-Travar C por pessoa ou por lotes menores dentro do mesmo atomic mantém as linhas presas até o commit e pode inverter a ordem. Preferível adquirir de uma vez, em ordem crescente, o conjunto de candidatos à escrita, considerando também os regeneradores do cron. Preparar entrega antes de C quando houver lavra. `app/chamados/models.py:3277-3282`, `app/chamados/services/trava_do_colaborador.py:32-41`, `app/ponto/management/commands/gerar_celulas.py:345-353`.
-
-O modo existente é `NO KEY UPDATE`, compatível com o KEY SHARE da FK. A inserção da batida permanece pela porta de chão, mas os receivers síncronos, a lavra e a anotação da foto podem aguardar C ou a entrega. O custo potencial é o restante do atomic externo. Duração efetiva e impacto na latência [nao verificado]. `app/chamados/models.py:3304`, `app/colaboradores/services/feriado_do_posto.py:321-326`, `app/ponto/models.py:27`, `app/ponto/registro_batida.py:222-230,346-380,453-464`, `app/ponto/signals.py:97-114,167-171,246-273`, `app/ponto/services/cartorio.py:1055-1093`, `CLAUDE.md:120-121`, `app/docs/LEIS.md:78`.
-
-_5294 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5297 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
