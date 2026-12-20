@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **19/12/2026 21:12** · publicado em **19/12/2026 21:12** (UTC-3)
+> Ultima resposta processada: **19/12/2026 21:13** · publicado em **19/12/2026 21:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 19/12 21:13 · sessao 1d3c2532c002 · - · - · origem=Ronald (tmux)
+
+**Item 2.** FuroDiario é agregado persistente de acompanhamento por colaborador/dia, com carimbo próprio. Sua finalidade operacional não elimina o fato de ser gravado. A PARADA item 2 exige aval explícito para tocar gravado de competência exportada, mesmo sem movimento financeiro. `app/escala/models.py:2040-2053`, `CLAUDE.md:189-192`.
+
+| Leitor de produção | Finalidade |
+|---|---|
+| `app/escala/services/furos_diarios.py:79-92` | Inclui colaboradores fora de operação com furos gravados no universo do cron. |
+| `app/escala/services/furos_diarios.py:122-163` | Ranking agregado. |
+| `app/escala/services/furos_diarios.py:166-243` | Ranking por colaborador. |
+| `app/escala/services/furos_diarios.py:246-314` | Consumidor indireto, classificação do universo. |
+| `app/relatorios/views.py:1704-1713` | Quem cobrar e data da última apuração. |
+| `app/relatorios/views_pend.py:23-31,75-96` | Pendências de cadastro e acompanhamento de furos no espelho. |
+| `app/colaboradores/services/pos_vinculo.py:86-102` | Placar antes/depois e trilha. |
+| `app/chamados/management/commands/auditar_invariantes_chamados.py:1410-1430,1452-1536` | Auditoria A4, excluindo competências exportadas da acusação. |
+| `app/ponto/services/deslogados.py:92-102,105-194` | Candidatos a deslogamento, retrato e pautas de supervisão. `app/ponto/management/commands/lavrar_deslogados.py:66-82`, `app/ponto/services/pautas_dos_deslogados.py:56-85`. |
+
+O relatório de espelho é uma lista de cobrança. A coluna FOLHA recebe diretamente os resultados de `classificar_export`. O espelho material lê a célula, o fechamento alimenta o motor com as atas e batidas, e o TXT usa rubricas do fechamento e retenções da célula. O holerite é documento publicado. `app/relatorios/pendencias.py:169-191`, `app/relatorios/views.py:1714-1738`, `app/ponto/services/espelho.py:529-553`, `app/ponto/services/fechamento.py:961-990`, `app/folha/views.py:198-210`, `app/folha/export.py:824-855,1096-1101,1493-1499`, `app/holerite/models.py:103-125`.
+
+O BACKLOG afirma que FuroDiario alimenta supra_juiz e mapa_divergencia. O código corrente mostra ambos consultando outras fontes. `app/docs/BACKLOG.md:933`, `app/ponto/management/commands/supra_juiz.py:119-126,149-157`, `app/ponto/management/commands/mapa_divergencia.py:55-74,88-114`.
+
+Nenhum caminho financeiro direto identificado. Efeito em produção ou decorrente de ação humana motivada pela cobrança [nao verificado].
+
+## 19/12 21:13 · sessao eee2e4257cb7 · - · - · origem=Ronald (tmux)
+
+**4. Cura, caso autorizada pela lei**
+
+A autoridade adequada é `competencia_entregue` (K6). Ela verifica TXT vigente e não invalidado. K9 acrescenta holerite publicado do próprio colaborador, fronteira distinta estabelecida para a célula. `app/folha/export.py:668-740`, `app/docs/CORTES.md:481-482`.
+
+- Se a regra proteger exclusivamente a janela anterior do cron, acrescentar K6 ao veto existente em `app/escala/services/furos_diarios.py:72-77`, preservando o juiz da tranca. Pós-vínculo continua reapurando o trecho até hoje, inclusive competências entregues. `app/colaboradores/services/pos_vinculo.py:62-63,86-95`.
+- Se a regra proteger toda escrita de FuroDiario em entregue, o sítio comum é `gravar_furos`. Recortar tanto as linhas graváveis quanto as faixas de exclusão pela competência do dia, consultando K6 uma vez por tripla. Filtrar somente as linhas causaria exclusões indevidas. Ambos os chamadores passam pela porta. `app/ponto/portas/celula.py:1877-1905`, `app/ponto/janelas.py:72-84`, `app/core/portas.py:108-114`.
+- Pós-vínculo recebe o trecho completo, mesmo com dias recusados pela regeneração. `app/colaboradores/services/vinculo.py:350-374`. Também recebe o intervalo integral de um lote de resolução parcialmente bem-sucedido. `app/ponto/views.py:3564-3576`.
+- Uma eventual garantia concorrente de imutabilidade precisa observar a serialização existente da entrega e a ordem Empresa antes do colaborador. `app/folha/export.py:599-618`, `app/folha/views.py:155-158`.
+
+**5. RED e mutantes propostos**
+
+Fixar 22/08, corte 21, competência anterior 21/07–20/08. Semear uma linha que seria atualizada, uma que seria apagada e uma data cujo furo seria criado. Comparar PKs, valores, `avaliada_em` e ausência de linhas novas na competência protegida. `app/ponto/janelas.py:22-45`, `app/ponto/portas/celula.py:1890-1905`.
+
+| Caso | Resultado esperado se a proteção for autorizada | Mutante morto |
+|---|---|---|
+| Entregue sem tranca | Preserva os três casos | Remover K6 ou exigir entrega E tranca |
+| Trancada sem TXT | Cron preserva | Substituir tranca por K6 |
+| Aberta | Cria, atualiza, apaga | Vetar incondicionalmente |
+| Revogada sem substituta e sem tranca | Cria, atualiza, apaga | Usar existência de ED |
+| Holerite publicado sem TXT/tranca | Apura | K9 com colaborador | [nao verificado]
+| Anterior protegida, corrente aberta | Corrente continua apurada | Vetar ambas as janelas |
+
+Autoridades para os estados: `app/folha/export.py:668-740`, `app/ponto/services/fechamento.py:1844-1851`. Precedentes reais de fixtures judicializadas em `app/folha/tests/test_k6_competencia_entregue.py:43-83`, `app/folha/tests/test_k6_fechada_para_celula.py:62-96`. O teste da transição da janela cron já existe, com universo vazio e sem verificar escrita ou entrega, em `app/escala/tests/test_apurar_janela_anterior.py:12-26`. A porta já tem prova de gravação e exclusão em `app/ponto/tests/test_porta_celula.py:169-179`. Se a guarda for comum, repetir o cenário misto pelo pós-vínculo e pela porta. Execução dessas provas propostas [nao verificado].
+
+Minha leitura favorece **pousa com item na fila**, condicionada à confirmação do censo de leitores pelo outro explorer. DINHEIRO 2 identifica explicitamente o gravado como `FechamentoMensal` da competência guardada. O cron de acompanhamento possui política anterior de tranca, com comportamento expressamente testado. Instituir proteção de FuroDiario por entrega modifica essa política preexistente e, na versão comum, modifica também pós-vínculo. `.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`, `app/escala/tests/test_apurar_janela_anterior.py:12-26`, `app/colaboradores/services/pos_vinculo.py:86-95`.
+
+## 19/12 21:13 · sessao 44d813921ec0 · - · - · origem=Ronald (tmux)
+
+**PARADA 2:** `FuroDiario` é agregado persistido de acompanhamento da frota (`app/escala/models.py:2040-2053`). O sentido específico de GRAVADO em DINHEIRO 2 é `FechamentoMensal` de competência abrangida pela `GUARDA_COMPETENCIA` (`.claude/skills/dinheiro-e-exportacao/SKILL.md:30-39`, `app/docs/LEIS.md:160-161`).
+
+**Lacuna sobre o comportamento específico do cron.** Candidatas conferidas:
+
+- L-092 e L-052, `app/docs/LEIS.md:127,95`, parcialmente revogadas pela L-113, `:160-161`. Regulam dinheiro e regeneração de células.
+- L-121, `app/docs/LEIS.md:144` e `app/docs/CORTES.md:494`, determina reconstrução de projeções no pouso de cura de juiz e remete exportadas à L-092/L-113.
+- L-124, `app/docs/LEIS.md:147`, determina horizonte de regra do cartório.
+- L-050/L-051, `app/docs/LEIS.md:93-94`, disciplinam perguntas e passivo.
+- `app/docs/CORTES.md:481-482` define os juízes K6 e K9. K6 significa TXT vigente, K9 inclui holerite publicado e responde à guarda de geração de células.
+- `app/docs/CORTES.md:627,637,653` disciplina materialização e destino de perguntas específicas.
+- `app/docs/BACKLOG.md:1595,1707` registra que gerar TXT não tranca, pela lei da fotografia. `:1737` trata revogação sem substituta no K6. `:1953` deixa os demais leitores de vínculo para saldo ainda não medido.
+- `app/escala/tests/test_furos_diarios.py:26-43` documenta apuração da competência anterior enquanto a folha não fechou, mas não prepara o caso entregue sem tranca.
+
+A lei autoriza correções em exportadas fora da guarda de dinheiro (`.claude/skills/dinheiro-e-exportacao/SKILL.md:25-44`), porém não estabelece se o indicador de acompanhamento deve permanecer atualizado ou congelar na entrega.
+
+**Decisão sugerida:** pergunta de lei ao Ronald sobre essa fronteira, porque o delta muda concretamente as linhas possíveis no escritor e o PRINCÍPIO determina bloquear dúvida sobre alteração em competência exportada (`CLAUDE.md:162-170`). Duas opções são congelar o indicador na entrega ou mantê-lo atualizado até tranca, com custos distintos de divergência da ata e alteração dos indicadores.
+
+A medida anterior à decisão deve contar colaboradores/dias e criações, atualizações e remoções diferenciais em competências entregues vigentes, sem tranca, usando as autoridades reais. Quantidades de produção [nao verificado]. O rito exige números, candidatas e custo de duas opções (`CLAUDE.md:193-203,219-221,233-238`).
 
 ## 19/12 21:12 · sessao c1be64c71034 · BO-ROTULO-FILA-DO-VERIF-C6 · construtor · origem=Code
 
@@ -1686,334 +1757,4 @@ Os resultados são coerentes com os mutantes entregues. As linhas exatas das fal
 - **Regressão da volta:** o anexo registra 20.946 testes, zero vermelhos e Ruff zero. `x_5_volta.txt:1`. Execução independente [nao verificado]. [nao verificado]
 - **Hash:** conferência independente [nao verificado], pois a cópia não contém metadados Git.
 
-## 19/12 20:38 · sessao 059089e6184d · PISTA-PESO · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar SEM-TRANSBORDO-VM-V4 e seguir o rito da petrea | onde: bin/suite.sh:496-654
-
-## DIVERGÊNCIA
-
-Nenhuma. A V4 resolve as cinco divergências da V2 e a divergência da V3, preservando expressamente as rotas protegidas. (x_1, x_2, x_4; `bin/suite.sh:496-654`).
-
-## NOTAS
-
-### 1. Conferência dos fatos
-
-| Afirmação | Resultado |
-|---|---|
-| Transbordo na linha 606 | Confere quando nenhuma pista passa pela elegibilidade atual. `bin/suite.sh:594-606`. |
-| Data inválida pode contar como vaga | Confere. `bin/suite.sh:508-516`. |
-| Data inválida pode contar como fila sem medida | Confere. `bin/suite.sh:539-541`. |
-| Cinco divergências da V2 e uma da V3 | Confere. x_2 e x_4. |
-| Pouso B de estimativa por peso | Confere. `app/docs/BACKLOG.md:2919`. |
-| Cancelamento de volta superada | Regra vigente, com aplicação registrada. `app/docs/PROMPTS.md:3906`; `app/docs/BACKLOG.md:3389`. |
-
-A medida das 20:12 confirma os seguintes números. (x_3).
-
-- 413 linhas ROTA, sendo 356 PISTA e 57 VM.
-- 52 processos esperadores da trava.
-- Trava detida por PUBLICADOR-NUMA-PASSADA/volta_p5 havia 49 minutos e 11 segundos. [nao verificado]
-- Dois jobs rodando e cinco na fila no estado apresentado.
-- Quatro worktrees da PISTA-PESO.
-
-A distribuição das 57 rotas VM por causa específica, a ocupação simultânea das duas pistas, o estado da admissão por peso em produção e a correspondência do HEAD com o hash informado estão [nao verificado].
-
-### 2. Leis e cortes vivos
-
-| Norma | Conferência |
-|---|---|
-| DESENHO-SEIS, item 2 | Compatível. A V4 escolhe a espera entre as alternativas autorizadas, mantém a prioridade da vaga e a tentativa na outra pista. `app/docs/PROMPTS.md:3426,3435`. |
-| ROTA-PISTA3 | A restrição original à estimativa pertencia à troca de host. A escolha dinâmica foi autorizada posteriormente. `app/docs/PROMPTS.md:3253,3425-3426`. |
-| TRES-B | Preservada a certificação pela própria cópia e a ausência de VM na inteira de pouso. `app/docs/PROMPTS.md:3453`; x_1. |
-| CINCO | Preservado o vermelho real, inclusive Chromium, sem repetição. `app/docs/PROMPTS.md:3462`; `bin/suite.sh:799-808`. |
-| PISTA-PESO | Preservadas a admissão por peso e a certificação. O pouso B continua previsto. `app/docs/CORTES.md:801`; `app/docs/BACKLOG.md:2919`. |
-| PECA-E-PISTA | Preservadas as retenções de pre-opus e obra nova, além do cancelamento de volta superada. `app/docs/PROMPTS.md:3906`; x_1. |
-| ORDEM-VIVA | A PISTA-PESO tem precedência quando houver passo andável. `app/docs/CORTES.md:829-830`. |
-| ENTRADA-DE-OBRA | A mudança pertence à obra dona já registrada. `CLAUDE.md:233-239`; `app/docs/CORTES.md:854-855`. |
-| CONTRATO-DE-INSTRUMENTO | Os cinco campos exigidos estão presentes. O limite da espera na pista foi expressamente decidido. `app/docs/PISTA.md:174-179`; x_1. |
-| L-117 | A decisão consta literalmente do aval Ronald. `app/docs/LEIS.md:140`; x_1. |
-
-O registro do contrato no RELATO está [nao verificado]. A alteração da skill exige mão única, opus final completo e APROVA-DIFF antes do merge. (`CLAUDE.md:293-305`).
-
-### 3. Viabilidade técnica e limites
-
-`_rp_estima` distingue as causas pelo diagnóstico, mas todas chegam ao chamador com rc 1.
-
-| Causa | Código |
-|---|---|
-| Ping inválido ou indisponível | `bin/suite.sh:501-504` |
-| Estado indisponível | `bin/suite.sh:505` |
-| Linha ilegível | `bin/suite.sh:511` |
-| Fila sem medida | `bin/suite.sh:539` |
-| Data ilegível, quando convertida | `bin/suite.sh:540-541` |
-| Estimativa acima do limite | `bin/suite.sh:547` |
-
-**O objetivo cabe no escopo autorizado.** A distinção das causas, a validação antecipada das datas e a nova escolha podem ficar no roteamento, incluindo a segunda tentativa. (`bin/suite.sh:496-547,589-606,637-654`; x_1).
-
-- **`--espera` nas rotas comuns:** passa a limitar a espera pela trava da VM quando esta for utilizada. O vencimento continua devolvendo rc 75. (`bin/suite.sh:888`; `bin/trava_teste.sh:35-38`; x_1).
-- **Job aceito:** a coleta já pode esperar indefinidamente. As três tentativas e os keepalives SSH limitam aspectos do transporte. O teto efetivo do servidor está [nao verificado]. (`bin/suite.sh:688-735`).
-- **Pouso e ACORDA:** preservam o teto de elegibilidade de 1800 s, reduzido quando `--espera` for menor, e rc 71 quando nenhuma pista for elegível. (`bin/suite.sh:399-410,589-593,813-832`; x_1).
-- **Pedido sem ID:** a variável `_RP_SEM_ID` é reiniciada a cada pedido. A nova linha ROTA VM exige conservar o motivo das duas pistas. (`bin/suite.sh:641-650,664-676`; x_1).
-- **Timeouts:** continuam em 30 s para ping e estado, 20 s por consulta histórica e 60 s para o pedido. (`bin/suite.sh:429,501-505,523`).
-
-A expressão “pouso sem VM” refere-se à inteira certificável. O recorte com motivo de pouso mantém seu encaminhamento atual à VM. (`bin/suite.sh:813-825`; `bin/tests/test_suite_rota_pista.sh:354-359`).
-
-### 4. Selos e chamadores
-
-**Selos que precisam acompanhar a mudança**
-
-| Arquivo:linha | Comportamento atual fixado |
-|---|---|
-| `bin/tests/test_suite_rota_pista.sh:368-369` | Fila cheia encaminha à VM. |
-| `bin/tests/test_suite_rota_pista.sh:654-657` | Duas pistas acima do limite encaminham à VM sem pedido. |
-| `bin/tests/test_suite_pista_c16.sh:210-217,303` | Fila sem medida encaminha à VM. |
-| `bin/tests/test_suite_pista_c16.sh:224-233,304,365-366` | Estimativa de 1800,5 s encaminha à VM. |
-| `bin/tests/test_suite_pista_c16.sh:351-354` | Mutante de histórico ambíguo ligado ao caso sem medida. |
-| `bin/tests/test_suite_rota_pista.sh:591-597` | Dupla recusa com uma ida à VM. A prova precisa contemplar os dois motivos. |
-| `bin/tests/test_suite_rota_pista.sh:824-839` | Âncoras dos mutantes de elegibilidade e segunda tentativa, caso os trechos correspondentes mudem. |
-
-**Selos de comportamento a preservar**
-
-- ACORDA com duas pistas acima do limite, rc 71 e zero VM. (`bin/tests/test_suite_rota_pista.sh:692-713`).
-- Pouso com fila sem medida ou acima do limite, rc 71. (`bin/tests/test_suite_pouso_na_pista.sh:615-630,680-695`).
-- Volta com SSH indisponível encaminhada à VM. (`bin/tests/test_suite_impacto.py:1072-1093`).
-- Tradução de rc 75 remoto para rc 1. (`bin/tests/test_suite_rota_pista.sh:805`).
-
-**Chamadores**
-
-- `bin/volta_intermediaria.sh:71-78` chama a suite para volta, pre-opus e pouso, repassando `VOLTA_ESPERA`, com default 3600. O chamador distingue `VOLTA_SEM_VEZ` de vermelho e infra. (`bin/volta_intermediaria.sh:89-103`).
-- A chamada canônica e a política de rota estão documentadas em `.claude/skills/suite-e-pistas/SKILL.md:12-24`.
-- Régua e pre-push chamam diretamente a trava. (`bin/regua.sh:165`; `bin/pre-push.sh:142`).
-
-Dependência obrigatória de algum lançador operacional do transbordo por saturação está [nao verificado].
-
-Os comentários de `bin/suite.sh:33,185-188,380-384` também precisam refletir a política aprovada.
-
-### 5. PRONTO
-
-**Mensurável**, após a mudança da linha ROTA VM prevista no aval. (x_1; `bin/suite.sh:606,649`).
-
-- A causa efetiva da ida à VM precisa ser distinguível da ocupação observada. Uma recusa de pedido continua legítima mesmo em pista cheia. (x_1, SEGUNDA TENTATIVA).
-- A contagem de aceites deve usar especificamente `ROTA PISTA: host=... job=... sha=...`. (`bin/suite.sh:678`). Outras linhas ROTA registram troca e término. (`bin/suite.sh:644,793,808`).
-- A base discriminada de duas horas antes e a espera média efetiva estão [nao verificado]. A medida x_3 cobre seis horas com motivo agregado.
-- Para fechar a fatia, é necessário comprovar efeito real em produção, conforme a regra vigente de instrumento. (`.claude/skills/raias-e-pouso/SKILL.md:67-72`).
-- As medidas da obra-mãe continuam devidas. (`app/docs/CORTES.md:801`).
-
-### 6. Tabela completa de decisão
-
-Rotas comuns, conforme x_1, ESCOLHA, itens 1–6. Ilegível inclui data de job rodando que não se converte.
-
-| Pista3 ↓ / Pista 2 → | Fora | Ilegível | Vaga | Cheia medida | Cheia sem medida |
-|---|---|---|---|---|---|
-| **Fora** | VM | VM | 2 | 2 | 2 |
-| **Ilegível** | VM | VM | 2 | 2 | 2 |
-| **Vaga** | 3 | 3 | 3 | 3 | 3 |
-| **Cheia medida** | 3 | 3 | 2 | Menor estimativa | Menor ocupação |
-| **Cheia sem medida** | 3 | 3 | 2 | Menor ocupação | Menor ocupação |
-
-Ocupação é a soma de rodando + fila. Todo empate favorece pista3. Estimativas acima do limite atual participam da escolha. (x_1, ESCOLHA).
-
-**Segunda tentativa**
-
-| Primeiro pedido | Estado da outra pista | Decisão |
-|---|---|---|
-| ID válido | Qualquer | Coleta no host do aceite |
-| Sem ID | Fora | VM, com motivo da recusa e indisponibilidade |
-| Sem ID | Ilegível | VM, com motivo da recusa e ilegibilidade |
-| Sem ID | Vaga | Pedir na outra pista |
-| Sem ID | Cheia medida | Pedir na outra pista |
-| Sem ID | Cheia sem medida | Pedir na outra pista |
-
-| Resultado do segundo pedido | Decisão |
-|---|---|
-| ID válido, inclusive com rc SSH diferente de zero | Coletar na segunda pista |
-| Sem ID | VM, registrando ambas as recusas |
-| Falha de transporte após aceite | ERRO-INFRA rc 71 |
-
-Fundamento: x_1, SEGUNDA TENTATIVA e CONTRATO; `bin/suite.sh:637-678,715-748`.
-
-**As 25 combinações iniciais e os resultados da segunda tentativa têm decisão única.** A V4 também delimita expressamente a validação antecipada da data às rotas comuns, encerrando a divergência da V3. (x_1; x_4; `bin/suite.sh:508-541`).
-
-## 19/12 20:29 · sessao c2ac38aa3ed8 · PISTA-PESO · verificador · origem=Code
-
-RESUMO: vermelho | proximo: devolver a V3 ao chat para corrigir a classificacao de data ilegivel | onde: bin/suite.sh:507-515
-
-## DIVERGÊNCIA
-
-**1. Estado com data ilegível nem sempre significa pista fora hoje.**
-
-O aval afirma que estado ilegível, por linha ou data, equivale a pista fora, «como hoje». (x_1, PISTA VIVA).
-
-O código apresenta três comportamentos distintos:
-
-- Linha fora do formato esperado: pista descartada. (`bin/suite.sh:507-511`).
-- Data no formato esperado, mas inválida, com vaga imediata: a pista é considerada elegível antes da conversão da data. (`bin/suite.sh:509-515`).
-- A mesma data inválida com fila cheia: pode ser classificada como fila sem medida, pois a ausência de histórico é julgada antes da validade da data. (`bin/suite.sh:539-541`).
-
-Exemplo deduzido do código: um único job rodando desde `2026-13-19 20:10:47` resulta em vaga imediata. (`bin/suite.sh:509-515`).
-
-O objetivo é executável, mas o aval precisa declarar a validação antecipada da data como mudança nas rotas comuns. Aplicá-la também ao pouso e à ACORDA alteraria comportamento expressamente protegido. (x_1, FICA COMO ESTA e PROIBIDO). [nao verificado]
-
-## NOTAS
-
-### 1. Conferência com o vivo
-
-| Afirmação | Resultado |
-|---|---|
-| Transbordo em `bin/suite.sh:606` | Confirmado quando nenhuma pista passa pela elegibilidade atual. |
-| Cinco divergências da V2 | Confirmado. As cinco constam em x_2. |
-| 413 linhas ROTA | 356 pista + 57 VM. (x_3) |
-| 57 rotas VM por saturação ou indisponibilidade | Confirmada a mensagem agregada. A distribuição por causa está [nao verificado]. (x_3) |
-| Trava da VM | 52 processos esperadores e detentor `PUBLICADOR-NUMA-PASSADA/volta_p5` havia 49 min e 11 s. (x_3) | [nao verificado]
-| Ocupação | Dois jobs rodando e cinco na fila no estado apresentado. Ocupação simultânea das duas pistas [nao verificado]. (x_3) |
-| PISTA-PESO e pouso B | Confirmados em `app/docs/BACKLOG.md:2919`. |
-| Cancelamento de volta superada | Regra existente e aplicação registrada. (`app/docs/PROMPTS.md:3906`; `app/docs/BACKLOG.md:3389`). |
-
-A correspondência do HEAD com o hash informado está [nao verificado]. A cópia não disponibiliza metadados Git.
-
-### 2. Leis e cortes vivos
-
-| Norma | Conferência |
-|---|---|
-| ROTA-PISTA3 | A proibição de alterar a estimativa pertencia à troca de host. A ordem posterior autorizou a escolha pela vaga. (`app/docs/PROMPTS.md:3253,3425-3426`). |
-| DESENHO-SEIS, item 2 | Compatível. A V3 preserva a prioridade de vaga imediata e a tentativa na outra pista, escolhendo a espera entre as alternativas autorizadas. (`app/docs/PROMPTS.md:3426,3435`; x_1). |
-| TRES-B | Preservada a certificação pela própria cópia e a ausência de VM no pouso certificável. (`app/docs/PROMPTS.md:3453`; x_1). |
-| CINCO | Preservado o vermelho real, inclusive Chromium, sem repetição. (`app/docs/PROMPTS.md:3462`; `bin/suite.sh:790-808`). |
-| PISTA-PESO | Compatível com admissão por peso, parallel 8 da certificação e futuro pouso B. A medida original da obra continua obrigatória. (`app/docs/CORTES.md:801`; `app/docs/BACKLOG.md:2919`). |
-| PECA-E-PISTA | Continuam valendo a retenção da inteira de pre-opus até recorte e verificador verdes, a retenção de obra nova da fila livre e o cancelamento de volta superada. (`app/docs/PROMPTS.md:3906`; x_1). |
-| ORDEM-VIVA | A PISTA-PESO tem precedência quando houver passo andável. (`app/docs/CORTES.md:830`; `app/docs/BACKLOG.md:8-9`). |
-| ENTRADA-DE-OBRA | A V3 constitui fatia de obra existente, em conformidade com a regra de vincular a mudança à obra dona. (`CLAUDE.md:233-239`; `app/docs/CORTES.md:854-855`). |
-| CONTRATO-DE-INSTRUMENTO | Os cinco campos estão presentes. A ausência de teto de fila agora é decisão expressa do aval. Registro no RELATO ainda [nao verificado]. (`app/docs/PISTA.md:174-179`; x_1). |
-| L-117 | A mudança vem de decisão literal do Ronald. (`app/docs/LEIS.md:140`; x_1). |
-
-A alteração da skill exige construtor Codex, mão única, opus final completo e APROVA-DIFF antes do merge. (`CLAUDE.md:293-305`).
-
-### 3. Viabilidade e limites
-
-`_rp_estima` distingue as causas pelas mensagens, porém devolve o mesmo rc 1 ao chamador:
-
-| Causa | Código |
-|---|---|
-| Ping ou estado falha | `bin/suite.sh:501-505` |
-| Linha ilegível | `bin/suite.sh:511` |
-| Fila sem medida | `bin/suite.sh:539` |
-| Data ilegível, quando convertida | `bin/suite.sh:540-541` |
-| Estimativa acima do limite | `bin/suite.sh:547` |
-
-A mudança cabe no roteamento de `bin/suite.sh`, disponibilizando os estados separadamente e preservando a elegibilidade antiga nos caminhos protegidos. (`bin/suite.sh:496-547,589-606,637-654`; x_1).
-
-- **`--espera`** passa a limitar somente a trava nas rotas comuns que chegam à VM. O rc 75 continua sendo devolvido pelo vencimento dessa espera. (`bin/suite.sh:888`; `bin/trava_teste.sh:35-38`; x_1).
-- **Job aceito:** a coleta atual já pode esperar indefinidamente pelo job. As três tentativas de coleta e os keepalives SSH não constituem teto total de espera. (`bin/suite.sh:688-735`). O limite efetivo do servidor está [nao verificado].
-- **Pouso e ACORDA:** preservam o limite atual de 1800 s, inclusive sua redução quando `--espera` for menor, e o rc 71 sem pista elegível. (`bin/suite.sh:399-410,589-593,812-832`).
-- **Segunda recusa:** hoje `_RP_SEM_ID` é sobrescrito pelo novo pedido. A V3 exige conservar os dois motivos para publicar a linha discriminada. (`bin/suite.sh:641-650,662-676`; x_1).
-- **Timeouts:** ping e estado 30 s, consulta de recibo histórico 20 s e pedido 60 s, conservados pelo aval. (`bin/suite.sh:429,501-505,523`; x_1).
-
-### 4. Selos e chamadores
-
-**Selos que precisam mudar:**
-
-| Arquivo:linha | Comportamento fixado hoje |
-|---|---|
-| `bin/tests/test_suite_rota_pista.sh:368-369` | Fila cheia leva à VM. |
-| `bin/tests/test_suite_rota_pista.sh:654-657` | Duas pistas acima do limite levam à VM sem pedido. |
-| `bin/tests/test_suite_pista_c16.sh:211-217,303` | Fila sem medida leva à VM. |
-| `bin/tests/test_suite_pista_c16.sh:224-233,304,365-366` | Estimativa de 1800,5 s leva à VM. |
-| `bin/tests/test_suite_rota_pista.sh:591-597` | Dupla recusa e formato da mensagem VM. Preservar os dois pedidos e a única ida à trava. |
-| `bin/tests/test_suite_rota_pista.sh:824-835` | Âncoras dos mutantes ligadas à elegibilidade e à segunda tentativa. |
-
-**Selos de comportamento protegido:**
-
-- ACORDA com duas pistas cheias, rc 71 e zero VM. (`bin/tests/test_suite_rota_pista.sh:692-713`).
-- Pouso com fila sem medida ou acima do limite, rc 71. (`bin/tests/test_suite_pouso_na_pista.sh:615-630,680-695`).
-- Volta com SSH indisponível, encaminhada à VM. (`bin/tests/test_suite_impacto.py:1072-1093`).
-- Recorte com motivo de pouso permanece na VM, conforme a distinção existente entre recorte e inteira certificável. (`bin/tests/test_suite_rota_pista.sh:354-359`).
-
-**Chamadores comprovados:**
-
-- `bin/volta_intermediaria.sh:71-78` chama a suite para volta, pre-opus e pouso, repassando `VOLTA_ESPERA`, default 3600. Distingue `VOLTA_SEM_VEZ` de infra e vermelho real em `:89-99`.
-- `.claude/skills/suite-e-pistas/SKILL.md:12-24` documenta a chamada e a política atual.
-- `bin/regua.sh:165` e `bin/pre-push.sh:142` usam diretamente a trava.
-
-Dependência obrigatória de algum lançador operacional do transbordo por saturação está [nao verificado].
-
-A documentação interna de `bin/suite.sh:33,185-188,380-384` também descreve a política anterior.
-
-### 5. PRONTO
-
-**Mensurável após a mudança da linha ROTA VM**, desde que a causa efetiva da ida à VM seja identificável separadamente da ocupação observada em cada pista. (x_1; `bin/suite.sh:606,649`).
-
-- Esperado zero encaminhamentos à VM por saturação com pista viva. Recusas e incompatibilidades continuam sendo causas legítimas. (x_1).
-- A contagem de aceites deve usar `ROTA PISTA: host=... job=... sha=...`. Existem outras mensagens ROTA PISTA relativas à troca de host, coleta e término. (`bin/suite.sh:644,678,737,793,808`).
-- A base comparável de duas horas, discriminada por causa, e a espera média efetiva das pistas estão [nao verificado]. A medida x_3 apresenta seis horas e uma mensagem agregada.
-- Continuam exigidas as medidas da obra-mãe de suites por hora, tempo médio, tempo do estado e carga por pista. (`app/docs/CORTES.md:801`).
-
-### 6. Tabela completa da escolha
-
-Para as rotas comuns, segundo a ESCOLHA de x_1:
-
-| Pista3 ↓ / Pista 2 → | Fora | Ilegível | Vaga | Cheia medida | Cheia sem medida |
-|---|---|---|---|---|---|
-| **Fora** | VM | VM | 2 | 2 | 2 |
-| **Ilegível** | VM | VM | 2 | 2 | 2 |
-| **Vaga** | 3 | 3 | 3 | 3 | 3 |
-| **Cheia medida** | 3 | 3 | 2 | Menor estimativa | Menor ocupação |
-| **Cheia sem medida** | 3 | 3 | 2 | Menor ocupação | Menor ocupação |
-
-Menor ocupação significa menor soma de rodando + fila. Todo empate favorece pista3. Estimativas acima do limite atual participam normalmente da escolha. (x_1, itens 1–6).
-
-As 25 combinações têm decisão única pela redação da V3, ressalvada a divergência sobre o comportamento atual da data ilegível.
-
-**Segunda tentativa:**
-
-| Resultado do primeiro pedido | Estado da outra pista | Decisão |
-|---|---|---|
-| ID válido | Qualquer | Coletar na pista do aceite. |
-| Sem ID | Fora | VM com motivo da recusa e indisponibilidade. |
-| Sem ID | Ilegível | VM com motivo da recusa e ilegibilidade. |
-| Sem ID | Vaga | Pedir na outra. |
-| Sem ID | Cheia medida | Pedir na outra, qualquer estimativa. |
-| Sem ID | Cheia sem medida | Pedir na outra. |
-
-| Resultado do segundo pedido | Decisão |
-|---|---|
-| ID válido | Coletar na segunda pista. |
-| Sem ID | VM com os dois motivos de recusa. |
-| Falha de transporte após aceite | ERRO-INFRA rc 71. |
-
-Fundamento: x_1, SEGUNDA TENTATIVA e CONTRATO; `bin/suite.sh:637-678,688-735,748-750`.
-
-**Parecer final:** as cinco lacunas de escolha e contrato apontadas na V2 foram respondidas. Resta corrigir a afirmação factual sobre a data ilegível e delimitar sua mudança às rotas comuns. (x_2, divergências 1–5; x_1; `bin/suite.sh:507-541`).
-
-## 19/12 20:24 · sessao b03ad7e0b5fb · HAIKU-OPERADOR · verificador · origem=Code
-
-RESUMO: verde | proximo: registrar o aval V2 | onde: app/docs/BACKLOG.md:2917
-
-## DIVERGÊNCIA (0)
-
-A divergência apontada no anexo x_3 foi corrigida pelo V2. O comportamento descrito agora corresponde ao código. `app/ponto/views.py:1585-1614`.
-
-## NOTAS
-
-- **HAIKU-OPERADOR:** obra, linha 2917, aval de 18/12, raia PRODUTO, estado REGISTRADA, NAO CONSTRUIR e espera pelo 20/20 conferem. `app/docs/BACKLOG.md:2917`, `app/docs/CORTES.md:355`, `app/docs/PROMPTS.md:4019`.
-- **Insumo:** caminho, data de 19/12, 24 OPs, 9 casos, 30 perguntas e plano de homologação reservada conferem. Anexo x_2, trecho «contagem da sessao». Autoria e conteúdo integral [nao verificado].
-- **MSG-0:** no ar em 19/12 às 14:12, commit `e3b107e69`, 21 arquivos e deploy às 14:12:41 conferem. `app/docs/BACKLOG.md:2708`, `app/docs/RELATO.md:1649`, anexo x_2. A confirmação no aplicativo [nao verificado].
-- **Ícone Justificar:** aponta para `abrir_justificativa` nos dois templates do dashboard do colaborador. A V2 é a tela padrão. `app/templates/core/dashboard_colaborador.html:97-107`, `app/templates/core/dashboard_colaborador_v2.html:82-85`, `app/core/views.py:269-270`.
-- **Comportamento:** cobrança viva ou justificativa pendente permite acessar a página de justificativa. Na ausência de ambas, redireciona para Abrir chamado. As opções incluem entradas de turnos abertos das últimas 48 horas e dias com cobrança viva, eliminando a duplicação de dias já representados pela entrada. Quando ambas as listas estão vazias, a página exibe um aviso e o link Abrir chamado. `app/ponto/views.py:1585-1614`, `app/templates/ponto/justificativa_form.html:17-36`.
-- **Avisos/Chamados:** layout das fases MSG-2 (web-view) e MSG-3 (Android/iOS), registrado e ainda por construir. A MSG-1 fornece a porta única do servidor. `app/docs/BACKLOG.md:2708-2709`, `app/docs/CORTES.md:811-816`, `app/docs/PROMPTS.md:4046`.
-- **Referência do RELATO:** o pouso consta na linha 1658 do vivo raspado e na linha 1649 da cópia. O fato registrado coincide. Anexo x_2, `app/docs/RELATO.md:1649`.
-
-## Leis e cortes
-
-Nenhuma incompatibilidade identificada no escopo do registro. O V2 preserva o aval original da HAIKU-OPERADOR, a espera pelo 20/20 e o corte Avisos/Chamados. `app/docs/CORTES.md:797`, `app/docs/CORTES.md:811-816`, `app/docs/LEIS.md:140`.
-
-## PRONTO × PROIBIDO
-
-**Cumprível.**
-
-- Acrescentar somente ponteiro e data à linha existente. `app/docs/BACKLOG.md:2917`, anexo x_1.
-- Criar o `PROXIMO.md` informativo, ausente na listagem do anexo x_2. A linha proposta não arma execução automática. `bin/acorda.py:44-58`.
-- Registrar o aval no PROMPTS e o despacho no RELATO. `CLAUDE.md:271-275`.
-- Manter o ZIP em `logs/`, ignorado pelo Git, e incorporar os registros documentais no próximo marco, conforme L-106. `.gitignore:53`, `app/docs/LEIS.md:134`.
-
-A conferência independente do hash por Git [nao verificado], pois a cópia não contém metadados Git.
-
-_5259 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5262 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
