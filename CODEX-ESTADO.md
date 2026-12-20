@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 00:13** · publicado em **20/12/2026 00:13** (UTC-3)
+> Ultima resposta processada: **20/12/2026 00:22** · publicado em **20/12/2026 00:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 00:22 · sessao a56f0789a1fd · DESLIGADO-PORTA-DO-CHAMADO · sonda · origem=Code
+
+RESUMO: verde | fila 0 | proximo: repetir a sonda de leitura | onde: app/chamados/services/trilha_reabertura.py:54
+
+1. **Medida válida.** `vivos_nascidos_depois = 0`, com controle de 409 chamados. Dado raspado fornecido, execução independente [nao verificado].
+
+2. Zero nascimento vivo posterior ao deploy no recorte medido. As portas `abrir` e `criar` recusam desligados sob trava (`app/chamados/models.py:1003`, `app/chamados/models.py:1165`). Para eventual ocorrência, cruzar `criado_em` com `efetivado_em` e consultar o evento `nascimento_chamado`, que registra a porta (`app/colaboradores/services/desligamento.py:265`, `app/chamados/models.py:1319`).
+
+3. Se qualquer status fosse maior que zero com vivos igual a zero, os chamados encontrados estariam em estados terminais. `registrado` também integra `VIVOS`. Nesta medição, ambos os contadores são zero (`app/chamados/catalogo/motor.py:24-32`).
+
+4. **Zero colaboradores com demissão vencida sem desligamento.** Quem estiver nessa condição escapa do juiz `esta_desligado`, que consulta exclusivamente a situação gravada (`app/colaboradores/services/desligamento.py:39-46`). O predicado literal da sonda está [nao verificado].
 
 ## 20/12 00:13 · sessao e0b660be459c · O50-CELULA-APOS-DESLIGAMENTO · construtor · origem=Code
 
@@ -2773,18 +2785,4 @@ A PETREA pousou em 18/12, conforme o registro versionado. A linha do saldo perma
 
 Execução dos testes, estado instalado do hook e frequência dos defeitos em produção [nao verificado]. [nao verificado]
 
-## 19/12 23:13 · sessao 5646f20927e0 · - · - · origem=Ronald (tmux)
-
-- O `SELECT … FOR NO KEY UPDATE` é necessário quando o colaborador ainda não está travado. O cartório pode retornar sem célula antes de adquirir a trava, e a reconciliação deve adquirir essa trava antes de E2. `app/ponto/services/cartorio.py:2427-2429`, `app/ponto/services/cartorio.py:1090-1093`, `app/chamados/reconciliador.py:1953-1961`, `app/chamados/models.py:3301-3306`.
-
-- **Economia de dois comandos.** Manter o novo `atomic` externo e parametrizar o `atomic` de E2 com `savepoint=True` por padrão. O wrapper passa `False` exclusivamente na chamada direta a E2, pois exceção que escapa de E2 também escapa do wrapper. Preserva o isolamento do receiver e o savepoint das chamadas avulsas de E2. Os dois testes da corrida cobrem a manutenção da trava em transação própria e preexistente. Equivalência completa após a alteração [nao verificado]. `app/chamados/reconciliador.py:726-730`, `app/chamados/reconciliador.py:1929`, `app/chamados/reconciliador.py:1959-1970`, `app/ponto/signals.py:252-257`, `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:435-456`.
-
-- **Economia de uma trava duplicada**, quando E2 tem candidatas, acrescentando a condição `_cid not in colaboradores_travados()` antes da trava de E2. A exigência runtime permanece. A trava de topo já foi adquirida ou registrada anteriormente. `app/chamados/reconciliador.py:729-736`, `app/chamados/reconciliador.py:1957-1959`, `app/chamados/services/trava_do_colaborador.py:55-62`.
-
-- **Economia de um prefetch.** Remover `.prefetch_related('decisoes')` do seletor novo e usar `prefetch_related_objects(candidatas, 'decisoes')` após a seleção de candidatas e antes do juiz. As guardas anteriores só leem contexto, PKs e histórico. Na fixture de três perguntas, o contexto vazio elimina toda evidência. O primeiro teste da corrida protege o desfecho do ramo candidato. `app/chamados/reconciliador.py:1867-1909`, `app/chamados/models.py:5024-5038`, `app/chamados/models.py:5150-5163`, `app/ponto/tests/test_selo_chokepoint_escrita.py:368-376`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:492-497`.
-
-- **Economia de um SELECT principal.** Unir os seletores da nova retratação e do reata numa consulta após E2, conservando os dois predicados. O seletor antigo exige destino nulo, enquanto o novo também alcança perguntas com destino. Passar os subconjuntos aos consumidores existentes. Reutilizar a leitura do reata quando a etapa nova retorna antes de qualquer candidata à escrita. Quando entra no ato, executar novamente o seletor antigo para preservar o frescor após carimbos, vetos, fechamento e cascatas. Os testes da corrida cobrem a espera e a retratação sem célula, mas não toda a equivalência da fusão [nao verificado]. `app/chamados/reconciliador.py:1867-1905`, `app/chamados/reconciliador.py:1912-1925`, `app/chamados/reconciliador.py:2057-2087`, `app/chamados/models.py:3974-3984`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:455-519`.
-
-- O C8 exige justificar por escrito o motivo legítimo do aumento, junto ao número do teto. Em dúvida, retirar a consulta. Após as reduções, a trava nova de quem chega sem C travado pode permanecer com justificativa de serialização antes da primeira leitura de perguntas, inclusive sem célula. Medida exata após o diff candidato [nao verificado]. `PLANO_PISCADA.md:8-15`, `app/ponto/tests/test_selo_chokepoint_escrita.py:54-57`, `app/ponto/tests/test_selo_chokepoint_escrita.py:343-354`, `app/chamados/reconciliador.py:1953-1961`.
-
-_5319 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5320 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
