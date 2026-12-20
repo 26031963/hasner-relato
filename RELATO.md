@@ -1317,6 +1317,12 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 11:15 colhido ABSOLVIDA-PELA-FOLGA rastro_8/r.rc (11:14 rc=0): 7 de 7 casos lidos
 - 11:15 DESPACHO ABSOLVIDA-PELA-FOLGA: leitura_9 -> Codex, qual produtor entrega o dia errado e contrato da fatia
 - 11:18 colhido VINCULO-DE-HOJE-FORA-DO-CENSO recorte_pr5/r.rc (11:18 rc=0): controle verde, RED e mutantes no esperado; volta e verificador seguem em cadeia
+- 11:22 aval RETOMA-VAGA e retomada pelo HANDOFF, repetidos: ja recebidos 10:35, em execucao
+- 11:22 DESPACHO BO-ROTULO-FILA-DO-VERIF-RF2: construtor_i7 -> Codex construtor, sobre a juncao em copia da i6 com a rq5 da REABRIR; so o pouso espera a REABRIR
+- 11:22 PUXADA BO-ROTULO-FILA-DO-VERIF-RF2 -> vaga 1
+- 11:23 colhido ABSOLVIDA-PELA-FOLGA leitura_9/r.rc (11:22 rc=0): o dia declarado pela celula ou pelo chamado passa sem conferir com a entrada identificada (disputa_emissao.py:1317 e 1394, fabrica_da_celula.py:174); a jan3 nao cura isso; produtor individual de cada caso [nao verificado]; contrato da fatia na secao 5 do r.md, com R1-R6 e 4 mutantes
+- 11:23 ABSOLVIDA-PELA-FOLGA, CORRIGE a conta das 07:49 (mesma saida da sonda_run2, recontada): das 71 fechadas, 63 perguntas/49 colabs tem celula de folga no dia gravado, sem marco nominal a cobrar = dia errado; as outras 8 sao dia de trabalho e podem ser cobranca legitima (73151 e legitima). Das 63, pela competencia do dia gravado: 40 em aberta (8 em 08, 13 em 10, 17 em 11, 2 em 12) e 23 em entregue (5 em 08, 18 em 09 = lista do !). Nascimento em dezembro: 1 (70089, 12/12); depois da f21: nenhuma certa, com so um dia de observacao e 10 das 63 sem data de nascimento
+- 11:27 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_pr5/r.rc (11:27 rc=0): 20995 testes, zero vermelho, ruff 0, sha 195673c08; selos de host dispensados pelo diff; nenhum arquivo em comum com a cj4
 - 08:42 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: verif_pr4 -> Codex, encadeado no recorte e na volta
 - 08:42 PUXADA PIRAMIDE-DOS-JUIZES -> vaga 2 (p3c, sem arquivo em comum com a p3d)
 - 08:39 a main em 7ae42142b vence a base da ja11 (ABONO) e da cj1 (SELOS-LENTOS): as duas juncoes se refazem antes do pouso; CORRIGIDO 08:43: o B3 da ABONO ja estava solto desde 08:27 (REARMA por ronald), a obra esta andavel
