@@ -1,3 +1,8 @@
+PAREI: censo-O50-CELULA-APOS-DESLIGAMENTO | espera Codex
+
+PAREI: ! CLEAR | RESPONDIDA por Ronald (22:46, segue) -- (19/12 22:45) PRONTO PARA CLEAR; marco: c4 da O50 colhida e commitada na copia, censo c5 colhido, voltas a10 e rf2 verdes, recorte or2 no esperado, volta_lt1 vermelha por relogio solto e construtor_lt2 no Codex; proximo: colher a conferencia do aval O50-DIA-POS-DEMISSAO-1912-2245 (logs/avais/O50-DIA-POS-DEMISSAO-1912-2245/r.rc) e so com o verde registrar a regra; depois decisao_c5 e dirigida_c4 para o construtor_c5, e construtor_lt2; todos os atos estao destacados com rc em arquivo
+PAREI: censo-VINCULO-DE-HOJE-FORA-DO-CENSO | RESPONDIDA por censo fechado (22:44) -- brief da lt2 corrigido e aceito pelo portao
+
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (22:21) -- (19/12 22:20) PRONTO PARA CLEAR; marco: aval COLHE-AUTO das 21:55 cumprido, colhidos construtor_dz1 da O38, decisao_c4 e sonda_c4 da O50, verif_ft2 e construtor_ft3 da FOLGA e volta_jan1 da DIA; vaga 2 do Codex com a O50 e vaga 1 livre sem obra andavel; proximo: com o construtor_c4 da O50 pronto (wt-codex-o50-celula-apos-desligamento-220835), ler o diff, fazer commit na copia e armar recorte, volta e verificador pelo molde logs/FOLGA-TRABALHADA-RESOLVE/recorte_ft3/; a O50 so pousa com a resposta da lei da linha de baixo; cadeias destacadas com rc em arquivo: as do PROXIMO.md de cada obra
 lei: O50-CELULA-APOS-DESLIGAMENTO | espera Ronald -- (19/12 22:11) falta a regra do dia POSTERIOR a demissao em que a pessoa bateu ponto: nasce celula nesse dia ou nao? Numeros de producao desde 21/09 (sonda_c4): (b) nasce so no dia com batida propria = 25 dias de 1 pessoa antes da competencia corrente, 0 nela; (c) nasce em todo dia coberto por vinculo de quem bateu depois da demissao = 122 dias antes e 60 na corrente (2 deles futuros), de 2 pessoas em cada periodo. Todos ja tem celula hoje, porque o gerador ainda cria. CUSTO de (b): o gerador passa a ler as batidas em lote, e a celula desse dia depende de haver batida, o que precisa de excecao escrita a regra de que o previsto nao depende do realizado. CUSTO de (c): cria celula e possivel furo em dia vazio, inclusive futuro, que e o que a O50 veio parar. Recomendacao: (b). Nao criar nunca contraria a O66, que manda esse fato ao DP, e o cartorio nao julga dia sem celula. Por que a lei escrita nao responde: L-020 diz quem manda no dia, nao se ele nasce; 11-SEM-CELULA trata de afastado com vinculo; LU-13 e LU-14 tratam de retirar o passivo; O66 parte de celula que ja existe; ENTRADA-DE-OBRA e MENOS-E-MAIS pedem a saida mais simples, mas nao dizem qual das duas. A releitura sob a trava segue em construcao sem esperar; so o pouso espera.
 PAREI: ! CLEAR | RESPONDIDA por Ronald (21:55, aval COLHE-AUTO) -- (19/12 21:49) PRONTO PARA CLEAR; marco: aval RETOMA-VAGA cumprido, 2 de 2 vagas do Codex ocupadas (O38 construtor_dz1 e BO-ROTULO construtor_rc3) e a P14 construtor_mi2 na espera de vaga; colhidas volta_ft2 (verde), volta_rc2 e volta_mi1 (vermelhas, ja em cura); proximo: colher os tres construtores, fazer commit na copia de cada um e armar recorte, volta e verificador; na O38, juntar antes a rq2 e a mi2
@@ -695,6 +700,14 @@ DESPACHO DUAS-PARADAS-0512-1630: (1) DIA f33 -> Codex construtor (lancada 16:26,
 - 22:36 colhido O50-CELULA-APOS-DESLIGAMENTO leitura_c5/r.rc (22:35 rc=0): bloqueia 3; travar sempre o colaborador no regenerador agrava ou cria problema de ordem em varias bordas. Amostra conferida no codigo: o lote de calendario (escala/views.py:642) recusa com cobranca viva e sincronizar_feriado_admin --apply quebra sem transacao; o construtor_c5 nao abre antes da decisao de desenho.
 - 22:36 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: decisao_c5 (continuar, reduzir ou redesenhar a trava) -> Codex leitura
 - 22:42 DESPACHO O50-DIA-POS-DEMISSAO-1912-2245: conferencia do aval que responde a lei da O50 -> Codex verificador (logs/avais/O50-DIA-POS-DEMISSAO-1912-2245/r.rc); so depois do verde entra em PROMPTS, CORTES e no topo
+- 22:44 colhido VINCULO-DE-HOJE-FORA-DO-CENSO volta_lt1/r.rc (22:43 rc=1): 20953 testes, 1 vermelho da propria lt1: o teste novo do lote situacional le o relogio real e o selo recusa.
+- 22:44 PUXADA VINCULO-DE-HOJE-FORA-DO-CENSO -> vaga de construtor; DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: construtor_lt2 (congelar o relogio do teste, so 1 arquivo) -> Codex
+- 22:48 colhido VINCULO-DE-HOJE-FORA-DO-CENSO construtor_lt2/r.rc (22:46 rc=0): relogio congelado no teste da lt1, 1 arquivo, commit 0495b28fb na copia.
+- 22:48 DESPACHO VINCULO-DE-HOJE-FORA-DO-CENSO: recorte (RED e 2 mutantes) e volta da lt2 -> pistas | verif_lt2 -> Codex, abre sozinho com os dois no esperado
+- 22:48 colhido O50-CELULA-APOS-DESLIGAMENTO decisao_c5/r.rc (22:45 rc=0): manter a trava e preparar as bordas em conjunto; amostra conferida no codigo.
+- 22:48 colhido O50-DIA-POS-DEMISSAO-1912-2245 r.rc (22:47 rc=0): conferencia vermelha, 3 divergencias (previsto ainda nao e zero, a O66 preserva o furo, a lista do DP exclui desligado); devolvido ao chat, nada registrado
+- 22:48 DESPACHO O50-CELULA-APOS-DESLIGAMENTO: texto corrigido do aval em conferencia previa -> Codex verificador (logs/avais/O50-DIA-POS-DEMISSAO-V2-pre/r.rc) | construtor_c5, so travas, sem a regra que espera resposta -> Codex construtor
+- 22:48 PUXADA O50-CELULA-APOS-DESLIGAMENTO -> vaga de construtor
 - 20:26 colhido SEM-TRANSBORDO-VM-V2-1912-2025 r.rc (20:24 rc=0): conferencia vermelha, 5 divergencias na regra de escolha; devolvido ao chat, nada registrado
 - 20:26 colhido HAIKU-INSUMO-WKGOV-V2-pre r.rc (20:24 rc=0): texto corrigido verde, 0 divergencias; nada registrado, espera o aval
 - 20:26 colhido PIRAMIDE-DOS-JUIZES construtor_p3a/r.rc (20:24 rc=0): guarda entregue, 3 arquivos, 101 de 103 perguntas classificadas, 26 arestas, passivo 3 (FE05, HL31, status_do_dia_lavrado); testes ainda nao rodados
@@ -15000,6 +15013,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**19/12 22:49:10 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:768b38e1ac (893 car., na trilha privada)
+
+**19/12 22:48:44 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:858cc80d51 (54 car., na trilha privada)
+
+**19/12 22:44:18 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:db4fc648d4 (55 car., na trilha privada)
 
 **19/12 21:46:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0fc26adf1f (1233 car., na trilha privada)
 
