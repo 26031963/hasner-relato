@@ -1,7 +1,250 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **20/12/2026 01:38** · publicado em **20/12/2026 01:39** (UTC-3)
+> Ultima resposta processada: **20/12/2026 01:49** · publicado em **20/12/2026 01:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 20/12 01:49 · sessao 157bde265865 · VINCULO-DE-HOJE-FORA-DO-CENSO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 17 | proximo: resolver a escrita de FuroDiario em competencia entregue e provar a fronteira | onde: app/escala/services/furos_diarios.py:76
+
+A inteira da junção está verde, com 20.973 testes, 95 pulados e 28 falhas esperadas. O bloqueio identificado em fd1 permanece demonstrável pelo código. A sonda fornecida não demonstra sua ocorrência no estoque atual. `x_4_inteira.txt:1-5`, `x_5_placares.txt:15-17`, `app/escala/services/furos_diarios.py:72-108`.
+
+## 1. Escritores, leitores e significado dos campos
+
+| Campo ou valor | Escritor ou fonte | Leitor |
+|---|---|---|
+| `EscalaColaborador.data_inicio`, `data_fim`, `ativa` | Porta de vínculo, incluindo encerramento e absorção | Juíza de vigência e dona do dia. `app/colaboradores/services/vinculo.py:227-322`, `:609-669`, `:816-827`, `app/escala/alimentacao.py:207-298` |
+| `CelulaDia.escala_geradora_id` | Porta da célula, na geração e regeneração | `vinculo_do_dia`, alimentada por `vinculos_dos_dias`. `app/ponto/portas/celula.py:346-352`, `:1470`, `app/escala/alimentacao.py:281-298`, `:367-370` |
+| `data`, `tipo_dia`, lâmpadas, órfãs e cobertura parcial | Célula e ata do cartório | `grade_da_celula`, `contagem_de_marcos`, `apurar_colab`. `app/ponto/services/cartorio.py:763-807`, `app/escala/services/leitor_celula.py:515-574`, `app/relatorios/furos.py:53-59` |
+| `isento_ponto` | Tela Passe Livre pela porta de cadastro | Juiz de isenção e apuração de furos. `app/colaboradores/views.py:181-184`, `app/core/constants.py:13-18`, `app/escala/services/furos_diarios.py:28` |
+| `regua_confianca`, `regua_classe`, `regua_avaliada_em` | Termômetro e atos de corroboração pela porta `gravar_regua` | `rotulo_regua_para_espelho`, apuração de furos, universo da empresa e juiz de chamados. `app/escala/regua_defesa.py:660-666`, `:728-767`, `app/colaboradores/services/vinculo.py:1086-1121`, `app/chamados/juizes.py:579-581` |
+| `FuroDiario.data`, `marcos_previstos`, `marcos_furados`, `orfas`, `avaliada_em` | `gravar_furos`, chamada pelo cron e pelo pós-vínculo | Rankings, Quem Cobrar, pendências, auditoria A4 e deslogados. `app/ponto/portas/celula.py:1877-1904`, `app/escala/services/furos_diarios.py:107-108`, `:132-186`, `app/colaboradores/services/pos_vinculo.py:89-93`, `app/ponto/services/deslogados.py:94-102` |
+| `rbac_ver_painel_situacional` | Migration, semente de grupos e edição de permissões | `tem_acao`, tela, lote e célula viva. `app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:12-38`, `app/colaboradores/signals.py:25-31`, `app/core/views_quadro.py:37-45`, `app/colaboradores/mixins.py:322-331`, `app/colaboradores/views.py:2726`, `:2918`, `app/colaboradores/painel_cell.py:74` |
+
+### Fronteiras do dia
+
+- A vigência inclui `data_inicio` e `data_fim`. A troca em 05/08 encerra o anterior em 04/08. `app/escala/alimentacao.py:227-235`, `app/colaboradores/services/vinculo.py:227`.
+- Grade, carga dos donos e exclusão de FuroDiario usam intervalo inclusivo. A apuração ordinária termina em ontem. `app/escala/services/leitor_celula.py:515-574`, `app/escala/alimentacao.py:76-80`, `app/escala/services/furos_diarios.py:26-28`, `app/ponto/portas/celula.py:1900-1904`.
+- O pós-vínculo inclui hoje mediante `hoje + 1 dia`. Deslogados também lê até hoje, inclusive. Essas diferenças de fronteira são anteriores ao diff. `app/colaboradores/services/pos_vinculo.py:62-63`, `:89-93`, `app/ponto/services/deslogados.py:98-102`.
+- A régua é o estado gravado do vínculo no momento da leitura. O termômetro ordinário percorre vínculos ativos. Uma avaliação histórica específica para cada data apurada permanece [nao verificado]. `app/escala/regua_defesa.py:618-631`, `app/escala/management/commands/termometro_regua.py:33-43`.
+
+## 2. Diferenças entre main e junção
+
+A main fornecida veta o colaborador inteiro pela régua do vínculo ativo mais recente. A junção veta individualmente os dias segundo a régua do respectivo dono. `x_1_diff_que_pousa.patch`, trecho de `app/escala/services/furos_diarios.py:25`, `app/escala/services/furos_diarios.py:35-56`.
+
+Para um dia elegível com previsão positiva, a partição completa é:
+
+| Régua consultada pela main | Régua do dono do dia | Main | Junção e efeito na próxima rodada |
+|---|---|---|---|
+| Confiável ou ausente | Confiável | Inclui | Inclui e atualiza |
+| Suspeita | Suspeita | Exclui | Exclui e apaga |
+| Suspeita | Confiável | Exclui | Inclui, cria ou recupera |
+| Confiável ou ausente | Suspeita | Inclui | Exclui e apaga |
+| Suspeita | Sem dono | Exclui | Inclui pela ata |
+| Confiável ou ausente | Sem dono | Inclui | Inclui pela ata |
+
+`app/escala/services/furos_diarios.py:35-56`, `app/ponto/portas/celula.py:1890-1904`, `x_1_diff_que_pousa.patch`, trecho removido de `apurar_colab`.
+
+Nos quatro primeiros casos, a junção segue a autoridade do vínculo do dia. Nos dois últimos, a regra geral de cobrança para uma geradora inválida merece a ressalva da FILA 1. `app/escala/alimentacao.py:281-298`, `app/escala/services/furos_diarios.py:50-56`.
+
+O termo «suspeita» nesse quadro abrange qualquer retorno diferente de `None` do leitor da régua, inclusive faixa incerta. A regra já era essa na main. `app/escala/regua_defesa.py:581`, `:597-631`.
+
+A troca testada produz os seguintes resultados, considerando dois marcos furados por dia.
+
+| Cenário | Main | Junção |
+|---|---|---|
+| Atual suspeito | Nenhum dia | 03 e 04/08 |
+| Anterior suspeito | Cinco dias | 05, 06 e 07/08 |
+| Vínculo único suspeito | Nenhum dia | Nenhum dia |
+
+`app/escala/tests/test_furos_diarios_vinculo_do_dia.py:91-119`.
+
+Isenção, ausência integral, ausência parcial, folga e previsão zero continuam sujeitos aos mesmos filtros. `app/escala/services/furos_diarios.py:26-28`, `:45-56`.
+
+### BLOQUEIA 1 — Escrita em competência entregue
+
+**Já estava em x_2, bloqueio 1. A sonda de x_5 não o encerra.**
+
+Contraexemplo concreto de código:
+
+1. Empresa com corte 21, execução em 22/08, competência de agosto entregue e ainda sem tranca.
+2. O juiz `competencia_entregue` responde verdadeiro diante de TXT vigente. `competencia_trancada` consulta outro registro.
+3. O cron inclui 21/07–20/08 porque verifica somente a tranca.
+4. Com o vínculo atual suspeito e o anterior confiável, a junção cria ou recupera os FuroDiario de 03 e 04/08 nessa competência.
+
+`app/ponto/janelas.py:22-45`, `app/folha/export.py:668-705`, `app/ponto/services/fechamento.py:1844-1851`, `app/escala/services/furos_diarios.py:72-108`, `app/ponto/portas/celula.py:1892-1904`.
+
+O estado entregue sem tranca tem produtor no código. A geração do TXT registra `ExportacaoDominio` e devolve o arquivo, independentemente do ato de trancar. `app/folha/views.py:279-320`, `app/folha/models.py:174-188`.
+
+Há ainda duas fronteiras a considerar na resolução:
+
+- A janela corrente entra incondicionalmente no cron. `app/escala/services/furos_diarios.py:67-77`.
+- O pós-vínculo grava o trecho inteiro solicitado, sem consultar K6 nessa escrita. `app/colaboradores/services/pos_vinculo.py:86-93`.
+
+**Alcance medido:** sete empresas aparecem com `entregue=False trancada=False`. Nenhuma entregue sem tranca está listada. O estoque de criações, exclusões e alterações permanece [nao verificado]. `x_5_placares.txt:15-17`.
+
+Pelo critério solicitado de escrita em exportada, mantenho o bloqueio. Alteração efetiva de dinheiro, do TXT entregue ou de FuroDiario de uma competência entregue em produção permanece [nao verificado]. O TXT é montado pela apuração do fechamento, enquanto FuroDiario é a projeção de acompanhamento. `app/folha/views.py:203-210`, `app/escala/models.py:2040-2052`.
+
+## 3. Segurança da chave `donos[(colab.pk, dt_)]`
+
+**Nenhum `KeyError` demonstrado para a grade real.**
+
+O leitor produz uma lista de dias com datas dentro da janela. O carregador recebe todos os pares que poderão chegar ao acesso indexado e devolve uma entrada para cada par, inclusive quando a resposta é `None`. `app/escala/services/leitor_celula.py:515-574`, `app/escala/services/furos_diarios.py:35-50`, `app/escala/alimentacao.py:362-370`.
+
+| Caso | Resposta da autoridade |
+|---|---|
+| Dia sem dono | Chave presente, valor `None` |
+| Inativo com término válido | Continua dono das datas que cobre |
+| Inativo sem término, sem geradora | Fica fora da candidatura |
+| Inativo sem término, nomeado pela célula | A geradora prevalece, conforme o teste existente | [nao verificado]
+| Dois vínculos sobrepostos | A geradora válida prevalece. Sem geradora, usa atividade e início |
+| Geradora fora da vigência | Carregada pelo `mais`, mas juíza responde `None` |
+| Dia sem célula | Grade responde `sem_celula`, sem apuração |
+
+`app/escala/alimentacao.py:207-298`, `:362-370`, `app/escala/tests/test_o142_morto_sem_fim_nao_e_dono.py:151-157`, `app/escala/services/leitor_celula.py:521-523`.
+
+### FILA 1 — Ata positiva com geradora inválida
+
+**Já estava em x_2, fila 1.**
+
+Contraexemplo: ata de trabalho em 05/08 apontando para geradora encerrada em 04/08, com vínculo atual suspeito. A main exclui o dia. A junção pode criar FuroDiario porque a juíza devolve `None` e a ata continua positiva. `app/escala/alimentacao.py:281-298`, `app/escala/services/leitor_celula.py:525-553`, `app/escala/services/furos_diarios.py:50-56`.
+
+O teste antigo prova ata positiva sem vínculo cadastrado. O caso específico da geradora inválida está sem prova dedicada de apuração. A autorização D2 citada por x_2 [nao verificado], pois seu documento de origem não foi anexado. `app/escala/tests/test_hx_furos_diarios_celula.py:13-30`, `app/escala/tests/test_escala_vigente_pergunta_a_celula.py:80-86`.
+
+## 4. Consultas do cron
+
+### FILA 13 — Custo adicional por colaborador e janela
+
+**Achado novo, ausente de x_2 e x_3.**
+
+A carga dos donos executa duas consultas, mais uma quando precisa buscar geradoras ausentes da seleção inicial. O leitor da régua usa campos já carregados, sem consulta adicional por dia. `app/escala/alimentacao.py:54-80`, `:107-163`, `:362-370`, `app/escala/regua_defesa.py:618-631`.
+
+Para cada janela não vazia de um colaborador anteriormente aceito e com vínculo ativo encontrado, a carga substitui uma consulta pelo ativo por duas ou três consultas. O aumento isolado é de uma ou duas consultas.
+
+Contraexemplo de escala: 100 colaboradores, duas janelas não vazias, todos com vínculo ativo anteriormente aceito. São 200 cargas, com acréscimo de 200 a 400 consultas somente nessa substituição. `app/escala/services/furos_diarios.py:72-98`, `app/escala/alimentacao.py:362-370`.
+
+Para colaboradores antes vetados integralmente, também passam a executar a leitura da grade e possíveis escritas dos dias confiáveis. `x_1_diff_que_pousa.patch`, trecho de `apurar_colab`, `app/escala/services/furos_diarios.py:35-56`, `:98-108`.
+
+O teste comprova igualdade entre cinco e trinta dias para um colaborador com dois vínculos. Ele executa as autoridades reais mediante `wraps`. Não mede o cron inteiro de uma empresa. Tempo, SQL total e impacto no orçamento de produção [nao verificado]. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:121-144`.
+
+## 5. Leitores de FuroDiario afetados
+
+### FILA 2 — `apurado` esconde cadastro suspeito
+
+**Já estava em x_2, fila 2.**
+
+Dois dias confiáveis recuperados antes de uma troca para vínculo suspeito fazem o colaborador receber `classe='apurado'`. O relatório de pendências cadastrais exclui essa classe e deixa de apresentar a suspeita atual. `app/escala/services/furos_diarios.py:277-282`, `:300-314`, `app/relatorios/pendencias.py:123-133`.
+
+### FILA 3 — Ranking por template atribui o passado ao ativo
+
+**Já estava em x_2, fila 3.**
+
+Se os dias 03 e 04/08 pertencem ao template A e o vínculo atual usa template B, os furos recuperados entram agrupados em B. A dívida permanece expressamente em `ABERTO`. `app/escala/services/furos_diarios.py:119`, `:155-159`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:221-222`.
+
+### FILA 4 — Deslogados e pauta de supervisão
+
+**Já estava em x_2, fila 4.**
+
+Dois plantões integralmente furados, recuperados antes da troca para vínculo suspeito, podem formar uma corrida de deslogamento. Satisfeitos os demais predicados, o comando encadeado grava o retrato e abre pauta. A exclusão dos dias suspeitos também pode retirar um colaborador da lista e fechar a pauta existente. `app/ponto/services/deslogados.py:64-65`, `:94-186`, `app/ponto/management/commands/lavrar_deslogados.py:69-82`, `app/ponto/services/pautas_dos_deslogados.py:63-89`, `app/config/crons.py:1680-1682`.
+
+A necessidade de modificar a regra de deslogados permanece [nao verificado].
+
+A auditoria A4 também muda seu universo quando um par ganha ou perde FuroDiario furado. Ela consulta o dia do fato pelo juiz e cruza os pares com `marcos_furados__gt=0`. `app/chamados/management/commands/auditar_invariantes_chamados.py:1379-1389`, `:1411-1430`.
+
+## 6. Lote situacional
+
+O diff contra a main altera somente o corpo da resposta de recusa. O predicado de autorização já estava presente no lado removido do patch.
+
+| Usuário | Main | Junção |
+|---|---|---|
+| Anônimo | Redirecionamento para login | Igual |
+| Staff sem ação | 403 | 403 |
+| Pessoa autorizada sem staff | 200 | 200 |
+| Superusuário | 200 | 200 |
+
+`x_1_diff_que_pousa.patch`, trecho de `app/colaboradores/views.py:2917`, `app/colaboradores/views.py:2716-2728`, `:2903-2920`, `app/colaboradores/mixins.py:322-331`.
+
+O consumidor HTMX trata 403 pelo status e apresenta recado próprio. O texto antigo não participa dessa decisão. Dependência externa do texto antigo [nao verificado]. `app/templates/core/_dialogo.html:56-73`.
+
+### Filas confirmadas de x_3
+
+| Achado | Contraexemplo conferido | Origem |
+|---|---|---|
+| **FILA 5 — Interrupção do lote** | Revogação entre lotes mantém a sentinela de carregamento e apresenta mensagem de sessão expirada. Inserção de página de login após 302 no navegador [nao verificado]. `app/templates/core/_dialogo.html:56-73`, `app/templates/colaboradores/partials/_ps_lote.html:12` | x_3 F01 |
+| **FILA 6 — Botão por staff** | Pessoa sem staff e com ação recebe 200 nas rotas, mas não recebe o botão. `app/colaboradores/tests/test_lote_situacional_exige_acao.py:61-68`, `app/templates/colaboradores/partials/botao_painel_situacional.html:2` | x_3 F02 |
+| **FILA 7 — Busca divergente** | 31 resultados exclusivamente por matrícula. A tela inclui os primeiros 30 e o lote perde o restante. `app/colaboradores/views.py:2784-2787`, `:2947-2949` | x_3 F03 |
+| **FILA 8 — Praça móvel** | Tela aberta na praça A sem parâmetro explícito, preferência alterada para B em outra aba. O próximo lote consulta B. `app/colaboradores/views.py:2733-2737`, `:2895-2900`, `:2930-2931` | x_3 F04 |
+| **FILA 9 — Célula viva com universo ampliado** | Um leitor autorizado consulta diretamente colaborador desligado por PK, excluído do universo operacional da tela. `app/colaboradores/painel_cell.py:74-81`, `app/colaboradores/queries.py:25-29`, `:50-63` | x_3 F05 |
+| **FILA 10 — Derivação paralela da linha viva** | Device ativo e última batida há dois dias. O painel de sete dias apresenta atividade e a atualização individual pode pintar «sem device ativo». `app/colaboradores/painel_cell.py:27-71`, `app/colaboradores/services/situacional.py:176-180`, `app/templates/colaboradores/partials/_ps_linha.html:12` | x_3 F06 |
+| **FILA 11 — Semente DP divergente** | Dois grupos DP, um anterior à migration e outro criado posteriormente, sem edição manual. Recebem permissões diferentes. `app/colaboradores/migrations/0035_catalogo_acoes_rbac_2.py:18-20`, `app/colaboradores/mixins.py:363-369` | x_3 F07 |
+| **FILA 12 — Selo de paginação incompleto** | Lote que devolve apenas uma linha distinta das primeiras 30 satisfaz a asserção de não interseção. `app/core/tests/test_selo_placar_situacional.py:246-261` | x_3 F08 |
+
+Todos esses caminhos antecedem a alteração do recado demonstrada em x_1. Ocorrência concreta em produção [nao verificado].
+
+## 7. Junção, órfãos e classes de reprovação
+
+A cópia contém os cinco testes de fd1, os dois de lt2, a alteração de `apurar_colab`, a mensagem equiparada à tela e a transferência do sítio para `CURADOS`. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:91-144`, `app/colaboradores/tests/test_lote_situacional_exige_acao.py:48-68`, `app/escala/services/furos_diarios.py:35-56`, `app/colaboradores/views.py:2920`, `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:44`.
+
+A equivalência integral com os commits `a37f8a695` e `0495b28fb`, seus ancestrais e a main permanece [nao verificado]. A cópia não disponibiliza o histórico Git.
+
+### FILA 14 — Relógio fora da borda
+
+**Achado novo, ausente de x_2 e x_3.**
+
+`apurar` aceita `hoje` explícito, mas `colaboradores_em_operacao` consulta novamente `timezone.localdate()`. Contraexemplo: reexecutar apuração para 20/08 no dia seguinte, quando um vínculo já deixou de cobrir hoje. Um colaborador sem FuroDiario prévio pode ficar fora do universo. `app/escala/services/furos_diarios.py:66-94`, `app/colaboradores/queries.py:59-63`.
+
+É anterior ao diff. Os dois novos testes congelam o relógio. `app/escala/tests/test_furos_diarios_vinculo_do_dia.py:37`, `app/colaboradores/tests/test_lote_situacional_exige_acao.py:15`.
+
+### FILA 15 — Documentação de autoridade envelhecida
+
+**Achado novo, ausente de x_2 e x_3.**
+
+- O modelo FuroDiario declara `apurar` como escritor único, embora o pós-vínculo também chame a porta. `app/escala/models.py:2040-2043`, `app/colaboradores/services/pos_vinculo.py:89-93`.
+- A docstring da tela declara DP/RH bloqueado, embora DP possa receber a ação. `app/colaboradores/views.py:2718-2728`, `app/colaboradores/mixins.py:363-369`.
+
+Ambas as divergências são anteriores à junção. Import morto ou função tornada órfã pelo diff [nao verificado].
+
+### FILA 16 — Proveniência do RED de lt2
+
+**Achado novo da comparação de x_1 com x_5.**
+
+O RED de lt2 informa duas falhas compatíveis com o retorno ao juiz por staff. Contra a main exibida em x_1, a autorização por ação já existe. A diferença diretamente demonstrável é a igualdade do corpo de 403, testada na linha 59. `x_5_placares.txt:8-11`, `app/colaboradores/tests/test_lote_situacional_exige_acao.py:55-68`, `app/colaboradores/views.py:2918-2920`.
+
+O RED fornecido comprova o recorte informado. Sua execução contra a base exata de x_1 [nao verificado].
+
+### FILA 17 — Duas leituras temporais da mesma célula
+
+**Achado novo, ausente de x_2 e x_3.**
+
+Contraexemplo de intercalação: a apuração lê a ata antiga, uma regeneração muda a geradora, e a carga seguinte lê a geradora nova. A decisão resultante combina marcos da primeira leitura com a régua da segunda. O `atomic` da escrita começa posteriormente. `app/escala/services/furos_diarios.py:34-39`, `app/escala/services/leitor_celula.py:497-500`, `app/ponto/portas/celula.py:346-352`, `:1892-1904`.
+
+Uma ocorrência concorrente em produção e seu impacto persistente [nao verificado].
+
+### Catraca das classes recorrentes
+
+| Classe | Resultado |
+|---|---|
+| Segundo juiz | Nenhum novo demonstrado. A carga delega ao juiz existente. `app/escala/alimentacao.py:370` |
+| Segundo escritor fora da porta | Nenhum novo demonstrado. `app/escala/services/furos_diarios.py:106-108`, `app/ponto/portas/celula.py:1877` |
+| Relógio fora da borda | FILA 14 |
+| Derivação paralela | FILA 10, anterior à junção |
+| Selo sem mordida | O selo estrutural e os novos comportamentais têm mordida informada. FILAS 12 e 16 permanecem |
+| Ordem de trava | BLOQUEIA 1 e FILA 17 |
+| Pouso antes do pré-requisito | Guarda RBAC presente na main fornecida. Ancestralidade dos commits [nao verificado] | [nao verificado]
+| Campo com dois significados | FILA 2 |
+
+## 8. Certidão das provas
+
+| Recorte | Controle | RED | Mutantes |
+|---|---|---|---|
+| fd1 | 28 verdes | 8 falhas | M1: 8, M2: 7, M3: 6 |
+| lt2 | 43 verdes | 2 falhas | M1: 2, M2: 1 |
+
+`x_5_placares.txt:1-11`.
+
+A inteira informa `rc=0`, hash solicitado e 20.973 testes. Não há regressão de suíte informada. Os tracebacks individuais dos mutantes, Ruff da junção e confirmação independente do hash [nao verificado]. `x_4_inteira.txt:1-5`
+
+[truncado em 20000 de 20376 caracteres]
 
 ## 20/12 01:38 · sessao 1e2070c6d599 · FILA-LIVRE · leitura · origem=Code
 
@@ -1476,298 +1719,4 @@ Aplicabilidade conferida com `git apply --check --recount --unidiff-zero`. A mor
 
 **LEI-AKITA:** origem=app/ponto/tests/test_selo_chokepoint_escrita.py:310, testemunha=connection.run_on_commit, RED=app/ponto/tests/test_selo_chokepoint_escrita.py:351, quem-mais-le=app/ponto/signals.py:254 e app/chamados/signals.py:402, juizes novos=0, padrao=juiz unico.
 
-## 20/12 00:48 · sessao 520cda117b7a · BUG-ORFAO-COM-PAR · construtor · origem=Code
-
-RESUMO: bloqueia 2 | proximo: Code conferir os REDs e decidir os dois selos incompatíveis com o novo callback | onde: app/ponto/tests/test_os6_turno_aberto_saida.py:161 e app/ponto/tests/test_selo_chokepoint_escrita.py:304
-
-A cura está aplicada na cópia. Os quatro arquivos modificados passaram pelo `py_compile`, com a saída retida em memória para cumprir a proibição de bytecode. `git diff --check` passou. A suite e os REDs permanecem **[nao verificado]**. [nao verificado]
-
-## Decisões D1 a D10
-
-| Decisão | Resultado |
-|---|---|
-| D1 | Retratação transferida para `on_commit`, com atomic próprio, trava anterior à leitura, `_transacao_viva` e tratamento de exceção. `app/chamados/reconciliador.py:1954` |
-| D2 | E2 e selo F5 restaurados byte a byte da main indicada. Nenhuma alteração da or2–or5 foi necessária nesses trechos. `app/chamados/reconciliador.py:680`, `app/chamados/tests/test_e4c_f5_guarda_reconciliador.py:72` |
-| D3 | A ordem das travas está detalhada abaixo. `app/chamados/reconciliador.py:1963` |
-| D4 | O backfill pode recusar e descartar o callback. `app/chamados/services/foto_e4b.py:85`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:576` |
-| D5 | Retorno `int` preservado. Em autocommit inclui a retratação executada imediatamente. Sob atomic conta os atos síncronos. Os dois leitores de produção descartam o retorno. `app/chamados/reconciliador.py:1931`, `app/ponto/signals.py:254`, `app/chamados/signals.py:402` |
-| D6 | Seletor usa `q_vivas()` e a decisão usa `pergunta_viva()`. Ambas as autoridades servem ao caso. `app/chamados/reconciliador.py:1869`, `app/chamados/reconciliador.py:1912`, `app/chamados/models.py:4232` |
-| D7 | Deduplicação mantém a ordem recebida para `motivos_da_emissao`, filtrada pelos motivos sobreviventes. A persistência continua ordenada alfabeticamente. `app/chamados/services/disputa_emissao.py:749`, `app/chamados/services/disputa_emissao.py:823` |
-| D8 | Incompatibilidade residual do dublê os6, detalhada abaixo. `app/ponto/tests/test_os6_turno_aberto_saida.py:161` |
-| D9 | Quatro REDs novos de transação, um de ordem dos motivos e as duas ordens da corrida. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:306`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:470`, `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:572` |
-| D10 | Delta esperado de SQL e callbacks detalhado abaixo. `app/ponto/tests/test_selo_chokepoint_escrita.py:304` |
-
-### D3 — Ordem das travas
-
-- O callback adquire Colaborador antes de consultar perguntas. `app/chamados/reconciliador.py:1963`
-- `remover_motivo(pergunta=...)` confere a trava existente e passa pelo carimbo de identidade e pela sequência de decisões. `app/chamados/models.py:2490`, `app/chamados/models.py:2556`, `app/chamados/models.py:3982`
-- `fechar()` utiliza a porta Colaborador → Disputa → Chamado. O fechamento do pai pode chegar ao cartório pelo signal. `app/chamados/models.py:2310`, `app/chamados/signals.py:47`, `app/chamados/signals.py:241`
-- O cartório detecta a ordem inversa e adia a lavra que exige Empresa. A guarda precede a chamada de `travar_entrega`. `app/ponto/services/cartorio.py:2435`, `app/ponto/services/cartorio.py:1055`, `app/ponto/services/cartorio.py:2515`
-- O efeito financeiro agendado adquire Empresa e Colaborador em transação posterior. `app/ponto/services/fechamento.py:2289`, `app/ponto/services/fechamento.py:2323`
-
-Assim, nos caminhos examinados, a aquisição de Empresa após Colaborador é evitada pela porta existente do cartório. A execução concorrente permanece **[nao verificado]**.
-
-### D4 — Backfill
-
-`medir_callbacks` identifica funções autorizadas pelo objeto de código. O novo callback cai em `efeito_pos_commit`, pois está fora desse conjunto. `app/chamados/services/foto_e4b.py:55`, `app/chamados/services/foto_e4b.py:85`
-
-Se registrado no curso de uma tentativa fotografada, provoca recusa, rollback do dia e descarte da cauda da fila. O modo DRY também descarta os callbacks remanescentes. `app/chamados/management/commands/backfill_fio_morto_e4b.py:560`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:576`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:609`
-
-O efeito é a retratação adiada não acontecer naquela tentativa recusada. O medidor não executa o novo callback dentro do atomic.
-
-### D8 — Oito vermelhos os6
-
-A causa identificável na leitura da or5 é o `ImportError` de `prefetch_related_objects` quando a retratação entra no ORM simulado. O dublê de `django.db.models` fornece somente `F` e `Q`. `app/ponto/tests/test_os6_turno_aberto_saida.py:467`, `app/chamados/reconciliador.py:1857`
-
-D1 remove esse acesso síncrono. D2 restaura o caminho original do E2. Entretanto, surge uma incompatibilidade residual, pois `transacao = N(atomic=atomic)` não oferece `on_commit`. O novo ponto de falha é `AttributeError` ao agendar o callback. O receiver registra a exceção e o selo exige zero exceções. `app/ponto/tests/test_os6_turno_aberto_saida.py:161`, `app/chamados/reconciliador.py:1973`, `app/ponto/signals.py:255`, `app/ponto/tests/test_os6_turno_aberto_saida.py:666`
-
-O traceback efetivamente ocorrido na or5 permanece **[nao verificado]**. O selo os6 foi preservado conforme D8.
-
-### D10 — Tetos
-
-Em relação à main, o delta esperado de SQL síncrono nos cenários dos tetos é **zero**, devido à restauração do E2 e ao adiamento das consultas da retratação. Em relação à or5, no caminho sem pergunta e sem trava anterior, saem o SELECT de trava e o SELECT das órfãs da transação da batida. `app/chamados/reconciliador.py:726`, `app/chamados/reconciliador.py:1973`
-
-| Cenário do selo | Teto SQL | Callbacks fixados | Esperado |
-|---|---:|---:|---:|
-| Sem pergunta | 26 | 1 | 2 |
-| 3 perguntas | 62 | 1 | 2 |
-| Órfã de intervalo vetada | 32 | — | +1 callback |
-| Furo vivo, 1 fecha | 254 | 4 | 5 |
-| Furo vivo, 3 fecham | 318 | 4 | 5 |
-| Furo vivo, 1 fica | 148 | 3 | 4 |
-| Furo vivo, 3 ficam | 224 | 4 | 5 |
-
-Fonte dos números fixados: `app/ponto/tests/test_selo_chokepoint_escrita.py:110`, `:218`, `:254`, `:277`, `:291`, `:296`, `:304`.
-
-A incompatibilidade conhecida é a asserção exata de callbacks, em `app/ponto/tests/test_selo_chokepoint_escrita.py:344`. Os números medidos depois da cura permanecem **[nao verificado]**.
-
-## Os 23 vermelhos de x_1
-
-Cura esperada pela leitura do código, execução **[nao verificado]**.
-
-| Teste | Decisão | Onde | [nao verificado]
-|---|---|---|
-| PDF `test_MORDE_a_coluna_do_papel_traz_o_PAGO_e_se_chama_Trabalhado` | D1/D2 | `app/relatorios/tests/test_pdf_linha_do_dia_e_o_pago.py:69` |
-| O85 `test_MORDE_a_hora_do_dia_sem_vinculo_entra_na_folha` | D1/D2 | `app/ponto/tests/test_o85_buraco_de_vinculo.py:78` |
-| O85 `test_MORDE_o_dia_orfao_COLADO_na_vigencia_tambem_entra` | D1/D2 | `app/ponto/tests/test_o85_buraco_de_vinculo.py:103` |
-| O85 `test_a_hora_orfa_NAO_vira_adicional` | D1/D2 | `app/ponto/tests/test_o85_buraco_de_vinculo.py:155` |
-| F2 CoreJanelaDesligada | D7 | `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:258` |
-| F2 CoreJanelaLigada | D7 | `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:258` |
-| F2 UiJanelaDesligada | D7 | `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:258` |
-| F2 UiJanelaLigada | D7 | `app/ponto/tests/test_bateria_bo0611_05_ferias_desligado.py:258` |
-| O140 `test_MORDE_a_linha_do_dia_em_voo_nao_nasce_dizendo_furo` | D1/D2 | `app/ponto/tests/test_o140_furo_lavrado.py:363` |
-| O140 `test_MORDE_o_mesmo_dia_vira_furo_quando_o_turno_fecha` | D1/D2 | `app/ponto/tests/test_o140_furo_lavrado.py:378` |
-| O140 `test_MORDE_o_turno_que_cruza_a_meia_noite_nao_e_furo_enquanto_corre` | D1/D2 | `app/ponto/tests/test_o140_furo_lavrado.py:367` |
-| OS6 `test_RED_42148_saida_religa_no_corte_carimba_e_fecha_antes_da_baixa` | D8 residual | `app/ponto/tests/test_os6_turno_aberto_saida.py:103` |
-| PDF `test_RED_a_linha_carrega_o_PAGO_e_ele_difere_do_CRU` | D1/D2 | `app/relatorios/tests/test_pdf_linha_do_dia_e_o_pago.py:83` |
-| OS6 `test_RED_e2_falha_de_c7_desfaz_carimbo_e_segunda_passada_fecha` | D8 residual | `app/ponto/tests/test_os6_turno_aberto_saida.py:109` |
-| OS6 `test_RED_e2_falha_de_carimbo_interrompe_as_etapas_que_dependem_dele` | D8 residual | `app/ponto/tests/test_os6_turno_aberto_saida.py:115` |
-| OS6 `test_RED_e2_falha_python_do_c6_impede_baixa_e_permite_repetir` | D8 residual | `app/ponto/tests/test_os6_turno_aberto_saida.py:112` |
-| OS6 `test_RED_e2_retem_setembro_entregue_e_processa_novembro` | D8 residual | `app/ponto/tests/test_os6_turno_aberto_saida.py:118` |
-| OS6 `test_RED_falha_da_fabrica_mantem_evento_pendente_e_preserva_carimbo_e_fecho` | D8 residual | `app/ponto/tests/test_os6_turno_aberto_saida.py:124` |
-| OS6 `test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa` | D8 residual | `app/ponto/tests/test_os6_turno_aberto_saida.py:121` |
-| OS6 `test_RED_outbox_reserva_evento_posterior_ao_inicio_da_rodada` | D8 residual | `app/ponto/tests/test_os6_turno_aberto_saida.py:106` |
-| PDF `test_a_celula_do_pdf_MORDE_mostra_o_PAGO` | D1/D2 | `app/relatorios/tests/test_pdf_realizado_do_dia.py:104` |
-| `test_ninguem_julga_vitalidade_por_carimbo_cru` | D6 | `app/chamados/reconciliador.py:1869` |
-| PDF `test_o_drill_do_espelho_vivo_le_o_mesmo_numero` | D1/D2 | `app/relatorios/tests/test_pdf_realizado_do_dia.py:133` |
-
-A causa comum dos dez casos financeiros é o registro prematuro da trava de Colaborador e o veto subsequente `ordem_travas`. `app/chamados/services/trava_do_colaborador.py:62`, `app/ponto/services/fechamento.py:1120`
-
-## RED-CERTO e mutantes
-
-Os cinco patches abaixo passaram individualmente pelo `git apply --recount --unidiff-zero --check` sobre o resultado da obra. A morte pelos testes permanece para certificação pelo Code. [nao verificado]
-
-**M18 — Voltar a retratação para a transação da batida.** Devem cair os REDs de gravação do mensal, ausência de trava no atomic e retratação após commit. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:572`, `:593`, `:607`
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1973 +1973 @@
--    transaction.on_commit(_retratar_apos_commit)
-+    _retratar_apos_commit()
-```
-
-**M19 — Retirar a trava inicial do callback.** Devem cair as duas ordens da corrida, pela ausência da espera ou da trava registrada. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:470`, `:518`
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1963 +1962,0 @@
--                PerguntaDisputa.trava_do_colaborador(colab)
-```
-
-**M20 — Obter a trava depois de consumir o queryset.** A primeira ordem da corrida lê antes do commit da emissão e perde a pergunta nascente. A segunda encontra a leitura iniciada sem trava. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:470`, `:518`
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1887,0 +1888 @@
-+    PerguntaDisputa.trava_do_colaborador(colab)
-@@ -1963 +1963,0 @@
--                PerguntaDisputa.trava_do_colaborador(colab)
-```
-
-**M21 — Devolver motivos em ordem alfabética.** Deve cair o RED que exige `gps_mock` antes de `foto_ausente`, com duplicata e órfã removidas. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:306`
-
-```diff
-diff --git a/app/chamados/services/disputa_emissao.py b/app/chamados/services/disputa_emissao.py
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -823 +823 @@
--    disputa.motivos_da_emissao = [m for m in motivos if m in motivos_lista]
-+    disputa.motivos_da_emissao = motivos_lista
-```
-
-**M22 — Propagar a exceção do callback.** Deve cair o RED que exige saída normal do atomic, log e batida persistida. `app/ponto/tests/test_orfao_com_par_nao_pergunta.py:627`
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -1969 +1969 @@
--            _log.exception('entrada fechada: retratar órfãs colab=%s falhou', colab.pk)
-+            raise
-```
-
-**M7 a M17 anteriores:** os textos desses mutantes não constam do brief recebido. A correspondência numérica e sua aplicabilidade individual estão **[nao verificado]**. Os que incidiam sobre o envelope síncrono do E2 precisam de rebase, pois esse envelope foi substituído. `app/chamados/reconciliador.py:1952`
-
-## Diff entregue
-
-Alterações disponíveis na cópia:
-
-- [app/chamados/reconciliador.py](chamados/reconciliador.py:1848)
-- [app/chamados/services/disputa_emissao.py](chamados/services/disputa_emissao.py:749)
-- [app/chamados/tests/test_e4c_f5_guarda_reconciliador.py](chamados/tests/test_e4c_f5_guarda_reconciliador.py:72)
-- [app/ponto/tests/test_orfao_com_par_nao_pergunta.py](ponto/tests/test_orfao_com_par_nao_pergunta.py:572)
-
-```diff
-diff --git a/app/chamados/reconciliador.py b/app/chamados/reconciliador.py
---- a/app/chamados/reconciliador.py
-+++ b/app/chamados/reconciliador.py
-@@ -679,3 +679,3 @@
- 
--def retratar_perguntas_absolvidas_por_celula(colab, *, agora=None, estrito=False, savepoint=True):
-+def retratar_perguntas_absolvidas_por_celula(colab, *, agora=None, estrito=False):
-     """E1 item 4 (03/09, corte Ronald): a pergunta que a CELULA SOBERANA absolveu
-@@ -708,3 +708,3 @@
-     from chamados.models import PerguntaDisputa
--    from chamados.services.trava_do_colaborador import colaboradores_travados, exigir_colaboradores_travados
-+    from chamados.services.trava_do_colaborador import exigir_colaboradores_travados
-     from core.utils import get_user_sistema
-@@ -725,7 +725,5 @@
-     # segue nao barrada pelo receiver dela, que ja engole (ponto/signals.py). Devolver 0 marcava o evento processado.
--    # A batida ja abre o savepoint que isola E2 e a retratacao das orfas.
--    # Chamadas avulsas conservam o savepoint proprio.
--    with transaction.atomic(savepoint=savepoint):
--        # Recusa barata antes da trava propria (F5 v1 item (1)), dentro da
--        # fronteira que protege a transacao do chamador de um erro de SQL.
-+    with transaction.atomic():
-+        # Recusa barata ANTES da trava (contrato F5 v1 item (1): recusa antes da trava pode), DENTRO do savepoint do E2:
-+        # erro de SQL aqui nao aborta a transacao de quem chamou (a batida sob atomic).
-         if not qs_perguntas_absolviveis(colab, **corte).exists():
-@@ -733,4 +731,3 @@
-         _user = get_user_sistema()
--        if savepoint or _cid not in colaboradores_travados():
--            PerguntaDisputa.trava_do_colaborador(_cid)
-+        PerguntaDisputa.trava_do_colaborador(_cid)
-         exigir_colaboradores_travados((_cid,), 'retratar_perguntas_absolvidas_por_celula')
-@@ -1861,3 +1858,3 @@
-     from django.utils import timezone
--    from chamados.juizes import dia_da_pergunta_trancado, pergunta_respondida
-+    from chamados.juizes import pergunta_respondida, pergunta_viva
-     from chamados.models import DecisaoPergunta, PerguntaDisputa
-@@ -1871,5 +1868,5 @@
-     perguntas = PerguntaDisputa.objects.filter(
-+        PerguntaDisputa.q_vivas(),
-         disputa__colaborador=colab, disputa__fechada_em__isnull=True,
-         motivo='orfao_14h', conversa=False, data_evento__isnull=False,
--        materializada_em__isnull=True, validada_em__isnull=True,
-     ).select_related('disputa', 'celula').order_by('pk')
-@@ -1914,3 +1911,3 @@
-         if (pergunta_em_voo(p.pk) or pergunta_respondida(DecisaoPergunta.composta(p))
--                or dia_da_pergunta_trancado(p)):
-+                or not pergunta_viva(p, agora=agora)):
-             continue
-@@ -1935,3 +1932,4 @@
-     """Varre chamados abertos do colab; retrata os de premissa morta E reata
--    perguntas orfas cuja ambiguidade morreu. -> int (retratados + reatados)"""
-+    perguntas orfas cuja ambiguidade morreu. -> int (retratados + reatados
-+    no ato; a retratacao pos-commit so entra na conta se executada na hora).""" [nao verificado]
-     # A TESTEMUNHA MAIS FORTE LAVRA PRIMEIRO (O261 FASE 2, 13/10). Esta ordem
-@@ -1953,18 +1951,24 @@
-     # mesma funcao entrou no consumidor do EventoCelula. Sem cron novo por corte.
--    from chamados.models import PerguntaDisputa
--    from chamados.services.trava_do_colaborador import colaboradores_travados
-+    n = retratar_perguntas_absolvidas_por_celula(colab)
- 
--    # O INSERT da batida já ocorreu. A emissão pode ter lido a entrada ainda
--    # aberta e estar criando perguntas invisíveis até o commit dela. Mesmo [nao verificado]
--    # quando o cartório não tem célula para julgar, espere o dono antes da
--    # primeira leitura de perguntas e chamados.
--    with transaction.atomic():
--        if colab.pk not in colaboradores_travados():
--            PerguntaDisputa.trava_do_colaborador(colab)
--        n = retratar_perguntas_absolvidas_por_celula(colab, savepoint=False)
--        n += _retratar_orfas_de_entradas_fechadas(colab)
--        # A última leitura protege também os carimbos do E2 caso um juiz
--        # das órfãs engula um erro SQL e deixe a transação abortada.
--        if n:
--            _transacao_viva()
-+    def _retratar_apos_commit():
-+        nonlocal n
-+
-+        try:
-+            from chamados.models import PerguntaDisputa
-+
-+            with transaction.atomic():
-+                # A emissão pode ter lido a entrada aberta e ainda estar
-+                # criando a pergunta. Espere o dono antes da primeira leitura.
-+                PerguntaDisputa.trava_do_colaborador(colab)
-+                retiradas = _retratar_orfas_de_entradas_fechadas(colab)
-+                if retiradas:
-+                    _transacao_viva()
-+            n += retiradas
-+        except Exception:
-+            _log.exception('entrada fechada: retratar órfãs colab=%s falhou', colab.pk)
-+
-+    # A trava da retratação pertence a outro ato, depois do commit da batida. [nao verificado]
-+    # Em autocommit o Django executa imediatamente e o retorno inclui o total.
-+    transaction.on_commit(_retratar_apos_commit)
-     n += reconciliar_perguntas_orfas_colab(colab)
-diff --git a/app/chamados/services/disputa_emissao.py b/app/chamados/services/disputa_emissao.py
---- a/app/chamados/services/disputa_emissao.py
-+++ b/app/chamados/services/disputa_emissao.py
-@@ -748,3 +748,4 @@
- 
--    motivos_lista = sorted(set(motivos))
-+    motivos = list(dict.fromkeys(motivos))
-+    motivos_lista = sorted(motivos)
-     # O detector pode ter lido antes da batida que fechou o turno. Sob a
-@@ -821,3 +822,3 @@
-         _enviar_push_disputa_colab(disputa, list(novos), nova=False)
--    disputa.motivos_da_emissao = motivos_lista
-+    disputa.motivos_da_emissao = [m for m in motivos if m in motivos_lista]
-     return disputa
-diff --git a/app/chamados/tests/test_e4c_f5_guarda_reconciliador.py b/app/chamados/tests/test_e4c_f5_guarda_reconciliador.py
---- a/app/chamados/tests/test_e4c_f5_guarda_reconciliador.py
-+++ b/app/chamados/tests/test_e4c_f5_guarda_reconciliador.py
-@@ -73,3 +73,3 @@
-     atomic = next(no for no in ast.walk(funcao) if isinstance(no, ast.With)
--                  and ast.unparse(no.items[0].context_expr) == 'transaction.atomic(savepoint=savepoint)')
-+                  and ast.unparse(no.items[0].context_expr) == 'transaction.atomic()')
-     _i_trava(atomic)
-@@ -80,4 +80,3 @@
-     # Ancora pelo CONTEUDO, nunca pela posicao (a volta 1 do Codex achou o tag quebrado por um \`_user\` inserido antes).
--    i, = [k for k, no in enumerate(atomic.body) if isinstance(no, ast.If) and len(no.body) == 1
--          and ast.unparse(no.body[0]) == 'PerguntaDisputa.trava_do_colaborador(_cid)']
-+    i, = [k for k, no in enumerate(atomic.body) if ast.unparse(no) == 'PerguntaDisputa.trava_do_colaborador(_cid)']
-     assert ast.unparse(atomic.body[i + 2].targets[0]) == 'frescas'
-diff --git a/app/ponto/tests/test_orfao_com_par_nao_pergunta.py b/app/ponto/tests/test_orfao_com_par_nao_pergunta.py
---- a/app/po
-
-[truncado em 20000 de 30480 caracteres]
-
-_5343 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_5344 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
